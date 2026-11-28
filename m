@@ -1,79 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795878318;
-	b=qoB46S00CD3mWQ1KTSgxHZXbNUJfdrCkrZU3gU2osIhYyhcroYSBHrF3nyAlHvw/0jLE
-	 Hs/S+MTWhb3DmFYM/RgNkcWlB4pQMrl8ICMSuFsPdYMIXSO7QjYFIcKAEUOb7kpZHM60s
-	 sGHBCLGuc/TBBVSYChHJmEDbEWrT+x2bpr1UsJXVTijbv6dl44hUWJTpeWxGUY7nyGR0p
-	 Bplm1mRG/vA3+QyVz7IQTJfp/YbvZQqvlgzpAMPh0vG0REUV1QYFgAFjMYhqb/FYfJy0v
-	 dXWfzfK/Lf0um058eSLVdAB26KfpkBKExoeMchDpCd7wRmFwntFPW/OagXZRYN9TH+Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795878318;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eVMjLwC5yy9xhSWodj39EnH2Oatzv5HZmax4eE4RdCs=;
-	b=Zjk0IQczgS/J+9pNEPUZ6Ck1fHTYRO1I5afwDvJBlHOXBdazP4fR7378ZpX7YaCDiJ95
-	 cl8C9drtrtHDDzwxJZKiGkribc1SyjctrBA0Os+3HDA5vQx60y/gCunW8hxJ25x0zwL6O
-	 pyxERSnxbdgj+xVSb3EuEW9zV5QRCHNN+LgM6XG8Un3DhUAqo271ecFtFsQByGVP6wen2
-	 pWTcII8573GoJRqn14+zJoR8j3JolkB2ZMxPDFnDNITHXrGpJJkO4Jbv5oEoyOQjXaW3M
-	 /ch5kNyVR7+LNvN/v/PT2Oe83g3d5zgCSF7RjwI5E3mOSrFX9IMf65vIgzskQW/y8JA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fmg0Y5L7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE474606A330;
-	Sat, 28 Nov 2026 15:05:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fmg0Y5L7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795878318;
-	b=rExPnKdmZbhi+IEtF7tII3EjZWpg5WgV3hQRc6dUrFTv6f/doTVCyRi+BAyN0dckIz7/
-	 W/qivR8Yy1EmcS/OHBP0SXIRXX1Ph+DNaJSbK0K0Esp7yyEe1WGzQ01b3VRM8ZO+veukx
-	 f6kD6dpSwu3Yt0uA05sndjERFkJU7JN3VzhVDZQYf2wdKmKfPlTjrdiULXBMo5/CgB1NV
-	 WVgFtHE29FuqmJx7A0oi7PDi90wCIbutrDZVP02f9xIl+7QOYzEWyULHo4cJI0X83Zi8c
-	 /dCYfNN5aNKBkErt1NCaqxtGPeDYFvsTVSGahPWS9WGBc6chxrMqCyhleNLuyjX3Xhg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795878318;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eVMjLwC5yy9xhSWodj39EnH2Oatzv5HZmax4eE4RdCs=;
-	b=kEDuadxvyIZJSaFpeD3H2PJLdrl2FGOkpealm/IatT/cs7oaQ9lgqoZhYOFqsNwZ25TY
-	 vloFCLITvpf0uJjeoHfSThc4Gh3zs9UIvuYqbYRdxdLNyDwnfeJvVkJP2PAb9pObpeQr5
-	 6WdoXSGxCljV46nERGCVBwa+hteWvImbmjnRNncN/vythzCAev1z2c04I5R8RWzrzh3Ad
-	 Gl9gtlscnPets5gjxbz1P50gGEQPdUTnFcj2BCuzw6x+9RQXMuSjgPPj8N/hS6+fIhuOu
-	 4EDhpjJGUPDg3wLYfeDa0lix+/UBrr15B63y+cB7zpRgXss7sF4B28ikVwGsLcX+80g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795878428;
+	b=I9IDwkivY/bXpTmcHQn2l+5LNNRcA9nEQRzQ0vXbG30C7A2TiW+YK0/Gt0ZVBBu21s0f
+	 0L58SKycW9wmxt2LA4Pcx8Z+6np1hzvenItTd7tEvefFe9jCUIaFykg1KUVF+HJ6KlL5G
+	 cbRhwBKPsSpRV2QeZdLxqAk8Q6hTyqkM4HpMqWRsB5Big37k+M4F8w/Na6yQzCZ4iK8+n
+	 YTlNroBj+/kIdCUPzdcR+amml+JiSL/RjK+MsRDFu4HRjl5qNJYgi+lLS+kknunhfGCvX
+	 s2docj7HCKk+YwNaMLItS0Xhwdl95/3Qsx2We4A2Aa05PADcEyr5FfXfi7CkbsQ++Ww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795878428;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
+	b=wnLgBqnL3mFvZIZpwRo5+A1aXkHmCnXumxXqZiHFRSBmnWom8NGmnU2hT1018PEviDgA
+	 JyfJrgTuiyjchnkLKq6oJmbQaekck5k2ehNgwfUauFUJZtxFrgESlP0mVGdZNWhyrU5I+
+	 3DY48nLbNnwzOnPohxSHVhMZueiwXLbOFQy5cYnCQ4wiPCiL++povRaOJvimBBFMrmKPA
+	 UGW/w97m6I2x6pKfx919hFMf+H05n7Xh5if1WXJFh3NoFcgNkYdAtS00/c4WIukJu5wRi
+	 Kh4mmZ3g8jm0uREPvIgoK+XhDX/wYk94nVHoHH1Oi1mpPwn6B7lvAbZWH1o6C8yAJEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aDiuxX8W;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8EBC21F00898;
-	Sat, 28 Nov 2026 15:05:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795878318;
-	bh=eVMjLwC5yy9xhSWodj39EnH2Oatzv5HZmax4eE4RdCs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Fmg0Y5L7xaL3ksa8LDa54rd4IM5OKuJ506iFQt8G6H6cXom2X4hRmTuSPsvQ3xY5g
-	 tzJB/C5heynzB5m/ymZsO9yWRdfezQEa2svouYwidtnQbFl50mfQwk+aPGT+oKpC5e
-	 5SuULa2fey+9CJduWhuSQLXWgUnpmpQJ4UyUXhxEcV+ABqRKdvPfATtamM5RbM7yaa
-	 HelrVIXY6PtDeCxef/qSFu7uNFwphtPdjliNF6gDfVhXUJJsdqW3A7/lCczsMJBMkr
-	 54j6c986xPN3C7o25MtH/ZKK8rtOs3tzX3i/VRYokbIAwEht4ATt3Alsis7Zm/2iuS
-	 Qj6Ve2/vuNKuw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 214344E126;
-	Sat, 28 Nov 2026 15:05:07 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sat, 28 Nov 2026 10:05:08 -0500
-Subject: [PATCH net v3 2/2] net/smc: do not reuse the DMB of a nocopy
- device
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45CD606A326
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 15:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C45CD606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aDiuxX8W
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5188e4980fso585782066b.2
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 07:07:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795878426; x=1796483226; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
+        b=aDiuxX8W2+gteVCIUPG/FgvvNkM7Mmoj0rNnHSgJohxEqQJzvIbLfTx0PT3mHW/Y25
+         TGN/ChZmozRhlPn+B7zhaDuFTbXHvKf42CD6eJwr6loO/mR7PdYlwhxM993dIbsHCZBq
+         kdwmOqCAmLxRKMLOsaMEio51Dne5WhDXBU4hIKxLXALE0iajF2wAnqTIKZRppecVMIZA
+         hk3hpnONDCMiDFfVrV5ikOyIAdz7LZ9HerEyq2PLh2/814ahKeRlAns1VJKX8cJVZtoJ
+         pv1RtKe0VPbq46RR18/HFS16DxTZrxjXRXxKz9cqwX2Se56qKRqwk8Bj4kPX14r8cDt1
+         LWOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795878426; x=1796483226;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
+        b=CZDieAc34tnXvhNaWl8SHVJXWM2ALJ4F0Fd3r8z8W3/9bklaup4CydqqZHxHs5schg
+         R2dHGSSOrng2C4vtCYT0jehxd85XlzYqeu+yWAEJmoTp9Ei3MmBqtkzwuJSoOM38J0RM
+         G3Xv80AKrhA7FBL+ihyYDzIWyFKz1bK4zl9lcBYi0C9/OuloMCbjG32RykhJDZGHzFGn
+         01i8gURbjC1XlCdCKLpLufE6B+JDXOy9TmZdWR6ktq6o8+FxGVby9hSyccAgdawZpCRT
+         JTIEu4m7VzXzwXYn9Uz0UZs/kQtIzdPn7ihovETWeO0i3zTq+J2m3qrSV0FYx0esD5dd
+         JTpw==
+X-Gm-Message-State: APuU4Z+m56UoP5OSrVVkazNa3vWb+Thc1rYdrPhlLjaQkVBl0lRy8nbp
+	KmMAjP+jJ+qEpl3O82EtH2xljd2r9ROtXNtTUKA9fBG2q3/nHqTNkKRfbgiiShicEw==
+X-Gm-Gg: AZFdTZebhSHArEcVrQNDiIT9xHcl5a+sgQq1RUGA2tyx+bQkVbhSp8kGcY1Wmv7u+B4
+	tWT0RlA6sFm/pV3fGY34b1vZdx3GN1DjOzy4NXRvT0C56egpj0eDcta4tTC1sqN6OQ2CdDaiTuW
+	cyb5fRzh9lYKivMlBnxZ/W0CK5p7tYSXMg6VudeMCjzvZ6i/HT2KTR13/eExnyUvEZdnZcC7Fh5
+	aCE7Xt8GjwS2IodkEMZ37qlZmv8XTjf58MyDGLUnVEAjL7SJ1wT+VRSQFwqkzW8INDwzCyVwpcC
+	U0T24C4cqLFe54ySPCoW6Y2vO9/mINt9O2bKRcto7AF0xkcIjzuOiZe1cMaYanPs6nLrNeBbxx7
+	tBAGZ1MXszKi0AliEvjbWAT10ybX7Z0UmHzwqBbTqElYkOdCuLuCkOFJ5uHDWaRdJTBg53EdsYT
+	Qux0RHxxz+hWdxUjk8xc25AaePE0CChVwHNrgOlqLxN0MWT/VGVu1Ks7jPgfEubJvfWd46LDrTX
+	xQqKlSv9y3mZM7oGJN5wdtzcnNuwjbXdxtXkgqR+/4rTj5bQZKyp7FxewNtjQcAcrLoWJ6GEDZZ
+	4AHxrYfDM3/5hTbu/FH5SP5RF1igo472MHsIq9Ez/VAePQy+SVLVCm75cr7Fq3bBjdPwAzGsGL9
+	ZHw0fNJs6JDseLhKyDldGTxV9V4OyA3N/+P8A2qFAIrWD/BopiPQz6uopgaj8pqL8r3uGbXvAjU
+	IphYhZLRIjbk25BANYXFCaZWoivuAuyVtoy9ytZT6EAiFl4oGa2zw7wNfoNccnlQOp27wzAWce5
+	6Q0nkvLfah88bUloVhx+kFxMDwgFclNfYVjVK1g2vfyNCyyV9Q8luIAfQ1P34FfDWFYic20nDLy
+	9CKpeVoiFPMG6A==
+X-Received: by 2002:a17:906:f8d2:b0:c50:bf14:8eb1 with SMTP id a640c23a62f3a-c513a84d84emr1751678766b.14.1795878426093;
+        Sat, 28 Nov 2026 07:07:06 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm965372266b.37.2026.11.28.07.07.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 07:07:05 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: pabeni@redhat.com
+Cc: netdev@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	willemb@google.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	richardbgobert@gmail.com,
+	ecree.xilinx@gmail.com,
+	andy.moreton@amd.com,
+	alex.austin@amd.com,
+	linux-net-drivers@amd.com,
+	saeedm@nvidia.com,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	leon@kernel.org,
+	linux-rdma@vger.kernel.org,
+	alexei.starovoitov@gmail.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	martin.lau@linux.dev,
+	song@kernel.org,
+	yonghong.song@linux.dev,
+	jolsa@kernel.org,
+	emil@etsalapatis.com,
+	ihor.solodrai@linux.dev,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	izaiahsun@gmail.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v3 2/2] selftests: net: check TCP IP IDs across tunnels after GRO and GSO
+Date: Sat, 28 Nov 2026 16:07:08 +0100
+Message-ID: <20261128150708.2702219-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <e07adc3e-838a-4c46-a56c-eb47bb9e77f4@redhat.com>
+References: <cover.1795284858.git.julius@bairaktaris.de> <2f75527eb49d7d4ffec32a61fd7dd080673dc57f.1795284858.git.julius@bairaktaris.de> <e07adc3e-838a-4c46-a56c-eb47bb9e77f4@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,115 +146,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-b4-disp-2c190c90-v3-2-c566f64196c8@proton.me>
-References: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
-In-Reply-To: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
-To: Jakub Kicinski <kuba@kernel.org>, 
- "D. Wythe" <alibuda@linux.alibaba.com>, 
- Mahanta Jambigi <mjambigi@linux.ibm.com>, 
- "David S. Miller" <davem@davemloft.net>, 
- Sidraya Jayagond <sidraya@linux.ibm.com>, Paolo Abeni <pabeni@redhat.com>, 
- Eric Dumazet <edumazet@kernel.org>, 
- Alexandra Winter <wintera@linux.ibm.com>, 
- Dust Li <dust.li@linux.alibaba.com>
-Cc: Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
- Julian Ruess <julianr@linux.ibm.com>, netdev@vger.kernel.org, 
- linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>, 
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795878306; l=3021;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=TQSTuOnnPNT+E4GTIznojse1fg380ZEcVoDzWihFkbw=;
- b=lCXdXIdO2Bj2tC+ZzEAphy00w3wSe1I+HRG9QhlE99hsuc5QlOahk1x6xrcogaMxzfW9v8pIV
- 3VfpXs+4q+SALpbBey6NjmF0OuyQAn/fse3E/UNKWsuMv5YeYzAd/hh
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+On 11/26/26 10:51, Paolo Abeni wrote:
+> This test is very unstable:
+> https://netdev.bots.linux.dev/flakes.html?tn-needle=tcp-fixed
 
-With DMB nocopy (the dibs loopback device) the peer writes into the RMB
-through its own attachment, and it can attach late. smc_buf_unuse() puts
-the DMB back in the link group's pool with its token still registered
-while the old peer can still write to it: the next connection that takes
-it gets the old peer's CDCs, and a peer that attaches after the other
-end gave up lands in another connection's DMB.
+Every failing run reports missing segments; no ID check failed. The
+receiver read a plain AF_PACKET socket with the default receive buffer,
+and packet_rcv() dropped the frames that no longer fit when a burst
+arrived while the receiver was not scheduled. v4 reads a PACKET_RX_RING
+with room for all frames of a case and fails the case if the socket
+drops a frame:
+https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
 
-Unregister a nocopy DMB when the connection ends instead of pooling it:
-the next connection gets a new DMB and token, a peer still attached
-keeps the old one until it detaches, and a later attach fails. When the
-link group is off its list smc_conn_free() skips smc_buf_unuse() and the
-link group's free unregisters the DMB: clear conn->rmb_desc there, or a
-retried connect() that cannot allocate its RMB unlinks and frees the
-stale descriptor. Devices without nocopy keep their pool.
+pw-bot: cr
 
-Fixes: ae2be35cbed2 ("net/smc: {at|de}tach sndbuf to peer DMB if supported")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
- net/smc/smc_core.c | 27 +++++++++++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
-
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a3164201c142..509fc4c17bb8 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -1243,6 +1243,22 @@ static void smcd_buf_detach(struct smc_connection *conn)
- 	kfree(buf_desc);
- }
- 
-+/* With DMB nocopy the peer writes into the RMB through its own
-+ * attachment, which can outlive this connection: unregister the DMB
-+ * instead of pooling it, so the next connection gets a new one.
-+ */
-+static void smcd_rmb_drop(struct smc_connection *conn,
-+			  struct smc_link_group *lgr)
-+{
-+	struct smc_buf_desc *rmb_desc = conn->rmb_desc;
-+
-+	down_write(&lgr->rmbs_lock);
-+	smc_lgr_buf_list_del(lgr, true, rmb_desc);
-+	up_write(&lgr->rmbs_lock);
-+	WRITE_ONCE(conn->rmb_desc, NULL);
-+	smc_buf_free(lgr, true, rmb_desc);
-+}
-+
- static void smc_buf_unuse(struct smc_connection *conn,
- 			  struct smc_link_group *lgr)
- {
-@@ -1266,8 +1282,13 @@ static void smc_buf_unuse(struct smc_connection *conn,
- 			smcr_buf_unuse(conn->rmb_desc, true, lgr);
- 		} else {
- 			bufsize += sizeof(struct smcd_cdc_msg);
--			memzero_explicit(conn->rmb_desc->cpu_addr, bufsize);
--			WRITE_ONCE(conn->rmb_desc->used, 0);
-+			if (smc_ism_support_dmb_nocopy(lgr->smcd)) {
-+				smcd_rmb_drop(conn, lgr);
-+			} else {
-+				memzero_explicit(conn->rmb_desc->cpu_addr,
-+						 bufsize);
-+				WRITE_ONCE(conn->rmb_desc->used, 0);
-+			}
- 		}
- 		SMC_STAT_RMB_SIZE(smc, is_smcd, true, false, bufsize);
- 	}
-@@ -1306,6 +1327,8 @@ void smc_conn_free(struct smc_connection *conn)
- 	 */
- 	if (!list_empty(&lgr->list))
- 		smc_buf_unuse(conn, lgr); /* allow buffer reuse */
-+	else if (lgr->is_smcd && smc_ism_support_dmb_nocopy(lgr->smcd))
-+		WRITE_ONCE(conn->rmb_desc, NULL); /* freed with the lgr */
- 	smc_lgr_unregister_conn(conn);
- 
- 	if (!lgr->conns_num)
-
--- 
-2.56.1
-
-
+Julius
