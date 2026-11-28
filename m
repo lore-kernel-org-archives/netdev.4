@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795880349;
-	b=gUq4EZEgYKApTpOy2BS4+x6q/+I7QvfmEG7Mh1ZxL/iopdg/v/xXvRYO86YfJA4mN69B
-	 /ZGJuteAkmseHrVMQcmoYB/bzAsMWQ3lfL+x+0Ux3k2sc/5ycvTnl60PFT/UEJuhL1z9S
-	 AszHlxWBquG+ciLWj/fw4PzX/SlzURuSssEghFNenRp/pfKIR3RmAIdk6Zr944fIdea3/
-	 xGXJnWseIVMLrDnFPkDlPyrsSt4EAd/Ec3xOg05BnkhEZZUCcL2wzLbYd3m4+mvskZ1lb
-	 wIhAjHZthSLWx90bXR9BgUBx4ls5wwQsG4MNIGLskvxVo9zInYZHVr4/lQGNmhYdw2w==
+	t=1795880354;
+	b=hgK3S6+nRfuXbBgPIHvwDEhQwe94zWU9yOvKIYYYvFuN3+WCDQaxEsMU6EljHp0L7hc3
+	 wuWv44KWo7GP/Ffs2IEyznhEepadVq5XgLvPzp1vwlgrH12T9X1th4K3Qd1OHPa3iwSRx
+	 20582TYrhgJo1lXHhryfRIStTz5Dh+WXAWt2Yy3twQnmWQoxf1+dQ8RkH4y6/ktkVMBCo
+	 qnSsnBK1aGdL4LAwZkmlOjbybNltvAXRX7oAvBhXSxeJupbKeg8EyHX3Y/9Ex9S4RAyvE
+	 91Lo2NoZ2Bhdkbj5CxYS9LDKGhGvhHUhUJcny671NBd3JtGhbgH68G+qoC9e0JZFu0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795880349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795880354;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=LShtitvz7DRRsTeVyGIjUpCoy6XLU9LzpKYb3S4c5x0=;
-	b=IvY4+TvDMZnQ5RzmsiAT3LKGEr9qyYt1MykcGubzG2LRE8HNSzSVVH/BszUW+c7mqtx9
-	 hosoS0fmWFRqx04i6nZhOm9N2jH8/Idv2XMcquW+yhOKoUSNUy6PvLxwI9USn8fq7hLVv
-	 77z1L0lnNVXFHlK33zZ9ShU1saeUChQvLXdKlTwUPM7n711VM5MTlr2KdhPKK9cLe3x4a
-	 x6xog1SbrgsYtUQQnY7jVm7CGCLdcpccazgzPUA637LfEka+mgvGTz0F0RoNoSbMi1AGE
-	 RbwJeQtU8oZL7XujPTPyR1Zvz88YTl1hsmnzjWQQ3u6yRJ+tqTdwl+HGZhf4iBQp/ug==
+	bh=zQHw7mVK7LKItLxkJA+wMTqy3m4hU8qfrN4Udx4CmcE=;
+	b=saJu+cgMVASkPryVYQrKjY36Zc+WeLluUm6KlkZlFk0Pr8qyELA49LPQj6ZF+fqxmxrb
+	 knJDDm0fA/MqhZ9HDUhSk4KZZnQw3a0hA5iXK9Es3BUs3Jsfya5/V1oHqYWK9Nyx2bpnJ
+	 QFdwOMZBb8JDmKJK1QkZpisDO6IbzvnS0Xb7ALQLqj5awrYzBDRImSGjawuaOG2UGoP3C
+	 QISw0jPGgoqTn0MvYioc/6qYgRtzS3m/6EXkj94x3WifOlCQjoDBtlAnr/3LrdVyKVpB0
+	 1xoj88v1n9/amTuWjzW9lANmuX/GbCTAJ9n9siA29jlxCbBsJaTeY3DzI1MGgWAoO/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGuT6NUG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKZFlm+B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF0F606A32C;
-	Sat, 28 Nov 2026 15:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202CF606A336
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 15:39:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGuT6NUG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E1E1F00893;
-	Sat, 28 Nov 2026 15:39:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKZFlm+B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85DE31F00927;
+	Sat, 28 Nov 2026 15:39:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795880349;
-	bh=LShtitvz7DRRsTeVyGIjUpCoy6XLU9LzpKYb3S4c5x0=;
+	s=k20260515; t=1795880353;
+	bh=zQHw7mVK7LKItLxkJA+wMTqy3m4hU8qfrN4Udx4CmcE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EGuT6NUGO5FCeAjYFWE5zDDrS46diaMjUQmPrYMgee1ztUNv7HzCH2/hu4MjIoPTi
-	 /TvR5m7v5+97FyuTamoca18j8dQHZPRTgoACUxO0XeYCIKwOpdCZ/C7KDpRxt4g8aM
-	 G1d68NM/jcvbCsCPgpSHaqrbvjQa1R1LppdxXAvO35hTg4kCOWtrpyJZ1gBCV2EFo7
-	 J5nUEvIr1+1B8h4gTaa1ZpnB5Dcgoa1QL+KNYZqCg6px0D+ND1KAP3inxz3gsER0Wv
-	 zLaCWevGfD5ZcqMlXbarweKW+d4w6BfNa4h6hp90dnU87yOEOYr53AQzoXoTGS7Qmq
-	 zwsdGlM/AmodQ==
-Subject: Re: [PATCH v3 2/3] net: atlantic: AQC113: Limit multicast filters to
- available slots
+	b=aKZFlm+BPZhFHX5UOSYsDp/Nyn8MnJzdSBn9/gSo1FCQaQEJ5ntlqFapLeG3rCQru
+	 QaLPbNUqLIuvQfD5YwbAPf+3Uxpmn3/EkK1qS3w1r8DoNbur1mJY594fqv/pEsOvw9
+	 nYjGP8Q7vMpVAPsUKtIYxILeXRymIcFApDuv41BdevsIDf4bL08bDPdqJl3S4l7zt+
+	 afKjwX1+Ah4WWC9xDZbXVA3wTWZNO43ua5zK32EQG92WVrulPXMwO7M+BfznMgVyFN
+	 F9C2TCpdnkChMz9nTym3qrUKY6qPgQKicZjFqpv6gBgCDWYIw0GuiBZh5hGfIL4fkg
+	 6dn5Dyx5rxXsA==
+Subject: Re: [PATCH net-next v2 1/3] net: qualcomm: rmnet: recheck the
+ aggregate after flushing it
 From: netdev-bot+sashiko@kernel.org
-To: j@jannau.net
-Cc: sukhdeeps@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 15:39:08 +0000
-Message-ID: <179588034859.3135.5963966861559896048@kernel.org>
-In-Reply-To: <20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-2-b5efbc124dcc@jannau.net>
-References: <20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-2-b5efbc124dcc@jannau.net>
+To: antonio@mandelbit.com
+Cc: netdev@vger.kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com,
+ sean.tranchetti@oss.qualcomm.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, dnlplm@gmail.com,
+ koen.vandeputte@citymesh.com, Jeremy.Jean@oss.cyber.gouv.fr
+Date: Sat, 28 Nov 2026 15:39:12 +0000
+Message-ID: <179588035206.3135.9208603226356983404@kernel.org>
+In-Reply-To: <20261127150827.785753-2-antonio@mandelbit.com>
+References: <20261127150827.785753-2-antonio@mandelbit.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,100 +76,113 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new helper hw_atl2_get_multicast_address_max() returns
-  `min(priv->l2_filter_count - 1, AQ_HW_MULTICAST_ADDRESS_MAX)`.
+- [Medium] In rmnet_map_tx_aggregate()
+  (drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c), the retry path…
+- [Medium] In rmnet_map_tx_aggregate()
+  (drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c), the flush-and-…
 
 --
 
-net: atlantic: AQC113: Limit multicast filters to available slots
+net: qualcomm: rmnet: recheck the aggregate after flushing it
 
-This adds a hw_get_multicast_address_max() hw op. With it,
-aq_nic_set_multicast_list() can fall back to IFF_PROMISC or IFF_ALLMULTI
-based on how many L2 filter slots the firmware really provides. hw_atl2
-takes the value from the firmware-reported l2_filter_count, and the bounds
-check in hw_atl2_hw_multicast_list_set() now uses l2_filter_count too.
+This commit moves the new_packet label in rmnet_map_tx_aggregate() so that
+it sits before the skbagg_head check. When the pending aggregate is flushed
+with agg_lock dropped, the retry now sees any aggregate another CPU started
+in the meantime. Before, that aggregate could be overwritten and leaked.
 
-> diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-> index 25dd7150aaaf2..0b5a5bc420e92 100644
-> --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-> +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-> @@ -777,7 +777,7 @@ static int hw_atl2_hw_multicast_list_set(struct aq_hw_s *self,
->  	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
->  	int err = 0;
+> diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+> index 7ee2bc33433f6..048a6a35ea28f 100644
+> --- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+> +++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c
+> @@ -597,11 +597,11 @@ unsigned int rmnet_map_tx_aggregate(struct sk_buff *skb, struct rmnet_port *port
+>  	memcpy(&last, &port->agg_last, sizeof(struct timespec64));
+>  	ktime_get_real_ts64(&port->agg_last);
 >  
-> -	if (count > (HW_ATL2_MAC_MAX - HW_ATL2_MAC_MIN)) {
-> +	if (count > (priv->l2_filter_count - 1)) {
->  		err = -EBADRQC;
->  		goto err_exit;
->  	}
-
-[ ... ]
-
-> @@ -1602,6 +1602,14 @@ static int hw_atl2_hw_vlan_ctrl(struct aq_hw_s *self, bool enable)
->  	return aq_hw_err_from_flags(self);
->  }
->  
-> +static unsigned int hw_atl2_get_multicast_address_max(struct aq_hw_s *self)
-> +{
-> +	struct hw_atl2_priv *priv = self->priv;
-> +
-> +	return min_t(unsigned int, priv->l2_filter_count - 1,
-> +		     AQ_HW_MULTICAST_ADDRESS_MAX);
-> +}
+> +new_packet:
 
 [Severity: Medium]
-Should this helper also account for the firmware base index?
-hw_atl2_hw_multicast_list_set() writes slots starting at
-l2_filters_base_index + 1. Neither this helper nor the new check above
-limits the count to the part of the HW_ATL2_MAC_MAX (38) entry bank that
-sits above that base.
+With the label here, the retry can reach the existing-aggregate branch
+holding an aggregate that another CPU created while agg_lock was dropped.
+Are the timestamps still valid at that point?
 
-hw_atl2_utils_get_filter_caps() checks the two firmware values separately:
+port->agg_last is refreshed only once, at function entry, above the label.
+Consider this sequence:
 
-    priv->l2_filters_base_index = filter_caps.l2_filters_base_index;
-    if (priv->l2_filters_base_index >= HW_ATL2_MAC_MAX)
-        priv->l2_filters_base_index = HW_ATL2_MAC_UC;
-    priv->l2_filter_count = filter_caps.l2_filter_count;
-    if (priv->l2_filter_count < 1 || priv->l2_filter_count > HW_ATL2_MAC_MAX)
-        priv->l2_filter_count = HW_ATL2_MAC_MAX - priv->l2_filters_base_index;
+CPU A
+  rmnet_map_tx_aggregate()
+    flushes the aggregate, spin_unlock_bh(&port->agg_lock)
 
-This means firmware caps such as base=9 and count=38 are accepted. With
-those values:
+CPU B
+  rmnet_map_tx_aggregate()
+    ktime_get_real_ts64(&port->agg_last);   /* tB */
+    port->skbagg_head = skb_copy_expand(...);
+    ktime_get_real_ts64(&port->agg_time);   /* tB' > tB */
 
-  - this helper returns 32
-  - aq_nic_set_multicast_list() can pass 32 addresses
-  - the count > 37 check in hw_atl2_hw_multicast_list_set() passes
+CPU A
+    spin_lock_bh(&port->agg_lock);
+    goto new_packet;
+    ...
+    diff = timespec64_sub(port->agg_last, port->agg_time);
 
-The loop then writes the DA LSW/MSW, tag and enable registers at
-base_location + i, which covers slots 10 to 41. Slots 38 to 41 are past the
-L2 unicast filter bank that hw_atl2_hw_init() initialises.
+Here diff is tB - tB', which is negative. set_normalized_timespec64() turns
+it into tv_sec = -1 and tv_nsec close to 1e9. For any time_nsec under about
+one second, that makes this check true:
 
-HW_ATL_RPFL2UC_DAFLSW_ADR(f) is 0x5110 + f * 8. So slot 40 maps to 0x5250,
-which is HW_ATL_RPFL2MC_ENF_ADR(0), and slot 41 maps to ENF_ADR(2) and
-ENF_ADR(3).
+	if (diff.tv_sec > 0 || diff.tv_nsec > port->egress_agg_params.time_nsec ||
 
-Can this overwrite the L2 multicast filter registers? The Apple values
-(9 + 29) add up to exactly 38, so this only happens with firmware that
-reports base + count > 38.
+Would CPU B's new aggregate then be flushed as soon as CPU A's skb is
+appended, while it holds only two packets?
 
-The later patch in this series, "net: atlantic: AQC113: Fix
-hw_atl2_hw_packet_filter_set for L2 filter base index > 0", sizes the same
-slot range like this:
+The !skbagg_head branch has a similar problem on retry. It compares
+port->agg_last against CPU A's entry-time last, and another CPU may have
+changed agg_last in the meantime.
 
-    min_t(unsigned int, HW_ATL2_MAC_MAX - base_location,
-          priv->l2_filter_count - 1);
+Could the label go before the memcpy(&last, ...) and
+ktime_get_real_ts64(&port->agg_last) pair, so the timestamps are refreshed
+on each retry?
 
-At the end of the series, three places therefore use different slot
-counts:
+>  	if (!port->skbagg_head) {
+>  		/* Check to see if we should agg first. If the traffic is very
+>  		 * sparse, don't aggregate.
+>  		 */
+> -new_packet:
 
-  - this helper
-  - the check in hw_atl2_hw_multicast_list_set()
-  - the loop in hw_atl2_hw_packet_filter_set()
+[Severity: Medium]
+Does the flush-and-retry path now become a loop with no bound?
 
-Could the helper and the check both use the same limit?
+Before this patch, goto new_packet jumped into the body of
+if (!port->skbagg_head), so there was at most one retry. Now each retry
+runs the full check again, and this branch in rmnet_map_tx_aggregate() can
+be taken again:
 
-    min(HW_ATL2_MAC_MAX - (l2_filters_base_index + 1),
-        l2_filter_count - 1, AQ_HW_MULTICAST_ADDRESS_MAX)
+	if (port->skbagg_head->len >= port->egress_agg_params.bytes ||
+	    skb->len > port->egress_agg_params.bytes - port->skbagg_head->len) {
+		agg_skb = port->skbagg_head;
+		reset_aggr_params(port);
+		spin_unlock_bh(&port->agg_lock);
+		hrtimer_cancel(&port->hrtimer);
+		rmnet_send_skb(port, agg_skb);
+		spin_lock_bh(&port->agg_lock);
+		goto new_packet;
+	}
+
+Each pass drops agg_lock and transmits through rmnet_send_skb(). In that
+window, other CPUs sending through other lltx vnds on the same port can
+start a new aggregate.
+
+Take a large skb, for example 4000 bytes with tx-aggr-max-bytes 4096. It
+fails the fit check against any head larger than 96 bytes. Could one sender
+then keep flushing other CPUs' aggregates for as long as they keep sending?
+All of this runs in the ndo_start_xmit path with BH disabled, and the
+sender's own skb never gets queued.
+
+Would it help to bound this? For example, the skb could be sent through
+no_aggr, or only one retry could be allowed if the skb still does not fit
+after a flush.
+
+>  		diff = timespec64_sub(port->agg_last, last);
+>  		size = port->egress_agg_params.bytes;
+>
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-0-b5efbc124dcc%40jannau.net
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127150827.785753-1-antonio%40mandelbit.com
