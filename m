@@ -1,61 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894047;
-	b=o7L8xi/Xp4NqQnBeu9SCZFlFHZUJdyeGkjveif/EhEUB5WWfQq4YeU9XwUqBw76hAqg3
-	 GjInCn8WlGhDzBmfiQZ/n7FjlwV/m177xFtog+cmVUTbIDt35+kA0drkQzaYmJvYF0xZe
-	 yik/B549VCn/wF2lfCg7+F3BxOEtGDpkGRDoYLsK+pOAL27h2atuiUavRS8NFxe05uMf1
-	 kFLVTe1tp9XHviIhO4aEe6hLFjVUAx+TQ0q4/1V/pX4k9kwsy6vxlaYuYFsE9QEp5RauA
-	 f/fmPpic5JGNsoAZ41XCCNGjRomytlsS9yE0ijlsRZFBOUggV9XEFLo7+t0nyhF+7gQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894047;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cSAHE0gyoRNVfJW+r1yI7115HXK85PiC4X6/NSih0es=;
-	b=O+VFpWcfg7eS5kBZbiNpMNx4n0YGDI97cRuXMhpSKZumEbC58BdRfkO7ff3jYWy3cnIS
-	 RF6jiIt8miUEb2mUKx3SptJSsQ+2vC5VM40minwdCEtaVxOJj2ZI9Nc8ziGrXXm+lAP/0
-	 w+e0eUiJrUNH+EYmxGxyf5x8cct2luiy4VnDktT7UrEznuRiumy0gv0tQf6UVhsbflKGa
-	 PQLYTDVRQLXuGaNbe1TRn8dDhq9lfIdwoeIGc3RQ6xo6RJbraj2uyckZFC2VmpBkyw1p1
-	 dxSJzjNgs5cAOMbF2FtiOlT8WOBsuJ3gPDhpASX6i2YdmggbdGa352UpKuquM/Umy4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nV9V/Miw";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795895264;
+	b=c0Ebb5n83ywRQ4elBewLkBIdfkzRD0sVidj8HOwf8yMHIwcdAcLuSX/UzFO846+KcYgz
+	 /Ea1G54tcNetsdR/33nFbdrhaY7pE7y6hwlBS9bVlyV1oLq8Gh/2yAcoT3perVYtvKbXR
+	 KBp01y5ebULWCrJxFvMnyx9kaNIZs503En4FNwHd5hO48/KC9X0lIrAVd//uHIefku8G+
+	 GknqI1XfHNSuU+h9VjaadK+NTrvz9xuJqYn7HmZ5u/LF9JU4eHGbf/9WT8tPC2BqCgY7e
+	 5DkBvdK3L/OStQFfoWzE22940LmYhKqLB+/QAw8okXF8b+zWXD0RjCmTlcV/DiTqSLA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795895264;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=h17erE1NlYUVyjw43bVkP/xzds6A0rvUe3RqMRwfUWY=;
+	b=NKcFwkTVFvhhZYWaNt+4I4z5+0aTGfACZYERgm8GXh73DDqVeTHJNezkt7hNU75/Ln6U
+	 Gbb25qd1CsFcjcVQmH+Yl62dRQg/IPoNqEU3w6HCLOHLudwzGq0He2l9aBDC7+mdEyWSE
+	 4WtZhN7iG/wWLfxUU8yHO2k6LWtjin/0ne/h7bvKKwEAIUgnHiL//ePC3tfyv9bTaekb1
+	 NvkxIm+2HAdDaT2+eqGx+j2QosqSze7iQNVV0Yd7FSnoeBESplelu8Uck9C+vqTOCbpt1
+	 K+gc+yG73bA5mqc1xJg7nozFvvSOicCoSusY8EPqddlc8TP+pwtb6iADpBMTVZUM1QA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nMndaBAB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.24
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011024.outbound.protection.outlook.com [52.101.62.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB7A606A31C;
-	Sat, 28 Nov 2026 19:27:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D2A606A31C;
+	Sat, 28 Nov 2026 19:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D2A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV9V/Miw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996691F000C1;
-	Sat, 28 Nov 2026 19:27:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795894047;
-	bh=cSAHE0gyoRNVfJW+r1yI7115HXK85PiC4X6/NSih0es=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nV9V/Miw6pC8HqtLOivkTHaWc/+ojNKhl76qfoyRrEho7vt6Leyy9Iz7gL6i4G1OC
-	 +py/2LFyquTv/0mwJcGLN+/KN1vf/KesJ/hP2cbs1xGA/dvgUTDIEldvASRi0VnaRY
-	 gIrKrWDMOIPNhvU5hjj8XviAmBI9gI+KZTqH03FlmHqmyLobSZswf6qK9b6WGVrmq3
-	 il7R+mi87mW6KlxUQE1xmzrW2r8xurqCRdtUgs0qaPGpzBXEmjdfb8H+3IYocbbxew
-	 kFKeUgkhLj3iWiM7QNx6IVE9Kic2xS4YkeIpmC68KCCxMppJXJSQgTitrVbOM4n2/0
-	 vx6ODWo8OObng==
-Subject:
- Re: [PATCH net v2] can: j1939: reject an out-of-range data packet offset
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: robin@protonic.nl, o.rempel@pengutronix.de, socketcan@hartkopp.net,
- mkl@pengutronix.de, linux-can@vger.kernel.org, netdev@vger.kernel.org,
- kernel@pengutronix.de, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 19:27:26 +0000
-Message-ID: <179589404616.3135.8619866704479644293@kernel.org>
-In-Reply-To: <20261124181757.638280-1-piyus@iiitd.ac.in>
-References: <20261124181757.638280-1-piyus@iiitd.ac.in>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nMndaBAB
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GsklkQyRV+m41povyqVgfzzzkaQdntXD73zboSCSSbyavaSZpK4/iWKFnIdIhxjQJMzt90QzQjEsMfR7rm1MKTYTEsDkX8wJ10tx1aUG2wpzTFm6KEZAZbKtzx0AbauzeXydNDphdYNLb3pDep8eSzgbMkiLRcBQ8/vJGPiGMGgBZ/YEeWcy97F++u0ae6kI1KqXSbNlnUvjTrvSPQWJJWFxoZb8hP0MNFCUvXYvIiK+XWBxSxExNGsNfs93NfmZJvXFFoGInRMycPROPMeYVrXFb9k3KfuevPd8Rs6WgFDs3t+aq2HGOQANQgjRakyWj2gGTm6Jr7h9nJuP1EWoiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=h17erE1NlYUVyjw43bVkP/xzds6A0rvUe3RqMRwfUWY=;
+ b=wMP7GTb0DGGGOhBByDqFKDBpBQsHvWobF7BPFbNY/ZyS6czdp68Y7eqlnk0L6heNYt9NnoUPEn0WeTQ5mk/ee9cjZZ85/BmTSsb6ygbFA8orPrQXNcopMGHveRZPRNVoPYUdxfMp/AiH1N6vlH86ChTbCI53FVPmwN9V1CTREpcFG9iy8xNXdL836beRhFf23T6yqOkNJ3HKLGeJnmTscFYc/7i+7wDxAMhY5RmGqf4Jo8DU6VJxvaIUVHAFQu71ILjiqwNMIitf8aqFtdL7IjFOQeCSQUFFLXOKkB/vedDWzxIS0Fko1SLueyMdOwDRWA8k+J1V4blvQPcw4zvPgA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=h17erE1NlYUVyjw43bVkP/xzds6A0rvUe3RqMRwfUWY=;
+ b=nMndaBABg+6KO5km/tbnZTUJkHz6H74gBnJvUupwv442bMzQ4Gs3veWNC8Ur7FPpjALytlz6GTR559jcV1olXCXRmyOD0nVN5OGNSKiJfJvhNt58Rpw4bUtkggUQfZtLlyRP3k/JOFExqAwgb4NKTm7PjZxJ3W5O94sfI0h7rc+4qVFk/3eoHdBiL8LNa3mgIjOz/nHC8+kEvJvOLNsj3o3eiwr8qf8kxwnVkvLIkob8MBs3soKC51HESadN5DiO41sB8idQCP4jDeOt0vvCpGTXGxNShWXk6th62qIauDJM1oj0gWfvJj9AxAwxUM/InfwWq7ljIuf3ITRRb9ZAfw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5873.namprd12.prod.outlook.com (2603:10b6:208:395::20)
+ by LV2PR12MB5773.namprd12.prod.outlook.com (2603:10b6:408:17b::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sat, 28 Nov
+ 2026 19:47:29 +0000
+Received: from BL1PR12MB5873.namprd12.prod.outlook.com
+ ([fe80::e8aa:dc7d:992f:93df]) by BL1PR12MB5873.namprd12.prod.outlook.com
+ ([fe80::e8aa:dc7d:992f:93df%4]) with mapi id 15.21.0662.007; Sat, 28 Nov 2026
+ 19:47:29 +0000
+Message-ID: <3f6fd2a9-e343-45e9-9311-d9c1f8a81c0a@nvidia.com>
+Date: Sat, 28 Nov 2026 21:47:22 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/mlx5: HWS, fix action STE double free on rule
+ update
+To: netdev-bot+sashiko@kernel.org, acassen@corp.free.fr
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, moshe@nvidia.com,
+ vdogaru@nvidia.com, netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+References: <20261123221310.4045513-1-acassen@corp.free.fr>
+ <179556046979.3135.2314506196260150359@kernel.org>
+Content-Language: en-US
+From: Yevgeny Kliteynik <kliteyn@nvidia.com>
+In-Reply-To: <179556046979.3135.2314506196260150359@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TL0P290CA0005.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::16) To BL1PR12MB5873.namprd12.prod.outlook.com
+ (2603:10b6:208:395::20)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,177 +101,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5873:EE_|LV2PR12MB5773:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7b5b9c54-a0a2-48ad-79d8-08df4d886f33
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|7416014|23010399003|1800799024|376014|10067099003|56012099006|261026121527099003|261022113327099003|261022075727099003|261026140227099003|261022105027099003|261021123027099003|261028144727099003|22082099003|18002099003|11063799006|4143699003|261009223027099003|41080700001;
+X-Microsoft-Antispam-Message-Info:
+	pIxUGUJIhU5hQgY1ofuYa+vGw3k24LiYMDTk65g+fH5h1HlY1aZ01iGKZiZ/WVjseL5ZRat9Zqcf/IPsRrY7k8TxrdE9CjSSUiqAICUf1vB3lkrNht8G9MSZ04Du+ge57n09IsbpGo92D8QaXZMQPo0ArpCMtjf+ZXDgapUMrNtAqR8WoBX9hKlioXlP7Yu0HaR/Zrn6CuWi6WVMJpHE7vndlbOYfqskeqcpiphiPIPztSAGk7c9aBVKSaefBF6cP4gGZQW6eKpzOJ37aWn5gCBSj6ykq28XMLQEzw8EqFKXYkUafYlBe2f3L+/Wt31O2A5D0eYhdYur5W4Zc84NN4r1RsB6ztXHjntOeSTg93+ac0NL2cNvr/SY3hOXg0U0JvtEspBqPSRqQhmHnU8D6rMMLiAL0LyVmr110TQrk68khnYnTyw6h5mHvJN0w16I7pO+OdhOXcYY0fkyAqw3RfSZNJ0/4c2y0p7jXM46ETCWxVUyZbts9QHOtY2VAvd8GQQJtgD3+vp3wwbuv3JYGc7pniixDOaYBeSldAcAmJjaTyB6Csw55rXCXG2z+/QmFMF8WE5Qp/0FpuHFCWOP0AaeFP7Ic5IX5yvCx0+Vmuqu/hiLbdFA4hXWBCGuq57nJUInEOumwbewZVz7WPqLpH9xQE/71LC5beDaxbxRIIKYND1Qpw+qQU/bxto5AjDf+BQ/uN6IGl4bzQQqRO1+ug==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261026121527099003)(261022113327099003)(261022075727099003)(261026140227099003)(261022105027099003)(261021123027099003)(261028144727099003)(22082099003)(18002099003)(11063799006)(4143699003)(261009223027099003)(41080700001);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MHpGbzNUNnMwM0wrTmZDR1I2ei9haU5vcGtFdGIvU1g4WnlrcEtXVlAyMG1J?=
+ =?utf-8?B?SWRuNmtlaFNCQjRhZkxhSXFzbm1CTDdKM29UQ3FGV3RhZlFuUGJ3TDA4ZUt4?=
+ =?utf-8?B?YTVwb0dRUDFKTUYrWHl6Z2w3bllQaWpkL1JVVk9hNm8xejFjWTF2eVZxcUZV?=
+ =?utf-8?B?bGs4SnJUMUM3Y3k4NU9uWlU1b2g4YkpsVDdIQ29UQTZlQ0JWRWJTYmJ4UUIr?=
+ =?utf-8?B?a1VSakx0VHlrQjRzNE84V3pxVkpGNWxqWjVzcC8xKzBmTkRIMUNKUU5CVlZO?=
+ =?utf-8?B?WE5aaWJkcmswWnVHaDJjZSt3cThMUDNzTTk2ZnhnSzJHdUpDcHB3VDVkaEFL?=
+ =?utf-8?B?M1JiTTI4ZTllTnZ0NUI2eFl0N05QWjI4QWJWL2hjQlhxbHlaVjV2cDBDZGJh?=
+ =?utf-8?B?b29OMkNneVhPYWZYSjFSVld3WmVveEkza2RNOUhlTy9FQUF2V0s2K25wZWlY?=
+ =?utf-8?B?OGtaOVowcnF6VDJnUnVjdkFSSnBzY2FOWjBCWkVna3hYVjczRTRXekMzRTA5?=
+ =?utf-8?B?R1Zxd3BKVTg5a2FVN2tRWllOZHFuUDkvZS9hdEo4dXUrdmJnRUowZXFueHh6?=
+ =?utf-8?B?eWo0ZDNQN2NMdG93MW5zR2tYSXlCLzN1LzNBc0hYSDljWVlSM3BsTnNxdVEv?=
+ =?utf-8?B?ZFphaDdFYlRublQ5V2hYeUkwV3NqLzBrcVhlZVRhQytDOHI5cHh6YUNIMTZl?=
+ =?utf-8?B?RVVwaGs2Q2diMWRIR213RnNhY2xFQk5nU0orTExQWDBqNlVOK3NJQ1RDSmVD?=
+ =?utf-8?B?ZWMxenE5cEVYM3FReWJpNEgzYURFTlNQYVE1ckRORnBEcEpsMWh4eDc0M0FP?=
+ =?utf-8?B?VXdIRnNPYTlqUTlmV3YvNHBIWEd0Y3YyVjl0a1pYQTBjN3k1dVRIL0tTUFcx?=
+ =?utf-8?B?alpTWDA3aE9FWlFUejZ4Tk1YYTc0aytTSlhKSFBJSDBiNFFJOEFibjVVZGJm?=
+ =?utf-8?B?VG5PMmpyUGF3Z3lHK2pHVU1idDVON05IV09qM2VpdkZOcFRXdmNvbkVSWlVY?=
+ =?utf-8?B?R3pvMW1VZFphVm56NVpWd2JkbGNYQWRiMDJoL1hsNHEwQTdsR3ptMFk1cXJm?=
+ =?utf-8?B?Y2MxN1dMSmZ6YU9WWEtPZlNNbEdacXV2TkZYTktQUjBSZk5LOVBRMy9vOTZI?=
+ =?utf-8?B?TTVDTXd1WmE5ekVBWUJjYzFnYitSYWJZck9TZ3Bab3VuQWFGeElqN1ViN09C?=
+ =?utf-8?B?M1ZEV2pUOG1YZ0FaTDVBYnBWNjRRcW40RTB1TktNUlBvbzh5Wk0yejZ4VjI4?=
+ =?utf-8?B?Wkoya0g1UUFuZ0Jsb2pYdjBjaG9LU1hnQURxQkV2dUMrMWVjM2JSNTFJc0xx?=
+ =?utf-8?B?NjdLbVM4SFJNVlJFcDZ0YXJuWXdMSldaK3J4eVFGVmxrcGUrZjRtam9LUUov?=
+ =?utf-8?B?bFdqbHRyTEhQZnBEWVpnM2RQK1Z3TjZVOWtCKy9EZ09lNWdNKzc2WS83cElh?=
+ =?utf-8?B?Nk9qWGRLTys4ZGlVUUZMekxDVWwzRDFFM2l2VFpZMWFrVFhRaHcxZUZqaTB6?=
+ =?utf-8?B?b2RDY3hHdnhFUGQxZkNOeXZYU05oMHJ6K3NIQVBxU1pqb3pRT3N3OUxWQlBh?=
+ =?utf-8?B?Snk4TVFFMEVneDNaOWtCQ09IYnM3NVNHUFhUbzJFSmpEME5iNVJ6UHNXUVBs?=
+ =?utf-8?B?UjBSYzRQTzhieXdabEYvTEF6RjVaenAvWTdSSG94NXpGWG1rTWtKdzUvc0ZT?=
+ =?utf-8?B?bHdOS0FmNktsRms1eGVoWlhwamlINEFDTWxGNlVUeGdjNVFEcytNQlVyT0Vk?=
+ =?utf-8?B?cEVCL1J4bEVEQ3JCS1N0aFNhbWNMajVvR2pPTkFSVHNMUzJDL3cyMklvSjEx?=
+ =?utf-8?B?RzRVVVdURUUydWxsUWJ3Zmc0MlVUNUVLbkNqUGJicDBSNTZWcFBLekMxbVQ2?=
+ =?utf-8?B?L1hHWU1TMTJqckE1ME5oWDRobjhYWUZiZlZxNEVjRlg0UWhwNlNyeWZmbVpa?=
+ =?utf-8?B?aldEbjBjZERoOW5zNWVsWGNXUjFHSnoxeVdqOFloY004UWs4Ykg1cXErREps?=
+ =?utf-8?B?ekpPRkt5aE1Lb3ZneGU2bW15UHpqVnMvYXR4SVhNQjNJT05PUy9JUTdubUJC?=
+ =?utf-8?B?aTY1UktubXc0SG5aMkxaTnlPWVVtdUtpN2dqYmR2bUZYWFZDL0xMLzdRaklU?=
+ =?utf-8?B?bTZUaWpUaWJjcGRQSmcvNVFxdmw1Y2VUaDlpMmtVOFU2eENpMHF3NzA0ZTZt?=
+ =?utf-8?B?Q251RTJoK09VNDcvNEpkalQrVWRnYVU2Smd1TXRFbmJyQ3lJbHpoa1NqUFpx?=
+ =?utf-8?B?RHB6aVpBK3h4ZnJXbmJldmswMGJTNWN6RmthMERpOWQrUkUwOUlFaEtlVWJO?=
+ =?utf-8?B?bGJhZmpKSXBsNDFlZzdqRjh4cTl4NDEybFgzWjAzK3RUNVJ2VUlmUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7b5b9c54-a0a2-48ad-79d8-08df4d886f33
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 19:47:28.9349
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: rHPSJontfkQisx/hIvV28YH1s7FnQcKDz0WONDV3VzP+Y/YJZwOG6MwiwZJB0RRtIPkV4nTm0rkNfGy0fvfEag==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5773
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On 25-Nov-26 00:47, netdev-bot+sashiko@kernel.org wrote:
+...
+> 
+> [Severity: High]
+> 
+> The subject says this fixes the action STE double free on rule update.
+> Can the old_action_ste slot still be freed twice, though?
+...
+> Would clearing action_ste->action_tbl inside
+> mlx5hws_rule_free_action_ste() after the free make every free site safe
+> to repeat? Combined with this change, that would cover this path as
+> well as the one fixed here.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+This is a real issue, but it is a separate one. It exists since
+3fc44ca44d7c, and this patch neither causes it nor makes it worse.
+It can only be hit after the send queue got an error completion,
+which puts the queue in error state permanently.
+I will fix it in a separate patch. Both fixes are needed, and they
+don't depend on each other.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> [Severity: Medium]
+> 
+> Does this hunk now leak the old chunk when an update to actions with no
+> action STEs partially fails?
+> 
+...
+> Would either of these avoid the leak?
+> 
+>    - free old_action_ste in the DELETED completion and in the
+>      skip_delete branch
+>    - restore action_ste from old_action_ste on partial failure
 
-- [Medium] In net/can/j1939/transport.c, the new out-of-range check in
-  j1939_xtp_rx_dpo_one() cancels the session with J1939_XTP_ABORT_FAULT.
-- [Medium] The new reject path in j1939_xtp_rx_dpo_one() calls
-  j1939_session_timers_cancel() and then j1939_session_cancel() without…
-- [Low] The commit message's reason why rejecting an out-of-range DPO
-  loses nothing is wrong at the boundary.
+The leak is real, but it is limited to an update that fails
+partially: an FDB rule in both RX and TX RTCs, where the STE write
+fails in one RTC and succeeds in the other. It is also the same leak
+that already exists when the new actions do need action STEs: in that
+case too, old_action_ste is the only reference to the old chunk, and
+the rule deletion frees only action_ste. This patch makes both cases
+behave the same way.
 
---
+Freeing old_action_ste on rule deletion is not safe in this case.
+Restoring action_ste from old_action_ste is not right either.
+Proper handling of partially failed updates is a separate change,
+not something for this fix.
 
-can: j1939: reject an out-of-range data packet offset
+My Reviewed-by on this patch stands.
 
-This patch makes j1939_xtp_rx_dpo_one() reject an ETP DPO whose offset is
-not below pkt.total, and cancel the session when that happens. It also
-changes j1939_session_completed() to look up the received message at
-offset 0 instead of at the DPO window. The NULL test stays there as a
-second guard.
-
-Link: https://lore.kernel.org/all/179553126874.3135.14817947057284289051@kernel.org/
-
-> An out-of-range offset has no other legitimate effect either: every data
-> packet that follows is rejected by the "packet > session->pkt.total" test
-> in
-> j1939_xtp_rx_dat_one(), which computes packet from the same dpo, so the
-> session can never complete with data.
-
-[Severity: Low]
-Does this hold at the boundary? j1939_xtp_rx_dat_one() does:
-
-	packet = (dat[0] - 1 + session->pkt.dpo);
-	if (packet > session->pkt.total ||
-	    (session->pkt.rx + 1) > session->pkt.total) {
-
-With dpo == total and dat[0] == 1, packet == total passes the > test. The
-packet is only rejected later, when j1939_session_skb_get_by_offset()
-returns NULL.
-
-With dpo == total and dat[0] == 0 (the sequence number is never checked
-for zero), packet works out to total - 1. That passes the test, the
-lookup finds the message skb, and the payload is copied into the last
-7-byte slot.
-
-The new dpo >= session->pkt.total check closes both cases, so the code
-itself is fine. Could the commit message describe the bounds check in
-j1939_xtp_rx_dat_one() more precisely? Accepting sequence number 0 may
-also be worth a separate look.
-
-> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index 8fcfd13e5e6f8..225467843e428 100644
-> --- a/net/can/j1939/transport.c
-> +++ b/net/can/j1939/transport.c
-
-[ ... ]
-
-> @@ -1823,14 +1828,25 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
->  				 struct sk_buff *skb)
->  {
->  	const u8 *dat = skb->data;
-> +	unsigned int dpo;
->  
->  	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
->  		return;
->  
->  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
->  
-> +	dpo = j1939_etp_ctl_to_packet(dat);
-> +	if (dpo >= session->pkt.total) {
-> +		netdev_info(session->priv->ndev,
-> +			    "%s: 0x%p: data packet offset %u is not below the %u packet(s) of this session\n",
-> +			    __func__, session, dpo, session->pkt.total);
-> +		j1939_session_timers_cancel(session);
-> +		j1939_session_cancel(session, J1939_XTP_ABORT_FAULT);
-
-[Severity: Medium]
-Is J1939_XTP_ABORT_FAULT the right abort reason here? Its description in
-enum j1939_xtp_abort is "Maximal retransmit request limit reached", and
-j1939_xtp_abort_to_errno() maps it to ENOTRECOVERABLE.
-
-The file already defines a code for this exact condition, and nothing in
-net/can/j1939/ uses it yet:
-
-	J1939_XTP_ABORT_BAD_EDPO_OFFSET = 12,
-	/* Bad EDPO offset */
-
-j1939_xtp_abort_to_errno() maps that one to EPROTO.
-
-__j1939_session_cancel() passes the chosen code to the peer and to the
-error queue:
-
-	session->err = j1939_xtp_abort_to_errno(priv, err);
-	...
-		j1939_xtp_tx_abort(priv, &session->skcb,
-				   !session->transmission,
-				   err, session->skcb.addr.pgn);
-
-So the TP.Conn_Abort frame tells the peer reason 5 instead of 12. The
-J1939_ERRQUEUE_RX_ABORT queued for this receive session reports
-ENOTRECOVERABLE.
-
-Documentation/networking/j1939.rst lists "Invalid PGN or offset in
-EDPO/ECTS" under EPROTO. It keeps ENOTRECOVERABLE for the retransmit
-limit. The DPO check in j1939_xtp_rx_cmd_bad_pgn() also uses the specific
-J1939_XTP_ABORT_BAD_EDPO_PGN.
-
-The commit message gives j1939_xtp_rx_dat_one() as the precedent. Its
-FAULT, though, covers data packet numbers, not EDPO offsets. Would
-J1939_XTP_ABORT_BAD_EDPO_OFFSET fit better here?
-
-[Severity: Medium]
-Can this path lose the abort timeout? j1939_xtp_rx_dpo() still finds
-sessions in J1939_SESSION_WAITING_ABORT, because
-j1939_session_get_by_addr_locked() matches only on address and direction.
-
-Suppose a second out-of-range DPO arrives after the first one cancelled
-the session, but before the echo of our abort frame is processed:
-
-first bad DPO
-  j1939_session_timers_cancel()
-  j1939_session_cancel()
-    j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS)
-    __j1939_session_cancel()
-      session->state = J1939_SESSION_WAITING_ABORT
-
-second bad DPO
-  j1939_session_timers_cancel()       <- cancels the abort rxtimer
-  j1939_session_cancel()
-    state < J1939_SESSION_WAITING_ABORT is false, so no re-arm
-    j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT)
-
-The WAITING_ABORT branch of j1939_tp_rxtimer() is the only timer-driven
-cleanup for this session. j1939_xtp_tx_abort() ignores allocation and
-can_send() failures, so the abort frame may never be sent or echoed. In
-that case, does the session stay on active_session_list, holding its
-references and receive skb? It would only go away on a new RTS from the
-peer, a peer abort, or the interface going down.
-
-Each such DPO also queues another J1939_ERRQUEUE_RX_ABORT, because that
-call in j1939_session_cancel() is unconditional when session->sk is NULL.
-
-j1939_xtp_rx_rts_session_active() already works around the same problem
-for a second RTS:
-
-		} else if (session->state == J1939_SESSION_WAITING_ABORT) {
-			/* Force deactivation for the receiver.
-			 * If we rely on the timer starting in j1939_session_cancel,
-			 * a second RTS call here will cancel that timer and fail
-			 * to restart it because the state is already WAITING_ABORT.
-			 */
-			j1939_session_deactivate_activate_next(session);
-		}
-
-Before this patch, a DPO in this state went through
-j1939_tp_set_rxtimeout(session, 750), which always re-armed the timer.
-Does the new path need a similar state check or forced deactivation?
-
-> +		return;
-> +	}
-> +
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124181757.638280-1-piyus%40iiitd.ac.in
