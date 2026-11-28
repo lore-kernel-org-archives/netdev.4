@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795867729;
-	b=Tbi1dlkOEtgvQi5gCzYjb662H4RmtT6OeuG61nOusgiWRIIc0+ocJ+/cT0qplU6vn5yV
-	 JU60/mQkoud3Hm/qvurgXdHP060cjHypf8vxfu2vd/TPEfJn9I2f0aBB6OdrTzNL8pb4M
-	 9RIwvTKYE/gnbnO7mP1ZNjDias6gW8khmMKvehEATgFu5U9sQTnG46JrhBBncTB3sCMpW
-	 5H6Z22MrynRY9+zjsi5nhtZqmLMHk1KsfY2fqB+DWtpuBDW4mEYlPJrq7mfqa2mkCeLvI
-	 vcC+UMPHZh3jA5meqvWr/2hOiswL5xcPZ1O9+cyw/GfiumRNXBqSlUPBkLhHcfOlQrA==
+	t=1795868141;
+	b=xb3tpAqcGpAwNr0VOwlj/tJe8wfFcca/SVqM+tQbtm8pkCyYYmEyUuqzPMkCD47+LNzF
+	 gXCZL0Is4D43Wc0mb4Y7e+19FytSgGEIoDQ+gCzQzCAJAUHVhPePSlyXLzhoxzjuuMH9Q
+	 0O3ctj3VXHTn68og/X+Qp3tzVJjlQDwhvuZkgzTMfh2wjfpdQkNc2rIe9WJm4e9kBpeFY
+	 edfUkq0iq4cBEuM114EvHTW+nrueTLRHufUrkYwSi2RJgRuzvTDstZJyBOt34j3YNqfnc
+	 G0LHazRb955AhU4bqmySZMrnl17OKGR+L+g0M3f+jtTzphirg4QO2exzcY9dclIYk1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795867729;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=X/lxz0ydkcA9N33IeiEx3NeLFg/SvTNdWuUSkKTVRgk=;
-	b=NFD/081FvYGSqAJNq/pZlA9VyLgJqpZY5iMVsAzKqsv0jBZskcOhU82kFT+DOYK3cgS/
-	 SWEz3GXa70e6NRxayaLFz17f5aV4iUTQE/Wwp8uAaaRKuGCVrpVUBqnNg8uircNdup9xG
-	 C1PArwQMJx5TbqhHI+BFttbyxiO9TV8/0aKIjFH9P7b7X+a53JMTshy1nRCVBnu/4fXDY
-	 ClJAIi/HN8NgeigPtxob+gET2p2e3qQQ4kPpGTjTZ4VkhhMRjXPIvwWEzWY3nY+XYlV+x
-	 U+ekTEdk2RzR4hK60XMbbpR6OohoQ2kEN8wQw4j+Lkwpkz24WXd++YdU1jSzL36Z5dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795868141;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=T8XVXRW+yziMKCTR81AOVzM9uJmmAeBSDmuMO3fW8G4=;
+	b=f8skwE/UKTas1N5DHb/C9qtHL2fbjLiuQi+h0u5wFs5Nj9eEFTvAqnq88t2T32WFSCaE
+	 JMnMItZ+CHP2Xefr60+TNQO8lT1Kd/CjTZSWi4mJ02j8rALYaIeZ+s8XMByVxDFloe4Nu
+	 OzX1FdiOBYMdrpAbpKRxq+Y8yV+BCOIjL9x1+8ozELunGZ+UTHXXMA6yuN9SNmyfgYxQ6
+	 /14UQBfqv44tdKt8tMIRxQziGBbb7HMawOuVyxA2BU48l0h9cp4WbsBJeNcJ8aH3v4NPm
+	 HpCoRzsUahlNQsltzVv1IuTHyMAAIOTVboT24HPz9GPc9whsDsnfcnaYper9oHxMn+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdWYyGba;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=Y5hjfRiC;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A77606A326
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 12:08:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD65606A31F;
+	Sat, 28 Nov 2026 12:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FD65606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdWYyGba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 777EE1F00926;
-	Sat, 28 Nov 2026 12:08:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795867729;
-	bh=X/lxz0ydkcA9N33IeiEx3NeLFg/SvTNdWuUSkKTVRgk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QdWYyGba4nXTAnKbuhovu5SMyDPOf9RdxEhiYPzBmHngaQfMmUkJsfd6U8OpU1Vhg
-	 FwRBlt3MuIQrJR9eRbfq64JNmxRbnl7ERnTl+eAZZNJGLu4fbaWbWhLCu2YPa/UcnX
-	 sQqDbjQlsRCMDSdGGI1VwYrgC0Xrpxbrh1dN4Kh0vyw+oIZBfLrNI6379R9YF+vMWi
-	 lTaBYkvLAxSSN1SPkyoH0bavCbaGZBHMq/zeP1O7d389HnkdWpQvQ3zXhfXQFp+dPd
-	 nst8nqPtUjp0mVxTMx/rzZ7GmdcAU1d1tEQ6ncjTGJ8lxdyEMH4X1qRt5XOpGHVqNS
-	 NOEruS2Mzc/mw==
-Subject: Re: [PATCH net-next v13 4/4] net/sched: cake: hash before segmenting
- and reject an overlong split
-From: netdev-bot+sashiko@kernel.org
-To: jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jiri@resnulli.us,
- stephen@networkplumber.org, vinicius.gomes@intel.com, toke@toke.dk,
- victor@mojatatu.com, bjorn@kernel.org, sashiko-bot@kernel.org
-Date: Sat, 28 Nov 2026 12:08:48 +0000
-Message-ID: <179586772803.3135.8375156947766643480@kernel.org>
-In-Reply-To: <QDISC-BA27.v13.r0.20261127065026-4@mojatatu.com>
-References: <QDISC-BA27.v13.r0.20261127065026-4@mojatatu.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=Y5hjfRiC
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 619EAE838C3;
+	Sat, 28 Nov 2026 13:15:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1795868137;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=T8XVXRW+yziMKCTR81AOVzM9uJmmAeBSDmuMO3fW8G4=;
+	b=Y5hjfRiCn1hBqK3P3ueRc1aja9ed2Nx0m6D5JpY4hpFJ4NqFmH6p8QWo+Pn0Bqvn5rqouz
+	VAXIm8Ofv1c9/YvbgCvYplEzZj/quL6MkWriyj6B6veUXQtA3GM15FtHY7M/0FE9B2tphL
+	PgMbVsk3cbQmDlq7MnlFv/PPz+nwDkAq0/AMLQfeRHkdUHZyYwUrr5JqAPa3tsjT6DGeb3
+	f9NSga49RtQ70drXolsXC4Bj8iaX2KzHxD0LUM4R1a8kwzeMYCOFVxx+E1+Ma/dCqAMYOo
+	lxbm49/qqVcm3xsjWIrIJ82ZVEs6cR0n67zXIwxVMalucM4tiaAl5AFoXNaaOQ==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id HEymLpSMNx3x; Sat, 28 Nov 2026 13:15:37 +0100 (CET)
+Received: from p14sgen5.lan (unknown [86.103.60.175])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Sat, 28 Nov 2026 13:15:36 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kory Maincent <kory.maincent@bootlin.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Ross Cawston <ross@r-sc.ca>,
+	netdev@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v6 0/2] net: pse-pd: add poll path and LED trigger support
+Date: Sat, 28 Nov 2026 13:15:22 +0100
+Message-ID: <20261128121525.3909836-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,72 +82,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Some PSE controllers have no IRQ line, and boards want to show the PoE
+state of each port on an LED. This series adds both.
 
-Low priority / nit picks for your consideration:
+Patch 1 adds pse_poll_helper(). The core calls the driver's
+map_event() from a delayed work and handles the events like the IRQ
+path does.
 
-- [Low] The subject "hash before segmenting" and the "The Fix:" paragraph
-  ("Key extraction must run on the unsegmented skb -- skb_gso_segment()…
+Patch 2 adds two LED triggers per PI, "delivering" and "enabled".
+"delivering" needs events, so it exists only on a controller with an
+IRQ or polling. "enabled" works on every controller.
 
---
+The poll helper has no in-tree user yet. The users I know of are out
+of tree: the IP804AR driver in OpenWrt and an HS104 driver (S600WP
+switch). Patch 2 is also useful without them: "enabled" works on every
+controller, and "delivering" on IRQ controllers such as tps23881.
 
-net/sched: cake: hash before segmenting and reject an overlong split
+Two questions:
 
-This patch splits cake_hash() into a side-effect-free cake_hash_keys()
-and a cake_hash_resolve() that runs only after admission. It moves the
-split-GSO segmentation ahead of the resolution and refuses a split whose
-segment sum would push the backlog past U32_MAX, or which an ancestor
-cannot absorb, tagging every dropped segment with QDISC_DROP_OVERLIMIT.
-The flow mode is now read once with READ_ONCE().
+1. The triggers are per PI, as phy_led_triggers.c does it per PHY. That
+   is up to 96 triggers on a 48-port controller. Is this fine, or do
+   you prefer one trigger with a per-LED port setting, like
+   ledtrig-netdev?
 
-Link: https://lore.kernel.org/netdev/179231933068.3135.80340792633077986@kernel.org/
-Link: https://lore.kernel.org/netdev/179269577270.3135.16072065138845192450@kernel.org/
+2. Kory: with the "disabled" budget strategy, a polled controller keeps
+   the power control in hardware. pse_pw_d_is_sw_pw_control() takes it
+   over only for an IRQ controller, and polled drivers may not report
+   the events that software control needs. Is that what you want, or
+   should a driver opt in to software control explicitly?
 
-> net/sched: cake: hash before segmenting and reject an overlong split
->
-> The Fix: with CAKE_FLAG_SPLIT_GSO, cake computes the flow keys and then
-> splits a GSO skb into segments it accounts individually. Key extraction
-> must run on the unsegmented skb -- skb_gso_segment() can rewrite
-> encapsulated headers to the inner ones -- and resolution must wait until
-> admission, since it commits set-associative state a later rejection would
-> leave mutated.
+A polled driver also needs Kory's fix "net: pse-pd: fix bogus budget
+evaluation strategy check in IRQ handler", as a poll often reports
+DETECTION together with other events. It is not a build dependency:
+https://lore.kernel.org/netdev/20261126143012.1595919-1-kory.maincent@bootlin.com/
 
-[Severity: Low]
-Is "hash before segmenting" accurate as a description of what this
-patch changes? Before this patch, cake_enqueue() already hashed the
-unsegmented skb, ahead of the split block:
+Testing: on an S600WP switch with the HS104 PSE chip, polled, with
+LEDs on both triggers, plugging and unplugging PDs, and unbinding and
+binding the driver. Also in QEMU arm64 with fake PSE controllers
+(polling every 1 ms, bind/unbind loops, fake LEDs), with KASAN,
+kmemleak and lockdep. Kory's fix was applied for the tests.
+Lockdep reports one inversion between pcdev->lock and the regulator
+supply lock. It is in net-next without this series too.
 
-    b = cake_select_tin(sch, skb);
-    idx = cake_hash(b, skb, q->config->flow_mode, flow_override,
-                    host_override) + 1;
-    ...
-    if (qdisc_pkt_segs(skb) > 1 && q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
-            ...
-            segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
+Changes in v6:
+- Rebased on net-next, which now has the teardown fixes that v5
+  waited for.
+- Poll helper:
+  - Renamed devm_pse_poll_helper() to pse_poll_helper(), as it adds no
+    devres action.
+  - Must be called before the controller registers (-EBUSY and a WARN
+    after). The register call allocates the poll buffers once nr_lines
+    is final, and starts the work as its last step (Jakub, Oleksij).
+  - The work runs on system_freezable_power_efficient_wq.
+  - A failing map_event() is logged once when it starts failing and
+    once when it works again.
+  - d->name is optional. The comments that said events need an IRQ
+    now also cover polling.
+- LED triggers:
+  - Registered before the PI regulators. A failure now fails the
+    probe (Jakub, Oleksij).
+  - "delivering" only with an IRQ or polling.
+  - "enabled" shows the admin state as ethtool reports it, also under
+    software power control.
+  - Also updated when the core switches a PI for the power budget.
+  - The PI state is read only while an LED is bound, and only the
+    state that LED shows. Bound LEDs are counted in .activate and
+    .deactivate. No hardware reads at probe.
 
-The earlier patches in the series ("return the classifier result to the
-caller" and "use a dedicated split-GSO list iterator") keep this order.
-So keys were always taken from the unsegmented skb.
+v5: https://lore.kernel.org/all/20260429213224.1747410-1-github@szelinsky.de/
 
-The change to hashing goes the other way. The stateful set-associative
-part (q->tags[], host tags, bulk counters, now cake_hash_resolve()) moves
-after skb_gso_segment() and after the overlimit / ancestor refusal that
-this same patch adds.
+Carlo Szelinsky (2):
+  net: pse-pd: add pse_poll_helper()
+  net: pse-pd: add LED trigger support via notification path
 
-In the old code, the only rejection that came after the state-committing
-cake_hash() was a skb_gso_segment() failure. The message doesn't mention
-that case.
+ drivers/net/pse-pd/pse_core.c | 490 ++++++++++++++++++++++++++++++++--
+ include/linux/pse-pd/pse.h    |  31 ++-
+ 2 files changed, 488 insertions(+), 33 deletions(-)
 
-The body sentence "move the split-GSO path ahead of the resolution" is
-accurate. The subject and the "The Fix:" paragraph, though, could make a
-reader such as a stable backporter think cake used to hash segmented
-skbs with rewritten inner headers.
 
-Would a subject such as "resolve the flow only after the split is
-admitted" describe the change more precisely?
-
+base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-BA27.v13.r0.20261127065026%40mojatatu.com
+2.43.0
+
