@@ -1,60 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795881257;
-	b=1NiyKZsRp5ZJ87Z5N1tx0AUO6oQmEl/ekPEb8zIFLZUivUF7m+T77wVqbVVMrMkjMNfH
-	 FkJF2rv8RT3gBXrBNqtwlFN1JbZtT9DQFkcP7IkYah0MEDFi8mrGEKagGiyISjoGMbhsv
-	 HebrI3+PrQYbRIUFJ9YybVBN/3UuRp9Yc/E54Lkrq2aHcSQk4PsNrft2nBNuTHj4XMxa3
-	 pkJnSJQV1my/aTDg5JPOJ2esi91ux64UoaL5yMovkxiy6ZOHy8ngQ4IfVbY5mXE6q04u3
-	 iMBjfVtgh1/Rk6hVLTRWEXC8OhQjld7ylk4atdcKduuwup3Wfh0sxJt5qS+ckDzqz6A==
+	t=1795881602;
+	b=sZ3DoECiHxeyJLLotNeR3VWgBUw5l8KtvLRMHcOQ51xIFoZGGKq/0iafGcIurUkg2uho
+	 27av/e14p5DXoh9kyikyfUKSpu8dAcQg8bcVSNb1a/QN+T57O+OR7UartquLrOukk/AdN
+	 t9D80q3DVrAhy/4SxQ+/Hl+slfQYMpIP/CPMpL+/ABs3SHSQoTmsUll8pnlzwiPg31fG4
+	 OY9P9wxJEIOSwNWbJ1wtSqUQpNFXO7F5C5Z6hnyb23m2g4egX6fedSxxwwzCOziuvEI8n
+	 tQD83n4y2E0J23OQCAtOqHcN3zU6yQbnyFz/oMZ0CcQVePdyrzA810bWmkpL4QreDhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795881257;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=orAW4VA6gXoOYwjgpOWFb0op6zmUyN/G4uA/CQXph88=;
-	b=NuGd3TETaLygEm2x3CAduYSao9wMAH4xDs7EYtiO1J5F7qVltBN1GBePu/IQzWl9cUZP
-	 kosPgxpsyeL/uzLYngcCj0LCm+aOyx4abSugqCTLCWgbqw6FW03oes4onqfpdwSmxvPG7
-	 q+ztw/hnwSdoRxgiCMAtskWODL762v6+jHERg1I+ItyrD5Dh21B44+JL0gt1znBXTN4JV
-	 q8XQQY/Lkd1lUjk46qlVxF2OLJ25JtQpm41WH4jR0zECyrJ3qGCEwPSuRuxBzrgSw3sRi
-	 6sHVxgtIn2J0mkMVX+UF/FMmDyEKmb/DbA3yuWsZJdX/IVLTjYBCZ46kBRGUedFA9Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795881602;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=VDZlYT62DLMq4/bV/vxxwJ3hSgltztB3YVXdaM0u9JI=;
+	b=pp+A8yLKPRFWIgQiiDm8wE4M9Sywp0c5uYA7Cw4mgun1DEXIr5a4wDjmpJ0qxKDfIMay
+	 +PIte3NwZE0BPcaNWLDi1xejfU0mA2AzHYmmva+H+isskKYJ1k4FAhkWTv+SVqT2vUOoD
+	 fsnZfpHWrzl1aXFr7GDQ83k9CPSiOUixbyvmNOxioGtvlf6JSX6hOQ5FsTNaGhrp5mYqH
+	 SC8Q83wnhdL4qTu6ZcXo8GG+upNv7EKE54oS1dvOg8ZsvQebCaOoWADYdfqSKsjiSEvAp
+	 mqtEeJzK/npfxQzl5oSxwgiELidxypyR0r2jSqaHpu8Ad3DF73Q4ksgNQwLTaVhCjKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=KG9nNg7e;
-	arc=none smtp.remote-ip=185.70.43.103
-Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=2CxxdLkO;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112B0606A32D
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 15:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 112B0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210A1606A324;
+	Sat, 28 Nov 2026 16:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 210A1606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=KG9nNg7e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1795881254; x=1796140454;
-	bh=orAW4VA6gXoOYwjgpOWFb0op6zmUyN/G4uA/CQXph88=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=KG9nNg7eIsyEB56GwR/MwAGEFPbmn2vqbmAvep2ujySievDjG1yx+/z4zhhawEXEn
-	 GREUAvLop5ndNRxXibPy5apzP87h62OFOju/Tcg/ZYS48q4OT5OKmMdUxNCLbMGXiP
-	 cG6iUZZ7ER4YkaILn67Gj5IudkWIKT4FstLGpYUqKZdtX7ooYjQnmWtDjbsqlc8QHY
-	 yST8TMZQcN4mXCc6pCH261blCOu5lWKMfhW1wDmqi7fxAwVMFbVcLHmZVa0iQ8YfF+
-	 VFH8Eo3B8T/84fLsPhJU4tCWpaK9R9/b0eP657M6YIc3pihJQN+ovm2uGH58t+jBHq
-	 O6/vgCndB+GkA==
-Date: Sat, 28 Nov 2026 15:54:10 +0000
-To: netdev-bot+sashiko@kernel.org
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>, Jakub Kicinski <kuba@kernel.org>, Dust Li <dust.li@linux.alibaba.com>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Sidraya Jayagond <sidraya@linux.ibm.com>, Paolo Abeni <pabeni@redhat.com>, "D . Wythe" <alibuda@linux.alibaba.com>, Hans Wippel <hwippel@linux.ibm.com>, linux-kernel@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>, netdev@vger.kernel.org, Hidayath Khan <hidayath@linux.ibm.com>, Ursula Braun <ubraun@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>, linux-s390@vger.kernel.org, Simon Horman <horms@kernel.org>
-Subject: Re: [PATCH net v6 3/3] net/smc: skip the DMB nocopy accounting until the send buffer is set
-Message-ID: <20261128155407.1427708-1-hexlabsecurity@proton.me>
-In-Reply-To: <179487758596.3136.12928828467382443502@kernel.org>
-References: <20261112-b4-disp-1c8d3a53-v6-3-36a38ae35021@proton.me> <179487758596.3136.12928828467382443502@kernel.org>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: cd7fbe08df8e0d49868652c7f51bf9d63e36efaf
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=2CxxdLkO
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=VDZlYT62DLMq4/bV/vxxwJ3hSgltztB3YVXdaM0u9JI=; b=2CxxdLkOoxRth1lz6jYvoBrNj5
+	V1XvifqHJ4/7cb3lsAuw826RLA/oYduRgXEG9wrdkmCfM0KFNJyzaWw7FOj4lGwnrRAzIgNl073lG
+	cgwUpQTcR4i+BnJIps2gvl45uYrsoxLeMjG+sic4Ag0HNPAGCf7GN29kNYkOwe/HsR7M=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xXKpu-0020FX-7v; Sat, 28 Nov 2026 16:59:38 +0100
+Date: Sat, 28 Nov 2026 16:59:38 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Paul Louvel <paul.louvel@bootlin.com>
+Cc: Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Jerry Ray <jerry.ray@microchip.com>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Bo Mellberg <bo.mellberg@se.com>,
+	Pascal Eberhard <pascal.eberhard@se.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: Re: [PATCH net-next 3/3] net: dsa: lan9303: add LED mode
+ configuration
+Message-ID: <de94e9bc-142f-4e3b-8bf9-b2c2c56e3c27@lunn.ch>
+References: <20261126-lan9303-leds-v1-0-a96731317859@bootlin.com>
+ <20261126-lan9303-leds-v1-3-a96731317859@bootlin.com>
+ <4d2a5db3-2829-4383-8f8d-05cf7c94fddc@lunn.ch>
+ <DN627T3YFWKR.2YJE24R4DRSDN@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,61 +76,19 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DN627T3YFWKR.2YJE24R4DRSDN@bootlin.com>
 
-On Tue, 17 Nov 2026 01:06:25 +0000, netdev-bot+sashiko@kernel.org wrote:
-> - [High] The new NULL check only covers the time before
->   smcd_buf_attach().
+> At first, I thought that the fact that this PHY has a single field for all LEDs
+> function would make the vendor property somewhat acceptable.
 
-Yes. 3/3 removes the NULL deref and nothing else. The cover has the
-rest as the second item under "Not fixed here": the old peer's CDCs are
-still applied to the new connection, and once the sndbuf is attached
-they add to its sndbuf_space. They can also close it during its
-handshake, as the cover says. The MSG_OOB wait you describe follows
-from the consumer cursor they leave in the connection; by inspection,
-not run. 3/6 of the cursor series [1] keeps the send() copy inside the
-send buffer; it doesn't correct sndbuf_space.
+As i said, it makes the implementation messy, and many of the blink
+modes are going to end up in software, but it looks like the standard
+/sys/class/led API can be used.
 
-> - [Medium] The patch stops the NULL dereference, but it keeps processing
->   a CDC that, by the patch's own new comment, can come from the old peer.=
-..
-[...]
-> Is that comparison accurate? A CDC that leaves the consumer cursor alone
-> does not create a cons/tx_curs_fin mismatch.
+I would try to document an a simple to understand way what each LED
+can do in hardware. That way users can try to keep with the hardware
+offload cases.
 
-Right, it isn't the same. A consumer cursor that moved stays in
-local_rx_ctrl.cons, and the new peer's updates are then measured
-against it. The comparison holds only for the flags and the producer
-cursor; the code does not depend on it.
-
-> A CDC that moves the consumer cursor before smcd_buf_attach() cannot come
-> from the real peer. That is the reasoning behind "Nothing of ours can hav=
-e
-> been consumed before the attach".
->
-> Would it be better to drop such a CDC, or to stop reusing a DMB that a
-> previous peer can still signal, instead of applying part of it?
-
-Stop reusing it. That is a series of its own [2]: it stops pooling
-DMBs on nocopy devices, so the next connection gets a new DMB and
-token. Measured on the loopback device, 8 reuse rounds: on net, the
-old peer's CDCs reach the new connection every time; with v3 of [2],
-none does. With it on top of this series, no test reached 3/3's skip.
-
-Dropping covers less. Before the attach, a CDC that moves the consumer
-cursor is known not to be the new peer's, and could be dropped whole
-(by inspection, not tried). The rest looks like the new peer's: the old
-peer's CDCs that leave that cursor alone, with its flags and its
-producer cursor, and all it sends after the attach. An SMC-D CDC has no
-token and no sequence number, and smcd_handle_irq() finds the
-connection by the DMB alone.
-
-[1] https://lore.kernel.org/all/20261112-b4-disp-0287c16e-v9-0-e5e8fa688177=
-@proton.me/
-[2] https://lore.kernel.org/all/20261128-b4-disp-2c190c90-v3-0-c566f64196c8=
-@proton.me/
-
-Thanks,
-Bryam
-
+	Andrew
