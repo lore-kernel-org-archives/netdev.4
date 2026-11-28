@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795865164;
-	b=iHGnqPb9YYXqdBgBLgwDV0Or0ZgHgoxO2lhLfQmPwtEjIxE6q9EdxCL7TRX4xHXEuw1v
-	 aQTzoUq81CGHbQmqNEq2Wn+OHBRadpsyLB5/3agBjExDm8Krlm4PcgeC5w3wK1ipH3iSW
-	 6DLyrrNYHdA8CvT+nlW11A4cauIB5tHUntZe3EgPIjBFy/QHIk82oBd7V6OG773ozPFlR
-	 NkhNs+RuhvHMdEiRVTzVdJuEJCDj7xu0do7hAohv9OlolBs9WidfIEPJ2z1b7QV7pE927
-	 SXRMlDV76EVzCAvmXadDIFa0lSYJ9YTbbXhp88eTeyFZfP6eAFs/P/6V4bcw+Ccan7A==
+	t=1795865169;
+	b=Y4me62kzFFXJuf/X9fhIL3ijWMyeEZXvI/CR4gIe83niU50iqXzNygad1casy2kRn+nI
+	 wn8Csn49jmDs52eeR0N6hERfe144l9jjsHdxkH34tigmsX3zsiwuyDxQhlc6cmI4CfPOL
+	 SNEDSzRTdc+ffMKQJBTDvg251mXlZDj3Sod0z0IWPnWOmXG6vU3JXvSXUBQXunJA62ouO
+	 mpDKhm90XeKOZbgTD5EKLvupxDJ4dhUmW3i7c08Gd6juCbviplpBvD0sAUA4qcYcsdFkC
+	 370KnK74TqdyXFO2FkSD+rMxsA/zrIqM5gw/btrYs7lI+ypiEdUejZjYPA2+juabXYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795865164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795865169;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=NHIBnVqdOtgtb+45LOjNsVPZ/ajhk+Np8JsuDoP7Jj4=;
-	b=SPXkNZKjce8pL4a9ZZL2tfp2AVUJ75uKX+mx6M3vzp97WkPii+GR85uLoxfv4erXLi0t
-	 rad2ymrfWFfb3vFunArIZla6AbXDHktbe8PG9n5lRjhFBo0YnpAwYz2XK20LILEogUP7h
-	 G0ufmgKx2pqfCVIq79HPsv2BYiDoDAZL8MVR9f+IWgigMAB1AkvGe0qZO2QOJr44JbR62
-	 tGu46aE3yRuAvtdss1FW2Z077l+ImJcxh1i6bnmLeCb2mjHnwAIeDEjUwi0go+PjpEend
-	 +M87oTnhcuEMl9sHnfyNEl83/qEKzVSaAS2KXsz73fb7pV0bfkDPFaKasTWIpfFnN9Q==
+	bh=M3vPYBJiPxyLP36lahQYU95y0TVImom/Y+A7y5gQtDU=;
+	b=CRWlHDq02iI1yYJYVxvqxmzJ3jIbBjxkQT8ywV9qHRyTlEoFT7UZiPnImoSmfOZghULo
+	 E0m91xSRpcb4kXjoVf5OUXTLctc91yC37Mew0f1NaiBom+G5BvF8lInmnrlNjPwfaTEUb
+	 ltqtBg0PaEILysccCAeF/MdsjVTo0oQtUsVZKKQF1CfWxYyApKtGWhCS9efWRS1EOQHQk
+	 8ERjdbWk7S9gVsAoRlsrNFWi9+J2XaLUPE1oJzTz7huHFiFN6V7xDSX//PWkAGVl6jsDB
+	 RGM7B66ARQKuxu0dxyQa5SuLtc2fWVsCDHltX/UiGCv/tTh7IN9QR5YDCxf2opqNQVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBKMORcH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8LVZOEh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBDA606A32E;
-	Sat, 28 Nov 2026 11:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF323606A683;
+	Sat, 28 Nov 2026 11:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBKMORcH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66A0E1F00897;
-	Sat, 28 Nov 2026 11:26:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8LVZOEh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E503F1F008A0;
+	Sat, 28 Nov 2026 11:26:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795865164;
-	bh=NHIBnVqdOtgtb+45LOjNsVPZ/ajhk+Np8JsuDoP7Jj4=;
+	s=k20260515; t=1795865169;
+	bh=M3vPYBJiPxyLP36lahQYU95y0TVImom/Y+A7y5gQtDU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aBKMORcHfZsGFcblUGmpBld6S/oOnHECinCX1RyhQzRu7p6XqBKIMX1yjgELEZQnW
-	 lA7W+g8Q7+cnqVtfY40/eFj/957wHO/5Aq3tq0UhPCNcBeXuJQH46YutiGOi4kT51W
-	 n+hpzhI+XMuw2mIZN5N1qFeyDufOLjDp3Z0rAqELv4zW79fTF3yMxBEIhXCVIJir1e
-	 fwAbNza9jrzeHg+KSlu2ZWPv19gGrBKIjuHQaCS1hKpTDJA+uHUpmLTgT0sb1D8vO4
-	 MeJbnW+LQA/m6jTvO49AvP//qHJLdKaZXS8D2GROA6A2HIIHhlfQIc9fFAhaBFbG8E
-	 AAVVJgIV4bLLA==
-Subject: Re: [PATCH net-next v10 3/8] net: bcmgenet: rename ENET_MAX_MTU_SIZE
- to ENET_MAX_FRAME_LEN
+	b=C8LVZOEhan5kZMS4R5XTDV7ZZuytAZCD4Z4CPxh/AJTnIGx9yPW0g8RfjqMfVPMke
+	 EoBxCxKEzs6afbuS6hVZ1B6vqVkKLi+kXJd7NPL+CBLt3RMfaCblySQ5Z82p4w9uxF
+	 DbIhaUw2hwua5zbrhId1lNKnEnmmfwepjKIn0mmejeixGjZ1Jc3sTnliiEOzZogGrG
+	 eNfZTNFtshOO1+4wIxu5WluvDzm6q2GYflSM/R6+mEF5i+bPUjpVPP+EvgfsYlS2R3
+	 VlLIHiOsPuQZR08n8ghQY2Ra4wlFRl3Q0UfDzwyk9OPsRSiJn1hSsVquISOTC5auhH
+	 ZbvYNBLTM1tgw==
+Subject: Re: [PATCH net-next v10 8/8] net: bcmgenet: reassemble jumbo frames
+ from status block fragments
 From: netdev-bot+sashiko@kernel.org
 To: nb@tipi-net.de
 Cc: opendmb@gmail.com, florian.fainelli@broadcom.com,
@@ -50,11 +50,11 @@ Cc: opendmb@gmail.com, florian.fainelli@broadcom.com,
  f.fainelli@gmail.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  pierremarinleclercq88@gmail.com, dave.stevenson@raspberrypi.com,
  justin.chen@broadcom.com
-Date: Sat, 28 Nov 2026 11:26:02 +0000
-Message-ID: <179586516296.3135.16116163120459465582@kernel.org>
-In-Reply-To: <20261127-nb-genet-mtu-nn-v2-v10-3-749c7cc45d97@tipi-net.de>
-References: <20261127-nb-genet-mtu-nn-v2-v10-3-749c7cc45d97@tipi-net.de>
-X-sashiko-severity: Low
+Date: Sat, 28 Nov 2026 11:26:08 +0000
+Message-ID: <179586516852.3135.10254038893964145277@kernel.org>
+In-Reply-To: <20261127-nb-genet-mtu-nn-v2-v10-8-749c7cc45d97@tipi-net.de>
+References: <20261127-nb-genet-mtu-nn-v2-v10-8-749c7cc45d97@tipi-net.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,63 +67,148 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-- [Low] In drivers/net/ethernet/broadcom/genet/bcmgenet.h, the commit
-  "net: bcmgenet: rename ENET_MAX_FRAME_LEN" deletes the old comment…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In bcmgenet_desc_rx()
+  (drivers/net/ethernet/broadcom/genet/bcmgenet.c), the patch raises the…
+- [Medium] For a frame reassembled from several descriptors,
+  bcmgenet_desc_rx() jumps from the bcmgenet_add_frag() path to…
 
 --
 
-net: bcmgenet: rename ENET_MAX_MTU_SIZE to ENET_MAX_FRAME_LEN
+net: bcmgenet: reassemble jumbo frames from status block fragments
 
-This patch renames ENET_MAX_MTU_SIZE to ENET_MAX_FRAME_LEN because the
-value is a frame length, not an MTU. It updates the two users, init_umac()
-and bcmgenet_init_tx_ring(), and replaces the comment above the macro. No
-functional change is intended.
+GENET splits frames longer than the RX packet ready threshold across
+several descriptors, each with its own status block. This patch removes
+those status blocks and reassembles the fragments into one skb, which
+lifts the MTU cap. The maximum MTU is now 16347, based on the 14-bit
+UMAC_MAX_FRAME_LEN.
 
-> diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.h b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
-> index 6ab3f73475550..afaccb7699336 100644
-> --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.h
-> +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.h
-> @@ -28,12 +28,11 @@
->  /* which ring is descriptor based */
->  #define DESC_INDEX				16
+> diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+> index 1307faf135bd4..ec196a71a7347 100644
+> --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+> +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
+
+[ ... ]
+
+> @@ -2527,24 +2572,43 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+>  			  __func__, p_index, ring->c_index,
+>  			  ring->read_ptr, dma_length_status);
 >  
-> -/* Body(1500) + EH_SIZE(14) + VLANTAG(4) + BRCMTAG(6) + FCS(4) = 1528.
-> - * 1536 is multiple of 256 bytes
-> - */
->  #define ENET_BRCM_TAG_LEN	6
->  #define ENET_PAD		8
-> -#define ENET_MAX_MTU_SIZE	(ETH_DATA_LEN + ETH_HLEN + VLAN_HLEN + \
-> +
-> +/* Longest frame the MAC must accept for the default MTU */
-> +#define ENET_MAX_FRAME_LEN	(ETH_DATA_LEN + ETH_HLEN + VLAN_HLEN + \
->  				 ENET_BRCM_TAG_LEN + ETH_FCS_LEN + ENET_PAD)
+> -		/* Only the first descriptor carries the alignment pad */
+> -		min_len = dma_flag & DMA_SOP ? GENET_RSB_PAD
+> -					     : sizeof(struct status_64);
+> +		/* Only the first descriptor carries the alignment pad. A head
+> +		 * with more to come needs the Ethernet header in it, a
+> +		 * continuation needs at least one payload byte.
+> +		 */
+> +		if (dma_flag & DMA_SOP) {
+> +			min_len = GENET_RSB_PAD;
+> +			if (!(dma_flag & DMA_EOP))
+> +				min_len += ETH_HLEN;
+> +		} else {
+> +			min_len = sizeof(struct status_64) + 1;
+> +		}
+>  
+>  		/* Reject lengths that would underflow the SKB build path. */
+>  		if (unlikely(len > priv->rx_buf_len || len < min_len)) {
+>  			netif_err(priv, rx_status, dev,
+>  				  "invalid packet length %d\n", len);
+>  			BCMGENET_STATS64_INC(stats, length_errors);
+> +			if ((dma_flag & DMA_SOP) && ring->frag_head)
+> +				BCMGENET_STATS64_INC(stats, fragmented_errors);
+> +			bcmgenet_discard_frags(ring, dma_flag & DMA_EOP);
 
-[Severity: Low]
+[Severity: Medium]
+Can a split frame end with a descriptor that holds only its status
+block plus DMA_EOP, with no payload?
 
-This isn't a bug, but is the new comment accurate? The expression adds
-up to 1536:
+The previous patch in this series ("net: bcmgenet: allow a continuation
+descriptor without the alignment pad") set the non-SOP minimum to
+sizeof(struct status_64). This patch raises it to
+sizeof(struct status_64) + 1.
 
-    1500 + 14 + 4 + 6 + 4 + 8 (ENET_PAD) = 1536
+Suppose the hardware posts an EOP descriptor with
+len == sizeof(struct status_64). It would then land in this branch.
+The branch logs "invalid packet length" and bumps length_errors. Then
+bcmgenet_discard_frags() frees ring->frag_head, which at that point
+holds every payload byte of a complete, valid frame.
 
-The longest frame the MAC actually has to accept for the default MTU is
-1528. The extra 8 bytes come from ENET_PAD, which is not part of any frame.
+That can only happen when the alignment pad plus the frame length is an
+exact multiple of the RX threshold. On 4K pages the threshold is 3584
+bytes, so frames of 7166, 10750 and 14334 bytes would hit it (FCS
+included when crc_fwd_en is set). MTU 9000 and MTU 16347 can both reach
+these sizes.
 
-The deleted comment was the only place that explained ENET_PAD, as
-rounding up to a 256-byte multiple. After this patch nothing explains it.
-The padded value is still written to UMAC_MAX_FRAME_LEN in init_umac(). It
-is also shifted into the TDMA flow period in bcmgenet_init_tx_ring(), which
-the new comment doesn't mention.
+The 16361 byte loopback test in the commit message doesn't fall on one
+of these boundaries.
 
-The next patch in the series, "net: bcmgenet: derive the receive buffer
-length from the MTU", rewrites this comment to explain that ENET_PAD rounds
-1528 up to 1536, so the end of the series is fine. Could this patch keep
-the ENET_PAD explanation, so the comment is also correct at this commit?
+Would it make sense to accept len == sizeof(struct status_64) with
+DMA_EOP as an empty terminator? bcmgenet_add_frag() would add no frag
+and deliver frag_head with that descriptor's checksum. Or can Broadcom
+confirm that the hardware never emits such a descriptor?
+
+>  			page_pool_put_full_page(ring->page_pool, rx_page,
+>  						true);
+>  			goto next;
+>  		}
+
+[ ... ]
+
+> @@ -2574,17 +2638,27 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
+>  						DMA_RX_RXER)) == DMA_RX_RXER)
+>  				u64_stats_inc(&stats->errors);
+>  			u64_stats_update_end(&stats->syncp);
+> +			bcmgenet_discard_frags(ring, dma_flag & DMA_EOP);
+>  			page_pool_put_full_page(ring->page_pool, rx_page,
+>  						true);
+>  			goto next;
+>  		} /* error packet */
+>  
+> +		if (!(dma_flag & DMA_SOP)) {
+> +			skb = bcmgenet_add_frag(ring, rx_page, rx_offset,
+> +						rx_size, dma_flag, len);
+> +			if (!skb)
+> +				goto next;
+> +			goto deliver;
+> +		}
+
+[Severity: Medium]
+For a reassembled frame, dma_flag at the deliver label holds the status
+word of the final EOP descriptor. The stats code in bcmgenet_desc_rx()
+then does:
+
+	if (dma_flag & DMA_RX_MULT)
+		u64_stats_inc(&stats->multicast);
+	else if (dma_flag & DMA_RX_BRDCAST)
+		u64_stats_inc(&stats->broadcast);
+
+The commit message says the status blocks of a split frame differ
+("Only the last block holds the checksum of the whole frame"). It
+doesn't say which block carries the DMA_RX_MULT and DMA_RX_BRDCAST
+classification. The MAC already has that from the destination address
+when it writes the SOP block.
+
+If these flags are set only in the SOP status block, would jumbo
+multicast and broadcast frames go uncounted in stats->multicast and
+stats->broadcast?
+
+Could the SOP descriptor's flags be saved when frag_head is set up and
+used here instead?
+
+>  
+>  		/* Build SKB from the page - data starts at hard_start,
+>  		 * frame begins after RSB(64) + pad(2) = 66 bytes.
+>  		 */
 
 [ ... ]
 
