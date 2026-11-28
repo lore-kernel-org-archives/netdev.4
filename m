@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875868;
-	b=CAu7H+Py1bdajealZTHFFSZnA6w6+ioIiIbYU2D596VZN8qOLaNLXM8zQhLOB2t/HAsZ
-	 aiDQ9Mx2WjduMQZjklUcetZyj6uhVJJq6BBRIQPUr8T6v461BxRzYZcouWCRlYAy7E2M2
-	 TIeLkGIViDuEwXfJ4awZOOkdTLaMWLC69dNntfaanbWAsx1/RDLx313wMN3Il1Jhw61ac
-	 +qty9+3rebdhgQG99vSJZTBL4BI5SKb/rUm/33zoEiZ6sUpKrxeXW/3HeK75eGFNxZQq3
-	 RP0AQZC+w43rWEv4YXiIpkvAflWWbWUX0Pi9rlJSBO997+WWHHZPGNonigTCVTZgV6g==
+	t=1795876136;
+	b=yKs3ZvyRkz3u9I6txXvTaQ3bZMLBbA1jVFAdqGYwHmj+KrlEnSYfbxviIo60LPn4dr+E
+	 DxfF05FIXy+TaGlkDnVTLh4G6W0SjgFi6KnC6WiVKYY5EnBYhgkGohgESu0nEzQ/A3JW6
+	 TJrlnpIAgM7xbnIp4Mhb+boJdk2QImIcITewO/sZmTbSnRQvnOM9sp4943ukGWqOp1Y9O
+	 2X0KfM8Jthm2i781FTER0Q+49JRlkFEtpDmj7IHBom1k+CGjkybPeS/HvnviYTpE38poZ
+	 MsTrh4jJJoKGhnHgTp0smqgpjTXt3jPTL/8Ku5is5I8g7bz98vehIWCrB2/Ux6h/IRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875868;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5X8d3HsDBivPLdnAdOrzG4BO+ebQzBXrIMOSDxhQM0I=;
-	b=0HpSFJUP3qGRVhhgh9okgRGLiBThBnUuDcUEqLr27+B3DZpBPKshn0WRI7a/T1tiOcjv
-	 FvhDmUtAL9HY8R1AUqbJIzZ34ojFimmdiY5HPuw0r8P3tVQxCur7o93NHxjdTlXQb7GdN
-	 XKSVKwhyAw+LlElJfltCvrHEnw8zgBEy4ppfNXZBEYSdGQZhUPHeLOG44GLtZfKyV0jNP
-	 uJyqNmuoFnwHhMdZ63+XBFpCEJHm1oTMJuEfvUnfwfAhLxyK8ryCNOEGWv92/QBLzzhLv
-	 Yn0jXApge+dNUpJRcb9fDx320BspQglYVj66ophBrDgg+G2WdpAIbD/7X5j0WEtQK4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795876136;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vvO9SZfU7LrIpiv5hjwc3qv2UGa/W/F2qFlVuQDvzRM=;
+	b=5Gjx3FYZakcTpJi5pCUuHvLRboZOXMD66zibhiNTFrJbcdsnwsykrPoPaMfiIVKepb9i
+	 XZUjPhBZDGyNxC2e52p2RJkJmlsKRhvoWbTL/2jk74XbSz5cxDedwg0LMzpepu4dwKNLE
+	 MZlxbsc5wUPek+W0BU6ZWwsfQaBvRUSApWnbE9wbhQH9YnWyBsIhDLh7ajeAn1sLhBLmV
+	 cDZgr4ZLuoFVNFWs19GBjc9jrmLlefG+2/HnmROiSg8MX29/s0b0rDbFKnrSrqUTutdYb
+	 iOx45ReMzclrn4BQyw1hGbRwiqALGv0C2AnW+dgDkJglsMl78mUx4fiPsw1biGvhOSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MXvWUoup;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hx0FF13d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7CA7606A31F
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 14:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7CA7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082C8606A31F
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 14:28:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MXvWUoup
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so72191761fa.1
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 06:24:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795875866; x=1796480666; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5X8d3HsDBivPLdnAdOrzG4BO+ebQzBXrIMOSDxhQM0I=;
-        b=MXvWUoup056aojkZQ64kDIhuF72O54OMEH/2rvWL0ShljRoGjaKEqN03MATwapdPF2
-         baf+o5EUuQKsYq7e+b1wKfnu1a818OdkTOJL1mluAV08w8E4rYIjKwj5GqHCxlrqNJJs
-         sZJ7Ympoxh9gYih8zbcOmyB08m9wco9SlU6CEzHlssjmgAzBcj2GiPtVaFEnqVFwEu8b
-         7bPGyaeZpLmRwOXwCE/yW03qfzxtJuxjMcctj4CqlGvfEyNorX6rQ6kjcJsWyniTlInf
-         DnCc6jAE599wdemXnSerfkcTx3LIEwBn/c97tb3Ajno2HjE2MQtIHWHpkJsJmXp5LoCC
-         Ikcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795875866; x=1796480666;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5X8d3HsDBivPLdnAdOrzG4BO+ebQzBXrIMOSDxhQM0I=;
-        b=K4ogSdBV2hK/K3hv1hKQGuLblpqpzzIJWQtcLQmHwck7tTGUd0dtE3qiX5aJPQQceS
-         7ZxRdGopbXMQb1c+f8Md0PJ8oR6szpErMEQLqCjCSq0I3qC+m2uaUt1W9hS/TLpc4NfX
-         uCX7MhWOudrzDX/gK/Jq3DEd83K3rtCnV/attpIz+iDVnqiCwWlfX/x1F5p9UUJxgqQ0
-         0wpX+RLYpzZDwte1fPOeBlVXEvS68+hIWWLbfRuUKRWo84R7KRmWLGJWA80uh8mAucUJ
-         qpb2VKrL+8V053QvtRd4OwrYXH6IVWnI1SLWxbco1PxCjbgM5Ld7pqcI0VQiZpQXfLXL
-         ptvg==
-X-Forwarded-Encrypted: i=1; AL+hErE5I7fa7u0fNm+HD5DdoD4+7svlCRpR+7dxvIA/V+WpeOUr8d86Tnw4u/cEUHrwV3VMdWMaeWA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z95D+lDbIgj8Z5uJvrWCmO+Z5QFD+nG5sirAwBGlwcRWWjhMnLG
-	RmyiEYZUlzdUz6Ygjaa5mc3mqOiEXvGwnJkJXkXiyQE4jwhll46q5IGV
-X-Gm-Gg: AZFdTZcwotIapWBRrPlXwRRAPQxLhiyWlfcy2qBTbhak7F3avOrK5ihwx9vtmwXfWx3
-	rh9sCRd8O6wr76oLB5Zz/Zhyk/rUl3nO8jyG6dp/plkMEbUHSKgkaZKk8iek5byHL4OcCjDmZut
-	Ebr1mFFQvCWGDfiwal1wrvwAAGxcLDKrothvF/+kJ0CGi2iDwE6WqH04B0CSeatxv+njcrp8wMB
-	FSIYH2NC1tBSUydG4Qu01K+gCU/2/SjW3cVmXFYKhHF3rJ8CgGepKnBS7ozdl8lYVWsSXiTde5P
-	2bp5ZKO+zbpqhWDIDS27TnwvqgxzMZrhek90a7PbKQIUf+jOKTUsLIpiZNIKurjwXEwXdWBBPva
-	B6lmX22IhqLoXFKpjcsWFXbINxvYJ0zq2iGfRgBgyTYBaEhw4PDjonlJeGtbEEwn/Qm6uHf/XR+
-	JDhd1tpK9I9eP3u/a2rOHbIjOnOPVANJxbgQNJNxNuNWLQYvVOBgnjjlSHEPdSY9JaFZeXLpbOh
-	Xpn3G8H5DX4h8eE3DJZ1nM19R/rncpRSZwSclUil7V79a/BC1V60wOgjf/dxe70lxTefEBiwi/J
-	ZpsTdWaelsjLM69tkzKNDsvjBuI64OzzMjJ3n+hG+E47zhsxM6JwALEM7m2nzQWMrFNB
-X-Received: by 2002:a05:6512:401d:b0:5c3:38ba:937b with SMTP id 2adb3069b0e04-5c338ba94bamr2049562e87.36.1795875865485;
-        Sat, 28 Nov 2026 06:24:25 -0800 (PST)
-Received: from CCM-PC ([2a00:1598:d30f:a700:4c20:59e5:ba8a:3252])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c344c5e10asm501588e87.43.2026.11.28.06.24.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 06:24:25 -0800 (PST)
-From: Yongzhao Chen <yongzhao.derek@gmail.com>
-To: Christian Marangi <ansuelsmth@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>
-Cc: Stanislaw Pal <kuncy7@gmail.com>,
-	netdev@vger.kernel.org,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	linux-kernel@vger.kernel.org,
-	Ziyang Huang <hzyitc@outlook.com>
-Subject: Re: [PATCH net-next v8 1/2] net: dsa: qca8k: let regmap serialize register access
-Date: Sat, 28 Nov 2026 15:24:25 +0100
-Message-ID: <20261128142425.5385-1-yongzhao.derek@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261106225403.272212-1-yongzhao.derek@gmail.com>
-References: <20261104120130.48455-1-yongzhao.derek@gmail.com> <20261104120130.48455-2-yongzhao.derek@gmail.com> <6aca850a-ef67-4451-aaf2-977be884d1b0@lunn.ch> <6aee175b.f01aa0c8.37eba4.18ea@mx.google.com> <20261106225403.272212-1-yongzhao.derek@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hx0FF13d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C004E1F00897;
+	Sat, 28 Nov 2026 14:28:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795876135;
+	bh=vvO9SZfU7LrIpiv5hjwc3qv2UGa/W/F2qFlVuQDvzRM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Hx0FF13dHP5v5O8inHssQLCBqXrvgFjouxfO3+PAtMRU5DeGmBCOLXbFmSijijVYv
+	 X+Ja/Mp1+kalLZna3VF2JSYttxPhONmTceWMx7Xecm+z8VdABdt15OVdY0HFiLAcw6
+	 TSN14ngcTuCmzKLTb1dRLpv3f/y7Sc4yoNCDTNkC4DEXNEiLfzKdBNSgKGXDeOM6/U
+	 LmitgyB5OGWY4yxPbmJuoKFuvE6BK7JUqi3J5WMV60y84sYvdwElRLK94XtdQOhT4t
+	 DnXiiFNyz7fyhwKX+bdeyJ0cPjByZqFKb5k8iLRUs/YCZKgTp17k14cim3QphAfOeG
+	 CdvCGvJbvhB3w==
+Subject: Re: [PATCH net] net: dsa: motorcomm: Reject isolated redirect targets
+From: netdev-bot+sashiko@kernel.org
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Sat, 28 Nov 2026 14:28:54 +0000
+Message-ID: <179587613426.3135.1461093836269576159@kernel.org>
+In-Reply-To: <20261127142732.1337041-1-mmyangfl@gmail.com>
+References: <20261127142732.1337041-1-mmyangfl@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,21 +61,173 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Ansuel and Andrew,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-I am following up on this thread because Patchwork marked v8 as
-changes-requested on November 11, with no replies after Stanislaw's
-and my messages on November 6. Stanislaw's MIB and management frame
-series has now been applied to net-next, leaving .disable_locking = true
-in qca8k_regmap_config as agreed.
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
-Before I rebase and send v9, could you let me know whether our
-November 6 replies answered your questions on 1/2? If they did, I
-would keep 1/2 unchanged in v9 and add the two-reader work_buf case
-to its commit message. Otherwise, please let me know what fix you
-would prefer.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks,
-Yongzhao Chen
+- [High] The new isolation, hairpin and same-bridge check runs only when
+  a flower rule is installed, in yt921x_acl_rule_ext_parse_flow_action()…
+- [Medium] The new check refuses a redirect from a port to itself when
+  that port is both hairpin and isolated, but the driver's own hardware…
+- [Low] In yt921x_acl_rule_ext_parse_flow_action()
+  (drivers/net/dsa/motorcomm/tc.c:1087-1088), every case where…
+
+--
+
+net: dsa: motorcomm: Reject isolated redirect targets
+
+This patch makes yt921x_acl_rule_ext_parse_flow_action() refuse to
+offload a mirred redirect in three cases: the target is not in the same
+bridge, the target is the source port without hairpin, or both ports are
+isolated. Such rules are rejected under skip_sw. Otherwise they fall back
+to a software-assisted TRAP.
+
+> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+> index e3f057ed580f5..5713ae84ece7c 100644
+> --- a/drivers/net/dsa/motorcomm/tc.c
+> +++ b/drivers/net/dsa/motorcomm/tc.c
+
+[ ... ]
+
+> @@ -1072,6 +1075,27 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+>  				goto fallback;
+>  			}
+>  
+> +			/* Port isolation takes after REDIR judgment, but
+> +			 * software may deliver such frames.
+> +			 *
+> +			 * Bridge membership changes may break existing REDIR
+> +			 * rules, but we cannot do anything here: driver can
+> +			 * neither reject such changes (port_bridge_leave() is
+> +			 * void), nor tell tc which one is invalidated.
+> +			 */
+
+[Severity: High]
+This check only runs when the flower rule is installed. What happens to a
+REDIR rule that is already in hardware when the isolation flags change
+later?
+
+For example, with swp0 and swp1 in the same bridge and not isolated:
+
+  tc filter add dev swp0 ingress flower ... \
+      action mirred egress redirect dev swp1
+  bridge link set dev swp0 isolated on
+  bridge link set dev swp1 isolated on
+
+The tc rule passes the new check, and a REDIR to port 1 is programmed.
+The bridge link changes then go through:
+
+  yt921x_dsa_port_bridge_flags()
+    yt921x_bridge_flags()
+      pp->isolated = flags.val & BR_ISOLATED;
+      yt921x_bridge()
+        if (pp->isolated)
+            ctrl |= isolated_mask;
+        yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port), ctrl);
+
+None of this touches the ACL table. Wouldn't hardware port isolation then
+block the installed REDIR, so matching frames are silently dropped?
+Software mirred would have delivered them. That looks like the same case
+the commit message describes.
+
+The same seems to happen when BR_HAIRPIN_MODE is cleared on a port that
+has a self-redirect rule. It also happens when the target leaves the
+bridge, because yt921x_userport_standalone() writes:
+
+  ctrl = ~priv->cpu_ports_mask;
+  res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port), ctrl);
+
+The comment only mentions bridge membership changes. Is it right that
+nothing can be done about flag changes? BR_ISOLATED and BR_HAIRPIN_MODE
+changes go through yt921x_dsa_port_pre_bridge_flags(), which returns int
+and gets an extack:
+
+  if (flags.mask & ~(BR_HAIRPIN_MODE | BR_LEARNING | BR_FLOOD |
+                     BR_MCAST_FLOOD | BR_ISOLATED))
+      return -EINVAL;
+  return 0;
+
+Could that hook refuse flag changes that would invalidate live REDIR
+rules?
+
+For rules without skip_sw, the driver already records
+ruleext->r.sw_assisted. It also has a downgrade-to-TRAP path in
+yt921x_acl_add():
+
+  if (use_trap) {
+      aclrule->action[2] &= ~YT921X_ACL_ACTc_FWD_REDIR_DPORTS_M &
+                            ~YT921X_ACL_ACTc_FWD_M;
+
+Could the affected rules be rewritten to TRAP the same way when bridge
+membership or flags change?
+
+As written, the protection only seems to hold if the bridge and isolation
+setup is done before the tc rules are added. The commit message doesn't
+mention this.
+
+> +			dp = dsa_to_port(&priv->ds, port);
+> +			if (!dsa_port_bridge_same(dp, to_dp)) {
+> +				reason = "Redirect to another bridge";
+> +				goto fallback;
+> +			}
+
+[Severity: Low]
+This isn't a bug, but dsa_port_bridge_same() also returns false when
+either port is standalone:
+
+  /* Standalone ports are not in the same bridge with one another */
+  return (!br_a || !br_b) ? false : (br_a == br_b);
+
+With skip_sw, a redirect between two standalone ports, or from a
+standalone port to itself, reports "Redirect to another bridge" even
+though no bridge is involved.
+
+Rejecting the rule is still correct, since yt921x_userport_standalone()
+blocks all non-CPU ports. Could the reason string also cover the
+standalone case?
+
+> +
+> +			to_pp = &priv->ports[to_dp->index];
+> +			if ((to_dp->index == port && !pp->hairpin) ||
+> +			    (pp->isolated && to_pp->isolated)) {
+> +				reason = "Redirect target is isolated";
+> +				goto fallback;
+> +			}
+
+[Severity: Medium]
+Does this reject a self-redirect on a port that is both hairpin and
+isolated, even though the hardware allows it?
+
+When to_dp->index == port, to_pp == pp. The second clause is then true
+whenever the port is isolated, even if pp->hairpin is set.
+
+In yt921x_bridge(), the hairpin branch runs after isolated_mask is ORed
+in, so the self bit ends up cleared:
+
+  if (pp->isolated)
+      ctrl |= isolated_mask;
+  /* to itself when non-hairpin */
+  if (!pp->hairpin)
+      ctrl |= BIT(port);
+  else
+      ctrl &= ~BIT(port);
+
+With skip_sw, this returns -EOPNOTSUPP for a rule the hardware can run.
+Without skip_sw, the rule becomes YT921X_ACL_ACTc_FWD_TRAP, and every
+matching frame goes through the CPU. Before this patch the rule was
+offloaded.
+
+Should the isolated clause leave out the self case, for example:
+
+  (to_dp->index != port && pp->isolated && to_pp->isolated)
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127142732.1337041-1-mmyangfl%40gmail.com
