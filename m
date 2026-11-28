@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795884475;
-	b=jgccx6nxQh+TMDU6FQRG7QQD+5iVGZOcr8conB8vBwlXlVyc82FcPNUB/MMlUBG1GnFX
-	 6TkFV0PkDoie5jWkTAmcn5d7OzTH0RN12KfcRWEQ/UOPqscAKnPajADcHRDJF24e6V5tq
-	 cxS425njkXgxzebBvEbrn3c1AhXk6wmuWSTFcpy72gRmZ67Eqs/LMD6SuQIwe65r2MkIr
-	 QNjw5Xg3XuAPjddEKRwyE+SawaVoqE8vIBHmg5andgnE47I7OQ36YC5kOXjvE7LZ2G4RP
-	 buFeLeUo+cDoIbFkhWZmWIrVYx7gnk8hjhQqKyzmVtfsFDF4WrXmlDVqG7BE+yzZvFw==
+	t=1795884478;
+	b=RLm3jQmEaOLRP0G5wUVMbQVj+vJrjUO+Kt99TJEA+HELbNi+0MNTIU8I9OuDdsPYuJNV
+	 1MeamYcpDG12y9u04xLCTmxCkQaqkDh5R9Xu0iewvNTpdMa6gMQvjsF7ProrAHZIl4kJW
+	 5i1JcxSt/BxbZTwtkG/sKXEmGYC+9GVqGfvZhYo0/4xZ86pqmFD8cV3iquG2YxlwbJw9I
+	 Rc4s7A0rXizDL4z6px5y+YwZG9XUwLlaqxn6jpFUUnCiK1M282JckcqLhKE6EsrQpxCoF
+	 DOQkNLF9+ng5UKLYHZJEOrARclbD3tbzXUVWKzAL3D4S8LhE2v01tRxXTh9MfJb4j7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795884475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795884478;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BngSjGIeJGAIvkbEHYkZruK4t35H++ZDzdxb2APypi8=;
-	b=OUJg2S4rC2z7cGLK9xjAt74riWJOaIUEDFERLQIiTmc0V151kbzgAHtFb1eHz2vbmA7p
-	 GzmeiFHqdug4dR+JtU1T7PPemCwGsxwQiUROPe2pMnEvWHlFD+Xcdzu7InFm3THFVAXxD
-	 AhKHnJyuPN9d8IWEYCRiCVenR4V9NvL5J+KgqbrXLyzkYD3ovA82nk8Odq21GKuYT9I9Q
-	 27w+/+X29YScbD4YaW0im50sA1VXJoEaqieHMmcEupT9+t4fiEe7AHNIRkEkL9s3DQfOj
-	 g5gl5TbLxpTYIYQheQJtb/EcXiQL/jzsG5GlDJBFEIp9Jtg8qoXFSHbSQBGFyCUl78w==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GZFyaF3Xwp0IOTfYzDOHvcY71cJV5M/SkvXDRBagO+A=;
+	b=TLx0c6+mgSKvdsbw56b3E/Ey/Pea5qPOWXT5aEAOnPCSDKh9hF6UErbgE8s9NshIeUK+
+	 kufBssM+A1OmQKQa9I/Ib7Cxf+LCpVmp2GW6C2UJRQcJkVJ49puiBw/llsDZuXbggCEdE
+	 GFhJ0hIeM7BfY+FXl9cEFYq7pa9zLLobd0Gg8EA0DoaE55x23E1/35aM5x7lxSHMZ0Yxc
+	 UWb1rq/esUKfWJ/UHlDWAcf+jB+tIOaSR19zYzz2SQm/+NY9zD1/ayfiaMRnwohPpagCs
+	 RPiZYOtf4noVisk08Cbb6hhp6ZttvmNOGylNgXAf2BDN9JztNl+tkwVW0ETvXlpNX4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=vFIiTcqT;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hkJgDfIY;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F9A9606A321
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F9A9606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57FA606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:47:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D57FA606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=vFIiTcqT
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so10316818a12.0
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 08:47:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=hkJgDfIY
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so10588519a12.3
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 08:47:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795884474; x=1796489274; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BngSjGIeJGAIvkbEHYkZruK4t35H++ZDzdxb2APypi8=;
-        b=vFIiTcqToQeJhfwMHGgJMjUTSAGtgiRGCHLpCav57rstTHMs8I2c9ipl0PN8ZLb9Ik
-         5N1+rchLAAErgXs0WwJyv0BWyJiTGQ0LR/wj4+9ljg1a3KiyEOdXjbE6X7T3xJ5CmXwY
-         fsFpcZkaepT0Sqz5sOx1+K+zxe1qt7deQI0c5/FEJDDrim8aLwARWgpRLOaFm1ACvieV
-         ezKIRdyi/xMn0Bq5E7qQdJp//Oiz+vu68hYXcFF7AWv0ar6nbh0MfVqufsfkBfYDwZpw
-         ygXA1Xa3ifZ5ZP84l0TgdoMtf7jueB//QOUT52vCrK+DRExmIy5c6Y0qzjlPLTUYN6DS
-         rPwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795884474; x=1796489274;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1795884476; x=1796489276; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BngSjGIeJGAIvkbEHYkZruK4t35H++ZDzdxb2APypi8=;
-        b=l+KyV8VSbE+VAL2jAiv2WruN7PPxwFu0weddcKeLCyeLlN29p1SVkQQrqrbi4fSfGl
-         xwMGEjgYgDXtWdNlfzkJuYWKcVvq7wk+E3VGIa0QGeVt9dbI+fplkA3JiqXndaozwSqD
-         xT8KhOotG9vOBQB/EBAj4Acmco26MLrfyFJAgSA/2EYxze3zWCFzC8rdkx500T2sLIg9
-         WZHP9uppLdahXBVLhqGfmUsaC/W7fatC10gd8Ou470hIXz9iPbe/raUUIAoHRlENHEG2
-         sLlgt8BCnYtvPSPIGLlEjvHJhoXtyWWNQjspgxuekVc9bleJRNDP8n5kKsEJE+6VfAN+
-         DksA==
-X-Gm-Message-State: APuU4Z9Q0OretLvC48pKofT2RORYRHjDn+rEe6x/w9k0nCtW2mfEDf/s
-	oSlIQfJEnuWe2TaX64dnNcXPL5SzPzGaQxhh47X1BB3sQfplN3rZqiZJhwcjUDzuiLwwYjmOoo0
-	h3KbEJZr1
-X-Gm-Gg: AZFdTZdunVIAL8A4WpO3I1wQEGNzXrrHt49mlKbxNVxLYtjhpLFX25ECf2gMhlIQ/aw
-	GAaZ4kB5T43x5LJ+8isctgYA5Src475BiGusIMqjoDJPDkx71gmjLNSloUhjyPRWFBTPd/jeO0R
-	PiJPmRYkIbThvXYjReQfK6Aere8AcC/eukkVABsBP9afdhjOLFok0nTF9Is8ZED5d9D0mbkTZCy
-	X+r2uOeOWNjNQ8XXhK8G6xNN/ug5ThiB/NKsOuM9/A9VE88VsnAJ0lhp5LxzMjtDcQyy7LX8kYz
-	yk6MZgmuDcdegmN1fyjkIs17FyJOhcYBNp+IDygFcaRQW2x39arY0iy4voPuwDwFiip0Ya+ioyM
-	QvrJ/cwnyKAKSTL3d/uHPkzx9i5rWfyoYJPvUp8JBNxGfAQI7AZe0jLQApjzETCNlZkQhkpGnhj
-	jwA1loDza0PRWJT73VhWwNksXunqUgNvSj+HHOeBjlSWT9yohoIJt3momRfoNV1QFac3mq29raM
-	ebfroAsA6U2XoDVBqvZil2+PJSVxHdiQSw7gYI2CYTNqC6Ig59pTz0xeWKxAG6n6R8FT+2Wam0g
-	4mqUjcHYjSd9OQmapo61SyKiGi6dakwEIA7kcUAWSQsunR2hK/m+4tlultcpZWeb1NFG1H0EhAY
-	l9c8q+M47+MXhU+eMQMwm7deaVUJgExrO1HmymrI4vBOQUTsNaGsnDzCYJRj05o0zB2D+C8+6p/
-	UqctrH0J1WBKcFnIpGZklzvBViCCi3ZDB+vPHaH7lyP6jD8cen/m8Krr5PiPAefzK3aEeWXShDv
-	H7rI9/rNgURMCHGnBBijf8AzIqS3D62KfVXCJsBzoBFCArtFW/P3jd419++Ev6+eYTINRHlp2qu
-	4G2S5tpg7nzQfQ==
-X-Received: by 2002:a05:6402:10c5:b0:6b8:6d68:23dd with SMTP id 4fb4d7f45d1cf-6ba37c7b98emr16380091a12.3.1795884473926;
-        Sat, 28 Nov 2026 08:47:53 -0800 (PST)
+        bh=GZFyaF3Xwp0IOTfYzDOHvcY71cJV5M/SkvXDRBagO+A=;
+        b=hkJgDfIYl95FokfHXACpJYHtQ7EEUh2Xi/p9N10WRGD5t6NIx5aqIyR4MOMmV32Rqz
+         EwUQC6EEOFOBGzYnrmjMS2/zN9k5bCvIawC6hxGy5O976e2gp7d6oYzVHZ2CL5ocXc4N
+         ohcyPfPgKdkWdMqLnu98Q0oDnGle67y8hyBj4c8vcruHib+/9zNgyZgHKVsU9LIRmtNL
+         b9J+AP5eufWKBL76IeULWKManf52znERTQ7tQpg3gFJilWQYzpbxdkDP7Mq58NG7eeOY
+         XN5tPUQgR24J8mcPlx/yL+4XduzEcYcUb/SHj5q9/pG6lrIfP38AC/kZUBbkayS3EcO/
+         a0/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795884476; x=1796489276;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GZFyaF3Xwp0IOTfYzDOHvcY71cJV5M/SkvXDRBagO+A=;
+        b=SyACutJDFIBKP+/V53Uh4zP65uL3UFWaelxna2dYtTlIKeQDTsnFOjJYXv5rtAJhvC
+         9+/4lqf/YkhDJT4LRXZVu0/ubfxKy0M6rWOZML9h3TrYI6pt37N3uzoQEmxuvIH90QRy
+         2EdSXjIW+VJpFUNhdYo1hPEntTmya15RTR4beqjIImLgwDPB50EV/r4GjP9VjYzfhXL0
+         UiW8lopRlUR7Xjyh3Rvz8BtQOQpfWXj20+vINh31VziiFTJ8bUb8CWd9r9bY8aSSfWTM
+         lIlSvvwesB3Pb6cmjgY2hQ/DS3/cBrpYdpq5MfmR4ZsUMcPMUhOngxLIGmFb/oDCWWJh
+         nJBw==
+X-Gm-Message-State: APuU4Z/fAppkgJq52XezbZZQjHjXHhLhzTMxkxjsWzaF3cw0lX6bgAJE
+	TzqEvRDYM+7squUGvOD5+k40+Y5ntfYIEgwMbygYO5FJ6qnqZhb8EKCwM9KmgjwnLTtxibIYvt8
+	KN4kYpDCQ
+X-Gm-Gg: AZFdTZcsJPjUbubtLgWUCgGjboG3e49gENZ0Mi9LvhiL8JBi0l1vHR2nGQEVvMEEG+3
+	SUXoNybleG9wuMFWs5hjvnkfqActAUmUh+fwTsrxFeNxklEmqQnLHY1PWl1UT4gWT36piBkHymq
+	3kGbRLeGkd2XLuahcVwx1MwuI1VNpqy+sHn8O9yYWxhemHii4B29bi79xPPRUeM4sdfF1OGVWpg
+	BqqQdUFpz+oFzrWcPo284JeHXqHEC2jf/Me0DXmQSWmD/D/0Ob6ENddEP5TcGLXnw5idewDjt8x
+	+qK3dMTpeyW4s/EwIsspWX87ktf/kPCkLbstxIyDg+ioJRPzpn8gB1tyb7+nvjv7f6RQhEa9wC4
+	JlHbmvRtyVZzfWshbzkTbJsYhcWl/z19KgbWVg1zsc1slPSKVUpQ2HcvRavPiROPgGvY/OFmrl7
+	x9JbOtJAKmBXQbQ+zogIb04T85WAr36C+75zZvoiauQF2va1rT92bwGcRK9YFmbpycCziB78cce
+	MRtCjyyK4jVxWt3QvMTRG8Tm/ToQR2aKwi9SHdQVmZp2VGgvMjT0yUDsHdu9DymWTpISyIPYOO1
+	rZH0U5buycAZ2nJgxia90tsk9xI0AoJBhNkMIolJBw19GvxSkKpWSpFJwMkKFLjNeatwMH4X9k4
+	NdW0t7BmGkH29WJhmITCyUGB+BZHzdHsofXAWwGgLwV88j1JoD36LjeC5cjI4tFMuqZa2tS1jKW
+	bBtUHrSPLQRiKCpDLxF0S90MHBAcgmS1DXjTumLlNE7Fo+/Awks/2qb0SmUN6FzYS3QANFbGfb0
+	x8Otp7HEsUTrKupj4d433HNH7Dv8NNVNY3FoPkovNILRFcP1e5R7wu3g+7hF/YvW/2MugagSXH6
+	k3vy4iNvi7HOrLSXwZ3KLYQ5ow7G4yUNXQs=
+X-Received: by 2002:a05:6402:234b:b0:6b8:9d20:1371 with SMTP id 4fb4d7f45d1cf-6ba6fbbf22dmr15613564a12.14.1795884476168;
+        Sat, 28 Nov 2026 08:47:56 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba9b131d3bsm9488979a12.34.2026.11.28.08.47.52
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba9b131d3bsm9488979a12.34.2026.11.28.08.47.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:47:52 -0800 (PST)
+        Sat, 28 Nov 2026 08:47:55 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -93,10 +95,12 @@ Cc: davem@davemloft.net,
 	willemdebruijn.kernel@gmail.com,
 	kuniyu@google.com,
 	steffen.klassert@secunet.com
-Subject: [PATCH net v7 0/2] ipmr: forward GSO multicast packets
-Date: Sat, 28 Nov 2026 17:47:54 +0100
-Message-ID: <cover.1795882892.git.julius@bairaktaris.de>
+Subject: [PATCH net v7 1/2] ipmr: set up GSO state for tunnel vifs
+Date: Sat, 28 Nov 2026 17:47:55 +0100
+Message-ID: <c57fb3de14307bc07933dc9bf0bed56f678bcf50.1795882892.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1795882892.git.julius@bairaktaris.de>
+References: <cover.1795882892.git.julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,101 +112,223 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With fraglist GRO or UDP GRO forwarding on, a routed IPv4 multicast
-stream arrives as GSO packets. ipmr_prepare_xmit() drops every DF
-aggregate larger than the MTU, and ip_encap() sets no tunnel GSO state,
-so a GSO packet sent to a VIFF_TUNNEL vif is dropped during
-segmentation.
+ip_encap() pushes the outer IPv4 header but does not set SKB_GSO_IPXIP4,
+skb->encapsulation or the inner headers. A GSO packet forwarded to a
+VIFF_TUNNEL vif is then rejected by ipip_gso_segment() and dropped in
+validate_xmit_skb(), after being counted as sent. A device with UDP
+segmentation offload is handed a GSO packet whose transport header
+points at the inner IP header.
 
-Patch 1 sets up IPXIP4 GSO state, outer IP IDs and length in
-ip_encap(), segments an already encapsulated GSO packet in software
-before it, as an ipip device does, and completes the pending checksum
-of an encapsulated packet that is not GSO.
-Patch 2 lets DF GSO packets pass when their segments fit the MTU.
+Call iptunnel_handle_offloads() and skb_set_inner_ipproto() as
+ipip_tunnel_xmit() does, reserve one outer IP ID per segment as
+iptunnel_xmit() does, and set the outer length with iph_set_totlen(),
+since a GSO packet plus the outer header can exceed 64 KB.
 
-Per issue:
-- Trigger: a multicast stream from the network, routed by a multicast
-  routing daemon (igmpproxy, smcroute, pimd; configured with
-  CAP_NET_ADMIN) while the ingress has rx-gro-list or
-  rx-udp-gro-forwarding on. Patch 1 needs a VIFF_TUNNEL vif, patch 2
-  DF set on the stream.
-- Impact: the aggregated packets are dropped, patch 1 after counting
-  them as sent; no memory safety issue. CVSS 3.1: 3.7
-  (AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L).
-- Until the fix lands: ethtool -K <ingress> rx-gro-list off
-  rx-udp-gro-forwarding off.
-- Found: patch 1 by a Sashiko review of v1, patch 2 as packet loss on an
-  IPQ8074 router.
+A packet that is already encapsulated keeps the inner header offsets
+and skb->inner_protocol of its own tunnel, and ip_encap() cannot
+describe the header it adds without overwriting them: GRE and UDP
+tunnel segmentation would read the payload type that ip_encap() sets,
+and a device that segments IPXIP4 packets itself, such as i40e, would
+prepare only the outermost and the innermost of three IP headers. An
+ipip device offers no tunnel offloads, so validate_xmit_skb() segments
+such a GSO packet in software before ipip_tunnel_xmit() adds its header.
+Do the same in ipmr_queue_fwd_xmit() and ipmr_queue_output_xmit() and
+send each segment on its own. The vif flags are read once per packet,
+so that a GSO packet that was not segmented does not reach ip_encap()
+when the vif becomes a tunnel vif meanwhile.
 
-For UDP GSO packets that patch 1 encapsulates, and for encapsulated
-ones that patch 2 lets pass, the MTU check of ip_finish_output_gso()
-counts the inner UDP header with "net: gso: count the inner UDP header
-of encapsulated UDP GSO packets" from the series "net: gso: segment
-length of encapsulated GSO packets", posted beside this one; each
-applies to net on its own.
+Complete the pending checksum of an encapsulated packet that is not GSO
+with skb_csum_hwoffload_help(), as validate_xmit_skb() does for an ipip
+device, which also computes an SCTP CRC32c. This is done after the last
+use of the IP header pointer, as completing it can reallocate the head.
 
-Tested in QEMU (KVM) with network namespaces, on net (28a371228d4e),
-with this series alone and together with the series above:
-- FOU carrying SIT or IPIP, IPIP, GRE and VXLAN aggregates routed to a
-  plain and a tunnel vif, underlay segmenting in software or offering
-  segmentation, 1000 datagrams per case: net delivers every datagram to
-  both vifs in 2 of 10 cases (2 runs), v6 in 2 of 10 and hands the
-  underlay 39 to 73 GSO packets with three IP headers per offload case
-  (2 runs); with this series all 10, with valid checksums and distinct
-  outer IP IDs, no GSO packet with three IP headers on the underlay
-  (5 runs, one with KASAN).
-- SCTP INIT chunks encapsulated in IPIP by tc BPF, routed to a tunnel
-  vif: 50 of 50 arrive with a wrong CRC32c with v6 (2 runs), all valid
-  on net (1 run) and with this series (5 runs).
-- IPIP aggregates built by GRO (fraglist, UDP GRO forwarding, none)
-  routed to a plain and a tunnel vif: 1000 of 1000 on both, distinct
-  outer IDs (4 runs, one with KASAN, in which 37 datagrams of one case
-  were lost before the router and missed on both vifs alike).
-- An MFC entry to a plain and a tunnel vif, 4000 datagrams per arm,
-  UDP_SEGMENT, fraglist GRO and UDP GRO forwarding, DF set and clear,
-  software and device segmentation: all 4000 on the plain vif, and 4000
-  IPIP packets with unique outer IDs or the 100 GSO packets whole on
-  the tunnel vif, all 12 arms (5 runs, one with KASAN).
-- tools/testing/selftests/net/forwarding/ipmr: the same 14 of 22 cases
-  pass as on net (3 runs and 1 run; the IPv6 cases need
-  CONFIG_IPV6_MROUTE, which is not set here).
+Tested in QEMU with network namespaces and veth: 1000 datagrams per
+case in FOU carrying SIT or IPIP, in IPIP, GRE and VXLAN, aggregated by
+GRO on the router and routed by an MFC entry to a plain and a tunnel
+vif, whose underlay segments in software or offers segmentation (10
+cases). On net 2 of the 10 cases deliver every datagram to both vifs
+with distinct outer IP IDs (2 runs); with this change all 10, with
+valid checksums, and the underlay is handed no GSO packet with three
+IP headers (5 runs, one with KASAN). 50 SCTP INIT chunks encapsulated
+in IPIP by a tc BPF program and routed to a tunnel vif arrive with a
+valid CRC32c (5 runs).
 
+iptunnel_handle_offloads() keeps SKB_GSO_TCP_FIXEDID of a TCP GSO
+packet that is not encapsulated, so the bit then applies to the added
+outer header, whose DF bit is clear. That holds for every caller of
+iptunnel_handle_offloads(); "net: keep the TCP fixed-ID flags on the
+header they describe", posted for net-next, clears the bit there.
+
+Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
 Changes in v7:
-- Split: v6 patches 1 and 3 and a new SCTP case go to "net: gso:
-  segment length of encapsulated GSO packets" (Willem de Bruijn).
-- Drop v6 patch 2: Willem's ab5b219a7340 ("net: gso: fall back to
-  skb_segment when fraglist cannot satisfy checksum") in net covers it;
-  the two Sashiko findings on it (SKB_GSO_TUNNEL_REMCSUM predicate, UDP
-  linearization) go with it.
-- Patch 1: segment an encapsulated GSO packet with skb_gso_segment()
-  before ip_encap() on a tunnel vif, in ipmr_queue_fwd_xmit() and
-  ipmr_queue_output_xmit(), instead of dropping those without
-  SKB_GSO_IPXIP4 (Willem de Bruijn). This removes FOU/GUE aggregates
-  carrying IPIP or SIT being segmented with ip_encap()'s inner protocol
-  (Willem, Sashiko) and IPXIP4 aggregates with three IP headers reaching
-  a device that segments them (Willem), and GRE and UDP tunnel
-  aggregates are forwarded instead of dropped, so the commit message no
-  longer claims they were lost before (Sashiko).
-- Patch 1: complete the pending checksum with skb_csum_hwoffload_help()
-  instead of skb_checksum_help(), which overwrote an SCTP CRC32c
-  (Willem de Bruijn, Sashiko).
-- Patch 1: read the vif flags once per packet.
-- Patch 1: name the fixed-ID case every iptunnel_handle_offloads()
-  caller shares and the net-next series that fixes it (Sashiko).
-- Rebase onto net.
-- v6: https://lore.kernel.org/netdev/cover.1795295554.git.julius@bairaktaris.de/
+- Segment an encapsulated GSO packet with skb_gso_segment() before
+  ip_encap() on a tunnel vif instead of dropping those without
+  SKB_GSO_IPXIP4 (Willem de Bruijn, Sashiko).
+- Complete the checksum with skb_csum_hwoffload_help() (Willem de
+  Bruijn, Sashiko).
+- Read the vif flags once per packet.
+- Name the fixed-ID case shared by every iptunnel_handle_offloads()
+  caller (Sashiko).
+- v6: https://lore.kernel.org/netdev/ffd8ca7abd44882707fbca297889f6e43ced4a65.1795295554.git.julius@bairaktaris.de/
 
-I used Claude (Anthropic) to help write these patches.
+ net/ipv4/ipmr.c | 78 ++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 70 insertions(+), 8 deletions(-)
 
-Julius Bairaktaris (2):
-  ipmr: set up GSO state for tunnel vifs
-  ipmr: do not drop GSO packets that fit the MTU after segmentation
-
- net/ipv4/ipmr.c | 84 +++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 75 insertions(+), 9 deletions(-)
-
-
-base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
+index 836f3f95b20c..fc2ba155a9dc 100644
+--- a/net/ipv4/ipmr.c
++++ b/net/ipv4/ipmr.c
+@@ -1869,6 +1869,10 @@ static void ip_encap(struct net *net, struct sk_buff *skb,
+ 	struct iphdr *iph;
+ 	const struct iphdr *old_iph = ip_hdr(skb);
+ 
++	/* skb_cow() in ipmr_prepare_xmit() leaves no header to unclone */
++	iptunnel_handle_offloads(skb, SKB_GSO_IPXIP4);
++	skb_set_inner_ipproto(skb, IPPROTO_IPIP);
++
+ 	skb_push(skb, sizeof(struct iphdr));
+ 	skb->transport_header = skb->network_header;
+ 	skb_reset_network_header(skb);
+@@ -1882,8 +1886,8 @@ static void ip_encap(struct net *net, struct sk_buff *skb,
+ 	iph->saddr	=	saddr;
+ 	iph->protocol	=	IPPROTO_IPIP;
+ 	iph->ihl	=	5;
+-	iph->tot_len	=	htons(skb->len);
+-	ip_select_ident(net, skb, NULL);
++	iph_set_totlen(iph, skb->len);
++	ip_select_ident_segs(net, skb, NULL, skb_shinfo(skb)->gso_segs ?: 1);
+ 	ip_send_check(iph);
+ 
+ 	memset(&(IPCB(skb)->opt), 0, sizeof(IPCB(skb)->opt));
+@@ -1928,7 +1932,8 @@ static bool ipmr_forward_offloaded(struct sk_buff *skb, struct mr_table *mrt,
+ /* Processing handlers for ipmr_forward, under rcu_read_lock() */
+ 
+ static int ipmr_prepare_xmit(struct net *net, struct mr_table *mrt,
+-			     struct sk_buff *skb, int vifi)
++			     struct sk_buff *skb, int vifi,
++			     unsigned short flags)
+ {
+ 	const struct iphdr *iph = ip_hdr(skb);
+ 	struct vif_device *vif = &mrt->vif_table[vifi];
+@@ -1941,7 +1946,7 @@ static int ipmr_prepare_xmit(struct net *net, struct mr_table *mrt,
+ 	if (!vif_dev)
+ 		return -1;
+ 
+-	if (vif->flags & VIFF_REGISTER) {
++	if (flags & VIFF_REGISTER) {
+ 		WRITE_ONCE(vif->pkt_out, vif->pkt_out + 1);
+ 		WRITE_ONCE(vif->bytes_out, vif->bytes_out + skb->len);
+ 		DEV_STATS_ADD(vif_dev, tx_bytes, skb->len);
+@@ -1950,7 +1955,7 @@ static int ipmr_prepare_xmit(struct net *net, struct mr_table *mrt,
+ 		return -1;
+ 	}
+ 
+-	if (vif->flags & VIFF_TUNNEL) {
++	if (flags & VIFF_TUNNEL) {
+ 		rt = ip_route_output_ports(net, &fl4, NULL,
+ 					   vif->remote, vif->local,
+ 					   0, 0,
+@@ -1985,6 +1990,17 @@ static int ipmr_prepare_xmit(struct net *net, struct mr_table *mrt,
+ 		return -1;
+ 	}
+ 
++	/* Complete the pending checksum of an encapsulated packet, as for
++	 * a packet sent through an ipip device. This may reallocate the
++	 * head: no pointer into it is used after this point.
++	 */
++	if ((flags & VIFF_TUNNEL) && skb->encapsulation &&
++	    skb->ip_summed == CHECKSUM_PARTIAL &&
++	    skb_csum_hwoffload_help(skb, 0)) {
++		ip_rt_put(rt);
++		return -1;
++	}
++
+ 	WRITE_ONCE(vif->pkt_out, vif->pkt_out + 1);
+ 	WRITE_ONCE(vif->bytes_out, vif->bytes_out + skb->len);
+ 
+@@ -1995,7 +2011,7 @@ static int ipmr_prepare_xmit(struct net *net, struct mr_table *mrt,
+ 	/* FIXME: forward and output firewalls used to be called here.
+ 	 * What do we do with netfilter? -- RR
+ 	 */
+-	if (vif->flags & VIFF_TUNNEL) {
++	if (flags & VIFF_TUNNEL) {
+ 		ip_encap(net, skb, vif->local, vif->remote);
+ 		/* FIXME: extra output firewall step used to be here. --RR */
+ 		DEV_STATS_INC(vif_dev, tx_packets);
+@@ -2005,15 +2021,49 @@ static int ipmr_prepare_xmit(struct net *net, struct mr_table *mrt,
+ 	return 0;
+ }
+ 
++/* ip_encap() describes its IPIP header with the inner header offsets of
++ * the skb, which an encapsulated packet already uses for its own tunnel.
++ * An ipip device offers no tunnel offloads, so validate_xmit_skb()
++ * segments such a GSO packet before ipip_tunnel_xmit() adds the header.
++ * Do the same for a tunnel vif.
++ */
++static bool ipmr_needs_segment(const struct sk_buff *skb, unsigned short flags)
++{
++	return (flags & VIFF_TUNNEL) && skb->encapsulation && skb_is_gso(skb);
++}
++
++static struct sk_buff *ipmr_segment(struct sk_buff *skb)
++{
++	struct sk_buff *segs = skb_gso_segment(skb, 0);
++
++	if (IS_ERR_OR_NULL(segs)) {
++		kfree_skb(skb);
++		return NULL;
++	}
++	consume_skb(skb);
++	return segs;
++}
++
+ static void ipmr_queue_fwd_xmit(struct net *net, struct mr_table *mrt,
+ 				int in_vifi, struct sk_buff *skb, int vifi)
+ {
++	unsigned short flags = READ_ONCE(mrt->vif_table[vifi].flags);
++	struct sk_buff *segs, *next;
+ 	struct rtable *rt;
+ 
+ 	if (ipmr_forward_offloaded(skb, mrt, in_vifi, vifi))
+ 		goto out_free;
+ 
+-	if (ipmr_prepare_xmit(net, mrt, skb, vifi))
++	if (ipmr_needs_segment(skb, flags)) {
++		segs = ipmr_segment(skb);
++		skb_list_walk_safe(segs, skb, next) {
++			skb_mark_not_on_list(skb);
++			ipmr_queue_fwd_xmit(net, mrt, in_vifi, skb, vifi);
++		}
++		return;
++	}
++
++	if (ipmr_prepare_xmit(net, mrt, skb, vifi, flags))
+ 		goto out_free;
+ 
+ 	rt = skb_rtable(skb);
+@@ -2042,7 +2092,19 @@ static void ipmr_queue_fwd_xmit(struct net *net, struct mr_table *mrt,
+ static void ipmr_queue_output_xmit(struct net *net, struct mr_table *mrt,
+ 				   struct sk_buff *skb, int vifi)
+ {
+-	if (ipmr_prepare_xmit(net, mrt, skb, vifi))
++	unsigned short flags = READ_ONCE(mrt->vif_table[vifi].flags);
++	struct sk_buff *segs, *next;
++
++	if (ipmr_needs_segment(skb, flags)) {
++		segs = ipmr_segment(skb);
++		skb_list_walk_safe(segs, skb, next) {
++			skb_mark_not_on_list(skb);
++			ipmr_queue_output_xmit(net, mrt, skb, vifi);
++		}
++		return;
++	}
++
++	if (ipmr_prepare_xmit(net, mrt, skb, vifi, flags))
+ 		goto out_free;
+ 
+ 	ip_mc_output(net, NULL, skb);
 -- 
 2.53.0
 
