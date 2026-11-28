@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795870372;
-	b=5fGHye1tjgUyjGMKANR38YVGpqOwVumM3nVaxUsz3ZXm8kXJ31k+TzgBeO0cRlpp7D33
-	 ftJ703L5NCE0wyMaT78hNDN2ESjnD/BIpcqr//mm6C398E0czBcydIhBy7ftvl9JmctFz
-	 qIS7CAWdyROKZ1A5RtQ5amqfVgOHRPBXYOHjxUigxSzUFhZmy2RHazHlYMAnBS6Mldu/I
-	 P/nYjgN5jIHvpIQzpOZ0oY2Y+LctpG1VlQNOXVNdVO4Vk6H52NEoArwfAWl/BPx+3nPSP
-	 ZTP50xEF4zbdgRt56trhFG3/H+GT6H5l5w7uaz1j+6LPoBPj7w0LvE+5WN6Mniy8LQg==
+	t=1795870418;
+	b=QIvmOfXWzvKar7wCNYVpG/hf1KOGSZ13qljWFogQ1KS1j+99oZv3jjWnk0OCGRCBEeKM
+	 bAuxrHW+hRrMDrC5iIR5Ctk47uaEgu+iIu6mVq/lbKv5d0npXtcyYO2ldnWfFhKGmJvbH
+	 gHschbTT5ipQV7pWriD/yEjJG/ml70UFoJpa4nyY81AEW6A5e/WXXYHNlVRd2aXfqe1kI
+	 dedk3CNNaS+lUZvO+f8axsslZyBCWDZ6+IfLC5HhWzel4hUBco+cH6soSyVbLac/w5zFY
+	 1QZhs5D0fUgEEF5zqhlWPCocZx9j2N7tpS7G8dLS8jztJbGvaD82AbF28IJINjCK7tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795870372;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=yLW/dyD8I6PEk1YDdZv/3axmWhb2lbqGvW4A3W54gqw=;
-	b=HTyibniGB79tXAJta54CbbsbtF4cj0TOB5gmsRfR3riDcMSex86PaCpdaCimKZNdYon9
-	 RN5zgLXH/dY2ikSs9axxIGVylwPwKMpsXTN9klqlOnhyD3OCjCkJZ/haUftTvXHOT5f/x
-	 xbQQD8l7IK4Df4Kx4Sg2EFAXxaQpPIcxaK8+rODKvIM4KEyonZXHN+VA3Ar+93OgdgreP
-	 cIkAVk75HEGppht4jyhfVC8ZMkLfFzuMWuMGPal4wNTsC5bfWpVZJep2UOEyizI73BmyC
-	 1Gq1sM5KOPrIWAVmM2gwv91KH+WC7ghxs2GlfRwK8Y2Hf+mwQtVNNRRjbiC7EL4JzcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795870418;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=Fo9saT433Pl75bIBAL2ul6+sNUzVedshQQ3lEGlUuOmDZ0eItXvUvk37hilKxxfoYAYG
+	 Mqyb3D+aqC6kSc7YuaUfXQx7MZjXoQjfny3tfGKYIWMaPPIH5lR5Us+QTvA1tTTmKSYfX
+	 ySW/DKhNvJnVbTmp0e3iGElTWFknSUo5EFRUQxS4GqFLI7/DSdhJsqjDeaYH4qR51ZuH2
+	 lQqM4+zxsSrWW9UoHMu5dtWNats/S3VfNV2FB3/zytvfEydll+x4pVsJzxF1JrXj4joMa
+	 Jk18n/Gs++UJn9A6vQSUEgHu1J3PGntDQv2eTPMXUly2NZ0LWl8GA0ksFuqBX0sDj4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=r55aQfUH;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIK6JkrY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA7F606A31F;
-	Sat, 28 Nov 2026 12:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA7F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72B5606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 12:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=r55aQfUH
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 48118A0011;
-	Sat, 28 Nov 2026 13:52:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1795870369; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=yLW/dyD8I6PEk1YDdZv/3axmWhb2lbqGvW4A3W54gqw=;
-	b=r55aQfUHJMuYaaZACVD3ZWVg+sKHEcw2eZYaXIxordLm6MDWKTzov+zDXenxXz+8FieGb8
-	+TqY8Zwgbw/2Fg6Iu/jmI/bQRN059J5C5BCu+lm46zh9L5O+WZcV2djEMNk1d9WjqdzPit
-	/ecXS0I3P0Ma35TVV5LwDpHS3wSpcyMJmdzo6085yRrTC0dUel05hfLEe+nWOfWUrT1ogQ
-	yC9NVybRT/x/2sD0pYHLAq62IlD22Q+xcGKp7+0SASHA2l+3Cpm8tZruMK+x23y1yjO5QL
-	PzjKRFB9JqS1USGsO1r3oHvYP1adMJ9a50OfEoRYtGjqHtcDmK+AqEjOBkdYfA==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIK6JkrY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56861F000C1;
+	Sat, 28 Nov 2026 12:53:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795870418;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RIK6JkrYH/DNAZtRHLAu8E6ULv+SCtNnBIn+9pdmhmVcyj3rGv6mHvsDhvKvz0PF0
+	 F1MwrBxgNrpkedYd9XYb445xAqFsRbYMlVG2vPwd/ps9i5/2TVS+iUxGQO5pXWL+Kh
+	 LoQ7vEyAFrIN0xsYpVKk9TlAIPtVXw/oBGdMDosQWI6KFVMQZCE2Sj30Aku9K8qjzH
+	 XmhMFNycM9ouOWQXSojKNBGIvBa8mgaotOZ8W/M0emcHASCfWd3iRBOUEN8yiETwQn
+	 OWApqwlD+gDHtZkh/KBkhwK91nIe5Tl7SrcdqHp8tZVRfE95fPflAkHBco440qHstz
+	 I2K6goQCtdVgg==
+From: netdev-bot+sinfo@kernel.org
+To: Haoxiang Li <haoxiang_li2024@163.com>
+Cc: rmody@marvell.com, GR-Linux-NIC-Dev@marvell.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ michael.chan@broadcom.com, netdev@vger.kernel.org
+Subject: 
+ Re: [PATCH] bnx2: Free temporary statistics on netdevice registration failure
+Date: Sat, 28 Nov 2026 12:53:37 +0000
+Message-ID: <179587041738.3294.8122183572445716967@kernel.org>
+In-Reply-To: <20261128124827.1272924-1-haoxiang_li2024@163.com>
+References: <20261128124827.1272924-1-haoxiang_li2024@163.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,71 +63,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 28 Nov 2026 13:52:49 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Cc: Conor Dooley <conor.dooley@microchip.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Russell King <linux@armlinux.org.uk>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Paolo Valerio
- <pvalerio@redhat.com>, Vladimir Kondratiev
- <vladimir.kondratiev@mobileye.com>, Gregory CLEMENT
- <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?=
- <benoit.monin@bootlin.com>, Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Vineeth Karumanchi
- <vineeth.karumanchi@amd.com>
-Subject: Re: [PATCH net-next v9 2/3] net: macb: implement
- ethtool_ops.get|set_channels()
-In-Reply-To: <20261127-macb-set-channels-v9-2-0b3addec7886@bootlin.com>
-References: <20261127-macb-set-channels-v9-0-0b3addec7886@bootlin.com>
- <20261127-macb-set-channels-v9-2-0b3addec7886@bootlin.com>
-Message-ID: <a541c74979251cfff2494537f8d42ece@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=UTF-8;
- format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Théo
+Hi!
 
-> [...]
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-> @@ -3405,16 +3427,28 @@ static void macb_context_swap_end(struct macb 
-> *bp,
-> 
->  	lockdep_assert_held(&bp->mac_cfg_lock);
-> 
-> -	/* Swap contexts & give buffer pointers to HW. */
-> +	/* Swap contexts & give buffer pointers to HW.
-> +	 * !new_ctx means that the swap failed and we keep the old context.
-> +	 */
-> 
-> -	old_ctx = bp->ctx;
-> -	WRITE_ONCE(bp->ctx, new_ctx);
-> -	wmb(); /* ensure IRQ enabled below read the new context */
-> -	macb_init_buffers(bp);
-> +	if (new_ctx) {
-> +		old_ctx = bp->ctx;
-> +		WRITE_ONCE(bp->ctx, new_ctx);
-> +		wmb(); /* ensure IRQ enabled below read the new context */
-> +
-> +		macb_init_buffers(bp);
-> +
-> +		/* Clear DQL (only on successful context swap). */
-> +		for (q = 0; q < bp->max_num_queues; ++q)
-> +			netdev_tx_reset_queue(netdev_get_tx_queue(bp->netdev,
-> +								  q));
-> +	} else {
-> +		gem_shuffle_tx_rings(bp);
-> +	}
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Under load the frame at txq->tail can already be sent, so index 0
-has TX_USED after the shuffle. Doesn't Tx stall there?
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Maybe reclaim completed frames before the shuffle?
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-> [...]
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Thanks,
-Nicolai
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
