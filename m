@@ -1,104 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795884547;
-	b=ISjSgcMREkOeff/0oZZRCz7t54Jw5qHxVx0ACUdCVZ3sA7PBso2+fkdOUJrcFnP8YiwS
-	 3xhnXExruwa2NEc3XuUn8ALdJMKaMLSYB80+gqe38nqzvI9Mk71vYSfo4V6yCEmYW5Z5D
-	 /apGJShOWtYZd40oyQZ6suo6okQVNwZ4zdiS80ibRvfkgjD/lV4WiEi90RtDGKSpwbYwq
-	 FabPCkqIy0EQIXk6eEJeO8kaJul6hlpII0fuZkBfm2m/GC4JIQDwuPNoaOO5TjX9VUTec
-	 tcy1FsLIQbtz1CEaPMi0zbe3cBhgspnfuisqwlRe5UNpqEvHXy4l5lOZSu6vyw1Wi1g==
+	t=1795884725;
+	b=e0xVr9y8YpJPqRWk5+DDg4MCnQ+yAINKV7T6Rc6WBNRyWoFknpNeH/LOKWzNAp5jsott
+	 0JxHTvBc+CGuuCuY5Qrp8IcA98Dpb72h217K+DmxijWNX74wRUfdDozS63sjvYeoGsa9L
+	 uzUPdTbpwfDPe5ZGu/CgexQifbFPC7ek6GHpqg2j1aj4rKLI/H/de0lh4Wvuh2W6RZ6Wt
+	 2f6O2Uhvz5AC1hCLw1jcI7G+RdTToOF9c7LnJ99klKalBwM+4XcgaK3SlpEcosj6O6ocp
+	 41ZaPhFVC5AHk9ThrP1+OoubQDCLenshf1bx4eL+EjHfpBal0LWa37Wr/raCmRo4N/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795884547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795884725;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8OqGmw2SGfVamCZPfshvrjdEmwowQ0IvqMg1UoSlGds=;
-	b=Oma8wdQLH8YHCQbH9RV7PF6hDEEBExV01rLk2XXLffb5gv0jeb2WQr2nx6A8hqyDURDV
-	 EQTWtRKmpq48xWTaepvRD46KW30LzD2uSDlAPFn232pzwWew9uZNTwWEf9HKvxrT7gXys
-	 zb7l7cxfYH8rojQu9pBZHH4R8s2149yqaGvfcNt8yM3rK3FjLNRJovpUVG4mZlYY32g1B
-	 3gapTmO86m5hNCYRseFfMwkZxNwkW+R7PFOASBEYUG+okbUcKLMlLGP0KjjBOnlWLb7hj
-	 heP14XyUj9WNk5EKefr7MIlcWU5pxT+UaAB8K+WmBERdNdbpimEXO/JQctrEJdJlZQg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uf8OCBpJUXzaamJu8L53KK1p2yCqyh2qHGrrKGhiFoA=;
+	b=G5rVDt8yCeGtzLR2gxbUt0yDCDLqbrjq+spo9d/mxO/GEZl87VRcOK/Z2lax0t9JN3N/
+	 69prHKh2BXfKhQ/xDRkpBmr53FCejmXqbwPRV9x1OgZd56zHs8b+iwBJgTDA1O+vNAy1n
+	 1apc0jOqHdgmdtKGXFVFqoWOj0k2SYUFCKzuwSBOnL4WUeuMPVwPLn2V07TmSk/zHiMXy
+	 3nbBaQtjSKMA50mPcRuVZcwCSOhpZCle2v8daUNmJbUJA8Km6lMqMfVOrmxV/cUi39xAh
+	 xyKLS9TBH8nzoRvc+RSQhtEi31U6g8UG1KYu0L++aPq/KkVlj0/sVIS6lm+UEF5DO+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NNPOuEnl;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=E7Ctntfb;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A097606A321
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A097606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF484606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF484606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NNPOuEnl
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso12034255a12.3
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 08:49:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=E7Ctntfb
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c511c0e2826so1037474966b.0
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 08:52:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795884545; x=1796489345; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8OqGmw2SGfVamCZPfshvrjdEmwowQ0IvqMg1UoSlGds=;
-        b=NNPOuEnla4149HTj55clLGPcI2MmPBNdbmLkQra7cL3fe/pwivLkttNmE12cxMJ9va
-         sxn8mwbFu9x7luw3fPrZIti1I6ZFNRNuKOp3ZM2u8ujdMTc7QPHJmwZ/6DcbZNyCZ9mF
-         Wq9Cwcwq4IdMXlJ9/DcB5wYWU5RzLsLZX1wugI6lW2rTM/B6k6jrrf9sX+uGg4bryhAX
-         z2aSyNUU6ucIcqymmsw9lVtI3+cQgOecAzwME7sJFaVZl/q3E/zzxp7kkLH0zn9QzXb6
-         E5pKV30LtkUeqHDPFLxywGcDNFH5WPuG9d7M+yC7Of5DVxNJuhH6KnVldlLUIqgxma9x
-         t8hQ==
+        d=bairaktaris.de; s=google; t=1795884723; x=1796489523; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uf8OCBpJUXzaamJu8L53KK1p2yCqyh2qHGrrKGhiFoA=;
+        b=E7Ctntfbs1uDqZ36Qx2DjwzzRjAT3r9mAeYBuQwI26aVM5inZOa+NyZzXA3RzD4wOG
+         shtsiv0Y4KOEwrbnXoY+qd5EqYLzxX2gyWkeytQi7RDgidnvkLmlVam0cGUzy3xvQKF4
+         ZvSPBaCsW3ovyerV2ik4akkcMiA3YQWquV63ymquXWehZ5wKmb+4NVaxmroRKGQZ1X6m
+         QKqMpW+k6LNYlD57pjOrnskt7ITC1i9Kir5gbuyVyaXrzhU1bms7Fd0ocCMhVJ2Dd5mc
+         1dyhd6sHeajb9pibSZJeQCnVg+Osx4SmT+cO5R2pUDyhxWgNDeM4hVGUP8HSTq7u/glD
+         TPWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795884545; x=1796489345;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8OqGmw2SGfVamCZPfshvrjdEmwowQ0IvqMg1UoSlGds=;
-        b=XlhjhjU87ND63SABO2v5MyN/07KbEBZhIcLrORTWbb2ULuNWWPqEAoMUKW/UT0Jnr2
-         p+tDywo8ZbJYSgrZgQAAHw4x7MHqMZTzGGRGytMZ/nMx6nDxIxgU3Goz31EU1rasO90c
-         M26diCHHFhv0m3qFgu5S+9W8lJRvRjWrzeGQfnuAR2UjbwAlBPwiAIQkgyXwqecGtEDp
-         NWi+RkxSR24jj49WFx8aZbNDzgjXucr7D0QaWrzWuxHYw3XbWL7b6JyUaZIHcnmskgqm
-         wTFPBUFucbDKJqLE5Hz0TD/sfxARV1mkDiEc1mH2PYx/B9gA9cp46JJYAcUFuCIShpmL
-         XLFQ==
-X-Gm-Message-State: APuU4Z8oqZMeMAHlXf3F27qQCPxhrj30HWIAYzNVy9/G7ujWDoDn5h/K
-	LhYUaEEagNI8BlFrxnzhVA+BVx/TTIVcZ6fUXfXKUdtqm2bWSU+RDY8ug+tx9v59bA==
-X-Gm-Gg: AZFdTZexzCxwoNN8JoNUm1Cx+DbtZzLmcassqjkGktrUBo6iES20dd+ZNzAUv9f/0GI
-	2Ch9rRFdfjfgwlK8IZl+C/Xy0BstGD+eSoVbfFeC5SH8IbZ36W8wnt/IMBzsa8vroC6B0viUzKe
-	VqQr8x8Bzn7HFx9OxvpFge9YimP8KSbEktoccv6WdanQFXM25SjhAVbyUJkFnVxshoLeW+1jo3V
-	Db7EO0M+zvJ+vAwWqxGmNYKBYVg2jE7yF4t5UalIn4T3DZzw1kQxItqlK/cHvLv4lYAc2lVn5KB
-	PF2luYPoo6lpYLDbMKIXBxJHKLOFV3oqmq5QCQsctI+rIJPE41xRmVD8+mtRwrngQJDzAHG8iUk
-	QMx2qscFqLC0szcUJ/J+rsrZ2+lrB9VkemPSKM3hQPByMs6h3ircYHfDyKLb5zTJ7bgKC402kK0
-	2ZrkBPTE2K4AfPN9JwTjPDhwlr0dbJYsqv50mc/POeUEFd6msa19n+spk03X2HkQftEDrwG7PCp
-	8bXxhvRJ4AhOaqGwE/fDr5biz9Or2uxcGKnkygKLJe9KxwdezaTo6zIYN8jgh1D5bkdlfQ2FlAI
-	LYyDJ6tAklonkqwTZSKMwEbevUpUf2kDI3v3W/OB7XSMlQJHKeDrf07JczwhQ083gJ1lDiLFKWm
-	/cBrkf7xqHplhruGyXybEAh/FmEkmsHvP+MxrHuhDlBZbhJEHM+GxLw19GDy1gf0TbPxb9A1m5v
-	35Qe2HOx0zK94oO0kk4AIN9jLJ/Gz9EKKiiGLKJekFelYZfSctrGgOQ3np3m2Y4GfKvLD6Cn8NM
-	rRrK/FprSdGavjyC7kAEqmDQAy4bTt9QSdtBZzWQa4qMJNKPWQqAXPhjRVE0+/w2yfRXrYxD6xW
-	jRSlomH39bbig8EPzTU1YT67Z1evs9it5NE=
-X-Received: by 2002:a05:6402:400d:b0:6b8:7803:30ad with SMTP id 4fb4d7f45d1cf-6ba37e648b8mr20120651a12.16.1795884543964;
-        Sat, 28 Nov 2026 08:49:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795884723; x=1796489523;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uf8OCBpJUXzaamJu8L53KK1p2yCqyh2qHGrrKGhiFoA=;
+        b=tDJ83HbN/q6h208Y0WlHUEYHNLqiXYZgo30W9Lzi9m2IyUmaWPCjhPrRhNyu/qOmPS
+         1RAHbXoInZTMpXIHj6sbfYbpmlGBBZeshFGkFqmLGQT2kAggqZvzW5yVWMPH2ouyxIFu
+         Ic0bOiKHMPYYPwjJGOnfT0hloyK6rneV8rssmyvdsE+aWlQ3PbfryZsWLdDhfF95t41K
+         vMu3nCPtzmcqf7Cg7BUVdCl5asvcjRSc2YChfQq8zIPT/FTR/t9ExZMFJvm7Nl8XzMZ4
+         mI0KV0eiGHEUdfPWK65lxYSyTxB3nX0+P4BY54YiA3BbLx9B25A80PdV4QntmHm91Kf8
+         TGNw==
+X-Forwarded-Encrypted: i=1; AL+hErGrRWczKCTORD1pfd4tpEA7LHuQp3znL9Da1bdhNxuBz6oVMOZRl7yuQaIdMxUEnv3yuSUtrS4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tLoJPc2LZ4MPI8SurhBL/zcLPEUBCbvSta/T9YCmtCbkPoM/p
+	Yy76wN7bz71xaGXeniMiu9JAbyz1rUB05gbcl+69hM1oSHO8fEtGYXqOc0wrsz45tg==
+X-Gm-Gg: AZFdTZcmg/VtdfltvIJ+O1XPo4rhaCSmeYV7uQgluL7KePmky5kcX+o4u7Tj9JNOkcA
+	+/gX3sgdqCzz9yUs5Eh+I8e0NbJ1z1rupyqUWWIrX4VXYeX//Y76qryzdz+90FoZQa5Y72KXskq
+	df73txUnAb+FhNZZZZ+b0GSJc+dSPzxYsnRTfeMkWrvrVmy9MS4dQWJ5/yA0bSU0yX07gDo+Q+i
+	cMKAgfBZZLaApLFtO2uAgF9pdsycEqIgshYamQ6RQJCcqCxbOR2cfiplzR96IUDC7d0r+VbwETf
+	pqu96RcoD1/FU71LVSdU4gq0K7nBrfM5vHbdy2YUyNAshzbh6rgFDgMsGRm0bHiMTi2GoU/55we
+	p984zoqreY8WLcRxzteintgAgpaedkIkdompYzldoy21Y+31Z/bO5cQQpqBoNQlW+I0BiAkGt7/
+	EFhZsCzV+zVZq1MGvkYKO02gHEAERp3GPtpQtIDvf/dPV0kNhQ9xmNxu6eEFAV5w4ITgjxhgbAM
+	AzXvRjJ0pAhDNJJQwEpdDooqvE3NBt1V5b9xQy+02rgyYROO1IBOp4Ix3xIRWPx8hwn44j2ywpb
+	oXmeD/8uVn3Ck+iHnz7kHwRm7N/g7Jiw1Rkps6JDoPCC89/e/7kBn1kmkl8dKNtOhyGjA7D1gBV
+	lE3y8wR5aNQhXQ7qNsH9yHgLbUenxOVLO6MGt2+tOSqs6BGf4yWKMN7yGt1yeH7MNFG4tlLl8Lx
+	DWU+lmJuVoKrlsmDxLne7e8WAFCWRfvNvB5Qxzg56U8afGnJgzLe+ixyRsodR+t6SH6XwOj7rTL
+	IEaQeWec95wlhNGFDUv+bcWlDx/5UECO3qpX2LDZhmXexQyBu/TDR3tpK+t/fnEbuYS68t9gbQK
+	22azo8GEwHx4qAI=
+X-Received: by 2002:a17:907:a890:b0:c40:5ee3:8698 with SMTP id a640c23a62f3a-c513ab0efcbmr2400469266b.31.1795884723080;
+        Sat, 28 Nov 2026 08:52:03 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370e78a7sm11806825a12.16.2026.11.28.08.49.03
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea3537sm954627766b.36.2026.11.28.08.52.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:49:03 -0800 (PST)
+        Sat, 28 Nov 2026 08:52:02 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: willemdebruijn.kernel@gmail.com
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	stable@vger.kernel.org,
-	hassansultan@google.com
-Subject: Re: [PATCH net v2 2/2] net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
-Date: Sat, 28 Nov 2026 17:49:07 +0100
-Message-ID: <20261128164907.3052292-1-julius@bairaktaris.de>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Pawel Dembicki <paweldembicki@gmail.com>,
+	Tobias Waldekranz <tobias@waldekranz.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Russell King <linux@armlinux.org.uk>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 0/6] net: dsa: offload_fwd_mark on unbridged ports, bridge numbers across switches
+Date: Sat, 28 Nov 2026 17:51:59 +0100
+Message-ID: <20261128165206.3248835-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <willemdebruijn.kernel.609ac1383a60@gmail.com>
-References: <20261120044733.222627-1-willemdebruijn.kernel@gmail.com> <20261120044733.222627-3-willemdebruijn.kernel@gmail.com> <20261122164204.4058652-1-julius@bairaktaris.de> <willemdebruijn.kernel.609ac1383a60@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,36 +112,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Willem de Bruijn wrote:
-> How about splitting into two series.
->
-> One that is not ipmr specific: patches 1 and 3.
+Patches 1-3 are about a frame with offload_fwd_mark that reaches the
+xmit of a port which is not in a bridge. Patches 4-6 are about bridge
+numbers, which DSA hands out across all trees.
 
-Agreed. They are "net: gso: segment length of encapsulated GSO
-packets", with a third patch that counts the SCTP header of
-encapsulated SCTP GSO packets:
-https://lore.kernel.org/netdev/cover.1795884313.git.julius@bairaktaris.de/
+1-2. vsc73xx-8021q and sja1105: a frame received on a bridged port keeps
+offload_fwd_mark through a tc mirred redirect or mirror, or an nft
+netdev fwd or dup, to a standalone port of the same switch, and the
+tagger calls br_vlan_enabled() on the standalone port's bridge, which is
+NULL.
+- Trigger: a local administrator (CAP_NET_ADMIN) adds such a redirect;
+  then every frame that a remote host sends to the bridged port and that
+  the rule matches oopses the kernel in softirq. Less often, a port
+  leaving its bridge while a frame the bridge marked is queued for it.
+- Reachability: vsc73xx-8021q or sja1105/sja1110 with
+  CONFIG_BRIDGE_VLAN_FILTERING=y.
+- Impact: kernel oops (NULL pointer dereference); with the race, also a
+  read of a freed struct dsa_bridge.
+- CVSS 3.1: 4.4 AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H (the redirect).
+- Workaround: no redirect, mirror or netdev fwd from a bridged port to a
+  standalone port of the same switch; nothing short of the fix closes
+  the race.
+- Patch 1 frees struct dsa_bridge after an RCU grace period and reads
+  dp->bridge once wherever the datapath reads it; patch 2 makes the two
+  taggers send such a frame in the port's standalone VLAN.
 
->     Checking only !(gso_type & SKB_GSO_IPXIP4) lets compound tunnels with
->     SKB_GSO_IPXIP4 set slip through: FOU/GUE over IPIP/SIT
+3. tag_dsa: the same redirect makes mv88e6xxx's tagger send the frame as
+FORWARD on behalf of bridge 0, i.e. from switch device dst->last_switch,
+port 0, instead of FROM_CPU to the port.
+- Trigger, reachability (mv88e6xxx with dsa or edsa tagging) and
+  workaround as for 1-2; impact: the frame goes where the switch sends a
+  FORWARD frame of that device instead of out of the port; no crash.
+- CVSS 3.1: 2.3 AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N.
 
-Agreed. The filter is gone in v7, and FOU/GUE aggregates carrying IPIP
-or SIT are segmented before ip_encap() like every other encapsulated
-GSO packet.
+4. A switch gets a bridge number above its own max_num_bridges when
+another switch, with a larger limit, numbered the bridge first: an
+mv88e6xxx (up to 31) or mxl862xx (48) tree beside a sja1105 or vsc73xx
+tree (7) and eight or more offloaded bridges give the tag_8021q switch
+bridge 9 in the VLAN of bridge 1, so two bridges share a broadcast domain
+in that switch.
+5. On 32-bit, an mxl862xx switch can take bridge number 32, past the end
+of the one unsigned long that tracks them, and set_bit() writes past it.
+6. A bridge spanning two trees loses its number when its last port in one
+tree leaves, while the other tree still uses it; the next bridge then
+gets the same number, with the same sharing as in 4.
+- Trigger (4-6): a local administrator creating bridges with ports of
+  those switches; reachability: the switch combinations named; impact:
+  frames of one bridge reach the ports of another (4, 6), memory
+  corruption of the adjacent variable (5).
+- CVSS 3.1: 3.4 AV:L/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:N (4, 6);
+  4.4 AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H (5).
+- Workaround: fewer offloaded bridges than the smallest limit (4, 5);
+  do not remove the last port of one tree from a bridge that spans two
+  (6).
 
->   2. Full fix (matching ipip netdev semantics): Segment already-encapsulated GSO skbs (skb_gso_segment(skb, 0) / software GSO) before calling
->   ip_encap() in ipmr_queue_{fwd,output}_xmit()
+All six were found by an LLM review (Claude). 1-4 and 6 were reproduced
+in QEMU (x86_64, KASAN and lockdep) with dsa_loop given the tag_8021q
+ops, a second switch in a second tree and per-switch bridge limits (a
+test-only change, not part of this series), on veth conduits, one run
+each:
+- redirect: tc ingress matchall mirred redirect from a port of a
+  vsc73xx-8021q bridge to a standalone port, one frame sent in the
+  bridge's tag_8021q VLAN: on net 28a371228 "Oops: general protection
+  fault ... KASAN: null-ptr-deref" in br_vlan_enabled() from
+  vsc73xx_xmit() and tcf_mirred_act(); with the series the frame leaves
+  in the standalone port's VLAN;
+- leave: two ports with a 400 ms netem delay leave the bridge with 20
+  broadcasts queued: on net "BUG: KASAN: null-ptr-deref in
+  br_vlan_enabled"; with the series 18
+  of the 20 leave in a standalone VLAN and dmesg is clean;
+- edsa, the same redirect: on net the frame leaves with a FORWARD tag
+  (first tag byte 0xc0); with the series FROM_CPU to the port (0x40,
+  port 2);
+- two trees with limits 31 and 1: on net the second is handed bridge
+  number 2; with the series its port is bridged in software with "Range
+  of offloadable bridges exceeded";
+- a bridge with one port in each tree, the port of the first tree taken
+  out, a new bridge created there: on net the new bridge gets the number
+  the second tree still uses; with the series the next free one.
+5 is from reading: dsa_loop has too few ports to reach 32 bridges.
 
-Agreed. v7 1/2 does this in both ipmr_queue_fwd_xmit() and
-ipmr_queue_output_xmit():
-https://lore.kernel.org/netdev/cover.1795882892.git.julius@bairaktaris.de/
+I used Claude (Anthropic) to help write these patches.
 
->     Use skb_csum_hwoffload_help(skb, 0) instead, matching
->     validate_xmit_skb() on an ipip device.
+Julius Bairaktaris (6):
+  net: dsa: free struct dsa_bridge after an RCU grace period
+  net: dsa: tag_sja1105, tag_vsc73xx_8021q: read the bridge once in xmit
+  net: dsa: tag_dsa: send a marked frame of an unbridged port from the
+    CPU
+  net: dsa: do not hand a switch a bridge number above its limit
+  net: dsa: do not take a bridge number past the end of the bitmap
+  net: dsa: keep a bridge number while another tree uses it
 
-Agreed. v7 1/2 completes the checksum with skb_csum_hwoffload_help(skb, 0).
+ include/net/dsa.h           | 14 ++++++++++++--
+ net/dsa/dsa.c               | 17 +++++++++++++----
+ net/dsa/port.c              | 21 +++++++++++++++++----
+ net/dsa/tag.h               |  4 ++--
+ net/dsa/tag_8021q.c         |  6 ++++--
+ net/dsa/tag_dsa.c           | 14 ++++++++------
+ net/dsa/tag_sja1105.c       | 21 ++++++++++++++-------
+ net/dsa/tag_vsc73xx_8021q.c | 14 +++++++++-----
+ 8 files changed, 79 insertions(+), 32 deletions(-)
 
-Julius
+
+base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+-- 
+2.53.0
+
