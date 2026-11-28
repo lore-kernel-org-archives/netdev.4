@@ -1,60 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795891267;
-	b=4h8JM6QA31PQv6e1+OmkVenw+/guhZN4DNgeUJmWjmx2zqJbxro+l1QcZYTziZEgmEHW
-	 LTNHSEMBeaM/I9TZfp8o2mYkNYjo0faspNXf/BjptE48vIn3pGngDZxC5n8jzX62dJuj+
-	 dtltZSbeL3E2r9q7q+AHqwFZmL+z3KXnliu0zVkdAVY4JiLo26a3VH+mvWna6I/VTlqr8
-	 MB7+2sn+/SYhnmJhtPiqprqKW1ScLQ4DQ9cpn7gtA4bXrH5ymFQiqTxZbPdr6DMEGlkhL
-	 jTYsRI7wYV4VzSRL3pO+aw9sQ4jMC0K86USQ7fo7hK+ilKcH/4FwE7X2Vg+91zSvw0g==
+	t=1795891284;
+	b=gGAJ9GqFtnu4nY7IEqr0yskpRTCEej4r9nCH+cSd1PCkmvMYuHLubkd4DH/9uSqEzAz6
+	 x/M37wfHqREvkXZtRlZu4r1xpDrBMGJMZCUK2azkZ+KvPfAugNQgg+ZISNCl3kVDVmUVe
+	 A+NrafK3WhmYHh7bC6IWzTjvPhO/D2qz0e4edydHtAChskGQuD1/qOi0ejbxIpMvfvM9b
+	 uOtX6bT6sHM8oULklFMH+BXl7xyB5Oi5TuUheyqbKF9MXlyLDrvRlhNoDIidN7/w9n9s+
+	 x4vuNmdvmTfPlwzcSs2vifdEc1axrm6ldiFeIRwm1XnzMG+MMA4NyvsM/qXcQVDskig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795891267;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bD+u1GSoGUo9De3k7P6T7dy69rP9VHGiIPN7UvmwbWA=;
-	b=S2TFQ1bRKJmtP0hk12/y9h7QiDJSpKDFJcY780Yx+J9w4/AqlxmkL3f+W6nsH1OUFOVf
-	 R4mzSryL9QMg7zg+w8P7tMyfWPftzWem/SXOMY+li+RwlyNSFN2swNLEkyFER22Yn5tRX
-	 5EudRAipfATZgfOBi35OsMqQ+UTCLKxw9z/d+uN8kPAGQwomWjra+aQXCT9ekqu0E7LSi
-	 4yIdPLDdOgdW5nPT6/CkODefqp/XuGfPFRQy9bKl9ss6fN+KkFptDWLb6Pki113piTpmn
-	 ulJAHf7ZXi3pPptYd+qW2m6ohucelv09xMDZ/y8OX5oixtOSrfFay3VCkOYCBUWLQIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795891284;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=7SLjpcETWprEPrnlZI97xk7BIZVlOLvPOlZvCXVdau8=;
+	b=QubSCU9XNci7k+cwEQRo+eDRx1bOtNb14JbFe2GJvlZOucSdr38EUOtvNzcppUYTRQyB
+	 zbcgV5k4dXUhqblT4/MlNWGzYog3QnhdMej0yDe9hE5l3Ex8pCgun5M9CRA30IqLWkDHp
+	 qY0VLmbNDifDfr1miVEXpChtShsIC/TMJqT+QNNo4RxJSDY3mSbG+nf/B/b5PKIpsIsDH
+	 h8R79kf4qQDrnbx2Go2oFuhPmUQzP4OcW96KdUQhr6spcFqabYRkWpeTBQXu0H3fSDuQ1
+	 d9DN0iEKx4g7BNDQAgw8+qfIsdBaWBq5taQ68tN3m7nha/7AAYuYouAEWZDhtsfOeGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=RbwgLavl;
-	arc=none smtp.remote-ip=79.135.106.120
-Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=wQuFS2Go;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=IqnzBcj9;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE371606A325
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 18:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE371606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C11C606A31C;
+	Sat, 28 Nov 2026 18:41:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C11C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=RbwgLavl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1795891258; x=1796150458;
-	bh=bD+u1GSoGUo9De3k7P6T7dy69rP9VHGiIPN7UvmwbWA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=RbwgLavlkVS0/L0ruPFWmBOTig4e8iD1a5xVR9C5+s4rIkNpIoUglBuN4u/D4flSg
-	 xIkUh1gs6nxWjsyn7GhzR9m3P3zU7om0+Hv+qdRXbxzzb/js8wWntiKOHYP4dWuY9b
-	 vcD9YFFGIABWE6vO6EmbW/GfhfuwVCsvGdWrd7mV5alaXUNop5NJJOkzmSXnSZyyTn
-	 MmHToCCZ+7B7DcaT9SISvmysFETFUu9X8trbjBGGG0RkMIS4VtzFAIOHTEY/UsRuid
-	 FDz/7HX4LJhJOHM10x08PMCyzRuLeaIeJ5j+/J07PjT2kcjNjBbi1rqXVij6TpQew5
-	 pti8+/owz7BNA==
-Date: Sat, 28 Nov 2026 18:40:46 +0000
-To: Daniel Golle <daniel@makrotopia.org>, Alastair D'Silva <alastair@d-silva.org>
-From: Norman Herms <dockseed@proton.me>
-Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Richard Cochran <richardcochran@gmail.com>, linux-clk@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Andre Przywara <andre.przywara@arm.com>, netdev@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, Jerome Brunet <jbrunet@baylibre.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Subject: Re: [PATCH v7 7/8] clk: sunxi-ng: a733: Add bus clock gates
-Message-ID: <3226b5c8-c10b-457f-85e4-a3dc43d31d1f@proton.me>
-In-Reply-To: <awroPiqKWB6Wl7yE@makrotopia.org>
-References: <20261112-a733-clk-v7-0-db7c5451ffa2@pigmoral.tech> <20261112-a733-clk-v7-7-db7c5451ffa2@pigmoral.tech> <20261125115320.3692954-1-alastair@d-silva.org> <awroPiqKWB6Wl7yE@makrotopia.org>
-Feedback-ID: 144388465:user:proton
-X-Pm-Message-ID: d272de9c8153ee5d3cbf5de6e19d8b3b21a01606
+	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=wQuFS2Go;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=IqnzBcj9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1795891276;
+	bh=XU5qbBl58qaqxwK5GiB8Ijz5RbW0xulcr6DqCYinjos=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=wQuFS2GoYitWg0RBFGkC6OIQREvn83ybdoQmUaqN4yVMOw3alnS0d4+Y11cF0vnfs
+	 KwpEpFOQuV9ra2zhk99CaON/kG2izkbsT6cGLC64KuceQNdK5w14SJ8s13KimeC6ET
+	 2WJjqptUfRmbHn9IwiOwqLmKgENqIqwwFlzvG0+4p7XUChS6hk0Akeo7ziUyWh1eQT
+	 z/ytU6xoD3MC6dt3n6J4+3/UE3DfXEOrnNfLwZNPqL1ZSZ7ENGiIruQJJ3A7KeDDlw
+	 /q3xzPeFBj/ZjNCW7fSBb8zK87ykYB/AlsifTwPytRmJL3CYUVa5zpwSQGZo8Vnii8
+	 tV+BjULx/WcBA==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 6B8A749B56; Sat, 28 Nov 2026 18:41:16 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1795891274;
+	bh=XU5qbBl58qaqxwK5GiB8Ijz5RbW0xulcr6DqCYinjos=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IqnzBcj9w/sUd4wjoxCB5sOCl6U2NOkV1dwebhq0GvMOAeyt99V5F5dWJmQ4TYtFt
+	 g00Sl1R6a0/5jT8tDfvLQ/pgvQ1dYES2GijEt2J0F9D97Op7BhuzpGArjL1JadNG71
+	 25+LYU63t5K1Ii/YyoyfUGZ6bqqusQe5XiSaqk9ANfca9HwvvL/JYNmOu21vFCwmlD
+	 Z4r1Nu3nk283hZStha0L1fsPkQ7ZYqBL/jnaIeJwD9zAHIEyxkd8AWy3UgPYO0Qkg7
+	 iRXLP41dcydCx0jE7y+BeDbTVZHT4ANVNSvoHLI9cqKFMLWhrxH3JC5YCPMiRNPJ0t
+	 arykHXiRfIOnQ==
+Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 39F6549B51;
+	Sat, 28 Nov 2026 18:41:14 +0000 (UTC)
+Message-ID: <d7473321-1a7d-4af7-a01c-fd5b8efb5308@birger-koblitz.de>
+Date: Sat, 28 Nov 2026 19:41:13 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,37 +73,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/2] net: usb: ax88179: Make receiving FCS on
+ AX88179A configurable
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+ Benjamin Larsson <benjamin.larsson@genexis.eu>
+References: <20261127-fcs-v1-0-0c4ede015bf5@birger-koblitz.de>
+ <20261127-fcs-v1-1-0c4ede015bf5@birger-koblitz.de>
+ <974f65ed-3738-4a79-a35b-3e19532dd055@lunn.ch>
+From: Birger Koblitz <mail@birger-koblitz.de>
+Content-Language: en-US
+In-Reply-To: <974f65ed-3738-4a79-a35b-3e19532dd055@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sat, Nov 28, 2026 at 02:42:06PM +0000, Daniel Golle wrote:
-> Which masters other than GMAC0 sit behind MSI-Lite0 is not documented.
+Hi Andrew,
 
-The A733 User Manual v1.00 groups them in its memory map (chapter 2):
-under MSI_LITE0_SYS it lists GMAC0, DMAC0 and the crypto engine
-(CE_NS, CE_S, CE_KEY_SRAM), together with the MSI_LITE0 registers and
-SECURE_DEBUG_CFG.
+On 28/11/2026 6:54 pm, Andrew Lunn wrote:
+> On Fri, Nov 27, 2026 at 07:36:26AM +0100, Birger Koblitz wrote:
+>> Make reception of FCS on AX88179A configuration-dependent.
+>>
+>> In contrast to what the name suggests, AX_RX_CTL_DROPCRCERR
+>> actually instructs the MAC to leave the FCS attached to the end of the
+>> Ethernet frame when sent by the USB-adapter to the host.
+> 
+> Do you have any idea where the name comes from? Does it makes sense to
+> change it to something which indicates what it actually does?
+The name of the bit comes directly out of the proprietary driver
+from ASIX which has register names and names for the relevant bits.
+I was quite confused by the name because I had always assumed the
+opposite effect. Additionally, the fact that for the AX88279 it is a 
+required setting in order to receive complete frames for all frame sizes 
+modulo the padding did not help my understanding. Since it is in what 
+ASIX publishes, it is probably best to keep that name, even though it is 
+confusing. I hope the documentation in the commits will be sufficient to 
+make things clear to the readers. Access to a datasheet might be even 
+more enlightening, but public datasheets seem to have fallen out of 
+fashion...
 
-I checked this on a Radxa Cubie A7S from userspace with devmem, clearing
-one gate at a time and restoring it right after:
-
-- ahb-msi-lite0 (0x5c0 bit 16) cleared: the GMAC0 MAC_Version register
-  (0x4500110) reads 0 instead of 0x2053, and a value written to
-  CE_TDA0_NS or to the descriptor address register of an idle DMAC0
-  channel reads back as 0. With the gate set again, all three read back
-  correctly.
-- mbus-msi-lite0 (0x5e0 bit 29) or bus-msi-lite0 (0x594 bit 0) cleared:
-  register access to all three is unchanged.
-
-So DMAC0 and CE need ahb-msi-lite0 for register access as well. If the
-gates go into the consumer nodes, the DMAC0 and CE nodes would have to
-list ahb-msi-lite0 too, not only GMAC0. Whether they also need
-mbus-msi-lite0 for DMA is open; I did not test DMA with that gate
-cleared.
-
-The board ran a 6.18 kernel whose CCU driver does not touch these gates.
-
-Measured and written up by AI agents (Claude) on my board.
-
-Norman
-
+Birger
