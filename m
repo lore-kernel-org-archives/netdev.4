@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795866447;
-	b=b4d6tDscoEIXEl7TYS0fUoNsk3nQ/GZ1ge/4lk69LaxEfhR7njOFYBtS61rdMhRHIJLM
-	 ocxVD5RBDK7ZDV3IBRBCWTT7j1wnXiccEI0lZdwaoJAJWWwpziGifzJSfqcdUc5wwhQxO
-	 E+9L6lVcU7sLr2h0nXU0heF1S15P6qPV5vHfwiLOoWUj378QYFWrCIpt9lG7f2xCWuw63
-	 p2St9I3IKWRmbLjGBmPvY+wl2tDdlU0T5ZFQyKl4Gry2WBgndKoY+x2G+W2xc2KNNPE79
-	 bNKdPUT/moxGHw6zYAyuzRim7J+L88dztofDsk9X40ToEnoPKhCRNa3FVbRXJT2pHYQ==
+	t=1795866812;
+	b=ucZ7QFytEG+c6t+OGXeB5ggHN3WKqbEXhq+2dCEevhXbpVsfAiPV+fa/bj4lVnYnftei
+	 z2QSkPTSYmRW+SuOIRqeAyqHnQx2uvJgW7+vNTjcfEkVnkbbV4o49bZEJJC7SC4MTwAtI
+	 h9X2tzN02P4JVYRT+Nq/gDE0tNAaAUwJnTvCUMksARn8ifHuSCbRhWR8enKWTNiobe1Vu
+	 ngYQ2Hw9nZWb9Man4eaVjdsL6o4LFOWJ3cufqzk08T55z+CEnI/bRRPcqXdHpgUWgCAsT
+	 j3lnsIt5F0K0215Xng66b72jKVaDSQgE1rl94mvldUQkk95rknMjpJIOKoRgpQ3JzvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795866447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795866812;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6JF9EI2l94MzBVRIwSaYP0GqXCFWuq3VNcdzQFYVjwk=;
-	b=RyFeh0nIyKNipPIKU/2wa52QoHd9UGieQ2LoEyUTxIbZ5EsKOIXRYAMsMtWgciQ11QxW
-	 aCOYaJU8QKzw7uPsgNwEBoOCPZhaCaATWMiSd/GjS5hGxbLnToz8Kj8e7fzlTgVUCPEKK
-	 Zg54sTQK9rW1czBPyzaSMAfiT6/a8HDg8v3Nx9+PQqsE4Iuqfn7BG4R7HFIs7923HMeGg
-	 rw5grwt+62vvt9IKUw6DXUkZ26hYBuAw3dnvbQMSJJaBtTn3R3lRH3tGRtWgVy2VLEKpe
-	 HrEG3Ph93fqMdXqffP0sozk6lo17qG/uGJltXesG6cwGT5TcMZThueAiQmIgu4LfteA==
+	bh=wT0Xa54YLlAfw3wPfmWKRXAKAisE6O065y0EN249Thk=;
+	b=hLfBHoy/GJbFHXESvXpeldRJVbd1j5MKeDT9b9KLcy0Lb6QUp7YnFAQBnwYW7GYjcLPD
+	 2bGPHzqnaGvIXhdD8fLno9Lq6ix2SMS/+eT8k/ELGUQv2IbAIt9gtBB4Ie3CZMKB6OHgB
+	 2Vhq2dy1V48dx4C6eiZYGxZOrvGbZODC7DAvyaYt7bGhUOVUvbHarUCHgs2p+xKQmCYqM
+	 e2Jf43YQ1Oe/3A9Wxj79C1QivyhCLJZrCFzH1mMIC7crxlttE4lZ0JqE7UMKgnveQ6Xqa
+	 ig7ZTfotFty4VF1iCmkg1xI/L7m1FaOXK/WSRBM7J2X3hFFqw1xkS33wVTs51++iPvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyLG54eB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPLNqnGN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E20606A31C;
-	Sat, 28 Nov 2026 11:47:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671D6606A31F
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 11:53:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyLG54eB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC2911F00898;
-	Sat, 28 Nov 2026 11:47:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPLNqnGN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464851F00893;
+	Sat, 28 Nov 2026 11:53:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795866446;
-	bh=6JF9EI2l94MzBVRIwSaYP0GqXCFWuq3VNcdzQFYVjwk=;
+	s=k20260515; t=1795866812;
+	bh=wT0Xa54YLlAfw3wPfmWKRXAKAisE6O065y0EN249Thk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gyLG54eBFFztDDBy7wmc8dT0ca5//QrPTMqntJ/FMo/M8LrR5/QQtIsbDZohHqshH
-	 /z4tjAq/dczbKRv65oGb8EY7mTmU8VGNicvaIW9Tn9unpUSyxC9mBKLc+7WRtaLXbN
-	 10RiuADeszXmqnBH9CCNh6Lm02raG763QqiWMRpPAUTMYPPdTsR5wbVMtXe3bjn5FN
-	 qcPC1+odjl3uiJLkmvCki+AeNqmqsqGt2TQK8UnnQ3J29FMfGPw3Cd2hgxx44plabG
-	 4XryQg6+owup3mP2r96G+bRUrZMTO4TnbaPAy7psFfyVrvsC78TN9J0G0vpQan3fOI
-	 7ipjYN19X1t9A==
-Subject:
- Re: [PATCH net v2 2/2] xsk: fill in header offsets for TX checksum offload
+	b=WPLNqnGNhpum1GDeUOF0ABxIRUe3vIRP+zgZGS1lwdfFRk0AkkvBzNTCQgi/CbmA/
+	 YIOVZg83XaMR4pFx7er3kh1k8IdPrsHvDtk65la9WETpSdX9n93Je8XwUWirlZB2Sm
+	 YMaKw6RRXvJTja0w2mSBJ0Q76NQIL/0RHOVpOFAbG7p+mF4a8QW6ipZC9Qs4O/mBhD
+	 RmWQc3jSQW8htyejoj2Q3cOolckjmU06+ihu0T+0Myymfo9PBpnxLMAtJJz4wKTto6
+	 btVKqoYcep6dN30joUqM1JtcpGjYNnABkU/kDVFxi6OLw+AvAUcL5V72f43SQzvzAd
+	 zH4oZpfwyJDcA==
+Subject: Re: [PATCH net] tls: use non-blocking sends in tx_work_handler
 From: netdev-bot+sashiko@kernel.org
-To: kerneljasonxing@gmail.com
-Cc: willemb@google.com, magnus.karlsson@intel.com,
- maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, netdev@vger.kernel.org, bpf@vger.kernel.org,
- stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 11:47:25 +0000
-Message-ID: <179586644541.3135.15029891543705593854@kernel.org>
-In-Reply-To: <20261127105347.72997-3-kerneljasonxing@gmail.com>
-References: <20261127105347.72997-3-kerneljasonxing@gmail.com>
+To: dickson.wu@certik.com
+Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
+ sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, vakul.garg@nxp.com,
+ jiayuan.chen@linux.dev, syzbot+ca1345cca66556f3d79b@syzkaller.appspotmail.com,
+ security@kernel.org
+Date: Sat, 28 Nov 2026 11:53:30 +0000
+Message-ID: <179586681082.3135.2680031921481682331@kernel.org>
+In-Reply-To: <20261127-ktls-close-c-v1-1-1470bb718a8d@certik.com>
+References: <20261127-ktls-close-c-v1-1-1470bb718a8d@certik.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 3 · Low: 0
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,284 +76,164 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This patch adds `skb_checksum_help()` calls in
-  `xsk_skb_sw_csum()` (net/xdp/xsk.c) that run even when…
-- [Medium] When `pool->tx_sw_csum` is false, `xsk_skb_sw_csum()` now
-  checksums on the CPU every Ethernet CHECKSUM_PARTIAL frame it cannot…
-- [Medium] `xsk_skb_sw_csum()` now sets skb->protocol, network_header and
-  transport_header from a frame fully controlled by user space.
-- [Medium] `xsk_skb_sw_csum()` now passes AF_XDP copy-mode
-  CHECKSUM_PARTIAL frames to protocol-aware or unit-constrained hardware…
+- [High] Incomplete fix: the TLS close-time flush can still sleep forever
+  in a system_wq kworker.
+- [Medium] Lost reschedule (TX stall) after the worker gets -EAGAIN with
+  empty TCP queues.
+- [Low] Commit message inaccuracy.
 
 --
 
-xsk: fill in header offsets for TX checksum offload
+tls: use non-blocking sends in tx_work_handler
 
-This patch makes xsk_skb_sw_csum() parse the Ethernet and VLAN headers of
-CHECKSUM_PARTIAL AF_XDP copy-mode frames. It then sets skb->protocol and
-the network and transport headers so the checksum request can be offloaded
-to hardware. Frames whose L2 header can't be parsed, that aren't IPv4/IPv6,
-or whose csum_start leaves no room for an L3 header fall back to
-skb_checksum_help().
+This patch makes tx_work_handler() push pending TLS records with
+MSG_DONTWAIT instead of the per-record flags saved from sendmsg(). This
+stops a system_wq worker from sleeping forever in sk_stream_wait_memory()
+when the peer keeps its window closed. The close path flush in
+tls_sw_release_resources_tx() is unchanged.
 
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 18cbd50047d80..3827d8e4b642a 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
+Link: https://lore.kernel.org/netdev/20260227063231.168520-1-jiayuan.chen@linux.dev/
 
-[ ... ]
+> When a
+> blocking send returns early (signal or SO_SNDTIMEO) and leaves a
+> partially sent record, the work handler pushes the rest with blocking
+> flags. If the peer keeps its window closed, the worker sleeps in
+> sk_stream_wait_memory() with no timeout.
 
-> @@ -1028,9 +1032,48 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
+[Severity: Low]
+Is this accurate for the SO_SNDTIMEO case?
+
+Before this patch the worker pushed with rec->tx_flags, which do not
+include MSG_DONTWAIT. tcp_sendmsg_locked() takes the wait time from the
+socket:
+
+net/ipv4/tcp.c:tcp_sendmsg_locked() {
+    ...
+	timeo = sock_sndtimeo(sk, flags & MSG_DONTWAIT);
+    ...
+}
+
+So the worker inherited sk->sk_sndtimeo. With SO_SNDTIMEO set,
+sk_stream_wait_memory() returns -EAGAIN when the timeout expires, and
+tls_tx_records() treats -EAGAIN as non-fatal.
+
+The wait has no limit only when sk_sndtimeo is infinite at the time the
+worker runs. That is the signal case, or SO_SNDTIMEO cleared after the
+partial send. The 20 ms SO_SNDTIMEO test in the notes would only match
+this description if the timeout was cleared afterwards.
+
+Could the commit message say more precisely which configurations hit
+this?
+
+> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+> index 226e0f176fdc8..16dcd134e572f 100644
+> --- a/net/tls/tls_sw.c
+> +++ b/net/tls/tls_sw.c
+> @@ -2428,7 +2428,7 @@ static void tx_work_handler(struct work_struct *work)
 >  
->  static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
->  {
-> -	if (unlikely(pool->tx_sw_csum &&
-> -		     skb->ip_summed == CHECKSUM_PARTIAL))
-> +	struct ethhdr eth_buf, *eth;
-> +	int nhoff = ETH_HLEN;
-> +	unsigned int l3_min;
-> +	__be16 proto;
-> +
-> +	if (unlikely(skb->ip_summed != CHECKSUM_PARTIAL))
-> +		return 0;
-> +
-> +	if (unlikely(pool->tx_sw_csum))
-> +		return skb_checksum_help(skb);
-> +
-> +	if (unlikely(skb->dev->type != ARPHRD_ETHER))
-> +		return 0;
-> +
-> +	eth = skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
-> +	if (unlikely(!eth))
-> +		return skb_checksum_help(skb);
+>  	if (mutex_trylock(&tls_ctx->tx_lock)) {
+>  		lock_sock(sk);
+> -		tls_tx_records(sk, -1);
+> +		tls_tx_records(sk, MSG_DONTWAIT);
 
 [Severity: High]
-Can this fallback, and the other new skb_checksum_help() fallbacks below,
-break copy-mode transmit on IFF_TX_SKB_NO_LINEAR devices such as
-virtio_net?
+The commit message says tls_sw_release_resources_tx() "still calls
+tls_tx_records(sk, -1) from process context". Is that always true?
 
-On those devices xsk_build_skb() goes through xsk_build_skb_zerocopy(),
-which only reserves headroom in the linear area:
-
-net/xdp/xsk.c:xsk_build_skb_zerocopy() {
+net/tls/tls_sw.c:tls_sw_release_resources_tx() {
     ...
-		skb = sock_alloc_send_skb(&xs->sk, hr, 1, &err);
+	tls_encrypt_async_wait(ctx);
+
+	tls_tx_records(sk, -1);
+    ...
+}
+
+When a kernel thread drops the last reference to the kTLS socket file,
+__fput_deferred() hands the file to the global delayed_fput_work:
+
+fs/file_table.c:__fput_deferred() {
+    ...
+	if (likely(!in_interrupt() && !(task->flags & PF_KTHREAD))) {
 		...
-		skb_reserve(skb, hr);
-    ...
+	}
+
+	if (llist_add(&file->f_llist, &delayed_fput_list))
+		schedule_delayed_work(&delayed_fput_work, 1);
 }
 
-That leaves skb_headlen() at 0. All of the payload sits in page frags
-attached with skb_fill_page_desc(), which doesn't set SKBFL_SHARED_FRAG.
-So skb_checksum_help() doesn't linearize, and it hits this check:
+An unprivileged user can set this up. They put the kTLS fd in an
+AF_UNIX SCM_RIGHTS cycle and close every fd. unix_gc() runs from
+unix_gc_work. When it purges the dead skbs, unix_destruct_scm() calls
+__scm_destroy(), which calls fput() in kworker context.
 
-net/core/dev.c:skb_checksum_help() {
-    ...
-	if (unlikely(offset >= skb_headlen(skb))) {
-		DO_ONCE_LITE(skb_dump, KERN_ERR, skb, false);
-		WARN_ONCE(true, "offset (%d) >= skb_headlen() (%u)\n",
-    ...
-}
+The kworker then runs:
 
-It then returns -EINVAL, so __xsk_generic_xmit() drops the frame and
-sendmsg() fails:
+delayed_fput()
+  __fput()
+    tls_sk_proto_close()
+      tls_sk_proto_cleanup()
+        tls_sw_release_resources_tx()
+          tls_tx_records(sk, -1)
+            tls_push_sg()
+              tcp_sendmsg_locked()
+                sk_stream_wait_memory()
 
-		err = xsk_skb_sw_csum(skb, xs->pool);
-		if (unlikely(err)) {
-			xsk_drop_skb(skb);
-			goto out;
-		}
+The saved rec->tx_flags do not include MSG_DONTWAIT, so timeo is
+sk_sndtimeo. By default that is MAX_SCHEDULE_TIMEOUT. If the peer keeps
+its window closed, the signal_pending() check never fires because
+kworkers ignore signals.
 
-User space can reach every one of these fallbacks, because
-xsk_skb_metadata() only checks csum_start + csum_offset + 2 <= desc->len.
-Any of these frames will do:
+delayed_fput() releases its list one file at a time, and the work item
+never runs concurrently with itself. Would every later deferred fput in
+the system then stall behind this socket? Those files, their dentries
+and their mounts would stay pinned until the peer reads.
 
-- a frame shorter than ETH_HLEN
-- an unparsable VLAN stack
-- a non-IPv4/IPv6 ethertype
-- a csum_start below nhoff + 20 (IPv4) or nhoff + 40 (IPv6)
-
-Before this patch, these frames returned 0 here when tx_sw_csum was off.
-xp_assign_dev() also refuses tx_sw_csum on these devices, precisely so
-that skb_checksum_help() is never reached for them:
-
-	if (pool->tx_sw_csum && (netdev->priv_flags & IFF_TX_SKB_NO_LINEAR))
-		return -EOPNOTSUPP;
-
-virtio_net advertises NETIF_F_HW_CSUM, so the device computed the
-checksum. With this patch the frame is dropped instead, and the user can
-trigger a WARN_ONCE plus skb_dump. On panic_on_warn systems that is a
-panic.
-
-The commit message says these frames "keep being checksummed in software
-exactly as before". Would returning 0 in the fallback cases work better?
-That would leave the decision to validate_xmit_skb() as it was before.
-
-> +
-> +	proto = eth->h_proto;
-> +	if (eth_type_vlan(proto)) {
-> +		proto = __vlan_get_protocol(skb, proto, &nhoff);
-> +		if (unlikely(!proto))
-> +			return skb_checksum_help(skb);
-> +	}
-> +
-> +	switch (proto) {
-> +	case htons(ETH_P_IP):
-> +		l3_min = sizeof(struct iphdr);
-> +		break;
-> +	case htons(ETH_P_IPV6):
-> +		l3_min = sizeof(struct ipv6hdr);
-> +		break;
-> +	default:
->  		return skb_checksum_help(skb);
+This is the same kind of system_wq worker hang that this patch fixes.
+Should the close flush also be bounded when it runs in a kthread, for
+example by forcing MSG_DONTWAIT or a bounded timeout there?
 
 [Severity: Medium]
-Leaving the non-linear case aside, does this take checksum offload away
-from frames that were offloaded before this patch?
+Every worker push is now non-blocking. Can tx_work miss its only
+reschedule when the TCP rtx and write queues are empty?
 
-Even with skb->protocol == 0, a NETIF_F_HW_CSUM device still offloaded
-the frame:
+tls_push_sg() sets ctx->splicing_pages = true before it calls
+tcp_sendmsg_locked(). Suppose the queues are empty and
+tcp_stream_alloc_skb() fails, or tcp_wmem_schedule() returns 0. Then
+sk_stream_wait_memory() returns -EAGAIN at once because timeo is 0.
+tcp_sendmsg_locked() then issues the only wakeup it gives for this case:
 
-include/linux/netdevice.h:can_checksum_protocol() {
+net/ipv4/tcp.c:tcp_sendmsg_locked() {
     ...
-	if (features & NETIF_F_HW_CSUM) {
-		/* Can checksum everything */
-		return true;
+	if (unlikely(tcp_rtx_and_write_queues_empty(sk) && err == -EAGAIN)) {
+		READ_ONCE(sk->sk_write_space)(sk);
+    ...
+}
+
+That callback is tls_write_space(). It returns early while
+splicing_pages is still set:
+
+net/tls/tls_main.c:tls_write_space() {
+    ...
+	if (ctx->splicing_pages) {
+		ctx->sk_write_space(sk);
+		return;
 	}
     ...
 }
 
-skb_csum_hwoffload_help() also returns 0 for NETIF_F_HW_CSUM. On
-virtio_net, veth and other HW_CSUM devices, non-IP or unparsable frames
-are now checksummed on the CPU instead.
+So tls_sw_write_space() is never called. Nothing is in flight, so no
+ACK arrives to run tcp_check_space(), and tx_work is not queued again.
 
-The policy also looks inconsistent. Non-ARPHRD_ETHER devices return 0
-and keep offload, but Ethernet devices with an unknown L3 type are forced
-into software.
+The record, possibly partially sent, then stays on tx_list until the
+application calls sendmsg(), splice_eof or close(), or until the peer
+sends something. Before this patch, records from blocking sends were
+pushed with a non-zero timeo. sk_stream_wait_memory() then slept for a
+short random vm_wait and retried by itself.
 
-Documentation/networking/xsk-tx-metadata.rst says XDP_TXMD_FLAGS_CHECKSUM
-asks the device to compute the checksum. It describes CPU checksumming as
-the XDP_UMEM_TX_SW_CSUM option.
-
-For HW_CSUM devices the commit message doesn't match this behaviour
-either:
-
-  However skb->protocol stays 0, the offload never actually reaches
-  the hardware and checksum ends up being computed in software every time
-
-and:
-
-  ... cannot be described to the hardware, so it keeps being checksummed
-  in software exactly as before.
-
-Since this is tagged for stable, could the commit message describe the
-behaviour change accurately? Alternatively, could these fallbacks return
-0 so the core path keeps making the decision?
-
-> +	}
-> +
-> +	if (unlikely(skb_checksum_start_offset(skb) < nhoff + l3_min))
-> +		return skb_checksum_help(skb);
-
-[Severity: Medium]
-Is checking only the minimal L3 header size enough before handing the
-frame to protocol-aware driver checksum paths?
-
-xsk_skb_metadata() only guarantees csum_start + csum_offset + 2 <=
-desc->len. Nothing guarantees that a full L4 header exists at
-csum_start.
-
-Before this patch, harmonize_features() or ice_features_check() kept
-these frames away from the driver offload path. Now take ice E810, which
-has IP_CSUM|IPV6_CSUM but no HW_CSUM. ice_tx_csum() takes the L4 protocol
-from the user-controlled ip.v4->protocol, and for TCP it reads:
-
-drivers/net/ethernet/intel/ice/ice_txrx.c:ice_tx_csum() {
-    ...
-	case IPPROTO_TCP:
-		/* enable checksum offloads */
-		cmd |= ICE_TX_DESC_CMD_L4T_EOFT_TCP;
-		l4_len = l4.tcp->doff;
-    ...
-}
-
-For example, take eth(14) + IPv4 with protocol=TCP, csum_start=34,
-csum_offset=6 and desc->len=42:
-
-- skb_csum_hwoffload_help() accepts it, since csum_offset 6 equals
-  offsetof(struct udphdr, check)
-- ice_features_check() accepts MACLEN 14 and IPLEN 20
-
-doff is then read at transport_header + 12, up to 5 bytes past
-skb->tail. The read stays inside the skb head allocation, but that memory
-is uninitialized and KMSAN would flag it.
-
-The value read is programmed into the descriptor's L4LEN field. Whether
-a bogus L4LEN can trigger NIC malicious driver detection or TX hangs
-hasn't been verified.
-
-AF_PACKET with vnet_hdr has a similar weakness, but this patch newly
-exposes the AF_XDP path to it.
-
-Should this require a full TCP/UDP header past csum_start, consistent
-with csum_offset, before setting the transport header and skipping the
-software checksum?
-
-> +
-> +	skb->protocol = eth->h_proto;
-> +	skb_set_network_header(skb, nhoff);
-> +	skb_set_transport_header(skb, skb_checksum_start_offset(skb));
-
-[Severity: Medium]
-Can the hardware end up writing the checksum somewhere other than the
-requested csum_start/csum_offset?
-
-Only the ethertype and csum_start >= nhoff + l3_min are checked here.
-Drivers, though, program these offsets in coarser units or take the L4
-type from the packet itself. Three cases on ice show this.
-
-First, the legacy path (E810) programs IPLEN in dwords:
-
-	l3_len = l4.hdr - ip.hdr;
-	offset |= (l3_len / 4) << ICE_TX_DESC_LEN_IPLEN_S;
-
-ice_features_check() only rejects odd or oversized lengths:
-
-	len = skb_network_header_len(skb);
-	if (len > ICE_TXD_IPLEN_MAX || len & 0x1)
-		goto out_rm_features;
-
-An L3 length of 22 therefore becomes 5 dwords, and the L4 checksum starts
-2 bytes before csum_start.
-
-Second, the L4 type comes from ip.v4->protocol or the IPv6 nexthdr, not
-from csum_offset. skb_csum_hwoffload_help() only requires csum_offset to
-be 16 or 6.
-
-With protocol=TCP and csum_offset=6, the device writes the TCP checksum
-at L4+16 rather than L4+6. With protocol=SCTP (csum_not_inet is 0), it
-writes a CRC32c at L4+8 rather than a 16-bit Internet checksum.
-
-Third, the GCS path (E830, HW_CSUM) uses:
-
-		u16 csum_offset = skb->csum_offset / 2;
-
-That rounds an odd csum_offset down, so the result lands one byte early.
-
-Before this patch, skb_checksum_help() computed all of these at exactly
-csum_start/csum_offset. With this patch, other bytes of the transmitted
-frame get overwritten. So the commit message's "exactly as before" claim
-doesn't hold for these frames either.
-
-Would it make sense to add these checks, or else leave the decision to
-the core path?
-
-- IPv4 ihl * 4 (or the IPv6 header plus extension headers) equals
-  csum_start - nhoff
-- the L4 protocol is TCP or UDP with a matching csum_offset (16 or 6)
-- the offsets are even
-
-[ ... ]
+Records from MSG_DONTWAIT sends already had this gap. This change
+extends it to records left by blocking sends that were interrupted by a
+signal or a timeout, and to records from blocking sends with async
+crypto. Is a fallback reschedule needed for this case?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127105347.72997-1-kerneljasonxing%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-ktls-close-c-v1-1-1470bb718a8d%40certik.com
