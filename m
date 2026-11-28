@@ -1,149 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795867531;
-	b=L3hBr9mZ0YSLJGlt+RoKoMAlNOymh7c3zuvdbJH/P4iA0FwEJCZTyNBxDHGJBxvCSJlK
-	 yCU2YHXLeJQzHUiyentvbSjVZAYeJPK87I81a4n/LGAUM3/FpxvbW6m65bFnx6MN2iL9X
-	 SlwGSWvrfW3MHATT1iSomypfYRKcPzjqct1xAse5rcy21NCCiFgCfKNW8EMmuAr4TfSve
-	 9dMOJozneAaxHrGl1aAb7nXDNfJ81Omb+GGTnLGcsQIlMK1NK2EqdgASKStQ5QVpogj8c
-	 03xjQo/VAm81gnE+8YrldNBsIqHUkDpXvV0v2qP7mvmU0srLbqPRDciM7Wyu7/SDcFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795867531;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9zI6SYi35CutzHC/D9GpimZI7G8JR8lro/mVzRI6blU=;
-	b=2yv4YR0ZA07plulJCoi5722qfrBBf5fMn8Tf90g1EAX64QCAO+x3OgBNeTmNaapyxiiB
-	 WWGxk4MwvYDh0H+WxIZGPyRNLVFq1KqUk/xuQDM3jIDlNxJA0N7gne2T5reQCtoBNcHr5
-	 r7xKFebDp7P3RbH6e3fFIYBC1+6xFIfCH05kNDDpj6kWDzlg+nmoucBFCS+5m/33JOFhK
-	 1s/pg+AbeEmCqmt5N0+GCyz6Ait4WWYeg893Yoq//hCj7+oBtu3BHW4cXu758yqPt3z7i
-	 OgcUBkXQWlrc5UydXpuJoAbufxRyrKkhwn5rL3KbUEJ6B1h/KsRgGF6Hg0gURzCB6hA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.jp;
-	spf=pass smtp.mailfrom=outlook.jp;
-	dkim=pass header.d=OUTLOOK.JP header.i=@OUTLOOK.JP header.a=rsa-sha256 header.s=selector1 header.b=CsKzX0hY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.11
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011011.outbound.protection.outlook.com [52.103.66.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795867723;
+	b=iB8oJsFQUoGS07DjQpBoA6crTXOCX8BLDr10Z7uf+5fSjHzNrMYxVHF6JmUuWsFlHajY
+	 d++exqGohWTnJX+jTzmEfjYz3Nmo6SEBeyLlVfunNGP6V3KICdQj2wrOFMMguch+oUtRf
+	 XdSa442x26Rtjq8J6aH5wuBwOh1B6VhwXMUwHYqQnyceSsPEvmpsiYi7AAWfFSRDG1qB7
+	 Y/W85WGMHdeXJSXlJKfTh0xNeZDW22tGINxBNJUfBB+bsSfINJrd08/8HbztgKZCPR3+L
+	 sRs+uqnObgT7L2sA1w6lLPDbsxnGDxZdX5nCUrTQYXsNqmclUYkxuecjEHEOGCx5ohA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795867723;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=HWejl6zJpWtGF041tCBPfR2Vw3JgFlWVRWMLwc48CVs=;
+	b=q20Eh27GYgorH7V1lXqqAmT+K1cMkzllhl6Edufj66pMm54hnmijSBqhvwYBFmI47Ole
+	 np9IaatIFqIajqNeQQE1Igs2I6yBA7Rg4L8eQ01Kvx1CDiT4okmZ9Hz6DgcyHnVEMzfMy
+	 8r7ALodFk/G8hSc3y9eJvZBP4snsS0kOEWxI2Ji9I51hNsonR4pshZWRhXhOeFfUDeW+D
+	 BSB3+cfzINhSO8YL7jMhk2fo64E/mFKIgwkS6x9/wPiKEktWXxaF1hOM7TKTqZLxGjPfY
+	 +y8Nt9YKyFu6DfYBTHg/f5Ksopfcdq/u9621QHTcC0YUHvH5Bp1yxhgoLLy//h529SQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DixK9Tgb;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99B8606A31C;
-	Sat, 28 Nov 2026 12:05:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D99B8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78054606A31F
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 12:08:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78054606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.JP header.i=@OUTLOOK.JP header.a=rsa-sha256 header.s=selector1 header.b=CsKzX0hY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PklSF5WnmJciFjJqCc2EhTdfiC+oJWgyN/dgZiDfFyxJtlHbvrh2omGrKroytWPHlzKy0UqwvrIZtK0TStnkXGEJAa/jJSsXIH6MZ9cl5UdPYZWSq2QZ6vhTfrC5ugMG5lNQ8N8cRCHvEL2k7+aTqVXQFuusELljBqCd0v8YDLiYmZ3AnzN4HkuOX0U1KD1/TN8cNXnTZGdOAJgyVvAxngrDVnqy3vENgq4voh9CJBoTKQOLXopEea+RXtTq+USjMVKzjG9XSGIS/xxdzGZC/4pNjVGckkoFVgnwaBduUfKB8tygLhfe5rM9GFLOavWYgxunAt7JLWIGCLVLyDBf/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9zI6SYi35CutzHC/D9GpimZI7G8JR8lro/mVzRI6blU=;
- b=iGRqFJrSTh6YQ5SfOayKDr6WdQE/YTiX5oZeZMpEq3LWSL9e9lYjzehb5/SSgCE8FvF9gmnCMZVnJEjU1sdIYG/tLF2nY/g0IS79Zv77YY75F9gWO7UWT5VWs3apvdaEyiZbxs83vWtCD3vPk/FHKTJThJEc/qVETHaumO1D+G7YRgzBDL92s5pvYH7855delpzBKQhKa15/VAwLyz6k5tSg7gzKYcexOEZyv/snwke6gjxCDhajvZNB6p/WIc4xoi/ZOkX48CFBXwzghBEkrZM5D2qlKh2npt8ui4EuUmTjjT38ts40n/m5ESrwoQojmUXakGSUzBY7YQ6RJJ74Wg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.JP;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9zI6SYi35CutzHC/D9GpimZI7G8JR8lro/mVzRI6blU=;
- b=CsKzX0hY6UpmEDSPPKFoHYyMiTm9hZfykvrOQ95n5q8E8OuknDFV67O6xshVHnQiBp6jaOUG5AAHcwEvpG8kLM0sBrEWeN/rj3O5hUEMj7LbGJmwDWOc/YHmxpKUyDjhKAseM2rSZHtTATifNhFMXDvxZKZOTTC6bVF+ebZPemJdAvfyth/hAckGkE8/vpHjzSsYQHzNhXd7BNdd3eDHu2DsHh1HKeCZGWF5NxEYR1wW1RDoJVgE+MmYmv9tJyCjtqRWl5JuwtP1+4CLuEiG4DEjdggp5fmpITMtyO9TCIHRJtCjuG18zY609GCYriq5xzmhZ6HaB4m1iCd/f29Uxg==
-Received: from OS7PR01MB14363.jpnprd01.prod.outlook.com
- (2603:1096:604:388::11) by TY5PR01MB632019.jpnprd01.prod.outlook.com
- (2603:1096:403:52b::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 Nov
- 2026 12:05:25 +0000
-Received: from OS7PR01MB14363.jpnprd01.prod.outlook.com
- ([fe80::eeff:dfdb:bd3b:591b]) by OS7PR01MB14363.jpnprd01.prod.outlook.com
- ([fe80::eeff:dfdb:bd3b:591b%6]) with mapi id 15.21.0662.007; Sat, 28 Nov 2026
- 12:05:24 +0000
-From: Keisuke Tsukuda <tkdkei@outlook.jp>
-To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "wei.fang@nxp.com"
-	<wei.fang@nxp.com>
-CC: "frank.li@nxp.com" <frank.li@nxp.com>, "shenwei.wang@nxp.com"
-	<shenwei.wang@nxp.com>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "imx@lists.linux.dev"
-	<imx@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Keisuke Tsukuda <tkdkei@outlook.jp>
-Subject: [PATCH net v2] net: fec: fix TSO DMA mapping failure handling
-Thread-Topic: [PATCH net v2] net: fec: fix TSO DMA mapping failure handling
-Thread-Index: AQHdfzDAT7jK1PE/AUOGnF4jhwfOTA==
-Date: Sat, 28 Nov 2026 12:05:24 +0000
-Message-ID: <20261128120520.20974-1-tkdkei@outlook.jp>
-Accept-Language: en-US, ja-JP
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: OS7PR01MB14363:EE_|TY5PR01MB632019:EE_
-x-ms-office365-filtering-correlation-id: 1df34837-6a70-4dca-ccbe-08df4d47e289
-x-microsoft-antispam:
- BCL:0;ARA:14566002|24021099003|19110799012|8060799015|8062599012|31061999003|38102599003|25010399006|51005399006|25031999004|15080799012|5062599005|41001999006|10035399007|12091999003|1602099012|40105399003|102099032|440099028|3412199025|4302099013|26104999009|1710799026;
-x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?VvfxUr4GPLFG1U2fa0DxxKiecksxfVKINrB8JVuCaFwRMpx0bFkF5cQbf3?=
- =?iso-8859-1?Q?BovyZ2zK/GmBGMoSLLUCbxtfjn6EwafWnqvJkheRdTfkoSGk9ICaYoifWE?=
- =?iso-8859-1?Q?sfxRqIyNepyJf3Y+VuEvXNqe40XTAWL7uXMYu5JT5qKxvf+R1fB5KmAlyF?=
- =?iso-8859-1?Q?gwMXNDh+tUvdyjdqChjWktHYhvCJKhxArCIuu53YKPQrLOlZEgQISVkFy8?=
- =?iso-8859-1?Q?6uVEEdiZtdmSHCtbBXHVmt39ITIcEZ9yVAhvV3bUvJHN40EjNC28LfMtpA?=
- =?iso-8859-1?Q?bu9f88U3C1Pf9XJt1VeMK77PHohpEXRXvpSPyNAIgTtvUME4J2FxOcUNeW?=
- =?iso-8859-1?Q?kW5t2vQp6CSfrLM+Wtyr8jeZ54IG3jGxO2IKCT0OdRbq56PvkkAETDQlyR?=
- =?iso-8859-1?Q?dXm1V1ah/jlnkBKHDwDHg9WU4KlFJUD9raRKMCIaH6eaPo4NV+bEPH8epi?=
- =?iso-8859-1?Q?gMZMlYJLxWeUA/53YeRmwtRxJVKFSENBBTSomtmfR5nY2Hsp+LreZZ6yNe?=
- =?iso-8859-1?Q?sXXY9O6qUd6sMMCXWAEHPT9tPR2ig25oQvMd6z7FT2AlG/O5QxvsJwiRyg?=
- =?iso-8859-1?Q?c7L2ffIGUGIFTefnpLnZQZTKfGn0bSM5JwCRFTO3A4/AdS54JXjPuB1O9I?=
- =?iso-8859-1?Q?H3NUwdCA625IjyUYIu4kMzP+NRv2TkhRXYYyR+WDZxg4KMi7OEdO3vOuCp?=
- =?iso-8859-1?Q?zppfoXT9TTdeIj9YLSHsDwUVPj5rlhj5/WhXroXANm3VmBskeqxMHK66eR?=
- =?iso-8859-1?Q?CKFiB82hRF11wPDXFqnBHzT/dV8BRFlLM1strfk1TrSlIXCX01MrR8HB1a?=
- =?iso-8859-1?Q?BUiX9hwaiNYnYNj0ldGpMiG8DY3A3oLpZPRzid32p+Dz8TYpxI/Fw/0dDj?=
- =?iso-8859-1?Q?fe67keo3al8Rpbs8OtBPFGVpOvgW16nV/YRDwVVVZ7uPQrI61DXz9/7xfL?=
- =?iso-8859-1?Q?yrqhUmpfteWWWXRQeveGceKK+Q0KHoxf5RK9U3p+qScRB7Qt6Sfbm8/lHv?=
- =?iso-8859-1?Q?3SvFq5PPYbCh1vj6gLXs3n0dZftumDqB0Yw56y9LN4LtxO2vWDPKw9dd73?=
- =?iso-8859-1?Q?0IIy5kyv1tL2c82+00j17i+qIq/8RyTjW0dvZBW+gPb7qPxqKdxTnbvjvq?=
- =?iso-8859-1?Q?bDMp99z+ywWspoWT3cLey4Mj0kbSkMO4lPib0FcOHgq8N9V6u6GiQQVhSM?=
- =?iso-8859-1?Q?p+dSkApVnJI3qc2AUjoxtNzmqW0IARdSPOQ=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?+FMMGBShT8AIuB9Es0dr2IkC/rbvJvccjN5rgWRhOPMlYdjI97c2PRf6uE?=
- =?iso-8859-1?Q?B4YovQsi6gybixeAAXB2s21CwiV0RiJw6lprTRx0ZoPo7ZHHz2f7vKJHzT?=
- =?iso-8859-1?Q?ZwS4r+lTStlCL/is9kdZu7zE0OK5bHehXzgYv0HboNE1FUHBY6EDXhoPg0?=
- =?iso-8859-1?Q?A2QYQvIZazxMoifrApGtclyoFOjMT6tKd4Rt55OYGe/MATi+Ym2zqiv3xq?=
- =?iso-8859-1?Q?EXb5R8/IzDDyD+3Zi3NO1SVWrxyTmboqC/tUPFC1jMg2QY4/unbrN5n0T1?=
- =?iso-8859-1?Q?kraggYTrhwZ2bOG44wesw/ShH5QzN2ah2R8GEVGIflZX8GYwn/LmHdMxoJ?=
- =?iso-8859-1?Q?596vmwH9n2Lw7brB/V9gBBHwm+6dCOOmFO2pl47VRx/X6YYdzTKvDA855+?=
- =?iso-8859-1?Q?OQv28sIJnVfmuDfzMxySiwB4ZnBp09XvRdhRj1NakM+E5T4oPwHc1Son45?=
- =?iso-8859-1?Q?n999c57bu07yT9mkAjmSEDEojN7ause+L9WEJltsOhH4ceEYHmTc0c1J6L?=
- =?iso-8859-1?Q?vTixowz2igT4Vtp25FX/c66yb40Jj3MQT/UGukFW1kJA+F6BglKYDIMc0q?=
- =?iso-8859-1?Q?oGWZ+HaFVoKdmlT2iwp3L2AIQ+274hXvGnFnrtJzm2AqFAisXFXOTvIKZ6?=
- =?iso-8859-1?Q?xdaXTm1Cj7DJtRpCJUVINF9gs2gZetmjBZCP7RZ2U4ewyORRI92SsALQ3p?=
- =?iso-8859-1?Q?/C1NNmAfKti2s7qn2GM8QxddCv8W3TdPT76xja4ccld8nmQdQYMPFXm0+W?=
- =?iso-8859-1?Q?w/mlYEoSlWb6ZUjzXYCb/oKZM/IQJKPRE7J7yme+tMZFs+HkJzXgFj5WOh?=
- =?iso-8859-1?Q?LVuztEGxi43COGr9VEb79sJxL1lgnEQagCJGGMDUJP84jlfRdKDA5r9mXf?=
- =?iso-8859-1?Q?U2JKHG70lre2QZVnCQHuM8AX5TFTKgx2xE5DMA09MiJPafPDovu3P5unQN?=
- =?iso-8859-1?Q?PNDOqY+3k+fwRZz/GQXZAnXxGS4w/7SJKvquOBdP0En5gvB9/VuhEEryXV?=
- =?iso-8859-1?Q?Nb59UACyGzCHhj6fRdbBTCquJfa/GM/CILHW/IW5n4FUWtAAabGaFozNMI?=
- =?iso-8859-1?Q?GAI1bAG1+PzvtHTV8A+Dc0BrqswqvdgFlzEZAeK+SNGrzlfroTevEcBEQI?=
- =?iso-8859-1?Q?IxNij0ylcfCFF5yKEWQw05UxJs8zYD6s62obq+bS+dxH95o+RoIZWblgpQ?=
- =?iso-8859-1?Q?NdBKVH/vKPJvH+I7p3cuuWI1Y2jBqR8lvNPCbcHWrm5ns8rcr9EWOuk5yy?=
- =?iso-8859-1?Q?kpBoZ3rNV4Z/Gl6bW0B5471qxPbW+MzoV9dcVJqfYBcr/xFIsAq6HrapWo?=
- =?iso-8859-1?Q?jmSLGPrzyaKxxBSs0YE9qFxo61XpawA/X3+DhcBmvWDrL+hIl/BWEhTf1A?=
- =?iso-8859-1?Q?unZtfdWZmDCQCT6w0waajF7MhfJ5CFcIHgk8nvx3icecURRGg6nRA=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DixK9Tgb
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 7C5904E417E0;
+	Sat, 28 Nov 2026 12:08:33 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3EF7C604C0;
+	Sat, 28 Nov 2026 12:08:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0943811E9010B;
+	Sat, 28 Nov 2026 13:08:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1795867711; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=HWejl6zJpWtGF041tCBPfR2Vw3JgFlWVRWMLwc48CVs=;
+	b=DixK9TgbU8go4vs4W5Pd3SFRUWNhXb74ginYNAi4hau0r97KDK7wpXLVLGfP8WYpuSkgeU
+	0sTX95JC+tzXTPY8JHteP121zFH4qu8XhHrWJyrGU9otcvGZhK7VFbAuXLnwgJowQyAdq0
+	YY4xQ65HkNP0pxPmLD6Ya0Opn7nY/VO1u+3Qkm3Jn33VW7OU5VfBQZ7kPBN6RIhm6xh0TK
+	XF4VwafG6/u0ajbd1kbMMUlB3TP93lnS5Fz5X/XFqxAo8dGq4D6/wk7vkY9ox606CEjkz6
+	Gg5qc+XJc+MTxNLkXzPBTfVdOqg+sAIiphXY/f0HHMTgy476ZGh5ahI0t8Zqcg==
+Message-ID: <464270f3-6054-4de7-ac77-97a07f6a52d0@bootlin.com>
+Date: Sat, 28 Nov 2026 13:08:13 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -153,140 +62,301 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OS7PR01MB14363.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1df34837-6a70-4dca-ccbe-08df4d47e289
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Nov 2026 12:05:24.7976
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB632019
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v13 2/5] net: stmmac: remove software VLAN tag
+ stripping
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Jose Abreu <Jose.Abreu@synopsys.com>,
+ Ong Boon Leong <boon.leong.ong@intel.com>, Simon Horman <horms@kernel.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Matthew Gerlach <matthew.gerlach@altera.com>,
+ Boon Khai Ng <boon.khai.ng@altera.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ bpf@vger.kernel.org, Peilin He <he.peilin@zte.com.cn>
+References: <20261125-stmmac-rx-mb-v13-0-0f6bac53e8d5@oss.qualcomm.com>
+ <20261125-stmmac-rx-mb-v13-2-0f6bac53e8d5@oss.qualcomm.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261125-stmmac-rx-mb-v13-2-0f6bac53e8d5@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Keisuke Tsukuda <tkdkei@outlook.jp>=0A=
-=0A=
-The TSO descriptor helpers free the skb and return NETDEV_TX_OK when=0A=
-dma_map_single() fails. As this is zero, fec_enet_txq_submit_tso()=0A=
-continues after the failure. A failed data mapping then reaches=0A=
-tso_build_data() with the freed skb, causing a use-after-free.=0A=
-=0A=
-Return -ENOMEM from the helpers without freeing the skb. The caller=0A=
-can unmap staged descriptors, free the skb once, and return=0A=
-NETDEV_TX_OK after consuming the failed packet.=0A=
-=0A=
-That cleanup must retain BD_ENET_TX_WRAP at the end of the ring.=0A=
-It must also avoid touching descriptors already owned by the MAC:=0A=
-the helpers currently set READY as each descriptor is built, so a=0A=
-prior transmission can advance into a partly mapped TSO packet before=0A=
-a later mapping fails. Leave the first descriptor unready until all=0A=
-mappings succeed, then publish it after dma_wmb().=0A=
-=0A=
-The error cleanup in fec_enet_txq_submit_tso() came from commit=0A=
-61dc1fd9205b ("net: fec: implement TSO descriptor cleanup").=0A=
-Backports to older trees need that cleanup or an equivalent.=0A=
-=0A=
-The mismatch was found by inspecting the TSO error path. On an i.MX6Q=0A=
-board, test-only 7.4.0-rc2 RAM kernels injected a failure before=0A=
-the first data DMA mapping using an unregistered netdev and fake TX=0A=
-ring. The unfixed full caller produced a KASAN use-after-free in=0A=
-tso_build_data(). With this change, a ring-end test kept the first=0A=
-descriptor unready, retained WRAP, and freed the skb once without a=0A=
-KASAN report. The probes performed no real DMA map or transmission.=0A=
-The hardware race and header mapping failure were not reproduced.=0A=
-Network selftests were not run.=0A=
-The updated FEC object built under ARM allyesconfig and allmodconfig=0A=
-with W=3D1 using GCC 13.3.=0A=
-=0A=
-Fixes: 06a4df5863f7 ("net: fec: fix improper use of NETDEV_TX_BUSY")=0A=
-Cc: stable@vger.kernel.org=0A=
-Signed-off-by: Keisuke Tsukuda <tkdkei@outlook.jp>=0A=
----=0A=
-v2:=0A=
-  - Use dma_wmb() after setting READY instead of wmb().=0A=
-v1: https://lore.kernel.org/netdev/20261127033906.9561-1-tkdkei@outlook.jp/=
-=0A=
-=0A=
- drivers/net/ethernet/freescale/fec_main.c | 21 +++++++++++++--------=0A=
- 1 file changed, 13 insertions(+), 8 deletions(-)=0A=
-=0A=
-diff --git a/drivers/net/ethernet/freescale/fec_main.c b/drivers/net/ethern=
-et/freescale/fec_main.c=0A=
-index f7636f23d..2d1478a2b 100644=0A=
---- a/drivers/net/ethernet/freescale/fec_main.c=0A=
-+++ b/drivers/net/ethernet/freescale/fec_main.c=0A=
-@@ -746,10 +746,9 @@ fec_enet_txq_put_data_tso(struct fec_enet_priv_tx_q *t=
-xq, struct sk_buff *skb,=0A=
- =0A=
- 	addr =3D dma_map_single(&fep->pdev->dev, data, size, DMA_TO_DEVICE);=0A=
- 	if (dma_mapping_error(&fep->pdev->dev, addr)) {=0A=
--		dev_kfree_skb_any(skb);=0A=
- 		if (net_ratelimit())=0A=
- 			netdev_err(ndev, "Tx DMA memory map failed\n");=0A=
--		return NETDEV_TX_OK;=0A=
-+		return -ENOMEM;=0A=
- 	}=0A=
- =0A=
- 	bdp->cbd_datlen =3D cpu_to_fec16(size);=0A=
-@@ -792,8 +791,11 @@ fec_enet_txq_put_hdr_tso(struct fec_enet_priv_tx_q *tx=
-q,=0A=
- 	unsigned int estatus =3D 0;=0A=
- =0A=
- 	status =3D fec16_to_cpu(bdp->cbd_sc);=0A=
--	status &=3D ~BD_ENET_TX_STATS;=0A=
--	status |=3D (BD_ENET_TX_TC | BD_ENET_TX_READY);=0A=
-+	status &=3D ~(BD_ENET_TX_STATS | BD_ENET_TX_READY);=0A=
-+	status |=3D BD_ENET_TX_TC;=0A=
-+	/* Keep the first descriptor unavailable until all mappings succeed. */=
-=0A=
-+	if (bdp !=3D txq->bd.cur)=0A=
-+		status |=3D BD_ENET_TX_READY;=0A=
- =0A=
- 	bufaddr =3D txq->tso_hdrs + index * TSO_HEADER_SIZE;=0A=
- 	dmabuf =3D txq->tso_hdrs_dma + index * TSO_HEADER_SIZE;=0A=
-@@ -808,10 +810,9 @@ fec_enet_txq_put_hdr_tso(struct fec_enet_priv_tx_q *tx=
-q,=0A=
- 		dmabuf =3D dma_map_single(&fep->pdev->dev, bufaddr,=0A=
- 					hdr_len, DMA_TO_DEVICE);=0A=
- 		if (dma_mapping_error(&fep->pdev->dev, dmabuf)) {=0A=
--			dev_kfree_skb_any(skb);=0A=
- 			if (net_ratelimit())=0A=
- 				netdev_err(ndev, "Tx DMA memory map failed\n");=0A=
--			return NETDEV_TX_OK;=0A=
-+			return -ENOMEM;=0A=
- 		}=0A=
- 	}=0A=
- =0A=
-@@ -901,6 +902,10 @@ static int fec_enet_txq_submit_tso(struct fec_enet_pri=
-v_tx_q *txq,=0A=
- 	txq->tx_buf[index].buf_p =3D skb;=0A=
- =0A=
- 	skb_tx_timestamp(skb);=0A=
-+	dma_wmb();=0A=
-+	txq->bd.cur->cbd_sc |=3D cpu_to_fec16(BD_ENET_TX_READY);=0A=
-+	/* Make the READY update visible before advancing the ring cursor. */=0A=
-+	dma_wmb();=0A=
- 	txq->bd.cur =3D bdp;=0A=
- =0A=
- 	/* Trigger transmission start */=0A=
-@@ -922,7 +927,7 @@ static int fec_enet_txq_submit_tso(struct fec_enet_priv=
-_tx_q *txq,=0A=
- 					 DMA_TO_DEVICE);=0A=
- =0A=
- 		/* Clear standard buffer descriptor fields */=0A=
--		tmp_bdp->cbd_sc =3D 0;=0A=
-+		tmp_bdp->cbd_sc &=3D cpu_to_fec16(BD_ENET_TX_WRAP);=0A=
- 		tmp_bdp->cbd_datlen =3D 0;=0A=
- 		tmp_bdp->cbd_bufaddr =3D 0;=0A=
- =0A=
-@@ -937,7 +942,7 @@ static int fec_enet_txq_submit_tso(struct fec_enet_priv=
-_tx_q *txq,=0A=
- =0A=
- 	dev_kfree_skb_any(skb);=0A=
- =0A=
--	return ret;=0A=
-+	return NETDEV_TX_OK;=0A=
- }=0A=
- =0A=
- static netdev_tx_t=0A=
+
+
+On 11/25/26 15:48, Lorenzo Bianconi wrote:
+> The software VLAN stripping logic in stmmac_rx_vlan() was originally
+> introduced in 2014 by commit b93819854d6e ("stmmac: Add vlan rx for
+> better GRO performance.") as a workaround to improve GRO performance,
+> since at that time GRO could not handle frames with VLAN tags. However,
+> this limitation was resolved in 2015 by commit 66e5133f19e9 ("vlan: Add
+> GRO support for non hardware accelerated vlan"), which added GRO support
+> for non-hardware-accelerated VLAN frames. Keeping a software fallback
+> path for VLAN stripping is no longer necessary and only adds complexity.
+> 
+> After removing it, VLAN tags remain in the packet, so
+> stmmac_has_ip_ethertype() has to keep recognising IPv4/IPv6 behind a
+> single in-payload VLAN tag. On RX the helper runs after eth_type_trans(),
+> which has already pulled the Ethernet header, so walk the tag chain with
+> skb_mac_offset() instead of __vlan_get_protocol(), which assumes the MAC
+> header still sits at skb->data. On TX the helper still runs before the
+> header is pulled.
+> 
+> Make the tolerated L2 depth explicit:
+> - on RX allow a single in-payload C-tag while the MAC is not stripping
+>   tags (VLAN_ETH_HLEN); when HW stripping is active the payload must be
+>   tag-free, so keep the ETH_HLEN limit and reject any tag that is still
+>   there;
+> - in-payload S-tags are always rejected, as only an S-tag that the
+>   hardware stripped (and whose type is reported through
+>   get_rx_vlan_proto) is known to have been parsed by the checksum engine;
+> - on TX keep the old ETH_HLEN limit, so DSA-tagged frames that the
+>   checksum engine ignores (see commit c2945c435c99 ("net: stmmac:
+>   Prevent DSA tags from breaking COE")) remain excluded from hardware
+>   checksum and TSO.
+> 
+> This intentionally changes the advertised features:
+> - dwmac100/dwmac1000 no longer advertise NETIF_F_HW_VLAN_CTAG_RX;
+>   they have no hardware VLAN stripping.
+> - On xmac cores NETIF_F_HW_VLAN_CTAG_RX is advertised only when the
+>   VLAN ops provide .set_hw_vlan_mode and .rx_hw_vlan, so DWXLGMAC no
+>   longer falsely advertises RX VLAN offload.
+> - NETIF_F_HW_VLAN_STAG_RX is advertised only on cores that provide
+>   hardware RX VLAN offload and whose descriptor ops report the stripped
+>   tag protocol (get_rx_vlan_proto), i.e. DWXGMAC. DWXLGMAC loses it
+>   because it has no RX VLAN offload, while cores without
+>   get_rx_vlan_proto report stripped S-tags as C-tags.
+> 
+> The DWXLGMAC mis-advertisement was introduced when the RX VLAN offload
+> gate was widened to all xmac cores, so tag the fix accordingly.
+> 
+> With NETIF_F_VLAN_FEATURES possibly empty, EEE RX clock stop may be
+> enabled on some platforms; the preceding selftests patch blocks RX
+> clock stop while the ethtool selftests run.
+> 
+> This depends on the preceding selftests fix.
+> 
+> Fixes: 534df0c1724b ("net: stmmac: dwxgmac2: Add support for HW-accelerated VLAN stripping")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Co-developed-by: Peilin He <he.peilin@zte.com.cn>
+> Signed-off-by: Peilin He <he.peilin@zte.com.cn>
+> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+
+Thanks for taking care of that,
+
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+
+Maxime
+
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac.h      | 12 +++
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 89 ++++++++---------------
+>  2 files changed, 44 insertions(+), 57 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> index fcc395321816..fa9ef4212982 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> @@ -478,4 +478,16 @@ static inline int stmmac_selftest_get_count(struct stmmac_priv *priv)
+>  }
+>  #endif /* CONFIG_STMMAC_SELFTESTS */
+>  
+> +static inline bool stmmac_rx_8021q_offload(struct stmmac_priv *priv)
+> +{
+> +	return priv->hw->vlan && priv->hw->vlan->set_hw_vlan_mode &&
+> +	       priv->hw->vlan->rx_hw_vlan;
+> +}
+> +
+> +static inline bool stmmac_rx_8021ad_offload(struct stmmac_priv *priv)
+> +{
+> +	return stmmac_rx_8021q_offload(priv) &&
+> +	       priv->hw->desc->get_rx_vlan_proto;
+> +}
+> +
+>  #endif /* __STMMAC_H__ */
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index ca4c7fb11b73..7896364c43e9 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -4879,7 +4879,9 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
+>  
+>  /**
+>   * stmmac_has_ip_ethertype() - Check if packet has IP ethertype
+> + * @priv: driver private structure
+>   * @skb: socket buffer to check
+> + * @xmit: transmit path
+>   *
+>   * Check if a packet has an ethertype that will trigger the IP header checks
+>   * and IP/TCP checksum engine of the stmmac core.
+> @@ -4887,16 +4889,25 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
+>   * Return: true if the ethertype can trigger the checksum engine, false
+>   * otherwise
+>   */
+> -static bool stmmac_has_ip_ethertype(struct sk_buff *skb)
+> +static bool stmmac_has_ip_ethertype(struct stmmac_priv *priv,
+> +				    struct sk_buff *skb, bool xmit)
+>  {
+> -	int depth = 0;
+> -	__be16 proto;
+> +	__be16 proto, h_proto = eth_header_parse_protocol(skb);
+> +	int max_l2_hlen, depth = 0;
+> +
+> +	/* An S-tag still in the payload may not have been parsed by the
+> +	 * checksum engine; only trust it when the hardware stripped it, in
+> +	 * which case h_proto is no longer ETH_P_8021AD.
+> +	 */
+> +	if (h_proto == htons(ETH_P_8021AD))
+> +		return false;
+>  
+> -	proto = __vlan_get_protocol(skb, eth_header_parse_protocol(skb),
+> -				    &depth);
+> +	proto = vlan_get_protocol_offset_inline(skb, h_proto,
+> +						skb_mac_offset(skb), &depth);
+>  
+> -	return (depth <= ETH_HLEN) &&
+> -		(proto == htons(ETH_P_IP) || proto == htons(ETH_P_IPV6));
+> +	max_l2_hlen = xmit || priv->hw->hw_vlan_en ? ETH_HLEN : VLAN_ETH_HLEN;
+> +	return depth <= max_l2_hlen &&
+> +	       (proto == htons(ETH_P_IP) || proto == htons(ETH_P_IPV6));
+>  }
+>  
+>  /**
+> @@ -5153,7 +5164,7 @@ static netdev_features_t stmmac_features_check(struct sk_buff *skb,
+>  	 * harmonize_features() in net/core/dev.c
+>  	 */
+>  	if (priv->plat->tx_queues_cfg[queue].coe_unsupported ||
+> -	    !stmmac_has_ip_ethertype(skb))
+> +	    !stmmac_has_ip_ethertype(priv, skb, true))
+>  		features &= ~(NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM);
+>  
+>  	if (skb_is_gso(skb)) {
+> @@ -5175,37 +5186,6 @@ static netdev_features_t stmmac_features_check(struct sk_buff *skb,
+>  	return vlan_features_check(skb, features);
+>  }
+>  
+> -static int stmmac_rx_vlan(struct net_device *dev, struct sk_buff *skb)
+> -{
+> -	struct vlan_ethhdr *veth;
+> -
+> -	if (!pskb_may_pull(skb, ETH_HLEN))
+> -		return -EINVAL;
+> -
+> -	veth = skb_vlan_eth_hdr(skb);
+> -	if ((veth->h_vlan_proto == htons(ETH_P_8021Q) &&
+> -	     dev->features & NETIF_F_HW_VLAN_CTAG_RX) ||
+> -	    (veth->h_vlan_proto == htons(ETH_P_8021AD) &&
+> -	     dev->features & NETIF_F_HW_VLAN_STAG_RX)) {
+> -		__be16 vlan_proto = veth->h_vlan_proto;
+> -		u8 meta_len = skb_metadata_len(skb);
+> -		u16 vlanid;
+> -
+> -		/* pop the vlan tag */
+> -		if (!pskb_may_pull(skb, VLAN_ETH_HLEN))
+> -			return -EINVAL;
+> -
+> -		veth = skb_vlan_eth_hdr(skb);
+> -		vlanid = ntohs(veth->h_vlan_TCI);
+> -		memmove(skb->data - meta_len + VLAN_HLEN,
+> -			skb->data - meta_len, meta_len + ETH_ALEN * 2);
+> -		skb_pull(skb, VLAN_HLEN);
+> -		__vlan_hwaccel_put_tag(skb, vlan_proto, vlanid);
+> -	}
+> -
+> -	return 0;
+> -}
+> -
+>  static bool stmmac_rx_need_ic(struct stmmac_priv *priv,
+>  			      struct stmmac_rx_queue *rx_q, u32 queue)
+>  {
+> @@ -5626,15 +5606,11 @@ static void stmmac_dispatch_skb_zc(struct stmmac_priv *priv, u32 queue,
+>  	if (priv->hw->hw_vlan_en) {
+>  		/* MAC level stripping. */
+>  		stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
+> -	} else if (stmmac_rx_vlan(priv->dev, skb)) {
+> -		dev_kfree_skb_any(skb);
+> -		priv->xstats.rx_dropped++;
+> -		return;
+>  	}
+>  
+>  	skb->protocol = eth_type_trans(skb, priv->dev);
+>  
+> -	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
+> +	if (unlikely(!coe) || !stmmac_has_ip_ethertype(priv, skb, false) ||
+>  	    (status & csum_none))
+>  		skb_checksum_none_assert(skb);
+>  	else
+> @@ -6142,15 +6118,12 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+>  		if (priv->hw->hw_vlan_en) {
+>  			/* MAC level stripping. */
+>  			stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
+> -		} else if (stmmac_rx_vlan(priv->dev, skb)) {
+> -			dev_kfree_skb_any(skb);
+> -			rx_dropped++;
+> -			goto next;
+>  		}
+>  
+>  		skb->protocol = eth_type_trans(skb, priv->dev);
+>  
+> -		if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
+> +		if (unlikely(!coe) ||
+> +		    !stmmac_has_ip_ethertype(priv, skb, false) ||
+>  		    (status & csum_none))
+>  			skb_checksum_none_assert(skb);
+>  		else
+> @@ -6429,7 +6402,7 @@ static netdev_features_t stmmac_fix_features(struct net_device *dev,
+>  	if (priv->plat->bugged_jumbo && (dev->mtu > ETH_DATA_LEN))
+>  		features &= ~NETIF_F_CSUM_MASK;
+>  
+> -	if (priv->plat->core_type == DWMAC_CORE_XGMAC) {
+> +	if (stmmac_rx_8021ad_offload(priv)) {
+>  		if (features & NETIF_F_HW_VLAN_CTAG_RX)
+>  			features |= NETIF_F_HW_VLAN_STAG_RX;
+>  		else
+> @@ -6462,7 +6435,7 @@ static int stmmac_set_features(struct net_device *netdev,
+>  			stmmac_enable_sph(priv, priv->ioaddr, sph_en, chan);
+>  	}
+>  
+> -	if (features & NETIF_F_HW_VLAN_CTAG_RX)
+> +	if (features & (NETIF_F_HW_VLAN_CTAG_RX | NETIF_F_HW_VLAN_STAG_RX))
+>  		priv->hw->hw_vlan_en = true;
+>  	else
+>  		priv->hw->hw_vlan_en = false;
+> @@ -8275,15 +8248,17 @@ static int __stmmac_dvr_probe(struct device *device,
+>  	ndev->features |= ndev->hw_features | NETIF_F_HIGHDMA;
+>  	ndev->watchdog_timeo = msecs_to_jiffies(watchdog);
+>  #ifdef STMMAC_VLAN_TAG_USED
+> -	/* Both mac100 and gmac support receive VLAN tag detection */
+> -	ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
+> -	if (priv->plat->core_type == DWMAC_CORE_XGMAC)
+> -		ndev->features |= NETIF_F_HW_VLAN_STAG_RX;
+> -
+> -	if (dwmac_is_xmac(priv->plat->core_type)) {
+> +	if (stmmac_rx_8021q_offload(priv)) {
+> +		ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
+>  		ndev->hw_features |= NETIF_F_HW_VLAN_CTAG_RX;
+>  		priv->hw->hw_vlan_en = true;
+>  	}
+> +
+> +	if (stmmac_rx_8021ad_offload(priv)) {
+> +		ndev->features |= NETIF_F_HW_VLAN_STAG_RX;
+> +		ndev->hw_features |= NETIF_F_HW_VLAN_STAG_RX;
+> +	}
+> +
+>  	if (priv->dma_cap.vlhash) {
+>  		ndev->features |= NETIF_F_HW_VLAN_CTAG_FILTER;
+>  		if (priv->plat->core_type == DWMAC_CORE_XGMAC)
+> 
+
