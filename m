@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795875228;
-	b=o9J+tdhckqlDPr/+l0poyPXIwhhN8tSwmBIoPP2cpQYdpkTN54KJAy29JcziOSnxtoB0
-	 5F/YAmZFMVJTPHomKi4YnObP69Jo7q9Jn7yURkI/BY//C9TXQVsiB8EJywjUP14n9aIae
-	 GQkMryHlms0YNyjjSGYkcQqjbanTSsGuhW8e/CaLvjgNJaXcPE1HSRy/lbPBsF7pIrWzY
-	 cSHM/bGdNPa9kFor7kZVAv1GTNd8mjWLisIDClZErRrPcsSAPqZahD6thWq7VMzDla4aS
-	 g3N9yGiUPKHmTcTX9I+PLB7QfLk3GKOw3cHrbG8GdYy74QzhCxEPz/jz7vo4ObeOMtQ==
+	t=1795875284;
+	b=OTfDXz9LkQI8h8w9Ro6YOXAvpm3eNJ5MGH0IyTT1Y+ua9CxHLFExArfTLEimD8/4dLA8
+	 MEr4iG1El9ucwMJno8CzDUW0mVP5z3klszKG3hK/abNEo1dWsSxptAqCkuwxjBycUk5+6
+	 PgTy/Vb6oWTEnzoxQ2qc5AN2O3PhAZdZy4WBAZP+N/F86peeJ0roVGW8Zxqln2NhfPcVP
+	 wQOjhdBXHLhaPI9/hAKXzabPwZ5bXWEnGXJ2fSLf7TjcsmqSR0XUz4ZGrhemMDg7Fw/HI
+	 IfrzzHf3E1Thij2qH6aS48dd/IzoouhDdR3H4bsm7hFrmy3cFEuZ75i16NxLSOY+iIw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875228;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wp0b+DxQGg3ZOaDW9pYxw3lBTvNsoGI7V0WMkW40evo=;
-	b=PPrzuqjU9G8VGU+IZz0pJbVpiZ4Fp04+9+KE++kh3THCjwqWXSt1haKdI2Ic66y5LTna
-	 TOkL6C8rE3I9jEzivZMW0V+9v7PNUKncNdpvMKsZu6ta3wRpbe2GChooHaBAOUkRbjvT6
-	 37R8D0L1FC9/Y+2FC+tPTNSHAsOuObKUL1yT7f+eO7Dkc79FOnboVjIRdIGuVx/KYK5M1
-	 pCUy6mlz7yXRtsLSDj3eH7f6OnBudj9/roWSSxTKg3qVzsN/by3Lf6OXZscLMIyIo/8ge
-	 v10a4EYB6rd0g6O0nTzeRt66lNiU8MZ/bnKYlqecoKehBtk04ezPX5BfoYpORXQ0YAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795875284;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rOauTRXpfAl1cQb2b6UHFRH4cLnBi+oZ9UM5HB36AiA=;
+	b=OQt9oU5HdrTMc6swMOVlqDJ9UuBxWfgLDv5aI4KCvMiZ+gHi3Xfh7eASNqZFOB/7vcPP
+	 vQuodFqUXVd1LNrZOr0B6GVv61uymwt4X9/IN3u3l5QbDGnR7nXwQD5qgrt5WViQC+NrO
+	 FfwrYbbC+N9E5yHBLfRCudEHxY6g/4rPX8WFtx24v5WSUKhwBEjJ5cILPiDZ1yegr0SqO
+	 7gjvKR4ppFJ3SbKQn3g5D8ExWPTO7mVB/1ww3d2VnNUjoVNAqdewmqelEnxQtgkal70OU
+	 CGKpaPO2YUvqUYA/8BfjYC4vQHDq1o7i0kviO6WmXxXi56yX1dE5ZnmMBleTrJpcGbQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUwYMwJX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C73606A321
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 14:13:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUwYMwJX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795875227;
-	b=OGQqFYCIYP30SOiBsxmP3SPkK+UtldM9rp7eev5+Oubtt4V0EezIB0pn1rhJHOE4JsyC
-	 L0sp5cRz5aGPI83rfW0P3JB/XSyVwpGySp86ZOoDXUuUdGDbt0kZoYlcIdIZL3G0JgbnV
-	 FxaFsS78FD84AfHXk4kNGDoGS/nVX8yIP1G4pPgxZIKmbS6WE6CrPyPjbsYVyTMBlTiPB
-	 KPxu1ozZBOf1iQRbP2Cza2XjhlOZNaqlJ1S+92Ye0QRiF3Pgay/IKoQYFYD9T4sNgjpua
-	 xE318wJr2/P2AObTenYGPdYORxa3Gsza5ciqyp7ink3zbWgzObwj7IgDffl97vSpJ9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795875227;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wp0b+DxQGg3ZOaDW9pYxw3lBTvNsoGI7V0WMkW40evo=;
-	b=o0mCAYFyUQ7whCSa1+e0R58RDk1zANleXdSwRWQxxUvQy544Ic+kWkUQi3hDx+dWKG3R
-	 jwMbHPCROApjOTFZImbtXim8xG3j5AAeRvD+jPteBvxd7NMSO+t7gH2xI5dqXX6sXgEhS
-	 kejhegpI2hleYiHn9D0Jl22zRGJieYRPslXOSAI5Bk/hZj9iE9PqUVZRxgILZz5KvD/zM
-	 Tr/iuwdhP55KM40v/vxIPYTSc6N5LMk/7tvQHnM8Og8ibn1WvfKg5h1bKARtZiQSpSMx7
-	 YHpwxAbYE3uYiTBu01PzhBd6R4GD6QJbCQ49WSNJl5jg4oQNh99ZdgVgORWAe2EUg+w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=OZBu5gIQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 232A91F000C1;
-	Sat, 28 Nov 2026 14:13:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795875227;
-	bh=wp0b+DxQGg3ZOaDW9pYxw3lBTvNsoGI7V0WMkW40evo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=jUwYMwJXjfOqDhbFqH3Tdm8ackDF6peFr6EdkfonZEtwD5fVyEsHRfTf6C75g2UuJ
-	 gCkh1HokmAR8Hna7lqRMC8GdyQTyBQ/44U3o0NG3UKkLVHR2auKpJ05qCShsl+MMPj
-	 CkBtdnSMoK2i0V0bJJBgrfvrUSC5fqNfTC8tPrxa+Ia0TZHtKmewTRcljRJ1hcp/Ok
-	 yGoga9OMOPkPgG/ul+z7sZHl6AZg2aTOu7hbM+vhpm6flf528IxIqFaX9nM1nKQkV9
-	 72WkDMO5iPKs6nDR2eOO3esIXF3M6W+UdlKiZUkezllck+bJbrPWBVQ01HEIMWOpxA
-	 2R+hIj3JQjIzA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A97624E0F2;
-	Sat, 28 Nov 2026 14:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06A4606A31F
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 14:14:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A06A4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=OZBu5gIQ
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67db6d4054eso9657955d50.1
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 06:14:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795875282; cv=none;
+        d=google.com; s=arc-20260327;
+        b=e3dBMNnPug7p2WmA4m98W3jNgJs1BdRh6pRR3G3pkNIoxhcfOetN02pG86As15u3I0
+         gmn5lqzcgfAdqEChxoE/Cgk8T1g4erMX48oCdYE4pDwbNajcKz5ODB3AtS4g1S2/y0CJ
+         Esbx8RUCfq7SQejPltme/kKIRvlRXov/jcH8OJqgJjRECSuJBeWtQAGUCHr07EMcxiqG
+         HJSB+fORxS4MzSjY1Vk7c6itQyjot7W68HVmgJhG0V0RtzIg1PZblJoqQ5P7/p9ZcqJG
+         9q0dMwmSLk/MZ9NZs0dVcE7fFuxI0BR8AmHAqc1eFTUZCtcGNQWnZtDmu27JmwoM/KtR
+         H7SQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :references:in-reply-to:mime-version:dkim-signature;
+        bh=rOauTRXpfAl1cQb2b6UHFRH4cLnBi+oZ9UM5HB36AiA=;
+        fh=ILKT8xXw+9zTkprEWF9pmdRxyLWmSImgc6vgNb0wb8s=;
+        b=H9ktqJCINUIyvqYzEre6fmOMgpqBicgp6uyKgipysCfHHh2K1UpE5ODP76hj7qn+Jn
+         /5TX9B4TVU8dgH3BtdmalaiwxlgjKF5XPvc6M5n6Yofk3IGpXWOQ9EqmzGrHUsbPhAdC
+         orHKrje+tK18AMKOMsvFeba46Co4XZVAxGTee2xEdvbmyumcOmyvbkReg5wktTxCKvHd
+         1HZRWZYfio14uphkvmadLBSrjsMPH1/ELFVw1Fp7jfuuqe5ll/PWT5W2F0POAfvhuQO8
+         hgNDeWncBlyc2m8iBYlJlAsSmcPaRyM5mLhXlOf+fqLeNb7TFO1x709/E9xb2Je8KgW1
+         MrmQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1795875282; x=1796480082; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:references:in-reply-to:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rOauTRXpfAl1cQb2b6UHFRH4cLnBi+oZ9UM5HB36AiA=;
+        b=OZBu5gIQfLKPa4G4AId5/i2J0p+25igpjP2mMHrkojieu47zodO/Cn0p5hJiHeBLxT
+         9K9hHC8qqxsWZVZwbpHE0IdamuWbp9oDroa5LjLDzR5V5OS9C78Egq8KEBqWGKx8HxY/
+         NIwqyROldFD8c8NqaysJRxeeQwWpFA+F1LDAA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795875282; x=1796480082;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:references:in-reply-to:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rOauTRXpfAl1cQb2b6UHFRH4cLnBi+oZ9UM5HB36AiA=;
+        b=vgTefFH9y0jQnECLDOcqKJ7O9W/tReIkJcoVydEgCsBxxxcqbCUnKtYGfhYCKYxD8C
+         e4AKDpHzHBD/Mmu2vO3F2TaH+Fz4QEuBd+WIohH9lzpgCS4InH4b1anbCy5iubqi1OAU
+         /t9MGs+InoRiQ5t2KF35MC8Z+2VfWAF/HuIMZIVpBOUdLCuvh43OBggYcmKXKEtGG8Zi
+         s5Aa1Ld+abxBIzJ3WeNfUke1/eIfYAYfolQ1iSrmxg+WU7gHs2ibzsRPAM2cM4Cetq8h
+         qTKiKkOgZQUmkfSAMuTnlKX7C4hJdvyAEMEAJInCxmVE1J/WN+UObMtvxUKZTSOPB4ul
+         iTQQ==
+X-Gm-Message-State: APuU4Z+KPI3qm9C+CAYOKQLhzZ4HBYUT0gGoKiusm44nh191DR0nJ6RP
+	SkQq+hymCvpFvGN9oZMMQG5WFfrYv5GIXbtjf3iTE62opepJGU3z+SA1cJkwezwT+dxdUyk5eAr
+	GPwm9mIClkRCNbdrhDyiR40ycO3fh7PMQG2EgmnHBsg==
+X-Gm-Gg: AZFdTZfp8qpbOz9/ZSksUAFb16cvIg5V0+hug7goLJSw3ZOk7I8sepQCjqNIpljnrBe
+	OII3Mz5suqBnW9y2YsZ4hMRItIHN5Mt8NBb1LID6ZB1Z9dSqngLB/sTYk+3tIgLcqBlmTCuHnkX
+	BJxVVRVwi7AJ6IHLPRaxt9SAJjivAi+P5TtHEufrobziDhE8guY/RtYeZJbfXQZCh6HeiBMKPyQ
+	oDS3wPgkNKA1ZhwtO9MBePubJ/XaACjr4+CNHLpJ2i1HFVa5hCQPLEyhD11ctL4aWfD1Kn0p7a+
+	U9iX6ujR8GurGVIOiM12migM0wMHgIRn7LVhLY3D6rr3W2EJR9/VHqzJoiPiu6iyKDE19Lpwp+h
+	l3uxsY4drYDWYepjspvb/bcSRv4PgV/WpXwrS4UFcVofD8CDhVu3h692DSWADfPbWSQViCFjj4U
+	V5trQRLAeB4RDWlGAOSjHBtiUwDjCSU1fdxaWrK5hLmC8CtEJDuvb/X2BwRVVKClPNXwHPxnO5L
+	xi6g295hMjSxpJ/5hqXqsID9dLDQRjNc9C3
+X-Received: by 2002:a05:690e:408a:b0:675:617e:6c2d with SMTP id
+ 956f58d0204a3-67df43cf4b2mr16747819d50.25.1795875282455; Sat, 28 Nov 2026
+ 06:14:42 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 28 Nov 2026 06:14:41 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,162 +104,235 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-ktls-close-v2a-v2-1-68a955cbbbcb@certik.com>
-X-B4-Tracking: v=1; b=H4sIAMLgCmsC/yWMQQrCMBBFr1Jm7UA7WgleRVxM0qmNhkQysQild
- zfR5X/89zZQyV4ULt0GWVavPsU66NCBWzjeBf1UN1BP52Egg88SFF1IKrgS45FPM5mxZxkNVOm
- VZfafX/AKUQrc/lDf9iGutFS7Wa6+zRzd0pBKnEpKARuHff8Cu7YRXpcAAAA=
-X-Change-ID: 20261128-ktls-close-v2a-3a4f2850ae58
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 28 Nov 2026 13:20:00 +0000
-Subject: [PATCH net v2] tls: avoid blocking sends from workqueue context
-To: netdev@vger.kernel.org
-Cc: John Fastabend <john.fastabend@gmail.com>, 
- Jakub Kicinski <kuba@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Vakul Garg <vakul.garg@nxp.com>, 
- Jiayuan Chen <jiayuan.chen@linux.dev>, 
- syzbot+ca1345cca66556f3d79b@syzkaller.appspotmail.com, security@kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795875010; l=6182;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=iLvFDZaO9/KgsE/Y4B9g540F2tdGfRjJr0ZiapIJSAs=;
- b=kzfmU9dpLLYJ5eJHQP2aoA6KNV3Nl9W0m0T0YxLvIV7k1iYE63/SFV1K3BDmnhOm6D5TdfJdG
- DxnMJsGtTtgDSHr2YkccZ7KRanD2ePBPRJpa1TMmuSFd2Os/nqCtBhm
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
-Content-Transfer-Encoding: 7bit
-
+In-Reply-To: <179586681082.3135.2680031921481682331@kernel.org>
+References: <20261127-ktls-close-c-v1-1-1470bb718a8d@certik.com> <179586681082.3135.2680031921481682331@kernel.org>
 From: Dickson Wu <dickson.wu@certik.com>
+Date: Sat, 28 Nov 2026 06:14:41 -0800
+X-Gm-Features: Aa3M54rHj7SXeT5oUIXVULedzmgqKwF3JukGuNFmKuMJC8zjuHN8wHQm2hGUXeM
+Message-ID: <CAFaZ9epzFiO376rNxHaYOcTvPiOgwsiS6W6Y8QQ9eeRf5q-frQ@mail.gmail.com>
+Subject: Re: [PATCH net] tls: use non-blocking sends in tx_work_handler
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org, 
+	sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org, vakul.garg@nxp.com, 
+	jiayuan.chen@linux.dev, syzbot+ca1345cca66556f3d79b@syzkaller.appspotmail.com, 
+	security@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-tx_work_handler() calls tls_tx_records(sk, -1), so each record is
-pushed with the flags of the sendmsg() call that created it. When a
-blocking send returns early and leaves a partially sent record, the
-work handler pushes the rest with blocking flags. If sk_sndtimeo is
-infinite (the default, or an SO_SNDTIMEO cleared after the partial
-send) and the peer keeps its window closed, the worker sleeps in
-sk_stream_wait_memory() with no bound. tls_sk_proto_close() then waits
-for it in disable_delayed_work_sync(), so the closing task sits in D
-state and ignores SIGKILL.
+On Sat, 28 Nov 2026 11:53:30 +0000, Sashiko wrote:
+> - [High] Incomplete fix: the TLS close-time flush can still sleep forever
+>   in a system_wq kworker.
 
-Each such socket holds a system_wq worker. With the tls module loaded,
-an unprivileged local user can occupy all events workers on a CPU this
-way (1024 on a one-CPU test guest), which stalls
-schedule_on_each_cpu() callers.
-
-Pass MSG_DONTWAIT from the work handler. On -EAGAIN the record stays on
-tx_list and tls_sw_write_space() schedules the work again when TCP has
-room. One case has no such callback: when the TCP write and retransmit
-queues are empty, tcp_sendmsg_locked() calls sk_write_space before it
-returns, while splicing_pages is still set, so tls_write_space() skips
-tls_sw_write_space(). In that case the handler requeues itself one
-tick later.
-
-The close flush can block the same way. tls_sw_release_resources_tx()
-usually runs in the task calling close(), where a signal ends the wait.
-The last fput can also run from delayed_fput, for example when AF_UNIX
-garbage collection frees an SCM_RIGHTS cycle, and then a kworker blocks
-in sk_stream_wait_memory() and holds up every later delayed fput. Use
+Agreed, and it reproduces. I put the kTLS fd in an SCM_RIGHTS cycle
+after an interrupted send and let unix_gc free it. On stock and on v1
+the delayed_fput kworker sits in sk_stream_wait_memory(), and a later
+deferred fput waits behind it until the peer reads. v2 uses
 MSG_DONTWAIT for the close flush when it runs in a kthread. Records it
-cannot push are freed with the rest of tx_list, as they are when a
-signal interrupts the flush in a user task. A close() from a user task
-keeps the blocking flush. In-kernel TLS users (sunrpc, nvme-tcp) call
-kernel_sock_shutdown() before the release on their normal teardown
-paths, so the flush has nothing it can send there either way.
+can't push are freed with tx_list, same as when a signal interrupts
+the flush in a user task, and close() from a user task still blocks
+as before.
 
-The worker no longer applies the saved per-record flags, such as
-MSG_MORE or MSG_NOSIGNAL, which belong to a sendmsg() call that has
-already returned.
+> - [Medium] Lost reschedule (TX stall) after the worker gets -EAGAIN with
+>   empty TCP queues.
 
-Jiayuan Chen proposed MSG_DONTWAIT for the worker earlier with a new
-extra_flags argument to tls_tx_records() (Link below). This version
-needs no new argument.
+Agreed from the code. I didn't hit it at runtime since this UML setup
+only has sync crypto. v2 checks tcp_rtx_and_write_queues_empty() after
+-EAGAIN, still under the socket lock, and requeues the work one tick
+later. The cost is a retry every tick while TCP memory stays exhausted
+with both queues empty.
 
-Reported-by: syzbot+ca1345cca66556f3d79b@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ca1345cca66556f3d79b
-Link: https://lore.kernel.org/netdev/20260227063231.168520-1-jiayuan.chen@linux.dev/
-Fixes: a42055e8d2c3 ("net/tls: Add support for async encryption of records for performance")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v2:
-- Also use MSG_DONTWAIT for the close flush when it runs in a kthread.
-  v1 left it blocking, and a delayed_fput kworker could still hang
-  there (Sashiko review).
-- Requeue the work one tick later after -EAGAIN with empty TCP queues,
-  where tls_write_space() skips the TLS callback (Sashiko review).
-- Say that the worker wait is unbounded only with an infinite
-  sk_sndtimeo.
-- v1: https://lore.kernel.org/r/20261127-ktls-close-c-v1-1-1470bb718a8d@certik.com
+> - [Low] Commit message inaccuracy.
 
-Tested on x86_64 UML with KASAN at mainline 7cd8495c0f16 (net/main
-28a371228d4e has no change in the relevant TLS, TCP or AF_UNIX code),
-as uid 1000 with no capabilities or namespaces, over loopback:
-- Deferred fput: interrupt a 256 KiB send, then drop the socket
-  through an AF_UNIX SCM_RIGHTS cycle that GC frees. Stock and v1
-  leave a kworker in sk_stream_wait_memory() under delayed_fput, and a
-  later deferred fput waits behind it until the peer reads. v2: no
-  blocked worker, and the later fput completes at once.
-- The v1 close-hang test: the closer stays in S state in the normal
-  close flush, no worker sits in tx_work_handler, and SIGKILL ends it.
-- 1900 kTLS pairs, each with a partial send under a 20 ms SO_SNDTIMEO
-  that is then reset to infinite, 30 s hold: 0 busy events workers
-  (stock 1024), /proc/sys/vm/stat_refresh writes 11-12 ms throughout.
-- Controls: an ordinary close delivered all 32768 accepted bytes; with
-  the sender idle after the worker got -EAGAIN, a slow reader still got
-  all 32768 bytes; an uninterrupted send delivered all 262144 bytes.
-- No KASAN, BUG or WARNING in any run.
+Fair. The wait is only unbounded with an infinite sk_sndtimeo. The
+saturation test reset SO_SNDTIMEO to infinite after the partial send,
+and v2 says that.
 
-Not covered: I found the empty-queue requeue gap by reading the code
-and did not hit it at runtime, since UML here has only synchronous
-crypto. If TCP memory stays exhausted while both queues are empty, the
-worker retries once per tick until memory frees up. Async crypto and
-device offload were not exercised.
+v2: https://lore.kernel.org/r/20261128-ktls-close-v2a-v2-1-68a955cbbbcb@cer=
+tik.com
 
-This was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude). I went over the analysis, the review
-and the patch before signing off.
+Thanks,
+Dickson
 
- net/tls/tls_sw.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index 226e0f176f..50dc45ad0d 100644
---- a/net/tls/tls_sw.c
-+++ b/net/tls/tls_sw.c
-@@ -2327,7 +2327,7 @@ void tls_sw_release_resources_tx(struct sock *sk)
- 	/* Wait for any pending async encryptions to complete */
- 	tls_encrypt_async_wait(ctx);
- 
--	tls_tx_records(sk, -1);
-+	tls_tx_records(sk, current->flags & PF_KTHREAD ? MSG_DONTWAIT : -1);
- 
- 	/* Free up un-sent records in tx_list. First, free
- 	 * the partially sent record if any at head of tx_list.
-@@ -2427,10 +2427,17 @@ static void tx_work_handler(struct work_struct *work)
- 		return;
- 
- 	if (mutex_trylock(&tls_ctx->tx_lock)) {
-+		bool retry;
-+		int ret;
-+
- 		lock_sock(sk);
--		tls_tx_records(sk, -1);
-+		ret = tls_tx_records(sk, MSG_DONTWAIT);
-+		retry = ret == -EAGAIN && tcp_rtx_and_write_queues_empty(sk);
- 		release_sock(sk);
- 		mutex_unlock(&tls_ctx->tx_lock);
-+		if (retry &&
-+		    !test_and_set_bit(BIT_TX_SCHEDULED, &ctx->tx_bitmask))
-+			schedule_delayed_work(&ctx->tx_work.work, 1);
- 	} else if (!test_and_set_bit(BIT_TX_SCHEDULED, &ctx->tx_bitmask)) {
- 		/* Someone is holding the tx_lock, they will likely run Tx
- 		 * and cancel the work on their way out of the lock section.
--- 
-2.43.0
+pw-bot: cr
 
 
+On Sat, 28 Nov 2026 11:53:30 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] Incomplete fix: the TLS close-time flush can still sleep forever
+>   in a system_wq kworker.
+> - [Medium] Lost reschedule (TX stall) after the worker gets -EAGAIN with
+>   empty TCP queues.
+> - [Low] Commit message inaccuracy.
+>
+> --
+>
+> tls: use non-blocking sends in tx_work_handler
+>
+> This patch makes tx_work_handler() push pending TLS records with
+> MSG_DONTWAIT instead of the per-record flags saved from sendmsg(). This
+> stops a system_wq worker from sleeping forever in sk_stream_wait_memory()
+> when the peer keeps its window closed. The close path flush in
+> tls_sw_release_resources_tx() is unchanged.
+>
+> Link: https://lore.kernel.org/netdev/20260227063231.168520-1-jiayuan.chen=
+@linux.dev/
+>
+> > When a
+> > blocking send returns early (signal or SO_SNDTIMEO) and leaves a
+> > partially sent record, the work handler pushes the rest with blocking
+> > flags. If the peer keeps its window closed, the worker sleeps in
+> > sk_stream_wait_memory() with no timeout.
+>
+> [Severity: Low]
+> Is this accurate for the SO_SNDTIMEO case?
+>
+> Before this patch the worker pushed with rec->tx_flags, which do not
+> include MSG_DONTWAIT. tcp_sendmsg_locked() takes the wait time from the
+> socket:
+>
+> net/ipv4/tcp.c:tcp_sendmsg_locked() {
+>     ...
+> 	timeo =3D sock_sndtimeo(sk, flags & MSG_DONTWAIT);
+>     ...
+> }
+>
+> So the worker inherited sk->sk_sndtimeo. With SO_SNDTIMEO set,
+> sk_stream_wait_memory() returns -EAGAIN when the timeout expires, and
+> tls_tx_records() treats -EAGAIN as non-fatal.
+>
+> The wait has no limit only when sk_sndtimeo is infinite at the time the
+> worker runs. That is the signal case, or SO_SNDTIMEO cleared after the
+> partial send. The 20 ms SO_SNDTIMEO test in the notes would only match
+> this description if the timeout was cleared afterwards.
+>
+> Could the commit message say more precisely which configurations hit
+> this?
+>
+> > diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+> > index 226e0f176fdc8..16dcd134e572f 100644
+> > --- a/net/tls/tls_sw.c
+> > +++ b/net/tls/tls_sw.c
+> > @@ -2428,7 +2428,7 @@ static void tx_work_handler(struct work_struct *w=
+ork)
+> >
+> >  	if (mutex_trylock(&tls_ctx->tx_lock)) {
+> >  		lock_sock(sk);
+> > -		tls_tx_records(sk, -1);
+> > +		tls_tx_records(sk, MSG_DONTWAIT);
+>
+> [Severity: High]
+> The commit message says tls_sw_release_resources_tx() "still calls
+> tls_tx_records(sk, -1) from process context". Is that always true?
+>
+> net/tls/tls_sw.c:tls_sw_release_resources_tx() {
+>     ...
+> 	tls_encrypt_async_wait(ctx);
+>
+> 	tls_tx_records(sk, -1);
+>     ...
+> }
+>
+> When a kernel thread drops the last reference to the kTLS socket file,
+> __fput_deferred() hands the file to the global delayed_fput_work:
+>
+> fs/file_table.c:__fput_deferred() {
+>     ...
+> 	if (likely(!in_interrupt() && !(task->flags & PF_KTHREAD))) {
+> 		...
+> 	}
+>
+> 	if (llist_add(&file->f_llist, &delayed_fput_list))
+> 		schedule_delayed_work(&delayed_fput_work, 1);
+> }
+>
+> An unprivileged user can set this up. They put the kTLS fd in an
+> AF_UNIX SCM_RIGHTS cycle and close every fd. unix_gc() runs from
+> unix_gc_work. When it purges the dead skbs, unix_destruct_scm() calls
+> __scm_destroy(), which calls fput() in kworker context.
+>
+> The kworker then runs:
+>
+> delayed_fput()
+>   __fput()
+>     tls_sk_proto_close()
+>       tls_sk_proto_cleanup()
+>         tls_sw_release_resources_tx()
+>           tls_tx_records(sk, -1)
+>             tls_push_sg()
+>               tcp_sendmsg_locked()
+>                 sk_stream_wait_memory()
+>
+> The saved rec->tx_flags do not include MSG_DONTWAIT, so timeo is
+> sk_sndtimeo. By default that is MAX_SCHEDULE_TIMEOUT. If the peer keeps
+> its window closed, the signal_pending() check never fires because
+> kworkers ignore signals.
+>
+> delayed_fput() releases its list one file at a time, and the work item
+> never runs concurrently with itself. Would every later deferred fput in
+> the system then stall behind this socket? Those files, their dentries
+> and their mounts would stay pinned until the peer reads.
+>
+> This is the same kind of system_wq worker hang that this patch fixes.
+> Should the close flush also be bounded when it runs in a kthread, for
+> example by forcing MSG_DONTWAIT or a bounded timeout there?
+>
+> [Severity: Medium]
+> Every worker push is now non-blocking. Can tx_work miss its only
+> reschedule when the TCP rtx and write queues are empty?
+>
+> tls_push_sg() sets ctx->splicing_pages =3D true before it calls
+> tcp_sendmsg_locked(). Suppose the queues are empty and
+> tcp_stream_alloc_skb() fails, or tcp_wmem_schedule() returns 0. Then
+> sk_stream_wait_memory() returns -EAGAIN at once because timeo is 0.
+> tcp_sendmsg_locked() then issues the only wakeup it gives for this case:
+>
+> net/ipv4/tcp.c:tcp_sendmsg_locked() {
+>     ...
+> 	if (unlikely(tcp_rtx_and_write_queues_empty(sk) && err =3D=3D -EAGAIN)) =
+{
+> 		READ_ONCE(sk->sk_write_space)(sk);
+>     ...
+> }
+>
+> That callback is tls_write_space(). It returns early while
+> splicing_pages is still set:
+>
+> net/tls/tls_main.c:tls_write_space() {
+>     ...
+> 	if (ctx->splicing_pages) {
+> 		ctx->sk_write_space(sk);
+> 		return;
+> 	}
+>     ...
+> }
+>
+> So tls_sw_write_space() is never called. Nothing is in flight, so no
+> ACK arrives to run tcp_check_space(), and tx_work is not queued again.
+>
+> The record, possibly partially sent, then stays on tx_list until the
+> application calls sendmsg(), splice_eof or close(), or until the peer
+> sends something. Before this patch, records from blocking sends were
+> pushed with a non-zero timeo. sk_stream_wait_memory() then slept for a
+> short random vm_wait and retried by itself.
+>
+> Records from MSG_DONTWAIT sends already had this gap. This change
+> extends it to records left by blocking sends that were interrupted by a
+> signal or a timeout, and to records from blocking sends with async
+> crypto. Is a fallback reschedule needed for this case?
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261127-ktls-close-c-v1-1-1470bb718a8d%40certik.com
