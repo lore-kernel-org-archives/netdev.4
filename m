@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795893450;
-	b=O5GlEjwJ5m914qp1aGg9F4pLXO4/+433UW8SllxS/sUeYh4fX3bjFXU2rFb19EZGkLo+
-	 JkjxH+fE61DS0ADlcT8Cbzkwb66B5KvlSRWa+UryqwJX8vtJtJR2O3vbwYJI05P4S4ZaD
-	 ANej7VyrC4eyvc0tu6k9iv4jBe1k+6u9taxJ+16B2JZG1I+COW+rnPuqi9cNEEdGM+BBx
-	 El7ZrZVM9dXBEYZYEOOgEpm41xJp8AogPdUZxQBjyhfGs1x0aG3prUyWaj7m6t+TA+910
-	 2V8xb7EOtWjIh8lq8jzdl+rsYpPKsFe0Stna1jd0MJPj/uuSGi0EKgBeUx7cmpdDkOw==
+	t=1795893453;
+	b=u0wxl8eM31BARICJgwQKzqd3IOPR/2R6eyq+Cd35GojCqck/ZlcpWFKwab/wXl1rFZ0V
+	 8XrL4wnBmt9mFGnDv6NoTVLy6ER5iMc+y0Yq2ULG9JI5bBUXYoRb2P3zwDr3rdajJtmgg
+	 Q+7Utv/HVRwpeBmhL+1HGhCNpXU+FRWvp1D/wk/PHT5tymN1ZBnTgiEBCOcxiFLo+nLyK
+	 feBYgQZlN9Xcrc1oMIdn7+14UNksefyOAwvECFM7qOHQrY0j7sv+PzcFFD3VIJPFondmU
+	 umJ3cXS+uHztFTNh7zmShYMHqqigKq04wLahvRaouqj4iTVRTM6ZSe/uhhazUwtRu3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795893450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795893453;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QUK5tpsjHfYjC2Y9d3DM84RlQZnppo45FapEyhdYzmc=;
-	b=JpBHwf6wLMJdRAwr0Q0tnDc+ol/FxS75RWl8+47kO6WtH4OfZU6vVepZBoPwfSvC/RN8
-	 Wq/lXAuWWxBABXtq8DLllhfEdYwnKnTFVP5MmUKFCNUW6Hldedea16AUrY5KNtpzdP4SB
-	 VP+0pLMjXOqOLYreOV5O+v7wof/GfozKkkBnNy4AfkEVTQz/Ka6uF4GBQPBfRjrJi6b1v
-	 4VqJPOVZIlsFd3DMCe6HQd7ej1MKHGd/TD8PVvAYEa8+cDsts6X86B3E9gw/vnLGxs7CU
-	 Ofzci16DQha4vmtalGOolJWE3DjbW3Q0vJXMTU4IDYWHKKyNu6P56ouO/YkvR30xmnQ==
+	bh=h+OpZuk+FGZzrjWr47NJ4gZQ963s97nZQCxQhq1O2AY=;
+	b=Z4IXaZNUbBrZ86wiaAJJW9TTmIVVcHfNg/WehyhoEUj9o10Ib16oh+iIMPUtfQem/DQk
+	 WVzkni63R1/O5UUVk7MLz6VEq8fB0kBX92KVqZZzf2G6zglyvRw0knD6XcJtgvv492c/Q
+	 PV2BLII5lTF7+4miAXuo3gQ2YdyDrpm0zw3YiEVcz8jvPfVODd1EiWFrO9IXCz1AbAS0t
+	 jSSlxIlasuF+Fo1/DKSzL5opAUYoinehPGuygUjAK/DtDq8/3yBcqOlbuQNJEZoPYg6l8
+	 5Wfg7saC3/r2he4JDv5989JAp93mn9ehy47EdK4OJg9QLmRPzOC53Btix0jE965IpGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CLCzjipH;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AFJ5oKHu;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913F9606A321
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 19:17:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 913F9606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB647606A32D
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 19:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB647606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CLCzjipH
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-91f0274f88cso121473176d6.0
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 11:17:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AFJ5oKHu
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5430f70c827so108054771cf.2
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 11:17:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795893449; x=1796498249; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795893451; x=1796498251; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QUK5tpsjHfYjC2Y9d3DM84RlQZnppo45FapEyhdYzmc=;
-        b=CLCzjipHCDNy2sQTPEgf//VHUlP9n3mADsYmvEZQpba1MB/kzL7ebfIEtw6IVHcPTc
-         GnzJYvcY4xB+Komy+HbVGQfeK2gHndCkdJDUA1FsqEi7r+7CPqPZRdyGdnhgU0hWS7e4
-         La36W5KeWubPhNS5UDx2fgIVI5kD/FPdNMzj5tTgVs5cG9BO/F5FdYmVWgJxDFA3SUC0
-         i7pGY7QKIb/rKVr/Ou6vUi/ChNdqppiZsa21wkA+Fx83JQbUd9WmkutZtUW9vWV8tmsI
-         8UXKUYdDYVT8/LvEmdffd9poq5VXtpAWDtrnh+VYg33Racjup29wWti70ZhPFcfBLT62
-         onCw==
+        bh=h+OpZuk+FGZzrjWr47NJ4gZQ963s97nZQCxQhq1O2AY=;
+        b=AFJ5oKHusF5vvk5vu+no/sehvZCKlvIrqH7ZP2K0MMpvtA+M4cE2S+Vj+l8t7/IdxR
+         5bG5zIOV6/Q5Gkq849/WPlyqRuihasm4O3ZPDuypd7Boan+h/NcFGU9zK7mtn+Ekie5V
+         g32KHuOp1SBSVkEK9biiUGDlgz+DXcxGqe14UyDL71Ihv1bHYiPwXduIVPacbIV68iz7
+         wwHAL2KlvQRM78YGpdwNe6KNT2zO6eXrRUWGjmRNJMDLWwoD2Na+X0QFbUy/IXWiNP+q
+         +Ae4V3sRfz4VtxiA3cpCRwcQEIxZuDlvw8EaUZJzN70O/cjLUDvMOLfUP06esHrewzRM
+         yXhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795893449; x=1796498249;
+        d=1e100.net; s=20260707; t=1795893451; x=1796498251;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QUK5tpsjHfYjC2Y9d3DM84RlQZnppo45FapEyhdYzmc=;
-        b=WtZ13dCz6rRAGOcQsXdlZBzkdJuBT/zD8FS/I3wE03Jxj+BT9xA+xQT9wO0nywchMp
-         ms0BKEua9Vr/uzv04OZ9jeARtJwFaljHNqrQIeVNkyhbsj7eILV5Hu/LqL8NkXBnKvA2
-         Kg/ynrDgIg7GjFhMqW+kq2cElm8PTgWCtYZ4VjaX0UPnDbTL0y8bNBW7+hboEmohQZOD
-         KS2GCAUUVBSAXfYLGb+vrmAvnIh6utt8BR+PKkCnuQ/iK6LxoD0PmbI5UDEeAfcuR86p
-         QUXpe0E+LwixzwNv/RfjcrDymj3MUzWG9Hl16njhzDk4zEOBRrvrntchFYriqb2SrT3Y
-         wgKA==
-X-Forwarded-Encrypted: i=1; AL+hErGRIIAB0Yda+pWl9ZZtrDtxNolg8xrSFzbwlUuDD+NrkX9utFFKdGWdlzu//68NnliBapmKvA0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+R8r7NP4m4LSdZlbDaMSNlICw0BvAnKnp/ospCttczU4oHVhN6
-	5KOkf78IB7AABj6KMP2iAuFoVYlDzWxAfkuN2oG2SgPqL8DAEOpzdTIVG+QpXLLfgaI=
-X-Gm-Gg: AZFdTZfrXBRHLZ4pQa7dEqceRu9pY3nanSJb8VinKxwD8xm+4QTymjH0sP5PcTelen/
-	NpDf3AQewc7+GPmDc7NYzQ3M9KAQJgr1xPjcpiHUlygcNxGmaGy+1m3KdglQxTLnDOcnRud1VtR
-	6LJusYLLEbeif1bOfG1nFdwK6iYyleoTIHUQlC5OaDkEc9yMfUDM6fINz46BZXi+21PBvEBkaX4
-	exuOQpU+gCXz1fjyKDNNkJAZhAUj2RkoWLu3zbNXulMrFFEGiUsXT0+us+iYMz+UE0VH28ilueP
-	N/QYTlNdqM/gYrxBx3I6HX7Yw4TC43Nr05juVj5LledJbJ/d8/Q2UbYpmAZ9FD9eCeE/YB+99IT
-	lXa6FoVNdNTSdKGP9/vmZjhsQ++JK/z22veOshprDKhhpB3KE/A/oxB6cIqq5sPrkC1UBS8z0pC
-	gwUwCPWxV0cH5ZTeCAbSp+pkzngeyAI1hC042ht55kkChCHwSDgte01T3GxkGtSkFeJgCAjFkWs
-	0zvxIKjt2bPhKBZZ55hLwUX6fsD7KRhgM4vJikQ2vAexmccND0BoCCZ9VlDur2COOTVEhIhe0ju
-	5slIae+MjosgnORiCv840TJjdxPqSS1GobpF7MYchcOLSQ03R3YkKYH5t3PstAED1ZRmTt2aAua
-	TLQ==
-X-Received: by 2002:a05:6214:5294:b0:91c:9086:ee13 with SMTP id 6a1803df08f44-92134bb76c5mr508660326d6.58.1795893449399;
-        Sat, 28 Nov 2026 11:17:29 -0800 (PST)
+        bh=h+OpZuk+FGZzrjWr47NJ4gZQ963s97nZQCxQhq1O2AY=;
+        b=NjZ/cA4R1TZAhPN/JLxFaDi4bgVZKOvwOAJFVHAbT0x8bXdVfcoEItga4lE87Zk4hb
+         x/Zr7Lb48HaYOph0o5WZf+7dt7wqHA01K1pT03LNBCkWNT8TrRdvPA+VX2N/28hI1Bbt
+         6FxKB5UggYujPBut4nJGRE7HvfJJFbLpS2KofBwF/pt1Oi1QtqPcEORFqPFIooxYg3kv
+         SQFshCnViEVRa6nw2moYqjLK9QGIJyA8/OdGEZTa8vaTS12c/4wrh1WA/C6TkON/LpH0
+         oMYk9XjkyLTaxOWubvZqtUhR4PP0QhEvmgRlE4obz3N7V1D73tW7CIk1tHMBgCqOvP88
+         uuLQ==
+X-Forwarded-Encrypted: i=1; AL+hErExOnevzQ6mGcsX/k9ShJHmtxFS3d9fEwkmhJ62uRqgMbocP6pKCy4j8dNijs6RsoSjL71TaX4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9vqTmQXGVFjzGvKSfCiMllm4YvA8Gx6XiMCgwMxHPfZnfXsVU7
+	/qECrzn3WzrBCW7Pk29HjS6Sa30SvrL9b3YRmJXSzCQoRnfSylUrd5VgGno5LO6FzCw=
+X-Gm-Gg: AZFdTZdX2SdgkwDNJ8YjplA38DJFLAyusxvBT+G3Dp+SFeWIMwX+wx8NExvtQW5rAwP
+	ffg+jzEaejG7IXU5PKC0oOf22yxczuW6IE1SC/lxyD+OoO94/sF77YtRMl1rQvY12PzXfFY+RIx
+	pwLcUDA9d+l0J9MgqwPEy1g/+7U2vTm41QK8tAWXIUpOhL9rcTjJaj07tg6wki/thQi0dGJMGKb
+	cT4erH3Ek7Yhi7GUfFdHJCK9wRETS7/OwofmxtNj0/84/4LTUbG+7VgWrpJkqIvo4oIOORtQtrT
+	cAyczOOwtKmZ5vyh+L7Mnd9TJSXMWCULmiasQVOGTBRenMrcZNOAWUgYph654/Hp+NwlJ9PrT7U
+	3vp4z1MVHmnowviTIT4H0LAGq86EnQhUMnt78SOir68wiCKAdpUkKp+ACAnfioBEneyMtOZWw28
+	8u7zX8FBrM1pnEKhOEULylvbztEjLfPL06Gh/5KETCtN9hAs2i1Z07rrVUnVNX5RYGMUNex37vJ
+	cD41MTZk/pUlcKisNDXFbEyQNgLauN37ZFJS3B3b4iJrJPzEOpoS5HogmqTriHQeuFVy3lowVEM
+	bRLm1eB1bteiZU10ufw6ioQC0IdW94TkHhmVKHyRLMqy4k93xqNue5wWrTBS268nE0pZDCQJ/wc
+	DRg==
+X-Received: by 2002:a05:622a:2446:b0:54f:ba12:8496 with SMTP id d75a77b69052e-55d76a4a16amr483659121cf.46.1795893451625;
+        Sat, 28 Nov 2026 11:17:31 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:a4e3:fb15:aef5:60c7])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0a454sm246587726d6.35.2026.11.28.11.17.28
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7884d01csm238698441cf.21.2026.11.28.11.17.30
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 11:17:29 -0800 (PST)
+        Sat, 28 Nov 2026 11:17:31 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
+To: "D. Wythe" <alibuda@linux.alibaba.com>,
+	Dust Li <dust.li@linux.alibaba.com>,
+	Sidraya Jayagond <sidraya@linux.ibm.com>,
+	Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: Tony Lu <tonylu@linux.alibaba.com>,
+	Wen Gu <guwen@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Simon Horman <horms@kernel.org>,
-	linux-afs@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] rxrpc: Fix RxGK rekey on a DATA packet that fails verification
-Date: Sat, 28 Nov 2026 14:17:28 -0500
-Message-ID: <20261128191728.30154-1-bugs@stellman-greene.com>
+	Willem de Bruijn <willemb@google.com>,
+	linux-rdma@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
+Date: Sat, 28 Nov 2026 14:17:30 -0500
+Message-ID: <20261128191730.30196-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -106,120 +111,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-rxgk_verify_packet() passes the key number from the DATA header to
-rxgk_get_key() before the packet is verified. If it's the next key
-number, rxgk_get_key() advances the connection's key window, and the
-window stays advanced if AUTH verification or ENCRYPT decryption then
-fails.
+smc_llc_fill_ext_v2() writes one 16-byte rkey entry per connection in
+the link group into the 8192-byte SMC-Rv2 work-request buffer. The
+count is lgr->conns_num and has no upper bound. After the headers there
+is room for 507 entries, so a count of 508 writes eight bytes past the
+buffer.
 
-For AUTH and ENCRYPT, verify a packet with the next key number using a
-transport key that isn't installed yet, and advance the window only
-after the packet verifies. PLAIN keeps the existing lookup.
+smc_conn_create() checks max_conns and the rtoken bitmap only for the
+server role, and smc_rtoken_add() reuses an rtoken slot when the peer
+repeats an RMB rkey and address, so a client link group isn't limited
+to 255 connections. I didn't run a case where a peer brought a link
+group to 508 connections.
 
-Tested with KASAN in an arm64 QEMU guest on mainline at
-commit 7cd8495c0f16 ("Merge tag 'io_uring-7.4-20261127' of
-git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux").
-After a forged AUTH DATA packet with the next key number, the call
-failed with EPROTO and the next outgoing DATA packet used key 1 without
-this patch and key 0 with it. Valid 3,000-byte AUTH and ENCRYPT calls
-with a token bytelife of 11 completed with and without it.
+Cap the count at SMC_LLC_RKEYS_PER_MSG_V2 (255), the limit that
+smc_llc_save_add_link_rkeys() applies on receive. This changes existing
+behaviour: in a group with more than 255 connections, ADD LINK now
+carries only the first 255 rkeys, and later connections get no rkey on
+the new link.
 
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
+Tested on mainline (7.4.0-rc4) in arm64 QEMU with KASAN and SoftRoCE.
+A test-only change forced a count of 508 and reused one RMB for the
+extra entries, and KASAN reported an 8-byte out-of-bounds write. With
+this patch there was no report, and reverting only the cap brought it
+back. A two-connection SMC-R run with only this patch applied gave no
+KASAN report.
+
+The issue was found by Claude Opus 5 running Quality Playbook, an
 LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
 Claude Opus 5.5, and both were reviewed by me.
 
-Fixes: 7a7513a3081c ("rxrpc: rxgk: Implement connection rekeying")
+Fixes: b4ba4652b3f8 ("net/smc: extend LLC layer for SMC-Rv2")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
 A reproducer is available on request.
 
-Separately, with two concurrent 3,000-byte calls on one connection and
-a token bytelife of 11, both calls completed (each got its 36-byte
-reply) in 424/1460 AUTH and 518/1460 ENCRYPT runs without this patch
-and 390/1460 and 528/1460 with it, over five boots of each kernel.
-Most failed runs aborted with RXGK_BADKEYNO. The counts varied widely
-between boots and don't establish a regression or an improvement. In
-temporary trace logging on both kernels, every RXGK_BADKEYNO reject
-was a DATA packet with key 0 after the connection's key number had
-reached 2.
+ net/smc/smc_llc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- net/rxrpc/rxgk.c | 44 ++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 40 insertions(+), 4 deletions(-)
-
-diff --git a/net/rxrpc/rxgk.c b/net/rxrpc/rxgk.c
-index 77a67ace1d2481..9be3ff54f7c75a 100644
---- a/net/rxrpc/rxgk.c
-+++ b/net/rxrpc/rxgk.c
-@@ -587,13 +587,39 @@ error:
- static int rxgk_verify_packet(struct rxrpc_call *call, struct sk_buff *skb)
- {
- 	struct rxrpc_skb_priv *sp = rxrpc_skb(skb);
--	struct rxgk_context *gk;
-+	struct rxrpc_connection *conn = call->conn;
-+	struct rxgk_context *gk, *cur = NULL;
- 	u16 key_number = sp->hdr.cksum;
-+	unsigned int current_key;
-+	bool commit = false;
-+	int ret;
- 
- 	_enter("{%d{%x}},{#%u}",
- 	       call->debug_id, key_serial(call->conn->key), sp->hdr.seq);
- 
--	gk = rxgk_get_key(call->conn, &key_number);
-+	/* Verify a next-key packet before advancing the key window. */
-+	if (conn->security_level == RXRPC_SECURITY_AUTH ||
-+	    conn->security_level == RXRPC_SECURITY_ENCRYPT) {
-+		read_lock(&conn->security_use_lock);
-+		current_key = conn->rxgk.key_number;
-+		cur = conn->rxgk.keys[current_key &
-+			(ARRAY_SIZE(conn->rxgk.keys) - 1)];
-+		if (cur && current_key < UINT_MAX &&
-+		    key_number == (u16)(current_key + 1))
-+			refcount_inc(&cur->usage);
-+		else
-+			cur = NULL;
-+		read_unlock(&conn->security_use_lock);
-+	}
-+
-+	if (cur) {
-+		gk = rxgk_generate_transport_key(conn, cur->key,
-+						 current_key + 1, GFP_NOFS);
-+		rxgk_put(cur);
-+		commit = true;
-+	} else {
-+		gk = rxgk_get_key(call->conn, &key_number);
-+	}
- 	if (IS_ERR(gk)) {
- 		switch (PTR_ERR(gk)) {
- 		case -ESTALE:
-@@ -610,13 +636,23 @@ static int rxgk_verify_packet(struct rxrpc_call *call, struct sk_buff *skb)
- 		rxgk_put(gk);
- 		return 0;
- 	case RXRPC_SECURITY_AUTH:
--		return rxgk_verify_packet_integrity(call, gk, skb);
-+		ret = rxgk_verify_packet_integrity(call, gk, skb);
-+		break;
- 	case RXRPC_SECURITY_ENCRYPT:
--		return rxgk_verify_packet_encrypted(call, gk, skb);
-+		ret = rxgk_verify_packet_encrypted(call, gk, skb);
-+		break;
- 	default:
- 		rxgk_put(gk);
- 		return -ENOANO;
- 	}
-+
-+	if (ret == 0 && commit) {
-+		/* A later packet with this key can retry a failed advance. */
-+		gk = rxgk_get_key(conn, &key_number);
-+		if (!IS_ERR(gk))
-+			rxgk_put(gk);
-+	}
-+	return ret;
- }
- 
- /*
+diff --git a/net/smc/smc_llc.c b/net/smc/smc_llc.c
+index c9ccd8480369ca..9f6ba5f75b8f2b 100644
+--- a/net/smc/smc_llc.c
++++ b/net/smc/smc_llc.c
+@@ -638,7 +638,8 @@ static int smc_llc_fill_ext_v2(struct smc_llc_msg_add_link_v2_ext *ext,
+ 	prim_lnk_idx = link->link_idx;
+ 	lnk_idx = link_new->link_idx;
+ 	down_write(&lgr->rmbs_lock);
+-	ext->num_rkeys = lgr->conns_num;
++	ext->num_rkeys = min_t(unsigned int, lgr->conns_num,
++			       SMC_LLC_RKEYS_PER_MSG_V2);
+ 	if (!ext->num_rkeys)
+ 		goto out;
+ 	buf_pos = smc_llc_get_first_rmb(lgr, &buf_lst);
 -- 
 2.53.0
 
