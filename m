@@ -1,111 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795884728;
-	b=H5vuKr9Vz8yZB9uU59cK74Sq3JA6GuHydhfi9Zo/inGL4KEAEuU5UCTIRJ4rwwrY2C9V
-	 W1bU5RZRlAMMYd1qfRbKYjpWesOnyf4mHTKYyhIvyDX6C3GRum6nAt3HrhHLRlCeJnF1c
-	 XbsE/AxmmtpsGStJukPSIm1InvZWAAqi2cuNpHUfXRm4EECloPWeDXB0/yGOKf8Wdbpl/
-	 ryaHyysi3We8lrR1CdOb4Sn1lEy3EV0M2sRfv0sSJi7aUpg67sOEDdpJOF2fzke5K61mq
-	 NgT2ZggFPGM6uPR9CD+gn409vnXvzb0XCTvC0e1ud8qXC5P7uLgjYni5GVm5/hfo2YQ==
+	t=1795884847;
+	b=xA05BUu30/4NOd0HJCasYFj+FX4P2J9qsTnh9i5uJDvRYCR7UGTfruK3NIWqgE7r61XA
+	 fHRPnxHIUPaFsrkkO1WJgkep6g7HMvRRaAD2L30u1wDb9oQMNJlz17glsPD5bB/pZqT33
+	 jW2PMgrBbNfQXk2GOdYnY/n5TAbveoDyJwY/IHgvf/wOTgz+tnspZJdyYh7b0kmAKJUs8
+	 a6GdC6b54cLBBdlTa8Vkl84fyaq15lQV7FV8ihq2Ss6zz4k7dFSyVsCiHkjcuYA7jTf5K
+	 JrS2GN9apy42m2UyEzazB+vHlxQnJEzCBUWBYrPFiQ3xp+bYrr+VDyuRK+c6dFbcwUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795884728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hq9Q2ZEjxeSchaVa6XJLHjHDJ6LFM82ziN2wQ56C/ao=;
-	b=JAkKF2l7otNReC+rmopAXLBF2agSAnXkuqRsdJRffBHONU4uYQxnK+aFH0orkvFzwDjh
-	 1QHFWWQaoY40myR+QfP6xOjVIthTtu6+I61RDEbZpDKyvcXY+ZlnSVDZb0jpeYEGCm2vM
-	 bHeliHuJEekIzFI56/lH4jIyw3dxvnaKh/Se9a1fxmQKi1S09+GZwZEFbVh4hToxp4mzD
-	 HLG2ZBySOLSnTJOKdjAoNl7WGzmN3o5OA0r9wNpfKhxa8xUdl+5vzb3IFxQcMTOmI5PlL
-	 6AYiawdlYm7kucNHcLHxab3lAO3lrMUi8La06BaVOSJ86yrAcejXTDU6gLLDC7qkh5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795884847;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=8It8RVjGfp/NpAy2/y5u9GfJHtUMavZffPYM2+kcgLA=;
+	b=2Kw7zEFFJaP4xyr6b4XgaIKwmHIhRytapXNH/9IJC0PQGippudxdxK9hvsPiDdHO0Mnw
+	 i0WKBV9U7INW7beWS4rgcThja5S3XqKXj7aiORU5Ufm1kjhmoqWPJOJzzZCagvlioaDey
+	 CXffM8Tlp89ZAiEBzZe/eBVaVpzkM1Nqx/hFzWxSUpPhSwqr3GRByqoGawPDv0pVbO8Of
+	 1yjCyzcxeqRl6C/l7sOE/bZgS9yxeHHTDO7LlFqfjxjoQbTn1w0SomgcAKN+2x4I/SirN
+	 vBW8SaR/apvJ/fdjZwfl+h4LE+JBSl557SYe3qjZS3NFTzQ1rbxcBzG3YM1wm9PqlBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="W9J/8kQE";
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Saigpd4N;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13055606A6A4
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13055606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90779606A321;
+	Sat, 28 Nov 2026 16:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90779606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=W9J/8kQE
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c511c0e2826so1037480666b.0
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 08:52:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795884726; x=1796489526; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hq9Q2ZEjxeSchaVa6XJLHjHDJ6LFM82ziN2wQ56C/ao=;
-        b=W9J/8kQEBwT5AiUhA2UxSuu9YqXD5+EIxiySYEjGqaIngC6XtantBVfLxbwG1QdCPz
-         BY98zCX/XgJXCTM6ozUfdpEDUu7/3jtrv71l9rHI2HoAiuU0R21zovrBd+Uo9mXsk4Tq
-         HBdw7pzIXmDpNuk84rM2sm52bjG/aJrrCpvMp1fwycXJd6wBRmhNE1fprsohrvs+ZZd8
-         KCwluZ3o1DPCbo5facQkkhc8ahnPN5+EEfzNbtLYWwTZ2Onb4zU/FcK+swjTRpx4vc8I
-         M6BGMHF2/TM4CrOBsf1M85pbIQhXCoq8v7/EaIqp8wzl+NNe/K+FCQDoAiifMQka3iVq
-         II1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795884726; x=1796489526;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hq9Q2ZEjxeSchaVa6XJLHjHDJ6LFM82ziN2wQ56C/ao=;
-        b=ICVj55P1lGyMEStFhFa1BUquY8dpKjMAFYnDMy5ugMJShszi4gCSpqR2lLV7asgGEN
-         S7tQBc5R85nY+irWsapXVHN0xPh/n4XS6Zyz+wix7/Pfg34YNSTIaVQjhTs22x3PmToC
-         aULjM6iFvSxyxhbrPXtGGTz9pVkQcjK/vZ3oiBUl/z7Gbu5BbaDUO/8QS8cJZumtZ1SL
-         sVcEWiJXYEChHhz0BGfjVz/JQfjatBcMG/7R5+sksDoVFOcExMcodxcBKNzzH218wWiV
-         x76YiRaGglCR4O8kfBU/HMv9TBwfd1brq7E6vL6meL3VXGF/y7TW8lFv2sJVOA5BwZdI
-         tmfQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTNQSf149THCNIOXEKhu2GU8QVcivFOb55sDaKIdnFeRXVaSy8WnshfSb9yh0K8OthgOsmk8s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/roa3mtc25hZFHauk4jwxuq+hKk11u0Pm9BEgM8Gq/l46DwJ2h
-	n4u3Wzv6M3BL7/lE4nsTHot+pTDsJWPj0uUioQQXa5aoVtyOW+ivuTGnv0JdI3j+jg==
-X-Gm-Gg: AZFdTZdPTN6E8sSOslLqFUwRwFK63z5VAG0GE/AyJV9j4KCg+ImU6QdlaefuNvNmfN8
-	E9kzKbaqP6JAEqUAvIDBloVkTklQzxkPwbKNPaZxz+OFvyu3D1YbBK4Bd3CNMZANVK8aNhTMFM/
-	vtA2wFTSssC5nZFEu3im9fl+e8kmoFySS4ZfJl2zhqn1c0YAb5j3KsgV4Ad2wK/x93UqDadrint
-	wY+SEJQ+i0k9Rhmw3xkgx7t18bGnX+2l592BpXhmzuHDpUpH936JWZLh3+kcp5f440YhhBSBSf6
-	EylXH8SaHJom33IO9pEHtHS0D1OGxn+mVVRrHAdOxuRZvulZiEVlUv39WsKRCaBNpfLRB9nkcva
-	3iqGzS7yEaO7TM41gF6dKibVutCDbejPHRdCHwEzTQfh+rWk93j4GIkngZzKNbrhA2Dd93LPjEG
-	mNczYhjG7kTuf+oQXEq5iY9U3beUmXIKp4KxE/3jPI/3hmbjQVjr73gONRaxaWLfTwlYaB8WGcG
-	pAJHbUnraZDkijyZz/zU4lVGnpWE19wfPv2akEnbXBGfnls9e5txoVDU9ePgH8GZQfhKvpa1BLy
-	GJ8YjczLfi3ZA3zDMK8bAEDz+cL4w5GDAiCCOU+H51JpbyqHkiT6+rycVyyadMblMC66vKOVZlK
-	7PQCxypLjPEn5ES7mfgAhG28K+A30iIEoTBoKdTqVyPlNYVN5mhRbXygEdd8zVmDkKJSto6lnJQ
-	WFj4ZP6OZxnUw3pvuTb3qjVhdoDCDqI5iOVbWdeMc/ZkJQABggvAdu/Uyf2hbYFGFKiIzKwBDWF
-	HbLhRKJfS+YhdA9jDZ/UFI5KE4WvnKAtP5H+gZ6rdhH9sd2nBmd/Kw2Qo7nQqVgJ+3Dxz9dxr1j
-	cTM0QbNfqmnoSQ==
-X-Received: by 2002:a17:906:af85:b0:c3f:dce3:20c5 with SMTP id a640c23a62f3a-c513ac496d8mr1644986566b.44.1795884726407;
-        Sat, 28 Nov 2026 08:52:06 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea3537sm954627766b.36.2026.11.28.08.52.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:52:06 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	netdev@vger.kernel.org
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Saigpd4N
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=8It8RVjGfp/NpAy2/y5u9GfJHtUMavZffPYM2+kcgLA=; b=Saigpd4NakftRHygrXo8G2CZJK
+	hyTr3J0QPjjQmiZInyiV3CSZdW5Ga7iZyuDIXsx9uxEnewNRj9G1aKDWUCm0ixFSlRYwMZNIsc8y+
+	+21u/60VmXDDPK1SAVzdCKJvdKMrjSx7Q9sH4weWc838R1pDRTLbQdcsiiYuzr2eOKvo=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xXLgV-0020eN-NH; Sat, 28 Nov 2026 17:53:59 +0100
+Date: Sat, 28 Nov 2026 17:53:59 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: filipp.dunsky@gmail.com
 Cc: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Pawel Dembicki <paweldembicki@gmail.com>,
-	Tobias Waldekranz <tobias@waldekranz.com>,
-	Daniel Golle <daniel@makrotopia.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
 	Russell King <linux@armlinux.org.uk>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 4/6] net: dsa: do not hand a switch a bridge number above its limit
-Date: Sat, 28 Nov 2026 17:52:03 +0100
-Message-ID: <20261128165206.3248835-5-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128165206.3248835-1-julius@bairaktaris.de>
-References: <20261128165206.3248835-1-julius@bairaktaris.de>
+	Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v4 2/3] net: mdio: Add Cortina CS7542 bus
+ controller
+Message-ID: <8b0db660-4dc5-4533-afa2-d708d22dfc44@lunn.ch>
+References: <20261127-b4-cs7542-mdio-v4-0-0e37fc0c47d5@gmail.com>
+ <20261127-b4-cs7542-mdio-v4-2-0e37fc0c47d5@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,76 +71,29 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-b4-cs7542-mdio-v4-2-0e37fc0c47d5@gmail.com>
 
-Bridge numbers are unique across all DSA trees, and each switch tells
-dsa_bridge_num_get() the largest number it can use (max_num_bridges).
-The limit is checked only when the bridge gets its number. A switch
-that joins a bridge which another switch, with a larger limit, has
-numbered already gets that number unchecked. With an mv88e6xxx tree
-(limit up to 31) or an mxl862xx tree (48) beside a sja1105 or vsc73xx
-tree (DSA_TAG_8021Q_MAX_NUM_BRIDGES, 7) and eight or more offloaded
-bridges, the tag_8021q switch encodes number 9 in the three VBID bits of
-its bridge VLAN (dsa_tag_8021q_bridge_vid()), so bridge 9 gets the VLAN
-of bridge 1 and the two share a broadcast domain in the switch. An
-mxl862xx tree beside an mv88e6xxx one with 32 or more bridges overflows
-the device field of the DSA header in the same way.
+On Fri, Nov 27, 2026 at 01:14:23PM +0300, Fil Dunsky via B4 Relay wrote:
+> From: Fil Dunsky <filipp.dunsky@gmail.com>
+> 
+> Support Clause 22 reads and writes through the CS7542 management
+> interface. Retain the firmware-configured prescaler and unrelated
+> configuration bits while enabling manual operation.
+> 
+> Use sleepable polling for the bounded wait in the MDIO bus callbacks.
+> Report timeout errors directly without tracking a pending transaction.
+> Use managed bus allocation and registration to cover probe failures
+> and removal.
+> 
+> Acquire and enable the required APB input before accessing registers,
+> and retain it for the lifetime of the registered bus. Managed bus teardown
+> runs before the managed clock is disabled. The firmware MDC prescaler is
+> preserved; no clock-rate or divisor programming is introduced.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Return 0 for a number beyond the limit in that case too. Refuse the
-same in dsa_port_bridge_create() when the bridge is found in the tree,
-where another switch of the tree may have numbered it beyond this
-switch's limit, or not at all: an mv88e6xxx chip without a PVT has
-max_num_bridges 0 and leaves the bridge at number 0, which a chip with
-a PVT would take. The port is then bridged in software ("Range of
-offloadable bridges exceeded"), as a port that joins a new bridge
-beyond the limit already is.
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
-Found by an LLM review (Claude), and reproduced in QEMU with dsa_loop.
-
-Fixes: f5e165e72b29 ("net: dsa: track unique bridge numbers across all DSA switch trees")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
- net/dsa/dsa.c  |  5 +++++
- net/dsa/port.c | 10 ++++++++++
- 2 files changed, 15 insertions(+)
-
-diff --git a/net/dsa/dsa.c b/net/dsa/dsa.c
-index 2771c34e840..1c2a29678ac 100644
---- a/net/dsa/dsa.c
-+++ b/net/dsa/dsa.c
-@@ -163,6 +163,11 @@ unsigned int dsa_bridge_num_get(const struct net_device *bridge_dev, int max)
- 			return 0;
- 
- 		set_bit(bridge_num, &dsa_fwd_offloading_bridges);
-+	} else if (bridge_num > max) {
-+		/* A switch with a larger limit, maybe in another tree, numbered
-+		 * this bridge already, beyond what this switch can encode
-+		 */
-+		return 0;
- 	}
- 
- 	return bridge_num;
-diff --git a/net/dsa/port.c b/net/dsa/port.c
-index 997e68cd215..9cb441d16de 100644
---- a/net/dsa/port.c
-+++ b/net/dsa/port.c
-@@ -426,6 +426,16 @@ static int dsa_port_bridge_create(struct dsa_port *dp,
- 
- 	bridge = dsa_tree_bridge_find(ds->dst, br);
- 	if (bridge) {
-+		/* Another switch of the tree numbered the bridge beyond this
-+		 * switch's limit, or left it without a number
-+		 */
-+		if (ds->max_num_bridges &&
-+		    (!bridge->num || bridge->num > ds->max_num_bridges)) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "Range of offloadable bridges exceeded");
-+			return -EOPNOTSUPP;
-+		}
-+
- 		refcount_inc(&bridge->refcount);
- 		/* Pairs with the READ_ONCE() of the datapath */
- 		smp_store_release(&dp->bridge, bridge);
--- 
-2.53.0
-
+    Andrew
