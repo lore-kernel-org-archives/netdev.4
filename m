@@ -1,103 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795893453;
-	b=u0wxl8eM31BARICJgwQKzqd3IOPR/2R6eyq+Cd35GojCqck/ZlcpWFKwab/wXl1rFZ0V
-	 8XrL4wnBmt9mFGnDv6NoTVLy6ER5iMc+y0Yq2ULG9JI5bBUXYoRb2P3zwDr3rdajJtmgg
-	 Q+7Utv/HVRwpeBmhL+1HGhCNpXU+FRWvp1D/wk/PHT5tymN1ZBnTgiEBCOcxiFLo+nLyK
-	 feBYgQZlN9Xcrc1oMIdn7+14UNksefyOAwvECFM7qOHQrY0j7sv+PzcFFD3VIJPFondmU
-	 umJ3cXS+uHztFTNh7zmShYMHqqigKq04wLahvRaouqj4iTVRTM6ZSe/uhhazUwtRu3Q==
+	t=1795894047;
+	b=o7L8xi/Xp4NqQnBeu9SCZFlFHZUJdyeGkjveif/EhEUB5WWfQq4YeU9XwUqBw76hAqg3
+	 GjInCn8WlGhDzBmfiQZ/n7FjlwV/m177xFtog+cmVUTbIDt35+kA0drkQzaYmJvYF0xZe
+	 yik/B549VCn/wF2lfCg7+F3BxOEtGDpkGRDoYLsK+pOAL27h2atuiUavRS8NFxe05uMf1
+	 kFLVTe1tp9XHviIhO4aEe6hLFjVUAx+TQ0q4/1V/pX4k9kwsy6vxlaYuYFsE9QEp5RauA
+	 f/fmPpic5JGNsoAZ41XCCNGjRomytlsS9yE0ijlsRZFBOUggV9XEFLo7+t0nyhF+7gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795893453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=h+OpZuk+FGZzrjWr47NJ4gZQ963s97nZQCxQhq1O2AY=;
-	b=Z4IXaZNUbBrZ86wiaAJJW9TTmIVVcHfNg/WehyhoEUj9o10Ib16oh+iIMPUtfQem/DQk
-	 WVzkni63R1/O5UUVk7MLz6VEq8fB0kBX92KVqZZzf2G6zglyvRw0knD6XcJtgvv492c/Q
-	 PV2BLII5lTF7+4miAXuo3gQ2YdyDrpm0zw3YiEVcz8jvPfVODd1EiWFrO9IXCz1AbAS0t
-	 jSSlxIlasuF+Fo1/DKSzL5opAUYoinehPGuygUjAK/DtDq8/3yBcqOlbuQNJEZoPYg6l8
-	 5Wfg7saC3/r2he4JDv5989JAp93mn9ehy47EdK4OJg9QLmRPzOC53Btix0jE965IpGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795894047;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cSAHE0gyoRNVfJW+r1yI7115HXK85PiC4X6/NSih0es=;
+	b=O+VFpWcfg7eS5kBZbiNpMNx4n0YGDI97cRuXMhpSKZumEbC58BdRfkO7ff3jYWy3cnIS
+	 RF6jiIt8miUEb2mUKx3SptJSsQ+2vC5VM40minwdCEtaVxOJj2ZI9Nc8ziGrXXm+lAP/0
+	 w+e0eUiJrUNH+EYmxGxyf5x8cct2luiy4VnDktT7UrEznuRiumy0gv0tQf6UVhsbflKGa
+	 PQLYTDVRQLXuGaNbe1TRn8dDhq9lfIdwoeIGc3RQ6xo6RJbraj2uyckZFC2VmpBkyw1p1
+	 dxSJzjNgs5cAOMbF2FtiOlT8WOBsuJ3gPDhpASX6i2YdmggbdGa352UpKuquM/Umy4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AFJ5oKHu;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nV9V/Miw";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB647606A32D
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 19:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB647606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB7A606A31C;
+	Sat, 28 Nov 2026 19:27:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AFJ5oKHu
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5430f70c827so108054771cf.2
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 11:17:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795893451; x=1796498251; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h+OpZuk+FGZzrjWr47NJ4gZQ963s97nZQCxQhq1O2AY=;
-        b=AFJ5oKHusF5vvk5vu+no/sehvZCKlvIrqH7ZP2K0MMpvtA+M4cE2S+Vj+l8t7/IdxR
-         5bG5zIOV6/Q5Gkq849/WPlyqRuihasm4O3ZPDuypd7Boan+h/NcFGU9zK7mtn+Ekie5V
-         g32KHuOp1SBSVkEK9biiUGDlgz+DXcxGqe14UyDL71Ihv1bHYiPwXduIVPacbIV68iz7
-         wwHAL2KlvQRM78YGpdwNe6KNT2zO6eXrRUWGjmRNJMDLWwoD2Na+X0QFbUy/IXWiNP+q
-         +Ae4V3sRfz4VtxiA3cpCRwcQEIxZuDlvw8EaUZJzN70O/cjLUDvMOLfUP06esHrewzRM
-         yXhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795893451; x=1796498251;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h+OpZuk+FGZzrjWr47NJ4gZQ963s97nZQCxQhq1O2AY=;
-        b=NjZ/cA4R1TZAhPN/JLxFaDi4bgVZKOvwOAJFVHAbT0x8bXdVfcoEItga4lE87Zk4hb
-         x/Zr7Lb48HaYOph0o5WZf+7dt7wqHA01K1pT03LNBCkWNT8TrRdvPA+VX2N/28hI1Bbt
-         6FxKB5UggYujPBut4nJGRE7HvfJJFbLpS2KofBwF/pt1Oi1QtqPcEORFqPFIooxYg3kv
-         SQFshCnViEVRa6nw2moYqjLK9QGIJyA8/OdGEZTa8vaTS12c/4wrh1WA/C6TkON/LpH0
-         oMYk9XjkyLTaxOWubvZqtUhR4PP0QhEvmgRlE4obz3N7V1D73tW7CIk1tHMBgCqOvP88
-         uuLQ==
-X-Forwarded-Encrypted: i=1; AL+hErExOnevzQ6mGcsX/k9ShJHmtxFS3d9fEwkmhJ62uRqgMbocP6pKCy4j8dNijs6RsoSjL71TaX4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vqTmQXGVFjzGvKSfCiMllm4YvA8Gx6XiMCgwMxHPfZnfXsVU7
-	/qECrzn3WzrBCW7Pk29HjS6Sa30SvrL9b3YRmJXSzCQoRnfSylUrd5VgGno5LO6FzCw=
-X-Gm-Gg: AZFdTZdX2SdgkwDNJ8YjplA38DJFLAyusxvBT+G3Dp+SFeWIMwX+wx8NExvtQW5rAwP
-	ffg+jzEaejG7IXU5PKC0oOf22yxczuW6IE1SC/lxyD+OoO94/sF77YtRMl1rQvY12PzXfFY+RIx
-	pwLcUDA9d+l0J9MgqwPEy1g/+7U2vTm41QK8tAWXIUpOhL9rcTjJaj07tg6wki/thQi0dGJMGKb
-	cT4erH3Ek7Yhi7GUfFdHJCK9wRETS7/OwofmxtNj0/84/4LTUbG+7VgWrpJkqIvo4oIOORtQtrT
-	cAyczOOwtKmZ5vyh+L7Mnd9TJSXMWCULmiasQVOGTBRenMrcZNOAWUgYph654/Hp+NwlJ9PrT7U
-	3vp4z1MVHmnowviTIT4H0LAGq86EnQhUMnt78SOir68wiCKAdpUkKp+ACAnfioBEneyMtOZWw28
-	8u7zX8FBrM1pnEKhOEULylvbztEjLfPL06Gh/5KETCtN9hAs2i1Z07rrVUnVNX5RYGMUNex37vJ
-	cD41MTZk/pUlcKisNDXFbEyQNgLauN37ZFJS3B3b4iJrJPzEOpoS5HogmqTriHQeuFVy3lowVEM
-	bRLm1eB1bteiZU10ufw6ioQC0IdW94TkHhmVKHyRLMqy4k93xqNue5wWrTBS268nE0pZDCQJ/wc
-	DRg==
-X-Received: by 2002:a05:622a:2446:b0:54f:ba12:8496 with SMTP id d75a77b69052e-55d76a4a16amr483659121cf.46.1795893451625;
-        Sat, 28 Nov 2026 11:17:31 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:a4e3:fb15:aef5:60c7])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7884d01csm238698441cf.21.2026.11.28.11.17.30
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 11:17:31 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: "D. Wythe" <alibuda@linux.alibaba.com>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net] net/smc: cap ADD LINK v2 rkeys to the receive limit
-Date: Sat, 28 Nov 2026 14:17:30 -0500
-Message-ID: <20261128191730.30196-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV9V/Miw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996691F000C1;
+	Sat, 28 Nov 2026 19:27:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795894047;
+	bh=cSAHE0gyoRNVfJW+r1yI7115HXK85PiC4X6/NSih0es=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nV9V/Miw6pC8HqtLOivkTHaWc/+ojNKhl76qfoyRrEho7vt6Leyy9Iz7gL6i4G1OC
+	 +py/2LFyquTv/0mwJcGLN+/KN1vf/KesJ/hP2cbs1xGA/dvgUTDIEldvASRi0VnaRY
+	 gIrKrWDMOIPNhvU5hjj8XviAmBI9gI+KZTqH03FlmHqmyLobSZswf6qK9b6WGVrmq3
+	 il7R+mi87mW6KlxUQE1xmzrW2r8xurqCRdtUgs0qaPGpzBXEmjdfb8H+3IYocbbxew
+	 kFKeUgkhLj3iWiM7QNx6IVE9Kic2xS4YkeIpmC68KCCxMppJXJSQgTitrVbOM4n2/0
+	 vx6ODWo8OObng==
+Subject:
+ Re: [PATCH net v2] can: j1939: reject an out-of-range data packet offset
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: robin@protonic.nl, o.rempel@pengutronix.de, socketcan@hartkopp.net,
+ mkl@pengutronix.de, linux-can@vger.kernel.org, netdev@vger.kernel.org,
+ kernel@pengutronix.de, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ stable@vger.kernel.org
+Date: Sat, 28 Nov 2026 19:27:26 +0000
+Message-ID: <179589404616.3135.8619866704479644293@kernel.org>
+In-Reply-To: <20261124181757.638280-1-piyus@iiitd.ac.in>
+References: <20261124181757.638280-1-piyus@iiitd.ac.in>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,63 +65,177 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-smc_llc_fill_ext_v2() writes one 16-byte rkey entry per connection in
-the link group into the 8192-byte SMC-Rv2 work-request buffer. The
-count is lgr->conns_num and has no upper bound. After the headers there
-is room for 507 entries, so a count of 508 writes eight bytes past the
-buffer.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-smc_conn_create() checks max_conns and the rtoken bitmap only for the
-server role, and smc_rtoken_add() reuses an rtoken slot when the peer
-repeats an RMB rkey and address, so a client link group isn't limited
-to 255 connections. I didn't run a case where a peer brought a link
-group to 508 connections.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Cap the count at SMC_LLC_RKEYS_PER_MSG_V2 (255), the limit that
-smc_llc_save_add_link_rkeys() applies on receive. This changes existing
-behaviour: in a group with more than 255 connections, ADD LINK now
-carries only the first 255 rkeys, and later connections get no rkey on
-the new link.
+- [Medium] In net/can/j1939/transport.c, the new out-of-range check in
+  j1939_xtp_rx_dpo_one() cancels the session with J1939_XTP_ABORT_FAULT.
+- [Medium] The new reject path in j1939_xtp_rx_dpo_one() calls
+  j1939_session_timers_cancel() and then j1939_session_cancel() without…
+- [Low] The commit message's reason why rejecting an out-of-range DPO
+  loses nothing is wrong at the boundary.
 
-Tested on mainline (7.4.0-rc4) in arm64 QEMU with KASAN and SoftRoCE.
-A test-only change forced a count of 508 and reused one RMB for the
-extra entries, and KASAN reported an 8-byte out-of-bounds write. With
-this patch there was no report, and reverting only the cap brought it
-back. A two-connection SMC-R run with only this patch applied gave no
-KASAN report.
+--
 
-The issue was found by Claude Opus 5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
-Claude Opus 5.5, and both were reviewed by me.
+can: j1939: reject an out-of-range data packet offset
 
-Fixes: b4ba4652b3f8 ("net/smc: extend LLC layer for SMC-Rv2")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-A reproducer is available on request.
+This patch makes j1939_xtp_rx_dpo_one() reject an ETP DPO whose offset is
+not below pkt.total, and cancel the session when that happens. It also
+changes j1939_session_completed() to look up the received message at
+offset 0 instead of at the DPO window. The NULL test stays there as a
+second guard.
 
- net/smc/smc_llc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Link: https://lore.kernel.org/all/179553126874.3135.14817947057284289051@kernel.org/
 
-diff --git a/net/smc/smc_llc.c b/net/smc/smc_llc.c
-index c9ccd8480369ca..9f6ba5f75b8f2b 100644
---- a/net/smc/smc_llc.c
-+++ b/net/smc/smc_llc.c
-@@ -638,7 +638,8 @@ static int smc_llc_fill_ext_v2(struct smc_llc_msg_add_link_v2_ext *ext,
- 	prim_lnk_idx = link->link_idx;
- 	lnk_idx = link_new->link_idx;
- 	down_write(&lgr->rmbs_lock);
--	ext->num_rkeys = lgr->conns_num;
-+	ext->num_rkeys = min_t(unsigned int, lgr->conns_num,
-+			       SMC_LLC_RKEYS_PER_MSG_V2);
- 	if (!ext->num_rkeys)
- 		goto out;
- 	buf_pos = smc_llc_get_first_rmb(lgr, &buf_lst);
+> An out-of-range offset has no other legitimate effect either: every data
+> packet that follows is rejected by the "packet > session->pkt.total" test
+> in
+> j1939_xtp_rx_dat_one(), which computes packet from the same dpo, so the
+> session can never complete with data.
+
+[Severity: Low]
+Does this hold at the boundary? j1939_xtp_rx_dat_one() does:
+
+	packet = (dat[0] - 1 + session->pkt.dpo);
+	if (packet > session->pkt.total ||
+	    (session->pkt.rx + 1) > session->pkt.total) {
+
+With dpo == total and dat[0] == 1, packet == total passes the > test. The
+packet is only rejected later, when j1939_session_skb_get_by_offset()
+returns NULL.
+
+With dpo == total and dat[0] == 0 (the sequence number is never checked
+for zero), packet works out to total - 1. That passes the test, the
+lookup finds the message skb, and the payload is copied into the last
+7-byte slot.
+
+The new dpo >= session->pkt.total check closes both cases, so the code
+itself is fine. Could the commit message describe the bounds check in
+j1939_xtp_rx_dat_one() more precisely? Accepting sequence number 0 may
+also be worth a separate look.
+
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index 8fcfd13e5e6f8..225467843e428 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
+
+[ ... ]
+
+> @@ -1823,14 +1828,25 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
+>  				 struct sk_buff *skb)
+>  {
+>  	const u8 *dat = skb->data;
+> +	unsigned int dpo;
+>  
+>  	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
+>  		return;
+>  
+>  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+>  
+> +	dpo = j1939_etp_ctl_to_packet(dat);
+> +	if (dpo >= session->pkt.total) {
+> +		netdev_info(session->priv->ndev,
+> +			    "%s: 0x%p: data packet offset %u is not below the %u packet(s) of this session\n",
+> +			    __func__, session, dpo, session->pkt.total);
+> +		j1939_session_timers_cancel(session);
+> +		j1939_session_cancel(session, J1939_XTP_ABORT_FAULT);
+
+[Severity: Medium]
+Is J1939_XTP_ABORT_FAULT the right abort reason here? Its description in
+enum j1939_xtp_abort is "Maximal retransmit request limit reached", and
+j1939_xtp_abort_to_errno() maps it to ENOTRECOVERABLE.
+
+The file already defines a code for this exact condition, and nothing in
+net/can/j1939/ uses it yet:
+
+	J1939_XTP_ABORT_BAD_EDPO_OFFSET = 12,
+	/* Bad EDPO offset */
+
+j1939_xtp_abort_to_errno() maps that one to EPROTO.
+
+__j1939_session_cancel() passes the chosen code to the peer and to the
+error queue:
+
+	session->err = j1939_xtp_abort_to_errno(priv, err);
+	...
+		j1939_xtp_tx_abort(priv, &session->skcb,
+				   !session->transmission,
+				   err, session->skcb.addr.pgn);
+
+So the TP.Conn_Abort frame tells the peer reason 5 instead of 12. The
+J1939_ERRQUEUE_RX_ABORT queued for this receive session reports
+ENOTRECOVERABLE.
+
+Documentation/networking/j1939.rst lists "Invalid PGN or offset in
+EDPO/ECTS" under EPROTO. It keeps ENOTRECOVERABLE for the retransmit
+limit. The DPO check in j1939_xtp_rx_cmd_bad_pgn() also uses the specific
+J1939_XTP_ABORT_BAD_EDPO_PGN.
+
+The commit message gives j1939_xtp_rx_dat_one() as the precedent. Its
+FAULT, though, covers data packet numbers, not EDPO offsets. Would
+J1939_XTP_ABORT_BAD_EDPO_OFFSET fit better here?
+
+[Severity: Medium]
+Can this path lose the abort timeout? j1939_xtp_rx_dpo() still finds
+sessions in J1939_SESSION_WAITING_ABORT, because
+j1939_session_get_by_addr_locked() matches only on address and direction.
+
+Suppose a second out-of-range DPO arrives after the first one cancelled
+the session, but before the echo of our abort frame is processed:
+
+first bad DPO
+  j1939_session_timers_cancel()
+  j1939_session_cancel()
+    j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS)
+    __j1939_session_cancel()
+      session->state = J1939_SESSION_WAITING_ABORT
+
+second bad DPO
+  j1939_session_timers_cancel()       <- cancels the abort rxtimer
+  j1939_session_cancel()
+    state < J1939_SESSION_WAITING_ABORT is false, so no re-arm
+    j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT)
+
+The WAITING_ABORT branch of j1939_tp_rxtimer() is the only timer-driven
+cleanup for this session. j1939_xtp_tx_abort() ignores allocation and
+can_send() failures, so the abort frame may never be sent or echoed. In
+that case, does the session stay on active_session_list, holding its
+references and receive skb? It would only go away on a new RTS from the
+peer, a peer abort, or the interface going down.
+
+Each such DPO also queues another J1939_ERRQUEUE_RX_ABORT, because that
+call in j1939_session_cancel() is unconditional when session->sk is NULL.
+
+j1939_xtp_rx_rts_session_active() already works around the same problem
+for a second RTS:
+
+		} else if (session->state == J1939_SESSION_WAITING_ABORT) {
+			/* Force deactivation for the receiver.
+			 * If we rely on the timer starting in j1939_session_cancel,
+			 * a second RTS call here will cancel that timer and fail
+			 * to restart it because the state is already WAITING_ABORT.
+			 */
+			j1939_session_deactivate_activate_next(session);
+		}
+
+Before this patch, a DPO in this state went through
+j1939_tp_set_rxtimeout(session, 750), which always re-armed the timer.
+Does the new path need a similar state check or forced deactivation?
+
+> +		return;
+> +	}
+> +
+
+[ ... ]
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124181757.638280-1-piyus%40iiitd.ac.in
