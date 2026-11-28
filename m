@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795877356;
-	b=UV6a1Fb7x9xjbQ5C4u1PInXzEI/h+u7hAjT49j9oi5UOwZi5ZZ5oTZW/V45AQ9uJsI9w
-	 rMh/0/oF84XzeA2lVtyxskkSY5meAELvRGoERU7RYblzj8Dkwivge8UrNjr8L/RGUg/vs
-	 rVyEo3q0MnVioVO7rKAQ+K5rjC8GpualL7RVpqHmmLZL8obil7uiztlPuVvq6JjIM4Xyq
-	 BbLD9u+PNSTM9wtcD1/xxpy+52RoP1OS1wFPSFZx51gLzhS49QjuVSdAXyubex8nUV343
-	 PjADrEOxyD9Xae9IkiBBg43qqiKO3sycu+D5rbAvBm1JLrYAKtk4jmSbwP8MMdb7mcA==
+	t=1795877789;
+	b=zef+koAev+ggY0J7YuM0G5b1B7aJTj8OBpATXHP5UYk2zITKNW9N6Pdd8iBZRn/ZxroP
+	 6osS+uLlVfsFQUbnmuyc9dt488R6NJUH6sUJgs1P6IHpViBz9mFAS0kdlieKuDGeqU7/p
+	 GphrAsCj6DLW/CneOMm9/E4zG9/ri8MxTtDMu8xMHCamgzB45CaRv+q1Wdc4e6mxkwKtu
+	 3yb8z0jdXaMgfrZOfOS+6HYiMPGP5ojpC9L0W/xcyud0Vbo5insOdg0DxrC8RrUfHDLy4
+	 dljQbwD/z5h5sDGsPg0qmcqSyMvMeYA4gPY2vb/PseuXPp2OtkmHwh9/r8k/IaocYJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795877356;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bcJkwnwD2eHviNobmwiyhhR2VF7+/5hzZp+UsX4gSRE=;
-	b=F/vkCq3c55gLXVNT/RqAc3le5RSAvIsHgUqtYo0C3Sb+A+/ZGf759HX5xMgGspksJGQz
-	 YtqcIvRQxB/bbJJQssHfLysOWg3aEqjfsmAOQJQqgjYD6h/gqsgHkX+wbprjJGB6E4AIL
-	 hDkcMl3eP1v58RVuu1XD18ngP2QnWbK+92C7TTKtso+kMUA2J4tTe1//lxXzhFvp1Pl9T
-	 GhjBm8VA1MTTQS4N2rf/kW9XWi7Be2/r7vbOo2ClgU+8ekAV4sSdaxif6FuYGRtj7a80R
-	 NWEL39UyIn0VYJTlt7Vnun+ccImlIiNIg3IY7qyp8Vu8wgt0pMxhOq13Ee8b0j18V2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795877789;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=IZuKv3u+So4Yz6dZtGkBuRY1y8Boh0X5Sfzui0rZHgk=;
+	b=Zy0xvSkNX8RMq4jVdL7Nx2fyyPnK1gIJfuMb26MJI462vzhcHtEsKAy6b2f2G/DLNHIs
+	 GqMUB8j1TFx+v38E02x9W63m2psH9fgI669VwIxu+OqA5Hqsh7swKjAfh65/niqm0KuW2
+	 FufJFa3BdciAqyd6JhMLO3RKMhXlhMl443O6gOglKOzr+0C9yURP5xd0iM1bTN+gjWd0T
+	 fOHt4WPudtV1NUeJi4kCDS/ZJEUffDywmSGfAding8uPEuDJhB5MA6UL0iiS5Tm0fMKvF
+	 2yxXVZjiqymO4vtHnwrG2tYZVQOfJHH2VdgTU5O8yjGSTDq3+9aj8kfYqmaV+6cc/uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=X4MZKMiH;
-	arc=none smtp.remote-ip=79.135.106.29
-Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L+ry/bbx";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83091606A31C;
-	Sat, 28 Nov 2026 14:49:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83091606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD44606A31C;
+	Sat, 28 Nov 2026 14:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=X4MZKMiH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1795877352; x=1796136552;
-	bh=bcJkwnwD2eHviNobmwiyhhR2VF7+/5hzZp+UsX4gSRE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=X4MZKMiHO74VrtC9pQZGAkzS2DpXGKg+bYdcVUoCSTY/CNbnQgh/4OV/Y1Bf5SzEJ
-	 NXUwNIJdYkyf3UKOH5vNvzPJox8N0ZnMcJ/++njMpjQXNnwxbOMUjFjoOS05asbF0p
-	 3FA3RyeuaWsMjJ3TmVvUtcH0PNbqdi2UyCDs+GOHqV+iHGxLngWOJaE3SLiiw4DkFb
-	 UMlz/D05uBMXapSpNxlQYBwwR69SViaws/qOuLD7bMuO6UqfwtjUf9WWXVIgs0c6gU
-	 z6Nmd1RAWlpAM5scoGJu9gMRpnCN90xq/6wNfMjeKwc5JqUdalWmJ3BUyp91eO3bqO
-	 41Y+Ijwu7mV5Q==
-Date: Sat, 28 Nov 2026 14:49:04 +0000
-To: netdev-bot+sashiko@kernel.org
-From: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>, Dust Li <dust.li@linux.alibaba.com>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, "D . Wythe" <alibuda@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Ursula Braun <ubraun@linux.ibm.com>, Wenjia Zhang <wenjia@linux.ibm.com>, Stefan Raspl <raspl@linux.ibm.com>, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>, Tony Lu <tonylu@linux.alibaba.com>, Simon Horman <horms@kernel.org>, Guangguan Wang <guangguan.wang@linux.alibaba.com>, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, Hidayath Khan <hidayath@linux.ibm.com>
-Subject: Re: [PATCH net v9 6/6] net/smc: bound the link failover cursor advance to the send buffer
-Message-ID: <20261128144857.1385100-1-hexlabsecurity@proton.me>
-In-Reply-To: <179483404089.3136.10183363109829653220@kernel.org>
-References: <20261112-b4-disp-0287c16e-v9-6-e5e8fa688177@proton.me> <179483404089.3136.10183363109829653220@kernel.org>
-Feedback-ID: 199661219:user:proton
-X-Pm-Message-ID: 35dcd75ac56f8c34935b141a7ec3cbf7c7724025
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+ry/bbx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12CE91F000C1;
+	Sat, 28 Nov 2026 14:56:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795877788;
+	bh=IZuKv3u+So4Yz6dZtGkBuRY1y8Boh0X5Sfzui0rZHgk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L+ry/bbxCl7JgzkKM1xt8Btg4QDT7vIhzohr4AV864/O5sesRX/GEwM69T5FQZvap
+	 TCTq9JS1fSXsfZLaT2xWnHrIR0pn9I9Cs9xq9q4B1oUIpqn6H4jD1LqY5T5628oCF6
+	 m2BVwHFI6/pK5xNF1XxkWH49ypv6vgGSuz9fj3ceQBUBdoQwUVFBhvzrH/SrLq3Jh1
+	 JxxCp+f3s/4QBBC+/DldH4SCez/8XvZ0oUJiskFE58d4+HvXoZ/HkWXNGguvAYXc8r
+	 NcukTxbJA0tWHoQ2vfA735lAbx8NTW0h8oP1rg92i6hmU6XXWeXxSHr66mVpgDqtpI
+	 ApXwDXPK3PxIQ==
+Subject: Re: [PATCH ipsec] xfrm: iptfs: report the too big error to the
+ frame's own socket
+From: netdev-bot+sashiko@kernel.org
+To: rmustafin@cloudlinux.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, chopps@labn.net, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, sashiko-bot@kernel.org,
+ stable@vger.kernel.org
+Date: Sat, 28 Nov 2026 14:56:27 +0000
+Message-ID: <179587778754.3135.634434342885030903@kernel.org>
+In-Reply-To: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+References: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,113 +65,189 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, 16 Nov 2026 13:00:40 +0000, netdev-bot+sashiko@kernel.org wrote:
-> - [High] smc_switch_cursor() in net/smc/smc_core.c can now move
->   tx_curs_fin backwards, so the same send-buffer bytes get credited to...
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Yes. It's the "v9 only" item in the note under 6/6. An old-link
-completion is credited once more if it is handled before the validation
-message's completion, and the first case under 4/6 ends 1200 bytes over
-the buffer where unpatched and v8 end 600 over. local_tx_ctrl_fin is
-set back the same way. It needs a completion handled inside
-smc_switch_cursor(). 3/6 keeps send() inside the buffer; send() can
-still overwrite unsent data (by inspection).
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
 
-> - [High] smc_switch_cursor() and smc_cdc_tx_handler() share no lock, and
->   the patch's "set them, do not add" change does not close the race the..=
-.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-It doesn't. The switch is still not serialized: the first two of your
-interleavings are hook runs in the v9 notes (the first case under 4/6,
-the run under 6/6); the third holds by inspection. "Set them, do not
-add" only keeps the switch itself from leaving the fin cursors ahead of
-the two it advanced.
+- [High] The fix is incomplete.
+- [Low] The commit message says the new check works "as
+  xfrm4_tunnel_check_size() does".
 
-The lock order you suggest is 1/6 of the failover series, now at
-v2 [1]. Measured there with the sndbuf full and a handler held at its
-credit while the link goes down: unpatched ends with sndbuf_space 4096
-over the buffer and the reader gets wrong data; with 1/6 of [1] the
-switch waits and the stream is intact. No lockdep report with v2 on a
-PROVE_LOCKING build. With 2/6 of [1] a completion credits nothing if
-its send was posted before the switch. A completion between the
-switch's first two cursor copies, your first interleaving, was not
-run with 1/6 of [1].
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  iptfs_output_collect() takes spin_lock_bh(&x->lock)…
 
-3/6 and 4/6 of [1] rewrite the same block and replace 6/6. The bound
-is the same, tx_curs_prep; 6/6's check of cons.count against the RMBE
-size is not kept. v1 of [1] capped the catch-up at the pre-failover
-tx_curs_sent, which an earlier failover rewinds; with two failovers,
-that cut a conforming peer's catch-up to nothing. That is the review
-comment on v1's 3/4 that Sidraya asked me to fix [3], and v2 fixes
-it.
+--
 
-> - [Medium] The permanent commit message does not mention that the patch
->   adds a new route to double-crediting sndbuf_space.
+xfrm: iptfs: report the too big error to the frame's own socket
 
-Right. "Still credited more than once" reads as unchanged, and in that
-ordering 6/6 credits the completion one more time than unpatched does.
-Only the note and the cover say so.
+This patch changes iptfs_is_too_big() to pick between xfrm_local_error()
+and an ICMP error using skb_to_full_sk(skb). Before, it used the sk
+argument passed to dst_output(). This fixes a NULL pointer dereference in
+xfrm_local_error() when vxlan forwards an oversized frame over an IP-TFS
+SA with dont-frag set.
 
-> - [Medium] The new cap in smc_switch_cursor() can leave
->   local_tx_ctrl.prod behind the peer's local_rx_ctrl.cons.
+Closes: https://lore.kernel.org/all/179551712630.3135.52212996809224784@kernel.org/
 
-For a forged cons, yes. With your numbers the catch-up stops at
-tx_curs_prep, prod is left at (w, 7000), smc_write_space() returns
--1000 and nothing is written until cons has moved another 1001 bytes.
-That is arithmetic, not a run; the forged case in the note under 6/6
-(cons one wrap ahead at count 64) has the same shape, and there nothing
-is written after the switch. Unpatched puts prod on cons by advancing
-tx_curs_sent and tx_curs_fin 17384 bytes with 2000 prepared, which is
-what 6/6 is there to stop. Later diff_cons credits start from -1000, so
-the urg_tx_pend test in smc_cdc_msg_recv_action() doesn't match even
-when the peer has read everything, and the "guarantee" comment on that
-credit doesn't hold. All of it on the forging peer's own connection,
-and only that peer moving cons, or another failover, changes it (by
-inspection).
+> Check the frame's own full socket instead, as xfrm4_tunnel_check_size()
+> does, so a forwarded frame gets the ICMP error. Drop the now unused sk
+> argument.
 
-A conforming peer's cons is never past what was written to its RMBE,
-and that is never past tx_curs_prep, which a failover doesn't rewind.
-So the cap doesn't cut its catch-up as long as tx_curs_fin and
-local_tx_ctrl_fin are in step (by inspection). The case you call
-speculative is the one where they aren't: a handler inside this switch
-or an earlier one, the race in your second point.
+[Severity: Low]
+Is the comparison to xfrm4_tunnel_check_size() accurate? That function
+checks:
 
-What does cut a conforming peer's catch-up, on unpatched and v9 alike,
-is smc_curs_diff(): with the peer 24576 bytes past local_tx_ctrl_fin
-and a 16 KiB RMBE, [1] measured a catch-up of 8192 on unpatched and
-the connection stalled with no write space (v9 by inspection); with
-4/6 of [1] the catch-up was 24576.
+net/xfrm/xfrm_output.c:xfrm4_tunnel_check_size() {
+    ...
+		if (skb->sk && sk_fullsock(skb->sk))
+			xfrm_local_error(skb, mtu);
+		else
+			icmp_send(skb, ICMP_DEST_UNREACH,
+				  ICMP_FRAG_NEEDED, htonl(mtu));
+    ...
+}
 
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but the patch
->   rewrites the very condition that depends on it.
+The skb_to_full_sk(skb) check used here is the one in
+xfrm6_tunnel_check_size(). The two checks behave differently for request
+sockets. sk_to_full_sk() maps a TCP_NEW_SYN_RECV socket to its listener,
+while sk_fullsock() returns false for it.
 
-smc_curs_comp() misorders the two cursors across the u16 wrap rollover,
-in both directions; the review of v8 [2] had both. 6/6 caps what a
-misordered catch-up adds and doesn't change smc_curs_comp(). 4/6 of [1]
-orders the two cursors by their signed distance. Both directions are
-measured there, after 1 GiB through a 16 KiB RMBE. With fin on wrap 0
-and cons 12288 bytes behind it on wrap 65535, unpatched runs the
-catch-up and sndbuf_space goes 20480 over; with 4/6 of [1] there is no
-catch-up. Your direction with Y < X, fin at (65535, 12288) and cons at
-(0, 2048): unpatched skips the catch-up, peer_rmbe_space is -10240 and
-the connection stalls; with 4/6 of [1] the catch-up runs and all data
-arrives. Y > X was not run; by inspection your steps hold as far as
-the peer taking the producer cursor from wrap 0 back to 65535, and I
-haven't followed its side further.
+So an oversized IPv4 SYN-ACK goes to xfrm_local_error() here, where
+xfrm4_tunnel_check_size() would call icmp_send(). That is harmless,
+because xfrm4_local_error() resolves skb_to_full_sk() itself. Still, the
+wording could be more precise.
 
-[1] https://lore.kernel.org/all/20261128-b4-disp-360e65c5-v2-0-d9c05004d430=
-@proton.me/
-[2] https://lore.kernel.org/all/179364387382.3131.13471253186660322977@kern=
-el.org/
-[3] https://lore.kernel.org/all/366063ac0493ac4f48df9947b98d6613@linux.ibm.=
-com/
+Also, the oops described only happens with an IPv6 outer header. For
+IPv4, xfrm_local_error()->xfrm4_local_error() found no full socket and
+returned without doing anything, so the old behaviour was a silent drop.
+With this patch those frames now get icmp_send(ICMP_FRAG_NEEDED).
 
-Thanks,
-Bryam
+Could the commit message mention this change in IPv4 behaviour?
 
-pw-bot: cr
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index 76272b0a18296..8a5276c1c002e 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
 
+[ ... ]
+
+> @@ -1832,7 +1832,7 @@ static int iptfs_is_too_big(struct sock *sk, struct sk_buff *skb, u32 pmtu)
+>  	if (skb->dev)
+>  		XFRM_INC_STATS(dev_net(skb->dev), LINUX_MIB_XFRMOUTERROR);
+>  
+> -	if (sk)
+> +	if (skb_to_full_sk(skb))
+>  		xfrm_local_error(skb, pmtu);
+
+[Severity: High]
+This fixes the IP-TFS caller. Is the same NULL dereference still
+reachable through __xfrm6_output() when the SA is a plain IPv6
+tunnel-mode ESP SA rather than IP-TFS?
+
+__xfrm6_output() still checks the sk argument from dst_output():
+
+net/ipv6/xfrm6_output.c:__xfrm6_output() {
+    ...
+	} else if (!skb->ignore_df && toobig && sk) {
+		xfrm_local_error(skb, mtu);
+		kfree_skb(skb);
+		return -EMSGSIZE;
+	}
+    ...
+}
+
+For IPv6, xfrm_local_error() dereferences skb->sk without a NULL check:
+
+net/xfrm/xfrm_output.c:xfrm_local_error() {
+    ...
+	else if (skb->protocol == htons(ETH_P_IPV6) &&
+		 skb->sk->sk_family == AF_INET6)
+    ...
+}
+
+With routed vxlan over an IPv6 underlay, the path looks like this:
+
+ip6_forward()
+  vxlan_xmit_one()
+    skb_tunnel_check_pmtu(..., reply=false)   /* returns 0 */
+    skb_scrub_packet()                         /* ignore_df = 0 */
+    udp_tunnel6_xmit_skb(ndst, sock6->sk, skb, ...)
+      ip6tunnel_xmit()
+        ip6_local_out(net, sk, skb)  /* sk = vxlan sock, skb->sk NULL */
+          dst_output()
+            xfrm6_output()
+              __xfrm6_output()
+                xfrm_local_error()   /* skb->sk->sk_family */
+
+xfrm6_local_dontfrag(sk) is false, because vxlan never sets DONTFRAG.
+xfrm6_noneed_fragment() returns 0, because nexthdr is UDP. So the first
+forwarded frame larger than the xfrm dst MTU minus the vxlan headroom
+seems to hit the same oops. The only difference is that __xfrm6_output()
+crashes instead of iptfs_output_collect().
+
+The check in __xfrm6_output() came from commit 1620c88887b1 ("xfrm: Fix
+the usage of skb->sk").
+
+Since this is tagged for stable, could __xfrm6_output() also check
+skb_to_full_sk(skb)? Another option is to harden xfrm_local_error()
+itself, so it uses skb_to_full_sk() or bails out when skb->sk is NULL.
+xfrm4_local_error() and xfrm6_local_error() already do that internally.
+
+[ ... ]
+
+> @@ -1916,7 +1916,7 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
+>  		/* If the user indicated no iptfs fragmenting check before
+>  		 * enqueue.
+>  		 */
+> -		if (xtfs->cfg.dont_frag && iptfs_is_too_big(sk, skb, pmtu)) {
+> +		if (xtfs->cfg.dont_frag && iptfs_is_too_big(skb, pmtu)) {
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can this deadlock on
+x->lock?
+
+iptfs_output_collect() holds spin_lock_bh(&x->lock) across the whole
+segment loop. iptfs_is_too_big() sends the ICMP error synchronously from
+inside that loop:
+
+iptfs_output_collect()
+  spin_lock_bh(&x->lock)
+  iptfs_is_too_big()
+    icmp_send() / icmpv6_send()
+      ip_push_pending_frames()->ip_send_skb()->ip_local_out()
+        dst_output()
+          iptfs_output_collect()   /* dst->output of an IP-TFS bundle */
+            spin_lock_bh(&x'->lock)
+
+xfrm_bundle_create() installs mode_cbs->output as dst->output. If the
+ICMP route back to the sender resolves to an IP-TFS SA, this function is
+entered again while x->lock is still held.
+
+If x' == x, the CPU spins on its own lock with BH disabled. One example is
+a forwarded flow that hairpins back through the same tunnel.
+
+With two IP-TFS dont-frag SAs in a hub-and-spoke setup, the lock order can
+invert. CPU0 forwards A->B and CPU1 forwards B->A, so they could
+deadlock on x_A->lock and x_B->lock.
+
+If the return SA is not IP-TFS, xfrm_output_one() takes a lock of the same
+lockdep class, which would produce a recursive locking report.
+
+This patch sends a few more frames to the ICMP branch: vxlan frames with
+skb->sk == NULL and frames owned by a TIME_WAIT socket. Most of the risk
+comes from the existing forwarded path.
+
+Would it be safer to send the ICMP or local error after spin_unlock_bh()?
+That could mean doing the too-big check before taking the lock, or
+collecting the rejected skbs and handling them after unlocking.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127142550.66326-1-rmustafin%40cloudlinux.com
