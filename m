@@ -1,66 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795883993;
-	b=fkRxgsI4yajJ3Ge/TWAB0xRwFkVBQfW64O9xZgPMapW+SWAUe3/A+0UOd9Tyb8Z7VXTe
-	 7XbPgnGolM9zsZl6C5Oqcr3d8Zuh6R5XiDBMDVtLbVCk8oNIK/FlDyb5X15MqqU3O380r
-	 cbUPRkHkC76rWYBD6MowmryIuIkxctKz5HAu3IdrsQB3kgJFbpJHiecVFjeXDs2Gam8p5
-	 /NV7trvLQs7buCbT3XOgh3hCLNV/2MwUXH/6xiF8+NC+I13WZ72GyxrA1MCGMshCLCnFp
-	 xdPy+FNHjKR9aBXKhPqx9fpRDrOhxymu3fV7LM26XlkF0PwvZlPP3gjLul7+OGnLZ2A==
+	t=1795884466;
+	b=WIk1au1pWdnw9BHVjJOTjxVqqY7I5KV6/eg8NAe9uaAbboU6c+j0TnhykWKojGA0PWYN
+	 Gl+PbJk+n8qbryTs7KmToB0VAP2/MKXoq0QJY6IuuYZCGaJfVeNkyb46ULG0+G+KdYf1w
+	 3mkVmHzkvCwGX79QlB+QJNCBaCVtYxJquHy5doX2ZpdQR7Yg5JS2TX458RrgI58mWZOmp
+	 OSiPj0CG/lG7JwMld7gc4Ptw3k24OIaG6CROigl2t6GJzuVaJllyCYV/PK5pCTjIWsLyk
+	 Ud/qqUGenPSnZYUQsEVNZ0cNrcRx9qoGlT1rva1zKxnaGFHjibtdzg3MdAmLwGcPj2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795883993;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=qn6LMNicVfMg/B4YWT5Q+Gix1LmHpcsLlWyOcRLrIBI=;
-	b=hxeKzqIrMSPqaIyTjApPra2JOkDTedPFq19Q7mrCEJ7roQh3P+nvzllJcJ2kp4LztilR
-	 vX3krFvpwApaf7r5ZmnfNZgSkfOyofFrSSHmqZ2eaCRxNj0gYJYl785Ps36UGUtyezHkF
-	 VjG6+G8MOH4u/5/Du0niJyf8yIsKAr2xOCXfUqas2pUEEpQ4Tir3juUDRmV3fTXgV0PtC
-	 lbuDznudk8lIpsN7NY7eqYPS8TtMd3BSN8vOXMs57ZMmSd9S5/oDjQLYShAdlgH7z6YY9
-	 IGPGx2GZr01K/VUkB/iQPdjL0770NOP0apT8MLoe4rZoBaSegFHzo0jzGkS15cmkcsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795884466;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3596HjROiJ7Gn+b50hg/QKmPEcTqxtsdfJ1GBmuz0HE=;
+	b=ovnoyImJN6XY4lW3FbxD8z+vH7o+QBDkavdb7f4fgS06hjDJuftXk0K7H8d+oWsXzlpK
+	 knMmbiErTyz9GfOzHoAZJeMak64sdYVY62lKBfjrr1G90bML+tpdpibcTYVHDyFguV0vw
+	 6AQBvMax8Wm4X1teQnmNqJzKKjkv3HcAH+Mq1OE1cBWyFRp7J1Fp+IxlZEIsfnyxiVpa4
+	 DcSRnC3VlkETGEnocrk25ZnpJ//wG9uVfzFJ7KJRgIdJpIb2gX9JoY0ehB87Udnrf+2i8
+	 ZogjIULo+TJnUcHfbH4O3OLg4YEFT6lgitZRx4eU3e8hvHc6zTkQI9CCdky2Eyk/zdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsEXwXbB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=oAPBQilS;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E410606A32F;
-	Sat, 28 Nov 2026 16:39:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F7AD606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F7AD606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsEXwXbB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE46D1F00923;
-	Sat, 28 Nov 2026 16:39:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795883993;
-	bh=qn6LMNicVfMg/B4YWT5Q+Gix1LmHpcsLlWyOcRLrIBI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JsEXwXbBTYIWBtRk9X5UKLFCDfwGcx5PN7xCM706nq7cnajrkVUN1j5UAMelr2i6O
-	 HQjeKon2SPNuASYQ7S4ulcBzhDcb+HLHwsMNAeUkVZFA6z2mJGDOecMPtNS7sE8+Gi
-	 egKm0fZLTzgasTp+nxYwUHhIov81y1dBysG63FqZg6cQcQF001a1AtaOzA8G70QIlW
-	 0ZRcvBOJ7GpCSIL68Ifb4x0v2pljMIKpYdYF7O2iQaxxQQjvjswdRu/0lw1a2hFM/F
-	 vOwtBXBvOiDTffDVYUoGLjgwYhuJEHb3RSOlTA15Pbtj67Bo4pFuXqkb8C29FkX8na
-	 +FUqLpw4HDdMA==
-Subject:
- Re: [PATCH net-next v12 4/5] net: mana: support concurrent HWC requests
-From: netdev-bot+sashiko@kernel.org
-To: weh@linux.microsoft.com
-Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
- davem@davemloft.net, pabeni@redhat.com, edumazet@google.com,
- andrew+netdev@lunn.ch, jgg@ziepe.ca, leon@kernel.org, haiyangz@microsoft.com,
- wei.liu@kernel.org, decui@microsoft.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, ernis@linux.microsoft.com, stephen@networkplumber.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
- gargaditya@linux.microsoft.com, kees+treewide@kernel.org, kees@kernel.org,
- mawasthi@linux.microsoft.com, weh@microsoft.com, edumazet@kernel.org,
- shacharr@microsoft.com
-Date: Sat, 28 Nov 2026 16:39:51 +0000
-Message-ID: <179588399135.3135.15300357859014042755@kernel.org>
-In-Reply-To: <hwc-v12.91ec3eff9cb647d5bc5cc932b3c6f60c.4@linux.microsoft.com>
-References: <hwc-v12.91ec3eff9cb647d5bc5cc932b3c6f60c.4@linux.microsoft.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=oAPBQilS
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51a14bd405so524576466b.2
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 08:47:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795884464; x=1796489264; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3596HjROiJ7Gn+b50hg/QKmPEcTqxtsdfJ1GBmuz0HE=;
+        b=oAPBQilS6SdL6dhnqxjYWESVAMBCyXzmgNlz6JuvK3izxH88rkeI2jAqHwmbtfFXje
+         9+vsIyCxST0GqmxQKdg9e0qouVp1lyBy1TIq2fCXadVLY/JxFQ3BM9n38bHUf2xTjo8L
+         LqyXEQQi9Psv5bJmJrKazs6xB2j8z3O+J8dvnEThty5hPkpHUlKu91r0cIXIlVL9YiFh
+         1FVuKncBxj5WhyTXmrG1fURMS/wckaMlzcQTcIkiGGEo1vVPvO1y0Vhcd/QSbw0QiMTh
+         7V9VanvWjKkeTNIHOrTgRcKXBpcyLj3QcWknb0qJMJfHCZbG9khTgSZEFO4F6QrQ7PyZ
+         MG2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795884464; x=1796489264;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3596HjROiJ7Gn+b50hg/QKmPEcTqxtsdfJ1GBmuz0HE=;
+        b=v8ZHyuJ3cOI+P626D7FYhMfZ7FPXiRdyc+Y+dFkKGY7wC9JWcS62LVdN9sVZWXe00f
+         WVI19ZrBa6KjXUy/6olsWk1uUGTNxBM9JLxWV0ddMb12wYax1+Qt3mnpkJWmV1FTRHrC
+         rqZIHJUe/DOocXMy2pSwHdSlnNEhtvrx/w2WBNWjT7YGDBruQM5bHe14f0SuP4a4XAMN
+         xZeZen93Ei2oUDWRgHoZcfE9eY2byDsF/rR/xROjgX6pp1jGaFlTY49KlpsTMp2gjNBY
+         0m4W6SGKizxw9EG46MtXDIrq1ilGxnO6unzEZMI5xjI7yAPCKI6wSn+aEzOUuqnb0hyL
+         dqxA==
+X-Gm-Message-State: APuU4Z8+Qcvd/bNgbLDRFhn9robj0GWg/j0N768PWjgVaFi3UTAhENm5
+	7rn7RnNqrQ/7wBS/UsMkmGpNeHL97XNtiFrNIiEnEEw5g1S7Q2r4dlR2u+noSI9/Z5akdrBcuJk
+	E/LvJrUHR
+X-Gm-Gg: AZFdTZfqmGs4ijth0di2zAtgo3PJ2Z5ebL+/v5fQPHvUug/laT5wdLD8SbbE0JIrzpf
+	V+X0vBOEANnM5Z4ukOnPtcQef0SJTk+xokSWPnyAj5FEhCTokYlS9kduMUeQi0XB5u/9onMgr0o
+	O8sdf50QZz5H10mvy56cWvy2IxLAaRCnCGHPWFhA+au8UvwfaDorEQ0hfS3UK5XoNkwwSJYsU4Q
+	z+tILzg5ceyzK1rRQ1rbxcVMcDHvpkNsf4dLigqCGzQo8998OHTBblLqNvkQmH/wlhZZpkvwWQV
+	YZB6ii5tP7EqVlaN2EvTyClFdip80aSnsqfI8KVHCVYMRkr0dOdvCzz5HH0UcYj9hGnjHB/f+iI
+	0M4Wjt0iDl5SHfbjcz4w1lB8vTjtWrtFbpQgROkRk9l3mcfG9LXMqz9sbxI5b++DGJWxLCyk6Tm
+	itlEgfdsRmcK8Jhe7h0KIyY6k8GWSR9UQmnnOnPiqV5+KVsFOHdzfwtO/inwKVlKty0PzkIdGIt
+	5C0nUMCK1z8VD/6DQml6IJtX7KCHOoABmFlHk4CfNaJ/FlIuZlIOsrklfbgVxbGi3LjaT7i4gdb
+	81439bTbtlmYk705PMO1Ejx66vi3lvbsomwb2F2NGcMUcmagQxZ78XvbVY/t5F2n37ZA3uZPbOh
+	jjOo2aoSXbo+xG3PKaLRXP+FgyAqorm5CFr8cbNCK20QDCzBSiGy002aqBLIchN30wNM62dNiYO
+	5J0yRuWXXmRIvniDwWO7AaZeoJtNSs3EucIRr0fyux24mwKFUca1oyHtT+FGIIT2GVDERV+1f6U
+	5VkfFkoNCaCs4NpPt0Zs/QJfTB9K5dqS866SzJwThXjY+WciXvOTLCheyNhb0/pcAgsDcP1jYv+
+	91OVYmBTlNO44w==
+X-Received: by 2002:a17:907:3f20:b0:c29:4fcb:2886 with SMTP id a640c23a62f3a-c51d34ed7ecmr506540366b.39.1795884463788;
+        Sat, 28 Nov 2026 08:47:43 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea3537sm954356166b.36.2026.11.28.08.47.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 08:47:43 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	willemb@google.com,
+	willemdebruijn.kernel@gmail.com,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	alice.kernel@fastmail.im,
+	wang.zhan@smartx.com,
+	marcelo.leitner@gmail.com,
+	lucien.xin@gmail.com,
+	linux-sctp@vger.kernel.org,
+	dsahern@kernel.org,
+	steffen.klassert@secunet.com,
+	nbd@nbd.name
+Subject: [PATCH net 0/3] net: gso: segment length of encapsulated GSO packets
+Date: Sat, 28 Nov 2026 17:47:40 +0100
+Message-ID: <cover.1795884313.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,336 +112,76 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+skb_gso_transport_seglen() returns the length of one segment of a GSO
+packet, which the MTU checks of IPv4 and IPv6 forwarding and output
+compare with the MTU. For an encapsulated packet it counts from the
+inner transport header and adds the inner L4 header: fraglist GRO
+leaves the inner transport header unset for the inner flow of a tunnel,
+and the inner UDP and SCTP headers are not counted.
 
-Critical: 0 · High: 2 · Medium: 1 · Low: 1
+Patch 1 sets the inner transport header in the fraglist completion of
+TCP and UDP GRO, IPv4 and IPv6.
+Patch 2 counts the inner UDP header of encapsulated UDP GSO packets.
+Patch 3 counts the SCTP header of encapsulated SCTP GSO packets.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Per issue:
+- Trigger: patch 1, tunnel traffic from the network (VXLAN, FOU/GUE,
+  GRE, IPIP, SIT) forwarded by a host whose ingress has rx-gro-list on;
+  patch 2, UDP GSO packets in a UDP tunnel (UDP GRO behind a tunnel
+  socket, UDP_SEGMENT over VXLAN) forwarded or sent over a smaller MTU;
+  patch 3, SCTP over UDP (net.sctp.udp_port and encap_port set)
+  forwarded over a smaller MTU.
+- Impact: patch 1, the forwarded aggregates are dropped or their
+  segments checked against the MTU with a wrong length; patches 2 and
+  3, segments of up to 8 or 12 bytes over the MTU leave whole and are
+  lost further on. No memory safety issue. CVSS 3.1: 3.7
+  (AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L).
+- Until the fix lands: patch 1, ethtool -K <ingress> rx-gro-list off;
+  patches 2 and 3, nothing short of the fix.
+- Found: by Sashiko reviews of earlier versions of "ipmr: forward GSO
+  multicast packets".
 
-- [High] After an HWC timeout, RDMA DESTROY_MR, DESTROY_DM and DESTROY_PD
-  report success even if the PF never received them, and the callers…
-- [High] mana_hwc_check_deadlines() runs before a reply is accepted (at
-  the top of mana_hwc_handle_resp(), under r->lock) and before…
-- [Medium] When any pending slot in a batch passes its deadline,
-  mana_hwc_fail_pending(hwc, HWC_DMA_DRAINED) overwrites ctx->error on…
-- [Low] The new comment on mana_need_log() says it suppresses only
-  follow-on failures ("Once admission is closed, follow-on request…
+Tested in QEMU (KVM) with network namespaces, on net (28a371228d4e):
+- VXLAN with an inner UDP or TCP flow over IPv4 or IPv6, outer UDP
+  checksum zero or set, rx-gro-list on the router, forwarded unicast
+  over a 1400-byte route, 1000 packets per case: net delivers 35 to 195
+  per case (2 runs of 12 cases); with this series all 1000 arrive with
+  valid outer and inner checksums, also with checksum offload on the
+  egress (5 runs, one with KASAN).
+- An SCTP association over UDP with a 1500-byte path MTU through a
+  router whose egress MTU is 1496 bytes: on net the router hands the
+  egress 20 (IPv4) and 28 (IPv6) GSO packets with segments of up to 1500
+  bytes (2 runs); with this series none (5 runs, one with KASAN).
 
---
+Changes since "ipmr: forward GSO multicast packets" v6, whose patches 1
+and 3 are patches 1 and 2 here:
+- Split out of the ipmr series (Willem de Bruijn).
+- Patch 3 (new): count the SCTP header in the encapsulated branch of
+  skb_gso_transport_seglen() (Sashiko on v6 patch 3).
+- Patches 1 and 2: name the IPv6 users of the segment length in the
+  commit message.
+- Rebase onto net.
+- ipmr v6: https://lore.kernel.org/netdev/cover.1795295554.git.julius@bairaktaris.de/
 
-net: mana: support concurrent HWC requests
+I used Claude (Anthropic) to help write these patches.
 
-This patch replaces the HWC semaphore and per-slot locks with a
-submission list. Competing callers are batched behind one SQ doorbell,
-and replies are tracked under the inflight map lock. When a posted
-command passes a host-side deadline, the channel moves to HWC_TIMED_OUT
-and later requests fail without being posted. A new
-mana_gd_send_teardown_request() lets RDMA destroy paths report success
-in that state.
+Julius Bairaktaris (3):
+  net: gro: set the inner transport header of encapsulated fraglist
+    packets
+  net: gso: count the inner UDP header of encapsulated UDP GSO packets
+  net: gso: count the SCTP header of encapsulated SCTP GSO packets
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-> index 2d495db51d746..0ada3861e259f 100644
-> --- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
-> +++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
-> @@ -142,22 +142,21 @@ int mana_gd_init_registers(struct gdma_context *gc)
->  		return mana_gd_init_vf_regs(gc);
->  }
->  
-> -/* Suppress logging when we set timeout to zero */
-> +/* Once admission is closed, follow-on request failures are expected. */
->  bool mana_need_log(struct gdma_context *gc, int err)
->  {
->  	struct hw_channel_context *hwc;
-> +	unsigned long flags;
-> +	bool log;
->  
-> -	if (err != -ETIMEDOUT)
-> -		return true;
-> -
-> -	if (!gc)
-> +	if (!gc || (err != -ETIMEDOUT && err != -ENODEV))
->  		return true;
->  
-> +	spin_lock_irqsave(&gc->hwc_lock, flags);
->  	hwc = gc->hwc.driver_data;
-> -	if (hwc && hwc->hwc_timeout == 0)
-> -		return false;
-> -
-> -	return true;
-> +	log = hwc && READ_ONCE(hwc->state) == HWC_READY;
-> +	spin_unlock_irqrestore(&gc->hwc_lock, flags);
-> +	return log;
->  }
+ net/core/gso.c           | 4 ++++
+ net/ipv4/tcp_offload.c   | 3 +++
+ net/ipv4/udp_offload.c   | 3 +++
+ net/ipv6/tcpv6_offload.c | 3 +++
+ net/ipv6/udp_offload.c   | 3 +++
+ 5 files changed, 16 insertions(+)
 
-[Severity: Low]
-Does this also hide the first timeout, the one that triggers the state
-change? The comment says only follow-on failures are suppressed.
 
-mana_hwc_check_deadlines() sets HWC_TIMED_OUT before the sender whose
-deadline expired returns -ETIMEDOUT. That error then reaches callers
-such as mana_gd_disable_queue(), mana_gd_destroy_dma_region(),
-mana_gd_deregister_device() or mana_gd_destroy_eq(). By then
-mana_need_log() sees a non-READY state, so their dev_err() is skipped.
-
-This patch also removes the "Command 0x%x timed out: %u ms" message
-from mana_hwc_send_request(). The only log left is:
-
-    dev_err(hwc->dev, "HWC request %u timed out\n", i);
-
-It prints a slot index rather than the opcode. Before this patch the
-first timeout always logged the command. Could the opcode of the command
-that timed out still be logged somewhere?
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> index a98e58b83f9c7..cf1b9c75b10e2 100644
-> --- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> +++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> @@ -6,61 +6,103 @@
-
-[ ... ]
-
-> -static void mana_hwc_put_msg_index(struct hw_channel_context *hwc, u16 msg_id)
-> +static void mana_hwc_fail_pending(struct hw_channel_context *hwc, int result)
->  {
->  	struct gdma_resource *r = &hwc->inflight_msg_res;
-> -	unsigned long flags;
-> -
-> -	spin_lock_irqsave(&r->lock, flags);
-> -	bitmap_clear(hwc->inflight_msg_res.map, msg_id, 1);
-> -	spin_unlock_irqrestore(&r->lock, flags);
-> +	unsigned int i;
-> +
-> +	lockdep_assert_held(&r->lock);
-> +	for_each_set_bit(i, r->map, r->size) {
-> +		struct hwc_caller_ctx *ctx = &hwc->caller_ctx[i];
-> +
-> +		/* Retirement also invalidates a reply not yet consumed. An
-> +		 * ordinary stop has no such guarantee: keep a completed reply.
-> +		 */
-> +		if (!ctx->sender)
-> +			continue;
-> +		if (ctx->error != -EINPROGRESS && result != HWC_DMA_DRAINED)
-> +			continue;
-> +		ctx->error = result;
-> +		complete(&ctx->comp_event);
-> +	}
-> +}
-
-[Severity: Medium]
-Can this throw away a reply the PF has already sent?
-
-When result is HWC_DMA_DRAINED, the -EINPROGRESS check is skipped. A
-slot whose reply has arrived and been stored (ctx->error == 0 and
-ctx->reply set), but not yet consumed by its sender, gets overwritten.
-mana_hwc_wait_for_response() then skips the memcpy into resp. The
-caller gets -ETIMEDOUT, or 0 for a teardown request even if the PF
-returned a failure status.
-
-The commit message only says "Unanswered commands have no effect". An
-answered CREATE_DMA_REGION, CREATE_MR or CREATE_PD did take effect on
-the PF.
-
-Would its handle be lost, leaving an orphaned PF object while the
-caller's error path frees the backing gmi buffer or umem?
-
-At this commit the bootstrap depth is 1, so a batch holds one entry and
-this cannot trigger. The next patch in the series, "net: mana: use the
-reported HWC queue depth", allows batches larger than one, and this
-logic is unchanged at the end of the series.
-
-The sequence would be:
-
-  1. Command A is answered and its reply is stored.
-  2. Command B's deadline expires before A's sender takes r->lock again.
-
-[ ... ]
-
-> @@ -86,44 +128,60 @@ static int mana_hwc_post_rx_wqe(const struct hwc_wq *hwc_rxq,
-
-[ ... ]
-
->  static void mana_hwc_handle_resp(struct hw_channel_context *hwc, u32 resp_len,
->  				 struct hwc_work_request *rx_req, u16 msg_id)
->  {
-> -	const struct gdma_resp_hdr *resp_msg = rx_req->buf_va;
-> +	struct gdma_resource *r = &hwc->inflight_msg_res;
->  	struct hwc_caller_ctx *ctx;
-> -	int err;
->  
-> -	if (!test_bit(msg_id, hwc->inflight_msg_res.map)) {
-> -		dev_err(hwc->dev, "hwc_rx: invalid msg_id = %u\n", msg_id);
-> -		mana_hwc_post_rx_wqe(hwc->rxq, rx_req);
-> -		return;
-> +	spin_lock(&r->lock);
-> +	mana_hwc_check_deadlines(hwc);
-> +	if (msg_id >= r->size || !test_bit(msg_id, r->map)) {
-> +		dev_err_ratelimited(hwc->dev, "Unexpected HWC response ID %u\n",
-> +				    msg_id);
-> +		goto repost;
->  	}
->  
-> -	ctx = hwc->caller_ctx + msg_id;
-> -
-> -	spin_lock(&ctx->lock);
-> -	if (!ctx->output_buf) {
-> -		spin_unlock(&ctx->lock);
-> -		mana_hwc_post_rx_wqe(hwc->rxq, rx_req);
-> -		return;
-> -	}
-> +	ctx = &hwc->caller_ctx[msg_id];
-> +	if (!ctx->pending)
-> +		goto repost;
->  
-> -	err = mana_hwc_verify_resp_msg(ctx, resp_msg, resp_len);
-> -	if (!err) {
-> -		ctx->status_code = resp_msg->status;
-> -		memcpy(ctx->output_buf, resp_msg, resp_len);
-> +	ctx->pending = false;
-> +	if (!ctx->sender) {
-> +		__clear_bit(msg_id, r->map);
-> +		goto repost;
->  	}
-> +	if (ctx->error != -EINPROGRESS)
-> +		goto repost;
-
-[Severity: High]
-Should mana_hwc_check_deadlines() run before the reply in hand has been
-accepted?
-
-The deadline check uses only host jiffies:
-
-    if (time_after_eq(now, ctx->deadline)) {
-        WRITE_ONCE(hwc->state, HWC_TIMED_OUT);
-        mana_hwc_fail_pending(hwc, HWC_DMA_DRAINED);
-
-The deadline is set from the host doorbell write in
-mana_hwc_post_batch(). Suppose the device wrote the reply within its
-window, but the host handled it late (EQ interrupt latency, a
-descheduled vCPU, steal time). This call then marks the channel timed
-out and sets ctx->error. The reply being handled fails the -EINPROGRESS
-check above and is reposted.
-
-mana_hwc_wait_for_response() has the same ordering:
-
-    for (;;) {
-        remaining = mana_hwc_check_deadlines(hwc);
-        if (ctx->error != -EINPROGRESS)
-            break;
-
-A waiter woken by wait_for_completion_timeout() at the deadline can
-declare a timeout while the CQE is already in the ring but not yet
-polled.
-
-In that case the PF never reached its own timeout. By the commit
-message's reasoning, it has not drained DMA or invalidated anything, yet
-the driver treats the generation as drained.
-
-Would non-teardown callers then get -ETIMEDOUT for commands the PF
-executed, for example an answered CREATE_MR whose caller unwinds and
-frees the umem? And would every later teardown request return 0 without
-being posted, unpinning memory behind live PF objects?
-
-HWC_DATA_CFG_HWC_TIMEOUT lets the PF shorten hwc_timeout for later
-batches, so replies landing close to the deadline may not be unusual.
-
-[ ... ]
-
-> @@ -1058,108 +1201,183 @@ static int mana_hwc_response_status(struct hw_channel_context *hwc,
-
-[ ... ]
-
-> +	remaining = mana_hwc_check_deadlines(hwc);
-> +	if (hwc->state == HWC_READY)
-> +		return remaining;
->  
-> -	tx_wr->msg_size = req_len;
-> -	command = req_msg->req.msg_type;
-> +	sub->err = hwc->state == HWC_TIMED_OUT ? HWC_DMA_DRAINED : -ENODEV;
-> +	list_del_init(&sub->entry);
-> +	return 0;
-> +}
-
-[ ... ]
-
-> +	finish_wait(&hwc->admission_waitq, &wait);
-> +	err = sub.err;
-> +	if (!err)
-> +		err = mana_hwc_wait_for_response(hwc, sub.id, hdr->req.msg_type,
-> +						 resp_len, resp);
-> +
-> +	if (err == HWC_DMA_DRAINED)
-> +		return teardown ? 0 : -ETIMEDOUT;
-> +	return err;
->  }
-
-[Severity: High]
-Can this report a DESTROY_MR, DESTROY_DM or DESTROY_PD as successful
-when the PF never received it?
-
-Once mana_hwc_check_deadlines() moves the channel to HWC_TIMED_OUT,
-mana_hwc_admit() gives every queued or new submission HWC_DMA_DRAINED
-without staging it on the SQ. For teardown requests that turns into 0
-here. So mana_ib_gd_destroy_mr(), mana_ib_gd_destroy_dm() and
-mana_gd_destroy_pd() report success for a destroy that was never
-posted.
-
-The callers then release memory the device can still reach:
-
-drivers/infiniband/hw/mana/mr.c:mana_ib_dereg_mr() {
-    ...
-	err = mana_ib_gd_destroy_mr(dev, mr->mr_handle);
-	if (err)
-		return err;
-
-	if (mr->umem)
-		ib_umem_release(mr->umem);
-    ...
-}
-
-drivers/infiniband/hw/mana/mr.c:mana_ib_dealloc_dm() {
-    ...
-	err = mana_ib_gd_destroy_dm(dev, dm);
-	if (err)
-		return err;
-
-	kfree(dm);
-    ...
-}
-
-mana_ib_dealloc_mw() also goes through mana_ib_gd_destroy_mr().
-
-One reachable path starts with any HWC response timeout followed by
-reset recovery. For example, mana_gf_stats_work_handler() sees
--ETIMEDOUT and schedules GDMA_EQE_HWC_RESET_REQUEST. Recovery then runs
-mana_rdma_remove()->ib_unregister_device()->mana_ib_dereg_mr().
-
-Before this patch a timed-out destroy returned an error and the pages
-stayed pinned.
-
-The only justification in the commit message is:
-
-  "On normal response timeout the PF drains old client DMA and
-  invalidates outstanding commands."
-
-Even taken as given, that covers in-flight DMA and outstanding commands.
-Does it also cover MR, DM or PD objects that were created and
-acknowledged earlier, and whose DESTROY was never posted?
-
-The HWC teardown path in this same patch does not seem to rely on such
-a guarantee. It keeps the HWC buffers mapped until DESTROY_HWC is
-acknowledged. It also still expects late replies after HWC_TIMED_OUT,
-through the pending and refill_needed tracking.
-
-Is there a PF specification that could be cited for this? If not,
-could teardown requests that were never posted keep returning an error?
-
+base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/hwc-v12.91ec3eff9cb647d5bc5cc932b3c6f60c.0%40linux.microsoft.com
+2.53.0
+
