@@ -1,87 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795884726;
-	b=NYOnNNZLZg/skc0fTvds3D9oJwJBnuM0o1/RwWpGLA2G6WqDQ/mpAajcZsRshRsONV4B
-	 n+Tfil2ZL0cATJCFZL9YUIgQiO+nPnLHC6EWXOT4YQqX6GtmWiX0akZHahIcik1ZIr72k
-	 ABY2jD2EcHKife3zOdiPnC/tMCw10017eM4wRqqQQOJs4vzyPshiccecdR8FgavKUNX3/
-	 77mZ9Hg12nlV4Nq4dC/BV5an1TRs2PW64sPtE6oaOy8+nY2v8hwFesEwpMXy2VouenJJA
-	 0uBQIvsZ7DUg4hNYYIX5YuQigLaTVo27tZ3WEQaEeLmJRYSiMOVJKGUZrc6xEXUpAKA==
+	b=vsiu46TNZ19OAtSNxHX2eTW+0kY/5cNQLAjKCnf9VUmAVIW+brtayenigT8FC6eC4P0a
+	 PtAoaSeZldjkQD1LKNoeRnqy8EVbMMhW1xhct8y8ulEjPw0WU/0Aqr2+kMzCmi3aav219
+	 wxFhfwVpm4AdIhkKHvPcPPDk5rwptGBZ0w+iRxi8/jtnv1femFOWyn0gFWo3sAgOx2FiV
+	 5Beuy9lQDwpxPiSfhedZJvDuXTZsXnAJwF7mitjIgE1/DHhQW8upYDXch41JoaBNSCrXq
+	 dHPscpWnj3otvyzJ+wZrQUzLUp44+8mz4xpRapTW8fKjpaVNzmHGUs8pz1fXYFRPVwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795884726;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V56w7wMavbydLwToobqRbdRknwC+tiNiRclQamsepb0=;
-	b=Ak4tnDDcFJZoZnA+Yfw4FWOUnSr8aApRKYS13+eU93uIYiRFrTg3ux2FgxteuQHPK931
-	 KBRuGDmyUEYBbBk+V420CdQ2p0V68jfaQMtK2tebuDLBfjp5lELXWxZDNTD59HNSend4/
-	 SJ/uZHkJexxu0aPLCT9+niufos3J4aH86zMMPRdM16SirUDZT22iCrw0PFr+WcrnsW0h+
-	 tCNIQdgU1vBVUFSwN6UM/2qf1XrZMh/aLGy5iXBRDLD0EOCM2d0Juo1EmStiks76LzR26
-	 02RHiWCaFVVq3oIyLVXmspBFjlWxvy9uv3oIQaM4H6iOPSJns9iO30R4jPP+23vkojg==
+	bh=kyDFnq0CPRRfly838IKxORSianTXXRQU+qT3OdoTSLU=;
+	b=EUO7jFAs/0RWXxvH8nedeKYWnYGrDAuUvC9gSiPgADFcknOr9EUqPaJ9RnoqHpii1szm
+	 yABW4/s7SUDgkSxPUgCreGx76a2a5TnzQAdfKQLaITYq+SR+Y9NyrwCl7xRP0ZiQApd1y
+	 M5SdrtzeuN7j5XCchUOsjdnUorab+Kl2QRFwzr4Jr3nOsjdGJUtBszfl3XP2zKxwpOUfz
+	 EdHbKtHwPnKiEg/6p8agP65FCQXzkis4MiiPUM+cw1G+j+mM+Hzl457HuEhBOUakvafJT
+	 i7WkwP9rg9R/q39nFMIQnNmbbHJg0LWKNSUDglo24XlBYJEbjo//I/386fzhtRX8Rfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sh0tZ5+T;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MV9n+Mmm;
 	arc=none smtp.remote-ip=209.85.218.44
 Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F483606A335
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:52:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F483606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09133606A32E
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09133606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sh0tZ5+T
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c40e30c26a4so1791653066b.0
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 08:52:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MV9n+Mmm
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c50933bdf4bso1703912966b.1
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 08:52:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795884725; x=1796489525; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1795884724; x=1796489524; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V56w7wMavbydLwToobqRbdRknwC+tiNiRclQamsepb0=;
-        b=sh0tZ5+TuxHJHbm7BXCSs6h3bgEj1kKGYSz8Y7J6QW5Y3lcAiFBYtZxGESrlIzKJ1T
-         9MIafGTnK/YoSGgqA28kqWvBrNCDK4ZTzF9cLmPWvkTs4CT8aS3YJJuE7nMLUMUHkvme
-         dgkbAy/Avl44czUVqraOWWfGy/P4kGPntrriWaFL6ULPeK/a0DS0Q9qwKWJJp13eynco
-         FfiI2aAOM4Nqea1gKYqctpfOLjTN5UkNixPtvpV0u6MM9UmtMCJ25JmsUCHcJTcW2FHv
-         ajJM68WPDqWbthI2hV+e/m0PHoPUX+R7BmqdrkSdac9hhL9VmyhjPT6oJAfziLOfkoQh
-         0R3w==
+        bh=kyDFnq0CPRRfly838IKxORSianTXXRQU+qT3OdoTSLU=;
+        b=MV9n+MmmCXitFrfZXz/C1+4tKne2YusZW4CtjPNRsh8JXYC+cyzzBnNjIImoAUUyi2
+         m2GP7qREGd8MgwiIN9hDJ0aYz/4tEqXR7W7uqwTBv5ScouAZW5ZX0kBaMkXtb6UoYf8m
+         GVnFJwoEJD7RTNIKB2cb2uheFY2jjbHsOyA4gM/i0u8jE0PxWoMN7XpkZLDP8HGZn7tb
+         Ltm5QzfmaJn2DDD3Hgty7Em4lzkwXEFzUiuC/0v1J4t/aE4l/FvyOrEfLkRNRcEn5Op6
+         FVwQWW7ul6w2Fy6I1EWA959dFGqfnz0j80UaTLZjy3FE5RcZk23/4ZY5VI+BeHp9kDi5
+         MsSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795884725; x=1796489525;
+        d=1e100.net; s=20260707; t=1795884724; x=1796489524;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V56w7wMavbydLwToobqRbdRknwC+tiNiRclQamsepb0=;
-        b=t0RcvDyklcvSZLllpDI1pQtmeCzr8f1yIc7UdRP1BEjsarQXLtzjLvsLedO1eDJ6Wn
-         3ybD2cxK0fRn9RH2/hXvdmoTjGteHWoib8Qv5N8iy/qGi+idOU4IIKRyLWQ0+V9kaVka
-         FeJHvhSmzWZP4GiZr9SfZmQmtcOHLccLhxY5c0uSl+0qdrDjmaEsBY5qo8YtwKdI53Cd
-         jiuBTyQ5+s9R7SJkExaL6XUtp5MLafQPNosTLjh74R9a5a+63tIVoAQ3Hw2zr6Z+pZT6
-         D0DO8jjtnBRY+8QHSbvPydRDEGW4OZmdl04kU9dg2wlIVx8QpS65k9hUSnCCJMUjPuJw
-         5f7Q==
-X-Forwarded-Encrypted: i=1; AL+hErF4ardQxi+GcMx+WkMu1NQg2iEmiPO7bfbFLGhZc2Y7JINlHBkiTPL2n+WYsXyjuPnXeAa9mpk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+pgwxCkShp8bjlvDSLqRl4Aya6pqa/badCmyPNGFEVPcK9JScq
-	bFr4YKDKmKBXMrlk/sq1CGFfHWAojmjJFuT+8gM1yYUnCUAi7Mt31aVZwchDCy3sDQ==
-X-Gm-Gg: AZFdTZdFIB0m/5dlioQKRCUs16aAtzs6ndzsTJQm7k06NF3Cz1Uy2QMw/7BSdAS8ZP8
-	Zv+6fMSdGP41F81+ln1alJQf1cGgyg61dv6yYSLjXYKrSIFkzH4amScuPxWtwA9qx2Zc5XYTqVz
-	WHuHBmg8dM9dYZ+ALn+awHz1mYgZdd01tcg2mrxHfNLNGCIHFHBWwX4WOutwlgptc7mKBppWxl8
-	AzNPPFM2QQ5BrXrknCuyG/C7t5SQVxjMSYzOvZ3aWphGqH8o4grQJyngI6j2lm8BRc+mkxqHPhS
-	JUs+RUWgv8DaRVT4qaFdD1Yy/JT1/8K1C/qD1K59H5aGmvKqNNW3ZoQ9R2rxKw7C3oEcJFnIpXR
-	sVRchcEZVeyJk9pPfsMfkVf0h46hptC0N8bplsC9rwUbZxJkzPOSX77AEdym4oOM/pK7DD2xT8y
-	uv5vRwXnIM4UGfkCJwA49B9vPWMhRFV6X7yBQeZvxHPJxHNbfqclEYBGsqu0pZ7SmamCedwN3l6
-	LVnZdSfySa3R8b3uQsQ3dj2MmaDztnYb/7CBcLBHEv2B0CUKkY7ZGkyrsDRK3oGeE8gKGoP2rpU
-	nZ6LTrB7qZl0kn/1Q0QabxckL1Z2ZEF36chI7kfcmvtiTmgqnrE3Vg5y9YXUeeNL9e3sBgHcasO
-	Ybtr0jaXzUbooDjHF9U3uNZMU+pWK2uyTf66NuZ19LsZovOdExVFqJRPcvn9NNtt99Qi3dgB2pe
-	3WpF1fpvYAIO8sneRW8T9wJNczd3Amk8+2mrxUiUy3zvilJpDii5gSP9kfio7OxTBJiXek8r3tN
-	IX4bGlJmzfkzkX/6pZJxB0ywpZYgil5ryj/RARvV/zHhtFN0sV9FAL9z+qcnIJVHWDSAhlRF7YE
-	oqh028awpdgfJA==
-X-Received: by 2002:a17:907:c0a:b0:c51:5589:31dd with SMTP id a640c23a62f3a-c5155898474mr2079891366b.22.1795884724884;
-        Sat, 28 Nov 2026 08:52:04 -0800 (PST)
+        bh=kyDFnq0CPRRfly838IKxORSianTXXRQU+qT3OdoTSLU=;
+        b=0C23IfHFe2c/B0849p+zpjQW4d5OSRF9D+hA5z2JhmEL59jBbjIydVZGc2HvhTEpHC
+         O+YI/XkFlm6h0pwp5s/PQLh8I1TMd4Fn7L4UdXCL9Uy+e9z7bwckgoy7/YcvzsDdOy4D
+         lUHeY6yXdR/sTzbxCN2A3gYe8sOJSAaRJxCRhd/AcPetTTh7PoQsIe6R0bDjqTXj6DD9
+         2FlQ/+TRBDv3/szgJFhMjoAJv1pyfTCv35bfanyQ+rxN6/mR3eR9d0wUcq7sd2ti+Kik
+         T+d4/rVf033Taq+UXpSCmvhibA1/Xli96FEN9Daz3SpmAUMfKub0C7tz5lUoxENs6WPa
+         sysg==
+X-Forwarded-Encrypted: i=1; AL+hErGWBQDli+GOWmyiXsPcdPowFl8eWGY7dxUQKo9NJZB4fyym6RsuCqQGaeQr7D4SqHAOK41nG/4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9qkyDxgwbX8h45oKt78DQC/eTU8JS01a+gLWIbhIOsCc4Meqs/
+	kQ09mPNc0Xs5QxhxYn3znrZ5goS9vqCbJTNvqUQKNG4XRJYGPEQH7XAeJcrqwaBCug==
+X-Gm-Gg: AZFdTZeWmAvwpb4oQDqeYUbZqggWiqWuTce9v9WpNCzpbwhTRCkT5MP3xGAhYy0PUtC
+	2yV1gnNI1/nnVnj3MlJFX+4zU6X9X022W1XCk+NZByyyofLK4I+qpptcNqoVqFugq/znKl6pwu3
+	GOwCWUP1PSEHORHP7KzGnHluUKpvbufWMs1Ign6bJ1bPdD6el0Rrc8mGbQ3CbPTvlG0703fgosL
+	+684pfSDcBZFFganKV58Byh/S7y0RnI/CDqchWuBxD8BspIcdqmLFKzgZLQOQv4t80Ej6Cw6LpG
+	rM5gsqtgRExir9sd5ZufgA8n3dzu6QwQ7foNarTjA5h6uJeDFLZAHJWZFz0In6CqY+qZdN/vpNJ
+	BT+gRyycvv9NJZRMxK1vvVAM6xoPN04zBa2UcKwWjx6F0duJ62+BPpDbBxVERscFld4EdZP2QY2
+	8Ne0kpm2oJyZTf9f8ZKRyid7fUhNkEC5MGUpSvY63xexJs5XChSYH3bwcsecNOYdqPiotx2ZeoP
+	i88t0MM5be7hvmGWRHiH7lHcb7Kemd65G1Z2FRN7n9E4WvcmR4NQCQlxyuC/LmrLEvyWh7g7nQ3
+	o4vByzYS4p84A7Qxc9N6Cj/cFwdFsHPG773GSG64veB9cR8ZseFtOqKHcXjbHFrSdTjvitJE8/0
+	/6/lDyIq/tpNZNAqug44H0zafVgJkQ+GvWKpvCrsTHhzVYZaDs7uBkLuTxPo/fnujZTeX+lajIY
+	N+hwJ/m3pgagYoD2DqWHqdmxbCbUKwU6C9jGJzt21i7zPQ92e4vhscuZh5aVJVjiH89ocbDLt7D
+	yNXobGQ+qLeljClAcqmKbp464+P2vaFlaTp27wAl95YHzDepqnWXtbv2lnvgxpqYgdWEgDTX+/Y
+	aCrmD3ZZNUG+AK4ei7NQe0HZEshxUQJuRiA=
+X-Received: by 2002:a17:907:3dac:b0:c51:9b3f:454 with SMTP id a640c23a62f3a-c519b3f096bmr1145916466b.18.1795884723862;
+        Sat, 28 Nov 2026 08:52:03 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
         by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea3537sm954627766b.36.2026.11.28.08.52.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:52:04 -0800 (PST)
+        Sat, 28 Nov 2026 08:52:03 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Vladimir Oltean <olteanv@gmail.com>,
@@ -100,9 +100,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Daniel Golle <daniel@makrotopia.org>,
 	Russell King <linux@armlinux.org.uk>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net 2/6] net: dsa: tag_sja1105, tag_vsc73xx_8021q: read the bridge once in xmit
-Date: Sat, 28 Nov 2026 17:52:01 +0100
-Message-ID: <20261128165206.3248835-3-julius@bairaktaris.de>
+Subject: [PATCH net 1/6] net: dsa: free struct dsa_bridge after an RCU grace period
+Date: Sat, 28 Nov 2026 17:52:00 +0100
+Message-ID: <20261128165206.3248835-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261128165206.3248835-1-julius@bairaktaris.de>
 References: <20261128165206.3248835-1-julius@bairaktaris.de>
@@ -117,123 +117,168 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A frame received on a port that offloads a bridge carries
-offload_fwd_mark (dsa_default_offload_fwd_mark()). A tc mirred redirect
-or mirror, or an nft netdev fwd or dup, from that port to a standalone
-port of the same switch keeps the mark, and vsc73xx_xmit() and
-sja1105_imprecise_xmit() then look up the bridge of the standalone port:
-dsa_port_bridge_dev_get() returns NULL and br_vlan_enabled() dereferences
-it, in softirq, for every such frame. The same happens when a port leaves
-its bridge while a frame that the bridge marked is still queued for it.
-Both taggers also read dp->bridge twice, once for the device and once
-for the number.
+A tagger that offloads TX forwarding reads dp->bridge from its xmit
+function, in an RCU read-side critical section with BH disabled, to find
+the bridge number of a frame that the bridge marked with
+offload_fwd_mark; the receive path reads it as well
+(dsa_tag_8021q_find_port_by_vbid()). dsa_port_bridge_destroy() clears
+dp->bridge under rtnl_lock and frees the structure with kfree() once the
+last port has left. A frame that was marked before the leave can still
+be on its way through the tagger at that point, and the tagger then
+dereferences freed memory. dsa_port_bridge_dev_get() and
+dsa_port_bridge_num_get() read the pointer twice, so a concurrent leave
+also turns their NULL test into a NULL dereference.
 
-Read dp->bridge once. When the port is not in a bridge, it is a
-standalone port, so send the frame in its standalone VLAN, to the port
-alone, with the PCP of its TX queue, as for a frame without
-offload_fwd_mark.
+Free the structure with kfree_rcu(), publish dp->bridge with
+smp_store_release() and clear it with WRITE_ONCE(), and read it with
+READ_ONCE() in the datapath: in both helpers, once each, and in
+dsa_find_designated_bridge_port_by_vid(), dsa_default_offload_fwd_mark()
+and dsa_tag_8021q_find_port_by_vbid(), which uses the bridge it read for
+the number as well.
 
-Both drivers are fixed in one commit because they share the mechanism.
+Found by an LLM review (Claude).
 
-Found by an LLM review (Claude), and reproduced in QEMU with dsa_loop.
-
-Fixes: b6ad86e6ad6c ("net: dsa: sja1105: add bridge TX data plane offload based on tag_8021q")
-Fixes: 6c87e1a47928 ("net: dsa: vsc73xx: introduce tag 8021q for vsc73xx")
+Fixes: d3eed0e57d5d ("net: dsa: keep the bridge_dev and bridge_num as part of the same structure")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- net/dsa/tag_sja1105.c       | 21 ++++++++++++++-------
- net/dsa/tag_vsc73xx_8021q.c | 14 +++++++++-----
- 2 files changed, 23 insertions(+), 12 deletions(-)
+ include/net/dsa.h   | 14 ++++++++++++--
+ net/dsa/port.c      | 11 +++++++----
+ net/dsa/tag.h       |  4 ++--
+ net/dsa/tag_8021q.c |  6 ++++--
+ 4 files changed, 25 insertions(+), 10 deletions(-)
 
-diff --git a/net/dsa/tag_sja1105.c b/net/dsa/tag_sja1105.c
-index bfe1f746f55..6c267a2a232 100644
---- a/net/dsa/tag_sja1105.c
-+++ b/net/dsa/tag_sja1105.c
-@@ -209,27 +209,34 @@ static u16 sja1105_xmit_tpid(struct dsa_port *dp)
- }
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index 5d12191b6f6..1076439e838 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -242,6 +242,7 @@ struct dsa_bridge {
+ 	unsigned int num;
+ 	bool tx_fwd_offload;
+ 	refcount_t refcount;
++	struct rcu_head rcu;
+ };
  
- static struct sk_buff *sja1105_imprecise_xmit(struct sk_buff *skb,
--					      struct net_device *netdev)
-+					      struct net_device *netdev, u8 pcp)
- {
- 	struct dsa_port *dp = dsa_user_to_port(netdev);
--	unsigned int bridge_num = dsa_port_bridge_num_get(dp);
--	struct net_device *br = dsa_port_bridge_dev_get(dp);
-+	const struct dsa_bridge *bridge = READ_ONCE(dp->bridge);
- 	u16 tx_vid;
+ struct dsa_port {
+@@ -302,6 +303,11 @@ struct dsa_port {
+ 	struct device_node	*dn;
+ 	unsigned int		ageing_time;
  
-+	/* The bridge marked the frame, then the port left it: the port is
-+	 * standalone now, send the frame to it alone.
++	/* Written under rtnl_lock. The datapath reads it once, with
++	 * READ_ONCE(), in an RCU read-side critical section: the port can
++	 * leave its bridge while a frame is on its way through the tagger,
++	 * and the structure is freed only after a grace period.
 +	 */
-+	if (unlikely(!bridge))
-+		return dsa_8021q_xmit(skb, netdev, sja1105_xmit_tpid(dp),
-+				      (pcp << VLAN_PRIO_SHIFT) |
-+				      dsa_tag_8021q_standalone_vid(dp));
+ 	struct dsa_bridge	*bridge;
+ 	struct devlink_port	devlink_port;
+ 	struct phylink		*pl;
+@@ -772,12 +778,16 @@ struct net_device *dsa_port_to_bridge_port(const struct dsa_port *dp)
+ static inline struct net_device *
+ dsa_port_bridge_dev_get(const struct dsa_port *dp)
+ {
+-	return dp->bridge ? dp->bridge->dev : NULL;
++	const struct dsa_bridge *bridge = READ_ONCE(dp->bridge);
 +
- 	/* If the port is under a VLAN-aware bridge, just slide the
- 	 * VLAN-tagged packet into the FDB and hope for the best.
- 	 * This works because we support a single VLAN-aware bridge
- 	 * across the entire dst, and its VLANs cannot be shared with
- 	 * any standalone port.
- 	 */
--	if (br_vlan_enabled(br))
-+	if (br_vlan_enabled(bridge->dev))
- 		return skb;
- 
- 	/* If the port is under a VLAN-unaware bridge, use an imprecise
- 	 * TX VLAN that targets the bridge's entire broadcast domain,
- 	 * instead of just the specific port.
- 	 */
--	tx_vid = dsa_tag_8021q_bridge_vid(bridge_num);
-+	tx_vid = dsa_tag_8021q_bridge_vid(bridge->num);
- 
- 	return dsa_8021q_xmit(skb, netdev, sja1105_xmit_tpid(dp), tx_vid);
++	return bridge ? bridge->dev : NULL;
  }
-@@ -273,7 +280,7 @@ static struct sk_buff *sja1105_xmit(struct sk_buff *skb,
- 	u16 tx_vid = dsa_tag_8021q_standalone_vid(dp);
  
- 	if (skb->offload_fwd_mark)
--		return sja1105_imprecise_xmit(skb, netdev);
-+		return sja1105_imprecise_xmit(skb, netdev, pcp);
+ static inline unsigned int dsa_port_bridge_num_get(struct dsa_port *dp)
+ {
+-	return dp->bridge ? dp->bridge->num : 0;
++	const struct dsa_bridge *bridge = READ_ONCE(dp->bridge);
++
++	return bridge ? bridge->num : 0;
+ }
  
- 	/* Transmitting management traffic does not rely upon switch tagging,
- 	 * but instead SPI-installed management routes. Part 2 of this
-@@ -304,7 +311,7 @@ static struct sk_buff *sja1110_xmit(struct sk_buff *skb,
- 	int trailer_pos;
- 
- 	if (skb->offload_fwd_mark)
--		return sja1105_imprecise_xmit(skb, netdev);
-+		return sja1105_imprecise_xmit(skb, netdev, pcp);
- 
- 	/* Transmitting control packets is done using in-band control
- 	 * extensions, while data packets are transmitted using
-diff --git a/net/dsa/tag_vsc73xx_8021q.c b/net/dsa/tag_vsc73xx_8021q.c
-index f4736a1a7a0..d65e5ddaa8c 100644
---- a/net/dsa/tag_vsc73xx_8021q.c
-+++ b/net/dsa/tag_vsc73xx_8021q.c
-@@ -17,13 +17,17 @@ vsc73xx_xmit(struct sk_buff *skb, struct net_device *netdev)
- 	u8 pcp;
- 
- 	if (skb->offload_fwd_mark) {
--		unsigned int bridge_num = dsa_port_bridge_num_get(dp);
--		struct net_device *br = dsa_port_bridge_dev_get(dp);
-+		const struct dsa_bridge *bridge = READ_ONCE(dp->bridge);
- 
--		if (br_vlan_enabled(br))
--			return skb;
-+		/* The port may have left the bridge since the bridge marked
-+		 * the frame: then it goes to the port alone.
-+		 */
-+		if (bridge) {
-+			if (br_vlan_enabled(bridge->dev))
-+				return skb;
- 
--		tx_vid = dsa_tag_8021q_bridge_vid(bridge_num);
-+			tx_vid = dsa_tag_8021q_bridge_vid(bridge->num);
-+		}
+ static inline bool dsa_port_bridge_same(const struct dsa_port *a,
+diff --git a/net/dsa/port.c b/net/dsa/port.c
+index 1f5536c0dff..997e68cd215 100644
+--- a/net/dsa/port.c
++++ b/net/dsa/port.c
+@@ -427,7 +427,8 @@ static int dsa_port_bridge_create(struct dsa_port *dp,
+ 	bridge = dsa_tree_bridge_find(ds->dst, br);
+ 	if (bridge) {
+ 		refcount_inc(&bridge->refcount);
+-		dp->bridge = bridge;
++		/* Pairs with the READ_ONCE() of the datapath */
++		smp_store_release(&dp->bridge, bridge);
+ 		return 0;
  	}
  
- 	pcp = netdev_txq_to_tc(netdev, queue_mapping);
+@@ -447,7 +448,8 @@ static int dsa_port_bridge_create(struct dsa_port *dp,
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	dp->bridge = bridge;
++	/* Pairs with the READ_ONCE() of the datapath */
++	smp_store_release(&dp->bridge, bridge);
+ 
+ 	return 0;
+ }
+@@ -457,7 +459,7 @@ static void dsa_port_bridge_destroy(struct dsa_port *dp,
+ {
+ 	struct dsa_bridge *bridge = dp->bridge;
+ 
+-	dp->bridge = NULL;
++	WRITE_ONCE(dp->bridge, NULL);
+ 
+ 	if (!refcount_dec_and_test(&bridge->refcount))
+ 		return;
+@@ -465,7 +467,8 @@ static void dsa_port_bridge_destroy(struct dsa_port *dp,
+ 	if (bridge->num)
+ 		dsa_bridge_num_put(br, bridge->num);
+ 
+-	kfree(bridge);
++	/* The datapath may still hold the pointer it read from dp->bridge */
++	kfree_rcu(bridge, rcu);
+ }
+ 
+ static bool dsa_port_supports_mst(struct dsa_port *dp)
+diff --git a/net/dsa/tag.h b/net/dsa/tag.h
+index cf52283fe9d..0e1be1da453 100644
+--- a/net/dsa/tag.h
++++ b/net/dsa/tag.h
+@@ -201,7 +201,7 @@ dsa_find_designated_bridge_port_by_vid(struct net_device *conduit, u16 vid)
+ 		if (dp->type != DSA_PORT_TYPE_USER)
+ 			continue;
+ 
+-		if (!dp->bridge)
++		if (!READ_ONCE(dp->bridge))
+ 			continue;
+ 
+ 		if (dp->stp_state != BR_STATE_LEARNING &&
+@@ -238,7 +238,7 @@ static inline void dsa_default_offload_fwd_mark(struct sk_buff *skb)
+ {
+ 	struct dsa_port *dp = dsa_user_to_port(skb->dev);
+ 
+-	skb->offload_fwd_mark = !!(dp->bridge);
++	skb->offload_fwd_mark = !!READ_ONCE(dp->bridge);
+ }
+ 
+ /* Helper for removing DSA header tags from packets in the RX path.
+diff --git a/net/dsa/tag_8021q.c b/net/dsa/tag_8021q.c
+index f91646e6024..ac9ba1ee04f 100644
+--- a/net/dsa/tag_8021q.c
++++ b/net/dsa/tag_8021q.c
+@@ -482,7 +482,9 @@ dsa_tag_8021q_find_port_by_vbid(struct net_device *conduit, int vbid)
+ 		return NULL;
+ 
+ 	dsa_tree_for_each_user_port(dp, dst) {
+-		if (!dp->bridge)
++		const struct dsa_bridge *bridge = READ_ONCE(dp->bridge);
++
++		if (!bridge)
+ 			continue;
+ 
+ 		if (dp->stp_state != BR_STATE_LEARNING &&
+@@ -492,7 +494,7 @@ dsa_tag_8021q_find_port_by_vbid(struct net_device *conduit, int vbid)
+ 		if (dp->cpu_dp != cpu_dp)
+ 			continue;
+ 
+-		if (dsa_port_bridge_num_get(dp) == vbid)
++		if (bridge->num == vbid)
+ 			return dp->user;
+ 	}
+ 
 -- 
 2.53.0
 
