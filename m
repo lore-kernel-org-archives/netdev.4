@@ -1,142 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795878428;
-	b=I9IDwkivY/bXpTmcHQn2l+5LNNRcA9nEQRzQ0vXbG30C7A2TiW+YK0/Gt0ZVBBu21s0f
-	 0L58SKycW9wmxt2LA4Pcx8Z+6np1hzvenItTd7tEvefFe9jCUIaFykg1KUVF+HJ6KlL5G
-	 cbRhwBKPsSpRV2QeZdLxqAk8Q6hTyqkM4HpMqWRsB5Big37k+M4F8w/Na6yQzCZ4iK8+n
-	 YTlNroBj+/kIdCUPzdcR+amml+JiSL/RjK+MsRDFu4HRjl5qNJYgi+lLS+kknunhfGCvX
-	 s2docj7HCKk+YwNaMLItS0Xhwdl95/3Qsx2We4A2Aa05PADcEyr5FfXfi7CkbsQ++Ww==
+	t=1795878519;
+	b=LdYpCWMXy456Z1Wt+lu1z3tz1cwTAEfXo6nnkpy9X7yRlqfhUfVBK0KO5D1YcJYp1Eoi
+	 WmVrmdPI/s8y+5HQmNLj3C16uUPvpDSrDIpWqQsnLzG447DSd27s5MduCCgaDrluxPr+U
+	 HJztSeCaEyyDOpsmU1tFgKLZ88rwK9NPkEdhOEyH5C9gXf6r4NO65qdWtnY/u2rl/ld/A
+	 J1cuRIZFkNoFpQUQ3g9X4pw2psoGJwPvxE27DFQGew7FNcFnmVUcg9vIkFQLC0iXz+xll
+	 62FZLld+GMNThJ1PoFmm+eTzy3d/G4xjN9MFdhr6NV32DOYnQryksG38Sgd099Ustcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795878428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
-	b=wnLgBqnL3mFvZIZpwRo5+A1aXkHmCnXumxXqZiHFRSBmnWom8NGmnU2hT1018PEviDgA
-	 JyfJrgTuiyjchnkLKq6oJmbQaekck5k2ehNgwfUauFUJZtxFrgESlP0mVGdZNWhyrU5I+
-	 3DY48nLbNnwzOnPohxSHVhMZueiwXLbOFQy5cYnCQ4wiPCiL++povRaOJvimBBFMrmKPA
-	 UGW/w97m6I2x6pKfx919hFMf+H05n7Xh5if1WXJFh3NoFcgNkYdAtS00/c4WIukJu5wRi
-	 Kh4mmZ3g8jm0uREPvIgoK+XhDX/wYk94nVHoHH1Oi1mpPwn6B7lvAbZWH1o6C8yAJEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795878519;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=KByFkq80/W8HwWeYva3/faNNZPdr67a+Zot4Kn/R/l0=;
+	b=RHZr+T6wtNaBZxGiJULFtPAT3HKw4iNKzleU/vh4SnWIwMKr4W1fiN6oHM5ATai35UB3
+	 27bL4wqdzwxtjPmGEmYdrayr+IUXd6nvzHvD2cgbMaEZiFyidVsBx0jbUJpslDoe9TGkb
+	 GXIwftWpuvHAUMfrNLno01tm7IEM7RHpBh3UcSP7b9fV8856mK49q641vI5BHpqY9l8tT
+	 4S4SXkg/gXnGiYDL8vqcHJV55mdvn/dRC8j3IjOb6sTtnx1H4RlwEnXSsJ8nuKuN8DL54
+	 tMCzQUEap8VcFVqfLXE34KyJZYAm4L0yqegUhaad9thOD3/2enxsU4ZvHlgsvmjScSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aDiuxX8W;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwkaxziH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45CD606A326
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 15:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C45CD606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEFA606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 15:08:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aDiuxX8W
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5188e4980fso585782066b.2
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 07:07:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795878426; x=1796483226; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
-        b=aDiuxX8W2+gteVCIUPG/FgvvNkM7Mmoj0rNnHSgJohxEqQJzvIbLfTx0PT3mHW/Y25
-         TGN/ChZmozRhlPn+B7zhaDuFTbXHvKf42CD6eJwr6loO/mR7PdYlwhxM993dIbsHCZBq
-         kdwmOqCAmLxRKMLOsaMEio51Dne5WhDXBU4hIKxLXALE0iajF2wAnqTIKZRppecVMIZA
-         hk3hpnONDCMiDFfVrV5ikOyIAdz7LZ9HerEyq2PLh2/814ahKeRlAns1VJKX8cJVZtoJ
-         pv1RtKe0VPbq46RR18/HFS16DxTZrxjXRXxKz9cqwX2Se56qKRqwk8Bj4kPX14r8cDt1
-         LWOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795878426; x=1796483226;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
-        b=CZDieAc34tnXvhNaWl8SHVJXWM2ALJ4F0Fd3r8z8W3/9bklaup4CydqqZHxHs5schg
-         R2dHGSSOrng2C4vtCYT0jehxd85XlzYqeu+yWAEJmoTp9Ei3MmBqtkzwuJSoOM38J0RM
-         G3Xv80AKrhA7FBL+ihyYDzIWyFKz1bK4zl9lcBYi0C9/OuloMCbjG32RykhJDZGHzFGn
-         01i8gURbjC1XlCdCKLpLufE6B+JDXOy9TmZdWR6ktq6o8+FxGVby9hSyccAgdawZpCRT
-         JTIEu4m7VzXzwXYn9Uz0UZs/kQtIzdPn7ihovETWeO0i3zTq+J2m3qrSV0FYx0esD5dd
-         JTpw==
-X-Gm-Message-State: APuU4Z+m56UoP5OSrVVkazNa3vWb+Thc1rYdrPhlLjaQkVBl0lRy8nbp
-	KmMAjP+jJ+qEpl3O82EtH2xljd2r9ROtXNtTUKA9fBG2q3/nHqTNkKRfbgiiShicEw==
-X-Gm-Gg: AZFdTZebhSHArEcVrQNDiIT9xHcl5a+sgQq1RUGA2tyx+bQkVbhSp8kGcY1Wmv7u+B4
-	tWT0RlA6sFm/pV3fGY34b1vZdx3GN1DjOzy4NXRvT0C56egpj0eDcta4tTC1sqN6OQ2CdDaiTuW
-	cyb5fRzh9lYKivMlBnxZ/W0CK5p7tYSXMg6VudeMCjzvZ6i/HT2KTR13/eExnyUvEZdnZcC7Fh5
-	aCE7Xt8GjwS2IodkEMZ37qlZmv8XTjf58MyDGLUnVEAjL7SJ1wT+VRSQFwqkzW8INDwzCyVwpcC
-	U0T24C4cqLFe54ySPCoW6Y2vO9/mINt9O2bKRcto7AF0xkcIjzuOiZe1cMaYanPs6nLrNeBbxx7
-	tBAGZ1MXszKi0AliEvjbWAT10ybX7Z0UmHzwqBbTqElYkOdCuLuCkOFJ5uHDWaRdJTBg53EdsYT
-	Qux0RHxxz+hWdxUjk8xc25AaePE0CChVwHNrgOlqLxN0MWT/VGVu1Ks7jPgfEubJvfWd46LDrTX
-	xQqKlSv9y3mZM7oGJN5wdtzcnNuwjbXdxtXkgqR+/4rTj5bQZKyp7FxewNtjQcAcrLoWJ6GEDZZ
-	4AHxrYfDM3/5hTbu/FH5SP5RF1igo472MHsIq9Ez/VAePQy+SVLVCm75cr7Fq3bBjdPwAzGsGL9
-	ZHw0fNJs6JDseLhKyDldGTxV9V4OyA3N/+P8A2qFAIrWD/BopiPQz6uopgaj8pqL8r3uGbXvAjU
-	IphYhZLRIjbk25BANYXFCaZWoivuAuyVtoy9ytZT6EAiFl4oGa2zw7wNfoNccnlQOp27wzAWce5
-	6Q0nkvLfah88bUloVhx+kFxMDwgFclNfYVjVK1g2vfyNCyyV9Q8luIAfQ1P34FfDWFYic20nDLy
-	9CKpeVoiFPMG6A==
-X-Received: by 2002:a17:906:f8d2:b0:c50:bf14:8eb1 with SMTP id a640c23a62f3a-c513a84d84emr1751678766b.14.1795878426093;
-        Sat, 28 Nov 2026 07:07:06 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm965372266b.37.2026.11.28.07.07.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 07:07:05 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: pabeni@redhat.com
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	willemb@google.com,
-	horms@kernel.org,
-	andrew+netdev@lunn.ch,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	richardbgobert@gmail.com,
-	ecree.xilinx@gmail.com,
-	andy.moreton@amd.com,
-	alex.austin@amd.com,
-	linux-net-drivers@amd.com,
-	saeedm@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	leon@kernel.org,
-	linux-rdma@vger.kernel.org,
-	alexei.starovoitov@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	izaiahsun@gmail.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 2/2] selftests: net: check TCP IP IDs across tunnels after GRO and GSO
-Date: Sat, 28 Nov 2026 16:07:08 +0100
-Message-ID: <20261128150708.2702219-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <e07adc3e-838a-4c46-a56c-eb47bb9e77f4@redhat.com>
-References: <cover.1795284858.git.julius@bairaktaris.de> <2f75527eb49d7d4ffec32a61fd7dd080673dc57f.1795284858.git.julius@bairaktaris.de> <e07adc3e-838a-4c46-a56c-eb47bb9e77f4@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwkaxziH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A041F000C1;
+	Sat, 28 Nov 2026 15:08:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795878519;
+	bh=KByFkq80/W8HwWeYva3/faNNZPdr67a+Zot4Kn/R/l0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AwkaxziHvIFMwMgYXTW79Qmv0W6HjWWINKVpoBxUa3d0FUd3P8RJZsV+Op0JKgq+J
+	 relQXv9qytgguV1y0N4rRR21A/WvcRdZe/yxTRUehE1Ixp+HkUcXC1wgB5UmKey7ll
+	 U8nacvPoGQpzzVSvgClSTSn9ebnMize4VN5bFiAlO8jzlwnMVcve9zHIGDr9X+FkgS
+	 mIlArksFhelFmrYWpKzmnMcVIlEC0MgqOj2Tcx2LrLTmjCzePkXfPREEsQVsBpDttM
+	 cxY0fE0MbCdoh/EJUSY7w9NbZqX57esg38zKf6TRpIKXt0wfhHSn55SVuYzl6GYOdW
+	 ZBYaGdr7GHTZQ==
+Subject: Re: [PATCH v6 net-next 06/15] selftests: xsk: split xskxceiver main()
+ into setup, run and cleanup
+From: netdev-bot+sashiko@kernel.org
+To: maciej.fijalkowski@intel.com
+Cc: netdev@vger.kernel.org, magnus.karlsson@intel.com, stfomichev@gmail.com,
+ kuba@kernel.org, pabeni@redhat.com, tushar.vyavahare@intel.com,
+ kerneljasonxing@gmail.com, bjorn@kernel.org
+Date: Sat, 28 Nov 2026 15:08:38 +0000
+Message-ID: <179587851820.3135.3520054893170043796@kernel.org>
+In-Reply-To: <20261127150527.1122049-7-maciej.fijalkowski@intel.com>
+References: <20261127150527.1122049-7-maciej.fijalkowski@intel.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -146,21 +63,109 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On 11/26/26 10:51, Paolo Abeni wrote:
-> This test is very unstable:
-> https://netdev.bots.linux.dev/flakes.html?tn-needle=tcp-fixed
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Every failing run reports missing segments; no ID check failed. The
-receiver read a plain AF_PACKET socket with the default receive buffer,
-and packet_rcv() dropped the frames that no longer fit when a burst
-arrived while the receiver was not scheduled. v4 reads a PACKET_RX_RING
-with room for all frames of a case and fails the case if the socket
-drops a frame:
-https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
+Low priority / nit picks for your consideration:
 
-pw-bot: cr
+- [Low] xskxceiver now exits with a different status on several setup
+  failures, and the commit message does not say so.
 
-Julius
+--
+
+selftests: xsk: split xskxceiver main() into setup, run and cleanup
+
+This patch splits xskxceiver main() into bind_iface(), detect_mode_caps(),
+mode_supported() and cleanup_iface(). It also makes run_pkt_test() return
+its result, so that main() has a single exit path. ksft_print_header() is
+now called right after option parsing, and -l exits with 0 without a TAP
+header.
+
+> diff --git a/tools/testing/selftests/net/lib/xsk/xskxceiver.c b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
+> index d82224a4fa4b0..97eece4c57f89 100644
+> --- a/tools/testing/selftests/net/lib/xsk/xskxceiver.c
+> +++ b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
+
+[ ... ]
+
+> @@ -185,17 +183,40 @@ static void print_usage(char **argv)
+>  	ksft_exit_xfail();
+>  }
+>  
+> -static bool validate_interface(struct ifobject *ifobj)
+> +static void bind_iface(struct ifobject *ifobj, const char *ifname, thread_func_t func,
+> +		       char **argv)
+>  {
+> -	if (!strcmp(ifobj->ifname, ""))
+> -		return false;
+> -	return true;
+> +	size_t len = ifname ? strlen(ifname) : 0;
+> +
+> +	if (!len || len >= sizeof(ifobj->ifname))
+> +		print_usage(argv);
+> +
+> +	memcpy(ifobj->ifname, ifname, len + 1);
+> +	ifobj->ifindex = if_nametoindex(ifobj->ifname);
+> +	if (!ifobj->ifindex) {
+> +		ksft_print_msg("Error: cannot resolve interface %s\n", ifobj->ifname);
+> +		ksft_exit_fail();
+> +	}
+> +
+> +	if (init_iface(ifobj, func)) {
+> +		ksft_print_msg("Error: cannot initialize interface %s\n", ifobj->ifname);
+> +		ksft_exit_fail();
+> +	}
+> +}
+
+[Severity: Low]
+This isn't a bug, but should the commit message mention that the exit
+status changes here?
+
+Before this patch, two setup failures exited with KSFT_XFAIL (2):
+
+- an -i name that if_nametoindex() could not resolve went through
+  exit_with_error(errno), which ends in ksft_exit_xfail()
+- an init_iface() failure printed "Error : can't initialize interfaces"
+  and then called ksft_exit_xfail()
+
+bind_iface() now sends both through ksft_exit_fail(), which exits with 1.
+
+A failed pkt_stream_generate() in main() changes the same way. It used to
+call exit_with_error(ENOMEM), and now it does this:
+
+	if (!test.tx_pkt_stream_default || !test.rx_pkt_stream_default)
+		goto out;
+	...
+	if (ret)
+		ksft_exit_fail();
+
+ret is still TEST_FAILURE at that point, so this path also exits with 1.
+
+The interface name handling changed too. The old parse_command_line()
+copied min(MAX_INTERFACE_NAME_CHARS, strlen(optarg)) bytes into the 16 byte
+ifname[]. A name of 16 or more characters was therefore left without a NUL
+terminator. bind_iface() now rejects such a name through print_usage().
+
+The commit message calls this a split of main():
+
+    Prepare xskxceiver for one endpoint per process by splitting main():
+
+The only exit status change it mentions is:
+
+    -l prints no TAP header and exits with 0.
+
+At this commit, xsk_prereqs.sh test_status() prints [ FAIL ] for status 1
+and nothing for status 2. Its summary counts any non-zero status as a
+failure, so the overall test_xsk.sh verdict stays the same.
+
+Those scripts are removed in the next patch, "selftests: xsk: run one test
+case per xskxceiver invocation". The new exit codes remain until the end
+of the series, and no later commit message mentions them.
+
+Could the commit message add a sentence about the new exit codes and the
+name length check?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127150527.1122049-1-maciej.fijalkowski%40intel.com
