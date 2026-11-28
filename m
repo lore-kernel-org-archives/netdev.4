@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795876197;
-	b=ID9b48d35+Z0k+MPUf8/6TLcXrZ5JLMMKaoNQAbbfDUYvj/oTHOzFj9+Uxf3BxFm/LjW
-	 YmnsWrSwUadZSutbyTLuWY3ID4tJ2h9b6dHmaitdF1tF5pTZ0UXz8Ak+49sSJsAPhyZ9q
-	 v6HmYe848CIYfYoTvAa+OVXxIRUeCTFfbgC/TcKITg3BsgGqPBu71GXq93vNXyldvDcyJ
-	 BHwuWoJoDOrk4Vc50YSqbnR/Vv4owXzuhj0gGuOuMiOMrRt2C8yIAaU8NIWnUIFaaKtUm
-	 5hYjDX6RIdXQp1ERJmQNBUGuNvwtWbA6aRlTQHuew/s1WoLRWv4lHwjE5CMLrMgYtog==
+	t=1795876320;
+	b=LSHZdwS5Qyul74rLTww8/RHYigPupL8+Xo2UNfi7kgl9P+5HBXnzI+Rg7Orj6xaIWSNA
+	 nCI9bVQPlv9d95hfkAzx2Pd11itXACqDdCJkVliGsB390i4NDX4YD0WWVARwHWRnSkSAv
+	 SsH2J8Amf+OYTO2ya+7rcoEMrB8p3en2eR498nU2xOtzvr5J6Sg6IpDC3ZcyCFCp/1YXN
+	 jUuX0iPTjYth4sxWEKEvck/AER+IY4p7HTwCf5wapgDstsEgx/ljEdCS/C3C621vHNmJQ
+	 uc3q/ww9GPtlB2n/NokTDNY0OrkHLB3VhoJ0fJaUvy5HV2XHAHQggUkc/oELEPTGWgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795876197;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=LkzrGzH08vIAU9H1Xuti9mApg1OmVyQ9u16MMsB9rPo=;
-	b=RM+pnIjJAe7NHOY0bL0J3j2Ncw5YQG6z1CHm4Eja8yfV763trHzYNqKk3C/bptQs2g2M
-	 zup3LgT8fCRPMozoMMU++/JczqcRUlGdKDrnoUOovUbqFBZxrcLQ2em6QDFo7qi0mJ/iY
-	 +v9XXbN6U+Qlpr8m6h9ZbmQbgYB032UQo3IbwQ5kT81rzekOG8ljBdyXmVFOmFGmzc1Cm
-	 6Zx5T94DU1Y+sjM2xPAeG9I6K6iragTuajJROWQSnpbv9Rprwggsdo7N+NQBhHtn8sU3i
-	 4SbFfjjZlDn3DVnTEGXA4wXLZcr+SigqkRvfTFzRiHTB19ehCLwleam2DryXycypv4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795876320;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wHEpWiTKlcV7eo5kxboULZbcV5KCmM/FnbLliE7J2KM=;
+	b=q+WmOgxbVw/n5SIpkcQK1RMDvCUfNCEkpCBZgYQfZBUhd4w24d2Eqri7MMSAT6POf130
+	 UP+692Xx/i55sNdP2MC67ykaYvckek7pjtCuAqXa748Nf12rlU0fAbUenJeE5o1LmOWMJ
+	 v9dQpH0RWZgLtKNRnupqWAgEGYfvlaHenPAzSwp6Bi4wCw2o5aLF7hiWQopo2hv33/l0y
+	 xQbYKyQSyvRKh289yZyyHIX/uOSUfJDmrNoEkKB0qRM0tzqyghnI0C5B6W8ZyKGH1cETp
+	 n8KVELOjcLBaeVbe6WfG5KMWmtRXfTxxwqakJ11+3m2Ui4XYwD12XL2GSXcGCz4NUKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrgUpI6p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZFYp9oI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5633C606A31F
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 14:29:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22815606A31C;
+	Sat, 28 Nov 2026 14:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrgUpI6p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6B991F0089C;
-	Sat, 28 Nov 2026 14:29:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZFYp9oI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9D61F00893;
+	Sat, 28 Nov 2026 14:31:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795876196;
-	bh=LkzrGzH08vIAU9H1Xuti9mApg1OmVyQ9u16MMsB9rPo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GrgUpI6pc5SkkwWijLiRtN8LvvOhxEVFKYgbP+u0gBgtZ96fNPf1ZIi8VLVdw8aBB
-	 4RFFRNzk98j8533uxb0tsxvdQBVraM0l9aGYlAxFjoiT/GvnurzGJb9Z+WyGKyDf3l
-	 ubVzHpLZ/kkJ7Hg855YY0bqO1hr4mdcdFLg17t5kHDeukCHyATcce4L9invVHPf2FS
-	 9MX+ksxSNLAn72iw/3IEUomuyVU1HB3aEvPzlrfkvuSYg0YFB/WHjX+imJS5YoMWj1
-	 BARlMqXqfUpbEbzPHo4Syd2O8HSa8RdMdeaR9NfVzJ99MIANMn+M3Fk360NXfnj9+l
-	 3I0lq/qY524Fw==
-Date: Sat, 28 Nov 2026 14:29:52 +0000
-From: Simon Horman <horms@kernel.org>
-To: Narcisa Vasile <narcisav.kernel@gmail.com>
-Cc: Michael Chan <michael.chan@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Coco Li <lixiaoyan@google.com>,
-	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org
-Subject: Re: [PATCH net] eth: bnxt: split TX buffers that don't fit in a
- single BD
-Message-ID: <20261128142952.GH31322@horms.kernel.org>
-References: <20261119223854.3050-1-narcisav.kernel@gmail.com>
- <CACKFLinsQ6xLQMN9d_ZC+gy7S1PvXp2X6AXhwsMvqAeNs8BQ6w@mail.gmail.com>
- <awInrBIuavP3Z824@gmail.com>
+	s=k20260515; t=1795876319;
+	bh=wHEpWiTKlcV7eo5kxboULZbcV5KCmM/FnbLliE7J2KM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mZFYp9oIAFmV4r2TVx43nKEtLOVyzUabzl2WzioGz3lhQ6ECnaA7VbktItznfMZJa
+	 2dwgw5YVVz2waiIhujS6Jn3RfG+zKcU3cK1K85ekyLs2BKr7fJSv9VB+pgVoYGgXmM
+	 sDZKjwnpXm/EkqVXQqfVAARgReTElkoDDMNQt7j4/NJiYfXBl9khlBHt4mY6UGekx9
+	 BuDTyUmsxT1dSDJbZCFFUUhs+ta41g6X2U3sM7MrHusJDgYXOmJdMrrZEMguJyeaPX
+	 qKsd3jPNFUFSWeIddaaEoEC2iUIgNbCw7kbZTAJPuWCaTlCWRb8EV7oLMhIE5X2/Pm
+	 an/ND/jhjoxeg==
+Subject: Re: [PATCH net v2 1/2] bcm63xx_enet: Prevent unbalanced
+ clk_disable_unprepare() call in bcm_enet_remove()
+From: netdev-bot+sashiko@kernel.org
+To: Markus.Elfring@web.de
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, hemanth.selam@gmail.com, kuba@kernel.org,
+ jonas.gorski@gmail.com, pabeni@redhat.com, horms@kernel.org,
+ linux-kernel@vger.kernel.org, kernel-janitors@vger.kernel.org,
+ andriy.shevchenko@linux.intel.com, christophe.jaillet@wanadoo.fr,
+ f.fainelli@gmail.com, Frank.Li@kernel.org, Julia.Lawall@inria.fr
+Date: Sat, 28 Nov 2026 14:31:58 +0000
+Message-ID: <179587631846.3135.16815258842003970286@kernel.org>
+In-Reply-To: <0302adc3-dbf2-4e62-ac9b-8923ac285506@web.de>
+References: <0302adc3-dbf2-4e62-ac9b-8923ac285506@web.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,67 +66,208 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <awInrBIuavP3Z824@gmail.com>
 
-On Sat, Nov 21, 2026 at 03:22:20PM -0800, Narcisa Vasile wrote:
-> On Fri, Nov 20, 2026 at 11:12:28AM -0800, Michael Chan wrote:
-> > On Thu, Nov 19, 2026 at 2:39 PM Narcisa Vasile
-> > <narcisav.kernel@gmail.com> wrote:
-> > 
-> > > @@ -546,8 +604,17 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
-> > >                 goto tx_kick_pending;
-> > >         }
-> > >
-> > > +       /* Data BDs after the long BD and the extended BD */
-> > > +       nr_bds = bnxt_tx_nr_data_bds(skb);
-> > > +       if (unlikely(nr_bds > TX_MAX_FRAGS)) {
-> > > +               /* bnxt_features_check() makes the stack segment these */
-> > > +               netdev_warn_once(dev, "SKB needs too many (%d) TX BDs, max supported is %d\n",
-> > > +                                nr_bds, TX_MAX_FRAGS);
-> > > +               goto tx_free;
-> > > +       }
-> > 
-> > Is this check just defensive or can it actually happen?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 2
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch fixes a bug that does not exist, but carries Fixes:
+  and Cc: stable tags.
+- [Low] The patch guards clk_disable_unprepare(priv->phy_clk) in
+  bcm_enet_remove() but leaves the identical unconditional call at the…
+- [Low] In bcm_enet_remove() the patch moves
+  clk_disable_unprepare(priv->phy_clk) ahead of…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is in the
+  same probe/remove pair and survives the whole series.
+
+--
+
+bcm63xx_enet: Prevent unbalanced clk_disable_unprepare() call in bcm_enet_remove()
+
+This patch moves clk_disable_unprepare(priv->phy_clk) in bcm_enet_remove()
+into the has_phy branch and guards it with !priv->use_external_mii. That
+matches the condition under which bcm_enet_probe() enables the clock. The
+patch has a Fixes: tag for commit 7e697ce99ceb and is marked for stable.
+
+> A clk_prepare_enable(priv->phy_clk) call was specified within an if branch
+> in the implementation of the function “bcm_enet_probe” while
+> a clk_disable_unprepare(priv->phy_clk) call was unconditionally performed
+> in the implementation of the function “bcm_enet_remove”.
+> Move this clk_disable_unprepare() call into a corresponding if branch.
+>
+> Fixes: 7e697ce99ceb09538cdc1dfa9ebb3db60236b0a7 ("bcm63xx_enet: use managed functions for clock/ioremap")
+> Cc: stable@vger.kernel.org
+
+[Severity: Medium]
+Is the unconditional call actually unbalanced?
+
+bcm_enet_probe() only sets priv->phy_clk inside the branch that also
+enables it. If devm_clk_get() fails, it resets the pointer to NULL:
+
+	if (priv->has_phy && !priv->use_external_mii) {
+		/* using internal PHY, enable clock */
+		priv->phy_clk = devm_clk_get(&pdev->dev, "ephy");
+		if (IS_ERR(priv->phy_clk)) {
+			ret = PTR_ERR(priv->phy_clk);
+			priv->phy_clk = NULL;
+			goto out_disable_clk_mac;
+		}
+		ret = clk_prepare_enable(priv->phy_clk);
+		...
+	}
+
+In every other case phy_clk stays NULL, because the netdev priv area is
+zero-allocated.
+
+BCM63XX_ENET depends on BCM63XX, which uses the legacy clock code in
+arch/mips/bcm63xx/clk.c. Its clk_disable() returns early for NULL:
+
+arch/mips/bcm63xx/clk.c:clk_disable() {
+	if (!clk)
+		return;
+	...
+}
+
+clk_unprepare() is the inline stub in include/linux/clk.h, and it only
+calls might_sleep(). So the old unconditional call did nothing whenever
+the clock had not been enabled.
+
+This looks intentional. Commit 4e78e5c5d881 ("bcm63xx_enet: drop unneeded
+NULL phy_clk check") removed the earlier guard because "clk_disable and
+clk_unprepare are NULL-safe".
+
+The Fixes: target also doesn't seem to match. After 7e697ce99ceb,
+bcm_enet_remove() still had the guard:
+
+	if (priv->phy_clk)
+		clk_disable_unprepare(priv->phy_clk);
+
+Nothing changes after the later patch in the series ("bcm63xx_enet: Use
+devm_clk_get_enabled() in two probe functions") either.
+
+This patch doesn't change runtime behavior. Should the Fixes: and Cc:
+stable tags be dropped, and the change described as a cleanup instead of
+a fix?
+
+> diff --git a/drivers/net/ethernet/broadcom/bcm63xx_enet.c b/drivers/net/ethernet/broadcom/bcm63xx_enet.c
+> index f6595fdc888d1..cc9a5cd2a2a3f 100644
+> --- a/drivers/net/ethernet/broadcom/bcm63xx_enet.c
+> +++ b/drivers/net/ethernet/broadcom/bcm63xx_enet.c
+> @@ -1915,6 +1915,9 @@ static void bcm_enet_remove(struct platform_device *pdev)
+>  	enet_writel(priv, 0, ENET_MIISC_REG);
 >  
-> It's defensive. It's covered by the check in bnxt_features_check() for
-> MAX_SKB_FRAGS > 22 and can't trigger for smaller MAX_SKB_FRAGS values.
-> It's there in case BNXT_TX_MAX_SKB_BDS is ever wrong, so the skb is dropped
-> instead of the NIC getting a wrong BD count.
-> Would you prefer I drop it in v2?
-> 
-> > > @@ -90,6 +91,20 @@ struct tx_bd {
-> > >
-> > >  #define TX_MAX_FRAGS           (TX_MAX_BD_CNT - 2)
-> > >
-> > > +/* Largest length that fits in TX_BD_LEN. */
-> > > +#define BNXT_TX_MAX_BD_LEN     0xffff
-> > > +
-> > > +/* BD length for split buffers, a multiple of 4K so that 64K frags don't
-> > > + * end with a 1-byte BD.
-> > > + */
-> > > +#define BNXT_TX_SPLIT_BD_LEN   (BNXT_TX_MAX_BD_LEN & ~(SZ_4K - 1))
-> > > +
-> > 
-> > 1-byte BD should be fine.  Do you see better performance splitting it
-> > at 60K + 4K?
-> 
-> Only marginally. With PCIe being the bottleneck, the 0xF000 split showed slightly
-> higher throughput than 0xFFFF:
->                    TX payload Gbps          throughput
->                  0xF000      0xFFFF         difference
->   1 flow         28.417      28.412         0.02% (noise)
->   8 flows        28.444      28.431         +0.046% 0xF000
-> 
-> I used tcp_mmap with MSG_ZEROCOPY from a 2 MB hugepage and set the
-> MSS with tcp_mmap's -M option to keep every split buffer 4K-aligned.
+>  	if (priv->has_phy) {
+> +		if (!priv->use_external_mii)
+> +			clk_disable_unprepare(priv->phy_clk);
+> +
+>  		mdiobus_unregister(priv->mii_bus);
+>  		mdiobus_free(priv->mii_bus);
 
-Hi Michael,
+[Severity: Low]
+Was it intended to move the EPHY clock disable ahead of
+mdiobus_unregister() and mdiobus_free()?
 
-Maybe things have moved on for some reason that isn't obvious to me.
-But I am wondering if you could offer some further guidance on the
-direction you'd like this patch to take?
+Probe enables mac_clk, then phy_clk, and then registers the MDIO bus.
+The probe error path in bcm_enet_probe() still undoes these in reverse
+order:
 
-Thanks!
+out_unregister_mdio:
+	if (priv->mii_bus)
+		mdiobus_unregister(priv->mii_bus);
+
+out_free_mdio:
+	if (priv->mii_bus)
+		mdiobus_free(priv->mii_bus);
+
+out_uninit_hw:
+	/* turn off mdc clock */
+	enet_writel(priv, 0, ENET_MIISC_REG);
+	clk_disable_unprepare(priv->phy_clk);
+
+I couldn't find a concrete failure caused by the reorder:
+
+- unregister_netdev() has already disconnected the PHY in ndo_stop.
+- MDC is already turned off.
+- The bcm63xx internal PHY driver has no .remove callback, so
+  mdiobus_unregister() does no MDIO access here.
+
+Still, disabling the clock after the MDIO teardown would keep remove()
+as the exact reverse of probe.
+
+> @@ -1927,7 +1930,6 @@ static void bcm_enet_remove(struct platform_device *pdev)
+>  	}
+>  
+>  	/* disable hw block clocks */
+> -	clk_disable_unprepare(priv->phy_clk);
+>  	clk_disable_unprepare(priv->mac_clk);
+
+[Severity: Low]
+If the unconditional call here were a problem, wouldn't the same apply to
+the out_uninit_hw label in bcm_enet_probe()? This patch leaves it
+unchanged:
+
+out_uninit_hw:
+	/* turn off mdc clock */
+	enet_writel(priv, 0, ENET_MIISC_REG);
+	clk_disable_unprepare(priv->phy_clk);
+
+That label can be reached without phy_clk ever being enabled:
+
+- has_phy == 0 and pd->mii_config() fails.
+- An external PHY is used and mdiobus_alloc(), mdiobus_register() or
+  register_netdev() fails.
+
+Both calls are NULL-safe, so this has no functional effect. But the two
+teardown sites for the same clock now follow different conventions, and
+the later devm_clk_get_enabled() patch keeps the unconditional call in
+out_uninit_hw.
+
+Should the remove-side change be dropped, or should both sites be
+handled the same way?
+
+>  
+>  	free_netdev(dev);
+
+[Severity: High]
+This is a pre-existing issue, but it is in the same probe/remove pair.
+In bcm_enet_probe(), when has_phy == 0 and pd->mii_config(dev, 1, ...)
+fails:
+
+		if (pd && pd->mii_config &&
+		    pd->mii_config(dev, 1, bcm_enet_mdio_read_mii,
+				   bcm_enet_mdio_write_mii)) {
+			dev_err(&pdev->dev, "unable to configure mdio bus\n");
+			goto out_uninit_hw;
+		}
+
+ret is not set on this path. Its last value came from
+clk_prepare_enable(priv->mac_clk), which is 0. After the later patch in
+the series it comes from bcm_enet_change_mtu(), also 0. So probe calls
+free_netdev() and returns 0 without ever calling platform_set_drvdata().
+
+On unbind or module removal, bcm_enet_remove() then runs with
+dev == NULL:
+
+	dev = platform_get_drvdata(pdev);
+	priv = netdev_priv(dev);
+	unregister_netdev(dev);
+
+Can this oops in unregister_netdev(NULL)->rtnl_net_dev_lock()->dev_net()?
+
+No in-tree board file sets mii_config, so this path needs out-of-tree
+platform code.
+
+Should ret be set to the return value of mii_config(), or to a negative
+errno, before the goto?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/0302adc3-dbf2-4e62-ac9b-8923ac285506%40web.de
