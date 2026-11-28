@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795879063;
-	b=13qKkiM54lrJlGUwNIQ99RCv/3vFW4MEYbs1E5ghBlJ/mJ3Qc+7E/FD8/UNkeGK5h0/k
-	 adKsQBpYU77CbYEfjQsXy9co7AzW3sRRKzY7E8odTLCUJvyJDeMGzzvCnYqoXmpOE2+2s
-	 aFLKRusP/mx7+QVHWuMXqwDF0pldyvR3YOEFTnhhJSyWeD7SgiUGkx+xEQvYmtA1L76Ki
-	 uT61s2MbkvnDEXRixQn9XMMj+Me5innHoSzUo+TonAApGMae0qqhEQdTt+6T2KIiOCoIo
-	 YxYNcgCI3kjGPjmrQtj2FTVeB3ifP+TdH0nBlZAIb/2+E/a+y93IZdnU2lbbII/qAXQ==
+	t=1795879466;
+	b=zNneUW+KDr5Kut+Uetate6sJOwYuRw+qZRmrg6x8V6Vay4uM+9fTKbg7/XGBz5QqniG7
+	 QV8CiRK8hNp5w33KXSgudqZZF257Eke214Yu3rmUY5jDgYSaaM6hCoGApfpqCYDnbx8bW
+	 VnjsD+FNpP7mL+/5aJIgZYSq+VHFNbeY37SfsHsH7kxubeO6287mhyYetzGY3+eH0Lrfj
+	 H0ZhYoKF3u0MMmJQgZom/OIzpSbuJUm4/DVuhh4aRmst35i3W50fpUj2rI8RnuJfAFqMS
+	 bHE+H8mMiJ/vB6VP1wm2ydeOzExWE99xAglaoy9XVAbVlimVwROBe/4g/qPWut8lXaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795879063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795879466;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dpNdnHURho09W7foXvp56zxFZAfh0ngbO16x1HKvH5I=;
-	b=0dXt6t7RmB4U+PJOze1Hc7nuWGEhllxjdPzTdEhG0mHtxOy1t79JK2dN8aty0QofQDiM
-	 oj8bksIzYLlJFgLVwlGOmwajA9mmi70seXh0FCG9jUtE9iaCFcgIFAM4xyOfJfOlY/ZnC
-	 PATANgvroEWjofBAh+rwMilzQNuSGnMIFljXOdYwyqiQR4RfU9WS3dX75zvlZBTMXcvMk
-	 OUx6CvAODF6fd7ZfCoMgAIS/ORmofjLb2k09yWDG7jlvGJhXaz2yQF/NY9ok6GVUkqfK2
-	 BzGvMxP16YIa4ag4SDJIY9sypBr/+5HSBuI18J9rD0XqUwWhPT4ebPZWDj7LuF4in0g==
+	bh=vD1i+tPUgYVemxkbbLf9Oo6Wf3yurgapiLF27lF9E6c=;
+	b=HC/8eM9kmu6ULj4+AJyhBfVvQlEGbGPiE1OnRzKXIotl2Jk4hurjJVC23r9F0FDgUcJp
+	 NwsQIC3T+ccPiky13kRRo78K1SmST9AcdJzupurW2U9a4Kx+hNLxeQ3t10wnL08yQRSs1
+	 HX2KOWQGsKBLMLCAqJPghmRkrGYLyO/jwLyP1YCgsdlCqhqndW3qSzPGwl0Ih7nBaOHUA
+	 6PlUK1mm+YWIHdw5zq97l8tfaLVTp13X7rm81bQrXBmkK0+gnyv6nbCKTdzlkEN6hC1Wy
+	 ty69uYyUS8sqFlP1rNNIFg1l+TRl/2vTzYHqA0AJOfHnJmylU3deFbEFtej1jf3YYug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ML0/hr8X";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sz++uah0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE7F606A31C;
-	Sat, 28 Nov 2026 15:17:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F87606A31C;
+	Sat, 28 Nov 2026 15:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ML0/hr8X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4AA31F00893;
-	Sat, 28 Nov 2026 15:17:40 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sz++uah0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BDED1F000C1;
+	Sat, 28 Nov 2026 15:24:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795879062;
-	bh=dpNdnHURho09W7foXvp56zxFZAfh0ngbO16x1HKvH5I=;
+	s=k20260515; t=1795879466;
+	bh=vD1i+tPUgYVemxkbbLf9Oo6Wf3yurgapiLF27lF9E6c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ML0/hr8XNPk8TnSL6mWti5pwjViQhnEtSc2FwML8qbYRBYj8EVlpSZAv0e6aIel/0
-	 mIsG+UxUSNgMWPsShlvN3+EorZQzB/E4+hPei0ciK5JVAFlV5/sYcRfsy5iqI/jDkd
-	 qSlvFxBy8DLT52UdQYXHKjW0ojSRiNkWuGbHvrSnTqShm3Hu1eU0O5H+ClT6RolUzV
-	 iDo1ytP61KSJWmq5g9Ij3clnnwaPSKelF9S5pYtnOHwMDmtPbgfysqEVkVLiqnEtKZ
-	 MIIMPYzfQ1S/3YP2+mPF/aki2pdPSf64zmYjVAdRrfT5ZDuEnwsoeJ1NAgy6fAgskJ
-	 rhCRylsJU6TTQ==
-Date: Sat, 28 Nov 2026 15:17:38 +0000
+	b=Sz++uah0P4YtcPk3XzTDv8y0NMZAegT62O5qayREdhXv4np8kx7GsN6EM79sYxdZ0
+	 xHQQFF7YkONbEqbGY9PuzFwaS4AX9QC/9U/wxZ3gMBvyCZxbLtzqcnjZx88v6OTXib
+	 qr42CvjMrwNmA3nQ+6kI20IJi9dLu6ywkVJyXHMWFAVk2L8ljunglwDhnE4T3uoxzv
+	 EpweTQjXFhAt16m+Vw3ABWpEnaxJuLq9AH8sbgq7k8IWClTQcgp9KiFuKt1uSPFALf
+	 AfMwpP9ZpThDepJUkLmZ5e2u3WXXqsP6srFuoptlm/TxJEGDTpGB1xLoZWYaF0ttCY
+	 2HC3cdIYTQRKQ==
+Date: Sat, 28 Nov 2026 15:24:22 +0000
 From: Simon Horman <horms@kernel.org>
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: netdev-bot+sinfo@kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
-	skhan@linuxfoundation.org
-Subject: Re: [PATCH net-next] selftests: net: socket: fix inverted failure
- diagnostic
-Message-ID: <20261128151536.GA803099@horms.kernel.org>
-References: <20261120005102.18132-1-emmaonana18@gmail.com>
+	linux-usb@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] net: hso: cap the MTU and drop oversized frames
+Message-ID: <20261128152422.GA804035@horms.kernel.org>
+References: <179513801218.3291.4900870389760727017@kernel.org>
+ <20261120095337.1088-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,16 +63,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261120005102.18132-1-emmaonana18@gmail.com>
+In-Reply-To: <20261120095337.1088-1-chenaibing@cmss.chinamobile.com>
 
-On Fri, Nov 20, 2026 at 01:51:02AM +0100, Omokefe Emmanuel Onanaroghene wrote:
-> When socket() succeeds but the test case expected failure, the error
-> branch prints "expected success got err" with strerror(errno), both
-> backwards (reality is "expected err, got success") and stale (errno is
-> meaningless after a successful call). Mirror the sibling fd<0 branch:
-> name the expected errno via strerror(-s->expect).
+On Fri, Nov 20, 2026 at 05:53:37PM +0800, Aibing Chen wrote:
+> Hi,
 > 
-> Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+> Same provenance as for v1: the missing bound was found by code inspection,
+> after the automated review of the companion skb_tx_buf fix in this driver
+> reported that hso_net_start_xmit() copies skb->len bytes into the fixed
+> 2048 byte mux_bulk_tx_buf without a bound check, and that hso_net_init()
+> never sets max_mtu.
+> 
+> The overflow itself was not triggered at runtime; it is statically
+> decidable from the code.  The additional paths listed in the review of v1
+> (AF_PACKET with PACKET_VNET_HDR, tpacket_snd() with a vnet header, and a
+> route MTU metric above the device MTU) are covered by the length check
+> added in v2, which drops such frames with SKB_DROP_REASON_PKT_TOO_BIG and
+> tx_dropped accounting.
 
 Reviewed-by: Simon Horman <horms@kernel.org>
 
