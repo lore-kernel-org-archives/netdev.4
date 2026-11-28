@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795901078;
-	b=BtRReDr89YEwgnEdAPWt5N5RDq15MeUW0gYxtY2HrQHx15/BmbnvohF2IYdOANjgLKQP
-	 wPjaoSM8Jlze7nQH8sES7P3ZQxDmqpZCxRhURh8NBb67zbnq4ZYweEYgBnrz2NoSyBecu
-	 qh3nb5ArQn1CR5etKQ2avYx5c8U1dAnLOLZtGiESNY13xVo714iMOkKAEfhNcPZGa1EMp
-	 HH3gpUKavyoNekHrQjuVleEqLf8cMTVuQmhSfE/Q5xHabo+DroAuonuhVteoFmyh1/2vZ
-	 ThXgavCwoF8l36dmvnYgrdT3mL5iiRhB9wVqHIxPJcvcmLmQVK7z0AacP36j3Fjnv6A==
+	t=1795901322;
+	b=JkVBUbeVheJHOF46WxVnAxTlWi5vSFCCZhf143u+/urJ/CmMgLYMezrfZ4PZQtJpkYwD
+	 5NSzBOH65uixMHePF3191OouIyhkFGhkbjs/AL6G6Mxabn4ARWcbrW34E8zwtG7lM94lt
+	 dQaCZopgoSRpk1PtjFFMSFjXmMzcTXXpl5kgp511ZOmZ+X8i74tQ39HMvhOK6hidNZd6M
+	 v9wllGyFz70vlQsxT1ruL07lstbTPqD1C+r2ig6rbsi9roaai/w+Z6v0FNNF219gm6Z7P
+	 pFa+tmQsmbVOIOhhijJjvRwdPRH7lKbhq4hIqEjPolmyXQKh6P9EyBcFGKlG+X/MmGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795901078;
-	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
-	 X-ME-IP:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O02And2mFs0AauGjC7sbLOJneyg+0ovKYyqg8rPiEbY=;
-	b=LCkYNUgSUxIit5+wP7exgZ+CSRMu2cS8X9C97/RmCbcKyVo/kbqKz4WnoiX7oLX15Q5t
-	 IkSPp+LWXT1mGuyogptS4PftQg6pVe5RPwz0/zuf8kgIX9YIKcpOzOKOFUuQGWF/YVOq0
-	 XbxCTjAdIde9oOQjWr0OXNoFFd7CapRzEV92SyFvWHr+N+jrsKhGTsmTVcB8H2a0Thuwm
-	 L+33+3922bM2GbUBULM6K57bnrf/no4slYs+NPOLMXj625Ee5Og+hkcjnkSOQBn5ErNYH
-	 5M9Izkz/JTDmtAjCAvcdnisQweiJ4o9OcFHdJ5gp1wxjD0FNV9RbwXTBBssNnh1JYOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795901322;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ielV6tM/52wXULSXTeUVRzuABqzYUW8PnNdu+mfFnRE=;
+	b=22jn2cnNo9GcH07HgLCF2k4n0zeuH/gywBYfup9o0UmQTEMvVv9+UVgTAubWfsmT3nHv
+	 mMl8d3zvtvfHq1fKNFeJTbearDSam2koby+1w7GB3ygW2FhT2Adk6MvNKw3yapcs9w2KG
+	 bVvxoVnEXNwv673E/m5tM2JHO2BS8S5zVgwUDRhi92oAeGMw9KzXE7Jlb/EMyWWMxA9jP
+	 pEGDNTdCvk1Nsaduz8xfn36J7eHrxAb+wc8OiGhqK+f9HpcOiw8mXLrnE84bZaarLvOrc
+	 nva+F074U4sIvf10zrfHNzZ9zrkJDa5vFIgmeMXZMIEBfXZOtnYufN1ENsC2g25odUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wanadoo.fr;
-	spf=pass smtp.mailfrom=wanadoo.fr;
-	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=p3GaGfXJ;
-	arc=none smtp.remote-ip=80.12.242.24
-Received: from smtp.smtpout.orange.fr (smtp-24.smtpout.orange.fr [80.12.242.24])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTWSz1tB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8AC8606A31C;
-	Sat, 28 Nov 2026 21:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8AC8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622E7606A323;
+	Sat, 28 Nov 2026 21:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=p3GaGfXJ
-Received: from [IPV6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b]
- ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
-	by smtp.orange.fr with ESMTPSA
-	id XPuCxQ2qHCCXKXPuCxje1X; Sat, 28 Nov 2026 22:24:29 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
-	s=t20230301; t=1795901069;
-	bh=O02And2mFs0AauGjC7sbLOJneyg+0ovKYyqg8rPiEbY=;
-	h=Message-ID:Date:MIME-Version:Subject:To:From;
-	b=p3GaGfXJbkJzMkECIQekcF47Dz7kJ1+4774RhZSfRH7mE1/ZNYBBLqfBGMOtWZH/U
-	 S+KhEM12edEORA+1NN5rRKD0KFmasJu0HXIHtGOZm2g/UGWBDAeZwMOGe43R2VkpHa
-	 csdIZczB1jCsSc/vLpErisFhuvpmIZAgYJnEw+VmR8lQb6L+hatN3br5EyUVDjAg43
-	 ShmLfxXG658gKGvuFDVk4ZENaeXliOhEOTlSxDOQTGjG2ZaCHMtiReMIf5574cdzZE
-	 h2+9L6NkOx1Pd9X8uAoVIKQoUhX6GY9tTTtHH8pWDJNwvwF+28T/O//Qlv7cMjWaeY
-	 +HBxzx9cLqsrg==
-X-ME-Helo: [IPV6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b]
-X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
-X-ME-Date: Sat, 28 Nov 2026 22:24:29 +0100
-X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
-Message-ID: <abd8cab5-11cb-441e-884c-cb738287a871@wanadoo.fr>
-Date: Sat, 28 Nov 2026 22:24:23 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTWSz1tB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77CFC1F00899;
+	Sat, 28 Nov 2026 21:28:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795901322;
+	bh=ielV6tM/52wXULSXTeUVRzuABqzYUW8PnNdu+mfFnRE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YTWSz1tBCM41SZnKyFSvxlNt4Y3sh1V/H7HjEgGqBAG7PbHeJVa+iXSnZHSsXmc3V
+	 4HrEmxNsN+Y/K+LOifOo4XzvWvGLTNFkMAaciK4MnilEmi08JH3DwDudGe/HwQ3qvJ
+	 wr0YPiGyNGh15b1Utt6vV1I6LtPydQSJlB9gQEW1aKZmGqMYkxXzO73p3PxYvOE1Hl
+	 Gkgbd4tAzqMGla/kwiVMe++pNeIzt+2cPy6pMcwIWecAWsHjNMTel1j7BRIwcw8ttX
+	 7s2KuERgRPs64ccy4wJ6phsq5wR5xyHnHcQZYTLPcy6m/pJb7HIZ0t3yyX+6FLOnY6
+	 QzSci1ppIwLZw==
+Subject: Re: [PATCH net-next v4 2/3] amt: bound the source-state work of one
+ Membership Update
+From: netdev-bot+sashiko@kernel.org
+To: omar@blockcast.net
+Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, horms@kernel.org
+Date: Sat, 28 Nov 2026 21:28:41 +0000
+Message-ID: <179590132102.3135.11903676498042609823@kernel.org>
+In-Reply-To: <20261124210501.70394-3-omar@blockcast.net>
+References: <20261124210501.70394-3-omar@blockcast.net>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,112 +63,154 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: ethernet: cortina: Use
- devm_clk_get_enabled() in gemini_ethernet_port_probe()
-To: Markus Elfring <Markus.Elfring@web.de>, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Hans Ulli Kroll <ulli.kroll@googlemail.com>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Fabio Estevam <festevam@gmail.com>, Florian Fainelli <f.fainelli@gmail.com>,
- Frank Li <Frank.Li@kernel.org>
-References: <1dfbd918-ad30-454c-88f5-8d162ab469ae@web.de>
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-Content-Language: en-US, fr-FR
-In-Reply-To: <1dfbd918-ad30-454c-88f5-8d162ab469ae@web.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-Le 28/11/2026 à 17:36, Markus Elfring a écrit :
-> From: Markus Elfring <elfring@users.sourceforge.net>
-> Date: Sat, 28 Nov 2026 17:18:49 +0100
-> 
-> * Reuse existing functionality from devm_clk_get_enabled() instead of
->    keeping duplicate source code.
-> 
-> * Delete a clk_disable_unprepare() call on an error handling path.
-> 
-> * Omit the label “unprepare”.
-> 
-> This issue was detected by using the Coccinelle software.
-> 
-> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
-> ---
->   drivers/net/ethernet/cortina/gemini.c | 30 +++++++++------------------
->   1 file changed, 10 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-> index 3ed8b1ae0bbc..73842a4ddf99 100644
-> --- a/drivers/net/ethernet/cortina/gemini.c
-> +++ b/drivers/net/ethernet/cortina/gemini.c
-> @@ -2517,25 +2517,19 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
->   	port->irq = irq;
->   
->   	/* Clock the port */
-> -	port->pclk = devm_clk_get(dev, "PCLK");
-> -	if (IS_ERR(port->pclk)) {
-> -		dev_err(dev, "no PCLK\n");
-> -		return PTR_ERR(port->pclk);
-> -	}
-> -	ret = clk_prepare_enable(port->pclk);
-> -	if (ret)
-> -		return ret;
-> +	port->pclk = devm_clk_get_enabled(dev, "PCLK");
-> +	if (IS_ERR(port->pclk))
-> +		return dev_err_probe(dev, PTR_ERR(port->pclk),
-> +				     "failed to get and enable a clock\n");
->   
->   	/* Maybe there is a nice ethernet address we should use */
->   	gemini_port_save_mac_addr(port);
->   
->   	/* Reset the port */
->   	port->reset = devm_reset_control_get_exclusive(dev, NULL);
-> -	if (IS_ERR(port->reset)) {
-> -		dev_err(dev, "no reset\n");
-> -		ret = PTR_ERR(port->reset);
-> -		goto unprepare;
-> -	}
-> +	if (IS_ERR(port->reset))
-> +		return dev_err_probe(dev, PTR_ERR(port->reset), "no reset\n");
-> +
->   	reset_control_reset(port->reset);
->   	usleep_range(100, 500);
->   
-> @@ -2596,24 +2590,20 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
->   					port_names[port->id],
->   					port);
->   	if (ret)
-> -		goto unprepare;
-> +		return ret;
->   
->   	ret = gmac_setup_phy(netdev);
->   	if (ret) {
->   		netdev_err(netdev,
->   			   "PHY init failed\n");
-> -		goto unprepare;
-> +		return ret;
->   	}
->   
->   	ret = register_netdev(netdev);
->   	if (ret)
-> -		goto unprepare;
-> +		return ret;
->   
->   	return 0;
-> -
-> -unprepare:
-> -	clk_disable_unprepare(port->pclk);
-> -	return ret;
->   }
->   
->   static void gemini_ethernet_port_remove(struct platform_device *pdev)
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-NACK.
+Low priority / nit picks for your consideration:
 
-This patch will generate an unbalanced clk_disable_unprepare() call when 
-.remove() is called.
+- [Low] This patch closes a CPU-exhaustion problem that a remote host can
+  trigger in the AMT relay, but it carries no Fixes: tag and is not…
+- [Low] The new comment above AMT_REC_WALKS/AMT_REC_LOOKUPS in
+  include/net/amt.h (lines ~395-400) says the constants bound "the…
+- [Low] amt_rec_cost() (drivers/net/amt.c:2164-2168) assumes every pass
+  may walk hash_buckets + nr_sources + nsrcs nodes, i.e. that…
 
-CJ
+--
+
+amt: bound the source-state work of one Membership Update
+
+The patch charges each IGMPv3/MLDv2 group record in a Membership Update
+for the walks and lookups it causes. It stops applying records once the
+total exceeds twice the cost of refreshing the tunnel's whole state.
+Records for groups the tunnel has no room for are skipped and not charged.
+
+> Found by review (Sashiko, on the limits patch); not triggered at runtime.
+
+[Severity: Low]
+Should this carry Fixes: tags and be routed through net as a bug fix?
+
+Before this patch, amt_igmpv3_report_handler() and
+amt_mldv2_report_handler() applied every record under tunnel->lock in
+softirq. The only bound was ip_mc_may_pull()/ipv6_mc_may_pull().
+
+Any host that completes the Request/Query exchange gets a valid response
+MAC. It can then send a reassembled Update of up to about 64 KB with
+roughly 8000 empty records naming one group. Each record makes several
+full passes over the group's 256 buckets: the amt_lookup_act_srcs() passes
+plus the two in amt_cleanup_srcs().
+
+The loops date back to:
+
+Fixes: bc54e49c140b ("amt: add multicast(IGMP) report message handler")
+Fixes: b75f7095d4d4 ("amt: add mld report message handler")
+
+Without these tags, stable kernels keep the length-only bound. The
+"not triggered at runtime" line also doesn't say that the issue can be
+reached remotely. The earlier patch "amt: make the A-B source walk linear"
+has the same gap.
+
+> diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+> index 79d68bcc7ccfd..177bc0b7cb1fd 100644
+> --- a/drivers/net/amt.c
+> +++ b/drivers/net/amt.c
+> @@ -2157,6 +2157,30 @@ static void amt_igmpv2_leave_handler(struct amt_dev *amt, struct sk_buff *skb,
+>  		amt_del_group(amt, gnode);
+>  }
+>  
+> +/* The source-state work one group record can cause: AMT_REC_WALKS passes
+> + * over the group's buckets and sources, which add_srcs may grow by nsrcs,
+> + * plus AMT_REC_LOOKUPS hash lookups per record source.
+> + */
+> +static u64 amt_rec_cost(const struct amt_dev *amt, u32 nr_sources, u16 nsrcs)
+> +{
+> +	return (u64)AMT_REC_WALKS * (amt->hash_buckets + nr_sources + nsrcs) +
+> +	       (u64)AMT_REC_LOOKUPS * nsrcs;
+
+[Severity: Low]
+Does the walk term over-charge sources the relay will refuse?
+
+The term assumes amt_add_srcs() can grow the group by the full nsrcs.
+However, amt_add_srcs() stops once the tunnel is full:
+
+drivers/net/amt.c:amt_add_srcs() {
+    ...
+	for (i = 0; i < nsrcs; i++) {
+		if (tunnel->nr_sources >= amt->max_sources)
+			return;
+    ...
+}
+
+So a walk never visits more than hash_buckets + max_sources nodes.
+Refused sources already pay their lookup cost through AMT_REC_LOOKUPS.
+They are also charged AMT_REC_WALKS units each for walk growth that cannot
+happen.
+
+The charge and the break run before amt_add_group(), amt_add_srcs() and
+the mode handlers. At the defaults, the budget is 120320 and a new-group
+record costs 1792 + 15 * nsrcs. A first record with more than about 7900
+IPv4 sources therefore trips work > budget at i == 0, and none of the
+Update is applied.
+
+Smaller spreads get cut early too. For example, 32 records of 160 sources
+are charged about 134k, while the real worst-case work is about 99k.
+
+Normal hosts split reports to the MTU, so this needs MTUs above roughly
+16 KB, or a sender that only damages its own state.
+
+The commit message says "records the relay refuses cannot use up the
+budget". That rule is applied to groups but not to sources. Would capping
+the nsrcs inside the walk term at the remaining room
+(max_sources - tunnel->nr_sources) match the growth that can actually
+happen?
+
+> +}
+
+[ ... ]
+
+> diff --git a/include/net/amt.h b/include/net/amt.h
+> index f36efcdd92d0b..82aaa6b3070fb 100644
+> --- a/include/net/amt.h
+> +++ b/include/net/amt.h
+> @@ -392,6 +392,14 @@ struct amt_dev {
+>  #define AMT_GC_KICK		2048
+>  #define AMT_MAX_GROUP		32
+>  #define AMT_MAX_SOURCE		128
+> +/* Per group record, an upper bound on the passes the mode handlers plus
+> + * amt_cleanup_srcs() make over a group's buckets and sources, and on the
+> + * hash lookups they make per record source.  The handlers need at most 5
+> + * and 7 (EXCLUDE TO_IN and EXCLUDE BLOCK); the bound is rounded up so a
+> + * later pass does not silently exceed it.  See amt_rec_cost().
+> + */
+
+[Severity: Low]
+Does the count of 7 lookups per source match the functions this comment
+names?
+
+In amt_mcast_block_handler(), the EXCLUDE branch calls
+amt_lookup_act_srcs() with AMT_OPS_SUB_REV, AMT_OPS_UNI, AMT_OPS_SUB_REV
+and AMT_OPS_UNI. That is 6 lookups per source. amt_cleanup_srcs() makes no
+per-source lookups.
+
+The seventh comes from amt_add_srcs(), which runs before every mode
+handler:
+
+		if (amt_lookup_src(tunnel, gnode, AMT_FILTER_ALL, &src))
+			continue;
+
+amt_add_srcs() is not listed here. The amt_rec_cost() comment mentions it
+only as growing the source count.
+
+The constants are still valid upper bounds today. Someone re-deriving the
+bound from the listed functions would find 6 lookups and assume 2 of
+headroom under AMT_REC_LOOKUPS, when the real headroom is 1. Could the
+comment list amt_add_srcs() as a contributor?
+
+> +#define AMT_REC_WALKS		7
+> +#define AMT_REC_LOOKUPS		8
+>  #define AMT_HSIZE_SHIFT		8
+>  #define AMT_HSIZE		(1 << AMT_HSIZE_SHIFT)
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124210501.70394-1-omar%40blockcast.net
