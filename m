@@ -1,62 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795865169;
-	b=Y4me62kzFFXJuf/X9fhIL3ijWMyeEZXvI/CR4gIe83niU50iqXzNygad1casy2kRn+nI
-	 wn8Csn49jmDs52eeR0N6hERfe144l9jjsHdxkH34tigmsX3zsiwuyDxQhlc6cmI4CfPOL
-	 SNEDSzRTdc+ffMKQJBTDvg251mXlZDj3Sod0z0IWPnWOmXG6vU3JXvSXUBQXunJA62ouO
-	 mpDKhm90XeKOZbgTD5EKLvupxDJ4dhUmW3i7c08Gd6juCbviplpBvD0sAUA4qcYcsdFkC
-	 370KnK74TqdyXFO2FkSD+rMxsA/zrIqM5gw/btrYs7lI+ypiEdUejZjYPA2+juabXYw==
+	t=1795865821;
+	b=1Tb6M4WV8mwcvyPjoFfQVFlAWCUS+jaF0fZzkCAZyuL4TkSQa7GqhUFD0M6397MXfsUG
+	 2KXQk7+22zvisZOxWtgMLKuOtUw46dShnvyPFrLVHCM+ItJQxXvhmpCbm0lGcmPCtCopn
+	 YzCewH7eMCftLfBkYnXjqvHQRzgxJVa+AqHVlFhkR3QXhVOjUVorIW8TXc3iD6OqQQhfY
+	 lzk6X5ud4RFrW/pps+Mkdr85jOQy2pQbeIjkNPLrFhUi2mELrxLEd1QpEWxfAbZFh//XN
+	 0YmkP0Q9hulQdhPQCxO1636xiBhZKVC7w23Bshqplsag5Z8e9dPfY/4f9AQboYkz6rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795865169;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=M3vPYBJiPxyLP36lahQYU95y0TVImom/Y+A7y5gQtDU=;
-	b=CRWlHDq02iI1yYJYVxvqxmzJ3jIbBjxkQT8ywV9qHRyTlEoFT7UZiPnImoSmfOZghULo
-	 E0m91xSRpcb4kXjoVf5OUXTLctc91yC37Mew0f1NaiBom+G5BvF8lInmnrlNjPwfaTEUb
-	 ltqtBg0PaEILysccCAeF/MdsjVTo0oQtUsVZKKQF1CfWxYyApKtGWhCS9efWRS1EOQHQk
-	 8ERjdbWk7S9gVsAoRlsrNFWi9+J2XaLUPE1oJzTz7huHFiFN6V7xDSX//PWkAGVl6jsDB
-	 RGM7B66ARQKuxu0dxyQa5SuLtc2fWVsCDHltX/UiGCv/tTh7IN9QR5YDCxf2opqNQVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795865821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qXOfPubqSoWHD+2jyzNu4qv47adfo/O9zoKHSdZkEsA=;
+	b=lThR5mus7k8CJ2NsP5wjjS3wDoahhNGFDk0wgUN5zLviH0izi3zGDnZ1XU+aBVQ7Ej9r
+	 Shf19PG7kWyYkXBoBi/mFVIuObefPEy+Xc94TtBs5fLhakVQMoZl2e+GDEojBLgTE0LuS
+	 aHB/U/kjyKLKcpevmjVDOYk1dVS3uziXsRLmHv+KIAO2kSSE/6dUj424E7srlRYT0teJ7
+	 I7KFfuA/1EyTAbiYwpMCFRv4025FqMbzJvXWEz0Uvg5niMw8C/lnLjB+a2GIaBsMvu66N
+	 CjrKQArfAoeeDYm9Owq+YUXUgKKEGg884QJBvatKH6PUAI4UxAhw85rf0VNCXNEVwgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8LVZOEh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="t53RZ/Ys";
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF323606A683;
-	Sat, 28 Nov 2026 11:26:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C2F606A31F
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 11:37:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C2F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8LVZOEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E503F1F008A0;
-	Sat, 28 Nov 2026 11:26:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795865169;
-	bh=M3vPYBJiPxyLP36lahQYU95y0TVImom/Y+A7y5gQtDU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=C8LVZOEhan5kZMS4R5XTDV7ZZuytAZCD4Z4CPxh/AJTnIGx9yPW0g8RfjqMfVPMke
-	 EoBxCxKEzs6afbuS6hVZ1B6vqVkKLi+kXJd7NPL+CBLt3RMfaCblySQ5Z82p4w9uxF
-	 DbIhaUw2hwua5zbrhId1lNKnEnmmfwepjKIn0mmejeixGjZ1Jc3sTnliiEOzZogGrG
-	 eNfZTNFtshOO1+4wIxu5WluvDzm6q2GYflSM/R6+mEF5i+bPUjpVPP+EvgfsYlS2R3
-	 VlLIHiOsPuQZR08n8ghQY2Ra4wlFRl3Q0UfDzwyk9OPsRSiJn1hSsVquISOTC5auhH
-	 ZbvYNBLTM1tgw==
-Subject: Re: [PATCH net-next v10 8/8] net: bcmgenet: reassemble jumbo frames
- from status block fragments
-From: netdev-bot+sashiko@kernel.org
-To: nb@tipi-net.de
-Cc: opendmb@gmail.com, florian.fainelli@broadcom.com,
- bcm-kernel-feedback-list@broadcom.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- f.fainelli@gmail.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- pierremarinleclercq88@gmail.com, dave.stevenson@raspberrypi.com,
- justin.chen@broadcom.com
-Date: Sat, 28 Nov 2026 11:26:08 +0000
-Message-ID: <179586516852.3135.10254038893964145277@kernel.org>
-In-Reply-To: <20261127-nb-genet-mtu-nn-v2-v10-8-749c7cc45d97@tipi-net.de>
-References: <20261127-nb-genet-mtu-nn-v2-v10-8-749c7cc45d97@tipi-net.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=t53RZ/Ys
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5126505cb3so1169279666b.0
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 03:37:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795865819; x=1796470619; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qXOfPubqSoWHD+2jyzNu4qv47adfo/O9zoKHSdZkEsA=;
+        b=t53RZ/YsZqz1VdDuY4M8EIIWbmL/wjjrTg5HB4B7nI2YfCrx/CXbJYtLOSjynaTa4B
+         sfbhQoTMPO/OT9Ef4YCF/+AK0Aa7LmVUxG5esF1SabnKOs0KCZrXpYK6TrLzn+kGZIXo
+         yY9LNWqdPfCsj2u4RteGjvoyGjyc+XcDZS5TUMnAhnPigE2DBguPaLcWkIybNK8qli0i
+         hCDgwVvRRen5FsaB/UUY19Kuc5YLfIBtZ3iIeovz8Qz/xVH1ZB8E/ZVamb/4/Mr/EJjB
+         iKCLBGJpG1R8PMUTwk1CqFKBmipeoeUBGhTqd9SkN3nVeFo/kUiCSP5asIw2CC1w84I4
+         VpFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795865819; x=1796470619;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qXOfPubqSoWHD+2jyzNu4qv47adfo/O9zoKHSdZkEsA=;
+        b=HB8F9d32rKbgd/QaUiuRmUXyOh4MX2C+lMMPM2lk6h7MAqaWjhGJM9AFz2LnVyxztQ
+         SWoRvTrpsADXB6uX6qAkLiZoBHEOF5nfb6gQkbQO0QZVuJe5yMAAN+rs8RpFhVeLJCpq
+         WgIL1Cv3lhbemNtNCa8acYXa1BDSOUc2HkhZWlYOED8pTbS3jKC5zBD6U7zxbU6hNN0w
+         CAU5hF8GCU5dugCfOu8XkuXBsbrDPrIbTvg8a6RNO6wJ5wHLg8Zt71UQgGty8oxOa63S
+         raylsL5Zx+SO5sqX4nC+AKqucAFwDssOllFJAWhxJ80TYmnZY8jOOqbsMY30JoNz+wcg
+         Jydg==
+X-Forwarded-Encrypted: i=1; AL+hErE0fFVkevjdB4LpYVGs93Z6tKaFWi6cJhOU0MSB2V6J0StWdPHRrVhpG4CN+IPTK+LThX5BuJk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vDmKuA07JG2nO4BA7FPdXtfE4wtflrOn1JteALHwiFdsv85u/
+	TXUQCKFTB/4HpRbcEstw+h69AB29I+/ysGWRCYgXWX3a+06/WDRknS83KwCEyiPfQA==
+X-Gm-Gg: AZFdTZeAtutvFYGvsbYOxJibzizUoOTW2Ca4uw+Q7cHdYQLB3XnMhxakbL03sVRWT/o
+	tqBhBInc8h93e1iuP+VHwaoyJ5T+N6IG/nA/C54AzzY6mv+uyoeZqoBxfzZ553TFCRD3VL4uZ9H
+	ApK4NZj8sk+UOs/iWC+tHdv+put715w30JoLU5RsbYPXLFZhgcSq9C6bAyLnlmNOFVRyHNx1EzZ
+	MlmKrA+TL/yIxgxZrNCCShQUIUOcVuHCs9rPVCu84CMd3AANzDjLkkxwIETWwor5YW/P3dqCQwL
+	dHvLmZnK8mzMyV9T13VyWgNg6byu2ZkTLXfhJHBOdiAwmcgteqONP5RAdpsjIdlB9cbrUbFneaX
+	HGH1G9zhfYxrDRq8wZS2FJLMDERn+QzP3cAt1Di3lPvVZx1oiHbmCgKYsz50uVMm9nTmejPoqZ9
+	joZ7fDEWkHmp3Zh1U5WzKKhbtTHNv/RTa+8BB42iuLFQjTh4Bte78IATAip8b8XLXTHn6/Nvo4p
+	ITyIDRNd9LZdk7hfrYK1UJD05hQSNL0gC9fPtT4yA0p9QyeIrEaiO67xf1Dw/5HegaYIvRHk6tx
+	sX9WFNBouAPv9Lk+9iugjqFwMglSZKacaw13qCK+OPy8uTRcmzRU+gYUyJGlnJBG23xe3Gxsf9s
+	YCDBKltuXnkc1GWynrLc6COGkN5g2SkxkacAOCMVTFhjGYQKECbFPTcDNzW7uLu7l+x9p0dKNAO
+	XefxFh+WspgSi5lB8CorhSrXVINn8neLsNnzox3nIagkFnFNTBkkAVTdXAuDx3RatWQp4V+kNaK
+	CeDsSfMdvPJBSRpRjbbvWpUoSAZFyTdlavj3e3WyBSkeDcwKfz4VV8Qhr758URhEUzOoEc3ECSm
+	DhOEk3MoSyedaLmLeyTZqEFxcIu5aYNSD0oLHxshHj/rBppPIy+u4ppGdMA1B6gouReRhC3hHtA
+	y
+X-Received: by 2002:a17:907:c612:20b0:c51:2583:78b9 with SMTP id a640c23a62f3a-c513ab477e2mr1631296366b.34.1795865818556;
+        Sat, 28 Nov 2026 03:36:58 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p200300f2470120008502fb937d9e134d.dip0.t-ipconnect.de. [2003:f2:4701:2000:8502:fb93:7d9e:134d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea31e4sm972211866b.39.2026.11.28.03.36.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 03:36:58 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: razor@blackwall.org
+Cc: idosch@nvidia.com,
+	netdev@vger.kernel.org,
+	bridge@lists.linux.dev,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	olteanv@gmail.com,
+	vladimir.oltean@nxp.com,
+	jbrandeb@kernel.org
+Subject: Re: [PATCH net-next v2 0/2] net: bridge: switchdev state of fdb entries made dynamic or roamed
+Date: Sat, 28 Nov 2026 12:37:01 +0100
+Message-ID: <20261128113701.20291-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <9a0568ae-2f9d-4a25-9d34-65d1e74dc4fd@blackwall.org>
+References: <20261122192118.1204290-1-julius@bairaktaris.de> <9a0568ae-2f9d-4a25-9d34-65d1e74dc4fd@blackwall.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,151 +111,16 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 24/11/2026 11:21, Nikolay Aleksandrov wrote:
+> I've been thinking about this and I don't think it really improves the current
+> situation. The problem is that it introduces new race conditions with the bits.
+> It fixes one problem and introduces new ones that might be worse.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Agreed. A "replace ... master dynamic" while DSA's ADD work for the
+entry is still queued clears the flag first, then dsa_fdb_offload_notify()
+sets it again, and the entry is no longer reported, so nothing clears it.
+Please drop the series.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In bcmgenet_desc_rx()
-  (drivers/net/ethernet/broadcom/genet/bcmgenet.c), the patch raises the…
-- [Medium] For a frame reassembled from several descriptors,
-  bcmgenet_desc_rx() jumps from the bcmgenet_add_frag() path to…
-
---
-
-net: bcmgenet: reassemble jumbo frames from status block fragments
-
-GENET splits frames longer than the RX packet ready threshold across
-several descriptors, each with its own status block. This patch removes
-those status blocks and reassembles the fragments into one skb, which
-lifts the MTU cap. The maximum MTU is now 16347, based on the 14-bit
-UMAC_MAX_FRAME_LEN.
-
-> diff --git a/drivers/net/ethernet/broadcom/genet/bcmgenet.c b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-> index 1307faf135bd4..ec196a71a7347 100644
-> --- a/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-> +++ b/drivers/net/ethernet/broadcom/genet/bcmgenet.c
-
-[ ... ]
-
-> @@ -2527,24 +2572,43 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
->  			  __func__, p_index, ring->c_index,
->  			  ring->read_ptr, dma_length_status);
->  
-> -		/* Only the first descriptor carries the alignment pad */
-> -		min_len = dma_flag & DMA_SOP ? GENET_RSB_PAD
-> -					     : sizeof(struct status_64);
-> +		/* Only the first descriptor carries the alignment pad. A head
-> +		 * with more to come needs the Ethernet header in it, a
-> +		 * continuation needs at least one payload byte.
-> +		 */
-> +		if (dma_flag & DMA_SOP) {
-> +			min_len = GENET_RSB_PAD;
-> +			if (!(dma_flag & DMA_EOP))
-> +				min_len += ETH_HLEN;
-> +		} else {
-> +			min_len = sizeof(struct status_64) + 1;
-> +		}
->  
->  		/* Reject lengths that would underflow the SKB build path. */
->  		if (unlikely(len > priv->rx_buf_len || len < min_len)) {
->  			netif_err(priv, rx_status, dev,
->  				  "invalid packet length %d\n", len);
->  			BCMGENET_STATS64_INC(stats, length_errors);
-> +			if ((dma_flag & DMA_SOP) && ring->frag_head)
-> +				BCMGENET_STATS64_INC(stats, fragmented_errors);
-> +			bcmgenet_discard_frags(ring, dma_flag & DMA_EOP);
-
-[Severity: Medium]
-Can a split frame end with a descriptor that holds only its status
-block plus DMA_EOP, with no payload?
-
-The previous patch in this series ("net: bcmgenet: allow a continuation
-descriptor without the alignment pad") set the non-SOP minimum to
-sizeof(struct status_64). This patch raises it to
-sizeof(struct status_64) + 1.
-
-Suppose the hardware posts an EOP descriptor with
-len == sizeof(struct status_64). It would then land in this branch.
-The branch logs "invalid packet length" and bumps length_errors. Then
-bcmgenet_discard_frags() frees ring->frag_head, which at that point
-holds every payload byte of a complete, valid frame.
-
-That can only happen when the alignment pad plus the frame length is an
-exact multiple of the RX threshold. On 4K pages the threshold is 3584
-bytes, so frames of 7166, 10750 and 14334 bytes would hit it (FCS
-included when crc_fwd_en is set). MTU 9000 and MTU 16347 can both reach
-these sizes.
-
-The 16361 byte loopback test in the commit message doesn't fall on one
-of these boundaries.
-
-Would it make sense to accept len == sizeof(struct status_64) with
-DMA_EOP as an empty terminator? bcmgenet_add_frag() would add no frag
-and deliver frag_head with that descriptor's checksum. Or can Broadcom
-confirm that the hardware never emits such a descriptor?
-
->  			page_pool_put_full_page(ring->page_pool, rx_page,
->  						true);
->  			goto next;
->  		}
-
-[ ... ]
-
-> @@ -2574,17 +2638,27 @@ static unsigned int bcmgenet_desc_rx(struct bcmgenet_rx_ring *ring,
->  						DMA_RX_RXER)) == DMA_RX_RXER)
->  				u64_stats_inc(&stats->errors);
->  			u64_stats_update_end(&stats->syncp);
-> +			bcmgenet_discard_frags(ring, dma_flag & DMA_EOP);
->  			page_pool_put_full_page(ring->page_pool, rx_page,
->  						true);
->  			goto next;
->  		} /* error packet */
->  
-> +		if (!(dma_flag & DMA_SOP)) {
-> +			skb = bcmgenet_add_frag(ring, rx_page, rx_offset,
-> +						rx_size, dma_flag, len);
-> +			if (!skb)
-> +				goto next;
-> +			goto deliver;
-> +		}
-
-[Severity: Medium]
-For a reassembled frame, dma_flag at the deliver label holds the status
-word of the final EOP descriptor. The stats code in bcmgenet_desc_rx()
-then does:
-
-	if (dma_flag & DMA_RX_MULT)
-		u64_stats_inc(&stats->multicast);
-	else if (dma_flag & DMA_RX_BRDCAST)
-		u64_stats_inc(&stats->broadcast);
-
-The commit message says the status blocks of a split frame differ
-("Only the last block holds the checksum of the whole frame"). It
-doesn't say which block carries the DMA_RX_MULT and DMA_RX_BRDCAST
-classification. The MAC already has that from the destination address
-when it writes the SOP block.
-
-If these flags are set only in the SOP status block, would jumbo
-multicast and broadcast frames go uncounted in stats->multicast and
-stats->broadcast?
-
-Could the SOP descriptor's flags be saved when frag_head is set up and
-used here instead?
-
->  
->  		/* Build SKB from the page - data starts at hard_start,
->  		 * frame begins after RSB(64) + pad(2) = 66 bytes.
->  		 */
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-nb-genet-mtu-nn-v2-v10-0-749c7cc45d97%40tipi-net.de
+Julius
