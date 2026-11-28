@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.188
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795872138;
-	b=ZlSao5U2zT4PnT+k6RxJA+7bVtCyKMw3KBzlflbX3Vr966oLzLvzlVsjDq7P1TxqB1Lw
-	 VZsycK+0+/c4CzSfc2UYPe9TsJf2K2QvbdKPYHarGA9ojm0aYcCWKMBjXgiUMkLjbfLyL
-	 AKe7R16MJxoafJnt2WT913rBcifBZX+kkVz3xWymEcAwqpHOMb7AOx3SPy1bI58pX2UI8
-	 LkdM5QgNqhlJ9YSVI36oX9hibI6Exd4I5MZtE+FbbiqEMS5qtIc0DqaLa3InJB0vgNcBK
-	 V+UI0g+QUlYmTrcGCPRKjLHtdPIbAXe+Pyrizw5VE629ssTskhorlslNxI5Nh3p1rqQ==
+	t=1795872195;
+	b=n9h44jnkyPAxnCvVVQBA873VArevByL7lOa0ustjwtC9QU+f21v+2ZOY0oJNM2+6UhE+
+	 iGyYSx8nF2AO0RGjwxdcbWCvMlNlXPRXZULq10DpIM31/fzhF2vZ2wV5/HkvJQrC+oD5b
+	 h4wz9YLOTA3EHMslEpn0MxFiMETL3PDJZ9/tuSaoFB9php5uTDwy0zyBfJpjI6flXMWe5
+	 IJ0Dm4wxl2dFttZsh1V8EJyQV/kigeP0uab29YdqlQeEtN1YOgEXfJ18HzbjKgD0jJkgc
+	 YpLSlWKJmlcsI4aGD/lwuGmP24f8sHs6GMX9iCdRKmSxp9sfOKtguk/ad3LU3vBn5qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795872138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795872195;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=z1khg19QkCCyqLzNYVjT2EVG0Mtbv7VJZRkh5p6N1B0=;
-	b=RU1ApPSeObtSgLU1GT3F8U/otnUuiIH2fpfDgYGYdOAWKPEs1JUI8DnYw2p2Fjm4XtBW
-	 y3aqJuOIv2059I7S5BlbE1DVlCG4XUM1n7znYPD12l6lI6LRlzIE5azAXgT4ubeUXWCH3
-	 6MEknl2fwg4A5M9iXMUEae3Y1Egom7LQHTWaNCUZEjWVSL39N8fMsk1r7Z2ifPYXtMXdv
-	 K6VXh9nvyRrgHrx++iSP8IVWwf6yQ6g6SsimaRx5P5+lVfqXkc7uDLXKUJXR0Uplt60/v
-	 TZMAHDbjAFYuyTTF+/xrfN3B6yLgRjPzRE6abLNuadmiv85nanPf0Z6ImfIEWvOacPw==
+	bh=lpGorgTRVk91CDnXLkJqoFJwgohLj4+And+XNASYoTA=;
+	b=bKvmoR+cQTzGYC5OpIVrNukfK2/iL7i/L2876nPi3gE+0h7pYUi71XmDavz/ne3ybBt5
+	 kLtjxK2TOzdJYqIxXtwppqSU03WZJyjQqs2Ih68Tw6Wu4ewPzwGHczjk6C4RccttD/ywA
+	 lE6n0MQNzk9vrl5NmKs1vC6mqjOgxWV0ixfzHYwC/syckUdz4JRx0QHNxFpB4OoC/OFmm
+	 cc9QKKW/gIzJ4D3k6+NXvv8yGYCEUFBQx4bFao2TdlHOk9Cqdg6JMmvDahfwcek44kELe
+	 kzA/2CLo3LwQJtvgaBHb48UWTEYxj/vc6nfkfKdTCp7Gmd4+dUSuF+GgH6ibvOa102Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WynxcguJ;
-	arc=none smtp.remote-ip=91.218.175.98
-Received: from mta0.migadu.com (out-98.mta0.migadu.com [91.218.175.98])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L5VAnRs3;
+	arc=none smtp.remote-ip=95.215.58.188
+Received: from mta1.migadu.com (out-188.mta1.migadu.com [95.215.58.188])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CA7606A321
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 13:22:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59CA7606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7FA606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 13:23:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F7FA606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WynxcguJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L5VAnRs3
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=M82Nr7hcoywqRnHAnnxXFMqTcqe+raJxUgzhxpyNeW8=;
+DKIM-Signature: a=rsa-sha256; bh=PECkW6UwtcPNJSpQlEzph6YtBdAbWwz3abm87OWWyNY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795872135; v=1; x=1796476935;
- b=WynxcguJRqPlJfaL8+JvdNs2w/0yW+1AGwUJp6h4fVkunhJVr+qQsk8a0LZMAcVbSrK+yJz1
- 8+kYGKb8EgegQU0+ap94FQHM4I0P2WmYnsXMhp5YJlKA4oSFtHe+KtajakkFOHIxI1HFViGt0fY
- aatbIv09Xe69awH7Ts8A8hwo=
+ t=1795872192; v=1; x=1796476992;
+ b=L5VAnRs3rzuxMnbI/exrAPktNfQNBTaiUawJwbVApkrWV/h6Y+zM3HVz3yiKt32VATIAP0f5
+ WfKrmJI2EwElKDjD090umaW/fAm114H02wZxFFqsHPBI/CIQg+kJSPwJ60QFjgeNntLmRepVCSw
+ rynYQZKFNNPdXQougWo+dti4=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9d5dd37800f29bbb;
-	Sat, 28 Nov 2026 13:22:15 +0000
-X-Mizu-Trace-ID: 9d5dd37800f29bbb
+Received: by smtp.migadu.com with ESMTPS id 0007a1db20a01af8;
+	Sat, 28 Nov 2026 13:23:12 +0000
+X-Mizu-Trace-ID: 0007a1db20a01af8
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <be25ad55-0d86-418e-8133-955ac75b10b2@linux.dev>
-Date: Sat, 28 Nov 2026 13:22:14 +0000
+Message-ID: <df710e1d-8765-4efb-ae80-56cea8987ee6@linux.dev>
+Date: Sat, 28 Nov 2026 13:23:11 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,8 +59,8 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 2/6] ionic: report FEC off as a supported link
- mode
+Subject: Re: [PATCH net-next v6 3/6] ionic: report the configured FEC mode in
+ ethtool_fecparam.fec
 To: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
  <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
@@ -70,66 +70,62 @@ Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
  Breno Leitao <leitao@debian.org>,
  Arun Kumar Prakash <ArunKumar.Prakash@amd.com>
 References: <20261125-ionic-get-fec-stats-v6-0-1ab49c729c00@amd.com>
- <20261125-ionic-get-fec-stats-v6-2-1ab49c729c00@amd.com>
+ <20261125-ionic-get-fec-stats-v6-3-1ab49c729c00@amd.com>
 Content-Language: en-US
 From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261125-ionic-get-fec-stats-v6-2-1ab49c729c00@amd.com>
+In-Reply-To: <20261125-ionic-get-fec-stats-v6-3-1ab49c729c00@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 25/11/2026 23:22, Brett Creeley wrote:
-> From: Eric Joyner <eric.joyner@amd.com>
+> From: "Nikhil P. Rao" <nikhil.rao@amd.com>
 > 
-> ionic_get_link_ksettings() lists BaseR and RS as supported FEC modes but
-> never lists FEC off, although ionic_set_fecparam() accepts it.  Add
-> FEC_NONE to the supported modes, and to the advertised modes when the
-> port is configured with FEC off.  Read config.fec_type once for that
-> chain: firmware updates it by DMA, and with a read per comparison a
-> change between them could leave no FEC mode advertised.
+> ionic_get_fecparam() fills fec->fec with the constant
+> ETHTOOL_FEC_OFF | ETHTOOL_FEC_RS | ETHTOOL_FEC_BASER.  The uAPI defines
+> fec as the configured FEC modes, so a port configured for RS reports
+> all three:
 > 
-> Firmware does not report which FEC modes a port supports: the port
-> identity has a field for them, but firmware leaves it unset.  So the
-> list holds every mode an ionic device can use, and firmware rejects a
-> request for a mode the port cannot run.  BaseR and RS are already
-> listed on every port this way.  Off follows the same rule: some
-> devices' firmware rejects it, others accept it.
+>    Supported/Configured FEC encodings: Off RS BaseR
 > 
-> Fixes: 4d03e00a2140 ("ionic: Add initial ethtool support")
+> where it should report RS alone.  Take fec->fec from config.fec_type.
+> Supported modes belong in ETHTOOL_GLINKSETTINGS, which
+> ionic_get_link_ksettings() already fills.
+> 
+> fec->active_fec still reads config.fec_type; reporting the operational
+> mode is a separate change.
+> 
+> Fixes: e95f922f4c2f ("ionic: implement ethtool set-fec")
+> Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
 > Signed-off-by: Eric Joyner <eric.joyner@amd.com>
 > Signed-off-by: Brett Creeley <brett.creeley@amd.com>
 > ---
->   drivers/net/ethernet/pensando/ionic/ionic_ethtool.c | 9 +++++++--
->   1 file changed, 7 insertions(+), 2 deletions(-)
+>   drivers/net/ethernet/pensando/ionic/ionic_ethtool.c | 5 +++--
+>   1 file changed, 3 insertions(+), 2 deletions(-)
 > 
 > diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> index 29b9a8502b8e..16c6e4c9852e 100644
+> index 16c6e4c9852e..e7262a842eda 100644
 > --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
 > +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> @@ -149,6 +149,7 @@ static int ionic_get_link_ksettings(struct net_device *netdev,
->   	struct ionic_lif *lif = netdev_priv(netdev);
->   	struct ionic_dev *idev = &lif->ionic->idev;
->   	int copper_seen = 0;
-> +	u8 fec_type;
+> @@ -432,17 +432,18 @@ static int ionic_get_fecparam(struct net_device *netdev,
+>   	switch (lif->ionic->idev.port_info->config.fec_type) {
+>   	case IONIC_PORT_FEC_TYPE_NONE:
+>   		fec->active_fec = ETHTOOL_FEC_OFF;
+> +		fec->fec = ETHTOOL_FEC_OFF;
+>   		break;
+>   	case IONIC_PORT_FEC_TYPE_RS:
+>   		fec->active_fec = ETHTOOL_FEC_RS;
+> +		fec->fec = ETHTOOL_FEC_RS;
+>   		break;
+>   	case IONIC_PORT_FEC_TYPE_FC:
+>   		fec->active_fec = ETHTOOL_FEC_BASER;
+> +		fec->fec = ETHTOOL_FEC_BASER;
+>   		break;
+>   	}
 >   
->   	ethtool_link_ksettings_zero_link_mode(ks, supported);
+> -	fec->fec = ETHTOOL_FEC_OFF | ETHTOOL_FEC_RS | ETHTOOL_FEC_BASER;
+> -
+>   	return 0;
+>   }
 >   
-> @@ -298,11 +299,15 @@ static int ionic_get_link_ksettings(struct net_device *netdev,
->   
->   	linkmode_copy(ks->link_modes.advertising, ks->link_modes.supported);
->   
-> +	ethtool_link_ksettings_add_link_mode(ks, supported, FEC_NONE);
->   	ethtool_link_ksettings_add_link_mode(ks, supported, FEC_BASER);
->   	ethtool_link_ksettings_add_link_mode(ks, supported, FEC_RS);
-> -	if (idev->port_info->config.fec_type == IONIC_PORT_FEC_TYPE_FC)
-> +	fec_type = READ_ONCE(idev->port_info->config.fec_type);
-> +	if (fec_type == IONIC_PORT_FEC_TYPE_NONE)
-> +		ethtool_link_ksettings_add_link_mode(ks, advertising, FEC_NONE);
-> +	else if (fec_type == IONIC_PORT_FEC_TYPE_FC)
->   		ethtool_link_ksettings_add_link_mode(ks, advertising, FEC_BASER);
-> -	else if (idev->port_info->config.fec_type == IONIC_PORT_FEC_TYPE_RS)
-> +	else if (fec_type == IONIC_PORT_FEC_TYPE_RS)
->   		ethtool_link_ksettings_add_link_mode(ks, advertising, FEC_RS);
->   
->   	ethtool_link_ksettings_add_link_mode(ks, supported, FIBRE);
 > 
 Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
