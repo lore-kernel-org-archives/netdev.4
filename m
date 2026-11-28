@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795878519;
-	b=LdYpCWMXy456Z1Wt+lu1z3tz1cwTAEfXo6nnkpy9X7yRlqfhUfVBK0KO5D1YcJYp1Eoi
-	 WmVrmdPI/s8y+5HQmNLj3C16uUPvpDSrDIpWqQsnLzG447DSd27s5MduCCgaDrluxPr+U
-	 HJztSeCaEyyDOpsmU1tFgKLZ88rwK9NPkEdhOEyH5C9gXf6r4NO65qdWtnY/u2rl/ld/A
-	 J1cuRIZFkNoFpQUQ3g9X4pw2psoGJwPvxE27DFQGew7FNcFnmVUcg9vIkFQLC0iXz+xll
-	 62FZLld+GMNThJ1PoFmm+eTzy3d/G4xjN9MFdhr6NV32DOYnQryksG38Sgd099Ustcw==
+	t=1795878520;
+	b=g981oZJLD9a2yXu7Q0MuGUl9CkniquCcbi+aFKJKct3Z9LF76yo0q0rj9m86XX9yjl0B
+	 PJIgJQWgLIALXsYdQT31PqVXxSM9qBslqkZzKwAjzJ7AHC7hZZpc7/8ayVR063X4o8ibz
+	 qq93KqYkZQOmg4NUiaLm6JKaZPKJMYvy6m/F1guk5YOEFjIQ/vPXxSiSEFKWdant+apL3
+	 TcztkHt+HKygIir1yxb1ZpAZj1snTtWNFIO9YgrIMeya8kLmg6SntlZme0R3DryugZ7Nq
+	 CQLLyG7F8RlNmEPHReVXNHUAThVKnlw6trrIQsCGHJKO3Z6pbSaW9TdSHDbn7fAHn5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795878519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795878520;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=KByFkq80/W8HwWeYva3/faNNZPdr67a+Zot4Kn/R/l0=;
-	b=RHZr+T6wtNaBZxGiJULFtPAT3HKw4iNKzleU/vh4SnWIwMKr4W1fiN6oHM5ATai35UB3
-	 27bL4wqdzwxtjPmGEmYdrayr+IUXd6nvzHvD2cgbMaEZiFyidVsBx0jbUJpslDoe9TGkb
-	 GXIwftWpuvHAUMfrNLno01tm7IEM7RHpBh3UcSP7b9fV8856mK49q641vI5BHpqY9l8tT
-	 4S4SXkg/gXnGiYDL8vqcHJV55mdvn/dRC8j3IjOb6sTtnx1H4RlwEnXSsJ8nuKuN8DL54
-	 tMCzQUEap8VcFVqfLXE34KyJZYAm4L0yqegUhaad9thOD3/2enxsU4ZvHlgsvmjScSQ==
+	bh=y9GLQz/P1DO6rHcfPvp7TBkvtbpdWfc/tcxwLDRJi5A=;
+	b=Oao8beQpDS+E1Qh/8iOhv1wEubPKxWqy87luIHM2oD/cZMl9P8YXgQsmhwcYmUIeg4+I
+	 jiHrwohhnH7h1VGuSB1YWdtor0/3HiKhXN+U67Ee62JR5B/P2Z95xHZlqts9V9sxFGRbC
+	 ZQjYX/ly6twA8Vbc5SalUQ00Mgc4j+8WM9N/5aNrIsGQcY1ADqAAf3SoELh8ob0gK9hpr
+	 YmgMsVv2+oD/7rZ2OHbT1cQuM1lOtLWWhIVt58N4z7bsXxJKoZlP/lRAK2EWBmOQZ+Qr4
+	 JJl/L0mV2dAeAOgyayH3Zs2D3JJhYCcn0FxJVzHFOHbISPjniSx5VO2uZsNxdGiealA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwkaxziH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STQ2mS9y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEFA606A31C
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 15:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DAB606A32A
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 15:08:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AwkaxziH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A041F000C1;
-	Sat, 28 Nov 2026 15:08:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STQ2mS9y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0C21F000C1;
+	Sat, 28 Nov 2026 15:08:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795878519;
-	bh=KByFkq80/W8HwWeYva3/faNNZPdr67a+Zot4Kn/R/l0=;
+	s=k20260515; t=1795878520;
+	bh=y9GLQz/P1DO6rHcfPvp7TBkvtbpdWfc/tcxwLDRJi5A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AwkaxziHvIFMwMgYXTW79Qmv0W6HjWWINKVpoBxUa3d0FUd3P8RJZsV+Op0JKgq+J
-	 relQXv9qytgguV1y0N4rRR21A/WvcRdZe/yxTRUehE1Ixp+HkUcXC1wgB5UmKey7ll
-	 U8nacvPoGQpzzVSvgClSTSn9ebnMize4VN5bFiAlO8jzlwnMVcve9zHIGDr9X+FkgS
-	 mIlArksFhelFmrYWpKzmnMcVIlEC0MgqOj2Tcx2LrLTmjCzePkXfPREEsQVsBpDttM
-	 cxY0fE0MbCdoh/EJUSY7w9NbZqX57esg38zKf6TRpIKXt0wfhHSn55SVuYzl6GYOdW
-	 ZBYaGdr7GHTZQ==
-Subject: Re: [PATCH v6 net-next 06/15] selftests: xsk: split xskxceiver main()
- into setup, run and cleanup
+	b=STQ2mS9y5MrE0ZznQST079UTyW1OF9KsBx46PcTZfG1EPp4WFu0eKpSoISaYOFoWh
+	 WPQwuAdDNX7FG3NP9w+JrkwwYC6qX3/9cD/B0lHpu0DdFC2jVe2/1KgDaUz+ydxDpR
+	 9+8ap0lB+0msrAkd5nGjzYaN7zSnKQwH3YuGEg2tsvz0xO4J1Ko/rP1Sux6TTWKxKe
+	 cCVdFJp8CeLg+oTMTqRMMz8vUIcgay64piEib9jdn99h3i33JLa3Cj0Q4JrMYuerA7
+	 XCyWN0VFmkr040DTXKjS/erGg12ev7BlbJdidGf1xbQH7RQbcS0cFPQmMBC8sJBxvx
+	 tqHvuCZHNJ2eg==
+Subject: Re: [PATCH v6 net-next 09/15] selftests: xsk: send UDP over IPv4 or
+ IPv6 between the interface MACs
 From: netdev-bot+sashiko@kernel.org
 To: maciej.fijalkowski@intel.com
 Cc: netdev@vger.kernel.org, magnus.karlsson@intel.com, stfomichev@gmail.com,
  kuba@kernel.org, pabeni@redhat.com, tushar.vyavahare@intel.com,
  kerneljasonxing@gmail.com, bjorn@kernel.org
-Date: Sat, 28 Nov 2026 15:08:38 +0000
-Message-ID: <179587851820.3135.3520054893170043796@kernel.org>
-In-Reply-To: <20261127150527.1122049-7-maciej.fijalkowski@intel.com>
-References: <20261127150527.1122049-7-maciej.fijalkowski@intel.com>
+Date: Sat, 28 Nov 2026 15:08:39 +0000
+Message-ID: <179587851934.3135.12090559509261913535@kernel.org>
+In-Reply-To: <20261127150527.1122049-10-maciej.fijalkowski@intel.com>
+References: <20261127150527.1122049-10-maciej.fijalkowski@intel.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,102 +70,47 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] xskxceiver now exits with a different status on several setup
-  failures, and the commit message does not say so.
+- [Low] The commit message says that xsk_set_flow() makes "the smallest
+  packet grow to 64 bytes over IPv4 and 88 over IPv6".
 
 --
 
-selftests: xsk: split xskxceiver main() into setup, run and cleanup
+selftests: xsk: send UDP over IPv4 or IPv6 between the interface MACs
 
-This patch splits xskxceiver main() into bind_iface(), detect_mode_caps(),
-mode_supported() and cleanup_iface(). It also makes run_pkt_test() return
-its result, so that main() has a single exit path. ksft_print_header() is
-now called right after option parsing, and -l exits with 0 without a TAP
-header.
+The xskxceiver test packets change from loopback-ethertype frames between
+made-up MACs to UDP over IPv4 or IPv6 between the real interface MACs. The
+flow is set with --src-ip, --dst-ip, --dst-mac and --udp-port. The XDP
+programs now redirect only test UDP traffic and pass everything else to
+the stack. The header and minimum packet sizes become variables that
+xsk_set_flow() sets.
 
-> diff --git a/tools/testing/selftests/net/lib/xsk/xskxceiver.c b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-> index d82224a4fa4b0..97eece4c57f89 100644
-> --- a/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-> +++ b/tools/testing/selftests/net/lib/xsk/xskxceiver.c
-
-[ ... ]
-
-> @@ -185,17 +183,40 @@ static void print_usage(char **argv)
->  	ksft_exit_xfail();
->  }
->  
-> -static bool validate_interface(struct ifobject *ifobj)
-> +static void bind_iface(struct ifobject *ifobj, const char *ifname, thread_func_t func,
-> +		       char **argv)
->  {
-> -	if (!strcmp(ifobj->ifname, ""))
-> -		return false;
-> -	return true;
-> +	size_t len = ifname ? strlen(ifname) : 0;
-> +
-> +	if (!len || len >= sizeof(ifobj->ifname))
-> +		print_usage(argv);
-> +
-> +	memcpy(ifobj->ifname, ifname, len + 1);
-> +	ifobj->ifindex = if_nametoindex(ifobj->ifname);
-> +	if (!ifobj->ifindex) {
-> +		ksft_print_msg("Error: cannot resolve interface %s\n", ifobj->ifname);
-> +		ksft_exit_fail();
-> +	}
-> +
-> +	if (init_iface(ifobj, func)) {
-> +		ksft_print_msg("Error: cannot initialize interface %s\n", ifobj->ifname);
-> +		ksft_exit_fail();
-> +	}
-> +}
+> PKT_HDR_SIZE and
+> MIN_PKT_SIZE now stand for variables set by xsk_set_flow(), so the
+> smallest packet grows to 64 bytes over IPv4 and 88 over IPv6.
 
 [Severity: Low]
-This isn't a bug, but should the commit message mention that the exit
-status changes here?
+Does the smallest packet actually grow over IPv4?
 
-Before this patch, two setup failures exited with KSFT_XFAIL (2):
+Before this patch, test_xsk.c and test_xsk.h both had:
 
-- an -i name that if_nametoindex() could not resolve went through
-  exit_with_error(errno), which ends in ksft_exit_xfail()
-- an init_iface() failure printed "Error : can't initialize interfaces"
-  and then called ksft_exit_xfail()
+    #define MIN_PKT_SIZE			64
 
-bind_iface() now sends both through ksft_exit_fail(), which exits with 1.
+After it, xsk_set_flow() in tools/testing/selftests/net/lib/xsk/test_xsk.c
+computes:
 
-A failed pkt_stream_generate() in main() changes the same way. It used to
-call exit_with_error(ENOMEM), and now it does this:
+    pkt_hdr_size = sizeof(struct ethhdr) + ip_hdr_size +
+                   sizeof(struct udphdr) + PKT_HDR_PAD;
+    min_pkt_size = ALIGN(pkt_hdr_size + MIN_PAYLOAD_SIZE, 8);
 
-	if (!test.tx_pkt_stream_default || !test.rx_pkt_stream_default)
-		goto out;
-	...
-	if (ret)
-		ksft_exit_fail();
+Over IPv4 this is 14 + 20 + 8 + 2 = 44. ALIGN(44 + 20, 8) is 64, the same
+value as the old constant. Only IPv6 grows, to ALIGN(64 + 20, 8) = 88.
 
-ret is still TEST_FAILURE at that point, so this path also exits with 1.
+The IPv4 payload of a minimum-size packet does change. It drops from 48
+bytes (the old PKT_HDR_SIZE was sizeof(struct ethhdr) + 2 = 16) to 20
+bytes.
 
-The interface name handling changed too. The old parse_command_line()
-copied min(MAX_INTERFACE_NAME_CHARS, strlen(optarg)) bytes into the 16 byte
-ifname[]. A name of 16 or more characters was therefore left without a NUL
-terminator. bind_iface() now rejects such a name through print_usage().
-
-The commit message calls this a split of main():
-
-    Prepare xskxceiver for one endpoint per process by splitting main():
-
-The only exit status change it mentions is:
-
-    -l prints no TAP header and exits with 0.
-
-At this commit, xsk_prereqs.sh test_status() prints [ FAIL ] for status 1
-and nothing for status 2. Its summary counts any non-zero status as a
-failure, so the overall test_xsk.sh verdict stays the same.
-
-Those scripts are removed in the next patch, "selftests: xsk: run one test
-case per xskxceiver invocation". The new exit codes remain until the end
-of the series, and no later commit message mentions them.
-
-Could the commit message add a sentence about the new exit codes and the
-name length check?
+Could the commit message say that the IPv4 minimum stays at 64 bytes with
+a smaller payload, and that only IPv6 grows to 88?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127150527.1122049-1-maciej.fijalkowski%40intel.com
