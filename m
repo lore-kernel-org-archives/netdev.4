@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.215
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795872427;
-	b=dG6lGIBJl6smjHJGXPm2yv5u9MqQ2Ygrmu/cPMzmisHPJFHRWlCMmbsuKCmlVXxU+flX
-	 kwlP91xiOCq/sQ1vCJAX5lZSQ63WC1k3q5pgsuhM15WF+KE63Zq1gW7nSOeGWhRPu16lM
-	 hVUZ1rATS6xgiuCgcQKDrnNITgWfPceIf9dN4ly6mWWY+lG19s/GLLiQOOPWU6++tFoWo
-	 vrlnNtPRqeR+IzIgMnErcG/3Xw1Uw4R+VWwcmvTVCMHS24dQFnpo2VsUbz1D1ayNBwMJw
-	 nFNcQGRY2j1grzHu4ChjQ1EHGdIzYTiO19FvfCoZK/52PtLLjbRGXp8v0ufGoqUllvA==
+	t=1795872750;
+	b=Oy+fm7wORVGJtsWPKwMYK9bdMxquHxY9Q9lUMn9LNy07UrgQTYMYKfo3uH6lBSDcLu4d
+	 gWwCk0k3wep0cIvl5AlDQlE9C0PPTF/fuMhU56yfbhRcrfcgg1LUamKSXG5wMaYR9n3nP
+	 eShvE/qeYIL0KMIHz6cda4jeVUTLPZhlsclTBXDPg6LQXynuHmqBFkSp67OgwWeUw5Hl4
+	 GIg9e1I8t6zqS0sKBYmDgUjFRnn4xtvH8vNbF4EnH4/1kWYzS9IwbiyRXw0SOVLrcWJq/
+	 cJdlKe86AC4HI+LZ5p6/A9Dr/5xpG18JOPacbnNOFZ25j8ojywwe/rT/eaeNtMOQ+oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795872427;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=y1CGm0DOj0GrV1DZgqQfpNyHkCSRsdiW1lhCd+rjp0E=;
-	b=eJ5nOA2GPjVMlx/7u788QxG8Ci1v9snp/Zm2QMheu6HHd9wvloLXRmrpObDprmj4xeji
-	 SKKjBrADjXr+8ulEYe8t6YhxUSL3lqtU63+jy70yYmKt8gGyknVW30BdyNKoHvUzhNTbm
-	 GHs1M4Jgz4s5SL0Z5QGpAjrI3h2C/cEoJbaux0/gcD5MQx9cAbTdvxdfkLc2uF2fMAs/g
-	 uYj3KyksVsTTSTKl8zgmt5gLRK79r3p6PjboJoq99bww3iVhYSykvFDwQKJshfaDhJN5N
-	 mTLwUPZAHWP6qvRePErreOL97x1W8LG22hrADPeceU2U4CsrM4gAvjaasJY7hk0ddrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795872750;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=4V2a+V6fQG2NiQXAdRuUPTgWpRpo/WBcKKqghb1iDS8=;
+	b=J5cyBm/qkzBq5M2g1nmeSqCMTnCK1TibDKlbe93QVtdxdoiR2ksyPzaDqQXP3SInzCUw
+	 kLI/X3drO48g2w4yg5J0FJa2SwB+EuvPcZJupaGOu8VURCSbbEoWS2D4ovDA/e8QgVY1U
+	 M/weGrTtnsfacYyDJAq81peFJgG7X+y4yLFomsbI0Vk6Ay7tCgsRvkOh4tspG0+hFhZWb
+	 1j2Pumo1v3cwAQQA/Nv3Jx5TIQTGzWzj5++WpIRIXRJIQpfej5VKM3ckkYQCcQVRUiYcc
+	 37oqh56/eVOPzzIO5yYXISiMvEXRxSI+DQP+0H6l7uGPUbUDlPYcu/TgKhz3Ou/nd3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BaMYROqB;
-	arc=none smtp.remote-ip=95.215.58.215
-Received: from mta1.migadu.com (out-215.mta1.migadu.com [95.215.58.215])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMFbXXy3;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9841F606A31F
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 13:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9841F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453E2606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 13:32:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 453E2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BaMYROqB
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=afgMoV3K2lG+DKHagNQiFeDBZOjQZD1id38rykierGY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795872424; v=1; x=1796477224;
- b=BaMYROqBNrDaQFHSd8gSHQvDoM+8mKoj9Jb1TJV3q7S/EgnZcZzES/gdOtY8b9X2AWfVkSuI
- urLHc/yRF853d8NPgMsRa+jDGK04ha0UIu3BXgzsHN+inehIZV6OIZWeKyh8Cc5+ZlY8PvkNgqc
- wxChMHSOou/hF5yIShd0ueKw=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f673b9da5201df75;
-	Sat, 28 Nov 2026 13:27:04 +0000
-X-Mizu-Trace-ID: f673b9da5201df75
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <be432c81-2337-444f-94bd-bf7f9660f181@linux.dev>
-Date: Sat, 28 Nov 2026 13:27:03 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMFbXXy3
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so61164195e9.3
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 05:32:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795872748; x=1796477548; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4V2a+V6fQG2NiQXAdRuUPTgWpRpo/WBcKKqghb1iDS8=;
+        b=TMFbXXy3VkgZTK+h4ARTANj0bd2OJWcSuDzdl4CAQt389Lpai+AVfRc4XA/gYyacly
+         R879Dgv0XBK8CYbhAZ65Kc2El88wpAV7RM+wotXPg60QlWi7LV6TpyZIbr8Um0C23an6
+         u8TQHz1N77s+FngyeyQ1L9xezzYMnq3z1q5gZyPlEmGptbiiGxR+FxenDTbXlJBq90e9
+         mWsGq3acSFGPFShfLOaefOfjfSYazcTTWM+chxcEoBBQ9QljloO9eXgUQTZEX7eoBpeK
+         bbiItkLRT3BRPAdlFbxhWj+dtp56eg+NcFz0UNzFKiLv8c1LTAHMzmFtQU8SlAwAy5pU
+         W14w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795872748; x=1796477548;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4V2a+V6fQG2NiQXAdRuUPTgWpRpo/WBcKKqghb1iDS8=;
+        b=k6YnZeOAr8d/FGnAERs9mg5Q8RIrebADdApc2VIRxvyeRL9hrB4Vs8TOeotYze07Z5
+         R15qH+YUvIv2XCmQ7kSFj5OorQMHUWtn+ktlahPiIQCXAGJDseXajRMFA+xWyGxU/kt6
+         Ay4CZUB/lfcMuXZnYNlcqiktx3Qy/hY0AIuD6VOvmp4BLXgr90ah0Mck+WS5QoIqnMJM
+         saFDyk8T4QlbnlrUopB1hGuI+nxdFfa78WPj6ZsJLNxuiv7Gk70Mdnili/7qe5mogyWi
+         aGASg17bokXlrraf7Gs8j2QNX5PeX+VphX9UZziMCziv6U2QcHphNRQ+idslF94ux3P6
+         cwRA==
+X-Forwarded-Encrypted: i=1; AL+hErHYDJrbZRkDoPj+ddC8MLiSsRvVOClAXOT1zhRLqIro0psBtOftyiDD0jwg2BlyCAzWE0RMePw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5vUJs+Q3kHpLQFmshOcS+xYtNTuPzkN7608QJ3wzqoICXLvTR
+	k4BS82yxnT7/9LG6Db5XA5SdX/8uBSVB4LivdDOH5uksh49Uy+vl98za
+X-Gm-Gg: AZFdTZdRK62mVr9L93jFsXdLg0EGZ1VaDLP0U0gWDZ2Cu6pLtIRmWJRRBUF26B9cANq
+	XeJ0l4B5H3Jc88fDm7+iCNC++KGIKS7lS13P5ZARkLzLYlc56YoJtEwevL0HbbiF7VZuBIlgVPn
+	YrwIU7lNFOjd9UEpwSbSGdPt1X8DMgputD8/Ybf68q4rk9pO1gU95jP+6+XQLCgxNEfslztd00X
+	qwA5UyUUo671GJh8WvzulRytNEu/sRc/w1P1aNfSJT6AmI9u9+NcrnzSJlBqpM1EEeZcf4zoPvT
+	8ZSkWJnJyIe/bjAPbulDik7PqnBYTYR0mzsLoaVOGRashpMs8Hu5jeqDDq4DB+cLyakXnvOPriO
+	iJwh0Ox/ixx7eZLfvMMKgFn2+Qc02jPAxRJ9hztR2Bv9ZaIrI0F7WqsRSS/lZ/rJuazbcKe0Zdv
+	RNfVmd9zMACFwqEdYbiOKz1Lp4Qp1BJOTq8762g2jYBl600fajdtTtYYyhQXqRbFM6LuQw0sgBL
+	vw0Cr78rF0WPRkLkmv8ZqZnEHXMbH56u5i8TlTbBpQFCGeB7gTtMEi+pmYIRQDZaf3aRQkxFDqA
+	EkDbxfRoQBF71Nx5MpsyyFgbdK1VHi+6GyAKlb0lJWRCdXLs7hI51GZSqr+UFQUCTYxmECyfefz
+	HHJcIQPquv41NBeMUCn+4+dm/7oVqBT9PwQQm
+X-Received: by 2002:a05:600c:1d2a:b0:4b7:6942:39bf with SMTP id 5b1f17b1804b1-4bb88814031mr666559775e9.28.1795872748317;
+        Sat, 28 Nov 2026 05:32:28 -0800 (PST)
+Received: from pc.tail250202.ts.net ([87.110.86.243])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865b1sm790112755e9.5.2026.11.28.05.32.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 05:32:26 -0800 (PST)
+Date: Sat, 28 Nov 2026 15:32:23 +0200
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: Antonio Quartulli <antonio@mandelbit.com>
+Cc: intel-wired-lan@lists.osuosl.org, 
+	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Heiner Kallweit <hkallweit1@gmail.com>, Joe Damato <joe@dama.to>, 
+	Sven Auhagen <sven.auhagen@voleatech.de>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v5 0/6] igb: fix runtime PM resume issues
+Message-ID: <5k4igk5etdbmaweimm5ams44kwe3vzcqjmnck6a2w2iyhsfsvd@ianca2g23kva>
+References: <20261124235723.1135808-1-antonio@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,84 +106,89 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 5/6] ionic: report the operational FEC mode
- from ethtool --show-fec
-To: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Shannon Nelson <sln@onemain.com>
-Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
- "Nikhil P. Rao" <nikhil.rao@amd.com>, Eric Joyner <eric.joyner@amd.com>,
- Breno Leitao <leitao@debian.org>,
- Arun Kumar Prakash <ArunKumar.Prakash@amd.com>
-References: <20261125-ionic-get-fec-stats-v6-0-1ab49c729c00@amd.com>
- <20261125-ionic-get-fec-stats-v6-5-1ab49c729c00@amd.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261125-ionic-get-fec-stats-v6-5-1ab49c729c00@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261124235723.1135808-1-antonio@mandelbit.com>
 
-On 25/11/2026 23:22, Brett Creeley wrote:
-> From: "Nikhil P. Rao" <nikhil.rao@amd.com>
-> 
-> ionic_get_fecparam() fills fec->active_fec from config.fec_type, the mode
-> the host requested, which on an autoneg link is whatever was last
-> programmed while the link negotiates something else.  On an autoneg
-> link, read it from status.fec_type, where firmware reports the
-> operational mode.
-> 
-> status.fec_type was carved out of the reserved area by commit
-> c4e7a75a096c ("ionic: updates to ionic FW api description"), and
-> firmware older than that leaves the byte zero, which reads as FEC off.
-> With autoneg disabled the port runs the configured mode, so keep
-> reporting config.fec_type there; only autoneg links on such old
-> firmware report FEC off.
-> 
-> Fixes: e95f922f4c2f ("ionic: implement ethtool set-fec")
-> Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
-> Signed-off-by: Eric Joyner <eric.joyner@amd.com>
-> Signed-off-by: Brett Creeley <brett.creeley@amd.com>
-> ---
->   drivers/net/ethernet/pensando/ionic/ionic_ethtool.c | 15 +++++++++++++--
->   1 file changed, 13 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> index 312cd3e5e404..3b6c436104d1 100644
-> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> @@ -438,18 +438,29 @@ static u32 ionic_fec_type_to_ethtool(u8 fec_type)
->   	}
->   }
->   
-> +static u8 ionic_active_fec_type(const struct ionic_port_info *port_info,
-> +				u8 config_fec_type)
-> +{
-> +	if (READ_ONCE(port_info->config.an_enable))
-> +		return READ_ONCE(port_info->status.fec_type);
-> +
-> +	return config_fec_type;
-> +}
-> +
->   static int ionic_get_fecparam(struct net_device *netdev,
->   			      struct ethtool_fecparam *fec)
->   {
->   	struct ionic_port_info *port_info;
->   	struct ionic_lif *lif;
->   	u8 config_fec_type;
-> +	u8 active_fec_type;
->   
->   	lif = netdev_priv(netdev);
->   	port_info = lif->ionic->idev.port_info;
-> -	config_fec_type = port_info->config.fec_type;
-> +	config_fec_type = READ_ONCE(port_info->config.fec_type);
-> +	active_fec_type = ionic_active_fec_type(port_info, config_fec_type);
->   
-> -	fec->active_fec = ionic_fec_type_to_ethtool(config_fec_type);
-> +	fec->active_fec = ionic_fec_type_to_ethtool(active_fec_type);
->   	fec->fec = ionic_fec_type_to_ethtool(config_fec_type);
->   
->   	return 0;
-> 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+On 25 Nov 00:57, Antonio Quartulli wrote:
+>igb can be runtime suspended when the link goes down (with
+>power/control set to auto). Resuming it calls functions that need RTNL
+>without holding it (patches 2 and 4), XDP and XSK changes race with a
+>resume (patch 5), and devices that can't signal a wake-up are suspended
+>anyway, so their port stays down when the link comes back (patch 6).
+>
+>Patch 1 fixes the XSK pool disable path when the device has fewer rings
+>than the stack has queues: a NULL dereference with VFs (a single Tx
+>queue on 82576), or after a fallback from MSI-X to MSI on resume. Patch
+>3 keeps such queues while they still have an XSK pool, so that the pool
+>can still be disabled.
+>
+>Tested with the 82576 emulated by QEMU, including, with test-only hooks,
+>a runtime resume and a simulated system sleep (the suspend/resume
+>callbacks called directly, as the test kernel has no CONFIG_SUSPEND)
+>with the device forced to come back with MSI and a single queue.
+>Patches 1 and 3 were tested with a zero-copy AF_XDP socket: closing it
+>after enabling a VF oopses (queue 1, stock igb and v3) or warns and
+>leaks (queue 2, v4), and warns after a resume forced to use MSI (v4);
+>patch 5 by closing a socket and attaching an XDP program while runtime
+>suspended. Not tested: real hardware and PME wake-up, a real system
+>sleep, the MSI-X allocation failure itself, the window before the work
+>item runs, SR-IOV with runtime PM, and a device that can wake up. Not
+>run under KASAN.
+>
+>Sashiko also found two pre-existing issues in the XSK queue disable/
+>enable paths (the Tx NAPI isn't stopped when Rx and Tx don't share a
+>vector; a failed buffer reallocation leaves the queue half torn down);
+>they will be fixed separately.
+>
+>igc has the same issues (see the notes); Joe Damato offered to test on
+>igc, so its fix will be sent separately.
+>
+>Changes in v5:
+>- new patch 3: keep the stack's Rx queues that still have an XSK pool
+>  (Janis)
+>- patch 4: cancel the work item before a suspend (Sashiko)
+>- new patch 5: resume the device before changing XDP or XSK settings
+>  (Sashiko)
+>- patch 6: check pci_dev_run_wake() when scheduling the suspend
+>  (Sashiko)
+>
+>Changes in v4:
+>- patch 1: also handle queues with an Rx but no Tx ring, as with VFs:
+>  tear down the Rx ring and skip only the Tx part (Sashiko); subject
+>  changed from "don't disable rings ..." to "don't touch rings ..."
+>
+>Changes in v3:
+>- new patch 1
+>- patch 2: set the real queue counts on system sleep resume and from a
+>  work item on runtime resume, and drop packets for queues the device
+>  doesn't have until then (Janis, Sashiko)
+>- patch 3 (now 4): link the NAPIs from the same work item
+>
+>Changes in v2:
+>- patch 2 (v2 patch 1): keep setting the queue counts in __igb_open(),
+>  only skipping them on resume (Sashiko)
+>- mention the tested hardware in the commit messages
+>
+>v4: https://lore.kernel.org/netdev/20261120210134.133238-1-antonio@mandelbit.com/
+>v3: https://lore.kernel.org/netdev/20261119140412.163202-1-antonio@mandelbit.com/
+>v2: https://lore.kernel.org/netdev/20261116153041.3002666-1-antonio@mandelbit.com/
+>v1: https://lore.kernel.org/netdev/20261113105835.3821433-1-antonio@mandelbit.com/
+>
+>Antonio Quartulli (6):
+>  igb: don't touch rings that don't exist when disabling an XSK pool
+>  igb: fix RTNL assertion when resuming from runtime suspend
+>  igb: keep the stack's Rx queues that still have an XSK pool
+>  igb: link queues to NAPIs under RTNL after runtime resume
+>  igb: resume the device before changing XDP or XSK settings
+>  igb: only allow runtime PM if the device can wake up
+>
+> drivers/net/ethernet/intel/igb/igb.h      |   1 +
+> drivers/net/ethernet/intel/igb/igb_main.c | 144 +++++++++++++++++-----
+> drivers/net/ethernet/intel/igb/igb_xsk.c  |  37 ++++--
+> 3 files changed, 143 insertions(+), 39 deletions(-)
+>
+>-- 
+>2.56.1
+>
+Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
