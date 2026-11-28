@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795877110;
-	b=fCwWE9e/8vKuoWdwOW8Nhwdjw4NEjzGnrRPzDnrVI/AWVZM/uvS80MCu8mJY8Myi5tE+
-	 7ssJB7h1CPEeA1yupZqUgxrwpgrfLigji+nMcH5EXLvhNPbbSU1qBgwoVvGy1sbMBqBi5
-	 1ZI13HJnbHwA//IgMS57mbFvG0+I98NLkD1TN4hTssgNySGmNtvhUSKHXtTL+tl/XRzZn
-	 W2HNFaINrmwXkCwJSXBthp6fIOG0mKkMFeSuSpSpxHj8pxHTtOjcbFR/nSHrMEkUpPCZg
-	 HQbXN2DV2PlKHvVuwax8BLlRaDlQDYYTmEgdp5LPYaqhiPiBOh/Tb072EbGTDuvZF+g==
+	t=1795877338;
+	b=cRxiIn4lbxk1XqqmFCoQunZy+xdI+JRs5XLjsTqRmVghcRlL7ScvBzyKT+bFtbr2J3Tg
+	 nIN/89FFe9n3LeEEB2DxThvZa4lpcrHnkKBQ6s87M0J1fi3m9PVoK86EXw5Wv1nzoSCoO
+	 FwOJ4gog7QIifKiUwuyNkrmRWZqzQuRBzRMuLW8On4stYJrXt+1dpym9Lr/m1ibutRU4T
+	 8eCqnfqDiT2Gs+s3WzAWgya9GLt3g64okZyDmdhJhwbuuDwBVIZUSTxpM1bSTO5+vzjdT
+	 vLqjFPZmEMdg66HbPfXBZtxFQMXumMsZohoeADlMCbvyOHG8fuBKypKTGa4gsr45zpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795877110;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=yYzGGwI5EbgAAj/SOn20ulTMZQ+hqedEJnub6nNYwrI=;
-	b=EBu3ZPS0AWckdjI5oVNM71X/pz9/WnNavnK6jD7V6/8h0LnOWXJR3JolLd2tUJ9JuXa2
-	 j8afEk3SycMYmSOhtxUUmI03XDTs6qeMlZtGQEvJg7W1EkXPBJaUPc5N7EVl448xgkmO4
-	 NndTnk7HIbztGunZ7gk/vmcW/UaOfjuh14kPec8nOnP6242DVtg2u4/xPyhTmg+OyDRi+
-	 okOHqBJrFSJapAcFJWuhBH+a5dkWCFS7mQN7T9EUA91naAFFyGvjUV7X7o5ytzIfb0maO
-	 D5XHMNycHmJHKQqhAwTSQv2tgbTg3GnQS2Y/ZarAe5yDwoMOOzmizUGuZXI2XSiGdEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795877338;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rTHeRwO8yVcE9iIw7hXmHM/QOylhrGQrDsqOfoX4uuI=;
+	b=OwpfRbct8xr+Sxt6psob2sT4bZ16uF5xX2xQY8br4SlR8IktTYpeB+e1dkqPC4Fck+iQ
+	 2JES5GeBDtYn9HyRwJ7KMhB4Orz2uVkPgFANACb9UBleOhf3SIxXFQjdCkyBi2XJhSUji
+	 xmrhEhtbshigVZ7MLL0Fz/k0SIQ+rWRnJnFga8qbbje44OG21Kq9WxWoL+UyJjcpPsfip
+	 npPZpiPo2bFnTXSJT1gZGvoY/x1qwbDMbpMWmMTQJiEgHojNnk/ayP9BDZnRw3TPdmQel
+	 ffxKBCOIG5YVa9dT3USzxODE++zgnv5NqBPiQ4wAxkTNgH/nJUBys/KnKLrn0iOM2WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Ikc0j2;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=uCeVIxNu;
+	arc=none smtp.remote-ip=109.224.244.123
+Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7786D606A321
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 14:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7786D606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2473606A31C;
+	Sat, 28 Nov 2026 14:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2473606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Ikc0j2
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f0440f49f4so61746155ad.0
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 06:45:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795877110; x=1796481910; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yYzGGwI5EbgAAj/SOn20ulTMZQ+hqedEJnub6nNYwrI=;
-        b=f5Ikc0j2v2pFZM0WwyInT2c7aCfYqJz8kDfU8fBjRpkBqDwuO4YdXUHal05a4qkF9T
-         AD2wmjdDMR/3XwfO5vU1P0MWw+vB+gGW+tboGT2c5SBBQgBzXEx86MSmd6Qrzp29fkxp
-         PTjjvDf8oep726sMLOKvcvzpRUOcrOwholUndk7q8L9UgaB0hOrNeTiKiQ/wqNHOYssn
-         Jf0z88ovj9MvIfWp5nYEEcpvnJ1IYpcqJOpGQYWrfZW76vWisF6ugUHmSsakCVuikD/U
-         FfdDDkVRleEVoHkRKAKRvq3kSkZm1Jf/cgpYp61J3KXW5Qot1Chk+pSQr4WG4MBBJRrk
-         dOpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795877110; x=1796481910;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yYzGGwI5EbgAAj/SOn20ulTMZQ+hqedEJnub6nNYwrI=;
-        b=MYu/hfDTB/CP82v9MCRHH/Weao7hCPNAgZ2d4U1GG0mtlohHwPG4fYcUzxAA4BUQ7y
-         mNBSwcWnqLEnxa3doUJZ+0WbAC72ofZK4wgvLhHfGzbxa1w7t0xkHmSGgMe27MaA09Cs
-         13N8huMEzo1Ds6NY+pjRskGTcZs/JGqMpGlGPLV6YXJTb9sZyRTNUGryYcWdouKJfHCD
-         choDC8L6FEWn1ajHmmch+5xD6dHFNjNrRF1Lke+DBznA0EPKQ0BX3eiIHVO2VAYXnKPH
-         CZtFhUDU4oYqDE2wCulFFg6qdSwv2uikA+yhgRghTfaPYbJ6U/D/rH8Y6AEJAicj5T2H
-         wmyA==
-X-Gm-Message-State: APuU4Z/Chk2xybZtTtKC4EBTdOUUGzc5t0coxdgMkaDL4T3C7/MTH00K
-	dLMU+U6iAPRHtgzuT5TPXytoC45A3p0dOyiveUkyG16XW+7FpUv6fLH3ZNdct+BMPab8uw==
-X-Gm-Gg: AZFdTZeOfcURzNrcBGLtO5NHKi1K8IshV8exCmj8oFwC2xvl42xwKbUkPdsQg9/CR1T
-	MJBFRt/oN44Btk6aNcMRiVYxkalvKhxOneJD8aqAVLZi2O6tpyrwc2K9Rsyyi+1e8616+cGSdch
-	TB2Kj7bVvCf06caWnftB8tuCpVJp1p79PXLLQB3hoRvXCtWl8DQnMqUs4CuN+k/Pp8yJr2MZRAU
-	IYh6mphQOzIXHU8TVZkzaEd80QyBKhODt/t6ZTEtQCJwaGd2K88fZFNq9SdOVI9VSfWgnoMO3Q2
-	ORHYAKffcRTYrXJWEmLt69Aq+nO8df6ieThxUuNTuriTFyAm1xw1E1s+gmF//gY5SHamqTTkglf
-	IPrXTMM6obwbtrsGgEuf6jCQBxCOtXqIqcG0j37sAwry1sXX45mJ2Ps0Yy5lUYSqx4j3XpRrpfJ
-	dx0IV68kuHuTpauK2+dZbVfFpsv9ap/oLvl/bAxZ5NvccIhwQztU17ww8s2kSdQROvRWFVDxbFv
-	5npaACW8DhQFuyEQcV9Qd8LEYy4iHqwmAOUqDkptwpV++LpfGVx5xDLFKncprDSiy2QB4K754+i
-	s+RHHD/8RhJdiMkOGG9MfIGhUT+mulwt1p3P43Xppxqx/VQ7XXdxr3Dp4JLyeJS5yhBEMWtQRA=
-	=
-X-Received: by 2002:a17:903:2285:b0:2f0:41c7:9a40 with SMTP id d9443c01a7336-2f041c7b268mr303096595ad.4.1795877109640;
-        Sat, 28 Nov 2026 06:45:09 -0800 (PST)
-Received: from BSDHENRYMA-PC1.localdomain ([43.132.141.31])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdec1168866sm4926108a12.25.2026.11.28.06.45.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 06:45:09 -0800 (PST)
-From: Henry Martin <bsdhenrymartin@gmail.com>
-To: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Peter Oskolkov <posk@google.com>
-Cc: netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] netfilter: ipv6: fix out-of-bounds write in fragment reassembly
-Date: Sat, 28 Nov 2026 22:44:37 +0800
-Message-ID: <20261128144437.819730-1-bsdhenrymartin@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=uCeVIxNu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1795877334; x=1796136534;
+	bh=rTHeRwO8yVcE9iIw7hXmHM/QOylhrGQrDsqOfoX4uuI=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=uCeVIxNuKDn8dOYWfNzEdjCl9krO/UuiM6Clt5vu8XU8AbygObWHtLDZW5AI4/jC2
+	 WzJoziWj3HY6fAhhm8cLMqBOImiNdnNQpuqh9rkLJhBIoKJ3vVjQGBX+aPpQ7XkRgc
+	 cLJWgr/EC63sOSvVq1l7jAPxuvW6yDGoFbjw+pB0Qx2zwYAXDstl6uIr6nd4aaUXzF
+	 2FIRxS0bzcpSOH/nVbqRefduT2FCMgEUhbFNdhCh06lSzLitxz8T+y2FPGmFfalovE
+	 ibm4Ex8GwAgjGpnDbLNPlkhWvUBJUGOhButNKx0tOLv9oCjmxSfMjCjS/v7b3fatXZ
+	 mm2wdIm4Qzxbg==
+Date: Sat, 28 Nov 2026 14:48:50 +0000
+To: netdev-bot+sashiko@kernel.org
+From: Bryam Vargas <hexlabsecurity@proton.me>
+Cc: Mahanta Jambigi <mjambigi@linux.ibm.com>, Dust Li <dust.li@linux.alibaba.com>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, "D . Wythe" <alibuda@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>, Ursula Braun <ubraun@linux.ibm.com>, Wenjia Zhang <wenjia@linux.ibm.com>, Stefan Raspl <raspl@linux.ibm.com>, linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>, Tony Lu <tonylu@linux.alibaba.com>, Simon Horman <horms@kernel.org>, Guangguan Wang <guangguan.wang@linux.alibaba.com>, linux-rdma@vger.kernel.org, netdev@vger.kernel.org, Hidayath Khan <hidayath@linux.ibm.com>
+Subject: Re: [PATCH net v9 2/6] net/smc: bound the receive length to the RMB
+Message-ID: <20261128144844.1385070-1-hexlabsecurity@proton.me>
+In-Reply-To: <179483403531.3136.8089060655556532664@kernel.org>
+References: <20261112-b4-disp-0287c16e-v9-2-e5e8fa688177@proton.me> <179483403531.3136.8089060655556532664@kernel.org>
+Feedback-ID: 199661219:user:proton
+X-Pm-Message-ID: 1bb2895e801c5085280a8fd1eb88e916f2868a9b
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,180 +64,55 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-nf_ct_frag6_queue() trusts the on-wire payload_len, which IPV6_HDRINCL
-lets diverge from the real packet length.  A fragment whose payload_len
-is smaller than its extension header chain yields end < offset.  Only
-end == offset was rejected, pskb_trim_rcsum() takes the negative length
-as a huge unsigned value and does not trim, and the lying fragment is
-queued as is.
+On Mon, 16 Nov 2026 13:00:35 +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [High] The patch relies on spliced bytes being counted exactly once: in
+>   bytes_to_rcv until they are handed to the pipe, then in splice_pending.=
+..
 
-inet_frag_queue_insert() walks the rb-tree by offset, so a fragment with
-end < offset lands on the wrong side and breaks the invariant that
-rb_first() is the first fragment.  When the queue completes,
-nf_ct_frag6_reasm() mistakes a small later fragment for the head and
-stores the trailing nexthdr byte at
-skb_network_header(skb)[fq->nhoffset].  nhoffset is controlled through
-the extension header chain and can point far beyond the head buffer.
+Both cases hold by inspection and neither is new: the review of v8 [1]
+described both. They are the error exit of the chunk loop in
+smc_rx_recvmsg() and the debit after the loop; 2/6 changes only the
+comment on that debit. The failed second chunk dates from 9014db202cb7;
+the short count needs a vmalloc'ed RMB, so b8d199451c99.
 
-The result is a one-byte controlled out-of-bounds write past a heap
-object, which corrupts neighbouring slab objects and panics the kernel,
-e.g. on mainline v7.4.0-rc4 (KASAN build):
+The bound doesn't rely on the single count: min(bytes_to_rcv, rmb_len -
+splice_pending) keeps the read that follows either case inside the RMB,
+double count included (by inspection). The commit message says the
+splice_pending change is only for a reader that runs between the cursor
+update and the drop in smc_rx_pipe_buf_release(), and the changelog in
+the cover says the failed second chunk is a different bug, not fixed
+here.
 
- Oops: general protection fault, probably for non-canonical address
- 0xed6d696d6d6d6d6d: 0000 [#1] SMP KASAN NOPTI
- CPU: 0 UID: 1000 PID: 78 Comm: poc Tainted: G        W
- RIP: 0010:skb_release_data+0x1e7/0x640
- Call Trace:
-  <IRQ>
-  sk_skb_reason_drop+0xbd/0x320
-  nf_ct_frag6_gather+0x13f2/0x28a0
-  ipv6_defrag+0xa6/0x190
-  nf_hook_slow+0xa5/0x1c0
-  ipv6_rcv+0x147/0x260
- Kernel panic - not syncing: Fatal exception in interrupt
+What goes wrong after that is the same as on unpatched. After case 1
+the read returns stale bytes from past the producer cursor and cons
+ends past it; I haven't worked out what the peer's writes do then.
+After case 2 splice() has reported bytes the pipe never got, and the rx
+window the peer sees stays short by that many.
 
-Fix the class rather than a single comparison:
+Hidayath Khan's "net/smc: do not credit bytes that splice() did not
+take" [2] covers this accounting: the patch handles the short count,
+your case 2, and its review raised the failed second chunk, case 1,
+which Hidayath agreed to fix in v2. The same review raised the
+splice_pending drop that 2/6 moves; his reply announced a separate
+patch for it.
 
- * reject a payload_len that promises more than the skb holds before it
-   is used to derive end;
- * reject end <= offset right after the range check and before the
-   MF/LAST_IN state machine, so a dropped fragment cannot leave
-   fq->q.len and INET_FRAG_LAST_IN modified;
- * apply the same ordering to ip6_frag_queue() and ip_frag_queue(),
-   which share the check and the rb-tree invariant.
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but spliced pipe
+>   buffers keep pointing into an RMB that has already been handed back...
 
-end == offset was already rejected; end < offset is never a valid
-fragment.
+By inspection, yes: nothing holds the RMB slot while a pipe buffer
+points into it, and smc_conn_free() doesn't look at splice_pending.
+The conn->freed test isn't from this series, and 2/6 only moves the
+splice_pending drop that follows it.
 
-This issue was discovered by Tencent CodeBuddy Security.
+[1] https://lore.kernel.org/all/179364387064.3131.5492897013975868107@kerne=
+l.org/
+[2] https://lore.kernel.org/all/20260820085543.967490-1-hidayath@linux.ibm.=
+com/
 
-Cc: stable@vger.kernel.org
-Fixes: fa0f527358bd9 ("ip: use rb trees for IP frag queue.")
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
----
- net/ipv4/ip_fragment.c                  | 13 +++++++++++--
- net/ipv6/netfilter/nf_conntrack_reasm.c | 18 +++++++++++++++---
- net/ipv6/reassembly.c                   | 17 ++++++++++++++---
- 3 files changed, 40 insertions(+), 8 deletions(-)
-
-diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 0688be8142c4b..3cc12e8b1786b 100644
---- a/net/ipv4/ip_fragment.c
-+++ b/net/ipv4/ip_fragment.c
-@@ -294,6 +294,17 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb, int *refs)
- 	end = offset + skb->len - skb_network_offset(skb) - ihl;
- 	err = -EINVAL;
- 
-+	/* A fragment must carry at least one byte after its IP header,
-+	 * otherwise end < offset and the rb-tree ordering breaks.  Reject
-+	 * before touching any qp state.
-+	 */
-+	if (end <= offset)
-+		goto discard_qp;
-+
-+	/* tot_len must fit in the skb; IP_HDRINCL lets it diverge. */
-+	if (ntohs(ip_hdr(skb)->tot_len) > skb->len - skb_network_offset(skb))
-+		goto discard_qp;
-+
- 	/* Is this the final fragment? */
- 	if ((flags & IP_MF) == 0) {
- 		/* If we already have some bits beyond end
-@@ -317,8 +328,6 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb, int *refs)
- 			qp->q.len = end;
- 		}
- 	}
--	if (end == offset)
--		goto discard_qp;
- 
- 	err = -ENOMEM;
- 	if (!pskb_pull(skb, skb_network_offset(skb) + ihl))
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index f25ff2a12a824..953eb25e440c7 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -184,6 +184,14 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, struct sk_buff *skb,
- 
- 	payload_len = ntohs(ipv6_hdr(skb)->payload_len);
- 
-+	/* IPV6_HDRINCL allows payload_len to differ from the real packet
-+	 * length.  Never let it promise more than the skb actually holds.
-+	 */
-+	if (payload_len + sizeof(struct ipv6hdr) > skb->len) {
-+		pr_debug("payload_len exceeds skb length.\n");
-+		goto err;
-+	}
-+
- 	offset = ntohs(fhdr->frag_off) & ~0x7;
- 	end = offset + (payload_len -
- 			((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
-@@ -193,6 +201,13 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, struct sk_buff *skb,
- 		return -EINVAL;
- 	}
- 
-+	/* A fragment must carry at least one byte after its fragment
-+	 * header, otherwise end < offset and the rb-tree ordering breaks.
-+	 * Reject before touching any fq state.
-+	 */
-+	if (end <= offset)
-+		goto err;
-+
- 	ecn = ip6_frag_ecn(ipv6_hdr(skb));
- 
- 	if (skb->ip_summed == CHECKSUM_COMPLETE) {
-@@ -236,9 +251,6 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, struct sk_buff *skb,
- 		}
- 	}
- 
--	if (end == offset)
--		goto err;
--
- 	/* Point into the IP datagram 'data' part. */
- 	if (!pskb_pull(skb, (u8 *) (fhdr + 1) - skb->data)) {
- 		pr_debug("queue: message is too short.\n");
-diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index 91a65fe673500..2f20b0f745cf5 100644
---- a/net/ipv6/reassembly.c
-+++ b/net/ipv6/reassembly.c
-@@ -124,6 +124,13 @@ static int ip6_frag_queue(struct net *net,
- 	}
- 
- 	err = -EINVAL;
-+
-+	/* IPV6_HDRINCL allows payload_len to differ from the real packet
-+	 * length.  Never let it promise more than the skb actually holds.
-+	 */
-+	if (ntohs(ipv6_hdr(skb)->payload_len) + sizeof(struct ipv6hdr) > skb->len)
-+		goto discard_fq;
-+
- 	offset = ntohs(fhdr->frag_off) & ~0x7;
- 	end = offset + (ntohs(ipv6_hdr(skb)->payload_len) -
- 			((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
-@@ -138,6 +145,13 @@ static int ip6_frag_queue(struct net *net,
- 		return -1;
- 	}
- 
-+	/* A fragment must carry at least one byte after its fragment
-+	 * header, otherwise end < offset and the rb-tree ordering breaks.
-+	 * Reject before touching any fq state.
-+	 */
-+	if (end <= offset)
-+		goto discard_fq;
-+
- 	ecn = ip6_frag_ecn(ipv6_hdr(skb));
- 
- 	if (skb->ip_summed == CHECKSUM_COMPLETE) {
-@@ -178,9 +192,6 @@ static int ip6_frag_queue(struct net *net,
- 		}
- 	}
- 
--	if (end == offset)
--		goto discard_fq;
--
- 	err = -ENOMEM;
- 	/* Point into the IP datagram 'data' part. */
- 	if (!pskb_pull(skb, (u8 *) (fhdr + 1) - skb->data))
--- 
-2.53.0
+Thanks,
+Bryam
 
