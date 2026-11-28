@@ -1,44 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=145.239.82.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795878299;
-	b=sOMhP31BNCogz8OuD84QsVjhdotob4GU6YSfYcZuGrBavmMO9auWOwf1Ht1eDLTTYAIY
-	 7F6+BPMHrTvKam5rrgp3qPSYmRLtYV7cWw4fMKHyzeLMTH8jtTrXNuUtMa8HzF6KjBB6f
-	 BIE8lD7BFBG0caNP5RPUCfJShVPrIR4fdLS0Ay9zU1knWQEBezsFwtrv0C8/TbAvzNiib
-	 xyYFA7ab4ZmloA7IVr4gdiQVFrmn8ViE3++vOapztOS5kqk8Nx9aGJRC1oDWpa7ueMxXS
-	 HUa7ksnUEymQ013A3kRaBfhqplxi9yi/R2BbrkIWH60eM2fiSziA2pi0/Jz+6dZcj/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795878299;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 Disposition-Notification-To:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:Sender;
-	bh=XQYaC1OGjjaYawwDE0pW25W49/SGHQua3j6bpgylExg=;
-	b=sCX0zSCJIEfWgcYq9cZNg0k1uaH4PU/l7uHLtLPutXpVBFVoap9JpWldRe80WLwdKqb2
-	 lnS0SxXX4y1DOLJXlYO7UhgwRSjFo+ZFE+8h7L5i4XSLp50tllBSxI36hhZu7MCqEPBUt
-	 IGT4wLMaoUB7FEro+r3mBpiyVD5RlkxYz4shivxKYKL82nGwjrN4tjEh7gVeS3ZP+OFyv
-	 WvT1sd7aUa7XVPdy9LaWXkqW+Kd+e42pK6y17N8SktSS5PgWesGbqs0bfBOBTeyMUPF94
-	 K0XehwIy6qH9TpwCCygr65zRSzNHK4eLquqw0M3znNiV0Uw0Rv7i2ceXZ0YW1TLsD/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=maciej.szmigiero.name;
-	spf=pass smtp.mailfrom=vps-ovh.mhejs.net;
-	arc=none smtp.remote-ip=145.239.82.108
-Received: from vps-ovh.mhejs.net (vps-ovh.mhejs.net [145.239.82.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795878311;
+	b=o1jDfGTnXtKv9dgANQFStK4LbMO0K5+c39wTd3+DxFDYa1wEmz5KoLG7m+tl3DpRI1G+
+	 PMU4EeGrx7wFq4Ew6Pf2gq8uQDZRWRSKiFjqqOwm9wTfO3MmAUdZMsQ9hcndAG0d8Y4ae
+	 rqItufpEkpJ+VR6IHTGrCgvSfcHnJV0z8oWRBjHNDf6Z+ikEWDyFW4US5Qg4bIA9D7Vs5
+	 zdEGFqvCu2IcSZEv2UmDns56jONQ683jUDKF/yKGR9Tg5Atz1mDk4oAx5SFhcO4nM7i6l
+	 p5t82MaqzdmHetkGWZUQZPbunMwG12+vuLSUctcGmXldo9AiEs2cCa9kPoPwlR8eRbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795878311;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jjUK3mTmNs6/+OO/6Li9H4he+8cJ1blaQGPAJ3xuvy8=;
+	b=usy3iqaMvCgdYjPt1YS1Vji9FJjKGgYYTv+SmiYA6YFPHLVhbtbQKE5HjIZvAewHXVDi
+	 VYAP5WbvQrLmwVQ+I2r8arNLJouaId7ufilk/uIWA1pNLs1Jok99GkQdaZy4MIVVppwZD
+	 nxGC0UteC6cd+QN6D5OTy6oARYtoBawgu386sB93ruKyWLzaqAoGVxAJ3Qz9a4LkYiK5K
+	 iWqREOSdK3xdwUhhe3gCeSqrdbAWpBpQFA+L0Dky/56RRlqOZxxsrPclsQmt0tcQ5b62B
+	 074IxWE2qgPw6kTC06x+19X1BSRcR6Ai4sKWx+hdhpwepnrGrYp+w6hzomIan2Lkybw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzZwS195;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B11606A31C;
+	Sat, 28 Nov 2026 15:05:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzZwS195
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795878311;
+	b=3pHN0KeIEsWxsoarrw2hq44cMaT+Sk3qYdqxP1BNWGF9XXBSf3IOvMHgnaVMYZiuTki3
+	 rtPxF2mlRRyz6+hwajLbLhR+dFfP/NDHvex3paU7v4wlNCd/aopCzx1WjmjwpkT6Vyhv+
+	 dl/23w/aO6LdgYjJv6YTNy/JjEp45Usuk9AuP1l/VCrvmSzdv6gE4VPZA07fcvQU4UEjk
+	 Xi9p+itiRK0lC0tnqLSulOFJkiEHuoZREBNTU2KH145ZHt/pgOZ0xUZLDCJA51JvFpsvZ
+	 RB62SUVokOeFwMgJO3zk2BkPTSO+WBQmbgGzM9345u+CGHdGt2JHLUQaflkF0EVA0tw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795878311;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jjUK3mTmNs6/+OO/6Li9H4he+8cJ1blaQGPAJ3xuvy8=;
+	b=3nDaIbfiPmHRGE69hPy2EPiccTrKCQ3O+G8BB1pmoXhoueNz5V81g8+h1ZOPLT25MNaI
+	 0acY/oXgeeJ4ltZDreAe/DgSk7ZVN40Bcjov5WX2oAXOKd7yzNGJlfQyV+MkGfQiNUxGw
+	 8nWPrd/powxo03SlswtbQohaZ8kD7D4dVpTVH0kSft8zdl17WRXWvVMN0sRbz+sryVkQJ
+	 h8kewsoOASKY/HZ0ZrhRQbijaUhqm0bYe4ThDBsMpsYb1vP1Pfa60ye0I8qHs1frpytsU
+	 Nwr5Ae8EYlZQfpljAAC5Un6kVyijiO6PXux1SG5D1WXTIGS4b+WoPNCwpgQleVypjYQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1675C606A321
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 15:04:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1675C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=maciej.szmigiero.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vps-ovh.mhejs.net
-Received: from MUA
-	by vps-ovh.mhejs.net with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.1)
-	(envelope-from <mhej@vps-ovh.mhejs.net>)
-	id 1xXJyk-00000001Kto-1Qtd;
-	Sat, 28 Nov 2026 16:04:42 +0100
-Message-ID: <26f19a1f-8f60-4402-afc8-96fe46611998@maciej.szmigiero.name>
-Date: Sat, 28 Nov 2026 16:04:37 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 7142F1F00893;
+	Sat, 28 Nov 2026 15:05:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795878311;
+	bh=jjUK3mTmNs6/+OO/6Li9H4he+8cJ1blaQGPAJ3xuvy8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GzZwS195tkEk6XxEQtJLbvI7iJ7GE54BpQDdPIMyf2sqqAMjc3a/8fhKwJ5AFV4CU
+	 LLl/9xyDi450JMjaNbW6x21nVr3KBLCVH65iRZDArVrnsn50osXN4lSlkO+27Hp6mU
+	 k0I96JCliIL9dE01r7Zsn66qOAE5QJ14zyko/1YockP4Qknejdv5t+rOd8W+b/Vq+9
+	 DzDFHW3Im9AJyNdkV31/DXr+noDzLAbuWHVZmjawKtcY2if7xtXGpiC8PUsLGHn1D9
+	 NvQbtf8h2WS2kb8luI0KzUMqodVazsBKSohWctwfV9rvbYxaL9Y+qHp1CzjI0NGczN
+	 socgzcJ3ICj6w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 003DD4E122;
+	Sat, 28 Nov 2026 15:05:07 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Sat, 28 Nov 2026 10:05:07 -0500
+Subject: [PATCH net v3 1/2] dibs: loopback: reset the client id when the
+ owner unregisters a DMB
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -48,142 +83,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 2/2] net: wwan: iosm: re-bind the driver when the
- modem rebooted during S3
-To: David Westen <davidlwesten@gmail.com>
-Cc: netdev@vger.kernel.org, Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Sergey Ryazanov <ryazanov.s.a@gmail.com>,
- Johannes Berg <johannes@sipsolutions.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-References: <20261126194143.32283-1-davidlwesten@gmail.com>
- <20261126194143.32283-3-davidlwesten@gmail.com>
- <fd2a9a0a-106e-467b-acd0-7045410305e3@maciej.szmigiero.name>
- <DN659J3QCZRL.2PU3PICXJW6K9@gmail.com>
-From: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>
-Content-Language: en-US, pl-PL
-Autocrypt: addr=mail@maciej.szmigiero.name; keydata=
- xsFNBFpGusUBEADXUMM2t7y9sHhI79+2QUnDdpauIBjZDukPZArwD+sDlx5P+jxaZ13XjUQc
- 6oJdk+jpvKiyzlbKqlDtw/Y2Ob24tg1g/zvkHn8AVUwX+ZWWewSZ0vcwp7u/LvA+w2nJbIL1
- N0/QUUdmxfkWTHhNqgkNX5hEmYqhwUPozFR0zblfD/6+XFR7VM9yT0fZPLqYLNOmGfqAXlxY
- m8nWmi+lxkd/PYqQQwOq6GQwxjRFEvSc09m/YPYo9hxh7a6s8hAP88YOf2PD8oBB1r5E7KGb
- Fv10Qss4CU/3zaiyRTExWwOJnTQdzSbtnM3S8/ZO/sL0FY/b4VLtlZzERAraxHdnPn8GgxYk
- oPtAqoyf52RkCabL9dsXPWYQjkwG8WEUPScHDy8Uoo6imQujshG23A99iPuXcWc/5ld9mIo/
- Ee7kN50MOXwS4vCJSv0cMkVhh77CmGUv5++E/rPcbXPLTPeRVy6SHgdDhIj7elmx2Lgo0cyh
- uyxyBKSuzPvb61nh5EKAGL7kPqflNw7LJkInzHqKHDNu57rVuCHEx4yxcKNB4pdE2SgyPxs9
- 9W7Cz0q2Hd7Yu8GOXvMfQfrBiEV4q4PzidUtV6sLqVq0RMK7LEi0RiZpthwxz0IUFwRw2KS/
- 9Kgs9LmOXYimodrV0pMxpVqcyTepmDSoWzyXNP2NL1+GuQtaTQARAQABzTBNYWNpZWogUy4g
- U3ptaWdpZXJvIDxtYWlsQG1hY2llai5zem1pZ2llcm8ubmFtZT7CwZQEEwEIAD4CGwMFCwkI
- BwIGFQoJCAsCBBYCAwECHgECF4AWIQRyeg1N257Z9gOb7O+Ef143kM4JdwUCaZD5QgUJESzD
- fQAKCRCEf143kM4JdxkAEAC9cPa1ONCizZerNCJR9fI1ezsYWjNYpTWoYWT2vWug8repG8EJ
- E6/l300/TRf0kYy9vNC0PUe+uJeJig2HxfwuCAHECobvvANSEq+KTUXq1sE3tJ7ZKCZwDiR/
- zs4axmFlZVzFUHkzCqH/y7xBBHHQJrtSD0W/Gs1DbCb1xCblyE4uzQ9DytlxkZdVgXt3Fmm8
- Xa6JAxoDnUktl6LWpQ4tW6IRXN4gOQeRQKzREIIbk1gEvba/60JvuS1GX2KK2/SRODspF9TV
- 5IKHmnepKOSpwLhkR3U4uV1D/4aqcJaDsH1krdAse5nkyXXQ7aBMvGLx2KADaoq6uhBFswyZ
- L7/AuhKEq4+YTuvE+EBYJS1YXFCisqQgG2zDGQc2I5AVpQlF6isKa+kcQBT7V27XuSrcsYdH
- Op7nJynlyBg7nYkgAdy+zLgQ+0fgCmtWha5qJUP6oVWcMfA6btSiN+rNkMylqgXbkeHgdDkr
- 1+VshxGvQSMm/4DStFJwZ7zEln9qxr4AQbfdugNZmMb3F/haKvUuNh2TJHICgbwjEDryZipf
- 2iUjqBVVzW4ut7fgHkBq9yw2Vy5ryr+R/N/1Pja6gvtvU53dfDIGXxBRGTQFD92xXVd/Ml8/
- G0QvpiUCuUBvVGJb8k0Xlx9CYWlyFqoNUevPW8e8CCw+j3i+H9tMPuvJjs7AzQRaRrwiAQwA
- xnVmJqeP9VUTISps+WbyYFYlMFfIurl7tzK74bc67KUBp+PHuDP9p4ZcJUGC3UZJP85/GlUV
- dE1NairYWEJQUB7bpogTuzMI825QXIB9z842HwWfP2RW5eDtJMeujzJeFaUpmeTG9snzaYxY
- N3r0TDKj5dZwSIThIMQpsmhH2zylkT0jH7kBPxb8IkCQ1c6wgKITwoHFjTIO0B75U7bBNSDp
- XUaUDvd6T3xd1Fz57ujAvKHrZfWtaNSGwLmUYQAcFvrKDGPB5Z3ggkiTtkmW3OCQbnIxGJJw
- /+HefYhB5/kCcpKUQ2RYcYgCZ0/WcES1xU5dnNe4i0a5gsOFSOYCpNCfTHttVxKxZZTQ/rxj
- XwTuToXmTI4Nehn96t25DHZ0t9L9UEJ0yxH2y8Av4rtf75K2yAXFZa8dHnQgCkyjA/gs0ujG
- wD+Gs7dYQxP4i+rLhwBWD3mawJxLxY0vGwkG7k7npqanlsWlATHpOdqBMUiAR22hs02FikAo
- iXNgWTy7ABEBAAHCwXwEGAEIACYCGwwWIQRyeg1N257Z9gOb7O+Ef143kM4JdwUCaZD5YwUJ
- ESzCOAAKCRCEf143kM4Jd4+KEADEBLxVKXGqinMD1nb/QPA0Rj35WluRdPIB2dcDcyTOtiyN
- ErIQQMhr0W4sxZOd741a2nv89VZKjzBNjihOZgbEuHfG/0lhIZ5t6aF7k4gbMctzQT7utzmD
- y5OoV+/VFHguLThwxRvCMkGEieE8Cb4muYdQgaq1s5ipV1IqF3cDYg2iGupnsYSgOfw7ZyvG
- 9c7Fxn7jiD/wI9eL3AesCkVFbF0r/9yLbuW6vh3kd/+bORO1GK4snSjrZLi04bnihnDfa33N
- Pik3cmUZZANzo+HkADZjJ1pl3DZn1Qj8STk6YhaTtJhLKH4lteAlSS4xRIeoiw/2hbzbRr4j
- hnu96hf6ukM7E7oC89SfWGXZHbUds77MFyKvBTCMJnkQq+PbmYp1vgTnOl3JO7ARZ3rNPkHE
- IpOWDjHRyDiKVVxt2bKaELZrFGcYYTVXt9pUfY1xFt76G0piVr50+jTezgMmZYr7aZOrqlUi
- WHQjcZZbROLql/+ngphSgdthGIhVWrIMHJu1UxnRiwKc/fzDFUZ9hFL+W4ZLm+52TzMatpta
- oNdcP9rtsQjdYMNLuwysP4keDX8yBXADwJD7eQ+ryIIKh6X1lBMIWxeZG5W0DQ6/4BCUEbCe
- 1DqkYRtZyUEzgAbaHliaa5t3dfCtSMz5cAbGqxarXc7bKOjA6P8hCwgP0tEypA==
-In-Reply-To: <DN659J3QCZRL.2PU3PICXJW6K9@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-b4-disp-2c190c90-v3-1-c566f64196c8@proton.me>
+References: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
+In-Reply-To: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
+To: Jakub Kicinski <kuba@kernel.org>, 
+ "D. Wythe" <alibuda@linux.alibaba.com>, 
+ Mahanta Jambigi <mjambigi@linux.ibm.com>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ Sidraya Jayagond <sidraya@linux.ibm.com>, Paolo Abeni <pabeni@redhat.com>, 
+ Eric Dumazet <edumazet@kernel.org>, 
+ Alexandra Winter <wintera@linux.ibm.com>, 
+ Dust Li <dust.li@linux.alibaba.com>
+Cc: Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
+ Julian Ruess <julianr@linux.ibm.com>, netdev@vger.kernel.org, 
+ linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>, 
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795878306; l=2224;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=BId6+i8yz1UdldMut/1HZZyea15lkC/2fvpL/Mxf3K0=;
+ b=8+mC+8pdV7DLe/+o5eXWyh9JMDbSjq6/5vRHuTqPEYQf8YL1ttvTBppAzwY7P8LS4c8bhGAtF
+ RvUdu8KJBecBDuxfFBrZnQj1NDls29ccUcJn9xBl2dHQmEPhx3FaaPQ
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
 Content-Transfer-Encoding: 7bit
-Sender: mhej@vps-ovh.mhejs.net
 
-On 27.11.2026 17:46, David Westen wrote:
-> Hi Maciej,
-> 
-> Thanks for taking the time to review this again!
-> 
-> On 27.11.2026 14:49, Maciej S. Szmigiero wrote:
->> That's a much more intrusive change than simply re-binding the driver
->> and to be honest, feels like a hack around various paths in the iosm
->> driver that may be touching a modem that lost its power and then crashed.
-> 
-> Fair point about the size. The aim was to avoid behavioral changes
-> unless the modem rebooted, and, unlike v2, now also avoid possibly
-> re-binding on s2idle or opportunistic sleep.
-> 
-> On my laptop, the order is the other way around: the modem crashes
-> during suspend entry, from the FORCE_SLEEP doorbell (which my s2idle
-> series removes), and writes CD_READY to the shared memory. Then it
-> loses power and boots again during resume. So after resume the modem
-> is fine, and only that stale CD_READY says otherwise.
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-Interesting, I would presume that doing things that crash the modem
-should, in principle, be avoided.
+dibs_lo_unregister_dmb() resets the DMB's dmb_clientid_arr[] entry only
+on the last put. If an attacher still holds the DMB, as when an SMC link
+group is freed while a peer is still attached, the entry stays set after
+the attacher's dibs_lo_detach_dmb() frees the DMB.
+dibs_unregister_client() then warns at rmmod smc and returns -EBUSY,
+which smc_ism_exit() ignores: smc stays in clients[] and dibs->subs[],
+and a later dibs_dev_add() or dibs_dev_del() (rmmod dibs, ISM hotplug)
+calls into the unloaded module.
 
-However, if the modem loses power or gets hardware-reset anyway during
-S3 cycle then it effectively matters very little whether at the point
-of that reset it was fully operational or in a crashed state.
+Reset the entry when the owner unregisters, before its put, as
+ism_unregister_dmb() does. The index stays allocated until the last put,
+and the attacher's writes no longer raise an interrupt for a client that
+gave the DMB up.
 
-> A plain re-bind of the unmodified driver after S3 worked in my tests,
-> but those had no port open and wwan0 down; with this patch I also
-> tested wwan0 up through the suspend. The checks are there because the
-> driver and the modem are out of sync until the re-bind, so the cleanup
-> shouldn't wait for replies or send commands the rebooted modem knows
-> nothing about. If you prefer the plain re-bind, I'll keep only the
-> detection and the re-bind, and test that with a port open and wwan0 up
-> before sending v4.
+Fixes: cc21191b584c ("dibs: Move data path to dibs layer")
+Cc: stable@vger.kernel.org
+Reviewed-by: Alexandra Winter <wintera@linux.ibm.com>
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+ drivers/dibs/dibs_loopback.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-I think for the issue at hand (S3 suspend/resume) currently the cleanest
-and less intrusive solution is to unbind/rebind the driver as the
-hibernation path already does.
+diff --git a/drivers/dibs/dibs_loopback.c b/drivers/dibs/dibs_loopback.c
+index 44a2e74c2efc..566e61a013d0 100644
+--- a/drivers/dibs/dibs_loopback.c
++++ b/drivers/dibs/dibs_loopback.c
+@@ -138,6 +138,13 @@ static int dibs_lo_unregister_dmb(struct dibs_dev *dibs, struct dibs_dmb *dmb)
+ 
+ 	ldev = dibs->drv_priv;
+ 
++	/* Reset before the owner's put: after it, an attacher's detach can
++	 * free the index for a new DMB.
++	 */
++	spin_lock_irqsave(&dibs->lock, flags);
++	dibs->dmb_clientid_arr[dmb->idx] = NO_DIBS_CLIENT;
++	spin_unlock_irqrestore(&dibs->lock, flags);
++
+ 	/* find dmb from hash table */
+ 	write_lock_bh(&ldev->dmb_ht_lock);
+ 	hash_for_each_possible(ldev->dmb_ht, tmp_node, list, dmb->dmb_tok) {
+@@ -155,13 +162,8 @@ static int dibs_lo_unregister_dmb(struct dibs_dev *dibs, struct dibs_dmb *dmb)
+ 		hash_del(&dmb_node->list);
+ 	write_unlock_bh(&ldev->dmb_ht_lock);
+ 
+-	if (last) {
+-		spin_lock_irqsave(&dibs->lock, flags);
+-		dibs->dmb_clientid_arr[dmb_node->sba_idx] = NO_DIBS_CLIENT;
+-		spin_unlock_irqrestore(&dibs->lock, flags);
+-
++	if (last)
+ 		dibs_lo_free_dmb(ldev, dmb_node);
+-	}
+ 	return 0;
+ }
+ 
 
-Especially considering there's AFAIK no programming documentation
-available for this modem so one can't be certain of possible side effects
-of more intrusive changes.
+-- 
+2.56.1
 
->> Also, wouldn't the problematic things that you describe in your cover
->> letter as happening at modem unbind during suspend also happen without
->> any power transition if the iosm module is simply unloaded from the
->> kernel (presumably with modem still connected)?
-> 
-> Yes, rmmod and hibernation run the same cleanup, and both problems
-> are already in mainline: unbinding with wwan0 up hits the
-> use-after-free that patch 1 fixes, and unbinding under traffic lets
-> the modem DMA into the freed MUX buffers. I reproduced them with my v2
-> patches applied, which leave that part of the cleanup unchanged.
-> 
->> If yes, then this new approach is simply papering over bugs in the
->> iosm module cleanup that really should be fixed at some point
->> independently from any suspend/resume transition issues.
-> 
-> Agreed they need fixing, and I'd like to rework the teardown for
-> net-next. But the re-bind doesn't hide them: a modem that lost power
-> holds none of the driver's memory, and the remaining races are as
-> exposed as with rmmod today.
-
-Sure, the cleanup bugs are still there and would be good to fix these,
-regardless whether they can be triggered by unbinding on suspend or
-by removing the iosm module.
-
-However, these fixes should go in separate patches from the S3 fix,
-maybe even into separate patch series.
-
-> Thanks,
-> David
-
-Thanks,
-Maciej
 
