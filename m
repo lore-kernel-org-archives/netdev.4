@@ -1,72 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795881602;
-	b=sZ3DoECiHxeyJLLotNeR3VWgBUw5l8KtvLRMHcOQ51xIFoZGGKq/0iafGcIurUkg2uho
-	 27av/e14p5DXoh9kyikyfUKSpu8dAcQg8bcVSNb1a/QN+T57O+OR7UartquLrOukk/AdN
-	 t9D80q3DVrAhy/4SxQ+/Hl+slfQYMpIP/CPMpL+/ABs3SHSQoTmsUll8pnlzwiPg31fG4
-	 OY9P9wxJEIOSwNWbJ1wtSqUQpNFXO7F5C5Z6hnyb23m2g4egX6fedSxxwwzCOziuvEI8n
-	 tQD83n4y2E0J23OQCAtOqHcN3zU6yQbnyFz/oMZ0CcQVePdyrzA810bWmkpL4QreDhA==
+	t=1795881859;
+	b=2Ef37V00mMC7De8P2Nb0NmuAlSsUy7FaqTs1+AcwPhTk2Uu4eP4irTZOujWGFFDtfNZA
+	 vsu5jgsv4hqK/A3gf1IbveqjZdpc8ZjvNGuDd3dvp3M8wxCc3DHvxpZupWwOfYCw2IOcB
+	 hi70EeQaGQy04T0VDXhwtOr0w7GCXuFyqxAUE5ACzHuim0FOM/As7UGVtlj3z84SVrwGq
+	 3aCs4mKbAKeedp0ktM7h707tT7iVe+OUNdKUIg8Iw2rXhTBGvq04sl9NcHiKDI+YuPMWh
+	 +xgofdqpRaXp6yIQzSNNpbpeKbj22afdXqqnvdltJLCS8OsxNC7nvMDJNyXqNKhtVNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795881602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795881859;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=VDZlYT62DLMq4/bV/vxxwJ3hSgltztB3YVXdaM0u9JI=;
-	b=pp+A8yLKPRFWIgQiiDm8wE4M9Sywp0c5uYA7Cw4mgun1DEXIr5a4wDjmpJ0qxKDfIMay
-	 +PIte3NwZE0BPcaNWLDi1xejfU0mA2AzHYmmva+H+isskKYJ1k4FAhkWTv+SVqT2vUOoD
-	 fsnZfpHWrzl1aXFr7GDQ83k9CPSiOUixbyvmNOxioGtvlf6JSX6hOQ5FsTNaGhrp5mYqH
-	 SC8Q83wnhdL4qTu6ZcXo8GG+upNv7EKE54oS1dvOg8ZsvQebCaOoWADYdfqSKsjiSEvAp
-	 mqtEeJzK/npfxQzl5oSxwgiELidxypyR0r2jSqaHpu8Ad3DF73Q4ksgNQwLTaVhCjKA==
+	bh=y8vn2M+J9MfeAb/SPa6hqVf+fLcZOZfX9GS99IIIR60=;
+	b=R6Cjct6zNMhtfrzoEHk+3x1dFSkqK6LQjIURv8wcFYRdNJj32Ka2xkkD3NsS+9mGuvyX
+	 AqLbdyoSv+SY4L7UkjOdVFKKb3bHgXgZ25HAWbscC/U7po7+HRP88xH8PRIrHpuCNO3Ap
+	 T6pJBM7uIuDOvOe7GF9tntLSY+BnV4+JIrv9AB9advqs6lbVvA4WAhjlL/VLi+es0AZ6q
+	 Q99OvA4CIBetgfye2ZqF6h6prXbX5f/lpd1tQgVAK2TeB/XDr3ILg3QaUohr04CLwnYwL
+	 cKdh6jDMMih/HXtNIe83I1JZqbhHEztFi0eN7zRwDzCawqgDvuF6vXEUpVW0owm6DLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lunn.ch;
 	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=2CxxdLkO;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OEa+WHUy;
 	arc=none smtp.remote-ip=156.67.10.101
 Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210A1606A324;
-	Sat, 28 Nov 2026 16:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 210A1606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B329606A323;
+	Sat, 28 Nov 2026 16:04:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B329606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=2CxxdLkO
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OEa+WHUy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
 	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
 	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=VDZlYT62DLMq4/bV/vxxwJ3hSgltztB3YVXdaM0u9JI=; b=2CxxdLkOoxRth1lz6jYvoBrNj5
-	V1XvifqHJ4/7cb3lsAuw826RLA/oYduRgXEG9wrdkmCfM0KFNJyzaWw7FOj4lGwnrRAzIgNl073lG
-	cgwUpQTcR4i+BnJIps2gvl45uYrsoxLeMjG+sic4Ag0HNPAGCf7GN29kNYkOwe/HsR7M=;
+	bh=y8vn2M+J9MfeAb/SPa6hqVf+fLcZOZfX9GS99IIIR60=; b=OEa+WHUyhAGed+6MCKiWXR9CSs
+	WaTw7+pt1OQ8/GcQlK7gZKLsZx0PBD5IFVTVHQUHQeJ8Uauo6Zn25fAxt1/EcJLRMeheIkvqCYP+m
+	7VhaYPYmv6OHNsb5drPz3JN0QR8DX8YqpO/lIBRpldJ1Uvq0JcEMKhL7NvLRJrHwk11c=;
 Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
 	(envelope-from <andrew@lunn.ch>)
-	id 1xXKpu-0020FX-7v; Sat, 28 Nov 2026 16:59:38 +0100
-Date: Sat, 28 Nov 2026 16:59:38 +0100
+	id 1xXKu6-0020I6-2z; Sat, 28 Nov 2026 17:03:58 +0100
+Date: Sat, 28 Nov 2026 17:03:58 +0100
 From: Andrew Lunn <andrew@lunn.ch>
-To: Paul Louvel <paul.louvel@bootlin.com>
-Cc: Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
+To: Linkui Xiao <xiaolinkui@126.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Jerry Ray <jerry.ray@microchip.com>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Bo Mellberg <bo.mellberg@se.com>,
-	Pascal Eberhard <pascal.eberhard@se.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Subject: Re: [PATCH net-next 3/3] net: dsa: lan9303: add LED mode
- configuration
-Message-ID: <de94e9bc-142f-4e3b-8bf9-b2c2c56e3c27@lunn.ch>
-References: <20261126-lan9303-leds-v1-0-a96731317859@bootlin.com>
- <20261126-lan9303-leds-v1-3-a96731317859@bootlin.com>
- <4d2a5db3-2829-4383-8f8d-05cf7c94fddc@lunn.ch>
- <DN627T3YFWKR.2YJE24R4DRSDN@bootlin.com>
+	Rosen Penev <rosenp@gmail.com>,
+	Christian Lamparter <chunkeey@gmail.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	linux-kernel@vger.kernel.org, Linkui Xiao <xiaolinkui@kylinos.cn>
+Subject: Re: [PATCH net v4] net: ibm: emac: attach and start the fixed-link
+ PHY
+Message-ID: <a7773c81-a42d-4989-a0e3-68851226424a@lunn.ch>
+References: <20261127014748.2908781-1-xiaolinkui@126.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,17 +73,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DN627T3YFWKR.2YJE24R4DRSDN@bootlin.com>
+In-Reply-To: <20261127014748.2908781-1-xiaolinkui@126.com>
 
-> At first, I thought that the fact that this PHY has a single field for all LEDs
-> function would make the vendor property somewhat acceptable.
+On Fri, Nov 27, 2026 at 09:47:48AM +0800, Linkui Xiao wrote:
+> From: Linkui Xiao <xiaolinkui@kylinos.cn>
+> 
+> emac_init_phy() sets ndev->phydev by hand for a fixed link, so
+> phy_attach_direct() never runs. The PHY is missing from the netdev's PHY
+> link topology and ETHTOOL_MSG_PHY_GET dereferences the NULL link_topo in
+> phy_prepare_data().
 
-As i said, it makes the implementation messy, and many of the blink
-modes are going to end up in software, but it looks like the standard
-/sys/class/led API can be used.
+The size and complexity of this change is snowballing. Without having
+hardware to test on, i'm wondering if it is better to just leave it
+broken. I don't think any user has reported it, so it does not bother
+anybody.
 
-I would try to document an a simple to understand way what each LED
-can do in hardware. That way users can try to keep with the hardware
-offload cases.
+What really needs to happen is a complete rewrite, and that definitely
+needs hardware.
 
-	Andrew
+      Andrew
