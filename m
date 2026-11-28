@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795873228;
-	b=QvNdI/IqWMVHL6SDgPUgvw/OFxKGTAmumlOVDjW55xxVRRN7070w5CAkILhF9XP+IemH
-	 7USat5ZSDXVDtHzubu5pP/9ARSuXLYRdPRC+rhIrCepHOwRn0c5UlD49TA4RTv0tHocMx
-	 E4JL5GbMdQMo8DhxZXUwuqqpAExNAlmVKQmGtg/cRvTeoI+iHVpi4cSV/54GS79N5cDiH
-	 va7VPpJb2niLpVJ1l59kynYOJABFZxVGYLilfCPN8yYxCZ2pIAzpwYq5OgNsPHEIgbwxN
-	 Fz7YnEsy2VP6eF8Uyq5lAA8xy5BP1UWDk2IWaIj2+/3wZLetPNiSPpNamliDSs00+PA==
+	t=1795873558;
+	b=BrdDkaMHwlJdA+mpgxyC/B9AYnPh7cUvFVLXZd5ZkAuEP1XusEPv5tdpiub1zCQA4Vzt
+	 mg/S23Vgc9JzQ1xeAb+QW9DK15ykT/6qQVtWqGfY2QsGEXBUDvz0ox1uucI+kVEqXn1xX
+	 WdqOwfEZ8eJ4eyRLH7Y7o7Tv80gK+Y1x3fc57gHGxTsTSN88W4gCiWj2d/KX5L6gG5WjV
+	 I0UKlaJQeNAR60uzcCWIF2ZR0DPKWEtZsPo+l+RAENGvBs2OQWuflK9hMFTZ1bSyVk2WQ
+	 HGCY71+Xeep8zyF1Epi9KujlUzOUmLQBwf97sXcxHGzulzGxucsI8+ig6qSP+MkoopQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795873228;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=QyFV4pisqndkw4NPxkRB4pgaLfPMNmkrYfYabK5Jawo=;
-	b=XBzDS5MIsZcMOM/EA2fQcU+EAiM4o75RpXuEnPjH9oTMCyCiJkpaqDGMmFwTtN/5utAh
-	 NsYGIZAUSUVbP2BGBzY0Cr1mzHHOhWGzTJR4HHFTnW3jbTyPlObgXQ8w30Y+qTukWIoBs
-	 uSaryV2rm8KVvo1OXeZLIj+sZFHXo1l5Mtlk6ntbkLXxLAjvlzA4m/QEncSuT4A/VGy24
-	 MzVCajqnlbIRjmffuhuPGodEDU8pRU/tDKX0km/4B7rGdGDs/eShD2NoBpVLhrumu1YO6
-	 UjtvVR9bjsAkfLbWZNMM/BGIynB33xP/WbjiKqopqueCwCPx4+N14N64FyehABLiGQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795873558;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WnNjUnhpV2/X/O4OU64HGrypP0u1i3XqylPZ6a6hHo4=;
+	b=JQ7lMdF7a1cgey02t33ti+JwrjmYJXW3yk0G0CQexL4ojp93tg0AMcQlhkewfMVeOn03
+	 pihJJ68inDAsPQhshGfHmy/HnG3nsTGys+3hgx7ELl7VNIFCqgcUYYOz/Ce7Spn6fNfXb
+	 yp4gomDXwmQ4wEAHM1EJDWXVMELn4r/rkWsxkd66rcLy4qw0fUfz3JR8w3h+N/uMexObz
+	 swK8yqnDPhnxp/W/njHLOsynQcgti+gjeZSOejlgGoHdZi65lgB7ObWyRimwMWa7fU8aG
+	 pnsTrTEelG7UCuCgnPn0Vr4cSdsQk0NSMWEacdodD2a7/neMnObnA5wSC6LEyr7sAWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hyy8BE7T;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l/t76jlx";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19050606A31F
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 13:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19050606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8AB2606A31F;
+	Sat, 28 Nov 2026 13:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hyy8BE7T
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so33225205e9.2
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 05:40:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795873226; x=1796478026; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QyFV4pisqndkw4NPxkRB4pgaLfPMNmkrYfYabK5Jawo=;
-        b=Hyy8BE7ThnPiEgCqVkJoKTCxCsy9TFJLNY9Xbv5dw5e02Rrpqietxr4bgIIee3ira5
-         rGlIml89ZGFsNTqero2ajm+P+6KFgWdpvWDgVIFUsHkWV0YSOmP9p5IOi2uSFZzhWhVm
-         4nkF3R9OtX/3U/3Ihmmu5ZB/MyM1gM5FkALLdcX3396e+lJnBqGDreoTxX+tG6rBwIS+
-         TfZwdzqLM8QkLn++l+YSRlYqIIHk3mE16+ggxqn9QxL9vyuEw5m5IiM6gtjF2c3eNVJo
-         LDE53a/PCBf71+FrgEJlYOD5cQ+dDSMbgoMdK+qcEWZC9FXSeY+U4q8+AD4eeWjhEjHK
-         oN1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795873226; x=1796478026;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QyFV4pisqndkw4NPxkRB4pgaLfPMNmkrYfYabK5Jawo=;
-        b=18CPeD/MRD3LVHC7Jdmk3nafmCzUsaQYVGH47inKqcLjmg5DfAfe7q5hAHH7afSGYc
-         skDeGPsBHmej2DhfE8rIJNn4ZnHBJ1aQZV5Abj+oSIjjegs95zplYFevEH2vJUrxkpiL
-         cEBB0EhBrFUdjTRpjpBfJptI5ycXqXeg5ldtVH7WwuTpv86hQHrQrUqtJU7V4aAVtOLV
-         Xk6046vHy0QNSwObH32pbKLNrFwNZaym2rMpkXe3ofRIyjHaekWg0ZoOJvQz42rzRgvY
-         HWLKsGsMk+c3xh9QOgsi5O8i0EEcHXh0Mg4hP/2udQlaBqSHwPLyP7RcDPwh6D5dsnaa
-         Y6MQ==
-X-Forwarded-Encrypted: i=1; AL+hErEigPEHwoWuXqYM666nU7vB4/UAVjKk43/35ziToFcEbwRZR6rjsiGCbb/0LKQ/FxiiRJjQj1o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z84Q+xeuwomjcZu7KPAj3fBM28p9yD311wAvYk+4KCEXbfLCDVA
-	B6IT0ozjwunK4FVved/XYh6qAKisQfPgBmLLj0LtIBFZHx8Wzw1Pt/Gk
-X-Gm-Gg: AZFdTZdMEWyvG+32fcPUPRI0akDPsHiGkfwMixmSH+oHa4s5cykHYO600tB0A4sAb8U
-	aqKXgpi+h1+HZRCNeHpI4Ymcv2rMPJ47IvXrpKdKaACw6gWe5MuBGmYtKXMXEb+l7fA8NlY7RLY
-	NlkM3I2D2SAR8gmqJauYOWX7COqWzEgG9NVAJtUcfSbJbnIAmzyPugz5goOjSHstPcC/mjJMXwo
-	1UUyBX6kkLdTVQPZVZxtaEXANalOYbVO/COyhxQmp8MdOZJq93fGeH8tJaqWBH6b6vGglJOZ2+T
-	PGwzHmR/Saqr32fuve8hBYnhmeZW7mAiL01Rh6Kzw7kFwQm1A5fGwQm+HIPTg9kIdN6+yc+EKkT
-	eiXtpGkzPt9IcEnIGCd//UylMtpw1R0SePtJvbAIRt6UrnJrpszY81yORjW2I6ckRFT9tiCIGcB
-	KU68RxWF04GyQRD4vScQ45F9Wq4PaTrK6DSX8Joj+Oxv2rBuxAY5JPO+7Od9ygsD3HkOoa8xcV/
-	jKrMiNR+VozFBh8SKzfa4dgdVsMB6ogZt8ieGgBrsSJjqyrHHe6c+yljcNdQn3lfEqAPQHPlhPt
-	JA999kFu3fbxgf+7v/cO1WvTtnbsLDXHgFPFnXs2ajsIcAtv2kraagJq/XCRsNB++zu1ns+d9PF
-	C/SwXabPvjMV1Aq/wjcdRueY3OQuD3SGuymU=
-X-Received: by 2002:a05:600c:4e16:b0:4bb:69b2:d3df with SMTP id 5b1f17b1804b1-4bb88813024mr568205445e9.25.1795873226378;
-        Sat, 28 Nov 2026 05:40:26 -0800 (PST)
-Received: from pc.tail250202.ts.net ([87.110.86.243])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1404838525e9.4.2026.11.28.05.40.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 05:40:25 -0800 (PST)
-Date: Sat, 28 Nov 2026 15:40:24 +0200
-From: Janis Edvarts Lacis <janislacis06@gmail.com>
-To: Antonio Quartulli <antonio@mandelbit.com>
-Cc: intel-wired-lan@lists.osuosl.org, 
-	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v5 6/6] igb: only allow runtime PM if the device can
- wake up
-Message-ID: <ri6pk2cv4qsc3lyumnpskogyadfhhk2aybgwyvbpdfoetkrbjf@efy5saiqmdzy>
-References: <20261124235723.1135808-1-antonio@mandelbit.com>
- <20261124235723.1135808-7-antonio@mandelbit.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/t76jlx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9FB31F000C1;
+	Sat, 28 Nov 2026 13:45:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795873558;
+	bh=WnNjUnhpV2/X/O4OU64HGrypP0u1i3XqylPZ6a6hHo4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=l/t76jlx0ZGzB60H9D0AdIoFlCH0CvtiG+66xIpXgXv/kgP0IApoD0IaDjjBu+iio
+	 DdMsTSdYrUnJbgoHMUXEs9xY36B09x1BjtX/UopS54N5RROZ7TlrXTnhpLB999EuOm
+	 QezM8k2IvKShB1cKdmyTSf4zMyrEOi+7OlfRCfvd9MPP9BKh6qfqnbh5qIsqxyBNj5
+	 hPqvzspgmVUJQmsPQhKQr4ISHLikfeBaXsVzCX54egsZWoTs5ZdChpn4em+YH8sqKE
+	 TxNas9UxnBnEPliUCyY/rCIkpYPQGnFyOJwY7cPViRcVoHIogKelhvXel5Rjp98YSL
+	 9ZSanq4TSmssA==
+Subject: Re: [PATCH] rxrpc: rxgk: round up appdata and authx lengths in
+ rxgk_construct_response()
+From: netdev-bot+sashiko@kernel.org
+To: AeeSec@126.com
+Cc: dhowells@redhat.com, marc.dionne@auristor.com,
+ linux-afs@lists.infradead.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Sat, 28 Nov 2026 13:45:57 +0000
+Message-ID: <179587355717.3135.4913063237804466427@kernel.org>
+In-Reply-To: <20261127125250.1434-1-AeeSec@126.com>
+References: <20261127125250.1434-1-AeeSec@126.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,80 +63,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Disposition: inline
-In-Reply-To: <20261124235723.1135808-7-antonio@mandelbit.com>
 
-On 25 Nov 00:57, Antonio Quartulli wrote:
->igb lets the device be runtime suspended even if it can't signal a
->wake-up from D3. Such a device doesn't notice the link coming back, so
->the port stays down until it is resumed from user space.
->
->Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
->that can't wake up no longer runtime suspend, even with power/control
->set to auto. Checking it when scheduling the suspend, rather than at
->probe and remove as e1000e and r8169 do, keeps the runtime PM usage
->count balanced if the result changes while the driver is bound.
->
->Tested with the 82576 emulated by QEMU.
->
->Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
->Cc: stable@vger.kernel.org
->Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
->Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
->---
->v5: check pci_dev_run_wake() when scheduling the suspend rather than
->at probe and remove, which keeps the usage count balanced (Sashiko)
->v4: no changes
->v3: no changes
->v2: no code changes; mention the tested hardware
->
->Note: igc has the same issue: igc_probe() also allows runtime PM
->regardless of pci_dev_run_wake().
->
-> drivers/net/ethernet/intel/igb/igb_main.c | 14 +++++++++++---
-> 1 file changed, 11 insertions(+), 3 deletions(-)
->
->diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
->index 80ae03d..853bdf4 100644
->--- a/drivers/net/ethernet/intel/igb/igb_main.c
->+++ b/drivers/net/ethernet/intel/igb/igb_main.c
->@@ -5625,6 +5625,15 @@ static void igb_watchdog(struct timer_list *t)
-> 	schedule_work(&adapter->watchdog_task);
-> }
->
->+/* A device that can't wake up wouldn't notice the link coming back while
->+ * runtime suspended
->+ */
->+static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
->+{
->+	if (pci_dev_run_wake(adapter->pdev))
->+		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
->+}
->+
-> static void igb_watchdog_task(struct work_struct *work)
-> {
-> 	struct igb_adapter *adapter = container_of(work,
->@@ -5777,8 +5786,7 @@ no_wait:
-> 					return;
-> 				}
-> 			}
->-			pm_schedule_suspend(netdev->dev.parent,
->-					    MSEC_PER_SEC * 5);
->+			igb_schedule_runtime_suspend(adapter);
->
-> 		/* also check for alternate media here */
-> 		} else if (!netif_carrier_ok(netdev) &&
->@@ -9741,7 +9749,7 @@ static int igb_runtime_idle(struct device *dev)
-> 	struct igb_adapter *adapter = netdev_priv(netdev);
->
-> 	if (!igb_has_link(adapter))
->-		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
->+		igb_schedule_runtime_suspend(adapter);
->
-> 	return -EBUSY;
-> }
->-- 
->2.56.1
->
-Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message has no Fixes: tag and no Cc: stable, but
+  the patch fixes a bug that userspace can trigger.
+- [Low] The commit message gets three details of the failure wrong.
+
+--
+
+rxrpc: rxgk: round up appdata and authx lengths in rxgk_construct_response()
+
+This patch fixes the RESPONSE buffer length calculation in
+rxgk_construct_response(). auth_len now uses xdr_round_up(appdata->len),
+which matches the size rxgk_construct_authenticator() writes. The authx
+part of len is now rounded up with xdr_round_up(authx_len).
+
+> 1. `auth_len` is computed using `appdata->len` instead of
+
+[ ... ]
+
+>    message, the allocated authenticator buffer is up to 3 bytes too
+>    short, causing `skb_store_bits()` / `crypto_krb5_encrypt()` to fail
+>    or hit `WARN_ON()` in `crypto_krb5_encrypt()`.
+> 2. `len` uses `(4 + authx_len)` instead of `(4 + xdr_round_up(authx_len))`,
+>    even though `rxgk_pad_out()` subsequently writes up to 3 trailing XDR
+>    padding bytes after `authx_offset + authx_len`.
+
+[Severity: Low]
+Is this description accurate? A few details don't seem to match the code.
+
+Can skb_store_bits() actually fail here? rxgk_construct_authenticator()
+writes up to authx_offset + conf_len + 56 + xdr_round_up(appdata->len).
+Even before this patch, the skb extended to authx_offset + conf_len + 56 +
+appdata->len + cksum_len.
+
+The padding is at most 3 bytes. cksum_len is at least 12 for every
+supported enctype (rfc3962: 12, rfc6803: 16, rfc8009: 16/24). So every
+store appears to fit.
+
+The WARN_ON() that fires also isn't the one in crypto_krb5_encrypt(). It
+is the one in the profile encrypt routine, either krb5_aead_encrypt() in
+crypto/krb5/rfc3961_simplified.c or rfc8009_encrypt() in
+crypto/krb5/rfc8009_aes2.c:
+
+	if (WARN_ON(cksum_offset + krb5->cksum_len > sg_len))
+		return -EFAULT;
+
+For item 2, can rxgk_pad_out() write any padding after authx_offset +
+authx_len? After encryption, authx_len is conf_len + auth_len + cksum_len:
+
+  - conf_len is 16.
+  - auth_len is sizeof(a) + xdr_round_up(appdata->len) + sizeof(b), which
+    is always 4-aligned.
+  - Every cksum_len is a multiple of 4.
+
+That means rxgk_pad_out(response, authx_len, ...) always pads 0 bytes, and
+xdr_round_up(authx_len) equals authx_len for every supported enctype.
+
+Should the message describe the second hunk as hardening rather than a
+second bug fix?
+
+> diff --git a/net/rxrpc/rxgk.c b/net/rxrpc/rxgk.c
+> index 77a67ace1d248..6dc4bfd2445a3 100644
+> --- a/net/rxrpc/rxgk.c
+> +++ b/net/rxrpc/rxgk.c
+> @@ -936,11 +936,12 @@ static int rxgk_construct_response(struct rxrpc_connection *conn,
+>  	if (IS_ERR(gk))
+>  		return PTR_ERR(gk);
+>  
+> -	auth_len = 20 + (4 + appdata->len) + 12 + (1 + 4) * 4;
+> +	auth_len = 20 + (4 + xdr_round_up(appdata->len)) + 12 + (1 + 4) * 4;
+>  	authx_len = crypto_krb5_how_much_buffer(gk->krb5, KRB5_ENCRYPT_MODE,
+>  						auth_len, &auth_offset);
+>  	len = sizeof(struct rxrpc_wire_header) +
+> -		8 + (4 + xdr_round_up(gk->key->ticket.len)) + (4 + authx_len);
+> +		8 + (4 + xdr_round_up(gk->key->ticket.len)) +
+> +		(4 + xdr_round_up(authx_len));
+
+[Severity: Medium]
+Both of these calculations came from commit 9d1d2b59341f ("rxrpc: rxgk:
+Implement the yfs-rxgk security class (GSSAPI)"). Should this patch carry a
+Fixes: tag for that commit, and possibly a Cc: stable?
+
+Userspace can reach this with sendmsg(). rxgk_sendmsg_respond_to_challenge()
+takes the appdata length from the cmsg without checking alignment:
+
+	appdata.len = cmsg->cmsg_len - sizeof(struct cmsghdr);
+
+The call chain is:
+
+sendmsg()
+  rxgk_sendmsg_respond_to_challenge()
+    rxgk_construct_response()
+      rxgk_encrypt_authenticator()
+        crypto_krb5_encrypt()
+          krb5_aead_encrypt() / rfc8009_encrypt()
+
+If appdata->len is not a multiple of 4, rxgk_construct_authenticator()
+returns 56 + xdr_round_up(appdata->len). Before this patch, sg_len was only
+conf_len + 56 + appdata->len + cksum_len. The WARN_ON() in the encrypt
+routine therefore always fires and returns -EFAULT.
+
+The result is a WARN that userspace can trigger at will (a panic with
+panic_on_warn), and the RESPONSE is never sent. Without a Fixes: tag,
+stable trees that include rxgk (6.16 onwards) might not pick up this fix.
+
+>  
+>  	response = alloc_skb_with_frags(0, len, 0, &ret, GFP_NOFS);
+>  	if (!response)
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127125250.1434-1-AeeSec%40126.com
