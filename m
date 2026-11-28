@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795885432;
-	b=hxqDS3H2ZrH7efOLpaSpi8asjYskyIW6t1d501lg8lo0E2SCVOgQBTjypAdg4i/YpYM5
-	 z6W+HwjOFOtWUsqFazbNwkzyAox2pV5UmMMJ1mmTCv7SuzvPEvP43CgUejl3+43caH63M
-	 vMPLXIiWcGzlP6tFozwVde370+yNh55YmfkJE+HUOB3xKrQPmR/pQpEe1yRqAyelTYKYs
-	 NS/VeDW+UuH+g4OzQJSVGZodMRGoHS0lHmvlakOtoODzpFLyYNHNXNucUD8rQjNj7z35U
-	 gcuRlhRF7aDN9j3LJsZ9E4bqupmJPjwKLdegt2+tqBEEcozYiC0ujOerkbarFbLgNNw==
+	t=1795885440;
+	b=UqLi2kxhjNEcojIhXjBrO+nE1p61V8lec0Upu4JXlafgdsWPhLJKY/Zllbb9lZM8rTIe
+	 TZEhk1QWvvYRHOisHJCllTbFtQsccEocAQ4GOhF3p05LX5p9G6HUCvVwF4ZQZIEQMPtxf
+	 D8Xy8xaWQpcTz2Yb9uNwkC4k4GvNgWAYt9pDWU7hG56sUiROBMk5Q8oP0VXSwf8jbA7ri
+	 99Q0Mvv4BY9EO1+1cX2BZZ0bif8wZ74qrnB16oKPYTG8CgvnIOkbb94ZhKOtGUpJRIGwQ
+	 u5G53OycKxIH3fEtqIZmAgL9z6nakqxDTNAu5i0niLRuGlVkNnGYVmWhopPytnFE3VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795885432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795885440;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=eYXu2QExjaoacZ++mseujna7ijc9NjWY5cGuHbG1D+hIkFfVsmsfVE7wSKDrHRs/5KC7
-	 PnTm2wS8xdFDB33jyiHv74s8tn+BSajJWhm1aai0qe6TXDX1wb9lEVIb/3IS0IytM1MQ0
-	 GovhTMgy9g5RqDJVvGbC6/K5FKPoONQSly5tYzB+McrHDpnA6Hu/61EPHyPViqqeO6Ue+
-	 3XX7Kb9Bj7R6CEv64dneFIyqBnLVrHJGdMstGnuZG0sT00VUhXCYi0mHwDBaDJLGgKflX
-	 3rYlpLgNKAPjmTeTE1GTwBJ/Qs1ZEBC+Q4+9oAmTRIFIuxcn2+Cb/o7uOcH1cI3QUQg==
+	b=TAnU0Y8NaHsVTXf9VGxA+EpQ3tBmfBLuQBm6jb1ZCuaKrqJyPaKI26j5HnVgeMFHZqV7
+	 D3ukzeCdnjN804m7JNGnpGOmUb66V6R/4OaW70+73DbMl2vqGYjxKaDCvi8r4rrC6yloo
+	 McHQ2Lk0j3ye1zcANJiM6UUTi43/S5gtBLpKtgmol86RBP83VsAbHGOOYwvTi6fa6omiW
+	 GK0jfomVL3wev+y4RGQC2DqJExXAM/RehX7cZFixqEsLQ/+oCTidNA7Od6CpnFPqOFP4q
+	 cyLZlR/8t/7HVjtkiMX9zzWVoNNbD/wv+o7j9Dqe5SWZhcUX6M8iGJRYBpXEH5DohwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xl5HzyC6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aomHxvR1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C9E606A31C
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 17:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B52606A321
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 17:03:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xl5HzyC6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607FE1F000C1;
-	Sat, 28 Nov 2026 17:03:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aomHxvR1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552F51F000C1;
+	Sat, 28 Nov 2026 17:03:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795885432;
+	s=k20260515; t=1795885439;
 	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xl5HzyC6gmwb6Mf75Cabe0g21lCLPTOMe/rqkLturVqbZZ5xbSrMsNevRLS3YITsO
-	 ojW245iyemzh3P0y6EoGoXWBQePb8LN4V7dYlYhgAO0PzxGtuq9kNtMnFVCL+1cO4d
-	 O9v1wU/dv5YY9bW6jaVOrd6an47QQ9dkoBomhH7s/epN0Aj76wjGO2KNeyAQ8Cidwe
-	 lkOzAfpmIUJw9lmnfBuNuaTr+JBVgwdXvc1MEsh9IQIOdY01VPZkGqTSmBsesnR3oP
-	 3G6aSwWppiKs8gn9Mq2KnJYSzFhv2YPmsqGhzj1btyOOq7SaYbx3ANGt78R45n/9gD
-	 y10NGbqnqnixA==
+	b=aomHxvR1yRnRJLzH2pmkQzbOVJJSjxJ06KDfuZW/Aodk0xzp3hNMQE76lMFRxapG/
+	 3eoLJk2YnjAcuetROcjsH9zryQc2iq4aIF2DVE/+NPFDOXUN2NK6bnURgmw0413l/h
+	 +mS+sTmI3QoF6qScZyahkkUFTc2dgFdBf3beVqw71cxVDmvM4fG4gf425scw1iEHNY
+	 KZc2KMP0iz7/WNYBKGrjSjdxofWz0q956s5eeejmr7BodoEFFyzNZ6kJjOzJURbFYB
+	 pKZjEtmiZvhEQIXQkscIpFX50KTAo9B1AhJINfphBz/lqyfWOYsy0NTf128ulLz6uj
+	 dqR4s+VNKY5yQ==
 From: netdev-bot+sinfo@kernel.org
 To: Yuwei Chen <2522445001@qq.com>
-Cc: netdev@vger.kernel.org, MD Danish Anwar <danishanwar@ti.com>,
- Roger Quadros <rogerq@kernel.org>, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net] net: ti: icssg-prueth: fix device node leak in
- prueth_netdev_init()
-Date: Sat, 28 Nov 2026 17:03:51 +0000
-Message-ID: <179588543188.3294.18422662871369870293@kernel.org>
-In-Reply-To: <tencent_CC61965B59BD6B3C2A8B8259BDE2F6511205@qq.com>
-References: <tencent_CC61965B59BD6B3C2A8B8259BDE2F6511205@qq.com>
+Cc: netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: ti: netcp: fix device node leak in init_slave()
+Date: Sat, 28 Nov 2026 17:03:58 +0000
+Message-ID: <179588543886.3294.17228955311638730970@kernel.org>
+In-Reply-To: <tencent_CA5A487ACC322AD77549468D51A8AB7BDC0A@qq.com>
+References: <tencent_CA5A487ACC322AD77549468D51A8AB7BDC0A@qq.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
