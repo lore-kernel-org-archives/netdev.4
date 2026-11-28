@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875362;
-	b=SHfQoW3KMbqSyJIguqFWsk+GaHYXSgY49IqCpFLyz2RA+cMYGAyqQjHb126U435kB9vW
-	 CyzpugWQnJmyGT8daihlcWHyLWsmm6cokDCetFlxdlzyfTGZLztOhRdrN5GCq7oKX2aN8
-	 aM9C7owDfbLFF+W1OVkLTgjzZHvHkBXHj/GcpxPvnCnLG47lz7ONoBgCO0w91YcIZ3HwW
-	 CtYMYa48tknVynKA15yJhhekLn1QNxx1S++8O4GRo3Qn1ctL8gCYdK+/SQB8ixjVID8GR
-	 2WSPtXGRKhG3moJvNPWzYvxgHY9PXZM5Z6OVW+0GMtko0Ucn5riGtFPwvCRViGcJL7Q==
+	t=1795875742;
+	b=t7UvKNaTAgYnkxn4UsyzPIX/zHkBn4vxL9Eu3eNg4SwNmSyCqIPBcCuGqnhwS9wgXzOH
+	 nRvO6irjLo91pF8KkdIVq4q7PXfl7l/XW7nZ1dtnuTFF95uYM5ghIQ4/U4VRz6fajubEP
+	 YSN3S7XtI3BblCzEeZqtMo/bheZHhXLSCz0XhJjlgX+FQK4p3ZZMmKb0t10biG0KMdxFV
+	 g7NdQYT5yovcDuJMAYmW7raKkc8xpikfVb/vmMCf1yNgutkgcfEafbXbVFyqulneGu6uW
+	 4F0bx3ixGqgpds6rfxDdyvHp390R/v1fEkHEeJHlz5dngl3BfJX3tBdaOHJbnPbrbgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795875742;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vSv3enixPy0AIUfzIXPL5JzF2Q4UKi/kDSZtNO9+xEE=;
-	b=2w3TrYm5U3/5n0T2tpjTWLyQutC20GEIjuvvub0Paj1yK01dkKIpZLN+UhW3ya9wCior
-	 uFoyI0zV0lKpSET4FyL288WIBbSYEEECpD801qcUmW8xk6JiKXDAb7qb7Ha4ZUwTN3dII
-	 Li3rjpaKE25oHUntvVOk457hX6f29/GaV148QzjnzGTXYvQBJ9NJupuf1W6irkfwBjoC8
-	 YQ6vWfmPHrLEKsB5tIDxlCoP17KuW34QpqbC/DHUhpAbU2HAuJ5RbzfVloCIi9H+/gBdH
-	 SZXrEjn9cJscOg6SQOxgt7GAwtYeMJAbV8qP25QY/UkvD+1s3IxzkxhzqeB8nB1jkyA==
+	bh=1r1H6M37iP/8WlMADt1LPhEo4UjmwFDXYoCxwT75NPE=;
+	b=Bk0+JQSFju7FatOsoLd7Uijh9zWzJH8pU5u4AWS1ADxgxN9AlzRZtW+3Pxj6dsmdmMWu
+	 +6GJSJq28oEe4k73Lye6dkDp151ntSmncwC8NtAyUzKueWn+qbXhCefqHn5km6pTAx0oG
+	 maaECoyLptRjMcdbMG5CLWEwHHA2djJP7uQ55CgrxpiS3RqDALTEXxqXR8JQ1+7eUPqLC
+	 LqPctPnTxO7fjui/euunE+Fj7mf3wfZIEpx7rNF3kd7k5xI30IWE+v7ueWpplX3H2CPBr
+	 QONsFqhTW0QEmUwE1ISePO9Z0I4v5fGYeXdUB+y7JBzekXAbdf3X4UrKdJTIlFC0KJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtqJZ9+H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzDD4JzS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14985606A31C;
-	Sat, 28 Nov 2026 14:16:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31EA606A326;
+	Sat, 28 Nov 2026 14:22:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtqJZ9+H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F21A11F000C1;
-	Sat, 28 Nov 2026 14:15:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzDD4JzS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF4601F00897;
+	Sat, 28 Nov 2026 14:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795875361;
-	bh=vSv3enixPy0AIUfzIXPL5JzF2Q4UKi/kDSZtNO9+xEE=;
+	s=k20260515; t=1795875742;
+	bh=1r1H6M37iP/8WlMADt1LPhEo4UjmwFDXYoCxwT75NPE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OtqJZ9+HHNxq2eYDXC+rslajrfsAgyvbR4fyxKdl2Zs26qqAVTJSMeQ5BYmK8HnFu
-	 6UuUwDok3npDP/rf/gaLPKpt20f3aSnop2RhRmvVWclMmKnQ/NVwoQFxywCFsi2DQP
-	 scGnxcVmuwWKER6n+ylMbTZUrsAoE8D7RwVvMwAPYrUXSe9Q0s+LYTzQeRwZRuuOH8
-	 F0T0enuvqj4xSzU4zrFJOvWku/LKJuqtQnI9NUD8Z0wc8DXXI7T9yWKbbAwAWYUKHY
-	 qWWs4ch1Bd0efxTTXHpMadnE8xoC3M2leck7Kei8QKqgQ3J1Dtm5v0/A6VQJUMcJPs
-	 EGCRBwIBi74zQ==
-Date: Sat, 28 Nov 2026 14:15:57 +0000
+	b=RzDD4JzSEK0Ldb2MiQDHl6nbu3ccf1RUHv9BbNKq6JaHzWYnaIjEdwc6Me/UXJcup
+	 /wTn+GS6ImF88sJiEP7ClvsrewrFcp0IQfq+tBXAI6s+7L5+uc51TNe+3sulh7rEHd
+	 gurnXZKZlFUBaGMKPbSqit3NlXAJGnWYeYJe4F+2vjxF9uPxfTMLlAeDBUKhO+I1JQ
+	 PAsKMpbAASP2Rowjx+W3xos1q2WvdEH0WV+arRZr1yiJ7XCrBR57ONbrUK0uOb7Evg
+	 XyS/jm5kXHzB5AC/BvbEjR+mN9OcpX2A5GjFbhzbGVmB6pjid8o9q/BB8mgiiIo2Bz
+	 /taMwyF2cVung==
+Date: Sat, 28 Nov 2026 14:22:17 +0000
 From: Simon Horman <horms@kernel.org>
-To: Andrey Misiurov <amisiurov@cloudlinux.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+To: Ian Rogers <irogers@google.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Wojciech Drewek <wojciech.drewek@intel.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] pfcp: drop packets until the device is initialised
-Message-ID: <20261128141557.GF31322@horms.kernel.org>
-References: <20261119122946.1720693-1-amisiurov@cloudlinux.com>
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+	Elkin Cruz <elkin@google.com>
+Subject: Re: [PATCH iwl-net] i40e: ensure owner VSI is found before
+ dereferencing in i40e_veb_release()
+Message-ID: <20261128142217.GG31322@horms.kernel.org>
+References: <20261119170741.1525395-1-irogers@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,48 +66,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261119122946.1720693-1-amisiurov@cloudlinux.com>
+In-Reply-To: <20261119170741.1525395-1-irogers@google.com>
 
-On Thu, Nov 19, 2026 at 01:29:46PM +0100, Andrey Misiurov wrote:
-> pfcp_newlink() creates the PFCP UDP socket (port 8805) and publishes it
-> (sk_user_data = pfcp, encap_rcv = pfcp_encap_recv) before
-> register_netdevice() runs ndo_init, which is where pfcp->dev is set. A
-> datagram that arrives in that window passes the "pfcp != NULL" check in
-> pfcp_encap_recv() and then dereferences a NULL pfcp->dev:
+On Thu, Nov 19, 2026 at 09:07:41AM -0800, Ian Rogers wrote:
+> i40e_veb_release() counts all VSIs attached to veb->seid in 'n', but only
+> assigns 'vsi' when I40E_VSI_FLAG_VEB_OWNER is set. If a non-floating VEB
+> has a single remaining VSI without I40E_VSI_FLAG_VEB_OWNER (for example
+> if the owner VSI was moved or cleared via debugfs switch operations),
+> n == 1 passes the 'n != 1' check while 'vsi' remains uninitialized on the
+> stack and is immediately dereferenced.
 > 
->   BUG: kernel NULL pointer dereference, address: 0000000000000108
->   #PF: supervisor read access in kernel mode
->   Oops: 0000 [#1] SMP PTI
->   CPU: 0 PID: 26516 Comm: pfcp_race
->   RIP: 0010:pfcp_encap_recv+0xeb/0x1d0 [pfcp]
->   Call Trace:
->    <IRQ>
->    udp_queue_rcv_one_skb+0x24a/0x560
->    udp_queue_rcv_skb+0x4f/0x80
->    udp_unicast_rcv_skb+0x78/0xa0
->    __udp4_lib_rcv+0x519/0x5f0
->    udp_rcv+0x25/0x40
->    ip_protocol_deliver_rcu+0xd4/0x210
->    ip_local_deliver_finish+0x86/0x110
->    ip_local_deliver+0x65/0x110
->    ip_rcv+0x17d/0x190
->    __netif_receive_skb_one_core+0x8d/0xa0
+> Initialize 'vsi' to NULL and refuse to release a non-floating VEB unless
+> both n == 1 and vsi != NULL.
 > 
-> The window is wide when register_netdevice() fails before ndo_init (e.g. an
-> invalid name): the socket stays live until pfcp_del_sock() on the error
-> path. A narrower window also exists on the normal success path.
+> Found via an x86_64 LLVM=1 (Clang 21.1.8) allyesconfig audit with
+> -Wconditional-uninitialized enabled; fix and changelog drafted with an AI
+> coding assistant. Build-tested under LLVM=1 W=1 (-Werror) and
+> -Wconditional-uninitialized; not tested on Intel XL710/X722 hardware.
 > 
-> Drop the packet while pfcp->dev is not yet set or the device is not
-> running.
-> 
-> Fixes: 76c8764ef36a ("pfcp: add PFCP module")
-> Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
-> ---
-> Found during a backport review.
-> 
-> Reproduced on ubuntu-resolute 7.0.0-42: flood UDP :8805 while creating a
-> pfcp link with an invalid name (register_netdevice() fails before ndo_init)
-> -> the NULL-deref above (kdump vmcore). With the fix the same run stays clean.
+> Fixes: 08cdde310e22 ("i40e: Fix broken support for floating VEBs")
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
 Reviewed-by: Simon Horman <horms@kernel.org>
 
