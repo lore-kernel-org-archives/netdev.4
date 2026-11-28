@@ -1,150 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.106
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795888540;
-	b=eJ4iYE6q246TeVltm3bAhEKz2z8YgVyfRpkrxPNn2sbJ85j+uWah9eosj0ui0HdGRV3S
-	 BZ8m8rEKhEvub2bZDNiHIGOGt43OdxY7bJFJWwD1eF85rExDoNqfDhLTTpYI+jwVY+sSy
-	 bd1EX6SfUufJ3uPyaZIGKbyrnf8nuhA0sx00lK+Oc2U7v0y1DA5oyLKrq2VBrYRQ/X5Co
-	 AkX3XOQZQdgzDQwY1xSP4thTKO93buNV2UL3T5s0y2TdI6i1UfTOk79hRk3pZNGXmOsDY
-	 RQcItNimJIkFKXpH5yjwqMfIndSuXcKGPQEdirNJD7ygKpFkECuniNwVWciLxAC5jsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795888540;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=64CcqoROfXAYDnDjVjtpotUedthcFyrhf4qvLyiFuUQ=;
-	b=rUhaZf4n6K0B3UkxhtynlVIHFGZXKHiCuSTP7lGArE7abEZ+Luca2zAdEBw/J50MwK7u
-	 i61VdgyJR6oB1mRHjNgNhuGIfegMHbbT1r8GYByu78Qwc8NMwCGFh69uckQnlSY655xnB
-	 XywOa86rTWbV74EZcmQFaTb/GIP1h8amRplFTNnQqDDqsULdImvT7lcf1ROLhcJm3tmev
-	 nDWb+hioYU4gMCHf0RSUu/7Av1Q1kKQHs8XpemBEFiKgd36+fB5iGof8iyER3Io55ygwu
-	 Y79DtfVrz6zxtp2TEbaBAjOw2EQkliWz/2bzfRgeKstz+Mo3s4ERA0NeLQjY8FKcdYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=littleit.sk;
-	spf=pass smtp.mailfrom=littleit.sk;
-	dkim=pass header.d=littleit.sk header.i=@littleit.sk header.a=rsa-sha256 header.s=selector1 header.b=sxkDxhm5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.106
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11020106.outbound.protection.outlook.com [52.101.84.106])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795889862;
+	b=SwFkJ0WUfPiFhWLWyKjHl0v/hr0f1MIW4H7YLj4uJ2j+hjIqkfEPdTmzXsYL0Zwlpavv
+	 GdLzSn+5C7t9tIHFSKQO2MVj3IgU2nlqM8cFTIJ93VF3ubIrmfvB29zoLq+h/s+FVcAHM
+	 1IYX8lY2t1n+wEgu4bP09HtoWBLktnGWJAXQo7v3ftEmolYhNtStm33XRmIFP+AaZc8+Z
+	 2E/hcjm/bX5zjhiKUlqrfyH0a0ZMMjjOt7ioenVXEIJK0tjyLxm8rQbfJYU8k8xo9LypD
+	 pQKvbdNKXiBa6ImOekUtUiwx9fMjMZvPfzp/QPZcoyM9+Xlioh6oPh/ySTshE7LRpcw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795889862;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZdRFz1P+O2wUOFarXzrOPnFL0+E/BJQ0reSXyFaBVtI=;
+	b=y83U6wp0T89fHGCgOfUGlV9UHetZ29ofSWFE4cRAmMe9lpTVPCSe6Cd4YwpesIVxpl4u
+	 rvN7UcaRZzdb8VczSlFoykpI+0oKMFipm9C3vLublXvy0XYT7KpJ7Ndf0JU6/5BSZU/+F
+	 NmCx/rimoQ9ixYORmuRv9wfeS34UUoZV5ouxSRpnat+eHSl1eBSQ3gREO3fLfLmfFugBr
+	 NV6hSReBY6xUEljKebQL0mU8HrDGoWf6W/Cr4w3EMZMbrhB4j6KmKZAZsh2+Wlpnxmfyu
+	 RIKFuGNZxqj+SPWEAL2gGBwtkis/KCN9mEpassbdtomcDaq27CY3+4X2/ZGjvjo/xCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPPOsXkS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170E9606A321
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 17:55:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 170E9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=littleit.sk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=littleit.sk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E47606A31C;
+	Sat, 28 Nov 2026 18:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=littleit.sk header.i=@littleit.sk header.a=rsa-sha256 header.s=selector1 header.b=sxkDxhm5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=b8KJTBDM7uyadDSqSRRVC0F+SiDz/SuuWerlAoBX7Xx/FwBShf28NTPfPS+dOeRuN73EHWrH04qB5agVpeBe267US8azyV0OajOKSxNY5sN37Advuh+GkYX+ttVWln8HuM3UrOSEZuGfm+Ln4dHiPFPz8S5YJUsBuX7AqX/c4gcEdxL+GkkL/L94bf1nITzL58FTEs2WoY894CVNbph2GdKJufnMP/y6nEFCfyIBZs72IRlOMoUg5piyP1fBJY2ziBYmeO7LlTI7SM/O72QUoSaEQxA7RlcxYa94xbEK99P1L/9kx3Y3prkPI5R0GwyhLgce0o+z6FcMFMTAsyd8fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=64CcqoROfXAYDnDjVjtpotUedthcFyrhf4qvLyiFuUQ=;
- b=FYw0kSsDBzgb5tytQg9mkwtLNCDdxRqqsg907crCCMl4WFMrEvEYEzqFC8eW//QN8gu3xk6WlWvuEEBH+eVycdDKnborw7yauL0CbU7fq5NiNT99I/as+LOOTj3Bq+vvyANkByCHfhk2cOr1Qvni54Y3zkwDoouk45nugNvwB62EOyZTzwpSxwU/VBmiYSgxbKRFNT8mcHRwpx7l5Q2YDXUWg1p9HrT/zJr+mVN+FAJZTZGiajqfvk/yXqZxXYGiW0J29rSNtqh5H+U8/KXKbT4xEfD7mEPHCtLu1v6Zjmulv9AQ1ozwlNHI89EplV3gU7mFkYrjTKfv3L47if6m0A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=littleit.sk; dmarc=pass action=none header.from=littleit.sk;
- dkim=pass header.d=littleit.sk; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=littleit.sk;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=64CcqoROfXAYDnDjVjtpotUedthcFyrhf4qvLyiFuUQ=;
- b=sxkDxhm5+aTlgtihYjM626WeQP4BInEVhGGxsYV/QOc1bPrsoRU4Md3yb/fsukahH2f0DpVxUj4DTsRU3b+WZnfustL8DFvg24fruMHoIoUCKHXv/AsKo8CJDVLrwLBHJPluWuYvbRuqcGJj2njBR5mZJs8K66Ys++uQJj9tEbeUZ+3o36K/tK5ppDlf4otUgQmCCSwBUocmrXfu9Yaca9b2oz1LE+YTGrNFR/6O06KFoi+GqTiSz/DqbSJUTfFD+P8mYsng4w1Hl7UfAH2rjSj0GhWy0ruUMIYFmBtNN8ZCsgAP2fHNSuEoxycfKNfhOS2kCK2A2psALqH9xbNNuw==
-Received: from AS8P193MB1782.EURP193.PROD.OUTLOOK.COM (2603:10a6:20b:3ff::8)
- by AM9P193MB0919.EURP193.PROD.OUTLOOK.COM (2603:10a6:20b:1f4::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Sat, 28 Nov
- 2026 17:55:35 +0000
-Received: from AS8P193MB1782.EURP193.PROD.OUTLOOK.COM
- ([fe80::be3c:7f00:2f39:6289]) by AS8P193MB1782.EURP193.PROD.OUTLOOK.COM
- ([fe80::be3c:7f00:2f39:6289%6]) with mapi id 15.21.0662.007; Sat, 28 Nov 2026
- 17:55:34 +0000
-From: =?iso-8859-9?Q?Juraj_Sl=E1dek?= <juraj.sladek@littleit.sk>
-To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
-CC: "linusw@kernel.org" <linusw@kernel.org>, "luizluca@gmail.com"
-	<luizluca@gmail.com>, "alvin.sipraga@analog.com" <alvin.sipraga@analog.com>,
-	"andrew@lunn.ch" <andrew@lunn.ch>, "olteanv@gmail.com" <olteanv@gmail.com>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
-	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "linux@armlinux.org.uk"
-	<linux@armlinux.org.uk>, "contact@c127.dev" <contact@c127.dev>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>
-Subject: Re: [PATCH net 2/2] net: dsa: realtek: rtl8365mb: soft reset switch
- core after conduit comes up
-Thread-Topic: [PATCH net 2/2] net: dsa: realtek: rtl8365mb: soft reset switch
- core after conduit comes up
-Thread-Index: AQHdfnF6jdO3Kaos5k6focGKu4Oq17dDee0AgABMYM0=
-Date: Sat, 28 Nov 2026 17:55:34 +0000
-Message-ID:
- <AS8P193MB1782FD3FB0E15C15DE1845E581402@AS8P193MB1782.EURP193.PROD.OUTLOOK.COM>
-References: <20261127-rtl8365mb-hsgmii-fix-v1-2-f2827126aa6a@littleit.sk>
- <179587210275.3135.16334129438019832908@kernel.org>
-In-Reply-To: <179587210275.3135.16334129438019832908@kernel.org>
-Accept-Language: en-150, en-US
-Content-Language: aa
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=littleit.sk;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AS8P193MB1782:EE_|AM9P193MB0919:EE_
-x-ms-office365-filtering-correlation-id: c1703ed4-1cfd-4dc0-21d8-08df4d78cd18
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|38070700021|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261022113327099003|261021123027099003|22082099003|18002099003|4143699003;
-x-microsoft-antispam-message-info:
- ZLL/PmpJOMy6+M3WcwLkugwtRiHpXSEDUe4Yi0lHGrrZcVRgN3VvKRRItt+4UITQV7mFBVycpuItoxvgPNSCXXHkwtRmWqZ+xpzpZM14fJ//sJcIj9wMPl3mkr+cMZRs+5F1W3S4/OzPJOkI7T4po7+imnG/HFR4PLfmm3tn6lprUvsTnB+uB71ZDZu4w+Ztn1KDE7K83O8K0p0pRXRe6KE2sgm7I+N+tiaU/ZjG/O+i6AAW8Fnkn4SwhMLHnJSPSNbFT5NoesCvcebASD28SlPxrKnU6mq1iKQqOmaag7vRzlewaQymHdc17P65Xe3zyZI7ueU0BH0b6g4WTEDJ7rCNa0KWWFnWQ1FWNA2UjJSWIM1E5vhfjaGolpeunT2CAteGWKIkdsCWF1R7pZiZM+cdIfViWvLU7CmEiKZG9SD/eznXLYJEU2/3kWf/AoyCUWsF8QJ0OguIj5G0zVmjyhcv/P+45h/O4bjvvMqOy/bFsxRhwcXc3kpJlOzb5xPmvf3hLRN0hMwBKy7aksj+r4u0IgAvSvFFwzCnkHB6L4xZDFS30ezX8k6pvJpzw2HUKqEPD57OnBdjgbQRwRY5/2eaRyUF0Gym7XKs3uN12RrTzcQEsKdr9TqDOJTpghwR4Pc47UwfeF643kPeOxtr/SDvNBgpeDUuk7U1C+JprD2PUastjAgctyOhNbrcCidS0sEvX8xc6bD+HkFMt114WcYZaS74dF2sKHGsy94ep6I=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS8P193MB1782.EURP193.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(38070700021)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261021123027099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-9?Q?HAdJNe9iiwHrPpFdF9+GUWakpO4dVmtIRwdRRUY42hmZ4Tox88qtUbL4kh?=
- =?iso-8859-9?Q?def07DH3ofSrCPWtkNW/moQpNNuwGv6YaUQQ8aofCJtHQzu5AFYlS3f8sB?=
- =?iso-8859-9?Q?PWsGQWREvWWbN2RimHFL/I78T48V7+hSYlBDIiDlxQmxIdR7lmVOXBVyAa?=
- =?iso-8859-9?Q?i2f2IQPCuSkPpMptqWS84df+Mm7U8cR2TtbHOE3DNyAzH3vYs4XHPAiaGS?=
- =?iso-8859-9?Q?9AGE5MCRQDawP0lchmgnQ9LHF8GrrAkNjIwHOg1hJcI2+wN2F5O+gGfMND?=
- =?iso-8859-9?Q?KRdftEQWbLDtEIb0EYKe43rG5Fn06qS3RL3vVMXP77bgph8ffPjdcABnsb?=
- =?iso-8859-9?Q?ufwKfPiAXUMCKF59iIcu6RhPHbo1sgeRh2fr1yhAqJp2WqIT8gpFPSqFO9?=
- =?iso-8859-9?Q?Iva6oSN31RZGGvikRgFp1OSYwmacoiYX0TaX8BqLCe3yUafjWUMH8SuxMq?=
- =?iso-8859-9?Q?2hNVSKqubZ4t5wQVLLBI49WwoXD/3ZbCi+1T6PXbOvlEXgFGZotFnFzSyk?=
- =?iso-8859-9?Q?eajNR5uyXYH/Ox/MZnY4rhCTBHQhT6P00AYaBN1ot/4clEWzH6swCe6XA3?=
- =?iso-8859-9?Q?C7FPa5DDuL/4ogBqzslrZ914aMYli328UcwhTx1Q50BBq/a+O9ii06ataB?=
- =?iso-8859-9?Q?lXTdD6X2Ziaa/eduwjmJfR1nj8nWq559tIXHMaqJPRO6Xg2cjxWHyObJ9i?=
- =?iso-8859-9?Q?uh6Z7Bbj8zlUWlCbjRd7EAlrEZbOm5Q1IRzlH9/eiyU83Ertt/SB5VS4Xz?=
- =?iso-8859-9?Q?o4LYDfNeUuCxWvFdOzNUT361PZ2Y59jsexbsseGaUesoiRHneA4k37pUfY?=
- =?iso-8859-9?Q?32LkzSHcrGYuWegTynXgPg50A27X5/1XzV3yHyneHMq2nkE5KV2r35eTIQ?=
- =?iso-8859-9?Q?E9pTUtkpzOUVQiT0tnlNzwX3NgXuCMT6N6JH6X99q1oppiwJuKdqHzS7jz?=
- =?iso-8859-9?Q?10c7EIZat1Yfu/obGMjuzo5qqhFGQyFn3+vN4z3CYhAAQJG6/Pg53rK0dW?=
- =?iso-8859-9?Q?LuzBgxs+UZXjF5zfVfh9zuUG7LfF7c2xZbHwKf6YJHSPqhsgAdTO4SIVHr?=
- =?iso-8859-9?Q?R4hSiVSTdlAmmfCsjo6sKYtZLzBiFMTn9Qmi1z0oyPNLc+Fx4afAXQu/YN?=
- =?iso-8859-9?Q?m1GS94WYO+zfz0Cj3vfHxHdDSRwGY2FGep6BKQiZSKT3F95GjJhQkPj7tp?=
- =?iso-8859-9?Q?J+c0FiYP4GdUhazWFAHTF1m6z5vHeIvvd46aYjQMllyjaJNM+fOeGXOm2A?=
- =?iso-8859-9?Q?dk5IEUbGeieCmW0NbxcfSSyy9fgWmyGUz8fkUStm2Feag3kNT7TWd3tmZ+?=
- =?iso-8859-9?Q?0O2EIbFxcG0o0/dWhUqSgBX48ByGCsBDdFUrlm+lV6M5OMEA6uK1FUZg4o?=
- =?iso-8859-9?Q?makyb5xSXcN8v54S3iu91aQak6kKH2pnwVawG8qIugbMdNimac67W8stKL?=
- =?iso-8859-9?Q?dVpQLtGJfrhyB75zJCvFJZ7Kt4A93ThvTQZboN77Q1Y6xslAQ9AKOrEyv+?=
- =?iso-8859-9?Q?ZnYVB1w4Ild+Ru28wVE0JiCs3Ad5A/0OK4MSCwnr6OJOnEbKMx4O/dMSSU?=
- =?iso-8859-9?Q?a8lRNYYKhSV4Qr9UKiNCKN8PqSXg89RdMoRQt6+xlw5h+z7uFOnukinVlR?=
- =?iso-8859-9?Q?yKMlYQq0S+w5Ws5qEHD6TF4UV9K9aV5V9Pb7adsffs4QIGOZuN5Bn6UycR?=
- =?iso-8859-9?Q?ynOYfps9UrqkRZ0/YhmbkTf5BMqXZOTbTn/4WfMBn5ZC3yc7kRzeCAzZUg?=
- =?iso-8859-9?Q?4g9whi8i1l7yjdqiR5i2DKTznYRaObmivKqOGARrH3UiSqrHD3HhLdMuRF?=
- =?iso-8859-9?Q?KU44xF9/cg=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-9"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPPOsXkS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFF461F00897;
+	Sat, 28 Nov 2026 18:17:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795889861;
+	bh=ZdRFz1P+O2wUOFarXzrOPnFL0+E/BJQ0reSXyFaBVtI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QPPOsXkSK7ugcz0Fu71I9XF37uIkWIs5HzufIFmcmOMq4/27XFFN95o47G8YSWTaA
+	 xQC6Km6ErfPsjr8XX7zIvyT9zyc9jtJ9Sb4P6ThRMLyKZ0Q6E5OXfG2FDNqmxBaNXA
+	 8/+TVKgdpRJdQolucSbw95cIL8DfOetZfX5U1XWI1E6/fnx0AbvmCTBRqG2GR02k65
+	 UOnxKTYERLb6OACKFCooCBoc5mtJn9hNNArprCl/GGooOmNa7LaKRXOkJVd9fCI0iQ
+	 R8yHx3XIRQE+WR0xAmGfx0Wuxt4SnAkE7qurjCkzKdRMUPXtcZc4GpV99YNGrXrEKE
+	 tMnEgbFmHFf/Q==
+Subject: Re: [PATCH net v3] net/smc: bound the DMB-nocopy send-buffer credit
+ by what was sent
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: wenjia@linux.ibm.com, jaka@linux.ibm.com, alibuda@linux.alibaba.com,
+ tonylu@linux.alibaba.com, guwen@linux.alibaba.com, netdev@vger.kernel.org,
+ linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ kapil@presceralabs.ai, stable@vger.kernel.org
+Date: Sat, 28 Nov 2026 18:17:40 +0000
+Message-ID: <179588986049.3135.2340709178320333740@kernel.org>
+In-Reply-To: <20261124180257.622064-1-piyus@iiitd.ac.in>
+References: <20261124180257.622064-1-piyus@iiitd.ac.in>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -154,40 +65,206 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: littleit.sk
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8P193MB1782.EURP193.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: c1703ed4-1cfd-4dc0-21d8-08df4d78cd18
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Nov 2026 17:55:34.1770
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 1cd60003-6c4a-4fb4-8b26-bb476dab9c06
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 08ss5yJ43NDhYujmpwGdhbNfsyzOBagE0R79kwX0Dhqkfo4H9zEY5rAKQOUCRHgXLuE+AyF/FAlV3ou9CqY93f413nsZ3/wTbWmd2ChFV+c=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9P193MB0919
 
-Hi,=0A=
-=0A=
-Thanks for the review. The points raised on both patches are valid,=0A=
-in particular:=0A=
-=0A=
-- the callback ignores the conduit argument, so it reacts to any conduit=0A=
-  (e.g. an RGMII CPU port on port 7) and not only to the one behind the=0A=
-  SerDes CPU port;=0A=
-- the conduit notifier path is not serialised against the phylink resolve=
-=0A=
-  worker on the SerDes indirect access window;=0A=
-- in patch 2, the switch core soft reset runs on every conduit up, not=0A=
-  only the first one after setup, it isn't limited to HSGMII, and it isn't=
-=0A=
-  serialised against other register sequences. cancel_delayed_work() on=0A=
-  the shutdown path also doesn't wait for a running worker.=0A=
-=0A=
-I'm not respinning this series. The root cause is on the SoC side: the=0A=
-IPQ5018 UNIPHY stays in the bootloader's SGMII mode until the conduit's=0A=
-first ndo_open. OpenWrt PR #26597 fixes it there, and with it I had 0 of=0A=
-40 boots broken on the same board. The series is withdrawn, see my earlier=
-=0A=
-reply in this thread.=0A=
-=0A=
-pw-bot: cr=0A=
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new bound in smc_cdc_msg_recv_action()
+  (net/smc/smc_cdc.c:381-384) reads the live cursor conn->tx_curs_sent…
+- [Low] The commit message says "smc_switch_cursor() uses the longer
+  distance, but it rewinds tx_curs_sent to tx_curs_fin first and…
+- [Low] The commit message says the problem "is not reachable from a
+  hostile peer today" and that "this is hardening rather than a fix for…
+- [Low] The new block comment in smc_cdc_msg_recv_action()
+  (net/smc/smc_cdc.c:365-380) refers to "the fin <= sent <= prep order…
+
+--
+
+net/smc: bound the DMB-nocopy send-buffer credit by what was sent
+
+On the SMC-D DMB-nocopy path, the send-buffer credit taken from the
+peer's consumer cursor in smc_cdc_msg_recv_action() is now bounded by
+the bytes sent but not yet confirmed (tx_curs_fin to tx_curs_sent).
+tx_curs_fin is advanced by the bounded amount instead of being assigned
+the reported cursor.
+
+Link: https://lore.kernel.org/all/179552966151.3135.8162716126718648323@kernel.org/
+
+> Unlike the failover path in smc_switch_cursor() this is not reachable
+> from a hostile peer today.
+
+[ ... ]
+
+> So this is
+> hardening rather than a fix for an observed attack
+
+[Severity: Low]
+The message describes this as hardening with no in-tree trigger, but it
+also carries:
+
+> Fixes: cc0ab806fc52 ("net/smc: adapt cursor update when sndbuf and peer DMB are merged")
+
+v2 was also posted against net.
+
+The patched branch only runs when smc_ism_support_dmb_nocopy() is true.
+The only provider of support_mmapped_rdmb() is
+drivers/dibs/dibs_loopback.c. The overflow was only reproduced with a
+debug patch that forges the cursor.
+
+Should this go to net-next without the Fixes: tag instead? The maintainers
+will need to decide which tree it targets and whether the tag stays.
+
+> smc_switch_cursor() uses the longer
+> distance, but it rewinds tx_curs_sent to tx_curs_fin first and advances
+> both, so the order holds there; here only tx_curs_fin moves.
+
+[Severity: Low]
+Is this accurate for the tree this patch lands in? In this tree,
+smc_switch_cursor() applies an unbounded diff taken from the peer's
+cursor:
+
+net/smc/smc_core.c:smc_switch_cursor() {
+    ...
+	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
+		...
+		diff = smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
+		smc_curs_add(conn->sndbuf_desc->len,
+			     &conn->tx_curs_sent, diff);
+		smc_curs_add(conn->sndbuf_desc->len,
+			     &conn->tx_curs_fin, diff);
+
+		smp_mb__before_atomic();
+		atomic_add(diff, &conn->sndbuf_space);
+    ...
+}
+
+It has no sndbuf_desc->len - sndbuf_space limit. That bound seems to come
+from the companion patch "net/smc: drop the connection when the peer's
+failover cursor is impossible". This commit neither contains that patch
+nor names it as a prerequisite.
+
+Could the sentence be dropped, or could it name the companion patch
+explicitly?
+
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 32d6d03df3214..ecac93023d327 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+
+[ ... ]
+
+> @@ -361,13 +362,34 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
+>  			diff_tx = smc_curs_diff(conn->sndbuf_desc->len,
+>  						&conn->tx_curs_fin,
+>  						&conn->local_rx_ctrl.cons);
+> +			/* This difference comes from the cursor the peer
+> +			 * reported, which is taken as it arrives.  The peer
+> +			 * can only have consumed what this side actually
+> +			 * sent - smc_tx_rdma_writes() advances tx_curs_sent
+> +			 * together with the producer cursor the peer sees -
+> +			 * so bound it by that and advance tx_curs_fin by the
+> +			 * bounded amount rather than assigning the reported
+> +			 * cursor.  The invariant below then holds by
+> +			 * construction, tx_curs_fin stays inside the send
+> +			 * buffer, and it stays at or behind tx_curs_sent:
+> +			 * bounding by sndbuf_desc->len - sndbuf_space would
+> +			 * also admit bytes that are only PREPARED, which
+> +			 * would move tx_curs_fin past tx_curs_sent and break
+> +			 * the fin <= sent <= prep order the three cursors are
+> +			 * documented with.
+> +			 */
+
+[Severity: Low]
+Where is this order documented? The commit message also says "the
+fin <= sent <= prep order the three cursors are documented with in
+smc.h".
+
+In net/smc/smc.h, struct smc_connection describes each cursor on its own
+and states no ordering between them:
+
+	union smc_host_cursor	tx_curs_prep;	/* tx - prepared data
+						 * snd_max..wmem_alloc
+						 */
+	union smc_host_cursor	tx_curs_sent;	/* tx - sent data
+						 * snd_nxt ?
+						 */
+	union smc_host_cursor	tx_curs_fin;	/* tx - confirmed by peer
+						 * snd-wnd-begin ?
+						 */
+
+Could the order be added to the smc.h struct comment, or stated here as
+its own rule?
+
+> +			unconfirmed = smc_curs_diff(conn->sndbuf_desc->len,
+> +						    &conn->tx_curs_fin,
+> +						    &conn->tx_curs_sent);
+> +			diff_tx = min_t(int, diff_tx, unconfirmed);
+
+[Severity: Medium]
+Can this read of conn->tx_curs_sent tear? smc_curs_diff() loads
+new->wrap and new->count separately. Nothing here takes a snapshot of
+tx_curs_sent, and send_lock is not held.
+
+The writer can run at the same time on another CPU:
+
+smc_tx_sendmsg()                     (lock_sock() owner, slock dropped)
+  smc_tx_sndbuf_nonempty()
+    smcd_tx_sndbuf_nonempty()        (spin_lock_bh(&conn->send_lock))
+      smc_tx_rdma_writes()
+        smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
+
+The reader runs as:
+
+smcd_cdc_rx_tsklet()
+  smc_cdc_msg_recv()                 (bh_lock_sock() only)
+    smc_cdc_msg_recv_action()
+
+Take fin = {W, f}, old sent = {W, c1} and new sent = {W+1, c2}, with
+c2 <= f.
+
+If the read sees {W, c2}, unconfirmed is 0 and a valid credit is
+dropped. Neither sndbuf_space nor tx_curs_fin advances, although the peer
+has confirmed those bytes. The credit only comes back on a later CDC that
+moves cons.
+
+If the lost amount is more than half the buffer, the receiver's
+smc_tx_consumer_update() may never send another update. Could a
+unidirectional sender then block in smc_tx_wait() with
+sndbuf_space == 0? This stall was not traced end to end.
+
+If the read sees {W+1, c1}, which needs load reordering, unconfirmed is
+>= len. min_t() then does not limit a forged cursor, so the overflow this
+patch closes is open again inside that window.
+
+Other readers of tx_curs_sent outside send_lock take a snapshot first.
+One example is smc_tx_prepared_sends(), which this function calls a few
+lines later:
+
+net/smc/smc_tx.h:smc_tx_prepared_sends() {
+    ...
+	smc_curs_copy(&sent, &conn->tx_curs_sent, conn);
+	smc_curs_copy(&prep, &conn->tx_curs_prep, conn);
+	return smc_curs_diff(sndbuf_desc->len, &sent, &prep);
+}
+
+Would it work to take a local snapshot with
+smc_curs_copy(&sent, &conn->tx_curs_sent, conn) and diff against &sent?
+A stale but consistent value should be safe for this bound.
+
+> +
+>  			/* increase local sndbuf space and fin_curs */
+>  			smp_mb__before_atomic();
+>  			atomic_add(diff_tx, &conn->sndbuf_space);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124180257.622064-1-piyus%40iiitd.ac.in
