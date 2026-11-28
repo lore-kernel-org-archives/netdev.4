@@ -1,68 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795876947;
-	b=iw2ZpK5Vs5/LzL6pFl2fBr70sDxyeCw1RJO4HlHv2ZRsFeWSN4lJKLjEnsX1LZEQOA8C
-	 63zM3tuHzzDMenkZe1QODTg5JvMT9wkSMlPoypX+veLkD1eE+Z48BtQlPpJQUitIrFfuY
-	 UPAxEBAl2q2Pc0/W9ONg4h7wSTRK1WBUc18YSKkCy+8H3CKgPr+FFbYgE/cqUn3ojGajE
-	 w5swGMo7XL/KrkYjXv8RDkK5l7LW58ZUk73O2nORzg7Dj1UXLNJ9mubhbP6Bzwnwn9fD3
-	 HKh/r5m+MOHLlc4fw459RraA1sqGTBicf8/612oElEtX+LIsN28SY9XE9l5HBF5ifdg==
+	t=1795877110;
+	b=fCwWE9e/8vKuoWdwOW8Nhwdjw4NEjzGnrRPzDnrVI/AWVZM/uvS80MCu8mJY8Myi5tE+
+	 7ssJB7h1CPEeA1yupZqUgxrwpgrfLigji+nMcH5EXLvhNPbbSU1qBgwoVvGy1sbMBqBi5
+	 1ZI13HJnbHwA//IgMS57mbFvG0+I98NLkD1TN4hTssgNySGmNtvhUSKHXtTL+tl/XRzZn
+	 W2HNFaINrmwXkCwJSXBthp6fIOG0mKkMFeSuSpSpxHj8pxHTtOjcbFR/nSHrMEkUpPCZg
+	 HQbXN2DV2PlKHvVuwax8BLlRaDlQDYYTmEgdp5LPYaqhiPiBOh/Tb072EbGTDuvZF+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795876947;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1DK4LwmCNpd1ho+cSH+5j9wFPzA55uu7znxxaqB/BwY=;
-	b=D6H8RPkoXsLo20aoyUYJf+j8hlfXdDY6jCC9qL5RJ4S82k9xz04SNs6RYJD5FiGnP1NC
-	 KipA9BZVhG6p3+HxpfbGCmS2+q/ICfOuNAX0DFuGhTOh/DMnqEsTL36VGX7FQJEWJh+AU
-	 03kflJlQ7ATMQQ38jY7Rp3cxf5uQa2smh2gMM5HHO/XZe7v5P0U6FbI4D933iSxfw4Svu
-	 egX1kFZy/aYVabCB8bmskw5Dh++IGgV9a/fTEVkzsJbUJ6MWaIRMWeYTx1s5XfS4yfrKd
-	 eqCuxLEk7nKCLxOQ064x4YiXijcxFxNA9j1K8NmjgiZrNZ7LRG55UH6em7d/D0jeUjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795877110;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yYzGGwI5EbgAAj/SOn20ulTMZQ+hqedEJnub6nNYwrI=;
+	b=EBu3ZPS0AWckdjI5oVNM71X/pz9/WnNavnK6jD7V6/8h0LnOWXJR3JolLd2tUJ9JuXa2
+	 j8afEk3SycMYmSOhtxUUmI03XDTs6qeMlZtGQEvJg7W1EkXPBJaUPc5N7EVl448xgkmO4
+	 NndTnk7HIbztGunZ7gk/vmcW/UaOfjuh14kPec8nOnP6242DVtg2u4/xPyhTmg+OyDRi+
+	 okOHqBJrFSJapAcFJWuhBH+a5dkWCFS7mQN7T9EUA91naAFFyGvjUV7X7o5ytzIfb0maO
+	 D5XHMNycHmJHKQqhAwTSQv2tgbTg3GnQS2Y/ZarAe5yDwoMOOzmizUGuZXI2XSiGdEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Ikc0j2;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366B9606A31F;
-	Sat, 28 Nov 2026 14:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 366B9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xXJcv-000000003a7-3taX;
-	Sat, 28 Nov 2026 14:42:10 +0000
-Date: Sat, 28 Nov 2026 14:42:06 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Richard Cochran <richardcochran@gmail.com>,
-	linux-clk@vger.kernel.org, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Andre Przywara <andre.przywara@arm.com>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Norman Herms <dockseed@proton.me>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Subject: Re: [PATCH v7 7/8] clk: sunxi-ng: a733: Add bus clock gates
-Message-ID: <awroPiqKWB6Wl7yE@makrotopia.org>
-References: <20261112-a733-clk-v7-0-db7c5451ffa2@pigmoral.tech>
- <20261112-a733-clk-v7-7-db7c5451ffa2@pigmoral.tech>
- <20261125115320.3692954-1-alastair@d-silva.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7786D606A321
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 14:45:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7786D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Ikc0j2
+Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f0440f49f4so61746155ad.0
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 06:45:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795877110; x=1796481910; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yYzGGwI5EbgAAj/SOn20ulTMZQ+hqedEJnub6nNYwrI=;
+        b=f5Ikc0j2v2pFZM0WwyInT2c7aCfYqJz8kDfU8fBjRpkBqDwuO4YdXUHal05a4qkF9T
+         AD2wmjdDMR/3XwfO5vU1P0MWw+vB+gGW+tboGT2c5SBBQgBzXEx86MSmd6Qrzp29fkxp
+         PTjjvDf8oep726sMLOKvcvzpRUOcrOwholUndk7q8L9UgaB0hOrNeTiKiQ/wqNHOYssn
+         Jf0z88ovj9MvIfWp5nYEEcpvnJ1IYpcqJOpGQYWrfZW76vWisF6ugUHmSsakCVuikD/U
+         FfdDDkVRleEVoHkRKAKRvq3kSkZm1Jf/cgpYp61J3KXW5Qot1Chk+pSQr4WG4MBBJRrk
+         dOpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795877110; x=1796481910;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yYzGGwI5EbgAAj/SOn20ulTMZQ+hqedEJnub6nNYwrI=;
+        b=MYu/hfDTB/CP82v9MCRHH/Weao7hCPNAgZ2d4U1GG0mtlohHwPG4fYcUzxAA4BUQ7y
+         mNBSwcWnqLEnxa3doUJZ+0WbAC72ofZK4wgvLhHfGzbxa1w7t0xkHmSGgMe27MaA09Cs
+         13N8huMEzo1Ds6NY+pjRskGTcZs/JGqMpGlGPLV6YXJTb9sZyRTNUGryYcWdouKJfHCD
+         choDC8L6FEWn1ajHmmch+5xD6dHFNjNrRF1Lke+DBznA0EPKQ0BX3eiIHVO2VAYXnKPH
+         CZtFhUDU4oYqDE2wCulFFg6qdSwv2uikA+yhgRghTfaPYbJ6U/D/rH8Y6AEJAicj5T2H
+         wmyA==
+X-Gm-Message-State: APuU4Z/Chk2xybZtTtKC4EBTdOUUGzc5t0coxdgMkaDL4T3C7/MTH00K
+	dLMU+U6iAPRHtgzuT5TPXytoC45A3p0dOyiveUkyG16XW+7FpUv6fLH3ZNdct+BMPab8uw==
+X-Gm-Gg: AZFdTZeOfcURzNrcBGLtO5NHKi1K8IshV8exCmj8oFwC2xvl42xwKbUkPdsQg9/CR1T
+	MJBFRt/oN44Btk6aNcMRiVYxkalvKhxOneJD8aqAVLZi2O6tpyrwc2K9Rsyyi+1e8616+cGSdch
+	TB2Kj7bVvCf06caWnftB8tuCpVJp1p79PXLLQB3hoRvXCtWl8DQnMqUs4CuN+k/Pp8yJr2MZRAU
+	IYh6mphQOzIXHU8TVZkzaEd80QyBKhODt/t6ZTEtQCJwaGd2K88fZFNq9SdOVI9VSfWgnoMO3Q2
+	ORHYAKffcRTYrXJWEmLt69Aq+nO8df6ieThxUuNTuriTFyAm1xw1E1s+gmF//gY5SHamqTTkglf
+	IPrXTMM6obwbtrsGgEuf6jCQBxCOtXqIqcG0j37sAwry1sXX45mJ2Ps0Yy5lUYSqx4j3XpRrpfJ
+	dx0IV68kuHuTpauK2+dZbVfFpsv9ap/oLvl/bAxZ5NvccIhwQztU17ww8s2kSdQROvRWFVDxbFv
+	5npaACW8DhQFuyEQcV9Qd8LEYy4iHqwmAOUqDkptwpV++LpfGVx5xDLFKncprDSiy2QB4K754+i
+	s+RHHD/8RhJdiMkOGG9MfIGhUT+mulwt1p3P43Xppxqx/VQ7XXdxr3Dp4JLyeJS5yhBEMWtQRA=
+	=
+X-Received: by 2002:a17:903:2285:b0:2f0:41c7:9a40 with SMTP id d9443c01a7336-2f041c7b268mr303096595ad.4.1795877109640;
+        Sat, 28 Nov 2026 06:45:09 -0800 (PST)
+Received: from BSDHENRYMA-PC1.localdomain ([43.132.141.31])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdec1168866sm4926108a12.25.2026.11.28.06.45.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 06:45:09 -0800 (PST)
+From: Henry Martin <bsdhenrymartin@gmail.com>
+To: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Peter Oskolkov <posk@google.com>
+Cc: netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] netfilter: ipv6: fix out-of-bounds write in fragment reassembly
+Date: Sat, 28 Nov 2026 22:44:37 +0800
+Message-ID: <20261128144437.819730-1-bsdhenrymartin@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,53 +107,180 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125115320.3692954-1-alastair@d-silva.org>
+Content-Transfer-Encoding: 8bit
 
-Hi Alastair,
+nf_ct_frag6_queue() trusts the on-wire payload_len, which IPV6_HDRINCL
+lets diverge from the real packet length.  A fragment whose payload_len
+is smaller than its extension header chain yields end < offset.  Only
+end == offset was rejected, pskb_trim_rcsum() takes the negative length
+as a huge unsigned value and does not trim, and the lying fragment is
+queued as is.
 
-On Wed, Nov 25, 2026 at 10:53:20PM +1100, Alastair D'Silva wrote:
-> While bringing up GMAC0 on the OrangePi 4 Pro with this v7 CCU series,
-> link-up and DMA broke as soon as clk_disable_unused() ran.
->
-> ahb-msi-lite0 (0x5c0, BIT(16)) and mbus-msi-lite0 (0x5e0, BIT(29)) gate
-> the shared MSI-Lite0 bus fabric used by GMAC0 and other masters, whereas
-> bus-msi-lite0 is only its register configuration clock. Referencing
-> ahb-msi-lite0 and mbus-msi-lite0 only in gmac0 does not model the
-> shared fabric, and gating them off breaks GMAC0 DMA.
->
-> Could you please mark ahb_msi_lite0_clk and mbus_msi_lite0_clk with
-> CLK_IS_CRITICAL, matching ahb_store_clk and mbus_store_clk in this
-> driver?
+inet_frag_queue_insert() walks the rb-tree by offset, so a fragment with
+end < offset lands on the wrong side and breaks the invariant that
+rb_first() is the first fragment.  When the queue completes,
+nf_ct_frag6_reasm() mistakes a small later fragment for the head and
+stores the trailing nexthdr byte at
+skb_network_header(skb)[fq->nhoffset].  nhoffset is controlled through
+the extension header chain and can point far beyond the head buffer.
 
-I see the same on the Orange Pi 4 Pro, but I would rather not make
-these two gates critical.
+The result is a one-byte controlled out-of-bounds write past a heap
+object, which corrupts neighbouring slab objects and panics the kernel,
+e.g. on mainline v7.4.0-rc4 (KASAN build):
 
-A gate in front of a shared fabric is still a gate that each master
-behind it depends on, and the clock framework already handles sharing:
-every master that needs the fabric lists the gates, and they stay
-enabled as long as one of them is in use. The A733 USB hosts are in the
-same position with mbus-msi-lite2, which both EHCI/OHCI pairs and the
-DWC3 controller need, and listing it in those nodes is enough there.
+ Oops: general protection fault, probably for non-canonical address
+ 0xed6d696d6d6d6d6d: 0000 [#1] SMP KASAN NOPTI
+ CPU: 0 UID: 1000 PID: 78 Comm: poc Tainted: G        W
+ RIP: 0010:skb_release_data+0x1e7/0x640
+ Call Trace:
+  <IRQ>
+  sk_skb_reason_drop+0xbd/0x320
+  nf_ct_frag6_gather+0x13f2/0x28a0
+  ipv6_defrag+0xa6/0x190
+  nf_hook_slow+0xa5/0x1c0
+  ipv6_rcv+0x147/0x260
+ Kernel panic - not syncing: Fatal exception in interrupt
 
-Which masters other than GMAC0 sit behind MSI-Lite0 is not documented.
-The vendor CCU marks both gates CLK_IGNORE_UNUSED, and no node in the
-vendor device tree names them, so the BSP does not tell us either.
-CLK_IS_CRITICAL would keep the fabric clocked on every A733 system,
-including those without Ethernet, and the next master that turns out
-to need it would work by accident, with nothing in its node saying so.
+Fix the class rather than a single comparison:
 
-So I would suggest letting the A733 GMAC binding take ahb-msi-lite0 and
-mbus-msi-lite0 as two additional clocks, with GMAC0 in the dtsi
-referencing them and the glue driver enabling them, in place of a CCU
-change. Any other master found to depend on MSI-Lite0 can then list
-the same gates. As you plan to rebase the Orange Pi 4 Pro Ethernet
-support on Jerome's GMAC210 series, I will raise the binding side in
-that thread.
+ * reject a payload_len that promises more than the skb holds before it
+   is used to derive end;
+ * reject end <= offset right after the range check and before the
+   MF/LAST_IN state machine, so a dropped fragment cannot leave
+   fq->q.len and INET_FRAG_LAST_IN modified;
+ * apply the same ordering to ip6_frag_queue() and ip_frag_queue(),
+   which share the check and the rb-tree invariant.
 
-For transparency: an LLM coding assistant helped with the analysis and
-with drafting this reply.
+end == offset was already rejected; end < offset is never a valid
+fragment.
 
-Cheers,
-Daniel
+This issue was discovered by Tencent CodeBuddy Security.
+
+Cc: stable@vger.kernel.org
+Fixes: fa0f527358bd9 ("ip: use rb trees for IP frag queue.")
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+---
+ net/ipv4/ip_fragment.c                  | 13 +++++++++++--
+ net/ipv6/netfilter/nf_conntrack_reasm.c | 18 +++++++++++++++---
+ net/ipv6/reassembly.c                   | 17 ++++++++++++++---
+ 3 files changed, 40 insertions(+), 8 deletions(-)
+
+diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
+index 0688be8142c4b..3cc12e8b1786b 100644
+--- a/net/ipv4/ip_fragment.c
++++ b/net/ipv4/ip_fragment.c
+@@ -294,6 +294,17 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb, int *refs)
+ 	end = offset + skb->len - skb_network_offset(skb) - ihl;
+ 	err = -EINVAL;
+ 
++	/* A fragment must carry at least one byte after its IP header,
++	 * otherwise end < offset and the rb-tree ordering breaks.  Reject
++	 * before touching any qp state.
++	 */
++	if (end <= offset)
++		goto discard_qp;
++
++	/* tot_len must fit in the skb; IP_HDRINCL lets it diverge. */
++	if (ntohs(ip_hdr(skb)->tot_len) > skb->len - skb_network_offset(skb))
++		goto discard_qp;
++
+ 	/* Is this the final fragment? */
+ 	if ((flags & IP_MF) == 0) {
+ 		/* If we already have some bits beyond end
+@@ -317,8 +328,6 @@ static int ip_frag_queue(struct ipq *qp, struct sk_buff *skb, int *refs)
+ 			qp->q.len = end;
+ 		}
+ 	}
+-	if (end == offset)
+-		goto discard_qp;
+ 
+ 	err = -ENOMEM;
+ 	if (!pskb_pull(skb, skb_network_offset(skb) + ihl))
+diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
+index f25ff2a12a824..953eb25e440c7 100644
+--- a/net/ipv6/netfilter/nf_conntrack_reasm.c
++++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
+@@ -184,6 +184,14 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, struct sk_buff *skb,
+ 
+ 	payload_len = ntohs(ipv6_hdr(skb)->payload_len);
+ 
++	/* IPV6_HDRINCL allows payload_len to differ from the real packet
++	 * length.  Never let it promise more than the skb actually holds.
++	 */
++	if (payload_len + sizeof(struct ipv6hdr) > skb->len) {
++		pr_debug("payload_len exceeds skb length.\n");
++		goto err;
++	}
++
+ 	offset = ntohs(fhdr->frag_off) & ~0x7;
+ 	end = offset + (payload_len -
+ 			((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
+@@ -193,6 +201,13 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, struct sk_buff *skb,
+ 		return -EINVAL;
+ 	}
+ 
++	/* A fragment must carry at least one byte after its fragment
++	 * header, otherwise end < offset and the rb-tree ordering breaks.
++	 * Reject before touching any fq state.
++	 */
++	if (end <= offset)
++		goto err;
++
+ 	ecn = ip6_frag_ecn(ipv6_hdr(skb));
+ 
+ 	if (skb->ip_summed == CHECKSUM_COMPLETE) {
+@@ -236,9 +251,6 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, struct sk_buff *skb,
+ 		}
+ 	}
+ 
+-	if (end == offset)
+-		goto err;
+-
+ 	/* Point into the IP datagram 'data' part. */
+ 	if (!pskb_pull(skb, (u8 *) (fhdr + 1) - skb->data)) {
+ 		pr_debug("queue: message is too short.\n");
+diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
+index 91a65fe673500..2f20b0f745cf5 100644
+--- a/net/ipv6/reassembly.c
++++ b/net/ipv6/reassembly.c
+@@ -124,6 +124,13 @@ static int ip6_frag_queue(struct net *net,
+ 	}
+ 
+ 	err = -EINVAL;
++
++	/* IPV6_HDRINCL allows payload_len to differ from the real packet
++	 * length.  Never let it promise more than the skb actually holds.
++	 */
++	if (ntohs(ipv6_hdr(skb)->payload_len) + sizeof(struct ipv6hdr) > skb->len)
++		goto discard_fq;
++
+ 	offset = ntohs(fhdr->frag_off) & ~0x7;
+ 	end = offset + (ntohs(ipv6_hdr(skb)->payload_len) -
+ 			((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
+@@ -138,6 +145,13 @@ static int ip6_frag_queue(struct net *net,
+ 		return -1;
+ 	}
+ 
++	/* A fragment must carry at least one byte after its fragment
++	 * header, otherwise end < offset and the rb-tree ordering breaks.
++	 * Reject before touching any fq state.
++	 */
++	if (end <= offset)
++		goto discard_fq;
++
+ 	ecn = ip6_frag_ecn(ipv6_hdr(skb));
+ 
+ 	if (skb->ip_summed == CHECKSUM_COMPLETE) {
+@@ -178,9 +192,6 @@ static int ip6_frag_queue(struct net *net,
+ 		}
+ 	}
+ 
+-	if (end == offset)
+-		goto discard_fq;
+-
+ 	err = -ENOMEM;
+ 	/* Point into the IP datagram 'data' part. */
+ 	if (!pskb_pull(skb, (u8 *) (fhdr + 1) - skb->data))
+-- 
+2.53.0
+
