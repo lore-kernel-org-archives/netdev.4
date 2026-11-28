@@ -1,61 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795908041;
-	b=1FZliQvTgTIIeJGL+6H5F9vxlgSOxY+3GjoCEWrNBiv+uAaTt6wzSMAB450j1gDVhZO9
-	 tX+S8VVnCDijVJnZS8NYQoZQ4KSidVc87tl0nA96PJ38/7PSb3JGhWcmKN45KhQcHrAib
-	 3ZUFSx3DJYsJ+2t/1vs48FQvbHK3xn95SGkf6UDxD9Q1+b3tiK3kL4xBl34wZrczMNUn3
-	 uWe/JDjkFy+JbwXXnP6hJ+A+lv8dhUfPS7Qcy1Azyp8j/1xEt5ICRiKkYvFY9cbRqfmyd
-	 EvxOTElXeCNlHceVZoqRAKz8Sdyb6G9/k46TezfO5sosX1flZYDn0UcK5augVqUT0qQ==
+	t=1795909445;
+	b=4lNW8JtXUiAwbQhUI5hLl7NmwNhmZDqE2s3g1yrUmKOwFeQRHg06MeUcFWtsnHKGBqmD
+	 HBd6HRX2kEJsevRkvu7T8ROjjen5S/2ul8OPffreq27fHzaAEvNZjMVmrSjzIxueyz2U9
+	 jEuMCNUdxoAKKy2tsxDTVd3I074Fu/fMhck3ACq2IdUcEclBcEKnnJ/6PV3JiQkLjWJOh
+	 7h81Nk/LWOGErhTnFmvcia57nvpC7V/lV7i1n1r+ux9RgHcLQnunjhuIGG+CoKdQ4ZeLw
+	 xPk1BylaWrvtyUz0sKYeQrbpj96+89yn4pWaJ188VMYY1HOi2DCVrZIQ+9X+KMbyvBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908041;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=wQOaNt/XodDD9Gl4ajo4DcUjoJSvHqs6eG7ibV/Pbtk=;
-	b=IBlGPP5/vmmfTuj9gS/UEMlDhQckYWYMiRTsqhumHLzxlZQ5hjKK+thR8MTx9lmfhpzn
-	 oEPWtee2pqXtdPnnxGX9ZspSPZsp3bldNSptWxvZeIrqoC8dGUrvjkva7P5FL7qtzB3mY
-	 4f+i1M29G4HzQG+l8zl55KL8KRgtDXdgc32IGBPuvUT82M1TjwfcTTqxd3Q863UOmKtW3
-	 v9jz1IAa4Ac8GV0Q9XGfmGzB8vD5vOXFGk60fA2r3Py7XcMgbZCjdg3oq1EvDjjFK0GIi
-	 aAsxVBgAQNuYnW4HIR1TwOyRy23yABTymNLaHEapUsJohlooPkE9bIKz+mJUjMUBg5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795909445;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NxdQPxGjsRUIrs+S0IibNC9YrS4ddXJ4R8zleaTDvW0=;
+	b=OJKJ1utcisoJOw+w2rF/miRpRoSamyw+0iOcbLXisPUn0H7+3wKGqhJQAt0jY6ekc3fQ
+	 OO54+WA8YadUt3uhSyDzAul4P3bgXf88tf+4pgVgy0tk58jFBph7tJtEHB+XzcFPzqM+Q
+	 gx23BnNXoUxN1r5j1s9T3qKurcLjAOoTx+vhYeW41SYASKXDLjLe8fLnmIlROw0v6uKBb
+	 qWdrlOk8cvsKK1S48zRk39fNWwHHj3C4muG2KYobbBM0KU9ga2pKcz7hYfFK6GONrbgWO
+	 DDTVxG6F0Wxpb1a3MzZqgGfDqRmkCyAPcIuxOfOdxY0HGdts8BM2mKj1BUl9KR7QNtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bqd6XT0Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Dckf59aP;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2422F606A321;
-	Sat, 28 Nov 2026 23:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3EE606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 23:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD3EE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bqd6XT0Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D08891F000C1;
-	Sat, 28 Nov 2026 23:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795908040;
-	bh=wQOaNt/XodDD9Gl4ajo4DcUjoJSvHqs6eG7ibV/Pbtk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Bqd6XT0Zm6ZJWwsAka11Mt+9Sw9xE99d+SvuZhwpSdfwnY4OaHgqL9Z3myTLOiQb0
-	 eBAbMAX9K7x+AGI67IwXzvdF8yfzw7GnBvKj43Hg8xmDu5DeG/1Fh+gtFLmlmqr2NQ
-	 LtJvoAF+L7/8jFuXUqd6t6CiU55+m7yX2BkHueibCn0C2vTl7fdlmtojp7IEW3FcxI
-	 BL55YBrN9kVw0aw4RdZgzJcphc8i4aSl4Rj9edXKjmbory+xxt62173s9Fan6sqqWL
-	 Z/vlD1E1X28J2RxM+r22y8mhageqeoqCoiJSdJfgK80932aIhnAPN3WpuAnqHGOTAL
-	 gz6YTZmkuT9Og==
-Subject: Re: [PATCH net] tcp: avoid NULL skb dereference in zerocopy receive
- with sockmap
-From: netdev-bot+sashiko@kernel.org
-To: graypanda.inzag@gmail.com
-Cc: edumazet@kernel.org, ncardwell@google.com, gwanhyunlee@gmail.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, john.fastabend@gmail.com, jakub@cloudflare.com,
- jiayuan.chen@linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sat, 28 Nov 2026 23:20:39 +0000
-Message-ID: <179590803936.3135.2220127989487378712@kernel.org>
-In-Reply-To: <20261124230228.3868519-1-graypanda.inzag@gmail.com>
-References: <20261124230228.3868519-1-graypanda.inzag@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Dckf59aP
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so4497264b3a.2
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 15:44:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1795909444; x=1796514244; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NxdQPxGjsRUIrs+S0IibNC9YrS4ddXJ4R8zleaTDvW0=;
+        b=Dckf59aP3tQXaLw4DtYRuUbaWbltfqzYIsCIqSXSfJTMMV1HAva/3e0N+0GyjPRBU8
+         Zrmf8ZXCvwYJfUyR6qFdbWDL15txmKX5vyYwabZ2QGyzLjJCC2y/8VXJSBF5LWjiI2HF
+         xIwgskoee7wrOzrY4TzP5it8E6W2SyAXCwNFuz7FGdMuebQPRmHuRfTKWgP4Bfih5txy
+         k/V8kV2QA6FFiEYvlQLhayqN2Dhd8KC8+8rYQgyVUUSVl/0yeEYSGcdLSlUEHqLHbRs+
+         yTjemKKbeeM3mYUiijxb4mdThVtcfcB8u+YBvJVjEZ519hdw16l2clkwvBVwwCscgGTF
+         Ut4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795909444; x=1796514244;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NxdQPxGjsRUIrs+S0IibNC9YrS4ddXJ4R8zleaTDvW0=;
+        b=i74l6fJHUSZMTmMPKKg+dghZUeBra8rzDK+JsmYYEMKi20jU4/cMbdBFrGENXc6W6a
+         11WQE3uyBSBbwPEFpmGC8kyNbQe1AvbwMnGemfCiqbwTSd0nW5HnUE/DfVrdL+tWIDoS
+         YMWtxL8QazXuhKb/s5p3INlA7DkVfJV4Iihyx62JrnElwe3fYuouFyULeCwMYHycTa8s
+         9r113ivvJI71RnArDfSdgPdLFzLZfvTu07lo7A5CzCGDeomkmpfn07XCxL045IEE5sgO
+         mNMx9/HdDKfwWRtlsP2dYtKXVup2hcpMAP069W61Ao5mqF4IriOVCZjXCbTCSg6pC7jD
+         Ky8g==
+X-Gm-Message-State: APuU4Z99Lt0YOhwKWWuPSK6dKjAIkWQM4zdCUdCYRESJ0NMFZ34xgqOU
+	HiPwyv6FeUHXicWj/TrNxiw9beHcYhab1tYoxzDLusn9wo3VgIMuZwghpvQeWgTtVF4=
+X-Gm-Gg: AZFdTZfRktmX/zRP1cD7MVS/JUjlHPwnEozQ29QgesVho2mXmLMkPr7jutTNcSsDlvx
+	85GsztpjyvhibUN6DHVmx2qm1KEpq/ZGyeyjye20NHrO08O6kUqoi3CqSzWgv14NrquP3CsEDc5
+	iEPf8ebDF+XExpA2UiW1eKAfikYXRl0pJY+vt6Xh0T6N7VGYsrUEXm15ha7T+9mAALP37PWWP/o
+	qErabrxN3CnE2qlhspibBSWc6/SKRuN7BuTOWbXxspN2L2XzWYB8uu7x48/nxNlEhsRg9br6Fdw
+	xY2PowGGLK9IEcF6dDxrf08vrkJJLfl967oM0186cSUt95hdxCrPMscsbDH7wycnQyuJ4UA1R/k
+	oUm8YJNL+bWdy2uYVGHKeqqGm3Ii+KBy4IS8LIs8386avulgR8cowWmFXTHuTRPFoIjafvLS4kP
+	Oj8osaX/vaM3/p44G5gDTvN12ImYpuVFiGrFdWZoPF4V7pYMcgUF6Mo/evELKSZEMx/YM2Kq82O
+	eW8wHnFSiammGBmqqMKMdxjrnEMMxG9BZdJQyuTubjMXMkhN7KosG0LFKmERdVnLj277MqLO8ef
+	gn0CPetlhp7sn4Xe/k3i8/o/ihozvsVVRm8B3ZtscRdAoCfEZ4bVpouSh8WTw2w329YK12c=
+X-Received: by 2002:a05:6a00:419b:b0:881:c881:96e8 with SMTP id d2e1a72fcca58-8c87c388455mr28343661b3a.23.1795909443962;
+        Sat, 28 Nov 2026 15:44:03 -0800 (PST)
+Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b889sm15160220b3a.42.2026.11.28.15.44.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 15:44:03 -0800 (PST)
+Date: Sat, 28 Nov 2026 10:16:42 -0800
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: Dave Seddon <dave.seddon.ca@gmail.com>
+Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>
+Subject: Re: [PATCH iproute2 v2 2/2] ip xfrm: drop the cast of RTA_DATA() in
+ deleteall
+Message-ID: <20261128101642.6f34154d@phoenix.local>
+In-Reply-To: <20261128064008.2028008-3-dave.seddon.ca@gmail.com>
+References: <20261128064008.2028008-1-dave.seddon.ca@gmail.com>
+	<20261128064008.2028008-3-dave.seddon.ca@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,171 +97,16 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Fri, 27 Nov 2026 22:40:08 -0800
+Dave Seddon <dave.seddon.ca@gmail.com> wrote:
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+> Remove the (void *) cast on RTA_DATA() in the two deleteall callers.
+> RTA_DATA() already yields a void pointer. No functional change.
+> 
+> Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+> ---
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch fixes only the NULL return from tcp_recv_skb().
-- [Medium] On the page-sized path of tcp_zerocopy_receive(), the new `if
-  (!skb) break;` turns the crash into a result with no progress and…
-
---
-
-tcp: avoid NULL skb dereference in zerocopy receive with sockmap
-
-This adds NULL checks on the tcp_recv_skb() results in
-tcp_zc_handle_leftover() and tcp_zerocopy_receive(). It also stops the
-mapping loop from advancing past the last skb in sk_receive_queue. The
-NULL dereference it fixes happens when a sockmap SK_SKB verdict consumes
-receive skbs without advancing tp->copied_seq, so tcp_inq() is non-zero
-while the native receive queue is empty.
-
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index 418842a2dfd98..fa3b4bcbc726a 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -2072,6 +2072,8 @@ static int tcp_zc_handle_leftover(struct tcp_zerocopy_receive *zc,
->  		offset = *seq - TCP_SKB_CB(skb)->seq;
->  	} else {
->  		skb = tcp_recv_skb(sk, *seq, &offset);
-> +		if (!skb)
-> +			return 0;
-
-[Severity: High]
-
-This catches the NULL return. Can tcp_recv_skb() still return a non-NULL
-skb with a wrapped offset when copied_seq is out of sync like this?
-
-The map-delete variant from the commit message is one way to get there.
-After the sockmap entry is deleted, tp->copied_seq stays behind. New
-segments are queued in sk_receive_queue with TCP_SKB_CB(skb)->seq greater
-than copied_seq. tcp_recv_skb() then does this:
-
-net/ipv4/tcp.c:tcp_recv_skb() {
-    ...
-	offset = seq - TCP_SKB_CB(skb)->seq;
-    ...
-	if (offset < skb->len || (TCP_SKB_CB(skb)->tcp_flags & TCPHDR_FIN)) {
-		*off = offset;
-		return skb;
-	}
-    ...
-	tcp_eat_recv_skb(sk, skb);
-}
-
-The u32 offset wraps and every non-FIN skb is eaten. The first skb that
-carries a FIN is returned with *off set to the wrapped value, and that
-skb passes the new !skb check.
-
-tcp_copy_straggler_data() then calls:
-
-	err = skb_copy_datagram_msg(skb, *offset, &msg, copylen);
-
-The offset parameter of skb_copy_datagram_msg() is an int, so the value
-becomes -gap. In __skb_datagram_iter(), copy = start - offset is positive.
-The copy then reads from skb->data + offset, which is before the skb's
-linear data, and writes the result to zc->copybuf_address.
-
-Would this leak up to copybuf_len bytes of kernel memory to userspace? For
-slab-backed heads, hardened usercopy could instead hit usercopy_abort().
-copied_seq then advances by copylen, so it looks like this can be repeated
-until copied_seq reaches the FIN skb.
-
-The page-sized path seems to end up in the same place:
-
-- tcp_recv_skb() in the mapping loop returns the FIN skb.
-- recv_skip_hint becomes skb->len + gap.
-- skb_advance_to_frag() fails and the loop breaks with skb still set.
-- tcp_zc_handle_leftover() recomputes the same wrapped offset:
-
-	if (skb) {
-		offset = *seq - TCP_SKB_CB(skb)->seq;
-
-tcp_recvmsg_locked() already guards against this state:
-
-			if (WARN(before(*seq, TCP_SKB_CB(skb)->seq),
-				 "TCP recvmsg seq # bug: copied %X, seq %X, rcvnxt %X, fl %X\n",
-				 *seq, TCP_SKB_CB(skb)->seq, tp->rcv_nxt,
-				 flags))
-				break;
-
-Should the zerocopy paths also reject before(seq, TCP_SKB_CB(skb)->seq),
-or offset >= skb->len for non-FIN data, before copying? Or should the
-copied_seq accounting be repaired instead?
-
->  		if (TCP_SKB_CB(skb)->has_rxtstamp) {
->  			tcp_update_recv_tstamps(skb, tss);
->  			zc->msg_flags |= TCP_CMSG_TS;
-> @@ -2274,10 +2276,14 @@ static int tcp_zerocopy_receive(struct sock *sk,
->  			if (skb) {
->  				if (zc->recv_skip_hint > 0)
->  					break;
-> +				if (skb_queue_is_last(&sk->sk_receive_queue, skb))
-> +					break;
->  				skb = skb->next;
->  				offset = seq - TCP_SKB_CB(skb)->seq;
->  			} else {
->  				skb = tcp_recv_skb(sk, seq, &offset);
-> +				if (!skb)
-> +					break;
-
-[Severity: Medium]
-
-What does userspace see when this break fires on a page-sized request?
-This is the in-map sockmap state the commit targets: tcp_inq() is at
-least PAGE_SIZE, sk_receive_queue is empty, and the data sits in
-psock->ingress_msg.
-
-Earlier in tcp_zerocopy_receive():
-
-	if (total_bytes_to_map) {
-		...
-		zc->length = total_bytes_to_map;
-		zc->recv_skip_hint = 0;
-
-After the break, tcp_zc_handle_leftover() computes copylen as
-min(copybuf_len, 0) and returns 0. With length + copylen == 0 the call
-returns success with zc->length == 0 and zc->recv_skip_hint == 0. At the
-same time, do_tcp_getsockopt() still reports zc.inq > 0.
-
-If a FIN has been received, SOCK_DONE is set, because tcp_fin() runs at
-queue time even though the skb went to the psock. In that case this check
-returns -EIO, even though read() could still return data through
-tcp_bpf_recvmsg():
-
-	} else {
-		if (!zc->recv_skip_hint && sock_flag(sk, SOCK_DONE))
-			ret = -EIO;
-	}
-
-For a small request in the same state, recv_skip_hint stays at avail_len,
-so the caller gets a fallback hint it can use.
-
-tools/testing/selftests/net/tcp_mmap.c only falls back to read() when
-zc.recv_skip_hint != 0. With a large zc.length it would seem to retry
-forever, or abort on -EIO after a FIN.
-
-Should a NULL return here set recv_skip_hint to something like
-inq/avail_len, or report an explicit error?
-
-There is also the map-delete state. There, tcp_recv_skb() has already
-freed every non-FIN skb whose seq is past copied_seq, via
-tcp_eat_recv_skb(), before it returns NULL. With the new early return in
-tcp_zc_handle_leftover(), is that already-ACKed data now dropped
-silently? The commit message only says the checks do not consume data in
-the sockmap ingress queue.
-
->  			}
->  
->  			if (!skb_frags_readable(skb))
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124230228.3868519-1-graypanda.inzag%40gmail.com
+There were a couple of other places in iproute2 so widened it to address those.
