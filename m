@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795892444;
-	b=28nUYgfKfh3Rzr7lVQmHZ10AagHglkF1SblVuEms4X4xeBa4IURCym9MBumYR7+mBbd/
-	 XztK6sA3o8VDIUvUXx+Spt8WYmFOvTTgXrCJ0ujQbvJSM3QvtGaYB0K5RT61uyxSHFn6i
-	 HsUGPtGzNzLQtjYJ4IKC8CSwlrECmLV+k4mizY2OVyGWbGCNu8IrV97ftHjMkSl9zSCPo
-	 HS2xQwu29neR/J9kXjg3B3qZYvfkYuxHTuc327/9v1m0pVvpFLSUN3ApMrrnbIhqxKqPN
-	 pHZpPaD0oVUVdVdbx2Eh7CeNAvm4VM3mrBjB7TGEZGfUI8nsayJb6NY7BcHIa60OVLw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795892444;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SLC5bsnISpXa2recJq5ppSFtP2i8GI7OvgAQeWZDbMo=;
-	b=Nh6rOQ9il6Q1RfVo1Ue61y/9TniHtenIpSUIO7aWHhJb+gUFt6jFtCRLH0e/Wlkvsfe2
-	 QpedlA3cplV4CYxxnHso+RwBLU71/JCm3oSh+f84cDCb2jM34FI2jEzxHh45nvTMt41rc
-	 7O4vSFOdZ3yrw06NwdL5abHLb/xwxXywGQtDVaNMvsTIhcnW8lnx2nP2ECI2sBKKbmhyF
-	 59jnh51bv5w40DFNLBKuZwMf/9gYeAT1rDg/HO/Vl7OZixGvGJkF1OPrPpPJKD2gbrIfk
-	 U0NPHTayw09MO8izT6lMHtnX3kTcudQvDBWaeLPcmaW1lrhM2xYScqSBpQeILJgsQjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0D8RZox;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795892590;
+	b=JhxQxArXC3VKOzPAyGwu/uea5ZvFNegUvwLv/1nULq37OtS674sfpmvFIWCfr5W2ctAm
+	 2ESLgYEH6eq1UOPnfiq9n6L8WvIA5f2wRWbRRgvkh+1q2f130qLwoFkxSVOTRmEs3taqK
+	 0qKFxaGPuC5s+3H58hjfqlNFTTuuhMyiScXbUvBT72Wo27tBV4AAT8zhpgePAK84x+drF
+	 XwC0Srb9zpc8ihlLJXx78U5MDM0moBx7CVFNfT+BWfYGsrapJPMCDa6pcuYDw2jilvQE0
+	 HL6LjxJFon6FmdUquA+OP3C4bsM/wnoA1JZX0MF/zDcS+mYdLnZlseWLzoOTRaE3CZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795892590;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=t4Fd8lFlLhdoLH7tySUa7ijYZM/Ky5Fb1n1moVtF5Wg=;
+	b=mHJ+CXw65CrU9EWPjMkIEtgnDs5SUs47qh0twoCPCu2ShY0d3+hih7EcHbjGYsGJ3Zzs
+	 qI1sd9wn4VfSeCWfWwj9Qwrv5jnYcIqFYfQhsY+ulcVWbWkekKVkW39hwx0iDsxlnzS2+
+	 AO1brycSyId8SdNJcTtM91LhxzWaJJkwqQ8A7V3OBomugThL636GZVWW/VCACkulVy8HB
+	 v63dZ8M0NmintGIU0L8atu8nBu2t96/BB0JBIrHb9tHlh5H7N6nXG42kKehf6N9/9ymf4
+	 zuTMVR7fEj++SZ+Vvsh7C2HhMJU6n8EodZSE9WWYXkDiPp6oijLE3LK5kcF53CZCyEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5cGmgNH;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368B5606A31C;
-	Sat, 28 Nov 2026 19:00:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA15606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 19:03:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0D8RZox
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795892443;
-	b=zSGZ0GcAF6MzCvhSUiP7KG+sn37yGffwQOBoofb6hkt6saATz/cnOrDWh+5p0MleVy7K
-	 Z/Bp+3vG1Z41lU+xPPB3AZQdgzSR12VsuY8ODhrDAm3mSjAS8XhMpDDqxsNBR/Xi7tHhJ
-	 15HMe1jMPNncuIbKy7eitWAdhA23QxzorTzOdBSNh/u1kmb/oG3Fvau1vFKS7bkjrS/mM
-	 FqfYDAbS7vATFTlmMg3e5dUYR9Uiie2Y8lMG4KbM0f1iSkY20stfg8zWwvLjSa9+RJXe8
-	 OeqPdM58JY1G4z/RGwKMqAsJwxcKOBM+HG3L6yAzBpjQRCIKF86+cM7EVFvjz+xEMww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795892443;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SLC5bsnISpXa2recJq5ppSFtP2i8GI7OvgAQeWZDbMo=;
-	b=wQkZdY7a5P3xxbCPsYJAEKLBrbU+90FlTQkkpnFRrgQhitzBeNaE0mVszXIPSqxIE7cZ
-	 9qh1uzqO7qeX40Iapm01nv9tK6EdhQXPXxnx0gP2mTruDTsTzm/9GhRkHWJBVZHiaFTFy
-	 JQ33VZcZwQ3rEzh72bORWDRhetm/4GA+kt4PKQLlWUkacC6SqAF+X7Xe2DmGQETev4GVt
-	 rs0or+X6ixzeDD55+rrBKil1E2TKEHPxV9i1s+vM3g2nlmsL9UiOWI9sUJxbvQjMl/4Kr
-	 W4UVxN7U/UFXQfanddkRZyTNn23cnfGrneekyJ5Fy7xGjROLlzSJJWybZVpvrTH7odA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 538CC1F0089C;
-	Sat, 28 Nov 2026 19:00:43 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5cGmgNH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042781F00893;
+	Sat, 28 Nov 2026 19:03:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795892443;
-	bh=SLC5bsnISpXa2recJq5ppSFtP2i8GI7OvgAQeWZDbMo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=M0D8RZoxjgtINBQsDrroN9Q8PiZQtQY24KjrG3sNG6Q5KtLbNzagrsFtbi5ozI333
-	 jvTBKsWzsha1UOpKoM5dxxd66UZDjT7coWQobc03kVVXoc754iWV5BtBrToCQBQhDB
-	 sf8HtqaTcOxBth6yxqJ3qAqke2JIzub7swKMX/8PIqVuH8mnqn67tr+6tLEEEMRsL9
-	 fbtEh+zLC0jz2gyW3MN6uANTfGdV1OfcKWS7WVBCYTeClFXC/IomqOeXjbEjPhRMIm
-	 fjrfzunqV5p0ET6aV91V7OAq5ywvLgc+oGqsUPkvcYSdxgyN6QBqVDLmGj7HDiUdZ2
-	 PDbVM0b24GCbw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D8FC34E1E1;
-	Sat, 28 Nov 2026 19:00:42 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 19:00:43 +0000
-Subject: [PATCH net-next] dt-bindings: net: sun8i-emac: Require the
- mdio-mux node on H3 and V3s
+	s=k20260515; t=1795892590;
+	bh=t4Fd8lFlLhdoLH7tySUa7ijYZM/Ky5Fb1n1moVtF5Wg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=H5cGmgNH0RwUmYjeXTmTxpjaQrRQJD1FRfMDA/OJjU02x2h1FyqeMXGbaVMwnqgZi
+	 1onpJPERBUYvtfNkbnE/7Y6Kaqf0fLv+ocASwmjEV8GAmhGcqUyjnPAANnoiYW9Zpa
+	 HeIS/+/TFg5s2LSeK2aH+5jyzVN7xv0Kh2Kd39RhvpOyZyunMqrYx8seZ33V5Anfw+
+	 HmShNgV++9vN354dcL1vU0FAJYdK3mSK/gNRK4WayU9aeGkgSND8c63ayv3TTz8Jc/
+	 x7GinVQGVIA9hSqE77aggxjlwAiiubc+LugX/dPXB410UHORol7BU6z4us0EU/uqX8
+	 4vUUl0iYDidVg==
+Subject: Re: [PATCH net v2] udp: preserve explicit sk_bound_dev_if across
+ __udp_disconnect()
+From: netdev-bot+sashiko@kernel.org
+To: dmnk@google.com
+Cc: willemdebruijn.kernel@gmail.com, edumazet@kernel.org, kuniyu@google.com,
+ pabeni@redhat.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ dsahern@kernel.org, netdev@vger.kernel.org, dmnk+artist@google.com
+Date: Sat, 28 Nov 2026 19:03:09 +0000
+Message-ID: <179589258952.3135.7000335148299611948@kernel.org>
+In-Reply-To: <20261124180603.72523-1-dmnk@google.com>
+References: <20261124180603.72523-1-dmnk@google.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,74 +63,150 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-sun8i-emac-mux-required-v1-1-187490b1aa45@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM2wrCMBAFf6XsswsmQlv8FfEhl1NdoVFzKYHSf
- ze2j8Mws1JCFCS6ditFLJLkHRqoU0fuacIDLL4x6bPuldIjpxJGYczG8VwqR3yLRHi22g3mMvl
- e24Fa/YmYpO7nGwVkDqiZ7odJxb7g8n9M2/YD/vOTQYUAAAA=
-X-Change-ID: 20261128-sun8i-emac-mux-required-b2c7a3fd62b7
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892442; l=1385;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=9uE/k+HI8ZaqDnoeVabbl4K8WHCPMxQEnlQ4YkoyXj8=;
- b=mXnMXngTFwXiwUUyox16paN3Z0wX47wsfhaLelZoR282raRhyipPe4LSU1AmEn+lJQdd6Uk78
- EKzD4qrSZjEAqxEZolecOTPlV2eyoz/lqpQtIzT1/TJ9lxQTrmEMbl0
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Commit 0569929d9799 ("dt-bindings: net: sun8i-emac: Convert the binding
-to a schemas") dropped the mdio-mux requirement for H3 and V3s, but the
-driver fails the probe without the node. Restore it.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Found by Sashiko [1]. dt_binding_check is clean, dtbs_check of the in-tree
-H3/H5/V3/V3s/S3 DTBs is unchanged, and an orangepi-pc DTB without the
-node now fails. Developed with Claude (Anthropic); I reviewed it.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-[1] https://lore.kernel.org/r/179551897695.3135.144965187993855310@kernel.org
----
- Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml | 3 +++
- 1 file changed, 3 insertions(+)
+- [Medium] Every IPv6 bind() path still lets an unprivileged user change
+  sk_bound_dev_if, with no CAP_NET_RAW check and no L3-scope check.
+- [Medium] ping_bind() changes sk->sk_bound_dev_if without holding the
+  socket lock, and on its -EINVAL path it never restores the old value.
 
-diff --git a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
-index 2cae0133b3cd..661bb5a16013 100644
---- a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
-+++ b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
-@@ -228,6 +228,9 @@ allOf:
-             - mdio-parent-bus
-             - mdio@1
- 
-+      required:
-+        - mdio-mux
-+
-   - if:
-       properties:
-         compatible:
+--
 
----
-base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
-change-id: 20261128-sun8i-emac-mux-required-b2c7a3fd62b7
+udp: preserve explicit sk_bound_dev_if across __udp_disconnect()
 
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+This patch stops __udp_disconnect() from always zeroing sk_bound_dev_if.
+When __ip6_datagram_connect() changed the binding for a scoped peer, the
+old value is saved in struct inet_sock and restored on disconnect. The
+saved state is cleared on SO_BINDTODEVICE and scoped bind(), and the
+rawv6, pingv6 and l2tp_ip6 disconnect callbacks now take lock_sock().
 
+> diff --git a/net/ipv4/ping.c b/net/ipv4/ping.c
+> index 223a0108b74cc..a160c24323d9f 100644
+> --- a/net/ipv4/ping.c
+> +++ b/net/ipv4/ping.c
+> @@ -442,8 +442,12 @@ int ping_bind(struct sock *sk, struct sockaddr_unsized *uaddr, int addr_len)
+>  	if (sk->sk_family == AF_INET && isk->inet_rcv_saddr)
+>  		sk->sk_userlocks |= SOCK_BINDADDR_LOCK;
+>  #if IS_ENABLED(CONFIG_IPV6)
+> -	if (sk->sk_family == AF_INET6 && !ipv6_addr_any(&sk->sk_v6_rcv_saddr))
+> -		sk->sk_userlocks |= SOCK_BINDADDR_LOCK;
+> +	if (sk->sk_family == AF_INET6) {
+> +		if (!ipv6_addr_any(&sk->sk_v6_rcv_saddr))
+> +			sk->sk_userlocks |= SOCK_BINDADDR_LOCK;
+> +		if (sk->sk_bound_dev_if != dif)
+> +			inet6_clear_connect_ifindex(sk);
+> +	}
+>  #endif
 
+[Severity: Medium]
+The commit message says that holding lock_sock() in the pingv6
+disconnect callback serializes with connect(), bind() and setsockopt().
+Is that true for ping_bind()?
+
+ping_bind() reads dif and writes sk_bound_dev_if before it takes
+lock_sock():
+
+net/ipv4/ping.c:ping_bind() {
+	int dif = sk->sk_bound_dev_if;
+
+	err = ping_check_bind_addr(sk, isk, uaddr, addr_len);
+	if (err)
+		return err;
+
+	lock_sock(sk);
+    ...
+}
+
+For scoped addresses, ping_check_bind_addr() does a plain store:
+
+	if (scoped)
+		sk->sk_bound_dev_if = addr->sin6_scope_id;
+
+Could this store land after __ip6_datagram_connect() samples
+old_bound_dev_if but before its rollback? Could it also land while
+udp_locked_disconnect() is restoring bound_dev_if_orig?
+
+The error path has a separate problem. A pingv6 socket that is already
+bound, or that connect() autobound through inet_dgram_connect(), has
+inet_num != 0. A second bind() to fe80::<own LL>%Y writes Y and then
+takes this branch:
+
+	err = -EINVAL;
+	if (isk->inet_num != 0)
+		goto out;
+
+Only the ping_get_port() failure path restores dif. Here bind() returns
+-EINVAL, but sk_bound_dev_if stays at Y on the hashed socket.
+
+Could an unprivileged ping_group_range user use this to leave an
+SO_BINDTODEVICE or VRF binding without CAP_NET_RAW? The new
+inet6_clear_connect_ifindex() call runs only on the success path. On
+this path, bound_dev_if_connect and bound_dev_if_orig are not updated
+to match the new ifindex.
+
+> diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
+> index a9b8b4b42a1af..3724129b00e7d 100644
+> --- a/net/ipv6/af_inet6.c
+> +++ b/net/ipv6/af_inet6.c
+> @@ -341,6 +341,7 @@ int __inet6_bind(struct sock *sk, struct sockaddr_unsized *uaddr, int addr_len,
+>  					 * is supplied by user.
+>  					 */
+>  					sk->sk_bound_dev_if = addr->sin6_scope_id;
+> +					inet6_clear_connect_ifindex(sk);
+>  				}
+>  
+>  				/* Binding to link-local address requires an interface */
+
+[Severity: Medium]
+The commit message says that after SO_BINDTODEVICE the kernel "requires
+CAP_NET_RAW to clear or change sk_bound_dev_if afterwards". It also says
+the patch closes the case where a user can "clear a VRF binding without
+CAP_NET_RAW". Does this bind() path enforce that rule?
+
+__inet6_bind() overrides sk_bound_dev_if for any scoped address with a
+non-zero sin6_scope_id. After that it only checks that the device exists
+and calls ipv6_chk_addr(). The ipv6_chk_addr() check is skipped when
+ipv6_can_nonlocal_bind() is true, for example with IPV6_FREEBIND. There
+is no CAP_NET_RAW check and no L3 scope check.
+
+ping_check_bind_addr() and rawv6_bind() have the same unchecked
+override.
+
+By contrast, __ip6_datagram_connect() rejects a scope_id that is outside
+the socket's L3 domain:
+
+	if (!sk_dev_equal_l3scope(sk, usin->sin6_scope_id)) {
+		err = -EINVAL;
+		goto out;
+	}
+
+Take a UDPv6 or pingv6 socket created under ip vrf exec, or one bound
+with an unprivileged SO_BINDTODEVICE. Could it call bind() on
+fe80::<own LL>%Y, with Y outside the VRF, and leave its device binding
+without CAP_NET_RAW and without any disconnect?
+
+For UDPv6, if get_port() fails after the override, __inet6_bind() only
+calls inet_reset_saddr(). sk_bound_dev_if stays at Y and inet_num stays
+0, so the bind() can be retried.
+
+This path can't produce ifindex 0, so the port squatting case in the
+commit message is still fixed. The override itself is long-standing
+("Override any existing binding, if another one is supplied by user").
+The patch adds inet6_clear_connect_ifindex() next to it, which treats
+the override as a valid explicit binding.
+
+Should these bind() paths get an sk_dev_equal_l3scope() or capability
+check? Or should the commit message be narrowed to the disconnect case?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124180603.72523-1-dmnk%40google.com
