@@ -1,69 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795885198;
-	b=CXQfK9dkXUc2DhTJ8MaAdaexgBlNv+ScPfyIFua6YWaifxQI6IcEuEfbUlkizDjkCgBq
-	 CsFh8XXT/wF53sfAcUhYPQPRH7W2sAfhGXret5Qz/vYlFqO+SnrnmQW55JscWFP0ECk/9
-	 OpWfqM1cdum5jcQ2mVFtOjH0u6xiDIl4F+PCEryorkhdZ/g59ttvdk7K9Wv+6L4SUWdjB
-	 T3V0EnWIUlMLKIMROW/Q3niTQ+dNb94qdgOORBaElbZyh6zceNgtvvlo8wx4i7MKpRjeO
-	 Jny7UaRCsxlVWXER9DrMmqyOCmS3oChAjaOAH6LN9djBwbY0FoJjfygS+cDOcVP+1bw==
+	t=1795885432;
+	b=hxqDS3H2ZrH7efOLpaSpi8asjYskyIW6t1d501lg8lo0E2SCVOgQBTjypAdg4i/YpYM5
+	 z6W+HwjOFOtWUsqFazbNwkzyAox2pV5UmMMJ1mmTCv7SuzvPEvP43CgUejl3+43caH63M
+	 vMPLXIiWcGzlP6tFozwVde370+yNh55YmfkJE+HUOB3xKrQPmR/pQpEe1yRqAyelTYKYs
+	 NS/VeDW+UuH+g4OzQJSVGZodMRGoHS0lHmvlakOtoODzpFLyYNHNXNucUD8rQjNj7z35U
+	 gcuRlhRF7aDN9j3LJsZ9E4bqupmJPjwKLdegt2+tqBEEcozYiC0ujOerkbarFbLgNNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795885198;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Subject:Date:X-OQ-MSGID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=V0At7TxW56jpUHk6q2u8ztTT1IF/4fovvNmD9fs+aa8=;
-	b=hb9t+aWYIkYWPEtS09mfIYkTCe5SQItCzPuBmxifLn67qEKjtuiK0ojtXyi00BuAfgbI
-	 biS/mv51+YUImVzkezFlQSXo6Ys+YpPvR27Tr9uNUc499JZdg09bjxpZi7Lr4Dq1A4BYb
-	 Weg4q+UBX88RzrBdhIhhjK99IMiA1rek7bMQbktfgAQlopdmBeckgSFsaLDn3XuDnTh37
-	 aTNwzbRozh5k3K3dpaaBc25rvp3lsThlRl0gumVq+C89X8D5PzLE9GOs3kqfC76ZHjtWF
-	 SLK9oXbyYxYk/K31MxvOU+rEripHKshGwK6iDDSk/l4/qn4Ry2sOW/n2KHjJfJS6Mmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795885432;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=eYXu2QExjaoacZ++mseujna7ijc9NjWY5cGuHbG1D+hIkFfVsmsfVE7wSKDrHRs/5KC7
+	 PnTm2wS8xdFDB33jyiHv74s8tn+BSajJWhm1aai0qe6TXDX1wb9lEVIb/3IS0IytM1MQ0
+	 GovhTMgy9g5RqDJVvGbC6/K5FKPoONQSly5tYzB+McrHDpnA6Hu/61EPHyPViqqeO6Ue+
+	 3XX7Kb9Bj7R6CEv64dneFIyqBnLVrHJGdMstGnuZG0sT00VUhXCYi0mHwDBaDJLGgKflX
+	 3rYlpLgNKAPjmTeTE1GTwBJ/Qs1ZEBC+Q4+9oAmTRIFIuxcn2+Cb/o7uOcH1cI3QUQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="eQ/Qu6lU";
-	arc=none smtp.remote-ip=162.62.57.87
-Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xl5HzyC6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0ED1606A324
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0ED1606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C9E606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 17:03:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eQ/Qu6lU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795885193; bh=V0At7TxW56jpUHk6q2u8ztTT1IF/4fovvNmD9fs+aa8=;
-	h=From:To:Subject:Date;
-	b=eQ/Qu6lU8tj8Xnzeqlhmq1NeA5qXLTqD6HRT9aPAgwV5F60/P+xy/5uS9xoCRlPQ/
-	 D/w+BpCXbYLR3/RgEHpFMEbPmF13AP2vviwDhAvxTAZoyoKYC+owh3iq6MBaKgVIOh
-	 ZbqqfZbl6GK5KxKUC6W/bUDT43wXQUmSK84rXqlQ=
-Received: from LAPTOP-A8STVENV ([117.147.100.214])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id EF2B9C03; Sun, 29 Nov 2026 00:59:50 +0800
-X-QQ-mid: xmsmtpt1795885191tegz601m7
-Message-ID: <tencent_CA5A487ACC322AD77549468D51A8AB7BDC0A@qq.com>
-X-QQ-XMAILINFO: Oe8iJ2SlZYdbTvuIRYGhno6WwEddRyWyqM0ad30w2jS1e0bSk3kfEfTF6h40Hu
-	 ys3vMQtFr7tG2o+XVaGDGsHpmQOLqfMXHO2Abk8VcQiFuVK6zbJbq0WtcaMNGoSJxqSG3N3cashI
-	 6vCtFUCdSLVYSGgiicDIz/4bozkol0ArDXIGIxa9oo2YJYaVK1X7RUQtsvKyjr58pTKAdTr+8tMd
-	 znkzNNi2d+k/hL3G3abRhlxdpoiOwoWogduvjq/N4O+uUZKocQw+vhrQAmmZHGGKJK1GzqkCzZyF
-	 Rtu/uWVKxffeNPngqUjD9H4i7mzt6USEl+G5FjQYyGLtbhUFOYtoDKHbhBcsucq4jOOQqu/d85nF
-	 ZQHf+cjYBVP1RISgX4gPt+cdji+BDm+odT/Eg66TPrsPn8gkdavhHTx1DU07/QvpvnJXVsueUf/t
-	 Z/3vLEPzd6xDWrEDnXy4RAmyzaE1Tc6YuzNZH4jeqJsdgF+wzk3KjKW4oSElMTv5asShPLmp5mMS
-	 S+fp98Z3THdiy8i/5BT9OYtZDYjSZlTs6S4OeCLFCpH81fMu0nhOlSjSLPNg4ryartktdWsC421A
-	 cpPYmF62mGY4duV9zNYRf5jp5pw8epvWtl+5x9k489cHd0paHtDvdXVeGrFFWXG9eEUYv23LQzFC
-	 iOPUu7W17yqY3e1gyS+uG6OYg+1n/zFHqYS/CUyn7DwLakW49fJ68jiMMZInJZL96YH+HpbYaeoK
-	 BfK2QGr2MSeoAZsL2oR/K2IXBd1A6KYwQ5Awr8R9C5l0yaifMcYqb4wcb3UXVzfWXS7en5lfmbDk
-	 bltNbngVDkDGfSuyVl8tCbuTTZHbHOoN8riTtdeVjDjD28FTKNrHBNo446rkUJOEJgpEldipRebz
-	 e5QlbxyATk+Trivn/ky9CVv+qm86khdZuOjlj3/8ZJEfPIbOEtGBA+ANZhGnfopuUSCtkQ6F22St
-	 DqC8P3S/300tOA+cuHkQ/ICAM2NwwDgB8ZSqSEVWwgHRYLkq5z9r4eHxmG/9In2FZn9OX++6c=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Yuwei Chen <2522445001@qq.com>
-To: netdev@vger.kernel.org
-Subject: [PATCH net] net: ti: netcp: fix device node leak in init_slave()
-Date: Sun, 29 Nov 2026 00:59:50 +0800
-X-OQ-MSGID: <20261128165950.329-1-2522445001@qq.com>
-X-Mailer: git-send-email 2.53.0.windows.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xl5HzyC6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607FE1F000C1;
+	Sat, 28 Nov 2026 17:03:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795885432;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Xl5HzyC6gmwb6Mf75Cabe0g21lCLPTOMe/rqkLturVqbZZ5xbSrMsNevRLS3YITsO
+	 ojW245iyemzh3P0y6EoGoXWBQePb8LN4V7dYlYhgAO0PzxGtuq9kNtMnFVCL+1cO4d
+	 O9v1wU/dv5YY9bW6jaVOrd6an47QQ9dkoBomhH7s/epN0Aj76wjGO2KNeyAQ8Cidwe
+	 lkOzAfpmIUJw9lmnfBuNuaTr+JBVgwdXvc1MEsh9IQIOdY01VPZkGqTSmBsesnR3oP
+	 3G6aSwWppiKs8gn9Mq2KnJYSzFhv2YPmsqGhzj1btyOOq7SaYbx3ANGt78R45n/9gD
+	 y10NGbqnqnixA==
+From: netdev-bot+sinfo@kernel.org
+To: Yuwei Chen <2522445001@qq.com>
+Cc: netdev@vger.kernel.org, MD Danish Anwar <danishanwar@ti.com>,
+ Roger Quadros <rogerq@kernel.org>, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net] net: ti: icssg-prueth: fix device node leak in
+ prueth_netdev_init()
+Date: Sat, 28 Nov 2026 17:03:51 +0000
+Message-ID: <179588543188.3294.18422662871369870293@kernel.org>
+In-Reply-To: <tencent_CC61965B59BD6B3C2A8B8259BDE2F6511205@qq.com>
+References: <tencent_CC61965B59BD6B3C2A8B8259BDE2F6511205@qq.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,49 +62,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-init_slave() looks up the PHY node by calling of_parse_phandle()
-but never drops the reference to the OF node.
-Let's fix it.
+Hi!
 
-Fixes: 0cead3a6a1ab ("net: netcp: ethss: get phy-handle only if link interface is MAC-to-PHY")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuwei Chen <2522445001@qq.com>
----
- drivers/net/ethernet/ti/netcp_ethss.c | 3 +++
- 1 file changed, 3 insertions(+)
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-diff --git a/drivers/net/ethernet/ti/netcp_ethss.c b/drivers/net/ethernet/ti/netcp_ethss.c
-index ff1fa0a21312..43be44e51fbb 100644
---- a/drivers/net/ethernet/ti/netcp_ethss.c
-+++ b/drivers/net/ethernet/ti/netcp_ethss.c
-@@ -3042,6 +3042,7 @@ static int init_slave(struct gbe_priv *gbe_dev, struct gbe_slave *slave,
- 	} else {
- 		dev_err(gbe_dev->dev, "unknown ethss(0x%x)\n",
- 			gbe_dev->ss_version);
-+		of_node_put(slave->phy_node);
- 		return -EINVAL;
- 	}
- 
-@@ -3208,6 +3209,7 @@ static void free_secondary_ports(struct gbe_priv *gbe_dev)
- 
- 		if (slave->phy)
- 			phy_disconnect(slave->phy);
-+		of_node_put(slave->phy_node);
- 		list_del(&slave->slave_list);
- 	}
- 	if (gbe_dev->dummy_ndev)
-@@ -3780,6 +3782,7 @@ static int gbe_release(void *intf_priv)
- 
- 	gbe_intf->ndev->ethtool_ops = NULL;
- 	list_del(&gbe_intf->gbe_intf_list);
-+	of_node_put(gbe_intf->slave->phy_node);
- 	devm_kfree(gbe_intf->dev, gbe_intf->slave);
- 	devm_kfree(gbe_intf->dev, gbe_intf);
- 	return 0;
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.53.0.windows.2
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
