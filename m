@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795903591;
-	b=rCayiGN9hfm6CB0C+UbSaY0OnzZLVjTFM3Da+DhoJ+KIBJjF3NBcOy0AiUxYG8dLd5F7
-	 fHzEOwFSQkZnL7gSQc5dG+FGQetmVBhVqdWjBW179QDpzlzT2nf6zvOicvcT8iQtSCN7W
-	 p/TogBCjZ8+T32Oc0ebAOk+ZmiUTYp9rmeDLPQNvLYiTfxpynFMFXL40cDGh8oEUz7gJF
-	 O8Jhmcfvfa7+w4gswVQq1hC/aNIaDBYxJkzP5BlBjMgZGSAWD1ZEAcbqtdWn3ZFi9xims
-	 H7mbrbFREgXGyfcy6YdjLJuj8ahksw6JNgWIwxKkKBI6mXfRN17lYuLhkI6efdoO5Ow==
+	t=1795905292;
+	b=tW+s9FAy6QrplvcqUvDK18Kwuk1HMr7Gi2rgD4jJiIaB1JzjnhSXA3kp6wC05TipmJvA
+	 /yRXjmYWnNob62IcJSWSbEHClVBztFRkPSB8MCTGPqH6cP6S3MLcyBZcNFteu90UC4zVX
+	 YQlR0xItw6+DK1/MJe7G728t5sGswXT2ScJplWcqZb6L5KWYUGqTPCU05Fm4c/2/X1Mvy
+	 DE0JiE95k6Fb/GExiaCfF2eZDYqX7jN6L59uCr/7HoLfLrx5+exyzNsCNADNYP+CuEQ11
+	 znWcSpf9ri37/8EZMf2Zcts+8YBvQGNh2l0c5q81PqiEbnwrUcEMtAEPn0YYLBHBcWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903591;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=coYhsN6J/gnW3GvQxnUSbqoIxw7QkBKzeVeQVXIvXMg=;
-	b=GeDS1HDhA4kHpoAydAO69t4tlv4TG+IgMkFJtGTmWfm30ouAoungHt2Z2LOw1EG6ZxOH
-	 ukbsZFtKAcunCAyGXLOVjaW+J6HA+L4fVgTfUeslz6/s3aPTAryDw+jxIwXVGPiwdMNsx
-	 Dh9M+/b88S7uI1aDPJUp2w7eWKW9Kg7sPNG1AQkyJwcS8nUzAesjGNCHr70qJHXwnApP1
-	 Qk0UV/PQtPjUlhZQkTxPEIIKS8CGG/OGehwELaCze+QWw8BKkqTFPtyDiMNEzdN3GEyD3
-	 30Gzt02s8VFmnjTMUIN2EayG/RSaUSDNdoQTOITB+mKNdBC27zWo7QsGyA9PxQjPRSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795905292;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Ok2edzOWV2Zd2uABNNcHaYr4J/lU/lYBFIsCHbuPuLs=;
+	b=Si98KA/fmVOY/sh7/sZSLv/FXdcpVrfj2R6MvhvzRNPbqVsb6ziVspPktC6ojXGEYPV0
+	 tNNntSeOMxAcn/EBGeCR7CJ7P0WahuPKC53ZKgUriO6gsWbeDxR2tJO29Eg/fK9v62YU/
+	 5WkI+jxATJfRNo0GCPTCu36H8WqAfEtX6u3Auw65oYnEc1fOb0IHO8vVA8/Hedq9n2rnZ
+	 zxfKH0lK26VZsnJAl4Giahtyhi4GkPDNvJFyDeFoSZo9mcD6WvZrPhF+Bgc5JdNmLYwEO
+	 TMyhzIFHuUdWFHgBzfo+w27LMVDheoIbAkm/5tprjTYdwyYIawcxE/CPZdJtqi3hJqg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omtRaZRs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F6E606A321;
-	Sat, 28 Nov 2026 22:06:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=omtRaZRs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795903591;
-	b=m/37DlAtGVVRTg4UBnvfQ+7vEXKDNqLBIcvS0RJ030kSFX9H0dtjYJUgT1lhkvUKTQyJ
-	 puLsDR4xV+/+YFuzowqKUkI7wrJ2nWSIvBQz+nilPz+fCF8qUu8ZGtmHzr5BZeKOJUfrD
-	 j1HEUsxwe3rwOUd1bdMKAh9dSrxn+ZHINAueLOT8WD582CY0FB/QecuGU75KFjmgcCvek
-	 2AUf2px7e9N9J+UxYu8dmjldqMh8XlROEsP/ZCadSit5wHj3nHtR+HED1JCSAQJMQUkxI
-	 BAOtoSjIiQWfDLkO5ZkpyJaesI6aXmjOLLbcKNEeZDNbcx4MNCTB+wyj9rPY5RSkleA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795903591;
-	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
-	 X-B4-Tracking:X-Change-ID:From:Date:Subject:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=coYhsN6J/gnW3GvQxnUSbqoIxw7QkBKzeVeQVXIvXMg=;
-	b=B0Mt+f68zNjuaQBDD95ZBQcw/HhUuzAaYU0AhOMcR51EjilhgrilzCruDFXlVDtOhOQa
-	 Gp/8KHzq435HOd5X2qrYZaje23bZN3k3gzVPvRYOmTOVLa4GlEjR0nzgyiGnoGyVm+Smq
-	 tXy+h3SHx2YfAjD4bHpLixtwBiDrVukWINijjkwmwC7img9TTYn8O9HV3b2IFxl4w+wZe
-	 1k/1zMbDUDs1EzWWnFgL9gmbekT9fAd40mOVYTUfT6iiTs12pOFwm1WHIB9I8O2okcFOK
-	 ZfJrpGgSo50aNMglX0TMFzNZrmfKghPzPanmMMqMC8DS93zBjCviQVtpjcTQ0FP+ZoA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=AA8WQCpm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A29241F00893;
-	Sat, 28 Nov 2026 22:06:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903591;
-	bh=coYhsN6J/gnW3GvQxnUSbqoIxw7QkBKzeVeQVXIvXMg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=omtRaZRsndSNfeycPFJFbm+BevEOG25tRa1mSGlh8b0JtE4CV1APVqOmhJc5KAAZT
-	 uFqxH58xrNONINTUI19jqt0aWs0kOz8LCQQn85qaO0Kwp9s/3XzkMUGXJ5ZVn1P68i
-	 KUOxAJvBkKcr8pCDFuIL4YnZA7ISkEYZhumOeU4uDz/KhXf1PQp94phabzkyq/l5jc
-	 gkLUifsM91cvfGdjWNo08z+7wYruq9UD10M+9ut6inveS8eK/7rA5hDFWKO+nPKTWY
-	 WbISOtAvQ8/iDqkowTSfcGbOPklU3IcjGA8xQBxXWNC4z5Fvjx1nPqFtJlbUcEIBC8
-	 zE8ZTfKvQ3mbQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 35DF74E27D;
-	Sat, 28 Nov 2026 22:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD7CB606A321
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 22:34:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD7CB606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=AA8WQCpm
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67db35e7953so9065184d50.0
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 14:34:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795905290; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gFYPUvSTitfz0fdnt3jOxjQrCt7zIXmzu1po/1i3e6m4oCyll0iVva17Lqk4c9xS97
+         1xMmQZfH3lDh0qPQcpe01NnfhxGxvlQjtzAAkUC/vhjH+y3G6w5og73t8Vsslq3OrEHl
+         78geO+8id18DWw7wp3BhPMENgdfqGrjA3ieL0PEfyAU+xTtFzfay0mg5v94XJMRZUukF
+         NKaIbe9FqmikjSkbvwSzxCBsos/3RyBleH+z8AR/Tn6lI7e91Eb5K9EARoNclVVsfm8z
+         9Kp15q7OCW2PUJ1rpSAEjedcNzW5904teErUmL6+d5y39r4NhRBOcM0MeUHtlnwtnPwz
+         wvxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=Ok2edzOWV2Zd2uABNNcHaYr4J/lU/lYBFIsCHbuPuLs=;
+        fh=CHBPVqEm4wytuz7Wr48B4uOoNk6EODGBfn5HvVF0yN0=;
+        b=UhNCFxEZBnjrLjtjQBfqrNU3v2WgaqHE4MgghcPFbo0A6+AKceH/Ub1oPF8K22xQlR
+         iizBcKXwRRM1H1ozZraVPl7HuwHR80gEw13kHLOEagP8dbG03gaQGsr5k9GWUgS64SsY
+         lf1hJ+ymSKFxYckDyDOwga/kRnoMZuahxqPC5Pc2NZtm45pJ0AJ3KLG3K7dsD7oVzrix
+         qXLJUDgiLZQ+0vjAcn8PaweWNy5PMzekBmvjvUE39bU0bXDy57UMMQLP+lPOpnXI16UC
+         EroPlhy4ssr5O29fZWqdbZoXkOXkkfmrI1M73AB/u/VPCCfHPIyWQJMrb3WCacZyLX0N
+         goTA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1795905290; x=1796510090; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Ok2edzOWV2Zd2uABNNcHaYr4J/lU/lYBFIsCHbuPuLs=;
+        b=AA8WQCpmqWCuoUS0IxrgmCCSV9YHeqSjmEDpic7rW8OJj37iq9Lx1Gz/k3G6X7Xgds
+         LxgEheasoyyN4GSIKunwMtoOKiAZ8O5bvUN1zLu+WmoQ2oo1hld+dFrCIEIVb9mEu4dJ
+         ZhaZyhZ7gqjzLhTbfdJ1wBoh9lgNWnp7sQKQA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795905290; x=1796510090;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Ok2edzOWV2Zd2uABNNcHaYr4J/lU/lYBFIsCHbuPuLs=;
+        b=pONrRsU2uONdZ3MaZPoOwOPErIc9Yjz62lWP6RtQaRGq5PEaCS3cp7y8W/fYzi3NfB
+         vS59k6Ezgd4Dtins2/vPrZFg31ixkm5vFRfYiT0GxoScTGarNVTO0Md6cgK9gVw4OqKY
+         BzxZRGYALL/zKPVTexx7Zg7d3Q551QNjKGYVxwifZgtwJakSvae7Tm0HpA/7AGyxAVf7
+         QzHdZpxRZ6THVV+q+u1XHH60o4vtbfTf2+10iaqrq0gscSlNUCm2QrvV5mvag5+WhdOY
+         ShTi9EymX3FU9+JImEX+5tosIVxrdAUr4NaybtgbvWeOTFaxQQ9HvYd8PNnff6OIAH6W
+         b25g==
+X-Forwarded-Encrypted: i=1; AL+hErEQuc58FNVY0bJh4h7jU0x2Zmn0akjTqOt/cP19omoGkIdW4h1pa3bJWQmpmu0QQ58SOyP9+sg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Tk0UBBLMW9/X3+Wzh3BuITf4Vf4mHlwe71rqsJxTxas7KtVld
+	iSIRp+P3cLXSK4dVtfmGfP06/3220XC1pThv/qiMki4u2sjGp62Kg+6zsPu92HymmKA8QZ74e4M
+	6jtkzOZIm/TPI7VlmWxuu4kBXP1uLNht67IOQqDIHsM3FKjI05veIsBxKhg==
+X-Gm-Gg: AZFdTZf1eSNHe5JrdMMQFsotAoOnJeCvHJ9lJ/axx7AsvZ8jsPye57Yc2Ozyd6cf6Lp
+	8f95JleSKmgvKd5/mxWdOGUVSTdvumVr8UxaUiTywf7E4voPxDUOx3enGlxusK/YDWLpNW+thZr
+	UGEKzBUPvIcQijvO8jQ25CStYfSknM+3KnARa2b6hBLxkEHLliILp+QZvfdKByDq/rqNo//eGy0
+	qqFxSgB4Sle+q82hXVzU4z1Vpm1qau4fED5lzdM7jzFDMoBTb00y3t2jaNP1UaeYb8y7kB8+FXw
+	oTalFHbeVQb9tgEQ1iHkmlvlEbBIgakqp6CTfWaMw5HDN2TUh8kJVmPtoYVXLWqMSRLib0c1HtS
+	UEG1x6l3Q/VCkQ/i7hLOzOzu3pF1WJvTQo3TKnfqdSoXKonUpu6QYXRPX/xLiEzpqSgZKqnVP2G
+	c8DT2SuKvA8lqnn4zgMzTyrMOKs6D23jIEzVN6jgAkWUWaNBwuwIsJdS3Jl/rfl04+OUXrAsEhj
+	d7aE8/+fnulupLEkn9+y0kAJqmUtcjmH250hc2liAmKMikCbwI1RMBMIg==
+X-Received: by 2002:a53:ac99:0:b0:67d:ab75:a921 with SMTP id
+ 956f58d0204a3-67df4421045mr9547092d50.34.1795905290612; Sat, 28 Nov 2026
+ 14:34:50 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 28 Nov 2026 14:34:49 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,281 +104,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-ktls-peek-v2c-v2-1-93d0d386a693@certik.com>
-X-B4-Tracking: v=1; b=H4sIAOVOC2sC/yWMQQrCMBBFr1Jm7YANGoJXEReTdGrHlqRkYhFK7
- 26iy/f4/+2gnIUVbt0OmTdRSbGCOXUQJopPRhkqgzkb2/fG4VwWxZV5xs0EvJJ3dnT2Qo6gftb
- Mo3x+vTtELvD4S337F4fSSm3mSRl9phimppTjUFJasHk4ji/5aae6lgAAAA==
-X-Change-ID: 20261128-ktls-peek-v2c-5ab86f864a8a
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sat, 28 Nov 2026 19:31:20 +0000
-Subject: [PATCH net v2] tls: charge decrypted records held on rx_list to
- the socket
-To: netdev@vger.kernel.org
-Cc: John Fastabend <john.fastabend@gmail.com>, 
- Jakub Kicinski <kuba@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
- Kuniyuki Iwashima <kuniyu@google.com>, Vakul Garg <vakul.garg@nxp.com>, 
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org, 
- security@kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795903205; l=9033;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=e9ZIdWSQI4Dxg4tnfCKo5Y1TiiKeGJ0UJCmuMzvAeWw=;
- b=TVNUNzkwcc64uPzPlid83d80ZsrRlUiL5zwwuCy7Qh/GLKCuXjydJ5Dq19rQ27nAefBSX+/XJ
- 35fJHDM2qPFAlPlo9RLrQyQ28X7D91F4HP+CP/vX2jwdKYw64Tn6Knc
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
-Content-Transfer-Encoding: 7bit
-
+In-Reply-To: <awtPgpFi5A8RUCjt@chamomile>
+References: <20261127-nf-ctproto2-v1-0-b5383cef8da2@certik.com>
+ <20261127-nf-ctproto2-v1-1-b5383cef8da2@certik.com> <awtPgpFi5A8RUCjt@chamomile>
 From: Dickson Wu <dickson.wu@certik.com>
+Date: Sat, 28 Nov 2026 14:34:49 -0800
+X-Gm-Features: Aa3M54pf6KT7YhVcfFWhlxrc6EKaX5cuNY6ef9_u4pE2STSknQvnX5D2-QZDs8U
+Message-ID: <CAFaZ9eocRXw-vNnC1cjpOGLE58_q=DSuiirUSUjvmiJb7_6nVw@mail.gmail.com>
+Subject: Re: [PATCH nf 1/2] netfilter: conntrack: reject helper protocol mismatch
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: netfilter-devel@vger.kernel.org, Florian Westphal <fw@strlen.de>, 
+	Phil Sutter <phil@nwl.cc>, coreteam@netfilter.org, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-MSG_PEEK can leave decrypted records on rx_list after TLS has consumed
-their encrypted TCP skbs. The cleartext skbs have no socket owner, so
-the memory they hold is not charged to the socket, the TCP memory
-counters or the reader's memcg. A single peek with a large length keeps
-decrypting and pinning records while TCP reopens the window for more,
-which can drive a global OOM that kills processes in other cgroups.
+On Sat, Nov 28, 2026 at 10:02:42PM +0000, Pablo Neira Ayuso wrote:
+> There is ongoing work in the mailing list.
+>
+> Your LLM is just reporting you something for which there are already
+> patches on the mailing list?
+>
+> Could you please check the mailing list before posting duplicate
+> patches?
 
-Charge a newly decrypted skb to the socket when it is retained on
-rx_list. If the normal receive reservation fails, force the reservation
-for that record and stop decrypting more records in this call, so the
-reader gets what was already decrypted rather than an error.
-Synchronous readers that consume full records do not retain the
-cleartext skb. With async crypto, a record can be queued and charged
-briefly before the same call drains it.
+Hi Pablo,
 
-tls_sw_splice_read() and tls_sw_read_sock() can also put a newly
-decrypted record back at the head of rx_list after a partial read, so
-charge those insertions too. An skb that was charged when it was first
-retained keeps that charge when it is dequeued and requeued, and is not
-charged again.
+You're right, sorry about that. Your 04/15 ("netfilter: conntrack:
+verify L4 protocol before calling helper") and 07/15 ("netfilter:
+nft_ct: validate timeout object protocol") from 11-23 already cover
+both of these, and I missed them. My duplicate check only looked for
+matching subjects and code, not the same bug fixed a different way.
+That's on me, and I'll search the list by topic before posting anything
+else to netfilter.
 
-Export sk_forced_mem_schedule() so TLS built as a module can use it,
-and add a splice selftest that checks a retained record is charged
-once and released once it is read.
+Please drop this series.
 
-Fixes: 692d7b5d1f91 ("tls: Fix recvmsg() to be able to peek across multiple records")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Changes in v2:
-- Also charge the records that tls_sw_splice_read() and
-  tls_sw_read_sock() put back at the head of rx_list. v1 charged only
-  the recvmsg insertions.
-- Don't charge an skb again when it is requeued with its charge.
-- Add a splice_requeue_rmem test to tools/testing/selftests/net/tls.c.
-- v1: https://lore.kernel.org/r/20261127-ktls-peek-v1-1-244836f9f89e@certik.com
+We ran your 07/15 against our timeout reproducer and it fixes it, so
+I'm happy to send a Tested-by on the respin if that helps.
 
-v2 was tested under x86_64 UML with KASAN on net/main 28a371228d4e:
-- The new splice_requeue_rmem test reads 1 byte of a record through a
-  pipe, twice. Receive memory reads 0, 0, 0 on v1 (the requeued record
-  is never charged) and 0, 21440, 21440 on v2 (charged once, not again
-  on the second requeue), and drops back to 0 once the record is read.
-  It fails on v1 (TLS 1.2 AES-GCM) and passes on v2 for the AES-GCM,
-  ChaCha20-Poly1305, ARIA-GCM and SM4-CCM variants.
-- The full tls selftest suite passes 978/978 on v2, with no KASAN, BUG
-  or WARNING.
-- W=1 build of net/tls/ and net/ipv4/tcp.o is clean.
-
-The recvmsg path is unchanged from v1, so the v1 runs still apply:
-under UML with KASAN and cgroup v2 memcg, TLS 1.2 AES-GCM-128 over
-loopback, an unprivileged reader (uid 1000) in a cgroup with
-memory.max=16M and memory.swap.max=0:
-- One 192 MiB MSG_PEEK read pinned about 257 MiB on stock and 2684 KiB
-  with the patch.
-- A 400 MiB peek on stock, with a 300 MiB process in the root cgroup,
-  hit a global OOM (CONSTRAINT_NONE) that killed that unrelated
-  process. With the patch the peek returned early and nothing was
-  killed.
-- A TLS 1.3 normal reader in a tight memcg completed a 16 MiB transfer
-  with and without the patch, and a 64 MiB peek-then-read transfer
-  compared every byte.
-
-Not covered: tls_sw_read_sock() is only reached by in-kernel readers
-(nvme-tcp over TLS, for example), so its two requeue sites were checked
-by reading the code, not at runtime. The new selftest covers only the
-splice requeue. The MSG_PEEK and forced reservation paths are covered by
-the memcg runs above, not by a selftest.
-Async crypto and device offload were not exercised. The TLS ULP has to
-be built in or already loaded, since an unprivileged TCP_ULP
-setsockopt won't autoload it.
-
-This was found and the fix prepared with AI coding tools (OpenAI Codex
-agents, with review by Claude). I went over the analysis, the review
-and the patch before signing off.
-
- net/ipv4/tcp.c                    |  1 +
- net/tls/tls_sw.c                  | 30 ++++++++++++++++----
- tools/testing/selftests/net/tls.c | 47 +++++++++++++++++++++++++++++++
- 3 files changed, 73 insertions(+), 5 deletions(-)
-
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376a9..3c8293ade 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -925,6 +925,7 @@ void sk_forced_mem_schedule(struct sock *sk, int size)
- 
- 	sk_memory_allocated_add(sk, amt);
- }
-+EXPORT_SYMBOL_GPL(sk_forced_mem_schedule);
- 
- struct sk_buff *tcp_stream_alloc_skb(struct sock *sk, gfp_t gfp,
- 				     bool force_schedule)
-diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index 226e0f176..3b8ab2106 100644
---- a/net/tls/tls_sw.c
-+++ b/net/tls/tls_sw.c
-@@ -1826,6 +1826,25 @@ static void tls_rx_reader_unlock(struct sock *sk, struct tls_sw_context_rx *ctx)
- 	release_sock(sk);
- }
- 
-+static bool tls_rx_list_add(struct sock *sk, struct sk_buff_head *list,
-+			    struct sk_buff *skb, bool head)
-+{
-+	bool forced = false;
-+
-+	if (!skb->sk) {
-+		forced = !sk_rmem_schedule(sk, skb, skb->truesize);
-+		if (forced)
-+			sk_forced_mem_schedule(sk, skb->truesize);
-+		skb_set_owner_r(skb, sk);
-+	}
-+	if (head)
-+		__skb_queue_head(list, skb);
-+	else
-+		__skb_queue_tail(list, skb);
-+
-+	return forced;
-+}
-+
- int tls_sw_recvmsg(struct sock *sk,
- 		   struct msghdr *msg,
- 		   size_t len,
-@@ -1923,7 +1942,7 @@ int tls_sw_recvmsg(struct sock *sk,
- 			DEBUG_NET_WARN_ON_ONCE(darg.zc);
- 			tls_rx_rec_done(ctx);
- put_on_rx_list_err:
--			__skb_queue_tail(&ctx->rx_list, darg.skb);
-+			tls_rx_list_add(sk, &ctx->rx_list, darg.skb, false);
- 			goto recv_end;
- 		}
- 
-@@ -1953,7 +1972,8 @@ int tls_sw_recvmsg(struct sock *sk,
- put_on_rx_list:
- 				decrypted += chunk;
- 				len -= chunk;
--				__skb_queue_tail(&ctx->rx_list, skb);
-+				if (tls_rx_list_add(sk, &ctx->rx_list, skb, false))
-+					goto recv_end;
- 				if (unlikely(control != TLS_RECORD_TYPE_DATA))
- 					break;
- 				continue;
-@@ -2105,7 +2125,7 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
- 	return copied ? : err;
- 
- splice_requeue:
--	__skb_queue_head(&ctx->rx_list, skb);
-+	tls_rx_list_add(sk, &ctx->rx_list, skb, true);
- 	goto splice_read_end;
- }
- 
-@@ -2196,7 +2216,7 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
- 		if (used < rxm->full_len) {
- 			rxm->offset += used;
- 			rxm->full_len -= used;
--			__skb_queue_head(&ctx->rx_list, skb);
-+			tls_rx_list_add(sk, &ctx->rx_list, skb, true);
- 		} else {
- 			consume_skb(skb);
- 		}
-@@ -2207,7 +2227,7 @@ int tls_sw_read_sock(struct sock *sk, read_descriptor_t *desc,
- 	return copied ? : err;
- 
- read_sock_requeue:
--	__skb_queue_head(&ctx->rx_list, skb);
-+	tls_rx_list_add(sk, &ctx->rx_list, skb, true);
- 	goto read_sock_end;
- }
- 
-diff --git a/tools/testing/selftests/net/tls.c b/tools/testing/selftests/net/tls.c
-index 59e403b5f..fc5e3325a 100644
---- a/tools/testing/selftests/net/tls.c
-+++ b/tools/testing/selftests/net/tls.c
-@@ -14,6 +14,7 @@
- #include <linux/tls.h>
- #include <linux/tcp.h>
- #include <linux/socket.h>
-+#include <linux/sock_diag.h>
- 
- #include <sys/epoll.h>
- #include <sys/types.h>
-@@ -109,6 +110,15 @@ static void memrnd(void *s, size_t n)
- 		*byte++ = rand();
- }
- 
-+static __u32 get_rmem(struct __test_metadata *_metadata, int fd)
-+{
-+	__u32 meminfo[SK_MEMINFO_VARS] = {};
-+	socklen_t len = sizeof(meminfo);
-+
-+	EXPECT_EQ(getsockopt(fd, SOL_SOCKET, SO_MEMINFO, meminfo, &len), 0);
-+	return meminfo[SK_MEMINFO_RMEM_ALLOC];
-+}
-+
- static void ulp_sock_pair(struct __test_metadata *_metadata,
- 			  int *fd, int *cfd, bool *notls)
- {
-@@ -889,6 +899,43 @@ TEST_F(tls, splice_to_pipe)
- 	EXPECT_EQ(memcmp(mem_send, mem_recv, send_len), 0);
- }
- 
-+TEST_F(tls, splice_requeue_rmem)
-+{
-+	__u32 rmem_before, rmem_first, rmem_second;
-+	int send_len = TLS_PAYLOAD_MAX_LEN;
-+	char mem_send[TLS_PAYLOAD_MAX_LEN];
-+	char mem_recv[TLS_PAYLOAD_MAX_LEN];
-+	int p[2];
-+
-+	if (self->notls)
-+		SKIP(return, "no TLS support");
-+
-+	memrnd(mem_send, sizeof(mem_send));
-+	ASSERT_GE(pipe(p), 0);
-+	rmem_before = get_rmem(_metadata, self->cfd);
-+
-+	ASSERT_EQ(send(self->fd, mem_send, send_len, 0), send_len);
-+	ASSERT_EQ(splice(self->cfd, NULL, p[1], NULL, 1, 0), 1);
-+	ASSERT_EQ(read(p[0], mem_recv, 1), 1);
-+	rmem_first = get_rmem(_metadata, self->cfd);
-+	EXPECT_GE(rmem_first, rmem_before + send_len);
-+
-+	ASSERT_EQ(splice(self->cfd, NULL, p[1], NULL, 1, 0), 1);
-+	ASSERT_EQ(read(p[0], mem_recv + 1, 1), 1);
-+	rmem_second = get_rmem(_metadata, self->cfd);
-+	TH_LOG("rmem before=%u first=%u second=%u",
-+	       rmem_before, rmem_first, rmem_second);
-+	EXPECT_EQ(rmem_second, rmem_first);
-+
-+	ASSERT_EQ(recv(self->cfd, mem_recv + 2, send_len - 2, MSG_WAITALL),
-+		  send_len - 2);
-+	EXPECT_EQ(memcmp(mem_send, mem_recv, send_len), 0);
-+	EXPECT_EQ(get_rmem(_metadata, self->cfd), rmem_before);
-+
-+	close(p[0]);
-+	close(p[1]);
-+}
-+
- /* The socket's O_NONBLOCK governs the record wait, as on a plain TCP
-  * socket, even without SPLICE_F_NONBLOCK.
-  */
--- 
-2.43.0
+Thanks,
+Dickson
 
 
+On Sat, 28 Nov 2026 23:02:42 +0100, Pablo Neira Ayuso
+<pablo@netfilter.org> wrote:
+> On Fri, Nov 27, 2026 at 06:12:10PM +0000, Dickson Wu via B4 Relay wrote:
+> > From: Dickson Wu <dickson.wu@certik.com>
+> >
+> > Conntrack templates can carry helpers selected from rule metadata instead
+> > of the packet protocol. nft_compat does not enforce its compatibility
+> > protocol when evaluating packets, so xt_CT can attach a UDP helper to a
+> > TCP conntrack. act_ct can likewise attach a helper configured for another
+> > protocol.
+> >
+> > Helpers parse transport headers according to helper->l4proto. With the
+> > H.323 RAS helper attached to TCP traffic, NAT mangling in
+> > mangle_contents() crashes. Refuse to copy a template helper unless it
+> > matches the new conntrack protocol. This covers all template users in
+> > the common assignment path.
+> >
+> > Fixes: 84f3bb9ae9db ("netfilter: xtables: add CT target")
+> > Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+> > ---
+> > This was found and the fix prepared with AI coding tools (OpenAI Codex
+> > agents, with review by Claude). I went over the analysis and the patch
+> > before signing off.
+>
+> There is ongoing work in the mailing list.
+>
+> Your LLM is just reporting you something for which there are already
+> patches on the mailing list?
+>
+> Could you please check the mailing list before posting duplicate
+> patches?
