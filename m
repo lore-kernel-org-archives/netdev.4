@@ -1,73 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795883380;
-	b=K8xbVlLPxxk6bXN1TSgYZK8CTKEEahiXp8vppH8axteFJEAYfeIFFAn0c9qT/F1Q5MJV
-	 0Snm1EbQCpN7PwGIox9MET1KrOZ2hXEI+JQxNEvCW7/rwgB6uCaG4D/ApQKSw2mCl4yrC
-	 OCstablhHxfC7kZUPxHU8XrlSJzRlVShpqw5K/k3iA7EsKZ9VRGuio85AUm06NvlSEQyB
-	 a5e1Ri9xOXNqva/TQfhKvyNmZK9gtUswRuRUvLMV1rWxCdABQjmDZFikI1O2zGd7GUsJF
-	 TZdI8Aq2jYJwwbwDBndMmco9udnNfobkWvNL9RIQu9FZYjklhusDMbKbxlpCHdktmDQ==
+	t=1795883542;
+	b=ykgvRLHTZPX8mk34TWM8PcFAKY/O3lZl/FwKs5Q0WMjcqehLtZUSllGg5UdON0BJ+Kz7
+	 Se9bE1DqB008FLj0KWmznFO6EA2UcdECcjF8gfEj9OEoZEn0Twvd2Z+6srON8zt4XuIFi
+	 5hJ6T9mnoDAP9Qk7+qGdqiSbYU57lyk81modoJu0Zaocg4hkwp9T7OTVKmdeIPDGl8nam
+	 8JUkqqo6sUwmZCtgBYEnzombqHGY8mJP9RJCVphfqvZWnr8f8VYbVv3X7XN1hPeYz4sp0
+	 q4/NkQvXqMbVhW6ddwkrjonjVSOL9Gc0/o36GC8FI7CM0C5dni3R3ZJskTzTEKRykQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795883380;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Ckch6OVMf8q7qHMTqGmd5lgswKpqiPv96PWurCPzmHE=;
-	b=45PtbiGlZkU8xs/1X6wirubQ7SjhbNCpHTelpe1/mOmsHdkw7bfDKL7cOooFobCvm3Ql
-	 cuyyhVoF/QQUPtVmL8WAYI9SGzZi6gH8HOUHT58UD1nxN47xj9CYMIOQuPjGkNBwLFVun
-	 yFEGX2UkB8hJ7Hkv6NCRAjltBv61PAx3c8UpXE5f5zctchD55YgRX1EKmxufDmQFDY/DB
-	 efdAzKJdlRZQyAd7F7bpjQanxsliriEJN5g7fb6n7hjZ6yBZWWlLWufaXa2iY+kzlaC3q
-	 vg88oeasPZxR5FdYkzE8CZVZw6v02UlJTOe+/zO93DxsaZCtIlXw6BGNjWODwT4mSGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795883542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To;
+	bh=q2ScJVk2OS/7xp3AyABI4uI5iUTIjSSg8o/3Gx9ey4M=;
+	b=oP9Ed1T6ex5kH6PF6PwttlUw36gKlzDRyOet7I2ggbbdEEaH90lr52NmzV9JFFd3Q/48
+	 /H8A6axfeYxQk6RQ2wVYAbuXB2EjkkhuopGyyNNZIV+YxA/MqkU9vmfZ0hO1LeoQn/q/a
+	 2YtMEc01rEuH/JrOdITxy0I2KCna6yUvYnpsH76emKn3iYNuXxKqjG9pqUaxhgsjVkFlA
+	 S+NrlIlCzSK69fkGGvudX7/SeFV4R8LuaEmI76MeXVQ/sLlD6EhKvoSXoVwXkgd/hvDVn
+	 hbHQuMwBCTDENU9CIOyjmTJI3qbIhKxnhjwKFTWcEwZ336YaXs1/3rdys6g8vb4aYBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSDtCKQ0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrZyRUqy;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E93E606A31C
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:29:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80962606A31C
+	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:32:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80962606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSDtCKQ0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6CA71F0089B
-	for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 16:29:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795883379;
-	bh=Ckch6OVMf8q7qHMTqGmd5lgswKpqiPv96PWurCPzmHE=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=eSDtCKQ0q3ypKsb2tx9RUc/NMZ/f4tlaUmGldrKShnmqndFTL1rAD6ZVXAc+ac74F
-	 BH7RM1s1ir00DOl4rjUXCjUHjWP+DzCOwMfX0voqTPi7VzDdYtTBDk1VSyaYRk5sXw
-	 uRV/7ZCXYvmu5A6231QWAkEsGPT31I36Vcmzivk6i0W/rqQQVpzgBkInFw/v5oZizl
-	 JVikxN0OSZ42GHYVCvURToX0x0oAtM9egpSd291n1tUGJlknsFibZLww/qrKi0Q82g
-	 JWECezMcC4UsfLBJh5SuLZdr5J1kLqdH6hZHckWT78kQGrXYWEG8aixJeRp5/aN2l/
-	 baoW9kHHdNotw==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id D2354198003A;
-	Sat, 28 Nov 2026 11:29:36 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Sat, 28 Nov 2026 11:29:36 -0500
-X-ME-Sender: <xms:bgELa_Fi_Eq1XWnSEgIlHKJexInf-FqZezGuQIv5sR0mz5wbmATRlQ>
-    <xme:bgELa3J6Fb5dcWeGB1cQ-m2Io51SwQPhg3ysxJ3z00gXZIV7HYJo-2aqUFHeHDw03
-    SQOWqvEJo15RO_mqLInUjPr8Kk8o7LaUsGaxB_5SmDFTAPNxUaloT82>
-X-ME-Proxy-Cause: dmFkZTFSVxrnYnP+evHNOwj6RpfeVNDSnzpJE07chN6ONcwfpkIDTQeHYfH7BuAMjKaX+k
-    ekegHH4TCXzrup+gD8gjOSCoDj/Jf6J0BWDrryhRt/gznqjzTfhOuKJrxw3KP10pC6VZ5A
-    jqbjniGjJu4byXpbbFQeYMaNiWqtccDO2C0E6ARe73giIqFwRpYvMU1+uZ28B32oMFy4gu
-    oXvGXWMEbe4RxwxUfuD56nl+TEUtTwB6gucCVi5qjkY14LoCoaFyCpVxQTifONdas2bx7i
-    pNoj0m3HYiZb/8BBCUeNQ+fj09DoN3c7vIL9dLqg5OslPFZhnB2jqd1zom/5woQTJoUtpo
-    TqDx8dvBS9UXo1pPvW5F/SbTS6YUMqxtVFgqz0e3m3JDK3L5E0nUo8BUzseOCxCFUYAg7p
-    d0VrCMroxYJuCB5Qn1iNE5CDQlh8Aay0itvyYhsirNS5wxmKKxnU4gMD/ulOgDWSfMHcnc
-    vyUmxZukgujwQyTVZ4ADuZLrTRmQfSork4mkHKo4Q3SIvd3fkeqxLJoIt09ZUGBvWaIKL3
-    zWanOfAVWaS56iX6vp9CYK+Wqa06xcLMN9Ch4K7NIeBlDpkpmn94r5jb/fu+MyAx4d2O8T
-    MUh7nCfqWy3nCN+GJQFGmK0BwNIUWGFTHWMrmdCu6QvaPmE5o/IBrRMhJj/g
-X-ME-Proxy: <xmx:cAELa7wSowD3WDUd6MBq4WxgwxZYyHoxQ7En6sHLvSYoySS_zzdlvA>
-    <xmx:cAELaxhoDHj1SDaYsV9lugva_p43LEG0G0ALR0zobTjBoJnvowkvHg>
-    <xmx:cAELa-olPAC9t8WrSccS7atW7sd74yjiB_OggFal81Kuq-UdgZOChg>
-    <xmx:cAELa4gzSfpyULqi2lu1eBLU77uKeuO4rFtWo8c0M-DjbCPj89FX1A>
-    <xmx:cAELawM8opbE3-435XhUJf5j-71GszV-GbwFWQ-xM-tQjejxdM9Hx_Lo>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id B3FF02F8005B; Sat, 28 Nov 2026 11:29:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mrZyRUqy
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0621eec70so64462995ad.2
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 08:32:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795883542; x=1796488342; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=q2ScJVk2OS/7xp3AyABI4uI5iUTIjSSg8o/3Gx9ey4M=;
+        b=mrZyRUqyhEkqSCXenaNv+Zc2UvdbeIPf1C22uTGD9v03ytWY/wYkGfTfPZQ2egT+mP
+         mNMD6YpSySZm9w0aMYqejybUQaXy2jGU1iF3g1T8Us5sij9aR6uFMoHMR8IXZy28Vgxw
+         +CaMJkCe1fDJdn3iftxZNlT92MxdH1e5kzZMmBSg0c54G0rQy4YAZUDLqTdbXLuFsytZ
+         pDF0CwT7/nvg05DGn/P2s6NzUCotXG2pOq4VaLndQiAkMK3xkUP52vEYZplT29uuf4gv
+         iahCgg3UHpx0U3xqgpETx9hrx3Z+qiyUujJQFgygSxb7b90e4MIoyOsKKgCiwRgsrI3Q
+         Ci1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795883542; x=1796488342;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=q2ScJVk2OS/7xp3AyABI4uI5iUTIjSSg8o/3Gx9ey4M=;
+        b=aXYBkYp+UoRYYq1Yuom74nM4t2RkllrrJ98fUjM2qzZzMKAtQmdU5c0VDn7M1tyUiW
+         cK4JDfiw5/WTa00IJiAQ9reL8/AVk0gzvK18levNtnqhOs3hn5qK4i9Zw6K4WfKIyaLU
+         e43AwMVJq6Zfi/8jphX8cK2xkhNU5SSLTp5FUuRoLAxp1JFKR93lfAz+n4vKSlK3MSuJ
+         kRRlD8BoBnhHWTGSh4GxDc2lwjl2vI7mYBS7VHTjH8vFAcgVfme2n75wQUWtZUguR6OF
+         VnPms45Lk25++p5k/XuguznvwcLpVUhNTKNAATF/xZaOdcrJ9W1+O1rscZzAItlFg93n
+         LAeg==
+X-Gm-Message-State: APuU4Z8irz95rUu+0v96rmD3+X4Ncm0ruFgMPnnAqg/XEjZUmDKcWqtS
+	MQ6UuuDJpgPpHZCpBHE+fNyzqszHxGYkXKUs4S1dLnBHjJQagnM6mX6G
+X-Gm-Gg: AZFdTZfQvGPbJEDUoi1YvWCGFuJoINPRgEIcr+P6Ma4nbzTU8eyHrM4sZZR5IGTl7gX
+	Nbeh++X42D20iT5CEJGM4P/x04McJMaXuoI2OVknh8Fq8W9DsGLT04QnUwe16mGR1eNSXxp9PWe
+	ZpsBQEjXDB5832c49vuyZt1xZSHpzk/3H04Uf4jFVONOGWony3m12ZZoqw2fqDvw76ra5RzpsXr
+	DrwDhPKi+h564tkJihqgpuFISL0HTJIR9IweTOLkKEL6m9/OUY1IunzgsM2eo2zSB69k0yc1ERS
+	om8o+wwgq14ckWn7R52CIf0Fsc196Wk3QcggNWPVvz8FEQGvUY1jsT5umfgF5Gn/yVwdwP6kZeV
+	7U0p6IcV5SKSfV13najoKt6jC/Y+pEwDzX4cb5F52WVeTuUoLiZf6wVGecJ/Hn0GXy4DwbDljjS
+	1Xy+WeegIBvEo2vdSDn/07eB7FzoIAfe352YxjkiZPGisJWteEbB5ocX6dJg+4rG9HSpmSoT5wn
+	S0ywT/Ukb6CZpuT4vr/xvnqkukSMqAR1Hc1g+wz5Monij3uOqzSWhSp8wpzN/pXymTmD25tXkti
+	3tZP0nVgbhxGojZtASlRD7diX7e2NwFPKQ==
+X-Received: by 2002:a17:90a:e705:b0:3ad:aa1a:312e with SMTP id 98e67ed59e1d1-3b41c7e127cmr28015155a91.3.1795883541834;
+        Sat, 28 Nov 2026 08:32:21 -0800 (PST)
+Received: from localhost ([172.56.108.68])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41aab4729sm43465799a91.0.2026.11.28.08.32.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 28 Nov 2026 08:32:21 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,49 +86,45 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: A1YW8GJ6io0J
-Date: Sat, 28 Nov 2026 17:29:09 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "Andrew Lunn" <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, linux-mips@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <4a95e051-9fec-47be-88a8-0cd41b5342b4@app.fastmail.com>
-In-Reply-To: <179508377005.3136.7735552086490209084@kernel.org>
-References: <20261116102115.27574-2-kaloz@kernel.org>
- <179508377005.3136.7735552086490209084@kernel.org>
-Subject: Re: [PATCH net-next v2 1/2] net: sgi: ioc3-eth: apply the DMA attributes only
- to 64-bit addresses
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 28 Nov 2026 08:32:20 -0800
+Message-Id: <DN6ZL0TMFP2Z.IJRMRCHH07ME@gmail.com>
+From: "David Westen" <davidlwesten@gmail.com>
+To: <netdev-bot+sashiko@kernel.org>, <davidlwesten@gmail.com>
+Cc: <netdev@vger.kernel.org>, <loic.poulain@oss.qualcomm.com>,
+ <ryazanov.s.a@gmail.com>, <johannes@sipsolutions.net>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <kuba@kernel.org>, <pabeni@redhat.com>, <m.chetan.kumar@intel.com>
+Subject: Re: [PATCH net] net: wwan: iosm: return the callback result of
+ synchronous tasks
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261127034849.11770-1-davidlwesten@gmail.com>
+ <179583775492.3135.6308026077719961194@kernel.org>
+In-Reply-To: <179583775492.3135.6308026077719961194@kernel.org>
 
-On Thu, Nov 19, 2026, at 11:22, netdev-bot+sashiko@kernel.org wrote:
+On Sat, Nov 28, 2026 at 03:49:14AM +0000, netdev-bot+sashiko@kernel.org wro=
+te:
+> [Severity: High]
+> The index is now correct. Can a late reply still call complete() on a
+> returned stack frame if the remove task itself fails to queue?
 
-> For a 32-bit direct window address, ioc3_map() now returns the bare
-> address and ioc3_erbar() returns 0. Where do the dropped attributes come
-> from in that case?
+Yes, but this isn't new. Before this patch, a timeout cleared slot 0
+if the remove task was queued and nothing if it wasn't, so unless the
+message was in slot 0, a late reply could reach the stack frame either
+way. This patch fixes the queued case. The queue-full case is a
+separate bug, where the return value of the remove task is ignored,
+and is unchanged here.
 
-From the slot's Device(x) register. Nothing sets them there yet, so
-the IP35 Bridge support has to. v3 says so:
-https://lore.kernel.org/r/20261128155146.2836-1-kaloz@kernel.org
+> [Severity: Medium]
+> Now that the exact callback result is used as an rsp_ring index, is the
+> read of that result in ipc_task_queue_add_task() safe?
 
-> Wouldn't ERBAR still OR the barrier attribute into the
-> upper bits of that buffer's last store, which gives the widget 0 address
-> this patch is meant to avoid?
-
-No. With the IP35 changes, phys_to_dma() picks the form from the
-IOC3's bus_dma_limit, so all DMA of one IOC3 uses the same form.
-
-> Can this deadlock on SMP?
-
-Yes, fixed here:
-https://lore.kernel.org/r/20261128154953.2664-1-kaloz@kernel.org
-
+No, but this patch doesn't make it worse. A waiter that reads -1 already
+returned an error while rsp_ring[index] still pointed at its response.
+Before this patch, any other value led to slot 0 being cleared on a
+timeout, which was already wrong.
 
 Thanks,
-Imre
+David
