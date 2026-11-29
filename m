@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795948566;
-	b=NTP2G4h0AsuvJzpJN+ckAG1aLTSIi4q+oJbgK41+/TjN2ihgZCKW2L5kIeCTeNuNIz5O
-	 mviUoGIIeNPw4PDGjYvYnJMZJs2PR+MZrtNCozDA0Nbpn4QfBNG78H/wHRboK0JxFBPD3
-	 gHKR5ijAJbg/wKed8+9btxbMuEMtYjMZ8qFhCNnAuL5mPMZxtvHpdu5ySP4VlWnqIkdXA
-	 SuUPECo1nXMkfF8gSHJRIt3WbB+imXw4Ln9+HKVQGCFlnOTk684OhBp/uWdnHej01ym6p
-	 XaTiqjw4pvuz/r25j7drmUOzcmVGQa+7IkMeytS0qqf8R84S158pqoEED8ph/2+dCHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948566;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Gm-Message-State:
-	 X-Received:MIME-Version:From:Date:X-Gmail-Original-Message-ID:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type:X-ZohoMailClient;
-	bh=ahscKdqwt+G6erQVcvWGg7TBYkRqgC8kvglHhQP5xHc=;
-	b=2zvEiMi1SjKA/jGnWCES638q9r42msUTe71RO6J+P++alGjYUVY6C5fEe5SrGNI1jIv1
-	 WKpublZFL7Bzcjok37Fei366fpHqmmpJxmscJKVmPly24VwGxeexutE1v9E2RU49GpAOa
-	 Kxt+XMEtw2C6Ajbg+M+wWBceMswIWPZLK+2+fY0HJIVB7649ae/F//alHwyM4749FmyK7
-	 KUkiGs1n4EUUJSPhdvuD1e9ntze0yRMSYXS8cy30Vp7gtncZUC8E0KaEB5EVKTaWbwbVx
-	 5qK9eD1XDaqLpX+ElxsihcbKgvopLs6RBbcFmvzDA5v9UEeU4R7p9/5WNHXlq9/byRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gladysz.info;
-	spf=pass smtp.mailfrom=gladysz.info;
-	dkim=pass header.d=gladysz.info header.i=@gladysz.info header.a=rsa-sha256 header.s=zmail header.b=LoSCwfez;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
-Received: from sender-op-o13.zoho.eu (sender-op-o13.zoho.eu [136.143.169.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795948725;
+	b=sSc4BIBIeRj9iJ+iNNRnhB1gvBRmvCjXTjyaFyV6LB33JbCrO2RTuorIvNwikT0d/TS8
+	 gu6h1/g7P+/uwkASX2DNjfJYAXCgpWV2Okxw4txZHxYbCFgTwJbv0pGgIgsaCSr4/gKyf
+	 K6RiD6Zl/jDoRYwRa4WlPvTJzj1Pt2VwgGIFgHRud+6kPdLKfGDv/t/m+zsaS6cQN0UBq
+	 iDNU0diw9S7SijZqKNpX4poPXxHlG+kV6K7Gez14eRh2XyAck2NHXl7A+7iG4YtDaNk/n
+	 R+bnrsZctvySZI7p/hprTjfjwUMcse1l062U/Mrvcx19i4CaZPX+lZqajYydhDK9W9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948725;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=bfGX8KjlUCAbjl9E5dszZ2dOTKXE8RWl3yEfjDXMGD8=;
+	b=Zsln06GE56dPu+DjvmSoe8aGdnHgdgZhrv6vAe8VtT/g6paMwUh7lyfVQznaPdTnpN7B
+	 EB1Au1gEjAho3zEMaMj2OjMJ+PoAdGK6g8F9wuli5JIRjidgJ12wqoUXz4/ogF6ogOgb6
+	 XmmSDH3H728aPBKqbdFRBgNUS95lOVxx+W5aOr4LBS0l/SxeXYZ0veffpYYbtLGh4HKJh
+	 jyz8kwSAmXSH78KqYSl5fj3S/cEUmZwoihl6BHG3iOz3iFci4n1AM6kE8cDN+udShMP3A
+	 y2WiuPjVTMJqYOTBFeQ3EVeHVkcG6WkBwtfPow6ru6tZIYCId6SoxOlgjNvNLro8tFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8Gy4TJQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE32606A31C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 10:36:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AE32606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gladysz.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gladysz.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD33606A323;
+	Sun, 29 Nov 2026 10:38:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=gladysz.info header.i=@gladysz.info header.a=rsa-sha256 header.s=zmail header.b=LoSCwfez
-ARC-Seal: i=1; a=rsa-sha256; t=1795948556; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=ZA4MPMrH3HHeH4Y9/EdwS43TTnHABcFB+M49Ocs2KiXCaoX3Rt2RiBVHtkCHR3qPhdSu0/Rbt3sVhF4dGm1a6O7VisHJXHhPSzCzPgjFa6xtUah+GkUor70E72UgCgGsDqFXHc47uLYdVUNrdWNsQtDkSPnyU+Br1ykJVedpNuA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1795948556; h=Content-Type:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To:Cc; 
-	bh=ahscKdqwt+G6erQVcvWGg7TBYkRqgC8kvglHhQP5xHc=; 
-	b=V+yBjje6siCE7iqHd8ZrsS1TGjSFQtoXB9TifepW35Rc4t5Vtz+abdiRVln1ZiL+J70dnydiLUw/kGh9tO/+fBxkA6eCEE49vSUZe/aMrFiN+5ZixG0hpjl1/7gD9t9XfNcVxa1RIqFEFkMgeEBdQ9jHedFyNnIcstMJWf/RP6A=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=gladysz.info;
-	spf=pass  smtp.mailfrom=info@gladysz.info;
-	dmarc=pass header.from=<info@gladysz.info>
-DKIM-Signature: a=rsa-sha256; b=LoSCwfezzSngYRQJb/YzkRLXS8TW2x5C2/4PYro0HxzqNXvMtKc6umfTPRox4DtT5g9vBdWzN8kybvo6b+hdS1C/Yf7VzlWsG8DimBQ1flM7mcbN4VBKn/78o09uJlx2uM8CFu00w4XyttLMDsLm3idNB+amgMoYK2bkg0BjNFw=; c=relaxed/relaxed; s=zmail; d=gladysz.info; v=1; bh=ahscKdqwt+G6erQVcvWGg7TBYkRqgC8kvglHhQP5xHc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1795948553584221.95088718558486;
-	Sun, 29 Nov 2026 11:35:53 +0100 (CET)
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cded697ba49so720891a12.1
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 02:35:53 -0800 (PST)
-X-Gm-Message-State: APuU4Z/tFgdHG9MY0csdMazygtP+ug9bmM0UBc7ZNt12MIzaLofhfkFN
-	ZS1ap1Fu7E2bS7D1+cJqo/DNdKeYqf94eHix0lKthncP+ssfOiBEvG1HU78yuAQS1eZQYxhBSlK
-	JlwnyJpqkLuNL7GF3mpdqdLJWi6oo2Fg=
-X-Received: by 2002:a17:90a:d2cf:b0:3aa:f2c4:12e9 with SMTP id
- 98e67ed59e1d1-3b41c7c22b4mr27143382a91.3.1795948551835; Sun, 29 Nov 2026
- 02:35:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8Gy4TJQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097C31F00897;
+	Sun, 29 Nov 2026 10:38:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795948725;
+	bh=bfGX8KjlUCAbjl9E5dszZ2dOTKXE8RWl3yEfjDXMGD8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=G8Gy4TJQBy7LDKoI88lj4u+tmpKazKtJLtElWvdbQT2qVzGXkgGas1wuXI5yYrNOC
+	 BxrVLd64EgQzaQiUpLC4fI2zRTBRqm1kCOKJhRQlAEsaFvvNwDK2P5TLJxkgDtTqxd
+	 j2tk/Mc90xtm2zeoterAbZZLRkhoS8TLxVI8kX7+E/lsFQzKvfuhR2sYPCqNkdrqBA
+	 3hh+fAWPjAh86nYHtN4QrPZaFOC4BY+z3deMHCza207TmP45gPWtfaE6dQD1sUzNpZ
+	 MuLK+I9bC34sVGiM7OtJXG6Oy5npA4GgDlngS5yfS4uVjYilpYHyL4i4NleCA8YH9Y
+	 L5MoQIDTUpLkA==
+Subject:
+ Re: [PATCH net-next v5 01/14] dpll: dpllsim: Add simulated DPLL device driver
+From: netdev-bot+sashiko@kernel.org
+To: poros@redhat.com
+Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
+ corbet@lwn.net, skhan@linuxfoundation.org, shuah@kernel.org,
+ rdunlap@infradead.org, jani.nikula@intel.com, vadim.fedorenko@linux.dev,
+ arkadiusz.kubalewski@intel.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Sun, 29 Nov 2026 10:38:43 +0000
+Message-ID: <179594872350.3146.6237936682428760336@kernel.org>
+In-Reply-To: <20261125090522.3777494-2-poros@redhat.com>
+References: <20261125090522.3777494-2-poros@redhat.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,43 +66,105 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?xYF1a2FzeiBHxYJhZHlzeg==?= <info@gladysz.info>
-Date: Sun, 29 Nov 2026 10:35:35 +0000
-X-Gmail-Original-Message-ID: <CAHZ=e70F1S3Mn-cV3=GSpFP3qzB_QZAZBZmghmy_gqnVrOCm6Q@mail.gmail.com>
-X-Gm-Features: Aa3M54orKrXZbbm6SxMHQlvufvTncwCrWDNSDsJ0YDLlvvnK8R7_rP6wZzIjcCU
-Message-ID: <CAHZ=e70F1S3Mn-cV3=GSpFP3qzB_QZAZBZmghmy_gqnVrOCm6Q@mail.gmail.com>
-Subject: Re: [PATCH iwl-net v2] igc: Disable PTM after the last device reset
- on remove
-To: netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-ZohoMailClient: External
 
-Hello Yifan,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-I observed the same PTM request and containment sequence on an Intel
-I226-V [8086:125c] rev 04 on a BKHD C246-NAS-ITX motherboard during
-PCI passthrough to an OPNsense VM.
+Low priority / nit picks for your consideration:
 
-On 7.3.6-1-pve, as igc released the NIC at 04:00.0, root port 00:1c.0
-logged an Unsupported Request and triggered DPC (status 0x1f01). The
-TLP header was:
+- [Low] The comment on the `registered` field in struct dpllsim_dev
+  (drivers/dpll/dpllsim/dpllsim.h) says the flag is "True while the…
 
-    0x34000000 0x04000052 0x00000000 0x00000000
+--
 
-This identifies a PTM request (0x52) from 04:00.0. About 14 ms later,
-vfio-pci attempted to reset the NIC and found its PCI configuration
-space inaccessible. The first VM start failed. On retry, the VM
-started, but the guest driver failed to attach igc0.
+dpll: dpllsim: Add simulated DPLL device driver
 
-Booting back into 7.0.14-30-pve restored passthrough and the 2.5 Gb/s
-WAN link with the same hardware and VM configuration. I have not
-tested v2 on this board.
+This commit adds dpllsim, a driver that provides simulated DPLL devices
+for testing the DPLL subsystem without real hardware. Instances are
+created through configfs, and writing to a live attribute registers or
+unregisters the device with the DPLL core. The device registers as a PPS
+type DPLL with only the mode_get and lock_status_get callbacks.
 
-Host and guest logs:
-https://forum.proxmox.com/posts/877102/
+> diff --git a/drivers/dpll/dpllsim/dpllsim.h b/drivers/dpll/dpllsim/dpllsim.h
+> new file mode 100644
+> index 0000000000000..0b81bb2f769be
+> --- /dev/null
+> +++ b/drivers/dpll/dpllsim/dpllsim.h
 
-Is v2 queued for mainline? Once merged, could you nominate the fix for
-the 7.3.y stable series?
+[ ... ]
 
-Kind regards,
-Lukasz
+> +struct dpllsim_dev {
+> +	struct config_group group;
+> +
+> +	/*
+> +	 * Set from the start of a live transition until the device is
+> +	 * undeployed, written under both the subsystem mutex and @lock.
+> +	 * Freezes the configuration, see dpllsim_dev_frozen().
+> +	 */
+> +	struct dpll_device *dpll;
+> +	dpll_tracker tracker;
+> +	/*
+> +	 * True while the device is registered with the DPLL subsystem,
+> +	 * written under both the subsystem mutex and @lock. This is what
+> +	 * the live attribute reports, see dpllsim_dev_live().
+> +	 */
+> +	bool registered;
+
+[Severity: Low]
+Is this comment accurate? The flag does not seem to match the DPLL core's
+registered state exactly.
+
+In dpllsim_dev_deploy(), dpll_device_register() sets the DPLL_REGISTERED
+mark and sends the create notification. The flag is set only after that:
+
+	err = dpll_device_register(sim->dpll, DPLL_TYPE_PPS,
+				   &dpllsim_dpll_ops, sim);
+	if (err)
+		goto err_put_dpll;
+
+	mutex_lock(&sim->lock);
+	sim->registered = true;
+	mutex_unlock(&sim->lock);
+
+In dpllsim_dev_undeploy(), the flag is cleared first. Only then does
+dpll_device_unregister() send the delete notification and clear
+DPLL_REGISTERED:
+
+	scoped_guard(mutex, &sim->lock)
+		sim->registered = false;
+
+	dpll_device_unregister(sim->dpll, &dpllsim_dpll_ops, sim);
+
+dpllsim_dev_live_show() only takes sim->lock. In either window, a reader
+can see live as 0 while a netlink device get still lists the device.
+Later in the series the flag is also set after the pins are registered,
+so the deploy window gets longer.
+
+The changelog says this ordering is intended:
+
+  "it turns 1 only once the whole live transition succeeded and 0 again
+  as the first step of the teardown"
+
+So the code looks fine. Could this comment, and the "Live means
+registered with the DPLL subsystem" comment on dpllsim_dev_live(), say
+instead that the flag means the live transition has completed? That
+covers only part of the time the core has the device registered. The
+later patches in the series leave both comments unchanged.
+
+> +
+> +	/* Guarded by the subsystem mutex */
+> +	u64 clock_id;
+
+[ ... ]
+
+> +/* Live means registered with the DPLL subsystem */
+> +static inline bool dpllsim_dev_live(const struct dpllsim_dev *sim)
+> +{
+> +	return sim->registered;
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125090522.3777494-1-poros%40redhat.com
