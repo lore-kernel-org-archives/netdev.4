@@ -1,88 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795916487;
-	b=dA1xqXbQg5VEjpG5CpK9q3FFclyRJHa/XSWn/RAjUhjXEV7hSBVNTF3vDTjKo461h3oV
-	 nshYQBL70d/28zXgb493G7iuklAhprlVk33a6PekomgsrAzlIg1w+9jMIP4uECin4tFgK
-	 uObkwwG+uVV5p1iWOtmEniApRMPBzr7mcUofEtsC7XrgpacOYtG85XT+V94KlE8ZvRRbL
-	 oSJIBZVQL7JBvx9CXRBkn7BIZf9Gb20DKRag1hddsflmX3u3Ts/yjWEhJrc1rSZhFCtBv
-	 PzK/Vu+0L1m1or+5jSbE7AYHBVcdOWByfUJh9mAzoM7WFmRld2z4a752EPTwcKGXjtw==
+	t=1795916932;
+	b=W1IY04KKl85qeGQrheyJFKZdnwn+i6i5AH0xOmLrjYcX+l0rQ7RFvNmGGzOM8uBbORAe
+	 J3V6dXkfBIMjok1KRdjjemk2/gmByr0K0S3rslg6ppVQjEHsH+LeMyLvpj14f/K8mi0TN
+	 F6gUTjc6msg9MFambdr5ZvU6cpWodjeIM9EkZ8mfRZIp4aKfQPrY4cbGblTJvjWNqlBdS
+	 ekNKZ9y0YGjYChY975KSbGjGcLZ9noumc+xZqp+wrIRzmLWSydoJW2S2A3L+kditVMaiH
+	 L03ZSvL/+iKiw8FJcaAuDfsONcoZLiPHmXVkEbid/y06pEFjne2VKLZrly0MwuG3nVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795916487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916932;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ChKJU/7Zg4pnTyIde2snYmQqgqsrup0Flm3eWi4Vvhs=;
-	b=fkuZsT18jOgMblwrEcQ2mkcY+Jqqfq8NKqJETuSJsxi4RT34aBpZSYk/lPLJy5zuThNJ
-	 OPSsh1M94q6E3J8snIITbqPDUbSPf0+zvSMzDq0m6uWfWIej6bUlIPWARLzNT/aZkj9jk
-	 i+xIDj/VxyOqMIsUP+6nELuru+fXLIOJr+nHnMzA0PbaLKk58Fnxh9R30cw9oVgUpnF2o
-	 XhWEapqyCxnAIgchgq3W/SmjugBor8YBhJ0i9sji3H/ANKLGVWYslGzFh4COuzRKpBkac
-	 XCKa0Cr7E5uqOMSQ7nWqsaRWa7fRzs46ULcUlFxtSr3gICG89089WLX8Sn4BZGimm+Q==
+	bh=nfUUQRHvRBYy8evvbW4bk9a9VnEsFUgZXfE/s5QPNWk=;
+	b=Mwxb2OfxklJjtHt/46kO8XTXQfkVkgvHBPRXjxXWML2Zl8kZQKS7redkNDukTwC3LAoz
+	 BY2IUy7VX5JXA/wQ514xdAXc2lX7mQAtDZuPoLKJYB7i1LNKEkpIk6jYIXX2Tig2s/MTt
+	 FxcK7Rp6aWPKWL9ZhqUUd+qtVuK+KwQFHKBKzXR2DvDS8nfjElPJk8GhWhJjCBknu3UIL
+	 aGVXKoGjMkGdE10ir8kZp4/SiThLiUUHG3s2/BelgemNymKmMjIziSecKsjIcyzNQBN7N
+	 PjDGzW1BsMqzTr+70oDdQjN7tzTDlM/3TTQtqnEAxv008fYyDxo4E8AIztYEhoSWs8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vev8BM3d;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b="gh/68HR/";
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C91A606A685
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 01:41:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C91A606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E923C606A33D
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 01:48:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E923C606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vev8BM3d
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-93f22a8515eso793788185a.2
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 17:41:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=gh/68HR/
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-15dd124bbe7so14784988c88.1
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 17:48:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795916486; x=1796521286; darn=vger.kernel.org;
+        d=asu.edu; s=google; t=1795916931; x=1796521731; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ChKJU/7Zg4pnTyIde2snYmQqgqsrup0Flm3eWi4Vvhs=;
-        b=vev8BM3dK9Gi38kFAFwIoQfv/hZyeYIlG2yZb/aqNRzpbnTKf0OOGKg7EaLuQyKZxn
-         L9RvEHOJJ/kAFFQ7O51dkoA05nzPO9tAzPQoC45Rt6RNlnpZlYsTcHaeQQUGbuLe0/F6
-         qZyubuqN2l71YV0znroPeypwuNNgc4Q1v7MHwiOzv2sT8DQzbLMbQ7f6Lqm1ik9EhaDl
-         wRgB1wm7wlGoXMV6mr2GYW2lCl9P+iucWSyK7WkzriTS/oMTg96nlrv+1/1g57VHL/GD
-         r0QEvMDSBgUqBm/OHpioHOcl2krGZci8abbariYEqk/ia5fFsjbKPxGlf+43YFZlEvNQ
-         YGGA==
+        bh=nfUUQRHvRBYy8evvbW4bk9a9VnEsFUgZXfE/s5QPNWk=;
+        b=gh/68HR/HU6jvD7WABWGjIwRPHdbX1U67jEQk/RdSBSHuMbK/zwQK6yli0zYCRRIeN
+         ZrSgjLeztANTC4hSg1/krHmBFyB1OEoDW+EFsJawnNCiJZDDW5vzMu0sV1JxYCWF1SCi
+         7+buCLAriyENTRjbFFd8G8Evyv7E4HLSIbrSQvpCTiny/GGC9KFWbGemP4hkLSjnLOXK
+         6R1MU4OMeMSLyFerELoDIGP6FPff25sAYvjQiKuavLf+R/rffDkQY8ZuWxKeiizOeIG0
+         Kx9sgi+mLOe2WbiS7DfSpOu9lNL5IrpmE3ETcUnQoKwNajM4waZJJmVN+t/XTu5Csngp
+         wKxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795916486; x=1796521286;
+        d=1e100.net; s=20260707; t=1795916931; x=1796521731;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ChKJU/7Zg4pnTyIde2snYmQqgqsrup0Flm3eWi4Vvhs=;
-        b=ekFXMaEvfdG6XxpYDWBoInT+WxvSrB3J0EWXJu9sUq49RA8I9dmNKkKn39e5L/N2bi
-         CtNVMTGMflOi2CnrND4l/7so44SZENrvf9osc2DiB+YGF02+yZ1jZtVg4Mcu9QNpWtNG
-         XWWOIng9YoS8wmbx8tYHI73rd0eTbWthjIOcV2IjiCgF0Rk6DKwTh3htnC4BRcdlgiDt
-         RNtyR2sAVPcpLsqN8C1oFXXG/2aoAcH8gIrkiuruSP5udSiqoh2+IzpONhG7dRYOmEV0
-         JdSlw1092enwpP33ZBufU2x4INW7h5D2Y7KdIucRloql8ZVFi8oEi2kGkTjcRCpEcU2u
-         9TEg==
-X-Gm-Message-State: APuU4Z/eAQsbtf7pJ+XV8gSfw69ov3p5UXEMX02DhbmFbCvjIYWQKUAT
-	OYCUZ0lyYWSSBuG0yOvuchn5/CvSG3liX2tcDWqGncAP780WE0LEkgI7KvcEtz7OgXN/wQ==
-X-Gm-Gg: AZFdTZe5460yc24b4eqmvOnLzs9cFgTz2cJAGlYQN7Ndr08UXixgYDq+F1f7AH0CkLb
-	KFLchGm3OxQw+Sna0KX2wQ+w2IoPvx1cWMCA8DUTU4Qpm34+Yy3TaLbEGZJ+d9HqRTsAn9jxVei
-	FICuCMfvv0Molz3njEpUGVsdFo3ui5WlobvdhuzFfmeLbTIHnIBnjH88L4vGRTqsXsLtv4rOhg3
-	TYc5Sq81kMSn2yiEZspeMQkKvskUeOjBa9oDTZF+qiNnkivhOqHYC9Nsx2zRY7rav4fZuQixzK3
-	PogX8eFS29YEmHZ3W7zhZIuQMjqT+boNm0eB2MiGnfVZQ7ZieY+rS5qizAst0UsJESac6ZQm3Kz
-	ILr06xxZ0bwTnJXab2lFlD6UPSjhmhAO6VVRu+ICDz093b80q3OEiOK7nZNEDpF5wRIDaGusc7h
-	bX6j7XXGY/EAvNNylSIthJnkdFCu5OMaEQRHuXS9GWy/CM+hvXFIM58Lm8xd0AtOoNGwjL4FoFp
-	ccYhZKuxv5X+XDIWYRdGyhgB1U3ANehpVUl+BcjzC9IE+etT2hRqh3s/wp8FidJUS5wWSEpNJ2/
-	jLK9rjDsAbFXBIXq0/rsgZOUJTSBZ5jR/XuGTpDJQQX8rTRDAWmrvk9HzoHURaieZ3fDEIVkjm7
-	fIqCg
-X-Received: by 2002:a05:620a:460e:b0:949:7792:1106 with SMTP id af79cd13be357-949ba823b70mr5211154385a.1.1795916486036;
-        Sat, 28 Nov 2026 17:41:26 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb4219c4sm2197453985a.41.2026.11.28.17.41.25
+        bh=nfUUQRHvRBYy8evvbW4bk9a9VnEsFUgZXfE/s5QPNWk=;
+        b=vxUtr8muOg3iwBPi42DGNBK/03mDIZsZQu3z2vTVVm4iJ9cHB5BkDRWYmP7Pe1tvDU
+         L1iocXfMpw5GdZK3TValz4Og77BQ3E9vAJx2uQWeZ81WxQS33dWZraUZt1TAGVMRIINk
+         QPxQelWjntp9w9S5RHA+DT9GNVhu5fcBX0hvGiGHcicLiAapRHLIPaNyqI4rupvkjWpb
+         f2+HCjxSuFLEromY58LRo4CvKaFr/tpYqDEFoNatU6LrAVtsJsHAsPaDSTD3ZgNF4gB8
+         m9uA6qZIF7sed9X4a3F35YfJU7Qcg/mrOejCkhlMUtOC3g4Wbk7azlmegK6+GtTnaxYs
+         TfIA==
+X-Gm-Message-State: APuU4Z+uxdQWI1M19GJ5lZjGfJHRWWQKCFqb68EabgsElHqV+V+++WSa
+	GbyLV3upgP6ov81crUU9N5J+Hms/oocSY36CGx4YLMpPeKsd1skcvM0emTqaowlv8A==
+X-Gm-Gg: AZFdTZf4RzO6zm/kTe8yQGr8sTuyuZLWyyOHyE8rCZbnzsZvYYSlfTlcE8MtEcdcbgj
+	ri9YyYC/JLznRfAc+RMBFw8szF8Gw6gVg61h6BEzdgRMtA9OXYpN6R7A7SXDhq6eIILYu7i/dV4
+	TVqXECkKv/Es3AYq5X3u2Wvm3wYuGFJDvYliwdaDDNLDdvxEwd9ZIGe23ALJmEwvNViZ23kIHaQ
+	53LW3tgTNu/kmIkXeEzqs8wk47SfcVJ5G5VIxkgFzWd8sUPt32edCzwOsTANgn4bqE9iYdapdpJ
+	6gkrerg4/de8OyIkwMl2mUq7clmDDmqnGDFU3Kx/tYkCaoWVR8BSYKKqZYD0XCbuM6mEkXjzWB8
+	6m6x6RqL5Y6N6KkJnKpUEyqV9UC6aJ77AOXHxPcV/b4J/WjwNbmdSgTwwtCwXtxzNSBA+bWVUwd
+	U7LJgLbvyu+T7x6jVGxlH6LThVFs2fcogLPqz3ajnYelO7LgzkaftzeBYpVvFhXuWx3f/CjR9fU
+	Ew2c0bW9Z951DBbpYLiyvUsuc7YqfK3lptAB4wIl/wniIUwXEr93PEZbg9rIVZisf6VOwmMlhZw
+	DUDAOzYlSbJaxjRHtWE/semPRREOXOZ2Jgy8WqXOW9cZACcla4dJWaV7Y5JO6mD+w2C0
+X-Received: by 2002:a05:693c:61cc:b0:386:98bf:c6c1 with SMTP id 5a478bee46e88-38698bfddfemr27288325eec.26.1795916931009;
+        Sat, 28 Nov 2026 17:48:51 -0800 (PST)
+Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm78104349eec.29.2026.11.28.17.48.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 17:41:25 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH] net: dcb: correct the enum values named in the dcbnl kernel-doc
-Date: Sun, 29 Nov 2026 04:41:23 +0300
-Message-ID: <20261129014123.57368-1-ndokutovich@gmail.com>
+        Sat, 28 Nov 2026 17:48:50 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	co+24977a105aa177de@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>
+Subject: [PATCH net] udp: unlink GSO segments before per-segment receive
+Date: Sat, 28 Nov 2026 18:48:48 -0700
+Message-ID: <20261129014848.3203646-1-xmei5@asu.edu>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -95,47 +102,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two kernel-doc blocks name members that do not exist in the enums they
-document:
+udp_queue_rcv_skb() and udpv6_queue_rcv_skb() split a GSO packet into
+segments and pass them on one by one, but each segment still points to
+the next one via skb->next.  If the receiver sends the skb back out (the
+GTP echo responder does), the transmit path sends the whole chain, and
+the loop then uses segments it no longer owns:
 
-- enum dcbnl_commands is documented with DCB_CMD_GBCN and DCB_CMD_SBCN.
-  The enum has DCB_CMD_BCN_GCFG and DCB_CMD_BCN_SCFG, and the
-  descriptions were swapped as well, "get" for the one and "set" for the
-  other.
-- enum dcb_general_attr_values is documented with DCB_ATTR_UNDEFINED.
-  That name belongs to enum dcbnl_attrs; this enum's only member is
-  DCB_ATTR_VALUE_UNDEFINED.
+  Oops: general protection fault, ... address 0xdffffc0000000021: ...
+  KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
+  RIP: 0010:__xfrm_policy_check2.constprop.0 (./include/net/xfrm.h:1311)
+  Call Trace:
+   <IRQ>
+   udpv6_queue_rcv_one_skb (./include/net/xfrm.h:1353 net/ipv6/udp.c:820)
+   udpv6_queue_rcv_skb (net/ipv6/udp.c:899 net/ipv6/udp.c:885)
+   udp6_unicast_rcv_skb (net/ipv6/udp.c:1037)
+   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+   ip6_input_finish (net/ipv6/ip6_input.c:538)
+   ip6_input (... net/ipv6/ip6_input.c:549)
+   ipv6_rcv (... net/ipv6/ip6_input.c:351)
+   __netif_receive_skb_one_core (net/core/dev.c:6451)
+   process_backlog (net/core/dev.c:6564 net/core/dev.c:6915)
+   __napi_poll (net/core/dev.c:8001)
+   net_rx_action (net/core/dev.c:8064 net/core/dev.c:8221)
+   handle_softirqs (kernel/softirq.c:669)
+   do_softirq.part.0 (kernel/softirq.c:569)
+   </IRQ>
+   ...
+   __local_bh_enable_ip (kernel/softirq.c:561 kernel/softirq.c:473)
+   __dev_queue_xmit (... net/core/dev.c:5135)
+   packet_sendmsg (net/packet/af_packet.c:3177 net/packet/af_packet.c:3209)
+   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
+   __sys_sendto (net/socket.c:2283)
+   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+Clear skb->next before passing each segment on, as the similar segment
+loops in ip_finish_output_gso() and ip6_finish_output_gso_slowpath_drop()
+already do.
+
+Cc: stable@vger.kernel.org
+Fixes: cf329aa42b66 ("udp: cope with UDP GRO packet misdirection")
+Reported-by: co+24977a105aa177de@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
 ---
- include/uapi/linux/dcbnl.h | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ net/ipv4/udp.c | 1 +
+ net/ipv6/udp.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/include/uapi/linux/dcbnl.h b/include/uapi/linux/dcbnl.h
-index 7e15214aa5dd..820cef1c1875 100644
---- a/include/uapi/linux/dcbnl.h
-+++ b/include/uapi/linux/dcbnl.h
-@@ -290,8 +290,9 @@ struct dcbmsg {
-  * @DCB_CMD_GCAP: request the DCB capabilities of the device
-  * @DCB_CMD_GNUMTCS: get the number of traffic classes currently supported
-  * @DCB_CMD_SNUMTCS: set the number of traffic classes
-- * @DCB_CMD_GBCN: set backward congestion notification configuration
-- * @DCB_CMD_SBCN: get backward congestion notification configuration.
-+ * @DCB_CMD_BCN_GCFG: request the backward congestion notification
-+ *                     configuration
-+ * @DCB_CMD_BCN_SCFG: set the backward congestion notification configuration
-  * @DCB_CMD_GAPP: get application protocol configuration
-  * @DCB_CMD_SAPP: set application protocol configuration
-  * @DCB_CMD_IEEE_SET: set IEEE 802.1Qaz configuration
-@@ -730,7 +731,7 @@ enum dcbnl_bcn_attrs{
- /**
-  * enum dcb_general_attr_values - general DCB attribute values
-  *
-- * @DCB_ATTR_UNDEFINED: value used to indicate an attribute is not supported
-+ * @DCB_ATTR_VALUE_UNDEFINED: value used to indicate an attribute is not supported
-  *
-  */
- enum dcb_general_attr_values {
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index 2e5562f353f8..a4cd085e3855 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -2476,6 +2476,7 @@ static int udp_queue_rcv_skb(struct sock *sk, struct sk_buff *skb)
+ 	__skb_push(skb, -skb_mac_offset(skb));
+ 	segs = udp_rcv_segment(sk, skb, true);
+ 	skb_list_walk_safe(segs, skb, next) {
++		skb_mark_not_on_list(skb);
+ 		__skb_pull(skb, skb_transport_offset(skb));
+ 
+ 		udp_post_segment_fix_csum(skb);
+diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
+index a6886a0432f9..fabd097f6a32 100644
+--- a/net/ipv6/udp.c
++++ b/net/ipv6/udp.c
+@@ -893,6 +893,7 @@ static int udpv6_queue_rcv_skb(struct sock *sk, struct sk_buff *skb)
+ 	__skb_push(skb, -skb_mac_offset(skb));
+ 	segs = udp_rcv_segment(sk, skb, false);
+ 	skb_list_walk_safe(segs, skb, next) {
++		skb_mark_not_on_list(skb);
+ 		__skb_pull(skb, skb_transport_offset(skb));
+ 
+ 		udp_post_segment_fix_csum(skb);
 -- 
 2.43.0
 
