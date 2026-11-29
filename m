@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948734;
-	b=UvPlNTlX/B/s7O0PvlMyfWAYcKnDKXku7PY8dBUT/GegZmTKjQTyg9xJyPqUx+cWAWCS
-	 0iof4x9B9y5HRggd9xkNd0pdqNn9A17MwYikG+45b+W2dNLiY+X20aOyWUnxPo6AXrUuD
-	 f12/jKZ257t25+s87Fb16R6BGhSuslrW8FGFBfNGQi0hdbQIOmActIgKmT3aL6uakTH/Q
-	 E8z1+oLCw5e1cMoKpdt3ZdTOgUxLgoLtEBM0LQUf/npxLaWIRaqp7tIZi+3Ek1AHLQ3BM
-	 yr2myWb/luffulSAqiqT5DuACQC3VcoWsEr6Cr8ZM2NDEDTGzTnkgL9BqkngpTqf7+w==
+	t=1795948738;
+	b=HADaKFJems4rv9Z5QfMh1c/Ec3YZPwKp8M7DOtt6wiz+PMvLPidjRUEU6V7Q2CwQe7dS
+	 zMjkadyD8wB9t//pwz5vfQYqNrEi5FLkhOQikrlEljB6DRO6tH0r1t892y4sWhzy9RLJM
+	 QbQViNURnjwgKLqKAO8FQ8xcAJaHoWfQ9lWXpwZVlwhiZgKNK4fYCDUIF9npsKVTPMT0L
+	 4sZDPEjpOvM9J2cAxIDgTxxA56pqMi+1SREnapaPw111lxvkwuvy6HrxSNzA0D5c3hs0G
+	 hdTg1K4n+sgrDeew2UQEy07qveMBJCbXRxnWArXWuenPa4FAcbHXidyMWmGW/KQA7XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948738;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7HH+jItqerRRZcIn//qfIfKRE7n1zZInSJFY3yZMylY=;
-	b=q2/5xsxDqLwY0FsNIDvdmJ+RiucAzIW3xxNPFICwUpwRYimBQrtVji0LPtSPmKb0k2mi
-	 9RCnWXHZlTcjCo62K6CZ0IeDvWWqKAQ/1rKCrr/a2721Guft4Yz/UG+U6es4/6CWJ4E/T
-	 s31dK+ToHbEMlLmgv8OyRsbnlF/KH3jPLWy8uxX2yX6jPerwcqemchDst8T5D+C+ZqeVZ
-	 QCF7k31C31288YY6GjFhJDD60ClG4jVGnWbOh+svOaWrYAcF0TwZ8yEFPG0O122VRN6+Q
-	 Xh3QMu/obX1UWjJ8SvHhSYa9O1BBNDq30HBVKJ4ze+JSHyDfzodnNO1H4WNzHi0y9hg==
+	bh=lcP03ov499QQmKXHvJXUyjVwp7YEkTe82RthMKzJJPQ=;
+	b=EsvHDTbXGC4z7aMNZbbQMSyXNfTq6hKKVuUiCR7qjIyaln+cNhpSpA3xgSVzK5vvHdao
+	 h6AvxIHvAyv22Tt4XOXUPzkQRzJHm5q95NvqKDqUsBFOAxrQfMqCjLctwOclde760Tyzr
+	 zzMQ2+LSEP1B4+Gd01lheUoHyyVe+YXWvOxj5jSYUgFk5wtTqOaylv6nKq9m095Nf3WVN
+	 +SsxJSsG6NEvss+aOm6PojlUsH01T0/iHlM/ptmX5hyqppLl3o8LboGRu55Qsoi2c0xZ7
+	 r2x0agWPtj39jo0lNePUnNci35Siw0iXPxnqcomkUXWEyz6Ufufq79G4m4zZ/MBLM3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSKCq9nY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDDh6o8g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45652606A323;
-	Sun, 29 Nov 2026 10:38:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D70606A327;
+	Sun, 29 Nov 2026 10:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSKCq9nY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6DC1F0089C;
-	Sun, 29 Nov 2026 10:38:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IDDh6o8g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0EBB1F000C1;
+	Sun, 29 Nov 2026 10:38:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948733;
-	bh=7HH+jItqerRRZcIn//qfIfKRE7n1zZInSJFY3yZMylY=;
+	s=k20260515; t=1795948737;
+	bh=lcP03ov499QQmKXHvJXUyjVwp7YEkTe82RthMKzJJPQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kSKCq9nYviJAgtG5Kopqa9VLpH/CjCIouARWN0OwLC1fMW2lQ5Aj9pMTTKPS43HkH
-	 S24XLgIbyyQv018q9dYBwivUx71O3nIKSrsaWzFAltcjBEsPy/mFilNGTCTJqrd5aM
-	 y8gFCCw5ULX6Bpv3LNr3uQFrOfGqiIHRwSxAzr+aYl7uX6MDUf8lMlVti9XB0VtR+m
-	 tpnEIoGaaula7KPWk2JxbyHo6zf3jkfzXQYaWnN2HY9uzoizFU0el3SeMv3vrbZz1W
-	 UmqW34FFgNBdFF0YLOOQzlV2Nz5XJMTYuOI59kKSmq+74DnOfa+/vl96ZkaJNeYFlt
-	 uvgh9xpmubVxg==
-Subject: Re: [PATCH net-next v5 08/14] selftests: dpll: add pin priority test
+	b=IDDh6o8g/KlmlzP46ZDVnkhUMjUj3HVV7qVXmpLUWzcgqCh8zIopJYmyCTrJ6XkAc
+	 Hd/gMgtLtsCJcVvQfHrRA3iwHhGT8duumTLC9qaNflD7UclpgD20UbiMdlLgzSfD0F
+	 uKoOQ7p3jbgUnj/bMYkn9dv1TniLeN75WVEd6tPjdIhP802D6pvrc8ZawC0dlXEeaA
+	 bmJWoP7o/lxBbbRLc5P6Vard08u5wmIEu3FJu5+3W1FdEmGOuyfqPGIO04VCQB0Ybk
+	 NN5W+ul8l6DOOne9+Utw/pcATaq8KQds8CVNhvoDV0kfNnEIHQpJY3XIb9pwoGWjvL
+	 8y/heGHan/yAQ==
+Subject:
+ Re: [PATCH net-next v5 12/14] selftests: dpll: add pin phase adjust test
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
@@ -49,10 +50,10 @@ Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
  arkadiusz.kubalewski@intel.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 29 Nov 2026 10:38:52 +0000
-Message-ID: <179594873230.3146.1439194847668718778@kernel.org>
-In-Reply-To: <20261125090522.3777494-9-poros@redhat.com>
-References: <20261125090522.3777494-9-poros@redhat.com>
+Date: Sun, 29 Nov 2026 10:38:56 +0000
+Message-ID: <179594873656.3146.399595190325088649@kernel.org>
+In-Reply-To: <20261125090522.3777494-13-poros@redhat.com>
+References: <20261125090522.3777494-13-poros@redhat.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,133 +73,129 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] In `tools/testing/selftests/drivers/dpll/dpll_features.sh`,
-  `test_pin_priority_get_set()` never checks that the starting priority…
-- [Low] `test_pin_priority_get_set()` in
-  `tools/testing/selftests/drivers/dpll/dpll_features.sh` reads the pin…
+- [Low] In test_pin_phase_adjust_set_get()
+  (tools/testing/selftests/drivers/dpll/dpll_features.sh), the branch…
+- [Low] In test_pin_phase_adjust_set_get()
+  (tools/testing/selftests/drivers/dpll/dpll_features.sh), the comment…
 
 --
 
-selftests: dpll: add pin priority test
+selftests: dpll: add pin phase adjust test
 
-This adds a test to dpll_features.sh that sets a new priority on a spare
-input pin, reads it back and restores the original value. The
-dpllsim_add_pin() helper gains an optional priority argument. The
-standard and stress devices now configure priorities for their input
-pins.
+This adds test_pin_phase_adjust_set_get() to dpll_features.sh. The test
+reads the phase adjust range and granularity a pin advertises, picks a
+different value, sets it, reads it back and restores the original value.
+It also adds dpll_pin_get_phase_adjust() and dpll_pin_set_phase_adjust()
+helpers to dpll_lib.sh.
 
 > diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> index 61ebfd9e71892..34e6b28ee224c 100755
+> index acaf61b36624c..ebcd0d09293b7 100755
 > --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
 > +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
 
 [ ... ]
 
-> @@ -130,6 +131,138 @@ pin_tune_spare()
->  	return 1
+> @@ -456,6 +457,149 @@ test_pin_state_transitions()
+>  	log_test "DPLL pin state transitions"
 >  }
 >  
-> +test_pin_priority_get_set()
+> +test_pin_phase_adjust_set_get()
 > +{
 
 [ ... ]
 
-> +	pin_tune_spare "DPLL pin priority set/get" || return
-> +
-> +	# A query that failed is not a pin without a priority.
-> +	if ! before=$(dpll_pin_get_prio "$DPLL_DEV_ID" "$PIN_TUNE_ID"); then
-> +		check_err 1 "pin $PIN_TUNE_ID query failed"
-> +		log_test "DPLL pin priority set/get"
+> +	# Pick a target inside the advertised range different from the
+> +	# current value and a multiple of the granularity.
+> +	min=$(jq -r '.["phase-adjust-min"] // empty' <<< "$json")
+> +	max=$(jq -r '.["phase-adjust-max"] // empty' <<< "$json")
+> +	gran=$(jq -r '.["phase-adjust-gran"] // empty' <<< "$json")
+> +	if [ -z "$min" ] || [ -z "$max" ]; then
+> +		dpll_log_test_skip_or_fail "DPLL pin phase-adjust set/get" \
+> +		    "no adjust range"
 > +		return
 > +	fi
-> +	if [ -z "$before" ]; then
-> +		dpll_log_test_skip_or_fail "DPLL pin priority set/get" \
-> +		    "prio not reported"
-> +		return
-> +	fi
-
-[Severity: Low]
-On the device the script creates, should before also be compared with
-the priority this patch configures?
-
-This patch makes dpllsim_add_standard_pins() write prio 0 to gnss0 and
-prio 1 to ext0. The dpllsim_setup_standard_device() comment documents
-that layout, and Documentation/driver-api/dpllsim.rst says "Every live
-transition starts from the configured values".
-
-Here, though, the only check on before is that it is not empty. The
-readback of target and the restore check that follow are both relative
-to before.
-
-Suppose dpllsim_pin_prio_store() stopped storing cfg_prio, or
-dpllsim_pin_reset() in drivers/dpll/dpllsim/dpll.c stopped doing this:
-
-	pin->prio = pin->cfg_prio;
-
-ext0 would then report the simulator default (DPLLSIM_DEFAULT_PIN_PRIO,
-128) instead of 1, and this test would still pass.
-
-No other selftest under tools/testing/selftests/drivers/dpll/ compares
-the reported prio with the layout either. As a result, nothing tests the
-initial priority on its way from configfs to netlink.
 
 [ ... ]
 
-> +	# The selection may have taken the pin since pin_tune_spare
-> +	# looked, as in the state test, and a priority that ranks lower
-> +	# could make the device leave it for another input.
-> +	case "$state" in
-> +	disconnected|selectable)
-> +		;;
-> +	*)
-> +		dpll_log_test_skip_or_fail "DPLL pin priority set/get" \
-> +		    "the input pin is not spare any more"
-> +		return
-> +		;;
-> +	esac
+> +	if [ -n "$DPLL_CREATED_DEVICE" ]; then
+> +		# The simulator is checked at the ends of its range. Shell
+> +		# division truncates towards zero, so round the bounds towards
+> +		# the inside of the range explicitly, which matters for
+> +		# negative ones.
+> +		[ -n "$gran" ] || gran=1
 
 [Severity: Low]
-Can this re-check see the case it describes on zl3073x in automatic
-mode?
+On the created device, should a missing phase-adjust-gran go through
+dpll_log_test_skip_or_fail(), as a missing phase-adjust, phase-adjust-min
+or phase-adjust-max already does, instead of being replaced with 1?
 
-In AUTO mode, zl3073x reports SELECTABLE for every input whose priority
-is not NONE, including the reference the channel is locked to. It never
-reports CONNECTED in that mode:
+dpllsim always advertises a granularity:
 
-drivers/dpll/zl3073x/dpll.c:zl3073x_dpll_input_pin_state_on_dpll_get() {
+drivers/dpll/dpllsim/dpll.c:dpllsim_pin_props() {
     ...
-	case ZL_DPLL_MODE_REFSEL_MODE_AUTO:
-		if (zl3073x_chan_ref_is_selectable(chan, ref))
-			*state = DPLL_PIN_STATE_SELECTABLE;
-		else
-			*state = DPLL_PIN_STATE_DISCONNECTED;
-		break;
+	prop->phase_gran = DPLLSIM_PHASE_ADJUST_GRAN;
     ...
 }
 
-The only place the live reference shows up is operstate. That is set to
-DPLL_PIN_OPERSTATE_ACTIVE in zl3073x_dpll_ref_operstate_get().
-pin_is_spare() checks operstate, but this re-check reads .state only.
+The core emits DPLL_A_PIN_PHASE_ADJUST_GRAN whenever phase_gran is
+non-zero. On the created device, a missing value can therefore only come
+from a regression in dpllsim, in the core or in the dpll tool's JSON
+output. The comment above dpll_log_test_skip_or_fail() in dpll_lib.sh says
+such a condition is a failure there:
 
-Several netlink calls run between pin_tune_spare() and this point: the
-prio query, the write-back of before, and the mode and state queries.
-Suppose the channel switches to PIN_TUNE_ID in that window. The check
-still passes, and the loop writes before + 1 or before + 2 to the live
-reference.
+# known, so a missing pin, attribute or capability on it can only mean a
+# failed query or broken tooling. Report such a condition as a failure
+# on the created device and as a skip on a device the user provided,
 
-Could that make the device switch to another qualified input until the
-restore runs?
+The commit message describes the fallback as intended ("Without it the
+target on the created device is computed with a granularity of 1"). That
+does not match the rule above.
 
-The state test's copy of this check limits it to ice in its comment
-("ice reports it connected then"). This comment reads as if it applied
-to any driver.
+DPLLSIM_PHASE_ADJUST_MAX is S32_MAX - S32_MAX % 100 = 2147483600, which is
+already a multiple of 100. With gran=1 the target is the same value and
+the core accepts it, so the test passes even when granularity reporting
+is broken.
 
-Would calling pin_tune_spare() again here, or also reading operstate,
-close the gap on zl3073x?
+The test also never submits a value that is off the granularity, so the
+core's granularity check is not exercised here.
 
-> +	candidates=("$((before + 1))" "$((before + 2))")
-> +	if [ "$mode" != automatic ] || [ "$state" = disconnected ]; then
-> +		candidates+=("$((before - 1))" 1 7)
+> +		target=$((max / gran * gran))
+> +		[ "$target" -gt "$max" ] && target=$((target - gran))
+> +		if [ "$target" = "$before" ]; then
+> +			target=$((min / gran * gran))
+> +			[ "$target" -lt "$min" ] && target=$((target + gran))
+> +		fi
+
+[Severity: Low]
+Can this min-end branch be reached on the created device? The comment
+above says "The simulator is checked at the ends of its range" and that
+the rounding "matters for negative ones". However, dpllsim_pin_reset()
+zeroes the phase adjust when the device goes live:
+
+drivers/dpll/dpllsim/dpll.c:dpllsim_pin_reset() {
+    ...
+	pin->phase_adjust = 0;
+}
+
+No earlier test in ALL_TESTS changes the phase adjust, so before is
+always 0 on the freshly created device. The first target is
+max / gran * gran = 2147483600. That never equals before, so the switch
+to min never happens.
+
+As a result, the min-end computation and its rounding for negative bounds
+are dead code here. A negative phase adjust is never set or read back.
+
+Would it make sense to exercise both ends, or to change the comment so it
+matches what is actually tested?
+
+> +	else
+> +		# On hardware the end of the range can be a large phase step,
+> +		# 2.1 ms on zl3073x, which the outputs see once the pin becomes
+> +		# the reference. Step by the granularity, or by 1 ns when the
+> +		# driver reports none, towards the inside of the range.
+> +		step=${gran:-1000}
+> +		target=$((before + step))
+> +		[ "$target" -gt "$max" ] && target=$((before - step))
 > +	fi
 
 [ ... ]
