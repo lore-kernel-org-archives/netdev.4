@@ -1,64 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795934078;
-	b=dycfErUNEx68iCQQnukE7wp65ZrRcj9eS60z63zknD45RcUbiPSW+a36Zku5Y5cVckNx
-	 CTB0EpmlkDlzg4mCd/qvAOmKbS/6cU9FpIgZuEfEMQZF1sa8lxcWjIhcvLpyS2Vh7wjcZ
-	 Yb6oGwQmP56nuvkNklrrr0CP4UVtrzb8B9W2pGzTrJ7KvlausmX7hkMgz+gLqUkistHe+
-	 jKC65GM5LucSfSzyTJAOmDU3s9gWkdqzhnnVJ1+tjd++QJgi8HRnX64NEvxCXb31lwbD8
-	 vfnhPha4MwXW6qUqmKPk+3Me/NPamxzyoW5nhryOKRb8P+j9q0Hg0bwqVfknmd/egNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795934078;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1XYOwiO7TcrrD4LYgk9hns6j5+6lZYu1NRvKXPgbvGg=;
-	b=IEkmruzZoK22/2GQmzfCLLZRUcy9kVb4JYiHqY2cUlWkJY0H7HFl8ir5Z7TjDk4aVOFS
-	 /muVDZQcMgVqMy6tK+AoduhoFGNCFNJbw9JTmMLTp3po5xGyHXSf1EEXmspvOpvvwLrqm
-	 YWOT0sMN7ezpfxlijvagd2sEYHYmlyKtaBkO+d2XdHAtiUTigtUT7d4piYw57ZHh6Evu4
-	 0EwftoRKdSNNAqO2bM+RZYcRKkbTLfatA2TE14JNxZ+/0JbwMeUWdwfM8L3l7POxGUA30
-	 0ZbskcymV4N4TOnQKXpDPcOoz4heSrVZg8G/AyGWMTpvLc3H6Z74ZFADp+BuBgOPLLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BX8/+x7q";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795934086;
+	b=PY/qeVeCb9525YHV+MVlcq4q+lADlC7b0s/m1W+OcrCEaMILzHgrCC+9/qT0kIx6b/7d
+	 9GXiwo/ojtdbl9fHfvlPg3pi79qFLlKUEcMoG3wRggWAOWshDuX9xRZeEviK/lzOmjzsT
+	 zouJG3TT3zU0gv1bDBCBUb0WYB5yyLpgGsLmAO6WZZW/mee5JU41DTSdxZ38XalGgpclb
+	 YYJopH0TxIQIfmYLagkvTeUspm7WdqAUflGHgDQO3D7JcEbwmiRoqkSbw4CKk7yvRznoI
+	 DsU1+hyyDyuDzdCndyXyCegVh0fWNIte0KY1HXMRf1Ys+Lez/cfgc/fyK6rj1y8q9FQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795934086;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FewuhQNnW1rZs9xbz9klrbw773IZ6tNt8VcdSnpnlgs=;
+	b=S9cAXIkL+nJDkOwDJKwZFXtntDjgbkNqV5QgpHGOudAwh8kWmPh9+It/wRf1Hr9ma4Qz
+	 ap+i7Jf6lv02XLUVuQoOIb1Q4cnERU5AdYBgTXTjspJyzsE82CvHgKuwF+y2M82N+wPfc
+	 c1PGbZqr4Bys/eLmpug89ZJBcCvMUO8UyH3gnN53+kAh73J9wMlIPPUdIF96ZkL5qjj98
+	 U/6CB3Mb175JZGFJLaoww2dDdF0L7cXkt7tuxNmGyv6Bs6NkN/NTIF6gAZ7l4xL/z+3p8
+	 AfkQc6W05k+UD5tVsZqaC/ZvXhY4qnFpw7oKrH2zzyToiDfqSI0YfO4GN/9geQsy6AA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="Bw/C+fJv";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.19
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010019.outbound.protection.outlook.com [52.103.43.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EED606A326;
-	Sun, 29 Nov 2026 06:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656A9606A323
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 06:34:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 656A9606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BX8/+x7q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7501F000C1;
-	Sun, 29 Nov 2026 06:34:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795934077;
-	bh=1XYOwiO7TcrrD4LYgk9hns6j5+6lZYu1NRvKXPgbvGg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BX8/+x7qXwnBvDSOsltdmFnpTStbLsgehfJQtABkeN7Xby6cEqJyntWqwNt7kV4iP
-	 yMebdEn3JLzZ74DMeT2kCFa9PP4U/b8uocOZeUOjkp19JHFnYaJlbU+71MfQEg/NQH
-	 lnfDekorcuilvaGVID9L588AYdKe81JqITFnyBDqElgrj7Rb01DSintsFpvKDp+owA
-	 BXklXhNk7FcAEmMDorZyWbayiz2gpIu8gb3Demf/KkBtiuYqIREHLgR2aapGc6Dw19
-	 P3oz69HVabNYJF4qsgT5ueiH6RP59KTMy6miiYr3dGZc8B/PaALj3Q7TJREacRM11V
-	 0zVEdivbcAahQ==
-Subject: Re: [PATCH net v2] net: stmmac: retry a failed RX refill from a timer
-From: netdev-bot+sashiko@kernel.org
-To: Anandu.Padinhare@electrifex.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
- rmk+kernel@armlinux.org.uk, cfsworks@gmail.com, nb@tipi-net.de,
- david.wu@rock-chips.com, stable@vger.kernel.org
-Date: Sun, 29 Nov 2026 06:34:35 +0000
-Message-ID: <179593407568.3146.3078773695061553580@kernel.org>
-In-Reply-To: <MA0PR01MB92174ED1110DC61766D591C4FD432@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-References: <MA0PR01MB92174ED1110DC61766D591C4FD432@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-X-sashiko-severity: High
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=Bw/C+fJv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GkiRBShOuZR0jbUKPMyY2HUcOF6TL6GkoulYALXWg1609d+/PN6p6LBYRXqvENx5BqtxMuJWgWndNuY+I/S77wdkByodTCpmS7IZM8JoLOalHfMu/+ACZC6e1Ku4Pt//YGFQWNJvddBzOv8GRfOWj6e3tXurXOlM1RhcIZx+QmmFlXDhdL+OSziVUO9onMWGQ2zNLA0nChtEqh1nhWHURNeyVVTZIuBQl13sFrEn36NthwVomLXl1zHs8euWtahSjbes22wzsMX2jch9p1xW1rEzgZX8mLo1kISHTm0RwAxOjHWLQQjmyOm5eA2/cmHDGu+dMIMjkVGKShWpdTgspg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FewuhQNnW1rZs9xbz9klrbw773IZ6tNt8VcdSnpnlgs=;
+ b=vLCO4Ot4BHyqzuaIEY4u9xV+9c/Z8Yrn8so4sk7JAZknZ+7VTBeZLS+44ounypfs7ezoFELYYfSX8PW/yu1FynrdN/cP27TjY0iqn5OgzAKN/UWrHxv7qKoaDm+G6IhFUjBinhD6Rbr+ZCp9Z+ZPp7OKMRyra0sJNp76zkHfMqs3e2Lw2nbCtYfzpeMqzE1EXHQHxGffmxUoHyADjLQKuJsOH8LTq0kGNil37EUmIv4RXbd3XoxV759XcNIrDnN34WpJAGRRSUfSrJd9SV8091oDHcQgkOK9dlxJS2u7n2B/6Cx5RgPLxRWbAsz6WSjvIJktzIgF8X3w0nrHoAcB2g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FewuhQNnW1rZs9xbz9klrbw773IZ6tNt8VcdSnpnlgs=;
+ b=Bw/C+fJvKfoGmF7XrOWBnV0XE2Bgi3u/f23rHZywhkLDYPRNA+oyJy1vAQOVGofpEsAA0qFovchJR907P4d+nwEKnqvUQaT24YO6CDXw9qIaPUEn7Ku1oMWuqvyvkrEaP2pUi5f4coAS/QrxzhIssLteR8q8gscc+XhYXvY3QY6+jwCK9optVhcAUyKNwF74zQfpjy7jBIXELtjopoLLF/ZfUGYyWDRCz8LlXJO6Yx/HYqmYB8JPSGocu+l3G6eB6X94MLO/yIzAuXRNLOhNo5ORdGxL6YuybE6nqC2+Q2H6cIYReqM6s7aW7Gyt3jykQzpgRUVJDWsLtRnMRDuuMw==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OSCPR01MB12914.jpnprd01.prod.outlook.com (2603:1096:604:33a::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 06:34:43 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%4]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 06:34:42 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH net 2/2] vsock/test: add stream MSG_WAITALL receive timeout
+	 test
+Message-ID:
+ <OS3PR01MB10251E7062350DB14CC65CD84E74F2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>
+Cc: "Ruide Cao" <caoruide123@gmail.com>, "Ren Wei" <weir@nebusec.ai>, 
+	"Stefano Garzarella" <sgarzare@redhat.com>
+In-Reply-To: <503c1d5538f5b41f8eda756f5ea4491f0bd44518.1795591531.git.caoruide123@gmail.com>
+References: <503c1d5538f5b41f8eda756f5ea4491f0bd44518.1795591531.git.caoruide123@gmail.com>
+Date: Sun, 29 Nov 2026 06:34:37 +0000
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TP0P295CA0028.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:5::8)
+ To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <b7fbf5a8-976a-49cd-b373-17830078e6d4@milk.local>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,163 +95,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OSCPR01MB12914:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9690f019-70e3-4968-0eef-08df4de2da1c
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|15080799012|5072599009|24121999003|22091999003|6090799003|23021999003|25010399006|25031999004|19110799012|8060799015|24021099003|55001999006|51005399006|3412199025|440099028|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?REw0WVArMzN0QWNRbERNWTJ5YitzQjdSSHdEYzZtVk1XaHY5WlVYVkpkNHZo?=
+ =?utf-8?B?QWhKZFhSUnBUUzB3UEVCZXNCV0VVYW9TMWFEUzgzYWFIMkRCRHNFQmlPTFNl?=
+ =?utf-8?B?ZXIzZEFjNHRXYld4eStUd1VuMC9rRittcUxER2E2bGFhRk1RQmQ1Y2lOcXZZ?=
+ =?utf-8?B?ZHMwS2lpNnpGdUJkYUZJY2dsY3lQem95ckQ1VXg2VlpDU3ZCaFhyNGF6TS9I?=
+ =?utf-8?B?MUhZSWhlcmE5WmpmR0xISXc4NEJYeGpmZTd6TmZvbTYyWGY4VHNQOXpRRzcx?=
+ =?utf-8?B?Z09hcitBMGFORWU1RXI0ZHRIQ3RDS29CenJPb3oyT2p0VzRBU0FEb0p2MkIw?=
+ =?utf-8?B?eFJSdDJBN2tUSjE2MFZGQnVrc2VyZlZDbzAxMFdVdmI4R1FBS045eUtpamIy?=
+ =?utf-8?B?ekFNd3dxd2lMSlJydGRiZzdnTCtubk4rYmNlaWl6TnZSQ0E2azVsdVRnQjNh?=
+ =?utf-8?B?L0lRMUE4d2JYQ1dSQWdYL2ZDclFwOWZMRnJ4TDF5b0hoTGlSZU1jWVEyZTY0?=
+ =?utf-8?B?eDN6U0xQaytQWGFLcjM4SnZwM3BGMUdDR1Z6ZnhXb29vQUNQUHlKWjcvQ1Z6?=
+ =?utf-8?B?ZFdKUDZuWG9WS01NVFhUUEpUd3h2MDhPS0Z2RC9kR0dUUDZRZWhXeDZwUStU?=
+ =?utf-8?B?U3VvSWZKTWlPTWlVaVFtZnpzcXI4UkpDY05UTUxPUTR3eE5KTmplZjhRNzNz?=
+ =?utf-8?B?MlFMWHVCRWtGWWdpQTlSREVWeENCeUhyZDNmVkRKQXYxSWh5c0x5UEdMVmNS?=
+ =?utf-8?B?Y05OTTJoMFROUjJjendxRHZlVDU2Q2dVSExHeVlaVW9DZkxRdEJKU2lSTkdz?=
+ =?utf-8?B?anhOUzFITVBieGFBNElrTWFveVRuWWMxK3kzN0RIREdJWnpNM1g4SjNHU25H?=
+ =?utf-8?B?anNwUXBFL0ZuQmxuWTk3SnYzVXNBOWVka0dJSER0L1lzZzQ4eTlMNS9kS2Ji?=
+ =?utf-8?B?RTkyeUI3amJybVVidEpzTzBQdmQ0OEFFenFFbkMxbmRJMy9zM3dQVlZIVFho?=
+ =?utf-8?B?RTAxWnEzTHJseW0vVUpsT2NEeGRNb1VESVZaMU8ybUVBN20rTUZkenprcVJk?=
+ =?utf-8?B?dTUzaGwxYlFaczVKSWZMOGVlMzdPT1gzK1NxWVlxNStKZGFKOUxPVElyQUFD?=
+ =?utf-8?B?dnZzU1Y2TXUvZjlwbmoveHJCNHlqdmxhQVZnRzNEaEVvZG1QQW5uelZodmVJ?=
+ =?utf-8?B?ZjVtbDBIa1JRcS9zTVhyYnVtTzhDdURERDg0L3JybU94Rm9FUkpYNUM4eHl2?=
+ =?utf-8?B?Z2M0eFovM1I1dUkrRXRZUHNINFRZVWVNQ0pzbVpwb2lhTHlXelg5RnNJYyt4?=
+ =?utf-8?B?RTFiYVhmM2o2L1pLQmNJSW9nYUFVUE45aVQrdW1oOWQvZFpybTEvVE9ldHhr?=
+ =?utf-8?B?Q3EwQkpPazJEdmErVHFhdTlGYVBPQ1ROd0w1OUJNbHdQS2JPMDBpb25zbG9t?=
+ =?utf-8?B?RTUraE9LSDRSYTNDMGhBVDEzOStTRHFUWkhNMzh4NUtwWVNjWXMwS01Zbmc4?=
+ =?utf-8?Q?S2XNAY=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dklMbGZtQTRTOEpuSGdKTFlRNzBqb0VNdytRWFc5dStjUlM5MEtmaDAwNVFh?=
+ =?utf-8?B?QkVrZmcrZDFkNTRuSnh1QkJnQ1pDSEtydGhkZ0Jwa3dpNkp6VGRnY1NvdVV5?=
+ =?utf-8?B?bTZqNks1dmhnTVVUZFlRdDc5WEhkMXA3eTBURmlweURhOXAyNWtEaEE0Q3ZL?=
+ =?utf-8?B?VDBoMjRyVzBuNTN6SWlVQWhZQkRnTndzalppQWNDZSs0cjN4MW91L2xjRVVV?=
+ =?utf-8?B?OTZmSCtTM1RBZHczK0pPYUs5cXBMbUJWdEpHNFg4bWJGb0RvcDF1RUJXMmhN?=
+ =?utf-8?B?RjRKWFJ6bythamkzcUY1SVoyQjllckw0V01seTl3MUx0emdQVGdCUEJyc2dP?=
+ =?utf-8?B?bTVDT09qMHBZNVhaTDIrRkJxakZMVk1vdWVLZDVmeXh3eTh1Vi9QdE5vK1M3?=
+ =?utf-8?B?R1o1d2NEM292dCtYZ0hMNmxnSUwzRlJDc05IWHYwVG9DZU96N3lqRHk5Yks2?=
+ =?utf-8?B?THRWK1U4VlUxMlVvOWE0VFFoaTBxVnUvVmxqeGNPVTZHT1l0WS9pNGhWU29Q?=
+ =?utf-8?B?OW50RVlNYmdEZEQrTVBpU0Z0ZVZNakYrN1drdXh3U2dUMXREbGp2YW5iSk9K?=
+ =?utf-8?B?Sy9mbENDd0xhQ3YvRjlLSVFrU0JjdXNCUWNKUlpEeVVaOGhKRVR5Qk5ReWQz?=
+ =?utf-8?B?QlU4NnZ6WU5aWDM4TjZHVUJPQWp6bGRkNEVwSlZTaGJXN2hqMEhzMjRtY1Ey?=
+ =?utf-8?B?aFRmUlVkNHhBYkVYRXV0dS9jbEo0Si9UeVZMU2dTVU5mVERtVDZ0VkpCVy8z?=
+ =?utf-8?B?T3Z0SjJNQnpLTk93cVRNMjZibDBUV3VtMjVoM0lHMkFTYmxWbVlBMVg3bW1K?=
+ =?utf-8?B?SU8zSzZ4cEFEbmZ1cWRXcXFWQiswcXRNcTFEbitSUkNuVGJyaUtNcmhUcWo1?=
+ =?utf-8?B?ZFdBQks1QjQzOUhraVFkVkR6dzA1ZmhBbis1WHFxMXB4R09sZ1BkWkJqdTRN?=
+ =?utf-8?B?SGE4S0lKMnd4dmJzdVZFL3lNL2NaSW4zeW94ZVNRd2l3R1RscGYxN3NKTVR6?=
+ =?utf-8?B?VGRLcWlxZmtuSFVFclMzM1hiMllSMDA2YllEWXlPUjBJempZV1czRStlRTFa?=
+ =?utf-8?B?bDNSQUFSYUZwcW95czgzU3g1UHZ3alU5QkF6SGw5a2puUjVzZDIxRVl5ZEsz?=
+ =?utf-8?B?YjY5bUNPZ1BLT284QnFkcVgxZ2k2MkRlbjkzd2VGMThlWFFEWGlJeUtLOWZi?=
+ =?utf-8?B?UjhWYWxHdmhMUm9uTlZLVXBia3pUVlRzZ0UyQkpZWi8xak9peGMzRVUyKzhs?=
+ =?utf-8?B?aWNITDdyMXFDZEcvbGNvL1BFcnowK0RaZjBtYk1YSDhJZFR3NUFxMGp0T05V?=
+ =?utf-8?B?eHJSRHlHL21jQWk5S050dUJ1cmQwbHhSYThkai94c0t2NVVHTmdPZFhqUEl4?=
+ =?utf-8?B?bENCSGx3dWRoTW5pY2VTbE9kWFZUTE8zU1dwZGxzRGxlL2l6M2ZvY0Y4bFc2?=
+ =?utf-8?B?V0w4NGFUQ0lmbVMxMzl4dWdncWJNTVZGTlRFbnlOWlN3ajR6aHJFdjZnTWh5?=
+ =?utf-8?B?S0NsbXorYkRrMG9SYkxEUm5TQVhEMGxHSUtIMFdWOHNuMUxNMC8ybUlSQW1t?=
+ =?utf-8?B?cjd3OWlxUFkvYys3NS9DK1JCWDUxMThSWGdqb2s4M09SUG5yV2tYMXZCd0tm?=
+ =?utf-8?B?SzRvaVNoTTJpTU5MSFhVb2JjY29rTmNRQzRQNEpobUdZdzUrcWc4Sm5aY3p2?=
+ =?utf-8?B?M0RGQ2EwZGgzWlFQR3NMWmlrYUtralhuMkptWUg5TlBQbnhHSUFkdUxrdEk3?=
+ =?utf-8?B?RVRJR0l0U2tPcXpvTC9mN2l5MVEzb05iTEpidURRb3pObzc4SnhMRkowb2Jr?=
+ =?utf-8?B?K0YzWTVNRlF4ZEh4ZnJVMC9BSEZLTGdoc1Z6NTJZbVBNck1EQjMvU2trQkpi?=
+ =?utf-8?Q?Drwtl2yWsa/oW?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9690f019-70e3-4968-0eef-08df4de2da1c
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 06:34:42.8870
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB12914
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+> +	if (read_ns >= 2ULL * NSEC_PER_SEC * RCVTIMEO_TIMEOUT_SEC) {
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+What if the sender gets delayed?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+800ms is the requested sleep, not a guarantee that the sender gets
+scheduled in 800ms.
 
-- [High] The new full-budget return in stmmac_rx() can leave RX dead in
-  the tc block offload path, which is the failure this patch is meant to…
+Say the first byte arrives at 0.8s and the second gets delayed by
+300ms. The broken kernel times out at 1.8s with one byte read, and
+the test happily passes :(
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but resume hands
-  RX descriptors without valid buffer addresses back to the DMA, and the…
-
---
-
-net: stmmac: retry a failed RX refill from a timer
-
-The patch adds a per-channel timer to stmmac. The timer schedules RX NAPI
-when a page_pool refill failure leaves too few RX descriptors with the DMA.
-stmmac_rx() now also returns the full budget when it stopped at the
-descriptor before dirty_rx and the refill then succeeded. That way NAPI
-polls again instead of waiting for an RX interrupt.
-
-Link: https://lore.kernel.org/netdev/20260331195927.3353cc6d@kernel.org/
-Link: https://lore.kernel.org/netdev/20260402174049.0ac088cc@kernel.org/
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index a685ce4638f61..bd0badb90bc8a 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -328,8 +361,17 @@ static void stmmac_enable_all_queues(struct stmmac_priv *priv)
->  			continue;
->  		}
->  
-> -		if (queue < rx_queues_cnt)
-> +		if (queue < rx_queues_cnt) {
-> +			/* Disabling the queues cancelled any pending refill
-> +			 * retry, but the ring may have been kept as it was.
-> +			 * Check it while no poll can run.
-> +			 */
-> +			bool refill = stmmac_rx_refill_needed(priv, queue);
-> +
->  			napi_enable(&ch->rx_napi);
-> +			if (refill)
-> +				stmmac_rx_refill_timer_arm(ch);
-> +		}
->  		if (queue < tx_queues_cnt)
->  			napi_enable(&ch->tx_napi);
->  	}
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the new check here can't
-catch it. On resume, can the RX DMA get descriptors that have no valid
-buffer address?
-
-stmmac_resume() calls stmmac_reset_queues_param(), and
-stmmac_reset_rx_queue() does:
-
-	rx_q->cur_rx = 0;
-	rx_q->dirty_rx = 0;
-
-It then calls stmmac_clear_descriptors(). stmmac_clear_rx_descriptors()
-runs stmmac_init_rx_desc() on every slot without checking
-buf_pool[i].page.
-
-On dwmac4, dwmac4_rd_init_rx_desc() only calls dwmac4_set_rx_owner(). That
-ORs OWN and BUFFER1_VALID into des3 and leaves des0/des1 unchanged.
-
-Suppose an earlier stmmac_rx_refill() stopped on a page_pool allocation
-failure. The slots after it were already consumed: buf->page is NULL, and
-des0/des1 still hold write-back data (for example the VLAN tag that
-dwmac4_wrback_get_rx_vlan_tci() reads from des0).
-
-After resume the DMA owns those descriptors. Could it write received
-frames to an address built from those stale write-back words?
-
-Resume reset the indices, so stmmac_rx_refill_needed() sees
-CIRC_SPACE(0, 0, size) = size - 1 here and never arms the refill timer.
-
-The notes below the --- line list "resume after a failed refill" as not
-changed. Is a separate fix planned for it?
-
-[ ... ]
-
-> @@ -6146,6 +6195,13 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
->  	priv->xstats.rx_dropped += rx_dropped;
->  	priv->xstats.rx_errors += rx_errors;
->  
-> +	/* A frame may be waiting in the descriptor we stopped at. If the
-> +	 * refill freed it, poll again rather than wait for an interrupt
-> +	 * that already fired. If not, the refill timer polls again.
-> +	 */
-> +	if (unlikely(at_dirty) && !stmmac_rx_refill_needed(priv, queue))
-> +		return limit;
-> +
->  	return count;
->  }
-
-[Severity: High]
-Can this full-budget return leave the RX DMA interrupt masked for good
-on the tc block offload path?
-
-stmmac_napi_check() masks the channel's RX DMA interrupt before it
-schedules rx_napi:
-
-	if (napi_schedule_prep(rx_napi)) {
-		spin_lock_irqsave(&ch->lock, flags);
-		stmmac_disable_dma_irq(priv, priv->ioaddr, chan, 1, 0);
-		spin_unlock_irqrestore(&ch->lock, flags);
-		__napi_schedule(rx_napi);
-	}
-
-Only stmmac_napi_poll_rx() unmasks it, and only when work_done < budget
-and napi_complete_done() succeeds.
-
-With this change, stmmac_rx() returns limit even when count < limit. If a
-napi_disable() is pending at that point, __napi_poll() completes NAPI
-itself:
-
-	if (unlikely(napi_disable_pending(n))) {
-		napi_complete(n);
-		return work;
-	}
-
-so the driver's unmask never runs.
-
-stmmac_setup_tc_block_cb() (cls_u32 / flower offload) calls
-__stmmac_disable_all_queues() and then stmmac_enable_all_queues(). Neither
-unmasks the DMA interrupt or reinitialises the ring.
-
-The new check in stmmac_enable_all_queues() arms the timer only when
-stmmac_rx_refill_needed() is true. This full-budget return only happens
-when it is false, and the ring indices don't change in between. After
-napi_enable() there is no pending timer and no scheduled poll, and the RX
-interrupt is still masked.
-
-Before this patch, a 64-entry ring (DMA_MIN_RX_SIZE) with the default NAPI
-weight of 64 could return at most 63, so every poll completed and
-unmasked the interrupt. The notes below the --- line report 400 of 851
-polls returning the full budget with a 64-entry ring. With larger rings
-the same thing now also happens after an allocation failure followed by a
-successful refill, which is the case this patch is meant to fix.
-
-The notes say a separate fix will follow, but that text won't reach git,
-and the patch is tagged for stable. Could the fix be part of this patch?
-For example, always call napi_schedule(&ch->rx_napi), or arm the refill
-timer, after napi_enable() in stmmac_enable_all_queues() or
-stmmac_setup_tc_block_cb().
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/MA0PR01MB92174ED1110DC61766D591C4FD432%40MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
