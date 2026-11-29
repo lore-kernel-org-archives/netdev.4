@@ -1,98 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795928768;
-	b=y+FtkXqixivXn35kW/q7iy2m70sSQbgRlVIfO7NGl7pBDuW+7W0s/crNEdLtrCiXdoCa
-	 wr5nPyE36QtBwlH79A9WIqK4qRZagX1E41JK3HxOf4KXuwV+ZcMCtrUnes/FHt9nxcJwg
-	 +dXDUdqCemiDxlmnNtGPSu7jdqoFlb1AkNO8JNfv6MWh9ge3+XT47jqJ8CAhiDN//shsE
-	 q6R3auP53Rb+SsEWcktXng5MXRBOP2XeVhSs69RHpPjkBxuKVJtWv7zDf70URiTWqxa6H
-	 ILSY5xXvjYUNUyN2Kgg5cQKCOzgHIF/aUV2kUqfki46s1OlBON0untHJk+Tk8oYHVvA==
+	t=1795929397;
+	b=0b4A9IdFcHdGUPOuajD/rltu0WqfYRA6JzRxJacwcp9yX/JRTF91nzm35Wd7Sfap6IuE
+	 pk13LRX8uEWKW4frGVDPtTXDqdFRsQO4ZLGVbKz2I18QC60VXqgaxIqnj3RoWdv0basy5
+	 QOyHx3sbCPa+Vp7LOmHk3dbQwHo6iX+ePKaJmvYmYFF9H0csI5WN2CQiwg9wqQGG95xEf
+	 ZOtEgj5ZlEzi0IHerfN/uHR6G8Joy9atU0z+BPj4TxgwDPyKKo9N1aNmfbodW/knc6luQ
+	 ShkBFInEQH9HISIdLA3zGph1I4SC+qMPVzVJOCJam04tOlp+fa4LycnJc+ad5sYjIFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795928768;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929397;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
-	b=oFfjjBYDsi0ghoI1Z0HrCEfulR25XScCtfK28cwwrTKUleAT7zqDzbI6ddX/Gpw5gdnC
-	 bTwKa4SG014rK+hoSUTIVwgzJoe81wdDUJ9MOQW4lFcGRBUio/yk5YABCQqQfh7iYCRkP
-	 gM1QUXIc8PX8DIN1sGv47fWzuaQCHRpQlArKqzunlcppC07SpbZT/Dd+Bm+IpSkfsdY2s
-	 cDf/pVNkJkSiOdLUOq8JZSN+yRdJbEwgA36cl1YtlcfgurrFrfTKMoHZ8dXKpozI5lQ2w
-	 9qmRdEs/l4Pbik+uUL+XUgLyHRTT64eaZuZWtsVopmzDnvb52xaTCGvdt0MZBTWrf4w==
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
+	b=IS6fCCbcFt1aTuUj7MAvE+DAOGa3TD6cg0ria7HF4XH1skjBhxkB79utxmwOx7LjVwlG
+	 hkTmS27VczIfptHQj8Jwt0ORddtzt/DAKchaiO99ux5VMgBsZbWG0LxqH3zUcAe3V8pS3
+	 1QuORWvZTEwqfewFtoOiCs6Z05EawnSQLI6Ddm81BBFCQNcWO/kFMV4X2Ylh7FFGvoEl2
+	 uxEfm+i7SQGTkVQm60jM/IAYuccSQLArmnQMqfHPWe4m6T0MBoXD6EvOWWgPUaimkzEdD
+	 FiReCKuKll02Ctqqt3onHQnxbyu4t1zSmVpF5pjAE+b4W5w0Uo2Nd0W2JfdGJYrOvIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS3DBnAX;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mGWt0Be+;
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FF4606A324
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 05:06:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5FF4606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0C4606A325
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 05:16:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D0C4606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS3DBnAX
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f04244c3d0so73170325ad.3
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 21:06:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mGWt0Be+
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4fb5d96b3so141950987b3.1
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 21:16:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795928767; x=1796533567; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
-        b=MS3DBnAXxNkEbW++9/cMoRgXs0lV3/pYBBaw8RO43qye1fBpM235FWCxBGfEmWe4LW
-         jsZ6sMrL6rdHQRRNKRWnBWfUYNr5piwbr7zGzR/rljLRAzD6wJMss14e+L9Fm6PoqdI3
-         jKY39ihrbNcZri0/b1KB6LkYxecqkZ9yuwFq7oisHCpFpdWUjSJ+6NKN+TDO0jkEqLwu
-         wbS38OeCDeMuL2u/or86FqevXSrnvEigzrqbQ2Wpt6pcsDmSfFX/tolfePe+V5Lgocvn
-         bUt4XrnozY/TeGbP4w7Deh5M7t5ZWaEMGkmG9xP6UQ+tlesLD5y52BfZjGMS+sVjU+qh
-         EpWQ==
+        d=chrisdown.name; s=google; t=1795929395; x=1796534195; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
+        b=mGWt0Be+ah338qt/qOVZAmCzV4dx2CZtYtMAP0/Uvp1F5hgWzVtZD/24mjrYMKWGMb
+         6Sh3zILXEm75LJkwU0pfA2RGfqWCJMe30lW2adRCY6ep/F3K+aeMb0B6FROX/wZoTqMm
+         mwLL8ITpuALmwjpmFfwuBRSO85rSb8VEV/quI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795928767; x=1796533567;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
-        b=A+nNY1f7i8/N4HFUga7zvUBcotWe3Job+TRPRnNuNksuyf75Gw79ZBr0yLipms8dRI
-         g3YE3ClAj9ShAxtDtYcMQou7q7aoO10NQ62X3KALXRR+zPXfbFe5xirhB9bDOsXuaELn
-         jA/xlbkvo2jXxwxIjM3hDoJ1o+d9IoqTqscpFMGZlpk8kfFOMBwGIDIljq0YQZZHJ1Lc
-         ZNwzeJ8/NJwyztuwShWmhEDB0THmMhfUOEGNFrw+pGKVjsC1abj4XQITBiClpTXv6XWL
-         UiHMdi5REO6aCFD2DHPauZmktbP/EHIKhqrzOHZwGz8f2yEP2mArPfFNmFlQ6a8Ht2Jf
-         Qg/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFbnR9MAawsJL3VN5p4n9uR5BqrQBIr4gN4u5QdHL3OTJ+T2GaxI5WRlTn6TbAOgn7SaDxcN3k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BxYTiIQs4aCqd0qeAdYm4Fazjg7JBjXVjCzfDusVi+tX0NjXH
-	CVf6guu+oCqyOxMj6OOgd53w10MJYmEp1I7gpOsHSaMfF14nNV7oMbJm
-X-Gm-Gg: AZFdTZc9Hub4Nj6djWEZM2SF55hjPhBt2atv99XehRkQgmVizBnHIRclD39NP1fQyUk
-	6MDM01Ot0rw+fh+jWTPhcpSOIT1MoxWUxihqf/XswrCCMDjqxc+isEX/dnObKHdEbapAtcQWNkj
-	v3ygRzer9NNsIpdETLpHt4MP4+KT4aZ5UqirsZlpCiGdDitAKXTChCBrd4LPa+//f980XOQjUf/
-	q/6kz8IrnayN2mLSwDVpuF16tA7YKzEl2rDTa/CG1pQlB5DjDah41yLuToLXvGYTQ3md8kPKNxj
-	cz+O+4dpjPqxkxzACXU4pCRYTNknqztttRQnCKKW+Q+U5I0Fy5XhRiLvJ5ouOHwYu64sBTT5KF0
-	HKvQF9JkJ0d7KuS7x4e5pabmUPvsg/vieiymjHLa3TK9VIFGA0QxfWHHvDKynqJvreMivMcZkRF
-	PraV7B48aJVt9jje8OhqVHKeLCpK5YICxdlJbZBrbgXzQBBIO8luQsIBgkTV1zHqta4sxoVm4rK
-	HNYpekPwlHqD4SR1OioicFbWYSyc7+PVGifQrOoOGbCYCcfpWafUsOfWPSDQb+fgdniCmtod3eO
-	nIEQImuypLxXh5g5EuoMSOJihP8VN04=
-X-Received: by 2002:a17:903:1c2:b0:2f0:5bc6:6bc8 with SMTP id d9443c01a7336-2f05bc66da3mr280864505ad.25.1795928766960;
-        Sat, 28 Nov 2026 21:06:06 -0800 (PST)
-Received: from phi.nguyendp ([116.86.30.120])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f15663fsm143032385ad.76.2026.11.28.21.06.03
+        d=1e100.net; s=20260707; t=1795929395; x=1796534195;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
+        b=IZ5SkFoMf0P1eeM1qTUyTrXWYj2jYQAJ/Mt7uSFBCjtb09QA67I7e4Yf8a6HfqvD4z
+         2aUeeK54z8CKXdjulHvJM9Z8i58WIocSkvhhMuKR25SqFzpShJVXhE1Gi9wGFGxLx99U
+         UcpDlfa1YIWt0QgdsEakHOTBNhvt5gD21KoKLaPwgpayIABGWxmLqJYkxVYvZ4bAyyYM
+         p679b16eTUq/VhIq+vfaIL5xdeQN8koW0lMWuZYY99msUJE1Fe91d7t+2jYMFfZs/h0J
+         RMfkHCFwarmhZTMAHoL4JtUhdIi+7ZbN6iO8UZKl6RfH2n46azgvMdT3LtWWoVCBPOpE
+         DsFQ==
+X-Forwarded-Encrypted: i=1; AL+hErF1zveMQf4feZskovnoN7/MgHK8Bc5QetswwkCWEK4OgNn4+2vT8WDXlPUa2VKlhgKgMNnjqcM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85ZeaHQP2+zFPb+DmnTnesJS+dVucUyj0DZS6ONtBV+IwPtF8i
+	fg9HupeYA2K9HvmSRgRitEx41I/p7/SOV7D1dbMoANrp5agwTP1wCZf2Wbz9H0abKoM=
+X-Gm-Gg: AZFdTZd7VdUqwJyXe6Fl0cxAz6mwmOQtb48FpyqrJNt2z0oXXpvTqQZVGF+9fr5OqzP
+	S0fj5c+d+NhT8D9zhm2Vtwt+1ajAomGpYFqVR6d/JB2jW2m3uYDpeE9370J74M7nbEo+SPjxdsR
+	h1k1hvjYJQR+fPqwdIxlcl14CYfv3HCLrMF+HJpms5IFK+bQF8ysVamJMZTRm2Ks2vl+DLL6scB
+	SV/FlosSXUIGu3n2OwObsd62W0Y45Zj7q1a5Bjg42DN3BgyYdzy4lQPew1IKoxMb1BlYWtjOa57
+	eK/MYSGusiYrBLBPBrukuqhsla0+hKcz2vr1sJnL42gZ20lJg5SfIOdN3EiA85KKQCc5nvQdOJ8
+	IW+cXNhXqoGacv7rEq0pjOfbzkoxriUBLrGU/OU/w07to70d9SYbByZLXnZOe3rWHAKngYEwtc/
+	2uvVYAdDvPOBOIRhW6HIpcStih6Y+6PA7gBKTEU5+qQ4Y5L0PwHucDB66CJaWqGMGTPl1DLvn+P
+	+DBB6kBBKXf2kCylOfirprFqgymyqiZTlFYghcoU5AB6U0CZ+jVIyfm5aIj9vKh+qBaeAbb34Vr
+	SRD2b6uI+Fcn4ds3cMixpIWBCLCw9wZkaBMXYoJ8TRefqkIHmX6pPafqZ6mXI/pZTZd3AXbHx66
+	2FlJHoS7Bqd1nYEcLabpU+EukfxXDMWBNMAyOj+wRYNmy2u9YpeDNuEOEVIaGUxj7v8fQf1GK1g
+	d2edM9cOGaa/7m5MnS3lYYVeBpqmnqz8AKMLUwIRpssrJj8b6bz55oInEjIkqhF80IT16sY0cme
+	CtMF6xYjy/5bO5GnQ6JKAQ=
+X-Received: by 2002:a05:690c:9986:b0:8b4:c8f1:666f with SMTP id 00721157ae682-8b52047a8a1mr106267807b3.17.1795929395170;
+        Sat, 28 Nov 2026 21:16:35 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm114089737b3.37.2026.11.28.21.16.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:06:06 -0800 (PST)
-From: Nguyen Dinh Phi <phind.uet@gmail.com>
-To: Stefan Hajnoczi <stefanha@redhat.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Asias He <asias@redhat.com>
-Cc: Nguyen Dinh Phi <phind.uet@gmail.com>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: [PATCH net v2] vhost/vsock: annotate lockless accesses to guest_cid
-Date: Sun, 29 Nov 2026 13:05:12 +0800
-Message-ID: <20261129050514.1278990-1-phind.uet@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Sat, 28 Nov 2026 21:16:33 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:16:29 -0800
+From: Chris Down <chris@chrisdown.name>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Suren Baghdasaryan <surenb@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+	Roman Gushchin <roman.gushchin@linux.dev>, Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
+	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org,
+	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org,
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>,
+	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	linuxppc-dev@lists.ozlabs.org, Niklas Schnelle <schnelle@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev,
+	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev,
+	linux-um@lists.infradead.org, cgroups@vger.kernel.org
+Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
+	for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+Message-ID: <awu1LR649K_1PMrJ@chrisdown.name>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,88 +148,38 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-vhost_vsock.guest_cid is written by vhost_vsock_set_cid() under
-vhost_vsock_mutex, but it is also read without that mutex in
-vhost_vsock_handle_tx_kick(), and vhost_vsock_get().
+Hi Harry,
 
-KCSAN will report data-race if we issue VHOST_VSOCK_SET_GUEST_CID
-ioctl while the device has TX traffic. For example:
+Harry Yoo (Meta) writes:
+>While I tried to make sure the sweep is exhaustive, there can be a
+>missing conversion. However that is not a correctness problem:
+>the objects are just no longer charged to memcgs. Patch 13 adds
+>VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
+>missing conversion.
 
-  write to 0xffff88810f1596ac of 4 bytes by task 7914 on cpu 1:
-   vhost_vsock_dev_ioctl+0x25f/0x720
-   __x64_sys_ioctl+0xc2/0x110
-   x64_sys_call+0x299/0x20a0
-   do_syscall_64+0xc9/0x510
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+This series looks good, thank you. But in terms of documentation, I
+think we are a little bit light on where the SLAB_MAY_ACCOUNT
+requirement is written down. Right now it's only written next to
+SLAB_MAY_ACCOUNT in slab.h, but with that it's likely that people
+adding __GFP_ACCOUNT won't see it. Could you also perhaps put it in
+the __GFP_ACCOUNT comment in gfp_types.h and in
+Documentation/core-api/memory-allocation.rst, which both still describe
+__GFP_ACCOUNT as enough on its own? The comment above kmem_cache_charge()
+also still says that only KMALLOC_NORMAL objects are skipped, so that
+could be fixed in patch 14 as well.
 
-  read to 0xffff88810f1596ac of 4 bytes by task 7910 on cpu 3:
-   vhost_vsock_handle_tx_kick+0x41b/0x740
-   vhost_run_work_list+0x97/0xc0
-   vhost_task_fn+0x98/0x1f0
-   ret_from_fork+0x2e2/0x3c0
-   ret_from_fork_asm+0x1a/0x30
+I wouldn't block on that, but it would be good to improve this. I've
+looked through these and am happy with them, and have tested where
+possible so you can add:
 
-  value changed: 0x0000004d -> 0x00000032
+Reviewed-by: Chris Down <chris@chrisdown.name>
 
-This is a concurrent data race under the Linux kernel memory model, as
-guest_cid can change while lockless readers access it. It does not cause
-incorrect behavior, though: each reader loads the CID once and works
-safely with either the old or the new value, making the outcome
-equivalent to the read occurring just before or just after the ioctl.
+For patches 1, 13 and 14:
 
-Annotate the store with WRITE_ONCE() and the two lockless loads with
-READ_ONCE(). This also guards against compiler re-fetching or tearing 
-if the surrounding code is refactored in the future. 
+Tested-by: Chris Down <chris@chrisdown.name>
 
-Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
-Signed-off-by: Nguyen Dinh Phi <phind.uet@gmail.com>
----
-Changes in v2:
-- Document that READ_ONCE()/WRITE_ONCE() are preferred over data_race()
-  to guard against problems if the code is refactored.
-- Add a comment at the store in vhost_vsock_set_cid().
-v1: https://lore.kernel.org/netdev/20261117164916.2332953-1-phind.uet@gmail.com/
-
- drivers/vhost/vsock.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 3de1f1920717..03a3b833640d 100644
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
- 
- 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
- 				   lockdep_is_held(&vhost_vsock_mutex)) {
--		u32 other_cid = vsock->guest_cid;
-+		u32 other_cid = READ_ONCE(vsock->guest_cid);
- 
- 		/* Skip instances that have no CID yet */
- 		if (other_cid == 0)
-@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(struct vhost_work *work)
- 		hdr = virtio_vsock_hdr(skb);
- 
- 		/* Only accept correctly addressed packets */
--		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
-+		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
- 		    le64_to_cpu(hdr->dst_cid) ==
- 		    vhost_transport_get_local_cid())
- 			virtio_transport_recv_pkt(&vhost_transport, skb,
-@@ -859,7 +859,11 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
- 	if (vsock->guest_cid)
- 		hash_del_rcu(&vsock->hash);
- 
--	vsock->guest_cid = guest_cid;
-+	/* Read locklessly by vhost_vsock_get() and the TX kick handler, keep
-+	 * both sides marked so a reader can't tear or re-fetch it if the code
-+	 * is refactored.
-+	 */
-+	WRITE_ONCE(vsock->guest_cid, guest_cid);
- 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
- 	mutex_unlock(&vhost_vsock_mutex);
- 
--- 
-2.53.0
-
+Chris
