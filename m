@@ -1,99 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795991992;
-	b=sp0rGn28UrtL54CmrTeGjvzyOod3n7aNVEHQk3T3LJ8bEn9kLFEOWsD755iZpP4+1Kx2
-	 XUuZ2hBPqvPfueOsCNQqO0oGMN62XT96CzMscHhYyO/6y9miMCmHL9Vw8EYIDVoP9lw10
-	 MPBJjdeGFtyAJJPfMFJhUOdiLWA8FtR/lQlEAnlTNtZdTMpgAJMzdjtoaePmd8NaKGm+v
-	 YH3xy/TeP5G3cuUkrIwoMZb7HZHrVwtCaLw+8YLyrHCFJcBGOlAGfAC/PCuAgfK/Yl2nL
-	 R9Ar8GXrKsG4wMrRJ+rBbjVzz+cWoVjdZ5gWj5hQRvupUvOhvULmF0kUFj+2Bskr2Kg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=C3tHSZv1/VvT9nZC9diqth51B10Jv4UyAFtK098Qlpc=;
-	b=q3pDtjm4GJgQrxG0f/XO3YCTb/auol33DhiUn9bvShMMcFMhGwB7P017ydpGxjaWa1r2
-	 5IPw2F+ya7VIYstwGSOHbcTfPnv4nPlcUZ+kMlDaR3wFtWjqkvXlt2k/cor+xXwX4DBgi
-	 3qC1P1XCyvG2ZhwMhUmu18WBsMTQLzTqeD3ZkBXWXFQrvvs3bp0fIx4wIiqUAnfkaOdyd
-	 H6EEX5uNN39MoG86PxqliZkoYQ114Pg826zKL/qmOUhjl8xrJHinrG//Mpkp/yQbTiX3d
-	 TPcWOfLOmap9AkUlfs7hgzUKKtCEbB+B88Xo5Ghw4EUueG9VzJT8s8JP8HB5v8lmZsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mojatatu.com;
-	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ojEwY703;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795992218;
+	b=5R9W78sOehn+n8Bsw+psgltHCnotBpDfKFK9o8+kyJt/THn5EZly/WVNQcWxSu+8F+Tj
+	 cO/NqLii2XDZzYMkFC2R93NKCw/cZqVnwJl6rAhwDPD1bUIT4DvdF/Ig6gT0my5DgAGFD
+	 LPoJqGK2nLkLBJKCRuJingkHMp/sc5+RHKXdJjTpv9apk0mkClTDog5Zx8MBTxfszY6u1
+	 j3J88qydgGgkE1wOOOhH7+zr4nAuUE3Bq21NA7SxuaEslDwF3t5TyY8h081fsTYfskkIB
+	 PNEQUQazk60DfGgXHjbAU+liKuk2P+RJ8qVkF9fSPDY1GaN6A8tXoK7dwnHVzUHTDCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795992218;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hxvzPAy/TjRc2N0XtGX2yrgmdime5n+Z6nZxN/iCamY=;
+	b=yMLU5c1/BkIkNG0SzW4J2w687OlCaGrMJ2N9t4wXZqLTnsTyw86Nn+92rcyU9lWQPo+E
+	 DsOsTdaMRnRVpA96VBpY6F+e3oYI6XTZ86OtKgManrg1z9nAzLmr1gVCyw9S6F5zRHtxH
+	 IjNAvrGE52KJTD5wXrfyEWyB5YjZP2ElIhdvtSzfe/UxjdU8b8s11kNZ70NJMiHPe77h8
+	 rhNhPKWWh0oi+NBwUjjgcUWjQqDuA3ZuW3Ry8P0qY52WBCrtKquJHWjcYkMZpv6OpdHhQ
+	 FBwd/cNgqjnYLtqpJZI07sOlCoWdGug6wFHa3n027/jGT8vpMYpX+p/8itrKpZvIgGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cbannister.uk;
+	spf=pass smtp.mailfrom=cbannister.uk;
+	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=XISPoCjJ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i1N8XCTH;
+	arc=none smtp.remote-ip=103.168.172.155
+Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4184606A31C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 22:39:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4184606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED16606A330
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 22:43:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED16606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ojEwY703
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so7795993b3a.3
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 14:39:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795991991; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RmYD3vFDS+A2cXYsy2L3uHFoD2Nf7pMEW+NHK+BkdW91VYYfMn1zrr6MCkNV/LcJU6
-         IuhlJ93SBAv7KCIk0qPcgQbZsr4grfkbpnO/x0KP9Sp4HvfDfuexKAMV3CdA5Co+CfO9
-         +77AZypbbz45xVf23pVkweXiHZ/I5XLs8rY1ujH+oed1Fy5ME00cFu0aVvvzDa52X4Sq
-         BUtW4UGHanCQw0QGBmRkz1yR/GGaf67f6VS6PN5kKqcEUsPnPiy30vaxqIs5I27c5rzU
-         n+UeAEMdcMGv5rle+YMRxZGhvGiS0ezOzP0GZ0H3C5O21GUTWfN3j3bc3HybQNRogGAp
-         bBIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=C3tHSZv1/VvT9nZC9diqth51B10Jv4UyAFtK098Qlpc=;
-        fh=jKkCQ10DR3jnlo0u88ckfo9fWjW2FYkGX+iR0lYz26E=;
-        b=LSPaI7XV04UETHZ8v6OEGqxtnHCWzma2y7/ckfKIUBBnBqMt1370j92o8H5j959yBm
-         JlIRMJ+kjqosXMHN3DD4Rvwq8pRZHE+zg0zXJjAbYNvR7hKKFSgeYJFzE9cZlSGWYSjR
-         n6LA5xRwmtxOFEnpr6KewjV+iFYurjSH7ym7onl4Ekhncb7PfQRirjuIFkfHQZRUId5c
-         cEF83RLQ3KD6+ESyroaiDPedNoTg0rXbpGpPC1Yx8valHLBdYLftfPSycZ5ye0RqZRvD
-         os9SFV4EIEyn/1X51cUrodCGCKDEp1w8LOgr8fWCv1OsislPO+gAyqZWWRN/LeJf+I87
-         /arg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1795991991; x=1796596791; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C3tHSZv1/VvT9nZC9diqth51B10Jv4UyAFtK098Qlpc=;
-        b=ojEwY703Ygt4P8Z8KRGolOxz4w+N4irTzgN7fGbMPUWIXIyPvTLm3xxz/ZRDJ74sDy
-         NNRM9MkUbea74LeuRdwdL1Yq7cVP64q3aQ5XLm+gS8U4k3TRW6H5mdR/9AOfrdcSvFTB
-         WQBPu5zHNHhKeQoS6rpq1W8zJthh7xn30+o/c=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795991991; x=1796596791;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C3tHSZv1/VvT9nZC9diqth51B10Jv4UyAFtK098Qlpc=;
-        b=iB1ooF5CPBTlkp3q3u/ed0q1wTKw5QYKeZB8yO+lbBF13iNeWffulapDXBCuCiyuWR
-         30BSuPppYHRVpV/mAf1cy7NyufQpfki51nhQWW8VdSeFGYwJGANQB8MC8VeVf7o9Tnie
-         NbYWv96SmktBoKvRe51X4Tk5+byxAjRAbR0ZwO52yAunABy4lHk9m0W6bQWZMOQgt0wr
-         p5DxuX98EIEFxdZIQV95hP8tKKKWb8yV11pOgf7/fiAPE9qTPxZsBmiLH+kYd4P6+s2p
-         /m/iP1IFcf+j9iwtuMXSNe8+Wr/UpbvshCWnfr0MAW4rTqOHJJfkVEjBglRyVz7KpiMr
-         nicQ==
-X-Forwarded-Encrypted: i=1; AL+hErEqZ/I80M0ydXRNB177U5mMG/aFcc35bQ26qyJf1+uWiiaXImFu8iL2suFYiJZJbm0ASCi97F0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8VPBFSJj+HbR035ve34ST0DC2ErJ87hkWGzFi3+4AE1YeVlLbx
-	P2mXIOqjqyBnW91kIY9GdgaPYfB51ksvIewavj6+C/qZCex7S0CEWecMyICVvOxubU7j8GcgrcE
-	sc7x+5BqXyvBZzrL0YdoYHvxdsYQRALPsJOgx5qUG
-X-Gm-Gg: AZFdTZfIzbckejQRlnT+C7zbKh1ZrunILVR3Km0FW7SOnq0p8BhgPusYnVS6HhiE0wt
-	tR93KG5ZRUR8EGnzR7/4dG17VOmUlReUkywxXHP/bXhEH+4p+6wM3cKcUP8LjD31VC4lRmAvlAE
-	yo/o3hFAixWemokJkiPoGA8uc3ljQf2DZagiUP0MSbKCyVgHYp19pxkWZuS/djgfAPNSWU7innN
-	t8wtQVyF+qj0kIBb6olXrIFkuuP/BSuQt6xDzhFlQPc/faVXy8lhzeubqfzK7gCxkIRNNrfrbKf
-	/BIhKMRV9v2s4s61ZHYscuifKvxEdEsIJBQLNbSS2wdoqpWEfHqKzklc1I9E/p1d7WjwzvYWaT4
-	LrqR5PmDEShnj9Ijde3DkdIxXjWZADsBjZkhVSwfvGV2bQUhRYPY16Qj2T7xaGKMECTXhk1tqmu
-	i2uPfSyEDqHmIRJF177ldLJRsUdvWD2Po7SVo0N3t5pkoHQMo1NC1FqtbGvroVYRZ5t3VLgL0lr
-	JJZ
-X-Received: by 2002:a05:6a00:1789:b0:8b1:3137:d78b with SMTP id
- d2e1a72fcca58-8c87d31cfb0mr31406618b3a.48.1795991991023; Sun, 29 Nov 2026
- 14:39:51 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=XISPoCjJ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i1N8XCTH
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 4402A14001E5
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 17:43:36 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Sun, 29 Nov 2026 17:43:36 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
+	 t=1795992216; x=1796078616; bh=hxvzPAy/TjRc2N0XtGX2yrgmdime5n+Z
+	6nZxN/iCamY=; b=XISPoCjJzPxu8/3XYZAWWYHbxfbpeNYX4wB74TOgpTMOGDvK
+	YISWR5ke9GIQUzO1WY/fRYrj5FP3K4lN9KyA8/+ZQd58j1VtTakE3N09ZyY2p9TA
+	JY8YLSUV1RFT/nPLMIWuimPJ9YBdVOuxfXEAelP2RKW96UayuEMIX70lM2rkabkJ
+	SfFNFdQV8vebHhzZefivIdjJqltJ/rTaiFRJ/izzqBJUmM95C1UCkQETJFyqlNSI
+	Bz3zv7tk/R0KjdkewFNLl1XF1NgRBOu9pKVtz/3GYf+GX5UV8Cih5VVIa9lhmpOX
+	+vn8v1L05z+hjHwjxocwxweEAHD5rN0oki6W2A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795992216; x=
+	1796078616; bh=hxvzPAy/TjRc2N0XtGX2yrgmdime5n+Z6nZxN/iCamY=; b=i
+	1N8XCTH9kjt/IV3u7DZRM0Mf3E+SY2YaW0T2i+v5+NRMQ1bjZ5bHL25S0uo+ebv6
+	9sQyqmybjTOynE6sooAy+V8m47u0dXI6qK+tFlHoRT3rSqZgyBiyqbu743QoVtwX
+	8wqQrPTLkiJu7yzz/3HDm2oeFb6vEH3MymNXldqEdNrB45jRZsXNOGPzCyqotwYM
+	h/IEMT9tGNGzsfBjc7kqcbsKiH+jQdzIWyvcFnzLuLJKAnVTD8H8KkB/Z301tNvn
+	3Y+Q+KwgcCO2GfsThWxteSvPBfUsY/3t9H5FmGLEwXpkhM65fREJ/97l/7z6VmZB
+	SdHk1nKn/3TsdNQjuTSlg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=cbannister.uk a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795992216; d=cbannister.uk;
+	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Jo35egRxpnHpmB1k+lGXIlXxHKBw8d+GaGo8q57LrpuPBDF
+	8vzUQ/DoFiFfMKx6wR4NRpEfkXi17HWQ1ec813i9zeIxT7kqgcDH7ajwx/u1nx3s
+	HszyARh5YfrGmD9Iu3SSXbvMAjoX89MAAOglmOPfPPYqAvXPuKI5XIqrRnUxPCla
+	WRL+9mA8h1Sl/4Q0ViXaQxu0NMr/Yonc9/joXwTF+iog+vkIQlZLCTbBA1kjtTyj
+	xFhaf9O3p7cBAGGT9/CMTvO5B9KKrrmeaZ+dzxyDMnXFBgUANYKRK3XBzQyEyJLR
+	4k9bsPg56WS2kbWfWXov9RsE9u5nMe7PZkJx7vA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:iibTA74i2ZI4ePFBIyzEj3JELjGkpoVIa+KfQaGTLpA=:hxvzPAy/TjRc2N0XtGX2yrgmdime5n+Z6nZxN/iCamY=;
+X-ME-Sender: <xms:l6oMa8IytAzAP93e4Xs4opY1dMUTuqQ6fpNzR2OfmaWoP5BZxe3k2w>
+    <xme:l6oMayJgLi45dEXs0_ac1lrjqhhIg5Ph-iueEiBvCBnB5EgsvsoUUiSIwoh0DKkGj
+    n9NhZmM2ndXPJeW8ftC8v8E3Iaz4stvxkenMA9wIjU2Y14-XyD4m8c>
+X-ME-Received: <xmr:l6oMa3jjNQMh2-DajZC_jw3DLFgveP6oCYzXR7NUw9k04ggo6S8sgH62RNvv8jKbPC3HLfz2uy166hhbgaeshY_ufOvbu_StUaTW>
+X-ME-Proxy-Cause: dmFkZTGUCGWajzTo4kGbqWYEJeDx1WxlDus1eTCyF3Gy47XbFW6CX7r9YUyO6DoEk0v+fz
+    Rdd/3hpM9M3lw39EJVV0Hyc6TqR+ZhANfAqtwI6s12wfnm9q+O/sSh7S4BmsWtDsI/c3ox
+    OW9/lanKEN2JByk7tHQqIivScNpDbs1umfZVgMDKq6+UE1WtGx4sMojOGfYfuFdd77lamp
+    eDzHwGwLIT5y5W6EQuX+3NsSVdeqOYwhzhSNW2QriUY+xk84untPMI5wKmfqVoCTf8Codv
+    y4O6BS6AU+wsFNk4VJK9s8Er1R41xfndmPrCW05ogRu9cMLugU4xVnFTUczNdEE7yItBZQ
+    6kcQQElZkShmcUMHMKy5XxGo+VyKpYAgRtZtXKSLKl7WhUeeUCr4DZqqk/p7LphoSVR30N
+    sQUyHzTFacHhagn6i3ngK/QmuIhLT1F/EyAggfYJFtWdslC5acCOYIBUBQ8hR8gmmNwBj4
+    yx+5T6qlqr9lmTLwgeMSBFZiYHzknZVFCoyb3FlMsvaHBL0k2BkhkQZz9hUjAPDqze1Pey
+    Gb1jvKLecaI9PGLI6ji7FkGJRCCTdZ6vGs6Wc1lpe5TqTWfmRNQZoiBm/mcGBQY6nNQPBx
+    mc0hhrkw3SNPdwrHx4hk2BQWrJDxNdkeJjomyF+ePX7o6nZhmVHLSYLiLwyQ
+X-ME-Proxy: <xmx:l6oMa8O6YU1pKWwBXx4RCy4PBtijKDEIa1Io71xZkTiYE27-D7v28Q>
+    <xmx:l6oMayp5po9_7cEhLb_XTOJIzmeXkVMcD5J66z6GeE7coDlgSX-whQ>
+    <xmx:l6oMa-7Y7TuB6ZGMi-Qm_YHlyfzyHUgvG6Miej07bbdQMio_hsJXGA>
+    <xmx:l6oMawh14YsSVZPfRsfz3YS1rfAIponopTgSp_V7YCriKw4T0LlGcw>
+    <xmx:mKoMa-IpYsdCgJJCl10v3WECHyr4A2XbM3_97zoeHjJhlb2Bps5L55rK>
+Feedback-ID: ic4a04a9c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 17:43:34 -0500 (EST)
+From: Chris Bannister <kernel@cbannister.uk>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	netdev@vger.kernel.org
+Cc: regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>
+Subject: Re: [REGRESSION] rtnetlink: RTM_GETLINK reply can be queued after a newer RTM_NEWLINK since v7.2
+Date: Sun, 29 Nov 2026 22:43:19 +0000
+Message-ID: <20261129224320.2666418-1-kernel@cbannister.uk>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261129214529.4059732-1-kernel@cbannister.uk>
+References: <20261129214529.4059732-1-kernel@cbannister.uk>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,94 +132,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CORE-J9UK.v1.r0.20261120103344@mojatatu.com> <CORE-J9UK.v1.r0.20261120103344-1@mojatatu.com>
- <DN09UU4NHKLV.29WR92GGDPBP5@gmail.com> <willemb.22774a928906@google.com>
-In-Reply-To: <willemb.22774a928906@google.com>
-From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Sun, 29 Nov 2026 17:39:38 -0500
-X-Gm-Features: Aa3M54qmDStLbVQSaRhqxg-gLIHC3Ea95l938slgodqcTYhehdR63pu4dpDmDCI
-Message-ID: <CAM0EoMkHcEp3g2zmwU8reyt2MmiuZFB8O9wXkeWFsS_Em8v6qQ@mail.gmail.com>
-Subject: Re: [PATCH net-next 1/1] net: neighbour: skip the stale dst lookup
- for a redirected skb
-To: willemb@google.com
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, netdev@vger.kernel.org, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	bpf@vger.kernel.org, Jiri Pirko <jiri@resnulli.us>, 
-	Victor Nogueira <victor@mojatatu.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 12:08=E2=80=AFPM <willemb@google.com> wrote:
->
-> Alexei Starovoitov wrote:
-> > On Fri, Nov 20, 2026 at 07:42 AM Jamal Hadi Salim <jhs@mojatatu.com>
-> > wrote:
-> > > Skip the lookup when skb->dev is already neigh->dev; the parking
-> > neighbour
-> > > is the top-level one in that case and can reinject the packet itself.=
- A
-> > > dst that is a route via another device, which is the sch_teql shape,
-> > still
-> > > takes the lookup.
->
-> > It doesn't. The check never reads dst->dev:
->
-> >       if (dst && skb->dev !=3D neigh->dev &&
->
->
-> Please resend with this revised.
->
+A fix series for this has been posted:
+https://lore.kernel.org/all/20261129223628.2167924-1-kernel@cbannister.uk/
 
-This is a bit confusing=E2=80=94what is wrong with the code as is?
-Unles you are pointing to what Alexei said - I believe that has to do
-with the commit log (and not the code).
-If I were to send the change to the commit it would look as follows:
------
--One packet to 10.10.0.2 egresses va and the rule steers it through vb to
--10.1.0.2, whose neighbour is incomplete, so it is parked there with va's
--route.
-+A packet sent to 10.10.0.2 egresses va; the rule rewrites the nexthop to
-+10.1.0.2 on vb, whose neighbour is incomplete, so it is parked there with
-+va's route.
-----
-
-Alexei already acked it despite that.
-
-> Also, typo in the reproducer: `10.10.0.2` should be `10.1.0.2`.
-
-10.10.0.2 is correct.
-To clarify,  that is the sender's destination which makes the frame
-egress va and hit the egress rule. The rule then rewrites the nexthop
-to 10.1.0.2 on vb, whose neighbour is incomplete, so the skb is parked
-there while its dst still names va's route - that stale dst is the
-bug.
-
-> Please do include a Fixes tag even if sending to net-next.
->
-
-Ok, i was intentionaly leaving that out in previous net-next (most
-merged) and argued many times with sashiko that it is not needed, but
-i just checked the docs since you are bringing it - will add it going
-forward.
-
-> No need for a series/cover-letter for a single line patch, and please
-> do make explicit that this patch can be merged immediately, is not
-> subject to the other patches that the cover letter refers to.
-
-I sent 00 to helped provide context which seemed useful in this case.
-The previous revision was 4 patches and under a different subject.
-This one carried one of those 4.
-
-Note: I understand everyone is overloaded (so am i, I have a large
-number of patches i am holding back so far); my frustration is that
-this has been sitting in the queue for 9 days - if I resend, will I
-have to wait another nine days just for a commit log change?
-
-cheers,
-jamal
-> --
->
-> pw-bot: cr
->
->
+#regzbot monitor: https://lore.kernel.org/all/20261129223628.2167924-1-kernel@cbannister.uk/
