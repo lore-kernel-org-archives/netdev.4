@@ -1,50 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968375;
-	b=xYNZqH+4Hpbbfl+QOByT9WQ/131exWUWikvM7wDyd2svn+PHoWyW+Via5/eETAJ1kRYo
-	 TIue3+eKY1yvJwZ1iSZOH9wi+EPLcnoAgGDanxuFDt5GHgn3oIgpB4s6LpSHHabV6O5g8
-	 uOX80M1vQtgju2iMORC5Ebjiq550z6zfgqJTRQ+d6Pd8oSoIdmUPLRZN4qeiFakGjdebt
-	 68mtx232Y72MT0dkUcfc8rTezAwDsxCevn0AxM5h/pWFh88Rh5pnHaPGIU8+locs0w5Wm
-	 nva71Rdwrk7FH6BNnHiedF9F60vK88zXtw+CHG2sJgUkETX1MmjJLO7/kaO5yM00lTw==
+	t=1795968533;
+	b=OngNJxxakneWwdxJ1JqQrKz+6nfU7LNROjefsWup/fR2BehGc7MBlmob+TJ+3oczYZpF
+	 BVP3zjiTMiyupEEWhWMFEbGrJiUbHtFSkAQMOYUaJ4ygE3G2n91wL6s0ySw7xMkSLDRDn
+	 DVRqO0vsOSWb82wrHefkHrDq8KwU+ICUkV6o1f4vgtaH04FsMgy1aUJD0bncRJ2hpooRA
+	 daWQRQM4zvHy2Pp8glhAPTYeNRGR7GjnewWQC9NMdq0JuYjI56TCprLaZqMHdndIynvkN
+	 xn2zDHn4bkOW/ETxwvnO4W4B/uCOp59d+Tz/RMF3GokqvQtCQU4ZcHZ0M4Ias8KwzsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968375;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=rvbhiICL92MCRF4auWkQ6NnHQ7Gufgm4wlonoQ4G4Rk=;
-	b=0eHr37K+vBZNoBXaxEukZTWYcMGmCI2Ak2CDSHnWD9bsoH7KXxqT36sKyn71d+Ssv1yR
-	 Kwkp32H0dTPf/GH3JdhSjG7hAChx/7Qk1ePE1qGS49+RobVL+bqlW1cl1OCK/bZ7FWvoJ
-	 tgYXoVTcot6wjEfJBWhId6yqbeGRlMtw7dEm/erMzMk7q0/6aAk4g93uq4oziY7RsUfsH
-	 Iw2znfHkPq0ShL0nbNC3UxK7KY3SXkhMdA2rWZVg6+RAHTEqNpAm4Jny/mb6s0FVGe9a4
-	 WAyBF6qPWPJ/J9ZeMGQ0QUYM/VEerDs3ncFx0YBMUzBkVf1EHwNg4WwykHr0XFWgpmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968533;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Al1cSEnp0UNnV4Uf9ytEE9Yz9F7H5QC1Gg/4U2lcXWQ=;
+	b=agWf/5FlS1IXFQd358p3qzYHj1DL2zuZo9b42vRbc/u069rYMfBUjPhzRJqfWtPzlaeK
+	 VGPyiDf78FPURK+Fryx5i23Zt2p87zgnbC+Ua62n8DIfHo0/Mqlxyt1M812rx7ZTPrhN2
+	 Ewy/AuuMsQH0ubkrW9TSDF38Uc7AfY3PrmOoGgmAS4TmC24S6OQw15MH9Ys7zFbanKhBe
+	 26jc0eWrX9gI5PahvS7SuZwy0K4oUPkJn04IaGVT2eFREaIKN6xulug6F4NJcDoIrYqH3
+	 8u76bR99aAdn9uUXYXBisZBGxuBwQ/TDP4m+8mV7+a9FIGk0FFfrRZHf/fXYKGUDOfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CSgUw3p8;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23AFC606A31C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:06:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23AFC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3005E606A323;
+	Sun, 29 Nov 2026 16:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3005E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CSgUw3p8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=rvbhiICL92MCRF4auWkQ6NnHQ7Gufgm4wlonoQ4G4Rk=;
-	b=CSgUw3p8HSLJCJsvYxcX8OdmVTbLey40ybpXyYle2Ddo85NNhHTd8PgUdPs2FX
-	Mp8IYPw0i+iicRXB5B370TeS7mOor+q1Cn5Nyusx5K+TCBMGM/uGR/Bn4FCSldTZ
-	i5FcKCzsVVXsbNTMKb652NJCLXm0a+tfATSVBrpNDd6Gc=
-Received: from [IPV6:240e:b8f:91b3:d000:2f3a:64db:294e:7919] (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3P+cxTQxr0QWdKg--.13479S2;
-	Mon, 30 Nov 2026 00:05:05 +0800 (CST)
-Message-ID: <7a5a6aa7-d521-4346-b2f2-d3548d726d9d@163.com>
-Date: Mon, 30 Nov 2026 00:05:09 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795968532; x=1827504532;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mKL7Dim8hXlKD81egwg7peSIhRl2oQ/rMA3wIDCvCnU=;
+  b=Iv7LmhQbOkesxftGFeT8WKc13WbiucNIBetw+Ry7T9HIgQMgXXHUERC2
+   dv4/UoW7ApaUjrj5exEM1bt5+WOS3gWAG1npYWvkZJsR4lRvEylR5PFdq
+   Nul4gt4r/rBpEfDuFW5dzbqsLdaD2vSY7b9F6tV87iwfqSlJqCoj9hi/2
+   URi6hXaZzdmLHsBxTPpDbbo7Qul7CclvPyayYFRGMKVXJ4DKed95W0FaX
+   45Yga8pYB9b1vpP5k3THBXURp6qQCSac6tn9hg/AJPLZ2CU3F4JnwKc1x
+   3S0DAuKzm1l/hU9Qlj0Ghi3JerAfLuWb+7g/bSeQ84R/n1XpyGLTtqzy8
+   Q==;
+X-CSE-ConnectionGUID: nyys6QdFTd66dZ+b7vl67g==
+X-CSE-MsgGUID: Qr5XDL/TQG+y1oN3NkBcfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709625"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4709625"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 08:08:51 -0800
+X-CSE-ConnectionGUID: yEuoheQERE2kBnwawa6yRg==
+X-CSE-MsgGUID: bh1Rh2qBQ+uDP0aSCzkbwQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12655678"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 29 Nov 2026 08:08:48 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXhSH-00000001ZAV-1IJy;
+	Sun, 29 Nov 2026 16:08:45 +0000
+Date: Mon, 30 Nov 2026 00:08:41 +0800
+From: kernel test robot <lkp@intel.com>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>, achender@kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, jgg@ziepe.ca,
+	leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+	netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+	rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org,
+	hdanton@sina.com,
+	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
+	Aibing Chen <chenaibing@cmss.chinamobile.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
+Message-ID: <20261130000118.mvVQ8b5B-lkp@intel.com>
+References: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,111 +89,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: phy: avoid synchronous module request in async probe
- context
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: netdev-bot+sashiko@kernel.org, hkallweit1@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux@armlinux.org.uk, netdev@vger.kernel.org,
- Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas
- <bhelgaas@google.com>, Shawn Lin <shawn.lin@rock-chips.com>
-References: <20261124070753.25972-1-18255117159@163.com>
- <179559227928.3135.10596298102368144827@kernel.org>
- <0437f8be-41ca-4fb8-b775-ed02413ea16d@163.com>
- <24787f0c-e90e-45f1-a9f3-d0772fbafeaf@lunn.ch>
- <c1ee530d-21bc-4b50-881f-3be9b2654b9d@163.com>
- <04208d88-5611-4b08-b4a3-4030d75fa946@lunn.ch>
- <c0834daa-176e-454b-8408-3818ead9c688@163.com>
- <cc92cbe1-b65e-4fe8-be18-baae49dfb53b@163.com>
- <b01fa0aa-c669-4b2e-b7da-dfa75511621e@lunn.ch>
-Content-Language: en-US
-From: Hans Zhang <18255117159@163.com>
-In-Reply-To: <b01fa0aa-c669-4b2e-b7da-dfa75511621e@lunn.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wD3P+cxTQxr0QWdKg--.13479S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJw1xGFWDJF1xAr1fWFyfZwb_yoW5Zr4kpF
-	W3GryjkFs8tF40vrs7ZF4ayF18u3WfGa1Fgr9YgryYv3W5urnFqrW0yFW3XF1Dur15uFy2
-	yr45Ja95CayxAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UYiihUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6xM94GsMTTPCDQAA3z
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+
+Hi Aibing,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on net/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Aibing-Chen/net-rds-defer-CM-id-destruction-to-a-workqueue/20261129-174231
+base:   net/main
+patch link:    https://lore.kernel.org/r/20261129094231.1368-1-chenaibing%40cmss.chinamobile.com
+patch subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
+config: s390-defconfig (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130000118.mvVQ8b5B-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> net/rds/ib.c:408:14: error: use of undeclared identifier 'rds_ib_probe_pending'; did you mean 'rds_destroy_pending'?
+     408 |         atomic_dec(&rds_ib_probe_pending);
+         |                     ^~~~~~~~~~~~~~~~~~~~
+         |                     rds_destroy_pending
+   net/rds/rds.h:997:20: note: 'rds_destroy_pending' declared here
+     997 | static inline bool rds_destroy_pending(struct rds_connection *conn)
+         |                    ^
+   1 error generated.
 
 
+vim +408 net/rds/ib.c
 
-On 11/29/26 23:38, Andrew Lunn wrote:
->> Hi Andrew,
->>
->> After testing PROBE_FORCE_SYNCHRONOUS on the r8169 MAC driver, the WARN
->> still fires. The trace still starts at async_run_entry_fn and goes
->> through the parent Sky1 controller probe, so a child driver's probe_type
->> does not move it out of the async context.
-> 
-> I suggest you work on this. This seems like a driver code bug, or
-> maybe a PCI bug. PROBE_FORCE_SYNCHRONOUS should be respected.
-> 
-> As far as i know, there is nothing which requires a subsystem to
-> support async probe. It is an opt-in option. I'm not sure phylib can
-> be made to work in async mode. Here is a reply to a different thread,
-> which explains some background how phylib probes drivers:
-> 
-> https://patchew.org/linux/20261109-device-trust-core-v2-0-3b12d9a9f861@nvidia.com/20261109-device-trust-core-v2-10-3b12d9a9f861@nvidia.com/
-> 
-> Scroll down to  "Maybe some background will help".
-> 
-> 	Andrew
+   398	
+   399	static void rds_ib_destroy_id_work(struct work_struct *work)
+   400	{
+   401		struct rds_ib_destroy_work *w =
+   402			container_of(work, struct rds_ib_destroy_work, work);
+   403	
+   404		rdma_destroy_id(w->cm_id);
+   405		kfree(w);
+   406	
+   407		/* Matched by the decrement in this function. */
+ > 408		atomic_dec(&rds_ib_probe_pending);
+   409	}
+   410	
 
-
-Hello Andrew,
-
-I dug into the driver core to check this. PROBE_FORCE_SYNCHRONOUS only
-makes driver_allows_async_probing() return false, so the child is probed
-inline in the first pass of __device_attach(); it cannot move the probe 
-out of the parent's async context. r8169's probe runs inline inside
-sky1_pcie_probe() because pci_bus_add_devices()/device_add() is called 
-from within that async worker, so the trace starting at 
-sync_run_entry_fn is expected rather than a driver or PCI bug.
-
-This is also how the driver-core folks see it. In a recent thread [1],
-Danilo Krummrich puts the same constraint:
-
-"we are already in async context at this point and can't magically go 
-back to initcall context."
-
-and the PROBE_FORCE_SYNCHRONOUS documentation explicitly carves out the
-deferred-probe case:
-
-"with the exception of -EPROBE_DEFER handling - re-probing always ends 
-up being done asynchronously".
-
-In that thread Robin Murphy and Danilo point at the deferred-probe
-mechanism as the appropriate tool, and Manivannan (PCI) adds:
-
-"I'd love to handle this corner case in the driver core and not spawn a
-workqueue/thread in the bus drivers as we would end up duplicating it 
-all over defeating the purpose of PROBE_PREFER_ASYNCHRONOUS flag."
-
-The phylib change does exactly that: __mdiobus_register() returns
--EPROBE_DEFER and lets the driver core's existing deferred-probe 
-mechanism do the re-probe, rather than spawning any workqueue in phylib 
-or the MAC drivers. For the corner cases you raised, I audited the 
-mdiobus_register() callers and found three that fold -EPROBE_DEFER into 
-a hard -ENXIO: lantiq_etop, smsc911x and smsc9420; the 4-patch series 
-fixes those alongside the __mdiobus_register() defer.
-
-A fully general driver-core fix may be the eventual endgame, but for the
-phylib case this is the minimal, sanctioned mechanism. Would you prefer 
-the phylib defer (with the caller fixes), or should this wait for a
-driver-core-level change?
-
-
-[1] 
-https://lore.kernel.org/driver-core/gm7p37yom64doo3bbrcri3chbrzpm5zifqk256qqla2krhrrrw@tknda7rvjklv/
-
-
-Hello Mani, this is your previous reply. I wonder what your opinion is 
-on this?
-
-Best regards,
-Hans
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
