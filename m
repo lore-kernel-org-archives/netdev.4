@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975213;
-	b=nWwHv+4nwMlE5EhRpn8+JONBJfxZlu1uTzv9PzGZdV7kIMFcdrIJ6vciIyxvX1Lx1la5
-	 ZEZJek49PJlHFS93AUUFv/nZRkF5hq2kSUITv8yUyqogIzisFdyL3kW93at7GVu3KHx6U
-	 MdV1qemSpXoqzcsscNU5V7Hze2NV98mYQbfH3JM/0rxX5DuKoHAIe2lndPuyk8QvNJpbh
-	 F+V7hQifRottDHKwvjXyIBzDBg3saSwL3uI1A84nxTbNTmKKbheew0qLRqJByF3/0QQPM
-	 d8Skvp7VLWT9rx4SvXnwFYVer9lGdbuEckmRn6tl2D064yb5dbWNwhl5ifRPabWuN1g==
+	t=1795975209;
+	b=fkd5NZzzvbZPY4zvHTqK/vWp6QaNf3ETsAJkCtV37QPwXt/lSMsDuRrKF0DQfvE4SxjI
+	 w3LBFr629vKYrMz+kQnpH1q16QJ3Ey14iTr2/KjYOXUsotATG7j5O4hUx3cS3PGdOWL4T
+	 Hd59l7jZvhUwmk07uET+8g5LaVCNdQARs5vyalO8GXxWPxuSArUGK8iSXXbJMgmcjQNDY
+	 Tp090tQpB+vBx+ayU2H8FzQzBEoaSIlHF9Vhm9VeRGvY8+8Ek2unqrQoRcjlotaa3aJG3
+	 VA9uhkJK5fMrsLPXPk1jTb9nI7SBf/qOUO8VWdaGp9TXBV1XcCzTQ9mi0Wk5nb+xJrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975209;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=IiZUKSi9rMnTNRQbCUFON/8xtONhquwCMJFGdoODBjk=;
-	b=miyjp9vZpMSJdZYHYS91TtGgH3/RZp6aU7NFmF4RInUoJjBtokRGwNuuaa/QOc+n3QOG
-	 /PSf1w36FubXgW39t+HUneHDXzWdJTvkeR+WlLTrq5pNpj6eTuzNTJH5UE/RQsqKAYap7
-	 8UnGDp4tduk+k82T9s4QUqZneJJb/u6lVIX2gxHojLnt2P1bq6IZTG7rXCSRH8biv60du
-	 876wjuwQLhMq3/WH8CGspVwZo6XFZ1f5uAE1JRpmJpv0EVmD8xYQJEeUjGLjNBgHNQMHG
-	 YXQynl8XRklwkU0vtyNIFIK77TOPI2kL7Vz/Z+pi/8UzTk3pI+4IuLW9supUnFRIn5Q==
+	bh=7PHM64Lpl6dIuTc9JHJ3riPuvzfd+EKv/ZPV2CFFRjE=;
+	b=oiCcJDz+LFTdtFc0ilwbQ1kUZcmbAGhrZaylmt9oDdRUchpKIT7pFlK2Xyvhc6KAWz+0
+	 3M7bLtGzgjSxB2FK0pFKdCeYFCXEDrBJSAqHBbn74OChcxVqyCzTUionF7hxtTzjSWD4v
+	 5LDG7XHuPflouRoCF6JHipPjjEd6RWo/ShP3jDU2Pn9br/SKzr9OUgGM9wtvkiPmCDzs+
+	 iSOyRtPFB3BqDR3NYLpo9CSHRfmkp5SQGy0hGrFWGd3JyyVWCQrxZIGCn4pK9V3mYgFci
+	 1QEoWF6TdrxtGbQ617n/o9kfIqksWDAfTZRo7EtT2+ptqhn6uAnGwY9QvS1kMdK/EWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7NPzjqd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y07DVo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C46606A333;
-	Sun, 29 Nov 2026 18:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4CB606A684;
+	Sun, 29 Nov 2026 18:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7NPzjqd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9911F000C1;
-	Sun, 29 Nov 2026 18:00:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y07DVo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87AD51F0092B;
+	Sun, 29 Nov 2026 18:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795975212;
-	bh=IiZUKSi9rMnTNRQbCUFON/8xtONhquwCMJFGdoODBjk=;
+	s=k20260515; t=1795975208;
+	bh=7PHM64Lpl6dIuTc9JHJ3riPuvzfd+EKv/ZPV2CFFRjE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=l7NPzjqdOEEnNnwYiNwrzCIJtMCyP4MLhkOTzRvXXDjKX9U1J9u6zsFm1/5bDdTf2
-	 fri112nzKkWIODgt4fqChc4pKpAJFvgc9iO2fbVWZKC9XGcG4CokQ5tHvsMXv3PLq+
-	 45ZJWynb+GjqrBigW0L63DSm8LmiE1++qEZPLbkjJP8NVrOusQapUHkSZ3NFcJXXex
-	 y2WlBKmGotcY2dQXyYvd3QH/HqZcnSM5foy+bZ5tpyRuPlBIVwqiTxLKNNYN05Ekqp
-	 y08sHMpAzSp0JxRAiyx6saQZSfzi0gEz2T3/dXCdTiI/Ig631AZt0y12L420sz2O4V
-	 EULvaGU19t5EA==
+	b=L0Y07DVoxHFtQVd7vlgWS57Ju8nYxUL4EbLXayQvrKLG7lqkQiDXzy0qX3iUMCUU0
+	 L/+D/zJLAXgYfDnikpGrqLJmFNDbp0Jw2Hy20gMDELlHBtAskRX/+afTT6R+zucm96
+	 GjTnXXiRhzeURWBFiG1vqt6Eg6yLbQVMXqq/45aAMOOqErB2cqZWC/LU3v+k3h89a1
+	 YoiF7O/G4soLM/zRCEpJTrBNr6Z1k1BPzwNeoUdSqeqmJeybZvBrbeKYTJO8TGCUT4
+	 3A3Jpt00Z6mSB4HfC+Z6dPm63i+cyvoTIk42NI0D/S7xjAqOD2L+vGJIi3cgiIXIXl
+	 Q//C6ejtYBnMw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE98F392E9E2;
-	Sun, 29 Nov 2026 18:00:12 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 716FB392E9E2;
+	Sun, 29 Nov 2026 18:00:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,44 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] ipvlan: update port flags only after
- ipvlan_set_port_mode() succeeds
+Subject: Re: [PATCH net v2] net: marvell: prestera: Fix skb leak on error in
+ prestera_rxtx_xmit()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179597521124.2381430.12587432311065387750.git-patchwork-notify@kernel.org>
-Date: Sun, 29 Nov 2026 18:00:11 +0000
-References: <20261120032438.18789-1-sunwenbo@cmss.chinamobile.com>
-In-Reply-To: <20261120032438.18789-1-sunwenbo@cmss.chinamobile.com>
-To: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
-Cc: maheshb@google.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- hangbin.liu@linux.dev, liuhangbin@kylinos.cn, kuniyu@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 1342116488@qq.com
+ <179597520699.2381430.12406197956467251967.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 18:00:06 +0000
+References: <20261122045305.17511-1-irogers@google.com>
+In-Reply-To: <20261122045305.17511-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: enachman@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 20 Nov 2026 11:24:38 +0800 you wrote:
-> In ipvlan_link_new(), port->flags is updated before calling
-> ipvlan_set_port_mode(). If ipvlan_set_port_mode() fails (for example,
-> when switching to L3S mode without CONFIG_IPVLAN_L3S), error unwinding
-> calls unregister_netdevice(dev) via unlink_netdev.
+On Sat, 21 Nov 2026 20:53:05 -0800 you wrote:
+> prestera_rxtx_xmit() is invoked directly from prestera_port_xmit(), the
+> driver's .ndo_start_xmit() callback, whose return type is netdev_tx_t.
+> When skb_cow_head() or prestera_dsa_build() fails, prestera_rxtx_xmit()
+> returns NET_XMIT_DROP (0x01) without freeing skb.
 > 
-> While unregister_netdevice(dev) destroys the port when creating the
-> first ipvlan device on a lower interface, struct ipvl_port is shared
-> across all ipvlan interfaces on the same lower device (tracked via
-> port->count). If another ipvlan interface already exists,
-> unregister_netdevice(dev) only drops the extra reference and leaves the
-> shared port alive with the updated port->flags, unintentionally altering
-> the flags of existing ipvlan interfaces.
+> Because NET_XMIT_DROP (0x01) is less than NET_XMIT_MASK (0x0f),
+> dev_xmit_complete() returns true and dev_hard_start_xmit() assumes the
+> driver has already consumed or freed the skb, leaking the packet buffer.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3] ipvlan: update port flags only after ipvlan_set_port_mode() succeeds
-    https://git.kernel.org/netdev/net/c/2dc773eeace2
+  - [net,v2] net: marvell: prestera: Fix skb leak on error in prestera_rxtx_xmit()
+    https://git.kernel.org/netdev/net/c/ab65bae7b4d7
 
 You are awesome, thank you!
 -- 
