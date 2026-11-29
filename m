@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975210;
-	b=4MM44ZLYoPqxJlcr6ZNLRA6g0oq21LVg85aDwBCfE7EUCbe0WgoGx8TLHd6mPwbR23D/
-	 C6PZZQ+b+Dxad45RlSBBHrwgESEqv8KiJt0qQ5NsSwqdyUFOWHxV/aYrWLvUmP1tJ/ouZ
-	 ChgZfhoXAl86+x4iWhoJii3DE22K/+uR6juRNYV9+zvrUa6Lp7o9qdacox69iS/X9xDox
-	 vfhNQSfsjSDOXloi/EZOXuokkCycEfo9/VvKHRZ9vDUmnTXr+/+EzamPOFBTkGkNowoOS
-	 KT1Tzm6AW5c73yA1U0ZvxSSUEDiPYcYz8/ylLXM2yXazzXBjwAI4KWbOE6BtWyQZVJw==
+	t=1795976458;
+	b=Y7IFaPO20zky0qBteCj4hiD1ptUyjeL2Efee04MM9vnBqaJ9r3N0652ivl3QCUp196oc
+	 lzYJMRuweYKcYDhgffO7vth0AoA6bhXXigbELeP+afZ0S0QNJXBpuw6L0rp6h8O3YiBbh
+	 UDY1tyk/mis0B5ok+J7TtfX75/BAAPAUccYRDGiT8L3WPM622Ki99r+JtYrHKtosHlVBj
+	 R/2EjUh+HP6xJthdUgm4EQYxEOjpk735eqTBxpup49H+qc9uzUjB9rr73nMxmG7OyiyTm
+	 8rCrKVA7slwXlCcPuyl/pGGsSw/+Rnk+yQOgd5j+p+snCDqD9X/ZNdCul1Y3jeIbQmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975210;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=xSxlcVA8/f8uFV58KeR25ArT6/tqX/wjQC8KqV/CmHI=;
-	b=ut+2gzx/6idKnFsxMX6E3ZTrOkzS+VE8yI6abKL7ZfqJaWVlB7tYqEPaf3j513KBcIQb
-	 JAnuk37WfmABQDXb4JWAKFk2cPaurYYoQoL1c76UxUH8L0US4fnMS0q9BWHHrO7CWa3lR
-	 PzGPT/+rbHYipHdNoig5FMQyBNihjLNYUGLFB0oHZcOhmhBVsxbpCdwpPz/pi9zCcvfc5
-	 ASHoSCxvZi4y9JIdB3mKFh0AqGCQqhLo98g58tGWsk0HQhOMk87zh4taAlLvsYpnaVWiR
-	 A9mIWf6/0fMxU2sZzzqqaH35MEhO4XTIHg8KUzdp5f26EN3rQHp/bplZhjBsQqG59pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976458;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ey6WDhB9DEB5PjfCYZymmZ4Mz+10mJ5tUuw/+28BnKU=;
+	b=Bc3jfb7oPTRNmBrOwcJNoeGwkfjid+248N0Yk642uKcgMfs8xT7JvtWAdWAX6m2VoS3U
+	 oR9zMCZpZz2sFpeUpeHeegzwF6rjq402cG57VTTio4Rhf4WsW2PGab92sISIZ4nHYi13j
+	 7B2ud5Gxw+0wEoXYsQt/yBIhhZf+R7UubUhk2ayjTMMjmtEAwt3PWjDN5cSJICADSUMwz
+	 +3J6+GdBEx4AAwZ1KS6/u69+DYoQpI2v9yUFm2s3vhhOraEhvXUPga0JQOfwWcl5NWrbo
+	 Py0lICxtcol2sg+NNCseAtDYrPXXUNLvim901Pq7Q+hyMpNn28ptekb9YNe0lXrx1Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmF44aEw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dsaunders.org;
+	spf=pass smtp.mailfrom=dsaunders.org;
+	dkim=pass header.d=dsaunders.org header.i=@dsaunders.org header.a=rsa-sha256 header.s=protonmail2 header.b=FxO04BCT;
+	arc=none smtp.remote-ip=185.70.43.97
+Received: from mail-4397.protonmail.ch (mail-4397.protonmail.ch [185.70.43.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F17CA606A6B3;
-	Sun, 29 Nov 2026 18:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB50C606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 18:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB50C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dsaunders.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dsaunders.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmF44aEw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCD0E1F00930;
-	Sun, 29 Nov 2026 18:00:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795975209;
-	bh=xSxlcVA8/f8uFV58KeR25ArT6/tqX/wjQC8KqV/CmHI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ZmF44aEw3Iyr9Gi2PZ4RzqYpdbLlLq6QMdnlTPFC/kkb/yJBUt3TzrWzRLOeWj69w
-	 F1gnbXKo0Yw24lLV0Cn1BNMTIv2pImh3CQdNCz4GFDBYcB0Sz0+g2OX6yndGHDhbu+
-	 CePWIgTkSy+FIIUcxmhDg2ZzpqiT2VSISydTu9mtbxUU4X7PzuEoqEG58P0V5obNKF
-	 +wC+Wo3apzdaXtfWmfLfR4a5TaZlvFW+UatKqbWrQKYxgMVij8WbnwN4yIdVQhXLhC
-	 SpZpfn13DXEMMtRQQAs2gXY8e19Q1Nt30loiw8iuxWPtL8We3m0r1ufUC0a3E/niXx
-	 dwApHUJ6a+r3Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AEB48392E9E2;
-	Sun, 29 Nov 2026 18:00:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=dsaunders.org header.i=@dsaunders.org header.a=rsa-sha256 header.s=protonmail2 header.b=FxO04BCT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dsaunders.org;
+	s=protonmail2; t=1795976454; x=1796235654;
+	bh=ey6WDhB9DEB5PjfCYZymmZ4Mz+10mJ5tUuw/+28BnKU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=FxO04BCTsDGqtX5ACeJDTW64Up/7pU5n1+RRgwglx8UHUi9B4DY/bOUrr9ltcqX1o
+	 kTEmyH/6OxBKDk2qYELmCZJUk8aaeH1513c6VHmBJByyjyrgucP+fk9V0EYJcxpWNy
+	 4OBhVUN4fQkzUTaH8GOmsf7jHgdnU5Je9OSHsWSzwzVnNJmVMSawmCuoMYS2vIKw0K
+	 AOqRYa+ZiTAelGZJVP3V9YhemCdh0dSnVzsV8ec6bDUhXWeIgNAlQjLPryTTgPacHc
+	 zRG+CnK8Ws8lYTDw0qxqR6dGCpQE0M5G3xsi2FIklQ4AY2bEj6sbtPZnKZi2Bpv/uK
+	 50FCTAukepSPg==
+Date: Sun, 29 Nov 2026 18:20:51 +0000
+To: "hi@lbrg.dk" <hi@lbrg.dk>
+From: David Saunders <dave@dsaunders.org>
+Cc: "sukhdeeps@marvell.com" <sukhdeeps@marvell.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Subject: Re: [BUG] atlantic: AQC113 napi_disable() hangs in aq_nic_stop() after resume from S3, wedging rtnl
+Message-ID: <9IEhTck-A1n97lE1DbvRK0mGrSEIN3xw6A3iHXOnB2QX4qZAT8z9OIScq_K2JQcH_i7oAGJGVxI5qv3DC_k9wKm2OV47ftftfbGoLAfp1DU=@dsaunders.org>
+Feedback-ID: 36432449:user:proton
+X-Pm-Message-ID: 4e7f5f6ac06599f63bf9f7fd63447869d1ba6983
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,46 +61,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v4] net: openvswitch: make transport checksums
- writable
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179597520849.2381430.14724150905870343601.git-patchwork-notify@kernel.org>
-Date: Sun, 29 Nov 2026 18:00:08 +0000
-References: <20261120191115.39932-1-kylebot@openai.com>
-In-Reply-To: <20261120191115.39932-1-kylebot@openai.com>
-To: Kyle Zeng <kylebot@openai.com>
-Cc: dev@openvswitch.org, netdev@vger.kernel.org, aconole@redhat.com,
- echaudro@redhat.com, i.maximets@ovn.org, davem@davemloft.net,
- kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+Hi Jonas, all,
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+Another data point for this, on different hardware: the AQC113 built
+into a CalDigit TS5 Plus Thunderbolt 5 dock, with s2idle instead of S3.
 
-On Fri, 20 Nov 2026 11:11:15 -0800 you wrote:
-> OVS can still rewrite an IP address after transport-header extraction
-> fails. The checksum helpers check skb->len, which includes non-linear
-> data, before directly accessing the L4 checksum. If the transport header
-> was not pulled into the linear head, the checksum update can read or
-> write beyond it.
-> 
-> Call skb_ensure_writable() before IPv4 TCP/UDP and IPv6 TCP/UDP/ICMPv6
-> checksum updates. Save the original addresses and reload header pointers,
-> since even a failed pull can move the skb head.
-> 
-> [...]
+  Host:   Dell XPS 14 DA14260 (Panther Lake), BIOS 1.13.0, s2idle only
+  Kernel: 7.3.6-300.fc45.x86_64 (Fedora 45)
+  NIC:    AQC113 in a CalDigit TS5 Plus (JHL9480), dock NVM 64.01 at
+          the time; "atlantic: Detect ATL2FW 1050027"; 2500 Mb/s link
+  Setup:  enp5s0 managed by NetworkManager, default route; no bond
 
-Here is the summary with links:
-  - [net,v4] net: openvswitch: make transport checksums writable
-    https://git.kernel.org/netdev/net/c/a428e36d7c61
+Reproduced with 30 s RTC-wake s2idle cycles. Cycle 8 resumed with:
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+  pcieport 0000:03:01.0: Data Link Layer Link Active not set in 100 msec
+  atlantic: Boot code hanged
+  atlantic 0000:05:00.0: PM: dpm_run_callback(): pci_pm_resume returns -110
+  atlantic 0000:05:00.0: PM: failed to resume async: error -110
 
+(03:01.0 is the dock's downstream port above the NIC.) The system came
+back, but from then on NetworkManager logged nothing at all (normally
+~20 lines per wake), Wi-Fi never reconnected and network clients timed
+out, which looks like rtnl being held. 30 minutes later the dock was
+unplugged (pciehp link down on the root port, no atlantic messages at
+all on removal), then the next suspend:
+
+  systemd-logind: Delay lock is active (UID 0/root, PID 1406/NetworkManager=
+) but inhibitor timeout is reached.
+  systemd-sleep: Failed to freeze unit 'user.slice': Connection timed out
+  PM: suspend entry (s2idle)
+  Filesystems sync: 0.012 seconds
+
+and nothing more from the kernel ("Freezing user space processes" never
+printed), although logind still logged lid and power-key events 15
+minutes later. Hard reset needed. This kernel has no hung task detector, so=
+ I
+have no stack, but the sequence matches yours, and here the trigger is
+a resume that fails with -110 because the NIC's PCIe link isn't back.
+
+The link-training failure itself recurs occasionally (2 of 29 cycles,
+also after updating the dock to NVM 71.1). With atlantic unloaded
+before suspend and reloaded after resume it is harmless: the NIC is
+just absent until the dock is re-authorized through thunderbolt sysfs,
+which brings it back cleanly. With that workaround: 17/17 cycles clean,
+including a long sleep. So the PCIe/Thunderbolt side provides the
+trigger, but what makes it fatal is the driver leaving the netdev in a
+state where the next close hangs after a failed resume.
+
+Happy to test patches on this hardware.
+
+Thanks,
+David Saunders
 
