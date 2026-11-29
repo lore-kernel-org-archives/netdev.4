@@ -1,80 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.189.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795965118;
-	b=z2J2y1YXlLZp9u/0KKjYkvOK65KYy4CDo5nqf7jZoZxti/8a7UQHHVtsNwgqwETs6NoU
-	 qhV4f0FgAUVd/5gTnNr0oAAM1Nv8I0fPgqcQiBz/qsXaxhIriSzx4kQtQmGlr5tYGr/lp
-	 enjGvmWKqZFF83Lk0Lyzg78DDdu5hZVNiRMcL5jd/qhd7E77O/TLxCB41qSpBM3muKpJK
-	 ZYs4YaNIh2N+LmwTfMkssWY0ymn83QjeQZuPn1uCKQ4QQmW4cYKTslBUrKyAo1IOhKGqP
-	 7SKs868nIzzhETP8dKcdznUoM10/dGTb1ABc4Sdj01K6fFM6fMn4vU+qrdYIPNEJMiA==
+	t=1795965119;
+	b=HEI311E5IuCxG0p7wdjgMnDofbcMAXQDdPg4HROVkOYRToIletY1CMfaNXGRP3/ekeqZ
+	 Bi1UlK2sRWsdV8fgaGpRfDnyn+FS+4OA8KqD7LORe8i+DPKC1F3NfD5NRdjO2vnhh+YBW
+	 FQVRSwR+F67SP5CEEfhwIW/8msmPs1jWgpJYWETQ+kKIy6XS4H5AGZLsyl2rlHRGLkCLg
+	 AeHoY3CtLtQoNAjUGz7nfMGP7Y3KJLkhR8z8F3P1VzMtSN8zzp/TIxCJ9ABs/bTDhrtxf
+	 5SP8t57nPptaR/xy1u8KbWeEF1fjdbkioRJ1CpNmu/ALcPY0yeIeXd5NLktVlxTIh2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795965118;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=2WJHs+hT+Rpl5yDY23nDJLitIqlhJyoliymB58NmSPo=;
-	b=Xh01XLLCeGNAp11xNh6Yhi3Lt16ESXPJQo1bRrYuCl1VBuzhfSWgCA6ciSo+MvYzfHMP
-	 t400Av0AA6uftyNOz7s5cOHITWv4ciPq7pRh4qj7rH5waegPCpjhY48PI5dr7RynP+bDK
-	 oxZxu+2KuUcoP9K/kNKQG687/+OgXLuM5gTxs5tk5mA9tJYCW2mvUOb4z3/TSZ598N/gp
-	 WwJpEJGhM30bcvIrEwmOWo8xxbkjkLGnBjNIon8IjPqGulTu7OALSzOYtC3az8JCYKvyA
-	 nw91dd/iOIfkWoyFDFdAcYlwSBRiXzw9svA0YqaIkw0oPCeZxxaWUn8aW8XQA17YaaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795965119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2pqr9tAZvpsD04BQCh4G9Jf0+wU3/S4zPddvMWP3c6g=;
+	b=cTuqMHL844oEMyc7adsecqMWcLisO6m9AHXWxNUqpG256dTt+vdkQiNZ9LrQYufqFo6b
+	 DYfUUOhJ3lw97JXTiZQxqbO27O2JTuUY5+v0mrLZU779hwE/5lHPcVIiQRy1zBBX0/PTX
+	 XGjesJBoDv2gd5QFCnWaOrD9YD9VCtOyD2vqLHv374xoNNbHWxfo6c2fxIGf8GEI9Uy+k
+	 uOh8rL6BpVvk5QHCM177gtiKgZGV5pyp0wAY41v4y3M66xoEQ3XsBo3asIMgrAYyzGVaA
+	 koTglnVI6xNBsAcVoPdbaYihPusQaOrwRAMf+rACbxWk4woZARK09iZUxBYsoRUZAjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KiUsbiSb;
-	arc=none smtp.remote-ip=66.163.189.83
-Received: from sonic306-21.consmr.mail.ne1.yahoo.com (sonic306-21.consmr.mail.ne1.yahoo.com [66.163.189.83])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Qc8miFvK;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C4A606A692
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 15:11:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C4A606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAE0606A693
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 15:11:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAE0606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KiUsbiSb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795965116; bh=2WJHs+hT+Rpl5yDY23nDJLitIqlhJyoliymB58NmSPo=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=KiUsbiSbkXAYLw5JuToZXLWJeRANNRC5RbDJl4CaGXF0YgkOyPIoemm5UqnyMdt0TTn8G9x7gWCq4ZlB8t3Utn748NM7lmhFsGt5qigooiRdqrHWwIEujXMMdNQKgjs7zTKDKNECuBs1NE/gXwOjftMYqvBsx89jiGiP6DAD3YoBd22fQIxAeIntwqdi8NVq3Anc1/RasKNOL7xIMjYdwQM1fE1B/tV/0NLUGBpQnR+mAcOEsPZar/EzZffbGLU0s/Y0shsVhJ86dDDGKYQGBhtktzm02n7y8PabcthlJkQZYQCEnlNwusfgObhoUifn3dTpjqPY8HnU6PWgEGdUWQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795965116; bh=2fNaHUryx4ggiO3emc5vdNjximDtk5s5RhHuHsVMC2T=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=Lw6CIwkG/UqK/PnP59JtQGRR2i238XKhvgKjg90Ijr0XcdYxNO4RT+y7FZzeCUYNKV2kzfORVvWZ2s+QWyqUo9PKFp10TwbE2ekH0uaDBja3kr9tDvLLlDiqInnlT3zc5CLSWWtzj7J7eAhAoob0cYv0CzQsp0jTSZkCaetzOvQJmLTlwY2ydELnBzszdfhVzDzgtZXuUVVjVn8yj9kdWZkvvqrhgxvwaB9GVhc9rBOm4aAbNcy7zByNZhxmO3Kn/2yJRcq/Y2bxY2Bq7b55dax1oKFnzaF2Xbcz0R4ev4hJ5d0IYn73AXQZV9DhSyOnV5dF33uGJ6qRpxa4rTuy5g==
-X-YMail-OSG: Ls8tdcAVM1lSgffZTtzdsRvrR79jwYJtuhbUxYoaZlRRrk4vmO_TuBFQDlbFDb_
- EEUsqmL2VE51.D5xqfe8GG66A4IdDFB.ZRK2fD045B43.KEXdo6ZFFJxK0W4VsgDDMOkRMzDy39c
- rXKCbo045WfABw7WxP3NNd18wrme20PUlbCMpkKOEZENYzbFwQaVELSNSSsJ3LsPXd6Z9dm1F2wd
- wa98hT9aibrrW088Cee00QCO0J3dvF4xyJAVOR5BtHTdgYjPFztks2iMDAjQwtntmp.s_vMEqy51
- SouDtrNQi8XY4EUJKXNAvb1rn8jdyXWIgkQjMPy.7gSocBQ1DBaJJ.yEadXDAVEO4HGK6ICDgR24
- 5JQuuHjHLZUHOfq9ulv5XQ2u4fhfxTXVI1XwscEzKk1uRXPU46vJwHRSRunRpJct0ozLINjmDSFr
- f_iA9vqRxqC8gJvD5HHghAIRi5ELVX1grJr.3QOeU4jdlsJdkK4.RZJV2lKnfpury0PR2cM05fOK
- rBwz5e9.FWiWzqurB_8qALN7giBh7hZ_nxZkf7crpVIOiC060qSoigl0n0Vf353R._vZYzgzjkqS
- ewEYDQcDs96lHPyhnIxf1FaImjcsv9T9wZmLd9m_sf1idZC5SkTysVx9j9_67q2wqt3huRXmGY4.
- Ru3URmassKQBsLZbJsjIEeu5xQgPKF8SnKhH6ojCEWpAqG.AIw73hsI9_e9aTn6.a.oUOrduOwES
- zMBeLgsNEKk2Uf9njS9eYm86hyjXTrZIOFFGTmKRbZRVro4L2lgiaIXMG.DOWONx0C3hAnf6P8bq
- jEDlRViB4a71Rx7HkI.2KFwMtsw6vNYHJtBMcJn.DBltzriD8NWEaxhM9.4p_Ag8xlAWqER8iK3Q
- D_Ib1AgPTAPhdCw1U_nr5VJN_6EReabFnbFiwfJQznSPntRyDH0H3EYlBjLzYlTXA1tQPPdXp89M
- Sczb38hQvu0h.8hgoya20OdVUNbJIXJRvx63WKi8mMVKfGlFQ5ONxyERrlnc5A8al5NXZSaspmju
- GzHXHC_U.xuakKHUluWWJHm_6cmurIfa5AxJEGqJTClsJhfycR7Md5IFq0trmsPUh87YE_9Pwp7t
- w8Sl48Od6rKir5fuFe5ixwarWKtSfZrrBF5OjUdl0uINY0hX72VDyOgyYyWRokhpqXlqvRrKD9P3
- 184HlAPEDzgblb15PubN6DFCGaTvVdjQ1aoQSpm6d4m9VjY8ngufJzqwPzox6sQuLWodWF3qUMSi
- mfpjJ0gRM4j9oM.agZ62QjwEEpHFdAsesl1tnKRVUoKfbHDIh7xgrT3b9A_mga_pCGqLOUGv69.B
- v4Smj5gZbhrI3PyNaFqqoMffL3amDOMly2MSc5OsM_PCp7M8v_OuKMQ3feZiLyvTpt6Izz7UO7Dv
- RHZkQKf5Ly7qeA9tZgxSmoQRemDmezk4ZhpuvkXzTOFl68Kz9uYGPO9AoU7GWv5IVLrUkpNKfGkt
- uy3HEYgUJDuOuX.kG6UgNUUXQKesRxDzL9W_vd2tOFV5EcRgO7WZ5b0tynnFYgeBQU0RB1ihTrdj
- wZiSv4O3x.dqZl_P8iCEW2k.ydgFtJbihl.HmD1skdtj4QNQUEy3CX7Wq9yzAoN2Ty3E7eP78NpC
- u9sLwjnta8C1oBllg1Jmr.lGEAv7fNgxnTTX6xrZQyqmwEu2SP2DWgdFNVUIZZu1mxeSvVuuPaNn
- 5HGAMqLncot2jRfF15eNDhho12ptuSBnALd_8Y68hxFVKyDoOybOOyrPU5AovnaJO4FDNO8KrIPH
- OONHwCoeJbmQ_2ToRHQZwYP.bMREu4HMcZo02BEA5TFH_kUsJsGD2FbLzKraf15YtQmIRL5VQ_R3
- 8KYsJL04yHnb5fbekjd.U12ONL0IOWfXGJHgzZpOikkbSbIM6pX7xuudqoUnVjabD3_5rjWcSCvi
- 6elIPiFgRNGD15xy_zASmopdvuHY8oACf6xZTSSN6fESJKZd_xZVw0D8wWS6ryLbASVMN20KIH6i
- UYQZcUdy6wfXvRb0qSjCZ6cfIDwZDJAPXEYijF0cQGIUkrwTmWLi52hrW3tKZ9pTY.YYLIMeCBpf
- rELaJpjMjrykTV.RxyfQqJ3KL_7toiAuYIaz6BJ4ac1gwtN5TI7CyFr00_pWgMIl1ty7JBntbCw4
- VxfmbUNEJZR6G6EQ1Xd3wjilK8Oli2V9Nyk06ghL0B3iKAMWbFwVVsjRX1t9ogZALMjqVLjdHI7o
- xHfIIjY6WfRbSIx0jDO4c8_6vsIK0ZIIgEsUOLeTg62y6eRc8YNrZ8948czC.jw8KQHxrPwgoDhk
- AEx2Ow9SiULbr8WodGNiBdNBnnQS_oX9lts_VRyBStkqMwMiFpw--
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 33862ea6-8292-42fb-a52d-bba7c717ad36
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.ne1.yahoo.com with HTTP; Sun, 29 Nov 2026 15:11:56 +0000
-Received: by hermes--production-ir2-7c4859dc89-zhdpz (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 1223b48c2f042b63444278f7f64ebe49;
-          Sun, 29 Nov 2026 15:11:51 +0000 (UTC)
-Message-ID: <3a5154a4-2b98-4658-916e-92817e04f352@yahoo.com>
-Date: Sun, 29 Nov 2026 16:11:48 +0100
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Qc8miFvK
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so14959958a12.2
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 07:11:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795965111; x=1796569911; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2pqr9tAZvpsD04BQCh4G9Jf0+wU3/S4zPddvMWP3c6g=;
+        b=Qc8miFvKf0vzlSLmXnBrmd+fFDuR5v3WsSC3MKTO1QTCUuZEwQ+58Ht5h35EX/d8FY
+         mvv6Jvn+0iETsdioB6DzaANZjE8sxDgCqs7Xs+wGo6z/DFogw8lGDw04Dx1dTUOPKWs5
+         JDLPW4LkwZDwzXF2M2yTNoKUrun5g7ZpYUwb974mwOW1m3LxWtKEH7se38bQCv8AQP9q
+         /DJwJpSNDOaH4p9UMORZCeW0oG2OcZrpHrPy2KeAAMoo1I3P6GQbEA83QyR5NcQ72UIJ
+         X/RmW0PXN8N4rg/oTxjQn+pIgMxitJs8C4RTxwFjZeyIqvEeRaOyJs59Ftvxpx8aT77T
+         Wlvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795965111; x=1796569911;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2pqr9tAZvpsD04BQCh4G9Jf0+wU3/S4zPddvMWP3c6g=;
+        b=cqVu1Kg+74DedLXIDg9Yw4Gr4f96LwTVvQOf4pxVCqK9gRGWd8MA0gWUGghExnW8Zv
+         n6l4MR6P4und/F0gTrBvOkBW5it/kaXXBMjvUiCPG7jW4kmD8xoB4WXRzw8A+iV9LeFt
+         UkH1ZkrCs8T22nvHjFwrVuqsYAYi7KaTi6cX6V7LZQQcW1jLPqu4Hn9ovMj22whb68DF
+         BukAf+FXAXyuVsl+HLcIDlYoox0KJ61VTAjfjjrwC9ieNIvRYbBHmaXvACovaakesVZP
+         L/ZMjfU1u/z/FzXXjf7fz1C4qIRzWwExs8OTqR1atvPB7uZgZXCC4fd7b0k6cpT8d6ve
+         H9rA==
+X-Gm-Message-State: APuU4Z8HjSNnpwMLaoWzl30if4OiatgLDd8V8zHwPw+ecIVcJD/lbK4n
+	z6KbwuNae9jsr4TYjv3sSdNMAZ8RFFkPBumYO1VQx0newWnSrfMmqBCCY0z+ukoO0g==
+X-Gm-Gg: AZFdTZdxsTm6UXpZaJSApsng02bc6UKYhhOenYUHLY904id+D6h7CqJcJduthcFTNhJ
+	D61XOVTA80t5zjYdZXeiUSdVFDVps/wbFUCz2WIMwUNXTP0xzcMwLOI6HU4e1svM1Eob3Ruf+kc
+	wlbqzDTGuyoPecEOHmez1ESNC7AfCpTP8VSme22yaQBqJpr4tFaJsy5sN+5XakHzgqHzTTGIHrf
+	vcYG2u6vfFCF++ltdCzNEO7breP8s0pWx28+rvFkqyud2P+b+1+g3VKRmBj621qFq++g8sU6C2R
+	07S/I5NnqzVYHj1Z+M1tbWmOwRxSz6bi5luN5SF5ck9diE1IzT5rfx+6MIwBHASPRZ9DkdIQQG+
+	XdjscgRDCwt/dNYEFM+CK/uwoDOJ5Z44E0gNWWEU+k3ks+JLCgbm9UGa8G3V0WEvXNWE2i/zA5p
+	b8NApZXLwFV5X7Om7fsLcg9LG6NyiKJxAgpplHv7qUpOdnQYvc/BrBU9UZBu4cCsP4F0cUTw6/q
+	F7vkWso7IfNckbSNvvNbJQzG9llGHF6j1n+FV5v4ENfWGUjFOrEKmfHkGEI+XwWHQ9WVn/yiwZ6
+	9IVSvBEX3MADTdFV+LOrDxspNVhK+QIgT+3a0YRi43ZzbVtALjDMyVdsnhtCZPD2MGfnwj7p8Kj
+	ODBXgIFmfRHBRi3ixJtqD0rscmPKRcN8DkptpakNnAPiDFSeD78yEt9cqjOuKb7dF7gwHScSK64
+	Q1tgmTj2Ck7zfSmQaXxT1xwt6cuKyKBXUIXuT6yy0wKpnZD9lvU1AsuFhgKAbV3tpqVZHPqD0NZ
+	E3qjZMD7aXEyilQvRIzGNrPO6plvVBrHak7dNHKf0G5xge0zhBcmwDBUAt/JLHMve+ONMqDrUvM
+	jwu0YgdwXEul
+X-Received: by 2002:a05:6402:914:b0:6bb:db98:d973 with SMTP id 4fb4d7f45d1cf-6bbdb98dbcbmr1363469a12.22.1795965110457;
+        Sun, 29 Nov 2026 07:11:50 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba3710721bsm13772795a12.29.2026.11.29.07.11.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 07:11:49 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: netdev@vger.kernel.org,
+	cake@lists.bufferbloat.net,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Victor Nogueira <victor@mojatatu.com>
+Subject: [PATCH net-next 3/4] net/sched: sch_cake: keep short GSO aggregates whole
+Date: Sun, 29 Nov 2026 16:11:43 +0100
+Message-ID: <20261129151144.2194312-4-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261129151144.2194312-1-julius@bairaktaris.de>
+References: <20261129151144.2194312-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,746 +109,382 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v16 12/15] net: dsa: realtek: rtl8365mb: make L2/LUT
- access work on family D
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <aebcc7f6-d5f8-4157-b63a-e2e707d9859b@yahoo.com>
-Content-Language: pl
-In-Reply-To: <aebcc7f6-d5f8-4157-b63a-e2e707d9859b@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Transfer-Encoding: 8bit
 
-The L2 lookup table on family D switches (e.g. RTL8367S-VB) differs
-from family C in ways that make the current FDB/MDB code misbehave:
+With split-gso, CAKE segments every GSO aggregate at enqueue. That is
+one skb_gso_segment() per aggregate, then a queue operation, a COBALT
+pass, a shaper step and a transmit per segment, and the device receives
+single frames even when it segments TCP itself. All segments of an
+aggregate share one flow, one host pair and one tin, so what splitting
+buys is the grain at which the flow is served and signalled, not a
+different share.
 
- - An L2 entry is 5 words instead of 6, with a different field layout
-   in words 3 and 4 (port, age, static and multicast member bits).
- - There is no EFID and no per-bridge FDB isolation. The register at
-   0x0A32, used as the per-port EFID register on family C, is the LUT
-   aging timer on family D, so writing an EFID there corrupts it.
- - In the table access interface, the SPA field is 3 bits wide and the
-   address register is 12 bits wide, with no address extension bit.
- - Only ports 0..7 are present in the LUT, so the extended port flush
-   register, which the L2 code only writes for ports above 7, is never
-   reached.
- - A VLAN-unaware bridge reaches the driver with VID 0, where the chip
-   learns in SVL. If both standalone ports and an offloaded VLAN-unaware
-   bridge share SVL FID 0, a MAC learned or programmed on a bridge port
-   is hit by traffic arriving on a standalone port and dropped by the
-   ingress port isolation mask instead of flooding to the CPU.
- - Even with IVL enabled in a VLAN-aware bridge, an 802.1Q-tagged frame
-   entering a standalone port with a VID used by the bridge performs an
-   IVL lookup in that VLAN. Without EFID, hitting a bridge entry drops
-   the frame instead of flooding it to the CPU, unless the lookup-hit
-   isolation fallback is enabled.
+Queue an aggregate unsplit when the time its bytes need at the tin's or
+the global shaper rate, whichever is slower, is at most 1/8 of the tin's
+COBALT target: 625 us with the default 5 ms, about 25 kB at 320 Mbit/s.
+cake_overhead() already sums the overhead of every segment of a GSO
+skb, so the shaper and the flow's deficit are charged what the split
+packets would have been charged, and the rate and the shares between
+flows and hosts are unchanged. The tin counts every segment as a packet.
+The decision is taken where the aggregate would be split, once its tin
+is known.
 
-Teach the table and L2 code about these differences. The L2 entry
-layout is selected through struct rtl8365mb_family_info, the other
-differences with rtl8365mb_is_d(). Family C behavior is unchanged.
+At dequeue the head aggregate leaves whole only while it is still short
+at the current rate and COBALT has nothing to signal for any of its
+segments: no BLUE probability, not dropping, and its sojourn plus its
+own wire time within the target. COBALT signals only in the dropping
+state and enters it only for a packet whose sojourn exceeds the target,
+which then holds for no segment; a drop schedule still decaying from an
+earlier episode decays with the time, not with the packets, so it does
+not change the verdict either. A bulk flow at a standing queue near the
+target carries such a schedule almost all the time, so also requiring
+none would split nearly every aggregate: in one 12 s download on the
+router, 16329 of 133705 aggregates left whole with that test and 69969
+of 130425 without it.
+Otherwise it is replaced by its segments first, with its enqueue time
+kept, and they are judged one at a time as before. The memory limit
+splits the same way, so that one segment is dropped and not the
+aggregate; drop_overlimit then counts the drops, not the change of the
+queue length.
 
-Specifically:
+The aggregate is taken off its queue before it is segmented:
+skb_segment_list() returns a frame list's head as the first segment and
+links the others through its next pointer. The segments take its place
+in front of the packet that followed it. They are accounted by their own
+length, as at enqueue, so the backlog changes by their sum against the
+length the aggregate was queued with, and the split is refused where
+that would wrap the backlog. An aggregate that cannot be split stays at
+the head and is dropped by the path that wanted it split, with that
+path's counters: the memory limit's drop, or a drop at dequeue in place
+of COBALT's verdict. A frame list that fails half way has lost the
+segments it had cut, so it cannot be sent.
 
- - rtl8365mb_table: use the family D port mask and address width, and
-   read the hit address from status bits [11:0].
- - rtl8365mb_l2: add family D unicast/multicast entry (de)serializers.
-   The IVL bit is set only for a non-zero VID, so VID 0 produces the SVL
-   key (IVL=0, FID=1) and static unicast and multicast entries match the
-   ones learned in a VLAN-unaware bridge. IVL_EN of the VLANs follows
-   the VLAN filtering state (see the VLAN 4k patch), so the key matches
-   the one the chip learns with in VLAN-unaware and VLAN-aware bridges.
-   Entries read back with IVL=0 are reported with VID 0. Use age 6 for
-   static unicast entries, as the vendor code does.
-   Look an entry up before deleting it, so that a missing entry is not
-   allocated by the delete. As the key has no EFID, an entry found on
-   another port, or one that is not static, is left alone.
-   Nothing points to the family D helpers until the family D info is
-   added together with the chip table entry in the last patch. Until
-   then they are not static and are declared in rtl8365mb_l2.h, so that
-   the build does not warn about unused functions.
- - rtl8365mb_main: use family D's port-based FID registers (0x07AC /
-   0x07AD + port) in port_set_efid() and port_vlan_filtering() to
-   assign FID 1 to the ports of an offloaded VLAN-unaware bridge, while
-   standalone ports stay in FID 0. Port-based FID applies regardless of
-   the VLAN tag, so it isolates the bridge's LUT entries from
-   standalone ports and keeps 802.1Q tagged frames transparent on a
-   VLAN-unaware bridge. It is not enabled on the shared CPU port, whose
-   TX frames carry an explicit port mask in the CPU tag; assisted
-   learning entries added on the CPU port with VID 0 use FID 1 so that
-   bridge traffic hits them. It is disabled when a port leaves the
-   bridge or when VLAN filtering is enabled on it.
-   Enable the lookup-hit isolation fallback (bit 0 of 0x0A10,
-   dal_rtl8367d_l2_lookupHitIsolationAction_set() in the vendor API)
-   and include each port's own bit in its port isolation mask on
-   family D. A LUT hit on a port outside the ingress port's isolation
-   mask then floods according to the ingress isolation mask, reaching
-   the CPU on standalone ports, including for tagged frames in IVL
-   VLANs, while same-port hits are still dropped.
-   Add a LUT init step that clears PBFIDEN, sets LOOKUP_HIT_ISO_ACT,
-   clears IPMC_HASH and BCAM_DISABLE, and writes 3000 to the aging
-   timer register, as dal_rtl8367d_l2_init() does (units of 0.1 s, i.e.
-   300 s).
-   Do not advertise fdb_isolation and set max_num_bridges to 1: the
-   driver reserves FID 0 for standalone ports and assigns fixed FID 1
-   to offloaded VLAN-unaware bridge ports, instead of allocating FIDs
-   1..3 across several bridges. This limits the switch to allocating one
-   new bridge number. DSA allocates bridge numbers system-wide, so a
-   bridge that already has a number from another switch may also be
-   offloaded here; VLAN-unaware bridges in that case share FID 1, a known
-   limitation. Conversely, if bridge number 1 is already held by a bridge
-   that does not span this switch, a new local bridge cannot get a number
-   in the advertised range and remains software-forwarded. The bridge
-   number is also what port_set_efid() uses to tell that a port is in an
-   offloaded bridge, so max_num_bridges must stay non-zero.
+The ACK filter does not run on a whole aggregate, as it does not run on
+segments split at enqueue.
 
-Register layouts follow the vendor RTL8367D API; the code itself is an
-independent implementation.
+What differs: a flow's bytes of up to one aggregate leave in one step,
+at most target/8 ahead of where the shaper would have spread them, so a
+packet of another flow can wait that long behind it instead of one MTU.
+qlen counts a whole aggregate as one packet. Aggregates that need longer
+and everything on a qdisc with no rate are split as before, and
+no-split-gso is unchanged.
 
-Base L2/LUT handling and port-based FID isolation in FID 1 were tested
-by Gustavo Foletto Mora on a TP-Link EX511 v2 (RTL8367S-VB, CPU port 6
-over 1G SGMII to an IPQ5018), including register readback across live
-vlan_filtering toggles and bridge leave, and unicast between standalone
-ports through a VLAN-unaware bridge. The lookup-hit isolation fallback
-(0x0A10) with self-port isolation masks was tested as well (no frame is
-sent back out of its ingress port), including a VLAN tagged on two
-bridge ports with the hosts on standalone ports of the same switch.
 
-Reported-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Closes: https://github.com/openwrt/openwrt/pull/19644#issuecomment-6708118180
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/dsa/realtek/realtek.h         |   4 +-
- drivers/net/dsa/realtek/rtl8365mb_l2.c    | 144 +++++++++++++++-
- drivers/net/dsa/realtek/rtl8365mb_l2.h    |   9 +
- drivers/net/dsa/realtek/rtl8365mb_main.c  | 199 +++++++++++++++++++++-
- drivers/net/dsa/realtek/rtl8365mb_table.c |  44 +++--
- drivers/net/dsa/realtek/rtl83xx.c         |   5 +-
- 6 files changed, 384 insertions(+), 21 deletions(-)
+ net/sched/sch_cake.c | 225 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 217 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/dsa/realtek/realtek.h b/drivers/net/dsa/realtek/realtek.h
-index fda385e..cee8e65 100644
---- a/drivers/net/dsa/realtek/realtek.h
-+++ b/drivers/net/dsa/realtek/realtek.h
-@@ -79,7 +79,9 @@ struct realtek_priv {
- 	 * create/update it. l2_(add|del)_uc uses a single table op and,
- 	 * internally, it might not need this lock. However, altering FDB
- 	 * may still collide, as well as l2_flush, with fdb_dump iterating
--	 * over FDB.
-+	 * over FDB. On the RTL8367S-VB (family D), l2_del_uc also looks the
-+	 * entry up before writing it, as two separate table queries, so it
-+	 * does depend on this lock.
- 	 */
- 	struct mutex		l2_lock;
- 	struct mii_bus		*user_mii_bus;
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_l2.c b/drivers/net/dsa/realtek/rtl8365mb_l2.c
-index cd5b333..162082e 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_l2.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_l2.c
-@@ -45,6 +45,21 @@
- #define RTL8365MB_L2_MC_D5_MBR_HI2_MSK		GENMASK(7, 7)
- #define   RTL8365MB_L2_MC_MBR_HI2_MSK		GENMASK(10, 10)
- 
-+/* Family D unicast (auto-learn / static) entry */
-+#define RTL8365MB_D_L2_UC_D3_VID_MSK		GENMASK(11, 0)
-+#define RTL8365MB_D_L2_UC_D3_IVL_MSK		BIT(13)
-+#define RTL8365MB_D_L2_UC_D3_PORT_LO_MSK	GENMASK(15, 14)
-+#define RTL8365MB_D_L2_UC_D4_PORT_HI_MSK	BIT(0)
-+#define RTL8365MB_D_L2_UC_D4_AGE_MSK		GENMASK(3, 1)
-+#define RTL8365MB_D_L2_UC_D4_STATIC_MSK		BIT(6)
-+
-+/* Family D multicast entry */
-+#define RTL8365MB_D_L2_MC_D3_VID_MSK		GENMASK(11, 0)
-+#define RTL8365MB_D_L2_MC_D3_IVL_MSK		BIT(13)
-+#define RTL8365MB_D_L2_MC_D3_MBR_LO_MSK		GENMASK(15, 14)
-+#define RTL8365MB_D_L2_MC_D4_MBR_HI_MSK		GENMASK(5, 0)
-+#define RTL8365MB_D_L2_MC_D4_STATIC_MSK		BIT(6)
-+
- /* Port flush command registers - writing a 1 to the port's MASK bit will
-  * initiate the flush procedure. Completion is signalled when the corresponding
-  * BUSY bit is 0.
-@@ -240,6 +255,96 @@ void rtl8365mb_c_l2_mc_to_data(const struct rtl8365mb_l2_mc *mc,
- 	data[5] |= FIELD_PREP(RTL8365MB_L2_MC_D5_MBR_HI2_MSK, val);
+diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+index 281c72ac530d..e7bf7bc97d9f 100644
+--- a/net/sched/sch_cake.c
++++ b/net/sched/sch_cake.c
+@@ -1566,7 +1566,178 @@ static int cake_advance_shaper(struct cake_sched_data *q,
+ 	return len;
  }
  
-+void rtl8365mb_d_l2_data_to_uc(const u16 *data,
-+			       struct rtl8365mb_l2_uc *uc)
-+{
-+	u16 id = FIELD_GET(RTL8365MB_D_L2_UC_D3_VID_MSK, data[3]);
-+
-+	rtl8365mb_l2_data_to_mac(data, uc->key.mac_addr);
-+	uc->key.ivl = FIELD_GET(RTL8365MB_D_L2_UC_D3_IVL_MSK, data[3]);
-+	/* D has one shared VID/FID field, selected by IVL */
-+	uc->key.vid = uc->key.ivl ? id : 0;
-+	uc->key.fid = uc->key.ivl ? 0 : id;
-+	uc->key.efid = 0;
-+	uc->port = FIELD_GET(RTL8365MB_D_L2_UC_D3_PORT_LO_MSK, data[3]) |
-+		   (FIELD_GET(RTL8365MB_D_L2_UC_D4_PORT_HI_MSK, data[4]) << 2);
-+	uc->age = FIELD_GET(RTL8365MB_D_L2_UC_D4_AGE_MSK, data[4]);
-+	uc->is_static = FIELD_GET(RTL8365MB_D_L2_UC_D4_STATIC_MSK, data[4]);
-+}
-+
-+void rtl8365mb_d_l2_uc_to_data(const struct rtl8365mb_l2_uc *uc,
-+			       u16 *data)
-+{
-+	/* A VLAN-unaware bridge reaches us with VID 0. Its ports use
-+	 * port-based FID (RTL8365MB_D_UNAWARE_BRIDGE_FID) so the chip learns
-+	 * in SVL (IVL=0, FID=1), isolated from standalone ports in FID 0.
-+	 * Use the same key here so static entries match the learned ones.
-+	 * Only a real VID selects IVL. IVL_EN of the VLANs follows the VLAN
-+	 * filtering state (see rtl8365mb_d_vlan_4k_refresh_ivl()), so this
-+	 * matches the key the chip learns with. An entry read back with
-+	 * IVL=0 and FID 0 is written back with FID 1: the driver only
-+	 * creates SVL entries in FID 1, FID 0 is used by standalone ports,
-+	 * which have no FDB entries programmed by DSA.
-+	 */
-+	bool ivl = uc->key.ivl && uc->key.vid;
-+	u16 id = ivl ? uc->key.vid :
-+		       (uc->key.fid ? uc->key.fid :
-+				      RTL8365MB_D_UNAWARE_BRIDGE_FID);
-+
-+	memset(data, 0, RTL8365MB_D_L2_ENTRY_SIZE * 2);
-+	rtl8365mb_l2_mac_to_data(uc->key.mac_addr, data);
-+	data[3] = FIELD_PREP(RTL8365MB_D_L2_UC_D3_VID_MSK, id) |
-+		  FIELD_PREP(RTL8365MB_D_L2_UC_D3_IVL_MSK, ivl) |
-+		  FIELD_PREP(RTL8365MB_D_L2_UC_D3_PORT_LO_MSK, uc->port & 0x3);
-+	data[4] = FIELD_PREP(RTL8365MB_D_L2_UC_D4_PORT_HI_MSK,
-+			     (uc->port >> 2) & 0x1) |
-+		  FIELD_PREP(RTL8365MB_D_L2_UC_D4_AGE_MSK, uc->age) |
-+		  FIELD_PREP(RTL8365MB_D_L2_UC_D4_STATIC_MSK, uc->is_static);
-+}
-+
-+void rtl8365mb_d_l2_data_to_mc(const u16 *data,
-+			       struct rtl8365mb_l2_mc *mc)
-+{
-+	rtl8365mb_l2_data_to_mac(data, mc->key.mac_addr);
-+	/* key.vid and key.fid share storage; with IVL=0 the field holds the
-+	 * FID, and keeping it as read makes mc_to_data() rebuild the same key.
-+	 */
-+	mc->key.vid = FIELD_GET(RTL8365MB_D_L2_MC_D3_VID_MSK, data[3]);
-+	mc->key.ivl = FIELD_GET(RTL8365MB_D_L2_MC_D3_IVL_MSK, data[3]);
-+	mc->member = FIELD_GET(RTL8365MB_D_L2_MC_D3_MBR_LO_MSK, data[3]) |
-+		     (FIELD_GET(RTL8365MB_D_L2_MC_D4_MBR_HI_MSK, data[4]) << 2);
-+	mc->is_static = FIELD_GET(RTL8365MB_D_L2_MC_D4_STATIC_MSK, data[4]);
-+	mc->igmpidx = 0;
-+	mc->priority = 0;
-+	mc->fwd_pri = 0;
-+	mc->igmp_asic = 0;
-+}
-+
-+void rtl8365mb_d_l2_mc_to_data(const struct rtl8365mb_l2_mc *mc,
-+			       u16 *data)
-+{
-+	/* Same as for unicast: VID 0 means a VLAN-unaware bridge, use SVL
-+	 * with RTL8365MB_D_UNAWARE_BRIDGE_FID. key.vid and key.fid share
-+	 * storage, so a non-zero FID read back by data_to_mc() is preserved.
-+	 * An entry read back with IVL=0 and FID 0 is written back with FID 1:
-+	 * the driver only creates SVL entries in FID 1, FID 0 is used by
-+	 * standalone ports, which have no MDB entries.
-+	 */
-+	bool ivl = mc->key.ivl && mc->key.vid;
-+	u16 id = ivl ? mc->key.vid :
-+		       (mc->key.fid ? mc->key.fid :
-+				      RTL8365MB_D_UNAWARE_BRIDGE_FID);
-+
-+	memset(data, 0, RTL8365MB_D_L2_ENTRY_SIZE * 2);
-+	rtl8365mb_l2_mac_to_data(mc->key.mac_addr, data);
-+	data[3] = FIELD_PREP(RTL8365MB_D_L2_MC_D3_VID_MSK, id) |
-+		  FIELD_PREP(RTL8365MB_D_L2_MC_D3_IVL_MSK, ivl) |
-+		  FIELD_PREP(RTL8365MB_D_L2_MC_D3_MBR_LO_MSK, mc->member & 0x3);
-+	data[4] = FIELD_PREP(RTL8365MB_D_L2_MC_D4_MBR_HI_MSK,
-+			     (mc->member >> 2) & 0x3f) |
-+		  FIELD_PREP(RTL8365MB_D_L2_MC_D4_STATIC_MSK, mc->is_static);
-+}
-+
- /*
-  * rtl8365mb_l2_get_next_uc() - get the next Unicast L2 entry
-  * @priv: realtek_priv pointer
-@@ -310,8 +415,11 @@ int rtl8365mb_l2_add_uc(struct realtek_priv *priv, int port,
- 	 * OS's back. As a trade-off, these will show up as permanent to users.
- 	 */
- 	uc.is_static = true;
--	/* age greater than 0 adds/updates entries */
--	uc.age = 1;
-+	/* age greater than 0 adds/updates entries. D has no EFID, so efid
-+	 * is not serialized (offloaded VLAN-unaware bridge ports use FID 1
-+	 * via port-based FID). Vendor code writes age 6 for D.
-+	 */
-+	uc.age = rtl8365mb_is_d(priv) ? 6 : 1;
- 	fi = rtl8365mb_get_family_info(priv);
- 	fi->l2_uc_to_data(&uc, data);
- 
-@@ -349,6 +457,38 @@ int rtl8365mb_l2_del_uc(struct realtek_priv *priv, int port,
- 	fi = rtl8365mb_get_family_info(priv);
- 	fi->l2_uc_to_data(&uc, data);
- 
-+	if (rtl8365mb_is_d(priv)) {
-+		struct rtl8365mb_l2_uc found = { 0 };
-+
-+		/* Do not blind-write: look the entry up first (as the vendor
-+		 * code does) so a missing entry is not (re)allocated. The
-+		 * lookup and the write are separate table queries, so this
-+		 * is not atomic; it relies on FDB operations being
-+		 * serialized by the caller.
-+		 */
-+		ret = rtl8365mb_table_query(priv, RTL8365MB_TABLE_L2,
-+					    RTL8365MB_TABLE_OP_READ, &addr,
-+					    RTL8365MB_TABLE_L2_METHOD_MAC, 0,
-+					    data, fi->l2_entry_size);
-+		if (ret == -ENOENT)
-+			return 0;
-+		if (ret)
-+			return ret;
-+
-+		/* The key has no EFID on family D, so the entry found may
-+		 * belong to another port or bridge: leave it alone. DSA only
-+		 * programs static entries, so leave a dynamic one alone too,
-+		 * as the hardware may have relearned or aged it since the
-+		 * lookup.
-+		 */
-+		fi->l2_data_to_uc(data, &found);
-+		if (found.port != port || !found.is_static)
-+			return 0;
-+
-+		/* rebuild the write payload: the read overwrote data[] */
-+		fi->l2_uc_to_data(&uc, data);
-+	}
-+
- 	/* it looks like the switch will always add/update the entry,
- 	 * even when age is 0 or uc.key did not match an existing entry,
- 	 * just to immediately drop it because age is zero. You can still
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_l2.h b/drivers/net/dsa/realtek/rtl8365mb_l2.h
-index a9f9ae4..449ecca 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_l2.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb_l2.h
-@@ -13,9 +13,13 @@
- #include "realtek.h"
- 
- #define RTL8365MB_C_L2_ENTRY_SIZE		6
-+#define RTL8365MB_D_L2_ENTRY_SIZE		5
- /* Highest L2 entry size of any supported chip, used for sizing */
- #define RTL8365MB_L2_ENTRY_SIZE			RTL8365MB_C_L2_ENTRY_SIZE
- 
-+/* SVL FID used for an offloaded VLAN-unaware bridge on family D */
-+#define RTL8365MB_D_UNAWARE_BRIDGE_FID		1
-+
- struct rtl8365mb_l2_uc;
- struct rtl8365mb_l2_mc;
- 
-@@ -24,6 +28,11 @@ void rtl8365mb_c_l2_uc_to_data(const struct rtl8365mb_l2_uc *uc, u16 *data);
- void rtl8365mb_c_l2_data_to_mc(const u16 *data, struct rtl8365mb_l2_mc *mc);
- void rtl8365mb_c_l2_mc_to_data(const struct rtl8365mb_l2_mc *mc, u16 *data);
- 
-+void rtl8365mb_d_l2_data_to_uc(const u16 *data, struct rtl8365mb_l2_uc *uc);
-+void rtl8365mb_d_l2_uc_to_data(const struct rtl8365mb_l2_uc *uc, u16 *data);
-+void rtl8365mb_d_l2_data_to_mc(const u16 *data, struct rtl8365mb_l2_mc *mc);
-+void rtl8365mb_d_l2_mc_to_data(const struct rtl8365mb_l2_mc *mc, u16 *data);
-+
- int rtl8365mb_l2_get_next_uc(struct realtek_priv *priv, u16 *addr, int port,
- 			     struct realtek_fdb_entry *entry);
- int rtl8365mb_l2_add_uc(struct realtek_priv *priv, int port,
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 45c1f0d..fc38bd1 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -440,6 +440,33 @@
- #define RTL8365MB_LUT_PORT_LEARN_LIMIT_REG(_physport) \
- 		(RTL8365MB_LUT_PORT_LEARN_LIMIT_BASE + (_physport))
- 
-+/* Family D port-based FID registers (used to isolate an offloaded
-+ * VLAN-unaware bridge in FID 1 from standalone ports in FID 0)
+-static unsigned int cake_drop(struct Qdisc *sch, struct sk_buff **to_free)
++/* A GSO aggregate may stay whole in a flow queue while the time its bytes
++ * need on the wire is small against the tin's target. Splitting it costs a
++ * segmentation, a queue operation and a shaper step per segment, and hands
++ * the device single frames. The aggregate is charged to the shaper and to the
++ * flow's deficit with the overhead of every segment it carries, so the rate
++ * and the shares between flows are those of the split packets. What changes
++ * is the grain: the flow's bytes leave in one step, at most 1/8 of the AQM
++ * target ahead of where the shaper would have spread them. Without a rate
++ * there is no wire time to bound, so those aggregates are split.
 + */
-+#define RTL8365MB_D_PORT_PBFIDEN_REG		0x07AC
-+#define RTL8365MB_D_PORT_PBFID_BASE		0x07AD
-+#define RTL8365MB_D_PORT_PBFID_REG(_physport) \
-+		(RTL8365MB_D_PORT_PBFID_BASE + (_physport))
-+#define   RTL8365MB_D_PORT_PBFID_MASK		GENMASK(1, 0)
++#define CAKE_GSO_WHOLE_SHIFT	3
 +
-+/* Family D LUT lookup-hit isolation action: when set, a hit on a port
-+ * outside the ingress port's isolation mask floods according to the
-+ * ingress isolation mask instead of dropping the frame.
-+ */
-+#define RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT_REG	0x0A10
-+#define   RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT	BIT(0)
-+
-+/* Family D LUT configuration */
-+#define RTL8365MB_D_LUT_CFG_REG			0x0A30
-+#define   RTL8365MB_D_LUT_CFG_BCAM_DISABLE_MASK	BIT(6)
-+#define   RTL8365MB_D_LUT_CFG_IPMC_HASH_MASK	BIT(4)
-+/* RTL8367D_REG_LUT_CFG2 in the vendor API: the LUT aging timer, in units
-+ * of 0.1 s (dal_rtl8367d_l2_aging_set() writes seconds * 10). On family C
-+ * this address is the per-port EFID register!
-+ */
-+#define RTL8365MB_D_LUT_CFG2_REG		0x0A32
-+#define   RTL8365MB_D_LUT_AGING_DEFAULT		3000
-+
- /* Port isolation (forwarding mask) registers */
- #define RTL8365MB_PORT_ISOLATION_REG_BASE		0x08A2
- #define RTL8365MB_PORT_ISOLATION_REG(_physport) \
-@@ -2510,8 +2537,63 @@ static int rtl8365mb_port_vlan_filtering(struct dsa_switch *ds, int port,
- 			goto undo_egress_mode;
- 	}
- 
-+	if (rtl8365mb_is_d(priv) &&
-+	    dsa_port_bridge_dev_get(dsa_to_port(ds, port))) {
-+		/* PBFID is ignored while PBFIDEN is clear. Write them in the
-+		 * order that leaves the port in its previous state if the
-+		 * second write fails, and never leaves it with port-based FID
-+		 * enabled and FID 0: PBFIDEN first when enabling VLAN
-+		 * filtering (disabling port-based FID), PBFID first otherwise.
-+		 */
-+		if (vlan_filtering) {
-+			ret = regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFIDEN_REG,
-+						 BIT(port), 0);
-+			if (ret)
-+				goto undo_refresh_ivl;
-+
-+			/* Best effort, PBFID is ignored from here on */
-+			(void)regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFID_REG(port),
-+						 RTL8365MB_D_PORT_PBFID_MASK, 0);
-+		} else {
-+			ret = regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFID_REG(port),
-+						 RTL8365MB_D_PORT_PBFID_MASK,
-+						 RTL8365MB_D_UNAWARE_BRIDGE_FID);
-+			if (ret)
-+				goto undo_refresh_ivl;
-+
-+			ret = regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFIDEN_REG,
-+						 BIT(port), BIT(port));
-+			if (ret)
-+				goto undo_pbfid;
-+		}
-+	}
-+
- 	return ret;
- 
-+undo_pbfid:
-+	/* Only reached when enabling port-based FID, PBFIDEN is still clear */
-+	(void)regmap_update_bits(priv->map, RTL8365MB_D_PORT_PBFID_REG(port),
-+				 RTL8365MB_D_PORT_PBFID_MASK, 0);
-+undo_refresh_ivl:
-+	if (rtl8365mb_is_d(priv)) {
-+		/* DSA updates dp->vlan_filtering only after this callback
-+		 * returns, so old_ivl is the state before the change. Restore
-+		 * IVL_EN only if the change flipped it; refresh_ivl() would
-+		 * see no flip here and do nothing.
-+		 */
-+		bool old_ivl = rtl8365mb_d_want_ivl(ds, -1, false);
-+		bool new_ivl = rtl8365mb_d_want_ivl(ds, port, vlan_filtering);
-+
-+		if (new_ivl != old_ivl) {
-+			mutex_lock(&priv->vlan_lock);
-+			(void)rtl8365mb_d_vlan_4k_set_ivl(ds, old_ivl);
-+			mutex_unlock(&priv->vlan_lock);
-+		}
-+	}
- undo_egress_mode:
- 	/* The previous state was the opposite of the new one, see below */
- 	(void)rtl8365mb_port_set_vlan_egress_mode(priv, port,
-@@ -2736,6 +2818,46 @@ static int rtl8365mb_port_pre_bridge_flags(struct dsa_switch *ds, int port,
- static int rtl8365mb_port_set_efid(struct realtek_priv *priv, int port,
- 				   u32 efid)
- {
-+	/* Family D has no EFID (0x0A32 is RTL8365MB_D_LUT_CFG2_REG). Instead,
-+	 * assign port-based FID 1 to offloaded VLAN-unaware bridge ports
-+	 * (efid != 0 and !vlan_filtering) so their SVL entries do not collide
-+	 * with standalone ports in FID 0.
-+	 */
-+	if (rtl8365mb_is_d(priv)) {
-+		struct dsa_port *dp = dsa_to_port(&priv->ds, port);
-+		bool enable = efid && !dsa_port_is_vlan_filtering(dp);
-+		u8 fid = enable ? RTL8365MB_D_UNAWARE_BRIDGE_FID : 0;
-+		int ret;
-+
-+		/* PBFID is ignored while PBFIDEN is clear, so write them in
-+		 * the order that leaves the port usable if the second write
-+		 * fails: PBFID first when enabling, PBFIDEN first when
-+		 * disabling.
-+		 */
-+		if (enable) {
-+			ret = regmap_update_bits(priv->map,
-+						 RTL8365MB_D_PORT_PBFID_REG(port),
-+						 RTL8365MB_D_PORT_PBFID_MASK,
-+						 fid);
-+			if (ret)
-+				return ret;
-+
-+			return regmap_update_bits(priv->map,
-+						  RTL8365MB_D_PORT_PBFIDEN_REG,
-+						  BIT(port), BIT(port));
-+		}
-+
-+		ret = regmap_update_bits(priv->map,
-+					 RTL8365MB_D_PORT_PBFIDEN_REG,
-+					 BIT(port), 0);
-+		if (ret)
-+			return ret;
-+
-+		return regmap_update_bits(priv->map,
-+					  RTL8365MB_D_PORT_PBFID_REG(port),
-+					  RTL8365MB_D_PORT_PBFID_MASK, 0);
-+	}
-+
- 	return regmap_update_bits(priv->map, RTL8365MB_PORT_EFID_REG(port),
- 				  RTL8365MB_PORT_EFID_MASK(port),
- 				  efid << RTL8365MB_PORT_EFID_OFFSET(port));
-@@ -3472,6 +3594,36 @@ static int rtl8365mb_change_tag_protocol(struct dsa_switch *ds,
- 	return rtl8365mb_cpu_config(priv);
- }
- 
-+static int rtl8365mb_d_lut_init(struct realtek_priv *priv)
++/* the time @adjlen bytes take at the slower of the tin's and the global rate */
++static u64 cake_wire_ns(const struct cake_sched_data *q,
++			const struct cake_tin_data *b, u32 adjlen)
 +{
-+	int ret;
-+
-+	/* Ensure port-based FID is disabled on all ports at startup */
-+	ret = regmap_write(priv->map, RTL8365MB_D_PORT_PBFIDEN_REG, 0);
-+	if (ret)
-+		return ret;
-+
-+	/* Flood according to the ingress isolation mask when a LUT hit
-+	 * resolves to a port outside that mask, rather than dropping.
-+	 */
-+	ret = regmap_update_bits(priv->map,
-+				 RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT_REG,
-+				 RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT,
-+				 RTL8365MB_D_LUT_LOOKUP_HIT_ISO_ACT);
-+	if (ret)
-+		return ret;
-+
-+	/* Look up multicast by MAC (not DIP) and keep the CAM enabled */
-+	ret = regmap_update_bits(priv->map, RTL8365MB_D_LUT_CFG_REG,
-+				 RTL8365MB_D_LUT_CFG_IPMC_HASH_MASK |
-+				 RTL8365MB_D_LUT_CFG_BCAM_DISABLE_MASK, 0);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_write(priv->map, RTL8365MB_D_LUT_CFG2_REG,
-+			    RTL8365MB_D_LUT_AGING_DEFAULT);
++	return max(((u64)adjlen * q->rate_ns) >> q->rate_shft,
++		   ((u64)adjlen * b->tin_rate_ns) >> b->tin_rate_shft);
 +}
 +
- static int rtl8365mb_switch_init(struct realtek_priv *priv)
- {
- 	struct rtl8365mb *mb = priv->chip_data;
-@@ -3553,6 +3705,15 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
- 		goto out_error;
- 	}
- 
-+	if (rtl8365mb_is_d(priv)) {
-+		ret = rtl8365mb_d_lut_init(priv);
-+		if (ret) {
-+			dev_err(priv->dev, "failed to init LUT: %pe\n",
-+				ERR_PTR(ret));
-+			goto out_error;
-+		}
++static bool cake_gso_keep_whole(const struct cake_sched_data *q,
++				const struct cake_tin_data *b, u32 adjlen)
++{
++	if (!q->rate_ns)
++		return false;
++
++	return cake_wire_ns(q, b, adjlen) <=
++	       b->cparams.target >> CAKE_GSO_WHOLE_SHIFT;
++}
++
++/* Whether the whole aggregate @skb at the head of @flow may leave as one
++ * packet now: it is still short at the current rate, and COBALT has nothing
++ * to signal for any of its segments, so that judging it once is the same as
++ * judging each of them. That holds with no BLUE probability, outside the
++ * dropping state, and when even its last byte, sent behind all the others,
++ * leaves within the target: no segment is then over the target when it leaves,
++ * so none enters the dropping state, and a drop schedule still decaying from an
++ * earlier one (a non-zero count) decays with the time alone.
++ */
++static bool cake_gso_dequeue_whole(const struct cake_sched_data *q,
++				   const struct cake_tin_data *b,
++				   const struct cake_flow *flow, ktime_t now,
++				   const struct sk_buff *skb)
++{
++	const struct cobalt_vars *vars = &flow->cvars;
++	u32 adjlen = get_cobalt_cb(skb)->adjusted_len;
++	u64 sojourn;
++
++	if (vars->p_drop || vars->dropping ||
++	    !cake_gso_keep_whole(q, b, adjlen))
++		return false;
++
++	sojourn = ktime_to_ns(ktime_sub(now, cobalt_get_enqueue_time(skb)));
++	return sojourn + cake_wire_ns(q, b, adjlen) <= b->cparams.target;
++}
++
++/* Replace the aggregate at the head of flow @idx by its segments, so that the
++ * queue is what splitting at enqueue would have left: each segment with its
++ * own length and overhead, the enqueue time of the aggregate, and the backlog,
++ * memory and byte counts of the segments. The tin's packet count already holds
++ * every segment. @notify tells the parents about the change; cake_drop()
++ * passes false, since its caller reports the change of the queue it measures
++ * around it, and its @to_free, where cake_dequeue() passes NULL.
++ *
++ * Returns the number of packets added to the queue, or -1 when the aggregate
++ * could not be split: it is then left at the head, charged its current
++ * truesize, for the caller to drop through its own drop path, with the reason
++ * in @reason when that is not NULL. That happens when the segmentation fails,
++ * since a frame list that fails half way has lost the segments it had cut, and
++ * when the segments would account more than the backlog can hold: they are
++ * counted by their own length, which a size table can make larger than the
++ * length the aggregate was queued with.
++ *
++ * The aggregate leaves the queue before it is segmented: skb_segment_list()
++ * returns the aggregate itself as the first segment and links the others
++ * through its next pointer, so the packet behind it is kept here, and the
++ * memory it was charged at enqueue too, which the segmentation may change.
++ */
++static int cake_split_head(struct cake_sched_data *q, struct Qdisc *sch,
++			   struct cake_tin_data *b, u32 idx, bool notify,
++			   struct sk_buff **to_free,
++			   enum qdisc_drop_reason *reason)
++{
++	struct cake_flow *flow = &b->flows[idx];
++	struct sk_buff *skb = flow->head, *next = skb->next;
++	struct sk_buff *segs, *seg, *nskb, *last = NULL;
++	netdev_features_t features = netif_skb_features(skb);
++	ktime_t enqueue_time = cobalt_get_enqueue_time(skb);
++	unsigned int truesize = skb->truesize, segsize = 0;
++	u32 len = qdisc_pkt_len(skb), numsegs = 0;
++	enum qdisc_drop_reason why;
++	u64 slen = 0;
++	s64 dlen;
++
++	skb_mark_not_on_list(skb);
++	segs = skb_gso_segment(skb, features & ~NETIF_F_GSO_MASK);
++	if (IS_ERR_OR_NULL(segs)) {
++		why = QDISC_DROP_GENERIC;
++		goto unsplit;
 +	}
 +
- 	if (mb->sds_supported) {
- 		ret = rtl8365mb_sds_raise_rate_limits(priv);
- 		if (ret) {
-@@ -3656,12 +3817,16 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
- 
- 	/* Configure user ports */
- 	dsa_switch_for_each_port(dp, ds) {
-+		u32 iso_mask = upports_mask;
-+
- 		if (!dsa_port_is_user(dp))
- 			continue;
- 
-+		if (rtl8365mb_is_d(priv))
-+			iso_mask |= BIT(dp->index);
-+
- 		/* Forward only to the CPU */
--		ret = rtl8365mb_port_set_isolation(priv, dp->index,
--						   upports_mask);
-+		ret = rtl8365mb_port_set_isolation(priv, dp->index, iso_mask);
- 		if (ret)
- 			goto out_teardown_irq;
- 
-@@ -3676,13 +3841,17 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
- 	 * DSA ports.
- 	 */
- 	dsa_switch_for_each_cpu_port(dp, ds) {
-+		u32 iso_mask = downports_mask;
-+
- 		/* Use the first CPU port as trap_port */
- 		if (cpu->trap_port == RTL8365MB_MAX_NUM_PORTS)
- 			cpu->trap_port = dp->index;
- 
-+		if (rtl8365mb_is_d(priv))
-+			iso_mask |= BIT(dp->index);
-+
- 		/* Forward to all user ports */
--		ret = rtl8365mb_port_set_isolation(priv, dp->index,
--						   downports_mask);
-+		ret = rtl8365mb_port_set_isolation(priv, dp->index, iso_mask);
- 		if (ret)
- 			goto out_teardown_irq;
- 	}
-@@ -3705,9 +3874,25 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
- 		goto out_teardown_irq;
- 
- 	ds->assisted_learning_on_cpu_port = true;
--	ds->fdb_isolation = true;
--	/* The EFID is 3 bits, but EFID 0 is reserved for standalone ports */
--	ds->max_num_bridges = FIELD_MAX(RTL8365MB_EFID_MASK);
-+	if (!rtl8365mb_is_d(priv)) {
-+		ds->fdb_isolation = true;
-+		/* The EFID is 3 bits, but EFID 0 is reserved for standalone */
-+		ds->max_num_bridges = FIELD_MAX(RTL8365MB_EFID_MASK);
-+	} else {
-+		/* No EFID; FID 0 is used by standalone ports and FID 1 by the
-+		 * offloaded VLAN-unaware bridge via port-based FID, so allow
-+		 * at most one offloaded bridge. The bridge number it gets is
-+		 * what rtl8365mb_port_set_efid() takes as "offloaded" to
-+		 * enable port-based FID, so max_num_bridges must not be 0.
-+		 * Bridge numbers are allocated system-wide by DSA, so this
-+		 * does not stop a bridge that already has a number from
-+		 * another switch from being offloaded here as well; such
-+		 * bridges share FID 1 (known limitation). If bridge number 1
-+		 * is already used elsewhere, a new local bridge remains
-+		 * software-forwarded.
-+		 */
-+		ds->max_num_bridges = 1;
++	skb_list_walk_safe(segs, seg, nskb) {
++		numsegs++;
++		slen += seg->len;
++		segsize += seg->truesize;
++		last = seg;
 +	}
- 
- 	ds->configure_vlan_while_not_filtering = true;
- 
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_table.c b/drivers/net/dsa/realtek/rtl8365mb_table.c
-index f3c8749..da90031 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_table.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_table.c
-@@ -5,6 +5,7 @@
-  */
- 
- #include "rtl8365mb_table.h"
-+#include "rtl8365mb.h"
- #include <linux/regmap.h>
- 
- /* Table access control register */
-@@ -16,10 +17,13 @@
- /* Should be one of rtl8365mb_table_l2_method enum members */
- #define   RTL8365MB_TABLE_CTRL_METHOD_MASK	GENMASK(6, 4)
- #define   RTL8365MB_TABLE_CTRL_PORT_MASK	GENMASK(11, 8)
-+/* Family D: SPA is 3 bits */
-+#define   RTL8365MB_D_TABLE_CTRL_PORT_MASK	GENMASK(10, 8)
- 
- /* Table access address register */
- #define RTL8365MB_TABLE_ACCESS_ADDR_REG		0x0501
- #define   RTL8365MB_TABLE_ADDR_MASK		GENMASK(12, 0)
-+#define   RTL8365MB_D_TABLE_ADDR_MASK		GENMASK(11, 0)
- 
- /* Table status register */
- #define RTL8365MB_TABLE_STATUS_REG			0x0502
-@@ -29,6 +33,8 @@
- #define   RTL8365MB_TABLE_STATUS_HIT_STATUS_MASK	GENMASK(12, 12)
- #define   RTL8365MB_TABLE_STATUS_BUSY_FLAG_MASK		GENMASK(13, 13)
- #define   RTL8365MB_TABLE_STATUS_ADDRESS_EXT_MASK	GENMASK(14, 14)
-+/* Family D: the address is bits [11:0], there is no EXT bit */
-+#define   RTL8365MB_D_TABLE_STATUS_ADDRESS_MASK		GENMASK(11, 0)
- 
- /* Table read/write registers */
- #define RTL8365MB_TABLE_WRITE_BASE			0x0510
-@@ -57,6 +63,7 @@ int rtl8365mb_table_query(struct realtek_priv *priv,
- 			  enum rtl8365mb_table_l2_method method,
- 			  u16 port, u16 *data, size_t size)
- {
-+	bool is_d = rtl8365mb_is_d(priv);
- 	bool addr_as_input = true;
- 	bool write_data = false;
- 	int ret = 0;
-@@ -91,7 +98,13 @@ int rtl8365mb_table_query(struct realtek_priv *priv,
- 		case RTL8365MB_TABLE_L2_METHOD_ADDR_NEXT_MC:
- 			break;
- 		case RTL8365MB_TABLE_L2_METHOD_ADDR_NEXT_UC_PORT:
--			cmd |= FIELD_PREP(RTL8365MB_TABLE_CTRL_PORT_MASK, port);
-+			if (is_d) {
-+				cmd |= FIELD_PREP(RTL8365MB_D_TABLE_CTRL_PORT_MASK,
-+						  port);
++
++	if (unlikely((u64)READ_ONCE(sch->qstats.backlog) + slen >
++		     (u64)U32_MAX + len)) {
++		qdisc_qstats_overlimit(sch);
++		why = QDISC_DROP_OVERLIMIT;
++		/* @skb stays, as the first segment of a frame list */
++		skb_list_walk_safe(segs, seg, nskb) {
++			if (seg == skb)
++				continue;
++			skb_mark_not_on_list(seg);
++			if (to_free) {
++				tcf_set_qdisc_drop_reason(seg, why);
++				__qdisc_drop(seg, to_free);
 +			} else {
-+				cmd |= FIELD_PREP(RTL8365MB_TABLE_CTRL_PORT_MASK,
-+						  port);
++				qdisc_dequeue_drop(sch, seg, why);
 +			}
- 			break;
- 		default:
- 			return -EINVAL;
-@@ -146,8 +159,9 @@ int rtl8365mb_table_query(struct realtek_priv *priv,
- 	if (addr_as_input) {
- 		ret = regmap_write(priv->map_nolock,
- 				   RTL8365MB_TABLE_ACCESS_ADDR_REG,
--				   FIELD_PREP(RTL8365MB_TABLE_ADDR_MASK,
--					      *addr));
-+				   is_d ?
-+				   FIELD_PREP(RTL8365MB_D_TABLE_ADDR_MASK, *addr) :
-+				   FIELD_PREP(RTL8365MB_TABLE_ADDR_MASK, *addr));
- 		if (ret)
- 			goto out;
- 	}
-@@ -177,13 +191,23 @@ int rtl8365mb_table_query(struct realtek_priv *priv,
++		}
++		/* the reference skb_segment_list() took on it */
++		if (segs == skb)
++			consume_skb(skb);
++		goto unsplit;
++	}
++
++	skb_list_walk_safe(segs, seg, nskb) {
++		qdisc_skb_cb(seg)->pkt_len = seg->len;
++		qdisc_skb_cb(seg)->pkt_segs = 1;
++		cobalt_set_enqueue_time(seg, enqueue_time);
++		get_cobalt_cb(seg)->adjusted_len = cake_overhead(q, seg);
++	}
++
++	/* the list ends at the packet behind the aggregate */
++	last->next = next;
++	flow->head = segs;
++	if (flow->tail == skb)
++		flow->tail = last;
++
++	dlen = (s64)slen - len;
++	WRITE_ONCE(sch->q.qlen, sch->q.qlen + numsegs - 1);
++	qstats_backlog_add(sch, dlen);
++	WRITE_ONCE(b->backlogs[idx], b->backlogs[idx] + dlen);
++	WRITE_ONCE(b->tin_backlog, b->tin_backlog + dlen);
++	WRITE_ONCE(b->bytes, b->bytes + dlen);
++	q->avg_window_bytes += dlen;
++	q->buffer_used += segsize - truesize;
++	if (q->overflow_timeout)
++		cake_heapify_up(q, b->overflow_idx[idx]);
++	if (notify)
++		qdisc_tree_reduce_backlog(sch, 1 - numsegs, -dlen);
++
++	/* the aggregate, or the reference skb_segment_list() took on it */
++	consume_skb(skb);
++	return numsegs - 1;
++
++unsplit:
++	/* the drop paths uncharge the skb's own truesize */
++	q->buffer_used += skb->truesize - truesize;
++	skb->next = next;
++	if (reason)
++		*reason = why;
++	return -1;
++}
++
++/* @grown counts the packets that splitting an aggregate added to the queue */
++static unsigned int cake_drop(struct Qdisc *sch, struct sk_buff **to_free,
++			      unsigned int *grown)
+ {
+ 	struct cake_sched_data *q = qdisc_priv(sch);
+ 	ktime_t now = ktime_get();
+@@ -1591,6 +1762,16 @@ static unsigned int cake_drop(struct Qdisc *sch, struct sk_buff **to_free)
+ 
+ 	b = &q->tins[tin];
+ 	flow = &b->flows[idx];
++	/* drop one segment, as with split packets, not the whole aggregate */
++	if (flow->head && qdisc_pkt_segs(flow->head) > 1 &&
++	    (q->config->rate_flags & CAKE_FLAG_SPLIT_GSO)) {
++		int added = cake_split_head(q, sch, b, idx, false, to_free,
++					    NULL);
++
++		/* else the aggregate is dropped below */
++		if (added > 0)
++			*grown += added;
++	}
+ 	skb = dequeue_head(flow);
+ 	if (unlikely(!skb)) {
+ 		/* heap has gone wrong, rebuild it next time */
+@@ -1774,9 +1955,11 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	int len = qdisc_pkt_len(skb), ret;
+ 	struct sk_buff *ack = NULL;
+ 	ktime_t now = ktime_get();
++	bool same_flow = false, whole = false;
+ 	struct cake_tin_data *b;
+ 	struct cake_flow *flow;
+-	bool same_flow = false;
++	unsigned int grown = 0;
++	u32 adjlen = 0;
+ 
+ 	/* choose flow to insert into */
+ 	idx = cake_classify(sch, &b, skb, q->config->flow_mode, &ret);
+@@ -1814,7 +1997,14 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	if (unlikely(len > b->max_skblen))
+ 		WRITE_ONCE(b->max_skblen, len);
+ 
+-	if (qdisc_pkt_segs(skb) > 1 && q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
++	if (qdisc_pkt_segs(skb) > 1 &&
++	    q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
++		adjlen = cake_overhead(q, skb);
++		whole = cake_gso_keep_whole(q, b, adjlen);
++	}
++
++	if (qdisc_pkt_segs(skb) > 1 && !whole &&
++	    q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) {
+ 		struct sk_buff *segs, *nskb;
+ 		netdev_features_t features = netif_skb_features(skb);
+ 		unsigned int slen = 0, numsegs = 0;
+@@ -1853,10 +2043,12 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 		int ack_pkt_len = 0;
+ 
+ 		cobalt_set_enqueue_time(skb, now);
+-		get_cobalt_cb(skb)->adjusted_len = cake_overhead(q, skb);
++		get_cobalt_cb(skb)->adjusted_len = whole ? adjlen :
++						   cake_overhead(q, skb);
+ 		flow_queue_add(flow, skb);
+ 
+-		if (q->config->ack_filter)
++		/* the filter does not run on segments split above either */
++		if (q->config->ack_filter && !whole)
+ 			ack = cake_ack_filter(q, flow);
+ 
+ 		if (ack) {
+@@ -1877,7 +2069,8 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
  		}
  
- 		/* If so, extract the address */
--		*addr = 0;
--		*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDRESS_MASK, val);
--		*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDRESS_EXT_MASK, val)
--			 << 11;
--		/* only set if it is a L3 address */
--		*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDR_TYPE_MASK, val)
--			 << 12;
-+		if (is_d) {
-+			/* Bit 11 is "TYPE" in the register map, but the entry
-+			 * index (2048 hash + 64 CAM) needs 12 bits; the vendor
-+			 * code reads [11:0] as well.
-+			 */
-+			*addr = FIELD_GET(RTL8365MB_D_TABLE_STATUS_ADDRESS_MASK,
-+					  val);
-+		} else {
-+			*addr = 0;
-+			*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDRESS_MASK,
-+					   val);
-+			*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDRESS_EXT_MASK,
-+					   val) << 11;
-+			/* only set if it is a L3 address */
-+			*addr |= FIELD_GET(RTL8365MB_TABLE_STATUS_ADDR_TYPE_MASK,
-+					   val) << 12;
+ 		/* stats */
+-		WRITE_ONCE(b->packets, b->packets + 1);
++		WRITE_ONCE(b->packets, b->packets +
++			   (whole ? qdisc_pkt_segs(skb) : 1));
+ 		qstats_backlog_add(sch, len - ack_pkt_len);
+ 		q->avg_window_bytes += len - ack_pkt_len;
+ 		WRITE_ONCE(b->bytes, b->bytes + len - ack_pkt_len);
+@@ -1969,7 +2162,7 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	prev_backlog = sch->qstats.backlog;
+ 
+ 	while (q->buffer_used > q->buffer_limit) {
+-		drop_id = cake_drop(sch, to_free);
++		drop_id = cake_drop(sch, to_free, &grown);
+ 		if ((drop_id >> 16) == tin &&
+ 		    (drop_id & 0xFFFF) == idx)
+ 			same_flow = true;
+@@ -1977,7 +2170,7 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 
+ 	prev_qlen -= sch->q.qlen;
+ 	prev_backlog -= sch->qstats.backlog;
+-	b->drop_overlimit += prev_qlen;
++	b->drop_overlimit += prev_qlen + grown;
+ 
+ 	if (same_flow) {
+ 		qdisc_tree_reduce_backlog(sch, prev_qlen - 1,
+@@ -2198,6 +2391,15 @@ static struct sk_buff *cake_dequeue(struct Qdisc *sch)
+ 
+ 	/* Retrieve a packet via the AQM */
+ 	while (1) {
++		enum qdisc_drop_reason unsplit = QDISC_DROP_UNSPEC;
++
++		/* an aggregate that COBALT may act on is judged per segment */
++		if (flow->head && qdisc_pkt_segs(flow->head) > 1 &&
++		    (q->config->rate_flags & CAKE_FLAG_SPLIT_GSO) &&
++		    !cake_gso_dequeue_whole(q, b, flow, now, flow->head))
++			cake_split_head(q, sch, b, q->cur_flow, true, NULL,
++					&unsplit);
++
+ 		skb = cake_dequeue_one(sch);
+ 		if (!skb) {
+ 			/* this queue was actually empty */
+@@ -2244,6 +2446,12 @@ static struct sk_buff *cake_dequeue(struct Qdisc *sch)
+ 			goto begin;
+ 		}
+ 
++		/* an aggregate that could not be split is not sent */
++		if (unsplit) {
++			reason = unsplit;
++			goto drop_skb;
 +		}
- 	}
++
+ 		reason = cobalt_should_drop(&flow->cvars, &b->cparams, now, skb,
+ 					    (b->bulk_flow_count *
+ 					     !!(q->config->rate_flags &
+@@ -2252,6 +2460,7 @@ static struct sk_buff *cake_dequeue(struct Qdisc *sch)
+ 		if (reason == QDISC_DROP_UNSPEC || !flow->head)
+ 			break;
  
- 	/* Finally, get the table entry if we were reading */
-diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
-index ad42c05..cfe7d42 100644
---- a/drivers/net/dsa/realtek/rtl83xx.c
-+++ b/drivers/net/dsa/realtek/rtl83xx.c
-@@ -602,7 +602,8 @@ int rtl83xx_port_fdb_add(struct dsa_switch *ds, int port,
- 
- 	/* Bridge ports use bridge.num as EFID, while standalone ports use
- 	 * EFID 0. FDB entries for the CPU port follow the bridge EFID due
--	 * to assisted learning.
-+	 * to assisted learning. Chips without an EFID in their L2 table
-+	 * (RTL8367S-VB) ignore it in l2_add_uc().
- 	 */
- 	efid = db.type == DSA_DB_BRIDGE ? db.bridge.num : 0;
- 
-@@ -654,6 +655,8 @@ int rtl83xx_port_fdb_del(struct dsa_switch *ds, int port,
- 	/*
- 	 * DSA_DB_BRIDGE ports use bridge number [1..N] as EFID, while
- 	 * DSA_DB_PORT use the default EFID (0), not used by any bridge.
-+	 * Chips without an EFID in their L2 table (RTL8367S-VB) ignore it in
-+	 * l2_del_uc().
- 	 */
- 	efid = db.type == DSA_DB_BRIDGE ? db.bridge.num : 0;
- 
---
++drop_skb:
+ 		/* drop this packet, get another one */
+ 		if (q->config->rate_flags & CAKE_FLAG_INGRESS) {
+ 			len = cake_advance_shaper(q, b, skb,
+-- 
 2.53.0
 
