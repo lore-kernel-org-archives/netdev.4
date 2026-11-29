@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961929;
-	b=jx3ZdbdlTfykjnQGkbjdCamn4LJMWiXzmjeb0vLavtSjPo0KhIMDrNtNwIdpQ+kau3m5
-	 gFl98DPogMCjlEFPV8vxLVDMZyTxzAGc5Tx+VN7IWp5J0MpZlKCmmo/j7rixVNTAtaw8Z
-	 JBsZUPZ5plN1PKuqhFVLAcd0I+fvDq3l6moZdYQXc3GIBrPjq6Gf11uyq054Zw52pVyC/
-	 IiLR28KiELUSKtyPiI3FiQA5q2HjhA45qAnnn/o81wB4U9fG3yxgASo1lEXp7GonM2NIp
-	 vdC5yGqNF2qO9wz+IBeAc75N4ogS9okWA8PxkACDPL0mOxl1khaQqVkk9zvFZZHW4/w==
+	t=1795962269;
+	b=3rAvcGBQNROluU4wnsISPEk4s4NbS74voe9Xjb8zNITWtV9Rps5ohkDWFznCsGrqHvRc
+	 pITNTrKfk23j90Gx4Yo5gnNJ0zIhZ2zm3O55pLn3+K3bg6TqzLAouw0MBxdBwlIejS6Wu
+	 cBwiR5d09oQ2PEZefIerO0BJ1W701/iIsVRCqBmhTiCDp4vy7bxIpamV5Y7ShntKAmAS6
+	 QTJTDlnH3IRdGTLnClpPZOeDCihiT7+J9zYxnu/Gywc+1rQ5Lpm4UU1CLZaDpgui08Gpz
+	 glPYp14G1RiVM1/7KsV9S4Wbj5kDR3ZCbjb49kxHZj9MySNlyH5IoF9h7dPk5566Omg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962269;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=hfsRI1GfXzzvIQ4MPTN8PSh2FTyZ8TCcHE9L+yF8MB4=;
-	b=Pk8UvujAn9BTOiVPi6Whpw76E1wsEOj+0HUz0apt8ytltkFWIoUpnIi/JRw1Pb9A8j/Z
-	 RLB597vccUW56ha0BRdqZ9pBMEhswPwzE6cerfsuCmD7vLKpI27bSEnV5KGXUugvsaVqI
-	 b/1piC9yBwa07HOOiGdhZZv5GnW5Ho+iqcnfYENQRbBDBGiIRcHBCn7p3ktyD94FnnFzs
-	 q+xLRRfXsZmOAtpjkPVGvhfFEp7n2HRSahDOFDK9VEj7+rtw4G+XJKKddyQdzIqXUVhJe
-	 qkTnD4548URkVHiIinsoEGSNT0cM/Rm7DSpCBvV32bQg2u6qwPvtmBGlhpbEVepF17Q==
+	bh=eqLg2H4/Tf/Vbltle5aE9vABgi3SNh7y9jE7w2tnPqA=;
+	b=XIEyN36i0k4cKtUlf5LXvBDlWh2JG2OD5rVH+eLLBm/bIQumGeeftaS1lXeTXlazU3EX
+	 xrWCmyC+LIhHr1KOJOCbw3NkN3Ak48RLoDeCTH5gvgFLvcXpDZNeC07+M/Ws7T9P3jiFA
+	 v1X2c9jx5BHhZpW5NHszfxxESBhP8AKYTs6ol+spEVhBoASLj6M23QipiHRqeD7jWEMqL
+	 Z0K1P11v1j80droQb0Pf/tRrO+4jl1WdNHQDbXHvgQLhENSLNy+aNnSmW9Mhqpiy9bYBG
+	 gkuElJ1/O35KSrqwRatDjdlq6PX4m1pD97p4l68uDBlp4UW6H2M+HK9I7QY9sjUwlDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ia2XQCAP;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N58CuRzF;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F168606A31C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 14:18:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F168606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4D3606A325
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 14:24:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C4D3606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ia2XQCAP
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9496ff065bcso1294366985a.3
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 06:18:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N58CuRzF
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921161ab1a2so134363806d6.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 06:24:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795961928; x=1796566728; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1795962268; x=1796567068; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hfsRI1GfXzzvIQ4MPTN8PSh2FTyZ8TCcHE9L+yF8MB4=;
-        b=Ia2XQCAPUjeQEU5wcz3iNeN/VN4KCghA1KVmJy4mwnW0IpuRqeIs9EQgD/7fwkGvk+
-         QS+8iZxU1CmZr3P3cHRfrUONzWpP9Qy6tlfaj/vsa10kSIFNzAE2Qsc1AidOsJ3oO5Og
-         M09D++nJEuVDZfe7DSetNFodsuxMm7VTa9BFbEaw7tzGdbmO+WjffJAehQfPsO4uoKv8
-         Vo6xCSx1I00Ahx2RXeSr+DK0ktuvIYiDV7cECKVVDIW3vh2TqW32kk675gYqJCrvzyAp
-         5BegCS3bclknusrJBJkyavn2uVGfQWJg/r7H1Zf5Qd+tBSywy7c+ICBrNjI70bIwH1Z/
-         CaEg==
+        bh=eqLg2H4/Tf/Vbltle5aE9vABgi3SNh7y9jE7w2tnPqA=;
+        b=N58CuRzFPN1SoHKTbAiKbYp6Y9VA3/TiCvZrqVGx8+KvKXWmqWL4WrgAKzIOG4DnLy
+         +2PP6TuTZlFHvhWclzHpQwnWBAPcHIo5S7OpzKZuMn80KO+0yI9+PpQMccnGycA+Qwej
+         EIYd/vsYhd/gtX5ntAslLhEXyqnOmKakLmDHDNwLIYR/btl3/c4YMfoDuvPJAsJOrAY+
+         rvG1zncTwbp4oCIdLiVO/iTn7S2cb8fWkMe/8SyiwzT6a4b5zoGl5GjGcnW/HVAYB6xD
+         irxS9ChbTkxvBPRDgzVC/EGAbtYZkAUXUALEIHS1Msn3m1ll9AgMtVXI2y01yTe/NaWU
+         1NEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795961928; x=1796566728;
+        d=1e100.net; s=20260707; t=1795962268; x=1796567068;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hfsRI1GfXzzvIQ4MPTN8PSh2FTyZ8TCcHE9L+yF8MB4=;
-        b=cVtIMGOKkZhXC60rmVvWa8OTXtw/3FhrDN1ZvQTs5bAjEr+TdgOk4li65LPd0Ls2fg
-         udHVhRclOu5HxKkIktIXZiViLTyglUfwQW4pUrFlDAVckMnUbGEZR40Z3JdP9eVLLeMV
-         6BjS8CI3H1neSRFhpCOfbLmXlC7dgdFt6olZxg5l7KG+SydC7N9YyehQZG6c0QLTNuau
-         KtsUAvoKUBqWXytyWftoh3jVUhmmN4bVe5JuxljgN6fG5zN6zq/Oysfy//1stFzmM9zY
-         h/ciXrrhh4AAxEF54DtCFr32D8TY7EV/HBSXjOmpY73aVX9dXVu2h27wlAL1Mu6I7vUd
-         Ef/g==
-X-Forwarded-Encrypted: i=1; AL+hErER1QJFFBm8D5PGwCCTHI7A0w+lAH/f5Sosk285CwUDPExegeWhv8IuCJX5ACwqvaYhHA5m9rI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5XiROGbwZTBzTBxmHePyq/iirVoapuYFofJUb7mSZHx8WNPg1
-	nD/D9y2sZXM1tCNyxWgSEbUh5pBsfp41yZ8NvJST/d7uoTx8fCxhISpMgMz2OlAGKcTtbDPQV9c
-	pOhP09PPttg==
-X-Received: from qknte5-n2.prod.google.com ([2002:a05:620a:2405:20b0:946:7d9:9d53])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:28c8:b0:949:7acc:1695
- with SMTP id af79cd13be357-949ba6c5900mr5169306985a.0.1795961928077; Sun, 29
- Nov 2026 06:18:48 -0800 (PST)
-Date: Sun, 29 Nov 2026 09:18:47 -0500
-In-Reply-To: <20261123174120.505808-1-sdf@fomichev.me>
+        bh=eqLg2H4/Tf/Vbltle5aE9vABgi3SNh7y9jE7w2tnPqA=;
+        b=vv0ALmVqi8RPxqB6QcZvHqsP01AtOzy7H9XKoJYFs1RqS5nlsQzsW8KT4c/NASBoDA
+         qxoqniLhG9a6xLL0FIUYFla8Yd5T6FcyBiUeRHawLxqz5C5uMLz4HtIcbNXLXtCS7i3i
+         pPg6bsTqdo9FW2HGQZw7XUhlXGk5V4o4qnf/XacJYEWYkgZ74XyVx+I42Ma++QEc8vDj
+         0wv/YHUkI77Juf7ZqzVuhps/8tuQntxlgIs4VUJctstOEcv4tWNVzMkF/bfSzMrOiR03
+         IxfYYhw2J0/clUCbZHeGBuNMHl+PBWKVDR9qivjb1TvNbs2Q+kT2gGayyTooDtkV7JJz
+         pI4g==
+X-Forwarded-Encrypted: i=1; AL+hErEG2ObuOLr3wsWV16eJ9JMaCbAAHkEigRSYOiHcx17ybLGNA651jurOqets+JsESYrrDl88PBc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/W+k8I6/8iOBPvsfpv8/nucpYgbHwZmhbh/gcuSqfnj53SgMVd
+	/LxAstxvUjFU/vqgxBSdZgUhMlPABg+oZCBFVYfsyp9YLu/t7Lf18fk8bWix4YAuYEmpHxUqheQ
+	nM+FNI+u3aw==
+X-Received: from qvbne1.prod.google.com ([2002:a05:6214:4241:b0:921:1d17:172e])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:3d01:b0:921:6588:53ef
+ with SMTP id 6a1803df08f44-92165885458mr361090096d6.27.1795962267776; Sun, 29
+ Nov 2026 06:24:27 -0800 (PST)
+Date: Sun, 29 Nov 2026 09:24:26 -0500
+In-Reply-To: <20261123023548.3351531-2-piyus@iiitd.ac.in>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,87 +78,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261123174120.505808-1-sdf@fomichev.me>
-Message-ID: <willemb.17e91dd72a646@google.com>
-Subject: Re: [PATCH net-next 0/4] selftests: replace iperf with kperf and add RR
+References: <20261123023548.3351531-1-piyus@iiitd.ac.in> <20261123023548.3351531-2-piyus@iiitd.ac.in>
+Message-ID: <willemb.360aecefa3166@google.com>
+Subject: Re: [PATCH net 1/3] net/nfc: llcp: fix the 16-bit truncation that
+ overruns the SNL response skb
 From: willemb@google.com
-To: Stanislav Fomichev <sdf.kernel@gmail.com>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
-	pabeni@redhat.com
+To: Piyus Kedia <piyus@iiitd.ac.in>, David Heidelberg <david@ixit.cz>, netdev@vger.kernel.org
+Cc: oe-linux-nfc@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Kapil Vaswani <kapil@presceralabs.ai>, Piyus Kedia <piyus@iiitd.ac.in>
 Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Stanislav Fomichev wrote:
-> Recently added iperf throughput runs (918696-924166) have not been stable:
+Piyus Kedia wrote:
+> nfc_llcp_allocate_snl() accumulates the allocation size in a u16 while the
+> length it is given is a size_t:
 
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":99.60508305201279}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":90.65816851430006}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":92.02795621872379}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":98.78863365714747}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":103.38157195808748}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":93.64137239021106}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":101.73578035463773}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":78.15304223077422}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":103.79536587818043}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":91.48843017237692}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":75.27885187718259}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":103.5323033205535}
->    ktap-metric-json:  
-> {"goal":"higher","name":"throughput","value":92.04284599832805}
+> 	u16 size = 0;
+> 	...
+> 	size += tlv_length;
 
-> Compared to kperf devmem:
+> 	skb = alloc_skb(size, GFP_KERNEL);
 
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.588}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.606}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.54}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.552}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.561}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.616}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.532}
->    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.62}
+> nfc_llcp_recv_snl() builds one SDRES TLV for every SDREQ TLV of a received
+> SNL PDU and passes the total as tlv_length.  Each inbound SDREQ costs  
+> three
+> bytes - type, length, tid - and each SDRES it produces is four, so the
+> total
+> is four thirds of the PDU and about 48 KiB of SDREQs drives it past 65535.
+> The sum then wraps, alloc_skb() reserves a fraction of what is needed, and
+> nfc_llcp_send_snl_sdres() puts every entry of the list into it anyway:
 
-> This is most likely due to --pin-off we are doing with kperf. So replace
-> iperf with kperf (add regular and zerocopy variants).
+> 	hlist_for_each_entry_safe(sdp, n, tlv_list, node) {
+> 		skb_put_data(skb, sdp->tlv, sdp->tlv_len);
 
-> At the same time, add closed loop RR stats to estimate the amount PPS
-> we can take (so I can follow up with open loop RR).
+> skb_put() runs out of tailroom and trips skb_over_panic().  With 16400
+> SDREQs the accumulated length is 65600, which truncates to 64:
 
-> Stanislav Fomichev (4):
->    selftests: drv-net: kperf: support request-response tests
->    selftests: drv-net: add a closed-loop request-response test
->    selftests: drv-net: add a kperf stream test
->    selftests: drv-net: remove the iperf performance test
+>    skbuff: skb_over_panic: text:... len:382 put:4 head:... data:... tail:0
+>    kernel BUG at net/core/skbuff.c:215!
+>    RIP: 0010:skb_over_panic+0xcd/0xd0
+>     skb_put
+>     skb_put_data
+>     nfc_llcp_send_snl_sdres
+>     nfc_llcp_recv_snl
+>     nfc_llcp_rx_skb
+>     nfc_llcp_rx_work
+>     process_scheduled_works
 
->   .../selftests/drivers/net/lib/py/kperf.py     | 31 +++++++++++-
->   .../selftests/drivers/net/perf/Makefile       |  3 +-
->   .../selftests/drivers/net/perf/iperf.py       | 23 ---------
->   .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
->   .../selftests/drivers/net/perf/stream.py      | 40 ++++++++++++++++
->   5 files changed, 118 insertions(+), 26 deletions(-)
->   delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
->   create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
->   create mode 100755 tools/testing/selftests/drivers/net/perf/stream.py
+> Hold the size in a size_t so the value that reaches alloc_skb() is the one
+> the caller computed.  A request that large may now fail the allocation
+> instead, which the existing IS_ERR() path in both callers already handles.
 
-Please fix the 8 new ruff UP045 type-annotation errors in  
-tools/testing/selftests/drivers/net/lib/py/kperf.py and align the From and  
-Signed-off-by email addresses before respinning.
+> How this was found: by AI-driven fuzzing built on top of syzkaller.  Its
+> analysis was then checked by hand against the code, the fault was
+> reproduced
+> on net.git main under KASAN, and the patched kernel is clean on the same
+> reproducer with ordinary NFC LLCP traffic unaffected.
 
---
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 
-pw-bot: cr
+For all three patches in this series:
 
+https://patchwork.kernel.org/project/netdevbpf/list/?series=1219102
+
+Patches targeting net must include valid Fixes tags; please add Fixes tags  
+to all three patches, include a cover letter for the series, and CC the  
+maintainers listed by get_maintainer.pl before respinning.
+
+Also do not play games with the In-Reply-To. Use a Closes: (or Link:) tag  
+to point back to bug reports.
