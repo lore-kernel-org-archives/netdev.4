@@ -1,84 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980909;
-	b=Dqbnjilz5xZ7k6GRtdmiO0VMWrruM2BG7cXHdeYGiCYqb+1ZQ8NsvlEU1ayjOblKvSb0
-	 nNqZ5ybqE77ifkBHZbTpJZaCeACSBmBiRBzZLD01njV+xIqtTtj0vdlw8cn7TMejEsDrM
-	 oT17vujriSICiSupTQLT2b80+ROUrK6jOqM4IbYPbRhbOJd7jwunfz0VGsqGIPD7tQ8F8
-	 +AAGPj8D/0mm+IHYiAxRUA7Li0opKtc7F4Hg+SxhcTyPsZkLdX2zFO5aCJwJMSC22YhkJ
-	 zBgiUhOASCvCS3L7D5NbmGr015ac/hVkwnHjeE2r9acA+X4wDe26+MsbQpt29QJMi4Q==
+	t=1795982298;
+	b=I372HObNbvOPGV/VqdiW/oZSghg6Cq+zD8jThmpfx0UofQZN6NMQQI4GszlnrZbt4Nbr
+	 knDoVOSuqT0k+2P+jWw1HCDMe9Jedv8GZCK0rdY1YGo3XiqFbKT9p/asfargYc4le48aK
+	 q9pt1xSCUxuMfgxQ+1yIIH9p/UqY0Ye0RQaKHU4jvY4yyLow3TP14wBdr34SZERRAh2Ym
+	 ygHPJtGDptFtda+N0p8mwMfaOpMPyPKgxyFBSV+jZkQiU7IddYuRjjVXGzlrEVtLvzxka
+	 rfcYIJHYFwfow6B7IfuHLtBSdrsA4bc0C2zBt9v2WRHnNoNZoWFR8f+0XmVjX9kaITA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980909;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lE3+/fKBFdzZ8rGgzr/zQ1U5LWbNxMoUvQsY3s6zrrI=;
-	b=w/LWKRK/EVB49q+SBo765uI84ozuowjPrcNxJuJuA3NSAEwKMIbqUceqktKajGD4Cc+0
-	 RQoH+iD1JOUyh6BqpNbN6PEFfPF/0vrdl9qSH3YWyS+pwSyyJKXRWdHVK5v3FNLtvwcKc
-	 qzObOMqzhGusCx4WUgSn4W/1tS2pQhUStYw7cH+urlEIoa9E25BuKtxAi+QR5VxmoYfoS
-	 EohZnNI7rB6+K/q52MT5J5WIj120F+ChHcRO2LYSLba0oFYbZ5MFFisYNCVLd9LcLcrx8
-	 VS+Vw4GNW5OlGrVjAt7aG5sGEjDtvcGQqh/yfQWSKUm+MfSeoXCe+lZ6m8bYR+sIY6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982298;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=v3wswv2dLvuGmVJ0Zq/HLD40AdcZlI6QQFaKWTPZx34=;
+	b=wvxkG1PfeQ27bcYDQtZ8IdBFnqy355dWhrb8u3wdOv9ZhE5dKo3on5RswgMDvj9OfKUX
+	 70lIpPdwksxNuxT3GWj9mKrVhLUeFbsU2O1QSZUBS497cgFuTnqa6ZKgzi/vCYkXwgvpR
+	 5LuMkdFZT7ZoYCXlpcp2JHTziCmx07rVuweDL+5fYggT8zjO7tQ2TIcq08GeQnx2Yfj7t
+	 A839paJMhpWRBh8vliEtabk6LNGppIPCkPKblYY5Dvluis+D5UhTb+D5149T0CKOSTjhI
+	 YQqEbRkBYbXAwSzHPRZ/xZ1AoTXFuZp8u8Zut3tIXtsv7OwK9icy/ApnN4hZq7GTxPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eACrNK9D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=ahOzTcJp;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 510EC606A31C;
-	Sun, 29 Nov 2026 19:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C488A606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 19:58:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C488A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eACrNK9D
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CCE661F00896;
-	Sun, 29 Nov 2026 19:35:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795980908;
-	bh=lE3+/fKBFdzZ8rGgzr/zQ1U5LWbNxMoUvQsY3s6zrrI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eACrNK9DQOw5XxFsZyQrPm7xl1KkxVNgIx9Gzhm6kBjRio4txvE0rpsjKQLrJaz+V
-	 NcVZOLDxZzfi89OF94Lf86UKJpBnoQtNQHbp4NbNX1cst+NZhyRpHrspzJIpsgqjO5
-	 7JX9P7EgDGYkpF5mr8Un3ewP0ZYgDE308EkwgZt6AuLhVitys0rwR+pcu5bHfQmleO
-	 RFQX94mmxGHKv1w754jPaS2IKJTjoz+j0Y6VR5VFzUawnpq4kgPn3tHEMDq3ittnGG
-	 sR460nSpt+h/GAlyyBXjFzEq5Z4woTxwQuKuh/ABL5tZzwp+vRkyGGmzSnSgqm/fAZ
-	 AURWae21pj3eA==
-Date: Sun, 29 Nov 2026 21:35:04 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, samba-technical@lists.samba.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=ahOzTcJp
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3ac78f4c10bso4283094a91.1
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 11:58:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1795982297; x=1796587097; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v3wswv2dLvuGmVJ0Zq/HLD40AdcZlI6QQFaKWTPZx34=;
+        b=ahOzTcJpuYOaKRlaUqJqJJdQZlUk+uNcGMQaWTulHdx8xk+RReH0RzKxyxA6jvuye+
+         yyu3F5TBKkFd8RrseBHim2EjxZnZLIFnpTuUUEVByKLl4DpFUA+MiV8y68yQX1pQ6CBb
+         j+2jnvx8dzc5f8Wvoj8qtOm9pvOrjwreOwq3CKXujuo3AWoO/UM0wBeG/s75yuNWOyaV
+         R4fwdkVnBkiYHc8xwNGw4fGIHbyjs4VLUH0OrrVpzvFQljfX3f9YBFXKwX147oJycRZV
+         Xr9Jysd41sRNcZYzefUrrvMuQI6+6a6Kqb/N1g8zTolwFAzIRfu1bbvcEX2JuX6mE9zB
+         kIYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795982297; x=1796587097;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v3wswv2dLvuGmVJ0Zq/HLD40AdcZlI6QQFaKWTPZx34=;
+        b=LF7mbFHrRErBCZfzqRoxGrekjV3YmoPRPl0bHXa4OeCGy9lXiJyw6no9jHhv07R2Ds
+         7NPvXwOavUb1TUGUyZbC5/Bm4WWXNxb5roMUDEwDpKSrjbIgMCcq6wd92ERA/kON2rcC
+         4bDGtwWgNgBkhL6DJ3u4XVKZIAQbPtychSVadkbMaR+KT9nU8dPR4l98Imq5OF8zmXnP
+         GU7yMV2LeZIB56AdDOL9g8bbAVXFghjfe8eOPszWSIwPbzCQh3wbmMjzykVyXYhi064h
+         IyHvXsGfo+i4kjN6HamqC5LfVC6o0XG0hQmpG1qI4UhDpX86+0NbKetpThMiYEt/M4BD
+         2S2Q==
+X-Forwarded-Encrypted: i=1; AL+hErEih1SsmvYIKyszyC9Cl+eU2AI2lbGEaWVW5j8nEDdpf5bht8mZFX19QpFOGCD6ixOCiVaPZ4s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4cayyCyLZdA5QI0H+M4zBFpHDgrhBCKE7D9SZVBTLI3L54r9T
+	722yPGT4hpdKPHtkrC3yInLmu9t7WcYh/eEaxSjf2vj79znSc73oqI6xIxm7ns8Ggv/JW9O4h8b
+	386NZNXWMwt0QUl7Re/N0AnMqgW6lMCJalW4H0k+/+I8IqyPPmNAD
+X-Gm-Gg: AZFdTZd+bzKIdUwtfJRx5TARea5P+SV/V8BU1bVbj6zBwPb8aYfqBxPn0fKF8r2zioX
+	6A6ZjdCfDCngPnruRcD12pIC0l6cL3JiXT4yPQEGDqwvA5fVvI8ChilOgFGWALREk/UIuMhcP1/
+	61qeiEQrWqS7iQb78bkGuiS0aIMRbb22cLLMgRwSNijLEjJq7SmoUWLn4+e9G/4hZC9yqQc3XPM
+	eMuSceORd2ibiNlS7MGSI79gmyfe/Ac8xaxGPgqRzwnPYov68mndkC8+9533Xi+lKQjSkbMiHxN
+	ZhWI8dr30cOtm/6i2j8EzYur6pmRuQPLyO948Bak4OEPjcagH/uYEaQiRXyQqoG1ZEOzy4kJygg
+	SveEbnD+PM5LIsI6p8sSvszwbSCw=
+X-Received: by 2002:a17:90b:268c:b0:3b5:32db:11c with SMTP id 98e67ed59e1d1-3b532db0430mr10421626a91.12.1795982297108;
+        Sun, 29 Nov 2026 11:58:17 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ab582a3sm20654853a91.0.2026.11.29.11.58.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 11:58:17 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v7 00/14] KEYS: Drop key_type_dead
-Message-ID: <awx-aETVVeXvL8cU@kernel.org>
-References: <20261129170543.2915157-1-jarkko@kernel.org>
- <awxcqd5pArbBbCs9@kernel.org>
- <awx8-p5_ylfbt2Gd@kernel.org>
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ipsec] xfrm: iptfs: give a runt-started inner packet a MAC header
+Date: Sun, 29 Nov 2026 12:58:14 -0700
+Message-ID: <4de11468-7743-409e-83a6-d7c839df56d7@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e@mid.andrii.net>
+References: <e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e@mid.andrii.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,38 +105,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awx8-p5_ylfbt2Gd@kernel.org>
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 09:29:02PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 07:11:09PM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Nov 29, 2026 at 07:05:29PM +0200, Jarkko Sakkinen wrote:
-> > > This installation of the series is mainly published due the improved
-> > > draining code that filters according to the key type. Teardown is further
-> > > softened by a dedicated fail-tolerant WQ and chunked reading.  There is no
-> > > rush to merge this but getting the influenced subsystems to review their
-> > > part would be important and valuable so that we can start planning
-> > > scheduling with likely earliest ETA of v7.6.
-> > 
-> > v7.5 lands rhashtable migration (from assoc_array). For neither there
-> > is a perfect timing to land them as they do a "from old to new
-> > world" change but by staging these "vector fixes" the whole process
-> > is manageable. Nothing that unusual or unforeseen.
-> 
-> Although getting patches up to chunk based processing would make sense
-> already for v7.5, if that is possible (with a relaxed tone, would be
-> nice that's all).
-> 
-> That would simplify the changes for key_type_dead removal i.e., this
-> patch set, and we would get part of the code that needs to work properly
-> into production sooner.
+Both AI reviews [1][2] raise the same issue with this patch, which
+another of my patches fixes, plus two older issues outside it. Neither
+review was mailed to the list, so I am answering here.
 
-For chunked processing I could bring up keygcbench to kselftest. It's
-right now a C program with eBPF probe (also in C)  but I probably want
-to port it to Python (while keeping already function eBPF probe in C).
+Sashiko (netdev AI review) wrote:
+> Can this write past the end of the newskb buffer when skb->mac_len is
+> larger than the headroom of newskb?
+>
+> newskb comes from iptfs_alloc_skb(skb, ipremain, false). That call reserves
+> a fixed amount of headroom and ignores tpl->mac_len:
+[...]
+> The note below the --- line says "this copy relies on C1 ... for long MAC
+> headers". That patch is not in this tree. git am also drops the note, and
+> the Cc: stable tag lists no prerequisite.
+>
+> Would it be safer to check skb->mac_len against skb_headroom(newskb), or to
+> call skb_cow_head(), before the copy? Another option is to send this with
+> C1 as one ordered series.
+>
+> __input_process_payload() already has the same unchecked pattern:
+[...]
+> So a fix would need to cover both places.
 
-That would also help catching up some obvious perf regressions in the
-future.
+Sashiko (sashiko.dev) raised the same point.
 
-Br, Jarkko
+Yes. "xfrm: iptfs: reserve room for the outer MAC header in new inner
+skbs" [3] fixes it in iptfs_alloc_skb(), which both places allocate
+from: it reserves at least tpl->mac_len, rounded up to a cache line.
+Without it, this patch adds a second place with the overflow that
+__input_process_payload() already has, so it has to be applied after
+[3], and stable needs both, in that order.
+
+Steffen, could you take [3] first? If you would rather have them as one
+series, I will resend both as a v2, with the order spelled out for
+stable.
+
+Sashiko (sashiko.dev) wrote:
+> Also, if skb->mac_len is non-zero but smaller than ETH_HLEN, writing
+> eth_hdr(newskb)->h_proto writes past the end of the skb->mac_len-byte MAC
+> header into the IP header at newskb->data.
+
+That is true of every h_proto store on the xfrm receive path: the
+reuse branch of __input_process_payload() and
+xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap() guard with
+"if (skb->mac_len)" too. This patch follows them. I don't know of a
+device that hands ESP up with a MAC header shorter than ETH_HLEN, so I
+have left it as is.
+
+Sashiko (netdev AI review) wrote:
+> This issue was not introduced by this patch. The new comment names
+> __input_process_payload() as its model, but the allocate path in that
+> function does not have this mac_len guard:
+[...]
+> Should that store also be guarded with if (first_skb->mac_len)?
+
+Sashiko (sashiko.dev) raised the same point.
+
+Yes. Over IPIP, point-to-point GRE, ip6ip6 and ip6gre, only one inner
+packet per outer packet survives it. I have a fix ready that adds that
+guard, and will post it separately, with other IP-TFS receive fixes.
+
+Sashiko (sashiko.dev) wrote:
+> This problem wasn't introduced by this patch, but earlier in
+> iptfs_reassem_cont() the blkoff == 0 handling triggers [...] an
+> out-of-bounds read when skb is completely non-linear:
+[...]
+> Direct dereference of *skb->data neither checks that linear data is present
+> nor reads from the sequential state st at offset data, so it reads past the
+> empty linear buffer on a fully non-linear skb and otherwise inspects the
+> outer IP-TFS header subtype byte instead of the inner padding byte.
+
+Yes, that check reads the IP-TFS header instead of the data block. The
+fix, which reads the first octet of the data block with
+skb_copy_bits(), is in the same receive series.
+
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e%40mid.andrii.net
+[2] https://sashiko.dev/#/patchset/e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e%40mid.andrii.net
+[3] https://lore.kernel.org/all/a502a95c-de83-4f8d-986e-80f804ebe76c@mid.andrii.net/
+
+Andrii Tereshchenko
