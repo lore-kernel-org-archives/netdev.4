@@ -1,67 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990794;
-	b=k/U1oajd4g4o1u8ERCvkGSf4bCwp5PBPhFOuK3U1LVMQKij8clyo7rnxjmQHMv0HyKhk
-	 sl3IfpvH+3ASDKalVCumXiAcGzDq4Rl8gs5SJVx5vzCeH7WaGgliNYI9vybl1MZhVPB6V
-	 u5jEH1ewy1pXxhmU/PZryI7/mu5QgK3wnBvm8OubKxi8S2sqZR7xGxmMbmEAaNCqkP3i4
-	 MEABARnFjsTH4YoMcvJHNIBjSVrbjZhBA3wYUU/BB5wQlVGXKSCrlxatpmlLQebRodhAS
-	 N1Ab3U1GV/2NGbut7xi518nSsETPrNTCD8wKtW87j/3QSr9UJoHoZOvE27tQerlRl4A==
+	t=1795991802;
+	b=kZkFt86Hql2gDD5gFWjyapSeYZD70hgHOQ5wBFS30HlVAMEL1PxRDeOHzbLzDDui2Oer
+	 FvTiF2BIguDi4vbnJ1PNZ77lqE05k9Rh+YX9LnmpCh9KShOwEpT+xR2z+my4IZpj42kb4
+	 6wE0+g82ZBcX86oI0vOddrFNSa3EcVXrIJ8oHq1IqJ5UOS74NHp09PqtltWVmaEf1eZcA
+	 IEaSUWOW0DqV5P1uD7LRWveN6cOiDm/YS0i1vXc77oB1WgZxHOJoQd1QfZjDyvkX2CiBD
+	 sEyciV3D4WhOzMPYmq4aP/UTHTftQJvswJKGG31sOKOlAwPLOuqwjBUc3vewW0X5E3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990794;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=kqWUQJ1p6dGCw/zNRiTqI9El8Si5rADr5HBXoZg+W0Y=;
-	b=j3uWqf0ccKrD63mdkfjisQ0SK/ltJRlJx2EQWu9tuo8HPBMvhPL9/eTIOFMmNGkfVk0L
-	 KneJYzk1zJqj3T9O4tYHJwDF++IBr1rTqOGzkRPlaE/GTYVd4VfLfikiDlwNu3geXFJ8Z
-	 qsWG0r8VjNMD3LxwXM6vyWipUjx+0DFNfnpBBQAb47U1EenFWJi+tCiig92yP4bMjrjKM
-	 3YaZvyk0xdEBbgaPP5wC0ReqYe9UA5QZzdaiXzx1090GSvp3TT/FnRFx8OBSmwZPE6t5+
-	 Iy7VmP6u+/+3utWyF7Jrpz3zXKW7hjAA7+CWC3axZctBlCOfgCPe3Mqw/SnJge4WEQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991802;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qj8dhSF9Qd/QoV2avVmtqyt0sk2gleWc6V91YNfSdtc=;
+	b=lO72DBANdWg1tQ8cTMvXdDs0OLu+A+VfHnBERMrCqHH42/2IWKq9wXs/CubIwaBxQPZY
+	 NW3NzNohH9A2BmyD9H6p5TWkl0TRCyV+EdZh+COfBHMTrQ8+hkMXYhU3dVIhY61cbUBQS
+	 IfSWaJOsStkREGmz1FEQqJRgKXm21Z0JdHRROFX6FKfNVZpmc9wLo5mf+2MKTE5rtNnhP
+	 wSeNoPipsLGLSsrVFHSixD7MFpIVm+eySJKGRhBQ1yL4zOWFP7MMjQFX942GFwBqczTPW
+	 EgtAba7LIOKXlsv0PslowgGBH/1+mQDz96toeDtWsPUq9Js25JSgPbsSxk9X8KibZ/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="Nx/VAv7F";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=cbannister.uk;
+	spf=pass smtp.mailfrom=cbannister.uk;
+	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=GClABYiz;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eu1MQ8pl;
+	arc=none smtp.remote-ip=103.168.172.144
+Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4286606A325;
-	Sun, 29 Nov 2026 22:19:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4286606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8334A606A325
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 22:36:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8334A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Nx/VAv7F
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=kqWUQJ1p6dGCw/zNRiTqI9El8Si5rADr5HBXoZg+W0Y=; b=Nx/VAv7FbxjZ9ongnff8z0QoUm
-	fSwZTyas+87gqz0UxY+oy+8uDyUrrddxHE9epTlAQZjLa0ZZMrlaPGZ6U032qzxwpB+/WB9+cCcNM
-	JCgXYNv2UEHIHZBKVwYtkeDPSTeohqi0A0XDG+pW7z8/H8cXwnwBERKX2otqEHjR6RMU=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xXnFF-002DCY-F2; Sun, 29 Nov 2026 23:19:41 +0100
-Date: Sun, 29 Nov 2026 23:19:41 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: "Wiholm Willie, Tritech Solutions AB" <willie.wiholm@tritechsolutions.se>
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
+	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=GClABYiz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eu1MQ8pl
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id A1F55EC0A6E
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 17:36:40 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Sun, 29 Nov 2026 17:36:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm3; t=1795991800; x=1796078200; bh=qj8dhSF9Qd
+	/QoV2avVmtqyt0sk2gleWc6V91YNfSdtc=; b=GClABYizgSwl4kvUbPIXcLHiHs
+	VgSzhz+SKls5UTtX5cT5oKyQc3G/T3dmJx9HLPFjm2L+XBop+4lUB2xc57syTcPp
+	6tFLn9Ts+Wx0irxiF+Y/0Yo9LaMI13rvlDvQo3ZM71bx81AT5qE0dZ6iuSmznnd+
+	WWkHMZ+X/p8nwemKJksTAbBGThwyoyyDtH6OgJW2BVg5vMCAExh+VKLTB24Sh2PN
+	AmI2yuVxrf1O14MhaNldU2zEY65iO/f6QF3y0QMQtn6Zr6SLec+GsjwY8ul30tAR
+	CbBa8xu5hP+smFd1jWZ+SSC7WsLHzfGkGBEvyYuD3tg+krOjCKBQ3qFyNIhQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1795991800; x=1796078200; bh=qj8dhSF9Qd/QoV2avVmtqyt0sk2gleWc6V9
+	1YNfSdtc=; b=eu1MQ8plE1K901rNPsFJKrmPjpykppsniOCdKMrpT44rUBTsd8y
+	mQDiad+9e9eRR3pECKSff35bnHtRiwimZaEJkRXxFFfT4tS1uoqHxtSyZAZC9k+8
+	bjGXr5+sXooY/u22T1HrHlcAQsIz+ukuBEMuHJVYnXApGLl6Vh6ypMs55XzslyQP
+	Jm4qxSCNB1IOjN6DnaB3TR6b9r9JlA9veVkqBVzxM98yfW5vVNJlM4tbKSKpI24K
+	AwFflvCVK6OAgWqzGhqxCWiVJq7ciZsU53TVoi/vzaFWTn0naxPwu+PJW24aK3GC
+	KB8rV96NtNR2WGHOATT0rCxsq/9216xFEQg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=cbannister.uk a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795991800; d=cbannister.uk;
+	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:HIaFbCF5cxPxbYMFZawHSVSz988xTeZD2whxN0/mpUYLeQQ
+	aQ8w3lYjSC/UnWccMU/AjJjRz7mX0uKRmJt4kwLJvBRKSKpAOiHYsYbyljzDnr4U
+	2IjfEk8+BMLWAxTGTcuJSIdKRTj4EAFdzEAsTmy/hAQMxMTkcQmU30B04GRR8kVa
+	BLYmT7Np1EZ3w1/QUdNz+1wy6nLrOKliTkAP+L967Bc1+bUg1GiO10+8mIsu1yPJ
+	RN5/r0lNy1SKX6I5a4uQZydB/O9AqNRz1ETtiRHtrrWOf+iKdpKrMskfc3OOkOng
+	2ZZJc5R6X2S7mv7k/obz8wSACM0+eCGuYc5M8IA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:E5yoAsI8Cwd6mr7xLPh2/ozp7ibn5I9vGzs9mIJp11A=:tuXPFvgmoPMhB6Mg/1kRd9SnL8rVC1pA6RO9i8RRynI=;
+X-ME-Sender: <xms:-KgMazQySAMaGGkRQq1DnvSBN32OM64zkHyvMFpgeKCNwBzxN2vjgw>
+    <xme:-KgMa7KWMvVo_A_CVln4WixCitB2Z0xJZeDKy4A3W2eUDjtlXlm8R0n62SHV_YBkR
+    W4L6TuN_1gWVmayg6lsF2C5F4RfWhBfiyAo5YYJAH82yOc1Yfy1Uxx6>
+X-ME-Received: <xmr:-KgMa1E39p7Fv6eg4F4HYHTStykDAxgf-elTyoj-amy-8rYVYJ7cmqpIIvAtQ8l4WRT61UFliD7-0ezzf5E9Hr7QpJJ39o7WiRtC>
+X-ME-Proxy-Cause: dmFkZTFp8+U4ZPNXtVo4/XFRY73kihlQyRSGo6RHccqTXw3cW8Coe2i2vOsgn4nQtZT47R
+    y/RKSx2OsoPcuqTEWuyT1c0/8qv5IRz3mHMDXzPftHxE6BosenyFYF/SS/B8lmZSmVapNd
+    bm7PrSk8z/oxZDqkse9iJTV9nVDQGjgcEGVTp87JsQMGtIfbl8gaYuVVAUEgFzW1dIih8d
+    3f5j+KNvhV8SLDBT+O8lbCACk5pUnZLd9toXqq6t1bbzwajs9A3ikLJWmrRob897Qh/2Aj
+    UNRlGtsI3/Ot0aaqYsFNXZXJz2M8h8qpBwENau/VbCyOT8NDdUIHVh7dUzeQhVItKgI1BE
+    I0t5Tik7Vm5gqJOXy6yjhUhYW2r6NiRgdq8+WDkGW8k2rLNHUDb3za2FQxTWGIgS2+urWH
+    07bUXfw4Edt5CNJyZQJ8vAREslmWvh8pd6fyP0ACXAd32CoIg2KN9dcYQMQeeSQ2bCOv0P
+    iVbt5D9x6xVCFvaWRXL73S8wBGOo0ZbLmf2ZYPq2cF0cXoJdKLLYDPiDAEtnqgzHe3TPxz
+    D5UMUEWQj0kheRPDu8K6yxMvjIrCuU5ub/vF2KaMljA8fBAy4usSXkdDpZBMkwaSDJ9dkk
+    BxB9ymDUiUuvq2sPS0vhOEZZWjgwxzkwhD3yNm9nwMDHAmGMd5rQ+y82sY2A
+X-ME-Proxy: <xmx:-KgMaw3zoYbnos5ViVYIURApnN3RqsXbU_EaTqzo7dSlOtGx1jhdQQ>
+    <xmx:-KgMa1I1OMJDBvtgKDAs8yXK8U5l4kxsFqXPexkLcwNN8U-c0uG4EQ>
+    <xmx:-KgMa92rGIMMHUVMGtP8SnBs_EVQhaTpuBsR_76PYTFiev1YAY1dSQ>
+    <xmx:-KgMaxmek4vxhgganSv_lBhZf7Qlhyj2nf5n0fXAPUrzc7kd5Hvstw>
+    <xmx:-KgMa7PQH1T3VdK176tkJBvGJdw7xvgsyXkXDsjW-M-hoMj92pIrNEfJ>
+Feedback-ID: ic4a04a9c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 17:36:39 -0500 (EST)
+From: Chris Bannister <kernel@cbannister.uk>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
- Wake-on-LAN
-Message-ID: <fc0234cd-f01b-4e9d-b25e-e496b95ced55@lunn.ch>
-References: <20261127-wol-net-v1-0-769a2aff91df@tritechsolutions.se>
- <20261127-wol-net-v1-1-769a2aff91df@tritechsolutions.se>
- <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
- <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
+	netdev@vger.kernel.org
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 0/3] rtnetlink: build full rtnl_getlink() replies in one RTNL section again
+Date: Sun, 29 Nov 2026 22:36:25 +0000
+Message-ID: <20261129223628.2167924-1-kernel@cbannister.uk>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,30 +130,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 10:03:37PM +0000, Wiholm Willie, Tritech Solutions AB wrote:
-> On Fri, Nov 27, 2026 at 07:56:51PM +0100, Andrew Lunn wrote:
-> > Can this pin on the MAC actually generate interrupts? It would be
-> > better to turn it into an interrupt controller, so all the usual
-> > mechanisms just work, like PHY interrupts, not just WoL wake up.
-> 
-> Yes, by setting the PHYIE bit in the MAC_INTERRUPT_ENABLE
-> register I can generate interrupts. It also requires
-> PHY2MAC_INTR_POL in the GCR register which was not set
-> by the firmware on my board.
-> 
-> I tested it by manually setting PHY2MAC_INTR_POL, PHYIE
-> and INT_OE (DP83867 CFG3). Magic packet then triggers
-> an interrupt in eno1:mac.
+Since commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
+rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"), an RTM_GETLINK request
+that still needs RTNL looks the device up before taking RTNL and sends
+the reply after releasing it. Both gaps are reproduced on unmodified
+kernels:
 
-Great. So you need a Linux interrupt controller, so you can then
-ideally reference it in DT, in the PHY node, in the normal way.
+- A reply can be queued after a link notification built from newer
+  state on the same socket. systemd-networkd applies such a reply as
+  the current state, which is consistent with the VM boots where this
+  was found: they lost carrier just after gaining it and got no DHCP
+  lease. Reported in
+  https://lore.kernel.org/all/20261129214529.4059732-1-kernel@cbannister.uk/.
 
-There are a couple of DSA drivers which embed an interrupt controller
-in them, which you can use as an example. They support more than one
-interrupt, so are a bit more complex than what you need.
+- A request by ifindex that races a move of the device to another
+  netns can be answered with the device's data from its new netns.
+  Reported in https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/.
 
-   Andrew
+1/3 looks the device up under RTNL again for requests that need RTNL.
+2/3 sends the reply before releasing RTNL. 3/3 adds a deterministic
+selftest for the netns case, which fails on that commit and on
+v7.4-rc4 and passes with 1/3 and 2/3.
+There is no deterministic selftest for the ordering. A single-patch
+version of 1/3 and 2/3 is available if preferred.
+
+One point on 3/3 needs a maintainer's judgement. The test holds RTNL
+by making the copy_to_user() in SIOCGIFCONF fault on a userfaultfd
+page, so it rests on dev_ifconf() copying out under RTNL. I cannot
+judge whether a test that depends on that detail is acceptable; if it
+is not, 1/3 and 2/3 stand without it.
+
+Each patch states how its bug was found and how the fix was tested.
+In short, on v7.4-rc4 against v7.4-rc4 with this series, with the
+same config, host and binaries: the ordering reproducer nlrace.c [1]
+saw 8 to 20 inversions in each of five 60-second runs, against none;
+the netns reproducer counted 47 foreign replies in 20,000 iterations,
+against none; and a lockdep, PROVE_RCU and KASAN build of the series
+ran the reproducers with no report. The only modified kernels cited
+here were diagnostic v7.3.6 builds with an inserted delay, used to
+confirm the effect on systemd-networkd boots.
+
+AI assistance: the investigation, the reproducers, the fix, the
+selftest, the commit messages and this cover letter were produced by
+AI tools directed by me: Claude Opus 5.5, Claude Fable 5.2 and Claude
+Sonnet 5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via
+Codex. Claude Fable 5.2 designed the fix and the selftest, and
+gpt-6.2-astra reviewed the fix.
+
+I personally reproduced both regressions on a bare-metal machine,
+reviewed nlrace.c and the fix patches, read the selftest without
+running it, and read rtnl_getlink() and __dev_change_net_namespace().
+
+[1] https://github.com/zariel/linux-rtnetlink-getlink-regressions/blob/main/nlrace/c/nlrace.c
+
+Chris Bannister
+
+Chris Bannister (3):
+  rtnetlink: look the device up under RTNL in full rtnl_getlink()
+    requests
+  rtnetlink: queue the rtnl_getlink() reply before releasing RTNL
+  selftests: net: test that RTM_GETLINK answers from the target netns
+
+ net/core/rtnetlink.c                       |  73 +++--
+ tools/testing/selftests/net/.gitignore     |   1 +
+ tools/testing/selftests/net/Makefile       |   2 +
+ tools/testing/selftests/net/config         |   1 +
+ tools/testing/selftests/net/rtnl_getlink.c | 356 +++++++++++++++++++++
+ 5 files changed, 405 insertions(+), 28 deletions(-)
+ create mode 100644 tools/testing/selftests/net/rtnl_getlink.c
+
+
+base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
+-- 
+2.56.0
+
