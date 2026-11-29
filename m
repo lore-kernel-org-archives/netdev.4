@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795967978;
-	b=X48nqXFo4F3BV0JhKff0QJVBoSMpdyXgYYjnIyoD/I8fqKBiM7okvATTfAszaLiwUJOj
-	 06sM4HPJJAt0kzjiJIQd+Rmk1Oge7lHxdPE4ggK4KDgWKOsY/5mek+1jbFPmDrElmS8u1
-	 WoKUYPjK371I8ti0iEuQQyFTgM9CLnFnn0LozxvDyFYR/3ZknREeGwweim51nMXEOosb1
-	 Nh1Pte66tDXcrxl7EHmvysjTm+2vPmCrwmPm/U19k9ROE8RzD+0fcyYpo8XXyN5LAzpu3
-	 RMeXi2nFJq3p0zBUAaBy4vazXyMoRYyYPS7qWxcwFbfB2yUft8FkiADrMDFncpMs9Ig==
+	t=1795968058;
+	b=Y71B37NPvmf6xE7liRv3EihZ7S0+7xpBJ8XQ0bjbI00H9gmXpttPEHPzF4nFvGG/l/WU
+	 f7z2wbMHtYThD0qZwzoM/ugIJmMU4B1hZKfPGNFnGdkTXqefYhrBbZ9Og9RFtKVN6wCsH
+	 ELX7zb+L369+TRP9YDrImYoEjIkSHB0pAL0GCVu8+uB9mXaBVDkrJn7lKxcUe8s9QPwW8
+	 FXLtovur5OAQxyxM74ko37c3j5zHW/Xdmt/CvN5XwWUT4fuFGG3UiAVZa3Zu1JFPYlUYo
+	 t1hqKoLce2uK1EtivsIy0ujYbqXwagiCRuiHZPsLVSdJ5KtvE+MWSiWV5zf16hKs79g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795967978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968058;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JUWOzepS19/AjdQABze7iuNUyWAEaa2Ai/3RqmWEEic=;
-	b=nKxj2yrtHQ8oBCFNyuETi8ke4vlDNOZB+SMO/uR4Jgn0CQ0zMkCjsVf2G6Yzh4/x/7Uq
-	 hdr9CH+fuClJ86mIQGsI5ascFS3apMDG4/lYJr7TkbE2wKY/Kx9frODwQh0SlgI5ndgih
-	 RlmVmY/K3NxK0/aXSz3CkkMbggLGE9YHJ9+S2zehcss086q88xsLffU/IANSr2jKDrIoY
-	 FFlIqC9lE3/D7dNLa1NFu6FNyu/lBF9qbXPq/k3LDbfzkBg/4XX7xDT4x3PKGZzM9yeLQ
-	 qFUe5bGctPDRTTcoxhP8/M/pDHSZ24FjtvSZaq12T7sxzcHwy53lmNvEh7mhQPjdxQQ==
+	bh=EeFQjrr2yGBHlC8k39P/lR9w/fBP3RZ2I4r6W4yKZBE=;
+	b=RVEvxLvT09CmNv/lmP+Vez+Ox7JmK9NweRSaO4TGn8YfzQnbZ+29V8Fy5KYt53Rtyxb0
+	 +WhXLY6I/p97DaE4NltlhhCUrY22o204V+1Fp2F3vVmx8vf/8pe7zi2XZtDRx+K+uaQHo
+	 i977P9JsWHDBi6x2SR7RASWxsr5408mrPlNJCCh3/SH+4lWg6eGgPqcHEVCZDMTMuoVAT
+	 XdDnCCvtsn3oSetV8fAvMSFDqf7W7ky93k/jRXkngoubxG2mzxSVLbnWEGoQObHlyUjYm
+	 gf5xNs6bomOyy8i/kTHfbaYFZfluFLID32h3VNdXvQq5xZMHpztaktTIpA254mL+V7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gQvD22Xv;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="Y/idQMzk";
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D329606A323
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 15:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D329606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB045606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:00:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB045606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gQvD22Xv
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso4678761a12.0
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 07:59:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Y/idQMzk
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c511c0e2826so1103644566b.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 08:00:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795967976; x=1796572776; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1795968056; x=1796572856; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JUWOzepS19/AjdQABze7iuNUyWAEaa2Ai/3RqmWEEic=;
-        b=gQvD22XvMnl1AIesc/lgkFdBmOcTYJZni+hFU9dy6jNs4nLigfw2oKmX9lzECWa2wx
-         4GmM0JneX5T2cEGZIIV2tMS5Jd8wdi5UHGOrg9Yx80HRLlSet4QxWqtnDyKd4CSkMjcj
-         YK0gIyEn7rehHKBUlIRx46WnGfvlpNyVHO2DzbDlnUUun2RsKNufvbcVeXROh4vavkxL
-         YoozSIKEAQtphyZ3qWYolO/2wtV5qgktLYNOvBI070OyMTXWnwbuiC7acOPdjUCOQzh7
-         Q4HF20ewrj0ab2gzce0G7MjTm+J2AagEGAmGU1C5UPt96klY2x+AA8wyLIazvhiKGQ3/
-         KHKg==
+        bh=EeFQjrr2yGBHlC8k39P/lR9w/fBP3RZ2I4r6W4yKZBE=;
+        b=Y/idQMzk5VOtCPDA3PrW5GK1S6mwQO6noK41G1pylJU+o61OHAG26lqIcVT6hzRcZ2
+         bz9Bnp3vZkBW3Z5KJFkRamG2CHbfrQhAbbwW8AG3Qy5is7VXn1E9dOqvPu3/Bf6sF9Pw
+         NNSb+WlT6X746K7umrWYZY7pdg3IvodwATHfAH/f4x6zBMJty5kayunjsXQZWtlcIBPB
+         7HnlseaEOGSwnnTS2zsUT8Aepxc6wLdgyHm2sc+H0WMA1CcxFoV0s7n3tmUcqtC6eCZj
+         uGsa/DUs9mKFd//WWIgfni/RAvjFakdERo0zcJc/yUG5LYUpLXDb+Qx7oFSezXntXARQ
+         1bSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795967976; x=1796572776;
+        d=1e100.net; s=20260707; t=1795968056; x=1796572856;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JUWOzepS19/AjdQABze7iuNUyWAEaa2Ai/3RqmWEEic=;
-        b=KVwfOni8sV74yEdC16fRsuQTmQjC1WpuHWXTwMv1joHcvSRWtzCr5+wbaltsWJpjac
-         Cd1hfDmjbAHNJRnzeHYKh2R5ubfo/9DjZwGuvab5U90q4b0NZK+GWigqDuVoLKqNAy+O
-         rHnkTT/JqnWn1uUvRe6E0TY6ZYUGazFD5M51zP3BjbRYJfY3SSjaKURva3YowXsw+IGQ
-         6jQzX0Nq2pIgfDRvjYv5yh8jxx0YWhN6Hzs37dX8zdMt8eQLFGZZs9daur8Kr+eAbGGy
-         I+yJ6n+phaiTBRxmJxS4YyY4VR4VO5KgsJSUQ2JvSHgtbu/o+b+9w+4hFYqR3JC3P3QF
-         YdMA==
-X-Forwarded-Encrypted: i=1; AL+hErEb1TxTZjsG3WKnji+jJnNBNaCrsbj+10+ctVgmpe9ELRkgsTar6aAG865rtNY1q1mkEDfKXpU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Uzlqd0M1ZPtPiZE9YNN8/df37Wy7hHqFOoDPKsFGi7dFMMJwg
-	2Xm830Iha8tOT2KW8IsoolVWtkGSGhDiBLXREiVYRaGFa+7SnqAzl5Jd
-X-Gm-Gg: AZFdTZdUn1+X2bu279HWjlnolzNoNdHwYKs4hwWt0v4tAc584sUvtW/RgVmgoxdApdF
-	LD7YyxD+ngfymn+4ZZdw+VhQQmhub0MPG90Z62h20qLGHav9vvDUSSeQiaBe1T3jXr5ixVxpqOz
-	OMjwfJXZiXfgxX7PyIklv05bNkPBYQyJH8eNa/EEKDdcDjhclp6HfKQHiVVud5BviVl76X7hg3W
-	It/K62XQu5odIulWGbjCrE+IT1WYamKTHQuOe1FOmAAkPZu9gNLNDd8a1ibazfwXAQjHMSaEBn/
-	wHULVAnmmgBDjX3koTtZuJY298whmPem02jzqKPhLl8Rbc4aJxN6J6llen34h4sCp+NeAQQnCh4
-	EB1AIvlC6ASYQmQKGoj66Sf7QwZF259Wf0yrhy7vNfyc04TR8zVIw2GXUAgMXdDFSmzpepnG4/h
-	2cUTEuuFcJ6suKL8wy2mmKCT5Yf2tg91u4U/+KI8JV0QB/AcMei+xrb1hi93aOgXSbmN2rUpTyB
-	qjVgg9UMVyAvJoYVhw0Ymm2qFVCP8YTYCaH2SuACae8SHSSCPhcMV5Pau/Iw+lA1omTgFr/J6hc
-	3Fv/lqxMpWqmjPrAkZiKPAVxD4upblCb
-X-Received: by 2002:a17:90b:3f0f:b0:3b3:ba43:54bf with SMTP id 98e67ed59e1d1-3b41c925a7amr38221080a91.27.1795967976216;
-        Sun, 29 Nov 2026 07:59:36 -0800 (PST)
-Received: from thangnn-ASUS.. ([2a09:bac5:d459:2e1e::498:15])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578d771sm49798860a91.1.2026.11.29.07.59.33
+        bh=EeFQjrr2yGBHlC8k39P/lR9w/fBP3RZ2I4r6W4yKZBE=;
+        b=juwiKbDw72s0Oi+W7BfIY+RsEEzDtUUntWDFp07inSU53ftVVbofe3NiVX1FCpK7f2
+         vx/ciF1uTFCgv92M0Ou2tAdhUGdGajf4FweqF2hix8QtzImU0TepGzt3vdMSVBs2rtdp
+         zMZiBEs4CBMCTvauQtZOnENJrkxCLdVOTAamfO9MD2cIDlC3OMGdJp1qWx51dkZSZ3D6
+         rv+gHnFd3pBk3C4TZ9FEuAx7LfTz6vmSgcgXQjaUoUCLmaFjocPhu+/BKoVe18XWweuS
+         O5SYrR3+A5UFZFbkFoybVgC8FkvOTb8DtIbmgAmefTiHp6ilv8pae2b86dt7nc11nCom
+         zWTg==
+X-Forwarded-Encrypted: i=1; AL+hErFnqYc0o6uDaAwx8VlVyEZ3GQDJScMcRRMzcaPhslVqnTNzhZ/nzOVNv5OQ0CECC9GhsexNKc0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9LiI66wA0/wlaGcxZGMJ/wPYQN5Op1P/ktGd61l28IJFzzFP/d
+	bpLb7jxwc1jahaHcGGi376E4h887OqJPvpNInfoxWGdwVXROkf9YLAfoKcAey6e6tw==
+X-Gm-Gg: AZFdTZfPtO3BOnAV/LUSPs7tjIfV843nQXi3WlFzvOUrF6XZvCCMStb0XbIWMwbyizL
+	IGwNd/NoQxP9mRRvegay3Iwb2xwI1+F3J/st5TwPmBhGvSqDW6IJ1Drat0214iYOa065NW3lPe8
+	zKEt3IspXF97zlEj5SqYme1BroWCx1ZOwhEHfoU05dfGTtlN9f442rIUlOpGXLNbazquPR8tpVJ
+	dYddi/peUqBMdjd3+4Nkne1j0ck011Q7Dm8YCjUOfiaUs+1A5l6UjvfGeOikcPdTL4JJoraf0Aw
+	+8b8JwE2hG5aV+4ZHHTTQ56fCHnDqU3zlBNWMMQLn/26VzYL/CIcYvmqBICeoJwtqLOzuSFHvDN
+	6Yd/bP72DuWRtnwNqO1RRIFybOmSnERFLYj6cdp1jDpT1GljveOkmc1CO2/PdEX2bn8nbp31OaK
+	LikwUUqs3CbLecD6ur/WbJUNTJ/vLun1iBWgY1N/L+g/1NYkjM57X2VTK42BWNm14TpN84AFLN0
+	9kMr74jbK4DZu4v/+r3jiMQtpdeehAQEZmQ8ZLkeWYoaQtyTrXTAhhiXsS+PqmytHgnRo6LTe0O
+	qHi4S5qNwvfveeoflCuci+MXoK++dXe+5kE4GvW9oTY90yAkAPOpz1X79LATyA8vsBRWpmQ1LV+
+	z1quESK9adeOBxkbOKqz+Y7CJwF88e111g2h8/Sz04MuJpsGs2Qj+byNbWeDIjEC0QZjLrVFGaU
+	DGmEhFIne3rRfLtNRspMGKi7gNElX242TMhllMX0Ry2Z1tWLEk5WSQyf8DJNG5seVQTstN+MRgZ
+	HRY5x++10d85yDBR+lg6e3Lq4Wb4FZXUPUhNPboC98SIuvy0ffX6Oq/z51hBfYj4psKuNGqLFab
+	V4ygg20GYnZF
+X-Received: by 2002:a17:907:a712:b0:c4d:a05:a2e4 with SMTP id a640c23a62f3a-c513a9ae26fmr2260393866b.20.1795968055800;
+        Sun, 29 Nov 2026 08:00:55 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b022e84sm1077229266b.84.2026.11.29.08.00.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 07:59:35 -0800 (PST)
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+        Sun, 29 Nov 2026 08:00:55 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+fc3b1b923a16043b9d3c@syzkaller.appspotmail.com
-Subject: [PATCH net] tap: don't take consumer_lock in tap_sock_destruct()
-Date: Sun, 29 Nov 2026 22:59:30 +0700
-Message-ID: <20261129155930.234768-1-ngocthang2710.1999@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net-next] net: phylink: fix function name in phylink_replay_link_end() kernel-doc
+Date: Sun, 29 Nov 2026 17:00:52 +0100
+Message-ID: <20261129160052.3424069-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,66 +107,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tap_sock_destruct() runs when the last reference to the queue socket
-is dropped. That is not necessarily tap_release(): skbs written to the
-tap fd are charged to the socket, so the final sock_put() can come
-from sock_wfree() anywhere in the transmit path, with BH disabled and
-arbitrary locks held.
+The kernel-doc of phylink_replay_link_end() says that it must be called
+within the same rtnl_lock() critical section as a previous
+phylink_replay_link_start(). No such function exists. The helper that
+starts the replay is phylink_replay_link_begin(), and
+phylink_replay_link_end() warns when it is called without a prior
+phylink_replay_link_begin().
 
-syzbot hit this with a macvtap -> veth -> mirred -> wireguard setup.
-The wireguard tx worker sends the encrypted skb to a loopback endpoint
-while holding peer->endpoint_lock (SOFTIRQ-safe). loopback_xmit()
-orphans the skb, the tap socket goes away, and ptr_ring_cleanup()
-takes q->ring.consumer_lock, which is SOFTIRQ-unsafe:
+The wrong name came with commit 96969b132bf1 ("net: phylink: introduce
+helpers for replaying link callbacks").
 
-  WARNING: SOFTIRQ-safe -> SOFTIRQ-unsafe lock order detected
-  ...
-   tap_sock_destruct+0x40/0x3f8 drivers/net/tap.c:444
-   __sk_free+0x264/0x328 net/core/sock.c:2459
-   sock_wfree+0x234/0x6fc net/core/sock.c
-   loopback_xmit+0x144/0x6cc drivers/net/loopback.c:81
-   ...
-   send4+0x8cc/0xcf4 drivers/net/wireguard/socket.c:85
-   wg_socket_send_skb_to_peer+0xc0/0x19c drivers/net/wireguard/socket.c:174
-   wg_packet_tx_worker+0x188/0x75c drivers/net/wireguard/send.c:276
-
-The lock is not needed there. The refcount is zero and tap_put_queue()
-has already unpublished the queue and waited for an RCU grace period,
-so neither tap_handle_frame() nor a reader can touch the ring anymore.
-Drain it with __ptr_ring_consume() and free it without locking.
-
-Fixes: 362899b8725b ("macvtap: switch to use skb array")
-Reported-by: syzbot+fc3b1b923a16043b9d3c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=fc3b1b923a16043b9d3c
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-Tested in QEMU (x86_64, PROVE_LOCKING) with the syzbot C reproducer:
-without the patch the lockdep splat fires on the first run; with it,
-3 boots x 3 reproducer runs are clean and debug_locks stays 1.
 
- drivers/net/tap.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Notes:
+    The kernel-doc of phylink_replay_link_begin() also names a
+    pcs_link_down() method of the split PCS, which struct phylink_pcs_ops
+    does not have. That sentence is left as it is: "net: phylink: add
+    .pcs_link_down PCS OP" in the fwnode PCS series adds the op and calls it
+    from phylink_link_down() [1].
+    
+    Found by reading the code while porting OpenWrt to v7.4.
+    I used Claude (Anthropic) to help write these patches.
+    
+    [1] https://lore.kernel.org/netdev/20261117123956.11981-13-ansuelsmth@gmail.com/
 
-diff --git a/drivers/net/tap.c b/drivers/net/tap.c
-index 2f19fb07bb2d4..bcb37679c5a1f 100644
---- a/drivers/net/tap.c
-+++ b/drivers/net/tap.c
-@@ -440,8 +440,14 @@ static void tap_sock_write_space(struct sock *sk)
- static void tap_sock_destruct(struct sock *sk)
+ drivers/net/phy/phylink.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
+index d1f1142a98a..6f5af388210 100644
+--- a/drivers/net/phy/phylink.c
++++ b/drivers/net/phy/phylink.c
+@@ -4648,7 +4648,7 @@ EXPORT_SYMBOL_GPL(phylink_replay_link_begin);
+  * the phylib PHY.
+  *
+  * One must call this method only within the same rtnl_lock() critical section
+- * as a previous phylink_replay_link_start().
++ * as a previous phylink_replay_link_begin().
+  */
+ void phylink_replay_link_end(struct phylink *pl)
  {
- 	struct tap_queue *q = container_of(sk, struct tap_queue, sk);
-+	struct sk_buff *skb;
- 
--	ptr_ring_cleanup(&q->ring, __skb_array_destroy_skb);
-+	/* Last reference is gone and the ring is private. This may run from
-+	 * sock_wfree() in the xmit path, so don't take consumer_lock.
-+	 */
-+	while ((skb = __ptr_ring_consume(&q->ring)))
-+		kfree_skb(skb);
-+	ptr_ring_cleanup(&q->ring, NULL);
- }
- 
- static int tap_open(struct inode *inode, struct file *file)
+
+base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
 -- 
-2.43.0
+2.53.0
 
