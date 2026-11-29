@@ -1,97 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795973884;
-	b=hl0RTjuOEI4C2SHfFDIyY1BfRmt/GrYFn4I7s2cRFz+DMgQwb7de1pQrd/sS+Eh/OG/B
-	 HDpe8xAuByCMvUro0EXA/hyYDDcuxheIiPVU1cWbQfavpFgMhxXEN2guP2aWrWAveWLYB
-	 p8+EdBNOJc8wxZW72yGxwtiU/BGbNH+26hbOR2Q/rcYzkSznaFcDRx7H2q+Y9tgMsgQv4
-	 a0ZGPXFXYbnmvTvV92h/EPSN4k0ZpJrM6wrm4kRLVVIE026rYN9+21ta7V8DuWe4T4FFG
-	 VmNdUYzRpNeStZvvN7eAjPE4pHINP1N3DllTgaKQwZEEKThi+nKq73G4k5IfkbRBaRA==
+	t=1795974010;
+	b=DdSOu6dtM5KK9FwDvp5hmohRr5umwmvewJ6wgnyqLI1RkeZ3iXEFY9v7WnuuUu9frA6c
+	 7TLDhFd/FTr0M7hwuNoBV6Gi4vsFOhfJCXpE39q7F0GlhnhoYXpRR2RR/jvFZoyVkJ/y5
+	 1ASQ1m7qoNEu4f+ZiQ85zlgOGDjrBsd6XsxtBEL4RbZjPjoSLvX5uEd3Pr7kyfzLe5jm5
+	 rxj4JDU0/Z9F4zIoT2cj6Nlmdb5q2zv6lOYmniXSmj68IFQwuvaGn+9UN1pDEHBkRt77j
+	 0BJmw2kWJwEaRrTdBDBm64ykmFUZ5MvWfhPGgwZ6+nHaYJGoIO7Y3LnCF+v8iYTWq5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973884;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6Nqnsu+dl+OCdFhk9xRWU4MCRgp1xmqQbyg/8HA+x+I=;
-	b=bpt4kroOBEfajRW5XnoqqXSSPan4RbIYNkLf3Eo9zcNQp8pKZDUmg3vFncTEc0Hf/ZYt
-	 66aC8W7NvIcdDPoHsWYrI69Shn7txMsfCGICH6wcdaArd0t9/62RnpZb4rjfgED1cuf1H
-	 YssEkANDjax3wYeg3Hig9GSF9KbU8jPyd+lKOrDd7ZAGg5Pe9WAaIWvhBqhIU1y5G7AD7
-	 TbK1RPWBfaD0glX8xODEDinOdysYFKH/dtXg5/Rr6OmaccwWMTVZtBoQmvnGqtKFg4pLz
-	 LmGvDrdj+H9ETP290MFFAH5ur3WMvCGKRMcF8yyQN+zKx8sm9HiX831Ix/MmdI643KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974010;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=BNvWSO6K/QXkft6gSXe9fNo7PcWVHxXQVoBN+rrfndw=;
+	b=4VbJJZeGNmvdIJ6SxdcEBRcvIbjPNNXDkxFX1HBgBmCHe8aksxK/W5p4M5EGOt1SBG1U
+	 oNGMF2FD+cSP8YuCtvCe1oec9MERCp6lQVIc9oo2dacEhrr8JlKHBCy11c6rpdKyWoQVr
+	 tb4YC8uCrnUsR93auilBtiplR5Bz4Rsd9MygTJAT//vZEAvMOGaWR0ELdmQPC0AlaVbwO
+	 NSOayqAdKHJYEnsCK0nKoxxeXAmojsslJpPKYwnazvinHKMON3J2iL+eK/txGjBORw7g2
+	 7AzmW7GeP4imUX2EbE2EA/0TMNwHWGjx/TbRCHdJ/ppx6BysZ3J/kuSPi9M24BN4VkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gMNV8qEc;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vabrah3x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C411C606A32D
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 17:38:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C411C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A54606A31C;
+	Sun, 29 Nov 2026 17:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gMNV8qEc
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so6856997b3a.0
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 09:38:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1795973883; x=1796578683; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Nqnsu+dl+OCdFhk9xRWU4MCRgp1xmqQbyg/8HA+x+I=;
-        b=gMNV8qEcwDkUpp6rAkIM5EKCJI+m8FNX+iwcV0NzFvp6VdfOnoDXe25qYZJb08OtCc
-         zfnVxIYUwgdo/mJapLWnGyLQswnZVz1iYpecXWsFGVbmoA9EpSxvNZmO0UrNfyjMfwmO
-         bWdvPGIUJt6BSbkyePsQw08cl5Iv5zfTTZ7Oc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795973883; x=1796578683;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Nqnsu+dl+OCdFhk9xRWU4MCRgp1xmqQbyg/8HA+x+I=;
-        b=s/7MxHWk42qoT1tujVNT9Xb5vWMQIWfRGJ6QYjHpmyNLsJxVmAR3Z2SB4oWwFOwzly
-         fEnyVAXQE5FIEvqgukEvPCamBNU5rg+cJ4gt5S90HEaoyx+MELc2nYdpmdnvBTjTMdjS
-         1aT88g1fuFBX4wmI+OsPxJKnGJJsxXt9Jt9AVdLuut0GfTYwe1Ls8PD9qQBxFWB9TB7r
-         qphhplONpKQgIXmzqsfF1vL2g02ztYvTRNf/xAglisiStxBExzD3eKELUukmlwG9Q5Pa
-         vsyUmWp7ReGJMXfqZ3ptB8Tqdh6iWKrvDvr2PPMBZqMPlsuKdiDo+8A0UvNONXGRFWdm
-         CzeQ==
-X-Gm-Message-State: APuU4Z/gffdG5yQL5OVPbLOzEBUDiKIfU4VwZdD4NQJyvtjKKQXnIap4
-	ZFwIZIi6srwY99+jgx0+vdh0AdwPsyPKzbLWU8XYjoncg3IqZ2LcLBPX2vXN0Jd+p3c=
-X-Gm-Gg: AZFdTZe1atEi3exyWDTlKeBOEiEzi1rUaFgffYrMH7jIF7+F81Pvv1PCOLl94QI1ua/
-	+mMifjn0PzIJFWteeW2H0PeVYgaDLZiNEgYWESpRmnshW1WyixGQ9tXAVJU/QOyQ0luWOq6vNcd
-	Hs5LDnIiXO+kEgMHX1FnnTs2h3aSJ9OMrki9kVWZjlQcRVUn9fmUesTMZ9gW64ELuiLCqgh33cS
-	t11Zqpj2LXSjYM+4rRoK87u4obl2slvI37ZdZGVu7XjerktgAp2YfHfeMuELN6CSRyUYmDJNEKT
-	LBL1gmlpK2tntQTgHppKBlJmNGNqfyvtudxUlGoqn4SoOGK/Lny03ghYMKG+JhLn7Amq10B3JU1
-	T1SDrj5OsBwpuN+xmK7Vf3J37LiHfltpefny1xa6+Z/ZVO7hKhsB5l0L2q5SnyldOXBJpPtgWuK
-	Bif2oNIVt+w8Mmr73lIuQwFbMsfdnBEs1Ew/WJgu+MTz2iZq7fv17SzAT0jf9XTBrJ+ZRDgSibJ
-	Pmiy53HsG9dQD1qLmZ8Vdj/Vy1nRbPRPo0jNtG0t8LH+/3nHIxzklHQEX4s4c10MWHv3x8F6W95
-	XzU72XMQQwxpxw7sCuvctSpR1aw/sqzI9prSXy348/F5JJeEt6olnuUvDugqPVx+F0kKn5pYsF2
-	KEeQWf7jtZ0aMp+JZ1eWlAF/SxyNiSBZVJqwfjVQHioMKFsagqxApEaxi8BU1oK1CJdQMQQTIQO
-	1fGk8DUT++IA==
-X-Received: by 2002:a05:6a00:94e3:b0:88b:7278:ebf4 with SMTP id d2e1a72fcca58-8c87bdb41dcmr31378148b3a.18.1795973882966;
-        Sun, 29 Nov 2026 09:38:02 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077fe3fsm16612514b3a.4.2026.11.29.09.37.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 09:38:02 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Cong Wang <xiyou.wangcong@gmail.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev-bot+sashiko@kernel.org,
-	kapil@presceralabs.ai
-Subject: [PATCH net v4] net/sched: act_csum: bound the IPv6 jumbo payload length
-Date: Sun, 29 Nov 2026 23:07:55 +0530
-Message-Id: <20261129173755.1896739-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vabrah3x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C2EA1F000C1;
+	Sun, 29 Nov 2026 17:40:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795974009;
+	bh=BNvWSO6K/QXkft6gSXe9fNo7PcWVHxXQVoBN+rrfndw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Vabrah3xgQ0aU82dsdw+CDoKMDfhaT2NOZVdHIhXojUOEoAZu1833900WGR+9ODrz
+	 PrliecjU1hgjdUmVkoxa64ZQ7b8D9otMvW1Q86OFGhrs7laCAtlmc4eDfL96/AY52R
+	 9f8tacf1gvlpFm2Z9leJksm09I6Mhw3/GZD4uzQE5uqUFPC9LOaAIWfcHWcq2guWu3
+	 /SKe2vg4jZVWJKZ59Te8qp8MujAgsjcyX08jQkwxKY3zb/ug9cEsVtNGLozmHWPXF5
+	 h3SIqBrR+S/brkbO4WprDWDR/pv2jEgPzE6hAKNP0deFXIm2kF90+zuKn9wn96wAcF
+	 vknl1HvqOU+2g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 718B2392B1FE;
+	Sun, 29 Nov 2026 17:40:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,194 +54,54 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v8 0/8] tunnels: add core and gre drop reasons
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179597400825.2373400.14564296868387349938.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 17:40:08 +0000
+References: <20261123104210.199916-1-littlesmilingcloud@gmail.com>
+In-Reply-To: <20261123104210.199916-1-littlesmilingcloud@gmail.com>
+To: Anton Danilov <littlesmilingcloud@gmail.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, dsahern@kernel.org,
+ idosch@nvidia.com, linux-kernel@vger.kernel.org
 
-tcf_csum_ipv6_hopopts() trusts the 32-bit payload length from an
-IPV6_TLV_JUMBO hop-by-hop option without checking it against the skb:
+Hello:
 
-        *pl = ntohl(*(__be32 *)(xh + off + 2));
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-tcf_csum_ipv6() adds sizeof(struct ipv6hdr) to *pl and passes the
-resulting ipl to the per-protocol handlers as the packet extent.  For a
-jumbo option near 2^32, ipl + ntkoff in tcf_csum_skb_nextlayer() wraps
-to a small unsigned value, so pskb_may_pull() succeeds without pulling
-while ipl < hl stays false.  The transport handlers then read and write
-past the end of the skb:
+On Mon, 23 Nov 2026 13:42:02 +0300 you wrote:
+> Several tunnel receive and transmit paths free packets from unrelated
+> checks at a common drop site. For example, a missing GRE sequence
+> number and an old sequence number both increment rx_fifo_errors.
+> Reporting a reason through skb:kfree_skb and drop_monitor lets an
+> operator distinguish a tunnel configuration mismatch from a reordered
+> packet or a peer that restarted its sequence numbering.
+> 
+> [...]
 
-- tcf_csum_ipv6_udp()'s UDPLITE path passes the coverage length to
-  csum_partial(), triggering an out-of-bounds read up to 65535 bytes.
-  The resulting checksum is written into the transmitted packet, and the
-  coverage length comes from the packet too, so differencing two
-  coverages discloses the bytes past the skb exactly.
-- tcf_csum_ipv6_tcp(), tcf_csum_ipv6_icmp(), and the UDPLITE ul == 0
-  path pass ipl - ihl (> 2^31) to csum_partial()'s signed int len.  On
-  x86_64 without KASAN, arch/x86/lib/csum-partial_64.c uses bitwise
-  length checks and reads up to 63 bytes out of bounds (lib/checksum.c
-  under KASAN returns early on len <= 0, hiding these three).
-- Checksum stores write past the validated header into tailroom or
-  skb_shared_info without tripping KASAN.
+Here is the summary with links:
+  - [net-next,v8,1/8] ip_tunnel: add drop reasons to the generic RX path
+    https://git.kernel.org/netdev/net-next/c/4e4b117f611e
+  - [net-next,v8,2/8] ip6_tunnel: add drop reasons to the receive path
+    https://git.kernel.org/netdev/net-next/c/6108a106f45e
+  - [net-next,v8,3/8] gre: make gre_parse_header() report a drop reason
+    https://git.kernel.org/netdev/net-next/c/04b73045eb0a
+  - [net-next,v8,4/8] ip_gre: add drop reasons to the RX path
+    https://git.kernel.org/netdev/net-next/c/c846763f917a
+  - [net-next,v8,5/8] ip6_gre: add drop reasons to the RX path
+    https://git.kernel.org/netdev/net-next/c/f4b270ca1328
+  - [net-next,v8,6/8] ip_tunnel: make ip_tunnel_encap() return a drop reason
+    https://git.kernel.org/netdev/net-next/c/f2cb26952e66
+  - [net-next,v8,7/8] ip_tunnel: add drop reasons to the transmit path
+    https://git.kernel.org/netdev/net-next/c/f91c6de9c66d
+  - [net-next,v8,8/8] ip_gre: add drop reasons to the transmit path
+    https://git.kernel.org/netdev/net-next/c/c755da88995e
 
-Unprivileged users can hit this via CONFIG_USER_NS + CAP_NET_ADMIN, or
-remotely from a guest/container behind a bridge or act_mirred egress
-redirect where frames reach tc without passing ipv6_rcv() jumbo checks.
-
-  BUG: KASAN: slab-out-of-bounds in csum_partial+0x103/0x1f0
-  lib/checksum.c:119
-  Read of size 4 at addr ffff8880259642c0 by task syz-executor/13111
-   tcf_csum_ipv6_udp+0x19e/0x250 net/sched/act_csum.c
-   tcf_csum_ipv6+0x63c/0x780 net/sched/act_csum.c:549
-   tcf_csum_act+0x34d/0x480 net/sched/act_csum.c:601
-   tcf_action_exec+0x109/0x390 net/sched/act_api.c:1161
-   tcf_classify+0x13d/0x440 net/sched/cls_api.c:1875
-   tc_run+0x31a/0x460 net/core/dev.c:4491
-   __dev_queue_xmit+0x1a7e/0x2390 net/core/dev.c:4890
-   ip6_output+0x280/0x400 net/ipv6/ip6_output.c:248
-   rawv6_send_hdrinc+0xb90/0x1170 net/ipv6/raw.c:663
-  The buggy address is located 0 bytes to the right of
-   allocated 704-byte region [ffff888025964000, ffff8880259642c0)
-
-Fix this by validating the jumbo option in tcf_csum_ipv6_hopopts() the
-same way nf_ip6_check_hbh_len() does: require payload_len == 0,
-pkt_len > IPV6_MAXPLEN, and enough bytes after the network header to
-back the claimed length.  Also use check_add_overflow() in
-tcf_csum_skb_nextlayer() so length arithmetic cannot wrap.
-
-Per Documentation/process/generated-content.rst: the out-of-bounds read
-was found by an AI-driven fuzzing harness developed jointly by Kapil
-Vaswani and myself, which exercised the csum action under KASAN on
-x86_64.  The analysis, changelog, and patch were written with the
-assistance of an LLM and reviewed by hand; the before/after testing
-below the --- was run by us.  Additional affected paths were identified
-while addressing AI-generated reviews on the list and verified directly
-in the tree.
-
-Link: https://lore.kernel.org/r/20261112075159.3552470-1-piyus@iiitd.ac.in
-Link: https://lore.kernel.org/r/20261112075445.3555341-1-piyus@iiitd.ac.in
-Link: https://lore.kernel.org/r/20261119133557.3214802-1-piyus@iiitd.ac.in
-Fixes: eb4d40654505 ("net/sched: add ACT_CSUM action to update packets checksums")
-Suggested-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-v4: tcf_csum_skb_nextlayer() checks its sums with check_add_overflow()
-    rather than the second pskb_may_pull() v3 added, and hl becomes
-    unsigned int to match ihl/ipl/jhl.  That check did not do what its
-    comment claimed: where skb->len >= hl + ntkoff it passes with a
-    wrapped ipl still in hand, and where ipl + ntkoff cannot wrap it is
-    redundant, since ipl >= hl already gives hl + ntkoff <= ipl + ntkoff.
-    Changelog and comments cut.  The jumbo bound is unchanged from v2
-    apart from its comment.
-v3: added that pskb_may_pull(), now replaced.
-v2: changelog only - the exposure of the three csum_partial() callers on
-    a kernel built without KASAN.  The code was unchanged from v1.
-
-Tested on 7.3.1 with KASAN, in a single-VM qemu rig, same .config and
-image before and after; only net/sched/act_csum.o and the relink differ:
-
-              jumbo length  payload_len   before            after
-  variant A   0xFFFFFFCA    16            KASAN, VM lost    ok, exit 0
-  variant B   0xFFFFFFCA    0             KASAN, VM lost    ok, exit 0
-  control     none (PadN)   16            not run           ok
-
-Both faulting runs reach csum_partial() through the trace above.  After
-the patch both programs run to completion with every setup step
-succeeding and all four sendto() calls accepted, so the packets do travel
-the egress path and the action refuses the length.  The control is the
-same program with the jumbo option replaced by a PadN and a UDP-Lite
-length of 8, run on the patched kernel to show the walker still accepts
-an ordinary hop-by-hop option.
-
-Reproducer: not included here.  This bug was found with AI assistance,
-which Documentation/process/security-bugs.rst says to treat as public;
-the same paragraph says not to post the reproducer publicly.  It is a
-short shell script plus a ~40-line C sender, tested, and available on
-request.
-
- net/sched/act_csum.c | 39 +++++++++++++++++++++++++++++++++------
- 1 file changed, 33 insertions(+), 6 deletions(-)
-
-diff --git a/net/sched/act_csum.c b/net/sched/act_csum.c
-index 5fff52a8ca90..de314e88659a 100644
---- a/net/sched/act_csum.c
-+++ b/net/sched/act_csum.c
-@@ -16,6 +16,7 @@
- #include <linux/rtnetlink.h>
- 
- #include <linux/skbuff.h>
-+#include <linux/overflow.h>
- 
- #include <net/ip.h>
- #include <net/ipv6.h>
-@@ -136,9 +137,16 @@
- 				    unsigned int jhl)
- {
- 	int ntkoff = skb_network_offset(skb);
--	int hl = ihl + jhl;
-+	unsigned int hl, total;
- 
--	if (!pskb_may_pull(skb, ipl + ntkoff) || (ipl < hl) ||
-+	/*
-+	 * ipl comes from the packet header and can be close to U32_MAX,
-+	 * so ipl + ntkoff can wrap to a small value and cause pskb_may_pull()
-+	 * to succeed without pulling. Guard the additions against overflow.
-+	 */
-+	if (ntkoff < 0 || check_add_overflow(ihl, jhl, &hl) || ipl < hl ||
-+	    check_add_overflow(ipl, (unsigned int)ntkoff, &total) ||
-+	    !pskb_may_pull(skb, total) ||
- 	    skb_try_make_writable(skb, hl + ntkoff))
- 		return NULL;
- 	else
-@@ -449,7 +457,8 @@
- 	return 0;
- }
- 
--static int tcf_csum_ipv6_hopopts(struct ipv6_opt_hdr *ip6xh, unsigned int ixhl,
-+static int tcf_csum_ipv6_hopopts(struct sk_buff *skb,
-+				 struct ipv6_opt_hdr *ip6xh, unsigned int ixhl,
- 				 unsigned int *pl)
- {
- 	int off, len, optlen;
-@@ -463,13 +472,30 @@
- 		case IPV6_TLV_PAD1:
- 			optlen = 1;
- 			break;
--		case IPV6_TLV_JUMBO:
-+		case IPV6_TLV_JUMBO: {
-+			unsigned int avail = skb->len - skb_network_offset(skb);
-+			u32 pkt_len;
-+
- 			optlen = xh[off + 1] + 2;
- 			if (optlen != 6 || len < 6 || (off & 3) != 2)
- 				/* wrong jumbo option length/alignment */
- 				return 0;
--			*pl = ntohl(*(__be32 *)(xh + off + 2));
-+			pkt_len = ntohl(*(__be32 *)(xh + off + 2));
-+			/*
-+			 * Per RFC 2675 (and matching nf_ip6_check_hbh_len()),
-+			 * a jumbogram must have payload_len == 0, an option
-+			 * length > IPV6_MAXPLEN, and enough bytes in the skb
-+			 * to cover the claimed payload.
-+			 */
-+			if (pkt_len <= IPV6_MAXPLEN ||
-+			    ipv6_hdr(skb)->payload_len)
-+				return 0;
-+			if (avail < sizeof(struct ipv6hdr) ||
-+			    pkt_len > avail - sizeof(struct ipv6hdr))
-+				return 0;
-+			*pl = pkt_len;
- 			goto done;
-+		}
- 		default:
- 			optlen = xh[off + 1] + 2;
- 			if (optlen > len)
-@@ -521,7 +548,7 @@
- 				goto fail;
- 			ip6xh = (void *)(skb_network_header(skb) + hl);
- 			if ((nexthdr == NEXTHDR_HOP) &&
--			    !(tcf_csum_ipv6_hopopts(ip6xh, ixhl, &pl)))
-+			    !(tcf_csum_ipv6_hopopts(skb, ip6xh, ixhl, &pl)))
- 				goto fail;
- 			nexthdr = ip6xh->nexthdr;
- 			hl += ixhl;
+You are awesome, thank you!
 -- 
-2.43.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
