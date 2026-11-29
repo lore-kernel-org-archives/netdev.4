@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956405;
-	b=FtGJbcSAbUaFBTIy9E+kbjkwtOD/bVvLk1JAVrvp23/WrQ3jsxyUvYXdH24a/nW145ZG
-	 dXC3iLNh5P9duPMPeeqk3suiHyor0Rk0pJuRL4mra3LTLnwgRxJchdDyUUPNbhhrnOEsl
-	 yuhIEBNrwsMdroIKvQCKIojl2YhDpdQtUY6K+UKzzc1I7fCvTquf7V4JSNx8VXBaOx8wG
-	 aewo/I3Z2YUag54e6fpikA7+T4HmIlMBWObWlrN5di3fqEsW+Csbt5CuBAHM7cMLjtVjf
-	 rsclf0Wcq0KapD4t+1QgSAFrxA8ZhLjHNFcWXiMwBoxOW/dqpu1gyT4s9Cn+kTusUXw==
+	t=1795956411;
+	b=GoeLMw2vyOlxHwySQ8oShiH1QfGTtje9EwNJqXXLvwpmZfkiXWsShqU3ItgwdUU9VF20
+	 AuDcMTH6DJ8c11oOWQj/3sBeUVM/7tETCeYg9fJlUIRuQvxw3LTCMmo2jf1ucM7QhqqnQ
+	 28zS8fQN7g/3OjqzBaHIBsjHsUiYiKst8XgfaBsYyrYdrRd87P07OPbk2vQhT5I9UUjbG
+	 7kqeuyvi6opmaS+uf0Am/dbNrHD1q6mFYq8jaATK9L0+7tUpiEM0Rr2H6r67ffmU1FoSe
+	 SwoXPA0K+9lTddgupc1t4Mtdt3X+uumIP9B/r9DC2fuH1xAkH8CPqiQ5+dJJYtorrbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795956411;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=5XKcMLSKHW3MvKLXk92lB1GLST91t1T1hOjuUM7UCOI=;
-	b=3OC4UKijbk5XvsfnxfjalNQC3tvF0sS+ODd3x+30Aht/iWcmuHb8foUGEQ9kealZ7z12
-	 EjHE18yWFq4o0vRoZ/X0Xh3gLWdXD5gvhliFXKEnY1yx1/gJcGmXGe860xpo5/+xxld5m
-	 2pubtrHBKlHwdh+M/Jgb1Xdfxo2mfmnttfs5epFTj9DRAJ60T8eUnXkIg/7TQfRES3Ug2
-	 RHp+m51I8hUsOSueHIDytzHLvm2VXzXqECTg9pra+6QsUbO2IavLphIiaMRdP7XheXRlD
-	 Z+v3krmhKOcu2IPJnPKaAZM08Cb1rPZiy0W92TTab21gbYvyZ9mx5EMJ17l5z+uvFoA==
+	bh=VW/eXYWLLPmQlrGFsh1P3LlOUlWYI6XawYe3DEuNBi8=;
+	b=M47REjTcQS1hHTY5x8HjLfagNBHBNTTM8HfHR9vEgi/TBTBoKhwNRmmtwh9zEd6CdeEH
+	 N48hERm1ha+l37ON/5PQXV0Jr+2Amc7OrU7jSWPDoIadBG8OeR1a2+TqDpib76K4WJkg7
+	 gp/tWlGMeSB3H3HBuYfQDfVXVnT9Ra4u5JoSUAp3roPmMQPDVzwRJ6BKFoTQWTnqwIMbV
+	 zn3b+Ax04MiU0eG14pyq6LltWtkAmxwBMgGvKhRGOyTtE2h3r4FO1sYOZKh/sa1lDUIfY
+	 ZUDipiQLA2fkm9FJF+44yGEna4Hd4ZkyPfI+IzcARjIdPfdHHjPU2lS8Rper+hxllww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvkDR5KE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efynjgDO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47F0606A332;
-	Sun, 29 Nov 2026 12:46:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFDD606A686;
+	Sun, 29 Nov 2026 12:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvkDR5KE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C411F000C1;
-	Sun, 29 Nov 2026 12:46:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efynjgDO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395E51F00898;
+	Sun, 29 Nov 2026 12:46:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956405;
-	bh=5XKcMLSKHW3MvKLXk92lB1GLST91t1T1hOjuUM7UCOI=;
+	s=k20260515; t=1795956411;
+	bh=VW/eXYWLLPmQlrGFsh1P3LlOUlWYI6XawYe3DEuNBi8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WvkDR5KECUOl0m5l0pF5ukEh1FLaTyVO6bEgfNhoPFoNyUGrvebr+8BCNDNpiwBiM
-	 V0VP8doRFtoiKvbO91csuvVusmTCoGU/fe1VIbVW7DklvDoWxG2mxz74XJg8UouWuO
-	 +uqc3+1IUxGhpTAj404o5GHA5v6L2DqcxpiEvvf4/60Q3+1sJLQyNV5XHuTAMPlCen
-	 gRiPXDp1AgLWnD98XpGAfJxQ6mm+7lj7uC0hJUOIO/ejWIOykmjLwVFE80o3V90Q+x
-	 2E9lPnGnbqOXwfDfG8H2RrqgWeg71QD9tmUi6A52o8D4NuYxH3y1/QNkML0mPhbfOh
-	 t5aSoa7bIPQ3A==
-Subject: Re: [PATCH net-next v10 05/10] bnge: add ethtool support to manage
- RSS contexts
+	b=efynjgDOArUY7XU1X98Qdu4EipDmWnZfWyqsdL798zhmdIJ3VQO74M63z6hCcYcum
+	 RpIKApeumaaVgQiZ3deE4Kp7OM2c6PgMzBPcHqIAWtnRqg/oJ2hzcmom039k2rPBRD
+	 6GU8QdD1wZflssZZHFSzVcX+d4FQKTVJrAepInMr/i6mr2aju8ubRnhVEl3ZiVxsHV
+	 6PIApzYTVJTEM0d/0/KcwF4iUwFGBQnAa62AEh3j2bRglpCQG8Sjvv9Sc9VUeukRSJ
+	 IftVEhPikvb99FZw3XCMxUfUXfC3YATqzThEK5gSpcJLaBEatUAptkQpxGhbgZhiUG
+	 5UfT6CtciMUkw==
+Subject:
+ Re: [PATCH net-next v10 10/10] bnge: add cpu_rmap support for IRQ affinity
 From: netdev-bot+sashiko@kernel.org
 To: vikas.gupta@broadcom.com
 Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
@@ -50,11 +50,11 @@ Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
  bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
  vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
  dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Sun, 29 Nov 2026 12:46:44 +0000
-Message-ID: <179595640417.3146.10253284095250218376@kernel.org>
-In-Reply-To: <20261125115434.2080590-6-vikas.gupta@broadcom.com>
-References: <20261125115434.2080590-6-vikas.gupta@broadcom.com>
-X-sashiko-severity: Medium
+Date: Sun, 29 Nov 2026 12:46:49 +0000
+Message-ID: <179595640978.3146.2248814989251776899@kernel.org>
+In-Reply-To: <20261125115434.2080590-11-vikas.gupta@broadcom.com>
+References: <20261125115434.2080590-11-vikas.gupta@broadcom.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,124 +78,145 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] bnge_refill_dflt_rss_ctxs()
-  (drivers/net/ethernet/broadcom/bnge/bnge_vnic.c) calls…
+- [High] RX ring 0's slot in the aRFS cpu_rmap is never filled, so aRFS
+  still steers flows on ring 0's CPU to the wrong RX queue.
+- [Medium] The teardown in bnge_free_cpu_rmap() assumes each reader loads
+  rx_cpu_rmap once, but set_rps_cpu() loads it twice.
 
 --
 
-bnge: add ethtool support to manage RSS contexts
+bnge: add cpu_rmap support for IRQ affinity
 
-This adds ethtool create/modify/remove callbacks for RSS contexts in the
-bnge driver. Each context gets its own VNIC with its own indirection table
-and hash key. When the RX ring count changes, user contexts whose tables
-no longer fit are deleted, and contexts using the default table are
-resized and refilled.
+When CONFIG_RFS_ACCEL and NTUPLE are enabled, this patch allocates a
+cpu_rmap for the RX IRQ vectors, which turns aRFS on for bnge. At open,
+NQ0 (requested at probe) is added to the rmap first, so each vector's
+rmap index matches its RX ring index. If adding an IRQ to the rmap fails,
+aRFS is turned off for all rings.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> index c1064e53cfbf8..18f01b41b8cc1 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+> index de7320521a3e0..b031b3c0af0b4 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
 
 [ ... ]
 
-> @@ -403,7 +422,8 @@ int bnge_reserve_rings(struct bnge_dev *bd)
->  	if (old_rx_rings != bd->hw_resc.resv_rx_rings || rx_changed) {
->  		if (!bd->netdev || indir_lost ||
->  		    !netif_is_rxfh_configured(bd->netdev))
-> -			bnge_set_dflt_rss_indir_tbl(bd);
-> +			bnge_set_dflt_rss_indir_tbl(bd, NULL);
-> +		bnge_refill_dflt_rss_ctxs(bd);
->  	}
+> @@ -2569,6 +2583,50 @@ static void bnge_nq_free_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
+>  	irq->requested = 0;
+>  }
 >  
->  	/* Notify only now, so the notification reports the new ring count
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-> index a44971a7c74d3..7d587290c33ab 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
-
-[ ... ]
-
-> +void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
+> +#ifdef CONFIG_RFS_ACCEL
+> +/* set_rps_cpu() reads rx_cpu_rmap under rcu_read_lock(). Hide the pointer and
+> + * wait for readers that already loaded it before the rmap is freed.
+> + */
+> +static void bnge_free_cpu_rmap(struct bnge_net *bn)
 > +{
-> +	struct ethtool_rxfh_context *ctx;
-> +	unsigned long context;
-> +	bool resize = false;
-> +	u32 tbl_size;
+> +	struct cpu_rmap *rmap = bn->netdev->rx_cpu_rmap;
 > +
-> +	if (!bd->netdev)
+> +	if (!rmap)
 > +		return;
 > +
-> +	tbl_size = bnge_get_rxfh_indir_size(bd);
-> +	mutex_lock(&bd->netdev->ethtool->rss_lock);
-> +	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
-> +		if (ctx->indir_size != tbl_size) {
-> +			resize = true;
-> +			break;
-> +		}
-> +	}
-> +	mutex_unlock(&bd->netdev->ethtool->rss_lock);
-> +
-> +	/* bnge_check_rss_ctxs_lost() already dropped every context with a
-> +	 * user table when the table size changed, even if the table could
-> +	 * have been folded. Only the default contexts are resized here.
-> +	 */
-> +	if (resize) {
-> +		if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size)) {
-> +			dev_warn(bd->dev,
-> +				 "RSS contexts cannot be resized to %u entries\n",
-> +				 tbl_size);
-> +			return;
-> +		}
-> +		ethtool_rxfh_ctxs_resize(bd->netdev, tbl_size);
-> +	}
-> +
-> +	mutex_lock(&bd->netdev->ethtool->rss_lock);
-> +	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
-> +		if (!ctx->indir_user_size)
-> +			bnge_set_dflt_rss_indir_tbl(bd, ctx);
-> +	}
-> +	mutex_unlock(&bd->netdev->ethtool->rss_lock);
->  }
+> +	WRITE_ONCE(bn->netdev->rx_cpu_rmap, NULL);
+> +	synchronize_net();
+> +	free_irq_cpu_rmap(rmap);
+> +}
 
 [Severity: Medium]
+Does this sequence give the protection the comment describes?
 
-Can netlink RSS listeners be left with a stale view of these contexts
-after the ring count changes?
+set_rps_cpu() in net/core/dev.c loads dev->rx_cpu_rmap twice, with two
+separate plain loads:
 
-ethtool_rxfh_ctxs_resize() sends ETHTOOL_MSG_RSS_NTF for every context
-as soon as it updates ctx->indir_size:
-
-net/ethtool/common.c:ethtool_rxfh_ctxs_resize() {
+net/core/dev.c:set_rps_cpu() {
     ...
-	xa_for_each(&dev->ethtool->rss_ctx, context, ctx) {
-		ethtool_rxfh_resize(ethtool_rxfh_context_indir(ctx),
-				    ctx->indir_size, new_indir_size);
-		ctx->indir_size = new_indir_size;
-	}
-	mutex_unlock(&dev->ethtool->rss_lock);
-
-	xa_for_each(&dev->ethtool->rss_ctx, context, ctx)
-		ethtool_rss_notify(dev, ETHTOOL_MSG_RSS_NTF, context);
+	if (!skb_rx_queue_recorded(skb) || !dev->rx_cpu_rmap ||
+    ...
+	rxq_index = cpu_rmap_lookup_index(dev->rx_cpu_rmap, next_cpu);
+    ...
 }
 
-The message is built right away from the context's current table. A
-shrink does not touch the data, so the notification still carries the old
-i % old_rx_rings spread. That spread can name RX rings that no longer
-exist.
+Suppose the WRITE_ONCE(..., NULL) above lands on another CPU between
+those two loads. The reader passes the NULL check, then reloads NULL, and
+cpu_rmap_lookup_index() dereferences a NULL rmap. Because
+synchronize_net() runs after the store, it can't prevent this.
 
-The loop that follows then rewrites the default-table contexts with
-i % bd->rx_nr_rings. No notification is sent for that final state.
+To hit this, a reader has to be in set_rps_cpu() for this netdev while
+bnge_free_cpu_rmap() runs. That can happen from
+bnge_close_core()->bnge_free_irq(), or from the irq_cpu_rmap_add()
+failure path in bnge_nq_add_cpu_rmap().
 
-The ring count can also change without crossing a table size boundary
-(for example 8 -> 4 rings). In that case resize stays false, and these
-contexts are rewritten with no notification at all.
+bnge's own NAPI is already disabled by then. Skbs injected into the
+device with a recorded rx queue can still reach get_rps_cpu(), though.
+One example is a TC bpf_redirect() with BPF_F_INGRESS into bnge, which
+goes through __dev_forward_skb()->netif_rx(). is_skb_forwardable() only
+checks IFF_UP, and __dev_close_many() clears that flag only after
+ndo_stop returns. This also needs RPS/RFS and NTUPLE to be configured,
+and the window is narrow.
 
-bnge_reserve_rings() sends ethtool_rxfh_indir_lost() for context 0 only
-after the table has been reset. Should the notifications for these
-contexts also report the refilled tables?
+The double load is in core code. Would set_rps_cpu() need to read
+rx_cpu_rmap once with READ_ONCE() for this teardown to be safe? If not,
+should the comment here be changed so it doesn't overstate what the
+sequence guarantees?
+
+[ ... ]
+
+> @@ -2616,6 +2678,13 @@ static int bnge_request_irq(struct bnge_net *bn)
+>  		netdev_err(bn->netdev, "bnge_setup_interrupts err: %d\n", rc);
+>  		return rc;
+>  	}
+> +
+> +	/* NQ0 is requested at probe, before the rmap exists, and is not one
+> +	 * of the open NQs below. Add it first, so that the rmap index of
+> +	 * every vector is its RX ring index.
+> +	 */
+> +	bnge_nq_add_cpu_rmap(bn, bn->bnapi[0]);
+
+[Severity: High]
+Does RX ring 0's slot in the rmap ever get filled in?
+
+NQ0's vector was bound and given its affinity hint at probe, while
+dev->rx_cpu_rmap was still NULL:
+
+bnge_nq0_init()
+  bnge_nq_request_irq()
+    bnge_nq_add_cpu_rmap()      <- returns early, rmap is NULL
+    request_irq()
+    irq_set_affinity_hint(irq->vector, irq->cpu_mask)
+
+At open, irq_cpu_rmap_add() only calls cpu_rmap_add() and
+irq_set_affinity_notifier(). irq_set_affinity_notifier() installs
+desc->affinity_notify but does not schedule an initial notification.
+irq_set_affinity_locked() schedules one only when the affinity changes.
+So it looks like cpu_rmap_update(rmap, 0, ...) never runs for NQ0.
+
+This also goes against the kernel-doc for irq_cpu_rmap_add():
+
+  Must be called in process context, after the IRQ is allocated but
+  before it is bound with request_irq().
+
+The open NQs avoid this, because bnge_nq_request_irq() adds the notifier
+before it calls irq_set_affinity_hint().
+
+alloc_irq_cpu_rmap() starts every CPU at CPU_RMAP_DIST_INF. When rings
+1..N-1 get their notifications, NQ0's CPU would therefore be assigned to
+the nearest other ring.
+
+For flows consumed on ring 0's CPU, wouldn't
+set_rps_cpu()->cpu_rmap_lookup_index() then return some ring k != 0?
+bnge_rx_flow_steer() would then program the NTUPLE filter for that other
+ring.
+
+free_irq_cpu_rmap() removes NQ0's notifier at close. That means this
+would happen again on every open, unless something outside the driver
+changes NQ0's affinity (irqbalance, or a write to /proc/irq).
+
+The comment above and the commit message say the NQ0 handling stops aRFS
+from steering flows to the wrong RX queue. The slot order looks right,
+but slot 0 doesn't seem to get populated.
+
+Could NQ0's affinity be applied again after irq_cpu_rmap_add() succeeds?
+One option is to call irq_set_affinity_hint() again for NQ0's vector.
+Another is to seed slot 0 directly with cpu_rmap_update() from the IRQ's
+current affinity.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125115434.2080590-1-vikas.gupta%40broadcom.com
