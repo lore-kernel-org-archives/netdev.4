@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943203;
-	b=k3ZruSaBVuMTZCtNToFB044xROVuCOPtZbYIvwWiOjHg3NHVwVwOfdwF3g/MysLWfAf4
-	 Mm5EAU1iD4WbYWDal24Zif2rRXeasvvjufNxL6hVxLyeGUl0YQ0OonAoqbzd9ktgw5bUK
-	 wxcvkk7oDworPix6GKBMtT88KAY3Tl5xRc+ZaJp/Ht/8oz89C5SAimIdufFxkBOFXY4Pe
-	 OKcqPfaJ2OL3wLGQyHCMZO6jmxisNWvn6GuptBAcJGZAFXY3ojzTHGl+pvmO1Nk10/Wid
-	 ro+TYZO1y/aDl8ezByStg42FRASMLb4PDCOgBXGbaDyJGYWL3XFJ6wnYppalJ/RqkKg==
+	t=1795943205;
+	b=PBap2XrlauFdgK43BNoV+5Cy5t3r9KOYpkz2h35lGLGx7rF0bVczA7PVb9ArMIhelwto
+	 NgUe+OhHnSPdkC83hC0ovviJLnf+vxT3BR8uLqvhjzT0J4d358AJ19DYYXQEaPtUeYiri
+	 YlcTSUoqBDRmWmCbnaibUqoBJRaOEQxQaZYid+K+4iWv8B9zX2HctQqgvchf8XmXG8+2m
+	 hgOE2CkOzJ61LOzt6G955FWcRyzH2wWt2k+q4s2RBlPlk2u2vs2VGOuy0v5e7ybOp3FNV
+	 R7C3PJx6aZGeOnLPYvn34t6xJwDInrbdu1XKLIiDh9obB5Dp6IfFuMkGXzEF8g9YKKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943205;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=so7XSV2tgW0bc2KaF1PMo+MgdsNMNRBpipeOKs0zUGE=;
-	b=pm+JofxRWBcKXyVTPBlQu1wdbOH+kC7i7+qMhBA/KoocAXuIe+ukQteP/DbvbiOrvI9Q
-	 qwZ53UEbbzl2mdRHJqS9ojaDHdS9aPBArAHz+rMQQfDwLdz6WGgq7IOMSaFafrMAsXFPR
-	 lckTUjh/vCs1aVMb+kAwULf1BUkhmxnDV3fOFj+tH6HIZkq8pK09uNtnoM6H2qgNDj0mI
-	 yQ5NvA6trElfcX6INMapVDpcVdBahANAoYuscyQzzFYilfIVebCmjrY+Qs8DpTJGTlJvc
-	 y+Fm+JMt5Vaq5DyL099cjovrxVhWqeA7wwPecGX8A4e9aikOWaXHu6ZP/wbXF0Lt4Rw==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KHs1el0hwP+l4nr/DbKt5Jzc63a6k/ZBlafc15qPCg4=;
+	b=5bpyQlgc/UWOUfxcnQJLWTN22TViUqlxArgjGWSw9eV2lkogchfnoSdKzy1gl7k2QKxz
+	 nbij4BUCRk+OqdFxWt3pNXydffePEg/awNG41Zr0/l/g+mIcWj2UYiNByu98mp96PY8aY
+	 5cLkd3QsIg4kmW8XvWpmjaUHmyYuWu6i5ShXpgmYDP4XJh0kw+KzFBDH7o0us5gEFYMYe
+	 w7Dxh98PyODXy8gzjgfvOoorG33b7Xj6/cZcDi/EbEVyZ11LZrQQ40sW1BhHps7a80vkh
+	 HAvUcn5zVDh9dzzqorz/UpeblDvJdTIImNvRuWYh2/rpI63Kp+z2LEG/OZnVNA1HI/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=P586KNsd;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=k81IBWSM;
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700C6606A339
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 09:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700C6606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA21606A333
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 09:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AA21606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=P586KNsd
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-91e8a05ec5aso125939986d6.1
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 01:06:43 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=k81IBWSM
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92125687442so93580706d6.2
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 01:06:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1795943202; x=1796548002; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=so7XSV2tgW0bc2KaF1PMo+MgdsNMNRBpipeOKs0zUGE=;
-        b=P586KNsdTSgywONeC0Ein2bZ0uYOikgUh0vmpLEkL/18vYkZip3RnWCMm/1L+UJGzb
-         afmCi5DX/ev9Nr1iWhsArYdhVuXj37/GLzW+kQsb1LT6kDsf06OcJmKz8qMdUguiKZZi
-         IS13WVaioj+CJyTlylleT7sa7mf/MpSMs66Y4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795943202; x=1796548002;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=mojatatu.com; s=google; t=1795943204; x=1796548004; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=so7XSV2tgW0bc2KaF1PMo+MgdsNMNRBpipeOKs0zUGE=;
-        b=NynVA70IgUitHni7iRuU7COhFgmZgIUyDXfVRMuWQm6aaPtA+lvQ6TE6calrO4jqCw
-         5mQ6FGNK3dMG8BFFDuZGTr2elry2waFvm2q/8rzMhQ2M74qhhXU40ZNzX/7ALjEwDOpQ
-         i73wx7Jk+8DdkRH27uscTJYJNYXw0wjma+aKM3+6La5bjdv90F2hEwftFhFuFSc0wMtR
-         xb38iIWyNWjqz11yfiKScT5HUtwyWFjR1HlgnXTpf/nOXwuOb9RixGrcLqyXKnoHBCkd
-         A86U9L6tRGFCYUPsXHulyB2n3kcXnEdWzkDwYRPkEKT68r+BqxwbljBB+O4qVaYzfv09
-         rKEA==
-X-Gm-Message-State: APuU4Z+8S1MwDGvbW5Sy71wIA3X5A8BDQd4McVeMTCeRwDr9MXUxxLyl
-	6j/+AonJuUKZ33QeDJ3SDDSe7vkkrIzvr4rQIwWBbPOUDhiiV8eWqbmAP1DlQk3qMLTXGc6Yt0R
-	uw0k=
-X-Gm-Gg: AZFdTZdpftcARZhdCDh48SRmWO21xyLtWeE4RZR0B8sZLqbX7eH0RiV0M0HPl9jQT/I
-	th1o/+k6SwcdQo6wLUyU+UYN4qB6KVfd0E5LusZTHw3LMNyzIwDNwzWXK7mM1WAupV1dpVMVwry
-	NXCqw0zFed3m98UvDdSrNodn9iU7BI94AefdgPMLi8hxdZXMJuv+e09gDD/9Skz09s+oTB4jyoZ
-	rttfQmZMWNO9S6hR4+eTkZNuz40G82E9xfRgS0BEIHK3UWqsFjgGsh27yx1D0f9ka1UmabcVpob
-	BQeZUYsCE66HWiBL6DkfLIS0k+GOKHbbuG9FKHs4B+SFA1fMT6E+dGabZmeCAUqAU+ImaRplrLD
-	Ui7scMJKZ7XACshzyBwBB7hrJCkd8DHivquyVb6W2l38T1p1lN+8bhU+gdhFdecUQC87mbhTH1/
-	WiM7GTTY7mESdaXk+4Yc7gD8hNYKBdGTI6i8c2d30wmYPVknxdwhwamJHbwXo0hQKob/WaRik44
-	OV2SJtiNTesDmAIXwimfYgW2fqGj5HFAXDem65C/57vxsgvED8Ztv/YPZ2mKjTqoWPMTSkR2jqG
-	5Ug30v5s9CaJjyPG6IerCBm7OpQmGzVrg6H1oj30YZiuQBxOGJhh7+Vnuq4dAN5vG6YGlUK2RPG
-	Ane2VwxkDswaJmgziFuDenTn+9WDukg4mq5JOHhkYiWqAy5U7kh7n46HhqhIbvmvgVN60aX3QKS
-	gX
-X-Received: by 2002:a05:6214:1c44:b0:921:5fda:931c with SMTP id 6a1803df08f44-9215fda946emr365176266d6.33.1795943202309;
-        Sun, 29 Nov 2026 01:06:42 -0800 (PST)
+        bh=KHs1el0hwP+l4nr/DbKt5Jzc63a6k/ZBlafc15qPCg4=;
+        b=k81IBWSMwi3dlHt37N90wbN/I9UhHiRuR0iBqurITBR0piSdqUjM1fdh+9Tq1A764G
+         dfm+u2lnAndaJYD5/zSVy3sh7ty6Sc/o49x3gIdEL3zZLtl+g7DBw6vuMPRnGOxEDZ29
+         lFrWZ0+D+Cc9iSYs5TVytQkXsFjlfA6hf2vGo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795943204; x=1796548004;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KHs1el0hwP+l4nr/DbKt5Jzc63a6k/ZBlafc15qPCg4=;
+        b=dJ/3vysevnhHzomSr6Lz4SuX5jABzLsk5Fcnqqk8Eu1/m1fV9swZ8+pat9/yBY8sKx
+         yMwmRXUwUeM7P+IKg1atu3kYYGWfUvbRrzkAiYJZ5fs9eB5i643o39Bk0G8DtsYIGG91
+         pn0rVhBTnopTl6GBirqEDv/1hDfUdFqwr2rWFsqbQvzSnjdH1wyouGaBn0ggyxt7Ndtm
+         J3wO7DSm3ioMEbG6EoRjFkPUsHYa7/OdUREMwlmOwAkKmfHJHAlnbh6XMh+m89/2T9GI
+         erdWPXPiQgzolpZmiGA1bRQnRfz94wiGX8RCUR6T3M50HDMsY6OluzTrktER/17L2EjI
+         +Nww==
+X-Gm-Message-State: APuU4Z+xu9KjI8/5uaWeakyaVh8uiqjdclMCx3N3HJyAAVPr9ZIQDiyi
+	8kGxDwW6t51T4TfJXOdQIQ3wCNeOILCQTxwybat2hXH+Ax4ojYDDMn6ULo3cZtTtmhGuWzaDuwe
+	TiCY=
+X-Gm-Gg: AZFdTZd/SGYk1kb+7Ge5sC3Q5gq3npx4TtvUa1Pt7Hi8Muz2JvUW8n0Rr7KEdnBH0Qs
+	mCEBbPmYYJWZI6nqO8v58sewJOUabZhovb7cUw8bH24vDa803XAKG9zeaegeB1tm66wkwXoyNAZ
+	Lg9wkqFMvlw5Qc8tS8PT3F90zVkUxZ3glskmBQSTEPn4ugmIeBcd1eR1OuOHZqnHmxxfuPuAYUN
+	A9yYBLELf6YcvoFJZdsgxtpbs9igPNneRUv0fyYHwOHWXBRTNClJd24J/pZZ4wuVouNKd0v/voq
+	804wQcDX4UnTuGRrT9RljdGzz+5c9nT9Xtx2cQJLlG+52ou7Scx7fajHwPCGnSnAvdO0mYrvv9J
+	AFdj6j+gRsqSqmJfjSd/K0ZbE5wcGgTH1L95AxpKqQ2nhYGPiw79l9nAVYuOw/8EAIxErAmXf40
+	S1M2EHh06DUoc0TtjV4aUwgfJfjA22Wx0YmYfOKXGmxg96u8daXnuIlG9VvgjjHjIkupT/SwxaI
+	fQeSl7+au7TBZp4efy9IakPUWj8YlF3nrPlFCmGeXz0Mv1AT2LYA0hugpZ4Q5H0UKE2b26IJDls
+	/PtGNopwFezShYtdXFhMk391UXUBkfb/IPfqVlIAfBg3zn6tDX5PJxrn8X9bpUrykDrb77oQzSm
+	5iIx/ekzgWpGM8kwKRk+C/K8jqZLBTQcA9XIGIcNpzZAcQY/kuImJMqXpSGZrO/qnxugzu1x5Ek
+	M98hT7eKkO3zQp73svkTwVFg==
+X-Received: by 2002:a05:6214:21c2:b0:921:7e70:1374 with SMTP id 6a1803df08f44-9217e701d60mr263233816d6.23.1795943204198;
+        Sun, 29 Nov 2026 01:06:44 -0800 (PST)
 Received: from mbili.tail33bf8.ts.net ([64.203.83.2])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349cdfbasm265266006d6.17.2026.11.29.01.06.40
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349cdfbasm265266006d6.17.2026.11.29.01.06.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 01:06:41 -0800 (PST)
+        Sun, 29 Nov 2026 01:06:43 -0800 (PST)
 From: Jamal Hadi Salim <jhs@mojatatu.com>
 To: netdev@vger.kernel.org
 Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
@@ -94,10 +95,12 @@ Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
 	Victor Nogueira <victor@mojatatu.com>,
 	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH net-next v14 0/4] net/sched: cap the accounted backlog before it can wrap
-Date: Sun, 29 Nov 2026 04:06:33 -0500
-Message-Id: <QDISC-BA27.v14.r0.20261128181551@mojatatu.com>
+Subject: [PATCH net-next v14 1/4] net/sched: cake: return the classifier result to the caller
+Date: Sun, 29 Nov 2026 04:06:34 -0500
+Message-Id: <QDISC-BA27.v14.r0.20261128181551-1@mojatatu.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <QDISC-BA27.v14.r0.20261128181551@mojatatu.com>
+References: <QDISC-BA27.v14.r0.20261128181551@mojatatu.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,82 +113,107 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This series bounds the shared qdisc backlog (sch->qstats.backlog) so that
-it cannot wrap mod 2^32.  A qdisc with per-CPU statistics books into
-cpu_qstats and is outside this guard (stats-only).
+Preparation:
+cake runs an optional external classifier from its enqueue path and then
+computes the flow hash inside the helper. Have the helper return the
+filter's overrides instead, so the caller owns the flow selection.
 
-  1/4  cake: classifier refactor: cake_tcf_classify() returns its result
-       to the caller.
-  2/4  cake: use a dedicated split-GSO list iterator.
-  3/4  the fix: drop at enqueue once the stored backlog cannot represent
-       the packet's accounted length, saturate the fixed-removal helpers,
-       and keep the tree reconciliation modular.  The ancestor-room check
-       is shared by tbf, dualpi2 and cake.
-  4/4  cake: split cake_hash() into key extraction (on the unsegmented
-       skb) and resolution (after admission), move the split-GSO path
-       ahead of the resolution, and refuse a split an ancestor cannot
-       absorb.
+This is preparation for the accounting changes that follow. Packet
+classification and flow selection are unchanged.
 
-For the sashikos: net-next, no Fixes: (the aggregate wrap predates every
-touched qdisc).
+Link: https://lore.kernel.org/netdev/179269577009.3135.5221412623031392098@kernel.org/
+Reviewed-by: Victor Nogueira <victor@mojatatu.com>
+Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+---
+ net/sched/sch_cake.c | 36 +++++++++++++++++++++++-------------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-1/4 and 2/4 are unchanged from v13 and carry no revision-history block.
-
-Changes in v14:
-  - the reconciliation length is s64, so a multi-gigabyte purge is
-    removed rather than read as growth.
-  - the ancestor delta is modular again; only the fixed-removal helpers
-    clamp a known-positive amount.
-  - taprio resyncs from its children when the guard would refuse traffic
-    and in the stats dump, under the qdisc lock; the mirror delta is s64
-    and the resync is skipped inside an open mirror window.
-  - the offload exemption is latched on a successful setup and cleared
-    when the counter returns to core ownership.
-  - the ancestor-room check is shared by tbf, dualpi2 and cake; netem's
-    duplicate keeps the original accounted length.  tbf also bounds its
-    own segment-sum booking.
-  - 3/4 and 4/4 carry the v13 -> v14 block; 1/4 and 2/4 are unchanged.
-  - rebased onto net-next f89726ffabef.
-
-Jamal Hadi Salim (4):
-  net/sched: cake: return the classifier result to the caller
-  net/sched: cake: use a dedicated split-GSO list iterator
-  net/sched: cap the accounted backlog before it can wrap
-  net/sched: cake: hash before segmenting and reject an overlong split
-
- include/net/pkt_sched.h   |   1 -
- include/net/sch_generic.h |  68 ++++++++++++-
- net/sched/sch_api.c       |  50 +++++++++-
- net/sched/sch_cake.c      | 196 +++++++++++++++++++++++++++-----------
- net/sched/sch_cbs.c       |   6 ++
- net/sched/sch_choke.c     |   6 ++
- net/sched/sch_codel.c     |  16 ++--
- net/sched/sch_drr.c       |   6 ++
- net/sched/sch_dualpi2.c   |  19 +++-
- net/sched/sch_etf.c       |   6 ++
- net/sched/sch_ets.c       |   6 ++
- net/sched/sch_fifo.c      |  12 +++
- net/sched/sch_fq.c        |   6 ++
- net/sched/sch_fq_codel.c  |   9 ++
- net/sched/sch_fq_pie.c    |   3 +-
- net/sched/sch_generic.c   |  11 +++
- net/sched/sch_gred.c      |   9 ++
- net/sched/sch_hfsc.c      |   6 ++
- net/sched/sch_hhf.c       |  23 ++++-
- net/sched/sch_htb.c       |  16 +++-
- net/sched/sch_netem.c     |  18 ++++
- net/sched/sch_pie.c       |   3 +-
- net/sched/sch_plug.c      |   3 +-
- net/sched/sch_prio.c      |   6 ++
- net/sched/sch_qfq.c       |   6 ++
- net/sched/sch_red.c       |  10 ++
- net/sched/sch_sfb.c       |   6 ++
- net/sched/sch_sfq.c       |   8 +-
- net/sched/sch_skbprio.c   |  19 +++-
- net/sched/sch_taprio.c    | 145 ++++++++++++++++++++++++----
- net/sched/sch_tbf.c       |  27 +++++-
- 31 files changed, 623 insertions(+), 103 deletions(-)
-
+diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+index f97134522727..2480ee4b9575 100644
+--- a/net/sched/sch_cake.c
++++ b/net/sched/sch_cake.c
+@@ -1717,18 +1717,25 @@ static struct cake_tin_data *cake_select_tin(struct Qdisc *sch,
+ 	return &qd->tins[tin];
+ }
+ 
+-static u32 cake_classify(struct Qdisc *sch, struct cake_tin_data **t,
+-			 struct sk_buff *skb, int flow_mode, int *qerr)
++/* Run the qdisc's optional external classifier. Returns true when a
++ * terminal TC action wants the packet dropped, with the reason in *qerr;
++ * the caller must drop the skb. Otherwise *flow and *host hold the
++ * filter's overrides (0 if none).
++ */
++static bool cake_tcf_classify(struct Qdisc *sch, struct sk_buff *skb,
++			      u16 *flow, u16 *host, int *qerr)
+ {
+ 	struct cake_sched_data *q = qdisc_priv(sch);
+ 	struct tcf_proto *filter;
+ 	struct tcf_result res;
+-	u16 flow = 0, host = 0;
+ 	int result;
+ 
++	*flow = 0;
++	*host = 0;
++
+ 	filter = rcu_dereference_bh(q->filter_list);
+ 	if (!filter)
+-		goto hash;
++		return false;
+ 
+ 	*qerr = NET_XMIT_SUCCESS | __NET_XMIT_BYPASS;
+ 	result = tcf_classify_qdisc(skb, filter, &res, false);
+@@ -1742,17 +1749,15 @@ static u32 cake_classify(struct Qdisc *sch, struct cake_tin_data **t,
+ 			*qerr = NET_XMIT_SUCCESS | __NET_XMIT_STOLEN;
+ 			fallthrough;
+ 		case TC_ACT_SHOT:
+-			return 0;
++			return true;
+ 		}
+ #endif
+ 		if (TC_H_MIN(res.classid) <= CAKE_QUEUES)
+-			flow = TC_H_MIN(res.classid);
++			*flow = TC_H_MIN(res.classid);
+ 		if (TC_H_MAJ(res.classid) <= (CAKE_QUEUES << 16))
+-			host = TC_H_MAJ(res.classid) >> 16;
++			*host = TC_H_MAJ(res.classid) >> 16;
+ 	}
+-hash:
+-	*t = cake_select_tin(sch, skb);
+-	return cake_hash(*t, skb, flow_mode, flow, host) + 1;
++	return false;
+ }
+ 
+ static void cake_reconfigure(struct Qdisc *sch);
+@@ -1763,20 +1768,25 @@ static s32 cake_enqueue(struct sk_buff *skb, struct Qdisc *sch,
+ 	u32 idx, tin, prev_qlen, prev_backlog, drop_id;
+ 	struct cake_sched_data *q = qdisc_priv(sch);
+ 	int len = qdisc_pkt_len(skb), ret;
++	u16 flow_override, host_override;
+ 	struct sk_buff *ack = NULL;
+ 	ktime_t now = ktime_get();
+ 	struct cake_tin_data *b;
+ 	struct cake_flow *flow;
+ 	bool same_flow = false;
+ 
+-	/* choose flow to insert into */
+-	idx = cake_classify(sch, &b, skb, q->config->flow_mode, &ret);
+-	if (idx == 0) {
++	/* Classify first: a terminal verdict means do not enqueue. */
++	if (cake_tcf_classify(sch, skb, &flow_override, &host_override, &ret)) {
+ 		if (ret & __NET_XMIT_BYPASS)
+ 			qdisc_qstats_drop(sch);
+ 		__qdisc_drop(skb, to_free);
+ 		return ret;
+ 	}
++
++	/* choose flow to insert into */
++	b = cake_select_tin(sch, skb);
++	idx = cake_hash(b, skb, q->config->flow_mode, flow_override,
++			host_override) + 1;
+ 	tin = (u32)(b - q->tins);
+ 	idx--;
+ 	flow = &b->flows[idx];
 -- 
 2.43.0
 
