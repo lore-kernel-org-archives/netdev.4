@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795936254;
-	b=cItinUEu62WDz2i+v9Ie2qsod5Zi/WXvW7932cTjdtjDHKjtnt74B/CcgUWgQ5Y/NMvL
-	 SQhv3iG7K6XGnUihDC2P0QGkkL13HlWhYUBT3THJtlGVt6gWX+3C4MovVjBpcuxCalseM
-	 SNwy2iVXqJMHT8yQ+IbXgi6pM4yY0cJS85vAYkvdK3MP0b8zQINWFfB2uOso3Y1bziE+l
-	 jQp6mbF/vZx8L+mtcd0rwV4yT2aOH6tQzn4ELuG01WgDiGq9Ve60JVmye1n8s1H0dhNcs
-	 fhjUV6HqMSRiG2l4CN4fSy/HhkpbVqeC54xn1tIKLAY377y79Ikhm7ha5YnNWB5ypAg==
+	t=1795936657;
+	b=L1iAAtQUX7q+9/xcelWRICZdfzCkZN/SUKy8MkaMC2vsBrLv6sahKnSmmzNu8ciDi0oH
+	 xvqorUfIUDFFjeVixTFfh2mOrLRZgBCNQ1cyqif8utNqvRB5zkompsDnF34p+pRaZDgj7
+	 Y1XBSDyzPoyQgxVv89gTs9xI6SC5g793nMK3uKdhtsSBDKF40y9UMEnvDmtKzaQeETFzn
+	 FdGfS8Nui2uBdRbtsrjZjQU4b6tg+KpuUIQ+/hZhrt+ncVy8LqGY4qixl275LocEW0yxQ
+	 U9UO7Bvm5GcfihtoWPqsOa+l4bJIUQL98tGAnWdJdN8k+7m8eQZcR2UpjbC7NkKBuFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795936254;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=s4UkENEZ94gMYiu4Syeai05/WE3vUK5d1DXoqagCSJE=;
-	b=x6/6W9PiBy85Y5ycf0r43YWO7ra8BuYRAtqp8LkAgtSEqoLdALo/RRS/2EWC1adatLLT
-	 p+mlTt8laMQZCJ2LXLH9s47+xt0FpzfMYP8G5lnyAIRtbtz9seQIX4+q9u3UV1iDfooNo
-	 QC7x8e2B918AFcapQyrk7pu4x5uEZ7DFNomKOXDflQDp1qzGUNA+5vrQYyOnCueKBLrki
-	 b1xY8aD5eqCh3shIf3cXvCIlmmO4l/dqRIJSo0DhIx7CueZZDeBdqi+Uk/lN7JGsXVzGz
-	 HafGqmRIT51N3Z4F7F6ZaezBQOsRUZLM/iKa303NOq4jDUYyF8//tskUH7PbdrfQr/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795936657;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=XviO2xoZ9/v+cUX9+9bb3Wsx91K2SQwfVrm4pibCLKk=;
+	b=kPkxVQ7vl87cPC4rIgb9L1h7c+SsWGUeDbLLBCBPxZ/iPlrVLNNlSpNveIene9u8BJMh
+	 bkL1/THC1UG63X4zzV1kYpBqS/YrFrAdeA5kP834TWXgIzS3+OjusMeW+jMocdctWs5XC
+	 b0b2zKFDVI3HXJjS6iBW8fLuAl1pRrzu0WeNT9izevY8CCmoN8B3UTGn9R8ldKgxdG87K
+	 dc9dYB6IIUeIOAD1DHmhETX7nUH4/bjvLg917SfIYu5tVyqqamgb/DtwNJ/MyuKtcVVaI
+	 sP4TpasaA+u/g0lrAXTx/7mkuIQrWjgc6wWwdZJpBJfuWvxMjiekgDYmKHdCEFWmtoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCMAQIMu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aHA5f+PX;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB9A606A31C;
-	Sun, 29 Nov 2026 07:10:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C07D7606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 07:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C07D7606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCMAQIMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA3A81F00899;
-	Sun, 29 Nov 2026 07:10:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795936253;
-	bh=s4UkENEZ94gMYiu4Syeai05/WE3vUK5d1DXoqagCSJE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PCMAQIMu0cPBzIhBmWwEm6lVNNzr1ymgAroX6SsBqxDKJjSTwnnai9BeuPkV7LVfU
-	 7u59yo7Nu+QrHWVS23aT6bAawnGu/KobGfnnV8VAHEAdsTpgqCKdp8Z98H9+QaUgJ3
-	 9INwdbzXwkZbmXSM2eEPACUBKaAgJyLplMYYKOXx6p6qqXpwSLzAltQPZPMlHVpyGV
-	 YU3qzr8bJCWr+VUydgcf90PLPzhVf7YPHFlArYmj1kSLMbtu1Uk1PeyzDaI7Ny6wF9
-	 uLBIXxqWGo4XCCICJ2IEOOGq/+XRNHdEtsQFOjKi5jEypm6cqwOS/jKLXBOjpWZPUd
-	 ztsyzj9SFaduA==
-Subject: Re: [PATCH net] net: hv_netvsc: Preserve RSS indirection table across
- device recreation
-From: netdev-bot+sashiko@kernel.org
-To: gargaditya@linux.microsoft.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
-Date: Sun, 29 Nov 2026 07:10:52 +0000
-Message-ID: <179593625222.3146.9294740311224290988@kernel.org>
-In-Reply-To: <20261125065620.1604647-1-gargaditya@linux.microsoft.com>
-References: <20261125065620.1604647-1-gargaditya@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aHA5f+PX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=XviO2xoZ9/v+cUX9+9bb3Wsx91K2SQwfVrm4pibCLKk=;
+	b=aHA5f+PX2YDCgrew/LWOA/hXwOwpPFUrDaJqbhLfwAH+FAfbLL+leavt4c2DSG
+	2S3eAJmG0oEWGde0Z4QHNT4ogXNU8bOXFZI0YPzSY0x/nDbxR5BVaxpl5eC5xty+
+	goaxgUDPvqjwFv27GSr7jwJkEO3QZ6xkUpXWXDamDzfKI=
+Message-ID: <c0834daa-176e-454b-8408-3818ead9c688@163.com>
+Date: Sun, 29 Nov 2026 15:16:34 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,222 +51,146 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: phy: avoid synchronous module request in async probe
+ context
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: netdev-bot+sashiko@kernel.org, hkallweit1@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux@armlinux.org.uk, netdev@vger.kernel.org
+References: <20261124070753.25972-1-18255117159@163.com>
+ <179559227928.3135.10596298102368144827@kernel.org>
+ <0437f8be-41ca-4fb8-b775-ed02413ea16d@163.com>
+ <24787f0c-e90e-45f1-a9f3-d0772fbafeaf@lunn.ch>
+ <c1ee530d-21bc-4b50-881f-3be9b2654b9d@163.com>
+ <04208d88-5611-4b08-b4a3-4030d75fa946@lunn.ch>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <04208d88-5611-4b08-b4a3-4030d75fa946@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wD3t79S0QtriumZLw--.18235S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXFyrKw13Kr18ZrWDJF47Arb_yoWrJw1DpF
+	Z8Xa9IvF4vqr4Ivws7Cw40vFyrta1rAr9xWr1kG34a9rZ09r1qvryxKrWjvr1DXws3Ka12
+	qrnIyryrCa45AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5gA7UUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6xMmyWsL0VNIdQAA3I
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 11/26/26 22:35, Andrew Lunn wrote:
+>> For v3 I'm considering moving the check to __mdiobus_register() itself,
+>> returning -EPROBE_DEFER before the scan when current_is_async() is true.
+> 
+> Maybe. This code is tricky. There are quiet a lot of comments
+> explaining the issues, which the LLM quoted. You should look at the
+> comments, and what the LLM said, and think about all the corner cases
+> you can think of.
+> 
+>> __mdiobus_register() already returns -EPROBE_DEFER for the reset-GPIO
+>> case, and the deferred-probe retry runs on a normal workqueue where
+>> current_is_async() is false, so the synchronous request_module() is safe
+>> again. Direct get_phy_device() callers would not be affected.
+> 
+> This does seem like it could work. However, i'm considering the risks.
+> Are there MAC drivers which don't correctly handle EPROBE_DEFER from
+> the mdiobus_register variants?
+> 
+> Such a change would solve it for all MAC drives which probe
+> async. However, i think there is a less risky option:
+> 
+> 		.probe_type = PROBE_FORCE_SYNCHRONOUS,
+> 
+> for this one MAC driver.
+> 
+> That is also probably faster. The MAC driver has often done a lot of
+> work setting stuff up before it calls mdiobus_register(), which it
+> then needs to undo, and do again later. I assume
+> PROBE_FORCE_SYNCHRONOUS will completely avoid that, the probe happens
+> later in synchronous context, and avoids all this.
+> 
+> If we see more MAC drivers having this problem, we can then consider
+> your general solution.
+> 
+>       Andrew
 
-- [Medium] When subchannel setup or RSS programming fails,
-  netvsc_attach() runs memset(nvdev->extension->rss_key, 0,…
-- [Medium] When rndis_set_subchannel() succeeds, so num_chn > 1 and the
-  real RX queue count is already raised, but…
-- [Low] The commit message understates what the patch changes.
-- [Low] The Fixes: tag points to 4cab498f33f7 (June 2023, v6.5 era).
-- [Low] netvsc_devinfo_get() adds a kmemdup() of the RSS indirection
-  table (rx_table_sz u16 entries, at most ITAB_NUM_MAX = 256, so up to…
 
---
+Hi Andrew,
 
-net: hv_netvsc: Preserve RSS indirection table across device recreation
+I tested PROBE_FORCE_SYNCHRONOUS on the r8169 MAC driver (and reverted
+Sky1 back to PROBE_PREFER_ASYNCHRONOUS). The WARN still fires.
 
-This patch saves the user-configured RSS indirection table before the
-RNDIS device is torn down. It restores the table after subchannel
-negotiation if the table is still valid, and also carries the cached RSS
-key across recreation. If RSS restore fails, it clears the cached table
-and key and reports the table lost via ethtool_rxfh_indir_lost().
+The trace still starts at async_run_entry_fn and goes through:
 
-Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
+   async_run_entry_fn
+   __driver_attach_async_helper
+   driver_probe_device
+   __driver_probe_device
+   really_probe
+   platform_probe
+   sky1_pcie_probe
+   cdns_pcie_hpa_host_setup
+   pci_host_probe
+   pci_bus_add_devices
+   pci_bus_add_device
+   device_initial_probe
+   __device_attach
+   __device_attach_driver
+   driver_probe_device
+   really_probe
+   pci_device_probe
+   local_pci_probe
+   rtl_init_one
+   __devm_mdiobus_register
+   __mdiobus_register
+   mdiobus_scan
+   get_phy_device
+   phy_device_create
+   phy_request_driver_module
+   __request_module
 
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-> index 1d43c73fd73f1..f51e7b349d7f7 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
 
-[ ... ]
 
-> @@ -939,6 +940,21 @@ struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
->  	if (nvdev) {
->  		ASSERT_RTNL();
->  
-> +		ndc = netdev_priv(nvdev->extension->ndev);
-> +		if (netif_is_rxfh_configured(nvdev->extension->ndev) &&
-> +		    ndc->rx_table_sz) {
-> +			dev_info->rss_indir_table =
-> +				kmemdup(ndc->rx_table,
-> +					ndc->rx_table_sz * sizeof(*ndc->rx_table),
-> +					GFP_ATOMIC);
+diff patch:
+diff --git a/drivers/net/ethernet/realtek/r8169_main.c 
+b/drivers/net/ethernet/realtek/r8169_main.c
+index f151ab681393..85746643afbb 100644
+--- a/drivers/net/ethernet/realtek/r8169_main.c
++++ b/drivers/net/ethernet/realtek/r8169_main.c
+@@ -7074,7 +7074,10 @@ static struct pci_driver rtl8169_pci_driver = {
+  	.probe		= rtl_init_one,
+  	.remove		= rtl_remove_one,
+  	.shutdown	= rtl_shutdown,
+-	.driver.pm	= pm_ptr(&rtl8169_pm_ops),
++	.driver		= {
++		.pm		= pm_ptr(&rtl8169_pm_ops),
++		.probe_type	= PROBE_FORCE_SYNCHRONOUS,
++	},
+  };
 
-[Severity: Low]
-Does this kmemdup() need GFP_ATOMIC? Only four callers reach this
-branch: netvsc_set_channels(), netvsc_change_mtu(),
-netvsc_set_ringparam() and netvsc_suspend(). All of them run in process
-context with RTNL held, as the ASSERT_RTNL() above shows.
+  module_pci_driver(rtl8169_pci_driver);
 
-If this allocation fails, the MTU, channel or ring change now returns
--ENOMEM, or suspend is aborted. GFP_KERNEL would be less likely to fail
-here.
 
-> +			if (!dev_info->rss_indir_table) {
-> +				kfree(dev_info);
-> +				return NULL;
-> +			}
 
-[ ... ]
 
-> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->  		if (ret) {
->  			nvdev->max_chn = 1;
->  			nvdev->num_chn = 1;
-> +		} else {
-> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
-> +		}
-> +
-> +		if (ret) {
-> +			netdev_err(ndev,
-> +				   "unable to restore RSS parameters (ret %d).\n",
-> +				   ret);
-> +			/* Do not report the saved parameters as restored. */
-> +			memset(ndev_ctx->rx_table, 0,
-> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
 
-[Severity: Medium]
-What happens to RX steering when rndis_set_subchannel() succeeds but
-rndis_filter_set_rss_param() fails?
+So the r8169 probe still runs inside the async worker of the parent Sky1
+controller. PROBE_FORCE_SYNCHRONOUS on the child PCI driver only prevents
+scheduling a new async probe for it; it does not change the context when
+the child is added during the parent's async probe.
 
-In that case num_chn is still greater than one and the real RX queue
-count has already been raised. Every entry in ndev_ctx->rx_table now
-points to queue 0.
+Forcing the Sky1 controller probe synchronous is not an option on the PCI
+side: those controllers use PROBE_PREFER_ASYNCHRONOUS specifically so
+their multiple root complexes are enumerated in parallel, and serializing
+them would hurt boot time and PCIe enumeration. So the fix needs to be in
+the phylib/mdio path instead.
 
-If a user table was configured, ethtool_rxfh_indir_lost() is called
-later. That tells the core the table is unconfigured, so the core
-assumes the default spread. netvsc_get_rxfh() reports the all-zero
-table instead.
+Could the phylib maintainers advise on the right way to avoid the
+synchronous request_module() when the MDIO bus is scanned from async
+context? I'm happy to implement and test whatever direction you suggest.
 
-If no user table was configured, nothing is reported. Before this patch,
-that case kept the ethtool_rxfh_indir_default() table.
+Best regards,
+Hans
 
-A later key-only change such as "ethtool -X ethX hkey ..." reaches
-netvsc_set_rxfh() with rxfh->indir == NULL. rndis_set_rss_param_msg()
-then sends the table unchanged:
 
-rndis_set_rss_param_msg() {
-    ...
-    itab[i] = ndc->rx_table[i];
-    ...
-}
 
-Would that program an all-zero indirection table while several channels
-are open? All RX would go to queue 0 while ethtool reports the default
-table.
-
-> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
-
-[Severity: Medium]
-Can this zeroed key later be programmed into the host as the real
-Toeplitz key? Nothing in the driver treats an all-zero rss_key as
-invalid.
-
-The next recreation can be an MTU change, ethtool -L, ethtool -G, or a
-resume. In each case netvsc_devinfo_get() copies the zero key into
-dev_info->rss_key. The new memcpy() in rndis_filter_device_add() then
-copies it into the new rndis_device, and netvsc_attach() programs it:
-
-netvsc_attach()
-    rndis_set_subchannel()   /* succeeds this time */
-    rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key)
-
-A table-only "ethtool -X" retry also uses the zero key. When no hkey is
-given, netvsc_set_rxfh() gets rxfh->key == NULL and falls back to the
-cached key:
-
-netvsc_set_rxfh() {
-    ...
-    key = rndis_dev->rss_key;
-    ...
-}
-
-rndis_set_rss_param_msg() copies the key into an NDIS_HASH_FUNC_TOEPLITZ
-request. A Toeplitz hash with an all-zero key is 0 for every packet, so
-every flow would select indirection entry 0. Isn't that the same
-all-RX-on-one-queue symptom this patch is fixing?
-
-On success, rndis_set_rss_param_msg() also writes the key back into
-rdev->rss_key. The zero key would then persist across later recreations
-until the user sets a key explicitly.
-
-The commit message says the caches are cleared so that netlink retries
-are not skipped as matching. Could the driver keep the last valid key
-(or netvsc_hash_key) for programming, and track the "not applied" state
-separately?
-
-> +			rss_failed = true;
->  		}
->  	}
-
-[ ... ]
-
-> @@ -1066,6 +1097,14 @@ static int netvsc_attach(struct net_device *ndev,
->  			netif_carrier_on(ndev);
->  	}
->  
-> +	/* Check whether the custom RSS table was lost and notify ethtool. */
-> +	if (netif_is_rxfh_configured(ndev) &&
-> +	    (rss_failed || !ndev_ctx->rx_table_sz ||
-> +	     ndev_ctx->rx_table_sz != dev_info->rss_indir_size ||
-> +	     memcmp(ndev_ctx->rx_table, dev_info->rss_indir_table,
-> +		    dev_info->rss_indir_size * sizeof(*ndev_ctx->rx_table))))
-> +		ethtool_rxfh_indir_lost(ndev);
-
-[Severity: Low]
-The Fixes: tag points to 4cab498f33f7 ("hv_netvsc: Allocate rx
-indirection table size dynamically"), which is from the v6.5 era. This
-fix depends on two things added much later, in commit 0475f9e779b456
-(2026): ethtool_rxfh_indir_lost(), and the netif_is_rxfh_configured()
-that reads dev->ethtool->rss_indir_user_size.
-
-Stable trees that have 4cab498f33f7 but not 0475f9e779b456 can't take
-this patch as written. A backport would need another way to clear the
-user-configured state, such as the older IFF_RXFH_CONFIGURED flag.
-Should the commit message mention this dependency?
-
-> +
->  	return 0;
-
-[ ... ]
-
-> @@ -2719,6 +2758,11 @@ static int netvsc_suspend(struct hv_device *dev)
->  		goto out;
->  	}
->  	ret = netvsc_detach(net, nvdev);
-> +	if (ret) {
-> +		netvsc_devinfo_put(ndev_ctx->saved_netvsc_dev_info);
-> +		ndev_ctx->saved_netvsc_dev_info = NULL;
-> +	}
-
-[Severity: Low]
-This isn't a bug, but this hunk is a separate fix that the commit
-message doesn't mention. Before this patch, a failed netvsc_detach()
-leaked the saved devinfo and its bpf_prog reference.
-saved_netvsc_dev_info is otherwise only freed in netvsc_resume(). Could
-the commit message describe this change?
-
-The commit message also says:
-
-  "Changing the MTU recreates the RNDIS device and frees the RSS
-  indirection table."
-
-MTU changes are not the only trigger. netvsc_set_channels(),
-netvsc_set_ringparam() and netvsc_resume() use the same
-netvsc_devinfo_get()/netvsc_detach()/netvsc_attach() sequence. They had
-the same zeroed-table problem and are fixed here too. Could the commit
-message list these triggers as well?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125065620.1604647-1-gargaditya%40linux.microsoft.com
