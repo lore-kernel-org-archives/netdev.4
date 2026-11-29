@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943492;
-	b=AOCybkBkK/3h9m0o8H7BsY8TNpQna3zECvGnK1g/s/dBGPQLBaIf4lM1n4H+0ERVFgTl
-	 mdb6QMJGchoFsKpMAPHzRkOPklTrHWNMnkqjg3bEArB2a42D/+NkG6uvA5X2sPCrxL+Mh
-	 Xevagn9/T84wPUOro5P5GTbhMffZok72mHxH4fxhFqKY0NpN+GbqQIhh3HX9PgTv3haP3
-	 MPdkuHEZjX+qRDFpcAIBtUqIvh/jRSDri9MA9IBUTwautt8453genLkXI9DfWJ372gji/
-	 q4a5HPwVxQTSOAiqjlx46LDmz9f7GOprwj2skS4kLNiKqKS1fHv0n5I3yunoAQCLeGw==
+	t=1795943623;
+	b=KRYykkwYEggMbUZvcMbq4FkOFlmbsYp3anVLfApCnnD2S010mmMnN2Ho1WcM9Zgv68VZ
+	 /Fc9DN6//fUsTwxZA6L2IuZ80iHPw9Qc7UDh4c8vJLmTtrByVV1ue1H63JetePfsuNUDu
+	 GfCS1a1E+7JL4OrvC+5+23HMCdpqzv5jcXuQIGGAvGRRHIakW6Oiw2sfFyHLWgWDCyn2Y
+	 4nW28n0BTb2tlZ4qmPGZQ08KjLCxa1BHW0hQzIH4LiM7awisUzNPcLxCgLMKVMju+Qhk3
+	 kKGG+rreGjPlq7Rfterhph0s337RpHRxh6LGKnL7edXMGvnj2phJ8IJTkhM97E0ZdbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943492;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pKOHGH/K5rMm0RlGQ63I2Wc6Jc2V7IHxsWKdS+MQitk=;
-	b=ZVNI946ssEW+oMpTn2oZIzL0cjDvkGN9FdeJTMZGQ1Xu/6VE43zTnLWZ+86+/oGvkFCL
-	 1ICBw9K3/vRLPZFSyETFRbgTHza+nUmlqHoMBKfdIIjs/Cqb7s1jFzUDiFk1Yi3sIJz+l
-	 BjpePtbmiYTvLpMa63AtVHkIYOQENdyomG3khzRHyK/5M0EOImA2OQLHFm3yQVnwuihdF
-	 g9EIEwqvnoJ6mp26i1xtp+Ta7X/TsupdX/VyDkk310s0bdzRjr4XkMtLJvNkMXX2ncEZv
-	 ufhO/yDBIju42rQEuIY3dUQnpVYX8wzKEjdoziZdc+SSEdPk6NlnrV8iHpBnSif3P9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943623;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=7aEb9yQkq3mKbatSrEDjdwnrg15lj9zZaza3e08xbfs=;
+	b=GC6nBeTiG4qHt9nsxrTNpIYnNnuohTFKc3q37QmMrryT/ft+RUVB1UlVQSm1+pX7chq/
+	 yZ/fX8JfrW5nCQjDVIkfJmwakvgV3NQg1B0gRaJ9SntcOXwX7R2UzVyYe1KnrW7F/zjel
+	 bQB52OrTE9GGyJRXJs1GbY9biYLiAJMUxX10r06SkmFhQ27QILZFATumC/5ERJMjobrau
+	 3tEEDZRoyZObGYhNGHVoS3854ojX7/AVq+Cd/ezsZZQKa4zayJE2IEpS0DXDG74iXpJum
+	 8M6+zDJL/B2n/rg21RG2OOJuoE9AmW08Hx3kGVdMu76FQLYqrWMAMO44PaqdlAicaJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=tEeNOa4R;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 872A2606A32A;
-	Sun, 29 Nov 2026 09:11:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 872A2606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=tEeNOa4R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=tEeNOa4RxAnGFNHkqQUDH/eI4eh34yHRhvAHOxaRa+ERs4jCe+c9jAQ/99CxPSkLcRTX5Us79EY6I
-	 A6SiPjSKmpKL+9jeLoT/oErvMsa2KBjTffixj+eXSd80mOjT1xsZsVD2yl6JLx6bwXXQI0aI77KgTZ
-	 sLOkslBbsBD/A1UA=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b0bec3a2aa-10d9a;
-	Sun, 29 Nov 2026 17:11:28 +0800 (CST)
-X-RM-TRANSID:2ee46b0bec3a2aa-10d9a
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b0bec3d7d4-5507b;
-	Sun, 29 Nov 2026 17:11:28 +0800 (CST)
-X-RM-TRANSID:2eea6b0bec3d7d4-5507b
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: "Jason A . Donenfeld" <Jason@zx2c4.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] wireguard: queueing: use READ_ONCE() and WRITE_ONCE() for the stored CPU
-Date: Sun, 29 Nov 2026 17:11:26 +0800
-Message-ID: <20261129091126.759-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA2D606A331
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 09:13:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FA2D606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57e469f8312so3345246b6e.1
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 01:13:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795943622; x=1796548422;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7aEb9yQkq3mKbatSrEDjdwnrg15lj9zZaza3e08xbfs=;
+        b=pnxftrWbSWMjBsnUJJxT5PfhW9BskUj2ha1ZVKeGzdbu9loW7gMFhpBwRMnx5EnrAq
+         Oh5LAJajCx00ZImX7mZ/rcEAoaao1nXpV7YYGMFNX+rlwnDZbP8DF9GtLw+TVBO7eUEm
+         i13eubDFqmIMLEcN4A9fjgK71mnCgfR6wsi9bncm0kdZBaEi2C98oVfKIIpRhu3+7pAM
+         B+2tDfZZHvDiKZ3l1Bk9pPm88yEfECAEm7cOBJswtwspAWT5Wl/gVQME/k/zRbrahQz0
+         UVPC3PZgsiGBih6wspKyInblFWI3UAzLq7gRSBuv6FAPMDI22xZi0BlY7mObMVnMizig
+         LENg==
+X-Forwarded-Encrypted: i=1; AL+hErHk83Zp3ezuUdDym1Yar0sojI3ImFRNQxid+aD1IALOllcw4jtUMcTzunqS7ZLZKgpALzQuC00=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+G/kM61KB/lOW+tpJlmOCTbAWCR2f+X7O1xnsaGggwJ6DJrJW+
+	NObLjUX+GlZLMuE45qpq9n5bA3MNrd0Me6jOVbHOp/vZxwVM/pw7d146dKQDUPUM78XgtYfHEzY
+	jhYUTUwP5afpWI6nlsLZHc+itAClujbOlIIUA8KaN8xQAqyRZ1gJX4AhM3LI=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,51 +58,342 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:6d92:b0:574:93c0:5aea with SMTP id
+ 5614622812f47-57a0c6c050dmr27428358b6e.63.1795943622192; Sun, 29 Nov 2026
+ 01:13:42 -0800 (PST)
+Date: Sun, 29 Nov 2026 01:13:42 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0becc6.c4dd33ab.25911d.0027.GAE@google.com>
+Subject: [syzbot] [nbd?] [rds?] possible deadlock in rds_tcp_recv_path (3)
+From: syzbot <syzbot+c6bddbec1a368100eb25@syzkaller.appspotmail.com>
+To: achender@kernel.org, axboe@kernel.dk, davem@davemloft.net, 
+	edumazet@google.com, edumazet@kernel.org, horms@kernel.org, 
+	josef@toxicpanda.com, kartikey406@gmail.com, kuba@kernel.org, 
+	kuniyu@google.com, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, nbd@other.debian.org, ncardwell@google.com, 
+	netdev@vger.kernel.org, pabeni@redhat.com, rds-devel@oss.oracle.com, 
+	syzkaller-bugs@googlegroups.com, willemb@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-wg_cpumask_choose_online() reads and writes the per-peer serial_work_cpu
-without annotation, while wg_cpumask_next_online() already uses
-READ_ONCE() and WRITE_ONCE() for last_cpu.  Since both are called from
-the crypto workers, KCSAN reports a data race on the field:
+Hello,
 
-  BUG: KCSAN: data-race in wg_packet_encrypt_worker / wg_packet_encrypt_worker
-  read to 0xffff88811ac90080 of 4 bytes by task 3410 on cpu 0:
-   wg_cpumask_choose_online drivers/net/wireguard/queueing.h:107
-   wg_queue_enqueue_per_peer_tx drivers/net/wireguard/queueing.h:183
-  write to 0xffff88811ac90080 of 4 bytes by task 15243 on cpu 1:
-   wg_cpumask_choose_online drivers/net/wireguard/queueing.h:110
+syzbot found the following issue on:
 
-The race is harmless, as the value is only a hint for queue_work_on(),
-but it should not be left as a plain access.  Use READ_ONCE() and
-WRITE_ONCE() like the sibling function does.
+HEAD commit:    28a371228d4e selftests: bridge_mdb: Test failed source lis..
+git tree:       net
+console output: https://syzkaller.appspot.com/x/log.txt?x=149248e9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b17c6161667d112d
+dashboard link: https://syzkaller.appspot.com/bug?extid=c6bddbec1a368100eb25
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Reported-by: syzbot+75273239c9ffd7dc304f@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6a859c89.f7a79266.2f965f.003e.GAE@google.com/
-Fixes: e7096c131e51 ("net: WireGuard secure network tunnel")
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/066001d29ea3/disk-28a37122.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/e158c7ce539f/vmlinux-28a37122.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/8154a3d65bd1/bzImage-28a37122.xz
+
+The issue was bisected by AI to:
+
+commit 9280e6edf65662b6aafc8b704ad065b54c08b519
+Author: Deepanshu Kartikey <kartikey406@gmail.com>
+Date:   Sun Jun 21 23:52:55 2026 +0000
+
+    nbd: don't warn when reclassifying a busy socket lock
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=5151cf29-ebf6-4c4e-93bb-337afc0bd9de
+
+AI-generated root cause summary:
+Lockdep reports a circular locking dependency (`fs_reclaim -> sk_lock-AF_INET6
+-> k-sk_lock-AF_INET6 -> fs_reclaim`) due to lockdep class aliasing across
+unrelated AF_INET6 sockets. In `drivers/block/nbd.c`, `nbd_reclassify_socket()`
+silently skips moving an NBD socket out of the generic `sk_lock-AF_INET6` class
+if `sock_allow_reclassification(sk)` returns false (e.g., when the socket lock
+or slock is concurrently held), causing NBD's block-reclaim lock ordering
+(`fs_reclaim -> ... -> nsock->tx_lock -> sk_lock`) to be recorded on
+`sk_lock-AF_INET6`. Combined with MPTCP nesting `sk_lock-AF_INET6 ->
+k-sk_lock-AF_INET6` in `mptcp_setsockopt_first_sf_only()` and RDS-TCP performing
+`GFP_KERNEL` allocations (`fs_reclaim`) while holding `lock_sock(sock->sk)`
+(`k-sk_lock-AF_INET6`) in `rds_tcp_recv_path()`, lockdep detects a cycle.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c6bddbec1a368100eb25
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+c6bddbec1a368100eb25@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
+
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+kworker/u8:11/3383 is trying to acquire lock:
+ffffffff902954c0 (fs_reclaim){+.+.}-{0:0}, at: might_alloc include/linux/sched/mm.h:316 [inline]
+ffffffff902954c0 (fs_reclaim){+.+.}-{0:0}, at: slab_pre_alloc_hook mm/slub.c:4673 [inline]
+ffffffff902954c0 (fs_reclaim){+.+.}-{0:0}, at: slab_alloc_node mm/slub.c:5011 [inline]
+ffffffff902954c0 (fs_reclaim){+.+.}-{0:0}, at: kmem_cache_alloc_noprof+0x5f/0x600 mm/slub.c:5047
+
+but task is already holding lock:
+ffff88807d634720 (k-sk_lock-AF_INET6){+.+.}-{0:0}, at: lock_sock include/net/sock.h:1717 [inline]
+ffff88807d634720 (k-sk_lock-AF_INET6){+.+.}-{0:0}, at: rds_tcp_recv_path+0xfe/0x340 net/rds/tcp_recv.c:304
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #7 (k-sk_lock-AF_INET6){+.+.}-{0:0}:
+       lock_sock_nested+0x41/0x100 net/core/sock.c:3909
+       do_tcp_setsockopt+0x8ec/0x1f70 net/ipv4/tcp.c:3977
+       mptcp_setsockopt_first_sf_only net/mptcp/sockopt.c:804 [inline]
+       mptcp_setsockopt_sol_tcp net/mptcp/sockopt.c:852 [inline]
+       mptcp_setsockopt+0x1165/0x3550 net/mptcp/sockopt.c:940
+       do_sock_setsockopt+0x17c/0x1b0 net/socket.c:2399
+       __sys_setsockopt net/socket.c:2424 [inline]
+       __do_sys_setsockopt net/socket.c:2430 [inline]
+       __se_sys_setsockopt net/socket.c:2427 [inline]
+       __x64_sys_setsockopt+0x13d/0x1b0 net/socket.c:2427
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #6 (sk_lock-AF_INET6){+.+.}-{0:0}:
+       lock_sock_nested+0x41/0x100 net/core/sock.c:3909
+       lock_sock include/net/sock.h:1717 [inline]
+       inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
+       nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
+       sock_shutdown+0x15e/0x260 drivers/block/nbd.c:420
+       nbd_clear_sock+0x24/0x170 drivers/block/nbd.c:1464
+       nbd_config_put+0x477/0x7e0 drivers/block/nbd.c:1493
+       nbd_genl_connect+0x19b8/0x1cd0 drivers/block/nbd.c:2320
+       genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1114
+       genl_family_rcv_msg net/netlink/genetlink.c:1194 [inline]
+       genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1209
+       netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2585
+       genl_rcv+0x28/0x40 net/netlink/genetlink.c:1218
+       netlink_unicast_kernel net/netlink/af_netlink.c:1336 [inline]
+       netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1362
+       netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1921
+       sock_sendmsg_nosec+0x14e/0x190 net/socket.c:800
+       __sock_sendmsg net/socket.c:818 [inline]
+       ____sys_sendmsg+0x49f/0x790 net/socket.c:2713
+       ___sys_sendmsg+0x2f8/0x3d0 net/socket.c:2770
+       __sys_sendmsg net/socket.c:2802 [inline]
+       __do_sys_sendmsg net/socket.c:2807 [inline]
+       __se_sys_sendmsg net/socket.c:2805 [inline]
+       __x64_sys_sendmsg+0x1b1/0x290 net/socket.c:2805
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #5 (&nsock->tx_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
+       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
+       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3497 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #4 (&cmd->lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
+       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3497 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #3 (set->srcu){.+.+}-{0:0}:
+       srcu_lock_sync include/linux/srcu.h:261 [inline]
+       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1662
+       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
+       elevator_change+0x2fa/0x480 block/elevator.c:681
+       elevator_set_default+0x375/0x440 block/elevator.c:754
+       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
+       __add_disk+0x6b8/0xdb0 block/genhd.c:531
+       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
+       add_disk include/linux/blkdev.h:799 [inline]
+       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
+       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #2 (&q->elevator_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       elevator_change+0x1af/0x480 block/elevator.c:679
+       elevator_set_none+0xb5/0x140 block/elevator.c:769
+       blk_mq_elv_switch_none block/blk-mq.c:5171 [inline]
+       __blk_mq_update_nr_hw_queues block/blk-mq.c:5216 [inline]
+       blk_mq_update_nr_hw_queues+0x60b/0x1b70 block/blk-mq.c:5284
+       nbd_start_device+0x189/0xb30 drivers/block/nbd.c:1531
+       nbd_genl_connect+0x167d/0x1cd0 drivers/block/nbd.c:2311
+       genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1114
+       genl_family_rcv_msg net/netlink/genetlink.c:1194 [inline]
+       genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1209
+       netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2585
+       genl_rcv+0x28/0x40 net/netlink/genetlink.c:1218
+       netlink_unicast_kernel net/netlink/af_netlink.c:1336 [inline]
+       netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1362
+       netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1921
+       sock_sendmsg_nosec+0x14e/0x190 net/socket.c:800
+       __sock_sendmsg net/socket.c:818 [inline]
+       ____sys_sendmsg+0x49f/0x790 net/socket.c:2713
+       ___sys_sendmsg+0x2f8/0x3d0 net/socket.c:2770
+       __sys_sendmsg net/socket.c:2802 [inline]
+       __do_sys_sendmsg net/socket.c:2807 [inline]
+       __se_sys_sendmsg net/socket.c:2805 [inline]
+       __x64_sys_sendmsg+0x1b1/0x290 net/socket.c:2805
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&q->q_usage_counter(io)#51){++++}-{0:0}:
+       blk_alloc_queue+0x544/0x690 block/blk-core.c:503
+       blk_mq_alloc_queue block/blk-mq.c:4471 [inline]
+       __blk_mq_alloc_disk+0x194/0x390 block/blk-mq.c:4518
+       nbd_dev_add+0x494/0xb60 drivers/block/nbd.c:1997
+       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #0 (fs_reclaim){+.+.}-{0:0}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
+       fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
+       might_alloc include/linux/sched/mm.h:316 [inline]
+       slab_pre_alloc_hook mm/slub.c:4673 [inline]
+       slab_alloc_node mm/slub.c:5011 [inline]
+       kmem_cache_alloc_noprof+0x5f/0x600 mm/slub.c:5047
+       rds_tcp_data_recv+0x174/0xa00 net/rds/tcp_recv.c:174
+       __tcp_read_sock+0x18d/0x970 net/ipv4/tcp.c:1706
+       rds_tcp_read_sock net/rds/tcp_recv.c:277 [inline]
+       rds_tcp_recv_path+0x200/0x340 net/rds/tcp_recv.c:305
+       rds_tcp_conn_path_shutdown+0x29b/0xac0 net/rds/tcp_connect.c:269
+       rds_conn_shutdown+0x46d/0xb20 net/rds/connection.c:440
+       process_one_work kernel/workqueue.c:3497 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+other info that might help us debug this:
+
+Chain exists of:
+  fs_reclaim --> sk_lock-AF_INET6 --> k-sk_lock-AF_INET6
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(k-sk_lock-AF_INET6);
+                               lock(sk_lock-AF_INET6);
+                               lock(k-sk_lock-AF_INET6);
+  lock(fs_reclaim);
+
+ *** DEADLOCK ***
+
+locks held by kworker/u8:11/3383: 3, on CPU#0:
+ #0: ffff888079cbd948 ((wq_completion)krds_cp_wq#11/2){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #0: ffff888079cbd948 ((wq_completion)krds_cp_wq#11/2){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #0: ffff888079cbd948 ((wq_completion)krds_cp_wq#11/2){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3462 [inline]
+ #0: ffff888079cbd948 ((wq_completion)krds_cp_wq#11/2){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x1650 kernel/workqueue.c:3580
+ #1: ffffc9000ecf7c40 ((work_completion)(&cp->cp_down_w)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #1: ffffc9000ecf7c40 ((work_completion)(&cp->cp_down_w)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #1: ffffc9000ecf7c40 ((work_completion)(&cp->cp_down_w)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3462 [inline]
+ #1: ffffc9000ecf7c40 ((work_completion)(&cp->cp_down_w)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x1650 kernel/workqueue.c:3580
+ #2: ffff88807d634720 (k-sk_lock-AF_INET6){+.+.}-{0:0}, at: lock_sock include/net/sock.h:1717 [inline]
+ #2: ffff88807d634720 (k-sk_lock-AF_INET6){+.+.}-{0:0}, at: rds_tcp_recv_path+0xfe/0x340 net/rds/tcp_recv.c:304
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 3383 Comm: kworker/u8:11 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+Workqueue: krds_cp_wq#11/2 rds_shutdown_worker
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
+ fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
+ might_alloc include/linux/sched/mm.h:316 [inline]
+ slab_pre_alloc_hook mm/slub.c:4673 [inline]
+ slab_alloc_node mm/slub.c:5011 [inline]
+ kmem_cache_alloc_noprof+0x5f/0x600 mm/slub.c:5047
+ rds_tcp_data_recv+0x174/0xa00 net/rds/tcp_recv.c:174
+ __tcp_read_sock+0x18d/0x970 net/ipv4/tcp.c:1706
+ rds_tcp_read_sock net/rds/tcp_recv.c:277 [inline]
+ rds_tcp_recv_path+0x200/0x340 net/rds/tcp_recv.c:305
+ rds_tcp_conn_path_shutdown+0x29b/0xac0 net/rds/tcp_connect.c:269
+ rds_conn_shutdown+0x46d/0xb20 net/rds/connection.c:440
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+
 ---
- drivers/net/wireguard/queueing.h | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/drivers/net/wireguard/queueing.h b/drivers/net/wireguard/queueing.h
-index 663b19b78..875dc463c 100644
---- a/drivers/net/wireguard/queueing.h
-+++ b/drivers/net/wireguard/queueing.h
-@@ -106,10 +106,12 @@ static inline void wg_reset_packet(struct sk_buff *skb, bool encapsulating)
- 
- static inline int wg_cpumask_choose_online(int *stored_cpu, unsigned int id)
- {
--	unsigned int cpu = *stored_cpu;
-+	unsigned int cpu = READ_ONCE(*stored_cpu);
- 
--	while (unlikely(cpu >= nr_cpu_ids || !cpu_online(cpu)))
--		cpu = *stored_cpu = cpumask_nth(id % num_online_cpus(), cpu_online_mask);
-+	while (unlikely(cpu >= nr_cpu_ids || !cpu_online(cpu))) {
-+		cpu = cpumask_nth(id % num_online_cpus(), cpu_online_mask);
-+		WRITE_ONCE(*stored_cpu, cpu);
-+	}
- 
- 	return cpu;
- }
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
