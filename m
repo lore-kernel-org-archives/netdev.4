@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795940311;
-	b=ekoVAyLbt2Ece/clnQ0XS7cpjVNwMIji6gMQebncWKT8E1m8k3VJ9arWfqMd7hx6T3zG
-	 QqW/vowkSaDV4VxKIi2GfEH4brTZeoK2n7uFPUrQUbjxVnonHWro5IuufO7f8y/HZ9nKs
-	 1X6wmsvZcPWPUQvQhHnfIln+NhD1SxXroWBsCx7NOcXHad+TzPvcCFE69pb3//YBCBIdM
-	 7UN+3iIXXKDYRjA9dnz8wiG2nZAB0/ByWzrj0tu01d0lr0qoUkrQrLIy8AY9yYpNCAtFw
-	 yef/1TEdHhe78sXhSYrQDHsHPVelGDlHJaWof8a40IWMYMLvITA0CYoEKkgDDMQl3Dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940311;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7LThuvAZ219TzpYwrMPiAqbpeZGoLDYdnFLXIUU4pvY=;
-	b=M3BqCUU8gskTwFG6Ez5zRGGhfIUFIuXNoVlqlEny/C1tQ14SII0vw8tZ/+k3Ol05wPX3
-	 w+V9E6voOhqQDFviDHLm3JnHlSZMZPcTGCSHoAn6RwEpINgRxhQiDmy8pmKoaXcD5eftk
-	 eQmPOEer8Wdus2/7p58HT1VHIfZjuf/rA+xENusa2B2toKw/jr9FzaTk2OYyOsHIb+vVG
-	 1gUuWFVg0Cjtx3gJq6YGW16Fntz200rm2n8QFg8FOlHHxyyxn8/jjj6TCEYfyINE9mAxZ
-	 TBq6cXwuCBOFrGsj0JM8VC6nQW6nRPml+2P+FoQQZjg4cdu9zNaigWiN1wwCAOEjYvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dATzFMS7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.0
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013000.outbound.protection.outlook.com [40.93.196.0])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795940875;
+	b=H2vOamQOYq5hBqUHcK+022TD6Gb/Em0e41ovZSDSlwAWOMlmAWubQuQD24lKYrOcyV8d
+	 qRtwT0sStvjbMq6VYaXc51RAQ91hepwHYOUWre40+9F5UgkG6w2Ed3dZLS3XaXry2z/zp
+	 iJSbjj57Z3yCRpuHZx+2t9Sw9knF5UO+uLcmhfh/uZg0vlysgzQYmsSwhzGLZusSOywNh
+	 QI+IUtbwLi+Z6h+1siHvajoYhryttbH08jmIz6Pdo35I4iMwpblB5AEO8vDwiTssTBmA7
+	 Gy98SiAO0eCUClXaJENJHFRuuUCrEKvHWlQ3S3unlGRqqNI0oI3e6sHnDxXHq1Hn/Wg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940875;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VgE0VLztb9OlLcXE1deHh0FqwpShzqmJWxCljADG9f4=;
+	b=Gs+jbHeNypuYNrkHQjNaZJmLAGzA4jF7pTsFx07PLwBJ9tXEWk2V7Rmf0G/Jqr3NQtCw
+	 p8zXXsNoZXv09tyYyBgzU3KA9/7Sqys0d+LR8+6UKlDIIHTpueueq1rhfSxpovQvWzwHm
+	 vy9Q8bjE6RP3raNZaQYUZnCXcHXfmxLeey3nij7bzO4rUan/UUTovjMqAfICQAEWvJTjk
+	 4yJ0Uzt0dLQs7LDKxRl4fHpUckZ78h7K0fUyVmQ58Gk0wuhxab5+7N+jVfoN06adr/0SB
+	 Q1wFJXhD6bCKntoYEt9UdqYwP51IebqkMdr6gcLs6Wb+KXAIvSOsTvV4ba2+uZquyoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXGXNvE1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACAB2606A31C;
-	Sun, 29 Nov 2026 08:18:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACAB2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68BA606A31C;
+	Sun, 29 Nov 2026 08:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dATzFMS7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MFS00X9NcHpsO8iWFGQBXKN9I+/DXGuRo/Zh7CDs+BzPzvum+siPVYHY6cVED9bceFSxFzcxC+Fr+kUynGus3Og/6xjsro8iIxT72lptY4HgSIHuEXDsnibzJvBivgU6KFGS6svshekIYedSNOZvJ/NCde3fptqG8xiCkOSI2M0ghYRykyzzEn+7dQMYPYOwnQNM1zNXqhJ6dbACaWe8a94jYq5NKPdCPASudgahkC7UOqCg1YBlrBSNNeEZNv2vQRQg4jKXJWiXsYg2IbuVR1G8IG7+a/ckfZyMfH4S5kdE11RLfayflT/gZ0CcuQpofFz9S7X/TAVgFBtZUo28jg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7LThuvAZ219TzpYwrMPiAqbpeZGoLDYdnFLXIUU4pvY=;
- b=lbYXUkIhOUi+B4En0b+oiy2RYDz0COAgToGpx1EKFLv90PvGsRjzxZP5vdsaZMbVwKm4QChALM5iRxu2J2Z1YmclS7Wt1ebf81BNoLNugTAJ8AEgGfPHjtKznsPaHbmGQ4JhFARfA05MSM+gKl6/si0EHCiB6wz2Uns2gByko6o8DMgJ+939rskEc46CcyVDz+YDSsW2W/jEqnlfvsTMOpkqUPmg+ZqGphp9DtAqPKD0andRgpR4fWJTZ1nZ6LXjlxHrQRhnmoUn2Vf2CLa+FnVNcPT1zuwP2rroaVfggc64DuAewvEgt4U72iarZpzCAV3gsK4rJKtNCRN/gPtMsA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7LThuvAZ219TzpYwrMPiAqbpeZGoLDYdnFLXIUU4pvY=;
- b=dATzFMS7GM/q72NZZ4ysO60iMoI4vPfhGtE96FpQfVVoFik1sJ2qJCZPA0nH5AWy41iybQLONaXeR2gDbu4k6RhC1/eOMhID0XyJe5HAP2VqxsQyDqiSsJzo8cLVzoFSwV4rDoy9VrAYwn1YY4aKO2dKmzcAOKUf9NufGmGvx1ay9bLBPrpuYnRrKVzFAn8M8WSbEWpGvKA7YNCctz0FdH5D1+W7yOeZMaALdu+lDe9ZmBrISB7NY6G/qDJt5HWSST3rj1F8eGWTd5OIjjBvr6ohgkt5SXiyLkADX7ryCgN1bv89vHAkzc3hLvOfyugrLZNjuKsohIZ1pZyZhQNhHA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by CY3PR12MB9553.namprd12.prod.outlook.com (2603:10b6:930:109::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 08:18:27 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 08:18:27 +0000
-Date: Sun, 29 Nov 2026 10:18:20 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Tom <tomasbortoli@gmail.com>
-Cc: netdev <netdev@vger.kernel.org>, David Miller <davem@davemloft.net>,
-	dsahern@kernel.org, eric.dumazet@gmail.com, kuba@kernel.org,
-	willemdebruijn.kernel@gmail.com,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] udp: don't apply socketless ICMP PMTU/redirect
- updates on end hosts
-Message-ID: <20261129081820.GB536787@shredder>
-References: <CAAHj5qjM7BoGKD35gVCn_XCf6ec-LKq7-5_1YMewOYfskyATjQ@mail.gmail.com>
- <20261126080401.GA540848@shredder>
- <CAAHj5qj6fcr0td6uz=8yHnnmuuf2j0_1qdL5kto4O1eHT3XCmQ@mail.gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAAHj5qj6fcr0td6uz=8yHnnmuuf2j0_1qdL5kto4O1eHT3XCmQ@mail.gmail.com>
-X-ClientProxiedBy: TL2P290CA0008.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::11) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXGXNvE1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703841F000C1;
+	Sun, 29 Nov 2026 08:27:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795940875;
+	bh=VgE0VLztb9OlLcXE1deHh0FqwpShzqmJWxCljADG9f4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=cXGXNvE14U/nc2NuBQImYZugN+fFQ7bWlnp+1NYPjE1sWGL0ghrzK0BpFphK8pi9Z
+	 PBi3kCxREFhk7sZZ8Gkcb4mWhVMTE5N1UI0fmN/++r3ANuR/BLbY/PVPmP+NK0Ln7l
+	 1oIbtqz7yn9UiICc6lFuXU4+ipkE2QuH1Fq91HmLj1/zxHn6jBMdtdHHF3P8pUDJou
+	 9TXT2rEwaPxEMqAQTKGbJ+q+FPVXsR1IrcKPqj7lWFDdh/fMPaaB1ilJ68+ZJ443z2
+	 S4tf+vWkbgoFgu13R2Ro2vE4x/uHm/CHftcebLLL+YnaEjopm6PhsM5a9VcUKujnfT
+	 hdLDPa39uijOA==
+Subject:
+ Re: [PATCH net v3 2/5] vmxnet3: fix the error path of XDP program setup
+From: netdev-bot+sashiko@kernel.org
+To: filzador@gmail.com
+Cc: ronak.doshi@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, u9012063@gmail.com
+Date: Sun, 29 Nov 2026 08:27:53 +0000
+Message-ID: <179594087397.3146.5891626181063918087@kernel.org>
+In-Reply-To: <20261125075255.1517-3-filzador@gmail.com>
+References: <20261125075255.1517-3-filzador@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,71 +65,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|CY3PR12MB9553:EE_
-X-MS-Office365-Filtering-Correlation-Id: 46c23850-d1cd-45e1-e34c-08df4df1586e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|4143699003|261009223027099003|22082099003|18002099003|10067099003|56012099006|11063799006|261026121527099003|261026140227099003|261022075727099003|261022105027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	DvPdqUn9JqSVSguDMnbkW7BWo8vdZjlZZq2Y3UL/BbFuwWqQtpBAQsWxL/yGsuRKpId5vJdgFVfdN2RjK3N+z/jaj1via4ojXfifHNIKKRljPBrO/j9OZ0acQQiP3q3lHmlABxlYWvpoL5pyEJMiZT7M6bp/CPrlCTpccmILIRcMBVYi4fERzo9Psp2hZAUOLJJ8jAaWiQj5a20taJkfU17fK2P5NXCRjPKihiMhNcu9gj2YWXCfDWpiGKD5n6tqON21f4SuFKLog86YSayQho90Sw4tw30pM0C4nz/+BrGjCIy/+S/Z5rD1wAyOw1umwmAw2HANinOPHkiktqd0pFOr1q2mO7+uJ1QdKNOAH/c1GiWuYS5pGCRupxdRbWygt/r7GpMEBwvnWffRFcD5PFgnHujpnN3WOMFy2noh3wlQqNzBueLXGiLBlC5e+HTU+73/QqciwafJi37FPOpYmv8ZzZk22Jd+yn7gHSyu8t6Eostk/9VlxHEeLIvOgXZ5iimKAA1VtP+PszTbpPT8HO7U3/lj6vA1ZGc9iAuNwyhsPGwWGCXYeKeLl/j7CpH9Hui9eCeJXb+HIYj4AL789DTLvFRrKthr7148r9RccBaztwuAU/zAqyGUfgAcVeHYS9O1P6dt8bikHrggLvjj+mTzC0vxinCt/q0INq7LFfg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(11063799006)(261026121527099003)(261026140227099003)(261022075727099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?7KQQX45Brhz4FgNzdghLtzATn5+J6Gtb2G5XMzMXkA2ZHEChI35yWoGxiUs8?=
- =?us-ascii?Q?kF54fc5ovSg+FFVX70Yvdfr7St/jmMMB2Xzr/0akUYE7ql+tTxSP0hLGfTfW?=
- =?us-ascii?Q?AgDOx89e+2ZCS8xy3AcyMD/VA2Q2cXWu4vRB0/TojFfgWX4lkucrhVK2iyIS?=
- =?us-ascii?Q?fcQA2/w2UG4XON8DHsWHEaAJtVOEQ78nuqF78Zi74QjM9dPG21hEK29gCdGg?=
- =?us-ascii?Q?hIHsdRZBMOROwr1gVkApWdduLvJnyI6Td0E6GV4uokLOMXNQ85JaThdx45Kc?=
- =?us-ascii?Q?wH3T6w+9cQmAa3aZGun4VDb216ppfiS+GaT0u8pIv3D+iCWDrsBmAXlXLnmb?=
- =?us-ascii?Q?NgLsw0035IEizyiaZScgfBTLZbYSR9lxFUNhrZsCreDI06LIWZj0awz6GSi/?=
- =?us-ascii?Q?Ipf5xhl4jDqdlfY2FmOEFVXEOtgyJubNnCx8y4GHwsKx7dqPUQtSl298XMwr?=
- =?us-ascii?Q?8+G3ElJlxOW5jZXBYbmRGgDEVP7GO+BrOBihq/0Ua94ehErrgPj5VpfLixsY?=
- =?us-ascii?Q?RcvGCXDrJQtm2u1Rzva2YHADLYGbtvlf8KoBODrB3Bl69AKm/UHOE6bkLIe1?=
- =?us-ascii?Q?KyYlqB867cuvdW/FsHVhAABpKMeIdvwK+Sd0XMYEhDFuGnjgo8E7+pQaCHVe?=
- =?us-ascii?Q?eFz/6UwxPFL4E3EjkPsqsdYw7AYv79P5zxM211L8dS0TXdKjDUEdWTwQTV8x?=
- =?us-ascii?Q?YeXAKvKQc8+/yZ7vKJAELYInZFHIvvshYcf1aH1hjwCD+K8eaePdxzmSKs33?=
- =?us-ascii?Q?SgoS2JCQU8b6fdEYQPH4ZviulKn6Fq3ISpFpsvqwOQ+TJiIkRuEKEuUg1LB2?=
- =?us-ascii?Q?Z7cEIxoOSwt9yUplskoAHK2Tt855h58CBNmhRakmHadELNEC/uTMRhceOD6B?=
- =?us-ascii?Q?7+Wy7LayTIreEzdaJ2fFXYH+CdmVPUZnfIcoA9Qd7eSuTQK7L2lb2jc8rMH7?=
- =?us-ascii?Q?htBqhBXcKxcpqQ5Iqx0UF9hnAHEyQdSBHVhWW/GiTGJVDB+Xj9uRY9bbVztw?=
- =?us-ascii?Q?/w7OIuMl2QBpUEa0kbrh1d2EuQ+U0AI9nTr6vjkneD+H9kOUfV7TI7hr50mX?=
- =?us-ascii?Q?8Mxao+myPY5yJNv5u4s3uFv2IIjecL9w3O3UucSLf36vxl2ZkmVsAK65R4tX?=
- =?us-ascii?Q?2PIdAMMgYaUPL9VTBSxPJulF/ZEq02zz8M2DwGlUV95RWXqmnS3paAGhjTnd?=
- =?us-ascii?Q?mZYclLA1l2tX+i2PbH+AZfmWDb0rGQVfmOgAw2tBmC17r54wa/iClpvOV2hq?=
- =?us-ascii?Q?5kfpqUXU6Pmvdx9luUVmZluT1MpeIm93CI7moDiTU+FCnbQMsyt56vidAkg8?=
- =?us-ascii?Q?dpYa3bzrLeERmFw4ViXbtlVNyOgbz0pjxG4tXox63MZ4Wsk2cH4rv664CL/r?=
- =?us-ascii?Q?6Hbm7V7lTh8A2o+ABPi08kwn34fV5FwiO6pVkhiPWt/zf9bd6pxiUEd4lVNY?=
- =?us-ascii?Q?d3YIlXjkBipGfYMiwqbTQFX/vrYFeLZLm1rSkZsYBDvsCHZ89bbczSfdgV8o?=
- =?us-ascii?Q?j+TP+TeDoAGYlIGpLX3ltutlYISF7v4xWXmaMXmPEKxOVHt7zZtHp1cC2xy2?=
- =?us-ascii?Q?O6UI/EDS5Bb2A5Uvu5DygpIkMvRWy3CupgCNe0wHc5195ImGZUyHKVMLFuew?=
- =?us-ascii?Q?ghzki9tYaf7nWj6YRDnknqTuvRTrrTPKhoagt7vnPKsIqceaZFbdTSb9TrgM?=
- =?us-ascii?Q?RfpA8ScP8zNrRZ+hJ2nMdOA7BFMjrJtVudZKHvogkDOV7F1t?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 46c23850-d1cd-45e1-e34c-08df4df1586e
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 08:18:27.6747
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4jZzxtCiwKpm2yWWw50RnIvL+7usjiqELWhyYXLJbxk+eRC29ZX7jsFSWl0wbGAy23yCGvMntjx9xVns5q2zNQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9553
 
-On Sat, Nov 28, 2026 at 01:54:20PM +0100, Tom wrote:
-> How could an off-path attacker probe the FNHE cache to discover the
-> ephemeral port of a connected UDP socket?  Prior to ac76cab and
->  ac76cab50e89.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The original attack is described here:
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-https://dl.acm.org/doi/pdf/10.1145/3460120.3486219
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-And it was mitigated using:
+- [High] The new err_close path in vmxnet3_xdp_set()
+  (drivers/net/vmxnet3/vmxnet3_xdp.c:121-129) can deadlock RTNL against…
 
-https://lore.kernel.org/netdev/20210829221615.2057201-1-eric.dumazet@gmail.com/
+--
 
-But this mitigation was proved to be insufficient.
+vmxnet3: fix the error path of XDP program setup
+
+This commit reworks the error handling in vmxnet3_xdp_set(). A failed
+attach now drops the new program and restarts the device without XDP, and
+a failed detach completes the detach. If the device cannot be restarted,
+the interface is closed with dev_close().
+
+> diff --git a/drivers/net/vmxnet3/vmxnet3_xdp.c b/drivers/net/vmxnet3/vmxnet3_xdp.c
+> index 5f470499e6002..a57866753d0fb 100644
+> --- a/drivers/net/vmxnet3/vmxnet3_xdp.c
+> +++ b/drivers/net/vmxnet3/vmxnet3_xdp.c
+
+[ ... ]
+
+> @@ -55,46 +72,61 @@ vmxnet3_xdp_set(struct net_device *netdev, struct netdev_bpf *bpf,
+
+[ ... ]
+
+> +	vmxnet3_quiesce_dev(adapter);
+>  	vmxnet3_xdp_exchange_program(adapter, new_bpf_prog);
+
+[ ... ]
+
+> +	err = vmxnet3_xdp_restart_dev(adapter);
+> +	if (err && new_bpf_prog) {
+> +		/* Attach failed (old_bpf_prog is NULL here): the core drops
+> +		 * its reference to the new program and keeps nothing
+> +		 * attached. Bring the device back up without XDP.
+> +		 */
+> +		NL_SET_ERR_MSG_MOD(extack, "failed to restart device for XDP");
+> +		vmxnet3_xdp_exchange_program(adapter, NULL);
+> +		if (vmxnet3_xdp_restart_dev(adapter))
+> +			goto err_close;
+> +		return err;
+>  	}
+> -	err = vmxnet3_activate_dev(adapter);
+>  	if (err) {
+> -		NL_SET_ERR_MSG_MOD(extack,
+> -				   "failed to activate device for XDP.");
+> -		return -EOPNOTSUPP;
+> +		/* Detach failed. The core may ignore an error here (XDP link
+> +		 * release), so complete the detach on a closed device.
+> +		 */
+> +		netdev_err(netdev, "XDP removal failed to restart, closing\n");
+> +		goto err_close;
+>  	}
+>  	clear_bit(VMXNET3_STATE_BIT_RESETTING, &adapter->state);
+
+[ ... ]
+
+> +err_close:
+> +	/* The device is left quiesced, with IRQs freed and NAPI disabled,
+> +	 * as vmxnet3_close() expects after a quiesce: close the interface.
+> +	 * vmxnet3_force_close() would quiesce it and free the IRQs again.
+> +	 */
+> +	dev_close(netdev);
+
+[Severity: High]
+Can this dev_close() call deadlock RTNL against vmxnet3_reset_work()?
+
+vmxnet3_xdp_set() runs as ndo_bpf with RTNL held and never takes
+VMXNET3_STATE_BIT_RESETTING. dev_close() ends up in vmxnet3_close(), which
+waits for that bit with no timeout:
+
+drivers/net/vmxnet3/vmxnet3_drv.c:vmxnet3_close() {
+    ...
+	while (test_and_set_bit(VMXNET3_STATE_BIT_RESETTING, &adapter->state))
+		usleep_range(1000, 2000);
+    ...
+}
+
+vmxnet3_reset_work() takes the bit first and RTNL second:
+
+drivers/net/vmxnet3/vmxnet3_drv.c:vmxnet3_reset_work() {
+    ...
+	if (test_and_set_bit(VMXNET3_STATE_BIT_RESETTING, &adapter->state))
+		return;
+
+	/* if the device is closed, we must leave it alone */
+	rtnl_lock();
+    ...
+}
+
+reset_work can be queued by a tx timeout (vmxnet3_tx_timeout()) or a
+device error event (vmxnet3_process_events()) while an XDP attach or detach
+holds RTNL. If that happens, the sequence could be:
+
+reset_work                        vmxnet3_xdp_set() (RTNL held)
+test_and_set_bit(RESETTING)
+rtnl_lock()  <- blocks
+                                  vmxnet3_quiesce_dev()
+                                  vmxnet3_xdp_restart_dev() fails
+                                  dev_close()
+                                    vmxnet3_close()
+                                      spins on RESETTING
+
+The RTNL holder then waits for a bit that only the RTNL waiter can clear.
+Both the failed detach path and the failed second restart on the attach
+path reach err_close.
+
+Before this patch these failure paths returned -EOPNOTSUPP without calling
+dev_close(), so reset_work would eventually get RTNL and run. The commit
+message lists "a pending vmxnet3_reset_work() can then hang or crash" as
+one of the hazards being fixed. A hang still looks reachable through the
+new dev_close() call.
+
+vmxnet3_force_close() guards against this case:
+
+	/*
+	 * we must clear VMXNET3_STATE_BIT_RESETTING, otherwise
+	 * vmxnet3_close() will deadlock.
+	 */
+	BUG_ON(test_bit(VMXNET3_STATE_BIT_RESETTING, &adapter->state));
+
+The err_close comment explains why dev_close() is used instead of
+vmxnet3_force_close() in terms of IRQ and NAPI state. It does not cover who
+owns RESETTING.
+
+The RESETTING-before-RTNL ordering in vmxnet3_reset_work() is older than
+this patch and also affects a plain ifdown, but this patch adds a new path
+into it. Would taking rtnl_lock() before test_and_set_bit() in
+vmxnet3_reset_work() be a reasonable complementary fix?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125075255.1517-1-filzador%40gmail.com
