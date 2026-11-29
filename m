@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795913004;
-	b=D1e3yNISpEK3+xIHTlNdiaUGixlKcb5JKYVm60i2td7vAIL95wgLN5+JAhiWjY3RAKPv
-	 LYirzPfzv+39FSuhxpxjTVG5pZMsFosOfY8AM7BYSomHiofGd30AV8Rb+PkSJtVnHTgzl
-	 h3qgp56PNWD+QA1aEbxcrqCF7XO+oVKXVR5Xh2B+KsvM8uIAcRbK0iVLfXyuFLh5p6ZAv
-	 E5maaXLKINGteuJbgKMlXFP4QxsMSjUcacESVhQZOqFZckgeWs5h4/5vq3NFbzYOaLc0Y
-	 LCOB7tw4lZKepshf1mhc/aRGmCsvBBcVhJmz9s82QwxH699TPprehBEnerX2jULBKnw==
+	t=1795913738;
+	b=K/5b6OoiyVLZPvq3gkd0h9GOSHUGoAWOn9Pdj1pxPsasUbxUmUZHKWjP5BBYqI/H0ftb
+	 aIS54i0rt2CKP0C86e8T+ML1w9/dZxKC0/xljtuHAdjMD2IgPFwTHOs/1ogSnEajbQ5LI
+	 mU2TJY+/HXbcWje34YvqsGEc6mup3lV00ZzzU5h2dULWtssnJk1CrkQA0TGkyBJ49fngS
+	 wkpur3ru4tX6pGxWe/b4AiE3bEJ3DF4UYy3D/em1ktpRThwxquqzmv7uPLw0gssqqeoWv
+	 g2z3BtA51q2DgoXRwCMe7PE0q/VGcwBrhyOAphrn6FHxITwDnF/nR4QQTEvGtMnN7yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795913004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795913738;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Gz/WwJ7COwyssmZSD4DmbrX1s1L1lhqaF447oGt5WYc=;
-	b=JKZd3VdUe3B0EUv66Z4RjSpbElyjYkZuNjwhVz2FrIFXC5bB47wIPtKGuEJ6UUI6sfY8
-	 x/xWF99Yf/oAqLeJltVTVyq0bSYaq3d1ggOJhG+LJD//g0yhIgZ44ZR6cBBT1LO9zE/t4
-	 Gjd6A9Wb8A8LyTZt/ZRkxxxVnMS1dS4NwrkTRVYfK1d8BlKXPajTjxUxGFbVOC8Waf8uC
-	 oIiBm4x989hxJm4uGlR8jpxj9ussqaZpB4OT6OxUNq3DO6+UVaBkLcvBAVBXo4E341574
-	 eTWUflhL0FmPnSu3pLoiJpCcX95jKoRW0lz54ssirKOWqQW9Z8qpLIMukvqJG1WqTfg==
+	bh=BHHHL6fvQ9YVlyMg5vjWWuVfocn6B3SBEqZ3a026HH4=;
+	b=XXlWIoUdFIaKCMFS3aadInYWsQY2V9V7kYyxehxaUCAPfFukDbj10zHtyQGtsXih8FNT
+	 YD2fJna1iwzPVaImzMlHie/xXz4YhNHqCMP7XPIkko+1dUzXi6Ff+AA2tHg0jAUx3KdNa
+	 GIY86UoylQ2kt9D0q+ETcT4LMRA/CGvIM9mcZXIoEEddLiG4rWUgbM7YqgyqlIc+pcuWw
+	 v7bwbvLw1Mg7eoaLMGuwzNCOT3Qwz9vpzaUJeN6tzYLNR2uLptRWGt3bE41jKfbWRBT3Z
+	 nIMaVHBU8ELMtdOhym2bVBy+kUSnkpmGBnjUo9/GcaKklJwJQIq0kcVWKxn8H1VBCHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfOhMB9u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRf01XEp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CABFF606A31C;
-	Sun, 29 Nov 2026 00:43:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E8B606A323;
+	Sun, 29 Nov 2026 00:55:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfOhMB9u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B7551F00897;
-	Sun, 29 Nov 2026 00:43:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRf01XEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 632A61F000C1;
+	Sun, 29 Nov 2026 00:55:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795913004;
-	bh=Gz/WwJ7COwyssmZSD4DmbrX1s1L1lhqaF447oGt5WYc=;
+	s=k20260515; t=1795913738;
+	bh=BHHHL6fvQ9YVlyMg5vjWWuVfocn6B3SBEqZ3a026HH4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mfOhMB9uNq1tWS/x7aH89Z4BDUH2AoNzpQOaZDMJgVn4GHj9QE6f/0Gm5H4x8SVBg
-	 Q6eYPBtGqC5cgCVfaMsQH8nidRf5+zIvO3XdR0mdtEzKRbcTgsBW6Vi+FF/HyNPizV
-	 c/mmkv1kFMVk+N3hE4mPydSPhef33jbNna5VAwvww1GhjVUSe+n/hTFW3/59XeDTXz
-	 CEfmaarHSNd9OXU7qk3f8Fk1srHSyGjdZ+8PES4fpLi0kYz+zxvV/AaLLYlh68CwBi
-	 aumnLpqrSA1iMq+qlMPMx/j4l6CjXRpvRfmzjdaPHINncqq7N4socLqFdxNwzK+6CB
-	 S9EQL3Ol0VfdA==
-Subject: Re: [PATCH net-next 2/3] net: ipa: add IPA v4.1 register definitions
+	b=fRf01XEpNRhgx3r/NqRYabZAz+oUJXJJRBGw4x6z6unwVIEhdq1EV15NHZnOpwtmG
+	 eqeC48vor4i7y4ahybWH87A6PZRLWWadqJCCG2PXrUkBt4QRpppos+LfXe+JkULFPd
+	 kT8oWBedtCB+jpcN6RMwt3XfuU/FZDuH5g0h6kUWhSyHsKySCugwERQyh+sLo5L+9a
+	 b9buo8k49VwRSyVQ3wj4bs2OBxjGbXOGE2NAnJ57eJLgGneA2GQ9bfXKEuNhUCUxv5
+	 5+5QS+mKPDoHy/ZkTlvpQ1p0yUPScJLeYVWGvsE3JQyqhw+x3ncN9G6FPgckYO5vzl
+	 wK4z3UY03ASoQ==
+Subject: Re: [PATCH net-next v3] tg3: Avoid writing uninitialized MII_CTRL1000
+ in tg3_phy_reset_5703_4_5()
 From: netdev-bot+sashiko@kernel.org
-To: robertijtsma@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, elder@kernel.org, linux-arm-msm@vger.kernel.org,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 29 Nov 2026 00:43:22 +0000
-Message-ID: <179591300298.3135.15100657932490371907@kernel.org>
-In-Reply-To: <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com>
-References: <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com>
+To: irogers@google.com
+Cc: pavan.chebbi@broadcom.com, michael.chan@broadcom.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, elkin@google.com
+Date: Sun, 29 Nov 2026 00:55:36 +0000
+Message-ID: <179591373694.3135.13755573347057829013@kernel.org>
+In-Reply-To: <20261125004231.1007868-1-irogers@google.com>
+References: <20261125004231.1007868-1-irogers@google.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,106 +76,98 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new IPA v4.1 table in drivers/net/ipa/reg/ipa_reg-v4.1.c
-  (line 182) puts IDLE_INDICATION_CFG at 0x00000220.
-- [Low] In drivers/net/ipa/reg/ipa_reg-v4.1.c, reg_ipa_tx_cfg_fmask
-  (lines 156-157) defines SSPND_PA_NO_START_STATE = BIT(18) and…
+- [Medium] In tg3_phy_reset_5703_4_5()
+  (drivers/net/ethernet/broadcom/tg3.c), the new phy9_orig_set flag is…
 
 --
 
-net: ipa: add IPA v4.1 register definitions
+tg3: Avoid writing uninitialized MII_CTRL1000 in tg3_phy_reset_5703_4_5()
 
-This commit adds an IPA v4.1 register table (ipa_regs_v4_1) and maps
-IPA_VERSION_4_1 to gsi_regs_v4_0. This lets the Qualcomm IPA driver
-drive SC8180X IPA v4.1 hardware.
+This patch adds a phy9_orig_set flag to tg3_phy_reset_5703_4_5(). The
+flag records that MII_CTRL1000 was read, and the post-loop restore of
+MII_CTRL1000 now only happens when the flag is set. It also
+zero-initializes phy9_orig to quiet Clang's -Wconditional-uninitialized
+warning.
 
-> diff --git a/drivers/net/ipa/reg/ipa_reg-v4.1.c b/drivers/net/ipa/reg/ipa_reg-v4.1.c
-> new file mode 100644
-> index 0000000000000..75f47b2f1a474
-> --- /dev/null
-> +++ b/drivers/net/ipa/reg/ipa_reg-v4.1.c
-> @@ -0,0 +1,475 @@
+> diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
+> index 95827df4cf6a1..21d21fb2b0161 100644
+> --- a/drivers/net/ethernet/broadcom/tg3.c
+> +++ b/drivers/net/ethernet/broadcom/tg3.c
 
 [ ... ]
 
-> +static const u32 reg_ipa_tx_cfg_fmask[] = {
-> +						/* Bits 0-1 reserved */
-> +	[PREFETCH_ALMOST_EMPTY_SIZE_TX0]		= GENMASK(5, 2),
-> +	[DMAW_SCND_OUTSD_PRED_THRESHOLD]		= GENMASK(9, 6),
-> +	[DMAW_SCND_OUTSD_PRED_EN]			= BIT(10),
-> +	[DMAW_MAX_BEATS_256_DIS]			= BIT(11),
-> +	[PA_MASK_EN]					= BIT(12),
-> +	[PREFETCH_ALMOST_EMPTY_SIZE_TX1]		= GENMASK(16, 13),
-> +						/* Bit 17 reserved */
-> +	[SSPND_PA_NO_START_STATE]			= BIT(18),
-> +	[SSPND_PA_NO_BQ_STATE]				= BIT(19),
+> @@ -2571,6 +2572,7 @@ static int tg3_phy_reset_5703_4_5(struct tg3 *tp)
+>  		/* Set to master mode.  */
+>  		if (tg3_readphy(tp, MII_CTRL1000, &phy9_orig))
+>  			continue;
+> +		phy9_orig_set = true;
+>  
+>  		tg3_writephy(tp, MII_CTRL1000,
+>  			     CTL1000_AS_MASTER | CTL1000_ENABLE_MASTER);
+> @@ -2598,7 +2600,8 @@ static int tg3_phy_reset_5703_4_5(struct tg3 *tp)
+>  
+>  	tg3_phy_toggle_auxctl_smdsp(tp, false);
+>  
+> -	tg3_writephy(tp, MII_CTRL1000, phy9_orig);
+> +	if (phy9_orig_set)
+> +		tg3_writephy(tp, MII_CTRL1000, phy9_orig);
 
-[Severity: Low]
-This isn't a bug, but these two fields were copied from ipa_reg-v4.2.c.
-The field enum in ipa_reg.h says they first appear in IPA v4.2:
+[Severity: Medium]
+Can this still write 0 to MII_CTRL1000 when phy9_orig_set is true?
 
-drivers/net/ipa/ipa_reg.h:enum ipa_reg_ipa_tx_cfg_field_id {
+Once phy9_orig_set is set it stays set. But every pass of the retry loop
+reads MII_CTRL1000 straight into phy9_orig. __tg3_readphy() clears the
+output before the MDIO transaction and only fills it in on success:
+
+drivers/net/ethernet/broadcom/tg3.c:__tg3_readphy() {
     ...
-	SSPND_PA_NO_START_STATE,		/* IPA v4,2+, not IPA v4.5 */
-	SSPND_PA_NO_BQ_STATE,				/* IPA v4.2 only */
+	*val = 0x0;
+    ...
+	ret = -EBUSY;
+	if (loops != 0) {
+		*val = frame_val & MI_COM_DATA_MASK;
+		ret = 0;
+	}
     ...
 }
 
-Do these bits exist on IPA v4.1? If they do, should the annotations in
-ipa_reg.h be updated to include v4.1? If not, should they be dropped
-from this table?
+So consider this sequence:
 
-> +						/* Bits 20-31 reserved */
-> +};
-> +
-> +REG_FIELDS(IPA_TX_CFG, ipa_tx_cfg, 0x000001fc);
+  iteration N:   tg3_readphy(MII_CTRL1000) succeeds, phy9_orig_set = true
+                 tg3_phy_write_and_check_testpat() fails, loop retries
+  iteration N+k: tg3_readphy(MII_TG3_EXT_CTRL) succeeds
+                 tg3_readphy(MII_CTRL1000) times out, phy9_orig = 0
+                 continue (phy9_orig_set is still true)
+  no later iteration succeeds
 
-[ ... ]
+Here the guarded restore writes 0 to MII_CTRL1000. That clears the
+1000BASE-T advertisement and the master/slave settings.
 
-> +static const u32 reg_idle_indication_cfg_fmask[] = {
-> +	[ENTER_IDLE_DEBOUNCE_THRESH]			= GENMASK(15, 0),
-> +	[CONST_NON_IDLE_ENABLE]				= BIT(16),
-> +						/* Bits 17-31 reserved */
-> +};
-> +
-> +REG_FIELDS(IDLE_INDICATION_CFG, idle_indication_cfg, 0x00000220);
+The commit message says:
 
-[Severity: Medium]
-Is 0x220 the right offset for IPA v4.1? That is the IPA v3.5.1 value.
-The v4.2, v4.5, v4.7, v4.9 and v4.11 tables all put
-IDLE_INDICATION_CFG at 0x240:
+    Track whether MII_CTRL1000 was successfully read with a phy9_orig_set
+    flag and only restore MII_CTRL1000 when phy9_orig_set is true
 
-drivers/net/ipa/reg/ipa_reg-v4.2.c:
-REG_FIELDS(IDLE_INDICATION_CFG, idle_indication_cfg, 0x00000240);
+In this case, though, the value being restored comes from a read that
+failed.
 
-Most of this file matches ipa_reg-v4.2.c. It has the v4.0+ IPA_TX_CFG
-layout, STATE_AGGR_ACTIVE at 0xb4 and FILT_ROUT_HASH_FLUSH at 0x14c.
-Apart from dropping FILT_ROUT_HASH_EN, this offset is the only
-difference.
+Would it work to read into a temporary and latch phy9_orig only on the
+first successful read? For example:
 
-ipa_reg_id_valid() accepts IDLE_INDICATION_CFG for any version >= 3.5,
-so this entry gets used:
+	if (tg3_readphy(tp, MII_CTRL1000, &tmp))
+		continue;
+	if (!phy9_orig_set) {
+		phy9_orig = tmp;
+		phy9_orig_set = true;
+	}
 
-ipa_config()
-  ipa_hardware_config()
-    ipa_hardware_dcd_config()
-      ipa_idle_indication_cfg()
-        iowrite32(val, ipa->reg_virt + reg_offset(reg));
+That would also stop later iterations from replacing the saved value with
+the CTL1000_AS_MASTER | CTL1000_ENABLE_MASTER value the loop itself wrote
+on an earlier pass.
 
-ipa_hardware_dcd_deconfig() writes the same register again during
-teardown.
-
-Suppose v4.1 hardware has this register at 0x240, like v4.2 and later.
-Wouldn't both writes then land on whatever register sits at 0x220? The
-real IDLE_INDICATION_CFG would keep its reset value, so dynamic clock
-division would never be configured.
-
-Normal data traffic would still work in that case. Could the offset be
-checked against v4.1 documentation or the downstream ipahal tables? The
-later patch in this series, "net: ipa: add SC8180X (IPA v4.1)
-configuration data", does not change this offset.
-
-[ ... ]
+>  
+>  	err = tg3_readphy(tp, MII_TG3_EXT_CTRL, &reg32);
+>  	if (err)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125-qcom-ipa-sc8180x-v1-0-48a889acbe6b%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125004231.1007868-1-irogers%40google.com
