@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795950678;
-	b=zNqTbYNy7Fp3+UiWEQl3ZJL5Xd9GAQAWCnerFcMBImcPaUMkVlAohH7DpDRmAUrUJnsK
-	 17kmchk3pS4aFIP6Rr009ddPSER/8aS1HbAJcfv7bhOHfkPabcq7yb/mwhguZdl/2TNRG
-	 aN7zHwAGm0frNIXklFEekP1eMMRE+bTLeh3nfgkOsgpZdrTyfqWUCekt7n0fNYMUNWxHe
-	 SKQEWyWU/FRkUeraS/CO72ApH5S/nizOE/vE9q4rFKIfjh6ejrnm4keAQw6LrEiQCa8Fj
-	 0Lgnqe0OC/tcPm8F5lBj2ZaiYgjjilf+Su4bMOc3NMOvGC1rnKwJaiEAcqBq0asjwgw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795950678;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795950862;
+	b=1J1avxrPJnFs+PEGQiXpzS28p0GJMn7Hw5sae7acxdIRbEOmgkd29IOyQWVhBbv9BS8j
+	 0mmH9UrBMvDKXyolYtDVejRw/GSH2+Zw6iWqi1mxUNOxG1VEedUrQ/W9xQ1QUbxhLu6+b
+	 rf55UZD3EOjTWPwGsEJJe7MyV6mJmpmHQBbYS0B3vgPJiMCcNy+FbTEy4DlEHOjIphgfS
+	 BAgLVLUMzG2YRdi7IzkUTFcKvda4pQ7NjJSlwjd9aCeugzyE+uID3wdU8hJtPxUyHTGBd
+	 UZd9MGiolACM6K707W5b48biVcEI6FS6qsGdeHyvC8bwCuuki2TdOHperVMQZ4x3hBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795950862;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dcz0u5+aazAqwSp97PVqRU7Q6JD2U4si0wKMWO4sCcU=;
-	b=YZrlNf7jIUOTDikIHLQ09n9vutK+fO5x57YRL6NypL3IEyexm/eIIrJJsZKI4pRW9W5P
-	 hdtXkDuD0vTaVAkaZP3wYYDiRwdqePaKBJTSeUJv9mjUIa05PQUg8M6g4P+wlV4I4ff7h
-	 UEfFrKPcJw1xab5uAy+6eUdAyr8jVsopJDHD1uLHoXexCkaFRQFaVNV4yXDTjpESdhgNP
-	 qGPZau3PYQ9en+jY1Ym0fP4YHSTBZwTuOdmvpOgzbyc4bawmoUkp5gd2dToRYa+ZoKli1
-	 Sfx1M4vMPt6abixOkehfmNEbCAGlLFhJxDbK+8MJuQpCTe6hMIsLgzbcH+KNQaL1ZUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
+	b=kngR1kpxWjv9Xhd2enacyzsHfaDKF/SUT/FdzbMKdsSXW7l8eN6zFlD0EcFcaYryl1R5
+	 1YeWSYyPYgQmFGwIwnAE1M+ynYvpCm5cQjcApgzYqYmip5nDPqNkaPH5lqavPKYWg5yiV
+	 k7QP+Bqm6hasomK6iY/9G6dwgj81tKK48XSgKv3oJWC+sKmhsMIVg/LA5tAAlpHg48tPE
+	 6qB91P0Mc6TUS2y7CoOD2ECW05WgbC0n9+YL8qf8lrTPQ+ptVDNrfsn1ntXXICvJaJgsO
+	 L+cMrOcjb0qi90dbookQY+kMGjT0nOgoY8GI+55oIDN6OZbcgShIW6z0PSrBPO+H9aw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cb8ZIYbV;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozalfGVV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56A0606A327
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 11:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E56A0606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56EFC606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 11:14:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56EFC606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cb8ZIYbV
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38644aedba1so15670791eec.0
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:11:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozalfGVV
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c10dc41270so9878257e87.2
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:14:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795950860; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Vej1oX1t6mlRv5ksdWtZEFfmVVuS39ZaYGhUA3H2/8QIDiwSSINlOcqg8InFriXGD0
+         5zeTEQXPLZmrtP6IY5hOWEp081sBFeaNipkaDRb+6Yl4TTnI0xshukfb2WqPJneCa0O4
+         tX8kiaQ15cZXzelphMQLZJaWgzDLs210D4ls2KRSMGGCEmcD/uRrXWPGplv10xQb/O1j
+         lwsWyLsRkUHEAbnVNGG5UyntTUu7MT6zygLqs/KzXaNtFiDmHHMweO5ldoApzxOcFEjj
+         F/dAFb0J480F95CDxAjCv1ZwiStAur8D68sKh6xuCAd7NmLBmE1nIPjCP+8R2F0twPQP
+         xiPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
+        fh=bG2G/WvVrR+Ykusd1DYtJhTzjorZvrWvcPATOa/137U=;
+        b=avYQvOL2waT3uPSA7yJWkJwkRe73ULKcDdHHqBcLZ3GCYiUytQuLkj4VqIQUmVNU3F
+         xmDbpQNvWWlwVOYvIzkLTCgkiYeewjq3XXNp2EaBSEvaaOtOvLVbreIeAG/kTxnkCt7H
+         g9cNnQ985MBvT1JT9qMEqmFF7Wduv832UxTMVjZPzOVj8+WX+b29Ce4q83tmcy2+si0B
+         njsHwAnuFeAwjUAz3ixTCSQy6EHQX8aM38BpMKlJIaie8sUT55T7Htjvf/ruXjyvD8iR
+         m6XR5GKWmhTvHNxE17IHH28ILi6OEdyMGa5MotUSP7yKLAWTobLIv2VlLnjATZ6MGi12
+         fvOg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795950676; x=1796555476; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dcz0u5+aazAqwSp97PVqRU7Q6JD2U4si0wKMWO4sCcU=;
-        b=cb8ZIYbVwo6rzRt5kYGAp9JQhIDPeH2D1POLvf1DykHErnnIjfHKO11DjEFQXwe05g
-         3MK5DHkOnPqS9+tJ5aK4No5sEAx0G9mJtXEd+UCaF/Yl6H8kqXrFUL86UUFffbZxnNNC
-         dIlnMjcofhC8vC5wP+V1M/Tf/6UbEj4nRTyeUz5VE1tzaCiMxsMK4nomnPPTnRs6rYws
-         SumIjA5P9s5VjbFbesZb98g2ZoJKBRT8tw0F3yL6WF1hj7mpR9xz3puxdc0x/xYcJHNA
-         HG2/h7C+xX4ovZfHQyYhG+gYCZow2C+Gr4neOsTcgKKmaZF/AT6BkW3hhs9Uq48xtRw+
-         sn2Q==
+        d=gmail.com; s=20260707; t=1795950860; x=1796555660; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
+        b=ozalfGVVEN4cNGasTJ197ol50FgBDvEC26FiYss2DAMFFps+2YzMAuZesJVQ/rcd83
+         S4G1137HbJiSQPTAUe3RwTyIYdojV36w4bt71elCgal8eINgRHlQT7+4JxuQm7jKe6vt
+         bREYz5bM4xJRWa3Ymn8eYNeGz3l/mUsgFWpEmN78JwcynqWY0b00L2And3Ne0kpncz0t
+         q20EXAq60GPzt7DPc6sZZud36mYTn5GhZvteQ1kE++fiuJLtl0nrn/SWNaUplRnB3r7Y
+         V4MsTWVBgOOBQ4Cmvl5yVqHEv38Ws29plz1nL+TGK+hkc0ZJgSXdJp/OpYTNEGRdnQDQ
+         /UNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795950676; x=1796555476;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dcz0u5+aazAqwSp97PVqRU7Q6JD2U4si0wKMWO4sCcU=;
-        b=PtQXJ1f6APnQNBHQHNxzRhb0zm8Of2ba6L34mDu31HnSZh6W5+JHTWhxMt0DJQc8pj
-         HdFbhhERBNJdsWkwTWQN0p2VakiXaHIETUjLwAm/xdDFAEfBCLjDsfN1VyEl6b5VQo4u
-         fOG/K+F6L4nst1/M4WT9Ve6M/Lfco1YHnrZc+Y+mowC01SoWEd8Sma/0SJngl/Qtlpkj
-         dw/8M3HFZQGNhgbMU2hps83r/qKsZDRpAYrAE8NUl2MzkSOOS0vi6le1UtsbjYPITMlP
-         w18Xs/2rBkKjLFwd4oqxa5UjiHWv8O3jwQvE9TA6COtdbJi1XpYGZUsKuTTsBG1GcV82
-         I6wg==
-X-Gm-Message-State: APuU4Z9jClS4CyY8Sy7tiZn066Qu7vObd32njnI9aRkHlHTcuOA41mBy
-	1nhUs9ODQzyLxUNc+h1Ll9E5xxZ2Rlcbl4/Vp+sGz3P+v0cmNq2wRGl6
-X-Gm-Gg: AZFdTZfEKPFyINmkRVAwyClK9JQiV4Nk+0szqZ1GOfTpPLQU6RVSSiPdOXDg7l1Cz2m
-	KPfIxeVR/Keq1Llgwi2/wPLlRTWyyNcal2d1qqqaGdYiF1gJ3v/iCxrap3U+LqZJYYn57VnClfc
-	MldrhI1athvsUyE2Nou7AjC1AN71hnWqb1ICOtlgIhYDyUjtJ3LRat01OtUwxZ1xCJAc705m5l/
-	AFmsNUFA32PGXdzw517pnwXECr7S/SEkUkqjax34rj2PnixNYQP6FyGXI4Zc8X2X4/1HeKEBGbw
-	wo0/ZUrqg9sXXNCc0T++X/oTcnoQk6FjsLyCoZyfm/dru2opbVmu3J7w/oXKvGCy5DUhQNirw7U
-	Lo2aomwKu1FO0703UTaw4mZtq4wpHHG5gAhY+oZ7Opf/+gPcwIrsnYiTyy/ppx/vNBbKUKZ14CK
-	twTT/w3EKKEb84mGun5GeWUTTsRhmipVDJ29RtECj5VYLCJj3kRoFmU9nmbHSvukePJAsnQdNJ3
-	R6v2w8WOnzNHfN6O6WTH3KUVCA3aYnw/jldr05lJQ6ba2O8SsDcssDn8P02iOfAPxPXjmfLrg2L
-	OhXDyxmvg9hIkQ8oSh02yzJKh1FE3CHpTM9hIVx0WJl2eQ/ZqRY9EPWm/k9MeNNFVkx1rJWecBA
-	GI9HfPTh3pIcjME4vzm/wMiRoLo2Nk0jchnTckwvwBoyzsIL2slhrXBzYwyX5QfP44Xkyfv0y
-X-Received: by 2002:a05:693c:890a:b0:386:a93c:a637 with SMTP id 5a478bee46e88-386a93cad9bmr19726445eec.34.1795950675986;
-        Sun, 29 Nov 2026 03:11:15 -0800 (PST)
-Received: from localhost.localdomain ([38.114.108.154])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm81277415eec.29.2026.11.29.03.11.12
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 03:11:15 -0800 (PST)
-From: Jason Xing <kerneljasonxing@gmail.com>
-To: willemb@google.com,
-	magnus.karlsson@intel.com,
-	maciej.fijalkowski@intel.com,
-	sdf@fomichev.me,
-	bjorn@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v3 2/2] xsk: fill in header offsets for TX checksum offload
-Date: Sun, 29 Nov 2026 19:10:56 +0800
-Message-ID: <20261129111056.11124-3-kerneljasonxing@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261129111056.11124-1-kerneljasonxing@gmail.com>
-References: <20261129111056.11124-1-kerneljasonxing@gmail.com>
+        d=1e100.net; s=20260707; t=1795950860; x=1796555660;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
+        b=eecUmbLaLRTugpAP8i1BG24mkD9ssvbTqYly3e8mMGk9PpNGkNXMnvDU9WzL3tQZgD
+         EG6RKrna3jT3aqw8QQCG5Xu767jxorByejrnVRnf48qBmMrKyQSo2C+79j+OMzMe8ale
+         blB8ArdW1hY3m0bfyIv+8M4Pe9nlGKas4fsSZmOidkNlmt0h7G55Jq3U48/rR8E7L8rQ
+         kKgUZ6CqbV3smLS9QK/htrO7tz4ddHewy8XERtWTMp7Ut6LHL03gKi0QNY9KOiktw6B8
+         HZckrvGqWq7BCKzWmlX1DKMrGeptK40Wc6aHegf3gUan4dvszNiM6mRokFAS2vsnsYzp
+         h6dQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBH22vNHo5fDbFTZnhn0q11Qao4BWE7wc6HkgjGc0bgcX8ovGn8x5OYZrtg6WZzf5yJJxprtY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hYuj1viskyi2rK4Lt/61UE8fQaEqCxztkJprFNFxBayeeqdyc
+	rCuHKyPi/z08zb151xWjnPwJwEfxNAc4hPBc847yIyuUkJLPTtQmKONpp1JNXKm63MdZ4PZGbp6
+	764fY6nLKujWTV4nuDtISoPN7OVU8JOA=
+X-Gm-Gg: AZFdTZcQTVVpg8qQ/g9XwWaqGkZnS6wt09IbrB/RiejQVAfqyJEUKcl7+diawNY9V3X
+	o9VC29SPxBhnmywpmEPjzKBZjwLWZ90gAtFEXVv5o26eUXnMSl29PDD/FJkqVBKhl7QmsGIDy8p
+	vcax3g1pJ7iBZazTUx8md7XlrircpJWD1TykZkbPFm897RpR4JaFHUj5x8XMEp4yJINSSBG6P9y
+	5c7gGVTPLCi7hPaFaluxRyBVslvdvHeQ1rF8UZUcWTPQxMrqEur95Ay48b+3yOQpEhB6zzqCdB5
+	SbBV2hjx7Dwd2gg9hXr0KUM8FTai6cdc1mInTBMn7T3sS9EH9m4YyOqRwBD1qGkyt7ooeFy8Mdv
+	GPxq+D3HJ7rGZqJh+oH/5GDGrz9lqNOUMV15kl+WXIfcNZGmuUvE9BH6N7Hbw2SYBDFEinlz7Bf
+	dEM0CA4MOwAQPmk1ZJ517GEjlHwB8QlMuPFPGczK7xWmiFNQJuwq2e1mTZX6CLbs2LUTk4zg3c
+X-Received: by 2002:a05:6512:3b89:b0:5c3:3dfd:c4e8 with SMTP id
+ 2adb3069b0e04-5c33dfdc807mr2290862e87.2.1795950860276; Sun, 29 Nov 2026
+ 03:14:20 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,132 +105,346 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261127105347.72997-3-kerneljasonxing@gmail.com> <179586644541.3135.15029891543705593854@kernel.org>
+In-Reply-To: <179586644541.3135.15029891543705593854@kernel.org>
+From: Jason Xing <kerneljasonxing@gmail.com>
+Date: Sun, 29 Nov 2026 19:13:41 +0800
+X-Gm-Features: Aa3M54oLFgXMEdynoHHlbejl34tkA8DSIILADboFP_RA3CPxZ99yrRk12zgJlr8
+Message-ID: <CAL+tcoCoKJyD1zv2NBaECyuCjFpa+mSp_gzV1wF588cPfFpC-g@mail.gmail.com>
+Subject: Re: [PATCH net v2 2/2] xsk: fill in header offsets for TX checksum offload
+To: netdev-bot+sashiko@kernel.org
+Cc: willemb@google.com, magnus.karlsson@intel.com, 
+	maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	horms@kernel.org, netdev@vger.kernel.org, bpf@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-An XDP_TXMD_FLAGS_CHECKSUM request is turned into an skb carrying
-CHECKSUM_PARTIAL by xsk_skb_metadata() where csum_start/csum_offset/
-ip_summed are set.
+On Sat, Nov 28, 2026 at 7:47=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 3 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] This patch adds `skb_checksum_help()` calls in
+>   `xsk_skb_sw_csum()` (net/xdp/xsk.c) that run even when=E2=80=A6
+> - [Medium] When `pool->tx_sw_csum` is false, `xsk_skb_sw_csum()` now
+>   checksums on the CPU every Ethernet CHECKSUM_PARTIAL frame it cannot=E2=
+=80=A6
+> - [Medium] `xsk_skb_sw_csum()` now sets skb->protocol, network_header and
+>   transport_header from a frame fully controlled by user space.
+> - [Medium] `xsk_skb_sw_csum()` now passes AF_XDP copy-mode
+>   CHECKSUM_PARTIAL frames to protocol-aware or unit-constrained hardware=
+=E2=80=A6
+>
+> --
+>
+> xsk: fill in header offsets for TX checksum offload
+>
+> This patch makes xsk_skb_sw_csum() parse the Ethernet and VLAN headers of
+> CHECKSUM_PARTIAL AF_XDP copy-mode frames. It then sets skb->protocol and
+> the network and transport headers so the checksum request can be offloade=
+d
+> to hardware. Frames whose L2 header can't be parsed, that aren't IPv4/IPv=
+6,
+> or whose csum_start leaves no room for an L3 header fall back to
+> skb_checksum_help().
+>
+> > diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+> > index 18cbd50047d80..3827d8e4b642a 100644
+> > --- a/net/xdp/xsk.c
+> > +++ b/net/xdp/xsk.c
+>
+> [ ... ]
+>
+> > @@ -1028,9 +1032,48 @@ static int xsk_skb_metadata(struct sk_buff *skb,=
+ void *buffer,
+> >
+> >  static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *=
+pool)
+> >  {
+> > -     if (unlikely(pool->tx_sw_csum &&
+> > -                  skb->ip_summed =3D=3D CHECKSUM_PARTIAL))
+> > +     struct ethhdr eth_buf, *eth;
+> > +     int nhoff =3D ETH_HLEN;
+> > +     unsigned int l3_min;
+> > +     __be16 proto;
+> > +
+> > +     if (unlikely(skb->ip_summed !=3D CHECKSUM_PARTIAL))
+> > +             return 0;
+> > +
+> > +     if (unlikely(pool->tx_sw_csum))
+> > +             return skb_checksum_help(skb);
+> > +
+> > +     if (unlikely(skb->dev->type !=3D ARPHRD_ETHER))
+> > +             return 0;
+> > +
+> > +     eth =3D skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
+> > +     if (unlikely(!eth))
+> > +             return skb_checksum_help(skb);
+>
+> [Severity: High]
+> Can this fallback, and the other new skb_checksum_help() fallbacks below,
+> break copy-mode transmit on IFF_TX_SKB_NO_LINEAR devices such as
+> virtio_net?
+>
+> On those devices xsk_build_skb() goes through xsk_build_skb_zerocopy(),
+> which only reserves headroom in the linear area:
+>
+> net/xdp/xsk.c:xsk_build_skb_zerocopy() {
+>     ...
+>                 skb =3D sock_alloc_send_skb(&xs->sk, hr, 1, &err);
+>                 ...
+>                 skb_reserve(skb, hr);
+>     ...
+> }
+>
+> That leaves skb_headlen() at 0. All of the payload sits in page frags
+> attached with skb_fill_page_desc(), which doesn't set SKBFL_SHARED_FRAG.
+> So skb_checksum_help() doesn't linearize, and it hits this check:
+>
+> net/core/dev.c:skb_checksum_help() {
+>     ...
+>         if (unlikely(offset >=3D skb_headlen(skb))) {
+>                 DO_ONCE_LITE(skb_dump, KERN_ERR, skb, false);
+>                 WARN_ONCE(true, "offset (%d) >=3D skb_headlen() (%u)\n",
+>     ...
+> }
+>
+> It then returns -EINVAL, so __xsk_generic_xmit() drops the frame and
+> sendmsg() fails:
+>
+>                 err =3D xsk_skb_sw_csum(skb, xs->pool);
+>                 if (unlikely(err)) {
+>                         xsk_drop_skb(skb);
+>                         goto out;
+>                 }
+>
+> User space can reach every one of these fallbacks, because
+> xsk_skb_metadata() only checks csum_start + csum_offset + 2 <=3D desc->le=
+n.
+> Any of these frames will do:
+>
+> - a frame shorter than ETH_HLEN
+> - an unparsable VLAN stack
+> - a non-IPv4/IPv6 ethertype
+> - a csum_start below nhoff + 20 (IPv4) or nhoff + 40 (IPv6)
+>
+> Before this patch, these frames returned 0 here when tx_sw_csum was off.
+> xp_assign_dev() also refuses tx_sw_csum on these devices, precisely so
+> that skb_checksum_help() is never reached for them:
+>
+>         if (pool->tx_sw_csum && (netdev->priv_flags & IFF_TX_SKB_NO_LINEA=
+R))
+>                 return -EOPNOTSUPP;
+>
+> virtio_net advertises NETIF_F_HW_CSUM, so the device computed the
+> checksum. With this patch the frame is dropped instead, and the user can
+> trigger a WARN_ONCE plus skb_dump. On panic_on_warn systems that is a
+> panic.
+>
+> The commit message says these frames "keep being checksummed in software
+> exactly as before". Would returning 0 in the fallback cases work better?
+> That would leave the decision to validate_xmit_skb() as it was before.
 
-However skb->protocol stays 0, the offload never actually reaches
-the hardware and checksum ends up being computed in software:
-1. harmonize_features() strips the checksum features on devices.
-2. ice_features_check() rejects the frame on NETIF_F_HW_CSUM capable ice.
+Right, Bjorn also flagged this.
 
-The frame layout comes from user space, and request.csum_start is
-already the offset of the L4 header from the start of the frame, so the
-transport header is known exactly.
+>
+> > +
+> > +     proto =3D eth->h_proto;
+> > +     if (eth_type_vlan(proto)) {
+> > +             proto =3D __vlan_get_protocol(skb, proto, &nhoff);
+> > +             if (unlikely(!proto))
+> > +                     return skb_checksum_help(skb);
+> > +     }
+> > +
+> > +     switch (proto) {
+> > +     case htons(ETH_P_IP):
+> > +             l3_min =3D sizeof(struct iphdr);
+> > +             break;
+> > +     case htons(ETH_P_IPV6):
+> > +             l3_min =3D sizeof(struct ipv6hdr);
+> > +             break;
+> > +     default:
+> >               return skb_checksum_help(skb);
+>
+> [Severity: Medium]
+> Leaving the non-linear case aside, does this take checksum offload away
+> from frames that were offloaded before this patch?
+>
+> Even with skb->protocol =3D=3D 0, a NETIF_F_HW_CSUM device still offloade=
+d
+> the frame:
+>
+> include/linux/netdevice.h:can_checksum_protocol() {
+>     ...
+>         if (features & NETIF_F_HW_CSUM) {
+>                 /* Can checksum everything */
+>                 return true;
+>         }
+>     ...
+> }
+>
+> skb_csum_hwoffload_help() also returns 0 for NETIF_F_HW_CSUM. On
+> virtio_net, veth and other HW_CSUM devices, non-IP or unparsable frames
+> are now checksummed on the CPU instead.
+>
+> The policy also looks inconsistent. Non-ARPHRD_ETHER devices return 0
+> and keep offload, but Ethernet devices with an unknown L3 type are forced
+> into software.
+>
+> Documentation/networking/xsk-tx-metadata.rst says XDP_TXMD_FLAGS_CHECKSUM
+> asks the device to compute the checksum. It describes CPU checksumming as
+> the XDP_UMEM_TX_SW_CSUM option.
+>
+> For HW_CSUM devices the commit message doesn't match this behaviour
+> either:
+>
+>   However skb->protocol stays 0, the offload never actually reaches
+>   the hardware and checksum ends up being computed in software every time
+>
+> and:
+>
+>   ... cannot be described to the hardware, so it keeps being checksummed
+>   in software exactly as before.
+>
+> Since this is tagged for stable, could the commit message describe the
+> behaviour change accurately? Alternatively, could these fallbacks return
+> 0 so the core path keeps making the decision?
 
-Only the L2 length has to be found, by parsing the Ethernet header and,
-when present, the VLAN tag stack. skb_header_pointer() is used for that,
-so it works for frames whose data is not in the linear part of the skb.
+Will return 0 here.
 
-skb->protocol is set to the outer ethertype, as the rest of the stack does
-for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
-keep seeing the tags. can_checksum_protocol() and the drivers get the L3
-type through vlan_get_protocol(). The mac header is anchored by
-__dev_direct_xmit() in the previous patch.
+>
+> > +     }
+> > +
+> > +     if (unlikely(skb_checksum_start_offset(skb) < nhoff + l3_min))
+> > +             return skb_checksum_help(skb);
+>
+> [Severity: Medium]
+> Is checking only the minimal L3 header size enough before handing the
+> frame to protocol-aware driver checksum paths?
+>
+> xsk_skb_metadata() only guarantees csum_start + csum_offset + 2 <=3D
+> desc->len. Nothing guarantees that a full L4 header exists at
+> csum_start.
+>
+> Before this patch, harmonize_features() or ice_features_check() kept
+> these frames away from the driver offload path. Now take ice E810, which
+> has IP_CSUM|IPV6_CSUM but no HW_CSUM. ice_tx_csum() takes the L4 protocol
+> from the user-controlled ip.v4->protocol, and for TCP it reads:
+>
+> drivers/net/ethernet/intel/ice/ice_txrx.c:ice_tx_csum() {
+>     ...
+>         case IPPROTO_TCP:
+>                 /* enable checksum offloads */
+>                 cmd |=3D ICE_TX_DESC_CMD_L4T_EOFT_TCP;
+>                 l4_len =3D l4.tcp->doff;
+>     ...
+> }
+>
+> For example, take eth(14) + IPv4 with protocol=3DTCP, csum_start=3D34,
+> csum_offset=3D6 and desc->len=3D42:
+>
+> - skb_csum_hwoffload_help() accepts it, since csum_offset 6 equals
+>   offsetof(struct udphdr, check)
+> - ice_features_check() accepts MACLEN 14 and IPLEN 20
+>
+> doff is then read at transport_header + 12, up to 5 bytes past
+> skb->tail. The read stays inside the skb head allocation, but that memory
+> is uninitialized and KMSAN would flag it.
+>
+> The value read is programmed into the descriptor's L4LEN field. Whether
+> a bogus L4LEN can trigger NIC malicious driver detection or TX hangs
+> hasn't been verified.
+>
+> AF_PACKET with vnet_hdr has a similar weakness, but this patch newly
 
-A frame whose L2 header cannot be parsed, whose L3 type is not IPv4 or
-IPv6, or whose csum_start does not leave room for an L3 header is left
-untouched, so validate_xmit_skb() keeps deciding between hardware offload
-and software checksum as before.
+yes
 
-The patch is based on Maciej suggestion: 1) do not rely on mac header that
-probe in AF_PACKET uses, 2) use skb_header_pointer and walk vlan tags to
-inspect the accurate location of each field that existing drivers
-possibly use.
+> exposes the AF_XDP path to it.
+>
+> Should this require a full TCP/UDP header past csum_start, consistent
+> with csum_offset, before setting the transport header and skipping the
+> software checksum?
 
-[1]: https://lore.kernel.org/all/arKm5gCaERk6MaGA@boxer/
+Same here.
 
-Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
-Cc: stable@vger.kernel.org
-Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
----
- net/xdp/xsk.c | 51 +++++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 47 insertions(+), 4 deletions(-)
+>
+> > +
+> > +     skb->protocol =3D eth->h_proto;
+> > +     skb_set_network_header(skb, nhoff);
+> > +     skb_set_transport_header(skb, skb_checksum_start_offset(skb));
+>
+> [Severity: Medium]
+> Can the hardware end up writing the checksum somewhere other than the
+> requested csum_start/csum_offset?
+>
+> Only the ethertype and csum_start >=3D nhoff + l3_min are checked here.
+> Drivers, though, program these offsets in coarser units or take the L4
+> type from the packet itself. Three cases on ice show this.
+>
+> First, the legacy path (E810) programs IPLEN in dwords:
+>
+>         l3_len =3D l4.hdr - ip.hdr;
+>         offset |=3D (l3_len / 4) << ICE_TX_DESC_LEN_IPLEN_S;
+>
+> ice_features_check() only rejects odd or oversized lengths:
+>
+>         len =3D skb_network_header_len(skb);
+>         if (len > ICE_TXD_IPLEN_MAX || len & 0x1)
+>                 goto out_rm_features;
+>
+> An L3 length of 22 therefore becomes 5 dwords, and the L4 checksum starts
+> 2 bytes before csum_start.
+>
+> Second, the L4 type comes from ip.v4->protocol or the IPv6 nexthdr, not
+> from csum_offset. skb_csum_hwoffload_help() only requires csum_offset to
+> be 16 or 6.
+>
+> With protocol=3DTCP and csum_offset=3D6, the device writes the TCP checks=
+um
+> at L4+16 rather than L4+6. With protocol=3DSCTP (csum_not_inet is 0), it
+> writes a CRC32c at L4+8 rather than a 16-bit Internet checksum.
+>
+> Third, the GCS path (E830, HW_CSUM) uses:
+>
+>                 u16 csum_offset =3D skb->csum_offset / 2;
+>
+> That rounds an odd csum_offset down, so the result lands one byte early.
+>
+> Before this patch, skb_checksum_help() computed all of these at exactly
+> csum_start/csum_offset. With this patch, other bytes of the transmitted
+> frame get overwritten. So the commit message's "exactly as before" claim
+> doesn't hold for these frames either.
+>
+> Would it make sense to add these checks, or else leave the decision to
+> the core path?
 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 52d538160e0a..58f77af6100d 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -11,8 +11,12 @@
- 
- #define pr_fmt(fmt) "AF_XDP: %s: " fmt, __func__
- 
-+#include <linux/if_arp.h>
-+#include <linux/if_vlan.h>
- #include <linux/if_xdp.h>
- #include <linux/init.h>
-+#include <linux/ip.h>
-+#include <linux/ipv6.h>
- #include <linux/sched/mm.h>
- #include <linux/sched/signal.h>
- #include <linux/sched/task.h>
-@@ -1025,12 +1029,51 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 	return 0;
- }
- 
--static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
-+static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
- {
--	if (unlikely(pool->tx_sw_csum &&
--		     skb->ip_summed == CHECKSUM_PARTIAL))
-+	struct ethhdr eth_buf, *eth;
-+	int nhoff = ETH_HLEN;
-+	unsigned int l3_min;
-+	__be16 proto;
-+
-+	if (unlikely(skb->ip_summed != CHECKSUM_PARTIAL))
-+		return 0;
-+
-+	if (unlikely(pool->tx_sw_csum))
- 		return skb_checksum_help(skb);
- 
-+	if (unlikely(skb->dev->type != ARPHRD_ETHER))
-+		return 0;
-+
-+	eth = skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
-+	if (unlikely(!eth))
-+		return 0;
-+
-+	proto = eth->h_proto;
-+	if (eth_type_vlan(proto)) {
-+		proto = __vlan_get_protocol(skb, proto, &nhoff);
-+		if (unlikely(!proto))
-+			return 0;
-+	}
-+
-+	switch (proto) {
-+	case htons(ETH_P_IP):
-+		l3_min = sizeof(struct iphdr);
-+		break;
-+	case htons(ETH_P_IPV6):
-+		l3_min = sizeof(struct ipv6hdr);
-+		break;
-+	default:
-+		return 0;
-+	}
-+
-+	if (unlikely(skb_checksum_start_offset(skb) < nhoff + l3_min))
-+		return 0;
-+
-+	skb->protocol = eth->h_proto;
-+	skb_set_network_header(skb, nhoff);
-+	skb_set_transport_header(skb, skb_checksum_start_offset(skb));
-+
- 	return 0;
- }
- 
-@@ -1281,7 +1324,7 @@ static int __xsk_generic_xmit(struct sock *sk)
- 			continue;
- 		}
- 
--		err = xsk_skb_sw_csum(skb, xs->pool);
-+		err = xsk_skb_csum(skb, xs->pool);
- 		if (unlikely(err)) {
- 			xsk_drop_skb(skb);
- 			goto out;
--- 
-2.43.7
+I don't think we need to parse each section in the header to do the
+strong check here.
 
+Thanks,
+Jason
+
+>
+> - IPv4 ihl * 4 (or the IPv6 header plus extension headers) equals
+>   csum_start - nhoff
+> - the L4 protocol is TCP or UDP with a matching csum_offset (16 or 6)
+> - the offsets are even
+>
+> [ ... ]
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261127105347.72997-1-kerneljasonxing%40gmail.com
