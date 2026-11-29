@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948730;
-	b=HoPD+3wcdnpqu2e0GfGvhrkV2OwUPfrXYkYes1qXV96ZMgQmNcsq7DhjDrwOIQKX2zeX
-	 n+TE7iBZrKEV2JrtnGT8EeDSj6+v2X8tEk+m/BM6yEBa7qqPY5rYv6FeuoYTz/KKss0Q2
-	 rq4GMoVi4jdgMvVmbn0PdzAYenq8BeTAzRLU0tAvB1E+SdZy7iPd7Cwy2gwrb058o4fMN
-	 iA1K5slVk6l2r2Gt3YeSH5+W46Fmg75/2uas7fvSLiseLsW1CpQQTJQcMjZiRxPnedC1M
-	 efcCmuvZYKWDVio7eYSmmAtyI4Y3vEtg6162OLR5eLhiAI+EhwmXTfprblGPODdVwpw==
+	t=1795948727;
+	b=cYeqnbBGnLlcEtiMVwHM8FT97ODijQ5fM43jJsHo4n/xlvE+oYyn4QdBE8R/YzLQRqSv
+	 +PlTAMQSu5YIgGSZDJlS07lU/vpkCgT+UsmVTrU5C7azI1ybuGq/Z8GkaJ0yoHxj3dg4M
+	 9NEttxJ1Tu0eDV15dh3LfvvP69QBmGU3UavtoTycdg44SoLJGjI3HaH6PDp9/xu/aYLN0
+	 p8bESyH12eltDQItHZYZlWFFHnBmtC39x4vX5aQogGdty1FUZrlkb1/gNmzviETy5pBb2
+	 GkGaawiI6jsoqsZEiwZkYJxfPMDMlGF1hS5CblT4SY+vceZ/t2DztyPJ1HiwRXoPG7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948727;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+alg7J8tkmU/SKW39P3kGrvSyPXZIjXtq5gHs3DfEFk=;
-	b=fardnRf+CLae8slNsLXBJDteule4TqQlnM1N+F30B6LGIfjfN6ae2LwplHmkihCg5bk4
-	 cz3y7vJlBl+UFClDOqruQyotTa55EuL1xYE7ILWsjwGnRZ/JeGUg05iZcF3dl+cITL7F6
-	 dDoUrw07d7TNFE4JaRzD4PYc8L88CaS2fZZKRS6Bz4ztT2xoUK2Fx1sP9G476r+0oiu9G
-	 djcJ8Dfl/lCLHSZtk1KL7k2/D7//rAluFR94FlI1gsFJwz4oy6iaEp76xyWdlbNGPU/FH
-	 mnB98x8vxilow4hvOCIfJ4LmB6SfsSYctPACFNR0K409dL3MpD9a5eWpSYyB034quqQ==
+	bh=ggNJ98+QvgmcQtOlgCbmsQI79LuxBSqpefyFI6Z9/7M=;
+	b=GhFphtyUFrKCtG2pgmmyb/8WEtAKxo4OPF/Dy/0CUESDxzVF5OkFJvNsRYja9O3Gq86j
+	 seuUJbpuNOg+aKdBzJ3+LKK4tC4u69dSblVu6LnwWCyzmRsNvpl73Jv/st+qzWtKTawKR
+	 9VgQd+TVOqAWZCaq5nJrRCTIEpWPesPs+P+TZt8SE9iHrLa4Fpx3k5VeKLvG9aeelL3QT
+	 SUKkoiCBnik2KbpclGijtY9q+nwb1ZuuiwuQW2cmYcj0L3j31Ecj4qU4tRWIf65SetFx3
+	 4h7kLZsTOH4YFW4pTCd0UiWhtevdRMSobMh56b/HOZqzj3rCHzB1D+WxeFkxcJ2A/fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFwxOV9A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Vppdo/Zu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5072606A31C;
-	Sun, 29 Nov 2026 10:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782CE606A323;
+	Sun, 29 Nov 2026 10:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFwxOV9A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DDE1F008A0;
-	Sun, 29 Nov 2026 10:38:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vppdo/Zu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE101F00897;
+	Sun, 29 Nov 2026 10:38:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948730;
-	bh=+alg7J8tkmU/SKW39P3kGrvSyPXZIjXtq5gHs3DfEFk=;
+	s=k20260515; t=1795948726;
+	bh=ggNJ98+QvgmcQtOlgCbmsQI79LuxBSqpefyFI6Z9/7M=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IFwxOV9AfZ25PX4v9Lcqtqw0rroe2tBXq7rqwxSa2ic/oxrN4e5sHUS7QdWzIQUWB
-	 rnsLriEFFU1975Al51upuyX4OSFsm+Ubhzm7iZtTAFj1B+HXOYeITN7DX59gnKeC1E
-	 96rYf5DXwvrcsEKHeHAktFKdkhfXK3hvNEguU5NWh+dTjchlcJz53m6o3a6VL2fmDz
-	 HDRvzFQBs6pDOFtQiH5zxw/Fgu/QE4RBMDU34dvGDsXcD0ogQTuxTiZcy9UeSPZ1AL
-	 +kfLA9IM3eZ8mRuuRjGh8NV3t4Kgdb7z/PoEju+CGWNw4Q9P+04J3RTkyG6k2y+gTp
-	 No11NizAHeONA==
-Subject: Re: [PATCH net-next v5 04/14] selftests: dpll: add pin enumeration
- and property tests
+	b=Vppdo/ZuEfV7bUQ6sG/3D3DwPqpVnZSjPiMeWI6J0hiJSIXdtO28cx6ykAaZEQLam
+	 /+4A45pPZWmw2g2Bj9WBvawG1OwUZ2hXA2QLD5YemanOQYcNCmooh2yjKTmy4vwcD5
+	 BMsZ27syS2H11PTvURskPYe66G0tKudKh5IEo4pfIXiPR13rlzIBPMs6PTO17l91BF
+	 t6tB/AxlXWsObhQl7E+nh9LH2tDqFaVMxAuthjR1FXQLtWtw/HwTz91a/UKazZ6bju
+	 /SJOn/KspIz0Hb54EZH1rR8Eur3nH7zfsb4kcET++jlUToeZnS7THYhhTuqkSKpvNs
+	 T8kwLT3UalXVQ==
+Subject: Re: [PATCH net-next v5 02/14] selftests: dpll: add test library and
+ device lifecycle tests
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
  arkadiusz.kubalewski@intel.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 29 Nov 2026 10:38:48 +0000
-Message-ID: <179594872895.3146.18409224075949687634@kernel.org>
-In-Reply-To: <20261125090522.3777494-5-poros@redhat.com>
-References: <20261125090522.3777494-5-poros@redhat.com>
+Date: Sun, 29 Nov 2026 10:38:45 +0000
+Message-ID: <179594872531.3146.15166593667750636013@kernel.org>
+In-Reply-To: <20261125090522.3777494-3-poros@redhat.com>
+References: <20261125090522.3777494-3-poros@redhat.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,114 +73,113 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch adds dpll_pin_get_frequency() at dpll_lib.sh line 388,
-  but nothing in the tree calls it at this commit.
-- [Low] The comment on dpll_log_test_skip_or_fail() says the layout and
-  capabilities of the device the script created are known, so a missing…
+- [Low] Signal race in dpllsim_create_device()
+  (tools/testing/selftests/drivers/dpll/dpll_lib.sh) that can make a run…
 
 --
 
-selftests: dpll: add pin enumeration and property tests
+selftests: dpll: add test library and device lifecycle tests
 
-This commit adds pin queries to the dpll selftest library and pin helpers
-for dpllsim. The standard dpllsim device now gets a GNSS input, an
-external input and an external output. dpll_basic.sh gains pin
-enumeration, property and state tests, which use a new
-dpll_log_test_skip_or_fail() helper that fails on a device the test
-created and skips on a device the user provided.
+This adds a shell library for the DPLL selftests. It wraps the iproute2
+dpll tool and the dpllsim configfs interface. It also adds two scripts:
+dpll_basic.sh checks the mandatory device attributes over netlink, and
+dpll_stress.sh repeatedly creates, deploys and deletes dpllsim devices.
 
 > diff --git a/tools/testing/selftests/drivers/dpll/dpll_lib.sh b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
-> index 467527a4343af..19e652a8e8da4 100644
-> --- a/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> new file mode 100644
+> index 0000000000000..467527a4343af
+> --- /dev/null
 > +++ b/tools/testing/selftests/drivers/dpll/dpll_lib.sh
+> @@ -0,0 +1,446 @@
 
 [ ... ]
 
-> @@ -162,15 +166,39 @@ __dpll_lib_dump_failed()
->  	exit "$ksft_fail"
->  }
->  
-> +# Name of the dpllsim device a script created as the device under test,
-> +# set by the script next to DPLL_DEV_ID. Empty when the user provided
-> +# the device.
-> +DPLL_CREATED_DEVICE=""
-> +
-> +# The layout and the capabilities of the device a script created are
-> +# known, so a missing pin, attribute or capability on it can only mean a
-> +# failed query or broken tooling. Report such a condition as a failure
-> +# on the created device and as a skip on a device the user provided,
-> +# where it is a property of the hardware.
-> +# $1: test name, $2: reason
-> +dpll_log_test_skip_or_fail()
+> +dpllsim_create_device()
 > +{
 > +	local name=$1
-> +	local reason=$2
+> +	local clock_id=$2
+> +	local dev_path="$DPLLSIM_CFG/$name"
 > +
-> +	if [ -n "$DPLL_CREATED_DEVICE" ]; then
-> +		check_err 1 "$reason on the device created by the test"
-> +		log_test "$name"
-> +	else
-> +		log_test_skip "$name" "$reason"
+> +	# A directory of that name was left behind by something else and
+> +	# must never be recorded as a device of this run.
+> +	[ -e "$dev_path" ] && return 1
+> +
+> +	# Record the name before the directory exists, so that a cleanup
+> +	# run by a signal between the two still finds it.
+> +	DPLLSIM_CREATED_NAME=$name
+> +	if ! mkdir "$dev_path" 2>/dev/null; then
+> +		DPLLSIM_CREATED_NAME=""
+> +		return 1
 > +	fi
-> +}
 
 [Severity: Low]
+Can the cleanup handler end up deleting a dpllsim device that this run
+did not create?
 
-This isn't a bug, but does this comment promise more than the pin tests
-in dpll_basic.sh check on the created device?
+The flock in dpll_lib_lock() only serializes the scripts in this
+directory. Other users of the shared dpllsim configfs directory are not
+serialized by it. Examples are a root user working by hand, or a run in
+a container that has its own /run but shares the global configfs.
 
-On the created device, the tests only fail through this helper when the
-pin list is empty or when no input pin is found:
+Suppose such a user creates a directory with the same name between the
+[ -e "$dev_path" ] check and the mkdir. The mkdir then fails with EEXIST.
+DPLLSIM_CREATED_NAME still holds the name in two windows:
 
-dpll_basic.sh:test_pin_enumeration() {
-    ...
-	if [ "${#pin_ids[@]}" -eq 0 ]; then
-		dpll_log_test_skip_or_fail "DPLL pin enumeration" \
-		    "no pins found"
-    ...
-}
+  - between the assignment and the mkdir
+  - after the failed mkdir returns, before DPLLSIM_CREATED_NAME=""
 
-The pins they find are never compared with the layout from
-dpllsim_add_standard_pins() (gnss0, ext0, out0), and the type and
-direction values are never checked. check_pin_properties() also treats
-frequency as optional, even on dpllsim:
+bash runs a pending INT or TERM trap as soon as the foreground command
+finishes. A harness timeout or Ctrl-C in either window runs the trap
+below, and the trap exits before the reset happens:
 
-dpll_basic.sh:check_pin_properties() {
-    ...
-	for field in '.id' '.type'; do
-    ...
-}
-
-The commit message does limit the claim to "an empty pin list or a
-missing input pin". Later patches in the series also use this helper for
-capability checks, and dpll_features.sh adds explicit frequency, prio,
-state and phase-adjust tests.
-
-Could the comment be narrowed to what the callers actually check? Or
-could dpll_basic.sh compare the pins of the created device against the
-standard 3-pin layout?
+  trap 'trap "" INT TERM; trap - EXIT; cleanup; exit 1' INT TERM
 
 [ ... ]
 
-> @@ -253,12 +281,127 @@ dpll_device_wait_gone_by_clock_id()
+> diff --git a/tools/testing/selftests/drivers/dpll/dpll_stress.sh b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> new file mode 100755
+> index 0000000000000..2c60ac9faefda
+> --- /dev/null
+> +++ b/tools/testing/selftests/drivers/dpll/dpll_stress.sh
+> @@ -0,0 +1,201 @@
 
 [ ... ]
 
-> +dpll_pin_get_frequency()
+> +cleanup()
 > +{
-> +	__dpll_pin_field "$1" '.frequency'
+> +	# A second signal must not abort the teardown half way.
+> +	trap '' INT TERM
+> +
+> +	local dev
+> +
+> +	for dev in "${CREATED_DEVICES[@]}"; do
+> +		dpllsim_delete_device "$dev" ||
+> +			log_info "cannot delete device $dev"
+> +	done
+> +	# The device whose creation a signal interrupted is recorded by the
+> +	# library alone, a double delete of a tracked one is harmless.
+> +	if [ -n "$DPLLSIM_CREATED_NAME" ]; then
+> +		dpllsim_delete_device "$DPLLSIM_CREATED_NAME" ||
+> +			log_info "cannot delete device $DPLLSIM_CREATED_NAME"
+> +	fi
+> +	dpll_lib_cleanup
 > +}
 
 [Severity: Low]
+In that case, dpllsim_delete_device() here finds the other user's
+directory and writes 0 to its live attribute. That unregisters the device
+from the DPLL core, and the directory is then removed with rmdir.
 
-This isn't a bug, but nothing calls dpll_pin_get_frequency() at this
-commit. check_pin_properties() in dpll_basic.sh only checks .id and
-.type, and the commit message doesn't say the helper is groundwork for a
-later patch.
+cleanup() in dpll_basic.sh does the same, reached through
+dpllsim_setup_standard_device()->dpllsim_create_device().
 
-The later patch "selftests: dpll: add pin frequency test" seems to be
-the first to use it, from dpll_features.sh. Could the helper move into
-that patch, or could the changelog say it is used later in the series?
+The v4 changelog says a directory that existed before must never be
+recorded as a device of the run. Doesn't recording the name before an
+mkdir that can fail leave a window where the record points at a directory
+this run did not create?
+
+The window is narrow. It needs another root user to create the exact
+std/st/cycle name that was just picked, and a signal at the same moment.
 
 [ ... ]
 
