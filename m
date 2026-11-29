@@ -1,90 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795968178;
-	b=zwFRjHC3a0KWtlxziPumv4uk2xzy4b5YbRPHatKrY4EIH21gNt2N/JkCeGr3ZZVUXPzk
-	 M//4RhS1+5j3pGoRNccNLENkn4oS/FU2hKLUJvc5+Q9PSUooXLISdTQahn+ZBgIxevbE2
-	 E7I8Hyu9vTtqOEpWj2zvPoDjL8w94mdcOb9Inkz3OhenqhUgrtvB24rNfUJEQBQeeN2hj
-	 5aeKxKENMpf7BzlN++3DlFgN9d9mqO9Iikm6mn0jx857iOk07wuj8D3Fjyyj+0qvdLLiI
-	 aqLBEKq2mJNqCYPsszFIekvhIafxLh05lph88zoHdkMdgklGqllDrg7/QIQrBjWXeTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968178;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
-	b=MSPSjKHPqP5sRqf0llYKVIbOnLXX/lJmyQoMg+vingAOFjDIFPHSGfHCkIZ9RAxtFxqf
-	 UvQrf2H+XCXD9G0JrtUYfdvcMgNq7uF0e8yTZ6srzxTnmAyXuHRHmm0wESFj5ai2pscQf
-	 8h3p9Lsy0/g+0Z/F0KzTMdMVXVOA2fgaYKI3a6fxLtnMEhaVQaCHX7XYxge1zbFq+TDUJ
-	 nXcWJabXLDEs0fpt2NxPjni6Ux0vnPDRqgjlVbnn26jgf/NiQxw4KF/cYB9VoR19PtJc2
-	 u7/SOyPNqMQ4gHp68Vwnuzbnh1Vf4W0Qu+dMFMtzUC5IwgYkeTwoSObNZw/Z6x+Vicw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LtwbAcEf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795968375;
+	b=xYNZqH+4Hpbbfl+QOByT9WQ/131exWUWikvM7wDyd2svn+PHoWyW+Via5/eETAJ1kRYo
+	 TIue3+eKY1yvJwZ1iSZOH9wi+EPLcnoAgGDanxuFDt5GHgn3oIgpB4s6LpSHHabV6O5g8
+	 uOX80M1vQtgju2iMORC5Ebjiq550z6zfgqJTRQ+d6Pd8oSoIdmUPLRZN4qeiFakGjdebt
+	 68mtx232Y72MT0dkUcfc8rTezAwDsxCevn0AxM5h/pWFh88Rh5pnHaPGIU8+locs0w5Wm
+	 nva71Rdwrk7FH6BNnHiedF9F60vK88zXtw+CHG2sJgUkETX1MmjJLO7/kaO5yM00lTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968375;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=rvbhiICL92MCRF4auWkQ6NnHQ7Gufgm4wlonoQ4G4Rk=;
+	b=0eHr37K+vBZNoBXaxEukZTWYcMGmCI2Ak2CDSHnWD9bsoH7KXxqT36sKyn71d+Ssv1yR
+	 Kwkp32H0dTPf/GH3JdhSjG7hAChx/7Qk1ePE1qGS49+RobVL+bqlW1cl1OCK/bZ7FWvoJ
+	 tgYXoVTcot6wjEfJBWhId6yqbeGRlMtw7dEm/erMzMk7q0/6aAk4g93uq4oziY7RsUfsH
+	 Iw2znfHkPq0ShL0nbNC3UxK7KY3SXkhMdA2rWZVg6+RAHTEqNpAm4Jny/mb6s0FVGe9a4
+	 WAyBF6qPWPJ/J9ZeMGQ0QUYM/VEerDs3ncFx0YBMUzBkVf1EHwNg4WwykHr0XFWgpmA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CSgUw3p8;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79C0606A31C;
-	Sun, 29 Nov 2026 16:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79C0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23AFC606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:06:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23AFC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LtwbAcEf
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CAAC62016CA;
-	Sun, 29 Nov 2026 17:02:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795968175;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
-	b=LtwbAcEf6SrYBebAbBWxVf/mIkold4BR51pqPmiVx2OYr20p5dFZJR2aQOnzGollwXfGzQ
-	Ro6BzTf+B+W/Jxa96eK3+w9Nf32iDEKUDBq8R6gmwq8TdgLMGUeCbjpHdaG43VwsfzOq+l
-	tul7johXzA4nbVuOA0G9gBgwr8HlMiWDNAJG75Yug4GE/7zaeDxRwVPulODzBYGDKkaHOd
-	byfU2Rkae0Tkd/zfMWtKpBiP878+l6D+v71H6pMGLhoCdJiHLkvH88zNMakf97Gj7wrGFX
-	YO3nFhBd10RVWcoTzGXbec6YTRgBc7wWu26mQbAlOOS/KLIa7p9HbAvhfq4KIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795968175;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
-	b=Z4BFFe+JzqjZFT06ySiAuxI0vNFoMGmiiNlY9r9J589//IDPbcVsW/OcpNwbVUBGPpg6GR
-	rhD2CXxyXsKIFXE6lg24TSW8jBhv892aIeACtB46IaGeQ+s7MEampbRTPB2y45xmLDSIeh
-	+LHilXKJfEmPdAEgtDEsCDgXjWJfeZRGHDo0WzbfxlNJFn8NETSspXoaaKEiqadjCL44Gg
-	DfCK2/+7GnnKDqtOCpRO7uW+K5TOON9DzMJ0e9/4mRlFnTvGuODIvNHUAX/VT7T6pYgX9g
-	jMfx91ri3JcK9BYOExBfvHFIaiDa4m6rMFvDEiLsIUq7V4dp1WNMIfp/HZVSXw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795968175; a=rsa-sha256;
-	cv=none;
-	b=R7MbbDU1SkRehX83Th0Zed3joX9rOWoyHloYhBYmKBacQxeOEqSx28CG7+3J0WLd+Fg0qg
-	zgKXJJVAH8yXwj9PoQPznvzRGa6w0a1vUGth3ShcBhnehQ2qda+/R/Qb16lR0o+WFEeK+i
-	vMUliMK/8RUTAlKqIMl0OgjO0RFVdUmtxWHN40PYPLhTkSNSaBg0Qb4Qp5Ic9jE/x3o0u4
-	2IF24b2YQ6Zw2oXDP6FZ//nuBom1nnK8S/YB/7tre2J7St/FUrr8yCSEjxrQHvVtTUlpqB
-	0dUwa0uLLwIuZHiPBGrr1UQqWFFLwoVPotCy6Y3sBwjIkiV0tIlGqta13dl+hw==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id B18991BF334; Sun, 29 Nov 2026 17:02:55 +0100 (CET)
-Date: Sun, 29 Nov 2026 17:02:55 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Piyus Kedia <piyus@iiitd.ac.in>
-Cc: Robin van der Gracht <robin@protonic.nl>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Marc Kleine-Budde <mkl@pengutronix.de>, linux-can@vger.kernel.org,
-	netdev@vger.kernel.org, kernel@pengutronix.de,
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] can: j1939: reject an out-of-range data packet
- offset
-Message-ID: <awxMr_bAtgqEwbrf@pengutronix.de>
-References: <20261124181757.638280-1-piyus@iiitd.ac.in>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CSgUw3p8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=rvbhiICL92MCRF4auWkQ6NnHQ7Gufgm4wlonoQ4G4Rk=;
+	b=CSgUw3p8HSLJCJsvYxcX8OdmVTbLey40ybpXyYle2Ddo85NNhHTd8PgUdPs2FX
+	Mp8IYPw0i+iicRXB5B370TeS7mOor+q1Cn5Nyusx5K+TCBMGM/uGR/Bn4FCSldTZ
+	i5FcKCzsVVXsbNTMKb652NJCLXm0a+tfATSVBrpNDd6Gc=
+Received: from [IPV6:240e:b8f:91b3:d000:2f3a:64db:294e:7919] (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3P+cxTQxr0QWdKg--.13479S2;
+	Mon, 30 Nov 2026 00:05:05 +0800 (CST)
+Message-ID: <7a5a6aa7-d521-4346-b2f2-d3548d726d9d@163.com>
+Date: Mon, 30 Nov 2026 00:05:09 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,74 +54,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261124181757.638280-1-piyus@iiitd.ac.in>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: phy: avoid synchronous module request in async probe
+ context
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: netdev-bot+sashiko@kernel.org, hkallweit1@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux@armlinux.org.uk, netdev@vger.kernel.org,
+ Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas
+ <bhelgaas@google.com>, Shawn Lin <shawn.lin@rock-chips.com>
+References: <20261124070753.25972-1-18255117159@163.com>
+ <179559227928.3135.10596298102368144827@kernel.org>
+ <0437f8be-41ca-4fb8-b775-ed02413ea16d@163.com>
+ <24787f0c-e90e-45f1-a9f3-d0772fbafeaf@lunn.ch>
+ <c1ee530d-21bc-4b50-881f-3be9b2654b9d@163.com>
+ <04208d88-5611-4b08-b4a3-4030d75fa946@lunn.ch>
+ <c0834daa-176e-454b-8408-3818ead9c688@163.com>
+ <cc92cbe1-b65e-4fe8-be18-baae49dfb53b@163.com>
+ <b01fa0aa-c669-4b2e-b7da-dfa75511621e@lunn.ch>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <b01fa0aa-c669-4b2e-b7da-dfa75511621e@lunn.ch>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wD3P+cxTQxr0QWdKg--.13479S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJw1xGFWDJF1xAr1fWFyfZwb_yoW5Zr4kpF
+	W3GryjkFs8tF40vrs7ZF4ayF18u3WfGa1Fgr9YgryYv3W5urnFqrW0yFW3XF1Dur15uFy2
+	yr45Ja95CayxAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UYiihUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6xM94GsMTTPCDQAA3z
 
-Hi Piyus,
 
-On Thu, Nov 26, 2026 at 08:33:39PM +0530, Piyus Kedia wrote:
-> Reject an offset that is not below session->pkt.total, and look the
-> completed receive message up at offset 0 rather than at whatever window
-> the peer's last DPO named.
 
-Thank you for the reproducer.
+On 11/29/26 23:38, Andrew Lunn wrote:
+>> Hi Andrew,
+>>
+>> After testing PROBE_FORCE_SYNCHRONOUS on the r8169 MAC driver, the WARN
+>> still fires. The trace still starts at async_run_entry_fn and goes
+>> through the parent Sky1 controller probe, so a child driver's probe_type
+>> does not move it out of the async context.
+> 
+> I suggest you work on this. This seems like a driver code bug, or
+> maybe a PCI bug. PROBE_FORCE_SYNCHRONOUS should be respected.
+> 
+> As far as i know, there is nothing which requires a subsystem to
+> support async probe. It is an opt-in option. I'm not sure phylib can
+> be made to work in async mode. Here is a reply to a different thread,
+> which explains some background how phylib probes drivers:
+> 
+> https://patchew.org/linux/20261109-device-trust-core-v2-0-3b12d9a9f861@nvidia.com/20261109-device-trust-core-v2-10-3b12d9a9f861@nvidia.com/
+> 
+> Scroll down to  "Maybe some background will help".
+> 
+> 	Andrew
 
-As far as I can see, the range check needs more changes in the session
-code. I would like to keep the fix for stable small.
 
-Could you send the NULL check in j1939_session_completed() as a separate
-patch for stable first? The range check for the DPO can follow as its
-own patch.
+Hello Andrew,
 
-For the stable patch, I would expect something like this (untested):
+I dug into the driver core to check this. PROBE_FORCE_SYNCHRONOUS only
+makes driver_allows_async_probing() return false, so the child is probed
+inline in the first pass of __device_attach(); it cannot move the probe 
+out of the parent's async context. r8169's probe runs inline inside
+sky1_pcie_probe() because pci_bus_add_devices()/device_add() is called 
+from within that async worker, so the trace starting at 
+sync_run_entry_fn is expected rather than a driver or PCI bug.
 
-        if (!session->transmission) {
-                se_skb = j1939_session_skb_get(session);
-                if (!se_skb) {
-                        if (net_ratelimit())
-                                netdev_warn(session->priv->ndev, "%s: 0x%p: no skb found for completed session\n",
-                                            __func__, session);
-                        session->err = EPROTO;
-                } else {
-                        /* distribute among j1939 receivers */
-                        j1939_sk_recv(session->priv, se_skb);
-                        consume_skb(se_skb);
-                }
-        }
+This is also how the driver-core folks see it. In a recent thread [1],
+Danilo Krummrich puts the same constraint:
 
-Other places in transport.c also set session->err without
-active_session_list_lock. As far as I can see, no lock is needed here.
+"we are already in async context at this point and can't magically go 
+back to initcall context."
 
-Please say in the commit message that this is only a mitigation. Then
-the review bots should not ask for the protocol checks in this patch.
-Something like this:
+and the PROBE_FORCE_SYNCHRONOUS documentation explicitly carves out the
+deferred-probe case:
 
-  can: j1939: do not pass a NULL skb to the socket layer
+"with the exception of -EPROBE_DEFER handling - re-probing always ends 
+up being done asynchronously".
 
-  Check for a NULL skb in j1939_session_completed() and end the session
-  with EPROTO, so that sockets reading the error queue get an RX abort.
-  Print a rate-limited warning, because a peer can cause the missing skb.
+In that thread Robin Murphy and Danilo point at the deferred-probe
+mechanism as the appropriate tool, and Manivannan (PCI) adds:
 
-  A peer can send an ETP DPO at or beyond the end of the message. When
-  the session completes after that, j1939_session_completed() finds no
-  skb and passes NULL to j1939_sk_recv(), which dereferences it.
+"I'd love to handle this corner case in the driver core and not spawn a
+workqueue/thread in the bus drivers as we would end up duplicating it 
+all over defeating the purpose of PROBE_PREFER_ASYNCHRONOUS flag."
 
-  This is only a mitigation, and it leaves the transport protocol alone
-  on purpose. The DPO is still not checked when it arrives, and no abort
-  frame is sent to the peer. These checks follow as a separate patch.
+The phylib change does exactly that: __mdiobus_register() returns
+-EPROBE_DEFER and lets the driver core's existing deferred-probe 
+mechanism do the re-probe, rather than spawning any workqueue in phylib 
+or the MAC drivers. For the corner cases you raised, I audited the 
+mdiobus_register() callers and found three that fold -EPROBE_DEFER into 
+a hard -ENXIO: lantiq_etop, smsc911x and smsc9420; the 4-patch series 
+fixes those alongside the __mdiobus_register() defer.
 
-  <how it was found and how you tested it>
+A fully general driver-core fix may be the eventual endgame, but for the
+phylib case this is the minimal, sanctioned mechanism. Would you prefer 
+the phylib defer (with the caller fixes), or should this wait for a
+driver-core-level change?
 
-  Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-  Cc: stable@vger.kernel.org
 
-Several other people have sent fixes for the same crash.
+[1] 
+https://lore.kernel.org/driver-core/gm7p37yom64doo3bbrcri3chbrzpm5zifqk256qqla2krhrrrw@tknda7rvjklv/
 
-Please send CAN patches only to linux-can and the CAN maintainers, not
-to netdev.
 
-pw-bot: cr
+Hello Mani, this is your previous reply. I wonder what your opinion is 
+on this?
 
-Regards,
-Oleksij
+Best regards,
+Hans
+
