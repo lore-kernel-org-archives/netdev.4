@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795939285;
-	b=2iZaGautZUVNCq0C6A7lFp7RS4+vxNvqW+tUbr8ytMoXyUbkEytvUzbCXFpgzbhGz2MP
-	 0fVXLBzszWax8ZOZdUnA24CVBIpDSkBX53dLSbutfHFUo/sf5QqaR00A3p0ER6nbyeIZj
-	 9YNS2CWoRl3UEm+ZDsg36trgVm1Gr4rvcLj1Ta8afnrRynD6XIXnWR+yL0AuALJEjcanU
-	 CXL3qmal66AQppMNMzDz+xExB/cJq7WuXYlnAE8ECO8NlgWiilLs/bgcBqqZ8BJqTSRcN
-	 jyE1KXxvhYlxHQkdFBgnMVEBiOd5jnP1K8VesA7mpsqTKta4VLSu5fC8TJVhlCG2qLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795939285;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zgP22/PBr5YnsEITu+sriy+HdfOrY4Qid/r4sZRjLVY=;
-	b=2WSvXUZYWNUp6iq/0PGCQOw8/+N/tTqrtQhwCsnbPkkh4FiS51sfFHOfz+pDCN8x2bmS
-	 mowBM/Zx4tQU2y61ezk/rWxNaRJDyIUkADuFb7gIl31w6n33l7crk84Gu9ai0gBY1GBTv
-	 PkxWHLxvyVoW+zmKi3Q0Y5pf+CSu6M77s+9uw/tafqFAX9R8YVSW5Aae9F/SE5/49axSc
-	 LCCxn6TKS6fVBFrFRtEtZ7PSBBNOW9zvhWLJ3qkukvimudQGzg0mX3vwvMDWwWJ5hNXym
-	 ymaawAHW90ne/Y9EUqcMI2cTKPY0Bpk6h151Inh7q4TmyIazYrkObHnKqROkEDBkiQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K9OmsX5T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.51
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010051.outbound.protection.outlook.com [40.93.198.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795939423;
+	b=aFE/jsI1dFFhxk5z/8+MuRt620RCbk0Hhgn4x3riB1i4WwIWeRAzjsnDSQDVD6dmBbvh
+	 DITT/LJFiPwbVqfp746wZq8PBcm26y1pjMpjVtvZPzW35ZcMo+OOORS4KbBX6GDv6P2R4
+	 NDl9Dbm0F1NggdkXT90ILXgwXYkME+by1SxOy06hcs6+3ytKjSw2GnxhA1yifFDkYev+c
+	 oP+U1Ct2DYKNaGrRbI0M9FZtYUVOTtmi5jy/GX+THsbCsGBC+s74nxlSqoUTQufCjosU2
+	 asAtcMMeCgc4+EACUOvKhBdwyrhfZkWbImyCw/JUoItJe3Nm6KmKNuZRyqRRlfcX4BQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795939423;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gB9+FSKCyCtBqrFicLtD3gRhnW4F0ZTMeLzDkMTQ8Wg=;
+	b=fPD/1JwfUjvjXdu1Mrlf1IVd0bC2rEFTAp4TU0pyR5SxZT7JnXg+WkbrVe/Z6kQcRPLN
+	 btbPfO2iFK0+FkEiXG50aynTnbC9Za3KBcBMniOa1PrGexbMaBK6ldhBynayXlnug7cmH
+	 Op0tCTMAlW/kVTUSCb7D65RRwFKXJkWg2L5UI0D9Mk061aEgQv3ASWzcb8rlbQr4va6ty
+	 Xez7LHKdRElukI8nVgl9ZMyDYJU1VWXfV8jyPDfuItKOBMk2rlDJsR0JmByB/1ItQqLxW
+	 7Ig6x8pqrJnqWN0hrYODiw3Ls+1EP/iz13Aa90gOez4JqikFtBPVT5BuPytoXE/Mwzw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMm6m1pl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE64606A31C;
-	Sun, 29 Nov 2026 08:01:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE64606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668B2606A31C;
+	Sun, 29 Nov 2026 08:03:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K9OmsX5T
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sxlR2ern2gx797pTutuE9z3+6eNBsbKnIfjYGcXIK0Os6Y2VsX0ive5OuwJukNYGyiNhqnASY8qxl6R6yuCstan5YvEGV+ix6hAwVo+P05LPcAHoUBt8EuiWZ3O8xScwnZE1IovHnLfTywDgADF7NHOFR49WwfWksEuKuLU/IqwBgdY4u+qgJyLV4Rufoju2tCy/ytXQUdsnoeCC2HOF/8xAX/zHx9DbKFle4u7Q+4vT//fjOnnYH80LItb5szhPeVzUX+Xn+pzvrDJQDxq8X8WITu0wkAKzGrvh8E6Ljf/RXqh2ZC1x97FHOSA2xkUkMBg4ZcmOmO0JT/LwQLa5mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zgP22/PBr5YnsEITu+sriy+HdfOrY4Qid/r4sZRjLVY=;
- b=IbwMFFXrJVh/LxwO+/EA/PUUUnXcr+3wsOchiGQy37qJT5xAvq1+z1Gh5d4vl71u+Z8sDY3oByAW9VoPEWk9ilAXBQ3eUUfbdRTEYs25yLXvYUWSbIg+OiptgUgSJy0/yguhcMotDtZ9KpDJ5g3EQlIm10k/llLkxj5T7PJV1XhxNrBcZcHAw7i7OQsr3o7+/zAqGiomUeXx/Z89hLJcdlZuTk395srhlVXI0wJ2q++mBz1qOSV7FiNFiKahmcbop9a4dqURemfX7SMG9ws90xjQE5L6ciDlxepYDcR/3VUmPbS5loQ3bYU5ENtNDDl+j2nAyqSgDYZQD20HnJFrjA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zgP22/PBr5YnsEITu+sriy+HdfOrY4Qid/r4sZRjLVY=;
- b=K9OmsX5TvesxJZpw9O+/45DNVtAG7S+ldA2cw80cVU22qEbQcTFpn4IUIw6EOmvSRb62ye9tAT+7nNEqeOLKEB+TjDQz0wDhY4EOYi4mly7m1TEujAmFjQR0t1/GRC4h8XLKmXZSrMNkRU4IMe2pr4Y7H0Huk0KtH25IJJl4hwy4B27X+fY6a9TvpZIaieFu11K45aG6OeocQ8rk74ltVbLpgK8XZmNuz55kLtuiLbJNH6wpcyrmZ2zok7cigBstYTkm14kSwPBjkKg601THBOuRloCYmEHdENBDgcn+jZIA8oClzp06Mpa7Qyodvg5esYYPZT7mf07HHDeJizS/tA==
-Received: from DS1P221CA0001.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:451::6) by
- DM6PR12MB4354.namprd12.prod.outlook.com (2603:10b6:5:28f::22) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.11; Sun, 29 Nov 2026 08:01:20 +0000
-Received: from CY6PEPF00000048.namprd03.prod.outlook.com
- (2603:10b6:8:451:cafe::3) by DS1P221CA0001.outlook.office365.com
- (2603:10b6:8:451::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 08:01:20 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- CY6PEPF00000048.mail.protection.outlook.com (10.167.247.133) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Sun, 29 Nov 2026 08:01:20 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 00:01:05 -0800
-Received: from [10.221.197.139] (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 00:01:00 -0800
-Message-ID: <9f4d06db-3c65-4c28-be31-ff7e35f93f81@nvidia.com>
-Date: Sun, 29 Nov 2026 10:00:48 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMm6m1pl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70BCA1F000C1;
+	Sun, 29 Nov 2026 08:03:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795939423;
+	bh=gB9+FSKCyCtBqrFicLtD3gRhnW4F0ZTMeLzDkMTQ8Wg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TMm6m1pl2hZfnfeS48ZMmZ8ZDpUMV8znZlPSj/AXBMCUmp30y4cRrRWrEjgJK6zJP
+	 P4NN6wZwJMFgQyLh4y/Qyqk1bOl/J5t4b8ckvZ2XWEMjISZz3L3qbgHEOULkRinpG4
+	 QfeDaC/DKkbiDNh6nLtQBIa7by2llo4kBoxiadhw8anZRFe9BrkzssAVuVxXumMdk/
+	 PtPswG1nZeWSCmybrmcHVmmPzJtqzDZAX8p2FjS84KcMupMJyNrV4wDNhANbu1ahv4
+	 ZUnoDmqBf6LC4NqIuZug5Ve8b0LDdoCuvbVO9kOaQz917tmdX8/LdD8sRoMpAHNyZA
+	 f/bSzPpExnHXQ==
+Subject: Re: [PATCH net v3] ip_gre: fix stale header length after erspan
+ version change
+From: netdev-bot+sashiko@kernel.org
+To: bsdhenrymartin@gmail.com
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ yanhaishuang@cmss.chinamobile.com, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Sun, 29 Nov 2026 08:03:42 +0000
+Message-ID: <179593942201.3146.4096877626483662791@kernel.org>
+In-Reply-To: <20261125074617.629026-1-bsdhenrymartin@gmail.com>
+References: <20261125074617.629026-1-bsdhenrymartin@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,119 +64,225 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH V2 rdma-next 21/21] RDMA/core: Report and enforce
- adversarial mode via GET_CONTEXT
-To: Leon Romanovsky <leon@kernel.org>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, <linux-rdma@vger.kernel.org>,
-	<netdev@vger.kernel.org>, <saeedm@nvidia.com>, <tariqt@nvidia.com>,
-	<mbloch@nvidia.com>, <kuba@kernel.org>, <pabeni@redhat.com>,
-	<edumazet@kernel.org>, <davem@davemloft.net>, <andrew+netdev@lunn.ch>,
-	<dtatulea@nvidia.com>, <moshe@nvidia.com>, <maorg@nvidia.com>
-References: <20261122073156.GA12665@unreal>
- <761ca80e-a772-41f3-b8e9-cc332e4ba5d9@nvidia.com>
- <20261124125327.GR14811@unreal> <20261124125950.GC9566@ziepe.ca>
- <20261124133353.GT14811@unreal> <20261124134751.GJ9566@ziepe.ca>
- <20261124140906.GU14811@unreal> <20261124143024.GO9566@ziepe.ca>
- <20261125090309.GY14811@unreal>
- <e8eaaaa7-545e-4019-9d7f-d2aab00c3217@nvidia.com>
- <20261126155723.GT774860@unreal>
-Content-Language: en-US
-From: Yishai Hadas <yishaih@nvidia.com>
-In-Reply-To: <20261126155723.GT774860@unreal>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY6PEPF00000048:EE_|DM6PR12MB4354:EE_
-X-MS-Office365-Filtering-Correlation-Id: 489d266c-d6c9-4dc4-18c3-08df4deef438
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|376014|23010399003|22082099003|18002099003|261021135927099003|261021121427099003|261028144727099003|261022105027099003|261026140227099003|4143699003|5023799004|11063799006|56012099006|10067099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	1sLNretUE8KjOABxeEkJgK7+ktaaE27FsGpfmpoaO5d0Vnm0RMG+NuOWn7kkzNTxE2Xgnw6bW05Wt8aTeswK7rERcr7zSBL47lriW32ssCZ1a515i/y0XOAFDs0FqxWgaxTI+cS1IdWxJUqQ/beu6yuiQcV4nGyDjKUshbCffePtcK/fRpzJCyHQKOKs5Ja837sk1TO/9V7oVtt06ZOit7xPjobrMrA8fHwhMpCijmVgVpU/+8106yBmp3pS1fgrJrlwdZ2t3J3WMsuPfXj7aw4Dac0AH86YaYTpMiA8k1aa+o6/MeYS/cfBlrEA0VdTaKu31qL88sXNZq8CpCwV1AL7skK1SllmkeKWRfr/kZlz5VsVG98aDBm6l4AathTmY+CmZ729pv2npD8qokqamXIjLAgen56OGpzun2x8JgahUQK/k12ejs75BepHOP6fXbO6Gc7RYtKHVL8O+WRLVVBLit1FNHRexW4g+QvDXuxJ2quVbUvvpTlc97Q1PogObnrTOdRPE+R6gFeUEbvO8Ph7kvlHnijv1U8T/H+vHU61sz6HMKjco0k9qYQzKc2yVql5ypLm85Ud8+9oIGnyKAJBHf4jt6d8oEJOFgx/gdDzCdCY/QoW7xCGB+RJrGiJDV+In9Fmya2Za+tvK8pOUtvD9S6KI1C5RnOvDFlkocZ+5xvCdtRr/cGVLtK9eoLKoeuGqjoSnxNNi5TxAUbnbg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(376014)(23010399003)(22082099003)(18002099003)(261021135927099003)(261021121427099003)(261028144727099003)(261022105027099003)(261026140227099003)(4143699003)(5023799004)(11063799006)(56012099006)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	qdhfTt+VHJhTa7OSn4UAtvllKqNB3BdQ+ckCvQrJzPJRmM2R4qgFn065iGdfRO3IYKqP/QZ8wR5nUH48qEG+eraAwa/i24RnFozR11p/jG84UOYG8tlIYgze91GHjkbkWGJuDIKrAmkBH79zGnuwUGhntZRSw+FSf3Vl3j08J8LW6qPYZSQBRF9NqwHAVGmwpGy3eUTexh8H0K75/MnmTiJ9qUNBlX5I4xVmGM4aQmSOqNCky2y/ig6CMXI2jyEEc74veHgNX6sYyhk6G5hT3IHz00UTyOL++BMfIxxQX3rZTtv//bd6jgr+lfxjkDBYu63kEmLlpvEJdt80GGO7o/RIZVop2Chu96Bke3TPCbo/Om14HyezDZrtYvqyV88MfmesC0VfK/UgUvYjV+jjlSMcezxIE/QP71dXLozc8ReAXDrFBxfwJomLxzjFOFT0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 08:01:20.3831
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 489d266c-d6c9-4dc4-18c3-08df4deef438
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY6PEPF00000048.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4354
 
-On 26/11/2026 17:57, Leon Romanovsky wrote:
-> On Wed, Nov 25, 2026 at 01:41:50PM +0200, Yishai Hadas wrote:
->> On 25/11/2026 11:03, Leon Romanovsky wrote:
->>> On Tue, Nov 24, 2026 at 10:30:24AM -0400, Jason Gunthorpe wrote:
->>>> On Tue, Nov 24, 2026 at 04:09:06PM +0200, Leon Romanovsky wrote:
->>>>> On Tue, Nov 24, 2026 at 09:47:51AM -0400, Jason Gunthorpe wrote:
->>>>>> On Tue, Nov 24, 2026 at 03:33:53PM +0200, Leon Romanovsky wrote:
->>>>>>> On Tue, Nov 24, 2026 at 08:59:50AM -0400, Jason Gunthorpe wrote:
-> 
-> <...>
-> 
->> Would the below commit message make it clearer ?
->>
->> RDMA/core: Report and enforce adversarial mode via GET_CONTEXT
->>
->> In adversarial mode the NIC is not trusted. The kernel protects itself,
->> but user space has to protect its own memory as well, since rdma-core
->> parses HW-written data, such as CQEs, directly. Hardened user space
->> might use a different data path with extra checks, so it has to know
->> when a device is in adversarial mode.
->>
->> An rdma-core without this support uses that data without validating
->> it, so on a device in adversarial mode the process runs without
->> protection from the NIC, a silent mismatch. Such versions are already
->> released and can't detect this, so fail GET_CONTEXT in the kernel to
->> turn the mismatch into a visible error.
-> 
-> This part is fine for the rdma-core-to-kernel direction. You should also
-> explain why the kernel-to-rdma-core direction is important.
-> 
-> The main reason is that rdma-core wants to move away from sysfs files.
-> They are unreliable in RDMA containers, are prone to races with device
-> renaming, and provide no generic way to locate the trust-level sysfs file
-> for an IB device. That file is buried under the device's PCI directory.
-> 
-> Thanks
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Thanks, Leon. How about the below?
+Critical: 0 · High: 2 · Medium: 0 · Low: 1
 
-RDMA/core: Report and enforce adversarial mode via GET_CONTEXT
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-In adversarial mode the NIC is not trusted. The kernel protects itself,
-but user space has to protect its own memory as well, since rdma-core
-parses HW-written data, such as CQEs, directly. Hardened user space
-might use a different data path with extra checks, so it has to know
-when a device is in adversarial mode.
+- [High] The fix sets the GRE header length from erspan_ver alone, but
+  the header bytes that get written depend on parms.o_flags.
+- [High] erspan_changelink() now recomputes hlen and adjusts
+  dev->needed_headroom and dev->mtu before checking the error from…
+- [Low] The new comment in erspan_changelink() says
+  'ipgre_newlink_encap_setup() reset t->hlen without the ERSPAN part'.
 
-rdma-core would like to move away from sysfs files, so the mode is
-reported on the ucontext rather than through the trust-level sysfs
-file, which has no generic path from an IB device, is unreliable in
-RDMA containers and races with device renaming.
+--
 
-An rdma-core without this support uses that data without validating
-it, so on a device in adversarial mode the process runs without
-protection from the NIC, a silent mismatch. Such versions are already
-released and can't detect this, so fail GET_CONTEXT in the kernel to
-turn the mismatch into a visible error.
+ip_gre: fix stale header length after erspan version change
 
-The kernel reports adversarial mode in the GET_CONTEXT core_support,
-and user space declares its support with a new optional GET_CONTEXT
-flag. In adversarial mode, a GET_CONTEXT without that flag fails. In
-generic mode, nothing changes for older user space.
+This commit moves the ERSPAN header length calculation into a new helper,
+erspan_calc_hlen(), and calls it from erspan_changelink(). The goal is to
+keep tun_hlen, hlen, needed_headroom and mtu in sync when the erspan
+version changes. The recompute runs right after erspan_netlink_parms(),
+before its error is checked.
 
-Yishai
+Link: https://lore.kernel.org/netdev/20261123062752.27920-1-yanhaishuang@cmss.chinamobile.com/
+Link: https://lore.kernel.org/netdev/20261124014646.7954-1-yanhaishuang@cmss.chinamobile.com/
 
+> diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
+> index 5485586fa0e62..f2103819788a9 100644
+> --- a/net/ipv4/ip_gre.c
+> +++ b/net/ipv4/ip_gre.c
+> @@ -1351,7 +1351,7 @@ static const struct net_device_ops gre_tap_netdev_ops = {
+>  	.ndo_fill_metadata_dst	= gre_fill_metadata_dst,
+>  };
+>  
+> -static int erspan_tunnel_init(struct net_device *dev)
+> +static void erspan_calc_hlen(struct net_device *dev)
+>  {
+>  	struct ip_tunnel *tunnel = netdev_priv(dev);
+>  
+> @@ -1360,9 +1360,16 @@ static int erspan_tunnel_init(struct net_device *dev)
+>  	else
+>  		tunnel->tun_hlen = 8; /* 8-byte GRE hdr. */
+>  
+> -	tunnel->parms.iph.protocol = IPPROTO_GRE;
+>  	tunnel->hlen = tunnel->tun_hlen + tunnel->encap_hlen +
+>  		       erspan_hdr_len(tunnel->erspan_ver);
+> +}
+
+[Severity: High]
+erspan_calc_hlen() picks tun_hlen from erspan_ver alone. Can uninitialized
+headroom still reach the tunnel peer this way?
+
+erspan_xmit() builds the GRE flags from tunnel->parms.o_flags, and never
+sets SEQ for v1/v2:
+
+net/ipv4/ip_gre.c:erspan_xmit() {
+    ...
+	ip_tunnel_flags_copy(flags, tunnel->parms.o_flags);
+
+	/* Push ERSPAN header */
+	if (tunnel->erspan_ver == 0) {
+		proto = htons(ETH_P_ERSPAN);
+		__clear_bit(IP_TUNNEL_SEQ_BIT, flags);
+	} else if (tunnel->erspan_ver == 1) {
+    ...
+	__clear_bit(IP_TUNNEL_KEY_BIT, flags);
+	__gre_xmit(skb, dev, &tunnel->parms.iph, proto, flags);
+    ...
+}
+
+gre_build_header() pushes tun_hlen bytes but writes only the optional
+words whose flags are set.
+
+erspan_validate() does not tie o_flags to the version. For v1/v2 it checks
+only the OR of OFLAGS and IFLAGS:
+
+	if (data[IFLA_GRE_OFLAGS])
+		flags |= nla_get_be16(data[IFLA_GRE_OFLAGS]);
+	if (data[IFLA_GRE_IFLAGS])
+		flags |= nla_get_be16(data[IFLA_GRE_IFLAGS]);
+	if (!data[IFLA_GRE_COLLECT_METADATA] &&
+	    flags != (GRE_SEQ | GRE_KEY))
+		return -EINVAL;
+
+So IFLAGS=SEQ|KEY with OFLAGS absent or 0 is accepted. For v0 it returns
+early and checks no flags at all.
+
+That leaves a few cases:
+
+A newlink with ERSPAN_VER=1 or 2, IFLAGS=SEQ|KEY and OFLAGS=0 gets
+tun_hlen=8 with no SEQ in the TX flags. Bytes 4..7 of every GRE header
+are then unwritten headroom. This predates the patch, but it is the same
+leak the commit message describes.
+
+New with this patch: take a v0 tunnel whose o_flags lack SEQ and change it
+to ERSPAN_VER=1 with IFLAGS=SEQ|KEY and no OFLAGS. The changelink succeeds
+and o_flags still lacks SEQ, but erspan_calc_hlen() now sets tun_hlen=8.
+Before the patch tun_hlen stayed at 4, and the 4-byte header was fully
+written.
+
+A v0 tunnel with CSUM in OFLAGS gets tun_hlen=4. gre_build_header() then
+puts the checksum word on top of the GRE base header instead of after it.
+This one is also pre-existing.
+
+The commit message says this mirrors ip6erspan_tnl_change(). However,
+ip6erspan_tunnel_xmit() on the IPv6 side, and erspan_fb_xmit() on the IPv4
+side, force SEQ with a fixed 8-byte GRE header:
+
+	__set_bit(IP_TUNNEL_SEQ_BIT, flags);
+	gre_build_header(skb, 8, flags, proto, 0,
+			 htonl(atomic_fetch_inc(&tunnel->o_seqno)));
+
+Should tun_hlen come from the effective TX flags instead? Alternatively,
+erspan_xmit() could force SEQ for v1/v2 (or o_flags could be normalized
+per version) as part of this fix.
+
+[ ... ]
+
+> @@ -1509,11 +1517,28 @@ static int erspan_changelink(struct net_device *dev, struct nlattr *tb[],
+>  		return -EOPNOTSUPP;
+>  	}
+>  
+> +	hlen = t->hlen;
+> +
+>  	err = ipgre_newlink_encap_setup(dev, data);
+>  	if (err)
+>  		return err;
+>  
+>  	err = erspan_netlink_parms(dev, data, tb, &p, &fwmark);
+> +
+> +	/*
+> +	 * ipgre_newlink_encap_setup() reset t->hlen without the ERSPAN
+> +	 * part; restore it before ip_tunnel_changelink() (and its
+> +	 * ip_tunnel_bind_dev()) consumes it, and even when the parms
+> +	 * above failed, so a failed changelink leaves no stale value
+> +	 * for the next one to sample.
+> +	 */
+
+[Severity: Low]
+This isn't a bug, but is the comment accurate?
+ipgre_newlink_encap_setup() changes t->hlen only when an IFLA_GRE_ENCAP_*
+attribute is present:
+
+	if (ipgre_netlink_encap_parms(data, &ipencap)) {
+		struct ip_tunnel *t = netdev_priv(dev);
+		int err = ip_tunnel_encap_setup(t, &ipencap);
+
+Without encap attributes t->hlen is left alone. The comment could say the
+call "may reset" t->hlen.
+
+> +	erspan_calc_hlen(dev);
+> +	hlen = t->hlen - hlen;
+> +	if (hlen) {
+> +		dev->needed_headroom += hlen;
+> +		if (!tb[IFLA_MTU])
+> +			WRITE_ONCE(dev->mtu, max_t(int, dev->mtu - hlen, 68));
+> +	}
+>  	if (err < 0)
+>  		return err;
+
+[Severity: High]
+This commits the new tun_hlen, needed_headroom and mtu before err is
+checked. Is that safe when the request is rejected?
+
+erspan_netlink_parms() writes t->erspan_ver, t->index, t->dir and t->hwid
+into the live tunnel before validating them, and nothing rolls them back:
+
+net/ipv4/ip_gre.c:erspan_netlink_parms() {
+    ...
+	if (data[IFLA_GRE_ERSPAN_VER]) {
+		t->erspan_ver = nla_get_u8(data[IFLA_GRE_ERSPAN_VER]);
+
+		if (t->erspan_ver > 2)
+			return -EINVAL;
+	}
+    ...
+}
+
+t->parms.o_flags, on the other hand, is copied only at the end of
+erspan_changelink(), after ip_tunnel_changelink() succeeds.
+
+ERSPAN_VER values 3..255 pass the NLA_U8 policy and erspan_validate(). So
+t->erspan_ver is left out of range, and erspan_hdr_len() treats it as v2.
+The rejected request still changes mtu and needed_headroom. After that,
+erspan_xmit() drops every packet through its final else branch.
+
+Now take a v0 tunnel whose o_flags lack SEQ and send a changelink with
+ERSPAN_VER=1, IFLAGS=OFLAGS=SEQ|KEY and ERSPAN_INDEX=0x100000. It fails
+the INDEX_MASK check with -EINVAL. A valid v1/v2 request does the same
+when ip_tunnel_changelink() returns -EEXIST.
+
+In both cases t->erspan_ver becomes 1 and erspan_calc_hlen() sets
+tun_hlen=8, but o_flags keeps the v0 value without SEQ. erspan_xmit() then
+calls gre_build_header() with an 8-byte length and no optional flags, so
+bytes 4..7 of every GRE header are uninitialized skb headroom sent to the
+peer. Before this patch tun_hlen stayed at 4 on this path.
+
+For comparison, ipgre_changelink() applies its header-length update only
+after ip_tunnel_changelink() succeeds:
+
+	ipgre_link_update(dev, !tb[IFLA_MTU]);
+
+Could erspan_netlink_parms() parse and validate the erspan fields into
+locals before writing anything to t? A failed changelink would then leave
+the tunnel unchanged.
+
+>  
+>  	err = ip_tunnel_changelink(dev, tb, &p, fwmark);
+>  	if (err < 0)
+>  		return err;
+>  
+>  	ip_tunnel_flags_copy(t->parms.i_flags, p.i_flags);
+>  	ip_tunnel_flags_copy(t->parms.o_flags, p.o_flags);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125074617.629026-1-bsdhenrymartin%40gmail.com
