@@ -1,95 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795924575;
-	b=oFtqzIhIG02nLgulFsaIU3zrH4fOj/Y6xofaO2Mupuu0/3oQPhUemc5aNZ4UuhoIRr3F
-	 1P1yM60Wb/F9R5B4cffenqAB6Ws8koNvYgNGKUnEXAlqJYvawBuuqrIjd25IHO4yxujYs
-	 lo8rWzBE+Xqv7gfjZCAWLBWx3R+uZwIfHbUUZXNUy7q+WzE1zMl8IZaVWleWEzGr4SeDv
-	 LCS8x8ev2MDB9xNYxpQTmREh7GF6mglE+S9RVDkGCP6OiAYwo4cHzw0GKwULM6LgMVtU3
-	 l9KGIJyVO7QoTHJnnTo2Qj1H04k3U6JzywBig8jcv604MJI4UcoqLXutS7zXiX5B9Nw==
+	t=1795926068;
+	b=iTHj+i/jQpcexJ+X+Rf2n8bxKLZR4cco8LJurszkUQMHTxulY2ZWVm4qFxjyEKRJ4/mX
+	 /hZSSe5foynJkRuhgWSPof/UPsEsv66XUSdUS8yr2SZ7T1GjnTS0jbF5jVnF6T9bMcrk9
+	 cmesxDvks1TS9ysGxF4zdWwmqKodhsowwfxieW+kPaTw6il7btr7JZx+ZfPeYGeQezW/R
+	 CPiOssTeyj0GzptHS1Rc6nbFPmJ1gLqX5rqXqKOhl/sZKp0TgwM7Y+jLd3wsaBYBSk+Ya
+	 v+IzdVOOM96Ynb2TrV0ergSmGWkFoWnVPeuPzfyJI8vl62HBolZUaArLbrtHuIv512w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795924575;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=Hv8f0aVzyXe0K2VIe4XpBEDzh5JdtrNoBdZTaQ1+K8k=;
-	b=i5u4HElYsk0cjQeeJ40sQY82fDMOvqztwLy+4oYpKMOHbWQ4GyarydU80a3BeN19/8Y6
-	 ZEyHd4tBzTauS9FkfnPiCX44eMwQgP6CaUxUz2MQ5Zy+uPIB3w+9Is5eP6ZKsAP8vWkYX
-	 V6deksk/QgAI/k0exZgRW+EgylafXAsN5ZAjUmhbX+NHKf9caJt5aDqo3tjFtWsFHm8oL
-	 /oVB9Ii8mDlJvS2Gn6alOnsECB3g2/jT82uEXiWg9o3I30WvKLkDEfJGyMprUjM0h5POh
-	 Fumr29wZQDvP+IQylFjs+Lvys8KMTxXl5xkmo2TZqSABRL9+k7Wq21pddgRD/iN2Row==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795926068;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=g/5yirkMGtzZ8sUyONA2TV7Y7zeKX8fvM9FbmT72HSw=;
+	b=UFUDosopqJBh31HAS6+IyWifFJc4H6bNs2cyX7ioMuJtFsUCijZZWorMJEoYAPmSQShf
+	 NnPKPUNMwA8WHd6Z9yEnRSHgfqQiH5gsYqiOnBg/Ge7rJxf0P9dIXUQC0nFaiVN/bmXJU
+	 cOXkHqItJFk9ypHNuQFyBYKRx9QZ/dRYkkdW/50AxKRkqL1XN3Xr+i6ORlVkLdX+mLtWh
+	 hM/PyU1JYIW3Q67dSwcAdrLEcUUiFpjXn6T3FlHveWEZ+nJrmRBIIjxYb0+HIy5t+0L7y
+	 NqzS0U++puizLNA5fDzrX2IKM+wUADHJsuAPv9/LBv+BKObI5RPvrKlJnXuL2EMYVvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yggo2VW8;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=NGkVCwwn;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA00606A323
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:56:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA00606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A51606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 04:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93A51606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yggo2VW8
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3862cc30b3aso2187933eec.0
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 19:56:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795924574; x=1796529374; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hv8f0aVzyXe0K2VIe4XpBEDzh5JdtrNoBdZTaQ1+K8k=;
-        b=yggo2VW8dWCrIkzufFD7uU4twWYaLcbcsBP3ZYKH6sS0WfftAF/B01twFMwlR8yBM6
-         BF5Vppe+AyczoZaKTkiPMwwSSZHuW+R0LkLmZYPkIcAZVvxlJXYlkwgtpwWDX74qWKI+
-         csvZ5E45+beTsOOrK0SCiKPnTUBb9SPDWxvEixJWItZ9Nm+gigMUeJwA+1tx5G02c2Vv
-         E41zGnEGVe8x6Yo0IgSzkgTb9TXMG1VSZZgOnr6Obi5fVPdAOryGzxfH2ZoUTlRx8PUE
-         YvPWouiqjE89YXwgR6K8lkjIp6lzQDSA9SvGnPIPmbgLBx3M+NHO7mn3dO6g05nN/riO
-         3hGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795924574; x=1796529374;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Hv8f0aVzyXe0K2VIe4XpBEDzh5JdtrNoBdZTaQ1+K8k=;
-        b=kM9HuJp6peigRnwMoBSCR+G7KT9reOAIpXsG+6CIxJt0lp0q1ZuRYZoSdBO7Tz6ELQ
-         h+6Zl8SXBQZUJyQophjcuMPwzaOQgRNDbH1jTiiLsBstyJad/rXq5ZV4eqQyJNPYXHZ2
-         ClGqs6MhCU8HUYwaBQ4qCaB0HnFiAcSUtHnAcOuM+L6WhFGwsmEGpmkHGDcojEWloL+6
-         XqQfIx1vGmIdc1sKpmeWLtu5BQufldLM3d9CJEhsrGgTJhviU8v319Dql228Y3ijBtQn
-         VACpH/34ta3HfP0Xif/KY3OPMvq/SgINVMLiAyYxghLz5sU/U0Q6NcTJWdxLilto8+3A
-         3WfA==
-X-Forwarded-Encrypted: i=1; AL+hErE5v9VOiVvmNWyE7mcIE5qTqLg7V0imGePZA247g7PTGHpdeXj9Zz4xkTYLK7P0lNWyaqgh47w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BapriNoYhMr+nk9UZ1yD888y3CG4ktwOR+L1UYIo5AbWJBGeD
-	FUZVWhQkKLvDTxH3/jIHVt7UrRP1L84+kBw1h+2v9fzGm0MrunV1MOzA5cKCHaK7Ggo=
-X-Gm-Gg: AZFdTZdHGCNnAF+6caEfDHeU1y03aOjbHt9oUCunsJ2kTO4MVyC20Pj9HKTWaVcKj8+
-	3IdekbkxqOSl68yLLsNrGXEt/BSm1UN5Jsv4/UT0rizyMb9i9D3o99bF30KqqygvJiOxuAvh1sz
-	CKULK+YSOeDKnt7QmtxM0Ju2AWNxz7wI5UEYtbsWcC4Z4kRSwP0q6B7UfYdQYTZga0rsZeRehl7
-	noCjfkNdLVWppPfrrLuyPojAlM2ypVendDCz6hhlLCP6Opq46DBsj5HQ+Gl15bFxV/BeSpPkN1+
-	/jCGo/aeCr7Fd/n738/5T4/7311M6yu/jrYaOGA9vn4+50dNM7ACdciE2bx8ipvbTKcpAIEtJpH
-	gLuQIZptq3JVnBlAj8hfUf1+DRWKL5bLt3/q1FJKggW5tg1ZPpz3v2bgpV03O+1jeqmyAuJ0/bO
-	LHpMp0dtbkQ1yUMYvwY41b5QbwECrTVrwhbh4yEXCOHZh4Gq33sKLxGwtW448rFOgL9tsKP9nIk
-	KeaqODGDRwTABn7vUKKcsoVQpiA46gd638Dwuml8ougSg1Ek2gaX6nNhTJQvABbvo3RnqH9LC2T
-	eklUrqHwurSvxJ/v9t+2R1AAFbCoTYZCK784UOqTzWDM
-X-Received: by 2002:a05:7300:ff48:b0:385:3595:5e87 with SMTP id 5a478bee46e88-3856fd5b5damr28040684eec.16.1795924574205;
-        Sat, 28 Nov 2026 19:56:14 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:72::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm102325598eec.5.2026.11.28.19.56.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 19:56:13 -0800 (PST)
-Date: Sat, 28 Nov 2026 19:56:09 -0800
-From: Stanislav Fomichev <sdf.kernel@gmail.com>
-To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Cc: "kuba@kernel.org" <kuba@kernel.org>, netdev@vger.kernel.org,
-	sashiko@lists.linux.dev
-Subject: Re: [BUG] netdev-ai Sashiko instance failing to fetch threads
- (Failed)
-Message-ID: <awuiWdX9IgN4UGsG@devvm16445.scu0.facebook.com>
-References: <90f997b8-9862-41f2-9577-f935fad75041.ref@yahoo.com>
- <90f997b8-9862-41f2-9577-f935fad75041@yahoo.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=NGkVCwwn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795926062; bh=g/5yirkMGtzZ8sUyONA2TV7Y7zeKX8fvM9FbmT72HSw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NGkVCwwnBE/Y1ua4cvqSCDSNmm+qlNv09uGBIhQYOcLW8MRksh4dUfCpO1EULwVmE
+	 tbcc3XwcfA0AoL41oJxdAnZ1t21CFOnEqt1M6TtYq0SKnVQwX64fvvagwW86466WN8
+	 T8pJ2DSijGWFRWn+W66OJYD1fcwHslc7SSQ7cxBQ=
+Received: from LAPTOP-A8STVENV ([117.147.100.214])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 5400EC6A; Sun, 29 Nov 2026 12:21:00 +0800
+X-QQ-mid: xmsmtpt1795926060tluaz9zmq
+Message-ID: <tencent_3C9647B9B4CB2E8A8B6258BDF61641D26305@qq.com>
+X-QQ-XMAILINFO: M+DG/l9YxNXYZi0aPifxdqGbu0hI22awtGLJ49Tn9VlnQ+0iWbHRGTFXfrGLPo
+	 CIziV1LkPCrLkik1NFR1Xapb8h3yDCdt0OxuXDvvM6/+4Law8bOQT9f/xo0kVG5ExPs443jdycpT
+	 iyNPIG/QBpxIuvUANAdG5l9PAJwjGgIxSW6Q7EoJLeQkn6zBSfJ18/YYI+RHSgtO99Jvq3+yDEV/
+	 0NK0y8MZxzfKnedWMwrV4hqVoc7rS8H2MabPz6MvTdY6jKoFB1ZyU4xRUvoxyaxfzmsTB5NYTpG5
+	 +sQ0q3ybewWnbrjY5d8D4Jsj2kkmne3OKZOiYxzBUvn35WC/dv/ka91IfNrHVclrXTvJqUkzzwwg
+	 z1dFZKWE5mPVe3M3xOuBwFioUVgdAzS3UI7/z1eLkhhj0O1YZEVLcD+cd+qGldIPv3kbKGL0zcKx
+	 1YvoxBsUQja1LiFkmaKh58GuNvf/BJ6aqmekc3GvQickYEcXYD5HYT7RJktj2Yb/VyzLMPWGqBMD
+	 nIgBjnc4uBEmb9aJu6fAdXXsXKYwxYV1K/rPBSeqxSIHiFctpCIJA0iS7e6lMEZ8iIYHac5LB+G6
+	 j+zaf4p1jd1BQE2Y7g3eanCefUDbZRxybQADgmLK4l3KFoY+C9xy78P39/BVe/hBKdGv8RVU+B6U
+	 lruq5bp3D9ANJpMH1hon8q37NSFw7k0RPL+az1Qa1Di9xMQmSTDXxEdK0nn/nIqq9k6nWdttE7Xj
+	 BNLRDqkLnvVJmiqG4KZAmx2otkSWf2r+HO1L6PlWFCaxVbvomFsYkFFB9Vl35CzoXpuxv0LfYmaC
+	 aGue5UO893AhnIkLX2jazR62OJk7kRfxe0sKS5aYIQ1/vddytbJIfXzATUg0jSuSMQgY12NZ9xaV
+	 Qb6gB/rE1BFfDhoM6TKu1qEksycXL9GoVZUBosZbtQQTLm1GxcZbjQ/xljvrkbhocz3Vu2NWscsY
+	 iuPxUstkmCZG+O4Z7oYtxSwbO2bwKY+qKy4JNb22qnS2Ub/ZKdOLpeZNV8lnEJNfPhRx3Hd1hz7l
+	 xeTn53Kg==
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+From: Yuwei Chen <2522445001@qq.com>
+To: netdev@vger.kernel.org
+Cc: MD Danish Anwar <danishanwar@ti.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net] net: ti: icssg-prueth: fix device node leak in prueth_netdev_init()
+Date: Sun, 29 Nov 2026 12:20:59 +0800
+X-OQ-MSGID: <20261129042059.759-1-2522445001@qq.com>
+X-Mailer: git-send-email 2.53.0.windows.2
+In-Reply-To: <179588543188.3294.18422662871369870293@kernel.org>
+References: <179588543188.3294.18422662871369870293@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,23 +80,14 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <90f997b8-9862-41f2-9577-f935fad75041@yahoo.com>
 
-On 11/28, Mieczyslaw Nalewaj wrote:
-> Hi Jakub,
-> 
-> It looks like the netdev-ai Sashiko instance (https://netdev-ai.bots.linux.dev/sashiko/) at linux.dev is currently failing to fetch incoming threads from the mailing list (while the main sashiko.dev instance is working fine).
-> All recent entries are stuck in the "Fetching thread ..." state and immediately end up with "0/0 Failed" (author: unknown).
-> Recent examples from today (2026-11-28):
-> • 20261128080700.3828378-1-kuniyu@google.com
-> • 20261128083639.1404522-1-yuyanghuang@google.com
-> • 20261127-mptcp-cmason-fixes-v4-0-3f393ea8c48d@kernel.org
-> 
-> Could you take a look at the fetcher service / logs on netdev-ai?
+The missing of_node_put() was discovered by a static analysis scan
+and then confirmed by reading the driver source. It was not triggered
+at runtime, and there is no stack trace or kernel message.
 
-Looks like lore is returning 403 due to missing user agent. I have
-fixed/patched and re-triggered all 80-ish failed series. Will check
-tomorrow to see if anything good came out of it.
+The change was not tested on real hardware.
+
+Thanks,
+Yuwei Chen
+
