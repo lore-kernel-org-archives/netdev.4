@@ -1,65 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968123;
-	b=aWNYp64elePdhjz/gBQVKpJh5IIKawzPihK7x/v/keBk5U1NfiWWm74OkQF9atFEN8uY
-	 0TRDrAIJc9FD2oNTQqExhP58KDB01fu6EJgC0eEnbXsNVxhZHhbFQ0jv5x1S3HJEn/onn
-	 2KBuzXrDU5f8vkMbBrEybcMC7+RduUQ82bU1P7WjbEqeU4WUj/QVnHqEQEURC1DH/stB0
-	 cxaaGBxlZmRqKDz4PTE4Q5kbbALMHCi+ReX7Mn1dRy6KfuMo9RbwLKEOX68E0/ju9X4F/
-	 tzdXJf9Zl5UHR6fzHM4OAM30WaVUJcH3PfojvCmVunun6Pmv/eOfUhVy/e8+yN76T1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968123;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=nxQOPs0mrD5tz3HY4UHxpWVIbZo2K9lFDyOoQ3W9oiM=;
-	b=iEUw2GAyQzbDEqwAgp75QAmKmMBTTwPuRPUulWvVIULB9tL2WU+Dr55Rbp/wcN+oU9sZ
-	 TkCdLWfxf9HRRUGNtShc/N2ZkUccSVmqWkOukrqfDcCIbXgfgTeqtdQXXSOVD8v1Mq/8I
-	 zTLF2BVeYoAbB2cPtm0w5wHhTUoM8kibEIpzk5WyS/xDCORclF9TgYaJibxz7in9+wPbb
-	 /ZEuUaBS7Bwxm0qzdrtDQJXEwIkr/gjxEHg4sxxvOcxeoI8t693DubiXgyaRjJl34B+Q7
-	 e4JUVktU1lTuNpRvE91WvSEa/tPQFdT79SHoXZ7ayDerBjOLN7ty5MSm9+q2oc44AOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OMGRcWKh;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795968178;
+	b=zwFRjHC3a0KWtlxziPumv4uk2xzy4b5YbRPHatKrY4EIH21gNt2N/JkCeGr3ZZVUXPzk
+	 M//4RhS1+5j3pGoRNccNLENkn4oS/FU2hKLUJvc5+Q9PSUooXLISdTQahn+ZBgIxevbE2
+	 E7I8Hyu9vTtqOEpWj2zvPoDjL8w94mdcOb9Inkz3OhenqhUgrtvB24rNfUJEQBQeeN2hj
+	 5aeKxKENMpf7BzlN++3DlFgN9d9mqO9Iikm6mn0jx857iOk07wuj8D3Fjyyj+0qvdLLiI
+	 aqLBEKq2mJNqCYPsszFIekvhIafxLh05lph88zoHdkMdgklGqllDrg7/QIQrBjWXeTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968178;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
+	b=MSPSjKHPqP5sRqf0llYKVIbOnLXX/lJmyQoMg+vingAOFjDIFPHSGfHCkIZ9RAxtFxqf
+	 UvQrf2H+XCXD9G0JrtUYfdvcMgNq7uF0e8yTZ6srzxTnmAyXuHRHmm0wESFj5ai2pscQf
+	 8h3p9Lsy0/g+0Z/F0KzTMdMVXVOA2fgaYKI3a6fxLtnMEhaVQaCHX7XYxge1zbFq+TDUJ
+	 nXcWJabXLDEs0fpt2NxPjni6Ux0vnPDRqgjlVbnn26jgf/NiQxw4KF/cYB9VoR19PtJc2
+	 u7/SOyPNqMQ4gHp68Vwnuzbnh1Vf4W0Qu+dMFMtzUC5IwgYkeTwoSObNZw/Z6x+Vicw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LtwbAcEf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18D3606A31C;
-	Sun, 29 Nov 2026 16:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18D3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79C0606A31C;
+	Sun, 29 Nov 2026 16:02:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79C0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=OMGRcWKh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=nxQOPs0mrD5tz3HY4UHxpWVIbZo2K9lFDyOoQ3W9oiM=; b=OMGRcWKhjXwrPqUnwbyfuAMyfp
-	igHVaD4EKRMv59+YQcoLvs+SrKw7nyM5vX4JTtHdh0di1vDXelQSwuF03h83khlPuY4z7oTwOWe6S
-	TaFu9JTb1bEigjfC19TBoMZOBwBD4AL+/K8FJrV7AHE/U/62BYSqArvSPd2f8NwKO+6M=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xXhLM-002AMp-Rx; Sun, 29 Nov 2026 17:01:36 +0100
-Date: Sun, 29 Nov 2026 17:01:36 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: David Yang <mmyangfl@gmail.com>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>, devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next v4 5/5] net: hix5hd2_gmac: Support fixed-link
-Message-ID: <ace68f64-afa3-4708-923e-5a64562e3359@lunn.ch>
-References: <20261126005524.4156940-1-mmyangfl@gmail.com>
- <20261126005524.4156940-6-mmyangfl@gmail.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LtwbAcEf
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CAAC62016CA;
+	Sun, 29 Nov 2026 17:02:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1795968175;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
+	b=LtwbAcEf6SrYBebAbBWxVf/mIkold4BR51pqPmiVx2OYr20p5dFZJR2aQOnzGollwXfGzQ
+	Ro6BzTf+B+W/Jxa96eK3+w9Nf32iDEKUDBq8R6gmwq8TdgLMGUeCbjpHdaG43VwsfzOq+l
+	tul7johXzA4nbVuOA0G9gBgwr8HlMiWDNAJG75Yug4GE/7zaeDxRwVPulODzBYGDKkaHOd
+	byfU2Rkae0Tkd/zfMWtKpBiP878+l6D+v71H6pMGLhoCdJiHLkvH88zNMakf97Gj7wrGFX
+	YO3nFhBd10RVWcoTzGXbec6YTRgBc7wWu26mQbAlOOS/KLIa7p9HbAvhfq4KIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1795968175;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
+	b=Z4BFFe+JzqjZFT06ySiAuxI0vNFoMGmiiNlY9r9J589//IDPbcVsW/OcpNwbVUBGPpg6GR
+	rhD2CXxyXsKIFXE6lg24TSW8jBhv892aIeACtB46IaGeQ+s7MEampbRTPB2y45xmLDSIeh
+	+LHilXKJfEmPdAEgtDEsCDgXjWJfeZRGHDo0WzbfxlNJFn8NETSspXoaaKEiqadjCL44Gg
+	DfCK2/+7GnnKDqtOCpRO7uW+K5TOON9DzMJ0e9/4mRlFnTvGuODIvNHUAX/VT7T6pYgX9g
+	jMfx91ri3JcK9BYOExBfvHFIaiDa4m6rMFvDEiLsIUq7V4dp1WNMIfp/HZVSXw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795968175; a=rsa-sha256;
+	cv=none;
+	b=R7MbbDU1SkRehX83Th0Zed3joX9rOWoyHloYhBYmKBacQxeOEqSx28CG7+3J0WLd+Fg0qg
+	zgKXJJVAH8yXwj9PoQPznvzRGa6w0a1vUGth3ShcBhnehQ2qda+/R/Qb16lR0o+WFEeK+i
+	vMUliMK/8RUTAlKqIMl0OgjO0RFVdUmtxWHN40PYPLhTkSNSaBg0Qb4Qp5Ic9jE/x3o0u4
+	2IF24b2YQ6Zw2oXDP6FZ//nuBom1nnK8S/YB/7tre2J7St/FUrr8yCSEjxrQHvVtTUlpqB
+	0dUwa0uLLwIuZHiPBGrr1UQqWFFLwoVPotCy6Y3sBwjIkiV0tIlGqta13dl+hw==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id B18991BF334; Sun, 29 Nov 2026 17:02:55 +0100 (CET)
+Date: Sun, 29 Nov 2026 17:02:55 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: Piyus Kedia <piyus@iiitd.ac.in>
+Cc: Robin van der Gracht <robin@protonic.nl>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Marc Kleine-Budde <mkl@pengutronix.de>, linux-can@vger.kernel.org,
+	netdev@vger.kernel.org, kernel@pengutronix.de,
+	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] can: j1939: reject an out-of-range data packet
+ offset
+Message-ID: <awxMr_bAtgqEwbrf@pengutronix.de>
+References: <20261124181757.638280-1-piyus@iiitd.ac.in>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,52 +94,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261126005524.4156940-6-mmyangfl@gmail.com>
+In-Reply-To: <20261124181757.638280-1-piyus@iiitd.ac.in>
 
-> @@ -1176,37 +1176,55 @@ static int hix5hd2_dev_probe(struct platform_device *pdev)
->  		hix5hd2_phy_reset(priv);
->  	}
->  
-> -	bus = devm_mdiobus_alloc(dev);
-> -	if (bus == NULL) {
-> -		ret = -ENOMEM;
-> +	priv->phy_node = of_parse_phandle(node, "phy-handle", 0);
-> +
-> +	/* In the case of a fixed PHY, the DT node associated
-> +	 * to the PHY is the Ethernet MAC DT node.
-> +	 */
-> +	if (!priv->phy_node && of_phy_is_fixed_link(node)) {
-> +		ret = of_phy_register_fixed_link(node);
-> +		if (ret < 0)
-> +			goto out_disable_clk;
-> +		priv->phy_node = of_node_get(node);
-> +	} else if (!priv->phy_node) {
-> +		netdev_err(ndev, "not find phy-handle\n");
-> +		ret = -EINVAL;
->  		goto out_disable_clk;
->  	}
->  
-> -	bus->priv = priv;
-> -	bus->name = "hix5hd2_mii_bus";
-> -	bus->read = hix5hd2_mdio_read;
-> -	bus->write = hix5hd2_mdio_write;
-> -	bus->parent = &pdev->dev;
-> -	snprintf(bus->id, MII_BUS_ID_SIZE, "%s-mii", dev_name(&pdev->dev));
-> -	priv->bus = bus;
-> -
-> +	bus = NULL;
->  	mdio_np = of_get_available_child_by_name(node, "mdio");
-> -	ret = of_mdiobus_register(bus, mdio_np ?: node);
-> +	if (mdio_np || (priv->phy_node != node &&
-> +			!of_phy_is_fixed_link(node))) {
-> +		bus = devm_mdiobus_alloc(dev);
+Hi Piyus,
 
-Fixed link and mdio are not mutually exclusive.
+On Thu, Nov 26, 2026 at 08:33:39PM +0530, Piyus Kedia wrote:
+> Reject an offset that is not below session->pkt.total, and look the
+> completed receive message up at offset 0 rather than at whatever window
+> the peer's last DPO named.
 
-If there is a fixed link, and no mdio node, you should bail out early
-and return EINVAL. The DT blob is invalid. But i would always expect
-to register the MDIO bus for all valid configurations.
+Thank you for the reproducer.
 
-   Andrew
+As far as I can see, the range check needs more changes in the session
+code. I would like to keep the fix for stable small.
+
+Could you send the NULL check in j1939_session_completed() as a separate
+patch for stable first? The range check for the DPO can follow as its
+own patch.
+
+For the stable patch, I would expect something like this (untested):
+
+        if (!session->transmission) {
+                se_skb = j1939_session_skb_get(session);
+                if (!se_skb) {
+                        if (net_ratelimit())
+                                netdev_warn(session->priv->ndev, "%s: 0x%p: no skb found for completed session\n",
+                                            __func__, session);
+                        session->err = EPROTO;
+                } else {
+                        /* distribute among j1939 receivers */
+                        j1939_sk_recv(session->priv, se_skb);
+                        consume_skb(se_skb);
+                }
+        }
+
+Other places in transport.c also set session->err without
+active_session_list_lock. As far as I can see, no lock is needed here.
+
+Please say in the commit message that this is only a mitigation. Then
+the review bots should not ask for the protocol checks in this patch.
+Something like this:
+
+  can: j1939: do not pass a NULL skb to the socket layer
+
+  Check for a NULL skb in j1939_session_completed() and end the session
+  with EPROTO, so that sockets reading the error queue get an RX abort.
+  Print a rate-limited warning, because a peer can cause the missing skb.
+
+  A peer can send an ETP DPO at or beyond the end of the message. When
+  the session completes after that, j1939_session_completed() finds no
+  skb and passes NULL to j1939_sk_recv(), which dereferences it.
+
+  This is only a mitigation, and it leaves the transport protocol alone
+  on purpose. The DPO is still not checked when it arrives, and no abort
+  frame is sent to the peer. These checks follow as a separate patch.
+
+  <how it was found and how you tested it>
+
+  Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+  Cc: stable@vger.kernel.org
+
+Several other people have sent fixes for the same crash.
+
+Please send CAN patches only to linux-can and the CAN maintainers, not
+to netdev.
+
+pw-bot: cr
+
+Regards,
+Oleksij
