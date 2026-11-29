@@ -1,87 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795919970;
-	b=37twMj0B2zN3vgZj/6HFtPS0yRUwOii921Dzzfa+SALBuCGwK6i0UCHNjYKrUXhCoJWv
-	 NZM3LrtpYWY23OD28Shdja5DBBXKspee769SXgMfeC70gKIhdnioVb6eAUl+AHzyXf6/D
-	 CcgWu9Uv6PSboJKPGrniweyjUqOAnvgk0ueva3FoshHiyw0PGnDU1/NMk1nzqx7sAMmir
-	 1h3dppj8VHvomkx3mxbP9IbEJveEs2ZDRpCCVymRrpAk16HGee/+u3FYP9wyb6oOYyxq3
-	 K1Hc3irRtE6ti22Ypn1vhHpIYGOmzh4gVC32idMFw6LfeWXxefol3xUiuQN2MsTas7Q==
+	t=1795920422;
+	b=1UPZMz8zh0XANodCS54mHweMELe5OIde73AMbERNzaAgWHLuuMDuYsiv/X2e2UQvw4DD
+	 gneVuznkxG8HhodCl6UFtSaEEJLtKnZFHZX9giiP+GtJ38i9pkbDuO2GkFrFN5de4pPDJ
+	 TQ7s+DuMg+zpxyMcZKSIVK2NBJ8G5wt59FblHT2eQ4SKJbYX28nmchPre9x8CL51wav8y
+	 lb6YvR7wB+0JCu2VuzKLR9bn/6UsectRhE+1+yN2vRnJHLNC9Ae8O5tz/p/weofK0deae
+	 qpE9MZDvoX3bIkPB9GQsoHIVn02t2ortrQ/OlSNd9fKbdB7+GGCnSW5f6ykaOKW0f8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795919970;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=f0ef1+cqNWec1X+h1MrMRJK91yBfRKw+I8gcpqcORqY=;
-	b=UP56xp49nx1FGJuL50S92fOwh1ErDtFp2ZncMot91XcXM7bs5A4EamjM8+FFYo7OOITj
-	 +Zj//+84tVBRj/BWJ9EnpTTLyakiXmV7noJDwvn6/9R+nqkB8sDoT/rBz8yFCohCpGKGa
-	 CVCu+hnZc/SdVkAyBZPKYWrSmMosZM6EyNwjgbMX3fkuES3tr4yAw/cY+8tJJsAVZXMgc
-	 dc8vAZKVU5ODRIJpJYk0C4P8HzRM4a2A4VdsBVfcjH6rJmPxFz6PLTOChkAwh90WAmpt+
-	 wGcGpwa640t8R6rpVGVGXBxwodmz3+rNRuISntvC3uFA9CkCvtCR2jDzPwt5Zq9zV7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795920422;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=GUshJKOWpO1iEeD494r9s1iokZQ/sBDLo85MqRjtqNE=;
+	b=f6uRRk8VqhJrnXoF8Qu4fYRUtpG8J567en8h4gcX7aB70u4lUC4MCH6QDrPwggBuJpTO
+	 o7Z8VM12k3SZBF75lKdyka8RKcFCse6GPV/aH1/cGIRc6np/XusC4kOqRz/EIs00ODCHW
+	 gZazEZ8bA9AHXgGrcWn4n0GRWDUdZgngtIVbiazuOxhxyT4iISPFKmtFn0fEaM31eDDT/
+	 +WgQ4KPNc0VMWNk3IEBNNunc6X7ks/1ESFcs3keZpM5VwRSK4hYEhJTP7OjdYp+zALhTT
+	 U+lr7h9wsS52Ddtm3+eluR8096xB2jOZMmTPvGTbyUmVDBVTz9cNi+MylH5d6Gs53XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=bWyPdH2s;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=jRCWl4XY;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E83A0606A323;
-	Sun, 29 Nov 2026 02:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83A0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HyWW5nTu;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763B5606A323
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 02:47:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 763B5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=bWyPdH2s;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=jRCWl4XY
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6AT2cjhX003114;
-	Sun, 29 Nov 2026 03:38:51 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id AC6C61203EC;
-	Sun, 29 Nov 2026 03:38:40 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1795919921; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f0ef1+cqNWec1X+h1MrMRJK91yBfRKw+I8gcpqcORqY=;
-	b=bWyPdH2sbKSqGDapcnGm5Xvc63jsC8xASTmlTp+S0XZdNAuXL3nRp6zuoj2HbH6zaLo56q
-	C9Ejh+Tc82Yry3Aw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1795919921; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f0ef1+cqNWec1X+h1MrMRJK91yBfRKw+I8gcpqcORqY=;
-	b=jRCWl4XY6HIbLqbRvfPx398l1LJg0UmTeYRQQ0setPdBbH7UsSJ+c8f7I/rSaLI7YS/N9k
-	s/XESdwJYlhY2k/T9C4M9wppWcY4ZYkF2tM5J8dVVj9Jr3F1nbCVnBAN2X1d4qU3ZLuQyl
-	FEa/3ZdyUUxXN42VD2JImIdE0wy32V2bmaxchFMu+rmp0zO6EFAARzF1z1Oi6GdV6A8/hO
-	qR3Dk4AK3OUvK1eW7aN2meduHHPoVqnkZaIr0Bj4IuK9AiFrclUfnDgWvdCMh7Xs8zlstA
-	HDECyrJ5Wbos2U/uAH7dWH+IZ0pLfoG7XLl+FcF5Jblt/xPUg//DTAy7mZsWvQ==
-Date: Sun, 29 Nov 2026 03:38:40 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        Shuah Khan
- <shuah@kernel.org>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        Hangbin Liu <liuhangbin@kylinos.cn>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer
- <andrea@common-net.org>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next v5 0/5] seg6: add End.X PSP flavor support and
- selftests
-Message-Id: <20261129033840.46dc8c08c460a5d9914ee56f@uniroma2.it>
-In-Reply-To: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
-References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HyWW5nTu
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b45655b428so8490151a91.0
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 18:47:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795920422; x=1796525222; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GUshJKOWpO1iEeD494r9s1iokZQ/sBDLo85MqRjtqNE=;
+        b=HyWW5nTukwTVwvuE9OllarfxPScUm+svdNPhyC/1fEx/2kwr35MiXoknvrPlJZkGow
+         KETnkjO6X4xoYnZJsxJzeXa1zM0yWEaR17JmqGPg95VUU3T1nAXkSPSBuKgLk20wG24V
+         Kik72THCJA29TsPg6pKLpxUJYJWEpZjxqRkn+9eUSjnriCREr75wh9WgNhCqOntor5cv
+         Z+kdG5/TG/x7MWPM79+Qam5y0NSYYWP0O9A8i5bWIVIgXPCXCbUwW/W+uGMsHr1pjqWZ
+         0CN+nzN62yxUHT5zV6xSQDEZCpQ+wpqnLF0RhDPBENUD8XTEGrDrqXRYCONyCKH1w6lE
+         m2pQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795920422; x=1796525222;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GUshJKOWpO1iEeD494r9s1iokZQ/sBDLo85MqRjtqNE=;
+        b=ApWrbsV/FFvIfbTDNCTorzwosRCp1dcukcIKLc6o6lJYOhm3+jQSadneHK6IibFzZH
+         +m3hSU0ODd8A56HnYvENdMcT/L+1sGErcIzij0Iw+yLdGq5rnr9l/IcplrCaE0AscxmF
+         ywCIAmI6tqQciYwj4sT/gcGaQ9FJzEWGa1alNi4NGHv+7OzuqylZS57QK7zmQ+BfqHrD
+         cwnjlmwulVEjJLWPs5D9AyPSMhYLVLl9GUtT50Ca2oenM9Vpq6psqZKrJnRSkYMG8z5g
+         1lRPzqwkfLLuuUrRtfzOqaxsuDKThMwAfoR9Q83lW1L7ntHd9Wc4S2uJdByVTXt268oD
+         5c5A==
+X-Forwarded-Encrypted: i=1; AL+hErEXtn57eFpbdfCbtE8w6L5247gDIrJtAHXvJ2so/W6chPuRakKNps0hPDgbSpm6pbqAo8W8ot8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2iFaRJVyJ8ELkAwenqsuE7xrDi2HFmShXYGbdUVKW2PSRST66
+	UQoiaa7wkFwjlAIsg+9v4rQV3tHHB/QUZoB6mQAyTcO4SiRM6Ggm+g06kWKYA+pDq71LrZA3K4H
+	A6+hnGXERURJ7G8NKhV/KiV85BmQzXA==
+X-Received: from pjo6.prod.google.com ([2002:a17:90b:5666:b0:3b3:e838:829d])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:5543:b0:3b0:a1af:e4fa with SMTP id 98e67ed59e1d1-3b41c9e4290mr30147594a91.24.1795920421657;
+ Sat, 28 Nov 2026 18:47:01 -0800 (PST)
+Date: Sun, 29 Nov 2026 02:47:01 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,40 +76,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261129024701.277838-1-zhenwenliang@google.com>
+Subject: [PATCH net] net/rds: use wq_has_sleeper() in rds_ib_ring_free()
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Allison Henderson <achender@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 26 Nov 2026 14:27:22 +0800
-Hangbin Liu <hangbin.liu@linux.dev> wrote:
+rds_ib_ring_free() returns slots to a work ring with atomic_add() and
+then checks waitqueue_active() on rds_ib_ring_empty_wait to decide
+whether anyone needs waking. atomic_add() carries no ordering and
+waitqueue_active() is a plain load, so nothing orders the counter update
+before the wait queue read. The waiter does the mirror image:
+rds_ib_conn_path_shutdown() adds itself to rds_ib_ring_empty_wait in
+wait_event_timeout(), which sets the task state with a full barrier, and
+then checks, among other conditions, whether the receive ring is empty.
+That is the store-buffering pattern described above waitqueue_active()
+in include/linux/wait.h: the waker can observe an empty wait queue while
+the waiter still observes the ring as not empty, and no wakeup is
+issued, so connection shutdown in rds_ib_conn_path_shutdown() stalls: on
+kernels with commit 16f48efaeb69 ("net/rds: Don't sleep inside
+rds_ib_conn_path_shutdown") or its stable backports, the waiter wakes
+after at most about 1 s; on kernels without it, it waits until the next
+wakeup.
 
-> This series adds End.X PSP flavor handling in seg6local and extends the
-> SRv6 selftests to cover it.
->
-> Patch 1 splits the final forwarding step out of end_flv8986_core() so
-> RFC8986 flavor logic can be reused outside the End path.
->
-> Patch 2 uses that to add End.X PSP support through the same
-> end_flv8986_core() path.
->
-> Patches 3-4 refactor the PSP selftest setup/cleanup so flavor tests can
-> be added more cleanly.
->
-> Patch 5 adds End.X PSP connectivity coverage and updates the selftest
-> policy parser to accept an explicit action field.
->
-> The goal is to make End.X PSP behavior consistent with End PSP, while
-> keeping the selftest structure easier to extend for later flavors.
->
-> Run all srv6 selftests on debug kernel. All passed without error.
->
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> [snip]
+Use wq_has_sleeper(), which is waitqueue_active() preceded by the
+required full barrier, as was done for the same pattern in
+commit d4f484661961 ("net/rds: use wq_has_sleeper() in
+rds_cong_map_updated()") and commit 6d0c8b707391 ("net/rds: use
+wq_has_sleeper() in release_in_xmit()"); commit 17c4476dbb9c ("net/rds:
+use clear_bit_unlock() in release_refill()") also switched to
+wq_has_sleeper().
 
-Hi Hangbin,
+The outcome is allowed by the Linux kernel memory model for a litmus
+test derived from the code, and by the AArch64 and PPC models for a
+litmus test of the same pattern. With smp_mb() added before the wait
+queue check, where wq_has_sleeper() places it, herd7 forbids it (LKMM,
+AArch64 and PPC models).
 
-thanks for the v5. I'm looking at the whole series and I will follow up.
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-Ciao,
-Andrea
+Compile-tested with clang on arm64 and x86-64 with W=1, and checked that
+the barrier is emitted between the atomic_add() and the wait queue load
+in arm64 object code; not runtime-tested.
+
+Fixes: f528efe276ec ("RDS/IB: Ring-handling code.")
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+ net/rds/ib_ring.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/rds/ib_ring.c b/net/rds/ib_ring.c
+index 006b2e441418..4bbd3426b724 100644
+--- a/net/rds/ib_ring.c
++++ b/net/rds/ib_ring.c
+@@ -120,7 +120,7 @@ void rds_ib_ring_free(struct rds_ib_work_ring *ring, u32 val)
+ 	atomic_add(val, &ring->w_free_ctr);
+ 
+ 	if (__rds_ib_ring_empty(ring) &&
+-	    waitqueue_active(&rds_ib_ring_empty_wait))
++	    wq_has_sleeper(&rds_ib_ring_empty_wait))
+ 		wake_up(&rds_ib_ring_empty_wait);
+ }
+ 
+-- 
+2.56.1.839.g22a8290db9-goog
+
