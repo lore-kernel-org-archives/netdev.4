@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795931864;
-	b=Z+/FVmoKYlKtQFo3UjXnCImjNRd9HwAJnyK1/9I21vESFNxUTYVrD+f0l4lcLh2OQiMB
-	 +xx370LMmg81uNFneFYBth/e50nHgQLztj+0rSbJC/4YKeB0qW0+w96V+r1eDx20N8+MT
-	 upRadBFBlheybIBeQUZI5Hs0BdG88ngBcBU5sHFBk1SUK7hH0IoBor3mKOvi8JHdCHPrn
-	 LA4UHLEvIBycOkLxwnp/UY/qBArwD25gtwl2k6QAzMjXy9fph1GE3TmNbDVfrTNd2f9bA
-	 8VvH8Kc3iQv+Sh/h+LRBEqQwNKcOOjUBRBymvQH5kAt2E4T1uC1oZ1cg0iF4yhtU2BA==
+	t=1795931995;
+	b=jPvi/Oxt7jeZRmKEER628aSMqySTCKSswQVZ9NL/voeemiZCFRoLiaSgkZjlLiY7505H
+	 awnXJ59xbZMgd7G3HT1N4uZsgFXVCM1kMyqI9zg5UjetUKjaD2MRrONu1MIcCIi0peG0k
+	 d7CW3Q/I9SDCJ5haDf0vGB1ZDThmECeOOxbapZtLOB8Q5sJZ0S5W69rmVncbf+XLQashL
+	 tdN4EnbKXzq9bhoza/8Cs+qRVVK3q11bMg8PtQrOuhzGJdFhBPSEefjg0b7kpOhT3OGU2
+	 YHSXKIcCx/9xgZV5iAuvXPqa2O5/pS6chIa3ErXMWlageFF45EPkXt/XmcghFA2q/3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795931864;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=v9b8cGzI1ntiCtO1Hcyll140tPvmbF+VPoWMFHTZMAc=;
-	b=VQlaZCkOH1oK0UPi//2OHW1xaE+yjULMmH4rB62ikonzyhdSCyS0X24VQ8BrQgXcgDlu
-	 o9bOqNqqzs7m25sswjIyVXZKCbtu2s/JJsUcgiRcFGxnjeCQ1KnQUMj9nMIT0V0lBW5ty
-	 LyGO1DZRsJ6YnrCVNneFg+H0Fo1DQXaXS36OOnjA6ilPgQnj5yuNnPKIPM+eJXm81gXll
-	 SHYlYnWhxIml+/fUbaQgb2/628u1VPJB4EGaSqZeOyQqImGmUPbaQcwaeznLD9aiBjhDK
-	 exRocJsSAJGmtvNjZAjCeYosCwmy3Usdz4mu2rnON8JKTKSnBN4tKkHwOj54rBYVeFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795931995;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=99io8xY6rV1J5elAUzJ6j1vYnMzCyCPpdAyB0uvB/fM=;
+	b=r8eJYzdF5iv1jWP9VYt1wpP+F94LlB/7IZZQZ31u7S/UK3fLHngiInlu4PbYf4J/8Kt6
+	 tMWTEjHUBDmoPHeys89oVMU+LiYybkW7J3XYNogkhjQJWicy04Cgl+i9fdYCN7Rv95c0N
+	 SI7mXpgRE+DEXpqGaEM6WG79L1u6ZQIkDkP4s2UOfBZOyoWvzbELz5puBL5WqBCpXloGk
+	 sU9XDI2v8Vcdvh7pXQLTj8obmhDcdbslbNYGUa9c70r8kVxeEwDtmDSqp2j+VXgeFfCFB
+	 exqmr9yyAwIBnRFWaA+c+ZYCLjl+KkclTq+vRVynTozXx90u+bvBSwg0gbZd39Sbyiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oNHgD/R+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=PIgh1rR9;
+	arc=none smtp.remote-ip=185.70.43.20
+Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F97606A31C;
-	Sun, 29 Nov 2026 05:57:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E516606A325
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 05:59:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E516606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNHgD/R+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51E841F00896;
-	Sun, 29 Nov 2026 05:57:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795931864;
-	bh=v9b8cGzI1ntiCtO1Hcyll140tPvmbF+VPoWMFHTZMAc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oNHgD/R+MiMpNqZmzGwOynVO2ZqJHdSrQi3aFbZesTls0ciHVeW4Fxd/n9Offmn21
-	 U438h16hXHgCJnlbVjygc9apIUmzVfjpVdbgisAzzclA9dB2OBX/lJUMFL2AZo8pC3
-	 tAsnrSbv4/ROE+BMBNfuQajRxLH/soKAq4TQDVjKJxJ54f71DCa1hoqcJ+8+Q/Kd+a
-	 XFGf0X/DzU+nzGgf1llOHFIKy9s51sePrP2NdBjbl6OSDxdxazPfSFMf0SgFUnhson
-	 p3/wEhN/9saANhL4nEO6mJEUUJQ11OuqLAkrCNE4xCvUhfgM/yC6xJIB3MEU5nQAiD
-	 zCnYvaUWrECPA==
-Subject: Re: [PATCH ipsec] xfrm: policy: avoid an undefined shift when testing
- the auth algorithm
-From: netdev-bot+sashiko@kernel.org
-To: opensource@andrii.net
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
- syzkaller@googlegroups.com
-Date: Sun, 29 Nov 2026 05:57:42 +0000
-Message-ID: <179593186284.3146.17226586054560246501@kernel.org>
-In-Reply-To: <928a3d63-eb17-4192-8952-a9a74a89c5f9@mid.andrii.net>
-References: <928a3d63-eb17-4192-8952-a9a74a89c5f9@mid.andrii.net>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=PIgh1rR9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1795931991; x=1796191191;
+	bh=99io8xY6rV1J5elAUzJ6j1vYnMzCyCPpdAyB0uvB/fM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=PIgh1rR9JLByh+wzTfoEbTtoeLJM+fSLwiqziQ4TtWUlCCAXn+daMo0SiykOvcaZE
+	 leh0VjmCMct+qFxwQvEkv3vlCfFOYUT57CrqG/HX70xO01mzNKsuvh9aVzSswENzJW
+	 HokfnGLl+X+hvvnyHdirycgSw8ga5VWa8BFa9yqv3sdu9e8mntM6z+yEfGL/GC6LTH
+	 ai3ODdtX1GNQbX2N7uHsj0wvbCgwPK/xogn2f4uMZ/d3D1lQP7LCW1Q3R44J40bGjg
+	 kWNsWF7wHJ5TFYBOErqxfvqDoxepcc0ejKu2ANtbtkWIB4xwjnkQw2VJ1Lz1jxPbym
+	 mju0SUETMch3A==
+Date: Sun, 29 Nov 2026 05:59:44 +0000
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, bpf@vger.kernel.org, Jaeyeong Lee <lee@jaeyeong.cc>, stable@vger.kernel.org
+Subject: [PATCH net] ice: fix XDP ring leaks on setup failures
+Message-ID: <20261129055937.273668-1-lee@jaeyeong.cc>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: fe1d52c2572d6f1f6da8ffbf59988030f079f048
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,100 +61,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+When the ring statistics allocation fails, the XDP ring has not yet
+been published in vsi->xdp_rings. ice_free_tx_ring() only releases
+the resources owned by the ring, not the ring allocation itself, so
+the ring is leaked.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+If ice_setup_tx_ring() fails, it leaves desc NULL. The unwind loop
+consequently skips that ring and leaks its ring statistics. The caller
+releases the ring allocation, but not the statistics allocation.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Free an unpublished ring directly when statistics allocation fails.
+Unwind every published ring regardless of whether descriptor
+allocation completed so that both fully and partially initialized
+rings release their resources.
 
-- [Medium] On x86 and arm64, this patch changes which inbound digest_null
-  SAs pass the policy template check, and the commit message does not…
+Fixes: 288ecf491b16 ("ice: Accumulate ring statistics over reset")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+---
+ drivers/net/ethernet/intel/ice/ice_main.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethern=
+et/intel/ice/ice_main.c
+index 47c6798c9..522492d58 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -2542,7 +2542,7 @@ static int ice_xdp_alloc_setup_rings(struct ice_vsi *=
+vsi)
+=20
+ =09=09ring_stats =3D kzalloc_obj(*ring_stats);
+ =09=09if (!ring_stats) {
+-=09=09=09ice_free_tx_ring(xdp_ring);
++=09=09=09kfree(xdp_ring);
+ =09=09=09goto free_xdp_rings;
+ =09=09}
+=20
+@@ -2568,7 +2568,7 @@ static int ice_xdp_alloc_setup_rings(struct ice_vsi *=
+vsi)
+=20
+ free_xdp_rings:
+ =09for (; i >=3D 0; i--) {
+-=09=09if (vsi->xdp_rings[i] && vsi->xdp_rings[i]->desc) {
++=09=09if (vsi->xdp_rings[i]) {
+ =09=09=09kfree_rcu(vsi->xdp_rings[i]->ring_stats, rcu);
+ =09=09=09vsi->xdp_rings[i]->ring_stats =3D NULL;
+ =09=09=09ice_free_tx_ring(vsi->xdp_rings[i]);
+--=20
+2.43.0
 
-xfrm: policy: avoid an undefined shift when testing the auth algorithm
 
-This commit adds a range check to xfrm_state_ok() before the template's
-32-bit aalgos mask is shifted by x->props.aalgo. With the check,
-digest_null's ID (SADB_X_AALG_NULL, 251) no longer triggers a UBSAN
-shift-out-of-bounds report. An auth algorithm ID that does not fit in the
-mask is now treated as not set.
-
-> diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-> index d2e938d4db9aa..b980d915a24a6 100644
-> --- a/net/xfrm/xfrm_policy.c
-> +++ b/net/xfrm/xfrm_policy.c
-> @@ -3396,7 +3396,9 @@ xfrm_state_ok(const struct xfrm_tmpl *tmpl, const struct xfrm_state *x,
->  		(x->id.spi == tmpl->id.spi || !tmpl->id.spi) &&
->  		(x->props.reqid == tmpl->reqid || !tmpl->reqid) &&
->  		x->props.mode == tmpl->mode &&
-> -		(tmpl->allalgs || (tmpl->aalgos & (1<<x->props.aalgo)) ||
-> +		(tmpl->allalgs ||
-> +		 (x->props.aalgo < BITS_PER_TYPE(tmpl->aalgos) &&
-> +		  (tmpl->aalgos & (1U << x->props.aalgo))) ||
-
-[Severity: Medium]
-On x86 and arm64, does this change which inbound digest_null SAs pass the
-template check?
-
-Take a template installed through XFRM_MSG_NEWPOLICY with aalgos set to
-0xffffffff and a restricted ealgos or calgos. copy_templates() in
-net/xfrm/xfrm_user.c sets allalgs only when all three masks are ~0:
-
-    t->allalgs = !~(t->aalgos & t->ealgos & t->calgos);
-
-In that case allalgs is 0. For AH/ESP/COMP the aalgos clause then decides
-the result.
-
-Before this patch, 1<<251 was a hardware shift. x86 SHL and arm64 LSL take
-the count modulo 32, so the code tested bit 27. That bit is set in ~0, so
-the digest_null SA matched.
-
-With the new guard, x->props.aalgo < BITS_PER_TYPE(tmpl->aalgos) is false.
-The clause is then false even though the template allows every auth
-algorithm. xfrm_policy_ok() finds no matching template, and the inbound
-packets are dropped as XfrmInTmplMismatch:
-
-xfrm_policy_ok() {
-    ...
-	if (xfrm_state_ok(tmpl, sp->xvec[idx], family, if_id))
-		return ++idx;
-    ...
-}
-
-The output path doesn't look at aalgos or allalgs. The same policy would
-still send with the digest_null SA but refuse its inbound packets.
-
-After this change, no aalgos value can admit digest_null unless all three
-masks are ~0. Could tmpl->aalgos == ~0U also be treated as allowing any
-aalgo? That would still avoid the out-of-range shift and would keep the
-"all auth algorithms" meaning.
-
-The commit message says only that an out-of-range ID is treated "as not
-set". The note about this behaviour change sits below the --- line, so it
-won't reach git history:
-
-  Until now the result for ID 251 depended on the CPU: x86 and arm64
-  mask the shift count and test bit 27; 32-bit ARM, PowerPC and s390
-  give 0, which this patch makes the rule everywhere.
-
-The same section also says:
-
-  No functional change is intended beyond the UBSAN report
-
-That doesn't match the x86/arm64 behaviour described above. Since the
-Fixes: tag makes an automatic stable backport likely, could the commit
-message itself state the behaviour change, whichever semantic is chosen?
-
->  		 !(xfrm_id_proto_match(tmpl->id.proto, IPSEC_PROTO_ANY))) &&
->  		!(x->props.mode != XFRM_MODE_TRANSPORT &&
->  		  xfrm_state_addr_cmp(tmpl, x, family)) &&
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/928a3d63-eb17-4192-8952-a9a74a89c5f9%40mid.andrii.net
