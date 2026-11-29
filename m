@@ -1,144 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929397;
-	b=0b4A9IdFcHdGUPOuajD/rltu0WqfYRA6JzRxJacwcp9yX/JRTF91nzm35Wd7Sfap6IuE
-	 pk13LRX8uEWKW4frGVDPtTXDqdFRsQO4ZLGVbKz2I18QC60VXqgaxIqnj3RoWdv0basy5
-	 QOyHx3sbCPa+Vp7LOmHk3dbQwHo6iX+ePKaJmvYmYFF9H0csI5WN2CQiwg9wqQGG95xEf
-	 ZOtEgj5ZlEzi0IHerfN/uHR6G8Joy9atU0z+BPj4TxgwDPyKKo9N1aNmfbodW/knc6luQ
-	 ShkBFInEQH9HISIdLA3zGph1I4SC+qMPVzVJOCJam04tOlp+fa4LycnJc+ad5sYjIFQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929397;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-	b=IS6fCCbcFt1aTuUj7MAvE+DAOGa3TD6cg0ria7HF4XH1skjBhxkB79utxmwOx7LjVwlG
-	 hkTmS27VczIfptHQj8Jwt0ORddtzt/DAKchaiO99ux5VMgBsZbWG0LxqH3zUcAe3V8pS3
-	 1QuORWvZTEwqfewFtoOiCs6Z05EawnSQLI6Ddm81BBFCQNcWO/kFMV4X2Ylh7FFGvoEl2
-	 uxEfm+i7SQGTkVQm60jM/IAYuccSQLArmnQMqfHPWe4m6T0MBoXD6EvOWWgPUaimkzEdD
-	 FiReCKuKll02Ctqqt3onHQnxbyu4t1zSmVpF5pjAE+b4W5w0Uo2Nd0W2JfdGJYrOvIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mGWt0Be+;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795930487;
+	b=UXPx3+XJGElk87g9/W3LvkMlg+KGGd0y9PIP/7tbbKsavQCK7KTSlnFqFKkhDPFEp3wK
+	 A16ZOnSbYOu7A4c4o6Paqab7ZmqSIwglHPMzENpUPRC/eKll/MmdYfvKlvNGewwCDppxK
+	 KToDFGMYoWD7piRICZtt9OqnC+w9nS2V6+lMgFubteZ7fiLGujVuBtQued/9QtssAtcsL
+	 DHrHhHDEF7Ci7yUAgJmWO01HPqxQYqrrecs6D1Qr32ndY3E2cTrMLCSIfSJktX2LrWJzE
+	 d4U6BP4uFp/MFZavF39ornP7OOUVvnjHf+6krvNPF9tqZZQf56R1AJrkga//cWId2FQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930487;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=zhmsLx3ELl1jXdwQrUgW8IhLQUJ7F0Ifm3K7uvCWWDo=;
+	b=GozMy5m7cjWFzGbxm4fX9ljon6d3iR7vrLF9/6PF53cApGDtbhd7IPxArl2JUendLAQx
+	 4H+qlIRrOn2Mq0T4vnu+/agSdiLo4SnKswnGYgpM4Kyk0+U1y0JI+ieVCJIiym4sfhwpL
+	 /QKkOTL/Ac3HNYWGBdACXerFhWIgXXPsTQZKDXNEwTRqDVmt/lrsmZL/bI+IsJMEwHMsx
+	 RekLRGrTZYhVs0ZQEDHmmy5U04fx5xDE6OeodMHIDw+Pr7WF2W1WxKOS/6LzM+Nzzfk8k
+	 y3SpHPYAz1i9pRT37j5p1mdmFMAdKJYEds5c38cr7PxbmO47Y0n4WlOtdF2v1mYu6ZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=OGMmI2cG;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=eST1PmVI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D0C4606A325
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 05:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D0C4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAA4606A323;
+	Sun, 29 Nov 2026 05:34:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAA4606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mGWt0Be+
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4fb5d96b3so141950987b3.1
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 21:16:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=OGMmI2cG;
+	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=eST1PmVI
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6AT4KHT42057448;
+	Sat, 28 Nov 2026 23:34:06 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=zhmsLx3ELl1jXdwQrUgW8IhLQUJ7F0Ifm3K7uvCWW
+	Do=; b=OGMmI2cG1fk0AVUfU4ILbFJd9mO89uwRP31TDorMAkxjNRyUfeymNd9g7
+	JOgm1nwPdGfS1K3uk4cTgErxyWN7NJgJOlKD6MtbDEoGlQENpzUrxoGSHUXZLdCC
+	I+Q2/nzYWFE2lAS2YLpseDmgIOl2c9uhHL0E26MFGrzQ6e0Xd90mMtliDnUbUNO6
+	vrsQm8E84gCzctYAdte9pgkEkad3kfDePMWD0W115vILqznavdA/2wpotkhlAbho
+	jJti7YJQ2bNtIBx6kaR1t/H6k7MpDl7CAGScc6PDaGz2PMygl8OINxAlhNlflSkv
+	9Qf8ixJoqXYz/l/73/GOjcEQni5kg==
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011025.outbound.protection.outlook.com [40.93.194.25])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4j7rrhbb05-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sat, 28 Nov 2026 23:34:06 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b9NB0Mx4qoPflXqpXrEucInwZMkh14Aon5p7ZJ8ROdGNa9qvhOxJFK+VqhstV5hN1jTF79GV9HltjtPHEjCk1F3E4s0jgnZD4JEHlrplUBBj0lxzIuCHtLGBjV/s9E8y0nAVcSuFBR60uj4p52//sbzPM54iXfYMeCfbvtiR+sMMVf0amKrpQT8g/vBcN1UxjILXrr8JhRjcwcXgJgw35m/A6tF5lW/507sm9pqNeLS0Muw2EULD3czjNDuGvpcVIxk+1ymMLwcHUcdIq1NchhElDCiFgiy+iyAT1W+p8hn2Ix8GLW7RaEa2WH6sohQCi7c5enimjbHtNbIbITLQlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zhmsLx3ELl1jXdwQrUgW8IhLQUJ7F0Ifm3K7uvCWWDo=;
+ b=VVYoaViLqKsEOn/YVqwqdqRvunACrBkxdUzlrnCfd6wS04o86Io79LMlNSUlryuRRPD0DVI5z5Kch8HpIHAcJcK4HSBQR6aNOlgKbDCpvyzmJbL7MJ3wLZ1W5/05kU/sC81Hmmpori5iVb36cR8BSB6p4ByV9+FLOtj0y3vbNweOUiCB0SyzmnXR0Lv8sNXHa0tzq/bXlQSJ/Xv2mMnBvduaWiMgg3TmgRoToe0Dg1Qqm40n+CqYwuSPD0KRxbCTOUKTMTJe9v6k7OUO6BDfqc1Y7o95DhuicYBaeIJGPbeRp2nb73srcIwacygA4R466jD9rdpfwQMHTaCpz8FFtQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.194) smtp.rcpttodomain=se.com smtp.mailfrom=ti.com; dmarc=pass
+ (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
+ (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795929395; x=1796534195; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-        b=mGWt0Be+ah338qt/qOVZAmCzV4dx2CZtYtMAP0/Uvp1F5hgWzVtZD/24mjrYMKWGMb
-         6Sh3zILXEm75LJkwU0pfA2RGfqWCJMe30lW2adRCY6ep/F3K+aeMb0B6FROX/wZoTqMm
-         mwLL8ITpuALmwjpmFfwuBRSO85rSb8VEV/quI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929395; x=1796534195;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-        b=IZ5SkFoMf0P1eeM1qTUyTrXWYj2jYQAJ/Mt7uSFBCjtb09QA67I7e4Yf8a6HfqvD4z
-         2aUeeK54z8CKXdjulHvJM9Z8i58WIocSkvhhMuKR25SqFzpShJVXhE1Gi9wGFGxLx99U
-         UcpDlfa1YIWt0QgdsEakHOTBNhvt5gD21KoKLaPwgpayIABGWxmLqJYkxVYvZ4bAyyYM
-         p679b16eTUq/VhIq+vfaIL5xdeQN8koW0lMWuZYY99msUJE1Fe91d7t+2jYMFfZs/h0J
-         RMfkHCFwarmhZTMAHoL4JtUhdIi+7ZbN6iO8UZKl6RfH2n46azgvMdT3LtWWoVCBPOpE
-         DsFQ==
-X-Forwarded-Encrypted: i=1; AL+hErF1zveMQf4feZskovnoN7/MgHK8Bc5QetswwkCWEK4OgNn4+2vT8WDXlPUa2VKlhgKgMNnjqcM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85ZeaHQP2+zFPb+DmnTnesJS+dVucUyj0DZS6ONtBV+IwPtF8i
-	fg9HupeYA2K9HvmSRgRitEx41I/p7/SOV7D1dbMoANrp5agwTP1wCZf2Wbz9H0abKoM=
-X-Gm-Gg: AZFdTZd7VdUqwJyXe6Fl0cxAz6mwmOQtb48FpyqrJNt2z0oXXpvTqQZVGF+9fr5OqzP
-	S0fj5c+d+NhT8D9zhm2Vtwt+1ajAomGpYFqVR6d/JB2jW2m3uYDpeE9370J74M7nbEo+SPjxdsR
-	h1k1hvjYJQR+fPqwdIxlcl14CYfv3HCLrMF+HJpms5IFK+bQF8ysVamJMZTRm2Ks2vl+DLL6scB
-	SV/FlosSXUIGu3n2OwObsd62W0Y45Zj7q1a5Bjg42DN3BgyYdzy4lQPew1IKoxMb1BlYWtjOa57
-	eK/MYSGusiYrBLBPBrukuqhsla0+hKcz2vr1sJnL42gZ20lJg5SfIOdN3EiA85KKQCc5nvQdOJ8
-	IW+cXNhXqoGacv7rEq0pjOfbzkoxriUBLrGU/OU/w07to70d9SYbByZLXnZOe3rWHAKngYEwtc/
-	2uvVYAdDvPOBOIRhW6HIpcStih6Y+6PA7gBKTEU5+qQ4Y5L0PwHucDB66CJaWqGMGTPl1DLvn+P
-	+DBB6kBBKXf2kCylOfirprFqgymyqiZTlFYghcoU5AB6U0CZ+jVIyfm5aIj9vKh+qBaeAbb34Vr
-	SRD2b6uI+Fcn4ds3cMixpIWBCLCw9wZkaBMXYoJ8TRefqkIHmX6pPafqZ6mXI/pZTZd3AXbHx66
-	2FlJHoS7Bqd1nYEcLabpU+EukfxXDMWBNMAyOj+wRYNmy2u9YpeDNuEOEVIaGUxj7v8fQf1GK1g
-	d2edM9cOGaa/7m5MnS3lYYVeBpqmnqz8AKMLUwIRpssrJj8b6bz55oInEjIkqhF80IT16sY0cme
-	CtMF6xYjy/5bO5GnQ6JKAQ=
-X-Received: by 2002:a05:690c:9986:b0:8b4:c8f1:666f with SMTP id 00721157ae682-8b52047a8a1mr106267807b3.17.1795929395170;
-        Sat, 28 Nov 2026 21:16:35 -0800 (PST)
-Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm114089737b3.37.2026.11.28.21.16.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:16:33 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:16:29 -0800
-From: Chris Down <chris@chrisdown.name>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Suren Baghdasaryan <surenb@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <roman.gushchin@linux.dev>, Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org,
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org,
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>,
-	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org, Niklas Schnelle <schnelle@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev,
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev,
-	linux-um@lists.infradead.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
-	for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
-Message-ID: <awu1LR649K_1PMrJ@chrisdown.name>
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zhmsLx3ELl1jXdwQrUgW8IhLQUJ7F0Ifm3K7uvCWWDo=;
+ b=eST1PmVICVVH1Crfp9aOZTsqIYbXSE16SlTgmREDokilbc1lQ2YyIpgps0Dg0HYZCyaoYIWCoyTHJj45qWYrdzudAdWpLqnLXzetRDhQQWkPQjofRjt+dPce3NUfNqvJLTtSmpHlFCqHPjWgCfrs0OzC/4VOGDwARWHtkg0+v+I=
+Received: from SJ0P220CA0014.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:41b::22)
+ by AT6PR10MB567615.namprd10.prod.outlook.com (2603:10b6:170:115::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sun, 29 Nov
+ 2026 05:34:04 +0000
+Received: from MWH0EPF000D894C.namprd05.prod.outlook.com
+ (2603:10b6:a03:41b:cafe::9b) by SJ0P220CA0014.outlook.office365.com
+ (2603:10b6:a03:41b::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
+ 29 Nov 2026 05:34:03 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ MWH0EPF000D894C.mail.protection.outlook.com (10.167.249.212) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 05:34:01 +0000
+Received: from DFLE207.ent.ti.com (10.64.6.65) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Sat, 28 Nov
+ 2026 23:33:20 -0600
+Received: from DFLE211.ent.ti.com (10.64.6.69) by DFLE207.ent.ti.com
+ (10.64.6.65) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Sat, 28 Nov
+ 2026 23:33:20 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE211.ent.ti.com
+ (10.64.6.69) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Sat, 28 Nov 2026 23:33:20 -0600
+Received: from [10.249.128.25] ([10.249.128.25])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6AT5XEEa2728849;
+	Sat, 28 Nov 2026 23:33:15 -0600
+Message-ID: <9310fca5-5153-4edb-afd9-aef25577861b@ti.com>
+Date: Sun, 29 Nov 2026 11:03:13 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -148,38 +133,178 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net: ethernet: ti: davinci_mdio: enable MDIO
+ manual mode for AM62PX
+To: Bo Mellberg <bo.mellberg@se.com>, paul.louvel <paul.louvel@bootlin.com>
+CC: Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "Ravi
+ Gunasekaran" <r-gunasekaran@ti.com>,
+        Thomas Petazzoni
+	<thomas.petazzoni@bootlin.com>,
+        "linux-omap@vger.kernel.org"
+	<linux-omap@vger.kernel.org>,
+        "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>,
+        Pascal EBERHARD <pascal.eberhard@se.com>, "srk@ti.com" <srk@ti.com>,
+        Vignesh Raghavendra <vigneshr@ti.com>, <s-vadapalli@ti.com>
+References: <20261125-am62p-mdio-bitbang-v1-1-aebf1f5fa3fc@bootlin.com>
+ <DN57K7KTZK8P.1M20MF8V8E3U7@bootlin.com>
+ <8efc9453-bb4f-46f7-94c5-a3215b287f84@ti.com>
+ <DN5VDKIB939X.2SRX526HPDGH1@bootlin.com>
+ <GVXPR04MB109957D2343DA52563D3EDF269A412@GVXPR04MB10995.eurprd04.prod.outlook.com>
+Content-Language: en-US
+From: Siddharth Vadapalli <s-vadapalli@ti.com>
+In-Reply-To: <GVXPR04MB109957D2343DA52563D3EDF269A412@GVXPR04MB10995.eurprd04.prod.outlook.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D894C:EE_|AT6PR10MB567615:EE_
+X-MS-Office365-Filtering-Correlation-Id: 52ed3a44-c462-43b3-2c6f-08df4dda5ff4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|7416014|36860700016|1800799024|23010399003|4143699003|6133799003|261009223027099003|18002099003|22082099003|13003099007|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	yMu5ufvkDdkHTDsaTHroyJKf4vA8IpeHhpgml/B2KS4hxygCzGjRuZbTWQLIaZKehmJ4DXdH19TAYK7KrwePW8nKjkHXU9AH4uwO4s5KXjJ/de9cG3NyyGyKbidYrGJNC+FCDZt/yAmJAY/+8hHFQ3ZU44+0KoR/yfbk5uci0r+ZyOk4Gs19gVNC/RxRQl2GDNragPiP1ZGtQt3NVbq/XPi+GiAplfOLhOlAi9qUEUTLIx7NkiZ0UNs0tgj8HC6AWy16Vz+P9IhY5dcuxD2ngoZmbj3j2Bc3rITt7SCUA8P840HkzzyaDvL6xZtFLKX/y2yRm0xT8/fCF9BdYWf0gedNpdzcBTITiUfJVKOfiDz6Deab5zPy3yrK/Ho/LC+4gMwpNnoKkZlk7HCrY2MmaYB8LJlCDoiqPrrspmmYRyV+44VXapwFQbJa+0mcwKc94oOZZLIyL7K0qWqzZL5Yl04Gx7y7ZVITpb1JnH4H82OGOc8aXXob5I0GaqU0Aw002xb/3snS347Q1Us2rPUSfQCPpDbkzYUtN8s5RqCG1HWXWtnjSASWCQtaP5xrhl7v6mPo0iay91shxx0WkZszPtIoEEstUYF/DVje/BHdHpbS7kgdKeoMN0p5JI+Vpa/FmxIRiateziRRIW9/+HYzQ2qhesLpsPVd4/tkmfUMXFk=
+X-Forefront-Antispam-Report:
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(36860700016)(1800799024)(23010399003)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(13003099007)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	JE0L0eUNfyr2wybjRE56nrRD8t8rS5eQWd3iosB4BuVfO7Pacih3CXmoaTlRkFEAYpcp2+24NH4LN3l8mIdCu6pDPJ7FnZBA0gkThTejdQ1zC2ZpX92XC9z0sCTN1K+70OuRybHjAGIMTSciw3YoM6B/pdjKTiSo5mTm1su92lIGsv6CHgXTJOiZicNRdt9nQTK5VEp9L8pp0xhQeA0czJ4YRrF1C8NZMToGlHujbltVCA/AyREnOSIJz6+qrGOkj9WiBPkLt4tCCOVLrbFtloNvNC+H6xqbp3PXFWUzLktNhEMEQHPPg8po/dbEF1uFkOygPFOIE24iX56PLDK0eeoqpiTdCnCdIMKgzA2DGOCvh9ckAWr96dtnEqJqujadAms9R6C4VTAKVDPTyhV2I4vABHSotV6KcA7bMB35aHmZG8HAJXURakyc0GFctIHR
+X-Exchange-RoutingPolicyChecked:
+	nQvoGw0tNJf7GFbDSdkwGy/leRQEZCJ00o20DvYXMmo1hLUpq4XKGAlsUmB6OHO7bkUgp3Y5ktSuuYh2b1BtQBmkcL/hkkUaNqIjY/+MP9cY8pEXFOruuOsJKXeiSzIigD8SxGpsMwVBB142NMop45jvausfxPecNAi4lbcvlzlbjjkIIOmsFfIP/HoEYS/PrZOfKVtbu5+NJCMHhFx73Fe2ZOUUBx1WadpYEjrNX1OGn0afDQMbknSb7BOW8WLUshWqGfAqlYGeY0WOhn+fAZTuCGzKqGJe2CixgV1CnmE+1peQvWLrhtZUUWRO4FYSYcFawNNyDKnE+2vuU9BGMw==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 05:34:01.6655
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 52ed3a44-c462-43b3-2c6f-08df4dda5ff4
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000D894C.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AT6PR10MB567615
+X-Authority-Analysis: v=2.4 cv=Y+ZtIReN c=1 sm=1 tr=0 ts=6b0bb94e cx=c_pps
+ a=YlG5uxA/pALHGIum7WOvew==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=taLDd7a_hP9WKsMzeGRc:22 a=sozttTNsAAAA:8 a=g4MVd-c6qssaj8SSsDwA:9
+ a=lqcHg5cX4UMA:10 a=QEXdDO2ut3YA:10 a=z2U-W3hJrleVIN9YIjzO:22
+X-Proofpoint-GUID: xjlnN-URNSairIDEmpfFv3R10F6PHb19
+X-Proofpoint-ORIG-GUID: xjlnN-URNSairIDEmpfFv3R10F6PHb19
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDAyMSBTYWx0ZWRfXybLa4+E8wNDf
+ L3o4FXvrtgDhoSpNOfL9nEdfEBSX81I1A4/1PWXqZiVtW6jcnAFS7jk9wAvzkVFZYpgIboRsfdl
+ 4YrIxxX5JKhcFFbd8Ro30lyfAvYaVOLE7qsYbtEbDJcQC0XFj1FjPUIlcfJAIfHKww51HiNx8tv
+ 4uhvwt7mNBz9LMGxP6Ye4pwW0FbO4BAS5rOayu1r2KBr5M8yvPi8mj9X++Wl69E/R5Hi1eTVYEL
+ PdPncpJFtj67j9lXO0DMrksoSRv79C1TJO7AohcTjFtJPuKShSYoa5h+RBIidB4YZ5+i1wAQokn
+ lpkaWjUAF3p66p01wQIHIL33g7Ftgl+wFQpodo15MLCEkEOrWpYZpG4lP7Z0qQXz+ou8277foj/
+ 0sH2hxR4Vq8gCXndzFUO7wCuGYke9V6on+2tr29fLsaSWR7mL3GfRK7V5s0R0ES5FPMzbJ/aD58
+ HGSsWUkzL34O68WcPEQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDAyMSBTYWx0ZWRfXyPfxMPn9/YbF
+ p+9E47/L3VPQxDtGLX+IjgWLTCRkT/20dycr+pZVUxwWvvSDR7hs0BDA9ul5jCRWH5fNMV9ZYOk
+ ydTXIjMU3lIpGHiqCftKueHeH1ksFQ4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 impostorscore=0 spamscore=0 lowpriorityscore=0
+ bulkscore=0 priorityscore=1501 phishscore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290021
 
-Hi Harry,
+On 27/11/26 2:56 PM, Bo Mellberg wrote:
+> Hi Siddharth,
+> 
+> If I may, as one of your customers: how do you propose we move forward
+> without this patch? Even if your possible explanation below turns out to
+> be true, you have not provided another workaround for the mdio-bus on
+> the AM62PX.
 
-Harry Yoo (Meta) writes:
->While I tried to make sure the sweep is exhaustive, there can be a
->missing conversion. However that is not a correctness problem:
->the objects are just no longer charged to memcgs. Patch 13 adds
->VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
->missing conversion.
+Since it was concluded as 'the fix' on the E2E without providing any 
+details to allow TI to debug the issue, I find it wrong that you claim:
+"... you have not provided another workaround ... "
 
-This series looks good, thank you. But in terms of documentation, I
-think we are a little bit light on where the SLAB_MAY_ACCOUNT
-requirement is written down. Right now it's only written next to
-SLAB_MAY_ACCOUNT in slab.h, but with that it's likely that people
-adding __GFP_ACCOUNT won't see it. Could you also perhaps put it in
-the __GFP_ACCOUNT comment in gfp_types.h and in
-Documentation/core-api/memory-allocation.rst, which both still describe
-__GFP_ACCOUNT as enough on its own? The comment above kmem_cache_charge()
-also still says that only KMALLOC_NORMAL objects are skipped, so that
-could be fixed in patch 14 as well.
+To provide a workaround, the issue needs to be root-caused and this 
+wasn't done at all. A guess that the MDIO Errata somehow affects AM62Px 
+SoC seems to have coincidentally addressed the issue, due to which no 
+details were provided and there was no scope for further discussion on 
+the E2E.
 
-I wouldn't block on that, but it would be good to improve this. I've
-looked through these and am happy with them, and have tested where
-possible so you can add:
+> 
+> I would gladly remove the Manual mode that we have to run now, but
+> then you have to provide another workaround.
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
+Since Manual mode fixed the issue, kindly carry it in your Linux tree. 
+We at TI will certainly help you root-cause the issue and provide the 
+proper fix for it. However, it is incorrect to push for this Manual mode 
+change to be upstreamed just because it fixed your issue, given that the 
+Errata does NOT affect AM62Px SoC.
 
-For patches 1, 13 and 14:
+> 
+> I suggest to keep the patch, for all the other customers out there, with
+> a comment that it is temporary until a better workaround exists.
 
-Tested-by: Chris Down <chris@chrisdown.name>
+Such patches should NOT be upstreamed because you are claiming something 
+which isn't true (AM62Px SoC being affected by the MDIO Errata). It can 
+only be present in your Linux tree or documented on the E2E until the 
+issue is root-caused and the fix is identified. For this, we request 
+your cooperation on the E2E where you help us recreate the issue and 
+share the boot logs and other debug information.
 
-Chris
+Also, please do not top-post on the Linux mailing lists. Kindly reply 
+inline and we can discuss further on the E2E. I look forward to your 
+cooperation on this matter and thank you for your patience until the 
+issue is root-caused and the proper fix is identified.
+
+Regards,
+Siddharth.
+
+> 
+>>Hi Siddharth,
+>>
+> 
+> General
+> 
+>  >On Fri Nov 27, 2026 at 2:24 AM CET, Siddharth Vadapalli wrote:
+>  >>> On Wed Nov 25, 2026 at 4:08 PM CET, Paul Louvel (Schneider 
+> Electric) wrote:
+>  >>>> The problem described in Errata i2329 also affect the TI AM62PX SoC,
+>  >>>> despite not being listed in the following document:
+>  >>>>
+>  >>>> https://www.ti.com/lit/er/sprz574b/sprz574b.pdf <https:// 
+> www.ti.com/lit/er/sprz574b/sprz574b.pdf>
+>>>>>
+>>>>> Add it to the structure that enables MDIO manual mode.
+>>>
+>>> Internal documentation clarifies that AM62PX SoC is NOT affected by 
+>>> i2329. Therefore, AM62PX is not listed in the documented on purpose (it 
+>>> is not a documentation gap).
+>>>
+>>
+>>Ok.
+>>
+>>>
+>>> While switching to manual mode seems to fix the issue as described on 
+>>> the E2E, the underlying cause is different (possibly a PHY issue that is 
+>>> exposed when using the Hardware-State-Machine, but is masked when using 
+>>> the Manual Mode with Software).
+>>>
+>>> I believe it is incorrect to add AM62PX as an affected platform given 
+>>> that the Errata doesn't affect AM62PX and also given the Software 
+>>> overhead with MDIO Manual Mode.
+>  >>
+>  >> Regards,
+>  >> Siddharth.
+>  >>
+>  >
+> 
+> Best regards,
+> 
+> Bo
+> 
+
