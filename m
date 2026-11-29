@@ -1,115 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795973587;
-	b=AQ660WGaewoVSbOkNoTN8f0dKE8bYSXOJw1jcZ2/QY4cySnTn/wt2MAPsQUn5Q4b2rUN
-	 9+aYorSAxY9pjwCPMhC/9Cv2VlpTie7bPf3yqOQzXxqAyec8X3whHPsaZA2dgV7+bHwSY
-	 qj4kq108CgVh7FXoZhq1XjVEaPNH6ZWMlV/uDK3vcB4JIr7mPWfnKc+rfuuh/YN51umIv
-	 9NVRqbC4qLb2Vmi77IOfVB9TI7SpkbaqOTCpBB3aYKmLkMbz2PpbTFWCSiZ/imMHw7zSp
-	 UnfV79kgM/oqrQNl72zvoRxcEpOKSE31nBDUGg5/anPmJCXhY6uWsS2/tuPzHYYpr+w==
+	t=1795973884;
+	b=hl0RTjuOEI4C2SHfFDIyY1BfRmt/GrYFn4I7s2cRFz+DMgQwb7de1pQrd/sS+Eh/OG/B
+	 HDpe8xAuByCMvUro0EXA/hyYDDcuxheIiPVU1cWbQfavpFgMhxXEN2guP2aWrWAveWLYB
+	 p8+EdBNOJc8wxZW72yGxwtiU/BGbNH+26hbOR2Q/rcYzkSznaFcDRx7H2q+Y9tgMsgQv4
+	 a0ZGPXFXYbnmvTvV92h/EPSN4k0ZpJrM6wrm4kRLVVIE026rYN9+21ta7V8DuWe4T4FFG
+	 VmNdUYzRpNeStZvvN7eAjPE4pHINP1N3DllTgaKQwZEEKThi+nKq73G4k5IfkbRBaRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973587;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=U9Eao83M2MmQdClKBZHlRRRX8MS44q73QrbkNsOgmWk=;
-	b=0063DAPrcnNDpx80IuLqFPc+fdapvBB8erz1uWDkHIfviR/fTCIjbS1eRklMRh3KPpk/
-	 5Mx1wtKenHA5o7MQtGcP9GxqA8lwu5i1dxA3eQ7vxj5EUy5T+Ic06Gdxz38sEsIXnJnLq
-	 1/kwIkOZCJqRW7bVes30iW+Tt+lQX93MtxMlfvRSZ0TcqtZ/QWaVc0brmcGqjZn7rCdOE
-	 ABStlXn76Abt7ii9MK7DEV8pi9wCeOS8zDpKEqHlQRpmKhTSHl8LHjYY1BGDa5uZ4wuNw
-	 BSBiCx5+7aZsA8rWiL0pV33MLho8NlJ9ADsUJ7TIWzTPcff9PJyLIjV51rPbUNagCzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795973884;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6Nqnsu+dl+OCdFhk9xRWU4MCRgp1xmqQbyg/8HA+x+I=;
+	b=bpt4kroOBEfajRW5XnoqqXSSPan4RbIYNkLf3Eo9zcNQp8pKZDUmg3vFncTEc0Hf/ZYt
+	 66aC8W7NvIcdDPoHsWYrI69Shn7txMsfCGICH6wcdaArd0t9/62RnpZb4rjfgED1cuf1H
+	 YssEkANDjax3wYeg3Hig9GSF9KbU8jPyd+lKOrDd7ZAGg5Pe9WAaIWvhBqhIU1y5G7AD7
+	 TbK1RPWBfaD0glX8xODEDinOdysYFKH/dtXg5/Rr6OmaccwWMTVZtBoQmvnGqtKFg4pLz
+	 LmGvDrdj+H9ETP290MFFAH5ur3WMvCGKRMcF8yyQN+zKx8sm9HiX831Ix/MmdI643KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=cb1tZhrV;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Cm32tz+I;
-	arc=none smtp.remote-ip=202.12.124.145
-Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gMNV8qEc;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F28606A32D
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 17:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81F28606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C411C606A32D
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 17:38:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C411C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=cb1tZhrV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Cm32tz+I
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id D995E1D002E8
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 12:33:06 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 12:33:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1795973585;
-	 x=1796059985; bh=U9Eao83M2MmQdClKBZHlRRRX8MS44q73QrbkNsOgmWk=; b=
-	cb1tZhrVq/00L8Mk3CQz10ArcykkM48VlnSJET9jyNSR4FRgMkkPJj5oHA+vREbs
-	K0x8G77u95//94vCYtNyB5SlMwhiTaz+ocbxi67zVhvgq/gBR6IELQF9zrYjggwC
-	oJnuLnnO8ikQj/zqqhdWXgKtqgK5eJx+/g0rBT5am1rdCbdDf5VC7wEVIfU6CeHE
-	bA3Sm8rKIujA/NE8b6oNWmM+/36a9/pwNHndCDgqXzhH7Fosu9AKCPFUKbBqbrf6
-	OvKd+1Smi8DW3mQ0p2h0ZNojhgjpcKLDItYnfRfmWuWaRALDp5CM90Fqx9G0g0Bz
-	y6vVMw+ZkC34HQO5f8MyOw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795973585; x=
-	1796059985; bh=U9Eao83M2MmQdClKBZHlRRRX8MS44q73QrbkNsOgmWk=; b=C
-	m32tz+IMWuCL5w+PC+lBQeL/vaIdAhlxtE6PdHdtxwUHyZvAclCn7smq9HlzEqL6
-	eNLfPgUqGshvEOgYx5FFipSIL22s1H78l7M8Ke488iwZXqVuRYrX2cL7h8dJX4Jv
-	pXKtfNXby4L113bgQZ6OHI/J9VkSEw8Xb65YSzQj74bsRHjnM39MeMUV03H+d+pd
-	2NJDV+I9DVfnCzDNwMuNkjEAXuOvv2jcrby84CadCj0RQDCUTH7yifC7MhlOYyf3
-	a6Z0PiNPAp/e+gbOPhOYPnj1PnrTUdd5eo9bNUWV3EfroZ1NAYqUIlmPYkfnTZPu
-	iZPzjwmsCxxDwd+Mr2hIA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795973585; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:HBSGpvJAXvyCyfyL1vF0HmdzRpKCpPN49cO+3XBQLe74bTy
-	oJjx+UT9CZOSxtvfELM/5A7zsAXZJbOUGfOFngknpXJEzAZV2xeb34FqA0FXT6Jt
-	sV/xKMo18xZjXDUlFo0e4qMLyfG7GpdKs0idpkSb5HILKNQ9fcbUpnnWTZCDptNI
-	5yGb55dhkQTSKMaPs4ai0huN9BldNQKqYz7y+twISpa9isQK88KkLlzPjvgRdMCp
-	AmNZbecW9PNLOqQZg2U3GOjJ5Nq62tOyZRfYJDL8yWdAOC4YDWTtQPcNjE8tXZex
-	xUn4kn1tcu5SvUi90EGELTKQ9Cfeg7LE1+DLArQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Em72HE4Pd9V0a5d9MNX5nMsGY2Rn1jY9Aw0Quuo1CAI=:2EUJrEEwgEPp/vttYWinJPD+t3Ktv8vcgcedSbeN/NI=;
-X-ME-Sender: <xms:0WEMa4VplEKHqrETIbpLl9sqywyYVtY9Bp40uPsLa9DDngC_xiz3Nw>
-    <xme:0WEMaynjnCUSwMWi3Uvt1Hzs4R7I3iB8xbb1xebtIJ0QxrarPd0B_MxOLtiNMAw5y
-    WZMnEAOjx20M6WMceS3Z7jLQ-yrL6tMzvJ77JTU_aAb7-Iyka9NqNbE>
-X-ME-Received: <xmr:0WEMa3P3b4MmZLITWKBnnlhJ-h0GBRbbj1-gpHHhCESw7wjV5Cf3Zs3D63Od7XPVdbM4nN4zzHhLfEMg5_gOO7-uYl0avre7etWNiA>
-X-ME-Proxy-Cause: dmFkZTFQbORf59bO7VqlMjTjx9zIGzr9HPoBlRQTwUBLctL2ouEzB9iQBc2ahpqgI0Yskz
-    vtypaogV66ZexqZbpRYA1zCVcMjYBrkAYTMeSAzV3AYtVZLqUC9eXMyHpDVADU8dw0xHVx
-    Cnc9u1GHXCe4uc3cKLEqTKjJ39UUIl6X1+eyoMNJ9fTOcoHYGX87sPi+oetcGCHQ6C4Kis
-    onCn/+P1IkL8WwEnADcIpe9CPxpHprilLjRokX6JjYAbkay2E1dVrUcZif6e7s8x967Fy3
-    bdMkwJKFTbIX52DBaOwYc0ur0S72SZergwvhQiBYaO7tyQXhwIGBS/OJCGStkIHB2IIokh
-    Q9IviilYT0aJAZgL/KEuXKuePiEVBFvuQSvpoK+qH2OMMrpq1FjPTdT+/w131JL485YdXM
-    QP7seGqjxVim+04HybL4gzqHsDpe6aKQWCQCGQDdepY6/LHrRnflNKAx8cLcnHYnR/0dyQ
-    tyWYYOvNSGTbe5xG+BsUQNwyuwQ7uR0mLyuOH1ZWuXqiYUIWzlVxq9Dc3buTOpTP64S4Rh
-    8bUsGusFaNbJy+tzR9SMjIFe/2lW9JkcPQgQvuWwIwSfDWSVEM9Cby81xP4ANZktLCYm9Q
-    N209q+OA+k5fWjxkzF+RH/spzcyktuA4GBQIsVJDCTup38G+/LP5FGiJ+oqg
-X-ME-Proxy: <xmx:0WEMa6K-cykM_cSdZRfBsUJYArpRhX5iT9-WHFSqFHqAA5YtE47Umg>
-    <xmx:0WEMax15YGY__Ewp1ggHCJlr35Tf57t0U3BRKRGM0rb4r5l129quJQ>
-    <xmx:0WEMa2UlGHOG_VDeT4rjhtwsfsPRCS0npElSWP039zfXA0mRDl8uzg>
-    <xmx:0WEMa7PtSrkQs_WYhVXx0h5X72FfBZiuDXolj9WYaca7QJGSqQLGQg>
-    <xmx:0WEMa7SMhB7mQilfuzoZUkJ5h-pjNEwo_iV5nELNtgMaWLni9OHuxSgT>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 12:33:04 -0500 (EST)
-From: Janne Grunau <j@jannau.net>
-Date: Sun, 29 Nov 2026 18:32:49 +0100
-Subject: [PATCH v4 3/3] net: atlantic: AQC113: Fix
- hw_atl2_hw_packet_filter_set for L2 filter base index > 0
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gMNV8qEc
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so6856997b3a.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 09:38:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1795973883; x=1796578683; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6Nqnsu+dl+OCdFhk9xRWU4MCRgp1xmqQbyg/8HA+x+I=;
+        b=gMNV8qEcwDkUpp6rAkIM5EKCJI+m8FNX+iwcV0NzFvp6VdfOnoDXe25qYZJb08OtCc
+         zfnVxIYUwgdo/mJapLWnGyLQswnZVz1iYpecXWsFGVbmoA9EpSxvNZmO0UrNfyjMfwmO
+         bWdvPGIUJt6BSbkyePsQw08cl5Iv5zfTTZ7Oc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795973883; x=1796578683;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6Nqnsu+dl+OCdFhk9xRWU4MCRgp1xmqQbyg/8HA+x+I=;
+        b=s/7MxHWk42qoT1tujVNT9Xb5vWMQIWfRGJ6QYjHpmyNLsJxVmAR3Z2SB4oWwFOwzly
+         fEnyVAXQE5FIEvqgukEvPCamBNU5rg+cJ4gt5S90HEaoyx+MELc2nYdpmdnvBTjTMdjS
+         1aT88g1fuFBX4wmI+OsPxJKnGJJsxXt9Jt9AVdLuut0GfTYwe1Ls8PD9qQBxFWB9TB7r
+         qphhplONpKQgIXmzqsfF1vL2g02ztYvTRNf/xAglisiStxBExzD3eKELUukmlwG9Q5Pa
+         vsyUmWp7ReGJMXfqZ3ptB8Tqdh6iWKrvDvr2PPMBZqMPlsuKdiDo+8A0UvNONXGRFWdm
+         CzeQ==
+X-Gm-Message-State: APuU4Z/gffdG5yQL5OVPbLOzEBUDiKIfU4VwZdD4NQJyvtjKKQXnIap4
+	ZFwIZIi6srwY99+jgx0+vdh0AdwPsyPKzbLWU8XYjoncg3IqZ2LcLBPX2vXN0Jd+p3c=
+X-Gm-Gg: AZFdTZe1atEi3exyWDTlKeBOEiEzi1rUaFgffYrMH7jIF7+F81Pvv1PCOLl94QI1ua/
+	+mMifjn0PzIJFWteeW2H0PeVYgaDLZiNEgYWESpRmnshW1WyixGQ9tXAVJU/QOyQ0luWOq6vNcd
+	Hs5LDnIiXO+kEgMHX1FnnTs2h3aSJ9OMrki9kVWZjlQcRVUn9fmUesTMZ9gW64ELuiLCqgh33cS
+	t11Zqpj2LXSjYM+4rRoK87u4obl2slvI37ZdZGVu7XjerktgAp2YfHfeMuELN6CSRyUYmDJNEKT
+	LBL1gmlpK2tntQTgHppKBlJmNGNqfyvtudxUlGoqn4SoOGK/Lny03ghYMKG+JhLn7Amq10B3JU1
+	T1SDrj5OsBwpuN+xmK7Vf3J37LiHfltpefny1xa6+Z/ZVO7hKhsB5l0L2q5SnyldOXBJpPtgWuK
+	Bif2oNIVt+w8Mmr73lIuQwFbMsfdnBEs1Ew/WJgu+MTz2iZq7fv17SzAT0jf9XTBrJ+ZRDgSibJ
+	Pmiy53HsG9dQD1qLmZ8Vdj/Vy1nRbPRPo0jNtG0t8LH+/3nHIxzklHQEX4s4c10MWHv3x8F6W95
+	XzU72XMQQwxpxw7sCuvctSpR1aw/sqzI9prSXy348/F5JJeEt6olnuUvDugqPVx+F0kKn5pYsF2
+	KEeQWf7jtZ0aMp+JZ1eWlAF/SxyNiSBZVJqwfjVQHioMKFsagqxApEaxi8BU1oK1CJdQMQQTIQO
+	1fGk8DUT++IA==
+X-Received: by 2002:a05:6a00:94e3:b0:88b:7278:ebf4 with SMTP id d2e1a72fcca58-8c87bdb41dcmr31378148b3a.18.1795973882966;
+        Sun, 29 Nov 2026 09:38:02 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077fe3fsm16612514b3a.4.2026.11.29.09.37.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 09:38:02 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Cong Wang <xiyou.wangcong@gmail.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev-bot+sashiko@kernel.org,
+	kapil@presceralabs.ai
+Subject: [PATCH net v4] net/sched: act_csum: bound the IPv6 jumbo payload length
+Date: Sun, 29 Nov 2026 23:07:55 +0530
+Message-Id: <20261129173755.1896739-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,125 +101,195 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-3-a3dcbe04967d@jannau.net>
-References: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
-In-Reply-To: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
-To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Janne Grunau <j@jannau.net>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4391; i=j@jannau.net;
- s=yk2025; h=from:subject:message-id;
- bh=2EUJrEEwgEPp/vttYWinJPD+t3Ktv8vcgcedSbeN/NI=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmyexMPZ2ziZhVVObVmqbyDMO9Exa4pB5dy507/byV1yV
- 0/s1JHtKGVhEONikBVTZEnSftnBsLpGMab2QRjMHFYmkCEMXJwCMJHWZkaGzadK7qwtybNz+Of8
- 3YmhRPtDHJv3mZXC9YseX5Xe/m6DKMP/usQLNzaJXtV3sL13avp3z+bsgFqenmXb7Xxetph0um1
- nBQA=
-X-Developer-Key: i=j@jannau.net; a=openpgp;
- fpr=8B336A6BE4E5695E89B8532B81E806F586338419
+Content-Transfer-Encoding: 8bit
 
-hw_atl2_hw_packet_filter_set() wraps hw_atl_b0_hw_packet_filter_set()
-which has no concept of `l2_filters_base_index` and enables/disables
-filters from `HW_ATL_B0_MAC_MIN` (1) to `HW_ATL_B0_MAC_MAX` (33). After
-commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
-slot, MAC address") this may result in disabling filters set in
-hw_atl2.c including the l2 filter for the MAC address. This results in
-broken networking on Apple silicon systems with AQC113. The firmware in
-this systems report `l2_filters_base_index = 9`.
-Copy the formerly wrapped `hw_atl_b0_hw_packet_filter_set()` and modify
-it to handle this additional complexity on atl2 hardware.
+tcf_csum_ipv6_hopopts() trusts the 32-bit payload length from an
+IPV6_TLV_JUMBO hop-by-hop option without checking it against the skb:
 
-Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
-Cc: stable@vger.kernel.org
-Signed-off-by: Janne Grunau <j@jannau.net>
+        *pl = ntohl(*(__be32 *)(xh + off + 2));
+
+tcf_csum_ipv6() adds sizeof(struct ipv6hdr) to *pl and passes the
+resulting ipl to the per-protocol handlers as the packet extent.  For a
+jumbo option near 2^32, ipl + ntkoff in tcf_csum_skb_nextlayer() wraps
+to a small unsigned value, so pskb_may_pull() succeeds without pulling
+while ipl < hl stays false.  The transport handlers then read and write
+past the end of the skb:
+
+- tcf_csum_ipv6_udp()'s UDPLITE path passes the coverage length to
+  csum_partial(), triggering an out-of-bounds read up to 65535 bytes.
+  The resulting checksum is written into the transmitted packet, and the
+  coverage length comes from the packet too, so differencing two
+  coverages discloses the bytes past the skb exactly.
+- tcf_csum_ipv6_tcp(), tcf_csum_ipv6_icmp(), and the UDPLITE ul == 0
+  path pass ipl - ihl (> 2^31) to csum_partial()'s signed int len.  On
+  x86_64 without KASAN, arch/x86/lib/csum-partial_64.c uses bitwise
+  length checks and reads up to 63 bytes out of bounds (lib/checksum.c
+  under KASAN returns early on len <= 0, hiding these three).
+- Checksum stores write past the validated header into tailroom or
+  skb_shared_info without tripping KASAN.
+
+Unprivileged users can hit this via CONFIG_USER_NS + CAP_NET_ADMIN, or
+remotely from a guest/container behind a bridge or act_mirred egress
+redirect where frames reach tc without passing ipv6_rcv() jumbo checks.
+
+  BUG: KASAN: slab-out-of-bounds in csum_partial+0x103/0x1f0
+  lib/checksum.c:119
+  Read of size 4 at addr ffff8880259642c0 by task syz-executor/13111
+   tcf_csum_ipv6_udp+0x19e/0x250 net/sched/act_csum.c
+   tcf_csum_ipv6+0x63c/0x780 net/sched/act_csum.c:549
+   tcf_csum_act+0x34d/0x480 net/sched/act_csum.c:601
+   tcf_action_exec+0x109/0x390 net/sched/act_api.c:1161
+   tcf_classify+0x13d/0x440 net/sched/cls_api.c:1875
+   tc_run+0x31a/0x460 net/core/dev.c:4491
+   __dev_queue_xmit+0x1a7e/0x2390 net/core/dev.c:4890
+   ip6_output+0x280/0x400 net/ipv6/ip6_output.c:248
+   rawv6_send_hdrinc+0xb90/0x1170 net/ipv6/raw.c:663
+  The buggy address is located 0 bytes to the right of
+   allocated 704-byte region [ffff888025964000, ffff8880259642c0)
+
+Fix this by validating the jumbo option in tcf_csum_ipv6_hopopts() the
+same way nf_ip6_check_hbh_len() does: require payload_len == 0,
+pkt_len > IPV6_MAXPLEN, and enough bytes after the network header to
+back the claimed length.  Also use check_add_overflow() in
+tcf_csum_skb_nextlayer() so length arithmetic cannot wrap.
+
+Per Documentation/process/generated-content.rst: the out-of-bounds read
+was found by an AI-driven fuzzing harness developed jointly by Kapil
+Vaswani and myself, which exercised the csum action under KASAN on
+x86_64.  The analysis, changelog, and patch were written with the
+assistance of an LLM and reviewed by hand; the before/after testing
+below the --- was run by us.  Additional affected paths were identified
+while addressing AI-generated reviews on the list and verified directly
+in the tree.
+
+Link: https://lore.kernel.org/r/20261112075159.3552470-1-piyus@iiitd.ac.in
+Link: https://lore.kernel.org/r/20261112075445.3555341-1-piyus@iiitd.ac.in
+Link: https://lore.kernel.org/r/20261119133557.3214802-1-piyus@iiitd.ac.in
+Fixes: eb4d40654505 ("net/sched: add ACT_CSUM action to update packets checksums")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
- .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c  |  4 +--
- .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h  |  3 --
- .../ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c   | 36 +++++++++++++++++++++-
- 3 files changed, 37 insertions(+), 6 deletions(-)
+v4: tcf_csum_skb_nextlayer() checks its sums with check_add_overflow()
+    rather than the second pskb_may_pull() v3 added, and hl becomes
+    unsigned int to match ihl/ipl/jhl.  That check did not do what its
+    comment claimed: where skb->len >= hl + ntkoff it passes with a
+    wrapped ipl still in hand, and where ipl + ntkoff cannot wrap it is
+    redundant, since ipl >= hl already gives hl + ntkoff <= ipl + ntkoff.
+    Changelog and comments cut.  The jumbo bound is unchanged from v2
+    apart from its comment.
+v3: added that pskb_may_pull(), now replaced.
+v2: changelog only - the exposure of the three csum_partial() callers on
+    a kernel built without KASAN.  The code was unchanged from v1.
 
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-index 639ec472aa0d..608ebad669c5 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-@@ -1038,8 +1038,8 @@ int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask)
+Tested on 7.3.1 with KASAN, in a single-VM qemu rig, same .config and
+image before and after; only net/sched/act_csum.o and the relink differ:
+
+              jumbo length  payload_len   before            after
+  variant A   0xFFFFFFCA    16            KASAN, VM lost    ok, exit 0
+  variant B   0xFFFFFFCA    0             KASAN, VM lost    ok, exit 0
+  control     none (PadN)   16            not run           ok
+
+Both faulting runs reach csum_partial() through the trace above.  After
+the patch both programs run to completion with every setup step
+succeeding and all four sendto() calls accepted, so the packets do travel
+the egress path and the action refuses the length.  The control is the
+same program with the jumbo option replaced by a PadN and a UDP-Lite
+length of 8, run on the patched kernel to show the walker still accepts
+an ordinary hop-by-hop option.
+
+Reproducer: not included here.  This bug was found with AI assistance,
+which Documentation/process/security-bugs.rst says to treat as public;
+the same paragraph says not to post the reproducer publicly.  It is a
+short shell script plus a ~40-line C sender, tested, and available on
+request.
+
+ net/sched/act_csum.c | 39 +++++++++++++++++++++++++++++++++------
+ 1 file changed, 33 insertions(+), 6 deletions(-)
+
+diff --git a/net/sched/act_csum.c b/net/sched/act_csum.c
+index 5fff52a8ca90..de314e88659a 100644
+--- a/net/sched/act_csum.c
++++ b/net/sched/act_csum.c
+@@ -16,6 +16,7 @@
+ #include <linux/rtnetlink.h>
  
- #define IS_FILTER_ENABLED(_F_) ((packet_filter & (_F_)) ? 1U : 0U)
+ #include <linux/skbuff.h>
++#include <linux/overflow.h>
  
--int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
--				   unsigned int packet_filter)
-+static int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
-+					  unsigned int packet_filter)
+ #include <net/ip.h>
+ #include <net/ipv6.h>
+@@ -136,9 +137,16 @@
+ 				    unsigned int jhl)
  {
- 	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
- 	unsigned int i = 0U;
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-index 5298846dd9f7..35c43762c35a 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-@@ -69,7 +69,4 @@ int hw_atl_b0_hw_irq_enable(struct aq_hw_s *self, u64 mask);
- int hw_atl_b0_hw_irq_disable(struct aq_hw_s *self, u64 mask);
- int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask);
+ 	int ntkoff = skb_network_offset(skb);
+-	int hl = ihl + jhl;
++	unsigned int hl, total;
  
--int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
--				   unsigned int packet_filter);
--
- #endif /* HW_ATL_B0_H */
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-index b6d16ea1e670..ddfec0fc9306 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-@@ -759,9 +759,43 @@ static int hw_atl2_hw_ring_tx_init(struct aq_hw_s *self,
- static int hw_atl2_hw_packet_filter_set(struct aq_hw_s *self,
- 					unsigned int packet_filter)
- {
-+	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
-+	struct hw_atl2_priv *priv = self->priv;
-+	u32 base_location = priv->l2_filters_base_index + 1;
-+	unsigned int num_l2_filters = min_t(unsigned int,
-+					    HW_ATL2_MAC_MAX - base_location,
-+					    priv->l2_filter_count - 1);
-+	unsigned int i = 0U;
-+	u32 vlan_promisc;
-+	u32 l2_promisc;
-+
- 	hw_atl2_hw_new_rx_filter_promisc(self, IS_FILTER_ENABLED(IFF_PROMISC));
- 
--	return hw_atl_b0_hw_packet_filter_set(self, packet_filter);
-+	l2_promisc = IS_FILTER_ENABLED(IFF_PROMISC) ||
-+		     !!(cfg->priv_flags & BIT(AQ_HW_LOOPBACK_DMA_NET));
-+	vlan_promisc = l2_promisc || cfg->is_vlan_force_promisc;
-+
-+	hw_atl_rpfl2promiscuous_mode_en_set(self, l2_promisc);
-+
-+	hw_atl_rpf_vlan_prom_mode_en_set(self, vlan_promisc);
-+
-+	hw_atl_rpfl2multicast_flr_en_set(self,
-+					 IS_FILTER_ENABLED(IFF_ALLMULTI) &&
-+					 IS_FILTER_ENABLED(IFF_MULTICAST), 0);
-+
-+	hw_atl_rpfl2_accept_all_mc_packets_set(self,
-+					       IS_FILTER_ENABLED(IFF_ALLMULTI) &&
-+					       IS_FILTER_ENABLED(IFF_MULTICAST));
-+
-+	hw_atl_rpfl2broadcast_en_set(self, IS_FILTER_ENABLED(IFF_BROADCAST));
-+
-+	for (i = 0; i < num_l2_filters; ++i)
-+		hw_atl_rpfl2_uc_flr_en_set(self,
-+					   (cfg->is_mc_list_enabled &&
-+					    (i < cfg->mc_list_count)) ?
-+					   1U : 0U, base_location + i);
-+
-+	return aq_hw_err_from_flags(self);
+-	if (!pskb_may_pull(skb, ipl + ntkoff) || (ipl < hl) ||
++	/*
++	 * ipl comes from the packet header and can be close to U32_MAX,
++	 * so ipl + ntkoff can wrap to a small value and cause pskb_may_pull()
++	 * to succeed without pulling. Guard the additions against overflow.
++	 */
++	if (ntkoff < 0 || check_add_overflow(ihl, jhl, &hl) || ipl < hl ||
++	    check_add_overflow(ipl, (unsigned int)ntkoff, &total) ||
++	    !pskb_may_pull(skb, total) ||
+ 	    skb_try_make_writable(skb, hl + ntkoff))
+ 		return NULL;
+ 	else
+@@ -449,7 +457,8 @@
+ 	return 0;
  }
  
- #undef IS_FILTER_ENABLED
-
+-static int tcf_csum_ipv6_hopopts(struct ipv6_opt_hdr *ip6xh, unsigned int ixhl,
++static int tcf_csum_ipv6_hopopts(struct sk_buff *skb,
++				 struct ipv6_opt_hdr *ip6xh, unsigned int ixhl,
+ 				 unsigned int *pl)
+ {
+ 	int off, len, optlen;
+@@ -463,13 +472,30 @@
+ 		case IPV6_TLV_PAD1:
+ 			optlen = 1;
+ 			break;
+-		case IPV6_TLV_JUMBO:
++		case IPV6_TLV_JUMBO: {
++			unsigned int avail = skb->len - skb_network_offset(skb);
++			u32 pkt_len;
++
+ 			optlen = xh[off + 1] + 2;
+ 			if (optlen != 6 || len < 6 || (off & 3) != 2)
+ 				/* wrong jumbo option length/alignment */
+ 				return 0;
+-			*pl = ntohl(*(__be32 *)(xh + off + 2));
++			pkt_len = ntohl(*(__be32 *)(xh + off + 2));
++			/*
++			 * Per RFC 2675 (and matching nf_ip6_check_hbh_len()),
++			 * a jumbogram must have payload_len == 0, an option
++			 * length > IPV6_MAXPLEN, and enough bytes in the skb
++			 * to cover the claimed payload.
++			 */
++			if (pkt_len <= IPV6_MAXPLEN ||
++			    ipv6_hdr(skb)->payload_len)
++				return 0;
++			if (avail < sizeof(struct ipv6hdr) ||
++			    pkt_len > avail - sizeof(struct ipv6hdr))
++				return 0;
++			*pl = pkt_len;
+ 			goto done;
++		}
+ 		default:
+ 			optlen = xh[off + 1] + 2;
+ 			if (optlen > len)
+@@ -521,7 +548,7 @@
+ 				goto fail;
+ 			ip6xh = (void *)(skb_network_header(skb) + hl);
+ 			if ((nexthdr == NEXTHDR_HOP) &&
+-			    !(tcf_csum_ipv6_hopopts(ip6xh, ixhl, &pl)))
++			    !(tcf_csum_ipv6_hopopts(skb, ip6xh, ixhl, &pl)))
+ 				goto fail;
+ 			nexthdr = ip6xh->nexthdr;
+ 			hl += ixhl;
 -- 
-2.56.1
+2.43.0
 
