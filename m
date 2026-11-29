@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975207;
-	b=IvPha4ozBPOIlivCtDRxqiz5E746/tWqyKztNw5r+VKL5/S/46nd2yxdj+3z8kkEJVyf
-	 uDny21F9lqP/fJKChG7PEZTG48v3bIkwOVRu+emlwWJbIoZjW+XM0qWln4RHCdlmYgAa1
-	 uBuBTbV3nf+lrg3qvvtIIrN3/uaT5OcohiSYxjmmJmHiTHX+K/7ab2qg+b8rfvlf7kvh/
-	 TKeNZecNF0Wc1xLHS/ojnhIU98rMBJaTVDKZ/ZZ+oA3cV1hdfKSyVwqI/PxLoi6Acl+y9
-	 7LoGqAgxIXCtZZ2vzEu5pFyRjkhG+9E45Xqs1pvI21m2BU0x04Fok/MfazTwABxfBVg==
+	t=1795975213;
+	b=nWwHv+4nwMlE5EhRpn8+JONBJfxZlu1uTzv9PzGZdV7kIMFcdrIJ6vciIyxvX1Lx1la5
+	 ZEZJek49PJlHFS93AUUFv/nZRkF5hq2kSUITv8yUyqogIzisFdyL3kW93at7GVu3KHx6U
+	 MdV1qemSpXoqzcsscNU5V7Hze2NV98mYQbfH3JM/0rxX5DuKoHAIe2lndPuyk8QvNJpbh
+	 F+V7hQifRottDHKwvjXyIBzDBg3saSwL3uI1A84nxTbNTmKKbheew0qLRqJByF3/0QQPM
+	 d8Skvp7VLWT9rx4SvXnwFYVer9lGdbuEckmRn6tl2D064yb5dbWNwhl5ifRPabWuN1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975213;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=ouTcai3VqrqMAOLYXdVCOOW+xvy/gonu+WUAtTv3lbw=;
-	b=OGWkWU4KTHF6JDdxpUZDuL1E8cGY1+3Zxin40hnJZxO4LIEGz+/HJ1YAzhfToOsY4hST
-	 UmKiVWjmt1mMzYdYvN8Mrx8eBp38O9t4PuHP3VfDQ2mtjV4bT+Vk6nUN2d7venS/wu9Ye
-	 tBsNpieGU/DUvAFCEs2BzRxclgIsrZ+eybgaa+xHCBIgj2xVpVhfQvvmuE+26YjdCNzOO
-	 2D/xWoVs0wv0JpH14Wg8S3///nXsOShxqqTuj2PJp/h/aSLGepYcc0NoCNI6JmpOW9dUz
-	 JerUQGbKGWNaxKJ6GoGljdNHhZtbRDAnNMx3G+laE0np3KexUliN9LjSrrT3h1MGiqw==
+	bh=IiZUKSi9rMnTNRQbCUFON/8xtONhquwCMJFGdoODBjk=;
+	b=miyjp9vZpMSJdZYHYS91TtGgH3/RZp6aU7NFmF4RInUoJjBtokRGwNuuaa/QOc+n3QOG
+	 /PSf1w36FubXgW39t+HUneHDXzWdJTvkeR+WlLTrq5pNpj6eTuzNTJH5UE/RQsqKAYap7
+	 8UnGDp4tduk+k82T9s4QUqZneJJb/u6lVIX2gxHojLnt2P1bq6IZTG7rXCSRH8biv60du
+	 876wjuwQLhMq3/WH8CGspVwZo6XFZ1f5uAE1JRpmJpv0EVmD8xYQJEeUjGLjNBgHNQMHG
+	 YXQynl8XRklwkU0vtyNIFIK77TOPI2kL7Vz/Z+pi/8UzTk3pI+4IuLW9supUnFRIn5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogR8PptO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7NPzjqd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69709606A697;
-	Sun, 29 Nov 2026 18:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C46606A333;
+	Sun, 29 Nov 2026 18:00:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogR8PptO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058761F00897;
-	Sun, 29 Nov 2026 18:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7NPzjqd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9911F000C1;
+	Sun, 29 Nov 2026 18:00:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795975207;
-	bh=ouTcai3VqrqMAOLYXdVCOOW+xvy/gonu+WUAtTv3lbw=;
+	s=k20260515; t=1795975212;
+	bh=IiZUKSi9rMnTNRQbCUFON/8xtONhquwCMJFGdoODBjk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ogR8PptOG3iEGr07OVcwxcEV7Gozw30LsZBE9S8bIx+wjD8np8YT3NlSOLMkvCzup
-	 OgTN1q0i0klRBlZaUPHuwkTUMaOtLkEHSKSiHobWZ1WJXBjUA7IKEgOMq1R4KJUmWp
-	 FPCIb2QDaSLVeFS1o/9xq0/sO37aP8sZzK8V82CkcQ1jHaBCgoMnqe9Pum3Ph9saqN
-	 0Z0XASMgq+Xduh7twgghEKEWaLcFeo0HAvUdXN5b2Dr479JpdSiJwUwsjfoM7xC9Cb
-	 yNSo2svT0T9zOT5/Oz53p2ZQSPKF8gXTCUFWaIcwdb+KESRx9pxsgX+d5GXBJaMnLs
-	 B3dw3Qw9fj0mQ==
+	b=l7NPzjqdOEEnNnwYiNwrzCIJtMCyP4MLhkOTzRvXXDjKX9U1J9u6zsFm1/5bDdTf2
+	 fri112nzKkWIODgt4fqChc4pKpAJFvgc9iO2fbVWZKC9XGcG4CokQ5tHvsMXv3PLq+
+	 45ZJWynb+GjqrBigW0L63DSm8LmiE1++qEZPLbkjJP8NVrOusQapUHkSZ3NFcJXXex
+	 y2WlBKmGotcY2dQXyYvd3QH/HqZcnSM5foy+bZ5tpyRuPlBIVwqiTxLKNNYN05Ekqp
+	 y08sHMpAzSp0JxRAiyx6saQZSfzi0gEz2T3/dXCdTiI/Ig631AZt0y12L420sz2O4V
+	 EULvaGU19t5EA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB8C4392E9E2;
-	Sun, 29 Nov 2026 18:00:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE98F392E9E2;
+	Sun, 29 Nov 2026 18:00:12 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,44 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/1] ipv6: fix MSG_SPLICE_PAGES with a dst trailer in
- __ip6_append_data()
+Subject: Re: [PATCH net v3] ipvlan: update port flags only after
+ ipvlan_set_port_mode() succeeds
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179597520549.2381430.12593892152242382023.git-patchwork-notify@kernel.org>
-Date: Sun, 29 Nov 2026 18:00:05 +0000
-References: <179534083350.2499182.16169984227830330896@gmail.com>
-In-Reply-To: <179534083350.2499182.16169984227830330896@gmail.com>
-To: Kyuwon Cho <kyuwoncho18@gmail.com>
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dhowells@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179597521124.2381430.12587432311065387750.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 18:00:11 +0000
+References: <20261120032438.18789-1-sunwenbo@cmss.chinamobile.com>
+In-Reply-To: <20261120032438.18789-1-sunwenbo@cmss.chinamobile.com>
+To: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
+Cc: maheshb@google.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ hangbin.liu@linux.dev, liuhangbin@kylinos.cn, kuniyu@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 1342116488@qq.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 22 Nov 2026 19:24:06 +0900 you wrote:
-> sendfile() of a UDPv6 datagram that needs fragmentation over an xfrm
-> tunnel hits a WARN_ON_ONCE() in __ip6_append_data() and fails with EIO.
-> The patch removes the MSG_SPLICE_PAGES branch that causes it, as
-> proposed in the report; Ido asked for it to be sent as a patch.
+On Fri, 20 Nov 2026 11:24:38 +0800 you wrote:
+> In ipvlan_link_new(), port->flags is updated before calling
+> ipvlan_set_port_mode(). If ipvlan_set_port_mode() fails (for example,
+> when switching to L3S mode without CONFIG_IPVLAN_L3S), error unwinding
+> calls unregister_netdevice(dev) via unlink_netdev.
 > 
-> Report: https://lore.kernel.org/netdev/179497871649.630760.14878797494884573363@gmail.com/
+> While unregister_netdevice(dev) destroys the port when creating the
+> first ipvlan device on a lower interface, struct ipvl_port is shared
+> across all ipvlan interfaces on the same lower device (tracked via
+> port->count). If another ipvlan interface already exists,
+> unregister_netdevice(dev) only drops the extra reference and leaves the
+> shared port alive with the updated port->flags, unintentionally altering
+> the flags of existing ipvlan interfaces.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/1] ipv6: fix MSG_SPLICE_PAGES with a dst trailer in __ip6_append_data()
-    https://git.kernel.org/netdev/net/c/fad0d57b12f6
+  - [net,v3] ipvlan: update port flags only after ipvlan_set_port_mode() succeeds
+    https://git.kernel.org/netdev/net/c/2dc773eeace2
 
 You are awesome, thank you!
 -- 
