@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795952834;
-	b=1t7B7R6x+tpQUgOGLN3lQk/NQppyHba+i93rTsvmnWqEBOaGHF/zf07n4H9wL8G/qbRT
-	 t/MgWjv1ba2LlzX8NBMzDTzgIlLguiaL8XdLiz0/n639wmwqk8bZhvC8wCPh9L24wqr4E
-	 97JyX5u35QyikiChNE5BraGjzdv9H7wr86eAYuqfm0OZciGPMHaxHCFo3W5gOjjxhyo41
-	 YXP0IWqaZqQ0ZD8QCdztAIxELlfXYV+1GLaqBcfZCyl5fAJCsd1P8hdTK6xZAX2snPKMk
-	 voq9ABUThdKJPENMyRHQRBgyDnxmHpKxbKF3DC6yH/+iMboc2bcswR7dnj/OHer+j1Q==
+	t=1795952919;
+	b=SHcq35Bv1PLdViMR3RtdAp85yNZPLMlhIJd9jxsqWnVKaqDfM/XXxrD+/nryOLXKAXtI
+	 jyfc8CPB1dWh+to5Si99WpTE/gRqsLf5laSpjBeT51HXkO7Feln+A3XQiJOTTF8MHHgth
+	 lA1fzbHNXGMt5HIY46g1j0fehsyTtM3VNdn96R/L4h8vCYdQFqzIfscFkWc+nlRe0zGrD
+	 E4C9B4wPPzO/oVJtvcvB2AHK/01w+VSIaz8FG8f4TS/4l+icft+/EpliBcAsIIktB/jZw
+	 7E4Alux/wPcNIdMBL+UxIXfbQ4Zn8SY8Ydx1L5ZmV9Vh+jbnBFGv61tTODHS3sbWE/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795952834;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=A0fdAMKq1h/hDvYBbGi/4o1CzLWnLJDh8W8gB9lINds=;
-	b=ye4Q6rRcsnvk4F+9pJbQwAZAlDygMeey7xlv5ORI98mCxfg9fmXoSK39269O8otFTFyi
-	 gIlsHVLQyACO8RTO94zhdJFdD0gccCICR3/dJpqn+JmRbdtYDILZY8EzXpXwICPGdKv1q
-	 +RGOdY/J+SoSZZcsZB3gzqYwsRTwFbx9vX9PghuGfQX4ifFUi7ni7olqP5UZKDaH7eKZU
-	 LGkbpStkKy6uYBrS4it3CMinngvPl0gZiMZy3vz5dPylAZ33ccUHzufEaNFJiga0/3wVm
-	 QK2WPulLabwYJpI5i3SR01CnsMRc5Mkw6VD2XYiOnlsBXPkjAIYvj3mGZZKLn3YHEEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952919;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=kS6JL0POCY79q/fEv/wHJhbi/ERUzjTOB4fymdB09fw=;
+	b=23SFB6YRHIwfkHq4VwH9kMsxTsRiahpz32yicqFyv5mZGp+Cgwq3ah6nHUquZxE3rk2j
+	 2tJNk9EexAQLUny4COxT/oUeROZr9f73PK7KJUQ86m7beBhhdolzEjiCbn5aii3DwQ7e2
+	 +RobVv3qORmtKKrwhCTXOenmV5Yt85Y+IyjXFKbssITRlsi6cA+/xipcYX80vkyiOgvxd
+	 flL7akFnZWk0+J3VAP211vcqtzBIFEIqBKKIlhOcTFGsYSN2zCy2qtuOl1KtqQIT8iPYb
+	 eIaIvJ22aT9Y7+XOB0Z0dHv2Nid30kY/VcQjlhMM3YFgmKDRnTfhUJR6/RjtNs5MAdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPtIFT4v;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgYj6w0D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39EE4606A69D
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 11:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39EE4606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7303A606A68F;
+	Sun, 29 Nov 2026 11:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPtIFT4v
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c499b5be0f1so129952866b.0
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:47:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795952827; x=1796557627; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A0fdAMKq1h/hDvYBbGi/4o1CzLWnLJDh8W8gB9lINds=;
-        b=aPtIFT4v8EudMnsDAqsBZDz00f3WRODuQqHvSEzlFiYMolIK4DKZmeQrfxqpIWbgiy
-         NcmkQAkOyA5lLTD67lpVzdUrh0I6l/ZpOaOAQWwE232pffOTXmYSQDiZ3ErEdzzqYrds
-         +ucyH8DZm75DBWxty1Og14Qt5x6tnZz0DiBjQl/9BzGK4iZNY/sthkfpOGYWET+Yg/QI
-         NTNuw6MXSLrQinGhCIOv+13jWc9aIhRjmBI2lXi2zh/6NbKRGepnN2F7gMJbTqADdtjf
-         pd9WKtbjZlCnLtIDuLq3JlpLG8bukgh0Y+ualYRYjzh05YjUZHt2Y3G7rVC9rsEPTCWt
-         d32g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952827; x=1796557627;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A0fdAMKq1h/hDvYBbGi/4o1CzLWnLJDh8W8gB9lINds=;
-        b=VfUW+m8uOU6h2QJ1vVI5Ayt7ww8hZc54ZfAkMnuraKc3dfUk1eZtPbLrZzJT0tm2aM
-         tnPT3D5V5RcSFNfDl/8tACIXdp5eSAuPGgNmU5usHx/ndLOwn0wiPhD/mJweQpMkAieX
-         chHY+W9646skXRt2683ZdP9rPoF+IDjQXnF2WG2P6zPVLuK9oCU1Kdh7Hvsq9+9lduKy
-         ckwh8YlKogEZ/iRXM7vUb6+5R6LM3prw3QaBVGjw5QRyAczTg25EcinzWiPTytBuG/fK
-         YQsAQIyaYHUfR7G94V+C9U05DWa26GB+aY8OJ7XqeXSFmwYKcVAjNFxXY1x98glq8Giv
-         qfwg==
-X-Forwarded-Encrypted: i=1; AL+hErFblH3acLE5sQEZU0q0oVnH1iUlFi3kspzwCr7mjzFskPXi/PGYq3L+jqw5mhKuvbmcyEjVrO0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+oiAdSVyIbMGaQHISMllde4JlA+SCk5EA62MMcnT/NeLMxtVpu
-	Cpv7B/DcHc//GwfGWAD6wuQvECuMTcMNqZflhCYQBnGT+xlXXsj9cFFY
-X-Gm-Gg: AZFdTZdmOHT5cA4buw47XnUxNxWy2xqSciahHe4N4I8HQkQC0qhXPOBY8Dvy+neV+0Q
-	iU1M+a9AXub4gFKGd6PpA+/kKa3PBU787FsamVAFp4Trb0KT3zjaT6oHtFW+J7B1aYPrW1Xhkay
-	zIo+BkxsRbQYgdbp4R9SP30a9qNEqXIJXUWINw+V3kvjIh1m26J94TLCcfC0E0s1qs0AIwm2K5M
-	j0C/Ecr7jnoLnNXkTerIKVcrDSPDGP6IfVtt0hZGhZEqwsOF6TbDSnyrFEu3wsABi9xiMO6XWko
-	FqhDqfFaxyoCISjoy3kbXZcnqNuZkMzto2H3j1GWn71IKHsWNar6bH1p82TiZlXIpY7/EyuIkww
-	cm3VlRRARRVyDalnM/Z4OzyobyrCoitcXB4G1Z8yX8nIQR2tY4nQkxy/qVN8B3XNRtzHWODYeL4
-	qfPA9JpSR974e3wuGx7cmedC4lTGrG/A7mnp6YO6enKOokx2ANzBNHYyIpX3mAGmiioP1VabAI9
-	u3m0jdCdWO0oLfnooFWZUe5Sn3dD3wb1GP6dmHBR6ruFt8a5+iM+gtp/vvoNcsibqJ/Ck0hfyjb
-	KPKldvLXfrsCrT7h3Ys0xf3QtGPpn8nkCGT6HTDhMpOigD4xjLQRfyTE+bpZv3iLwfVAAgh41Lj
-	hjWGlpXS8Q4Lhnpro
-X-Received: by 2002:a17:906:26c5:b0:c51:3b84:6fb8 with SMTP id a640c23a62f3a-c513b84886cmr2144833166b.4.1795952827283;
-        Sun, 29 Nov 2026 03:47:07 -0800 (PST)
-Received: from Nuel20.localdomain ([105.117.21.47])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1045424866b.64.2026.11.29.03.47.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:47:06 -0800 (PST)
-From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-To: linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org
-Cc: corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	mchehab@kernel.org,
-	aleksander.lobakin@intel.com,
-	aleksandr.loktionov@intel.com,
-	tudor.ambarus@linaro.org,
-	bvanassche@acm.org,
-	takano32@gmail.com,
-	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Subject: [PATCH v3] docs: kdoc: fix struct_group_tagged() parsing regression
-Date: Sun, 29 Nov 2026 12:46:57 +0100
-Message-ID: <20261129114700.12614-1-emmaonana18@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgYj6w0D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21C71F00896;
+	Sun, 29 Nov 2026 11:48:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795952919;
+	bh=kS6JL0POCY79q/fEv/wHJhbi/ERUzjTOB4fymdB09fw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BgYj6w0Dj/oRGZkpourOmKNFNHJ3pww0yfPWzusAGG7fU3W/HFgYIVEDWuvongwnG
+	 K7wpHRIOnN97HTMubvsytDVGcMvPuNSg3taiH0lYzBA0aGSYdo8hObpAJlAcgcM9CN
+	 19c0jr3Yij7hPXaReyjWDMwxmB73XbLUdtzyrmo+gVfVvkGN04A1INuLUtLp4EeKMy
+	 tTXBSe2IZJ0BZNWTaPPgPcVQTl0KFGVNJKbII+pyiovQjGpROPgGZKwptUuzPLYTW2
+	 734T4d0xcoizWQ3in9w/hXzMvBCfEfXFjiklOahFPUSIaE2hVFdT9rRudPUecMbcud
+	 jE+y17x1TIwMQ==
+Subject: Re: [PATCH net v5 2/2] net: atl1c: free the RX buffer when the
+ descriptor reports an error
+From: netdev-bot+sashiko@kernel.org
+To: federico@rimpianto.com
+Cc: chris.snook@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 29 Nov 2026 11:48:38 +0000
+Message-ID: <179595291831.3146.7906490727635927112@kernel.org>
+In-Reply-To: <20261125113120.99743-3-federico@rimpianto.com>
+References: <20261125113120.99743-3-federico@rimpianto.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,109 +63,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-kernel-doc reports struct_group_tagged() members as excess because
-the macro transformation rewrites it to an anonymous struct and drops their
-member names.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Keep the tag and member name when transforming struct_group_tagged(). The
-nested members are then recorded as names such as fast.order; accept the
-existing unqualified @order documentation tag during validation.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Add a regression test based on struct page_pool_params.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reported-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
-Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
-Assisted-by: LLM
-Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+- [Medium] In atl1c_clean_rx()
+  (drivers/net/ethernet/atheros/atl1c/atl1c_main.c), the new RRD check…
 
----
- tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
- tools/lib/python/kdoc/xforms_lists.py |  2 +-
- tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
- 3 files changed, 41 insertions(+), 2 deletions(-)
+--
 
-diff --git a/tools/lib/python/kdoc/kdoc_parser.py b/tools/lib/python/kdoc/kdoc_parser.py
-index 80d4245acd172..54b4b7bb32de4 100644
---- a/tools/lib/python/kdoc/kdoc_parser.py
-+++ b/tools/lib/python/kdoc/kdoc_parser.py
-@@ -635,7 +635,9 @@ class KernelDoc:
-                 continue
-             if param_name.startswith("{unnamed_"):
-                 continue
--            if param_name in self.entry.parameterlist:
-+            if param_name in self.entry.parameterlist or \
-+               any(actual.endswith('.' + param_name)
-+                   for actual in self.entry.parameterlist):
-                 continue
- 
-             hint = self.get_suggestions_hint(param_name, self.entry.parameterlist)
-diff --git a/tools/lib/python/kdoc/xforms_lists.py b/tools/lib/python/kdoc/xforms_lists.py
-index db23fb650ea85..a4c5b111d191f 100644
---- a/tools/lib/python/kdoc/xforms_lists.py
-+++ b/tools/lib/python/kdoc/xforms_lists.py
-@@ -62,7 +62,7 @@ class CTransforms:
-         #
-         (CMatch("struct_group"), r"struct { \2+ };"),
-         (CMatch("struct_group_attr"), r"struct { \3+ };"),
--        (CMatch("struct_group_tagged"), r"struct { \3+ };"),
-+        (CMatch("struct_group_tagged"), r"struct \1 { \3+ } \2;"),
-         (CMatch("__struct_group"), r"struct { \4+ };"),
-         (CMatch("context_lock_struct"), r"struct \1"),
-     ]
-diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
-index 4baa78ca02b3f..d31967262d639 100755
---- a/tools/unittests/test_kdoc_parser.py
-+++ b/tools/unittests/test_kdoc_parser.py
-@@ -444,6 +444,43 @@ class TestContextLockStruct(GenerateKdocItem):
-         self.assertEqual(entries[0].name, "debugfs_cancellation")
-         self.assertEqual(entries[0].warnings, [])
- 
-+
-+class TestStructGroupTagged(GenerateKdocItem):
-+    def test_nested_struct_group_tagged_members(self):
-+        source = """
-+            /**
-+             * struct page_pool_params - page pool parameters
-+             * @fast: Fast path parameters.
-+             * @order: Order of pages.
-+             * @pool_size: Number of pages.
-+             * @slow: Slow path parameters.
-+             * @netdev: Net device pointer.
-+             * @queue_idx: Queue index.
-+             * @flags: Flags.
-+             */
-+            struct page_pool_params {
-+                struct_group_tagged(page_pool_params_fast, fast,
-+                                    unsigned int order;
-+                                    unsigned int pool_size;
-+                );
-+                struct_group_tagged(page_pool_params_slow, slow,
-+                                    struct net_device *netdev;
-+                                    unsigned int queue_idx;
-+                                    unsigned int flags;
-+                );
-+            };
-+        """
-+
-+        kernel_doc = KernelDoc(self.config, "test.c", self.xforms)
-+        patcher = patch('builtins.open', new_callable=mock_open,
-+                        read_data=dedent(source))
-+        with patcher:
-+            _, entries = kernel_doc.parse_kdoc()
-+
-+        self.assertEqual(len(entries), 1)
-+        self.assertEqual(entries[0].warnings, [])
-+
-+
- #
- # Class and logic to create dynamic tests from YAML
- #
+net: atl1c: free the RX buffer when the descriptor reports an error
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+This commit changes atl1c_clean_rx() so that errored frames no longer
+leak their skb and DMA mapping: the buffer is now unmapped and freed. It
+also checks the RFD count and index in each RRD against
+rfd_ring->next_to_clean. On a mismatch it schedules an adapter reset
+through ATL1C_WORK_EVENT_RESET. Finally, it adds a dma_rmb() after the
+valid-bit test and clears the RRD ring in atl1c_clean_rx_ring().
+
+> diff --git a/drivers/net/ethernet/atheros/atl1c/atl1c_main.c b/drivers/net/ethernet/atheros/atl1c/atl1c_main.c
+> index afab3e16903ba..8383203623c17 100644
+> --- a/drivers/net/ethernet/atheros/atl1c/atl1c_main.c
+> +++ b/drivers/net/ethernet/atheros/atl1c/atl1c_main.c
+
+[ ... ]
+
+> @@ -1952,47 +1947,66 @@ static int atl1c_clean_rx(struct napi_struct *napi, int budget)
+>  		if (work_done >= budget)
+>  			break;
+>  		rrs = ATL1C_RRD_DESC(rrd_ring, rrd_ring->next_to_clean);
+> -		if (likely(RRS_RXD_IS_VALID(rrs->word3))) {
+> -			rfd_num = (rrs->word0 >> RRS_RX_RFD_CNT_SHIFT) &
+> -				RRS_RX_RFD_CNT_MASK;
+> -			if (unlikely(rfd_num != 1))
+> -				/* TODO support mul rfd*/
+> -				if (netif_msg_rx_err(adapter))
+> -					dev_warn(&pdev->dev,
+> -						"Multi rfd not support yet!\n");
+> -			goto rrs_checked;
+> -		} else {
+> +		if (!RRS_RXD_IS_VALID(rrs->word3))
+> +			break;
+> +
+
+[ ... ]
+
+> +		rrs_word0 = le32_to_cpu(rrs->word0);
+> +		rfd_num = (rrs_word0 >> RRS_RX_RFD_CNT_SHIFT) &
+> +			RRS_RX_RFD_CNT_MASK;
+> +		rfd_index = (rrs_word0 >> RRS_RX_RFD_INDEX_SHIFT) &
+> +			RRS_RX_RFD_INDEX_MASK;
+> +		buffer_info = &rfd_ring->buffer_info[rfd_ring->next_to_clean];
+> +
+
+[ ... ]
+
+> +		if (unlikely(rfd_num != 1 ||
+> +			     rfd_index != rfd_ring->next_to_clean ||
+> +			     !buffer_info->skb)) {
+> +			dev_err_ratelimited(&pdev->dev,
+> +					    "RRD out of sync: RFD count %u index %u, expected index %u%s; resetting\n",
+> +					    rfd_num, rfd_index,
+> +					    rfd_ring->next_to_clean,
+> +					    buffer_info->skb ? "" : " (no buffer)");
+> +			set_bit(ATL1C_WORK_EVENT_RESET, &adapter->work_event);
+> +			schedule_work(&adapter->common_task);
+>  			break;
+>  		}
+
+[Severity: Medium]
+Can this check turn a legitimate multi-RFD frame into a full controller
+reset?
+
+For any mtu <= 1522, atl1c_set_rxbufsize() leaves rx_buffer_len at
+AT_RX_BUF_SIZE (1522):
+
+	adapter->rx_buffer_len = mtu > AT_RX_BUF_SIZE ?
+		roundup(mtu + ETH_HLEN + ETH_FCS_LEN + VLAN_HLEN, 8) : AT_RX_BUF_SIZE;
+
+atl1c_configure_rx() writes that value to REG_RX_BUF_SIZE. Meanwhile
+atl1c_configure_mac() sets the MAC frame limit to mtu + 22:
+
+	AT_WRITE_REG(hw, REG_MTU, hw->max_frame_size + ETH_HLEN +
+			VLAN_HLEN + ETH_FCS_LEN);
+
+So with 1501 <= mtu <= 1522 (mtu 1508 for RFC 4638 PPPoE, for example),
+the MAC accepts frames of up to 1523..1544 bytes into 1522-byte RFDs.
+
+Suppose the device splits such a frame over two RFDs and reports
+RRS_RX_RFD_CNT = 2. This branch then sets ATL1C_WORK_EVENT_RESET, and
+atl1c_common_task() runs netif_device_detach(), atl1c_down() and
+atl1c_up() once per frame.
+
+Errored multi-RFD frames (RRS_RX_ERR_SUM or RRS_802_3_LEN_ERR) used to
+be consumed by atl1c_clean_rrd() and atl1c_clean_rfd() with rfd_num, and
+RX carried on. With this patch they also reset the controller. Nothing
+limits how often the reset can be scheduled, so a peer that keeps sending
+such frames could keep the link flapping.
+
+The commit message names alx_clean_rx_irq() as the model. alx can treat
+a count other than 1 as fatal because its rxbuf_size comes from
+ALX_MAX_FRAME_LEN(mtu), which is always at least the ALX_MTU register
+value. atl1c does not hold to that for mtu 1501..1522.
+
+It isn't confirmed whether the hardware splits an oversized frame across
+RFDs or truncates it into one. The old "TODO support mul rfd" branches
+and the 4-bit RFD count field suggest that splitting can happen.
+
+Would it work to size rx_buffer_len from the same expression as REG_MTU,
+for example max(AT_RX_BUF_SIZE, roundup(mtu + ETH_HLEN + VLAN_HLEN +
+ETH_FCS_LEN, 8))? Another option is to drop and recycle a multi-RFD frame
+whose index matches next_to_clean, and keep the reset for a real desync.
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125113120.99743-1-federico%40rimpianto.com
