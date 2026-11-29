@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974719;
-	b=ovTAvB7zj418vIfoGHYu4rDk+0m9qg8uMIDGollgykS2bit9j3EFCjVawRpEnW8Y2vR9
-	 JyskHgzXW0ncJh7FCvv/fs4hSu2RJvfXi1N2VGzJyVHjKyZYVh5kuZKk14kSJjUDh7d8z
-	 xLN50qn2dVWl7ws7YW4KkH1HjmwXeXw6wW0VhNehsnplFB20PNaVRZVxawSkKhfeW11bM
-	 gS6WOxiUH5xD9W9gNlTvsNIdtHR4qlmlhnLE2eCzI/9F/LtUZWM6k4jowHY1uEZoreVXy
-	 h1xmmmE2L2bhutys1njYOLbeE1DMiRrZTvurjlbL84kxM76PZqeWmhDQ1BwKcYch4Qg==
+	t=1795975211;
+	b=vqNa3hMkRPgoGuAwo2rNC6d6mtqS/ScfAX8GbrBWec11/NEBIiFn94ewlPQPGB7/WORy
+	 x+24BQv/CGyIOmRDeGb7XhRaSgGZkn8xg3GIGEqp0twjt5XDFVo4QN478n4zNTPfgAM1D
+	 W0H85Zz6htJstY6xzevvRs3DSJxQpwk/4rlQEq7NAd+SJOFyfnEdnqDrtPCy1Sf1EpMFp
+	 eRQ27Quq9om3R8/NFtZIxJSfEEjt18NO78QMOL7lj6s8MFSTxdDVIYJfTBlInW5U8A5Sh
+	 ThDjei0fqeZ5mGTH7zcS8eilFtdwnIYIL4W16qD3dnX5RKmP0Ro3dLHCcjOSfYkYbdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974719;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=H6uN1lBfYuvnUlmCFk9eDh0778fX6PdqHQkzuuaP2yk=;
-	b=Ifc/QUt4hq5MxN/X19DgiaLLJf9SSmosv8pj+EIGMpLNwijBcm0KrZ5ldQvJjMFhSEb3
-	 gNMoH7gvKNbYaeke1P5dicbMGef56QXZShlkyViEF4Grm2JjVpiVWmR3CCE6/pVb6rEAp
-	 pECsFWy0O4xr8x2nUTk21XB8ro2TRD83VTEbeQBmn8iA4/BHwlYN7xEYsaEBt8uRMcuf+
-	 x1vIdq37730sKKy3E+aio472umzF0PYYSEzYCVNlBxTJInjIGs5vqCUpG9aenRJL0dMaU
-	 GN091MQZp7jFWVOeNK7k9vIa0b4cky3oYjEInFWe2Ya0LYyzyZebce43qrp5cbbKpGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975211;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=F+0p4FqQCB0v/Vozy9Op+clWnKrWvC17Pk4j//vrrkk=;
+	b=2Xw/9jxrclOJcAdoxUp7966aUDsNy+hxQoEcRtg8RumjVTE/LqTx8wxBUJgnzIsNDOzN
+	 tVyfCsI/UBbx/Cfd7FJ09+YvUG7puKjPfHRrQU+u0KnU84p1DHiYFKsrmykRfwY2UF+Hp
+	 VsBQDHBJGEECVoKtR+z+UWdKMsGdOS+P3uosIuRbrHKeOzqSc2qj2gUffqeQoF01/UMTg
+	 otlq7p9DgWvQZBHuNEoHmldrsqEDpVOk8mAkCj2ZF7LzkbXwgcGVoBAEAti6CkBfZGXvM
+	 s+xM7eTqs1t0lomDfPDTwp/GbooGGjv86bOd7N5+Du6DnBUiXZ/c9tO6fL5HeQqi7Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=StQkv48X;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPaohZYj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEE4606A31C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 17:51:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDEE4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D743606A68D;
+	Sun, 29 Nov 2026 18:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=StQkv48X
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9213659143bso118574046d6.0
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 09:51:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795974718; x=1796579518; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H6uN1lBfYuvnUlmCFk9eDh0778fX6PdqHQkzuuaP2yk=;
-        b=StQkv48XsygWLjZ2x5T5fs5g1bpbrr6glfgQTg/6IyyuTHfDAH9ph8WPoJoyYPlim+
-         cYV0R0jTYjLN28TGHYrdAFl1L5Q3kLO17IazdtfgIhuwfPlsT/6RgvFFDZG0iTwbvesj
-         1I0dCOJNeayg8EVxFGhYc/a0VHYuWYOMsylLI66mXGGvkXl3SEd6h7HrMEuS2f7qpf8w
-         i0Du5nMvR0lIFjxO8XYwiMEpptgDuEAbmNl61AWayQU0wc6/7q2X7PdNnD/0/oywj+So
-         1tvgT8ORfYstauKXgObgDlad5kenOkyaslG7+F6Is6Lr8pLC4rxZOCTNH2HGpH5LzuHY
-         2Pzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795974718; x=1796579518;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H6uN1lBfYuvnUlmCFk9eDh0778fX6PdqHQkzuuaP2yk=;
-        b=K5x9Jlio2iGbFT7HXVZzjgIdQbZDbrvR8lVWMZ78IscKAZBu1rICtTmft9SdINumER
-         sYz6hAce2LgWluuhQqpMzrCraVX/DdDycZxCnue6OU5hT4Pj/X3MqgzRty8pjuGLZRxA
-         KT7OgYfl01hWEP/3faKrxVwFjbXhTwNeKgxxypF+y1pLit8PvNB6bPApIIdRU3dwPH9L
-         lzldoMccutosevxzfZ0jXMALcivncrRrRm9LnKwqiaie7H1kpBXbeujNK4xAT05GoCG2
-         SB+XOlTNTbu8v8QYup2vQwqBvWjYNc3whwmX4g5rFAKaDytZQAvQ7gLAJ0jEiX7tjbcN
-         ZxoA==
-X-Forwarded-Encrypted: i=1; AL+hErHNvDIZAXavlLiz0xv2RNGC0uSIzDVDrWzErlzZdoMdWMjZYZ5eiuLqJ5DaFXRZx+7nOS09flg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+esJ/rzFMU6uA6q2UVnk3aR2fXrPGZ6b6tR4b26eRCdMNDxd54
-	kyOKNbYiUXGeQI8ivxfHwG1V4C5AcvsMWp8B54bnPbpIQd1PyKB+Ze0Pcx39WR6LlU/X6Ihcv8V
-	V5s9s9Q8GDQ==
-X-Received: from qvrp8.prod.google.com ([2002:a0c:fd88:0:b0:921:34f1:e659])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:4eaf:0:b0:921:1e23:3e9c
- with SMTP id 6a1803df08f44-92134a3730emr572119596d6.18.1795974717567; Sun, 29
- Nov 2026 09:51:57 -0800 (PST)
-Date: Sun, 29 Nov 2026 12:51:56 -0500
-In-Reply-To: <179534083350.2499182.16621119046570934510@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PPaohZYj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AF81F00897;
+	Sun, 29 Nov 2026 18:00:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795975211;
+	bh=F+0p4FqQCB0v/Vozy9Op+clWnKrWvC17Pk4j//vrrkk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=PPaohZYjzKtKgBTx0vgGe3yJXAvi7591DHwfv/NrAgRMudbkCGcgWXavrcaDxS8sf
+	 yIueoJrg1E5LdN9HI6xqpBC8fLS3imvMMpZWu9VqBS54e7IIndlUJePsqJm6st4Qq+
+	 Aq16tkyB83Fe9hzok0PQMeUTL6lkvjB0l9q9wyq7iL4q9TYhB9VnCuaMjGfphp4i/i
+	 JnvkSx5XGemD40+SK0hdVjaA3VIl+uSfTu5K81fyN1cBsWFKgnp9xC42CccHFbcsii
+	 S7VRPSKbx87o0DjdopP3AUr7rr+3TmJhYUNUJQWH48FeG5NgzRS5GJ0YMWk8rZ0Td8
+	 iEx/DyFCMCp1w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34963392E9E2;
+	Sun, 29 Nov 2026 18:00:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,117 +52,56 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <179534083350.2499182.16169984227830330896@gmail.com> <179534083350.2499182.16621119046570934510@gmail.com>
-Message-ID: <willemb.333ef8b58d479@google.com>
-Subject: Re: [PATCH net 1/1] ipv6: fix MSG_SPLICE_PAGES with a dst trailer in __ip6_append_data()
-From: willemb@google.com
-To: Kyuwon Cho <kyuwoncho18@gmail.com>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	David Howells <dhowells@redhat.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] sctp: pick the AUTH key by the data chunk type that
+ is
+ sent
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179597520974.2381430.13806987858913555907.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 18:00:09 +0000
+References: <179542222978.3276016.1235014191109840927@gmail.com>
+In-Reply-To: <179542222978.3276016.1235014191109840927@gmail.com>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, nhorman@tuxdriver.com, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-Kyuwon Cho wrote:
-> When __ip6_append_data() starts a new skb for a fragment that is not
-> the last one, it adds the dst's trailer_len to datalen. On the paged
-> path pagedlen was computed before that, so with an xfrm dst
+Hello:
 
-> 	copy = datalen - transhdrlen - fraggap - pagedlen;
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-> is trailer_len instead of 0. getfrag() copies those bytes from the
-> message iterator, but the MSG_SPLICE_PAGES branch right after it also
-> runs when getfrag() succeeds and resets copy to 0, so length is not
-> reduced by the bytes just copied. On the next pass the splice branch
-> finds copy larger than what is left in the iterator, warns and returns
-> -EIO, so sendfile() of a UDPv6 datagram that needs fragmentation over
-> an xfrm tunnel fails:
+On Mon, 23 Nov 2026 17:26:25 +0900 you wrote:
+> sctp_datamsg_from_user() takes the chunk key only when the peer asked
+> to authenticate DATA, but with stream interleaving the message is sent
+> as I-DATA chunks, and _sctp_make_chunk() marks those for AUTH when the
+> peer asked for I-DATA. If the peer lists I-DATA but not DATA, the chunk
+> has auth set and no key, and bundling the AUTH chunk dereferences it:
+> 
+>   KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+>   RIP: 0010:sctp_packet_append_chunk (net/sctp/output.c:264)
+>   Call Trace:
+>    <TASK>
+>    sctp_packet_transmit_chunk (net/sctp/output.c:189)
+>    sctp_outq_flush (net/sctp/outqueue.c:1112 net/sctp/outqueue.c:1218)
+>    sctp_do_sm (net/sctp/sm_sideeffect.c:1826)
+>    sctp_primitive_SEND (net/sctp/primitive.c:163)
+>    sctp_sendmsg_to_asoc (net/sctp/socket.c:1919)
+>    sctp_sendmsg (net/sctp/socket.c:2086)
+>    __sys_sendto (net/socket.c:2283)
+> 
+> [...]
 
->    WARNING: net/ipv6/ip6_output.c:1796 at __ip6_append_data+0x17ed/0x4b70
->    RIP: 0010:__ip6_append_data (net/ipv6/ip6_output.c:1796)
->    Call Trace:
->     <TASK>
->     ip6_make_skb (net/ipv6/ip6_output.c:2097)
->     udpv6_sendmsg (net/ipv6/udp.c:1717)
->     sock_sendmsg (net/socket.c:841)
->     splice_to_socket (fs/splice.c:811)
->     direct_splice_actor (fs/splice.c:863 fs/splice.c:1114)
->     splice_direct_to_actor (fs/splice.c:1023)
->     do_splice_direct (fs/splice.c:1157 fs/splice.c:1183)
->     do_sendfile (fs/read_write.c:1351)
+Here is the summary with links:
+  - [net] sctp: pick the AUTH key by the data chunk type that is sent
+    https://git.kernel.org/netdev/net/c/1ca5a3b4c235
 
-> IPv4 is not affected: __ip_append_data() does not add trailer_len to
-> datalen.
-
-Dropping this broken else-if is definitely right, will apply.
-
-But it leaves behind why copy is rt->dst.trailer_len on the paged path in  
-the
-first place.
-
-Matching IPv4's __ip_append_data() (keep datalen = maxfraglen -  
-fragheaderlen,
-add rt->dst.trailer_len to alloc_extra only when datalen == length +  
-fraggap,
-and drop the later datalen += rt->dst.trailer_len) keeps non-paged  
-allocations
-the same while making copy == 0 on the paged path. Could make a useful  
-net-next
-follow-up.
-
-For non-last fragments, __ip6_append_data() subtracts rt->dst.trailer_len  
-from
-datalen, computes pagedlen from that smaller value, adds rt->dst.trailer_len
-to alloc_extra, and then adds rt->dst.trailer_len back to datalen. Because
-pagedlen is computed in the middle of that subtract-and-add, copy ends up as
-rt->dst.trailer_len instead of 0. That leaves two issues on the paged path:
-
-1. Every non-last XFRM fragment under MSG_SPLICE_PAGES (and transport-mode
-    MSG_ZEROCOPY) still copies trailer_len bytes into the linear skb head
-    instead of splicing them, and shifts the spliced pages to an odd offset
-    (ESP6 trailer_len is always odd).
-
-2. If large non-fragmentable IPv6 extension headers leave less than
-    transhdrlen + fraggap + trailer_len bytes of payload room per fragment
-    (e.g. MTU 1280 with 1208 bytes of extension headers and 33-byte ESP
-    trailer_len), pagedlen underflows (unsigned int) while copy wraps back to
-    +trailer_len. skb_put() then exceeds maxfraglen, and sendfile() fails  
-with
-    -EFAULT when fewer than trailer_len bytes remain in the iterator, even
-    though a normal send() of the same datagram succeeds.
-
-
-
-> The branch was added by commit ce650a166335 ("udp6: Fix
-> __ip6_append_data()'s handling of MSG_SPLICE_PAGES"), when copy could
-> be negative on this path. Since commit 736b380e28d0 ("ipv6: account for
-> fraggap on the paged allocation path") a negative copy returns -EINVAL
-> before this point, so remove the branch.
-
-> Fixes: ce650a166335 ("udp6: Fix __ip6_append_data()'s handling of  
-> MSG_SPLICE_PAGES")
-> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-> ---
->   net/ipv6/ip6_output.c | 2 --
->   1 file changed, 2 deletions(-)
-
-> diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-> index cb648c839431..5887e537f662 100644
-> --- a/net/ipv6/ip6_output.c
-> +++ b/net/ipv6/ip6_output.c
-> @@ -1742,8 +1742,6 @@ static int __ip6_append_data(struct sock *sk,
->   				err = -EFAULT;
->   				kfree_skb(skb);
->   				goto error;
-> -			} else if (flags & MSG_SPLICE_PAGES) {
-> -				copy = 0;
->   			}
-
->   			offset += copy;
-> --
-> 2.43.0
-
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
