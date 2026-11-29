@@ -1,80 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.188.205
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795967569;
-	b=5XDL03xpDpC/zdKWdpHqC9j0MWoRT4C9z8tzL4laELYUwTBnovG9WLL6FJPb1mZJ3MNX
-	 P3QNQmuvNHee8cURMO0rC6ZbQqcWK3EW/w9UEgT2Owdd3y8vHnpLfsVLSyG7xvyUVDu5e
-	 k/Yb9qZEYKrarIBANGitiYeGpjJ4cA/Lsj1BxOCgxV0dZy7LGcKM99C6kiKSRQQAI5xLb
-	 EfndnF460fzBokGc0/5yixqZhnE6brrhye/rKKJBWJTiMyPeJz549OfKXGGD3fwyzk9Ra
-	 9z0VFYgdPnE9akVT+jnErXX5fumT5iTRHPDgg5O/wWd5I4d0sDo6YACLmKV3MlgeUZg==
+	t=1795967675;
+	b=C4vej79NMKXyT+kaJ3ywskQmMiOfx2/g7jwsXScxMu0IwYyiYVX5/ismrpCO1Wq/Pq6b
+	 v6KuXjMrlNkGZuAOcYStTtRGOPd9HamgYtrt9zhaN1ND48NkOqWZ8m6+4OAp9OzmRRg7l
+	 7LLc2HB0DaHD0bfpkdhzYJ6SK8RtnbAqhOtqC8iqKxcN7JagzExHvm8A/Y1bEYzJWK2fA
+	 mOfotDMZyb3Ul0+cIZJj5vgziSDuBRrpVB60Y30GAKqJuguLJdY7yO8aU9zKwKTLTqIRC
+	 OjIr4tN05j0JgGphqfSsmZzghaIGmtgy+m0zw82mjaPHnndRHXmPRoQHwO/oncoDDjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795967569;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=Q9u3e27C74wbry3bNm62OBlUEO+vuxZtSL4LuO1qJD4=;
-	b=WN2onw5CIQADpLziXuvAxsP7UIXIv7rGzzLA3Sp9OZ2bBICWRjHP/8qMSa39KPciM9Q2
-	 Gj5LOJ8wXUf5+goYWxyQOXheoFNwYZT8Kkqd58KPowQSYPQxBljmbDS+9qa99gJv8QQMC
-	 iFiPLsnUWN2tTm8fhNURcuQWIFpzy0JCx8BFGsgxEZftRns9qDYLaBysqyjaThagAj2SB
-	 yzELvCy5MACtA3KK8tpmNWbh2nDbiI1gkz5/No/WfN9ikkwdIL2OIq6C5hBgHKQBaDdN7
-	 H/xnAF4YURixWXnT2ZI6bBnBlcQxRR4gspQDSb4t6SrTXE34TQ8AcRspqvkQhAVUNGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795967675;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=0UzmfgDOoFnWBxFeepwdXty4wXbsDLO3WmUn49P8t8o=;
+	b=18TtRgqQf0/huwcneaDsGXTwvzuYAKh4DWwN0AZQAxZToRbaVWuS7UHp157BQ5h4VPE/
+	 9U1eAcHrWg5IYmN5oRAjge5NzituE8Q9LHHWQMHJglsUEgKhlfn1IAxhUb1VIUrYu/36t
+	 Yh9KZhnIrQNboA7tPXwbi8e5CwnhCUT/YdcLsdz0ADdAsFsempBihciw0O0rs/R57po2O
+	 ZgpOYqNNsPq11o6bNcRLWJArtUx5vAWLTvL99vLuVcIu890Cf1O/AOq2r7sxR9U2DOkYX
+	 Rz1dv7T4jFHISOoNplWc3Vcrdw/iqjLqBGjFDtMb0zzGPFStNvQ3w1/8UsxMIYzZvhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="MAqqm/08";
-	arc=none smtp.remote-ip=66.163.188.205
-Received: from sonic311-24.consmr.mail.ne1.yahoo.com (sonic311-24.consmr.mail.ne1.yahoo.com [66.163.188.205])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=dQztAG23;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D962606A31C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 15:52:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D962606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55253606A323;
+	Sun, 29 Nov 2026 15:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55253606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=MAqqm/08
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795967568; bh=Q9u3e27C74wbry3bNm62OBlUEO+vuxZtSL4LuO1qJD4=; h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=MAqqm/08h4lskKy+8REqnoFdKyPIXOt1PSXNZ5ir7k0jJw16Fh6a2dMGWmC9fZQDUVoAbBRWi9zQphEWDKACzFQoCu7gyU2ZBxAHOVWt6nhFm7OWi3CpPAEnd7t+aL7WViTqo9tfWD+D0CrINe3ivt4rxjS4CP6FLZrgpHjfM+5+Ws/1vaS2RRt8j2hFAEtz+/PLpXUtDwKX3+wEGa1pB+ml3bYHO5Cz4cKMtPLXCDDVACBoPZX6remv2wO8xDN0fkRyHnpvt5GjAC0oz1uHIesEaS/UpBVbActizajfkPfbf3NKFOnZcsWpfNcpkEOGXyVorZo3RXDaeb0cr5rYuA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795967568; bh=yx8pt2qnqd3s86EL8bC1qHNiq5WRKaniGFXoa+h4Kfl=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=bnvvndFzuvPW4ZOTquiPMHbzzYJYRWLmnzWtm5ocygGqDAhmRlLRbDglNJYPh8SN0AH928vj2nXANCcJpd2o2VXg/IhD4XCKYD8Nd9B2Lkm/d920VB3aNJRXk6RBIjoj5xZMid/Dli4s0cheHXa+zMxJoqdc6UsEI3JtS/+w3A8dVsPi4C/TJ6a30RREMZTE7ttdP0z7xrAVJIRU1bsFqWHNN77T6KSM/IFALIqeV5q3l+Grm+5pPTPfmCfI/xnIdRYw/NGj1QoIDWwU66MyFiuhnnpY+Nz9HnzQMHzQ0zGNSXbIY+wxX6j0Q7yqmwl78sPNwRTlGBtohIdCunMe1Q==
-X-YMail-OSG: l0En34EVM1lxIzkWSNYbD5JKJcWnmJSXy6RDrM5Xje0Kd5O3jPSS3pQZIpWlaGR
- zHOI9ixtTZFEOdnR4ktDR1tws1r.lRtOcrtg68hPkCi.pCdky7DcBucLT_lENPU00gXR1hrUyv11
- jSpEGn7UJ4lX8Woji_5fjQIX9JXWU2YkopsFeHV5Y65ICIy8UPezhdWiBd5aKf1.JB7dVuvWEtO5
- 2sTXo3T1XxDOfZEw_mTQgXCy9pyRnGeOghrvT4VFWTJiur29.ddTgbGcarHFtGiPnkCf2w3eFlYJ
- JgzDDsS5OgJ4FYotrFqugIHsImchsKVpRwtodaF7YeIZnctLISwG2Xf8JzF_XXMCOi03SrgaXkOn
- 3cvBgn.SB4Z5walYryxyfhByZ3BdWisBoLC59C9Wonmo7G6_rL8Wk6kycKnflcXRptO0nX5xnqK7
- rMhRyHK4Y4d7MRFtsIPNT_.2dPZVNXl_rwaOo.FDasgTg_VLqCGZBEd.RDZp8wG6yoinRfOhKI0d
- TtI7NOeSHQ5dyDZUdq6ElLf6EQdtOMhGh86JKMM4sj1tzFWU8fSOR4EF2jHrmNgyhe_0dsV_ISjp
- vxUMO49UklLdeomR27w2QvtxqEMvPWGZoJNrDH0G_Qprwi1RwufZZDIIdqjqxwda3dB0ELcIY7I_
- edR7Y123bFgLfTkbHOFhaEH4R0bJmjXZ6o0tIXiesSeJnAu2A6qtdD6TsTLWRNf8A3I1NftM0TtK
- SwWL.Zy3a7wM8gscchkp4KibwCHS_VgObpe_dCelMAYm8ug7wbSMHvPziMObJJjdK.IF3fjDDRmT
- JI3yq9NO9mnhJBVo0aGcfv5YCy1QLRkwgDCiZg71oi4ElN48LnZDrbpSltpk6ceZeIs84XsjvrT1
- lQtN_.c4Zx3DaNx1kTxPkR_IK6DN29eH2zo5VQzI18dqd9jqoZqsVQffJrYYq9.qEsYb7DI2wsF1
- d9sMOy4eUxM3SrXIuRDvwYxeRbxSFyb3Vuwq80y8MsAeBqPiWUsk7laBwT3fnwOCdUaMLcSfX00R
- l1RtZTwm3QPW3AgAO6biW8sMiVKp2S3ucuh7Be798hsYvlyhL9N8ftxwJXKYFVPoBOSlyyDQGsly
- 9OGMnrfUNzIPXTyr4kH0EiHCre_mlENiPijl8y8eNv_NSevvhHy5.pMPQZ5NTYTC26ecmiymXq4k
- 3.GqOVchWtDLLh9d8o.iVND2YdREI_UE2zf4mdrEekkn02ACvVhnGaHej0YK5yCuqFNlb.pfcl6D
- vcoP6UYSwdWR.5XCWTUbvce_JoyTTK0OWR8ycXgblIds_1xl3lnASFnK_UegkqOLoHUuWDFSuhe3
- lbxvqkGeEqMweVbXHO3KSN67Hmm727fjp1YCVepvuSmhBhYKRy7ax_i.V2LkutfFmP_fHSfIH8RW
- b9JAnbzAWok4QOBnNbhCNRma2voAuptQaeNqEjAYq1nSSfUd06qG6DXnBxMOCBfXhnrMGH2oGJgC
- pStfjuMoRsEk9oxmvtavQSYHYHEv5gYy3A380TlWXakpDj2XWEW_Kqdk3.dmt_wlm3j3qhltXH_0
- KP0Wf8bwNmjhjLZDLdmHz.cC7fRlUXvuhX_reY5B4_jK5opSh7sBIFQPbbCji08RsYErfA6E4_AW
- 0fKEB9dK5kl5xpgU39acFXh6FpsjiPr57sW.a8ydxyOQxV2ahH8mZvI_l1GLzhFfymlSKEoTJVfl
- wh4ABMkzECSw32F0.UqArP9emupPjONP3rB4lhh1BTdMAg0F5GMTapHWruwlOro1SCY7K0tdqRrE
- UoMrRqf2zscuwwqEcKetBEyJHNZbkVT.U6x6Ouejt29QccuotWFzSqWM94InmgkeIY32SyjAZsJL
- .of_x1Fec1EQnpbtkp_eiKjCUJTaSRr3blQ3S00hOOayxHKriZykRKXXX6C2CFxKM.gCmzaKjKZL
- oz8CdKDhd6Zm4dCdZ8QOZ_6uK3xp6M2dkOFcgv32e6ckM5Gk_IPRbKSCuaFta6.8xtaPosELnCpV
- bVKza0qPFYdeLr36goaBsgV0eAbVNYK_C5LXtvMrxtK3WIaomP911SP7u7oL11txJU9twrnRkI5v
- _cXa2iJ9r_YfFWK7CxgIEvxnnq9ktRgBkl1ENTReefRoXplLneUNAf1RrAg.EsP6kjf98tbfR5JN
- 25Mm6sDdreGa8LXdKLMDywPQLrRZAMpipNsVHm2Ts0x5dsI2hFqMbP.BVnl1xFt8_X2NUY0SBnDT
- QsiZWHG0kl_yo_Byfu39wm2l6vYh9G_UHydHjEw3.GMvxBPRkBeJtJD262ZGGBEykF.z.kpAT_EM
- d93XX7e9lZusPG5yUjyWVoPfKgCWzi407NmokxDU4yQ--
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: e432a656-c285-4b1c-bb44-49b0c4ac5152
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic311.consmr.mail.ne1.yahoo.com with HTTP; Sun, 29 Nov 2026 15:52:48 +0000
-Received: by hermes--production-ir2-7c4859dc89-lptdq (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 796b9b33ede7e3870ab150569b94ec84;
-          Sun, 29 Nov 2026 15:52:42 +0000 (UTC)
-Message-ID: <b223f6f6-d210-42d4-a31f-604a9bbbbada@yahoo.com>
-Date: Sun, 29 Nov 2026 16:52:40 +0100
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=dQztAG23
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=0UzmfgDOoFnWBxFeepwdXty4wXbsDLO3WmUn49P8t8o=; b=dQztAG23jobdxtiRBbZ/HXsbWE
+	WaspNckUlEj42tq/BgFH0q+aaRJZIqOEdIyn/TshqnuLPdEkCJ73t2psb+Nz2hDC1ZtFIy+ETeOMJ
+	xgi8KxrN3phMY7XqrSmtaRImJsxhWbXryExHqrnVJsu9wSL32KkzNTpLJt84FEWEb7Yg=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xXhEP-002AKK-RR; Sun, 29 Nov 2026 16:54:25 +0100
+Date: Sun, 29 Nov 2026 16:54:25 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: David Yang <mmyangfl@gmail.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jian Shen <shenjian15@huawei.com>,
+	Jijie Shao <shaojijie@huawei.com>, devicetree@vger.kernel.org
+Subject: Re: [PATCH net-next v4 3/5] net: hix5hd2_gmac: Use mdio child node
+ for MDIO bus if it exists
+Message-ID: <74dea773-6534-4269-9c3c-02f1dc5e487d@lunn.ch>
+References: <20261126005524.4156940-1-mmyangfl@gmail.com>
+ <20261126005524.4156940-4-mmyangfl@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,38 +70,17 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] netdev-ai Sashiko instance failing to fetch threads
- (Failed)
-To: Stanislav Fomichev <sdf.kernel@gmail.com>
-Cc: "kuba@kernel.org" <kuba@kernel.org>, netdev@vger.kernel.org,
- sashiko@lists.linux.dev
-References: <90f997b8-9862-41f2-9577-f935fad75041.ref@yahoo.com>
- <90f997b8-9862-41f2-9577-f935fad75041@yahoo.com>
- <awuiWdX9IgN4UGsG@devvm16445.scu0.facebook.com>
-Content-Language: pl
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-In-Reply-To: <awuiWdX9IgN4UGsG@devvm16445.scu0.facebook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126005524.4156940-4-mmyangfl@gmail.com>
 
-On 11/29/2026 4:56 AM, Stanislav Fomichev wrote:
-> On 11/28, Mieczyslaw Nalewaj wrote:
->> Hi Jakub,
->>
->> It looks like the netdev-ai Sashiko instance (https://netdev-ai.bots.linux.dev/sashiko/) at linux.dev is currently failing to fetch incoming threads from the mailing list (while the main sashiko.dev instance is working fine).
->> All recent entries are stuck in the "Fetching thread ..." state and immediately end up with "0/0 Failed" (author: unknown).
->> Recent examples from today (2026-11-28):
->> • 20261128080700.3828378-1-kuniyu@google.com
->> • 20261128083639.1404522-1-yuyanghuang@google.com
->> • 20261127-mptcp-cmason-fixes-v4-0-3f393ea8c48d@kernel.org
->>
->> Could you take a look at the fetcher service / logs on netdev-ai?
+On Thu, Nov 26, 2026 at 08:55:15AM +0800, David Yang wrote:
+> This allows explicitly specifying which children are present on the mdio
+> bus, like commit 4d98bb0d7ec2 ("net: macb: Use mdio child node for MDIO
+> bus if it exists").
 > 
-> Looks like lore is returning 403 due to missing user agent. I have
-> fixed/patched and re-triggered all 80-ish failed series. Will check
-> tomorrow to see if anything good came out of it.
+> Signed-off-by: David Yang <mmyangfl@gmail.com>
 
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129020508.70428-1-zhaogongyi%252540bytedance.com%40sashiko.local remains to be retried.
+    Andrew
