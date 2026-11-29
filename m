@@ -1,99 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795995340;
-	b=XOrWJpUeeLQ9nVp56wPsQt25YhVPWKpfIQ3PU1Hj0BDvZLVCCei7E0xKXTnnBBhVoRyi
-	 ezcrkDKhJ/iq4YxHEqD65nOKz7KBWCggtMH0z4lf7VNKWXhWIi/lGKFPVpoR8Anw64Wz+
-	 b8BIBUpAxoU67uxbKzOiXAEQ/5snfWKKjIJ+9730fw/oTnIpirdKCSS7t4s816oyhJZcp
-	 JMxOxoAHgx6wWH5RLER0bIZjYrZcNkojY+IJl3GjTvZ5qbjS9pjqkhE+n2LMfBv6c6SQj
-	 lPR/yTeXPtZhEZFnFlKlEVfwVVAkiInWhzFR+VDcQEmSxa/INP+zbIT/ogGxTd12N8w==
+	t=1795996025;
+	b=0OOdJ/xkkRxbsYwk4yxMYN3ccGDxyw3mc830o/1d/o7+fvU2B/Q0CdAFZ2H13Ga+EyIj
+	 3z5B1h+I/KJHCcQMDSociAKCXuwK3ezbw1Gpgi2UcKOlJc4nEA6zn3kIBCvrIJOQ0HO18
+	 AAJzrwRNvMypKuKwXce5+58GH/imbLobiQ0+XIH1sx1CTzjX2CF2EU5LOJs4RMjfY5HwA
+	 Qc0Ms6aJhn6hD+rHo4Zc0T2baxB3464v71asiFaEm8yqg2LDEzb+mr1bTC1ldQWlwM7vJ
+	 KGtZA/e/IxZCeVSRUC5IFk2RwEXTsTdtaR5dOdQMr2UjSFjsqrWvskVTITj8meAVH0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795995340;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=UTHdjcCmV1UkcczFe44RdM9f5YHOdBUS8ntIMI5PY/Y=;
-	b=fzhbThlm8LysStJJ5zJJkPs+D9s3FoCzQ9CogKTwQk+gJGR4lZC52DQ+0f4nhPXOyRd0
-	 AgLVVqHZUiyhwuHs1Pm3yucYCC6yXTLbKJjil2H+nMgw9u3LR8ndM4yAbmeLapnMuNNCf
-	 HGj+exUd9hEi4/Wi422JSeQPq0QukL2/VcXxxERC4BUUjCNMszDy1UuMJSUI21cG2DSIf
-	 pJafRFvjAfsc9OWLzfqm0/CZ9otRqvzNHf/CSHpOhPX7xryT+AHFdK8j/hiYe4jJT/y1l
-	 DjBYbcQfriVaV0MZuKnrbNdA8UsNZGFvvjvF/A250C0bNft2pXBM/N3W9MwLHDG1yhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996025;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=IT98LuQQZXsCZG3VhB7/VaA/3GWJ6agvYh7X81vHP7I=;
+	b=eRD9oPiPdQNrDqZW62HNVv4TmeUWkFlW5P8q0/+O/HnEO9Z6w2LMg3TFg+I0i4LGbiXX
+	 6w3tnj4so1eRQiLCMkTfll2cEX61aU9/l777AWIm865uCjKf3rHe+LaOMgPr5zlPUrqlH
+	 pSy5o1avo/sMqEYgtWffb11HQyNdJb/apCHWEEARCn9pI007HCvc0sb3nhIp4alxuhvfC
+	 hqajDiHw4y/lDaDybH+xMmLmUyPOAn+QvfLR6qzTiZzNSTT+CLp1LMGGGw4SdI7NOmGOd
+	 NIWdB4sqYRz+8cXDeGaQ7gVWEYbYLFW5BRh32Pa0t1EALG3GkPJK9uIpTsLqxszMvKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UygvswRG;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=jonasjelonek.de;
+	spf=pass smtp.mailfrom=jonasjelonek.de;
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=lppOJOs9;
+	arc=none smtp.remote-ip=212.227.126.130
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6152606A31C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 23:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6152606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B05606A337
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 23:47:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B05606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UygvswRG
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f020d0169eso47815665ad.0
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 15:35:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795995339; x=1796600139; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UTHdjcCmV1UkcczFe44RdM9f5YHOdBUS8ntIMI5PY/Y=;
-        b=UygvswRGJh5tau4UiOcnSXd9fLzidPM/d5ro9RX5Ao1qugykw/4MK9wJKyfDF78AIY
-         SQvmOvRi7BLm9dg9YdteZBZWUie4vEgjhDHPMyC5GASyl6XQ8T6JOSDAzUs4m8C5syjn
-         KPnhIaN1UM7ycSBvzF7I8WXtlHH4Y9h2fZXWR0lYIX/f2V6jlJ0QSA3OQgXBy9EwDXyG
-         yJX+xPCh+ORdQNKT+erksFl/SjYHxRx5oEYnIok3rBqDhSLIt1+kG/EZ5NyVTOuu1WTI
-         TXLUmE13mhF/x6HbbJexOSbWIKdYkCffQpEPq/WA0P6IcrQh3rqZMoC/3VhDmRjWhcRa
-         yw5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795995339; x=1796600139;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UTHdjcCmV1UkcczFe44RdM9f5YHOdBUS8ntIMI5PY/Y=;
-        b=cUdwJ3PbTeO3e4WWWsPfCUvA65yOQohOq20MPq/FmqqgD1gZ2+WmpDScXadjP0V97n
-         Bb9Ws3IGhpm3YxJhk4Ae2+MVRSLjkH7CKQWGjVA8hNqGWuUreGdiydL2AKoVvy/Eclaw
-         fPDSmmJfApZx3pdxny7UcZ0q3FYC7JL1VNQehdH1GxHh/S7J4KjVIZ/u4RNgf97ZX33J
-         mynh6GSSMo47Jc3FS/qzfJN/nC2UQsPYWfMjKzxsBdL+aJAhzlV8QApaiJ6NRlS60cPf
-         l3LElTta+APh7X2+hqYVa/QRDCbaJRtnDuEde0tXNV+VCOXzBOm4fsHs8qxsD7tp785Y
-         yQKA==
-X-Gm-Message-State: APuU4Z8tGMQ1VQ7h/cT6KZ/mxBzeb4DfPaH1j8MuazvK6Fr9OmOQGhgj
-	iK4cpjS/x3qnAWd51HBnRvu4OcZ06l3V4f3rU6FzsX0Dv0wscdmQzcBn
-X-Gm-Gg: AZFdTZdh6yOOTrba5qcSvPeTOPC++EkXFupktHq/UIdJZSsPpwsFHgWsxZW4oaGo5xB
-	CQfGi54vp9oiUZq2MKAShTmUUp8ZowuuduSUe/bvishs5w5U2hRf1UntFklsSDDdrM+B5y94KwY
-	8o96VcKZmp1r2d8JCTNCY34ozLXwUAyfBentpwwrfXeFSQ6JoQwKfkahT5qzBcXHMgmXtNROSHz
-	Z+veFyjHq2eFlGVogpjeOtevFXaAXDNtFTVus6FEXq0jeSi9Mk14zs9T/vdsdC27FVvtD6oOvht
-	552wceapuGurzL+KyyUPik4XLpe0bgA3es47Q4z8XHvBU3fPOK1X8Ly4ygAgr/DX9/fKamhKC+/
-	6adSOFdGvQKwmD82rXmIuForBkYAWtyZJcERSSp2WKkBElnVo4PL7hfopWFxHWUdm+vgGWuC8zU
-	t4RxVyIvreQLmZxt5p8ievPXWq4bWFgSRnSuUZoBl5mRlrrafXUHVvzjkV8J7UDpPzirSTWepSK
-	jykEm9BU0Hv3Zx0zmTRCNfa0dWio7X6h1jYSMw20b5qdsBBofumv9oK0Pl6yOTwuLmQzYbn47XX
-	6KlKeINXBd3ym/Gwb1MUQVajoMNERXgITktFBYdBxZyDz0yNI7arbpT4wIdTqDvkXSX1p39NTQ6
-	e+bZlLIMhxs6xeuiGVtGl059uny0krk32zg==
-X-Received: by 2002:a17:90b:4ec4:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b41c8ff5b6mr29863501a91.35.1795995339022;
-        Sun, 29 Nov 2026 15:35:39 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4dfbe54a2sm29879553a91.17.2026.11.29.15.35.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 15:35:38 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 29 Nov 2026 23:35:38 +0000
-Message-Id: <DN837O4KWJ5Y.1LQ3W9CIXP2FK@gmail.com>
-Cc: <netdev@vger.kernel.org>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
- Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>,
- <bpf@vger.kernel.org>, "Jiri Pirko" <jiri@resnulli.us>, "Victor Nogueira"
- <victor@mojatatu.com>
-Subject: Re: [PATCH net-next 1/1] net: neighbour: skip the stale dst lookup
- for a redirected skb
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Jamal Hadi Salim" <jhs@mojatatu.com>, <willemb@google.com>
-In-Reply-To: <CAM0EoMkHcEp3g2zmwU8reyt2MmiuZFB8O9wXkeWFsS_Em8v6qQ@mail.gmail.com>
-References: <CORE-J9UK.v1.r0.20261120103344@mojatatu.com> <CORE-J9UK.v1.r0.20261120103344-1@mojatatu.com> <DN09UU4NHKLV.29WR92GGDPBP5@gmail.com> <willemb.22774a928906@google.com> <CAM0EoMkHcEp3g2zmwU8reyt2MmiuZFB8O9wXkeWFsS_Em8v6qQ@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=lppOJOs9
+DKIM2-Signature:  i=1; m=1; t=1795996023;
+ mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
+ rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+ d=jonasjelonek.de;
+ s=s1-ionos:rsa-sha256:UZFk+7qLi3tQ1h4ZEXRb3pr4Zt44
+   q0imDOM6mtAp1tBfeBi5cPtTyPn6NDvT40P8yxMAKLRDa4A4M8dYlEPwOvUUDizjriYPkozK7Kk
+   eDohZ1wVG5i1hb6AuKODa7ngkq3oomhfz0Ty6mrtgYwhYTCJbcVXKs3dAMv6PC1W7qeZeiavUjO
+   mW2nEETXyJlP01spcIndpxi53UbODlDVMp63diWeimNC+5p7opB+48Yejqs/Uyu65SrZdbV0LC/
+   tfj8Ra/tTewnMf1E+h9jx0W7gcjev70FntHLCwcx4Gvquja47Li9X4tdRDoJGQ/GP3f6B+KwUFx
+   9ZXKEkRm4tVGFw==;
+Message-Instance:  m=1;
+ h=sha256:
+   wYZT5JRjlcN5XSjLXg2BL9Xikd13NfFuiS1+l/mq6is=:
+   NIn+bhkGnnmyIvLtLAj558h+sE9+0HiiEVWRV5NfO3w=,
+  sha512:
+   PB9/lh6yb1q0jJhLJl/KW45y6xfieQXu1VWojxotSUlyuavWnDSjvwZjctLbOpyuSLhaK6PSBlEq9wUyQQEJ6w==:
+   4FRN5D8No3Z0lKBN3L7bLo3VgEuTqIWLxYdINER/zl7eNSJOXnhydG3Km2L8bCHeeZxTQ4LOM4LpCqxyJxs5mw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
+	s=s1-ionos; t=1795995970; x=1796600770; i=jonas@jonasjelonek.de;
+	bh=IT98LuQQZXsCZG3VhB7/VaA/3GWJ6agvYh7X81vHP7I=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=lppOJOs92+ahsV8ciMSWtfzjTOKZ+uE/LiHRpjW1XoKdyw5PQW4pXcqxC8wcMO2d
+	 ZuZde6eKOzLdeRaEvAjQX6nDK1M9HF5FRaqHH5aeLwCiqV3cCSDoobC7dZkAznRs5
+	 7GpL55HLomfGxlLTXKs4HPWko1r7sV6tzri1pXcyybGqITkMeJwvlAKjkVh9MRyt+
+	 9Xzo9/HfOhTVxAi7mITeVK3K0CqeapVn1sUKk1GH/ckIl1NeoCuFQCzIk7a0GGWKJ
+	 hpqJwNrrs1kEqrXXpIRXbWEQmhzq6D/IpJiF6nzqaRA1CuqNVU6B34mfgcpV/eZgi
+	 5egoc4cwnnyL6WLsnQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1MMXYN-1xpDFu3c7L-00Yqg3; Mon, 30
+ Nov 2026 00:46:09 +0100
+Message-ID: <3c52e800-fed6-4687-8b5d-96d104ace2c5@jonasjelonek.de>
+Date: Mon, 30 Nov 2026 00:46:07 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,14 +81,203 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 2/3] net: pse-pd: realtek-pse-mcu: ensure MCU
+ does dynamic power management
+Content-Language: en-US
+To: netdev-bot+sashiko@kernel.org
+Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, sander@svanheule.net, russell@personaltelco.net
+References: <20261116115224.1454885-3-jonas@jonasjelonek.de>
+ <179506764349.3136.14504567519359431973@kernel.org>
+From: Jonas Jelonek <jonas@jonasjelonek.de>
+In-Reply-To: <179506764349.3136.14504567519359431973@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:ZK8PqdYVAuljDhyLGUAsFzjXd5+ZTAUBU7ANbN5Okxh3ibRc1SQ
+ 5xDOtSx0faCpkPhwGOJGqHIpiQ70wYS980ven+xErClE+SwIP3UbXz8iEpO/6gyXpsqW0bb
+ I8Q5NL6+2wYXnXyM7ctTwFbPfjbhSVrSjDo0W2x3T8mpzQu/LUlhpP2kJVH3YUOcNP2pBI/
+ 7/XcdAuppKdiUjCP/NUYw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:5H8GpzgPfzo=;GtbniLw3m7RYmrw1aeLstVebVOp
+ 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
+ kQ1L9j
 
-On Sun, Nov 29, 2026 at 02:39 PM Jamal Hadi Salim <jhs@mojatatu.com> wrote:
-> This is a bit confusing—what is wrong with the code as is?
-> Unles you are pointing to what Alexei said - I believe that has to do
-> with the commit log (and not the code).
 
-Right. Only the log. Sorry about confusion.
 
-> Alexei already acked it despite that.
+On 19.11.26 06:54, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwo=
+rk
+> know by including "pw-bot: cr" as a separate line at the end of your rep=
+ly
+> (one such reply per series is enough).
+>
+> - [Medium] rtpse_mcu_register() (drivers/net/pse-pd/realtek-pse-mcu-
+>   core.c:854-857) now fails probe on any error from the new=E2=80=A6
+> - [Low] The commit has no Fixes: tag, but it fixes a user-visible defect
+>   in the original driver commit 44566e614d84 ("net: pse-pd: add Realtek=
+=E2=80=A6
+> - [Low] In this commit, the comment above the 'disable-ports' GPIO
+>   request in rtpse_mcu_register() (drivers/net/pse-pd/realtek-pse-mcu-=
+=E2=80=A6
+>
+> --
+>
+> net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management
+>
+> This adds a command that switches the Realtek PSE MCU to dynamic power
+> management with port priorities. It uses opcode 0x17 on gen1 and 0x10 on
+> gen2. rtpse_mcu_register() sends the command after discovery and before
+> the disable-ports gpio is released, and probe fails if the command fails=
+.
+>
+>> The MCU may have any power management mode configuration by default
+>> but the driver should ensure that the MCU performs dynamic power
+>> management with priorities as advertised. On certain devices, the
+>> default MCU configuration ships with another default, possibly
+>> preventing any power delivery.
+> [Severity: Low]
+> This describes a user-visible problem in the original driver. Should the
+> patch carry a Fixes: tag?
+>
+> Since commit 44566e614d84 ("net: pse-pd: add Realtek PSE MCU core"),
+> rtpse_mcu_register() has set PSE_BUDGET_EVAL_STRAT_DYNAMIC and
+> pis_prio_max. It has never put the MCU into the matching mode. That
+> commit's message says "Power budgeting is left to the MCU firmware; the
+> driver advertises PSE_BUDGET_EVAL_STRAT_DYNAMIC accordingly".
+>
+> Without the tag, the stable and backport tooling won't pick this up for
+> kernels that already carry the driver. Perhaps:
+>
+> Fixes: 44566e614d84 ("net: pse-pd: add Realtek PSE MCU core")
+>
+> If the patch is meant to stay in net-next with the VMAIN budget work,
+> could the commit message still name the commit it fixes?
 
-Yes. I think the patch is fine. I don't think log change deserves a respin.
+Makes sense. I'll split it out and send to net separately since it actuall=
+y
+isn't tied to the VMAIN budget stuff and strictly seen a fix.
+
+>> diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/ps=
+e-pd/realtek-pse-mcu-core.c
+>> index c70b09ca20122..d8b6e05039397 100644
+>> --- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
+>> +++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
+> [ ... ]
+>
+>> @@ -826,6 +850,12 @@ int rtpse_mcu_register(struct rtpse_mcu_ctrl *pse)
+>>  	if (ret)
+>>  		return ret;
+>> =20
+>> +	/* ensure the MCU does dynamic power management with priorities */
+>> +	ret =3D rtpse_mcu_set_power_mgmt_mode(pse);
+>> +	if (ret)
+>> +		return dev_err_probe(pse->dev, ret,
+>> +				     "failed to set power management mode\n");
+> [Severity: Medium]
+> Could this break probe on boards that worked before this patch?
+>
+> Both dialects now define the opcode (0x17 for gen1, 0x10 for gen2). That
+> means rtpse_mcu_set_power_mgmt_mode() never takes its -EOPNOTSUPP path.
+> It turns any non-zero status byte from the MCU into -EIO:
+>
+> 	return (resp.payload[0] =3D=3D 0x0) ? 0 : -EIO;
+>
+> A NOT_READY reply only gets the three resends inside
+> rtpse_mcu_do_xfer(). It does not get the bounded boot-retry window that
+> rtpse_mcu_discover() uses.
+>
+> Some firmware variants may reject the command, or fail it with -EAGAIN,
+> -EBADMSG or -EBADE. In that case rtpse_mcu_register() returns before the
+> disable-ports gpio is requested and before devm_pse_controller_register(=
+)
+> runs.
+>
+> On boards with the disable-ports gate, that leaves no PoE at all. On
+> boards without the gate, the MCU keeps its old policy but the kernel
+> registers no PSE controller. Before this patch, those boards probed as
+> long as the firmware default policy was usable.
+>
+> Is it known that every supported gen1 and gen2 firmware accepts this
+> command? The changelog mentions "change error handling", so a softer
+> variant seems to have been considered. If warning and continuing is not
+> safe, could the commit message explain why the failure needs to be
+> fatal?
+
+There is no known firmware version that doesn't support this command
+and this quite essential command could be assumed always being
+implemented. Moreover, I think failing is accurate because if not, the
+driver would continue to register a PSE controller which claims dynamic
+power management but actually employs a different policy in the MCU.
+This is the current state, though not on purpose.
+
+>> +
+>>  	/*
+>>  	 * Some boards gate all ports through a hardware line; deassert it on=
+ly
+>>  	 * after the MCU is confirmed, so a discover failure never ungates th=
+e
+> [Severity: Low]
+> This isn't a bug, but this comment still names only discovery as the ste=
+p
+> that has to succeed before the ports are ungated. The new
+> rtpse_mcu_set_power_mgmt_mode() call above is now a precondition too.
+>
+> The next patch in the series, "net: pse-pd: realtek-pse-mcu: configure
+> global power budget", rewrites this comment to "deassert it only after
+> discovery, budget setup and management-mode selection succeed". That
+> fixes it by the end of the series.
+>
+
+I'll fix it in the split-out commit.
+
+Best,
+Jonas
