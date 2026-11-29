@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956408;
-	b=SKE1CeJcaJAij6VU3ealKZ3DKMblFO7eAeAb6Iu50/3RSrG+Jq5JLqf9rxyDL4j4r5Y6
-	 BVV0Ad3GxNwx7m8U3ir0UhgXDFJk2cvql9nA8SP1gtirxQmnoxgf11KnmSWoMW5BAnujp
-	 PlAxDV/Js9nj40iHhJQ4afHSyLkf9n2NKK4EqSDZfEihfBnz0VZShMer5ZApAaHLmwtgn
-	 XnYBYV4afC2q3c09QzknsaKyzEbPfoLPaJxW17T4GI/rAIEHZiVaxuR3C5GagNOhMLQhg
-	 t9Qp7yCkWV2EHh/SF6gjTEbFhpDp6Gi/Es1whAAd7xfP0Tb+ZmQmDkiPgMEiLUFEHmw==
+	t=1795956404;
+	b=SzDGuvwlPAP2soJ0kxKY7+C2w+QyEirZ2jdQulJN85itlh4LfP244XJVHX4pAuxsOqfh
+	 9Yhr3r6FuvnGn+1KRLuTQACpXzg1gZYiSvMsRHr32encRSSqF5E7yviGkqgonPQEKKCG5
+	 OGm+yzO1OxUPduA3CN8+PEe2A9MSJBwaEfHMIhNB7PWXhU2fdA/eHH7wD5KP+RK0FuzAI
+	 Rrue0zeUkUshRoKJ2bOmF1VSq38rqLRRwS2Nkfz5QUWIUqEeSh0vEMckQjaTn+BYENyPx
+	 WoeIaMhLb+zfZ4uqHEh+9TN8bgCaF0GywaBFiAGAiA3a4vbEIFXEaGe/YPPuN7Gcg9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795956404;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=beb7qFqpiCiTl2Xidxaz0U8nucMYyJgNWCYy3b4/PPk=;
-	b=XC/J24E9mj0aUV664berTusX1tGElTfHeuuO0Rb8yBX4qaGFwwKUF91E3YzmHCiRatjw
-	 gqoz6+nhwIiUQUz3HO/tbwBE5ppRzoVfFB8AAll65XLcmQ1UpsumpKaoGF8gx88Vehemz
-	 HycvEoI0J+domVYV78X6WplUBVOFo0B19R31Js9y5Rd35+GqwZ8iu5yl8DOlEc7mgg7N5
-	 0wuWFNOvXZSaLNy4hZjs0fTTN4e7pUlzv4rybEz2Fb9bkwgI1dlgk6GYa9oZ+aUkmzR+m
-	 VgoNWSCT7qp4JG1JgLvMckZpjgpmgjaYbh+oTLey5yh++UadugtZraix6g9KqdekTmA==
+	bh=Tvb22Ax96VFUXAzw54SMQcPRYBdKDv14O7FsY5nR544=;
+	b=o8TdoRjfq54ptgt0fkN88rqo9FfMw3gyaH5T56xJ9NmCL/sAYjIP0OywTZfp8iWSmDLf
+	 j2R4l9XdypxZa1hGSvJACTQ6s3kx23swSqLacBHz3sM3g7DhUqkxkJ3l/WYbw883LNWxD
+	 klScEKDWZ25mF5a5CMliRnSHU3ck+RI5N4p8RaXLysYOzqXq6pPOQcH+7u76LUInlbZ2s
+	 bRnM2UjVBIRg9/brTIOBByY4vG6onpz8XgvNqxX8IFodXnge1UWXjTx6x4AxcGPpB6rsS
+	 U69uRFRfKBPnorZHCAG2O5/nHIQo/d7agVpkYJMDkMajx1i8uG2zNEpW6cHn3kI7tOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QUQb3QNT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFUxcQzd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A831606A68E;
-	Sun, 29 Nov 2026 12:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A5A606A31C;
+	Sun, 29 Nov 2026 12:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QUQb3QNT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7DF1F00923;
-	Sun, 29 Nov 2026 12:46:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFUxcQzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F9C41F000C1;
+	Sun, 29 Nov 2026 12:46:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956408;
-	bh=beb7qFqpiCiTl2Xidxaz0U8nucMYyJgNWCYy3b4/PPk=;
+	s=k20260515; t=1795956404;
+	bh=Tvb22Ax96VFUXAzw54SMQcPRYBdKDv14O7FsY5nR544=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QUQb3QNT3oblBNVSc1836kVndZtOFQlvryOXvtO7tddyeM10Ub2ZKK5Q9l/GggbVT
-	 QPS7dWDKR4K/45Yh9616AANby7A8ATtgcQtZGAr2PmNGoAgPUZQMqxBAdK2AzW2dq/
-	 ceDqcFRTi6I30dmlBJDWEOk4UeyyXc3tP7CjlKlrILorhO/W5/1HXD7eOUZyIcQGph
-	 /JJbn4HJttqSfhFLw4gBfWklQBuVwH3G3tU/nNAlDJP4A7fDV22sT4V3ZskXTsz/dR
-	 YsqS2AL4KnoT/ledDVBLo+YxBoUWxPYsBkd0r3Pe3oD07eJsNiMQpfTC4ahTqn9FnE
-	 uaucKLNYuDIVQ==
-Subject:
- Re: [PATCH net-next v10 08/10] bnge: add NTUPLE filter support in ethtool
+	b=WFUxcQzdR6BuOqBbPfKtENAyKKzVXC13IUcUocRCUc9Ygoa5V6S3w9bfPFHwPCY2e
+	 MWmk5+H4nCTGpmE+WXGj5pMf72nS6/pmNIikbO66elnVnAfh820mfuhBr6vRgZNt+i
+	 0kRS+5fmbt0FZcrZI5oYlolRwXMdPz04mIJIJfwxSLP4lM/yONX62MPrw+ZO10uRc2
+	 28kWPnqgWu7W5YtQapOWmuJaHk6W8L0A/YUuxaHbE328KRSERGe84/tUO1t9txo8dL
+	 3SOV/1vECfJLOwZbY8y9R9VY6gcKC3BmaACLUxMLCBkq8W2y/rmx+yMzZyrgA3/7D7
+	 CUMURnDS3nqyg==
+Subject: Re: [PATCH net-next v10 02/10] bnge: add NTUPLE/ARFS VNIC
 From: netdev-bot+sashiko@kernel.org
 To: vikas.gupta@broadcom.com
 Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
@@ -50,10 +49,10 @@ Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
  bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
  vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
  dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Sun, 29 Nov 2026 12:46:46 +0000
-Message-ID: <179595640693.3146.16367502250834914716@kernel.org>
-In-Reply-To: <20261125115434.2080590-9-vikas.gupta@broadcom.com>
-References: <20261125115434.2080590-9-vikas.gupta@broadcom.com>
+Date: Sun, 29 Nov 2026 12:46:42 +0000
+Message-ID: <179595640268.3146.9271118388454673823@kernel.org>
+In-Reply-To: <20261125115434.2080590-3-vikas.gupta@broadcom.com>
+References: <20261125115434.2080590-3-vikas.gupta@broadcom.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,113 +77,142 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] `bnge_srxclsrldel()`
-  (drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c) ignores the return…
+- [Medium] This patch makes the second (NTUPLE/aRFS) VNIC, and twice the
+  RSS contexts, a hard probe requirement.
 
 --
 
-bnge: add NTUPLE filter support in ethtool
+bnge: add NTUPLE/ARFS VNIC
 
-This patch adds ethtool rxnfc operations so users can manage ntuple and
-ETHER_FLOW filters on bnge. User filters are kept in software across
-down/up and programmed in firmware again on open. NETIF_F_NTUPLE is now
-enabled by default.
+This patch adds a second VNIC for NTUPLE/aRFS, which bnge_init_chip()
+allocates and configures on every open. bnge_rings_ok() now requires at
+least BNGE_BASE_VNICS (2) VNICs and twice the RSS contexts. That check
+now runs before the driver ring counts are updated. The patch also adds
+ndo_fix_features/ndo_set_features handling for NETIF_F_NTUPLE.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-> index 99a69f16a0a62..77edcd564b619 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+> index 01205b161d822..5207091a72901 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
+> @@ -206,12 +206,16 @@ int bnge_cal_nr_rss_ctxs(u16 rx_rings)
+>  static u16 bnge_get_total_rss_ctxs(struct bnge_dev *bd,
+>  				   struct bnge_hw_rings *hwr)
+>  {
+> -	return bnge_cal_nr_rss_ctxs(hwr->grp);
+> +	u16 rss_ctx = bnge_cal_nr_rss_ctxs(hwr->grp);
+> +
+> +	rss_ctx *= hwr->vnic;
+> +
+> +	return rss_ctx;
+>  }
+>  
+>  static u16 bnge_get_total_vnics(struct bnge_dev *bd)
+>  {
+> -	return 1;
+> +	return BNGE_BASE_VNICS;
+>  }
 
 [ ... ]
 
-> +static int bnge_srxclsrldel(struct bnge_net *bn, struct ethtool_rxnfc *cmd)
-> +{
-> +	struct ethtool_rx_flow_spec *fs = &cmd->fs;
-> +	struct bnge_filter_base *fltr_base;
-> +	struct bnge_ntuple_filter *fltr;
-> +	u32 id = fs->location;
+> @@ -237,8 +241,12 @@ static void bnge_copy_reserved_rings(struct bnge_dev *bd,
+>  
+>  static bool bnge_rings_ok(struct bnge_hw_rings *hwr)
+>  {
+> -	return hwr->tx && hwr->rx && hwr->nq && hwr->grp && hwr->vnic &&
+> -	       hwr->stat && hwr->cmpl;
+> +	/* The default and the NTUPLE VNICs each need a full set of RSS
+> +	 * contexts for the final number of ring groups.
+> +	 */
+> +	return hwr->tx && hwr->rx && hwr->nq && hwr->grp &&
+> +	       hwr->vnic >= BNGE_BASE_VNICS && hwr->stat && hwr->cmpl &&
+> +	       hwr->rss_ctx >= bnge_cal_nr_rss_ctxs(hwr->grp) * BNGE_BASE_VNICS;
+>  }
+
+[ ... ]
+
+> @@ -347,6 +358,16 @@ int bnge_reserve_rings(struct bnge_dev *bd)
+>  		hwr.rx = rx_rings << 1;
+>  	tx_cp = hwr.tx;
+>  	hwr.nq = sh ? max_t(u16, tx_cp, rx_rings) : tx_cp + rx_rings;
 > +
-> +	rcu_read_lock();
-> +	fltr_base = bnge_get_one_fltr_rcu(bn, bn->l2_fltr_hash_tbl,
-> +					  BNGE_L2_FLTR_HASH_SIZE, id, 0);
-> +	if (fltr_base) {
-> +		struct bnge_l2_filter *l2_fltr;
-> +
-> +		l2_fltr = container_of(fltr_base, struct bnge_l2_filter, base);
-> +		rcu_read_unlock();
-> +		/* The firmware filter is gone once the interface is closed. */
-> +		if (test_bit(BNGE_FLTR_VALID, &l2_fltr->base.state))
-> +			bnge_hwrm_l2_filter_free(bn->bd, l2_fltr);
-> +		bnge_del_usr_l2_filter(bn, l2_fltr);
-> +		return 0;
-> +	}
-> +	fltr_base = bnge_get_one_fltr_rcu(bn, bn->ntp_fltr_hash_tbl,
-> +					  BNGE_NTP_FLTR_HASH_SIZE, id,
-> +					  BNGE_MAX_L2_FLTRS);
-> +	if (!fltr_base) {
-> +		rcu_read_unlock();
-> +		return -ENOENT;
-> +	}
-> +
-> +	fltr = container_of(fltr_base, struct bnge_ntuple_filter, base);
-> +	if (!(fltr->base.flags & BNGE_ACT_NO_AGING)) {
-> +		rcu_read_unlock();
-> +		return -EINVAL;
-> +	}
-> +	rcu_read_unlock();
-> +	bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr);
-> +	bnge_del_ntp_filter_rcu(bn, fltr);
-> +	return 0;
-> +}
+> +	/* One ring group per rx ring, so rss_ctx is checked against the final
+> +	 * rx ring count. Fail before the driver ring counts (tx, rx and nq) are
+> +	 * changed, so that a failed call does not leave reduced counts behind
+> +	 * for the next call to find unchanged.
+> +	 */
+> +	hwr.grp = rx_rings;
+> +	if (!bnge_rings_ok(&hwr))
+> +		return -ENOMEM;
 
 [Severity: Medium]
-What happens here if bnge_hwrm_l2_filter_free() or
-bnge_hwrm_cfa_ntuple_filter_free() fails? Both return values are ignored.
-The software filter is deleted anyway, and 0 is returned to ethtool.
+Could this cause probe to fail on setups that probed fine before this
+patch?
 
-The HWRM free can fail in a few ways: -ENOMEM from bnge_hwrm_req_init(),
--EAGAIN when the firmware is busy, a timeout, or a firmware error. In
-every case the rule stays programmed. For example,
-bnge_hwrm_cfa_ntuple_filter_free() invalidates filter_id only on success:
+Earlier in bnge_reserve_rings(), rx_rings is clamped to the granted rx
+rings and ring groups. It is not clamped to the granted RSS contexts:
 
-	rc = bnge_hwrm_req_send(bd, req);
-	if (!rc)
-		fltr->base.filter_id = BNGE_FLTR_ID_INVALID;
-	return rc;
+	rx_rings = min_t(u16, rx_rings, hwr.grp);
 
-On the ntuple path, bnge_del_ntp_filter_rcu() still unlinks the entry from
-ntp_fltr_hash_tbl and usr_fltr_list, and it releases the sw_id. It then
-calls kfree_rcu() on the entry, which holds the only copy of the firmware
-filter_id.
+The demand from bnge_cal_nr_rss_ctxs() grows with the rx ring count. It
+is 1 context for up to 64 rings, 2 for up to 128, 4 for up to 256, and
+capped at 8 beyond that. With two VNICs the request can now reach 16
+instead of 8.
 
-On the ETHER_FLOW path, bnge_del_usr_l2_filter() removes the entry. It
-then calls bnge_hwrm_set_vnic_filter() for the same MAC on the default
-VNIC while the old ring-steering L2 filter may still be live in firmware.
-That can leave two firmware entries for one MAC. It can also leave a
-failed restore, where only a netdev_warn() is logged and the address has
-no filter.
+bnge_net_init_dflt_rings() takes the default rx ring count from
+netif_get_num_default_rss_queues(). bnge_hwrm_func_qcaps() reads
+hw_resc->max_rsscos_ctxs and hw_resc->max_vnics, but neither
+_bnge_get_max_rings() nor bnge_get_dflt_rings() uses them to size the
+rings.
 
-After that, ETHTOOL_GRXCLSRLALL no longer lists the rule, and
-ETHTOOL_SRXCLSRLDEL returns -ENOENT for it. The user can no longer see or
-remove a hardware rule that still steers or drops matching traffic.
+Firmware might grant fewer RSS contexts than requested. One example is a
+many-core host where firmware covers one VNIC's contexts but not two.
+Firmware might also limit the function to one VNIC. In both cases this
+path runs:
 
-The L2 filter is also gone from usr_fltr_list, so
-bnge_hwrm_clear_usr_l2_fltrs() never frees it on close:
+bnge_net_init_dflt_config()
+  bnge_net_init_dflt_rings()
+    bnge_reserve_rings()
+      bnge_rings_ok() returns false
+      return -ENOMEM
 
-	list_for_each_entry(fltr, &bn->usr_fltr_list, list_node) {
-		if (fltr->type != BNGE_FLTR_TYPE_L2 ||
-		    !test_and_clear_bit(BNGE_FLTR_VALID, &fltr->state))
-			continue;
+Both reservation attempts in bnge_net_init_dflt_rings() fail this way,
+and the probe in bnge_core.c jumps to err_fw_reg. In the RSS context
+case, a smaller rx ring count that fits the grant would have worked.
 
-The comment above that function says these filters are freed "in firmware
-before that VNIC goes away". Here the firmware L2 filter would outlive the
-NTUPLE VNIC it points to.
+The commit message says:
 
-Would it be better to return the error and keep the software entry when
-the firmware free fails, so user space can retry the delete?
+    Firmware grants these to every supported function. If it grants fewer,
+    bnge_reserve_rings() fails with -ENOMEM and the device does not probe,
+    so there is no fallback to a single VNIC.
 
-bnge_srxclsrldel() also looks unchanged at the end of the series, in
-"bnge: add cpu_rmap support for IRQ affinity".
+What guarantees this? Nothing in the driver checks it, and
+NETIF_F_NTUPLE is not advertised yet at this point in the series.
+
+For comparison, bnxt_rfs_capable() checks the needed VNICs and RSS
+contexts against bnxt_get_max_func_vnics(), bnxt_get_max_func_rss_ctxs()
+and the reserved values. On a shortfall it disables NTUPLE rather than
+failing. bnxt also gates the NTUPLE VNIC on BNXT_SUPPORTS_NTUPLE_VNIC.
+
+Here, the patch removes BNGE_FW_CAP_CFA_RFS_RING_TBL_IDX_V3 from bnge.h,
+and bnge_init_chip() calls bnge_alloc_rfs_vnic() with no capability
+check.
+
+Would it work to reduce rx_rings to fit the granted rss_ctx, or to fall
+back to a single VNIC with NTUPLE off, instead of failing the probe?
+
+This doesn't change by the end of the series. bnge_rings_ok() still
+requires BNGE_BASE_VNICS VNICs and twice the RSS contexts, and
+bnge_set_dflt_rfs() turns NTUPLE on unconditionally. A later patch adds
+bnge_rss_ctx_capable(), which treats max_vnics/max_rss_ctxs as a real
+limit for additional RSS contexts. Nothing applies that limit to the two
+base VNICs.
+
+> +
+>  	bd->tx_nr_rings = hwr.tx;
+>  	if (!bd->num_tc)
+>  		bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125115434.2080590-1-vikas.gupta%40broadcom.com
