@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948732;
-	b=Xc3rtDOxA1tIeTaxWq0Y5jJXyeAHiZ1G4r+J1gHgCfrJq8sEy4K6oNCk2f81zHnzMsy5
-	 DSzErznnA4ZzKznU679sFN18YGpx15xKP7hVG9UV6gJ9Oeq2B71QkAjru35RD7uFDuXYq
-	 XOP0MzAST4G1MTDTU3UjbyChAZysxqpMieXOSMUFDIMZvZ0zHaJiwLtEPmvHEzqw2hv4A
-	 PuYo5jwcjDV9DfAyC/3EgzbaGOKlbPPzhk6xKpfxoEO9ixEXcYyACFz9R3AC1jmzaR/Mm
-	 1OrfM2/ivgSyKA0FibjqWIIpIgEs9aRR4grk8l1Ye4Sny0aY5Gb6KOqLGu0k5T3Fmcw==
+	t=1795948734;
+	b=UvPlNTlX/B/s7O0PvlMyfWAYcKnDKXku7PY8dBUT/GegZmTKjQTyg9xJyPqUx+cWAWCS
+	 0iof4x9B9y5HRggd9xkNd0pdqNn9A17MwYikG+45b+W2dNLiY+X20aOyWUnxPo6AXrUuD
+	 f12/jKZ257t25+s87Fb16R6BGhSuslrW8FGFBfNGQi0hdbQIOmActIgKmT3aL6uakTH/Q
+	 E8z1+oLCw5e1cMoKpdt3ZdTOgUxLgoLtEBM0LQUf/npxLaWIRaqp7tIZi+3Ek1AHLQ3BM
+	 yr2myWb/luffulSAqiqT5DuACQC3VcoWsEr6Cr8ZM2NDEDTGzTnkgL9BqkngpTqf7+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948734;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yOPRQVvDx9kk+1saXXX2yVpzulTc99MbscCaAsBmLRE=;
-	b=HW61aAwTpDszvvjuBBZOCxjIRKyjSPFn83FWyXpyI7Oofsx8P72tOys2vjXXOVZeTFFv
-	 A/XMriGxN5q8Ar40+09VO72ycD4nPUS2kHYQ1iCELTLmeIvZO5VoZdX+Ji8k0iihzvDTT
-	 IKAVT9wTc5QNI6FXwE7EDCLKTzBCh/FlEeNdGo5dHFm8oxq4tKGcLolIAAWhU7kHwa0nA
-	 ui8Y3bmek8vnkSgMDpCym/pBovrofMPV7dBDwqMcHkA4L+rvYfZi7xI8ySFJtSwcg4bsr
-	 nvEfV07v1jLimZX8nG74xv2nUQufY/wIYJL7jZf4AoDK08wYf8qz60lXwK+E7hDnJUQ==
+	bh=7HH+jItqerRRZcIn//qfIfKRE7n1zZInSJFY3yZMylY=;
+	b=q2/5xsxDqLwY0FsNIDvdmJ+RiucAzIW3xxNPFICwUpwRYimBQrtVji0LPtSPmKb0k2mi
+	 9RCnWXHZlTcjCo62K6CZ0IeDvWWqKAQ/1rKCrr/a2721Guft4Yz/UG+U6es4/6CWJ4E/T
+	 s31dK+ToHbEMlLmgv8OyRsbnlF/KH3jPLWy8uxX2yX6jPerwcqemchDst8T5D+C+ZqeVZ
+	 QCF7k31C31288YY6GjFhJDD60ClG4jVGnWbOh+svOaWrYAcF0TwZ8yEFPG0O122VRN6+Q
+	 Xh3QMu/obX1UWjJ8SvHhSYa9O1BBNDq30HBVKJ4ze+JSHyDfzodnNO1H4WNzHi0y9hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN01PeAa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSKCq9nY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBC7606A32D;
-	Sun, 29 Nov 2026 10:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45652606A323;
+	Sun, 29 Nov 2026 10:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN01PeAa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136AC1F0089F;
-	Sun, 29 Nov 2026 10:38:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSKCq9nY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6DC1F0089C;
+	Sun, 29 Nov 2026 10:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795948732;
-	bh=yOPRQVvDx9kk+1saXXX2yVpzulTc99MbscCaAsBmLRE=;
+	s=k20260515; t=1795948733;
+	bh=7HH+jItqerRRZcIn//qfIfKRE7n1zZInSJFY3yZMylY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XN01PeAac95QAjRf/ZZQMcecpPLC0ZVgdzzK+lZ9CFHzn/2E+0EOkLjfVm671nNoO
-	 pcEVbY0xaXk2V4Smnjatw1R6fT7th86wqtYO73XzqHf+FdRhqFXU8wJA+jeuaB6iWq
-	 TqPbkXyMc+BeRWfJdmNpuB1fknQxiPPYfhuoZW73yFmspYbvK6By5cK7Bl2IGf3Z0p
-	 CdfvC5kP+vqkFkbp8Of3yqSso85Q20y4KcN1wg4Mf2yurD9HtkpbaaTMB1Wl/n/xwx
-	 lJiZXOq3USbxVZZoQceNpjcEHAdJV4Nj+MYdnu1VDd8qfXxY9dunVgKyNF+T88UGyt
-	 CP2Nkvqde4oTw==
-Subject: Re: [PATCH net-next v5 06/14] selftests: dpll: add pin state tests
+	b=kSKCq9nYviJAgtG5Kopqa9VLpH/CjCIouARWN0OwLC1fMW2lQ5Aj9pMTTKPS43HkH
+	 S24XLgIbyyQv018q9dYBwivUx71O3nIKSrsaWzFAltcjBEsPy/mFilNGTCTJqrd5aM
+	 y8gFCCw5ULX6Bpv3LNr3uQFrOfGqiIHRwSxAzr+aYl7uX6MDUf8lMlVti9XB0VtR+m
+	 tpnEIoGaaula7KPWk2JxbyHo6zf3jkfzXQYaWnN2HY9uzoizFU0el3SeMv3vrbZz1W
+	 UmqW34FFgNBdFF0YLOOQzlV2Nz5XJMTYuOI59kKSmq+74DnOfa+/vl96ZkaJNeYFlt
+	 uvgh9xpmubVxg==
+Subject: Re: [PATCH net-next v5 08/14] selftests: dpll: add pin priority test
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, ivecera@redhat.com, jiri@nvidia.com,
  arkadiusz.kubalewski@intel.com, jiri@resnulli.us, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Sun, 29 Nov 2026 10:38:50 +0000
-Message-ID: <179594873061.3146.3568965349074234043@kernel.org>
-In-Reply-To: <20261125090522.3777494-7-poros@redhat.com>
-References: <20261125090522.3777494-7-poros@redhat.com>
-X-sashiko-severity: Medium
+Date: Sun, 29 Nov 2026 10:38:52 +0000
+Message-ID: <179594873230.3146.1439194847668718778@kernel.org>
+In-Reply-To: <20261125090522.3777494-9-poros@redhat.com>
+References: <20261125090522.3777494-9-poros@redhat.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,181 +66,142 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] On ice E810-T, test_pin_state_transitions can leave SMA2
-  changed and still report PASS when it picks U.FL2 as PIN_TUNE_ID.
-- [Low] pin_is_spare() in
-  tools/testing/selftests/drivers/dpll/dpll_features.sh reads the two…
+- [Low] In `tools/testing/selftests/drivers/dpll/dpll_features.sh`,
+  `test_pin_priority_get_set()` never checks that the starting priority…
+- [Low] `test_pin_priority_get_set()` in
+  `tools/testing/selftests/drivers/dpll/dpll_features.sh` reads the pin…
 
 --
 
-selftests: dpll: add pin state tests
+selftests: dpll: add pin priority test
 
-This adds dpll_features.sh. The script picks a spare input pin on a
-dpllsim device or on a device the user names, moves it between
-disconnected and selectable in automatic mode, reads each state back and
-restores the original state. The library gains a pin state setter, a
-device mode getter and a pin set keyword check, and the stress script
-gains a test that floods one pin with state changes.
+This adds a test to dpll_features.sh that sets a new priority on a spare
+input pin, reads it back and restores the original value. The
+dpllsim_add_pin() helper gains an optional priority argument. The
+standard and stress devices now configure priorities for their input
+pins.
 
 > diff --git a/tools/testing/selftests/drivers/dpll/dpll_features.sh b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> new file mode 100755
-> index 0000000000000..61ebfd9e71892
-> --- /dev/null
+> index 61ebfd9e71892..34e6b28ee224c 100755
+> --- a/tools/testing/selftests/drivers/dpll/dpll_features.sh
 > +++ b/tools/testing/selftests/drivers/dpll/dpll_features.sh
-> @@ -0,0 +1,477 @@
 
 [ ... ]
 
-> +	for state in disconnected selectable; do
-> +		changed=$TUNE_CHANGED
-> +		[ "$state" = "$before" ] || TUNE_CHANGED=1
-> +		if ! dpll_pin_set_state "$DPLL_DEV_ID" "$PIN_TUNE_ID" \
-> +					"$state"; then
-
-[ ... ]
-
-> +	done
-
-[ ... ]
-
-> +	if ! dpll_pin_set_state "$DPLL_DEV_ID" "$PIN_TUNE_ID" "$before"; then
-> +		reason=${DPLL_LAST_ERR%%$'\n'*}
-> +		reason=${reason:+, $reason}
-> +		if [ "$RET" -eq 0 ]; then
-> +			dpll_log_test_skip_or_fail \
-> +			    "DPLL pin state transitions" \
-> +			    "cannot set pin state to $before$reason"
-> +			return
-> +		fi
-> +		check_err 1 "cannot restore pin state$reason"
-> +	else
-> +		TUNE_CHANGED=0
-> +	fi
-> +	# The automatic selection may pick a pin that is selectable again,
-> +	# like it may in the loop above.
-> +	after=$(dpll_pin_get_state "$DPLL_DEV_ID" "$PIN_TUNE_ID")
-> +	if [ -z "$after" ]; then
-> +		check_err 1 "cannot read the restored pin state back"
-> +	elif [ "$after" != "$before" ] &&
-> +	     [ "$may_pick/$before/$after" != 1/selectable/connected ]; then
-> +		check_err 1 "pin state not restored, got '$after'"
-> +	fi
-> +
-> +	log_test "DPLL pin state transitions"
-> +}
-
-[Severity: Medium]
-On ice E810-T, can test_pin_state_transitions() leave SMA2 changed and
-still log a pass when U.FL2 is picked as PIN_TUNE_ID?
-
-On a device the user provides, U.FL2 passes pin_is_spare(). It is of type
-ext, disconnected by default and has state-can-change. It also passes
-pin_ranks_below_refs() whenever SMA2 ranks below the reference, because
-U.FL2 reports the priority of the CGU input it shares with SMA2:
-
-drivers/net/ethernet/intel/ice/ice_dpll.c:ice_dpll_sw_input_prio_get() {
-    ...
-	*prio = d->input_prio[p->input->idx];
-    ...
-}
-
-In the loop, disconnected does nothing because DIR_EN is clear. Selectable
-then does this:
-
-drivers/net/ethernet/intel/ice/ice_dpll.c:ice_dpll_ufl_pin_state_set() {
-    ...
-	case ICE_DPLL_PIN_SW_2_IDX:
-		if (state == DPLL_PIN_STATE_SELECTABLE) {
-			data |= ICE_SMA2_DIR_EN;
-			data &= ~ICE_SMA2_UFL2_RX_DIS;
-			enable = true;
-    ...
-}
-
-ice_dpll_init_info_sw_pins() sets ICE_SMA2_TX_EN by default. With DIR_EN
-also set, the value matches ICE_SMA2_INACTIVE_MASK, so
-ice_dpll_sw_pins_update() reports SMA2 as inactive. If TX_EN was clear,
-SMA2 is reported as an output instead.
-
-The restore to disconnected only does this:
-
-			data |= ICE_SMA2_UFL2_RX_DIS;
-			enable = false;
-    ...
-		ret = ice_dpll_pin_disable(hw, target, type, extack);
-
-ICE_SMA2_DIR_EN is never cleared, and the CGU input shared with SMA2 is
-disabled.
-
-The U.FL2 readback above shows disconnected. The test therefore clears
-TUNE_CHANGED, the deferred restore does nothing and the test passes. SMA2
-started as an active input and ends up inactive or as an output, with its
-CGU input disabled. A backup reference on SMA2 then drops out of
-automatic selection without anything reporting it.
-
-The header does say that reconfiguring U.FL2 changes the other pin too.
-It also says the tests restore the pin and "leave alone what could change
-the input a device uses". Is there a way for the test to detect or avoid
-this case? The script is unchanged in this respect at the end of the
-series.
-
-[ ... ]
-
-> +pin_is_spare()
+> @@ -130,6 +131,138 @@ pin_tune_spare()
+>  	return 1
+>  }
+>  
+> +test_pin_priority_get_set()
 > +{
-> +	local devs pins
+
+[ ... ]
+
+> +	pin_tune_spare "DPLL pin priority set/get" || return
 > +
-> +	devs=$(dpll device show -j 2>/dev/null) || return 2
-> +	pins=$(dpll pin show -j 2>/dev/null) || return 2
+> +	# A query that failed is not a pin without a priority.
+> +	if ! before=$(dpll_pin_get_prio "$DPLL_DEV_ID" "$PIN_TUNE_ID"); then
+> +		check_err 1 "pin $PIN_TUNE_ID query failed"
+> +		log_test "DPLL pin priority set/get"
+> +		return
+> +	fi
+> +	if [ -z "$before" ]; then
+> +		dpll_log_test_skip_or_fail "DPLL pin priority set/get" \
+> +		    "prio not reported"
+> +		return
+> +	fi
 
 [Severity: Low]
-Would it be safer to dump the pins before the devices here?
+On the device the script creates, should before also be compared with
+the priority this patch configures?
 
-$held is built from the lock-status in the device dump, and $shown from
-the pin dump, which is taken afterwards. A parent device can go from
-unlocked to locked between the two calls while its new reference shows
-only through operstate. The comment above says this is the case for
-zl3073x with iproute2 up to 7.1.
+This patch makes dpllsim_add_standard_pins() write prio 0 to gnss0 and
+prio 1 to ext0. The dpllsim_setup_standard_device() comment documents
+that layout, and Documentation/driver-api/dpllsim.rst says "Every live
+transition starts from the configured values".
 
-In that case the stale unlocked status keeps the device out of $held. The
-new reference, still reported selectable, is not in $shown. It then
-passes as spare in pick_tune_pin() and in the recheck in pin_tune_spare(),
-and test_pin_state_transitions() can set it disconnected.
+Here, though, the only check on before is that it is not empty. The
+readback of target and the restore check that follow are both relative
+to before.
 
-With the pin dump first, the same transition puts the device in $held but
-not in $shown, and every pin on it is rejected. The order is the same at
-the end of the series, in "selftests: dpll: add reference leak tests".
+Suppose dpllsim_pin_prio_store() stopped storing cfg_prio, or
+dpllsim_pin_reset() in drivers/dpll/dpllsim/dpll.c stopped doing this:
 
-> +	jq -e -s --argjson dev "$1" --argjson id "$2" '
-> +		(.[0].device? // [.[0]]) as $devs |
-> +		(.[1].pin? // [.[1]]) as $pins |
-> +		[$pins[] | .["parent-device"][]? |
-> +		 select(.direction == "input" and
-> +			(.state == "connected" or .operstate == "active")) |
-> +		 .["parent-id"]] as $shown |
-> +		[$devs[] | select(.["lock-status"] != "unlocked") | .id]
-> +		as $held |
+	pin->prio = pin->cfg_prio;
+
+ext0 would then report the simulator default (DPLLSIM_DEFAULT_PIN_PRIO,
+128) instead of 1, and this test would still pass.
+
+No other selftest under tools/testing/selftests/drivers/dpll/ compares
+the reported prio with the layout either. As a result, nothing tests the
+initial priority on its way from configfs to netlink.
 
 [ ... ]
 
-> +		all($on[]; .state != "connected" and
-> +			   .operstate != "active" and
-> +			   (.["parent-id"] as $p |
-> +			    ($shown | index($p)) != null or
-> +			    ($held | index($p)) == null))' \
-> +		<<< "$devs"$'\n'"$pins" &> /dev/null || return 1
-> +}
+> +	# The selection may have taken the pin since pin_tune_spare
+> +	# looked, as in the state test, and a priority that ranks lower
+> +	# could make the device leave it for another input.
+> +	case "$state" in
+> +	disconnected|selectable)
+> +		;;
+> +	*)
+> +		dpll_log_test_skip_or_fail "DPLL pin priority set/get" \
+> +		    "the input pin is not spare any more"
+> +		return
+> +		;;
+> +	esac
+
+[Severity: Low]
+Can this re-check see the case it describes on zl3073x in automatic
+mode?
+
+In AUTO mode, zl3073x reports SELECTABLE for every input whose priority
+is not NONE, including the reference the channel is locked to. It never
+reports CONNECTED in that mode:
+
+drivers/dpll/zl3073x/dpll.c:zl3073x_dpll_input_pin_state_on_dpll_get() {
+    ...
+	case ZL_DPLL_MODE_REFSEL_MODE_AUTO:
+		if (zl3073x_chan_ref_is_selectable(chan, ref))
+			*state = DPLL_PIN_STATE_SELECTABLE;
+		else
+			*state = DPLL_PIN_STATE_DISCONNECTED;
+		break;
+    ...
+}
+
+The only place the live reference shows up is operstate. That is set to
+DPLL_PIN_OPERSTATE_ACTIVE in zl3073x_dpll_ref_operstate_get().
+pin_is_spare() checks operstate, but this re-check reads .state only.
+
+Several netlink calls run between pin_tune_spare() and this point: the
+prio query, the write-back of before, and the mode and state queries.
+Suppose the channel switches to PIN_TUNE_ID in that window. The check
+still passes, and the loop writes before + 1 or before + 2 to the live
+reference.
+
+Could that make the device switch to another qualified input until the
+restore runs?
+
+The state test's copy of this check limits it to ice in its comment
+("ice reports it connected then"). This comment reads as if it applied
+to any driver.
+
+Would calling pin_tune_spare() again here, or also reading operstate,
+close the gap on zl3073x?
+
+> +	candidates=("$((before + 1))" "$((before + 2))")
+> +	if [ "$mode" != automatic ] || [ "$state" = disconnected ]; then
+> +		candidates+=("$((before - 1))" 1 7)
+> +	fi
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125090522.3777494-1-poros%40redhat.com
