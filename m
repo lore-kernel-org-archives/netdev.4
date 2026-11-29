@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795938530;
-	b=2bj6DFRqY8DjKOQp7LooAJmBe7hnLYBvEwhQEdnRsI6VsIuJ6n1JSOCKz6FqPsPzzJlB
-	 BIMJEz7AlExsvhmTqJnuoxerH34h5MGIJcL/f8mMIy2MOhEQ9v71I6h03ySyqYm6pV/j2
-	 z+wjA5BGsmxL0aFw2p2yyDgkH2VVKTARJM2Q2O6qYqlKBp+T7/SNUecK4Ky3xqASHNPND
-	 zX0tg2DIW+K2pOQ4KSWKbO/CtGzOJ1vioCw6FXap39ZWbIoLZxoTsT6RzmWp8VIKKep2R
-	 0ruNQxwikq6oLLUf+WIHoR/qSGsVHQTxZmcOlHWus0ZpMlH66F6AjNKq+Skft0YIQQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795938530;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TJBejYvyryUEAiGHPouHzK5NjGZWtDbQ+hmIxXeWNv4=;
-	b=n2Plv4jwJinzJwm4e+wJSvjVweY7rOroRBRQ++vrhwul26lmHzJN9E43nzOmk3AAkYKo
-	 90mD7cS1g3zkY29f21Zsh5804e1RC4yV2wxozHlE29hDUOpEiuV6wsWYml//Tn2RySSt7
-	 58KDmeIXyaaly7aw/SIDtl+8HDck3cbFYNCnn8rQ4VSzamxCCLd9bHakmVkYdDY1WeynK
-	 KZck6Xxvd4j86Fe8PlWMRQG6+Wl41tdi/4BD6tEvvfmR+WP0c6uusuyEbZ4746OVfrCeG
-	 BEdcCLHD39Ylo4cA6fgxMnTYjhfwWxfGOpYeyCOaVrpEhxXzdk7Y2Gt+FleV38qTw8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNoo6naY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795938652;
+	b=02T9geHmGNHj9Wpj5/e/7yRUL/1As//bd5k+vZOvd1gGyIFBjbvm3Sk+CM/yP3T70RT/
+	 +dtWGEDm86FgK2LmsIbhlksg7sjtpEZMeddo/QdvA3RW8Pph1eDQggagJL9be3YdspH3W
+	 QVy0Dg6seWQl71Ub8n01NB+eyk1uKM633MItRfZPpK+sfn8ddCAnEXsRfNCeIFEzLy6Ux
+	 N6JlP+wBqIwws4oSUh+g/tx/x7xL365tQ6hexdFFfA8W0Wte6PeOraX0SmHlHV0fFGYzi
+	 vtwV0ZtHOE+sW1fiu1nqQsWAY+MgPp2Klxns/VjfeztksOlzzxfmtsqwICdunqV0Dvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795938652;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Message-ID:In-Reply-To:
+	 References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Correlation-ID;
+	bh=KGUpwze/ip2o93j5A7yKwcD1NYfQl1KRELjozblwuXA=;
+	b=qAG2VLJXaoqkJYepw3bt5ZnzjcFpQIV8RzPRz/H9LjBuGV4qXF6HSobM/HyUmMn7Trfi
+	 JXz+I0OQCiXywrdc8zP8nHEeQEMGIbsHSKroLiFPGmk9OnyCNxYxtC5QLTROkF555LDIk
+	 +EKIayFaFSiL7TSmNyKlrQJZwAC1z7QWfUovmGOx7YslENfIxLtP8YJniTIKMxcCvHd+I
+	 bnUUbdn8asJ+wqbh8fiRHMZtunCS+q4pCSTO/DsorRZChcLMAUn2FaTioJVLkfnlheWAE
+	 LguvcY9cpTcgSSRbBhsAxq8dRbICrdNzrqtdzKrOcSxP0J5royTmFIkz5mRXDgddDLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdWIPpEx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90146606A325
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 07:48:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90146606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5631606A31C;
+	Sun, 29 Nov 2026 07:50:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNoo6naY
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso6247696e87.0
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 23:48:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795938528; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GCiqnijxKZ6LgP2scHnSAxcMICwqgxJTLObcKd3Bjljn3/BdE7XwdEU8J2gSPrW5Tc
-         CLCGkTSZQurzps3J3HaXwQEU1ozuNvVel+1Pi8+KYySjKY39Im/gu3doM8LFODCeWaF3
-         7QZDZU6CVcttxtVQjUD6pSTMEqnmlytaZWpP91FLnL6A6Q37XCEWwWusE4hKcPR74uru
-         gjzrJWH1Mq5/sDBYLXavC+JrZREhWmtygJxXVaQ+BFkiw+T7fKHLT2/bf3lt4bEJEBY8
-         looZjYAHQFaght7/M1q7evnHzz5wHQx7uY7FdytMyIWRFcxau/Eb0bkTkAoHm2yPgugN
-         1AnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TJBejYvyryUEAiGHPouHzK5NjGZWtDbQ+hmIxXeWNv4=;
-        fh=7aIRct/jlcS5KWqzJ0KmvUXSUOP4OthZhqbs+kRfhic=;
-        b=CGv6kL+61D3ExACvZzEwmSc7R/MbJexpyizaggRntURdNnWS58XCU0JOwusrS5Bthv
-         qbCH3UiiK2TPiiua9sN1YsePyYFL90B+yOQOSjX1u6CXdz9cIDqVgW2nPUng0BZ0RftB
-         ilTdRfJxqk06MMDVtshd2RUJ3KEIFKNyCVwakyZ6JRLNAp+P4SlRn1GByCTNvi/zclYV
-         jzlBpUBxBbrHOudmeemPWOIIbz61FMvYsml5QRaWySpZA8HISKEGzQEqfzOX1YlrruDb
-         UXF4wTJm25TZIZGBmRP59aF/guioLNKdRVQmO5n1IPMvoGJuDLETW8/4d6huL0aqS4UK
-         riwA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795938528; x=1796543328; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TJBejYvyryUEAiGHPouHzK5NjGZWtDbQ+hmIxXeWNv4=;
-        b=cNoo6naYfg1hk4XarwLMFXXKzDn/fKV5cLVBVHGB9D3ZMHRQva0n+iya7K8F3fMVCM
-         eCdl65IVTFzWM5CzrrRAV2nl4b+FnGmz8OhaMz4V2t+mbhyt1m8CnLgsx9FcMa3S485P
-         PJ1BgsFm5B6vuvq9iqjUIQtLzbElyCEUelLPTpmfR3oGpxGSwUXGUk9nqESPljZkBZo1
-         lraMBM5Wbhu7AKth7hH/0lWBc/Dx6wuoFqkEv1uMnMyTfu7FNLyiURbV0d4CT2qaeN2j
-         DvPQwWaKuF2JnGr/GGfo0gIbwCJ51VolarUwpewnN8+6QGGNAhmBzh2x336NLv1uR4e7
-         wWIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795938528; x=1796543328;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TJBejYvyryUEAiGHPouHzK5NjGZWtDbQ+hmIxXeWNv4=;
-        b=OjoMIf+4BOB8wNRjeaApcU+T8QDcN9P/7fbnvI2oO+/HOEQzN+w+SKI8hgtuIswvIC
-         iMAwyK1OVmmPQYOANy0AOXMg8RYJMckU8BA62427Yg5vIn6JbWCHhHixazxied0DdGgQ
-         WnoNirMh8IcGV5URgnpHwqZsnXmAHxN9quwW9xnHCDcX3ZcHkN7tojNm94x//KjC9dqb
-         LHujsbEEotau/5HmQ39bsNu7YnRKenpjiG8xHBXNHaQwyGZdL9BcR5FVcpYywsPaoawC
-         tC6T9LOZbD5c5j6nyKqGoYds5r/nqFG1xsB9Do3v9ARLDvvB7nAb7K1KT//RedffYr5w
-         QR8g==
-X-Forwarded-Encrypted: i=1; AL+hErHxzuvU98LaeQhnI/p+6xcigLD93BIq923tOULpq2TzMzU2nHOkuy/I3lZX1yBN4g6wlJpPPx8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+6+ZwYDUe9m7/DGV1odVXI6BWx7u15ISXGBJmmZiz9iGwN0Y5K
-	/loGNXiL9fOc4BOgB07HftWYzsRY38acWeSj7J8t1Yw7ks6/C37sFMTPbA17UDQ6jfRmTkGFcpR
-	G/xxiPZt3eNhbhHyfy6/CvlWeRYlozCk=
-X-Gm-Gg: AZFdTZeqDetieGy0Xt1udLRbC1N24Pk3EiF7ffGgY+P1rXnKBRz68y7h70v/WOT6Yb8
-	OGAvRhwQJlQF4ZsfKAh21BPnlKRIjfd1h6JUHj8ixMfUdOOCXouin6j/Z8T2XZH/GCKY1nMv2o4
-	fBVTZhnfhkiwxkQoSVYWPQlnCBvngpswhYNV7sE0o0O7RQd1HISAUVR/9z4Xil+BwSBYA+R5AZ0
-	gvuPVunGONTS432MrnuGFwtAT3/zOq44ZHErqhndJJ1AsTZWMUdm5btja9x9pZrn4HeiXfm+OKb
-	gJu5n43+4F0aW8GG4eFt6UCvXnlHZrT7JVDGHPcqow4FzCcgp6jH2F5zbm6eBFS1hiXLAAAIGVT
-	o92/vYtT9VsE3BT4Zj4u/BFL5tKh+YfPgepRnZdyNjld3bh0y29eVZ0vqBAmMb7yo7zB2Jgo4bD
-	ptFtVd+6N1Aqg/6++pgfybqHkeaPtWLRAR7/DjahemnZR5j4ntdapY
-X-Received: by 2002:a05:6512:1282:b0:5c3:3e1f:54a4 with SMTP id
- 2adb3069b0e04-5c33e1f5582mr2721667e87.27.1795938527546; Sat, 28 Nov 2026
- 23:48:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdWIPpEx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54D51F000C1;
+	Sun, 29 Nov 2026 07:50:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795938652;
+	bh=KGUpwze/ip2o93j5A7yKwcD1NYfQl1KRELjozblwuXA=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=QdWIPpExmq/bIodea8NzPSyUOtcaxoMkWKiqpKK7Yfq1j4+md12wjGjv2IG25e5zv
+	 cQBg5//nNF/xevHvWQa9BouAy8vubFrYM19qPeMcGmhuep0SzyXg+H+9qwygEgYivI
+	 OBmaet52bqEy3TnWDnbLND5mcJb2gHj3gYcGZRYdmRVScEYuuAxUE/uJGgB72W1sQv
+	 ytVzRbhLJNs41xMdk+GdqEmEpAJTyMv1yOCegNlSn0RUjKdwESQXvNQc3mNcgjQHlk
+	 ZF9RnVtK9T7qno7u9X17ohP3cziUF8MNRzGc9Ye1ItJA7BRUrnGi9mafm4UiWEigv2
+	 vo54vUwTNVFBQ==
+Date: Sun, 29 Nov 2026 08:50:46 +0100
+From: Matthieu Baerts <matttbe@kernel.org>
+To: Lin Lei <llleigoing@gmail.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
+	netdev@vger.kernel.org, mptcp@lists.linux.dev,
+	netdev-bot+sashiko@kernel.org, ncardwell@google.com,
+	kuniyu@google.com, davem@davemloft.net, kuba@kernel.org,
+	horms@kernel.org, martineau@kernel.org, geliang@kernel.org,
+	llleigoing@outlook.com
+Message-ID: <a64fbd90-4cba-42b8-977c-ac98171c39e6@kernel.org>
+In-Reply-To: <20261129063755.1972521-1-llleigoing@gmail.com>
+References: <20261117052200.1507847-1-llleigoing@outlook.com> <20261117052200.1507847-3-llleigoing@outlook.com> <179516297347.3136.13553293180683672285@kernel.org> <20261129063755.1972521-1-llleigoing@gmail.com>
+Subject: Re: [PATCH net 2/3] net: bound receive window predictions before
+ narrowing
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,124 +63,115 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126145711.70868-1-tianx@yunsilicon.com> <20261126145721.70868-5-tianx@yunsilicon.com>
-In-Reply-To: <20261126145721.70868-5-tianx@yunsilicon.com>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Sun, 29 Nov 2026 15:48:09 +0800
-X-Gm-Features: Aa3M54rD4o7CTbEBrj3m1yTyoyxz7ZtryOgpbGJpkO5AHRrBDGdTQ5jSyRQJnYU
-Message-ID: <CAL+tcoAZrQsDOtDwb7LT6jBi8-ZeMM+5Fr8qhw5+j9QE4cwN3w@mail.gmail.com>
-Subject: Re: [PATCH v2 04/11] net/xsc: query HCA capabilities and reset function
-To: Xin Tian <tianx@yunsilicon.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
-	Junxian Huang <huangjunxian6@hisilicon.com>, weihg@yunsilicon.com, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+X-Correlation-ID: <a64fbd90-4cba-42b8-977c-ac98171c39e6@kernel.org>
 
-On Thu, Nov 26, 2026 at 10:57=E2=80=AFPM Xin Tian <tianx@yunsilicon.com> wr=
-ote:
->
-> resources
+Hi Lin Lei,
 
-Please say more than one word :)
+Thank you for looking at this issue.
 
-I just saw you CC'd the kernel mailing list. Please trim it in the
-next revision.
+29 Nov 2026 07:38:02 Lin Lei <llleigoing@gmail.com>:
 
+> Hi Matthieu, Paolo, Eric,
 >
-> Query the firmware HCA capabilities needed by the ethernet driver and
-> reset the function resources during probe.
+> Following up on the MPTCP subflow issue Sashiko flagged on patch 2/3:
 >
-> Signed-off-by: Xin Tian <tianx@yunsilicon.com>
-> ---
->  .../ethernet/yunsilicon/xsc/common/xsc_core.h | 18 +++++
->  .../net/ethernet/yunsilicon/xsc/pci/main.c    | 70 +++++++++++++++++++
->  2 files changed, 88 insertions(+)
+> On Fri, 20 Nov 2026 08:22:53 +0000, netdev-bot+sashiko@kernel.org wrote:
+>> Can this clamp turn an underflowed prediction into a fully saturated
+>> subflow receive buffer?
+> [...]
+>> Before this patch, the u32 truncation gave an arbitrary result. With
+>> newval =3D=3D oldval / 2 the sum was exactly 2^33, so nothing changed.
+> [...]
+>> The subtraction was already there before this patch. Would it make sense
+>> to skip the slow-start growth when newval <=3D oldval?
 >
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h b/driv=
-ers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-> index a6f0149ed..1ffbc2daa 100644
-> --- a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-> @@ -24,6 +24,18 @@
->  #define XSC_PAGE_SHIFT_4K              12
->  #define XSC_PAGE_SIZE_4K               (_AC(1, UL) << XSC_PAGE_SHIFT_4K)
+> Yes, this heterogeneous-subflow case (e.g. an MTU 1500 initial subflow
+> and an MTU 9000 MP_JOIN subflow, with @copied landing between their
+> rcvq_space.space values) can indeed happen: (newval - oldval)
+> underflows and produces a bogus slow-start prediction.
 >
-> +struct xsc_caps {
-> +       u32             max_cqes;
-> +       u32             send_ds_num;
-> +       u32             recv_ds_num;
-> +       u8              log_max_qp_depth;
-> +       u16             msix_base;
-> +       u16             msix_num;
-> +       u32             nic_caps;
-> +};
-> +
-> +#define XSC_CAP_MAC_PORT_MASK                  GENMASK(15, 8)
-> +
->  struct xsc_cmd;
+> Cases like newval =3D=3D oldval / 2 leaving sk_rcvbuf unchanged before v1
+> only happened by coincidence because 2^33 wrapped to 0 in u32 (in a
+> local test of this MTU 1500 + 9000 setup on unpatched 7.4.0-rc2, a
+> 30 KB read already sends the join subflow's sk_rcvbuf straight to
+> tcp_rmem[2] and moves its rcvq_space.space backwards). Relying on
+> 32-bit wraparound is not valid behavior; avoiding bogus growth here
+> should be handled explicitly by the algorithm.
 >
->  struct xsc_core_device {
-> @@ -33,6 +45,12 @@ struct xsc_core_device {
->         void __iomem            *bar;
->         int                     bar_num;
+> If this seems worth addressing, I see two main options:
 >
-> +       u8                      mac_port;
-> +       u8                      pcie_no;
-> +       u8                      pf_id;
-> +       u16                     glb_func_id;
-> +
-> +       struct xsc_caps         caps;
->         struct xsc_cmd          *cmd;
->  };
+> 1) Option 1: Skip slow-start growth when newval <=3D oldval in
+> =C2=A0=C2=A0 tcp_rcvbuf_grow(), as Sashiko suggested.
 >
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/net=
-/ethernet/yunsilicon/xsc/pci/main.c
-> index 9b08580f5..42c5a1bae 100644
-> --- a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-> @@ -29,6 +29,63 @@ static int xsc_set_dma_caps(struct pci_dev *pdev)
->         return err;
->  }
+> =C2=A0=C2=A0 This avoids the underflow without affecting tcp_data_queue_o=
+fo()
+> =C2=A0=C2=A0 (which passes newval =3D=3D oldval), but pure TCP callers al=
+ready
+> =C2=A0=C2=A0 guarantee newval >=3D oldval, and tp->rcvq_space.space =3D n=
+ewval at the
+> =C2=A0=C2=A0 top of tcp_rcvbuf_grow() would still move the larger-MTU sub=
+flow's
+> =C2=A0=C2=A0 space estimate backwards.
 >
-> +static int xsc_cmd_query_hca_cap(struct xsc_core_device *xdev,
-> +                                struct xsc_caps *caps)
-> +{
-> +       struct xsc_cmd_query_hca_cap_mbox_out *out;
-> +       struct xsc_cmd_query_hca_cap_mbox_in in;
-> +       int err;
-> +
-> +       out =3D kzalloc_obj(*out, GFP_KERNEL);
-> +       if (!out)
-> +               return -ENOMEM;
-> +
-> +       memset(&in, 0, sizeof(in));
-> +       in.hdr.opcode =3D cpu_to_be16(XSC_CMD_OP_QUERY_HCA_CAP);
-> +       in.cpu_num =3D cpu_to_be16(num_online_cpus());
-> +
-> +       err =3D xsc_cmd_exec(xdev, &in, sizeof(in), out, sizeof(*out));
-> +       if (err)
-> +               goto err_free;
-> +
-> +       xdev->glb_func_id =3D be32_to_cpu(out->hca_cap.glb_func_id);
-> +
-> +       caps->max_cqes =3D 1 << out->hca_cap.log_max_cq_sz;
-> +       caps->send_ds_num =3D out->hca_cap.send_seg_num;
-> +       caps->recv_ds_num =3D out->hca_cap.recv_seg_num;
-> +
-> +       caps->nic_caps =3D (caps->nic_caps & ~XSC_CAP_MAC_PORT_MASK) |
+> 2) Option 2: Keep tcp_rcvbuf_grow() unchanged and clamp the sample to
+> =C2=A0=C2=A0 at least the subflow's existing rcvq_space.space in MPTCP:
+>
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -2321,12 +2321,14 @@ static void mptcp_rcv_space_adjust(struct mptcp_s=
+ock *msk, int copied)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mptcp_for_each_subflow(msk, su=
+bflow) {
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct=
+ sock *ssk;
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 bool s=
+low;
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int space;
+>
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ssk =
+=3D mptcp_subflow_tcp_sock(subflow);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 slow =
+=3D lock_sock_fast(ssk);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 space =3D t=
+cp_sk(ssk)->rcvq_space.space;
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /* sub=
+flows can be added before tcp_init_transfer() */
+> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (tcp_sk(=
+ssk)->rcvq_space.space)
+> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 tcp_rcvbuf_grow(ssk, copied);
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (space)
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 tcp_rcvbuf_grow(ssk, max(copied, space));
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 unlock=
+_sock_fast(ssk, slow);
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+> =C2=A0=C2=A0=C2=A0 }
+>
+> =C2=A0=C2=A0 Personally, Option 2 seems cleaner to me: it fixes the issue=
+ at the
+> =C2=A0=C2=A0 only caller that can pass a smaller sample, preserves the su=
+bflow's
+> =C2=A0=C2=A0 existing space estimate, zeros the slow-start delta when
+> =C2=A0=C2=A0 copied < space, and still lets TCP account for its own OOO q=
+ueue
+> =C2=A0=C2=A0 (per commit 6b329393502e) and low_rtt policy.
+>
+> What do you think? If this looks reasonable to you, I plan to submit a
+> standalone patch.
 
-xdev/caps is allocated via kzalloc, so caps is already zeroed.
+I didn't check in details, but if this behaviour is specific to MPTCP, and
+if it can be easily fixed on MPTCP side, then better to do so. So option
+2.
 
-> +                        FIELD_PREP(XSC_CAP_MAC_PORT_MASK,
-> +                                   out->hca_cap.mac_port & 0xff);
+(Note about your previous email: maintainers and reviewers are
+currently overloaded, and I don't think they will be able to go through
+long emails replies. It might be easier for them if you send patches or
+new versions containing short and specific questions around them.)
 
-mac_port is an u8 field. 0xff should be dead code here?
+Cheers,
+Matt
 
-Then 'xdev->mac_port =3D out->hca_cap.mac_port;' is fine.
-
-Thanks,
-Jason
