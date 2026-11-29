@@ -1,83 +1,151 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795989485;
-	b=VqXRcDD/ycwQagtuKVgv8Abrz5kSmx895jhVXkLuNYm9N2TQQmvp9KWUm1d5jo2htSI2
-	 p/LsGu0Gy/iXFGuoJ/Zi1jSPcDgxew+Jq+VcR0aDvmvIzz7NWCb5lfuK5RsDMz8uszYaw
-	 Bd9ZExR6oYuXzof15klkTSKEJWVyneQM2NTDWc4aEUY/g6sNCbi8Pi/a5SEKFF9T2InbK
-	 jl3O6LmejCrCd+uM3upmsKsWcw9GfmKEZgV4Gn4cB/6mXAQjmpNxafkuygNGmYW9T2JmX
-	 LTfAudwuwf5PjpfDjqmPfL7w0O66wynSxQbadFgyDUNTHkGN/X/Ku7IIUZw9cE7NyeQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989485;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To;
-	bh=UgNNms0NKpJUHv2olEFhyuWSr7jDOAEIoGWVYUFisxY=;
-	b=1/gR7+x8p9jEsOfSXL635DgyzJqZDOxqMWYvDenwfUjaNXguW0vaXd/z+Y78klLNnnnc
-	 OFcsaNpfRXsOPylpOGn5VWlVBq+cGu0Q+uxGgSLZiveHmV5o0ovdOKVfOMxV2V3OQLNzy
-	 wmSi+U8ukTsTKm5tsHra76YOHg2BAyzx5gOq4+V7yLNEaVYseAcalQY2Nkt4lstBVW4jT
-	 dLTJd49rkjeujeESw0/QnmbJV3vem4GqVP9r5FK2jbD/+KRJIPh+874Y9ZK3FvKhhMUad
-	 eDWWpvXzI+ELY7BK9MDnveeHLClcjzCUi8FJ+Pouy+BLyDGEQxM47LCAZDua0Pa4l9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N1tke6io;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.77.139
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795989823;
+	b=E+dE2wPtsd7PvEQIgsQvF++VhMxfNRwle2qs8YaaWrfcB/gZVISBvJb8kuevuCozFYyE
+	 rx3eA9BL3sB7oSjJFDkvL1Yb1TBw849uwneC+wZA7UCx1T4po9gljdcvUzpIa5Pm1DtTt
+	 mdmSLlYe9NbA27uph+Lrva8Qtgu5+9yzFm+92gSNmTX6dMZytz6IjEgYn49TimJcWO5XS
+	 jnVoekHER5QhCJuW3EAym2ej8LNPU++eYbSZglJq+/6LZsB8jExWpJzfqvt2zpBsTPOcG
+	 BQjFIDtMf5Z4CWKqawsPuA5FmhuGTTrdNy7Ea+rXWAZvfrpLSR3XG4nZQmYmRGUnUpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989823;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RGSdFS4DbakOU1kQmqv+727r1gezHuO63h4jyu+xwno=;
+	b=RMCiB+DRZaCTpHUjf+9G/oVzvdx0IT9vJTiGnR+bdePtFKyVU04n0csRlz86C18RUlL1
+	 atxQZxwic2F5OKQ81g48Ltcd+gTckkEuHxWfm2KFaDFvWPk7LtkbEbD+rrwQgeaRJaIiT
+	 +leG9vblxQi1wMzWndrqVLH4ke2dguGM0y1ZwVWf+7HyoZjX0m/rloLtWfEI56t3OYF+v
+	 VdGNuEbW+fegkstbfZ41a9p0wFonqpGO6P5LYqV/5EsQ2NhlGoyAQCizRilDjh6otEG5v
+	 ABEM7Rby96sQxTl8Um0mFQj39iWKLMNtyytZlSl8mfYGqBcjTMylzdOSRknOdW85xPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tritechsolutions.se;
+	spf=pass smtp.mailfrom=tritechsolutions.se;
+	dkim=pass header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=iH9UosGk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.77.139
+Received: from MM0P280CU010.outbound.protection.outlook.com (mail-swedensouthazon11022139.outbound.protection.outlook.com [52.101.77.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4485C606A331
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 21:58:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4485C606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456EA606A31C;
+	Sun, 29 Nov 2026 22:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 456EA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tritechsolutions.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tritechsolutions.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N1tke6io
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2efe591a1f6so30948515ad.2
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 13:58:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795989485; x=1796594285; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UgNNms0NKpJUHv2olEFhyuWSr7jDOAEIoGWVYUFisxY=;
-        b=N1tke6ioW+q5FTzL8yJJsaLNMoOJGw0KOkSw2tCsY3OKx/jQQaPWU0v8vsLEAScYMm
-         eWz5tHuaHoakwXMhGkVK8Lw2rMCetk6i3+M/Tp7ayV9B4XoDDzb2olhGNm5bnlhL4tYg
-         iaWqUn7oNPw9vpnmUGisYYxXECfd3g5VEAOcgpnTgccYLo0ekyMr5OX/y0o5VjXZAfqs
-         cOqZ8U8sHsjR90U3F/COdZp6cO5277nsNzL/yaTNcg0tdsSztKi9B11PWty5K6Ae7JyN
-         gLdvSwsytfP73fBplanTesI22pInLsZHzxKqcKBtTWzG2N78aF4Mn4mIzL6me+hnfA1e
-         gGxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795989485; x=1796594285;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UgNNms0NKpJUHv2olEFhyuWSr7jDOAEIoGWVYUFisxY=;
-        b=peQIHBaJ0Wfswak9nhKtQQVp7Rm/tk5dTndJp2zYnmhVGhuHOF9PEe5/cYuU6rT2QB
-         2xd0sy1GVyLijSDiANPcDD25mGZL2WavJWVFmX9ZxY7qzhcIXGDiMz5vl4szxdi2OLKG
-         8pq24TjPp2VVx8Ci3lN0lqOc6RSPXkF2IsqIdhE2uXpyQUoDfrWAnw542Pz1CzJB5/dG
-         tuLA13Vk5Hs0vE2eSKgLEyhkE+LxuFOl4FoJ9LqXabjNULKnP2lkeyN+YbphbZXelecp
-         O9jw7Evhxlp4zHzXR+YQGXoSrbDzCLX9mG6H7ZKOuMaKBn87o368BLAgC1PcyxDTZ8ak
-         X3/A==
-X-Gm-Message-State: APuU4Z9CKMVhQl0JdHAfsqt/uBHytSJ00bwSL3r32T1y97NBFrIivAfV
-	/4yW2JKLLU0jD2h7N08R0sW+6ABeVzPdgJqbs18xA4tuVahGXXP6PWCr
-X-Gm-Gg: AZFdTZddXBAwpNptTWAErVQVJJOKCOF2d5a63WaizC8Dh4qAn4NQOVGrWqJ31jfHZHr
-	MAlqEnMS2EaxFIQeq354RYrcFPpRzz9rGRd825f41TNs8gYzhTWKSpVjeEhB08w0APWON8+9AVT
-	k3wcbTfWZvwQY+Usir8eKawFwTzg+18N2QYExwxdY94P1zVS7vXngkv3TsDf8+W/GwxR8R27wDM
-	ngiKE/L2x2bEUwvNje6eTHamOcprsfBoaDkLAOTel4a/iGLfDDUdK2kW/aPb5QQFw0oxwok0XDD
-	o8Ok9DGXebXCIy3KwE5XnMcjD1A6aot6S9V+9IopNnj6tN+N+YmjlTkA3m4qtnIpPPb5mv+YZOK
-	Zd2u3aEZOdvTLSjMT21DzhxcyLXXOWJMQH7etpNsSVAmOFdPC/IzBYdQTNFEvH9HCwrlf4Iq4v5
-	ti4z6fU6n+kDdJNLwAWLPmu/Tbp1KlcIpuQh8FEYR1tKmCDC3pKjyUC7uzz7BQUV81npz+UqT+m
-	Dtloz8bm64L8W2o2HGZ/rATBKQJG5QGI5VJlkYBJJyBkAFjGkq2IIg74XClrlT6tPFmIAyL0nrq
-	927os0T3gwCZPhTRHgAhBYssdY4kHl9qFw==
-X-Received: by 2002:a17:902:ea0c:b0:2ef:f3fc:e610 with SMTP id d9443c01a7336-2f03f1cf406mr369141465ad.57.1795989484550;
-        Sun, 29 Nov 2026 13:58:04 -0800 (PST)
-Received: from localhost ([172.56.108.68])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe9e36f9sm53934885ad.55.2026.11.29.13.58.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 13:58:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=iH9UosGk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eLUt1AMXzgjkmWNEa2KyyFdhIhGmU5NpPnIySMf1Gsd4JsSwHbgZeTNwsOiQiV7iT1TYZsYV3LxmxhZTomuz4WguYAZUH2F4tll9oxTzQpMfcQf6iEfrN6J2PnmHtshPz9gYCXboirsCvTIyiNqojGe3hM5i3FgzRrixJI9r4+HT1aV6dLUeUHkYxXkEqX8rzKK/GeFx2tzvLze5vicZF4AeYE4kLRILbSYGDDSVquR8pxA21/gr6Zud2Bg/9lphx0IpmYn5Lgmf7WZJlIjQ9hvKO5aPfoBeiebpRfmW7owJC7c/DSMlbkzw6Xbjyis7uuNGftyvl/UdAiGu4dsYlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RGSdFS4DbakOU1kQmqv+727r1gezHuO63h4jyu+xwno=;
+ b=BjkQ/waesF1jjbMt0+r+mK32d03OqWenZlc5C5hb95d9iRi8qfQfLMu6tfQonhmT6YUaA17vmIWDRMU1R1em9OzkdoHzBrUzxNZagEY0gbGOKw1lEHK4T2o6q4WhOlsF6QrIYEzC/0UV/SyCURBBphq///VYkdJrlTa4Fbr1ctaPDIQh2VqJEVDr0RHAn95zhYVo9+oS0lnJbZK/NkYVw+8ujr6Nso9AY2CzkKUHK0mqonFZAR4PHFWm78/PWVq0Izfn/apiZGbW2hrlRFukHqluXgDK1yZZ4ExvObbo7t/DVMVu1rnm6fbsIcNk6y3Dk3oKZupt0JAdRZbgcUq1zQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=tritechsolutions.se; dmarc=pass action=none
+ header.from=tritechsolutions.se; dkim=pass header.d=tritechsolutions.se;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tritechsolutions.se;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RGSdFS4DbakOU1kQmqv+727r1gezHuO63h4jyu+xwno=;
+ b=iH9UosGkvbbV7VUa0lgHlXsYq0G1ey3AfJPBfVc+z+IW7kSGZFFruyoEKNC17/PZRbMuOyrwBxBIFAUCbmjYa+woThpYPzIs575dxeV4C5BxRvQfGooKQ1yD3IbYDlHLPla8SU6x2RywYIlcUJ7bLT74ftyebLiFYbEIfg9QKnLVx3PUA3zxydCdwPQ8/vyQiXgkM6phrhijhGn1hNmKUPIYSBpD8hrpqElhehatrHhfkW1WHP62323u0kFDfrgU4x+U2QyKvr2/TKgLoBWDjgB9i2cG4gnBKwVpVnZHjhEHi7OeQelGDzQDUfeK6Dw+H7fFMIVWS2Npgln4uJhQzQ==
+Received: from MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM (2603:10a6:190:100::9)
+ by GVZP280MB1971.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:23a::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.14; Sun, 29 Nov
+ 2026 22:03:37 +0000
+Received: from MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM
+ ([fe80::5d03:b37f:107f:8f3e]) by MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM
+ ([fe80::5d03:b37f:107f:8f3e%3]) with mapi id 15.21.0639.011; Sun, 29 Nov 2026
+ 22:03:37 +0000
+From: "Wiholm Willie, Tritech Solutions AB"
+	<willie.wiholm@tritechsolutions.se>
+To: Andrew Lunn <andrew@lunn.ch>
+CC: Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+	<linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
+ Wake-on-LAN
+Thread-Topic: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
+ Wake-on-LAN
+Thread-Index: AQHdfp9v1NYBF7P0JkGnB0vbhGeXcLdCROCAgANT5ms=
+Date: Sun, 29 Nov 2026 22:03:37 +0000
+Message-ID:
+ <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
+References: <20261127-wol-net-v1-0-769a2aff91df@tritechsolutions.se>
+ <20261127-wol-net-v1-1-769a2aff91df@tritechsolutions.se>
+ <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
+In-Reply-To: <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
+Accept-Language: sv-SE, en-US
+Content-Language: sv-SE
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=tritechsolutions.se;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MM0SPR01MB62788:EE_|GVZP280MB1971:EE_
+x-ms-office365-filtering-correlation-id: aaaf5cc1-6567-498e-0b96-08df4e649e7f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|7416014|23010399003|366016|22082099003|6133799003|18002099003|56012099006|4143699003|10067099003|11063799006|261102123227099003|261021121427099003|261022115727099003|38070700021;
+x-microsoft-antispam-message-info:
+ +feAcdEiHBL5owcqSixYVupQqk+kPxQKGIxglg5VVM1UBb+2jCqyTOhHKbX610jJzZQW80X34YCsH1qKO1O8wUEBIFuXDrRe6FQgsj5CTsRUEnDKoYAxdkn6j4dsQj/FqohWXyxYaX8acflwz48LFWAWi9uQQDTV5UobCiAyS9odrfHB4uVzEqtvOpwqI4g013P00PMTjhkWx6+8giR2siJPZZcFrKyk39m94BkZToPkvk61W6OS3P0tuWNwrDIXvll17uZJckr+WyXu3r96cYtQuB4dTKuBTKffWvCI+rnoyhs06Wdd/CqYdVf+CgOywcCBrjix2jSCoUmE7uN4BcQPvcFFiGmNGBwhXwZPH6d5UYQ0bc/F9qFQfxPr2MtjIR07kBjUUESqdtujYkNqoygiOJlSlHonLjJoQ042AT3zl8zRbxfxColrz0+Y5LvfnYFoebPumKHcazc3dtttj8328KJi4kUuhlwj+vXtoxZfP0EW9xH7QMwNLhAMUERNxQnFcJ83u9hVlnDpEZNB/WyNPnaVe/pI77Cgnq4JnDs1IrzmV/EDwAdr9K8ccoovDrnYBkhKUYqaGZY7n+c/p9Wufxw78QjRBN6ucArLlc7/NtJoTVD6elXOe+Su8QhJYWHqhcN+C8bZKpk5aJfdNtyszL9Whii+yUjH+CC0fL/wy5YrWWZ6TEgSwBdJBc11qLzvZpIBahBKzNssedAem8T/vlC83ABoHCBMStp3NBo=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(23010399003)(366016)(22082099003)(6133799003)(18002099003)(56012099006)(4143699003)(10067099003)(11063799006)(261102123227099003)(261021121427099003)(261022115727099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?bV7nAbMJmmI6M8tovhvWX5yRl0kEOvOFLksflsYpIYCrjo9dQ0a2JwXyc6?=
+ =?iso-8859-1?Q?UdHjowDfsNlQlWYuJJSbtlcOl5Td5X4E7RMqjVtIXhH5wqG4Gr7fgdS0+l?=
+ =?iso-8859-1?Q?f+IDxo1pxvhYZvR9uqBaig69S8WVVKkRCchnAN5Cp+h6a7JNk7BAdozAYQ?=
+ =?iso-8859-1?Q?yR+DwqP97wjibN/ea7Uf4jC5GwghDAW8VW+vnwWukBidHtPnfpxio/LEs1?=
+ =?iso-8859-1?Q?+A1xRS+ewzzjamGZbrWz/ORVMQiXWGGf3+bFJpF52bF1SVd1GLpIxsikXl?=
+ =?iso-8859-1?Q?rN+leaG5F+ulu3Fnh18+X644ThMBsIUheiE19mamfywNdD0yt75iWKoEPB?=
+ =?iso-8859-1?Q?f1fvN3/bN6ffOOcVI1xI5cbHYn9G2Foh+KrT6YU/yZP/dxyDqZBZ13SurI?=
+ =?iso-8859-1?Q?mg2yfgBHv5OTflY+BzJk30GAZVCwxSPejLsLxaNuEcLZnFUmJlV7GxQki1?=
+ =?iso-8859-1?Q?42VDAs0NkMhMXVEyx6clF1vnOJEqv6V4gqqpSshmtri+HhIt/5WO5ZMxE8?=
+ =?iso-8859-1?Q?eudfRWGEKulpR+vKDjvoxV24wGgb/qPQr4XPmuiOQqJRQ+hBRih2vAIxBw?=
+ =?iso-8859-1?Q?Ove6QDJA+WJsNv2BzjpB5Kf+sRRVWuKTrpi1/JGKZyZoe2bwUptl+DIaNs?=
+ =?iso-8859-1?Q?FZNEkFDnX3DBHYD4zSBLRT7PXXXj5iDpomyggal5eLY/OFtR4ejbhEngZj?=
+ =?iso-8859-1?Q?uGOJGaPKwBopkg3kILf9tK4rYpR2Ct3gKmcTIxxbIGSMQHmuuIVMzfZRiv?=
+ =?iso-8859-1?Q?xk3NDTAFicAYmIPTPJvW5Eax1h4qySeUlDRzholZE+OXRDcAigjK7by2k+?=
+ =?iso-8859-1?Q?xc4/CjBVmjOorKGcPtzt390tvkWOpJ5+WgTXovkdHjJq/bsxkeEgNB4o7D?=
+ =?iso-8859-1?Q?eo4mEx75MkkHhZ3teOJyVhKv4kAk6BVC8R3SqIQEflkYTMHovIt7BlddWO?=
+ =?iso-8859-1?Q?k9/VR4f+lSg1phuWuHafOnLPdnxPbiB4+HZYiNPjOwh5hdDOhuT0DvcAdT?=
+ =?iso-8859-1?Q?ME5IanLlFLVWh99nDnvq8U9onUTwgdUBGwyjmieIbiP3nWnTlgxCidU44Z?=
+ =?iso-8859-1?Q?m9g8IuACAUjUa0NGC3iiYzb4uzmBFcyDX/JNqwsMFUnmWxX+ohJmxtTKgf?=
+ =?iso-8859-1?Q?g4ZpssRvW8hmyR5JquP6eaGj1dSysMCObguYxnogrMYJHsC+P2GaQPsgg2?=
+ =?iso-8859-1?Q?iDQnji7pgFGRosxaWmT2gie50h0kFkWbKYDQehOH8D/idUYPZtvY/EmV6y?=
+ =?iso-8859-1?Q?IEd+hU0pOSpRtNUn7aNwfxc6AC6gEnT92M949ke1GcFFbg50tM9Q9VJpRf?=
+ =?iso-8859-1?Q?4Xg2m7rHvPFq97zwN2n45SNvQS2FxPRxEWPlMxdGUUSzYWsBR5W0XzaokN?=
+ =?iso-8859-1?Q?/CqGhqrAuLjkLDAHsRB23X32nWtU1sjRUqv1Tu8xIzfdpUjfS9fPmmQiPE?=
+ =?iso-8859-1?Q?5vmXlhzzExQprKurhGPu5m4XfPjiuSfo3ldC9wudLhElnJhfd8JGbfnHJe?=
+ =?iso-8859-1?Q?Iq7dWmYBehYGMlmAa1P8PvRCTm682TAQFffRfievJ5iauSNpsaOvOtOL78?=
+ =?iso-8859-1?Q?LB0xoTjxDps+7Ucw2aPNu+nkjT8ySGb/6cjhgdLFrjGNpiUFz8pRZiG1kD?=
+ =?iso-8859-1?Q?vsU4me6W2jUVIcPnjI2tFlrxEtQ5sH/IrLJ5JSnaNf8OMtbCKJkc7vHFKl?=
+ =?iso-8859-1?Q?6Gsx5y5VHXS/+TOWjWPlk5VHwOzBl6TGyAnPu5KWxNPS5VvjYPXtDh/iZQ?=
+ =?iso-8859-1?Q?CTdZK25Nn4Q3L1QCbBFWpl7PpryHG19/MrTDloMsLYLy91meafyWgtgiNh?=
+ =?iso-8859-1?Q?ItW8y8Ze05Z7+wgeS2oJ2BJvaqDoxKI=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,58 +154,31 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 29 Nov 2026 13:58:02 -0800
-Message-Id: <DN814YANYTFR.20HZHKEI38LSH@gmail.com>
-Subject: Re: [PATCH net v3 2/2] net: wwan: iosm: re-bind the driver when the
- modem rebooted during S3
-From: "David Westen" <davidlwesten@gmail.com>
-To: "Maciej S. Szmigiero" <mail@maciej.szmigiero.name>, "David Westen"
- <davidlwesten@gmail.com>
-Cc: <netdev@vger.kernel.org>, "Loic Poulain"
- <loic.poulain@oss.qualcomm.com>, "Sergey Ryazanov"
- <ryazanov.s.a@gmail.com>, "Johannes Berg" <johannes@sipsolutions.net>,
- "Andrew Lunn" <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261126194143.32283-1-davidlwesten@gmail.com>
- <20261126194143.32283-3-davidlwesten@gmail.com>
- <fd2a9a0a-106e-467b-acd0-7045410305e3@maciej.szmigiero.name>
- <DN659J3QCZRL.2PU3PICXJW6K9@gmail.com>
- <26f19a1f-8f60-4402-afc8-96fe46611998@maciej.szmigiero.name>
- <DN6Z1WC3K6J5.28NE37T8TYXAZ@gmail.com>
- <27177991-fd89-456b-a440-a56a616fdc02@maciej.szmigiero.name>
-In-Reply-To: <27177991-fd89-456b-a440-a56a616fdc02@maciej.szmigiero.name>
+MIME-Version: 1.0
+X-OriginatorOrg: tritechsolutions.se
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: aaaf5cc1-6567-498e-0b96-08df4e649e7f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 22:03:37.1952
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 150427fe-46aa-4d8a-8b27-19fb6f0a7670
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 1UAcxl4zFIPu7EZb9fcZr9o9exr6o5/snHblMyldfMxj3SxMqlwlmamTDpbJD8MkBW8icGm/2MJIJSjfKWNDkpdlLUVUf6z0WxBj+XnjwwzIBu8Lb7w0OGrplzgbGS19
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVZP280MB1971
 
-Hi Maciej,
-
-On 29.11.2026 20:03, Maciej S. Szmigiero wrote:
-> I meant going back to how your earlier patch titled "fix S3 resume by
-> re-binding the driver around it" did it.
-
-Sounds good, thanks for clarifying.
-
-> So fixing the cleanup done on suspend with modem still live would still
-> be the preferred option.
-
-Agreed, and I think it has to come first. With the current cleanup,
-unbinding while downlink traffic is in flight let the modem access the
-freed MUX buffers in every run I measured with a strict IOMMU, DMA
-writes included. A single keepalive arriving shortly before the unbind
-was enough. The PM notifier runs before user space is frozen, so the
-link is still live at that point, and an unbind before S3 would hit
-this on any suspend with traffic. Without an IOMMU those writes land
-in freed memory unnoticed.
-
-So I'll leave the S3 fix aside for now and fix the teardown first.
-Once that is in, I'll send the re-bind around S3 as you suggested.
-Patch 1 doesn't depend on S3, so I'll send it on its own in the
-meantime.
-
-Thanks,
-David
-
-pw-bot: cr
+On Fri, Nov 27, 2026 at 07:56:51PM +0100, Andrew Lunn wrote:=0A=
+> Can this pin on the MAC actually generate interrupts? It would be=0A=
+> better to turn it into an interrupt controller, so all the usual=0A=
+> mechanisms just work, like PHY interrupts, not just WoL wake up.=0A=
+=0A=
+Yes, by setting the PHYIE bit in the MAC_INTERRUPT_ENABLE=0A=
+register I can generate interrupts. It also requires=0A=
+PHY2MAC_INTR_POL in the GCR register which was not set=0A=
+by the firmware on my board.=0A=
+=0A=
+I tested it by manually setting PHY2MAC_INTR_POL, PHYIE=0A=
+and INT_OE (DP83867 CFG3). Magic packet then triggers=0A=
+an interrupt in eno1:mac.=0A=
+=0A=
+Willie=
