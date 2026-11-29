@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956411;
-	b=GoeLMw2vyOlxHwySQ8oShiH1QfGTtje9EwNJqXXLvwpmZfkiXWsShqU3ItgwdUU9VF20
-	 AuDcMTH6DJ8c11oOWQj/3sBeUVM/7tETCeYg9fJlUIRuQvxw3LTCMmo2jf1ucM7QhqqnQ
-	 28zS8fQN7g/3OjqzBaHIBsjHsUiYiKst8XgfaBsYyrYdrRd87P07OPbk2vQhT5I9UUjbG
-	 7kqeuyvi6opmaS+uf0Am/dbNrHD1q6mFYq8jaATK9L0+7tUpiEM0Rr2H6r67ffmU1FoSe
-	 SwoXPA0K+9lTddgupc1t4Mtdt3X+uumIP9B/r9DC2fuH1xAkH8CPqiQ5+dJJYtorrbw==
+	t=1795957107;
+	b=B+ClVNcy4P47J7RScFwob9Gl2jcEilX0df2jptuxwTJ8tgTKC35DnY8SbGci7nQlD4Av
+	 bMuUHQT78j2u4JNlqR0Mmm1jQ8bv6YmVaYc6NhFqOdP5bpnpPB1DnTSQMkrFC3iCjgoTx
+	 rcqLExkCLAnHftDwL9GVaDNKzmmeBlGV941synRinaAIGwQ2BdeOOvFNMaH9SpeCdxvT4
+	 zChyrYIBLoyF62hZJQaysv5WoiqdgmeMIKKbhHpmZPxn7QObFB5Unn0sXrRoX4qgkQGBH
+	 Zb9QnO0miiC+cCC5figpbfuGUtwAn1dEhjsD1b/KL2BufvNQvIF2srCZq/4GKFCmeEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956411;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VW/eXYWLLPmQlrGFsh1P3LlOUlWYI6XawYe3DEuNBi8=;
-	b=M47REjTcQS1hHTY5x8HjLfagNBHBNTTM8HfHR9vEgi/TBTBoKhwNRmmtwh9zEd6CdeEH
-	 N48hERm1ha+l37ON/5PQXV0Jr+2Amc7OrU7jSWPDoIadBG8OeR1a2+TqDpib76K4WJkg7
-	 gp/tWlGMeSB3H3HBuYfQDfVXVnT9Ra4u5JoSUAp3roPmMQPDVzwRJ6BKFoTQWTnqwIMbV
-	 zn3b+Ax04MiU0eG14pyq6LltWtkAmxwBMgGvKhRGOyTtE2h3r4FO1sYOZKh/sa1lDUIfY
-	 ZUDipiQLA2fkm9FJF+44yGEna4Hd4ZkyPfI+IzcARjIdPfdHHjPU2lS8Rper+hxllww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795957107;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gte71ROIlsNr8Y36is/5RVdBfW/xM532UKELDoWeN9I=;
+	b=zMrIgoazKTbles46y6ewIMpbAHl46QW5LDLc/4Vguqs0e3y3Jb3D0xVv0Jla0rkvLzMF
+	 w268TBsU+VhTYfUfeZF7JYOoCNRkgn1Oerlf77RopSJabbnLD0vaehEX6+YepwxfWOg4U
+	 BqURtPaGPYSiTNtLLA7cD80tSDZlKlGXg2rQ+pkYaVh+3pkzA2MjDNz2t1QwyPlV0EzsF
+	 z2tEV/nQlTh4l4NiF5J1G2DVWi/+Xkens35MiVJ9utkB5B68Q9owoeFC6cc5c4i1b5PGZ
+	 6jR0wze8p6vrm8+DQFD6SHxlK2dsTCxQ1VPOU9myRoV6go8CfM/a3HihJ3Hz8zUV5uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efynjgDO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HMKZde+y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFDD606A686;
-	Sun, 29 Nov 2026 12:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40F6606A336;
+	Sun, 29 Nov 2026 12:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=efynjgDO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395E51F00898;
-	Sun, 29 Nov 2026 12:46:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HMKZde+y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98FDF1F0089A;
+	Sun, 29 Nov 2026 12:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956411;
-	bh=VW/eXYWLLPmQlrGFsh1P3LlOUlWYI6XawYe3DEuNBi8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=efynjgDOArUY7XU1X98Qdu4EipDmWnZfWyqsdL798zhmdIJ3VQO74M63z6hCcYcum
-	 RpIKApeumaaVgQiZ3deE4Kp7OM2c6PgMzBPcHqIAWtnRqg/oJ2hzcmom039k2rPBRD
-	 6GU8QdD1wZflssZZHFSzVcX+d4FQKTVJrAepInMr/i6mr2aju8ubRnhVEl3ZiVxsHV
-	 6PIApzYTVJTEM0d/0/KcwF4iUwFGBQnAa62AEh3j2bRglpCQG8Sjvv9Sc9VUeukRSJ
-	 IftVEhPikvb99FZw3XCMxUfUXfC3YATqzThEK5gSpcJLaBEatUAptkQpxGhbgZhiUG
-	 5UfT6CtciMUkw==
-Subject:
- Re: [PATCH net-next v10 10/10] bnge: add cpu_rmap support for IRQ affinity
-From: netdev-bot+sashiko@kernel.org
-To: vikas.gupta@broadcom.com
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
- vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
- dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Sun, 29 Nov 2026 12:46:49 +0000
-Message-ID: <179595640978.3146.2248814989251776899@kernel.org>
-In-Reply-To: <20261125115434.2080590-11-vikas.gupta@broadcom.com>
-References: <20261125115434.2080590-11-vikas.gupta@broadcom.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1795957107;
+	bh=gte71ROIlsNr8Y36is/5RVdBfW/xM532UKELDoWeN9I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HMKZde+yXYs5wYVK47s2S5nrnWQ9/oyL1pY2h4sNdYcLqhsZKpgRnJTVM4Alo9Fhh
+	 3IfXmZsHJXN+VmtXzI+6YNx58PWtCp7oDaGpBmO3xl1Mts8doJO2SnUOOREwLKkca2
+	 tCDlK6B4MZlr4bB/bgEo2OE5D1SJaBcGgi53eowxP5F2TKUdclfFD/TuoK4Y7ZlSOH
+	 qEFrQTYeJp1k16PuPzViNG6PqU28ASGcelOjiAKUiOnFNpxHCUbsaQ8sT9jtKH1QVu
+	 9hX1kTFfFxar0icF/IsVpBO/wRuOAgdfgk49D98R68lgNKEWt1xJ19Zp0bVoD6BP2k
+	 P7fg+b57qwQWQ==
+Date: Sun, 29 Nov 2026 14:58:23 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Yishai Hadas <yishaih@nvidia.com>
+Cc: jgg@ziepe.ca, linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
+	saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com,
+	kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org,
+	davem@davemloft.net, andrew+netdev@lunn.ch, dtatulea@nvidia.com,
+	moshe@nvidia.com, maorg@nvidia.com
+Subject: Re: [PATCH V2 rdma-next 00/21] mlx5: Adversarial mode for
+ confidential computing guests
+Message-ID: <20261129125823.GH774860@unreal>
+References: <20261117170914.27410-1-yishaih@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,157 +60,218 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261117170914.27410-1-yishaih@nvidia.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Tue, Nov 17, 2026 at 07:08:53PM +0200, Yishai Hadas wrote:
+> In a confidential computing (CC) guest, the hypervisor and any device
+> assigned to the guest are outside its trust boundary. The mlx5 drivers,
+> like most drivers, trust the NIC: they use the capabilities, events and
+> completions it reports to size buffers, index arrays and pick the memory
+> they work on. A malicious or compromised NIC can turn that trust into
+> memory corruption or information leaks inside the guest.
+> 
+> This series adds an adversarial mode, in which the mlx5 drivers treat
+> the NIC as untrusted. It is enabled automatically in CC guests, based on
+> cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT), with no administrator
+> configuration. Outside a CC guest the behaviour is unchanged.
+> 
+> The approach is to keep the attack surface small rather than harden
+> every path. In adversarial mode only the uverbs path is exposed: kernel
+> ULPs don't bind to the device and unneeded features are not offered.
+> The data path is owned by rdma-core, which must be aware of the mode.
+> When it opens a context, rdma-core declares that it supports adversarial
+> mode, and the kernel reports back that the device is in it, so rdma-core
+> validates what the NIC writes to the user queues. An rdma-core that
+> doesn't declare support is refused a context, so it can't use the device
+> while trusting the NIC. What remains in the kernel validates what it
+> gets from the NIC. A NIC can always stop working, so denial of service
+> is out of scope.
+> 
+> We believe that this series provides comprehensive security against an
+> adversarial device within rdma. Many teams at NVIDIA have been involved
+> in evaluating the various attack vectors and developing a comprehensive
+> mitigation, including AI analysis of the driver, fuzzing, and first
+> principles architecture review. It chooses to block and disable
+> functions that may open risk, and results in a reduction in driver
+> functionality rather than leave open potential security holes.
+> 
+> The series is organized as follows:
+> 
+> mlx5_core (patches 1-5)
+> - Derive adversarial mode from CC guest memory encryption, and keep it
+>   per device.
+> - Filter the FW capabilities: start from none, pass through an allow
+>   list, and validate or clamp the numeric ones, failing the load on
+>   unexpected values.
+> - Fail the load when the FW reports fewer EQs than the async EQs need.
+> - Add helpers to read log-encoded capabilities without an undefined
+>   shift.
+> - Add a forced health recovery, for faults the health sensors can't see,
+>   such as a NIC that keeps answering while forging completions.
+> 
+> Attack surface reduction (patches 6-9)
+> - Check the FW capability for every QP transport type, and accept the DC
+>   vendor flags only on IB_QPT_DRIVER.
+> - Add ib_device::adversarial_mode, set by mlx5_ib from mlx5_core, and
+>   keep kernel ULPs off such a device by clearing kverbs_provider, so only
+>   uverbs binds.
+> 
+> UMR completion verification (patches 10-13)
+> - Verify each UMR CQE against a shadow FIFO of the posted requests,
+>   instead of trusting its wqe_counter. The UMR CQ is the only CQ the
+>   kernel polls, so the generic CQ poll path, which trusts the CQE, is not
+>   used in adversarial mode.
+> - On a forged CQE, keep the UMR path failed and force the health
+>   recovery.
+> 
+> Validation of FW reported values (patches 14-20)
+> - Set the CQ completion handler only once its poll context is set up,
+>   and ignore completion events for a kernel CQ that is not ready yet.
+> - Bound port numbers from EQEs and caps.
+> - Bound RQ/SQ states from QUERY_RQ and QUERY_SQ.
+> - Clamp the log_max_* shifts used for the CQ, QP and device limits.
+> 
+> Userspace interface (patch 21)
+> The GET_CONTEXT handshake: the new
+> UVERBS_ATTR_GET_CONTEXT_FLAG_ADVERSARIAL_SUPPORTED input flag and the
+> IB_UVERBS_CORE_SUPPORT_ADVERSARIAL core_support bit, also reported by
+> QUERY_CONTEXT.
+> 
+> The matching rdma-core series [1] declares the support and validates
+> what it reads from the NIC.
+> 
+> [1] https://github.com/linux-rdma/rdma-core/pull/1844
+> 
+> Changes in V2:
+> V1: https://lore.kernel.org/r/20261110134320.34408-1-yishaih@nvidia.com
+> - Patch #2: Keep the mode per device in mlx5_core_dev, set when the PCI
+>   function is probed. An SF inherits it from its parent function.
+>   mlx5_is_adversarial() takes the device.
+> - Patch #4: Reject only a negative count, as 0 completion EQs is valid,
+>   e.g. for an SF whose max_io_eqs is 0.
+> - Patch #9: Set ib_device::adversarial_mode from mlx5_core during
+>   capability init, instead of a mlx5_ib global, and read it in the
+>   mlx5_ib checks. It replaces V1 patches #8 and #24, and comes after the
+>   RDMA/core kverbs_provider patch.
+> - Drop V1 patches #11 and #15. mlx5_ib_poll_cq() checks adversarial mode
+>   once per call, and then polls only the UMR CQ, by its verifying poller.
+>   The generic poll path is unchanged, with no indirect call. Patch #12
+>   carries the rationale.
+> - Patch #20: Saturate max_res_rd_atom and max_total_mcast_qp_attach with
+>   check_mul_overflow() instead of min_t(), and cap max_cqe with min().
+>   Make srq->msrq.max a u32, so the rounded up SRQ size always fits, and
+>   drop the check after rounding.
+> 
+> Changes in V1:
+> V0: https://lore.kernel.org/r/20261103163949.1554-1-yishaih@nvidia.com
+> - Patch #1: Do nothing in the forced work when the command interface is
+>   down, as the path that brought it down owns the flush and the
+>   recovery. Fall back to force teardown when fast teardown fails, as
+>   mlx5_try_fast_unload() does.
+> - Patch #3: Bound log_min_mkey_entity_size by PAGE_SHIFT, and the max
+>   mkey entity size caps by BITS_PER_LONG - 1.
+> - Patch #4: New patch from Dragos, fail the load when the FW reports too
+>   few EQs to leave a completion EQ.
+> - Patch #7: Add a Fixes tag.
+> - Patches #8, #12, #15, #21, #24: Commit message improvements.
+> - Patch #13: Accept a non-flush UMR error CQE only by moving the UMR
+>   state from ACTIVE to RECOVER with cmpxchg, and treat it as forged
+>   otherwise, so a single recovery runs at a time. Narrow the
+>   mlx5_ib_cq_stop_polling() kernel-doc.
+> - Patch #15: Fix the comment, the uverbs POLL_CQ command doesn't reach
+>   this path.
+> - Patch #17: Cover kernel CQs that are not set up yet. In adversarial
+>   mode, kernel CQ events are ignored until the first arm, published with
+>   release/acquire, so a weakly ordered CPU can't see the handler without
+>   the poll context. Renamed from "Ignore completion events for a CQ
+>   without a handler".
+> - Patch #18: Move the port check into handle_port_change(), before
+>   devr.ports[] is indexed, and drop the now dead check in
+>   mlx5_ib_handle_event().
+> - Patch #20: Use check_mul_overflow() for the kernel and user CQ buffer
+>   sizes.
+> - Patch #22: Cap max_cqe to the largest CQ size the create path accepts,
+>   and reject SRQ sizes and buffer sizes that don't fit in an int.
+> 
+> Yishai
+> 
+> Dragos Tatulea (3):
+>   net/mlx5: Add capability filtering in adversarial mode
+>   net/mlx5: Catch too low max number of EQs
+>   net/mlx5: Add macros for reading log-based caps
+> 
+> Yishai Hadas (18):
+>   net/mlx5: Add mlx5_trigger_health_work_force()
+>   net/mlx5: Derive adversarial mode from CC guest memory encryption
+>   RDMA/mlx5: Reject QP transport types not enabled by FW capability
+>   RDMA/mlx5: Require IB_QPT_DRIVER for the DC vendor QP types
+>   RDMA/core: Suppress kverbs_provider for adversarial_mode devices
+>   RDMA/mlx5: Set ib_device::adversarial_mode from mlx5_core
+>   RDMA/mlx5: Remove duplicate mlx5_ib_umr_context struct
+>   RDMA/mlx5: Add shadow FIFO infrastructure for UMR completions
+>   RDMA/mlx5: Verify UMR CQ polling against a hostile NIC
+>   RDMA/mlx5: Keep the UMR QP failed once a forged CQE is detected
+>   RDMA/core: Set the CQ comp_handler after its poll context is set up
+>   RDMA/mlx5: Ignore completion events for a kernel CQ that is not ready
+>   RDMA/mlx5: Validate EQE port and GSI port before indexing devr.ports[]
+>   RDMA/mlx5: Validate firmware RQ/SQ state before sqrq_trans[] lookup
+>   RDMA/mlx5: Clamp log_max_cq_sz shift in CQ size checks
+>   RDMA/mlx5: Clamp log_max_* shifts in QP and WQ limit checks
+>   RDMA/mlx5: Clamp log_max_* shifts in query_device and ucontext paths
+>   RDMA/core: Report and enforce adversarial mode via GET_CONTEXT
+> 
+>  drivers/infiniband/core/cq.c                  |  19 +-
+>  drivers/infiniband/core/device.c              |   8 +
+>  drivers/infiniband/core/uverbs_cmd.c          |   5 +
+>  .../infiniband/core/uverbs_std_types_device.c |  16 +
+>  drivers/infiniband/hw/mlx5/cq.c               | 275 ++++++++++++-
+>  drivers/infiniband/hw/mlx5/gsi.c              |   4 +
+>  drivers/infiniband/hw/mlx5/mad.c              |   2 +-
+>  drivers/infiniband/hw/mlx5/main.c             |  78 ++--
+>  drivers/infiniband/hw/mlx5/mlx5_ib.h          |  23 +-
+>  drivers/infiniband/hw/mlx5/qp.c               |  68 ++--
+>  drivers/infiniband/hw/mlx5/srq.c              |   7 +-
+>  drivers/infiniband/hw/mlx5/srq.h              |   2 +-
+>  drivers/infiniband/hw/mlx5/umr.c              | 113 +++++-
+>  drivers/infiniband/hw/mlx5/umr.h              |   6 +
+>  .../net/ethernet/mellanox/mlx5/core/Makefile  |   2 +-
+>  .../ethernet/mellanox/mlx5/core/caps_filter.c | 381 ++++++++++++++++++
+>  drivers/net/ethernet/mellanox/mlx5/core/eq.c  |   8 +-
+>  .../net/ethernet/mellanox/mlx5/core/health.c  |  95 ++++-
+>  .../net/ethernet/mellanox/mlx5/core/main.c    |  17 +-
+>  .../ethernet/mellanox/mlx5/core/mlx5_core.h   |   2 +
+>  .../mellanox/mlx5/core/sf/dev/driver.c        |   1 +
+>  include/linux/mlx5/device.h                   |  20 +
+>  include/linux/mlx5/driver.h                   |   4 +
+>  include/rdma/ib_verbs.h                       |   2 +
+>  include/uapi/rdma/ib_user_ioctl_cmds.h        |   5 +
+>  include/uapi/rdma/ib_user_ioctl_verbs.h       |   1 +
+>  26 files changed, 1041 insertions(+), 123 deletions(-)
+>  create mode 100644 drivers/net/ethernet/mellanox/mlx5/core/caps_filter.c
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+The series doesn't apply.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Applying: net/mlx5: Add mlx5_trigger_health_work_force()
+Applying: net/mlx5: Derive adversarial mode from CC guest memory encryption
+Applying: net/mlx5: Add capability filtering in adversarial mode
+Applying: net/mlx5: Catch too low max number of EQs
+Applying: net/mlx5: Add macros for reading log-based caps
+Applying: RDMA/mlx5: Reject QP transport types not enabled by FW capability
+Patch failed at 0006 RDMA/mlx5: Reject QP transport types not enabled by FW capability
+error: patch failed: drivers/infiniband/hw/mlx5/qp.c:2824
+error: drivers/infiniband/hw/mlx5/qp.c: patch does not apply
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+hint: When you have resolved this problem, run "git am --continue".
+hint: If you prefer to skip this patch, run "git am --skip" instead.
+hint: To restore the original branch and stop patching, run "git am --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Press any key to continue...
 
-- [High] RX ring 0's slot in the aRFS cpu_rmap is never filled, so aRFS
-  still steers flows on ring 0's CPU to the wrong RX queue.
-- [Medium] The teardown in bnge_free_cpu_rmap() assumes each reader loads
-  rx_cpu_rmap once, but set_rps_cpu() loads it twice.
+Thanks
 
---
-
-bnge: add cpu_rmap support for IRQ affinity
-
-When CONFIG_RFS_ACCEL and NTUPLE are enabled, this patch allocates a
-cpu_rmap for the RX IRQ vectors, which turns aRFS on for bnge. At open,
-NQ0 (requested at probe) is added to the rmap first, so each vector's
-rmap index matches its RX ring index. If adding an IRQ to the rmap fails,
-aRFS is turned off for all rings.
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> index de7320521a3e0..b031b3c0af0b4 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-
-[ ... ]
-
-> @@ -2569,6 +2583,50 @@ static void bnge_nq_free_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
->  	irq->requested = 0;
->  }
->  
-> +#ifdef CONFIG_RFS_ACCEL
-> +/* set_rps_cpu() reads rx_cpu_rmap under rcu_read_lock(). Hide the pointer and
-> + * wait for readers that already loaded it before the rmap is freed.
-> + */
-> +static void bnge_free_cpu_rmap(struct bnge_net *bn)
-> +{
-> +	struct cpu_rmap *rmap = bn->netdev->rx_cpu_rmap;
-> +
-> +	if (!rmap)
-> +		return;
-> +
-> +	WRITE_ONCE(bn->netdev->rx_cpu_rmap, NULL);
-> +	synchronize_net();
-> +	free_irq_cpu_rmap(rmap);
-> +}
-
-[Severity: Medium]
-Does this sequence give the protection the comment describes?
-
-set_rps_cpu() in net/core/dev.c loads dev->rx_cpu_rmap twice, with two
-separate plain loads:
-
-net/core/dev.c:set_rps_cpu() {
-    ...
-	if (!skb_rx_queue_recorded(skb) || !dev->rx_cpu_rmap ||
-    ...
-	rxq_index = cpu_rmap_lookup_index(dev->rx_cpu_rmap, next_cpu);
-    ...
-}
-
-Suppose the WRITE_ONCE(..., NULL) above lands on another CPU between
-those two loads. The reader passes the NULL check, then reloads NULL, and
-cpu_rmap_lookup_index() dereferences a NULL rmap. Because
-synchronize_net() runs after the store, it can't prevent this.
-
-To hit this, a reader has to be in set_rps_cpu() for this netdev while
-bnge_free_cpu_rmap() runs. That can happen from
-bnge_close_core()->bnge_free_irq(), or from the irq_cpu_rmap_add()
-failure path in bnge_nq_add_cpu_rmap().
-
-bnge's own NAPI is already disabled by then. Skbs injected into the
-device with a recorded rx queue can still reach get_rps_cpu(), though.
-One example is a TC bpf_redirect() with BPF_F_INGRESS into bnge, which
-goes through __dev_forward_skb()->netif_rx(). is_skb_forwardable() only
-checks IFF_UP, and __dev_close_many() clears that flag only after
-ndo_stop returns. This also needs RPS/RFS and NTUPLE to be configured,
-and the window is narrow.
-
-The double load is in core code. Would set_rps_cpu() need to read
-rx_cpu_rmap once with READ_ONCE() for this teardown to be safe? If not,
-should the comment here be changed so it doesn't overstate what the
-sequence guarantees?
-
-[ ... ]
-
-> @@ -2616,6 +2678,13 @@ static int bnge_request_irq(struct bnge_net *bn)
->  		netdev_err(bn->netdev, "bnge_setup_interrupts err: %d\n", rc);
->  		return rc;
->  	}
-> +
-> +	/* NQ0 is requested at probe, before the rmap exists, and is not one
-> +	 * of the open NQs below. Add it first, so that the rmap index of
-> +	 * every vector is its RX ring index.
-> +	 */
-> +	bnge_nq_add_cpu_rmap(bn, bn->bnapi[0]);
-
-[Severity: High]
-Does RX ring 0's slot in the rmap ever get filled in?
-
-NQ0's vector was bound and given its affinity hint at probe, while
-dev->rx_cpu_rmap was still NULL:
-
-bnge_nq0_init()
-  bnge_nq_request_irq()
-    bnge_nq_add_cpu_rmap()      <- returns early, rmap is NULL
-    request_irq()
-    irq_set_affinity_hint(irq->vector, irq->cpu_mask)
-
-At open, irq_cpu_rmap_add() only calls cpu_rmap_add() and
-irq_set_affinity_notifier(). irq_set_affinity_notifier() installs
-desc->affinity_notify but does not schedule an initial notification.
-irq_set_affinity_locked() schedules one only when the affinity changes.
-So it looks like cpu_rmap_update(rmap, 0, ...) never runs for NQ0.
-
-This also goes against the kernel-doc for irq_cpu_rmap_add():
-
-  Must be called in process context, after the IRQ is allocated but
-  before it is bound with request_irq().
-
-The open NQs avoid this, because bnge_nq_request_irq() adds the notifier
-before it calls irq_set_affinity_hint().
-
-alloc_irq_cpu_rmap() starts every CPU at CPU_RMAP_DIST_INF. When rings
-1..N-1 get their notifications, NQ0's CPU would therefore be assigned to
-the nearest other ring.
-
-For flows consumed on ring 0's CPU, wouldn't
-set_rps_cpu()->cpu_rmap_lookup_index() then return some ring k != 0?
-bnge_rx_flow_steer() would then program the NTUPLE filter for that other
-ring.
-
-free_irq_cpu_rmap() removes NQ0's notifier at close. That means this
-would happen again on every open, unless something outside the driver
-changes NQ0's affinity (irqbalance, or a write to /proc/irq).
-
-The comment above and the commit message say the NQ0 handling stops aRFS
-from steering flows to the wrong RX queue. The slot order looks right,
-but slot 0 doesn't seem to get populated.
-
-Could NQ0's affinity be applied again after irq_cpu_rmap_add() succeeds?
-One option is to call irq_set_affinity_hint() again for NQ0's vector.
-Another is to seed slot 0 directly with cpu_rmap_update() from the IRQ's
-current affinity.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125115434.2080590-1-vikas.gupta%40broadcom.com
+> 
+> -- 
+> 2.18.1
+> 
