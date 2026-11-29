@@ -1,113 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795951764;
-	b=mQc5J1twmaFizSDqVbPq2NozaT8rpmMlsR6nVRRp+tvXEG3gFtHPMZt+WJKODu24CdpV
-	 aPKlB12ZVNHebonkf19DurXoLdzggEhoHFEnxzz8vLpgGDj0o0njGYsSydIuzoKX1/hnQ
-	 Ftbppx82f4RsIQ5NnzudZTTPyNOKk1VZEvWPG0saGwHLgOQSyebSvQHOZr4tbaaeMySze
-	 DPhbl6q9bRoKwayGzACH9cxkeCcMz2UzQwkRbnNPXZS661p24CQmh2u9KYHDCyRa/xXUM
-	 OStiCzc2MEyrq1d46wmNs+rS8onPJUN1P8BUGi0Zkise1jq5/xu5VFdP/gRfuv/sSpA==
+	t=1795952834;
+	b=1t7B7R6x+tpQUgOGLN3lQk/NQppyHba+i93rTsvmnWqEBOaGHF/zf07n4H9wL8G/qbRT
+	 t/MgWjv1ba2LlzX8NBMzDTzgIlLguiaL8XdLiz0/n639wmwqk8bZhvC8wCPh9L24wqr4E
+	 97JyX5u35QyikiChNE5BraGjzdv9H7wr86eAYuqfm0OZciGPMHaxHCFo3W5gOjjxhyo41
+	 YXP0IWqaZqQ0ZD8QCdztAIxELlfXYV+1GLaqBcfZCyl5fAJCsd1P8hdTK6xZAX2snPKMk
+	 voq9ABUThdKJPENMyRHQRBgyDnxmHpKxbKF3DC6yH/+iMboc2bcswR7dnj/OHer+j1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795951764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952834;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OfYfIaKo6YBkbYTsQRt2aKuSDWSvvHn7ozNMU2bkwJ8=;
-	b=WuhhopDyr8cLJPE55y6Ce73ImNkOerbQOHD0Zu3vmliI+kk0CAdIh6OQIGhTWF4TC9SY
-	 iFuWBtUgBeLYWTZs+nX8/B5zz8MOF7HdyipqsY7TVxUW9+Zye93qWzCH17iyA+A+g5jsH
-	 DCbFfqsUYUnL8829f25FCPgUvFn87QplR4aFxZv5drgiAoe9maFZJmbRRP7eNDlPZvMZe
-	 9wvD6KuqdF+4eX3Qznmw506D3+ne6hI3aK0JiKdLioe3RZEGvImLRjztYyVhk6JhQdNGL
-	 dTH8RfJ8r1ThMIJHb+zMIux4BGR3hTmZ7kjC25EbWUVIvE9++rPaXPawT8nxNw+3BXA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=A0fdAMKq1h/hDvYBbGi/4o1CzLWnLJDh8W8gB9lINds=;
+	b=ye4Q6rRcsnvk4F+9pJbQwAZAlDygMeey7xlv5ORI98mCxfg9fmXoSK39269O8otFTFyi
+	 gIlsHVLQyACO8RTO94zhdJFdD0gccCICR3/dJpqn+JmRbdtYDILZY8EzXpXwICPGdKv1q
+	 +RGOdY/J+SoSZZcsZB3gzqYwsRTwFbx9vX9PghuGfQX4ifFUi7ni7olqP5UZKDaH7eKZU
+	 LGkbpStkKy6uYBrS4it3CMinngvPl0gZiMZy3vz5dPylAZ33ccUHzufEaNFJiga0/3wVm
+	 QK2WPulLabwYJpI5i3SR01CnsMRc5Mkw6VD2XYiOnlsBXPkjAIYvj3mGZZKLn3YHEEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ORmfVEnj;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPtIFT4v;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F97B606A323
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 11:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F97B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39EE4606A69D
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 11:47:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39EE4606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ORmfVEnj
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so14856424a12.1
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:29:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPtIFT4v
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c499b5be0f1so129952866b.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:47:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795951762; x=1796556562; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OfYfIaKo6YBkbYTsQRt2aKuSDWSvvHn7ozNMU2bkwJ8=;
-        b=ORmfVEnjDPb7TdbFQFplunrh8u2gf+Dmw+mST8ncPjkDK8KPc0KnxEsTfB7TR4KU0c
-         onJfK/t5VpM3Q05pa8TRqob9or07uDmZ8+tatw5wEBsfiQ0HB/OR9YgKPMI7y+c7iVY7
-         TBp1Ts4lRLIJsaut5PQWadMmxWbpaZqFyxeH/Jn32jVOM/vtl+O7pHroWBwM60D0B/T7
-         WNkclG6GNtnL56pMRts0KK9FJSElqgsR14Z5VdmevQiOzMi2LAvuE0xSguow6qLmD9w+
-         torEZ/7RvRzzBnSzH7dvCyscg/JYc9p/HXryQcn7RSK74JhwhynefbzU0f3HE/PS2t2J
-         Hhag==
+        d=gmail.com; s=20260707; t=1795952827; x=1796557627; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A0fdAMKq1h/hDvYBbGi/4o1CzLWnLJDh8W8gB9lINds=;
+        b=aPtIFT4v8EudMnsDAqsBZDz00f3WRODuQqHvSEzlFiYMolIK4DKZmeQrfxqpIWbgiy
+         NcmkQAkOyA5lLTD67lpVzdUrh0I6l/ZpOaOAQWwE232pffOTXmYSQDiZ3ErEdzzqYrds
+         +ucyH8DZm75DBWxty1Og14Qt5x6tnZz0DiBjQl/9BzGK4iZNY/sthkfpOGYWET+Yg/QI
+         NTNuw6MXSLrQinGhCIOv+13jWc9aIhRjmBI2lXi2zh/6NbKRGepnN2F7gMJbTqADdtjf
+         pd9WKtbjZlCnLtIDuLq3JlpLG8bukgh0Y+ualYRYjzh05YjUZHt2Y3G7rVC9rsEPTCWt
+         d32g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795951762; x=1796556562;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OfYfIaKo6YBkbYTsQRt2aKuSDWSvvHn7ozNMU2bkwJ8=;
-        b=I9BU+Nrv9TlVcMWf7C4D0OCtqEgQc9/i/gnaN06LY27vhWCtoJRUnSrYJItEDknFWB
-         gKgYr9EsfolxQAxm+KeyYqI5rH4hdJl3aulUgq8f20YQLLGbRlMvNuzgmAUHQ9+HCBrn
-         OjS3EGq2w3xjyVeec3YRmOGFWHOVhBonvCsKVu0ZLB89CsD5sZjB4BuQpWlEgTfq7baz
-         jUnELCtdGD57Bs5ZnKJQS5M1Tqc3HL4xmS4wqp7a4vke12IAJbvPQHU+oFbEjdYcFKAT
-         /u64bAXZqxproEOZN8ZKTEbVsXmIoHlolQPOqllWx3Lo8yBqTM/858zAN93tmWPFl/Gd
-         qivA==
-X-Gm-Message-State: APuU4Z8VzF7PiOY2dJv/eSUdyxWsutzzTZ5h8E5cMpK2YB9hxN0vwgyO
-	wg2jXHPFVS8J852u4hWd+i72oYEwST/jhZKQuI8LepPTN7RKxAU9uteVk+594RAJww==
-X-Gm-Gg: AZFdTZfLZSZHo50PmhtOmdug+4whxO8ZS9oHb1vDcXjhM7P6FPk1cfHoLL8fMFch/tM
-	Wn7qbhnyTtLFTFTbGjqzwid0pMpr5STtqXz8BmZVWEVxiIrCv5zaAOkozDCtxSGQeEe5lyjNMGh
-	BLgev2M+V0Z4cS4OG+RNkiIdeIa6GWDr6SbFPtb0oFe6JHF1bEsli04JT6thC6rdPzi/ILdtM/t
-	DlOKiaWT+rC8ZMwVlcC866mgEaSHjfRn00lHXZyRQ4I/fnBB0iHIhCYP3QygvixvZkCPhiAeHov
-	MMMVei49bYwdz58qcghw2rABleh+BjH3Rw+ez1NG8tVCCK7FceuvvhjAL5aG6slUXAV6vn0JD6K
-	RNainKCKNpVVNhB3Y0lVKKQIwXPp5WJ6E5mZWhSX8MrDdeq+qBdH6jskRr1zuyVz56D0QOhf5ki
-	2LN3KZ36U7iZq1AIx9tD2ZV81+fY43KCz5tTlUyf0ZaF10HEhnJC/KdRuLBaHrg+fmG+kmaHTYZ
-	Uy9rIoyuYEldrjfVIeKJg8D9Ee6K5OSGoKkxrtmazVik1WNQwl34CxH2UOXcggbnyLDE2g3twpU
-	0Bi/5+0mZXGw3Vjdnb0JCURCQ3iAxjwyKcp0P3d6veXShnopvfrwc5ohih/j+3FpgA1HlZG8jJp
-	9riuR/Jxhxz1sOGh6qXIFiydS9ZxzqlRnygLW0pzln8Njl/NqfRgY9A6sfJqB7AcTl5ao8rDWab
-	FXLzmZKZFslDqxBAyQAAPUYweVU4U87v0A7ARQGMcRJv+sEZGSA6hpW8LT8LAMKRmAd60rveAaA
-	OyFlzlLzIxWwg/+mlfwEvQgrDj9vgUyLsrNr3K1w5lNog7IoHJTALU7MUkScHrABi44ESKLuNxW
-	IW8zqM6OfuJA
-X-Received: by 2002:a05:6402:2105:b0:6b7:6485:23cf with SMTP id 4fb4d7f45d1cf-6ba37e935femr23384428a12.42.1795951761577;
-        Sun, 29 Nov 2026 03:29:21 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370fc020sm12926905a12.25.2026.11.29.03.29.20
+        d=1e100.net; s=20260707; t=1795952827; x=1796557627;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A0fdAMKq1h/hDvYBbGi/4o1CzLWnLJDh8W8gB9lINds=;
+        b=VfUW+m8uOU6h2QJ1vVI5Ayt7ww8hZc54ZfAkMnuraKc3dfUk1eZtPbLrZzJT0tm2aM
+         tnPT3D5V5RcSFNfDl/8tACIXdp5eSAuPGgNmU5usHx/ndLOwn0wiPhD/mJweQpMkAieX
+         chHY+W9646skXRt2683ZdP9rPoF+IDjQXnF2WG2P6zPVLuK9oCU1Kdh7Hvsq9+9lduKy
+         ckwh8YlKogEZ/iRXM7vUb6+5R6LM3prw3QaBVGjw5QRyAczTg25EcinzWiPTytBuG/fK
+         YQsAQIyaYHUfR7G94V+C9U05DWa26GB+aY8OJ7XqeXSFmwYKcVAjNFxXY1x98glq8Giv
+         qfwg==
+X-Forwarded-Encrypted: i=1; AL+hErFblH3acLE5sQEZU0q0oVnH1iUlFi3kspzwCr7mjzFskPXi/PGYq3L+jqw5mhKuvbmcyEjVrO0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+oiAdSVyIbMGaQHISMllde4JlA+SCk5EA62MMcnT/NeLMxtVpu
+	Cpv7B/DcHc//GwfGWAD6wuQvECuMTcMNqZflhCYQBnGT+xlXXsj9cFFY
+X-Gm-Gg: AZFdTZdmOHT5cA4buw47XnUxNxWy2xqSciahHe4N4I8HQkQC0qhXPOBY8Dvy+neV+0Q
+	iU1M+a9AXub4gFKGd6PpA+/kKa3PBU787FsamVAFp4Trb0KT3zjaT6oHtFW+J7B1aYPrW1Xhkay
+	zIo+BkxsRbQYgdbp4R9SP30a9qNEqXIJXUWINw+V3kvjIh1m26J94TLCcfC0E0s1qs0AIwm2K5M
+	j0C/Ecr7jnoLnNXkTerIKVcrDSPDGP6IfVtt0hZGhZEqwsOF6TbDSnyrFEu3wsABi9xiMO6XWko
+	FqhDqfFaxyoCISjoy3kbXZcnqNuZkMzto2H3j1GWn71IKHsWNar6bH1p82TiZlXIpY7/EyuIkww
+	cm3VlRRARRVyDalnM/Z4OzyobyrCoitcXB4G1Z8yX8nIQR2tY4nQkxy/qVN8B3XNRtzHWODYeL4
+	qfPA9JpSR974e3wuGx7cmedC4lTGrG/A7mnp6YO6enKOokx2ANzBNHYyIpX3mAGmiioP1VabAI9
+	u3m0jdCdWO0oLfnooFWZUe5Sn3dD3wb1GP6dmHBR6ruFt8a5+iM+gtp/vvoNcsibqJ/Ck0hfyjb
+	KPKldvLXfrsCrT7h3Ys0xf3QtGPpn8nkCGT6HTDhMpOigD4xjLQRfyTE+bpZv3iLwfVAAgh41Lj
+	hjWGlpXS8Q4Lhnpro
+X-Received: by 2002:a17:906:26c5:b0:c51:3b84:6fb8 with SMTP id a640c23a62f3a-c513b84886cmr2144833166b.4.1795952827283;
+        Sun, 29 Nov 2026 03:47:07 -0800 (PST)
+Received: from Nuel20.localdomain ([105.117.21.47])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1045424866b.64.2026.11.29.03.47.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:29:20 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: sdf.kernel@gmail.com
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	willemdebruijn.kernel@gmail.com,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	alice.kernel@fastmail.im,
-	wang.zhan@smartx.com,
-	marcelo.leitner@gmail.com,
-	lucien.xin@gmail.com,
-	linux-sctp@vger.kernel.org,
-	dsahern@kernel.org,
-	steffen.klassert@secunet.com,
-	nbd@nbd.name
-Subject: Re: [PATCH net 0/3] net: gso: segment length of encapsulated GSO packets
-Date: Sun, 29 Nov 2026 12:29:25 +0100
-Message-ID: <20261129112925.1451886-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <awuOY-_d7MECkOTk@devvm16445.scu0.facebook.com>
-References: <cover.1795884313.git.julius@bairaktaris.de> <awuOY-_d7MECkOTk@devvm16445.scu0.facebook.com>
+        Sun, 29 Nov 2026 03:47:06 -0800 (PST)
+From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+To: linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org
+Cc: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	mchehab@kernel.org,
+	aleksander.lobakin@intel.com,
+	aleksandr.loktionov@intel.com,
+	tudor.ambarus@linaro.org,
+	bvanassche@acm.org,
+	takano32@gmail.com,
+	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+Subject: [PATCH v3] docs: kdoc: fix struct_group_tagged() parsing regression
+Date: Sun, 29 Nov 2026 12:46:57 +0100
+Message-ID: <20261129114700.12614-1-emmaonana18@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -117,29 +106,109 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 11/28, Stanislav Fomichev wrote:
-> This seems to be making gre tests unhappy? Can you check?
+kernel-doc reports struct_group_tagged() members as excess because
+the macro transformation rewrites it to an anonymous struct and drops their
+member names.
 
-It is "netfilter: ipv6: fix out-of-bounds write in fragment
-reassembly", which was in the same branch and left it in the same run.
-Its new check in ip6_frag_queue(),
-payload_len + sizeof(struct ipv6hdr) > skb->len, runs after
-ip6_protocol_deliver_rcu() has pulled the skb to the transport header,
-so it is true for every fragment and IPv6 reassembly fails. The case that
-fails in the six ip6gre_{flat,hier}* tests is "ping GRE IPv6, packet
-size 1800 after MTU change", whose ping is fragmented.
+Keep the tag and member name when transforming struct_group_tagged(). The
+nested members are then recorded as names such as fast.order; accept the
+existing unqualified @order documentation tag during validation.
 
-> Or is it the ipmr series? Dropping from the PW for now..
+Add a regression test based on struct page_pool_params.
 
-Neither. ipmr v7 stayed in net-next-2026-11-29--03-00, where every
-ip6gre test passes. In QEMU on net 28a371228d4e, ip6gre_flat.sh and
-ip6gre_hier.sh three times each, the case passes 6/6 with this series
-and ipmr v7 (Ip6ReasmFails 0), and fails 6/6 with the netfilter patch
-alone (Ip6ReasmOKs 0, Ip6ReasmFails 589).
+Reported-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
+Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
+Assisted-by: LLM
+Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 
-Could the series go back to patchwork?
+---
+ tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
+ tools/lib/python/kdoc/xforms_lists.py |  2 +-
+ tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
+ 3 files changed, 41 insertions(+), 2 deletions(-)
 
-Julius
+diff --git a/tools/lib/python/kdoc/kdoc_parser.py b/tools/lib/python/kdoc/kdoc_parser.py
+index 80d4245acd172..54b4b7bb32de4 100644
+--- a/tools/lib/python/kdoc/kdoc_parser.py
++++ b/tools/lib/python/kdoc/kdoc_parser.py
+@@ -635,7 +635,9 @@ class KernelDoc:
+                 continue
+             if param_name.startswith("{unnamed_"):
+                 continue
+-            if param_name in self.entry.parameterlist:
++            if param_name in self.entry.parameterlist or \
++               any(actual.endswith('.' + param_name)
++                   for actual in self.entry.parameterlist):
+                 continue
+ 
+             hint = self.get_suggestions_hint(param_name, self.entry.parameterlist)
+diff --git a/tools/lib/python/kdoc/xforms_lists.py b/tools/lib/python/kdoc/xforms_lists.py
+index db23fb650ea85..a4c5b111d191f 100644
+--- a/tools/lib/python/kdoc/xforms_lists.py
++++ b/tools/lib/python/kdoc/xforms_lists.py
+@@ -62,7 +62,7 @@ class CTransforms:
+         #
+         (CMatch("struct_group"), r"struct { \2+ };"),
+         (CMatch("struct_group_attr"), r"struct { \3+ };"),
+-        (CMatch("struct_group_tagged"), r"struct { \3+ };"),
++        (CMatch("struct_group_tagged"), r"struct \1 { \3+ } \2;"),
+         (CMatch("__struct_group"), r"struct { \4+ };"),
+         (CMatch("context_lock_struct"), r"struct \1"),
+     ]
+diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
+index 4baa78ca02b3f..d31967262d639 100755
+--- a/tools/unittests/test_kdoc_parser.py
++++ b/tools/unittests/test_kdoc_parser.py
+@@ -444,6 +444,43 @@ class TestContextLockStruct(GenerateKdocItem):
+         self.assertEqual(entries[0].name, "debugfs_cancellation")
+         self.assertEqual(entries[0].warnings, [])
+ 
++
++class TestStructGroupTagged(GenerateKdocItem):
++    def test_nested_struct_group_tagged_members(self):
++        source = """
++            /**
++             * struct page_pool_params - page pool parameters
++             * @fast: Fast path parameters.
++             * @order: Order of pages.
++             * @pool_size: Number of pages.
++             * @slow: Slow path parameters.
++             * @netdev: Net device pointer.
++             * @queue_idx: Queue index.
++             * @flags: Flags.
++             */
++            struct page_pool_params {
++                struct_group_tagged(page_pool_params_fast, fast,
++                                    unsigned int order;
++                                    unsigned int pool_size;
++                );
++                struct_group_tagged(page_pool_params_slow, slow,
++                                    struct net_device *netdev;
++                                    unsigned int queue_idx;
++                                    unsigned int flags;
++                );
++            };
++        """
++
++        kernel_doc = KernelDoc(self.config, "test.c", self.xforms)
++        patcher = patch('builtins.open', new_callable=mock_open,
++                        read_data=dedent(source))
++        with patcher:
++            _, entries = kernel_doc.parse_kdoc()
++
++        self.assertEqual(len(entries), 1)
++        self.assertEqual(entries[0].warnings, [])
++
++
+ #
+ # Class and logic to create dynamic tests from YAML
+ #
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.43.0
+
