@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974014;
-	b=QjVeUygyTctciiLoRRhJFdudo+4hcvTT+WHs0eWugoLm1bp36L4ATUc1k2PcJ/cX9sWf
-	 bRBMWyTKIBDJicAUC/LdC0QbQaE1dyf4JM36pnmGTZqHXqT7eoaMwG1vEuCLjxiti+5cj
-	 rlkXY4NnVMGMTJHMvHS1Mf9dIGufCbVC9bity5+LpiRsDLNPVPEJaXEaN7Zclx6GXWBPQ
-	 G3Yiyfw7v1X+PIxeEWMioathzByfJ1cxBLXK/dxy71YvKgi5BekHCwG7yW5c85jN3fUQv
-	 wAynMaWkAkJ21h+FGh0iHDzzuJ0Fg3pcIO7IG5+tEK6I94y+NwddOFCNU9QuP8yYo6A==
+	t=1795974017;
+	b=huBnmoBSLyI5M+xQ/kO7/Jbv9DAoVLuPEr1zTUXFofWxAS8e8bnsxJBL5LMsS26IwkAp
+	 LtpTTp5Mis83Cuv7BJUv5BQSaO0dmM79so6L5uKt92HuBUL6YNm0hFZgfe5JItrek1LaJ
+	 zouyDYHfuoeF2fYFAXc1qdV4WbrJ/dxUwWt8UaHIcKEI2Ju9t8tNdSFhWKo2+68r8HsAU
+	 vrwuItYd2Qmzzhvh38C8t4JuzncdCv6lLoP57NxuuDyl4vRFwW1NznTkp88738aiGUPT5
+	 beao6U8bezDvepejG8QnOL9kRGXwMKkHrlBfn4Ws/oly/TNf+FeCjvoDaBVaJSxAlyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974017;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=naCRhfWh5pWm5ihb85SOYrBvms7Pq209kRNlxM+RrYw=;
-	b=w/Z+3NjMSCA1RfThOjNlfQv96YW1k+ccWqNUyqrRnhUfVDENj92IUjOBxUAbLbIwTaU5
-	 dyl6zFhgkSng9q5vWkVAeoPTPCHiD9ng9+NCzjfmlAB1RommotE44oSGZ7TQWCWu2dq5Y
-	 a7BSeJbn7r44EBRJi/A3Gf1rCHynNci4jRQMN1CA0J3PM6/ffU70PKVUeaxccT/eIU9Z3
-	 be/9k6wbV4DlHqXamCKU1HOsb/lnidQxwVpTzBrd/CU52/y0wWObX1UpRvK2bXBMqIX9Z
-	 LgRmUfbefozEhSZVKTyzp0H0plO7gGqv6/tBb5RXi452wELbxvJH2XbRyNYZogDXZlQ==
+	bh=hmskMx77rFKbMByA8glCkVTaNHcqR00+ya07HzeJhBA=;
+	b=1+o/WVTH+j24OZ/zmh1DbReASMytb4jqAfpzLbN9q8UlWjSUXnzKDEHfe3taNiJ+X8i1
+	 C6DKVSObvIoMf581Xn1abkimnou+BqWOTeNMjJK7uA9iHrkn3hOcydseQ4tHYZeJbiOB9
+	 lZJQVPgFtCGLtBm2szaVcq7iQbyYAbJWs1gqp5AgfWaM7EeHb8hQ1zDEr+infW/SI73jV
+	 E51i3e7d4fyR7W3QfuUBcojtF/MEM8NrKdUzpRZzlvdvB3NMpU7YDdoZyHZDrgJWGK74w
+	 e/kiyqaLhfYKWVPVZp/w/1vCMf0dLDy8TNFuArDEbIcdTLfcJBpre6s9ox5HhqHsswg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbvph5UY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiJztdfQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D8D606A692;
-	Sun, 29 Nov 2026 17:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78570606A6AC;
+	Sun, 29 Nov 2026 17:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kbvph5UY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99321F0089C;
-	Sun, 29 Nov 2026 17:40:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiJztdfQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 017D71F00897;
+	Sun, 29 Nov 2026 17:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795974014;
-	bh=naCRhfWh5pWm5ihb85SOYrBvms7Pq209kRNlxM+RrYw=;
+	s=k20260515; t=1795974017;
+	bh=hmskMx77rFKbMByA8glCkVTaNHcqR00+ya07HzeJhBA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Kbvph5UY4LllCZqXZdo0oT5Jzd/XIhbGZJ0j0gamntrAr84px0QtdG3m0haZZTLbC
-	 UGkAJg5lvI4DbN2u1Sj8McMGBOOPzkxCpCpc+H4AJvr9ZQq6lO2a8vbVsW6sXmHQYS
-	 OTT11geGu/IBIjDIK4C+tNb6uSZER2vNHg1rafQbkbBWyv6oth593svWATu1AusWAl
-	 4pnAXa8GPQzlNSyDFhtC3KIAlvOU5bv5h45a4qR3TIH2/atTowgY0asYh28+CVPIjl
-	 yDQw1KdftwKzihimShdS/B/mMskS5IBb19WAZ2iZ26pWZPmwI0MXP/X4AtOZV61VG3
-	 YiRyt1PsaRpAA==
+	b=oiJztdfQN8p5mVeCU4JJsG+ztK73TzZfJh3/C1OSbFPhY10F9ClavYQpjYkqd8Q7B
+	 UKUyJzfxdnrJts2JeG5gwgyPC05AiZpHrGQZeW9KZdTrcGEJJObayhRqMxNF/Y871M
+	 6iXT5E6mkjmr8w6cEvisjAfZaGlJU2tYcEHVWDPZ8stLmUeX+DvULXVgEy6JBRFfQ4
+	 kLChWvSi4A3eNagAy2B6Bbi/2B18hE11CYGLTn6hEAQRvujXzxWncqwKDrGhDvRupM
+	 l4iLeiZQxNdqNCymmXCWEj0YBMqPw1jYYSkhpjWGzarfUBkWNqYf5juFtjLVoYQNtw
+	 FTPnJfDUn7z4g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id DDC3B392B1FE;
-	Sun, 29 Nov 2026 17:40:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9AA392B1FE;
+	Sun, 29 Nov 2026 17:40:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] virtio_net: use page_private() accessors for the
- big-packets page chain
+Subject: Re: [PATCH net-next v2] net/mlx5e: TX,
+ Do not open a multi-packet WQE for a single packet
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179597401249.2373400.18424223298584537734.git-patchwork-notify@kernel.org>
-Date: Sun, 29 Nov 2026 17:40:12 +0000
-References: <20261123192220.4013325-1-nilayvaish@google.com>
-In-Reply-To: <20261123192220.4013325-1-nilayvaish@google.com>
-To: Nilay Vaish <nilayvaish@google.com>
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, virtualization@lists.linux.dev
+ <179597401549.2373400.9432828471702655005.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 17:40:15 +0000
+References: <20261123090200.1284018-1-xuanqiang.luo@linux.dev>
+In-Reply-To: <20261123090200.1284018-1-xuanqiang.luo@linux.dev>
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: netdev@vger.kernel.org, tariqt@nvidia.com, saeedm@nvidia.com,
+ leon@kernel.org, mbloch@nvidia.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+ luoxuanqiang@kylinos.cn
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 23 Nov 2026 11:22:20 -0800 you wrote:
-> Big packets mode chains its receive pages through page->private, reading
-> and writing the field directly.
+On Mon, 23 Nov 2026 18:02:00 +0900 you wrote:
+> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 > 
-> struct page is being shrunk as part of the memdesc work, and its private
-> field is one of those that will move. Direct users have to go through
-> the accessors before that can happen.
+> A multi-packet WQE (MPWQE, added by commit 5af75c747e2a ("net/mlx5e:
+> Enhanced TX MPWQE for SKBs")) lets several packets share one WQE, so the
+> control and Ethernet segments are fetched by the device once per batch
+> instead of once per packet. This saves PCIe bandwidth and CPU cycles, but
+> only if the WQE carries more than one packet.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] virtio_net: use page_private() accessors for the big-packets page chain
-    https://git.kernel.org/netdev/net-next/c/845106e1c36d
+  - [net-next,v2] net/mlx5e: TX, Do not open a multi-packet WQE for a single packet
+    https://git.kernel.org/netdev/net-next/c/19158d600a7f
 
 You are awesome, thank you!
 -- 
