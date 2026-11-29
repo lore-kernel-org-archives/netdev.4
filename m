@@ -1,103 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795949997;
-	b=4s3+Fmh9fpL2kycvLiqC39ZGm3lf7QvTql9KMcM1U9WRt1GaM9XKNu9/T2CbN9a4ZpNw
-	 P8yDAmKRIvgLDswQu0xlxVUj+W2DMVLvEgXl+BzkEoedVHyafpytSrAfm0TYoq0m7Vhxk
-	 jfPBaBWJJsfyKZarF6r7UhqH8DLceb6fbOGm10yyu7GIrvldlIRqOBlvJcErmKJSXB1yN
-	 nDwcYMyke20/NVjPhZJJBRo2aD37k1Zfq194tiyFsMv53YvUkjziZ/ms29RB8Jw4FKcUf
-	 Zl/rUNRIkRATXqlDGrBq7FId81xdMW3MIm3NDcSB5VbWJvYmb7iB2uf+yQI1nsT6bkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795949997;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795950669;
+	b=DQUnK1jfO4IqfdoXVFsM2f3NsmwclXXKgErfDYDZrEnsA4JjrltdNPoBVG1Q5OOHkMy4
+	 yB7kiYzSDfwPaV4N2NmcUcYwJu29qqgH/Gs2tZtZVKRgIGfvIcLbTY6Z2mL9kreSOHypT
+	 mTuPn63FC/abe2t9mvxLeA6dPIi2lCoc5drneatzOsGypZjT1rBcP+nuZxy6JWqI9FcHE
+	 q3nqNH9nhAYpkvFMme1vn8oLBs3Kc9lk6W045TXrk6Spf87xKhvKymEv2OStCe8o+Q+F9
+	 Hz6P6KhlNXMxtEW5qnjlPhfs7ynRAFAh1sX57scbN6wR6wISg0g6972ViIIxw6Yf1tw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795950669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type:Content-Transfer-Encoding;
-	bh=7DaiQJ8pXs3nuNyyOrva82NfWbLNrtYqJDZF0h2sn7c=;
-	b=RiamnV11AnDeZE6h0iihoRTe3VPOSsSNEQWAKqNk/nHx0mytSuylK6FuDaC/G0iJGSG2
-	 21bbqZWavpRQHnah5aV7lfmqiPr036esbCUZDorTkwV+PZCBGTjcJO17pDeyPkQOWhXVE
-	 EjY+QEkxa1c6XBKDZbpYp2KZmYlEVMEQ+wIZ9TMSWKSsyCxvjjpdO+TDwd+TLSB/QL0po
-	 g59jKkp0KXWhOK//aub/jiuzjNSm+jUhKrEZYKHO9Rc1nW/KThZN33P+N3XzUgue0WFgq
-	 gWlCWZ8jkR36KP3WMMFjea8gSq+BJt/Hn7TftasnRR5bZoE79Mqfii2K+vUth37HHBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MCTYfYjRlJKhQNG2Ch7pk7eR/L1pFmuRS2yhVigrC1c=;
+	b=4rV4LXdAKTpiJ/YraJ87Z+NB7D9iTMKG7/oNcC5Yk1k+0WqHZT0b713ghAhGx9Jd9Zdv
+	 OjxMmYZahHLW8qZEJb9+Yh1+/IYPIMXgepdJearJFe0L7KNccHF173A+34zGrm2c1qtYC
+	 Se6Y/OeGmCDtR/alYbCIQdQxsAUEHSk3x5of3xgNz6DwTJ6qtEVW2hoHxFO2ipq1/2wOR
+	 hAQpDqT9UxyLbUWKFcH56mpapeZJlP7V2C2g2BiSkkAxFFh4TnOHd4KurJnIBLREqH7aH
+	 HMx7uYwiZoh/IAYdMd34tZb9z8jELX/U4dVTdKLX6+CedjaVBtHEca3wf505avZogcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ME73REH+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MbAKtgb2;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F30E606A32A
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 10:59:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F30E606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEED606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 11:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEEED606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ME73REH+
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so3865125e87.1
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 02:59:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795949995; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lYM/gFWir2TlX/VafJGh20ELJF+mXMrT5n+yJXsJhixZiojBceLkcbc21bo/phRC0q
-         BIcgc8jQ67+KLRfJaDZGVyT1jL87d+3Rl7+x8c+v3QwgKO5r5rGSIFoQZ/ZDN/mqryTC
-         xHTQNBEogjHkx1LJnYkQRvmSVcVziyVO5Ric8EIcYUqB76PvLow1HbkBIfkWGUYyGGNg
-         oxvzjoz/j0SZhCX4ht3G1QGDoxZw7Pbkln2WkWoIoq/cHszdFVFX6O7OCMk2DKThsgii
-         4IeEzP4gJGhCRoJxulECXERn6/Re9oZ1XXVzJ6J/oTTcW2Q8eWap/h/Dy1EribZ5AwyG
-         Rsiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:references:in-reply-to:dkim-signature;
-        bh=7DaiQJ8pXs3nuNyyOrva82NfWbLNrtYqJDZF0h2sn7c=;
-        fh=Rln0wxf+VGExVFlRD7Kllkj8/C7dF/resTOP2WfeBws=;
-        b=MXLbP5CUr7zscfSKJfHzmi7U2frOLCzb/ZpbrRsSguK4eOdlnIYux+P3a5bpj/ercw
-         n9y/zofe6t5cyl2FDC6FoVRO8frWnsdmvC8b9c7pd8ADcfh2OUo5g+dHDr88Z+f+tJrv
-         3fBFPM84/NLSINBvbD6b2IEY/0tEgohDmhjrfAkDZJ6HmjTgDUvPdz0dRA2OozMdT+X4
-         ZAy0M+AeFrwkAZN7PBwwMv8POs8u62gwfqNBtwbLmHdu4BHjR/Jo3THl+AnaB/nKfAok
-         tDI1C8sObV0reU7Ml+dTTI96oH/2jPIsuyNeMSFttjvcAm80vWDxWK5XTTrxl/SToLiG
-         28hw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MbAKtgb2
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-15ea896ddc8so15586167c88.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:11:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795949995; x=1796554795; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:references:in-reply-to:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7DaiQJ8pXs3nuNyyOrva82NfWbLNrtYqJDZF0h2sn7c=;
-        b=ME73REH+EF/cKzC3uvMRRnJfPvRRl79Qxslq/A9dLgMBNr/ZaSTgnndy9ScE2kdbSX
-         oY+QQM4bi/SQMbhc/+8TdlBQ/3etP9A0kh8WXD3PiS5wWAl8HKrP1P3mMMX2gDmNsM6g
-         NttjhLVJJL8lKF1mkvpOalsrZHPzudmDSVxBBHOZ2M1rwBK1kTryGjLM3jpn6cecbysH
-         zdn8qnYy0RqYsgl1Oele2uyBAH6yDFSJVD2Fq7wzqD+M096bu9Dbiio1mZFv9CpwCGr3
-         cv4yViN1o9RZRx4ofwRMHDHfNoI/D+PvLnnDlB506Fi/O32nBnqpV09l6I9kqgk7wVU0
-         SkJw==
+        d=gmail.com; s=20260707; t=1795950668; x=1796555468; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MCTYfYjRlJKhQNG2Ch7pk7eR/L1pFmuRS2yhVigrC1c=;
+        b=MbAKtgb2k4xjejXYEVETUBgh8Q3+nTws4E7Q7s/dyiJ7dbV3/6LdP8qYIrXK8kcLol
+         GeLgufqqFT4E4s0RthILYVCSLcDbhEb+ntMIGzRUsFZ61kHAkwzPcBnMFuSAiBl/7InU
+         dcjyv6yAIiTeodzkmbhkRMr9ph2Palv1gSv1qiDGP7Vca7kiMFG87aXRHkwHXl2tbFou
+         2eGMICx6dD8J9tAgzLXir0EjfVTAY1KT0x54S/HMYyCYZTGNVXjI1loSAsiBCEbQXbfZ
+         XwAGF6EkfRPV7l2rUoceGYAymdQAp5wLPEYG1pkwIHvtTKw3jbQOrLGloO6cUAoIwIZd
+         BlTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795949995; x=1796554795;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:references:in-reply-to:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7DaiQJ8pXs3nuNyyOrva82NfWbLNrtYqJDZF0h2sn7c=;
-        b=MHDnrzYgoqKR1rHP4YWmNwhrSsJ9XykMZ47jJb/HT1ewG+ITfnxaJvr3ErlxL+XfWr
-         QRKb5QacjaHw3lCN2G2q9WTH5gf9FjX8FTPU04Kqmu0IeD7X370qerr8i4Of6h88rQib
-         REkCDCNlqpfhngoV3tDAz9yxcLfVopUzePdRBYMSNAIucXUmzIY+pc53ULyJmmT/CNbH
-         IRFKtMCM9NWO9vNDHzBE8p8D/swE3YYJ1PNZXHAce7s0w7nWpRPqIrfLi+h1RwkpEJ4J
-         wizjwoKsGi/V1gQXRc5DGSqoTKO2uL/+Jn6x+tDLAH9tkjOiFMSOOHhl/gUAK+QzEB2q
-         eaTA==
-X-Forwarded-Encrypted: i=1; AL+hErET/ahuxgLfQFNyCUCXwS3kVf2xHVcxmfQxQV+3t2tukC+SwCHZOilmNT2yjRhMYZf4mHGqCJ0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+1LuwX4NhEykTHVdVeiOGPe0W9ywntyD6uWa4kDMW0tY8w1NVK
-	JwmmykiViBJBrH0+Lop7lMWmXcJY9IM2zaqamdGBfA/6cap0qrmBKtCItCkkejNIHQ14mwJvkJ1
-	DOxdyyk+ESfbRQdf7AOHN1alx8d2uxvs=
-X-Gm-Gg: AZFdTZe9sjHNd02wxZ7/AzfkyDl16TwznwORJlDQ+jhAAOAGb8IDxi8D6SI4aGk05+e
-	0ym9lE9W4akDOGv1nveubQjcx8qQNnT3gwVzR55/fLYBxYKiGzhMM1ngLacgvAbeFHDlHJzLeUc
-	TxgA0mBBLY3FabWKTNPHqh3cWpDNB0IP8HT4M6TY50LZHkiZK38Wt6o7bJf6G3cB61cYRo5XEQs
-	ReuilHlod9+Phqk96AM5K2WxqCPeT72kS33fINSYQWA3PZOPBRa9iWZa5X61svQgsUCP0KKeO6X
-	bWipOnSV2ZSx2dM823wNWQfp+10c1e0XIJqi4LG9SQTGE+1TgYJxInvm0KZGu5vThruqJRRjsA6
-	/jzNvwFs0GaiCLxd1boACcvo3O9NjxWY0j20=
-X-Received: by 2002:a05:6512:31c3:b0:5c1:465b:ebe3 with SMTP id
- 2adb3069b0e04-5c1bc7be4b6mr9631224e87.13.1795949995044; Sun, 29 Nov 2026
- 02:59:55 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Sun, 29 Nov 2026 10:59:54 +0000
-In-Reply-To: <179591300298.3135.15100657932490371907@kernel.org>
-References: <20261125-qcom-ipa-sc8180x-v1-2-48a889acbe6b@gmail.com> <179591300298.3135.15100657932490371907@kernel.org>
+        d=1e100.net; s=20260707; t=1795950668; x=1796555468;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MCTYfYjRlJKhQNG2Ch7pk7eR/L1pFmuRS2yhVigrC1c=;
+        b=pKxdoOaYMtuewzO1lw3sWmWdIjYWHU8MegINgn4l75cM/ygYengz6g1K/vetI1SiTx
+         DUvvhZB3PU2ornbZUozU6sdHtOBORn0S+9yEg80to/SQOPOoewdvA3dXWdon8Xjk/vJQ
+         B/JLVicmab6FdkuKTrDVJhQE44ReDQwMiEKh6vu5hgxQjhP03lFjwKnyMMqv+Vre/a5Q
+         xViu9EE3P4wkBv1jjqovF2yQLy2a46QbZDSfmj1DVdhytjxKUamNqhd/LFowPvGsn3eo
+         /E61ZrW6PAa8uH2VpLAXMysvd56YQgCJvRcogAOuYNvxq5WUiASnvvZe2ii79rda6LFd
+         pYxQ==
+X-Gm-Message-State: APuU4Z+LUcQDpRrBtDkK8NrmlFTyVi54yHenWvZn0r7R3TvWKOcTRNgY
+	/Hmv6AXxmkPmMJgdHZr3ozXyv8xEsg/XHxPsVV2rBnn8ASxgEdYBEgMP
+X-Gm-Gg: AZFdTZeYZoUitdI3QKe7jGe07mt1nddhE7foAVFN9v/gYXw/BTNWOZprrxVkVoxeAuA
+	+2aoCcr04eI8NeogDXs4DvOaVHGiyCP8oczG/WBBuZwBzCB5ALQMpVI9Srn6NwHfIjNLEZ2Fo66
+	qKQK+HPFzWUT8j9Ls/MFcktkwRjYOInDEXWpcXr/1kVXqvQzPq4b1SqwhNv676FU/a3llxDpF4r
+	yOyO9gQvRagu4ZvTf5cP8i+VFuI2ZMUo/Gwyf7LAlGfUBZ578JQJ7QBhhsdRq5Ur14MPMmG6Tp/
+	HUJbpZcpiBf8nH21Nw6g+9iSslWenqtrhbXGzZfKJwC7f/K8RNee4YfNiYZfMU3+nyWU1zxvtEi
+	aCucQY7b/V+aVOmKDb3CuaGskPlwfbdvpI96ldYPwGEuPhB2cB3XsdQ0aNfEPpNyxJMsx4YemYG
+	6bunhziRVgEqLDAIfFRJruuL/4KKXTaA+dmTSBQON080Vt53h9Mc3rGT12LuqtABhkQLSjNoCjq
+	IItFSAXK5qlsKRdA+FcH88nac/XHAsM8Vavnt4mb+vTfRWPNNZwB20GxFUTKWFIfK7GcWAjGGjY
+	NqHWBeH5RMevdN1JadKsoBPM2bAKk+NV9280wVUjWBGS+w5iUWDdKlzrgIQzIIy9tgaJpGEbrvM
+	RMD0DaAh/slIaJAQmC8IdrqBPQrfUnX1pSnEUMCozcy+SvxabkhtHlg+9lPlVp3ozbO6KL9Fb
+X-Received: by 2002:a05:7301:6181:10b0:386:b2ac:1f17 with SMTP id 5a478bee46e88-386b2ac2832mr20831681eec.7.1795950668011;
+        Sun, 29 Nov 2026 03:11:08 -0800 (PST)
+Received: from localhost.localdomain ([38.114.108.154])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm81277415eec.29.2026.11.29.03.11.04
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 03:11:07 -0800 (PST)
+From: Jason Xing <kerneljasonxing@gmail.com>
+To: willemb@google.com,
+	magnus.karlsson@intel.com,
+	maciej.fijalkowski@intel.com,
+	sdf@fomichev.me,
+	bjorn@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Jason Xing <kerneljasonxing@gmail.com>
+Subject: [PATCH net v3 0/2] xsk: handle two header issues
+Date: Sun, 29 Nov 2026 19:10:54 +0800
+Message-ID: <20261129111056.11124-1-kerneljasonxing@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,47 +105,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Robert IJtsma <robertijtsma@gmail.com>
-Date: Sun, 29 Nov 2026 10:59:54 +0000
-X-Gm-Features: Aa3M54oG2RKMvsnxEIuRNIWKlz17bZ5cGKx8ClcvlIF9t_Z9wy2WwQJAi41dG_Q
-Message-ID: <CAPcTEm9e9fB+zR7YLMRk9JuAJU5aSzgq36Mpycu0D=Jx_TVBhw@mail.gmail.com>
-Subject: Re: [PATCH net-next 2/3] net: ipa: add IPA v4.1 register definitions
-To: netdev-bot+sashiko@kernel.org, robertijtsma@gmail.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, elder@kernel.org, linux-arm-msm@vger.kernel.org, 
-	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 12:43:22AM +0000, netdev-bot+sashiko@kernel.org wro=
-te:
-> - [Medium] The new IPA v4.1 table in drivers/net/ipa/reg/ipa_reg-v4.1.c
->   (line 182) puts IDLE_INDICATION_CFG at 0x00000220.
-> - [Low] In drivers/net/ipa/reg/ipa_reg-v4.1.c, reg_ipa_tx_cfg_fmask
->   (lines 156-157) defines SSPND_PA_NO_START_STATE =3D BIT(18) and=E2=80=
-=A6
+Cover more potential mac_headers cases in __dev_direct_xmit, including
+xsk.
 
-Note that this review ran against v1, which was already superseded by v2:
-https://lore.kernel.org/r/20261126-qcom-ipa-sc8180x-v2-0-89eba621da95@gmail=
-.com
+Initialize the metadata of headers in xsk.
 
-1. IDLE_INDICATION_CFG at 0x00000220 is intentional and matches the IPA v4.=
-1
-   hardware. In Qualcomm's downstream ipahal_reg.c, [IPA_HW_v3_5] defines
-   IPA_IDLE_INDICATION_CFG at 0x00000220, which IPA_HW_v4_0 and IPA_HW_v4_1
-   inherit unchanged; the register only moved to 0x00000240 starting in
-   [IPA_HW_v4_2] (matching the historical version >=3D IPA_VERSION_4_2 chec=
-k in
-   upstream ipa_reg.h before the per-version register table split).
+---
+V3
+Link: https://lore.kernel.org/all/20261127105347.72997-1-kerneljasonxing@gmail.com/
+1. add Bjorn's R-b tag
+2. address Bjorn's and Sashiko's issues - return 0 instead of falling
+back to software csum which could lead to bad exceptions like skb drop.
 
-2. The remaining points from the v1 review on patches 2/3 and 3/3 (dropping
-   the v4.2+ SSPND_PA_NO_* fields in reg_ipa_tx_cfg_fmask, matching
-   AP_COMMAND_TX tre_count =3D 256 to event_count, dropping unused modem-ow=
-ned
-   endpoints, using symbolic resource enums and BIT(BCR_*) flags, and
-   cleaning up the header/comments) are already addressed in v2.
+V2
+Link: https://lore.kernel.org/all/20261124083520.45547-1-kerneljasonxing@gmail.com/
+1. address issues reported by sashiko
+2. introduce 0001 patch to prevent the changes from 0002 causing ICE
+unintended buggy behavior because of using mac_header in ICE.
 
-Best regards,
-Robert
+Jason Xing (2):
+  net: reset the mac header in __dev_direct_xmit()
+  xsk: fill in header offsets for TX checksum offload
+
+ net/core/dev.c |  2 ++
+ net/xdp/xsk.c  | 51 ++++++++++++++++++++++++++++++++++++++++++++++----
+ 2 files changed, 49 insertions(+), 4 deletions(-)
+
+-- 
+2.43.7
+
