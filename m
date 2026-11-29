@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963744;
-	b=cZ4XcJVPu8YeF3su2DOBZLZEzYOGTTf64UriCayF49uf62MkVzlgHXB3xYhcDcMm2VGD
-	 e9K0ySGQOJ94ps4DNyhyhkNTNTmggD/6byxY4HpNOlGWHnAeacW0QOzirrzaaDqVGFq8V
-	 CHqEKX+i8JbTKcNe6Favu3K6D1coNPXjvS3kNc3FWTp5QuhNF7+h5l2IEd+pqtpUy57MH
-	 Nu0BelEWskLXjMr7OjIo6YA3mJGeJ9YMDzUlcDp1paMkyIKjLv7Om+KnPwp0fFPT9hiwl
-	 tXwjv8Gk84gahi5mpYw67HIjrXnxyeXJwMO6FA4Sf63bq/N7iiqShrZRkAmc4OcjjbQ==
+	t=1795963878;
+	b=WWJuPidxL4six0s4L5Za9QyDogdvpvAibgJp917R176i2JMhNwOGJILcnvx4za/qhIY8
+	 u1W045WihQjf8MLE62/dwmHWJHGbSpZk2h2tU/TMhe2i56SFt5nDDc5GI3hblzT1X+ut1
+	 KBLWkTqWwukR4ITg4w2HIKHhEvlgh3gaZZ1zMncWdsxGaxlkvk26+4JyPRmq2rLwEIdZk
+	 xmK+0G400mMLswPcDgNrFd+qGADYE0wEkB3oOJa/vYqXRt0iu0B6RqB4BM3EferRt0MSb
+	 G2uqn1ICRi0JYumfTFWow1FJVwGvm3HADFHOoedT2TKG2584loM9Nfmw6kT5my4a8Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963878;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VaHU02faMY5gIVOm56Q0HJMGNJ25W+G2WMw9YBi0voY=;
-	b=2uVxPRkwMbnL9dpJBFo5PtYnlvFpU8Cpj85IOLVTAj4m51iuIpE3EXwoTzrccxtXUERd
-	 +IiKK9csPpINlb61d7ar9VaGKvPe7wJmKfX06ZxV2nDvRZO/RrmNq5ueH4BOz3YYYtPPc
-	 JhrTUX2uvVRPgPioVqLLH27dn6SDXE/FwwESGgnC0GGVJGjtJ1lQKVL3rLhB+kkZLTJkZ
-	 5htCWi/9sbMPWQW7mOBbzWfaMyMIksPpdvEKYaGEZEc8RVRAV8Ttc2GdCQZbgGAGrJ26I
-	 qshkc63b4Ms1aRm3wSAJEiQpQvgoJhalWPsj6K7RzyxhdXmXIlub8rUgFBOajRjprQg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=jZZ5vQQELcsBhemoDQ52zSZ5Zzc3cGO5DHFbEhHCROM=;
+	b=B7jjMuCSF8t4f11W/0l4VWiu30mMSU7iJzHfz2hCTuRc7uJ+2eDjptCCeZAALtH5rVek
+	 FX8g9mG0mVYC8hLCa7btsUo3nd9VADgYzJZYbLA23rsNR1i3KKYj/5232x+XguiGx0h4h
+	 1LhAK8/xiaAZtR66P+GZ6sxkt7uEXjRG8QdVjSfNAFk1FzqRrIqEHOSpuxUSA7Qw/GD2u
+	 BzWSpvbmnegfpd17X5EfVt/66JAo1mMdGI4f6ZDlxzAOm+Rn/1bGvtEUDNrd4/43PUJWF
+	 0JxdTA7qDClDahYxQ3PIoqBspjJHvNvAtQykr88dIDPHbz0sNeMnNRbb30LJYKbWV7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=L9Dalqz7;
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TvOmqg8Z;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED901606A323
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 14:49:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED901606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4B5606A32D
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 14:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED4B5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=L9Dalqz7
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5366ae57896so98802351cf.3
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 06:49:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TvOmqg8Z
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9213c7a506fso113625836d6.1
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 06:51:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795963743; x=1796568543; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VaHU02faMY5gIVOm56Q0HJMGNJ25W+G2WMw9YBi0voY=;
-        b=L9Dalqz7p9eMXMalOLNmjuboed/mfJHqSfMiyKjLiluw9spcCk16CLHjXrl9EwAZxT
-         zoukBWpXMcJZmIM7SB4uJ6pVI+xEYhFTCckXW1IJ8hERlbIQC+5cwPV/XHX7L6KoQK8y
-         gCJg34j3scdMDNgwxrZpKxQ9KpplGoNdjqROXrf4/F+ZO5m7zFMvcEmZLGB0bOBFvCiF
-         spUTN8Ga6O6sZdqVolOaJS6r35o1A2km/2VnxzJt8hPvOXtUwes4D4Oljm00kqhrbdpN
-         R6xridLEFtzCXIYbuilscgHH6RZGw/LZoySD+zsyAYFBGDawWbIIMGWkRTRXzVaZuEU1
-         Neew==
+        d=google.com; s=20260707; t=1795963876; x=1796568676; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jZZ5vQQELcsBhemoDQ52zSZ5Zzc3cGO5DHFbEhHCROM=;
+        b=TvOmqg8ZbQM6+KbL1rxzDq9+am8C/ygrEXHzRWh/Thzn1d1CJ5yZC3EIChbJy65XxF
+         P0G1ZXXWM4rO2hf5vACTan6b6Vffc4ZPZp3PUAWADOwTMLQzDVXQarCRsHcIHt+k8Inr
+         osGPnPxvGD+1jJVQqJBe5Jv9Z/RPNHnybC/qDZvXsfO74/MrJeKdM0pOoo4vx8fmzadY
+         qxqy8+8AwHVzFMfyctTNSY6ceoh3+oEYGUHZ01HRhKbfzoYGqKmuTHHXDhObw+r+wWZA
+         8K8oVssPy0MXWfs/spEIISXcqHmwz4SwvOkair2qHOrEF0ZA2LdRPoNUwoTHt44VKKbp
+         /HJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963743; x=1796568543;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1795963876; x=1796568676;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VaHU02faMY5gIVOm56Q0HJMGNJ25W+G2WMw9YBi0voY=;
-        b=SvFHjH55jG4q7gJ0chhzJCD3f28ORpo6+PK9cQ3BTAu+Brd4JXj/JTvd5405vOYYqe
-         b1YxMRy+eanNpSJzba+KGTsbEKBGwe9xmhQ+qxgfi9LAM01S1QNiUAm/bZSuOEOIO+kz
-         CYzvtkq046G8/7gC4bE09qdVAYSZfQlcE1uNeR56mWxqK0fvQSRcaaCqP5KSUrBjZS0T
-         MCv5sVBKG0wblC4h0D1lU/mbjBBfOx0HlKvyLRmg7VGic+Tkts7Q8/7cEoh+Bhn9sXyF
-         6UaXSv4KiYagyrb5Mw2vTQGyDYiHSRpLNsCuOF6JO4I/U+q3kfZWOkLXtwbfVSTJZ8CJ
-         8cOg==
-X-Forwarded-Encrypted: i=1; AL+hErEoY4akvb/GAj6+SFyRSwxo2YziEXTSEkugxWEToyYY4i8f0CwNmpvrBZw6kkygnSZyJX38RJo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KkOYUK39LD0bDg+EcbqduXXt6Ws/SSgxNAVjZ6niPR3lljvch
-	KDPT6CsQWRmCZXp/3HpuVkMRg/n8ZJubtUJx1RTYIKfeNyO2aeGZ9A93cIfnUEw2eas=
-X-Gm-Gg: AZFdTZeLRSbU3LGVheq7nBrmNxnTnGtppYxXssOeyM34XglK3LilDasm3MTIsB6OKBs
-	4Vk4c2pB+xNgdLhnXeK1lQ8oPa/eP/2n1IIbvXytYPNtWG88/ITKlc2ksy+i9LLuHhTCBe/Rc7X
-	zlHW4xtNQwsUNJSGor+XUyFLA4k2U/94zuxEAcp+5Yirb2LoJW3O9XfiZwvHL+dhwu3XKiHoOWZ
-	Gfj7NAU2K9BhOT8ZOtdg7B4c2bup5dJ2UrzepTerkhSpVKjFifo+reXnrbfaHn48lvA3y+5APPr
-	PMfslN593D6gXymdurVERuoDgyDTA/aquBIjm8gXdR/dj8eSiGzO/A4JaRut7j13RnJ6CpORV3J
-	1hNtcq/BnHm4Ly+hQ1Lh8CMJIVvHyIdY7e4DaMZOGr/uWm98RG7ogoSNCAvKf75bnaBoNZBUj0K
-	QlS+vJrqAHfCPx77p7fzme6oy6B8muGAVXHYKfZUH1T5RZJtvOojZkt24DZVJa5bffG7OorVumb
-	HFK8dtTZjibNWy68XD7OmHQvbkKBmJ2FJcygs50I6dflirRo7SycGsxS9NBF6h1HB0WEedARAE9
-	oEFtgmM/c+WT5EgiCv0iUs1SEk3MuBdfrQN7K8RceN8amhWSPLJDdZKiOfxnb589RRWWUEggjwF
-	80frtJjXEBF4+bzyi925NE1w=
-X-Received: by 2002:a05:620a:45a3:b0:93f:568d:ebbc with SMTP id af79cd13be357-949ba98e6dfmr5445510185a.32.1795963742836;
-        Sun, 29 Nov 2026 06:49:02 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb0354a9sm2325451285a.5.2026.11.29.06.49.02
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 06:49:02 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Jon Maloy <jmaloy@redhat.com>,
-	Tung Quang Nguyen <tung.quang.nguyen@est.tech>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	tipc-discussion@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] tipc: don't set SYN on multicast from connection-oriented sockets
-Date: Sun, 29 Nov 2026 09:49:01 -0500
-Message-ID: <20261129144901.90934-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+        bh=jZZ5vQQELcsBhemoDQ52zSZ5Zzc3cGO5DHFbEhHCROM=;
+        b=Sn3JE2T3cEPUeKS7hJ/S9keyQBD45LgwRIChlUMEZkvsiI9JZ5D2g99zLUF9ApT3U0
+         VT+UY5r8CfXv5R8K+UwnnviP5zMq7tBys/UO28atNe5Ycgkdcjavn2MHxCWprwBf1Fgb
+         A9mZEaSyhQAiPNmCeAKYdyyb5ghPRa+BxHMavwE+ojBq2wKvxE9j8sQifZr3JywzQKDf
+         2jQm2cqlJffTrylxhfQJuC884ubQIbeJ+L1rEDAgHXaViOR7GUO1j5sQOb0LZMikvCnC
+         L5sppnvv2Kl2rX4bblG/ctciEwz+VgjcmcACXZBCSioy+RZUJx9/i6ptRHEjJQXbNy9j
+         ofLA==
+X-Forwarded-Encrypted: i=1; AL+hErGs6wc4o2L/RbbxRA/6uaDIfE7IgjemQPjietbvq4iNSDicvY5a7675RFLQSfdiA8jefMojDNo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HC+uVzedm0pePQX96gyzwof/S5G+zJgCYZUqnWYrzR6L2C3Zs
+	Ey4rrvy+6N2YU7Hnv/eHCjxDpmMK6p2WsjlmSnFsmGexGOX7UCm0ghN+yK07V16+CutUsevJSxz
+	9TL4eM4ctnQ==
+X-Received: from qvnt18.prod.google.com ([2002:a0c:f992:0:b0:91e:9cba:4fe9])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:53c9:b0:921:890c:442a
+ with SMTP id 6a1803df08f44-921890c48c7mr245488636d6.46.1795963875663; Sun, 29
+ Nov 2026 06:51:15 -0800 (PST)
+Date: Sun, 29 Nov 2026 09:51:14 -0500
+In-Reply-To: <20261124074927.3622245-1-mjambigi@linux.ibm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,74 +77,85 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261124074927.3622245-1-mjambigi@linux.ibm.com>
+Message-ID: <willemb.3b7ecba3698bb@google.com>
+Subject: Re: [PATCH net-next v2 0/3] net/smc: fix clcsock lifetime vs
+ asynchronous paths
+From: willemb@google.com
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
+	alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, sidraya@linux.ibm.com
+Cc: hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org, 
+	tonylu@linux.alibaba.com, guwen@linux.alibaba.com, netdev@vger.kernel.org, 
+	linux-s390@vger.kernel.org, linux-rdma@vger.kernel.org, 
+	Mahanta Jambigi <mjambigi@linux.ibm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Mahanta Jambigi wrote:
+> The internal TCP socket (clcsock) of an SMC socket is freed by
+> asynchronous paths: link group termination reaches
+> smc_close_active_abort() and peer close reaches
+> smc_close_passive_work(), and both can run while the SMC socket is still
+> referenced by an open file descriptor. A task that uses the fd at that
+> moment, for example getsockopt() or a socket diag dump, then operates on
+> a released socket.
 
-__tipc_sendmsg() sets the SYN bit on every message sent from an
-unconnected SEQPACKET or STREAM socket, including messages sent to a
-service range, which go out as multicast. A range send doesn't connect
-the socket, so every range send from it carries SYN.
+> Free the clcsock only when no socket file can reference it: from the
+> socket release paths, after the socket has been unhashed, and from the
+> abnormal close paths once the socket has no file left. The decision is
+> made under the socket lock, and the accept path holds the same lock
+> across the accept-queue state check and sock_graft(), so a connection
+> that is being accepted cannot lose its clcsock to an asynchronous close.
+> The clcsock_release_lock is no longer needed: a socket operation on a
+> file is serialized with smc_release() by the file reference, and the
+> listen work is covered by flush_work() and cancel_work_sync() in
+> smc_clcsock_release().
 
-Since commit c55c8edafa91 ("tipc: smooth change between replicast and
-broadcast"), multicast receivers treat SYN as the marker for a switch
-between replicast and broadcast: tipc_mcast_filter_msg() puts a SYN
-message in the receiving socket's deferred queue until its twin
-arrives by the other method. tipc_mcast_xmit() sends a twin only when
-the sending socket switches method. The first range send from a new
-socket can get one, because it switches from the default method. A
-later range send that doesn't switch method has no twin, so a remote
-receiver defers it instead of delivering it.
+> Trade-off: with an open file, a clcsock now stays allocated after an
+> abnormal close until the application closes the SMC fd. The SMC
+> connection is already torn down and its TCP connection has been reset or
+> shut down; only the local TCP socket remains allocated until then.
 
-Don't set SYN when the destination is a service range. Connection
-setup to a service or socket address still sets it. This changes
-existing behaviour: range sends from these sockets no longer carry
-SYN, so remote receivers deliver the ones they used to defer.
+> Patch 1 makes the lifetime change and is self-contained. Patch 2 removes
+> the lock and the checks it made necessary, and serializes the accept
+> path with the asynchronous close. Patch 3 documents the invariant and
+> adds a destructor warning for it. The diag dump keeps its NULL check: a
+> socket is hashed in smc_sk_init(), before its clcsock is created.
 
-Tested on net-next (f89726ffabef) in arm64 QEMU with KASAN, with two
-TIPC nodes in network namespaces linked by veth, an unprivileged
-sender and RDM receivers with a 3-second receive timeout. Each socket
-made two range sends. Without this patch, in each of five runs, the
-remote receiver got the first range send from the SEQPACKET socket
-and the first from the STREAM socket, but not the second from either.
-With it, in each of two runs, it got all four. RDM multicast and a
-SEQPACKET unicast were received in every run, and KASAN reported
-nothing.
+> This is hardening found by code walk, not a fix for a reported
+> regression, so the series targets net-next and carries no Fixes: tag.
 
-Fixes: c55c8edafa91 ("tipc: smooth change between replicast and broadcast")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
-Claude Opus 5.5, and both were reviewed by me.
+> ---
+> Changes in v2:
+> - Rebased onto net-next (eb6d6c80d354) instead of the torvalds tree
+>    (7e1392a42ea2). The patch content is unchanged; the only differences
+>    are unrelated net-next context: patch 2 now shows the READ_ONCE()
+>    around limit_smc_hs, and hunk labels were re-derived.
+> - Patch 1: clarify the commit message to say the issue was found by code
+>    inspection rather than from a reported regression, and to describe the
+>    conn->freed rationale more precisely.
+> - No functional change to the series.
 
-SYN has been set on these sends since commit 25b9221b9594 ("tipc: add
-SYN bit to connection setup messages"), but multicast receivers act
-on it only since c55c8edafa91, so that's the Fixes target.
-net/tipc/socket.c is identical in net (28a371228d4e), net-next
-(f89726ffabef) and mainline (bb13fcd7f438).
+> Mahanta Jambigi (3):
+>    net/smc: keep clcsock until socket release
+>    net/smc: remove the clcsock release lock
+>    net/smc: document the clcsock lifetime
 
-A reproducer is available on request.
+>   net/smc/af_smc.c    | 123 +++++++++++++++++---------------------------
+>   net/smc/smc.h       |   8 ++-
+>   net/smc/smc_close.c |  35 +++++++++----
+>   net/smc/smc_diag.c  |   3 ++
+>   net/smc/smc_inet.c  |   9 ++--
+>   5 files changed, 82 insertions(+), 96 deletions(-)
 
- net/tipc/socket.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index 26771a98dc7a6..27af43bce0b11 100644
---- a/net/tipc/socket.c
-+++ b/net/tipc/socket.c
-@@ -1460,7 +1460,7 @@ static int __tipc_sendmsg(struct socket *sock, struct msghdr *m, size_t dlen)
- 			return -EOPNOTSUPP;
- 		if (atype == TIPC_SERVICE_ADDR)
- 			tsk->conn_addrtype = atype;
--		msg_set_syn(hdr, 1);
-+		msg_set_syn(hdr, atype != TIPC_SERVICE_RANGE);
- 	}
- 
- 	memset(&skaddr, 0, sizeof(skaddr));
--- 
-2.53.0
+> base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
 
+This series no longer applies cleanly to current net-next (conflict in  
+net/smc/af_smc.c reported by NIPA contest). Please rebase onto current  
+net-next and repost v3.
+
+--
+
+pw-bot: cr
