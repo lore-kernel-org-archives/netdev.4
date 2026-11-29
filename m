@@ -1,92 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994481;
-	b=lLRQDtDA/h/FKr7NY9AmJYllKONBz+5mWs1CuTduP144TDSEu5hdL70QbZ6ucCDYe/R7
-	 6i4xcLo9VUfuH46mVMsxh2xMJvcNI29J4UHuZNovH9okon4DYnbg5R5r6Id8DsMZHvDO7
-	 4X1ylh8bUfhuVESFDrCIooDjQtkqCq0ZMARPjAvghW8skXC4LtFYjfbXBQd2QrtZ8VQnM
-	 oKus2MixQ7Suuq9VLMEpK1ITrBdpOiNwQ8EeMkN/VjdCeOlPMkVNbOBvb4MzPbbKNoIxD
-	 KRit95eYXIa0mrgy3QMN5X61pC1vSy8r2/r6KphzG5KOLEzNgthmfZrhBB6Ht16Nu3w==
+	t=1795994482;
+	b=n5yZ4zfKBYfSQMAexWwCQ3RGvR3RwFhwTJFgYcMkfvXdXQi8P4BfOiKDaDUFdkDUDhhF
+	 s1ULMPe8Smyvwhq/BBm/vghpd6VHx70kocOX57UMzNRqj2XRZtoSQUYQgED+t+50fZ0Ar
+	 4smjmJfXIg7xSq06wMhqpOE/deAjnC+7GIKL2wTaSyJB03ApLa5FHUhqPsuwA6CvcUGLx
+	 dbd3L+YgWcSaVU8qY1JPkpHv39mK9anaQ8WbYvr73rwcz0VpowYe+LaZA4jLUEqUJejpf
+	 7uby79EPFVWyOR6urKkBWEIkymZfQYgBUYGVRii1dQzdtcqXx+I3VIeTRryHSRa1o2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994482;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6EFCkeca1WKur98sLc7f0fQeCODqz9+Uvqq/awrrj0U=;
-	b=OSP+MJenNpR02/Wkr7GAkOayabEMawregclPzo96XNrdcGXovgEXUQlqxYYTCSyXTK8k
-	 chYHUfKP934qjiYekVj8DCrvNPzRsvdjkmc0eCizedU+w+gDQZIeBk7/bJD3Afh+tq46T
-	 Moo8aQ8mWe4CVS+DSVa2iubN2jQCIwZzVT/mSpRqSG/L3PiF2X1qE6WX+xBWkr4SXmr7P
-	 4/35P7yZtnFM41sJ3KXC0XSaQiM/x3kLsB81RaLaPH5qMjyLsohOn28dYN1n9TRjPbJX0
-	 aU5oA9XFfcAkazqFQ7m4P8NbCPWAoM76QMNfCXguNz6hvEdaYl3hMd0yCvl0KxvyoTA==
+	bh=60QjG4TufVWrp7Ged5gCJBumGUHocH1KG3bW9fj0XSY=;
+	b=gm3HuxPp5dTAaxSYhq4pS1GrtiFJAjp31o9cdLcRiUldUP3XufAIqnukJZ0knFptzBmh
+	 hLrzAkkkkcUAmuVObWuHvXjIu+v1aMi72hKRjRZDPkRoSy8JQazqQW7/fD8DUm4T5me8P
+	 T/2katqWA0YmzYAGV+I7Ttj/BMDtf4UPw1nLf3CPTlD5fVi979WSTCMDbaoLn6gC6E1oe
+	 NKPWlTmxsDU8gwT/+9XC7wl7rLgrtwoL6QJjAVBfZV8GHz4yd74UFLFP4rQ+3sUzGLarT
+	 lm3W9pwCzHoyCYScpFvXHiaIo+7kYomY3oDoUsh48kO3SiTUCZwTCHdOVsHTr/XcQ7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lqIJ+SGV;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SLln5BC3;
 	arc=none smtp.remote-ip=74.125.82.179
 Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAFAE606A336
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 23:21:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAFAE606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E06606A684
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 23:21:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E06606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lqIJ+SGV
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3869f03af6aso9184273eec.1
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 15:21:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SLln5BC3
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386cf1041cdso8426705eec.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 15:21:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795994480; x=1796599280; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795994481; x=1796599281; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6EFCkeca1WKur98sLc7f0fQeCODqz9+Uvqq/awrrj0U=;
-        b=lqIJ+SGVXHFwNMIno6HMckTnn6/bqjmc6M+MK0zZf5Kj7JYCUmhzd969Ju5+9Oc08s
-         biNwchlTC8uj+TjKVq8E0GQc/rG/Ws2jwfRZeceXmi1IF/oOZHFGznowr1quukefShC5
-         4gykQmI8MB2xiOI2xmWIk7S+VHoVTSAFBrdVH7pSK/rgVXt8JYzgIXd2pr4+2ihGnt36
-         vqFiYz0OSdT+J2r5QGmCBVhwXst28O87mnSsVgSNq7JMCg2I+nU/+ogDbLrGfr99eVX7
-         cBYr4go6ItqowYl5sSieCiuAw2H5bm+ngwzvD3t18xG4UEGYL/LPi5tLcdTuRqrjK6cq
-         OoMA==
+        bh=60QjG4TufVWrp7Ged5gCJBumGUHocH1KG3bW9fj0XSY=;
+        b=SLln5BC3iOIZSFahxBg+mMbPksy8slHY0GG4nL+RbZltCbNjsbaK9jplaoqj3YuHvU
+         LU3MnzM3wwE5VYNZ+x7NzbsUcymiM8DMN+bW48GOiTI9LNpwgJrN2jTk8rN4K3fOqq1+
+         rpa85SIZwiKuAhU2T2WTnFiRObV2CZa8ywAM5H7XEWXreQvG76C4/7qdw5artgmjYo8D
+         dMvimHP/ZZEGXs3qi0EeTwOk7SBcgZZj+mtHARh5+/6ukAP9osfFKAIa4TODA5sE533p
+         spB5EYm9ESp70uy/y2WT1dKHBtVPvlsSaX0I+1RljMe8JvMmiI8dtFLjYqjXicZdxg5W
+         Mzmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795994480; x=1796599280;
+        d=1e100.net; s=20260707; t=1795994481; x=1796599281;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6EFCkeca1WKur98sLc7f0fQeCODqz9+Uvqq/awrrj0U=;
-        b=ngfw7KfLvcW0ZcOUDC5HwoG38UHa2tEoT+3q7W++9qsWbHLMMK6c1L9QgBiMusqSvu
-         ZE3JVWsniqEHZUqys/K2bI8SR5N3LR9LWzCoJoutq/7GZ1Xo/tqKEt6BAC2LqcKLcRgO
-         WVv6xSLIaRElg8JCBcRhbbRMxmZfXrnc0DR+K7hiMcX6a0yEFFl/BUUdyI0zlBYoWTIm
-         mznrN81K+fA8ckqvhihlQX9axP/yvRQiUh1gUWNk9qfC8c7W1Rfp1mv/h94yf0FznHN8
-         +TjuqGiIqxc0oUcZ9xixfCEoGtgf1pLVX24z76Zr0TANGHg3vJt5nUjOEhiph2nKjFZ7
-         h0eg==
-X-Gm-Message-State: APuU4Z8Dj4eWn54GjtrsxwauM/fFmgxzPcZH8PNVmWUpGOJ9QdGLwste
-	PGpLuHBCDYg/kgeZ88/pmut5Bt+jgB7ERjnZ/k5EXjoceh30oBHomrvRJLu8dg==
-X-Gm-Gg: AZFdTZfOh9LbR3ANG+qeTsLIQdxXLA1H1MMeWhhOLB9cAV8IysBK5715MWa1DKVzOYc
-	dGSBI+cebSTCbav+Jy0V3Of7CHksAKy3s4IVLgYmAnm5hwXYaXLTeJnPl5FimraHE7MC7++6YzZ
-	siJxstBu5apLLHiXugzVSAjec0FOnHhl8ww3WX8+OB7eITFTQOtCJTPNbDHsBHHas+wXyI95cnY
-	JwfhM6X/Zwf739glpChIS9K4TjlQhD06MGdFLKpp9crbxnt92rD3EgJWybmntZo8AFB22OTIaz7
-	XZR19bhvve7qE7mlwxMcQ1KCcT2Pr62SZ97P839TJA1VEaFcUMSI+CneUi0o7pkLWpTuTx3Ww59
-	L6J7me9cc+J0APwac6JESudmR/OH0xUV0OslUDRfsbr5KL9YijSkcMmCitQzvtIqYLB54xLmWaf
-	xphZgEO1xMtmzUN3rTM/fEmOi/xwm9bhufF4aJkOOfUemRgygO3wfXXUCFRiyaWoyoUGqJy2ZSB
-	UvuYjC66xdU4RhaVrUyhvu2eFi/jH90yJabxp93vcEPqxgb8YwPUUPnHTEh9/Env/3/7KeYJ6HU
-	kORdFNu2DgnqC8arxE6hMAWome/9VI48HgEamD33tIjHWT+ywb6iCXa17BzXTQziREaDWitUQYR
-	iKim9soGfUfLNS1klpZIA9REE8xGQP6w7RRRl9iMO4ZQpRw==
-X-Received: by 2002:a05:7301:182e:b0:386:1901:d994 with SMTP id 5a478bee46e88-3861901db11mr28850096eec.5.1795994479727;
-        Sun, 29 Nov 2026 15:21:19 -0800 (PST)
+        bh=60QjG4TufVWrp7Ged5gCJBumGUHocH1KG3bW9fj0XSY=;
+        b=WVQS4+qsr1P38TnsRpNi9ZKde+uGYJm1GNjo/aCxUmX02yxYYkNrDhE2IfIEhJwqFA
+         tvQofQSvBm3061fHZDD2/4ztMWYYaCYMCHOx1eMbalyioqNN/aBoL333flcxMpuIL7TE
+         YDjspZ4ofUOgf5HPH5kflBBOgX4BdkV21dFiNbvdo+Bbc6XpmwFUt7G6WYUTBYcwdxnV
+         CRsBU93yuZHmVjrteAm3ElUOe8hzcd3XkHsipm0e9iL1iTgbGrjUYnM6NyDNUquUU+yW
+         SJJSVl6ZjUwmBxqvu4RpxKadJfmvCSZrm6aoUTivKnbA1f9v4EknCfk40v8Z0yJWVlyp
+         w6FQ==
+X-Gm-Message-State: APuU4Z8athlU8Jn/fEGzgh6uV4iWWgzOe8aH0pbXNNiECmhkG2Gue68U
+	HNS+ARhLSLQRQt2X8MK9kyfmvhf3QqmB6YlP86weMUnY1/L1PY+eK8s92WAemA==
+X-Gm-Gg: AZFdTZc7UsBoOwT4YdqBw/DqMMzG6BUl5HK4M6Pa48AmFLZ7Y3FS0YRSNFfJ1DToAUo
+	V2GglsDj7rEX9gCKImLKN6mK8/jn5fJqXJV1cESop8FvxI5A6lSvufq+niuAK4iklDXGX+WUi1T
+	ZE9Kv3KgmaaKaVY6aMoT6RGUhwGwYC4jS99/2lRTme5oQhend1XMEFtKdRaaGXJm0EiJrryLdEH
+	thiVl2vUjs1bWN0jkejpy1fa0WXPGlhP0bgGC5upZpae44/BmjYJThT/8hMWmE/RT/Bd0GtjmpE
+	gpVYE8GQYO6U/FwF6gSBJpBEnLY7NDombUIUCqyU6C+JbOP1QmZedf3j45bhJ9g1vd9zwjhct2b
+	ni5ws7iKqVt8WUAV8wB2mc3I6ohMRQt4hyaWwnk56KkWl7H0BIM/FUAXAD5+dw7ILUwO/in/f5L
+	BO8V3doqGz7R0wqFNdIMYfJc9pOYToqoN+pFiq3c0BYJBioUVNwwDhpPqsHATjvguM39fx0WM6w
+	kGsQqGkijLWIiQ3h9KPi+9dHcKSliynT7fJSWveaAA0i9Xe9xwdD5+ZXzd9LnYuR0N8PLvLfK5/
+	oKYTL57t1K2rjE7dNclS7OjsQU+KXQFvnSgbjfKBoEdeTo5nW+qcMGgqcetan8BniVOn4W1GhPG
+	peKC8o5PHwKj0008Ly/kdSzkDcFgH9jF/qn68AJ94Der/nQ==
+X-Received: by 2002:a05:7301:d813:b0:386:8bd2:da35 with SMTP id 5a478bee46e88-3868bd2dbe9mr28893262eec.5.1795994480807;
+        Sun, 29 Nov 2026 15:21:20 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:acfc:b097:c948:cd8c])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm84846061eec.29.2026.11.29.15.21.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:21:19 -0800 (PST)
+        Sun, 29 Nov 2026 15:21:20 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
 	Stephen Hemminger <stephen@networkplumber.org>,
 	David Ahern <dsahern@kernel.org>,
 	Jamal Hadi Salim <jhs@mojatatu.com>
-Subject: [PATCH iproute2 2/4] tc: sfq: reject avpkt 0
-Date: Sun, 29 Nov 2026 15:21:14 -0800
-Message-ID: <20261129232116.3399352-3-dave.seddon.ca@gmail.com>
+Subject: [PATCH iproute2 3/4] tc: actions: fail list and flush of an unknown action kind
+Date: Sun, 29 Nov 2026 15:21:15 -0800
+Message-ID: <20261129232116.3399352-4-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261129232116.3399352-1-dave.seddon.ca@gmail.com>
 References: <20261129232116.3399352-1-dave.seddon.ca@gmail.com>
@@ -101,31 +101,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Treat "avpkt 0" as illegal. It is used as a divisor, so
+Set ret to -1 on the "bad action" paths of tc_act_list_or_flush(),
+which exit 0 today:
 
-  # tc qdisc add dev lo root sfq redflowlimit 100000 avpkt 0
+  # tc actions ls action nosuch
+  bad action nosuch
+  # echo $?
+  0
 
-dies with a floating point exception.
-
-Fixes: 6987ecf0832d ("sfq: add optional RED on top of SFQ")
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- tc/q_sfq.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tc/m_action.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tc/q_sfq.c b/tc/q_sfq.c
-index 37ebd977..5ed1ad07 100644
---- a/tc/q_sfq.c
-+++ b/tc/q_sfq.c
-@@ -119,7 +119,7 @@ static int sfq_parse_opt(const struct qdisc_util *qu, int argc, char **argv, str
- 			red++;
- 		} else if (strcmp(*argv, "avpkt") == 0) {
- 			NEXT_ARG();
--			if (get_size(&avpkt, *argv)) {
-+			if (get_size(&avpkt, *argv) || !avpkt) {
- 				fprintf(stderr, "Illegal \"avpkt\"\n");
- 				return -1;
- 			}
+diff --git a/tc/m_action.c b/tc/m_action.c
+index bbc8e6a6..ee6d2aac 100644
+--- a/tc/m_action.c
++++ b/tc/m_action.c
+@@ -791,10 +791,12 @@ static int tc_act_list_or_flush(int *argc_p, char ***argv_p, int event)
+ 	a = get_action_kind(k);
+ 	if (a == NULL) {
+ 		fprintf(stderr, "bad action %s\n", k);
++		ret = -1;
+ 		goto bad_val;
+ 	}
+ 	if (strcmp(a->id, k) != 0) {
+ 		fprintf(stderr, "bad action %s\n", k);
++		ret = -1;
+ 		goto bad_val;
+ 	}
+ 	strncpy(k, *argv, sizeof(k) - 1);
 -- 
 2.56.0
 
