@@ -1,89 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996040;
-	b=Kj6YBKQGFGFnu0AS9fEUJ+bo8Km08V3RvtAVXAn39HWnUBGHlurCasDzX9WYBVZ1fJHb
-	 /VCNVVDDfm4n7XE0PVlW16YddJxQkpwxW5ic+oNPcj5E6J3aVFoFeu0LX9WpTwYddEQ/i
-	 69BKKfUx/8YV6D+dbD4s+c1l6HS+LhR7car4zw4wGZlZM1r1kvENvzSZJp3IrBrdbkw4w
-	 zH5MTruNR2CH08m5r0QQesO1ewBfP8gdKEM3XhQBxovtifKvQCegFlVwE4UPlVZTyTS71
-	 x3wOeVQe2OPHr66H3Y5Hnl+PnjuGnEmnsPOdnEKZ9JGyoQ/fHfWlOd3cDEtvjXveVMQ==
+	t=1795996112;
+	b=aiGJGyPQdEOEiGTwK5MJ6Yy0kgsGPIGG6ZZ16CpMmLMBjjggCNbDUcmqomQVLeSp4r5R
+	 U3DYRICJyE7KV9nwQP4H7tQwQ0r80YliOpRfnW2+9T7FNlZL8AiO1HtvRyj7lG08OfPxw
+	 VejBNRB4jGngi6oawvRIJwXSwIGCbfMynxnFebScheXMz+kFuo6hn8URFf1KGbOCpmqUH
+	 Sb8V4Dm3cIa9xp+oTnkqfgeaAVoT25nUohntNPQ2qhh5YwCj3xa6/nrmgVqA6gf6jm5Q5
+	 srkr9nBX70y3yPwrt6zz7XhQyB5VwGGFiFCt0fSlfY4H4jMoFCo3OK9MfzBSTO3PcCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996040;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Provags-ID:
-	 X-Spam-Flag:UI-OutboundReport;
-	bh=ZwMeKwt7eLPHCxCKrPcplIDOpZwCg+bgwtOiHRdMADA=;
-	b=B8d9INgmbIM7ISTHXqVJVKkr7rDC+8//hFdWYF4Csjp5dsrdgFzDopS/N0R76+PreAYC
-	 4ZjIGjCLDUeACyKIp+5bG5+/SAhW5n4hFfcOZi3Gc3xolBlL7aPsC0D9Z2vCfBp+R/Kl/
-	 Y+ub6IUX3BMQ4yyRFCokwEUrVwFggx1ewRcyYaz7FrcrpOcbH6Wqa41D8NXqUuii3sgGI
-	 jkaDouykfx3J7dlO6iqIESVF89aAtcTfiqaqqEPoBK6ZDrR9v8u0+/KxXneaRSsC+IxlK
-	 3V4x8pxZ+Byg8ZIMLJYN+WSYnQTKFLr3kkKruwtFpOI0vPqepRJfbeHk0H2MnUE0AGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996112;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FVoZxNA6VpobTPycmpzsQjeNMPacQa0eutgkhGThbRU=;
+	b=i1w7QD5NtkC5PTkGxg2eBcwAhQMV3Qusf5+dBAUJROQ4v8NHx2/ZZZLi5wnR2I9xOTvg
+	 NvWs6YU+aj2YEg2Bz67hFJxtQnSvvXbqH+ZbWda5Uo4djRUgFyblFsfHGtVHyMiLDYRnH
+	 HQdz2A4MWunRQyJR1R2tVp8fEOwHG9z4dr9MINCEXZ7+0qvDig7x7laT9E2E5R/xWZ6kX
+	 fckUJ0cNULel76qF5Yv/yEULeQBH9ETQEPegLIzvNz4nPMwLqN7kuklYU+ByVLL8K0/G2
+	 3+9o555oB5Q6LkafdSWipbLkgohFHCmEERKKV+sTmjqWCDCZp//gcn6nDrezEs/RmuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jonasjelonek.de;
-	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=vN3DuYRb;
-	arc=none smtp.remote-ip=212.227.126.130
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pGRtItCY;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAE7606A32D
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 23:47:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DAE7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83875606A325
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 23:48:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83875606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=vN3DuYRb
-DKIM2-Signature:  i=1; m=1; t=1795996037;
- mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
- rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
- d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:Wh3NLyeSNGnKGeuKsa5NB39+AUUj
-   G4xlvlqgI3oLah6eG4b7wki+dUWyJa71mVDk+rmmEHQMjdhuyjsy1EmfRoCt7HepcQ6Tmozrn4+
-   WDZDpufQ733LPj5BG/NkzwJ3AADfowxpofBSwkwAPiDRZQS3KnUWebPWlOnP+66fRNycO/LOnaV
-   EmP3aMYGGIJ33O/a2dGu6eOL3Vk1nfcHOTX7zobIejPzDcGT87UQHL5FxOO1OGa5t9ufhZiXhcp
-   nFmgy5xN3O2TtmkGgG0bVYXG8QUWarbZlZf+W6DeFlkFkB0pMp0xPMQJd3zXqpPSGg6txqgBw0r
-   iilBm9uKCRyyvw==;
-Message-Instance:  m=1;
- h=sha256:
-   vKiUHqBIloQ7ZMfnlnSMez+/tZ3kcvU+seFeToG/ZB0=:
-   BLH7o0EdqFKWxczif7S68FrB8gY96IeIjIMPeC+s4Ms=,
-  sha512:
-   +xRpptTrXqk1RYVy0SLIKlF8oinXFNM2EMVCmIXtsZYBLTM5SQ5oCHF/dJ7vMrzgo0RLvIf6n6JSuK7EIEXXgQ==:
-   JmomNUVtDSsRqR/pWn/o1zppqZG1vlusV7lM7yk8n8xdkC24DFhBmGTXrlnzlTcHu5a7Pe5LbZxSVD0PN+FXOw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1795996030; x=1796600830; i=jonas@jonasjelonek.de;
-	bh=ZwMeKwt7eLPHCxCKrPcplIDOpZwCg+bgwtOiHRdMADA=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=vN3DuYRb+unNV4pBGsMOSpqRpxWuGtJ0SizmlRSy+Uu2lKNv+S7tV1qUQDY7fugZ
-	 g+symN1H3e2H1WzY7wXI8Oj4XcctYfOJcri8adGb4pfRDhr/8KZyNgq9GioPFbNRI
-	 sN57wDsT+fNw+jD9UpOOH2/shaFyC0ULDpaOhPOldHZANxJ145uA5PNyVSRkiFrWk
-	 cKDKiI0zdDuAtUKxsPgHQIUPEF5ieIDxdsDU48YGzq+i/2d7sq2NenrVU9Rv5wp34
-	 X5QqhiwEg6vHZpRQi0u8PdbOSudYKeQKhWnvTbY+cMyvgYehTzN5Q/T/dpHFCbtHb
-	 5Df6QCjm5f2fs4bocg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue011
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1MY5s5-1xzbFb2J13-00QiGo; Mon, 30
- Nov 2026 00:47:10 +0100
-From: Jonas Jelonek <jonas@jonasjelonek.de>
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Russell Senior <russell@personaltelco.net>,
-	Jonas Jelonek <jonas@jonasjelonek.de>
-Subject: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management
-Date: Sun, 29 Nov 2026 23:46:35 +0000
-Message-ID: <20261129234635.3357243-1-jonas@jonasjelonek.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pGRtItCY
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cddc4bde4adso5564455a12.2
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 15:48:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795996111; x=1796600911; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FVoZxNA6VpobTPycmpzsQjeNMPacQa0eutgkhGThbRU=;
+        b=pGRtItCYyftkYvV2SVfa94cM2+z7LVP1gS51WxicPC5DGxOsb6lBAl9Go1A0SRCWgi
+         JEdCKaqWLRYFnRnhDnf/7X5wuOtlXm7DeF2EKV1Kys2oQimy89gdJgjnCqL4IOWoCuqr
+         H7AJYFR+WuoVWWG3sR11diyn0I8Ot8k1jvIWYGOuyL7ZSP89pQOkYZ17nB0rCUFot+PB
+         ES/94c30LHr8nA2PHCxFJr6y7k0UaqpqqNTLg+k1mvnJ9AaxUJ2iMaPbV98PXnb8+Xnw
+         TYXWVblIdha6C3ETvzSCarPa4AmP9Jga+0XfUIwabweJzK47fLWrtQ7w6xsqm2AFvkva
+         qRcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795996111; x=1796600911;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FVoZxNA6VpobTPycmpzsQjeNMPacQa0eutgkhGThbRU=;
+        b=DTO/XX1OiZ2YoEN56k0jf3CTc84IBmaAzJYS4gMmSY3zFAPTP24l0/fN3RM8TRB2GO
+         ztF+VXyekqPwjXmJDXm5zVXZgrh0K5FLLRc9chfTviiAw+/Chtn007lTZFMq3utGJzrX
+         gsEs6drerIcT8kb/OLK6Ax9y4eY0za6J7HhlKOWUoJ8qVmGcNEwsMfy+i2Zi6DcS440f
+         cnmRFzWdwBiBOw97rn44XR8jouWnr+QZElbn7hZGTNJhH1mYEyTR+ZJZssK2aKRTYH0e
+         fD7z6dfwCWaM5DPCaDK+lIhljjq6JkysftdqlCGhSlM3cyk8t1/iFgXQ8VSwXf0gf5A9
+         c1Eg==
+X-Gm-Message-State: APuU4Z8qL8XfLBvM654ZJ9n5yrB+WUf5wr+EoZ17XxumwDs5BQbhxeSI
+	N+jGChzBeVRu37iZEV16pLZpEqYJVHe5vwoaDT8A9B6jyU+B09SrGfu22KbxEI29mlbp5PqfH+O
+	TvEQDog==
+X-Received: from pjbem21.prod.google.com ([2002:a17:90b:155:b0:3b1:cd53:86de])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4a48:b0:3b3:c675:d923
+ with SMTP id 98e67ed59e1d1-3b41c908109mr29021434a91.28.1795996110632; Sun, 29
+ Nov 2026 15:48:30 -0800 (PST)
+Date: Sun, 29 Nov 2026 23:48:30 +0000
+In-Reply-To: <20261124062625.264148-1-jiayuan.chen@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,172 +76,70 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:HYpSU0xKgVq0RniCLSWoDX8lsTpVwFMeRN0F4hyKyvTUDGBagIs
- jpEnLu9KWCWkuKfzOuo2EmHX0I0H73V300eLAllQPuCzDLzNw3Wd/urL8kizI4ixP6aO1ZX
- 0mK79fwWF7Kb4gdaSJ+9v+DcddA4Sj4vdyC6tGHPrYkNxSS8RIHE+sCtrwpkjiaeR9nrpWs
- 9w2ye0yktSI7SCpWrJHpg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:F70Ow4MOhlo=;U+TMyw7q/+o+kLoxwSDu+jqBtKr
- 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
- 5RG79td8/77hGqCiServGb4ZdNSQ==
+Mime-Version: 1.0
+References: <20261124062625.264148-1-jiayuan.chen@linux.dev>
+Message-ID: <awy5xVKOqlxeucEY@google.com>
+Subject: Re: [PATCH net] tcp: fix CA module refcount underflow in tcp_v4_syn_recv_sock()
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	Neal Cardwell <ncardwell@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Florian Westphal <fw@strlen.de>, Daniel Borkmann <daniel@iogearbox.net>, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-From: Russell Senior <russell@personaltelco.net>
+On Tue, 24 Nov 2026 14:26:24 +0800, Jiayuan Chen wrote:
+> Issue found by sashiko [1].
+> 
+> tcp_v4_syn_recv_sock() creates the child with tcp_create_openreq_child(),
+> which inherits icsk->icsk_ca_ops from the listener without taking a
+> reference. The reference is only taken later in tcp_ca_openreq_child().
+> If inet_csk_route_child_sock() fails in between, we go to put_and_exit
+> and tcp_done() ends up in tcp_cleanup_congestion_control(), which puts
+> the reference unconditionally. The one dropped belongs to the listener.
+> 
+> Seen with a listener using bbr (built as a module) and TCP_DEFER_ACCEPT:
+> make the route to the client prohibited once the handshake is done, then
+> let the client send data.
+> 
+>   WARNING: kernel/module/main.c:969 at module_put.part.0+0x97/0x160, CPU#1: swapper/1/0
+>   Modules linked in: tcp_bbr(OE)
+>   RIP: 0010:module_put.part.0+0x97/0x160
+>   Call Trace:
+>    <IRQ>
+>    module_put+0x13/0x30
+>    tcp_cleanup_congestion_control+0xae/0xe0
+>    tcp_v4_destroy_sock+0x103/0x360
+>    inet_csk_destroy_sock+0xb7/0x1e0
+>    tcp_done+0x146/0x1e0
+>    tcp_v4_syn_recv_sock+0x73a/0x9f0
+>    tcp_check_req+0x351/0x1130
+>    tcp_v4_rcv+0xe82/0x22e0
+>    ip_protocol_deliver_rcu+0x5f/0x340
+>    ip_local_deliver_finish+0x19f/0x3a0
+>    ip_local_deliver+0xc9/0xf0
+>    ip_rcv+0x1b1/0x1c0
+>    __netif_receive_skb_one_core+0xc4/0xe0
+>    __netif_receive_skb+0x23/0xb0
+>    process_backlog+0x27a/0x950
+>    __napi_poll.constprop.0+0x61/0x2c0
+>    net_rx_action+0x372/0x800
+>    handle_softirqs+0x109/0x570
+>    </IRQ>
+> 
+> Options considered:
+>  1. Take the reference in tcp_create_openreq_child(), see the diff below
+>     the "---". It adds a get/put pair on the passive open path.
+>  2. Point the child at tcp_reno (built in, no owner) on this error path,
+>     so the put becomes a no-op. It works but looks odd.
+> 
+> Instead, clear icsk_ca_ops on this error path and make
+> tcp_cleanup_congestion_control() skip a socket without a CA.
+> 
+> [1] https://sashiko.dev/#/message/20260606095014.2531B1F00893%40smtp.kernel.org
+> 
+> Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
+> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-The MCU may have any power management mode configuration by default
-but the driver should ensure that the MCU performs dynamic power
-management with priorities as advertised. On certain devices, the
-default MCU configuration ships with another default, possibly
-preventing any power delivery.
-
-Both protocol generations define the mode-setting command, and no
-firmware lacking it is known. Fail probe if the command fails rather
-than register a controller advertising dynamic power management without
-having established that policy in the MCU.
-
-Select the mode before deasserting the hardware port gate, so a failure
-to establish the management policy does not ungate the ports.
-
-Fixes: 44566e614d84 ("net: pse-pd: add Realtek PSE MCU core")
-Signed-off-by: Russell Senior <russell@personaltelco.net>
-[jonas@jonasjelonek.de: adjust commit message, macro naming and comment;
- shorten command and helper names to "mgmt"; change error handling; select
- the mode before ungating ports; set dynamic mode with priorities directly
- in the helper]
-Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
-=2D--
- drivers/net/pse-pd/realtek-pse-mcu-core.c | 36 +++++++++++++++++++++--
- 1 file changed, 34 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/pse-p=
-d/realtek-pse-mcu-core.c
-index c70b09ca2012..e382045932e9 100644
-=2D-- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
-+++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
-@@ -68,10 +68,14 @@
- /* Nominal PSE rail; 802.3at/bt operating range. */
- #define RTPSE_MCU_PSE_VOLTAGE_UV		54000000
-=20
-+/* RTPSE_MCU_CMD_SET_POWER_MGMT_MODE values */
-+#define RTPSE_MCU_POWER_MGMT_DYNAMIC_PRIO	0x02	/* dynamic, with port prio=
-rity */
-+
- enum rtpse_mcu_cmd {
- 	RTPSE_MCU_CMD_SET_GLOBAL_STATE,
- 	RTPSE_MCU_CMD_GET_SYSTEM_INFO,
- 	RTPSE_MCU_CMD_GET_EXT_CONFIG,
-+	RTPSE_MCU_CMD_SET_POWER_MGMT_MODE,
-=20
- 	RTPSE_MCU_CMD_PORT_ENABLE,
- 	RTPSE_MCU_CMD_PORT_SET_POWER_LIMIT_TYPE,
-@@ -369,6 +373,26 @@ static int rtpse_mcu_set_global_state(struct rtpse_mc=
-u_ctrl *pse, bool enable)
- 	return (resp.payload[0] =3D=3D 0x0) ? 0 : -EIO;
- }
-=20
-+static int rtpse_mcu_set_power_mgmt_mode(struct rtpse_mcu_ctrl *pse)
-+{
-+	struct rtpse_mcu_msg req, resp;
-+	const struct rtpse_mcu_opcode *opc;
-+	int ret;
-+
-+	opc =3D &pse->dialect->opcode[RTPSE_MCU_CMD_SET_POWER_MGMT_MODE];
-+	if (!opc->valid)
-+		return -EOPNOTSUPP;
-+
-+	rtpse_mcu_msg_init(&req, opc->op);
-+	req.payload[0] =3D RTPSE_MCU_POWER_MGMT_DYNAMIC_PRIO;
-+
-+	ret =3D rtpse_mcu_do_xfer(pse, &req, &resp);
-+	if (ret)
-+		return ret;
-+
-+	return (resp.payload[0] =3D=3D 0x0) ? 0 : -EIO;
-+}
-+
- /* Port operations */
-=20
- static int rtpse_mcu_port_get_status(struct rtpse_mcu_ctrl *pse, unsigned=
- int port,
-@@ -826,10 +850,16 @@ int rtpse_mcu_register(struct rtpse_mcu_ctrl *pse)
- 	if (ret)
- 		return ret;
-=20
-+	/* ensure the MCU does dynamic power management with priorities */
-+	ret =3D rtpse_mcu_set_power_mgmt_mode(pse);
-+	if (ret)
-+		return dev_err_probe(pse->dev, ret,
-+				     "failed to set power management mode\n");
-+
- 	/*
- 	 * Some boards gate all ports through a hardware line; deassert it only
--	 * after the MCU is confirmed, so a discover failure never ungates the
--	 * ports. It is then left to the MCU - not re-gated on unbind or a later
-+	 * after discovery and management-mode selection succeed.
-+	 * It is then left to the MCU - not re-gated on unbind or a later
- 	 * probe error - so a driver reload doesn't black out PoE.
- 	 */
- 	gpiod =3D devm_gpiod_get_optional(pse->dev, "disable-ports", GPIOD_OUT_L=
-OW);
-@@ -944,6 +974,7 @@ static const struct rtpse_mcu_dialect rtpse_mcu_dialec=
-t_gen2 =3D {
- 		[RTPSE_MCU_CMD_SET_GLOBAL_STATE]	=3D RTPSE_MCU_OP(0x00),
- 		[RTPSE_MCU_CMD_GET_SYSTEM_INFO]		=3D RTPSE_MCU_OP(0x40),
- 		[RTPSE_MCU_CMD_GET_EXT_CONFIG]		=3D RTPSE_MCU_OP(0x4a),
-+		[RTPSE_MCU_CMD_SET_POWER_MGMT_MODE]	=3D RTPSE_MCU_OP(0x10),
-=20
- 		[RTPSE_MCU_CMD_PORT_ENABLE]		=3D RTPSE_MCU_OP(0x01),
- 		[RTPSE_MCU_CMD_PORT_SET_POWER_LIMIT_TYPE] =3D RTPSE_MCU_OP(0x12),
-@@ -964,6 +995,7 @@ static const struct rtpse_mcu_dialect rtpse_mcu_dialec=
-t_gen1 =3D {
- 	.opcode =3D {
- 		[RTPSE_MCU_CMD_GET_SYSTEM_INFO]		=3D RTPSE_MCU_OP(0x20),
- 		[RTPSE_MCU_CMD_GET_EXT_CONFIG]		=3D RTPSE_MCU_OP(0x2b),
-+		[RTPSE_MCU_CMD_SET_POWER_MGMT_MODE]	=3D RTPSE_MCU_OP(0x17),
-=20
- 		[RTPSE_MCU_CMD_PORT_ENABLE]		=3D RTPSE_MCU_OP(0x00),
- 		[RTPSE_MCU_CMD_PORT_SET_POWER_LIMIT_TYPE] =3D RTPSE_MCU_OP(0x15),
-
-base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
-=2D-=20
-2.53.0
-
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
