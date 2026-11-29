@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937966;
-	b=1Neix4O+cEC5CXokfXfshn592L5uShJHe+bKjSN7wOBHZbk6r9kJGyFJMKVUP+qd017X
-	 MoW7jeujeoQbaUKMlRVamRxrDryPtDuoyO30mKeFYcUM+1lHPFV9zx2aLJEuhg7OOkYlO
-	 f/nzYrbm0vufxotDioCqcZKj42lIRvIN3NSVOmWj5y65IKfcPbGtnES9r4DNWeKqcfs3X
-	 UNeJF6Dq0dgZkBsC5HhNWN1j9rJpFnU/0BHjc0rGxc+WVAwSOQoV9aLRMQ6JoyewBgbfB
-	 Gk6hA+uC+HimqWMuMv8xscqg32l7/AAUyOMO/2DDETKludzODtDJI5Q8Ts7hqPVFohQ==
+	t=1795938005;
+	b=o6+m8nOeae7SGCniO0w7gO/W6UZTD3W1jiksnn8/poZKfo9FZ3w99WqsEfV0BE9tBq87
+	 uMcEm1IdECiXIrwLhoB0TKc7NK9m6yFjzOW6RMQyzCiZaj5mh3r/Gdrvy1yEdP2DZ944e
+	 luTtvzBkoHuzkUTjnk+lPudhPhDqxRJsU/XaJQ3k4r7o3ZtJBnH/4mdHm0PqIF6/zS/GN
+	 WUxDhtwIICOxiuI8lebJk0z++U2xRRLLL73xJFsTKGQ8KACsGGRT+MvVWW+ymteRCsXNg
+	 F+PDmpM1tYWV87rZa9afJm7gyOBt3qvX/5WdMV35PjFMgGijdQQotzHKh5hnJI3XdJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937966;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BuTlUPlFekHjvMIFHJ5w36ZZxAzMmSuQ1fXkXyWe/gI=;
-	b=NziOEuxNGqMyeKiL9p4KLL++rk2MIiUpDefnTUIw3756pQca6/aYYb8CL8wRqBNhUWax
-	 mfCrRAA0/OZScYdRf3SoYpFJtvvdETo4KdRbaSl0NFBLIbcd3BsPdi7Fj1Y6u620YdPJH
-	 Ufcz8Hv3wCC2yMR3poHnpSdje42m4u0jPSwbxvWIj3jyBbJt80z+MNoEPzFs9dvkDIHwm
-	 48sXqMCApgVDTVfjgTtXtSUiR2jc0At6OXYc23yqU00BVOUZ0Xbtm9wqaKGsQYAP5M7WM
-	 T6adU8sJrwtim/WYObrUftlSxvKhFGrqCyTF0p9J9g5LERaCImxOndI71z7eq89wW8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795938005;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=th1CetbNvrGkR1OySD4RA61ZhzOEHhccX6iy8KhYP1c=;
+	b=4UGMtwdAd0IH/KKgULhtN3nq2R5UPggJxwgSHL0U8mSijgWnxCRIoPuNd2zscsyifP9G
+	 eMRkpqxn+vHudjHSQ9vT12MgQLd/jqFl7fiptxtyIVorVlVHesR5mLa3EirwNRbXeXyYE
+	 PkfSbDCKoDpB0EFdMOnRk7i8+u8talkbwprRPKubeF4ay0lI5uySsGvv+WdagYOY9VnFD
+	 Et/pALal0HUGQyBVJ5kz3Bv1ymPZw2Dgs8v/uv7JUAddOFiUIrZ3KhNbCE3pnrsKDxtyE
+	 gPf7iZYoFfrApUVb8dHomoljZ9s05i6c5tiwa4rrRGHT6hCvYr3NASEjteMbHwqCThQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YoGPERP/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=pngh4BQO;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=LVgg86pc;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 617CA606A339;
-	Sun, 29 Nov 2026 07:39:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD42D606A31C;
+	Sun, 29 Nov 2026 07:40:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD42D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YoGPERP/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08E21F000C1;
-	Sun, 29 Nov 2026 07:39:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937966;
-	bh=BuTlUPlFekHjvMIFHJ5w36ZZxAzMmSuQ1fXkXyWe/gI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YoGPERP/36eImCBN2GJGFNimqPaMVPCp3KpbELfxspSTReNFXVBuQK1NyfVB7nLus
-	 eVCbWsv/Wy1C6svkYljo0BppP8UPRUA3Ju7BK9qND1aC4mLb2oEE+fy2u8ee/o77zZ
-	 t1B38dY9uM1G3u1PpFJhRZBDFtYdhaF+ol/+n87/4fE+5M9CwOMSbRJeWB56OOng32
-	 fXiVmwMsXHoZ2GqgvzOfu2+g02RGXANN459nUaGW5BXTe4dBOCqAXEBKBn3Q+NWLTy
-	 6Dc/u7DAH4cBdzHwruCQyF8hUj4BgOM3FkxfQqICURMU35G6qWT6Cyrho7J/8MPp4n
-	 El0MQKxmccrjw==
-Subject:
- Re: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA interface
-From: netdev-bot+sashiko@kernel.org
-To: jackbb_wu@compal.com
-Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
- johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, wen-zhi.huang@mediatek.com,
- shi-wei.yeh@mediatek.com, Minano.tseng@mediatek.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, robert_yu@compal.com, Jeff_Chang@compal.com,
- edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-doc@vger.kernel.org
-Date: Sun, 29 Nov 2026 07:39:24 +0000
-Message-ID: <179593796434.3146.14992460300155341559@kernel.org>
-In-Reply-To: <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>
-References: <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=pngh4BQO;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=LVgg86pc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1795938003;
+	bh=ipJmoJ0FypNFYck35Sh4NS2arCfqyRuLxj7o0v0Ffd8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=pngh4BQOUAz5sYs/SVmrzRwnivUze85LgT5u+5Kb+IA5tBPKuGnCPmGm9YtcqVs93
+	 nqWggyk7kszISZy0ItPWlsNxmwW+L96f3ecbVkbzM2qEOc0KYAhOZZRiOH1rDkB6tR
+	 TST2M84QfX//xehW5pcajeAFtVpwzyRAYX5VKvN5CsX2QYmyAFFzKarUWwCoY5xY/N
+	 /VhPVsS6eYlqqZqLZUCWVeS310XdCrlJKKMv1i4nGwtubPKfaVD3MklPSGH3wADpJK
+	 UGv46daVqo7wwdSdCVT6n94tGk1A/vBLp+q6AlunAavo89pGb4CYTPgJ29nbVjDX2Q
+	 mnfAROo+V2p0Q==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 0EF1C49B5A; Sun, 29 Nov 2026 07:40:03 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1795938000;
+	bh=ipJmoJ0FypNFYck35Sh4NS2arCfqyRuLxj7o0v0Ffd8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=LVgg86pcN//ACiGd4Uvb0GKPLuuE76TEikwx0va7H+5vxLb3z5z0OR7bYYA3CWAtB
+	 jrtKtNGY1uK1xlV2qPuoieRJ2eesldPFpULvPbmEbgb9BLJSOi4clX4uLli57HdLSP
+	 bageawmyccEi9eXjPHVvqyGHHueyQKi4Li7klvTZWzkHWZ3FaV+TDj8U1iT6Wnvd9Y
+	 kE/Pwa9g4h4dtD3SC77hEevr4DMUtIg0kX8HZZYamt7hFaQdw7MUVXQWBpQfEh7AbV
+	 2ZZsABcuKCtupGApKYF4IlzcAENotFKQY+ltnNACWksiLLMrdRpwieWWKKZR9R29ar
+	 oM2TDiYlhSKng==
+Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 46AF349B50;
+	Sun, 29 Nov 2026 07:40:00 +0000 (UTC)
+Message-ID: <330dc32c-1cbd-483f-899a-f23d26145542@birger-koblitz.de>
+Date: Sun, 29 Nov 2026 08:39:59 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,187 +73,319 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/2] net: usb: ax88179: Support NETIF_F_RXFCS and
+ NETIF_F_RXALL on AX88179A
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
+References: <20261127-fcs-v1-2-0c4ede015bf5@birger-koblitz.de>
+ <179584816093.3135.9746795203481608268@kernel.org>
+From: Birger Koblitz <mail@birger-koblitz.de>
+Content-Language: en-US
+In-Reply-To: <179584816093.3135.9746795203481608268@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 28/11/2026 7:42 am, netdev-bot+sashiko@kernel.org wrote:> Thank you 
+for your contribution! Sashiko AI review found 7 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 4 · Low: 3
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] In ax88179a_rx_fixup()
+>    (drivers/net/usb/ax88179a_devices.c:1061) the patch copies the 64-bit…
+> - [Medium] Enabling only NETIF_F_RXALL, with NETIF_F_RXFCS off, also
+>    turns on FCS appending.
+> - [Medium] The new error accounting in ax88179a_rx_fixup() (lines
+>    1083-1087) breaks the rtnl_link_stats64 rules.
+> - [Medium] The new RXFCS/RXALL block in ax88179a_set_features() (lines
+>    786-795) does an unlocked read-modify-write of ax179_data->rxctl…
+> - [Low] The two functions that rebuild AX_RX_CTL use different chip-
+>    version tests to force AX_RX_CTL_DROPCRCERR.
+> - [Low] In ax88179a_set_features() the new RXFCS/RXALL block ignores the
+>    return value of `ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2,…
+> - [Low] The new AX_RX_CTL write in ax88179a_set_features() (line 794)
+>    writes the cached rxctl, which always has AX_RX_CTL_START set,…
+> 
+> --
+> 
+> net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
+> 
+> This commit advertises NETIF_F_RXFCS and NETIF_F_RXALL on the AX88179A.
+> It makes AX_RX_CTL_DROPCRCERR (FCS append) depend on those features.
+> It also allows for a trailing FCS in the ax88179a_rx_fixup() length
+> check and counts dropped and errored frames.
+> 
+>> diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
+>> index 69095110e7043..a6b35ad7d5404 100644
+>> --- a/drivers/net/usb/ax88179a_devices.c
+>> +++ b/drivers/net/usb/ax88179a_devices.c
+> 
+> [ ... ]
+> 
+>> @@ -780,6 +782,18 @@ static int ax88179a_set_features(struct net_device *net, netdev_features_t featu
+>>   		if (ret < 0)
+>>   			return ret;
+>>   	}
+>> +
+>> +	if (changed & (NETIF_F_RXFCS | NETIF_F_RXALL)) {
+>> +		u16 rxctl = READ_ONCE(ax179_data->rxctl);
+>> +
+>> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
+>> +			rxctl |= AX_RX_CTL_DROPCRCERR;
+> 
+> [Severity: Medium]
+> Should enabling only rx-all also turn on FCS appending here? The same
+> coupling is in ax88179a_reset() and ax88179_set_multicast().
+> 
+> The earlier commit in this series, "net: usb: ax88179: Make receiving FCS
+> on AX88179A configurable", says this bit makes the MAC keep the FCS. It
+> also says the bit "has no influence on dropping of corrupt frames". So
+> rx-all does not seem to need it.
+> 
+> ax88179a_rx_fixup() expects the FCS under RXALL, but never trims it when
+> NETIF_F_RXFCS is off:
+> 
+> 	skb_put(ax_skb, pkt_len);
+This behaviour will be fixed in the next series version and the FCS 
+trimmed when only RXALL is set.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> With "ethtool -K <dev> rx-all on" and rx-fcs off, won't every frame reach
+> the stack with 4 trailing FCS bytes? netdev-features.rst says rx-fcs is
+> the feature that asks the NIC to append the FCS. It says rx-all only asks
+> for errored frames to be received. Other RXALL implementations such as
+> e1000e keep the two features independent. Bridged or non-IP frames would
+> carry the stale FCS as payload.
+> 
+>> +		else
+>> +			rxctl &= ~AX_RX_CTL_DROPCRCERR;
+>> +		WRITE_ONCE(ax179_data->rxctl, rxctl);
+>> +		ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
+>
+Setting AX_RX_CTL_DROPCRCERR also merely on RXALL is the safer choice
+in case the hardware actually otherwise drops frames in cases that could 
+not be tested. Due to the lack of a datasheet, the exact behaviour of
+AX_RX_CTL_DROPCRCERR not understood, so this is the safer choice.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> [Severity: Medium]
+> Is this read-modify-write of ax179_data->rxctl serialized against the
+> other paths that write AX_RX_CTL?
+> 
+> ax88179a_mac_link_up() runs from the phylink resolve work and only holds
+> medium_status_mutex:
+> 
+> 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(ax179_data->rxctl));
+> 
+> It can read rxctl before this block updates it and write after the
+> hardware write here. The MAC then keeps the old DROPCRCERR state while
+> dev->features shows the new one.
+> 
+> ax88179_set_multicast() also rebuilds rxctl and calls WRITE_ONCE(). If
+> that happens between the READ_ONCE() and WRITE_ONCE() here, this block
+> writes back stale PRO/AMALL/AM bits and the promiscuous or multicast
+> change is lost.
+> 
+> Also, __netdev_update_features() calls ndo_set_features() before it
+> updates dev->features. A set_multicast in that window computes
+> DROPCRCERR from the old features and undoes the new setting.
+> 
+> Could this block share a lock with those paths?
+ax88179_set_multicast() will be changed in the next version
+to READ_ONCE the rxctl configuration, and merely change the bits
+that are handled by ax88179_set_multicast(). This will mean that
+no inconsistent rxctl will be written, although it may still be possible 
+that a stale version of rxctl is used. However, the update to rxctl 
+happens because the user re-configures it, and this is only an issue in 
+the extremely unlikely event that at the same time the link actually 
+gets established. If this happens the user would see that the operation 
+did not succeed and will retry. This extremely unlikely case causes 
+little harm and does not justify additional locking which would require 
+also locking in ax88179_link_reset() for devices which cannot be tested 
+due to lack of decades old hardware.
+The potential harm outweighs the risk considerably, so this will not be 
+changed, although it is mitigated by the additional changes in 
+set_multicast().
 
-- [Medium] The CLDMA queue code reads and writes registers in a power
-  domain that, per the driver's own comments (mtk_cldma_hw_recovery()…
-- [Low] The commit message leaves out two hardware-facing decisions made
-  in this patch.
+> 
+> [Severity: Low]
+> The return value of ax88179_write_u16() is ignored and the function
+> returns 0. If the control transfer fails, the core still commits the new
+> RXFCS/RXALL bits to dev->features. ax179_data->rxctl also holds the new
+> value, but the MAC keeps the old DROPCRCERR setting.
+> 
+> Should this check for ret < 0 and return it, like the VLAN control
+> accesses earlier in this function?
+> 
+> [Severity: Low]
+> The cached rxctl always has AX_RX_CTL_START set, so this write restarts
+> the receiver. ax88179a_mac_link_up() deliberately stops RX while it
+> reprograms the speed-dependent registers:
+> 
+> 	/* Stop RX/TX for link configuration */
+> 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
+> 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1, 0);
+> 
+> It restores AX_RX_CTL only at the end. set_features is not serialized
+> with that sequence. Can it restart the receiver while the bulk-in setup
+> is only partly programmed?
+> 
+> ax88179a_stop() writes 0 to AX_RX_CTL but leaves START set in
+> ax179_data->rxctl. Toggling rx-fcs or rx-all on a down interface then
+> turns the MAC receiver back on until the next ax88179a_reset().
+> ax88179_set_multicast() skips devices that are not IFF_UP, but this path
+> has no such check.
+ax88179_set_multicast() will be changed in the next version
+to READ_ONCE the rxctl configuration, and merely change the bits
+that are handled by ax88179_set_multicast(). The issue with 
+AX_RX_CTL_START therefore is fixed.
 
---
 
-net: wwan: t9xx: Add control DMA interface
+> 
+>> +	}
+>> +
+>>   	return 0;
+>>   }
+> 
+> [ ... ]
+> 
+>> @@ -1039,9 +1058,14 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+>>   	pkt_end = 0;
+>>   	while (pkt_cnt--) {
+>>   		u64 pkt_desc = get_unaligned_le64(pkt_desc_ptr);
+>> +		long features = dev->net->features;
+> 
+> [Severity: Medium]
+> Does this truncate the feature mask on 32-bit kernels? netdev_features_t
+> is u64. NETIF_F_RXFCS_BIT and NETIF_F_RXALL_BIT are bits 43 and 44 in
+> include/linux/netdev_features.h, and a 32-bit long cannot hold them. So
+> both this check and the !(features & NETIF_F_RXALL) test below would
+> always see the features as off:
+> 
+> 	if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
+> 		fcs_trailer = ETH_FCS_LEN;
+> 
+> ax88179a_set_features(), ax88179a_reset() and ax88179_set_multicast()
+> program the hardware from the full u64 net->features. So the MAC appends
+> the FCS while rx_fixup() assumes it does not.
+> 
+> On a 32-bit host rx-all would never deliver errored frames. Frames near
+> the maximum MTU that carry the extra 4 FCS bytes would exceed
+> hard_mtu + AX179A_RX_HW_PAD and be dropped without being counted.
+> 
+> Should this local be netdev_features_t, perhaps read with READ_ONCE()?
+Yes, this is an issue and netdev_features_t will be used in the next 
+series version.
 
-This commit adds the CLDMA control-plane DMA driver. It covers the GPD
-rings for TX and RX, queue start/stop/reset handling and a TRB service
-thread. It also adds mtk_pci_dev_init()/mtk_pci_dev_exit() hooks in probe
-and remove so the transport context is attached to the control plane.
+> 
+>>   		u32 pkt_len_plus_padd;
+>> +		u32 fcs_trailer = 0;
+>>   		u32 pkt_len;
+>>   
+>> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
+>> +			fcs_trailer = ETH_FCS_LEN;
+>> +
+>>   		pkt_len = FIELD_GET(AX179A_RX_PD_LEN, pkt_desc);
+>>   		pkt_len -= (ax179_data->ip_align ? 2 : 0);
+>>   		pkt_len_plus_padd = ((pkt_len + 7 + (ax179_data->ip_align ? 2 : 0)) & 0x7FFF8);
+>> @@ -1050,10 +1074,18 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+>>   		if (pkt_end > hdr_off || (pkt_cnt == 0 && pkt_end != hdr_off))
+>>   			goto err;
+>>   
+>> -		if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
+>> -		    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_HLEN) {
+>> +		if (((pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK)) &&
+>> +		     !(features & NETIF_F_RXALL)) ||
+>> +		    pkt_len > dev->hard_mtu + AX179A_RX_HW_PAD + fcs_trailer ||
+>> +		    pkt_len < 2 + ETH_HLEN) {
+>>   			skb_pull(skb, pkt_len_plus_padd);
+>>   
+>> +			if (pkt_desc & AX179A_RX_PD_DROP)
+>> +				dev->net->stats.rx_dropped++;
+>> +
+>> +			if (!(pkt_desc & AX179A_RX_PD_RX_OK))
+>> +				dev->net->stats.rx_crc_errors++;
+> 
+> [Severity: Medium]
+> Should rx_errors be incremented along with rx_crc_errors? The
+> rtnl_link_stats64 comment in include/uapi/linux/if_link.h says rx_errors
+> "must include events counted by @rx_length_errors, @rx_crc_errors".
+> rx_fixup() returns 1 on this path, so usbnet's rx_process() does not add
+> to rx_errors either.
+> 
+> These counters are only updated inside the drop branch. With
+> NETIF_F_RXALL on, frames with RX_OK clear or DROP set skip this branch
+> and go up the stack. Should they still be counted in rx_crc_errors?
+> 
+> Frames dropped only by the length checks (pkt_len > hard_mtu + ... or
+> pkt_len < 2 + ETH_HLEN) don't update any counter, such as
+> rx_length_errors. That doesn't match the commit message, which says
+> dropped packets are counted.
+> 
+> Is every !RX_OK frame actually a CRC error? The same frame can also be
+> counted in both rx_dropped and rx_crc_errors.
+Will be changed in the next series version as suggested.
 
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> new file mode 100644
-> index 0000000000000..d1472b6759746
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
 
-[ ... ]
+> 
+> The commit message says:
+> 
+>      Count dropped packets and those with incorrect checksum.
+> 
+> Would "incorrect FCS" be clearer here, since "checksum" suggests L3/L4
+> checksums?
+Commit message will be changed to read incorrect FCS.
 
-> +/* A TX start address reads zero after the device has switched the block's
-> + * power domain off.  That clears the configuration and the start addresses
-> + * of all its TX queues together and stops them, so every queue is re-armed,
-> + * as after a reset.
-> + */
-> +static int mtk_cldma_hw_recovery(struct cldma_drv_info *drv_info, u32 qno)
-> +{
-> +	u64 val;
-> +
-> +	dev_err(drv_info->mdev->dev,
-> +		"CLDMA%d lost its queue state, re-initializing\n",
-> +		drv_info->hw_id);
-> +
-> +	mtk_cldma_rearm_queues(drv_info);
-> +
-> +	val = mtk_cldma_get_tx_start_addr(drv_info, qno);
-> +	if (!val || val == U64_MAX)
-> +		return -EIO;
-> +
-> +	return 0;
-> +}
-> +
-> +static int mtk_cldma_start_xfer(struct cldma_drv_info *drv_info, u32 qno)
-> +{
-> +	struct txq *txq;
-> +	int ret = 0;
-> +	u64 val;
-> +
-> +	txq = drv_info->txq[qno];
-> +
-> +	/* a reset in another queue's teardown must not land between the
-> +	 * address check and the kick
-> +	 */
-> +	mutex_lock(&drv_info->rearm_lock);
-> +	val = mtk_cldma_get_tx_start_addr(drv_info, qno);
-> +	if (unlikely(val == U64_MAX)) {
-> +		ret = -EIO;
-> +		goto out;
-> +	}
-> +
-> +	if (unlikely(!val)) {
-> +		ret = mtk_cldma_hw_recovery(drv_info, qno);
-> +		if (ret)
-> +			goto out;
-> +	}
-> +
-> +	/* Hold ring_lock across programming and kicking the queue so the
-> +	 * start address given to the device is the one free_idx still
-> +	 * names; tx_done_work advances free_idx under the same lock.
-> +	 */
-> +	spin_lock(&txq->ring_lock);
-> +	if (unlikely(!READ_ONCE(txq->tx_started))) {
-> +		mtk_cldma_setup_start_addr(drv_info, DIR_TX, qno,
-> +					   txq->req_pool[mtk_cldma_tx_start_idx(txq)].gpd_dma_addr);
-> +		mtk_cldma_start_queue(drv_info, DIR_TX, qno);
-> +		WRITE_ONCE(txq->tx_started, true);
-> +	} else {
-> +		mtk_cldma_resume_queue(drv_info, DIR_TX, qno);
-> +	}
-> +	spin_unlock(&txq->ring_lock);
+> 
+>> +
+>>   			/* Next RX Packet Descriptor */
+>>   			pkt_desc_ptr++;
+>>   			continue;
+>> @@ -1216,12 +1248,14 @@ static int ax88179a_reset(struct usbnet *dev)
+>>   	ax88179_write_u8(dev, AX_ACCESS_MAC, AX_TXCOE_CTL, 1, *tmp);
+>>   
+>>   	/* Configure RX control register => start operation */
+>> -	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
+>> -		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+>> +	rxctl = AX_RX_CTL_START | AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+>>   	if (ax179_data->ip_align)
+>>   		rxctl |= AX_RX_CTL_IPE;
+>>   	if (dev->net->flags & IFF_PROMISC)
+>>   		rxctl |= AX_RX_CTL_PRO;
+>> +	if (dev->net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
+>> +	    ax179_data->chip_version == AX_VERSION_AX88279)
+>> +		rxctl |= AX_RX_CTL_DROPCRCERR;
+> 
+> [Severity: Low]
+> This forces AX_RX_CTL_DROPCRCERR only when chip_version is
+> AX_VERSION_AX88279. ax88179_set_multicast() uses a different test:
+> 
+> 	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
+> 	    data->chip_version != AX_VERSION_AX88179A)
+> 		rxctl |= AX_RX_CTL_DROPCRCERR;
+> 
+> ax88179a_bind() stores whatever AX_CHIP_STATUS reports and does not
+> reject unknown values. For a chip version other than AX88179A or AX88279,
+> reset() would clear the FCS-append bit and every later set_rx_mode would
+> set it again. Such devices don't advertise RXFCS, so rx_fixup() would not
+> expect the FCS. No current hardware is known to report such a version.
+> 
+> Could both sites share one predicate or helper?
+> 
+>>   	WRITE_ONCE(ax179_data->rxctl, rxctl);
+>>   	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
+>>
+> 
+This works for all known versions of the ASIX chips, so is correct and 
+will not be changed.
 
-[Severity: Medium]
 
-The comments in mtk_cldma_hw_recovery() and mtk_cldma_drv_init() say the
-device can switch the CLDMA block's power domain off by itself. Is
-anything holding the domain on for this sequence?
 
-mtk_cldma_start_xfer()
-    mtk_cldma_get_tx_start_addr()      <- reads a non-zero address
-    [device gates the power domain here]
-    mtk_cldma_resume_queue() / mtk_cldma_start_queue()   <- write lost
-
-rearm_lock and ring_lock only serialize the host side. As far as I can
-tell, nothing stops the device from gating the domain between the address
-check and the doorbell write.
-
-If the write is lost, the descriptor stays at HWO=1, no XFER_DONE comes
-in and tx_done_work never runs. The queue then seems to stay stuck until
-a later TX submission reads the zero start address and recovers. In a
-request/response control exchange that is waiting for the reply to the
-stuck message, that later submission may never happen.
-
-The same applies if the domain is still off when mtk_cldma_hw_recovery()
-runs. The register rewrites in mtk_cldma_rearm_queues() would be lost and
-the read-back would be zero. The TX then fails with -EIO and gets flushed,
-and the device is never woken.
-
-I couldn't find a device sleep lock, a wake handshake or any pm_runtime
-use in the t9xx tree, including in the later patches of the series. For
-comparison, the t7xx CLDMA send path calls t7xx_pci_disable_sleep() and
-waits for t7xx_pci_sleep_disable_complete() before it touches CLDMA
-registers. Does this driver need a similar handshake?
-
-> +out:
-> +	mutex_unlock(&drv_info->rearm_lock);
-> +	return ret;
-> +}
-
-[ ... ]
-
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
-> new file mode 100644
-> index 0000000000000..6693528dd2300
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
-
-[ ... ]
-
-> +	/* enable interrupt to PCIe */
-> +	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_int_mask, 0);
-> +
-> +	/* Bit 0 is ILLEGAL_MEMORY_CHECK_DISABLE.  The check only flags a zero
-> +	 * GPD/BD/data pointer, through an L3 interrupt this driver does not
-> +	 * service; a stale non-zero address is not covered.  It is off because
-> +	 * the TX start addresses read zero after the device has switched the
-> +	 * block's power domain off, and a TX submission that reads one
-> +	 * re-initializes instead.
-> +	 */
-> +	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ul_dummy_0, 1);
-> +	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_so_dummy_0, 1);
-> +}
-
-[Severity: Low]
-
-This isn't a bug, but the commit message doesn't mention that these writes
-turn ILLEGAL_MEMORY_CHECK off for both TX and RX. With the check off, the
-engine no longer flags a zero GPD/BD/data pointer.
-
-The commit message also doesn't mention that any TX kick can
-re-initialize the whole instance:
-
-mtk_cldma_start_xfer()
-    if (unlikely(!val))
-        mtk_cldma_hw_recovery()
-            mtk_cldma_rearm_queues()
-                mtk_cldma_drv_init()
-                reprograms every published TX queue
-                sets need_restart on every RX queue
-
-The only reset behaviour the changelog describes is the escalation when a
-queue stop times out:
-
-  A queue that does not stop within the poll escalates to a reset of
-  its CLDMA instance, which also cuts the instance's other queues.
-
-Could both of these changes be described in the commit message? None of
-the later patches in the series describe them either.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125-t9xx_driver_v1-v13-0-92d9be5fb51e%40compal.com
