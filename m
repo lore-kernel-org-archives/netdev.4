@@ -1,101 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.66
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795950862;
-	b=1J1avxrPJnFs+PEGQiXpzS28p0GJMn7Hw5sae7acxdIRbEOmgkd29IOyQWVhBbv9BS8j
-	 0mmH9UrBMvDKXyolYtDVejRw/GSH2+Zw6iWqi1mxUNOxG1VEedUrQ/W9xQ1QUbxhLu6+b
-	 rf55UZD3EOjTWPwGsEJJe7MyV6mJmpmHQBbYS0B3vgPJiMCcNy+FbTEy4DlEHOjIphgfS
-	 BAgLVLUMzG2YRdi7IzkUTFcKvda4pQ7NjJSlwjd9aCeugzyE+uID3wdU8hJtPxUyHTGBd
-	 UZd9MGiolACM6K707W5b48biVcEI6FS6qsGdeHyvC8bwCuuki2TdOHperVMQZ4x3hBg==
+	t=1795951662;
+	b=KqXI1lD5TfBXEkEyGcwUOoPqMmUv07LO092tN0kgRoEEcW6XZpar2+oHGiAYYjpmVUxY
+	 9Jeb3AiT7oUzZVotKK9O+i1qxhIJcI+9Sx1Lta5asekslrdUtdLBYd0rVAEIaDpPBkqnH
+	 peypP7csZtSXsRutr1cT+Sc/GaRWEgbJrIwodbsoibrN1vk5lcdSLWxXpNqTalWwt7GgL
+	 n27LatATs4FFgyTiyxSnl3ChR43FL7FQPbEz4l2XbtAdyemOAxW3hHJ+WPkywrj18JkOv
+	 oAGBPCq4097DGkxMQ0C4LKF/VdjPPiDrKUiXaCUwdR75kgg7LFnstC39X8b0G1cv6gg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795950862;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
-	b=kngR1kpxWjv9Xhd2enacyzsHfaDKF/SUT/FdzbMKdsSXW7l8eN6zFlD0EcFcaYryl1R5
-	 1YeWSYyPYgQmFGwIwnAE1M+ynYvpCm5cQjcApgzYqYmip5nDPqNkaPH5lqavPKYWg5yiV
-	 k7QP+Bqm6hasomK6iY/9G6dwgj81tKK48XSgKv3oJWC+sKmhsMIVg/LA5tAAlpHg48tPE
-	 6qB91P0Mc6TUS2y7CoOD2ECW05WgbC0n9+YL8qf8lrTPQ+ptVDNrfsn1ntXXICvJaJgsO
-	 L+cMrOcjb0qi90dbookQY+kMGjT0nOgoY8GI+55oIDN6OZbcgShIW6z0PSrBPO+H9aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795951662;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dCkMjKOb8Oyyean9tInqK6AjANrYi33wXOsWYgJYta8=;
+	b=YrtyqKseoy79KaBAqgYtv0nBrAQ4JzSDj7VHPzOVdJfCqeduSxSqosprj7LjBzKUvhAj
+	 9U5Xp9fZOkKzYMMOoQX2hxoFrWCEMbkQzFD3WMhXT81GpYN8J7f64tOimA94bBJXwTe15
+	 PcV05dNAi5/xpsD5fv4ECnNdUgFM3kvRX5qan0vB9P/AQ/CwrnHZN+AHiYBuWRVj4KGzs
+	 BItXfygEBiFasfDRCIsRtxoyjSIUyYVQw5PWxAa4HopuMHOCR0ni1Q226NcCaRXznIjRe
+	 jyrV2Qds9jgnUyBT9ia39sF+pvLGgV0SGk0d6Z8hOJ3Z3S8fYl6FF3e6rfXy7RMJfWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozalfGVV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NcI+jn9s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.66
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010066.outbound.protection.outlook.com [52.101.201.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56EFC606A31C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 11:14:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56EFC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307EE606A31C;
+	Sun, 29 Nov 2026 11:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 307EE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozalfGVV
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c10dc41270so9878257e87.2
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:14:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795950860; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Vej1oX1t6mlRv5ksdWtZEFfmVVuS39ZaYGhUA3H2/8QIDiwSSINlOcqg8InFriXGD0
-         5zeTEQXPLZmrtP6IY5hOWEp081sBFeaNipkaDRb+6Yl4TTnI0xshukfb2WqPJneCa0O4
-         tX8kiaQ15cZXzelphMQLZJaWgzDLs210D4ls2KRSMGGCEmcD/uRrXWPGplv10xQb/O1j
-         lwsWyLsRkUHEAbnVNGG5UyntTUu7MT6zygLqs/KzXaNtFiDmHHMweO5ldoApzxOcFEjj
-         F/dAFb0J480F95CDxAjCv1ZwiStAur8D68sKh6xuCAd7NmLBmE1nIPjCP+8R2F0twPQP
-         xiPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
-        fh=bG2G/WvVrR+Ykusd1DYtJhTzjorZvrWvcPATOa/137U=;
-        b=avYQvOL2waT3uPSA7yJWkJwkRe73ULKcDdHHqBcLZ3GCYiUytQuLkj4VqIQUmVNU3F
-         xmDbpQNvWWlwVOYvIzkLTCgkiYeewjq3XXNp2EaBSEvaaOtOvLVbreIeAG/kTxnkCt7H
-         g9cNnQ985MBvT1JT9qMEqmFF7Wduv832UxTMVjZPzOVj8+WX+b29Ce4q83tmcy2+si0B
-         njsHwAnuFeAwjUAz3ixTCSQy6EHQX8aM38BpMKlJIaie8sUT55T7Htjvf/ruXjyvD8iR
-         m6XR5GKWmhTvHNxE17IHH28ILi6OEdyMGa5MotUSP7yKLAWTobLIv2VlLnjATZ6MGi12
-         fvOg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795950860; x=1796555660; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
-        b=ozalfGVVEN4cNGasTJ197ol50FgBDvEC26FiYss2DAMFFps+2YzMAuZesJVQ/rcd83
-         S4G1137HbJiSQPTAUe3RwTyIYdojV36w4bt71elCgal8eINgRHlQT7+4JxuQm7jKe6vt
-         bREYz5bM4xJRWa3Ymn8eYNeGz3l/mUsgFWpEmN78JwcynqWY0b00L2And3Ne0kpncz0t
-         q20EXAq60GPzt7DPc6sZZud36mYTn5GhZvteQ1kE++fiuJLtl0nrn/SWNaUplRnB3r7Y
-         V4MsTWVBgOOBQ4Cmvl5yVqHEv38Ws29plz1nL+TGK+hkc0ZJgSXdJp/OpYTNEGRdnQDQ
-         /UNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795950860; x=1796555660;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TV4C7XB3LNi4p7z1zIxCb2MeUti9wInUHmeOo6FpAFI=;
-        b=eecUmbLaLRTugpAP8i1BG24mkD9ssvbTqYly3e8mMGk9PpNGkNXMnvDU9WzL3tQZgD
-         EG6RKrna3jT3aqw8QQCG5Xu767jxorByejrnVRnf48qBmMrKyQSo2C+79j+OMzMe8ale
-         blB8ArdW1hY3m0bfyIv+8M4Pe9nlGKas4fsSZmOidkNlmt0h7G55Jq3U48/rR8E7L8rQ
-         kKgUZ6CqbV3smLS9QK/htrO7tz4ddHewy8XERtWTMp7Ut6LHL03gKi0QNY9KOiktw6B8
-         HZckrvGqWq7BCKzWmlX1DKMrGeptK40Wc6aHegf3gUan4dvszNiM6mRokFAS2vsnsYzp
-         h6dQ==
-X-Forwarded-Encrypted: i=1; AL+hErFBH22vNHo5fDbFTZnhn0q11Qao4BWE7wc6HkgjGc0bgcX8ovGn8x5OYZrtg6WZzf5yJJxprtY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hYuj1viskyi2rK4Lt/61UE8fQaEqCxztkJprFNFxBayeeqdyc
-	rCuHKyPi/z08zb151xWjnPwJwEfxNAc4hPBc847yIyuUkJLPTtQmKONpp1JNXKm63MdZ4PZGbp6
-	764fY6nLKujWTV4nuDtISoPN7OVU8JOA=
-X-Gm-Gg: AZFdTZcQTVVpg8qQ/g9XwWaqGkZnS6wt09IbrB/RiejQVAfqyJEUKcl7+diawNY9V3X
-	o9VC29SPxBhnmywpmEPjzKBZjwLWZ90gAtFEXVv5o26eUXnMSl29PDD/FJkqVBKhl7QmsGIDy8p
-	vcax3g1pJ7iBZazTUx8md7XlrircpJWD1TykZkbPFm897RpR4JaFHUj5x8XMEp4yJINSSBG6P9y
-	5c7gGVTPLCi7hPaFaluxRyBVslvdvHeQ1rF8UZUcWTPQxMrqEur95Ay48b+3yOQpEhB6zzqCdB5
-	SbBV2hjx7Dwd2gg9hXr0KUM8FTai6cdc1mInTBMn7T3sS9EH9m4YyOqRwBD1qGkyt7ooeFy8Mdv
-	GPxq+D3HJ7rGZqJh+oH/5GDGrz9lqNOUMV15kl+WXIfcNZGmuUvE9BH6N7Hbw2SYBDFEinlz7Bf
-	dEM0CA4MOwAQPmk1ZJ517GEjlHwB8QlMuPFPGczK7xWmiFNQJuwq2e1mTZX6CLbs2LUTk4zg3c
-X-Received: by 2002:a05:6512:3b89:b0:5c3:3dfd:c4e8 with SMTP id
- 2adb3069b0e04-5c33dfdc807mr2290862e87.2.1795950860276; Sun, 29 Nov 2026
- 03:14:20 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NcI+jn9s
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qzOPg6OxPeMJiXt/leW0Ry+8iqqvBR07XDFk844ftKbyEJLkdiVIGW4hdJuV+Y/cZ6UXEjcvHaOfmQMMBIj5EYOAvC+8Ad1nMgEBVWk9p7xoIofHbHpgZXOInHyWEq5o4e5f25zRt4h37EGn254T+ViVoWC4Vbs2s9OP5qu8+rMpSViJ5r+WLeCxtQBI+k4dEqfSfjbU+m9ODakzKMBC5s1nBFatgGjuFqj/wGsM3YhXTy7pzwZAG3cUfLge2a5EL6aG0zN9eK1+NgGRkb29zgSwq6L1iL2ofGQnjVDPG6rSAo85kKVzQE1oRdW/WZEnP0nG2+sXBtdIhyp/6dqcrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dCkMjKOb8Oyyean9tInqK6AjANrYi33wXOsWYgJYta8=;
+ b=lyaO83Ft83GRyTdSrh4Y2GpmGS8HipBvgYskiMjzqu68l4ZO8aiug84p+277rZpmQaTx+Sknyk/t4nf5QzGzaoXfzNDnyic/VmYgza0vSxbT5pmapga2OXe4ijUp56xWX2JpAAY+k4UixQ1lKxLR/Lln5D5n/4Vv0OW/kbXF095JnYqs28qlf7I9kBecf9/Bk8V2wrZeAu/+ioMGP6tamSj1IevI0UrVR+fUPW6KzrArJfPKSo+Gs8niGfoeFDTjueSY2H7q6dxT3KhdKbH/IpPCpDwOPAlfpZShrZDP6AMtBdXSotVKTMbHRBAfMyWLb1iMBmF3u9bopZk6T2n3KQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dCkMjKOb8Oyyean9tInqK6AjANrYi33wXOsWYgJYta8=;
+ b=NcI+jn9sjBTTB8Ejvi5aZB3wyCELKhHm/1ShwK505aQR++tGKi8EqgP4M0vdBkrh18ZhgVFK72O1UlyAf7kudLwmXaljt7E3dKkQ+AZX0MFrmT1h0aGqaNWW5SLa0o92IjsZODyLOpW+Y9vImxG58HhBkIApySST7EExas4TV3+uzJlbNNL9xtOoZHxbb3nSBJ6L0yRGtijzGnfCMbmu9Bi4zfvYivTDfG7u+xpwimmNCVaMc4sNviGZBe9jQK1dB4ftPcgEe3fINy02Q6CLwEKtEsAXnSeO/vh99bShdx4zrP8KjGw3CkMELrRCV6iVghalk59fXyDtCKaq/Amphw==
+Received: from PH7P220CA0007.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:326::13)
+ by CH1PR12MB9623.namprd12.prod.outlook.com (2603:10b6:610:2b3::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.12; Sun, 29 Nov
+ 2026 11:27:37 +0000
+Received: from CY7PEPF000000EF.namprd04.prod.outlook.com
+ (2603:10b6:510:326:cafe::2e) by PH7P220CA0007.outlook.office365.com
+ (2603:10b6:510:326::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
+ 29 Nov 2026 11:27:37 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ CY7PEPF000000EF.mail.protection.outlook.com (10.167.247.171) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 11:27:36 +0000
+Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 03:27:23 -0800
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by rnnvmail205.nvidia.com
+ (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 03:27:23 -0800
+Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.8)
+ with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Sun, 29
+ Nov 2026 03:27:19 -0800
+From: Tariq Toukan <tariqt@nvidia.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+CC: Carolina Jubran <cjubran@nvidia.com>, Gal Pressman <gal@nvidia.com>, "Leon
+ Romanovsky" <leon@kernel.org>, <linux-rdma@vger.kernel.org>, Mark Bloch
+	<mbloch@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>, Shay Drori
+	<shayd@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>
+Subject: [PATCH net-next 0/2] net/mlx5: Speed up device teardown by avoiding RCU grace periods
+Date: Sun, 29 Nov 2026 13:27:04 +0200
+Message-ID: <20261129112706.1797994-1-tariqt@nvidia.com>
+X-Mailer: git-send-email 2.44.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,346 +117,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127105347.72997-3-kerneljasonxing@gmail.com> <179586644541.3135.15029891543705593854@kernel.org>
-In-Reply-To: <179586644541.3135.15029891543705593854@kernel.org>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Sun, 29 Nov 2026 19:13:41 +0800
-X-Gm-Features: Aa3M54oLFgXMEdynoHHlbejl34tkA8DSIILADboFP_RA3CPxZ99yrRk12zgJlr8
-Message-ID: <CAL+tcoCoKJyD1zv2NBaECyuCjFpa+mSp_gzV1wF588cPfFpC-g@mail.gmail.com>
-Subject: Re: [PATCH net v2 2/2] xsk: fill in header offsets for TX checksum offload
-To: netdev-bot+sashiko@kernel.org
-Cc: willemb@google.com, magnus.karlsson@intel.com, 
-	maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	horms@kernel.org, netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000EF:EE_|CH1PR12MB9623:EE_
+X-MS-Office365-Filtering-Correlation-Id: f2d56d0d-5c32-4e3d-a830-08df4e0bc4ca
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|82310400026|36860700016|23010399003|261009223027099003|18002099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261021123027099003|261028144727099003|261026121527099003|56012099006|10067099003|261102123227099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	xnzCw/5zCKQxUr33TKi2VMhCbGQujGwBEzxZUwu3FwVXOcU9UQFMMnb3f0QE/ybBt73MdUr9HnDQCwW9Z96LrhQyUpbzKLXDREUxM9Ig3axJhdMxL+QYUXSyPfgucIhPhI+u95eBek/NjAd0rXKY3RBdxXe7qlieqBX6Jv/LlfYXBmo7rU3krJTLB8WIQQTI7eTlULVKXd1M3EGNfBPiZGvTB0WUBJB061oJDuTm0JaLrU0N7OgQCenaj+giaGnSptlm0MMXG4787ciNocTgqcGRC4BjGjqfWPvCIdF8Xt/Fz3FFU89PdjRbWqI+t4vM+75zfp0DnBvVulLaUh5U2xXU6CYz8jUpsFjZMbvXWt652ooXqPyTbBK47Cu6QpjQRkIavQJSufVqJZPTarpC+V3oqkIuaqhKMgA5ml+Y3l3PRwPJ6YqHYuV7We6yWjfBbyyV7MZDmtXvJWNfzoyzNLsNFchiFh+2HQGhtliCnJVBF9R8SgsPTtBvYQKAJZRq2dPmXeQEekdG4cPCSFh6iQNnwWw19fd8/9ccF4d3J99vmrOeRzpitt2qeHO7qi05Q8sGrQaUWfqWVj2LzUAGXCUJI17qxGN+yR7kQy6ugs0TBOZSAtyyxL4P8EXTFwcrmwh3JOfsJxXykmvnEbL5O22MbL2/gRDLw8uVfAUOlq/k6/73T02fRpJTNcLVSIA3qicp6T8UoNv3CUWP5aFEgA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(1800799024)(82310400026)(36860700016)(23010399003)(261009223027099003)(18002099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261021123027099003)(261028144727099003)(261026121527099003)(56012099006)(10067099003)(261102123227099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	HtW3xb6onlaABlfI2s3DbVUB6dVPxhr4+jE5tt1FYEgnAQaXvXZaIDmxz3psjxWS0avh/FTWixNbLWbw+LJXIFla6eGp+2okte46lFKHLpVgqI4MqkQOeE0rCjdME2++jM6Lb8onqYQ5OW4RL+tu15mIg0aj6ve/JyZ9IT2uAI9TTTmv1dArRzW3ovaeH69GALPvq9YZFRHff5A3NiAu/CONW4bi5Cg8Gjg+1pMGoEEDIGe8IkEittWckXkefQbtPaV5XmnYL9wGWRgtQbA85VLqz3+gLBU24O6uRSyVkMkKcvFsgsZG4BsQ8UlzPSO80dvQtsiG5EEA/1aKOVS/6DbVAZ7L+8obpby3j+kevq8+j3XGjCKf5FMyf/y4nUJm0SmgKAsIXSPelNrlfLBYh1ETAzOsPSaWHFjbZ95XQsGCjK+ewlyWB7R8lg6lPzTS
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 11:27:36.2188
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f2d56d0d-5c32-4e3d-a830-08df4e0bc4ca
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY7PEPF000000EF.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9623
 
-On Sat, Nov 28, 2026 at 7:47=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 3 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] This patch adds `skb_checksum_help()` calls in
->   `xsk_skb_sw_csum()` (net/xdp/xsk.c) that run even when=E2=80=A6
-> - [Medium] When `pool->tx_sw_csum` is false, `xsk_skb_sw_csum()` now
->   checksums on the CPU every Ethernet CHECKSUM_PARTIAL frame it cannot=E2=
-=80=A6
-> - [Medium] `xsk_skb_sw_csum()` now sets skb->protocol, network_header and
->   transport_header from a frame fully controlled by user space.
-> - [Medium] `xsk_skb_sw_csum()` now passes AF_XDP copy-mode
->   CHECKSUM_PARTIAL frames to protocol-aware or unit-constrained hardware=
-=E2=80=A6
->
-> --
->
-> xsk: fill in header offsets for TX checksum offload
->
-> This patch makes xsk_skb_sw_csum() parse the Ethernet and VLAN headers of
-> CHECKSUM_PARTIAL AF_XDP copy-mode frames. It then sets skb->protocol and
-> the network and transport headers so the checksum request can be offloade=
-d
-> to hardware. Frames whose L2 header can't be parsed, that aren't IPv4/IPv=
-6,
-> or whose csum_start leaves no room for an L3 header fall back to
-> skb_checksum_help().
->
-> > diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> > index 18cbd50047d80..3827d8e4b642a 100644
-> > --- a/net/xdp/xsk.c
-> > +++ b/net/xdp/xsk.c
->
-> [ ... ]
->
-> > @@ -1028,9 +1032,48 @@ static int xsk_skb_metadata(struct sk_buff *skb,=
- void *buffer,
-> >
-> >  static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *=
-pool)
-> >  {
-> > -     if (unlikely(pool->tx_sw_csum &&
-> > -                  skb->ip_summed =3D=3D CHECKSUM_PARTIAL))
-> > +     struct ethhdr eth_buf, *eth;
-> > +     int nhoff =3D ETH_HLEN;
-> > +     unsigned int l3_min;
-> > +     __be16 proto;
-> > +
-> > +     if (unlikely(skb->ip_summed !=3D CHECKSUM_PARTIAL))
-> > +             return 0;
-> > +
-> > +     if (unlikely(pool->tx_sw_csum))
-> > +             return skb_checksum_help(skb);
-> > +
-> > +     if (unlikely(skb->dev->type !=3D ARPHRD_ETHER))
-> > +             return 0;
-> > +
-> > +     eth =3D skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
-> > +     if (unlikely(!eth))
-> > +             return skb_checksum_help(skb);
->
-> [Severity: High]
-> Can this fallback, and the other new skb_checksum_help() fallbacks below,
-> break copy-mode transmit on IFF_TX_SKB_NO_LINEAR devices such as
-> virtio_net?
->
-> On those devices xsk_build_skb() goes through xsk_build_skb_zerocopy(),
-> which only reserves headroom in the linear area:
->
-> net/xdp/xsk.c:xsk_build_skb_zerocopy() {
->     ...
->                 skb =3D sock_alloc_send_skb(&xs->sk, hr, 1, &err);
->                 ...
->                 skb_reserve(skb, hr);
->     ...
-> }
->
-> That leaves skb_headlen() at 0. All of the payload sits in page frags
-> attached with skb_fill_page_desc(), which doesn't set SKBFL_SHARED_FRAG.
-> So skb_checksum_help() doesn't linearize, and it hits this check:
->
-> net/core/dev.c:skb_checksum_help() {
->     ...
->         if (unlikely(offset >=3D skb_headlen(skb))) {
->                 DO_ONCE_LITE(skb_dump, KERN_ERR, skb, false);
->                 WARN_ONCE(true, "offset (%d) >=3D skb_headlen() (%u)\n",
->     ...
-> }
->
-> It then returns -EINVAL, so __xsk_generic_xmit() drops the frame and
-> sendmsg() fails:
->
->                 err =3D xsk_skb_sw_csum(skb, xs->pool);
->                 if (unlikely(err)) {
->                         xsk_drop_skb(skb);
->                         goto out;
->                 }
->
-> User space can reach every one of these fallbacks, because
-> xsk_skb_metadata() only checks csum_start + csum_offset + 2 <=3D desc->le=
-n.
-> Any of these frames will do:
->
-> - a frame shorter than ETH_HLEN
-> - an unparsable VLAN stack
-> - a non-IPv4/IPv6 ethertype
-> - a csum_start below nhoff + 20 (IPv4) or nhoff + 40 (IPv6)
->
-> Before this patch, these frames returned 0 here when tx_sw_csum was off.
-> xp_assign_dev() also refuses tx_sw_csum on these devices, precisely so
-> that skb_checksum_help() is never reached for them:
->
->         if (pool->tx_sw_csum && (netdev->priv_flags & IFF_TX_SKB_NO_LINEA=
-R))
->                 return -EOPNOTSUPP;
->
-> virtio_net advertises NETIF_F_HW_CSUM, so the device computed the
-> checksum. With this patch the frame is dropped instead, and the user can
-> trigger a WARN_ONCE plus skb_dump. On panic_on_warn systems that is a
-> panic.
->
-> The commit message says these frames "keep being checksummed in software
-> exactly as before". Would returning 0 in the fallback cases work better?
-> That would leave the decision to validate_xmit_skb() as it was before.
+Hi,
 
-Right, Bjorn also flagged this.
+This series by Carolina reduces the time it takes to tear down an mlx5
+device, which is dominated by repeated waits for RCU grace periods
+during notifier unregistration.
 
->
-> > +
-> > +     proto =3D eth->h_proto;
-> > +     if (eth_type_vlan(proto)) {
-> > +             proto =3D __vlan_get_protocol(skb, proto, &nhoff);
-> > +             if (unlikely(!proto))
-> > +                     return skb_checksum_help(skb);
-> > +     }
-> > +
-> > +     switch (proto) {
-> > +     case htons(ETH_P_IP):
-> > +             l3_min =3D sizeof(struct iphdr);
-> > +             break;
-> > +     case htons(ETH_P_IPV6):
-> > +             l3_min =3D sizeof(struct ipv6hdr);
-> > +             break;
-> > +     default:
-> >               return skb_checksum_help(skb);
->
-> [Severity: Medium]
-> Leaving the non-linear case aside, does this take checksum offload away
-> from frames that were offloaded before this patch?
->
-> Even with skb->protocol =3D=3D 0, a NETIF_F_HW_CSUM device still offloade=
-d
-> the frame:
->
-> include/linux/netdevice.h:can_checksum_protocol() {
->     ...
->         if (features & NETIF_F_HW_CSUM) {
->                 /* Can checksum everything */
->                 return true;
->         }
->     ...
-> }
->
-> skb_csum_hwoffload_help() also returns 0 for NETIF_F_HW_CSUM. On
-> virtio_net, veth and other HW_CSUM devices, non-IP or unparsable frames
-> are now checksummed on the CPU instead.
->
-> The policy also looks inconsistent. Non-ARPHRD_ETHER devices return 0
-> and keep offload, but Ethernet devices with an unknown L3 type are forced
-> into software.
->
-> Documentation/networking/xsk-tx-metadata.rst says XDP_TXMD_FLAGS_CHECKSUM
-> asks the device to compute the checksum. It describes CPU checksumming as
-> the XDP_UMEM_TX_SW_CSUM option.
->
-> For HW_CSUM devices the commit message doesn't match this behaviour
-> either:
->
->   However skb->protocol stays 0, the offload never actually reaches
->   the hardware and checksum ends up being computed in software every time
->
-> and:
->
->   ... cannot be described to the hardware, so it keeps being checksummed
->   in software exactly as before.
->
-> Since this is tagged for stable, could the commit message describe the
-> behaviour change accurately? Alternatively, could these fallbacks return
-> 0 so the core path keeps making the decision?
+EQ teardown unregisters IRQ notifiers one by one, and the core event
+handling registers 18 separate EQ notifiers that are unregistered
+individually in mlx5_events_stop(). Each unregister waits for an RCU
+grace period, which adds significant latency when destroying multiple
+EQs and when stopping the device.
 
-Will return 0 here.
+Patch 1 switches the IRQ notifier chain to a raw notifier chain
+protected by a spinlock for updates. Since the chain is walked only by
+the handler of the same IRQ, synchronize_irq() after unlinking a
+notifier is enough to ensure no handler still uses it, so no RCU grace
+period is needed per unregister.
 
->
-> > +     }
-> > +
-> > +     if (unlikely(skb_checksum_start_offset(skb) < nhoff + l3_min))
-> > +             return skb_checksum_help(skb);
->
-> [Severity: Medium]
-> Is checking only the minimal L3 header size enough before handing the
-> frame to protocol-aware driver checksum paths?
->
-> xsk_skb_metadata() only guarantees csum_start + csum_offset + 2 <=3D
-> desc->len. Nothing guarantees that a full L4 header exists at
-> csum_start.
->
-> Before this patch, harmonize_features() or ice_features_check() kept
-> these frames away from the driver offload path. Now take ice E810, which
-> has IP_CSUM|IPV6_CSUM but no HW_CSUM. ice_tx_csum() takes the L4 protocol
-> from the user-controlled ip.v4->protocol, and for TCP it reads:
->
-> drivers/net/ethernet/intel/ice/ice_txrx.c:ice_tx_csum() {
->     ...
->         case IPPROTO_TCP:
->                 /* enable checksum offloads */
->                 cmd |=3D ICE_TX_DESC_CMD_L4T_EOFT_TCP;
->                 l4_len =3D l4.tcp->doff;
->     ...
-> }
->
-> For example, take eth(14) + IPv4 with protocol=3DTCP, csum_start=3D34,
-> csum_offset=3D6 and desc->len=3D42:
->
-> - skb_csum_hwoffload_help() accepts it, since csum_offset 6 equals
->   offsetof(struct udphdr, check)
-> - ice_features_check() accepts MACLEN 14 and IPLEN 20
->
-> doff is then read at transport_header + 12, up to 5 bytes past
-> skb->tail. The read stays inside the skb head allocation, but that memory
-> is uninitialized and KMSAN would flag it.
->
-> The value read is programmed into the descriptor's L4LEN field. Whether
-> a bogus L4LEN can trigger NIC malicious driver detection or TX hangs
-> hasn't been verified.
->
-> AF_PACKET with vnet_hdr has a similar weakness, but this patch newly
+Patch 2 replaces the 18 per-event-type EQ notifiers registered by
+mlx5_events_start() with a single NOTIFY_ANY notifier that dispatches
+the events by type, so mlx5_events_stop() waits for one grace period
+instead of 18.
 
-yes
+Measured on "rmmod mlx5_ib mlx5_dpll mlx5_fwctl mlx5_core", with
+rcu_expedited=0, two PFs and 72 channels per PF, patch 1 reduces the
+time from 6.316 s to 4.287 s (239 to 89 synchronize_rcu() calls), and
+patch 2 further reduces it to 3.878 s.
 
-> exposes the AF_XDP path to it.
->
-> Should this require a full TCP/UDP header past csum_start, consistent
-> with csum_offset, before setting the transport header and skipping the
-> software checksum?
+Regards,
+Tariq
 
-Same here.
+Carolina Jubran (2):
+  net/mlx5: Avoid RCU synchronization when detaching IRQ notifiers
+  net/mlx5: Use a single EQ notifier for core events
 
->
-> > +
-> > +     skb->protocol =3D eth->h_proto;
-> > +     skb_set_network_header(skb, nhoff);
-> > +     skb_set_transport_header(skb, skb_checksum_start_offset(skb));
->
-> [Severity: Medium]
-> Can the hardware end up writing the checksum somewhere other than the
-> requested csum_start/csum_offset?
->
-> Only the ethertype and csum_start >=3D nhoff + l3_min are checked here.
-> Drivers, though, program these offsets in coarser units or take the L4
-> type from the packet itself. Three cases on ice show this.
->
-> First, the legacy path (E810) programs IPLEN in dwords:
->
->         l3_len =3D l4.hdr - ip.hdr;
->         offset |=3D (l3_len / 4) << ICE_TX_DESC_LEN_IPLEN_S;
->
-> ice_features_check() only rejects odd or oversized lengths:
->
->         len =3D skb_network_header_len(skb);
->         if (len > ICE_TXD_IPLEN_MAX || len & 0x1)
->                 goto out_rm_features;
->
-> An L3 length of 22 therefore becomes 5 dwords, and the L4 checksum starts
-> 2 bytes before csum_start.
->
-> Second, the L4 type comes from ip.v4->protocol or the IPv6 nexthdr, not
-> from csum_offset. skb_csum_hwoffload_help() only requires csum_offset to
-> be 16 or 6.
->
-> With protocol=3DTCP and csum_offset=3D6, the device writes the TCP checks=
-um
-> at L4+16 rather than L4+6. With protocol=3DSCTP (csum_not_inet is 0), it
-> writes a CRC32c at L4+8 rather than a 16-bit Internet checksum.
->
-> Third, the GCS path (E830, HW_CSUM) uses:
->
->                 u16 csum_offset =3D skb->csum_offset / 2;
->
-> That rounds an odd csum_offset down, so the result lands one byte early.
->
-> Before this patch, skb_checksum_help() computed all of these at exactly
-> csum_start/csum_offset. With this patch, other bytes of the transmitted
-> frame get overwritten. So the commit message's "exactly as before" claim
-> doesn't hold for these frames either.
->
-> Would it make sense to add these checks, or else leave the decision to
-> the core path?
+ .../net/ethernet/mellanox/mlx5/core/events.c  | 78 ++++++++++---------
+ .../net/ethernet/mellanox/mlx5/core/pci_irq.c | 28 +++++--
+ 2 files changed, 64 insertions(+), 42 deletions(-)
 
-I don't think we need to parse each section in the header to do the
-strong check here.
 
-Thanks,
-Jason
+base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
+-- 
+2.44.0
 
->
-> - IPv4 ihl * 4 (or the IPv6 header plus extension headers) equals
->   csum_start - nhoff
-> - the L4 protocol is TCP or UDP with a matching csum_offset (16 or 6)
-> - the offsets are even
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261127105347.72997-1-kerneljasonxing%40gmail.com
