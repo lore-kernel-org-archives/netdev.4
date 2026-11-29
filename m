@@ -1,123 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795953916;
-	b=k46uI64DuS7z0cTvaLOU6snN1bhUe9eX//Llej52vDcwx9KBHOTBXkfG+FeUUuQvkHDm
-	 LlamunuhDhr/5IzXlgL07Hya0iUhXs2Yt2mlDbnW2aFg4XKk3sKLta8FrpCgY+RT6etXk
-	 sNOU/BL1Z76ovqb/4s3Hpj4CC40bnmEqC6u2kW+Xb4pzJAnKw9obRVOPv1HNaVsvOuhE9
-	 f4J4Nu2bgzrBnD9zkYfcq3G/QlfrnIQmiqmE9cMZJ+Te/vbcZG8hk7CEMW/GbLjHa6z8p
-	 4LCLX1mM6ZDsZaBVSQrBq5j6V4VfoYOVbUQ88TN/sx7gBcX7X0NYU+WxrI3r6MPHfeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953916;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rT/avxydDE+QgFgeFkml9X/FlWFqc/QlTIWva6ymCG8=;
-	b=x+lW679lUAlHlTsPex1Jecw+CjbK6XN1zMuuwBd1zu7yGkwCnNHFFm+sywQVGPA7ItRI
-	 8XVlo38TzLuVjDN2zaw2KGSrUoIukuLMZUmsIt9c3tNEGDHxYHhW3+RMwARLWfEXWmn+P
-	 ySEOr/vT/5x/lXLDYYPb3NiHI7XrKhboY/hVYpjJYIH3RqIHU75gguNr++kAMNM4vAzVf
-	 iLmuO+rioMvo3syBA2Bm7D209R+0wXtA8TCstS8h1YxRfTDYWk2hvPguujZsOZClGwnk8
-	 DiuTA1OVvdNR4iYx2vm6QDuC41N1nVx6L1/afjzCXD22VHhZffDGy4LTe7geHTsv2Fg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mfWhNAw6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.40
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012040.outbound.protection.outlook.com [40.107.209.40])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795954024;
+	b=Y421TlJidQZa/dAsJGePvzrkWNN0aYOB0AInU/SdD7JCUUedNNLgyBCXh5wyUmWK4ZYz
+	 1T+Z6HMk/uqsfead9czv279u613BtUkqi0al7iaHge9uOXtGDsGlponKVMsSf3JuPIIl8
+	 DjsEnIFhdNVQW4H/fw+vDJuTrWXOD4Qxp/rjoZVrthJ4razV6z6QLAfe31xGvEEK029OT
+	 x3sd3I7O0czhgFU7XhkORoPdo2YF1KF979XWuxAT7IjX804oKpV47oxWpyXc1JWUke+Sh
+	 u1/ioRLXlg9P2o7HuYBnoxdmy8CIAkDXk/bUDBYXRk185u0KqiL/tkYmn1akhkt9+Pw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795954024;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xrUg51yy148q4Fhvymn3XMLh04DiO8SZEBfaw6L3r9A=;
+	b=qzdxoys2FxZTPnw6oSYgn/mU9AnfVpYD3WifyT50MnSdlWUtrDkJWhx68611x5sC73HB
+	 GFNY59dJN8IOn6INbbHbV/OBdlE5s3dIqBP+J/wkUNIwGNW0kangUtdc6QvOrGFKnrfuV
+	 TVqsV5brLnqk0+BGsoyibVxlDBGjqZEDXxcNHJ+RqEo/Q14u9Itst1EsjytfSIoU88K9z
+	 6gV1Gt7kNn+tGbQlnmswqIagP1nDvXrvNo+P7NARzg4Vh2Md/0sxqaO3htBv7oZdCkxEm
+	 Kh5EtKwTwf+/lNgmT5bIr05no1Qao2Te3EvnD0pAqmYnNCz3S6Ar/uqD101vDoIfo+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WgoDBwYx;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC31606A693;
-	Sun, 29 Nov 2026 12:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DC31606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EED5606A69F
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 12:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EED5606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mfWhNAw6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hmc9e1sw1zR7onAbpQ+66E4Zhw+zvhAnbkwyuV8DeQaevGqWiaS+Ccsk6vQN2pnl8QtEUfHYoLGgYloukjUdomHGweNrbbyVfhG3qdZVmoVPxgpgFXov0Obwn8c30xtRsUo/pkF0StD/jkZLQV6PMy+JPRCccMEOzF1jc0JyqO/HdCJ3ggtG5MVDxBNASZyJvpMPDYooFCqPDYboBvDxkNdTYZMxy5EEKHtdAmjWADKPWPDKA7YKk1hnU+bQizd2pcejHR7lY/SJsokpe+fq9W5bxxNWdw8TtZIHZPf7tvVtMvLO5v2h2hDokyzvsP8XZVm8OdvNStBEvJ4ul2LiOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rT/avxydDE+QgFgeFkml9X/FlWFqc/QlTIWva6ymCG8=;
- b=R6oSaOkBvFFZXJh9BDLyToXkJYpgAxkzXqKescubmPPir2pYlxlydoSFxaUtYj7eT11UKiIE3He9lDYT5I0jhcTU1dTA0nJKRnJ3uWEk2oWSMEIIo2iCvcGCO+Rc3qHOzPJZgFzMty5dnJZGOQv8gpc6Tg8+M3kdtPNWebaqm30wseqA8M7wd2e0+I0lGSfYhKpLD9pp44iDN7aDGc6tNCMmBNKYouG1Jy9EMHGa2C+uMHLWkkoQYe8nESYEb7qi/q7MBap+Y30QUWEEq4f5PgLpyLNf99ONz+N9vb5WKD6Ul6q+5+H3pohKKfyGqvd7ltn35JosKvWyj/VlYBpukg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.233) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rT/avxydDE+QgFgeFkml9X/FlWFqc/QlTIWva6ymCG8=;
- b=mfWhNAw69CNoeEFYth8LLNyk/pmmOh4ka0MLOomdLKE2FhnEZTIR5fpOwzK8xVQXYgdpcXVnswUDlKtZ8OlSjai35g9MlcSU3fhmEW/Inas3Teb9i78Hh+I9k8d8p3vWxgquSvsT89+6Ynjg03VgeGt3KFQomibd3XfmeY2DB1qxAriECakqTqLSVEQUK8cNNk5Y7XmKmO7XUSDYLtvxvs90tS0goROBQ3cjN2BgU+Z6zb9UniBSxCHwMvMx3z+UdQrFgkZiiOLNwyRP9PAekCB9/V0Fj6AV9wYkMKJKmdWX7J7LuJ0oKMFxagH+/qoOj2+X2d63yzpRwWes9k1GSw==
-Received: from BN9PR03CA0433.namprd03.prod.outlook.com (2603:10b6:408:113::18)
- by MN0PR12MB6343.namprd12.prod.outlook.com (2603:10b6:208:3c0::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 12:05:08 +0000
-Received: from BN6PEPF00000071.namprd03.prod.outlook.com
- (2603:10b6:408:113:cafe::1f) by BN9PR03CA0433.outlook.office365.com
- (2603:10b6:408:113::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 12:05:08 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.233) by
- BN6PEPF00000071.mail.protection.outlook.com (10.167.248.198) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 12:05:07 +0000
-Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
- (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 04:05:01 -0800
-Received: from drhqmail203.nvidia.com (10.126.190.182) by
- drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 29 Nov 2026 04:05:00 -0800
-Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
- (10.126.190.182) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Sun, 29 Nov 2026 04:04:54 -0800
-From: Tariq Toukan <tariqt@nvidia.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, <netdev@vger.kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Sabrina Dubroca <sd@queasysnail.net>, Willem de Bruijn <willemb@google.com>
-CC: Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Andrea Parri
-	<parri.andrea@gmail.com>, Boris Pismenny <borisp@nvidia.com>, Carolina Jubran
-	<cjubran@nvidia.com>, Changyul Lee <lcy8047@gmail.com>, Cosmin Ratiu
-	<cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>, Dave Miller
-	<davem@davem-thinkpadp1gen8.ibmlond.csb>, Doruk Tan Ozturk <doruk@0sec.ai>,
-	Dragos Tatulea <dtatulea@nvidia.com>, Gal Pressman <gal@nvidia.com>, "Jianbo
- Liu" <jianbol@nvidia.com>, Joas Antonio dos Santos
-	<joasantonio108@gmail.com>, Leon Romanovsky <leon@kernel.org>, open list
-	<linux-kernel@vger.kernel.org>, <linux-rdma@vger.kernel.org>, Mark Bloch
-	<mbloch@nvidia.com>, "Patrisious Haddad" <phaddad@nvidia.com>, Ralf Lici
-	<ralf@mandelbit.com>, Saeed Mahameed <saeedm@nvidia.com>, Simon Horman
-	<horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>
-Subject: [PATCH net-next V5 7/7] net/mlx5e: macsec: Move RX marker from ft_metadata to flow_tag
-Date: Sun, 29 Nov 2026 14:03:31 +0200
-Message-ID: <20261129120331.1910180-8-tariqt@nvidia.com>
-X-Mailer: git-send-email 2.44.0
-In-Reply-To: <20261129120331.1910180-1-tariqt@nvidia.com>
-References: <20261129120331.1910180-1-tariqt@nvidia.com>
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WgoDBwYx
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso666867566b.2
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 04:07:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795954021; x=1796558821; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xrUg51yy148q4Fhvymn3XMLh04DiO8SZEBfaw6L3r9A=;
+        b=WgoDBwYxd7dSFIdyCW93gt7NfFRSiTnmMxtHUTgLSoMnIwFT3N/y9vA4zQjAxNIb7H
+         nlRGvcYxPBEe04r6+eaaRXMIV1b9/H8262Tr+kEqKrek84SZXkf0rkJlWTPGIQ0Ryh2R
+         /oVx+2GgVlTbjJogZFzSOVZktR35sgeH4QhmCq5pZfedKN+oBYovOff9Ghb6wYH7uqJE
+         Pvb6ZPZQHeN3QMVAdHi36JfUKwoMypW0R394BSaVRHGAlA8gJd5EqMVms8nPBqWg5rS1
+         D72P4uEqryY3qPro28Z9M9Yu32cCZipU9skYU7K2mgtFVn97QsHWVeXFZ8WZTegd0P8x
+         A3ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795954021; x=1796558821;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xrUg51yy148q4Fhvymn3XMLh04DiO8SZEBfaw6L3r9A=;
+        b=Mu+qD2LOEdKe5zJabPkBdfjud8vL7Nh153JqKvHeVtUNR9vgBJHzmyXxVODtJ8fOEn
+         XIWYZzQsUxySmUWWAseYy/daJ+JKj/SeWQ+e8LhHS5tY9T935AM+h8TM6264N2vw4QcN
+         lS3+GjGp3IoQfkp67lLFAaGv/bi7ZulOaHCvwZZa5E7r0yUz9Y9Lz6rKIDH37T+1QOTa
+         CD1sMdm2LIRyQnxN7T5JKKLEvj0lDeh+lNCyLZ+ko5levk5iGb5VCG364VCge+B/PWOs
+         MwUNHT/XXp1tR30csIXoq3I2BXpanT17N3V9NtM/36SbmQHzHjqGEHvIlb3CuSXXeaAz
+         fdXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJiQ5ZxBpw+pazsEL2wKrSW8qzQfpXOOM5027yxsxD1/SmSbT+dAo3U3F/qKDhav5vu+Bq7XI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ovyKiOKaRh0jOmpcdHAWwESljK83XbnQvT3umS2OMU2QEeN7h
+	J/H9IqraVA0UoTRbQc1xNGNynuTgg9MRKof6rVhcWYNH9/jmz7P/4BMEIZF15U9cVg==
+X-Gm-Gg: AZFdTZeAkDHt4s5VwPwb6V4dvOzqsoJrbChHSQjAG6j7zcaJN9Ab4DqjXBblqRAaTwh
+	ZbtB3syhxghJduYWiTuRHhJU/bIP9OLKLmGjlMxEBHz1ucFfmROTDRSyZUVnLxuh0bcLBT24N3r
+	gNrLrkGsz48wbE+8jTF0qb363A+FuH9l8PFz5y3iZsoBPhRaoD31gqNOmAAKzRMd6ZTkZ4W+zfH
+	o1yHKjZZoMZ4AKZVm/IO95Itj4Lq4Tc9S/72ckyA2AVzluL7JZqgJauEMbrzeB0CdXkAQoJpoQL
+	pZ4bEHCqe6tFcGbzT3IkGzwjVIrEJVwW6qWgx0HnWdh13GOp8Z1roRJ0fmgaTQdCgm0Z0nxo+5C
+	9miNKpF4ix3paQNMKsew/JyMWx1pefpPPCwVdRGvsXUnmLoV8JNW7SnQwZMiC6Wyi2hComAhnpG
+	AhYiVppYFmppR/4EAQYQUFfqBFymL9VzGsOA6+XCSqWSCLsXMkJ6O7NKKOEPczEcd6+Fu0SzmxZ
+	b44LDhOGFaIXwksWwafpRVPx9XTMuqEYsiDRP7UoXDGi1Ko49kZ4H8ngGWseuq2WzutTi69mixd
+	Wu2FVRw24+X2QsDzBznCDg16nu1LUz7/fbrUCkK12r0iR1Gwnjxj0CFEWyQC7qfTfm8NilgAjYc
+	ZE7pM3DE8TycOS0eGLmAh33IS66IgaGCQ15X90L9Xp3rpsb1KW+Wr3lIuw+wA62BxYtPPaEqtWN
+	yHlccR4yB+UMokvIzaxWvp4zoV1qwv5xTXMLAJ4bqilHDm4xyddO+N5OSfkMVgvds6ywFXRQXP+
+	q2CnNn60M307MfzHM30RQH97Rlxa2GhvlUbbapC+S8DhLLAkcboYnOaCq5rBWOae8ZN++b0vxir
+	cey6NbfH/DCzeO629r+Olv38kiq2QxMPB6ch4TeEYYk=
+X-Received: by 2002:a17:907:7295:b0:c51:c6e1:3cf4 with SMTP id a640c23a62f3a-c51c6e14021mr895533066b.6.1795954021494;
+        Sun, 29 Nov 2026 04:07:01 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff7aa.dip0.t-ipconnect.de. [84.175.247.170])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad026a4sm1071426566b.2.2026.11.29.04.07.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 04:07:01 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netfilter-devel@vger.kernel.org
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Shuah Khan <shuah@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	netdev@vger.kernel.org,
+	coreteam@netfilter.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH nf-next 1/2] net: pass the packets ifb hands back to the ingress flowtables
+Date: Sun, 29 Nov 2026 13:07:02 +0100
+Message-ID: <20261129120703.708338-2-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261129120703.708338-1-julius@bairaktaris.de>
+References: <20261129120703.708338-1-julius@bairaktaris.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -128,224 +117,161 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN6PEPF00000071:EE_|MN0PR12MB6343:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0cbf061a-b39d-4554-7aef-08df4e1102f7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|36860700016|1800799024|23010399003|82310400026|10067099003|56012099006|11063799006|261021121427099003|261021123027099003|261009223027099003|261102123227099003|22082099003|18002099003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	/BfyjBe2TAlqEqaiGtKlz/dpCYqiXoZoa8Bqe5BCyWPibVmS3NyZ+bzzX9L/zFx3Ci8EvdOhkgSr6PsqldKrsWrx+8zaVzCYwdwbFEjaeLl1GraGBrs/AFs2WkXMc3R96seIKYWXQPq4ZkFHrFfmqeXMSR1+IvnVXD+zbBzKS1bx7Q4j3NxYsv/mfWriFGPhAgQ2cCLcUk5+Vp38OA9xBOcmJjkBNnFOg9I6Bi7aq74NToPgcjhb7zT+GKV8/16bLTl810E7Q465Pe69dk9Gc7CZLE/vJCth0EVpaOe6CP2t7lMCgeyPDkgKcjXZLzhW8fd3z4meN53BGt3r7aaO32Oe8F7UFaD0xkXqVxnruFhTLvaSngr4COjm/oi/sVD2uHq39Jz1xD3PvzKVVZTpKM2rMtHyZMturO4dwFGWxHX/a83ZpEQx82FiT0XKf3AbamFuVOeqv7aHADSyeYu07frMj4FJ/+fUpZPXQT9dx2SEllO6y5OU+HgKQcv7prWp1WXY4CFyZLsQiWBbbJbGtGsIKaDVK+W5D+YU3TSW+arfFMaFm11xPuQTs453Fr+P9yZc53JNBGlld+jv/XqSLeSU4nmLqiEf7r10x2qdAkJBMyvRtFBx3CjS2cROqEybUNyvZOVXl/w15Nl/O8WaN6jvbFrNvRxBL8DdthjQZRWU87pGj01LYM5PAUHaWxO21LTOj5wm7k+9olJ551kwkA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(7416014)(36860700016)(1800799024)(23010399003)(82310400026)(10067099003)(56012099006)(11063799006)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	lzttPgEqyhIg8oVy7QN2yzqO6r7Jn7D0zikNCyCoxQu9XCl1V9DiwfRNBe3sxVxola59t9hIgHHkFDRgWaCMieE/n5RVXfHupA8VDqb0YE3bDj6ps3DnNYJszuOzyy0SgKMFwWn6Wsno8YNIuK8FW2HIBgXWe98JkefBvu5En2xIxqjS/txPDn5cgfdsbxnyUw8MgloiQytoo+z7EEsGj/hEsrKRErmOOw2WKx0HyVV5oZSr4JZ9iFn7Up2j6JVCt0Isv4avmTxD3oGC8dMq/bak+4lBzI3mD4CqYV2KLcwN9z5uXRAkXDYIJzNO6cx3FwUFK3YzPyhA1QcVsvCvqrxxw0lRToJdiyLWTgerxJtXbvTI2V32YKfSsM7k6rCEBS4FErtIGVc5f7CtuVpz79JDdZwW47Vl+Wb16R/HvNQaUcT+uXzwZBkC4lPVQ9bL
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 12:05:07.9214
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0cbf061a-b39d-4554-7aef-08df4e1102f7
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN6PEPF00000071.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6343
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+With an ingress shaper on ifb, as sqm-scripts sets up to shape the
+download of a router, the flowtable no longer offloads that direction:
+every received packet of an offloaded flow takes the classic forwarding
+path, while the other direction stays offloaded. Users see this as
+offloading that stops working once SQM is on.
 
-MACsec uses BIT(30) in cqe.ft_metadata as a marker to identify
-MACsec-decrypted packets. This will conflict with PSP SPI values with
-bit 30 set, which would falsely trigger mlx5e_macsec_is_rx_flow().
+A tc ingress filter on the device redirects the packet to ifb before the
+netfilter ingress hook runs. ifb hands the packet back to
+netif_receive_skb() with tc_skip_classify set, and
+__netif_receive_skb_core() then jumps past both sch_handle_ingress() and
+nf_ingress(). The flowtable's hook on that device is a netfilter ingress
+hook, so it never sees the packet.
 
-Define a new marker for MACsec in flow_tag and use it in steering rules.
-The fs_id stays in ft_metadata bits[15:0].
-Correct typos of MLX5_MACSEC_RX_METADAT_HANDLE and
-MLX5_MACEC_RX_FS_ID_MAX while touching this.
-Delete the METADATA_MARKER macro.
+On that hand-back, run only the entries of the device's ingress hook
+that belong to a flowtable (NF_HOOK_OP_NFT_FT), and skip the base chains
+as before. A packet without a flow entry is accepted and continues on the
+classic path as today. A flowtable transmits on the flow's output device
+and never redirects to ifb, so nothing it does brings the packet back to
+this point.
 
-Set flow_tag on both with-SCI and without-SCI crypto rules.
+Running the whole ingress hook again on the hand-back is not done: a
+netdev base chain that does "fwd to ifb0" marks the packet as coming from
+ingress, ifb hands it back, and the chain would forward it to ifb0 again,
+a loop. It would also show the base chains packets that tc redirected,
+which they do not see today. With only the flowtables run, the base
+chains still sit above tc and see nothing tc took, so how tc and netfilter
+ingress compose does not change; the flowtable gets the same packet it
+would have got had no shaper been there.
 
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+ifb's comment on the hand-back now says that it skips the base chains.
+
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- .../mellanox/mlx5/core/en_accel/flow_tag.h    |  4 +++-
- .../mellanox/mlx5/core/en_accel/macsec.c      |  6 +++---
- .../mellanox/mlx5/core/en_accel/macsec.h      |  4 +++-
- .../mellanox/mlx5/core/lib/macsec_fs.c        | 21 ++++++++++++-------
- .../mellanox/mlx5/core/lib/macsec_fs.h        |  9 ++++----
- 5 files changed, 27 insertions(+), 17 deletions(-)
+ drivers/net/ifb.c                |  4 +++-
+ include/linux/netfilter_netdev.h | 39 ++++++++++++++++++++++++++++++++
+ net/core/dev.c                   | 25 +++++++++++++++++++-
+ 3 files changed, 66 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
-index cf30096d6a37..1b6b0b3de738 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
-@@ -15,8 +15,9 @@
-  *   [23:21] = protocol ID (3 bits):
-  *              0 = none (default)
-  *              1 = IPsec
-+ *              2 = MACsec
-  *              3 = PSP (HW decrypted, PSP header present)
-- *              2,4-7 = reserved
-+ *              4-7 = reserved
-  *   [20:16] = reserved
-  *   [15:0]  = used by other subsystems (e.g. TC).
-  */
-@@ -26,6 +27,7 @@
- enum {
- 	MLX5E_ACCEL_FLOW_TAG_PROTO_NONE		= 0,
- 	MLX5E_ACCEL_FLOW_TAG_PROTO_IPSEC	= 1,
-+	MLX5E_ACCEL_FLOW_TAG_PROTO_MACSEC	= 2,
- 	MLX5E_ACCEL_FLOW_TAG_PROTO_PSP		= 3,
- };
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c
-index 146f1036dba4..719c25df9c74 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c
-@@ -753,12 +753,12 @@ static int mlx5e_macsec_add_rxsc(struct macsec_context *ctx)
- 	 * a non-NULL md_dst with uninitialised contents.
- 	 */
- 	err = xa_alloc(&macsec->sc_xarray, &sc_xarray_element->fs_id, sc_xarray_element,
--		       XA_LIMIT(1, MLX5_MACEC_RX_FS_ID_MAX), GFP_KERNEL);
-+		       XA_LIMIT(1, MLX5_MACSEC_RX_FS_ID_MAX), GFP_KERNEL);
- 	if (err) {
- 		if (err == -EBUSY)
- 			netdev_err(ctx->netdev,
- 				   "MACsec offload: unable to create entry for RX SC (%d Rx SCs already allocated)\n",
--				   MLX5_MACEC_RX_FS_ID_MAX);
-+				   MLX5_MACSEC_RX_FS_ID_MAX);
- 		goto destroy_md_dst;
+diff --git a/drivers/net/ifb.c b/drivers/net/ifb.c
+index 43aa1bfd41cf..7f13336dc32c 100644
+--- a/drivers/net/ifb.c
++++ b/drivers/net/ifb.c
+@@ -102,7 +102,9 @@ static void ifb_ri_tasklet(struct tasklet_struct *t)
  	}
  
-@@ -1726,7 +1726,7 @@ void mlx5e_macsec_offload_handle_rx_skb(struct net_device *netdev,
- 	if (!macsec)
- 		return;
- 
--	fs_id = MLX5_MACSEC_RX_METADAT_HANDLE(macsec_meta_data);
-+	fs_id = MLX5_MACSEC_RX_METADATA_HANDLE(macsec_meta_data);
- 
- 	rcu_read_lock();
- 	sc_xarray_element = xa_load(&macsec->sc_xarray, fs_id);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.h
-index 27df72e23106..2066cb573f68 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.h
-@@ -9,6 +9,7 @@
- #include <linux/mlx5/driver.h>
- #include <net/macsec.h>
- #include <net/dst_metadata.h>
-+#include "en_accel/flow_tag.h"
- #include "lib/macsec_fs.h"
- 
- struct mlx5e_priv;
-@@ -31,7 +32,8 @@ static inline bool mlx5e_macsec_skb_is_offload(struct sk_buff *skb)
- 
- static inline bool mlx5e_macsec_is_rx_flow(struct mlx5_cqe64 *cqe)
- {
--	return MLX5_MACSEC_METADATA_MARKER(be32_to_cpu(cqe->ft_metadata));
-+	return mlx5e_accel_flow_tag_proto(cqe) ==
-+		MLX5E_ACCEL_FLOW_TAG_PROTO_MACSEC;
+ 	while ((skb = __skb_dequeue(&txp->tq)) != NULL) {
+-		/* Skip tc and netfilter to prevent redirection loop. */
++		/* Skip tc and the netfilter base chains to prevent
++		 * redirection loop.
++		 */
+ 		skb->redirected = 0;
+ #ifdef CONFIG_NET_CLS_ACT
+ 		skb->tc_skip_classify = 1;
+diff --git a/include/linux/netfilter_netdev.h b/include/linux/netfilter_netdev.h
+index 2a854a0bbd4b..5df4f59e3686 100644
+--- a/include/linux/netfilter_netdev.h
++++ b/include/linux/netfilter_netdev.h
+@@ -38,6 +38,40 @@ static inline int nf_hook_ingress(struct sk_buff *skb)
+ 	return ret;
  }
  
- void mlx5e_macsec_offload_handle_rx_skb(struct net_device *netdev, struct sk_buff *skb,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
-index 4892175ca577..5e0d654d3008 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
-@@ -8,6 +8,7 @@
- #include <linux/mlx5/macsec.h>
- #include "fs_core.h"
- #include "lib/macsec_fs.h"
-+#include "en_accel/flow_tag.h"
- #include "mlx5_core.h"
- 
- /* MACsec TX flow steering */
-@@ -45,9 +46,6 @@
- #define MLX5_SECTAG_HEADER_SIZE_WITHOUT_SCI 0x8
- #define MLX5_SECTAG_HEADER_SIZE_WITH_SCI (MLX5_SECTAG_HEADER_SIZE_WITHOUT_SCI + MACSEC_SCI_LEN)
- 
--/* MACsec fs_id handling for steering */
--#define macsec_fs_set_rx_fs_id(fs_id) ((fs_id) | BIT(30))
--
- struct mlx5_sectag_header {
- 	__be16 ethertype;
- 	u8 tci_an;
-@@ -1768,11 +1766,10 @@ macsec_fs_rx_add_rule(struct mlx5_macsec_fs *macsec_fs,
- 	rx_tables = &rx_fs->tables;
- 	ft_crypto = &rx_tables->ft_crypto;
- 
--	/* Set bit[31 - 30] macsec marker - 0x01 */
- 	/* Set bit[15-0] fs id */
- 	MLX5_SET(set_action_in, action, action_type, MLX5_ACTION_TYPE_SET);
- 	MLX5_SET(set_action_in, action, field, MLX5_ACTION_IN_FIELD_METADATA_REG_B);
--	MLX5_SET(set_action_in, action, data, macsec_fs_set_rx_fs_id(fs_id));
-+	MLX5_SET(set_action_in, action, data, fs_id);
- 	MLX5_SET(set_action_in, action, offset, 0);
- 	MLX5_SET(set_action_in, action, length, 32);
- 
-@@ -1789,6 +1786,11 @@ macsec_fs_rx_add_rule(struct mlx5_macsec_fs *macsec_fs,
- 	/* Rx crypto table with SCI rule */
- 	macsec_fs_rx_setup_fte(spec, &flow_act, attrs, true);
- 
-+	spec->flow_context.flags |= FLOW_CONTEXT_HAS_TAG;
-+	spec->flow_context.flow_tag =
-+		FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-+			   MLX5E_ACCEL_FLOW_TAG_PROTO_MACSEC);
++/* caller must hold rcu_read_lock */
++static inline int nf_hook_ingress_flowtable(struct sk_buff *skb)
++{
++	struct nf_hook_entries *e = rcu_dereference(skb->dev->nf_hooks_ingress);
++	struct nf_hook_state state;
++	struct nf_hook_ops **ops;
++	unsigned int i;
 +
- 	flow_act.modify_hdr = modify_hdr;
- 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_FWD_DEST |
- 			  MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT |
-@@ -1814,6 +1816,11 @@ macsec_fs_rx_add_rule(struct mlx5_macsec_fs *macsec_fs,
- 
- 		macsec_fs_rx_setup_fte(spec, &flow_act, attrs, false);
- 
-+		spec->flow_context.flags |= FLOW_CONTEXT_HAS_TAG;
-+		spec->flow_context.flow_tag =
-+			FIELD_PREP(MLX5E_ACCEL_FLOW_TAG_PROTO_MASK,
-+				   MLX5E_ACCEL_FLOW_TAG_PROTO_MACSEC);
++	if (unlikely(!e))
++		return 0;
 +
- 		flow_act.modify_hdr = modify_hdr;
- 		flow_act.action = MLX5_FLOW_CONTEXT_ACTION_FWD_DEST |
- 				  MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT |
-@@ -2171,8 +2178,8 @@ static int mlx5_macsec_fs_add_roce_rule_rx(struct mlx5_macsec_fs *macsec_fs, u32
++	nf_hook_state_init(&state, NF_NETDEV_INGRESS,
++			   NFPROTO_NETDEV, skb->dev, NULL, NULL,
++			   dev_net(skb->dev), NULL);
++	ops = nf_hook_entries_get_hook_ops(e);
++	for (i = 0; i < e->num_hook_entries; i++) {
++		if (ops[i]->hook_ops_type != NF_HOOK_OP_NFT_FT)
++			continue;
++
++		switch (nf_hook_entry_hookfn(&e->hooks[i], skb, &state) &
++			NF_VERDICT_MASK) {
++		case NF_ACCEPT:
++			break;
++		case NF_DROP:
++			kfree_skb_reason(skb, SKB_DROP_REASON_NETFILTER_DROP);
++			return -1;
++		default:
++			return -1;
++		}
++	}
++
++	return 0;
++}
++
+ #else /* CONFIG_NETFILTER_INGRESS */
+ static inline int nf_hook_ingress_active(struct sk_buff *skb)
+ {
+@@ -48,6 +82,11 @@ static inline int nf_hook_ingress(struct sk_buff *skb)
+ {
+ 	return 0;
+ }
++
++static inline int nf_hook_ingress_flowtable(struct sk_buff *skb)
++{
++	return 0;
++}
+ #endif /* CONFIG_NETFILTER_INGRESS */
  
- 	spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_2;
- 	MLX5_SET_TO_ONES(fte_match_param, spec->match_criteria, misc_parameters_2.metadata_reg_c_5);
--	MLX5_SET(fte_match_param, spec->match_value, misc_parameters_2.metadata_reg_c_5,
--		 macsec_fs_set_rx_fs_id(fs_id));
-+	MLX5_SET(fte_match_param, spec->match_value,
-+		 misc_parameters_2.metadata_reg_c_5, fs_id);
- 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_ALLOW;
- 	new_rule = mlx5_add_flow_rules(rx_fs->roce.ft_macsec_op_check, spec, &flow_act,
- 				       NULL, 0);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.h b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.h
-index 15acaff43641..b8b8b412d5c3 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.h
-@@ -6,11 +6,10 @@
+ #ifdef CONFIG_NETFILTER_EGRESS
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 3a520c798d4a..cac4a284acc0 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -6238,6 +6238,22 @@ static inline int nf_ingress(struct sk_buff *skb, struct packet_type **pt_prev,
+ 	return 0;
+ }
  
- #ifdef CONFIG_MLX5_MACSEC
++static inline int nf_ingress_flowtable(struct sk_buff *skb)
++{
++#ifdef CONFIG_NET_INGRESS
++	if (static_branch_unlikely(&ingress_needed_key) &&
++	    nf_hook_ingress_active(skb)) {
++		int ret;
++
++		rcu_read_lock();
++		ret = nf_hook_ingress_flowtable(skb);
++		rcu_read_unlock();
++		return ret;
++	}
++#endif
++	return 0;
++}
++
+ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 				    struct packet_type **ppt_prev)
+ {
+@@ -6294,8 +6310,15 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 			goto out;
+ 	}
  
--/* Bit31 - 30: MACsec marker, Bit15-0: MACsec id */
--#define MLX5_MACEC_RX_FS_ID_MAX USHRT_MAX /* Must be power of two */
--#define MLX5_MACSEC_RX_FS_ID_MASK MLX5_MACEC_RX_FS_ID_MAX
--#define MLX5_MACSEC_METADATA_MARKER(metadata)  ((((metadata) >> 30) & 0x3)  == 0x1)
--#define MLX5_MACSEC_RX_METADAT_HANDLE(metadata)  ((metadata) & MLX5_MACSEC_RX_FS_ID_MASK)
-+/* MACsec fs_id in ft_metadata bits[15:0] */
-+#define MLX5_MACSEC_RX_FS_ID_MAX USHRT_MAX /* Must be power of two */
-+#define MLX5_MACSEC_RX_FS_ID_MASK MLX5_MACSEC_RX_FS_ID_MAX
-+#define MLX5_MACSEC_RX_METADATA_HANDLE(metadata)  ((metadata) & MLX5_MACSEC_RX_FS_ID_MASK)
+-	if (skb_skip_tc_classify(skb))
++	if (skb_skip_tc_classify(skb)) {
++		/* ifb hands back what tc redirected there: the netfilter
++		 * base chains are above tc and do not see it, a flowtable
++		 * on the device takes it.
++		 */
++		if (nf_ingress_flowtable(skb) < 0)
++			goto out;
+ 		goto skip_classify;
++	}
  
- /* MACsec TX flow steering */
- #define MLX5_ETH_WQE_FT_META_MACSEC_MASK \
+ 	if (pfmemalloc)
+ 		goto skip_taps;
 -- 
-2.44.0
+2.53.0
 
