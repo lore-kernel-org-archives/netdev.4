@@ -1,22 +1,22 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.31
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795953870;
-	b=wpQFsakXOguEzJ0mMAf3F7IhWdU2VLorqYXLg8aLUQvnEDquoFSbcFozDPXYDUe22y+h
-	 giTHMK8xyspggXeKUkabh43WRRyK78L4PIoS8sXSYMHgOoEnkmxlr2fBA9V90HOnHdokM
-	 PtW/sXZabVxaYq9IjPR1r5B5fRU4MI/cGPHb5UUlHL2qsu8YbSknyxrNYih8RC3eX6yHG
-	 70kBTsMR/Bbw56C5AHtGdlQeNclhT/4xMUBFw5g6NSsIAhJRQvD8d8TgxwB7WlfUpBsm0
-	 ulMdkYyeh8GDdqLZiSNaGCYOhXEm5dpliNNcLprNQ7+ivmO2nj0yN0JBF2yLPrBFwEQ==
+	t=1795953895;
+	b=dloROzMlizZxFBFxc45m7BmNgsaUIfZuMnxlCLaGNLPg69C+9dfr9tpL2qSVVuxn3j0M
+	 GGVPMjBlkiIaEVnJnXiDekOKGcM0jXmotNu13PQvwC+ePRvRGvh82sOLA+7RKHMPFQlSl
+	 ESwzgiMXM8en8qR20n+dra9q6rXcQOgEWs1g2rrPMaIGJq6Y4dEM4x/MSTSNO5Tsk2YhS
+	 W64A+3LM9NMFfBu9Uvf+tI/HRDjpLZRtQHyhJDZJUwQKDesztZk3Q3kHDQN2QRkfuM2BJ
+	 ina7UHM5bTI0yQVVCCkoLoP28LY8OgPd/TYg3fdVRHb5epSH8lsP8piq/XapPb4vsXg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795953895;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BH6e+YE+ahSWMmPwfx1mcgb9bfKDNxLgadMg4sIOEhk=;
-	b=BpPVcn3sFM+6ApQFfRIja5iXgRLPmKPwCbBGzPdQW9K5QMX318dpBoLydxftwxb6/4dL
-	 Wf0NWQ5HAsa+K+V36tM2VXm4bWeM5kslN3e4d6244A1XFHdpZYyZum/F/OzA7vQArDGVs
-	 XEIA6oew4OojFYy/lxQmUwcCK+1RqFLkFtLvWh+8Rwavss/VfEqwa9n6pxLek66I63ViC
-	 9LbqUPCWxNUkMJLQuNJgkigf6uYzM7J6k90GXTlE/wr18gmOg+fO7/7K2iFbrQ6zbivzK
-	 YSk5ULxkT0PX5PFD3IOBf++/6DJGQ7fPpbpwvs38Glij8v1IUeBkLWbCiCakrQxYV9g==
+	bh=BCuJWh8FE2mADeozQy7CgEIWrLF7bl42mZ2Ft+F3Lt0=;
+	b=N4T6YaV0izFPZsU2vGDX5I2z0uOi1UzF9cpMTYNf3qdwHnQwgsO753vR5NOo575hjpD+
+	 Kt1nORUx2Awvow2dEOC0oAkAOZitsIhSBrHXs+q8X0BGhOASM66225918TgW+iJh7zwm3
+	 EHGBfn350DSdifcAdENxYjNH93v8KXa+NJNHclIOEWPhOvBsUB2dDgtEy0RnIlSbDTs6W
+	 InBtVQGAf3OYjJPNufwd/ukGl/ERaAR8m0RnXcMDeRFqHPHlB/f3I2rKYa+tPwN61afQB
+	 /kBPb3DSoyxH+/P/3Sdy9ZtgBej3DbosWJawxmaSCpT7neiz0NOQv3Rf8bSpv2INqBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TrSmxxW9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.31
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010031.outbound.protection.outlook.com [52.101.56.31])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=l5R230BY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.48
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010048.outbound.protection.outlook.com [52.101.46.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE2B606A31C;
-	Sun, 29 Nov 2026 12:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE2B606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B528606A6AB;
+	Sun, 29 Nov 2026 12:04:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B528606A6AB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TrSmxxW9
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=l5R230BY
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WNrb585onIKRKJ9yw4os/lsVsno9oAyB0Dxse8mddtw/3lXghihvWFpT8E+18kfM0NCaR3mtc0GaO4TUJs8PjFe+g2ZFtuq2lifdDlikglAJdLvdl2aHqH6RvgdjtzC8U4ME6OO7Er7eCrBkePh2+YYndMLIjq62jWLe8RuhOMZQPb1FhYBB0zPfTKZ9yg0Q9N1Qu6fMd50HcmAbRz6Hv97H53jm0NsZWvrT2HIYtIb5DlM+lyXY18Ljv/H9dzRpdgBUZHH8ZPqP4B4Xw1xdqF/tx+Csh6nUjm2o0scyVlhoPe9TZi5KGzmlTiKyW861vqfHA/MUehH8n0QmdMkrBg==
+ b=yby9WXZq1LUrZItLrEWNpEP2mPkwrAmtQAthBKGGn6phm/c61zs90NBfW9Fmpk8ffKYtpQ8aYqpuf21jhuazjrSJliikCJx09zG3djg7MdHYkqh5qpjUlhmGqjBanuWiVoBn+761VscE6OI01Oaenh7lbwqmgcWT4q7WbUjQ23qnJ4PhcNb0Co+Ot3bUeGki0GYN8VuwTsZxnmvhRL2gy7FZGfp2TzNuZoO9cC6/tCN3zdr2C5ljbsR4tjCUwrv7n5ljCWw+lnJPsOfz+g9irCg00ecDqh1TdGiW7H+WMrSlcnQM4ZJorcg+dMRCq1KP8sveWkbByWNw9jq8XAeKaQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BH6e+YE+ahSWMmPwfx1mcgb9bfKDNxLgadMg4sIOEhk=;
- b=MVfdcklYEC1ooYEBCExGeX1pJlbMTuIDynXLtsY3eZTR5V1nB0nr36LaorLU53zaF+9Bb6fApcK1XwlG6OGGErQBCEegKpKRJVwnHwmY3xIbexZUCq+KC0rcNxU0ur19TQ6La0eniI/cCekTL6iNZa8FjyoaBzT+SDVM8uLX5FbplxhmgJSc51S9JRUAtAcu+I0br3ESstsonMxHyR0tn/Ocl1AU56G9rby8fmZeOhf5OHsh8M8JZ+FmEwAcFgcDcqBl6xNiOMVIC3Cy2dJOK4uR+vuV+CKCMjB0nDZ+qERrImm6YQR6m8YQ5dp3NwP0fR+wkEpEgHFhSt9Orkqnfg==
+ bh=BCuJWh8FE2mADeozQy7CgEIWrLF7bl42mZ2Ft+F3Lt0=;
+ b=TYR88Bf/KyIUa90Gy+rdnAhUeY20HV0stV7OH7bnptNnuvPS5IhFWSKkQeTrmwO+huPRpkmzre5GuhmPVWBBosd449SapXRY24S1+VNS3aGPVLqGqaqRCGxvyQLAXC4mLNscfDRO6HNFkI/t3MCZVygYJ7oojEdLiAQtpJrPjdSSIR14cr4gs7O0rGgxgEGikKZHlVsD4Zxzd8QvExNrgdax3oQYa4Pe0gFjuC3UbnkDymUXHb657pvAEFPG+og804l2YNA29/x08IQiLt56Otv36CX96JnqtVHdAEYN0M7bM19jf2npzeGzDG/tnwbdE/79vdF+mfyA/GNbuD6VFw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.118.233) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BH6e+YE+ahSWMmPwfx1mcgb9bfKDNxLgadMg4sIOEhk=;
- b=TrSmxxW91XU3kX6fXLWJgNQNFYONUMpFNoL7OPqsiFBQzHcYjsFvVtIHm0AYZUTW9YxnAprFuf6qaFwp+AuLxAaAnVmfbgvNyi0fOU1GoH362MYh2TtGE19DjQoNMHhtnmF6Cfxc8xOt9gCpB5t5ATNNq7G3kfji63cB/UltltZy6aCWWBWhr79gMVg2N1wQkGUWv56e/zTp2GQvQj2njWEgQXjm1MtDVDc3BvoR3iP3kJGRZA0SJXL/4OhjjZFy+28yazl/0e4c/il4cRxpFDlvEcCyRx9nb7fOIBtmwN0L0jp5wmpfrZA/tFyzkHC8C6hYYkr9LASbLsYXz4DqUw==
-Received: from BN9PR03CA0946.namprd03.prod.outlook.com (2603:10b6:408:108::21)
- by IA1PR12MB9738.namprd12.prod.outlook.com (2603:10b6:208:465::6) with
+ bh=BCuJWh8FE2mADeozQy7CgEIWrLF7bl42mZ2Ft+F3Lt0=;
+ b=l5R230BYi1xb1QFcjojD6l+RDszuw5kQY1fUF5fOg9fnLl+L71hYruSZISPGNcdza1UrHFq2wJqWpz7OUektsqJciF36gsbVF6gK3pYHkM/KCwu1ec3vF4ywHYKJMhQO+hKgKPcMQjTZRmOohwBSMvbmck/eyVECz9QOtES9mZ6v+3ffCD/Dkb5/yrNpHp1BcL+QFuEndxEzBQJANOB/2jVXE9X8Tqm/UpG3AlcowDkPmJ2R3z3bXNzHNzX8yJ7VS+sl30wKg/CVnNRIJ7JHAdOPI2tSZ2+C/TO0ypH16KJpzS7Qh7Ykgl7Awi/Hay1a5POo6Ux89mWAXn7GsUoF2g==
+Received: from BN9PR03CA0176.namprd03.prod.outlook.com (2603:10b6:408:f4::31)
+ by IA0PR12MB7724.namprd12.prod.outlook.com (2603:10b6:208:430::12) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 12:04:24 +0000
-Received: from BN6PEPF00000076.namprd03.prod.outlook.com
- (2603:10b6:408:108:cafe::24) by BN9PR03CA0946.outlook.office365.com
- (2603:10b6:408:108::21) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 12:04:24 +0000
+ 2026 12:04:43 +0000
+Received: from BN6PEPF00000073.namprd03.prod.outlook.com
+ (2603:10b6:408:f4:cafe::67) by BN9PR03CA0176.outlook.office365.com
+ (2603:10b6:408:f4::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.11 via Frontend Transport; Sun,
+ 29 Nov 2026 12:04:43 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,20 +81,20 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.118.233 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.118.233) by
- BN6PEPF00000076.mail.protection.outlook.com (10.167.248.203) with Microsoft
+ BN6PEPF00000073.mail.protection.outlook.com (10.167.248.200) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 12:04:23 +0000
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 12:04:42 +0000
 Received: from drhqmail203.nvidia.com (10.126.190.182) by mail.nvidia.com
  (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 04:04:11 -0800
+ 2026 04:04:32 -0800
 Received: from drhqmail203.nvidia.com (10.126.190.182) by
  drhqmail203.nvidia.com (10.126.190.182) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 29 Nov 2026 04:04:10 -0800
+ 15.2.2562.57; Sun, 29 Nov 2026 04:04:32 -0800
 Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com
  (10.126.190.182) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Sun, 29 Nov 2026 04:04:04 -0800
+ Transport; Sun, 29 Nov 2026 04:04:25 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -112,10 +112,12 @@ CC: Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Andrea Parri
 	<mbloch@nvidia.com>, "Patrisious Haddad" <phaddad@nvidia.com>, Ralf Lici
 	<ralf@mandelbit.com>, Saeed Mahameed <saeedm@nvidia.com>, Simon Horman
 	<horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>
-Subject: [PATCH net-next V5 0/7] net/mlx5e: Prepare for PSP decapsulation
-Date: Sun, 29 Nov 2026 14:03:24 +0200
-Message-ID: <20261129120331.1910180-1-tariqt@nvidia.com>
+Subject: [PATCH net-next V5 3/7] net/mlx5e: psp: Block TC offload when PSP is enabled
+Date: Sun, 29 Nov 2026 14:03:27 +0200
+Message-ID: <20261129120331.1910180-4-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
+In-Reply-To: <20261129120331.1910180-1-tariqt@nvidia.com>
+References: <20261129120331.1910180-1-tariqt@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -130,76 +132,102 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN6PEPF00000076:EE_|IA1PR12MB9738:EE_
-X-MS-Office365-Filtering-Correlation-Id: 95f9967f-d294-4bf7-8c69-08df4e10e85f
+X-MS-TrafficTypeDiagnostic: BN6PEPF00000073:EE_|IA0PR12MB7724:EE_
+X-MS-Office365-Filtering-Correlation-Id: ea0b9de8-5814-4020-3e85-08df4e10f3ba
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|7416014|376014|261009223027099003|18002099003|3023799007|10067099003|56012099006|11063799006|261102123227099003|261021123027099003|261021121427099003;
+	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|7416014|376014|23010399003|18002099003|22082099003|3023799007|10067099003|11063799006|56012099006|261028144727099003|261102123227099003|261022105027099003|261026140227099003|261021123027099003|261021121427099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	0AySa/u0/Zp+S/ZwNT4lmemnS+WgVorBcusrfKJCCUVTsyzCugFMLd9kPfnnTqaI7X7BAPz1WNWMzaViqYEyN+Cw4pLCQZ30j7tuQSsRWfSbWcvfe2JK95s0b3mFm42HTTre1dFNM9p+1PQZ5U9HO1aZfoukYwNv9TLrMBil5qd97iM4bsoWfc5ETGujp3aWb+7Swk0PLeVHIU11h+kfNtnheCJEXoEPFhbeVgACUwIAzSNwM+C9pGb+15pwMnMx0I42+DvzFB3qWBIgnLhX0yrIJQ5vfPxIe3VUFpRYdgnRkdc2r48w2wvI1rZXLm6jlGi1tf4Ti+vCiroeLEfrFoIi/GNTfn7x9iPkqCR3Up9Dgf82wWh2xuEL36nsJElevsUePezoWdRkDcTQDfuH9ZppDQJr6NMUsIg+lnYpLtla4XropIE5dtpOXyarJbBYzNucXdcRlXoQCULk3tmZCRFt8mFhELc9aHBhW2jBj3A3heMVke2616dUa0W+mxQxel+3vvTCA7YVIXxxmhA0p6UeB8yHMtgiw1htalac6WVVDhUSKS78bjW/utiv2f5y/1FwrCFMg01gjYER44m2KdCljxCWRUMy8gWNuLGgnBPOOAJk7y/LdREMHKFSygN6SiGndcg1Z0pwNT8LTYy7nf6Lqzw1lATk4PG/XpzrTVq6Ry4JK05JivY8qYV0pQuEVo8PtMlu82o7vPIhfxvJcg==
+	ilUYz7/t2aI3AVMlWY8IY/q95QdU9sv3ZJmaYzUWrl6K3Kgq6wzPFCBJaIL8dbzcqtgtn1jgrVnPvEvfkUQTbd78nCVFNedtJWbrvTkTo/BcLc03n1Afj3vK74UMIkMUKHn2GjOZ/IKDFwCJESmdRXD3m/5A7Tr8fk8IksZpkwSD2QHXTpiMkfgS3kFEgBj55LT+mtWyLvd3plEufSYzEcOEo47b9FGuU+fF5IBpwxCZh4goqHIbSkSJEwEfOWP6ckRREswrg8viwpuz314g1sbd42CiCfOaYyI33HAkTBbcY1FH90+iDUq6zw8+Z5FL9BexQp89I0whfEtOBkzsjZsO9K26r0WgxTkfeY9du6yktV3CGClnq3r7YLlL1eM3nXkeO2GBCEwP/UbneX8+xr96Yh5aiMCJELJ2MlzsOU/9FjIyjNGXek2oPAWSeDf5dlq7obnXFhekbLj53TmoWB0lk8K/53hIHAdeFEDexF4tn7Nd/Zp7oc9CngrtHwj0sE8eYwznmcJhMwXTbcTM3/9tg8hKFmJ7NUTfj/m+2Ckfcyg3WU4iGGX7cBZfuu2KKU6CBm3nnpL/YIy5nIGlGOcBmriXYwkmSfNNyC9XIgfvkFIGKxtLqfFlEcBJGDxuJ5FnUXWMSyZ9Z4sPjuV6fKNjU9jAo6/VoIOYZBI4YVfLOsvBZjO76yroD6nh4wD7NDEB7w9cJaKI6x4XIGSEvg==
 X-Forefront-Antispam-Report:
-	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(7416014)(376014)(261009223027099003)(18002099003)(3023799007)(10067099003)(56012099006)(11063799006)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(7416014)(376014)(23010399003)(18002099003)(22082099003)(3023799007)(10067099003)(11063799006)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261021123027099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	pEI/YpfHu78WFMrIXXnjDDZLOtnG+GO18yJBqZfOWhXVVl4+a91Nvd3VuiEpPbIHO2qxVsHMYMdlydevo+ENFMlm9tVON6UBhOTa9bnnSmehjFfP4y1V8p5osFW0YtyYDcUDSCjacZT3lCM0RgaMb/PjEAhVsde9fAl7q+RGVDQ3M9fT2+8EnAd8KCdMpQx2VxDurWCs+dPiVwv1c8Dm3uUjQJ4YPVhbPwumXuozObaM8w/2a0sJXQTHtltw70jnr81CqCyvx0DJ0tySrLo3H/v79Rlz0ko+tDyf/EAzw1FYxh785yOfLtUNaXgJlGKHmhO0JwCwr1wrhLZF2uNTA0RnZ8spW7htiryV95KQBTkhK6mZyLwodZo2bU4MAs79husbQ4CVzxjaHKLu2EzHu2b7X8RArn0J1+pbxTAproXlKZseoUszh7DM57i7EuAx
+	BA5z0fa90vAvzdBoUNq/wwxuNkre0XgDzMt14jxGmi67nF46VX0ISCGJcuk63i/nhXLw74YhTwgbz4g/fKGIdKazAfBbBJSXqSlfxT5UxCPSS1kVyUsppeCfiQkxZ6peGgH0Zl8SHhwpiXMCHcbvE0xxdbp5r/R4f/Q7XuNi/QnNrY06/XDtGJD9jGla1CHM5nglq7tBCOBjEaEx+w7+znU1KSc4x/dkxqANLsN1GP3dzWo1zpGhC0jsspMnZo7/DFFIhQh+hMHDXfvDOftOgqXyinzKRU+C/ZI7VOeo/YCMV4tf3s5mqo0PPRihfWVCLriy2EPPO8erD8vOlu+EY0HH6pbqN9kbMBuTqpzd8cJuP9BIrWcUxQUxRefRtZa7ss93xvU1VJ6H5biaccgr28HOwlwFbAmN9fKQlAZchvDEBYMuFnvjyLD/zX8cSEKk
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 12:04:23.3155
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 12:04:42.3427
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 95f9967f-d294-4bf7-8c69-08df4e10e85f
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea0b9de8-5814-4020-3e85-08df4e10f3ba
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BN6PEPF00000076.namprd03.prod.outlook.com
+	BN6PEPF00000073.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9738
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7724
 
-Hi,
+From: Cosmin Ratiu <cratiu@nvidia.com>
 
-This series by Cosmin adds mutual exclusion between mlx5e features which
-won't be able to coexist (TC vs. accel protocols) and refactors accel
-protocol packet markers away from cqe.ft_metadata into flow_tag to allow
-for future decapsulation of PSP and handing off the SPI via
-cqe.ft_metadata.
+Make use of the mutual exclusion mechanism from the previous patch to
+make sure only PSP or TC offload is active on a device. Later in the
+series, the PSP protocol marker will move to the flow_tag, which is also
+used by TC offload.
 
-These patches were part of the larger "Add support for HW-GRO to PSP"
-series for 4 versions, but got no feedback on their own.
+Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+---
+ .../net/ethernet/mellanox/mlx5/core/en_accel/psp.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-V4:
-https://lore.kernel.org/netdev/20260908065244.3799142-1-tariqt@nvidia.com/
-
-Regards,
-Tariq
-
-
-Cosmin Ratiu (7):
-  net/mlx5e: Generalize TC <-> IPsec mutual exclusion
-  net/mlx5e: ipsec: Block TC offload when IPsec is enabled
-  net/mlx5e: psp: Block TC offload when PSP is enabled
-  net/mlx5e: macsec: Block TC offload when MACsec is enabled
-  net/mlx5e: psp: Move RX marker from ft_metadata to flow_tag
-  net/mlx5e: ipsec: Move RX marker from ft_metadata to flow_tag
-  net/mlx5e: macsec: Move RX marker from ft_metadata to flow_tag
-
- .../mellanox/mlx5/core/en_accel/en_accel.h    | 22 ++++++++
- .../mellanox/mlx5/core/en_accel/flow_tag.h    | 45 ++++++++++++++++
- .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 53 ++++++++-----------
- .../mellanox/mlx5/core/en_accel/ipsec_rxtx.h  |  8 +--
- .../mellanox/mlx5/core/en_accel/macsec.c      | 37 ++++++++++---
- .../mellanox/mlx5/core/en_accel/macsec.h      |  4 +-
- .../mellanox/mlx5/core/en_accel/psp.c         | 50 ++++++++---------
- .../mellanox/mlx5/core/en_accel/psp_rxtx.h    |  9 ++--
- .../net/ethernet/mellanox/mlx5/core/en_tc.c   | 35 ++++++------
- .../net/ethernet/mellanox/mlx5/core/en_tc.h   |  7 ++-
- .../mellanox/mlx5/core/lib/macsec_fs.c        | 21 +++++---
- .../mellanox/mlx5/core/lib/macsec_fs.h        |  9 ++--
- include/linux/mlx5/driver.h                   |  4 +-
- 13 files changed, 199 insertions(+), 105 deletions(-)
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/core/en_accel/flow_tag.h
-
-
-base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
+index 73b232379263..6cc4b9d54f6e 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.c
+@@ -6,6 +6,7 @@
+ #include "mlx5_core.h"
+ #include "psp.h"
+ #include "lib/crypto.h"
++#include "en_accel/en_accel.h"
+ #include "en_accel/psp.h"
+ #include "fs_core.h"
+ 
+@@ -526,6 +527,7 @@ accel_psp_fs_rx_decrypt_ft_create(struct mlx5e_psp_fs *fs,
+ static void accel_psp_fs_rx_destroy(struct mlx5e_psp_fs *fs)
+ {
+ 	struct mlx5_ttc_table *ttc = mlx5e_fs_get_ttc(fs->fs, false);
++	bool tc_blocked = fs->rx.ft;
+ 	int i;
+ 
+ 	/* disconnect */
+@@ -535,6 +537,8 @@ static void accel_psp_fs_rx_destroy(struct mlx5e_psp_fs *fs)
+ 	}
+ 	accel_psp_fs_rx_check_ft_destroy(&fs->check);
+ 	accel_psp_fs_rx_ft_destroy(&fs->rx);
++	if (tc_blocked)
++		mlx5e_accel_unblock_tc_offload(fs->mdev);
+ }
+ 
+ static int accel_psp_fs_rx_create(struct mlx5e_psp_fs *fs,
+@@ -543,10 +547,16 @@ static int accel_psp_fs_rx_create(struct mlx5e_psp_fs *fs,
+ 	struct mlx5_ttc_table *ttc = mlx5e_fs_get_ttc(fs->fs, false);
+ 	int i, err;
+ 
++	err = mlx5e_accel_block_tc_offload(fs->mdev);
++	if (err) {
++		NL_SET_ERR_MSG(extack, "TC offload active, cannot enable PSP");
++		return err;
++	}
++
+ 	err = accel_psp_fs_rx_ft_create(fs, &fs->rx);
+ 	if (err) {
+ 		NL_SET_ERR_MSG(extack, "Failed creating RX steering table");
+-		return err;
++		goto err_unblock_tc;
+ 	}
+ 
+ 	err = accel_psp_fs_rx_check_ft_create(fs, &fs->check);
+@@ -583,6 +593,8 @@ static int accel_psp_fs_rx_create(struct mlx5e_psp_fs *fs,
+ 	accel_psp_fs_rx_check_ft_destroy(&fs->check);
+ err_ft:
+ 	accel_psp_fs_rx_ft_destroy(&fs->rx);
++err_unblock_tc:
++	mlx5e_accel_unblock_tc_offload(fs->mdev);
+ 	return err;
+ }
+ 
 -- 
 2.44.0
 
