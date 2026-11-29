@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970013;
-	b=VzMMyy4DrQkQ6rezPGaJQKNjIH7OQbuvCTEE4F5wINi3n/3ulay6oLz2W584sQCuVmC8
-	 eQ0u7vZCxOkIW/70iB+pM1Sc8eVfyZ5C/v6cHx3UciJaF6vljaecMdcwslqnYrX0QiuXz
-	 iQ3IB8YpQIFvF4a5v9JKT9ctnBh9q5R0L6NNftGJDF4E5wxhxMrx7txe7U7ziN3xULwQp
-	 5/6kHSqZ264Xqh3cEnMOgC2+9IQ1hhh/0rgGvSfZ/ydPORYCsG9SZ80UpxhGuf1jq8rZT
-	 wRhjbFwgnxOdXb6vxiCNQD+WILQfZqyxJkWlJf0/wklAY/Q5CWIVLIcN84JTUZLTelQ==
+	t=1795970015;
+	b=FZ2oajU6m2nrLJQZG7LUCnBK4ELNrbtXgtkuU8C+MaUehlIA4CseAZ5zqrb0Ij1RbHbr
+	 hSPlF/2Rwc63dhmNzB8Ol5NVgHYjM8sCPV1eRVQvzxkMSts5/H3Sbb+V+fDsXVwK/oB/m
+	 6zJPAG+pghy4/yrfKlZEsD0cDjyi7d+WkZUOECxAJvknuYEmSyqeuM/yeTaDdPgK9Fict
+	 0kSrascD5HF5vARESPOoBdQ4qBEfgoDbzc9c8CYBsQPEruIUFTzAqvY8+W8Ukj0eii9zk
+	 +Mx+ZIZs0N7VdH3d4yCcl67VGbiNwFEh5+vDGeynp4Vjia2HPHxyZ/y55grRjVpmkrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970015;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=CIn3T3k+oI3mBpeN8tRZpjWQAED5XWQtrDdCEOzNBO4=;
-	b=36CUZeO58dYb5fRuFXRNfoU65uMeC7myDHpIMCB3M3iD6iWCbLc0wpX8QlzKYQQXQIfh
-	 mfLLuitnuRXQVXQj24jwGqeNEHmogvXmYMvLbMSrnwXO2ESiWoPskaEKBtKjsnOscRnld
-	 6T1djDjnfywudotmxSd8K3gC2/9GNAIekud1NupOdc3/6MEZIYBtCkGXPHLYN7nFfyS9O
-	 qLWkvDq5WNHe4/cJ89qES4zgAPzCH16VI3k0iLmU1MPRDGXQwqr7hE3zGI2Tb1/7Dv0Q3
-	 DSULIq8I0wYHDc54MmPT8XqU1ECtSrFtygYsSHc3ZumoUmc9Bl3yDiqTcoIQ2hsf+Bw==
+	bh=P8kCcMKnT35tkO46GdV9FV9oghnuxNpzx/NDxygKods=;
+	b=e/q/Br1g/IAXrFVC2bmw6ItVSiwCzzqe+AKsRC6tunjPFEZP59jTE6WxW2tFrgp5fnkk
+	 suFkS9yBXTceUqXZE34uMI8ZJAhlpRkwsOJfDcq6NcUHVDUZrmZ/wHFJRaVJUc2b/A1Hj
+	 fSiYN2o4TrV1AJ4lJu+2X/V75AIIRc9eyAfIAVN/S+iPnUo3YgUl4wtYjjwmuW+oUZ0aE
+	 voPjCsgOD2X57NDnfG3oTcw64SU1xmNiLxjwtj1y71NYu13CexniIiofFV+Yy7n9soBBa
+	 uGQ5U8chN9bwBhM00ZyXNK5QIt0zNpFXQ2vfw9Z9XINkXF/sz0FxxDdEDG1y/GvhVOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PS2WbBsN;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i+gxPeYj;
+	arc=none smtp.remote-ip=209.85.222.200
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A27D606A332
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A27D606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52906606A329
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52906606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PS2WbBsN
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-946038e22f5so852583785a.0
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 08:33:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=i+gxPeYj
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93cb7f9bb86so1800444285a.2
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 08:33:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795970012; x=1796574812; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1795970014; x=1796574814; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CIn3T3k+oI3mBpeN8tRZpjWQAED5XWQtrDdCEOzNBO4=;
-        b=PS2WbBsNNtB+XW7SQI2yXOrlbOJ3e63HrJCQQDwEbLdCoqJox0KjmC/QtlOinQxMrr
-         U13OfOmAARbX3GJ3AILee9KHGVUr4ISZcONSO6WdgmKpA5aQaqQtnqCLheS/2TXRd/WD
-         UbBPJkAca9hA7aT/HHY75nugjftoZvar7s2UbWWgRSJH8AR6I3jbHSR9PzuTqI/kUqmp
-         yOG7uxEdcPkHXoL986pEWC2pzv0APV9rkNgekEVt0EVoRi3cIa3A3lcuY0bFzJaRupLW
-         cHAJ0NW7D8ydPniuNdHaUE/zG4Eb2yCALt56LmtyP7Ytu/wJS+tldateZpwbY2ElPvxH
-         pIOQ==
+        bh=P8kCcMKnT35tkO46GdV9FV9oghnuxNpzx/NDxygKods=;
+        b=i+gxPeYjt+jRnk9Ebm2XJeXLielzACc88RuBoZDPtRZD6JR3tVSvWFzfct4cnIUChd
+         CIMjNWvnq69fDtNfYc4JYe2YziNFf8qDaIfFbGihyk7FqaF3rPfP2qHagx6g8E1XKzcn
+         Xo7jq/XwOjVEo3Afs2AYmsOUHP9vx8JDPON+vPWHBtUlUP19bmzPwPI5pBEpHsueupXK
+         84zbLJd/+EX0RKozt9ue8Gq1RXGfEnD9gdCf6flDrYwsRJVU9g5Z/ltOIkR7NAP+sujV
+         NVOmPd+og5kldgbebIKyZg9Y7oulpJDARFbX1wQPLQE2H/GSg6YpoK+2BHERh+ufyk9w
+         cnHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795970012; x=1796574812;
+        d=1e100.net; s=20260707; t=1795970014; x=1796574814;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CIn3T3k+oI3mBpeN8tRZpjWQAED5XWQtrDdCEOzNBO4=;
-        b=K228yzsGa/AFSNWML7uGs1M4oZ32vCPc/fz7MwwvOhIIkIE9sbSyM+fSKnVyz87bud
-         ANp10IfU6SRn/dM82ZNarXyxZhSZOtrONqJUhDR8BKx98rBd/0LtfR+doOfw0L/BLR8x
-         pAJWqAPzu7GnNptPEQVLXOr7leyz/3a1giNjciwCpCyE0CNjzVenFSD7Gop1ztcG7zZz
-         EOhlKwNKPvVkUH9ZDCxEvNC3ubWFjw1xxtP0e0G/ay4z122v79jXjUlZRVER7i2sZJBc
-         vbjwMyb5LM5JittxmIOcunN1AYyQfjGo2o+YDRVyYxaF2ypMrwg4RCXjiQlUOjuIdEd/
-         yD6Q==
-X-Gm-Message-State: APuU4Z/lGvpw0JrqgNw3EdcCzkJDatIV0mRv/AAyccLCa5bAE09jNB57
-	sZmMcaZiHJpJN8qCdG5il+pO/gsB/VCcOyTTJvsGZvHMyIwfqG1kLKe5FY3oa4XxDN07JOSCE9L
-	ZjG/8Dg2nhQsdB1JQmJKlnaKbW+SL1iYfk6dl1n5/ZhBRIsl+FBbUmAzBrTyvFsRK7SQA5bUBes
-	H7yVLni+zARPbMz5Fzsg983EtHzansAlM6rDVhaqAnWA==
-X-Received: from qkmu13.prod.google.com ([2002:a05:620a:22d:b0:93d:62ab:cee6])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:6910:b0:93e:d1d0:67f
- with SMTP id af79cd13be357-949bab34f38mr5634871885a.51.1795970011869; Sun, 29
- Nov 2026 08:33:31 -0800 (PST)
-Date: Sun, 29 Nov 2026 11:30:36 -0500
+        bh=P8kCcMKnT35tkO46GdV9FV9oghnuxNpzx/NDxygKods=;
+        b=TUd61zCtIYDPMXIPSta8803yWNBt64rJLZTbkZ/HlSBAGkUjKXGkdDIqTS+BhHd0SH
+         S5C6XExTDYBT67azfByROz5sGzXi9xDIrp/XNdwFBeiCRF3tK1PgL41T943AjJBqglES
+         FjR5qDefpVpE+CUPHSADF1ysv/tpvFYYHzaNjTNBj2ijxqejQGjZ7EJ+7e7PRmDdL1Xh
+         b/UEVSkvWs1O3phLOjQ5ex7Y+Fg6PrPM1ZB0mJEwUo/ulBT+GsVIGeKKch9LKX0lb8G9
+         TRt0TpbmALur5DvUc6Pe329ulk/evhyiXR+LGZWXJLPo2ixFYHt1/GNyFHmvrQLK3KnL
+         7bmw==
+X-Gm-Message-State: APuU4Z/UhSPtRX3KGXWtznFlqZupVPZ1lKe+fD/yy67pyWz6uXJSKQWi
+	BnzfVx6h9gzoXH6yqE1xhtxArlGHFpQx9VZ3zRgkqdaf4VMvpYi+Vzun1fWAU1NtJ0sKgCQssnd
+	dW49VgLZwWDV91I39zOhPK2Ve7OHUvDp3/Stkbo2QR55WrBTRNA3KndoTZq/759DwN1M+X05Jyn
+	9eokNe68hE1lj3E15OAewhAqH+j3UvKs5UktJitqZshw==
+X-Received: from qknox7.prod.google.com ([2002:a05:620a:8287:b0:93e:50ce:7aa9])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3944:b0:93b:d7a0:d9e6
+ with SMTP id af79cd13be357-949baa10f98mr5579792785a.64.1795970013931; Sun, 29
+ Nov 2026 08:33:33 -0800 (PST)
+Date: Sun, 29 Nov 2026 11:30:37 -0500
 In-Reply-To: <20261129163327.893403-1-willemb@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -80,70 +80,98 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261129163327.893403-1-willemb@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261129163327.893403-2-willemb@google.com>
-Subject: [PATCH net-next v2 1/5] net: ipa: remove ethernet-specific artifacts
- from modem netdev setup
+Message-ID: <20261129163327.893403-3-willemb@google.com>
+Subject: [PATCH net-next v2 2/5] net: remove header_ops->validate and dev_validate_header()
 From: Willem de Bruijn <willemb@google.com>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
 	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, elder@kernel.org, 
-	Willem de Bruijn <willemb@google.com>, Alex Elder <elder@riscstar.com>
+	Willem de Bruijn <willemb@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Commit 75944b040bbc ("net: ipa: open-code ether_setup()") open-coded
-ether_setup(), including fields that do not apply to this headerless
-ARPHRD_RAWIP device:
+header_ops->validate was added in commit 2793a23aacbd ("net: validate
+variable length ll headers") for AX.25, its only implementation. AX.25
+was removed in commit dd8d4bc28ad7 ("net: remove ax25 and amateur radio
+(hamradio) subsystem"), and the CAP_SYS_RAWIO bypass in
+dev_validate_header() was removed in commit 3b9a324e646d ("net: remove
+CAP_SYS_RAWIO zero-padding in dev_validate_header").
 
-- min_header_len = ETH_HLEN, while hard_header_len is 0
-- an Ethernet broadcast address, while addr_len is 0
-- clearing IFF_BROADCAST | IFF_MULTICAST, which are never set
+With both gone, dev_validate_header() only checks
+len >= dev->hard_header_len. Remove header_ops->validate and
+dev_validate_header(), and replace the only callers in af_packet with
+direct checks against READ_ONCE(dev->hard_header_len).
 
-Remove these and replace the etherdevice.h include with if_ether.h for
-ETH_P_MAP and ETH_MIN_MTU.
-
-With min_header_len left at 0, the device behaves like other headerless
-devices (such as tun and rmnet) in af_packet's vlan_get_tci(), where
-min_header_len == hard_header_len instead of returning early on the
-mismatch. Normal IPA traffic uses ETH_P_MAP rather than a VLAN
-ethertype, so it is unaffected.
-
-Cc: Alex Elder <elder@kernel.org>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
-Acked-by: Alex Elder <elder@riscstar.com>
 ---
- drivers/net/ipa/ipa_modem.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ include/linux/netdevice.h | 16 ----------------
+ net/packet/af_packet.c    |  6 +++---
+ 2 files changed, 3 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
-index d84c1dbd3b1a..d7892fcb0ef4 100644
---- a/drivers/net/ipa/ipa_modem.c
-+++ b/drivers/net/ipa/ipa_modem.c
-@@ -5,8 +5,8 @@
-  */
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index 694b6d29f680..930899a7a577 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -326,7 +326,6 @@ struct header_ops {
+ 	void	(*cache_update)(struct hh_cache *hh,
+ 				const struct net_device *dev,
+ 				const unsigned char *haddr);
+-	bool	(*validate)(const char *ll_header, unsigned int len);
+ 	__be16	(*parse_protocol)(const struct sk_buff *skb);
+ };
  
- #include <linux/errno.h>
--#include <linux/etherdevice.h>
- #include <linux/if_arp.h>
-+#include <linux/if_ether.h>
- #include <linux/if_rmnet.h>
- #include <linux/netdevice.h>
- #include <linux/pm_runtime.h>
-@@ -223,15 +223,12 @@ static void ipa_modem_netdev_setup(struct net_device *netdev)
- 	netdev->header_ops = NULL;
- 	netdev->type = ARPHRD_RAWIP;
- 	netdev->hard_header_len = 0;
--	netdev->min_header_len = ETH_HLEN;
- 	netdev->min_mtu = ETH_MIN_MTU;
- 	netdev->max_mtu = IPA_MTU;
- 	netdev->mtu = netdev->max_mtu;
- 	netdev->addr_len = 0;
- 	netdev->tx_queue_len = DEFAULT_TX_QUEUE_LEN;
--	netdev->flags &= ~(IFF_BROADCAST | IFF_MULTICAST);
- 	netdev->priv_flags |= IFF_TX_SKB_SHARING;
--	eth_broadcast_addr(netdev->broadcast);
+@@ -3587,21 +3586,6 @@ static inline __be16 dev_parse_header_protocol(const struct sk_buff *skb)
+ 	return dev->header_ops->parse_protocol(skb);
+ }
  
- 	/* The endpoint is configured for QMAP */
- 	netdev->needed_headroom = sizeof(struct rmnet_map_header);
+-/* ll_header must have at least hard_header_len allocated */
+-static inline bool dev_validate_header(const struct net_device *dev,
+-				       char *ll_header, int len)
+-{
+-	if (likely(len >= dev->hard_header_len))
+-		return true;
+-	if (len < dev->min_header_len)
+-		return false;
+-
+-	if (dev->header_ops && dev->header_ops->validate)
+-		return dev->header_ops->validate(ll_header, len);
+-
+-	return false;
+-}
+-
+ static inline bool dev_has_header(const struct net_device *dev)
+ {
+ 	return dev->header_ops && dev->header_ops->create;
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index 037b4e55ca3d..0ea3036bee24 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2080,7 +2080,7 @@ static int packet_sendmsg_spkt(struct socket *sock, struct msghdr *msg,
+ 		goto retry;
+ 	}
+ 
+-	if (!dev_validate_header(dev, skb->data, len) || !skb->len) {
++	if (len < READ_ONCE(dev->hard_header_len) || !skb->len) {
+ 		err = -EINVAL;
+ 		goto out_unlock;
+ 	}
+@@ -2664,7 +2664,7 @@ static int tpacket_fill_skb(struct packet_sock *po, struct sk_buff *skb,
+ 		err = skb_store_bits(skb, 0, data, hdrlen);
+ 		if (unlikely(err))
+ 			return err;
+-		if (!dev_validate_header(dev, skb->data, hdrlen))
++		if (hdrlen < READ_ONCE(dev->hard_header_len))
+ 			return -EINVAL;
+ 
+ 		data += hdrlen;
+@@ -3136,7 +3136,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+ 		goto out_free;
+ 
+ 	if ((sock->type == SOCK_RAW &&
+-	     !dev_validate_header(dev, skb->data, len)) || !skb->len) {
++	     len < READ_ONCE(dev->hard_header_len)) || !skb->len) {
+ 		err = -EINVAL;
+ 		goto out_free;
+ 	}
 -- 
 2.56.1.839.g22a8290db9-goog
 
