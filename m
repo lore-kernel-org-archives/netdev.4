@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795960710;
-	b=j+Sql2eNGbNmxt5FZGssv+rR2LDSwbRk6kU/TMQFy5DEBz0qXafsYkgf6aALYSc51T3n
-	 0YZI4Jkuos9fDIY+5ffmiDkPMiVOWG+O6cqH3ixaMJQFLUX+Qa4JE7it9+P61myt2cTJ2
-	 9VStEJIqeKdadKmLxduDLpTpedorFqoh1lpbLUL0Ev3IscP5AC+ORSFpZ5h369MxkFShP
-	 4POxEoxREUqK1va0QPr8Kq87/MLthAteiBfSVCTWMfLoapvwnCTxz6qFeeRJqCwmSYUld
-	 y2u+HM/AInKV43aMvaUg/kJciAQOhPvu8ai3t/mDIAiRmmsDhD2w3Av+yzHugdPCWzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960710;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795961929;
+	b=jx3ZdbdlTfykjnQGkbjdCamn4LJMWiXzmjeb0vLavtSjPo0KhIMDrNtNwIdpQ+kau3m5
+	 gFl98DPogMCjlEFPV8vxLVDMZyTxzAGc5Tx+VN7IWp5J0MpZlKCmmo/j7rixVNTAtaw8Z
+	 JBsZUPZ5plN1PKuqhFVLAcd0I+fvDq3l6moZdYQXc3GIBrPjq6Gf11uyq054Zw52pVyC/
+	 IiLR28KiELUSKtyPiI3FiQA5q2HjhA45qAnnn/o81wB4U9fG3yxgASo1lEXp7GonM2NIp
+	 vdC5yGqNF2qO9wz+IBeAc75N4ogS9okWA8PxkACDPL0mOxl1khaQqVkk9zvFZZHW4/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961929;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Nm22OUk9zSK5bi9Z+TZlZpzn+4OfVmTK6qUwgLRzjO8=;
-	b=zBGw/2l4mxnNLFvdVqT3SjBDsuvaLlyzWOaBKd+RbHGweybOx+SQIzunHGHswmnx7XvW
-	 TMgu3ZXw76d+ZxeleOsPEWFdlJ/bddq5S3uOKkEEYoxLDmcs35ss3kCL98Rzis5hJvMOn
-	 kHxm19TDmUuXzQPZDXAJLbBTQHQ4egesArE1dLSdDmLq3f8xKB27ESzHtu0DgG1bwe64P
-	 P8+T7uzI5oO4roV1Roin4fAR2PO+KbQClctwxCAfilwoASUYyquxCg99WzWtUx5gnxbAS
-	 C5d8P3I/menKARtxosDqCDp0ZZTwG0sCodTkdYcYN7dvf/EFjtLrs8AtbmPJuwAmuYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Qt1Mt00;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=hfsRI1GfXzzvIQ4MPTN8PSh2FTyZ8TCcHE9L+yF8MB4=;
+	b=Pk8UvujAn9BTOiVPi6Whpw76E1wsEOj+0HUz0apt8ytltkFWIoUpnIi/JRw1Pb9A8j/Z
+	 RLB597vccUW56ha0BRdqZ9pBMEhswPwzE6cerfsuCmD7vLKpI27bSEnV5KGXUugvsaVqI
+	 b/1piC9yBwa07HOOiGdhZZv5GnW5Ho+iqcnfYENQRbBDBGiIRcHBCn7p3ktyD94FnnFzs
+	 q+xLRRfXsZmOAtpjkPVGvhfFEp7n2HRSahDOFDK9VEj7+rtw4G+XJKKddyQdzIqXUVhJe
+	 qkTnD4548URkVHiIinsoEGSNT0cM/Rm7DSpCBvV32bQg2u6qwPvtmBGlhpbEVepF17Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ia2XQCAP;
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A36606A325
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 13:58:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A36606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F168606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 14:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F168606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Qt1Mt00
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67db23d8892so10012831d50.2
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 05:58:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795960709; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VuQJ8sSM6s1jXie36/Zv7RtQEWLQ3cFor2YS32hoXmn0qu92m2ytVIXMncZo/ujAF2
-         ZrdqZrzkRe9AcxR8+tMeuLeU/eJI9mSHtTd30sapDANbx1pc2sXG1CfCtFxC0cKXEsu0
-         SVgStJkBcGUq05hZZtecTV2Byhvs6jQ9L86hxmMck3jZmdmNvB4IuoxXVvMnCpnycqDj
-         RmSlZLkL29OFKRgX+wnFk+wae2WkgXqI/P3rgKHKpOHpeSVuMw6hzoOmuYzBOyJBADQF
-         StV5bq2zGozt1sh1YIE63qqpj68AzlB/gunyr7eDYT+7OSxsLhYb7j/KZn2l+23J39Ec
-         sDjQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Nm22OUk9zSK5bi9Z+TZlZpzn+4OfVmTK6qUwgLRzjO8=;
-        fh=HO87hVAjSFJtpAq2uNwjYfUhKzZHbLqZDcS6lhAXsgo=;
-        b=jnovyWl+edAQDziKDCKHNRQPVSKbhUuIQ2gXGBcXYF0mPJ0+vLV6gZb++vaYo+9cAl
-         CVuHLlhcRZp4XYMmklP2omxGM7XH+LdfiKml9sSjSrrF36PDSKuhQIgCn8D4/vWtC2WY
-         hqX2oTRrQIqRldwgCp66EErFmWwkbEhQo+qHIGexwtyu8GYMPDS8GHFRHJ3t63q4QY2g
-         A07N+Cqk2XGtZvyp9oMTCf9RFJsxA/oS3tX/QLDq3LTFXt/5jQNJRO1/EMPP/9SQ5U5s
-         wJiSwaQvkzGQZTFZie11B2PUnND5wok8rNzCFh4/bKBXjAz32ws+7yby/dXr3Qdk0MsQ
-         rBGA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ia2XQCAP
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9496ff065bcso1294366985a.3
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 06:18:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795960709; x=1796565509; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1795961928; x=1796566728; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Nm22OUk9zSK5bi9Z+TZlZpzn+4OfVmTK6qUwgLRzjO8=;
-        b=0Qt1Mt00jJnZzvmIVjDAYA9WMLxRReI6Y8XL37bhT+xTJhuctgZ/uuwzxXrn0STqyO
-         l82BOI2Voa96mFHnFOfK/9eRoG3EPi4CIjrrolCLrq/MKpUQC5b3ws8CqAzNJ2uGEdOM
-         x0S8IvSi6FrXhEkqoyh1g3oqdg01tzItmNCCaDa93zU2xC46cPp4CD2kVdF0eX2dKh0G
-         CPKJXgPiSfrapXjcGDaqNncPlvEebT1TMtrd6kQ62i4FzO6TML8ItqKbU0axQ9j2oKz5
-         f3bH6GkRRwtxknj8Hi9hp5UMw7oMaChS+3K8aVnlUJIYbhMHguk55sjie87dM+oOG9uH
-         UcRg==
+        bh=hfsRI1GfXzzvIQ4MPTN8PSh2FTyZ8TCcHE9L+yF8MB4=;
+        b=Ia2XQCAPUjeQEU5wcz3iNeN/VN4KCghA1KVmJy4mwnW0IpuRqeIs9EQgD/7fwkGvk+
+         QS+8iZxU1CmZr3P3cHRfrUONzWpP9Qy6tlfaj/vsa10kSIFNzAE2Qsc1AidOsJ3oO5Og
+         M09D++nJEuVDZfe7DSetNFodsuxMm7VTa9BFbEaw7tzGdbmO+WjffJAehQfPsO4uoKv8
+         Vo6xCSx1I00Ahx2RXeSr+DK0ktuvIYiDV7cECKVVDIW3vh2TqW32kk675gYqJCrvzyAp
+         5BegCS3bclknusrJBJkyavn2uVGfQWJg/r7H1Zf5Qd+tBSywy7c+ICBrNjI70bIwH1Z/
+         CaEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795960709; x=1796565509;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Nm22OUk9zSK5bi9Z+TZlZpzn+4OfVmTK6qUwgLRzjO8=;
-        b=TxBgm2h6IUt85rwGd0KR8aO7T51tTK17eOQn74FQtPy7NHJ09scs38NvIgQGiNm5Z/
-         IrV4YvlmDc3/EhlILCRwjcwCqW7slreMnLlmZC8aPqpXV0fkKMuH4bcVhgus1sCXljnR
-         zMQ+sdHcHG/0bpfUBfGIWteYWxOOOQqYqIj2y7igJbc0x1DQiCR9KXS8Dz5HmmZxK54x
-         PneXau1lIvpp9H8K3j1CzF/OhcgIZU5mJzEn2qdsrZ4KQosr+Io4A2mWyoR8nIszr36t
-         lqs+R6zJLmb8EHkyNIgINj7D+e5IWLM9QKwNDA8Yibrr8gjTdszWfrAyZqhBEZ1FenKs
-         /+Yw==
-X-Gm-Message-State: APuU4Z8YJe831cBJzHaAJk1B0e7TKXlPcxxzxxhF7h9RxtHRXHdjt+zv
-	lbC3HSZFs+Et2uuYOTNvlB7VcvGIVF31RCk1KHVfrl0Szy0InuobE5NaDv1z3x9UHPKFOtRHW4V
-	2YctHVGmyjSVCoiZeXmnLv/hROafkKA==
-X-Gm-Gg: AZFdTZeoauS84eJMsvJbIm31DaTMbyFTlk9bx8nBuet4bV8pSONfgFSlGNGfJU8Q1sX
-	eKH6NqsKAi1uHGPuMbFB65YHzKIQ5SESwY5wSpYWO91XOTpODPmilnrDS4a/i7swqbhALgoyiDJ
-	xezMN/J2q/DPLpEUwReZm4lIUghyyS3Qr/tIN3EdB3xtvdfdj4NyPn1Y3eDjvHx+Jh9Oi768VmJ
-	94qlcsdU18gLsTMPkVGYlEDrPEyV3wB5juLjdg9VhPynib5HtTdLGbJHGWzFKbP4JX7Lp3+00Fl
-	JGOjXKSX2Jsr2FfXpwdaQHnJ8RPv+MOmnvxdxa2FiK/OOGiXDN3VizcLrzVnyf8oNKT1jd4JaKn
-	mvLYI1Auj06hc1dKqMDkCZnRF4Ilx0+CKCw==
-X-Received: by 2002:a05:690e:128c:b0:67d:d80e:bc7 with SMTP id
- 956f58d0204a3-67df42b4ad9mr14686633d50.2.1795960709530; Sun, 29 Nov 2026
- 05:58:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795961928; x=1796566728;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hfsRI1GfXzzvIQ4MPTN8PSh2FTyZ8TCcHE9L+yF8MB4=;
+        b=cVtIMGOKkZhXC60rmVvWa8OTXtw/3FhrDN1ZvQTs5bAjEr+TdgOk4li65LPd0Ls2fg
+         udHVhRclOu5HxKkIktIXZiViLTyglUfwQW4pUrFlDAVckMnUbGEZR40Z3JdP9eVLLeMV
+         6BjS8CI3H1neSRFhpCOfbLmXlC7dgdFt6olZxg5l7KG+SydC7N9YyehQZG6c0QLTNuau
+         KtsUAvoKUBqWXytyWftoh3jVUhmmN4bVe5JuxljgN6fG5zN6zq/Oysfy//1stFzmM9zY
+         h/ciXrrhh4AAxEF54DtCFr32D8TY7EV/HBSXjOmpY73aVX9dXVu2h27wlAL1Mu6I7vUd
+         Ef/g==
+X-Forwarded-Encrypted: i=1; AL+hErER1QJFFBm8D5PGwCCTHI7A0w+lAH/f5Sosk285CwUDPExegeWhv8IuCJX5ACwqvaYhHA5m9rI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5XiROGbwZTBzTBxmHePyq/iirVoapuYFofJUb7mSZHx8WNPg1
+	nD/D9y2sZXM1tCNyxWgSEbUh5pBsfp41yZ8NvJST/d7uoTx8fCxhISpMgMz2OlAGKcTtbDPQV9c
+	pOhP09PPttg==
+X-Received: from qknte5-n2.prod.google.com ([2002:a05:620a:2405:20b0:946:7d9:9d53])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:28c8:b0:949:7acc:1695
+ with SMTP id af79cd13be357-949ba6c5900mr5169306985a.0.1795961928077; Sun, 29
+ Nov 2026 06:18:48 -0800 (PST)
+Date: Sun, 29 Nov 2026 09:18:47 -0500
+In-Reply-To: <20261123174120.505808-1-sdf@fomichev.me>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,36 +77,88 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261129134257.2722047-1-montrealtango@gmail.com> <179596010374.3305.6692821856668760770@kernel.org>
-In-Reply-To: <179596010374.3305.6692821856668760770@kernel.org>
-From: Vlad Banea <montrealtango@gmail.com>
-Date: Sun, 29 Nov 2026 08:58:17 -0500
-X-Gm-Features: Aa3M54qICTvWtjYQJ49-glerdFQrOk5_RPPWAN70pfHErsth4CGP8wgyZzzoXhQ
-Message-ID: <CAODTFJTMpixr10N4Pudq8h2SV3QxeeRJaJNV3Ua9kHNOTG7bCA@mail.gmail.com>
-Subject: Re: [PATCH net v2] r8169: recheck the TX descriptor after a
- vector-map interrupt
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, hkallweit1@gmail.com, javen_xu@realsil.com.cn, 
-	nic_swsd@realtek.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+References: <20261123174120.505808-1-sdf@fomichev.me>
+Message-ID: <willemb.17e91dd72a646@google.com>
+Subject: Re: [PATCH net-next 0/4] selftests: replace iperf with kperf and add RR
+From: willemb@google.com
+To: Stanislav Fomichev <sdf.kernel@gmail.com>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
+	pabeni@redhat.com
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-The issue was hit during development: while enabling RSS on the
-RTL8125B with the vector-map interrupt model, bursty TCP traffic
-triggered NETDEV WATCHDOG TX timeouts. Debugging showed rtl_tx()
-stopping at a descriptor that still looked owned right after the TX
-interrupt.
+Stanislav Fomichev wrote:
+> Recently added iperf throughput runs (918696-924166) have not been stable:
 
-Tested on two RTL8125B (XID 641, firmware rtl8125b-2_0.0.2 07/13/20)
-connected back to back, in an x86_64 KVM guest with VFIO passthrough.
-Upstream uses the vector-map interrupt model only on the RTL8127A, which
-I don't have, so the test kernel also had the RTL8125B RSS series from
-the RFC to enable it on these chips. Without the fix, a burst test hit
-19 TX timeouts in 31 bursts; with this version (ISR_VEC_MAP_REG read),
-none, and sustained traffic ran at 2.36 Gbit/s with no retransmits.
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":99.60508305201279}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":90.65816851430006}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":92.02795621872379}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":98.78863365714747}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":103.38157195808748}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":93.64137239021106}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":101.73578035463773}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":78.15304223077422}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":103.79536587818043}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":91.48843017237692}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":75.27885187718259}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":103.5323033205535}
+>    ktap-metric-json:  
+> {"goal":"higher","name":"throughput","value":92.04284599832805}
 
-Javen Xu confirmed that the RTL8127A is affected as well.
+> Compared to kperf devmem:
 
-Vlad
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.588}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.606}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.54}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.552}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.561}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.616}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.532}
+>    ktap-metric-json: {"goal":"higher","name":"throughput","value":185.62}
+
+> This is most likely due to --pin-off we are doing with kperf. So replace
+> iperf with kperf (add regular and zerocopy variants).
+
+> At the same time, add closed loop RR stats to estimate the amount PPS
+> we can take (so I can follow up with open loop RR).
+
+> Stanislav Fomichev (4):
+>    selftests: drv-net: kperf: support request-response tests
+>    selftests: drv-net: add a closed-loop request-response test
+>    selftests: drv-net: add a kperf stream test
+>    selftests: drv-net: remove the iperf performance test
+
+>   .../selftests/drivers/net/lib/py/kperf.py     | 31 +++++++++++-
+>   .../selftests/drivers/net/perf/Makefile       |  3 +-
+>   .../selftests/drivers/net/perf/iperf.py       | 23 ---------
+>   .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
+>   .../selftests/drivers/net/perf/stream.py      | 40 ++++++++++++++++
+>   5 files changed, 118 insertions(+), 26 deletions(-)
+>   delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
+>   create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
+>   create mode 100755 tools/testing/selftests/drivers/net/perf/stream.py
+
+Please fix the 8 new ruff UP045 type-annotation errors in  
+tools/testing/selftests/drivers/net/lib/py/kperf.py and align the From and  
+Signed-off-by email addresses before respinning.
+
+--
+
+pw-bot: cr
+
