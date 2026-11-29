@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795924025;
-	b=BDh1qPS7yZQtwQelH5mO8qEhSm+U4sUo3I+6EFbDeEgS87io1Ch/9v76n7YIB931XfpL
-	 Dq/Ps5ztQX0uMqwkSHjh3FRkx4NaGooxU4W1MHLVE9g5IpqWymnKtPn10PirbnVne3m90
-	 U0i+v7gf3nEB4TtL5fE+IvQ/8rg+ioR5E0Z57VWFXT14bZDsMR/wEJdS18zngt9lO/XRG
-	 2+Ed2SqUWorpklEJMka+G5f0Luys9rolO5CQmMbKY9qL+d+wb6pZ36Wh3e5kG/PAFAo7u
-	 OCw40zJ+mSX5ISmEoz5rUKHDe8tzabncCrAOzxscAldk/Tab3nldDvRPJfTF/H1yMUQ==
+	t=1795924026;
+	b=Fo5vsBkQC2UBlwoE42/x2cTP/hRDERFwL7cxF9CltpSuz4tBJTjyUn/fkh5N8XEB2aBe
+	 b2y3PrCKxAuF4MVKnremVmYyHLQgKnUZpVArANvs85dcLECbDPSq1fqS7+VQKBVteVGfz
+	 C46gZqgulCFUKjx3P9t03TxI8Zbu7o0TDhAl2uAtoN6nT+2CDBFuzDO7CxDS/3LypBkAY
+	 bUYfUuRzOOXk8RqA78p3OBXThZoDYyhjdttdF10q6Nfu8WyPA6yus8MsGcAodadc9a8iV
+	 aay5VtDbunZWkqC0syGzJb5nRPJNKmD3HlEU0QR13zkwfe0WskE/uQZaFmMaaEFtq6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795924025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924026;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=T2RFHfB+QZVNEWmEyZxIeDIveCAuXr+t8OF/ugHRaUA=;
-	b=XBe/wm08Gbusze8E+qGjlF81kDfSC7QC5h+CI1g7SnccVL6YQu/yyPc4QQv8k9wIlfi+
-	 wxfiBRajaqY7wsKU30dkn2QXTrgojBp6MBm1jzqrYhgbFJpw31K6ycshlecn46dFp2ZN+
-	 cWWP9uQgpEZKZOpJi53E5q5hhgLE9mn8y34+FDO4LnhqubPzyG0ogvXuY/Nyw6DiB2Sui
-	 7K5g6N8QSbbku0m0QDfzBUOdlQVmFG3ljIGywTCfzOCWhD4Bg6WGUuu+H9P2zYaOnCTRb
-	 m0dl+c/iW5L68MvzR/8+2bQIRAmdzzyBVsQo+qstRi1YuEbARNUQsMntyugC9FTXHog==
+	bh=r8I3+P6IB+ETym06zgD6Wh9lNWe44DvYMUoQANjviqs=;
+	b=LZq9tsYFFOb5NDJc3LAYcGkam458WWe2tibZW+IJIw+LSsXKXtaXP1iiCxrWOrjnVTma
+	 VapMA/TNX7UqUi/OtFmcS6EnA6a9NDh8zSMSpU69XTtFJaNWO3H+NA9qO5Svh9e3eTBFN
+	 MhEvkKkta5FlpvP/aZhCBeBjKcijmWC6ToNaw32k1evBrQtrbEgcUvnhYmKMIGDghKL1V
+	 bP++kboxwpfcDBEgJfoUyB24bf4LRN/XCnXfKKNqG7ZdkANQ1Yl3BliSdECtxYii/JExN
+	 Arlg+tuBMOyglv2iVOwukdlHUBV2kHbFX6csmf1bSvjoN7K77njypOA4hhS7zHFmZsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=aoxJaj+i;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=ItyXyO4G;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735C3606A324
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:47:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 735C3606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33CF606A6A1
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 03:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D33CF606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=aoxJaj+i
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-14394530ec6so3723218c88.1
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 19:47:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=ItyXyO4G
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-18818daa3e7so4698381c88.0
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 19:47:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1795924023; x=1796528823; darn=vger.kernel.org;
+        d=blockcast.net; s=google; t=1795924025; x=1796528825; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=T2RFHfB+QZVNEWmEyZxIeDIveCAuXr+t8OF/ugHRaUA=;
-        b=aoxJaj+ihVSvfo/wKzcDaauMUrfXNxj0J7tN7YYQy8DSitxatS+Gij34t7KlZ1JLFB
-         K+dkTfW0j/KvHWsAShqvXJ2LI5ouiqyR/IaGQN+gpPEBniy83vCxL22jZyf7OsmBKPl5
-         OsUDuI61e2oOlC4eFrvREAIfFoM08jRtFWn2u9aKDZux7EyQ5lNUpo7S47KxBGYNDM0V
-         zLk0gv/vDm8x1XVFdSUg4rgKRjxckKX6FLxmykOF4kbIdyemKzjcZhZwUMAq4FkV91ju
-         cWCWhHByFjXGYx73ZYtN5f0R+dIn5WLRVPgGw/fkAPBQLJ3rVFsxs9KNDf/thdFR0yT3
-         sNIg==
+        bh=r8I3+P6IB+ETym06zgD6Wh9lNWe44DvYMUoQANjviqs=;
+        b=ItyXyO4Gah03Fw02+rYMwEUDVNIBI8J/2QTfWwh2TQWFSERVjW4hFUuO7rP0evYBbX
+         Z8MLliL+Anss/C9UdZZmRVPuhq0ioJgX2BsCSQbEruHraz1ymCC2o/CJJis5t/dERGSm
+         sUKeww/64gdE6cxuU8kX3ge3wXatM93uJ6z+fUNwS33KIitHUNWqLUXNdSsASueKd1VP
+         9eAN2lGLnyXSeHkTU7FPIRB9s6IBwhkwNxP6y7vMw6LiMoImE2UlD48WVQA/6MavyVyY
+         NVmaJofUlaWGcRE0n4w/6lhEm/liJMI2BUTHZa4a+rfZM14xIItIuEv2L2aQ7Pzws22v
+         8KuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795924023; x=1796528823;
+        d=1e100.net; s=20260707; t=1795924025; x=1796528825;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T2RFHfB+QZVNEWmEyZxIeDIveCAuXr+t8OF/ugHRaUA=;
-        b=Gzgtd9OleG6544d/FmWcd9SfH98jyYBnrHmudD5WCdrGWKPAY+l/31HvCjZzQOGqlj
-         qhL+Ne8UdqxsQEEEPfPw5gtf0/GxXcV0Asr8RdZCvAXZI4ysvRVT71tG1k2uLr7WFfqT
-         SXDGmUTJ0Z7otjCMToT1TgWTDClQa9h1BS+B/VKOvvLcADJhpmJE/EeKEjxxheDJXAaz
-         pM8ZBUGF2klU/x0VYQZfpSIe46O+kDXQWECzagi0sEhqIF467rkB+bEHrLgjXYzl0Kkh
-         WCnF5Wj2cWpelLAEtuvAX3qib6gzbpy2925pMgFxVfKBP69nIipoOnPm2gFTvQH1XY2x
-         lpDA==
-X-Forwarded-Encrypted: i=1; AL+hErG1V455OmsvQfuZPRx7sdKqxumOV7plUudqR2l4XvCG8ICE2zqHjUOjYtIDyqjVACVor5FmUQM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8a4+g0VVNjDchX09DYhWe+4UTn5PNnMJv2cgCn8Mu3955jtzeX
-	7pNawVbwW8EH5GjrAZd244D8FFIiXen4obrJawLxcfXGc3tndfPXT/0LCciR3kpXxpc=
-X-Gm-Gg: AZFdTZcDohEEtfK0FKPBkYeJ2MGl/O4eClUYpIjgWNtBzaqUImhQTc4OVYjPnKigQAr
-	BRIQf3iYM+PGDrq0cbtYfjd12Qt5XShKzP/b2sV9e5IweiADBapD44412fwiQhPL7l8x1vO4EW9
-	kOI095JBFs69KMNJ6eIOQGENzwZpr0Oug+jLnl9+7wQSiUMdo+MBFm/4i9vfS06GtY0tmZeGkp4
-	TfNrRjnUJfUhH8O/q1iiiSaDPkTp9zknurvL1b3U0C2+Jp2RnPly0kPoV1X+UuM6g98JQZkrM+L
-	Q/EF8MJevaFyTvyE1dqAZ2zTYW7sbVEHq6SuY659QLRCkOMOn9n0r504xKliPYL94da2CjneNT5
-	dJxtNWxU7EvjCNejgM5EdPnp4Z3F3ZMXwG8kndQloQ9LaSNjbFf1hOT879d97RlEnX+ZvPl5Gx0
-	eyR3hJJdgMjzhfOa7HDP9jLH/H+Y8WxQCbH/pj4O5MnPXVybjq7jIpTwHl7GnHpP3oiDRMGRNcv
-	O3Eb4C6OojdlDgVavrgXI/r0fGG5em0otw3Rrnw0lvLlL8LfxRkDO27EdiJ6By8b0iVG6DPw/Jo
-	LSdM8otNNkIMvVyaljGMwm/cmQjivtsjzOPOODAvs2ViX/gnnmr6tIKIOPWe+pTe+HqPfcXxusK
-	d1d0xrxPQZ4982L2s6XDwq5fX91A=
-X-Received: by 2002:a05:701a:8457:20b0:1b2:42e3:e5f0 with SMTP id a92af1059eb24-1b55689edb4mr26551047c88.12.1795924023448;
-        Sat, 28 Nov 2026 19:47:03 -0800 (PST)
+        bh=r8I3+P6IB+ETym06zgD6Wh9lNWe44DvYMUoQANjviqs=;
+        b=193/yrbutRsmwKlbQXTGzWdUo82/ZFH9tpADl1kj6W/cIqlSqpujxCplnRWo6BXZIQ
+         lVUrd+qBPuaEPuC49Yo0Rp/B9hg/14XCdDNetuqUWGyrITzDr98K2BHtSfaQU7kqMp1L
+         e8k3onDBXONDj9RPo9IAN2vVnjw9dm8yEQjRPkf9bfyLX1OoPL327uIKYMBzLJeM7qjO
+         VrLenpgxo6hoxSgy2lG+lF69IxB7sKT0wpy0UG4PmqnQlQwxOy9dSOhXChWJGy0/qOfm
+         cVHZkbFplSAa50SOawsKsQZOFGu2bkKHrnTgixaX3TOzEl+SplE67Se/nOWI7a4Fe163
+         QFTw==
+X-Forwarded-Encrypted: i=1; AL+hErH+Nr7dFkispGEzO6vBpbfzBAOluQiYQd7pbKPQeFFrEJvEoqJ1d0h7hjOonPnE4odjetA1sIE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9f5CTV49bVUZsylJhCtvc5iHiYRxUYsBW2k9jSs/GdmCLL/2Ag
+	NTxS6OxRz0PVlosmijowdTcpTwg137nMTQhDmiBNjDYJnWSt7lTRM6N23qPq/ZVItZE=
+X-Gm-Gg: AZFdTZeLLQQaXSG5hCJNtrspmhOsDrGgC+fl8r7h2f3fmvx1UffeKKwZ6YDwQbugcDa
+	W96qlFxzYTjbcieNG4k3p9wnv/K20g+C5yAPP4M7JKBaE6cC+MBzlQuQzZeyOJmM2lljxVYUu4l
+	BsEVJplj1SbqexSCMJ0WL0EIJwZbEoOzuGbQvXqDUyewJWlhPBtcDT6WxS5Xs70mdjyZ/DFFEZM
+	3fZsXGFyw759vtAh85WYI9JbNcAq14eMpfh2Nwz1Xe3TgnAeBifPIBs+Dux6jQfeTi8D65k4cky
+	7BA0ofOYkX1bfFXeoBfEl4OqQcwtSsEn6CdaP1hZ6app8nla0Aus0lFzxrbVHrdy+o3uBxjFqQm
+	DhXHGz3CuNs6v1tBo5DoHZXMs6YVDsCpiR/mB/G1qhLvANNKCiRsUbJajtvemcbt/TI5R5xgJ3Q
+	XxcOetG6zf7okb+qCCieMaN+g/mHGda0e+puKZYUEUFyQ1ICTyQJF+/ZefYqQFRAr+2msNOPdAK
+	usrEhDXhXgKUTZC6czP/9hrpwT0WpxoiYj8b9Q4z2VSsqbP3fS8e16G3ZqY2ygIshfi5sSGWttH
+	lmc6k3Ogy8QbjK1XBBGxQrXOAKyc0aQfGArTPcQ4uCgPnc3arb/eAqK4CSAihx0FcRpBrquJ9Zs
+	jHHt2FfE2PQ9fvMN3XUXyfVggcYk=
+X-Received: by 2002:a05:701b:2706:b0:192:a481:361 with SMTP id a92af1059eb24-1b5568c12e0mr27529449c88.7.1795924025013;
+        Sat, 28 Nov 2026 19:47:05 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm61119077c88.4.2026.11.28.19.47.01
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm61119077c88.4.2026.11.28.19.47.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 19:47:02 -0800 (PST)
+        Sat, 28 Nov 2026 19:47:04 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
 To: Taehee Yoo <ap420073@gmail.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -92,9 +92,9 @@ Cc: Simon Horman <horms@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH net-next v4 05/12] amt: forward multicast data over IPv6
-Date: Sun, 29 Nov 2026 03:46:45 +0000
-Message-ID: <20261129034652.1853485-6-omar@blockcast.net>
+Subject: [PATCH net-next v4 06/12] amt: size the encapsulation headroom by the outer IP version
+Date: Sun, 29 Nov 2026 03:46:46 +0000
+Message-ID: <20261129034652.1853485-7-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129034652.1853485-1-omar@blockcast.net>
 References: <20261129034652.1853485-1-omar@blockcast.net>
@@ -109,319 +109,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-amt_send_multicast_data() routes and transmits the relay's copy of a
-multicast packet only over IPv4, so an IPv6 relay could establish
-tunnels but not deliver traffic through them.
+The amt device reserves AMT_RELAY_HLEN or AMT_GW_HLEN of headroom and
+subtracts the same amount from the stream device's MTU. Both assume a
+20-byte IPv4 outer header, which is 20 bytes short of an IPv6 one. A
+relay's multicast payload close to the device MTU would then be larger
+than the tunnel MTU that amt_send_multicast_data() computes from the
+route, and be dropped there: an IPv6 payload with a Packet Too Big, an
+IPv4 payload without notice, as icmp_send() does not answer multicast.
+Sizing the device for the IPv6 headers makes the stack refuse such a
+payload first.
 
-Size the copy's headroom for the outer family and send it through
-amt_udp_xmit(), which already carries the Membership Query over either
-family. The IPv4 route lookup still sets no DSCP. A copy that cannot be
-sent is still freed, but it is now counted in tx_dropped, and one for
-which amt_udp_xmit() finds no route is freed with a drop reason; before,
-nothing recorded the drop, as amt_dev_xmit() returns NETDEV_TX_OK for
-the packet. The inner protocol stays independent of the outer family, so
-an IPv6 tunnel carries both IPv4 and IPv6 multicast.
+Add AMT_RELAY_HLEN6 and AMT_GW_HLEN6, pick between the IPv4 and IPv6
+sizes in amt_hlen(), and use amt_hlen() wherever the device sizes its
+headroom and MTU: at newlink and on NETDEV_CHANGEMTU of the stream
+device.
 
-RFC 7450 s5.3.3.6.3.2 forbids a Fragment header on a Multicast Data
-message sent over IPv6, and s5.3.3.6.2.2 wants a payload that exceeds
-the tunnel MTU dropped and, if it came from an SSM source, a Packet Too
-Big sent to it. This series sends one to any IPv6 source. The device MTU
-is derived from the link MTU only, so a smaller path MTU to a gateway is
-found at the route. The scrub in amt_udp_xmit() clears ignore_df, so
-ip6_fragment() never adds a Fragment header, but on its own it drops
-such a packet and sends the Packet Too Big to the relay itself.
-amt_send_multicast_data() therefore routes first and compares the inner
-packet with the route's MTU less the outer headers and the AMT header.
-The device offers software GSO, so a GSO skb is checked per segment with
-skb_gso_validate_network_len(), before the tunnel offloads are set up. A
-payload that does not fit is dropped.
-
-The inner IPv6 packet may carry extension headers. ipv6_mc_check_mld()
-leaves the transport header just past the fixed header, also for a
-packet it rejects as not MLD, and the per-segment length of a GSO skb is
-taken from that offset, so amt_dev_xmit() puts the transport header of a
-data packet back before it is checked and sent. A route MTU below the
-outer headers gives a tunnel MTU of zero instead of a wrapped one: every
-payload is dropped, and none is sent a Packet Too Big.
-
-A multicast packet can match every tunnel, and an attacker can create
-tunnels, so the Packet Too Big is not sent per tunnel. Each failing
-tunnel only lowers a value, and amt_dev_xmit() sends one Packet Too Big
-through icmpv6_ndo_send(), as ip6_tunnel does, after it has walked all
-tunnels, reporting the smallest failing tunnel MTU. A tunnel MTU below
-IPV6_MIN_MTU is left out, as a source ignores a smaller Packet Too Big,
-so such a tunnel only drops the payload. The inner version is the v6
-flag the caller already computed, not skb->protocol.
-
-The tunnel MTU follows the route's path MTU, which ICMPv6 Packet Too
-Big messages lower, as it does on every IPv6 UDP tunnel in the tree.
-RFC 7450 s5.3.3.6.1 and s6.1 ask a relay that adjusts the tunnel MTU
-dynamically to offer a way to turn that off. The IPv6 stack gives a
-tunnel no such way: udpv6_err() records the lowered MTU in a route
-exception before it looks up a socket, "mtu lock" does not stop it
-(IPv6 path MTU discovery is not optional, see __ip6_rt_update_pmtu()),
-and ip6_skb_dst_mtu() ignores the socket's pmtudisc inside a tunnel's
-transmit. This series does not add one. The route MTU never drops
-below IPV6_MIN_MTU, as a smaller Packet Too Big is ignored. A forged
-Packet Too Big, which anyone who can send ICMPv6 to the relay can aim at
-a gateway's address, therefore lowers the tunnel MTU to 1280 bytes less
-the 50 of the IPv6, UDP and AMT headers, 1230, until the route exception
-expires, 10 minutes by default. Every multicast payload above that, IPv4
-or IPv6, is then dropped toward that gateway, and its source is told
-nothing, as 1230 is below the 1280 a Packet Too Big can ask for. That is
-what path MTU discovery does to an IPv6 UDP tunnel that must not
-fragment.
-
-skb_tunnel_check_pmtu() is not used: with reply false it only updates
-the route's PMTU and sends nothing. An IPv4 payload is dropped without
-an ICMP error, since icmp_send() does not answer multicast datagrams,
-and it is not fragmented before encapsulation as s5.3.3.6.2.1 asks for
-DF=0. The IPv4 tunnel does not do that either; it clears DF on the
-outer header instead.
-
-With this, every relay message has an IPv6 path: Discovery and
-Advertisement, Request and Membership Query, Membership Update and
-Multicast Data.
+amt_v6() is still false for every device, so there is no functional
+change.
 
 Assisted-by: LLM
 Signed-off-by: Omar Ramadan <omar@blockcast.net>
 ---
- drivers/net/amt.c | 144 +++++++++++++++++++++++++++++++++-------------
- 1 file changed, 103 insertions(+), 41 deletions(-)
+ drivers/net/amt.c | 26 +++++++++++++++-----------
+ include/net/amt.h |  7 +++++++
+ 2 files changed, 22 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index 8da1e73b1..bcd88203e 100644
+index bcd88203e..a74036d33 100644
 --- a/drivers/net/amt.c
 +++ b/drivers/net/amt.c
-@@ -1254,26 +1254,55 @@ static void amt_req_work(struct work_struct *work)
- 				 msecs_to_jiffies(100));
+@@ -104,6 +104,14 @@ static unsigned int amt_ip_hlen(const struct amt_dev *amt)
+ 	return amt_v6(amt) ? sizeof(struct ipv6hdr) : sizeof(struct iphdr);
  }
  
-+/* RFC 7450 s5.3.3.6: a Multicast Data message sent over IPv6 must not
-+ * carry a Fragment header, so a payload larger than the tunnel MTU is
-+ * dropped, and an IPv6 source is sent a Packet Too Big, unless the tunnel
-+ * MTU is below IPV6_MIN_MTU, which a source would ignore. An IPv4 source is
-+ * not told, as icmp_send() never answers a multicast datagram. The tunnel
-+ * MTU follows the route's path MTU, as on every IPv6 UDP tunnel.
-+ */
-+static u32 amt_tmtu(const struct dst_entry *dst)
++/* Headroom the device reserves for its outer encapsulation. */
++static unsigned int amt_hlen(const struct amt_dev *amt)
 +{
-+	u32 hlen = sizeof(struct ipv6hdr) + sizeof(struct udphdr) +
-+		   sizeof(struct amt_header_mcast_data);
-+	u32 mtu = dst_mtu(dst);
-+
-+	return mtu > hlen ? mtu - hlen : 0;
++	if (amt->mode == AMT_MODE_RELAY)
++		return amt_v6(amt) ? AMT_RELAY_HLEN6 : AMT_RELAY_HLEN;
++	return amt_v6(amt) ? AMT_GW_HLEN6 : AMT_GW_HLEN;
 +}
 +
-+/* True if @skb, the inner packet before encapsulation, or any segment of
-+ * it, is larger than @tmtu.
-+ */
-+static bool amt_tmtu_exceeded(const struct sk_buff *skb, u32 tmtu)
-+{
-+	if (skb_is_gso(skb))
-+		return !skb_gso_validate_network_len(skb, tmtu);
-+	return skb->len > tmtu;
-+}
-+
- /* Route an AMT-encapsulated skb to @daddr and send it over the device's
-  * outer family. The caller has already pushed the AMT header; @dscp only
-- * steers the IPv4 route lookup.
-+ * steers the IPv4 route lookup. Over IPv6 the caller may pass the route it
-+ * already looked up in @dst, which is consumed; otherwise it is looked up
-+ * here.
-  */
- static int amt_udp_xmit(struct amt_dev *amt, struct sock *sk,
- 			struct sk_buff *skb, const union amt_addr *daddr,
--			__be16 sport, __be16 dport, dscp_t dscp)
-+			__be16 sport, __be16 dport, dscp_t dscp,
-+			struct dst_entry *dst)
- {
- 	struct rtable *rt;
- 	struct flowi4 fl4;
- 
- 	if (amt_v6(amt)) {
--		struct dst_entry *dst;
--
--		dst = amt_route6(amt, sk, &amt->local_ipv6, &daddr->ip6,
--				 sport, dport);
--		if (IS_ERR(dst)) {
--			netdev_dbg(amt->dev, "no route to %pI6c\n",
--				   &daddr->ip6);
--			return PTR_ERR(dst);
-+		if (!dst) {
-+			dst = amt_route6(amt, sk, &amt->local_ipv6,
-+					 &daddr->ip6, sport, dport);
-+			if (IS_ERR(dst)) {
-+				netdev_dbg(amt->dev, "no route to %pI6c\n",
-+					   &daddr->ip6);
-+				return PTR_ERR(dst);
-+			}
+ /* Snapshot the outer source address of a received AMT message. */
+ static void amt_outer_saddr(const struct amt_dev *amt,
+ 			    const struct sk_buff *skb, union amt_addr *addr)
+@@ -3941,10 +3949,10 @@ static int amt_newlink(struct net_device *dev,
+ 		amt->qrv = READ_ONCE(amt->net->ipv4.sysctl_igmp_qrv);
+ 		amt->qri = 10;
+ 		dev->needed_headroom = amt->stream_dev->needed_headroom +
+-				       AMT_RELAY_HLEN;
+-		dev->mtu = amt->stream_dev->mtu - AMT_RELAY_HLEN;
++				       amt_hlen(amt);
++		dev->mtu = amt->stream_dev->mtu - amt_hlen(amt);
+ 		dev->max_mtu = dev->mtu;
+-		dev->min_mtu = ETH_MIN_MTU + AMT_RELAY_HLEN;
++		dev->min_mtu = ETH_MIN_MTU + amt_hlen(amt);
+ 	} else {
+ 		if (!data[IFLA_AMT_DISCOVERY_IP]) {
+ 			NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_DISCOVERY_IP],
+@@ -3967,10 +3975,10 @@ static int amt_newlink(struct net_device *dev,
  		}
- 		/* iptunnel_xmit() scrubs the IPv4 tunnel skb, but
- 		 * udp_tunnel6_xmit_skb() does not, so drop the inner
-@@ -1374,26 +1403,60 @@ static bool amt_send_membership_update(struct amt_dev *amt,
- 	return false;
- }
  
-+/* Send the relay's copy of a multicast packet to one gateway. Over IPv6 a
-+ * payload that does not fit the tunnel MTU is dropped, and *@ptb is lowered
-+ * to that MTU, if it is at least IPV6_MIN_MTU, so that amt_dev_xmit() can
-+ * send a single Packet Too Big to the source once it has walked every
-+ * tunnel. It does so for an IPv6 source only, whatever the payload.
-+ */
- static void amt_send_multicast_data(struct amt_dev *amt,
- 				    const struct sk_buff *oskb,
- 				    struct amt_tunnel_list *tunnel,
--				    bool v6)
-+				    bool v6, u32 *ptb)
- {
- 	struct amt_header_mcast_data *amtmd;
-+	struct dst_entry *dst = NULL;
- 	struct sk_buff *skb;
--	struct iphdr *iph;
--	struct flowi4 fl4;
--	struct rtable *rt;
- 	struct sock *sk;
-+	int err;
- 
- 	sk = rcu_dereference_bh(amt->sk);
- 	if (!sk)
- 		return;
- 
--	skb = skb_copy_expand(oskb, sizeof(*amtmd) + sizeof(*iph) +
-+	if (amt_v6(amt)) {
-+		u32 tmtu;
-+
-+		dst = amt_route6(amt, sk, &amt->local_ipv6, &tunnel->addr.ip6,
-+				 amt->relay_port, tunnel->source_port);
-+		if (IS_ERR(dst)) {
-+			netdev_dbg(amt->dev, "no route to %pI6c\n",
-+				   &tunnel->addr.ip6);
-+			DEV_STATS_INC(amt->dev, tx_dropped);
-+			return;
-+		}
-+
-+		tmtu = amt_tmtu(dst);
-+		if (amt_tmtu_exceeded(oskb, tmtu)) {
-+			dst_release(dst);
-+			/* A source ignores a Packet Too Big below
-+			 * IPV6_MIN_MTU, so a tunnel that small is only
-+			 * dropped for.
-+			 */
-+			if (tmtu >= IPV6_MIN_MTU && (!*ptb || tmtu < *ptb))
-+				*ptb = tmtu;
-+			DEV_STATS_INC(amt->dev, tx_dropped);
-+			return;
-+		}
-+	}
-+
-+	skb = skb_copy_expand(oskb, sizeof(*amtmd) + amt_ip_hlen(amt) +
- 			      sizeof(struct udphdr), 0, GFP_ATOMIC);
--	if (!skb)
-+	if (!skb) {
-+		dst_release(dst);
-+		DEV_STATS_INC(amt->dev, tx_dropped);
- 		return;
-+	}
- 
- 	/* amt_dev_xmit() pulled the Ethernet header without moving the mac
- 	 * header. The tunnelled payload has no link-layer header, so the
-@@ -1402,18 +1465,8 @@ static void amt_send_multicast_data(struct amt_dev *amt,
- 	skb_reset_mac_header(skb);
- 	skb_reset_inner_headers(skb);
- 	if (udp_tunnel_handle_offloads(skb, true)) {
--		kfree_skb(skb);
--		return;
--	}
--
--	memset(&fl4, 0, sizeof(struct flowi4));
--	fl4.flowi4_oif         = amt->stream_dev->ifindex;
--	fl4.daddr              = tunnel->addr.ip4;
--	fl4.saddr              = amt->local_ip;
--	fl4.flowi4_proto       = IPPROTO_UDP;
--	rt = ip_route_output_key(amt->net, &fl4);
--	if (IS_ERR(rt)) {
--		netdev_dbg(amt->dev, "no route to %pI4\n", &tunnel->addr.ip4);
-+		dst_release(dst);
-+		DEV_STATS_INC(amt->dev, tx_dropped);
- 		kfree_skb(skb);
- 		return;
+ 		dev->needed_headroom = amt->stream_dev->needed_headroom +
+-				       AMT_GW_HLEN;
+-		dev->mtu = amt->stream_dev->mtu - AMT_GW_HLEN;
++				       amt_hlen(amt);
++		dev->mtu = amt->stream_dev->mtu - amt_hlen(amt);
+ 		dev->max_mtu = dev->mtu;
+-		dev->min_mtu = ETH_MIN_MTU + AMT_GW_HLEN;
++		dev->min_mtu = ETH_MIN_MTU + amt_hlen(amt);
  	}
-@@ -1427,17 +1480,12 @@ static void amt_send_multicast_data(struct amt_dev *amt,
- 		skb_set_inner_protocol(skb, htons(ETH_P_IP));
- 	else
- 		skb_set_inner_protocol(skb, htons(ETH_P_IPV6));
--	udp_tunnel_xmit_skb(rt, sk, skb,
--			    fl4.saddr,
--			    fl4.daddr,
--			    AMT_TOS,
--			    ip4_dst_hoplimit(&rt->dst),
--			    0,
--			    amt->relay_port,
--			    tunnel->source_port,
--			    false,
--			    false,
--			    0);
-+	err = amt_udp_xmit(amt, sk, skb, &tunnel->addr, amt->relay_port,
-+			   tunnel->source_port, 0, dst);
-+	if (err) {
-+		DEV_STATS_INC(amt->dev, tx_dropped);
-+		kfree_skb_reason(skb, SKB_DROP_REASON_IP_OUTNOROUTES);
-+	}
- }
+ 	amt->qi = AMT_INIT_QUERY_INTERVAL;
  
- /* Send a Membership Query in reply to an unauthenticated Request.
-@@ -1482,7 +1530,7 @@ static bool amt_send_membership_query(struct amt_dev *amt,
- 	else
- 		skb_set_inner_protocol(skb, htons(ETH_P_IPV6));
- 	return amt_udp_xmit(amt, sk, skb, daddr, amt->relay_port, dport,
--			    inet_dsfield_to_dscp(AMT_TOS));
-+			    inet_dsfield_to_dscp(AMT_TOS), NULL);
- }
- 
- static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
-@@ -1500,6 +1548,7 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 	struct iphdr *iph;
- 	bool data = false;
- 	bool v6 = false;
-+	u32 ptb = 0;
- 	u32 hash;
- 
- 	iph = ip_hdr(skb);
-@@ -1524,6 +1573,9 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 		group.ip4 = ip_hdr(skb)->daddr;
- #if IS_ENABLED(CONFIG_IPV6)
- 	} else if (iph->version == 6) {
-+		bool th_set = skb_transport_header_was_set(skb);
-+		int th_off = th_set ? skb_transport_offset(skb) : 0;
-+
- 		ip6h = ipv6_hdr(skb);
- 		if (!ipv6_addr_is_multicast(&ip6h->daddr))
- 			goto free;
-@@ -1540,6 +1592,14 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 			}
- 		} else {
- 			data = true;
-+			/* ipv6_mc_check_mld() set the transport header
-+			 * just past the fixed IPv6 header, even when
-+			 * extension headers follow, which would make the
-+			 * segments of a GSO skb look shorter than they
-+			 * are. Put it back.
-+			 */
-+			if (th_set)
-+				skb_set_transport_header(skb, th_off);
+@@ -4091,11 +4099,7 @@ static int amt_device_event(struct notifier_block *unused,
+ 			amt_dellink(amt->dev, &list);
+ 			break;
+ 		case NETDEV_CHANGEMTU:
+-			if (amt->mode == AMT_MODE_RELAY)
+-				new_mtu = dev->mtu - AMT_RELAY_HLEN;
+-			else
+-				new_mtu = dev->mtu - AMT_GW_HLEN;
+-
++			new_mtu = dev->mtu - amt_hlen(amt);
+ 			dev_set_mtu(amt->dev, new_mtu);
+ 			break;
  		}
- 		v6 = true;
- 		group.ip6 = ipv6_hdr(skb)->daddr;
-@@ -1593,8 +1653,10 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 			}
- 			continue;
- found:
--			amt_send_multicast_data(amt, skb, tunnel, v6);
-+			amt_send_multicast_data(amt, skb, tunnel, v6, &ptb);
- 		}
-+		if (ptb && v6)
-+			icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, ptb);
- 	}
+diff --git a/include/net/amt.h b/include/net/amt.h
+index 117515f67..1a8f0dbb4 100644
+--- a/include/net/amt.h
++++ b/include/net/amt.h
+@@ -434,9 +434,16 @@ struct amt_dev {
+ #define AMT_GW_HLEN (sizeof(struct iphdr) + \
+ 		     sizeof(struct udphdr) + \
+ 		     sizeof(struct amt_gw_headers))
++/* IPv6-outer gateway headroom: the outer header is a struct ipv6hdr. */
++#define AMT_GW_HLEN6 (sizeof(struct ipv6hdr) + \
++		      sizeof(struct udphdr) + \
++		      sizeof(struct amt_gw_headers))
+ #define AMT_RELAY_HLEN (sizeof(struct iphdr) + \
+ 		     sizeof(struct udphdr) + \
+ 		     sizeof(struct amt_relay_headers))
++#define AMT_RELAY_HLEN6 (sizeof(struct ipv6hdr) + \
++			 sizeof(struct udphdr) + \
++			 sizeof(struct amt_relay_headers))
  
- 	dev_kfree_skb(skb);
+ static inline bool netif_is_amt(const struct net_device *dev)
+ {
