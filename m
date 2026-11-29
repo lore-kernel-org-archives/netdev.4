@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937970;
-	b=hs0RKnYWuEOrb3M2sE4nQa6VtAGqT2970uEU/ssQWYK30GY2cYEdPObxBca5bH2fthPx
-	 oK+ENPk7B2Yn6LzBUXtF7DfxWgSWkvx94keiEFW6Z7gFvT5l89QEPI8ECh7oXHDyQqeIs
-	 oaBJhV9nldOpwZJbJcVt4OeXJdLUbGQvN1QpBj8BoIXyrwNp51EPKq+QGS7AdcXzg5yu3
-	 iIKt3BBh//F2oL+7kpMzYsVuCCiglw+ZFzzsNic0HkClYh6/LPx0kc5sWhfQlsB6jTPHy
-	 SP9rglu9y10CRp92ia0HidwhLZmoYg7KArfQ2gtHahlWqVSrpQMOoNNg5GT+frIhEng==
+	t=1795937966;
+	b=1Neix4O+cEC5CXokfXfshn592L5uShJHe+bKjSN7wOBHZbk6r9kJGyFJMKVUP+qd017X
+	 MoW7jeujeoQbaUKMlRVamRxrDryPtDuoyO30mKeFYcUM+1lHPFV9zx2aLJEuhg7OOkYlO
+	 f/nzYrbm0vufxotDioCqcZKj42lIRvIN3NSVOmWj5y65IKfcPbGtnES9r4DNWeKqcfs3X
+	 UNeJF6Dq0dgZkBsC5HhNWN1j9rJpFnU/0BHjc0rGxc+WVAwSOQoV9aLRMQ6JoyewBgbfB
+	 Gk6hA+uC+HimqWMuMv8xscqg32l7/AAUyOMO/2DDETKludzODtDJI5Q8Ts7hqPVFohQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937966;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=kNTNZBLC1ZG3T6kKzbimLkbsgYWEEV+ZNeyrGc8QOJg=;
-	b=c1hSjLE6qm75aLhXB14j8aAn55n/TTsVqimfu3rMWag7CEvIj0IlAZxylMsjqo2SMVxs
-	 c466khzAXuQocbO4IAMcXXE24/OgQhbs2pu2qWnfZc/KAQTxytO8XXOIt257nEQIf4QjB
-	 kcPgJUkTiyVXRPVMLgFeMPVIr23I+1kLM4B8rPmDEjJIKBHegqzhwh9AO9xJEcPmXjVGg
-	 4fnRoJRxGK+fKGLD1314C3ihuYu8TJiHUWUiaWWpZY2jhpRGbUgVGQtk1xModLqk5vzZh
-	 /nN8ew/DGjM2tYuZ6GwUBkC+ia19AKuCMgG7Tc8m5VYjePMMcgSDL++T45s121kQJfQ==
+	bh=BuTlUPlFekHjvMIFHJ5w36ZZxAzMmSuQ1fXkXyWe/gI=;
+	b=NziOEuxNGqMyeKiL9p4KLL++rk2MIiUpDefnTUIw3756pQca6/aYYb8CL8wRqBNhUWax
+	 mfCrRAA0/OZScYdRf3SoYpFJtvvdETo4KdRbaSl0NFBLIbcd3BsPdi7Fj1Y6u620YdPJH
+	 Ufcz8Hv3wCC2yMR3poHnpSdje42m4u0jPSwbxvWIj3jyBbJt80z+MNoEPzFs9dvkDIHwm
+	 48sXqMCApgVDTVfjgTtXtSUiR2jc0At6OXYc23yqU00BVOUZ0Xbtm9wqaKGsQYAP5M7WM
+	 T6adU8sJrwtim/WYObrUftlSxvKhFGrqCyTF0p9J9g5LERaCImxOndI71z7eq89wW8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoUd8Aue;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YoGPERP/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B65C606A335;
-	Sun, 29 Nov 2026 07:39:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 617CA606A339;
+	Sun, 29 Nov 2026 07:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoUd8Aue
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0E51F00925;
-	Sun, 29 Nov 2026 07:39:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YoGPERP/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08E21F000C1;
+	Sun, 29 Nov 2026 07:39:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937969;
-	bh=kNTNZBLC1ZG3T6kKzbimLkbsgYWEEV+ZNeyrGc8QOJg=;
+	s=k20260515; t=1795937966;
+	bh=BuTlUPlFekHjvMIFHJ5w36ZZxAzMmSuQ1fXkXyWe/gI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eoUd8AuelP5dqp6LrQ9DeETNcZwg6PCl/bERsF5opdnkQyUGKZnbd+mN/OZFd3Y4n
-	 3pzI5tAKvuu2bclZAwXwBI1DCupQsz110XgNJazDxPe7+gzW+JPvJc6LxH/SUncJGp
-	 0HmXrA4l8ckC2oofSa7MvNwlv6IXgpkAitvQ8AiIDVL5Z91cwIEy/5O0Ta7CzKgUBB
-	 rqbYa1OJmh8fHuFwcU2TpqQ5rVQU6PiRgSJuMWwmWLzGYccbRAhpJ1Wiy/94t5j9Kq
-	 jb4yPRtvbqPgkSxoA7S07U1Lhj8yqi9luN4nlewo/mhAW8KYirEfNQdrqH5lETZGcX
-	 zaj6gcWbyLPaA==
-Subject: Re: [PATCH net-next v13 5/6] net: wwan: t9xx: Add FSM thread
+	b=YoGPERP/36eImCBN2GJGFNimqPaMVPCp3KpbELfxspSTReNFXVBuQK1NyfVB7nLus
+	 eVCbWsv/Wy1C6svkYljo0BppP8UPRUA3Ju7BK9qND1aC4mLb2oEE+fy2u8ee/o77zZ
+	 t1B38dY9uM1G3u1PpFJhRZBDFtYdhaF+ol/+n87/4fE+5M9CwOMSbRJeWB56OOng32
+	 fXiVmwMsXHoZ2GqgvzOfu2+g02RGXANN459nUaGW5BXTe4dBOCqAXEBKBn3Q+NWLTy
+	 6Dc/u7DAH4cBdzHwruCQyF8hUj4BgOM3FkxfQqICURMU35G6qWT6Cyrho7J/8MPp4n
+	 El0MQKxmccrjw==
+Subject:
+ Re: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA interface
 From: netdev-bot+sashiko@kernel.org
 To: jackbb_wu@compal.com
 Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
@@ -52,11 +53,11 @@ Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
  edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-doc@vger.kernel.org
-Date: Sun, 29 Nov 2026 07:39:28 +0000
-Message-ID: <179593796811.3146.4950323951333239906@kernel.org>
-In-Reply-To: <20261125-t9xx_driver_v1-v13-5-92d9be5fb51e@compal.com>
-References: <20261125-t9xx_driver_v1-v13-5-92d9be5fb51e@compal.com>
-X-sashiko-severity: Low
+Date: Sun, 29 Nov 2026 07:39:24 +0000
+Message-ID: <179593796434.3146.14992460300155341559@kernel.org>
+In-Reply-To: <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>
+References: <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -69,246 +70,186 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The commit message contradicts what mtk_fsm_startup_act()
-  (drivers/net/wwan/t9xx/mtk_fsm.c) does before READY.
-- [Low] mtk_cldma_dev_exit() (drivers/net/wwan/t9xx/pcie/mtk_cldma.c)
-  deliberately calls dma_pool_destroy(drv_info->gpd_dma_pool) while the…
-- [Low] mtk_fsm_early_bootup_handler() (drivers/net/wwan/t9xx/mtk_fsm.c)
-  only skips a notification when the whole 32-bit device-state word is…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The CLDMA queue code reads and writes registers in a power
+  domain that, per the driver's own comments (mtk_cldma_hw_recovery()…
+- [Low] The commit message leaves out two hardware-facing decisions made
+  in this patch.
 
 --
 
-net: wwan: t9xx: Add FSM thread
+net: wwan: t9xx: Add control DMA interface
 
-This adds an FSM kthread to the t9xx WWAN driver. The thread sequences
-device and OS events, runs the HS1/HS2/HS3 runtime feature handshake for
-MD and SAP, and notifies the port manager and transport layer of each
-state change. CLDMA bring-up and teardown now follow FSM transitions, and
-the patch also adds a queue error recovery worker and a quiesce step on
-teardown.
-
-> diff --git a/drivers/net/wwan/t9xx/mtk_fsm.c b/drivers/net/wwan/t9xx/mtk_fsm.c
-> new file mode 100644
-> index 0000000000000..bdb4ac75cc039
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/mtk_fsm.c
-> @@ -0,0 +1,1011 @@
-
-[ ... ]
-
-> +static void mtk_fsm_idle_evt_handler(struct mtk_md_dev *mdev,
-> +				     u32 dev_state, struct mtk_md_fsm *fsm)
-> +{
-> +	u32 dev_cfg = dev_state >> DEVICE_CFG_SHIFT & DEVICE_CFG_REGION_MASK;
-> +	int hs_id;
-> +
-> +	if (dev_cfg == DEV_CFG_MD_ONLY)
-> +		WRITE_ONCE(fsm->hs_done_flag, FSM_F_MD_HS_START | FSM_F_MD_HS2_DONE);
-> +	else
-> +		WRITE_ONCE(fsm->hs_done_flag, FSM_HS_START_MASK | FSM_HS2_DONE_MASK);
-> +
-> +	if (mtk_fsm_evt_submit(mdev, FSM_EVT_STARTUP, FSM_F_DFLT,
-> +			       NULL, 0))
-> +		dev_err(mdev->dev, "Failed to submit STARTUP evt\n");
-> +
-
-[ ... ]
-
-> +	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++)
-> +		mtk_fsm_unmask_ext_evt(fsm, fsm->hs_info[hs_id].mhccif_ch);
-> +}
-> +
-> +static void mtk_fsm_early_bootup_handler(u32 status, void *__fsm)
-> +{
-
-[ ... ]
-
-> +	if (dev_state == fsm->last_dev_state)
-> +		goto exit;
-> +
-> +	if (dev_stage == DEV_STAGE_IDLE)
-> +		mtk_fsm_idle_evt_handler(mdev, dev_state, fsm);
-> +
-> +	fsm->last_dev_state = dev_state;
-
-[Severity: Low]
-Can the IDLE work run more than once per boot? The duplicate check
-compares the whole 32-bit state word. The call to
-mtk_fsm_idle_evt_handler() depends only on the stage nibble.
-
-Suppose firmware changes some other bit of REG_PCIE_DEBUG_DUMMY_7 (for
-example the dev_cfg field at bits 24-25) while the stage stays
-DEV_STAGE_IDLE, and raises BOOT_FLOW_SYNC again. Then
-mtk_fsm_idle_evt_handler() runs a second time and:
-
-- rewrites fsm->hs_done_flag in the middle of a handshake.
-  mtk_fsm_startup_act() re-reads that flag to decide READY, so a switch
-  from MD-only to full would leave READY waiting for a SAP handshake that
-  never comes.
-- queues another bare STARTUP, which is refused with -EPROTO once the FSM
-  is READY.
-- unmasks both HS notify channels that mtk_fsm_hs1_handler() masked
-  "until the device boots again".
-
-mtk_mhccif_isr_work() only acks unmasked status bits:
-
-    stat &= ~mask;
-    if (stat)
-        mtk_pci_ack_ext_evt_hw(mdev, stat);
-
-Could a notify that latched while the channel was masked then be
-delivered after the unmask? In BOOTUP that would restart that side's
-handshake and clear its HS2_DONE bit.
-
-This depends on firmware behaviour I can't check from the tree, and the
-comment says the device notifies once per boot stage. Would it make sense
-to record that the IDLE work has already run for this boot?
-
-[ ... ]
-
-> +static int mtk_fsm_startup_act(struct mtk_md_fsm *fsm, struct mtk_fsm_evt *event)
-> +{
-
-[ ... ]
-
-> +	/* The device signals its own reboot with a separate reset interrupt;
-> +	 * a handshake event outside ON/BOOTUP is not a restart request and is
-> +	 * refused.
-> +	 */
-> +	if (fsm->state != FSM_STATE_ON && fsm->state != FSM_STATE_BOOTUP) {
-> +		ret = -EPROTO;
-> +		goto free_skb;
-> +	}
-
-[ ... ]
-
-> +	if (event->fsm_flag & FSM_HS_START_MASK) {
-> +		/* An HS1 that raced ahead of the bare STARTUP must both
-> +		 * switch ON to BOOTUP and run the handshake below; returning
-> +		 * after the switch would consume the only trigger.
-> +		 * A side that sends HS1 again before READY has booted again:
-> +		 * its earlier HS2 no longer counts.
-> +		 */
-> +		fsm->fsm_flag &= ~hs_info->fsm_flag_hs2;
-> +		mtk_fsm_switch_state(fsm, to_state, event);
-> +
-> +		ret = mtk_fsm_ctrl_ch_start(fsm, hs_info, O_NONBLOCK);
-> +		if (!ret)
-> +			ret = mtk_fsm_send_hs1_msg(hs_info);
-> +		if (ret)
-> +			goto hs_err;
-
-[Severity: Low]
-Does this match the commit message? It says:
-
-    The device sends HS1 once per boot and does not retry a failed
-    handshake; it starts again only after a modem reset, which removal
-    performs. A modem that reboots on its own announces it with a
-    separate reset interrupt, and recovery is driven from that interrupt,
-    not from the new handshake.
-
-Here, a second HS1 that arrives while the FSM is in BOOTUP is treated as
-a device reboot. That side's HS2_DONE bit is cleared, the FSM re-enters
-BOOTUP, and the whole handshake runs again. That looks like recovery
-driven from the new handshake.
-
-The path would be mtk_fsm_early_bootup_handler()->
-mtk_fsm_idle_evt_handler(), which unmasks the HS channels on the new
-IDLE. mtk_fsm_hs1_handler() then submits STARTUP with the HS_START flag.
-
-The re-run also seems to reuse host-side state from the previous boot.
-mtk_fsm_ctrl_ch_start() skips the open because hs_info->ctrl_port is
-still set:
-
-    if (!hs_info->ctrl_port) {
-        hs_info->ctrl_port = mtk_port_internal_open(...);
-
-mtk_cldma_dev_init() also returns early for the existing instance:
-
-    if (cd->cldma_drv_info[hif_id])
-        return 0;
-
-The control port's enable resets tx_seq/rx_seq, but mtk_cldma_open()
-returns -EBUSY because the queues still exist. Recovery would then rely
-on mtk_cldma_start_xfer() reading a zero TX start address and calling
-mtk_cldma_hw_recovery().
-
-Is this pre-READY restart path intended? If so, could the commit message
-describe it, and how the CLDMA queues are expected to recover?
-
-[ ... ]
+This commit adds the CLDMA control-plane DMA driver. It covers the GPD
+rings for TX and RX, queue start/stop/reset handling and a TRB service
+thread. It also adds mtk_pci_dev_init()/mtk_pci_dev_exit() hooks in probe
+and remove so the transport context is attached to the control plane.
 
 > diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> index d1472b6759746..aa72d7b46d031 100644
-> --- a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
+> new file mode 100644
+> index 0000000000000..d1472b6759746
+> --- /dev/null
 > +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
 
 [ ... ]
 
-> @@ -788,9 +1025,110 @@ static int mtk_cldma_hw_recovery(struct cldma_drv_info *drv_info, u32 qno)
-
-[ ... ]
-
-> +static int mtk_cldma_dev_exit(struct cldma_dev *cd, int hif_id)
+> +/* A TX start address reads zero after the device has switched the block's
+> + * power domain off.  That clears the configuration and the start addresses
+> + * of all its TX queues together and stops them, so every queue is re-armed,
+> + * as after a reset.
+> + */
+> +static int mtk_cldma_hw_recovery(struct cldma_drv_info *drv_info, u32 qno)
 > +{
+> +	u64 val;
+> +
+> +	dev_err(drv_info->mdev->dev,
+> +		"CLDMA%d lost its queue state, re-initializing\n",
+> +		drv_info->hw_id);
+> +
+> +	mtk_cldma_rearm_queues(drv_info);
+> +
+> +	val = mtk_cldma_get_tx_start_addr(drv_info, qno);
+> +	if (!val || val == U64_MAX)
+> +		return -EIO;
+> +
+> +	return 0;
+> +}
+> +
+> +static int mtk_cldma_start_xfer(struct cldma_drv_info *drv_info, u32 qno)
+> +{
+> +	struct txq *txq;
+> +	int ret = 0;
+> +	u64 val;
+> +
+> +	txq = drv_info->txq[qno];
+> +
+> +	/* a reset in another queue's teardown must not land between the
+> +	 * address check and the kick
+> +	 */
+> +	mutex_lock(&drv_info->rearm_lock);
+> +	val = mtk_cldma_get_tx_start_addr(drv_info, qno);
+> +	if (unlikely(val == U64_MAX)) {
+> +		ret = -EIO;
+> +		goto out;
+> +	}
+> +
+> +	if (unlikely(!val)) {
+> +		ret = mtk_cldma_hw_recovery(drv_info, qno);
+> +		if (ret)
+> +			goto out;
+> +	}
+> +
+> +	/* Hold ring_lock across programming and kicking the queue so the
+> +	 * start address given to the device is the one free_idx still
+> +	 * names; tx_done_work advances free_idx under the same lock.
+> +	 */
+> +	spin_lock(&txq->ring_lock);
+> +	if (unlikely(!READ_ONCE(txq->tx_started))) {
+> +		mtk_cldma_setup_start_addr(drv_info, DIR_TX, qno,
+> +					   txq->req_pool[mtk_cldma_tx_start_idx(txq)].gpd_dma_addr);
+> +		mtk_cldma_start_queue(drv_info, DIR_TX, qno);
+> +		WRITE_ONCE(txq->tx_started, true);
+> +	} else {
+> +		mtk_cldma_resume_queue(drv_info, DIR_TX, qno);
+> +	}
+> +	spin_unlock(&txq->ring_lock);
+
+[Severity: Medium]
+
+The comments in mtk_cldma_hw_recovery() and mtk_cldma_drv_init() say the
+device can switch the CLDMA block's power domain off by itself. Is
+anything holding the domain on for this sequence?
+
+mtk_cldma_start_xfer()
+    mtk_cldma_get_tx_start_addr()      <- reads a non-zero address
+    [device gates the power domain here]
+    mtk_cldma_resume_queue() / mtk_cldma_start_queue()   <- write lost
+
+rearm_lock and ring_lock only serialize the host side. As far as I can
+tell, nothing stops the device from gating the domain between the address
+check and the doorbell write.
+
+If the write is lost, the descriptor stays at HWO=1, no XFER_DONE comes
+in and tx_done_work never runs. The queue then seems to stay stuck until
+a later TX submission reads the zero start address and recovers. In a
+request/response control exchange that is waiting for the reply to the
+stuck message, that later submission may never happen.
+
+The same applies if the domain is still off when mtk_cldma_hw_recovery()
+runs. The register rewrites in mtk_cldma_rearm_queues() would be lost and
+the read-back would be zero. The TX then fails with -EIO and gets flushed,
+and the device is never woken.
+
+I couldn't find a device sleep lock, a wake handshake or any pm_runtime
+use in the t9xx tree, including in the later patches of the series. For
+comparison, the t7xx CLDMA send path calls t7xx_pci_disable_sleep() and
+waits for t7xx_pci_sleep_disable_complete() before it touches CLDMA
+registers. Does this driver need a similar handshake?
+
+> +out:
+> +	mutex_unlock(&drv_info->rearm_lock);
+> +	return ret;
+> +}
 
 [ ... ]
 
-> +	/* Best-effort: reset the IP so it drops its queue state before the
-> +	 * descriptor memory goes away.  Not guaranteed to stop the engine,
-> +	 * hence ring_leaked.
-> +	 */
-> +	mtk_cldma_drv_reset(drv_info);
-> +	/* A handler retired by the quiesce may have unmasked the vector on
-> +	 * its way out, and nothing handles it any more: leave it masked.
-> +	 */
-> +	mtk_pci_mask_irq(mdev, drv_info->pci_ext_irq_id);
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
+> new file mode 100644
+> index 0000000000000..6693528dd2300
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma_drv.c
+
+[ ... ]
+
+> +	/* enable interrupt to PCIe */
+> +	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_int_mask, 0);
 > +
-> +	if (drv_info->ring_leaked)
-> +		dev_err(mdev->dev, "CLDMA%d rings leaked\n", drv_info->hw_id);
-> +	/* The leaked rings keep the pool busy: it keeps its pages and only its
-> +	 * bookkeeping is freed.  Not destroying it would leak the same pages
-> +	 * and the pool.
+> +	/* Bit 0 is ILLEGAL_MEMORY_CHECK_DISABLE.  The check only flags a zero
+> +	 * GPD/BD/data pointer, through an L3 interrupt this driver does not
+> +	 * service; a stale non-zero address is not covered.  It is off because
+> +	 * the TX start addresses read zero after the device has switched the
+> +	 * block's power domain off, and a TX submission that reads one
+> +	 * re-initializes instead.
 > +	 */
-> +	dma_pool_destroy(drv_info->gpd_dma_pool);
+> +	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_ul_dummy_0, 1);
+> +	mtk_pci_write32(mdev, base + hw_regs->reg_cldma_so_dummy_0, 1);
+> +}
 
 [Severity: Low]
-Is it safe to call dma_pool_destroy() here while the pool still has
-blocks handed out? When mtk_cldma_txq_free() or mtk_cldma_rxq_free() hits
-a stop timeout, it sets ring_leaked and returns without calling
-dma_pool_free() on the ring's GPDs. The device may still be walking those
-descriptors.
 
-The documented contract in mm/dmapool.c says:
+This isn't a bug, but the commit message doesn't mention that these writes
+turn ILLEGAL_MEMORY_CHECK off for both TX and RX. With the check off, the
+engine no longer flags a zero GPD/BD/data pointer.
 
-    * Caller guarantees that no more memory from the pool is in use,
-    * and that nothing will try to use the pool after this call.
+The commit message also doesn't mention that any TX kick can
+re-initialize the whole instance:
 
-The comment here, and the commit message ("dma_pool_destroy() does not
-free the pages of a pool that still has blocks outstanding"), rely on the
-current implementation skipping dma_free_coherent() when pool->nr_active
-is non-zero. That looks like defensive handling of caller bugs rather
-than an API guarantee.
+mtk_cldma_start_xfer()
+    if (unlikely(!val))
+        mtk_cldma_hw_recovery()
+            mtk_cldma_rearm_queues()
+                mtk_cldma_drv_init()
+                reprograms every published TX queue
+                sets need_restart on every RX queue
 
-This path also:
+The only reset behaviour the changelog describes is the escalation when a
+queue stop times out:
 
-- prints the "dma_pool_destroy ... busy" error on every such teardown.
-- leaks every page of the pool, not only the leaked rings.
-- with CONFIG_DMA_API_DEBUG, reports pending allocations at unbind.
+  A queue that does not stop within the poll escalates to a reset of
+  its CLDMA instance, which also cuts the instance's other queues.
 
-If dmapool ever frees pages on a busy destroy, the device could DMA into
-freed coherent memory.
-
-Would it be better to skip dma_pool_destroy() and leave the pool allocated
-together with the rings when ring_leaked is set?
-
-[ ... ]
+Could both of these changes be described in the commit message? None of
+the later patches in the series describe them either.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125-t9xx_driver_v1-v13-0-92d9be5fb51e%40compal.com
