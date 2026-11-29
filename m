@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795927820;
-	b=D0jKC2Ir2rwLohTkteRAtsJDMfG+b8enBb6ZpqlosLWoYNPQ0XuuoI5cdOjmnsVK6/nH
-	 TxS6/RTu5YtmrNKZsElzkWSRy2QgAtEW/qktdBrXc23cji6Ad/4z3Jbzdj5LCvFHvH7Iz
-	 OvtAivdwAI4J+PCps+EFEwcZk3M0xISvENCr7k2LHMO+zDnIuVoezcUWITxPLxjG15CPH
-	 tpWUGCuyJuW36dV8MXczMvCQ716ejH7Ma1sn2VMyy0RA5evrielazXJSyUDsIDnhd6XYz
-	 yaCh+9fujjJyNlPSVrR1owSqreEup4m6WyXdkEQ6ij5bvu3oQZPU+5qn3iHNJrR+iMw==
+	t=1795928053;
+	b=PrEv3n2VfEwzIZu0A6IGUrMU1IUXTxdn1dGlktX6E0HoOElP0HugosWVfXRPT6RApbkp
+	 Bgl+0gm032z0aa3ENWAP/9ZarstvAiLvzLfkAM07sxPlpFBY+/FZa1sImP2Eek+N0qMfY
+	 bOfeFNBycHNBQGWE2Co0Janv9P+n0YzGSSrOShubKvKv6/pYCOcGpJe1UR9k/aV6BaJvE
+	 Vg1RWbIyaWMw22ZMYL+KaiqDVhPjbz1w1CT9VGcRt/o1AVnQ7z1w/EZuGW28cp9bXGIeV
+	 e+WLTkjyT/aWJe2ZRPUV4SOAF5UgWpfYQ+jj2hIwSX6JFK6VUxC+VVJ0YgbcP3d1Jew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795927820;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/I7QzYaCpA385xuTDbtpL/bnc6KWg6F4TZr4h0xzsHs=;
-	b=qsF7NVR/y4WandgTvfiFMf1Lft+vqhuXDJvoT2sU4O+pr2r590G0ZSuk0+DX81s8hpHJ
-	 jFC4xhPF2K0GO0VKCLKhy3IlNQ82u0u6PI+YuKKkb4tZG8HPLVAQx7bxOn4wl+s9h0rCI
-	 AXm2SZ3G/hnboSy2F2yqeSc6ztzztavEKuJ2nOFXJscN7Sr0IMK2yZqSKg3hrRQUga1Er
-	 cldTEsL7dNj8z7iEWGDpfqUwfh5MKmBnMNn1m1CqOGCKifgfqpHQRPLGwpgaYIeOrMdZs
-	 rC6D50u+D0LTRpi+04JfYwbEtg1x8qrS2PrZ1+b9EFC9N04/mUIngBBf1AD5jyKjAhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928053;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BtleunbLOZkJceP7xR12iGexmaMyyDwRyihDJ7ZE9h0=;
+	b=vSdzUwBXMZJsnurMxizMtBPlBsOsQsyD3lkkiyq1AjciICeZzUpiRnr+S+/pQvbbPpLL
+	 M9QgfJAO8zi0pAdxugJMMHN2ye0UK+G+Pwp/a43Cw+sJxib6hsGfdwo6UNV5f42bHYier
+	 Jdcakk6q8h/0XiIvpfNsLDHRM9+TKeNkKhZhR6nLNyWazCq3/ExcwGP1KG2Ln6Qr/Kyvc
+	 +l5XhV7wTam9JnS0jqE3cvXmXo4MDq4r1trMEs9lq2D87bsB231ee7MiNo7+LqbLvQcDc
+	 Gb+pCSeuU7xWthJyaqnmc339SuZPO06Wvt7o1tEbiXFzPtVsqUgFQs3BAlCJoUD25Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b="Yu/k6ASs";
-	arc=none smtp.remote-ip=74.125.82.99
-Received: from mail-dl1-f99.google.com (mail-dl1-f99.google.com [74.125.82.99])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jzn6OOZO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC7C606A326
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 04:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC7C606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E089606A31C;
+	Sun, 29 Nov 2026 04:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=Yu/k6ASs
-Received: by mail-dl1-f99.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so163171c88.1
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 20:50:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1795927819; x=1796532619; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/I7QzYaCpA385xuTDbtpL/bnc6KWg6F4TZr4h0xzsHs=;
-        b=Yu/k6ASs82VbJs8rKoMo4JqbA5aC3STAAOXqPQB48dPheio6qUxh2Onb2r5RhQ8hED
-         zcxONhQLBBZPNef5cr8cWsbKhU7EM3BQGNxhNhwD3wzGVw1hjIq49+oker66F53F0Ao0
-         jy/m2rs5ftHH9yGGvH0b7cxcSjwqODK/F3SHOhQGvQ29HCcjfgg6jIFNy3AiDU1B80TV
-         E1mu8TGnPbaZvuQyMkutLCoiBSniqEHr6+c7ZijHuzdK25tV3HJX9SlJOnKSbj4jWSZ8
-         5fga17/IdlgrKcSNG4wLYi1PJ1TA5c0VclIiyGd814G48tFK65aADDPexsDE3n1hezfK
-         zQWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795927819; x=1796532619;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/I7QzYaCpA385xuTDbtpL/bnc6KWg6F4TZr4h0xzsHs=;
-        b=l/F4GhyLyGHsaUSqFdrMGK4ADGI4PXLyNfjy1T/IF+sDd6Y0WyGRXuFWdsh2WiyGFc
-         4C/Au6hddXIY4n+opW3F2qLx/J89Xus+mR7xbDxc5VuNyql107OXDcEpX1ltUmYFNLIn
-         VPRwiegUS95zrxqox6Pg4zq3mAnq3AWJBDL4Y96PEZTfp6w2MBK4Uub+u0xgIHtUcKhL
-         aMvjBDCM+Rz03IlCIXxk9nzrYR8Dl13fBRPsLhtffmPz5sEosqcg/ZrhHft3soTpA/Q+
-         h7pEHaIj8Tp9IY9YRp/L2oK14oskOUE+91i5wZU+xZ7MtIEUsfCovTOTtoq9EwwjRn2A
-         R9wA==
-X-Forwarded-Encrypted: i=1; AL+hErGFUKgfC0vb7NviCOJKZ5HahvM3baxeqqY+OKeaEDiwrXlHu8hwvvf7CL8X1u8QMzrygVnRS0I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WJbWGDU7fHjLIGs6v25yLy1u1+jABcNf6/u6lJ7jO0DZpmdcC
-	wQgHIK34BrbJog+R1i64dvJwyE8zz6F6wqjKExSRfKx5G2akS3dxbmtK76BsqOO/+MIMULacLJ0
-	MjHWuQGYg8wiNumW6NqStpk1PQhzm16Km3n6OJ1leGSpwcVbA5ayy
-X-Gm-Gg: AZFdTZfHbD6TJcOmEAjN4PZ8DJ9zPxFX4e/zywmvs9Lh55e8lsfVSNhcA0TrMLfW4OL
-	tMx3SlY8dTDtfJ0OXun5K2hafl0tx6BLnYIrvsdXu/o4RWKCRzjrlWIRX/ZMZpZyzxcVQHsEdde
-	qVHRnHGFxS6W4qUwj7w9UpkABQGMKSvkNA4WYmPByUfoR1EAGy44dRalSMs+hpx6RBOzT+gJtZX
-	8G45UsoFodR/ONJYXp0Ek1QY6FVBf6CEZ4tRap5LMs5uM+tEz9uv8/tOWCmwZoD97OaqrthtcBi
-	Lel0baiW6rPex/yuKBXU2tB8CcIf9cWvIb1d2ya/NOZMzVgSXPrWu4uo7jYUa2kCIjX6nkb9WOt
-	TeHvBxyRpVwqbdnyOgSB7ims2a14=
-X-Received: by 2002:a05:7300:1c1b:b0:386:9d31:2d18 with SMTP id 5a478bee46e88-3869d313208mr22607965eec.0.1795927819364;
-        Sat, 28 Nov 2026 20:50:19 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38566dd1e87sm4856399eec.11.2026.11.28.20.50.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 20:50:19 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Christian Hopps <chopps@labn.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH ipsec 3/3] xfrm: iptfs: keep outer packets within pkt_size
-Date: Sat, 28 Nov 2026 21:50:11 -0700
-Message-ID: <d72476bc-56b1-4d0a-8e1b-e21107a51564@mid.andrii.net>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <8cfaaaca-0668-485f-bc87-f9fde6c4b25d@mid.andrii.net>
-References: <8cfaaaca-0668-485f-bc87-f9fde6c4b25d@mid.andrii.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jzn6OOZO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D091F000C1;
+	Sun, 29 Nov 2026 04:54:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795928053;
+	bh=BtleunbLOZkJceP7xR12iGexmaMyyDwRyihDJ7ZE9h0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Jzn6OOZO7WKY/GwN9DU733YkHiGL/T2gKXQhzGYQvTI+S8uTyTxKHWDbMs0rV4wCM
+	 cErclgG82sAsqO3s3INQZrnEpQ5QwhEJDqI+JemS5BKd+LXOPRBTsYJNvRXaWghBrt
+	 KCVbpt3LIpF0h7MVz1PvRwW+Pyz3WUvrqmsA0Av/vvhMvmiSfA3hURfva15f9dvrYp
+	 2B1rZvzvjpiiEVEZO1BZwk7/LDPoi/vWKU25yzzFFcVUbTqOJ00aojCgEV9qxb3DcD
+	 MLuGUoh6Xn7m3w8d9Iv12WPnhD38Mn6cBJm8w0Gro8Hewb2ARa2ZfVzJxMJOH/M7dw
+	 ZW79dQudEacFw==
+Subject: Re: [PATCH wireless v2] wifi: mac80211: do not copy the mesh RSN IE
+ twice into the beacon
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Sun, 29 Nov 2026 04:54:12 +0000
+Message-ID: <179592805216.3146.5975241126695201853@kernel.org>
+In-Reply-To: <20261125043805.883952-1-piyus@iiitd.ac.in>
+References: <20261125043805.883952-1-piyus@iiitd.ac.in>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,94 +63,121 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-XFRMA_IPTFS_PKT_SIZE is the size of the outer packet, but
-iptfs_user_init() turns it into a data budget by taking away only
-header_len, not ESP's padding, trailer and ICV. Full outer packets are
-therefore larger than pkt_size, 1020 bytes for 1000 with AES-GCM, and
-on a path that pkt_size was set to fit, for example one that filters
-ICMP, they are dropped without a trace. The budget is also kept when
-the SA is migrated to another family or encapsulation, which changes
-header_len: moving it to IPv6 adds another 20 bytes.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Drop payload_mtu, convert pkt_size with __iptfs_get_inner_mtu() each
-time it is used, and refuse a pkt_size that leaves no room for data.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Made with an AI coding assistant, reviewed by the submitter.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 4b3faf610cc6 ("xfrm: iptfs: add new iptfs xfrm mode impl")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
----
-Found by an AI code review agent.
-Validated in KVM guests on unmodified ipsec master, without kernel
-changes: with AES-GCM and a pkt_size of 1000, none of 200 forwarded
-datagrams crossed a router whose next link has an MTU of 1000 and
-which sends no ICMP errors, and a pkt_size of 50 was accepted.
-Tested: with this patch all 200 cross and a pkt_size of 50 is refused.
-The migration case was tested with a KUnit case of my own, not posted.
-Not tested: hardware ESP offload, the existing net selftests.
+- [High] The fix is incomplete.
 
- net/xfrm/xfrm_iptfs.c | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+--
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index bd4d445428d6c..49b761d0a6be1 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -133,7 +133,6 @@ struct skb_wseq {
-  * @init_delay_ns: nanoseconds to wait to send initial IPTFS packet.
-  * @iptfs_timer: output timer.
-  * @iptfs_settime: time the output timer was set.
-- * @payload_mtu: max payload size.
-  * @w_seq_set: true after first seq received.
-  * @w_wantseq: waiting for this seq number as next to process (in order).
-  * @w_saved: the saved buf array (reorder window).
-@@ -158,7 +157,6 @@ struct xfrm_iptfs_data {
- 	u64 init_delay_ns;	    /* nanoseconds */
- 	struct hrtimer iptfs_timer; /* output timer */
- 	time64_t iptfs_settime;	    /* time timer was set */
--	u32 payload_mtu;	    /* max payload size */
- 
- 	/* Tunnel input reordering */
- 	bool w_seq_set;		  /* true after first seq received */
-@@ -1804,11 +1802,13 @@ static int iptfs_get_cur_pmtu(struct xfrm_state *x, struct xfrm_iptfs_data *xtfs
- 			      struct sk_buff *skb)
- {
- 	struct xfrm_dst *xdst = (struct xfrm_dst *)skb_dst(skb);
--	u32 payload_mtu = xtfs->payload_mtu;
- 	u32 pmtu = __iptfs_get_inner_mtu(x, xdst->child_mtu_cached);
- 
--	if (payload_mtu && payload_mtu < pmtu)
--		pmtu = payload_mtu;
-+	/* Converted here rather than once, as migration can change
-+	 * header_len.
-+	 */
-+	if (xtfs->cfg.pkt_size)
-+		pmtu = min(pmtu, __iptfs_get_inner_mtu(x, xtfs->cfg.pkt_size));
- 
- 	return pmtu;
- }
-@@ -2574,13 +2574,12 @@ static int iptfs_user_init(struct net *net, struct xfrm_state *x,
- 	}
- 	if (attrs[XFRMA_IPTFS_PKT_SIZE]) {
- 		xc->pkt_size = nla_get_u32(attrs[XFRMA_IPTFS_PKT_SIZE]);
--		if (!xc->pkt_size) {
--			xtfs->payload_mtu = 0;
--		} else if (xc->pkt_size > x->props.header_len) {
--			xtfs->payload_mtu = xc->pkt_size - x->props.header_len;
--		} else {
-+		/* pkt_size is the whole outer packet, ESP padding, trailer
-+		 * and ICV included; iptfs_get_cur_pmtu() converts it.
-+		 */
-+		if (xc->pkt_size && !__iptfs_get_inner_mtu(x, xc->pkt_size)) {
- 			NL_SET_ERR_MSG(extack,
--				       "Packet size must be 0 or greater than IPTFS/ESP header length");
-+				       "Packet size must be 0 or greater than IPTFS/ESP overhead");
- 			return -EINVAL;
- 		}
- 	}
+wifi: mac80211: do not copy the mesh RSN IE twice into the beacon
+
+This patch makes mesh_add_rsn_ie() search only the part of the mesh IE
+blob that comes before the first vendor element. An RSN element placed
+behind a vendor element is then no longer emitted by both
+mesh_add_rsn_ie() and mesh_add_vendor_ies(). The search bound is clamped
+to ifmsh->ie_len, because ifmsh->ie_len is a u8 that can be truncated
+from the netlink attribute length.
+
+Link: https://lore.kernel.org/all/20261124003526.78471-2-piyus@iiitd.ac.in/
+
+> diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
+> index 8f88141253758..c86be97bc9219 100644
+> --- a/net/mac80211/mesh.c
+> +++ b/net/mac80211/mesh.c
+> @@ -377,14 +377,32 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
+
+[ ... ]
+
+> +	prefix = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
+> +	prefix = min_t(size_t, prefix, ifmsh->ie_len);
+> +
+>  	/* find RSN IE */
+> -	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len);
+> +	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
+
+[Severity: High]
+Do the two helpers still use the same boundary when the split position
+is 256 or more?
+
+mesh_add_vendor_ies() stores the same ieee80211_ie_split_vendor() result
+in a u8:
+
+net/mac80211/mesh.c:mesh_add_vendor_ies() {
+	u8 offset, len;
+	...
+	offset = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
+
+	if (offset < ifmsh->ie_len) {
+		len = ifmsh->ie_len - offset;
+		data = ifmsh->ie + offset;
+		...
+		skb_put_data(skb, data, len);
+	}
+}
+
+As the new comment says, the split can return a value past
+ifmsh->ie_len when ifmsh->ie_len was truncated. Suppose that value is
+256:
+
+  mesh_add_rsn_ie() clamps prefix to ifmsh->ie_len.
+
+  mesh_add_vendor_ies() wraps offset to 0 and copies the whole
+  [0, ie_len) range verbatim.
+
+Here is an example. A JOIN_MESH with a 511-byte NL80211_MESH_SETUP_IE
+leaves ifmsh->ie_len at 255 after copy_mesh_setup(). The blob is laid
+out like this:
+
+  offset 0:   RSN, len 252 (254 bytes)
+  offset 254: non-vendor element, len 0 (2 bytes)
+  offset 256: non-vendor element, len 253 (255 bytes)
+
+The split walk goes 0 -> 254 -> 256 and returns 256. Then:
+
+  mesh_add_rsn_ie() gets prefix = 255, finds the RSN element and emits
+  254 bytes.
+
+  mesh_add_vendor_ies() gets offset = (u8)256 = 0 and emits another 255
+  bytes, which contain the same RSN element.
+
+ieee80211_mesh_build_beacon() reserves ifmsh->ie_len bytes only once in
+tail_len, and then does:
+
+	bcn->tail_len = skb->len;
+	memcpy(bcn->tail, skb->data, bcn->tail_len);
+
+Wouldn't this be the same slab-out-of-bounds write in
+ieee80211_mesh_build_beacon(), even with no vendor element in the blob?
+
+This route also existed before the patch. However, the commit message
+says:
+
+    Search only the part of the blob that comes before the first vendor
+    element, so the two emitters cover disjoint ranges and their combined
+    output fits the budget.
+
+The note below the fold also says:
+
+    This patch is safe without it: the clamp makes the bound no wider than
+    ifmsh->ie_len whatever ifmsh->ie_len happens to be.
+
+The patch is tagged for stable as a standalone fix. A backport of only
+this patch would therefore still leave the overrun in place.
+
+Could the u8 truncation itself be removed instead? One option is to
+reject setup->ie_len > 255 in copy_mesh_setup(). Another is to widen
+ifmsh->ie_len and the offset and len locals in mesh_add_vendor_ies() to
+size_t. Either one would also make the new clamp unnecessary.
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125043805.883952-1-piyus%40iiitd.ac.in
