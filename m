@@ -1,70 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795944611;
-	b=BEeoAdpyGUT+lr77gMzn1hjtPIKIXcGiqIX9x4FJLKaRZHraFTFTaTJqa+j1lnvx3VFV
-	 o/wO/gg0vEBxM1TPB5a+m2YdaoZcrOkTDcCzE7Zsb6cUdIeVL6eDzbrLn+dErjPwhhKem
-	 ce+fWZ9RmAHrNIgTQjyQydVEfFkzcuNe3oA3s3O/EJ69sUeX5avvIHdXpZpqPS0J1quNr
-	 aZCspABPxa/HfKd6OkiV0I6MlvS2t4qmHcAzshIi9E9otGmM5zN/ht3IgYz5IlV8QzeNv
-	 W8uoo7UqCtkxGP+93zRBzDBzkmMJ/Dvi4xmBF7ZRPVEK+EujbyBELqPcKfKcVxpjIuQ==
+	t=1795944895;
+	b=XCXghsu5UyAg1mwlR9K2ln1KpOrwtNTZZ6fbNT4q8/SMAtuuEYAsMn5p4YLw11FPg2TV
+	 E9XFTfyzv3RW3HtSUd1OkhGp40w0KNwPPHLHWruxUM9mHF3zcvfxbwU2e0+uKBlrVPca4
+	 GwqUfQRYgihiL73ywOUOrjeatu/bex84b1Vep8DXDVoocoPfE1+qZQaCVXyfel3DLhUs+
+	 0+E/+Trp5K0P7eiZYsGX5I31eSaMP8AlUBQC/11qoKSqJqZUWXcddErJDnmyutWBGAPUn
+	 EjC0I19DssUCA+yH2t1TCOW4l0dJulXdlMNZSy11h6swhZZDQ0AzSanpLGsOsGwbhtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944611;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=nm07Pwu0YLbQiDDu20sodrgQiiFpwIPDO7rBDqhdwRs=;
-	b=iY9hmwxe6F6AwsYVuqMt1WCibSTLxRQTs9fXl/Kp/0HFHOVkcDunmtUjKwFRuvQYDJ2l
-	 fHfN8bSLcVYDc79AH8oRkdbu4h1pQSUYNfMoQTTk9IwLR1hb3N/BhXEEchoOA2ghKTshW
-	 0E8sx2A7h5wXu9PEnpAUNpLvKi6wS74N+eq324N1ZiXVIEmPuCwujohhKSfNXYOCC4g+a
-	 gmbNDA2Mf678u6iXvexW4qVPP1E3FDrsyy+ilRZp3Unpk0rSmc6LOcBZewBH6rLu7DODx
-	 2PDHog14OsuvSBQf3Mn0RUjMou80yDx2glhw+A28ygWlKDta8wsYmLNEJomvQ817Bsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795944895;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 From:Subject:To:Cc:Content-Language:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=TH817fubGOMXmHAjAgYEFn6zPwts+jlwKoCdY/HhTpM=;
+	b=L9tBJRyClVN4tUeRrJun7nC6RfEqWnH8rodjNJr4KUHJzBFVUzPuh69yYW4CwtCdcztU
+	 zjWSW+ZI/0cbLrPq73CNJOd8KHzrngzNhVYMJcDKnRVSDntIe8rMwFwsy1weRuOuWSBlw
+	 N5UYKFSh4SAi7SRFvRIQKSOKd6rO23XNv6RsQDKX9/WhUiHGWMLNDmnbZUqYUmPmr8Dkg
+	 JEZEcJxfCmhLOj1xgGlyqz1yejQUNYeAzT1gBkvbr5xPlHZoyg3iRE8nr+/EFjb15K8Ao
+	 H6Mx0fPz1z2kkjKQhcD+Zoyc4v3Zlf21V/WpY0knNNC+3ibjUCdrFd8dsoPhB1ztqdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=mmQO0drd;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=KpHIicGm;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=pkQyhhfs;
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6525B606A329;
-	Sun, 29 Nov 2026 09:30:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6525B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4064B606A32F
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 09:34:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4064B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=mmQO0drd;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=KpHIicGm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795944608;
-	bh=OBlCDUKJB834GN9kreaR84lCmGtpmGJg7MLqmZC2N78=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=mmQO0drdqXLyK5QjDRSm7NASumXfwBF74229tae+csT9PwMR0hGmAYaGDtSl1UcFp
-	 72Yu8aloihZaSf7g+xj2ml65X7784eKCy2WebA0Qc+OsLZelc+m6iCLC4wBpf6Iukd
-	 Lur8pvgV7ANCnIbax/iQQcumvZ/0V/LCXaTsvhnFOhXgXci4DBYxX4t//iy/I38fM7
-	 d6uMpQs1fQmeQA0TAnGEZuKWec4G2V+MVar2LQQ53RQFLyPYV6CNI+wfehCtt5C0Dm
-	 KjwvZLgwGfVjYSFhRNwXNkG0oBtauKLh7QSDfzHTfqUJfRCWsY2X2Njgy3TvzrxjPD
-	 ClAzxWa+e40vA==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id D2D2449B65; Sun, 29 Nov 2026 09:30:08 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795944604;
-	bh=OBlCDUKJB834GN9kreaR84lCmGtpmGJg7MLqmZC2N78=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=KpHIicGmyraRtzglboFgJspDvSIVhaI+KqPZeKbx+oDefXAI3/qKxx6p66BTw4VEj
-	 QFXf5O0lFVWgn3WUvlhksJVlyj+EO3h96PR6P+MhJPsJukXghpYel/J5RneeAxzCEU
-	 7nUV64n1cU7I/ksjiya8aoTl9AU4J6lyorD/B3RJRAHn5L2gn3EdnNi9N1gCDGxYj9
-	 OGl12kWMnEh0aqHuqwhPGwcolXrauTYmqwmJ5q4HzvLczy2bx05TpIAnHQSz6ejGI1
-	 oQ06/EGSXrJMWnCmwDMLC3J5cFCUEuwmI3JJ94v/SRpZH09GRPfqXfIW064PvOvmAk
-	 h7PpHAJmBec/Q==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id C8C7E49B58;
-	Sun, 29 Nov 2026 09:30:03 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Sun, 29 Nov 2026 10:29:52 +0100
-Subject: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=pkQyhhfs
+DKIM2-Signature:  i=1; m=1; t=1795944892;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:hHJQoxhcQWM7U549LBHozvpgp7V9
+   vAfsx8Ymk1w8t5yBHh/i/BVcCqOSmVBX8+Pg5qAMFA2bjzNX5GcgZ9GRupo1FYptAR+W5XHrFHc
+   MA0Ii2JRqqaYijKBY3Dy7eUR4Ers+57IbAQY5bKaEOK0LPreDSSDryAo7xXX8wxEu2fs2A60Bpc
+   Q07ug1+okK35FgDrchyFPORAc53nShV78MkX5EluA7KNFwly8tCARbZv1t5S2vnqyv8bvyDBX+r
+   tuVwuDQZD3eU3ClIE0ntOgtf05eaKFvvqos3kxQQS3n+ua6w5Yeo/Xlw9rf4qPwdvMC/mrlwZUW
+   iKzKJdyGvqDfGg==;
+Message-Instance:  m=1;
+ h=sha256:
+   wR5jm9saXhtCdGJqh+GeT7ZIedCegHyAgU8hCHTxZQ8=:
+   Pkjg0q5nzm85eIJwb01GGgJkgjcfOeCrCLba8hIKiv4=,
+  sha512:
+   RDKQv/8mkvF+fKd6YcsUBcc4f1noXslqdpHe0018xKv2jKwVok0o7vXSySCEh5PcUiv48BWk8+iBeqkMnv0LoQ==:
+   IRsJqZQwNF+BEb/n3vfmSmqqHje7Py4lWOI6Svmm5yBuB6UDFKtLoG8T5lXXXJwc9pe5vZqVvLHrXtfDW50EIA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1795944841; x=1796549641; i=markus.elfring@web.de;
+	bh=TH817fubGOMXmHAjAgYEFn6zPwts+jlwKoCdY/HhTpM=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:From:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=pkQyhhfsWy9p0QmH2JYPb5oeGlUPQ7/3/RrkZ4QT43rfO4TRg6QD/S0Iy05o+pEE
+	 IFr44NXXMEmEaImtbvNURnsj/XZw1+3+ALc1w3NSqg7rIRWSKMNBH8lAZGe4+D7B2
+	 6OKo0Y7zEt3M6mTTk0GLj0hdSebYtOlcfJnq32BqlDpJqTlIMKh10ahIcSguEK1uN
+	 keb8k91oYmKV16U0tCvSWasSZUHzIBfaoXFXZUF4aPfVcYmHWiBMqK+WeF3zFa/jx
+	 iPLz8r+qVxlKCOdiXSpXYoLlaUOo/TxPa/mwiweYxNJV9lnK8zLIxZdkcNAi3fg5e
+	 KvLRaEcLMKMg6Hps2g==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1M9Za2-1xd5Th0sPk-006xQi; Sun, 29
+ Nov 2026 10:34:01 +0100
+Message-ID: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
+Date: Sun, 29 Nov 2026 10:33:48 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,331 +79,238 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
-References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
-In-Reply-To: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Richard Cochran <richardcochran@gmail.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>
-X-Mailer: b4 0.14.2
+User-Agent: Mozilla Thunderbird
+From: Markus Elfring <Markus.Elfring@web.de>
+Subject: [PATCH net-next v2] net: ethernet: cortina: Use
+ devm_clk_get_enabled() in gemini_ethernet_port_probe()
+To: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+ Dan Carpenter <error27@gmail.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>,
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, Jakub Kicinski
+ <kuba@kernel.org>, Julia Lawall <julia.lawall@inria.fr>,
+ Linus Walleij <linusw@kernel.org>, =?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?=
+ <mirq-linux@rere.qmqm.pl>, Paolo Abeni <pabeni@redhat.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Fabio Estevam <festevam@gmail.com>, Florian Fainelli <f.fainelli@gmail.com>,
+ Frank Li <Frank.Li@kernel.org>, Tobias Waldvogel <tobias.waldvogel@gmail.com>
+Content-Language: en-GB, de-DE
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:XoHoFvPwaPy+BEoPzoDedmecuE7kRwtCsVBWzAOyBdYPitPwBfZ
+ TIW7EMV0L69UIGmfaGuYS4L2vCDW+sZ8VtRW77yjPA1u4surHJkxATPEaMJ3YUWWaEYN65S
+ iLzZ4yXJqEoFHlxBov1gU9gaE34KfPXglSsIbXf9zWZt84lRx5tDDV6CIsmR0WCQpI+7mbM
+ bs07g9tM+8kNE2Dhm576g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:fFjBBrs6NbQ=;blpJ8ZM/sPu9BKnf9LsDSKWrVbz
+ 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
 
-Adds a module parameter ptp_enable which allows to enable PTP
-support in the module. The default is not to enable PTP as PTP
-is not compatible with segmentation offload on the AX88179A.
+From: Markus Elfring <elfring@users.sourceforge.net>
+Date: Sun, 29 Nov 2026 09:42:18 +0100
 
-Add PTP configuration when the module binds and when the link
-comes up. Add ax88179a_get_ts_info() to show PTP support
-in ethtool.
+Replace the combination of devm_clk_get() and clk_prepare_enable()
+by a devm_clk_get_enabled() call.
+Delete a clk_disable_unprepare() call on an error handling path
+and in the implementation of the function =E2=80=9Cgemini_port_remove=E2=
+=80=9D.
+Drop the label =E2=80=9Cunprepare=E2=80=9D.
 
-Add hooks into the TX and RX path to handle timestamps.
+This issue was detected by using the Coccinelle software.
 
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
----
- drivers/net/usb/ax88179a_devices.c | 149 +++++++++++++++++++++++++++++++++++--
- 1 file changed, 141 insertions(+), 8 deletions(-)
+Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
+=2D--
 
-diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
-index 69095110e70435806a99274c50d79e86016ec9a0..994e749ffaa2b5e2d7c1e1ec362bd55b9c882a86 100644
---- a/drivers/net/usb/ax88179a_devices.c
-+++ b/drivers/net/usb/ax88179a_devices.c
-@@ -4,16 +4,21 @@
- #include <linux/phylink.h>
- #include <linux/if_vlan.h>
- #include "ax88179_lib.h"
-+#include "ax88179a_ptp.h"
- 
- static int ax88179a_reset(struct usbnet *dev);
- 
- #define AX88279_EEPROM_LEN			0x4000
- #define AX88179A_EEPROM_LEN			(32 * 20)
- 
-+static bool ptp_enable;
-+module_param(ptp_enable, bool, 0);
-+MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
-+
- enum ax_bulk_in_speeds {
- 	BULK_IN_SPEED_2G5 = 0,
- 	BULK_IN_SPEED_1G_SS = 1,
--	BULK_IN_SPEED_1G_HS   = 2,
-+	BULK_IN_SPEED_1G_HS = 2,
- 	BULK_IN_SPEED_100_FULL_SS = 3,
- 	BULK_IN_SPEED_100_HALF_SS = 4,
- 	BULK_IN_SPEED_100_FULL_HS = 5,
-@@ -137,6 +142,9 @@ static int ax88179a_suspend(struct usb_interface *intf, pm_message_t message)
- 	int ret;
- 
- 	priv = dev->driver_priv;
-+	if (netif_running(dev->net))
-+		ax88179a_ptp_kill_urbs(dev);
-+
- 	ax88179_set_pm_mode(dev, true);
- 
- 	if (netif_running(dev->net)) {
-@@ -182,6 +190,7 @@ static int ax88179a_suspend(struct usb_interface *intf, pm_message_t message)
+V2:
+* Christophe Jaillet requested to take another development concern
+  better into account.
+
+* A different change description was requested.
+
+* A message recipient selection was extended.
+
+
+ drivers/net/ethernet/cortina/gemini.c | 32 +++++++++------------------
+ 1 file changed, 11 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/=
+cortina/gemini.c
+index 3ed8b1ae0bbc..29d94be68701 100644
+=2D-- a/drivers/net/ethernet/cortina/gemini.c
++++ b/drivers/net/ethernet/cortina/gemini.c
+@@ -2390,7 +2390,7 @@ static void gemini_port_remove(struct gemini_etherne=
+t_port *port)
+ 		phy_disconnect(port->netdev->phydev);
+ 		unregister_netdev(port->netdev);
  	}
- 
- 	ax88179_set_pm_mode(dev, false);
+-	clk_disable_unprepare(port->pclk);
 +
+ 	geth_cleanup_freeq(port->geth);
+ }
+=20
+@@ -2517,25 +2517,19 @@ static int gemini_ethernet_port_probe(struct platf=
+orm_device *pdev)
+ 	port->irq =3D irq;
+=20
+ 	/* Clock the port */
+-	port->pclk =3D devm_clk_get(dev, "PCLK");
+-	if (IS_ERR(port->pclk)) {
+-		dev_err(dev, "no PCLK\n");
+-		return PTR_ERR(port->pclk);
+-	}
+-	ret =3D clk_prepare_enable(port->pclk);
+-	if (ret)
+-		return ret;
++	port->pclk =3D devm_clk_get_enabled(dev, "PCLK");
++	if (IS_ERR(port->pclk))
++		return dev_err_probe(dev, PTR_ERR(port->pclk),
++				     "failed to get and enable a clock\n");
+=20
+ 	/* Maybe there is a nice ethernet address we should use */
+ 	gemini_port_save_mac_addr(port);
+=20
+ 	/* Reset the port */
+ 	port->reset =3D devm_reset_control_get_exclusive(dev, NULL);
+-	if (IS_ERR(port->reset)) {
+-		dev_err(dev, "no reset\n");
+-		ret =3D PTR_ERR(port->reset);
+-		goto unprepare;
+-	}
++	if (IS_ERR(port->reset))
++		return dev_err_probe(dev, PTR_ERR(port->reset), "no reset\n");
++
+ 	reset_control_reset(port->reset);
+ 	usleep_range(100, 500);
+=20
+@@ -2596,24 +2590,20 @@ static int gemini_ethernet_port_probe(struct platf=
+orm_device *pdev)
+ 					port_names[port->id],
+ 					port);
+ 	if (ret)
+-		goto unprepare;
++		return ret;
+=20
+ 	ret =3D gmac_setup_phy(netdev);
+ 	if (ret) {
+ 		netdev_err(netdev,
+ 			   "PHY init failed\n");
+-		goto unprepare;
++		return ret;
+ 	}
+=20
+ 	ret =3D register_netdev(netdev);
+ 	if (ret)
+-		goto unprepare;
++		return ret;
+=20
  	return 0;
+-
+-unprepare:
+-	clk_disable_unprepare(port->pclk);
+-	return ret;
  }
- 
-@@ -213,7 +222,8 @@ static int ax88179a_resume(struct usb_interface *intf)
- 		ax88179_write_cmd(dev, AX88179A_PHY_POWER, 0, 0, 1, &reg8);
- 		msleep(250);
- 	}
--	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
-+	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A,
-+			  ax179_data->ptp ? AX_USB_EP4_EN : 0, 0, NULL);
- 
- 	/* Now, that AX_FW_MODE_179A is enabled, the PHY needs a power-cycle.
- 	 * PHY-power is re-enabled in ax88179a_reset()
-@@ -232,6 +242,11 @@ static int ax88179a_resume(struct usb_interface *intf)
- 
- 	ax88179_set_pm_mode(dev, false);
- 
-+	if (netif_running(dev->net) &&
-+	    ax179_data->chip_version == AX_VERSION_AX88279 && ax179_data->ptp) {
-+		ax179_data->ptp->ptp_read_ts(dev);
-+	}
-+
- 	return usbnet_resume(intf);
- }
- 
-@@ -353,6 +368,42 @@ static int ax88179a_set_eee(struct net_device *net, struct ethtool_keee *edata)
- 	return phylink_ethtool_set_eee(ax179_data->phylink, edata);
- }
- 
-+static int ax88179a_get_ts_info(struct net_device *net,
-+				struct kernel_ethtool_ts_info *info)
-+{
-+	struct ax88179_data *ax179_data = netdev2data(net);
-+
-+	if (!ax179_data->ptp)
-+		return ethtool_op_get_ts_info(net, info);
-+
-+	info->so_timestamping = SOF_TIMESTAMPING_TX_SOFTWARE |
-+				SOF_TIMESTAMPING_RX_SOFTWARE |
-+				SOF_TIMESTAMPING_SOFTWARE |
-+				SOF_TIMESTAMPING_TX_HARDWARE |
-+				SOF_TIMESTAMPING_RX_HARDWARE |
-+				SOF_TIMESTAMPING_RAW_HARDWARE;
-+
-+	info->phc_index = ax179_data->ptp->phc_index;
-+
-+	info->tx_types = BIT(HWTSTAMP_TX_OFF) |
-+			 BIT(HWTSTAMP_TX_ON) |
-+			 BIT(HWTSTAMP_TX_ONESTEP_SYNC) |
-+			 BIT(HWTSTAMP_TX_ONESTEP_P2P);
-+
-+	info->rx_filters = BIT(HWTSTAMP_FILTER_NONE) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V1_L4_EVENT) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V1_L4_SYNC) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L4_EVENT) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L4_SYNC) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L4_DELAY_REQ) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L2_EVENT) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L2_SYNC) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L2_DELAY_REQ);
-+
-+	return 0;
-+}
-+
- static const struct ethtool_ops ax88179a_ethtool_ops = {
- 	.get_drvinfo            = ax88179a_get_drvinfo,
- 	.get_link		= ethtool_op_get_link,
-@@ -370,7 +421,7 @@ static const struct ethtool_ops ax88179a_ethtool_ops = {
- 	.set_link_ksettings	= ax88179a_set_link_ksettings,
- 	.get_pauseparam		= ax88179a_get_pauseparam,
- 	.set_pauseparam		= ax88179a_set_pauseparam,
--	.get_ts_info		= ethtool_op_get_ts_info,
-+	.get_ts_info		= ax88179a_get_ts_info,
- };
- 
- static int ax88179a_vlan_rx_kill_vid(struct net_device *net, __be16 proto, u16 vid)
-@@ -496,7 +547,19 @@ static void ax88179a_mac_config(struct phylink_config *config, unsigned int mode
- static void ax88179a_mac_link_down(struct phylink_config *config,
- 				   unsigned int mode, phy_interface_t interface)
- {
--	/* Nothing to do */
-+	struct usbnet *dev = netdev_priv(to_net_dev(config->dev));
-+	struct ax88179_data *ax179_data = dev->driver_priv;
-+
-+	if (ax179_data->ptp) {
-+		if (ax179_data->chip_version == AX_VERSION_AX88279) {
-+			if (ax179_data->ptp->urb)
-+				usb_kill_urb(ax179_data->ptp->urb);
-+		}
-+		if (ax179_data->ptp && ax179_data->chip_version == AX_VERSION_AX88179A)
-+			cancel_work_sync(&ax179_data->ptp->req_tx_timestamp);
-+
-+		ax179_data->ptp->pps_ctrl(dev, false);
-+	}
- }
- 
- static void ax88179a_mac_link_up(struct phylink_config *config,
-@@ -511,6 +574,9 @@ static void ax88179a_mac_link_up(struct phylink_config *config,
- 	u8 bulk_config_speed = 0;
- 	u16 mode;
- 
-+	if (ax179_data->ptp)
-+		ax179_data->ptp->pps_ctrl(dev, true);
-+
- 	/* Stop RX/TX for link configuration */
- 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
- 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1, 0);
-@@ -606,6 +672,11 @@ static void ax88179a_mac_link_up(struct phylink_config *config,
- 
- 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1,
- 			 AX_MAC_RX_PATH_READY | AX_MAC_TX_PATH_READY);
-+
-+	if (ax179_data->ptp) {
-+		ax179_data->ptp->ptp_config(dev, speed);
-+		ax179_data->ptp->ptp_read_ts(dev);
-+	}
- }
- 
- static void ax88179a_mac_disable_tx_lpi(struct phylink_config *config)
-@@ -797,6 +868,8 @@ static const struct net_device_ops ax88179a_netdev_ops = {
- 	.ndo_set_features	= ax88179a_set_features,
- 	.ndo_vlan_rx_add_vid	= ax88179a_vlan_rx_add_vid,
- 	.ndo_vlan_rx_kill_vid	= ax88179a_vlan_rx_kill_vid,
-+	.ndo_hwtstamp_get	= ax88179a_hwtstamp_get,
-+	.ndo_hwtstamp_set	= ax88179a_hwtstamp_set,
- };
- 
- static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
-@@ -896,8 +969,11 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
- 
- 	netif_set_tso_max_size(dev->net, 16384);
- 
--	/* Enable Transmission of Link Speed byte in interrupt URB */
--	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
-+	/* Enable Transmission of Link Speed byte in interrupt URB
-+	 * and optionally PTP functionality
-+	 */
-+	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A,
-+			  ptp_enable ? AX_USB_EP4_EN : 0, 0, NULL);
- 	ax88179_write_cmd(dev, AX_RELOAD_EEPROM_EFUSE, 0, 0, 0, NULL);
- 
- 	/* Read MAC address from DTB or ASIX chip */
-@@ -927,6 +1003,30 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
- 	 */
- 	pm_runtime_get_noresume(&intf->dev);
- 
-+	if (!ptp_enable)
-+		return 0;
-+
-+	ret = ax88179a_ptp_register(dev);
-+	if (ret < 0) {
-+		netdev_warn(dev->net, "Failed to register PHC device. (%d)\n", ret);
-+		netdev_warn(dev->net, "PTP disabled\n");
-+		/* Disable PTP functionality again and cycle PHY to take effect */
-+		ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
-+		ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
-+		msleep(50);
-+		return 0;
-+	}
-+
-+	if (ax179_data->ptp && ax179_data->chip_version == AX_VERSION_AX88179A) {
-+		ax179_data->ptp->ptp_config(dev, SPEED_UNKNOWN);
-+
-+		/* Power cycle PHY to make PTP settings take effect,
-+		 * reset() will power on the PHY again
-+		 */
-+		ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
-+		msleep(50);
-+	}
-+
- 	return 0;
- 
- initphy_err:
-@@ -946,6 +1046,8 @@ static void ax88179a_unbind(struct usbnet *dev, struct usb_interface *intf)
- 
- 	/* Configure RX control register => stop operation */
- 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
-+	ax88179a_ptp_kill_urbs(dev);
-+	ax88179a_ptp_unregister(dev);
- 
- 	rtnl_lock();
- 	phylink_disconnect_phy(ax179_data->phylink);
-@@ -1017,8 +1119,10 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 	hdr_off = FIELD_GET(AX179A_RX_DH_DESC_OFFSET, rx_hdr);
- 	pkt_cnt = rx_hdr & AX179A_RX_DH_PKT_CNT_MASK;
- 
--	/* Consistency check header position */
--	if (hdr_off != skb->len - (pkt_cnt * sizeof(rx_hdr)))
-+	/* Consistency check header position, frames with PTP timestamps
-+	 * have longer headers than normal frames, so check for minimum size
-+	 */
-+	if (hdr_off > skb->len - (pkt_cnt * sizeof(rx_hdr)))
- 		goto err;
- 
- 	/* Make sure that the bounds of the metadata array are inside the SKB
-@@ -1075,6 +1179,13 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 			__vlan_hwaccel_put_tag(ax_skb, htons(ETH_P_8021Q), vlan_tag);
- 		}
- 
-+		if (pkt_desc & AX179A_RX_PD_PTP) {
-+			u64 ts_l = get_unaligned_le64(++pkt_desc_ptr);
-+			u64 ts_h = get_unaligned_le64(++pkt_desc_ptr);
-+
-+			ax88179a_process_rx_ts(ax_skb, ts_l, ts_h);
-+		}
-+
- 		usbnet_skb_return(dev, ax_skb);
- 		skb_pull(skb, pkt_len_plus_padd);
- 
-@@ -1090,6 +1201,7 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 
- static struct sk_buff *ax88179a_tx_fixup(struct usbnet *dev, struct sk_buff *skb, gfp_t flags)
- {
-+	struct ax88179_data *ax179_data = dev->driver_priv;
- 	u64 tx_desc = skb->len & AX179A_TX_DESC_LEN_MASK;
- 	int frame_size = dev->maxpacket;
- 	struct sk_buff *ax_skb;
-@@ -1132,6 +1244,24 @@ static struct sk_buff *ax88179a_tx_fixup(struct usbnet *dev, struct sk_buff *skb
- 	}
- 	if (padding_size != 0)
- 		skb_put_zero(skb, padding_size);
-+
-+	if (skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP && ax179_data->ptp) {
-+		struct sk_buff *ptp_skb;
-+
-+		/* Keep the original SKB owned by the socket in our
-+		 * queue with PTP SKBs, while continuing TX with a
-+		 * clone, so that skb_tstamp_tx() can later return
-+		 * the TX timestamp via the socket's error channel.
-+		 */
-+		skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
-+		ptp_skb = skb_clone(skb, GFP_ATOMIC);
-+		skb_queue_tail(&ax179_data->ptp->tx_skbs, skb);
-+		skb = ptp_skb;
-+		// Get the TX timestamp
-+		if (ax179_data->chip_version == AX_VERSION_AX88179A)
-+			schedule_work(&ax179_data->ptp->req_tx_timestamp);
-+	}
-+
- 	/* Copy TX header */
- 	tx_desc_ptr = skb_push(skb, sizeof(tx_desc));
- 	put_unaligned_le64(tx_desc, tx_desc_ptr);
-@@ -1261,6 +1391,9 @@ static int ax88179a_stop(struct usbnet *dev)
- 	struct ax88179_data *ax179_data = dev->driver_priv;
- 	u16 reg16 = 0;
- 
-+	if (ax179_data->ptp && ax179_data->chip_version == AX_VERSION_AX88179A)
-+		cancel_work_sync(&ax179_data->ptp->req_tx_timestamp);
-+
- 	phylink_stop(ax179_data->phylink);
- 
- 	ax88179_read_cmd(dev, AX_ACCESS_MAC, AX_MEDIUM_STATUS_MODE, 2, 2, &reg16);
-
--- 
-2.47.3
+=20
+ static void gemini_ethernet_port_remove(struct platform_device *pdev)
+=2D-=20
+2.56.1
 
