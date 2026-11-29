@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795917657;
-	b=VI0PwIOmnuo4YXzRQD0XUFe0XFoDcB1Busa3ZLqmSg1SN2lggKUIB02zkODQ/dZ0ZhuR
-	 yc7moPwIGLM6A4V7kS4ZuC6jLLhcQtsnYVnSAlOOGgjbTv7OxZvjSwDVFyh3CXWQ8Jcuc
-	 6elBAVUHAGLaiI7PYyr1na/qw7O/ukwO1Ai9Z+b34Scu/t7p9eLc3Z0pkdOV1V5scxLfm
-	 k0qmCA1jw6QgEIUsKU8X6Obyvb8aGsN7bKef9waUsBPdgFh5yVBXAyfosP+JsvmdSYWRT
-	 d277OPr8croGwBpG26KReGGT8eb+5aws0/WbqHOston/4q9DtZRA+jDRkBQKsLVNdjw==
+	t=1795917945;
+	b=HghHjd/AL8Ekr4dq7drAJg/aoTK4dFgMQgzJHVYXd2shRJA37mvzDwtnJVBg1exJDEud
+	 JSUNKJK+M58vBRMZiXeyYUBNLWMEuAp9Zz+hd2L/FDVyiGHNboNK+n5qUu/yvB/+9yJ1Y
+	 pHifXwdGoV9sjR9TrrnQY6ialRurmFk8epM6EiY8X8/igZWU/yvtkIZN6X0nqZTMCRPa0
+	 O6/vVKmkhO+rY6mj/4C23aZxew7DN1OdJ3uGll5uTP8yN1+0a5antNZbiPZjgutuGBFHj
+	 Eqq9vRgZXMoyLuP8zJrleDeRpddQN28RgyMMePnsFezcT27mV/Tc12sfOYmURwUeL3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795917657;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cISaWFyh0rOdQQDdBipv7uHAGVBJ2Ely0yEXUpKpLy0=;
-	b=UGJJFE9jLDz0A6Pc7Nvy2kbm1C7Ue0Y0PJrOlUUNW7+GKzBQnMsPH+Jlv28Z4cmRsjZZ
-	 nzloafxBAVhB0JdL6h8sky372PN94/5lbav9C/bzZ7WWJgtl3yGeD9bgr/MPHW3BVCqXr
-	 gp4OMQ7bNkRYM7lQ1DGmljdxAXYvr+q536jzkeDQw5H65RXcY7+sjYU3pcAZ4ByCovYKg
-	 vbKp8PJihUpNIWjBUeIIPo5EAlSX87wDE8WQJ/BDQsH7A9O1M2Ag8M5bkz9Ucu3SJf04W
-	 qVfAH3PmWr1C4Ubzcwp0v3qe2xX+XsLfLhCCEOYXLb0/0ck+GiSQMi/9n5ZwbkqZOqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795917945;
+	h=DMARC-Filter:DKIM-Signature:To:X-Mailer:Cc:From:Date:Mime-Version:
+	 X-Original-From:Message-Id:Content-Transfer-Encoding:Content-Type:
+	 Subject:X-Lms-Return-Path;
+	bh=pjN+ykfGG6wgHMfBjUlVq97lCbwitzbnv4vorEy7WuM=;
+	b=SGs1nmvzBF+IZxCPlqd7DRDbxvqXV8gaOGr6P5JTl0Dll8fVoPfScnPqF9OsX4vlt2M6
+	 BYZgYWh3Z983fEMX+E9xGxXjq9r4IDLcQi770DzcMdLNM7CZy2cIQu6t+a+AzE3kaVUrp
+	 UT2Tvu4NOpDj4banYrAFAzgWetbbk6YMmZda/XSBIO+Zg7zekZ4EUGe01PVKb3pKUo3UO
+	 muBvtvnVNdY8dUJxj1GZWu1FKpl7mfir3Gy4lvu5yEJRkKeX8bbH20MTIDhD+F/kTeyFr
+	 LOhsXWvCpWWzjNnmhvsim37sOt3pFB3qjGsGVgRz2QbiF1AlrSRHi6ZE1y+MuLvNZoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b="ns9/B9o/";
-	arc=none smtp.remote-ip=209.85.222.227
-Received: from mail-qk1-f227.google.com (mail-qk1-f227.google.com [209.85.222.227])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=F01avAuy;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E10606A68C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 02:00:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19E10606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0165A606A324
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 02:05:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0165A606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=ns9/B9o/
-Received: by mail-qk1-f227.google.com with SMTP id af79cd13be357-94961ed97bcso930687285a.1
-        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 18:00:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1795917655; x=1796522455; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cISaWFyh0rOdQQDdBipv7uHAGVBJ2Ely0yEXUpKpLy0=;
-        b=ns9/B9o/JI2VwUK+QJNf5mUuEQoD11yC55+PDy6kmGMtdDRl0V42FuruXW0CocNa5Q
-         wXJEdMJPbCgCYpq0cLPVZZhp6FgIkz8Dm7gsrRksqDBukSVedBUKgfLAL1NSnZAR0HsH
-         6cZ7Z+OxYpR8GJRatuy8AMbVFN/lF92JB2oSD3S0nSF/dW4LcBgwP1Z4dSTppaLVZvnD
-         HI3IzVuwpsThQrAwjTIHEwyouEIy26ijU/pzCMcMZXyTOGGIiMcWNQpz0+tJDYVuv1uJ
-         LLte1wCTLXcE+K4mJ5xGbimPiUnp2YykK4HhHZuUuvzXD2MiuqZ6JzcmtfSKh8n2YB/L
-         3elA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795917655; x=1796522455;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cISaWFyh0rOdQQDdBipv7uHAGVBJ2Ely0yEXUpKpLy0=;
-        b=IY430TxCoWkqpWpJS1j0KeqMG/tpcSHxZzYuNcOYbRYydjnnrGXibZ8Ef0sU0iku7z
-         pfSoBKeoEwW2IexocYc9BRuSSqjdzEMq82vW4TJFGmWYjzLMhhYqk+qqfSowaGZBeVwx
-         GjYH7Io++N7KMc4aY+HhbKrhZZJgvXbXwx7QCi6P7qYWcQ0Lrn8hDn0pEE1pWZ5OfPT9
-         d7W/CX4Oz68UgVSoKFW63xHNWYOnlnmpmfldaTqcQdQ6farUes8yfc3WPMUqDZuqZTMN
-         7+0IEY9G0BCoRZjEKndhlgEAtSKKo/sUCD8KLShh0s2LHtrMusGVf97y+VdKT0Sdi1D5
-         ILfA==
-X-Forwarded-Encrypted: i=1; AL+hErF7+4oSBw1kKoBu6rzch0ll9kUOLSL+tRkYpGchwwBsGNMHfSGCZVtGIyomTZaf9EiGNd0fPPA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+E4ogUGMK/TbIjtT/bSWWsghuAUMDnLp4sUn1C6y/cc3+UbY6u
-	CCufz5QuUgxQ1kv5nOciiNvQI1RvTmFyDjr3TxdvthvY9baNl/g4OzDUyxlhtWdjw8FrNij02L6
-	BBW2Tp8DGn9nD4K6wfsbAOABVxAXOE6MqYXRfEg6jNOOIcwDNkYf3
-X-Gm-Gg: AZFdTZcqbRPKsAeZKfhGCvqbCwtqh8aLIk1KKtKJIO7rEcelSsBWEK4dr1KVTZ6b/Ay
-	SpUUpxP/yz7ZZTLy0l14kbgsJQGgd94EE8fuLKzHt8h3FP6ufYEjesl+MWqU8kS5vMkrN/XOslt
-	Sx/vp+Yt8WQusqlrtUTx3AOsCxx4QPzME7RC3JtZeLYeK4brulwDO6KTAeA/RJCz3B3v7AhMB7Z
-	bFM5TqMZNWkXzo6OwqrMomPSIxgWpmQwDD/Ew6R0H7mp3wdU5c6nVSKtJAb2v4Q/sn7s7kOQ9Va
-	H55zPItdDuiuakU17DFskC1U5/ZsZybzaYWqfQRzNtDodz+vCkLaPHx4V0Exp3NSFismoqrXICy
-	AXcilG3CjgpULvNGW/B1ZRy1smBY=
-X-Received: by 2002:a05:620a:260a:b0:944:1291:6cd9 with SMTP id af79cd13be357-949bab7257amr5161455185a.68.1795917654874;
-        Sat, 28 Nov 2026 18:00:54 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-949bb3de1c9sm246959985a.17.2026.11.28.18.00.52
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 18:00:54 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andrii Tereshchenko <opensource@andrii.net>
-Subject: [PATCH ipsec 2/2] selftests: net: test the truesize of IP-TFS inner packets
-Date: Sat, 28 Nov 2026 19:00:44 -0700
-Message-ID: <94fca5ab-9c06-4319-8e48-ce3a4f5545ec@mid.andrii.net>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
-References: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=F01avAuy
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1795917937; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=pjN+ykfGG6wgHMfBjUlVq97lCbwitzbnv4vorEy7WuM=;
+ b=F01avAuyw2QqVmHY4qUE9jByiivLZ8UirjKJjM1iuY0X47KeaEH9VRfmPqIb+NytzKGCBB
+ Rvq+Nx1qokF3G2d+1rK8SiW1S3/UKc14TceTBU6ZVDsVo4sLDYfgh0EfrUkadZWLkKxGe+
+ 3rbRo5pnkX2qx3gFjV6xDpyQUwOWsi3slocz5Dzo8x/ctOTkFG1SeXyPtLiihvVP/ysXA6
+ aibYqwkHbVyGdVqwe5E02v23W6c5l6uMDvenHS6mJX43FbjpO4xNzhoKEuQAT2yEk+a9Bw
+ Eh+CEPQs3Q1gjKeyaycwG2sSM1IhtybCLze5dEuHX4N8wQI/xKmFTVLjImNhrA==
+To: <netdev@vger.kernel.org>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Cc: "Zhao Gongyi" <zhaogongyi@bytedance.com>, 
+	"Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, 
+	"Jason Wang" <jasowangio@gmail.com>, 
+	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, 
+	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
+	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Date: Sun, 29 Nov 2026 10:05:08 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,538 +65,65 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Message-Id: <20261129020508.70428-1-zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH net] tun: reject oversized skb head allocations
+X-Lms-Return-Path: <lba+26b0b886f+a2f420+vger.kernel.org+zhaogongyi@bytedance.com>
 
-No selftest covers IP-TFS, and ip(8) cannot configure it yet. Add
-xfrm_iptfs_truesize.sh and a helper that adds the SAs over xfrm netlink.
-A sender namespace only sends packets, which reach the receiver through a
-tap device, as tun builds skbs with a page fragment head:
+tun_alloc_skb() moves payload beyond the page-fragment capacity into
+the linear head without checking the resulting allocation size.
+If the head exceeds KMALLOC_MAX_SIZE, kmalloc_reserve() retries
+without __GFP_NOWARN for tasks eligible for pfmemalloc reserves. This
+can trigger a warning and panic when panic_on_warn is enabled:
 
-  frags  3000-byte IPv6 and 3500-byte IPv4 datagrams, which the sender
-         fragments; their reassembly must not warn
-  queue  datagrams for a socket that does not read them; it must be
-         charged at least the bytes it holds
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x111/0x140
+  Call Trace:
+   kmalloc_reserve
+   __alloc_skb
+   alloc_skb_with_frags
+   sock_alloc_send_pskb
+   tun_get_user
+   tun_chr_write_iter
 
-Both fail without the fix.
+Reject requests whose aligned head, including headroom and
+skb_shared_info, exceeds KMALLOC_MAX_SIZE with -EMSGSIZE before
+allocation.
 
-Made with an AI coding assistant, reviewed by the submitter.
-
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
+Cc: stable@vger.kernel.org
+Cc: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Cc: Narcisa Vasile <narcisav.kernel@gmail.com>
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 ---
- MAINTAINERS                                   |   1 +
- tools/testing/selftests/net/.gitignore        |   1 +
- tools/testing/selftests/net/Makefile          |   2 +
- tools/testing/selftests/net/config            |   2 +
- .../selftests/net/xfrm_iptfs_truesize.c       | 297 ++++++++++++++++++
- .../selftests/net/xfrm_iptfs_truesize.sh      | 135 ++++++++
- 6 files changed, 438 insertions(+)
- create mode 100644 tools/testing/selftests/net/xfrm_iptfs_truesize.c
- create mode 100755 tools/testing/selftests/net/xfrm_iptfs_truesize.sh
+Full W=1 builds on net (x86-64, GCC 12.2.0) passed under
+allyesconfig and allmodconfig with CONFIG_WERROR=n. With WERROR=y,
+baseline and patched builds failed on the same existing warnings.
+No new diagnostics were observed after applying the patch.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 09713dc4c6a77..8de4e998c559e 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19525,6 +19525,7 @@ F:	net/ipv6/xfrm*
- F:	net/key/
- F:	net/xfrm/
- F:	tools/testing/selftests/net/ipsec.c
-+F:	tools/testing/selftests/net/xfrm_iptfs_truesize*
- 
- NETWORKING [IPv4/IPv6]
- M:	David Ahern <dsahern@kernel.org>
-diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/selftests/net/.gitignore
-index 21412510ac26b..ae2234aa76e9e 100644
---- a/tools/testing/selftests/net/.gitignore
-+++ b/tools/testing/selftests/net/.gitignore
-@@ -60,3 +60,4 @@ udp_splice_checksum
- udpgso
- udpgso_bench_rx
- udpgso_bench_tx
-+xfrm_iptfs_truesize
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 9180b9bec5155..1556c127444f8 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -135,6 +135,7 @@ TEST_PROGS := \
- 	vrf-xfrm-tests.sh \
- 	vrf_route_leaking.sh \
- 	vrf_strict_mode_test.sh \
-+	xfrm_iptfs_truesize.sh \
- 	xfrm_policy.sh \
- 	xfrm_state.sh \
- # end of TEST_PROGS
-@@ -178,6 +179,7 @@ TEST_GEN_FILES := \
- 	udpgso \
- 	udpgso_bench_rx \
- 	udpgso_bench_tx \
-+	xfrm_iptfs_truesize \
- # end of TEST_GEN_FILES
- 
- TEST_GEN_PROGS := \
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index d4416f8bdcfd1..05ab1a05bd0dd 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -18,6 +18,7 @@ CONFIG_DUMMY=y
- CONFIG_GENEVE=m
- CONFIG_GTP=m
- CONFIG_IFB=y
-+CONFIG_INET6_ESP=m
- CONFIG_INET_DIAG=y
- CONFIG_INET_ESP=y
- CONFIG_INET_ESP_OFFLOAD=y
-@@ -138,4 +139,5 @@ CONFIG_VETH=y
- CONFIG_VLAN_8021Q=y
- CONFIG_VXLAN=m
- CONFIG_XFRM_INTERFACE=m
-+CONFIG_XFRM_IPTFS=m
- CONFIG_XFRM_USER=m
-diff --git a/tools/testing/selftests/net/xfrm_iptfs_truesize.c b/tools/testing/selftests/net/xfrm_iptfs_truesize.c
-new file mode 100644
-index 0000000000000..2d85bd47e5f39
---- /dev/null
-+++ b/tools/testing/selftests/net/xfrm_iptfs_truesize.c
-@@ -0,0 +1,297 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Helper for xfrm_iptfs_truesize.sh. Addresses are IPv4 or IPv6.
-+ *   out|in SRC DST
-+ *        add one side of an IP-TFS SA from SRC to DST, with AES-GCM and a
-+ *        zero key, and a policy for packets to DST through it
-+ *   send DST COUNT SIZE...
-+ *        send COUNT times one datagram of each SIZE to DST, port 5000, one
-+ *        per millisecond, allowing fragmentation
-+ *   queue
-+ *        let the datagrams for port 5000 queue up without reading them
-+ *        until none has arrived for 3 s; pass if the socket was charged at
-+ *        least the bytes it held
-+ *   wire NETNS DEV TAP
-+ *        copy every frame that arrives on DEV in NETNS into a new tap
-+ *        device TAP, here, which gives skbs with a page fragment head
-+ */
-+#include <arpa/inet.h>
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <linux/if_packet.h>
-+#include <linux/if_tun.h>
-+#include <linux/rtnetlink.h>
-+#include <linux/sock_diag.h>
-+#include <linux/xfrm.h>
-+#include <net/if.h>
-+#include <sched.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <sys/socket.h>
-+#include <unistd.h>
-+
-+#include "../kselftest.h"
-+
-+static char buf[65536];
-+static struct nlmsghdr *nh = (void *)buf;
-+
-+/* Start a request with a payload of len bytes and return the payload. */
-+static void *request(int type, int flags, int len)
-+{
-+	memset(buf, 0, 4096);
-+	nh->nlmsg_type = type;
-+	nh->nlmsg_flags = NLM_F_REQUEST | flags;
-+	nh->nlmsg_len = NLMSG_LENGTH(len);
-+	return NLMSG_DATA(nh);
-+}
-+
-+/* Append an attribute with len bytes of data and return the data. */
-+static void *attr(int type, int len)
-+{
-+	struct rtattr *a = (void *)buf + NLMSG_ALIGN(nh->nlmsg_len);
-+
-+	a->rta_type = type;
-+	a->rta_len = RTA_LENGTH(len);
-+	nh->nlmsg_len = NLMSG_ALIGN(nh->nlmsg_len) + RTA_ALIGN(a->rta_len);
-+	return RTA_DATA(a);
-+}
-+
-+/* Send the request and read the reply into buf. Return 0 or -errno. */
-+static int talk(int nl)
-+{
-+	if (send(nl, buf, nh->nlmsg_len, 0) < 0 ||
-+	    recv(nl, buf, sizeof(buf), 0) < 0)
-+		return -errno;
-+	if (nh->nlmsg_type == NLMSG_ERROR)
-+		return ((struct nlmsgerr *)NLMSG_DATA(nh))->error;
-+	return 0;
-+}
-+
-+/* Parse an IPv4 or IPv6 address into a, return its family or 0. */
-+static int addr(const char *s, xfrm_address_t *a)
-+{
-+	memset(a, 0, sizeof(*a));
-+	if (inet_pton(AF_INET, s, &a->a4) == 1)
-+		return AF_INET;
-+	if (inet_pton(AF_INET6, s, a->a6) == 1)
-+		return AF_INET6;
-+	return 0;
-+}
-+
-+/* Add one side of the SA and its policy. Return 0 or -errno. */
-+static int add_sa(char **argv)
-+{
-+	struct xfrm_lifetime_cfg unlimited = {
-+		.soft_byte_limit = XFRM_INF, .hard_byte_limit = XFRM_INF,
-+		.soft_packet_limit = XFRM_INF, .hard_packet_limit = XFRM_INF,
-+	};
-+	int nl = socket(AF_NETLINK, SOCK_RAW, NETLINK_XFRM);
-+	int out = !strcmp(argv[1], "out"), family, err, len;
-+	struct xfrm_userpolicy_info *pol;
-+	struct xfrm_usersa_info *sa;
-+	struct xfrm_algo_aead *aead;
-+	struct xfrm_user_tmpl *tmpl;
-+	xfrm_address_t src, dst;
-+	struct rtattr *a;
-+
-+	family = addr(argv[2], &src);
-+	if (nl < 0 || !family || addr(argv[3], &dst) != family)
-+		return -EINVAL;
-+	sa = request(XFRM_MSG_NEWSA, NLM_F_ACK, sizeof(*sa));
-+	sa->id.daddr = dst;
-+	sa->id.spi = htonl(0x1000);
-+	sa->id.proto = IPPROTO_ESP;
-+	sa->saddr = src;
-+	sa->family = family;
-+	sa->mode = XFRM_MODE_IPTFS;
-+	sa->lft = unlimited;
-+	*(__u8 *)attr(XFRMA_SA_DIR, 1) = out ? XFRM_SA_DIR_OUT : XFRM_SA_DIR_IN;
-+	aead = attr(XFRMA_ALG_AEAD, sizeof(*aead) + 20);
-+	strcpy(aead->alg_name, "rfc4106(gcm(aes))");
-+	aead->alg_key_len = 160;
-+	aead->alg_icv_len = 128;
-+	/* pack the inner packets into outer ones, splitting many of them */
-+	if (out)
-+		*(__u32 *)attr(XFRMA_IPTFS_INIT_DELAY, 4) = 5000;
-+	err = talk(nl);
-+	if (err)
-+		return err;
-+
-+	/*
-+	 * A kernel without IP-TFS may accept the SA and then warn on its
-+	 * first packet: the SA is IP-TFS only if the kernel reports its
-+	 * IP-TFS options.
-+	 */
-+	request(XFRM_MSG_GETSA, NLM_F_DUMP, 0);
-+	err = talk(nl);
-+	if (err)
-+		return err;
-+	a = (void *)buf + NLMSG_SPACE(sizeof(*sa));
-+	len = nh->nlmsg_len - NLMSG_SPACE(sizeof(*sa));
-+	for (; RTA_OK(a, len); a = RTA_NEXT(a, len))
-+		if (a->rta_type >= XFRMA_IPTFS_DROP_TIME &&
-+		    a->rta_type <= XFRMA_IPTFS_PKT_SIZE)
-+			break;
-+	if (!RTA_OK(a, len))
-+		return -ENOPROTOOPT;
-+
-+	pol = request(XFRM_MSG_NEWPOLICY, NLM_F_ACK, sizeof(*pol));
-+	pol->sel.family = family;
-+	pol->sel.daddr = dst;
-+	pol->sel.prefixlen_d = family == AF_INET ? 32 : 128;
-+	pol->lft = unlimited;
-+	pol->dir = out ? XFRM_POLICY_OUT : XFRM_POLICY_IN;
-+	tmpl = attr(XFRMA_TMPL, sizeof(*tmpl));
-+	tmpl->id.daddr = dst;
-+	tmpl->id.proto = IPPROTO_ESP;
-+	tmpl->saddr = src;
-+	tmpl->family = family;
-+	tmpl->mode = XFRM_MODE_IPTFS;
-+	tmpl->aalgos = ~0;
-+	tmpl->ealgos = ~0;
-+	tmpl->calgos = ~0;
-+	return talk(nl);
-+}
-+
-+static int cmd_send(int argc, char **argv)
-+{
-+	struct sockaddr_in6 to6 = { .sin6_family = AF_INET6, .sin6_port = htons(5000) };
-+	struct sockaddr_in to = { .sin_family = AF_INET, .sin_port = htons(5000) };
-+	int count = atoi(argv[3]), i, j, size, udp, val = IP_PMTUDISC_DONT;
-+	int salen = sizeof(to);
-+	void *sa = &to;
-+
-+	if (inet_pton(AF_INET, argv[2], &to.sin_addr) == 1) {
-+		udp = socket(AF_INET, SOCK_DGRAM, 0);
-+		setsockopt(udp, IPPROTO_IP, IP_MTU_DISCOVER, &val, sizeof(val));
-+	} else if (inet_pton(AF_INET6, argv[2], &to6.sin6_addr) == 1) {
-+		udp = socket(AF_INET6, SOCK_DGRAM, 0);
-+		sa = &to6;
-+		salen = sizeof(to6);
-+	} else {
-+		return KSFT_FAIL;
-+	}
-+	for (j = 0; j < count; j++) {
-+		for (i = 4; i < argc; i++) {
-+			size = atoi(argv[i]);
-+			if (sendto(udp, buf, size, 0, sa, salen) != size) {
-+				perror("sendto");
-+				return KSFT_FAIL;
-+			}
-+		}
-+		usleep(1000);
-+	}
-+	return KSFT_PASS;
-+}
-+
-+static int sock(void)
-+{
-+	struct sockaddr_in6 addr = { .sin6_family = AF_INET6, .sin6_port = htons(5000) };
-+	int udp = socket(AF_INET6, SOCK_DGRAM, 0), val = 0;
-+
-+	setsockopt(udp, IPPROTO_IPV6, IPV6_V6ONLY, &val, sizeof(val));
-+	val = 32 << 20;
-+	setsockopt(udp, SOL_SOCKET, SO_RCVBUFFORCE, &val, sizeof(val));
-+	if (bind(udp, (void *)&addr, sizeof(addr)))
-+		exit(KSFT_FAIL);
-+	return udp;
-+}
-+
-+static unsigned int rmem(int udp)
-+{
-+	__u32 mem[SK_MEMINFO_VARS];
-+	socklen_t len = sizeof(mem);
-+
-+	if (getsockopt(udp, SOL_SOCKET, SO_MEMINFO, mem, &len))
-+		exit(KSFT_FAIL);
-+	return mem[SK_MEMINFO_RMEM_ALLOC];
-+}
-+
-+static int cmd_queue(void)
-+{
-+	unsigned int charged, last = 0, quiet = 0;
-+	long long bytes = 0;
-+	int udp = sock(), n = 0, len;
-+
-+	/* wait for the queue to stop growing */
-+	while (quiet < 30) {
-+		usleep(100000);
-+		charged = rmem(udp);
-+		quiet = charged == last ? quiet + 1 : 0;
-+		last = charged;
-+	}
-+	while ((len = recv(udp, buf, sizeof(buf), MSG_DONTWAIT)) >= 0) {
-+		bytes += len;
-+		n++;
-+	}
-+	printf("%d datagrams of %lld bytes in all were charged %u bytes\n",
-+	       n, bytes, charged);
-+	return n && charged >= bytes ? KSFT_PASS : KSFT_FAIL;
-+}
-+
-+static int cmd_wire(char **argv)
-+{
-+	struct sockaddr_ll sll = { .sll_family = AF_PACKET,
-+				   .sll_protocol = htons(ETH_P_ALL) };
-+	int tap = open("/dev/net/tun", O_RDWR | O_NONBLOCK);
-+	int ns = open(argv[2], O_RDONLY);
-+	struct ifreq ifr = { };
-+	socklen_t slen;
-+	int pkt, len;
-+
-+	if (tap < 0 || ns < 0 || setns(ns, CLONE_NEWNET)) {
-+		perror("wire");
-+		return KSFT_FAIL;
-+	}
-+	pkt = socket(AF_PACKET, SOCK_RAW, htons(ETH_P_ALL));
-+	sll.sll_ifindex = if_nametoindex(argv[3]);
-+	if (pkt < 0 || !sll.sll_ifindex || bind(pkt, (void *)&sll, sizeof(sll))) {
-+		perror(argv[3]);
-+		return KSFT_FAIL;
-+	}
-+	/*
-+	 * The tap appears in the namespace the helper started in, where
-+	 * /dev/net/tun was opened.
-+	 */
-+	ifr.ifr_flags = IFF_TAP | IFF_NO_PI;
-+	strncpy(ifr.ifr_name, argv[4], IFNAMSIZ - 1);
-+	if (ioctl(tap, TUNSETIFF, &ifr)) {
-+		perror("TUNSETIFF");
-+		return KSFT_FAIL;
-+	}
-+	for (;;) {
-+		slen = sizeof(sll);
-+		len = recvfrom(pkt, buf, sizeof(buf), 0, (void *)&sll, &slen);
-+		if (len < 0)
-+			return KSFT_FAIL;
-+		if (sll.sll_pkttype == PACKET_OUTGOING)
-+			continue;
-+		/* A nonblocking write: tun builds an skb with a page frag head. */
-+		if (write(tap, buf, len) < 0 && errno != EIO)
-+			return KSFT_FAIL;
-+	}
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	int err;
-+
-+	if (argc == 4 && (!strcmp(argv[1], "out") || !strcmp(argv[1], "in"))) {
-+		err = add_sa(argv);
-+		if (err) {
-+			printf("SKIP: no IP-TFS SA: %s\n", strerror(-err));
-+			return KSFT_SKIP;
-+		}
-+		return KSFT_PASS;
-+	}
-+	if (argc >= 5 && !strcmp(argv[1], "send"))
-+		return cmd_send(argc, argv);
-+	if (argc == 2 && !strcmp(argv[1], "queue"))
-+		return cmd_queue();
-+	if (argc == 5 && !strcmp(argv[1], "wire"))
-+		return cmd_wire(argv);
-+	fprintf(stderr, "%s: unknown command, see the comment at its top\n", argv[0]);
-+	return KSFT_FAIL;
-+}
-diff --git a/tools/testing/selftests/net/xfrm_iptfs_truesize.sh b/tools/testing/selftests/net/xfrm_iptfs_truesize.sh
-new file mode 100755
-index 0000000000000..c71389e0e5178
---- /dev/null
-+++ b/tools/testing/selftests/net/xfrm_iptfs_truesize.sh
-@@ -0,0 +1,135 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# shellcheck disable=SC2154 # variables assigned by setup_ns
-+#
-+# IP-TFS (RFC 9347) inner packets that share the page fragments of the outer
-+# packet. c sends through s, the remote IP-TFS peer, which only sends packets
-+# over its link to w; a tap device on g receives every frame that arrives on
-+# w, as tun builds skbs with a page fragment head, like many NIC drivers do.
-+# IP-TFS did not charge the shared fragments to the inner packets' truesize:
-+#   frags  c sends 3000-byte IPv6 and 3500-byte IPv4 datagrams, which it
-+#          fragments. Reassembling them on g warned in skb_try_coalesce().
-+#   queue  c sends 1472-byte datagrams, which IP-TFS splits across outer
-+#          packets, to a socket on g that does not read them. It was charged
-+#          less than the bytes it held.
-+# xfrm_iptfs_truesize adds the SAs, as ip(8) cannot configure IP-TFS yet, and
-+# sends and counts the datagrams.
-+
-+source lib.sh
-+
-+ret=$ksft_pass
-+
-+sa()
-+{
-+	local ns=$1
-+
-+	shift
-+	ip netns exec "$ns" ./xfrm_iptfs_truesize "$@" || exit
-+}
-+
-+# c --- s --- w, and g's tap t0 gets every frame that arrives on w0
-+setup()
-+{
-+	setup_ns c s w g || exit "$ksft_skip"
-+	ip link add c0 netns "$c" type veth peer name s1 netns "$s"
-+	ip link add s0 netns "$s" type veth peer name w0 netns "$w"
-+	ip -n "$c" addr add 192.0.2.1/24 dev c0
-+	ip -n "$c" addr add 2001:db8:c::1/64 dev c0 nodad
-+	ip -n "$s" addr add 192.0.2.2/24 dev s1
-+	ip -n "$s" addr add 2001:db8:c::2/64 dev s1 nodad
-+	ip -n "$s" addr add 198.51.100.1/24 dev s0
-+	ip -n "$s" addr add 2001:db8::1/64 dev s0 nodad
-+	ip -n "$c" link set c0 up
-+	ip -n "$s" link set s1 up
-+	ip -n "$s" link set s0 up
-+	ip -n "$w" link set w0 up
-+	ip -n "$c" route add default via 192.0.2.2
-+	ip -n "$c" -6 route add default via 2001:db8:c::2
-+	ip netns exec "$s" sysctl -qw net.ipv4.ip_forward=1
-+	ip netns exec "$s" sysctl -qw net.ipv6.conf.all.forwarding=1
-+	ip netns exec "$g" ./xfrm_iptfs_truesize wire "/run/netns/$w" w0 t0 &
-+	wpid=$!
-+	slowwait 5 ip -n "$g" link show t0 > /dev/null || exit "$ksft_skip"
-+	ip -n "$g" link set t0 address 02:00:00:00:00:02 up
-+	ip -n "$g" addr add 198.51.100.2/24 dev t0
-+	ip -n "$g" addr add 2001:db8::2/64 dev t0 nodad
-+	ip -n "$s" neigh add 198.51.100.2 lladdr 02:00:00:00:00:02 dev s0
-+	ip -n "$s" neigh add 2001:db8::2 lladdr 02:00:00:00:00:02 dev s0
-+	# wait until c0 and s0 can send, so that no early packet is lost
-+	slowwait 5 sh -c "! tc -n $c qdisc show dev c0 | grep -q noop"
-+	slowwait 5 sh -c "! tc -n $s qdisc show dev s0 | grep -q noop"
-+	sa "$g" in 198.51.100.1 198.51.100.2
-+	sa "$s" out 198.51.100.1 198.51.100.2
-+	sa "$g" in 2001:db8::1 2001:db8::2
-+	sa "$s" out 2001:db8::1 2001:db8::2
-+}
-+
-+# start <cmd...>: run the helper on g in the background
-+start()
-+{
-+	ip netns exec "$g" ./xfrm_iptfs_truesize "$@" &
-+	rpid=$!
-+	slowwait 5 sh -c "ip netns exec $g ss -Hlun 'sport = :5000' | grep -q ."
-+}
-+
-+# result <name> <status>
-+result()
-+{
-+	if [ "$2" = 0 ]; then
-+		echo "PASS: $1"
-+	else
-+		echo "FAIL: $1"
-+		ret=$ksft_fail
-+	fi
-+	cleanup
-+}
-+
-+cleanup()
-+{
-+	[ -n "${wpid:-}" ] && kill "$wpid"
-+	wpid=
-+	cleanup_all_ns
-+}
-+
-+warnings()
-+{
-+	dmesg | grep -c 'WARNING:.*skb_try_coalesce'
-+}
-+
-+# This counts the datagrams that g reassembled; whether they arrive intact is
-+# for other tests.
-+test_frags()
-+{
-+	local before n
-+
-+	before=$(warnings)
-+	setup
-+	ip netns exec "$c" ./xfrm_iptfs_truesize send 2001:db8::2 50 3000
-+	ip netns exec "$c" ./xfrm_iptfs_truesize send 198.51.100.2 50 3500
-+	sleep 1
-+	n=$(ip netns exec "$g" nstat -az IpReasmOKs Ip6ReasmOKs |
-+	    awk '/ReasmOKs/ { n += $2 } END { print n + 0 }')
-+	echo "g reassembled $n of 100 datagrams"
-+	if [ "$(warnings)" != "$before" ]; then
-+		echo "skb_try_coalesce() warned"
-+		n=0
-+	fi
-+	[ "$n" = 100 ]
-+	result frags $?
-+}
-+
-+test_queue()
-+{
-+	setup
-+	start queue
-+	ip netns exec "$c" ./xfrm_iptfs_truesize send 198.51.100.2 2000 1472
-+	wait "$rpid"
-+	result queue $?
-+}
-+
-+trap cleanup EXIT
-+
-+test_frags
-+test_queue
-+
-+exit "$ret"
--- 
-2.53.0
+TUN/TAP selftests had identical A/B results: TUN 7 pass / 84 fail /
+12 xfail; TAP 0 pass / 3 fail. Geneve and interface setup failures
+limit regression coverage.
 
+ drivers/net/tun.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index ae05b1e58..771c8bba8 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -1570,6 +1570,9 @@ static struct sk_buff *tun_alloc_skb(struct tun_file *tfile,
+ 
+ 	if (len - linear > MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER))
+ 		linear = len - MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER);
++	if (unlikely(SKB_HEAD_ALIGN(prepad + linear) > KMALLOC_MAX_SIZE))
++		return ERR_PTR(-EMSGSIZE);
++
+ 	skb = sock_alloc_send_pskb(sk, prepad + linear, len - linear, noblock,
+ 				   &err, PAGE_ALLOC_COSTLY_ORDER);
+ 	if (!skb)
+
+base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
