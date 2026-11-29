@@ -1,104 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968767;
-	b=aKeSVtJ+4ai2H5ju1axRcFVrLWR4hLt/5jJhUPDfAPhCUfbbwC4yNGmRa/v+Wb1dtrKM
-	 Re6rMaTKDwB+X1sgVXM4jfnFd+66Y3LgTTlCNSE9Ve/PqXGVvOuACR+hdYMCVwAkyy2Iu
-	 yNf1ZUCRI+0pD17hB10JyKVaxUjkGNQlwH8Il1xAvaEN9L6ffSkGmJbRFgQQZ5EI36Ws5
-	 57x6O2GOzAmcni5sNVDQ6V1Iz/0d7ngFlmGnkoowng5xBSmbI1XnYydv+6FaHbzlq9fLB
-	 Qwpw52k4jEtpAOjTuuFgwWI+aTtebnRvZFuQ5HKI8QF0S4B7zd9nGcYH72Et0mgUYqg==
+	t=1795968813;
+	b=hCkFJ/2WkQflQfgeykDa6uSTC0tCRwfuqjCt/s2dxTzENaEgfXOw/MZW+wXEDggKRrGj
+	 fnjnRY4XtqUl4SJPHr6Fsw5x8GsMKen20sfo5nFd7SqGRzcv5qEGQOVnOhwTGdYZlvo/r
+	 fqaUu+bpZMZeJvsbhDd4cDLzAS4/ngXNuh5m+Y29rkHqeZoun0+NYw4wLmirFzGj2+2kP
+	 /+F6tYZHPWHAfjkU1JUMNKpv1t3sawPmc/fF504kgm1iCR9heT1ehDvp4EIIyBq7FLU7z
+	 bp/vRUr4KCyzFbyNX34PwDJoFbpI5M4RJlwCaYhy/jYSlg0y5AYPTYgZdSq1QC6K1Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968767;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
-	b=j5EDdTT5Z8gWz1us13g27/dpOYAzd3iYakxd20KUMYa0EzzuM6l86dHa50exMVCrjug7
-	 AYzDadcz++soHmp/ht4mdU1LrvRfACN3reasRi+iTg4JmdbYRh6mc9kjzFxv+WemAv86d
-	 pmMVT20xibs18GrAuY10ztLilU4KV//BaEMVtEQun8wN+WRxI6NKOej8m4e2XURoX5gMl
-	 L/kNLMgH7vVCUiYhZZkZpzOyBHocjqh31n4LAEFzPfK6c3XxolA1G4XORJlA0xdjSu7Nc
-	 xDDkQ0DS/PYj+kMi2BIM5WZ2GIJlQlM08tUCQbLSbZHeLQN4U4uG4z8ZvrccxK72h3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968813;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=7zq+14Y4x1VH8JD8uk0sQQ1veMugE+3zQLzWRePo6Dc=;
+	b=t+/D6iqoVJUjsvZ2ISavCWfVs04+Vu0N/mmIGUrwY7uDf/YIwfuWz3sGHVERfbnW0gOh
+	 OY72hUNKloNbknJftkNJGgPnSqV8r05a0xzWRQ8tcx4V5jTje93VILDKxTQMJVuw49vvB
+	 fJjUQ3ZaJ/VYzMcL/SBd6gG4QN1mhx76ANPjfjdOCWIMQawXJFwRHbrfhCtEIpPgmPs11
+	 y2DGSrBEmByrljVEb0i0AikKJjhaKRS1Jd/AxDfKMuLwhFFnYBuR/e2lba1xvPeTc+8m+
+	 tf2XTmI3Z99qd8o4dqlAP/8FJu89FdGWlWVnDshI8o+jJEECaX/mPVV14+d/IRb+HIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="jwY/Vbmt";
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF401606A323
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF401606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B9F606A31C
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:13:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10B9F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38644aedba1so16030287eec.0
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 08:12:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795968766; x=1796573566; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
-        b=Tt2b5wb5ikzhQPtekXqe+xem8N8JWVplr+MyP79HbN2HHlAPu0ehrKi/ER34INpspF
-         ArRLRe8JpHbfXZZIYEb5OxDzr+2Rpnf/tTWtSuFobt0VtpW/CILVWODTcke+volIfeAj
-         QPA0jBDnSdlPQMu3TlMXvornOR8vlIHlVpJrzWYnjQMCEl+o030CxvTSVQ9kZRH0ai3J
-         JWOAZulOwdw2ZkyuLSzFjuMQjAmS31Epk0MEr0rF4aRMKqXx1Klc4E1ih4F/MMUd+/QS
-         fbJTQxo0nx6a7kWii0AAzRb5AbGRm6rye5h+lSkU9oDhbs1zMO6bAWMdnxPoW2tXuMfI
-         e/AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795968766; x=1796573566;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
-        b=UZEWcWJCRXBBPVNdv4qOMaJZBlG3v4APIAl4HIxPtZEIGUsd7IDJhvRA4I8t6G5wUo
-         SAPVFdY3N1v4GkI6BCMmL01tD4MnNIGZw50JWQAgEOjznv1zmspYrzeV5SKCqQjCgHBh
-         7fPET8wg+iQKJ511SX6Sd8W1lpaymMdoYOWuLRHcIzq00tZzADjbzsh8wb84/IybwZgZ
-         OigSiOGHJ/SXfbx6FHTlSOtq6WzzB/iFYhgV/vHtM9DTCzQCgHGtExJQc0uoQhGJFAxN
-         Z9hgyFSENXZzs4XX5Y2Uv8AIIroUye3R82BIxRkp0fTGVNwMb7ew3ZC773GPnHfoRxgO
-         Dpzg==
-X-Forwarded-Encrypted: i=1; AL+hErHSR7xZGIJdu7yMucNwt5uQo2BX1WWhzlG2L2ZiaeNe0gho8MJOueVSYaHGhfgviym4kZiedTQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iTAhVsaAaJdVt/N2WAzbSdAw6vQfKwhuLL+s2zX49GE2H+4FT
-	8KDc+2pZNLHbeAfhsJIwT+LlCa4orXFXHw923HGq/QUbeWQBu9c6HUAX
-X-Gm-Gg: AZFdTZcVdaYsSVc3vrBeGbQplV22ETd5dP3xTtiN29hcqWfT3M/HmXH/aqQZzFzlzjR
-	6MupWdcWH2+kW9dV/iRHDZbjb8IWEFVZw0aGJu+OIfr7zhmCqFmTKBx8VizmkRA3iSzMBua2Fxv
-	G5/jaUmlwZmu7SFMNMSHMg7j4JCe9axkMMbs0c/oLEn98y/TFkIu3thWNyxpDVNFSQimgWpSx9L
-	JteFIOI5rtQdhYh53JepLwfYcgDMkXjI6Y5eWVIUhK7IcJzqkvi/nz7HUmLEGIXb2/yx1qYlBkq
-	4es6RZhhdMPw/ydb1xfKLE0BUzKVe6CLkzPoPRFdYllXw6sXgNrozWf3dgcYuu2QvEYTEYxusbr
-	swchuAtOlzO63kt7H/AkbzTU0Cx/V03AbLFDwagp7Z/4GtRaeMxhAt17gYxK7v7hD8nxOHX5Cz+
-	qXg9w36lritdeeGfNGqy4HA+N/H92XtN9dnXGB5rMoMDFiMH1EgtzoOX6Z4F9TrrYf4/mx0Y5AW
-	0KXiUa5htq69dLkBAhepCIcvDSqe07QCAVgQGvDyYCMc6gSTxgbDgDsHVKzJLwkQGhNMsVWd8jn
-	1KrlZlfHdylFGuFZoJ8uc+dPgPUWWgDUoK6g+/UDE3BRNDXlvCZh6gqq+qs1RI1Ab0qVFVMahwI
-	vAA==
-X-Received: by 2002:a05:7301:d587:b0:381:d92e:ecab with SMTP id 5a478bee46e88-3856f25884emr28096451eec.11.1795968765942;
-        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm96677539eec.6.2026.11.29.08.12.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	co+685321905e91e206@bugs.sh
-Subject: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie request sockets
-Date: Sun, 29 Nov 2026 08:12:29 -0800
-Message-ID: <20261129161228.4185092-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jwY/Vbmt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:From:To:
+	Content-Type; bh=7zq+14Y4x1VH8JD8uk0sQQ1veMugE+3zQLzWRePo6Dc=;
+	b=jwY/VbmtQFEhCDOhsO5S7SzhXTZvkoDrNxC3yxEUXkZxFOUAkO907zg88tMHOC
+	QhR/d0JWkg1R+3P8Gaw/rnGUMxATQWqQ3M6SLxd8bIbDXWi4jyeYZs+UMcOOzD3s
+	06a3MK+7PHYTaITEtZPRppBuU+208PHH9u8TcPF+3Wx3c=
+Received: from [IPV6:240e:b8f:91b3:d000:2f3a:64db:294e:7919] (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgCXuJHoTgxrdS9pIw--.49117S2;
+	Mon, 30 Nov 2026 00:12:25 +0800 (CST)
+Message-ID: <13337c63-1529-4347-b4a5-0d4e90c70d05@163.com>
+Date: Mon, 30 Nov 2026 00:12:29 +0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,82 +54,125 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: phy: avoid synchronous module request in async probe
+ context
+From: Hans Zhang <18255117159@163.com>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: netdev-bot+sashiko@kernel.org, hkallweit1@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux@armlinux.org.uk, netdev@vger.kernel.org,
+ Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas
+ <bhelgaas@google.com>, Shawn Lin <shawn.lin@rock-chips.com>
+References: <20261124070753.25972-1-18255117159@163.com>
+ <179559227928.3135.10596298102368144827@kernel.org>
+ <0437f8be-41ca-4fb8-b775-ed02413ea16d@163.com>
+ <24787f0c-e90e-45f1-a9f3-d0772fbafeaf@lunn.ch>
+ <c1ee530d-21bc-4b50-881f-3be9b2654b9d@163.com>
+ <04208d88-5611-4b08-b4a3-4030d75fa946@lunn.ch>
+ <c0834daa-176e-454b-8408-3818ead9c688@163.com>
+ <cc92cbe1-b65e-4fe8-be18-baae49dfb53b@163.com>
+ <b01fa0aa-c669-4b2e-b7da-dfa75511621e@lunn.ch>
+ <7a5a6aa7-d521-4346-b2f2-d3548d726d9d@163.com>
+Content-Language: en-US
+In-Reply-To: <7a5a6aa7-d521-4346-b2f2-d3548d726d9d@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgCXuJHoTgxrdS9pIw--.49117S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAr45Kry5XFWUJFWUAryxZrb_yoW5tFyfpF
+	W3JFWj9Fs8tr40vrZ7ua1YyFy0vw4rGa1Fgr95WryYv3W5Xr97JrW8ArWUZF1DCr15CFyI
+	yr45Ja95Cay7AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5CzNUUUUU=
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7AqrT2sMTur0NwAA3C
 
-bpf_sk_assign_tcp_reqsk() allocates a request socket with
-inet_reqsk_alloc(ops, sk, false), stores the listener in
-req->rsk_listener without taking a reference, and attaches it to the
-skb with skb->destructor = sock_pfree.  Because neither the request
-socket (rsk_refcnt == 0) nor req->rsk_listener is refcounted, the
-listener pointer is only valid within the ingress RCU read-side
-critical section.
 
-__nf_queue() lets the skb outlive that critical section while waiting
-for a userspace verdict.  Its prefetched-socket check only handles
-!sk_is_refcounted(sk), which is false for TCP_NEW_SYN_RECV because
-sk_fullsock() is false for request sockets, and
-nf_queue_entry_get_refs() only pins state->sk (NULL at prerouting).
-If the listener is closed and its RCU grace period elapses while the
-packet is queued, reinjection returns the freed req->rsk_listener from
-skb_steal_sock() into inet_steal_sock() and tcp_v[46]_rcv():
 
-  BUG: KASAN: slab-use-after-free in tcp_v4_rcv (include/net/sock.h:2295
-   include/net/inet_hashtables.h:458 include/net/inet_hashtables.h:496
-   net/ipv4/tcp_ipv4.c:2121)
-  Read of size 1 at addr ffff888025542812 by task exploit/194
-  Call Trace:
-   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2121)
-   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
-   ip_local_deliver_finish (net/ipv4/ip_input.c:241)
-   ip_local_deliver (net/ipv4/ip_input.c:262)
-   ip_rcv_finish (net/ipv4/ip_input.c:492)
-   nfqnl_reinject (net/netfilter/nfnetlink_queue.c:544)
-   nfqnl_recv_verdict (net/netfilter/nfnetlink_queue.c:1905)
-   ...
-   __x64_sys_sendto (net/socket.c:2286)
+On 11/30/26 00:05, Hans Zhang wrote:
+> 
+> 
+> On 11/29/26 23:38, Andrew Lunn wrote:
+>>> Hi Andrew,
+>>>
+>>> After testing PROBE_FORCE_SYNCHRONOUS on the r8169 MAC driver, the WARN
+>>> still fires. The trace still starts at async_run_entry_fn and goes
+>>> through the parent Sky1 controller probe, so a child driver's probe_type
+>>> does not move it out of the async context.
+>>
+>> I suggest you work on this. This seems like a driver code bug, or
+>> maybe a PCI bug. PROBE_FORCE_SYNCHRONOUS should be respected.
+>>
+>> As far as i know, there is nothing which requires a subsystem to
+>> support async probe. It is an opt-in option. I'm not sure phylib can
+>> be made to work in async mode. Here is a reply to a different thread,
+>> which explains some background how phylib probes drivers:
+>>
+>> https://patchew.org/linux/20261109-device-trust-core- 
+>> v2-0-3b12d9a9f861@nvidia.com/20261109-device-trust-core- 
+>> v2-10-3b12d9a9f861@nvidia.com/
+>>
+>> Scroll down to  "Maybe some background will help".
+>>
+>>     Andrew
+> 
+> 
+> Hello Andrew,
+> 
+> I dug into the driver core to check this. PROBE_FORCE_SYNCHRONOUS only
+> makes driver_allows_async_probing() return false, so the child is probed
+> inline in the first pass of __device_attach(); it cannot move the probe 
+> out of the parent's async context. r8169's probe runs inline inside
+> sky1_pcie_probe() because pci_bus_add_devices()/device_add() is called 
+> from within that async worker, so the trace starting at 
+> sync_run_entry_fn is expected rather than a driver or PCI bug.
+> 
+> This is also how the driver-core folks see it. In a recent thread [1],
+> Danilo Krummrich puts the same constraint:
+> 
+> "we are already in async context at this point and can't magically go 
+> back to initcall context."
+> 
+> and the PROBE_FORCE_SYNCHRONOUS documentation explicitly carves out the
+> deferred-probe case:
+> 
+> "with the exception of -EPROBE_DEFER handling - re-probing always ends 
+> up being done asynchronously".
+> 
+> In that thread Robin Murphy and Danilo point at the deferred-probe
+> mechanism as the appropriate tool, and Manivannan (PCI) adds:
+> 
+> "I'd love to handle this corner case in the driver core and not spawn a
+> workqueue/thread in the bus drivers as we would end up duplicating it 
+> all over defeating the purpose of PROBE_PREFER_ASYNCHRONOUS flag."
+> 
+> The phylib change does exactly that: __mdiobus_register() returns
+> -EPROBE_DEFER and lets the driver core's existing deferred-probe 
+> mechanism do the re-probe, rather than spawning any workqueue in phylib 
+> or the MAC drivers. For the corner cases you raised, I audited the 
+> mdiobus_register() callers and found three that fold -EPROBE_DEFER into 
+> a hard -ENXIO: lantiq_etop, smsc911x and smsc9420; the 4-patch series 
+> fixes those alongside the __mdiobus_register() defer.
+> 
+> A fully general driver-core fix may be the eventual endgame, but for the
+> phylib case this is the minimal, sanctioned mechanism. Would you prefer 
+> the phylib defer (with the caller fixes), or should this wait for a
+> driver-core-level change?
+> 
+> 
+> [1] https://lore.kernel.org/driver-core/ 
+> gm7p37yom64doo3bbrcri3chbrzpm5zifqk256qqla2krhrrrw@tknda7rvjklv/
+> 
+> 
+> Hello Mani, this is your previous reply. I wonder what your opinion is 
+> on this?
+> 
 
-Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
-__nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
-nf_queue() drops the skb.  Calling skb_orphan() instead would discard
-the validated request socket and cause tcp_v[46]_rcv() to fail
-cookie_tcp_check() and send a spurious RST on reinjection.  Matching
-on !refcount_read(&sk->sk_refcnt) instead of inet_reqsk(sk)->syncookie
-also avoids a data race against reqsk_timer_handler() updating
-num_timeout in the same bitfield byte on hashed request sockets.
+Hello Mani,
 
-Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
-Reported-by: <co+685321905e91e206@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Assisted-by: LLM
----
-Note: this conflicts with "[PATCH RFC bpf-next 1/4] net: track references
-owned by prefetched socket assignments"
-(20261124151244.1423343-2-razor@blackwall.org), which rewrites the
-skb_sk_is_prefetched() block in __nf_queue() (patch 2/4 of that series,
-20261124151244.1423343-3-razor@blackwall.org, addresses the sibling
-skb_do_redirect() escape).  This check needs to stay outside the
-!sk_is_refcounted(skb->sk) branch.  If pinning req->rsk_listener on
-struct nf_queue_entry is preferred over dropping these packets, happy
-to send a v2 with that approach instead.
+This is the thread for the discussion.
 
- net/netfilter/nf_queue.c | 4 ++++
- 1 file changed, 4 insertions(+)
+https://patchwork.kernel.org/project/netdevbpf/patch/20261124070753.25972-1-18255117159@163.com/
 
-diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
-index 166d05e994ac..ee9d2ee49855 100644
---- a/net/netfilter/nf_queue.c
-+++ b/net/netfilter/nf_queue.c
-@@ -198,6 +198,10 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
- 	if (skb_sk_is_prefetched(skb)) {
- 		struct sock *sk = skb->sk;
- 
-+		if (READ_ONCE(sk->sk_state) == TCP_NEW_SYN_RECV &&
-+		    !refcount_read(&sk->sk_refcnt))
-+			return -ENOTCONN;
-+
- 		if (!sk_is_refcounted(sk)) {
- 			if (!refcount_inc_not_zero(&sk->sk_refcnt))
- 				return -ENOTCONN;
--- 
-2.56.1
+
+Best regards,
+Hans
 
