@@ -1,109 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795954026;
-	b=QzYBE3c+eGWsZ7tSnuXArRpkluDkqxa3TP5jNDb1o+ndKLrbCg6hPQDNuROjgahdSQp8
-	 Ul7LCMWOdn4h4Air/CA1/HFhdNZnIuOND4AgSsSkHNklC3CD7aRYvlT9KuI5kwomonMnm
-	 iXbJycPn38WQwbwYpGyefjwB68XMJa1dTagszuy0WvWnWRtuHJI5q1THJpGcqPS9/tm7z
-	 MbmSHzILddp+INJof25sBTcHytdkmZw1bhQNF3o6rMDRbPN+fEP9Wdq6udl+GPMnv8kLW
-	 8vs9+v1xkX2vCirtYO6e33e5J+dZmC07938EOLkkZ9ke9oQ5ipN0BvQWB3W/t46LdSw==
+	t=1795955106;
+	b=cz7jLU62SMO677SfGENKtEDrad6SdAGy1LjMr8uZ1xlLHOTeEac3Aj4TQGIwc+g+Pvdc
+	 yGyraoX8ieQVqKhPg4lAb0mp97fL9o3Z3GwXxPV+KS9YRdEXS+hJz48nlVfAqDreInj8E
+	 FwFUYgBb6+dctcH1902FGJNYONk0HFFOY3W+GgGjtcPYzTn3CqNrXzsIwIBRVN/ijAmGG
+	 C/UxRDtTuYrQh2GnY7N6bRHXLSm5F/L47IUtxwm/YFj4QvqOjfHBUGkxNK9Kl89fo4Lv7
+	 4bIFHUETjKfOaIaZCc323P+/17Hx9GvvvQ++mc8gYFjCJHQTuPxGPACrgdKbFGx4BHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795954026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955106;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=V+x1Kvw7eP5aDUFMkhaLUJQ5wgmZVc5D+gsF5ltuZiI=;
-	b=zZYCkPS0F8vt/BJbrO8qBsVuGSzh6MQCbTrcKm2wvrn0yhCTWcX006UZS438D9sqsqOT
-	 5WwJmSHak2qXQvvq6p2SX/UjoxElUhmnq26c258VdnXtdyipvMy4F/vgwR0DSVJJVI7M4
-	 bfeeZE7FLguRV/cEXG25gorgvnwQa9vMI4R3JQ7UBKuOjOLL4/5eYv3ozsk8vkKADvaiG
-	 Wt61ghPojNEIkSwr0MUljWktngAjlRo3UEcvl4rR5LYEYGmn2l3so83U7gZkjQGXJnjhY
-	 1XGmf8869Vm/2OeIKlP1Luyi5WRir+LZGBnoqi2Dsww5a4oKiQH7prHzK27esb37a+w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zirNMk5e8s5Jb2CRepc0hxGbXL9mhNnL1bAzS/cyydY=;
+	b=xEFAYnvNhaKVo09AZKkOV3Rd3wPED5/FutQpHeOQMCrGLXsVH9xTfDBuQ0YCE4aBd1tx
+	 S6KfnIfVXJEkKAStrT8iSBam1oW6PZ05Tq07iJhRZFfSzPzzs7/2szdVElUiVwBDC9c4T
+	 898LB/kHH37BpvU4xyYkeemR0zvz4BGtFCuZzRHrAo3RwQHwJkoALAfH/gaaSg3tFxLal
+	 FB/TB/FajTuFhu0+sL4Vd9dEqsqCNf8+VLZVPMcxNOIxG67AVE7iqCplAjRYmlmblpU+m
+	 9iaNEhfOhr0FAF7kDoRsglQs5zCP7+uDWW9sizeD/cQ68iHEjts8QULe8EFXzpIu+jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Fr417qCB;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P+uXzqOL;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02407606A680
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 12:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02407606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E06606A329
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 12:25:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08E06606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Fr417qCB
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c51373ae637so574537166b.3
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 04:07:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P+uXzqOL
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f048476ab9so66180725ad.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 04:25:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795954020; x=1796558820; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V+x1Kvw7eP5aDUFMkhaLUJQ5wgmZVc5D+gsF5ltuZiI=;
-        b=Fr417qCBCGQNu5f+5PffW8Q+2I0qsXPidzKafL3PJsRx4gy1rLDVkdX9dY7yhV/xi0
-         PqauOp0kuZxVtLa6/WD6PR5LSQ81qOwQjRHh3STtUyQo3oFq0pSlJZypKJEqwTnB54FF
-         EaPjEsxGaM+bAz4Rg9q8IVdDRZ+dJqkr6NFabvgOQAAGVDfyCkSrNY3P8vfa2XZsvCAM
-         qAESKCmdaDAQ/5wMrbRA2QjjM0MtHQuAT9AVG+okJ2aMD5uK0xddDxHl099f2nYAd61j
-         pT0EEl6mCdmCJpRMcycFLVX+dUKemCc+sg3Bjstogwzsq188n7CON87AAmv5XWsQOmT/
-         64BQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795954020; x=1796558820;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1795955105; x=1796559905; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V+x1Kvw7eP5aDUFMkhaLUJQ5wgmZVc5D+gsF5ltuZiI=;
-        b=VwS87Q0vR4Qf74cQiv7baVpZyEijTXbaHlPkfVkxAC+1C7Yto/2BNfMhu4TpG3Am8h
-         bIKq31a9dfJCKbnKqNr6dRCsyDMVs9RzHsH0Ze+OCD4c5dnchCld9yTZnLOjv5ntlZSD
-         dsqrGy1+CWeUdJUj3TxT0SPTXctfIr3BAfnLPF+iKaIZgLPK3ifooW0b5nhB0mgg7L+s
-         qY1WLEhk+XyEBF9oKYbZykt588mnfMmP3AhruUfTlGSt9vOrlm8DBgcos70sDE7FYTFG
-         64AqQ4nSxXNfn4boexriMj3SMkly8S0acgKdxEk7ppMWLtREP37mEQ3arPx4ZkadWjCc
-         xMRg==
-X-Forwarded-Encrypted: i=1; AL+hErGt635E6VTv/0aIDt9ocdXtBjbcMY7AT0n2CMSRBCl2h40i6ys6n8z6Ahm1AGqkSLz3s4UK7ao=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/p81YYKZhZU/NnA0y3r/ZSz5FlTSpZArwaP1wtHedH5lVam903
-	onbRRsxb7s6v6RVe90rikdJ8C7Oy6bwLqodwRcc65yriDwL1vNB42qYnNiWRNlGu9w==
-X-Gm-Gg: AZFdTZfc3CzV4gjH/gYFMoMKYqm0GKemXwtXdIxmocnu+fF+CO7/WzRVx8iFj6V3yaK
-	HIX9IM/KfEVrEQcGxer93WrVxv3lV6+yyXjW8a8Si7pUkuZcYyUzXZ2n1pPGYdciI7zO2LK8AKY
-	sBzqDkSDpgkEEHZogz2VFJp2uzDTG8z7nuzZ1BNT6St+YXm/RC99x370qJ+V/tGv2F+ZGbjdriL
-	MyXmFUSZ4Hvk5OUXnxyWgvGQUYBH50Q+nj4hOy75CpQIveIQTMLOOI0lI78WMX9PydqqL5IdPCT
-	JmT5r1eb5noG83ALriXPNlYGabNppUo0VRPUQY5o8uCcQwyuNF0IZyU/qesT+fD+6VvAzTfIlfm
-	l5eY1wj2ajGS4d5YU3dMvVBqwfwzhE/nV19969HURzyW9OL1ymSd44H4dpXHw9sFpfOeQawgZh4
-	3UjGUUw+7XhaUyKpnpxUnUkqOQO77XNtPUR7ixrxgiOZHylKDiGkSaJFDnjrIqY+JZbBVd2KzTS
-	RuPWt4T/uZQH7avvmBWCOHFewwnTWSH96o27MBYpMmsqZc6OjcxwNaHtvxXKiHt6siQLJkMb3Zw
-	7qHUa//vyfhIgvHALFormJZ+Sv26zkdthjXlRVqMTJgi3PUciq5EPUluDtfbzgWxqmJ2H9tvwrT
-	nipfqQoSTuggW8EoUoFO9DLRUzWhF5NEc0gzeWldxUsKSQhd58iJ67eku6Zd8YB1JcdEAYAIGGY
-	Ac6KK6+50Asv/ZAjavByZvEUnNhMX35kYMqC0u3zAMWBcAKV7BiRzVGo173r/QP5GzImuIeHVyZ
-	F6AX5KbJeh6FYoN1oD55U6gZXmxeU5lu0AK4xVxOqeTqJ2bwFud0KCmjSp9JbLy7SJcElP5Qju8
-	AtfNgkBEDJaupdGeBCeURFFDkwgxPVWUP0v6mxbJE/BUlpchJodP0E3I1raUjYtT
-X-Received: by 2002:a17:906:6992:b0:c51:24ea:2bd with SMTP id a640c23a62f3a-c513ab00b56mr1805951666b.39.1795954019980;
-        Sun, 29 Nov 2026 04:06:59 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54aff7aa.dip0.t-ipconnect.de. [84.175.247.170])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad026a4sm1071426566b.2.2026.11.29.04.06.58
+        bh=zirNMk5e8s5Jb2CRepc0hxGbXL9mhNnL1bAzS/cyydY=;
+        b=P+uXzqOLj7uPFyBBqK/cGMLnxMpZEyJKfluXuTMHKZd7uSDCSpjzF8RpmCAk9NOKiC
+         Xw962rbYG2P2PjVIHL87yW4KdQS5FE2nPhZrvtJCDiAh2foCP9dDJ/qB8T8wEW4fSq2D
+         h+4PbazNC9DMkRrqZNL3L/zrKEuO2xOLzBwbydxxMFsHa2tfg2wPntVL/BtabGXLPTVB
+         QkX/HdRjgHcUSkMfmo7M4Tg9NcNGRvrwmbaaxKbil9zD363ErVnIL9Ki8+T2HqDXQFtD
+         mqf5c/om+p21SZe5j1lk4YG7KFmIKRA7svqA3LWJgJS1sJWzIAmWU5VCqfFJFedPQwLm
+         3oBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795955105; x=1796559905;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zirNMk5e8s5Jb2CRepc0hxGbXL9mhNnL1bAzS/cyydY=;
+        b=vndro/KNGzl92pzK8quE+tZp9e8KYlIgvPvVoTabR7bvhYtvFNP11+xXAmzE77bD7i
+         iqRDXodaCtkoi7BJShalP/93FcJVaor+5E0Z4A8+4Sg2B4EbSgphD+/yLHJwOlLIs7JT
+         T5ZG7kcU4sIY+hEEAUL4/eTEQufX8UvMd28asrJrvtu3Ualr+DmEznZ/CEEMisPXSNMQ
+         5yhi9S4ty9+kmZQiCRPZIPobHHkwTyo9qnjybzMpi8v/syOnz7+C+RuC+/6CSPHYLhJ9
+         1U22Lr2ojOSIFFdpeSW8GCG/Qa1HOeKTtTDfU6npSERT3bFa3xVYNvybMFEFtFT2B4Wh
+         IRwg==
+X-Forwarded-Encrypted: i=1; AL+hErHEuOIHOoy4jmHJuU13DKZDB/s6RjxwLSePthfUgWq2vPC7L6+gTIdRlxeJunhOcXUB2sdnPu4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z810Q/Ion5bghQZCNZo2mUrc6uTIdW56Y+5WniQW4XlBgPRLyno
+	c5N2Zo/U4x4Au9H9Z+fAvvJ9tir8sTus2MrVocxdkb8Weno/1fnik4Iq
+X-Gm-Gg: AZFdTZf7ACnhD6jdFI2V141xgoLZtf+SECLt77L/Pa1Nj9qgHxCqaEtkjp5TeqgL+H9
+	6Ia2xsgZoi1bk9jNqihUvby/M/6H00uYnvPqa8XuwSNNOHsrv92Rg+WK5uJWD2JxPeyeYq/yxFA
+	YQQKQz+Ymww1fzrGHms5gbW/f17iXE8vTJ8elEpzJEK23bBd6yYkO9Qk5NtPoYgQNaNgw4OTGfw
+	SmTAUIC2DQzJd/HicVZIiVJ/j7SQwyn3idEdU4de6zitoEPTHmaELBL7r2cXB3FPGatErGOTpnV
+	sB1pRW0pcM52wYUiJ3hr80O91BbSc5DtIlAzo9Ga3Ja2g+4W9VZpkfb8Y3d01PErIAZ6v4F1u69
+	XQMAL2AS204mOLkejN7wak19BF7EuEn06irHfWZ2YD07pIAIXjIgmsQ8KlXlgk5titNAIxgTTUg
+	A1pwn7kIB23yQOXpGZaflIkP4lW4XnQ3FNrccT6pmPkhPL4MS6U60Jm8Jbwjcc7rEuJOnkqNWLu
+	AXIGGwPOeQacdBv47xXI+1qzIGU1TC+2sw2gM9lYOJ74SPkupKkAjpnOFjjWNAh0+H+nAN3PcAB
+	dkvOebH6qfm1uvxYqxK2eQMrQhcGKHSUIMHHFGvZQYwGSO0A0pDRD0uY8dHD0dr9Lri9ks+JzJb
+	q+5qiWGLo7/SlUfsuwjqUAG86zyPaJngzhXZ2R05ZUmlT6w==
+X-Received: by 2002:a17:902:c408:b0:2f0:4df4:8985 with SMTP id d9443c01a7336-2f04df48cadmr291463215ad.42.1795955105223;
+        Sun, 29 Nov 2026 04:25:05 -0800 (PST)
+Received: from bud02 ([143.248.188.96])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f13aa98101sm11203865ad.28.2026.11.29.04.25.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 04:06:58 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netfilter-devel@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	"David S . Miller" <davem@davemloft.net>,
+        Sun, 29 Nov 2026 04:25:04 -0800 (PST)
+From: SeungJong Ha <engineer.jjhama@gmail.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Shuah Khan <shuah@kernel.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	netdev@vger.kernel.org,
-	coreteam@netfilter.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf-next 0/2] net: offload the flows an ingress shaper on ifb hands back
-Date: Sun, 29 Nov 2026 13:07:01 +0100
-Message-ID: <20261129120703.708338-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+	Paolo Abeni <pabeni@redhat.com>
+Cc: SeungJong Ha <engineer.jjhama@gmail.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH] e100: fix use-after-free of the CB list in e100_clean_cbs()
+Date: Sun, 29 Nov 2026 21:24:32 +0900
+Message-ID: <20261129122433.3751894-1-engineer.jjhama@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261128-e100-cbs-uaf-v1-1-efda575f56e5@gmail.com>
+References: <20261128-e100-cbs-uaf-v1-1-efda575f56e5@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -115,60 +107,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Pablo,
+netdev AI review [1]:
 
-I know my flowtable series that keeps tc on the path of offloaded flows
-has to wait behind the ones you have under review. I am sending this one
-change from it ahead, because of a lot of feedback from OpenWrt users: many
-report that offloading no longer works once SQM shapes their download. It
-is independent of the series under review and applies to nf-next on its
-own. If you prefer to keep it in the queue, I am happy to hold it.
+> Can e100_tx_clean() reopen this gate while the list is being torn
+> down?
 
-sqm-scripts shapes the download with a tc ingress redirect to ifb. ifb
-hands the packets back with tc_skip_classify set, which skips the
-netfilter ingress hook too, so the flowtable never sees them and that
-direction of every offloaded flow takes the classic path.
+Yes, through netpoll in the tx timeout, ringparam and self-test paths.
+v2 frees the whole list under cb_lock, with dev_kfree_skb_any().
 
-Patch 1 runs only the flowtables of the device's ingress hook on what ifb
-hands back; the base chains still do not see it, so nft "fwd to ifb"
-from a netdev chain does not loop. Patch 2 adds the nft_flowtable.sh
-cases: an ifb shaper on veth1 (offload in both directions, ifb0 sees the
-whole transfer, a netdev base chain sees none of it, IPv4 and IPv6) and
-nft "fwd to ifb0" from a netdev base chain.
+> A netpoll e100_tx_clean() that runs after cb_to_clean has been set to
+> NULL would dereference NULL at cb->status.
 
-Tested in an x86_64 KVM guest on nf-next. nft_flowtable.sh passes all 68
-checks in three runs, and in one run on a KASAN and lockdep kernel
-without a report. Without patch 1, 4 checks fail in each of three runs:
-the forward chain carries 2112016 to 2126392 bytes of the 2097152 byte
-redirected direction. With the whole ingress hook run on the hand-back
-in place of patch 1, the fwd case loops: ifb0 sent 8127783044 bytes for
-the 2097152 byte file and the transfer failed (one run). No struct
-changes.
+Reproduced with netconsole and "ethtool -G", also without this patch.
+I'll fix it on v2.
 
-On OpenWrt, this patch is in PR #26305 [1] together with the tc change
-mentioned above, which a shaper on a PPPoE or VLAN device also needs.
-There, on a Xiaomi AX3600 with PPPoE over VLAN and sqm-scripts' CAKE at
-280 Mbit/s, the download ran at 268.9 Mbit/s with 16 of 16 flows
-offloaded and 28.3 % router CPU, against 269.2 Mbit/s and 38.5 % with
-offloading off (one run each).
+> the note about the prototype static analysis tool (and the Claude
+> Code involvement) only appears below the --- line.
 
-I used Claude (Anthropic) to help write these patches.
+Moved into the changelog in v2.
 
-[1] https://github.com/openwrt/openwrt/pull/26305
+The other points (the skb left in a CB after a TX DMA mapping error,
+the device still running when the list is freed, the e100_up() error
+path) are pre-existing and not touched by this series.
 
-Julius Bairaktaris (2):
-  net: pass the packets ifb hands back to the ingress flowtables
-  selftests: netfilter: nft_flowtable.sh: shape the ingress through ifb
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128-e100-cbs-uaf-v1-1-efda575f56e5%40gmail.com
 
- drivers/net/ifb.c                             |   4 +-
- include/linux/netfilter_netdev.h              |  39 +++++
- net/core/dev.c                                |  25 ++-
- tools/testing/selftests/net/netfilter/config  |   5 +
- .../selftests/net/netfilter/nft_flowtable.sh  | 159 ++++++++++++++++++
- 5 files changed, 230 insertions(+), 2 deletions(-)
-
-
-base-commit: 994089a3fa3882f27f4bed9fc5815ee7df502e88
--- 
-2.53.0
-
+pw-bot: cr
