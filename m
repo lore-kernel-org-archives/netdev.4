@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795974195;
-	b=wCEE/OG1A/KsccVh9rFTjGO7ClSGZ1ngLykO2lEsTTAlmKnckecf9oCmsrddKu40O9qV
-	 TvTqOwTpcFZKkT1BIzqFUy/P6NTzIqr4grfRfIy17T8CT7gcxkPl1uz6xOhhjOyFq3+Ps
-	 +OrxMfkbgjfxj/G6MUH3/FfUx4tsMXI/QQiXhCioiSRcSrY+jBs8FuAzxPSDErmEmfIAM
-	 RWFn/j9VxWEcrjKItxHJ2r49ztevOoEnomVfdmMVMdqqtOW162G+MuUvo7tqBmfAENS+C
-	 C+zFu/HvkFz8Z7gG6lXHdBdnPxuEQnKsYzdffMaIvEL84BC2/VRUiGO/LFQn6aYEHeQ==
+	t=1795974201;
+	b=4gLVrLrlQbdVGv8M5tgBwSAENde401mXGOGkqCNVSnmpLUNERlBkpZmJYpX5u3iqDNuX
+	 yCye8UP4lzg3n5Ry2kjZzqwkgEu436oPB1NwLhdZf6jtgZXQ3Dy6PPhHSEkpgZmCn8u7z
+	 CKURbLoBdTWuLI01YdG1STiDGpXkH5xRZPciz5PP5KZG2mRVPMQjuXqwJqepGCgNVLhfp
+	 suhntBgWOIQfqz4p8zoL85a30E+jCLpOctv4hbrOWoE84csCeft2bsrArAIaLzh0+oxUN
+	 6s2SIw2Q0+l64IHKBr5+O8Tm69Dbm5knodzcPJMKwxP/vTvNaIiVHFfrws6ZmWZLOfA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974201;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vd1K3yq+QiQv42oK7T14D2rw/1gKfmXR/Dsvj1HNTdg=;
-	b=1VkP5nmLsFC/NzQLQjUHALr/eFOW6cjNZ1oTJfz8+/uLypbis1umpiLMtF/hxwu/K+vO
-	 Ii0CRB9V9dTBiodXdgRp8k2JAiXFU7N2+AIrhMlBAJNK1laIndYQGcrcf+xPQxBWCoM1q
-	 F9tPmGWSt12f4MwLugix2+3H6Qd7B9tcWBYLsOZisC601eyiMBOShrUoL4XoO7WXq5+Ue
-	 gM7sUa5PkwxZmggSTJl2eiXjocfuHb+1QwU9NxOWpoJIW18Pw/oalkHbX7RxMKQqtGRsv
-	 gnwyT0cgumPhbZUlpDW/i0XmF3D92x2hlGsVKh/s+sl68s8lxPZKlECS7ePDHU0KUbg==
+	bh=Bx0S2FqMnyWfqmLh2t9Jr+QeASexhqZ+QVNiCqMZTkE=;
+	b=cU5tDiAOJq7Hpv4agDlpfhkT5FlcKyEn+Bp9PgD5H1ggjlblTLwXEIXxgRv61wzH2rZu
+	 JPzhf6z7E7M+P0bggdrPwPZYSa0QmwEFsq4jlnrEJ4OpKMIZhFtzteILchV7WrPpmXsQe
+	 ff+11CokRdLDCDaw+0gg27X3fsTFeDTzY6YE+uPx1ZclZxOe6wGbrxPbx94QlRRJoaFiK
+	 MkvLI4OoPP/57kZABKSI/Ujxg5CgEZuU8raHKh1n5hh6HP2MQL6LSL2GK6bENKZ6Roud5
+	 MjKz0bNjx3YHZJoghm8XDqZBvzYVQ/y+/PJgi1j02D11k/Sm87cCF0FUVPg/swo6hcQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jM4QMLXP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.47
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013047.outbound.protection.outlook.com [40.107.201.47])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XHHWQvbC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.47
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010047.outbound.protection.outlook.com [52.101.193.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 554A6606A334;
-	Sun, 29 Nov 2026 17:43:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 554A6606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AEF606A31C;
+	Sun, 29 Nov 2026 17:43:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9AEF606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jM4QMLXP
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XHHWQvbC
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Gf0RsyBnBc0F5jkyf6O/KfE2VZBiTO6ipB2IkN9pqEQoVs/lm+IW8RDj90HCuejYEUtZOvGSYKoooDLTGVadnZgmAHKSF9cVNzze+CA0M9bjysThPVOFuGbaks0dE60gugG+E2A/n51TowiUfeqr1FBJIWO8Tnf2fjMaYtuN2dBRzuP2YiLjkDd4J3tZKEjNjlIwNDFdBn0C0QdnP/c+iYgmbgE706taKnx1iaIrPpr/B0/l50/Y6gLa0GUsh4l2pHcTfkEhc6wUEx0+/WeCjjyMY3ClJRWZdfK82OBPCeg7VD8E3ZyQCWd5FPrHh4Y/bPto6VnVDo/nqThty5/PvQ==
+ b=bgv4Mzsbri92roctOwqWNl5jsM4EZUX2oo/B0v1t+qenHzLxS6hY9IzC8GCjEgkSzCAg0MfPvO9XQDJ0PeDCF3H9RsQ+eT9ycy9ujwQdS6pAHfvMi6BRtRuv58gnefPJh2FDIF14R2RirDWdlASKsuYn/DOQ3UW0stIwZSwLRKTiRlk+I9EsH8dXRgEGQqgAquGmGPs0VHwoTJjU64u08niiB6kHzZ4diHKQxfqtOl+l8tbuc16kjSULn5caRSVhvS5+fkE70cS++6nJQXxlBAGTqTFSUWCqjUWe2dpI7fr1iQfua3OVa1I/KwxtIIGO9/mf/koPo/9G3TeKaUG0qw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vd1K3yq+QiQv42oK7T14D2rw/1gKfmXR/Dsvj1HNTdg=;
- b=Oy+NL8Psb/wQClflS30kWqVrbzNrXYrLKfkyuej15pfsaW42Uqt7f130dpxprnD+KAFu5m1voieaiJ9YyfOsb1EfUUFYXSB2XNqijWiNmF2oAdmLM9UJuDsb1ksAiWk4ksFR/42F/cebv12m2gnsHO6M2a0t3bzgP1pSbutnRgawoDRiAZ5tv1MUJoJ00EUme4QJ7Yvp4GAXrCchzJeEhGyxDf9x767t9+HmOGcM7vzsu3GhWltY/C9u8xitaxPeoysHcwJj8lpNwrHbZbWXkxVb9tbKE0+YzQFoP5U5bRqXiXCsIFGkbti9xc+fqZP+z/YMc6pl/+H5u2Z4BBogFA==
+ bh=Bx0S2FqMnyWfqmLh2t9Jr+QeASexhqZ+QVNiCqMZTkE=;
+ b=USRsjHT+mLef2gnOx0EmV0/bcGMWUAxtbIKmAILbX2dv6nIDJRl1Wyj8GGO7oHvWgRjo65Urdo+8nNuIGMNAIXdA/xszBBUcCQymf+OgwekUk5rKNY+WTAVP/JX3x9k64hTmvPgQzk4LvYIrGov+FKDUMsAtafcvk15lq6jyKdXPXtVc0+SsrxG5ZKLJY8p95EPf139fxl+HCF2BVx8furfK/PK4xzQKdmfTezhbFSYgoBh4NAUYdVll6/j2fSy/7cp7wPyKBRH93q3KNimYJYgeWWiwodQEBA9du7THzRcSN6/ZBuS6SKZ7+uyMKDoqMpjU+oBt1ZcyfHxX8Tm36Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vd1K3yq+QiQv42oK7T14D2rw/1gKfmXR/Dsvj1HNTdg=;
- b=jM4QMLXPfopfwb0FClpG5blTMrNwilMQbf/0uYbRus4OkidbU7pQ9Pea0sysGMR5Vs0q4lmRAKw9jOarG9F8pnO1enGYjPpsalb+40irCLhXxjCAEUz4G00ttShKBTk0g66OroZbWAzSmrERbIr6S9rk21Z3MxIfRQKOERin34YCsNeeN3yrxmDv2TPpTamy8jyIj7bnegDbCxrNoy94iiE+P68+Y+aH3F5qps3h58I+bUJBs/IFO0l5t2CQLhA1ykt1+UTT/KABYyI5hfLsR5zM7wsymh19863xBJYzSc3x4AehRrGdAeU435Q4fMVQNadDyeWcjaUdJEqe8QRVNg==
-Received: from BN9PR03CA0369.namprd03.prod.outlook.com (2603:10b6:408:f7::14)
- by BY5PR12MB4131.namprd12.prod.outlook.com (2603:10b6:a03:212::13) with
+ bh=Bx0S2FqMnyWfqmLh2t9Jr+QeASexhqZ+QVNiCqMZTkE=;
+ b=XHHWQvbCg103Y+bVzjfH5+CBBgAsoU4kn11DuCMtNeAkBRTu28oXY2naTBPBHDYkLLywI0fH6cp6PbnI0MMh75LxuJddkxOg/4hLWNiHzSxLrTLYAHCz+do0u9zD1yRt1J36Q4Kgn8hwXfdDltYAgRwRcR80i942J5jEVC/Wphi+olb0Kw3/XJFsEgeIL0VgxwiqqSWEbzP9WsIDlbekmAsSZQjWBvXD31dY9MRXcX8QsSdY42Psf9If31lpL3YuVEeQ7QTYitpfB2BJcUcc7XEfB4aYHV5OK6K+eNDojhQKMCjsPxv5AJ+IEgTk29VfnKKMwW4BJsP9tmgwxHG0rA==
+Received: from BN9PR03CA0372.namprd03.prod.outlook.com (2603:10b6:408:f7::17)
+ by CH3PR12MB9080.namprd12.prod.outlook.com (2603:10b6:610:1a7::12) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sun, 29 Nov
- 2026 17:43:10 +0000
+ 2026 17:43:14 +0000
 Received: from LV8PEPF00000068.namprd03.prod.outlook.com
- (2603:10b6:408:f7:cafe::84) by BN9PR03CA0369.outlook.office365.com
- (2603:10b6:408:f7::14) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:408:f7:cafe::22) by BN9PR03CA0372.outlook.office365.com
+ (2603:10b6:408:f7::17) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 17:43:10 +0000
+ 29 Nov 2026 17:43:14 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -83,18 +83,18 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
 Received: from mail.nvidia.com (216.228.117.161) by
  LV8PEPF00000068.mail.protection.outlook.com (10.167.248.41) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 17:43:09 +0000
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 17:43:14 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 09:43:02 -0800
+ 2026 09:43:07 -0800
 Received: from rnnvmail203.nvidia.com (10.129.68.9) by rnnvmail201.nvidia.com
  (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 09:43:01 -0800
+ 2026 09:43:07 -0800
 Received: from vdi.nvidia.com (10.127.8.12) by mail.nvidia.com (10.129.68.9)
  with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Sun, 29
- Nov 2026 09:42:57 -0800
+ Nov 2026 09:43:02 -0800
 From: Yishai Hadas <yishaih@nvidia.com>
 To: <jgg@ziepe.ca>, <leon@kernel.org>
 CC: <linux-rdma@vger.kernel.org>, <netdev@vger.kernel.org>,
@@ -102,9 +102,9 @@ CC: <linux-rdma@vger.kernel.org>, <netdev@vger.kernel.org>,
 	<kuba@kernel.org>, <pabeni@redhat.com>, <edumazet@kernel.org>,
 	<davem@davemloft.net>, <andrew+netdev@lunn.ch>, <dtatulea@nvidia.com>,
 	<moshe@nvidia.com>, <yishaih@nvidia.com>, <maorg@nvidia.com>
-Subject: [PATCH V3 rdma-next 11/21] RDMA/mlx5: Add shadow FIFO infrastructure for UMR completions
-Date: Sun, 29 Nov 2026 19:41:36 +0200
-Message-ID: <20261129174146.34295-12-yishaih@nvidia.com>
+Subject: [PATCH V3 rdma-next 12/21] RDMA/mlx5: Verify UMR CQ polling against a hostile NIC
+Date: Sun, 29 Nov 2026 19:41:37 +0200
+Message-ID: <20261129174146.34295-13-yishaih@nvidia.com>
 X-Mailer: git-send-email 2.18.1
 In-Reply-To: <20261129174146.34295-1-yishaih@nvidia.com>
 References: <20261129174146.34295-1-yishaih@nvidia.com>
@@ -121,206 +121,405 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF00000068:EE_|BY5PR12MB4131:EE_
-X-MS-Office365-Filtering-Correlation-Id: f293afe3-2220-41fe-eaa5-08df4e403c03
+X-MS-TrafficTypeDiagnostic: LV8PEPF00000068:EE_|CH3PR12MB9080:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5c8541b1-d393-45e7-88e0-08df4e403ebd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|82310400026|23010399003|261021133027099003|261021130227099003|10067099003|11063799006|56012099006|5023799004|261026121527099003|261026135527099003|261026130827099003|261021135927099003|261022115727099003|261021121427099003|261026140227099003|261028144727099003|261021123027099003|261022075727099003|261102123227099003|261022105027099003|261022113327099003|261009223027099003|22082099003|18002099003;
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|22082099003|261009223027099003|18002099003|6133799003|10067099003|5023799004|56012099006|11063799006|261022105027099003|261021135927099003|261026121527099003|261021121427099003|261028144727099003|261022075727099003|261102123227099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	VcQauC/o1YiTftU1BJyRg/qpVWLgiN2lYoo1EOcV4YXGqhPuCN3pZZw3koQuWVqzqgJCgBBi4l9sqGYEY2LZJcOgQZCjyxDx3VZ+eSnE2K1a3E3zPO6GPXs1J/7EM979zFAhlcCbVdLn9lQw7COy4Ez2PGYbG9p7h7baNQDaB4LENdr5I7yy1iWKEy38TCRs4YalNvsIo4v3HI7ubj3Ggn7UwHjSzFQYN6/Vc30iHE3XMk/6SnWPx4puT9TUh+fJ1WvM9Ef5ki9A+qFuJ7/AC6ceoYvTjIg4S09rT8F4/GbptFlanddeF3Y+PWL3cQDt1ta7UBMTDTquY16OS4fQIBbER7s3wNZAsnpP0A98N6R6znUjEFizhYTo0kOYSmQi7ZaI6M08uBbMmiynuZwwNOdWkzNRuQAkgE5Vo4lQ7/+uU/tuQlChC0FDesYfmuDwd9txqjCMxZZiPjznU/KyZ4fZ3VJoAL+5V9zjTYlD6wHQ9yjJZFk5NzoqAiYmoVWSmPiBsDsRGMc319r9iy3mjYpJ7m3aC0eDdRXrCCETf+Og3qfth6yEGePI7pXD3bmcPyOwUl4uW2ccKmob+8s5wu+FtsXi+ohBqMWk37fj5TAYFTnugffQUJgJMIT0qxmEZ1o+3rNo5zYPi/hSTkHte8kaOSsOghSUzJdWORJf/n8oRIcWGyPXWSzpcA+nVnOuvUOFqWR3GD7GksrHA5JpYg==
+	ZdTgdCHlARD8gXyUAoDt0GU2SIUM5btgUYlvIVPN9OvRt45GZPzD5j4UccZjP8RFMHxM1uiFKG3KuJlvHEIL6GUDHj//9tV6cibDalkRYnKNMWf8oflxvWfKiWOEHob3gNFoYsZamGjFycAFsEhaOyEF9sJQsH2S08a/miHa9fF3krotUNKzSUQ6c21p3pmD5JJVn2NDR59MUkiKpiY/hH7QhD2NyYPT3u9eW4Z4zD7J/OFu8We1Nvmf2Ag9JIiBwdz0lRYhehTlOwWgO6xzoo7JHX6JpqpkPgEooCNhMtpAwn2FwQVIjDPRsDKmRajKB0p0bc3nU7Yb/tgR7TN1Mzjm6DhplnE7l1aIxCjqr/IlEoWMHjbN+nx8tMi8seFR5iwWsycmOx4Y2SBd5ZuzX47KOw7BY0SflVit8/7ydMvaH/4Xj/Ig6hEiXaArn1B5BOI9FM0fVHTTBuwVn2CxQQiPJLP2J9vkye1NYEdDwVcQaHgZhQE5UNBTu8yTVMUZSLWAPXdafN+QJfqD4Se1tQ1/kA3ixEWXYHSTjyO0Es9r1cHltojPo4Y0U/LvVnt6XVv1yfq+l8gNzqhFWubuNP5g3tjgd7emcrL4s6ZSW5zPr4IL4irNLThI1fcNfy1vMGWhwFNeuCfG+g6s6P2Tmdj+3Q0/dg4Yr269vTQV8hLaR6zeGbS4YmZoTaL7udEgQtOSgdt3AMi1AP1Diryc5w==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(82310400026)(23010399003)(261021133027099003)(261021130227099003)(10067099003)(11063799006)(56012099006)(5023799004)(261026121527099003)(261026135527099003)(261026130827099003)(261021135927099003)(261022115727099003)(261021121427099003)(261026140227099003)(261028144727099003)(261021123027099003)(261022075727099003)(261102123227099003)(261022105027099003)(261022113327099003)(261009223027099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(22082099003)(261009223027099003)(18002099003)(6133799003)(10067099003)(5023799004)(56012099006)(11063799006)(261022105027099003)(261021135927099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022075727099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	ioVpwH2CToLScCAO8fiqd6GieYVHtDggUr9eUym+Fyqr70Y3lqfZ/eO6jflx4pvzqpG/Wc3QD85pEFPlL2PhSJdSDtj7paQV/CTzhUgiAO/L0KWGFQEAfimnQA2vT3d092vjTgtAtzp27CLeP3Ao0+WIG3Cfqwn0nRh0yvi5/X60wUB4KmGjvLQ4fjoyWM0ErnDKnwqik4l2jLT7FjZls9r123ZhkmhasXPPbMOApXTxGObWIlmaf31r4rCWyqOdKFG1AYr8f4BaPT6hqJT9b4lMXm2kTjPxq24TmienIhewuQuaxCT+ovtvWZA6PEZm1ku3ZjKXmABjXpCF8d48vUzDeIAb+61ezEL5tc5J40Df6Wp45EfajdwHl/jN9IzxWi0xBy96c4kGRjE1qbe7z8zZq4bKfTYV5jhsYQWDsX9dYanKgyrz5HFUhBD/J0qm
+	yE+iiNFUDBZ9+NJSUelpPaxEya476Gw5tsXsPPZaOFMXnxkxxGWbOUgDYAvJArVtTUysz3dSX28VakSfTEQSEdHMhwSHq1z7Lh5ROyKf+QUlj0WUgM9GLmnYz5lPm9OPf3tu79FtOGn2rTG22oeyO8NUfkz6DK9IR9fnIXhimHqCLcC8Qo3a4aEz8u2zsHJ8qhQOpO4ITHoMtrFYHH7oTf+ROC6orlAnzW85r9uyQQfON7d+SiDuuVLjPbShwLmpgP3dFrKs0sg09VnMakUZKQ7Q0jlZPhXfHkdGGFXr9+W4b5wCyP1hnzpnLfJ4wGu5RPzxX2R7TmsMk4ceIYRfOAUsBUBiW8Q57IwCqeufMv8a+MDbTxmCQZWrwKH0yCk44so2BOu1n3woICrPKVM4iEKuBr+jNorBV73rBt6h7eaDcyuh30GIgI8SievvQSQp
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 17:43:09.9911
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 17:43:14.5701
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f293afe3-2220-41fe-eaa5-08df4e403c03
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5c8541b1-d393-45e7-88e0-08df4e403ebd
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	LV8PEPF00000068.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4131
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9080
 
-The UMR CQ is polled by the generic path, which finds the completed
-request by indexing qp->sq.wrid[] with the CQE wqe_counter. A hostile
-NIC can forge it to complete a request other than the one that really
-completed, or one that is not pending at all.
+The generic poll path trusts the CQE content: its opcode, QPN and
+wqe_counter decide which request is completed and which waiter is woken.
+A forged CQE can therefore complete a request the driver never posted,
+or one that already completed. The driver then writes through a context
+it no longer owns, which corrupts memory, as the context is usually on
+the waiter's stack.
 
-The UMR QP signals every WR, and its send queue completes in posting
-order. In adversarial mode, keep a FIFO of the posted UMR contexts, so
-a follow-up patch can check each CQE against the oldest pending
-request instead of trusting it. Each context also records the
-SQ producer counter it was posted at, as its address alone doesn't
-identify the post: it is usually on the stack and reused across posts.
+In adversarial mode, poll the UMR CQ with a dedicated poller that does
+not take the CQE's word for it. The driver keeps a shadow FIFO of its
+posted requests, and a CQE is accepted only if its opcode and QPN match
+the UMR QP and its full wqe_counter matches the oldest pending request,
+one already passed to the doorbell. The context is then taken from the
+FIFO, never from the CQE. This cannot prove that the NIC really executed
+the request, as it can always report the oldest one as completed; it
+ensures that the driver completes only a context it owns, once and in
+order.
 
-Nothing consumes the FIFO yet.
+The generic poll path must not run at all in adversarial mode. Kernel
+ULPs are kept off the device and user CQs are polled by userspace, so
+the UMR CQ is the only CQ the kernel polls. mlx5_ib_poll_cq() checks the
+mode once per call, and polls only a CQ marked for UMR verification,
+which is set under cq->lock before the UMR QP is published. Any other
+CQ, and the UMR CQ once polling stopped, returns no CQE and nothing is
+consumed. Outside adversarial mode the poll path is unchanged.
+
+A CQE that fails validation proves the NIC is forging completions, so
+nothing it reports on this QP can be trusted any more. Mark the UMR
+path permanently failed, so neither a new post nor a QP recovery can
+reopen it, stop interpreting this CQ and force the mlx5_core health
+recovery. The forced variant is needed because such a NIC still looks
+healthy to the fatal sensors. Recovery moves the device to the internal
+error state, and the existing flush then completes the pending requests
+in software and wakes their waiters, so this path does not complete
+them itself.
+
+A non-flush error CQE is valid only while the UMR path is active: a real
+failure moves the QP to error, after which the NIC returns only flush
+errors until the recovery resets it. Accept one only by moving the state
+from active to recover atomically, and treat it as forged otherwise, so
+a single recovery runs at a time.
+
+On teardown, stop polling the CQ before destroying the UMR QP, so a CQE
+for the destroyed QP, or for a reused QPN, is never completed to a
+waiter.
 
 Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
 ---
- drivers/infiniband/hw/mlx5/mlx5_ib.h | 10 +++++++
- drivers/infiniband/hw/mlx5/umr.c     | 43 +++++++++++++++++++++++-----
- drivers/infiniband/hw/mlx5/umr.h     |  6 ++++
- 3 files changed, 52 insertions(+), 7 deletions(-)
+ drivers/infiniband/hw/mlx5/cq.c      | 192 +++++++++++++++++++++++++++
+ drivers/infiniband/hw/mlx5/mlx5_ib.h |   5 +
+ drivers/infiniband/hw/mlx5/umr.c     |  38 ++++++
+ 3 files changed, 235 insertions(+)
 
-diff --git a/drivers/infiniband/hw/mlx5/mlx5_ib.h b/drivers/infiniband/hw/mlx5/mlx5_ib.h
-index 60c454a8c6ac..fdc2e9de8548 100644
---- a/drivers/infiniband/hw/mlx5/mlx5_ib.h
-+++ b/drivers/infiniband/hw/mlx5/mlx5_ib.h
-@@ -759,6 +759,12 @@ enum {
- 	MLX5_UMR_STATE_ERR,
- };
+diff --git a/drivers/infiniband/hw/mlx5/cq.c b/drivers/infiniband/hw/mlx5/cq.c
+index 79a2ef1a767f..4c82b8a37356 100644
+--- a/drivers/infiniband/hw/mlx5/cq.c
++++ b/drivers/infiniband/hw/mlx5/cq.c
+@@ -37,6 +37,7 @@
+ #include "mlx5_ib.h"
+ #include "srq.h"
+ #include "qp.h"
++#include "umr.h"
  
-+#define MLX5_UMR_MAX_WR 128
-+static_assert((MLX5_UMR_MAX_WR & (MLX5_UMR_MAX_WR - 1)) == 0,
-+	      "MLX5_UMR_MAX_WR must be a power of two for FIFO index masking");
-+
-+struct mlx5r_umr_context;
-+
- struct umr_common {
- 	struct ib_pd	*pd;
- 	struct ib_cq	*cq;
-@@ -772,6 +778,10 @@ struct umr_common {
- 	unsigned int state;
- 	/* Protects from repeat UMR QP creation */
- 	struct mutex init_lock;
-+	/* Posted UMR contexts in posting order, adversarial_mode only */
-+	struct mlx5r_umr_context **pending;
-+	u32 pending_head;
-+	u32 pending_tail;
- };
- 
- struct mlx5_ib_port_resources {
-diff --git a/drivers/infiniband/hw/mlx5/umr.c b/drivers/infiniband/hw/mlx5/umr.c
-index 9688b8094e6a..7e71224cd016 100644
---- a/drivers/infiniband/hw/mlx5/umr.c
-+++ b/drivers/infiniband/hw/mlx5/umr.c
-@@ -98,9 +98,7 @@ static int umr_check_mkey_mask(struct mlx5_core_dev *mdev, u64 mask)
- 	return 0;
+ #define UVERBS_MODULE_NAME mlx5_ib
+ #include <rdma/uverbs_named_ioctl.h>
+@@ -594,6 +595,190 @@ static int poll_soft_wc(struct mlx5_ib_cq *cq, int num_entries,
+ 	return npolled;
  }
  
--enum {
--	MAX_UMR_WR = 128,
--};
-+#define MAX_UMR_WR MLX5_UMR_MAX_WR
- 
- static int mlx5r_umr_qp_rst2rts(struct mlx5_ib_dev *dev, struct ib_qp *qp)
- {
-@@ -181,6 +179,16 @@ int mlx5r_umr_resource_init(struct mlx5_ib_dev *dev)
- 	if (ret)
- 		goto destroy_qp;
- 
-+	if (dev->ib_dev.adversarial_mode) {
-+		dev->umrc.pending = kcalloc(MAX_UMR_WR,
-+					    sizeof(*dev->umrc.pending),
-+					    GFP_KERNEL);
-+		if (!dev->umrc.pending) {
-+			ret = -ENOMEM;
-+			goto destroy_qp;
++/**
++ * mlx5_ib_cq_stop_polling - stop interpreting CQEs on a CQ
++ * @ibcq: the CQ
++ *
++ * For adversarial_mode only, where mlx5_ib_poll_cq() polls a CQ only while
++ * umr_verify is set. Takes cq->lock, which mlx5_ib_poll_cq() holds while
++ * polling, so no poll is in flight on return and later polls return no CQE
++ * from the NIC.
++ */
++void mlx5_ib_cq_stop_polling(struct ib_cq *ibcq)
++{
++	struct mlx5_ib_cq *cq = to_mcq(ibcq);
++	unsigned long flags;
++
++	spin_lock_irqsave(&cq->lock, flags);
++	cq->umr_verify = false;
++	spin_unlock_irqrestore(&cq->lock, flags);
++}
++
++/*
++ * Poll one CQE of the UMR CQ in adversarial_mode. A CQE is accepted only if
++ * it matches the oldest request in the shadow FIFO, otherwise the device is
++ * treated as compromised.
++ */
++static int mlx5_ib_poll_one_umr(struct mlx5_ib_cq *cq, struct ib_wc *wc)
++{
++	struct mlx5_ib_dev *dev = to_dev(cq->ibcq.device);
++	struct mlx5r_umr_context *expected;
++	struct umr_common *umrc = &dev->umrc;
++	struct mlx5_err_cqe err_cqe;
++	struct mlx5_cqe64 *cqe64;
++	struct mlx5_ib_wq *wq;
++	struct mlx5_ib_qp *qp;
++	struct ib_qp *ibqp;
++	u16 wqe_ctr;
++	u8 opcode;
++	u32 head;
++	u32 sop_qpn;
++	u32 qpn;
++	u8 sop;
++	int idx;
++	void *cqe;
++
++	cqe = next_cqe_sw(cq);
++	if (!cqe)
++		return -EAGAIN;
++
++	cqe64 = (cq->mcq.cqe_sz == 64) ? cqe : cqe + 64;
++	++cq->mcq.cons_index;
++	/*
++	 * Read each field once, so a NIC rewriting the CQE cannot change it
++	 * between validation and use.
++	 */
++	rmb();
++	opcode  = READ_ONCE(cqe64->op_own) >> 4;
++	sop_qpn = ntohl(READ_ONCE(cqe64->sop_drop_qpn));
++	qpn     = sop_qpn & 0xffffff;
++	sop     = sop_qpn >> 24;
++	wqe_ctr = be16_to_cpu(READ_ONCE(cqe64->wqe_counter));
++
++	/*
++	 * umr_verify is set before the UMR QP is published, so a CQE
++	 * seen while the QP is NULL is forged. Teardown stops polling before
++	 * the QP is destroyed.
++	 */
++	ibqp = smp_load_acquire(&dev->umrc.qp);
++	if (unlikely(!ibqp)) {
++		mlx5_ib_err(dev, "CQE on the UMR CQ before its QP is published\n");
++		goto forged_cqe;
++	}
++	qp = to_mqp(ibqp);
++	wq = &qp->sq;
++	idx = wqe_ctr & (wq->wqe_cnt - 1);
++
++	if (unlikely((opcode != MLX5_CQE_REQ && opcode != MLX5_CQE_REQ_ERR) ||
++		     qpn != umrc->qpn || sop != MLX5_OPCODE_UMR)) {
++		mlx5_ib_err(dev,
++			    "Unexpected CQE on UMR CQ: opcode 0x%x sop 0x%x qpn 0x%x\n",
++			    opcode, sop, qpn);
++		goto forged_cqe;
++	}
++
++	/* Pairs with smp_store_release() in mlx5r_umr_post_send() */
++	head = umrc->pending_head;
++	expected = smp_load_acquire(&umrc->pending[head & (MLX5_UMR_MAX_WR - 1)]);
++
++	if (unlikely(!expected)) {
++		mlx5_ib_err(dev,
++			    "UMR CQE wqe_ctr 0x%x with an empty shadow FIFO, possible NIC forgery\n",
++			    wqe_ctr);
++		goto forged_cqe;
++	}
++
++	if (unlikely(wqe_ctr != expected->wqe_ctr)) {
++		mlx5_ib_err(dev,
++			    "UMR wqe_ctr 0x%x mismatch with expected context, possible NIC forgery\n",
++			    wqe_ctr);
++		goto forged_cqe;
++	}
++
++	/*
++	 * A WQE records wq->head when posted, and mlx5r_ring_db() then advances
++	 * wq->head. If they are still equal, mlx5r_ring_db() was not reached
++	 * yet, so the WQE was never handed to the NIC.
++	 */
++	if (unlikely(wq->wqe_head[idx] == READ_ONCE(wq->head))) {
++		mlx5_ib_err(dev,
++			    "UMR CQE wqe_ctr 0x%x for an uncommitted WQE, possible NIC forgery\n",
++			    wqe_ctr);
++		goto forged_cqe;
++	}
++
++	if (opcode == MLX5_CQE_REQ) {
++		wc->status = IB_WC_SUCCESS;
++	} else {
++		/* Copy the CQE, so its syndrome is read once */
++		err_cqe = *(struct mlx5_err_cqe *)cqe64;
++		mlx5_handle_error_cqe(dev, &err_cqe, wc);
++		/*
++		 * A real failure during a recovery is forged, the QP
++		 * only flushes.
++		 */
++		if (wc->status != IB_WC_WR_FLUSH_ERR &&
++		    cmpxchg(&umrc->state, MLX5_UMR_STATE_ACTIVE,
++			    MLX5_UMR_STATE_RECOVER) != MLX5_UMR_STATE_ACTIVE) {
++			mlx5_ib_err(dev,
++				    "UMR error CQE status %d in state %d, possible NIC forgery\n",
++				    wc->status, READ_ONCE(umrc->state));
++			goto forged_cqe;
 +		}
 +	}
 +
- 	dev->umrc.cq = cq;
- 
- 	sema_init(&dev->umrc.sem, MAX_UMR_WR);
-@@ -208,6 +216,7 @@ void mlx5r_umr_resource_cleanup(struct mlx5_ib_dev *dev)
- 	/* After device init, UMR cp/qp are not unset during the lifetime. */
- 	ib_destroy_qp(dev->umrc.qp);
- 	ib_free_cq(dev->umrc.cq);
-+	kfree(dev->umrc.pending);
- }
- 
- int mlx5r_umr_init(struct mlx5_ib_dev *dev)
-@@ -236,7 +245,8 @@ void mlx5r_umr_cleanup(struct mlx5_ib_dev *dev)
- }
- 
- 
--static int mlx5r_umr_post_send(struct ib_qp *ibqp, u32 mkey, struct ib_cqe *cqe,
-+static int mlx5r_umr_post_send(struct ib_qp *ibqp, u32 mkey,
-+			       struct mlx5r_umr_context *ctx,
- 			       struct mlx5r_umr_wqe *wqe, bool with_data)
- {
- 	unsigned int wqe_size =
-@@ -244,6 +254,8 @@ static int mlx5r_umr_post_send(struct ib_qp *ibqp, u32 mkey, struct ib_cqe *cqe,
- 			    sizeof(struct mlx5r_umr_wqe) -
- 				    sizeof(struct mlx5_wqe_data_seg);
- 	struct mlx5_core_dev *mdev = qp_to_mdev(ibqp);
-+	struct mlx5_ib_dev *dev = to_dev(ibqp->device);
-+	struct umr_common *umrc = &dev->umrc;
- 	struct mlx5_ib_qp *qp = to_mqp(ibqp);
- 	struct mlx5_wqe_ctrl_seg *ctrl;
- 	union {
-@@ -266,13 +278,30 @@ static int mlx5r_umr_post_send(struct ib_qp *ibqp, u32 mkey, struct ib_cqe *cqe,
- 		goto out;
- 
- 	qp->sq.wr_data[idx] = MLX5_IB_WR_UMR;
-+	if (dev->ib_dev.adversarial_mode) {
-+		/* mlx5r_finish_wqe() advances cur_post, so record it first */
-+		ctx->wqe_ctr = qp->sq.cur_post;
-+	}
- 
- 	mlx5r_memcpy_send_wqe(&qp->sq, &cur_edge, &seg, &size, wqe, wqe_size);
- 
--	id.ib_cqe = cqe;
-+	id.ib_cqe = &ctx->cqe;
- 	mlx5r_finish_wqe(qp, ctrl, seg, size, cur_edge, idx, id.wr_id, 0,
- 			 MLX5_FENCE_MODE_INITIATOR_SMALL, MLX5_OPCODE_UMR);
- 
++	/* Pop the shadow FIFO head: validated, dispatch to its waiter */
++	WRITE_ONCE(umrc->pending[head & (MLX5_UMR_MAX_WR - 1)], NULL);
++	umrc->pending_head = head + 1;
++	wc->wr_cqe = &expected->cqe;
++
++	wc->qp = &qp->ibqp;
++	wq->tail = wq->wqe_head[idx] + 1;
++	/* Advance wq->last_poll, the internal error flush starts from it */
++	handle_atomics(qp, cqe64, wq->last_poll, idx);
++
++	return 0;
++
++forged_cqe:
++	/* mlx5_ib_poll_cq() updates the CI only for a returned completion */
++	mlx5_cq_set_ci(&cq->mcq);
 +	/*
-+	 * Push to the shadow FIFO before the doorbell, so the entry exists
-+	 * before a CQE for it can arrive. A hostile NIC can post a CQE before
-+	 * the doorbell, so the UMR CQ poller, on another CPU, can't rely on
-+	 * the doorbell to see ctx->wqe_ctr and ctx->cqe.done with the entry.
-+	 * Publish it with a release, which pairs with the poller's acquire.
++	 * The NIC forged a CQE. Fail the UMR path for good, ignore any later
++	 * CQE and force the health recovery, as the fatal sensors still read
++	 * clean. The internal error flush then completes the waiters. Return
++	 * an error, not -EAGAIN, as a CQE was consumed.
 +	 */
-+	if (dev->ib_dev.adversarial_mode) {
-+		smp_store_release(&umrc->pending[umrc->pending_tail & (MAX_UMR_WR - 1)],
-+				  ctx);
-+		umrc->pending_tail++;
++	umrc->state = MLX5_UMR_STATE_ERR;
++	cq->umr_verify = false;
++	mlx5_trigger_health_work_force(dev->mdev);
++	return -EIO;
++}
++
++/*
++ * mlx5_poll_one() trusts the CQE, so it must not run in adversarial_mode.
++ * Kernel ULPs are kept off the device and user CQs are polled by
++ * userspace, so only the UMR CQ is polled here, by its verifying poller.
++ * Any other CQ, and the UMR CQ before its poller is set up or once polling
++ * stopped, returns no CQE and nothing is consumed.
++ *
++ * Called with cq->lock held, which serializes umr_verify changes.
++ */
++static int mlx5_ib_poll_cq_adversarial(struct mlx5_ib_cq *cq, int num_entries,
++				       struct ib_wc *wc)
++{
++	int npolled;
++
++	if (!cq->umr_verify)
++		return 0;
++
++	for (npolled = 0; npolled < num_entries; npolled++) {
++		if (mlx5_ib_poll_one_umr(cq, wc + npolled))
++			break;
 +	}
 +
- 	mlx5r_ring_db(qp, 1, ctrl);
++	return npolled;
++}
++
+ int mlx5_ib_poll_cq(struct ib_cq *ibcq, int num_entries, struct ib_wc *wc)
+ {
+ 	struct mlx5_ib_cq *cq = to_mcq(ibcq);
+@@ -617,11 +802,18 @@ int mlx5_ib_poll_cq(struct ib_cq *ibcq, int num_entries, struct ib_wc *wc)
+ 	if (unlikely(!list_empty(&cq->wc_list)))
+ 		soft_polled = poll_soft_wc(cq, num_entries, wc, false);
  
++	if (unlikely(ibcq->device->adversarial_mode)) {
++		npolled = mlx5_ib_poll_cq_adversarial(cq, num_entries - soft_polled,
++						      wc + soft_polled);
++		goto set_ci;
++	}
++
+ 	for (npolled = 0; npolled < num_entries - soft_polled; npolled++) {
+ 		if (mlx5_poll_one(cq, &cur_qp, wc + soft_polled + npolled))
+ 			break;
+ 	}
+ 
++set_ci:
+ 	if (npolled)
+ 		mlx5_cq_set_ci(&cq->mcq);
  out:
-@@ -302,7 +331,7 @@ static int mlx5r_umr_recover(struct mlx5_ib_dev *dev, u32 mkey,
- 	 * This will ensure that all the previous WRs got a completion before
- 	 * we set the QP state to RESET.
- 	 */
--	err = mlx5r_umr_post_send(umrc->qp, mkey, &umr_context->cqe, wqe,
-+	err = mlx5r_umr_post_send(umrc->qp, mkey, umr_context, wqe,
- 				  with_data);
- 	if (err) {
- 		mlx5_ib_warn(dev, "UMR recovery post send failed, err %d\n", err);
-@@ -383,7 +412,7 @@ static int mlx5r_umr_post_send_wait(struct mlx5_ib_mr *mr,
- 			continue;
- 		}
- 
--		err = mlx5r_umr_post_send(umrc->qp, mkey, &umr_context.cqe, wqe,
-+		err = mlx5r_umr_post_send(umrc->qp, mkey, &umr_context, wqe,
- 					  with_data);
- 		mutex_unlock(&umrc->lock);
- 		if (err) {
-diff --git a/drivers/infiniband/hw/mlx5/umr.h b/drivers/infiniband/hw/mlx5/umr.h
-index 5f5af250d534..00d40ca1cc78 100644
---- a/drivers/infiniband/hw/mlx5/umr.h
-+++ b/drivers/infiniband/hw/mlx5/umr.h
-@@ -89,6 +89,12 @@ struct mlx5r_umr_context {
- 	struct ib_cqe cqe;
- 	enum ib_wc_status status;
- 	struct completion done;
-+	/*
-+	 * SQ producer counter the WQE was posted at, matched against the CQE
-+	 * wqe_counter in adversarial_mode. Unlike the context address, which
-+	 * is reused across posts, or the ring slot, it identifies the WQE.
-+	 */
-+	u16 wqe_ctr;
+diff --git a/drivers/infiniband/hw/mlx5/mlx5_ib.h b/drivers/infiniband/hw/mlx5/mlx5_ib.h
+index fdc2e9de8548..6430f507f036 100644
+--- a/drivers/infiniband/hw/mlx5/mlx5_ib.h
++++ b/drivers/infiniband/hw/mlx5/mlx5_ib.h
+@@ -592,6 +592,8 @@ struct mlx5_ib_cq {
+ 	enum ib_cq_notify_flags notify_flags;
+ 	struct work_struct	notify_work;
+ 	u16			private_flags; /* Use mlx5_ib_cq_pr_flags */
++	/* adversarial_mode: polled by the verifying UMR poller */
++	bool			umr_verify;
  };
  
- struct mlx5r_umr_wqe {
+ struct mlx5_ib_wc {
+@@ -769,6 +771,8 @@ struct umr_common {
+ 	struct ib_pd	*pd;
+ 	struct ib_cq	*cq;
+ 	struct ib_qp	*qp;
++	/* Checked against each CQE in adversarial_mode */
++	u32		qpn;
+ 	/* Protects from UMR QP overflow
+ 	 */
+ 	struct semaphore	sem;
+@@ -1396,6 +1400,7 @@ int mlx5_ib_create_user_cq(struct ib_cq *ibcq,
+ 			   struct uverbs_attr_bundle *attrs);
+ int mlx5_ib_destroy_cq(struct ib_cq *cq, struct ib_udata *udata);
+ int mlx5_ib_poll_cq(struct ib_cq *ibcq, int num_entries, struct ib_wc *wc);
++void mlx5_ib_cq_stop_polling(struct ib_cq *ibcq);
+ int mlx5_ib_pre_destroy_cq(struct ib_cq *cq);
+ void mlx5_ib_post_destroy_cq(struct ib_cq *cq);
+ int mlx5_ib_arm_cq(struct ib_cq *ibcq, enum ib_cq_notify_flags flags);
+diff --git a/drivers/infiniband/hw/mlx5/umr.c b/drivers/infiniband/hw/mlx5/umr.c
+index 7e71224cd016..3c1f52ebde62 100644
+--- a/drivers/infiniband/hw/mlx5/umr.c
++++ b/drivers/infiniband/hw/mlx5/umr.c
+@@ -194,6 +194,23 @@ int mlx5r_umr_resource_init(struct mlx5_ib_dev *dev)
+ 	sema_init(&dev->umrc.sem, MAX_UMR_WR);
+ 	mutex_init(&dev->umrc.lock);
+ 	dev->umrc.state = MLX5_UMR_STATE_ACTIVE;
++
++	if (dev->ib_dev.adversarial_mode) {
++		struct mlx5_ib_cq *mcq = to_mcq(cq);
++		unsigned long flags;
++
++		dev->umrc.qpn = qp->qp_num;
++		/*
++		 * UMRs can be posted as soon as the QP is published below, by
++		 * this caller or by a concurrent MR registration, so enable
++		 * the verifying UMR poller first. The CQ is already armed, so
++		 * set it under cq->lock, which mlx5_ib_poll_cq() holds.
++		 */
++		spin_lock_irqsave(&mcq->lock, flags);
++		mcq->umr_verify = true;
++		spin_unlock_irqrestore(&mcq->lock, flags);
++	}
++
+ 	smp_store_release(&dev->umrc.qp, qp);
+ 
+ 	mutex_unlock(&dev->umrc.init_lock);
+@@ -212,6 +229,14 @@ void mlx5r_umr_resource_cleanup(struct mlx5_ib_dev *dev)
+ {
+ 	if (dev->umrc.state == MLX5_UMR_STATE_UNINIT)
+ 		return;
++
++	/*
++	 * Stop polling before the QP is destroyed, as its QPN may then be
++	 * reused and a forged CQE carrying it must not be interpreted.
++	 */
++	if (dev->ib_dev.adversarial_mode)
++		mlx5_ib_cq_stop_polling(dev->umrc.cq);
++
+ 	mutex_destroy(&dev->umrc.lock);
+ 	/* After device init, UMR cp/qp are not unset during the lifetime. */
+ 	ib_destroy_qp(dev->umrc.qp);
+@@ -319,6 +344,11 @@ static int mlx5r_umr_recover(struct mlx5_ib_dev *dev, u32 mkey,
+ 	int err;
+ 
+ 	mutex_lock(&umrc->lock);
++	if (dev->ib_dev.adversarial_mode && umrc->state == MLX5_UMR_STATE_ERR) {
++		/* The NIC forged a CQE, don't revive the QP */
++		mutex_unlock(&umrc->lock);
++		return -EFAULT;
++	}
+ 	/* Preventing any further WRs to be sent now */
+ 	if (umrc->state != MLX5_UMR_STATE_RECOVER) {
+ 		mlx5_ib_warn(dev, "UMR recovery encountered an unexpected state=%d\n",
+@@ -429,6 +459,14 @@ static int mlx5r_umr_post_send_wait(struct mlx5_ib_mr *mr,
+ 		if (umr_context.status == IB_WC_WR_FLUSH_ERR)
+ 			continue;
+ 
++		if (dev->ib_dev.adversarial_mode) {
++			/* A forged CQE was detected, don't recover the QP */
++			if (umrc->state == MLX5_UMR_STATE_ERR) {
++				err = -EFAULT;
++				break;
++			}
++		}
++
+ 		WARN_ON_ONCE(1);
+ 		mlx5_ib_warn(dev,
+ 			"reg umr failed (%u). Trying to recover and resubmit the flushed WQEs, mkey = %u\n",
 -- 
 2.18.1
 
