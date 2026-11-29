@@ -1,128 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795992350;
-	b=q4h/ba0zWHVykqAQzTmWmBbEU2F740Jh/X8uOCSZrMEPmBrvgOZCJ6XwmA+nqxOCuUGd
-	 vf4yzH6cxhHM6yZ3YegUol9xIHcBOhcjzPSeg1765MOF0HPmCwg1wFBN+YA4xLn0nFtHL
-	 5rQ5wXN3LuCtykj5nluFrlswzHvNSUqqmq95tL9JHu8lqc7qglyFC+ejN4n0AMTsvFP86
-	 81XY/ka2y8KBlNDP92NkolINUnOZXC6EAuMxPymOXHJt1T1ggvbP4ZYhggFrNnoiOJFqJ
-	 36/KT6JOr3K5h1YGK8JmQ4HNyaGnZ3GB9UWlYwf8Q1jjp1eNb4lhs/8+DLWWEwXE/rw==
+	t=1795992449;
+	b=p271hGNVwLC61+9BcYYXICuL4FcZEMk/RN7idX5dpta1vfoxPTsJhk1cZWNWIQfd8eh5
+	 LXiuaHbvwFmnj6p5B/rS3tizuNvE5YEx80TmxRYH1YTGDphaiUVDVS8bRb6EN2uBi666s
+	 tiw07t7xoGLxOA0mg8IEaVlSWlx8FXztyNSUoX946AdJw5Z/PxbY0Xb0hcayerjU4M6A8
+	 O+eUS7a0csxDqvD0uVRx9As0+MMMiRD2tfjVaQEvrzz3yCzPD23gs22JWcWa4T4b5wq4U
+	 DZXL83epOt9LpbaZeo9v4P0WqyjtPwB/iwOsZKNQrV4mAJ+JRPybN6EriY9Hue0yqmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795992350;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hxvzPAy/TjRc2N0XtGX2yrgmdime5n+Z6nZxN/iCamY=;
-	b=4WpJrH0RQai4JxIL+EhXz+CtKHJya1TqySGANOMdOajnaoY818wbuDS4Cp4iwP+74Md3
-	 MX7W0gW/wYTscYuJSJoZz+gd6k7DF2+3yN90t6T0ZC7AnamKZrRJXdNYjyq9RT0e3AE3E
-	 CjxpkDTzpEVOKRsDGcwbYli6nmkEoMYIg+DljUbRPfmqVpCfLGvKhdYC/FFoz8GsWrLWn
-	 kD7HFFweIZhLaanDvCRkJfuIOTqLaOyoRZgGM8KmNWl/OYQRjNb0bXumo8zApkJ1pHBta
-	 d0yMC+DQcUJQ0QT4m5DI5FJeEhoUtdu4zyax/4aBqQMzFU/teR7QvlIKdsX2LbtMOLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795992449;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=+j70j1oSmnm2e+yzml9oOiSUX8uQkudabb0fSLqFgSQ=;
+	b=XP1/t1wghFzwnX9N05Qhy0XuljgmGzRXEf6lt3Chl5h3Zr266mMZ4KIAxOHqPfxyZBTD
+	 FJA8Em/wDBcnWhMcuiZiPx01fOfg4aATA9wJ3yI3H6Vg6qIZg1sgjZzhCk9YaKDhgqVEc
+	 3ghU3XU4KPa1aw3504Y1jsoA7wm2BmzFlN1uCSdaTIiPCWLPZmTyWPOb9TtVaEeV8MJDZ
+	 1QJ9ROyAuw8XBdvdgsuErWUusLm5J2GrUk7pChHbO6GtXpbGkZsamb1XqUAgN8PkoV2si
+	 +MHyc+3JdvPWuzH9GDtd6xuOUxoWwmBPYIbZ0jYnzq9y6GlMlZifT9/6+LiDFuieuhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cbannister.uk;
-	spf=pass smtp.mailfrom=cbannister.uk;
-	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=PVxNTEGh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vtPsnaf5;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="X/tYuXxc";
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C5E606A32A
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 22:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18C5E606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DD9606A325
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 22:47:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69DD9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=PVxNTEGh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vtPsnaf5
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 311BAEC09AB
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 17:45:49 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 17:45:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1795992348; x=1796078748; bh=hxvzPAy/TjRc2N0XtGX2yrgmdime5n+Z
-	6nZxN/iCamY=; b=PVxNTEGhS0KP1ZxMuVV2r9ffiaH2ubZ5ArzvZ4y4asAEReRh
-	tueep4+xjUzX5/sED5Vo3oIF1POohG+gaZNMu4bzdXVHoJ/xbZGwFQsxb4PRN14F
-	/5wo9t3XwwloW428PCUSQRPNzk69KQlGNMFoVUxSVIrQzYSr6ivgd6eBU6+K6pyk
-	WsJ8ZMVRTVDBGwe3K8eAmhmIfe+Vvk6YCbTCV84ySP9uUswj8yeEG++FNW5CAqgf
-	1XB8eaGXHe20wTlktRJf9yky2IOoLyMsl/GrK9pWQ6khUjQ4pcIVMOX/bW/eRWgY
-	98N9WnsAM95raSW+X8wOPi1J3dgmyxljUF9HrA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795992348; x=
-	1796078748; bh=hxvzPAy/TjRc2N0XtGX2yrgmdime5n+Z6nZxN/iCamY=; b=v
-	tPsnaf5CcRDYz87Z0qPDpP7f6gzd2V1KM+wu4SyM22uGK5h/cHS3P+PAqHHq3Fl1
-	su161Z3cGdA6H2i02ogv0RfYvI9du0glR7KkGfd0viqy5AJ4WjqeKjyNOp6JQZ5g
-	+sT72xW7H1DEqISKSdDCXHvYLFTg87mWrU7HNiEEgC1Cci+sn0cqp6frwQwuL7U7
-	tt34hBhDkx4Eqifhfg74evB6e0dftY2Q1S5lisrQJ0OxvSVrxGWuQTTDPLCFdvjD
-	RB2hEt+coXcAKFEGCViimIlPfcAExbdoZEWijuOkigZTLbLL11gHCtB1fnFCug5M
-	sH25LTdMMuXuvo+U6mPfg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=cbannister.uk a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795992348; d=cbannister.uk;
-	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:GG8ccKOBrsQc6DzpZE2al/OErEa9deNJTimfPuaf5b8mADJ
-	BHdAREh93ssPWfgUpNc1UIL79VF4szGNJ12464H7YKiPc9/myY2Rpp4YL4Zsneyb
-	WsK19MK565YG69UAS5JnnHjFnA1OeGCDD24/nJkbsj9sUHJSrDJ0ZIEacGRUDpD0
-	7ifXbIPRJPTrH4h3L9Y1Jc/CUawNaZi4G3+jx22ra1RbX2ioCVLUTfY7HOqyocTL
-	IR4syQGkHb9Gq/vMeDN5mvWUDPxv3sSBRcLqm2xoOlYpj584B+e00/ZijS9eTV/J
-	T9L3DBRNz7Da/AE70C3eeNnxmcbJ42DcVKIvWXw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:FRE99Wo6C+UA70jHakRvlzk1DMXxGpnLmUuY0WYqg24=:hxvzPAy/TjRc2N0XtGX2yrgmdime5n+Z6nZxN/iCamY=;
-X-ME-Sender: <xms:HKsMaxcLjsgYCEAhVgQDhwL0kX-3SR6tHqowG8JhLGOflManCGw7fw>
-    <xme:HKsMa1PapwYX_5jWoDoW21NA9F49l0PHsw2Hy6q8cRqYpWfcm74thDOQagmoT7Mhh
-    S1__SY7TTmrcDY8KrM-RMZPqWp-6ygmVsEffPNYZ2p8tpsR-7nQ0eI>
-X-ME-Received: <xmr:HKsMa1Xw4nVdwM7-MOmzq9iYWY4kewpvxK4_ow_OhXKCBRmGemNzmRAJ8gU6F-l7K63RnkgxvRJ6I625LvqJpA9zASz39v3VWf6M>
-X-ME-Proxy-Cause: dmFkZTFs6OEPUt66G5W6Wrdi9x+HnKhXmNgcDQ3z/Yv9cwj4jqgILH8qygRvtK3Zqvhyz+
-    L93eJt9NpellJ93jA84wCT1zrEoIAjsxe0mwMOOtnbyzEGcgMGe/eBHPL35uVSx1AyCQ8t
-    FzDEe1vAi53Xr5FkbnI92z7FwmxM5Pkqa8BFXdLpi4/CHYcNEpvmYf21UdqmdjVJuxYcmw
-    2tPlMynAq+S3MUBrlbnnM9hdfXQPWWUDNkHFN/zyd+44KvVgNoUFw76haIJ34ugbqfuLSi
-    ayCPaDSIEHkm7+cegs+y12zpnvoz1RIlG6IgrQv3DMrD03h5uY9OPpeuTcoa5tnUy+ckIu
-    46uZLb6fx8B/n/qFQqRhnQfK7+4u5uAIx0T5s4LCcZDKFdAlEdIeP8h4p4spJhgobto/z1
-    rX1HU1mKOJYmq+ZvxvAKQB0iiZ5hZ5l2A5C/48AU6rhlRuoOH5VXxQj9Q8XsEhdIFuoZzO
-    i3ap+cCUIH6lv/x+Me1V0/E7KzobmvUSbsGnDKgUhRpZO3i2X64hJt0vcyMKFLkAB+n3vL
-    Amz1Y1Wy+OrCOLQZWBKLCyn25v3VvqfR0rbloEpu82Dq5PI8mRiCsL1o7NWFApnvaMz8c+
-    kUe3YlQhHW1e+QmT7JlopKn1078vtvxeELLFUlBH4Fs1jOFW4DcLpG+qSMtA
-X-ME-Proxy: <xmx:HKsMa9zCWhx5mKpArHSLYCtqDvsAv_7atqnNtH8mr-2zJPVvZvgMSA>
-    <xmx:HKsMa89hAZJtTTDNcv5XSBEu9NGLZknjo5Gjyf2rhT9PivchrnxBoQ>
-    <xmx:HKsMay8lw3c3a0fuheTMvIwaO2Fc0X90NnEu1GdTThD_juYbG4zCBQ>
-    <xmx:HKsMa7VSIVLLgUwgzGCxHHCYUqn5esQJy-PgDCbJ4iueZFxX6XPc4A>
-    <xmx:HKsMa2gfrn_4xarvP-r-sWfqEByS-9uRtlDM12oWxLCCRD5tvqcshi-C>
-Feedback-ID: ic4a04a9c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 17:45:47 -0500 (EST)
-From: Chris Bannister <kernel@cbannister.uk>
-To: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	netdev@vger.kernel.org
-Cc: regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>
-Subject: Re: [REGRESSION] rtnetlink: a full RTM_GETLINK racing a netns move can return the device's data from its new netns since v7.2
-Date: Sun, 29 Nov 2026 22:45:33 +0000
-Message-ID: <20261129224534.2755122-1-kernel@cbannister.uk>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261129215752.251291-1-kernel@cbannister.uk>
-References: <20261129215752.251291-1-kernel@cbannister.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X/tYuXxc
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdec55db650so1446518a12.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 14:47:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795992449; x=1796597249; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+j70j1oSmnm2e+yzml9oOiSUX8uQkudabb0fSLqFgSQ=;
+        b=X/tYuXxcbPaX72whgtpnvTLBvTgQS5fyhWJPWhqAqzRtcCBRJ7y6U/2Q+UCtKd2rkI
+         8EK2GdwXTC1f7q0KZxkhvn/7QZNHlHBk03zLvYsiJ3ytR0WliBs0CWw86Red7tWEVMCp
+         f0ARlFHQ1YOVVbKWZ98g8tvW1CcB5QhWu6Q1Qfe6/WvYwkmGyioWQY5qpFsClUs/Q7PJ
+         piBu1PCRBjnFCBz2kxduZsHCoEbQOPc3PqYoD8P2S4M6EVH8oPQZXw6SMTmq6+rXNu+I
+         jl/LliZ3YJRiYqIzFvhGYQoabparErUAKr63/4AagBxwaZxExfc0hIYfrUG3If2Ut/1y
+         1U4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795992449; x=1796597249;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+j70j1oSmnm2e+yzml9oOiSUX8uQkudabb0fSLqFgSQ=;
+        b=gvw1uJuyFvXd+A9YaVKkNSq1OlUKt2fzIKwj8ZWXK8eYH/tq5CoVZYmjUGMpLiLcCv
+         crJ9dfWgB3eC7MVTFv+lAwMu+mBPA+59waVPrsJBuYU+9ElKqIqJvRxlxYyGsSYEzwsJ
+         szCuWnAF5dAnDUGnw53/1lfGxAuuApFjSvk3zDkvLukW4kLBc+rtKmOcLrVbyeu0FImw
+         FNCWRbjkV1Q3SyQzopAuLIjk6+SdV9jO9Z3KLwS9FMteXdIdCjikU/M8IrfVeTq8+WyL
+         Aqfuo2xGbi3LYBQF3sKxgKGEDQIEWkuyXDtzlt0c6rRnA0CTkWVWvsRqc+Ht67AG9+4I
+         G1tA==
+X-Forwarded-Encrypted: i=1; AL+hErHF6NdofNRuUIh4G1CYnxpqrjMbMB9xspeDVVBMG4lX4NUO7oAxdccGpm22XRdCcmkBXwzO3cg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iKAqrbmF4OJAqr1J8mIlICusGaVerKZ2/gnLN1MnpiHGAb+r0
+	o0FsoCXb84DmBSowOEpNu8ArhOg1ATTHrEUmG3Vz320Z7YumG/SfDtEW3DNtxuAXjTogavSlSKX
+	iWPeAeA==
+X-Received: from pjzt19.prod.google.com ([2002:a17:90b:593:b0:3b0:944b:61fc])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3d90:b0:3b3:ff70:4d0d
+ with SMTP id 98e67ed59e1d1-3b41c8d49b7mr28584922a91.14.1795992448661; Sun, 29
+ Nov 2026 14:47:28 -0800 (PST)
+Date: Sun, 29 Nov 2026 22:47:28 +0000
+In-Reply-To: <20261123154708.360226-1-edumazet@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -131,11 +77,65 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261123154708.360226-1-edumazet@kernel.org>
+Message-ID: <awyq143K7DJ0yvXr@google.com>
+Subject: Re: [PATCH net-next] tcp: use order-0 page frags in tcp_collapse()
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Eric Dumazet <edumazet@kernel.org>
+Cc: "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Neal Cardwell <ncardwell@google.com>, 
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-A fix series for this has been posted:
-https://lore.kernel.org/all/20261129223628.2167924-1-kernel@cbannister.uk/
+On Mon, 23 Nov 2026 16:47:08 +0100, Eric Dumazet wrote:
+> tcp_collapse() copies payload into linear skbs of SKB_MAX_ORDER(0, 0)
+> bytes (3776 bytes on x86_64), each of them with its own sk_buff and
+> its own skb_shared_info.
+> 
+> The truesize of such an skb is 4352 bytes: 13% of the memory is
+> overhead, and a collapsed range can not be denser than that.
+> 
+> Store the payload in order-0 page frags instead. One sk_buff can
+> hold up to MAX_SKB_FRAGS pages, and the overhead of a collapsed
+> range is now about one sk_buff and its small head.
+> 
+> What does not fill a page is stored in the linear part of the first
+> new skb, if this is not bigger than SKB_MAX_ORDER(0, 0) bytes: this
+> is never more expensive than a partially used page. Otherwise, the
+> last page frag is partially used.
+> 
+> A range of up to SKB_MAX_ORDER(0, 0) bytes is still collapsed into
+> a linear skb.
+> 
+> All the pages are allocated before the copy, like skbs were, so
+> that tcp_collapse() can still give up without side effect if an
+> allocation fails. The truesize of the new skbs is still known
+> before they are allocated, to skip the ranges that would not
+> shrink.
+> 
+> In tcp_rcv_collapse_bloated.pkt, the 30 skbs of 1000 bytes
+> (truesize 69120) were collapsed into 8 skbs (truesize 34816).
+> They are now collapsed into a single skb with 7 pages
+> (truesize 30976).
+> 
+> Other benefits:
+> 
+> - Fewer skbs in the receive queue and in the out-of-order rbtree.
+> 
+> - Collapsed data is stored in page frags which are full pages,
+>   except possibly the last one: they can be used by
+>   TCP_ZEROCOPY_RECEIVE.
+> 
+> TCP_COLLAPSE_SCALING_RATIO is not changed: skbs with a density
+> above 86% are still not collapsed.
+> 
+> Signed-off-by: Eric Dumazet <edumazet@kernel.org>
 
-#regzbot monitor: https://lore.kernel.org/all/20261129223628.2167924-1-kernel@cbannister.uk/
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+
+I guess we could set recv_skip_hint = skb_headlen(skb) - offset
+if offset < skb_headlen(skb) to enable zcopy for collapsed skb
+with linear data.
+
+Thanks !
