@@ -1,62 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996139;
-	b=CEB+39HaLxSLbQYUdU3UhiBy9F6tBSNxeVL+rPBELBv9P4k3X29RDN2+9VR9fU6flV/6
-	 LYISR+NlKUzJ9SleMoQlcteBFIQ0P/ZQDqBPXFVDSZl09xfWp8RHntqyHm9HpzGuxElwJ
-	 iPezo7YmyPW8sXxOth2qexGdOwncpLXJIZhOWg/sNBOg7Dr3KbSucspZG7pfWl0qm4rJ4
-	 3aFwk/D8SSWIVKlg5GphU/w/0ede7EZO8fMdmvRerhzmJx8TtPKm7iV/NOAZRRx49W/PS
-	 OgHYbSu9yOdZ8wTMbpTHpuJpX7ZDObBAuLqr+m4z5+wo+O10AyP6JGfhOkJC8jl/4vg==
+	t=1795996600;
+	b=rdIr4KDuab+O4jtgcc7VzXT6sIORI7jZw8KRYVr/2Q95fz2NqRaT4lp6nl8cEkx67Uuk
+	 PDTLjPZfIEkGMi8MbaRXECHwGRt9IrLibTaMY4qg0WJnBhG//xknm6RO03ICfYKwmteUw
+	 Zs8GbaK95jNOmg6XM8LTFgYl0CLBsndAP8Bzcm0dnRU94GwvFj8dEHIyjaGzgTWInq84S
+	 2L7UGHvpcAUjkJ639XOxXy2dL6exzxXLLqLCiGSnV2zGTnj0y+4EkbTp76eSwVD0YN7Bc
+	 ibYpcFUY61lB3gEUwxccVpUQSI0Hv+/JA8RLm99qgbpAQdpEaOcqj9McPLQDtzFXICw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996139;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=IFen7R3//LjMlNUJfv+JYcsoDo7BIU2tUX62vXiAQvtPpCfifFS2a9cXgnzCMOA77a4v
-	 Iwcd+4Xu7YKa4/09Y6n9V+AMbBsWhU5F2p4eYH2fDHB6CbF2WOWkdyTNBrMQ0rEw4XcDl
-	 cfZdVAa6L7NwFZl9S7wg2D4w+hhB0EXijM+UTZSUb7X1XfloZrQpgsLrlppCZziZ1x5ns
-	 s8Mn4QSe3+vMVSdHiJ36SHkI9/KWbtoiWCusXdKHGrEODIEHC9Co6eT16LsB41IahochS
-	 BnrMeaH8AgEeVeBUnUfAbfNnnPzg/UJUZH8CfaOIVjGsirGVj/LsvC6OCCR/StFfKCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996600;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ApdBbJ3yMi/WN8mzTwjrkq9JhvtZqkWS8OJcmo4nqmE=;
+	b=tGkypn6n07GtBIu1srzZW3CAzhSG5UCjdpGe84XC8IbK2fQT2afKHkB5JuAOYXtE9sRZ
+	 XosaOpEOmpQgI4sRrx3X0SbH9eMV2nm+UCgPreqVNhNOdnzGl4dGtFxaBsT3KpLyDzlbD
+	 QLbrmsM3f4ruNLzA1EctE2tkUOZg0LHkTNWV+insoo1mlDoppgXxWJ3IOXowMcWCAA+VR
+	 xDUa7pxT1fWUqGEJxEwfJiqsPQmMWVz4tVwEqnVJfjz7Rj7Ia4/43YfilTFTBcJ5ZvPpe
+	 3IZW/VA0Tmkm1f/bja+7wFSh6thtQyrtdsqX8yno2S6ToTgO8ibCKvWiSTlACDTgPFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McL88HzD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=W3OBEZAy;
+	arc=none smtp.remote-ip=209.85.215.225
+Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25313606A31C;
-	Sun, 29 Nov 2026 23:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00974606A327
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 23:56:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00974606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McL88HzD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4D61F00897;
-	Sun, 29 Nov 2026 23:48:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795996138;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=McL88HzDkX0ZlcgGXLcjpLUNfz2a6MMHwf8gtX2/LMZYyCcDhMN87EyTMKSf5DZ7c
-	 TO9nMkoheidbrsRNkO6nsh1liAJGmqZV9/e1TYHVbM+9Zzig5CtTvTrCYL78gubYWF
-	 xCF0GnlJn0ztDaf1t+btpzczoaQBx3P+7hzuHRxu5qRrGL650TQYrQfxaeYSpjgQS9
-	 Kij9KrALYRMZc9O45h87tp5KP6AaN7seRLJUgfKLcm+tyhCeyFvjIxQHhZo3XhX8x3
-	 0TAtoeMD+Gm9SrOhd4/3ItgwJN+rQGZi+MOXRN6FLsO2daIZ5vYcrC8BIJAADgK6ze
-	 YB+Obn4n/S4Aw==
-From: netdev-bot+sinfo@kernel.org
-To: Jonas Jelonek <jonas@jonasjelonek.de>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
- Kory Maincent <kory.maincent@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Russell Senior <russell@personaltelco.net>
-Subject: Re: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic
- power management
-Date: Sun, 29 Nov 2026 23:48:56 +0000
-Message-ID: <179599613698.3305.304132668682797940@kernel.org>
-In-Reply-To: <20261129234635.3357243-1-jonas@jonasjelonek.de>
-References: <20261129234635.3357243-1-jonas@jonasjelonek.de>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=W3OBEZAy
+Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so6052041a12.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 15:56:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1795996598; x=1796601398; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ApdBbJ3yMi/WN8mzTwjrkq9JhvtZqkWS8OJcmo4nqmE=;
+        b=W3OBEZAyg9M0BN/h8DX+RBTnvV9Oebe/9SM90Juin5IntmarD38s6HCkEMlUFYbfnP
+         D4iITIsu8EON10siuSYpsV1MgiO3AHRhxrCnVfVS6HJxzxjubVOtezG0cwv4NdeVJ7/A
+         V4Hqa/sF1c5QYLk9gVE7x77pyv9GfTrRzci4SjJRpQBYV4Vxz0wiatmPLUcdl3Q4IRBc
+         t3YREJxrpXKsOt+PCUeB2GBaHGkBQOEYPQqc1QENAYETygbCCZyutLHY8u3iiM3LwbBW
+         JF+PYCawCwUd6F4/FtjdOcR+JCk+Zc6oTrqQq8NM2eELtQTDqylWUG0RrEO0Glcy+EJT
+         rzdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795996598; x=1796601398;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ApdBbJ3yMi/WN8mzTwjrkq9JhvtZqkWS8OJcmo4nqmE=;
+        b=tC7OChupHttzCLCnKo6Tf71HWH6xOW16/mzCC41PaOlb7QSUGXeDj3KvSlhUFLYqI/
+         H/wNZJ8bcrBNK5qXsv7LLCQRxO38fqJZZh0e+/EUt+r38HSlXulJZxyZTYNu+/UOPYyT
+         e13wSfUX3JbNOt05eRuua5ECvTkFytX62LnsRQDpFIlzBS7JTRdynuSdsz+HMohJuCil
+         SxjTOljP27S7i9REnthKbe5Otl2bNjPh8ZnZk5OVCbQl6SJ0lOMa9wXK/K/4wBprxxQ5
+         /pBs70p0J0p7Sv/7PxA2hi67p1uInhSCW76fH+HD6i+J8xkRWQ2pMuHp6LHiR/IAElSh
+         djow==
+X-Forwarded-Encrypted: i=1; AL+hErG2vUtrYHH9ASRWXj8f0tIYEerImPes4vv93X3Tgq/7vXJIhK4iqFNiYVepE53gVYPjYDwflpk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+juFFXCipwtG8bbterY8eHxHHN3ibVb1GUrbezBOOKuVejnBit
+	P8pOrZBtwzaZxWYAVuxj3UaKCGm77fLgDSvRjiR+I+4PqviDpy/D6QCsVE7ZDJU8SOlvmda6IwW
+	OU5bH8EOwn9ghpseHmf+wNU6I/DDVqzPQ9cWa0wMRb1QuwkdGtTle
+X-Gm-Gg: AZFdTZcSlPcYsCt8VwTOi2Q9RsfjIA1vgcy8NS/yUWokbbjDySK9xWr4G3oaW4jQ60I
+	bgdfw76hhfp2fmp8iGNGWrfXPmibwbcChx/af5JOfU3R0DH4tU5XRs1WtRtaPx6sAnUYgCV7sX0
+	3ZuYPUxpoCaETVZDy/9uGWQ/c2JQcuxBIbHcey63ILrtpEnIZyp1rwQxVPQZ5YNBpJSSkC6iIMc
+	fsdokOB+KqSX3hYw5ftXtTvhaj8olppHBRMGJJIictW/zUyoXzqI51VPWbRpUw6NgpREAJPMIuu
+	XPAUBdrxaj8BEoRMgzcQpRe3Gtsy/PmlEy4quS5vXlln07PxLer3wUJiboQ6eakNeaZGws2SIyS
+	gr6HEpNwXGyEkLDMZsKuIqw==
+X-Received: by 2002:a17:90b:3d8d:b0:3b3:b750:d2ed with SMTP id 98e67ed59e1d1-3b41c7b56c9mr32570288a91.8.1795996598156;
+        Sun, 29 Nov 2026 15:56:38 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ffed164sm9305808a91.4.2026.11.29.15.56.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 15:56:38 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] udp: drop skb extensions before deferring the free of a consumed skb
+Date: Sun, 29 Nov 2026 16:56:37 -0700
+Message-ID: <c3d49b69-bd8d-4c34-b02d-60b64d175610@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,26 +100,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Hi!
+A datagram that recvmsg() has read can wait on another CPU's defer list
+with its secpath, so its xfrm states can outlive their network
+namespace. Over an IPv6 IPcomp tunnel, as an unprivileged user in a
+user namespace:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+  WARNING: net/ipv6/xfrm6_tunnel.c:341 at xfrm6_tunnel_net_exit+0x7a/0x1d0
+  BUG: KASAN: slab-use-after-free in xfrm6_tunnel_destroy+0x3da/0x470
+  Write of size 8 at addr ... by task kworker/0:2/40
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Drop all extensions before deferring the free. secpath_reset() alone is
+not enough: if a clone shares the extensions (multicast delivery) and
+another extension is active, it leaves the secpath in place.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Made with an AI coding assistant, reviewed by the submitter.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Fixes: 6de1dec1c166 ("udp: do not use skb_release_head_state() before skb_attempt_defer_free()")
+Link: https://lore.kernel.org/netdev/20251014060454.1841122-1-edumazet@google.com/
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+---
+Related, not a dependency: Henry Martin's "net: fix xfrm_state refcount
+underflow and leak in skb_ext COW" (net, v3, 2026-11-25) fixes the
+refcounts of an inactive secpath slot in skb_ext_maybe_cow(); this patch
+does not touch skb_ext and applies with or without it.
+https://lore.kernel.org/netdev/20261125020718.261041-1-bsdhenrymartin@gmail.com/
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Found by an AI code review agent. It reproduces on an unmodified kernel,
+without fault injection; a reproducer is available to the maintainers on
+request. Tested with it on net and on 6.18.y, and with the UDP and xfrm
+selftests.
+
+ net/ipv4/udp.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index d784faf939c3..365d924c77c5 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -1862,6 +1862,11 @@ void skb_consume_udp(struct sock *sk, struct sk_buff *skb, int len)
+ 
+ 	if (!skb_shared(skb)) {
+ 		skb_orphan(skb);
++		/* A deferred skb can wait on another CPU's list indefinitely,
++		 * and its secpath holds xfrm states. recvmsg() has already
++		 * used the secpath for IP_CMSG_PASSSEC: drop all extensions.
++		 */
++		skb_ext_reset(skb);
+ 		skb_attempt_defer_free(skb);
+ 		return;
+ 	}
+
+base-commit: a8710eac64316fc48f29eb3c2ae0746af2100e2e
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.53.0
+
