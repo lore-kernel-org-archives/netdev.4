@@ -1,69 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795973083;
-	b=TzOcn01oigNjfcd4nOWbnDkYhBTrGINyrMk1o7xqbG65H5kGJ7v2o2uRXYSQAOB1LD+8
-	 5NwUu7u8NCERUYgdQ3247BfCxGTjEETbPKNmYXOtPVed9MB7QMce+iUjV0RE69aui46Jv
-	 f7tIXI1DJy+E460IH2H8GrJySVhnyvbAFHiznOBDDCsfNAPTk1EVhJbkKuk3qGnK1Vl/I
-	 xvtDNfi1YhTJYjosbVg93SoId18nyhVMtofarvt3PpfGnd7hUEKTOCvbKGFgL7q02cjdh
-	 qEK9gsnfPuE8jEu6qMKlWy1ObPbb0YBhgTTpedUZKXH9OnhpLiaRF4oyzEuyxzCZqpg==
+	t=1795973576;
+	b=lr+cV37dVRdjlVD8fRXPngRF3dZuTY4PbV2zlYkNaObnBbYHSbY8+Mif1+Bn9VNuzt8I
+	 T+C3pdAm9yPKqocCCxraXqUYB1NVVX92mQtDrXOUfDmmlA6UENZBmPWVj+LUpGsrD8lZA
+	 c3LvbT+VBS7fT/cBIxVCyVaU2CA0/sX8oMt24xS9Iqo+Bi3vdksH2aEOzGP/w3t7zJqkf
+	 s8n214YXNDEq14FH0J4XgpRw+oti0flCHF+fh5NALRb6Mr1fgEJ4MmDVdE+oa9lhl2u2+
+	 Ip46UOQ5ptjgp9FipAHRGdWsax0/aTocGwhdV5opkguNMWgCM8qbFYhuKmuHX0Ypl6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973083;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iUu2UvNy2qZLti0RzeJSyRF2lqSD/qa1bqO5FG9kl40=;
-	b=PJc65Xh53OxfEVS9uaFhRjm/jTJX4aKn6uLmoFrLLNjbMCBxO77IZk5LqCtZEBCnY+hO
-	 3sLvh255rhT8rA28xkYtfaCLP0v3bCtQYp20rnjng3DDfj2KQGbSFzxjQUzlOMs8S0z/I
-	 Ur+gBQ1fkpursIVDobf66139od4cBVuZvSv7lZosvt+FstvCSIF4W4DbH2CUd9SqOgMGj
-	 0l7JTJRXYQrSFie6vfSIncut8JMHll0wB6cgm+u/YanMoOqdr/X5QTrnkTxeykobJRThB
-	 4hQvtRDSu6jN9RcuPjOnY/Me66WjZemsStOhaPVLP3bd85xer4x/pKRnvREinxjz0bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795973576;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=fWJ/mJW7iTHcKjn+Ud4j4i6Py01cVDZG2lmby9BGpBc=;
+	b=QHPJJk2xtwGX2mz3IRjMZo8JDajkN5T3YMnJxzVYcm79NBt0I1ajh/AyD2t/dzlcVKaC
+	 SZgBoxw48K2XpUc21UP16yqWaN48DXoLLVc0UMnJiXF+y+Vt2lnT36mkVWmsJERhe0Pc6
+	 Ok283mQsePuZAn5hu9L4HKu+DBAk/m4tCL9enwLmw+6EPf2TD8FVs74+088rq0Ro2p0rh
+	 16lhoO8MVLG42N6FFuWq+jQBRW3BKtJh8StfOyu4lZRrwXHNcSWavUGTlfrCchgnWrmhm
+	 TTmdN2fPNWBR6de1b4qHbG5zLfV3daQPc6wYay00AxboFV+pfN6ebm9Dj+JlkLlDTsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=YBSXNKPb;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=kL5thslI;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rWuvKivE;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bLuj+3R8;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D57606A323;
-	Sun, 29 Nov 2026 17:24:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1D57606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44752606A32F
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 17:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44752606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=YBSXNKPb;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=kL5thslI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795973081;
-	bh=DSMZOObxZivjQavPxIF3XrcVdstlQ1gn9WEV78Uac6w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=YBSXNKPbtJVeGdMohNf1LXKsPlN4XWZqXhZQXo2bEl8ZZ1U6nPU/pL58lBEA7MCwb
-	 u9pX02fiyKUiBxbGEV9dR05abgxI0Bmr9sHHGzjXKRuAJrTHs7/ZvrooD7t55RdEBH
-	 7HpEFOC/P3oBJABK4ekM5EsQC3tjy2PGi7Hzq66cOpoufvnjfxv0f0mi2NNzAZ0IB1
-	 8arxuFVVZo0bdTjrBtsYOPjJ4ngy0C22y3HjyEpB6nvqwViBUUdJiFpvn+urzyedw3
-	 iq7kOlgnjitvnExJCLltjjwFev+NBJqUV+cVtxWJ85lVD1KVM9hohzNDOexeGprFTg
-	 2RPjbxl1aDO4Q==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 01D1149B6E; Sun, 29 Nov 2026 17:24:41 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795973080;
-	bh=DSMZOObxZivjQavPxIF3XrcVdstlQ1gn9WEV78Uac6w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kL5thslIrTJ0GY7R5EMSOfFN0MoXjRu65Q2qMs/sO0SpMmI5Wm/pDA8BDGb98XbXv
-	 uyhJMTRlaAYaB9/D3Oa8vAnnzVzZhCR5Y7SE+k01fq4XMffBmvxtPjyR2xo2fGaGuG
-	 allSivoeS2sWj94rhMtwFvXe41CXM5sJsRCd3+zIzJKZXPgLZ5G/IBPYGgK7hSecCJ
-	 WmUPP7Zv4B6ks/U5DwGFiPz6W+0MO7J5J217WdZMp9bxScQdPfBT6xP9NZyejHQwE0
-	 0qO0gyg7MnmkcQ9NzDUQPXIA/N7E26WINiMWxkF9hbetLr2loKsPXBWS1encHbBeWD
-	 beJIWBEgrWN8Q==
-Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 001E649B46;
-	Sun, 29 Nov 2026 17:24:39 +0000 (UTC)
-Message-ID: <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
-Date: Sun, 29 Nov 2026 18:24:39 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rWuvKivE;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bLuj+3R8
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id AF90E7A0496
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 12:32:55 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 12:32:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm2; t=1795973574; x=1796059974; bh=fW
+	J/mJW7iTHcKjn+Ud4j4i6Py01cVDZG2lmby9BGpBc=; b=rWuvKivE97NrTPH8Zs
+	gWekbyplUFtrvuf9k3fu0DXiisR+Kig7q9w7TzIeefhleaUeBBsOvkWLqx5+eDjZ
+	ziHkxVhG2MecKs3e85sI30VmXCfbkXLqsmqTYRa6q5B1p0mvoRQiZli5R3YK4u2Z
+	u3+PyNsQ7rrcBvC0w1jMj0vZqbaRyukTgu3NJdZdox4eyEsZ4KEmCAvJ+K2Ly+Ge
+	nPXkBRRbFx1CY5obu/oQtl0+bkiQkKHaxasVfg6sgv3tK1zL0UKWLPxe29KcFvqR
+	wKjEMh44Rfo7yMStr6VvP9g7x6pYSbS61k6fYI2s5E+AyWo/2yDiR4ZZzK4JbVSe
+	6fCQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1795973574; x=1796059974; bh=fWJ/mJW7iTHcKjn+Ud4j4i6Py01c
+	VDZG2lmby9BGpBc=; b=bLuj+3R8v2ZIcT6pVuJnEF8BCtyOg34rMU8/AHdZkwSO
+	DAa6wc9o7DSXnQ9vMma62AXCMHxC90z5vHo6eNJf5hiuL74KIIUY4cGHnBuJ7Q65
+	wDPZWSijm7kVK6/z7GZdgQZRrdAVt/4HftaOdi8xzbxnGhOHteFj2YXNwIx+XHqR
+	PqKQmWHGWkPXVcbnyH45+AlmvXrJtgRJzN7VbbJie5kbGMa/ZoDr3ptIsJmIX/u7
+	HkIlOviFfjnGS4zwdbK+481qcTTQQDPe9H//n+BF8oetgBPl21lonulutQwnyfjs
+	Maq4jmCgPsN5dp6MZgKhUXrselbohbzs0/1vDx8sJg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795973574; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=; rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:GGd3lfmpa1tGzsuPJVvijnnry4zy8MjmxZl4F5tX71nlc5b
+	YbIRrPFr1CgFlluH2Ia9d2f1iXtathwewU45UKu5JPUnjtqycTop2o962Rzi/wSE
+	Lv1vX6htior9fN8QT5duXBvYsRtXoliuho2fNqBUhAcw39jGz8CPYYwd/ZdGCNmf
+	UOg3wcEDHBTbppVKeR4hLKAEZJz3e1JWETm8SsV8eSVtPG9gdu2cIdzQAi5eTbrj
+	HjlEKfBfvthp2R9qW7Oe/bdIwTWmnezlhI4xE4ZlT+F4to297cTRsPdMmKgUv9K1
+	J6moH0IaQHhVTlTfl23Cv+DJEz0b1ExVDvoU5Xg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:gRrlA/j5LkL+cLa8/jEAUIdxxjJWTAwnZZTz1gsoCO8=:40vJI898iK2tT5Tb3AwAkpkXCYP2GjR/Vulq9ZH92ZE=;
+X-ME-Sender: <xms:xmEMa9aE3Aj7OSKcBE4FNl1ct1wywbiSLCRNMW-WcmyXQq1yEZLnPw>
+    <xme:xmEMa6ZKh8dIvldhsN1SNbi78OwQbtOlHU43yE--6etVEUOq54lvZ950hBp1oqem8
+    XkEhfjo979HZ1KOzaAjTyW7WLonzpqWaWRZuPT-NVeHNQoxjBRchzo>
+X-ME-Received: <xmr:xmEMa6xVdNq_ULWoODC8RjhmyxOUoowvCIAWSKcBh6hP87b2ETYPjK2R1BePO1wpb7_lr4JhJJkmNmitNHw_H7bRA54pxTEXi0Brzg>
+X-ME-Proxy-Cause: dmFkZTFh4Y6w20Ww0My0TLqe938KzJhYslUQNdq+1RdZgOphbJZqniANCIJRyQK/vvakbe
+    onMaAZ88uX90azamLfxzTeGVB3jRr3iWx8g6TOIz0VdaRIhdTGpja2xP/ih5f4j1R9lnU+
+    a2fXkMa1HXjt7d2zy1L5laK6REui/RORCWdLAA7Q85OT5F0phU7TLOy9CNbnP1hIPaN1g4
+    mRrCoJ+XHk8kmTKWyCFZbVxgXB5TUKs6HcDeVkPHBsUkMcW1HfLWLhwnG0ba3FD+s2I8M9
+    h49kkmjhPIs5XICBafaOqccDBXbQE8suO53fBQ3NFShJExBGdgjA2LXHB2nTvWFAtQ5zrl
+    49sEYgZQW2sqOie532/FhrqwD/vhG+0xA/h/qXael5O+OMaQw+KEyFa9pXtapReSKitOnV
+    KUc9Gn9A/wArTE7DV/hX1UsUD2oz7WvWdXTc7zMsL2yroATVNiXacV3ptGpDU0NLGRj9iS
+    wZiRtAs102GRiAek+5MHm9l0He0jqJUx7bXeJW4EfEXKTwsAmPHzsVA44OtC/yinoH4jNT
+    JQa4uiAMAgEz6+az+RMUMEEDuq6augf1sglT2bJ6GCR9gdtmtmWqk8Gmvm6/s6EzvlqLi5
+    norwowG73K9nEkoOne94mooV67+TeOgOmcgHXLRCSs8RCKwP9KfMd6zJ9MPg
+X-ME-Proxy: <xmx:xmEMa-cSg20ieI91qU0_YkRxTJmmwNQJKC6o5Y-979S-smwAZSYvGw>
+    <xmx:xmEMa35YOazPPyEvVJxfWjpFnVckIxl25diQB5812LEB6j3w_xTMbw>
+    <xmx:xmEMa7JnjBQbJK_cWR0-17tbKFWG8r5rPOQ0U78_u2nAL5nYkDCRpA>
+    <xmx:xmEMa3xWWNBrXZHW4lWWoYjGvyUD0VOlBIk8se827rh5n5of2anQTQ>
+    <xmx:xmEMa9Xz6_-aLQcdJZkdFT0PvDazrCh9q7rfCrsbdVMrEzQIDKRgOGsz>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 12:32:53 -0500 (EST)
+From: Janne Grunau <j@jannau.net>
+Subject: [PATCH v4 0/3] net: atlantic: AQC113: Fix regression on Apple
+ silicon systems
+Date: Sun, 29 Nov 2026 18:32:46 +0100
+Message-Id: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,51 +119,100 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Richard Cochran <richardcochran@gmail.com>,
- Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
- <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
- <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
-From: Birger Koblitz <mail@birger-koblitz.de>
-Content-Language: en-US
-In-Reply-To: <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/53NsU7DMBCA4Vexbs4hnx0nTibeA3VwnAs1spxgm
+ 6ioyrujdgHEVNZ/+P4rFM6BC4ziCpn3UMKaYBRtI8CfXXplDDOMApRUHUnVYeKKrkaXavDo3ok
+ 0um2LjFHhEmLljCWutWCnW2XIeKPJQiNgy7yEy331cmoEnEOpa/68n3e61X9MdkKJc694GKZuM
+ FY/v7mU3MdT4gq3y66+ZZL2AVmhRDkN1s5Sk+/tH1n/kFX/gKxR4mR4mTypdvb+l3wcxxfo7tR
+ alQEAAA==
+X-Change-ID: 20261026-net-atlantic-aq113-apple-l2-filter-slots-6342515c5318
+To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Janne Grunau <j@jannau.net>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3507; i=j@jannau.net;
+ s=yk2025; h=from:subject:message-id;
+ bh=40vJI898iK2tT5Tb3AwAkpkXCYP2GjR/Vulq9ZH92ZE=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmyexMPva+fmmFmvNj3MOn9zkmRR0LbO5oz3QV+sszwPV
+ utHaFh0lLIwiHExyIopsiRpv+xgWF2jGFP7IAxmDisTyBAGLk4BmMjXdIb/1bteM5UX2CruEfiU
+ +LlZOczg3LTGp6FSre8Lqx+dVrSczPBX0itEsdj8wvETx9xftV/w3vbstZPR9P5fLJJ5emLPnW8
+ yAAA=
+X-Developer-Key: i=j@jannau.net; a=openpgp;
+ fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-Thanks Andrew for reviewing this!
+Hej,
 
-On 29/11/2026 4:48 pm, Andrew Lunn wrote:
->>   
->> +static bool ptp_enable;
->> +module_param(ptp_enable, bool, 0);
->> +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
->> +
-> 
-> Module parameters are not liked. Is this needed? Why not always enable
-> it?
-I was not aware of that. I will enable PTP by default. That it disables 
-NETIF_F_SG and NETIF_F_TSO is probably a small price for users of the 
-AX88179A for the extra PTP functionality, and on the AX88279 no impact 
-on the rest of the features whatsoever. PTP also does not cost any 
-resources when not in use.
+commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
+slot, MAC address") broke data transmission on Apple silicon systems
+with integrated AQC113. The commit uses the queried filter caps from the
+firmware which may result in using L2 filter slots starting from
+`l2_filters_base_index`.
+hw_atl_b0_hw_packet_filter_set() is not aware of this change and enables
+/disables L2 filter slots starting from index 0. When the firmware
+reported `l2_filters_base_index` is high enough (9 on Apple systems) it
+will likely disable the L2 filter for the NIC's own MAC address
+resulting in a complete loss of data transmission.
+Another issue is that the number of available L2 filter slots might
+smaller than AQ_HW_MULTICAST_ADDRESS_MAX (32). This is the case on Apple
+systems with `l2_filter_count` == 29. To avoid -EBADRQC when L2 filters
+run out query the number of filter slots from the hardware.
 
-> 
->> @@ -182,6 +190,7 @@ static int ax88179a_suspend(struct usb_interface *intf, pm_message_t message)
->>   	}
->>   
->>   	ax88179_set_pm_mode(dev, false);
->> +
->>   	return 0;
-> 
-> Stray white space change.
-Oops, will fix.
+The fixes in this series restores Ethernet data transmission on an Apple
+M1 Max Mac Studio and supersedes my previous "fix" in [1].
 
-Birger
+Link: https://lore.kernel.org/r/20261024-net-atlantic-aq113-apple-regression-v1-1-b8305415a8b1@jannau.net [1]
+
+Signed-off-by: Janne Grunau <j@jannau.net>
+---
+Changes in v4:
+- clamp fw supplied l2_filter_count to 1 - HW_ATL2_MAC_MAX - l2_filters_base_index
+- simplified min_t to plain min()
+- fix 0 vs. 1 based indexing error in hw_atl2_hw_packet_filter_set()
+- rewritten commit messages
+- Link to v3: https://lore.kernel.org/r/20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-0-b5efbc124dcc@jannau.net
+
+Changes in v3:
+- fix off-by-one error in hw_atl2_hw_packet_filter_set()
+- ensure hw_atl2_hw_packet_filter_set programs only valid L2 filter slots
+- validate firmware provided l2_filter_count
+- swap order of changes to avoid introducing temporary issues with the
+  main fix
+- rename added hw ops function and switched return value to unsigned int
+- fix typos and rewrite commit messages
+- Link to v2: https://lore.kernel.org/r/20261108-net-atlantic-aq113-apple-l2-filter-slots-v2-0-0b988d031c78@jannau.net
+
+Changes in v2:
+- Leave atl_b0 as is and copy hw_atl_b0_hw_packet_filter_set to hw_atl2
+  to adapt it
+- Enable L2 filters for multicast addresses correctly
+- Query the number of available L2 filter slots from HW to avoid
+  -EBADRQC if it exceeds `l2_filter_count - 1` and use promiscuous mode
+  instead in aq_nic_set_multicast_list()
+- Link to v1: https://lore.kernel.org/r/20261026-net-atlantic-aq113-apple-l2-filter-slots-v1-0-d72e99b69583@jannau.net
+
+---
+Janne Grunau (3):
+      net: atlantic: AQC113: Clamp L2 filter count to [1, 38]
+      net: atlantic: AQC113: Limit multicast filters to available slots
+      net: atlantic: AQC113: Fix hw_atl2_hw_packet_filter_set for L2 filter base index > 0
+
+ drivers/net/ethernet/aquantia/atlantic/aq_hw.h     |  2 +
+ drivers/net/ethernet/aquantia/atlantic/aq_nic.c    |  9 +++--
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c  |  7 ++++
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c  | 11 ++++-
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h  |  3 --
+ .../ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c   | 47 +++++++++++++++++++++-
+ .../aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c   |  4 +-
+ 7 files changed, 72 insertions(+), 11 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261026-net-atlantic-aq113-apple-l2-filter-slots-6342515c5318
+
+Best regards,
+-- 
+Janne Grunau <j@jannau.net>
 
