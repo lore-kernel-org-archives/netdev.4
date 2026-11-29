@@ -1,59 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795928053;
-	b=PrEv3n2VfEwzIZu0A6IGUrMU1IUXTxdn1dGlktX6E0HoOElP0HugosWVfXRPT6RApbkp
-	 Bgl+0gm032z0aa3ENWAP/9ZarstvAiLvzLfkAM07sxPlpFBY+/FZa1sImP2Eek+N0qMfY
-	 bOfeFNBycHNBQGWE2Co0Janv9P+n0YzGSSrOShubKvKv6/pYCOcGpJe1UR9k/aV6BaJvE
-	 Vg1RWbIyaWMw22ZMYL+KaiqDVhPjbz1w1CT9VGcRt/o1AVnQ7z1w/EZuGW28cp9bXGIeV
-	 e+WLTkjyT/aWJe2ZRPUV4SOAF5UgWpfYQ+jj2hIwSX6JFK6VUxC+VVJ0YgbcP3d1Jew==
+	t=1795928768;
+	b=y+FtkXqixivXn35kW/q7iy2m70sSQbgRlVIfO7NGl7pBDuW+7W0s/crNEdLtrCiXdoCa
+	 wr5nPyE36QtBwlH79A9WIqK4qRZagX1E41JK3HxOf4KXuwV+ZcMCtrUnes/FHt9nxcJwg
+	 +dXDUdqCemiDxlmnNtGPSu7jdqoFlb1AkNO8JNfv6MWh9ge3+XT47jqJ8CAhiDN//shsE
+	 q6R3auP53Rb+SsEWcktXng5MXRBOP2XeVhSs69RHpPjkBxuKVJtWv7zDf70URiTWqxa6H
+	 ILSY5xXvjYUNUyN2Kgg5cQKCOzgHIF/aUV2kUqfki46s1OlBON0untHJk+Tk8oYHVvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795928053;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BtleunbLOZkJceP7xR12iGexmaMyyDwRyihDJ7ZE9h0=;
-	b=vSdzUwBXMZJsnurMxizMtBPlBsOsQsyD3lkkiyq1AjciICeZzUpiRnr+S+/pQvbbPpLL
-	 M9QgfJAO8zi0pAdxugJMMHN2ye0UK+G+Pwp/a43Cw+sJxib6hsGfdwo6UNV5f42bHYier
-	 Jdcakk6q8h/0XiIvpfNsLDHRM9+TKeNkKhZhR6nLNyWazCq3/ExcwGP1KG2Ln6Qr/Kyvc
-	 +l5XhV7wTam9JnS0jqE3cvXmXo4MDq4r1trMEs9lq2D87bsB231ee7MiNo7+LqbLvQcDc
-	 Gb+pCSeuU7xWthJyaqnmc339SuZPO06Wvt7o1tEbiXFzPtVsqUgFQs3BAlCJoUD25Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928768;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
+	b=oFfjjBYDsi0ghoI1Z0HrCEfulR25XScCtfK28cwwrTKUleAT7zqDzbI6ddX/Gpw5gdnC
+	 bTwKa4SG014rK+hoSUTIVwgzJoe81wdDUJ9MOQW4lFcGRBUio/yk5YABCQqQfh7iYCRkP
+	 gM1QUXIc8PX8DIN1sGv47fWzuaQCHRpQlArKqzunlcppC07SpbZT/Dd+Bm+IpSkfsdY2s
+	 cDf/pVNkJkSiOdLUOq8JZSN+yRdJbEwgA36cl1YtlcfgurrFrfTKMoHZ8dXKpozI5lQ2w
+	 9qmRdEs/l4Pbik+uUL+XUgLyHRTT64eaZuZWtsVopmzDnvb52xaTCGvdt0MZBTWrf4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jzn6OOZO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS3DBnAX;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E089606A31C;
-	Sun, 29 Nov 2026 04:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FF4606A324
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 05:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5FF4606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jzn6OOZO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D091F000C1;
-	Sun, 29 Nov 2026 04:54:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795928053;
-	bh=BtleunbLOZkJceP7xR12iGexmaMyyDwRyihDJ7ZE9h0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Jzn6OOZO7WKY/GwN9DU733YkHiGL/T2gKXQhzGYQvTI+S8uTyTxKHWDbMs0rV4wCM
-	 cErclgG82sAsqO3s3INQZrnEpQ5QwhEJDqI+JemS5BKd+LXOPRBTsYJNvRXaWghBrt
-	 KCVbpt3LIpF0h7MVz1PvRwW+Pyz3WUvrqmsA0Av/vvhMvmiSfA3hURfva15f9dvrYp
-	 2B1rZvzvjpiiEVEZO1BZwk7/LDPoi/vWKU25yzzFFcVUbTqOJ00aojCgEV9qxb3DcD
-	 MLuGUoh6Xn7m3w8d9Iv12WPnhD38Mn6cBJm8w0Gro8Hewb2ARa2ZfVzJxMJOH/M7dw
-	 ZW79dQudEacFw==
-Subject: Re: [PATCH wireless v2] wifi: mac80211: do not copy the mesh RSN IE
- twice into the beacon
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Sun, 29 Nov 2026 04:54:12 +0000
-Message-ID: <179592805216.3146.5975241126695201853@kernel.org>
-In-Reply-To: <20261125043805.883952-1-piyus@iiitd.ac.in>
-References: <20261125043805.883952-1-piyus@iiitd.ac.in>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS3DBnAX
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f04244c3d0so73170325ad.3
+        for <netdev@vger.kernel.org>; Sat, 28 Nov 2026 21:06:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795928767; x=1796533567; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
+        b=MS3DBnAXxNkEbW++9/cMoRgXs0lV3/pYBBaw8RO43qye1fBpM235FWCxBGfEmWe4LW
+         jsZ6sMrL6rdHQRRNKRWnBWfUYNr5piwbr7zGzR/rljLRAzD6wJMss14e+L9Fm6PoqdI3
+         jKY39ihrbNcZri0/b1KB6LkYxecqkZ9yuwFq7oisHCpFpdWUjSJ+6NKN+TDO0jkEqLwu
+         wbS38OeCDeMuL2u/or86FqevXSrnvEigzrqbQ2Wpt6pcsDmSfFX/tolfePe+V5Lgocvn
+         bUt4XrnozY/TeGbP4w7Deh5M7t5ZWaEMGkmG9xP6UQ+tlesLD5y52BfZjGMS+sVjU+qh
+         EpWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795928767; x=1796533567;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
+        b=A+nNY1f7i8/N4HFUga7zvUBcotWe3Job+TRPRnNuNksuyf75Gw79ZBr0yLipms8dRI
+         g3YE3ClAj9ShAxtDtYcMQou7q7aoO10NQ62X3KALXRR+zPXfbFe5xirhB9bDOsXuaELn
+         jA/xlbkvo2jXxwxIjM3hDoJ1o+d9IoqTqscpFMGZlpk8kfFOMBwGIDIljq0YQZZHJ1Lc
+         ZNwzeJ8/NJwyztuwShWmhEDB0THmMhfUOEGNFrw+pGKVjsC1abj4XQITBiClpTXv6XWL
+         UiHMdi5REO6aCFD2DHPauZmktbP/EHIKhqrzOHZwGz8f2yEP2mArPfFNmFlQ6a8Ht2Jf
+         Qg/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFbnR9MAawsJL3VN5p4n9uR5BqrQBIr4gN4u5QdHL3OTJ+T2GaxI5WRlTn6TbAOgn7SaDxcN3k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+BxYTiIQs4aCqd0qeAdYm4Fazjg7JBjXVjCzfDusVi+tX0NjXH
+	CVf6guu+oCqyOxMj6OOgd53w10MJYmEp1I7gpOsHSaMfF14nNV7oMbJm
+X-Gm-Gg: AZFdTZc9Hub4Nj6djWEZM2SF55hjPhBt2atv99XehRkQgmVizBnHIRclD39NP1fQyUk
+	6MDM01Ot0rw+fh+jWTPhcpSOIT1MoxWUxihqf/XswrCCMDjqxc+isEX/dnObKHdEbapAtcQWNkj
+	v3ygRzer9NNsIpdETLpHt4MP4+KT4aZ5UqirsZlpCiGdDitAKXTChCBrd4LPa+//f980XOQjUf/
+	q/6kz8IrnayN2mLSwDVpuF16tA7YKzEl2rDTa/CG1pQlB5DjDah41yLuToLXvGYTQ3md8kPKNxj
+	cz+O+4dpjPqxkxzACXU4pCRYTNknqztttRQnCKKW+Q+U5I0Fy5XhRiLvJ5ouOHwYu64sBTT5KF0
+	HKvQF9JkJ0d7KuS7x4e5pabmUPvsg/vieiymjHLa3TK9VIFGA0QxfWHHvDKynqJvreMivMcZkRF
+	PraV7B48aJVt9jje8OhqVHKeLCpK5YICxdlJbZBrbgXzQBBIO8luQsIBgkTV1zHqta4sxoVm4rK
+	HNYpekPwlHqD4SR1OioicFbWYSyc7+PVGifQrOoOGbCYCcfpWafUsOfWPSDQb+fgdniCmtod3eO
+	nIEQImuypLxXh5g5EuoMSOJihP8VN04=
+X-Received: by 2002:a17:903:1c2:b0:2f0:5bc6:6bc8 with SMTP id d9443c01a7336-2f05bc66da3mr280864505ad.25.1795928766960;
+        Sat, 28 Nov 2026 21:06:06 -0800 (PST)
+Received: from phi.nguyendp ([116.86.30.120])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f15663fsm143032385ad.76.2026.11.28.21.06.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:06:06 -0800 (PST)
+From: Nguyen Dinh Phi <phind.uet@gmail.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Asias He <asias@redhat.com>
+Cc: Nguyen Dinh Phi <phind.uet@gmail.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: [PATCH net v2] vhost/vsock: annotate lockless accesses to guest_cid
+Date: Sun, 29 Nov 2026 13:05:12 +0800
+Message-ID: <20261129050514.1278990-1-phind.uet@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,121 +102,88 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+vhost_vsock.guest_cid is written by vhost_vsock_set_cid() under
+vhost_vsock_mutex, but it is also read without that mutex in
+vhost_vsock_handle_tx_kick(), and vhost_vsock_get().
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+KCSAN will report data-race if we issue VHOST_VSOCK_SET_GUEST_CID
+ioctl while the device has TX traffic. For example:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  write to 0xffff88810f1596ac of 4 bytes by task 7914 on cpu 1:
+   vhost_vsock_dev_ioctl+0x25f/0x720
+   __x64_sys_ioctl+0xc2/0x110
+   x64_sys_call+0x299/0x20a0
+   do_syscall_64+0xc9/0x510
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-- [High] The fix is incomplete.
+  read to 0xffff88810f1596ac of 4 bytes by task 7910 on cpu 3:
+   vhost_vsock_handle_tx_kick+0x41b/0x740
+   vhost_run_work_list+0x97/0xc0
+   vhost_task_fn+0x98/0x1f0
+   ret_from_fork+0x2e2/0x3c0
+   ret_from_fork_asm+0x1a/0x30
 
---
+  value changed: 0x0000004d -> 0x00000032
 
-wifi: mac80211: do not copy the mesh RSN IE twice into the beacon
+This is a concurrent data race under the Linux kernel memory model, as
+guest_cid can change while lockless readers access it. It does not cause
+incorrect behavior, though: each reader loads the CID once and works
+safely with either the old or the new value, making the outcome
+equivalent to the read occurring just before or just after the ioctl.
 
-This patch makes mesh_add_rsn_ie() search only the part of the mesh IE
-blob that comes before the first vendor element. An RSN element placed
-behind a vendor element is then no longer emitted by both
-mesh_add_rsn_ie() and mesh_add_vendor_ies(). The search bound is clamped
-to ifmsh->ie_len, because ifmsh->ie_len is a u8 that can be truncated
-from the netlink attribute length.
+Annotate the store with WRITE_ONCE() and the two lockless loads with
+READ_ONCE(). This also guards against compiler re-fetching or tearing 
+if the surrounding code is refactored in the future. 
 
-Link: https://lore.kernel.org/all/20261124003526.78471-2-piyus@iiitd.ac.in/
+Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
+Signed-off-by: Nguyen Dinh Phi <phind.uet@gmail.com>
+---
+Changes in v2:
+- Document that READ_ONCE()/WRITE_ONCE() are preferred over data_race()
+  to guard against problems if the code is refactored.
+- Add a comment at the store in vhost_vsock_set_cid().
+v1: https://lore.kernel.org/netdev/20261117164916.2332953-1-phind.uet@gmail.com/
 
-> diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
-> index 8f88141253758..c86be97bc9219 100644
-> --- a/net/mac80211/mesh.c
-> +++ b/net/mac80211/mesh.c
-> @@ -377,14 +377,32 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
+ drivers/vhost/vsock.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-[ ... ]
-
-> +	prefix = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
-> +	prefix = min_t(size_t, prefix, ifmsh->ie_len);
-> +
->  	/* find RSN IE */
-> -	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len);
-> +	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
-
-[Severity: High]
-Do the two helpers still use the same boundary when the split position
-is 256 or more?
-
-mesh_add_vendor_ies() stores the same ieee80211_ie_split_vendor() result
-in a u8:
-
-net/mac80211/mesh.c:mesh_add_vendor_ies() {
-	u8 offset, len;
-	...
-	offset = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
-
-	if (offset < ifmsh->ie_len) {
-		len = ifmsh->ie_len - offset;
-		data = ifmsh->ie + offset;
-		...
-		skb_put_data(skb, data, len);
-	}
-}
-
-As the new comment says, the split can return a value past
-ifmsh->ie_len when ifmsh->ie_len was truncated. Suppose that value is
-256:
-
-  mesh_add_rsn_ie() clamps prefix to ifmsh->ie_len.
-
-  mesh_add_vendor_ies() wraps offset to 0 and copies the whole
-  [0, ie_len) range verbatim.
-
-Here is an example. A JOIN_MESH with a 511-byte NL80211_MESH_SETUP_IE
-leaves ifmsh->ie_len at 255 after copy_mesh_setup(). The blob is laid
-out like this:
-
-  offset 0:   RSN, len 252 (254 bytes)
-  offset 254: non-vendor element, len 0 (2 bytes)
-  offset 256: non-vendor element, len 253 (255 bytes)
-
-The split walk goes 0 -> 254 -> 256 and returns 256. Then:
-
-  mesh_add_rsn_ie() gets prefix = 255, finds the RSN element and emits
-  254 bytes.
-
-  mesh_add_vendor_ies() gets offset = (u8)256 = 0 and emits another 255
-  bytes, which contain the same RSN element.
-
-ieee80211_mesh_build_beacon() reserves ifmsh->ie_len bytes only once in
-tail_len, and then does:
-
-	bcn->tail_len = skb->len;
-	memcpy(bcn->tail, skb->data, bcn->tail_len);
-
-Wouldn't this be the same slab-out-of-bounds write in
-ieee80211_mesh_build_beacon(), even with no vendor element in the blob?
-
-This route also existed before the patch. However, the commit message
-says:
-
-    Search only the part of the blob that comes before the first vendor
-    element, so the two emitters cover disjoint ranges and their combined
-    output fits the budget.
-
-The note below the fold also says:
-
-    This patch is safe without it: the clamp makes the bound no wider than
-    ifmsh->ie_len whatever ifmsh->ie_len happens to be.
-
-The patch is tagged for stable as a standalone fix. A backport of only
-this patch would therefore still leave the overrun in place.
-
-Could the u8 truncation itself be removed instead? One option is to
-reject setup->ie_len > 255 in copy_mesh_setup(). Another is to widen
-ifmsh->ie_len and the offset and len locals in mesh_add_vendor_ies() to
-size_t. Either one would also make the new clamp unnecessary.
-
+diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+index 3de1f1920717..03a3b833640d 100644
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
+ 
+ 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
+ 				   lockdep_is_held(&vhost_vsock_mutex)) {
+-		u32 other_cid = vsock->guest_cid;
++		u32 other_cid = READ_ONCE(vsock->guest_cid);
+ 
+ 		/* Skip instances that have no CID yet */
+ 		if (other_cid == 0)
+@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(struct vhost_work *work)
+ 		hdr = virtio_vsock_hdr(skb);
+ 
+ 		/* Only accept correctly addressed packets */
+-		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
++		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
+ 		    le64_to_cpu(hdr->dst_cid) ==
+ 		    vhost_transport_get_local_cid())
+ 			virtio_transport_recv_pkt(&vhost_transport, skb,
+@@ -859,7 +859,11 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+ 	if (vsock->guest_cid)
+ 		hash_del_rcu(&vsock->hash);
+ 
+-	vsock->guest_cid = guest_cid;
++	/* Read locklessly by vhost_vsock_get() and the TX kick handler, keep
++	 * both sides marked so a reader can't tear or re-fetch it if the code
++	 * is refactored.
++	 */
++	WRITE_ONCE(vsock->guest_cid, guest_cid);
+ 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+ 	mutex_unlock(&vhost_vsock_mutex);
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125043805.883952-1-piyus%40iiitd.ac.in
+2.53.0
+
