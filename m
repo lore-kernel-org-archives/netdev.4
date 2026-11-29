@@ -1,55 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977533;
-	b=MuICmNu579u0T5PHfyvlXWXaiYP8at1E/hhyHpogBzwLST8W1/azGzC4M6Mt3IYcFIuw
-	 s1l1zEpKl0WDZdO05QGB6WiGhy7p9gyQFIrwU9K7pJa4Z8r8g8QqjCNawGFsthazp9meF
-	 OrfX2wsEgmLXaa2epp4aLBfXdRy1msZi9tzjtaPXUcBC99nsD+rNgV2yFG5eCouivOLbm
-	 litynwO5i/qXXJ7ZLNIiluEkxnWwloy71FfmSszVhZD+DCx1H35T0IhsNGc0HppP3rLD1
-	 mgZfi8YIvo484oyE0qiBss5WkGX6sxxdnm9lqNiOShsw6NOhnjrQtL2X+MY7Lu8bv+Q==
+	t=1795977751;
+	b=nW4s3e3P2LKBenBmZxFxZS75hkCRh1x0JBV8OyLW16r0G095UY6agNOWmmj/iH0y7FOG
+	 6UKcTAiaJYECIwZOQIiD5hNv5I32f+ioRkqnlwTL4inAjemI3wV3nM2GcpVsRF/UPSl++
+	 IndKdRgpH0sIXmlLxuVtrqgmIPEbkzqe4e6GjVhMiGlNuLlCP2J6bWqpgjKT+ieh5R54R
+	 uNeRE33kCmHyH/iUcgsvNb03wRNBAqQkGO1o+rbDDnqHPAn4a6P22cwz3xGXKAEdhpQl8
+	 2prMeDbxDbfm0afS/1RxWE14JnhKRxdn+/GA48MzbkSIkJ6gfI1O4neqnY2/9Vz8F3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977533;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=xYRaMa5CkSCQbvS0aV+xMJEshpqBRj3k/21jnfKYXm4=;
-	b=KDixX6dZG8JmBWI5M4uY0y5ZUm7CfP4V6kWZ2JwyLugD1zstv9xlRQsygGWyiL9TS5UK
-	 XEMUKbmMA8yZBrmCNABq4v6SfkAIBtyEnyQJq4Af/03/iZtaACM7voRj+j4Y82NJ/FbJK
-	 W8mVaso2sSGzQzGQZgEyfTPDiqaqla3nc4oH3HG/ZzXUCRadxP07mEdJrxAXu/4jdIAhF
-	 deQzAGOr53EIb+lAyyahgbqEImq1sZnsX8NV5pJicoDiIa5Yxg/PURF7M1FFTq1wiPbfy
-	 s9cT1oLhnhB8yyOYDpqM06mBo6Vtd8/YW3/mGlHG5oZkyHyLXwADGv7E7rcI+sIHZhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977751;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3HdHsoUrGvRq2OY3cRA76ep3JJBrtpg4CmJqQozrbZY=;
+	b=G2GrfRN1rj4pGnL8JXxGriMbojyFdgPXQ6YxTuK6kCxSijQJy2wji57ktFh5WrGx5Aj9
+	 lZKaHMkiZPtn9PddxPAM/GYwd6eVIADuVppSZWPeZu4JnawTEH0/sq2REQ+Z9Z6wX48vz
+	 +DAALMge0PKr/bybwKOR6XQXjkeYNEfoCUTBpY+2x2173nJepXk+dnecSeYDEJ0jzGfZx
+	 sJ1lOgMxfPjMjZGcwVXEG9E47+wE6e+SwxIf2EEwmVxIe9Dv025ih4vbm7Lzu10rSx0Vl
+	 UkFBx5U7jXHSAJQ0PMoE3oAcuC7e+74S9mkxsXhq/eHEqjSUdZQUdjxCRCXY3d3Cbcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UvYaycZL;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jg2veIU3;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702B5606A31C
-	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 18:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 702B5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6DF604E417F7;
-	Sun, 29 Nov 2026 18:38:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 219316075F;
-	Sun, 29 Nov 2026 18:38:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 300DE11EA000F;
-	Sun, 29 Nov 2026 19:38:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1795977517; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=xYRaMa5CkSCQbvS0aV+xMJEshpqBRj3k/21jnfKYXm4=;
-	b=VhWfeQB6HlKYYgtWip0mRTXnzIZBW2ZCCBnrDZ0EQXZkwGyG5nfJ9XPLAODebL1PEFHPOb
-	fIg+JDPLmdeNP5lSXinO1xGqsE5O62MRYXon7YcXM+7qpkZLgFN+f/OkcY7HTf/vEFf3QZ
-	M7upfyUlvxqsIJZobqMx1XL7mjLdHSYO6d+edgOSwZejjAscRGDU4+3HBMCq3oA+vFhblh
-	9w6yaJujS9+oHEN07PIpMdutg5mGsq4szpNb9rtnXvm4qLeetZYubV/RBhNF6lvD3TF5/U
-	CAjeZzXygfnmmpsjyYDSc+Fb2N5b/CSn51+c3yXEqJDekWryHDABvkoZ6Yq97w==
-Message-ID: <c0004932-913b-4f6a-8de2-17661ca03f3e@bootlin.com>
-Date: Sun, 29 Nov 2026 19:38:27 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F03606A323
+	for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 18:42:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F03606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UvYaycZL;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jg2veIU3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1795977750;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3HdHsoUrGvRq2OY3cRA76ep3JJBrtpg4CmJqQozrbZY=;
+	b=UvYaycZL9bMvfRqS2wGJDdLA/hKho7Z741lcM+sny+7NdZS9bFcHuSGUXlOO2PJ+g4PaYJ
+	fh5kuSSVii+JmbrGBGpXKrySO8MfAtTR4t5LVg+JmcEjc2gFE3seybfpQDMpLqEa19Rat4
+	okgNuyLdFG48QF2HG+LI8lWp7QY8RBQ=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-306-lMbwksxHP_mFUEo2s0FOgg-1; Sun, 29 Nov 2026 18:42:27 +0000
+X-MC-Unique: lMbwksxHP_mFUEo2s0FOgg-1
+X-Mimecast-MFC-AGG-ID: lMbwksxHP_mFUEo2s0FOgg_1795977746
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4ba01393800so22746245e9.1
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 10:42:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1795977746; x=1796582546; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3HdHsoUrGvRq2OY3cRA76ep3JJBrtpg4CmJqQozrbZY=;
+        b=jg2veIU3Sp5MREe5zQwLGM+cNlQGW/xb5AICCRd+1ucdNwBT6awiXpBcN9DSx5Z2h0
+         HX05iUHbKQjTRqhQG5MgnnvrDSIGmW6jZ85V1GVdRu/z4QDR6M4JSrAmyheyMKN0E3Py
+         LX8moUW9YqJkzBAVGkAlPltcCEiofht++L0e4+Vo9+FmSZmfZGIK+t56m2UTKs4Ssboo
+         rLg7bPNV7OxlYQT+exAMtKogl0rs2+Bl8zRmgTMOFryZRG6xZNUrwXEqvxhY+o7vMps9
+         DSbh1fQS9yWtNZT3uA0HM1TjMX+tL4IfP5RTDPh7awZtpwKbIKZCs/L4jKauYDeJ68yt
+         45dA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795977746; x=1796582546;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3HdHsoUrGvRq2OY3cRA76ep3JJBrtpg4CmJqQozrbZY=;
+        b=PMiil5LYZCPPamG25+7yTuqMJNul+TGVN98NlORywnVMq4aXwPd+suuEAR1L1t992n
+         RgRZ585ua6oSGzz8GMegWettg3onm9XVsSRZRIRZkQs6LdR5gIWRcc9c+EagSikO3Pq9
+         PhFCb/wJ1AKZrTMFFeaYYPhH81OLeL5IvbqX0GdLledZ01aGzw74d9JcKaXKQYhGAg0w
+         X4OIJAw/wcr3VJM66w0tzxl3GCQMXAARc7L2bs3lbc4KCZPxGZFlSrOKtyzYjJlFv5Dr
+         ixJHrd1Pv4ETqgjH50Ltg8ifpcPRmgFZZ5c7pYYHQ46AQ3ZjuwV39353xzfuzTY6B+Im
+         JVkw==
+X-Gm-Message-State: APuU4Z8g7LtDvsHl3Ii7UYGVT8f9dN1OwVouUQ0Uy7gf9gnVXz9W+QAM
+	+sdDF52qrv7nU7DDTNyQG4f7/TxLOP7TnEyu1LuGcFtByLIxE2oo546wQi4VnsQzjddLOKNf8H3
+	pGYkR1BWQHJKqqJgnvD+tOYA/DbkSQP9BcowZKfdzJrTNOEmaWQd79Xul1g==
+X-Gm-Gg: AZFdTZdBLm6oUkOua+kPuGtgXkmF7IU6yDmwytFpw8EJJ/4X8jOSb3fnlqJG++X9NJG
+	mYaf7zfwuBUh2XiBL45O3XRilRns2UDwhR+3MVr8GlRmP5JoKUNmsRt3m7m1qz2PaJwEK32Ju61
+	Ssfz/kL6oGBW+dA1vaWikQjAP8YZJPPps+IBK2NtX/bMxt601bTrrNMYQNcENW65PyljJDspKQk
+	jY1BauygIYddAYI1HhbcqrIeEsjWwHJnf1CPlY9xZH2d2ioN2f/woufVwR+UQMZxJoJeZInbXyi
+	71/88e+ibTakikNvKPEkr6bDfK8XZxxN63Tgf9cUdYqdmYEoi+kEegf9njUdQE+LGBm+qb2efNH
+	/0/hHAZBhnd3OLZpiAtAQKXrf9duIOtI++kJUuYznFThfh+oni8mJptOLGsFgd1n1laRSRWdgi0
+	hxs/UMx+ckTGZHspY3ZoAPNOgd6/TjPtDexxzbQ8leY8FR
+X-Received: by 2002:a05:600c:4e0d:b0:4bb:69b2:d3b3 with SMTP id 5b1f17b1804b1-4bb8881eea5mr616707065e9.27.1795977746526;
+        Sun, 29 Nov 2026 10:42:26 -0800 (PST)
+X-Received: by 2002:a05:600c:4e0d:b0:4bb:69b2:d3b3 with SMTP id 5b1f17b1804b1-4bb8881eea5mr616706845e9.27.1795977746111;
+        Sun, 29 Nov 2026 10:42:26 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe48sm54601284f8f.23.2026.11.29.10.42.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 10:42:25 -0800 (PST)
+Message-ID: <142fd89e-a7c4-46e7-820f-51398743a719@redhat.com>
+Date: Sun, 29 Nov 2026 19:42:23 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,71 +112,58 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
- sees the link when probed
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
- Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Russell King <linux@armlinux.org.uk>, Shuah Khan
- <skhan@linuxfoundation.org>, Bobby Eshleman <bobbyeshleman@meta.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>,
- matttbe@kernel.org, thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
- <8c278a5e-588f-4b8e-a89b-2dfcafef2e64@lunn.ch>
- <10030baf-4e67-43df-b7bf-f3471c5c96a8@bootlin.com>
- <de504369-b7b4-4713-b553-7d4c5eec0809@lunn.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Subject: Re: [PATCH net-next v12 8/8] selftests: hsr: Add test for the inline
+ PTP header on HSR
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
+ danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net, fmaurer@redhat.com,
+ kuba@kernel.org, neelima@ti.com, praneeth@ti.com, pratheesh@ti.com,
+ richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
+ willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
+ edumazet@kernel.org
+References: <20261125-hsr_ptp-v12-8-9ddd2a73cb90@linutronix.de>
+ <179570404248.3135.7481792168822818977@kernel.org>
+ <20261127081254.HlnpJH-F@linutronix.de>
 Content-Language: en-US
-In-Reply-To: <de504369-b7b4-4713-b553-7d4c5eec0809@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261127081254.HlnpJH-F@linutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-
-
-On 11/29/26 15:55, Andrew Lunn wrote:
-> On Sun, Nov 29, 2026 at 01:26:34PM +0100, Maxime Chevallier wrote:
->> Hi Andrew,
+On 11/27/26 09:12, Sebastian Andrzej Siewior wrote:
+> On 2026-11-26 14:40:42 [+0000], netdev-bot+sashiko@kernel.org wrote:
+>> Low priority / nit picks for your consideration:
+> …
+>>> +ns1="none"
+>>> +ns2="none"
+>>> +ns3="none"
+>>> +
+>>> +setup_ns ns1 ns2 ns3
+>>> +setup_hsr_interfaces 1
+>>> +run_ptp_hdr_tests
+>>> +
+>>> +exit $ret
 >>
->> On 11/28/26 18:07, Andrew Lunn wrote:
->>>> This has been found while running the stmmac kernel selftest suite
->>>> between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
->>>> renegotiation happened too fast to reliably see it on the intel card
->>>> side.
->>>
->>> The logic of the patch makes sense. So i've no problems with the patch
->>> itself.
->>>
->>> I'm just curious about not being able to see it. Autoneg, at 1G, take
->>> a little over 1 second. So if you can poll at 0.5s intervals, you
->>> should see it. Is ssh to this machine really slow? Or is the Intel
->>> i350-T4 driver doing something odd? Slow at reporting the down? Fast a
->>> reporting the up?
+>> [Severity: Low]
+>> Do these presets stop setup_ns() from working as intended? In
+>> tools/testing/selftests/net/lib.sh, setup_ns() only generates a unique
+>> name such as ns1-XXXXXX when the named variable is empty. If the
+>> variable already holds a value, it calls cleanup_ns() on that value and
+>> then runs ip netns add with the same value.
 >>
->> The main issue is that we just didn't poll at all, so we sometimes read
->> the carrier change counter in the Intel card before the link had come back
->> up, and sometimes after.
+>> ns1, ns2 and ns3 all hold "none" here. The first iteration creates a
+>> namespace literally named none. The second and third iterations delete
+>> and recreate that same namespace, and all three variables are left as
+>> "none".
 > 
-> Ah, O.K.
-> 
-> Counting the events is definitely better.
-> 
-> Also, with a fibre SFP, there is end to end pause negotiation, but
-> often no speed negotiation. It is not using pulses as copper does. So
-> i expect it is a lot faster. I'm not sure if anybody has actually
-> tested this manually, if phylink reports it correctly, it will be
-> interesting to see if anybody reports pass/fail on there hardware with
-> these tests.
+> Urgh. So I was asked to remove the used-but-not-initialized warnings for
+> ns1,2,3 above which I did. The test passed so I assumed it does the
+> right thing. Now after reading this, I double checked and see those are
+> named "none". The device names are different so it does not fail.
+> Any suggestions?
+Is the mentioned warning a shellcheck one? If so it can be explicitly
+silenced with some explicit comment (which is the right thing to do in
+case of false positive)
 
-True that's a good idea, I could actually wire that up for the CI,
-I have one such setup I can use with dwmac-socfpga + PCS lynx,
-and I have some PCIe SFP cards that should support 1000BaseX, I'd
-say this is a valuable test case to add.
-
-I'll set it up, let it dry-run for a few CI cycles and see if it's
-reliable enough to put as a runner.
-
-Maxime 
-
+/P
