@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.216.61.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026410;
-	b=wkDkFnJXl3n56w5f/22+PumrdUKhZ/vB2YYIIkjJILDDukKTvfBGpCW2G0MlXqrUgKxM
-	 TeR7w6KanQ91qmI//M7r37qUxdIbUS//eD2I4DH66h8Jv5XLRQQc/ezxD5P5qAtks2OC2
-	 GPabgS4fbZIO2dnPix78il+fTkSM3QJjdRJ2eg7GI7SkaXD0E2MFHto69c8M/f4Ie7alw
-	 m4nBWOHKbrqewywAa87cCydSTrLVpY0gpMTT9916EysD4UCUDXbIBN4X+Im7pHr09NOPW
-	 yINFExz827rHaea48yeRvWlGmsd9Gzj259aWqfDRMy/Zn/hOw36CYlu5J5jevPkMPFA==
+	t=1796026810;
+	b=X+3Z6WuUd+GdEzQqBvAdCybaHJHdE04QqTgvXVjTN2+MHfD/IvmvL0sDdn1TtZc4APlR
+	 aGowL+CToqHcrLhC9l9ezFJ2gza3f17v0KlrP3QeKnhY639l1QlWTs/RWBD+HTZRs549P
+	 OK/WXDD7VXnR/vtydGOWAulg5VlY8ZjQWJBl3Rytas8gh3rJSo9p3jz0fjuN+jhGmlG0v
+	 YVklwVpWaThNhh6TYvx5yFF+H2Ze8/YWr040wtd2AbkuzEbBZBf1CNFE/P6phuGfglI/F
+	 6DcQlOSgpL8ykHi7+l/897u1FEx837NK0M1dS8mv4ckz3PkxBWPgqiqNzMEQtM67PKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026410;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=OBPDBhulq7/cbSA0P+KO9lNSL7P0hwksA5/Hg7MiQTk=;
-	b=aoEPLWTV6PeHd8wglgF9L2igtAWn8/aSIrW+wNXhGxachMXEH8IJxUFkFFURdlH4nFMN
-	 S8dqIjBA7RwbImk9uduCclMwfDpOPHLU+TUGH/o84eH8w7aYPbreZXCwb03+xg0TGEL5a
-	 HnfasFmLjxXGQcy0AgNIsLodxTT85gVKiW6fvMBShBPcwVTxS3BTxhfV7Qo/kHp04MCFA
-	 lTx8Plr6rPu4KXikbvr/jaWMxWrgVYskV9tdxaHTQWzixiNMdzRdvLdB0t0SMVsXu+kU4
-	 9heOKTdJQ0lja1L0+16MnJpx4KgQ5RhDwGaTKwmD7rekP2bJJuJI9O5JphcBcPS8NoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026810;
+	h=DMARC-Filter:Received-SPF:Received:From:To:Cc:Subject:
+	 X-TERRACE-DUMMYSUBJECT:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
+	 X-TERRACE-SUPERWHITEIP:X-TERRACE-SID:X-TERRACE-CLASSID;
+	bh=5D+H6y3ud+57PYcN5gUqt1ccZmUM9Q78uTOnQs/3vys=;
+	b=MiB0S4iZXDcw3kgEBaM4+g8pdIEhjYhVcPhf42JggMKV10NBH+139880ZPvzYWBk2/zj
+	 Y+72IoWf1k0Nfsvy2u0p6+jIppKOzGZVVmrxhDYBTi4UtHvhq0gOcUTgUk6j1EC/BAwH0
+	 DKghGyzN8v5qIs96wEsMePxTh/8sHSGMtXIrupZPMkxZGvtxxJ/mov7p+Xq/fHl5KYLUH
+	 UOZ5rYTVX86CV06kP0DMPIVrsn78ZiFqsCYWLZXrdPRDlAYT5vgx8GVfGOW8zZv9dD2qw
+	 Di8jHOETbqbapCS0HB7URCXpE3kTIhHwKX6FFzISdQ+CaNoCcXhBKA73WgAjPJTzFzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=G+Cal0CC;
-	arc=none smtp.remote-ip=220.197.31.6
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
+	dmarc=pass header.from=pribit.com;
+	spf=pass smtp.mailfrom=pribit.com;
+	arc=none smtp.remote-ip=35.216.61.236
+Received: from prod-dose-smtp-1.daouoffice.com (prod-dose-smtp-1.daouoffice.com [35.216.61.236])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE9F606A325;
-	Mon, 30 Nov 2026 08:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BE9F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=G+Cal0CC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=OBPDBhulq7/cbSA0P+KO9lNSL7P0hwksA5/Hg7MiQTk=;
-	b=G+Cal0CCJcUDWvZO1k6l2Rj1iYURiuU27SVRCucrwrFFjvV7IoNoHe2+jb3AS0
-	+HzsRB1AzZPglIxpJumkjY++kQM2UotrdC/EoLJpBi4BtBm4KUMNCBsi+avS8yeA
-	j9WQ/1L/+8i4n2rgGjt4B/avMejUTMJCWPVx1lnQsQh8c=
-Message-ID: <3f8e7f21-ddfa-4bed-9225-ed21319db5b5@126.com>
-Date: Mon, 30 Nov 2026 16:12:32 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 892F9606A31C;
+	Mon, 30 Nov 2026 08:20:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 892F9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pribit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pribit.com
+Received-SPF: SoftFail 
+	client-ip="106.245.249.210" envelope-from="his1415@pribit.com" 
+Received: from [106.245.249.210] ([106.245.249.210]) 
+          by prod-dose-smtp-1.daouoffice.com ([10.37.10.8]) 
+          with ESMTP id 1796026723.804631.139660940445248.prod-dose-smtp-1
+          for <>; 
+          Mon, 30 Nov 2026 17:18:43 +0900 (KST) 
+From: Hong In-su <his1415@pribit.com>
+To: antony@phenome.org
+Cc: steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	sd@queasysnail.net,
+	andrew+netdev@lunn.ch,
+	csh0052@gmail.com,
+	oss-drivers@corigine.com,
+	linux-crypto@vger.kernel.org,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	his1415@pribit.com
+Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
+X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
+Date: Mon, 30 Nov 2026 08:18:43 +0000
+Message-ID: <20261130081843.48485-1-his1415@pribit.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <aw0p2zjsQtSZeCyG@bern>
+References: <aw0p2zjsQtSZeCyG@bern>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,57 +72,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] netlabel: fix duplicate IPv4 entries in the
- staticlist dump
-To: netdev-bot+sinfo@kernel.org
-Cc: Paul Moore <paul@paul-moore.com>, netdev@vger.kernel.org,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- James Morris <jmorris@namei.org>, linux-security-module@vger.kernel.org,
- linux-kernel@vger.kernel.org, Linkui Xiao <xiaolinkui@kylinos.cn>
-References: <20261127092325.3563681-1-xiaolinkui@126.com>
- <20261127092325.3563681-2-xiaolinkui@126.com>
- <179577180965.3294.12209541123439066397@kernel.org>
-Content-Language: en-US
-From: Linkui Xiao <xiaolinkui@126.com>
-In-Reply-To: <179577180965.3294.12209541123439066397@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wDXN+vwLw1rtoQuEQ--.4875S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrtry5JrWxWF4rWryUKFWUXFb_yoWDArbE93
-	42qw17JayUZF47Aw1UKFn0yrZ7Wa48ur1rGrykGrnxt34kAFZ5uan8Ww1Igw4rXFZavws8
-	Wrn0y3sxWws29jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1hID7UUUUU==
-X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBlRAm-GsNL-CnkQAA3Q
+Content-Transfer-Encoding: 8bit
+X-TERRACE-SPAMMARK: NO       (SR:12.29)                     
+  (by Terrace)                                                  
+X-TERRACE-SUPERWHITEIP: pribit_com_packetgoOS
+X-TERRACE-SID: 1796026723.804631.139660940445248.prod-dose-smtp-1
+X-TERRACE-CLASSID: Terrace Spam system                                      
 
-Hi,
+Hi Antony,
 
-On 2026/11/27 17:30, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->   - How the issue was discovered, e.g. hit in production, hit during
->     development, syzbot report, manual code inspection, LLM or static
->     analysis tool scan.
-> 
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
-> 
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-Thanks for the reminder. The issue was discovered during manual code
-inspection while reviewing the netlabel IPv4 staticlist dump path.
-There was no production report or syzbot report.
+Thanks for your questions.
 
-I will not repost the series just for this. If a v2 is needed for other
-reasons, I will include this information in the cover letter and/or
-commit message.
+ARIA is not supported by upstream strongSwan. The tests were
+performed using a locally modified version of strongSwan.
+I should have made this clear in the cover letter.
+
+We use ARIA in VPN products developed for the Korean market,
+where there is a practical need for ARIA support.
+
+There are currently no IANA-assigned IKEv2 transform IDs for
+ARIA. Our implementation uses locally defined transform IDs,
+and interoperability with standard IKEv2 implementations
+has not been tested.
+
+The motivation for this series is to allow the existing
+ARIA implementations in the Linux crypto API to be used
+through XFRM without maintaining local kernel patches.
+
+The proposed XFRM changes are independent of IKEv2 transform
+ID assignments and can also be used with manually configured SAs.
+
+As a VPN software developer, my current work is focused on
+implementation rather than protocol standardization.
+I am not currently in a position to pursue IETF standardization
+or IANA code point assignments for ARIA.
 
 Thanks,
-Linkui Xiao
+Hong In-su
+
 
