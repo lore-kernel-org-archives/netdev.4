@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056326;
-	b=bXUsJjFD/rQOAQj+mQlGb/kX7z6qji8dTUvs8b042ynooxakLG5QQf8aa29zsvHWxJWa
-	 nt9W/SxGruG7NcDgfjqaWIwF/wJbl1X6OsFgxZKYNLhg/M4tFct9UnEdH6w5TOKvuQWGC
-	 gvbhBNkOeWQvcIp6Fu+4QfEolQobzUYuiEKKncmtPNMuLbRtxXclOt2NxqqC1jZYAOCWd
-	 tXRN8VmM7ysQ/Rw4wjYeBEjkvmp1jRJME6CI6piUe3Lr/NWbkOTQj9GxHMTEJrAWY9fpU
-	 qPPNVpF1PnHIXZ74ctuj6i/MiQ6KqaXGEbVaLM53jsTPxojRIYGI4FMMDSqUyY5qV6w==
+	t=1796056421;
+	b=Qm5zkd+aPx0/unk9dlfYeaBbCkkA7JQU35zBK77K2q9w3Ap8/WlgE52NkwX3/biA3AB4
+	 YV3UusBuIcLqlJBURMc0fY0R5qwNmyfrD8ZTJo2AE1KaCMhXRMDvsIGahRubnxXeVuf00
+	 RuW5D0yJzNxKU4dQ1E1derMDEzRq7ZewNjlNXGZ3DDPaAE1OO5o5Wa3pvFWn2R97iD93X
+	 L6vh2M7iIwgOeNjQMBUpbUwGbz/wKaqer/Phvizk70ctXLgfuBVYDZTcJjjEeO//CcxNr
+	 OT4OVJn3Bbjnu/wWKbP8vyznmNEDG81fT7Ky7Gg6sxBQLmg0UtBJLuM0IensEnyKifQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056326;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=W7itOX9u9x6sqnn3B+P0bH8qmSwhrxhyQLcWecgC02I=;
-	b=efhEXPEHhyLFK2bUENUWS3PrgjahRx2iU0gdYQompbkuRj01V+tBJ9/suUQTF+79TjY2
-	 Yf3u90IToZSsolDSM8cOWzoZ8D8fmtqXK1tp+Hu2hfHsFJDL6SurEAoZjyn8hAZQPkoEA
-	 7wOW7BrEQzR2Lw8Yg0QzN4W7maglv3SDaGw5VoD/MaGTD5O+1hDUS4W5zEH3xB099TI29
-	 Wjv+XNOy7Sh2M/ahmJSdR3LJwn2iD11Z+bAG9KSziF/nkdIhyhAk57+bjxQRy5+dT0I9J
-	 3wU050ghbUl0i7obQYYkv9CVKDt8wAwdagRJfDC1o2Ls3Ttafbr67nW/ms6VuonZvCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056421;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GGfO0ZA8rL4h6k1idTbB3N6xt1dPa1dwOyHqV6jefKA=;
+	b=TPYGCi61+Xre17D0OEQ0oKyAD/z/DwBD/S53pRj/1bz70PI3Gcd09pK0SjIYUvgSzOTW
+	 JvKih/cGoPdZtN89CYrft3VEYoqsagxRs2lzEj29WWPTuQdbP73uIB7xN8qUERLgDJAoL
+	 fx7p6aEUGzHy4isMf2jTWN/C9mJr5kmEJbJge8IL1Dds1zKNaP9leTaiJTRGyNY3LcFQn
+	 5nYgQfyZKy6d0CrSfQ9n84j+G0C/G+cpQkblx4KT0q/l/Zn9KT6U3223rh2Q2m8a/ecG8
+	 v7DbiunFXFpplEcjrCdsDLlDO3asJ5jK4Jz2y1y5m6u4C/ey8Q/7bbsMkLpFvnk4tsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kkaAWrME;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAeKoA9C;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8841606A337
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8841606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3C4606A332
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B3C4606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kkaAWrME
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 044C81A187E;
-	Mon, 30 Nov 2026 16:32:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C50BA6007C;
-	Mon, 30 Nov 2026 16:32:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EEB4F11EA04AF;
-	Mon, 30 Nov 2026 17:31:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796056322; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=W7itOX9u9x6sqnn3B+P0bH8qmSwhrxhyQLcWecgC02I=;
-	b=kkaAWrMEGB62vHKJVkurCfeAhyWqTGRctjE4VhlY4TNY6KELUTVrJssfFVLiPEt/lvMWnW
-	LWpuHrhhcX7dRZbu7uzQffgelctsJBqBawJQBziqFYwlrUwCErxqHXkGFL9p6HZlRobXvH
-	230xbY9Gai0VqhOUY9/Ru/izs3soa4TlvbJ7aXrv+eoqbc2jCweOM52wQy+6Dkt2De6ITt
-	dStT2JHik0bT/uMQLMa2IXICcwQXuVfDy6YA+4xkP1yzvOvoyTq/2a+KuGzWFTolc/oJVh
-	J6ZgGugD3LtkNR9CIS1bDOlGKgyY/HAqVJ6dQiDiqYS+iojlO143VE7JSbcP8g==
-Message-ID: <b362e981-01ed-4b1b-b561-76306fde3094@bootlin.com>
-Date: Mon, 30 Nov 2026 17:31:55 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAeKoA9C
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-89d6bd67045so4919381b3a.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:33:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796056418; x=1796661218; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GGfO0ZA8rL4h6k1idTbB3N6xt1dPa1dwOyHqV6jefKA=;
+        b=OAeKoA9CZqxGDEbmwIyMRzARH0biY/4ljk+WNO2jBIVJl4OQRU1W4nQ48HP9qCy0mu
+         8ClkPZ9OoFG5dmqbASbi7u0J0+RNwQiURLOuU4vLECANy12OueLxtSk1JAHosZvqSPqc
+         L1YX+ql/U0yu6T4nYMryk/drqnn+yfv4rEQ4BmEJXzDBLGnFhr3KgknX9sNIPnrAP79I
+         mwj6A84OM5AKmh2F+yjvU+Jxd1DGNN1anoXdgrK1KiDgyM++pE5NCbH8Ufb8czkhTJUY
+         jo4yoi98dDdaFxY+vXcioWrc8k0KixLGrQINa4i4SPPElhRSBIDWSKw3Uyst4+Fg+kqy
+         auvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056418; x=1796661218;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GGfO0ZA8rL4h6k1idTbB3N6xt1dPa1dwOyHqV6jefKA=;
+        b=FqEK/lkkBWFW/I/DzO/9Rz6Abb6XP9Y6t1Wa2o+J0erHRllxUH9pcnnj6c+EPBSI+4
+         AByYZ96eKi40tkytYJaLeu+tcWe6enjFK/YjQ+aFfpY971Zyndud+ENdbHO4YmTFmBYX
+         A/u8Na755TeUmLWtFlBhMi+Q/AuR1rPPqK1WzC7LADljx8izkR2JOw1w/Uul7WkQwDPU
+         eBWZvEKXpjccfVs47aCkwGzBF2bw1BsXCRDf1kr6LgxKR9gralg6rCguQiD5qaQj+gaK
+         hFxT+Z3UVn8EPL2AS7M7OP1o+irEnJL1HRv0MzU505mHGtJzHqymu3AIyP3/L1yF6z6c
+         XVEg==
+X-Forwarded-Encrypted: i=1; AL+hErGgB8tU9ZFKp3L806VbXbS+JfJTHTUAbPiBLRwYs4hh0OEW89p8jVOwiksOVRLxDzjv10vG09Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+TuGUMAxuBeAi6z3so0yDbdEoGqpfo376mjUOjRUBEtmc8F7vY
+	aJ3LfcQ/ouTIs7/YIdBvD5Yji2LTtbPmmKZZ+u193DZ5Vvy9Cemgx8Vr
+X-Gm-Gg: AZFdTZecOT/u0kOoBBMq3utcpi7D3wXkConMafBEP1FkAlDu4zSIpnvx07ZG0maAp+a
+	CrfqK8iWcq2BrtIx49hPI0xLTvSnn+26L8qNmCKSr9N3CDsw7QwobpgqIOrT+WjnAer8hCYrHpG
+	3SjjTt5rhHND5W6G6yXyvFIeDWWqeYdpiMip6Hra+ezIlHlR77v6XLAHrz1aZz7fiaBY5ZuU887
+	ccnKhWLFekeTLCIf5ur8grp1keSM9mIaVUpFeIkqL38LUnvGODZ+jj67BmfEquTaeu0u+Z/IZWl
+	XZRWe7MAVYbjnCMbK2mavHNYoETO68nKTjCZvMHuMRz2+S1TwYz56G4lucky6Uw11Eh1aTdTsh9
+	u/QL0QNJ95sgUus/gU6HNFs2xzk4DQ0QRwon+oA/RVR+wk3bDfZeMwtILKFbi67hWJTxEJeZu+l
+	Nam7EyTaqSRtCC4Im7J1KdMTFd/t03thucJPUMIVTtzTgA3/jV0p4e8KrwchAu4onmW5/P2LIjM
+	DBEz+BsePo8cabBOEsb38ajEJ1fB3Zjsv5pkOiGEfHc2G/godFhWj8kDTg81y+ePH7Rebib2QZf
+	1aK8p2MYxPkPd+9KeRfakav7L5eeOGTU+zyTQgl5ocYltQEZToj3+8U=
+X-Received: by 2002:a05:6a00:13a2:b0:8b6:ac2e:a340 with SMTP id d2e1a72fcca58-8c7dd306849mr25018737b3a.16.1796056418058;
+        Mon, 30 Nov 2026 08:33:38 -0800 (PST)
+Received: from dl380p.taila420a2.ts.net ([240b:10:ff26:df00:7436:b499:3aa7:ccac])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45756sm18201395b3a.27.2026.11.30.08.33.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:33:37 -0800 (PST)
+From: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
+To: steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec] xfrm: account each XFRMA_MIGRATE attribute in xfrm_migrate_msgsize()
+Date: Tue,  1 Dec 2026 01:33:21 +0900
+Message-ID: <20261130163321.2863669-1-yasuakitorimaru@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,500 +102,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v6 2/2] net: pse-pd: add LED trigger support via
- notification path
-To: Carlo Szelinsky <github@szelinsky.de>,
- Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Jonas Jelonek <jelonek.jonas@gmail.com>,
- Ross Cawston <ross@r-sc.ca>, netdev@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261128121525.3909836-1-github@szelinsky.de>
- <20261128121525.3909836-3-github@szelinsky.de>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261128121525.3909836-3-github@szelinsky.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+xfrm_migrate_msgsize() sizes the migrate entries as a single
+XFRMA_MIGRATE attribute holding num_migrate structures, but
+build_migrate() emits one XFRMA_MIGRATE attribute per entry through
+copy_to_user_migrate().  The estimate is short by one attribute header
+for every entry after the first: 4 * (num_migrate - 1) bytes, up to 20
+bytes for XFRM_MAX_DEPTH entries.
 
+The slack in the skb head usually hides this.  When the skb gets less
+than 4 * (num_migrate - 1) bytes of tailroom beyond the requested size,
+the last nla_put() in build_migrate() fails with -EMSGSIZE and
+xfrm_send_migrate() hits BUG_ON(err < 0).
 
-On 11/28/26 13:15, Carlo Szelinsky wrote:
-> Add two LED triggers per PI, "delivering" and "enabled", so a board
-> can show the PoE state of each port on its LEDs.
-> 
-> The core updates the triggers when the IRQ or poll path reports an
-> event, when a PI is enabled or disabled through its regulator, for
-> example from ethtool, and when the core itself switches a PI on or off
-> to share the power budget. "enabled" shows the admin state as ethtool
-> reports it, also under software power control, where the hardware
-> stays off until a PD is detected.
-> 
-> "delivering" changes when a PD is plugged in or removed, and only an
-> IRQ or the poll helper reports that. So the core registers it only
-> for a controller with one of them. For a driver that calls
-> devm_pse_irq_helper() after registering, the helper adds it.
-> 
-> Reading the PI state can be slow, pd692x0 for example waits 30 ms per
-> command. So the core reads a state only while an LED uses its
-> trigger. It counts the bound LEDs in the .activate and .deactivate
-> callbacks. When an LED is bound, at registration or later from sysfs,
-> .activate also reads the state of that trigger and shows it.
-> 
-> The triggers are registered before the PI regulators. So a consumer
-> that enables a regulator right away finds the triggers ready, and
-> devres removes the triggers only after the regulators are gone. A
-> "delivering" trigger that the IRQ helper added goes away before the
-> IRQ. Once no LED is bound to it, the core no longer touches it.
-> 
-> The triggers are per PI, as phy_led_triggers.c does it per PHY, so a
-> board can bind a port LED with linux,default-trigger alone. One
-> trigger with a per-LED port setting, like ledtrig-netdev, can be added
-> later if the number of triggers becomes a problem.
+On v7.4-rc4 with x86_64_defconfig plus CONFIG_XFRM_MIGRATE=y (and
+CONFIG_XFRM_SUB_POLICY not set), an XFRM_MSG_MIGRATE request with three
+entries, XFRMA_KMADDRESS and XFRMA_ENCAP asks for 384 bytes, gets 384
+bytes of tailroom and writes 392:
 
-Human readable commit message please.
+  kernel BUG at net/xfrm/xfrm_user.c:3670!
+  Oops: invalid opcode: 0000 [#1] SMP PTI
+  CPU: 0 UID: 1000 PID: 71 Comm: migrate_poc Not tainted 7.4.0-rc4 #4 PREEMPT(lazy)
+  RIP: 0010:xfrm_send_migrate+0x382/0x3b0
+  Call Trace:
+   <TASK>
+   km_migrate+0x90/0xe0
+   xfrm_migrate+0x472/0x790
+   xfrm_do_migrate+0x29b/0x380
+   xfrm_user_rcv_msg+0x19d/0x3d0
+   netlink_rcv_skb+0x57/0x110
+   xfrm_netlink_rcv+0x2c/0x40
+   netlink_unicast+0x278/0x3a0
+   netlink_sendmsg+0x21d/0x460
 
-> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
-> ---
->   drivers/net/pse-pd/pse_core.c | 307 ++++++++++++++++++++++++++++++++++
->   include/linux/pse-pd/pse.h    |   4 +
->   2 files changed, 311 insertions(+)
-> 
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index 2fb10f5d8f8e..0e8584567042 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
-> @@ -8,6 +8,7 @@
->   #include <linux/device.h>
->   #include <linux/ethtool.h>
->   #include <linux/ethtool_netlink.h>
-> +#include <linux/leds.h>
->   #include <linux/of.h>
->   #include <linux/phy.h>
->   #include <linux/pse-pd/pse.h>
-> @@ -350,6 +351,7 @@ pse_pi_is_admin_enable_pending(struct pse_controller_dev *pcdev, int id)
->   static int _pse_pi_delivery_power_sw_pw_ctrl(struct pse_controller_dev *pcdev,
->   					     int id,
->   					     struct netlink_ext_ack *extack);
-> +static void pse_led_update(struct pse_controller_dev *pcdev, int id);
->   
->   /**
->    * pse_pw_d_retry_power_delivery - Retry power delivery for pending ports in a
-> @@ -387,6 +389,9 @@ static void pse_pw_d_retry_power_delivery(struct pse_controller_dev *pcdev,
->   		ret = _pse_pi_delivery_power_sw_pw_ctrl(pcdev, i, &extack);
->   		if (ret == -ERANGE)
->   			prio_max = pcdev->pi[i].prio;
-> +		/* The core switched this PI on without an event for it */
-> +		if (!ret)
-> +			pse_led_update(pcdev, i);
->   	}
->   }
->   
-> @@ -501,6 +506,7 @@ static int pse_disable_pi_pol(struct pse_controller_dev *pcdev, int id)
->   	ret = _pse_pi_disable(pcdev, id);
->   	if (ret)
->   		notifs |= ETHTOOL_PSE_EVENT_SW_PW_CONTROL_ERROR;
-> +	pse_led_update(pcdev, id);
->   
->   	ntf.notifs = notifs;
->   	ntf.id = id;
-> @@ -678,6 +684,287 @@ static int _pse_pi_delivery_power_sw_pw_ctrl(struct pse_controller_dev *pcdev,
->   	return 0;
->   }
->   
-> +/**
-> + * struct pse_pi_led_triggers - LED triggers of a PSE PI
-> + *
-> + * @delivering: LED trigger for the power delivering state
-> + * @enabled: LED trigger for the admin enabled state
-> + * @pcdev: the PSE controller of the PI
-> + * @id: PI index
-> + * @nr_delivering: number of LEDs bound to @delivering
-> + * @nr_enabled: number of LEDs bound to @enabled
-> + * @last_delivering: last delivering state, for change detection
-> + * @last_enabled: last enabled state, for change detection
-> + *
-> + * @nr_delivering and @nr_enabled are changed under pcdev->lock.
-> + */
-> +struct pse_pi_led_triggers {
-> +	struct led_trigger delivering;
-> +	struct led_trigger enabled;
-> +	struct pse_controller_dev *pcdev;
-> +	int id;
-> +	unsigned int nr_delivering;
-> +	unsigned int nr_enabled;
-> +	bool last_delivering;
-> +	bool last_enabled;
-> +};
-> +
-> +#if IS_ENABLED(CONFIG_LEDS_TRIGGERS)
-> +/**
-> + * pse_pi_get_states - Read the delivering and enabled state of a PI
-> + * @pcdev: PSE controller device
-> + * @id: PI index
-> + * @delivering: out, true if the PI delivers power. NULL to not read it.
-> + * @enabled: out, true if the PI is admin enabled, as ethtool reports it.
-> + *	     NULL to not read it.
-> + *
-> + * Reading a state can be slow, so read only the ones asked for.
-> + *
-> + * Return: 0 on success, negative errno on failure.
-> + */
-> +static int pse_pi_get_states(struct pse_controller_dev *pcdev, int id,
-> +			     bool *delivering, bool *enabled)
-> +{
-> +	struct pse_admin_state admin_state = {};
-> +	struct pse_pw_status pw_status = {};
-> +	int ret;
-> +
-> +	lockdep_assert_held(&pcdev->lock);
-> +
-> +	if (delivering) {
-> +		ret = pcdev->ops->pi_get_pw_status(pcdev, id, &pw_status);
-> +		if (ret)
-> +			return ret;
-> +
-> +		*delivering = pw_status.c33_pw_status ==
-> +			      ETHTOOL_C33_PSE_PW_D_STATUS_DELIVERING ||
-> +			      pw_status.podl_pw_status ==
-> +			      ETHTOOL_PODL_PSE_PW_D_STATUS_DELIVERING;
-> +	}
-> +
-> +	if (!enabled)
-> +		return 0;
-> +
-> +	/* Under software power control, the hardware is off until a PD
-> +	 * is detected, so use the admin state the core keeps.
-> +	 */
-> +	if (pse_pw_d_is_sw_pw_control(pcdev, pcdev->pi[id].pw_d)) {
-> +		*enabled = pcdev->pi[id].admin_state_enabled;
-> +		return 0;
-> +	}
-> +
-> +	ret = pcdev->ops->pi_get_admin_state(pcdev, id, &admin_state);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*enabled = admin_state.c33_admin_state ==
-> +		   ETHTOOL_C33_PSE_ADMIN_STATE_ENABLED ||
-> +		   admin_state.podl_admin_state ==
-> +		   ETHTOOL_PODL_PSE_ADMIN_STATE_ENABLED;
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * pse_led_update - Update the LED triggers of a PI
-> + * @pcdev: PSE controller device
-> + * @id: PI index
-> + *
-> + * Reads the PI state and fires the triggers whose state changed. Reading
-> + * the state can be slow, so do nothing while no LED uses the triggers:
-> + * pse_led_activate() reads it when an LED is bound.
-> + */
-> +static void pse_led_update(struct pse_controller_dev *pcdev, int id)
-> +{
-> +	struct pse_pi_led_triggers *trigs;
-> +	bool delivering = false, enabled = false;
-> +
-> +	lockdep_assert_held(&pcdev->lock);
-> +
-> +	if (!pcdev->pi_led_trigs)
-> +		return;
-> +
-> +	trigs = &pcdev->pi_led_trigs[id];
-> +	/* No LED bound. This also covers a PI that is not described and
-> +	 * a trigger that is not registered.
-> +	 */
-> +	if (!trigs->nr_delivering && !trigs->nr_enabled)
-> +		return;
-> +
-> +	if (pse_pi_get_states(pcdev, id,
-> +			      trigs->nr_delivering ? &delivering : NULL,
-> +			      trigs->nr_enabled ? &enabled : NULL))
-> +		return;
-> +
-> +	if (trigs->nr_delivering && trigs->last_delivering != delivering) {
-> +		trigs->last_delivering = delivering;
-> +		led_trigger_event(&trigs->delivering,
-> +				  delivering ? LED_FULL : LED_OFF);
-> +	}
-> +
-> +	if (trigs->nr_enabled && trigs->last_enabled != enabled) {
-> +		trigs->last_enabled = enabled;
-> +		led_trigger_event(&trigs->enabled,
-> +				  enabled ? LED_FULL : LED_OFF);
-> +	}
-> +}
-> +
-> +/* An LED was bound to @trig, at registration or later from sysfs. Read
-> + * its state, as pse_led_update() skips a trigger while no LED is bound
-> + * to it. Only touch @trig: the other trigger may not be registered.
-> + */
-> +static void pse_led_activate(struct pse_pi_led_triggers *trigs,
-> +			     struct led_trigger *trig, unsigned int *nr,
-> +			     bool *last, struct led_classdev *led_cdev)
-> +{
-> +	bool is_delivering = trig == &trigs->delivering;
-> +	struct pse_controller_dev *pcdev = trigs->pcdev;
-> +	bool state;
-> +
-> +	mutex_lock(&pcdev->lock);
-> +	(*nr)++;
-> +	if (!pse_pi_get_states(pcdev, trigs->id,
-> +			       is_delivering ? &state : NULL,
-> +			       is_delivering ? NULL : &state)) {
-> +		if (*last != state) {
-> +			*last = state;
-> +			led_trigger_event(trig, state ? LED_FULL : LED_OFF);
-> +		}
-> +	}
-> +	led_set_brightness(led_cdev, *last ? LED_FULL : LED_OFF);
-> +	mutex_unlock(&pcdev->lock);
-> +}
-> +
-> +static int pse_led_delivering_activate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     delivering);
-> +
-> +	pse_led_activate(trigs, &trigs->delivering, &trigs->nr_delivering,
-> +			 &trigs->last_delivering, led_cdev);
-> +	return 0;
-> +}
-> +
-> +static void pse_led_delivering_deactivate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     delivering);
-> +
-> +	mutex_lock(&trigs->pcdev->lock);
-> +	trigs->nr_delivering--;
-> +	mutex_unlock(&trigs->pcdev->lock);
-> +}
-> +
-> +static int pse_led_enabled_activate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     enabled);
-> +
-> +	pse_led_activate(trigs, &trigs->enabled, &trigs->nr_enabled,
-> +			 &trigs->last_enabled, led_cdev);
-> +	return 0;
-> +}
-> +
-> +static void pse_led_enabled_deactivate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     enabled);
-> +
-> +	mutex_lock(&trigs->pcdev->lock);
-> +	trigs->nr_enabled--;
-> +	mutex_unlock(&trigs->pcdev->lock);
-> +}
-> +
-> +/* "delivering" follows the PD, which only an event source reports. */
-> +static int pse_led_delivering_register(struct pse_controller_dev *pcdev)
-> +{
-> +	struct device *dev = pcdev->dev;
-> +	int i, ret;
-> +
-> +	for (i = 0; i < pcdev->nr_lines; i++) {
-> +		struct pse_pi_led_triggers *trigs = &pcdev->pi_led_trigs[i];
-> +
-> +		/* Skip PIs not described in device tree */
-> +		if (!trigs->pcdev)
-> +			continue;
-> +
-> +		trigs->delivering.name = devm_kasprintf(dev, GFP_KERNEL,
-> +							"pse-%s:port%d:delivering",
-> +							dev_name(dev), i);
-> +		if (!trigs->delivering.name)
-> +			return -ENOMEM;
-> +		trigs->delivering.activate = pse_led_delivering_activate;
-> +		trigs->delivering.deactivate = pse_led_delivering_deactivate;
-> +
-> +		ret = devm_led_trigger_register(dev, &trigs->delivering);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int pse_led_triggers_register(struct pse_controller_dev *pcdev)
-> +{
-> +	struct device *dev = pcdev->dev;
-> +	const char *dev_id;
-> +	int i, ret;
-> +
-> +	dev_id = dev_name(dev);
-> +
-> +	pcdev->pi_led_trigs = devm_kzalloc_objs(dev, *pcdev->pi_led_trigs,
-> +						pcdev->nr_lines);
-> +	if (!pcdev->pi_led_trigs)
-> +		return -ENOMEM;
-> +
-> +	for (i = 0; i < pcdev->nr_lines; i++) {
-> +		struct pse_pi_led_triggers *trigs = &pcdev->pi_led_trigs[i];
-> +
-> +		/* Skip PIs not described in device tree */
-> +		if (!pcdev->no_of_pse_pi && !pcdev->pi[i].np)
-> +			continue;
-> +
-> +		trigs->pcdev = pcdev;
-> +		trigs->id = i;
-> +
-> +		trigs->enabled.name = devm_kasprintf(dev, GFP_KERNEL,
-> +						     "pse-%s:port%d:enabled",
-> +						     dev_id, i);
-> +		if (!trigs->enabled.name)
-> +			return -ENOMEM;
-> +		trigs->enabled.activate = pse_led_enabled_activate;
-> +		trigs->enabled.deactivate = pse_led_enabled_deactivate;
-> +
-> +		ret = devm_led_trigger_register(dev, &trigs->enabled);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	/* A driver that sets up its IRQ after registering gets "delivering"
-> +	 * from devm_pse_irq_helper().
-> +	 */
-> +	if (pcdev->irq || pcdev->polling)
-> +		return pse_led_delivering_register(pcdev);
+The request needs CAP_NET_ADMIN over the network namespace only; the
+trace above is from uid 1000 after unshare(CLONE_NEWUSER | CLONE_NEWNET).
+The caller first adds a policy with one transport mode ESP template; no
+state is required.  SADB_X_MIGRATE on PF_KEY ends up in the same
+xfrm_send_migrate() through km_migrate(), without an encap template.
 
-I don't get why you separate the registration of the two led triggers.
-What is the reason for that?
+Whether the BUG_ON() is reached depends on the tailroom that
+nlmsg_new() actually gets, which follows the cache line size,
+NET_SKB_PAD, sizeof(struct skb_shared_info) and MAX_HEADER
+(CONFIG_WLAN, CONFIG_MAC80211_MESH, CONFIG_HYPERV_NET=y and the IP
+tunnel options), and on CONFIG_XFRM_SUB_POLICY, which adds
+XFRMA_POLICY_TYPE.  On x86_64 the BUG triggers with three entries,
+XFRMA_KMADDRESS and XFRMA_ENCAP when MAX_HEADER is 144 and
+CONFIG_XFRM_SUB_POLICY is not set, and with two entries,
+XFRMA_KMADDRESS and XFRMA_ENCAP when MAX_HEADER is 80 and
+CONFIG_XFRM_SUB_POLICY=y; the x86_64 distribution kernels tried do not
+hit it.  The unmodified distribution kernels Fedora 45
+7.3.6-300.fc45.ppc64le, Fedora 45 7.3.6-300.fc45.s390x and AlmaLinux 9
+5.14.0-741.27.1.el9_9.ppc64le hit it from an unprivileged user
+namespace, with five entries and XFRMA_ENCAP (Fedora ppc64le, s390x)
+or six entries, XFRMA_KMADDRESS and XFRMA_ENCAP (Fedora and AlmaLinux
+ppc64le).  AlmaLinux 9 sets CONFIG_PANIC_ON_OOPS=y and panics.
 
-> +	return 0;
-> +}
-> +#else
-> +static inline void pse_led_update(struct pse_controller_dev *pcdev, int id) {}
+Count each entry as its own attribute.
 
-Please no inline in C files. Let the compiler decide.
+This was found by an AI code review agent (Claude Code,
+claude-mythos-5-2) while reviewing the BUG_ON(err < 0) sites in
+xfrm_user.c.  It was not hit on a production
+system, and there is no syzbot report.  It was confirmed in QEMU with a
+userspace reproducer that adds the policy and sends XFRM_MSG_MIGRATE;
+reproducing it needs no kernel modification or error injection.  With
+the fix applied on x86_64, all 24 combinations of 1..6 entries with and
+without XFRMA_KMADDRESS and XFRMA_ENCAP succeed with and without
+CONFIG_XFRM_SUB_POLICY.
 
-> +static int pse_led_triggers_register(struct pse_controller_dev *pcdev)
-> +{
-> +	return 0;
-> +}
-> +
-> +static int pse_led_delivering_register(struct pse_controller_dev *pcdev)
-> +{
-> +	return 0;
-> +}
-> +#endif /* CONFIG_LEDS_TRIGGERS */
-> +
->   static int pse_pi_enable(struct regulator_dev *rdev)
->   {
->   	struct pse_controller_dev *pcdev = rdev_get_drvdata(rdev);
-> @@ -708,6 +995,7 @@ static int pse_pi_enable(struct regulator_dev *rdev)
->   			pcdev->pi[id].admin_state_enabled = 1;
->   			ret = 0;
->   		}
-> +		pse_led_update(pcdev, id);
->   		mutex_unlock(&pcdev->lock);
->   		return ret;
->   	}
-> @@ -715,6 +1003,7 @@ static int pse_pi_enable(struct regulator_dev *rdev)
->   	ret = ops->pi_enable(pcdev, id);
->   	if (!ret)
->   		pcdev->pi[id].admin_state_enabled = 1;
-> +	pse_led_update(pcdev, id);
->   	mutex_unlock(&pcdev->lock);
->   
->   	return ret;
-> @@ -732,6 +1021,7 @@ static int pse_pi_disable(struct regulator_dev *rdev)
->   	ret = _pse_pi_disable(pcdev, id);
->   	if (!ret)
->   		pi->admin_state_enabled = 0;
-> +	pse_led_update(pcdev, id);
->   
->   	mutex_unlock(&pcdev->lock);
->   	return 0;
-> @@ -1153,6 +1443,14 @@ int pse_controller_register(struct pse_controller_dev *pcdev)
->   			goto free_kfifo;
->   	}
->   
-> +	/* Register the LED triggers before the regulators: a consumer can
-> +	 * enable a regulator as soon as it exists, which updates the LEDs.
-> +	 * devres then also removes the triggers only after the regulators.
-> +	 */
-> +	ret = pse_led_triggers_register(pcdev);
-> +	if (ret)
-> +		goto free_kfifo;
-> +
->   	/* Each regulator name len is pcdev dev name + 7 char +
->   	 * int max digit number (10) + 1
->   	 */
-> @@ -1386,6 +1684,9 @@ static void pse_handle_events(struct pse_controller_dev *pcdev,
->   				notifs |= ETHTOOL_PSE_EVENT_SW_PW_CONTROL_ERROR;
->   		}
->   
-> +		/* After pse_set_config_isr(), which can switch the PI */
-> +		pse_led_update(pcdev, i);
-> +
->   		dev_dbg(pcdev->dev,
->   			"Sending PSE notification EVT 0x%lx\n", notifs);
->   
-> @@ -1524,6 +1825,12 @@ int devm_pse_irq_helper(struct pse_controller_dev *pcdev, int irq,
->   		return ret;
->   	}
->   
-> +	/* The controller is already registered, so add the "delivering"
-> +	 * LED triggers now. See pse_led_triggers_register().
-> +	 */
-> +	if (pcdev->pi_led_trigs)
-> +		return pse_led_delivering_register(pcdev);
-> +
->   	return 0;
->   }
->   EXPORT_SYMBOL_GPL(devm_pse_irq_helper);
-> diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
-> index e40ed754dbdb..c7253332ec48 100644
-> --- a/include/linux/pse-pd/pse.h
-> +++ b/include/linux/pse-pd/pse.h
-> @@ -12,6 +12,8 @@
->   #include <uapi/linux/ethtool_netlink_generated.h>
->   #include <linux/regulator/driver.h>
->   
-> +struct pse_pi_led_triggers;
-> +
->   /* Maximum current in uA according to IEEE 802.3-2022 Table 145-1 */
->   #define MAX_PI_CURRENT 1920000
->   /* Maximum power in mW according to IEEE 802.3-2022 Table 145-16 */
-> @@ -312,6 +314,7 @@ struct pse_ntf {
->    * @ntf_fifo_lock: protect @ntf_fifo writer
->    * @unregistering: set under @lock when unregistering starts; the PSE
->    *		   core switches no PI on after that
-> + * @pi_led_trigs: per-PI LED trigger state array
->    */
->   struct pse_controller_dev {
->   	const struct pse_controller_ops *ops;
-> @@ -339,6 +342,7 @@ struct pse_controller_dev {
->   	DECLARE_KFIFO_PTR(ntf_fifo, struct pse_ntf);
->   	spinlock_t ntf_fifo_lock; /* Protect @ntf_fifo writer */
->   	bool unregistering;
-> +	struct pse_pi_led_triggers *pi_led_trigs;
+Fixes: 5c79de6e79cd ("[XFRM]: User interface for handling XFRM_MSG_MIGRATE")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
+---
+Testing, all in QEMU (the reproducer is available on request):
 
-There is one led trigger per PI isn't it? So why do you put it here 
-instead of in the pse_pi structure?
+- v7.4-rc4 (4f069ab1ec24), x86_64_defconfig + XFRM_MIGRATE, without the
+  patch: BUG as above, as root and as uid 1000 in a new user namespace.
+  The same boot runs a one-entry request first, which succeeds.
+- Same kernel with the patch: all 24 combinations succeed as root, and
+  the three-entry case succeeds from the user namespace.
+- Same kernel with XFRM_SUB_POLICY=y: all 24 combinations succeed.  A
+  debug printk showed 384 bytes of tailroom for requests up to 384
+  bytes and 704 above that.
+- XFRM_SUB_POLICY=y with CONFIG_WLAN not set: BUG with two entries,
+  XFRMA_KMADDRESS and XFRMA_ENCAP, as root and as uid 1000; with the
+  patch, all 24 combinations and the uid 1000 cases succeed.
+- Unmodified distribution kernels with their own xfrm_user, 24
+  combinations each: Fedora 45 7.3.6-300.fc45.ppc64le hits the BUG with
+  (5 entries, ENCAP) and (6 entries, KMADDRESS, ENCAP); Fedora 45
+  7.3.6-300.fc45.s390x with (5 entries, ENCAP); AlmaLinux 9
+  5.14.0-741.27.1.el9_9.ppc64le with (6 entries, KMADDRESS, ENCAP),
+  followed by a panic.  Each also from uid 1000 in a new user namespace.
+  The x86_64 kernels Debian 7.3.6+deb14, Arch 7.3.6-arch1-1, openSUSE
+  Tumbleweed 7.3.5-2-default, Fedora 7.3.6-300.fc45, AlmaLinux
+  5.14.0-741.27.1.el9_9 and 6.12.0-264.21.1.el10_3 did not hit it.
+  Ubuntu 7.0.0-44 and 6.8.0-151 have XFRM_MIGRATE disabled.
+- PF_KEY SADB_X_MIGRATE on the Fedora ppc64le kernel: 12 combinations
+  without BUG, each delivering an XFRM_MSG_MIGRATE without encap.
 
->   };
->   
->   /**
+Not tested: the patch on ppc64le and s390x, stable trees, and the
+ppc64el and s390x kernels of Debian, openSUSE and Ubuntu.
 
+checkpatch.pl is clean.
+
+Tool use: Claude Code with claude-mythos-5-2 found the problem and wrote
+the reproducer, the test scripts, this change and the first draft of
+this changelog; claude-opus-5-5 revised the changelog after review.  I
+reviewed the change and the results.
+
+ net/xfrm/xfrm_user.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index 217f65faa2bd3..8e8c162c94858 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -3603,7 +3603,7 @@ static inline unsigned int xfrm_migrate_msgsize(int num_migrate, int with_kma,
+ 	return NLMSG_ALIGN(sizeof(struct xfrm_userpolicy_id))
+ 	      + (with_kma ? nla_total_size(sizeof(struct xfrm_kmaddress)) : 0)
+ 	      + (with_encp ? nla_total_size(sizeof(struct xfrm_encap_tmpl)) : 0)
+-	      + nla_total_size(sizeof(struct xfrm_user_migrate) * num_migrate)
++	      + nla_total_size(sizeof(struct xfrm_user_migrate)) * num_migrate
+ 	      + userpolicy_type_attrsize();
+ }
+ 
+
+base-commit: 1213df0bc5993e479706c5eba5830243d778f164
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+2.54.0
 
