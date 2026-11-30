@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055023;
-	b=4+mVTddQ8x0sUPDAsJgK66eODgIFUEl8/JvEjFI8Mu+fLNpvF4gqck/txgmYEwyPzCZm
-	 OGWSBBqj3HQKGgcp0jlJ/w4HHeVdLnkKKB21SSY6b/DBDjucB5Su6yQMK2QEeRZ3k7jtE
-	 Yc1nu9G+hI2gm/AfheVgzC+d3ecZ7FlIffPrXfvbGND19zNd2IT6lLaScxa9rQU4PNbpp
-	 W3J8R4R7M0ltR/EdYvxhqfQV7ZvkVe87HEVcX8bw2nzCOrt3Jn9q/NGP4dBuqiQ6T4qo0
-	 tQ44lkPlT8WLrMT03gMggAkoAnqvN3wo3ED62gvr7MIMXJCTeqgdIjZZJJgwxYjRFPQ==
+	t=1796055025;
+	b=TSEljpCrIRaeBW0Ntx4vsND8oBa0ikPHAyBum+vWjkzlg9wYFidtsLnr8qfZ83pnySts
+	 wNmwqaQILuWU0dmkT7kcZ6XR69OyILLTzQc2uvodWy3e83RdTztoiQRewo+zjAF9TKFdA
+	 FK71qVjzz329wTC/jFO39yl+yXd56YqAEs/tza9lEnLR++xK0IkTvhIPqfshx6kc6I6b7
+	 8WNJE6Yz45quXOdE3spJlEDM1NWev+sMFx/VuvOiNxTNjKwxlac1gvwRWfAaezZ72X9Fl
+	 7oaYZ6O0TNalzKx1gKvNSokZpZ3RiKVno92HEOUWL6SgJPLbFkkGMn1gEXQPGk6D0QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055025;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=OUEaJmwqESdxvM4jQnf2GsYhNycFKOoZfJZCx4C7VBU=;
-	b=cqi2vGptKpuKJVdjZQnVa/1ILFE4HrfDFjdm/IzMYo62q7JfZg31d+vTVPgDWjqUq6B0
-	 mv6TvjujnFon3uO+zFGeaqA04kMoE/hGsqwCRf76b0o9klPDQ3PLlXzyRdBybunXsLSvd
-	 b9NUmUIfYfw0EU1vi0fMxQPpr9yA6XpdgJv1/gCp9EPum9Q6gSJ64i4ffYFLm8nNtCdSA
-	 kjAaMtEKQXJXP0nAABsdHIXVTqDwqLmyP4vreIVwb4fbGExOwKEfBOBgjGRH+HMNbW5nX
-	 Wlmtqf9yelm8jiXq907zDNeSNzu3EMufusWSEr9kZzBT8JXR/BFrD/osoToC9KmXAnw==
+	bh=6E3gdKqheHGlMVXWVfuY1rE1/DV0qOugUs7jzGiKhsM=;
+	b=CvixP4iZehNvZJ1WC1e/3QmRFyIZFSMWNeqvrkG2IPrWkonKLDfnxK/VwLQSUMeyOp++
+	 if0OEW+xqWA9srfjnYLni+Urv/R7eBBOnyyKTkVujU90ejUvaIoLBhKIWau/dWkQ4NxWJ
+	 r5/F7TCY1mRO/RUWjUVhw4TLsJP7LWZjB+RKCfxJ1CG4+U72t9ZpRTBqKhJq1ug861m4x
+	 fE1FDFCAYpAtKU/GTEt4n0uWFwv+cDfXVJMKztg4MGEr85xOKRUeJBv4WmCrR94ywnEZj
+	 mtrXXBnln+0DLWeu3duIXtBSnZbiN+5oZhcjXkA0/X+u4JWnaKrRr9q2DvfXhedu8Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FirZvujs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gM4ZHLC+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B34FA606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:10:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D936606A338
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:10:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FirZvujs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802BA1F00898;
-	Mon, 30 Nov 2026 16:10:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gM4ZHLC+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C141F00899;
+	Mon, 30 Nov 2026 16:10:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055023;
-	bh=OUEaJmwqESdxvM4jQnf2GsYhNycFKOoZfJZCx4C7VBU=;
+	s=k20260515; t=1796055025;
+	bh=6E3gdKqheHGlMVXWVfuY1rE1/DV0qOugUs7jzGiKhsM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=FirZvujsSUSAI71La7po6PCM0UT0G3W8BWiptcat3Bl6rwULJRxH+JDBwwgJb8KIb
-	 NBokSvQV4ghN3LZHCK+AyzNpeTZZNO2l2qjewmF7I+LcUz1nZ5grHso6pJl9PYt4fb
-	 VdvxI6se9nq5h58sVJMvRpny22qLr7y6BBoyE1y19XxvyER/tdkocAWlwBXEj7i8y+
-	 vpC8SewST5VwZwenF1dJSLumcdrf2R+1+Obq1rRIdUvu/RFM61UnMyZgu75XYl/IGk
-	 djNyfSc3VNkFd14r3RnDGiqnKxsybX64y1U6Wq0tAwM1zV7WG+VpqRxfy9lolL1CAT
-	 1B6Wn2SiqmEzw==
+	b=gM4ZHLC+1sMnJ9z/0k+qOQfi0FGGWFhc+utNXPrOqfPEMA9E97wH2deO67I/UuFma
+	 TdoKvRxzfdWvU1+054ds9kl1BKEryvnQaJ93w2WPXZ1aw/lLwj+F8J1ue178Lq4aGe
+	 Rej+pjCintFO9ekvEZDkFl9CpGWz0yMghCemc55S6mHMmf7Fx4j639UMlhmyjWmjhS
+	 MDhOHYol4k+L64q4I1pwBxSdYITSFymHbqAbDkLUxd/ARSomvGGMWoTA/LeSL6Eswl
+	 m36f9g2hmT61lWJtQ+nZAjeJOSqSUicV/JHH6agaBbZcDxrnggcE707WX2lW7Xh8J6
+	 4b9LZwv36mR5A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7173539E4DAB;
-	Mon, 30 Nov 2026 16:10:23 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB7FA39E4DAB;
+	Mon, 30 Nov 2026 16:10:24 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,43 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/2] ibmveth: two TX and reset fixes
+Subject: Re: [PATCH net-next] net: selftests: use
+ netmem_get_pp_ref_count_ref() in
+ net_test
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179605502199.3403811.4379247868395033122.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 16:10:21 +0000
-References: <20261123075102.2962-1-mmc@linux.ibm.com>
-In-Reply-To: <20261123075102.2962-1-mmc@linux.ibm.com>
-To: mingming cao <mmc@linux.ibm.com>
-Cc: netdev@vger.kernel.org, nnac123@linux.ibm.com, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
- ritesh.list@gmail.com, sshegde@linux.ibm.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linuxppc-dev@lists.ozlabs.org, horms@kernel.org, davemarq@linux.ibm.com,
- haren@linux.ibm.com, ricklind@linux.ibm.com, bjking1@linux.ibm.com,
- shaik.abdulla1@ibm.com
+ <179605502349.3403811.232712597189496192.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 16:10:23 +0000
+References: <20261123192150.4012944-1-nilayvaish@google.com>
+In-Reply-To: <20261123192150.4012944-1-nilayvaish@google.com>
+To: Nilay Vaish <nilayvaish@google.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 22 Nov 2026 23:51:00 -0800 you wrote:
-> Two independent bugs in ibmveth that exist on today's kernels.
+On Mon, 23 Nov 2026 11:21:50 -0800 you wrote:
+> The page_pool KUnit cases read page->pp_ref_count directly. The
+> page_pool fields of struct page are being moved behind struct
+> netmem_desc, and netmem_get_pp_ref_count_ref() is the accessor for the
+> reference count.
 > 
->   1. After ethtool -L shrinks the TX queues, a sender that already
->      picked a removed queue (AF_PACKET PACKET_QDISC_BYPASS, pktgen)
->      can memcpy into a NULL long-term buffer. Drop that packet, and
->      stop TX with netif_tx_disable() so a sender already in xmit is
->      done before ethtool -L allocates or frees a buffer.
+> Read the count through a small helper built on that accessor, and pass
+> it the netmem reference that the tests already hold for the page. The
+> order-1 block of netmem_ref_test_pp_page() holds the reference of the
+> tail page while it checks the count of the head page, so it converts the
+> head page explicitly.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2,1/2] ibmveth: drop TX on a queue whose long term buffer was freed
-    https://git.kernel.org/netdev/net-next/c/eeb2b4377350
-  - [net-next,v2,2/2] ibmveth: do not reopen a device that was set down before reset ran
-    https://git.kernel.org/netdev/net-next/c/60838e936e1c
+  - [net-next] net: selftests: use netmem_get_pp_ref_count_ref() in net_test
+    https://git.kernel.org/netdev/net-next/c/ac4607255f45
 
 You are awesome, thank you!
 -- 
