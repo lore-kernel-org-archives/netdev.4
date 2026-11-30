@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059023;
-	b=RicUxydYP5SRSBc3g9aYm0LlTQWhKt/gzDci0mKQVl8O4/wCXfV+VPvCAGAxK/CAqrmJ
-	 n3o0dKG6zrIsy4I5hK6hdf1MQAAPgcIz/qkM/WSFfpp9VN8Z8tyqnTO9dk/bcG/XVa4SN
-	 284ZBnQ50Ut1UeaMErheEHRrOM6P0nxTx8D+GF4dTvBD+xWVipt2/ifImzsk+Uy+XI9uW
-	 lXMhdhMlu8m9JXXGBXCdbKHLXQK5tGEEI0NFn0GP332qymrGWyYJr+zZuMfWIH3F9tl7/
-	 gJrSDGkelU9KdfenSXzRI9Gi4kWi8nTmir5wJ4YhxA3p8P0j8cIt7yMDVhp45dbSBUg==
+	t=1796059033;
+	b=jsDBPFH+Ln0L5mZ5nHSCE21tVDjPU4QyR0wCYqAVYCghssKBprH/Phcda/4ZJikiYkK5
+	 Hi8ATmYbtcTwZsUW3FtB2ihx4W3rJ6mALAkv1UrJn9qGc2NVpaBraZEwXSiOMPjnoorf8
+	 /Oy5HfxnlyjSwdXI5VSujzQ/jJXdhLcHEvCDthxXGU4uSamaTaAFIY+Onkzu/lMqGZsjB
+	 tON3jffTmQkihlnF4BDFcshy/3HLvtbhwI4SI6j8GajH1SFu3InuQMVouEodyZN0TCQBt
+	 vKbLIfSa5uTKgus7aoerv+tGgJJc44/+UrM8jTD6Ku2rHJ4NbZts1yjzGLl32QPRfKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059033;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IdiKyj/iQUYlf3a+nF3Gr8bU2lIcHolwWMgTwBYjx9E=;
-	b=HUX19l+6hUG/zyeWk9ADPnpWFHclrgzFdtIa639zYeCLiNRwoR84p4kXlTEs6bRmSH1+
-	 EN5yLcCJcjGjktkwtnBRlJJ6TID72vJ0/a8V+9gk+HK/hpcnFofILo5KcvO+BLaBVG+xu
-	 R5DiZNp3ZPFFzfKSy4pKzGdxl/pdUlpGIKg3on9EPmu9ObskKd+nWVVJjhaHu6upday1F
-	 uen6VsTs5WiyzSxd1xP3hH7bGCUo8CP0dH7boLzgpaV6eAPYYJn4aLzJbTt6D1rG1g5Dh
-	 o9sn/y1uUnOJfIcxQlmfNHwNUOrno0wuKKCYt5Ue0bytgFZxN6ugEc7KEPZIm8ONobQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=0b9FbEuYzHgicYWHJgOssD8psY/ITmlSqD0QS0iCd8E=;
+	b=q6CB0Dhb0K1sWmICUhvoSzjosKpPXWd3CsluU5CbY5kCu3FJlfzQj4Ptl6O0m5BKuJi/
+	 ha3k9vLgqhqHGEcUDClb+Yvu/3kSa9sd92xJvVtCEXkb1muiYJ2+62WxUHKn08+No8gSM
+	 jqBkfASTMJFS6zhRztYX7lEMTT2U9KEH4Om0DFO4fa1AUdPrBbrNOthWfAqnyy4e+WGO4
+	 VQ0Jutlxnnfaaz+bPhXYfzqYLw7QUdV+5owJ6vvaB7Nx7jYX2R8WZjSo1WLJQK/oNxyT2
+	 sLI9NJejY3lIaoY/aSxLn6CZh9JMEpSq48I8VB74OIIZi+DEC2DK/MnSKZVv/E5SuKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLMwqwiJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhQfHKXU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D27606A31C;
-	Mon, 30 Nov 2026 17:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33468606A32A;
+	Mon, 30 Nov 2026 17:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLMwqwiJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3BB1F0089F;
-	Mon, 30 Nov 2026 17:16:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhQfHKXU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 790C71F00930;
+	Mon, 30 Nov 2026 17:17:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059022;
-	bh=IdiKyj/iQUYlf3a+nF3Gr8bU2lIcHolwWMgTwBYjx9E=;
-	h=From:To:Cc:Subject:Date;
-	b=nLMwqwiJCrkBNRG7acBmLYcRJH3PITvTf7Xjb8lDkcgltwhfBsnbWJsYuH43yk87e
-	 NloZxKOSWHg0Cp9MAb59x9J03pW7MWAoaha3M2wpbvK+2jMpvA96mlyq9zkE68DtsH
-	 ByH30GRum+Zgg2Q5+WPFDyUyEua2/7cXRvVsQqd47oSClAEOFjLw7yiAnTh0vwDW6/
-	 LKJbbpzpVPQSlbvlyIuzGuIqOAqNt2yivjUFqk7jQF3AJjREvI2/xs8p/koK5LD5cw
-	 1/1vynEx2iRhTGJRA2ZHZw6g80azgS2YfZc+iehyv/Uul8juYrp3WA7ZaS3CoqneFi
-	 UVFUoBngD09uw==
+	s=k20260515; t=1796059032;
+	bh=0b9FbEuYzHgicYWHJgOssD8psY/ITmlSqD0QS0iCd8E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jhQfHKXUwAMDtd9Tnb/nyr/9ez8dnHaHSCzBYcOgVnwtooKy3Okj8X1RelrEWVhuU
+	 /G/3gvXJ9YQDFZ0MQBIOiB33NKAKAssSW7mvOmGfyXS+wQpC1RCGRTkY5mtZ+kkMtT
+	 G3V8iEkxEPCj+7Djb0aBtaScNUa7kxtiRuLfigwlWoggv3bWTO2jIiKrGw7JR8wKpo
+	 7P0RmTf6wf3SAizQ0Vvlw5SJywmpt9nnJAbFa+a8f+hL7XQjDPaE4mbyvIdBlSiIHt
+	 NqHMzWZ4F+zQkTQ44ByHUREjaCEU4Ln9+31HVhmD6vxOUZHriN1i66gZNp97xBJTA3
+	 LmS8HIsqnNKCg==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Heiner Kallweit <hkallweit1@gmail.com>,
@@ -58,10 +58,12 @@ Cc: netdev@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v2 0/2] net: stmmac: add SL2610 ethernet support
-Date: Tue,  1 Dec 2026 00:56:37 +0800
-Message-ID: <20261130165639.12839-1-jszhang@kernel.org>
+Subject: [PATCH net-next v2 2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
+Date: Tue,  1 Dec 2026 00:56:39 +0800
+Message-ID: <20261130165639.12839-3-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130165639.12839-1-jszhang@kernel.org>
+References: <20261130165639.12839-1-jszhang@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,33 +75,210 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series add SL2610 ethernet support.
- 
-since v1:
-  - switch to one MDIO bus solution instead of MDIO demultiplexer
-  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
-    will be send separately
-  - add constraints for interrupts, clocks, resets and so on
-  - update dt-bindings example
-  - use .set_phy_intf_sel()
-  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
+Add dwmac glue driver to support the DesignWare-based GMAC controllers
+in the Synaptics SL2610 SoC.
 
-A consolidated MAINTAINERS update will follow once the subsystem series
-have merged, avoiding overlapping changes to the Synaptics entry.
-
-Jisheng Zhang (2):
-  dt-bindings: net: Add Synaptics SL2610 DWMAC
-  net: stmmac: Add glue layer for Synaptics SL2610 SoC
-
- .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
- .../bindings/net/syna,sl2610-dwmac.yaml       | 128 ++++++++++++++++
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+---
  drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
  drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
  .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 141 ++++++++++++++++++
- 5 files changed, 282 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ 3 files changed, 153 insertions(+)
  create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0b3f0d63216f..0c7988546e57 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3811,6 +3811,7 @@ F:	Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ F:	arch/arm/boot/dts/synaptics/
+ F:	arch/arm/mach-berlin/
+ F:	arch/arm64/boot/dts/synaptics/
++F:	drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+ 
+ ARM/TEGRA HDMI CEC SUBSYSTEM SUPPORT
+ M:	Hans Verkuil <hverkuil@kernel.org>
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+index c6559e749c0c..79ffebcaba0e 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
++++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+@@ -310,6 +310,17 @@ config DWMAC_SUN55I
+ 	  stmmac device driver. This driver is used for A523/T527
+ 	  GMAC200 ethernet controller.
+ 
++config DWMAC_SYNA
++	tristate "Synaptics SL2610 DWMAC support"
++	depends on OF && HAS_DMA && (ARCH_BERLIN || COMPILE_TEST)
++	select MFD_SYSCON
++	help
++	  Support for the Synaptics SL2610 DesignWare Ethernet MAC glue.
++	  This configures the PHY interface through the system controller.
++
++	  To compile this driver as a module, choose M here. The module
++	  will be called dwmac-syna.
++
+ config DWMAC_THEAD
+ 	tristate "T-HEAD dwmac support"
+ 	depends on OF && (ARCH_THEAD || COMPILE_TEST)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
+index b16a456b730e..d132353e9403 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Makefile
++++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
+@@ -35,6 +35,7 @@ obj-$(CONFIG_DWMAC_STM32)	+= dwmac-stm32.o
+ obj-$(CONFIG_DWMAC_SUNXI)	+= dwmac-sunxi.o
+ obj-$(CONFIG_DWMAC_SUN8I)	+= dwmac-sun8i.o
+ obj-$(CONFIG_DWMAC_SUN55I)	+= dwmac-sun55i.o
++obj-$(CONFIG_DWMAC_SYNA)	+= dwmac-syna.o
+ obj-$(CONFIG_DWMAC_THEAD)	+= dwmac-thead.o
+ obj-$(CONFIG_DWMAC_ULTRARISC)	+= dwmac-ultrarisc.o
+ obj-$(CONFIG_DWMAC_DWC_QOS_ETH)	+= dwmac-dwc-qos-eth.o
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+new file mode 100644
+index 000000000000..0bc440606584
+--- /dev/null
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+@@ -0,0 +1,141 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Synaptics DWMAC platform driver
++ *
++ * Copyright (C) 2026 Synaptics Incorporated
++ * Author: Jisheng Zhang <jszhang@kernel.org>
++ *
++ */
++
++#include <linux/bitfield.h>
++#include <linux/module.h>
++#include <linux/mfd/syscon.h>
++#include <linux/of.h>
++#include <linux/of_device.h>
++#include <linux/of_net.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++
++#include "stmmac_platform.h"
++
++#define CTL_PHY_INTF_SEL	GENMASK(4, 1)
++#define CTL_PHY_INTF_RGMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RGMII)
++#define CTL_PHY_INTF_RMII	FIELD_PREP(CTL_PHY_INTF_SEL, PHY_INTF_SEL_RMII)
++
++#define SYNA_RGMII0_CTRL	0xa18
++#define SYNA_RGMII1_CTRL	0xa3c
++#define SYNA_TW_PORT_CTRL	0xa04
++#define SYNA_MDIO_MASTER_SEL	BIT(4)
++
++struct syna_dwmac {
++	struct plat_stmmacenet_data *plat;
++	struct regmap *regmap;
++	u32 rgmii_ctl;
++	struct device *dev;
++};
++
++static int syna_dwmac_set_phy_intf_sel(void *bsp_priv, u8 phy_intf_sel)
++{
++	struct syna_dwmac *dwmac = bsp_priv;
++	u32 phyif;
++
++	switch (phy_intf_sel) {
++	case PHY_INTF_SEL_RMII:
++		phyif = CTL_PHY_INTF_RMII;
++		break;
++	case PHY_INTF_SEL_RGMII:
++		phyif = CTL_PHY_INTF_RGMII;
++		break;
++	default:
++		dev_err(dwmac->dev, "unsupported phy interface %s\n",
++			phy_modes(phy_intf_sel));
++		return -EINVAL;
++	}
++
++	return regmap_update_bits(dwmac->regmap, dwmac->rgmii_ctl, CTL_PHY_INTF_SEL, phyif);
++}
++
++static int syna_dwmac_init(struct device *dev, void *priv)
++{
++	struct syna_dwmac *dwmac = priv;
++	u32 mdio_sel;
++
++	/* Only the MAC providing the shared MDIO bus selects its master. */
++	if (!dwmac->plat->mdio_node ||
++	    !of_device_is_available(dwmac->plat->mdio_node))
++		return 0;
++
++	/* Interface-control offsets identify the hardware MAC, unlike aliases. */
++	switch (dwmac->rgmii_ctl) {
++	case SYNA_RGMII0_CTRL:
++		mdio_sel = 0;
++		break;
++	case SYNA_RGMII1_CTRL:
++		mdio_sel = SYNA_MDIO_MASTER_SEL;
++		break;
++	default:
++		return dev_err_probe(dev, -EINVAL,
++				     "Unknown Ethernet interface register %#x\n",
++				     dwmac->rgmii_ctl);
++	}
++
++	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
++				  SYNA_MDIO_MASTER_SEL, mdio_sel);
++}
++
++static int syna_dwmac_probe(struct platform_device *pdev)
++{
++	struct stmmac_resources stmmac_res;
++	struct plat_stmmacenet_data *plat;
++	struct syna_dwmac *dwmac;
++	int ret;
++
++	ret = stmmac_get_platform_resources(pdev, &stmmac_res);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret,
++				     "failed to get resources\n");
++
++	plat = devm_stmmac_probe_config_dt(pdev, stmmac_res.mac);
++	if (IS_ERR(plat))
++		return dev_err_probe(&pdev->dev, PTR_ERR(plat),
++				     "dt configuration failed\n");
++
++	dwmac = devm_kzalloc(&pdev->dev, sizeof(*dwmac), GFP_KERNEL);
++	if (!dwmac)
++		return -ENOMEM;
++
++	dwmac->regmap = syscon_regmap_lookup_by_phandle_args(pdev->dev.of_node,
++							     "syna,syscon", 1,
++							     &dwmac->rgmii_ctl);
++	if (IS_ERR(dwmac->regmap))
++		return dev_err_probe(&pdev->dev, PTR_ERR(dwmac->regmap),
++				     "Failed to get syscon regmap\n");
++
++	dwmac->dev = &pdev->dev;
++	dwmac->plat = plat;
++	plat->bsp_priv = dwmac;
++	plat->init = syna_dwmac_init;
++	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
++
++	return devm_stmmac_pltfr_probe(pdev, plat, &stmmac_res);
++}
++
++static const struct of_device_id syna_dwmac_match[] = {
++	{ .compatible = "syna,sl2610-dwmac" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, syna_dwmac_match);
++
++static struct platform_driver syna_dwmac_driver = {
++	.probe = syna_dwmac_probe,
++	.driver = {
++		.name = "syna-dwmac",
++		.pm = &stmmac_pltfr_pm_ops,
++		.of_match_table = syna_dwmac_match,
++	},
++};
++module_platform_driver(syna_dwmac_driver);
++
++MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
++MODULE_DESCRIPTION("Synaptics DWMAC platform driver");
++MODULE_LICENSE("GPL");
 -- 
 2.55.0
 
