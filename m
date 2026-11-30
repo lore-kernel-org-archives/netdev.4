@@ -1,105 +1,97 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060737;
-	b=BOB07DtJfxlJpfpIYZHXI7vFOSP9BdmW6dIfoW/woKt8zBhxt3gsxiYxhQEIlGq7QA5q
-	 F0WfuaFHOCt9cskpM3U7KA44MG1N/w+Df7iwREWoNn3plU7V7n758cBSH8EEafr4tALGT
-	 AWT+2xnmi4hmAlHTB+BPpQuhQCKx6eaKxerTJlna7FWQKOPDZAH6HHZ6u6cZ9YlXSqWRA
-	 eEBzTtYh0loP68GjMTx7ZJVb8yNVlNTtZsE4AYrsaowvuNVk1NL192702tPd5g8+zwVM5
-	 bcGhyRjBDgGMbL7cbr6YoRiEkP1JvMpPMjRq3sk/8nmOj73ZNpm6rQjElxGLgIOtV7g==
+	t=1796060771;
+	b=cOdy8ifk0gm0i+cgl8+wShR0SqL/+EilyGEjWVbXpzsNwZiwR7/FA/EVP+2dlomDNKrM
+	 9qtmKZrGVFl226Lv6EQ9eADy2aSU5NSbGHaNU/3sC8rk1o9fPgKGiX+i5LAxuz7ujseCX
+	 53TfcgOnv6gpWCAbDS4+Y0M9meeJwfTtb2tFz5zZTJlJNIVAUqRJEpoLwJunJcd2H1i9U
+	 uR6C7r0Vq/ttC5D2QTkqJLEkBE3Ukbr2sWlttSvYlyCcSTNIGahIpUcKtNMCDU3iX4Uof
+	 RNesLOl2+c4kXWlZtqwKp1w8uNsmnBZwOVTezK41hg2iQXN2be8LNXyb7O4goUWxYqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060771;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=SnrAQzmNWg3DKJmGX5Je9obNlNeZMkwQObGtmACpU6s=;
-	b=UeDZ5ecR3Mte+E79lAtrS2rWOY75tZL9IY8UemXXrZknJaeSVUZPDLoQxroJmGwFspOt
-	 tFPh6hJy2983wtGXnIG3enZ/sSdETLl/BTNOApw1dNYCLk6G8Jab6pNM+gCIBJ3DkKOQR
-	 P34uzOHhspcsy2rtCAm+DAX3MySgOgEl7WoORGFPH1C+xIDLdwhuPseBrSyLXmemS/YlL
-	 R1IhVz29TYh1ZGwHjKIzKNo/EcDnsesYcze1ZbdSoaKiqCib5efV/eXXJcHsKdcH8UVwI
-	 HI0RinvhhJ6RfARjmsUzGG8m8tzSv8B0zgz/RMQF+VFa+kYicbbIm/e22SzDZW0fJmQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2insCDfeOqEO9Bp1f3Tp6ntUMD1QDCPKoWnOPAgUNCQ=;
+	b=P5ToA3u3lt4xuph5Tfb1O2iQqVv9br9K2gGJIVrSdaTa7JbzoWYZhZt0pXWmnkumNm2u
+	 eHg68DVnB+AjApZqReWXaqgtsAkJ/2ZQkt2E+IzlP4AWkP7349Qphv/PgxkUc7yjzXNsg
+	 xrdQLm4WJwEVH644QzQjexPTHENaL9t/W2ovqJRWqLOFMajtTaIb5ZHvLmwkXgtvgDB0i
+	 V+wm4NpS2lCZIs4NMTYg+qs87Hqu0nd6GnOTzAuXlQvdGYGBy8vuhTgqE1Xok3N+8ghAZ
+	 rNuAikq4uxA60Mp7QgRDi1MeNf86Q52G+6eRgjNP0sogz1prbWyiYFcy9Go7xJDNWNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EquImFHB;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LuHaeCxB;
 	arc=none smtp.remote-ip=74.125.229.8
 Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD605606A325
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:45:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD605606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E76606A32C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62E76606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EquImFHB
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-3831d564bcfso3745763eec.1
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:45:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LuHaeCxB
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-3831d564bcfso3745929eec.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:46:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060736; x=1796665536; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SnrAQzmNWg3DKJmGX5Je9obNlNeZMkwQObGtmACpU6s=;
-        b=EquImFHBjAnhHIbW+gFtbLx5RsenQF3ynqS5bnvxOXMKeZ1MqqyGdxinIXfkIpfzf7
-         LIfpmMmSvEAE+QQGXBhGG3V6TZE5g8u1IJI+w0LRfIPjV1Nbg9sLhE0Y9PLdq3nrRSts
-         h1g5NNirU4Rfzqo92D0QkILt9d/2KFJNRI+lslu1Xlugo55zgo2ZB8TgymGHwzq6G5Fv
-         XrSSsobPR43Eja/amIqKODt4wagy7MLipEFta8SfpjyrAJ7YMan4LzwkvdNuHSZOVzKN
-         waZlCl4eLfXwXeb9V5GaaYODnUOBOgx7fLE5FyMbdJV3iCB0XQ3+egtu5UJVZa6xECo/
-         Tdcw==
+        d=gmail.com; s=20260707; t=1796060770; x=1796665570; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2insCDfeOqEO9Bp1f3Tp6ntUMD1QDCPKoWnOPAgUNCQ=;
+        b=LuHaeCxBDYcFGMulBwVK/szswYjEto/F0et9gjswj4yool9oYUDFcIV2kmZSJVZinM
+         mqngbf9UxnxGvX39R1fTvmflem9DG86oTIgFNbaf6+7sTstWLVL3DNWyPbOFyun6i6eG
+         Ig05SyfrYHI9WohS6F9CDGAEC4tOG9z0kNNg8gnRbf84YoBoBb1nc51VaPHyCvu0mkLi
+         9c1iXhY8nnHTBp8X0OQ+Fz9HYvELtD1VxF8NTIRCVAb69WN1ENt5oQySmVLNEAgEq74C
+         SB0uSsPvzwbrE/5DN7D97V3JZjhVqv7BfSABVgQV8BBCZd6cm6cb/CqUiW6XpQs80xIx
+         dg/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060736; x=1796665536;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SnrAQzmNWg3DKJmGX5Je9obNlNeZMkwQObGtmACpU6s=;
-        b=cNQNhy5Myjo+WqZSdCGlOB+AHC9rUBOBbanXc91QIakDL1lxMzKc8pEBOR2/apmZQS
-         5+6w5yhn/sjRLTpCYqVFqwTqdSH6UIdyvsQZuRulCF+d4i61B94lxj/gQ4EbbQWTTIZs
-         h1d2XmG2HvsW0onQWysOtMK44R1KOQywcJGkVfl+kcIVcSlgHffLn41Diu6Cs6WbsbDF
-         cI8an4RR5aAmvU7jwNO6Dx5DXP2+XVF2BnUXVBDxSiHhqP1x+dDsWtUqv91aJeMvGddZ
-         sDsRHe3MhLlBdI7QkeCX/oo1xTM6jg3C/WbBxRTYycBK69mq+pjM5FEOlLbbI6EgUjrD
-         oFWQ==
-X-Forwarded-Encrypted: i=1; AL+hErH6z1BkbFNhqZvCDsd5HAUPSDNNwTH66BVPabTMJBRYVnKE9+MP+AqxOvzJTc0bjh6DFL2Vz/Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5PTK0c4B7escx57edk9w7PWPS0AHoZm6XCkXB8HAbUPSfQWVb
-	iqTSjWEpmopuNwaVJHzaCktDC/rc+iomZdDpEQ3D4MYJ+3zrEJ15Djhc
-X-Gm-Gg: AZFdTZeXjb4+ii3idgVS7Dhb0VxZq94gLwkYIf3hM4s2VnY5jUAU7dKlsl7op99ZutZ
-	N8nOSasHUDovS6HOnnich8JjzSIx8u3Noe//dBRjQwK3HLY0ITU5/xEQpHs2mHsnvEAgb/vgtWt
-	03oukeHM+Dtn8bnXIsuiZZHXJ7WzT/NZukhRjTm/r86k/qEFAbgTwPk/h167Crc5EbypNNvJEoR
-	3pz7mGkFBlXx6YWLOgkkUhfhdmOdhZANFG9IGU+MTrJSmYtpRS24QxxCNGuJ9dv9wx91DaXKeTA
-	BDQPqzACt0ILdGvqUSGdC7yjQVIh55oYuJzb3UK6SXhzmPoPiewlcma3+GYlHtUmaowAtPwGvmn
-	7VvB7EOXwY86GlR3zDjGu3wp2V2DN2za+jMylGMoo/ZZblqDspLPesG4+Tirm3Wn2UAs/qLzF2c
-	X95cEGJ6bhgQJ6wTeha7iszofVTT4tFo04G81Fey9L//6Ww2QxI5UeeECuEbKpEmwY6lPb0wNi0
-	HY7PFFgeIWlqHUuHSr1raTjmdk5gGFlH1wMLCgCtw5BWPOImIUXOWSl72tpKC5O+2nNKNZVlCny
-	DiHpoXrr2JmyKfe4eoB9NeA=
-X-Received: by 2002:a05:7300:d509:b0:385:ac93:91f4 with SMTP id 5a478bee46e88-385ac939fc3mr42741471eec.26.1796060735329;
-        Mon, 30 Nov 2026 09:45:35 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:42::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm85518022eec.1.2026.11.30.09.45.34
+        d=1e100.net; s=20260707; t=1796060770; x=1796665570;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2insCDfeOqEO9Bp1f3Tp6ntUMD1QDCPKoWnOPAgUNCQ=;
+        b=A/heSdJpFT7F1nE2DIi09hldZFcNdTsmT6iFKSwIssF+CuA7VO+eKvnT1WTib2C1XY
+         QbVSkYvQ9KNe4H7YxUkn74aOKUsqE3Y6c6WL9YjEmKbabh7FcbLSkfYJWe+TnSefKk09
+         ELQAVIL1dM20758jFiPFUavXQMG9jfqh7co9pymLI5la32q1m4sMJaibcFQu+vN3IcRn
+         f+XEKFM4y01EdVMt9xE7q9ImQKUpVTd4Ak0Xz9WU8/txMXBDHt6itcBAOsJBsyaucO/5
+         05HUHUN5B5x8W3dZ5RizkhzW0UMV4tcj9nwex77Cak2sCB2JwzXfdWO1tJiMIkgmXIaI
+         N6wQ==
+X-Gm-Message-State: APuU4Z+WbZy/TofyvAGdHd+J/LS3b/GMgh//C0QTLdIJwAqboEEklFpM
+	CeQh6wkFwIpX1dDxGwdYdN6G5Lz7LLNRoTKYlndjv6FQPvP8TS07bAPZ07yV++khwj4=
+X-Gm-Gg: AZFdTZeh+pXMWeVbgJVCNcAE2xFipVqwQx7b6fP6vN9CXYpGbjL+270MhNxxOHAuGiL
+	vptxS6zQ0EP1a+ON7GSjOw9aTuoJoI3a2urV/1QN0Ooa76+qgrVTj45bB4O0L4NenYAGhjGs6nP
+	CBWwI/QA9CeexoLwiwhu4nMcAeRIcKzJ9MWpRD9/vn+E93Mk3kG7ISzShDzDGpvrdX7A2wNsBvu
+	buku6cUnh+SqAXWil+9fuLFJ2db7xo35VTlapbzvD59eIRBv1H0vXudEFbiNb9Jee4z1mzBerij
+	FMxLMaobavwj6bg9+uW1CBp14CDsbf1rCx2L4yHFKMaHployGojcO0KszG5Ai7CW1BoBARHDeGy
+	tQDMstbtF1XuiinMAt7KXkHuVkvVsG35J0+dWJu+lzY+HR/r/pVDmtOz6yVHN6bPO0Du/NKJdbu
+	npl6CHLWlternaMeRdXeCYHBfqw8eX1NwOLKFwJ1CVVSnxdchzKByCxbAHumpzON2SImYgZyJwi
+	E2LZEDF/BJaeLT5hsrkJIkjNxPFG5bxhHpMNU0gtv3L+jdx7YlQF+tLBDUIAdPpM7ETWuN6H38z
+	AJpJqgsNPu/KMGWj
+X-Received: by 2002:a05:7301:6083:b0:386:a01f:a36b with SMTP id 5a478bee46e88-386a01fa8d8mr42471322eec.35.1796060770428;
+        Mon, 30 Nov 2026 09:46:10 -0800 (PST)
+Received: from localhost ([2a03:2880:9ff:41::])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567daaf70sm101986580eec.28.2026.11.30.09.46.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:45:34 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:45:23 -0800
+        Mon, 30 Nov 2026 09:46:09 -0800 (PST)
 From: Stanislav Fomichev <sdf.kernel@gmail.com>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: bpf@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	Geliang Tang <geliang@kernel.org>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Shuah Khan <shuah@kernel.org>, Xu Kuohai <xukuohai@huawei.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	edumazet@kernel.org,
+	shuah@kernel.org,
+	sdf@fomichev.me,
+	bjorn@kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH bpf v3 1/2] bpf, lsm: fix bpf_setsockopt() on a half set
- up child in inet_csk_clone
-Message-ID: <aw210V3gzbekQ0zu@devvm16445.scu0.facebook.com>
-References: <20261130041156.295524-1-jiayuan.chen@linux.dev>
+Subject: [PATCH net-next v2 0/4] selftests: replace iperf with kperf and add RR
+Date: Mon, 30 Nov 2026 09:46:05 -0800
+Message-ID: <20261130174609.314114-1-sdf.kernel@gmail.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,151 +101,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130041156.295524-1-jiayuan.chen@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On 11/30, Jiayuan Chen wrote:
-> security_inet_csk_clone() is called at the end of inet_csk_clone_lock().
-> The child is locked, which is why the hook is in
-> bpf_lsm_locked_sockopt_hooks, but it is not set up yet. So
-> bpf_setsockopt() from a lsm_cgroup prog is wrong there for:
-> 
->  - SO_KEEPALIVE, TCP_KEEPIDLE: arm the keepalive timer before
->    tcp_init_xmit_timers() sets it up.
->  - IPV6_TCLASS: writes to the ipv6_pinfo of the listener.
->  - TCP_CONGESTION: puts icsk->icsk_ca_ops, which the child holds no
->    reference on.
-> 
-> For example, SO_KEEPALIVE ends up with:
-> 
->   Oops: general protection fault, probably for non-canonical address ...
->   KASAN: maybe wild-memory-access in range [0xdead000000000128-...]
->   RIP: 0010:__run_timers+0x5d2/0xab0
->   Call Trace:
->    <IRQ>
->    run_timer_base+0x107/0x190
->    run_timer_softirq+0x1a/0x40
->    handle_softirqs+0x251/0xa70
->    __irq_exit_rcu+0x1a8/0x260
->    irq_exit_rcu+0xe/0x30
->    sysvec_apic_timer_interrupt+0xc2/0x110
->    </IRQ>
-> 
-> Options considered:
->  1. Remove the hook from bpf_lsm_locked_sockopt_hooks, as commit
->     5416c9aea832 ("bpf: Fix the kernel crash caused by bpf_setsockopt().")
->     did for socket_sock_rcv_skb. Not done, setting options like
->     SO_PRIORITY on the child is what the hook is used for and it works.
->  2. Reject these options in the hook. Not done, it is a deny list
->     that has to follow every change of the child set up.
->  3. Call the hook after the child is set up.
-> 
-> Go with 3, as V1 suggested. Call the hook right before
-> __inet_inherit_port() in tcp_v4_syn_recv_sock() and
-> tcp_v6_syn_recv_sock(), the two callers of tcp_create_openreq_child().
-> The child is still locked and not in bhash and ehash yet. Options
-> like SO_MARK and IP_TOS now drop the dst the child just got,
-> tcp_init_transfer() looks it up again.
-> 
-> MPTCP is not covered by the move. A passive subflow inherits
-> sk_write_space = subflow_write_space() from the listener, but its
-> subflow->conn is only set in subflow_syn_recv_sock() after the child
-> is in ehash, too late for the hook. SO_SNDBUF and TCP_NOTSENT_LOWAT
-> call sk->sk_write_space(), and subflow_write_space() derefs the NULL
-> conn. There is no msk to wake up yet, so return early there.
-> 
-> A bpf CC hits the same NULL without the lsm hook, set_state() is
-> called from tcp_ca_openreq_child():
-> 
->   Oops: general protection fault, probably for non-canonical address ...
->   KASAN: null-ptr-deref in range [0x00000000000008c0-0x00000000000008c7]
->   RIP: 0010:subflow_write_space+0x142/0xb80
->   Call Trace:
->    <IRQ>
->    do_tcp_setsockopt+0x18e0/0x2500
->    sol_tcp_sockopt+0x415/0xaa0
->    __bpf_setsockopt+0xd8/0x180
->    _bpf_setsockopt+0x77/0x130
->    bpf_sk_setsockopt_nodelay+0x41/0x60
->    bpf_prog_47b652bba9e6db3d_repro_set_state+0x40/0x46
->    bpf__tcp_congestion_ops_set_state+0x4c/0xac
->    tcp_set_ca_state+0xaf/0x250
->    tcp_ca_openreq_child+0x126/0x460
->    tcp_v4_syn_recv_sock+0x5b7/0x1240
->    subflow_syn_recv_sock+0x2ae/0x1570
->    tcp_check_req+0x531/0x2a30
->    tcp_v4_rcv+0x142d/0x3e00
->    ...
->    </IRQ>
-> 
-> Fixes: 9113d7e48e91 ("bpf: expose bpf_{g,s}etsockopt to lsm cgroup")
-> Fixes: eb18b49ea758 ("bpf: tcp: Allow bpf-tcp-cc to call bpf_(get|set)sockopt") # MPTCP NULL deref
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-> ---
-> v1 -> v2: Both Stanislav and Alexei asked whether we can keep those options supported by moving
->           the hook rather than disabled them.
-> v1 : https://lore.kernel.org/bpf/20261125070330.16625-1-jiayuan.chen@linux.dev/
-> ---
->  net/ipv4/inet_connection_sock.c | 2 --
->  net/ipv4/tcp_ipv4.c             | 3 +++
->  net/ipv6/tcp_ipv6.c             | 3 +++
->  net/mptcp/subflow.c             | 4 ++++
->  4 files changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-> index 9a3b05edb62b..759f8267f805 100644
-> --- a/net/ipv4/inet_connection_sock.c
-> +++ b/net/ipv4/inet_connection_sock.c
-> @@ -1276,8 +1276,6 @@ struct sock *inet_csk_clone_lock(const struct sock *sk,
->  
->  	inet_clone_ulp(req, newsk, priority);
->  
-> -	security_inet_csk_clone(newsk, req);
-> -
->  	return newsk;
->  }
->  
-> diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-> index 2fc92a7884fc..d03b50ba41f5 100644
-> --- a/net/ipv4/tcp_ipv4.c
-> +++ b/net/ipv4/tcp_ipv4.c
-> @@ -1761,6 +1761,9 @@ struct sock *tcp_v4_syn_recv_sock(const struct sock *sk, struct sk_buff *skb,
->  		goto put_and_exit; /* OOM, release back memory */
->  #endif
->  
-> +	/* The child is set up, but is not in bhash and ehash yet. */
-> +	security_inet_csk_clone(newsk, req);
-> +
->  	if (__inet_inherit_port(sk, newsk) < 0)
->  		goto put_and_exit;
->  	*own_req = inet_ehash_nolisten(newsk, req_to_sk(req_unhash),
-> diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-> index 5c7ed38f1f56..d704d9820b83 100644
-> --- a/net/ipv6/tcp_ipv6.c
-> +++ b/net/ipv6/tcp_ipv6.c
-> @@ -1516,6 +1516,9 @@ static struct sock *tcp_v6_syn_recv_sock(const struct sock *sk, struct sk_buff *
->  		goto put_and_exit; /* OOM */
->  #endif
->  
-> +	/* The child is set up, but is not in bhash and ehash yet. */
+From: Stanislav Fomichev <sdf@fomichev.me>
 
-Don't think the comments above are providing anything useful.
+Recently added iperf throughput runs (918696-924166) have not been stable:
 
-> +	security_inet_csk_clone(newsk, req);
-> +
->  	if (__inet_inherit_port(sk, newsk) < 0)
->  		goto put_and_exit;
->  	*own_req = inet_ehash_nolisten(newsk, req_to_sk(req_unhash),
-> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-> index 00677fb3efcd..a0fd3ce812c8 100644
-> --- a/net/mptcp/subflow.c
-> +++ b/net/mptcp/subflow.c
-> @@ -1602,6 +1602,10 @@ static void subflow_write_space(struct sock *ssk)
->  {
->  	struct sock *sk = mptcp_subflow_ctx(ssk)->conn;
->  
-> +	/* bpf_setsockopt() on a passive subflow that has no msk yet */
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508305201279}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816851430006}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795621872379}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863365714747}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":103.38157195808748}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137239021106}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":101.73578035463773}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304223077422}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":103.79536587818043}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843017237692}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885187718259}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323033205535}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284599832805}
 
-This one maybe reword to '/* bpf_setsockopt from security_inet_csk_clone */'?
-(unless MPTCP people have some ideas how to make it work properly)
+Compared to kperf devmem:
+
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.588}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.606}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.54}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.594}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.552}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.561}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.616}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.63}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.532}
+  ktap-metric-json: {"goal":"higher","name":"throughput","value":185.62}
+
+This is most likely due to --pin-off we are doing with kperf. So replace
+iperf with kperf (add regular and zerocopy variants).
+
+At the same time, add closed loop RR stats to estimate the amount PPS
+we can take (so I can follow up with open loop RR).
+
+v2:
+- fix the ruff UP045 warnings (Willem)
+- (trying to) send with matching From and Signed-off-by addresses (Willem)
+- say that the first value kperf reports for each metric is kept, rather
+  than the values of the first flow (Sashiko)
+
+Stanislav Fomichev (4):
+  selftests: drv-net: kperf: support request-response tests
+  selftests: drv-net: add a closed-loop request-response test
+  selftests: drv-net: add a kperf stream test
+  selftests: drv-net: remove the iperf performance test
+
+ .../selftests/drivers/net/lib/py/kperf.py     | 33 ++++++++++++-
+ .../selftests/drivers/net/perf/Makefile       |  3 +-
+ .../selftests/drivers/net/perf/iperf.py       | 23 ---------
+ .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
+ .../selftests/drivers/net/perf/stream.py      | 40 ++++++++++++++++
+ 5 files changed, 120 insertions(+), 26 deletions(-)
+ delete mode 100755 tools/testing/selftests/drivers/net/perf/iperf.py
+ create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
+ create mode 100755 tools/testing/selftests/drivers/net/perf/stream.py
+
+-- 
+2.53.1-Meta
+
