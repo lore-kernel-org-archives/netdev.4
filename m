@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044892;
-	b=hjXzMLg+4JxlY9xFq4Lt0dVo5qP5UtaFMA7atIQRmzoNyLbr6zjFvGtdQ9HcBWJOGlel
-	 axO6N/dBmfKnlxaIhKFS823gdO2eVw9b/ROHm0vqSkCdyqj57awebTRZfANUjVb56iRM3
-	 jVJRy4J0JXhpwGhDGqcNmae3RNnQFvFMMZvKccdW6WmxB7YRUgJ39aHm1rVyq5t2uTRPf
-	 OTuj3VY+LKQ9bbxocZUV8L2a60Oi5YernUllK1kdLXCrZ/REZFMPyjw5PeF/ccbOCpZf8
-	 t9AGPf/SD66KJ/Pr2M3uhvjm9r6Wyby9Ez4DHFaCOhvKErmeIBwv0yMLGWcwpzhFo0Q==
+	t=1796044900;
+	b=T96zuqwYJNfIAGqdDrFMqHWNhMYrFsRwY9zdgp+7e2mMY3KUWRrm4wIcxWqR6TBZN9rE
+	 Iz1TUH0ufyOrcr8tV7+WK8BQLDDEyatwX29n1q9Y0I5/tPwqqm8ZKTFmKGl2SfRGPGC1X
+	 29oubcDsXRYlDLK/y8Vek+vhIYLfLpfeHMyXuPE2tRyLWfZpjoItoX3HV/VGwWxJkw2gv
+	 KbxJ+f7YPNTyBg9SZraVdMVsQGu6LMaUduSIMsh56AxS6sAScyx9qTe22kSqq1u4dQane
+	 JPi1r7lwtSSCSBhoRURj1MP7BH6OFaY/FdHWJTelQvIE75ylmTDgVXYl4NL13UFMSaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044900;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=ZUTm7t0mqs4Ta+3bGS7XTYLiB57R1H06lSbvvLvtd24=;
-	b=aJn5UlNjbIdMyuBrmHVtFUuzX9bCp7azZib+HXeTgDLlcR7swFBg/6rZNoub3udMZKb9
-	 TVPV88iWGvu8CWXfav3lQIMkBEOhsuJu31mtYN22XpTWVmS6IRymYRDFqi3ocq7jAoet/
-	 KwzL7ZmjyYT5xAXmYqerqWvCuz45IMyakzXJ4qUwsQyUYJ5O04Dz1pSGzeh6IA+/G5Zqu
-	 HkdOGaRPlfOvD2T9Y3Vy17OIZ3U5r3tEQHOt0t4bfCBm1X/+UEEVtf2Y3J518N/H0ZVhn
-	 kCue1oCvZEZWx0UE20hXGTHXFMrpq/RNwSPj6kWL0pWdIXP5RrhhHQvIZC89vR54hwQ==
+	bh=GuY0LziU8NmT7d4XDbZ8T3dvpNocKcnEva4xGnSZB5Y=;
+	b=tIjwq4jZnwSJvCc9644CxHRDKHHj2wl0LmrmL6aV4J0DB8YUsroibzfQ+Gz6attLCeRD
+	 O86iIAKbdGjZFASuFdzEOn6d27QzKezEGRYfcdwIH+Uc4aeASudUfrq7fLbG8Fh87JmXR
+	 W6+1EUo0GGz+Fa27Ww5U+ADjMo0sjuLoTKAocW9HCxe7F2Dxva7YKEWxfMj8Iv61pkNSJ
+	 FSEFOQKeqQx8AGPRAScflmCflU0Q2c6+uu/dqIA4+p1t5lnp0uH4JPgbJh+Ut6LOal0Kq
+	 NXbbCkQiq7NByZhAuNkWAxpeh6IHl+LFZTWVzoGuYSEobB/SAscpav3DSOSRy8Xa3JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HtC90K+I;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=h31Mi+op;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02509606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02509606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0024606A320
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0024606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HtC90K+I
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=h31Mi+op
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796044892;
+	s=mimecast20190719; t=1796044899;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ZUTm7t0mqs4Ta+3bGS7XTYLiB57R1H06lSbvvLvtd24=;
-	b=HtC90K+IAVWUVnx7xF2VZC68XEZnq3Q+9La4qjVk9u0xEDMsqKyW7f8y1xH07ZNQ7kjnl0
-	z9RPvbssIeQFRDq2suJzNPXv5I+X3AjB2M/tsBhriuN2IObuL1KZVZaIAHf/ecSGuLwnbs
-	kYKVOmQJT8I+VhIVOWz2gg2XGB4qwSw=
+	bh=GuY0LziU8NmT7d4XDbZ8T3dvpNocKcnEva4xGnSZB5Y=;
+	b=h31Mi+opf3M9T5WnTaqFkYFoK6c9jVkuLN6IKpz3IlUhJHAm6+uDPGkmCoGFlk232uGvwV
+	G8RQ6X7LLG9MxtAeD2QrVGxe0pkmzR4J++gdh8fRUTCGoi3+YurzjEVbdCAipcsimvfwSP
+	qCIWKfLVw0VGhfd1JerUjqnVVkMkw/A=
 Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-158-mnCm5py-PEKGYP42K1nGEA-1; Mon,
- 30 Nov 2026 13:21:26 +0000
-X-MC-Unique: mnCm5py-PEKGYP42K1nGEA-1
-X-Mimecast-MFC-AGG-ID: mnCm5py-PEKGYP42K1nGEA_1796044883
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-563-y5pjgVPeNOOPjy-gvRy4ag-1; Mon,
+ 30 Nov 2026 13:21:33 +0000
+X-MC-Unique: y5pjgVPeNOOPjy-gvRy4ag-1
+X-Mimecast-MFC-AGG-ID: y5pjgVPeNOOPjy-gvRy4ag_1796044890
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 30CB7195DE35;
-	Mon, 30 Nov 2026 13:21:23 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8A5E8195DE76;
+	Mon, 30 Nov 2026 13:21:30 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C810C1800543;
-	Mon, 30 Nov 2026 13:21:16 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7EB711801A67;
+	Mon, 30 Nov 2026 13:21:23 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -87,9 +87,9 @@ Cc: Petr Oros <poros@redhat.com>,
 	Aaron Ma <aaron.ma@canonical.com>,
 	intel-wired-lan@lists.osuosl.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v6 1/4] ice: stop the service task before the PF is unloaded
-Date: Mon, 30 Nov 2026 14:21:03 +0100
-Message-ID: <20261130132107.1177185-2-poros@redhat.com>
+Subject: [PATCH net v6 2/4] ice: do not leave switchdev mode while subfunction ports exist
+Date: Mon, 30 Nov 2026 14:21:04 +0100
+Message-ID: <20261130132107.1177185-3-poros@redhat.com>
 In-Reply-To: <20261130132107.1177185-1-poros@redhat.com>
 References: <20261130132107.1177185-1-poros@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -104,75 +104,76 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Commit 8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit
-paths") moved the service task stop and the cancel of the AdminQ event
-waiters from after ice_free_vfs() to the end of ice_remove(). Since then
-a queued or running service task can still walk pf->vsi[] while
-ice_remove_arfs(), ice_unload() and ice_deinit() free the aRFS filters,
-the netdev, the LAG and the VSIs. A last run that takes longer than a
-timer period also arms the service timer again after the stop at the
-end has deleted it, and the timer then fires after the PF is freed.
+ice_eswitch_mode_set() refuses a mode change only while VFs exist, but a
+subfunction port has a representor and a switchdev session too. devlink
+core usually refuses the change first, because of the devlink rate nodes
+the representors export, but ice exports none while DCB is active. A
+switch to legacy then destroys the representor xarray under the running
+session and the uplink stays in its switchdev configuration. Deleting
+the SF port afterwards frees its devlink port while it stays
+registered, so a later devlink port dump reads freed memory.
 
-Stop the service task and cancel the waiters after ice_free_vfs() again.
-The stop in ice_deinit_dev() stays and deletes a timer armed by the last
-run. As before that commit, a devlink flash that is still running when
-the driver is removed fails, at the latest when its next AdminQ wait
-times out.
+Refuse the switch to legacy while subfunction ports exist. Check
+pf->dyn_ports, which only changes under the devlink instance lock held
+here, while ice_sf_dev_probe() can change the representor xarray
+without it.
 
-This only puts the stop and the cancel back where ice_remove() had
-them. ice_devlink_reinit_down() and the error path of ice_probe() also
-tear the PF down before they stop the service task, a path that calls
-ice_service_task_stop() only once can be left with a timer that a run
-in progress armed again, and a caller that passed the ICE_SERVICE_DIS
-test before a stop can still queue the work after it. All three are
-older than that commit and are not changed here.
+Found by AI code review. Reproduced on an E810-C (FW 8.1.1, ICE COMMS
+package 1.3.55.0) with the firmware LLDP agent off, without kernel
+changes:
 
-Found by AI code review. Validated on an E810-C (FW 8.1.1, ICE COMMS
-package 1.3.55.0) with a test-only 12 s delay in ice_sync_fltr_subtask()
-after it took the VSI pointer, armed right before a promisc change and
-rmmod ice. Without this patch KASAN reports a slab-use-after-free in
-ice_vsi_fltr_changed() on the freed main VSI, and the kernel then faults
-in call_timer_fn() on the timer function of the unloaded module. With it
-rmmod waits for the run and nothing is reported. Also tested by removing
-the driver during switchdev sessions and with four VFs bound to iavf. No
-kernel selftests cover this.
+  dcb ets set dev $PF tc-tsa all:ets tc-bw 0:50 1:50 prio-tc 1:1
+  devlink dev eswitch set pci/$BDF mode switchdev
+  devlink port add pci/$BDF flavour pcisf pfnum 0 sfnum 88
+  devlink dev eswitch set pci/$BDF mode legacy
 
-Fixes: 8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit paths")
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+The last command succeeded, the representor netdev stayed registered
+and promisc off no longer took effect on the PF. Deleting the SF
+port then returned 0 and the next devlink port list read its freed
+devlink port, KASAN reported a slab use after free in
+devlink_nl_port_fill(). With this patch the mode switch fails with
+"Remove all subfunction ports before changing eswitch mode", after
+the SF port is deleted it succeeds, and promisc off takes effect
+again. No kernel selftests cover this.
+
+Fixes: 977514fb0fa8 ("ice: create port representor for SF")
 Signed-off-by: Petr Oros <poros@redhat.com>
 ---
 v6:
-- No code changes. The message says which older problems on the other
-  teardown paths are not changed here (Sashiko review of v5).
+- Check pf->dyn_ports instead of the representor xarray, which
+  ice_sf_dev_probe() can change without the devlink lock of the PF.
+- Refuse only the switch to legacy, so an unknown mode gets "Unknown
+  eswitch mode" again.
+- The message says what deleting the SF port does after such a switch
+  and names the use after free that the devlink port dump then hits.
+- New title, was "ice: do not leave switchdev mode while representors
+  exist".
+- Dropped Ivan's Reviewed-by because the check changed.
+All after the Sashiko review of v5.
 
-v5: https://lore.kernel.org/all/20261127085714.1207361-2-poros@redhat.com/
+v5: https://lore.kernel.org/all/20261127085714.1207361-3-poros@redhat.com/
 ---
- drivers/net/ethernet/intel/ice/ice_main.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/ice/ice_eswitch.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 47c6798c97e8f1..6dede87b78944f 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -5387,6 +5387,9 @@ static void ice_remove(struct pci_dev *pdev)
- 		ice_free_vfs(pf);
- 	}
+diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+index 6e7bba4738989b..44ef1fcfc6e4a5 100644
+--- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
++++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+@@ -356,6 +356,13 @@ ice_eswitch_mode_set(struct devlink *devlink, u16 mode,
  
-+	ice_service_task_stop(pf);
-+	ice_aq_cancel_waiting_tasks(pf);
+ 	switch (mode) {
+ 	case DEVLINK_ESWITCH_MODE_LEGACY:
++		/* subfunction ports have representors too */
++		if (!xa_empty(&pf->dyn_ports)) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Remove all subfunction ports before changing eswitch mode");
++			return -EOPNOTSUPP;
++		}
 +
- 	if (!ice_is_safe_mode(pf))
- 		ice_remove_arfs(pf);
- 
-@@ -5407,7 +5410,6 @@ static void ice_remove(struct pci_dev *pdev)
- 	ice_deinit_hw(&pf->hw);
- 
- 	ice_deinit_dev(pf);
--	ice_aq_cancel_waiting_tasks(pf);
- 	set_bit(ICE_DOWN, pf->state);
- }
- 
+ 		dev_info(ice_pf_to_dev(pf), "PF %d changed eswitch mode to legacy",
+ 			 pf->hw.pf_id);
+ 		xa_destroy(&pf->eswitch.reprs);
 -- 
 2.56.1
 
