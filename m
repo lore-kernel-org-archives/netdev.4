@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007382;
-	b=OkbNANrfbaalxbYK/N13Y24z33VXhBTxn4V5M52P0xdLpz6VYvq4lWiW+j4nQBOC7iyl
-	 t4Jl03dKTy2/CCSyL9E0QtveJbfYzzNSU66d1Wo+FzYGEwBjp3i11zCxMpFeHzzE8SNlJ
-	 oTR51DysXyS4TafVJl3W1hnU103E+JC7l4TedftlKtfmZ6iHlyzQTJ4nQKwcDWaJ4ZWem
-	 TwtWjxRXyVbHJRt7Z33vYAJLppXNc8p2LV6bUUqZvno6oKrOHn3Xx6mtbVIYfNMabBR5z
-	 RTnxVA6M/B6qt0W3jRk2Fif4GByMg8X4lWTu6NFjVnUPXcLyec3eWFVuqJVtp6xejgg==
+	t=1796007548;
+	b=b/PQ6b+RVfcRygBh1oeAkxC2UWi8MEimXzC/CXVlpLujvv/u2aPHlHuLM0rA6DidnFJ1
+	 Owdz82CivbvPMR0dzzTNxNHmR4Xmq9M1atBfVNhcYStnGhw2VwfiBPNjob8MSWvi7EEI6
+	 fookgQ6mWKvfix7oa6c7JhHXnOm9mg9cInzqgjEmCGDoFOACA78XO1RBDmzEqvgev8IDp
+	 KuSj15nfoDXiyDvl9Hq0U9PHmLq6TqNAXDz1UMHoJp9PP4Hld0w0Tv0kP0BLkAG93AM0h
+	 p6i+9M1xO57QdKEwuJNH+SouoST8adlyEHlx7zzCHjI8TzGrgYoxICDiVSLLjO2R7tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007382;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qap5II/8UVg/nRxzNQlOj/RqXXwhbtS8zn3zsykPBZ0=;
-	b=EBLcOmAdKUoZyYJs4KWD9P9H0ogQuWOmxcFANVucRq1HGDxS4pXqY+YJRHcP9N8OdH1X
-	 fYWjiA3a3YeQVHshumKSPw8rxRNpn+n9NMGeWvaK0hWoLhfH5b8bLn37p9IUdoPE0f0TV
-	 YDusT9nV8H4FdF08+WBj1lCMj5ZJ0r2M5HlJmqnDysCQlHC5c4xv0zYgl7+GYLuv+LNP3
-	 u7ik7YzSiT07xbfm0ArOdEVyEV2Ml0mnbcl9HL1ieX/UZbmBM4r3AcRp7EFC337DdaCj1
-	 3+eii3e2N9KFzpzQpCwhuRIVt/MWLXknC5xBtTmdjjIlTxhjDFR0iddtpA6gX9cvsmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007548;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=nAx5gGQsfI4ceym+1nAz7aE5OeUk8FWFsTUq+SjZXPsMbF9B5kaz/1XL4hTh5SOW7VP0
+	 3AK4bIFiWUuslsfo/Zl+zaN6kZ2b8yHYvurhP27CV0Lo7/ciGNv98/LLN6STZ6f3uNtIj
+	 5cXkAbwJyKjFi7l5SshDbuu0yMRjUSnKEaSRLmhHUjnMB2Fd3NJ+HOAqALfB87Wq72dEs
+	 1OnPHoEy4788ORyvt/F/Mq8LLL43foNY7V+8d50e2aESuDyxYtv5MDGSSg9hmNOMetAPa
+	 1t6/oScJzTrqFETEbmSjoZ/+xcKQb1gTYTpsTBKx/nP2pBqf4WmMiNv8Mg5hAppCQsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="a+1H/cyE";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aabO6qX9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6726E606A31D
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 02:56:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6726E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E83606A329;
+	Mon, 30 Nov 2026 02:59:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a+1H/cyE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=qap5II/8UVg/nRxzNQlOj/RqXXwhbtS8zn3zsykPBZ0=;
-	b=a+1H/cyEypmfEb46ds+IYk6xylYkSJe4f+s75q+jGpnyo2zmSYQ/BR7FrIEK9W
-	s3svArI2c+bEfpqMfmLJfuD9tNgNC2qSAI1GfY94qRfLE1znKUvYABA1dpJ2yQxZ
-	+KO0HphKZbYcY5SHyKCGCXFq/ceIifm62VrEGnsUJ5ZWM=
-Message-ID: <9688640a-e430-4a80-b93a-ac956a9d617e@163.com>
-Date: Mon, 30 Nov 2026 10:55:29 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aabO6qX9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5048B1F00896;
+	Mon, 30 Nov 2026 02:59:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796007548;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aabO6qX9AupHrsWrSdjYxJIBBAPYfep9G9YusFBf7TPonRKtAoK8t2gvX9PBE0nyT
+	 qYPnnde2P2rwTF1QbC7RmxF2OdcFvmmXhhFO1zztllVf8N+0FAVJWvu1LHKnjECPRh
+	 m0XSrSKIgsh7ULoNAvNHUt/mDwHqc7+WYwePAz04O75mafLOdd27IdMCAY+LvZr7oX
+	 BG61mUYyla8VNP+fS6I2fCgHTeIv6A8JrPXkDX70IXwhEWy453hLpfbWw2FKK7s2UK
+	 w+cdp7g9PEdBIrEDb5/BfgCQiRIxjadtn3daQ0CElozEzxREmyn1h9QK4cEFIIdJ7H
+	 Gnw2ml92rFbtA==
+From: netdev-bot+sinfo@kernel.org
+To: Hu Xinyao <huxinyao@kylinsec.com.cn>
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH] xsk: Fix locked_vm leak on partial pin in xdp_umem_pin_pages()
+Date: Mon, 30 Nov 2026 02:59:06 +0000
+Message-ID: <179600754683.3305.2206343815196330985@kernel.org>
+In-Reply-To: <7E0188A1F2D2B61B+1796007332.199083-1-huxinyao@kylinsec.com.cn>
+References: <7E0188A1F2D2B61B+1796007332.199083-1-huxinyao@kylinsec.com.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,124 +67,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: phy: avoid synchronous module request in async probe
- context
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: netdev-bot+sashiko@kernel.org, hkallweit1@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux@armlinux.org.uk, netdev@vger.kernel.org,
- Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas
- <bhelgaas@google.com>, Shawn Lin <shawn.lin@rock-chips.com>
-References: <0437f8be-41ca-4fb8-b775-ed02413ea16d@163.com>
- <24787f0c-e90e-45f1-a9f3-d0772fbafeaf@lunn.ch>
- <c1ee530d-21bc-4b50-881f-3be9b2654b9d@163.com>
- <04208d88-5611-4b08-b4a3-4030d75fa946@lunn.ch>
- <c0834daa-176e-454b-8408-3818ead9c688@163.com>
- <cc92cbe1-b65e-4fe8-be18-baae49dfb53b@163.com>
- <b01fa0aa-c669-4b2e-b7da-dfa75511621e@lunn.ch>
- <7a5a6aa7-d521-4346-b2f2-d3548d726d9d@163.com>
- <07b98d3c-c1c0-461e-8e38-8cdd29794b50@lunn.ch>
- <c29e6d11-bb3c-4a51-9d46-a01389cea3a4@163.com>
- <fbb18cc8-9ea1-49f3-a550-98d7801baf75@lunn.ch>
-Content-Language: en-US
-From: Hans Zhang <18255117159@163.com>
-In-Reply-To: <fbb18cc8-9ea1-49f3-a550-98d7801baf75@lunn.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wD3v9Cm5Qxrb4rkLA--.43681S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWry8GF4UtF1UKr13Zr48Xrb_yoWrXr4Upa
-	9xXa4Yvr4Dtr4fZa92k3W8AF9Yv3WfKrWUWr15W345Zwn0vry8Ar48GFW7urnrWr48C3W7
-	tF1Yqa1UAan8Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5sqAUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7AiBJWsM5agK4gAA3C
 
+Hi!
 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On 11/30/26 05:05, Andrew Lunn wrote:
-> On Mon, Nov 30, 2026 at 12:49:36AM +0800, Hans Zhang wrote:
->>
->>
->> On 11/30/26 00:34, Andrew Lunn wrote:
->>>> The phylib change does exactly that: __mdiobus_register() returns
->>>> -EPROBE_DEFER and lets the driver core's existing deferred-probe mechanism
->>>> do the re-probe, rather than spawning any workqueue in phylib or the MAC
->>>> drivers. For the corner cases you raised, I audited the mdiobus_register()
->>>> callers and found three that fold -EPROBE_DEFER into a hard -ENXIO:
->>>> lantiq_etop, smsc911x and smsc9420; the 4-patch series fixes those alongside
->>>> the __mdiobus_register() defer.
->>>
->>> https://elixir.bootlin.com/linux/v7.3.4/source/arch/powerpc/platforms/pasemi/gpio_mdio.c#L244
->>>
->>> The error message is no longer correct.
->>>
->>> https://elixir.bootlin.com/linux/v7.3.4/source/drivers/net/dsa/mv88e6xxx/chip.c#L3896
->>>
->>> Same problem,
->>>
->>> https://elixir.bootlin.com/linux/v7.3.4/source/drivers/net/ethernet/altera/altera_tse_main.c#L158
->>> https://elixir.bootlin.com/linux/v7.3.4/source/drivers/net/ethernet/arc/emac_mdio.c#L173
->>> https://elixir.bootlin.com/linux/v7.3.4/source/drivers/net/ethernet/broadcom/bgmac-bcma-mdio.c#L236
->>> https://elixir.bootlin.com/linux/v7.3.4/source/drivers/net/ethernet/freescale/enetc/enetc_pf_common.c#L293
->>>
->>> I will let you review all the calls to of_mdiobus_register().
->>
->>
->> Hi Andrew,
->>
->> Thanks, that's fair. I reviewed all the mdiobus_register(),
->> of_mdiobus_register() and devm_mdiobus_register() callers, and the fallout
->> from returning -EPROBE_DEFER splits into two classes:
->>
->> Correctness: callers that discard the error and fold it into a hard
->> -ENXIO/-ENODEV. Only three do that (lantiq_etop, smsc911x, smsc9420),
->> which are already in the series; the rest propagate the error.
->>
->> Logging: callers that dev_err()/netdev_err()/pr_err() on failure. They
->> still propagate -EPROBE_DEFER, but the message becomes misleading and
->> would spam on each defer. There are about fifty of these across net/dsa,
->> net/mdio, net/ethernet, net/usb and a couple of arch callers, fixed by a
->> mechanical dev_err() -> dev_err_probe(). Two of the links you posted
->> (arc/emac_mdio.c and enetc's OF path) are already dev_err_probe() in the
->> current tree; enetc's internal mdiobus_register() path still needs it.
->>
->> Note that class 2 already mishandles -EPROBE_DEFER today via the reset-GPIO
->> dev_err_probe() path in __mdiobus_register(), so it is a pre-existing
->> cleanup independent of this change.
->>
->> Would you prefer the whole thing as one series, or the core change
->> (__mdiobus_register() defer plus the three correctness fixes) with a
->> separate treewide dev_err_probe() cleanup series?
-> 
-> The mechanical change to dev_err_probe() within networking can be one
-> patch, in a series with the three changes for -ENXIO/-ENODEV.
-> 
-> For the arch changes, you need to submit them individually to the arch
-> Maintainers.
-> 
-> Once you have them all accepted, then please submit the phylib core
-> change to return -EPROBE_DEFER in async probe.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Hello Andrew,
-
-Thanks for the guidance. I've sent the networking part as a four-patch
-series:
-
-   net: ethernet: lantiq_etop: propagate mdiobus_register() errors
-   net: ethernet: smsc911x: propagate mdiobus_register() errors
-   net: ethernet: smsc9420: propagate mdiobus_register() errors
-   net: use dev_err_probe() for MDIO bus registration errors
-
-and sent the powerpc/pasemi gpio_mdio dev_err_probe() change separately
-to the powerpc maintainers.
-
-Once those are accepted, I'll submit the phylib core change that makes
-__mdiobus_register() return -EPROBE_DEFER in async probe context.
-
-Best regards,
-Hans
-
-
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
