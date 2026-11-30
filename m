@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796052160;
-	b=Je2Dl7PK17tTNej8bqaZuMJ2Jtv4RX9pbC4LEkh78TKew4+K763jTJtUASnKkvp21fk4
-	 qsL+l/peL2Xkv2m8qu+NhMahMfHSVhvbHYXmitXPjlDVTxlbwb9gTaV8N4+HbXXQs2BPk
-	 blEzPu+QhE99h5SHws6msfITBNMh9eYtaOJGBWP+v972GKPxLVMnhEOinkP7b2LNZTY82
-	 eb3orWJTTTO5JMoVex3milMNRbNOo5T3Wq9PZI9abCgoC7Mzf+AgaWojBMT9gAtjBOh9U
-	 aM7Je0gIe3Z3rFTECC+3ExI5JuZhzqZNkBQ9fl8SACiKVvHzCLzia1T23LwyVnMXNBA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052160;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=DHPdzE0/dY/0wDYRmxWL0Lx6Eo7F7jVbk/NOfI4qwTc=;
-	b=eGlbY6ysP0FdrB7OxOXePvqGBeMScB5aWqaJARoZrg0nqM5nxizrHbuJdR/wLxfT+sLC
-	 YPSBqO53mgmhEtsixjCZUHpzlV9BTlh5WBgTZ/2scGw4GzG1MEDLpgdhvA3qQtf110GCi
-	 7xdXdCHZUJ5XzE9AOgsA2fBxgeZ72/MHdvSxYOshnnTCjzWAkJInLC+Dpzdf+UvdTTdpR
-	 5xCHx3LxWZTNrPmRgZYxAWhJcjuuTqHV27JwwYTj9XtFUjRnL8GnzoUd2N09SmOdtBN4/
-	 GoESfjfM6kJ9rg5RRsSHQdSRFhjRMsrZrKJPOf8bobTiDkFB+9b/whQKsTmGoVciqiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ABBvVQP+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796052354;
+	b=InOLwejQ88fjT+PAVlekpU7zbWCC+kDPfg9UXtgNJfpCFmkhXiKC1uQRO7vRVn8Rn2Ji
+	 ygRWaHGvP4vSXE8KWaVKqoDlk/uPwKLaTBzPo78XpPPof9XzpAL0/XY7v92vX+675V+lm
+	 v5E8BxwH58U4dPDEBvK/zDzPVrN0buragXJSOlROoJBRSe3PotmweqK+wQYUJMdP5v+A2
+	 7UKe2xNu+BYXUxx20tISfYGiGIG+9i4xpxyPTuF3oEq5QgXl1IQ3gJersICarhuu6VQEL
+	 GfHosClxIFzjWnR6ye9g8owVVTGnbKLxObrrWvGJpUd/iTId67I7lvJuUEnCxgrs/eA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052354;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=k3R/pbm/9t7H6gxa8nzib4HaFPsU7F4haOH/z9cEhDk=;
+	b=S5jZPhyQY9yjlyS2TDtKYCr+R9SNuU/qN178VK9VX+Odv8w9dyN/zyixPsUTXDIGipQh
+	 AfIS/h668/lg5o5l8RrIbAG9eJyZRhuFRniMeNs89Hb22oZobgadpeN5dCxBDxRicBaiX
+	 4r7wlTcVXuFRD2EP2H61RqaGY7XnHtoOGad1tXfLFcDM+SWe8eyBByPmgHukN8wW2c8+h
+	 M08lTeH6dDAIc+x8K1dIyP9DnVdDaVWmhEMUX4HZ58dUIio85Z7FwKETqkf8MAWUipSqZ
+	 KxqVTIZSFcUU2Vh13eeqb2cMEYXtmuQTqe6w8oNk+4giLxek89OhQ9q+gOjIMIGugNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tb8r3fBE;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C43606A32A
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 15:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C43606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B49B3606A325;
+	Mon, 30 Nov 2026 15:25:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B49B3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ABBvVQP+
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67be1e468a8so10115195d50.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 07:22:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796052159; cv=none;
-        d=google.com; s=arc-20260327;
-        b=deh1VOlLx83N697rTraTu/VaZana0iTaAn1Zla06Zd5qP+oFKnbu7nS6lLUKtRV3/P
-         xqqlP4xZEmic3DVPNIcz6ekMqRKLJHDbTUpVWVz3WyNiyybFUzY4FODIt8bNAS43n2hT
-         Mmc3YfTXyJV+PKYc+GgEg5zLzgkKQcUBmVrOYRLCntXn3zVs1fxsv4ilZdXDeVglWbFQ
-         WeI+WX+22civjEEMBv74HXu2z7izdeaEKfaOGe9ZmNGLbl8h7PoxBWdwdeFXLDuv+8bp
-         zzOxfmp15gAEJo8JxGzDWS5oEJU4w1jab1EHmmsIZmOjFpY1aXX1/FaGeBuf+RdX2q0L
-         bZMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=DHPdzE0/dY/0wDYRmxWL0Lx6Eo7F7jVbk/NOfI4qwTc=;
-        fh=b4ji4Augq4T7fn7+11F/eQ3Urex5J7hU/tH+6EA3kOw=;
-        b=cVKYuCeMvgiKS99sV01ynFsv4WmYn3UTlVfILlENwvwWjVfcFYICcBtiORhQst+ZNo
-         FChlPZwJunhkqGeNmXvDquf2GJtgtubKBGu7222iC7tI4+k8YZx3jknhvreW1PrrDL9d
-         KFOe5t+UIucVpg41cG9EgsQO9p85TezqmB2zt/LQ+INVKmfzHCGQBrjP3/NPnOUEwcCX
-         XfaKJAhml9sq/qtaMLK3maOF6Xnnp9uYJBhs289y1kpqg/WA7D5fXKcgJZUK9S2OAeCE
-         SrAeGrLndVZKG8oS+budOGIYMEVzKu07b/DkWvpzjMeadAQZjUISkQfidfZ+P3i63Vy0
-         0xZQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796052159; x=1796656959; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DHPdzE0/dY/0wDYRmxWL0Lx6Eo7F7jVbk/NOfI4qwTc=;
-        b=ABBvVQP+sAHY6QLuRMmUbA9e4TD1HfkpmfrsKKQ4Buod4V/12WL6+h8BRJCGZbxCUO
-         +pBn6kVRSCnb4fcQ9iU0obarJuEHVIqINaBZqRDvZqTVwIQIq2w4GclD5H8EFfNqzYOk
-         QigBmofDTeY5LtimmyUP5D5Ml4USulzdRE194dXPKJdjUcGBnzDZDe56wzHCvxcQAhja
-         7dfHkC1wCHXpv28Ngjtn3d5IXb5RPusmlwgTCa0Vfu1e88dmXwgEYLnSZ1U3WcUqtuOT
-         QCNSSVMiQOQmPoGbO7yWtsd49QDn75NY7Jz36X16+9EkEXTmN6a7jjShFkKLFBuER4l7
-         nhMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052159; x=1796656959;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DHPdzE0/dY/0wDYRmxWL0Lx6Eo7F7jVbk/NOfI4qwTc=;
-        b=Obkhtt9va9K88VXAQ15lQYZfoqMzklaE4zQTxMsaIyBJAlRRD4/IGhhy1X3cQCh8rn
-         SyjRX8PtK8jg+9h7kbYSJbJhrmyCUx+pYXUMUw+W3Nk969tVxpi4MCCzRrIyOXvARK98
-         vFcNNy4PaFo9hNHFvkqAyTXmTwN2gItkpLqv0Cf46U8Vb5cG6MalSBo8vwfkJG4+Ml/y
-         O3P5FxrlZAadLStHRysWWee2e7/v2YE262RFKrTtghpCtDNSswCFWXBCfSu7oBXlFPDo
-         y5a/Gb9MAWUeiSjzRGkButqnR89K1exS8DEHooiyVSVdx2Fy843difN1j/5h6HLnBqjX
-         tXqQ==
-X-Gm-Message-State: APuU4Z8VYvodjlyK99Ngne0eYQIT9csVM8Lgmzu5nrhgDN7hM/ehZSuG
-	QsPD9eZT6jbDGumUwlXW93oliFpHECEgo32/mYsWzqWWSn8AtDqzGzsfNfq7k9kAFHlD6rSsQLA
-	RMQ/uYRllaGEacbOlC3UD14h9HzWS4OA9mg==
-X-Gm-Gg: AZFdTZe1e1TOTS7vQygEQ/9uBCFzl5wGICYF2YKAt8zw76FAn9tNx/PVEYlNqV0xLUR
-	Td0E5No3un8NBFMhM27GyE4rny6KWBys8ZF/G+kF+UGzZDAf58ax6ja7LzkwVHN4AvslePRf8Cr
-	BiZOLM9NFay8VYCdXHNEW62Ip35yKuKU3Lx4svWGFfAZKLT8IhH8jKB0b8jA3cGgq974Bajwq1A
-	rzTVpTRJicawmhVM2NaciDUIf7pzVCTxS2aanH2wHd/XbSH23zbHysh7JfGgMqfP58LpjvxWBwI
-	EqCk1PoGiRgbVKA3EyR3dHPk88wsrOY9zSZFeuaH6cyN0YdXNcc5Nbr5IBoQMFz7sza6gQQr/60
-	9Umfa9I3VqqGSsqbS+z3eeo7453LzWJLNCMHN+YMDy2eNHAp5B1NlUhnWM+jyj+5htO/q
-X-Received: by 2002:a05:690e:4148:b0:67d:b472:88a8 with SMTP id
- 956f58d0204a3-67df4451913mr15364748d50.82.1796052159115; Mon, 30 Nov 2026
- 07:22:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tb8r3fBE
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E14D74E4181B;
+	Mon, 30 Nov 2026 15:25:51 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AC9656007C;
+	Mon, 30 Nov 2026 15:25:51 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9F5AC11EA00C4;
+	Mon, 30 Nov 2026 16:25:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796052350; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=k3R/pbm/9t7H6gxa8nzib4HaFPsU7F4haOH/z9cEhDk=;
+	b=tb8r3fBEQuiGNpQaQmj4oPXd8fDFwcLeFAqxV4beCyfcc/mVvurlpkePEeRIY1jI7yk/u4
+	Em2DPgP/q6lLxDD/SrmdrpfS7jT9mQFeX4fGYX4FPoEdMqJIhaOZCOPTBVj+Y+cSqYZEN0
+	YDg9PO08tAZIcLwuAk64dGjC/7qHe1Xh1uiM2+UITaX9ZFFrTSjzC3Ilw46R5xCmPBfRLe
+	/x9Vi9acLFI3W/UJBUy5e0+L0qAR+StG6qV/csBaK0qVZlZtNfN5UklUJ5L4owml8nE/uh
+	1BKtcneDVNj7hwuF5m9flU2efb6fWqRgyIy/ApLPD93VhkVd1z0XiT1fbG8Vmg==
+Message-ID: <c35babda-b225-49bf-a3d5-fb352b7fd26c@bootlin.com>
+Date: Mon, 30 Nov 2026 16:25:45 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,43 +62,417 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123183818.24508-1-ertanuj96@gmail.com> <2026112418-freebee-tasting-68ba@gregkh>
- <20261125104157.265662-1-bernard.f6bvp@gmail.com> <CAAnb6FSz3mbTOPmXg3AAq3qJ4NaDxEeG65Jt5K7-aVMiq2_70g@mail.gmail.com>
-In-Reply-To: <CAAnb6FSz3mbTOPmXg3AAq3qJ4NaDxEeG65Jt5K7-aVMiq2_70g@mail.gmail.com>
-From: Bernard Pidoux <bernard.f6bvp@gmail.com>
-Date: Mon, 30 Nov 2026 16:22:28 +0100
-X-Gm-Features: Aa3M54qvhwu3mUcujMSuCDan3f0W0VXRivB-U3CpIK73Dd7Y-VM3OdBJwWc_4L8
-Message-ID: <CAFAa3YAEhKBBzQxnUOhEgoWPuM1V55Y=4bXfZ2i62ApXmu=tBA@mail.gmail.com>
-Subject: Re: [PATCH] net: rose: fix OOB read in CCITT facility parsing
-To: netdev@vger.kernel.org
-Cc: linux-hams@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v6 1/2] net: pse-pd: add pse_poll_helper()
+To: Carlo Szelinsky <github@szelinsky.de>,
+ Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Jonas Jelonek <jelonek.jonas@gmail.com>,
+ Ross Cawston <ross@r-sc.ca>, netdev@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261128121525.3909836-1-github@szelinsky.de>
+ <20261128121525.3909836-2-github@szelinsky.de>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261128121525.3909836-2-github@szelinsky.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Tanuj,
 
-Thank you for the answer.
 
-One thing to know before you open the pull request: the mod-orphan
-main branch has moved since your patch.
-While reviewing your fix, I found two smaller bounds problems in the
-same facility parsing code.
-They are independent of yours, and they were merged today as pull request #96:
+On 11/28/26 13:15, Carlo Szelinsky wrote:
+> Some PSE controllers have no interrupt line, or the board does not wire
+> it. These controllers can still report events if the core polls them.
+> 
+> Move the event loop of pse_isr() into pse_handle_events(), and add
+> pse_poll_helper(). It uses the same pse_irq_desc as the IRQ path.
+> A delayed work calls the driver's map_event() every poll_interval_ms
+> (default 500 ms) and passes the events to pse_handle_events(). When
+> map_event() starts or stops failing, the core logs it once, and the
+> next poll runs as usual.
+> 
+> The helper must be called before the controller registers, and returns
+> -EBUSY otherwise. It has no devm_ prefix, as it allocates nothing and
+> adds no devres action. pse_controller_register() allocates the poll
+> buffers once nr_lines is final, and starts the work at its end, so the
+> work never runs on a controller that is not fully set up, or on one
+> whose probe failed. pse_controller_unregister() stops it next to the IRQ,
+> before the PI data and power domains are released.
+> 
+> The work runs on system_freezable_power_efficient_wq, so it does not
+> access the bus during suspend, and it is not bound to one CPU when
+> power efficient workqueues are enabled.
+> 
+> With the "disabled" budget strategy, a polled controller keeps the
+> power control in hardware, as a controller without events does today.
+> The core takes it over only for an IRQ controller, which it expects to
+> report PD detection while a PI is off. With the static strategy, a
+> polled controller uses the software power control, as an IRQ one does.
+> Update the comments that say this needs an IRQ.
 
-04f81e5 rose: test the length before the next byte in the facility loops
-b4451d3 rose: count the length byte when checking the facilities length
+Can you write the commit message manually and don't use LLM that only 
+explain the code and not the why.
 
-The first one changes the loop condition in rose_parse_national() and
-rose_parse_ccitt() to "len > 0 && *p != 0x00", so the byte after the
-field is no longer read when nothing is left.
-The second one makes rose_parse_facilities() reject facilities_len ==
-packet_len, which was accepted with one byte missing.
+> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
+> ---
+>   drivers/net/pse-pd/pse_core.c | 183 ++++++++++++++++++++++++++++------
+>   include/linux/pse-pd/pse.h    |  27 ++++-
+>   2 files changed, 177 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+> index 0477cf6787bd..2fb10f5d8f8e 100644
+> --- a/drivers/net/pse-pd/pse_core.c
+> +++ b/drivers/net/pse-pd/pse_core.c
+> @@ -14,10 +14,14 @@
+>   #include <linux/regulator/driver.h>
+>   #include <linux/regulator/machine.h>
+>   #include <linux/rtnetlink.h>
+> +#include <linux/workqueue.h>
+>   #include <net/net_trackers.h>
+>   
+>   #define PSE_PW_D_LIMIT INT_MAX
+>   
+> +/* Default poll interval: fast enough for PD events, light on the I2C bus */
+> +#define PSE_DEFAULT_POLL_INTERVAL_MS 500
+> +
+>   static DEFINE_MUTEX(pse_list_mutex);
+>   static LIST_HEAD(pse_controller_list);
+>   static DEFINE_XARRAY_ALLOC(pse_pw_d_map);
+> @@ -392,8 +396,8 @@ static void pse_pw_d_retry_power_delivery(struct pse_controller_dev *pcdev,
+>    * @pw_d: a pointer to the PSE power domain
+>    *
+>    * This function determines whether the power control for a specific power
+> - * domain is managed by software in the interrupt handler rather than directly
+> - * by hardware.
+> + * domain is managed by software in the event handler (IRQ or poll) rather
+> + * than directly by hardware.
+>    *
+>    * Software power control is active in the following cases:
+>    * - When the budget evaluation strategy is set to static
+> @@ -1119,6 +1123,19 @@ int pse_controller_register(struct pse_controller_dev *pcdev)
+>   		goto free_kfifo;
+>   	}
+>   
+> +	if (pcdev->polling) {
+> +		pcdev->poll_notifs = devm_kzalloc_objs(pcdev->dev,
+> +						       *pcdev->poll_notifs,
+> +						       pcdev->nr_lines);
+> +		pcdev->poll_notifs_mask = devm_bitmap_zalloc(pcdev->dev,
+> +							     pcdev->nr_lines,
+> +							     GFP_KERNEL);
+> +		if (!pcdev->poll_notifs || !pcdev->poll_notifs_mask) {
+> +			ret = -ENOMEM;
+> +			goto free_kfifo;
+> +		}
+> +	}
+> +
+>   	ret = of_load_pse_pis(pcdev);
+>   	if (ret)
+>   		goto free_kfifo;
+> @@ -1171,6 +1188,14 @@ int pse_controller_register(struct pse_controller_dev *pcdev)
+>   	list_add(&pcdev->list, &pse_controller_list);
+>   	mutex_unlock(&pse_list_mutex);
+>   
+> +	/* Start polling only now, so the worker never sees a controller
+> +	 * that is not fully set up.
+> +	 */
 
-They complement your fix and do not replace it.
-The 0xC0 case of rose_parse_ccitt() still has no "len < 2 + l" check
-on the current main, and your two lines still apply cleanly on top.
-Please base your branch on the current main.
+This comment seems a bit useless.
 
-Once your pull request is merged, I will send it to the stable
-maintainers for 6.12.y and 6.18.y together with these two commits.
+> +	if (pcdev->polling)
+> +		queue_delayed_work(system_freezable_power_efficient_wq,
+> +				   &pcdev->poll_work,
+> +				   msecs_to_jiffies(pcdev->poll_interval_ms));
+> +
+>   	return 0;
+>   
+>   free_kfifo:
+> @@ -1193,12 +1218,15 @@ void pse_controller_unregister(struct pse_controller_dev *pcdev)
+>   	pcdev->unregistering = true;
+>   	mutex_unlock(&pcdev->lock);
+>   
+> -	/* Stop the IRQ and the notification worker first: pse_isr() uses
+> -	 * pcdev->pi and the power domains that pse_flush_pw_ds() drops,
+> -	 * and the worker reads the kfifo that is freed below.
+> +	/* Stop the IRQ, the poll work and the notification worker first:
+> +	 * pse_isr() and pse_poll_worker() use pcdev->pi and the power
+> +	 * domains that pse_flush_pw_ds() drops, and the worker reads the
+> +	 * kfifo that is freed below.
+>   	 */
 
-73 de Bernard, F6BVP
+Could you make this comment human readable with only a few words?
+Yes I should not have accepted this AI comment in the first place. Now I 
+feel that it brings more confusion that explanation.
+
+>   	if (pcdev->irq)
+>   		disable_irq(pcdev->irq);
+> +	if (pcdev->polling)
+> +		cancel_delayed_work_sync(&pcdev->poll_work);
+>   	/* Unlink before the PI array is freed: of_pse_control_get() walks
+>   	 * the list and reads pcdev->pi[].
+>   	 */
+> @@ -1326,48 +1354,39 @@ static int pse_set_config_isr(struct pse_controller_dev *pcdev, int id,
+>   }
+>   
+>   /**
+> - * pse_isr - IRQ handler for PSE
+> - * @irq: irq number
+> - * @data: pointer to user interrupt structure
+> + * pse_handle_events - Process PSE events for all PIs
+> + * @pcdev: a pointer to the PSE controller device
+> + * @pi_notifs: per-PI notification array
+> + * @notifs_mask: bitmap of PIs with events (sized for pcdev->nr_lines)
+>    *
+> - * Return: irqreturn_t - status of IRQ
+> + * Common event handling shared between IRQ and poll paths.
+> + * Caller must hold pcdev->lock.
+>    */
+> -static irqreturn_t pse_isr(int irq, void *data)
+> +static void pse_handle_events(struct pse_controller_dev *pcdev,
+> +			      unsigned long *pi_notifs,
+> +			      unsigned long *notifs_mask)
+>   {
+> -	struct pse_controller_dev *pcdev;
+> -	struct pse_irq_desc *desc;
+> -	struct pse_irq *h = data;
+> -	int ret, i;
+> -
+> -	desc = &h->desc;
+> -	pcdev = h->pcdev;
+> +	int i;
+>   
+> -	/* Clear notifs mask */
+> -	memset(h->notifs, 0, pcdev->nr_lines * sizeof(*h->notifs));
+> -	bitmap_zero(h->notifs_mask, pcdev->nr_lines);
+> -	mutex_lock(&pcdev->lock);
+> -	ret = desc->map_event(irq, pcdev, h->notifs, h->notifs_mask);
+> -	if (ret || bitmap_empty(h->notifs_mask, pcdev->nr_lines)) {
+> -		mutex_unlock(&pcdev->lock);
+> -		return IRQ_NONE;
+> -	}
+> +	lockdep_assert_held(&pcdev->lock);
+>   
+> -	for_each_set_bit(i, h->notifs_mask, pcdev->nr_lines) {
+> +	for_each_set_bit(i, notifs_mask, pcdev->nr_lines) {
+>   		unsigned long notifs, rnotifs;
+>   		struct pse_ntf ntf = {};
+> +		int ret;
+>   
+>   		/* Do nothing PI not described */
+>   		if (!pcdev->pi[i].rdev)
+>   			continue;
+>   
+> -		notifs = h->notifs[i];
+> +		notifs = pi_notifs[i];
+>   		if (pse_pw_d_is_sw_pw_control(pcdev, pcdev->pi[i].pw_d)) {
+>   			ret = pse_set_config_isr(pcdev, i, notifs);
+>   			if (ret)
+>   				notifs |= ETHTOOL_PSE_EVENT_SW_PW_CONTROL_ERROR;
+>   		}
+>   
+> -		dev_dbg(h->pcdev->dev,
+> +		dev_dbg(pcdev->dev,
+>   			"Sending PSE notification EVT 0x%lx\n", notifs);
+>   
+>   		ntf.notifs = notifs;
+> @@ -1380,12 +1399,73 @@ static irqreturn_t pse_isr(int irq, void *data)
+>   		regulator_notifier_call_chain(pcdev->pi[i].rdev, rnotifs,
+>   					      NULL);
+>   	}
+> +}
+> +
+> +/**
+> + * pse_isr - IRQ handler for PSE
+> + * @irq: irq number
+> + * @data: pointer to user interrupt structure
+> + *
+> + * Return: irqreturn_t - status of IRQ
+> + */
+> +static irqreturn_t pse_isr(int irq, void *data)
+> +{
+> +	struct pse_controller_dev *pcdev;
+> +	struct pse_irq *h = data;
+> +	int ret;
+> +
+> +	pcdev = h->pcdev;
+> +
+> +	/* Clear notifs mask */
+> +	memset(h->notifs, 0, pcdev->nr_lines * sizeof(*h->notifs));
+> +	bitmap_zero(h->notifs_mask, pcdev->nr_lines);
+> +	mutex_lock(&pcdev->lock);
+> +	ret = h->desc.map_event(irq, pcdev, h->notifs, h->notifs_mask);
+> +	if (ret || bitmap_empty(h->notifs_mask, pcdev->nr_lines)) {
+> +		mutex_unlock(&pcdev->lock);
+> +		return IRQ_NONE;
+> +	}
+>   
+> +	pse_handle_events(pcdev, h->notifs, h->notifs_mask);
+>   	mutex_unlock(&pcdev->lock);
+>   
+>   	return IRQ_HANDLED;
+>   }
+>   
+> +static void pse_poll_worker(struct work_struct *work)
+> +{
+> +	struct pse_controller_dev *pcdev =
+> +		container_of(work, struct pse_controller_dev,
+> +			     poll_work.work);
+> +	int ret;
+> +
+> +	memset(pcdev->poll_notifs, 0,
+> +	       pcdev->nr_lines * sizeof(*pcdev->poll_notifs));
+> +	bitmap_zero(pcdev->poll_notifs_mask, pcdev->nr_lines);
+> +	mutex_lock(&pcdev->lock);
+> +	ret = pcdev->poll_desc.map_event(0, pcdev, pcdev->poll_notifs,
+> +					 pcdev->poll_notifs_mask);
+> +	/* Log only changes: a controller that stopped answering would
+> +	 * otherwise log an error at every poll.
+> +	 */
+> +	if (ret != pcdev->poll_err) {
+> +		if (ret)
+> +			dev_err(pcdev->dev, "Failed to poll events: %pe\n",
+> +				ERR_PTR(ret));
+> +		else
+> +			dev_info(pcdev->dev, "Polling events works again\n");
+> +		pcdev->poll_err = ret;
+> +	}
+> +	if (!ret && !bitmap_empty(pcdev->poll_notifs_mask, pcdev->nr_lines))
+> +		pse_handle_events(pcdev, pcdev->poll_notifs,
+> +				  pcdev->poll_notifs_mask);
+> +	mutex_unlock(&pcdev->lock);
+> +
+> +	queue_delayed_work(system_freezable_power_efficient_wq,
+> +			   &pcdev->poll_work,
+> +			   msecs_to_jiffies(pcdev->poll_interval_ms));
+> +}
+> +
+>   /**
+>    * devm_pse_irq_helper - Register IRQ based PSE event notifier
+>    * @pcdev: a pointer to the PSE
+> @@ -1448,6 +1528,51 @@ int devm_pse_irq_helper(struct pse_controller_dev *pcdev, int irq,
+>   }
+>   EXPORT_SYMBOL_GPL(devm_pse_irq_helper);
+>   
+> +/**
+> + * pse_poll_helper - Set up a poll-based PSE event notifier
+> + * @pcdev: a pointer to the PSE controller device
+> + * @d: PSE event description, the same as for devm_pse_irq_helper().
+> + *     d->name is not used.
+> + *
+> + * For PSE controllers without a usable IRQ. Every poll_interval_ms
+> + * (default 500 ms), a delayed work calls d->map_event() with irq 0 and
+> + * handles the events like pse_isr() does. The work runs on a freezable
+> + * workqueue, so it does not touch the hardware during suspend.
+> + *
+> + * With the "disabled" budget strategy, the hardware keeps the power
+> + * control of a polled controller. The PSE core takes it over only for
+> + * an IRQ controller, see pse_pw_d_is_sw_pw_control().
+> + *
+> + * Must be called before devm_pse_controller_register(), which allocates
+> + * the poll buffers and starts the polling once the controller is
+> + * registered.
+> + *
+> + * Return: 0 on success, -EBUSY if the controller is already registered,
+> + *	   or another errno on failure
+> + */
+> +int pse_poll_helper(struct pse_controller_dev *pcdev,
+> +		    const struct pse_irq_desc *d)
+> +{
+> +	if (!d || !d->map_event)
+> +		return -EINVAL;
+> +
+> +	/* pcdev->pi is set by pse_controller_register(), which must come
+> +	 * after this call to start the polling.
+> +	 */
+> +	if (WARN_ON(pcdev->pi))
+> +		return -EBUSY;
+> +
+> +	pcdev->poll_desc = *d;
+> +	if (!pcdev->poll_interval_ms)
+> +		pcdev->poll_interval_ms = PSE_DEFAULT_POLL_INTERVAL_MS;
+> +
+> +	INIT_DELAYED_WORK(&pcdev->poll_work, pse_poll_worker);
+> +	pcdev->polling = true;
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(pse_poll_helper);
+> +
+>   /* PSE control section */
+>   
+>   static void __pse_control_release(struct kref *kref)
+> diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
+> index 17738ffcd224..e40ed754dbdb 100644
+> --- a/include/linux/pse-pd/pse.h
+> +++ b/include/linux/pse-pd/pse.h
+> @@ -43,10 +43,12 @@ struct ethtool_c33_pse_pw_limit_range {
+>   };
+>   
+>   /**
+> - * struct pse_irq_desc - notification sender description for IRQ based events.
+> + * struct pse_irq_desc - notification sender description for IRQ or poll
+> + *			  based events.
+>    *
+> - * @name: the visible name for the IRQ
+> + * @name: the visible name for the IRQ, not used for polling
+>    * @map_event: driver callback to map IRQ status into PSE devices with events.
+> + *	       irq is 0 when it is called from the poll work.
+
+You can rather say that the irq value is not used in case of polling.
+
+>    */
+>   struct pse_irq_desc {
+>   	const char *name;
+> @@ -186,8 +188,8 @@ struct ethtool_pse_control_status {
+>    * @pi_get_prio: Get the PSE PI priority.
+>    * @pi_set_prio: Configure the PSE PI priority.
+>    * @pi_get_pw_req: Get the power requested by a PD before enabling the PSE PI.
+> - *		   This is only relevant when an interrupt is registered using
+> - *		   devm_pse_irq_helper helper.
+> + *		   This is only relevant when events are reported, using the
+> + *		   devm_pse_irq_helper() or pse_poll_helper() helper.
+>    */
+>   struct pse_controller_ops {
+>   	int (*setup_pi_matrix)(struct pse_controller_dev *pcdev);
+> @@ -294,6 +296,14 @@ struct pse_ntf {
+>    * @pi: table of PSE PIs described in this controller device
+>    * @no_of_pse_pi: flag set if the pse_pis devicetree node is not used
+>    * @irq: PSE interrupt
+> + * @polling: flag indicating poll-based event detection is active
+> + * @poll_interval_ms: poll interval in milliseconds, a driver may set it
+> + *		      before pse_poll_helper(), 0 means 500 ms
+> + * @poll_work: delayed work for poll-based event detection
+> + * @poll_desc: copy of the driver's event descriptor for polling
+> + * @poll_notifs: per-PI notification scratch space for poll worker
+> + * @poll_notifs_mask: bitmap of PIs with events for poll worker
+> + * @poll_err: result of the last poll, to log only changes
+>    * @pis_prio_max: Maximum value allowed for the PSE PIs priority
+>    * @supp_budget_eval_strategies: budget evaluation strategies supported
+>    *				 by the PSE
+> @@ -316,6 +326,13 @@ struct pse_controller_dev {
+>   	struct pse_pi *pi;
+>   	bool no_of_pse_pi;
+>   	int irq;
+> +	bool polling;
+> +	unsigned int poll_interval_ms;
+> +	struct delayed_work poll_work;
+> +	struct pse_irq_desc poll_desc;
+> +	unsigned long *poll_notifs;
+> +	unsigned long *poll_notifs_mask;
+> +	int poll_err;
+
+I would prefer here to use an internal sub structure with its content 
+not accessible from the drivers.
+
+I am glad to see this development and have tested it on a new project 
+that does not have the interruption line wired. So you have saved some 
+of my time. Thank you!
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
