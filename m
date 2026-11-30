@@ -1,97 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044914;
-	b=IJBj1+PSJZ3Xtlpv2ypvYCNXsDoYhoDBg/pmx8sXQyKXO9nKdJcD5OEVsw2FvW8wBphP
-	 eKpR4Zzsm4WexWnyzI7Nb8cQ/c8O75mIvutFdTQD+DrU566Ky+Qu91Qnp1AR+6MBbSa1e
-	 Qj7KT1mUxnz16TwY8S9LgnmXw247gpJiXupZetaP18CEEbt1efrQVo2nS2KpeutlvIzUO
-	 HBrlmbcjmZbkKQcwPHbGAVS9YYGWud0rXstAHUH2GWDCKX7nrx4wHRtfntIEHNB1jH5+c
-	 UPXkbLKZHnEaLaJ+WN/0sruOx3/N667KhLD6FC7zaio/TFRc0PqsOaGk/Y4D2G0Pqag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044914;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=VmYGTZc+gZLFhZVAJsxyFFQBBPAle3FQKSL1jFdx+UM=;
-	b=vR4DF3jY4jghYzxuntOopNyC30ftFyFEK2Hum98KanQo+qme7x3wPo4ioKzyz6W+EdEc
-	 kACudsj2ucIl47wkQJqKISVWFmYhuFZVFQXmvl/IncJ3qtbstklJ+BAHn4dn4WwxZ7l3N
-	 NFwjmUUyoMpWm7qi1ud7nAK2SpXEaRt/8Ci/jYHlTw+HE2RGKzNiCletG5Um7HK2Jxtp/
-	 CrSshX5yvkh6rclQuIE2YtqdSQeBXm70mLqRaHbeDCf6jOeMnPgtDi8oRQUiphpHLXx3h
-	 CXY+o9ohxHfn6Jj+MqwCzDGmb09ox86IIeSygBBL7Ni/XtteyuvmttRf6ZaBIYOffZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RFEloF42;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796045002;
+	b=iFSo4E/fOHnluxVfUPcje5IJ7tEiVMoizF8OASJsiA2CbqMmUtwRFEoq4evN2BuiJv/z
+	 S+kGmzfZWyPjvgo3bjzuP3qJV7z4b2PDQXBnpVF94Gj1XHjnmojHbMKTqdiAcSJoRyZyR
+	 0CgjhikSgncWFlKWrHzfzV8V2WRuxbNu1TH9k4FgxOHwNZ+JX5chb27h2UnUWKqm4K9/9
+	 IGE7JCjsjXP1B5IcqAC9ZutKZqxRcH0hV3Y0VY+e4DGLjPXL64P7UDYNN0sHv/+8AEO9S
+	 o/uFvJD47jvJp6sweLEjh3x8bSJxfpJa2UsREosK2caA6LM7HL3V2wEPHECIw+Jv2Dg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045002;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=PVWostQf4Xv1xroYBjDqX//uJlyL0jx6X5GHLKTPNe0=;
+	b=Fp/EkBKban37Gm7PsXwUnJKXpCN8DT+QybMjCa1k9CQDIp0mBfBZs33tfmB+r0flT4MV
+	 l2WLTRV5eCJNgPHZgeteT7WD/yiTZp9lO9cvLuoLKRO918KO8dOnjw8F5Odh/B2P5FR63
+	 RwrGt6MtxUSCVDQZv6r2OS94UBSMEaexJ5uydkw/mrlUJCXuaIMiYlj3SwgS06fYhmmtD
+	 WhPgPasnE7xRRdyn7yiVAWY1TiRI9grty/HsWIihZYSrScztZyDSRdC/qEj1qXuN71UUb
+	 eVLI76yfEWHs1ZyZ9nIqk1PjF4yizxSY+lOZR877I8asb+EDhzKphF4B06Dvo+ox/dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fAP9uLqY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC97606A6B3
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:21:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC97606A6B3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5766606A31C;
+	Mon, 30 Nov 2026 13:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5766606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RFEloF42
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796044913;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fAP9uLqY
+Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
+	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D4814205BA8;
+	Mon, 30 Nov 2026 14:23:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796044998;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=VmYGTZc+gZLFhZVAJsxyFFQBBPAle3FQKSL1jFdx+UM=;
-	b=RFEloF42sU7021koji5ZxKWeBNVmxC/5HtTftAyfrKVpF0vXdtY0GlfvHsTMt1Dtg6+QEx
-	5kM7fwPY8xLohEjtKIcZWJs+5fayH/n9txackJEylE0vrITJX3K8Sb1g/ld7HaHifK2zNN
-	Req3jU48DDCet24fAQhlpIXV5pj32W4=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-183-RLY9VfPvOcCUx2ZwbWrLiA-1; Mon,
- 30 Nov 2026 13:21:48 +0000
-X-MC-Unique: RLY9VfPvOcCUx2ZwbWrLiA-1
-X-Mimecast-MFC-AGG-ID: RLY9VfPvOcCUx2ZwbWrLiA_1796044905
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6703918011D0;
-	Mon, 30 Nov 2026 13:21:45 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C6752180197D;
-	Mon, 30 Nov 2026 13:21:38 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev@vger.kernel.org
-Cc: Petr Oros <poros@redhat.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Grzegorz Nitka <grzegorz.nitka@intel.com>,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	Wojciech Drewek <wojciech.drewek@intel.com>,
-	Marcin Szycik <marcin.szycik@linux.intel.com>,
-	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
-	Ivan Vecera <ivecera@redhat.com>,
-	Alice Michael <alice.michael@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Jesse Brandeburg <jbrandeb@kernel.org>,
-	Patryk Holda <patryk.holda@intel.com>,
-	Rinitha S <sx.rinitha@intel.com>,
-	Aaron Ma <aaron.ma@canonical.com>,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v6 4/4] ice: use a VLAN agnostic multicast promisc rule pair for PF VSIs
-Date: Mon, 30 Nov 2026 14:21:06 +0100
-Message-ID: <20261130132107.1177185-5-poros@redhat.com>
-In-Reply-To: <20261130132107.1177185-1-poros@redhat.com>
-References: <20261130132107.1177185-1-poros@redhat.com>
+	bh=PVWostQf4Xv1xroYBjDqX//uJlyL0jx6X5GHLKTPNe0=;
+	b=fAP9uLqYNccmB6HOhO659mLUFBANSp5wXTvhsimr4R4MdwJQc1W15e2eO0EI8nvpzCHrFx
+	thEjp3MZf8tc1/ebsRbVWVhOn4B/UBWjb6CmAaZcr3lKG/8WmJ2IGKV42XTMutpYDvjqee
+	a5AdDNBUmvYaGA+wN3YuOeYCPe0Kd+D1FX5MLWmN1qU4bn7UmNsddwLL4c9zCpHfjwO05e
+	KgrDANiXNlGhaYbTdkxJ2VEHVMWeXj3Q5agrE8Fvsvpy3z8wN47B815PTbXG3fZI4Rb7b6
+	MDKFZq0xCnJnrRqFkdzNpa9qkGbZ+UaCeR+Zl7SZpOJyytykxZQiPaVIpNApNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796044998;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PVWostQf4Xv1xroYBjDqX//uJlyL0jx6X5GHLKTPNe0=;
+	b=Gz6SN4kPks9Ev/oZ5GR4/oowoyzzGdB76eZmPUDf7XBIwj2zYK3s993y39x23vGnp8lvaT
+	3ESENLjaEFRjGRvIpHVQOKUuHtLQ/rIsnn1NrQBpPQFpDOOn2UhY9ammZunZXMOypPrwXD
+	JAO45fz4srsDmy5osKb/CDUVEFDx/SjO1ohBb8aBPbsxG0DVk5kg/9coCH+AoTszhscsK+
+	FxVwuJ2xUiwtEKyfcFxqCneNY17Vd6vfGEQBADCPiLxzOlJsyU/0uzq0h1+2bDomGDLRSY
+	CTo7Uc38T0w8uI1cwBXidioo3jrcKfreO8mxeBbM+gtJyV6fHDdK0kqQm7OIiw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796044998; a=rsa-sha256;
+	cv=none;
+	b=KUAdh1z+wb6yW2d51G/BBx82wx4Kha7pmlYlOtm5C/SfS7yUYK4DkhuqDf2ZM4BA5fcl1w
+	GgBB6DV97wjIP/2ka8D8bPbjjkvWqums0Ey0slqpbWF5naI13BjFb2mEAGeiOXKnN/1rSu
+	FLHv81kaoiEHKe4OywxaVZCcJKWQwQn9yAki65YR4rOVFd3wpncuBng4FVsctcJwBzthfz
+	cTCmnjbc0btXJ7FivZ54J5NDnXxdN2gfiOyLeQvTE7irFGaBe2fIzilNJHTOwCnjWmO4MH
+	opRhe56JCly1m17O2M2ahEVBTZ1sIKHhRoVR5QxALakBkvPaRe4yx9srbiEtxQ==
+Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
+	id C644538056C; Mon, 30 Nov 2026 14:23:18 +0100 (CET)
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+Date: Mon, 30 Nov 2026 14:23:14 +0100
+Subject: [PATCH net-next v2 1/2] net: dsa: realtek: rtl8365mb: default the
+ egress scheduler to WFQ
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,419 +86,192 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-rtl8365mb-ets-strict-v2-1-9639f6f40499@pengutronix.de>
+References: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
+In-Reply-To: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
+To: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Linus Walleij <linusw@kernel.org>, 
+ Luiz Angelo Daros de Luca <luizluca@gmail.com>, 
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
+Cc: =?utf-8?q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, kernel@pengutronix.de, 
+ Oleksij Rempel <o.rempel@pengutronix.de>
+X-Mailer: b4 0.14.2
 
-An allmulticast or promiscuous PF VSI with VLANs is subscribed to
-multicast with an ICE_SW_LKUP_PROMISC_VLAN rule pair for every VID, and
-each rule takes an entry of the switch lookup table (FLU), which has 32K
-entries for all PFs of the device. A port of a vlan_filtering bridge is
-allmulticast, so a wide trunk (vid 2-4094) over several such ports
-overruns the table. Firmware then rejects Add Switch Rules with ENOSPC,
-the trunk of the last port is only partly installed, and the default VSI
-(DFLT) Rx rule fails to install when a port turns promiscuous:
+Set the egress scheduler of every port in use to WFQ (weighted fair
+queuing) with equal weights at setup. WFQ serves all queues of a port
+in turn, so no queue is served before another.
 
-  ice 0000:5c:00.1: Failed to set VSI 14 as the default forwarding
-                    VSI, error -5
-  ice 0000:5c:00.1 ens1f1: Error -5 setting default VSI 14 Rx rule
+The chip resets every queue to strict priority. With strict priority a
+busy higher queue can starve the lower ones.
 
-Subscribe PF VSIs with the VLAN agnostic pair (ICE_SW_LKUP_PROMISC, vid
-0) only. Drop the per-VID handling from ice_vlan_rx_add_vid() and
-ice_vlan_rx_kill_vid(), and stop clearing the multicast rules in
-ice_eswitch_resync_uplink(), whose queued sync now reconciles them. The
-pair matches multicast on every VLAN. VLAN pruning still limits what it
-delivers to the VLANs of the VSI, and with pruning off, as for the DFLT
-holder, it delivers on every VLAN. The subscription now follows
-IFF_PROMISC and IFF_ALLMULTI in one place, so clearing allmulti no
-longer unsubscribes a promiscuous VSI unless another VSI holds the DFLT
-rule, and a failed DFLT install does not remove it. As before this
-patch, nothing retries a failed promisc step on its own. The service
-task skips a VSI that has only ICE_VSI_PROMISC_CHANGED set, so the retry
-comes with the next filter sync that an rx mode change or the end of a
-switchdev session starts. ice_set_promisc() adds the Rx and the Tx rule
-one at a time, so a rule left by an earlier failure does not keep the
-other one from being added.
+By default every frame gets the Best Effort traffic type and uses one
+queue. The scheduler change therefore shows only after apptrust or the
+default 802.1Q priority of a port is configured.
 
-A trusted VF that holds the DFLT rule no longer gets through it the
-multicast on VLANs the PF is not a member of, because the promisc recipe
-has a higher priority than the default one. It keeps what its own
-multicast promisc rules match.
+The next patch lets tc switch a user port to strict priority. No tc
+interface reaches the scheduler of the CPU port, so it stays on WFQ.
 
-The overrun was observed on a machine in real use, and the allmulti
-problem was found by the Sashiko review of v4. The overrun reproduces on
-an E810-C (FW 8.1.1, ICE COMMS package 1.3.55.0) without kernel changes:
+The microchip ksz9477 family driver uses the same default.
 
-  for p in $P0 $P2 $P3; do
-          ip link add br-$p type bridge vlan_filtering 1
-          ip link set br-$p up
-          ip link set $p master br-$p
-          bridge vlan add vid 2-4094 dev $p
-  done
-  ip link set br-$P0 promisc on
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 
-With the per-VID pairs a trunked port took 12292 FLU entries, the third
-bridge vlan add failed part way and the promisc on logged the errors
-above. With this patch a trunked port takes 4104 entries, all three
-trunks fit with 20387 of the 32768 entries free, and the DFLT rule
-installs. The FLU numbers come from a test-only debugfs file that issues
-Get Resource Allocation (AQ 0x0204). Also tested with multicast to
-joined and unjoined groups on member and non-member VLANs, with promisc
-and allmulti changed in every order, with VLANs added and removed while
-allmulticast, with a trusted promiscuous VF, and with the DFLT install
-made to fail by a test-only change. Also tested with a trusted VF in
-allmulticast over its VLANs while the PF was allmulticast, which still
-receives all of its multicast. No kernel selftests cover this.
-
-Fixes: 1273f89578f2 ("ice: Fix broken IFF_ALLMULTI handling")
-Fixes: 43fbca02c2dd ("ice: fix lost multicast packets in promisc mode")
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Signed-off-by: Petr Oros <poros@redhat.com>
 ---
-v6:
-- No code changes. The message says that nothing retries a failed
-  promisc step on its own and what starts the retry (Sashiko review of
-  v5).
-
-v5: https://lore.kernel.org/all/20261127085714.1207361-5-poros@redhat.com/
-v4: https://lore.kernel.org/all/20260708125755.706263-2-poros@redhat.com/
-v3: https://lore.kernel.org/all/20260701133601.2118382-2-poros@redhat.com/
-v2: https://lore.kernel.org/all/20260622113428.2565255-2-poros@redhat.com/
-v1: https://lore.kernel.org/all/89efbea9831175e6f57e9fe8557f7a0e48e050b7.1781786935.git.poros@redhat.com/
+Changes in v2:
+- No changes.
 ---
- drivers/net/ethernet/intel/ice/ice_eswitch.c |   8 -
- drivers/net/ethernet/intel/ice/ice_main.c    | 232 ++++++-------------
- 2 files changed, 77 insertions(+), 163 deletions(-)
+ drivers/net/dsa/realtek/rtl8365mb_main.c |  4 ++
+ drivers/net/dsa/realtek/rtl8365mb_qos.c  | 90 ++++++++++++++++++++++++++++++++
+ drivers/net/dsa/realtek/rtl8365mb_qos.h  |  1 +
+ 3 files changed, 95 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
-index e14fc60b6de3c7..4dd612b1c5ace6 100644
---- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
-+++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
-@@ -20,14 +20,6 @@ static void ice_eswitch_resync_uplink(struct ice_vsi *uplink_vsi)
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+index 6c11c3631eb10f8eebdb8526908534c2256ed12d..a81ef9dfaf970f45a988a1b496c011e0824ba939 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_main.c
++++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+@@ -3199,6 +3199,10 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
+ 	if (ret)
+ 		goto out_teardown_irq;
  
- 	while (test_and_set_bit(ICE_CFG_BUSY, uplink_vsi->state))
- 		usleep_range(1000, 2000);
--
--	/* VLAN changes during the session may have added these */
--	ice_fltr_clear_vlan_vsi_promisc(&pf->hw, uplink_vsi,
--					ICE_MCAST_VLAN_PROMISC_BITS);
--	ice_fltr_clear_vsi_promisc(&pf->hw, uplink_vsi->idx,
--				   ICE_MCAST_PROMISC_BITS, 0);
--	uplink_vsi->current_netdev_flags &= ~IFF_ALLMULTI;
--
- 	clear_bit(ICE_VSI_ESWITCH_UPLINK, uplink_vsi->state);
- 	set_bit(ICE_VSI_PROMISC_CHANGED, uplink_vsi->state);
- 	set_bit(ICE_VSI_UMAC_FLTR_CHANGED, uplink_vsi->state);
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 6d3b823d3f815a..bf0e2a4b0be85f 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -269,21 +269,18 @@ static bool ice_vsi_fltr_changed(struct ice_vsi *vsi)
++	ret = rtl8365mb_qos_sched_init(priv);
++	if (ret)
++		goto out_teardown_irq;
++
+ 	/* Start with all ports blocked, including unused ports */
+ 	dsa_switch_for_each_port(dp, ds) {
+ 		struct rtl8365mb_port *p = &mb->ports[dp->index];
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.c b/drivers/net/dsa/realtek/rtl8365mb_qos.c
+index 5b9e1abe75c8b43b0cb6d07de0fd2ac09353f9d1..25d18cbc6fd1228fb0bf5c535b2a16548d614087 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_qos.c
++++ b/drivers/net/dsa/realtek/rtl8365mb_qos.c
+@@ -90,6 +90,38 @@ static_assert(RTL8365MB_QOS_1Q_REMAP_REG(IEEE_8021Q_MAX_PRIORITIES - 1) <
+ static_assert(RTL8365MB_QOS_DSCP_PRI_REG(DSCP_MAX - 1) <
+ 	      RTL8365MB_QOS_PORT_PRI_REG(0));
+ 
++/* Egress queue ids per port */
++#define RTL8365MB_QOS_SCHED_QIDS			8
++
++/* Egress scheduler queue type: one bit per (port, queue id), two ports per
++ * register
++ */
++#define RTL8365MB_QOS_SCHED_QTYPE_PORTS_PER_REG		2
++#define RTL8365MB_QOS_SCHED_QTYPE_REG(_p) \
++	(0x0302 + (_p) / RTL8365MB_QOS_SCHED_QTYPE_PORTS_PER_REG)
++#define RTL8365MB_QOS_SCHED_QTYPE_BIT(_p, _qid) \
++	(((_p) % RTL8365MB_QOS_SCHED_QTYPE_PORTS_PER_REG) * \
++	 RTL8365MB_QOS_SCHED_QIDS + (_qid))
++
++#define RTL8365MB_QOS_SCHED_QTYPE_STRICT		0
++#define RTL8365MB_QOS_SCHED_QTYPE_WFQ			1
++
++static_assert(RTL8365MB_QOS_SCHED_QIDS *
++	      RTL8365MB_QOS_SCHED_QTYPE_PORTS_PER_REG <=
++	      RTL8365MB_QOS_REG_BITS);
++
++/* WFQ weight of a queue: one whole register per (port, queue id) */
++#define RTL8365MB_QOS_SCHED_WFQ_WEIGHT_REG(_p, _qid) \
++	(0x030c + (_p) * RTL8365MB_QOS_SCHED_QIDS + (_qid))
++
++/* The unit of the WFQ weight is unknown; the driver writes the same weight to
++ * every queue.
++ */
++#define RTL8365MB_QOS_SCHED_WFQ_WEIGHT_DEFAULT		1
++
++static_assert(RTL8365MB_QOS_SCHED_QTYPE_REG(RTL8365MB_QOS_MAX_PORTS - 1) <
++	      RTL8365MB_QOS_SCHED_WFQ_WEIGHT_REG(0, 0));
++
+ /* Priority-decision weight tables. In the driver's model of the decision
+  * hardware, a source ranks by its highest set weight bit (a one-hot rank), not
+  * by numeric magnitude. A weight of zero disables the source.
+@@ -294,6 +326,8 @@ static int rtl8365mb_qos_set_qmap_qid(struct realtek_priv *priv, int qmap,
   */
- static int ice_set_promisc(struct ice_vsi *vsi, u8 promisc_m)
+ #define RTL8365MB_QOS_QID_TOP				7
+ 
++static_assert(RTL8365MB_QOS_QID_TOP < RTL8365MB_QOS_SCHED_QIDS);
++
+ static u8 rtl8365mb_qos_tc_to_qid(unsigned int num_queues, u8 tc)
  {
--	int status;
-+	unsigned long bits = promisc_m;
-+	int status, bit;
- 
- 	if (vsi->type != ICE_VSI_PF)
- 		return 0;
- 
--	if (ice_vsi_has_non_zero_vlans(vsi)) {
--		promisc_m |= (ICE_PROMISC_VLAN_RX | ICE_PROMISC_VLAN_TX);
--		status = ice_fltr_set_vlan_vsi_promisc(&vsi->back->hw, vsi,
--						       promisc_m);
--	} else {
-+	for_each_set_bit(bit, &bits, BITS_PER_BYTE) {
- 		status = ice_fltr_set_vsi_promisc(&vsi->back->hw, vsi->idx,
--						  promisc_m, 0);
-+						  BIT(bit), 0);
-+		if (status && status != -EEXIST)
-+			return status;
- 	}
--	if (status && status != -EEXIST)
--		return status;
- 
- 	netdev_dbg(vsi->netdev, "set promisc filter bits for VSI %i: 0x%x\n",
- 		   vsi->vsi_num, promisc_m);
-@@ -303,20 +300,30 @@ static int ice_clear_promisc(struct ice_vsi *vsi, u8 promisc_m)
- 	if (vsi->type != ICE_VSI_PF)
- 		return 0;
- 
--	if (ice_vsi_has_non_zero_vlans(vsi)) {
--		promisc_m |= (ICE_PROMISC_VLAN_RX | ICE_PROMISC_VLAN_TX);
--		status = ice_fltr_clear_vlan_vsi_promisc(&vsi->back->hw, vsi,
--							 promisc_m);
--	} else {
--		status = ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--						    promisc_m, 0);
--	}
-+	status = ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
-+					    promisc_m, 0);
- 
- 	netdev_dbg(vsi->netdev, "clear promisc filter bits for VSI %i: 0x%x\n",
- 		   vsi->vsi_num, promisc_m);
- 	return status;
+ 	if (num_queues > 1 && tc == num_queues - 1)
+@@ -334,6 +368,62 @@ int rtl8365mb_qos_qmap_init(struct realtek_priv *priv)
+ 	return 0;
  }
  
-+/**
-+ * ice_vsi_wants_mc_promisc - check if the VSI needs the multicast promisc rules
-+ * @vsi: the VSI
-+ *
-+ * Return: true if the VSI needs the multicast promisc rules.
-+ */
-+static bool ice_vsi_wants_mc_promisc(struct ice_vsi *vsi)
++static int rtl8365mb_qos_write_port_sched(struct realtek_priv *priv, int port,
++					  unsigned int num_queues)
 +{
-+	if (vsi->current_netdev_flags & IFF_ALLMULTI)
-+		return true;
-+	if (!(vsi->current_netdev_flags & IFF_PROMISC))
-+		return false;
-+	return ice_is_vsi_dflt_vsi(vsi) ||
-+	       !ice_is_dflt_vsi_in_use(vsi->port_info);
-+}
++	u32 weight = RTL8365MB_QOS_SCHED_WFQ_WEIGHT_DEFAULT;
++	unsigned int tc;
++	u32 qtype;
++	int ret;
++	u32 reg;
 +
- /**
-  * ice_vsi_sync_fltr - Update the VSI filter list to the HW
-  * @vsi: ptr to the VSI
-@@ -332,6 +339,8 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
- 	struct ice_pf *pf = vsi->back;
- 	struct ice_hw *hw = &pf->hw;
- 	u32 changed_flags = 0;
-+	bool dflt_err = false;
-+	bool promisc_changed;
- 	int err;
- 
- 	if (!vsi->netdev)
-@@ -399,91 +408,65 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
- 		goto exit;
- 
- 	/* check for changes in promiscuous modes */
--	if (changed_flags & IFF_ALLMULTI) {
--		if (vsi->current_netdev_flags & IFF_ALLMULTI) {
--			err = ice_set_promisc(vsi, ICE_MCAST_PROMISC_BITS);
--			if (err) {
--				vsi->current_netdev_flags &= ~IFF_ALLMULTI;
--				goto out_promisc;
--			}
--		} else {
--			/* !(vsi->current_netdev_flags & IFF_ALLMULTI) */
--			err = ice_clear_promisc(vsi, ICE_MCAST_PROMISC_BITS);
--			if (err) {
--				vsi->current_netdev_flags |= IFF_ALLMULTI;
--				goto out_promisc;
--			}
--		}
--	}
--
--	if (((changed_flags & IFF_PROMISC) || promisc_forced_on) ||
--	    test_bit(ICE_VSI_PROMISC_CHANGED, vsi->state)) {
--		clear_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
--		if (vsi->current_netdev_flags & IFF_PROMISC) {
--			/* Apply Rx filter rule to get traffic from wire */
--			if (!ice_is_dflt_vsi_in_use(vsi->port_info)) {
--				err = ice_set_dflt_vsi(vsi);
--				if (err && err != -EEXIST) {
--					netdev_err(netdev, "Error %d setting default VSI %i Rx rule\n",
--						   err, vsi->vsi_num);
--					vsi->current_netdev_flags &=
--						~IFF_PROMISC;
--					goto out_promisc;
--				}
-+	promisc_changed = test_and_clear_bit(ICE_VSI_PROMISC_CHANGED,
-+					     vsi->state);
-+	if ((changed_flags & IFF_PROMISC) || promisc_forced_on)
-+		promisc_changed = true;
++	if (!num_queues || num_queues > RTL8365MB_QOS_SCHED_QIDS)
++		return -EINVAL;
 +
-+	if (promisc_changed && (vsi->current_netdev_flags & IFF_PROMISC)) {
-+		/* Apply Rx filter rule to get traffic from wire */
-+		if (!ice_is_dflt_vsi_in_use(vsi->port_info)) {
-+			err = ice_set_dflt_vsi(vsi);
-+			if (err && err != -EEXIST) {
-+				netdev_err(netdev, "Error %d setting default VSI %i Rx rule\n",
-+					   err, vsi->vsi_num);
-+				vsi->current_netdev_flags &= ~IFF_PROMISC;
-+				set_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
-+				dflt_err = true;
-+			} else {
- 				err = 0;
- 				vlan_ops->dis_rx_filtering(vsi);
--
--				/* promiscuous mode implies allmulticast so
--				 * that VSIs that are in promiscuous mode are
--				 * subscribed to multicast packets coming to
--				 * the port
--				 */
--				err = ice_set_promisc(vsi,
--						      ICE_MCAST_PROMISC_BITS);
--				if (err)
--					goto out_promisc;
--			} else if (ice_is_vsi_dflt_vsi(vsi)) {
--				/* still the default VSI, so subscribe it */
--				err = ice_set_promisc(vsi,
--						      ICE_MCAST_PROMISC_BITS);
--				if (err)
--					goto out_promisc;
- 			}
--		} else {
--			/* Clear Rx filter to remove traffic from wire */
--			if (ice_is_vsi_dflt_vsi(vsi)) {
--				err = ice_clear_dflt_vsi(vsi);
--				if (err) {
--					netdev_err(netdev, "Error %d clearing default VSI %i Rx rule\n",
--						   err, vsi->vsi_num);
--					vsi->current_netdev_flags |=
--						IFF_PROMISC;
--					goto out_promisc;
--				}
-+		}
-+	} else if (promisc_changed) {
-+		/* Clear Rx filter to remove traffic from wire */
-+		if (ice_is_vsi_dflt_vsi(vsi)) {
-+			err = ice_clear_dflt_vsi(vsi);
-+			if (err) {
-+				netdev_err(netdev, "Error %d clearing default VSI %i Rx rule\n",
-+					   err, vsi->vsi_num);
-+				vsi->current_netdev_flags |= IFF_PROMISC;
-+				set_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
- 			}
-+		}
- 
--			/* pruning can be off even without our DFLT rule */
--			if (vsi->netdev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
--				vlan_ops->ena_rx_filtering(vsi);
--
--			/* disable allmulti here, but only if allmulti is not
--			 * still enabled for the netdev
--			 */
--			if (!(vsi->current_netdev_flags & IFF_ALLMULTI)) {
--				err = ice_clear_promisc(vsi,
--							ICE_MCAST_PROMISC_BITS);
--				if (err) {
--					netdev_err(netdev, "Error %d clearing multicast promiscuous on VSI %i\n",
--						   err, vsi->vsi_num);
--				}
--			}
-+		/* pruning can be off even without our DFLT rule */
-+		if (!(vsi->current_netdev_flags & IFF_PROMISC) &&
-+		    vsi->netdev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
-+			vlan_ops->ena_rx_filtering(vsi);
++	reg = RTL8365MB_QOS_SCHED_QTYPE_REG(port);
++	qtype = RTL8365MB_QOS_SCHED_QTYPE_WFQ;
++
++	/* Program the queue ids that the traffic-type-to-queue map uses */
++	for (tc = 0; tc < num_queues; tc++) {
++		u32 mask;
++		u32 wreg;
++		u8 qid;
++
++		qid = rtl8365mb_qos_tc_to_qid(num_queues, tc);
++		mask = BIT(RTL8365MB_QOS_SCHED_QTYPE_BIT(port, qid));
++		wreg = RTL8365MB_QOS_SCHED_WFQ_WEIGHT_REG(port, qid);
++
++		ret = regmap_write(priv->map, wreg, weight);
++		if (ret)
++			return ret;
++
++		ret = rtl8365mb_qos_regmap_update_field(priv, reg, mask, qtype);
++		if (ret)
++			return ret;
 +	}
 +
-+	/* promiscuous mode implies allmulticast */
-+	if (promisc_changed || (changed_flags & IFF_ALLMULTI)) {
-+		int mc_err = 0;
++	return 0;
++}
 +
-+		/* a failed DFLT install leaves the netdev promiscuous */
-+		if (ice_vsi_wants_mc_promisc(vsi))
-+			mc_err = ice_set_promisc(vsi, ICE_MCAST_PROMISC_BITS);
-+		else if (!dflt_err)
-+			mc_err = ice_clear_promisc(vsi, ICE_MCAST_PROMISC_BITS);
-+		if (mc_err) {
-+			netdev_err(netdev, "Error %d syncing multicast promiscuous on VSI %i\n",
-+				   mc_err, vsi->vsi_num);
-+			/* retried by the next sync, with the allmulti change */
-+			vsi->current_netdev_flags ^=
-+				changed_flags & IFF_ALLMULTI;
-+			set_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
-+			if (!err)
-+				err = mc_err;
- 		}
- 	}
- 	goto exit;
--
--out_promisc:
--	set_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
--	goto exit;
- out:
- 	/* if something went wrong then set the changed flag so we try again */
- 	set_bit(ICE_VSI_UMAC_FLTR_CHANGED, vsi->state);
-@@ -3686,17 +3669,6 @@ int ice_vlan_rx_add_vid(struct net_device *netdev, __be16 proto, u16 vid)
- 	while (test_and_set_bit(ICE_CFG_BUSY, vsi->state))
- 		usleep_range(1000, 2000);
++/* The chip resets every queue to strict priority. Put the ports in use on
++ * WFQ with equal weights.
++ */
++int rtl8365mb_qos_sched_init(struct realtek_priv *priv)
++{
++	unsigned int nq = priv->ds.num_tx_queues;
++	struct dsa_port *dp;
++	int ret;
++
++	/* Unused ports carry no traffic; their scheduler is left alone */
++	dsa_switch_for_each_available_port(dp, &priv->ds) {
++		ret = rtl8365mb_qos_write_port_sched(priv, dp->index, nq);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
+ static int rtl8365mb_qos_set_pridec(struct realtek_priv *priv, int table,
+ 				    int src, u8 weight)
+ {
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.h b/drivers/net/dsa/realtek/rtl8365mb_qos.h
+index 9602807f7db5b9c5bf0202612e4cd77b85079cb7..1daeee16e47294dead49b0843a863991de9731cd 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_qos.h
++++ b/drivers/net/dsa/realtek/rtl8365mb_qos.h
+@@ -19,6 +19,7 @@ struct realtek_priv;
  
--	/* Add multicast promisc rule for the VLAN ID to be added if
--	 * all-multicast is currently enabled.
--	 */
--	if (vsi->current_netdev_flags & IFF_ALLMULTI) {
--		ret = ice_fltr_set_vsi_promisc(&vsi->back->hw, vsi->idx,
--					       ICE_MCAST_VLAN_PROMISC_BITS,
--					       vid);
--		if (ret && ret != -EEXIST)
--			goto finish;
--	}
--
- 	vlan_ops = ice_get_compat_vsi_vlan_ops(vsi);
- 
- 	/* Add a switch rule for this VLAN ID so its corresponding VLAN tagged
-@@ -3704,22 +3676,7 @@ int ice_vlan_rx_add_vid(struct net_device *netdev, __be16 proto, u16 vid)
- 	 */
- 	vlan = ICE_VLAN(be16_to_cpu(proto), vid, 0);
- 	ret = vlan_ops->add_vlan(vsi, &vlan);
--	if (ret)
--		goto finish;
--
--	/* If all-multicast is currently enabled and this VLAN ID is only one
--	 * besides VLAN-0 we have to update look-up type of multicast promisc
--	 * rule for VLAN-0 from ICE_SW_LKUP_PROMISC to ICE_SW_LKUP_PROMISC_VLAN.
--	 */
--	if ((vsi->current_netdev_flags & IFF_ALLMULTI) &&
--	    ice_vsi_num_non_zero_vlans(vsi) == 1) {
--		ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--					   ICE_MCAST_PROMISC_BITS, 0);
--		ice_fltr_set_vsi_promisc(&vsi->back->hw, vsi->idx,
--					 ICE_MCAST_VLAN_PROMISC_BITS, 0);
--	}
- 
--finish:
- 	clear_bit(ICE_CFG_BUSY, vsi->state);
- 
- 	return ret;
-@@ -3748,46 +3705,11 @@ int ice_vlan_rx_kill_vid(struct net_device *netdev, __be16 proto, u16 vid)
- 	while (test_and_set_bit(ICE_CFG_BUSY, vsi->state))
- 		usleep_range(1000, 2000);
- 
--	ret = ice_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--				    ICE_MCAST_VLAN_PROMISC_BITS, vid);
--	if (ret) {
--		netdev_err(netdev, "Error clearing multicast promiscuous mode on VSI %i\n",
--			   vsi->vsi_num);
--		vsi->current_netdev_flags |= IFF_ALLMULTI;
--	}
--
- 	vlan_ops = ice_get_compat_vsi_vlan_ops(vsi);
- 
--	/* Make sure VLAN delete is successful before updating VLAN
--	 * information
--	 */
- 	vlan = ICE_VLAN(be16_to_cpu(proto), vid, 0);
- 	ret = vlan_ops->del_vlan(vsi, &vlan);
--	if (ret)
--		goto finish;
--
--	/* Remove multicast promisc rule for the removed VLAN ID if
--	 * all-multicast is enabled.
--	 */
--	if (vsi->current_netdev_flags & IFF_ALLMULTI)
--		ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--					   ICE_MCAST_VLAN_PROMISC_BITS, vid);
--
--	if (!ice_vsi_has_non_zero_vlans(vsi)) {
--		/* Update look-up type of multicast promisc rule for VLAN 0
--		 * from ICE_SW_LKUP_PROMISC_VLAN to ICE_SW_LKUP_PROMISC when
--		 * all-multicast is enabled and VLAN 0 is the only VLAN rule.
--		 */
--		if (vsi->current_netdev_flags & IFF_ALLMULTI) {
--			ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--						   ICE_MCAST_VLAN_PROMISC_BITS,
--						   0);
--			ice_fltr_set_vsi_promisc(&vsi->back->hw, vsi->idx,
--						 ICE_MCAST_PROMISC_BITS, 0);
--		}
--	}
- 
--finish:
- 	clear_bit(ICE_CFG_BUSY, vsi->state);
- 
- 	return ret;
+ int rtl8365mb_qos_pridec_init(struct realtek_priv *priv);
+ int rtl8365mb_qos_qmap_init(struct realtek_priv *priv);
++int rtl8365mb_qos_sched_init(struct realtek_priv *priv);
+ int rtl8365mb_qos_get_port_prio(struct realtek_priv *priv, int port);
+ int rtl8365mb_qos_set_port_prio(struct realtek_priv *priv, int port, u8 iprio,
+ 				u8 untag_pcp);
+
 -- 
-2.56.1
+2.47.3
 
