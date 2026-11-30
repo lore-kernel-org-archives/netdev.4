@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059343;
-	b=G9fPRkDOCN6EoJMeswFdUJX5BSEHX8rASS581HqKh3gAztYcAa4vcutGS36Zidp+iCcH
-	 ksrZHZRyp94w4Qb+bzEh0dSZuVj5EoO0fH7V/XSxfG1v4FMEwXAO6nfRi7lRkO60C2xob
-	 7qyteMY7j+7fPsLxYk0CPO55t1NIwF0Z94LLrlD4T/dJ0yB1LkPGSdEn0CGjFDk0Rv+N+
-	 DBJtkJLl6zmc3Un2B7krmfyPOdwE1obi3sALn9MMwf31PmxlE7bUSv9FjJbVEbSvnl5U8
-	 c8necuNNt5+BrMRzARomdU3kRo9rB+wiwP0fiUWHAFdMsP3UN3sGg0zdMP39IbGBxvA==
+	t=1796059432;
+	b=WPAaNUvymPZbb5twRpdF+iYfbRA93IyZivKDR4UYbuAv5a6nSdZz6wON7q2JyG7feJdN
+	 zJ9iqg1foQ0OUrKQQ9BL0YYKqqJjuVIbWBM/VO4L+CWSHrbuXc2IrdDiyLxyhnXqSy+3I
+	 hxRQlyNd22ddyFFTNa/BUla46Wf2Px15pNxt3DwbaskV8HZj3AFT2jn1YVSA7rnBP4sKQ
+	 tCvvRbbTN3/iAvKxYsJvwmMDSGnHRW9z0ZOXaTpn0o9azIJYpI/BZkSbbOrDbEEIUJ8Ev
+	 7c1CMM4tR/lsdt6cxx4FYJG3qJ401xzoPtknB6wkoKctqZAwDqvvPVwwomHFJ+q2JnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059432;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=b+SOk29iP/aRestSPJUi7YUG+85lA0MjUrFfbdVp/ns=;
-	b=iieJjr59R8BBn86t45f/6a5kTIp0NaSIW1ddKMY7wumaPJT/wJ56l2H4lGYe2j5rvoa1
-	 5Jw0FMGLxzheo40izF19uRIB4vpRmkUFJT4pbb416mjutvbZ2zBfJbvTEjFTCAFiw7UQ/
-	 GJljiV5HfeEkDkvgvqw9MmYzsq5YFWHQ+IafQOaxmZGdccdCjvSc/o1IOWalsC9e/6Md9
-	 G1tne1olyXHv3atNJovVZvk71L4uPxciggnjdIKezuCttT3vY1iM7e8DTkOQo//m/DAVh
-	 uSjpnpYZtNji15K4Fbx+C5bcNUGqAC2clbbpkPHE9zZjMvG427R8QPLRrPT1CE4bT+w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZD6+gbxY9TQkGJSOwILG6XqpdnAHGlKFQEatC9aWPDs=;
+	b=zgBIE08Spz51mFxCTczYlgqZqdp7/cUcvuMlDkUnTh6Ffg6/ZrZ90ZsE4vaMT/ngaRIW
+	 ecE/n5Pjt6QuNiZiTag7vS2DGh5jAM1PeloZMC4RfgCQPz4MTvwOfy5ZCJHQJvzEKxqoZ
+	 4Uqg15ooirrB4NfhFCkG75XBsc15lI7s07bTpXQH60cHXXncwrwUtbzPJ9ITKYbv9sBYe
+	 3utjIpu4XeaW8zK5+MU48PapoI+GqLHlvuo0BE0MIXMpAbQ3JL5Xi3xevdVQQmklF4KZQ
+	 eYjJu6pkPSaNBWbaRGF+xmxz2qtpTlsdCeevTYHFqO8VAov9WQ62ejgiSdF/zKDbHYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gvraGtva;
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	dmarc=pass header.from=networkplumber.org;
+	spf=pass smtp.mailfrom=networkplumber.org;
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aay79G8T;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E3A60A2635
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:22:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E3A60A2635
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D81A606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D81A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gvraGtva
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94965745d92so1055814385a.2
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:22:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aay79G8T
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so1328664a91.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:23:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796059342; x=1796664142; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b+SOk29iP/aRestSPJUi7YUG+85lA0MjUrFfbdVp/ns=;
-        b=gvraGtva6WHlQkk+s16jQaTX4yeYIvoG2L/R8RarCRSjNFTbMpUph2121Q6hqXxpUC
-         ZD7NuQiOBiGaD13IRfOC9+WN1yngEUKZ9CECg3GN1UUibqA3H0bI8PD6FF9nsP0Plvq7
-         wEYJ//r5wshtsFO+3u0q401pjtE3U72la1S1sVccgU/bUi75sIzKkP0iEPof8nYrvIbF
-         ZJcRwPcr3tw8EVT95JURHi6EnZJ5DUURt32cDJFmCbuYVb7Xhl/0etA+t80kayzcRNE0
-         P7lZTYr7qLSqbv/UPk5uZdewOmEPpSqtdcckqougCUyPiXO9iWxGEUPPZ5AKzwm/Y5IK
-         /0sg==
+        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796059432; x=1796664232; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZD6+gbxY9TQkGJSOwILG6XqpdnAHGlKFQEatC9aWPDs=;
+        b=aay79G8T1H7oqI9pqBr1lJuCa4OrFCR4SsisKwALkpIc3kaIJXQ+t8SxOT67y+dROE
+         pI54JhtYR9xOYOtv6BckDcZ4QDynlcwotbrEt4171zit/v8+YhZV3BI87/KZ18mRLs+n
+         gV8dzDNOb1L3Ss1p+dsbxsnRmm9XJCvbn2+EB5fVY1ASTFBiix/MFCYDbo8CJOab77ky
+         xNQdHOMGMo0FaMw6bT8a01WaZ1eCdO7i9saOplE4vfdXZOCJBkvm1CB5ntUDpQ/eXpJo
+         618DBcWtuX3OTV5bFmIP3aVdfnJORUBmvkyY3hLrB0+Q4SzmkyY3ZsF/w66Bw5o6bAjp
+         3AXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796059342; x=1796664142;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b+SOk29iP/aRestSPJUi7YUG+85lA0MjUrFfbdVp/ns=;
-        b=df+O3HSnsrcyJfXyrmRA3pchrvgSKEhDCzg4IT4qrd16plS3FH5CjAAUzRdLfbTMvX
-         X/Cu4d7/SraniguVDQV8R8xaCRKtOiM0mgaldxST25DeS66FVz59VShjRVHPR7aVb2nq
-         CESYbEbaArPF+IculHQ07V4rN/vP5sAihuhrNhCknaq8dwOnFjI2rXnz1ANXyAw9y55J
-         vOFzqdFSyEV+Tn8ha+KCoho446YrxTJqsmzcbhmq89LRvZBt0xtuHE2jV/PstyJgSiH4
-         0YCcRzcSHAFPsh5u2Arba/M8RxrTmAiosmAVB+Kka2te9QPezyiCaUJdDVuTHnOX9u9q
-         a4xw==
-X-Forwarded-Encrypted: i=1; AL+hErHVZ5vvaLXseauaJhGrScNHf418IrIg1G9nd/WiCKtLoWCBp1ORYmNJJOoJ3VCaq/ISMCZKVIE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+KAEYIK/OvcpphX+8Ofad0/ZBtzc683Dlb1qttXg5B5ng75NIx
-	7VayWXDC47llR4gUYbAKkT2qwnQe5SNSAr0tyQu+jhfOlJB07p6r+X5NqtKaH7VssOk=
-X-Gm-Gg: AZFdTZcsNN9wYq3wAsv8XRnZzIgg64jssEgqzTEucfLI9pWUDwUYgqb/oC8vvQ0ypUu
-	4k8ZCvqLo7SJ0XOsHz0zwxnY00YLFVZDKvpPChQwLAnqgp6ehbCl+gt4OlZIoI9cLmFnJXJggCZ
-	Mi0FLZO0Fk9M8fynYBhP25snmeeBiRawxWq4WfANTABLU/DfIe7VQyZDX/RenXB1Aay2Fkl+8f0
-	mAC/C3qKykjZOCVM3Ek7ZWEbxGCYDiB15vRIvlOyBQpiBl1iTr+4WoISz6iCsezxXOLtn6bVwx6
-	D0eB01BkRQmqUtf0AxOT8lON+GPdf/PAEnHURUOmO54AMpv3c8CeVRmGFuZh0f13ACt7c3lsm/A
-	o5UyDTTwRAvGOHh3uto+hoF0zeJLtWBYiIxePHFiEBCqcoKnzaNKJxQ+pzRCsuQHWePOfatn7vF
-	EZvag4Sb5BPAqzZgVnaXjZkvGYKSd9HmbKb3+eaDhDHEmJdO0n6shIekdyMXpz7NmcfYNyeOIOp
-	Ke/bFNwL9jjP+IoKzDfe08ZtDzQovqjDZZh6ei70LR8CzDvud+41ay1fJarZW7YCRgo0I2eCEpl
-	1DCxMrspPfylgNXq8ku4Zw9+WFb6UmgpHKT3ccTySrsr+8rAg1itkeHqr25/QbUAGDBUwJyF95/
-	hOQ==
-X-Received: by 2002:a05:620a:40c2:b0:949:5db7:b32a with SMTP id af79cd13be357-949ba9be85fmr6140842685a.43.1796059340863;
-        Mon, 30 Nov 2026 09:22:20 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:c430:30ff:570a:a90e])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb031601sm2587695485a.6.2026.11.30.09.22.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 09:22:20 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	tipc-discussion@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Jon Maloy <jmaloy@redhat.com>
-Subject: Re: [PATCH net] tipc: don't set SYN on multicast from connection-oriented sockets
-Date: Mon, 30 Nov 2026 12:22:19 -0500
-Message-ID: <20261130172219.69694-1-bugs@stellman-greene.com>
+        d=1e100.net; s=20260707; t=1796059432; x=1796664232;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZD6+gbxY9TQkGJSOwILG6XqpdnAHGlKFQEatC9aWPDs=;
+        b=r4K3ne/WL1BfBNW3dPbaXsAE50A0pfjgxn0oWnpoxBcTZRPEuhUFHDNVz7MkHc97CO
+         2GZVmemUIfdhAfp2hxEbg8ScdZcksBHb+F1qzopGazFymLRdQp/8TVKZCY/XhVdWN5Yw
+         V/baYzOci5ux37OgXEY4XeGjPNILUBzmDHVufEi1uqZuVSCkOPsWfvimOlVjiNeVwTAS
+         +KdOjI1LtZBfGMji3oUlMUXrizcK8A9p5Kr7oAzywHACVQdXc3gjfTtia4GAw/3I+w5f
+         nop/NvgRGlf570GwRtuqiIyWoSUVJT8j1M8df+JJEii2+G11cq2T9lIa/piRUG6N3Jju
+         7gsw==
+X-Gm-Message-State: APuU4Z++BvLEnTt5/0Ni4Jz0BSqAEhj86Y3fTLCAqd3/av4Qimha/8ji
+	2vxdQ5WSY3JXXwD04Awn6Sp0GiMXKpHVOszgNupUug6Mmfn70rAmXzLecJTLL3tCMTTkKZtb6Wy
+	EAHNyxwE=
+X-Gm-Gg: AZFdTZdERY8609jLCFwWZV8JosqwpyruwlZNpI29aVPvAu37rH1J3Q3M5idbDGvvaqw
+	Il4lUCcfIM+DyCukDjnSKFrYoUU4oU3LhQIaEu1C/bBV1nH0rSw8qpGOMn6R3xBsxREwKdhjk8O
+	5JNyPfRjT1Sn8bTP7NKL8YLZ+W42DRmGIirxy1/ooP4BTQpEIqhpm7VUIZdOst1Ywdpy1TjuAkb
+	Ep7hDGTNCk+ONS+NBviDOXD11wRIaS5ayJ+iZ1Vl4VRv33ZI42TO1Wrdt9uNZUIdRoscn0gl3q4
+	FIHCyyNtWcYBJQEg+xDS2OvfxjSToy2c2twpyEu40Upi7SzCe2XR92HalvetWX3dJ6IB/Eyw1OV
+	BhvWUMbCRJSU1SroXv2MTj1BdwmnxH7IPzW+usGPQB2FLeOzIk5E0nXIlgx93wBxjvD5AFdu4pP
+	do7l5K1P50NPiyoetpLhugPlHQQMN37YWDWIF2n9U9rsYxEPMvVLTlcavrG8Q1ayJr0VyBnERfO
+	8R1DA63C3zUiI2YLEXlBzzpK8lPbF+NbIF5iAdRDs1s0ry9Pq2QsCjid0nLJQnsTL5J2cHWEQA/
+	VV1T9wH06Hx3FCQDxoJ8m0KhBNYzJhgLjFIP2Z0IP2iCv3ZFri5BkHij5QbI4m3Rju+8
+X-Received: by 2002:a17:90b:5350:b0:3b0:a3eb:75a0 with SMTP id 98e67ed59e1d1-3b41c8fe153mr32054152a91.23.1796059431711;
+        Mon, 30 Nov 2026 09:23:51 -0800 (PST)
+Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm54295494a91.13.2026.11.30.09.23.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:23:51 -0800 (PST)
+From: Stephen Hemminger <stephen@networkplumber.org>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	jhs@mojatatu.com,
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 1/2] configure: drop leftovers from removed iptables/xtables support
+Date: Mon, 30 Nov 2026 09:23:48 -0800
+Message-ID: <20261130172349.209692-1-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <AM7P189MB11375DA66F9F1585FC19B774C64E2@AM7P189MB1137.EURP189.PROD.OUTLOOK.COM>
-References: <20261129144901.90934-1-bugs@stellman-greene.com> <AM7P189MB11375DA66F9F1585FC19B774C64E2@AM7P189MB1137.EURP189.PROD.OUTLOOK.COM>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,42 +96,243 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 04:01:57PM +0000, Tung Quang Nguyen wrote:
-> I do not understand above writing.
-> Can you demonstrate by using current code (what functions, what lines) ?
+Commit 45dc10463dd5 ("remove support for iptables action") deleted
+tc/m_ipt.c and tc/m_xt.c, but left a trail of build glue behind.
 
-Sure, this is on net-next f89726ffabef. A SEQPACKET or STREAM socket
-that isn't connected sends through __tipc_sendmsg() (for STREAM, via
-tipc_sendstream()). For a connection-oriented socket, __tipc_sendmsg()
-sets SYN in the socket's header at net/tipc/socket.c:1463,
-msg_set_syn(hdr, 1), before it looks at the address type. For a
-TIPC_SERVICE_RANGE destination it then calls tipc_sendmcast(), so the
-multicast goes out with SYN set. A range send doesn't connect the
-socket, so every later range send from it sets SYN again.
+ - check_xt_old() and check_xt_old_internal_h() probed for xtables
+   from before iptables 1.4.5 (2009). Nothing has consumed the
+   resulting TC_CONFIG_XT_OLD and TC_CONFIG_XT_OLD_H symbols since
+   that commit, so both tests only slowed configure down.
+ - include/xt-internal.h was the private header those tests looked
+   for. No source file includes it anymore.
+ - $IPTC and $IPTL in check_xt() are never assigned; they expanded to
+   nothing on every build.
+ - tc/Makefile still had rules to build m_xt.so and m_xt_old.so from
+   sources that no longer exist, plus install logic symlinking
+   m_ipt.so at whichever of them it found.
 
-On the receiving node, tipc_sk_filter_rcv() hands the message to
-tipc_mcast_filter_msg(), which puts a SYN message it can't match to a
-sync message on mc_method.deferredq instead of the receive queue. In
-my test the first range send from each socket got through, because
-tipc_mcast_xmit() also sent a sync message (tipc_mcast_send_sync())
-when it chose the multicast method. The second one had no matching
-sync message and never reached the receiver.
+Also refresh the check_xt() comment: check_xtables() already gates on
+the pkg-config module being present, so the stale version reference is
+just noise.
 
-> Can you demonstrate by using current code (what functions, what lines) ?
+No change to the generated config.mk.
 
-The patch changes that one line to
-msg_set_syn(hdr, atype != TIPC_SERVICE_RANGE), so a range send no
-longer sets SYN. TIPC_SERVICE_ADDR and TIPC_SOCKET_ADDR destinations
-still set it, so connection setup doesn't change.
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+---
+ configure             | 74 ++-----------------------------------------
+ include/xt-internal.h | 67 ---------------------------------------
+ tc/Makefile           | 13 --------
+ 3 files changed, 2 insertions(+), 152 deletions(-)
+ delete mode 100644 include/xt-internal.h
 
-> Please show me what KASAN reported ?
+diff --git a/configure b/configure
+index 4e68dd44..d81a6a81 100755
+--- a/configure
++++ b/configure
+@@ -35,7 +35,7 @@ check_xtables()
+ 
+ check_xt()
+ {
+-    #check if we have xtables from iptables >= 1.4.5.
++    #check that the xtables library is usable
+     cat >$TMPDIR/ipttest.c <<EOF
+ #include <xtables.h>
+ #include <linux/netfilter.h>
+@@ -55,7 +55,7 @@ int main(int argc, char **argv)
+ }
+ EOF
+ 
+-    if $CC -I$INCLUDE $IPTC -o $TMPDIR/ipttest $TMPDIR/ipttest.c $IPTL \
++    if $CC -I$INCLUDE -o $TMPDIR/ipttest $TMPDIR/ipttest.c \
+ 	$(${PKG_CONFIG} xtables --cflags --libs) -ldl >/dev/null 2>&1; then
+ 	echo "TC_CONFIG_XT:=y" >>$CONFIG
+ 	echo "using xtables"
+@@ -63,74 +63,6 @@ EOF
+     rm -f $TMPDIR/ipttest.c $TMPDIR/ipttest
+ }
+ 
+-check_xt_old()
+-{
+-    # bail if previous XT checks has already succeeded.
+-    grep -q TC_CONFIG_XT $CONFIG && return
+-
+-    #check if we don't need our internal header ..
+-    cat >$TMPDIR/ipttest.c <<EOF
+-#include <xtables.h>
+-char *lib_dir;
+-unsigned int global_option_offset = 0;
+-const char *program_version = XTABLES_VERSION;
+-const char *program_name = "tc-ipt";
+-struct afinfo afinfo = {
+-	.libprefix      = "libxt_",
+-};
+-
+-void exit_error(enum exittype status, const char *msg, ...)
+-{
+-}
+-
+-int main(int argc, char **argv) {
+-
+-	return 0;
+-}
+-
+-EOF
+-
+-    if $CC -I$INCLUDE $IPTC -o $TMPDIR/ipttest $TMPDIR/ipttest.c $IPTL -ldl >/dev/null 2>&1; then
+-	echo "TC_CONFIG_XT_OLD:=y" >>$CONFIG
+-	echo "using old xtables (no need for xt-internal.h)"
+-    fi
+-    rm -f $TMPDIR/ipttest.c $TMPDIR/ipttest
+-}
+-
+-check_xt_old_internal_h()
+-{
+-    # bail if previous XT checks has already succeeded.
+-    grep -q TC_CONFIG_XT $CONFIG && return
+-
+-    #check if we need our own internal.h
+-    cat >$TMPDIR/ipttest.c <<EOF
+-#include <xtables.h>
+-#include "xt-internal.h"
+-char *lib_dir;
+-unsigned int global_option_offset = 0;
+-const char *program_version = XTABLES_VERSION;
+-const char *program_name = "tc-ipt";
+-struct afinfo afinfo = {
+-	.libprefix      = "libxt_",
+-};
+-
+-void exit_error(enum exittype status, const char *msg, ...)
+-{
+-}
+-
+-int main(int argc, char **argv) {
+-
+-	return 0;
+-}
+-
+-EOF
+-	if $CC -I$INCLUDE $IPTC -o $TMPDIR/ipttest $TMPDIR/ipttest.c $IPTL -ldl >/dev/null 2>&1; then
+-	    echo "using old xtables with xt-internal.h"
+-	    echo "TC_CONFIG_XT_OLD_H:=y" >>$CONFIG
+-	fi
+-	rm -f $TMPDIR/ipttest.c $TMPDIR/ipttest
+-}
+-
+ check_lib_dir()
+ {
+ 	LIBDIR=$(echo $LIBDIR | sed "s|\${prefix}|$PREFIX|")
+@@ -501,8 +433,6 @@ check_xtables
+ if ! grep -q TC_CONFIG_NO_XT $CONFIG; then
+ 	echo -n " IPT	"
+ 	check_xt
+-	check_xt_old
+-	check_xt_old_internal_h
+ 
+ 	echo -n " IPSET  "
+ 	check_ipset
+diff --git a/include/xt-internal.h b/include/xt-internal.h
+deleted file mode 100644
+index 07216140..00000000
+--- a/include/xt-internal.h
++++ /dev/null
+@@ -1,67 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-#ifndef _XTABLES_INTERNAL_H
+-#define _XTABLES_INTERNAL_H 1
+-
+-#ifndef XT_LIB_DIR
+-#	define XT_LIB_DIR "/lib/xtables"
+-#endif
+-
+-/* protocol family dependent information */
+-struct afinfo {
+-	/* protocol family */
+-	int family;
+-
+-	/* prefix of library name (ex "libipt_" */
+-	char *libprefix;
+-
+-	/* used by setsockopt (ex IPPROTO_IP */
+-	int ipproto;
+-
+-	/* kernel module (ex "ip_tables" */
+-	char *kmod;
+-
+-	/* optname to check revision support of match */
+-	int so_rev_match;
+-
+-	/* optname to check revision support of match */
+-	int so_rev_target;
+-};
+-
+-enum xt_tryload {
+-	DONT_LOAD,
+-	DURING_LOAD,
+-	TRY_LOAD,
+-	LOAD_MUST_SUCCEED
+-};
+-
+-struct xtables_rule_match {
+-	struct xtables_rule_match *next;
+-	struct xtables_match *match;
+-	/* Multiple matches of the same type: the ones before
+-	   the current one are completed from parsing point of view */
+-	unsigned int completed;
+-};
+-
+-extern char *lib_dir;
+-
+-extern void *fw_calloc(size_t count, size_t size);
+-extern void *fw_malloc(size_t size);
+-
+-extern const char *modprobe_program;
+-extern int xtables_insmod(const char *modname, const char *modprobe, int quiet);
+-extern int load_xtables_ko(const char *modprobe, int quiet);
+-
+-/* This is decleared in ip[6]tables.c */
+-extern struct afinfo afinfo;
+-
+-/* Keeping track of external matches and targets: linked lists.  */
+-extern struct xtables_match *xtables_matches;
+-extern struct xtables_target *xtables_targets;
+-
+-extern struct xtables_match *find_match(const char *name, enum xt_tryload,
+-					struct xtables_rule_match **match);
+-extern struct xtables_target *find_target(const char *name, enum xt_tryload);
+-
+-extern void _init(void);
+-
+-#endif /* _XTABLES_INTERNAL_H */
+diff --git a/tc/Makefile b/tc/Makefile
+index 6264a772..0e48ba38 100644
+--- a/tc/Makefile
++++ b/tc/Makefile
+@@ -132,24 +132,11 @@ install: all
+ 	for i in $(TCSO); \
+ 	do install -m 755 $$i $(MODDESTDIR); \
+ 	done
+-	if [ ! -f $(MODDESTDIR)/m_ipt.so ]; then \
+-	if [ -f $(MODDESTDIR)/m_xt.so ]; \
+-		then ln -s m_xt.so $(MODDESTDIR)/m_ipt.so ; \
+-	elif [ -f $(MODDESTDIR)/m_xt_old.so ]; \
+-		then ln -s m_xt_old.so $(MODDESTDIR)/m_ipt.so ; \
+-	fi; \
+-	fi
+ 
+ clean:
+ 	rm -f $(TCOBJ) $(TCLIB) libtc.a tc *.so emp_ematch.tab.h; \
+ 	rm -f emp_ematch.tab.*
+ 
+-m_xt.so: m_xt.c
+-	$(QUIET_CC)$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -shared -fpic -o m_xt.so m_xt.c $$($(PKG_CONFIG) xtables --cflags --libs)
+-
+-m_xt_old.so: m_xt_old.c
+-	$(QUIET_CC)$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -shared -fpic -o m_xt_old.so m_xt_old.c $$($(PKG_CONFIG) xtables --cflags --libs)
+-
+ em_ipset.o: CFLAGS += $$($(PKG_CONFIG) xtables --cflags)
+ 
+ em_ipt.o: CFLAGS += $$($(PKG_CONFIG) xtables --cflags)
+-- 
+2.53.0
 
-Nothing. KASAN was enabled in the test kernel and didn't report
-anything, with or without the patch. The problem isn't a memory error;
-the second range send just never arrives at the remote receiver.
-
-> Definitely. I need your reproducer to understand the problem.
-
-I'll send it to you off-list.
-
-Andrew
