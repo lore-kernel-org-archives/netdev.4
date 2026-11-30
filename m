@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075509;
-	b=c4LsgcbGN0UZE4uX9yWACju5ijQoevp0svDkCf/hOhajxfqKRVqryS1ZYeJgEs/6PT4h
-	 NpD+TrexIoKE5omiOlqDW3mBqyIJCjTl95Yp94udlff41C6/QCpS0Qd9Mtm8EtxeHpRa4
-	 ZxYST6VxlZrJwoZPxCg7zLUk5Va7nDrTWvm2EO0Roi8kDfvlHdMBMMKSICJV+h8qOJFvV
-	 u+qlD4XuLmvgZNMCPwAlETJkEHTkGBIIXIpDs2C5WlBYk8R+4V5u0VQcW5NevmcABe2x+
-	 RwL79toLcSxbKLhI2jZKGTLbz4i5V6GNavYEbR/IZpke4jQbqzxu8LmgHkbtlN1r9GQ==
+	t=1796075510;
+	b=ebk3SCJMRzjswcKc0PYbmX0tnMgKoidlnGHZydw13Dq6gFv54aJ4QPDQBe/07hp08SBt
+	 WFSrU2vBWaO3iRYu6rC8FyE5pzIoBDhTWF5KzwFIRWeQmbp7CqXHjKVfOAN+0XrxVvpGy
+	 4gBzMQGO16rSLdNUxC4twOCQB1QOnzJdMTEv5zzjtwUsdqJvJps3lIGqO/68L/efUlAxg
+	 DvJssDuVC+h/25DVZtR1O4N+33bx2SdPFpjH7TBQtQ5wtvfrYoITO7Fj9VMBabfIbj3hH
+	 V2dcVvZgoMKHAu/nHm8zQqUREQapuyqTfLHZqjO03qTaXLbngVE/FeLeuhnnkQVLmyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075510;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=fqOKfIdu1acP1Oac6fijCdQKfStLDvzkaMmX33YvRK4=;
-	b=yLol7P5c212HnWs+JktzpqCVGTzOWf1C2dUdEySu013WTArOUq4hH038kdQTklT0HAxk
-	 4iyPa9bs7vpLwVriTZ7TkyfjKa1OAVMAhzsJjHNNXtx1sl+TEn6Na3aGkUlDFIYEM7oH9
-	 mi6LqwJQ/OsbPXI5otqADq2x056gRTY4Cq+lg4o+i02ui6wjkuRJMNb2Sz5LumN2nzNnY
-	 XyGC519Mu0B5Bp6WaHPmXLN3hh17bFzYBzQJERcTLzmHdtOqtXA0DAhfjscQQAEIbI4DS
-	 EibOqxTnER2f2d13YOTS4MyTI+I+2f1JjD/cQZA4o3MkxU0Qz8yS3dtXkiWJ7NusX6Q==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=LM2AcrnUy14scTk7llhQZMHvzDMRSdn4op+LrUBfz2Q=;
+	b=Aq7/3VNjhI4stpbRn7mhYDbFAkkxRwu3gqcWXRjm/ARPS/td5BwVuZeIMWd+e60knVVi
+	 as2xF5N1ZC5ZuolRPITTHT0T12haNIbYrvUeo0C68zg69MjWCoEm9MfwFjh0r2TUMtSEg
+	 PK1h9jafpFoB/fwz0eox8LTuoEk7VoOWJt7pri/sPI8T5qi3l/Kv6sdd92tvs4GYIpfnY
+	 Z468r5ZKtYC684rI7XE91BC+JZLTlOXclZt9x8kouzie8KJ7k3bUGkUVE9GgxU4q7JUO9
+	 xJWRHYAVw4vpgDVmoMX7sFrKwu+hoO1nUp3z2GV0oJgnPXtMMZukDA3znKnyCJpvKUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DDx+4mZc;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=vkq048T1;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE03F606A31A;
-	Mon, 30 Nov 2026 21:51:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE03F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C53606A32C;
+	Mon, 30 Nov 2026 21:51:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C53606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DDx+4mZc
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=vkq048T1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796075506;
-	bh=fqOKfIdu1acP1Oac6fijCdQKfStLDvzkaMmX33YvRK4=;
-	h=From:To:Cc:Subject:Date:From;
-	b=DDx+4mZcJXLK4usIswjsuQ4jwf91sap3DJlGf/15vN2zT9lN8RLIx9A65qTvwOpVr
-	 +Qn+o0RRie+rBqiJJBGMpj1y0G9IojSsPQukiBgo1bt+toSUI4HIObqkKTTBnqsaNN
-	 ZQjeakhkIITxflFyu5XE41XveS8g4EFXt1b+CHt38dPMfw3dfZpBWCfc0BeY9K5rpg
-	 TEX6AsBNXlrqtroYLa6KKXuVlzItOmC1zm6oo89hnrcBCtgWkZ2juE5tXI9TY//fUH
-	 96an9rogRt+O4Yy8zOtMJiZsRkdQkEVLboLj+I1P8VPzS2wztf7GtpDu+hwFI531DW
-	 NLPVGbR1Rfegg==
+	s=2025; t=1796075507;
+	bh=LM2AcrnUy14scTk7llhQZMHvzDMRSdn4op+LrUBfz2Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=vkq048T1vhq9XKFp52938Dw2ml5e5SGNNfyHDhjiqE3+PD4ZjEHYkMVp7piKyYRXt
+	 JWrhO/271Sx8KLDtEBIJ7+hZa3KX9S5+ni2u9zguSiJT9nXvuvhP9inCYCCMtXgETQ
+	 lQ/Qj2nUxY3X/fDbDRd+jcJ5wV4MLPqwJrCWgX9kp6uPvDqbAtMaAd913w7J2zNJdb
+	 LvkiWB5s6McMSNMmgE2JNKEoZfSwLuGr11+KrekCFC/2GXrxkcrhHZiMN98aiF7/z6
+	 K1urxihI255Z/kurhpzEp4tDpObYFQKJuG1nRYzS0MoAGeU8/Cb8REdDuIwSpw5OW+
+	 IiAYVsfAszNQw==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 5CE716005E;
-	Mon, 30 Nov 2026 22:51:45 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 128916005F;
+	Mon, 30 Nov 2026 22:51:47 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,10 +56,12 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net,v2 RESEND 00/10] Netfilter fixes for net
-Date: Mon, 30 Nov 2026 22:51:31 +0100
-Message-ID: <20261130215141.1009148-1-pablo@netfilter.org>
+Subject: [PATCH net 01/10] netfilter: conntrack: prevent helper extension relocation
+Date: Mon, 30 Nov 2026 22:51:32 +0100
+Message-ID: <20261130215141.1009148-2-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130215141.1009148-1-pablo@netfilter.org>
+References: <20261130215141.1009148-1-pablo@netfilter.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,118 +73,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-v2: - add nft_synproxy to address SYN and ACK packets only patch.
-    - drop patches that need more work:
-      + flowtable hardware offload cleanup (3 patches)
-      + use ESTABLISHED state for TCP reject.
-      + AH conntrack defrag issue needs another round too.
--o-
+From: Jaeyeong Lee <iostreampy@proton.me>
 
-Hi,
+nf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob
+when the current allocation is too small. struct nf_conn_help embeds the
+hlist head for the master's expectations. The first expectation's
+lnode.pprev therefore points into that extension blob.
 
-The following patchset contains Netfilter fixes for net:
+An nftables CT expectation object can link an expectation before a later
+NAT expression adds extensions to the same unconfirmed conntrack. If an
+addition relocates the blob, the copied hlist head still points to the
+expectation, but the expectation's pprev continues to point into the
+freed old blob. Removing the expectation later executes hlist_del_rcu()
+and writes through this stale pointer.
 
-1) Allocate all ct extensions if ct helper extension is used, this is
-   needed because ct extension reallocation is possible while expectations
-   are already sitting in the expectation list. From Jaeyeong Lee.
+Reserve enough storage for every extension whenever the helper extension
+is added. Account for the alignment padding that may be required between
+extensions so the reservation is independent of their addition order.
+No expectation can be linked before its master has a helper extension,
+so subsequent additions fit in the existing allocation and cannot
+invalidate expectation list pointers. Conntracks without helpers are
+unaffected.
+
+Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jaeyeong Lee <iostreampy@proton.me>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+---
+ net/netfilter/nf_conntrack_extend.c | 31 +++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
+
+diff --git a/net/netfilter/nf_conntrack_extend.c b/net/netfilter/nf_conntrack_extend.c
+index 0da105e1ded9..e5e04e0ec40a 100644
+--- a/net/netfilter/nf_conntrack_extend.c
++++ b/net/netfilter/nf_conntrack_extend.c
+@@ -54,35 +54,38 @@ static const u8 nf_ct_ext_type_len[NF_CT_EXT_NUM] = {
+ #endif
+ };
  
-2) Restrict xt_IDLETIMER to init_netns. This xtables extensions exposes
-   a global sysfs interface. Follow ups are possible to restore this
-   feature if someone proves to be using this extension from netns.
-   From Zhiling Zou.
++#define NF_CT_EXT_TYPE_SIZE(type) \
++	ALIGN(sizeof(type), __alignof__(struct nf_ct_ext))
++
+ static __always_inline unsigned int total_extension_size(void)
+ {
+ 	/* remember to add new extensions below */
+ 	BUILD_BUG_ON(NF_CT_EXT_NUM > 10);
  
-3) Prevent an unbound recursion in the synproxy transmit path. This is
-   similar to a recent fix to address a similar recursion in the reject
-   transmit path. Patch from Fernando F. Mancera.
+ 	return sizeof(struct nf_ct_ext) +
+-	       sizeof(struct nf_conn_help)
++	       NF_CT_EXT_TYPE_SIZE(struct nf_conn_help)
+ #if IS_ENABLED(CONFIG_NF_NAT)
+-		+ sizeof(struct nf_conn_nat)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_nat)
+ #endif
+-		+ sizeof(struct nf_conn_seqadj)
+-		+ sizeof(struct nf_conn_acct)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_seqadj)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_acct)
+ #ifdef CONFIG_NF_CONNTRACK_EVENTS
+-		+ sizeof(struct nf_conntrack_ecache)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conntrack_ecache)
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_TIMESTAMP
+-		+ sizeof(struct nf_conn_tstamp)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_tstamp)
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_TIMEOUT
+-		+ sizeof(struct nf_conn_timeout)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_timeout)
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_LABELS
+-		+ sizeof(struct nf_conn_labels)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_labels)
+ #endif
+ #if IS_ENABLED(CONFIG_NETFILTER_SYNPROXY)
+-		+ sizeof(struct nf_conn_synproxy)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_synproxy)
+ #endif
+ #if IS_ENABLED(CONFIG_NET_ACT_CT)
+-		+ sizeof(struct nf_conn_act_ct_ext)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_act_ct_ext)
+ #endif
+ 	;
+ }
+@@ -112,6 +115,14 @@ void *nf_ct_ext_add(struct nf_conn *ct, enum nf_ct_ext_id id, gfp_t gfp)
+ 	newlen = newoff + nf_ct_ext_type_len[id];
  
-4) On conntrack module removal, wait for RCU quiescent state to address
-   possible use-after-free. From Chengfeng Ye.
+ 	alloc = max(newlen, NF_CT_EXT_PREALLOC);
++	/*
++	 * nf_conn_help contains the expectation list head.  Once an
++	 * expectation is linked, its lnode.pprev points into this allocation,
++	 * so later extension additions must not be allowed to relocate it.
++	 */
++	if (id == NF_CT_EXT_HELPER)
++		alloc = max(alloc, total_extension_size());
++
+ 	new = krealloc(ct->ext, alloc, gfp);
+ 	if (!new)
+ 		return NULL;
+-- 
+2.47.3
 
-5) Updates nft_synproxy to address SYN and ACK packets only, just
-   like ip{6}t_SYNPROXY does, otherwise hook re-entering is possible.
-   From Fernando F. Mancera
-
-6) Restrict maximum number of chain of master conntracks to 8. This is
-   to address a recursion in the conntrack destroy path leading to
-   stack overflow. From Florian Westphal.
- 
-7) Skip recycled unconfirmed conntracks seen from /proc/net/nf_conntrack
-   due to TYPESAFE_RCU, otherwise access to ct extension of this new
-   unconfirmed conntrack results in a crash. from Yiran Qiu.
- 
-8) Detach ct template in conntrack bridge when packet is invalid,
-   otherwise ct template is exposed to follow up hooks in the pipeline.
-   From Luxiao Xu.
- 
-9) In synproxy, fix incorrect handshake ACK sent to the backend carries
-   a TSecr uncovered since commit 3ba075278c11 ("tcp: be less liberal in
-   TSEcr received while in SYN_RECV state"). This bug has been
-   reported in production. Patch from Florian Westphal.
- 
-10) Disable hook for dormant table only if transition to dormant state
-    took place in this transaction. From Ma Xinmen.
-
-Please, pull these changes from:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf.git nf-26-11-30
-
-Thanks.
-
-----------------------------------------------------------------
-
-The following changes since commit e1055cbfd6eb578417f3ce983cf44462e8465267:
-
-  Merge tag 'linux-can-fixes-for-7.4-20261124' of git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can (2026-11-26 15:47:14 +0100)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf.git nf-26-11-30
-
-for you to fetch changes up to ee5c04c7d9d5cefd08ca7eb6e9bf434fecf44f92:
-
-  netfilter: nf_tables: only disable tables on a dormant transition (2026-11-30 21:59:26 +0100)
-
-----------------------------------------------------------------
-netfilter pull request 26-11-30
-
-----------------------------------------------------------------
-Chengfeng Ye (1):
-      netfilter: conntrack: wait for RCU readers before freeing the hash
-
-Fernando Fernandez Mancera (1):
-      netfilter: synproxy: prevent unbounded recursion in transmit path
-
-Florian Westphal (2):
-      netfilter: conntrack: limit master chain depth
-      netfilter: synproxy: fix double tsoff application in server ACK TSecr
-
-Jaeyeong Lee (1):
-      netfilter: conntrack: prevent helper extension relocation
-
-Luxiao Xu (1):
-      netfilter: bridge: detach conntrack template on invalid IP frames
-
-Ma Xinmeng (1):
-      netfilter: nf_tables: only disable tables on a dormant transition
-
-Nguyen Ngoc Thang (1):
-      netfilter: nft_synproxy: only handle pure SYN and ACK packets
-
-Yiran Qiu (1):
-      netfilter: conntrack: skip unconfirmed entries in /proc/net/nf_conntrack
-
-Zhiling Zou (1):
-      netfilter: xt_IDLETIMER: restrict to init_net
-
- include/net/netfilter/nf_conntrack_helper.h | 15 +++++++++++
- net/bridge/netfilter/nf_conntrack_bridge.c  | 16 +++++++-----
- net/netfilter/nf_conntrack_core.c           |  1 +
- net/netfilter/nf_conntrack_expect.c         | 15 ++++++++---
- net/netfilter/nf_conntrack_extend.c         | 31 +++++++++++++++--------
- net/netfilter/nf_conntrack_netlink.c        | 36 ++++++++++++++++++--------
- net/netfilter/nf_conntrack_standalone.c     |  3 +++
- net/netfilter/nf_synproxy_core.c            | 39 ++++++++++++++++++++++++++---
- net/netfilter/nf_tables_api.c               |  2 +-
- net/netfilter/nft_synproxy.c                |  8 +++---
- net/netfilter/xt_IDLETIMER.c                |  7 ++++++
- 11 files changed, 135 insertions(+), 38 deletions(-)
