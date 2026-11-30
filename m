@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049626;
-	b=F68dnmtELzI13Uy7796OlxxcLj2vIbAmKr6rJ95zll4B7boRA+YnpGfZPKPzjsouLJZu
-	 9vW7qSD8ABEA4qVzVGStr7z5jxIteDcE9k607XwNrkhEULrGG1a8FEsVttZFJUq2LkOaG
-	 GjKnAE9NsYEZ7XgICNIDXEMDEfg7WM9RBtFOZ4dsvMuhHwXkEweCD+6GvwnRQ9fuW92Yl
-	 Q66FumJu4B20FWflgAWOlDPGsoPEwiB++b+HW80yDBehmHptg7C+EpjQGZn3NDuoMIUcF
-	 t5hNGTTAOqbAErZkng4mEP712+NTWjLrTMgxgz+GeGL+AbYPs/x7Z2KGwhh+WHAI9Cw==
+	t=1796049710;
+	b=nAkI8jHmZ0UBFdYlLi7I8qFFxtXonRjhSPVgCZbi74jX/iMOAFwjVeY75C5wxdQNJetW
+	 v6+Ihaa1uAafyevYf4j0SicsrcXRBqISsGkqilAGELy1tzbPU3e1hjQvef3S3dpZPhYk5
+	 0ssInYl54GVjm56oWxiLrseg2j4uF/oiDF0aQ7Ka/0x+yZfy6/mlnSp65durfbNLFLyV/
+	 g4XnSRG7qiMPS+gD+XfUDT0mzy59q8dyv48utbFrLwMQjHPT9ngxyA4j9LbkTVwhdVVW4
+	 03xQmRgz9IF5h/RHV8TYzrymZxQpoGx17p09ipqH5Szd2vYnbEVBby3pdpq9HicXk/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049626;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Subject:Message-ID:
-	 MIME-Version:Content-Type:X-Citrus-Version:X-Citrus-ID:
-	 X-Citrus-Virus-Scanned:X-Citrus-Spam-Score:X-Citrus-Spam-Report:
-	 X-Citrus-Spam:X-Citrus-Trust;
-	bh=tHYrrWb3FVTJ8Xoc9iyvWxpyhT9CQ5hE/TyNBMi5kBE=;
-	b=GbCwUogotxGVE2lgweIZeCghOhyS/fsUlHL/I6Xs9yEUxoMFsleeIKR6GAI4XQgyVv+8
-	 fNCGDlSHmyVqwsFann19o8mA5HaU0yCbA7sxw20Tis8I91zDyF3L5HEbKCI2I8NYEXBRU
-	 ByvZY78nJmzT9elIJKVjZFhiyUS3Y7D8ccRKv60GQLVpat8h3AfygQ5NbbMJLkWkIEn2h
-	 UQQZMM1qq8jQEA6+hst6wWXAj4lM53c26YCG+UPl+e44d2BbPZBYA20JoS2KJ4EO3kziM
-	 yWe7Qn84b80jdnLrhqBHhL8UPVCAethfNsr+cHMZnFgGje+H8I/ntWjUwvSUjqx9vrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049710;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=d6FR6HAQ9AO7Unp6UklguJFR2DCaATWrss4/iaXwUaA=;
+	b=bEFRaKdUiy1eNEbv9cM7roAbiNaAwzudLcVlz/MgZmJc5cXS539cgQWwBHmRlFPGP6YD
+	 bxXjXSrZtS87Sqi3sNUthRa+hK42eBHaWVHRwCagqEdtjNBk+izfyZjAatFldq7uT9kGs
+	 ImfDiCqLC92DARJykwKmFDE90IhJl+qX3wqAvzf1G5x5+eM6mQJVOETnN5KuxTe4arZpg
+	 YhtODfbYY2rZA1s1z9NycMkx+uz/TQKkyhim0rkhzCgtWU06NnE/RSJ6uxiuzl2SWPWtl
+	 ZnA5t7TfXFm429syaX06dMJp1tWAyfmCbxEx+6UDZgMTdG2UH3Dh3yX34dKegWzA2mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrus-it.co.uk;
-	spf=pass smtp.mailfrom=citrus-it.co.uk;
-	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=Ebht5gkm;
-	arc=none smtp.remote-ip=159.8.160.46
-Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7UQzg+s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA675606A68C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 14:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA675606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A952606A32D;
+	Mon, 30 Nov 2026 14:41:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=Ebht5gkm
-Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
-	s=moruga; t=1796049615;
-	bh=Pl0U1F6V6UuC6tB8VgbLtpwQpr3oAi5nTfI2Hu6cNmU=;
-	h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	b=Ebht5gkmfeHF4ky+Bf3JITGyx8dAdZ4/0Ym2JdVxfhoKXV6hvYgyFZ/1uhnPDWs1/
-	 Gedb1vT/JoikJl5sHA+kqecvIkmStMqzN13BT+rlsCm/1JFEmyYyxVOoxvPsgyxFRZ
-	 CBhHlE89hNNUg9mp3apf4PFaQqVQDHsEmoU1ChiQ=
-Received: from lon-desk-duncan.acdt.co.uk (management.acdesktop.uk [159.122.228.254])
-	(authenticated)
-	by mail.citrus-it.net with ESMTPSA id 6AUEeEap025508
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 14:40:14 GMT
-Date: Mon, 30 Nov 2026 14:40:14 +0000 (GMT Standard Time)
-From: Duncan Austin <da@citrus-it.co.uk>
-To: netdev@vger.kernel.org
-Subject: [BUG] xfrm: iptfs: reassembled inner packets end with the outer
- frame's Ethernet header (virtio-net, 7.0 to 7.4-rc5)
-Message-ID: <7d11f88c-64d5-8790-8911-0f8544503e71@citrus-it.co.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7UQzg+s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0A631F00899;
+	Mon, 30 Nov 2026 14:41:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796049709;
+	bh=d6FR6HAQ9AO7Unp6UklguJFR2DCaATWrss4/iaXwUaA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K7UQzg+selLjiC2j9oHNhk4IZUitF0N2yAfuZCTUP7n2UdBIIECepI+wz+KoUTwxh
+	 tNTFBiHzgwYVWQetXZXfrs1OtGkYg/V+mIO5KgNCo/W4tTfhZC9nyIllie4KPnXczG
+	 Qw39hqNT1kfqvGZCckUbA0ZJT63SzbC5pEZIlG4sUvulfm3uXoHfRGqcDyY3zaXXuP
+	 38Q93gQfU4XeGlo7/sCznkXBjcKcgStgIo6wswPEDRv2y4G5iTEjlUc8ywqzybwFtp
+	 P5ylMvgukEm0Jk+WhqHK9gYXUYlHUNS77qNd+VevVYNXuLEfSfnbAlw6ce05ZTArIt
+	 PjV6XhW25shxw==
+Date: Mon, 30 Nov 2026 14:41:45 +0000
+From: Simon Horman <horms@kernel.org>
+To: Jiebin Sun <jiebin.sun@intel.com>
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, davem@davemloft.net,
+	kuba@kernel.org, pabeni@redhat.com, linux-kernel@vger.kernel.org,
+	tim.c.chen@linux.intel.com, tianyou.li@intel.com,
+	wangyang.guo@intel.com
+Subject: Re: [PATCH net-next v2] net: dst: avoid false sharing between
+ tclassid and __rcuref
+Message-ID: <20261130144145.GE804035@horms.kernel.org>
+References: <20261120061604.3676605-1-jiebin.sun@intel.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,193 +59,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; format=flowed; charset=US-ASCII
-X-Citrus-Version: 6.0.708f41c
-X-Citrus-ID: 106AUEeEap025508
-X-Citrus-Virus-Scanned: Clean
-X-Citrus-Spam-Score: -3.3
-X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3
-X-Citrus-Spam: False
-X-Citrus-Trust: Trusted
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120061604.3676605-1-jiebin.sun@intel.com>
 
-When IP-TFS reassembles an inner packet that was split across two outer 
-ESP packets, the last bytes of the rebuilt packet are sometimes wrong. In 
-the clearest cases the final 14 bytes are the Ethernet header of the 
-received outer frame: destination MAC (the receiving NIC), source MAC (the 
-upstream router), ethertype 08 00. In other cases the tail is zeros or 
-unrelated data. Packets that are not split are delivered intact.
+On Fri, Nov 20, 2026 at 02:16:04PM +0800, Jiebin Sun wrote:
+> On x86-64 with CONFIG_IP_ROUTE_CLASSID=y, ip_rcv_finish_core() reads
+> dst_entry::tclassid from the cache line containing __rcuref. Concurrent
+> reference updates cause false sharing with this load.
+> 
+> Swap expires with {error, __pad, tclassid} to move tclassid and error
+> into the first cache line without growing dst_entry. The structures
+> that embed it, including rtable, rt6_info, and metadata_dst, keep
+> their sizes.
+> 
+> pahole on x86-64 (sizes and offsets in bytes)
+> 
+>   +----------------------+--------+-------+
+>   | Struct or field      | Before | After |
+>   +----------------------+--------+-------+
+>   | sizeof(dst_entry)    |    136 |   136 |
+>   | dst_entry.expires    |     24 |    96 |
+>   | dst_entry.__rcuref   |     64 |    64 |
+>   | dst_entry.tclassid   |    100 |    28 |
+>   +----------------------+--------+-------+
+> 
+> The IPv4 loopback paths are shown below.
+> 
+>   TX: __dev_queue_xmit() -> skb_dst_force() -> dst_hold_safe()
+>       -> rcuref_get()
+>   RX: ip_rcv_finish_core() -> skb_dst(skb)->tclassid
+> 
+> At the tclassid load, separate 30-second perf c2c runs recorded:
+> 
+>   +----------+------------+-------------+
+>   | Kernel   | Local HITM | Remote HITM |
+>   +----------+------------+-------------+
+>   | Baseline |       2624 |        2611 |
+>   | Swap     |          1 |           0 |
+>   +----------+------------+-------------+
+> 
+> Memcached over IPv4 loopback (64 threads each, 5 x 60s,
+> 20s warmup, mean ops/s)
+> Baseline: commit 6628e7d4c6b2 ("Linux 7.4-rc1")
+> 
+>   +-----------+-----------------+
+>   | Memcached | Improvement (%) |
+>   +-----------+-----------------+
+>   | default   |          +32.55 |
+>   | hit       |          +45.79 |
+>   | balanced  |           -0.12 |
+>   | large     |          +45.62 |
+>   +-----------+-----------------+
+> 
+> Default client
+> 
+>   memtier_benchmark -s 127.0.0.1 -p 11221 -P memcache_text
+>     -t 64 -c 1 --pipeline=16 --test-time=60 --ratio=1:100
+>     --data-size=32 --key-maximum=10000000
+> 
+> Server
+> 
+>   memcached -c 4096 -t 64 -u pnp -p 11221 -l 127.0.0.1
+> 
+> Client variants
+> 
+>   hit:      --key-maximum=1000
+>   balanced: --key-maximum=1000 --ratio=1:1
+>   large:    --key-maximum=1000 --data-size=1024
+> 
+> Suggested-by: Eric Dumazet <edumazet@kernel.org>
+> Suggested-by: Tim Chen <tim.c.chen@linux.intel.com>
+> Reviewed-by: Tianyou Li <tianyou.li@intel.com>
+> Reviewed-by: Wangyang Guo <wangyang.guo@intel.com>
+> Signed-off-by: Jiebin Sun <jiebin.sun@intel.com>
+> ---
+> Changes in v2:
+> - Swap expires with error/__pad/tclassid and show the pahole results.
+> - Clarify the loopback path and keep the memcached and c2c tables.
 
-- 7.0.0-44 (Ubuntu 26.04): silent corruption; XfrmInIptfsError rises by
-   thousands per second under load.
-- 7.3.6 (mainline build): a page_pool warning in page_to_skb, then
-   "BUG: Bad page state" (refcount -1) and a crash within minutes.
-- 7.4.0-rc5 (mainline build): no warnings in a short run, but the same
-   14-byte Ethernet-header corruption and about 1,000 XfrmInIptfsError
-   per second.
-
-It is receive-side: the corrupted bytes only exist in the frame the 
-receiving host got from its own NIC. Receivers are virtio-net guests, 
-where receive buffers come from a page pool.
-
-
-ENVIRONMENT
-
-   Routers:       Ubuntu 26.04.1 LTS guests, 4 vCPU, QEMU q35 on Proxmox
-                  VE 9.2 (host kernel 7.0.14, QEMU 11.0.3)
-   NICs:          virtio-net, queues=4, rx-gro-hw off (to avoid a separate
-                  UDP-tunnel GSO issue)
-   Kernels:       7.0.0-44-generic (Ubuntu), 7.3.6-070306-generic and
-                  7.4.0-070400rc5-generic (Ubuntu mainline builds)
-   IKE:           strongSwan 6.x, IKEv2, PSK, aes256gcm16, Child SAs
-                  mode = iptfs, replay_window = 1024
-   IP-TFS:        packet_size = 0 (path MTU), dont_frag = no,
-                  reorder_window = 8, drop_time = 30000, init_delay = 0
-   Interfaces:    XFRM interfaces (if_id), one per tunnel, MTU 9000;
-                  OSPF over them
-   Outer path:    Internet, MTU 1500, native ESP (no UDP encapsulation)
-   Inner traffic: VXLAN (UDP 4789) between hypervisors, carrying
-                  1,500-byte VM packets, so 1,550-byte inner IP packets
-   Sender TX:     single TX queue via XPS (all CPUs on tx-0), so ESP
-                  leaves in sequence order; XfrmInStateSeqError stays 0
-
-Addresses below are from our captures; we can supply full pcaps privately.
-
-
-HOW TO REPRODUCE
-
-Any traffic whose inner packets are larger than the IP-TFS outer payload 
-(about 1,440 bytes on a 1,500-byte path) triggers it, because every such 
-packet is split across two outer packets.
-
-1. Two virtio-net guests (sender and receiver) with an IP-TFS tunnel
-    between them, outer MTU 1500, single sender TX queue (or
-    "ethtool -L <dev> combined 1") so ESP arrives in order.
-2. Send TCP through the tunnel with 1,500-byte inner packets inside
-    VXLAN, so each is 1,550 bytes. A sustained download of about
-    650 Mbit/s was enough.
-3. On the receiver, watch XfrmInIptfsError in /proc/net/xfrm_stat: it
-    rises steadily (7.0: about 60,000 during one speed-test download;
-    7.4-rc5: 21,358 in 20 seconds).
-4. Capture the inner packets before encryption on the sender side and
-    after reassembly on the receiver (tcpdump -s0 on the interfaces either
-    side of the tunnel), match them by flow, IP ID and TCP sequence, and
-    compare bytes.
-
-With inner packets of 1,400 bytes or less (VM MTU 1350), throughput is 
-normal and the end hosts see no damage. We have not yet measured 
-XfrmInIptfsError at that size: IP-TFS can still split a packet that does 
-not fit the space left in the current outer packet.
-
-
-EVIDENCE
-
-Offsets are into the VXLAN payload (VXLAN header onwards). "Before" is the 
-packet as sent into the tunnel, "after" as it leaves the receiver after 
-reassembly. bc:24:11:de:11:98 is the receiving router's own outer NIC; 
-00:c0:89:4b:50:08 is its upstream router.
-
-7.0.0-44: Ethernet header in the tail
-
-   1522-byte packet, 14 bytes differ at 1508..1521 (the last 14)
-     after  [1508:1522] bc 24 11 de 11 98 00 c0 89 4b 50 08 08 00
-     before [1508:1522] d4 4a 97 2d b7 37 42 0d a5 3c 1c e5 46 af
-
-In the other direction (another receiver running 7.0), damaged packets had 
-16 to 38 bytes changed at the end, sometimes zeros:
-
-     before [1484:1500] 02 64 1e 43 9a e9 de a7 0b 32 14 7a 67 f6 0e ad
-     after  [1484:1500] 00 00 00 00 00 00 00 00 00 00 00 00 67 f6 0e ad
-
-Some damaged packets had their inner TCP sequence changed as well, so 
-could not be matched to any sent packet. The next hop's UDP checksum check 
-caught about 9 per second (UdpInCsumErrors). Of about 19,400 matched 
-packets, the rest were byte-identical apart from the normal inner TCP 
-checksum fill-in.
-
-7.3.6: page_pool warning, then bad page state
-
-   WARNING: include/net/page_pool/helpers.h:297 at page_to_skb+0x4fb/0x5a0, 
-CPU#0: swapper/0/0
-     ... that boot ended (crash, auto-reboot) 43 s later; on the next
-     boot, 43 s after start:
-   BUG: Bad page state in process swapper/0  pfn:105844
-   page: refcount:-1 mapcount:0 mapping:0000000000000000 index:0x1a3 
-pfn:0x105844
-   page dumped because: nonzero _refcount
-   Call Trace (abridged): bad_page <- __rmqueue_pcplist <- rmqueue
-     <- get_page_from_freelist <- __alloc_frozen_pages <- allocate_slab
-     <- kmem_cache_alloc <- __nf_conntrack_alloc <- nf_conntrack_in
-     <- ip_list_rcv   (iptfs_output_collect also on the stack)
-   Modules: esp4 xfrm_user xfrm_algo xfrm_interface xfrm_iptfs
-     nf_conntrack nf_tables ...
-
-The allocation that tripped the check is the victim, not the culprit: a 
-page was freed once too often earlier.
-
-7.4.0-rc5: same corruption, no warnings
-
-   1510-byte packet, 14 bytes differ at 1496..1509 (the last 14)
-     after  [1496:1510] bc 24 11 de 11 98 00 c0 89 4b 50 08 08 00
-     before [1496:1510] 18 4d db b2 bc 38 bf d6 f7 f8 03 fe 75 48
-   1475-byte packet, 14 bytes differ at 1461..1474 (the last 14)
-     after  [1461:1475] bc 24 11 de 11 98 00 c0 89 4b 50 08 08 00
-
-dmesg clean, 690 Mbit/s throughput, XfrmInIptfsError +21,358 in 20 s, 
-XfrmInStateSeqError 0.
-
-
-ANALYSIS
-
-The damage happens on the receiver during reassembly, and the evidence 
-points at how the continuation bytes are taken from the outer frame.
-
-- Receive side. The 14 bytes that appear are the receiver's own incoming
-   frame header. The sender never had them.
-- Only split packets. Damage is always at the end of a rebuilt packet,
-   which is the part carried in the second outer packet. Unsplit packets
-   arrive intact.
-- Exactly 14 bytes, ETH_HLEN, in the clearest cases. The end of the
-   copied range seems to be computed 14 bytes short, or the tail is read
-   from the start of the receive buffer, where the Ethernet header sits.
-   The zeros and unrelated data seen elsewhere would fit the same fault
-   landing on a recycled page.
-- Page sharing. iptfs_reassem_cont() can append the continuation by
-   sharing fragments of the received skb (iptfs_skb_add_frags()) instead
-   of copying them. On virtio-net those pages belong to the receive page
-   pool. 7.3.6's page_pool warning in page_to_skb and the refcount -1
-   page suggest a reference on a pool page is taken or dropped wrongly.
-   On 7.0 the same mistake would show as a page recycled and refilled
-   with a new frame while a rebuilt packet still points into it.
-
-Related recent fixes in the same code that do not appear to cover this (by 
-subject):
-
-- xfrm: iptfs: propagate SKBFL_SHARED_FRAG in iptfs_skb_add_frags()
-   (CVE-2026-64566)
-- xfrm: iptfs: fix stack OOB read in iptfs_skb_reset_frag_walk()
-- xfrm: iptfs: linearize newskb before the copy fallback in
-   iptfs_reassem_cont()
-
-WHAT WE CAN PROVIDE
-
-We can reproduce this at will on a test router and are happy to test 
-patches against 7.4-rc or net.
-
-- Paired pcaps (before and after the tunnel, 20,000 packets each) for
-   7.0 and 7.4-rc5, shared privately.
-- Full dmesg and journalctl -k for both 7.3.6 boots, including the
-   complete page_to_skb warning trace.
-- The comparison script that matches packets across the two captures
-   and reports changed byte ranges.
-- Our strongSwan and charon IP-TFS configuration.
-
-All the best,
-
-Duncan Austin
-
-da@citrus-it.co.uk
--- 
-Citrus IT Limited | +44 (0)333 0124 007 | enquiries@citrus-it.co.uk
-Rock House Farm | Green Moor | Wortley | Sheffield | S35 7DQ
-Registered in England and Wales | Company number 4899123
+Reviewed-by: Simon Horman <horms@kernel.org>
 
