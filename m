@@ -1,66 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796082484;
-	b=bSlUvc5JLIxnl3DBYqpNgEBgl8EcuFt0XZ/b4WDJdqHwwryP8L/dai6Ywre4wrXrkotP
-	 xEL3Szgp7b/8XUrh0w7cYETI6xzuv06bElKh6EJLWqxpj4/5TECG27sEj65rBcwr37LTD
-	 9wPxgvsAclZIhkBe34vlcHHr+cTFEfn62hnYf9oNi82BOZVPSi/OCOTsjHQJbqmBkqtbP
-	 VhFt4GDkpbgshNtynXWFHbImW1LaeAL/GNUllUvTSqKk69miEp/x0LRt/b+UhLuj0F9xq
-	 PmO/wfbnm0WcO5TU8a/Kl0InSYG7Zp+GsykmC2kHys+XOILgPatNA79TO8XNu+gKJ2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082484;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=bIajpiT0Hvtql4Hp/JHI8Hh0uDoKgsh2uvil89ddgfE=;
-	b=WxMvAHBCfgpZgqVTzlipAQgwZMx96GqiuzmWCX8uF4sm2zNdKjkvwXLg/BLhsNj/9wkM
-	 +6Gnc79IFcIGouI+hj45rmuF5dbSTBXSy/2rLoeACGWBq9uvxokgpORdLwKDKWhekqLp1
-	 U0OjT39WVWMdanhS9q2m3WXXRbZd506Bz9k1ueLm7QT8IOu+z23hwpPbiOPJUHiYvn1IC
-	 sp1apfbkwbALp4CagSXwi5zpBRJNt1dpS7fBppbvSaZGCa+JQGAnlU7hNn7wuALwap/FG
-	 ZmnEmkKCkBSQQazG8NXEoFs2147Ahg8wEsiZz8bntRBVB+JS99WNseXiQrCOxf1r6YA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9LJiQHe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796082681;
+	b=wQPAWOtsx5Afm7BFtv4Egb7GN4wj1KUJIHGQbA/tbw6XRDUwXyeLinn9hSPbxhj0HKCO
+	 ogt0rk8cxgQnr2H65RYcuOeTXsOjXmRZE3oDcd6+GQt28xOUFSBokefP9LQCKXLUlcMh/
+	 RjOvEHsiESp34aVoMs28QsL+wUXwOXJ/CZbuf6Rv1tvbBByLCN5UBArzF6SGfSWB3f35C
+	 amG7hpaTygPi0xmPR6YyI3yc/YrQlnINd3wsCZ7pIJs+kZ8t5v508oZS+ONR3EWNUPXXD
+	 IGYQCQYPmMs9mX9db1tvBPsgg4U+1M0WAKNRrUb0znJuzSQ8Y9jVVLFyyq/Dd0SZZsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082681;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LKWO79Cu6igKtE22MtT95SUVCQYTHKDLx28e3ypSBn0=;
+	b=wa1RNGQ1/Wevnz9pE4fOkj/ZOXqAbtCKLS1LfH4qC1fNH4bI9AUf01VqU4Vwl/+kT2y8
+	 Wv3A3c6EX1NoMh9hQHeJxdEHJAYEQK93CvHmCZr/Swyt8mLbWGE38+LaFd1H6PhAt/F3D
+	 e9e0vqnmg2KKuqr8lvP0dyxIX+cqp7o7mA61sdSbrZ7qX2hjXuaH/1vT3TOPXuiS5EejE
+	 ydexgkk0XRlRTqklua9qV7FBUnhegnB28iWMggNTmYlGHA6W2CCt2DgaDBn07KgMuVFwH
+	 u5/5ALgDIgW3LFUSEfSp5Tru296wjRVZqhF7Tkc8hA6m7/MqxkIQnDfwpDKYOCuikrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HNlytd8F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41BF5606A325;
-	Mon, 30 Nov 2026 23:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675EA606A31A
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 23:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675EA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9LJiQHe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7D51F000C1;
-	Mon, 30 Nov 2026 23:48:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082483;
-	bh=bIajpiT0Hvtql4Hp/JHI8Hh0uDoKgsh2uvil89ddgfE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f9LJiQHezgBO50aCcfFMZdFfNgqmv/jpVvfrSC8I96ZEwY75+ELtzu8pVou4FfE3F
-	 j0lsRhe07fFL6Wg0FvV7lwgUhztHG7/iXgAMWpnL3vhpfpiHN5fBGEDLoX7QvjayDX
-	 887q15AQcLiTAhrg5np4OcbBDsERLP6PXSugUEk6Wi7CcC8fB4sF+QlF66pOyalxJc
-	 7WyrxPZNjKt7yleZy+4iglG8CXbtlr/bdNRGak5G8fE9YP2v+Mx+Ps9kFIEVwp7kUw
-	 g8kz9YN0HJl9NivzhR7axCCkR5rvOSJvZutr3ZIOLkth5c5doAU0FBslJDj1Oi1XVt
-	 jwaGRtEYbP7pA==
-Subject: Re: [PATCH net-next v23 15/15] net: airoha: add phylink support
-From: netdev-bot+sashiko@kernel.org
-To: ansuelsmth@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, willemb@google.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, lorenzo@kernel.org,
- hkallweit1@gmail.com, linux@armlinux.org.uk, maxime.chevallier@bootlin.com,
- p.zabel@pengutronix.de, nathan@kernel.org, ndesaulniers@google.com,
- morbo@google.com, justinstitt@google.com, rmk+kernel@armlinux.org.uk,
- netdev@vger.kernel.org, devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
- zhengping.zhang@airoha.com
-Date: Mon, 30 Nov 2026 23:48:01 +0000
-Message-ID: <179608248143.3146.12006385619749340136@kernel.org>
-In-Reply-To: <20261129230558.612526-16-ansuelsmth@gmail.com>
-References: <20261129230558.612526-16-ansuelsmth@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HNlytd8F
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5133831027so1547562566b.2
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 15:51:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796082680; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NARoR5iUyrX3OKOz2Ap5hwrghiFmXNR2fMYKTkk9PFQyiNqR18TBHPCbTNyICYMbro
+         oiehhJoZEvUl7vv8LYUkIG7ER1noiaLbZBRn0EvK6yLXHUW3JF6II5E6pQHWKgCjbTv+
+         OhTCp3hwrj0g1gy9itUfAZii7xiwNYU5yNM2HL2brjKpO5y70ShJ7sjdTP1HtVOwzkpy
+         qxjNI0ztTJcqR0q9uGnRrMRfmf6EqTBqZYKwm3Xv2C6qhzMwLN1tNvt3n82I1iQR0frT
+         MWcOAgTMpsQlFs/AFLpPAjOQhVmrsLQm8gt+klN5jGbfM4pb8VMTuzlJQ5HlFJiXZfGN
+         TevA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=LKWO79Cu6igKtE22MtT95SUVCQYTHKDLx28e3ypSBn0=;
+        fh=vkW7RQ3UbE0dHb9FMx6SLPeEVIObTf+15l37k9WCxQs=;
+        b=XNBixfSLscclzqlDWcMTpFIp3E7WjG57AoPy4s34NC5z+Zm5NHCOzGC7BLV9sQMZ1a
+         yT4pKHPvXjC0OEAWqo/RQPHmphEAQD2qBaQsfnaVlS/2vKwEsvmpUh0vTbegnteAqpf3
+         69IuMQ49M+QHY5ALRRywusycNd+Fp4B688cox/O+57y1rFnD+qbCw/9zBgRA1Ftau6x/
+         NuY/HjEJ572BDKdsNd5Kt+gm0+2dKagVVVQnXPOEqjW3M0ujUThdOdwlMTcIpzaVJgDT
+         AfVv20b/AeDTPX2aZiWSahQOKTzvX4FmdWvM3P5gF/Y/hhoUnGm885sZvwyPdXBsnbKA
+         hPqg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796082680; x=1796687480; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LKWO79Cu6igKtE22MtT95SUVCQYTHKDLx28e3ypSBn0=;
+        b=HNlytd8F164SGKEQ94fPiC+ZaCM/mambNbNdYRxbny57QePHlMdv9u0B1jjm/uWvz7
+         1keb+h6HnQPsFraX/+aKbXpAFHGWIowHzgvze5RIL2cq88KtbfPLAiKNpnt176MNVDgR
+         OFx3OakBeN00ppX4/2hKtJWEntIh0RqKo4Cj83uaHWvEOfP8iOLRr7aqsMQiWG6nxPpf
+         HQO0FolIt5pobLylTE4ZELBi+67djmPZYSRcJsAR6AU4flNVrLIymiNJ2RtVrhXHR1Rn
+         EQZP92MH1Hex1gCyvkWl/qslyoqluDxHXq9pwFpJbHRr7BnoT6os0q+/mMknOM7tzJC+
+         BvGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796082680; x=1796687480;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LKWO79Cu6igKtE22MtT95SUVCQYTHKDLx28e3ypSBn0=;
+        b=2YYqqnNFfX76B8zGLefSgxu1S2pHpXxG0iXFc2wi6xCFl1MSICX99Ie6jANVYE1fGP
+         JgdX4Ua+BLZFudejBUZ/r6cXKoThVGYfYjkk1YDZk4a8xCy+OOdGsQ0Rhp8oedE1Ld4G
+         PnFWyIu0Rw3UzBtKm4GcVXzvCzUFBTb8ktKFJqt9fRvUrIbjR79eEtj2eQaePe/j0A7m
+         uEmo26h0yokmBeTglm/HxG7FdLeG9+VuzsdwSVgceW18e7Fepol3dFwlQ/9bEkXrvwi3
+         L5w4UzDX1ENrXdBFm+3EhlJV9fGhr47HuUdFfRIuwT71wwtdzf2xfD1qSFHIk6rDcJlw
+         d0rQ==
+X-Gm-Message-State: APuU4Z/RgBMMx1BzEJDssVEYV+EROlWWecakmbamYEobfJfnsrl3cYq0
+	8zXxgSfrvcPxj+j+r2CkEWyBW3O/DDk0UpoeQOeaXhd8lxHdvYuaNMi+ECT+DLB7O1Qz4uY/3Ic
+	FuvyyDRCzLx+1qMgWxFcpIg0MbpJlcbw=
+X-Gm-Gg: AZFdTZeDfyr5KpWCeoXC4PVLCpJBQ445gCFeAx9/5JwXU9PssGnv89kTz87xV8N8KvX
+	jgZiGdB3C6+GSEmWNpt7cSCmR4P16g37P7exG51cLTLzjKFSpIsYnUu9nraq73zwyUHs/JJtZqE
+	n+sSIheqMnJ89WTbc4WMgKsGMXSw98pQTaLOKlTpbZDLRDyCwwhssFE8+UFoOd2TjI+OiA1eGio
+	sjY7ermxb7eU5ynrc20Jj0dW8TQ6K8f0MuAbYnMUegdbPrH1HXj3uz2yGcIPL9azwAbYOHtyTmM
+	RbKvtYe5GwXA5bbvHOJMWKyF2tCKyoJijgdkd4kqcQ6cnL5FtWJFgycn8k0ggxojOziSL7Gl2E0
+	0uS1NIewINlecdYDKPkpfeAC3FKtXAcboqXWs15lC7RtZPG5SrPrQjRBXnKvLCvJ2TdNxhhuVNP
+	cHPi/TBEnPGDt64X+reS6b2XLc2K/syBC+WowQkDOJhVDWD8hxF0TSMLKSCWwDhbmJwV15LD8ih
+	+5foiNnkyQzBtHZ
+X-Received: by 2002:a17:906:c114:b0:c51:baf0:f9a with SMTP id
+ a640c23a62f3a-c51baf010eemr1345634366b.15.1796082679441; Mon, 30 Nov 2026
+ 15:51:19 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,246 +105,160 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261130231412.1104721-1-stephen@networkplumber.org>
+In-Reply-To: <20261130231412.1104721-1-stephen@networkplumber.org>
+From: dave seddon <dave.seddon.ca@gmail.com>
+Date: Mon, 30 Nov 2026 15:51:08 -0800
+X-Gm-Features: Aa3M54oQpMEdNw_l0x3Lrq-x2inn5PQ06BDeOSRx3-l-MJpkao_LFLV67zRKMx4
+Message-ID: <CANypexRtHUFQaVhO_9J+cvfQeY8tps+vHbsYNHsGCXLUXBi78Q@mail.gmail.com>
+Subject: Re: [PATCH iproute2] ip xfrm: fix buffer overrun in deleteall
+To: Stephen Hemminger <stephen@networkplumber.org>
+Cc: netdev@vger.kernel.org, dsahern@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thanks.  Looks good to me.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+On Mon, Nov 30, 2026 at 3:14=E2=80=AFPM Stephen Hemminger
+<stephen@networkplumber.org> wrote:
+>
+> Deleteall packs delete requests into a fixed size stack buffer. The
+> state side only checks (xb->offset > xb->size), which ignores the
+> message about to be written, so a full buffer is overrun by the next
+> delete request.
+>
+> The addattr_l() calls cannot catch this either. They passed xb->size
+> as maxlen, but the bound is on nlmsg_len, which is relative to new_n
+> at xb->buf + xb->offset, so the check passes however full the buffer.
+>
+> Pass the space remaining as maxlen and reserve room for the attributes
+> up front, so a message that does not fit waits for the next round.
+>
+> Fixes: 0c7d651b38d6 ("xfrm_{state, policy}: Allow to deleteall polices/st=
+ates with marks")
+> Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+> ---
+>  ip/xfrm_policy.c | 15 +++++++++++----
+>  ip/xfrm_state.c  | 19 ++++++++++++-------
+>  2 files changed, 23 insertions(+), 11 deletions(-)
+>
+> diff --git a/ip/xfrm_policy.c b/ip/xfrm_policy.c
+> index ba6f9718..8c25cb98 100644
+> --- a/ip/xfrm_policy.c
+> +++ b/ip/xfrm_policy.c
+> @@ -734,6 +734,7 @@ static int xfrm_policy_keep(struct nlmsghdr *n, void =
+*arg)
+>         __u8 ptype =3D XFRM_POLICY_TYPE_MAIN;
+>         struct nlmsghdr *new_n;
+>         struct xfrm_userpolicy_id *xpid;
+> +       int avail;
+>
+>         if (n->nlmsg_type !=3D XFRM_MSG_NEWPOLICY) {
+>                 fprintf(stderr, "Not a policy: %08x %08x %08x\n",
+> @@ -767,7 +768,10 @@ static int xfrm_policy_keep(struct nlmsghdr *n, void=
+ *arg)
+>         if (xpinfo->dir >=3D XFRM_POLICY_MAX)
+>                 return 0;
+>
+> -       if (xb->offset + NLMSG_LENGTH(sizeof(*xpid)) > xb->size)
+> +       /* make sure there is space left in the buffer for whole message =
+*/
+> +       avail =3D xb->size - xb->offset;
+> +       if (NLMSG_LENGTH(sizeof(*xpid)) + RTA_SPACE(sizeof(struct xfrm_ma=
+rk)) +
+> +           RTA_SPACE(sizeof(__u32)) > avail)
+>                 return 0;
+>
+>         new_n =3D (struct nlmsghdr *)(xb->buf + xb->offset);
+> @@ -782,7 +786,7 @@ static int xfrm_policy_keep(struct nlmsghdr *n, void =
+*arg)
+>         xpid->index =3D xpinfo->index;
+>
+>         if (tb[XFRMA_MARK]) {
+> -               int r =3D addattr_l(new_n, xb->size, XFRMA_MARK,
+> +               int r =3D addattr_l(new_n, avail, XFRMA_MARK,
+>                                   RTA_DATA(tb[XFRMA_MARK]), RTA_PAYLOAD(t=
+b[XFRMA_MARK]));
+>                 if (r < 0) {
+>                         fprintf(stderr, "%s: XFRMA_MARK failed\n", __func=
+__);
+> @@ -791,8 +795,11 @@ static int xfrm_policy_keep(struct nlmsghdr *n, void=
+ *arg)
+>         }
+>
+>         if (tb[XFRMA_IF_ID]) {
+> -               addattr32(new_n, xb->size, XFRMA_IF_ID,
+> -                         rta_getattr_u32(tb[XFRMA_IF_ID]));
+> +               if (addattr32(new_n, avail, XFRMA_IF_ID,
+> +                             rta_getattr_u32(tb[XFRMA_IF_ID]))) {
+> +                       fprintf(stderr, "%s: XFRMA_IF_ID failed\n", __fun=
+c__);
+> +                       exit(1);
+> +               }
+>         }
+>
+>         xb->offset +=3D new_n->nlmsg_len;
+> diff --git a/ip/xfrm_state.c b/ip/xfrm_state.c
+> index cbbdae99..e61d479e 100644
+> --- a/ip/xfrm_state.c
+> +++ b/ip/xfrm_state.c
+> @@ -1159,6 +1159,7 @@ static int xfrm_state_keep(struct nlmsghdr *n, void=
+ *arg)
+>         struct nlmsghdr *new_n;
+>         struct xfrm_usersa_id *xsid;
+>         struct rtattr *tb[XFRMA_MAX+1];
+> +       int avail;
+>
+>         if (n->nlmsg_type !=3D XFRM_MSG_NEWSA) {
+>                 fprintf(stderr, "Not a state: %08x %08x %08x\n",
+> @@ -1179,10 +1180,11 @@ static int xfrm_state_keep(struct nlmsghdr *n, vo=
+id *arg)
+>             xsinfo->id.proto =3D=3D IPPROTO_IPV6)
+>                 return 0;
+>
+> -       if (xb->offset > xb->size) {
+> -               fprintf(stderr, "State buffer overflow\n");
+> -               return -1;
+> -       }
+> +       /* make sure there is space left in the buffer for whole message =
+*/
+> +       avail =3D xb->size - xb->offset;
+> +       if (NLMSG_LENGTH(sizeof(*xsid)) + RTA_SPACE(sizeof(xsid->daddr)) =
++
+> +           RTA_SPACE(sizeof(struct xfrm_mark)) > avail)
+> +               return 0;
+>
+>         new_n =3D (struct nlmsghdr *)(xb->buf + xb->offset);
+>         new_n->nlmsg_len =3D NLMSG_LENGTH(sizeof(*xsid));
+> @@ -1196,13 +1198,16 @@ static int xfrm_state_keep(struct nlmsghdr *n, vo=
+id *arg)
+>         xsid->spi =3D xsinfo->id.spi;
+>         xsid->proto =3D xsinfo->id.proto;
+>
+> -       addattr_l(new_n, xb->size, XFRMA_SRCADDR, &xsinfo->saddr,
+> -                 sizeof(xsid->daddr));
+> +       if (addattr_l(new_n, avail, XFRMA_SRCADDR, &xsinfo->saddr,
+> +                     sizeof(xsid->daddr))) {
+> +               fprintf(stderr, "%s: XFRMA_SRCADDR failed\n", __func__);
+> +               exit(1);
+> +       }
+>
+>         parse_rtattr(tb, XFRMA_MAX, XFRMS_RTA(xsinfo), len);
+>
+>         if (tb[XFRMA_MARK]) {
+> -               int r =3D addattr_l(new_n, xb->size, XFRMA_MARK,
+> +               int r =3D addattr_l(new_n, avail, XFRMA_MARK,
+>                                   RTA_DATA(tb[XFRMA_MARK]), RTA_PAYLOAD(t=
+b[XFRMA_MARK]));
+>                 if (r < 0) {
+>                         fprintf(stderr, "%s: XFRMA_MARK failed\n", __func=
+__);
+> --
+> 2.53.0
+>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
 
-- [High] This patch turns three device-tree properties into hard
-  requirements without updating the DT binding or saying so in the…
-- [Medium] The hardware flow-control state does not follow the pause
-  result that phylink negotiates and reports.
-- [Medium] For GDM2/3/4, airoha_setup_phylink() sets mac_capabilities to
-  include MAC_10 | MAC_100 | MAC_1000.
-- [Low] The commit message does not fully describe what the patch does.
-
---
-
-net: airoha: add phylink support
-
-This adds phylink support to every GDM port of the airoha ethernet
-driver. GDM1 uses the internal interface. GDM2/3/4 look up PCS instances
-through pcs-handle. Phylink is connected and started in ndo_open, stopped
-in ndo_stop, GDM4 MBI fragment sizes are programmed on link up, and
-get/set_link_ksettings now go through phylink.
-
-> Add phylink support for each GDM port. For GDM1 add the internal interface
-> mode as the only supported mode. For GDM2/3/4 add the required
-> configuration of the PCS to make the external PHY or attached SFP cage
-> work.
-
-[Severity: Low]
-This isn't a bug, but is this description accurate for this patch?
-
-The MAC driver change does not touch any PCS registers. It only fills
-pcs_interfaces, num_possible_pcs and fill_available_pcs in phylink_config
-so PCS instances can be looked up through pcs-handle. The PCS programming
-itself is in the separate "net: pcs: airoha: add PCS driver for Airoha
-AN7581 SoC" commit.
-
-The message also leaves out the one MAC-side hardware change. On link up,
-GDM4 now writes speed-dependent TX/RX fragment sizes into the SGMII0 or
-SGMII1 field of the new REG_FE_GDM4_TMBI_FRAG and REG_FE_GDM4_RMBI_FRAG
-registers, protected by a new per-port link_lock mutex.
-
-The "Nothing to do in MAC, everything is handled in PCS" comments on
-airoha_mac_config() and airoha_mac_link_down() are also misleading,
-because airoha_mac_link_up() does program FE state for GDM4.
-
-> diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/ethernet/airoha/airoha_eth.c
-> index 044ad0302ef35..e41dfad58b258 100644
-> --- a/drivers/net/ethernet/airoha/airoha_eth.c
-> +++ b/drivers/net/ethernet/airoha/airoha_eth.c
-
-[ ... ]
-
-> @@ -3752,6 +3790,155 @@ bool airoha_is_valid_gdm_dev(struct airoha_eth *eth,
->  	return false;
->  }
->  
-> +/* Nothing to do in MAC, everything is handled in PCS */
-> +static void airoha_mac_config(struct phylink_config *config, unsigned int mode,
-> +			      const struct phylink_link_state *state)
-> +{
-> +}
-> +
-> +static void airoha_mac_link_up(struct phylink_config *config, struct phy_device *phy,
-> +			       unsigned int mode, phy_interface_t interface,
-> +			       int speed, int duplex, bool tx_pause, bool rx_pause)
-> +{
-> +	struct airoha_gdm_dev *dev = container_of(config, struct airoha_gdm_dev,
-> +						  phylink_config);
-> +	struct airoha_gdm_port *port = dev->port;
-> +	struct airoha_eth *eth = dev->eth;
-> +	u32 frag_size_tx, frag_size_rx;
-> +
-> +	/* TX/RX frag is configured only for GDM4 */
-> +	if (port->id != AIROHA_GDM4_IDX)
-> +		return;
-
-[Severity: Medium]
-Should tx_pause and rx_pause be applied to the hardware somewhere?
-
-airoha_setup_phylink() advertises MAC_SYM_PAUSE | MAC_ASYM_PAUSE on every
-GDM port. Phylink will negotiate pause and pass the result here, but
-airoha_mac_link_up() never uses it, and airoha_mac_config() and
-airoha_mac_link_down() are empty. GDM_INGRESS_FC_EN_MASK in
-REG_GDM_INGRESS_CFG is never written by the driver either.
-
-The only flow-control programming is in the PCS driver:
-
-drivers/net/pcs/airoha/pcs-airoha-common.c:airoha_pcs_config() {
-    ...
-	regmap_update_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-			   AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN,
-			   permit_pause_to_mac ?
-				AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN :
-				0);
-    ...
-}
-
-permit_pause_to_mac comes from link_config.pause & MLO_PAUSE_AN, and
-phylink_create() defaults link_config.pause to MLO_PAUSE_AN. No
-.get_pauseparam or .set_pauseparam is routed to phylink, so the user
-cannot change this.
-
-If the link partner advertises no pause, or only asymmetric pause, would
-the XFI MAC still send and honour PAUSE frames in both directions?
-ethtool would then report a different pause state from the one the
-hardware is actually using.
-
-[ ... ]
-
-> +static int airoha_setup_phylink(struct net_device *netdev)
-> +{
-
-[ ... ]
-
-> +	err = of_get_phy_mode(np, &phy_mode);
-> +	if (err) {
-> +		dev_err(&netdev->dev, "incorrect phy-mode\n");
-> +		return err;
-> +	}
-
-[ ... ]
-
-> +	if (port->id == AIROHA_GDM1_IDX) {
-> +		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-> +					   MAC_10000FD;
-> +
-> +		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
-> +			  config->supported_interfaces);
-> +	} else {
-> +		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-> +					   MAC_10 | MAC_100 | MAC_1000 |
-> +					   MAC_2500FD | MAC_5000FD | MAC_10000FD;
-
-[Severity: Medium]
-Can the hardware actually do half duplex here?
-
-MAC_10, MAC_100 and MAC_1000 include the HD variants, so phylink lets an
-attached SGMII PHY advertise and resolve half duplex. Nothing seems to
-program duplex, though:
-
-- airoha_mac_link_up() ignores its duplex argument
-- airoha_mac_config() is empty
-- airoha_pcs_link_up() in the PCS driver also ignores duplex
-- AIROHA_PCS_HSGMII_AN_DUPLEX_FORCE_MODE is defined but never used
-- the PCS get_state helpers hard-code state->duplex = DUPLEX_FULL
-
-Suppose an external SGMII PHY resolves 10/100/1000 half duplex, for
-example to a hub. Would that leave phylink reporting half duplex while
-the MAC/PCS still runs full duplex, giving a duplex mismatch?
-
-If the datapath is full duplex only, MAC_10FD | MAC_100FD | MAC_1000FD
-may be the right capabilities.
-
-> +
-> +		config->num_possible_pcs = fwnode_phylink_pcs_count(dev_fwnode(config->dev));
-> +		config->fill_available_pcs = airoha_fill_available_pcs;
-> +
-
-[ ... ]
-
-> +		phy_interface_copy(config->pcs_interfaces,
-> +				   config->supported_interfaces);
-> +	}
-> +
-> +	phylink = phylink_create(config, of_fwnode_handle(np),
-> +				 phy_mode, &airoha_phylink_ops);
-> +	if (IS_ERR(phylink))
-> +		return PTR_ERR(phylink);
-
-[Severity: High]
-Does this break probe for device trees that follow the current binding?
-
-phy-mode is now mandatory on every GDM node, because a failing
-of_get_phy_mode() returns an error.
-
-For GDM2/3/4, pcs_interfaces and fill_available_pcs are always set.
-num_possible_pcs comes from fwnode_phylink_pcs_count(), which returns 0
-when there is no pcs-handle or no #pcs-cells. phylink_create() then
-rejects the config:
-
-drivers/net/phy/phylink.c:phylink_create() {
-    ...
-	if (has_pcs_interfaces != has_pcs_callback ||
-	    has_pcs_interfaces != has_pcs_count) {
-		dev_err(config->dev,
-			"phylink: error: pcs_interfaces, num_possible_pcs and fill_available_pcs must be set together\n");
-		return ERR_PTR(-EINVAL);
-	}
-    ...
-}
-
-Errors from fwnode_pcs_get() other than -ENOENT/-ENODEV are also passed
-back up.
-
-airoha_alloc_gdm_device() now ends with "return
-airoha_setup_phylink(netdev)", so the failure travels up this path:
-
-airoha_probe()->airoha_alloc_gdm_port()->airoha_alloc_gdm_device()->
-airoha_setup_phylink()
-
-airoha_probe() then jumps to error_napi_stop and tears down every port,
-including the GDM1 DSA conduit.
-
-Documentation/devicetree/bindings/net/airoha,en7581-eth.yaml still
-requires only reg and compatible for the ethernet@ nodes. Its own example
-(ethernet@1, and ethernet@4 with eth-port children) has no phy-mode,
-pcs-handle or fixed-link. The binding also does not say whether pcs-handle
-goes on the GDM node or on the airoha,eth-port child.
-
-The new PCS provider only matches airoha,an7581-pcs-* compatibles, but
-this MAC driver also binds airoha,an7583-eth. Would AN7583 GDM2/3/4 nodes,
-which probed before this patch, now fail probe for the whole controller?
-
-For GDM1, if phy-mode is "internal" but there is no fixed-link or
-phy-handle, phylink stays in MLO_AN_PHY. phylink_of_phy_connect() in
-airoha_dev_open() then returns -ENODEV, so the conduit can no longer be
-opened. Is fixed-link now required on GDM1 as well?
-
-The in-tree en7581.dtsi gdm1 node already has phy-mode = "internal" and
-fixed-link, so in-tree boards look unaffected.
-
-The commit message only says:
-
-    These needs to be defined in the GDM port node using the pcs-handle
-    property.
-
-It does not say that a missing pcs-handle fails the whole controller, and
-it does not mention the phy-mode or fixed-link requirements.
-
-Could these cases fail only the affected netdev, for example by setting
-the PCS fields only when num_possible_pcs is non-zero? Could the binding
-and commit message also document the new requirements?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
+--=20
+Regards,
+Dave Seddon
++1 415 857 5102
