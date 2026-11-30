@@ -1,95 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065881;
-	b=M1UK70L4jV9ZwJVsJeltmNhbGyruQAV3gT/06N197cXqXgvWRif599roa7ZhCAUNgcCU
-	 Jq4ljEPNch+vVqRuu2EMPqB/PeevH1lm6BfdRKQsVSG3O8oKh+f+ASFk21fwKEy8jh6PD
-	 aLOsBpOwpKfLdf8BKmJk/mfWOJUf05tqrXWSc8L1XhCEj2DPvCdvKBtpi5E6Z3Vjx/6za
-	 nhMB3KCekdeQCQL4zKZbL+VuhhZy5NRJhbmdUMbV9P5DAQCsmVr4dxpV6wB6ApK7tOuNP
-	 BniPWdjo+VL+hYIcWapTPQVHSanaYtK5olJaL5ZH3RHditYeRf3ov8FAXEVSbf7CTOQ==
+	t=1796065882;
+	b=2lofrF4OrOv8zcpAaKYKb83eJkvOxDsjKspXL+/1cpeg89dA9wdcSfPXsVW5kXksJy0o
+	 DG1oJd7TyjupKY8vp8HyFli1Oys0NfMLNqpeCyGWB3O5jM4rajBdnPg7SH2QTtE2s8CR1
+	 a5xiuTbPlwMaC6yabjZp3Rxc47CazH09ZJWbYZfKRWgm9h1NOJFs8pJw9KOAMF8gY/YNN
+	 8hu9KHKcz8z96x6MHt+NoVseRR6yvBTkGNRo/DWHc7gyRHeoB1n+sdfuU4F307EC3vmqK
+	 +AcMZPsmbzAxTQkBI5tnjCfaNKrMnhILjZ4qoPXwp58mCUIAGIFDzncU4yWGaphnWZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065882;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cu6KAHqkTSC+3hwUYHOoXy5cK5jiPsowPFw6YhPlR00=;
-	b=wM6mEGeV8tfDMQCveaUG0SdOlrt4QVv7XHUdTLr2LEm4cA8fCcKCs1HLUM8jrTUtq29l
-	 tjhUUQPmnD4g5kBKML8uV28o1RI3nSBiGQGvV9AOaHuHSkovwqVj0fmtCTpZxQcLRu4Ae
-	 pZ8/5yz6t+aJABwMRbs+9NFragn9R1XLrtqGy7c+2wfsSOAReSP8wWYN0y3un3qC71dsk
-	 XU0YnMoW4vDMraAgnPQ3x3v7vV/7iEh02ucuQ5Mi2zZIWo3uQzZnuPrAOKoHaffbd4xxf
-	 SPy40GHDGV2wYnv9Rta6Zn+WYGmSD5V+mUE/svBhIAyJPVnCWsfuL//4lettSxiv9ow==
+	bh=ps1EWGXrIQHrOk7F5w1/XFH0AHhiFoL9kHXIgOCA92w=;
+	b=iX3N/wcJCCHlvCUAaQFSz5+pCjXqk9e/tzyf4BhQf4DSfijSJsM3zODvelCbYIqPzRhT
+	 UeK6r8GexhYEGf+UqvnCIGsAYSGM+/zzvuXHGdVueo3jln00IAc9Y4RSvxt54Kf2TjKi1
+	 iITM1tIQg0YuM3Om3yPfxBiv1SYzhfrR6o/8wtn8l9ukF/tGY5Aw88RZDWq31eECwkw0o
+	 dud46O055hbWmtQEj6Q4+Y8D3uk7feCniUobmCDedzymDnEXItIiSZ7hrlZF5rMtPAoT/
+	 xyfs7/pX52fhHC+kk9kexan6qOhMiuhBwa7B+xVOa4b6Kfw3OtWUOpIh0XNiaqoSOWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X+LnJRRe;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OGIE0mn8;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788C6606A32C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:11:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 788C6606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8F4606A339
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:11:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B8F4606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=X+LnJRRe
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so1383096a91.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:11:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OGIE0mn8
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f04244c3d0so84272225ad.3
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:11:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796065881; x=1796670681; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cu6KAHqkTSC+3hwUYHOoXy5cK5jiPsowPFw6YhPlR00=;
-        b=X+LnJRReOwelxV0K2xm1xeuR8MDBy+PM5hCwrQbZPasna+jptqB/aXYeFTHpIBvrzV
-         oupVwm6jSySo23XpKNF6nxFyXI8LLbL9JS++6SYhX0nK+nkFvBXwY8KC2L5eg+SiJD0B
-         WKgi7unFagKhZWjGkvf8HcuPayvs6eI6fvESGxcjYf9oYo/RWubymXeWlz7phBA0UkRX
-         HA8be4uD/bw5bZ99B8+Sp7yJvhED6gT42hwHTib0cMB6LC2BubeO7OH4HIqgVrr59Cw7
-         y2vEW4QqqdnIw8lDGLBOPbkH1DijZLD8HqsBVj7ZlxlQEbI1GLyIFjVhd7ctFWU/nXaN
-         dwSw==
+        bh=ps1EWGXrIQHrOk7F5w1/XFH0AHhiFoL9kHXIgOCA92w=;
+        b=OGIE0mn8bxI4yqTfns4pzSk37LsC16LALGYxvZMwvb/UkGFEJOTXyM41RQ32oH281F
+         dFae6D/8lvbn2gJPtvu72bJuj8LFu3LHQCHyvobtktxRhfhEndfKRzwpFCHes1ukit26
+         tnWz336oXPCvE2k4mhXE9hF4z2qZai1g9uSPBgKjwZZ2Qp8oaANzEky14xQJx/oUM3hM
+         jADjHi3OWDs0GEUBd+fTTSK7bNWgMR5n2WG8F8bcUKrratI2A428SXP1VU02jDjTUCdV
+         ey7a2/gqm0hZcfI+kk/zuccf1Pb7bSas910+4Dr8Ol5RyPa6xsZUgK4Gh+SWPLcfZGzg
+         AfQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796065881; x=1796670681;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cu6KAHqkTSC+3hwUYHOoXy5cK5jiPsowPFw6YhPlR00=;
-        b=cta61Od6bIHYPjmw7iKtxr9r009eQlPEDaF4HdFjvVIm41dowKblRQxNbkALBEy6pn
-         MfaNXK44nsZ++P10oo4lESuw3RnYPaCZce2NXhsJEq1ddBYqLU/ot/PqYioj+ENAUSVD
-         Cnc0gPVs+nQf3S/LwksxIDEEQGfBjbaH3HEFs/NJF0SPD+Oaw1WF42jRrFPMJNtoItez
-         XILiPTsKwkof14pGyYdxR7wHTB7dmrp4yKcwcuDAcYkyGT1Xpn770CkiMo3RzI6ufaj6
-         4etKxp8YULEoNgrIkugSL2XtOuoJuK0c9urZvt0JzNR1lT3QKaErj6bdaXkC2OKQBxh4
-         7uRw==
-X-Gm-Message-State: APuU4Z8/Vtibot2PFVQBk9hVFgEzwZt0ICTfGPwtUDH1J4E8c2si9t4R
-	oCB+qpUF7zyg3t4lRdFmnqiWF38YLAL9za1z+iPaLdM6eloPSAyBnUQ9aVFjM1PqhrcO1Hsz4U6
-	q52/q
-X-Gm-Gg: AZFdTZdLnMfmMq4gl2m5h37LJdXJeN1RnJxTLGmQ+n0f2yaq+/SVSzg/oJEhUul5H1Z
-	CVinkJQ654CZwvvTjN8DTSsHjMBH6XA22EF5iIcvR7gqmVrcc1KKS6WrX0e7HUJoVQSLs1UYC1+
-	0r3Pk+TxVZ9oHyiLZy2nB/1VTKc50UjjY4ts4+vD/nWoFjgLJueDtccGwwZCDGjD1UNZhTic+mV
-	cLMk+6ZmSSQ6O94Lc1/6/G/qw1qGKOzqCHNBMk5oM8sD7/jmTjHZDbXtTVMufkRHWvhX5YtnMOF
-	sTeTaw9Gf0Dl5S3B+avUemN2la4TrxOPoq4mPRudamd1D3NFT5WSFGx6VFlvZrgBuXBlYoRPnNA
-	HtIOWFAkKpmnWPGvHDVuLje6O1UkMjf3BjHl8/8XIPvbQfIjOntMfN0K55zxckbf8C78GCPffZk
-	qJKzc3Av6NlygYc+1BpncL7maNFTkeHbSP9g29a/dzQurkW+lyuO7sVHnS8ZDDOM9QO9yVzMxsY
-	XHKUG/k2S8YZFgQ1MAXuiqMMqU431x0GvMi00tAT1AdBvCrEF38hTICS7ijrWg0MaUVhpZwvl7Q
-	CJ0daWOc1k1Q3u+TKnVllI2qoXrt2eUo6ZAmCBkEw8k9MLze236xmS/SsNt0u0X5UN5U
-X-Received: by 2002:a17:90b:2e47:b0:3b4:eb3:a34e with SMTP id 98e67ed59e1d1-3b41c8fe15emr31442214a91.21.1796065880830;
-        Mon, 30 Nov 2026 11:11:20 -0800 (PST)
+        bh=ps1EWGXrIQHrOk7F5w1/XFH0AHhiFoL9kHXIgOCA92w=;
+        b=u9igBG/IUxe+C7m5SCkKKZOC71Lq3cn9cQaI9tKRfTh0e56nTEdYYBLo7Gvt6OzhkZ
+         biasqDXgvaJwfAFx4EApCNkJTc3gEyGJVK+liGZh8D+rR3fofLEYYosgDPnzrkcrmAHn
+         LfDqz2v5odg4eEon4/8m7ZfeW5C9xbwxvQqatE1w6viTKnlUQ8y6TB/RfBQGcZ+UOMWT
+         hN1owvPKvY5jn77h8CFwaS/jT6K39E6teX2aqrSHaVk9K8iW/W0j5HHHBg+Ll/DK0qk6
+         sa3uFAz64zVuwkcg1YP5nYyQHJczZNQzITKE7vjekYBBb5jHadHNcQnR7txjpAcsNM8D
+         MUOw==
+X-Gm-Message-State: APuU4Z83BVVG57dBYKHzAJvxeUPuF59UeO1NtcbdAcn4+in8LE8l70yo
+	NvYl3JqVF0eh/9l2011o8ORau70UafoYP2rRJZHdTXFah4po2XirLfmMRMj9KWdsVwkp6eWiIMj
+	Usgn5lb4=
+X-Gm-Gg: AZFdTZdvCGKma3z9/VRvgm/394TasAdlJZGPzD9gdZ5W7nLhVOJMQac8aDIs7YontFh
+	T3GByNyxT3v+kUlMBR1ueGG33uINKRdDapTg85S1FB/duhEFjQLPdCUPCc/ajl0mSx74FHAiFLh
+	AiD7g555vqqK0nMDTkuG+iSvYVe5nkKF7ABkz45GmKU4Hke4Of7Gi6hhlTYKQaw4bx00nQrcscI
+	4gqGFNyPq/WJHiR3c9KS1tHSAMB367Caw+pexLRxxGkvz+osSB2DncWMoK0nsWXHSSFgvl16uUh
+	neANvPDuadbMvr32FFaIat4xeEKy3/BLbTE1uFqvUBThYudYQ2K3S+JSYmaPjaqHqfRf5knSwPU
+	2Kp+oJWfzHl/nl+L5ek7OfAOBk64zgxCmY0o/jS+7UBJkqGNVb/ysD++9sbDL1m8yRkY6xFmljH
+	ChxBzXL9tbJ/2bi0A47v05XpMnILLO323rcz/p3EwKzolzm6SN7Ygw/fMWLyU9aws+eDOGk7TXN
+	9EnF4nIoq77x6Qfx+g4oBd7BcTaXpjNmmBmBKuZ/2805O3iTaFNwuk3dwv/uiV2NBg1Nh3pKD9g
+	eCkpwbbPQf9yEBC/2riesCywP6BDydDlW1lXWI+zoc0rw72SbOfjbhY/30KGjVOroxBBONP1vge
+	X0B17jozgy+aXcpU=
+X-Received: by 2002:a17:90a:d2cf:b0:3b0:9781:ee8b with SMTP id 98e67ed59e1d1-3b41c9e46b9mr35373192a91.26.1796065881531;
+        Mon, 30 Nov 2026 11:11:21 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm55591195a91.3.2026.11.30.11.11.20
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm55591195a91.3.2026.11.30.11.11.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:11:20 -0800 (PST)
+        Mon, 30 Nov 2026 11:11:21 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Leon Romanovsky <leon@kernel.org>,
-	bridge@lists.linux-foundation.org
-Subject: [PATCH iproute2-next 08/10] bridge, devlink, rdma: rename shadowing locals
-Date: Mon, 30 Nov 2026 10:47:09 -0800
-Message-ID: <20261130184752.545119-9-stephen@networkplumber.org>
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 09/10] ss: fix shadowed variable warnings
+Date: Mon, 30 Nov 2026 10:47:10 -0800
+Message-ID: <20261130184752.545119-10-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130184752.545119-1-stephen@networkplumber.org>
 References: <20261130184752.545119-1-stephen@networkplumber.org>
@@ -104,158 +100,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-print_mdb_entry() declares unsigned int ifindex for the entry's via
-interface, shadowing the bridge port parameter of the same name.
-
-devlink opens a local handle named rth and iterates version attributes
-in a local named version, shadowing the global rth and the version[]
-string from version.h.
-
-rdma's main() keeps its option state in locals named show_details,
-show_raw and oneline, shadowing the globals of the same names that it
-never reads.
+Rename variables to avoid shadowing.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- bridge/mdb.c      |  6 +++---
- devlink/devlink.c | 16 ++++++++--------
- rdma/rdma.c       | 20 ++++++++++----------
- 3 files changed, 21 insertions(+), 21 deletions(-)
+ ss/inet.c | 11 +++++------
+ ss/tcp.c  |  6 +++---
+ 2 files changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/bridge/mdb.c b/bridge/mdb.c
-index 112deeb9..ccaf41da 100644
---- a/bridge/mdb.c
-+++ b/bridge/mdb.c
-@@ -279,11 +279,11 @@ static void print_mdb_entry(FILE *f, int ifindex, const struct br_mdb_entry *e,
- 			   rta_getattr_u32(tb[MDBA_MDB_EATTR_SRC_VNI]));
+diff --git a/ss/inet.c b/ss/inet.c
+index 53720983..d916e23b 100644
+--- a/ss/inet.c
++++ b/ss/inet.c
+@@ -478,14 +478,13 @@ static int tcp_show_netlink_file(struct filter *f)
+ 		err = -1;
  
- 	if (tb[MDBA_MDB_EATTR_IFINDEX]) {
--		unsigned int ifindex;
-+		unsigned int via_ifindex;
+ 		if (h->nlmsg_type == NLMSG_ERROR) {
+-			struct nlmsgerr *err = (struct nlmsgerr *)NLMSG_DATA(h);
++			const struct nlmsgerr *emsg = NLMSG_DATA(h);
  
--		ifindex = rta_getattr_u32(tb[MDBA_MDB_EATTR_IFINDEX]);
-+		via_ifindex = rta_getattr_u32(tb[MDBA_MDB_EATTR_IFINDEX]);
- 		print_string(PRINT_ANY, "via", " via %s",
--			     ll_index_to_name(ifindex));
-+			     ll_index_to_name(via_ifindex));
- 	}
- 
- 	if (show_stats && tb && tb[MDBA_MDB_EATTR_TIMER]) {
-diff --git a/devlink/devlink.c b/devlink/devlink.c
-index b6b24b49..c839e92a 100644
---- a/devlink/devlink.c
-+++ b/devlink/devlink.c
-@@ -846,13 +846,13 @@ static int ifname_map_rtnl_init(struct dl *dl, const char *ifname)
- 		.i.ifi_family = AF_UNSPEC,
- 	};
- 	struct rtattr *tb[IFLA_MAX + 1];
--	struct rtnl_handle rth;
-+	struct rtnl_handle drth;
- 	struct ifinfomsg *ifi;
- 	struct nlmsghdr *n = NULL;
- 	int len;
- 	int err;
- 
--	if (rtnl_open(&rth, 0) < 0) {
-+	if (rtnl_open(&drth, 0) < 0) {
- 		pr_err("Cannot open rtnetlink\n");
- 		return -EINVAL;
- 	}
-@@ -861,7 +861,7 @@ static int ifname_map_rtnl_init(struct dl *dl, const char *ifname)
- 		  !check_ifname(ifname) ? IFLA_IFNAME : IFLA_ALT_IFNAME,
- 		  ifname, strlen(ifname) + 1);
- 
--	if (rtnl_talk(&rth, &req.n, &n) < 0) {
-+	if (rtnl_talk(&drth, &req.n, &n) < 0) {
- 		err = -EINVAL;
- 		goto out;
- 	}
-@@ -890,7 +890,7 @@ static int ifname_map_rtnl_init(struct dl *dl, const char *ifname)
- 
- out:
- 	free(n);
--	rtnl_close(&rth);
-+	rtnl_close(&drth);
- 	return err;
- }
- 
-@@ -4411,18 +4411,18 @@ static int cmd_dev_reload(struct dl *dl)
- static void pr_out_versions_single(struct dl *dl, const struct nlmsghdr *nlh,
- 				   const char *name, int type)
- {
--	struct nlattr *version;
-+	struct nlattr *ver_attr;
- 
--	mnl_attr_for_each(version, nlh, sizeof(struct genlmsghdr)) {
-+	mnl_attr_for_each(ver_attr, nlh, sizeof(struct genlmsghdr)) {
- 		struct nlattr *tb[DEVLINK_ATTR_MAX + 1] = {};
- 		const char *ver_value;
- 		const char *ver_name;
- 		int err;
- 
--		if (mnl_attr_get_type(version) != type)
-+		if (mnl_attr_get_type(ver_attr) != type)
- 			continue;
- 
--		err = mnl_attr_parse_nested(version, attr_cb, tb);
-+		err = mnl_attr_parse_nested(ver_attr, attr_cb, tb);
- 		if (err != MNL_CB_OK)
- 			continue;
- 
-diff --git a/rdma/rdma.c b/rdma/rdma.c
-index 253ac58b..9d775478 100644
---- a/rdma/rdma.c
-+++ b/rdma/rdma.c
-@@ -100,10 +100,10 @@ int main(int argc, char **argv)
- 	};
- 	bool show_driver_details = false;
- 	const char *batch_file = NULL;
--	bool show_details = false;
--	bool show_raw = false;
-+	bool details = false;
-+	bool raw = false;
- 	bool force = false;
--	bool oneline = false;
-+	bool single_line = false;
- 	struct rd rd = {};
- 	char *filename;
- 	int opt;
-@@ -121,16 +121,16 @@ int main(int argc, char **argv)
- 			++pretty;
+-			if (h->nlmsg_len < NLMSG_LENGTH(sizeof(struct nlmsgerr))) {
++			if (h->nlmsg_len < NLMSG_LENGTH(sizeof(struct nlmsgerr)))
+ 				fprintf(stderr, "ERROR truncated\n");
+-			} else {
+-				errno = -err->error;
+-				perror("TCPDIAG answered");
+-			}
++			else
++				fprintf(stderr, "TCPDIAG answered: %s\n",
++					strerror(-emsg->error));
  			break;
- 		case 'd':
--			if (show_details)
-+			if (details)
- 				show_driver_details = true;
- 			else
--				show_details = true;
-+				details = true;
- 			break;
- 		case 'r':
--			show_raw = true;
-+			raw = true;
- 			break;
- 		case 'o':
--			oneline = true;
-+			single_line = true;
- 			break;
- 		case 'j':
- 			++json;
-@@ -157,11 +157,11 @@ int main(int argc, char **argv)
- 	argc -= optind;
- 	argv += optind;
+ 		}
  
--	_SL_ = oneline ? "\\" : "\n";
-+	_SL_ = single_line ? "\\" : "\n";
+diff --git a/ss/tcp.c b/ss/tcp.c
+index 36e8cb3a..5809f9fb 100644
+--- a/ss/tcp.c
++++ b/ss/tcp.c
+@@ -451,12 +451,12 @@ void tcp_show_info(const struct nlmsghdr *nlh, struct inet_diag_msg *r,
  
--	rd.show_details = show_details;
-+	rd.show_details = details;
- 	rd.show_driver_details = show_driver_details;
--	rd.show_raw = show_raw;
-+	rd.show_raw = raw;
+ 		if (tb[INET_DIAG_BBRINFO]) {
+ 			const void *bbr_info = RTA_DATA(tb[INET_DIAG_BBRINFO]);
+-			int len = min(RTA_PAYLOAD(tb[INET_DIAG_BBRINFO]),
+-				      sizeof(*s.bbr_info));
++			int bbr_len = min(RTA_PAYLOAD(tb[INET_DIAG_BBRINFO]),
++					  sizeof(*s.bbr_info));
  
- 	err = rd_init(&rd, filename);
- 	if (err)
+ 			s.bbr_info = calloc(1, sizeof(*s.bbr_info));
+ 			if (s.bbr_info && bbr_info)
+-				memcpy(s.bbr_info, bbr_info, len);
++				memcpy(s.bbr_info, bbr_info, bbr_len);
+ 		}
+ 
+ 		if (rtt > 0 && info->tcpi_snd_mss && info->tcpi_snd_cwnd) {
 -- 
 2.53.0
 
