@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007269;
-	b=Z+M7ug4Uaorr4v3sN+PS8IVwMOQ9rfU3k3gjVvTt5voDl4mjR5yNTDsng8bLl94wmdQb
-	 TjGhGb0FuxAvgpA0aTwgaMHLgLkWMpOHzh1mnji4MyVAUnb84WKU59yCBm71jsiiW/TIC
-	 3/2VN8TujoE4mEO4VGmcwUrjJ0t31uGa7yR8L+XxqGK22/1144Gku82hhfIuoovcLQanl
-	 XV57exu3fK8D7YpDpIgZp50+7I2xVLm7Khn1bjkB6H3yltlHDl98tUGm5gZNyFkHupN0F
-	 v0x+hS+ljq2emeXU7oiZmJeI3arrk8bkitS+HPFZLyGCBD0eARnIgfQTikp4bNxmHdg==
+	t=1796007335;
+	b=qlYFv2KDOo/EmiD5okACLoWNl4zzXwSbcvNklvPyV6owdGPpvuaWpfSPELWiWSE37u0o
+	 NaFs1Nf9EWM9ReKV78CKXXB4ZPGMIY0ig7UDT6MVBoOthBTQpnQ8Amg9Uv44HYfcQagt8
+	 zp1Smk4Nyx9fXxommorEsMPWWwT91cxGgR+8BAuJypQ+QBtNYMayrzqUYhnhPuLD6s3tB
+	 By0TT14mi7Vqc/82cOKo3wNDxhKTjXvLRYBp1Zi+2E6mc2NHP0N8gUMSehBrhvJO4YLak
+	 roBEtIkbCua34ObqpriVQb6hWdT7ti8fo2p/VW5jaemuS4XWJo/4QoNIDFTMvWygRBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007335;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=6yuTvaoq2KXsXMyiY87JmxhfOogLd7FqgnHuSDicFIs=;
-	b=uLiQGxCGECwcbqOQYsFkQqWFd8lNN2vNMNPHejsau0NCBD1vcICXvdKiwnt+ZZGqKPgP
-	 w6Y0J37Xqj6AgA8TN8P6DwP/9UoGDYmGs834gr9oTNGvIgTaDOkR5K5B6kF8Q6kUS6gWb
-	 m0MEhntbHc/eEQcOrO5PpmBddUEQLyZ7QxG7cpZNyBokoIQAHdjjxqJSgmPlZJjCqQfLH
-	 wYHhwkNdsk3Jpm977SO2ytKgU4rkYnGBXUeTcaV3/qRZEuqXGGJKNG2IlUw7KfmmxlUmy
-	 iDX8y0pPQBU8TXgN3MtIdRi5yZgx2v/KUGeKc7v9rWRaiUWZ/VnHZD9H42kr3Ewb7OQ==
+	bh=FtL58swYMqii8EMPy2iB8O6rgXrIudtRrMzrORB3eug=;
+	b=14GvwTS9F6plpKzEYFKcO0tWvDLRn/qtHPtq2jorQi2YRCu28JUtufvQKdcPF9uU8LQu
+	 VgyTm4zebPLN/DzOb1Vn+mfEfEY4C6XpaCdBbrVvYx8aK16o0zaYS6zmxZmsXBxwuCRg7
+	 aDxI8mID8J3rsWS4Y6I9AEGg4JSVUhI952Vs2gssjKPtO0eAl4MvQz8g39Rhu08c8vlbY
+	 L7onBDIKERvhqwn4dhgj3kLis5Jmw6DyUTPoww211ul464SuM2AZ8zoLbX5dOqV8P02/1
+	 iW/GuYRXY3luqR3H+HUCuj6xif7g4NqZbfnE2R6UhRe6eNeyWi+J5dDUiQdW1fmRNHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lunn.ch;
 	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=s++iUbEV;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=u8QcFExF;
 	arc=none smtp.remote-ip=156.67.10.101
 Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA43606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 02:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA43606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64907606A685
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 02:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64907606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=s++iUbEV
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=u8QcFExF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
 	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
 	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=6yuTvaoq2KXsXMyiY87JmxhfOogLd7FqgnHuSDicFIs=; b=s++iUbEVEZ0KnG2cOEriZdOKaK
-	lItHjB60TeFTBHF3SPGhlCw5MoPcYWJrkUn7zs3h4XnQOhZX7wJtird4P5MLoeV7qNvs36HuY0hHp
-	eRnV9tyNV7ZLnR7wZkeGTZSyB9HKyI5hQdF9QrBOd5/8hJanqIepkrNW47aWggfBwcR0=;
+	bh=FtL58swYMqii8EMPy2iB8O6rgXrIudtRrMzrORB3eug=; b=u8QcFExFnS7CHmWVpeQSvKELyc
+	27xuyhrReSz8kxy6ujFS2IxDa9OVYdTq1LEOwgdcb4dttRKkfFKQFEB4lTQjc+0/gKFZ5FG1ljuUe
+	0qDTrHgPe02hTgNJixkyeCCK3qbo1XW2mREO/U83iazqeWWpBBHRnY7iaxlJNyaYFynM=;
 Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
 	(envelope-from <andrew@lunn.ch>)
-	id 1xXrX3-002GUM-Nt; Mon, 30 Nov 2026 03:54:21 +0100
-Date: Mon, 30 Nov 2026 03:54:21 +0100
+	id 1xXrY4-002GVu-9a; Mon, 30 Nov 2026 03:55:24 +0100
+Date: Mon, 30 Nov 2026 03:55:24 +0100
 From: Andrew Lunn <andrew@lunn.ch>
 To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Cc: Christian Marangi <ansuelsmth@gmail.com>,
@@ -54,11 +54,11 @@ Cc: Christian Marangi <ansuelsmth@gmail.com>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	kernel@collabora.com, netdev@vger.kernel.org
-Subject: Re: [PATCH net 08/14] net: phy: as21xxx: Handle IPC payload write
- errors
-Message-ID: <9d904f29-c804-441f-a163-2d8e4c319a79@lunn.ch>
+Subject: Re: [PATCH net 09/14] net: phy: as21xxx: Reject odd IPC payload
+ lengths
+Message-ID: <af5350f6-c872-4fb6-8bbd-fee62061425b@lunn.ch>
 References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
- <20261130-as21xxx-fixes-v1-8-1bd2eae6ccbc@collabora.com>
+ <20261130-as21xxx-fixes-v1-9-1bd2eae6ccbc@collabora.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,22 +70,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130-as21xxx-fixes-v1-8-1bd2eae6ccbc@collabora.com>
+In-Reply-To: <20261130-as21xxx-fixes-v1-9-1bd2eae6ccbc@collabora.com>
 
-On Mon, Nov 30, 2026 at 02:55:15AM +0200, Cristian Ciocaltea wrote:
-> aeon_ipc_send_msg() ignores the return value of phy_write_mmd() when
-> filling the IPC data registers.  On an MDIO failure the command is still
-> issued, and the firmware acts on stale or partial data left in the
-> registers.
+On Mon, Nov 30, 2026 at 02:55:16AM +0200, Cristian Ciocaltea wrote:
+> The IPC payload is transferred through 16-bit data registers, but
+> aeon_ipc_send_msg() advertises data_len bytes to the firmware while
+> writing only data_len / 2 registers.  For an odd length the last byte is
+> silently dropped, and the firmware reads whatever was left in the next
+> register.
 > 
-> Check the result of each write and abort the transfer on error,
-> propagating the error code to the caller.
-> 
-> Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
-> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+> Reject payload lengths that are not a multiple of the register width.
 
-MDIO transactions pretty much never fail, so this is
-theoretical. net-next please.
+Are there currently can callers which get this wrong?
+
+Seems like net-next.
 
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
