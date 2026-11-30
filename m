@@ -1,67 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029422;
-	b=DF7pJIsLrfqxOe0lc41Uvfsu0G3kNPJpPSespvZ/BIXdB7I4i5UI8ZKGCGzappZ6Ae/q
-	 ipAtQI6XzB7cOyMbHkxqGC/ef9EZpM/Ni5b5wXwd+EJ/c54frDMH4QJcJ5Q3fSUKFGaC0
-	 th83+nsu2HbVyDNoITz8ArnzzKPFZMQYeSxwE+ilr4nmwwWNSg4/eSgKVg0I98kDXQKbJ
-	 RedvUxrpJU485n8HLg2lDREj2aRES4QoatlL+OyuIQiRv6PZTj43Pwh8fCbqZo4U7MITd
-	 K7ueTNQ+ED+HJpDGNRYIUPxouHtZA+SgTWHt6KGTBuxYZnkkpY9CcWiyPUbgMIMJNfg==
+	t=1796029470;
+	b=e23H6lKGItOoAhtw7z/Iw/Gutk2rXT5auMFpC9PQdw+noqzBulWr+3zYXrMFqlr5Yqrz
+	 oWetxCe5Lh0kK5EuvrWO+gFZjt1uiA/RYx66i201+RwJHzJii2HHg+YeWwrRqVX+TnCDY
+	 vXw2Vp4eeXZ93fSGtT2TvhHuPVfnEDcyPyWe9++pPIfsG+UXIXesUSfV1WIWCdiCpS7Ej
+	 J6iRrkT9dQMSARQ/gObj9Ao7TLtHRQXPXxC/2BIXx9E9cpPVUDwAKZE6W9/Px3wKrOwoQ
+	 6TMySXNMsy5WC4hZ2tzjcVPqMEDc3bXNOkQUP7TPDWv5zsVnkoCCwl/kwpw6CvGMcaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:CC:From:To:
-	 Subject:X-Mailer:References:In-Reply-To;
-	bh=vIhnEJgyxHWTo5uVtGXp9a9ekpfO5jWkKppvNliXrJQ=;
-	b=3MfV/mSBStfBBy86WCvTHVGc39bgUsaIAA0RmMoA6Mh2jQJA7wSYuoreLLhvM3XLkiI/
-	 QYao82AspOMqstrorwMmhjc3qS7tmOH14IWmH16Q8dJntwsyVghGxiL9J+6+pFPx2oVpv
-	 VMtdilnLsSAl6Fp9PlnuaFsFYMrPaPhOzuHrKJBZZj/D6Mlg31C1WEBP4rrBjh8W/IoRZ
-	 4tMljLuIKUME0yL3Eu0eTl83GFOGuqRN/jOjADeY8eZGcU8xZQzs6fUSNQYE8is4JlAQw
-	 S7U87fgORj6/M/E4VnTGQXAOwSy1+qkWyDWZhZDa3yT7MF0z5gXz03V9OHeAonFpiLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029470;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=mk2+II/8RA3RFstuwk6Fx/kJ8tN1Mq+/hnaAdvOp29s=;
+	b=rAF2hgBwcvIzuFS9aJRunWA/ODT1Rydb2HVuSvL9sHiAkqwFKui+5kguE/3JPI669DmX
+	 qg+KX71Y7Gzfq7OTo2g2k444xA5qW9RV2BTE3aIIIbjMqdLMJOpaqhdZMrVsO1xx9+cEa
+	 Fwl6ZJbx+vBk1Hkf97Dl3WCU7b5ZJFvbKFZPLWGXzKdCGSBtzmJ8CaJ2M+RYBuJ4Wbucv
+	 8Nd25rqwetfmaVC1glMNeNJ3G+wm682do/v1Vkq3bfipfpZova7Y1LVIUXnV2ZM9RNRmW
+	 atY6fwmKNn55pte4XBPXdecKOawRcfuHR8luvQC0fiGQLBSIDWWsSg0GmwS9bzItzYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=cwP08byh;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD1A606A320;
-	Mon, 30 Nov 2026 09:03:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FD1A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Oxcj745V;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B89D606A32A;
+	Mon, 30 Nov 2026 09:04:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B89D606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=cwP08byh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796029422; x=1827565422;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   cc:from:to:subject:references:in-reply-to;
-  bh=L0XfYZejrmgXDIneyJqRNwFRwl6SS6zKVrfmQQ7lQ20=;
-  b=cwP08byhhRsmbRCvaAZ3MMTuehCyciW3pzEyD/UF1/MUL2PlLl7czsCO
-   DMsVF8DNJd53QN+d4VAuMI7/5HDg8iR1BE5IDVcl6UnEnYeOydNErw/2m
-   WIq14Z0HiNKZL70BO1zOOS9cWIctetk3AOdKXYQQxGkI63MDUzsKfCU/W
-   /MFktK9S4A8BtXBO8OTHI7TNYjFyRLKk+xKcI1TXCu5NmaxMfSzc3M6dM
-   JtBu3UO7P6ZZd6DTZgs2vcpcnnvAuZX8rrQ80ypaW4IpaXuh3+K+FrdtU
-   5oA0jVn3ZQnVu7UaWsZhtw4+nIqd2lE3nvoNFx322eSmpVoLj3Z9gwF1V
-   w==;
-X-CSE-ConnectionGUID: glcFoKqYQ6eL5mD9TpnOKQ==
-X-CSE-MsgGUID: mpZceOzQStSbV3GcpV8h2Q==
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="298622055"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:03:41 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 30 Nov 2026 02:03:40 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Mon, 30 Nov 2026 02:03:40 -0700
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Oxcj745V
+Received: from [10.18.180.76] (unknown [167.220.238.76])
+	by linux.microsoft.com (Postfix) with ESMTPSA id A8C9320B7166;
+	Mon, 30 Nov 2026 01:04:18 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A8C9320B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796029462;
+	bh=mk2+II/8RA3RFstuwk6Fx/kJ8tN1Mq+/hnaAdvOp29s=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Oxcj745VqpzBIyF00AKNIfHz7NGYV/PhWTC0AuD5uOr+ByZL1VJg0hFevWzNZ8hUn
+	 /KkJqKuQPl1Ql2wkSjlUA0IUzX8eP4SqRzvCxuyolmo3ZR1GyMkCleEs18bG/wODVj
+	 HYUxnH8bW0OROrDMTavpbzmbhkhirNpN0k+WE+Pg=
+Message-ID: <9d3f2b02-617f-4ced-8273-dc831568f8ec@linux.microsoft.com>
+Date: Mon, 30 Nov 2026 14:34:22 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,168 +53,268 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Mon, 30 Nov 2026 10:03:39 +0100
-Message-ID: <DN8FAKUTL6X4.P73PYB87C6WA@microchip.com>
-CC: <UNGLinuxDriver@microchip.com>, <andrew@lunn.ch>, <olteanv@gmail.com>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <linux@armlinux.org.uk>, <linux-kernel@vger.kernel.org>,
-	<netdev@vger.kernel.org>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
-Subject: Re: [PATCH net-next v2 5/5] net: dsa: lan9645x: add bridge support
-X-Mailer: aerc 0.21.0
-References: <20261127-dsa-lan9645x-add-vlan-and-bridge-offload-v2-5-84adcd919dac@microchip.com> <179585821765.3135.11957570145287110531@kernel.org>
-In-Reply-To: <179585821765.3135.11957570145287110531@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: hv_netvsc: Preserve RSS indirection table across
+ device recreation
+To: netdev-bot+sashiko@kernel.org
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
+ horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
+References: <20261125065620.1604647-1-gargaditya@linux.microsoft.com>
+ <179593625222.3146.9294740311224290988@kernel.org>
+Content-Language: en-US
+From: Aditya Garg <gargaditya@linux.microsoft.com>
+In-Reply-To: <179593625222.3146.9294740311224290988@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sat Nov 28, 2026 at 10:30 AM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On 29-11-2026 12:40, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
 > issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 3
+> 
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
 > (one such reply per series is enough).
->
-> - [Medium] The 802.1Q-only restriction for VLAN-aware bridges is checked
->   only when a port joins, in lan9645x_port_bridge_join() through=E2=80=A6
-> - [Low] In lan9645x_port_mdb_add(), the existing `mdb->vid > VLAN_MAX`
->   check (returns -EOPNOTSUPP) runs before the new=E2=80=A6
->
+> 
+> - [Medium] When subchannel setup or RSS programming fails,
+>    netvsc_attach() runs memset(nvdev->extension->rss_key, 0,…
+> - [Medium] When rndis_set_subchannel() succeeds, so num_chn > 1 and the
+>    real RX queue count is already raised, but…
+> - [Low] The commit message understates what the patch changes.
+> - [Low] The Fixes: tag points to 4cab498f33f7 (June 2023, v6.5 era).
+> - [Low] netvsc_devinfo_get() adds a kmemdup() of the RSS indirection
+>    table (rx_table_sz u16 entries, at most ITAB_NUM_MAX = 256, so up to…
+> 
 > --
->
-> net: dsa: lan9645x: add bridge support
->
-> This adds hardware bridge offload to the lan9645x DSA driver. Up to 8
-> bridges are supported, each VLAN-unaware bridge gets its own reserved VID=
-,
-> and at most one bridge can be VLAN-aware. The patch adds STP, learning,
-> flooding, host flood and ageing support, and refuses vlan_filtering
-> changes while ports are bridged. It also does not install FDB or MDB
-> entries that carry a VID on a VLAN-unaware bridge.
->
->> diff --git a/drivers/net/dsa/microchip/lan9645x/lan9645x_main.c b/driver=
-s/net/dsa/microchip/lan9645x/lan9645x_main.c
->> index e840de1c918ba..94b46082cf5c4 100644
->> --- a/drivers/net/dsa/microchip/lan9645x/lan9645x_main.c
->> +++ b/drivers/net/dsa/microchip/lan9645x/lan9645x_main.c
->
+> 
+> net: hv_netvsc: Preserve RSS indirection table across device recreation
+> 
+> This patch saves the user-configured RSS indirection table before the
+> RNDIS device is torn down. It restores the table after subchannel
+> negotiation if the table is still valid, and also carries the cached RSS
+> key across recreation. If RSS restore fails, it clears the cached table
+> and key and reports the table lost via ethtool_rxfh_indir_lost().
+> 
+> Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
+> 
+>> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
+>> index 1d43c73fd73f1..f51e7b349d7f7 100644
+>> --- a/drivers/net/hyperv/netvsc_drv.c
+>> +++ b/drivers/net/hyperv/netvsc_drv.c
+> 
 > [ ... ]
->
->> +static bool lan9645x_bridge_vlan_proto_ok(const struct net_device *br)
->> +{
->> +	u16 proto;
->> +
->> +	return !br_vlan_enabled(br) || br_vlan_get_proto(br, &proto) ||
->> +	       proto =3D=3D ETH_P_8021Q;
->> +}
->
-> [ ... ]
->
->> +static int lan9645x_port_bridge_join(struct dsa_switch *ds, int port,
->> +				     struct dsa_bridge bridge,
->> +				     bool *tx_fwd_offload,
->> +				     struct netlink_ext_ack *extack)
->> +{
->
-> [ ... ]
->
->> +	if (!lan9645x_bridge_vlan_proto_ok(bridge.dev)) {
->> +		NL_SET_ERR_MSG_MOD(extack,
->> +				   "Only 802.1Q VLAN-aware bridges are supported");
->> +		return -EINVAL;
->> +	}
->
-> [Severity: Medium]
-> Is checking the protocol only in lan9645x_port_bridge_join() enough to
-> keep the hardware and the software bridge in agreement?
->
-> Once a port has joined, a protocol change goes through
-> __br_vlan_set_proto() in net/bridge/br_vlan.c:
->
-> 	err =3D switchdev_port_attr_set(br->dev, &attr, extack);
-> 	if (err && err !=3D -EOPNOTSUPP)
-> 		return err;
->
-> The attribute is sent with SWITCHDEV_F_SKIP_EOPNOTSUPP. net/dsa/ has no
-> handler for SWITCHDEV_ATTR_ID_BRIDGE_VLAN_PROTOCOL, so a command like
-> "ip link set br0 type bridge vlan_protocol 802.1ad" succeeds on a
-> VLAN-aware bridge that already has lan9645x ports.
->
-> After that, the hardware still treats 0x8100 tags as VLAN tags, but the
-> software bridge uses 802.1ad. Take a 0x8100-tagged VID 20 frame that
-> arrives on a port with pvid 10, where the port is also a member of VLAN
-> 20. The hardware forwards it in VLAN 20, but the bridge policy would
-> classify it to VLAN 10.
->
-> The commit message mentions this limitation:
->
->   DSA does not pass SWITCHDEV_ATTR_ID_BRIDGE_VLAN_PROTOCOL to drivers,
->   so a protocol change on a bridge that is already VLAN-aware is not
->   seen.
->
-> It also says "Only bridge vlan_protocol 802.1Q is offloaded", but that
-> restriction can be bypassed after the join. Should the DSA core either
-> pass this attribute to drivers or refuse the change while ports are
-> offloaded?
->
-
-No, it is not enough, and the commit message says so. The driver refuses
-to join a VLAN-aware 802.1ad bridge, and vlan_filtering changes are
-refused while ports are bridged, so a protocol change on a bridge that is
-already VLAN-aware is the only case left.
-
-The driver cannot see that change, since net/dsa does not handle
-SWITCHDEV_ATTR_ID_BRIDGE_VLAN_PROTOCOL. This applies to every DSA driver
-that only supports 802.1Q bridges. Refusing the change or passing it to
-drivers is a DSA core change, which I think belongs in its own patch
-rather than in this series.
-
-> [ ... ]
->
->> @@ -503,6 +844,9 @@ static int lan9645x_port_mdb_add(struct dsa_switch *=
-ds, int port,
->>  	if (mdb->vid > VLAN_MAX)
->>  		return -EOPNOTSUPP;
->> =20
->> +	if (lan9645x_db_vid_unused(lan9645x, mdb->vid, &db))
->> +		return 0;
->> +
->
+> 
+>> @@ -939,6 +940,21 @@ struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
+>>   	if (nvdev) {
+>>   		ASSERT_RTNL();
+>>   
+>> +		ndc = netdev_priv(nvdev->extension->ndev);
+>> +		if (netif_is_rxfh_configured(nvdev->extension->ndev) &&
+>> +		    ndc->rx_table_sz) {
+>> +			dev_info->rss_indir_table =
+>> +				kmemdup(ndc->rx_table,
+>> +					ndc->rx_table_sz * sizeof(*ndc->rx_table),
+>> +					GFP_ATOMIC);
+> 
 > [Severity: Low]
-> Should lan9645x_db_vid_unused() be checked before the VLAN_MAX check
-> here?
->
-> On a VLAN-unaware bridge, an MDB entry with a VID in 4032..4094 gets
-> -EOPNOTSUPP on add. lan9645x_port_mdb_del() has no range check and
-> returns 0 through lan9645x_db_vid_unused().
->
-> That does not match the commit message, which says "3) An MDB entry can
-> be added with any VID" and "they are accepted without being installed".
-> It also does not match the comment above lan9645x_db_vid_unused():
->
->   so a delete skips exactly the entries that the add skipped.
->
-> br_mdb_add() does not check the VID against the VLAN group when
-> vlan_filtering is off, so a command like this reaches the driver:
->
->   bridge mdb add dev br0 port br0 grp 01:00:5e:01:01:01 permanent vid 404=
-0
->
-> For a host MDB the add fails, so dsa_port_do_mdb_add() never adds a
-> dsa_mac_addr to cpu_dp->mdbs. The later delete then fails in
-> dsa_port_do_mdb_del() with -ENOENT, and switchdev_port_obj_del_deferred()
-> logs it as an error.
->
-> The hardware ends up the same either way, since the entry is never
-> installed.
->
-> [ ... ]
+> Does this kmemdup() need GFP_ATOMIC? Only four callers reach this
+> branch: netvsc_set_channels(), netvsc_change_mtu(),
+> netvsc_set_ringparam() and netvsc_suspend(). All of them run in process
+> context with RTNL held, as the ASSERT_RTNL() above shows.
+> 
+> If this allocation fails, the MTU, channel or ring change now returns
+> -ENOMEM, or suspend is aborted. GFP_KERNEL would be less likely to fail
+> here.
+> 
 
+I used GFP_ATOMIC to match the existing dev_info allocation in this
+function. However, the callers reaching this branch can sleep, so the
+new allocation does not need GFP_ATOMIC. I will use GFP_KERNEL for the
+RSS table copy in v2.
+
+>> +			if (!dev_info->rss_indir_table) {
+>> +				kfree(dev_info);
+>> +				return NULL;
+>> +			}
+> 
+> [ ... ]
+> 
+>> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
+>>   		if (ret) {
+>>   			nvdev->max_chn = 1;
+>>   			nvdev->num_chn = 1;
+>> +		} else {
+>> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
+>> +		}
+>> +
+>> +		if (ret) {
+>> +			netdev_err(ndev,
+>> +				   "unable to restore RSS parameters (ret %d).\n",
+>> +				   ret);
+>> +			/* Do not report the saved parameters as restored. */
+>> +			memset(ndev_ctx->rx_table, 0,
+>> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
+> 
+> [Severity: Medium]
+> What happens to RX steering when rndis_set_subchannel() succeeds but
+> rndis_filter_set_rss_param() fails?
+> 
+> In that case num_chn is still greater than one and the real RX queue
+> count has already been raised. Every entry in ndev_ctx->rx_table now
+> points to queue 0.
+> 
+> If a user table was configured, ethtool_rxfh_indir_lost() is called
+> later. That tells the core the table is unconfigured, so the core
+> assumes the default spread. netvsc_get_rxfh() reports the all-zero
+> table instead.
+> 
+> If no user table was configured, nothing is reported. Before this patch,
+> that case kept the ethtool_rxfh_indir_default() table.
+> 
+> A later key-only change such as "ethtool -X ethX hkey ..." reaches
+> netvsc_set_rxfh() with rxfh->indir == NULL. rndis_set_rss_param_msg()
+> then sends the table unchanged:
+> 
+> rndis_set_rss_param_msg() {
+>      ...
+>      itab[i] = ndc->rx_table[i];
+>      ...
+> }
+> 
+> Would that program an all-zero indirection table while several channels
+> are open? All RX would go to queue 0 while ethtool reports the default
+> table.
+> 
+
+The caches are cleared deliberately. Once RSS restoration fails, 
+retaining the saved values would misleadingly report them as restored.
+
+Substituting defaults would be no more accurate and could suppress 
+matching netlink retries before they reach the driver.
+
+The failure is logged. Recovery under this policy requires explicitly
+configuring both the key and table again. A partial update retains the
+zeroed value of the omitted parameter.
+
+>> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
+> 
+> [Severity: Medium]
+> Can this zeroed key later be programmed into the host as the real
+> Toeplitz key? Nothing in the driver treats an all-zero rss_key as
+> invalid.
+> 
+> The next recreation can be an MTU change, ethtool -L, ethtool -G, or a
+> resume. In each case netvsc_devinfo_get() copies the zero key into
+> dev_info->rss_key. The new memcpy() in rndis_filter_device_add() then
+> copies it into the new rndis_device, and netvsc_attach() programs it:
+> 
+> netvsc_attach()
+>      rndis_set_subchannel()   /* succeeds this time */
+>      rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key)
+> 
+> A table-only "ethtool -X" retry also uses the zero key. When no hkey is
+> given, netvsc_set_rxfh() gets rxfh->key == NULL and falls back to the
+> cached key:
+> 
+> netvsc_set_rxfh() {
+>      ...
+>      key = rndis_dev->rss_key;
+>      ...
+> }
+> 
+> rndis_set_rss_param_msg() copies the key into an NDIS_HASH_FUNC_TOEPLITZ
+> request. A Toeplitz hash with an all-zero key is 0 for every packet, so
+> every flow would select indirection entry 0. Isn't that the same
+> all-RX-on-one-queue symptom this patch is fixing?
+> 
+> On success, rndis_set_rss_param_msg() also writes the key back into
+> rdev->rss_key. The zero key would then persist across later recreations
+> until the user sets a key explicitly.
+> 
+> The commit message says the caches are cleared so that netlink retries
+> are not skipped as matching. Could the driver keep the last valid key
+> (or netvsc_hash_key) for programming, and track the "not applied" state
+> separately?
+> 
+>> +			rss_failed = true;
+>>   		}
+>>   	}
+> 
+> [ ... ]
+> 
+
+The same reasoning applies to the key as explained above: the failed 
+request does not tell us whether the host accepted either parameter. 
+Yes, a table-only update or a later recreation can reuse the zero key; 
+recovery under this policy requires explicitly reconfiguring both 
+parameters, as noted above.
+
+>> @@ -1066,6 +1097,14 @@ static int netvsc_attach(struct net_device *ndev,
+>>   			netif_carrier_on(ndev);
+>>   	}
+>>   
+>> +	/* Check whether the custom RSS table was lost and notify ethtool. */
+>> +	if (netif_is_rxfh_configured(ndev) &&
+>> +	    (rss_failed || !ndev_ctx->rx_table_sz ||
+>> +	     ndev_ctx->rx_table_sz != dev_info->rss_indir_size ||
+>> +	     memcmp(ndev_ctx->rx_table, dev_info->rss_indir_table,
+>> +		    dev_info->rss_indir_size * sizeof(*ndev_ctx->rx_table))))
+>> +		ethtool_rxfh_indir_lost(ndev);
+> 
+> [Severity: Low]
+> The Fixes: tag points to 4cab498f33f7 ("hv_netvsc: Allocate rx
+> indirection table size dynamically"), which is from the v6.5 era. This
+> fix depends on two things added much later, in commit 0475f9e779b456
+> (2026): ethtool_rxfh_indir_lost(), and the netif_is_rxfh_configured()
+> that reads dev->ethtool->rss_indir_user_size.
+> 
+> Stable trees that have 4cab498f33f7 but not 0475f9e779b456 can't take
+> this patch as written. A backport would need another way to clear the
+> user-configured state, such as the older IFF_RXFH_CONFIGURED flag.
+> Should the commit message mention this dependency?
+> 
+
+will update commit message with this in v2
+
+>> +
+>>   	return 0;
+> 
+> [ ... ]
+> 
+>> @@ -2719,6 +2758,11 @@ static int netvsc_suspend(struct hv_device *dev)
+>>   		goto out;
+>>   	}
+>>   	ret = netvsc_detach(net, nvdev);
+>> +	if (ret) {
+>> +		netvsc_devinfo_put(ndev_ctx->saved_netvsc_dev_info);
+>> +		ndev_ctx->saved_netvsc_dev_info = NULL;
+>> +	}
+> 
+> [Severity: Low]
+> This isn't a bug, but this hunk is a separate fix that the commit
+> message doesn't mention. Before this patch, a failed netvsc_detach()
+> leaked the saved devinfo and its bpf_prog reference.
+> saved_netvsc_dev_info is otherwise only freed in netvsc_resume(). Could
+> the commit message describe this change?
+> 
+> The commit message also says:
+> 
+>    "Changing the MTU recreates the RNDIS device and frees the RSS
+>    indirection table."
+> 
+> MTU changes are not the only trigger. netvsc_set_channels(),
+> netvsc_set_ringparam() and netvsc_resume() use the same
+> netvsc_devinfo_get()/netvsc_detach()/netvsc_attach() sequence. They had
+> the same zeroed-table problem and are fixed here too. Could the commit
+> message list these triggers as well?
+> 
+
+will update commit message in v2
+
+pw-bot: cr
