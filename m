@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055027;
-	b=4IL7UEISLQAdc4hHJkosaPuze4qdIVpTsY5FHQbATpU4att/P7/feSORdRMgLJoz8mtV
-	 xOJWgXNuagJGfUORjYVFIeM4EGAQjI5m+6AeK7JBQM8X9t99axBhBafZJCvudle2FRy+s
-	 2Gyj/QITegKQ7DDq3zkvl9RU+vER/Slm9LcpF3lL2WaZUHAhKGY9MVhcsN/JyxWhH5vNO
-	 ZnIcUnBKPxpu0qtLCBB7qRBh4zRVDZ+SUheTbvODxh7NhfWz38hWHHkqRBtTjgyylsBz4
-	 8vNfpl1JSPZN5JXquAeMCErsh07KjoVll7YNLKUzjNO7i+ut7dAlG+RvzrD1SQqCApQ==
+	t=1796055028;
+	b=ucjDWLidrVPhgTCQSYvslD5Ky1CvCnCoIVSgohvXvrGp6y0GqqAy2TofbHA7FEbyqpUX
+	 A6ATyRbqor7BvYVEISYgG2Lc8yYNdqvubEBtFbu6wsuQYRCMVTndtHqndvtUEX5HPnwIe
+	 XQOGzis2TmuiNFcNot3Rk57Uigmv7rqMNMPeuLUIVIiKAFuM46UHf/MAWZoAjgYZY1cOm
+	 LQWMgeu442wgXhw4bazIoJntUUbZkST4YXdG00uATzaRFpoQo7oLrHo0jVynnxPCDzSNU
+	 X+ssSHbAw2UKcoSo8+K+xeAn6v/R9/4ARY4hWwZOgC+bfIn8vEdywSJdmN5FlpvwVYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055028;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=a3y+zdlOPKo2UWXiemTIZPcVKQb4/XMGrXMd5flT6XQ=;
-	b=Suko2haiUp+Dp0EXHhQDKJHEphzSE/4V9tCO9kRD3ORyo7jpZkqESPmp9BmJwnouLCJ0
-	 DJv4p+1SjxEZ2682uqH5Y3XXcywBTVEeEhNXARSUGy3TbnyfPdgUZp5zU8rUfLctgFnNQ
-	 KyST72odzt2jfUxERLbnZjbR0ZY9OvRiaqO9hRmEfMFShslhDiAlC3aHjitC0vvy29yJg
-	 rUxpU+GEVbPszlHCeuXONKjeSzgvZcmzN0OeKW85X4A5oOeuZGXtOzlq0ifTXN1Xg49UA
-	 gigCiHSPRNWirlZMNmFAFjI4TesJ6fEylCVLTWGGx+56eNNRK2wb4a/fJwlbC5KlGGA==
+	bh=2jZpbuY0pwNJYd3ifwLO0yajXSt1i/KinadI2VD9g1c=;
+	b=kgzdMknWSp/FD+K+vRRi6EpNJiqm21xLIW2uw5ygFkOf4P3XzBZjSICeWcM/2DP9i4Sh
+	 CpdE9OjvgEUIn/QO7SApKXD/+uvGhgcElAnE7yC7JymAUGJl7N2HDrUaCmqVnY5UxtQXr
+	 8suwIxPNwIjCiMZ7fZZ6X/++hiUqdjX8lmVo8apVpLQx8/JRsVAtSjHG0UgjU8HaiG0DB
+	 cDFkf2QGITA0hFRXg41wlW9zz4S54lK4Aq0q6dtM2+wWMoaTjPy8a3QtkeuGsYzW0TWew
+	 E7rpcMijc0/K/IeIZdkCKMzkhmGg24K7lbMZvaderXsWJ8dmeqQe/u+y5APIj4mEN2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7ZoQbFP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX3wOsXj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B68606A327
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF83606A334;
+	Mon, 30 Nov 2026 16:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7ZoQbFP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AD521F0089C;
-	Mon, 30 Nov 2026 16:10:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX3wOsXj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024A11F00899;
+	Mon, 30 Nov 2026 16:10:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055026;
-	bh=a3y+zdlOPKo2UWXiemTIZPcVKQb4/XMGrXMd5flT6XQ=;
+	s=k20260515; t=1796055028;
+	bh=2jZpbuY0pwNJYd3ifwLO0yajXSt1i/KinadI2VD9g1c=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=l7ZoQbFPDUyJqNwJN7x6Ww1sBmhcOGocK0l6ZaImLK6aHzsjLzBWaSbc1lwXK9sZK
-	 JppD8TrcE0/vk+HO9oJdrKWevUZCGVdNnhyBdTed9YZlUC0ljMmk1eVHvSgf8/BMC6
-	 ydIpnf2JWV3fLaoFLGPjN5/DIq5+m+S7Ebl30UNeDsD01L2k09+Ds1a1k32CgrNeLj
-	 X2l32dsdRMBWPmTNuJGW5o/THa+LjPDkYQ1cuKqYvUKHqFAFicsv/e/TsLJiBnaW+L
-	 Trw1sRgA7awqq3KTIcD4DkzNH4oMBFiBNGk6f0wdK9VeylB0LZ9XprShBM/uwfZRSC
-	 AN8wc6mQ1D2IQ==
+	b=RX3wOsXjHT8bddtLLaNiykRNqBlulqLpAVDZO5q8OCkjJqoU8TkmwsgN1oGzN/+KX
+	 RH8OzKJh/XYB2Fhwm+q3wYM34+KjCy+BiJCaZi83bS6og1n225jcFe2DCCUyQJS0v1
+	 VZulO4tn6qhPpCDnnIl2LrvMPJnpKrLCWfiTWZBGDm+L88U9HsY7ashjh/Hbta2MTW
+	 k0RZ+XeOSZdYxX5TpMKBKXHyCiFe8yy2gFfujkUlpYMQgf2tC1karaXrwn0yWH2I65
+	 AqJVGoH/zVzn4r22mwDRtGavv5PUXmWRNBSL7qIcXHq3F77pyBTYEazAvjztrs/LHz
+	 TvOCrVLpJtP4A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 718C339E4DAB;
-	Mon, 30 Nov 2026 16:10:26 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB87239E4DAB;
+	Mon, 30 Nov 2026 16:10:27 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,37 +54,43 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v4] net: phy: marvell: add support for PHY LEDs
- polarity modes
+Subject: Re: [PATCH net-next v5] ip6_gre: fix changelink conflict checks for
+ L2
+ tunnels
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179605502499.3403811.18384114976656139347.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 16:10:24 +0000
-References: <20261124202054.1070702-1-olek2@wp.pl>
-In-Reply-To: <20261124202054.1070702-1-olek2@wp.pl>
-To: Aleksander Jan Bajkowski <olek2@wp.pl>
-Cc: skyline@mail.ru, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org
+ <179605502649.3403811.5419579055586948978.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 16:10:26 +0000
+References: 
+ <179535496489.1244648.10031965997557933761.ip6gre-v5@cmss.chinamobile.com>
+In-Reply-To: 
+ <179535496489.1244648.10031965997557933761.ip6gre-v5@cmss.chinamobile.com>
+To: Xia Yan <yanxia@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, linux-kernel@vger.kernel.org, kuniyu@google.com,
+ xeb@mail.ru, yana06070@163.com, netdev-bot+sashiko@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 19:11:35 +0100 you wrote:
-> Add the led_polarity_set callback for setting LED polarity. Implement
-> this callback for the 88E1116R, 88E1318 and 88E1510 PHYs. This should
-> also work on other Marvell PHYs, but I don't have access to the TRM or
-> the hardware.
+On Sun, 22 Nov 2026 21:42:44 +0800 you wrote:
+> ip6gre_changelink_common() calls ip6gre_tunnel_locate(), which only
+> looks for ARPHRD_IP6GRE devices. The same helper also handles ip6gretap
+> and ip6erspan devices.
 > 
-> Tested on Adapteva Paralella board with Marvell 88E1318 PHY.
+> An L2 tunnel can therefore change its parameters to match another L2
+> tunnel, and incoming packets can be delivered to the wrong interface.
+> An L3 tunnel with matching parameters can also make a valid L2 update
+> fail with EEXIST.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v4] net: phy: marvell: add support for PHY LEDs polarity modes
-    https://git.kernel.org/netdev/net-next/c/9b6d22791961
+  - [net-next,v5] ip6_gre: fix changelink conflict checks for L2 tunnels
+    https://git.kernel.org/netdev/net-next/c/e9ae02085757
 
 You are awesome, thank you!
 -- 
