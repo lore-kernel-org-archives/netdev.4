@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028499;
-	b=qCxym3NIjjDH7iltsfP9AKu12b+s+mis5subya+YaZ0pEXyw+QJbv/7badqu2T6i0ebT
-	 TWXIWnQzDGL5faEE7bK9QaCWp487ewMKae1LM/GrcPBXXxCNLhZC5X56RJB8v7CkXZbDQ
-	 YJguGYV9WOmp0KVJeMd3cFf8mftD9qpykxJm7Rt2s9F/hVDKuKpCNUnafTtM/q3JqZoJB
-	 dONA6ANfsr0ALqYrGF4cjLtINV4rK4piZF7w56djXOTaF+ihcfBKOvOZAGPoCstk2chJ9
-	 fzFZlHzYc5q9TxXTA2klwZ/9f/V6M35qZPG1f4L5VcpcsRuf+lE/LFr3cO5BvBJ6wSg==
+	t=1796028525;
+	b=H9kzAW3NMmADJm3xf1916Ovmma8yC91PuCa7BdlgV3os14HucwViDxTeClwM28BVLk5T
+	 oEH+CxLpQqsnzdZ5sBHTjWtn4tplRiym1SfAMcZBm+KWYWvWHOis7WKwEgnBV/AbVV14I
+	 zNCI+ehXsewMWMNx0twhZhmh+AaWkj6x3ZvOgNVBxOvdpQjwMJIJ8iviSI4qZltbDTybP
+	 i2q3fPAacC6KI+TwgLQIrZPkbT1+ZLVZZk5ksrLL/Sbmu061g0wn2XFH8vPUg6cKUbgcl
+	 AUa94xH3VSc2bfXQA76Lbjb21kNnWqc53brde3xWqcj8sZgAvTQ8mkXbUrW5C8pwM0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028499;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=onHsg3QZkc5yt54a2Asy82M2VbUQvVu1ImTBn3nAazE=;
-	b=CyOzT7GOG1HpCiSNr8e5+DlA+gZpVnONPRQTYRymFBrX6APFvu8VLvZxT0E9BP6Kxuq6
-	 SCZ6Vh1TgcXqOjrNLBLDZj0454KDoNkwhqUM7laqox10qwZ264lNbdCUREqCmG8RhBOmz
-	 bj8yl68y3hVnMER5HW5irHUk+o/3RsOzq9M41GmTCze6TJcTavD6kzFwv83ZapsxaCfvQ
-	 +YubBzgSzifzyyPLTm0CqtObKmEwT3rphPzHUXD0LlpP1f8zx5tkOGyQfpgNIH+GxR99k
-	 zLAre+ImvYfVQuucRi4l1gSlobbMVFHB1528FOq2OK51s8Skc0KLDU/qvmgGbKbPobQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028525;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PAGbqr8kfVB7TF6p6uQ+3fM7pGJ8vhXBy057mxNlOCE=;
+	b=puevP410Pj4rIBnCV/byXyJlq4oqjgZM7q9T/MfJd7ARQNn+plpYaN6CZYfSUbRq7EYt
+	 HeDO+HfzpTub7CUxh/0bWPC+ArK2YWkRMDKujaol4ebotX3nURh+cZsCYJvUREXwQcycC
+	 HWYQ4lxfJnFU30FZUMo8y8F9fb04/2W6ePSAi16x1oEO09647kki9VpC/02vnTrVObQ6X
+	 ge3RnbH5Hh8Ns0pHFlRymKUatMp00eN63hPVmql1xKZYhLv1l5oplgeZgkEjCAmz91+Sa
+	 Y6kECa6CxpqhLKaVXa1TK5iR37+EnX0ZzB5DAJjFhSKuB2TzPDbJKSsq6Vq60nZNiJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnQdydcZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="D/xEYVyx";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EA24F606A33B;
-	Mon, 30 Nov 2026 08:48:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 155D3606A6A2;
+	Mon, 30 Nov 2026 08:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 155D3606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnQdydcZ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BDC331F000C1;
-	Mon, 30 Nov 2026 08:48:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796028498;
-	bh=onHsg3QZkc5yt54a2Asy82M2VbUQvVu1ImTBn3nAazE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RnQdydcZ1la1lskNt7WnzXZVYziGsQoD3wYGnAvForkjUIQCmN6ZFhFYtCgINWvW5
-	 SnSFqGmh5KLNwMqwggt0tFZyawGJD0ve9IsA0kh0bHMBXImqNf6N3Q++oiz5yJPz45
-	 7v41K661LshgPj60F14e7kiLDh5xKpyEa4QcvSiKDQt9THGBDOJ9Hbhhej4B3PyFXQ
-	 +IJhd3pA0rQDrTdD2n1zmo4u03yiB5q0137SRrF65/tm/aatpF1rAnp4YYDkU/nYub
-	 4tkB1Qv+wkTlklwTav8/jZBNZIw1R8I9W2WkWnkWb1SftHTA8q3eOvomJK2fHbh7O1
-	 5+7OBvZnt4r4A==
-Date: Mon, 30 Nov 2026 09:48:14 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>, Andrew Halaney <ahalaney@redhat.com>, 
-	Richard Cochran <richardcochran@gmail.com>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v4 1/2] arm64: dts: qcom: lemans: fix iommus SID mask for
- ethernet nodes
-Message-ID: <qdqdv7nghqiij4lo3fgzfpwyj3ecdtrjdpaladwu72gvtq7b6m@cmw77sohwdrc>
-References: <20261127-sa8255p-emac-dts-v4-0-f0c5a95cc6c0@oss.qualcomm.com>
- <20261127-sa8255p-emac-dts-v4-1-f0c5a95cc6c0@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D/xEYVyx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=PA
+	Gbqr8kfVB7TF6p6uQ+3fM7pGJ8vhXBy057mxNlOCE=; b=D/xEYVyxFMuIqq0I0y
+	I6smoWzfSqEyOII1csclOP8fuQBr+udrAdiA5rfH+UsyjEG0nz55PVfgthY0Oe3J
+	Cu5mwBV6j1rUbFRfAt3ILmQXamdXmR9fBbATZ3cbSup7mz2TAJzi3Cqb7jOmDU6I
+	jhOikSttUns8W7W3Y/TmwHupk=
+Received: from colol4bi5.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wAXBzk5OA1r1fjyLQ--.10604S2;
+	Mon, 30 Nov 2026 16:47:54 +0800 (CST)
+From: Binbin Deng <18983559317@163.com>
+To: jhs@mojatatu.com,
+	jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Binbin Deng <18983559317@163.com>
+Subject: [PATCH net v1] net: sched: fully initialize tcf_chain before publishing it with RCU
+Date: Mon, 30 Nov 2026 16:47:51 +0800
+Message-ID: <20261130084751.151177-1-18983559317@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,24 +65,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-sa8255p-emac-dts-v4-1-f0c5a95cc6c0@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAXBzk5OA1r1fjyLQ--.10604S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kr17tr1kXFW5CF45WrW5trb_yoW8WrWUpr
+	sxW348K34DWryxXrs5J3W7Gr1xKw4xW3WUZrZ8Ka1IyrnxWrsrK3Z8Ka129FyrGr42yrnF
+	qFWfXry5Zrs8AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pimsU_UUUUU=
+X-CM-SenderInfo: jprymmytvvmjmrxbiqqrwthudrp/xtbC4Bo6HmsNODq9WQAA3e
 
-On Fri, Nov 27, 2026 at 05:07:37PM +0100, Bartosz Golaszewski wrote:
-> The iommus mask for ethernet nodes is wrong, it makes the SMMU mask 16
-> stream IDs per MAC. We should actually only use 8 SIDs. This has
-> triggered a crash on sa8255p after a boot firmware update. Use the
-> correct value of 0x7.
-> 
-> Fixes: e952348a7cc7 ("arm64: dts: qcom: sa8775p: add a node for EMAC1")
-> Fixes: ff499a0fbb23 ("arm64: dts: qcom: sa8775p: add the first 1Gb ethernet interface")
-> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
+tcf_chain_create() publishes a newly allocated struct tcf_chain with
+list_add_tail_rcu() before initializing chain->block, chain->index and
+chain->refcnt; mutex_init(&chain->filter_chain_lock) also happens after
+the publication.
 
-Bjorn, can you queue this for fixes please? This bug makes it impossible
-to boot sa8255p with more recent boot firmware.
+tcf_chain_lookup_rcu() walks block->chain_list without any lock and
+reads chain->index for every packet that is classified with a tc chain
+redirect (TC_SKB_EXT) attached. A concurrent lookup can therefore
+observe a half-initialized chain, e.g. match chain index 0 against a
+chain whose index has not been stored yet, or fail to match a chain
+that is being created; traffic falling into the window is transiently
+dropped or steered into the wrong chain.
 
-Thanks,
-Bartosz
+Fix by initializing all fields before the RCU publication, so a chain
+is only ever visible to readers fully initialized.
+
+Signed-off-by: Binbin Deng <18983559317@163.com>
+---
+ net/sched/cls_api.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/sched/cls_api.c b/net/sched/cls_api.c
+index c47d2ee13641..a3302dffd3c4 100644
+--- a/net/sched/cls_api.c
++++ b/net/sched/cls_api.c
+@@ -520,13 +520,13 @@ static struct tcf_chain *tcf_chain_create(struct tcf_block *block,
+ 	chain = kzalloc_obj(*chain);
+ 	if (!chain)
+ 		return NULL;
+-	list_add_tail_rcu(&chain->list, &block->chain_list);
+ 	mutex_init(&chain->filter_chain_lock);
+ 	chain->block = block;
+ 	chain->index = chain_index;
+ 	chain->refcnt = 1;
+ 	if (!chain->index)
+ 		block->chain0.chain = chain;
++	list_add_tail_rcu(&chain->list, &block->chain_list);
+ 	return chain;
+ }
+ 
+-- 
+2.43.0
+
