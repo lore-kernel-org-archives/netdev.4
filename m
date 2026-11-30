@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060196;
-	b=UXaRhkJjjI0hg9GBk6kKwhz090Sa7Dyd756ftwiWYvtPoWFiZ2LreKdV7coZ9wByF5sZ
-	 1hS5ACSaycq1EoynYbi7WMq0Nlr1lZtBHKFMIbqcos8qBbS/2PgkebKHvt/bK+CJTQyAe
-	 UraMOqdYxUnx1NjtoJOHch/MEXU6JiZzOBkMgHpLeI0vt8Ecy2WX8+t24cuDJElbXb49e
-	 RMiH7zOlj1HYtXUtTDEH48qTzrTn/z2DgxEOH9XEwmqlRRhG49FulvAOy6LPhCl7kOvps
-	 1yDrdpeQfSsDwaKlrfHksaAd1HGrH6fpQ9iisFdB2rvqWMJTGK4Sh4N7dpxpw4/ZC6g==
+	t=1796060197;
+	b=dgfaoomUKGchJsiwqzBzE7QoRpOYZxI6XLQImcry2/QA+T/dmIRnnI/b2lcV0UFKsgPb
+	 8rTFENCgj8YQa3Hb0HR4PfVindd3TBe9OnRUa5QauhSSPUXSENwGkoc6XPQc7CdDixliR
+	 N5M2rwIhykyR6+ExI0FCpZgcrXJfzgA9gVjXJDga2BTwDmmj3+AszW2Eq8/nfDVeR0KQ3
+	 MbiM4rOoV+jzVY3o/LXaps+5wZDdF5x9U8qqO689k2McWz/+ajcnpYf7Nft1BHgrixvI6
+	 rj95dKYFv62GHwxHf67uhxOda4hWcx1cFZ+c/T9jAuC/QUDW4g87H3PCSYmsBQ2iOUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060197;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XgkZvR8AJevoy0RxzcR61uyxyAVDfD/QX7iLRvmcLjI=;
-	b=5WyvUkNtIAjPDZpz62pZ00y3SO2fkhCDv6XJtu67h5qR5Yt3VRLROknXgbmpxJW8K2r6
-	 EEqRonXp4BB6o/5pPzFvLWBhSUo/Kxv1dV2+r6CD0j91RbanAtizjPoYvbBjfHkv1ocng
-	 Z16V34vh5UNT738sopqEf+/e85B7W7quLHcOIhp5ocELwgSsUsIRmb465Q3h/T+jPKk0e
-	 mM7IqaNSNDrGefvZ4OxEkUcrQZD1Fooz6GD1epdkDmTKkoXOLIQNgaDMe8nGDahRfjCf3
-	 8jjhFrkh7nXMVIjMcz0ylrSYfqD66Je4vgX6+4AfwQ/brdMytdhXZmSGvTIR3C46TSQ==
+	bh=fz3a1sqhNfIGZhkKo/jItegHmQUDmRDIjXoxA29qErI=;
+	b=JBZkIYgCeQtKZ2rQz8/5go+1msmV44QufcSJRLvwI2yv1/x3pAYBwwdExhDNyRiYXm7t
+	 HU1xk+cSDPI7T/yb7b+JU5ourdvekjQYyVBXhC6h+OgQcbF95HUAptKzpWyGaqXrHsQ+8
+	 YQi4JKKfvg2/+5Bzvp2q9rzUc4Xz0RN8bImRSBgykO/RRDQnCzR5rOLEhKP14XAWAitf2
+	 e/NmkWic89b5FgwbSAZ5yWG67352MIZUEXouzdO5HuiI/KSY2bP2sZ/jKTR3t9eg9U88u
+	 Go8EFhvTv6v9BBVSvZrEzSzX0/f9I3cevz16CH9a8CDuCxBiozOQLqJJ9vQna7MuPZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlAJt9+E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8y7Ckze;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C9C6606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B30C606A32D
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlAJt9+E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54491F00896;
-	Mon, 30 Nov 2026 17:36:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8y7Ckze
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338E71F00898;
+	Mon, 30 Nov 2026 17:36:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796060195;
-	bh=XgkZvR8AJevoy0RxzcR61uyxyAVDfD/QX7iLRvmcLjI=;
+	s=k20260515; t=1796060196;
+	bh=fz3a1sqhNfIGZhkKo/jItegHmQUDmRDIjXoxA29qErI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VlAJt9+EutfGvrO0JbrOWFCR94KFS5cY5sCpc52bLwuJjhoDHxRNnLpJJfd8el0Zs
-	 mfQY80RuSWcsKKAibElSNz7WFguBixnCuIEAa+u8SezaeuK0oje98/QyFEHc3JXnLJ
-	 fhTFKdn96/kRf0b7OiRcRTfihIyw37A49dRU0Q5eDGU4j3qmYW5gefVX0QAvt1Ql5l
-	 B/99T9eE0gQ5iK8lFL5FPy5t78GRcxu833clsC4n+ZY7SGOJ+mbyW3iRSca0ls8a2S
-	 SUlareLqPGl9kscrhTdNKbe4+Kbb+lwvG6SlUqaI9cmSp7yz5586F8GuUUWqZ392sk
-	 XmGwQ4XTSwzDA==
-Subject: Re: [PATCH net-next v2 2/5] net: remove header_ops->validate and
- dev_validate_header()
+	b=U8y7Ckze4/nYjWvZDbQkyNXpQbY1gEniJt+43DyJn1//LWk0Yz9t0lN4KSXT2dcEV
+	 wWOns+2QMz+PMwHegB9m9vrnMEs2hZ+BF400+y6J6mfLH6GYc1pCqJdVgtEmd30S2V
+	 DhlildzzLpdYMqpwUL09z7U1m/6ocoHSBwHjyDYO43ZymxQIkey/K3e+ZR1Hd0+jCe
+	 ht6saZKb8ABVnVXy8yTlXcpzGI4l8rPPFJVVfbs2uH5MGh4OMPP5ESAuLNTEqwwYTa
+	 vAViumuST6WGu4O+1OjrCG4snx9n65SV6jOXteLcAiOW69UX9pW9iKRAN/rZCRdDqm
+	 6ob88TcTAxfMg==
+Subject: Re: [PATCH net-next v2 3/5] packet: reset network header on all
+ headerless devices
 From: netdev-bot+sashiko@kernel.org
 To: willemb@google.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  elder@kernel.org
-Date: Mon, 30 Nov 2026 17:36:34 +0000
-Message-ID: <179606019437.3146.10783592066760126998@kernel.org>
-In-Reply-To: <20261129163327.893403-3-willemb@google.com>
-References: <20261129163327.893403-3-willemb@google.com>
-X-sashiko-severity: Medium
+Date: Mon, 30 Nov 2026 17:36:35 +0000
+Message-ID: <179606019574.3146.12031209728256474661@kernel.org>
+In-Reply-To: <20261129163327.893403-4-willemb@google.com>
+References: <20261129163327.893403-4-willemb@google.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -67,7 +67,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,162 +75,122 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] packet: re-reading hard_header_len in packet_snd() and
-  tpacket_fill_skb()
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  rewrites the exact comparison involved and keeps it inconsistent.
+- [High] packet_snd() (net/packet/af_packet.c) can build an skb whose
+  network header lies past the end of the packet, on devices that have a…
 
 --
 
-net: remove header_ops->validate and dev_validate_header()
+packet: reset network header on all headerless devices
 
-This commit removes header_ops->validate and dev_validate_header(). AX.25
-was the only validate implementation and has been removed, and the
-CAP_SYS_RAWIO bypass is also gone. The three af_packet callers now compare
-directly against READ_ONCE(dev->hard_header_len).
+This replaces the min_header_len based heuristic in packet_snd() with a
+!dev_has_header(dev) check before resetting the network header on
+SOCK_RAW sends. It adds the same check to tpacket_fill_skb(). It also
+switches packet_sendmsg_spkt() from dev->header_ops to
+dev_has_header(dev).
 
 > diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-> index 037b4e55ca3df..0ea3036bee249 100644
+> index 0ea3036bee249..4ff7a2cc11e54 100644
 > --- a/net/packet/af_packet.c
 > +++ b/net/packet/af_packet.c
 
 [ ... ]
 
-> @@ -2664,7 +2664,7 @@ static int tpacket_fill_skb(struct packet_sock *po, struct sk_buff *skb,
->  		err = skb_store_bits(skb, 0, data, hdrlen);
->  		if (unlikely(err))
->  			return err;
-> -		if (!dev_validate_header(dev, skb->data, hdrlen))
-> +		if (hdrlen < READ_ONCE(dev->hard_header_len))
->  			return -EINVAL;
-
-[Severity: Medium]
-This patch did not introduce this issue, because the removed
-dev_validate_header() read dev->hard_header_len the same way. Since
-these three checks are being rewritten anyway, could they compare
-against the local hard_header_len snapshot rather than doing a second
-READ_ONCE()?
-
-packet_snd() takes the snapshot once and lays out the skb from it:
-
-packet_snd()
-    hard_header_len = READ_ONCE(dev->hard_header_len);
-    if (sock->type == SOCK_RAW)
-        reserve = hard_header_len;
-    ...
-    linear = max(linear, min_t(int, len, hard_header_len));
-    skb = packet_alloc_skb(sk, hlen + tlen, hlen, len, linear, ...);
-    skb_reset_network_header(skb);
-    ...
-    skb_reserve(skb, -reserve);
-
-Take a SOCK_RAW socket on a device that has header_ops. The network
-header stays at offset reserve from skb->data. Suppose
-dev->hard_header_len shrinks between the snapshot and this check, for
-example through ipgre_link_update() when GRE key/csum/seq flags are
-dropped. A frame with len below the snapshot, but at or above the new
-value, then passes. skb_network_offset(skb) ends up larger than
-skb->len and points past skb_tail_pointer(skb). Is everything after
-packet_parse_headers() and packet_xmit() prepared for a network header
-that sits beyond the end of the packet?
-
-packet_sendmsg_spkt() has the same pattern. It keeps hard_header_len
-across the unlocked sock_wmalloc() and the retry lookup, and it uses
-that value for the headroom and the MTU checks. The retry lookup by
-name may resolve to a different net_device. Even so, the length check
-re-reads dev->hard_header_len. The layout there resets the network
-header when len < hhlen, so the effect looks limited to the check not
-matching how the skb was built.
-
-The tpacket_fill_skb() hunk has the same mismatch. There it is worse,
-because the skb can go out with linear bytes that skb_store_bits()
-never wrote.
-
-Triggering this needs CAP_NET_RAW to send, plus CAP_NET_ADMIN to
-reconfigure the device concurrently. Would something like this be
-enough?
-
-	if ((sock->type == SOCK_RAW && len < hard_header_len) ||
-	    !skb->len) {
-
-and in packet_sendmsg_spkt():
-
-	if (len < hard_header_len || !skb->len) {
-
-That would make all three checks match the value used to size and lay
-out the skb, which is what the earlier "packet: use consistent
-hard_header_len" changes seem to have intended.
+> @@ -3125,8 +3127,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+>  			goto out_free;
+>  	} else if (reserve) {
+>  		skb_reserve(skb, -reserve);
+> -		if (len < reserve + sizeof(struct ipv6hdr) &&
+> -		    dev->min_header_len != hard_header_len)
+> +		if (!dev_has_header(dev))
+>  			skb_reset_network_header(skb);
+>  	}
+>  
 
 [Severity: High]
-This is a pre-existing issue that this patch did not introduce. Since this
-line is being rewritten anyway, should it compare against the
-hard_header_len parameter instead of reading dev->hard_header_len again?
+Can this leave skb->network_header past the tail of the skb on devices
+that have header_ops->create? GRE with ipgre_header_ops is one example.
 
-The linear area just above is sized from a snapshot that tpacket_snd()
-takes once, before its frame loop:
+packet_snd() reads the header length once and uses it for reserve:
 
-tpacket_snd()
-    hard_header_len = READ_ONCE(dev->hard_header_len);
-    ...
-    do {
-        ...
-        copylen = max_t(int, copylen, hard_header_len);
-        ...
-        tp_len = tpacket_fill_skb(po, skb, dev, data, tp_len, proto,
-                                  addr, hlen, copylen, hard_header_len,
-                                  &sockc);
+	hard_header_len = READ_ONCE(dev->hard_header_len);
+	if (sock->type == SOCK_RAW)
+		reserve = hard_header_len;
 
-In tpacket_fill_skb(), skb_push() and skb_put() set skb->len to copylen.
-However, skb_store_bits() only writes hdrlen = min(copylen, tp_len) bytes.
+The later short packet check reads the device field again:
 
-Suppose dev->hard_header_len shrinks after the snapshot. A SOCK_RAW
-TX_RING frame with tp_len between the new value and the snapshot value
-then passes this check. to_write becomes 0, so no frags are added. The skb
-is sent with bytes [tp_len, copylen) never written, and those bytes come
-from sock_alloc_send_skb(), which does not zero memory.
+	if ((sock->type == SOCK_RAW &&
+	     len < READ_ONCE(dev->hard_header_len)) || !skb->len) {
 
-One way to shrink it at runtime is ipgre_changelink()->ipgre_link_update()
-on a GRE device that has header_ops, when key/csum/seq flags are removed:
+On GRE, hard_header_len can shrink at runtime under RTNL, and
+packet_snd() does not hold RTNL:
 
 net/ipv4/ip_gre.c:ipgre_link_update() {
-    ...
+	...
 	if (dev->header_ops)
 		dev->hard_header_len += len;
-    ...
+	else
+		dev->needed_headroom += len;
+	...
 }
 
-In that case len is negative. ipgre_xmit() then pulls only the current
-tunnel->hlen + sizeof(struct iphdr). Couldn't the leftover uninitialized
-bytes then be sent as GRE payload, and also be visible to packet taps?
+This runs from ipgre_changelink() and ipgre_tunnel_ctl() when the
+okey/csum/seq flags are cleared.
 
-The race window can be wide, because tpacket_snd() keeps using the
-snapshot across wait_for_completion_interruptible_timeout(). The trigger
-needs CAP_NET_RAW and CAP_NET_ADMIN in the netns, and an unprivileged user
-namespace provides both.
+Take a saved value of 28 (GRE with key) and a user len of 24. If the
+device value changes to 24 between the two reads, the 24 < 24 check
+passes. The skb then has len 24 with network_header at data + 28.
 
-The removed dev_validate_header() read dev->hard_header_len the same way,
-so this patch does not change the behavior. The snapshot parameter has
-been in scope here since commit 21b5953e7494 ("packet: use consistent
-hard_header_len in TX_RING send path"). Would something like this close
-it?
+The window between the two reads includes packet_alloc_skb(), which can
+block on sndbuf. It also includes skb_copy_datagram_from_iter(), which
+can fault.
 
-	if (hdrlen < hard_header_len)
-		return -EINVAL;
+Before this patch, the old condition reset the network header in this
+case, because GRE leaves min_header_len at 0:
 
-This check is still unchanged at the end of the series, after "net: remove
-unused net_device::min_header_len".
+	if (len < reserve + sizeof(struct ipv6hdr) &&
+	    dev->min_header_len != hard_header_len)
 
-packet_snd() and packet_sendmsg_spkt() have the same mismatch between the
-snapshot and the second read. They copy the whole payload, though, so the
-effect there looks limited to an inconsistent network header offset rather
-than uninitialized bytes.
+That is the same protection commit 993675a3100b ("packet: reset network
+header if packet shorter than ll reserved space") added for the case
+where "skb->mac_len may exceed skb->len".
 
->  
->  		data += hdrlen;
+Suppose a clsact egress filter with a mirred ingress action is installed
+on the GRE device. The skb would then reach:
 
-[ ... ]
+__dev_queue_xmit()
+  sch_handle_egress()
+    tcf_mirred_to_dev()
+
+net/sched/act_mirred.c:tcf_mirred_to_dev() {
+	...
+	expects_nh = want_ingress || !m_mac_header_xmit;
+	at_nh = skb->data == skb_network_header(skb);
+	if (at_nh != expects_nh) {
+		mac_len = at_ingress ? skb->mac_len :
+			  skb_network_offset(skb);
+		if (expects_nh) {
+			skb_pull_rcsum(skb_to_send, mac_len);
+	...
+}
+
+Here mac_len is 28 and the clone has len 24, so skb_pull_rcsum() hits:
+
+	BUG_ON(len > skb->len);
+
+On other paths, dev_queue_xmit_nit() would log "protocol %04x is buggy"
+for this skb, and ipgre_xmit() would drop it in pskb_inet_may_pull().
+
+The trigger needs CAP_NET_RAW and CAP_NET_ADMIN. An unprivileged user
+can get both in a user namespace with its own netns.
+
+The final state of the series ("net: remove unused
+net_device::min_header_len") seems to have the same code here, so no
+later patch fixes it.
+
+Could len be checked against the saved hard_header_len, the value used
+for reserve and linear, instead of re-reading dev->hard_header_len?
+Alternatively, could the network header still be reset when
+len < reserve?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129163327.893403-1-willemb%40google.com
