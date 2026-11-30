@@ -1,59 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060198;
-	b=JFz6dEY7PexOQvQs9eFXjSh3eU1aXYdkYYYU1lDcHK3nCI4Fs9hl2YZDy6SWSBM7q14+
-	 SCH+BozwRUilyD5D900r2CohVF+ASUwhsCgk2uoXt07dmkBXzYgMv8Tf4J1oEHS6cPWt9
-	 PpRZH0iGDhzqE/+JtLe1VWxCEPNjJ4LrpUjWOzkRzrvT0kIbmRQ9qZ5L7kZlKlUZWR/80
-	 fjyn7TW/qhR1Ouc7in4lQ0Q+GeVi5KIdOYraXrsaW/s+kwtjw6zyAQQL9zO4DgSsMfeRj
-	 Jf95+DP9d3L+1kIpGcvyLoG3ADrcSpsaHBoKgJ90EIFzmxaatXF59VSkmYfZhtcH7PA==
+	t=1796060246;
+	b=OPq4TvW0GzWMqziYuS6WrScrdODluQFmPCL0yeXVcIX2gQIZk/N5Z6dz6+zh+2u6Q+XV
+	 L9wzCMXjDm1V6FWP34XCL8ZziPWviiVs0PF9SZqTIVKDVdHfwHbTSBhAhzRWgG/XO41tg
+	 0+fELFu2eBku5T2nSqT+BRvic/9uWnMzuDJkoQQP0Zt6tCsf/ErEHH0HRSXpPpEWSn3js
+	 +nF8m+5oTSvWIzSyxelEcDBG+A+bYJJ0/9YCMkIlaBBhTp9UFTZNg/6CeUFtevvifiOfS
+	 04epUJDcjTCgT1ksPa9hLmsYv7H1AZrTJDjBtFCnCeW6KytTUy7pbX8SJKh7jzSzUCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060198;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=MEFuHJ3mke1qEblqtW3JNj+0TcfaptiKIOztC6qslgA=;
-	b=gkfcwgqIPbRtf58DOKkbHpZ8p6oOs1H0Qm2uXgWaxSgjQv2UyhgtOylzhTZ6mDz7VZtL
-	 Pz1Rv/4QfkBuYlrPQyHAD4FLVCgtR0g5HWBHZpOcUz0O52h/4vQAyy7cMMdArio3OGP9K
-	 PaZvrFF5LqLziYF/8qblPDwxLwQZ4XYUrY9NnSgJKJih/e/IT/xBpHApwlkafuqUy+oBY
-	 tFCfGakkqsLhXz7qts5cbU9E2llcRSmd4WFGk4HAOhDZK2ouuz1zLXdAZHFNz42rRGWjn
-	 ZOqW6fiiExt3nsFLEF/lZ3POL4/0ydLUtKMeLY3Y1/apmemzFU3Ez2JUkqaPTrwcvew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060246;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=O0qqk/kSEIb16JKZLER0qxnLgmCs4BnrWxRc9CHpfXU=;
+	b=YSJPHpYgVYPoBzVuSODa5qlxLoqfXxGrTAv3UzSI05Cn5dujT1eAPvSTwCzZqDZRfPKB
+	 JCvWHdvZVUpXR4Cq2RGfJ1LYwk6XvmTx9mOnVqL2+BSXtQj4YGZQzQv5IlpvW99VnUnke
+	 NWCyxmoqKVjrhqUmtvAYXCKEt2s41+bfKUKy7HpS17FlWKpuGKUUp4y4PrZ1EcpocezrG
+	 ZtnCeyC5UCeQ2FCdhlc5JFpp1rkrDJ69eteCtSeuFFc5M+Kyv5G1UV/kGGIguuIR7Nds6
+	 rLGQ7I3qMgZyqDcIFTKl8wkyTnSqeU1IqRqOXotqElPP60BzjWnlsEIq8XpmGzq4seQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdwaVtV6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PFk/9VN0";
+	arc=none smtp.remote-ip=209.85.217.54
+Received: from mail-vs1-f54.google.com (mail-vs1-f54.google.com [209.85.217.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B55B606A32E
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:36:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C1A606A320
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C1A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdwaVtV6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0601F00898;
-	Mon, 30 Nov 2026 17:36:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796060198;
-	bh=MEFuHJ3mke1qEblqtW3JNj+0TcfaptiKIOztC6qslgA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NdwaVtV6JkQT07vDA22kaWGuD7NxHfM1rm6pOcodxyGIR2fiIx5ndVe6M+Qoj/O8n
-	 UTkcT+K7jH15B4/HinmD/aooHI7RYz1T/ewV62MFl/g0UxQyJe+F2oVGxzj67If9Oy
-	 KGspLST9b7fzCI/+icpY7YxfyKseiaM1ywsStNDtVZco+G2keGX1fAp9sVft//VQce
-	 G+muXf7fq88NIBMfA8/QRryI3z+57peb1DK0pkdbAloAMSCeQ/7ylonVVva0vPQVMQ
-	 DwlxepggWRfNIyCwCOnD0fdWiQzloD5UPWEE61ZUxqXUTi8n9sSVHOn7Gd4/piS2nC
-	 md7/x1aqlnVwA==
-Subject: Re: [PATCH net-next v2 4/5] packet: use Ethernet header length in
- vlan_get_tci()
-From: netdev-bot+sashiko@kernel.org
-To: willemb@google.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- elder@kernel.org
-Date: Mon, 30 Nov 2026 17:36:37 +0000
-Message-ID: <179606019715.3146.2252735958159883067@kernel.org>
-In-Reply-To: <20261129163327.893403-5-willemb@google.com>
-References: <20261129163327.893403-5-willemb@google.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PFk/9VN0
+Received: by mail-vs1-f54.google.com with SMTP id ada2fe7eead31-7cc0ccc2fddso4193240137.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:37:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796060244; x=1796665044; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O0qqk/kSEIb16JKZLER0qxnLgmCs4BnrWxRc9CHpfXU=;
+        b=PFk/9VN0MrFLFjneVRt6mDt3uGFwihJf6SeINI2c6QwIaKd69L6ZpmYzMssUMl8gBo
+         dc+NfkBsiIf2aMUg2y3ZtXHqrwtvdQiXe4hhXKl+Cu13hHXrKzrxGeJzLlUXD0RDtawm
+         Rj9aPL6DdjcdNSwGgLaqCAHMjHlHJYsWwg9UwLP8ELeSHwjDtl3hnh/oUGvIIEqQW1a4
+         oI3G3htfW4MYEi2092iqiWDUi2E4NxhNkaEXal+w6+ou/aHDPcUpK2rumQ0GFGK211l2
+         xHy/GB4bbxMRZxxQpjgolGDFVhtlpbKRQxx8jOabbzVrxVxDdejciIo9JDWRDNd2tJnY
+         iaNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060244; x=1796665044;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O0qqk/kSEIb16JKZLER0qxnLgmCs4BnrWxRc9CHpfXU=;
+        b=LSljaSDHb5om03MYsRT0MzMoYrROBltI2OLRpiimryxOnJdTu1Xgw+2U1n0xPSyCsR
+         XYpxeqgVodVUPGlHmFv7RjNPEP5iPcoKbywRT8VIxhXjMb8usYUyPtr2bpcs8xHJAIcm
+         UFG0isG9RCD33qTHY6BK07XpDlo+iHdPLQs0HDK5f9jDYHigwo2qwRUSUgAs++iamMRA
+         Du4OWxRl3Sa6AUFzn+PfbrHPuvBZeFV63MY+yiTKX3xBPMoVIjl8OUG5v3pileYoWC+C
+         Ws0bJXAdpSJ1R+R51HKtNtCSHBDGyhBv2/IievUQ6UK8IbSmotZLhp11ysAKTTAGfkAz
+         AFSA==
+X-Forwarded-Encrypted: i=1; AL+hErE1V2B3d05nNiyvzqCrBe+hWVpvaevYlY6pOiP2WlnYYh4MK9ZaVhgnBWDGv729l0Cj67LI3Ao=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KxW6LboIwlHo11Jzh2eOklt2Gdr5sdRsaep1A5941A+AVyS2J
+	ucF9ezwDFDT/h3HMKMCJpUWKMcZnYQFohTcDpjm0G03yO7ggQSymcM3tPZFOPYAF
+X-Gm-Gg: AZFdTZeCApsgBg1+cbWHJ4khgSKsrOkZZpLLNse8XHY/rU5lyLf+kGRLiW6ikD6uoOO
+	hMPIpgGoHJG8lA9dFGEfOozOhTen/SFtywM8Ak4sazy57NyhbFWWYqpXgccp53h4abE4UBp4KG5
+	danpW2GVHk5+sSWcvUPmV8Qj+ksM5AKahKov/j9f9wHt1t7aVDJfUknTjL6ak2gHWQibhUSZS99
+	/Qt0dSkPYMQLhDV6YJcEaz9KBQwBA7evy9R1wkQN7l7quYSoW1oSLeMtnsJHlfKijxSYYDLVCUN
+	4887sh3dXb8EA32Lz6hbQuLFtiYsZCqiHovRH0KtMUrRc1L6UEsEPqRZUSzxPYR3XFSURB5S9zv
+	EoqyKD8fbhtqZAjnT6OpT1eUACy0tingBEIgsSIQOFiq8HIE20koYeJritkk339BF3j6uRzxJ8F
+	4dFtyNOPPui3V9lfT4SOti/ygSv/g7cDxBHEUAJIkOWUwnufX+5Q5bSdwsccSNmjROaPYePFpz2
+	b/yOslsLNAd6Y/Gl//YUhIrqUGchBsf7jBHTqrN9P4QdXYht5w+BYY/2AXecPBWI4dA+T6WJBeP
+	AFSB6D4RZRFKVx9Uc9C4x827MlmC+0zhRJwZtSiHbv/YrvhU8lWCyjL+iH7nBW/YnaZCX4F/P0b
+	cNo0sv6utlXNUIwhJ3G0tnFLo+pRXSskOrCxHK8J6Khty0rS3876W8nB40jLwgDBLlO8m/x7lXG
+	Odwb8=
+X-Received: by 2002:a05:6102:292a:b0:7a6:d11b:16ea with SMTP id ada2fe7eead31-7d73935fb84mr20532929137.6.1796060244510;
+        Mon, 30 Nov 2026 09:37:24 -0800 (PST)
+Received: from lvondent-mobl5.taila91cb8.ts.net ([72.188.211.115])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d8dc6cfc97sm15226884137.5.2026.11.30.09.37.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:37:24 -0800 (PST)
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: davem@davemloft.net,
+	kuba@kernel.org
+Cc: linux-bluetooth@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [GIT PULL] bluetooth 2026-11-30
+Date: Mon, 30 Nov 2026 12:37:22 -0500
+Message-ID: <20261130173722.334272-1-luiz.dentz@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,106 +97,95 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+The following changes since commit 4fe38719e6738feaa90486e36b0790dd5d960a96:
 
-Low priority / nit picks for your consideration:
+  Bluetooth: btintel_pcie: Fold MAC_INIT into btintel_pcie_get_mac_access() (2026-11-20 10:57:23 -0500)
 
-- [Low] The patch fixes VLAN metadata that userspace sees, but the commit
-  has no Fixes: tag.
-- [Low] The commit message says the is_vlan_dev() fallback in
-  vlan_get_tci() 'has been obsolete since commit 447cbe95ebb9'.
+are available in the Git repository at:
 
---
+  git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth.git tags/for-net-2026-11-30
 
-packet: use Ethernet header length in vlan_get_tci()
+for you to fetch changes up to 77bc0f253ff9fe1656f6e0fe9e9f5d3da91faf60:
 
-This commit makes vlan_get_tci() read the outer VLAN header at ETH_HLEN,
-and only for ARPHRD_ETHER and ARPHRD_LOOPBACK devices. The helper now
-returns whether a TCI was extracted. tpacket_rcv(), prb_fill_vlan_info()
-and packet_recvmsg() only set the VLAN valid flags when it was, and
-packet_recvmsg() no longer looks up the device under RCU.
+  Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->session dereference (2026-11-24 11:54:40 -0500)
 
-> vlan_get_tci() uses dev->min_header_len to locate the outer 802.1Q/AD
-> header on SOCK_DGRAM captures, with an is_vlan_dev() fallback that has
-> been obsolete since commit 447cbe95ebb9 ("vlan: fix skb_under_panic and
-> races when toggling HW VLAN offload") stopped adding VLAN_HLEN to
-> vlandev->hard_header_len.
+----------------------------------------------------------------
+bluetooth pull request for net:
 
-[Severity: Low]
-Is the is_vlan_dev() fallback really obsolete since 447cbe95ebb9? A VLAN
-device still inherits hard_header_len from its lower device:
+Core:
 
-net/8021q/vlan_dev.c:vlan_dev_init() {
-    ...
-	dev->hard_header_len = real_dev->hard_header_len;
-    ...
-}
+ - hci_conn: Terminate a PA sync while other PA syncs are open
+ - hci_conn: Fix BIG cleanup while BISes are still bound
+ - hci_conn: Terminate a BIG before its periodic advertising
+ - hci_event: Don't report a cancelled PA sync as failed
+ - hci_event: Terminate PA sync transferred while not pending
+ - hci_event: Don't keep the handle of a failed PA sync
+ - hci_event: Terminate a PA sync nobody accepts
+ - hci_sync: Don't make a periodic advertising set connectable
+ - hci_sync: invoke destroy callbacks outside lock
+ - hci_sync: Sync to an RPA broadcaster without its IRK
+ - hci_sync: Write the default page timeout to the controller
+ - hci_h4: Ignore the RFU bits of the ISO data load length
+ - RFCOMM: Fix slab-use-after-free in rfcomm_dev_add()
+ - RFCOMM: hold port reference during TTY registration
+ - RFCOMM: Hold the listener across child unlink
+ - RFCOMM: Close the socket before transferring its DLC
+ - RFCOMM: serialize RFCOMM_CONNINFO dlc->session dereference
+ - SMP: Check the key size against le_min_key_size
 
-vlan_transfer_features() does the same thing:
+Drivers:
 
-	vlandev->hard_header_len = dev->hard_header_len;
+ - hci_serdev: stop write_work before closing the port
 
-vlan_setup() calls ether_setup(), so min_header_len stays at ETH_HLEN.
+----------------------------------------------------------------
+Cen Zhang (2):
+      Bluetooth: RFCOMM: Hold the listener across child unlink
+      Bluetooth: RFCOMM: Close the socket before transferring its DLC
 
-Some lower Ethernet devices have a hard_header_len larger than ETH_HLEN.
-smsc95xx is one:
+Haoli Zhang (1):
+      Bluetooth: RFCOMM: hold port reference during TTY registration
 
-drivers/net/usb/smsc95xx.c:smsc95xx_bind() {
-    ...
-	dev->net->hard_header_len += SMSC95XX_TX_OVERHEAD_CSUM;
-    ...
-}
+Leicheng Xie (1):
+      Bluetooth: RFCOMM: Fix slab-use-after-free in rfcomm_dev_add()
 
-rndis_host is another. For a VLAN device on top of one of these,
-min_header_len != hard_header_len, so the old vlan_get_tci() still took
-the is_vlan_dev() branch to get header_len = ETH_HLEN.
+Michal Dzik (2):
+      Bluetooth: hci_sync: Don't make a periodic advertising set connectable
+      Bluetooth: hci_conn: Terminate a BIG before its periodic advertising
 
-The new code that reads at ETH_HLEN gives the right result either way,
-so only the explanation is affected. Could the wording be changed so
-backporters don't read it as a dependency on 447cbe95ebb9?
+Qican Ma (1):
+      Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->session dereference
 
-[ ... ]
+Simon Mikuda (10):
+      Bluetooth: hci_conn: Terminate a PA sync while other PA syncs are open
+      Bluetooth: hci_event: Don't report a cancelled PA sync as failed
+      Bluetooth: hci_event: Terminate PA sync transferred while not pending
+      Bluetooth: hci_h4: Ignore the RFU bits of the ISO data load length
+      Bluetooth: hci_sync: Sync to an RPA broadcaster without its IRK
+      Bluetooth: hci_sync: Write the default page timeout to the controller
+      Bluetooth: SMP: Check the key size against le_min_key_size
+      Bluetooth: hci_event: Don't keep the handle of a failed PA sync
+      Bluetooth: hci_event: Terminate a PA sync nobody accepts
+      Bluetooth: hci_conn: Fix BIG cleanup while BISes are still bound
 
-> This changes the reported VLAN metadata in three cases:
->
-> - Ethernet devices with hard_header_len != ETH_HLEN (e.g., smsc95xx,
->   rndis_host) previously failed the min_header_len == hard_header_len
->   test and reported TCI 0. They now report the actual TCI.
-> - Non-Ethernet devices and frames without an extractable VLAN header
->   previously still set TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID:
->   headerless devices (e.g., tun, rmnet) matched 0 == 0 and read payload
->   bytes at offset 0 as TCI, while other non-Ethernet devices and
->   truncated frames reported TCI 0. They now omit VLAN metadata and flags.
-> - packet_recvmsg() previously omitted the VLAN fields if the device
->   had been unregistered since the packet was queued. It now fills
->   them from the queued skb.
->
-> Signed-off-by: Willem de Bruijn <willemb@google.com>
+Zhao Li (1):
+      Bluetooth: hci_serdev: stop write_work before closing the port
 
-[Severity: Low]
-The first two cases fix wrong VLAN metadata that userspace sees, so
-should this have a Fixes: tag?
+Zheng Shuhao (1):
+      Bluetooth: hci_sync: invoke destroy callbacks outside lock
 
-Two pieces of code come from 79eecf631c14. One is the min_header_len /
-hard_header_len / is_vlan_dev() logic in vlan_get_tci(). The other is
-the code in tpacket_rcv(), prb_fill_vlan_info() and packet_recvmsg() that
-sets TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID whatever
-vlan_get_tci() returns. The old return value of 0 could not be told apart
-from a valid TCI of 0.
-
-Fixes: 79eecf631c14 ("af_packet: Handle outgoing VLAN packets without hardware offloading")
-
-Since that commit, a SOCK_DGRAM capture of software-tagged VLAN traffic on
-smsc95xx reports TCI 0 with the valid flags set. Headerless devices report
-payload bytes as the TCI, also with the valid flags set.
-
-Without the tag, stable trees that carry 79eecf631c14 have nothing
-pointing them at this fix. The subject "use Ethernet header length in
-vlan_get_tci()" and the "removing the last min_header_len reader" framing
-also read like a refactor rather than a fix for wrong output.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129163327.893403-1-willemb%40google.com
+ drivers/bluetooth/hci_serdev.c   | 26 ++++++++++++++++--
+ include/net/bluetooth/hci.h      |  2 ++
+ include/net/bluetooth/hci_sync.h |  1 +
+ include/net/bluetooth/rfcomm.h   |  2 ++
+ net/bluetooth/hci_conn.c         | 38 +++++++++++++++++++++-----
+ net/bluetooth/hci_event.c        | 27 +++++++++++++++---
+ net/bluetooth/hci_h4.c           |  5 ++++
+ net/bluetooth/hci_sync.c         | 59 ++++++++++++++++++++++++++++++++++------
+ net/bluetooth/mgmt_config.c      |  8 ++++++
+ net/bluetooth/rfcomm/core.c      | 23 ++++++++++++++++
+ net/bluetooth/rfcomm/sock.c      | 41 ++++++++++++++++------------
+ net/bluetooth/rfcomm/tty.c       | 55 ++++++++++++++++++++++---------------
+ net/bluetooth/smp.c              |  2 +-
+ 13 files changed, 226 insertions(+), 63 deletions(-)
