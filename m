@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055008;
-	b=wtvKI/QZuxkEC1rH3+PQ9vjnFDfYYDuSJr42SlKWJVrnSMx7Dl/VSTmJnctFuFDLJaL1
-	 YDuXUsWDJ5xyaqbs5ctDZEPZtxg8PFHh8N97fL8ANCI2KpPEqvOtk66/ZHnBUvVYl2+0P
-	 uTxW/FJe0WTAqXyi+wGA2hsJP9VHliz0gB5EQoK7WojHYqYVRrYaaPB+/QxvIWVCflviN
-	 Fp9YTaCnciB6G6KL9dZc/CW18IEqrToRiuczF05w4u6w118FjssaK0vYYq/wP4mcVApQn
-	 Limib6xN8rCG2l6SwRR8ZnuTIAp1yrQSDT2sx+0DB4Sd1bgcg8zsUEKplWoKhc9erNA==
+	t=1796055010;
+	b=0z0slpETHSUd7AlL7/TQCd5/ANneRvxeuxRol+V8WJXNpPxBQHbpL/AQKg0a6beRh6/s
+	 2xQsJooRU8kZ/y/2F76PS2BARWe1BFnuzRoLbjlolc46d/qp+cApPmrS3CvSS3KdahiQn
+	 BkC4wwmPBG4V+LOd9IMEhWimjgPQLZGLANk8lN3W35u9nDEKDfXnANCnnkXhJ1vRL0n5+
+	 2lebioCHUo5Ra6AdL9gLqJ1VYDwp2mrSp5kr5W30SYmLPghcu6h9ORJtShBgQZYUWW+FB
+	 wx9mA8DxP1PCAKQVNB1sxVXR4PUG6NiR+5Sc02hjpvteXJLW8+6nxz0Tz3x30tgX7hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055010;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=YtOct/l+PFNuh/9CGPZNjjHKRni3GvXVHI44c9LGVz8=;
-	b=b10S93oisZp/vzahy7CwVt16rJzbzWKXuIJAWhIyNFUukBHgVN1+2xk/M9wv1MnDS0MQ
-	 lJVQivguAQzPOGK3aOQXmXabtbHHIzt1y/oyrtvPe16JXo7WdfbsHIG4Ojvmywrk61RSR
-	 S96tjESTxFvaRcX55ZSb2zrdJYKmBcY+KBQd7rVwzIVo8Xsq/67cNff9DSvoPbZhJofzY
-	 BJRMf+7Ooi1j780ExiLlg0qRL0sPDzkiCx6t2jnFvQtbP+axDXYFQ7A+oiL7JuawmEu7X
-	 RCNJ66gGVIvV+DqXj3Ifoq7koooz/f+wvPqGnZQ6Bmpkbx90FfvUv1moo9L8ZcJjL4Q==
+	bh=JBOWAH4qdpX2e0PL2c9vmtPzBiuO3v+ZAnqQxXNsO98=;
+	b=zRceG+6xwQ+Kvr1ANr3H1Nk6yGz3LJyIVJDA76nEM59yIv78z4ad5maVuoQaaWOScYPM
+	 dYe0oAS/gCGwm+bLRFAaGZqGZIEF56s8H+Zjn16BYFOaLm8MZJ4pdS4I0Y9osXf3JjjBR
+	 YoArZWeo07+AbuDG9Nklbb9f7SewESYd260XXxpT1axSZ3dsq/AW9fprURj9PVK6jlaUq
+	 +PHSnMqddpaxySWOskY6+5hGShri/YUa3zS3kVdS+WPfHI+QHe+2H3f0N08iotRow9Otz
+	 q+OEfx2OGyIbDP4wo0DIxPehEP85BWnyDe3k5E9sKxsWW9Oqo65Tcp4tY1el+tYtaPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYAGVEcy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvM0Mkac;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2830C606A31C;
-	Mon, 30 Nov 2026 16:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14011606A334;
+	Mon, 30 Nov 2026 16:10:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYAGVEcy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39A71F000C1;
-	Mon, 30 Nov 2026 16:10:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvM0Mkac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ED791F00897;
+	Mon, 30 Nov 2026 16:10:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055008;
-	bh=YtOct/l+PFNuh/9CGPZNjjHKRni3GvXVHI44c9LGVz8=;
+	s=k20260515; t=1796055009;
+	bh=JBOWAH4qdpX2e0PL2c9vmtPzBiuO3v+ZAnqQxXNsO98=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=IYAGVEcyblWIvtks6QycAjMqCgeNZrrfrlsbwAe23vz1e7SJmoN1zy26kbIQnLkeo
-	 MHZKNDvRjBu1rYR1DoKuAAPEIfZT76mbYawj4XiQQhqolm5vhtKN379FCsz9v0zdWM
-	 Rr3BZ61pXVf3BNcmjU3hfeRYzH/9HEBaT+V8+YX/4A9Mag5MGmt65AMY5vUb8o0UdB
-	 +3+XjgFTzkIcG2ZKhwznPt+Be0aZC+KdVm++1izrFtXD3dZU6jRi3p1jsH3jACBQVB
-	 YtcVdJEOfPZsJ/USUgV1YT4Z0kDGVQex01EnLp6PcI048k/xnZysW+fdherB1ohqEU
-	 Gl2UmBxy0b19g==
+	b=UvM0MkacUcRDRNj87Mw7hd/Ye+TIKtCx9WFzAFenTfmdcnHPqR3dvGGW9JLw8+wgv
+	 d4vIRjjuMt+5izXa/obMRWOJyxDqJpp3LD03BOwLCC/UwlOhnAawJCksK/clZPBLha
+	 LIVcL7IYn71HtxUBdRbfjKSHfRiwW6zyaCFsV09k738MVhHhYOEyBp3oWEM25Ilmhy
+	 0X2rz7349N9CRN0AQ+vGGbi7md1RmixeoJ329k04Htx/X03CWDpgD7ibVVCS2jq1rF
+	 L/F2LVIUv17HpjB8iNrl0IdXwbdu9kvZrkiiv7RW6FGKKfze4FJe1YlD11tFAoWXLo
+	 tE3ldNK6ra7gA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EBABB39E4DAB;
-	Mon, 30 Nov 2026 16:10:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 718C239E4DAB;
+	Mon, 30 Nov 2026 16:10:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,47 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tls: set the copy cursor before cloning plaintext
+Subject: Re: [PATCH net v4 0/1] net/mlx5e: fix NULL pointer dereference in
+ arfs_create_groups()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179605500675.3403811.7621253363656924847.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 16:10:06 +0000
-References: <20261123063842.64536-1-juanagusnicco@gmail.com>
-In-Reply-To: <20261123063842.64536-1-juanagusnicco@gmail.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Cc: netdev@vger.kernel.org, john.fastabend@gmail.com, kuba@kernel.org,
- sd@queasysnail.net, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- daniel@iogearbox.net, ast@kernel.org, jiayuan.chen@linux.dev,
- linux-kernel@vger.kernel.org, eddsterxyz@gmail.com, kylebot@openai.com
+ <179605500799.3403811.14834240663858116017.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 16:10:07 +0000
+References: <20261124091455.1714-1-jinvas@126.com>
+In-Reply-To: <20261124091455.1714-1-jinvas@126.com>
+To: Jin Qi <jinvas@126.com>
+Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com,
+ leonro@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org, horms@kernel.org, alexious@zju.edu.cn
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 23 Nov 2026 01:38:42 -0500 you wrote:
-> tls_sw_sendmsg_locked() copies into the open record by cloning space
-> with tls_clone_plaintext_msg() and filling it with
-> sk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak
-> as left by whatever last added to the record. The copy trusts other
-> paths to leave that cursor in the right state, and they have not.
+On Tue, 24 Nov 2026 17:14:54 +0800 you wrote:
+> The following patch fixes a NULL pointer dereference in the mlx5e aRFS
+> code, which oopses the kernel during NIC bring-up.
 > 
-> Since commit d829e9c4112b ("tls: convert to generic sk_msg interface"),
-> the path that adds the caller's own pages (sendpage, later splice) did
-> not move sg.curr, so the next copy wrote into those pages. Commit
-> c5a595000e26 ("net: tls, update curr on splice as well") fixed that by
-> making the splice path leave sg.curr at sg.end with copybreak 0. That
-> is only correct if the clone adds a new element. sk_msg_clone() instead
-> grows the last element when the cloned range is contiguous with it, so
-> sg.end does not move, and the copy starts at an unused slot, wraps
-> around the ring and writes from sg.start, into the spliced pages again.
+> The bug was introduced by commit 3c6d5189246f ("net/mlx5e: fix a
+> double-free in arfs_create_groups", in v6.8) and is still present in
+> v7.4-rc2.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] tls: set the copy cursor before cloning plaintext
-    https://git.kernel.org/netdev/net/c/80a141905909
+  - [net,v4,1/1] net/mlx5e: fix NULL pointer dereference in arfs_create_groups()
+    https://git.kernel.org/netdev/net/c/21a41535cf17
 
 You are awesome, thank you!
 -- 
