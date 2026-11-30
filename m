@@ -1,89 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796065875;
-	b=O4QRI/6Xt9zK9nJDo/iOTSpYkAhjaaNg278Wbi0nNmNiJmbrqKl/WoXqaziXvwrSMs+I
-	 srIyWfHHprjegHHYZsDpkbeBAfn2Qfwk+b5ystFCNA9fKlc9ietukE3ymVUggXyQ17gfm
-	 hB+xrEWybQBiGzc/z0Oz5vhg6RfvBBU0oCiZKI34b1gJ1V9QPwm0XGQ+DE6H6+zqb2TEb
-	 lQ4vuSKsp7GHBrwUAVOBuqkhY+ujpl+B/JKeycHnjKNbzrSgGwXaT/zJW54GQYUUv4j49
-	 u7wxka8PzaCEpcmGn4ccW/RiZCBENiP+coDGIsHvcUQtFpKiKaDKWJNRHFfBoMjdR7w==
+	b=dQE2l/OiWQvNQiNW0UGvWAAqQwNED1A3NRZ1W15ZusQcGhdfXoW0mr/2yLP04Axnw7oQ
+	 dUPIbvCNAarUlqrAIbOCFi1YRp5NYe1snB57cLb8Crz6IuMpwtOIhgNtoFUUG+Zxbdvw9
+	 ipcpg0enVhQy30j4YoMs1WlZi2mu6nmV/3cYXEXsyLTwDpfCi84UVmm8eZAmYHpzSiOer
+	 uE5wEn0+UjJl2O11x6NvHM1AeeL+exqgHHxK76jBM0EQDftQoheQNntr1B83nCv35ZjVj
+	 p/aoKMHzH+C9fJDfp06Tiwo2oNr96ta+R4KJ+ogygfvU9QAFHSi3YgDJnvrbu6ZJyzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796065875;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=uPEuW2Qpucxi4/f5+aUx28L6/KkTnUjcNob3vM1q5bw=;
-	b=rGwV9MocqiQ/1D7KYV5V+uH1yPfeS9vmYhsnTg8873QM2r6FE3/QzymeS7Hm1nr/JM+v
-	 L5s7yp7vk4RIlfh1tHZxDQIQpXWsKgOO4Qw8+1kjJUPmikbBSX36yi1Mc26XlVjRONc6u
-	 icQskZ3YLpuKauY4OOONpwTLvA6ZXv5DeaZ7KD9udTqxDOi2yMtRNFQntyZD61+rtM2Qj
-	 AsbeuwHcxALxLU4E0XC9Vo6PKuERkLy0X/xps/T/9Zypm0GXHtbikad+5IAGJ17yNadZ3
-	 d3iqLdOcCAG+kdPuSqjan3z/93Santu570VdHSF+2RkmAZKU2zww7HQ2ZHchdXPNpbg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1IILzCTkADDfiUlK+hVtojxgI5C2VrWPmCcGOW7x0XM=;
+	b=5StZ5xQ17fY7wWMH380TtWTvsRiMYujkjhlTzDjfEjQ1qF8yMHvpbQowUSBBNBOHqnIu
+	 2w+JS4IUiQ1S6uajXHMgkaKQlBHLYKHpY+7at+v9QeUltJQy6keFQ6rtXxOCm2c+4Oslf
+	 7NP5VeJ/fg1sXPPjkgZ6gdub8wvAZ4fUHfcjtSs6oyPObu/Jp46XGAle318sFc2f23jNl
+	 PJhzM7IHP+jUJAbsvB3NgVqwWV1apC27K+stI1+MyPlCepu9urwU9Ps+n+DRbQnzT3sC/
+	 jxf6QXCSxhlsoo+duswYT3jwNHgrCCJG7p/frO5J8tLOEO5+3wMbueaV5xTv5LFb4nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Ktf/asYw";
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Dk1HIBPb;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911E3606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:11:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 911E3606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D809606A325
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:11:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D809606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Ktf/asYw
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so122821a91.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:11:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Dk1HIBPb
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ccca948203aso7339156a12.3
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:11:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796065874; x=1796670674; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uPEuW2Qpucxi4/f5+aUx28L6/KkTnUjcNob3vM1q5bw=;
-        b=Ktf/asYwJZcxLKb5bMPdjT7eXkA88JswGKV/dca1SMZHdEj7Cb3H1615o/4EjwWegO
-         wK9AZywJdBzudieQZzBWQrIUcIwTpMyw4g1Pgw89Lw5v4VPOa7ON1tRPICTQXjTq1fVm
-         23bEVST7hQM08oXn/8By63zyOXBqAJt8jvSqqcPwzuVdkooSXGrTZw8GfmUpej6wS9q9
-         DJx0kK0mnlsjYITAspMG8nAz3pxNREA1Ba9PMVF9yXPYlgvDJ31vuY6zJLCsgLF+Tmco
-         iP7Yb7TWL5lxLEIIoDEQp2DLWrTHFbsdhOK9qwZ7YScXnCM/+63Izn8+YuVKm5+NOylk
-         iP6w==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1IILzCTkADDfiUlK+hVtojxgI5C2VrWPmCcGOW7x0XM=;
+        b=Dk1HIBPbDXaosK6uxyyn3Kj1CV88qiyxhxySEADoxPb7ycLaukCiq+/H3R4Z+kqWNW
+         7LWXM0t8yhZH0QSS3rfy8Uv/7Oi0DeZ+lG1kF2QH1q6y/3SWY2cxl5MSGm/YMN3C3Q4z
+         /klxWYzNXBQKZp0QiF1thMOlPHSJ+apCYuYodrMx76vSTSbekUbYbync8KM0wx/UGDrw
+         qcbMJOKWvqNa8GWUu+34oSdLEMYpeUrZzCFMM6AiIN7u4O9bidncKNarbHNCwkL6moAq
+         uiaEqHGxea4oMbpAIofmLeQerPzWoLQoOCRExPxtCPJjf06Rqs98cdqdk56yPdBn9jQE
+         hZOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796065874; x=1796670674;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uPEuW2Qpucxi4/f5+aUx28L6/KkTnUjcNob3vM1q5bw=;
-        b=rG1AL8KsqUKZ3Dqr0gZGPhESWTJSGFxEoRbWA+wy0jtpP0W3USnUfwvb/HYcRK6I5R
-         9P8eBDZsg3gueSrcNElJg3ZSobfo0sfhqgsqSDBV3tVTjGgBtiYTz/5WcSbgMVBTsNty
-         /Ota5hDZvOl/uOKcaRh4AX2Yu2Cu17EeSY5stHI5zb3IEZUb7eVRiXs8kjo6dRcouz4I
-         zGRTjQ8Ss++ubSGNFJZ1WILnGrO0YaxKJTGH1rf+sKNpSdB4kXGxHC0DDBcaXT8FMFCf
-         4pwQwjd3bBCPQ/svQ+3kf8qvRk/oM1zSH6+4wNpHwrUA8PUH+u/u0DyhiQzq5Ho6pV4A
-         8NgQ==
-X-Gm-Message-State: APuU4Z9CtlneOe46tBpFfk2Uu+GRwlcpGabnRoKwifAYZpSOby/AOwUw
-	w2YU6TbjF/X8q62xieTdxu86Wu4qscJdGVlGCA6/TSU57tqzk0fjuiPDDzFAAiCLPHHGutVftQ9
-	gOnLR2ww=
-X-Gm-Gg: AZFdTZdHYp1ghyFsTaVmcWflshrhwCZG/nY4gBmpCEcXmwU4/Kq9SaoNjlVhh5T3ZaD
-	vl7LyeNJtlsuCdITyLrl/3ocdUJuI7UG+N8Aok3HCCiqiLDL/uxRSAaFyeS+eyM9xucwAIA03Fl
-	uQtxFEX8aFqbuwbxrG81fOU/aU3AUZiORkPXJnNySS/mdBksdKTBlQ4p2t9Ylzzp8/M5ptiL2C8
-	n/N1YCg4O7j3RCa491Zow71HyarXElJfp0j5tQ1L620KEXvYVH6/my1s/MbOs8RbIUzU0hLF8t/
-	TZ/0Cijvrs9/l4a0gJZOqfdo9AkDBAoXoXrnPiYaLhtBRSM+6xEjKgNdHQXvdAtmpfXnKJZKSCO
-	qeyxByjATbdFlJEFIDVxyoM3VULuKxVbVja1asHuyOZReYA0vFo5ki4OPNqwCNODqkD/QfEUulq
-	98xwbqbdckULnYyQtfKaPY3da5ag2+5AIWamy+WRD/JntnHN+JbuHOxG/882h4ogObBbOCf68Oc
-	ciFySsmdTSkYQ9fZp+Ei+415npF/X4GQuiyTSj8MicvrytmA8fFt5gKxkWbq0cI0m1u0C8aqPcK
-	S12xD+Kpp3Nn4uvImlqhbJ7EGPUjMnIok8N/0aOjNZyj3uow/+x4sgEXzPB9nMkD2wMp
-X-Received: by 2002:a17:90b:2cce:b0:3ac:928a:68ce with SMTP id 98e67ed59e1d1-3b41c95e0ecmr22479518a91.33.1796065873822;
-        Mon, 30 Nov 2026 11:11:13 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1IILzCTkADDfiUlK+hVtojxgI5C2VrWPmCcGOW7x0XM=;
+        b=RZwfvvRg18C3crXKd2xBRWW4BVpKzfx+H+sBW7RS4kvjpmQeQRq4qArUdh2YZNN4BH
+         LkgHN+LZ54zo14oPZ9xcPGDrqTGPkqlrav9aDBBbyWDzsg69jssiLHP5IDy98J+zpdyq
+         nlkrJ8hXHy1dYOvaz2rXFNg/9vbccfLedK4oFCgvEZdMVbn7fBvzJCD2FUpUQ0z/Q5sn
+         ddygCaoQ5KkutTtKTNqeE/DKP2EWyfMzxwiPveO+0K0rB1m1t6L4l8+tujKfCa2dbMt0
+         UO2WBCSYdNQBzaUOx920o7AVZKJJ+GGBb1Ku5L5eHb6OFMUHg4+GtLmbXAGJrtIPKlPv
+         MmLQ==
+X-Gm-Message-State: APuU4Z9QfyR2QmrqFHN1UMGjmXv/WWAekY+UcnB6qv9n1nm1QAH1hmlH
+	SII+GCUR9AV4YfM+Oo+x8FNdmsHbB5eYGN0QmT2iusU/p0wncY4+mcFSp5xZW6Anw26jCim3E4E
+	kk77zDGY=
+X-Gm-Gg: AZFdTZfuh9qU7WJWaHW0flfDtyPkyg6Aw2xRHdjUvhYy9xi+p1cYQatBqkJL+vNMV07
+	nNdj1/mdKWw8mWa3jG8EAXqNGWy0XleEJe3A4Th6oIAAndiu8qmLvOde3KnA/xzhce1SVzb7KMk
+	sRbJFs9pOFgf3QQLe1UJn24jYOXzj1APvv9dIiFuHuaO1B7iAgueLLDz2BmwM/zizYUTpMtK6QD
+	I5uKV7iff3k/nlI6hp49XumAjnaStERNkfQlwkzPrsa7qo6OhgKJVs7X5viGmKQXL1HumG8Unb7
+	kbsyXzRct3m/9LxLkE8kqNb3Vhz9L4KQAD8k9Yyy2jS3tSEmDL6yyXWmqFFZEBWNNJ7ULN1ayTo
+	cBliPXJrE/a5gD1xUaCjas/xHXl0nOEYV3aePiS/Ad7xbnCpTfCHlSuU0Lue0twh4jdLPvDO8c0
+	z8l8YpuYRrJTWqhFcCC0rGAnGnXr2Qvbmptc0n2Zu/sJiMI/4w2IE3KuQ/mSP5+4lLtJ7KXJJn6
+	BzcxyxdBy/Nyfrh1WRfPKH4PjB32SKfXo1KOB1SACGZXlVWLlL5hzAU2ivlebVAsI1zpG+cRcMM
+	a0huwhptWLP8gctxPUkzrekKZSuVGLt/5CpZf6ViYo2aGHLQs3kA8E5CGEV8kt1PvF/o
+X-Received: by 2002:a17:90b:3f0f:b0:3b4:393:452a with SMTP id 98e67ed59e1d1-3b41c9120c3mr37190012a91.23.1796065874550;
+        Mon, 30 Nov 2026 11:11:14 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm55591195a91.3.2026.11.30.11.11.13
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm55591195a91.3.2026.11.30.11.11.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:11:13 -0800 (PST)
+        Mon, 30 Nov 2026 11:11:14 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
 	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next 00/10] fix shadowed variable warnings
-Date: Mon, 30 Nov 2026 10:47:01 -0800
-Message-ID: <20261130184752.545119-1-stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 01/10] xfrm: rename shadowed SA direction local
+Date: Mon, 30 Nov 2026 10:47:02 -0800
+Message-ID: <20261130184752.545119-2-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130184752.545119-1-stephen@networkplumber.org>
+References: <20261130184752.545119-1-stephen@networkplumber.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,44 +99,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Shadowed variables cause bugs. Fix the ones already in the tree, then
-turn on -Wshadow so new ones don't get in.
+xfrm_xfrma_print() takes a bool parameter named "dir" that selects
+whether the direction is printed.  The XFRMA_SA_DIR block declares a
+__u8 local of the same name holding the attribute value, so the two
+distinct meanings share one identifier and the local hides the
+parameter for the rest of the block.
 
-Stephen Hemminger (10):
-  xfrm: rename shadowed SA direction local
-  ip address: rename the shadowed parameter of ipaddr_reset_filter()
-  lib: rename parameters that shadow globals
-  xfrm: rename local netlink handles that shadow the global rth
-  tc: rename and drop shadowing locals
-  ip: rename and drop shadowing locals
-  ifstat: rename shadowing local
-  bridge, devlink, rdma: rename shadowing locals
-  ss: fix shadowed variable warnings
-  Makefile: enable shadowed variable warnings
+Rename the local to sa_dir.  No change in output; the fallback that
+prints an unrecognized direction keeps reporting the attribute value
+rather than the print flag.
 
- Makefile             |  2 +-
- bridge/mdb.c         |  6 ++--
- devlink/devlink.c    | 16 ++++-----
- include/color.h      |  2 +-
- include/json_print.h | 10 +++---
- ip/ip_common.h       |  2 +-
- ip/ipaddress.c       | 16 ++++-----
- ip/ipnexthop.c       |  1 -
- ip/iproute.c         |  4 +--
- ip/ipxfrm.c          |  8 ++---
- ip/xfrm_policy.c     | 81 ++++++++++++++++++++++----------------------
- ip/xfrm_state.c      | 69 +++++++++++++++++++------------------
- lib/color.c          |  4 +--
- lib/json_print.c     | 18 +++++-----
- misc/ifstat.c        |  4 +--
- rdma/rdma.c          | 20 +++++------
- ss/inet.c            | 11 +++---
- ss/tcp.c             |  6 ++--
- tc/f_route.c         |  1 -
- tc/m_pedit.c         |  2 --
- tc/tc_monitor.c      | 12 +++----
- 21 files changed, 144 insertions(+), 151 deletions(-)
+Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
+---
+ ip/ipxfrm.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
+diff --git a/ip/ipxfrm.c b/ip/ipxfrm.c
+index 78d9e192..4a63dc16 100644
+--- a/ip/ipxfrm.c
++++ b/ip/ipxfrm.c
+@@ -908,15 +908,15 @@ void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
+ 		fprintf(fp, "%s", _SL_);
+ 	}
+ 	if (tb[XFRMA_SA_DIR]) {
+-		__u8 dir = rta_getattr_u8(tb[XFRMA_SA_DIR]);
++		__u8 sa_dir = rta_getattr_u8(tb[XFRMA_SA_DIR]);
+ 
+ 		fprintf(fp, "\tdir ");
+-		if (dir == XFRM_SA_DIR_IN)
++		if (sa_dir == XFRM_SA_DIR_IN)
+ 			fprintf(fp, "in");
+-		else if (dir == XFRM_SA_DIR_OUT)
++		else if (sa_dir == XFRM_SA_DIR_OUT)
+ 			fprintf(fp, "out");
+ 		else
+-			fprintf(fp, "other (%d)", dir);
++			fprintf(fp, "other (%d)", sa_dir);
+ 		fprintf(fp, "%s", _SL_);
+ 	}
+ 	if (tb[XFRMA_SA_PCPU]) {
 -- 
 2.53.0
 
