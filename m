@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055259;
-	b=HXxCqUvHpXhoSdAcvJZNFhDf69fgG933pivIg+1yWtWdyMy4+w2R6TM0hEUMr7T/0Vyq
-	 1HSXTPEkPShfwJSlOJLfdYxp4b9bMdQ2YCjC0o51NvhwQ6Zb9Fj7JnaR2+gEGy6o3kq7h
-	 ZTZWA67bPC1NyfppXbsEwJo2dmCoDJuLUdhQSmQ6RFQnQ/64Ez+SztdgofgGT5hI7zf/N
-	 jfCzvphbK9jckBm5zEqgwGdVGSRvvlEeLlONC2bQTv8d662P/UU1g5iiD9plmOhROBtne
-	 +JMIeqYE/LURGmIcYAdMMUlqVSUMiiu0l1q5EMXYGrSJxlDYj/6LRwroYBudRd7DJKQ==
+	t=1796055728;
+	b=Pfmp4AFdBY4/lBB1eqCJfmiDc1XXVJPhIq6N0RBOQRxIl3sPwfZqQ4yBcJdIYZDEivOT
+	 NgtjoIV8VtA8fxiemrm9FznrO62RNouBsRdWjxs27ohIgvrc1NkMx0TwulGf5lvWX+YEC
+	 oHMm2jbYiIdN5++6EIDI0h+XrDkKIga4+/ERSr2PMJYiE0BiWhEOkmql9X7OrZLZbR90S
+	 9a1mtjyQ9+U/RepuwTNv5ig26XsV+31JFpnSPs83AeqPEKMrRbm+aLoqWW2Zw+Y72cez+
+	 S2/AGCSkDB6Un6XFKedUCxdrar3II6kwYVF+umaL2v7WtQbCAZmFEyrqBilgJSJmtlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055259;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n3yPeXd+yzKvrZQwxUiV+J1BaKn0evyxllHIREv/7P0=;
-	b=A0NCYHgdD0xu0UOhLnCYso7P+oNDD8ePywWZf09FiWR3KtAXIRLix4t/GvaQmrILUTAv
-	 oA8ZU19fAReUsI83SLTX/O8KOmSXswFwFZSoFPbWkogdTDpwGbD7zieP0lCSozbwCuZh7
-	 udxUACT1t5cAqEQwSiPnhM4zDkF6U62mdBcTtdldDJGRNn5GGHDx8i39LGptx1+xtqJTr
-	 Gc615QBADO2ObOV9iYuCzwuZJnebklZhWs0GLXBUnJJ61Re1gM8fgX+jlaBdK2WPG6I6k
-	 MROwYl/9kT/09JAKw5sZC+ceGcZBl2po1emwQDSLrTZBKOFx6p7QRtTeSwjusr+tzVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055728;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Originating-IP:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=x3yQhg+68gnVXAJ39y26xNJ4eZhoK8YFOqEs4dcEa2o=;
+	b=r3+GQiFKCX3RRxj80xynCp/GtMXwY4YmIm3pc9+kj0Yiv7UrcrFqxnd01T8fAduOK9gA
+	 fc9dQktmPhvWXaaeI3x4vMu/uM+9qcYhNpqLXZ7NFbpXyy77uFkIyQNyszSNevt/jTOD+
+	 l+iHV2ez2PdnAkiRmpNx+VVr7x23LIP+ufoB3Q5UzPqRW1mx8Tq71Yiz46YaT90cTP+U2
+	 HHmUmdHFbaw0d/hBGE3HAlKt8qHzU2Lanad2gqM8PK9WgVhNzY7HwpVX5o6a00kXX4pH5
+	 IgiubmkvID/en6hBb4NV49RfSJnIBFmpZa/K7TBlQBcQbiC0/rXHJh0leS7G1Tgo/Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/6sA+EQ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WRPj1lQn;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1A2606A32E
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECFA606A31C;
+	Mon, 30 Nov 2026 16:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BECFA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/6sA+EQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C42C41F00926;
-	Mon, 30 Nov 2026 16:14:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055258;
-	bh=n3yPeXd+yzKvrZQwxUiV+J1BaKn0evyxllHIREv/7P0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z/6sA+EQ76u3aVIgAg8efdEsZIkwZ9jB8Cq63QcGNlgceIc/xZhGveWvD5Ogk79AG
-	 X/g9TNjL8V1f3IEyWzRVidKVRhIfmCfGgEPND0KusQ9zTWRBNbVTqh5MHcoTnylrIm
-	 P+UxbvzJeI9yNfqPxtRaGS/eOoVn7KoyPrh1/aqcZFi5KIAbJjscZdV4bWnfeYvvbs
-	 vG3EFOxHFXk/Xo2B86K+3GoCMV7+NNwsgsTMFw/zO6j/aEFAj9p/MXINSYcxuGNZ26
-	 YxwBluVkF7zbYcBk7kSS0FjlMuO9Rlr+kgM2PYhB6pz6ir3G5GJ8uGxGhVAK1K6gH5
-	 ilsJ+BTuiGMzg==
-Date: Mon, 30 Nov 2026 17:14:14 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: me@amir.fyi, Andrew Morton <akpm@linux-foundation.org>, 
-	Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-mm@kvack.org, 
-	Muchun Song <muchun.song@linux.dev>, netdev@vger.kernel.org
-Subject: Re: [PATCH] mm/mm_init: don't shrink large system hash tables below
- low_limit
-Message-ID: <20261130-parklandschaft-barhocker-riefen-42cadc405795@brauner>
-References: <20261123-mm-hash-low-limit-v1-1-8a803aa8ac70@amir.fyi>
- <awgtymEawotNXV8f@kernel.org>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WRPj1lQn
+Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUG1RT64130594;
+	Mon, 30 Nov 2026 08:21:51 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=x3yQhg+68gnVXAJ39y26xNJ4eZhoK8YFOqEs4
+	dcEa2o=; b=WRPj1lQnw7X4u8CS3AhNaK63A0K2gOhqlK8vXwZ2FRQp/I95WTat1
+	FqyRGZkqUU+f9uGMKaix78eBc41bCwvQ4Arz3JfLqmLnX8SowBPlRT5hUgKSbLC1
+	fGkskYovDyvUTPc5wMDNKkXS6NfMCIwK8wXekKiVutNfVJ4rgSbQdRrxy0QTQbLO
+	HA22Kqv5imFnNs8VNGdPilYHfvzN7NeVBXtrwspNSipERzsmuNbmcpGYNEBauRnr
+	ITLlYXF3POySkMdhayxEvUa9ZMG778iY3yrOEfVMgyQhNhw/8sDBEUfGNaQBMoF1
+	V5dE20aDo3nlAYxdhtNtt1HpPsMvTqEwg==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j8hdnps08-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 30 Nov 2026 08:21:51 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Mon, 30 Nov
+ 2026 16:21:50 +0000
+Date: Mon, 30 Nov 2026 08:21:49 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Stefano Garzarella <sgarzare@redhat.com>
+CC: Paolo Abeni <pabeni@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang <jasowangio@gmail.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Xuan Zhuo
+	<xuanzhuo@linux.alibaba.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Simon Horman
+	<horms@kernel.org>, <kvm@vger.kernel.org>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] vsock: only deliver taps to namespaces that can
+ reach the device
+Message-ID: <aw2inSmHEoVac0nx@devvm29614.prn0.facebook.com>
+References: <20261116-vsock-tap-net-v1-1-7e24f45adad3@meta.com>
+ <awQJo8WE5Gn4nYHp@sgarzare-redhat>
+ <12a2b44d-3d24-4b77-9dd5-24361d5fe910@redhat.com>
+ <awQ5xzF8P0NJiCsv@sgarzare-redhat>
+ <awRnZ9S+3B996VqJ@devvm29614.prn0.facebook.com>
+ <awVNJ4gXA7ZxvZcb@sgarzare-redhat>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,69 +91,99 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
 Content-Disposition: inline
-In-Reply-To: <awgtymEawotNXV8f@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <awVNJ4gXA7ZxvZcb@sgarzare-redhat>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX96AZzt2Ryrtt
+ UJV2QTaHrWrJYR4APyvvm+6a0opoPA3Xaj/avHZV/UWFfMndkFnjfS88J/8X3bn8Z6hugPrFjyD
+ wCg7nAPB3KHF+xkSPUUulAWJhR6Mqro=
+X-Proofpoint-ORIG-GUID: vo6qV3yvIhYrcIvy7bEWZfJ5AznVInV8
+X-Proofpoint-GUID: vo6qV3yvIhYrcIvy7bEWZfJ5AznVInV8
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX7LiZHp7H8MGz
+ QlHMp+kCdJOjlAOvoNSraQPjuqNCamORLpmuvFo7nvroN8R8NUL9RLxfY/empGqPJ8zZLGGKzK6
+ H16osjTojMEas1cADXl5LKuvLmoYAykodZrl6katgIda1SLE3MAEbfZfVGifVGbYd7icephR29/
+ VpOzC042U/qFpuVToLLuQZ1L73y7YdGCScsxcb0Na9K/dUbrQXN3CDq5BmJ72+gHlB7iYtD3b2v
+ 7t1FHmBX1vq6ztRU1WlacVo48UY7/WfoeNROjLMsqJxeonCXsheOmVzKjL+fQcObMJlIg7RJDEd
+ riQQYZgziBimnOryubyDdzqqpfKusOcTf0D+1G+UJtefcDmydakOyOTYZWXScbPXKwIor6AynaG
+ QtZDvBNjh6aGXJLXvPFTitqCWqiqElNJ59ux03VUgs1+0j+UXFLItNh78etU5hpV8z6ghM6/tom
+ SeJDoTMDujCCtBvYnHg==
+X-Authority-Analysis: v=2.4 cv=PoQG/AM3 c=1 sm=1 tr=0 ts=6b0da29f cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=20KFwNOVAAAA:8
+ a=Jax_4MWVcr7jocre7u4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
 
-On Thu, Nov 26, 2026 at 03:02:02PM +0200, Mike Rapoport wrote:
-> (added Christian)
-> 
-> On Mon, Nov 23, 2026 at 08:15:49PM +0000, Amir Hosseini via B4 Relay wrote:
-> > From: Amir Hosseini <me@amir.fyi>
+On Tue, Nov 24, 2026 at 09:43:46AM +0100, Stefano Garzarella wrote:
+> On Mon, Nov 23, 2026 at 08:18:47AM -0800, Bobby Eshleman wrote:
+> > On Mon, Nov 23, 2026 at 02:17:54PM +0100, Stefano Garzarella wrote:
+> > > On Mon, Nov 23, 2026 at 12:58:38PM +0100, Paolo Abeni wrote:
+> > > > On 11/23/26 10:43, Stefano Garzarella wrote:
+> > > > > On Mon, Nov 16, 2026 at 03:46:49PM -0800, Bobby Eshleman wrote:
+> > > > > > vsock_deliver_tap() clones every packet to every vsockmon device on the
+> > > > > > system. Creating one needs only CAP_NET_ADMIN in the owning user
+> > > > > > namespace, so an unprivileged user can capture the traffic of local mode
+> > > > > > namespaces.
+> > > > > >
+> > > > > > Pass the packet's netns to vsock_deliver_tap() and only deliver to
+> > > > > > devices that pass vsock_net_check_mode(), the same rule socket lookups
+> > > > > > use. vhost passes the vhost_vsock netns, loopback the sending socket's
+> > > > > > netns, and virtio-vsock NULL (global mode).
+> > > > >
+> > > > > For local namespaces I think we are fine, but what about global?
+> > > > >
+> > > > > Is it okay that a namespace with global can capture all the packets of other global namespaces?
+> > > > >
+> > > > > Asking because at this point the CAP_NET_ADMIN is useless, since an user on a global namespace, without CAP_NET_ADMIN, can just create a namespace to have CAP_NET_ADMIN and access all the traffic. Should we fix also that?
+> > > > My take is that the above question is quite orthogonal to the current patch
+> > > > and may impact old applications relying on the legacy behavior.
+> > > 
+> > > True, but I'm not sure that behavior was correct since the beginning.
+> > > E.g., what is the point of having CAP_NET_ADMIN requirement if an
+> > > unprivileged user can just crate a new namespace and get it?
+> > > 
+> > > Anyway, it's eventually pre-existing netns support in vsock, so it should be
+> > > fixed with a followup.
+> > > 
+> > > 
+> > > Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+> > > 
+> > > Thanks,
+> > > Stefano
+> > > 
 > > 
-> > When an allocation fails, alloc_large_system_hash() halves the table and
-> > retries until it is down to a single page.  It does not stop at
-> > low_limit, although commit 31fe62b95866 ("mm: add a low limit to
-> > alloc_large_system_hash") added low_limit precisely so that callers need
-> > not check the size they get back.
-> > 
-> > The TCP source port perturbation table depends on that.  It passes
-> > low_limit == high_limit == INET_TABLE_PERTURB_SIZE and neither
-> > _hash_shift nor _hash_mask, so it cannot learn the real size, and
-> > __inet_hash_connect() fills and indexes INET_TABLE_PERTURB_SIZE entries.
-> > On a single node system hashdist is off and the table needs one order-6
-> > GFP_ATOMIC allocation.  If that fails, e.g. because most memory was
-> > reserved for HugeTLB at boot, the situation commit e67b72b90b7e ("tcp:
-> > use alloc_large_system_hash() to allocate table_perturb") was meant to
-> > handle, the table is silently halved and the first connect() writes up
-> > to 240 KiB of random bytes past its end, typically into the TCP
-> > established hash table:
+> > Its a fair point and I agree we should take it up in a follow up. My
+> > current instinct is that CAP_NET_ADMIN probably shouldn't be enforced
+> > for some (all?) of these global-mode paths.
 > 
-> This is hard to read :/
->  
-> >   Table-perturb hash table entries: 32768 (order: 5, 131072 bytes, linear)
-> >   ...
-> >   Oops: general protection fault, probably for non-canonical address 0xe480dbf6b420b3d9: 0000 [#1] SMP KASAN
-> >   RIP: 0010:__inet_lookup_established+0x168/0x5d0
-> >   Call Trace:
-> >    <IRQ>
-> >    tcp_v4_rcv
-> >    ip_protocol_deliver_rcu
-> >    ip_local_deliver
-> > 
-> > Stop halving at low_limit.  If the linear allocation still fails, retry
-> > the same size with vmalloc_huge(), which this function already uses for
-> > tables that are too large for the page allocator or when hashdist is
-> > set, and which does not need physically contiguous memory.  If that
-> > fails too, panic as before.
-> 
-> So, AFAIU the gist is here is that page allocator fails, let's fallback to
-> vmalloc_huge().
-> 
-> The large hashes are normally allocated at boot time when memory is not yet
-> fragmented, so it's very unlikely that page allocator would fail.
-> 
-> But there is another question: do we really need physically contiguous
-> memory for the hashes we get from alloc_large_system_hash()?
-> 
-> AFAIU, we can just drop the alloc_pages_exact() case and keep memblock for
-> HASH_EARLY and vmalloc_huge() for the rest.
-> 
-> Eric, Christian, what do you think?
+> Why not?
 
-I think the dentry and inode cache are unchanged by what you suggest.
-Tables under 2 mb would get mapped with 4 k pages instead of direct-map
-huge pages. That would affect mnt_init() and move it to vmalloc_huge().
-Would probably mean a few tlb misses in lookup_mnt()? That needs to be
-really really fast on mount crossings. So if this doesn't degrade lookup
-performance I don't care that much.
+What I mean to say is we should probably only be doing those checks if
+it was required prior to all of the netns work to have cap net admin. I
+don't think we we were intending to change the permissions model for
+global namespaces... though without checking I'm not 100% confident yet
+which permissions a user would need to a) setup a vsock tap or b) read
+from it. I'll have to give it a deeper look.
+
+> 
+> I should take a closer look at what’s going on with the NICs, what
+> permissions does someone intercepting traffic need to have?
+> 
+> Ideally, even though the addressing is global, maybe we should set it up so
+> that within a namespace, you can only observe traffic generated by that
+> namespace or its children.
+> 
+> But honestly, I don’t know how complicated that is. In fact, if you want
+> isolation, you have to enable “local,” and at that point, with this patch,
+> we’re all set.
+> 
+> Thanks,
+> Stefano
+
+Let's consider it. Worth giving this all a second look.
+
+Best,
+Bobby
