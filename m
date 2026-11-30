@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080499;
-	b=C3A5eNSgbPuh83Hwo2uu3UAoRCC2/nckdInIOVYdskrbajusFZfKPotZyMEECFkp6GtO
-	 KKZ5u3dIGqV8Yh8t8leQaBRQcAHPf67XhOhghphGzSW+nax1pcp+vJsKBk4UFAynb0dBg
-	 iTE2rApHrOOab+oEBDBx++i2yCnsmD4kSj0llzaHqKVYigiVOqhnIcOPuNa57KB7awYGq
-	 cMK23s4bK/i5mmmxg9gVXlhbaKtQWUyiX8PvRnC2rmMYaJNTXbjgu00JSoK0qe60REb+s
-	 pfBifWQTEoyIQdIYMY8nYjZIRn92BPfSGHeVEpNksSAJTSn3ighulqIda4iKP/YXVtg==
+	t=1796080500;
+	b=dc26UDV6YKSYgtFaTj1ucZSNoAvmjdINA6FVywzLsWPghoDsTS0CrMMRwBgqYqjTYyZB
+	 1UzGAt8L1hHOsj+QQgoIJSrzr3pKR6t0vhl5FTzCt+MTNKoofi5+x4mMa6Y2EFZxO1dZW
+	 itO+NXFPXlUEtmHWMRRs5ZbNRPFnftGTqhfZd0QRWnXYIZQGBOLGCzSnvQburA/r1718Z
+	 BPALFJGzKlo+jgR7QRV9iBjSi2uYp81tB9AdQV9UB0fa8NU9CxNlm3yIztHwYEW2QEwcJ
+	 vltkDS011cTkeG2A2yn2CT7yiqKkhN3/QxO1iwuDcm8xdi6VqevLwEUg6dfwW1uPOwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080499;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=KJofhADW0nGE3I7HbfwCQk9EzXGRZ1i+8zMVrNPvswE=;
-	b=BMMJ3fLdZnumqFEogIdDcGrFIuOiz0PsqHOK3sAlfoGrrS0hAsNfILZQR5EdvXhkwdDi
-	 SoBYJ2a3Vj6EtDWDwKvfGmRVYUxyL13Rz+8gkt958yz8Mvv9btEXsKUR1s+i2xtMT+RIq
-	 1iHwmfwQ8dB7zALXoVg9kTC1Er+bDnKU51NoTHN+k6jVUbMk1glQVJQPSd7QPmBMfHxdK
-	 4OAaiR84mb4yxkT5mybVAePLuivLl0X2AaZbZA4o0/YuWTM2VNu4QVWJuUkTtJ3xXnqtx
-	 gY3ixJ8bgCLiDXMxCbJwhR41kjJqPswhxdkguh2MGb6Kkecj8dVPjWylZRHYqcvBiuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080500;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=uSUqMSTec3NAgHCQe6EsIdq4k6wfzPEuEtWnqJlS0E4=;
+	b=LW8hdizPl2nPN0ea2CbaSFFz7zt0TTB7D+Gy+BEfPzPhmw0WfjGVV+0A63uk0epumOAL
+	 EJdltwsohhQgXaUgPfeSnCM1b0vWvApEBEpATDqMoG3iEpYeKolfyBEVy2ikPV3wH4aKd
+	 VKosCtsqdrFO/FKkeeXBp1TITZ1KoDpRo40Olb+7pcDoqwHGDKn9xzSt9Bon6nLPF3/JF
+	 5lM/VidkFg+Onot9cuzF8GXR3z6JQbVCVYkpp2/WjILroFNb+V4BzYD1mOmzZIgfYYfZC
+	 Pw8AGSlGyLu/5nM5rEksauuglUiUxaK/JZNT866QUZuUxUs6l6LXJp0LeLeDZrn4W5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=e9jrtFYm;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE08606A31A
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 23:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE08606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kukPTDc9;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC542606A32A;
+	Mon, 30 Nov 2026 23:14:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC542606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=e9jrtFYm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 097B64E4182C;
-	Mon, 30 Nov 2026 23:14:57 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BD3D86007C;
-	Mon, 30 Nov 2026 23:14:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D37111EA05A6;
-	Tue, 01 Dec 2026 00:14:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796080491; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=KJofhADW0nGE3I7HbfwCQk9EzXGRZ1i+8zMVrNPvswE=;
-	b=e9jrtFYmRmNITtXvXGKho5CluxeYIF7QB2EXpUtDYJVHX8pZAu0vRWOe5PmmW4yf8A4ng6
-	7Xy8W/fjeHFnUDWopF435r9U/fzbrqeFLkcn9wRnHE1LwMGoJLhGzTehaM++JguvgyjF1f
-	Vxqfuc4LcMHdc8bB7an9uZNf2jLuy6e+jn/itNLhyowlUxmaoEE6InuqjYh+BzqE0LCsAi
-	bzQqUc2g8bvvW5HmWSsm/F35mHmlAMk8H3AQgIC/oDklWWPUBH+mWPyBE1xhEnDdhwYLtT
-	k7jTgeLHMdZULtDobdCZaUTBK+vxphTXsSC0WxwkhVyYdoW4N6327RBxTLxVag==
-Message-ID: <19878e38-4d48-401c-b3fb-24ea6b428f66@bootlin.com>
-Date: Tue, 1 Dec 2026 00:14:43 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kukPTDc9
+Received: by linux.microsoft.com (Postfix, from userid 1216)
+	id D54C320B7166; Mon, 30 Nov 2026 15:14:51 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D54C320B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796080491;
+	bh=uSUqMSTec3NAgHCQe6EsIdq4k6wfzPEuEtWnqJlS0E4=;
+	h=From:To:Cc:Subject:Date:From;
+	b=kukPTDc98d+CgE4MgBKRZEOvd6+vh9B1BJ/Qe74kqjb1cicQEc6UhanK6fmZPi+yM
+	 g3zNNvHTdeXSPYZzRyhN0hPbuAIgznABTMPS1l5R+LN04de15DLe1Gfn3KRCGp7xff
+	 5QR7HWzvqKx2TbBxbVR97vqk6z0UBN5grzuk4mTY=
+From: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+To: netdev@vger.kernel.org
+Cc: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Wei Hu <weh@microsoft.com>,
+	Konstantin Taranov <kotaranov@microsoft.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-hyperv@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+Subject: [PATCH net-next] net: mana: add UDP segmentation offload support
+Date: Mon, 30 Nov 2026 18:14:09 -0500
+Message-ID: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,86 +69,153 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: dwmac-socfpga: disable split header on
- Agilex 5
-To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Rohan G Thomas <rohan.g.thomas@altera.com>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org,
- =?UTF-8?Q?Alexandra_=C3=98stermark?= <alex.cramt@gmail.com>
-References: <20261126031300.211248-1-jjc@jclark.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261126031300.211248-1-jjc@jclark.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The hardware segments both TCP and UDP. In LSO mode it takes the L4
+protocol from the parsed header, rewrites the IP total/payload length,
+the IPv4 ID and the UDP length of each segment, and computes the L4
+checksum from scratch. However, it reports a non-fatal error if neither
+the TCP nor the UDP checksum offload bit is set in the TX OOB.
 
-On 11/26/26 04:13, James Clark wrote:
-> On Agilex 5, received IPv4 fragments are corrupted when RX checksum
-> offload is on.
-> 
-> This was observed as corrupted downloads on a Terasic DE25-Nano over
-> a PPPoE connection with TCP MSS not clamped. It can be reproduced by
-> running ping -s 2000 to another host on the LAN: ping reports every
-> reply as corrupted.
-> 
-> Agilex 5 has an XGMAC core, and stmmac turns split header on whenever
-> RX checksum offload is on.
-> 
-> Set STMMAC_FLAG_SPH_DISABLE for Agilex 5. Other glue drivers set this
-> flag already. The same failure with fragmented ping is described in
-> commit 47f753c1108e ("net: stmmac: disable Split Header (SPH) for Intel
-> platforms"), which noted that according to the DesignWare Ethernet
-> QoS (not XGMAC) datasheet, split header is not supported for IPv4
-> fragments.
-> 
-> With the flag set, fragments are received intact.
-> 
-> Fixes: 93d46ea3e984 ("net: stmmac: socfpga: Agilex5 EMAC platform configuration")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: James Clark <jjc@jclark.com>
+Advertise NETIF_F_GSO_UDP_L4 and, for SKB_GSO_UDP_L4 skbs, set
+comp_udp_csum instead of comp_tcp_csum and seed the UDP checksum
+rather than the TCP one. Everything else, including the header size
+calculation in mana_get_gso_hs(), is shared with TSO.
 
-Maybe there's a way to properly process these unsplit packets, it seems to
-me (running some tests on DE25-nano too) that the first 256 bytes are in
-buf1 (matches HDSMS, the max size of the header) and the rest is in buf2 but I
-haven't dug deeper. I'll drop a message to Synopsys, maybe they can shed some
-light here.
+Advertise this change to the PF with the new driver capability flag
+GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD.
 
-In the meantime, let's have that disabled on this glue, and wait to see if
-any other XGMAC glues face that.
+Tested between two Azure Standard_E372is_v7 VMs on different hosts,
+where the MANA device is the VM's only network interface. The changes
+below are relative to the same kernel with tx-udp-segmentation turned
+off.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+udpgso_bench_tx, one sender pinned to a CPU, 61600 byte sends split
+into 1400 byte segments, median of three 10 second runs:
 
-Thanks,
+                 throughput  CPU per byte
+  IPv4                +307%          -84%
+  IPv6                +348%          -84%
+  IPv4 zerocopy       +498%          -80%
+  IPv6 zerocopy       +190%          -79%
 
-Maxime
+CPU is the user plus system time of the sending process. With USO a
+single sender is no longer CPU bound. Its throughput varied widely,
+both within and between runs, but its CPU time per byte did not.
 
-> ---
-> I used an LLM coding assistant to help prepare this patch.
-> 
->  drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> index 3a89c4da2af5..28ffa5ad12d7 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-> @@ -578,6 +578,9 @@ static void socfpga_agilex5_setup_plat_dat(struct socfpga_dwmac *dwmac)
->  	/* Enable TSO */
->  	plat_dat->flags |= STMMAC_FLAG_TSO_EN;
->  
-> +	/* Disable split header */
-> +	plat_dat->flags |= STMMAC_FLAG_SPH_DISABLE;
-> +
->  	/* Enable TBS */
->  	switch (plat_dat->tx_queues_to_use) {
->  	case 8:
+With 8 IPv4 senders, each on its own core, the total throughput went
+up by 432% while the senders' CPU usage went down by 51%. With the
+default 212992 byte send buffer, a socket can only have about three
+such sends in flight, so the rate also depends on TX completion
+latency. With net.core.wmem_default raised to 4 MiB, 8, 16 and 32
+senders all came close to the VMs' network limit, with 604% to 656%
+more throughput than software GSO.
+
+Uploads with msquic's secnetperf (which uses UDP_SEGMENT):
+
+                 throughput  CPU per byte
+  1 connection         +39%          -48%
+  8 connections       +104%          -56%
+
+IPv6 results were similar. Sending without GSO is unaffected.
+
+NOTE: netvsc does not advertise NETIF_F_GSO_UDP_L4. On VMs with
+accelerated networking, where traffic goes through the netvsc device
+and is then passed to the VF, UDP GSO packets are therefore still
+segmented in software until netvsc supports USO as well. Where the
+MANA device is the VM's network interface, as in the tests above,
+this patch is enough.
+
+Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+---
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 26 ++++++++++++-------
+ include/net/mana/gdma.h                       |  6 ++++-
+ 2 files changed, 22 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3e1a8..b8c21e26a2aeb 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -441,6 +441,9 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+ 		ipv6 = true;
+ 
+ 	if (skb_is_gso(skb)) {
++		bool is_uso = skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4;
++		u8 l4_proto = is_uso ? IPPROTO_UDP : IPPROTO_TCP;
++		__sum16 *l4_check;
+ 		int num_sge;
+ 
+ 		gso_hs = mana_get_gso_hs(skb);
+@@ -465,7 +468,13 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+ 		pkg.tx_oob.s_oob.is_outer_ipv6 = ipv6;
+ 
+ 		pkg.tx_oob.s_oob.comp_iphdr_csum = 1;
+-		pkg.tx_oob.s_oob.comp_tcp_csum = 1;
++		if (is_uso) {
++			pkg.tx_oob.s_oob.comp_udp_csum = 1;
++			l4_check = &udp_hdr(skb)->check;
++		} else {
++			pkg.tx_oob.s_oob.comp_tcp_csum = 1;
++			l4_check = &tcp_hdr(skb)->check;
++		}
+ 		pkg.tx_oob.s_oob.trans_off = skb_transport_offset(skb);
+ 
+ 		pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
+@@ -473,16 +482,14 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+ 		if (ipv4) {
+ 			ip_hdr(skb)->tot_len = 0;
+ 			ip_hdr(skb)->check = 0;
+-			tcp_hdr(skb)->check =
+-				~csum_tcpudp_magic(ip_hdr(skb)->saddr,
+-						   ip_hdr(skb)->daddr, 0,
+-						   IPPROTO_TCP, 0);
++			*l4_check = ~csum_tcpudp_magic(ip_hdr(skb)->saddr,
++						       ip_hdr(skb)->daddr, 0,
++						       l4_proto, 0);
+ 		} else {
+ 			ipv6_hdr(skb)->payload_len = 0;
+-			tcp_hdr(skb)->check =
+-				~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
+-						 &ipv6_hdr(skb)->daddr, 0,
+-						 IPPROTO_TCP, 0);
++			*l4_check = ~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
++						     &ipv6_hdr(skb)->daddr, 0,
++						     l4_proto, 0);
+ 		}
+ 	} else if (skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		csum_type = mana_checksum_info(skb);
+@@ -4000,6 +4007,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+ 	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
+ 	ndev->hw_features |= NETIF_F_RXCSUM;
+ 	ndev->hw_features |= NETIF_F_TSO | NETIF_F_TSO6;
++	ndev->hw_features |= NETIF_F_GSO_UDP_L4;
+ 	ndev->hw_features |= NETIF_F_RXHASH;
+ 	ndev->features = ndev->hw_features | NETIF_F_HW_VLAN_CTAG_TX |
+ 			 NETIF_F_HW_VLAN_CTAG_RX;
+diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
+index e17219a29fa5f..7d957241ee0c1 100644
+--- a/include/net/mana/gdma.h
++++ b/include/net/mana/gdma.h
+@@ -783,6 +783,9 @@ enum {
+ /* Enforce min 1 usec, 1 frames for Interrupt Moderation */
+ #define GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE BIT_ULL(33)
+ 
++/* Driver supports USO */
++#define GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD BIT_ULL(35)
++
+ /* Capabilities in the PCI-only group below rely on dynamic MSI-X allocation
+  * and on the servicing and reset paths reached through
+  * mana_schedule_serv_work(). Transports that provide neither leave
+@@ -809,7 +812,8 @@ enum {
+ 	 GDMA_DRV_CAP_FLAG_1_DYN_INTERRUPT_MODERATION | \
+ 	 GDMA_DRV_CAP_FLAG_1_NON_CONTIGUOUS_BUFFERS | \
+ 	 GDMA_DRV_CAP_FLAG_1_THROTTLED_EVENT_QUEUE | \
+-	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE)
++	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE | \
++	 GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD)
+ 
+ #define GDMA_DRV_CAP_FLAGS2 0
+ 
+-- 
+2.56.1
 
