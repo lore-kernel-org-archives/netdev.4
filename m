@@ -1,71 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029264;
-	b=CegraGY9eVcpmVjNYk5nNIwoQb7pvzp5JjWTDBl/mYY2JBSCDgyrzrKgwh+PtxRKqjvD
-	 mCJRj87vUUQLXX4wyLKxuMIwssU9Ge0No+4NnK660ms6BQNJunQo3tWTYNNzhmFsNARHl
-	 8LMB9tWQbAiXZTb2YcpvN+7T7mMoFvzz9bXrBODCDSxs7AYHxTk5Iy2lRiWtVC4Kt8Y9k
-	 kXE9yM3/VoxdkL1hUBp6a0jnq0Hyjk3RLLNOp3HMJQJEaUqGbkjaVlZ8aYYOu99WI0J8F
-	 UkMhgbxVDpEFusIPyOMgQzdX57jfMUfRpcV/2LuovFDHQTOUBpNUJzzMCZhQmOcavTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029264;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Spam-Status:
-	 X-Spam-Checker-Version:X-purgate-ID:X-purgate-type:X-purgate;
-	bh=OkBBnUiQRvkt5y2oy59NIvAONfAaUR92irGP7oCp9xw=;
-	b=uUGMgzW6iKU+uH0pqSXrf662ViBuHOWC5EdJ3kKU179eU9m6Wk9uS41GMj2PtImotz3A
-	 GP5dpTN69Q1UhJPFjdAK2324zNdERBr5z/vHnloIa6cZlqaIQpBdnMjWZAG6kvEtFSIDC
-	 MPX/exbIh0dvsKeOQRam9Utj/NHM9df+VOlaeL2yPYld49D0AfymaBSAJwwWEevOnec4c
-	 GyeGP0OfL8A11pcRR0DO6BBSnp7eXo+MxfhKwatuyL7urP+BflFGsGid22t1Uq/oP58im
-	 6mnuTaEk9Hm1eX6WVZ8+5zrLe9ZpSMUYZnoWAczR8j6706ihhu1q2pudsf0YLsEoqkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=temperror header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=MgSdMEiK;
-	arc=none smtp.remote-ip=91.198.224.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796029382;
+	b=TOQrCP5BWalLyKOsOEPiwlcg/EKdSswn0V6LlAJnZyIKgJbvfqzKYglzyCE12NTXjy3l
+	 8UwpW/0Ahe3IHq3yZkuQYR10D/cfSC2o0wARuVanuUqNivRVcc9WNabW8Re3rt65nBIX8
+	 8yxAbQVX2RyoiBdCpgsElOHXyqjTtzXLDNwrRuoxAV+9yG7syDIRfy92d+rGKJdOa9pLU
+	 c3EjZ2rxDzr0p9ZfBXeG4477L88j6cWyz+Xe0XjPUCApLGAYXoYGNgUiZGC4qo73nL5XS
+	 QywZpzUzv8Zt+RiW9eeIqVkB0mh9KmnHtNUOGp5UCn6lujRYCvRurqjpWoDRbJnkHlQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029382;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=U6BCP2dobNPGoUYsLQG5BuriLlpK0wIyY2akCInuUl0=;
+	b=PCMRoWfyup8gc4HweARvZEVyaSULwg7OYjdpjCsmwYrjjO6ijxNx0RrLg0YN7y/rHjIE
+	 /CQzcs50zcQceWmv4YV20gfAUPHzQNeEKhLr/+0/nsMiI6YwBWORAROYeqSxyParOGq8+
+	 SkhdL0v4YHppplJGgX/YPzcrthnFE8/fL4FltikiVaCH046OAUR6fCYCDe5sOgBVSSSm9
+	 TxyvDdMjzH66M9EWrwbnATlcmQxHq4jPvJVHsdVbKUj0Y2GK3s4ZpIKraFxoJblL/uBmS
+	 Ef44Zyn5e6f1NDFfmqluGW72RXLIntiKr1IoE8FGpZvcg6rL8Ss/9FuY4NFP2yGDQpw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jOHkCEoF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.13
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011013.outbound.protection.outlook.com [52.101.57.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DFC606A327;
-	Mon, 30 Nov 2026 09:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35DFC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD623606A682;
+	Mon, 30 Nov 2026 09:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD623606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=MgSdMEiK
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=68083b2ac5=ms@dev.tdt.de>)
-	id 1xXxFl-0080cE-Ab; Mon, 30 Nov 2026 10:00:53 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xXxFk-009WwN-8E; Mon, 30 Nov 2026 10:00:52 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796029251;
-	bh=OkBBnUiQRvkt5y2oy59NIvAONfAaUR92irGP7oCp9xw=;
-	h=From:Date:Subject:To:Cc:From;
-	b=MgSdMEiKKBy9QVc1ngrNHSLGbRsLGhw6c6auFdhsjcUC2IdgcFhuyhDo0zsAeBuFk
-	 P6wf8oD3zj11MhxMCqmw+8Qcqq+n4TxPlvgI1SL57evWQoDhomZdMkzD+LhgjFBSC0
-	 nhXK5H7I2cv1zUhAXNKsPmPQRlPMeapOQoFHeYUPGyLnj8ktm8IOIA3YZAWDKxvttH
-	 +qmhFYNCDO03rqEk2uHz15gXsvULHA4VDIy4I0MCx8eABMu/h6GN42b0qzZ5c9vPF2
-	 RQZtAS9oTz420T13fKVGnGEUzDr7OF0dhw/XndHwnyvOisyu6qAKq4/ZPB/GQK5Oz3
-	 nn6EXAcCAVAOg==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 8F71C240040;
-	Mon, 30 Nov 2026 10:00:51 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 86A75240036;
-	Mon, 30 Nov 2026 10:00:51 +0100 (CET)
-Received: from [127.0.1.1] (unknown [10.2.3.19])
-	by mail.dev.tdt.de (Postfix) with ESMTPSA id 38CE92A88C;
-	Mon, 30 Nov 2026 10:00:51 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-Date: Mon, 30 Nov 2026 10:00:43 +0100 (CET)
-Subject: [PATCH net v2] net: lapb: fix uninitialized stack frame fields in
- lapb_decode()
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jOHkCEoF
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BBGhWNcv7x+UjRcz6L9bcPbZJF6yl2rgO0RhQe4jFSuyTu7OEnU5+ok8Er6knxIwTC0SJUvxBKTlMj0eSAzXY6iz/2wLT4jebmbCPvqr2teOluCfjNL7TGNi6B/WPWoOqIkERcv/g/gOqX/tqpJOPBFBjW0pFlXejD5Rucx7uwiOVFgOKTZRoK/zzqOwxcSx41yC3jops1GPTY5ZZ/kY1VYWYkRTLs16PGK2sRumKfdt+pla3JUfZ70hpd1cXL/kgRORnQp2B/2km+M5fBN9SyNVlAmwhXfb4pyuh4cRYuZbAkdlKdGnasfAXsDqMmeK0oS5VEICLkdeRUhOXU/Chw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=U6BCP2dobNPGoUYsLQG5BuriLlpK0wIyY2akCInuUl0=;
+ b=h1XmVH1tKVGZYMHXuiFRpbHJKlznDXb0lD4RsoksG5/VyUKMnXzKAmWay8NStga6/8gYhtMcko8rumxG/qMVgOI0oX478bYXpfRstiO6TRBbyPUnTC38Ie3kWRl+cSTCKRS22BzpxMzXTeUDRVyUOFpLW/sUAwGk7bs9vZcpvFrlgyYPoLNzeMnLxEBkDPM2vGzHPfJI4nlZjVmjqTEzcIxozJ0FNpWMrkFTQVUctkUZVAj9SHpBycMkWThhDvdJYCVcQA+X2LNhRTVkQDsVVFTDNxPz5eMILY5VWGq8/NA/eDWlncsLqJ6W05l9vF2QlBwqZMyUIjpptQXDYiEX4Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=U6BCP2dobNPGoUYsLQG5BuriLlpK0wIyY2akCInuUl0=;
+ b=jOHkCEoFPuKJd1CN6eNh1JLK0ZLOKbBGMcMgldwW9syErnRNOlnCIbJtscgtTtm2eliWXJmu8pK4A3d+oQ0qdFz9x/Fisr5kHgYwscdPKmKWbrmja4NU8yFQvWVAdMfF+ogapF5GzZmi83JYxMi+Yc5zTF2h4KAg4Aw+QpYTOg1f2xNRLIK8eHN3QtsyMEOWCvL223rubMu++7PHLf8Z8ar0QDAXs6dkkNIO6pS5xOAVBMN5Z0V1xDbrn7warCgYyUP/AfWirdC7id6JefFWDf1R8A597eGLZ3D9rnBXEO+/ZlgSGNyLgrh+sr0fT030hZkbaqSDBRWSSDE3HTB5Lw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
+ by IA1PR12MB7567.namprd12.prod.outlook.com (2603:10b6:208:42d::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 09:02:58 +0000
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 09:02:58 +0000
+Message-ID: <80b77196-800e-4663-8ded-85d340b4fdef@nvidia.com>
+Date: Mon, 30 Nov 2026 11:02:54 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next V3 1/5] net/mlx5: nodnic: Introduce the
+ mlx5_nodnic driver
+To: Paolo Abeni <pabeni@redhat.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org
+Cc: Carolina Jubran <cjubran@nvidia.com>, Gal Pressman <gal@nvidia.com>,
+ open list <linux-kernel@vger.kernel.org>, Simon Horman <horms@kernel.org>
+References: <20261126182448.707782-1-tariqt@nvidia.com>
+ <20261126182448.707782-2-tariqt@nvidia.com>
+ <1536daff-bfb1-47fa-9f77-cefc1c32df37@redhat.com>
+Content-Language: en-US
+From: Shahar Shitrit <shshitrit@nvidia.com>
+In-Reply-To: <1536daff-bfb1-47fa-9f77-cefc1c32df37@redhat.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL2P290CA0014.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::17) To BL0PR12MB5505.namprd12.prod.outlook.com
+ (2603:10b6:208:1ce::7)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,88 +103,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261130-lapb-decode-v2-1-d441aa763c33@dev.tdt.de>
-X-B4-Tracking: v=1; b=H4sIADo7DWsC/x3MTQqAIBBA4avIrBP8I6yrRAvLsQZCRSOC6O5Jy
- 2/x3gMVC2GFkT1Q8KJKKTaojsG6u7ghJ98MSqheSi344fLCPa7JI7e91doIHawZoBW5YKD7v00
- Q8YT5fT9FkHEBYgAAAA==
-X-Change-ID: 20261130-lapb-decode-86833403f849
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: Hui Peng <benquike@gmail.com>, linux-x25@vger.kernel.org,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Martin Schiller <ms@dev.tdt.de>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796029251; l=2410;
- i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
- bh=dqdcuYF+jZyev6G/B/diD1S6kX+XcrhT0AzDjhhjC5Y=;
- b=Oc3JTV6yM3LzpLUgK7KJfCEa9//kXeJneENQn2f2WAMgA+wAlZNXupnKqVJZAo6mpBR3VEQih
- jF1CDwG2Td/BDji+vlZJRNObG0iC4Fbuk5d74BVEhiP0YMp12+GlHZI
-X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
- pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
-X-purgate-ID: 151534::1796029253-FFCFF71F-AC96C737/0/0
-X-purgate-type: clean
-X-purgate: clean
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|IA1PR12MB7567:EE_
+X-MS-Office365-Filtering-Correlation-Id: 295d0ed5-78dc-4b14-03db-08df4ec0ba55
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261026121527099003|261021135927099003|261021121427099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003|11063799006|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	otYbv/YzCS+5ucRInHLWKR/w95WYj3laSGYOTSPxBAwbZBQIZCkcwIhc5NHmZqpkOhVFv6ev9p/hNfOoQkzaLT1x/If06Qdqza+QZ2ZtBoOcgiCv4VI27ufEITu/eqhWMULyJMC2/jS9tOFzh0LYhglUFmNmFOtmmZvg0sWxMJuP/nP7AyYmpIK5vOyGI0V/6TtrNsYazeZC0sbcjNfMTECkKqTQnl8JgUxP1VEt6rVPOO8qfQSg9Akh6THFSFa0wQXwZJ80cnVaD3mQ5CwmPiUQkMS+e/Si9iKtYc6m04dFtx7Yusa9acrP3KBXPp20K0i1TN4IEcWyOC1KAzCcfVh+SmbIxSGAZZVNO6KziPzDF27ZRphWAQe/QXx/jdhcQcw1miarz2h/c9D9zSMb5jz9Hxn4g57bq9+RH5XoJVmEEp1mtrH8Sau54qufUPmMZOeuGFvaX8tvwc2NcCVM4Xa5uOfnkedaFFYm5IJGFJPZk8n1MiCbfJEC6Ak27M2Wpclrnf2k6aOxeHtVv7doQ1ehryvWv4cPy033PxJMcTOVdmXuyDUUAvkmQacGYmoNtlNh0KaV191ri1ejO96Jo/vf3sPP9jwMwCF2rOPQ1vCrsWkfKoEEX8UNIdIt3SAjRd8gI6ZJ+s7puE+hvH+XCxmDKx0QsCzYDpItO1ppD24=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261026121527099003)(261021135927099003)(261021121427099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZGhDeUtHSlFkemtMYUpGcllTYzFSMUlJVitVVkl6Vi9LY3JvN3E4YnJqU3ZY?=
+ =?utf-8?B?Z3JnRVdMQTR2STNtZUFXVVpsZklTaG4xZ3pxM1d5OVhieGE3b2E2MmdTMWR6?=
+ =?utf-8?B?UGlJaUdBOHl0WWlOZDAvY0hZTjMrM3lSelhEVDdJOWlnNVdPSzNiamxFb1h4?=
+ =?utf-8?B?TjY3bXhITVhCWGpFb0NRTFIwc1lObU1jYS9LaUFUaXBaamlxb0pkRmRtT25n?=
+ =?utf-8?B?T1pPVTBsU3V2Z29KMTZKM01tbzQ3MHlFTVVWQ2FIT2hkOG1TTmNmckR3MFFU?=
+ =?utf-8?B?Z0p4TVZpQzdMZFhrTWJMRDg4WlJ2NnlsTmdsbm9kcURtR3ZxU2JWR3dVTHpL?=
+ =?utf-8?B?VGNqQVY1Q1FJb1dua0VyclN3NTRqNTVWaVNvbENLbXEyZVFFZVdlSitCVmZW?=
+ =?utf-8?B?OVNpb1VVb3J3RDlTOU9CZ0wwU202UWlLRkx3TkFxOEVBWXByVzJwRkNSSGxM?=
+ =?utf-8?B?WUlaeXpqby8wS2lIR1VYZ2NhdEtWWkk3Qk52Z3kzaERJcGtCWks5cDUwanhv?=
+ =?utf-8?B?UTFCSjBXSlUwWnJWY2pJYUZPaVN3YmVWeHc4RVdlZDVNMmRjNm51alE3dFlY?=
+ =?utf-8?B?VmVsdVRqYlhtMU96ekgvdVJVeUg0eHVXcnIveFZaamVxWkJ3Uy9EbFltdHFL?=
+ =?utf-8?B?S2U4ejN3RGJpUUlCd3RvbS9qTnNxOG1qTTdEcGdoSE8yQnhQQ25DRXVuc1cz?=
+ =?utf-8?B?MXppOTZwQkVwR0x3d2VWczNjSytja2FuaEJoU3EwWTljaGdaMWxjbzFXOUdp?=
+ =?utf-8?B?Wmc4THRQb2x2Z2dpQ2gxNVJpTnRzM21LUno4SGkwYzNzWGVYU1FORFZzenhh?=
+ =?utf-8?B?emd2WHVJWUg0bGp5NnBmNDlQYXd3TVMrS2RvLzNaejgzVW8zQ1dJTS9ncjFq?=
+ =?utf-8?B?ajVMcGlDdS9zeFkwbmw2aTZaWnVINjBCRi83b2JOMmFWMU5FYjBOV2NqYkNF?=
+ =?utf-8?B?aC9vNlhPMFd2RmhnZGdrRDhJQm10NWk4clNOUGpnYWZ0VXpML2pHSURTSUlL?=
+ =?utf-8?B?ZzZ5RG1DL0JXMDFWd1JXZHU0aGViYXdJb2lHc2ZPL3BnQ2VJSVlMcnBlMUdG?=
+ =?utf-8?B?M1luSGNkTm8wY1V0Q1lIKzlDbUU5d1MxR0xUR05nYjVJVXcwUDJkd2RIT241?=
+ =?utf-8?B?a0RZUmJWQkg0QXgrNE96bHR6SjV3cG0veXhJL3hWQ2NzbzJlSGJoNnh6Q2dm?=
+ =?utf-8?B?MTYrajN3WTJPZjFSa3lZeUhuMk5HcmNKbklzdjQ5WFFKTEtZOGlrQk9OblY0?=
+ =?utf-8?B?SGdMREl5aE1yVTlxV2llVExIdTFaMitidmxqbS90S2tMeXNnMHpEQ2hYYTd0?=
+ =?utf-8?B?SEt2Y1lZSU1hZDhjcjhOUXhscHBZNmJJTU9kM1RsdzIxdFgrcEFNbVhodXFy?=
+ =?utf-8?B?TkozVWhzNjJhZkd0UFUzcXAzUEZtQ0QzK1AzNGlUTEdFcWxwbDRkR1l2dlVz?=
+ =?utf-8?B?MVVCNlQ0UnBWSE9hM2pjVSswM3hlZCtNSzdnUDRiNXNHY1lzTU8vbCtwNTJX?=
+ =?utf-8?B?WUhGWWtTSjEvK1ZBZDhVdS80L1BERUpVanFCZDNHVTkxcjFoMW1qY2VkM1Nj?=
+ =?utf-8?B?YkVsRE9CL29tRnNieFREYUEyMnVWcjRtRVZ4N1h4NzJOTVNoWHJHSHcrc0ly?=
+ =?utf-8?B?QkoxNXJuK2IveUxJd0RMM1VUMFY1em9WZWJyU2FMMXluUlJ3QTFxZENQbk1u?=
+ =?utf-8?B?T0RFYXc0NjJVcVFUeS9ZVk9VbHhRbk1yQzhCRXNQd1JOcHZINk1LSzllcm1G?=
+ =?utf-8?B?b1lMblArazh6eWo0NjFYK2NxR1VrRUZzNTI4am4wcGFtWm01bUc2Nm1XazN0?=
+ =?utf-8?B?T2hxcXlTWG1BN1NoVnVKV09yN0dkWU1sNThhK2FZcFRtQm5xMFVCQlhCZ2Jx?=
+ =?utf-8?B?ZVdDY0dtOGx5eXBFWFFNVXJxaFV4aDNjTGowR2NHeVppVG1XM1BrTG1KUVVo?=
+ =?utf-8?B?R2FUWEk5Tmc5Q3RxUFBuaWMrbUVMMW8zcWYvYUxlQ1A1aFVBOFg2d0dlaTdM?=
+ =?utf-8?B?Nk1IVTNaYjF6U1NESDBVSUtwRVM2aHVyVldUT2xhTENaU3hodVJxOERWYmQ0?=
+ =?utf-8?B?V3c0angwNk9MbklpbGZqR1V4MEcrQno3ZUsxamI5RFFLaUNLUmVHV3A1emZT?=
+ =?utf-8?B?WGppT29JaDVuMmFPdGZ6aXgwOUJ5ZG5naUl3d3JBQzZEYUpERlY0ZEpVRWE0?=
+ =?utf-8?B?bzZvQW05UVBncGNmY0J3dkdsaUZ4c0dJQlpTZU51UjNoYUdDSHV6Tk9qb2hz?=
+ =?utf-8?B?cUhsajZSc1NMY3FHR2I0NjkvaDRQMnFNNXFHM3JNSDdkVG5HWmVkaWhka2xM?=
+ =?utf-8?B?cFBSRXFaQlF2WWJaZjZkZEg2RlhndVlCWjBScFBkQlZpcDBRVjAxUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 295d0ed5-78dc-4b14-03db-08df4ec0ba55
+X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:02:57.8532
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HWvsUd4v9mqT3oIWcQGpUNA94gzt2jhFPqE8KgtHSq3riLqhqEpCvYqi8tqt3oSR8SmGt+tT+t3W+AE+94rxRw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7567
 
-From: Hui Peng <benquike@gmail.com>
 
-lapb_decode() fills a struct lapb_frame on the stack of
-lapb_data_input(), but sets frame->cr only if the address byte of the
-received frame is one of the two values expected for the configured
-mode. For any other address byte, frame->cr stays uninitialized, and
-it is used later: lapb_check_need_response() decides from it whether
-to answer the frame, and lapb_transmit_frmr() sets a bit of an FRMR
-frame from it. How such a frame is handled therefore depends on
-leftover stack contents.
 
-Zero the frame at the start of lapb_decode(). A frame with an
-unexpected address byte is then neither a command nor a response, so
-it is not answered, and an FRMR for it does not mark it as a response.
+On 27/11/2026 10:58, Paolo Abeni wrote:
+> On 11/26/26 19:24, Tariq Toukan wrote:
+>> +struct mlx5_ifc_nodnic_clear_int_bits {
+>> +    u8 reserved_at_0[0x1f];
+>> +    u8 clear_int[0x1];
+> 
+> For some reason coccinelle is not happy here:
+> 
+> +/srv/nipa-builds-contest/testing/wt-cocci/drivers/net/ethernet/
+> mellanox/mlx5/nodnic/nodnic_ifc.h:140:4-13: WARNING use flexible-array
+> member instead (https://www.kernel.org/doc/html/latest/process/
+> deprecated.html#zero-length-and-one-element-arrays)
+> 
+> [...]> +struct mlx5_ifc_nodnic_gen_cfg_caps_bits  {
+>> +    u8 revision[0x8];
+>> +    u8 hardware_format[0x8];
+>> +    u8 support_receive_filter[0x1];
+>> +    u8 support_promisc_filter[0x1];
+>> +    u8 support_promisc_multicast[0x1];
+>> +    u8 support_protocol_filter[0x1];
+>> +    u8 reserved_at_13[0x1];
+>> +    u8 log_working_buffer_size[0x3];
+>> +    u8 log_pkey_table_size[0x4]; /* IB */
+>> +    u8 reserved_at_1a[0x3];
+>> +    u8 num_ports[0x1];
+> 
+> and here:
+> 
+> +/srv/nipa-builds-contest/testing/wt-cocci/drivers/net/ethernet/
+> mellanox/mlx5/nodnic/nodnic_ifc.h:271:4-13: WARNING use flexible-array
+> member instead (https://www.kernel.org/doc/html/latest/process/
+> deprecated.html#zero-length-and-one-element-arrays)
+> 
+> Both look like false positive, but could you please have a look?
+> 
+> I removing the series from PW, we want clean CI output, otherwise
+> patch validation becomes more expensive.
+> 
+> Thanks,
+> 
+> Paolo
 
-This has not been reproduced at runtime: without KMSAN, the
-uninitialized value causes no warning, only behaviour that depends on
-the stack contents. The fix was validated by code inspection.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Hui Peng <benquike@gmail.com>
-[ms: keep only the initialization, rewrite the commit message]
-Signed-off-by: Martin Schiller <ms@dev.tdt.de>
----
-v2 (Martin Schiller):
-- keep only the initialization; dropping frames with an unexpected
-  address byte changes the protocol behaviour and belongs in net-next
-- rewrite the commit message: only frame->cr is affected, control[1]
-  is always set in extended mode and never sent in standard mode
-- drop the Assisted-by line; v1 said an LLM was used, without naming
-  which
-- v2 was prepared with the help of an AI assistant (Claude, Anthropic)
-- Link to v1: https://lore.kernel.org/all/20260919213639.3314894-1-benquike@gmail.com/
----
- net/lapb/lapb_subr.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/net/lapb/lapb_subr.c b/net/lapb/lapb_subr.c
-index 592a22d86a97d0d591886ecf9d7d81d726ce5eb8..6911e6269d1f58976e3b80c6c817d340e376a2d5 100644
---- a/net/lapb/lapb_subr.c
-+++ b/net/lapb/lapb_subr.c
-@@ -106,6 +106,7 @@ int lapb_validate_nr(struct lapb_cb *lapb, unsigned short nr)
- int lapb_decode(struct lapb_cb *lapb, struct sk_buff *skb,
- 		struct lapb_frame *frame)
- {
-+	memset(frame, 0, sizeof(*frame));
- 	frame->type = LAPB_ILLEGAL;
- 
- 	lapb_dbg(2, "(%p) S%d RX %3ph\n", lapb->dev, lapb->state, skb->data);
-
----
-base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
-change-id: 20261130-lapb-decode-86833403f849
-
-Best regards,
--- 
-Martin Schiller <ms@dev.tdt.de>
+Neither clear_int nor num_ports is used by the driver, so in V4 these
+two layouts will no longer end with a 1-bit field, and the cocci check
+should be clean.
+> 
 
