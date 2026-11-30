@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795999367;
-	b=LL5CD67KA7ZxeceNFFrZcGgQJYZ1NgqZMLLFBIGu32N6lK0/1y73jPhNv6XHK1MWQ5Tf
-	 HAuOlrPlsWrnjSBEYaljGdWBn3IUAaMNhf0fyrZaiLnUvQmB9e0yJvw7CzEM4/+A3hrqu
-	 ZQre7glbFdFV1lHvJzIjtxFciSmUo3i1XrsTajUSQIRUxXhmXPCgkSxWuqMSA0ei3dDUP
-	 wRdF5qZU80P5j9gut7J3EwvniF060OuU+W/KxjTdEM2CZcZIi3wp0YFldtov9fu7Ekgt9
-	 an3hymJCAz9fbnB5Ttu8aGbHCBuRjk1Gxi/nmFaw0AsXePiG4G3uyl9m/jxlvMUR1jQ==
+	t=1795999368;
+	b=liLwZ/W1TxKqB4YiTyTYX/Ogy9HfBJX1XEmAE2ZMpQRRH0l3B9yvjpzExKAoPzH1BiHl
+	 DncIKuefHhTkbrIWuU2K8tDuOlMf6GWS+xpekPdsnnZV3CEfwFQe2FLhYrARSRBNhASQX
+	 zA8Epo49FRIVywVFY5warP4oZpLsSSEhd0GpTUEWtm6J4YZYnahlLeshxbY65IiDRjh05
+	 Huj5Ha4NZ73+YHHjcr2Luch5jFzPcVIdApvCvnPOU3heXz6XukBvHiroxsgtzmcEVFE8P
+	 QJAjIDjJ1ViOvKVvv4k5sHTOd3l+G6Jp474alm7WdhLhNL1vH165xtRDxpTXzlF1qVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795999367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795999368;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mBuo/Picn8KCtOuHU8i2DX66ONBRBONLHRMknwVdRTo=;
-	b=j5bDu8XbjLi5w6lVKHeHfTuU3IbZTdDeWMfL9iSLOvqULxMThhub8abWjcLsmi6mBcdf
-	 wOBLKkn1wKD3HMbt2PrIOAeAv1Wp/a97A5W3Vj4CotqV7NNFpkN2DHwPZICPF2typp+PT
-	 VF7mgquEncsNwGHk9JDLGdzedz4902euqmLz2x3jfMBmSHo/Ndo34e6B2wBxSMc9SQAdq
-	 tv/IvnOJbmSh/GhFf8AWE/QfKsNMOP6n/J774jT6iT1KSryWsLj6gltRcpdHQq+aqS2FO
-	 u3irECew3Yel9MnS7Rxa5KHFPjIlzdKymVSDzTSuAJIzWrVUegNcsFDt6jagxCNz64g==
+	bh=fwBNSeSxrNpwDwyY7Q+BDe+qQJwn+G5oY2444MO13hE=;
+	b=KWDOfhqwEdNZKhMdA0IcrSXdz5JAnPlIbVUnYg8IIGlPaAeeZfNCMDBzxKyKfzQxxD1A
+	 pH69/s5k0cP6a92BG3F04FcJURVKmFQ5QHXtXgLUp3o6Xb/yNIbhHWZqM1JAZmMxmLjIA
+	 V75xoVadAfXuS6BKcI9wMFB9COPpTpULHxsl01CRkO6YoaN7fhdd1rF0gFlsdePIgokLi
+	 0JMlK0Ez0fNPSZT6tqftt7EwKSkfkPZXoPypPQ5Se18IrQtowT2qimbJFRSs+RnAyBMSr
+	 rH6BVysjLp1zCxA+ZNaMSbqwa7n+YO8ZuK95ifd++oSQSif6+/7/e7XYFB36hdfOnxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IGOhm+c8;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jXX4xgnB;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E23606A335
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E23606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17E6606A683
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:42:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D17E6606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IGOhm+c8
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386bd881d39so2181511eec.1
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:42:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jXX4xgnB
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15dd124bbe7so16068380c88.1
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:42:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795999366; x=1796604166; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795999367; x=1796604167; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mBuo/Picn8KCtOuHU8i2DX66ONBRBONLHRMknwVdRTo=;
-        b=IGOhm+c8kXi6P/hvIuutVUieqF6XxIIWfJMyr5OIJ/Vc5A0q4K+lCil2FnycbdJj8v
-         x20eZZrFHC+z6YTW7o5oYUDknyyzNZWZdFxvL+iIERqauc9Bwflu3Tb0NrFMmSD8x8mX
-         wGcoTl7msLqrxrU80rQMOqVR5Pcay6tqZerbrLuMVLpQeZCJlK7xhERAQOMboMySvsRZ
-         Bz3AUb92hdZsP9nkF8X1/C6WyrJvkJtOt2o41eub/zLCRABmQJpu243QhvIS9SpBh2Zk
-         bBhyXL576tvn1sULsxbSQnhtOYo7Z5a8tE/KsfKOj2Vrb6zFLAtb+17KBBRC0wetGn3B
-         pyDA==
+        bh=fwBNSeSxrNpwDwyY7Q+BDe+qQJwn+G5oY2444MO13hE=;
+        b=jXX4xgnBgaBeorHl0okM5XlRa/hpKumKFggsSuh3I+0WRvSdSd8lO836COBNoKX1ym
+         aE3MGX8gFMQ44lZfTK/h2YFj3OINbF50D9opbHXiQZFr/ovW29386VbzEkodUzTjPxSA
+         hv5VxRTViBKIHkS1TNrdi6EUFcLSpKYwtzRv+tY8jhdHDBWJ1YB/Kozx67OSgy4WTgR2
+         giSDp2fvvYuWrzRoJQhQH4sYMwTqBtv279j4Tn//rZJ2YtkH7e+Vqv1UxBUfjDWrQowO
+         kS+xhhH8PTPtukutIHMRo6iDbipbmEgg4mE5hG4rzg1h5UhnPL0RjkYWJBOj5wTbK2Xv
+         8rcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795999366; x=1796604166;
+        d=1e100.net; s=20260707; t=1795999367; x=1796604167;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mBuo/Picn8KCtOuHU8i2DX66ONBRBONLHRMknwVdRTo=;
-        b=L8XltxHt8Lceu14o9TwBTN5t3hrbXr4Tjv6dci78hZX0f4rQE2g6UVk9tOiUxkXHrC
-         Nj74s475+hWtgxDRVYD5O6T7UW5Lls/rMVvRS2v+D19Lj5qmeJhgnNary1InpVfBQXdU
-         GatYH8Cb9UIGffIIv4QIYkQv4nRn1ZCuXPyjEY0wPQgKgtOTkly1EgbMHhA2xMEak1ob
-         je8CWj8I7L0M9yUX3iwAAvTVVfyG69UXEWE64VWJ/dIW3USjeVBbDRfKlCyYaHAkiIho
-         C6y5pqrmdgnxWqat4Ff7BXm+fCtZlQyCsvrdW8dQMZPcP6RnKtdHIXq25T5uOj/b3DbP
-         jKkg==
-X-Gm-Message-State: APuU4Z95JWGHfsEQn4pMMJi37+IRGIMp5pMvA4g39Zup7mJLrYAuX62Z
-	5ytM+AiAEJF11ARNjPU9QEEZVmieJW4upfxJgREhIkpveOUtcbMARdbnt17r0eEs
-X-Gm-Gg: AZFdTZcpbDd2EcphxVb0R6TL5bLWwLUFF8TqNKSIoczga7+IFFHIQSkn/76mtGzHVVi
-	ERFFLUnETEQC+FsGX2yyK5p23TAb+wtl0txwgBsx5JFP398ZyIU0BhJ39f6KG3GnyM30uxxyjwo
-	cuz3fQLYQBDwxFR/aMulxv+bdGEWFu8UuOtRqsd6WqZ5W+qvTFVlOtHX5CZAfUvxSCmMlY0AS99
-	y1CwClijHYzTOaUhKmAYKRD6qWjM4TCe2OJjtOOAcYYYuYKZh9T/62L2wDd6tKxQSRmkgvXdorZ
-	CTsYYL1598v7NRiR5YsaEOxvvgKFiihN5c27GVwV7TyTW541sV40axxw9dQB/xQ5zBMJEbn81W9
-	2Z2RUM7DZlIJwUL5GmpqEzCcvG3I6XRG1mDszbir0jH4htfNgp23FJLYBt5Fuy6DKB4wywnIueN
-	nLw4yoSlvIYM1OAElVmxRsrta7I5mBC1I7vlVB7oIx31UIXXuSfQRm/ktUi+ZKBHzLbvwqlfZby
-	2+A+c1fg9rmAcCe1SZ48of57NBA0Va7jMzB9odBwm1VXD8bGZghQJOXvT3dKjaOpLXQZtc2yFAD
-	KZdU3OVrGyEmKr60hCpI1kWa8vGvxO4sFO1APjY7UwLXjj7cBcse1O0LaGQZWhS9RPKVD+phWEL
-	ucWYzlZgzW5acXSPuphvFGerYkQMSbm5JziTi+dJ3hxQVWA==
-X-Received: by 2002:a05:693c:880f:20b0:386:a520:1029 with SMTP id 5a478bee46e88-386a5201077mr24888610eec.9.1795999365768;
-        Sun, 29 Nov 2026 16:42:45 -0800 (PST)
+        bh=fwBNSeSxrNpwDwyY7Q+BDe+qQJwn+G5oY2444MO13hE=;
+        b=NTt+OcoPheHrE8llTaczuQUPITyuaw921/f+lwk0freepVgRPNB09m4Qr+xrrWO6UP
+         1NUDHIX8SE95y+UaUDXciMp+QMqaHH67QMteWgxVfe3j/6U6UT1GG7JnDgpUy+GtsHzk
+         JtnlagQtzbD/UCWv1amiV3/qoJxwR1oQCsvF9a2t+Hvd5ExXxpeyyjPmcCS7sXv9Z7mT
+         vp+qwhx7OqfayFPBBFRIPAUPcsHafAzhH6aFr4R7rVgq+uyhaqugyFylk/0nYaKBFaDz
+         nMahS1+80j7nPFhDmkIK+JecyEsvl81xpPi6mWlaR0hw74dQl+17vFtM5JE0S4e8fX3y
+         D4mQ==
+X-Gm-Message-State: APuU4Z/F2B7Aex1Oqk7SbeU+vFuV59z5zGdv/JMnSa9Ifeaplaf5g2l2
+	0aNwqn8J1Ijnz7hMB8jeyJnHMFuvVs4zXlK/AVyeUam++EEsxKrE1VgBuf+D+/pL
+X-Gm-Gg: AZFdTZeLkTBOOgB59ORywLeTBsAewgKVvUFvSRHpEhyZg0801uD2kWHtAQaW9zW9BNv
+	rCBswAwYd+lnn28dmocMLqEeZnglzAynzGuQUUTyxdKSwLuueQHmejVoiTIloY+3R1UyX54YTjh
+	14sWDEelhWQpXWNPo+ZvdbYGKAUWgGqI3aUQMoTYmtleHfyDWrPjaWp0F7hOp8G21mEZZdalHca
+	wN76d7NQkokKi1Ty/PNfgZ2/LdP9Thgk6AfWUPD5ngq22m3bf20Me0sqt0pYXa4ahP00B63dVRy
+	CN+eOcWJmaEAe0x7+mz8cCP6WaaVx54q4Um9930ub6uJfgOwR0g32itBIXDVrsp4q0SUAZpbcDi
+	zn/xuCTxNUa3HSdG9BXcW1hHOFIgebBb1XAUlsANEMNF/hcPBX9cP7mToGxtcXDwxxwFzDNTlqF
+	ZPk5ztCDPTBQhKhGyMmliwf1+REHKgPzzFr3ZpKkIFWWnF8iQsMj5A3xu7DBUPtIIiRsYhvuRB2
+	wPotpCm7iBba1LNSTmBnIGqe35/6hp1Ed+G5f5tVMaemkpOqwk9cj2NpN9sf1MldDVXN+LvfitR
+	N4zJH5+EB93DkFdDnBW2Ynk24J4dRg7YutMtZecKPVLtL5SPkDsg0/7NIPGpSB5WrUHt7L4p2fa
+	x/Qyj46tZpSMgySdxutDiAqMSOOon42KCfRvQpNbQG3Q3bQ==
+X-Received: by 2002:a05:7300:f0c2:b0:386:688:7f25 with SMTP id 5a478bee46e88-386068880f5mr33028046eec.18.1795999366887;
+        Sun, 29 Nov 2026 16:42:46 -0800 (PST)
 Received: from l ([2603:8002:ea00:6800:acfc:b097:c948:cd8c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e96bdsm88014290eec.7.2026.11.29.16.42.44
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e96bdsm88014290eec.7.2026.11.29.16.42.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 16:42:45 -0800 (PST)
+        Sun, 29 Nov 2026 16:42:46 -0800 (PST)
 From: Dave Seddon <dave.seddon.ca@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
@@ -93,9 +93,9 @@ Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
 	Thomas Graf <tgraf@suug.ch>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net 2/3] net/sched: cls_cgroup: return the new filter from cls_cgroup_change()
-Date: Sun, 29 Nov 2026 16:42:40 -0800
-Message-ID: <20261130004241.4025907-3-dave.seddon.ca@gmail.com>
+Subject: [PATCH net 3/3] selftests: tc-testing: check the echoed matchall and cgroup add
+Date: Sun, 29 Nov 2026 16:42:41 -0800
+Message-ID: <20261130004241.4025907-4-dave.seddon.ca@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
 References: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
@@ -110,33 +110,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Return the new filter through *arg, as the other classifiers do.
-cls_cgroup_change() never sets it, so the RTM_NEWTFILTER notification
-for a cgroup add or replace has handle 0 and no TCA_OPTIONS:
+Add a matchall and a cgroup filter with "tc -echo" and check that the
+echoed notification carries the filter handle. Both tests fail without
+the previous two patches.
 
-  # tc -echo filter add dev d0 ingress handle 7 pref 1 cgroup action ok
-  added filter dev d0 ingress protocol all pref 1 cgroup chain 0
-
-With this patch it carries handle 0x7 and the action.
-
-Fixes: f400923735ec ("pkt_sched: Control group classifier")
 Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
 ---
- net/sched/cls_cgroup.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../tc-testing/tc-tests/filters/cgroup.json   | 22 +++++++++++++++++++
+ .../tc-testing/tc-tests/filters/matchall.json | 22 +++++++++++++++++++
+ 2 files changed, 44 insertions(+)
 
-diff --git a/net/sched/cls_cgroup.c b/net/sched/cls_cgroup.c
-index 28701d3916b8..521901d8538c 100644
---- a/net/sched/cls_cgroup.c
-+++ b/net/sched/cls_cgroup.c
-@@ -119,6 +119,7 @@ static int cls_cgroup_change(struct net *net, struct sk_buff *in_skb,
- 	if (err < 0)
- 		goto errout;
- 
-+	*arg = new;
- 	rcu_assign_pointer(tp->root, new);
- 	if (head) {
- 		tcf_exts_get_net(&head->exts);
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/cgroup.json b/tools/testing/selftests/tc-testing/tc-tests/filters/cgroup.json
+index 35c9a7dbe1c4..9bbbb6b08e2d 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/filters/cgroup.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/filters/cgroup.json
+@@ -1232,5 +1232,27 @@
+         "teardown": [
+             "$TC qdisc del dev $DEV1 ingress"
+         ]
++    },
++    {
++        "id": "b9d4",
++        "name": "Add cgroup filter and check the echoed notification",
++        "category": [
++            "filter",
++            "cgroup"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DUMMY ingress"
++        ],
++        "cmdUnderTest": "bash -c '$TC -echo filter add dev $DUMMY parent ffff: handle 0x7 prio 1 protocol ip cgroup action ok | grep \"cgroup.*handle 0x7\"'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DUMMY ingress",
++        "matchPattern": "cgroup.*handle 0x7",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DUMMY ingress"
++        ]
+     }
+ ]
+diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/matchall.json b/tools/testing/selftests/tc-testing/tc-tests/filters/matchall.json
+index 6b3eea401fc8..c4689cb62f3e 100644
+--- a/tools/testing/selftests/tc-testing/tc-tests/filters/matchall.json
++++ b/tools/testing/selftests/tc-testing/tc-tests/filters/matchall.json
+@@ -574,5 +574,27 @@
+         "teardown": [
+             "$TC qdisc del dev $DEV1 clsact"
+         ]
++    },
++    {
++        "id": "e3c7",
++        "name": "Add ingress matchall filter and check the echoed notification",
++        "category": [
++            "filter",
++            "matchall"
++        ],
++        "plugins": {
++            "requires": "nsPlugin"
++        },
++        "setup": [
++            "$TC qdisc add dev $DUMMY ingress"
++        ],
++        "cmdUnderTest": "bash -c '$TC -echo filter add dev $DUMMY parent ffff: handle 0x7 prio 1 protocol ip matchall action ok | grep \"matchall.*handle 0x7\"'",
++        "expExitCode": "0",
++        "verifyCmd": "$TC filter show dev $DUMMY ingress",
++        "matchPattern": "matchall.*handle 0x7",
++        "matchCount": "1",
++        "teardown": [
++            "$TC qdisc del dev $DUMMY ingress"
++        ]
+     }
+ ]
 -- 
 2.56.0
 
