@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796011393;
-	b=DJ3q1uJVrdBazi/KC14lDKsTy8drro7wZNZe8tdgdpLW0Yf9S7Ljn9dOPthT6SjN88qB
-	 vfXyEkFuej1vSN8PwQpJBr5QIEEP/2XHem8R6lhLkQI9rM24KDQ7+DsKcDExxCQjHtXQH
-	 nGAfd4VO9OJMm6xce5eD8vUiHDRZEk9GJw04aEaVRdEdwWMaDgNmguDT/viq0K1V94an1
-	 luZer2HuNQN/vl8XQ3U8XQhaP9zPHIDeLtuWPcLSVjU6pjiSHK4LhYcvEEZa0mrOUgyLH
-	 QOrg4SV5aqUQupfk0jbwIqLdJIWwVSb634LzOw7E1UDA+ELiFHHeGsD/10CDDyK8VUw==
+	t=1796011451;
+	b=SN1lkYQvvj/Tzc8/q7ttHhc2UEtD8Wv+Flqo67tp9InBW7Zxdv9oIyf1nrNwlDqtKUWP
+	 vGxqPEXsbxVwBFKWQm85qT5yoA7lf7ndIS2+7S45uu3p92D4Jnr4bb7C/OcxUE1X3bdF6
+	 AuHlkdu7oLbLcF9VToh7OVhGuqZwOs8RrHeVtKsRVderFlTkkxkQojximt1faq+cyyFzl
+	 OOR/GvBzDiTu5l8JD/qZqUOwYftrKnQjCD92gVX8TWtkMXiJr1RxzDUpKOtpPf0R0pcIe
+	 ilvKvXQwmi9JNu2Ha9ZF70euMy0QHwFLOxhj8vZ91er4cpIDcW/4xgYRynUDR5j5r8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796011393;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=oWBnprlS3yA45ESCQAQ79FrFAhV0Hn9yDPYalqGAjkFivDOvsxzWllgAA7gfBSUCvlUZ
-	 BskhlZc/BQGpfikWVjFNu2VGvt5OjvEHS0yvxf6zjkzsyh+pcnhjuYjkuPshYJJsKt1wA
-	 nwi7Bm5325TepXOQkZJd+2mJY3JNXokazJtnUJPAooHzVm5lj3qzGUZM7H2euNS0Rmcby
-	 To4e2Q8os4WuiiaP/KIuXESXE66Fetfbk1AdctQfhrDw5cVI4bTj6cgxnK7u+iHa4EKCA
-	 gzdSCpF2YYoWV203mmGb3lP7rn/3hoFi7InTB3lcHuR1qGje2rc7UPw59/tv/qaXmJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796011451;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=CZA7RskVAIXf3pECHUTBbR276OseEugsdiQJqOwwDNI=;
+	b=bVZREhU9mv52BN74lS1a+Gdn+OA/asXbYy53ccTeNgnBocw0zQB/I/nItPx9evYnc8Rz
+	 iy0cx9i0sKTzJm5ZAz8pe3b9M/3BTsJPYdmel5028bywVORxKmesaDSAPmxd5D0K6K6Pz
+	 aZRW2S7+dj8YFSj/c+2izS5wsXTFf/JWRWf0LSBONQB+r3ovzccif6PzLBnbrVZAZOkbB
+	 sbqjoLbwU2gMS4NJ08/Dy83YVJXLStORkDwCI7ZPmZVAxD6Y42Y7WZzZ7k4C1IkNSauK6
+	 dVqk+wzoCKLL8DsRjntKLbNC5xVCTUhqEFOdG5q6qluUFOOaZBir/Ld2MebqbcaaOjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cws7Ywkr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B5D606A325;
-	Mon, 30 Nov 2026 04:03:13 +0000 (UTC)
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=dXqk6MLM;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=N3VLKXJo;
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BDDC6606A31C;
+	Mon, 30 Nov 2026 04:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDDC6606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cws7Ywkr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61931F00897;
-	Mon, 30 Nov 2026 04:03:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796011393;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cws7Ywkr0gwvcO3JEMlfmffP3VpAD3yc89PyKotHf6E9UjPPDhkmEIavwdW3aQZEx
-	 fHnz+PuOKNeYFeL/dgnwOmLsq9K5J6GJnYSb6SvcAbpoU8k4d9rfbe4mbuaW0hge4M
-	 oXxE90blB6Lmpd+GlzYiqbK/eRQxbWlIb5eCVsLqb4IWP6AriWYn8XBWvKfCg3IGMR
-	 7HT/jXAhfvZCo50G7fuUo6LVP7KAKkn8HwEgdzf6OFFc/ybf2WqAt4mSJAtChXquEb
-	 yX7jVc6Pf232izCPqbxoaye6IVKN84XOT8urjf2C/yO+iY+Blg6IyRx4p5X7AbJMUF
-	 Qqt2zq9nuukug==
-From: netdev-bot+sinfo@kernel.org
-To: Shubham Antil <shubham@octane.security>
-Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
- gio@octane.security, David Heidelberg <david@ixit.cz>,
- oe-linux-nfc@lists.linux.dev
-Subject: Re: [PATCH net v9 0/2] nfc: nci: uart: split driver selection fixes
-Date: Mon, 30 Nov 2026 04:03:12 +0000
-Message-ID: <179601139230.3305.17038678641072106672@kernel.org>
-In-Reply-To: <20261130040045.41928-1-shubham@octane.security>
-References: <20261130040045.41928-1-shubham@octane.security>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=dXqk6MLM;
+	dkim=pass (2048-bit key) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=N3VLKXJo
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6AU43epA003497;
+	Mon, 30 Nov 2026 05:03:45 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 4F1541206DD;
+	Mon, 30 Nov 2026 05:03:35 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796011415; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CZA7RskVAIXf3pECHUTBbR276OseEugsdiQJqOwwDNI=;
+	b=dXqk6MLM1KVxRvrugi204VV4isvC4G8vva8ou+RoHRfUgjcBFyhT0astg97Wl9xMYokmLG
+	O4r2KRrXX5A1lYCg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796011415; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CZA7RskVAIXf3pECHUTBbR276OseEugsdiQJqOwwDNI=;
+	b=N3VLKXJoFhlU6J5As0FzZlSmflFcZS+blJqlnOWyzVkxyAOxY3k4RYfMkmNOZuBryyLwzR
+	Z8Q3QJJ6vaxqHCT9SC1Mlhf7roKTL12K8Ulk0eubaI6C855BBHxDIZPXfMOaal1XrjOrTb
+	RA3pLQ0wW088iOUMvlWww3ZZkzrFCod7t0m70YmlqhkFfT1ErYzCJu13aswAWFX3XkTHiL
+	xTNz6+nv/meDxXxwZX2M6iYgWiZJcA4cneAl32IeYSdnQHT+NzIqm63JortS/RKq2c/YrG
+	ShBZJCOx3KSjH/AUBv9PhpASbR9WwLgFuCGXHXVbcHIZKGuU+W2j3OfTe9UubQ==
+Date: Mon, 30 Nov 2026 05:03:34 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Stefano Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v5 2/5] seg6: add RFC8986 flavor support for
+ End.X
+Message-Id: <20261130050334.7f48f9a1c91f97324d483d59@uniroma2.it>
+In-Reply-To: <20261126-srv6_flavors_endx-v5-2-4d8232eec404@kylinos.cn>
+References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
+ <20261126-srv6_flavors_endx-v5-2-4d8232eec404@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,23 +91,30 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-Hi!
+On Thu, 26 Nov 2026 14:27:24 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+>
+> The End.X behavior only advertises NEXT-C-SID and falls back to plain
+> input_action_end_x_core() for anything else, so "End.X flavors psp" is
+> rejected at present. RFC 8986 defines PSP for End.X as well, and
+> end_flv8986_core() already implements the flavor dispatch used by End.
+>
+> Add SEG6_LOCAL_FLV8986_SUPP_OPS to SEG6_LOCAL_END_X_FLV_SUPP_OPS and
+> process flavors in input_action_end_x() the same way input_action_end()
+> does. With no flavor configured the behavior is unchanged.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> [snip]
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Andrea
