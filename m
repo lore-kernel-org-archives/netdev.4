@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010641;
-	b=j1NMRmzR0LMrO7hzboEBbPc7K8408XliH8lLWDsbD657zn+2VOC5520I7fKPOrVNhym+
-	 Gu5H1klHiNA4Dy9HN0V3+lWalx1cvTN4A3PTUaAigcd67/sAt0YBGdZtGWG8lZ5k3qJU5
-	 gRzIxQ004yNY58Y4Qtp2GZ5JGQZlhikMOpT4vEkdhi9PvJqClRyJyEkeZgrL2SXyU2iAe
-	 7I0A5I+6//lkZGEtPurl8jl9UWGsVeRBwGZTWd1PSsNyRk8g2lB6Fx1b6sf5ffYOciVli
-	 efgNXbZmm6LewbmDPfFXCXYzJZvrVFD63Qux0pGTy/ZPGbc5QzZ8BLa/sjaFV2qT7nA==
+	t=1796010656;
+	b=uV7/bnf3l0rMlN0H0YiFL/eeBW6+9fW5cT7vQbE/oizB4z8jNfx+hPFtJgcUmDT8q6z1
+	 NFnXLV8PizFSNRMV/a/tF/8DCuMKYYP13+nCEiuhLD1apZpwQ8zvmh0L5Y/XjGvbrApTu
+	 THOFdvaj7dGUmr1CX2J7MN+PcqWJymRk3AUnC5Tpc8r/KVckZV1CnrZqYwi0S1auPhpMM
+	 i7/F0G1QZWpsDCE2SbVTHjZC01fExBKi+x4nGwJi4f398meCYbhg1Uf5um5r1zGZgkxEO
+	 XPPVShZoxkwFHf7JLWAZ5LLKNZ/Nr4sdwFSP3aMx6aq7lqVzbJiP1KHvAc+442w80fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010641;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=eukuLsdFjfJYDCtS2GXKAXiHi1dvoa5qIBsesPcCOZg=;
-	b=ejBBsCmbAqwdhYIQ3Bndy6P8GAftn8h0hIxpIQuKZzUAQw0X0Fu49lRIeFnN+lnCHpnJ
-	 4sWTybnjY3PzZDFo+/t+3k7qGc5Z/gfvczwPeTxJVUuVbdT4PF9z+at8FzQwS5T7nUujt
-	 12E95Uh5xF5SthOddM6wkZx3c+ihCka3WVtVl6BHqVo2UXZrlkjdjS87KVtjW7752q2rk
-	 QIq/AXrL4HkqF/v5UGDw9zSQYbl61QuEA9YJ5jEBe3ggNoR7evpDXw21FDlnQI3huPhkb
-	 S7eB8nevIUu6Uj//c0+7+tqAcOPxdvuKWqOLC9bEYQP8dlHixya9GVEoX+VBhQ0kXhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010656;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=S6ZLF+9Ol9FcrZmuMH3V0ZhB3OadixAkxeZICCgycJU=;
+	b=KvRqbRbmV3M5kco80aCW1PgerZjRTs5207FoBLC7YBjQRaYVuyv2sKCzSnakE5zFBDdy
+	 gNj2nd92WmCSM/acSaMruPpLiMhlF0wGxJdP7/fuTme456xpQkmsEWmIZbv7woL8yc4x4
+	 QcMtrR/Zc7z+3GvTaI+GC0ulVHcx0GyjXVt3H2Of5vPYuC7l4sBjP69+CfSyyyMm4GBiz
+	 kiKJYDYWqZW165jp4/Db3sSv1TaMF4CY1U9FayT4j49EV3bcNnYM1Z7mYbDoX0c11rg/T
+	 07QiNCwXI3MUSbrqo053gYhT8qJaF2mza3tFFC3tVgxnkCerl9M5rqzA/TMZC+L8PZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBfHnSb7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="cgw/Pdzd";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75221606A68B;
-	Mon, 30 Nov 2026 03:50:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A3C606A325
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:50:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3A3C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBfHnSb7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41D0C1F00919;
-	Mon, 30 Nov 2026 03:50:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010641;
-	bh=eukuLsdFjfJYDCtS2GXKAXiHi1dvoa5qIBsesPcCOZg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=CBfHnSb7Bniibp44IemJBwO7UrO3vkIkTYuG8BbTo4exapuTPaEZ8BiaLfDuXN5X3
-	 m0rYf5hNYk6dzlexR+UuCJrnG0zNaXghKqXc6JxBWvNorfgRJjIw31Mtso/ZQ0hcsp
-	 8J/A8aGO3pUWxvMTszeNVoM2vKIUvkAr8chw5H1u5TZgMI4rBd2JCEdzBcC4/MzNqj
-	 4kaU/n/lcQHRLQguaD4vw38ZWuApPC/F9uj9dppduiTzQG9BHROZYUF3eee8HcKGdo
-	 EEA+O/DcqWO851MgBwaZ4EwYJvKUg0w+XW8dGrlnyUMC28GyIQo4JB+sv0O26vR4Ek
-	 PH33/DLkZ161g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34667392EA7F;
-	Mon, 30 Nov 2026 03:50:41 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=cgw/Pdzd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=S6ZLF+9Ol9FcrZmuMH3V0ZhB3OadixAkxeZICCgycJU=; b=cgw/Pdzd2N0PoGqttwaHFsXqXD
+	4/BsqJq0DVOvmWvJ0EKbi9cPshzeOTsi30ljMPaxOHHn2MyYxBxBgv1QusraKwrv8+BvOAAth0o8Y
+	EbF9t8hfHG10IyM7HYVNmxKjuEuHqvilF9bRfskkA+DJuUTApP9/TAEzjp/tiw2VQSd4=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xXsPc-002HSN-Sc; Mon, 30 Nov 2026 04:50:44 +0100
+Date: Mon, 30 Nov 2026 04:50:44 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	kernel@collabora.com, netdev@vger.kernel.org
+Subject: Re: [PATCH net 13/14] net: phy: as21xxx: Fix speed and duplex
+ reporting
+Message-ID: <285d83ae-7c91-44c4-a37c-7c4201c11211@lunn.ch>
+References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
+ <20261130-as21xxx-fixes-v1-13-1bd2eae6ccbc@collabora.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,45 +68,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v4 0/1] bonding: keep non-Ethernet slaves out of
- 802.3ad bonds
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179601063974.3033121.11029098632520014208.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:39 +0000
-References: <179549697473.218888.8044828119056769556@gmail.com>
-In-Reply-To: <179549697473.218888.8044828119056769556@gmail.com>
-To: Kyuwon Cho <kyuwoncho18@gmail.com>
-Cc: netdev@vger.kernel.org, jv@jvosburgh.net, hangbin.liu@linux.dev,
- razor@blackwall.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-as21xxx-fixes-v1-13-1bd2eae6ccbc@collabora.com>
 
-Hello:
+On Mon, Nov 30, 2026 at 02:55:20AM +0200, Cristian Ciocaltea wrote:
+> With autoneg enabled, as21xxx_read_status() derives the result purely in
+> software via phy_resolve_aneg_linkmode().  That does not work reliably
+> here: the advertisement is driven by the firmware over IPC, which
+> ignores the Clause 45 AN registers phylib writes except for the maximum
+> speed, and arbitrary subsets of speeds are not supported.
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+So the firmware is totally FUBAR?
 
-On Tue, 24 Nov 2026 14:13:02 +0900 you wrote:
-> bond_open() adds the 8-byte lacpdu_mcast_addr to every slave of an
-> 802.3ad bond, so a slave whose addr_len is 16, such as an ip6tnl device,
-> makes dev_mc_add() read past it. The patch rejects such a slave at
-> enslave time in every case and stops a slave of an 802.3ad bond from
-> changing its type afterwards.
-> 
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> [...]
+So autoneg does not work, other than for a single link mode? This
+suggests you are setting phydev->supported wrongly. It should have a
+single link mode in it, the top speed the PHY supports.
 
-Here is the summary with links:
-  - [net-next,v4,1/1] bonding: keep non-Ethernet slaves out of 802.3ad bonds
-    https://git.kernel.org/netdev/net-next/c/c1e33e4b3afa
+phylib should then do the correct thing, it will only let the user
+select that one link mode for advertisement.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+	Andrew
