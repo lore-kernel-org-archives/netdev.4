@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053598;
-	b=v7axMdrc/ip8vwT84uItQFAK7XDHfw6hNcqAKvRz6XpHY0hRbUwebi7+QsMsitNfYUvC
-	 X9H5pIKv7+be3TVepFk0ESYbZZ//ynjUmws1lR6+08eRsvH/tqOIHwYjubLz8WfygHNji
-	 1UAk8Z+XhWXs/8MyMhK9TuJ/Dyi5M4p02wgMakK4/h2t7fJNDeBrZklDEsQVvqA6dQQFx
-	 bba/iMucThyMQZGpwyPk2cv5mAPJSnayjuwgZ24Xu0gik3qf0eKdI/4VUtPsf1kYdOhOp
-	 AQjOnxGHkoDQi82Mtih7VyYllK3fmzAjsPhoT+0kwSb2l9DXxbJP4ZgMUV75/XFdoNA==
+	t=1796053604;
+	b=qu6JYhOhz/2XjPAcSI1FbotAKSfV5LYwMPmEhazUU2jK++VKJHUSGpSP8rANBU+rjTPk
+	 LGvKwB36OfpxFZ09dW68DMNTIaEt2MkTjkFPoi6P5IVXdVmDU42bs/CZFxFX4gxfQ72lo
+	 yysr0D1rT1Nn3LXNegizpKyftUFW2GkPkmKQ1IPG3MaSB+vrNQxPvRpVXuNImGwLoE/pl
+	 LDOc10Fla60Iw5tsVgRlPk+RGxH+xSh4U5n+VzArt3/wey3ZB4hsYa2pI6SobW2a+SSmj
+	 P+smFWTjTI03p6WT+g0bBMFlDMdqb9f5ks0eegVXotErcA6p4DWaH7CkgO4YUXc2lrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053604;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=gDdKiggkySBAFnnsDf69yNOmQ+ztJYO0Va1e67d+OvQ=;
-	b=OLGzhK5TFU/1ea86qqTWvdiztZaw5vOSq6JQJQzwCX0F7pBQDa8BpSdYFae5of1QeiUF
-	 Fwq3NUyMpKCXrpvHMS8DipM5RJv2GdVPDcJ/zjjpqAuOtT+00nd6t5/ZqVnIIR2ERS+Da
-	 +3Sw13nNqazKXbHrbxbVlr7tpTIipDKuyK0NUnWZ8Pew2E7j/LwtT7R6I4CYb8JwUlyg8
-	 eJGlm8Hsmjq4w59036rRsErrvzPiyhHQGDjo2xv6CZpgCYESSQkpu4MgnVpsMjhhiX+hl
-	 4Wt7JjB+Ko4vmZixrUGt3verrXBIXAAsYZs+PtWjIt83C54nsf45MNCHbkDCwRynRBQ==
+	bh=U1hi9inEDLVL3oqA7PjXiauCr/2OUfdglKqn4JwT6KQ=;
+	b=Hx+4iD3PPuOx90sW3l5a+8jztaikPdcYPjzINhlCTBFqzJ88yNLL/yKh3zst58W4RUSu
+	 6v7hw2HvtrfulbMPRgHzxfW/qbU5p+tjThoInITvGHGVHNL2oTqxSzDKMRxVin8ZtbtPn
+	 t3e/YWYA5Hm4zqusqrV+8cTb8TlR8k6xkqVLe2BCiiptpDDGiBRTK6QWuCDmV9oPsu7n3
+	 FmstlwAF+UDR47NJfBuFc7PgC0dKUgPv/YvpgFhKfu8M8w1kmiQiIjg8cVphm4AjLD8gS
+	 AT52gZSLf8UzPd67Wsc8dvtJq1g4uTtDZOp2bERiWjambhCNMZiEitwR6u4nq+qWAwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NhVs/bFi";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJMjkTt0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDAD606A31C;
-	Mon, 30 Nov 2026 15:46:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18CDC606A692
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 15:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhVs/bFi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63AB1F000C1;
-	Mon, 30 Nov 2026 15:46:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJMjkTt0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA951F000C1;
+	Mon, 30 Nov 2026 15:46:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053597;
-	bh=gDdKiggkySBAFnnsDf69yNOmQ+ztJYO0Va1e67d+OvQ=;
+	s=k20260515; t=1796053603;
+	bh=U1hi9inEDLVL3oqA7PjXiauCr/2OUfdglKqn4JwT6KQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NhVs/bFilKwxUP9eimAmQ4uIJV9M6CjQnvO/ekuxA2jQ3lzIPR5NdUWJBgd1UBLTW
-	 Lsm0Ri7mvru2Cbfi1Smqose4H4vIQqFsCchT9KW2oRSBrd0MPpW7HCWfZK1AHEPfwn
-	 pl2++44Xcd2CDGBsVsbub2BMVnU1vfQq7bqKuozXWEgk8LPxzuBeHrYdBRF7odgZDZ
-	 a/b88BmEfqhlM4OrVZNg6mMMq50wjgMrB7U01RkuMigJITotFAxMJ9bvxzf7jyEPhx
-	 6q5VOlLPVvYRxga0dCM3hfjD58SAOVuNHhSj4SFNnq5c69dfw7PRaQk6uq6qT/ITJ3
-	 hWn2mt9QkHoAA==
-Subject: Re: [PATCH net-next 1/3] ppp: transmit data frames without the unit
- and channel locks
+	b=IJMjkTt0py6Mr59J67oVdmVl7UbJAnHVvtYMgfTpSLCuHsSIkeJRVakeOGbLqJ7uT
+	 CZe+2rEXf42quRkT6ex3HJXes/0qf+TW6m/P+CVaY/gqdQG468y3svHfNJ11y1Jm15
+	 KBgNUk+3y1WQ0e/vegslfbgSMbxQbvFKE490xiHuNf8jHPPppc/xsf2OpduunYLoZ1
+	 QgQ9XjtsCuGv1pAxEAH9vLc2uJV369SLLNhhkVsQx8uuh2KlEaK4uYWFs7NOqr3NU3
+	 AwvEPIIW38APvc9mctoizEZqT0DTLQlZ4+oqr5c5vdL7m+cZHCB3JMEZ5OBXIaDsZQ
+	 3CyIyqW2xET7g==
+Subject:
+ Re: [PATCH net-next 1/4] net/sched: sch_cake: give the shaper timer slack
 From: netdev-bot+sashiko@kernel.org
 To: julius@bairaktaris.de
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- shuah@kernel.org, qingfang.deng@linux.dev, gnault@redhat.com,
- bigeasy@linutronix.de, 26031212468@stu.xidian.edu.cn,
- linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 30 Nov 2026 15:46:36 +0000
-Message-ID: <179605359638.3146.9210576638379871377@kernel.org>
-In-Reply-To: <20261129144319.1489366-2-julius@bairaktaris.de>
-References: <20261129144319.1489366-2-julius@bairaktaris.de>
-X-sashiko-severity: High
+Cc: toke@toke.dk, netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, victor@mojatatu.com
+Date: Mon, 30 Nov 2026 15:46:42 +0000
+Message-ID: <179605360257.3146.12392342891161576726@kernel.org>
+In-Reply-To: <20261129151144.2194312-2-julius@bairaktaris.de>
+References: <20261129151144.2194312-2-julius@bairaktaris.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -70,7 +67,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 3
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,228 +75,138 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] ppp: race with ppp_unregister_channel() causes NULL deref and
-  UAF in ppp_xmit_lockless()
-- [Low] Baseline decision: false positive, resolved later in the series.
-- [Low] When `ppp_set_compress()` (drivers/net/ppp/ppp_generic.c)
-  installs a transmit compressor while `ostate` is NULL, it now always…
-- [Low] The channel API documentation was not updated for the new
-  `lockless_xmit` contract, and this is still true at the end of the…
+- [Medium] In net/sched/sch_cake.c, cake_configure_rates() sets the slack
+  to qd->timer_slack = min(100 us, 4 * psched_mtu * rate_ns >>…
+- [Medium] The commit message presents the new slack as matching sch_fq
+  ('as sch_fq does with its timer_slack').
+- [Low] This is a pure performance change to a latency-focused qdisc.
+- [Low] The comment added above the slack calculation in
+  cake_configure_rates() (net/sched/sch_cake.c:2646-2651) says the cap…
 
 --
 
-ppp: transmit data frames without the unit and channel locks
+net/sched: sch_cake: give the shaper timer slack
 
-This adds ppp_xmit_lockless(). It sends data frames straight to the first
-channel under RCU, without ppp->wlock and pch->downl, as long as no
-multilink, compression, VJ, loopback, filter or backlog work applies.
-Channels opt in with a new lockless_xmit flag, and ppp_set_compress() now
-waits for a grace period after it installs the first transmit compressor.
+This patch changes how CAKE arms its shaper watchdog. Instead of an exact
+expiry, it now uses qdisc_watchdog_schedule_range_ns() with a slack
+computed in cake_configure_rates(). The slack is four MTU packet times at
+the configured rate, capped at 100 us, and the goal is fewer timer
+interrupts and softirqs at a few hundred Mbit/s.
 
-> diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-> index bd5a7630f297d..89a756ae3f4a2 100644
-> --- a/drivers/net/ppp/ppp_generic.c
-> +++ b/drivers/net/ppp/ppp_generic.c
-
-[ ... ]
-
-> @@ -1660,8 +1660,73 @@ static void ppp_xmit_flush(struct ppp *ppp)
-
-[ ... ]
-
-> +static bool ppp_xmit_lockless(struct ppp *ppp, struct sk_buff *skb)
-> +{
-
-[ ... ]
-
-> +	rcu_read_lock();
-> +	pch = list_first_or_null_rcu(&ppp->channels, struct channel, clist);
-> +	if (!pch)
-> +		goto out;
-> +	chan = pch->chan;
-> +	if (!chan->lockless_xmit)
-> +		goto out;
-> +
-> +	skb->dev = dev;
-> +	/* Do not dirty a cache line shared by all CPUs for every frame. */
-> +	if (READ_ONCE(ppp->last_xmit) != now)
-> +		WRITE_ONCE(ppp->last_xmit, now);
-> +	dev_sw_netstats_tx_add(dev, 1, skb->len - PPP_PROTO_LEN);
-> +
-> +	if (unlikely(!chan->direct_xmit && skb_linearize(skb)))
-> +		kfree_skb(skb);
-> +	else if (WARN_ON_ONCE(!chan->ops->start_xmit(chan, skb)))
-> +		kfree_skb(skb);
-
-[Severity: High]
-Can ppp_xmit_lockless() see a channel that ppp_unregister_channel()
-has already torn down?
-
-The lockless path reads pch->chan without downl and without a NULL
-check. It then dereferences chan->lockless_xmit and calls
-chan->ops->start_xmit(). The comment above the function says this is
-safe because the channel stays registered until
-ppp_disconnect_channel() has unlinked pch->clist and waited for a
-grace period. That only holds when the ppp_disconnect_channel() call
-made by ppp_unregister_channel() is the one that does the unlinking.
-
-PPPIOCDISCONN calls ppp_disconnect_channel() with ppp_mutex held, but
-ppp_unregister_channel() calls it without ppp_mutex, so the two can
-run at the same time:
-
-CPU0 (PPPIOCDISCONN)            CPU1 (channel teardown)
-ppp_disconnect_channel()
-  pch->ppp = NULL under upl
-                                ppp_unregister_channel()
-                                  ppp_disconnect_channel()
-                                    sees pch->ppp == NULL, returns
-                                  pch->chan = NULL under downl
-                                  returns, driver frees chan
-  ppp_lock(ppp)
-  list_del_rcu(&pch->clist)
-  synchronize_net()
-
-Until CPU0 reaches list_del_rcu(), pch is still the first entry on
-ppp->channels. A sender on another CPU can then load pch->chan as
-NULL and oops on chan->lockless_xmit. A sender that loaded chan just
-before CPU1 cleared it can still be inside chan->ops->start_xmit()
-after the driver has freed the channel. Nothing waits for a grace
-period between pch->chan = NULL and the driver freeing chan.
-
-PPPIOCCONNECT has a similar window. If ppp_connect_channel() takes
-downl after ppp_unregister_channel() has returned from
-ppp_disconnect_channel() but before it clears pch->chan, it sees a
-non-NULL chan and links pch onto ppp->channels. pch->chan then goes
-to NULL while pch stays on the list.
-
-The locked path survives both, because ppp_push() checks pch->chan for
-NULL under downl and drops the frame. The new path doesn't take downl,
-so the same races now end in a NULL deref or a use-after-free. They
-are reachable from ordinary teardown, for example a PPPoE PADT or a
-socket close racing with pppd's PPPIOCDISCONN. A process with
-CAP_NET_ADMIN in a user namespace can also trigger them on purpose.
-
-Would it be enough to read pch->chan with READ_ONCE() and bail out on
-NULL here? ppp_unregister_channel() would then clear it with
-WRITE_ONCE() and wait for a grace period before it returns to the
-driver. Or would you rather serialise the two ppp_disconnect_channel()
-callers so that the existing synchronize_net() always runs before
-pch->chan is cleared? The second option would not cover the
-PPPIOCCONNECT case on its own.
+> Let the timer fire up to four packet times late, capped at 100 us, as
+> sch_fq does with its timer_slack. The shaper keeps its rate, since it
+> sends what it owes once the timer runs.
 
 [Severity: Low]
-Should Documentation/networking/ppp_generic.rst and the start_xmit comment
-in include/linux/ppp_channel.h be updated for the new lockless_xmit
-contract?
+This isn't a bug, but this change trades up to 100 us of extra timer
+lateness for fewer timer interrupts and softirqs, in a qdisc that is
+focused on latency. Could the commit message include some measurements?
 
-ppp_generic.rst still lists this as a guarantee of the generic layer:
+Before and after figures for CPU use, interrupt or softirq counts,
+throughput, and latency or jitter would help.
 
-  * The generic layer will not call the start_xmit() function for a
-    channel while any thread is already executing in that function for
-    that channel.
+Going by the slack formula, the batching benefit looks limited to a middle
+band of rates. Below about 121 Mbit/s the slack is less than one packet
+time, and at 10 Gbit/s it is only about 5 us.
 
-It also says start_xmit() may return 0 for flow control, and that the
-generic layer will retry the frame after ppp_output_wakeup(). The
-struct ppp_channel_ops comment for start_xmit still says "Returns 1 if it
-was accepted, 0 if not".
+> diff --git a/net/sched/sch_cake.c b/net/sched/sch_cake.c
+> index f97134522727e..89f3c5cbb3dee 100644
+> --- a/net/sched/sch_cake.c
+> +++ b/net/sched/sch_cake.c
 
-For channels that set lockless_xmit, ppp_xmit_lockless() calls start_xmit()
-from several CPUs at once without pch->downl. It can also run at the same
-time as ppp_push() and __ppp_channel_push(), which do hold downl. A 0
-return here gives a WARN and drops the skb instead of queuing it.
+[ ... ]
 
-The downl comment in struct channel says it protects chan and the
-file.xq dequeue. That is now incomplete, because pch->chan is read here
-under RCU only.
-
-The only place the new rules are written down is the field comment
-"concurrent start_xmit, never 0". As far as I can tell, no Documentation/
-files change anywhere in the series.
-
-> +	ret = true;
-> +out:
-> +	rcu_read_unlock();
-> +	return ret;
+> @@ -1618,6 +1619,11 @@ static unsigned int cake_drop(struct Qdisc *sch, struct sk_buff **to_free)
+>  	return idx + (tin << 16);
+>  }
+>  
+> +static void cake_watchdog_schedule(struct cake_sched_data *q, u64 next)
+> +{
+> +	qdisc_watchdog_schedule_range_ns(&q->watchdog, next, q->timer_slack);
 > +}
 
-[ ... ]
+[Severity: Medium]
+Below about 121 Mbit/s, is this slack shorter than one packet time? The
+slack is min(100 us, four MTU times). A 1514 byte frame takes about 121 us
+at 100 Mbit/s and about 1.2 ms at 10 Mbit/s, so the 100 us cap applies
+while each wait on the shaper is longer than the slack.
 
-> @@ -3153,11 +3218,17 @@ ppp_set_compress(struct ppp *ppp, struct ppp_option_data *data)
->  			ocomp = ppp->xcomp;
->  			ostate = ppp->xc_state;
->  			ppp->xcomp = cp;
-> -			ppp->xc_state = state;
-> +			WRITE_ONCE(ppp->xc_state, state);
->  			ppp_xmit_unlock(ppp);
->  			if (ostate) {
->  				ocomp->comp_free(ostate);
->  				module_put(ocomp->owner);
-> +			} else {
-> +				/* Compression can start with the next CCP
-> +				 * frame from pppd; let lockless senders that
-> +				 * saw no compressor finish first.
-> +				 */
-> +				synchronize_net();
->  			}
+qdisc_watchdog_schedule_range_ns() ends up in hrtimer_start_range_ns().
+There, hrtimer_set_expires_range_ns() sets the hard expiry to
+next + slack. Unless some other interrupt lands inside that window, the
+watchdog fires at next + 100 us.
 
-[Severity: Low]
-Does this need to hold up every PPP ioctl on the system for a full grace
-period?
+cake_advance_shaper() moves the departure time on from its previous
+scheduled value, not from now:
 
-ppp_ioctl() and ppp_compat_ioctl() call ppp_set_compress() with the global
-ppp_mutex held:
+		q->time_next_packet = ktime_add_ns(q->time_next_packet,
+						   global_dur);
 
-ppp_ioctl()
-    mutex_lock(&ppp_mutex);
-    ...
-    ppp_set_compress()
-        synchronize_net();
+So a wakeup at T + S, where S is smaller than the packet time P, still
+releases only one packet. The watchdog is then re-armed for T + P plus the
+slack, from the global hard shaper branch in cake_dequeue() or the re-arm
+at its end.
 
-This happens on the first transmit PPPIOCSCOMPRESS of a session and again
-after every ppp_ccp_closed(). While it runs, all other PPP ioctls on every
-unit in every namespace wait behind it.
+In that rate range, isn't the number of watchdog firings and qdisc runs
+unchanged? Meanwhile, each packet that waits on the shaper would leave up
+to about 100 us after its scheduled time. Many CAKE setups (home, CPE and
+ingress shaping) run below that rate.
 
-The wait only matters for units whose first channel sets lockless_xmit.
-pptp, l2tp, async and sync units pay for it too, even though they can never
-take the lockless path. Could the wait be skipped for those units?
-
-PPPIOCDISCONN already calls synchronize_net() under ppp_mutex through
-ppp_disconnect_channel(), and this one runs once per CCP negotiation, so
-the cost is modest. The commit message mentions the wait. It doesn't say
-that the wait runs under the global mutex or that every unit pays for it.
+The commit message only says "below about 480 Mbit/s the cap applies".
+It doesn't mention this effect below about 121 Mbit/s. As far as I can
+tell, this behaviour is also unchanged later in the series.
 
 [ ... ]
 
-> diff --git a/include/linux/ppp_channel.h b/include/linux/ppp_channel.h
-> index 15bc3aa4f1715..a0de060623a11 100644
-> --- a/include/linux/ppp_channel.h
-> +++ b/include/linux/ppp_channel.h
-> @@ -44,6 +44,7 @@ struct ppp_channel {
->  	int		speed;		/* transfer rate (bytes/second) */
->  	bool		direct_xmit;	/* no qdisc, xmit directly */
->  	bool		xmit_offload;	/* accepts GSO and CHECKSUM_PARTIAL skbs */
-> +	bool		lockless_xmit;	/* concurrent start_xmit, never 0 */
-
-[Severity: Low]
-Nothing in this patch sets lockless_xmit. With this patch applied on its
-own, ppp_xmit_lockless() always takes the goto out after this check:
-
-	if (!chan->lockless_xmit)
-		goto out;
-
-So the new path is never used.
-
-The next patch in the series, "pppoe: transmit without the PPP channel
-lock", adds po->chan.lockless_xmit = true in pppoe_connect(), so this is
-resolved by the end of the series. pptp and l2tp intentionally don't opt
-in.
-
-Would it help to say in the commit message that the first user comes in
-the next patch?
-
->  };
+> @@ -2636,6 +2642,16 @@ static void cake_configure_rates(struct Qdisc *sch, u64 rate, bool rate_adjust)
 >  
->  #ifdef __KERNEL__
+>  	qd->rate_ns   = qd->tins[ft].tin_rate_ns;
+>  	qd->rate_shft = qd->tins[ft].tin_rate_shft;
+> +
+> +	/* Waking the shaper for every packet costs a timer interrupt and a
+> +	 * softirq each. Letting the timer fire up to four packet times late
+> +	 * lets it send a few at once, as sch_fq's timer_slack does; the shaper
+> +	 * still meets its rate, since it catches up on what it owes. Capped so
+> +	 * that a slow link waits no longer than a fast one would.
+
+[Severity: Low]
+This isn't a bug, but does this comment match the min_t() below it?
+
+rate_ns >> rate_shft is nanoseconds per byte, so the second argument is
+the time to send four MTU sized frames. On slow links that term is large
+and the 100 us cap wins: 4.8 ms becomes 100 us at 10 Mbit/s. On fast links
+the term is smaller, about 48 us at 1 Gbit/s and 5 us at 10 Gbit/s.
+
+So a slow link waits longer than a fast one (100 us against 5 to 48 us),
+not "no longer than" one. Was the intent that the extra wait on a slow
+link is bounded?
+
+> +	 */
+> +	qd->timer_slack = min_t(u64, 100 * NSEC_PER_USEC,
+> +				(4ULL * psched_mtu(qdisc_dev(sch)) *
+> +				 qd->rate_ns) >> qd->rate_shft);
+
+[Severity: Medium]
+The commit message says this is done "as sch_fq does with its
+timer_slack". In sch_fq the slack is a tunable with a 10 us default, set
+in fq_init():
+
+	q->timer_slack = 10 * NSEC_PER_USEC; /* 10 usec of hrtimer slack */
+
+Userspace can change it through TCA_FQ_TIMER_SLACK in fq_change(), and
+fq_dump() reports it.
+
+Here the slack is hard-coded in cake_configure_rates(), and it reaches
+100 us on any link below about 480 Mbit/s. There is no TCA_CAKE_*
+attribute for it, no handling in cake_change(), and nothing in
+cake_dump().
+
+If a user sees added latency or jitter from this, is there a way to turn
+it off or to see the value in use? The same slack also applies when
+cake_enqueue() arms the watchdog while the shaper is still paying off
+earlier traffic.
+
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129144319.1489366-1-julius%40bairaktaris.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129151144.2194312-1-julius%40bairaktaris.de
