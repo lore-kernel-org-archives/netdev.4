@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006426;
-	b=kAiLF6rJKfoT+LF5yZZq7Kt4ZxiiQH1AJNtX4YOge92hHHvZnq6t5dmAiv+BTaRFMF3T
-	 d2b4qVIcooHIyFJL0PaCsnNoT1R2YBYxGScI7Aw2dDFS1mme9131fofJpA+Zm7TX0Bl/D
-	 P4E6BErdvi9ZXBwocm7P8fLnGCwlDfevytqdBOIDITz7DNzKJ3+txvo1nYmvuGG6iWxht
-	 EjSZlDr5yk5DP27GzjvLtM1zXiru0+fH7KMu8f/1Ho2KHGsR2C51H5hVJijC7d67LsyUM
-	 sxBNPbBm3JrL846uU4S5tYqASvaVNhyDLdIXMFzZgKLlmccH9kW4SVAsckGfaJl2guA==
+	t=1796006970;
+	b=f7IpB5fxVsl9v1ehWDB+zHUp4aiuSNpQiz1QNnTnbKaDB+g6mDwqt1Yaw8Yh3hWGHp3H
+	 xnnhKgeryNLl11w3qi0dnB1v2dc8K/ll6bADrnsGcZDVhQwuzTQAB7Gn3/91CqygJu7pR
+	 dSu6toPlJ1r0wW9l/PBWcaOR/vEyHIu/ZSXkU7hxPlF2GyiVWVeXJ2K6xhfVzCwLZPzX0
+	 zg+1Yd8xFfxPB5kezlPzWJu7/jaakMq38DuAUthVlJxwx9KsIaFwJ9YPEWb4FEHvY3gcg
+	 RPf+uJYcOYHcp2NPX5h4b7FrTsyvjGkFisFMUanvz5kZ3Ngp6+t35X9c2JFGTykor5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006970;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=9V+oVFfxD40a/ZBWtw4ZwrTmqEbvFygGm4sxCIsvuJk=;
-	b=3oLgDT7Qt8nKARiHzbE/noNEuvXFPxuu6ljzRb1cTsBACZEpzMkEKVlznODnX47EuuO8
-	 bPoHedvRTlfLYeHTDY5EVS96hvKNZvM9WPWNK0zQLNARiDKi6bAAIwT9WCbef/T760Tz/
-	 k8Lv2S0wTYfokAtImev3nRcVIHfQx20thIOhsk87sSE94SbD0cRI3LipmOrm/S05J/txX
-	 ofYI6SgDq4Nry13tN8o3ZpEwVvlp2oU6rW/o+DCNIwDGhyPHuYNmD05c6hzRvCYVEIBjv
-	 lom78oGaxuQ4AwlLZMrNOd7ZdJYL1u8P4DUuCyZB3Jt66sbGKrUJj8HbGf20IsPPz0g==
+	bh=iNBM476qW8FCubl6A5zr6tvx0F0euCfWPaOaeysMEf8=;
+	b=j/x6NZcJ+JZVpBkS6DXNHDta8N6V0nfJIOWL5Uit9hzaX+qFod/KffsexA+RpSmE2RPE
+	 /S1nwvAB3/loNHbud4QQkM3VGY+DksIeg7ocix4oQRx+NF3XnK/MooxVq4AhOuXiPnlXL
+	 sgWLQvh7QkKtVnHOXObQ1jU8K/skHZtjOjpzxTKn4XvI1efF6MNGuYrUPk5+mvEwC1t7a
+	 wZVDMiIVOA3WKkyKEuyIBQ2cjfaS+AU9CbYXGj39I0Bv2+2hPRMv/FwkfvmEbh7c3nnaF
+	 86LTMrSX+hyJq4p6EC/LN5kzjizyaKyu01bWnbDRP9+xZ6KWJUm1y2ppuweZo6j/CyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lunn.ch;
 	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=4SCLIW8J;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=pU87JUrS;
 	arc=none smtp.remote-ip=156.67.10.101
 Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57361606A325
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 02:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57361606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A559606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 02:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A559606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=4SCLIW8J
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=pU87JUrS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
 	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
 	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=9V+oVFfxD40a/ZBWtw4ZwrTmqEbvFygGm4sxCIsvuJk=; b=4SCLIW8J5ix8Yh7JCw9jTjktTk
-	eSTGXiEoSAE/gP+o2aEanOWF5Dx7gf2AoQXek/MQe12UHqKGXiyK6Nh1roHkKV4Ri/tLk5N4WqxeF
-	3EtAr6cuWgYIlN5nGZcf+M1a1M/50stL/PIxrm9+dft0/k660gB7zJAf9WDJ6x1O8J+w=;
+	bh=iNBM476qW8FCubl6A5zr6tvx0F0euCfWPaOaeysMEf8=; b=pU87JUrS9SWZfPfcjwJD8b9dPb
+	TZEkmwQ0bZG3kJkDCKjWRpFTX8Wtfhz4P3TrA1vpbCI5Q7WyZtlc61BvmvXd3nSw2tZ/MnFGCwVAr
+	sAE9qe1UlfFC84eP7iB3TK359m9/jvBKYFayaoFcq1eJQI3evlD4fuWWnDnaR9DrQ8Lo=;
 Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
 	(envelope-from <andrew@lunn.ch>)
-	id 1xXrJQ-002GDb-Bo; Mon, 30 Nov 2026 03:40:16 +0100
-Date: Mon, 30 Nov 2026 03:40:16 +0100
+	id 1xXrS7-002GMQ-Dx; Mon, 30 Nov 2026 03:49:15 +0100
+Date: Mon, 30 Nov 2026 03:49:15 +0100
 From: Andrew Lunn <andrew@lunn.ch>
 To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 Cc: Christian Marangi <ansuelsmth@gmail.com>,
@@ -54,11 +54,11 @@ Cc: Christian Marangi <ansuelsmth@gmail.com>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	kernel@collabora.com, netdev@vger.kernel.org
-Subject: Re: [PATCH net 05/14] net: phy: as21xxx: Correct the 10M speed
- status value
-Message-ID: <d1311898-48ba-4960-87f7-666d4c0ae600@lunn.ch>
+Subject: Re: [PATCH net 06/14] net: phy: as21xxx: Do not write the IPC reply
+ to a NULL buffer
+Message-ID: <00a82987-ee86-4625-8edb-6bdcbdc42f73@lunn.ch>
 References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
- <20261130-as21xxx-fixes-v1-5-1bd2eae6ccbc@collabora.com>
+ <20261130-as21xxx-fixes-v1-6-1bd2eae6ccbc@collabora.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,36 +70,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130-as21xxx-fixes-v1-5-1bd2eae6ccbc@collabora.com>
+In-Reply-To: <20261130-as21xxx-fixes-v1-6-1bd2eae6ccbc@collabora.com>
 
-On Mon, Nov 30, 2026 at 02:55:12AM +0200, Cristian Ciocaltea wrote:
-> The speed status register reports 0x40 for a 10M link, not 0x0 as
-> VEND1_SPEED_10 describes.
+On Mon, Nov 30, 2026 at 02:55:13AM +0200, Cristian Ciocaltea wrote:
+> aeon_ipc_send_msg() intends to skip reading the IPC reply when the
+> caller passes no buffer for it, but the check tests the input buffer
+> (data) rather than the output buffer (ret_data).
+
+The comment at the beginning of the function is also wrong:
+
+/* If data is NULL, return 0 or negative error.
+ * If data not NULL, return number of Bytes received from IPC or
+ * a negative error.
+ */
+static int aeon_ipc_send_msg(struct phy_device *phydev,
+			     u16 opcode, u16 *data, unsigned int data_len,
+			     u16 *ret_data)
+{
+
+
+Maybe a later patch fixes that? 
+
+> A caller supplying
+> a payload but a NULL ret_data would have the reply written through a
+> NULL pointer.
 > 
-> Attempting to force a 10M link would therefore match no case of the
-> switch in aeon_read_status() and make it fail with -EINVAL, generating
-> the following splat:
-> 
-> [  740.903011] _phy_start_aneg+0x0/0x98: returned: -22
-> [  740.907932] WARNING: CPU: 0 PID: 6774 at _phy_state_machine+0x60/0x2dc
-> [...]
-> [  741.192990] Call trace:
-> [  741.195429]  _phy_state_machine+0x60/0x2dc
-> [  741.199526]  phy_state_machine+0x28/0x80
-> [  741.203449]  process_one_work+0x174/0x300
-> [...]
-> 
-> The bug was hidden because the status was masked with VEND1_SPEED_STATUS
-> (the register address) instead of VEND1_SPEED_MASK.  0x40 & 0x4002
-> evaluates to 0, which happened to match the wrong VEND1_SPEED_10 value,
-> so 10M links were still reported correctly.  Fixing the mask exposes the
-> bad definition.
-> 
-> Describe the value the PHY actually reports.
-> 
+> Check ret_data before copying the reply.  While at it, validate the
+> input buffer at function entry, rejecting a NULL data pointer with a
+> non-zero data_len.
+
+I would actually let this explode. The oops makes it clear where the
+bug is, returning EINVAL will be harder to correct, there is already
+three of them in this function.
+
+
 > Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
 > Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+This is purely about validation of the passed parameters, that the
+validation is not strictly correct. As far as i see, nothing in the
+happy days case is actually broken? So this should go via net-next.
 
-    Andrew
+	Andrew
