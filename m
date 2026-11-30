@@ -1,69 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013280;
-	b=OWKvNSHeW7aFBw4kxcBzKXjwHF6ZczaAdsQONQ7wDa4iyPNCOGGFCRdQS/ypz5TAtJdJ
-	 Zm0rUSk0mUcW8vosJM0bCqfuK7redODBhITdsaygYwnBuOflcDHw9/txP9CgWtE7cfHer
-	 8zwr6tDHKOgDTqoGKHkrFOmjJa7C0aOTB9NEIhxe2JyTLvXPnw8zD3tshbxau+SxPkkU4
-	 jTBErbVnKOPecr4B1fUyqr4/jCg04QKSWBKITJpt4ahfF2MhIoYs70VotDeCzdnL/mtY1
-	 OvQx50exzCOvfcWJpJIn2aCOjBUcNnBz3UppkDcOsfUgV37TyGznrmACsk//jzrhOoQ==
+	t=1796013545;
+	b=L0uRfxGhMXzEsLVp6kZSY/GW4zW3EbmdvQXZwg5yEisaBLJrgkQipTPoGis417lUnyxh
+	 Q8RVPI6svj8AtibUjpM+NPcJLmOvqRlRN9KUuDZwcl+bD9Cc+6p+RYiwg1y3N1PysPPbn
+	 SI6DcGqTaPVoMBdB8KVaOLruISdMF9X9HxsoC7Edd1DLvFm42YMzeSb9H28J6H7P3DIc2
+	 8+/B6r5Uaxilz/JdCe5YnEiPH9YteGbpZZ5PYZ2wZN/zs7ViR3F889RNtP3+ZW/Fj4y0k
+	 BJBg2Zhi8lLtOg9VVu/5A8F/NS3sO9rzITd+mMxSsAzsnnkX1HVkdXoyo7DamXX/sWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013280;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3UYm6L97WiG4/sOrCa38d1+XzZbLjtCMJh8nv2u4zeE=;
-	b=XFK+XdxGsEUuik2Y4hsczM+nIkKiVbUcxgINWXbB659nOwGkLYzw0dnOmfPL0f2fuFkq
-	 oVyGir6NU09UYV90wAy0+DL8BHMy1L2GoQxGJCb3Y7aI/DOJiEylOCUXSx1PJeoB9jJa8
-	 P4SKeUnbM1jxymF/3nfNae1OlV2tRf21Q/1zalFVdhK/RL7fCceOsg7brI2tEfezgGwYj
-	 jV/X1P+PofDwhkBX58sesJBvwUhxn//HRNsoQuLlpB3I3GFZV5bEWQ54PL4iSZ/xorrYK
-	 q4kU87jlmy90KWtHpG7UpXIzi0asQHkQu6A8CkDlFFBd4l27CcESXyo9qee0VMrzERg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796013545;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/uNIf08STlYq166IMLnd3Gtqc/zKsHhFSi7iBqOi1r8=;
+	b=u1iCZu50URER+zkWiN7OeIy7VZVzIH28JGtP5hWdQU5IZwWTUD4wHV0Hit4v3uFT1lfq
+	 PXTfSZpVSVt4ESKO/6irJIzapXGAU5P47aYP1A0beZdv09FDCd0mK/3T5vOs5Qj/tYK5Z
+	 sXZHlLZnvbihh/WxD/BFmt+gI3CN+TuCSLozNShGA5nutdQf5H5oLchIY/2VOS2t5mDbk
+	 spsJdTkJWlXOuxmm9TobYCr5QcDHZ7bUsatDFsAfIQWiednd0wxE5hRiTIfb1D3kRsD9D
+	 Vl9AOkdd9M+JiJPtm127DFQwK4rn/dNb/NtqJZ6MNHWwWFpNsSiPX69HlYSLfIANDQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu;
-	arc=none smtp.remote-ip=95.215.58.169
-Received: from mta1.migadu.com (out-169.mta1.migadu.com [95.215.58.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C0E606A32E
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 04:34:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C0E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=w5jLaj+P;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DF8A606A31C;
+	Mon, 30 Nov 2026 04:39:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF8A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BwwYiFebuwXuIZ/ovDQDKB4z/tfliAStAKvMVoKvF4Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796013276; v=1; x=1796618076;
- b=mdoFcVRu/j/8Wv38wbAu1So+Ovfhxre4QDXWIE2fMyQ7nhBkFklQO2uscpD2yDrXN3gjn649
- 7WJYTmV/oLeYuwjeACJX/rwYM8vr4Ld1NAAU7ect4DZc7WakxWhvN3ZoXN/rHBoF/RynT58aicH
- HGwg2f4YVrVbvupHJbRWcU0I=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 3a63024b67896a95;
-	Mon, 30 Nov 2026 04:34:36 +0000
-X-Mizu-Trace-ID: 3a63024b67896a95
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 30 Nov 2026 12:34:27 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Nikolay Aleksandrov <razor@blackwall.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net-next v2] bonding: check XDP support before enslaving
- changes state
-Message-ID: <awz80xvZeZK1PQpN@fedora>
-References: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=w5jLaj+P
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=w5jLaj+PS1VVr6BhsyCpqDG8CHO3xDa3V3zi53y86ZpoqlHpby7yjiyLYvHOq8Iip2nYHbSASzRpm
+	 1Bz+Fa0+9KxMe+l4yb515sJfKCSQ7TlhbjtKVnVFxVIcCgJsBUPqSLXQuXqCxCAddL7a5OAHQeaZt0
+	 02YmFuJdf/RftlaY=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b0cfddcaf3-4306a;
+	Mon, 30 Nov 2026 12:39:01 +0800 (CST)
+X-RM-TRANSID:2ee36b0cfddcaf3-4306a
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from Z04181456177947 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b0cfde1409-6eea6;
+	Mon, 30 Nov 2026 12:39:01 +0800 (CST)
+X-RM-TRANSID:2ee36b0cfde1409-6eea6
+From: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
+To: Wells Lu <wells.lu@sunplus.com>
+Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] net: ethernet: sunplus: spl2sw: fix OF node leak in spl2sw_probe()
+Date: Mon, 30 Nov 2026 12:38:59 +0800
+Message-ID: <20261130043859.1883-1-zhaofeng2@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <20261127074228.268-1-zhaofeng2@cmss.chinamobile.com>
+References: <20261127074228.268-1-zhaofeng2@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,44 +70,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 02:37:28PM +0800, Hangbin Liu wrote:
-> From: Hangbin Liu <liuhangbin@kylinos.cn>
-> 
-> The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
-> presence and whether the slave already runs an XDP program - run only
-> after the slave has been opened, linked and published to the
-> datapath. On failure the slave may already be bond->curr_active_slave
-> or reachable through bond->slave_cnt and the upper device list, so a
-> lot of state has to be undone, and bond_xdp_xmit() can observe the
-> slave before its capability was ever verified.
-> 
-> Move both checks into the validation section at the top of
-> bond_enslave(), before the first state change, so a rejected slave
-> returns directly with nothing mutated. bond_xdp_set() repeats the
-> same two checks for every slave, so factor them into a common
-> bond_slave_xdp_check() helper used by both paths.
-> 
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> ---
-> For Sashiko:
-> 
-> please ignore the bond's promiscuity/allmulti/ns maddrs leak issue
-> when xdp setup failed. It will be addressed in another patch.
-> 
-> please ignore the no unwind for bond_3ad_bind_slave if
-> dev_xdp_propagate failed. It will be addressed in another patch.
-> ---
-> Changes in v2:
-> - move the duplicate checking in bond_xdp_set to the new check function.
-> - Move the bond_xdp_xmit() fix in another patch and target to net (sashiko)
-> - Link to v1: https://patch.msgid.link/20261124-bond_xdp_fix-v1-1-e67983924324@kylinos.cn
-> ---
+From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
 
-Patch doesn't apply to latest net-next due to recent 802.3ad update.
-I will rebase the code and repost a new version.
+spl2sw_probe() calls of_get_child_by_name() to obtain the
+"ethernet-ports" child node and uses it as the parent for
+spl2sw_get_eth_child_node() in the port setup loop, but never
+releases the reference: it leaks on every probe, on the three
+in-loop "goto out_unregister_dev" paths, and would leak on the late
+error paths after the loop.
+
+Drop the reference right after the loop completes, and on each
+in-loop error exit.  The post-loop error paths (no valid port, phy
+connect failure) are covered by the post-loop put.
+
+Fixes: fd3040b9394c ("net: ethernet: Add driver for Sunplus SP7021")
+Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
 ---
-pw-bot: cr
+v2: cover the in-loop error paths as well, not just the normal loop
+    exit (sashiko review); add the Fixes tag; fix the diffstat file
+    name (spl2sw_driver.c, not spl2sw.c).
+
+Verified against current upstream master.  Leak found by code
+inspection (OF reference-counting audit of spl2sw_probe()).  Not
+runtime-tested (no Sunplus hardware).
+
+ drivers/net/ethernet/sunplus/spl2sw_driver.c | 11 ++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+--- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
++++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
+@@ -441,6 +441,7 @@
+ 		/* Get mac-address from nvmem. */
+ 		ret = spl2sw_nvmem_get_mac_address(&pdev->dev, port_np, mac_addr);
+ 		if (ret == -EPROBE_DEFER) {
++			of_node_put(eth_ports_np);
+ 			goto out_unregister_dev;
+ 		} else if (ret) {
+ 			dev_info(&pdev->dev, "Generate a random mac address!\n");
+@@ -449,8 +450,10 @@
+ 
+ 		/* Initialize the net device. */
+ 		ret = spl2sw_init_netdev(pdev, mac_addr, &ndev);
+-		if (ret)
++		if (ret) {
++			of_node_put(eth_ports_np);
+ 			goto out_unregister_dev;
++		}
+ 
+ 		ndev->irq = irq;
+ 		comm->ndev[i] = ndev;
+@@ -465,11 +468,15 @@
+ 
+ 		/* Set MAC address */
+ 		ret = spl2sw_mac_addr_add(mac);
+-		if (ret)
++		if (ret) {
++			of_node_put(eth_ports_np);
+ 			goto out_unregister_dev;
++		}
+ 
+ 		spl2sw_mac_rx_mode_set(mac);
+ 	}
++
++	of_node_put(eth_ports_np);
+ 
+ 	/* Find first valid net device. */
+ 	for (i = 0; i < MAX_NETDEV_NUM; i++) {
+
+
