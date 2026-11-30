@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043176;
-	b=tmUVQsiqskq66MUHOkarYG6NViLfeRr2qRwqwDWlmF+MKLQTX3/aQnEKl+sJ3hwPSMDE
-	 uoS5bZ9MOs7nv65D8t+O7+ZTqIVThoQX9K6pTYMCLJPQbjP7q58mCoblEvlFN2iuoWajo
-	 YzQRpQQvup1+/ge31rLL3PHNPvx6oBRQykdtzE60z87x28ZpxoGMug0NG0EBVyfcNgBKi
-	 CvItyDRceI8TqfeYjWbTKz3eHG3jv0wvGuaBjk6XCvPhni5vScreHeZxMwNS0kkgsJ8yQ
-	 fdcb8U8Rp2aWm9RY0yHb9s1LhfDT1cFNC8EqK0CSrzITk9J8LB8RWL5GRnI++SUncJw==
+	t=1796043177;
+	b=ecX27aeF/7X41V1qAFBkXPELkbzsQ2L8LOqZ8eIMPYrXDBEU4xNeUi1pIvA/I2QDxWFg
+	 +45qP6Jx3FTvd6e5oKO/USySipvSMsn5aFfXhmkuSbmdHixzZQrK81Qkdoq6b/dlPO/4X
+	 YmwQs9/7RFMPm24w9VCYU0ut7YJ0ffHy9jTjeJB4rCigWzSqrj1nAkrGbfV16XipeXkeI
+	 NV+d7Eeo7FkbydyO7qPen8mzTUrbr2tIQy5Mh5AI+hrpukJTCeW33g4Tj1jpcBRZGaH6J
+	 T64KuJkVe1OFTVUZBFu0pPqjgIK8YwKcGBRxSLQGPA7BLxpi2/RGM150nnXSpfPeM1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043177;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=tzt3QI6KNzkjU22dtFG6VH7UQ1z/gRDO4+EgeaMYzMo=;
-	b=hQ4fKS3Ktd8Ihug8H+JRsdK2xqOx/5bZQIMzxHRIgXM4VaGmb824kXQUo1IUHuwmG/Yo
-	 aSj9cPvEr3g1X4J42oHONhhHTVPDlTGgg08TyAn1tO1oxoNVXkVX+6Sr3hZWgfiN9khAb
-	 mXpGxSb47H9SiOhZ8WQF9MBehPK/fzP+EIHqe9Cu5ZhLSo+8RS9aw5SJHeV1z24S5lZib
-	 /1lKc2iNzDGp2we219kqhN0p+UG0ZFNScNdrpVjTHsjQcMbmAPqkGOq5s665E7tPm0OE8
-	 zST6wqZm5E6ruGiydgoMz8qg1nPstgXJQM48fUTnLeCQ1BFEIDwrf4dI4ZYnZQV3fUg==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DJg1YXG5o83fuW8MScqybaER47pOq/xXZ+y7UEOInEo=;
+	b=HJfTpDf6Hd7eSEnKi+sqZaOvkKMqSwrd6MJ1WBrgtIU8jBGqih91Pm4ED0fO/t2JjiBH
+	 MKqceITmpa4ErsZr9a5H5AFr/yq6L6+rOAVaf8wpHm3Ui/Ig8kHuQY4EDbTRJM7qF0s28
+	 Vc4k7K0x9U9dvf3A++oJdx7FNLph28aZp/XWwJl8i7S+WDA+0XLR0KNmyC7oNCfS5lEb9
+	 c+NbgktlO/HYE6j1oENhg8uLXQVmjCyKYKUgdsmmB+YYVNeDD8lFILQ82hbCx5t1CLXZF
+	 6AHi5G1gAJI0x9/QkkRafyUQNWXKKEQUnyFC4YDP72TS0cPnnWMEp5AKIX/IoZEgvmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tl57InUp;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hscaISPg;
 	arc=none smtp.remote-ip=198.175.65.14
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79EF5606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79EF5606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3F2606A332;
+	Mon, 30 Nov 2026 12:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B3F2606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tl57InUp
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hscaISPg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796043176; x=1827579176;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=tzt3QI6KNzkjU22dtFG6VH7UQ1z/gRDO4+EgeaMYzMo=;
-  b=Tl57InUpts/E/xKWT+BBe0cQReF3muTkDjTCWYMUm400zDWx/1QwcjsD
-   gklQzCF2ZyQzgNDPnve/57WCNg2rCZJOMaciALTrQlYUnb6FmFbRe6Tex
-   nlam0w0Ttv1oCsC048wbYdPS8TSFbtpVQsq2KdNQjP2Q3bc5HagMIrMOk
-   B4vJuJ+BL+l2TX8HAlKN78vspsQogZdHyntsO/YQhm3wX3w2N59+GorSR
-   I14zoaEASLIX7H8GX7RPenu2RZEeZBrd9yh42Jw2rTB8kwvatolSA+Ni/
-   Tn3q5TDMsW7FXEzwDjO7Ki+rpuSE5s1Ii6eVMAILwP/S6fPtPiZPpffMU
-   A==;
-X-CSE-ConnectionGUID: WKw7EQU4Tl69xzR7vyk/MQ==
-X-CSE-MsgGUID: JbXruRmSTr+LrCPQyNE22Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4778557"
+  t=1796043177; x=1827579177;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=DJg1YXG5o83fuW8MScqybaER47pOq/xXZ+y7UEOInEo=;
+  b=hscaISPgPz1yAO+uhDKC0ne68QzmNxzp8j/OYbKLKZHzDLRdqTlUOZ+y
+   DePoyDgvz9woY5i27JtIRplwLu73uLWYRMBSga+7kh3atfrIbiiFSYGGq
+   iqeH30tLorxZ/0b+La6/L1YtvLDstIK/69qr6c47QjwW4qpzSsvBLqgo5
+   wa1XUXybuZX8901LmUFWnMJxc3/UBzY4bCy0Q5RxFeskGr54j4BFv6kTc
+   ESFW3B77zZznhDyMhcuAZrSgavKyZqysusKbePIMBN7I0kRIYwfito/WU
+   M1GdngnIIvthCmw1mNEcxG3Mo/W90e84KyjBJYhs7hiesmQgxnmCs0N1q
+   g==;
+X-CSE-ConnectionGUID: iZhXST3ER0qEWWyhKCcD4g==
+X-CSE-MsgGUID: YqoEO48vSfa2z+9o0nYuGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4778568"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4778557"
+   d="scan'208";a="4778568"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:52:55 -0800
-X-CSE-ConnectionGUID: NcOcTBXuQce4zPFGLzLPUA==
-X-CSE-MsgGUID: VDr74KXQRWyJX7M7xhGPpA==
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:52:57 -0800
+X-CSE-ConnectionGUID: wHqEpLBwTlm2hi479yHFgA==
+X-CSE-MsgGUID: hAQpGS9GTGqoJyceKX6dxw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12957161"
+   d="scan'208";a="12957182"
 Received: from os-delivery.igk.intel.com ([10.102.18.218])
-  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 04:52:53 -0800
+  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 04:52:55 -0800
 From: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 To: netdev@vger.kernel.org
 Cc: anthony.l.nguyen@intel.com,
@@ -67,11 +68,15 @@ Cc: anthony.l.nguyen@intel.com,
 	jhs@mojatatu.com,
 	jiri@resnulli.us,
 	edumazet@google.com,
-	Jedrzej Jagielski <jedrzej.jagielski@intel.com>
-Subject: [PATCH net v3 0/5] net/sched: u32_change() fixes
-Date: Mon, 30 Nov 2026 13:30:23 +0100
-Message-Id: <20261130123028.516696-1-jedrzej.jagielski@intel.com>
+	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+	stable@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH net v3 1/5] net/sched: cls_u32: fix linked hash table refcount leak
+Date: Mon, 30 Nov 2026 13:30:24 +0100
+Message-Id: <20261130123028.516696-2-jedrzej.jagielski@intel.com>
 X-Mailer: git-send-email 2.31.1
+In-Reply-To: <20261130123028.516696-1-jedrzej.jagielski@intel.com>
+References: <20261130123028.516696-1-jedrzej.jagielski@intel.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,62 +88,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+When a new filter is created with TCA_U32_LINK, u32_set_parms() resolves
+the linked hash table and increments its reference count, storing it in
+n->ht_down.
 
-This series fixes four bugs in cls_u32's u32_change() function:
+If u32_replace_hw_knode() subsequently fails, execution jumps to the
+errunbind label which frees the node with kfree(n) but never drops the
+reference on n->ht_down. This leaves the tc_u_hnode refcount permanently
+elevated, preventing it from being freed when the hash table is later
+deleted.
 
-Since commit 695176bfe5de ("net_sched: refactor TC action init API")
-u32_change() passes TCA_ACT_FLAGS_* instead of the u32 classifier flags
-to u32_replace_hw_knode(), so skip_sw is ignored when offloading u32
-knodes: tc_setup_cb_add() runs with err_stop == false, driver errors
-are swallowed and a skip_sw filter that cannot be offloaded is reported
-as successfully installed, while it matches neither in SW nor in HW.
+Drop the ht_down reference at errunbind before freeing the node.
 
-Patch 4 fixes that. Doing so makes the error paths of
-u32_replace_hw_knode() in u32_change() reachable again. They have been
-dead code since 695176bfe5de and contain bugs, which patches 1-3 fix
-first:
+This is a forward fix for currently dead code, which will be uncovered
+by the upcoming patch "net/sched: cls_u32: feed u32_replace_hw_knode()
+with correct set of flags".
 
-Patch 1 drops the n->ht_down reference at errunbind, which leaked the
-linked hash table when offloading a new knode with TCA_U32_LINK failed.
+Fixes: d34e3e181395 ("net: cls_u32: Add support for skip-sw flag to tc u32 classifier.")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260807100356.1083774-1-jedrzej.jagielski%40intel.com
+Signed-off-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+---
+ net/sched/cls_u32.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Patch 2 removes a refcount_inc() in the replace error path, which
-"undid" a decrement already balanced by u32_init_knode() and leaked a
-reference on the old linked hash table.
-
-Patch 3 stops the rollback from sending TC_CLSU32_DELETE_KNODE on a
-failed replace. The new knode shares its handle with the still
-installed old one, so the rollback removed the old HW rule. It also
-documents the trade-off for blocks with multiple offload callbacks
-and hints userspace via extack that HW may be partially updated.
-
-Patch 5 adds a tdc test checking that a skip_sw u32 filter is rejected
-on a device without offload support.
-
-Note that with patch 4, skip_sw add/replace commands which cannot be
-offloaded now fail with -EOPNOTSUPP/-EINVAL instead of silently
-succeeding.
-
-v2:
-- add fixes for 2 preexisting issues uncovered by the initial fix
-v3:
-- reorder: fixes first, skip_sw fix after them, so no bisect point
-- add 'don't remove old HW rule on failed knode replace' fix
-- add selftest
-- alter cover letter content
-
-Jedrzej Jagielski (5):
-  net/sched: cls_u32: fix linked hash table refcount leak
-  net/sched: cls_u32: remove erroneous refcount_inc()
-  net/sched: cls_u32: don't remove old HW rule on failed knode replace
-  net/sched: cls_u32: feed u32_replace_hw_knode() with correct set of
-    flags
-  selftests: tc-testing: add u32 skip_sw test
-
- net/sched/cls_u32.c                           | 26 +++++++++----------
- .../tc-testing/tc-tests/filters/u32.json      | 22 ++++++++++++++++
- 2 files changed, 35 insertions(+), 13 deletions(-)
-
+diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+index 91f4e6458785..c544c8e4e876 100644
+--- a/net/sched/cls_u32.c
++++ b/net/sched/cls_u32.c
+@@ -891,7 +891,7 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+ 		      struct netlink_ext_ack *extack)
+ {
+ 	struct tc_u_common *tp_c = tp->data;
+-	struct tc_u_hnode *ht;
++	struct tc_u_hnode *ht, *ht_down;
+ 	struct tc_u_knode *n;
+ 	struct tc_u32_sel *s;
+ 	struct nlattr *opt = tca[TCA_OPTIONS];
+@@ -1221,6 +1221,9 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+ 
+ errunbind:
+ 	u32_unbind_filter(tp, n, tb);
++	ht_down = rtnl_dereference(n->ht_down);
++	if (ht_down && refcount_dec_and_test(&ht_down->refcnt))
++		kfree(ht_down);
+ 
+ #ifdef CONFIG_CLS_U32_MARK
+ 	free_percpu(n->pcpu_success);
 -- 
 2.31.1
 
