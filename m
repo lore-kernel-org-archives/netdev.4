@@ -1,59 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027728;
-	b=R2v0xIEhedbwzat4OdQbt3A5MOaJuDaYQPpZT09lP/lCwoUICITMX5MyVI04MJrHfnkT
-	 DJ9bPI136cI4brBc4saeCOiqT+USsZfy47cigv+YvwXpCFdy+Jg5NXQz8ZrK5fySaj6K3
-	 n0fETtrD0inzgApPmOxOu9J6du8eT2Z1iG5zjzZuK7/UJaBDnFnc5kBKxncls7e2iqwII
-	 3+Irkth3UvMOrDKsHmaRE5YMg9s2+E6tYx1ohYCF1d1B4CrilWWW6Pgph/7h5Nlve93Wn
-	 Qv1v7fvzfpK+W95AHCLl4v9+dWzAwwilOKXAkrGYN4Q1P7nge2X+X3XPb22OBDuX/+g==
+	t=1796028339;
+	b=g+VrwEwJjrNXaH7+ges10JdO6mZG9CgNzDus3iZEy9/wHaRdwYhk79Cp1kxV+sBTKlIj
+	 qZu2i6+5nyrxiMXBvvpoLUWw62PWzFqB2yFV+dlzjEbwfUBlisHm+8rV4Tzaz4XoII1fU
+	 5xze7MbUqLZjpNlnCUNJx9qlKJBKO1CbatH4opw0SJtLlq1di/7zQlQZ8s+IzX0L61kYS
+	 OBbMz5HcvIhkn+PQuh/fpMrsOaN2gUnqLD5tLXwVC/sZkheBGVlUth7FQkn87JQHo09nz
+	 RD5BxGXcPtgiZjpNKm9E8NEGPhA++5IIDqX6t8CK4sULdzWwbuepqvw3IUegom9BQYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027728;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=ycNd7fBfDf1exRIp33gVSZ52uNyUJWrJwXgFRKs2gds=;
-	b=VnoNUgOGFeV5W6qN5Okz54ydHyYuKASgcH1zm+fZJGPiTCvvHRKiEw0t8brH2GmC0R7A
-	 9fJEibQDta+BFOnFoW2eqGMIcCYS9068GwPlU0PAvm60Cmn7Vb9ysLVGNAhAWoGpi3jcH
-	 yuSFrYPEP4XaDbs7sqvZoy7qdLJKCJpu7xBQyCGAAPYQvjp39U47eMP+2f0UTE+6p+KLN
-	 UeZSGgnJ2t+SEvvdtK1No913FW+QMfhJuoyqn28gQIN3HGGDUkY8jWt/H4uUwONWguIIP
-	 z+6ogZgMwFeyW9bIqwR9UE4rzzvqW/NW62EFTrik9AGaSo5EpZ3wd/Y5EeUVyoZHCCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028339;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Spam-Status:
+	 X-Spam-Checker-Version:X-purgate-type:X-purgate-ID:X-purgate;
+	bh=nq5VBctiNT6XvqnIG+jWt3jTCr3X5UVGNViM1IGM618=;
+	b=bEHQqIIbUwGD0hkPQKNgHLH4qz3V573Hqw7LBpcVAadCqlyuQTOik/eKKPuaXE48jxIS
+	 wFMSAw+KiXp9nmhmT4oY2c9Ndq9TJIbP2KKnJAc/G6+nPrxj77DAikeezpwoGu6/cVY+m
+	 zrOVj1pGza10KL3pibgNyRijy+19Z1M5Uc2WqGJli1xp3DuElhL1qGel/r1cZLSa8X4eS
+	 0rkUBgpPLgfO7XKbA5TbbSMoF8fw8rs5jn2i/Wq3NOPddWPGtbRB19aRbJIc+rw7G0ndX
+	 vqmwoFpEjVgrRwGnMJi3yd707FkFn25uxjNagK4tDuxq+urwHaLkwBsrIqXB+XsPKGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=net-swift.com;
-	spf=pass smtp.mailfrom=net-swift.com;
-	arc=none smtp.remote-ip=54.207.22.56
-Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=temperror header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=xK+qhRF9;
+	arc=none smtp.remote-ip=91.198.224.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6278A606A336
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6278A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=net-swift.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=net-swift.com
-X-QQ-mid: esmtpgz15t1796027651t4c85301f
-X-QQ-Originating-IP: MTMzZVa+bd7X02guDBBAbKADZ2XwSrO6DrIHEi9ojvU=
-Received: from localhost.localdomain ( [115.227.136.129])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 16:34:09 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 3405237006340620166
-EX-QQ-RecipientCnt: 10
-From: Mengyuan Lou <mengyuanlou@net-swift.com>
-To: netdev@vger.kernel.org
-Cc: jiawenwu@trustnetic.com,
-	duanqiangwen@net-swift.com,
-	linglingzhang@net-swift.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	Mengyuan Lou <mengyuanlou@net-swift.com>
-Subject: [PATCH net-next v2 0/3] net: wangxun: improve statistics support
-Date: Mon, 30 Nov 2026 16:34:04 +0800
-Message-Id: <20261130083407.78429-1-mengyuanlou@net-swift.com>
-X-Mailer: git-send-email 2.30.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C353606A33A;
+	Mon, 30 Nov 2026 08:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C353606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=temperror header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=xK+qhRF9
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.92)
+	(envelope-from <prvs=68083b2ac5=ms@dev.tdt.de>)
+	id 1xXx0p-00FINX-2B; Mon, 30 Nov 2026 09:45:27 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.92)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xXx0m-009SL1-NC; Mon, 30 Nov 2026 09:45:24 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1796028323;
+	bh=nq5VBctiNT6XvqnIG+jWt3jTCr3X5UVGNViM1IGM618=;
+	h=From:Date:Subject:To:Cc:From;
+	b=xK+qhRF9lvImelLEsThtinfpgCWFeVEnHcnh6CH7yo0SeVERRa57jvu8I1XUbs8Xz
+	 1h6p4BGp3ILBHuzcZH8eEEJJWXFhw7cDuYCeGtBqOgRbDKkh0tfdOLYu4tfnVZVkIU
+	 2InLq4yPIFBhPRiCTgOpyBlYy8C3JGLK6e4yC2Fe19cVNiaHX+BrYEo8SdmIGmIqus
+	 681uKzD4qSb6v+bpSR79ELD0+wuy43mToSK+wSlN1Xeg+eZgW3IHbubEI3aF/Rj9P3
+	 fD97+Xw1r8NRgYDDO3bWfCrkz6Bb/Av+sINtp/OkP9gjJSfyN+bQ6wuBGwrri2f4l/
+	 k0Avzs3eDrdPA==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id E6BA3240040;
+	Mon, 30 Nov 2026 09:45:23 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id D0C53240036;
+	Mon, 30 Nov 2026 09:45:23 +0100 (CET)
+Received: from [127.0.1.1] (unknown [10.2.3.19])
+	by mail.dev.tdt.de (Postfix) with ESMTPSA id 74A782A88C;
+	Mon, 30 Nov 2026 09:45:23 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+Date: Mon, 30 Nov 2026 09:45:07 +0100 (CET)
+Subject: [PATCH net v2] net/x25: release the route on a nonblocking connect
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,129 +74,95 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:net-swift.com:qybglogicsvrgz:qybglogicsvrgz5b-1
-X-QQ-XMAILINFO: MbXH59/YT36JSXLDvxq/g7F+0nNJDK3PIBATACZKelAFiMkTPG+iZLMZ
-	bCnDUSExFl/G05AMyVLJC1SVDPX6zwU2IsgfW5EMo0YMqeYkFDXp21cRPlDk2EodaqMRteQ
-	NFbF3RgsFGgoBVA4Iq4Vpzz99Fz8xz9/QxXL0ip6HARjDvGT66w/aj7+4EEoddC6GDB59fp
-	NDoxrSjplJll9MLy7QW1+Zxf50gHdW7HL5unyS20ROPe550LRRuqbnR6z4x4/jmcyXTPzZb
-	P9CFiwDyYyBTRSzhsEOZFrfFAWf6IT2/SLoR0kXh2E3z77/NTogZi1bJTxWRD76UaBsYb4v
-	D5pv5XGVLXQSeeoI0uywkcjlU6u1PeLcNIESjdwOFZAn/QH0EaS5TDfFmYAs0s1YzeyWYnN
-	fY0nSFgTWUhSlpfXdZRP73kNrdLzBgrcEAo4X2mPfGHDuzjg8q9RR+eqkoegIzE1paiztp6
-	IOsn6iqDxr5l8LHJ/nkLEQVWAu8afPRxe4U1DxiMPAJic4IAKA+J2dXceSVXz8o5RxhvzPj
-	JHtgJdLSUXJnYXAY35V8x9BBRbr4yMY8/B86J5ag79YhyeZhBqJVtN8WFW5gJHGvWUB0hIi
-	0AaAZ3EH4fUCsU+8XMGH4lVI5k+qj/n/SuXe4TrBtcTKtLMgO4yUmtIvb/ileqOgpxULNZ/
-	Xb3bo6lfLnMkA2A1V42D5Ubf+m79IF6n45py2MFINA4tM1cGS6JIKgAndvIe0Tohu8/hNtk
-	L3/HqiePzXbLAdSeE1JwcAr9tWqXWPF1r0j4wV8N3v/g2ywXx4sjGe9jVdO0BxuwxvXRJVR
-	7tiIfyrvYrO13Az/ZXGtV1yEWocwwZ3D1Quuw2oLh08C1vDcSIMSCzhOkyfaAXdjDdoMz3T
-	WxCpgdCGYUsPZhgj802yyD7OMMH8SZd9fmh4SwkK7SJUGcXOHzPqgPRDKJmG0a1t9AoDJQ0
-	Ozi1jOAcNm5YiRwSuscs5zdn6LEL1tRSOnS4osMZTo7T3DuafBCYTvQK7TaWeLmQdEdqT3o
-	hS2uW7o5n+E6DlmctosUeG9ZhWovNbfVkkSw99IWGcAIr72GeICvgf/yzD8cXwPnwc7OxHg
-	U2Y5Zu55C/3FKwkr1onq0y9qJMNQsm9ZA==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261130-x25-route-leak-v2-1-dec62d76bfbc@dev.tdt.de>
+X-B4-Tracking: v=1; b=H4sIAJM3DWsC/x3M0QpAMBSH8VfRuXbKxqa8ilyI/zjRaENK3t1y+
+ bv4vocigiBSkz0UcEmUzSfoPKNh7v0EljGZdKGtUmXBtzYctvMAr+gXVnU1qNo6MxpQivYAJ/c
+ /bMnjoO59PzlUFSBlAAAA
+X-Change-ID: 20261130-x25-route-leak-174c176f5d5e
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Wentao Liang <vulab@iscas.ac.cn>,
+	stable@vger.kernel.org, Martin Schiller <ms@dev.tdt.de>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796028323; l=2344;
+ i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
+ bh=eEA8OzpwSsJt6TWuUExUh3PqRlOnRWUV9SGgYMlOMug=;
+ b=8j+aDjajogC3DJe25Tq6FHJfW0uqpPlxclFXicceI8shSwYU+rKzxQy7snoKiYJGDEr8fj05P
+ FQjW4MNlkINBvJNbJdKoFDT9Wlbdg8bLSzWQFNm8+xcKY5uE4UFPqIk
+X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
+ pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
+X-purgate-type: clean
+X-purgate-ID: 151534::1796028325-CE761E18-97D58297/0/0
+X-purgate: clean
 
-This series improves statistics support for the Wangxun drivers.
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-The legacy counters are aggregated from the queue rings, so they lose
-their history whenever a queue vector is freed: an ethtool -L channel
-change, enabling or disabling SR-IOV VFs, or a suspend/resume cycle, all
-of which tear down and rebuild the queue vectors. The VF drivers neither
-expose per-queue statistics through netdev-genl nor provide
-ndo_get_stats64(), so ip -s link reports zero counters for them.
+x25_connect() takes a reference on the route with x25_get_route() and
+drops it at out_put_route.  The nonblocking path after
+x25_write_internal() jumps straight to out instead, so the reference
+is leaked on every nonblocking connect.
 
-Patch 1 keeps the per-ring counters in qstats_base_* accumulators when a
-queue vector is torn down. Folding a ring and clearing its pointer happen
-under hw_stats_lock, and every read that pairs the rings with the base
-values takes the same lock: wx_get_stats64() and wx_update_stats() hold it
-across their ring walk, and wx_get_base_stats() takes it for the base
-reads. A snapshot therefore cannot mix a ring with its retained value or
-count a ring twice. The software aggregates are refreshed on every
-update, but the hardware register reads are skipped while the device is
-down or resetting, so retained values stay visible through ethtool -S
-after queue teardown.
+That path cannot use out_put_neigh because the neighbour is still
+needed by the pending call, but the route is no longer referenced
+once the neighbour has been looked up.
 
-Patch 2 implements netdev_stat_ops in libwx and registers them for ngbe,
-ngbevf, txgbe and txgbevf. The per-queue callbacks report the live rings;
-get_base_stats() reports the counters retained by patch 1, so netdev-genl
-totals keep including the traffic of queues that no longer exist, and a
-plain sum over the current queues no longer adds up to them.
+Jump to out_put_route so only the route reference is dropped.
 
-Patch 3 registers ndo_get_stats64() for ngbevf and txgbevf. A VF must not
-read the PF-only statistics registers: they sit in the PF register block
-where an access from a VF hangs the system, as commit 694de316f607
-("net: libwx: fix VF illegal register access") records for WX_CFG_PORT_ST,
-so wx_update_stats() skips them for a VF. The drivers record the role in
-wx->is_vf instead of relying on pci_dev::is_virtfn, which is only set for
-the VFs the host's SR-IOV implementation enumerates and stays clear for a
-VF probed inside a guest.
+The leak is easy to trigger without kernel changes: after a single
+nonblocking connect() and deleting the route with SIOCDELRT, kmemleak
+reports the route, which was allocated in x25_route_ioctl():
 
-Testing:
+  unreferenced object 0xffff8880008cf940 (size 64):
+    comm "x25test", pid 26, jiffies 4294892916
+    backtrace (crc 40ba0c57):
+      __kmalloc_cache_noprof+0x3c/0x69
+      x25_route_ioctl+0xe8/0x1bf
+      sock_ioctl+0x2d4/0x35d
+      __x64_sys_ioctl+0x56a/0x77c
 
-tools/testing/selftests/drivers/net/stats.py, run with NETIF set to the
-interface under test. All four interfaces are on the same host, with the
-VFs enabled through SR-IOV on it:
+With this patch, kmemleak reports nothing in the same test.
 
-  enp6s0f0   (ngbe)     pass: 6, fail: 0, skip: 2
-  enp4s0f0   (txgbe)    pass: 6, fail: 0, skip: 2
-  enp6s0f0v0 (ngbevf)   pass: 4, fail: 1, skip: 3
-  enp4s0f0v0 (txgbevf)  pass: 4, fail: 1, skip: 3
+Fixes: e21dba7a4df4 ("net/x25: fix nonblocking connect")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+[ms: describe how the leak shows up, drop the Assisted-by tag]
+Signed-off-by: Martin Schiller <ms@dev.tdt.de>
+---
+v2 (Martin Schiller):
+- add how to trigger the leak and the kmemleak report
+- drop the Assisted-by line; v1 named DeepSeek-V4.1-Flash and OpenAI
+  Codex there
+- v2 was prepared with the help of an AI assistant (Claude, Anthropic)
+- Link to v1: https://lore.kernel.org/all/20261104022812.1484250-1-vulab@iscas.ac.cn/
+---
+ net/x25/af_x25.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The skipped subtests are pause (VFs only) and the two FEC subtests (all
-four), features the devices do not support. On the VFs the only failure is
-procfs_downup_hammer, which starts by querying the channel counts: the VF
-ethtool ops do not implement get_channels/set_channels, since ethtool -L
-is not supported on a VF, so the subtest cannot run there. Every other
-subtest, including qstat_by_ifindex, pkt_byte_sum, check_down and
-procfs_hammer, passes on both VFs.
+diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
+index 802688d5ad5687850764d0b779c72f039097b3d5..ddb32d582e4f8d6900a74c3fd92dc67420944723 100644
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -813,7 +813,7 @@ static int x25_connect(struct socket *sock, struct sockaddr_unsized *uaddr,
+ 	/* Now the loop */
+ 	rc = -EINPROGRESS;
+ 	if (sk->sk_state != TCP_ESTABLISHED && (flags & O_NONBLOCK))
+-		goto out;
++		goto out_put_route;
+ 
+ 	rc = x25_wait_for_connection_establishment(sk);
+ 	if (rc)
 
-Changes in v2:
-- Drop patch 1 ("net: libwx: fix suspend/resume for wxvf"): upstream
-  as commit a6c3e4c1f7032 ("net: libwx: fix VF PM suspend/resume flow").
-- Retain the ring counters across a queue teardown instead of only
-  tolerating missing ring pointers: add the qstats_base_* accumulators,
-  fold a ring into them in wx_free_q_vector(), and report them through
-  get_base_stats(), ndo_get_stats64() and ethtool -S, rather than
-  returning zero from get_base_stats().
-- Split the per-ring seqcount into napi_syncp and xmit_syncp, and count
-  the transmit queue stops, so every counter has a single writer under
-  the matching lock.
-- Report the RX checksum counters of the ring that received the packets
-  instead of the device-wide values on every queue, and expose
-  csum_unnecessary, which is the counter the driver actually maintains,
-  in place of csum_complete.
-- Merge the per-queue stat ops and the per-driver registration into a
-  single patch.
-- Drop the early return for VFs in wx_get_stats64() as asked by Breno:
-  the PF-only register reads in wx_update_stats() are what a VF must
-  skip, not the rest of the statistics.
-- Track the device role in wx->is_vf, set by the VF drivers before the
-  hardware is touched, and convert the libwx checks from
-  pci_dev::is_virtfn, which a VF probed inside a guest does not have.
-- Refresh the VF statistics on demand from the readers; the VF service
-  task no longer calls wx_update_stats().
-- Add the stats.py selftest results and the environment, as asked by
-  Jakub.
+---
+base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+change-id: 20261130-x25-route-leak-174c176f5d5e
 
-Link to v1:
-https://lore.kernel.org/netdev/20260731074958.19333-1-mengyuanlou@net-swift.com/
-
-Mengyuan Lou (3):
-  net: libwx: preserve queue stats across reconfiguration
-  net: wangxun: expose queue stats via netdev-genl
-  net: wangxun: expose VF stats through ndo_get_stats64
-
- .../net/ethernet/wangxun/libwx/wx_ethtool.c   |  21 +-
- drivers/net/ethernet/wangxun/libwx/wx_hw.c    |  80 +++---
- drivers/net/ethernet/wangxun/libwx/wx_lib.c   | 254 ++++++++++++++----
- drivers/net/ethernet/wangxun/libwx/wx_lib.h   |   1 +
- drivers/net/ethernet/wangxun/libwx/wx_type.h  |  88 +++++-
- drivers/net/ethernet/wangxun/ngbe/ngbe_main.c |   1 +
- .../net/ethernet/wangxun/ngbevf/ngbevf_main.c |   6 +
- drivers/net/ethernet/wangxun/txgbe/txgbe_main.c |   1 +
- .../ethernet/wangxun/txgbevf/txgbevf_main.c |   6 +
- 9 files changed, 356 insertions(+), 102 deletions(-)
-
+Best regards,
 -- 
-2.30.1
+Martin Schiller <ms@dev.tdt.de>
+
