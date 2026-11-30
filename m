@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041276;
-	b=uQR+BgigbF3MuTk2c762x25R2kj6B6Ow8S6BqdobzvbClEpoM2xparzZzO66LaIZaiAJ
-	 UPLHA6FIwbgI6HONvOCdSjvqnwmiouI2Zvv/rJUt+CmRP9dVV/5Lst1VINofz2GTVRdxU
-	 +Ks14nXSCSPW8LPUAiE8uHhR0HpwyXAEaWH8G2KFOx1/JO2eJ7KDhjhxcXhvR6ZzUPrdY
-	 8rrhU8A6JAqQNI4PMagoSTdcrn6q7gEKj+rCS+Y0BsZ2L0WFx/CNOqqmjCAdOURrglCNZ
-	 WIrMkSu3YxfS9Cwye+45TB+4BEBq4gKoUag4ruKycAwwmPLwjQKfyn/I4zf7gdtxeQQ==
+	t=1796041358;
+	b=Wa4dSZm/iMVyTVV5gHscLYiu393c2lmCz5F2Fp//KIFS1egzMagzV5G42u4CWNwFjQuk
+	 SeYIjIjGDsdplZ7gcrwaqcHu4uWckLs3RjEbpytNv2a6hTHc0MJkDJNkOu/umgDT3Tlcl
+	 7toFeKsrVphh10+RcMcjRyr00ggWNNFXXN/smHuLgObEjWzLNM6EtQFPnfGPgwXQwp98m
+	 tF3pyuObjI0JtQQxKarvra+sFLKH/9eaZfG+TY3BaDNLycWkivkx297V0dgs2HHeDyUBe
+	 pqQkT56iOY3jFWO4OiFJcxuNNH3H7yFf2S2sf829XYz/88K1aB6S/3qeeOLazaRydAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041358;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=0rSiPjXWX2lZSc35qd9kMzHwbcrPPqYkPpzf40uPuIA=;
-	b=TrFCTW5SLLyBwUaTCyIMQuPfs3noZ2mWw2cw23gsax3GagQQapzgEVD+XHMDMkUJcyYT
-	 dBOWDWQaTktfrhP8J/Kl36zuNIis49JclQbA2tm1e/xjRQM/mbD8j1i5R+lzjHrFidKJq
-	 pcTHSLMp3+mZFEPlRzOaknyFaF0ngBES+sZw+ynl7eB445vsASppFyK7o8djaXE9l+NAV
-	 NiJ0zeRSRc/lffHz6c65in9rE05mZATgb+CX8YfKFWMQkOpSZoMkThPQ3m8GULyrDmLyV
-	 8hz/5AxT21c4cDnfFaXdA/5xgPEzCq5HFUDImQPJvf5n7pmfjqRmR5P3PGtjkUn/FBA==
+	bh=VZfSQnOsdYRybU/wrA6g0fY/vg2XyZYK2KffAUCYP5o=;
+	b=jOaUP4QKXqYafAMr5uL6UPkg8+etuKbLnyFxHm4bqvXsdXClMM1KFrr0iyo2P/lC2RBg
+	 CCPDaBHtlilqQH3IAgfSd+3gDozbxztRwlytKr7mj2MF5WkG9hs39DpSRwiF76spv6bFK
+	 5GJPb0GGvCfpTcSN5gsQhJznJ46VcQ8795rHUaVaDaLEoFb26R05FpKNS+IFgTGRwxOKy
+	 BPPnI4tNndr0t4DEb+Qb8fnR+bdIMQOTwtiN9JuVLAd0r+1dJYpZPPI7g6FxHPcSsAD7y
+	 tO6VuNiRrLmJJ0lFGY9nvFi0iqZ9WvLDUdvzDYNwXnM90GYBz+/OEMegEuQQXQHDI4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="CG/W1RY4";
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=QpGrHyCr;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F92606A331
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:21:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91F92606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ECDF606A327
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ECDF606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CG/W1RY4
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=QpGrHyCr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796041273;
-	bh=GIVN50/RRkwmvDLMXmYZ1khrzvSAJx+tvzon45Afwu0=;
+	s=mail; t=1796041355;
+	bh=4Vsv1B4BS9U4iK24ZQFcTni5zo50g5aKeitjNZv2tFw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=CG/W1RY4GZOs5HPSt9g0nU/2/E1F302AS6xhYKPhVyZufuzs33rXIILYj2Ynmvk0e
-	 uEA1XURGqUqRFR6zra96V12kcpYbrP3jwhJeS6O6reMRAoZwWqnVVwxgTWo9sPpCb0
-	 VC+7a7YLGr+Nfj2nWbcQFZksi3rlW8Okyqp6W02A0XRMxFI5ZzbACCziiMQNK9mhFF
-	 IlUznViaA9Rl+sRgXjGcUk3ft3h1jarCXjP623pATzAOErSPohRhJ601CFlPUstsF3
-	 UBLOtRj2EGrJyb7AOhjNlMFgZ+sVO3p6TqpgZQ0yte4/Us9yeWTExM0K7E8dLl1mWU
-	 wLykrZx001IWg==
+	b=QpGrHyCr8tNbvHQ+ukfVg2VcievkHN2iPlqZpnOvUVeyw7I/0P3kdcybZdeVMWmkE
+	 k/aqfA8t4q3FwoCwkGZ2qok6lrmM4bJLMabcMm4RikAmWS9CYEl1RLGfHrU5c/BxeC
+	 fBNhaLSoObE3fIlA6F/4tUPka4GsgPmXnabetqHPDb8ruGY+IyjLHsOJl4gH1I8Se3
+	 0BXPTPxzbSr/fGnL0bhYtukch5VEhaxfW5oIcg2xNBHNV+0GZ7AFJnBh2PgWTKJfR9
+	 zLPvbmp6cQVjKLNcv/DYGAWu+upurezNGWaQ5O/e+Vr/H/4GdTb6nJ/wBtUVrDnaP+
+	 LIBRvo6AGQFyA==
 Received: from [100.64.0.241] (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 74EAC17E0648;
-	Mon, 30 Nov 2026 13:21:13 +0100 (CET)
-Message-ID: <b2e18939-e254-4fe1-a81d-fcbf583fb0b3@collabora.com>
-Date: Mon, 30 Nov 2026 14:21:12 +0200
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 6C17017E0648;
+	Mon, 30 Nov 2026 13:22:35 +0100 (CET)
+Message-ID: <0087246f-3875-4a7f-a44d-1066879230bd@collabora.com>
+Date: Mon, 30 Nov 2026 14:22:35 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,8 +62,8 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 13/14] net: phy: as21xxx: Fix speed and duplex
- reporting
+Subject: Re: [PATCH net 14/14] net: phy: as21xxx: Release reset before reading
+ ID in match
 To: Andrew Lunn <andrew@lunn.ch>
 Cc: Christian Marangi <ansuelsmth@gmail.com>,
  Heiner Kallweit <hkallweit1@gmail.com>, Russell King
@@ -71,42 +71,31 @@ Cc: Christian Marangi <ansuelsmth@gmail.com>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>, kernel@collabora.com, netdev@vger.kernel.org
 References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
- <20261130-as21xxx-fixes-v1-13-1bd2eae6ccbc@collabora.com>
- <285d83ae-7c91-44c4-a37c-7c4201c11211@lunn.ch>
+ <20261130-as21xxx-fixes-v1-14-1bd2eae6ccbc@collabora.com>
+ <544910f4-6f2c-4677-b9a9-045859ec1049@lunn.ch>
 Content-Language: en-US
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <285d83ae-7c91-44c4-a37c-7c4201c11211@lunn.ch>
+In-Reply-To: <544910f4-6f2c-4677-b9a9-045859ec1049@lunn.ch>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 5:50 AM, Andrew Lunn wrote:
-> On Mon, Nov 30, 2026 at 02:55:20AM +0200, Cristian Ciocaltea wrote:
->> With autoneg enabled, as21xxx_read_status() derives the result purely in
->> software via phy_resolve_aneg_linkmode().  That does not work reliably
->> here: the advertisement is driven by the firmware over IPC, which
->> ignores the Clause 45 AN registers phylib writes except for the maximum
->> speed, and arbitrary subsets of speeds are not supported.
+On 11/30/26 5:53 AM, Andrew Lunn wrote:
+> On Mon, Nov 30, 2026 at 02:55:21AM +0200, Cristian Ciocaltea wrote:
+>> The Aeonsemi PHYs report a generic PHY ID until their firmware is
+>> loaded, so the driver reads the ID from the hardware while matching
+>> instead of relying on the ID cached at bus scan time.
+>>
+>> The PHY only reports a valid ID while out of reset, which is not
+>> guaranteed.  phy_remove() asserts the reset and phy_probe() deasserts
+>> it, but probing only happens once a driver has matched.  Rebinding the
+>> driver, for instance by reloading the module, therefore reads the ID of
+>> a PHY held in reset.  This fails to match, leaving the PHY in reset with
+>> no driver bound, which cannot be recovered without a power cycle.
 > 
-> So the firmware is totally FUBAR?
-> 
-> So autoneg does not work, other than for a single link mode? This
-> suggests you are setting phydev->supported wrongly. It should have a
-> single link mode in it, the top speed the PHY supports.
-> 
-> phylib should then do the correct thing, it will only let the user
-> select that one link mode for advertisement.
+> We don't do fun and games like this. We just require the compatible in
+> DT contains the ID, if the ID cannot be reliably read from the device.
 
-As previously discussed, the root cause of all this unexpected behavior is the
-firmware limitation: it cannot handle arbitrary subsets of speeds and always
-advertises the full range, from the minimum supported speed up to the top one
-(the only limit that can be enforced).
-
-aeon$ ethtool -s eth1 autoneg on advertise 0x800000000000   # 2.5G
-
-peer$ ethtool enp0s13f0u1
-	Link partner advertised link modes:  100baseT/Full
-	                                     1000baseT/Full
-	                                     2500baseT/Full
+Ack, will drop this patch.
 
 Thanks,
 Cristian
