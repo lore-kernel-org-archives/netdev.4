@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039602;
-	b=dWzDvMktQPmMAq4ZghStuYrsQ0048R8eIDpUKML375Hznz5nn/0cgPX317SaeuIDz9VE
-	 /nFm0a6cSb8Dh19HjSoXi8mbo6tRHjfdLMSNClbjjkwYe7kqtNQFRyjcKKUSj8pcLbv6h
-	 +rRTrlyyp4oRiKYvLjSXL4931T7Y64mwro6xxRkUTx//bwP+L4lfBq2oUlgGj/xyHCiJW
-	 qsw3FUG+WoAXCQv1Mlpcs5Lc1mHXzSgdD0zYTMNyYhtiBynGAPLgU+0axAUCLDdYKIwvQ
-	 D7/8oY8Gc0HhvRgsgc7xlQOYTs+36hgTqqvs/BAfdN+QcNkuJvSv/ktlEgfadsKZlRw==
+	t=1796039637;
+	b=BWdBM2CbFYSeNWUgb+b0gRflcawow6iapr7B2tP6ye6qs8rTCBVpBnrOb+zOaF2w6bdv
+	 vILyGlJwu2Wpr2KWj68gm5j7FKPy4qQKYH5zuc/lmQrkfJ38Ru2SLgwLpUmEK0cHXQNMJ
+	 or/z0Sv/QINRqOEJQG6uWd5+ogA53g8laVJB6T0uzHLZDJUfxttMDhtAbr22LE3mZsAVB
+	 YIfPLeC7ee4pJbtW1fTnveuj8VGQ3AaY/lUnYTQ13FyNvFFFlNo+vr+lPDgHTDmZ/VYEy
+	 C65bCYDkr0NQEI4OaJK4Gaag7+NyQhEmBx/wU0x0l1k1SyHp8Ugmfr3ZvcAzUx4O54Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039602;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DgCO2rf02KlY6brG2KxHtVYxb+cRAQExAUTnzSmVsCs=;
-	b=wopDOtW8AF1eU460q1lervFyooqzXIINYnKDVxRM4lHHFr47k2ronWuSVH894H5EjqkB
-	 iRKXQ2neET+j6dI/I2bxORHfA1ENbVxSQTUu5ag7kVuoBE7KonsFiez4gnKWquszF3k1I
-	 Hc0w1QtwyhBmuxTRdt88i//TgYr01nmDS2R9kZuu3RTiLXj1h7Ty3NtfUUWvVB27tYWKd
-	 eJNPQZwLGZr43s82r05GqP/UnqXn29lS0k/5x0YAcpXI4/K1k24OyvTHEhVLBKP7xgEwE
-	 99B3bkcQRxFsbALfQ001XNvv85oBs+NXsJrAPZlJmIfDYlg/VtkF9Uzd3FZU7vfzTKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039637;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ukTFnsPuZPYCE3kP850wvpFrODli1sJeZh7bRjU6bWg=;
+	b=Jv6uMqqE7nAajAFQnD/NbRie99U4xtQvpz4vxyAlWRWRwdYvFeob2eOuvvaC+NSCwYfy
+	 6FwxMpRe9V4dPjVQMT7mvu3Vf1i03p/b/6A2hhMytRTh3tMYpj087Mau1lya0BrmBLAjA
+	 iLpOftIn9A6gJzzdarn3K+LZA9HDIBbuJrtYIElZAjpJ+1nP3EvBhzDZZnNCDw7uL8oFu
+	 5X1y3gP0va6DDOpdYB3rVXm3Aq9DtPuFCcHO/QRQXDvQSZE19SafKHEnPtmiQkCTsOS+w
+	 +WjZw4pkpnLTiLU8QYL8OGFeMy6e6qJ/UVQKtgM9pRTk7fc8HGV92IlKEwwoomIn1lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TeZTL+Nx;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxU8Vnwo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE3E60A261A
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:53:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFE3E60A261A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F0F606A332;
+	Mon, 30 Nov 2026 11:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=TeZTL+Nx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796039600;
-	bh=eJV4nF5GOO16Padn6tPcNLIoXUTmc2qycruSAP6STUk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=TeZTL+Nx83z5WIX1BBOl7gMD4JZU2wgI9wt25zr0fEdP1a+RxdXhLfrALFK/ZV4w/
-	 UCl9wOTRUv8gI0NXwJfqHHmgDDrf3bEmMEXADRSky+QT2rHSPRX0UfVtJYERe1Lj/L
-	 KHMFB8YE5x3LahhiylZLy5Pk863MxUypwYvxpkNzhs9+H365G8PjvY6HESrdJ91pRP
-	 d+Q/7YEnhPbgeYbo0cXsN99e9bIuz2JiTDXQtcAMg/mkgK0+1/Q9wnTC3uvH8ypjqS
-	 yIggy7rEThaMphOJYjUugbk6kuehC9XlBe7TzBLWdUUstle5zr26pBfBwq9EspdsC4
-	 K2X/rMyyGGeWw==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id C59F117E0390;
-	Mon, 30 Nov 2026 12:53:19 +0100 (CET)
-Message-ID: <78142251-19b5-49f5-9ca7-038dd3e70650@collabora.com>
-Date: Mon, 30 Nov 2026 13:53:19 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxU8Vnwo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B08B1F00925;
+	Mon, 30 Nov 2026 11:53:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796039637;
+	bh=ukTFnsPuZPYCE3kP850wvpFrODli1sJeZh7bRjU6bWg=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=bxU8VnwoVUgBVZ9nFNPxhR3UsKso6pk4WycGOBViJtVLFOdf/KeiortoPorcm7Y7V
+	 KhY9Uhw2xbKGPMIRIb5FvGHdaG7w2CMKMxyuiLKxirSEC3dZ02/omUuW0xkpgxlhX6
+	 +VLM3BDWudm2CPGa8awAwXIizVGACqu8t6vDNSs06YNVLOftkk0GIF5wShW51trbAm
+	 bLbBRiMU+OVIbGw/KNg5eD1Zq/P9bw+cWk1H92sB0C5vBnoZhguNYjysBxB1BUzocO
+	 cTmJ3FhYLalVeksuCefI/nRK+O4rxrAeGOG/7DOkhBlmSitAHAFI2SVN/mTcicI2XT
+	 ydq9jEdnu/dPA==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: netdev-bot+sinfo@kernel.org
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Alexander Lobakin
+ <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
+ <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de
+ Bruijn <willemb@google.com>, Andrii Nakryiko <andrii@kernel.org>, Eduard
+ Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
+ bpf@vger.kernel.org, Simon Horman <horms@kernel.org>, Stanislav Fomichev
+ <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu
+ <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa
+ <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai
+ <ihor.solodrai@linux.dev>, Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, Larysa Zaremba
+ <larysa.zaremba@intel.com>, Tushar Vyavahare <tushar.vyavahare@intel.com>,
+ Jason Xing <kerneljasonxing@gmail.com>, Bastien Curutchet
+ <bastien.curutchet@bootlin.com>, Colin Ian King <colin.i.king@gmail.com>,
+ intel-wired-lan@lists.osuosl.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net 0/3] xsk: Keep the shared info of zero-copy buffers
+ in kernel memory
+In-Reply-To: <179578945993.3294.13218544631013207467@kernel.org>
+References: <20261127142131.3527737-1-bjorn@kernel.org>
+ <179578945993.3294.13218544631013207467@kernel.org>
+Date: Mon, 30 Nov 2026 12:53:53 +0100
+Message-ID: <87mrqq1qni.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,60 +77,24 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 11/14] net: phy: as21xxx: Read 10/100/1000 link modes
- from C22 advertisement
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, kernel@collabora.com, netdev@vger.kernel.org
-References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
- <20261130-as21xxx-fixes-v1-11-1bd2eae6ccbc@collabora.com>
- <91684d78-c827-42e4-9563-c3ce1dcfe6be@lunn.ch>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <91684d78-c827-42e4-9563-c3ce1dcfe6be@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 11/30/26 5:34 AM, Andrew Lunn wrote:
-> On Mon, Nov 30, 2026 at 02:55:18AM +0200, Cristian Ciocaltea wrote:
->> The Clause 45 ability registers hold a single bit for 10BASE-T and one
->> for 100BASE-TX, so genphy_c45_pma_read_abilities() derives both the full
->> and half duplex link modes from each of them, even on PHYs that support
->> neither 10BASE-T nor half duplex.
->>
->> Read the 2.5G, 5G and 10G abilities from the Clause 45 registers as
->> before, then take the 10M, 100M and 1G link modes from the Clause 22
->> ADVERTISE and CTRL1000 registers mapped in the AN MMD.  The firmware
->> does not update the C22 BMSR/ESTATUS ability bits, but its default
->> advertisement reflects the modes the PHY actually supports.  If the
->> advertisement reads back empty, keep the Clause 45 derived modes.
-> 
-> This is funky, i'm not sure this is a safe assumption to make.
-> 
-> Is it known what this PHY actually supports? 
-> 
-> I think it would be better to just accept the firmware is broken and
-> hard code the 10/100/1G link modes after calling
-> genphy_c45_pma_read_abilities().
+netdev-bot+sinfo@kernel.org writes:
 
-Yeah, the firmware is definitely broken.  This is what ethtool currently shows
-for both PHY generations:
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-    Supported link modes:   10baseT/Half 10baseT/Full
-                            100baseT/Half 100baseT/Full
-                            1000baseT/Half 1000baseT/Full
-                            10000baseT/Full
-                            2500baseT/Full
-                            5000baseT/Full
+It was not triggered. Sashiko found it in its review of another series
+of mine. None of my hosts receives multi-buffer packets in zero copy,
+which is what i40e, ice and idpf do, so I have no reproducer. v2 says
+this in each commit message.
 
-However, my understanding is that Gen1 doesn't actually support 10baseT, only
-Gen2 does, while 100baseT/Half is never advertised by the firmware. I can go
-with the hard-coded approach, as there doesn't seem to be a better or more
-reliable way to get this information from the hardware.
 
-Thanks,
-Cristian
+Bj=C3=B6rn
