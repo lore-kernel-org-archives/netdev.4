@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010631;
-	b=gxksVkpN7EpQuryEpyEZ0AVaqr4t+04VgoOvodV6hJCi5Fghnf+eiMIXQBhRCD8GXdLY
-	 UNRNK1pwyYfxgb3WWL5coVNktH/CFaKZ+Dd6bzWI4URwcUwsSqWb8EGxT5Umpn2cwdsOx
-	 uBY7G7CJHBDIQoM+NktozU2gNMlZ+mC/FCr55cop3FmcLWrB2w1jRoOYku58NOpb5Rco8
-	 7d53Sah1V5N8+bLh6/fIt+4sW/y3iKzIi4NPnZ03T9J2xuchx1glEN+lMu3wP876lSjN1
-	 DBE5oaW8AyeswTuLkbuZuWuV6x4N4pbDyiXZFPfekoXDrzMS/QPMYsKryaoSFa2/qxA==
+	t=1796010632;
+	b=FDeLugLFw1N5CL8rB0PpSNXPM2fC4GSKrYcVnJyyBBSHYwZLMQIwxAN1RsIrR9yLVJGE
+	 njR5pqFJVg8XKr7eofZNl15Kx6UR+kSQjW9ty6mZLBJxUFAjprFDXmJE/vI5Ffc7pq3QO
+	 R7m0wbhqEhjyOlBGjuWpO0O9FlK7uFR4caX5MF6hnov6AjSy+dvDvEhqHFvLyaLP+J7MM
+	 CO+LEupIOei3HHw1jCK6VxDmmEsFBSpFO33q11RJY6xKZNQ282VkAe04NsxcmuJivzQ8V
+	 eHgoAO8cpzR9PtB3V3LdMp0T6DsB4h5VKmn2jmK1QIPSVgdS8eMQhwoVBSqTq+CLHtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010632;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=5d6d3FF9cX7CK9gfrr18ys502al+H3ff5RYGiwlAeBU=;
-	b=NeShRNoNjXtbU5sm4/cotObs2EynzDNPvZpJFBoafNlXYpeNZC+G4jdOiMuzPwWT63ge
-	 o2si1RY/VYdeAD/+nUtRmA3fvuMpuQ3fqbYi0gKrwfESW2c5+E17Hg7bwNdspyosy9FTB
-	 gvX5MYfGyhculTFAMVgRDUA5sWpxiMw3TY661LO4rMUBteh8M499BoGbkQhcwjPsjOsk6
-	 6Tu2Js4sZt+Yi3QDHquur2BRggsAE9aNedEBdeQvwToj9NnbpYveYyflggOifH1x8OFvf
-	 TIZhqRpuClVoKK4tI30eiH0u4zCZs/08TIhMu50ScxmVafFMw6FWicL4XqTHqtvMyqg==
+	bh=YRT6JwYXTmnF4vOEcVQDh4BMUne4mgpJsLa6Xla3pBA=;
+	b=FEIvZxr915Nja3vkSZXFGTg6hTP55IEd6faXSW1offbfCEkvOC/UBqlyoqDzWypXASPk
+	 7h/hop6+wd65XKZpz1jk4cm1KggxIy9Gx8LAkHPsbL5LGmGbqgylYJdwqQRJwvZ4RZe+l
+	 VlZUl7pLexDcyLR15pJ2ecvnI8wGQDREhRwN0po9z4zy+rskwtAgTw0N9rXi8SLNmWI5L
+	 irFDvphRvXOgK8Uuhluc3+N6fpZkQL6abbVb/sNxaG0RVv5PIns15YvaR5LK3GZgLpcJ4
+	 NOEU33HKHc0DN8nq3KSyOcglNNk6HwCxk+IPhsicLvObcgJY7RsR2w5JQXG4CpIHrWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSsRpPQA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcvzBORo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E620B606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65392606A335;
+	Mon, 30 Nov 2026 03:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSsRpPQA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5FDF1F000C1;
-	Mon, 30 Nov 2026 03:50:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcvzBORo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EFB11F0092C;
+	Mon, 30 Nov 2026 03:50:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010630;
-	bh=5d6d3FF9cX7CK9gfrr18ys502al+H3ff5RYGiwlAeBU=;
+	s=k20260515; t=1796010632;
+	bh=YRT6JwYXTmnF4vOEcVQDh4BMUne4mgpJsLa6Xla3pBA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=iSsRpPQAhVCrfJtekOYyHX3fmoytx5ld8P+hYSfk7HYEA/DXVfXtaYrh4DEYhuAHj
-	 A6MWxM1PmFcvE0nBG0XMT3yzTLfuancY9csrLU+M1sa5XoC78tL3oEebsg6vzAvJOS
-	 Ghd7rQptoYQjMkUxRqbFxdioUpoaOIBi5JywsXyNI1PExt6dwOjMDElWJwM1pSGm9c
-	 mF4THV+lOR7l2oWh3VS1VxuVidf+sGe5qx/35/BGqLGRfI9a5TG6SunQl4xJZIwsSZ
-	 I+Vpo7pDLBtaj9/zLfyuqPByoJIit/P8TgxgUgL7qy2XCWwCIsa6QS66zXh9HWOj10
-	 1pNOiYsrK9RVg==
+	b=BcvzBORoq37AkvfTKmx/NfEFgfaiMWJBHC5GmzvMjt20yKzYoKKEv6xhBlWviIIeB
+	 l5mv82n1djTsjeM7dS31tA70AoKmhe6ptbDHqZEUGV9OfMiLgbk6BJj9wxiVku4xeP
+	 uD5inJ+MrxDBzSz1K8rKKnUCr24GiSCrcXrQJKExHeRqLjbvyzIZjt3OfQPKHmcNke
+	 Y5Tmr5W11uR9E6arjPfcAaTbDzq7leXv+LnAa8m6XUNWikelps0Kuz6apKj1k7sxkS
+	 aTwoTRmo5yuzIxHTGdqZln0QmjvizaRQypshF3lVTfFwIeFlDvOmSTEGH8QriD8cT7
+	 aih1gKhKo4ecw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE868392EA7F;
-	Mon, 30 Nov 2026 03:50:30 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346CF392EA7F;
+	Mon, 30 Nov 2026 03:50:32 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,48 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] tg3: Add support for boards integrated with
- security SoCs
+Subject: Re: [PATCH net-next v7 0/4] net: mdio: Clause 45 support for
+ mdio-bcm-unimac
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179601062924.3033121.227471691361902449.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:29 +0000
-References: <20261123035721.1207175-1-pavan.chebbi@broadcom.com>
-In-Reply-To: <20261123035721.1207175-1-pavan.chebbi@broadcom.com>
-To: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Cc: michael.chan@broadcom.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- andrew.gospodarek@broadcom.com, davem@davemloft.net, edumazet@kernel.org,
- netdev@vger.kernel.org, pabeni@redhat.com
+ <179601063074.3033121.8819840161664322981.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 03:50:30 +0000
+References: <20261124185820.3954716-1-florian.fainelli@broadcom.com>
+In-Reply-To: <20261124185820.3954716-1-florian.fainelli@broadcom.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: netdev@vger.kernel.org, opendmb@gmail.com, nb@tipi-net.de,
+ bcm-kernel-feedback-list@broadcom.com, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, linux-kernel@vger.kernel.org,
+ kudzo51@gmail.com
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 23 Nov 2026 09:27:21 +0530 you wrote:
-> Add support for Broadcom NetXtreme NX1 network interface controllers
-> integrated with security SoCs. This enables proper driver recognition
-> and initialization for these hardware Root of Trust enabled network
-> adapters.
+On Tue, 24 Nov 2026 10:58:16 -0800 you wrote:
+> This patch series adds support for Clause 45 MDIO operations within the
+> mdio-bcm-unimac driver. The series breaks things up in this way:
 > 
-> The boards are identified by their PCI subsystem IDs. Add the new
-> subsystem device IDs and a helper that matches them.
+> - make the C45 bus scan done by the MDIO core carry on when nothing
+>   answers at an address, as the C22 scan already does
+> - scope the existing defines to make it clear what is C22 vs. C45
+>   specific
+> - rework the polling completion loop to be a tighter loop
+> - add support for clause 45 operations
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2] tg3: Add support for boards integrated with security SoCs
-    https://git.kernel.org/netdev/net-next/c/c2ee2de40f51
+  - [net-next,v7,1/4] net: phy: Map C45 probe read errors to -ENODEV during bus scan
+    https://git.kernel.org/netdev/net-next/c/f333eb1ccd33
+  - [net-next,v7,2/4] net: mdio: mdio-bcm-unimac: Define MDIO_OP_SHIFT
+    https://git.kernel.org/netdev/net-next/c/b2543f9172f7
+  - [net-next,v7,3/4] net: mdio: mdio-bcm-unimac: Poll for completion at 1us granularity
+    https://git.kernel.org/netdev/net-next/c/583ab4717d9b
+  - [net-next,v7,4/4] net: mdio: mdio-bcm-unimac: Add Clause 45 support
+    https://git.kernel.org/netdev/net-next/c/c4c3f8251bb9
 
 You are awesome, thank you!
 -- 
