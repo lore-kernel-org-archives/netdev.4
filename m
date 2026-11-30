@@ -1,41 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027236;
-	b=w+Agpc0U+ooXCjyAc1XyOxIV7o8UCvG6jK3rC1LKHSUQA+ZXZ/wY9RN+hifB7PPRIhZb
-	 viQduwjQSIoWG0drJ3XhEWobxz5Y7a6CU1KQGJEvKTDKPm9rewg8XlW6wIvd1Z3WP/WWR
-	 zwlpHvXw7KTkh6Bep4Gvu8G2mNneDTc5ckPdC3WjplOXxlPG59B670UNcahPdxHKNS26H
-	 hyIhz8+uwHDeB88g9KlmtniVKW3kNKKipADeoZATi2/MItid74i921DVGOED8xrEeHUpu
-	 jSmNHgljYIhRdgtRmrnS8RuYemvQaICr+/mAl1t0SQcdIAPbC7X/kaifEQ4jXJv5H1g==
+	t=1796027245;
+	b=P7o288jw5nUPf3nR3l3cTVIRgemr5qFfS8nAys4IBjcRRaZuv3v2W4gmeCRrrhHr+b2E
+	 Ha4/mSeMc/vRBhlVCP0CJyVUUS82StjQOnC8aN7z/OC7BsKrhlC7HRXKPS9hvncS3ieEO
+	 QeSUexRs6DtCK2btMylHvxbPxwH1s3t5SVAnLa2hPkki+7x6V1FpYY0VYo82Vv3bknuuN
+	 Mx0L8ygOV5Jh5UhN3QWfX8o782MRzH7fEpIYBVzBg1bg54m4Zsh78GRENH12uZJM7xsBR
+	 inNsyNFErC1pNhxdD7dK95wmPln/5mgxD7YBe/Ijz9xlhr8nE/U9K8dJo1uXeyb5O2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027236;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ITBQId6nWJDryXmXSx9S1aDMDjIcupiaOCQsP6FXM+8=;
-	b=D9Xh1fYi5g0KDSxth0Cgd9MabC/YysRwUQEB7iC8NvhZhY2XQyWVS5plPcM4bFdbFSEE
-	 ZYM9ohoYbp3JZ+7vWEmlQ1QT/io0MkyR/ASBAvCkZRml403y9gCAaZ/n0AADeZm/acXvZ
-	 3tdBnsXExp1cihHBJJEsjfEaJZGwRKFC73otblu9XaxOvVT32J9WTzhXgebVPQ68BXxrW
-	 tV/Cxth814PLjZJ6W+c5sL4ZLSJN52vtCpuaAW25PHYOYvCBx8BfORNmr1jzeYvD3aQjs
-	 Lo2KgoiJgAcAPV+dB99C299i6dHEdPUFrr4ZHMbApPoQiBaEa8DnXt1Mpgx7FnmdpbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027245;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=9MuFPS701Y4dHHKqKaSOrne4937BCk0oWae5SX3Fmuk=;
+	b=QhwMErzvBjrgbhIsN/m9/pLXNmOVEPacVaPJUF/iCOSzPJRqgu2lNH8e5QMlQYFMjtX4
+	 xxAom+7INA9CP0gg9M//K521mUV3ydK+PbD3m6m8Yx2I5+USS2axBVINNWHgBuuENpjpM
+	 dSQjy0a8sphr/Eha3cFYthvIOyLSYc0Px2+nAhrSxmc3knsCKz+zAEtkrkAP+IQWC8H4q
+	 mucEGxET0kq/aI5zOu1mr1VsNGcj9kPeYejCbzZREDp3DXPbldYBwQqWHSxwGBlBtlMZC
+	 x0jS9GKP9yIXqWt55Ba5yQmOX9dv8gE0TLBVAByR09vxhX3pAdiObNf7Z9aNX9MSL9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.149
-Received: from out28-149.mail.aliyun.com (out28-149.mail.aliyun.com [115.124.28.149])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjhEZtXf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8C3606A32E;
-	Mon, 30 Nov 2026 08:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8C3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08618459|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.012565-0.00141769-0.986017;FP=8969772361308457778|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kD7fEut_1796027225;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kD7fEut_1796027225 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 16:27:09 +0800
-Message-ID: <97b5ea5e-927c-4547-9375-08945d025633@motor-comm.com>
-Date: Mon, 30 Nov 2026 16:27:04 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45EC606A337;
+	Mon, 30 Nov 2026 08:27:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjhEZtXf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 930671F00923;
+	Mon, 30 Nov 2026 08:27:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796027245;
+	bh=9MuFPS701Y4dHHKqKaSOrne4937BCk0oWae5SX3Fmuk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OjhEZtXfcHS1C+9ip56A+T0V/0D0a7MRO4UDXX1nLmWT5T3uzVVctnm/ao2304/Ww
+	 pcKOboXErZReQk2E9r2CVA02I0+kn6RdTwaIi1vUeEqCN28Hju5DZ0xElNSthoBOqE
+	 0xUgrQeNIxZtOGRdo8kfUm65NvXUhsf9m73hBat8ENLizA67qeNlDPCwzcUxbCrG/g
+	 JJk2DxlqF+WfI7ZxXp8iadvAxzKXJ53IeArQcCd16+Q4+CxVULbfSqhmkDPGnz0Rv9
+	 ub1yCK/Pib+lPWwX1pCNsrnaMhwH4BPYzr39dbDsXfFZnLIyjsk0WnRfrmSmxHtbrD
+	 YThn6EpK+WY5Q==
+From: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
+To: linux-mtd@lists.infradead.org
+Cc: fuse-devel@lists.linux.dev,
+	netdev@vger.kernel.org,
+	horms@kernel.org,
+	pabeni@redhat.com,
+	kuba@kernel.org,
+	edumazet@google.com,
+	davem@davemloft.net,
+	miklos@szeredi.hu,
+	vigneshr@ti.com,
+	miquel.raynal@bootlin.com,
+	david.oberhollenzer@sigma-star.at,
+	upstream+linux@sigma-star.at,
+	Richard Weinberger <richard@nod.at>
+Subject: [PATCH 08/10] mtd: Allow passing a custom mtdparts string to the cmdline parser
+Date: Mon, 30 Nov 2026 09:26:31 +0100
+Message-ID: <20261130082634.2750846-9-rw@kernel.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130082634.2750846-1-rw@kernel.org>
+References: <20261130082634.2750846-1-rw@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -45,76 +69,207 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v28 2/3] net: phy: Add support for Template
- Control register for PMA
-To: Paolo Abeni <pabeni@redhat.com>, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, andrew@lunn.ch,
- hkallweit1@gmail.com, linux@armlinux.org.uk, Frank.Sae@motor-comm.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Cc: ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
- jianmin.wang@motor-comm.com
-References: <20261104060636.3901918-1-kyle.switch@motor-comm.com>
- <20261104060636.3901918-3-kyle.switch@motor-comm.com>
- <c14fb8f4-82b5-4aac-8c64-a2dadb210e9a@redhat.com>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <c14fb8f4-82b5-4aac-8c64-a2dadb210e9a@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+From: Richard Weinberger <richard@nod.at>
 
-On 11/10/26 23:00, Paolo Abeni wrote:
-> On 11/4/26 07:06, Kyle Switch wrote:
->> diff --git a/include/uapi/linux/mdio.h b/include/uapi/linux/mdio.h
->> index 06f4bc3c20c7..353ca13c64fc 100644
->> --- a/include/uapi/linux/mdio.h
->> +++ b/include/uapi/linux/mdio.h
->> @@ -63,6 +63,7 @@
->>   /* Media-dependent registers. */
->>   #define MDIO_PMA_10GBT_SWAPPOL    130    /* 10GBASE-T pair swap & 
->> polarity */
->>   #define MDIO_PMA_10GBT_TXPWR    131    /* 10GBASE-T TX power 
->> control */
->> +#define MDIO_PMA_10GBT_TESTMODE 132 /* Test mode control */
->>   #define MDIO_PMA_10GBT_SNR    133    /* 10GBASE-T SNR margin, lane A.
->>                        * Lanes B-D are numbered 134-136. */
->>   #define MDIO_PMA_10GBR_FSRT_CSR    147    /* 10GBASE-R fast retrain 
->> status and control */
->> @@ -320,6 +321,17 @@
->>   /* PMA 10GBASE-R Fast Retrain status and control register. */
->>   #define MDIO_PMA_10GBR_FSRT_ENABLE    0x0001    /* Fast retrain 
->> enable */
->>   +/* PMA 10GBASE-T Template Test Mode Register*/
->> +#define MDIO_PMA_10GBT_TESTMODE_MASK GENMASK(15, 13) /* Template 
->> test mode */
->
-> IDK if this has possibly been discussed in previous revisions,
-> but uAPI should not use GENMASK(). The plain hex should be preferable.
->
-> /P> +#define MDIO_PMA_10GBT_TESTMODE_NORMAL 0x0 /* Template Normal */
->> +#define MDIO_PMA_10GBT_TESTMODE_1 0x1 /* Template TestMode1 */
->> +#define MDIO_PMA_10GBT_TESTMODE_2 0x2 /* Template TestMode2 */
->> +#define MDIO_PMA_10GBT_TESTMODE_3 0x3 /* Template TestMode3 */
->> +#define MDIO_PMA_10GBT_TESTMODE_4 0x4 /* Template TestMode4 */
->> +#define MDIO_PMA_10GBT_TESTMODE_5 0x5 /* Template TestMode5 */
->> +#define MDIO_PMA_10GBT_TESTMODE_6 0x6 /* Template TestMode6 */
->> +#define MDIO_PMA_10GBT_TESTMODE_7 0x7 /* Template TestMode7 */
->> +
->>   /* PCS 10GBASE-R/-T status register 1. */
->>   #define MDIO_PCS_10GBRT_STAT1_BLKLK    0x0001    /* Block lock 
->> attained */
+The cmdline parser takes the partition definitions from the mtdparts=
+parameter of the kernel command line. For special purpose MTDs like
+MUSE it is useful to pass a custom mtdparts string to the parser. That
+way an MTD simulator in userspace can define the partitions of its MTD.
 
-Another question: I'm going to replace the GENMASK interface in the UAPI 
-file
+Add an mtdparts pointer to struct mtd_part_parser_data. If it is set,
+the parser uses this string and ignores the kernel command line.
 
-with plain hex. Can I still use FIELD_PREP() in the phy_c45 code? From 
-the AI
+What is parsed from a custom string is freed before the parser returns,
+while the definitions from the kernel command line are kept forever. So
+far the partitions handed to the MTD core pointed to names inside these
+definitions. Copy the names into the returned array, such that it does
+not depend on the lifetime of what was parsed.
 
-analysis, it seems this isn't recommended either. Which approach do you 
-recommend?
+Signed-off-by: Richard Weinberger <richard@nod.at>
+---
+ drivers/mtd/parsers/cmdlinepart.c | 99 +++++++++++++++++++++++++------
+ include/linux/mtd/partitions.h    |  2 +
+ 2 files changed, 82 insertions(+), 19 deletions(-)
 
-In fact, this issue was already discussed in the V17 version. Thank you.
+diff --git a/drivers/mtd/parsers/cmdlinepart.c b/drivers/mtd/parsers/cmdlinepart.c
+index 4caf1b3804f2..9848bbea271c 100644
+--- a/drivers/mtd/parsers/cmdlinepart.c
++++ b/drivers/mtd/parsers/cmdlinepart.c
+@@ -56,7 +56,7 @@ struct cmdline_mtd_partition {
+ };
+ 
+ /* mtdpart_setup() parses into here */
+-static struct cmdline_mtd_partition *partitions;
++static struct cmdline_mtd_partition *cmdline_partitions;
+ 
+ /* the command line passed to mtdpart_setup() */
+ static char *mtdparts;
+@@ -209,10 +209,8 @@ static struct mtd_partition * newpart(char *s,
+ /*
+  * Parse the command line.
+  */
+-static int mtdpart_setup_real(char *s)
++static int mtdpart_setup_real(char *s, struct cmdline_mtd_partition **partitions)
+ {
+-	cmdline_parsed = 1;
+-
+ 	for( ; s != NULL; )
+ 	{
+ 		struct cmdline_mtd_partition *this_mtd;
+@@ -292,8 +290,8 @@ static int mtdpart_setup_real(char *s)
+ 		strscpy(this_mtd->mtd_id, mtd_id, mtd_id_len + 1);
+ 
+ 		/* link into chain */
+-		this_mtd->next = partitions;
+-		partitions = this_mtd;
++		this_mtd->next = *partitions;
++		*partitions = this_mtd;
+ 
+ 		pr_debug("mtdid=<%s> num_parts=<%d>\n",
+ 		     this_mtd->mtd_id, this_mtd->num_parts);
+@@ -314,6 +312,62 @@ static int mtdpart_setup_real(char *s)
+ 	return 0;
+ }
+ 
++/*
++ * Free a list built by mtdpart_setup_real(). The partitions of an entry,
++ * their names and the entry itself share one allocation, see newpart().
++ */
++static void free_partitions(struct cmdline_mtd_partition *part)
++{
++	while (part) {
++		struct cmdline_mtd_partition *next = part->next;
++
++		kfree(part->parts);
++		part = next;
++	}
++}
++
++/*
++ * Copy the partitions of an entry and their names into one allocation. The
++ * names of the entry cannot be handed out: for a custom mtdparts string
++ * they are gone when parse_cmdline_partitions() returns.
++ */
++static struct mtd_partition *dup_parts(const struct cmdline_mtd_partition *part)
++{
++	size_t parts_size = sizeof(*part->parts) * part->num_parts;
++	size_t names_size = 0;
++	struct mtd_partition *parts;
++	char *name;
++	int i;
++
++	for (i = 0; i < part->num_parts; i++)
++		names_size += strlen(part->parts[i].name) + 1;
++
++	parts = kmalloc(parts_size + names_size, GFP_KERNEL);
++	if (!parts)
++		return NULL;
++
++	memcpy(parts, part->parts, parts_size);
++	name = (char *)(parts + part->num_parts);
++	for (i = 0; i < part->num_parts; i++) {
++		size_t len = strlen(part->parts[i].name) + 1;
++
++		parts[i].name = memcpy(name, part->parts[i].name, len);
++		name += len;
++	}
++
++	return parts;
++}
++
++/* Parse the kernel command line once, what it defines is kept. */
++static int parse_kernel_cmdline(void)
++{
++	if (cmdline_parsed)
++		return 0;
++
++	cmdline_parsed = 1;
++	return mtdpart_setup_real(cmdline, &cmdline_partitions);
++}
++
+ /*
+  * Main function to be called from the MTD mapping driver/device to
+  * obtain the partitioning information. At this point the command line
+@@ -326,28 +380,34 @@ static int parse_cmdline_partitions(struct mtd_info *master,
+ 				    struct mtd_part_parser_data *data)
+ {
+ 	unsigned long long offset;
+-	int i, err;
++	int i, ret;
+ 	struct cmdline_mtd_partition *part;
++	struct cmdline_mtd_partition *custom_parts = NULL;
+ 	const char *mtd_id = master->name;
+ 
+-	/* parse command line */
+-	if (!cmdline_parsed) {
+-		err = mtdpart_setup_real(cmdline);
+-		if (err)
+-			return err;
++	if (data && data->mtdparts) {
++		/* A string of the caller, the kernel command line is not used. */
++		ret = mtdpart_setup_real(data->mtdparts, &custom_parts);
++		part = custom_parts;
++	} else {
++		ret = parse_kernel_cmdline();
++		part = cmdline_partitions;
+ 	}
++	if (ret)
++		goto out;
+ 
+ 	/*
+ 	 * Search for the partition definition matching master->name.
+ 	 * If master->name is not set, stop at first partition definition.
+ 	 */
+-	for (part = partitions; part; part = part->next) {
++	for (; part; part = part->next) {
+ 		if ((!mtd_id) || (!strcmp(part->mtd_id, mtd_id)))
+ 			break;
+ 	}
+ 
++	ret = 0;
+ 	if (!part)
+-		return 0;
++		goto out;
+ 
+ 	for (i = 0, offset = 0; i < part->num_parts; i++) {
+ 		if (part->parts[i].offset == OFFSET_CONTINUOUS)
+@@ -375,12 +435,13 @@ static int parse_cmdline_partitions(struct mtd_info *master,
+ 		}
+ 	}
+ 
+-	*pparts = kmemdup(part->parts, sizeof(*part->parts) * part->num_parts,
+-			  GFP_KERNEL);
+-	if (!*pparts)
+-		return -ENOMEM;
++	*pparts = dup_parts(part);
++	ret = *pparts ? part->num_parts : -ENOMEM;
+ 
+-	return part->num_parts;
++out:
++	/* What was parsed from the kernel command line is kept. */
++	free_partitions(custom_parts);
++	return ret;
+ }
+ 
+ 
+diff --git a/include/linux/mtd/partitions.h b/include/linux/mtd/partitions.h
+index b74a539ec581..6c8b3399143d 100644
+--- a/include/linux/mtd/partitions.h
++++ b/include/linux/mtd/partitions.h
+@@ -65,9 +65,11 @@ struct device_node;
+ /**
+  * struct mtd_part_parser_data - used to pass data to MTD partition parsers.
+  * @origin: for RedBoot, start address of MTD device
++ * @mtdparts: for cmdline parser, use this string instead of mtdparts= from cmdline
+  */
+ struct mtd_part_parser_data {
+ 	unsigned long origin;
++	char *mtdparts;
+ };
+ 
+ 
+-- 
+2.55.0
 
