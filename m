@@ -1,184 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796027487;
-	b=BgJNHCrde5QndSjYgCw3GhW6n5RyQvFcK+q4bo1gSQpfO0Ud31uuJFVmbw04Gj8z/bjy
-	 2xXzgYFzfl32hN59VA7m3HUDEyEPRhctcIBinSzuPyKM7CfMAJAyPfluI6qQ8RC/o9VcP
-	 DZ1uch/lkHyRqhf5JtPO+jRqVt1TFox8mZ0KSZFa+dq08NBnKuxZmOwyiw/h+mFiA9KnG
-	 N8wehCvSbXhVDdI6DmnAWShdlYX2iBjVUj3xKplsKinQqtQ3yDNNTuS9/Gx75gRUZ3zSh
-	 gBguovUSxGmEnShYsK/8MU9TpLCTwbRVt5tKhlRSywFFi5od14XkbRGHu8p9XQiyDYQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027487;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-dg-rorf:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=P3nsPTY6xN2ZNCq1WvpVJSlH3OuLuSXwTr+1RuOw3Lg=;
-	b=sAD0eqSy+liSbG40zZROym4TYw3KCYKuTyOXpzuBDplYBcRBnWGLzmLo4yxF2vkyGH0y
-	 6DhQqcqC/hP6GU9f2eohN5nKI1wTtEZpiF0AELazzyCDS8fTPwwrQtHCybpyyD0H5ivIz
-	 YngEE5gN6pRoHfeBuqyj5BTiEkWyQfxY6neORfcyg17hol+81ffEkBkW0MPWXZ7uJFZju
-	 CblaZXofkF07LKs7tIXGWdH8Gg2KTGE7b/USKHcnigLUWIOmTa0CEnWfBueoOrqdzB8FE
-	 zoic2/pMa6rxF3UzbgTYCjctoHGfYJLwvJIkn7Mcb3ec8ZWMQrQx20bdC/KHrHkqrCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=airoha.com;
-	spf=pass smtp.mailfrom=airoha.com;
-	dkim=pass header.d=airoha.com header.i=@airoha.com header.a=rsa-sha256 header.s=dk header.b=ZJusADCT;
-	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=o9nMeoQf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796027585;
+	b=QXSe2/9LBB2GHg64wK4cVMrs8APhjifQToFT0R1VqCukHTdJuSKYsgIGwF3BC1L2aEHU
+	 3ZPblPBmnh/MXptkSH3M/y6HoDn2mzvTQjN8Z0MGHea92CQ8F8xMBZGb2VEIMuvE6IYSH
+	 Z8V/5v6cxRedz5jNBc2Uf1yjRcTx5NZS6sACqDn/dsAF/bUIbOYickm/LvcML7qI01kLa
+	 2USOTbXhUgWFW0jMTegI19hEjLnesIWBT8cieARiqfK4ZBVp7+d8U16SubRWS1Y/uYUuZ
+	 yfchvOeZPhbC9tShSn3mkrvOJSY+IDTMxLp7jXJ0NVcBlXJt4+DujM7Je84mPeB1ngQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027585;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sjYbKKnmHTHVtYCd121x6PXO3umgu77684R8POOXG8g=;
+	b=RG5tZ7Z0QPC5x8v64cGkYo6NEtRaiwxn4zHZblObQZG4u3xaLBXkCkQfgp4S4kokAXQ5
+	 tKiNOtiJlJupSSCIspWkRh8nxSqFqmNFLVbTsnYLsXLOvfxGQQVnbeD6fSg6leTf09QTZ
+	 8fALOHeCpibcpM6+CoT2u3yx8sEyIs+MWsF201XjIeAnGYAzI59FAmQOuzQIQ/m+1MrSN
+	 kIHhH/zZtoz0+Fi7UKyj/T5BmyCI7CirD94JILWeluPKzrUL84H9pPBrO1xtj1Imts0S8
+	 ouuvTJMFthGiDLs8Wbe3szibUVHLhQfqEX7jEpJety7Yz8Z8J5MAMKpE+diEB4zemIQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.221
+Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3ACA606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:31:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3ACA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=airoha.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=airoha.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=airoha.com header.i=@airoha.com header.a=rsa-sha256 header.s=dk header.b=ZJusADCT;
-	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=o9nMeoQf
-X-UUID: 6c2bbf8aec9811f1a7aecdb2598be72c-20261130
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=airoha.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=P3nsPTY6xN2ZNCq1WvpVJSlH3OuLuSXwTr+1RuOw3Lg=;
-	b=ZJusADCTzs1WEFkgZNH08Nr/WofcXMzA9J1ywTP6Tu3LStPlIl/yIhpr7GQwVK+/N0pIaVj0pxSNA5aoppAWmOzzi+MoGr62ttloWvB3CtsOQN4ryl5qsaVLko000uCGG2j2L1+FZF9ET7U4oqJQsmSHLoBFnqvMI7rTRptluAM=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:a867bc64-373d-43d4-bb49-4cfc4af40bd3,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:b0318ac,CLOUDID:aefb8831-f289-4656-bb36-27baf4489f11,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|136|836|865|888|898,TC
-	:-5,Content:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:
-	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
-	C:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6c2bbf8aec9811f1a7aecdb2598be72c-20261130
-Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
-	(envelope-from <faliang.wang@airoha.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 634269721; Mon, 30 Nov 2026 16:31:21 +0800
-Received: from mtkmbs10n1.mediatek.inc (172.21.101.34) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 16:31:20 +0800
-Received: from SI4PR04CU001.outbound.protection.outlook.com (172.21.101.237)
- by mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Mon, 30 Nov 2026 16:31:20 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Mt1530wL1P5NHNUEA568h0iPM365vG8zMg/KQ07vT5zDXsZ3EHYdpYEv7KBvkbCRU7SioJ3suXi+P0fjvgFHSkE02j9ArZmpLEbUOUdF/6pXbMAAR5bTaqferYqdABV4x1JJyZh1q+Tvo57T+IF1ntw/1ALTIU+V0FlCV3yDb07VzEYZhc1cTfn9KCDB29PDnWNLFeoRNsp7HeDAYItj2//MQJ/RhpB0ITZNDHsg3NWYuRxYcpTU3uq5mviZIZbLqn5juiquFjCz1EMobY1MiA3n6gd/2//D92+XfWyxu5Tapfo7oRi2xHdRMIAkCA/Ch3TMT/75ysAVTavwX2Xjbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=P3nsPTY6xN2ZNCq1WvpVJSlH3OuLuSXwTr+1RuOw3Lg=;
- b=yJpRHvsjY06X8ZwEAAV45O31hpDZf6qdFo8dL2qcw6hoSh2zFQQfekNBZmJDbaZr0zGUPgV/1SpzoT8+yJMmA8Jh8F/7H+nb7DpOfQJ0v3ZYWHf5xnlgA2BsY+Smjdtkz9SlEVYIv6OL9hHNu/tmfXGmJhSwvFqsof4f+WksqExxpf286tS8bxa8NuCi1X1QrypoF8a1kae9MUaCRWVEl6kH1hRaY84PlpIAdHSa9G5xzGTZswMAPZxgO9MwL3XG9yTZWaMrsqTAkZ1+45sER9xGUZWVOKYHYDF/XLgUT8Sv7SDPscdeIQZbJuYE32B8JbWVJE41h5pA5kQ3VWtw6w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=airoha.com; dmarc=pass action=none header.from=airoha.com;
- dkim=pass header.d=airoha.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=P3nsPTY6xN2ZNCq1WvpVJSlH3OuLuSXwTr+1RuOw3Lg=;
- b=o9nMeoQf3Pg31mKiIutpoDdZa10LxqUZ549NLum+tIJDQ2UwuU745LiDTQ9H8u7acOD+7u+oPLnIWWOg4CubpXUvE1CLcofnUgZXg+7AwlMg5cVTIPo2TPF3SVxHenDHIFo6HgFyFeujpk+CEa9obZ5Izm+ipUnQk5fynFGHzwI=
-Received: from JH0PR03MB9056.apcprd03.prod.outlook.com (2603:1096:990:89::9)
- by OSQPR03MB8483.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 30 Nov
- 2026 08:31:17 +0000
-Received: from JH0PR03MB9056.apcprd03.prod.outlook.com
- ([fe80::aa6:192b:c837:51fa]) by JH0PR03MB9056.apcprd03.prod.outlook.com
- ([fe80::aa6:192b:c837:51fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 08:31:17 +0000
-From: =?gb2312?B?RmFsaWFuZyBXYW5nICjN9beowcEp?= <Faliang.Wang@airoha.com>
-To: Lorenzo Bianconi <lorenzo@kernel.org>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "andrew+netdev@lunn.ch"
-	<andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@kernel.org" <edumazet@kernel.org>, "kuba@kernel.org"
-	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>
-Subject: RE: [PATCH net 1/2] net: airoha: fix NPU mailbox notification
- ordering
-Thread-Topic: [PATCH net 1/2] net: airoha: fix NPU mailbox notification
- ordering
-Thread-Index: AQHdgHypBnvETHSnO0WOnH47jIQrsbdGSFaAgAAAlUA=
-Date: Mon, 30 Nov 2026 08:31:17 +0000
-Message-ID: <JH0PR03MB9056D8921AC85178CB0AC49CF24E2@JH0PR03MB9056.apcprd03.prod.outlook.com>
-References: <20261130034106.869059-1-faliang.wang@airoha.com>
- <20261130034106.869059-2-faliang.wang@airoha.com>
- <aw0zeAQz3H1rv0eH@lore-desk>
-In-Reply-To: <aw0zeAQz3H1rv0eH@lore-desk>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-dg-rorf: true
-x-ms-traffictypediagnostic: JH0PR03MB9056:EE_|OSQPR03MB8483:EE_
-x-ms-publictraffictype: Email
-client-request-id: 5a717502-705e-48b2-86bc-1baa45e61cd6
-request-id: 2f82e1d1-3e98-412a-9019-08df4ebc4d8d
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|366016|376014|4143699003|261009223027099003|22082099003|18002099003|10067099003|56012099006|11063799006|261102123227099003|261026121527099003|261026140227099003|261021135927099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003;
-x-microsoft-antispam-message-info: Ig0QfyNwODyL5WDVFkk51qbY3OtDnim4/P0l8MvDVt65CidAs1sgTVnXrHusKbpjSharaOxm4IG9CMj5GJeN82Rt3DHPFqBxd9/m5ZSDhKRkUalUQER2JgiHyMyEY/IuUwJtbu3dIUVMbRMc00GwMERtyRnlW1xPzixEJUrRghn2RYC5sAvxv/1tJOYLxfe2xtzKFqTJCuzPoMW1Tj3WfQ1pmBvZOmklRcqbv6lA1ebjrobtE1pNIVuDsSWl9EKop9OsFPVLzdZbYrWPREZTCLJBMYJ15EJybeCJdZvKDa/RLigo26Q/kbbBlWnaVY2y0ViiKTxXj67h9zSi/Ki3c7S/UgOHjBJyecLtsDuIjER2U0Wfqdu5HweTwQUWnku47hAig4AJRBn1C4FB8+wAhQglLsE068XYK9P4LBc7HmjboM8SH1yB4OvIKzHR2K+Irp5SqfLMSnWP0ZgZIg9Rb+Uv70YSBeh7lmDYWc9ubFN+Z4I8UmaK/5pa62FaXFTaIoHPdUHuYTvuNYUyL9rDxBYiO6zDxa6M6sKLW5Ev/EtDRXIq1fSSGn+YH7Ds/lfdERVqkILvrNkz2/bGYh186B9Zu4V9i5vUIued+zhAi/eMUjXxqdiz8LZTnEJ37gJESzIRXLBhX8ULefZ9whhwX/0YnaF/DwBoPe2EfolcKwo=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(11063799006)(261102123227099003)(261026121527099003)(261026140227099003)(261021135927099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?gb2312?B?ckxLYlRwckZmcWlGS1NUN3FDQUJsLy9pYy9jamVqRElIS094TkJxZUgyRkNm?=
- =?gb2312?B?YnNtWkNGM0NQazloOCtFOHdCd0owcjc2L0NiZU10dmhxbkMxc1hSOGFsRW5M?=
- =?gb2312?B?ZXFvb2dLMW5yTTBSVm5qWHU1UDhHbCtYbC8razVoTmNVV3VYTGhrZjlaYXJ1?=
- =?gb2312?B?V1ZqYVI3VGdWbFV0RXMzYXdBSWx4VDdSVkNsb0RCVW9UVTdZRVZzNEVZTTl2?=
- =?gb2312?B?T2pBWVJ3SWM2NXVtUzVEZ3RTY2R6MGl4Q1Y2RkRrVjNmTU1YbjhYaEhFSFZ0?=
- =?gb2312?B?N040TkZaK01QL2J6REZNZ3kwZUZYTjBDbEtKaldDMTMvYitySmszNXpzWUhz?=
- =?gb2312?B?M014a0d6UVVBSzFpek5HMGtGei9rWjJOM2ZtVDV5emNEVHdheTRadnVXWWY0?=
- =?gb2312?B?b2FRUVpGOStsaFVYUmZMVHV2bUtIeUlTQjVROER2VDhxaXVmYTYzejN2clRa?=
- =?gb2312?B?emRna1JiWW9KU2VLTEtKRXhGazh6V3A0UlRlL0xwWmt5Nm9kanJ1LzJHM2tY?=
- =?gb2312?B?QUtkN2xSSkJDM1dmbHRBQjhoVGJRWjk0cDd2MFZod1hxME1FNi93Zyt4cUlN?=
- =?gb2312?B?aW4zY3FrMU1MVG02S3JNVjFBMFhYUHdublJmeHR5YnpXakNhRWdQU3FabUtW?=
- =?gb2312?B?eXF5MC9KeWtFWnNmd3hNak5kdlEzTllONFF6c2VQOW84QmVhcmRvQWRjbGlt?=
- =?gb2312?B?eGExUmcrUmhTMnBiUnp3VlY5NmZMSDU4WHJpYndXTjhTTXh6QUxxV0pFWXJE?=
- =?gb2312?B?bEUzRUxJMDBDeGNJbzNlZXVxYmpUeFlVMmI0VDc3UWFiRHlvb0xCN0FwaWxI?=
- =?gb2312?B?VnhIcllBWkhDZ25Lald6a0h2UUF6WXZ1S054Ukh0enlEQjBaNWlGT1E5V0Er?=
- =?gb2312?B?QUVqbFhRNXZaMTBVekYxbFZmZ0xYczBWbUs1R3YzNkd4RElNdThMODFhd2RB?=
- =?gb2312?B?YllJVGdKUGlRL1NONmpkS3NNeDF0aDNma1JqbFRlS0hOVFNMcTZhbjhXdzVn?=
- =?gb2312?B?b2xIWlBDckxucHlDa3Z6VVJ3QWdTZEhIUzJJVjE0T2pWbFdNViszTzhTODVo?=
- =?gb2312?B?RndBNjQyc092OGhOcndGNkZMb0VIc0N0SWJWdWR2ZUluOEpiOExwWFZiRlYx?=
- =?gb2312?B?cWNtTlk5RnVERURtZzdHZVhuU1lLQkV6OFY0OHExTzVyZEJGa1g4WG9HWGtj?=
- =?gb2312?B?ZGZQL3hHYi9zU01COElJZjFQOEtlQmhudDNNSWcxandPSEdhb25uT1kyWGlT?=
- =?gb2312?B?ekFIZ3ZZUHVTU3NrYjYrQ3dyUjFsdS91dGowTjhRbVRDbFVIMUVuM3UyRi9p?=
- =?gb2312?B?dEthODFiWVdIeDR3K3JVd1o0RUMvREVTY0s3V2FQVHJqdkRvZG5JWGhneDFh?=
- =?gb2312?B?M1pxbnBGRTJQdDB0akpVV2dySHhBSjhaU0pnMkNna2ljNlBZSFZsRVcrYjh3?=
- =?gb2312?B?eHRpdGlaY25xdUFPUW1yVmpXQktTcm0xbVViaFNwcE5STWxwWnJ6NEJsaHRQ?=
- =?gb2312?B?Q2FCcHluNUtiTWt2YWw4ZHI0T1UvdXUvc2lUZlVhT3BIUmdMWEhRWmpFd2Yr?=
- =?gb2312?B?ZjUrNko5Z2gzSVlXTk1yTnNtYVY3MHhwVVNPcDFHQmtHZjFVNjZodmsyMUVO?=
- =?gb2312?B?WTl2azQzaFlmM05uamE1RGRFWVY3Sk43UkpoZFBxcmloUkNOTVkzaDJjbWFj?=
- =?gb2312?B?QnQ3dXdqTk9tS2tMaDg5QjduTjZvMjVwdDY5YWI5NjVDRWpZS2tUc0dKSnVY?=
- =?gb2312?B?SmUyS05GdVVPWFhmaXFvZUtKcUU2QndXTmVhOW5BRXE5TVpDME9uTGUvWGts?=
- =?gb2312?B?OUJzTnNkTWdWd2RqOUcyelhOWCtUNzNLN3FIWEZUY05VdW5zS3NCWk53OUxw?=
- =?gb2312?B?d3ZPelY2L1NsZTFFaFZmMVlCVGJRU0FDWGxrR01LcDFGT3RNRFp0L0JkZ3FX?=
- =?gb2312?B?WmZmNVFWSGlVY1U2eW5CY3ducDh5VXdXMWhxRXY3b3I1QmQvSmMvMmoyTFhj?=
- =?gb2312?B?WVI4S1hKWDFRWEpSYS9lME5wdGxkSWEwUXQwY2E4TW1iODBMT3FTaCtqS09E?=
- =?gb2312?B?NWx6ZU9aVFRlTkZhMFJNSXBIa0xFTElkTFRQK1JlUDExVkdseVdGUnpkWlVM?=
- =?gb2312?B?cGhzRkxrZHhtcUxsTlFsZDJDQ09qU0VqWnF3c25VUEFYcWZiOXRab2tkMzVr?=
- =?gb2312?B?N3lxckdqbllsMFpRa3R1WnZTZVJQcHRneE52T1FpZHBjVXRyZ29jeC9nVEFV?=
- =?gb2312?B?aGNtem1vVUorMU9PK0U5RkFRRkVxRkx3bW56eHZwNXZwMVNtOG5tc01saEw3?=
- =?gb2312?B?aTEzd2srTUtDOVM1b3V3NC9hVEI4VzdpQ1YwWEJJN05YbUFhaFVudz09?=
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E58E0606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E58E0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00986333-0.199356-0.790781;FP=14335340484632267826|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=frank.sae@motor-comm.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kD8KfxM_1796027574;
+Received: from motor-comm.com(mailfrom:frank.sae@motor-comm.com fp:SMTPD_---.kD8KfxM_1796027574 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 16:32:54 +0800
+From: "Frank.sae" <frank.sae@motor-comm.com>
+To: andrew@lunn.ch
+Cc: hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	davem@davemloft.net,
+	netdev@vger.kernel.org,
+	lingyu.zou@motor-comm.com,
+	xiaoyong.li@motor-comm.com,
+	jie.han@motor-comm.com
+Subject: [PATCH net-next v6 1/1] net: phy: motorcomm: add YT8831 2.5G PHY basic support
+Date: Mon, 30 Nov 2026 08:32:53 +0000
+Message-ID: <20261130083253.3367566-2-frank.sae@motor-comm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130083253.3367566-1-frank.sae@motor-comm.com>
+References: <7a511164-b5f4-4aa4-83b6-075d83098ac3@lunn.ch>
+ <20261130083253.3367566-1-frank.sae@motor-comm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -188,56 +62,521 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: QCsiweZg4MjR2DMc7EelL3ezIDEzTbJiQY/ZTUkRBtIhcB7RAyAJVfbWVAxp+Og9L6DoPYDrXmItlFlyq1tQ2ZEjAMFedbrSPXZDbSP3eANrEzC34cf2STSupPRUMieNMwv68R/qa/7OKUQUxb1C2n+FStZu32UkqkWU3/EHOT2kDXmG+R7UHv1xl016T78NrfeKex27FxkRqZxpsZgHcTRVzCipkn0y71vR1L+mhhWrxmsH90JrmHQwiJ0AX91wtB2yqWc0C4AGQ/fBRsEW609v+mG8oi6figPoI1t8hTrBrBX8DzfomUcDi7gFe49k988JBVOel5j0x0ec4ei2iA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: JH0PR03MB9056.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2f82e1d1-3e98-412a-9019-08df4ebc4d8d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 08:31:17.1074
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: wlPYNzhzDx1cqLYZT0uCFUhxBsKlfbQz8/8nNfvLwr3NMN5bSHkjLL2B3ES01WBN3si0FcxOty9+MG36kKRMLw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSQPR03MB8483
+Content-Transfer-Encoding: 8bit
 
-SGkgTG9yZW56b24sDQoNCglUaGFua3MgZm9yIHlvdXIgcmV2aWV3LCBQYXRjaCBpbmZvcm1hdGlv
-biBoYXMgYmVlbiB1cGRhdGVkLCBhbmQgaXQgd2lsbCBiZSByZS1zZW50IHRvbW9ycm93Lg0KDQpC
-ZXN0IHJlZ2FyZHMNCkZhbGlhbmcgV2FuZw0KDQotLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0K
-RnJvbTogTG9yZW56byBCaWFuY29uaSA8bG9yZW56b0BrZXJuZWwub3JnPiANClNlbnQ6IE1vbmRh
-eSwgTm92ZW1iZXIgMzAsIDIwMjYgNDoyOCBQTQ0KVG86IEZhbGlhbmcgV2FuZyAozfW3qMHBKSA8
-RmFsaWFuZy5XYW5nQGFpcm9oYS5jb20+DQpDYzogbmV0ZGV2QHZnZXIua2VybmVsLm9yZzsgYW5k
-cmV3K25ldGRldkBsdW5uLmNoOyBkYXZlbUBkYXZlbWxvZnQubmV0OyBlZHVtYXpldEBrZXJuZWwu
-b3JnOyBrdWJhQGtlcm5lbC5vcmc7IHBhYmVuaUByZWRoYXQuY29tOyBsaW51eC1hcm0ta2VybmVs
-QGxpc3RzLmluZnJhZGVhZC5vcmc7IGxpbnV4LW1lZGlhdGVrQGxpc3RzLmluZnJhZGVhZC5vcmcN
-ClN1YmplY3Q6IFJlOiBbUEFUQ0ggbmV0IDEvMl0gbmV0OiBhaXJvaGE6IGZpeCBOUFUgbWFpbGJv
-eCBub3RpZmljYXRpb24gb3JkZXJpbmcNCg0KPiBEdXJpbmcgYXV0b21hdGVkIHJlYm9vdCB0ZXN0
-aW5nLCBOUFUgbWFpbGJveCBjb21tdW5pY2F0aW9uIGNhbiBmYWlsIA0KPiBpbnRlcm1pdHRlbnRs
-eSBhbmQgcHJldmVudCBXaS1GaSBmcm9tIGNvbWluZyB1cC4NCj4gDQo+IFRoZSBtZXNzYWdlIGNv
-dW50ZXIgaW4gQ1RSTCgyKSBub3RpZmllcyB0aGUgTlBVIHRoYXQgYSBuZXcgbWVzc2FnZSBpcyAN
-Cj4gcmVhZHkuIFdyaXRlIHRoZSBmdW5jdGlvbiBpbmZvcm1hdGlvbiB0byBDVFJMKDMpIGJlZm9y
-ZSB1cGRhdGluZyB0aGF0IA0KPiBjb3VudGVyLCBzbyB0aGUgTlBVIHJlY2VpdmVzIHRoZSBmdW5j
-dGlvbiBpbmZvcm1hdGlvbiBiZWZvcmUgdGhlIA0KPiBub3RpZmljYXRpb24uDQo+IA0KPiBGaXhl
-czogUkVBTF9MSU5VWF9TSEEgKCJFWEFDVF9PUklHSU5BTF9DT01NSVRfU1VCSkVDVCIpDQoNClRo
-aXMgZG9lcyBub3Qgc2VlbSBhIHZhbGlkIEZpeGVzIHRhZy4NCg0KUmVnYXJkcywNCkxvcmVuem8N
-Cg0KPiBTaWduZWQtb2ZmLWJ5OiBGYWxpYW5nIFdhbmcgPGZhbGlhbmcud2FuZ0BhaXJvaGEuY29t
-Pg0KPiAtLS0NCj4gIGRyaXZlcnMvbmV0L2V0aGVybmV0L2Fpcm9oYS9haXJvaGFfbnB1LmMgfCA0
-ICsrLS0NCj4gIDEgZmlsZSBjaGFuZ2VkLCAyIGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0p
-DQo+IA0KPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvZXRoZXJuZXQvYWlyb2hhL2Fpcm9oYV9u
-cHUuYyANCj4gYi9kcml2ZXJzL25ldC9ldGhlcm5ldC9haXJvaGEvYWlyb2hhX25wdS5jDQo+IGlu
-ZGV4IGVkZWM2YjExMTg5NS4uN2Y3Y2RjMjU1M2FkIDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL25l
-dC9ldGhlcm5ldC9haXJvaGEvYWlyb2hhX25wdS5jDQo+ICsrKyBiL2RyaXZlcnMvbmV0L2V0aGVy
-bmV0L2Fpcm9oYS9haXJvaGFfbnB1LmMNCj4gQEAgLTE3OCwxMCArMTc4LDEwIEBAIHN0YXRpYyBp
-bnQgYWlyb2hhX25wdV9zZW5kX21zZyhzdHJ1Y3QgYWlyb2hhX25wdSANCj4gKm5wdSwgaW50IGZ1
-bmNfaWQsDQo+ICANCj4gIAlyZWdtYXBfd3JpdGUobnB1LT5yZWdtYXAsIFJFR19DUl9NQlEwX0NU
-UkwoMCkgKyBvZmZzZXQsIGRtYV9hZGRyKTsNCj4gIAlyZWdtYXBfd3JpdGUobnB1LT5yZWdtYXAs
-IFJFR19DUl9NQlEwX0NUUkwoMSkgKyBvZmZzZXQsIHNpemUpOw0KPiAtCXJlZ21hcF9yZWFkKG5w
-dS0+cmVnbWFwLCBSRUdfQ1JfTUJRMF9DVFJMKDIpICsgb2Zmc2V0LCAmdmFsKTsNCj4gLQlyZWdt
-YXBfd3JpdGUobnB1LT5yZWdtYXAsIFJFR19DUl9NQlEwX0NUUkwoMikgKyBvZmZzZXQsIHZhbCAr
-IDEpOw0KPiAgCXZhbCA9IEZJRUxEX1BSRVAoTUJPWF9NU0dfRlVOQ19JRCwgZnVuY19pZCkgfCBN
-Qk9YX01TR19XQUlUX1JTUDsNCj4gIAlyZWdtYXBfd3JpdGUobnB1LT5yZWdtYXAsIFJFR19DUl9N
-QlEwX0NUUkwoMykgKyBvZmZzZXQsIHZhbCk7DQo+ICsJcmVnbWFwX3JlYWQobnB1LT5yZWdtYXAs
-IFJFR19DUl9NQlEwX0NUUkwoMikgKyBvZmZzZXQsICZ2YWwpOw0KPiArCXJlZ21hcF93cml0ZShu
-cHUtPnJlZ21hcCwgUkVHX0NSX01CUTBfQ1RSTCgyKSArIG9mZnNldCwgdmFsICsgMSk7DQo+ICAN
-Cj4gIAlyZXQgPSByZWdtYXBfcmVhZF9wb2xsX3RpbWVvdXRfYXRvbWljKG5wdS0+cmVnbWFwLA0K
-PiAgCQkJCQkgICAgICBSRUdfQ1JfTUJRMF9DVFJMKDMpICsgb2Zmc2V0LA0KPiAtLQ0KPiAyLjQz
-LjANCj4gDQo=
+Add a driver for the Motorcomm YT8831 2.5G Ethernet PHY. Verified the
+driver on BPI-R3 with MediaTek SoC.
+
+YT8831 2.5G Ethernet PHY works in AUTO_BX2500_SGMII or FORCE_BX2500
+mode, supports 2.5G/1000M/100M/10M speeds.
+
+Signed-off-by: Frank.sae <frank.sae@motor-comm.com>
+
+---
+v6:
+- Fix yt8831_config_aneg(): remove incorrect genphy_c45_config_aneg() call.
+  YT8831 uses C22 for autoneg; C45 MMD is only used to program 2.5G capability,
+  not for C45 autoneg. Avoid double autoneg restart.
+v5:
+- As suggested by Andrew, when in AUTO_BX2500_SGMII mode, modify phy->interface
+  in .read_status to trigger host to change the media side.
+- Add YT8831_RSSR_TOP_SPACE for read/write_page.
+Link: https://lore.kernel.org/netdev/20261126064622.2757584-2-frank.sae@motor-comm.com/
+v4:
+- Remove WoL support for now, it will be submitted in follow-up patch
+Link: https://lore.kernel.org/netdev/20261119055947.653568-2-frank.sae@motor-comm.com/
+v3:
+- Fix the kernel doc format of yt8831_set_wol()/yt8831_read_page()/yt8831_write_page()
+- Fix wrong reg addr for WoL magic addr
+- Add PHY_ID_YT8831 entry to motorcomm_tbl for module auto-load
+Link: https://lore.kernel.org/netdev/20261118033539.36633-1-frank.sae@motor-comm.com/
+v2:
+- Fix the notes of function yt8831_set_wol has no return value
+- Fix YT8831 SDS config_init softreset error
+- Fix YT8831 read_status dont read LP's 2.5G status
+Link: https://lore.kernel.org/all/20261109064332.3381180-1-frank.sae@motor-comm.com/
+v1:
+Link: https://lore.kernel.org/all/20261022054642.1332801-1-frank.sae@motor-comm.com/
+---
+ drivers/net/phy/motorcomm.c | 385 +++++++++++++++++++++++++++++++++++-
+ 1 file changed, 383 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/phy/motorcomm.c b/drivers/net/phy/motorcomm.c
+index a87e83fdf590..56a348180c3a 100644
+--- a/drivers/net/phy/motorcomm.c
++++ b/drivers/net/phy/motorcomm.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0+
+ /*
+- * Motorcomm 8511/8521/8522/8531/8531S/861x/8821 PHY driver.
++ * Motorcomm 8511/8521/8522/8531/8531S/861x/8821/8831 PHY driver.
+  *
+  * Author: Peter Geis <pgwipeout@gmail.com>
+  * Author: Frank <Frank.Sae@motor-comm.com>
+@@ -22,6 +22,7 @@
+ /* Live captured from YT921x switch internal MDIO bus */
+ #define PHY_ID_INT861X		0x01e04281
+ #define PHY_ID_YT8821		0x4f51ea19
++#define PHY_ID_YT8831		0x4f51e938
+ /* YT8521/YT8531S/YT8821 Register Overview
+  *	UTP Register space	|	FIBER Register space
+  *  ------------------------------------------------------------
+@@ -171,6 +172,12 @@
+ #define YT8521_RSSR_UTP_SPACE			(0x0 << 1)
+ #define YT8521_RSSR_TO_BE_ARBITRATED		(0xFF)
+ 
++#define YT8831_REG_SPACE_SELECT_REG		0x8020
++#define YT8831_RSSR_SPACE_MASK			(BIT(1) | BIT(0))
++#define YT8831_RSSR_FIBER_SPACE			BIT(1)
++#define YT8831_RSSR_UTP_SPACE			BIT(0)
++#define YT8831_RSSR_TOP_SPACE			0x0
++
+ #define YT8521_CHIP_CONFIG_REG			0xA001
+ #define YT8521_CCR_SW_RST			BIT(15)
+ #define YT8531_RGMII_LDO_VOL_MASK		GENMASK(5, 4)
+@@ -258,6 +265,34 @@
+ #define YTPHY_WCR_INTR_SEL			BIT(6)
+ #define YTPHY_WCR_ENABLE			BIT(3)
+ 
++#define YT8831_SDS_WRITE_PROTECT_REG		0x873
++#define YT8831_SDS_SGMII_OUTPUT_REG		0x1002
++
++#define YT8831_UTP_WRITE_PROTECT_REG			0x1
++#define YT8831_UTP_DAC_DATA_DLY_REG			0x0
++#define YT8831_UTP_REF_DLAY_SEL_REG			0x3
++#define YT8831_UTP_REF_DLAY_SEL_FEXT_REG		0x4
++#define YT8831_UTP_COE_MANUAL_SHIFT_SEL_2500_REG	0x723
++#define YT8831_UTP_EEE_OPTIM_1_REG			0x727
++#define YT8831_UTP_EEE_OPTIM_2_REG			0x339
++#define YT8831_UTP_EEE_MSE1_REG				0xc3
++#define YT8831_UTP_EEE_MSE2_REG				0x32
++#define YT8831_UTP_EEE_OPTIM_3_REG			0xff
++#define YT8831_UTP_EEE_OPTIM_4_REG			0x372
++#define YT8831_UTP_EEE_OPTIM_5_REG			0x336
++#define YT8831_UTP_EEE_OPTIM_6_REG			0x340
++#define YT8831_UTP_PSAN_OPTIM_REG			0x1e58
++#define YT8831_UTP_1000M_TEMPLATE_OPTIM_1_REG		0x209e
++#define YT8831_UTP_1000M_TEMPLATE_OPTIM_2_REG		0x20a4
++#define YT8831_UTP_1000M_TEMPLATE_OPTIM_3_REG		0x20a9
++#define YT8831_UTP_1000M_TEMPLATE_OPTIM_4_REG		0x20af
++#define YT8831_UTP_1000M_TEMPLATE_OPTIM_5_REG		0x20b4
++#define YT8831_UTP_1000M_TEMPLATE_OPTIM_6_REG		0x20ba
++#define YT8831_UTP_1000M_TEMPLATE_OPTIM_7_REG		0x20bf
++#define YT8831_UTP_1000M_TEMPLATE_OPTIM_8_REG		0x20c5
++#define YT8831_UTP_2500M_TEMPLATE_OPTIM_1_REG		0x20ff
++#define YT8831_UTP_2500M_TEMPLATE_OPTIM_2_REG		0x2100
++
+ /* 2b00 84ms
+  * 2b01 168ms  *default*
+  * 2b10 336ms
+@@ -397,6 +432,16 @@
+ #define YT8821_CHIP_MODE_AUTO_BX2500_SGMII	0
+ #define YT8821_CHIP_MODE_FORCE_BX2500		1
+ 
++#define YT8831_CHIP_MODE_SEL				0x8802
++#define YT8831_CHIP_MODE_SEL_MASK			GENMASK(2, 0)
++#define YT8831_CHIP_MODE_AUTO_BX2500_SGMII		0x0
++#define YT8831_CHIP_MODE_FORCE_2500BASEX		BIT(0)
++#define YT8831_CHIP_MODE_UTP_TO_FIBER_FORCE		(BIT(2) | BIT(0))
++
++#define YT8831_MDIO_ADDRESS_CTL				0x8004
++#define YT8831_MDIO_ADDRESS_CTL_EN_BROADCAST_MASK	BIT(8)
++#define YT8831_MDIO_ADDRESS_CTL_EN_BROADCAST		BIT(8)
++
+ struct yt8521_priv {
+ 	/* combo_advertising is used for case of YT8521 in combo mode,
+ 	 * this means that yt8521 may work in utp or fiber mode which depends
+@@ -798,6 +843,24 @@ static int yt8521_read_page(struct phy_device *phydev)
+ 	return YT8521_RSSR_UTP_SPACE;
+ };
+ 
++/**
++ * yt8831_read_page() - read reg page
++ * @phydev: a pointer to a &struct phy_device
++ *
++ * Returns: current reg space of yt8831 (YT8831_RSSR_FIBER_SPACE/
++ * YT8831_RSSR_UTP_SPACE) or negative errno code
++ */
++static int yt8831_read_page(struct phy_device *phydev)
++{
++	int old_page;
++
++	old_page = ytphy_read_ext(phydev, YT8831_REG_SPACE_SELECT_REG);
++	if (old_page < 0)
++		return old_page;
++
++	return old_page & YT8831_RSSR_SPACE_MASK;
++};
++
+ /**
+  * yt8521_write_page() - write reg page
+  * @phydev: a pointer to a &struct phy_device
+@@ -818,6 +881,24 @@ static int yt8521_write_page(struct phy_device *phydev, int page)
+ 	return ytphy_modify_ext(phydev, YT8521_REG_SPACE_SELECT_REG, mask, set);
+ };
+ 
++/**
++ * yt8831_write_page() - write reg page
++ * @phydev: a pointer to a &struct phy_device
++ * @page: The reg page(YT8831_RSSR_FIBER_SPACE/YT8831_RSSR_UTP_SPACE) to write.
++ *
++ * Returns: 0 or negative errno code
++ */
++static int yt8831_write_page(struct phy_device *phydev, int page)
++{
++	if (page < 0 || page > YT8831_RSSR_SPACE_MASK) {
++		phydev_err(phydev, "Invalid page %d\n", page);
++		return -EINVAL;
++	}
++
++	return ytphy_modify_ext(phydev, YT8831_REG_SPACE_SELECT_REG,
++					YT8831_RSSR_SPACE_MASK, page);
++};
++
+ /**
+  * struct ytphy_cfg_reg_map - map a config value to a register value
+  * @cfg: value in device configuration
+@@ -2554,6 +2635,213 @@ static int yt8521_get_features(struct phy_device *phydev)
+ 	return ret;
+ }
+ 
++/**
++ * yt8831_config_aneg() - config auto-aneg
++ * @phydev: a pointer to a &struct phy_device
++ *
++ * Returns: 0 or negative errno code
++ */
++static int yt8831_config_aneg(struct phy_device *phydev)
++{
++	bool changed = false;
++	int ret;
++	u32 adv;
++
++	/* YT8831 advertises 10/100/1000BASE-T through the Clause 22
++	 * registers and 2.5GBASE-T through the Clause 45 AN MMD.  Only
++	 * the latter needs to be programmed here; __genphy_config_aneg()
++	 * programs the Clause 22 advertisement and restarts AN once.
++	 */
++	if (phydev->autoneg == AUTONEG_ENABLE) {
++		adv = linkmode_adv_to_mii_10gbt_adv_t(phydev->advertising);
++		ret = phy_modify_mmd_changed(phydev, MDIO_MMD_AN, MDIO_AN_10GBT_CTRL,
++						MDIO_AN_10GBT_CTRL_ADV10G |
++						MDIO_AN_10GBT_CTRL_ADV5G |
++						MDIO_AN_10GBT_CTRL_ADV2_5G, adv);
++		if (ret < 0)
++			return ret;
++		if (ret > 0)
++			changed = true;
++	}
++
++	return __genphy_config_aneg(phydev, changed);
++}
++
++/**
++ * yt8831_top_init() - top init
++ * @phydev: a pointer to a &struct phy_device
++ *
++ * Returns: 0 or negative errno code
++ */
++static int yt8831_top_init(struct phy_device *phydev)
++{
++	int old_page, ret;
++
++	ret = old_page = phy_select_page(phydev, YT8831_RSSR_TOP_SPACE);
++	if (old_page < 0) {
++		phydev_err(phydev, "Failed to select page: %d\n",
++				old_page);
++		return old_page;
++	}
++
++	/* Disable broadcast */
++	ret = ytphy_write_ext(phydev, YT8831_MDIO_ADDRESS_CTL, 0x101f);
++	if (ret < 0)
++		goto err_restore_page;
++
++	/* Gloable Reset */
++	ret = ytphy_write_ext(phydev, YT8831_CHIP_MODE_SEL, 0x2000);
++	if (ret < 0)
++		goto err_restore_page;
++
++err_restore_page:
++	return phy_restore_page(phydev, old_page, ret);
++}
++
++/**
++ * yt8831_serdes_init() - serdes init
++ * @phydev: a pointer to a &struct phy_device
++ *
++ * Returns: 0 or negative errno code
++ */
++static int yt8831_serdes_init(struct phy_device *phydev)
++{
++	int old_page, ret;
++
++	ret = old_page = phy_select_page(phydev, YT8831_RSSR_FIBER_SPACE);
++	if (old_page < 0) {
++		phydev_err(phydev, "Failed to select page: %d\n",
++				old_page);
++		return old_page;
++	}
++
++	ret = ytphy_write_ext(phydev, YT8831_SDS_WRITE_PROTECT_REG, 0x1);
++	if (ret < 0)
++		goto err_restore_page;
++
++	ret = ytphy_write_ext(phydev, YT8831_SDS_SGMII_OUTPUT_REG, 0xc4);
++	if (ret < 0)
++		goto err_restore_page;
++
++	/* softreset sds space */
++	ret = __phy_modify(phydev, MII_BMCR, BMCR_RESET, BMCR_RESET);
++	if (ret < 0)
++		goto err_restore_page;
++
++err_restore_page:
++	return phy_restore_page(phydev, old_page, ret);
++}
++
++/**
++ * yt8831_utp_init() - utp init
++ * @phydev: a pointer to a &struct phy_device
++ *
++ * Returns: 0 or negative errno code
++ */
++static int yt8831_utp_init(struct phy_device *phydev)
++{
++	int ret;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_WRITE_PROTECT_REG, 0x3);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_DAC_DATA_DLY_REG, 0xc8d);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_REF_DLAY_SEL_REG, 0xa426);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_REF_DLAY_SEL_FEXT_REG, 0x8009);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_COE_MANUAL_SHIFT_SEL_2500_REG, 6);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_EEE_OPTIM_1_REG, 0x1001);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_EEE_OPTIM_2_REG, 0x7c52);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_EEE_MSE1_REG, 0x3848);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_EEE_MSE2_REG, 0xa8e8);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_EEE_OPTIM_3_REG, 0x5200);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_EEE_OPTIM_4_REG, 0x5849);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_EEE_OPTIM_5_REG, 0xb00a);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_EEE_OPTIM_6_REG, 0x3022);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_PSAN_OPTIM_REG, 0x1f10);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_1000M_TEMPLATE_OPTIM_1_REG, 0x22c8);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_1000M_TEMPLATE_OPTIM_2_REG, 0x2437);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_1000M_TEMPLATE_OPTIM_3_REG, 0x22c8);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_1000M_TEMPLATE_OPTIM_4_REG, 0x2437);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_1000M_TEMPLATE_OPTIM_5_REG, 0x22c8);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_1000M_TEMPLATE_OPTIM_6_REG, 0x2437);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_1000M_TEMPLATE_OPTIM_7_REG, 0x22c8);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_1000M_TEMPLATE_OPTIM_8_REG, 0x2437);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_2500M_TEMPLATE_OPTIM_1_REG, 0x1111);
++	if (ret < 0)
++		goto err;
++
++	ret = ytphy_write_ext_with_lock(phydev, YT8831_UTP_2500M_TEMPLATE_OPTIM_2_REG, 0x1111);
++	if (ret < 0)
++		goto err;
++
++err:
++	return ret;
++}
++
+ /**
+  * yt861x_config_init() - apply the auto sleep setting to the PHY
+  * @phydev: a pointer to a &struct phy_device
+@@ -2992,6 +3280,37 @@ static int yt8821_soft_reset(struct phy_device *phydev)
+ 					  YT8521_CCR_SW_RST, 0);
+ }
+ 
++/**
++ * yt8831_config_init() - phy initialisation
++ * @phydev: a pointer to a &struct phy_device
++ *
++ * Returns: 0 or negative errno code
++ */
++static int yt8831_config_init(struct phy_device *phydev)
++{
++	int ret;
++
++	__set_bit(PHY_INTERFACE_MODE_2500BASEX,
++			phydev->possible_interfaces);
++
++	__set_bit(PHY_INTERFACE_MODE_SGMII,
++			phydev->possible_interfaces);
++
++	ret = yt8831_top_init(phydev);
++	if (ret < 0)
++		return ret;
++
++	ret = yt8831_serdes_init(phydev);
++	if (ret < 0)
++		return ret;
++
++	ret = yt8831_utp_init(phydev);
++	if (ret < 0)
++		return ret;
++
++	return genphy_soft_reset(phydev);
++}
++
+ /**
+  * yt8821_config_init() - phy initializatioin
+  * @phydev: a pointer to a &struct phy_device
+@@ -3102,6 +3421,53 @@ static void yt8821_update_interface(struct phy_device *phydev)
+ 	}
+ }
+ 
++/**
++ * yt8831_read_status() -  determines the negotiated speed and duplex
++ * @phydev: a pointer to a &struct phy_device
++ *
++ * Returns: 0 or negative errno code
++ */
++static int yt8831_read_status(struct phy_device *phydev)
++{
++	int ret;
++	int val;
++
++	phydev->speed = SPEED_UNKNOWN;
++	phydev->duplex = DUPLEX_UNKNOWN;
++
++	ret = genphy_read_status(phydev);
++	if (ret < 0)
++		return ret;
++
++	ret = genphy_c45_read_status(phydev);
++	if (ret < 0)
++		return ret;
++
++	ret = phy_read(phydev, YTPHY_SPECIFIC_STATUS_REG);
++	if (ret < 0)
++		return ret;
++
++	val = ret;
++	if (val & YTPHY_SSR_LINK) {
++		phydev->link = true;
++		yt8821_adjust_status(phydev, val);
++	}
++
++	phydev_dbg(phydev,
++		"%s, phy addr: %d, link %s\n",
++		__func__, phydev->mdio.addr, phydev->link ? "up" : "down");
++
++	val = ytphy_read_ext_with_lock(phydev, YT8831_CHIP_MODE_SEL);
++	if (val < 0)
++		return val;
++
++	if (FIELD_GET(YT8521_CCR_MODE_SEL_MASK, val) ==
++	    YT8821_CHIP_MODE_AUTO_BX2500_SGMII)
++		yt8821_update_interface(phydev);
++
++	return 0;
++}
++
+ /**
+  * yt8821_read_status() -  determines the negotiated speed and duplex
+  * @phydev: a pointer to a &struct phy_device
+@@ -3337,11 +3703,25 @@ static struct phy_driver motorcomm_phy_drvs[] = {
+ 		.suspend		= yt8821_suspend,
+ 		.resume			= yt8821_resume,
+ 	},
++	{
++		PHY_ID_MATCH_EXACT(PHY_ID_YT8831),
++		.name			= "YT8831/YT8821-VD 2.5Gbps PHY",
++		.get_features		= yt8821_get_features,
++		.read_page		= yt8831_read_page,
++		.write_page		= yt8831_write_page,
++		.config_aneg		= yt8831_config_aneg,
++		.aneg_done		= genphy_aneg_done,
++		.config_init		= yt8831_config_init,
++		.read_status		= yt8831_read_status,
++		.soft_reset		= genphy_soft_reset,
++		.suspend		= genphy_suspend,
++		.resume			= genphy_resume,
++	},
+ };
+ 
+ module_phy_driver(motorcomm_phy_drvs);
+ 
+-MODULE_DESCRIPTION("Motorcomm 8511/8521/8531/8531S/861x/8821 PHY driver");
++MODULE_DESCRIPTION("Motorcomm 8511/8521/8531/8531S/861x/8821/8831 PHY driver");
+ MODULE_AUTHOR("Peter Geis");
+ MODULE_AUTHOR("Frank");
+ MODULE_LICENSE("GPL");
+@@ -3354,6 +3734,7 @@ static const struct mdio_device_id __maybe_unused motorcomm_tbl[] = {
+ 	{ PHY_ID_MATCH_EXACT(PHY_ID_YT8531S) },
+ 	{ PHY_ID_MATCH_EXACT(PHY_ID_INT861X) },
+ 	{ PHY_ID_MATCH_EXACT(PHY_ID_YT8821) },
++	{ PHY_ID_MATCH_EXACT(PHY_ID_YT8831) },
+ 	{ /* sentinel */ }
+ };
+ 
+-- 
+2.43.0
+
