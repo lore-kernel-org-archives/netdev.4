@@ -1,92 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065879;
-	b=veRVoyA/MAUKwPz2jBhEgrmUMHjxyLUUSRwdGNDyudY6TsK+Z7kFewQglT8WvKT5UPdt
-	 kxFaCykFDHox6zXeNJv5tYBSAzHAD3E/rgTPoYiohQy5NcorLf3GHf6u+fR6sc4p0k6BP
-	 qslHQ1WRJyPrs07COoH1S/NMnh/0Q40jQDQ/J5gNyzeggouq3k75Z76b5cr60fDMlKqtr
-	 +z/VPdxUhgHPAfzF2dWE5hoDYYj7Vmu0qeecaj5RWsSyqb9+2wwXUGLaqYEyc9K9dnFZ8
-	 2eJMhxWOOsuN8g7HpXd1jCoWHIn/zhuPb95TVX4osOOszteExhisIIBW8iK/DJpIWEw==
+	t=1796065880;
+	b=R685t7r2c3MbNGaSMvbRHbrT+7UYkbY1fgVamayJY3N6ye+bcxTCj54RC3jJvTD0GLJH
+	 UC5jqF7xEy9tTh/gGjQdxpQ4LrbOXIxY7iIbMVSnvI7NBxQ5Bwq7+CiCSbcT4FvAYFMAu
+	 6Q6FQchXczU14A4YMPIsUruFrDXElzkPzxdQqCuCTzbtfgOrVtD6Zy5KsGJ7Egu5FQXq7
+	 j85hu34jV73DUbL1h8ljP2eJ32mIxFIjdhuHbz/pfQjm+IV9t7yHHbc+9M5NTAT9HhVjL
+	 ZbgMHntkjvN0sDBfPHY72Cm/xtx5P2EWQpv+sUJNfFP1Skoh1dpJ1U9P8SW3uk5hX+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065880;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/Bc3eV3RGIOVqFmf7Ym1qPJK1P6n6/dj6bKPMkXCbn8=;
-	b=lV5gzQrEIu4kmqb42qbK8M8bF/QwcfF4FcB02qRi2SW3ahI2X44sxrkf33Cg0iYnHOLS
-	 BVAvElCbiBKG2yu7yfTryw1ef/K1UYB7Zx62DTYgysZ2ti2OnWUHvUP6liQOX4dGzib0A
-	 1wBbrw+sfpVifJ8UztmbCaFm8NfkUvFG4kRJ50Pm+b112P3DSSdz5BF1ZBww7BH/8QKEw
-	 drP6Y9vGGxNYD77rXfvbFq/HOGvAd971dMHLjVOQNAJFqcU5S5d/VkC7BNJ8ET9jgsfbm
-	 USuh1pcwqVYE6QWChkJ0HthwsnN/CneCjyTTMGkMKGjuw0CD2QzNDiz2C6Sg5YHXEjQ==
+	bh=7zC6ZOVRqGAHduVpoQl0GWF79U16s9RR81+Y7insA+c=;
+	b=UOuXtAmx2RU20nxMYhpGa6D/Yl5b6EobWAV67FcmmwAxFi91Tjm+7k2oDwH1Cfvr1q4J
+	 I3A169BN+qUdP70EueNqffzUMlOsKDn6ohgyDnur/nP821MKG29RRics4jYknHTBf4cO9
+	 hhHgXTAMa8ADoNfiZc6XZk+tIkMpM80hhnua5/Im4I7QSo7f+jPq2IsFxIafkzn5tBXar
+	 2L7fjZz03MFBnxXdFIZa/sPWFHqdEHw1wYcS1wkKcKTJWw4H/3nWh0aEOP7vNOZsi5TEy
+	 AVohbAVBkaCDzCSzgl9xHY2XlUwtNMDza3lz7dY7khkzvQkZXlZ0egrVqqTppqtLoIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=networkplumber.org;
 	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GvTo7yS1;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Z11nXm/i";
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595A6606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A63606A32E
 	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:11:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 595A6606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0A63606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=GvTo7yS1
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so122875a91.0
+	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Z11nXm/i
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so122880a91.0
         for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:11:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796065879; x=1796670679; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/Bc3eV3RGIOVqFmf7Ym1qPJK1P6n6/dj6bKPMkXCbn8=;
-        b=GvTo7yS1q0M7NnJwb6bEAtdngcSGu30KfZGgRRO0d74IwOsLt/FXsCkAu/yHYwo1DX
-         R8dI9kcoZK0acOTytb+ZLLCyX+EooH/7mTnQHclhYwn2xEREAGl6SHDxh7a399QD7c6Q
-         GVPw1nHHysgpK5ijkybSUsgRKfPmgx5lvICrWHe2SKrEDT6/vb0tuutwUsISlzXaFT8L
-         823bhX5t6MBedm5ATfay+NLZ3X0+K3ikoc36bXaBTNezh2gwWBNAYDPt3fNuogsl7WaV
-         wIzy80uU+uCQ1cX+tpVKz8oArBVfK5lQ5MxF51VeGPHYWq+iSfIPcfMKNvVyB9q7hAaf
-         x/Lg==
+        bh=7zC6ZOVRqGAHduVpoQl0GWF79U16s9RR81+Y7insA+c=;
+        b=Z11nXm/iParclhRTJ6z2XY2juQDRMCI4RAeuLK3fo4wLN9SDrlApy6CTfrQsgK41c7
+         UrxIq3npXmOKeXfkuuls2YeTbDv7ZUjNmDGklnZBYdTEtHIPu+OqTEwcTpU6Kjke+7Rm
+         CzVhMLFuRQQP3cSM/sxnOzJ2Inkc2etu1G/aW83BXvb9ZbzBixBC6XJAvRJwjpQ9TjUV
+         K/K2BshzF37Flx6U7XCpkG4fNfMXNArPcsukE7LVd2N1GDV89oEvrK6cdFEySYMMYEwF
+         2FdieuybpvEErUFkSX6E2JL6+syaOWLdQMajKSdE0KHBL1a080VtQefpvAB+inMqo2cT
+         y+tA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796065879; x=1796670679;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/Bc3eV3RGIOVqFmf7Ym1qPJK1P6n6/dj6bKPMkXCbn8=;
-        b=uK4B63XrgknUKbZ2FzcDdgAMcdTy2jWicKJzO3QH8EvZZ60Azkvmvx8oet/5UNR5no
-         42P4MWujSSipAhiNGkHZMyve8p57caSAPfxISS9hPduo5DatBQgN9lpqcLPKgPR5PIi2
-         uN0/xjjtKIUtODbbyKhsV6IAVuRcA7UF30DihWbRKdkSPm7E0TFWaEK57lL24JpApFQc
-         7B0EPwNnUq0ViIlu4JsZ5yPef26euTEn2rF7iUrdsNUITaPyUeewiPpr/zS4KoiuGpNr
-         EtsVs1RuC44/F1FAQsIUyJ/5A98h6indbeemUZI2Q6GFIdHUzUCMT78e40HZl/e14b8f
-         Hhqg==
-X-Gm-Message-State: APuU4Z9Hi2Pqx+5CGjSp+fmlPsRAPkj/uAneJVtLAHDwlGjGKVgLLP8D
-	mo2SLuBwyhKsG6FQdib0+Ei5g0wxcA554nhRhyJYe+RabnSTM0qpWbOrXa1AIaKLYvP9E56Pqj5
-	gmi+k
-X-Gm-Gg: AZFdTZfrwNyy24i8GQC3cs+rMNcc6qAkkrtWyG2GHrT4r2Erzq31Sl97nlvIAJTXWRJ
-	5Pr4zR70mnJM+4ewqOie686so7Mryo7OnX4PI1vjYZZluxP1zmn29AgHpLeE0+o2nGk2FpzOfTQ
-	L+8dat86/UaRqoQj9L6ZNcI9tVIq/P4k8TcXszG0IiiJL3euVR3JZ5UdgzwRNWuVIhJ2gmuT7si
-	rCf1yjjtAhj4qDJC6HMvwCzVSEnE10Mnvv9xHqB8c8no3+YBcKB2axJfWnb49WO//y7imq/Yjf/
-	lZpFqoCgCTuidAv2XLEJdAxjmtoBHq4eBGpJuh+odZ7CsDZtsUSD82IhgapO5JCjZseSKW6/SOS
-	gApOXEdGum3lYFKAkP8QSlz7x/HOlnw45oaQs8CnbuBiQOjMcCi3S9clZcSTF4Uz7iubo8O52UB
-	f8PB44wew9H/fylYl/X3TNKUJVPLYRDdglYbfjZmCFbQqRtbKFsw7tSFfqYg88hoOXCLubBRAvs
-	BcFImjloRh47GWW9fnBZFsnBemetUtrMw7DfiCTR6+EACOiEYhrsRQ0tBDhtuNt2bkdZAdXo43L
-	x/3etUNJ0RIUb8UXIvLFfBNbN+thSMFUiqNATSHffA/7bAeitec7z7fVgT91lFXH6HHot2/yDH9
-	YHmvi5yHWx6p8kw==
-X-Received: by 2002:a17:90b:2e8c:b0:3ac:a6a5:5757 with SMTP id 98e67ed59e1d1-3b41c8df55amr23450092a91.11.1796065878592;
-        Mon, 30 Nov 2026 11:11:18 -0800 (PST)
+        bh=7zC6ZOVRqGAHduVpoQl0GWF79U16s9RR81+Y7insA+c=;
+        b=0Lvtf8sqik7f25oVDgdUROUkP5VjvzoJbYINVtre32eT/YXSyJwRqSBrkHmyuSnG29
+         nsXEN3ASrhOmJDR/cF8kOjPY/MguCPM6qg4Q+za8yqbilU7ozEJ9r1JKjBrXJeXfN2XA
+         k+9ZXDc3HChe66/as1AzKqqbY4NyNUAv/ejoQzkQjVs31fALtVgpHqYOYL4U1aL70Oj+
+         3mdVY8c3G2aLwMc900KAgp5iz0X9zoxRyZS9zjECaDZyx9LvvEsvHuC9xpqf7rw2FoRB
+         5BCZpZVrD4ooMMUzTpG/GSya0lb5755OgjahhTa8d5UGPqhErIl5b3qqIX8ud1hhsm6e
+         XxQQ==
+X-Gm-Message-State: APuU4Z8PfbeJgEjtkbm3b7CYvIZdg96zJvWr/eU44P1c0PVuK6ibD0E5
+	UawO04LMI8UpAzDQQPapDx5mnucwjHJs7CW3lOO5/R56GILAIX7w/x1ODGs63ceggVonssSnAuR
+	JIE5DaM4=
+X-Gm-Gg: AZFdTZfxujsIIamw5PYuOIFczrum5i5/etmXS20OFkdoiikhNQ5vPCGR1YVQQLke6u6
+	6pnqSedJUeeHyJsaBhqLhiPYDtxL1Rb51DSgvzYjfUTDJhAlvYGYqvXjGebqVLFirYFohVbamW9
+	GF8tlIfIyxXfpe572316cKsa/Xq0ntxEsPzzXGe36XKYcyCTqns0GDYnl+FshoNxPdy/sZS7ZlH
+	ARqjI3BaT0HHpWrF7HNmckA/OJYpfedFnXfjU3zSW1Xbd51A0Xd9NvDt60g+E0VR/nFSHG7CExW
+	Uy3PFqkjE5N3XjbPUgbPw7GbUaVTAAkwBZYhpgJ15wnAYO9/1Am04xaZKjFYII6AJdduiMvbPef
+	XLD3ZH7twaXZRD6ffzlMSxo3oDZGJwysj4QOo8+0+eq2tXDnOj/ZNcputDV9ro3VZNKj4ECoQWt
+	5nS36dXGyByeCJfFGM/LlAcxFg55pq+NqgCaBMs2TL2r07v9LT4KxoGmtaalogqaXoKx9m+Xdbb
+	N1nNFDmagE9QtvQjmHfuLjkUTqeZ0N0HI2auDg/z+9FzYXo+opKyCR/9Nh03VgmWMyc4cSmqnDR
+	J4yYJhL2YTYECV1rV3QHhi0HgrW2C1xphtX5jrU0usL1dDze3E9+0UCi8/Y/uj/7k7ys
+X-Received: by 2002:a17:90a:e54a:b0:3b0:9310:b255 with SMTP id 98e67ed59e1d1-3b41c961506mr16495781a91.36.1796065879307;
+        Mon, 30 Nov 2026 11:11:19 -0800 (PST)
 Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
         by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm55591195a91.3.2026.11.30.11.11.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:11:18 -0800 (PST)
+        Mon, 30 Nov 2026 11:11:19 -0800 (PST)
 From: Stephen Hemminger <stephen@networkplumber.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>
-Subject: [PATCH iproute2-next 05/10] tc: rename and drop shadowing locals
-Date: Mon, 30 Nov 2026 10:47:06 -0800
-Message-ID: <20261130184752.545119-6-stephen@networkplumber.org>
+	Stephen Hemminger <stephen@networkplumber.org>
+Subject: [PATCH iproute2-next 06/10] ip: rename and drop shadowing locals
+Date: Mon, 30 Nov 2026 10:47:07 -0800
+Message-ID: <20261130184752.545119-7-stephen@networkplumber.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130184752.545119-1-stephen@networkplumber.org>
 References: <20261130184752.545119-1-stephen@networkplumber.org>
@@ -101,80 +99,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-do_tcmonitor() opens its own handle in a local named rth, shadowing the
-global declared in tc_common.h; rename it to mrth.
+print_linkinfo() declares char *name inside the LINK_NETNSID and
+NEW_NETNSID blocks, shadowing the interface name in the enclosing
+scope; rename them to nsname.
 
-route_print_opt() invokes SPRINT_BUF(b1) twice in the same function and
-print_pedit() redeclares int err while the enclosing one is not yet
-live; drop the inner declarations.
+filter_nlmsg() declares struct rtvia *via, shadowing the inet_prefix
+via used for the gateway filter match; rename it to rtvia, matching
+the local used for the same attribute a few lines below.
+
+ipnh_modify() redeclares int ret inside the hw_stats branch while the
+enclosing ret is not yet live; drop the inner declaration.
 
 Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
 ---
- tc/f_route.c    |  1 -
- tc/m_pedit.c    |  2 --
- tc/tc_monitor.c | 12 ++++++------
- 3 files changed, 6 insertions(+), 9 deletions(-)
+ ip/ipaddress.c | 12 ++++++------
+ ip/ipnexthop.c |  1 -
+ ip/iproute.c   |  4 ++--
+ 3 files changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/tc/f_route.c b/tc/f_route.c
-index c234ddf0..be313784 100644
---- a/tc/f_route.c
-+++ b/tc/f_route.c
-@@ -150,7 +150,6 @@ static int route_print_opt(const struct filter_util *qu, FILE *f, struct rtattr
- 		print_uint(PRINT_ANY, "order", "order %d ", (handle >> 8) & 0x7F);
+diff --git a/ip/ipaddress.c b/ip/ipaddress.c
+index 976fe83c..94e98102 100644
+--- a/ip/ipaddress.c
++++ b/ip/ipaddress.c
+@@ -1118,11 +1118,11 @@ int print_linkinfo(struct nlmsghdr *n, void *arg)
+ 			print_int(PRINT_JSON, "link_netnsid", NULL, id);
+ 		} else {
+ 			if (id >= 0) {
+-				char *name = get_name_from_nsid(id);
++				char *nsname = get_name_from_nsid(id);
  
- 	if (tb[TCA_ROUTE4_CLASSID]) {
--		SPRINT_BUF(b1);
- 		print_string(PRINT_ANY, "flowid", "flowid %s ",
- 			     sprint_tc_classid(rta_getattr_u32(tb[TCA_ROUTE4_CLASSID]), b1));
+-				if (name)
++				if (nsname)
+ 					print_string(PRINT_FP, NULL,
+-						     " link-netns %s", name);
++						     " link-netns %s", nsname);
+ 				else
+ 					print_int(PRINT_FP, NULL,
+ 						  " link-netnsid %d", id);
+@@ -1134,10 +1134,10 @@ int print_linkinfo(struct nlmsghdr *n, void *arg)
+ 
+ 	if (tb[IFLA_NEW_NETNSID]) {
+ 		int id = rta_getattr_u32(tb[IFLA_NEW_NETNSID]);
+-		char *name = get_name_from_nsid(id);
++		char *nsname = get_name_from_nsid(id);
+ 
+-		if (name)
+-			print_string(PRINT_FP, NULL, " new-netns %s", name);
++		if (nsname)
++			print_string(PRINT_FP, NULL, " new-netns %s", nsname);
+ 		else
+ 			print_int(PRINT_FP, NULL, " new-netnsid %d", id);
  	}
-diff --git a/tc/m_pedit.c b/tc/m_pedit.c
-index 040d6168..07360c04 100644
---- a/tc/m_pedit.c
-+++ b/tc/m_pedit.c
-@@ -766,8 +766,6 @@ static int print_pedit(const struct action_util *au, FILE *f, struct rtattr *arg
- 	if (tb[TCA_PEDIT_PARMS]) {
- 		sel = RTA_DATA(tb[TCA_PEDIT_PARMS]);
- 	} else {
--		int err;
--
- 		sel = RTA_DATA(tb[TCA_PEDIT_PARMS_EX]);
+diff --git a/ip/ipnexthop.c b/ip/ipnexthop.c
+index ae6a28d4..fd854f89 100644
+--- a/ip/ipnexthop.c
++++ b/ip/ipnexthop.c
+@@ -1144,7 +1144,6 @@ static int ipnh_modify(int cmd, unsigned int flags, int argc, char **argv)
+ 			req.nhm.nh_protocol = prot;
+ 		} else if (!strcmp(*argv, "hw_stats")) {
+ 			bool hw_stats;
+-			int ret;
  
- 		if (!tb[TCA_PEDIT_KEYS_EX]) {
-diff --git a/tc/tc_monitor.c b/tc/tc_monitor.c
-index 5b9bccbe..fdbe6e4e 100644
---- a/tc/tc_monitor.c
-+++ b/tc/tc_monitor.c
-@@ -67,7 +67,7 @@ static int accept_tcmsg(struct rtnl_ctrl_data *ctrl,
+ 			NEXT_ARG();
+ 			hw_stats = parse_on_off("hw_stats", *argv, &ret);
+diff --git a/ip/iproute.c b/ip/iproute.c
+index 067569c2..ce7c9ef2 100644
+--- a/ip/iproute.c
++++ b/ip/iproute.c
+@@ -259,9 +259,9 @@ static int filter_nlmsg(struct nlmsghdr *n, struct rtattr **tb, int host_len)
+ 		int family = r->rtm_family;
  
- int do_tcmonitor(int argc, char **argv)
- {
--	struct rtnl_handle rth;
-+	struct rtnl_handle mrth;
- 	char *file = NULL;
- 	unsigned int groups = nl_mgrp(RTNLGRP_TC);
+ 		if (tb[RTA_VIA]) {
+-			struct rtvia *via = RTA_DATA(tb[RTA_VIA]);
++			struct rtvia *rtvia = RTA_DATA(tb[RTA_VIA]);
  
-@@ -100,16 +100,16 @@ int do_tcmonitor(int argc, char **argv)
- 		return ret;
- 	}
- 
--	if (rtnl_open(&rth, groups) < 0)
-+	if (rtnl_open(&mrth, groups) < 0)
- 		exit(1);
- 
--	ll_init_map(&rth);
-+	ll_init_map(&mrth);
- 
--	if (rtnl_listen(&rth, accept_tcmsg, (void *)stdout) < 0) {
--		rtnl_close(&rth);
-+	if (rtnl_listen(&mrth, accept_tcmsg, (void *)stdout) < 0) {
-+		rtnl_close(&mrth);
- 		exit(2);
- 	}
- 
--	rtnl_close(&rth);
-+	rtnl_close(&mrth);
- 	exit(0);
- }
+-			family = via->rtvia_family;
++			family = rtvia->rtvia_family;
+ 		}
+ 		if (family != filter.rvia.family)
+ 			return 0;
 -- 
 2.53.0
 
