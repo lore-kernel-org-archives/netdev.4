@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053524;
-	b=ob68qDJB2W/f7xJeS2Zq48pd7JbLAYMNS3xgMIKT02hBdxwDgWbe5YVQJukpm+B28nQF
-	 d2o7LBVr2ERuqmuXusQoC58mbuXYHPKjoGvB64D/p7mc7DHxkh14R8hyt4yn2iWsW45Lk
-	 SjQ1pHPjojEndDmiunyPph0lkhuVCW/P/oa5oJ51H+rrYKaoh1AwhALRJBWKCI/BsgvXk
-	 7dK/+Xb6ZEoBhmFmYHBd+zS+gXOnsJDY3Aiw5bFUAaRTy76GnwsBVeTG5GcsAC3cJdpKM
-	 NXD2apjQA3osWCy3K7m2NJcgtjiYuwT3q+el0CxSCtqjukPW7SpPVLfHmWVhietoGDg==
+	t=1796053598;
+	b=v7axMdrc/ip8vwT84uItQFAK7XDHfw6hNcqAKvRz6XpHY0hRbUwebi7+QsMsitNfYUvC
+	 X9H5pIKv7+be3TVepFk0ESYbZZ//ynjUmws1lR6+08eRsvH/tqOIHwYjubLz8WfygHNji
+	 1UAk8Z+XhWXs/8MyMhK9TuJ/Dyi5M4p02wgMakK4/h2t7fJNDeBrZklDEsQVvqA6dQQFx
+	 bba/iMucThyMQZGpwyPk2cv5mAPJSnayjuwgZ24Xu0gik3qf0eKdI/4VUtPsf1kYdOhOp
+	 AQjOnxGHkoDQi82Mtih7VyYllK3fmzAjsPhoT+0kwSb2l9DXxbJP4ZgMUV75/XFdoNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053524;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=drDdiSNXSjsXPeyR5MqHfO3OvYIdpxYNQ6WK86e3dd0=;
-	b=xHObjvmnoPpUwSOFK2MjlvbiyHg0HdNOJU/ZfJzR/ofu1gCrdo5z8HbSLV+IKsuDjZ/O
-	 AQ35vIFmoZT2aixoqpSA9XV5h2V4fZXAgrE5kwU5eWVrsWr1HAyHDIwaY37TApw84+WOo
-	 sw8dJmuXzDQeQjDHA/3ucHmN+7XKknopLWSht4Ms7/Sb7mXWyzf2LPctinfPtS3CObbUi
-	 04BMWGHSLfgVxnxl+IUD01tnMF+DOAJ5HEYnphra09Q5wbDXUn5eNld4y1+BgqcMovVjT
-	 BfGd1ch5rqUh7yBTQBWieb7+yIzo7rlKLAh86qP1B0Yan2fFTyOEpwQc1eJXxGYo2/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053598;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gDdKiggkySBAFnnsDf69yNOmQ+ztJYO0Va1e67d+OvQ=;
+	b=OLGzhK5TFU/1ea86qqTWvdiztZaw5vOSq6JQJQzwCX0F7pBQDa8BpSdYFae5of1QeiUF
+	 Fwq3NUyMpKCXrpvHMS8DipM5RJv2GdVPDcJ/zjjpqAuOtT+00nd6t5/ZqVnIIR2ERS+Da
+	 +3Sw13nNqazKXbHrbxbVlr7tpTIipDKuyK0NUnWZ8Pew2E7j/LwtT7R6I4CYb8JwUlyg8
+	 eJGlm8Hsmjq4w59036rRsErrvzPiyhHQGDjo2xv6CZpgCYESSQkpu4MgnVpsMjhhiX+hl
+	 4Wt7JjB+Ko4vmZixrUGt3verrXBIXAAsYZs+PtWjIt83C54nsf45MNCHbkDCwRynRBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YrjUilg7;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NhVs/bFi";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB183606A325;
-	Mon, 30 Nov 2026 15:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB183606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDAD606A31C;
+	Mon, 30 Nov 2026 15:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YrjUilg7
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYVeg1645025;
-	Mon, 30 Nov 2026 15:45:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=drDdiS
-	NXSjsXPeyR5MqHfO3OvYIdpxYNQ6WK86e3dd0=; b=YrjUilg7BGpinsfHvNydvm
-	ghMFweChVHmJ+WHCUc5EswxKhDoGK6keRFNi60P+MfrS1c2ku8CgsSmO9LqiFvA0
-	dvdYR9XxakXC0dG1VmxmcfNe/LZRfWfimP1vMHqA+caa4WFXC3Zcm4OWyW2coAIf
-	P72WvyXasdD6Le9AmMaAO41nD38UcZ3FU8OWZVFnffBiNcgi9jraw52D91OgQ5xh
-	Opcl7z2bbCy+sHFVm9yDG0VoT733JKoEyXHnPAI6C+vTwn17CUUEVDYjosSNtK/T
-	6r9XU5kR8Iw3IHL9owIflaLftc2EiXY/WPtSMyUv/IdjGKTTZftYirHlJ/43eXRw
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt0hj2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 15:45:07 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJFR91148430;
-	Mon, 30 Nov 2026 15:45:06 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8asgncg8-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 15:45:06 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUFj4Fh24904234
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 15:45:04 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CADA75805A;
-	Mon, 30 Nov 2026 15:45:04 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7E01158054;
-	Mon, 30 Nov 2026 15:44:59 +0000 (GMT)
-Received: from [9.124.210.21] (unknown [9.124.210.21])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 15:44:59 +0000 (GMT)
-Message-ID: <da6ea2bb-7226-4b4c-81a4-88ffc3a98f91@linux.ibm.com>
-Date: Mon, 30 Nov 2026 21:14:57 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhVs/bFi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63AB1F000C1;
+	Mon, 30 Nov 2026 15:46:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796053597;
+	bh=gDdKiggkySBAFnnsDf69yNOmQ+ztJYO0Va1e67d+OvQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NhVs/bFilKwxUP9eimAmQ4uIJV9M6CjQnvO/ekuxA2jQ3lzIPR5NdUWJBgd1UBLTW
+	 Lsm0Ri7mvru2Cbfi1Smqose4H4vIQqFsCchT9KW2oRSBrd0MPpW7HCWfZK1AHEPfwn
+	 pl2++44Xcd2CDGBsVsbub2BMVnU1vfQq7bqKuozXWEgk8LPxzuBeHrYdBRF7odgZDZ
+	 a/b88BmEfqhlM4OrVZNg6mMMq50wjgMrB7U01RkuMigJITotFAxMJ9bvxzf7jyEPhx
+	 6q5VOlLPVvYRxga0dCM3hfjD58SAOVuNHhSj4SFNnq5c69dfw7PRaQk6uq6qT/ITJ3
+	 hWn2mt9QkHoAA==
+Subject: Re: [PATCH net-next 1/3] ppp: transmit data frames without the unit
+ and channel locks
+From: netdev-bot+sashiko@kernel.org
+To: julius@bairaktaris.de
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ shuah@kernel.org, qingfang.deng@linux.dev, gnault@redhat.com,
+ bigeasy@linutronix.de, 26031212468@stu.xidian.edu.cn,
+ linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Mon, 30 Nov 2026 15:46:36 +0000
+Message-ID: <179605359638.3146.9210576638379871377@kernel.org>
+In-Reply-To: <20261129144319.1489366-2-julius@bairaktaris.de>
+References: <20261129144319.1489366-2-julius@bairaktaris.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,127 +66,240 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net v4 0/8] net/iucv: serialize the HiperSockets
- receive path with the socket lock
-From: Hidayath Khan <hidayath@linux.ibm.com>
-To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
-        Alexandra Winter <wintera@linux.ibm.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: Thorsten Winkler <twinkler@linux.ibm.com>,
-        Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
-        linux-s390@vger.kernel.org
-References: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me>
- <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com>
-Content-Language: en-GB
-In-Reply-To: <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: FwhNuBqLUM0NJ5fQpiM6Y6fApB28VPX3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX/PFZtV8z7MdX
- jRQtYDQDUrD2IJdDjZaqYQOFUAv4JgRzDEDNABvmrMZrSIPGVv1cpUoG4ngcre65lh37zADjEab
- 4vjDv35k7Rb/THBcNd2r+DFLAoWSDWHwYssmo1etI81xqidZBxutyeNw+y+XmAIvdjCDf3m8Of7
- BXZc/bFKppsbsjbJjEmXYrfWhK/L9ehUnPs0mFB+qLQ7B3hKwBqc1DT+fy+7fgv+BjDYJgNkKiv
- Ovt+j+RCY4AGIhZLeY1Up/fHCHNddEF8zpDC5r7LB5TUAnn0lq5rA8nnunFfCn/sBcPqBDNHqKP
- mUlmqEAnDxeNt0WPxngWOD/wdqwOReN6BhyW9W0YgV9OF9ZAZmLf9l5Zln+z+eQjUIFduRiLzz/
- RRyzubKgZGQRo1HQPLeRc9E5b4zkmw410Xoh2BUDrTZ6kSr3kfieig7cg85jwj8PdQScMqgSwvC
- p/hekDco4NKgU5hJOgQ==
-X-Proofpoint-GUID: FwhNuBqLUM0NJ5fQpiM6Y6fApB28VPX3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX71xr+g8o0gCl
- +ddFErAS/Ldcoe9ql0eLNadkZ1asMURr3u4CHcyoK98fsA7/HJHHRpeNYcg8GDItZHyUEqpXuHO
- KEe5X+6SM0GCZwvqI4STuTGfzMxYDW0=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d9a03 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=AdUxwWreVLD3XBN1YcEA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300062
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On 30/11/26 2:04 pm, Hidayath Khan wrote:
-> Hi Bryam,
->
-> Here are the Stage 1 v4 patch series results from the z/VM machine.
->
-> One z/VM guest with two HiperSockets, 7.4.0-rc4+, 4 CPUs, 
-> afiucv_test_locking_hs.
-> Baselines in brackets are my v1 run on net-next.
->
->   sk_shutdown      0 misses / 97678 cycles     (565 / 7281)
->   shut_rd          0 misses / 148 cycles       (32 / 212)
->   recvrecv         0 backwards / 4.2M words    (3917 backwards)
->   rxclose          0 of 127 races              (51 / 906)
->   fin_wake         32086 EOF, 0 ENOTCONN       (ENOTCONN 13627 / 13627)
->   msglimit_bound   0 lost / 16470 cycles       (1 lost / 6297)
->   backlog          0 lost over 312602 windows  (guard)
->
-> msglimit_bound also ran three times for 300 s: 41234, 41393 and 41226 
-> cycles,
-> no data lost in any of them.
->
-> KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP: no report from any 
-> scenario. That
-> is the control I expected rather than a result, since stage 1's 
-> defects are
-> missing locks and show up as lost data or a wrong errno, not as bad 
-> memory.
->
-> KCSAN: no af_iucv report left that this series owns. In a v3 run I did 
-> not
-> post I had 19 reports between afiucv_hs_dispatch and iucv_send_ctrl, 
-> and they
-> are gone, so 2/8 does what it says on the z/VM machine too.
->
-> Note: KCSAN has one af_iucv pair left, 22 reports: __iucv_sock_close 
-> against
-> afiucv_hs_rcv on hs_dev, read from the NAPI receive path and written from
-> close(). 1/2 of the two net fixes covers it, as your cover letter says.
->
-> I went through the series as well. Two questions on 6/8, neither of which
-> should change behaviour.
->
-> In afiucv_hs_backlog_rcv(), on a data, SHT or WIN frame dev stays NULL 
-> and
-> tracker is never set, and the netdev_put() at the end still runs. 
-> Harmless,
-> since netdev_put() tests dev first, but should it be under if (dev) 
-> rather
-> than passing the address of an uninitialised local? The rest of that 
-> function
-> looks right to me, including copying dev and the tracker out before the
-> dispatch consumes the skb.
->
-> afiucv_hs_backlog_add() reads sk->sk_max_ack_backlog plainly in 
-> softirq, while
-> iucv_sock_listen() writes it plainly under lock_sock(). 
-> sk_acceptq_is_full()
-> uses READ_ONCE(), and v2 had a WRITE_ONCE() in listen() that v3 dropped.
-> Should both be marked again? KCSAN did not report it here and a stale 
-> read
-> costs one frame of budget, so this looks like annotation rather than a 
-> bug.
->
-> On your question about 2/8, and on the stable tags and which tree the 
-> later
-> patches belong in: Alexandra and I will come back to you on those 
-> together.
-2/8 stays a patch of its own.
+Critical: 0 · High: 1 · Medium: 0 · Low: 3
 
-The series should go to stable as a unit. Could you say in each 
-changelog why
-the patch is needed in stable ? Is 5/8 included as a prerequisite ?
->
-> Thanks,
-> Hidayath
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] ppp: race with ppp_unregister_channel() causes NULL deref and
+  UAF in ppp_xmit_lockless()
+- [Low] Baseline decision: false positive, resolved later in the series.
+- [Low] When `ppp_set_compress()` (drivers/net/ppp/ppp_generic.c)
+  installs a transmit compressor while `ostate` is NULL, it now always…
+- [Low] The channel API documentation was not updated for the new
+  `lockless_xmit` contract, and this is still true at the end of the…
+
+--
+
+ppp: transmit data frames without the unit and channel locks
+
+This adds ppp_xmit_lockless(). It sends data frames straight to the first
+channel under RCU, without ppp->wlock and pch->downl, as long as no
+multilink, compression, VJ, loopback, filter or backlog work applies.
+Channels opt in with a new lockless_xmit flag, and ppp_set_compress() now
+waits for a grace period after it installs the first transmit compressor.
+
+> diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+> index bd5a7630f297d..89a756ae3f4a2 100644
+> --- a/drivers/net/ppp/ppp_generic.c
+> +++ b/drivers/net/ppp/ppp_generic.c
+
+[ ... ]
+
+> @@ -1660,8 +1660,73 @@ static void ppp_xmit_flush(struct ppp *ppp)
+
+[ ... ]
+
+> +static bool ppp_xmit_lockless(struct ppp *ppp, struct sk_buff *skb)
+> +{
+
+[ ... ]
+
+> +	rcu_read_lock();
+> +	pch = list_first_or_null_rcu(&ppp->channels, struct channel, clist);
+> +	if (!pch)
+> +		goto out;
+> +	chan = pch->chan;
+> +	if (!chan->lockless_xmit)
+> +		goto out;
+> +
+> +	skb->dev = dev;
+> +	/* Do not dirty a cache line shared by all CPUs for every frame. */
+> +	if (READ_ONCE(ppp->last_xmit) != now)
+> +		WRITE_ONCE(ppp->last_xmit, now);
+> +	dev_sw_netstats_tx_add(dev, 1, skb->len - PPP_PROTO_LEN);
+> +
+> +	if (unlikely(!chan->direct_xmit && skb_linearize(skb)))
+> +		kfree_skb(skb);
+> +	else if (WARN_ON_ONCE(!chan->ops->start_xmit(chan, skb)))
+> +		kfree_skb(skb);
+
+[Severity: High]
+Can ppp_xmit_lockless() see a channel that ppp_unregister_channel()
+has already torn down?
+
+The lockless path reads pch->chan without downl and without a NULL
+check. It then dereferences chan->lockless_xmit and calls
+chan->ops->start_xmit(). The comment above the function says this is
+safe because the channel stays registered until
+ppp_disconnect_channel() has unlinked pch->clist and waited for a
+grace period. That only holds when the ppp_disconnect_channel() call
+made by ppp_unregister_channel() is the one that does the unlinking.
+
+PPPIOCDISCONN calls ppp_disconnect_channel() with ppp_mutex held, but
+ppp_unregister_channel() calls it without ppp_mutex, so the two can
+run at the same time:
+
+CPU0 (PPPIOCDISCONN)            CPU1 (channel teardown)
+ppp_disconnect_channel()
+  pch->ppp = NULL under upl
+                                ppp_unregister_channel()
+                                  ppp_disconnect_channel()
+                                    sees pch->ppp == NULL, returns
+                                  pch->chan = NULL under downl
+                                  returns, driver frees chan
+  ppp_lock(ppp)
+  list_del_rcu(&pch->clist)
+  synchronize_net()
+
+Until CPU0 reaches list_del_rcu(), pch is still the first entry on
+ppp->channels. A sender on another CPU can then load pch->chan as
+NULL and oops on chan->lockless_xmit. A sender that loaded chan just
+before CPU1 cleared it can still be inside chan->ops->start_xmit()
+after the driver has freed the channel. Nothing waits for a grace
+period between pch->chan = NULL and the driver freeing chan.
+
+PPPIOCCONNECT has a similar window. If ppp_connect_channel() takes
+downl after ppp_unregister_channel() has returned from
+ppp_disconnect_channel() but before it clears pch->chan, it sees a
+non-NULL chan and links pch onto ppp->channels. pch->chan then goes
+to NULL while pch stays on the list.
+
+The locked path survives both, because ppp_push() checks pch->chan for
+NULL under downl and drops the frame. The new path doesn't take downl,
+so the same races now end in a NULL deref or a use-after-free. They
+are reachable from ordinary teardown, for example a PPPoE PADT or a
+socket close racing with pppd's PPPIOCDISCONN. A process with
+CAP_NET_ADMIN in a user namespace can also trigger them on purpose.
+
+Would it be enough to read pch->chan with READ_ONCE() and bail out on
+NULL here? ppp_unregister_channel() would then clear it with
+WRITE_ONCE() and wait for a grace period before it returns to the
+driver. Or would you rather serialise the two ppp_disconnect_channel()
+callers so that the existing synchronize_net() always runs before
+pch->chan is cleared? The second option would not cover the
+PPPIOCCONNECT case on its own.
+
+[Severity: Low]
+Should Documentation/networking/ppp_generic.rst and the start_xmit comment
+in include/linux/ppp_channel.h be updated for the new lockless_xmit
+contract?
+
+ppp_generic.rst still lists this as a guarantee of the generic layer:
+
+  * The generic layer will not call the start_xmit() function for a
+    channel while any thread is already executing in that function for
+    that channel.
+
+It also says start_xmit() may return 0 for flow control, and that the
+generic layer will retry the frame after ppp_output_wakeup(). The
+struct ppp_channel_ops comment for start_xmit still says "Returns 1 if it
+was accepted, 0 if not".
+
+For channels that set lockless_xmit, ppp_xmit_lockless() calls start_xmit()
+from several CPUs at once without pch->downl. It can also run at the same
+time as ppp_push() and __ppp_channel_push(), which do hold downl. A 0
+return here gives a WARN and drops the skb instead of queuing it.
+
+The downl comment in struct channel says it protects chan and the
+file.xq dequeue. That is now incomplete, because pch->chan is read here
+under RCU only.
+
+The only place the new rules are written down is the field comment
+"concurrent start_xmit, never 0". As far as I can tell, no Documentation/
+files change anywhere in the series.
+
+> +	ret = true;
+> +out:
+> +	rcu_read_unlock();
+> +	return ret;
+> +}
+
+[ ... ]
+
+> @@ -3153,11 +3218,17 @@ ppp_set_compress(struct ppp *ppp, struct ppp_option_data *data)
+>  			ocomp = ppp->xcomp;
+>  			ostate = ppp->xc_state;
+>  			ppp->xcomp = cp;
+> -			ppp->xc_state = state;
+> +			WRITE_ONCE(ppp->xc_state, state);
+>  			ppp_xmit_unlock(ppp);
+>  			if (ostate) {
+>  				ocomp->comp_free(ostate);
+>  				module_put(ocomp->owner);
+> +			} else {
+> +				/* Compression can start with the next CCP
+> +				 * frame from pppd; let lockless senders that
+> +				 * saw no compressor finish first.
+> +				 */
+> +				synchronize_net();
+>  			}
+
+[Severity: Low]
+Does this need to hold up every PPP ioctl on the system for a full grace
+period?
+
+ppp_ioctl() and ppp_compat_ioctl() call ppp_set_compress() with the global
+ppp_mutex held:
+
+ppp_ioctl()
+    mutex_lock(&ppp_mutex);
+    ...
+    ppp_set_compress()
+        synchronize_net();
+
+This happens on the first transmit PPPIOCSCOMPRESS of a session and again
+after every ppp_ccp_closed(). While it runs, all other PPP ioctls on every
+unit in every namespace wait behind it.
+
+The wait only matters for units whose first channel sets lockless_xmit.
+pptp, l2tp, async and sync units pay for it too, even though they can never
+take the lockless path. Could the wait be skipped for those units?
+
+PPPIOCDISCONN already calls synchronize_net() under ppp_mutex through
+ppp_disconnect_channel(), and this one runs once per CCP negotiation, so
+the cost is modest. The commit message mentions the wait. It doesn't say
+that the wait runs under the global mutex or that every unit pays for it.
+
+[ ... ]
+
+> diff --git a/include/linux/ppp_channel.h b/include/linux/ppp_channel.h
+> index 15bc3aa4f1715..a0de060623a11 100644
+> --- a/include/linux/ppp_channel.h
+> +++ b/include/linux/ppp_channel.h
+> @@ -44,6 +44,7 @@ struct ppp_channel {
+>  	int		speed;		/* transfer rate (bytes/second) */
+>  	bool		direct_xmit;	/* no qdisc, xmit directly */
+>  	bool		xmit_offload;	/* accepts GSO and CHECKSUM_PARTIAL skbs */
+> +	bool		lockless_xmit;	/* concurrent start_xmit, never 0 */
+
+[Severity: Low]
+Nothing in this patch sets lockless_xmit. With this patch applied on its
+own, ppp_xmit_lockless() always takes the goto out after this check:
+
+	if (!chan->lockless_xmit)
+		goto out;
+
+So the new path is never used.
+
+The next patch in the series, "pppoe: transmit without the PPP channel
+lock", adds po->chan.lockless_xmit = true in pppoe_connect(), so this is
+resolved by the end of the series. pptp and l2tp intentionally don't opt
+in.
+
+Would it help to say in the commit message that the first user comes in
+the next patch?
+
+>  };
+>  
+>  #ifdef __KERNEL__
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129144319.1489366-1-julius%40bairaktaris.de
