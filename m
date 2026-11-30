@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068396;
-	b=XuGlr4SY7RRXsRK4adm+uKTERokgEA5E0FVvVuah6kbYTVmPzUwhitMgoyPnAjYqcvvM
-	 u7UNHia44eGBd+mecf+P4/VXv/CgOKee7MQxoc7Lwi4wqtRP+E7ZG22nG28D7ufg4YI0F
-	 HhabnFBHBIF3LlKqrkZqCsCxlR+5AIQB6wgkHRgl8bzVF+Q37EYnRXrYuDT7oZv8RzNuO
-	 eQqz7A5xBbEq/HHE4cOn9igjPCZOglKMxrf7oyWSeSqA/WvUu3dCOoieOpx0Ngl5rZSbK
-	 FVDLePZtcMEWBXZAJftXS4k7ugxYwOpAkFxhUscliZMbOSUjqyQ+aa+9NKyGfptfADg==
+	t=1796068401;
+	b=4ZviqHg5QOW8shG6VnHQHA3DCk3DJLdGRp7gnrPdiO61hMLyUW6w17PlzigCmFzGVY9y
+	 w4c1ubXr5mpsjutdlj1aUShIiB+SuBt8sagNRCb39Sz8urGlAkYD79wSG1UdQix7ClGJf
+	 cU3QPPtVTVU5ePkcELpPUtfnwP4Gkpxeh5yWh4VxERMT6LyE4AksapoW8EqbaFseqYNpJ
+	 zuQVH7Cu9ogL/J2+1zNktpp96S76eHiCDRlLvjhMtCjcVDj3GEnrScb2M1EHxWL74dPT+
+	 Olgjab+NS7Eq+sHUxzHey+/2JtixqgpgkbBMkaEV7sqzFeEgK44lWyjOltJOegDft4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068396;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=o+a0LQGIw9yTI/BKGmDgQuZcjg1fAt5CxjPSz1idsxk=;
-	b=voBDqjV+0loA3TI59fi50egTP4NqCG7UdsKLggBulfZI8MLviffF2UWfjtfFsM7PlYBA
-	 LKXempq3TmSRlhwYGOB+khmBQ/0oh8VgMjTEAdTekdGi4g6A7hl3aQhD2OgpChswHnuOs
-	 vM6+OnxLCpRKyKJLZHZ1Fn9V91m0y1OC2Y/jEGBlUIlPEicj41temV7WyZqpvPdNyvBOY
-	 cD+BtMcAM87wYENofF4BF5H4+huUemL/tHzx2X0AQrKGYXlmplZNeX2vK3C5GaDIWYzoL
-	 tgDltEjMmaGKvLSC6y2fUBB30Cf5nNLXDw5qVSigl0ViuFYYCcYxUnlvznrUVNTbilQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068401;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=o76cAHQBYFVXg+DEggK6eIDMj6pjZ7QopE1oxMQPNvM=;
+	b=TCP4fXPKYlAIzR/cPiGmA35rM3uuUKJvZbEih/Gr7fjZ6Rn9cDxjbzjsp8A5bZLghaIN
+	 g5YNgVSX3z+O+bmO5/MhTx4wYWCD2ZxN6R61HmZMn9vQzN7Dpa8z7D06yNVFo/W1D2Gls
+	 CfPhidKl2KxqWWwSnnQVSqQTkqh+IcWlVEHyoMXfi6h4JVn7O+f/ztacHImKwLWrEMSdg
+	 j+p6lwcssqF5Bawc0qg4oHr7Px4a9rYAWb/BFbtQbulD0db+fLYjIE0GPovuuk6imm9fa
+	 aAqmLmInWXXwT302JM7RWfnQRS+up3QyS74Y0axEa5yOu70kbBUL36mSW5upfNzNgxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9wTPFAv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyKOVrBZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E27606A325;
-	Mon, 30 Nov 2026 19:53:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C67C606A32D;
+	Mon, 30 Nov 2026 19:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9wTPFAv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9718F1F0089C;
-	Mon, 30 Nov 2026 19:53:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZyKOVrBZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7E991F00924;
+	Mon, 30 Nov 2026 19:53:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068396;
-	bh=o+a0LQGIw9yTI/BKGmDgQuZcjg1fAt5CxjPSz1idsxk=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=n9wTPFAvfAe9PHyjdQP3rrmkup44ALegpi+2RCr8fapNgxygF5F5PH6qLAE1eM6Q6
-	 ybgphM7CltT8WerZYwU1zzvsAtNiYHaGectytamIqTTlilhO8e5ELAvRrTO0Ys8nvm
-	 SNGgLVEobdKHjLsW0jG2Uh12YWPU8717Em9piT4EJZ82lrLY7i4ww9YHzmlY8TChO2
-	 oxfj9csV2A/IGjr07lvsdLbts3dG9jJj8u7UEOBnmzQsHZPa0xUx00DwrcLIfuWZjk
-	 PNgeORSKjPI36vYhFOmUY5IqHxZcCvcMBEeMFaZkwqmufOg8bSBx4Ge4/uM7MhXXQX
-	 tsXpoRigSz4/w==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Jason Xing <kerneljasonxing@gmail.com>, willemb@google.com,
- magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, sdf@fomichev.me,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, Jason Xing
- <kerneljasonxing@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH net v3 2/2] xsk: fill in header offsets for TX checksum
- offload
-In-Reply-To: <20261129111056.11124-3-kerneljasonxing@gmail.com>
-References: <20261129111056.11124-1-kerneljasonxing@gmail.com>
- <20261129111056.11124-3-kerneljasonxing@gmail.com>
-Date: Mon, 30 Nov 2026 20:53:12 +0100
-Message-ID: <87tskyyu3b.fsf@all.your.base.are.belong.to.us>
+	s=k20260515; t=1796068400;
+	bh=o76cAHQBYFVXg+DEggK6eIDMj6pjZ7QopE1oxMQPNvM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZyKOVrBZJMxnUv2QCU8tOIKwVTzqcwhxJjZXAcj2VCMJHtSwrFuGiS1t9FTi6qUx1
+	 CHmWmqe1LVgStM8hQ8xKD6bwiiA/SFwJc5c/AarkymKkvwTT8wW/KYUK+jQCR7Rolc
+	 tseRXaeeDPtVH3vo/mkm4dlaVPxrRmTnh5wRmqz6XVdNhi8sisFG87h852zGNa/vem
+	 mV5rFHR8/koOS8CEgE8czR1LJDeEpi+C4OFnVTU8vBfu+86nMOj3J0RETqQiTzz50V
+	 /BQUb84jSYkAJfc++Frv7feJ47B7lfFsjuoW1BdKqior3zQMfolLpVrhZNc5gDsXHY
+	 ITjDANa/LMIpQ==
+Date: Mon, 30 Nov 2026 19:53:15 +0000
+From: Simon Horman <horms@kernel.org>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>,
+	Akiva Goldberger <agoldberger@nvidia.com>,
+	Gal Pressman <gal@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+	Mark Bloch <mbloch@nvidia.com>, Moshe Shemesh <moshe@nvidia.com>,
+	Or Har-Toov <ohartoov@nvidia.com>,
+	Saeed Mahameed <saeedm@nvidia.com>, Shay Drory <shayd@nvidia.com>
+Subject: Re: [PATCH net-next V2 5/5] net/mlx5: LAG, enable LAG over functions
+ that do not represent a physical port
+Message-ID: <20261130195315.GJ804035@horms.kernel.org>
+References: <20261120075959.2533702-1-tariqt@nvidia.com>
+ <20261120075959.2533702-6-tariqt@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,130 +67,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120075959.2533702-6-tariqt@nvidia.com>
 
-Jason Xing <kerneljasonxing@gmail.com> writes:
+On Fri, Nov 20, 2026 at 09:59:58AM +0200, Tariq Toukan wrote:
+> From: Shay Drory <shayd@nvidia.com>
+> 
+> LAG membership assumes every member represents a physical port.
+> A nested LAG of VFs/SFs does not fit that assumption; its member
+> functions sit behind a multi_uplink_eswitch and each reports
+> num_lag_ports < 2, so they do not represent a physical port.
+> 
+> Detect this with mlx5_virt_lag_is_supported(): let such a function join
+> the LAG in mlx5_lag_add_mdev(), and skip the MLX5_LAG_XA_MARK_PORT mark
+> and the PORT_CHANGE event notifier in mlx5_ldev_add_mdev(), since it is
+> not a physical port.
+> 
+> These function only support MPESW, and netdevs addition to LAG is only
+> needed for linux bond. Hence, don't allow such a lag to add netdevs to
+> itself. For the same reason, don't register the LAG netdev notifier for
+> it. Multipath LAG is not supported either, so skip mlx5_lag_mp_init()
+> and do not register the FIB notifier for it.
+> 
+> Such a function may report num_lag_ports == 0, which ldev->ports keeps
+> as is. Report at least one port from mlx5_lag_get_num_ports(), so user
+> would avoid divide by 0.
+> 
+> Such a function selects the uplink through port_select_eswitch, not
+> through a TX port affinity. Yet once its LAG is active, RDMA sets
+> lag_active, and mlx5_ib_lag_should_assign_affinity() then assigns a TX
+> port affinity to every QP, bypassing the num_lag_ports > 1 and
+> lag_tx_port_affinity capability checks. Make
+> mlx5_ib_lag_should_assign_affinity() return false for such a function.
+> 
+> Signed-off-by: Shay Drory <shayd@nvidia.com>
+> Reviewed-by: Moshe Shemesh <moshe@nvidia.com>
+> Reviewed-by: Mark Bloch <mbloch@nvidia.com>
+> Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
 
-> An XDP_TXMD_FLAGS_CHECKSUM request is turned into an skb carrying
-> CHECKSUM_PARTIAL by xsk_skb_metadata() where csum_start/csum_offset/
-> ip_summed are set.
->
-> However skb->protocol stays 0, the offload never actually reaches
-> the hardware and checksum ends up being computed in software:
-> 1. harmonize_features() strips the checksum features on devices.
-> 2. ice_features_check() rejects the frame on NETIF_F_HW_CSUM capable ice.
->
-> The frame layout comes from user space, and request.csum_start is
-> already the offset of the L4 header from the start of the frame, so the
-> transport header is known exactly.
->
-> Only the L2 length has to be found, by parsing the Ethernet header and,
-> when present, the VLAN tag stack. skb_header_pointer() is used for that,
-> so it works for frames whose data is not in the linear part of the skb.
->
-> skb->protocol is set to the outer ethertype, as the rest of the stack does
-> for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
-> keep seeing the tags. can_checksum_protocol() and the drivers get the L3
-> type through vlan_get_protocol(). The mac header is anchored by
-> __dev_direct_xmit() in the previous patch.
->
-> A frame whose L2 header cannot be parsed, whose L3 type is not IPv4 or
-> IPv6, or whose csum_start does not leave room for an L3 header is left
-> untouched, so validate_xmit_skb() keeps deciding between hardware offload
-> and software checksum as before.
->
-> The patch is based on Maciej suggestion: 1) do not rely on mac header that
-> probe in AF_PACKET uses, 2) use skb_header_pointer and walk vlan tags to
-> inspect the accurate location of each field that existing drivers
-> possibly use.
->
-> [1]: https://lore.kernel.org/all/arKm5gCaERk6MaGA@boxer/
->
-> Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload suppo=
-rt")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-> Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-> ---
->  net/xdp/xsk.c | 51 +++++++++++++++++++++++++++++++++++++++++++++++----
->  1 file changed, 47 insertions(+), 4 deletions(-)
->
-> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> index 52d538160e0a..58f77af6100d 100644
-> --- a/net/xdp/xsk.c
-> +++ b/net/xdp/xsk.c
-> @@ -11,8 +11,12 @@
->=20=20
->  #define pr_fmt(fmt) "AF_XDP: %s: " fmt, __func__
->=20=20
-> +#include <linux/if_arp.h>
-> +#include <linux/if_vlan.h>
->  #include <linux/if_xdp.h>
->  #include <linux/init.h>
-> +#include <linux/ip.h>
-> +#include <linux/ipv6.h>
->  #include <linux/sched/mm.h>
->  #include <linux/sched/signal.h>
->  #include <linux/sched/task.h>
-> @@ -1025,12 +1029,51 @@ static int xsk_skb_metadata(struct sk_buff *skb, =
-void *buffer,
->  	return 0;
->  }
->=20=20
-> -static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *po=
-ol)
-> +static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
->  {
-> -	if (unlikely(pool->tx_sw_csum &&
-> -		     skb->ip_summed =3D=3D CHECKSUM_PARTIAL))
-> +	struct ethhdr eth_buf, *eth;
-> +	int nhoff =3D ETH_HLEN;
-> +	unsigned int l3_min;
-> +	__be16 proto;
-> +
-> +	if (unlikely(skb->ip_summed !=3D CHECKSUM_PARTIAL))
-> +		return 0;
-> +
-> +	if (unlikely(pool->tx_sw_csum))
->  		return skb_checksum_help(skb);
->=20=20
-> +	if (unlikely(skb->dev->type !=3D ARPHRD_ETHER))
-> +		return 0;
-> +
-> +	eth =3D skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
-> +	if (unlikely(!eth))
-> +		return 0;
-> +
-> +	proto =3D eth->h_proto;
-> +	if (eth_type_vlan(proto)) {
-> +		proto =3D __vlan_get_protocol(skb, proto, &nhoff);
-> +		if (unlikely(!proto))
-> +			return 0;
-> +	}
-> +
-> +	switch (proto) {
-> +	case htons(ETH_P_IP):
-> +		l3_min =3D sizeof(struct iphdr);
-> +		break;
-> +	case htons(ETH_P_IPV6):
-> +		l3_min =3D sizeof(struct ipv6hdr);
-> +		break;
-> +	default:
-> +		return 0;
-> +	}
-> +
-> +	if (unlikely(skb_checksum_start_offset(skb) < nhoff + l3_min))
-> +		return 0;
-> +
-> +	skb->protocol =3D eth->h_proto;
-> +	skb_set_network_header(skb, nhoff);
-> +	skb_set_transport_header(skb, skb_checksum_start_offset(skb));
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-I think you can drop skb_set_transport_header(). The core does it in
-validate_xmit_skb().
-
-(Sashiko's medium one is IMO correct...)
-
-
-Bj=C3=B6rn
