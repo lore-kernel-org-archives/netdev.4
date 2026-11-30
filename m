@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047431;
-	b=Ec47upuJUBMo4TsNzjpBRB5xLLGPon8LaRl9tyoNsb+Uo61pWf3yz+pe8rH8FcruZb7P
-	 dkFWi0ww0VBTBqmh/FxdpMwCRqYeWeoqf1mprOzDO/SuOGCD9qV063i/8TLC5WPgmFFwQ
-	 CsQFFuMfz4LhxGySOA93AjKfOKd8WaCdJMvFUS7f2CXxBi171Uh01uOe3m3mrR2j2t3He
-	 zpvk56eWQl3bR0iLk2eZiISxur9+pYIOK8Jz0U7gp9ioTsEZGn9EfWeIBFD9Vnx4/N2w1
-	 bXL2TLbRgZkvEBJBeItHJt6Iik1Fq7hJ5YrLsJo7hRHyny16x9x3VRzB/F+fV0jP9KQ==
+	t=1796047441;
+	b=dr70kqpxE4KspZERnHvhZMnsFwSNeX5EPS9QoUI9+pRzDCmiZoMV+eIlDcqJ/9mFFeRC
+	 BYuKWjjr+xd01UpQEszQYYgLKpHpMz4T0kln5Qj9XUZMQu7Ebohbjpt++4PQ5o7HMPoyL
+	 W+HNtXnd0NCbafWCooMhAECarcxllCeIxiyQu8aGlkm4sjpaBVaWUIuiuDUuo0K2veamd
+	 y6Th/Q4NZmP5qv5v7m5x7jK79V5GGYBaokXKc5wal8xLns2Vpci7+01F25UrBqFq3atmg
+	 v/KtZRK6epRN+LAe4GB+MjNZjp/aXN4SdJx8u56XXmhyYCNNrtBK8oIfNHc3RRh3olg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047431;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047441;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=U0FdGm1EvNU9FIN1hUENLGDarB+ibtotUk3IyxHG7Nvrl5LjNHgybgorWxA6rvThB4ki
-	 SkeP/W/deXz1jnPDCIX8nqEYwAk+0GvLernp66fk4JGggvGlcWYYioiqmHLqIXe3Zlnva
-	 dtKMzm8OY2t7AwNaHh6dfXeTwc7mDlTjThm/tjSQuzAfpTxr46eXibzZS2EDURt9Cye5A
-	 70LpGaktSkJTj/2hZNeFkHI64RCmb7bSwMTxcSnPIkFaEwwt2gK3KGzyXbucfuoUj7H5A
-	 mJ5SRvFTXPywXPUNCABU0dvAA1sTOGscQjLlsQYrkToCasEcekydYd1pag0D1dByRqA==
+	bh=UDVg3jfxCISQgUIA5Q9WQ72q7G4PujAg7sd1z66FkYw=;
+	b=RSw4s4oEq/QvwcNkAFOmaTdPmNB6Ru4q4hrnPuyKNgRQlZxVnnP3muDddUiqL4vecrps
+	 0xyGwiJY1jyiCrPz9KKgXK5uqTNiPtQQnyKAWhj7yXJRBlzjscQp2CNkAC5UXShtCHkZ5
+	 xVoD1bOGpI1T8btn+VfLSyBZc2sJYBSrEiJ8KdKULQ6wuVvKSuMA+pjb5S86I8GaZ1hYo
+	 YhttIIF0JrY7DtmFbHZFwavNKjgVNfVNBXGHp2Va9xMyLO1fvLAsXLr/f+GjxJEi1MYsj
+	 NIxvSd0RK3RkSf/kE7GIdr79uEDZDjhYsnfabDLOkOM07Fe23E6ddNHq2lEwv6CaROQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCxUDR7Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AebxNklF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E382606A327;
-	Mon, 30 Nov 2026 14:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D90606A327;
+	Mon, 30 Nov 2026 14:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCxUDR7Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05E0A1F00898;
-	Mon, 30 Nov 2026 14:03:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AebxNklF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63BB51F0089A;
+	Mon, 30 Nov 2026 14:04:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047430;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RCxUDR7YwkWTmRYj537h++lzA7h3I7aX/HfQIkeCHFjkWQmQbIv+jVFHJZrERszde
-	 +g7nA4jsfhyjNs2Pv0hRS9au9rZYREva9GjrQVp0WGKXHrGtkCdJe2Rdgzu0FYUy4c
-	 K2RKebfLaXTGiiOEd38SMWZwAOSGBDQVeqj3EmIn7pIsLar7T63teQf9+aftAJz1Vk
-	 TWaEbZ12tZUOeQzWtIN+EdiAb6o7onyDZ20IJyptb1eXNgiVZEZVNPZt59pOJyM4Ba
-	 n56MWEFJBc7U2L7jILGnC1Dti5VDMEcbhrWkYgPXCu0MI9GqkboFGyvVdjjrmBcolT
-	 RVPe3YxhOX2RA==
-From: netdev-bot+sinfo@kernel.org
-To: Ziyu Zhang <ziyuzhang201@gmail.com>
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, roid@nvidia.com,
- baijiaju1990@gmail.com
-Subject: 
- Re: [PATCH net v3] net/mlx5e: Wait for flow setup outside encap_tbl_lock
-Date: Mon, 30 Nov 2026 14:03:49 +0000
-Message-ID: <179604742955.3305.14806519989220505727@kernel.org>
-In-Reply-To: <20261130140215.66953-1-ziyuzhang201@gmail.com>
-References: <20261130140215.66953-1-ziyuzhang201@gmail.com>
-Auto-Submitted: auto-generated
+	s=k20260515; t=1796047440;
+	bh=UDVg3jfxCISQgUIA5Q9WQ72q7G4PujAg7sd1z66FkYw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=AebxNklFzeDIos3/M1R43QPJRBkUSNNk0BdEWGZ4e0sz2V98rsOE0NGoq0374olkh
+	 F/7SN1PWVkq1gDZI0RIjPcOkG1/4wXjeGOdhdjurqMc4UUiV0hGEG5kAof25cG9Jhw
+	 SqfV0hGcUrR2pgN2J8IThq5aSsP76piEVxc/du63NWf9ikPcnVdwNPjdPhUDJ6+cwY
+	 mdQWD/Ym9CMvGays+74y3YUUz09Wh7eETcSr9Wxu2r9LZoJPj9Y0ap4HLKbYyJ0av8
+	 JiP/3ksqUvebXMnyqMfHw7dXpU9jpe0Sfb8D6ptf4Px1gQQXI7Yo5tQggSb0PRMqYY
+	 tHd3ye+Ldmvkw==
+Subject:
+ Re: [PATCH net v2 1/2] mac802154: free the skb when MLME TX is rejected
+From: netdev-bot+sashiko@kernel.org
+To: leegun25@proton.me
+Cc: miquel.raynal@bootlin.com, alex.aring@gmail.com, stefan@datenfreihafen.org,
+ linux-wpan@vger.kernel.org, netdev@vger.kernel.org, kuba@kernel.org
+Date: Mon, 30 Nov 2026 14:03:59 +0000
+Message-ID: <179604743967.3146.9395968096525674183@kernel.org>
+In-Reply-To: <179595738440.2351517.6900122072700162037@proton.me>
+References: <179595738440.2351517.6900122072700162037@proton.me>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,21 +63,51 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi!
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Low priority / nit picks for your consideration:
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+- [Low] This commit was applied with its mbox headers left in.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+--
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+mac802154: free the skb when MLME TX is rejected
+
+This commit makes ieee802154_mlme_tx_locked() free the skb on its two
+early -ENETDOWN return paths. Callers expect the function to consume the
+skb, so it was leaked on both paths before this change.
+
+Link: https://lore.kernel.org/linux-wpan/179370015236.488856.9062135405491525675@kernel.org/
+
+> mac802154: free the skb when MLME TX is rejected
+>
+> >>From 0fb563b521939707808b720d3e5801b3370c97f2 Mon Sep 17 00:00:00 2001
+> From: Lee Keon-Hyeong <leegun25@proton.me>
+> Date: Fri, 27 Nov 2026 11:42:37 +0900
+> Subject: [PATCH net v2 1/2] mac802154: free the skb when MLME TX is rejected
+
+[Severity: Low]
+This isn't a bug, but it looks like the mbox headers were left in when the
+patch was applied. The commit body still begins with the escaped ">>From"
+separator, then the in-body From:, Date: and Subject: lines.
+
+Because the ">>From" line comes first, the in-body From: was not parsed.
+The recorded author is the bare address:
+
+  Author: leegun25@proton.me <leegun25@proton.me>
+
+That doesn't match the trailer:
+
+  Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
+
+Could these header lines be stripped, and the author reset to
+"Lee Keon-Hyeong <leegun25@proton.me>", before the patch is applied?
+checkpatch reports this as a From:/Signed-off-by: mismatch.
+
+The companion patch, "mac802154: fix locking for association response
+TX", appears to have the same problem.
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179595738440.2351517.6900122072700162037%40proton.me
