@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027716;
-	b=e2S2FMxSh9lxfVrWcGzgoQ0FoYmIM8m/1RKGe08ZwpvF1EVPPKd3HKd7Ph7Gi0bxbwMh
-	 T6Pe/rCUTFjz31KER2cmfgG1lTQ2KwATAOJSIHcUFmT77KmnEyA83dM4K707mRTrJXJ5A
-	 aC1mQ30EyrY2efq6dlOasYkV6i4sB0fTCChVc44x6Hm2nBtaC+N8ZHFMvY+tpc0AfdAaE
-	 RpEZiO1g975WLg+Pgzsp7Ixn4I7kv5bvcgmwVTZZNB71kk3X5ZaDOws+w2lkRpPL/Od4D
-	 TWgKJc9zYHXYAPo8zaFm37mhnBoc/S+24SJL4tU8OY6WufZ1J2fl/lRIbRovwPKFTuA==
+	t=1796027722;
+	b=DyFDYeuTA8SJxJGv6YS4YiB4pDCC3Fgk0E8Wve/QKj4S4yIT+V7wkP8UfgafFPmJoH21
+	 thMcsbp8ROQZsA04kU2IOp6CY1bKnuIwQRy8fo3XRGBHP1kQCF7aB3fP+bZ20rcjqRe0K
+	 BuAsxLsx1fahkgaysK/FQRfnscc2vej5bDqAavsyDo4+bdzCKp52wD8Db8JP8wK3k0Iil
+	 aLF2HJrCUYUmJZud+gqjsubB6P3BVuHSEIJbUeLGR562X694Wl/CiR97srs3ihDbiw8s7
+	 o7YFRBt7ogE4h8nUx/mug/faJpA6FfYTP2dfuDtxypwcZnAqvWS9Gha4WPt6GOjusvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027716;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=oT9YyQxYUPsl5hLpb6posR58/6jJz4QR1Tdv67UeQ5o=;
-	b=XXEGZbKrzToK+CTwfhVR8s3nw9GY3/NLg5+9WsCHfRV3HaZrcd/KEt9dR4RGKANyJyba
-	 0eQj1xqqbiy11bQSobfkffUf/jId0HceIC2Gxnf2AtpDJ9iPolp/KO9boMatJjOR18+/6
-	 Ct6N8variexHwrsfIVTQey/gq6Rm9RmM8rNeRSWHiT+QWlEfFW6wOlJjcPKVMBWN4s63c
-	 zwJDEO48su3Rrc8m7PVEOdnN1tHwFNHwAkA5svbxgi9vMIMO9hd/+X8gcaGR0Qj6+Vn4N
-	 EZ4c5nNflYajLKvswruH7Bu1CaufdrA/YsYVPgQmJBibnpLlebw6lp41/gtW1GOnmag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027722;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=58MUlBFt0PE4Gc3OOuH8fqglarkaZuIaTypexg10GlI=;
+	b=Aqlg2ISX2LZTo6jIKPu2EDbgeNRxqCqJLDuIADVo/x77TKyd2O8pUA73BxJiJ2IBbmpp
+	 cUkCoFgVbTqJ18LQeV6u/dngVXSDRmgXTpH+/abOMorHTC6fACAOrxGAbfczRVar5Fepo
+	 KSd43ZO3n8xAsVWZHID2/NheWLEWbMZbhFDzDJE7xUHnKqKUvU3wrO111SiDf9KGJEi9C
+	 zUp604jfhpJhaYQ8wWsQk5VpUhlX5eJcqxGe4I+JzWziHjIW2eneSfnQT5/j4teW2TYoI
+	 fiDOayXUpqxM4nXMc3qcq2YXeM0SwVbrtQXplMwfol7z9HyCsqu2Bcq477Z6DFxdqMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=net-swift.com;
-	spf=pass smtp.mailfrom=net-swift.com;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/bGe0hI";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F701606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:35:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F701606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=net-swift.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=net-swift.com
-X-QQ-mid: esmtpgz15t1796027654tb41341af
-X-QQ-Originating-IP: B6Ai9Q2NHNsrbxL90+vUIGv841zcNuiZIBuVyH+KC2U=
-Received: from localhost.localdomain ( [115.227.136.129])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 16:34:13 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 6293242332879313288
-EX-QQ-RecipientCnt: 10
-From: Mengyuan Lou <mengyuanlou@net-swift.com>
-To: netdev@vger.kernel.org
-Cc: jiawenwu@trustnetic.com,
-	duanqiangwen@net-swift.com,
-	linglingzhang@net-swift.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	Mengyuan Lou <mengyuanlou@net-swift.com>
-Subject: [PATCH net-next v2 1/3] net: libwx: preserve queue stats across reconfiguration
-Date: Mon, 30 Nov 2026 16:34:05 +0800
-Message-Id: <20261130083407.78429-2-mengyuanlou@net-swift.com>
-X-Mailer: git-send-email 2.30.1
-In-Reply-To: <20261130083407.78429-1-mengyuanlou@net-swift.com>
-References: <20261130083407.78429-1-mengyuanlou@net-swift.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BB5606A32E;
+	Mon, 30 Nov 2026 08:35:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/bGe0hI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 906901F000C1;
+	Mon, 30 Nov 2026 08:35:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796027722;
+	bh=58MUlBFt0PE4Gc3OOuH8fqglarkaZuIaTypexg10GlI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=P/bGe0hI+s5j5W2nBuqX87K/xbWiBfg36nm+KLiR3ng59pbxrwAMsVkx5nEQa2pfK
+	 gC1Sz1Ku07S5MmiWDax8taz0Y0+BFLln/KSicRyW3e6gdXU4N0WvLlXCC3/D8wLOZs
+	 TrRH6tCVShvlfxTJN4EKq9GmT7J9snLTLRXiq9RbLQTTTgQXw06JtvA0vha6dQFQ49
+	 PiH5IxtTYSUXyTMHbGWOPqGRlaQfyNe5ciWqoiwHPEP/PHdEyHQ+9tX4WK3Pb225vC
+	 fj7x5qYgOCErSAa4//8a7fYNMw5xBQtYUQ5jfeU49T0m7V17W96geTsfJqmIpxISso
+	 kzSbp4yd+Pq+Q==
+Subject: Re: [PATCH net-next v2 2/2] net: usb: ax88179: Support NETIF_F_RXFCS
+ and NETIF_F_RXALL on AX88179A
+From: netdev-bot+sashiko@kernel.org
+To: mail@birger-koblitz.de
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
+Date: Mon, 30 Nov 2026 08:35:21 +0000
+Message-ID: <179602772117.3146.6275925348080038117@kernel.org>
+In-Reply-To: <20261129-fcs-v2-2-f60d6b105a15@birger-koblitz.de>
+References: <20261129-fcs-v2-2-f60d6b105a15@birger-koblitz.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,762 +63,342 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:net-swift.com:qybglogicsvrgz:qybglogicsvrgz5b-1
-X-QQ-XMAILINFO: MYQcgY6/tot0EKkEQ+gK1Xzf7/cHwQNPA52EmWQH/ssoZPIha6WWZAeC
-	0/7cVn8WGu8vM2m4r4DPohHg7wWwWk/n2cYa9mI1tYnktMeD54Fr5LCoDo65T92QNaNA1jt
-	5dR03UYTLTDAED3erTsMjzmVwhkLHwboEwWKL8dZiWe/CwhnpGSswuvSxCsyQnLlgElsAgp
-	59SNv2ANwZ1E4ZDmIwz/eAHLcbR2Hpl/vQoBVA4tbJ6VGEo1IPXjQxzGsWGt0k9Yn5Nw/2/
-	dES+GcKS2i6VHBIwddITpCJCDPOdAx8L+uiEu4uSHRSjSsGrlyvKAOLFPAem4Rw0ZE6VIHY
-	5ZbZYehh32SydauIBG+pSbNRLDC+AVdFw3JF0dR9jOTBzuLhS4oCmId2ikeIC5sXuDzqaFg
-	V7apvY++JEFpEOAP5kvQO956b2bC2e9dzvU1M5oN+T0sqg1BUGDo3XnsYOwIw9lL1LXNfMi
-	54G70mPtJDrwyKRzPFg5Yz4BLtPHsrNX4a5FbNZ9237mwAVDJLBwHLkrUzsA75/TcEPuYeD
-	/TEj/oMk0FA08/Nt3h/QcogeDBOxZTrncTextzevOm1cWJkNC6E/hncRoTKv1fL7olPI3Ee
-	7UDWXgtkJc/as8GmY7Dy57FwSHY34NfVVoTFOjkmWJFAk93itSx18WlCCB6P9tLNq17uAAw
-	yGutkVdua4AdXyk1rOQZzLJ5KcNeL5PRshso6nE5wyuvcqrj59Fd91UVGmGZKPlG/RD9EbH
-	PO2iwmuJBIAsT737sLceOqfHllvrqzaKvyq3UkydB+5fH7qYj/spnrDjMUEerva8hw/6nBS
-	AiNha5Z+YqA5lEkkuTkCp7OZ495K7Ye5JeXJDPCB/pONrEI8pHaXFbSlyWiS/O9/L6TIDSm
-	lmiIlE0iX1okvrFwqex8sto3vaBKz6YB7F4L9A3knSI/8uSr2FjJPytEfXg1VUvvb1YnxZp
-	j57Zz4HLt5bJtbo3dKB+/1JhFHG93wVaxcZ1XhBp62VTMR7GX+Rn25nZu/dIpqte6DtqoyD
-	hB/gNR7gAX24B68+hCCX5I6Rz8U+20xF/OMaP8nFd9xjOcA7SFVmsE9oPoaHs=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
 
-Retain the per-ring packet, byte and error counters when queue vectors
-are freed, so that the legacy statistics keep their history across an
-ethtool -L, a reset or a resume. Fold the retained values into the
-aggregates through the qstats_base_* accumulators and protect the
-ring-to-base handoff with hw_stats_lock.
+Thank you for your contribution! Sashiko AI review found 9 potential
+issue(s) to consider.
 
-The accumulators are read under that same lock, which wx_free_q_vector()
-holds while it folds a ring and clears its pointer, so a reader cannot
-mix a ring with its retained value. Clear the queue counts only after
-every ring has been folded, so that a reader which pairs the counts with
-the base values cannot skip a ring that is still waiting to be folded;
-that keeps base plus live rings invariant at every instant. The
-per-queue counters reported by ethtool -S keep describing the live
-queues only, so after a reconfiguration they no longer add up to the
-aggregates.
+Critical: 0 · High: 0 · Medium: 6 · Low: 3
 
-Initialize each ring's u64_stats_sync instances and serialize the
-per-ring counter updates and reads. Name them after the writer they
-protect: napi_syncp for the counters updated from NAPI, xmit_syncp for
-the ones updated from the xmit path, so that a new writer goes under the
-matching lock by name and the two producers never hold the same
-seqcount odd at the same time. The xmit-side lock is only taken when the
-transmit queue is stopped and when a full ring defers a packet, not on
-the normal transmit path, so the 32-bit preemption and seqcount cost is
-paid at queue-stop boundaries rather than per packet.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Rename rx_stats.csum_good_cnt and its accumulator to use
-csum_unnecessary_cnt; the local snapshot uses the same wording. The
-counter reflects the packets that wx_rx_checksum() hands to the stack
-with CHECKSUM_UNNECESSARY.
+- [Medium] The patch contains the second half of the FCS-leak fix but has
+  no Fixes: tag, and its commit message does not mention the change to…
+- [Medium] ax88179a_rx_fixup() checks the minimum length (`pkt_len < 2 +
+  ETH_HLEN`, line 1079) before it strips the FCS (`pkt_len -=…
+- [Medium] The new error counting in ax88179a_rx_fixup() (lines
+  1081-1088) gives misleading uAPI statistics.
+- [Medium] ax88179a_rx_fixup() decides whether a frame carries a 4-byte
+  FCS trailer from dev->net->features (read per packet at line 1061),…
+- [Medium] The new RXFCS/RXALL branch in ax88179a_set_features() (lines
+  786-795) ignores the return value of ax88179_write_u16(dev,…
+- [Medium] Across this series ax179_data->rxctl has become a shared read-
+  modify-write variable, and no common lock covers its writers.
+- [Low] When RXFCS or RXALL changes, the new block in
+  ax88179a_set_features() (lines 786-795) writes the cached…
+- [Low] The two writers of ax179_data->rxctl in the AX88179A driver now
+  use different chip-version tests to decide on AX_RX_CTL_DROPCRCERR.
+- [Low] The new counters in ax88179a_rx_fixup()
+  (dev->net->stats.rx_dropped++, rx_crc_errors++, rx_errors++ at lines…
 
-Count the transmit queue stops in the ring, next to restart_queue, and
-report both as retained stop and wake counters. A stop is counted when
-wx_maybe_stop_tx() leaves the queue stopped; the reprieve path only
-adds a wake. The snapshot type is named after what it holds,
-wx_tx_retained_stats, and its wake member already includes the NAPI
-wake-ups, so a consumer cannot lose them by adding up only one of the
-two producers.
+--
 
-Refresh software aggregates while the device is down or resetting,
-while skipping hardware register reads. This keeps retained values
-visible through ethtool -S after queue teardown. Use shared ring
-snapshots in the aggregation, teardown, stats64 and ethtool readers.
+net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
 
-Clearing the ring pointers stays under the lock as well, but the teardown
-itself does not stop the device: every caller has already disabled NAPI
-and the TX queues, and vectors from a partially failed allocation were
-never enabled, so no writer races the fold.
+This patch adds NETIF_F_RXFCS and NETIF_F_RXALL support for the AX88179A.
+It accounts for a trailing FCS in the rx_fixup() length checks and counts
+dropped and bad-FCS frames. It also makes AX_RX_CTL_DROPCRCERR in
+ax88179a_reset() conditional on the new features, or on the AX88279.
 
-Signed-off-by: Mengyuan Lou <mengyuanlou@net-swift.com>
----
- .../net/ethernet/wangxun/libwx/wx_ethtool.c   |  19 +--
- drivers/net/ethernet/wangxun/libwx/wx_hw.c    |  74 ++++----
- drivers/net/ethernet/wangxun/libwx/wx_lib.c   | 158 ++++++++++++------
- drivers/net/ethernet/wangxun/libwx/wx_type.h  |  82 ++++++++-
- 4 files changed, 238 insertions(+), 95 deletions(-)
+> diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
+> index 69095110e7043..21cf90d69f502 100644
+> --- a/drivers/net/usb/ax88179a_devices.c
+> +++ b/drivers/net/usb/ax88179a_devices.c
 
-diff --git a/drivers/net/ethernet/wangxun/libwx/wx_ethtool.c b/drivers/net/ethernet/wangxun/libwx/wx_ethtool.c
-index 05f915e778645..8f0bbdbb4cf23 100644
---- a/drivers/net/ethernet/wangxun/libwx/wx_ethtool.c
-+++ b/drivers/net/ethernet/wangxun/libwx/wx_ethtool.c
-@@ -127,8 +127,9 @@ void wx_get_ethtool_stats(struct net_device *netdev,
- 			  struct ethtool_stats *stats, u64 *data)
- {
- 	struct wx *wx = netdev_priv(netdev);
-+	struct wx_tx_ring_stats tx_stats;
-+	struct wx_rx_ring_stats rx_stats;
- 	struct wx_ring *ring;
--	unsigned int start;
- 	int i, j, k;
- 	char *p;
- 
-@@ -163,11 +164,9 @@ void wx_get_ethtool_stats(struct net_device *netdev,
- 			continue;
- 		}
- 
--		do {
--			start = u64_stats_fetch_begin(&ring->syncp);
--			data[i] = ring->stats.packets;
--			data[i + 1] = ring->stats.bytes;
--		} while (u64_stats_fetch_retry(&ring->syncp, start));
-+		wx_ring_get_tx_stats(ring, &tx_stats);
-+		data[i] = tx_stats.queue.packets;
-+		data[i + 1] = tx_stats.queue.bytes;
- 		i += 2;
- 	}
- 	for (j = 0; j < WX_NUM_RX_QUEUES; j++) {
-@@ -178,11 +177,9 @@ void wx_get_ethtool_stats(struct net_device *netdev,
- 			continue;
- 		}
- 
--		do {
--			start = u64_stats_fetch_begin(&ring->syncp);
--			data[i] = ring->stats.packets;
--			data[i + 1] = ring->stats.bytes;
--		} while (u64_stats_fetch_retry(&ring->syncp, start));
-+		wx_ring_get_rx_stats(ring, &rx_stats);
-+		data[i] = rx_stats.queue.packets;
-+		data[i + 1] = rx_stats.queue.bytes;
- 		i += 2;
- 	}
- 	rcu_read_unlock();
-diff --git a/drivers/net/ethernet/wangxun/libwx/wx_hw.c b/drivers/net/ethernet/wangxun/libwx/wx_hw.c
-index c285c1de24ba9..a367ed45fc127 100644
---- a/drivers/net/ethernet/wangxun/libwx/wx_hw.c
-+++ b/drivers/net/ethernet/wangxun/libwx/wx_hw.c
-@@ -2920,13 +2920,13 @@ void wx_update_stats(struct wx *wx)
- 	u64 hw_csum_rx_good = 0, hw_csum_rx_error = 0;
- 	u64 restart_queue = 0, tx_busy = 0;
- 	int num_rx_queues, num_tx_queues;
-+	u64 rsc_count = 0, rsc_flush = 0;
-+	bool update_hw_stats;
- 	u32 i;
- 
--	if (test_bit(WX_STATE_DOWN, wx->state) ||
--	    test_bit(WX_STATE_RESETTING, wx->state))
--		return;
--
- 	spin_lock(&wx->hw_stats_lock);
-+	update_hw_stats = !test_bit(WX_STATE_DOWN, wx->state) &&
-+			  !test_bit(WX_STATE_RESETTING, wx->state);
- 
- 	num_rx_queues = READ_ONCE(wx->num_rx_queues);
- 	num_tx_queues = READ_ONCE(wx->num_tx_queues);
-@@ -2934,48 +2934,55 @@ void wx_update_stats(struct wx *wx)
- 	/* gather some stats to the wx struct that are per queue */
- 	for (i = 0; i < num_rx_queues; i++) {
- 		struct wx_ring *rx_ring = rcu_dereference(wx->rx_ring[i]);
-+		struct wx_rx_ring_stats ring_stats;
- 
- 		if (!rx_ring)
- 			continue;
--		non_eop_descs += rx_ring->rx_stats.non_eop_descs;
--		alloc_rx_buff_failed += rx_ring->rx_stats.alloc_rx_buff_failed;
--		hw_csum_rx_good += rx_ring->rx_stats.csum_good_cnt;
--		hw_csum_rx_error += rx_ring->rx_stats.csum_err;
--	}
--	wx->non_eop_descs = non_eop_descs;
--	wx->alloc_rx_buff_failed = alloc_rx_buff_failed;
--	wx->hw_csum_rx_error = hw_csum_rx_error;
--	wx->hw_csum_rx_good = hw_csum_rx_good;
--
--	if (test_bit(WX_FLAG_RSC_ENABLED, wx->flags)) {
--		u64 rsc_count = 0;
--		u64 rsc_flush = 0;
- 
--		for (i = 0; i < num_rx_queues; i++) {
--			struct wx_ring *rx_ring = rcu_dereference(wx->rx_ring[i]);
--
--			if (!rx_ring)
--				continue;
--
--			rsc_count += rx_ring->rx_stats.rsc_count;
--			rsc_flush += rx_ring->rx_stats.rsc_flush;
--		}
--		wx->rsc_count = rsc_count;
--		wx->rsc_flush = rsc_flush;
--	}
-+		wx_ring_get_rx_stats(rx_ring, &ring_stats);
-+
-+		non_eop_descs += ring_stats.rx.non_eop_descs;
-+		alloc_rx_buff_failed += ring_stats.rx.alloc_rx_buff_failed;
-+		hw_csum_rx_good += ring_stats.rx.csum_unnecessary_cnt;
-+		hw_csum_rx_error += ring_stats.rx.csum_err;
-+		rsc_count += ring_stats.rx.rsc_count;
-+		rsc_flush += ring_stats.rx.rsc_flush;
-+	}
-+	wx->non_eop_descs =
-+		wx->qstats_base_rx_stats.non_eop_descs + non_eop_descs;
-+	wx->alloc_rx_buff_failed =
-+		wx->qstats_base_rx_stats.alloc_rx_buff_failed +
-+		alloc_rx_buff_failed;
-+	wx->hw_csum_rx_error =
-+		wx->qstats_base_rx_stats.csum_err + hw_csum_rx_error;
-+	wx->hw_csum_rx_good =
-+		wx->qstats_base_rx_stats.csum_unnecessary_cnt + hw_csum_rx_good;
-+
-+	/* The ring counters are folded into this value when they are freed,
-+	 * so keep it current even while RSC is turned off and no ring can
-+	 * add to it.
-+	 */
-+	wx->rsc_count = wx->qstats_base_rx_stats.rsc_count + rsc_count;
-+	wx->rsc_flush = wx->qstats_base_rx_stats.rsc_flush + rsc_flush;
- 
- 	for (i = 0; i < num_tx_queues; i++) {
- 		struct wx_ring *tx_ring = rcu_dereference(wx->tx_ring[i]);
-+		struct wx_tx_ring_stats ring_stats;
- 
- 		if (!tx_ring)
- 			continue;
- 
--		restart_queue += tx_ring->tx_stats.restart_queue;
--		tx_busy += tx_ring->tx_stats.tx_busy;
-+		wx_ring_get_tx_stats(tx_ring, &ring_stats);
-+
-+		restart_queue += ring_stats.tx.wake;
-+		tx_busy += ring_stats.tx.tx_busy;
- 	}
- 	rcu_read_unlock();
--	wx->restart_queue = restart_queue;
--	wx->tx_busy = tx_busy;
-+	wx->restart_queue = wx->qstats_base_tx_stats.wake + restart_queue;
-+	wx->tx_busy = wx->qstats_base_tx_stats.tx_busy + tx_busy;
-+
-+	if (!update_hw_stats)
-+		goto skip_hw_stats;
- 
- 	wx_update_xoff_rx_lfc(wx);
- 
-@@ -3016,6 +3023,7 @@ void wx_update_stats(struct wx *wx)
- 		hwstats->qmprc += rd32_wrap(wx, WX_PX_MPRC(i),
- 					    &wx->last_stats.qmprc[i]);
- 
-+skip_hw_stats:
- 	spin_unlock(&wx->hw_stats_lock);
- }
- EXPORT_SYMBOL(wx_update_stats);
-diff --git a/drivers/net/ethernet/wangxun/libwx/wx_lib.c b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-index 10f095fb7085c..2868232792588 100644
---- a/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-+++ b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-@@ -387,6 +387,7 @@ u16 wx_desc_unused(struct wx_ring *ring)
-  * @rx_ring: Rx ring being processed
-  * @rx_desc: Rx descriptor for current buffer
-  * @skb: Current socket buffer containing buffer in progress
-+ * @stats: RX counters accumulated for this NAPI poll
-  *
-  * This function updates next to clean. If the buffer is an EOP buffer
-  * this function exits returning false, otherwise it will place the
-@@ -395,7 +396,8 @@ u16 wx_desc_unused(struct wx_ring *ring)
-  **/
- static bool wx_is_non_eop(struct wx_ring *rx_ring,
- 			  union wx_rx_desc *rx_desc,
--			  struct sk_buff *skb)
-+			  struct sk_buff *skb,
-+			  struct wx_rx_queue_stats *stats)
- {
- 	struct wx *wx = rx_ring->q_vector->wx;
- 	u32 ntc = rx_ring->next_to_clean + 1;
-@@ -429,7 +431,7 @@ static bool wx_is_non_eop(struct wx_ring *rx_ring,
- 		return false;
- 
- 	rx_ring->rx_buffer_info[ntc].skb = skb;
--	rx_ring->rx_stats.non_eop_descs++;
-+	stats->non_eop_descs++;
- 
- 	return true;
- }
-@@ -529,10 +531,12 @@ static void wx_rx_hash(struct wx_ring *ring,
-  * @ring: structure containing ring specific data
-  * @rx_desc: current Rx descriptor being processed
-  * @skb: skb currently being received and modified
-+ * @stats: RX counters accumulated for this NAPI poll
-  **/
- static void wx_rx_checksum(struct wx_ring *ring,
- 			   union wx_rx_desc *rx_desc,
--			   struct sk_buff *skb)
-+			   struct sk_buff *skb,
-+			   struct wx_rx_queue_stats *stats)
- {
- 	struct wx_dec_ptype dptype = wx_decode_ptype(WX_RXD_PKTTYPE(rx_desc));
- 
-@@ -546,7 +550,7 @@ static void wx_rx_checksum(struct wx_ring *ring,
- 	     wx_test_staterr(rx_desc, WX_RXD_ERR_IPE)) ||
- 	    (wx_test_staterr(rx_desc, WX_RXD_STAT_OUTERIPCS) &&
- 	     wx_test_staterr(rx_desc, WX_RXD_ERR_OUTERIPER))) {
--		ring->rx_stats.csum_err++;
-+		stats->csum_err++;
- 		return;
- 	}
- 
-@@ -561,7 +565,7 @@ static void wx_rx_checksum(struct wx_ring *ring,
- 
- 	/* if L4 checksum error */
- 	if (wx_test_staterr(rx_desc, WX_RXD_ERR_TCPE)) {
--		ring->rx_stats.csum_err++;
-+		stats->csum_err++;
- 		return;
- 	}
- 
-@@ -574,7 +578,7 @@ static void wx_rx_checksum(struct wx_ring *ring,
- 	 */
- 	if (dptype.etype >= WX_DEC_PTYPE_ETYPE_IG)
- 		__skb_incr_checksum_unnecessary(skb);
--	ring->rx_stats.csum_good_cnt++;
-+	stats->csum_unnecessary_cnt++;
- }
- 
- static void wx_rx_vlan(struct wx_ring *ring, union wx_rx_desc *rx_desc,
-@@ -606,14 +610,15 @@ static void wx_set_rsc_gso_size(struct wx_ring *ring,
- }
- 
- static void wx_update_rsc_stats(struct wx_ring *rx_ring,
--				struct sk_buff *skb)
-+				struct sk_buff *skb,
-+				struct wx_rx_queue_stats *stats)
- {
- 	/* if append_cnt is 0 then frame is not RSC */
- 	if (!WX_CB(skb)->append_cnt)
- 		return;
- 
--	rx_ring->rx_stats.rsc_count += WX_CB(skb)->append_cnt;
--	rx_ring->rx_stats.rsc_flush++;
-+	stats->rsc_count += WX_CB(skb)->append_cnt;
-+	stats->rsc_flush++;
- 
- 	wx_set_rsc_gso_size(rx_ring, skb);
- 
-@@ -626,6 +631,7 @@ static void wx_update_rsc_stats(struct wx_ring *rx_ring,
-  * @rx_ring: rx descriptor ring packet is being transacted on
-  * @rx_desc: pointer to the EOP Rx descriptor
-  * @skb: pointer to current skb being populated
-+ * @stats: RX counters accumulated for this NAPI poll
-  *
-  * This function checks the ring, descriptor, and packet information in
-  * order to populate the hash, checksum, protocol, and
-@@ -633,15 +639,16 @@ static void wx_update_rsc_stats(struct wx_ring *rx_ring,
-  **/
- static void wx_process_skb_fields(struct wx_ring *rx_ring,
- 				  union wx_rx_desc *rx_desc,
--				  struct sk_buff *skb)
-+				  struct sk_buff *skb,
-+				  struct wx_rx_queue_stats *stats)
- {
- 	struct wx *wx = netdev_priv(rx_ring->netdev);
- 
- 	if (test_bit(WX_FLAG_RSC_CAPABLE, wx->flags))
--		wx_update_rsc_stats(rx_ring, skb);
-+		wx_update_rsc_stats(rx_ring, skb, stats);
- 
- 	wx_rx_hash(rx_ring, rx_desc, skb);
--	wx_rx_checksum(rx_ring, rx_desc, skb);
-+	wx_rx_checksum(rx_ring, rx_desc, skb, stats);
- 
- 	if (unlikely(test_bit(WX_FLAG_RX_HWTSTAMP_ENABLED, wx->flags)) &&
- 	    unlikely(wx_test_staterr(rx_desc, WX_RXD_STAT_TS))) {
-@@ -673,6 +680,7 @@ static int wx_clean_rx_irq(struct wx_q_vector *q_vector,
- {
- 	unsigned int total_rx_bytes = 0, total_rx_packets = 0;
- 	u16 cleaned_count = wx_desc_unused(rx_ring);
-+	struct wx_rx_queue_stats rx_stats = {};
- 
- 	do {
- 		struct wx_rx_buffer *rx_buffer;
-@@ -702,7 +710,7 @@ static int wx_clean_rx_irq(struct wx_q_vector *q_vector,
- 
- 		/* exit if we failed to retrieve a buffer */
- 		if (!skb) {
--			rx_ring->rx_stats.alloc_rx_buff_failed++;
-+			rx_stats.alloc_rx_buff_failed++;
- 			break;
- 		}
- 
-@@ -710,7 +718,7 @@ static int wx_clean_rx_irq(struct wx_q_vector *q_vector,
- 		cleaned_count++;
- 
- 		/* place incomplete frames back on ring for completion */
--		if (wx_is_non_eop(rx_ring, rx_desc, skb))
-+		if (wx_is_non_eop(rx_ring, rx_desc, skb, &rx_stats))
- 			continue;
- 
- 		/* verify the packet layout is correct */
-@@ -721,17 +729,25 @@ static int wx_clean_rx_irq(struct wx_q_vector *q_vector,
- 		total_rx_bytes += skb->len;
- 
- 		/* populate checksum, timestamp, VLAN, and protocol */
--		wx_process_skb_fields(rx_ring, rx_desc, skb);
-+		wx_process_skb_fields(rx_ring, rx_desc, skb, &rx_stats);
- 		napi_gro_receive(&q_vector->napi, skb);
- 
- 		/* update budget accounting */
- 		total_rx_packets++;
- 	} while (likely(total_rx_packets < budget));
- 
--	u64_stats_update_begin(&rx_ring->syncp);
-+	u64_stats_update_begin(&rx_ring->napi_syncp);
- 	rx_ring->stats.packets += total_rx_packets;
- 	rx_ring->stats.bytes += total_rx_bytes;
--	u64_stats_update_end(&rx_ring->syncp);
-+	rx_ring->rx_stats.non_eop_descs += rx_stats.non_eop_descs;
-+	rx_ring->rx_stats.csum_unnecessary_cnt +=
-+		rx_stats.csum_unnecessary_cnt;
-+	rx_ring->rx_stats.csum_err += rx_stats.csum_err;
-+	rx_ring->rx_stats.alloc_rx_buff_failed +=
-+		rx_stats.alloc_rx_buff_failed;
-+	rx_ring->rx_stats.rsc_count += rx_stats.rsc_count;
-+	rx_ring->rx_stats.rsc_flush += rx_stats.rsc_flush;
-+	u64_stats_update_end(&rx_ring->napi_syncp);
- 	q_vector->rx.total_packets += total_rx_packets;
- 	q_vector->rx.total_bytes += total_rx_bytes;
- 
-@@ -888,10 +904,10 @@ static bool wx_clean_tx_irq(struct wx_q_vector *q_vector,
- 
- 	i += tx_ring->count;
- 	tx_ring->next_to_clean = i;
--	u64_stats_update_begin(&tx_ring->syncp);
-+	u64_stats_update_begin(&tx_ring->napi_syncp);
- 	tx_ring->stats.bytes += total_bytes;
- 	tx_ring->stats.packets += total_packets;
--	u64_stats_update_end(&tx_ring->syncp);
-+	u64_stats_update_end(&tx_ring->napi_syncp);
- 	q_vector->tx.total_bytes += total_bytes;
- 	q_vector->tx.total_packets += total_packets;
- 
-@@ -916,7 +932,9 @@ static bool wx_clean_tx_irq(struct wx_q_vector *q_vector,
- 		    !test_bit(WX_STATE_DOWN, wx->state)) {
- 			netif_wake_subqueue(tx_ring->netdev,
- 					    tx_ring->queue_index);
--			++tx_ring->tx_stats.restart_queue;
-+			u64_stats_update_begin(&tx_ring->napi_syncp);
-+			++tx_ring->tx_stats.restart_queue_napi;
-+			u64_stats_update_end(&tx_ring->napi_syncp);
- 		}
- 	}
- 
-@@ -1021,12 +1039,18 @@ static int wx_maybe_stop_tx(struct wx_ring *tx_ring, u16 size)
- 	/* We need to check again in a case another CPU has just
- 	 * made room available.
- 	 */
--	if (likely(wx_desc_unused(tx_ring) < size))
-+	if (likely(wx_desc_unused(tx_ring) < size)) {
-+		u64_stats_update_begin(&tx_ring->xmit_syncp);
-+		++tx_ring->tx_stats.stop_queue;
-+		u64_stats_update_end(&tx_ring->xmit_syncp);
- 		return -EBUSY;
-+	}
- 
- 	/* A reprieve! - use start_queue because it doesn't call schedule */
- 	netif_start_subqueue(tx_ring->netdev, tx_ring->queue_index);
-+	u64_stats_update_begin(&tx_ring->xmit_syncp);
- 	++tx_ring->tx_stats.restart_queue;
-+	u64_stats_update_end(&tx_ring->xmit_syncp);
- 
- 	return 0;
- }
-@@ -1631,7 +1655,9 @@ static netdev_tx_t wx_xmit_frame_ring(struct sk_buff *skb,
- 						     frags[f]));
- 
- 	if (wx_maybe_stop_tx(tx_ring, count + 3)) {
-+		u64_stats_update_begin(&tx_ring->xmit_syncp);
- 		tx_ring->tx_stats.tx_busy++;
-+		u64_stats_update_end(&tx_ring->xmit_syncp);
- 		return NETDEV_TX_BUSY;
- 	}
- 
-@@ -2182,6 +2208,8 @@ static int wx_alloc_q_vector(struct wx *wx,
- 
- 		/* apply Tx specific ring traits */
- 		ring->count = wx->tx_ring_count;
-+		u64_stats_init(&ring->napi_syncp);
-+		u64_stats_init(&ring->xmit_syncp);
- 
- 		ring->queue_index = txr_idx;
- 		ring->reg_idx = wx_get_reg_idx(wx, txr_idx, false);
-@@ -2210,6 +2238,7 @@ static int wx_alloc_q_vector(struct wx *wx,
- 
- 		/* apply Rx specific ring traits */
- 		ring->count = wx->rx_ring_count;
-+		u64_stats_init(&ring->napi_syncp);
- 		ring->queue_index = rxr_idx;
- 		ring->reg_idx = wx_get_reg_idx(wx, rxr_idx, true);
- 
-@@ -2241,11 +2270,37 @@ static void wx_free_q_vector(struct wx *wx, int v_idx)
- 	struct wx_q_vector *q_vector = wx->q_vector[v_idx];
- 	struct wx_ring *ring;
- 
--	wx_for_each_ring(ring, q_vector->tx)
-+	spin_lock(&wx->hw_stats_lock);
-+	wx_for_each_ring(ring, q_vector->tx) {
-+		struct wx_tx_ring_stats ring_stats;
-+
-+		wx_ring_get_tx_stats(ring, &ring_stats);
-+		wx->qstats_base_tx.packets += ring_stats.queue.packets;
-+		wx->qstats_base_tx.bytes += ring_stats.queue.bytes;
-+		wx->qstats_base_tx_stats.stop += ring_stats.tx.stop;
-+		wx->qstats_base_tx_stats.wake += ring_stats.tx.wake;
-+		wx->qstats_base_tx_stats.tx_busy += ring_stats.tx.tx_busy;
- 		rcu_assign_pointer(wx->tx_ring[ring->queue_index], NULL);
-+	}
- 
--	wx_for_each_ring(ring, q_vector->rx)
-+	wx_for_each_ring(ring, q_vector->rx) {
-+		struct wx_rx_ring_stats ring_stats;
-+
-+		wx_ring_get_rx_stats(ring, &ring_stats);
-+		wx->qstats_base_rx.packets += ring_stats.queue.packets;
-+		wx->qstats_base_rx.bytes += ring_stats.queue.bytes;
-+		wx->qstats_base_rx_stats.non_eop_descs +=
-+			ring_stats.rx.non_eop_descs;
-+		wx->qstats_base_rx_stats.alloc_rx_buff_failed +=
-+			ring_stats.rx.alloc_rx_buff_failed;
-+		wx->qstats_base_rx_stats.csum_unnecessary_cnt +=
-+			ring_stats.rx.csum_unnecessary_cnt;
-+		wx->qstats_base_rx_stats.csum_err += ring_stats.rx.csum_err;
-+		wx->qstats_base_rx_stats.rsc_count += ring_stats.rx.rsc_count;
-+		wx->qstats_base_rx_stats.rsc_flush += ring_stats.rx.rsc_flush;
- 		rcu_assign_pointer(wx->rx_ring[ring->queue_index], NULL);
-+	}
-+	spin_unlock(&wx->hw_stats_lock);
- 
- 	wx->q_vector[v_idx] = NULL;
- 	netif_napi_del(&q_vector->napi);
-@@ -2288,13 +2343,13 @@ static int wx_alloc_q_vectors(struct wx *wx)
- 	return 0;
- 
- err_out:
-+	while (v_idx--)
-+		wx_free_q_vector(wx, v_idx);
-+
- 	WRITE_ONCE(wx->num_tx_queues, 0);
- 	WRITE_ONCE(wx->num_rx_queues, 0);
- 	wx->num_q_vectors = 0;
- 
--	while (v_idx--)
--		wx_free_q_vector(wx, v_idx);
--
- 	return -ENOMEM;
- }
- 
-@@ -2310,12 +2365,16 @@ static void wx_free_q_vectors(struct wx *wx)
- {
- 	int v_idx = wx->num_q_vectors;
- 
-+	while (v_idx--)
-+		wx_free_q_vector(wx, v_idx);
-+
-+	/* Publish the zeroed counts only once every ring has been folded into
-+	 * the base values, so a reader that pairs the counts with the base
-+	 * cannot miss a ring that is still waiting to be folded.
-+	 */
- 	WRITE_ONCE(wx->num_tx_queues, 0);
- 	WRITE_ONCE(wx->num_rx_queues, 0);
- 	wx->num_q_vectors = 0;
--
--	while (v_idx--)
--		wx_free_q_vector(wx, v_idx);
- }
- 
- void wx_reset_interrupt_capability(struct wx *wx)
-@@ -3087,39 +3146,42 @@ void wx_get_stats64(struct net_device *netdev,
- 
- 	num_rx_queues = READ_ONCE(wx->num_rx_queues);
- 	num_tx_queues = READ_ONCE(wx->num_tx_queues);
-+	/* Pair with kfree_rcu() in wx_free_q_vector(). */
- 	rcu_read_lock();
-+	/* wx_free_q_vector() folds a ring into the base values under the same
-+	 * lock, so the snapshot cannot mix a ring with its retained value.
-+	 * The lock has to span the ring walk: the base values are read after
-+	 * it, and a ring folded in between would be counted twice.
-+	 */
-+	spin_lock(&wx->hw_stats_lock);
- 	for (i = 0; i < num_rx_queues; i++) {
- 		struct wx_ring *ring = rcu_dereference(wx->rx_ring[i]);
--		u64 bytes, packets;
--		unsigned int start;
- 
- 		if (ring) {
--			do {
--				start = u64_stats_fetch_begin(&ring->syncp);
--				packets = ring->stats.packets;
--				bytes   = ring->stats.bytes;
--			} while (u64_stats_fetch_retry(&ring->syncp, start));
--			stats->rx_packets += packets;
--			stats->rx_bytes   += bytes;
-+			struct wx_rx_ring_stats ring_stats;
-+
-+			wx_ring_get_rx_stats(ring, &ring_stats);
-+			stats->rx_packets += ring_stats.queue.packets;
-+			stats->rx_bytes += ring_stats.queue.bytes;
- 		}
- 	}
- 
- 	for (i = 0; i < num_tx_queues; i++) {
- 		struct wx_ring *ring = rcu_dereference(wx->tx_ring[i]);
--		u64 bytes, packets;
--		unsigned int start;
- 
- 		if (ring) {
--			do {
--				start = u64_stats_fetch_begin(&ring->syncp);
--				packets = ring->stats.packets;
--				bytes   = ring->stats.bytes;
--			} while (u64_stats_fetch_retry(&ring->syncp,
--							   start));
--			stats->tx_packets += packets;
--			stats->tx_bytes   += bytes;
-+			struct wx_tx_ring_stats ring_stats;
-+
-+			wx_ring_get_tx_stats(ring, &ring_stats);
-+			stats->tx_packets += ring_stats.queue.packets;
-+			stats->tx_bytes += ring_stats.queue.bytes;
- 		}
- 	}
-+	stats->rx_packets += wx->qstats_base_rx.packets;
-+	stats->rx_bytes += wx->qstats_base_rx.bytes;
-+	stats->tx_packets += wx->qstats_base_tx.packets;
-+	stats->tx_bytes += wx->qstats_base_tx.bytes;
-+	spin_unlock(&wx->hw_stats_lock);
- 
- 	rcu_read_unlock();
- 
-diff --git a/drivers/net/ethernet/wangxun/libwx/wx_type.h b/drivers/net/ethernet/wangxun/libwx/wx_type.h
-index f376c0b22da52..c343831c1dd0a 100644
---- a/drivers/net/ethernet/wangxun/libwx/wx_type.h
-+++ b/drivers/net/ethernet/wangxun/libwx/wx_type.h
-@@ -8,6 +8,7 @@
- #include <linux/timecounter.h>
- #include <linux/bitfield.h>
- #include <linux/netdevice.h>
-+#include <linux/u64_stats_sync.h>
- #include <linux/if_vlan.h>
- #include <linux/phylink.h>
- #include <linux/dim.h>
-@@ -1044,13 +1045,26 @@ struct wx_queue_stats {
- 
- struct wx_tx_queue_stats {
- 	u64 restart_queue;
-+	u64 restart_queue_napi;
-+	u64 stop_queue;
- 	u64 tx_busy;
- 	u32 tx_done_old;
- };
- 
-+/* TX counters that survive a queue teardown, named after what netdev-genl
-+ * reports: stop counts the times the queue was stopped because it was
-+ * full, wake counts every restart, both from the xmit reprieve path and
-+ * from NAPI.
-+ */
-+struct wx_tx_retained_stats {
-+	u64 stop;
-+	u64 wake;
-+	u64 tx_busy;
-+};
-+
- struct wx_rx_queue_stats {
- 	u64 non_eop_descs;
--	u64 csum_good_cnt;
-+	u64 csum_unnecessary_cnt;
- 	u64 csum_err;
- 	u64 alloc_rx_buff_failed;
- 	u64 rsc_count;
-@@ -1114,13 +1128,65 @@ struct wx_ring {
- 	};
- 
- 	struct wx_queue_stats stats;
--	struct u64_stats_sync syncp;
-+	/* Guards the counters updated from NAPI: stats and rx_stats on an RX
-+	 * ring, stats and tx_stats.restart_queue_napi on a TX ring.
-+	 */
-+	struct u64_stats_sync napi_syncp;
-+	/* Guards the counters updated from the xmit path on a TX ring:
-+	 * tx_stats.restart_queue, tx_stats.stop_queue and tx_stats.tx_busy.
-+	 * Keep it separate from napi_syncp so that the two producers never
-+	 * hold the same seqcount odd at the same time.
-+	 */
-+	struct u64_stats_sync xmit_syncp;
- 	union {
- 		struct wx_tx_queue_stats tx_stats;
- 		struct wx_rx_queue_stats rx_stats;
- 	};
- } ____cacheline_internodealigned_in_smp;
- 
-+struct wx_rx_ring_stats {
-+	struct wx_queue_stats queue;
-+	struct wx_rx_queue_stats rx;
-+};
-+
-+struct wx_tx_ring_stats {
-+	struct wx_queue_stats queue;
-+	struct wx_tx_retained_stats tx;
-+};
-+
-+static inline void wx_ring_get_rx_stats(struct wx_ring *ring,
-+					struct wx_rx_ring_stats *stats)
-+{
-+	unsigned int start;
-+
-+	do {
-+		start = u64_stats_fetch_begin(&ring->napi_syncp);
-+		stats->queue = ring->stats;
-+		stats->rx = ring->rx_stats;
-+	} while (u64_stats_fetch_retry(&ring->napi_syncp, start));
-+}
-+
-+static inline void wx_ring_get_tx_stats(struct wx_ring *ring,
-+					struct wx_tx_ring_stats *stats)
-+{
-+	u64 restart_queue_napi;
-+	unsigned int start;
-+
-+	do {
-+		start = u64_stats_fetch_begin(&ring->napi_syncp);
-+		stats->queue = ring->stats;
-+		restart_queue_napi = ring->tx_stats.restart_queue_napi;
-+	} while (u64_stats_fetch_retry(&ring->napi_syncp, start));
-+
-+	do {
-+		start = u64_stats_fetch_begin(&ring->xmit_syncp);
-+		stats->tx.stop = ring->tx_stats.stop_queue;
-+		stats->tx.wake = ring->tx_stats.restart_queue +
-+				 restart_queue_napi;
-+		stats->tx.tx_busy = ring->tx_stats.tx_busy;
-+	} while (u64_stats_fetch_retry(&ring->xmit_syncp, start));
-+}
-+
- struct wx_q_vector {
- 	struct wx *wx;
- 	int cpu;        /* CPU for DCA */
-@@ -1371,6 +1437,10 @@ struct wx {
- 	struct wx_ring __rcu *tx_ring[64] ____cacheline_aligned_in_smp;
- 	struct wx_ring __rcu *rx_ring[64];
- 	struct wx_q_vector *q_vector[64];
-+	struct wx_queue_stats qstats_base_rx;
-+	struct wx_queue_stats qstats_base_tx;
-+	struct wx_rx_queue_stats qstats_base_rx_stats;
-+	struct wx_tx_retained_stats qstats_base_tx_stats;
- 	int num_rx_pools;
- 	int num_rx_queues_per_pool;
- 
-@@ -1401,7 +1471,13 @@ struct wx {
- 
- 	struct wx_hw_stats stats;
- 	struct wx_last_stats last_stats;
--	spinlock_t hw_stats_lock; /* spinlock for accessing to hw stats */
-+	/* Protects the read-modify-write updates of wx->stats, including the
-+	 * hardware counters sampled in wx_update_stats(), the qstats_base_*
-+	 * accumulators and the hand-off of a ring into them when a queue
-+	 * vector is freed. Readers hold it while they pair the live rings
-+	 * with the retained values.
-+	 */
-+	spinlock_t hw_stats_lock;
- 	u64 tx_busy;
- 	u64 non_eop_descs;
- 	u64 restart_queue;
+[ ... ]
+
+> @@ -780,6 +782,18 @@ static int ax88179a_set_features(struct net_device *net, netdev_features_t featu
+>  		if (ret < 0)
+>  			return ret;
+>  	}
+> +
+> +	if (changed & (NETIF_F_RXFCS | NETIF_F_RXALL)) {
+> +		u16 rxctl = READ_ONCE(ax179_data->rxctl);
+> +
+> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
+> +			rxctl |= AX_RX_CTL_DROPCRCERR;
+> +		else
+> +			rxctl &= ~AX_RX_CTL_DROPCRCERR;
+> +		WRITE_ONCE(ax179_data->rxctl, rxctl);
+
+[Severity: Medium]
+Can this read-modify-write of ax179_data->rxctl race with the other rxctl
+writers? This path runs under RTNL only.
+
+After the earlier patch in this series, ax88179_set_multicast() also does
+a read-modify-write of the same field. It holds only netif_addr_lock_bh(),
+and RTNL is not guaranteed on the __dev_set_rx_mode() path:
+
+drivers/net/usb/ax88179_lib.c:ax88179_set_multicast() {
+    ...
+	rxctl = READ_ONCE(data->rxctl);
+	rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
+		   AX_RX_CTL_AMALL | AX_RX_CTL_AM);
+    ...
+}
+
+ax88179a_mac_link_up() writes the cached value under medium_status_mutex.
+Neither of the other writers takes that mutex:
+
+	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(ax179_data->rxctl));
+
+Suppose set_multicast sets AX_RX_CTL_AM between the READ_ONCE() and the
+WRITE_ONCE() here. The stale copy then goes to both the cache and the
+hardware, and the multicast hash filter stays off until the next rx-mode
+event. IPv6 solicited-node multicast, for example, would not be received.
+The reverse interleaving loses the DROPCRCERR change instead.
+
+Does rxctl need one lock shared by all of its writers?
+
+> +		ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
+> +	}
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Should the return value of ax88179_write_u16() be checked here? The VLAN
+branches above return ret on failure, but this branch always reaches
+return 0.
+
+WRITE_ONCE() has already updated the cache. If the control transfer fails,
+ax179_data->rxctl and the soon-to-be-committed dev->features have the new
+DROPCRCERR setting, while the hardware keeps the old one.
+
+ax88179a_rx_fixup() would then parse every frame with the wrong FCS
+assumption until mac_link_up() or reset() rewrites AX_RX_CTL from the
+cache. One example is enabling rx-all with rx-fcs off: 4 bytes of payload
+would be stripped from every frame.
+
+[Severity: Low]
+Can this write restart RX on an interface that is down? After
+ax88179a_stop() has done this:
+
+	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 0);
+
+ax179_data->rxctl still holds AX_RX_CTL_START, AP, AMALL and AB.
+ndo_set_features is not gated on IFF_UP, so ethtool -K rx-fcs or rx-all
+on a down interface writes START back to the MAC.
+
+This write is also not serialized against ax88179a_mac_link_up(). That
+function runs from phylink's resolve work and does a stop, reconfigure,
+restart sequence:
+
+	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
+	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1, 0);
+	...
+
+Could a set_features call landing in that window restart RX before the
+bulk-in and MAC path setup is finished?
+
+[ ... ]
+
+> @@ -1039,9 +1058,14 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+>  	pkt_end = 0;
+>  	while (pkt_cnt--) {
+>  		u64 pkt_desc = get_unaligned_le64(pkt_desc_ptr);
+> +		netdev_features_t features = dev->net->features;
+
+[Severity: Medium]
+Is dev->net->features a reliable way to tell whether the hardware
+appended an FCS to this frame? In __netdev_update_features(),
+ndo_set_features() runs before dev->features is assigned:
+
+net/core/dev.c:__netdev_update_features() {
+    ...
+		err = dev->netdev_ops->ndo_set_features(dev, features);
+    ...
+}
+
+So ax88179a_set_features() changes DROPCRCERR in hardware while
+dev->features still holds the old flags. Some frames were formatted under
+the old setting: those already aggregated into outstanding bulk-in URBs,
+or queued on dev->done. They are then parsed with whatever features value
+is current at the time.
+
+Take turning rx-all off while rx-fcs is off. The MAC stops appending the
+FCS right away, but this loop can still see NETIF_F_RXALL and strip 4
+bytes of real payload. Turning it on can leave an FCS attached to frames
+treated as having none.
+
+There is a second path. ax88179_set_multicast() rebuilds DROPCRCERR from
+net->features and writes both the cache and the hardware. If it runs in
+the set_features window before the features are committed, it stores the
+old DROPCRCERR value. mac_link_up() later writes that value back from the
+cache. Could hardware and dev->features then disagree until the next
+rx-mode event or reset?
+
+Would resetting the RX path on these toggles help, as e1000e and igb do?
+
+>  		u32 pkt_len_plus_padd;
+> +		u32 fcs_trailer = 0;
+>  		u32 pkt_len;
+>  
+> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
+> +			fcs_trailer = ETH_FCS_LEN;
+> +
+
+[ ... ]
+
+> @@ -1050,10 +1074,19 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+>  		if (pkt_end > hdr_off || (pkt_cnt == 0 && pkt_end != hdr_off))
+>  			goto err;
+>  
+> -		if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
+> -		    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_HLEN) {
+> +		if (((pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK)) &&
+> +		     !(features & NETIF_F_RXALL)) ||
+> +		    pkt_len > dev->hard_mtu + AX179A_RX_HW_PAD + fcs_trailer ||
+> +		    pkt_len < 2 + ETH_HLEN) {
+>  			skb_pull(skb, pkt_len_plus_padd);
+>  
+> +			if (pkt_desc & AX179A_RX_PD_DROP)
+> +				dev->net->stats.rx_dropped++;
+> +
+> +			if (!(pkt_desc & AX179A_RX_PD_RX_OK)) {
+> +				dev->net->stats.rx_crc_errors++;
+> +				dev->net->stats.rx_errors++;
+> +			}
+
+[Severity: Medium]
+Is it intended that these counters stop counting when rx-all is enabled?
+With NETIF_F_RXALL set, frames without AX179A_RX_PD_RX_OK no longer take
+this branch. They are delivered and counted as rx_packets by
+usbnet_skb_return(), so rx_crc_errors and rx_errors stay flat.
+
+Some frames have RX_OK set and DROP clear but are rejected only by the
+length checks (pkt_len > hard_mtu + pad + fcs_trailer, or
+pkt_len < 2 + ETH_HLEN). Those are not counted in rx_length_errors,
+rx_errors or rx_dropped. Does that match the commit message?
+
+  Count dropped packets and those with incorrect FCS.
+
+Also, AX179A_RX_PD_RX_OK is defined as a general RX status bit:
+
+	#define AX179A_RX_PD_RX_OK		BIT(11)
+
+Is it known that a missing RX_OK always means a CRC error, and not a
+runt, oversize or PHY error? These counters reach user space through
+dev_get_tstats64() -> netdev_stats_to_stats64().
+
+[Severity: Low]
+These are plain increments on dev->net->stats. ax88179a_rx_fixup() runs
+from usbnet_bh(), which is both the dev->delay timer callback and the body
+of bh_work. usbnet's rx_complete() also increments
+dev->net->stats.rx_errors from URB completion context.
+
+Can concurrent updates lose increments here? For rx_dropped,
+dev_core_stats_rx_dropped_inc() would avoid the race.
+
+>  			/* Next RX Packet Descriptor */
+>  			pkt_desc_ptr++;
+>  			continue;
+> @@ -1063,6 +1096,9 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
+>  		if (!ax_skb)
+>  			goto err;
+>  
+> +		if (!(features & NETIF_F_RXFCS))
+> +			pkt_len -= fcs_trailer;
+> +
+>  		skb_put(ax_skb, pkt_len);
+>  		memcpy(ax_skb->data, skb->data + (ax179_data->ip_align ? AX179A_RX_HW_PAD : 0),
+>  		       pkt_len);
+
+[Severity: Medium]
+Can this subtraction produce an skb shorter than ETH_HLEN? The minimum
+length check above runs before it:
+
+		    pkt_len < 2 + ETH_HLEN) {
+
+With rx-all on and rx-fcs off, fcs_trailer is 4. A descriptor reporting a
+16 or 17 byte frame passes the check and is then cut to 12 or 13 bytes.
+rx-all lets runt frames through, so such a descriptor can come from a
+runt frame or from a crafted USB device. ax_skb was allocated with the
+longer length, so its remaining bytes are uninitialized.
+
+ax88179a_info uses FLAG_MULTI_PACKET, so rx_process() returns before its
+own ETH_HLEN check:
+
+drivers/net/usb/usbnet.c:rx_process() {
+    ...
+	if (dev->driver_info->flags & FLAG_MULTI_PACKET)
+		return -EALREADY;
+
+	if (skb->len < ETH_HLEN) {
+    ...
+}
+
+The short skb goes to usbnet_skb_return() -> eth_type_trans(). There
+eth_skb_pull_mac() fails without reporting it, and eth->h_proto is read
+from uninitialized bytes past skb->len.
+
+Should the lower bound include fcs_trailer, for example
+pkt_len < 2 + ETH_HLEN + fcs_trailer?
+
+[ ... ]
+
+> @@ -1216,12 +1252,14 @@ static int ax88179a_reset(struct usbnet *dev)
+>  	ax88179_write_u8(dev, AX_ACCESS_MAC, AX_TXCOE_CTL, 1, *tmp);
+>  
+>  	/* Configure RX control register => start operation */
+> -	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
+> -		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+> +	rxctl = AX_RX_CTL_START | AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+>  	if (ax179_data->ip_align)
+>  		rxctl |= AX_RX_CTL_IPE;
+>  	if (dev->net->flags & IFF_PROMISC)
+>  		rxctl |= AX_RX_CTL_PRO;
+> +	if (dev->net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
+> +	    ax179_data->chip_version == AX_VERSION_AX88279)
+> +		rxctl |= AX_RX_CTL_DROPCRCERR;
+
+[Severity: Medium]
+This hunk stops setting AX_RX_CTL_DROPCRCERR unconditionally. That
+changes the default AX_RX_CTL value for every AX88179A/AX88772D user, not
+only those who enable the new features. The commit message does not
+mention this.
+
+The previous patch in the series, "net: usb: ax88179: Make receiving FCS
+on AX88179A configurable" (Fixes: 7d573278f9a5), says DROPCRCERR makes
+the MAC keep the 4-byte FCS on frames passed to the host. That patch only
+changed ax88179_set_multicast().
+
+With only that patch applied, ax88179a_reset() still sets DROPCRCERR.
+ax88179a_resume() calls ax88179a_reset() without re-running
+ndo_set_rx_mode, so the FCS comes back on every received frame after
+resume. The same happens in the window between reset() on open and the
+next set_multicast().
+
+Max-size jumbo frames would also be dropped in that configuration. The
+earlier patch does not account for the FCS in the rx_fixup() length
+check.
+
+This hunk completes that fix. Should it carry the same Fixes: tag, or be
+folded into the earlier patch, so a stable backport of the Fixes-tagged
+patch alone is not incomplete?
+
+[Severity: Low]
+This test uses chip_version == AX_VERSION_AX88279. ax88179_set_multicast()
+in ax88179_lib.c decides the same bit for the same rxctl shadow with a
+different test:
+
+	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
+	    data->chip_version != AX_VERSION_AX88179A)
+		rxctl |= AX_RX_CTL_DROPCRCERR;
+
+The two only agree for AX_VERSION_AX88179A and AX_VERSION_AX88279, and
+ax88179a_bind() does not reject other chip_version values. For any other
+value, reset() leaves DROPCRCERR clear and the next set_rx_mode sets it.
+
+Before this patch, reset() set the bit unconditionally, so both paths
+agreed. Could both paths use the same condition?
+
+>  	WRITE_ONCE(ax179_data->rxctl, rxctl);
+>  	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
+>
+
 -- 
-2.30.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129-fcs-v2-0-f60d6b105a15%40birger-koblitz.de
