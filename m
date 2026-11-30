@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033509;
-	b=jGquPM+27mbZnFMTB+Iv3t47qn3MDXbEXNWt6wTslCVCugYugd7VliiYTJbCDpy6Li26
-	 05fSMHlBWxbNO8FBPEa4ist+LvpcgiTSJfInb/AaZgCdJWj31Hmyo3BkfGXakUuykH46v
-	 CUMAGo8FbLsR5wfrpIwtZFjLqhyizvKJyXbdQcyVHjFilU8eEL2Q6tluwHld23KmBskFB
-	 bM1PJOYa0N3/6kyScvVXYO9vWMXnGSHFcAQXBmcGg8JH094ajZj3UjdEVD1vhrDxCgZ4N
-	 NaE19Ze665vpOlUd1mtg/M70Np/4ZipqQp2p4vOB4nOueVcoYh+fwjR/lBQtI38wHxw==
+	t=1796033667;
+	b=r0BZclZim4l/jQGd3aTdve5RnxkOh++s1JUtNTLr+6E13wWifsikygxbV913BXzst8tY
+	 oE62qVHA9OVOiPHbhtG7GWjqA4jBk2onyMdgh2lqERXzRMGJJQ10NMnQf3x9Ra4Rn2uwA
+	 kdLiyQVILHCE+Dl32tJU1om5wO+aiDE0rHvh6aD79yZetF/s36X9VHPZvOmSE9oy05AIC
+	 X8OKZIL23KntxCEY2PpHyFCQpVfXktRiXo7VTE6gvu8LwZnNUtMg877CagP0RvPK0T/ze
+	 ejfB/zkleBiFq1nVj28UYk27maCP/YgPffdH1PxuDtx5jZcbOZe70TvjmaqG6GFWHng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033509;
-	h=DMARC-Filter:DKIM-Signature:To:Date:X-Mailer:X-Lms-Return-Path:
-	 Subject:Message-Id:Mime-Version:X-Original-From:Content-Type:Cc:From:
-	 Content-Transfer-Encoding;
-	bh=6w7vxULUiuKpWRpRtep+sNnOAk4bs7qXvn8oNsesbNI=;
-	b=ack96+7HZKdO6CctL78VcK7XH6G1CYX1zCgQEXLtjPZrb2XvH0ZcJZ52f8TuV7TmucXH
-	 9hNskTjuc27G9pZRLLK9TnZp/VvXaHXnDoUE7EFrTpOWl2eCsDX503ogNOaKYzPwyn6tG
-	 1f2IZLO6DyzTowu8PwrFiuW8xN1RGm//ualRhQ+oXH/9OVbDde01QVZoChjc6FRjTaLOZ
-	 nXRERU0s4Du8FYhx3THMGJWOKT+8Il4MzU7i7m1eVLDxF0oK7s3ZhGoum0DKCwWc8qPmQ
-	 WUlEaHItbNccr7pZGYQHzskQNAPLvmxPPbXKRnlsFGvXllKx5SPeIOc2JfkWUMdeJfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033667;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=uhM1UTWuc4g7yfe725dymwVdxVySHHcDwAeuexSN2yc=;
+	b=g0UMhgUi9ZBLsJ12XiiOetPZ7vqMZGCHlR11NogKckSbUhLxUz8Xmeoq0LVS6+6Ppm9T
+	 L4Lc6DHslaOwBAEmYKySVRX+r0eNYwQqcNhx7GvZD1dKfYOaTGdRtYnVX6e+3pnRW5o3C
+	 Nq0ZGdGz+Uzda4VR9rNawp24r3PRvxfk+bIKqQBu1dYzc4GcJ9EugfxfH0Px4Wp+6+CYf
+	 5FiDTPOF8qFslbpeHW3UvdOU7k64wEOAjJZ6FD7vy7qKrajLrQbnMygDQMxfxmD80bo7x
+	 TlA3o0wEMpb/5Vdn4tFiQaXSAaDj+11N6P1tyd1STwwKxiQRpo0rKqP0orqXgejlUag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=oHCFKxlR;
-	arc=none smtp.remote-ip=209.127.230.112
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLGO2vQZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BDF606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57BDF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1154606A327;
+	Mon, 30 Nov 2026 10:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=oHCFKxlR
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796033503; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=6w7vxULUiuKpWRpRtep+sNnOAk4bs7qXvn8oNsesbNI=;
- b=oHCFKxlR1ysV1EIn0L4rbXLKSw8qs0h8os0gS+K93CDfeQDqDrVtkN0ZXuhWifReSHbc9u
- VhkCN6AwaGzpop2oUqu38SoGYr3htDawAdoB8lQ0p7SNcruGVU7+pUveUDHyULrBuYJC9u
- 22XdT8yZl12Cep2aSfriapFjxANP+fyWpEhZfRoXYURUFC/XfHbJsSO4qNStc/0BF3nzhq
- 1nGj4pX71FAY5wsLwRBY1/C81uVEE52nHkFiQ6eRrm8iVbN3APd73VMXiEW7EiiA1Ed3PO
- bU0YRxvbY2/JHwF8y0wKAtSArLwVgvyNvWKNJeKyKOnjp8GIRuTh8YdvyB0drw==
-To: <netdev@vger.kernel.org>, "Andrew Lunn" <andrew@lunn.ch>, 
-	"Jakub Kicinski" <kuba@kernel.org>
-Date: Mon, 30 Nov 2026 18:11:20 +0800
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Lms-Return-Path: <lba+26b0d4bdd+795824+vger.kernel.org+zhaogongyi@bytedance.com>
-Subject: [PATCH net] ethtool: tsinfo: avoid holding a netdev reference across dumps
-Message-Id: <20261130101120.71070-1-zhaogongyi@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLGO2vQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 191B61F00896;
+	Mon, 30 Nov 2026 10:14:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796033667;
+	bh=uhM1UTWuc4g7yfe725dymwVdxVySHHcDwAeuexSN2yc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jLGO2vQZEcU6q1K9v0ULLSg6eRkfMkzaDDph+//Yiz8qdPrBA08Ryyp/MF5F0z+T0
+	 2Dk80OQk3RFFSBhmGkt6T8eCXjw6bLu7J3ffDeJric7rq7/Y211g0OcH7GmhHVVZTc
+	 dXRJJ+ieHdTOvrUhyuEbDAbdYitJmNe2r10imyj6wPokdEXHwExL1DyNo0Pq7TIMH4
+	 I8URcZaySlkBAiFgwEFk3Tw4+5+thUu7ACPFkBfZVtvGXtFasHXsSivLlPLcbdXgwa
+	 6iXSgXqsn9n9Ylb318JpVpaPygrQsBviF8v55r1KaoUQuJJcgdnLF2kkTNs2plLWmA
+	 MlNa+oAvzjW+w==
+Date: Mon, 30 Nov 2026 11:14:16 +0100
+From: Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-afs@lists.infradead.org, 
+	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, samba-technical@lists.samba.org, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Anna Schumaker <anna@kernel.org>, 
+	Bharath SM <bharathsm@microsoft.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, 
+	David Howells <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Heiko Carstens <hca@linux.ibm.com>, 
+	Jakub Kicinski <kuba@kernel.org>, James Bottomley <James.Bottomley@HansenPartnership.com>, 
+	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Marc Dionne <marc.dionne@auristor.com>, Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, 
+	Mimi Zohar <zohar@linux.ibm.com>, Namjae Jeon <linkinjeon@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>, 
+	Paulo Alcantara <pc@manguebit.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Shyam Prasad N <sprasad@microsoft.com>, 
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>, 
+	Trond Myklebust <trondmy@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v7 11/14] platform/cznic: turris-signing-key: Flush key
+ GC on key release
+Message-ID: <aw1Ma5ClhwzpuGep@solitude>
+References: <20261129170543.2915157-1-jarkko@kernel.org>
+ <20261129170543.2915157-12-jarkko@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,117 +76,10 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Cc: "Zhao Gongyi" <zhaogongyi@bytedance.com>, 
-	"David S . Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, 
-	"Willem de Bruijn" <willemb@google.com>, 
-	"Simon Horman" <horms@kernel.org>, 
-	"Kory Maincent" <kory.maincent@bootlin.com>, 
-	"Hui Peng" <benquike@gmail.com>, <stable@vger.kernel.org>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261129170543.2915157-12-jarkko@kernel.org>
 
-A syzkaller workload issuing filtered TSINFO dumps reproduced a device
-unregister stall on arm64. A reduced six-call syzkaller program also
-reproduced the stall. With CONFIG_NET_DEV_REFCNT_TRACKER enabled, the
-remaining tracked reference was attributed to ethnl_tsinfo_start():
-
-  unregister_netdevice: waiting for syz_tun to become free. Usage count = 2
-  ref_tracker: netdev@0000000068a552dd has 1/1 users at
-       netdev_get_by_index+0x54/0x98
-       ethnl_parse_header_dev_get+0xb0/0x2d4
-       ethnl_tsinfo_start+0x7c/0x164
-       genl_start+0x124/0x1a8
-       __netlink_dump_start+0x17c/0x2bc
-
-Filtered dumps retain this reference from .start() until .done(), making
-device removal depend on dump completion or socket teardown. This does
-not require a multi-skb reply: the initial netlink_dump() can fail its
-allocation or receive-buffer checks before calling .dumpit(), leaving
-the dump active for a later recvmsg() or socket release.
-
-Save the requested ifindex and release the parsed reference in .start().
-Look up the device under the ops compat lock for each dump callback,
-validating registration and namespace state before accessing it. Return
--ENODEV if the device is no longer available.
-
-On the older arm64 test kernel, replays of the reduced syzkaller
-program with this fix reported no crash in a 30-second run and a
-six-minute run.
-
-Fixes: b9e3f7dc9ed9 ("net: ethtool: tsinfo: Enhance tsinfo to support several hwtstamp by net topology")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
-Earlier proposal by Hui Peng:
-  https://lore.kernel.org/netdev/20260919204803.2811673-1-benquike@gmail.com/
-Maintainer feedback:
-  https://lore.kernel.org/netdev/20260924090715.029f1550@kernel.org/
-
-This version uses the ops-compat lookup helper to validate the device
-under the lock.
-
-Runtime testing used the older arm64 setup tagged
- af32da41b0327b9c6a37856ba82b6760d6c8d10e-mpam-workaround,
-rather than the net/main base below. The unpatched failure is from
-November 28; the fixed replays are from November 30. Contemporaneous
-Image/config hashes are missing for the unpatched run, so these
-records do not establish a paired runtime test on the submission base.
-
-Build comparison on the net/main base used arm64 GCC 8.3 / binutils
-2.31.1, W=1, and allyesconfig/allmodconfig with CONFIG_WERROR=n.
-Clean builds before and after this patch produced identical warning
-and error diagnostics in each configuration. tsinfo.o compiled without
-diagnostics. All four full builds failed at the same EFI zboot link:
-  ld: unknown architecture of input file 'arch/arm64/boot/vmlinuz.o'
-      is incompatible with aarch64 output
-
- net/ethtool/tsinfo.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
-
-diff --git a/net/ethtool/tsinfo.c b/net/ethtool/tsinfo.c
-index c9b680a9cc3fd080f032e3b38dd6afc4999eed14..5e3939ac4408a4d9523e348846e112a82902c5cc 100644
---- a/net/ethtool/tsinfo.c
-+++ b/net/ethtool/tsinfo.c
-@@ -297,6 +297,7 @@ struct ethnl_tsinfo_dump_ctx {
- 	bool				netdev_dump_done;
- 	unsigned long			pos_phyindex;
- 	enum hwtstamp_provider_qualifier pos_phcqualifier;
-+	int				req_ifindex;
- };
- 
- static void *ethnl_tsinfo_prepare_dump(struct sk_buff *skb,
-@@ -476,10 +477,12 @@ int ethnl_tsinfo_dumpit(struct sk_buff *skb, struct netlink_callback *cb)
- 	struct net *net = sock_net(skb->sk);
- 	int ret = 0;
- 
--	if (ctx->req_info->base.dev) {
--		struct net_device *dev = ctx->req_info->base.dev;
-+	if (ctx->req_ifindex) {
-+		struct net_device *dev;
- 
--		netdev_lock_ops_compat(dev);
-+		dev = netdev_get_by_index_lock_ops_compat(net, ctx->req_ifindex);
-+		if (!dev)
-+			return -ENODEV;
- 		ret = ethnl_tsinfo_dump_one_net_topo(skb, dev, cb);
- 		netdev_unlock_ops_compat(dev);
- 		return ret;
-@@ -530,6 +533,12 @@ int ethnl_tsinfo_start(struct netlink_callback *cb)
- 		goto err_dev_put;
- 	}
- 
-+	if (req_info->base.dev) {
-+		ctx->req_ifindex = req_info->base.dev->ifindex;
-+		ethnl_parse_header_dev_put(&req_info->base);
-+		req_info->base.dev = NULL;
-+	}
-+
- 	ctx->req_info = req_info;
- 	ctx->reply_data = reply_data;
- 	ctx->pos_ifindex = 0;
-
-base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+Acked-by: Marek Behún <kabel@kernel.org>
