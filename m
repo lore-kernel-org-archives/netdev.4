@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053600;
-	b=QN8rfNRjcn0Yw+otIx6du7vw7fvAYm0bK7elQWQbIanszsW+4uhsXlTw02pFyXqi1yuK
-	 w0JiraEkBExzo40Qoc6MrJ5jcEw+RJOGbhpsnCXxWRiHeEZN13se/OAxTYk6TQHvcqeqH
-	 bcauPLmGQDFpg/lMjZjFID0ZBwjgQN3n0GB+oDoTOtjq1raNHYC7iCvIUvRCAxZqoZTyJ
-	 wsKi/afioDct4zWLdatwZUBb+RVvQN+fclyHIouC2YGFyfkJCaZob74c0Q19FU1sUWMfo
-	 +8qvQ/WkZSRlTvaGPNN7tQ+6nmB2Ev8lrQOCNurlwH0FpT0g3U/Q6Xr9HzdrgrcqQdA==
+	t=1796053605;
+	b=KWuGy9DjPyiL+S+vulH01a0OwyepAlYADgcQpLldU3mQ8ymFtS7oKaqBrbMvFY46T1QK
+	 bw/TFEfXVosiYxOze3ittlJzPozIYVJgA6xyoqiEqn6xR+4QG7OWmohRL8wzeL4OwJ8CF
+	 +sxqQxyvT5DQ1y+QZnm33gN3LiBK6yPaYB11V8b3IS3fOX4bSfjTmJqJ4fdce7efZQbzo
+	 9CwdQHDmmCxOUOhQXnVkjeYE9tpGrGjgHN2x9sG8ms8EGGOWAnEfoWll7alJIZ1g8RblF
+	 d5C3UkMLlFsymuIOLZ8whVZPUwLQega+oxUoP8/Wj8D7P+KVHJ67GGDyO7aDZBV+VvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053605;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=e6D1QR3Ai1k830hR2HflRPJ0omuAvHpmCeZw0hmRac0=;
-	b=G1EaY80Hx/8zVauWf6fAcZQpWNWd9SyLSyvOWH5v6Qw6D5U84Qk//MkjeZ4yy4agl4Q6
-	 xCYn3sqio92cj5liIBa/na0d9jOLL0bIorJ6x3u6byHh/qYGMdopVB8/SjdIFj8t/dYQq
-	 FsivYXwhrYjaKQtneU+QtbmpoBZJhOwqTldzUMLkNVciBtM8v3znMhZCedDyRC9utWvhk
-	 018MFmHjPl3VHVaoa/ResNK92zLDzBTzkRy0Vio7akeQ9VX4sK1EdNjART5CPjVXz6Qjd
-	 FK49XQTNb6rvgMFr2rG9ZLTS/5FOQreReqwRKPWG0YicSr5aqjNuRaA6+nTweV2hF1w==
+	bh=ujYbMwnj0TXKoM7a8OnsnST5mkbXWpphlSNIo7JuIwM=;
+	b=rBsYizsy6AbfWuywG+SficohU9+KGhkpy8kWEdyD/Sg1u0HXOzuJVnOGXYo0dXrwZnIQ
+	 MZk6eTWnN9Xoa/VNb8DxCDS22CAcCB0+nosQdu77RzPb8vT4F/t8wr6vAL+xz44dHsqJB
+	 YCmXEAWVXUTD/MihbBdaHdwzb8kEmZGZagsQQfsBM6YZ5UUgeCr42MD/Qh5QMHRzs/PDh
+	 4CVwubj6lmMCHIBWTMos2MPYlGDJlbOn4mYs2QFC2Cuq3omfXIhHrmIZYeMhYjmfgr8uZ
+	 CYGOtLwbGKRXIXPWYJfx2lps2iiNWSOqmDZE56tplefUgYpJwgygdcJx9I9iLWD/rQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEtCc9dL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpqvNuoA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A40606A32D;
-	Mon, 30 Nov 2026 15:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAE0606A692
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 15:46:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEtCc9dL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04FCC1F0089F;
-	Mon, 30 Nov 2026 15:46:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpqvNuoA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5831F00931;
+	Mon, 30 Nov 2026 15:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053599;
-	bh=e6D1QR3Ai1k830hR2HflRPJ0omuAvHpmCeZw0hmRac0=;
+	s=k20260515; t=1796053605;
+	bh=ujYbMwnj0TXKoM7a8OnsnST5mkbXWpphlSNIo7JuIwM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aEtCc9dLQdYJ1yEkzD2HcTMVpA3+pN7CHQjsikJHrPBV9fO9EeGUM70QYJNWnBoaX
-	 oKrE6gqtpzdrHPznm4nfB15QfGkt6QcWhiXCDs6kNtfo8x+1Q5CIgLrzOqE8AXP2jF
-	 7ioHI6ccl6ou+ZnfGdCbTgWaqW9BpCRsR0eQb1zuxZvsK/I2gpVZrt0FmMl9NG8aU0
-	 9ZC9h9PWhLNS++qOkfcuju48VsmssNRIClSYB58rb4+WFLf4Z9kM0kI96EKwWNU5Jn
-	 uAHNCP//rxbP5xgIuNTkt3A64EjKN6GFKdIK3abBpS9FKWEYsa7BjySFcRr8/FTMdC
-	 4THplRjLOFU2Q==
-Subject: Re: [PATCH net-next 2/3] pppoe: transmit without the PPP channel lock
+	b=QpqvNuoAM8fCI1XLPmnPZO9YlhU8SrEk4EJjQ5lqJS2YXVNGLocQNTN1k8h+XDSDB
+	 XQaBEeiUSPdWakpXnXNTi1ZF29YxIYpwGAd7XmRQQdqeI96GuJN9QbWpTPkp3qTdXC
+	 EOc+opbLM+MIqOeXSU9+p7WcjllqM0FAj5G5pfDbePMqQW4zKAemuAGI9KRbA1HIUZ
+	 3IIAdzmf/h+1sPAr+E9EKRj5o8ACzg63qOCMrZAplo8CKIYIWzkSCRi0UrYNx0I5t6
+	 tXLs1O7Iy04frxWJlFqFedwC7oBk9x93rrxg6FQYexXu/nc3QjbJZ7U5KjNYrzA0sw
+	 0tEeaJz8ESvXw==
+Subject: Re: [PATCH net-next 2/4] net/sched: sch_cake: dither the flow quantum
+ from a per-tin generator
 From: netdev-bot+sashiko@kernel.org
 To: julius@bairaktaris.de
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- shuah@kernel.org, qingfang.deng@linux.dev, gnault@redhat.com,
- bigeasy@linutronix.de, 26031212468@stu.xidian.edu.cn,
- linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 30 Nov 2026 15:46:38 +0000
-Message-ID: <179605359860.3146.12572744025587000630@kernel.org>
-In-Reply-To: <20261129144319.1489366-3-julius@bairaktaris.de>
-References: <20261129144319.1489366-3-julius@bairaktaris.de>
-X-sashiko-severity: High
+Cc: toke@toke.dk, netdev@vger.kernel.org, jhs@mojatatu.com, jiri@resnulli.us,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, victor@mojatatu.com
+Date: Mon, 30 Nov 2026 15:46:44 +0000
+Message-ID: <179605360435.3146.7564718396376708562@kernel.org>
+In-Reply-To: <20261129151144.2194312-3-julius@bairaktaris.de>
+References: <20261129151144.2194312-3-julius@bairaktaris.de>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,209 +64,69 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 3
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] pppoe: premature unbind in ppp_unregister_channel() with
-  lockless_xmit
-- [Low] The commit message says pppoe_xmit() only reads fields that 'are
-  set before the channel is registered and stay valid until…
-- [Low] Documentation/networking/ppp_generic.rst still promises every
-  channel (lines 236-238): 'The generic layer will not call the…
-- [Low] The patch marks the stores that clear po->pppoe_dev with
-  WRITE_ONCE(), in pppoe_release() (pppoe.c:526) and…
+- [Low] The commit message for "net/sched: sch_cake: dither the flow
+  quantum from a per-tin generator" gives a performance motive but no…
 
 --
 
-pppoe: transmit without the PPP channel lock
+net/sched: sch_cake: dither the flow quantum from a per-tin generator
 
-This patch sets lockless_xmit on PPPoE channels. With it, ppp_generic
-calls pppoe_xmit() from several CPUs at once without the channel lock. It
-also uses WRITE_ONCE() for the stores that clear po->pppoe_dev in
-pppoe_release() and pppoe_unbind_sock_work(), and READ_ONCE() for the
-load in pppoe_xmit().
+This patch replaces the get_random_u16() dithering addend in
+cake_get_flow_quantum() with a value taken from a per-tin struct rnd_state.
+cake_init() seeds that state from get_random_u64() for each tin.
 
-> pppoe_xmit() reads the session's device, session ID and peer address,
-> which are set before the channel is registered and stay valid until
-> pppox_unbind_sock() has unregistered it, and hands the frame to
-> dev_queue_xmit().
+> CAKE adds a random 16-bit value to every flow quantum it hands out, so
+> that the scaled quantum does not accumulate a rounding error. That is a
+> get_random_u16() for nearly every packet dequeued, while the dithering
+> needs no more than a uniform value.
 
 [Severity: Low]
-Is this accurate for the session ID? In pppoe_connect(), po->num is
-written only after the channel is registered and after PPPOX_CONNECTED
-is set:
+This isn't a bug, but are there any measurements behind the performance
+motivation here? The commit message has no cycle counts, pps figures or
+perf profile showing that get_random_u16() costs anything noticeable in
+cake_get_flow_quantum().
 
-drivers/net/ppp/pppoe.c:pppoe_connect() {
+get_random_u16() already draws from a batched per-CPU buffer. The patch also
+adds a struct rnd_state to each struct cake_tin_data and moves this call
+from the system CSPRNG to prandom. Without numbers it is hard to tell what
+the change gains.
+
+Is "nearly every packet dequeued" accurate? In net/sched/sch_cake.c,
+cake_get_flow_quantum() has only two callers. In cake_dequeue() it runs
+only when the deficit is refilled:
+
+cake_dequeue() {
     ...
-		error = ppp_register_net_channel(dev_net(dev), &po->chan);
-		if (error) {
-			delete_item(pn, po);
-			goto err_put;
-		}
-
-		sk->sk_state = PPPOX_CONNECTED;
-	}
-
-	po->num = sp->sa_addr.pppoe.sid;
+	if (flow->deficit <= 0) {
+		...
+		WRITE_ONCE(flow->deficit,
+			   flow->deficit + cake_get_flow_quantum(b, flow, q->config->flow_mode));
     ...
 }
 
-pppoe_xmit() checks PPPOX_CONNECTED and then copies po->num into ph->sid
-without taking any lock.
+The second caller is cake_enqueue(), when a flow is activated as sparse. The
+commit message does not mention this one:
 
-pppoe_xmit() also reads sk->sk_state without a lock. That field is still
-written while the channel is registered: pppox_ioctl() handles
-PPPIOCGCHAN with sk->sk_state |= PPPOX_BOUND under lock_sock().
-
-What seems to protect these fields is that pppd gets the channel index
-through PPPIOCGCHAN. That ioctl takes lock_sock(), so it runs after
-pppoe_connect() has called release_sock().
-
-Only a CAP_NET_ADMIN process that guesses the channel index and attaches
-it during connect could see po->num == 0. The old downl lock never
-ordered against pppoe_connect() either, so this patch adds no new race.
-
-Could the commit message state that invariant instead? Alternatively,
-pppoe_connect() could assign po->num before ppp_register_net_channel()
-so that the stated ordering holds.
-
-> diff --git a/drivers/net/ppp/pppoe.c b/drivers/net/ppp/pppoe.c
-> index de6edc31790fb..f14ed72eb9d56 100644
-> --- a/drivers/net/ppp/pppoe.c
-> +++ b/drivers/net/ppp/pppoe.c
-
-[ ... ]
-
-> @@ -639,6 +639,7 @@ static int pppoe_connect(struct socket *sock, struct sockaddr_unsized *uservaddr
->  		po->chan.ops = &pppoe_chan_ops;
->  		po->chan.direct_xmit = true;
->  		po->chan.xmit_offload = true;
-> +		po->chan.lockless_xmit = true;
-
-[Severity: High]
-Does ppp_unregister_channel() still wait for lockless senders in every
-case once this is set?
-
-ppp_xmit_lockless() finds pch on ppp->channels under rcu_read_lock()
-only. It then loads pch->chan and calls chan->ops->start_xmit() without
-ppp->wlock or pch->downl. That is only safe if ppp_disconnect_channel()
-has done list_del_rcu(&pch->clist) and synchronize_net() before
-ppp_unregister_channel() sets pch->chan to NULL.
-
-ppp_disconnect_channel() can be entered twice for the same channel,
-though:
-
-- ppp_ioctl() handles PPPIOCDISCONN under ppp_mutex, without
-  lock_sock().
-- pppox_unbind_sock() calls ppp_unregister_channel() under lock_sock(),
-  without ppp_mutex.
-
-The first caller clears pch->ppp under pch->upl and drops upl. Only
-then does it take ppp_lock() for list_del_rcu() and sleep in
-synchronize_net(). A second caller that arrives in that window sees
-pch->ppp == NULL and returns -EINVAL at once.
-
-Consider pppd issuing PPPIOCDISCONN while a PADT runs
-pppoe_unbind_sock_work(), or while pppoe_release() or pppoe_flush_dev()
-unbinds the socket. ppp_unregister_channel() can then set pch->chan to
-NULL under downl and return in two states: with pch still on
-ppp->channels, or with the grace period still pending.
-
-A sender that already found pch then dereferences a NULL chan at the
-chan->lockless_xmit check in ppp_xmit_lockless(). A sender that is
-already inside pppoe_xmit() keeps using po->num, po->pppoe_pa.remote and
-the socket itself. It does so after pppox_unbind_sock() has returned,
-and possibly after pppoe_release() has dropped its reference with
-sock_put().
-
-In the ppp_push() path, pch->downl covers this. ppp_push() holds downl
-across start_xmit(), and ppp_unregister_channel() takes downl before it
-clears pch->chan. The lockless path has nothing equivalent, and this
-patch is what routes PPPoE frames through it.
-
-How would you like to close this? An unconditional synchronize_net() in
-ppp_unregister_channel() alone does not look sufficient. The other
-caller may not have run list_del_rcu() yet when that grace period
-starts.
-
-Should the second ppp_disconnect_channel() caller wait for the first one
-to finish the list removal and the grace period? Or should the channel
-be unlinked from ppp->channels before pch->ppp is cleared, so that
-seeing NULL there implies it is already off the list?
-
-[Severity: Low]
-Should Documentation/networking/ppp_generic.rst be updated as well?
-pppoe is the first in-tree channel to set lockless_xmit, but the
-document still promises every channel:
-
-  The generic layer will not call the start_xmit() function for a
-  channel while any thread is already executing in that function for
-  that channel.
-
-The document also says start_xmit() can return 0 for flow control, with
-the channel calling ppp_output_wakeup() later.
-
-For a lockless_xmit channel, ppp_xmit_lockless() calls
-chan->ops->start_xmit() under rcu_read_lock() only, from several CPUs at
-once. It also treats a 0 return as a bug, with WARN_ON_ONCE() and
-kfree_skb().
-
-The only description of the new contract is the comment on
-struct ppp_channel::lockless_xmit in include/linux/ppp_channel.h
-("concurrent start_xmit, never 0"). No patch in the series touches
-Documentation/.
-
->  
->  		error = ppp_register_net_channel(dev_net(dev), &po->chan);
->  		if (error) {
-
-[ ... ]
-
-> @@ -814,7 +815,7 @@ static int pppoe_xmit(struct ppp_channel *chan, struct sk_buff *skb)
->  {
->  	struct sock *sk = chan->private;
->  	struct pppox_sock *po = pppox_sk(sk);
-> -	struct net_device *dev = po->pppoe_dev;
-> +	struct net_device *dev = READ_ONCE(po->pppoe_dev);
-
-[Severity: Low]
-Should pppoe_fill_forward_path() use READ_ONCE() too? It still loads
-po->pppoe_dev without annotation. pppoe_release() and
-pppoe_unbind_sock_work() now clear that field with WRITE_ONCE():
-
-drivers/net/ppp/pppoe.c:pppoe_fill_forward_path() {
-	struct sock *sk = chan->private;
-	struct pppox_sock *po = pppox_sk(sk);
-	struct net_device *dev = po->pppoe_dev;
-
-	if (sock_flag(sk, SOCK_DEAD) ||
-	    !(sk->sk_state & PPPOX_CONNECTED) || !dev)
-		return -1;
+cake_enqueue() {
     ...
-	ctx->dev = dev;
+		WRITE_ONCE(flow->deficit, cake_get_flow_quantum(b, flow, q->config->flow_mode));
     ...
 }
 
-pppoe_fill_forward_path() is called from ppp_fill_forward_path(). That
-function finds the channel with list_first_or_null_rcu() on
-ppp->channels and takes neither downl nor lock_sock().
+So the number of calls per dequeued packet is roughly pkt_len divided by
+the scaled quantum. cake_set_rate() clamps flow_quantum to 300..1514 bytes,
+and the quantum is then divided by host_load. Bulk MTU-sized or GSO traffic
+gets one or more calls per packet. Small packets such as ACKs get far fewer
+than one.
 
-This means it can run in pppoe_release() after
-WRITE_ONCE(po->pppoe_dev, NULL) and before pppox_unbind_sock(). KCSAN
-would still report that pair. In theory, the compiler could also reload
-the field between the NULL check and the use.
-
->  	struct pppoe_hdr *ph;
->  	int data_len = skb->len;
->
+Could the commit message describe the call frequency more precisely and
+include numbers that show the benefit?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129144319.1489366-1-julius%40bairaktaris.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129151144.2194312-1-julius%40bairaktaris.de
