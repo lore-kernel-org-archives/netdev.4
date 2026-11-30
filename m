@@ -1,60 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023547;
-	b=GpFtqpA+vmr/8yqcIZHUPPSEqCHzme0qDWXLSZUWdy0MRl0faS/luPjUpcCXGg1+MVuk
-	 7j2E0ciz3E1RtK6abUnbWSOEYDRcDRxMQH3F7MuCKTkXV+VIsraMUf4eEPCJV2KlzrFlR
-	 ymgOstoNWAsbLUEj4AGk5CKGumDnGDHMd8v/0KucmOlb10IX2WC01uu6XQFCXkY0NWZtt
-	 9QNu/ohNJ8Y0HkYNiaFtcUPZ5TGstx7W0oFieLcxLq/y0lwvd2O1R6ytfNyJOHzlc/FCK
-	 T3Qj3n/wC+bpAFgcOWrkFEIcw8HZZ8HTK2XDBiMIC4wbRHEc4pv6pAUc/PdyzRaKx/Q==
+	t=1796023687;
+	b=UesqtD04QI9/RpzhFk7zNCB50W/Yvqc0djVan+IHlvKCwFLrfzmjujDrxyXr3yy2+CPW
+	 xtuIc5dIsEIi6ZVB+mPsgBDj7AtQGwOvW3Pk93vKGrlqNcfd9O6hSB01okVeR7c+dryTf
+	 AnFOQCIC75IluiLE/9NtLv3/uLI1hn9Ovwmq6dQv0r+wxM0zBACrnnZzgtKuUAP/ZlNAT
+	 e2th2AA+80psxQTU0uD6risO0Qi7cLzINq9ZiYw+4GUbB1bJ+7ilNIrxBURa5aZ+NRHn0
+	 D1MgO40qVgcCUsyDo7ZbDNXAxsewKKXayv0ljztEWJUba8GEVXZ8Ym1PLoKzBJVcwyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023547;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=bHuDLuE5qR5TBM4h50nTFYv3JCBapg0gCj/rQE7L5YQ=;
-	b=Ho7pFEYOBXeJkA+HO4ZF0g+kvoZACDTkQCrzHT+7obcGEsRUoQ5EQUCinGAJWMRcsmgi
-	 O/7YrkB1VzzEt+7ghtAipr2NzJJXpkUWQNzN+YQYv22rchNWdM12UOMlm1RWhzN5aTQTy
-	 QJJypady9KjgrXxqgiBP4l0SpmIYZcVe3+z8OOQEP4LC0n2rfi1vc3upo18sBN2h7oPrv
-	 7kPRFTTT8KOkTB5/X5zJ5PPjNc/qVsfsp7vK7++MtpRnUdYT87f7H05d0LsP+ld3yq3NU
-	 0be5ROnOCHDBvzPQUwnF7ucW/ZHP3cAaQt9wcknRP8MbeI47v2xF79Bhod9m2TUMljQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023687;
+	h=DMARC-Filter:DKIM-Signature:From:Message-Id:References:
+	 X-Original-From:Content-Type:User-Agent:Subject:
+	 Content-Transfer-Encoding:X-Lms-Return-Path:Date:In-Reply-To:To:Cc:
+	 Mime-Version;
+	bh=/PC5vcjDQsYy7xLC31suIE9qg6S62UFHpy3qDfCBios=;
+	b=XywzI5grskMZw6z2O8gZS2Lr3p2kOOqf9TOtSlu2zXg8RJ2JZbXyr1aGfvrXiEonlfIm
+	 t/8gtGRicjdaULEhUiy5ujIzAQt/1cjFyHYla3O0L+feCTihPxTD5sXx+/pSLP/AuzjSY
+	 PtABCrm3eFFQaoufq1KNKgFdnseXisZZZ9tr4zEFWRE5eyanYzk14Q47k5sgX/QzkurC+
+	 2nLG4A2BC3LBay3C9NTvBqOgULUt4o5JDE9tqIgYY39orvqMVG0RMuu8IW2bHutdbaaIq
+	 WySMfeezB20UBiDGarVK76DnpHQzRRs3x2YAgCOFVz78004WCJwcu0E1eUD9+DMRX8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKErJyMF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=grO6nGMk;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23AE606A31C;
-	Mon, 30 Nov 2026 07:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ED09606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 07:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ED09606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dKErJyMF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E70ED1F0089B;
-	Mon, 30 Nov 2026 07:25:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796023546;
-	bh=bHuDLuE5qR5TBM4h50nTFYv3JCBapg0gCj/rQE7L5YQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dKErJyMF3Z54/JCXAgHK++dpY5gjpH2wQtB7WJTWHAAvdNRK50yCT37oMk8gmAn91
-	 YvpOg6sPSp2h4mB2Icn7CHNgIomGKY38YAtJ9ha6LMKSdu3gOhEN5hdaO1MjUdWMWU
-	 5EqHEYQlvI9iHxZba5WVShRpmr3rRoW99HCU+trq2xER9Rt5NpuGPXSp7ME7dMXd9y
-	 s2g8xfvLsAInqKMX38B7R9OTUSMlbZn0sGIcwX5sZvFt0TEY6iya6P/eQ8SfbnYPhr
-	 y+vzOCtJGMDHEPTyyOz+vxG2RDz/Zr3nhiq9xlCs2PydttTgsd3iQRhwr+OPxVLog/
-	 q82pjXpK5CZjg==
-Message-ID: <604973ba164734511b6d50e61451032d5a27489a.camel@kernel.org>
-Subject: Re: [PATCH net] net/rds: use wq_has_sleeper() in rds_ib_ring_free()
-From: Allison Henderson <achender@kernel.org>
-To: Zhenwen Liang <zhenwenliang@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org,  linux-rdma@vger.kernel.org,
- rds-devel@oss.oracle.com
-Date: Mon, 30 Nov 2026 00:25:45 -0700
-In-Reply-To: <20261129024701.277838-1-zhenwenliang@google.com>
-References: <20261129024701.277838-1-zhenwenliang@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=grO6nGMk
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796023680; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=/PC5vcjDQsYy7xLC31suIE9qg6S62UFHpy3qDfCBios=;
+ b=grO6nGMkfz2vezjN/Pjgv1qgNRXvrWHRb9hF95Iuq+FHg87J1jPG0ivUPZIJ+ohLnU0R7X
+ waggfe2Dpsqa5XTF/nxYEfV859000CQvfNY1BO8Exvb8o3ILZayrI2YaERaJywOe/ftLlR
+ 9McxQyjjCDIHFGbmddF70608YTsyTpUf9daFuyGEnTh7GyNrysdW6BaHbHgODWw/JVMscy
+ eQ48R5J6PuPHdWjmT5ySV9utyGYDAJdvpLqXtROcSKBK4Fou4d8KgajB4v0Tgd6bmDiNV0
+ 6UgcDPAT0U3RWjuXQ8F0EDpoQFeeb7tFPM4u6eqqtjypB/HjD9/IwlYWgoZw8A==
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Message-Id: <a014bd36-73ce-4f03-a87e-28cff4c7a893@bytedance.com>
+References: <20261129020508.70428-1-zhaogongyi@bytedance.com> <179591810699.3294.15462851973224225151@kernel.org>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] tun: reject oversized skb head allocations
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b0d257e+c65950+vger.kernel.org+zhaogongyi@bytedance.com>
+Date: Mon, 30 Nov 2026 15:27:39 +0800
+In-Reply-To: <179591810699.3294.15462851973224225151@kernel.org>
+To: <netdev-bot+sinfo@kernel.org>
+Cc: <netdev@vger.kernel.org>, 
+	"Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, 
+	"Jason Wang" <jasowangio@gmail.com>, 
+	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, 
+	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
+	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,84 +74,24 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
 
-On Sun, 2026-11-29 at 02:47 +0000, Zhenwen Liang wrote:
-> rds_ib_ring_free() returns slots to a work ring with atomic_add() and
-> then checks waitqueue_active() on rds_ib_ring_empty_wait to decide
-> whether anyone needs waking. atomic_add() carries no ordering and
-> waitqueue_active() is a plain load, so nothing orders the counter update
-> before the wait queue read. The waiter does the mirror image:
-> rds_ib_conn_path_shutdown() adds itself to rds_ib_ring_empty_wait in
-> wait_event_timeout(), which sets the task state with a full barrier, and
-> then checks, among other conditions, whether the receive ring is empty.
-> That is the store-buffering pattern described above waitqueue_active()
-> in include/linux/wait.h: the waker can observe an empty wait queue while
-> the waiter still observes the ring as not empty, and no wakeup is
-> issued, so connection shutdown in rds_ib_conn_path_shutdown() stalls: on
-> kernels with commit 16f48efaeb69 ("net/rds: Don't sleep inside
-> rds_ib_conn_path_shutdown") or its stable backports, the waiter wakes
-> after at most about 1 s; on kernels without it, it waits until the next
-> wakeup.
->=20
-> Use wq_has_sleeper(), which is waitqueue_active() preceded by the
-> required full barrier, as was done for the same pattern in
-> commit d4f484661961 ("net/rds: use wq_has_sleeper() in
-> rds_cong_map_updated()") and commit 6d0c8b707391 ("net/rds: use
-> wq_has_sleeper() in release_in_xmit()"); commit 17c4476dbb9c ("net/rds:
-> use clear_bit_unlock() in release_refill()") also switched to
-> wq_has_sleeper().
->=20
-> The outcome is allowed by the Linux kernel memory model for a litmus
-> test derived from the code, and by the AArch64 and PPC models for a
-> litmus test of the same pattern. With smp_mb() added before the wait
-> queue check, where wq_has_sleeper() places it, herd7 forbids it (LKMM,
-> AArch64 and PPC models).
->=20
-> The problem was found, and this patch prepared, with the help of a
-> formal analysis tool we are developing that uses AI assistance; I have
-> reviewed the analysis and the patch.
->=20
-> Compile-tested with clang on arm64 and x86-64 with W=3D1, and checked tha=
-t
-> the barrier is emitted between the atomic_add() and the wait queue load
-> in arm64 object code; not runtime-tested.
->=20
-> Fixes: f528efe276ec ("RDS/IB: Ring-handling code.")
-> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Hi,
 
-Thanks Zhenwen, this looks right to me.
-Reviewed-by: Allison Henderson <achender@kernel.org>
+On 11/29/26 10:08 AM, netdev-bot+sinfo@kernel.org wrote:
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>   - How the issue was discovered, e.g. hit in production, hit during
+>     development, syzbot report, manual code inspection, LLM or static
+>     analysis tool scan.
 
-Also, this patch did have a sashiko review, though I didnt see that it
-got mailed out.  Mostly it identified a similar issue in
-rds_transition_frwr_state(), so a similar fix could apply there too but I=
-=20
-didnt see that it should hold up this patch.  If you do decide to address i=
-t,
-please send a separate patch,
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129024701.277838-1=
--zhenwenliang%40google.com
+The issue was found during syzkaller fuzzing and confirmed by source
+inspection. We reproduced the warning on x86-64 QEMU/KVM with a
+user-space test, without a kernel delay patch or fault injection.
 
-Thanks!
-Allison
+With the fix applied, oversized writes returned EMSGSIZE and the
+target warning was no longer observed under the same test conditions.
 
-> ---
->  net/rds/ib_ring.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/net/rds/ib_ring.c b/net/rds/ib_ring.c
-> index 006b2e441418..4bbd3426b724 100644
-> --- a/net/rds/ib_ring.c
-> +++ b/net/rds/ib_ring.c
-> @@ -120,7 +120,7 @@ void rds_ib_ring_free(struct rds_ib_work_ring *ring, =
-u32 val)
->  	atomic_add(val, &ring->w_free_ctr);
-> =20
->  	if (__rds_ib_ring_empty(ring) &&
-> -	    waitqueue_active(&rds_ib_ring_empty_wait))
-> +	    wq_has_sleeper(&rds_ib_ring_empty_wait))
->  		wake_up(&rds_ib_ring_empty_wait);
->  }
-> =20
-
+Thanks,
+Gongyi
