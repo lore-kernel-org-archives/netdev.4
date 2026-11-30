@@ -1,78 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027053;
-	b=w3UocE8CMjT4KwCopXzf9otNkt6q/ZSioacQZMJKVDBBB6SziQdGRYVNr5zFiFwE5qUS
-	 TxRh4xxvasKgebWS9tLL0NK900x/On5wWxWU9FCxWSTuM//gW8NbjEqpypmMysUvYtFGg
-	 OsmAx1uj1gpn7RDe+4FWo14CJtG9Tmg+q8oAGxuMU/+LMRwN0SjGPbtI9cb5PsjlFINga
-	 3yc4NOiFrybptcy3ctyRpFlBCTJwLaEUHIdA5ExNTOsNgamog7/HXeP3CbhypctsnVw3U
-	 FEoiPxSOqO0Gr0eguqK/FimnV7RqqmqZB4QXoJ/+Qpotpb52QfVEOrVg32CShcUQK0w==
+	t=1796027204;
+	b=a2sau6PeXHDOjbeuP6AYe1yhDDHDZTteB7kZSyTqk4Y44YSlDDdOjSwzNg9iyykvhGva
+	 2y9fEsUG72t26SkMSsPvstWPH8Z06qtHJe+OAQaoMiANzn4jnY20wCuq6/NAcpCRqcirq
+	 RIw4Xp4Nd7tXb+NIDVcRakIW3k0k2xftI4k6FOGmlnPk7L+Vv8bZrZE5fGKBj6klpM02m
+	 zjl8i4GPT8292FqTmmoyN4AU9tHYBp0gpzeL0jV2uObd+1gt/obMCRopW7NgjDZVsWIaZ
+	 4YExeXiiStEXPzfMj4Fev9If4jCLWEe8juNRM6Eyr3hjdazsLsNI+UafIk13Y9EN2PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027053;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=e3A/99ZvmInUOKYeV/y7TB18hXUQaOiK1JY/XXeasl8=;
-	b=4E3q6fQXVxjMuhN1vtw2yatZCIK8777LdDLdpD0fDuwDbVAxXOJ6085QbIj3RorxTNQg
-	 T0GlRhRa3XL+3YYaPxlDq2+owsXrC4o0UFkTH4Mqm/G77f9dCpMExiQCUmP2e73KJ9N1c
-	 TGatEO5Qs9f8drd6zcbhvMDNNYxA/rljFMziBHXLUFibOWmzOQrS49kEUwZu8h6DYnICF
-	 iA2RjlyrLiMB0JY6cOQExvtypHXCpEEj3pjygkQHsm3GspyxYLJdtrY3BtpXrOwhXXpiJ
-	 36EuIAG/rY6AFHHr4dSV4ciLsygv9bYPb9zktBECH83dhwtiFNT3Zgb5r2/1i8/s2nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027204;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MDh1Q5cyXLE1/410czpFSb71Y1aaHCuvP33YxBs59lU=;
+	b=FZ2B1FOg0pi9EVz6POkJqVwFgjMP2mqVVWzmIReH7+SE4pbIO9RxHRCScaQsyySDoejC
+	 itnRGOR4j9Tb5FefkU0OrFigQbrHc9x0GY2WU3TYXZsdQ/rwxQpLBdRN4Lkd1uLo/0e2c
+	 epm0jGJWSs9Z9YEwt+pJP50R4IqqLa+N1ZcJ5OZq6SWJXnBD3Vb1K99+u4V0+nF3OPBDR
+	 z4/WfBZEtzP6FSsZnH+6aimbrDMtGtOqhboDrCYRBxIB7UT/epvblmm8MM8n1I5OaNKoI
+	 6xFhMebJ1bfXm3br79lBpo6T/DjOkCFTWkdGVzx6aM5emZ2XkeIffFnRKPOI+uF+1bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0HtWlyM7;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=AuSulz2J;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLHTXZdW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FAA606A330
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:24:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7FAA606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF925606A31C;
+	Mon, 30 Nov 2026 08:26:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0HtWlyM7;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=AuSulz2J
-Date: Mon, 30 Nov 2026 09:24:08 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796027050;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=e3A/99ZvmInUOKYeV/y7TB18hXUQaOiK1JY/XXeasl8=;
-	b=0HtWlyM77vgLOcGIjCrYGkhisLtMGMLIMAmFVrUXdxmeTBzWUcWyCSHzCWWOw8obLl8Koc
-	nIKsgwW1+Uzee2zxPrHyDalYzPkX2ModxDKZQNIfdPLED4di6IHGkbNZECPGvVam+4UviL
-	DfIXRa5g/OQGKLTPQJbYTB/Kk3+mXu2Vi6C7ALubVVxu3AqwHEzHXD3GA+iD9qsvvaZN7F
-	d3sxllYXfFayk/dVMZ7Ay3EmduxhC4yLeHl41jDl9/nBEAhjQV0SdLi6HiGrgal2qNqAmV
-	cQhNxJBih0f6/0dAVqBqMdjoo1Zb4255Q1x1rvW5KIpi/UoKy4kFTypT+SATUg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796027050;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=e3A/99ZvmInUOKYeV/y7TB18hXUQaOiK1JY/XXeasl8=;
-	b=AuSulz2J05TvVRPFpdO6wBKetNhUtzyeXE3oEdVUyEpiCfSFN44bMQM9R1QmFDurcmzCB0
-	oQt/Y+PUReumApBw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
-	j-rameshbabu@ti.com, andrew+netdev@lunn.ch, danishanwar@ti.com,
-	d-qiu@ti.com, davem@davemloft.net, fmaurer@redhat.com,
-	kuba@kernel.org, neelima@ti.com, praneeth@ti.com, pratheesh@ti.com,
-	richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
-	willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
-	edumazet@kernel.org
-Subject: Re: [PATCH net-next v12 8/8] selftests: hsr: Add test for the inline
- PTP header on HSR
-Message-ID: <20261130082408.IBVHHWXy@linutronix.de>
-References: <20261125-hsr_ptp-v12-8-9ddd2a73cb90@linutronix.de>
- <179570404248.3135.7481792168822818977@kernel.org>
- <20261127081254.HlnpJH-F@linutronix.de>
- <142fd89e-a7c4-46e7-820f-51398743a719@redhat.com>
- <20261129205339.yaDN_Oas@linutronix.de>
- <13a68272-6b2e-441b-b679-53896229a78b@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLHTXZdW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83EFD1F00896;
+	Mon, 30 Nov 2026 08:26:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796027203;
+	bh=MDh1Q5cyXLE1/410czpFSb71Y1aaHCuvP33YxBs59lU=;
+	h=From:To:Cc:Subject:Date;
+	b=ZLHTXZdWuhnqThnGm7ghpCrHx8MIuRCH6r3OwaCJXlqnUQxl0LmpUVhQOnR+it8XY
+	 j7/e/xuHOFARZmvmjL1cz3o3JVRPy2jzY7ASvo3dpUXKDtBaLFLzWEEmDLLcdUCFjn
+	 gT5Tw08l9/NUVAGQwDHBnutYL6oq2XAIiDsOVtIDAxAtdS2EAEk8j7SpvAI/mdmLBi
+	 bez6Cxb5/NygGP2BUhYqNxlu0jMUh4yt50Lu+u0o6zoFPxAXAhO7el3MGRe56PvDI7
+	 wLaFFNrowGStnPCIFRAZPQz8GYuGwQnkvZ64Kg3NHqFNI6OB0avGkOvME+xhN8OExl
+	 LoWPn0GJZepuw==
+From: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
+To: linux-mtd@lists.infradead.org
+Cc: fuse-devel@lists.linux.dev,
+	netdev@vger.kernel.org,
+	horms@kernel.org,
+	pabeni@redhat.com,
+	kuba@kernel.org,
+	edumazet@google.com,
+	davem@davemloft.net,
+	miklos@szeredi.hu,
+	vigneshr@ti.com,
+	miquel.raynal@bootlin.com,
+	david.oberhollenzer@sigma-star.at,
+	upstream+linux@sigma-star.at,
+	Richard Weinberger <richard@nod.at>
+Subject: [PATCH 0/10] MUSE: Userspace backed MTD v4
+Date: Mon, 30 Nov 2026 09:26:23 +0100
+Message-ID: <20261130082634.2750846-1-rw@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,18 +67,113 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <13a68272-6b2e-441b-b679-53896229a78b@redhat.com>
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-30 09:21:35 [+0100], Paolo Abeni wrote:
-> Please resend the whole series with updated 8/8: incremental book-keeping
-> is hard to track with the PW tool(s).
+From: Richard Weinberger <richard@nod.at>
 
-Understood.
+After a long hiatus I finally found some time to work on MUSE again.
 
-> Thanks,
-> 
-> Paolo
+Rationale:
+----------
 
-Sebastian
+A common task when working with flash devices is emulating them, to run
+tests or to inspect dumps from real hardware. The MTD subsystem has plenty
+of emulators for that: mtdram, block2mtd, nandsim.
+
+Each of them implements an ad-hoc MTD and has various drawbacks.
+Over the last years some developers tried to extend them, but these attempts
+were often rejected because they just added more ad-hoc features instead of
+addressing the overall problems.
+
+MUSE is a novel approach to address the need for advanced MTD emulators.
+Advanced means in this context: supporting different (vendor specific) image
+formats, different ways of fault injection (fuzzing), and recording and
+replaying IO to emulate power cuts.
+
+The core goal of MUSE is to have the complexity on the userspace side and
+only a small MTD driver in kernelspace.
+While playing with different approaches I realized that FUSE offers everything
+we need. So MUSE is a little like CUSE, except that it does not implement a
+bare character device but an MTD.
+
+Users of MUSE:
+--------------
+
+mtdsim[0] is a MUSE based MTD simulator written in Rust I'm currently working
+on. So far it can simulate NOR, RAM and NAND style flashes. It can operate in
+memory and read/write nanddump style images. It also supports injecting
+bit-flips, and recording and replaying IO for deterministic power-cut testing
+of the users on top of the MTD.
+
+[0]: https://git.infradead.org/users/rw/mtdsim.git
+
+Changelog:
+----------
+
+Changes since v3:
+- Moved MUSE driver to drivers/mtd/
+- Moved transport related FUSE header defines to include/net/fuse.h,
+  including CUSE specific adoptions.
+- Many minor bug fixes
+- Support for in- and out-band within the same MTD operation
+- Code rebased to 7.4-rc4
+
+Changes since v2 (RFC):
+- OOB support
+- MUSE_READ/WRITE opcodes are no longer a min IO MTD unit
+- MTD partitions support via mtdparts string
+- More code cleanup
+- Code rebased to 5.11-rc4
+
+Changes since v1 (RFC):
+- Rewrote IO path, fuse_direct_io() is no longer used.
+  Instead of cheating fuse_direct_io() use custom ops to implement
+  reading and writing. That way MUSE no longer needs a dummy file object
+  nor a fuse file object.
+  In MTD all IO is synchronous and operations on kernel buffers, this
+  makes IO processing simple for MUSE.
+- Support for bad blocks.
+- No more (ab)use of FUSE ops such as FUSE_FSYNC.
+- Major code cleanup.
+
+This series can also be found at:
+git://git.kernel.org/pub/scm/linux/kernel/git/rw/misc.git muse_v4
+
+Richard Weinberger (10):
+  fuse: Share cuse_parse_one() as fuse_kv_parse_one()
+  fuse: Add a public header for users outside of fs/fuse/
+  fuse: Add an interface for userspace backed devices
+  fuse: Convert CUSE to the interface for userspace backed devices
+  fuse: Allow three output arguments per request
+  fuse: Add MUSE specific defines to FUSE interface
+  mtd: Add MTD_MUSE flag
+  mtd: Allow passing a custom mtdparts string to the cmdline parser
+  mtd: Implement MUSE - MTD in userspace
+  MAINTAINERS: Add entry for MUSE
+
+ Documentation/ABI/testing/sysfs-class-mtd |   8 +
+ MAINTAINERS                               |   8 +
+ drivers/mtd/Kconfig                       |  15 +
+ drivers/mtd/Makefile                      |   1 +
+ drivers/mtd/muse.c                        | 995 ++++++++++++++++++++++
+ drivers/mtd/parsers/cmdlinepart.c         |  99 ++-
+ fs/fuse/Kconfig                           |   4 +
+ fs/fuse/Makefile                          |   1 +
+ fs/fuse/args.h                            |  44 +-
+ fs/fuse/cuse.c                            | 114 +--
+ fs/fuse/dev.h                             |  12 +-
+ fs/fuse/fuse_dev_i.h                      |   3 +-
+ fs/fuse/fuse_i.h                          |   8 +-
+ fs/fuse/helper.c                          | 242 ++++++
+ include/linux/mtd/partitions.h            |   2 +
+ include/net/fuse.h                        |  98 +++
+ include/uapi/linux/fuse.h                 | 249 +++++-
+ include/uapi/mtd/mtd-abi.h                |   1 +
+ 18 files changed, 1736 insertions(+), 168 deletions(-)
+ create mode 100644 drivers/mtd/muse.c
+ create mode 100644 fs/fuse/helper.c
+ create mode 100644 include/net/fuse.h
+
+-- 
+2.55.0
+
