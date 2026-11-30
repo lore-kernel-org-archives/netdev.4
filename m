@@ -1,145 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796057028;
-	b=nefOkfMu6QPkA1g7KOfKkOIHryfgR/2c5a9MxmsNKEzqDtY8tRxWL/JcTXq+G5RfRoPO
-	 C85uqypWXAWMboI1T9rKukQw3y18eqdlXtE2LahVZI9VNlKnqCoi2cFUOc/bk8mOMMHRz
-	 sRz2418sLWhovbAUxzqMVuS2XmebuCmRJjhC4UDpINGq424fR1Jako9CyEH4b74wxTHHm
-	 4v35VKSzkz/+1Aoo63rRSBdrigzwJOkPEtOEooXYeC0imRFNr0jCGmPhvxaEeWKdOzdnp
-	 jERyO+RgRRWcqcNtTT0pfvqBkph720BAiEURkXlxGiJ7OFigOl8TFqy9bkMiqfkSIeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057028;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=uSqsVs3dOQO+iWr9dDbGCENLyU/BMt4+D+XB2Wz0B+E=;
-	b=mQXjwPcwDUPZJzKkSLKwpHWzPrh0RvKc5F+YVxHF6gn9kOFAgJk5XTWoz2WhNuppBSs1
-	 0nkjQQsR3Jo6wDr25Xt45JhHe4/n8OTwwdQIF2HM/xmkeKjJxAfVjwaXQX9+EJ5zoIuSH
-	 U/VIbsFxmUauj7kEx2otbwkwdaPyZuGwHuwWddc6qPb6q5XLoGKEEfP66/qvEdiZKFozV
-	 Vi7FlkxR4DCfCEGfDwLlbtcjEypv4bLta52heio40s2sllRv3xf6ulOUdbJJKY3mu9jUD
-	 vF+XZTPkYPc5GLguyBxzx8z2LYAYQeIKyT4hHv05xaSl9XelJrnLJZgtlQvhwPBMjiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KpGBRTkZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796057081;
+	b=BJZSfeuB/S2Jwui53YChjrDjfgb2mE2Fom/akpwtAcsF3XC8yfh+XSs6sv/qzXaJS1YU
+	 aooX/TBT2EmDZLuXiY+IZ+G6ZPFl+QLbt8XveOK7nCJIuisQbnqviZux2d5gJ2tDaRzG1
+	 o2ButHe3GKz9IquTJx3XcwtrQ9WgzJzcr/1pqL0WOQyJDjZ8q/GHbeHfDT4MvPvRN2SY0
+	 gZjWUxzYmnhKJ+RP9oz8mILGXXunURnra/kIdZ7ZvHEAZqYuBcuNFbu0672l/BjfcJNG4
+	 bFA2cb0WbtzzKypIZpmXMwk9Ns4lNNDoDWfcJz+mFLIQO4CcA2Q6UXE9ap5ns56X8GA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057081;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=OXelfkeb7imgcd4MqjJFHbRceIkgIrahFlvKtpOOS28=;
+	b=oaXUV+C1pzKQYFqnsxZZPQ54wZ6W6qVtmL2Q70Uopm0Ewn6H1NdDEWqxVfEqJr/XDLTI
+	 oU+d8o3cC3UClMVktAb8PBtrSk0bRys2d2maqutaf7pH/hEpCJXeDYuesIlwRa38GGMai
+	 oTbk5U+ifRk7QYzwsCJKVf1g5lArF9x2f2yPKQQYbiZZcQq2//eL1sPbDg6qnQN/pYs1/
+	 oIkEmwdJAvpGJ0HfV27YDpXp0FA73uK3HGFuswDDbwE4dTrjANheAuzA50EunLqHjqWrK
+	 3ZW+MUYVDALaxCGvPX1HtRCXgrmMz6JSM9HXUt0TeleXcv2E3e4R8lS+16W+n9yzbHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLgYsRSZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77284606A332;
-	Mon, 30 Nov 2026 16:43:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77284606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B457A606A31C;
+	Mon, 30 Nov 2026 16:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KpGBRTkZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796057027; x=1827593027;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=uSqsVs3dOQO+iWr9dDbGCENLyU/BMt4+D+XB2Wz0B+E=;
-  b=KpGBRTkZdqvJNlSoZTnSr5G1zGG8x9FvKUQROV2MZrwujL+vYVn58BrN
-   z2vd+37e6Pnb/t2+KDDhvMODtd+3BHBYA8q/2jwqK/kIZ9jVUAVBStYPf
-   q53oFYYwTAv2GKP6s9YDq/k8rNpYm2T1YlvyRF5ElNGYHDUalVGxp7nrY
-   v061qYMIM8PfKqGwoFCx7ry+XvfTTlXxvh0Be7IPMaypRaHtmk4f1SB6O
-   HE6InmA09FYRuJ1Dqve65W/0dJbrquW819lZIMxCntkU/tDCE5kSbmvR4
-   +S3bwQkaHF16IZs4OWdSUg1zcQZPur5opan8v2KDB/Ae202ELP/hueO/K
-   w==;
-X-CSE-ConnectionGUID: rdcbq7XpR/6vUDZDFT0z+w==
-X-CSE-MsgGUID: tbt3fKlzQmaGNrrirlYmJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4800754"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4800754"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:43:46 -0800
-X-CSE-ConnectionGUID: YBYjdMECS1C+ctdpayys2Q==
-X-CSE-MsgGUID: QOwhcl9rRpmtWw8dM1/zgA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="14652420"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:43:46 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 08:43:45 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 08:43:45 -0800
-Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.26) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 08:43:45 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wTG1FJ/TncpNukMcOhlJoPkzrjAN+5FmjUGHavqWt5u4RJclf1r5ITYy1y+HR8SbSTQ4wI3MT5kK4oCTPCUvo7haJ6Wd3d0zOg+GBPzrZg5zpcLsK67z95GhDixHntPyjRRUl44dpcmBf7fprd4Mot4i3wURwqCz51nS1mjVzY/UqQOBWXfx3mmOeImEaPpD7AYCngv/sYbNhUQHxzwx2oo6awOAm3gTEqPizxSggIsc76W+ygnenU7jJzUot4oSCcpE4eU7JVUoJfxYvK7w3TWfQgGuczhBT5Mt+BaYM1VOnaixAeOoJcFunIwqbGtRxHXt5M4z/YaXyDUNtXpOKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uSqsVs3dOQO+iWr9dDbGCENLyU/BMt4+D+XB2Wz0B+E=;
- b=KGLbhucCN1x1hKP9zr33c1mRtu62eGacGnZNk+pPz8yVluccK6uBVtaxNsGkotbO5BB8z8FWkQddXAHO8UWrYk98H3Ker3UZ1b2hIfacaYbGnLHc8VYS89HRB9QfraruFUT49vhnyPp7WjES5eEmA6nDIxAEum/fIl1sWGfUd+C3uLuXQTkCUEVGwGsl6nWSKT47MQe5LXFh+zN0YSqfAUXqFVy7LpHliYHcIlG29dRlVIb5jJpopIl/KXeTDxErBLwUnZYNvWoohn/a+A4fppBuFrpVjSHqLP9PrtM06mqMy1LsSQ6WngRjoGnl0qM1v2WuWAgiHjAyROhrfUKI9A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS0PR11MB8718.namprd11.prod.outlook.com (2603:10b6:8:1b9::20)
- by SA1PR11MB7063.namprd11.prod.outlook.com (2603:10b6:806:2b5::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 16:43:42 +0000
-Received: from DS0PR11MB8718.namprd11.prod.outlook.com
- ([fe80::6aa:411d:4bfa:619c]) by DS0PR11MB8718.namprd11.prod.outlook.com
- ([fe80::6aa:411d:4bfa:619c%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 16:43:42 +0000
-Message-ID: <c1a0dd0a-cb8a-4411-b26a-14d6948e3331@intel.com>
-Date: Mon, 30 Nov 2026 17:41:14 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 1/4] libeth: xsk: Count each XDP_TX buffer on its
- own
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-CC: Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
-	<maciej.fijalkowski@intel.com>, Alexei Starovoitov <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
-	<andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, "Kumar Kartikeya
- Dwivedi" <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-	<netdev@vger.kernel.org>, <bpf@vger.kernel.org>, Simon Horman
-	<horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
-	<martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
-	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
-	<emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Tony Nguyen
-	<anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	<intel-wired-lan@lists.osuosl.org>, =?UTF-8?Q?Cl=C3=A9ment_Lecigne?=
-	<clecigne@google.com>
-References: <20261130123737.125432-1-bjorn@kernel.org>
- <20261130123737.125432-2-bjorn@kernel.org>
-From: Alexander Lobakin <aleksander.lobakin@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261130123737.125432-2-bjorn@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLgYsRSZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4121F0092F;
+	Mon, 30 Nov 2026 16:44:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796057080;
+	bh=OXelfkeb7imgcd4MqjJFHbRceIkgIrahFlvKtpOOS28=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lLgYsRSZlNh95Q8qK/CAK9eow4xMJk5m16p8oKgKH4rIaIfL34JxM/gzyXzhY6kLs
+	 LKzj8uzvKxbRUJd+ZD6l9No1LQ8WRcNi4Si8Ahw1vbCcwy48bp5/3zOc9wLFoQYLuY
+	 R19eMq7PdvND9go/AZ2dBUvfu5uZUiSiPS3S1Gq9MP6pd9M7TK8/yoooMplG3xJmEI
+	 UbkxMkwhJiZ4n7N9i5wBcBrgoZ50d0ZudLRcY30P5+byd1ibYaXqTV98XE8Kv72Ltp
+	 jhomM7ghjAfRksDP7seNXVQWhemdSq/uT3WBREsA2u8P5tyRRgNVTDzEDlD3HM/yX0
+	 XTTFv9fqB5P1Q==
+Subject: Re: [PATCH net v4 2/2] nfc: st21nfca: prevent double completion of SE
+ APDU request
+From: netdev-bot+sashiko@kernel.org
+To: joasantonio108@gmail.com
+Cc: david@ixit.cz, krzk@kernel.org, oe-linux-nfc@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, horms@kernel.org,
+ kuba@kernel.org
+Date: Mon, 30 Nov 2026 16:44:39 +0000
+Message-ID: <179605707981.3146.15516824656082527187@kernel.org>
+In-Reply-To: <20261129-st21nfca-v2-v4-2-7d18b104ad46@gmail.com>
+References: <20261129-st21nfca-v2-v4-2-7d18b104ad46@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TLZP290CA0001.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::14) To DS0PR11MB8718.namprd11.prod.outlook.com
- (2603:10b6:8:1b9::20)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -149,95 +63,331 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR11MB8718:EE_|SA1PR11MB7063:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4c7c1e55-6a09-4b45-d755-08df4f01178a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|5023799004|4143699003|6133799003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: 3+jfYK/cqjr9QSG5W5/vg798mDN1RDn4ZWnruHi3P1nDxI+aVdANEl4Qt89ilH0HoXDgPkFUOVkT5XctaGBzhOElAHsIuPBga482rECe1ohMsPurDt3cUdbDyXqWzWFxwCaGE+BmAddFAsY/zAYbNZKjJeaixoHXYoOHZm93bX/TkSBR13SZYeK58znyAsqfvmvCsadPZkeI0QLOHeBDTg9ovDypp6eyp4QCn6UciCb9vGSQ3tdCGMEbFfOVLZ5Se2KPSq8avb5A7qY5NmKzYIcWERT6qwYONg0UrfueqROPLKF5u0jbJXCDtlkKV8Z3FQB2PFFojN8G1h1Lri0twi82xsV/bmdB+l8OeCAX701AfhMU8yid+zMm8o3arSmN+oSKCBanr3BCIjS/ZBnXo4NWOwkZasKUvAc0kxR1ZhUU/AGNqz1Ik4jzt9ONeKTI/pXjNpXshicUSNUDICo1E54l7aOF6c6DtrgnI0EJd5OAwFt7ZBFeOdZdO1HOlGR9M/L68HPyLPes3yg7HJZLK/ry0ULPpVPgaoiUeQX+J2cE2l6CoPndSeBhmjebTqIeMYUh3y7OC/fmAxyW5CrFE/7x6rn62uy4TmQkcn7VJDSKbUDskie9hEYwfnO4l9G9I7vBjsaQaP0NdFAFhMP42BA0KSAxhOenSEAhVX/RoC0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR11MB8718.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(5023799004)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TDc3TU9ZRDZwckh6dWpiZHdVdmlaUEttdTZiUkZ0K2J4OXZGcnQwcFkrcC9Z?=
- =?utf-8?B?bGw0T0tUSnVJNUFDejRvT3EvaVpMMEM5c0Ztekx1ZHlNNW1qaUc2MmNkMmg0?=
- =?utf-8?B?RkliRjZDVkt0M0owODNjUFhhS0kxWDA1dmZvOThvbUJiQ09JaXEvTks2T0tB?=
- =?utf-8?B?dStEM1JQeXpYaUpscmh0TzkxeUtmaEo0TVQvV3hyeHYzenF4b0FxbVR2MDhS?=
- =?utf-8?B?MUhKM2FPNENJN1NMd0ZpbWVpc0ZDNVIwVVQzOWcyOW5RckduVU92b1BJQWxz?=
- =?utf-8?B?TDZkZDdBRyszTzhiK0pYbjZ2VklITnlKVHJYMUVtQlo3VW5MWFl0cEp2czBS?=
- =?utf-8?B?MFZ0ZG5nbFBDbmpNSWRiNW4rNWRZcVoxTFZ1Ykl6ejBWcTkwSkN0UkRSUmJs?=
- =?utf-8?B?RTFOMGlUbXRTUlF4VVZuRmQ4b1Fsdmh4VldrbVJSdkFXTUhKalZsOW9NUExP?=
- =?utf-8?B?MnlRdk91ZFVzU1ZLYm9CUkVMMkxackpLeFZzUG1zMlUyYis0MUUwRFFVdWVE?=
- =?utf-8?B?aWppUmhVSDZFbGhMNG5yWTdyZXkzSjhaVWVXUnZpanBvMWlxU3FyVDN4ZWpu?=
- =?utf-8?B?M3VlUjlBQlhKaVVTdmp0ZU5aZ3FobnE3OUovbkhwS3FzNnF5TEVyeUFLOW5N?=
- =?utf-8?B?dEEwUGdPL3k3SlZZOVZqYnBvTUlFYWlEdm92MDljSUEwQ1RTS08wNHJYNXFS?=
- =?utf-8?B?ajI2Yy8wQnBEMUxLZFFoQmhXQStMYU5jRGFDQTczSFhFU2lzUW1iVll5TzBu?=
- =?utf-8?B?Z1E3UloyNjRMWWQ1OHVnZGE4ejZZUTRyU0RTNS8rN3hCdW9vbHdDajZ5N01I?=
- =?utf-8?B?eHdxelhocG9QV0FhMWtkVm5PWUczbDUybHF0eE1ZUlVNME1TUmRYM216MkJY?=
- =?utf-8?B?YTZBNjZ2SnlrQlV1LyttRHNPZ3pOc21SSG9tVkNvSThkczhTQjJpY1lDVUJ2?=
- =?utf-8?B?VndsMm1rbE11ZHMweFNhLzBaZGNnWGluZlZ5TUw1L2wrek5EeFZoaENaV1lT?=
- =?utf-8?B?aDYyQTFGK2F1Z2JRWElkTEswYTBtOURjOVV6bytleHpSNzJUN2VlNDdkRjlu?=
- =?utf-8?B?aXd0NXRuWHJPckFwUFFCZWRxUVdKUjdyN3BEMHlyeGhCRHp3T3NrUS9Ma1ND?=
- =?utf-8?B?WG9wMUVDY0FXVE5ad0ROdGhHc1VmdUxoemVuTm0xOFpuOXgyWmM2RzY0bFFK?=
- =?utf-8?B?MTJmWmxVQmxXalIvdjBBMkVMN1h4aitBaEVFeDAreDczZkFJeGI3UWlHeFBL?=
- =?utf-8?B?UEZXVzZoZ1NtRWt2U1BVZEswMFRJSkxpR00zdXBieUtyRmRGRzk4RFMyb0I4?=
- =?utf-8?B?WUhQN2Znb3lOM05LVWFZMjJQc1d0WjVBOEJOSGxtSnNqV3BRRmowa0lTV29Y?=
- =?utf-8?B?MDZoYVp0L0lHNFE3MElROUM3bm0rU3VEcVdKVDI5VVhPOEJJMytOUkFHdytD?=
- =?utf-8?B?RFZiTWJIdnpoSmlRM3g4aHczYTNvMDdUcVBHQlJjRTdwWW5yeGpsSlNGSDQw?=
- =?utf-8?B?Zkd6cGdKcDJQUmtVOGxrTWxZVnBId0YwVVR4ZlM2anZHQ2xucllLSnlHRkdz?=
- =?utf-8?B?RlNSN0pvd2JmRVhwOElkSTdYZlVVMjN6RmpXQ1BRbklxWVdtVFZxNnd2eTQz?=
- =?utf-8?B?dk5OVXZHSVVzWnd5VkdsVFpnQjBaVlI0V2hRSUFNdENxa2s4NjV5K1NIcnFm?=
- =?utf-8?B?UTlRUStSdGtLNm1HSHlURW5RTzlxeWtCSmFzdFNjcG5qNElBWTJYemxTZkR6?=
- =?utf-8?B?bkVGR3gyc3hEWkZUNDZCVlFySnhGQmtURFgwRzBBbFBEM2QwZlY3UExyOFh2?=
- =?utf-8?B?OGc0NC9UcXgwcmJNNmxaNllieDJ3RU5TelBHQURWbkdNOXNVOVprMWM3Qm1P?=
- =?utf-8?B?SWU3cGJWSEROL2M3aHowNWhWOEl5b0pFSENNa05yMWFkOTBUVGNLZWpzM0d0?=
- =?utf-8?B?d3l3SXpiWHlNL2VnV3dqa2hUNlUyRGYwVHFqVU9NNVhtYkhOQlN5YWZGTHgx?=
- =?utf-8?B?THNtdmcyUFFDRUJCYmQxeitPcjAvL09jd1JPWjlPVDZ0UXVTdktjTjlPNWpp?=
- =?utf-8?B?UGtkcGVnOU5EWFRDMUlNSnJmZUttc1dHcHJ6Y0hSS1JtMG5iZFBKdTZYMUFo?=
- =?utf-8?B?NmVDWEhPVVNHTmZmbVdYb1RycFY4VGNBVmR3RkovSEdXNkF1U3ZXTnIzSEJl?=
- =?utf-8?B?MmJKUVJYeEk4a3lVMFdVQXlwdGg0cHowNTRWcHJmRmswNTN6VEJMcm9RVmxs?=
- =?utf-8?B?WUxUcHVMeWpTaDNEZGEzVk5BTE13aytEeG5tYVVoNWh6RkdCMFg1ZFA5WGJX?=
- =?utf-8?B?ZEZFVDZ0SWJiakNPTjQvSGVMaWxYS09EeitDSDZvM1V0anoxeHpLcnI3WmJa?=
- =?utf-8?Q?KRl8xa8dz3e/6FeQ=3D?=
-X-Exchange-RoutingPolicyChecked: E5AZF3BTV6D1kbhRKJB/KMdkstifi7FbHMBTTBbOOUbgkolr7vJwphC5sPyneN4Y12AwiuuqNcuU7FW1KFqROvPH3ZFj7PWJlU7gsHb9goPujdl2SRxvWeGM67Kxz/mHibBlTU1UwTYTbHiQ3LhAMuL9IXBLe9hJpAmQi2Tpkk4/0ZfsbbIE4CtOTd8dGxXZjJIKOX8YHVEWKvKSEHW53AiWW6dLIqpuKK36JVuRgsWYFcgiaqYc7QPspOBXj8ymsaU/tp36dHdlHVlIGLwOgIjRq+cmQ/O5jWWrnn156W0a1VoO82qxkRtPWE3qToF46Y5da1vObcdmdX4P55tKjQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4c7c1e55-6a09-4b45-d755-08df4f01178a
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB8718.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:43:42.2215
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MEet2DbC87TMxaJSnrOp155nfYBoLZ/Kc+yWdUJzWXLyqzoSMr/GIjC3NKrj+LnIROKc60udKsCW5ZJpP+l5mBFqBPnnoD3g/JAG6JnPJbc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB7063
-X-OriginatorOrg: intel.com
 
-From: Björn Töpel <bjorn@kernel.org>
-Date: Mon, 30 Nov 2026 13:37:32 +0100
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-> libeth takes the number of buffers of an XSk XDP_TX frame from its
-> shared info, and reports that many completed buffers to the driver. It
-> reads the shared info when it flushes the bulk, not when it queues the
-> frame. The shared info of a zero-copy buffer lives in the UMEM, which
-> userspace may write at any time, so a rewritten count makes libeth
-> report a wrong number. Once the last patch of this series moves the
-> shared info into the buffer pool, the next multi-buffer frame of the
-> same poll can overwrite it before the flush.
-> 
-> A wrong number breaks the in-flight count of XDP_TX buffers that idpf
-> keeps on its XSk queues, and idpf may then complete XDP_TX buffers as
-> XSk xmit frames.
-> 
-> Make libeth count each buffer on its own SQE. Head and fragments each
-> count one completed buffer, and the head counts the packet. Stats stay
-> the same for frames sent in full.
-> 
-> Found by an AI agent while reviewing this code. Not triggered at
-> runtime.
-> 
-> Fixes: b3ad8450b4dc ("libeth: xsk: add XSk XDP_TX sending helpers")
-> Signed-off-by: Björn Töpel <bjorn@kernel.org>
+Critical: 0 · High: 0 (2) · Medium: 3 (2) · Low: 0
 
-Acked-by: Alexander Lobakin <aleksander.lobakin@intel.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks!
-Olek
+- [Medium] The commit message says a response arriving after the timeout
+  gets "no callback".
+- [Medium] nfc: st21nfca: race on bwi_active and bwi_timer across SE APDU
+  paths
+- [Medium] nfc: st21nfca: missing rollback on send failure in
+  st21nfca_hci_se_io()
+
+Pre-existing issues:
+- [High] The double completion that this patch fixes in st21nfca is still
+  present, unchanged, in the sibling ST driver drivers/nfc/st-nci/se.c.
+- [High] bwi_timer can still be armed after the driver is removed, which
+  leads to a use-after-free on `info`.
+- [Medium] st21nfca_apdu_reader_event_received() leaks the callback
+  context when sending EVT_SE_END_OF_APDU_TRANSFER fails.
+- [Medium] A stale timeout work item can complete a newly submitted
+  request.
+
+--
+
+nfc: st21nfca: prevent double completion of SE APDU request
+
+This patch checks bwi_active under se_lock in both the timeout work and
+the EVT_TRANSMIT_DATA handler, so an SE APDU request is completed at most
+once. It also makes st21nfca_hci_se_io() reject a new request with -EBUSY
+while one is pending, and frees cb_context in that case.
+
+> diff --git a/drivers/nfc/st21nfca/se.c b/drivers/nfc/st21nfca/se.c
+> index 3726b00b7580c..33882f8739099 100644
+> --- a/drivers/nfc/st21nfca/se.c
+> +++ b/drivers/nfc/st21nfca/se.c
+
+[ ... ]
+
+> @@ -269,6 +275,10 @@ static void st21nfca_se_wt_work(struct work_struct *work)
+>  						se_info.timeout_work);
+>  
+>  	spin_lock(&info->se_info.se_lock);
+> +	if (!info->se_info.bwi_active) {
+> +		spin_unlock(&info->se_info.se_lock);
+> +		return;
+> +	}
+>  	info->se_info.bwi_active = false;
+>  	cb = info->se_info.cb;
+>  	cb_context = info->se_info.cb_context;
+
+[Severity: Medium]
+This is a pre-existing issue, but can a stale timeout_work still complete
+a request that was just submitted?
+
+The new check only tests whether some request is pending. bwi_timer can
+be armed while nothing is pending in two ways:
+
+- the ST21NFCA_EVT_WTX_REQUEST case in
+  st21nfca_apdu_reader_event_received() calls mod_timer() without looking
+  at bwi_active.
+- st21nfca_hci_se_io() calls mod_timer() after dropping se_lock.
+
+Suppose that timer fires and st21nfca_se_wt_timeout() queues
+timeout_work. Then a new request is accepted before the work runs:
+
+st21nfca_hci_se_io()
+    info->se_info.bwi_active = true;
+    /* the queued timeout_work is not cancelled */
+
+st21nfca_se_wt_work()
+    if (!info->se_info.bwi_active)   /* passes for the new request */
+    ...
+    cb(cb_context, NULL, 0, -ETIME);
+
+The new request then completes with -ETIME before its own timeout has
+elapsed. The SE also gets a soft or hard reset and xch_error is toggled.
+The real response is dropped later, because active reads false.
+
+The pre-patch code had the same window with no guard at all. The new
+guard does close the case where a WTX arrives while idle and no new
+request follows.
+
+[ ... ]
+
+> @@ -395,6 +406,7 @@ int st21nfca_apdu_reader_event_received(struct nfc_hci_dev *hdev,
+>  		cancel_work_sync(&info->se_info.timeout_work);
+>  
+>  		spin_lock(&info->se_info.se_lock);
+> +		active = info->se_info.bwi_active;
+>  		info->se_info.bwi_active = false;
+>  		cb = info->se_info.cb;
+>  		cb_context = info->se_info.cb_context;
+> @@ -405,7 +417,9 @@ int st21nfca_apdu_reader_event_received(struct nfc_hci_dev *hdev,
+>  		if (r < 0)
+>  			goto exit;
+
+[Severity: Medium]
+What happens to the request state when nfc_hci_send_event() below
+fails? bwi_active stays true, bwi_timer stays armed and cb/cb_context
+stay installed. The error goes back to nfc_se_io(), which does not
+free cb_context once the driver has been called.
+
+nfc_hci_send_event() can fail synchronously with -EADDRNOTAVAIL when
+gate2pipe[ST21NFCA_APDU_READER_GATE] is NFC_HCI_INVALID_PIPE, with
+-ENOMEM from nfc_hci_hcp_message_tx(), or with -ESHUTDOWN when
+hdev->shutting_down is set.
+
+Before this patch the next request simply overwrote the stale state.
+With the new bwi_active check, every NFC_CMD_SE_IO request now fails
+with -EBUSY until bwi_timer expires. st21nfca_se_wt_work() then sends
+a soft or hard reset to an SE that never received the APDU, toggles
+xch_error, and calls cb(cb_context, NULL, 0, -ETIME) for a request
+that userspace was already told had failed. If st21nfca_se_deinit()
+runs before the timer expires, the callback is never called and
+cb_context is leaked.
+
+Should the send failure path roll this back? The timer may already
+have fired and queued timeout_work by then, so it looks like
+cb_context can only be freed here if this path is the one that clears
+bwi_active under se_lock. Is that what you had in mind, or is there a
+reason to leave this to the timeout?
+
+[Severity: Medium]
+Can this check tell a late response for a timed-out request apart from
+a new request that was accepted in the meantime? bwi_active is a single
+bit with no request identity, and both st21nfca_se_wt_work() and
+st21nfca_hci_se_io() drop se_lock before the timer and the SE are
+touched.
+
+Suppose request A times out while its EVT_TRANSMIT_DATA is in flight,
+or while this handler is waiting in cancel_work_sync():
+
+st21nfca_se_wt_work()
+    bwi_active = false;
+    spin_unlock(&se_lock);
+    cb(ctxA, NULL, 0, -ETIME);
+
+st21nfca_hci_se_io()                    /* request B, not -EBUSY */
+    cb_context = ctxB;
+    bwi_active = true;
+    spin_unlock(&se_lock);
+    mod_timer(&bwi_timer, ...);
+
+st21nfca_apdu_reader_event_received()   /* late response for A */
+    timer_delete_sync(&bwi_timer);
+    active = bwi_active;                /* true, but that is B */
+    bwi_active = false;
+    cb(ctxB, skb->data, skb->len, 0);
+
+ctxB is completed and freed with A's data while B is still outstanding
+on the SE, and B's real response is dropped later.
+
+Because mod_timer() in st21nfca_hci_se_io() runs after spin_unlock(),
+the late response can also land between the two. Then
+timer_delete_sync() here has nothing to delete, bwi_active is cleared,
+and mod_timer() arms bwi_timer afterwards with bwi_active == false.
+The new check in st21nfca_se_wt_work() makes that timer harmless while
+the device is up, but st21nfca_se_deinit() only deletes bwi_timer when
+bwi_active is true. If the device is removed before the timer expires,
+st21nfca_se_wt_timeout() runs after kfree(info) and calls
+schedule_work() on freed memory.
+
+Would it make sense to arm bwi_timer under se_lock, and to delete the
+timer in st21nfca_se_deinit() unconditionally? The misattribution
+itself seems to need some notion of which request a response belongs
+to, or refusing new requests until the previous exchange has really
+finished. How do you want to handle that?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does this error path leak
+cb_context?
+
+At this point the request has already been claimed under se_lock.
+bwi_active is false, and cb/cb_context exist only in locals.
+
+nfc_hci_send_event() can fail here in three ways:
+
+- -EADDRNOTAVAIL for an invalid DEVICE_MGNT pipe
+- -ENOMEM from nfc_hci_hcp_message_tx()
+- -ESHUTDOWN when hdev->shutting_down is set
+
+In each case the exit label only frees the skb. nfc_se_io() in
+net/nfc/netlink.c frees cb_context only on its own error paths, before
+the driver is called. So the struct se_io_ctx is never freed, and
+userspace never gets a completion for the request.
+
+The pre-patch code also cleared bwi_active and skipped cb on this path.
+
+>  
+> -		cb(cb_context, skb->data, skb->len, 0);
+> +		/* The request may have been completed by the timeout already */
+> +		if (active)
+> +			cb(cb_context, skb->data, skb->len, 0);
+
+[Severity: Medium]
+The commit message says:
+
+    A response that arrives after the timeout still gets its
+    EVT_SE_END_OF_APDU_TRANSFER, as before, but no callback.
+
+Does that still hold if a new request was accepted in the meantime?
+active only says that some request is pending. It does not say that this
+response belongs to that request.
+
+Consider:
+
+st21nfca_se_wt_work()
+    bwi_active = false;
+    cb(ctxA, NULL, 0, -ETIME);
+
+st21nfca_hci_se_io()                  /* request B passes -EBUSY check */
+    cb_context = ctxB;
+    bwi_active = true;
+    mod_timer(&bwi_timer, ...);
+
+st21nfca_apdu_reader_event_received() /* late response for A */
+    timer_delete_sync(&bwi_timer);      /* stops B's watchdog */
+    active = bwi_active;                /* true, but that is B */
+    cb(ctxB, skb->data, skb->len, 0);   /* A's data given to B */
+
+When B's real response arrives, active is false and the response is
+silently dropped. If it never arrives, nothing times B out, because B's
+timer was deleted.
+
+Each context is still completed at most once, so the double free is
+fixed, and this misattribution predates the patch. But bwi_active is a
+single bit with no request identity. The statement in the commit message
+only holds when no new request is submitted before the late response.
+
+There is also a smaller variant. st21nfca_se_wt_work() clears bwi_active
+and drops se_lock before it queues the soft or hard reset. A new APDU
+accepted in that window can be queued ahead of the recovery reset meant
+for the previous exchange.
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+same double completion still seems to be present in the sibling driver
+drivers/nfc/st-nci/se.c, which the commit message doesn't mention.
+
+st_nci_se_wt_timeout() completes the request without checking
+bwi_active:
+
+drivers/nfc/st-nci/se.c:st_nci_se_wt_timeout() {
+    info->se_info.bwi_active = false;
+    ...
+    info->se_info.cb(info->se_info.cb_context, NULL, 0, -ETIME);
+}
+
+A late ST_NCI_EVT_TRANSMIT_DATA then calls the callback again, with no
+check:
+
+drivers/nfc/st-nci/se.c:st_nci_hci_apdu_reader_event_received() {
+    ...
+    case ST_NCI_EVT_TRANSMIT_DATA:
+        timer_delete_sync(&info->se_info.bwi_timer);
+        info->se_info.bwi_active = false;
+        info->se_info.cb(info->se_info.cb_context,
+                         skb->data, skb->len, 0);
+    ...
+}
+
+se_io_cb() in net/nfc/netlink.c does kfree(ctx). Wouldn't the second
+call read ctx->dev_idx and ctx->se_idx from freed memory and then free
+ctx a second time?
+
+Two related problems exist in st-nci:
+
+- The ST_NCI_EVT_WTX_REQUEST case re-arms bwi_timer without checking
+  that a request is pending. The timer can then call the stale
+  cb/cb_context again.
+- st_nci_se_io() overwrites cb/cb_context of a pending request with no
+  busy check. This patch now rejects that case with -EBUSY in
+  st21nfca_hci_se_io().
+
+>  		break;
+>  	case ST21NFCA_EVT_WTX_REQUEST:
+>  		mod_timer(&info->se_info.bwi_timer, jiffies +
+
+[Severity: High]
+This is a pre-existing issue, but can bwi_timer still be armed when info
+is freed during removal?
+
+This WTX case arms bwi_timer without checking or setting bwi_active. A
+WTX from the device while no APDU is pending leaves the timer armed with
+bwi_active == false. st21nfca_se_deinit() then skips the timer deletion:
+
+drivers/nfc/st21nfca/se.c:st21nfca_se_deinit() {
+    spin_lock(&info->se_info.se_lock);
+    bwi_active = info->se_info.bwi_active;
+    spin_unlock(&info->se_info.se_lock);
+
+    if (bwi_active)
+        timer_delete_sync(&info->se_info.bwi_timer);
+    ...
+    cancel_work_sync(&info->se_info.timeout_work);
+    ...
+}
+
+st21nfca_hci_remove() also calls st21nfca_se_deinit() before
+nfc_hci_unregister_device(). A concurrent st21nfca_hci_se_io() or
+another WTX event can therefore arm the timer after deinit has sampled
+the flag:
+
+st21nfca_hci_remove()
+    st21nfca_se_deinit(hdev);
+    nfc_hci_unregister_device(hdev);
+    nfc_hci_free_device(hdev);
+    kfree(info);
+
+When the timer expires, st21nfca_se_wt_timeout() runs on the freed info
+and calls schedule_work() on a freed work_struct. st21nfca_se_wt_work()
+can then read the freed bwi_active and call through a freed cb pointer.
+The new bwi_active check in st21nfca_se_wt_work() reads from the freed
+object, so it doesn't help here.
+
+The previous commit in this series, "nfc: st21nfca: add spinlock to
+serialize SE APDU request state", notes that the teardown ordering
+"need[s] a separate fix". No later patch in the series addresses it.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129-st21nfca-v2-v4-0-7d18b104ad46%40gmail.com
