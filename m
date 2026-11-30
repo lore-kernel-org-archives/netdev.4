@@ -1,66 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046162;
-	b=IvBs8TmMkrGuvD1c+0EMYQjvAf7iSghj7fAXqp3FM4rtxvg1B0EZroS1ylIKJFD+u4Wz
-	 g/IZoV1RW60fx+ApZczUdrR6mpEtoto0FdKdMEYT0BWzHPXaNduydONSOj/3d67AaWkOT
-	 9vomP2j5gH3EAbxfclqvn4R93m/YGgUER1Idx71m+zwR3oqhGLj3VnzbwMdM5XloSzlda
-	 OLwTyLa53GvzqSUEOcHoKhF6Kcoac9TxQSHV7zX0CkkNAFfUr/Oc8FCX2wn/lLp52bSuH
-	 dwPQT4++KqmhYUpOhUHvnjKYVXu7SesZBLBFBpuM9QT+g4fjT1OTzJ6Dn+hs28PQLSA==
+	t=1796046332;
+	b=NRvy/UqOnuRWR5Cc1q5RTZ5tNFA/5PpP424VjPlZ7qYT0eLBgm3MAALsVtdDBxp8TrWJ
+	 Ut8JB5KX76LXVloBlJ4q8HZ3mvR43k32mmVVZvehYy6UL3T6CYpfqmFP9MmmmVFerTlq9
+	 IEXcdAV/pYJbjT3p+jge47CERaMYe3iH/kOkJ+RYj1U9YIlgmfxJ6Xk5DiuxqbqKxleJS
+	 t5ndXKlhe1i2ES8elEQp1GdNkS6jiLIdGUisBZymnfjOFVH7UBglBPLSn/dA3GM2wuc8t
+	 d7oDMF64CIA13R6plucGCIL31LtOXp1TK/1dA7wv4EdGdG6M6pdx7MFlYlT0VD6RoHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046162;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=wIy1VFSCcLfoHI9cD8f68e8nmu/bDHOm3qWJsbNAulk=;
-	b=JguUz4S9mOzotyjFZUaXnoiKsafUTQ6h9VBd9nFJpL/aI9TywV7x92vF5K09kJ+wUqGK
-	 xm1cMrv5xvUHOnMuUjpXvLMKDuhQVe1md7mYfKLEQdLO7IhV633BUFZ82GfAbCYhsFMCM
-	 4vNLaBsxlvg/577VDa1Yt2l/mOtXxwcyANrOjf3hl36JTOJBhBoh0fcwKsJodtSez/zP/
-	 Y1o4RMrkyPIc9f+qfN7pLR6+jwb7t2VpfnlQ/qAu5M085iKMhK/5xddRobDkdIKogDKQc
-	 0m/XmRwSm6BY5ek6E5VqOzC/0mmoGJlSvD8WTWQIaHSfvfRHMp+/jmFWLtgtmK0o2+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046332;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=c8aUjdYWp53I8EejhyiUDkwoyjGpWFCtnoL3OGG8zZI=;
+	b=hsf3gUsXbx64VwO4+ZbRXaylVlH1kYo5iqu++aqkwcQ93gyRvP3CfuFkfM1LiiVoHxyj
+	 +JViqKX1p2uUhMx6GIh+1HJVbiUTpLfxQ/3ygeWSlJB3TDQDuyideN+G7KgqPNSdJzFAD
+	 xBiIZxpL2O58Dmtn+QyG5KBeJxIF3WRCCsyiBanzXy2PW9K7z1gjXmvsT/7fkmt3mz2Zd
+	 D8wfYIKJm3ck7z+EZnXrBBhkyCyQvNHczk9lo2BenEQZ5reWogKtXhDUabmAz+X3hTBU8
+	 LzcMsMRBa3uKwQ44edDgi8j9QV/5ZpeI7HTU5IsIG+q2w1+d5SaU0phOt5NyeKPjNoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c3iTfTWh;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYrCQ54r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13271606A32A;
-	Mon, 30 Nov 2026 13:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13271606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34975606A320;
+	Mon, 30 Nov 2026 13:45:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c3iTfTWh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=wI
-	y1VFSCcLfoHI9cD8f68e8nmu/bDHOm3qWJsbNAulk=; b=c3iTfTWhYGt0Cy4QsD
-	Hp9WyCVqg/Z269lkt08exr8jH4Y077Mt97MbE3RtZMQ/Jox2QNOTZb3vViImfQ7s
-	KjApbGQHC1XX9quFE9qEbnzWlYaF5r4uYcPHzT3QrRZL3wX8blTCoqshoBprHud4
-	j86WjkylOUv6q8sug0dijt57c=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDHvnogfQ1ry6h+IA--.57692S2;
-	Mon, 30 Nov 2026 21:41:52 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Sunil Goutham <sgoutham@marvell.com>,
-	Geetha sowjanya <gakula@marvell.com>,
-	Ratheesh Kannoth <rkannoth@marvell.com>,
-	Subbaraya Sundeep <sbhatta@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Daniel Machon <daniel.machon@microchip.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] octeontx2-pf: propagate ME IRQ registration failures
-Date: Mon, 30 Nov 2026 21:41:51 +0800
-Message-ID: <20261130134151.1412009-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYrCQ54r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5975B1F008A0;
+	Mon, 30 Nov 2026 13:45:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796046331;
+	bh=c8aUjdYWp53I8EejhyiUDkwoyjGpWFCtnoL3OGG8zZI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VYrCQ54r7F2iwSKxjrpuABvUFQ6DW0TzjrigqcXf3yYFhSoVGWhTKV/Cdo/Fjs3md
+	 MxE5I7p+Q7s0u08U4PtMRY8a8K8wtNH8JxRWNOMMsHbDHWELehbsjWLKC9m4z7icI7
+	 LJH3vYBtFoloKmCMKmyPN+VpLmF02pmARo3+VhzTvkTJx8eqoODLJcoDptnFAKOiPs
+	 cqYoQe+4YngOrjdGGRY7fMk2AXgLCrBOc0gRuraIshTOzraCg/bQXGjY2fT911x09j
+	 A5pzP2SRkiVvxYo+XHbnd+rf4hJq9h0zxgJH1OmFR/CfI/r2pwWLOQW9aJOVL0+XyA
+	 aw+Mh8Tmbvc+A==
+Subject: Re: [PATCH net v2] r8169: recheck the TX descriptor after a
+ vector-map interrupt
+From: netdev-bot+sashiko@kernel.org
+To: montrealtango@gmail.com
+Cc: netdev@vger.kernel.org, hkallweit1@gmail.com, javen_xu@realsil.com.cn,
+ nic_swsd@realtek.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 13:45:30 +0000
+Message-ID: <179604633086.3146.5693012654455711524@kernel.org>
+In-Reply-To: <20261129134257.2722047-1-montrealtango@gmail.com>
+References: <20261129134257.2722047-1-montrealtango@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,84 +64,101 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDHvnogfQ1ry6h+IA--.57692S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CF13Xr1DXw15Xw4xuF47XFb_yoW8urWDpa
-	y0vFyjkr10qF1IvrnrJ397AF15uFWUJ345C3y5Cw4fAr45Aw4qvFs09F4j9F1rKFWkWa4q
-	qFW5XrWFkF4DZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jfpnPUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QOF1WsNfSPzVgAA3j
 
-ME request_irq() failures are only logged. The next request overwrites
-ret, so SR-IOV is enabled without its ME handler.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Return ME errors like FLR errors and unwind all IRQs already registered
-by the failing call.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Found by LLM-assisted static analysis. Build tested with allmodconfig;
-no runtime fault-injection test.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 547d20f10dc5 ("octeontx2-pf: Handle VF function level reset")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v1 -> v2:
-- Fix Fixes tag to 547d20f10dc5 ("octeontx2-pf: Handle VF function level
-  reset") (thanks to Sashiko AI review and Daniel Machon).
-- v1: https://lore.kernel.org/r/20261123102322.8620-1-zihengw03@163.com
+- [Medium] The fix may not close the TX stall it targets.
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-@@ -213,6 +213,7 @@
- 	if (ret) {
- 		dev_err(pf->dev,
- 			"RVUPF: IRQ registration failed for ME0\n");
-+		return ret;
- 	}
- 
- 	/* Register FLR interrupt handler */
-@@ -224,7 +225,7 @@
- 	if (ret) {
- 		dev_err(pf->dev,
- 			"RVUPF: IRQ registration failed for FLR0\n");
--		return ret;
-+		goto free_me0;
- 	}
- 
- 	if (numvfs > 64) {
-@@ -237,6 +238,7 @@
- 		if (ret) {
- 			dev_err(pf->dev,
- 				"RVUPF: IRQ registration failed for ME1\n");
-+			goto free_flr0;
- 		}
- 		irq_name = &hw->irq_name[RVU_PF_INT_VEC_VFFLR1 * NAME_SIZE];
- 		snprintf(irq_name, NAME_SIZE, "RVUPF%d_FLR1",
-@@ -247,7 +249,7 @@
- 		if (ret) {
- 			dev_err(pf->dev,
- 				"RVUPF: IRQ registration failed for FLR1\n");
--			return ret;
-+			goto free_me1;
- 		}
- 	}
- 
-@@ -271,6 +273,14 @@
- 			     INTR_MASK(numvfs));
- 	}
- 	return 0;
-+
-+free_me1:
-+	free_irq(pci_irq_vector(pf->pdev, RVU_PF_INT_VEC_VFME1), pf);
-+free_flr0:
-+	free_irq(pci_irq_vector(pf->pdev, RVU_PF_INT_VEC_VFFLR0), pf);
-+free_me0:
-+	free_irq(pci_irq_vector(pf->pdev, RVU_PF_INT_VEC_VFME0), pf);
-+	return ret;
- }
- 
- static int otx2_pf_flr_init(struct otx2_nic *pf, int num_vfs)
+--
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+r8169: recheck the TX descriptor after a vector-map interrupt
 
+With the vector-map interrupt model, the TX MSI-X interrupt can arrive
+before the descriptor write-back is visible to the CPU. In that case
+rtl_tx() stops at a descriptor that still looks owned by the chip. When
+irq_nvecs > 1, this patch reads ISR_VEC_MAP_REG once to flush the
+write-back and then checks the first pending descriptor once more.
+
+> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+> index f151ab6813932..844c48119028f 100644
+> --- a/drivers/net/ethernet/realtek/r8169_main.c
+> +++ b/drivers/net/ethernet/realtek/r8169_main.c
+
+[ ... ]
+
+> @@ -5237,8 +5238,18 @@ static void rtl_tx(struct net_device *dev, struct rtl8169_private *tp,
+>  		u32 status;
+>  
+>  		status = le32_to_cpu(READ_ONCE(tp->TxDescArray[entry].opts1));
+> -		if (status & DescOwn)
+> -			break;
+> +		if (status & DescOwn) {
+> +			/* The vector-map TX interrupt can arrive before the
+> +			 * descriptor write-back is visible. Reading the
+> +			 * interrupt status register makes it visible, as in
+> +			 * the legacy handler; look once more.
+> +			 */
+> +			if (!recheck)
+> +				break;
+> +			recheck = false;
+> +			RTL_R32(tp, ISR_VEC_MAP_REG);
+> +			continue;
+> +		}
+
+[Severity: Medium]
+Does this fully close the TX stall it targets, or only make it less likely?
+
+A non-posted MMIO read only orders posted writes that the device has
+already queued ahead of the read completion. It does not stop the chip
+from answering the ISR_VEC_MAP_REG read before it has queued the
+descriptor write-back.
+
+The commit message says the TX MSI-X can arrive before the write-back is
+visible. Both of those are posted writes from the chip, so the chip can
+evidently signal completion before the write-back is ordered.
+
+Is there a Realtek guarantee that the ISR_VEC_MAP_REG read completion is
+ordered behind the TX write-back in vector-map mode? The comparison with
+the legacy handler looks empirical. The legacy handler also does its read
+in hard IRQ context, not from NAPI.
+
+If the second look still sees DescOwn, the loop breaks and nothing
+revisits the descriptor. The vector's ISR bit was already cleared in
+hard IRQ:
+
+rtl8169_interrupt_msix()
+    rtl8169_disable_hw_interrupt_msix(tp, message_id);
+    rtl8169_clear_hw_isr(tp, message_id);
+    napi_schedule(napi);
+
+and rtl8169_poll_msix_tx() then re-arms without checking the ring again:
+
+    rtl_tx(dev, tp, budget);
+
+    if (budget && napi_complete_done(napi, 0))
+        rtl8169_enable_hw_interrupt_msix(tp, (int)(napi - tp->rtl8169_napi));
+
+Suppose that descriptor was the last one in flight, for example after BQL
+stopped the queue. Then no later TOK interrupt would arrive, the
+completion would stay unreaped, and the netdev watchdog would reset the
+chip. That is the failure the commit message describes.
+
+Would a fallback make sense if the single flush is not enough? Options
+include a bounded retry, rescheduling NAPI, or rechecking the ring after
+re-arming the interrupt.
+
+>  
+>  		skb = tp->tx_skb[entry].skb;
+>  		rtl8169_unmap_tx_skb(tp, entry);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129134257.2722047-1-montrealtango%40gmail.com
