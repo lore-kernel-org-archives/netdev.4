@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007028;
-	b=WEvxXhgxPkb5/a5MuQzBu0DckRq4sSPoed3YnUFy8zgvkJUiVIJMeLd60rLQIZAfk+Cb
-	 RY6/39uxgCjaFTKAKEnTEUcECHOh+YNobOvr9F9GqRqV/MNMDU0tvWMr6Qg87HDOvH3KI
-	 COHvB/mnojwYf80jSBWWGFLwpRxgq/pgt2U5glUt1XPYF5OGV0V2zZ4uNwVNVhXoQN6uJ
-	 etcm5NMydaUbsVhpXWo8anbSammwbuWtx0pF48Dpe6NU/hIn/s6z8eUXDYYoeir4BY7wx
-	 AlwEVmDzLzp+7tgkJKgjYrOtBbLmy4SoOh+t8b+AcL29L12ynyloia8zVEOTWAHbSqw==
+	t=1796007186;
+	b=yVqLifLEiZO8ELp6XdSmanpBNYKrhMwL48KlT9rv6b8gIlTL5tzmmfJLjWjyrKM+ZNHc
+	 06YZp/nMXngux2j0IwvGHBJCuUEiR0hMm/Pv3LEbAWwYOMOJ4hQ1Iq+S2DVs3Jtpjrdxs
+	 1dtB1WApQf69eFxzUnBpsxjlIQoIzHJT4cf0HieJBfZINE0DlAdenvBNdn6viupJnzuVE
+	 vCMDOgAzyqLlGMcgxYCYYx+HARP4w//mTfRA3SjMp6cVL28qw+O1s0t5qv/iw2UrLFV6r
+	 YxLhhrSY9mOYwkYBbr/537CmCU9Oz7Oas4ciu109j0rfaB+Xsne2raLw/ok7GljOcug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007028;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Jl8b6jdyIiBjmc5ttHV7XPJnYvSj229NrUluadDmVHs=;
-	b=gGYTMsBoX7cTru6C/MGda8HDz469XD5MYrJEssRreFmouAYP+BHoFtRQV6L1jusYOu1g
-	 e7SmfMrEIKImWscV2ASUlWTTFgzcJnFfbIWQRK31fwKKZL8mD4W3FjFUYka2p7d0+4Dep
-	 peRuXvehRobhwajOKo49Wcqi9g2ljlb2Fm0Pz3+ieQNUWSMHoPuN83KUAcQLckHlDEvAN
-	 TeBmHdJsVg1wAxIumFoj2XYIBHsfXvwpQUlsThjZ/fvMqczqp0PMbMAlqwmKCl/u17q3Z
-	 ml08BBHLNToruA8fl9JCTkNk0w/vXVixYFDJC/Xh3KPMx71wkd8nSZ0vrYW7+iIc0hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007186;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=Ck5O/jwn/rqGQ8FpA962Hz0Y8MS6KpjzGQ2eVUwv7azSf1qTaVolEUtxdt92bVO6sT3C
+	 KXLjxB7DJf0AqNucY0CboYNhQxGmGL9hL1GBmgHBD2nen5dXZYy/KthZA0MTCgV511JUC
+	 x/OsckQyLAbHYfie25fJmdnFIUYvn6KbX5xlULLmTVqUdoObDIHA6UldUrUX1+W8Yt9UM
+	 DM4goJGnSoCLn7yMweLdyTAMn+MTOigoIsQ2ExYoeJk5/UlkgbLN9q/bE9057QwlRQV6L
+	 zfI1agzJaLbfHrEEpkvHEVOI27Fe7R6wOi3/01/6UpIBq+Cyb/qshehHlRMEAWIcVYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=KMJ57wlD;
-	arc=none smtp.remote-ip=220.197.31.6
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dVv8D/yw";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D71606A333;
-	Mon, 30 Nov 2026 02:50:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D71606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43694606A31D;
+	Mon, 30 Nov 2026 02:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=KMJ57wlD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=Jl8b6jdyIiBjmc5ttHV7XPJnYvSj229NrUluadDmVHs=;
-	b=KMJ57wlDXEgbenG/OZgNNQ9mK+cPpHdGPOw0cQzVpn4fSXf1aQhAT/OZRS/8IU
-	+SxODdtTomHWywYpY2F4wMsQo4H4+v2Y0NBY+4bRSo1++mcnfXA9aG2t8kkHf+PT
-	8IKgjBLJJYnGduYcTyBUmC7JfgLSCDPQNjKi/AK6bx2lk=
-Message-ID: <27e11e9a-bff3-4f66-bac1-4cc3e10bca5a@126.com>
-Date: Mon, 30 Nov 2026 10:49:22 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVv8D/yw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 699A41F00898;
+	Mon, 30 Nov 2026 02:53:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796007185;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dVv8D/yw/XUNDEKPAXjhxECQiaWmIdFFYOpkT7W1TnFx8QrtTk8PohRcItqLFzB6H
+	 lGZf6bUiVPTis2VLi4jg5yqX6Vwx4zoOhp82+C3GLvXrl+nrPFGRbqECQIPKQ4M5kX
+	 I84qZZhfYI5yzo0ooA1CbcOCnJ/azae2T+jDVa+WV1Ar41CCiG+2sWQMSUTeIV3i7Q
+	 5cYMnrY9kwRr68qYt/cK8eUvzn2llYpBRSFE/WPphqaKThX28pg+jnVYamzQw7e8C3
+	 Vp8yr9+UH+M/SAjyeyrR02ytQ2xz0/prM4q1fGKP22NjIW2ztlLxTXzHsyS6IaYBpl
+	 +5RcvqiuamMDw==
+From: netdev-bot+sinfo@kernel.org
+To: mdshahid03@gmail.com
+Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org
+Subject: Re: [PATCH net v2] net/mlx4: fix error propagation in mlx4_load_one()
+Date: Mon, 30 Nov 2026 02:53:04 +0000
+Message-ID: <179600718494.3305.3083691683714514614@kernel.org>
+In-Reply-To: <20261130024959.13483-1-mdshahid03@gmail.com>
+References: <20261130024959.13483-1-mdshahid03@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,64 +62,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4] net: ibm: emac: attach and start the fixed-link
- PHY
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, netdev@vger.kernel.org,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rosen Penev <rosenp@gmail.com>,
- Christian Lamparter <chunkeey@gmail.com>,
- Jacob Keller <jacob.e.keller@intel.com>, Kees Cook
- <kees+treewide@kernel.org>, Daniel Machon <daniel.machon@microchip.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, linux-kernel@vger.kernel.org,
- Linkui Xiao <xiaolinkui@kylinos.cn>
-References: <20261127014748.2908781-1-xiaolinkui@126.com>
- <a7773c81-a42d-4989-a0e3-68851226424a@lunn.ch>
-Content-Language: en-US
-From: Linkui Xiao <xiaolinkui@126.com>
-In-Reply-To: <a7773c81-a42d-4989-a0e3-68851226424a@lunn.ch>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wD3728z5Axr+2hnDg--.7973S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CrW3XrW3Zr1fGFWrtrW3trb_yoW8XF15pa
-	yY9Fs2krWqgrWft3srur4DX3yvv3Z8t3y3KFyFkF4rWrZ8WrnxGF40grWvga43CrySvrWY
-	va1kWas5uF1qvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UZZ2-UUUUU=
-X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBlBQk+msM5DQ+ZQAA3y
 
+Hi!
 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On 2026/11/29 00:03, Andrew Lunn wrote:
-> On Fri, Nov 27, 2026 at 09:47:48AM +0800, Linkui Xiao wrote:
->> From: Linkui Xiao <xiaolinkui@kylinos.cn>
->>
->> emac_init_phy() sets ndev->phydev by hand for a fixed link, so
->> phy_attach_direct() never runs. The PHY is missing from the netdev's PHY
->> link topology and ETHTOOL_MSG_PHY_GET dereferences the NULL link_topo in
->> phy_prepare_data().
-> 
-> The size and complexity of this change is snowballing. Without having
-> hardware to test on, i'm wondering if it is better to just leave it
-> broken. I don't think any user has reported it, so it does not bother
-> anybody.
-> 
-> What really needs to happen is a complete rewrite, and that definitely
-> needs hardware.
-Agreed. Each round has moved more of the PHY lifecycle around (start,
-stop, disconnect, the probe unwind and the remove ordering), and I have
-no 4xx hardware to check any of it, so I will not respin this one. The
-rewrite is not something I can take on without access to a board.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-[OPTIONAL, see notes: delete this paragraph if you do not want to
-offer the alternative]
-One much smaller option, in case it is of any use: the oops itself is
-phy_prepare_data() in net/ethtool/phy.c doing xa_load() on a NULL
-dev->link_topo. A two-line "if (!topo) return -EOPNOTSUPP;" there
-would turn `ethtool --show-phys` on such a netdev into a clean error
-instead of an oops, without touching emac at all. I will only send that
-if you want it; otherwise I will leave the whole thing alone.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-pw-bot: rejected
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
