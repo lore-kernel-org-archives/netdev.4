@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058478;
-	b=X3iO/lAalpK3tDP9ypr64KxyT7N3k1toXuuojQZEGkuB8DIWPddvV8GUiZEwT1bDhCAT
-	 4UQ+wvdyDnitfh5zQ+P32+toPaS2NATwuJTHigzyx0ZiFsqFezOyfKSrWO+itpDP+px28
-	 351FoIwm8m5kwnhNF6W276LZ24PPc+T+Ua6tIuLKlWsWob1v2KgwXHcYOAN8uFVrV/C84
-	 EKcF2cQXvB9kHV2WqdPEpDrLkQ+qi9VSo40ITi1luMwD/Fw29t9GfQZs5/adynpnhV7a8
-	 CAn34oOlxaQdysuuQm/Gn8YPQAyORmfbGPPOPdIGpUBXOrl5GhV7G2E8TDGBeHlqKLg==
+	t=1796058910;
+	b=sLbWoW+4yWrHGc7nChB4Esa4nwqRHR+gSeE9tvusKeULXDSx1EjV6Xp/ExdfQ8wTG5l3
+	 5vjt/Qvl3wm/uU8qjMNAqEBgphna3ZwHrzUBCH9LvjLDW8ccCLnARdu037fJBIwJZ2dYa
+	 PfugWi3E4xnw/W+iLuOTumrYLV3KwBa69EyhhLD4G677Z/81sdCZiNUuSEsUtdASInyvj
+	 epaJX+wahErDfaUkde1z+j+HmiMFwL1Q+ZCVVpHvrUVya6ARAoD/G+jgmF1O83K3JBWM8
+	 BQV0YJKSEaKfJ6RliRDdbjhvqmSsjU/hqK2fh9Vvs8tqhwpKm3Fc8kmDnKm0dtXmdCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EaXgy/rmcdCNSc/Tq51oYbwFygIjfnd76dbxsHjwnno=;
-	b=jeJOMb0+71GPhqoz9a0HIoQbk12jHTjWXgt7o8HvDH2AsyBYoWbzF5T/lnFM0suIqiPR
-	 EDDSwTsluWUDzPg6OG1AXAfZpeezGZy81HGpS8mJKfow6EiwpNiNooNInYnRj1WJVhJyM
-	 UpMR6LqcpiO/2zMc/Sfpll41CekFMstR8n1FcEYTX9MrNjGVMnRcwrV5i7k2yOk0tnNeo
-	 /72rd2HoL7sUhQUJv1TUGiqNAOwEYHzNdAT6cUrlOHC/RnIOjmgu0ujfcD/6k6U1WOr+i
-	 XYFZi1wCUarpfN+/NHx3yfx/HleLZSlpcVSeKxZpzWEJzhHxh2xsnHQ47aHut1d04gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058910;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=slAOK90RArsz+CMaFX3GfT2hU+gEHZ3po5cbxt5ACPs=;
+	b=atadb2iupioGlxFSGEhkAe5GklT6ktEi7NqHegw3tVXpZrCp2WA4lXZCpR/plf2UjKQB
+	 7VYPZcmR3ctgIrhjTvcvQfd0Nc6K3J/jRTB9PqXllvb2Ff6MsphVIG0m2szlsZsNXxNiT
+	 Qh9U3M6ZBkjFCuZJB5CcIyT0u3d3wxKyqKAbcUQmc/HNV4Bv71z9RFwgHMs9ovEkdbmd/
+	 OnKXz3fTztRl8Ct4LescBS9lGTvgRxolbDBjS/IMZWF8Q0n50ZIUjDF1OhyqUUE7A4rEW
+	 pLzOm0EA6AYfjEZ4Vr8IHvscwbRE+8YldoxJc/a3dmBnYkhUrAQDitbwLTKI7Fxm7qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=N+wSzXbm;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXcIlqiY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E09606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:07:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4E09606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3EC8606A32C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=N+wSzXbm
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1815203a91.2
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:07:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796058472; x=1796663272; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=EaXgy/rmcdCNSc/Tq51oYbwFygIjfnd76dbxsHjwnno=;
-        b=N+wSzXbmXj3iYCRit9RXxK7bfgLlZJORXm4Ei7D8seWDvBWW6I+Y/h5c/dyGP8ExWB
-         0tdM1LEOG8canuxlD01cLW0Hsc5nRiEcTNLBftOvaVEjhSJd63U9EnWjiVPMVPoAUD8n
-         m3b3X8Y4BwcXILsII63AUHuKkmcCRx4vzqznpf5vkw75DfPFYTSkTjW7fK1nRSInlrvc
-         PieD0bVft8Qg/LAJTXAfRYcuJzCRzlPvD+6hYqZkM6tNloer8uFLFXwP8Y7Kk1HyyjgZ
-         ApssMVIqxz1pnU32R8xoz5uPpTh/uId9nzStB9VZZs5vAQQl5E4SdJkQtBU7gxngDXz2
-         X2FQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058472; x=1796663272;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EaXgy/rmcdCNSc/Tq51oYbwFygIjfnd76dbxsHjwnno=;
-        b=yNRhUerDXK8WZOO2/Oo/ZtCfO0gNZOMnNnrMDXb/C7mTC+HCAe1XR1qI9YUnqAsA1C
-         YFudcAmm4tghrOxGxh+obRliiGMaC7DXnhUYTGzvbmaU0ywgoWbi8Q/rBraQTyJR11SN
-         ZbqCLxIXyRwrWq4A0m8XgvTdZG9kQpuQqG25soHsWV5ZvyCBQfSEEyOrmb+8oXJEmmAj
-         RyJzzV8RqHzUo/weRXaTjLZdED6OPVSTom+4HN+g0z6xre8/kU3mMKSFz6GXO6qBT9iY
-         i5WvqSlpRGaYvYMmKrAWlcDGMCj/2aHRzDQixAoVMAP0J1keXBwE+J5S0lu/xQW8CZnV
-         qP7g==
-X-Forwarded-Encrypted: i=1; AL+hErFV7mGKRtxuOIkAWFukkhGpeO1m4G7OD4jQHZp3OV6cZ5vsfDjmZ0F62eCZefWRW4pzlhQEGaE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+czx04LZKmV2ueXH9yrUaYFJufM7wizsDYfn9l/plT2Kuy3O7e
-	DfvZYpp9pQ7uF7rjhsBTSllJtW04ydPngWCn9oiFZpK3M1+382MjHnDdS4qOl7JTy8U=
-X-Gm-Gg: AZFdTZecNjwVml3nLA2ZEsfGMdZLtSwoW44SjzaYjjuTA3Sv1eNmE2RWLRGssdq0zwc
-	8N6zZF4SiVgbM9AGAc2VDloebpAYNWddvmlwGcrSeOf3aMyz9lyRj27xFY7jqMEbTJxGclI3W2H
-	02zOK3AHF/r5KP2zkkLDWcWuprxdQv9JzfGxprn9WZPt79OxWvkmz7bI/mQdYWWufW2mOITnSj5
-	90hIzKUwLzxk5JLCA06dK1nRPg2n8Xv8/3OHh85uboHpdoCdhaZNKHsR9wchLdiCSsIes3pJ7yN
-	NigdtKYaOjCFk818a1urnumnDVYKCU31WecIFkCkH023fMulaEqOklaGUNtQAhjVBMsipGqo3lP
-	tQ0aKIBV9RBeHT6wzfZcPzTGQF4f5KkU6b6PWnOEjM3ieCZC/BsUVQTq5hmxLudnq1uKMYE7wLB
-	HHYzB/SQNoXTi/Fkl61J9Fk8TIHfahB4kPG4gWRxbUgT56mon30tsfZq0j/jb2g+6KzbcmLYi2S
-	lxBD574uWi1dYSmX7gr3ot0BjKebMg45BY3p+h/uPvpPSJJDsXwoflrVk40Z3jL9r7k+nnsjxS4
-	79O17yYwfztNJR2ELE9Zi3BXIJ92YH3Pllexo2MUu1NDWj+QFlBOuZBF00moW8McSn3Xek4=
-X-Received: by 2002:a17:90a:e184:b0:3b5:6bbc:43c3 with SMTP id 98e67ed59e1d1-3b56bbc4859mr6731546a91.45.1796058471978;
-        Mon, 30 Nov 2026 09:07:51 -0800 (PST)
-Received: from phoenix.local (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b792474sm26042348a91.3.2026.11.30.09.07.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:07:51 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:07:49 -0800
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: Andrii Tereshchenko <opensource@andrii.net>
-Cc: David Ahern <dsahern@kernel.org>, Steffen Klassert
- <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- Christian Hopps <chopps@labn.net>, Sabrina Dubroca <sd@queasysnail.net>,
- netdev@vger.kernel.org, ipsec@lists.linux.dev
-Subject: Re: [PATCH iproute2-next] ip: xfrm: add IP-TFS mode and iptfs-opts
-Message-ID: <20261130090749.593496fd@phoenix.local>
-In-Reply-To: <310fdfc1-7a77-48eb-bcc7-2437ff3a653e@mid.andrii.net>
-References: <310fdfc1-7a77-48eb-bcc7-2437ff3a653e@mid.andrii.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXcIlqiY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15F241F00899;
+	Mon, 30 Nov 2026 17:15:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796058909;
+	bh=slAOK90RArsz+CMaFX3GfT2hU+gEHZ3po5cbxt5ACPs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NXcIlqiY4iY/zhF8jdgWFcyb4eXTG51Tq6Zh2ixcfP10FTJuMCQnYbxnUlkQDIm5o
+	 L4/kYXEwkngRDfAN9d1dgom4Ug7lushcnInHDKAdaKb1vmJG10J2Wn5bOvjm8gEAWz
+	 EDGb1uVvNG8wADfj4z4G5AXT0DIRi1YeWIpSuvBSJuhB0Xl6ckRyYD0HtKcok+mOlo
+	 zyxBIEcQj1AwmPYu8YNAkZFoHXnk2pxFGNVuBjVJ2U2jy0ZDL5xg5IeaQKbX6ho42q
+	 FoPXhCMS5LIjX4quiam68zsr06zIgApRaMWR8oqgEDcweavXnz49YFVpswLK3Bo1eL
+	 +cjPmJ/2AF33w==
+Subject: Re: [PATCH net] tun: reject iterators that are not user backed in
+ NAPI frags mode
+From: netdev-bot+sashiko@kernel.org
+To: janislacis06@gmail.com
+Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
+ jasowangio@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ peterpenkov96@gmail.com, maheshb@google.com
+Date: Mon, 30 Nov 2026 17:15:08 +0000
+Message-ID: <179605890863.3146.9327234366805987306@kernel.org>
+In-Reply-To: <20261129171337.815175-1-janislacis06@gmail.com>
+References: <20261129171337.815175-1-janislacis06@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,255 +64,193 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Sun, 29 Nov 2026 18:36:02 -0700
-Andrii Tereshchenko <opensource@andrii.net> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> has IP Traffic Flow Security (RFC 9347) since v6.14, as
-> XFRM_MODE_IPTFS with six XFRMA_IPTFS_* attributes, but ip xfrm cannot
-> create such an SA or a policy template that uses the mode.
-> 
-> Add "iptfs" to MODE for states and policy templates, and an
-> "iptfs-opts" list for states: drop-time and reorder-window for inbound
-> SAs; dont-frag, init-delay, max-queue-size and pkt-size for outbound
-> SAs. The keywords follow the out-of-tree LabN iproute2 tree, so scripts
-> written for it keep working. The list ends at the first word that is
-> not an IP-TFS option, as FLAG-LIST does. Times take the get_time()
-> units (us, ms, s and their long forms, in any case); a bare number is
-> decimal microseconds, as in the kernel attributes. packet-size is an
-> alias of pkt-size, the name other IPsec implementations use.
-> Only the options given are sent, 0 included, so the kernel defaults
-> apply to the others. Direction rules are left to the kernel, which
-> names the offending option in its extack. The new mode word is matched
-> exactly, so "mode i" still means in_trigger.
-> 
-> ip xfrm state prints the attributes the kernel returns as one
-> iptfs-opts line that "ip xfrm state add" accepts back.
-> 
-> A kernel without IP-TFS support (CONFIG_XFRM_IPTFS off, or xfrm_iptfs
-> not loadable) can accept an IP-TFS SA, drop its options and then fail
-> its traffic. A kernel with it reports the SA's IP-TFS attributes back,
-> defaults included, so after an IP-TFS add or update ip reads the SA
-> back; without IP-TFS attributes it reports the missing support, does
-> not keep an SA it just added, and exits with an error.
-> 
-> Made with an AI coding assistant, reviewed by the submitter.
-> 
-> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-I don't mind use of AI, but you need to review, reword and look at what
-gets produced. This is sloppy and reimplements needlessly.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Wordier AI review (with coaching)...
+- [Medium] The new early return `if (!user_backed_iter(it)) return
+  ERR_PTR(-EOPNOTSUPP);` in tun_napi_alloc_frags() runs before…
+- [Low] The commit message understates what the bug does.
 
-On Sun, 29 Nov 2026 18:36:02 -0700
-Andrii Tereshchenko <opensource@andrii.net> wrote:
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the same 'skb
+  lengths do not match the fragment layout' bug stays reachable with a…
 
-> Add "iptfs" to MODE for states and policy templates, and an
-> "iptfs-opts" list for states: drop-time and reorder-window for inbound
-> SAs; dont-frag, init-delay, max-queue-size and pkt-size for outbound
-> SAs.
+--
 
-The parsing and the netlink encoding look right. I applied this and
-checked the wire format under strace: drop-time 1s gives
-XFRMA_IPTFS_DROP_TIME = 1000000, reorder-window is a u16,
-dont-frag is a zero-length flag, pkt-size 1400 is 0x578. The
-IPTFS-OPT-LIST terminates correctly in every position I tried --
-followed by another keyword, at the end of the command line, and with
-dont-frag (which takes no value) last. New keywords all use strcmp(),
-not matches(), and the exact match on "iptfs" keeps "mode i" meaning
-in_trigger. Builds clean.
+tun: reject iterators that are not user backed in NAPI frags mode
 
-Three things I want changed, plus a design question.
+This commit adds a user_backed_iter() check at the top of
+tun_napi_alloc_frags(). Iterators that are not user backed, such as the
+ITER_BVEC used by io_uring fixed-buffer writes, are now rejected with
+-EOPNOTSUPP. Before this, the fragment loop read bio_vec entries as if
+they were iovec entries.
 
+Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.3587ccd7685e2@gmail.com/
 
-1. The readback and rollback drop pcpu-num
-----------------------------------------------------------------
+> This can result in an SKB where the sum of the fragment sizes does
+> not match skb->data_len. This was reproduced using an io_uring
+> fixed-buffer write to a TAP device, see the reproducer code below.
 
-> +static int xfrm_state_id_talk(struct rtnl_handle *rth, __u16 type,
-> +			      const struct xfrm_usersa_info *xsinfo,
-> +			      const struct xfrm_mark *mark,
-> +			      struct nlmsghdr **answer)
-> +{
-[...]
-> +	if (mark->m)
-> +		addattr_l(&req.n, sizeof(req.buf), XFRMA_MARK, mark,
-> +			  sizeof(*mark));
+[Severity: Low]
+The code change itself is fine, but does this description understate
+what the bug does?
 
-The add path a few lines above the new call site sets XFRMA_SA_PCPU:
+In tun_napi_alloc_frags(), bvec[i] is read as a struct iovec. On 64-bit
+little-endian, iov_len overlays bv_len | (bv_offset << 32), so fragsz is
+4096 when bv_offset is 0:
 
-	if (pcpu_num != -1)
-		addattr32(&req.n, sizeof(req.buf), XFRMA_SA_PCPU, pcpu_num);
+    const struct iovec *iov = iter_iov(it) + i;
+    size_t fragsz = iov->iov_len;
+    ...
+    frag = netdev_alloc_frag(fragsz);
 
-but xfrm_state_id_talk() sends only daddr/spi/family/proto plus the
-mark. So for
+netdev_alloc_frag() does not zero the memory. Later, tun_get_user() calls:
 
-	ip xfrm state add ... mode iptfs pcpu-num 3 iptfs-opts ...
+    err = skb_copy_datagram_from_iter(skb, 0, from, len);
 
-the verification GETSA and, worse, the rollback DELSA are not keyed on
-the same SA that was just added. The DELSA is the half that bothers me:
-it can remove a state the command did not create. Please thread
-pcpu_num through and add XFRMA_SA_PCPU when it is set.
+This fills only data_len bytes of the frags and returns 0 once len is
+used up. The skb is then passed to napi_gro_frags().
 
-Note that "ip xfrm state get" and "delete" don't take pcpu-num today
-either, so the lookup gap isn't yours alone, but new code shouldn't
-widen it -- especially not new code whose failure mode is deleting
-something.
+With the reproducer output (len=5042, data_len=946, frag_bytes=4096),
+3150 bytes of stale page-frag memory sit inside a frag labelled 4096
+bytes.
 
+Could anything that walks frags by skb_frag_size() read or transmit that
+memory? Two examples are an SG-capable NIC driver after bridging or
+forwarding, and skb_segment().
 
-2. Don't reimplement get_time()
-----------------------------------------------------------------
+If so, could the commit message mention the possible kernel memory
+disclosure, so stable and security triage can weigh it properly?
 
-> +/*
-> + * IP-TFS times are microseconds, as in the kernel attributes. A bare
-> + * number is decimal microseconds; a unit is one of the get_time() units,
-> + * in any case. Unlike get_time(), refuse values that overflow or are not
-> + * whole microseconds instead of truncating them.
-> + */
-> +static int xfrm_iptfs_get_usec(__u32 *val, const char *arg)
-> +{
-> +	static const struct {
-> +		const char *name;
-> +		double mult;
-> +	} units[] = {
-> +		{ "s", 1e6 }, { "sec", 1e6 }, { "secs", 1e6 },
-> +		{ "ms", 1e3 }, { "msec", 1e3 }, { "msecs", 1e3 },
-> +		{ "us", 1 }, { "usec", 1 }, { "usecs", 1 },
-> +	};
+> diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+> index ae05b1e58abaa..864945f2fac20 100644
+> --- a/drivers/net/tun.c
+> +++ b/drivers/net/tun.c
+> @@ -1502,6 +1502,9 @@ static struct sk_buff *tun_napi_alloc_frags(struct tun_file *tfile,
+>  	int err;
+>  	int i;
+>  
+> +	if (!user_backed_iter(it))
+> +		return ERR_PTR(-EOPNOTSUPP);
+> +
 
-This is get_time() from lib/utils.c, copied. Same strtod(), same unit
-spellings, same case-insensitive compare, same unit table, and the same
-microsecond base -- get_time() already returns microseconds, which is
-what TIME_UNITS_PER_SEC being 1000000 means. The comment names the
-function it is reimplementing.
+[Severity: Medium]
+Can this early return leak a recycled skb cached in tfile->napi.skb?
 
-The kernel attributes are in microseconds and get_time() hands you
-microseconds, so there is nothing to convert and the whole helper
-reduces to:
+The return happens before napi_get_frags(), and before the free label
+that calls napi_free_frags().
 
-	if (get_time(&t, arg))
-		invarg("value after \"drop-time\" is invalid", *argv);
+tfile->napi.skb can still hold an skb from an earlier write. That
+happens when napi_gro_frags() returns GRO_MERGED_FREE:
 
-I built that against the real get_time() and ran your documented cases
-through it -- 1s, 1, 100us, 1ms, 0, 4294967295, 1.0s, 2secs, 1S, 0.5ms,
-1.999999s, 1sec, 1usecs, 1MS, 1Sec all come out identical to your
-version, and abc, "" and -1 are all rejected. Every behaviour the man
-page promises is already in the library.
+net/core/gro.c:napi_frags_finish() {
+    ...
+    case GRO_MERGED_FREE:
+        if (NAPI_GRO_CB(skb)->free == NAPI_GRO_FREE_STOLEN_HEAD)
+            napi_skb_free_stolen_head(skb);
+        else
+            napi_reuse_skb(napi, skb);
+    ...
+}
 
-If some future attribute is in different units, convert after getting
-microseconds; don't fork the parser to change its base. That keeps one
-copy of the unit table and one set of accepted spellings.
+napi_reuse_skb() ends with napi->skb = skb, and tun_get_user() then
+just unlocks napi_mutex.
 
-That leaves the two edge cases your comment cites as the reason for the
-fork:
+Now suppose the next write is an io_uring IORING_OP_WRITE_FIXED
+(ITER_BVEC) to the same IFF_NAPI_FRAGS device. tun_get_user() jumps to
+drop with an ERR_PTR skb:
 
-	1.5us   get_time gives 1        (truncates; you reject)
-	4295s   get_time gives 32704    (wraps;     you reject)
+drivers/net/tun.c:tun_get_user() {
+    ...
+free_skb:
+    drop_reason = drop_reason ?: SKB_DROP_REASON_NOT_SPECIFIED;
+    if (!IS_ERR_OR_NULL(skb))
+        kfree_skb_reason(skb, drop_reason);
 
-The wrap is a genuine get_time() bug -- it assigns a double to unsigned
-int with no range check. Fix it there, where every caller benefits, and
-send it as its own patch; tc has been living with it for years. The
-truncation is arguably correct behaviour for a microsecond-resolution
-field. Neither justifies a private copy in ip/ipxfrm.c that will drift
-the first time someone adds a unit to get_time().
+unlock_frags:
+    if (frags) {
+        tfile->napi.skb = NULL;
+        mutex_unlock(&tfile->napi_mutex);
+    }
+    ...
+}
 
-Yes, get_time_rtt() is also a fork of get_time(). It carries a comment
-explaining that its callers want milliseconds and a different
-raw-number rule. That's a real semantic difference; yours isn't, and one
-old wart isn't a licence for another.
+The ERR_PTR skb is not freed. Then tfile->napi.skb = NULL drops the
+only reference to the recycled sk_buff and its head buffer.
+napi_free_frags() at NAPI teardown cannot reclaim it either, because
+napi->skb is already NULL.
 
-One more thing the fork gets wrong on its own. strtod() is C99 and
-accepts hex floats, so the fallback takes what your get_u32(..., 10)
-first pass just rejected:
+A write that GRO merges followed by a fixed-buffer write would then leak
+one skb per pair, with no limit. Before this patch, the bvec write
+reused the cached skb instead.
 
-	drop-time 0x10      -> rejected
-	drop-time 0x10us    -> accepted, 16 us
-	drop-time 0x1p4us   -> accepted, 16 us
+The existing -EMSGSIZE early return just below has the same flaw.
+However, this check adds an easy way to trigger it for a whole class of
+iterators.
 
-contradicting both the commit message and the man page, which say
-decimal. Plain get_time() is at least consistent: it takes hex in both
-cases. (I tried writing a decimal-only guard for you and got it wrong
-twice -- rejecting 'e' kills "sec" and "usecs", and a digit-prefix check
-still lets "0x10" through. Which is itself an argument for not hand
-rolling number parsing here.)
+Would it be better to do the user_backed_iter() check in tun_get_user()
+before taking napi_mutex? Another option would be to clear
+tfile->napi.skb in unlock_frags only when it was actually used or freed.
 
-Smaller, same area: drop-time and init-delay are base 10 while
-reorder-window, max-queue-size and pkt-size go through get_u32() with
-base 0 and so take hex. Reads oddly in one option list.
+>  	if (it->nr_segs > MAX_SKB_FRAGS + 1 ||
+>  	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN))
+>  		return ERR_PTR(-EMSGSIZE);
 
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. Can
+the same mismatch between skb lengths and frag layout still be reached
+with a user-backed ITER_IOVEC iterator? The new check lets those
+through.
 
-3. Design question: should ip delete an SA behind the user's back?
-----------------------------------------------------------------
+When tun_get_user() is called with msg_control set (the vhost-net
+zerocopy TX path, TUN_MSG_UBUF), zerocopy is true and copylen stays
+short:
 
-> +	if (req.xsinfo.mode == XFRM_MODE_IPTFS &&
-> +	    !xfrm_state_has_iptfs(&rth, &req.xsinfo, &mark)) {
-[...]
-> +		if (cmd == XFRM_MSG_NEWSA &&
-> +		    xfrm_state_id_talk(&rth, XFRM_MSG_DELSA, &req.xsinfo,
-> +				       &mark, NULL) == 0)
-> +			fprintf(stderr, "; the SA was not kept.\n");
+    copylen = min(hdr_len ? hdr_len : GOODCOPY_LEN, good_linear);
+    ...
+    if (frags) {
+        mutex_lock(&tfile->napi_mutex);
+        skb = tun_napi_alloc_frags(tfile, copylen, from);
+        ...
+        zerocopy = false;
+    ...
+    err = skb_copy_datagram_from_iter(skb, 0, from, len);
 
-This is new behavior for ip xfrm. No other "state add" path does a
-verify round trip after a successful rtnl_talk(), and none of them
-undoes work the kernel accepted. I understand the motivation -- a
-kernel without CONFIG_XFRM_IPTFS silently dropping the options is a
-nasty failure -- but I'm not sure ip is the right place to paper over
-it.
+Inside tun_napi_alloc_frags(), linear is the length of the first
+segment, which the guest controls:
 
-Reporting the problem is clearly useful. Deleting is the part I'd drop:
-between the add and the DELSA, a keying daemon can already have the SA
-in hand, and ip has no way to know. Diagnose it, exit non-zero, and
-leave the state alone. If the kernel is going to accept an SA it cannot
-run, that's a kernel bug worth fixing there.
+    linear = iov_iter_single_seg_count(it);
+    err = __skb_grow(skb, linear);
+    ...
+    skb->len = len;
+    skb->data_len = len - linear;
+    skb->truesize += skb->data_len;
 
-Your call if you want to keep it, but then at minimum fix (1) first,
-because an unkeyed DELSA plus automatic rollback is how you delete the
-wrong SA.
+Suppose the first segment is longer than copylen, for example 1500 vs
+128. Then skb->data_len wraps to roughly 0xFFFFFAA4 and truesize wraps
+as well, while skb->len is 128.
 
+Would the following eth_type_trans()->skb_pull_inline()->__skb_pull()
+then see skb->len < skb->data_len and hit BUG()?
 
-4. The attribution line
-----------------------------------------------------------------
+If the first segment is shorter than copylen, the frag sizes exceed
+data_len instead. That is the symptom this commit describes.
 
-> Made with an AI coding assistant, reviewed by the submitter.
+It looks like the cause here is the length argument passed in, not the
+iterator type.
 
-AI assistance is fine here; just don't let it be sloppy. If you want to
-record it, use the kernel trailer form, which this tree has started
-following:
+Reaching this needs an IFF_NAPI_FRAGS tap used as a vhost-net backend
+with experimental_zcopytx=1. Once that is set up, the guest's TX
+descriptor layout decides whether it triggers.
 
-	Assisted-by: Claude:claude-opus-5
-
-as a trailer next to your Signed-off-by, not free prose in the body.
-Don't spend effort on it either way -- I drop Assisted-by when I merge.
-The Signed-off-by is the line that matters, and the DCO is your
-certification regardless of what wrote the first draft.
-
-What I do care about is item 2, which is the sloppy part. A private copy
-of a library function, with a comment naming the function it copies, is
-the characteristic failure here: the helper gets written instead of
-found. Same for item 1 -- the add path sets XFRMA_SA_PCPU nine lines
-above the new readback call that omits it. Both are things a read of the
-surrounding file catches, and both are the submitter's job to catch
-before posting, whatever produced the code.
-
-So: keep using the assistant, and please give the result the same read
-you'd give a patch someone else sent you. The parsing and the wire
-format here are genuinely correct -- I checked them byte for byte, and
-that part of the work is good.
-
-Smaller notes, no action needed unless you want to:
-
-- Repeated options silently overwrite (iptfs-opts pkt-size 1 pkt-size 2
-  takes 2) rather than calling duparg(). FLAG-LIST behaves the same way,
-  so this is consistent with what's there.
-
-- No JSON, as you noted. Correct -- ip xfrm has none anywhere, so
-  fprintf() here is the right call, not print_*().
-
-- The man page addition is good, and citing the RFC 9348 YANG names is
-  a nice touch for anyone cross-referencing another implementation.
-
-Thanks,
-Stephen
-
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129171337.815175-1-janislacis06%40gmail.com
