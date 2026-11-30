@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045845;
-	b=ZL5XKynPu2kazvKGCqQ7a3IZIFebN0Up/s9Ib7Um1+MYEIlwq7WJUhMCLsI8uYDIgrYM
-	 ek8lzAb1V1axKBU0ZGarSrJ6rZMbG/uJM7BmX8akPZ7n79bMqiLIOLfo/rhftuHwXtqQ6
-	 DNxkQScsLS5GkyJDVy5nsvxjAUj7m0xn6l8fQulyByggNt5cnTLOCx6MYCBPiUNuC7ztY
-	 OLaWZ+aWY20Z60yS7VMKBsc0G3/gDLQvazYoNPCkjXhh2aqKEftgncr6Ggffivfby2dit
-	 rytHZJutLRkRAsbSnrM0YKqFYHh+ehxdKzy4eCLBwjKnIV/jpwjPukX3fPnEA+b1tzw==
+	t=1796045871;
+	b=IAGbS29lrXNfcw+bWeBu97k6h27xBL3S6m2mHFtRTm4B4Roh9bgOMwPkPgqdg5int6QV
+	 fet1jhAAL8Uz1Vv3D4e2jTlx3qHLebN728Q0HTGhzAHKa+Pevb18Jt+4TzfN/cysUmQga
+	 PmKCpx/pbLFS6otetDC5lXmNXxyL1rPzQYllijTKOoD9G62EjPF3ufChhKLixZiGk90wl
+	 Hpkebu9g3VXgEW+ghR/yWx0hb6DzBbzpw91nawfjkAz7ehh6DgH53l9St1qmz9GESxCt0
+	 0KLvO84mHb+Ov1JMDV3m7c784v3CKW01/f3WG5lfVk/Mw0YEpVQ+l0yA3vK8ESQiDVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045845;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=MnqDT4j1U6J6pZTIJVHaUcn1MzMZ3/3X4iTSvrDovV8=;
-	b=n0iuZ9Po4tJXfSKVYfTH0EuVMz53JcrE8XB1MZt/a6NGyEdzfssGnVX6AvBhe2ZDRXZ8
-	 jFxHe0TamQ+9bNSVkseR23VTGr8AvXOh53RCcvoTgluhbNWRy0p1oTaSiWoTiZMxC3MPl
-	 CFYERsCU9/bcBXe+yAP4ll5bEbed1yjw+gaEHa1kGMB7AkPegQDm8YF6NadzuQy7/xrSr
-	 1C+UEDlkxicvYeGwSuLfdE+l7HiOVtCjQS9brjwRaHnlEXP/b0JdyVLknoAVhdqap0CJx
-	 WmtCQE30nlUomaYHGUHU2lSMiWmg2169GJjIgui+yO6fX7qG5sDjh1YZRDQsXeochaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045871;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=7bWVOsEJF04FDT4Y2fnMhHLQ3pUdip+0a9D5lTUOwZ4=;
+	b=gTL02UtvNqmJBfAnepjc7CkJ2oNaCyEHRaumEESWdjFVcHDrbz1vfkNTBtCFrv8YZ9Uz
+	 wJzrSSmehlVY2ZQKHWO3zH+fySmAwMV0kossbAI12/KrD4rBq5ozMjLznXiZ4wkmFR7er
+	 uOjfDPSwuPdDJSxae1b60pZk+HFaSuUP29atQQ2Pvd7nTHrH9rZZV5r844UbxBlKfl1oV
+	 pWlWEqd4PzjMIm9pSYLlGzBnFIMNUc7iOPNoNG3w1oLgNavcRClB2NzkCU9lzEC2flPp3
+	 pUxN3RffzFpA4sue3oNUYjvPundwMPqhZ12KEy1K+xTAf8Y0+7Lj8GNSpwMg6c/UAzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dpQEEqtW;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="NN+/tZfQ";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF87606A327
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:37:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF87606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDC0606A696
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EDC0606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dpQEEqtW
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jdQ6z25g0z9tJw;
-	Mon, 30 Nov 2026 14:37:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796045835;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MnqDT4j1U6J6pZTIJVHaUcn1MzMZ3/3X4iTSvrDovV8=;
-	b=dpQEEqtW9+eCLRcl2WoLg23fUloQ6SK/UiQuDOqVvxu3ANmM0vkpP7/UzUcYrqLLbPt9F+
-	GV3kI/2g0mIj9GL8X8MzD0exWd7GT/Ftn4dbPbJGNAQ5S4hRKf6aUyhYyuKZGcZ5NzKzJI
-	m3FM7X/4/L7eGVvm+htTWUZiHrAkXd2esRV6EX1TRvmQufXKKAHb7Hclg6SnMXqktsO2mX
-	XaBHQZlUeNSZMA5yxC3FBDR8viWIBhz5OhD8fYwUX/Ls3MhkglDiMQWJtLht0TDH2dlgOJ
-	TuFOQ8hZrv8u9MkZ7DkJLWZPrNndEyg3mRbI4lvgnoc7Qx3TpfIE2lrgPsn2nQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-Message-ID: <bf0d2024-1069-4d17-bb41-79caf3002c20@mandelbit.com>
-Date: Mon, 30 Nov 2026 14:37:13 +0100
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=NN+/tZfQ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=7bWVOsEJF04FDT4Y2fnMhHLQ3pUdip+0a9D5lTUOwZ4=; b=NN+/tZfQ2Jtow9tQcNjaxkz1oV
+	YSfU+bQFRDudgskB8YbKfLMzpPPN9esPRTp02rfdvDnGQucLKtLrYd9QSA4aDLuvyUt5TJSyqakCI
+	GhCHppien4qe6VbTEI2r1frKBWV4sxqAa1DX7KiKjfbLX5ufk/jWVMPpo4Lqy2jAD1w0=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xY1Za-002NKJ-39; Mon, 30 Nov 2026 14:37:38 +0100
+Date: Mon, 30 Nov 2026 14:37:38 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	kernel@collabora.com, netdev@vger.kernel.org
+Subject: Re: [PATCH net 10/14] net: phy: as21xxx: Fix LED hw control set for
+ unsupported rules
+Message-ID: <ba82c8aa-03d4-4e44-a0ee-93e71bb01685@lunn.ch>
+References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
+ <20261130-as21xxx-fixes-v1-10-1bd2eae6ccbc@collabora.com>
+ <400a6e13-31fc-47ec-af3e-afccdf64655a@lunn.ch>
+ <f827d08a-ea37-4af7-bf77-e389d0b236c7@collabora.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,58 +70,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 1/3] net: qualcomm: rmnet: recheck the
- aggregate after flushing it
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com,
- sean.tranchetti@oss.qualcomm.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, dnlplm@gmail.com, koen.vandeputte@citymesh.com,
- Jeremy.Jean@oss.cyber.gouv.fr
-References: <20261127150827.785753-2-antonio@mandelbit.com>
- <179588035206.3135.9208603226356983404@kernel.org>
-Content-Language: en-US
-From: Antonio Quartulli <antonio@mandelbit.com>
-Organization: Mandelbit SRL
-In-Reply-To: <179588035206.3135.9208603226356983404@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jdQ6z25g0z9tJw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f827d08a-ea37-4af7-bf77-e389d0b236c7@collabora.com>
 
-Hi,
-
-On 28/11/2026 16:39, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+On Mon, Nov 30, 2026 at 01:29:45PM +0200, Cristian Ciocaltea wrote:
+> On 11/30/26 5:01 AM, Andrew Lunn wrote:
+> >> +	if (i == ARRAY_SIZE(as21xxx_led_supported_pattern))
+> >> +		return -EOPNOTSUPP;
+> >> +
+> >>  	return phy_modify_mmd(phydev, MDIO_MMD_VEND1,
+> >>  			      VEND1_LED_REG(index),
+> >>  			      VEND1_LED_REG_A_EVENT,
+> > 
+> > This works, but maybe:
+> > 
+> > 	for (i = 0; i < ARRAY_SIZE(as21xxx_led_supported_pattern); i++)
+> > 		if (rules == as21xxx_led_supported_pattern[i].pattern) {
+> > 			val = as21xxx_led_supported_pattern[i].val;
+> > 			return phy_modify_mmd(phydev, MDIO_MMD_VEND1,
+> > 			       		      VEND1_LED_REG(index),
+> > 					      VEND1_LED_REG_A_EVENT,
+> > 					      FIELD_PREP(VEND1_LED_REG_A_EVENT,
+> > 					                 val));
+> > 
+> > 		}
+> > 
+> > 	return -EOPNOTSUPP
+> > }
 > 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 0
+> On upcoming Gen2 PHY the LEDs are meant to be driven by the firmware via IPC
+> rather than by writing the vendor LED registers directly.
+
+Why would a vendor implement an IPC, when MDIO is already an IPC?
+
+It seems to me the quality of design of PHYs has gone down in recent
+years.
+
+Anyway...
+
+> 	info = aeon_led_find_pattern(phydev, rules);
+> 	if (!info)
+> 		return -EOPNOTSUPP;
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In rmnet_map_tx_aggregate()
->    (drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c), the retry path…
-> - [Medium] In rmnet_map_tx_aggregate()
->    (drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c), the flush-and-…
-> 
+> 	return data->led_ops->set_event(phydev, index, info->val);
 
-Yeah, although minor, both are valid..
-Will spin v3.
+This is fine. I just did not like the:
 
-Regards,
+	if (i == ARRAY_SIZE(as21xxx_led_supported_pattern))
 
-pw-bot: cr
+but that seems to be going away.
 
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
-
--- 
-Antonio Quartulli
-
-CEO and Co-Founder
-Mandelbit Srl
-https://www.mandelbit.com
-
+    Andrew
