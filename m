@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057141;
-	b=V9IhOwIT3gOH4w4ZXiLon1qCIOJxM6wUm6jOUFt9vQI1twekBFQZZSAFdCXA1HAH0TR9
-	 pT6BgyVrilXpOV1dWbChriRd1MJtlg1nZ5nKKEHbERz5XCyd+jRCwIAEJFDeaxs0Lq8Yk
-	 pUXDmuOFr+PcXA12TQR8I1KGTg9lIkRD+Uod51PMtN5oa7q4y/fjNfk9mZKy5W+56Looz
-	 99He+0ztVVeWo5E31Ia4s8+QOiRsNT1AK8jMFOWa6QVjLKrlbqBb4YoL92Jp+TR3pghX1
-	 vFKkx9Cy03h1e2n63ehXI3oseP/TkbvZ9j95+bhcWLItKIkyz9yTfoLEFCk2BgUVuuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057141;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Nlz6JEd8UANVoIyFSsWeCgHBam3Zy/rhcfsZ5Zs2l8k=;
-	b=tc/GSb8EfqIlGAc1Xmt6+CuQOHSNVRJ924ejWQxzXFbOXKpYyyx7O/V3Qphuk3RLorae
-	 DyULtUOOLpk0j6a25bsF5L/DprQlUTErn7RSJhoPS6bkOEXdjWTLQZwDNoAJeT1nsgBA3
-	 VcReJk88uJ/PFq4A8LmnCLnGZ4gMleXoLSDci+krlsM5NSUMSPyCGg8Rr4kCKYM1p6mPA
-	 l1pvfkjP4uZg2Qmepq4wexLRwYP14pVpcsezTVQCk1qUWKr65NQI5DvBJzNNVLXDa4rGK
-	 q+G5Ch8bG+BPNKG7WRxVdfjlv2sAA2n08/JUSwTGjWIoPfm56mDSO86YEfMfxaFQj6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zs8h3IM7;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796057172;
+	b=qzQj+LcSBCSKunc6YnhsIvV6RjI56Sm3V1LUYJUtFAGRMubKj5HJcHDoJhIUfdX0PHvZ
+	 CCq3kMz/r0zLuEw/UvEjJYzBHI6xUKYhVqjTP5RaTk6gedZdgiqyq2hcsSYTTVW1dHezb
+	 PwZKtmG+Iyb+xplzkpld25m8lZ6IGCClVtLs+KbSmf0d9cU7UvOw3PjjZRNYTj6RQ+9my
+	 ZeXbt66mkQRIFAkL/RtVBTPqGWn5oUwItpW5PxbXZ1Hhohv44kOT/9lEVoL+xC8+z8mIt
+	 2WH36dKha8bbEzqMk/L8AQ44OMF8yDegiUrVjQ5sidsSpOYzWCSwpnAOjA1gWHsktnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057172;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pPul9OaUIHjOX+4jiZfI+svYOTws9cWRfBm6nmmKftw=;
+	b=jLK/NNjcg1E/nYHK9KLYgHGKAHPa/6kTPDnDLXuKLlw9cf6v9vxqyW1zW1O8yHFtwvtz
+	 n7q+YTm+PK+b4r7x4onJIFXlXaYXDfbB30cB7EldnooOan3lAtc7QzHg9M2JSHJahEIC/
+	 JmsEFT+KOVS0To9i5fzdpdZGkXHUekEFe/asxVUAHecPe0C8Mx/+5MH+0ZBT2bo320S6l
+	 ptHBDrJ6ZzwedZ7vWDW13LGBpszWJbZp5t6mV30WtIGujYCGZOUVsk1mPoFY8j6EnOzyR
+	 OSjZdtfHJE3dh9nUQVoBjspsEXDuvuY0etqCFQh81QqGL8nihRIx+Q0B7u9Key0OJSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C9huUa5e;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.50
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011050.outbound.protection.outlook.com [52.101.62.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507B8606A684
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:45:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 507B8606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E4B606A32C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85E4B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zs8h3IM7
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f020d0169eso52844155ad.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:45:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796057140; x=1796661940; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nlz6JEd8UANVoIyFSsWeCgHBam3Zy/rhcfsZ5Zs2l8k=;
-        b=zs8h3IM7vDSwVZs2ayCSR039/SeZ0prFj/kqEWQ8y8Tw3eXy3RqKvB8ruZcEewuQwd
-         EqXMW2H6p7HjodzTrPDtSK8/jpdhpblkBEyRL628fCfOmxx+IWFObnQcDMKBLp/hqTy9
-         KEhIz+V29kPy6xKbI9n58B5QkQTFe4KiaPFs/vkUk8lS70ykb5hjTeJwt/qC53JCxPee
-         ZllhKKnM6R9Kb13ZZbJTLfxjCzUHkI96pdZG0fc4cfH0n0rVLC16rRKxMqFQzbIEac0D
-         Ab/XTtdjZ9yesK5Dld2OcQRgxpbQViXzUTDXgFcu4wLKPv3HopVS5IiGdpodki72+4jw
-         pdXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057140; x=1796661940;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Nlz6JEd8UANVoIyFSsWeCgHBam3Zy/rhcfsZ5Zs2l8k=;
-        b=brANT9dbOOlJBuE069/O69QvT7y92t6WkNkpmGkkhPYJipT6ikoz5r5Rj4K+r/HnPT
-         hI6Y7HC8lLl0rDzTRLR8cjVHn+Bv9oZ5iNNg4Gggx2J5iWBpdnvmRVotV4Ccd0vfyXVc
-         AXa1sA1Tm4KEJsjenjlJ8tiNlRtLPtdo9laRhGnIgJUq7CV+jtj+FgGpJAjT5TnfAcjD
-         AvuaXUj6a7gt+dL6z/+HoiaKJiDP6566CfZu+jFSUcMJlCy1iwLvACZAzhOzv6qjPpyh
-         KGEOrXfgX1h2ZAMVJz7YZVsPqIyqDDiE8tkkQDjy0relhI53fSKRB6mamZqlO+oPTkxf
-         4kyw==
-X-Gm-Message-State: APuU4Z/9ZWwuzqFuC9SoX0EdghmpR4De6MKniI86PHPpuTxQQpBvUvQA
-	rWQkNtuOESZVoqViJ108G2ix5xeVaOVGqxEzN7vCzH1XjDi2L+5r3uN+N9rn5dyQ
-X-Gm-Gg: AZFdTZd9jPV+GFCWxCGTFBXb0NmmwPW3HsEdmFkuhIuG5noUNvnttomxqRt2ZDiienF
-	dlnlet5qrSnhB5KmvVefrrdDnJkqHIGY0U1zSTw1cyas2y9UiS0haMLB7d9Sfyl55mVgINiosuH
-	ZNy33dDHDjM3hEXfWqlkD6fZv7/mpfBYW93BIoQk3fxSFRRZLP2jYWP456ghgT/NBBhPn2jsckC
-	7o9W3DU+z154k8WYzDQ2RduEk3h27h0yp3b22RCfm1/kqIweDcfIpf0GncX67Xrc4R3UTsfkd5h
-	r3FU/mA2thxohP4tqDMN1PPGjxTfK/WOIPvBEvEg/zj78N+w4WZrzvkSQ8rlcHXtvPqrc+69URx
-	4FTISfNfq38wHlPKbBhdaRflvlCKT0ma37LncFX93J8L5PajLBEw14r2yI1j1GaSPzkD1HLzWec
-	KBNf7z6ocMOWYpg4dTWBMNch+/we318b9gz91CATA5vKI0YrEEaRQNCosebwxDMrdVLa9v90jV0
-	t6cNppnvi076OPo++/J3YgFhLJBFTSZVKtM29MuUarhQWQzKdVRfFqFchdwquBaprBZr9U4vi5d
-	xmVGNnuP+ahBKnjMEOwP9J+neOIk5Z3UHykM4ouDnJyUKg1+hfm/ECU=
-X-Received: by 2002:a17:90b:4490:b0:3ae:a531:4e73 with SMTP id 98e67ed59e1d1-3b41c7b606cmr34891880a91.7.1796057138313;
-        Mon, 30 Nov 2026 08:45:38 -0800 (PST)
-Received: from d.home.yangfl.dn42 ([2a09:bac1:7680:d30::4d0:13])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d63728sm59751864a91.8.2026.11.30.08.45.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:45:37 -0800 (PST)
-From: David Yang <mmyangfl@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Yang <mmyangfl@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net-next v3] net: dsa: motorcomm: Add limited ACL flow statistics support
-Date: Tue,  1 Dec 2026 00:45:00 +0800
-Message-ID: <20261130164502.1863422-1-mmyangfl@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C9huUa5e
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vZtd+fbESnPuJYOOHWDbOdVlXn7t1WVa8y2tym/FqdqJz7B5I+Gz6uPiT4S84PfLQ0FkXPePO4e+bhselE0vV2cFI+rEvxtN6xFaQq08PebqDcZ44ld3reTi0zHSQ/CgVaBnhiniy1eHyLM31MPq0uNUWUClj2NUxJg8qEKZ/9J21tJpbzhd63SBn0r27yBRHtCSQekabwUohlbTRPEMUhnPts2q4Z9PgTCVFTvGAHuHOlnm+FvnYJ9vZkH/tvK0fkfSGpZ3jKPD2m4Y/hb51vWvsZTMUsVuTmtG4sU7iiNYdgt6DsfdQOsSyrMm49TgRFV/LiSr7h1m4Q8k3TXXIA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pPul9OaUIHjOX+4jiZfI+svYOTws9cWRfBm6nmmKftw=;
+ b=lKR6Jf/up+zkUR5PfbvLkwsJtJyiav/+rPMGwMFM5+FdYuqVydrMgnrowGtjs8EKdvdbqwMBpRD/OZXvtn61XkcsARtxZPdj19BGoOmCga6kXAvEyo4A1R53BN+e6priUK8/hHIOA+rr1zs0KruNsW1NaVoix+P5v7sFUtCRWw53oM72CoZSNveMlxSYKPpe79ESPJrp9puHEfWZd1yxUY8PGOfBC6FYhMyvMDCx6ZpKPt95pb+ulRty100dZzX6GcUPziOhiT3pwN4w6FDxoIQkfEpALJ37hoZLuqjk5bR3H/GpdVPrSSt0KHBb0ulR/hE0fLDCddfL4DKUZ/vNOw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pPul9OaUIHjOX+4jiZfI+svYOTws9cWRfBm6nmmKftw=;
+ b=C9huUa5eYRnJokxkNPic+A+HtAhX59RiZSzHrbtQ3PEd1Rtjd8gdVZBp/Ut9w3WnrUaf0BScJXzK0KetEA1/W8B0gj/QqVO1YIE8ZzcyZP2AKTeIarK4nmvUuP5YPVlD4c50xp+1kz+auwe2UzLhbF8vf4Bj+pZ6KkZz0kKgkSM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DM4PR12MB5389.namprd12.prod.outlook.com (2603:10b6:5:39e::8) by
+ DS7PR12MB8230.namprd12.prod.outlook.com (2603:10b6:8:ed::5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.11; Mon, 30 Nov 2026 16:46:07 +0000
+Received: from DM4PR12MB5389.namprd12.prod.outlook.com
+ ([fe80::1f4e:98f9:2c94:8e4e]) by DM4PR12MB5389.namprd12.prod.outlook.com
+ ([fe80::1f4e:98f9:2c94:8e4e%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 16:46:07 +0000
+Message-ID: <6ecc4d9a-71c1-4a3b-b44b-90dd18bf7e0f@amd.com>
+Date: Mon, 30 Nov 2026 08:46:05 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v6 4/6] ionic: map the FEC type through a helper
+ in ionic_get_fecparam()
+To: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+ Brett Creeley <brett.creeley@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Shannon Nelson <sln@onemain.com>
+Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
+ "Nikhil P. Rao" <nikhil.rao@amd.com>, Eric Joyner <eric.joyner@amd.com>,
+ Breno Leitao <leitao@debian.org>,
+ Arun Kumar Prakash <ArunKumar.Prakash@amd.com>
+References: <20261125-ionic-get-fec-stats-v6-0-1ab49c729c00@amd.com>
+ <20261125-ionic-get-fec-stats-v6-4-1ab49c729c00@amd.com>
+ <6c1ae0e9-f03b-47d6-b8c7-0e4b2ba225f9@linux.dev>
+Content-Language: en-US
+From: "Creeley, Brett" <bcreeley@amd.com>
+In-Reply-To: <6c1ae0e9-f03b-47d6-b8c7-0e4b2ba225f9@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MW4PR04CA0130.namprd04.prod.outlook.com
+ (2603:10b6:303:84::15) To DM4PR12MB5389.namprd12.prod.outlook.com
+ (2603:10b6:5:39e::8)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,385 +104,167 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5389:EE_|DS7PR12MB8230:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2c79e353-8123-42f2-603d-08df4f016e4b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261021135927099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	VTrnJovK4w7JEDy4O0lEw54VzSjUltyP5ybuYIhRMEzseKi4ncGnmHVoioEtQknI9Wak4TNQZz+FyodR29TjSNw5G8vuztwq9no1gzczrdrNvh4M6Pah5gjMY/xFVBmpxLa+pb1R1Gjk+PfQyraepY1UIjhfyz5hNn0JKsv5fCG955vVDTY+qzDIdHMCERe26t0xCZloAD//qogcgNEVglcKuFqn3JV7FEDjhPSCC/nJ9pdUSfmAtQ7IZ67cY2E6i2h5uwb3BlyTNr2YVyphQ0RDuHAE4lUSOnbwKFslrj5jZCrcJ6tpbFKDRFL/2/JRQ9PRhIjNZZ2QP5sKXrdvT8lF3JovVM0mdD4o0l71zj6I/QuFRqP7URpEq0lgctN0pxYOwfycL5Q2qX5FRZStyVlYJbDteHzP/NevOTpiJVyE1iKF5p4TVUuzSxAiw4fexwrK/OBPq9Id+x/uf+Evymu25P+GLm/KkMwEecrmuj8B+4tqnm0fbnfOUR0satKdF7ECKodxwJAWzBJ8QcJ7l1MSJqcaZQbnCQpwkCxMqT2I2ctvMgWeQj0R5AUnOfqD2/6Lt8te8nHFpxt6fj26SEXN2NZ6l+Toj32WVIp5yWypo19VCQltIL8ly4u39SGHT0qMa2ysxtHwR8dXO3qogobso8VZRSUtFFd6uLUrkCE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5389.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021135927099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?QmtZVGFHODlxM2habndwZm55S1B4UXBiaG5IMkYvODlXVWNaWXlBSGJEd0V4?=
+ =?utf-8?B?M2xLT1pNVHdNTVFZNUFiUnhORUZvT0xxYnN5S3g1anJ4eDJKOFZEUXI2QmZ4?=
+ =?utf-8?B?bVMwL1Nnd2dSUGNmcmttT2d3UnV4Ty8xNHNKSFJ0YUx6WEYrMDV6RDVhKzJ6?=
+ =?utf-8?B?NWZnbGdXbW9YVmRuZVZSM3hCb2RzRFpvUTVuT1B1K0hmQzcwUWx3eXI4c2F6?=
+ =?utf-8?B?M2hBZ1NqQU5EeHhKMS9qNWVIU3duYSs4TjE2WmxCclAzR2lKMzlSVmJYMzJz?=
+ =?utf-8?B?SE5VZ0JJTVV0enIvTndhcjI5aFFGQlUvWHZyUW9COWZqMzlnRlljQkNDdU9R?=
+ =?utf-8?B?bGNPaTZ3b21CM1Foa2ZWbUs4Vno0MVN4WTIrTGJGT045d1hPQUw2TzN0VHBQ?=
+ =?utf-8?B?NS9mK1ZveWlXQnl3VVNvcUQ4cFVzNitWVEtYbUNxUGgwT0s5SVU1a3ZrT05m?=
+ =?utf-8?B?NUpaaGE3MUFSakpqYnEyS2kxbjE5RUdWUnhaV3h2T3lrbW5NOGNHUGwweW1y?=
+ =?utf-8?B?OGpEMS81VEZ4a051NmxFZHpzTElkcjQ2UkZscU9QcFh0M1V0aEpEUmd5aWxP?=
+ =?utf-8?B?clNxVlBGT0g5S3ZBdTFHZVBUVm5ZNzBIbUpYRkhMd3ZsNi9oWHAyM1VOcGRk?=
+ =?utf-8?B?UWRJbXE5Nm1CKzJiUVZrS2laSzltbVV6ek1QL3FZSitoakVsSXVZYW52em5E?=
+ =?utf-8?B?L2Jvb1RwdEdVb1NJbkQ0OTlGZWtOdmRieFd2aDdtVHVham9RRlM2WHR6UVlz?=
+ =?utf-8?B?dE5CZHkrWHpMcFYrKzA0ZUhpbzNyZHZ4bE1xRm4vTDByaGY4T2RkdHFnME1h?=
+ =?utf-8?B?bHJPb0R3Yjh2S0ZLMyt6OXFmNURYNVRRNm0vNnByUlRBTlBXdjNtYmFzNjhX?=
+ =?utf-8?B?UXdEMFNZZ3hTa3VMckc4a09zczdYM2U4M2pnTlVBTnU2anA5NzNQeGZiZDJx?=
+ =?utf-8?B?RjBNUy9zRVBod0hiWnBsbE52MmVHMkRwWGVkUEpKTTlWM0tMR0dFMDB6Rjgw?=
+ =?utf-8?B?Mmx5dHR3VU80YjBMYmNCTDI3RzI5aEhjS2hjUHVUK1djZGlZY0p1d1pJL1JD?=
+ =?utf-8?B?UmdVdnlqbjc3ZXdZSkVOSjhMVHZQMU8zVTg1QXlha3k5TXB4dlNoc2dvYmp1?=
+ =?utf-8?B?Y08wUFBSVEdud0JXczl3dUN6QnF3SjcvZGJkalVkUmlId1czZGNVL3JROHV3?=
+ =?utf-8?B?ZEI4NkZGUTVuWE5SWlJqeWI1b3Q1THdBNitBR1JVT1YvenRCVDQ1dkVsamE1?=
+ =?utf-8?B?a1laNmw1eHZWaUIxZThqZ0gvS0JJOUdjRDZwTThuRVgramRYUGhtais4Yyts?=
+ =?utf-8?B?b1ZLc2N1cCsxOHJPNHU1QUNZTDlhRkkreHA5VkhXMEV6RExKNlFqemdPUW5a?=
+ =?utf-8?B?N0I5SnZxMlEyRld1eTlkR2NRZWRRMTlVSXh1dVZ3V3daa2ZVYWFEWFpjdUln?=
+ =?utf-8?B?eTVSdSttVlplZ0Z5bHRudmFhQ09BY3pXZ3M2ditiSWhSdWhYdWVPbTRxeWky?=
+ =?utf-8?B?M0Y3ZytCRmNSdndNczh3em45R2FkOUVUYi90QUVBaWp5RDdkVlBNb2lmYkZ1?=
+ =?utf-8?B?dHVHajB4T2Z3Tmx4eTIzOGc5VFJpWlp3KzV5Z2p6VWFuTEYwWE5iL3VldGlO?=
+ =?utf-8?B?cHZvdnRQUVR5UE01L0JNOUdKN0dBemFlWnRTUjdjK0ttK1N4ellLbVBLTHV0?=
+ =?utf-8?B?aGZ5cU83QzJHaHpqWDlCT0oyNllzdGgyNDRrMlk3ZGFEb1Y5ZUNsOFMyd1hp?=
+ =?utf-8?B?b2J1U1N4ZkNhSkFENkhBa1M4RU1kUWFtKy9UTEJpcFQvTkZvNEthLzNSa2p4?=
+ =?utf-8?B?cE01VkV2OXBQZ0ljWE1LeHYzU0VEV1ArZUVML1NneEhXUWJ3ZnJpbmFpc0Fa?=
+ =?utf-8?B?OUpsOE5sSFk3dXhIK3FJb2FmZEN3NWQrZEJNVVQxRldlZlZNR01nMEVndGFZ?=
+ =?utf-8?B?bVlUcFlETGpWUUJKT3VsUVZER3RSVGhjbUk5YTRuSEhjQkZUZVNvMHhNWWlD?=
+ =?utf-8?B?cGNLclBSME01bWFFdXdMS1FWZGRsMjhrR0dwa3YrdExKSDlQNG9tY3Zibitp?=
+ =?utf-8?B?Zmh6TzdaNUJQUjBDUm9EeFdEN0Vwek00SU9CR1J4S0gwbmt1dTJBTFBHWnRz?=
+ =?utf-8?B?RGxhWi9peENzV1pxS3RMRUNtZzRneVRONGJvNHpzV2tTdjQwU05nL054RC9B?=
+ =?utf-8?B?eE8wb1pHVnN1RDF4WUpPcjJCZDM0bFd6bnVjbzkyMThpTVJkeTVRSTRBd3Vq?=
+ =?utf-8?B?L1FaVVJXOXg0WktYeWRrb1NmT3pKeEw0Z1pud3RkcU9YRDFXVDVUaXZkenUr?=
+ =?utf-8?Q?kv/HU4a4lg9XptOkyw?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2c79e353-8123-42f2-603d-08df4f016e4b
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5389.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:46:07.6196
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9GOpy3R2m4HHc1c2U4FgtlgoTi7hPwkuKCY4HPKpgkWWbNuLguvE2xlbK/zjqA9TwLB2k3rmcHx+JRH8xnk3jA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8230
 
-The hardware supports flow statistics, which might be used to implement
-.cls_flower_stats(). However, the number of flow counters is limited.
-Enable the counter unless disabled by user; reject rules with
-unsatisfiable stats configuration.
 
-Non-skip_sw rules are never refused this way: we cannot stop software
-from installing them, even with an error code; such traffic would never
-have a chance reaching CPU if not captured from the hardware.
 
-The counter supports byte and packet mode, but they are mutually
-exclusive. Choose packet mode here but keep the code for byte mode, in
-case you change your mind or a new API is available later.
+On 11/28/2026 5:26 AM, Vadim Fedorenko wrote:
+> Caution: This message originated from an External Source. Use proper 
+> caution when opening attachments, clicking links, or responding.
+>
+>
+> On 25/11/2026 23:22, Brett Creeley wrote:
+>> From: "Nikhil P. Rao" <nikhil.rao@amd.com>
+>>
+>> ionic_get_fecparam() maps config.fec_type onto the ethtool FEC values
+>> with a switch that assigns both fec->active_fec and fec->fec in each
+>> arm.  A later patch gives the two fields distinct sources, which would
+>> mean duplicating the switch.
+>>
+>> Move the mapping into ionic_fec_type_to_ethtool() and call it once per
+>> field.  Read config.fec_type once, as the switch did, so the two fields
+>> cannot be filled from different values while firmware rewrites
+>> port_info.
+>>
+>> No functional change.
+>>
+>> Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
+>> Signed-off-by: Eric Joyner <eric.joyner@amd.com>
+>> Signed-off-by: Brett Creeley <brett.creeley@amd.com>
+>> ---
+>>   .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 36 
+>> +++++++++++++---------
+>>   1 file changed, 22 insertions(+), 14 deletions(-)
+>>
+>> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c 
+>> b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+>> index e7262a842eda..312cd3e5e404 100644
+>> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+>> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+>> @@ -424,25 +424,33 @@ static int ionic_set_pauseparam(struct 
+>> net_device *netdev,
+>>       return 0;
+>>   }
+>>
+>> -static int ionic_get_fecparam(struct net_device *netdev,
+>> -                           struct ethtool_fecparam *fec)
+>> +static u32 ionic_fec_type_to_ethtool(u8 fec_type)
+>>   {
+>> -     struct ionic_lif *lif = netdev_priv(netdev);
+>> -
+>> -     switch (lif->ionic->idev.port_info->config.fec_type) {
+>> +     switch (fec_type) {
+>>       case IONIC_PORT_FEC_TYPE_NONE:
+>> -             fec->active_fec = ETHTOOL_FEC_OFF;
+>> -             fec->fec = ETHTOOL_FEC_OFF;
+>> -             break;
+>> +             return ETHTOOL_FEC_OFF;
+>>       case IONIC_PORT_FEC_TYPE_RS:
+>> -             fec->active_fec = ETHTOOL_FEC_RS;
+>> -             fec->fec = ETHTOOL_FEC_RS;
+>> -             break;
+>> +             return ETHTOOL_FEC_RS;
+>>       case IONIC_PORT_FEC_TYPE_FC:
+>> -             fec->active_fec = ETHTOOL_FEC_BASER;
+>> -             fec->fec = ETHTOOL_FEC_BASER;
+>> -             break;
+>> +             return ETHTOOL_FEC_BASER;
+>> +     default:
+>> +             return 0;
+>>       }
+>> +}
+>
+> this added helper can also be used in ionic_get_link_ksettings().
+> no need to respin for this change, but just a possible follow-up
 
-Signed-off-by: David Yang <mmyangfl@gmail.com>
----
-v3:
- - reword commit message
- - fix configuration checks
-v2: https://lore.kernel.org/r/20261128031905.1355254-1-mmyangfl@gmail.com
- - do not assign counter for police rules
- - reject explicit delay request
- - update lastused only when the counter changes
-v1: https://lore.kernel.org/r/20261126060127.185631-1-mmyangfl@gmail.com
- drivers/net/dsa/motorcomm/chip.c |   1 +
- drivers/net/dsa/motorcomm/chip.h |   3 +
- drivers/net/dsa/motorcomm/tc.c   | 155 ++++++++++++++++++++++++++++++-
- drivers/net/dsa/motorcomm/tc.h   |  18 +++-
- 4 files changed, 172 insertions(+), 5 deletions(-)
+There are still some Sashiko complaints. If they are valid we will roll 
+this change in as well.
 
-diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-index a21d4bb5e141..1281396941e5 100644
---- a/drivers/net/dsa/motorcomm/chip.c
-+++ b/drivers/net/dsa/motorcomm/chip.c
-@@ -2629,6 +2629,7 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
- 	.port_policer_add	= yt921x_dsa_port_policer_add,
- 	.port_setup_tc		= yt921x_dsa_port_setup_tc,
- 	/* acl */
-+	.cls_flower_stats	= yt921x_dsa_cls_flower_stats,
- 	.cls_flower_del		= yt921x_dsa_cls_flower_del,
- 	.cls_flower_add		= yt921x_dsa_cls_flower_add,
- 	/* hsr */
-diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
-index fc315f1d8f87..fe6cf03a09c8 100644
---- a/drivers/net/dsa/motorcomm/chip.h
-+++ b/drivers/net/dsa/motorcomm/chip.h
-@@ -424,6 +424,8 @@ enum yt921x_fdb_entry_status {
- /* Custom meters only, not including dedicated port meters (11) */
- #define YT921X_METER_NUM	64
- 
-+#define YT921X_FLOWSTAT_NUM	64
-+
- #define YT921X_LAG_NUM		2
- #define YT921X_LAG_PORT_NUM	4
- 
-@@ -527,6 +529,7 @@ struct yt921x_priv {
- 	u16 eee_ports_mask;
- 
- 	DECLARE_BITMAP(meters_map, YT921X_METER_NUM);
-+	DECLARE_BITMAP(flowstats_map, YT921X_FLOWSTAT_NUM);
- 
- 	u8 acl_masks[YT921X_ACL_BLK_NUM];
- 	struct yt921x_acl_blk *acl_blks[YT921X_ACL_BLK_NUM];
-diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
-index e3f057ed580f..84875b311161 100644
---- a/drivers/net/dsa/motorcomm/tc.c
-+++ b/drivers/net/dsa/motorcomm/tc.c
-@@ -565,6 +565,11 @@ struct yt921x_acl_rule_ext {
- 	struct yt921x_acl_rule r;
- 
- 	struct yt921x_marker marker;
-+
-+	/* acquire a counter if possible */
-+	bool stat_applicable:1;
-+	/* HW stats requested */
-+	bool stat_required:1;
- };
- 
- static int
-@@ -1034,6 +1039,7 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 	u32 *action = ruleext->r.action;
- 	bool seen_priority = false;
- 	bool seen_police = false;
-+	bool stat_veto = false;
- 	bool terminal = false;
- 	bool redir = false;
- 	const char *reason;
-@@ -1041,6 +1047,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 	int res;
- 
- 	memset(action, 0, 3 * sizeof(*action));
-+	ruleext->stat_applicable = false;
-+	ruleext->stat_required = false;
-+
- 	flow_action_for_each(i, act, flow_action) {
- 		/* The flow action entry carries no mirred control, so there
- 		 * is no way to tell whether software would continue past a
-@@ -1052,6 +1061,12 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			goto fallback;
- 		}
- 
-+		if (act->hw_stats & FLOW_ACTION_HW_STATS_ANY) {
-+			ruleext->stat_applicable = true;
-+			ruleext->stat_required |= act->hw_stats !=
-+						  FLOW_ACTION_HW_STATS_ANY;
-+		}
-+
- 		switch (act->id) {
- 		case FLOW_ACTION_ACCEPT:
- 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
-@@ -1059,6 +1074,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			terminal = true;
- 			break;
- 		case FLOW_ACTION_DROP:
-+			/* FLOWSTAT only counts passed frames */
-+			stat_veto = true;
-+
- 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
- 				     YT921X_ACL_ACTc_FWD_REDIR;
- 			terminal = true;
-@@ -1117,6 +1135,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			if (res)
- 				return res;
- 
-+			/* Meter may drop the exceeded frames */
-+			stat_veto = true;
-+
- 			action[0] |= YT921X_ACL_ACTa_METER_EN;
- 			break;
- 		}
-@@ -1136,6 +1157,7 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
- 				     YT921X_ACL_ACTc_FWD_TRAP;
- 			terminal = true;
-+			redir = false;
- 			break;
- 		}
- 
-@@ -1143,7 +1165,29 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
- 			break;
- 	}
- 
-+	/* Software counts frames for non-skip_sw rules; a hardware counter
-+	 * would double count those. Do not assign a counter if the frames may
-+	 * flow to CPU.
-+	 */
-+	if (!cls->common.skip_sw && !redir)
-+		stat_veto = true;
-+	if (stat_veto)
-+		ruleext->stat_applicable = false;
-+	/* Do not check on non-skip_sw rules: we can't stop software from
-+	 * installing them.
-+	 */
-+	if (cls->common.skip_sw) {
-+		if (!flow_action_mixed_hw_stats_check(flow_action, extack))
-+			return -EOPNOTSUPP;
-+		if (ruleext->stat_required && !ruleext->stat_applicable) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "HW stats not available for rules that may drop frames");
-+			return -EOPNOTSUPP;
-+		}
-+	}
-+
- 	ruleext->r.sw_assisted = !cls->common.skip_sw;
-+
- 	return 0;
- }
- 
-@@ -1208,6 +1252,9 @@ yt921x_acl_rule_ext_parse_flow(struct yt921x_acl_rule_ext *ruleext, int port,
- 	yt921x_acl_rule_set_ports(&ruleext->r, ord, BIT(port));
- 	ruleext->r.tag = cls->cookie;
- 	ruleext->r.type = TC_SETUP_CLSFLOWER;
-+	/* Align with sja1105 */
-+	ruleext->r.stat_pkt_mode = true;
-+	ruleext->r.laststat = 0;
- 	return 0;
- }
- 
-@@ -1281,6 +1328,45 @@ yt921x_acl_reserve(struct yt921x_priv *priv, unsigned int entscnt,
- 	return UINT_MAX;
- }
- 
-+static int
-+yt921x_acl_stat(struct yt921x_priv *priv, enum tc_setup_type type,
-+		unsigned long tag, u16 ports_mask, struct flow_stats *stats)
-+{
-+	struct yt921x_acl_rule *aclrule;
-+	const struct yt921x_acl_blk *aclblk;
-+	unsigned int statid;
-+	unsigned int binid;
-+	unsigned int blkid;
-+	unsigned int entid;
-+	u64 diff;
-+	u64 stat;
-+	int res;
-+
-+	entid = yt921x_acl_find(priv, type, tag, ports_mask);
-+	if (entid == UINT_MAX)
-+		return -ENOENT;
-+
-+	blkid = entid / YT921X_ACL_ENT_PER_BLK;
-+	binid = entid % YT921X_ACL_ENT_PER_BLK;
-+	aclblk = priv->acl_blks[blkid];
-+	aclrule = aclblk->rules[binid];
-+
-+	if (!(aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN))
-+		return -EOPNOTSUPP;
-+
-+	statid = FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M, aclrule->action[0]);
-+	res = yt921x_counter_read(priv, YT921X_FLOWSTATn_STAT(statid), &stat);
-+	if (res)
-+		return res;
-+
-+	diff = stat - aclrule->laststat;
-+	aclrule->laststat = stat;
-+	flow_stats_update(stats, aclrule->stat_pkt_mode ? 0 : diff,
-+			  !aclrule->stat_pkt_mode ? 0 : diff, 0,
-+			  diff ? jiffies : 0, FLOW_ACTION_HW_STATS_IMMEDIATE);
-+	return 0;
-+}
-+
- static int
- yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
- {
-@@ -1413,9 +1499,13 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
- 	}
- 
- 	if (aclrule->action[0] & YT921X_ACL_ACTa_METER_EN)
--		clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
--				    aclrule->action[0]),
--			  priv->meters_map);
-+		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
-+				      aclrule->action[0]),
-+			    priv->meters_map);
-+	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN)
-+		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
-+				      aclrule->action[0]),
-+			    priv->flowstats_map);
- 	priv->acl_masks[blkid] &= ~aclrule->mask;
- 	kvfree(aclrule);
- 	if (!priv->acl_masks[blkid]) {
-@@ -1435,6 +1525,7 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 	struct yt921x_acl_blk *aclblk;
- 	bool use_trap = false;
- 	unsigned int meterid;
-+	unsigned int statid;
- 	unsigned int binid;
- 	unsigned int blkid;
- 	unsigned int entid;
-@@ -1467,6 +1558,42 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 		}
- 	}
- 
-+	if (!ruleext->stat_applicable) {
-+		statid = YT921X_FLOWSTAT_NUM;
-+	} else {
-+		statid = find_first_zero_bit(priv->flowstats_map,
-+					     YT921X_FLOWSTAT_NUM);
-+		if (statid < YT921X_FLOWSTAT_NUM) {
-+			u32 zeros[2] = {};
-+
-+			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
-+			       YT921X_FLOWSTAT_CTRL_EN;
-+			if (ruleext->r.stat_pkt_mode)
-+				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
-+			res = yt921x_reg_write(priv,
-+					       YT921X_FLOWSTATn_CTRL(statid),
-+					       ctrl);
-+			if (res)
-+				return res;
-+
-+			res = yt921x_reg64_write(priv,
-+						 YT921X_FLOWSTATn_STAT(statid),
-+						 zeros);
-+			if (res)
-+				return res;
-+		} else if (ruleext->stat_required) {
-+			if (!ruleext->r.sw_assisted) {
-+				NL_SET_ERR_MSG_MOD(extack,
-+						   "No more flowstats, but HW stats requested");
-+				return -EOPNOTSUPP;
-+			}
-+			use_trap = true;
-+		} else {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "No more flowstats, HW stats disabled");
-+		}
-+	}
-+
- 	/* Prepare acl block ctrlblk */
- 	blkid = entid / YT921X_ACL_ENT_PER_BLK;
- 	binid = entid % YT921X_ACL_ENT_PER_BLK;
-@@ -1507,6 +1634,9 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 		aclrule->action[0] |= YT921X_ACL_ACTa_METER_ID(meterid);
- 	else
- 		aclrule->action[0] &= ~YT921X_ACL_ACTa_METER_EN;
-+	if (statid < YT921X_FLOWSTAT_NUM)
-+		aclrule->action[0] |= YT921X_ACL_ACTa_FLOWSTAT_EN |
-+				      YT921X_ACL_ACTa_FLOWSTAT_ID(statid);
- 
- 	/* Activate ACL if needed */
- 	ctrl = 0;
-@@ -1535,7 +1665,9 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 		priv->ports[o].acl_cnt++;
- 
- 	if (meterid < YT921X_METER_NUM)
--		set_bit(meterid, priv->meters_map);
-+		__set_bit(meterid, priv->meters_map);
-+	if (statid < YT921X_FLOWSTAT_NUM)
-+		__set_bit(statid, priv->flowstats_map);
- 	priv->acl_masks[blkid] |= aclrule->mask;
- 	return 0;
- 
-@@ -1548,6 +1680,21 @@ yt921x_acl_add(struct yt921x_priv *priv,
- 	return res;
- }
- 
-+int
-+yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
-+			    struct flow_cls_offload *cls, bool ingress)
-+{
-+	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-+	int res;
-+
-+	mutex_lock(&priv->reg_lock);
-+	res = yt921x_acl_stat(priv, TC_SETUP_CLSFLOWER, cls->cookie,
-+			      BIT(port), &cls->stats);
-+	mutex_unlock(&priv->reg_lock);
-+
-+	return res;
-+}
-+
- int
- yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
- 			  struct flow_cls_offload *cls, bool ingress)
-diff --git a/drivers/net/dsa/motorcomm/tc.h b/drivers/net/dsa/motorcomm/tc.h
-index cc53f148d690..9e50285d66f6 100644
---- a/drivers/net/dsa/motorcomm/tc.h
-+++ b/drivers/net/dsa/motorcomm/tc.h
-@@ -299,6 +299,16 @@ enum yt921x_udf_type {
- #define  YT921X_METER_CTRLa_EIR_M		GENMASK(17, 0)
- #define   YT921X_METER_CTRLa_EIR(x)			FIELD_PREP(YT921X_METER_CTRLa_EIR_M, (x))
- #define YT921X_METERn_STAT(x)		(0x221000 + 8 * (x))
-+#define YT921X_FLOWSTATn_STAT(x)	(0x221400 + 8 * (x))
-+#define YT921X_FLOWSTATn_CTRL(x)	(0x221c00 + 4 * (x))
-+#define  YT921X_FLOWSTAT_CTRL_EN		BIT(3)
-+#define  YT921X_FLOWSTAT_CTRL_PKT_MODE		BIT(2)	/* 0: byte mode */
-+#define  YT921X_FLOWSTAT_CTRL_TYPE_M		GENMASK(1, 0)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE(x)			FIELD_PREP(YT921X_FLOWSTAT_CTRL_TYPE_M, (x))
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_FLOW		YT921X_FLOWSTAT_CTRL_TYPE(0)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_CPU_CODE		YT921X_FLOWSTAT_CTRL_TYPE(1)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_DROP_CODE		YT921X_FLOWSTAT_CTRL_TYPE(2)
-+#define   YT921X_FLOWSTAT_CTRL_TYPE_PORT		YT921X_FLOWSTAT_CTRL_TYPE(3)
- 
- #define YT921X_MIRROR			0x300300
- #define  YT921X_MIRROR_IGR_PORTS_M		GENMASK(26, 16)
-@@ -349,7 +359,10 @@ struct yt921x_acl_rule {
- 	enum tc_setup_type type;
- 
- 	u32 action[3];
--	bool sw_assisted;
-+	u64 laststat;
-+
-+	bool sw_assisted:1;
-+	bool stat_pkt_mode:1;
- 
- 	u8 mask;
- 	struct yt921x_acl_entry entries[YT921X_ACL_ENT_PER_BLK];
-@@ -368,6 +381,9 @@ int
- yt921x_dsa_port_setup_tc(struct dsa_switch *ds, int port,
- 			 enum tc_setup_type type, void *type_data);
- int
-+yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
-+			    struct flow_cls_offload *cls, bool ingress);
-+int
- yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
- 			  struct flow_cls_offload *cls, bool ingress);
- int
--- 
-2.53.0
+Thanks for the review.
+
+Brett
+>
+>> +
+>> +static int ionic_get_fecparam(struct net_device *netdev,
+>> +                           struct ethtool_fecparam *fec)
+>> +{
+>> +     struct ionic_port_info *port_info;
+>> +     struct ionic_lif *lif;
+>> +     u8 config_fec_type;
+>> +
+>> +     lif = netdev_priv(netdev);
+>> +     port_info = lif->ionic->idev.port_info;
+>> +     config_fec_type = port_info->config.fec_type;
+>> +
+>> +     fec->active_fec = ionic_fec_type_to_ethtool(config_fec_type);
+>> +     fec->fec = ionic_fec_type_to_ethtool(config_fec_type);
+>>
+>>       return 0;
+>>   }
+>>
+>
+> Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+>
 
