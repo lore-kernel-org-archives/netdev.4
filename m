@@ -1,57 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036037;
-	b=1Vwd+rwD3Wr4lTjfejYgE9ghJOjtgn5gsEsDB9F69lnxJy8py3lvOlv7kJ0PsXZ9IrQ5
-	 r3gFnjKGrkd+rWp1wsCWJEJCRRe5P+tzLMRT5hIa/r7RQaHLaSwJWyOfMUHwwcMI56YSb
-	 4UwNR1M9WImoB0EARnvovRz1EydLOWdSU1GCa/dd9qhn8CVyjJSybMZNizsG8CyIt7TJD
-	 JSyzi/Wme6tZYRMdiWnBlveshqplN8GtH0oZveshDQk7a5x7sxgNyWrY27mRN/zAP3+jC
-	 Ybz0cw85xI6iiEAZ9bMuC6vJA6/rDsIYBwXLGntpDeUexK7i0+XtZIrVcSFryc/nSwg==
+	t=1796036167;
+	b=CpZ2fUACjQQ1HLaiPclaJhzi+HFi1z6MpYh9mMgBENYaXGc8+KHAnbPS6x8k0YoIc1yV
+	 /0oMibLpkykAKz0UiZGhqgqiDemXf9TMS+GLbhqmgYIp3i05hHCTRX0Le5AQrTbIPNWbs
+	 bg5QmuCh4yZ0ZcGCfkox4DwDNzvZsPv3kegNA4GOeN02zlgWxc1N0aV22kLlgcmZTx+xC
+	 vPOgU0oSccsPT5fiHYws9sxSHBtNX9GldQ+4pLnzQdBHDyj3MFec1immg1OMOL2OwuRMe
+	 m60Xak0dRhgvdtAHAYUjBDxssc6Jm3oUwed/+cBc20DBfMQNIDrdl3AUsFohifcnu2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036037;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mCDYj8k6E9tUgydDA0wQI0O4NwFItWPSJUHctvptEBI=;
-	b=p8UY618kVnikbl5+e5PbBSmX0Umnh2QJZ64N3xN3wG8y/JtfahCg/oXFL4/s4LmnGWCl
-	 6SCT4bLN7bnR4ojuGk3yRrRnbWMd3QhARJJsnB2LdWHtRiRmIVg38SOug2tahnXEXPbJN
-	 lbzej8Gltda9l6mWLsWIbS5Fn4L9V8acFApSuklMLvtOakpMtCJ9JBFzhQPcJ+2rHae18
-	 hG747CgF3ZyTfH1TY0Ht7Mot4OIC0ml+ASMonwVqdMsd6TZSRjTgTY84MgeuIerezn8Z+
-	 NUSWRzXN1eeJP6/Fi333gwZh+zayE9m7ZL2eC5b5tnCNG/cqlEzATk1YD6ZcKie2Dww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036167;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Hm/jHxmL88X4de+aUYOgGIVs46stDmb5A+xgMDH9s3Y=;
+	b=UoYuUWqsJ/Ynh21BvxG5Kq9In836EsslFiCzHWZp1Z+FJgg2vp5+q5Z0oF+6Gq6HoGks
+	 SRGHepNRJgYvgA9aASgszuOm85aaewqlYWaRK/w5QBALKBDX57eEivACochiAHVHT68G+
+	 b81Uf4fVHWq+c6CXi3hP7KwzKTgmUR9xef9+23MpYW6P7EFhyhr4QUXRZSfGPcKjxf4Ti
+	 9IS7zC5Ewb+9/S4BInUC2vFM02Aw3As6TRLlOUzhMr8Ijp5VvFqVZnijUyvvZKEh3I5YH
+	 tyA5BlUb0QS7pDoMfXbf+nx9yyTdn9flo42MtiHEpWAtDNHnW+7Hi8N8jrFKyZPZyjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="WkL/WXLB";
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DQ94dYc8;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8032606A32F
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8032606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC45E606A33B
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:56:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC45E606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WkL/WXLB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796036035;
-	bh=bybm2GnbWkwBJ6/ogo1g1d0H2gnVWVcIiKJSGtb8AFU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=WkL/WXLBx9NU4jpQRNuO7b4Q8mxdVxFC7ByTsGNLTBg7xyPCJQ/GqIT5u1BcSUv79
-	 QD1MNzptGB4fscCttL3aTmh9d7LVtfYEngzZiskA36RN96BJvKdCvYznPZXH71v2sp
-	 EEbj1BXQYy6l7MG+7757WO/Bl7lbAMNYk2hTp7m5J4O5VlUI3KX63iZxO8zCZMwTrj
-	 hzcw+3jyMoLt0XBUxYyj1srhnn/e/xJgkxXdtT8+IE75CwfEh5ESYRZRaFXcM7iFZS
-	 W6MGuHMCbmnLhEDuqT2jHDnVLHm6IouBKJsFhbyWIzrtjwNbKERzxXgVv4U0nh2bGH
-	 r9+poCUmNkJkQ==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9CB7917E01C2;
-	Mon, 30 Nov 2026 11:53:54 +0100 (CET)
-Message-ID: <585d45e1-4356-41c1-beb9-5678eef1bca8@collabora.com>
-Date: Mon, 30 Nov 2026 12:53:54 +0200
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DQ94dYc8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796036165; x=1827572165;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Hm/jHxmL88X4de+aUYOgGIVs46stDmb5A+xgMDH9s3Y=;
+  b=DQ94dYc8Y6UP3goKRCB0JaNc9IXEIlQVk1d+YupoWhV0i4Tk1dIJvlVs
+   tnruSMezcV5hvwnPnJ0UfPkFgx79PsvTRPq6kU3eNxDD53gzTGqLM4vDr
+   NomzH8U+0TM6uGCjOv7/GWoRbaZvRqve7/gwuIKXGVEHfhwIUtH7tb3eh
+   mMwEwmoKg3LzTDQI7yI7qSY7bFFyMvHkVi8IApZajukKnJT93mLLOIv03
+   vMEuU7qhRBS3Hjfda3A890/cj3rVNl7CI8UCyOACHPUaQ1staI4Gfvb2I
+   PomHRo5nVaxd7ktJElad0q61Z/PZvt6RIBkxLGku4OFHcKB2jE3Z+k0PE
+   w==;
+X-CSE-ConnectionGUID: MoIu2x2VSTq5jZ0aMYEPGQ==
+X-CSE-MsgGUID: UNcQN6E3Twajiujzx6TSUA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4749807"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4749807"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:56:05 -0800
+X-CSE-ConnectionGUID: F0WwjLTcQIqJkljH6xppzw==
+X-CSE-MsgGUID: Cb/LA7k3Q7Cf8HPPAMXN4A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12933490"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 02:56:01 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXz37-00000001aYz-3WUS;
+	Mon, 30 Nov 2026 10:55:57 +0000
+Date: Mon, 30 Nov 2026 18:55:31 +0800
+From: kernel test robot <lkp@intel.com>
+To: Ren Wei <weir@nebusec.ai>, netdev@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+	dsahern@kernel.org, idosch@nvidia.com, u9012063@gmail.com,
+	mvohra@vmware.com, matthias.may@westermo.com, vega@nebusec.ai,
+	sashiko-bot@kernel.org, rakukuip@gmail.com, weir@nebusec.ai
+Subject: Re: [PATCH net 1/1] net: erspan: avoid out-of-bounds reads on short
+ non-IP frames
+Message-ID: <20261130185021.1198OdiG-lkp@intel.com>
+References: <c06f54ca06d68861e2b56ffcd25b2cedac04476a.1795833342.git.rakukuip@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,68 +87,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 06/14] net: phy: as21xxx: Do not write the IPC reply
- to a NULL buffer
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, kernel@collabora.com, netdev@vger.kernel.org
-References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
- <20261130-as21xxx-fixes-v1-6-1bd2eae6ccbc@collabora.com>
- <00a82987-ee86-4625-8edb-6bdcbdc42f73@lunn.ch>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <00a82987-ee86-4625-8edb-6bdcbdc42f73@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c06f54ca06d68861e2b56ffcd25b2cedac04476a.1795833342.git.rakukuip@gmail.com>
 
-On 11/30/26 4:49 AM, Andrew Lunn wrote:
-> On Mon, Nov 30, 2026 at 02:55:13AM +0200, Cristian Ciocaltea wrote:
->> aeon_ipc_send_msg() intends to skip reading the IPC reply when the
->> caller passes no buffer for it, but the check tests the input buffer
->> (data) rather than the output buffer (ret_data).
-> 
-> The comment at the beginning of the function is also wrong:
-> 
-> /* If data is NULL, return 0 or negative error.
->  * If data not NULL, return number of Bytes received from IPC or
->  * a negative error.
->  */
-> static int aeon_ipc_send_msg(struct phy_device *phydev,
-> 			     u16 opcode, u16 *data, unsigned int data_len,
-> 			     u16 *ret_data)
-> {
-> 
-> 
-> Maybe a later patch fixes that? 
+Hi Ren,
 
-Sure, I somehow missed to correct it.
+kernel test robot noticed the following build errors:
 
->> A caller supplying
->> a payload but a NULL ret_data would have the reply written through a
->> NULL pointer.
->>
->> Check ret_data before copying the reply.  While at it, validate the
->> input buffer at function entry, rejecting a NULL data pointer with a
->> non-zero data_len.
-> 
-> I would actually let this explode. The oops makes it clear where the
-> bug is, returning EINVAL will be harder to correct, there is already
-> three of them in this function.
+[auto build test ERROR on net/main]
 
-Ok, I'll drop the 'data_len && !data' check and just keep the '!ret_data' one.
+url:    https://github.com/intel-lab-lkp/linux/commits/Ren-Wei/net-erspan-avoid-out-of-bounds-reads-on-short-non-IP-frames/20261130-132241
+base:   net/main
+patch link:    https://lore.kernel.org/r/c06f54ca06d68861e2b56ffcd25b2cedac04476a.1795833342.git.rakukuip%40gmail.com
+patch subject: [PATCH net 1/1] net: erspan: avoid out-of-bounds reads on short non-IP frames
+config: x86_64-buildonly-randconfig-1005-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130185021.1198OdiG-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130185021.1198OdiG-lkp@intel.com/reproduce)
 
->> Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
->> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-> 
-> This is purely about validation of the passed parameters, that the
-> validation is not strictly correct. As far as i see, nothing in the
-> happy days case is actually broken? So this should go via net-next.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130185021.1198OdiG-lkp@intel.com/
 
-Indeed, let's move this to the next series.
+All errors (new ones prefixed by >>):
 
-Thanks,
-Cristian
+   In file included from net/sched/act_tunnel_key.c:14:
+>> include/net/erspan.h:211:9: error: call to undeclared function 'pskb_inet_may_pull'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+     211 |         return pskb_inet_may_pull(skb);
+         |                ^
+   1 error generated.
+
+
+vim +/pskb_inet_may_pull +211 include/net/erspan.h
+
+   175	
+   176	static inline bool erspan_xmit_prepare(struct sk_buff *skb)
+   177	{
+   178		__be16 type = skb->protocol;
+   179		int maclen = ETH_HLEN;
+   180		int nhlen = 0;
+   181	
+   182		if (!pskb_may_pull(skb, ETH_HLEN))
+   183			return false;
+   184	
+   185		skb_reset_mac_header(skb);
+   186	
+   187		if (eth_type_vlan(type)) {
+   188			skb->mac_len = 0;
+   189			type = __vlan_get_protocol(skb, type, &maclen);
+   190			if (!type)
+   191				return false;
+   192	
+   193			switch (type) {
+   194	#if IS_ENABLED(CONFIG_IPV6)
+   195			case htons(ETH_P_IPV6):
+   196				nhlen = sizeof(struct ipv6hdr);
+   197				break;
+   198	#endif
+   199			case htons(ETH_P_IP):
+   200				nhlen = sizeof(struct iphdr);
+   201				break;
+   202			}
+   203	
+   204			if (!pskb_may_pull(skb, maclen + nhlen))
+   205				return false;
+   206	
+   207			skb_set_network_header(skb, maclen);
+   208			return true;
+   209		}
+   210	
+ > 211		return pskb_inet_may_pull(skb);
+   212	}
+   213	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
