@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796067440;
-	b=H3A+dFarDqLdUd+OZAikgXi/bkhIgPiEb693tREy/lIQHkzhf0eB6Prqmtupq7s1hm02
-	 q3q0WdyG7Jff6l7M5uDVFKKIU1sxaCA35gTNszI1Odjzz1vPkOT4dbo6c072NlnX1S8Yc
-	 U4Oty7rq6vJmuqjqC9YvWFXBcw+XRz3BpSVad7yab/fe8fOXmCvndTwXHls82pMp+Tb7S
-	 75duAXEd373HTCXNKacltJnqyMHnsN6XLndqEkhlRdL/gDSoJrizot7smMGF+0xtd066t
-	 BmDNGS8tdSt0cFuzsegRDWuhc+Np7NwG8lUnK2CBBRARV393K6pHBKuf0StIlHM/BgQ==
+	t=1796067959;
+	b=l+NTa0l/OTFlJIkCPH12KqawcNlAtpkvZTP2Zq8e9pRE1vWsm7kJG/Q+Fl6BsKAzME4/
+	 IajXogQB7uYSBAkyyBnuL4eVQnLl+UvNfvKc3NQ1tqquDTyyTTOu6jSpndIYHg0GhvVdU
+	 GgQ7RBH6VBg3SO7KnFA4cQA6XFPzEl48IzxFoPOj4a60/WcnqouUrqutmLxdSo8u4IzL6
+	 5O4TdNiG+zdUNCVrygBRevX0xGYqmDls5zRpSiGbfVux19O4xg+ICYAW/yU+HmI6FbbJR
+	 c4I05JXAkI3TNdCKBGNpXkGJ6jRdeSH4xAnE7E3T/WvaWZsmiBq649FbEaDYxs4kXzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067959;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=BB21oCrD23SZW/+MTtwDYmeqMpA6g/ea78z2Vo8esrM=;
-	b=skNG//t+F+dta0X7ESekIuD+bPFEm2tW8TuOaUNQyuJmU5aRChthKJeAcC8+Tm9dTTq1
-	 YjOkLYxmMCFYg8I1q8VS7BP5J9jC4ltG8X1qCh68e5yh3iF9+/ZSPt9gqlLuEdqrmF+jU
-	 IVKszDZ527N89DVSOdirXyGUS3sn7LEa0A9HwcoYgXy7lGdm47xePjCRncUhrnxE7K2Yp
-	 PoxlWFgc8TtZg0R9TG2JA2m/sfYSw5+HaPM0DYdFrGWOFv2aZUNpWB0X3r7lkjzEUC0vq
-	 IWOIx971118A3a5NqMxA1Diwt34A4evrxmd/8zzXBllTZ+h3Y5SeDRVtBjMyM1sEZBg==
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9jhmei3ttSLOMdtjQZoc5BCerL3EA3EyJqveU7gVCUo=;
+	b=OBUBhLQ4ngJCkLHQ9bx2AR89OCihDsxBwE1BBtNS0QLIJt0q1bu/LtrHqXPM4PbRr/Km
+	 JJe1jV1p8TI8PHDwnCoKKkQsWrsTdLtaC3mLBmUDBIn7XDQxRwN+ftHcHS8FHHJRneAyq
+	 fI8X7JX3GcwhlFoteFOA11PDmyEWsQa4cZiU9eWNCMSddhXwWXFsBOM04riOyDEY8o3Yx
+	 iQ/k+qS/GB9UqWMw4dNt9u7feSyCrafCNO3HSfLoyIZb3bgZCVC72qUT2XSFg4RWr9IB/
+	 khwMW6B/khJ42X3fAlHBicDfh8E5VG11C0EXgbm5feq1lgiL9ucJSx2FjaIj8nhbWHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=s+eK+AJQ;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bp7gqd4a;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCA2606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:37:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCA2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD565606A327
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD565606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=s+eK+AJQ
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so968557a91.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:37:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bp7gqd4a
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38190551625so20568904eec.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:45:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796067439; x=1796672239; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796067958; x=1796672758; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BB21oCrD23SZW/+MTtwDYmeqMpA6g/ea78z2Vo8esrM=;
-        b=s+eK+AJQx6uJRR6oZptG6lHKa96mx4GHL92pBb9ohfH1XFktPOviYMSdKmX2HElDYu
-         zzYkd3cHbu7o8ozgR1FELqm7auXfMcIz4JiNy+RnDsb3RqPc7zQfEKN+mR3cZTn7PL0D
-         nPm98/zNp+nE99ePGTDrD3uKx7FGne8zFCXIt51gWbxdDXdW2m0BZuxiSRnm7S5JI/os
-         cCiyFBc+GzXfJfFIWtrJaYjRC9YUdOxv+l4nARGbo2zcugDzWt/3v8X2WR/ZiGGJxidP
-         kUUesbuNeVHvwXYJgXwjY60rjrFEvlYez5+tKWaGDLsiN+ngG8nhtPSzO3TwQ+aTNds+
-         ozvA==
+        bh=9jhmei3ttSLOMdtjQZoc5BCerL3EA3EyJqveU7gVCUo=;
+        b=Bp7gqd4aeldjXXpujLn648rFDvV4cqlTsouZ7gcnvAxJx93PFW7yHzQgwd8uUYddzv
+         m6RDVs/SR8alLEEXbRrVHMS/yjUE+2paQGd4SSKdOA10iiTOP6khFypvQsNgf6aku6nP
+         1MSEiEtCy77htPZgvA+WMxKZokAdZcYJ23qh2B2LhZeBL7dKE/OWpwNMhOj/I2dbh+bx
+         4m8cBz/PKKfBmdz7ZHnvwpMyuCOPVXCTxNgu+Z5fYC51RdFCRmip5atS8gvfdCnsFX5V
+         RA7SMzIQsRgtS2WnNbfwG/2mTkUn7RcjVE6wogw6Aw6pI38/ASlzHuVEqCfv+j8qow9K
+         Rcog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796067439; x=1796672239;
+        d=1e100.net; s=20260707; t=1796067958; x=1796672758;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BB21oCrD23SZW/+MTtwDYmeqMpA6g/ea78z2Vo8esrM=;
-        b=fsmqkS8pP21K+qqgTACY+OvF2Z+gcAjiqtYEiHBRVSPb+/c+PE/ZAJUpFdguNNZCOg
-         VfqGkH7Zm+2gEHt5zAjiKWg45Ntj5kowLH+gKhzXtT3JrOr38e1CQpIsVtPBRw0wojq1
-         80ehiVRhp/0IwMmXxpyhinEOAScuB7+14AukOcSc3fwEss4x/3G1x88/LTEP1kM4gCTP
-         r9VOBz34d/XikdlJYfFURUC400nNPp+LkS1bgC0IM3zLiuGg8M6jTdsHmruJwFmKj5n2
-         756hHVKfbJ8hdOGT8OsEcn2tB0pgC/gML/xtPwLu2rkR6CS/+IIlmv9DonhPUqjDWFHe
-         uSmw==
-X-Forwarded-Encrypted: i=1; AL+hErHJcbKc74lwuGOyUvcTIrwlp7d3htI9G9c9JnghGlxvuXUL9HivAkcx+oTHwUM90amjCxt4WXw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Cp7+gsH+3Dr/iicL/oPcIGBIr1tT7cuCg370BadeIaM34SSrs
-	VgeYezGFMHfWnFRwp914CKhLfRGUkhopvxlpccozaZdekNxCjGwCjdzlOOm1syiDJS6ON9CP3H4
-	IG9AlSWbqg88/ZhXZJWUPh+Ye1sUmslJ28DYc
-X-Gm-Gg: AZFdTZdbxhtJS40z312hR5FzdxcqnXh2t4u+IPB0UJ0fpPbkNPQwB3esSqS9zfCcZbC
-	69+aH5yNpfUTPJd4NBy2RgEtle30QyMtQDFzuMHIF0SAJ2q0hn4y94P7G9sQUkHaNCLMvmHpiW8
-	mrBVuQG62ov/Bins1lZjKNwn7qpKflK95mro9kEB9Yo9DxER3C3LGD/opHi6qOXYwuSKUW8HUXk
-	DM0NbJnc35wDCp1gYNfNVGp8MpTQ1STl2CvuzfowPkX8ghOh+OpFwu/2+JRKfo7uH0u/Q25H6CQ
-	h/gIr4QuksMxXG8TZ8Vw0KgrYhlOv4TkL4QpEDb6Q1zviroA8FIxzVEGD3G1D3I0+5pVSF9qPWQ
-	eXot2KmD1+P6PRa+02VlVyqI/j630dzzSlelPIFE=
-X-Received: by 2002:a17:90b:3d92:b0:3b1:2237:3c93 with SMTP id 98e67ed59e1d1-3b41c8de8d7mr30676424a91.18.1796067439117;
-        Mon, 30 Nov 2026 11:37:19 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b535eb5f06sm3500389a91.1.2026.11.30.11.37.18
+        bh=9jhmei3ttSLOMdtjQZoc5BCerL3EA3EyJqveU7gVCUo=;
+        b=HkfIzf9nUC9bB8ehWhWVGjzea0zJo7v8AgJVkTUh0VAmreVYtHszxn8FO6r9MF4TxR
+         Ut5IlJoyUf7kGjuPGgSCZId2oedgmZRCO/piPxceLad5gp8G85INVTfK0qWBxyFlSJAB
+         +b2qP6dEajcJfnAsQdHKaZz+ec97JNXGR/EaCt9mEpatWLeUOB9Z/5omLRhI5TaiDsRU
+         HNS2cBY/d7aMqVr8t+4+fCelvCDx/PO4zf9vxtwqotgyo6uL/4J+1r/jNRzbW2uN1eV7
+         i0DGa5nG6kItaLmLhvcLbQz+E9R2JvLx2t/g5faHEPKUxUh/xYQiaNfd6KfnDy35jOdT
+         N+qw==
+X-Forwarded-Encrypted: i=1; AL+hErHJeZKc1BvEeE6MtygOQ0vyxOBAAhvfEy9Z7hGfQd1xKZrN6M+yDGqpfIo3PVrszIAsDL+s9YU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z92NJwvRtrMebtVEujhVsg29m4gGsDflQlphmHKoDZZdCdWRiSW
+	iSjVVvet0L09fyrJPH8XT4Il9dKvP2J39hLodvvLcnmr7ZJZSx0BkmyB
+X-Gm-Gg: AZFdTZete+IgJh+T+TWNEgQgEsI1u0vgiWJRQGTbGZL83sgsAuvoJZfDZy1cxx2bznt
+	yXiTI+KoMhPRvW4tSKE/vnnEbDDh24lMyktgTPLr+kqzdSmjz32WnOX9Ay1xzRW+N+xXnhhx7ux
+	oTbFX7ALtDnDOtwROe+7cBiRObQl1P192V3Br9ldmgYh4oXQiitxAlqAOWBP2eQfBGJ9//f9obJ
+	0plQ5mzMj3fsOInSd+gEB7EkGNMXvAOpv4hmey+NmYRZnMYEDnxmB94Ukrpw1gzL9iwTRLLvD+a
+	LITQ4RQO19Nd0CkJP9hZndRcsZfkGXUB2sb9fxhGCb0Pyg+APGdNEDUgNY1fEjYIzUmLY2YQWFJ
+	0qHL9Pad1DG/FG5LNiykiShz0ziBERjhwO6dpJFUv+Q22OPxAIntwp/+8+ZGdwYYfkvAGRQU9wJ
+	DHikN739KqBZsFufiUeae5RZdrUHoBvsjERWC4gxIL4IkVvgPZ1m0Dhxr5VsNCc3N8sP4TkyHBV
+	97aa5Sr6At6MfEdLi6yBgE9VbXma7dBwOd9seERhomIlsxxCd27ZGGoejD2FR3d2PNJU2nQ0L7f
+	9azumTBN8um+5iFD9q4lO8kN+ACjtu2ru2tTaaE8gwCpLggzty5TQjRCx6VPpR5HNIM8EX0h1x2
+	Ucd6OeaSQwVQi
+X-Received: by 2002:a05:7301:6e9a:b0:37e:9a3b:76a3 with SMTP id 5a478bee46e88-3856f14b9edmr33481605eec.11.1796067957872;
+        Mon, 30 Nov 2026 11:45:57 -0800 (PST)
+Received: from d20be28ee783.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm118027400eec.5.2026.11.30.11.45.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:37:19 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 432463401E8;
-	Mon, 30 Nov 2026 11:36:48 -0800 (PST)
-From: Tim Menninger <tmenninger@everpuredata.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
+        Mon, 30 Nov 2026 11:45:57 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+To: Xin Long <lucien.xin@gmail.com>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Jun Yang <junvyyang@tencent.com>,
+	linux-sctp@vger.kernel.org,
 	netdev@vger.kernel.org,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Shiva Lingappa <slingappa@everpuredata.com>,
-	Rohit Patil <rpatil@everpuredata.com>
-Subject: [PATCH] RDMA/core: Use the CM source port in IP route lookups
-Date: Mon, 30 Nov 2026 19:36:48 +0000
-Message-ID: <20261130193648.3170657-1-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v5] sctp: fail the association when the INIT-ACK cannot be processed
+Date: Tue,  1 Dec 2026 04:45:52 +0900
+Message-ID: <179606760834.392646.8338794156534192538@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,67 +105,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shiva Lingappa <slingappa@everpuredata.com>
+sctp_sf_do_5_1C_ack() queues SCTP_CMD_PEER_INIT and SCTP_CMD_ASSOC_SHKEY.
+If either fails, sctp_cmd_interpreter() stops there, but the association
+stays: with the peer marked AUTH capable and asoc->shkey still NULL, a
+chunk that the peer wants authenticated, such as the ABORT built by
+close() with SO_LINGER {1, 0}, takes a reference on the NULL key:
 
-addr4_resolve() and addr6_resolve() leave the flow's source port zero.
-With wildcard source addresses and identical routing constraints,
-connections to the same destination therefore select the same ECMP
-nexthop, even when fib_multipath_hash_policy includes L4 ports, leaving
-the other paths idle.
+  BUG: KASAN: null-ptr-deref in sctp_auth_shkey_hold (net/sctp/auth.c:113)
+  Write of size 4 at addr 0000000000000018
+  Call Trace:
+   sctp_auth_shkey_hold (net/sctp/auth.c:113)
+   sctp_control_set_owner_w (net/sctp/sm_make_chunk.c:112)
+   sctp_make_abort_user (net/sctp/sm_make_chunk.c:1016)
+   sctp_close (net/sctp/socket.c:1564)
 
-Populate fl4_sport/fl6_sport from the source sockaddr, which already
-contains the CM-assigned port. This provides per-connection entropy
-with hash policy 1, or policy 3 with the source-port field selected.
-The normal RoCE CM route setup retains the selected interface and
-destination MAC.
+Process the INIT-ACK and set up the association key directly in
+sctp_sf_do_5_1C_ack(), and abort the association with
+sctp_stop_t1_and_abort() if either step fails, as is done when the
+INIT-ACK fails verification. This also aborts when sctp_process_init()
+rejects a peer that is ASCONF capable but not AUTH capable, which used
+to drop the INIT-ACK and leave T1-init to expire. SCTP_CMD_PEER_INIT
+and SCTP_CMD_ASSOC_SHKEY have no other users, so remove them.
 
-This is the CM port-space port, not the RoCEv2 UDP source port, so it
-does not reproduce downstream switch hashing. It also changes matching
-of source-port FIB rules without an ipproto restriction, independently
-of the hash policy. Policies excluding the source port retain the same
-multipath hash.
-
-Tested over IPv4 with an NFSv4.1 flexfiles client (nconnect=16), one
-data server, two-way ECMP over two 400G ConnectX-7 ports, hash policy 1
-and default FIB rules. All 16 connections used one device without the
-change. With the change, connections used both devices on every tested
-mount. elbencho 1 MiB direct-read throughput increased from 46596 to
-92726 MiB/s.
-
-IPv6 address resolution was checked by resolving 64 rdma_cm IDs to one
-destination over a two-way IPv6 ECMP route with hash policy 1. Device
-selection changed from 64/0 IDs before this change to 31/33 after.
-
-Reported-by: Rohit Patil <rpatil@everpuredata.com>
-Signed-off-by: Shiva Lingappa <slingappa@everpuredata.com>
-Co-developed-by: Tim Menninger <tmenninger@everpuredata.com>
-Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+Fixes: 1b1e0bc99474 ("sctp: add refcnt support for sh_key")
+Suggested-by: Xin Long <lucien.xin@gmail.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
 ---
-NOTE: Rohit's report was internal, so no public report URL is available.
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
- drivers/infiniband/core/addr.c | 2 ++
- 1 file changed, 2 insertions(+)
+v5:
+- Post the patch on its own, without a cover letter (Xin).
+- The v4 posting was by mistake a diff on top of v3 and did not apply to
+  net. This is the whole change, rebased on net; the code is what v4
+  meant to be.
+v4: https://lore.kernel.org/netdev/cover.1795572890.git.kyuwoncho18@gmail.com/
+- Free err_chunk and abort with sctp_stop_t1_and_abort() on both
+  failure paths, which also sets sk_err and counts the abort (Xin, and
+  the Sashiko review).
+- Say in the commit message that an INIT-ACK from a peer that is ASCONF
+  capable but not AUTH capable now aborts the association at once too.
+v3: https://lore.kernel.org/netdev/179539544818.3016044.13738712075053349592@gmail.com/
+- Pass the error to SCTP_CMD_INIT_FAILED with SCTP_PERR(), like the
+  other callers; SCTP_U16() made sparse warn about the __be16 value
+  (netdev CI).
+v2: https://lore.kernel.org/netdev/179514851805.604157.8527055700821138420@gmail.com/
+- Process the INIT-ACK in sctp_sf_do_5_1C_ack() as Xin suggested,
+  instead of skipping AUTH in sctp_auth_send_cid(), and remove
+  SCTP_CMD_PEER_INIT and SCTP_CMD_ASSOC_SHKEY.
+v1: https://lore.kernel.org/netdev/179505710266.3511678.14017674052424733262@gmail.com/
 
-diff --git a/drivers/infiniband/core/addr.c b/drivers/infiniband/core/addr.c
-index bdaa3eb83bcc..6b80cc2c84c8 100644
---- a/drivers/infiniband/core/addr.c
-+++ b/drivers/infiniband/core/addr.c
-@@ -382,6 +382,7 @@ static int addr4_resolve(struct sockaddr *src_sock,
- 	memset(&fl4, 0, sizeof(fl4));
- 	fl4.daddr = dst_ip;
- 	fl4.saddr = src_ip;
-+	fl4.fl4_sport = src_in->sin_port;
- 	fl4.flowi4_oif = addr->bound_dev_if;
- 	rt = ip_route_output_key(addr->net, &fl4);
- 	ret = PTR_ERR_OR_ZERO(rt);
-@@ -411,6 +412,7 @@ static int addr6_resolve(struct sockaddr *src_sock,
- 	memset(&fl6, 0, sizeof fl6);
- 	fl6.daddr = dst_in->sin6_addr;
- 	fl6.saddr = src_in->sin6_addr;
-+	fl6.fl6_sport = src_in->sin6_port;
- 	fl6.flowi6_oif = addr->bound_dev_if;
+With the patch, the reproducer from v1 no longer triggers the report.
+Tested on net 76fca30e8d34.
+ include/net/sctp/command.h |  4 ----
+ net/sctp/sm_sideeffect.c   | 40 --------------------------------------
+ net/sctp/sm_statefuns.c    | 19 +++++++++++++++---
+ 3 files changed, 16 insertions(+), 47 deletions(-)
+
+diff --git a/include/net/sctp/command.h b/include/net/sctp/command.h
+index 2058fabffbf6..8596e96c321a 100644
+--- a/include/net/sctp/command.h
++++ b/include/net/sctp/command.h
+@@ -34,7 +34,6 @@ enum sctp_verb {
+ 	SCTP_CMD_GEN_SACK,	/* Send a Selective ACK (maybe).  */
+ 	SCTP_CMD_PROCESS_SACK,	/* Process an inbound SACK.  */
+ 	SCTP_CMD_GEN_INIT_ACK,	/* Generate an INIT ACK chunk.  */
+-	SCTP_CMD_PEER_INIT,	/* Process a INIT from the peer.  */
+ 	SCTP_CMD_GEN_COOKIE_ECHO, /* Generate a COOKIE ECHO chunk. */
+ 	SCTP_CMD_CHUNK_ULP,	/* Send a chunk to the sockets layer.  */
+ 	SCTP_CMD_EVENT_ULP,	/* Send a notification to the sockets layer. */
+@@ -86,7 +85,6 @@ enum sctp_verb {
+ 	SCTP_CMD_ASSOC_CHANGE,	 /* generate and send assoc_change event */
+ 	SCTP_CMD_ADAPTATION_IND, /* generate and send adaptation event */
+ 	SCTP_CMD_PEER_NO_AUTH,   /* generate and send authentication event */
+-	SCTP_CMD_ASSOC_SHKEY,    /* generate the association shared keys */
+ 	SCTP_CMD_T1_RETRAN,	 /* Mark for retransmission after T1 timeout  */
+ 	SCTP_CMD_UPDATE_INITTAG, /* Update peer inittag */
+ 	SCTP_CMD_SEND_MSG,	 /* Send the whole use message */
+@@ -117,7 +115,6 @@ union sctp_arg {
+ 	struct sctp_association *asoc;
+ 	struct sctp_transport *transport;
+ 	struct sctp_bind_addr *bp;
+-	struct sctp_init_chunk *init;
+ 	struct sctp_ulpevent *ulpevent;
+ 	struct sctp_packet *packet;
+ 	struct sctp_sackhdr *sackh;
+@@ -158,7 +155,6 @@ SCTP_ARG_CONSTRUCTOR(CHUNK,	struct sctp_chunk *, chunk)
+ SCTP_ARG_CONSTRUCTOR(ASOC,	struct sctp_association *, asoc)
+ SCTP_ARG_CONSTRUCTOR(TRANSPORT,	struct sctp_transport *, transport)
+ SCTP_ARG_CONSTRUCTOR(BA,	struct sctp_bind_addr *, bp)
+-SCTP_ARG_CONSTRUCTOR(PEER_INIT,	struct sctp_init_chunk *, init)
+ SCTP_ARG_CONSTRUCTOR(ULPEVENT,  struct sctp_ulpevent *, ulpevent)
+ SCTP_ARG_CONSTRUCTOR(PACKET,	struct sctp_packet *, packet)
+ SCTP_ARG_CONSTRUCTOR(SACKH,	struct sctp_sackhdr *, sackh)
+diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
+index 35f540fb15fc..a95bf10b852b 100644
+--- a/net/sctp/sm_sideeffect.c
++++ b/net/sctp/sm_sideeffect.c
+@@ -698,32 +698,6 @@ static void sctp_cmd_assoc_failed(struct sctp_cmd_seq *commands,
+ 	sctp_add_cmd_sf(commands, SCTP_CMD_DELETE_TCB, SCTP_NULL());
+ }
  
- 	dst = ip6_dst_lookup_flow(addr->net, NULL, &fl6, NULL);
+-/* Process an init chunk (may be real INIT/INIT-ACK or an embedded INIT
+- * inside the cookie.  In reality, this is only used for INIT-ACK processing
+- * since all other cases use "temporary" associations and can do all
+- * their work in statefuns directly.
+- */
+-static int sctp_cmd_process_init(struct sctp_cmd_seq *commands,
+-				 struct sctp_association *asoc,
+-				 struct sctp_chunk *chunk,
+-				 struct sctp_init_chunk *peer_init,
+-				 gfp_t gfp)
+-{
+-	int error;
+-
+-	/* We only process the init as a sideeffect in a single
+-	 * case.   This is when we process the INIT-ACK.   If we
+-	 * fail during INIT processing (due to malloc problems),
+-	 * just return the error and stop processing the stack.
+-	 */
+-	if (!sctp_process_init(asoc, chunk, sctp_source(chunk), peer_init, gfp))
+-		error = -ENOMEM;
+-	else
+-		error = 0;
+-
+-	return error;
+-}
+-
+ /* Helper function to break out starting up of heartbeat timers.  */
+ static void sctp_cmd_hb_timers_start(struct sctp_cmd_seq *cmds,
+ 				     struct sctp_association *asoc)
+@@ -1397,16 +1371,6 @@ static int sctp_cmd_interpreter(enum sctp_event_type event_type,
+ 					SCTP_CHUNK(new_obj));
+ 			break;
+ 
+-		case SCTP_CMD_PEER_INIT:
+-			/* Process a unified INIT from the peer.
+-			 * Note: Only used during INIT-ACK processing.  If
+-			 * there is an error just return to the outter
+-			 * layer which will bail.
+-			 */
+-			error = sctp_cmd_process_init(commands, asoc, chunk,
+-						      cmd->obj.init, gfp);
+-			break;
+-
+ 		case SCTP_CMD_GEN_COOKIE_ECHO:
+ 			/* Generate a COOKIE ECHO chunk.  */
+ 			new_obj = sctp_make_cookie_echo(asoc, chunk);
+@@ -1772,10 +1736,6 @@ static int sctp_cmd_interpreter(enum sctp_event_type event_type,
+ 			sctp_cmd_peer_no_auth(commands, asoc);
+ 			break;
+ 
+-		case SCTP_CMD_ASSOC_SHKEY:
+-			error = sctp_auth_asoc_init_active_key(asoc,
+-						GFP_ATOMIC);
+-			break;
+ 		case SCTP_CMD_UPDATE_INITTAG:
+ 			asoc->peer.i.init_tag = cmd->obj.u32;
+ 			break;
+diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+index 6a4205de0aa6..206fa0b6cd4b 100644
+--- a/net/sctp/sm_statefuns.c
++++ b/net/sctp/sm_statefuns.c
+@@ -603,13 +603,26 @@ enum sctp_disposition sctp_sf_do_5_1C_ack(struct net *net,
+ 
+ 	initchunk = (struct sctp_init_chunk *)chunk->chunk_hdr;
+ 
+-	sctp_add_cmd_sf(commands, SCTP_CMD_PEER_INIT,
+-			SCTP_PEER_INIT(initchunk));
++	if (!sctp_process_init((struct sctp_association *)asoc, chunk,
++			       sctp_source(chunk), initchunk, GFP_ATOMIC)) {
++		if (err_chunk)
++			sctp_chunk_free(err_chunk);
++		return sctp_stop_t1_and_abort(net, commands,
++					      SCTP_ERROR_NO_RESOURCE, ENOMEM,
++					      asoc, chunk->transport);
++	}
+ 
+ 	/* SCTP-AUTH: generate the association shared keys so that
+ 	 * we can potentially sign the COOKIE-ECHO.
+ 	 */
+-	sctp_add_cmd_sf(commands, SCTP_CMD_ASSOC_SHKEY, SCTP_NULL());
++	if (sctp_auth_asoc_init_active_key((struct sctp_association *)asoc,
++					   GFP_ATOMIC)) {
++		if (err_chunk)
++			sctp_chunk_free(err_chunk);
++		return sctp_stop_t1_and_abort(net, commands,
++					      SCTP_ERROR_NO_RESOURCE, ENOMEM,
++					      asoc, chunk->transport);
++	}
+ 
+ 	/* Reset init error count upon receipt of INIT-ACK.  */
+ 	sctp_add_cmd_sf(commands, SCTP_CMD_INIT_COUNTER_RESET, SCTP_NULL());
 -- 
-2.53.0
+2.43.0
 
