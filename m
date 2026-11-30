@@ -1,115 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010101;
-	b=qWct7MW3JOfCKwOMvvdyM1R/DHZO+TgQKH1r5BieSqTNM/tuwsOYfbUWPlHrqfn/xrH0
-	 pBhp+aqdiJTjb74VwmIFeUSib0iaU1C7IRbtZ9OAorMoZEiFfmdN3VhjBRoUKrHLg80Ci
-	 ZavcEgewkxhhwF5HvWt4yQErW4drqqQo9GcU7JK6HZfePgIopxsTraLePjrNp+2G3Equ/
-	 Qh4ge8L69dATD7f+KRSN8SMkMAeLaFWPIOnerVNiClm3lIdIJZvbtd8zbnTDZUBNLhr6a
-	 +pgpxL7s13AovfiDRzVCCLJ1M9cuSOc0bCt5N6qE27W3koUs/kEtYsKW50TAurK/t8g==
+	t=1796010205;
+	b=WyTgtW089GjvUjq5z9l51EibOSZUx7U9ikT9UCu6wp3VpTau0KIHJ/oBf6J+xD/T+fxb
+	 0ELltPUX+97oAdgwgf80Z27OIhcHCnxtt6X6B1wJr60wsp2AX6Fnpvlafr4dmYod3ZxWE
+	 a+feCCqGspMc1x3RNlPWeNqLlPRgV1QO+biLkQqJr4+nJNs0RZoWiin6iK/kSb6kyZiL4
+	 QpkLyztjNOX1Y/4hJb9iR4zmmSUd62FSeCYbaI+Zc1SShPb0h6ZirXIU7jsc0bH/6grp8
+	 nt/cJQ/AsxL0t+33/wAAL3u2AmnOjNIvvSvUAE8/6VIkGM72u01nnjpIqjyLMcLFg1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010101;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3r4n60gRSMROGWbfiKBkVJXBbG5pHuH0acZgExZVuLw=;
-	b=fAH8cd3bk+vQDVtShAh9zemoTlIeampZsvbfMdgX3scrxL3Wm/GED+xOxrMLXWt6Z0Rk
-	 1wGXnnzlwKAl06my/k8MJ9Wl9FU9KcmqG5P/ONjQ3v+teO7gWajkPnkVQQUZmwwbawVK9
-	 67HQb6duJMd4gpy/yoXhXVeu6v9ZdKA6fsEsgDPhZxkj5sAnbJ9Lj79SSb7q2/vf1lQxB
-	 IJmVAGH44Kfqft/GeLGj87qIOxm2+WdbXdRdN36yGkRYVD6SqPtfvjuY5IKrxTxLJ5TNB
-	 V58PlblHJVqCybJTOvHn5GE0/ITON+WCLPbNJ/VDE+wjP/6rxa/t3tw8pYttsGdzD6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010205;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=HJ/tCobuq4XHeNFlGyaJweq3xX+kdYxwtX+vXUUwlfI=;
+	b=JNlvFTu7187pAcZPBouSbMQ1ndyygm7h8q8JgiIble6JGQn+i1YvBUteThk6aN5+kpoJ
+	 hXcuLBoOXSuvtbtNZ3EXvwL0tp6461HIbf3RszSMFkY3vG5c8se5YIeF+O3J98dtkeTjo
+	 OZcZrN7Sh4ioTYM6L7NmI7F0Htw3zuyIKO+BmDKPrak2PFEvbbrvdCXIXZKJtPoAiqOxi
+	 c7Uqw7ue79dq/sBAWUCu84x8FGHU9L2Gch8ca8NrGD3RdG19TiNDFRNMSAlvmPDgZUO6b
+	 mfaYtDLpHoWmCr/JPkfDfXdf7aMRE8VWlbiRSliqRWnCKtJgUEXaVf0KZWa9EV9CKaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V5jcudx3;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=2CNoc8TH;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4821606A32E;
-	Mon, 30 Nov 2026 03:41:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4821606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD15606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:43:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD15606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V5jcudx3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796010101; x=1827546101;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8N9Y3NhxxrOxL779w60sumHiDWhsERumRDgJzNUPZTM=;
-  b=V5jcudx3Cr9qoJOa6013fPcuhCbODoyiLFTWzwBgBSG3WKtm8Pjar7qi
-   GVBnP+jdCmoDVS7a6dmTFp+SW/lBw88WByNeWMRTRjtbZZ8STcUSuf3h0
-   rkCMCBFbny+GvUv8/5OVLguEodQAmXivkQw4DY6Ox48A6RNv3oQ8u6lt6
-   9Kb7eB0T8TAjr7uoP5AKkCeM74WJH6L3NQcS1UQsgO5NMX0Gi2tQI+BqQ
-   xOKK90DyHGkaq039lCeaxVtav3x8EX2jN0Ey3zqtapPM7n7yTDS6xInMo
-   hsOXACti2XnUYU9w6tlcQ2LXqirJFH/AjTAKqLteHVW00axz2Xk05c5zw
-   g==;
-X-CSE-ConnectionGUID: 2k/23kY4SQaghh2Yh1ep6Q==
-X-CSE-MsgGUID: H1/K7iizRD6l9z6n0H+98g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4848502"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4848502"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:41:40 -0800
-X-CSE-ConnectionGUID: bxCFG0EoREWZoLU0zj56/Q==
-X-CSE-MsgGUID: T+Mba6TNQbCVKQ99jzVGKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12951127"
-Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
-  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 19:41:31 -0800
-From: Kris Pan <kris.pan@intel.com>
-To: tglx@kernel.org,
-	maz@kernel.org
-Cc: mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	x86@kernel.org,
-	peterz@infradead.org,
-	frederic@kernel.org,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	longman@redhat.com,
-	tj@kernel.org,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	joro@8bytes.org,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	dwmw2@infradead.org,
-	baolu.lu@linux.intel.com,
-	vasant.hegde@amd.com,
-	suravee.suthikulpanit@amd.com,
-	iommu@lists.linux.dev,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	linux-hyperv@vger.kernel.org,
-	bhelgaas@google.com,
-	lpieralisi@kernel.org,
-	linux-pci@vger.kernel.org,
-	steve.wahl@hpe.com,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	radu@rendec.net,
-	linux-kernel@vger.kernel.org,
-	Kris Pan <kris.pan@intel.com>
-Subject: [RFC PATCH 10/10] net: Keep core-managed IRQ affinity automatic
-Date: Mon, 30 Nov 2026 11:37:08 +0800
-Message-ID: <20261130033709.2704805-11-kris.pan@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130033709.2704805-1-kris.pan@intel.com>
-References: <20261130033709.2704805-1-kris.pan@intel.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=2CNoc8TH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=HJ/tCobuq4XHeNFlGyaJweq3xX+kdYxwtX+vXUUwlfI=; b=2CNoc8THYh9kPC/40kegN0uD4B
+	m81GKBeDiiolqLeTmNqcxs0atwb5kvtdsU9ck2NuEWzJgs2M/RC9L/VGtJJgGCAfdrBwWfgEASAwD
+	5esUo/Ld2FcoDhLT+lbdq5WiTUoW3NIVJIphR0hlQSF6bFDDAprCtwLat5XgaY0DbpoE=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xXsIM-002HHg-Ec; Mon, 30 Nov 2026 04:43:14 +0100
+Date: Mon, 30 Nov 2026 04:43:14 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	kernel@collabora.com, netdev@vger.kernel.org
+Subject: Re: [PATCH net 12/14] net: phy: as21xxx: Configure autoneg
+ advertisement via IPC
+Message-ID: <aef4a28a-d59d-45f1-8215-77600288a174@lunn.ch>
+References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
+ <20261130-as21xxx-fixes-v1-12-1bd2eae6ccbc@collabora.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,166 +68,38 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-as21xxx-fixes-v1-12-1bd2eae6ccbc@collabora.com>
 
-napi_restore_config() re-applies the affinity which netdev stored for a
-NAPI instance.  After the genirq provenance change a bare
-irq_set_affinity() is an explicit pin, which would stop runtime IRQ
-isolation from moving a queue off a CPU handed to an isolated
-partition.
+On Mon, Nov 30, 2026 at 02:55:19AM +0200, Cristian Ciocaltea wrote:
+> The PHY does not properly support the Clause 45 auto-negotiation
+> registers that phylib writes from genphy_c45_config_aneg().  As a
+> consequence, restricting the advertisement from userspace does not have
+> the expected outcome on the wire.  For example, setting it to
+> 2500baseT/Full will confuse the peer, as 5000baseT/Full still shows up
+> in the link partner advertised link modes.  Even worse, setting it to
+> 100baseT/Full + 1000baseT/Full will end up with a broken link, because
+> the peer would only see the unrelated 2500baseT/Full + 5000baseT/Full
+> modes.
+> 
+> Since the firmware owns the advertisement and is reachable over IPC,
+> implement the .config_aneg callback and pass the highest advertised
+> speed.
 
-Use irq_set_affinity_auto(), the non-exported helper which records the
-request as automatic placement.  It is core-only on purpose: drivers
-keep using irq_set_affinity_and_hint() or let netdev manage the
-affinity through netif_set_affinity_auto().
+That is not technically correct.
 
-The affinity notifier reports the requested mask, which netdev stores
-as the affinity to restore.  ARFS steering must follow the mask which
-the core asks the chip to program instead: runtime isolation may filter
-the request or relocate it when its last online target is gone.  Feed
-irq_copy_programmed_affinity() into cpu_rmap_update() while runtime
-isolation is active and fall back to the notified mask otherwise.
-Without isolation the programmed target still tracks the request, so
-the upstream behaviour is kept.
+	Supported link modes:   10baseT/Half 10baseT/Full
+	                        100baseT/Half 100baseT/Full
+	                        1000baseT/Full
 
-The effective affinity is deliberately not used here: on chips with
-IRQD_SINGLE_TARGET it describes one CPU, and a reverse map which covers
-several CPUs would collapse to that single entry.  The helper reports
-the mask which the policy asked the chip to program: the right input
-for a multi-CPU map.
+There is free choice of any combination of the supported modes.
+It should be possible to ask it to advertise
 
-Take the snapshot under desc->lock: the helper runs concurrently with
-the reapply path, which may queue a move and update the pending mask.
-While a move is pending the newest request lives there, and the
-descriptor affinity only follows when it completes.  The legacy
-irq_cpu_rmap_add() glue in lib/cpu_rmap.c consumes the same notifier
-for mlx5, sfc and others; it needs the same mask.  A driver which
-registers its own irq_affinity_notify callback replaces that glue and
-is not converted here; bnxt does so for its TPH and aRFS steering and
-would have to take the same snapshot itself.
+	Advertised link modes:  10baseT/Half 1000baseT/Full
 
-Initial queue placement is unaffected: default descriptor setup and
-the driver hint path (irq_set_affinity_and_hint()) already record
-automatic placement.  napi_restore_config() is the only place where
-net/core re-applies a stored automatic affinity with a bare
-irq_set_affinity() call, which is why only that call site changes.
+I find it surprising it is totally broken. 10/100/1G are often in
+vendor registers, so you might need to implement those link modes
+separately to the standard C45 2500, 5000 and 10G.
 
-Signed-off-by: Kris Pan <kris.pan@intel.com>
----
- lib/cpu_rmap.c | 32 +++++++++++++++++++++++++++++++-
- net/core/dev.c | 24 ++++++++++++++++++++++--
- 2 files changed, 53 insertions(+), 3 deletions(-)
-
-diff --git a/lib/cpu_rmap.c b/lib/cpu_rmap.c
-index c86ab6e55d178..f2e9a3ac135f4 100644
---- a/lib/cpu_rmap.c
-+++ b/lib/cpu_rmap.c
-@@ -6,6 +6,7 @@
- 
- #include <linux/cpu_rmap.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
- #include <linux/export.h>
- 
- /*
-@@ -264,11 +265,40 @@ irq_cpu_rmap_notify(struct irq_affinity_notify *notify, const cpumask_t *mask)
- {
- 	struct irq_glue *glue =
- 		container_of(notify, struct irq_glue, notify);
-+	const struct cpumask *prog;
-+	cpumask_var_t prog_mask;
-+	bool allocated;
- 	int rc;
- 
--	rc = cpu_rmap_update(glue->rmap, glue->index, mask);
-+	prog = mask;
-+	allocated = false;
-+	/*
-+	 * Runtime IRQ isolation may program a mask which differs from the
-+	 * requested one.  A reverse map describes the CPUs the chip is
-+	 * asked to use, so take the filtered mask while isolation is
-+	 * active; without it the upstream behaviour of using the notified
-+	 * mask is kept.  Check the static key before allocating the
-+	 * snapshot buffer, so a system which never isolates keeps the
-+	 * allocation out of the notifier path.
-+	 */
-+	if (irq_isolation_active()) {
-+		allocated = alloc_cpumask_var(&prog_mask, GFP_KERNEL);
-+		if (allocated &&
-+		    irq_copy_programmed_affinity(notify->irq, prog_mask))
-+			prog = prog_mask;
-+	}
-+
-+	/*
-+	 * The notifier reports the requested mask.  The reverse map has to
-+	 * use the mask which was programmed instead: runtime IRQ isolation
-+	 * may have filtered the request, or relocated it when the request
-+	 * lost its last online target.
-+	 */
-+	rc = cpu_rmap_update(glue->rmap, glue->index, prog);
- 	if (rc)
- 		pr_warn("irq_cpu_rmap_notify: update failed: %d\n", rc);
-+	if (allocated)
-+		free_cpumask_var(prog_mask);
- }
- 
- /**
-diff --git a/net/core/dev.c b/net/core/dev.c
-index cd0796a1dbfdf..50d41ad09add9 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -88,6 +88,7 @@
- #include <linux/sockios.h>
- #include <linux/errno.h>
- #include <linux/interrupt.h>
-+#include <linux/irq.h>
- #include <linux/if_ether.h>
- #include <linux/netdevice.h>
- #include <linux/etherdevice.h>
-@@ -7593,6 +7594,9 @@ netif_napi_irq_notify(struct irq_affinity_notify *notify,
- 		container_of(notify, struct napi_struct, notify);
- #ifdef CONFIG_RFS_ACCEL
- 	struct cpu_rmap *rmap = napi->dev->rx_cpu_rmap;
-+	const struct cpumask *prog;
-+	cpumask_var_t prog_mask;
-+	bool allocated;
- 	int err;
- #endif
- 
-@@ -7601,7 +7605,23 @@ netif_napi_irq_notify(struct irq_affinity_notify *notify,
- 
- #ifdef CONFIG_RFS_ACCEL
- 	if (napi->dev->rx_cpu_rmap_auto) {
--		err = cpu_rmap_update(rmap, napi->napi_rmap_idx, mask);
-+		/*
-+		 * The notifier reports the requested mask; the reverse map
-+		 * has to describe the CPUs the chip is asked to use, which
-+		 * runtime IRQ isolation may have filtered or relocated.
-+		 */
-+		prog = mask;
-+		allocated = false;
-+		/* See irq_cpu_rmap_notify(). */
-+		if (irq_isolation_active()) {
-+			allocated = alloc_cpumask_var(&prog_mask, GFP_KERNEL);
-+			if (allocated &&
-+			    irq_copy_programmed_affinity(napi->irq, prog_mask))
-+				prog = prog_mask;
-+		}
-+		err = cpu_rmap_update(rmap, napi->napi_rmap_idx, prog);
-+		if (allocated)
-+			free_cpumask_var(prog_mask);
- 		if (err)
- 			netdev_warn(napi->dev, "RMAP update failed (%d)\n",
- 				    err);
-@@ -7752,7 +7772,7 @@ static void napi_restore_config(struct napi_struct *n)
- 
- 	if (n->dev->irq_affinity_auto &&
- 	    test_bit(NAPI_STATE_HAS_NOTIFIER, &n->state))
--		irq_set_affinity(n->irq, &n->config->affinity_mask);
-+		irq_set_affinity_auto(n->irq, &n->config->affinity_mask);
- 
- 	/* a NAPI ID might be stored in the config, if so use it. if not, use
- 	 * napi_hash_add to generate one for us.
--- 
-2.43.0
-
+	Andrew
