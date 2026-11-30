@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060433;
-	b=Kt+zyla1fmuIWOr9BNm9UsF9I28S64824fMjxUNRvjyiYC2EH56SkZK4xiHeGaVwwoMA
-	 9lVT/o/F1lt7BYnI5/DvTT6mH5iEyOf1nj5LtTyoQr1XP/PkbqyQJu3aNfDiN2v0BD9Xi
-	 tKMFC5r84seaBOUzYDJmmR+WJ8Enno3guExeoAA7FTf8pLtnLe5YgiV/tRY1w0NBiUd/C
-	 pb+0ZkdonDgIRqHcXvUEEW2sTy7syinJbJtynnLsO5Dg8E/kkWv8sOdojVIw3U69qAeKk
-	 5ntyiKkUzYuKWGpdUsnMKWbgi2XJp+uzmK8N4yVV+PhFRS6BVCBF6+3Khf0UbVJcNug==
+	t=1796060550;
+	b=gKz1VVswxQ+6uIiCYq0E3VA3xMAvmB4foecKVYItDerXM80/tZsyDv5t/McUQhfnCzh1
+	 mkH5xJWvXR9wX/2/pa1WIIHgsq1oUzrVvGJnw2UEPgzN4ZABLi2Bui4Jf9uk6FUEg21Gy
+	 eS4uoiiFJ8U9FVo210TCHbHUdp786t3+YSAIc/EjquD4EPvVBV0b5wTtWPUs/L+ufV+r4
+	 tIlp2aDIE62E0yDFjYUabg2bKvXmP6cu2IOfQfkCS7wh3XUBOfLZEESGoSuo0/E8TnVTL
+	 3zISU/FTn1dh+BYkEHEo699RXkDkQCUAB7GVRBOkLCD3qdfY77OPJHKNsw4qUqmyFBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060433;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
-	b=vYloQuttsYfWmLBofFiN+zEh+VjTLdP64YQKvCX2HcFaZiZZdNFwj3DrOTIEyK4qbvoY
-	 3J22V49B5cYWZhxnI7yfO985YxW+HuaEfcQ+ocwLjKIT8CBOqZUFjLaiORA08PW0+TsaM
-	 PHMiDX9ay4wh4SCt79RGyr4auJWvZz7+rv0IKaNrTz8Srd8/iqd7ut2A+sUOIXNG3YpNo
-	 3YaOZJtR7eks1Ltq9oorWSehRpEzX+u7sCOM+lFYB9tphM4JzFSM8McEWwgrZkNx3VX0y
-	 ZT/v4Ypn6kkrgT5xf2Riod0nJatwwldCpxm2rf1+bwe26O0e9xmCYKcPWjYfQwJfYlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060550;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5yykWVM2Qg+YUVrJxQ/06E77dSTCuvmbCAq6S4RH8z8=;
+	b=S7yxxsLuUXDSQkprOdnElxLZ+L/cOXMcM6ei2KXopjOKcglEbGfqmfG2tai48ngffAAx
+	 2QpTJMVwPgngLQ9igzMjYJtbkTlZGTZEdfq/FvS8yQ5q7tI1LhJww6Ob89Z9TtGiBvQ3y
+	 B1IfEDOlR5qXPfMiNfvLnp0uiyti57KX2eHh7sWfbrbYD/LFLPHAno7KT8zZ6jVOuS58V
+	 KNUVnzTiJ0vr6o610Ih5ScmbJjLu1amazezcC2tCnBb5ro8+5i8DKexY96eyc5172yeLi
+	 zcOT/l7wAjrueq8pVNdQUEDIfQUG0ou11kW7YbbeeRqwi935k8e59K+gyDIARP6FAKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VBm33rxz;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ihVtm7RP;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47E4606A32A
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47E4606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0701F606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0701F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so105029965e9.3
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:40:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VBm33rxz;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ihVtm7RP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796060549;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yykWVM2Qg+YUVrJxQ/06E77dSTCuvmbCAq6S4RH8z8=;
+	b=VBm33rxztWYNsrBLeUxdCnYbjvrVgSE41EewY87U++XwDIiq6G9aw1C6xNoheWH3hriuko
+	dWMf4WJ9H2a6D5HH6pkWToxhedXb6SsZspdu/j4CguCKBQUh/Gx1GB1pRrGpn2JdC6LqP4
+	QFYN9y68onkNamGAhJ3mR3F7hdbaLRI=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-351-V6Qg-RPYOQmjHS3uNVbRfg-1; Mon, 30 Nov 2026 17:42:27 +0000
+X-MC-Unique: V6Qg-RPYOQmjHS3uNVbRfg-1
+X-Mimecast-MFC-AGG-ID: V6Qg-RPYOQmjHS3uNVbRfg_1796060546
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so6467848f8f.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:42:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796060431; x=1796665231; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
-        b=Syie7fdZs2DAGj0nqhx4DJJTCQzhFkUlHTZuXy8fy6XiDtX3H/J1ETFz2iZHOdWQ14
-         KcVIalbpAUT1w8sWZI5JkHWV7ulUC4oRsjPBuz+ojQTNEl9KI6PsMnh7FlD2E+LiHG+a
-         NqInz3WBUzlsxtctY6+fIlnUOc3PTcQ3p5RgSigbDHIj8Xwls67F+YycGsSK75JaENny
-         TzOO2wA7/6n3ytf5x1k+ZgLXnTrk7ZRmWGn7PxMUwJEWBAGS9nO43cHJhwxOfAOQ1DqY
-         LTIDDa81B2zXc6RHbB5Syud+8zEDHX4u4STS0U/T75OF0aszmANtPjjZzb9EceAP1PTM
-         uXAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060431; x=1796665231;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1796060546; x=1796665346; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
-        b=khIsb9B7jXx++Mj7/LrrSJOtwbdJQkvImZvtt9ElKgypcqV4ICXk81uDl0cNwBGaDN
-         KYC2ZsGio1QdQblGrWl+lptDkq//wVw/Rd0ftbHs3rJLDwUZ0NHQDiRGtkLfjKOIL4D8
-         PooddDniIpkfznWsZGhkeIqzutg39oUdB/mmdd+EggvGv8ETmUetXvFXUmZQGfQcxUi4
-         XOWJeRgM9oFZ2ygrNeNQlaC68a/O+uSvOuTqgSpOMXvP/kflYwHK2spZlIJBJblU3EMb
-         ds1WU2LkignaKhCQ/lZDUrQ5CeRFcRD5/EaFx4TRUTJnFEmf0IiJzZWWCrZ94gjG6rta
-         DMqg==
-X-Forwarded-Encrypted: i=1; AL+hErG4MsqgQ98X88NT3PWOtMnMgrm7PnDWRjpCso9gOE8pjO3Oe3SfNpBajC2uSAiyO4Vex5c4dNg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dspn6BrEc4QvpJgLljMeCpPvmg46Zm8xUKheRqbr60s6dzD/t
-	bQOj740isQlLEwIv48iPPFTdNCxxvR2/Zcr1uouXVcgPm4lg8zpsBaCkJJd48X+Kx/o=
-X-Gm-Gg: AZFdTZfTFNRr6iQGVCypVhuV6wVM+p4REwcB2FfKcGnzTMJ2MwFm8oYs+iCSP0mEAwr
-	fyuYwEcoHkbzjTT+923iUVDPyZHQhsl91A3Rz0lXFRrwc70ynnYiWlSQS5U8cJvDyIsA8NCOa1w
-	t0slY/ZoZTX9YjB7MgPeCxavAVpBak+dO3YcrE4ngWQioCq0yWbK+EfbUohupNHL3ONiwjrEFoz
-	TXA9IWDpcapZ8wTkHYBFf+K/PZMMoy5BaTR+ZeS9dsn8wOE+xfEjg2UBE9hRtkqzd6WCzNonDrZ
-	N5ByHRo2f/Tp5KuvX1aA2QXIzVePzWsDVSJBYRZF98/td6k/tJrYDTbZZUNrCn+7NkO1Rh98IP+
-	q+25SXcvxjajC2OLsFoSakxAw833r1jYtQmCq72Awg1xt/yqzlhlCKMjkuRSMLnOPGoEh9JCSSi
-	QBkYlg4uK3hk2M1VkX53hWY3VvtyiIvNSP7PNnpCju0j9gU1Ftmc78mHiq9UxkBbFGzsCgMxp+3
-	dwNUfGE8/hCiaoCcnv0UQPZATq4TkImyCF4s20QMj3Djz14YuTC7PFP4OaoGtnF+te2jySdVGDv
-	Or7BocB8EmmEk+AFU5I1qWcbgQM4e/y6X1PpIt9jF33o5fwv87K8oiuhZS7waFHIESDyVZFposo
-	00mWKgc7T9ru7AnQp
-X-Received: by 2002:a05:600c:b85:b0:4a1:f720:74cd with SMTP id 5b1f17b1804b1-4bb8892ca5amr686724355e9.24.1796060431046;
-        Mon, 30 Nov 2026 09:40:31 -0800 (PST)
-Received: from localhost (p200300f65f125a08442a8896ffafbf0f.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:442a:8896:ffaf:bf0f])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884b39b6sm879800775e9.12.2026.11.30.09.40.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:40:30 -0800 (PST)
-Date: Mon, 30 Nov 2026 18:40:29 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, 
-	virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com, francesco@valla.it, 
-	gubin@cmss.chinamobile.com, jasowangio@gmail.com, jhubbard@nvidia.com, 
-	karthiproffesional@gmail.com, michael.christie@oracle.com, oss.patchbox@gmail.com, 
-	sashiko-bot@kernel.org, shakeel.butt@linux.dev, shunsheng1218@gmail.com, 
-	stjepan.poljak@gmail.com, syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com, 
-	virtualization@lists.linux.dev, yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com, 
-	zhaoguohan@kylinos.cn
-Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
-Message-ID: <aw20CBoztBUHo2O-@monoceros>
-References: <20261130105008-mutt-send-email-mst@kernel.org>
+        bh=5yykWVM2Qg+YUVrJxQ/06E77dSTCuvmbCAq6S4RH8z8=;
+        b=ihVtm7RP7/SGEt3dQhSy7kRT5kwbqnmGtArz0tcV5mlsB2c66cB4jle+ZD6RoquJiB
+         UwzC4HxqbEUWmuQe8Gsmrkf5ap2F1uxoXMi5yl6TkwPJuk2rJ1tNezHyijqs5yLj8USP
+         zygWt/Ek0IcAjllscWNAh9H6yfHoHLdpHewi5OYV0pzJFm9Y/+9bTUsYTg/eWyVvop/4
+         zpGli+8julPQyr9l5ltZb1TCh8mV2p5qwgQK9DiSh/SqwC7sZot5NxxcF35MX3msu1lc
+         4ej2vcjHdS0QQzlZKhF/yXlwQX2HsDDpn+gaSq/imzzdiAdSg68EIHMxBbnz7H53RJ0b
+         /jaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060546; x=1796665346;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5yykWVM2Qg+YUVrJxQ/06E77dSTCuvmbCAq6S4RH8z8=;
+        b=nFGwnjDs4R9EzkVY7C4abZtSZaylDftLrimpTHuJetbbCDNjpJCLCz86U/T4/ir9xZ
+         34LeQbSIhEpI8xtnw3xvfwNo8w+5xNx5YSWq5J38iR8opF2denckdxJnTfqML1fV4Mlv
+         huvJIVGl3nD/EM8kB2GAD2h5GBLMH8nScfpwoDhwJfoqMlX13okDrPsCqqYa63kouq/5
+         pyJcJx9I7I1YB+1SeVVkAGZ/Eb034mKqbY27AeiXmRkexDJTMgLERGUsOUZVa1qPuxgz
+         UUqIEEXlSY6SPRBeoLXVNL6C78HQt+bPkjOVtz9q5vjvKLlyYa0Reas5ueTJTzR5gxS6
+         MtzQ==
+X-Forwarded-Encrypted: i=1; AL+hErGO8tsxDhjiKCrFzgSJblD8yY5BsjeCpZ0S3bPSzL1N4H+7f/iVQ8UFfAul2DUqFCmU/yS8Rdk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FLhx49GMvPOj8e+J7Ikk5qrdSG3sopysHtMnERdvitN9fcY05
+	sNfAjov9pIQf0BWBl3PaUm8LTeiOUEM2VR7y5bG613aJC0uhFvHrSwt/gSPCRWPVZ44iJGRnTDt
+	gYPoOlHLY+x3ozGWyJj8vV6n813c5NiC0oVBWHySIDS2dcTNt+s+gVAaBZLDHnTjxZA==
+X-Gm-Gg: AZFdTZfNymOyW+nxRE/CZn36NsYHX+tJ6TWSx3N7fZC/z6HdQe3O4C48xAX+dKmP/mP
+	5jyp9jPUnoO9q0tvLPLJjugmyB16/Q1SisvKdnpM2X6++76xeX/LL8TfFOcZHzgMQw4wTy3QcCY
+	ELb7zm1wIL+eer5p/WuYAVmHvBoxTwfQkudNDl8ZTd39qD3/imPK8vKKq80uv5IuV/DJXP7jWmb
+	PrCjnm2Fj6H6g2K6xuTJUoK+KChl8FSlj82PTqpHLi85u+VK5JykTaeoBbxO9GXN/Sjy7O5mgnr
+	ts1Kz/9D0bsWikqDIaZXH3GS1+VUNubD8bMJJ/07zxuGFngC3+pR10jrdntCJzMG1KlNyOSJFZA
+	uBTTIlTJnFQdAL3qsPclgoo2/BrS/ObA6pdgF2tJtR2f7e/Q/rsfYGCtlRMtM5y9/ItrlTAj5ne
+	3gvrzIgMpFmnYtaDyKjV+4BA1FC+GPQp26to8BZhbNnqJ2
+X-Received: by 2002:a05:600c:3b8a:b0:4bb:76d9:f81a with SMTP id 5b1f17b1804b1-4bb88824fc8mr713152755e9.34.1796060545734;
+        Mon, 30 Nov 2026 09:42:25 -0800 (PST)
+X-Received: by 2002:a05:600c:3b8a:b0:4bb:76d9:f81a with SMTP id 5b1f17b1804b1-4bb88824fc8mr713152225e9.34.1796060545264;
+        Mon, 30 Nov 2026 09:42:25 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm935840935e9.2.2026.11.30.09.42.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 09:42:24 -0800 (PST)
+Message-ID: <072fefa5-bc5c-4493-93ba-a17b765cf05e@redhat.com>
+Date: Mon, 30 Nov 2026 18:42:23 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,50 +112,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vh3zhuhpbt7durcn"
-Content-Disposition: inline
-In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] selftests: net: py: close the wait pipe after
+ reaping a command
+To: Jingjing Xu <xujingjing@cmss.chinamobile.com>, netdev@vger.kernel.org
+Cc: linux-kselftest@vger.kernel.org, kuba@kernel.org, edumazet@kernel.org,
+ horms@kernel.org, shuah@kernel.org, sdf@fomichev.me, joe@dama.to
+References: <20261122154827.1272059-1-xujingjing@cmss.chinamobile.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261122154827.1272059-1-xujingjing@cmss.chinamobile.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 11/22/26 16:48, Jingjing Xu wrote:
+> Commands started with ksft_wait keep the parent write end in ksft_term_fd.
+> After communicate() reaps the child, that descriptor is still open, so
+> each completed command leaks a pipe in the Python process.
+> 
+> Close the parent end after successful communication and clear its saved
+> value, before decoding output or reporting a failed child exit status.
+> Leave paths where communication has not completed unchanged.
+> 
+> Run this from tools/testing/selftests/net to repeat the supported pipe
+> handshake. It prints 16 on the original helper and 0 with the fix:
+> 
+>    python3 - <<'PYCODE'
+>    import os
+>    from lib.py import bkg
+>    child = ["python3", "-c",
+>             "import os; os.write(int(os.environ['KSFT_READY_FD']), b'1');"
+>             "os.read(int(os.environ['KSFT_WAIT_FD']), 1)"]
+>    before = len(os.listdir("/proc/self/fd"))
+>    for _ in range(16):
+>        with bkg(child, ksft_wait=3): pass
+>    print(len(os.listdir("/proc/self/fd")) - before)
+>    PYCODE
+> 
+> Found by AI-assisted inspection. Both this reproducer and a C helper
+> using the existing ksft_ready()/ksft_wait() functions confirm the fix.
+> Normal completion, initialization EOF and nonzero child exit each leak
+> 16 descriptors before and none after; ordinary and ready-only controls
+> remain clean. No kernel instrumentation or fault injection was used.
+> No hardware suite was run. Timeout cleanup and a child exiting after
+> readiness but before the parent's notification remain outside this fix.
+> 
+> Fixes: 71477137994f ("selftests: drv-net: add a way to wait for a local process")
+> Signed-off-by: Jingjing Xu <xujingjing@cmss.chinamobile.com>
 
---vh3zhuhpbt7durcn
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
-MIME-Version: 1.0
+Note that this does not deserve the fixes tag: AFAICS selftest outcome
+(fail/pass) does not change, and no system resources are permanently leaked.
 
-Hello,
+This is a minor cleanup, dropping the fixes.
 
-On Mon, Nov 30, 2026 at 10:50:08AM -0500, Michael S. Tsirkin wrote:
-> Sadly, a bunch of issues still left. Working on testing and merging.
-> Notably vduse is still borken, and v3 of a fix just landed in my
-> inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
-> [...]
-> Uwe Kleine-K=F6nig (The Capable Hub) (1):
->       virtio-pci: Drop inclusion of <linux/mod_devicetable.h>
+Also please consider most substantial targets for other works (i.e.
+more reviews and testing are always appreciated).
 
-While I appreciate that my patch goes in, I'd expected it to be merge
-window material and not go in this late in the stabilization phase. So
-if you respin before Linus pulls for further fixes, feel free to drop my
-patch. (But then please schedule it for the next merge window :-)
-
-Best regards
-Uwe
-
---vh3zhuhpbt7durcn
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNtQoACgkQj4D7WH0S
-/k5uTAf9HLjTl73tvN0lzsqLISGnk7gOT/o5x9xJczJE/xJWJRYuRv8kKFnoFugT
-NMypzr6czofUotzCmIQaICxLCmJpErb5/z+9w0QJ4Debrtbjl055YsiiJzxRGgcB
-AdFBboTuGCPI78a8YJp59vi38fwGaXt2DKaGj09H5E04jMjIQl/DbE3mycgehMJt
-zibhxtHgksEFJ55l4jbHhtSgoT3FoNukikJu4qn+uC2vruhv5pUg1AICO7wEzNIq
-y65j9kF+n5qI1o/Nm4sKbxmpl3OYERD5hthM2+tRv42YaqMGLFYY6ty3DVxXHcQQ
-HmdwU2oUM9lEkiN4Sef96k6W01p73A==
-=aFay
------END PGP SIGNATURE-----
-
---vh3zhuhpbt7durcn--
+/P
