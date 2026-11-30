@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018216;
-	b=jqil3qc1ozS3WUYtNDCEPZ8M96atisgR3CAHjgSMPNLDQDU2jfw9mZuvv0eu+CBmJWjK
-	 nWhs4qCcNU/mfMW5KGDToAtHPs0Zw/4VHxiwekTrG0PZBcU7bS2RfbxyNyerht0p+9QvH
-	 5KscG+eHdJbQRXFxGQOudH4qMd5SwzjzN3RbVWlGIlVGQXEAbhPbcOPItcLWyD2WkB1aZ
-	 IANuJWqYXx6roM9/N4D6qHjEBB99wW6gXXQGWy5503VYusPM/RQgirx9LnabJuyLQhV29
-	 KthTyDlyrTI10M194mf2DAhi0pFeLTR5pyDxc/faarbfNNd30nVg0EpAFaGS606Y8kg==
+	t=1796018220;
+	b=kvOA5MBE3kHbdlt9zI4i0yi4Z+KEDiaJwb6rmTYRFKAqDZC3i11UTDCvMFaZOYpQf4B0
+	 mVgOwokl/5z5b8YClRen05yZpSZsM0ONdQSFom0tG3rYuDrbZsgDHAyeLQS0o9fRcYD8e
+	 pmQvsqmfOISqYAIdnQMkD2SoRB8oFWhHhewe1dmSsuVGTd8Q4iASlIwws0hDJ7w8sMHRs
+	 paZDI49fV4TWAAsN6hc5Xdp47LJBSYclZWtf2wvdPNorpDMMcvn76IOphK7oBY3+VWPw4
+	 L8TNjDInlge65+mq4DSyliIw+ywNQkrAa0Hjgq412+3XVCw2On4/pBbpHFUjKVH8TCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018220;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Cvbg7ko4qmdRbCVk1bI6RlmWE33urGtDdR2bVval5Rk=;
-	b=GB8uvWF102/ifW38hYf2tIM32d/v0SbKm88TWlJ8eNUYef/bB9FJ88+jeifT/7WO5pJl
-	 I/dXrNTGwHHeGY+bQVg2+eFmln2MF/U07FEh+PMbVjXaO2BY9FC6tBUMGQCpH+zC1MG0z
-	 bN1Z0LySO5lSjItL84Fke7/EWP0HKWyncUoX4xvotICWpM+xRZJjI3VTA6DV6/zvviOoY
-	 IUZfDPLVE0nTj92Z8FAqRC4SHYBAqYNrRzPiiIJ3J06ZY4rL+CYKLFVSPWeCiXRajvvlN
-	 5+/4UgWu2uPlKIGl6c6SdY8zpXhKXHWCSr+p/nR9b378l3Af3hoAvvhUVeQioNaYpWw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=p3jBaGB/LnoWv0SbOFYL1021eSjb0LqxkKMeHGLWTdE=;
+	b=jMgzqQdJxeVK4KG6K2f9p6TAFXHtX1buY++4QikPKTv+sUvw9SD3O6BDJNnZ3eGxgjmA
+	 yWBSgm5eP2rlftEsEcEJkUYxDpCgev+6Skn1Z9XsdRUX3lHchQJkp6DXOjZRfnbHJ3K0Q
+	 KQK9BNvPs64IPj/2SP5RxAQOg+KY7EQj1VNJqWZpyOMWfztip9R+xG0CQrxrNRQpcRGWH
+	 pDxV+MKbeGvLk6Xx5hHMXg4D3iCR6wWnf9asbGDjviZAJajoDRal4NvhnsnGgJp+n5RkE
+	 PX3Ujyelhqwh2uKKlols9RqxJc284q1IfT9D647SqjYhYUlA8tb1DNygvPEyTdfgvzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBF1gPVY;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5+oSs1y;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8402D606A325
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 05:56:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8402D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6849A606A334
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 05:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6849A606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBF1gPVY
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so89843a91.0
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 21:56:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t5+oSs1y
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f04b676219so53712315ad.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 21:57:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796018216; x=1796623016; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796018219; x=1796623019; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cvbg7ko4qmdRbCVk1bI6RlmWE33urGtDdR2bVval5Rk=;
-        b=aBF1gPVYmZom1OQN7rmTplxHCX9dXZMQKYDo3gFdg0s/9safJZiXk14x0DML6+/R/n
-         cCdX2kYdXFcVPnst0hWBxyJuYMmqbHgPfvM8b6vHel+GUyM/r/tilTCpl3kZRmKsFATN
-         bRm36/TbPSmiwsmm7Ig3dGqaUN0/AH6ioH+f1D80it+/R6LuP/7EtE2WJdzDKp4isvcV
-         aZbaT6kW2LZcqoiHFtTH+YHQ200VGQ0t8Ao5nHIkT+B/mXkwmO9NDi7peDYeIhuxjxBU
-         vb05LyGEDRHzR02UnWNhd7E0YwPZLXzaq3eVkAwVf4MT26NpvnXWAWm6qliW3UVMdZFT
-         Y6jQ==
+        bh=p3jBaGB/LnoWv0SbOFYL1021eSjb0LqxkKMeHGLWTdE=;
+        b=t5+oSs1ynQwok4ZGxMDftpJx7ib1JRkJX/Zrb93bvYk5+1PNklaorgTGknngVcOwx7
+         5n+aFbtvBTghAn0YULZCDkcHVrhh2WUf4h0ACaZwWiXV97A1LQNEhRVuagjTZY4eeJjN
+         AbRgUnSn6fWn2wNYX9b9x+9iBSFqMcJdeJjmrPQW4+8MjTIqrybUuqj0a1FIJZhnbSeS
+         J1o0uIC1IT99worM5akHuhvUlJFb6kYgLvVjlb2G4GJm1eysrwWbXr9cvF3QPV+ijA2i
+         lJuOY3GsI0X+GulICpYCGj02m7Fs9WiTIXPvPurerZRXcpGRuDdcmYUiummMUTiHWcTM
+         zxrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796018216; x=1796623016;
+        d=1e100.net; s=20260707; t=1796018219; x=1796623019;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Cvbg7ko4qmdRbCVk1bI6RlmWE33urGtDdR2bVval5Rk=;
-        b=IvMgBVNA34d7z084MEuO16n794eTQ2d1AZ498xTQO65RVEZfcSNnuAHBWxK53N3aLQ
-         WEGnwqHEiG+9IqWZuvk2H/C/Dzf82K02GkKotGSq65RVuClLXHB3FHQZ9GgxTYQ9GN+K
-         S/nXMnN1MG7HJnnIR+tc9zPlWXSfnpcAMfdkZd7mG2WoGA+Iq84HQ3W4x0JjR0A/+yHY
-         r53SbzzXsMcRg8nkoeu/awLLavJiGhh1knLm8HerNcX8AUpA0FSDaJVQ3Q5knpy8lyFm
-         rhK/1RVklWE2GoMs83yX10AXXLcHihBpwNJpBi7EnwOE2IJBIRZU8dSFXlB3DMNwddZI
-         7IvA==
-X-Forwarded-Encrypted: i=1; AL+hErHB0pAMGdy1OiKhwa+b9F7SCorC6SyX1JOsf4a6XM0RgJ/TSSR8VJi0BEM3Hb9uBtkuS4saAvs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IuYJzD+Z9sJp6E1W0RqN3RZTYdL3j8sBo325U5x0l2dNTtGM6
-	Cu4cwGutcs04NVwldlRz5OjzWqtv1bnM2BEx9agC9CdpDgOe+YQVUL+3TE7Fkw==
-X-Gm-Gg: AZFdTZfgtJqi0/jWKDITLOOhHl/yEBMlVbrVilrCpLIRFqlO02MiinSIbXnkZiLj5ac
-	zK4n6bqcB22BPOE7OYuad7ovwPyVwFERkI/sha4fFSB1RGc5Zu/NrOsGlkzzxN+FDM3BmF+jWDn
-	o7T5RIU4XOQV8WcdM4D0ZkdMjpltDXGxK8Y+8gNFC1fDbLpO8R5y1coJphRlMe2ucHsRSDV/3xp
-	wgn4TlA9wfECVh1iHLjA2SigPSIFWRgeYa9xZDHyRMGm+3AjxaP11L0aXLXMv05dHo3H08fCmsP
-	j+yiPXQls0BBCYhM2MlPGRd7e/4yoy789RC/BMVtFQgGDNzXksQaul/d1i65N1k8MA14bSi8sHs
-	IIjEW6abA4y1TwrbuxDluUSbKzHfYHpy+hPBtBLk/WpapAWRbFeZsVhMb5pC05VJgbNReLwJoNc
-	jaYsgBIYymbY5G9n8tmg2Do4X1Od68V2Ok/yGhjPai3Wq8poYkvs8DLuq5E7tYodPWSy7nv4XIL
-	nlIYe/m6L/099JtQpgiCHcuXhcNK+H069aFCoUiKCs7JbxM53+xPeAuuPTvcc+y7Nm57N6i2A5C
-	m06BcN/VebeDsbUviN0LqyhnczpJgxK4tinWwJptPt/GwtcjaQVv2ItRYg5KT+3UV0CyGw/ADFE
-	pLdsUqze56DSr
-X-Received: by 2002:a17:90b:248e:b0:3b5:35eb:5e85 with SMTP id 98e67ed59e1d1-3b535eb5f39mr7412796a91.2.1796018215672;
-        Sun, 29 Nov 2026 21:56:55 -0800 (PST)
-Received: from d20be28ee783.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm50685765a91.4.2026.11.29.21.56.53
+        bh=p3jBaGB/LnoWv0SbOFYL1021eSjb0LqxkKMeHGLWTdE=;
+        b=lo5DKGBixTBi+lGf978eeWuHpU/SAnfixDyStgJ5fQ0odPmdt5z7a8a3/DbK2yDEse
+         4n032sP1a9D8i5wheAoIR2Ra8UhnTGxehqcTXkVGWm/C1L5vrpNPADlsT6M9C2vwl5C/
+         waoQEGmj8AJgx4Cycc8HLHvkeIBsdjwiH/AN36lqsqw+tYYhB3s3EVNLoJbuzLUqbvmJ
+         4fJpF1qkoAhNGAhIexdsMDSBXA0x2ZB/aLd/c6c239xbtwkP9y713fcnc7B6cdFNvB6n
+         RMD3q3nUWzt2GgTyMGSzAJ0QpY2gOz2Ri6wosHqCyzkJIDNnlndMGGayL5KQWI2vKP0Y
+         pIiA==
+X-Gm-Message-State: APuU4Z+iPc4O8C4t1wi14GjibfoXXmCBGAb9jc6EMLjBcR6hRxRDb3JP
+	m5RuRMgK1kJqtTYa4ccY91RRa59Z5AWCCf2unH7AGMovkfzIMAYLaQcF
+X-Gm-Gg: AZFdTZe9PCl3w5GbX3Y9u0XJxgxVUPMlEYdzd5Bm9WE3A1X55+2KL5nKVUPnGEp1cMc
+	EkyTUC3ssDl5Q1dPslssRxE58ezcusUISiFkTTy/h+aqxvj1RPl4sCA7MloAF9fRzwTSYtRtZdV
+	6nFwEOq3QrGG57eAcTldTVTFFNi6w8Pt3+0ZsBIUZwxQeVlD8UuqlGwUMVOAf1slrqgJ49Xn3uO
+	6J+MDE0EX+oemuSJ5NsGmQOVxyoTZ8aOmoICnnI/4nrqF7wnoJhydqriNAqD7E48OoGLb6mKxPK
+	gIY8HSnbNkDNVHEffxIJv2kP22mgdd/yn39P/yrEJBYtf6YelQKlNLKw1CiqVjcP89WHXWkRuzM
+	IhcDOtDaJO9UXz60+T7Gd+3F74Wo60W0LePbYX58NUR7Yy5waiUfaH3vV2lpgrKNAhWVrU4klDW
+	Oz2YQDJs1bj7PUQXw2AhM1CxHMOUHDPr+EqeK1d9AiHen4sCvfGvf8wyRJjrqRo5IFXFOVRpxNb
+	UQ/cChGfYiyawxg+Zp0ShXkf0AY1uTmFPbqoP21XcaYf4T9RZ5XNds2oTdvXxdzb5npXdu0GvPi
+	Z8jQdhU9bDJPhaYLQCyySBKR11Qnyej2QAZUwZKdMJwstzBYTf3d2X3wuMPCuLho
+X-Received: by 2002:a17:902:e542:b0:2e9:3dd2:a90c with SMTP id d9443c01a7336-2f03f15617dmr327841435ad.20.1796018219493;
+        Sun, 29 Nov 2026 21:56:59 -0800 (PST)
+Received: from cps-manycore-1 ([147.46.174.222])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1f2csm160323635ad.22.2026.11.29.21.56.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:56:55 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Breno Leitao <leitao@debian.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 0/1] netdevsim: fix the inverted queue count check in flow control
-Date: Mon, 30 Nov 2026 14:56:49 +0900
-Message-ID: <179601706910.5004018.0000.310885856232254824@gmail.com>
+        Sun, 29 Nov 2026 21:56:59 -0800 (PST)
+From: Sechang Lim <rhkrqnwk98@gmail.com>
+To: bpf@vger.kernel.org
+Cc: netdev@vger.kernel.org,
+	edumazet@kernel.org,
+	ncardwell@google.com,
+	kuniyu@google.com,
+	john.fastabend@gmail.com,
+	jakub@cloudflare.com,
+	jiayuan.chen@linux.dev,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org
+Subject: [PATCH bpf] bpf, sockmap: Don't replace a ULP's sk_prot when leaving a sockmap
+Date: Mon, 30 Nov 2026 05:56:46 +0000
+Message-ID: <20261130055650.686483-1-rhkrqnwk98@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,30 +103,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nsim_start_peer_tx_queue() can wake a TX queue past the end of the
-peer's TX queue array after the device is relinked to a peer with fewer
-TX queues; KASAN reports a slab-out-of-bounds read in nsim_poll(). The
-cause is that the queue count checks in nsim_start_peer_tx_queue() and
-nsim_stop_tx_queue() compare the RX device's TX queues with the TX
-device's RX queues. The patch compares the right pair, which also keeps
-the woken queue inside the peer's TX queue array.
+A socket can get the TLS ULP after it was added to a sockmap. If the
+map has an sk_skb program, removing the socket from it calls
+tcp_bpf_update_proto() with restore=false, which puts a tcp_bpf proto
+in sk->sk_prot over the TLS one.
 
-v3: fix the comparison in both functions instead of bounding the index
-    (Willem). Jiayuan's Reviewed-by is dropped because the fix changed.
-v2: https://lore.kernel.org/netdev/179528809256.2009509.5007624677973207521@gmail.com/
-    send the patch inline instead of as an attachment (Jakub).
-v1: https://lore.kernel.org/netdev/179505710275.3511681.13434978152402269948@gmail.com/
+When the psock is dropped, the restore path sees the ULP and only calls
+tcp_update_ulp(), which updates the TLS context but leaves sk->sk_prot
+alone. close() then enters sock_map_close() with no psock, reads
+sock_map_close() again from sk->sk_prot->close and retries forever. The
+task can't be killed and the socket is never freed.
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype. With the patch, the reproducer from
-v1 no longer triggers the KASAN report. Tested on net e2fb9368a416.
+Don't replace sk->sk_prot when a ULP is installed.
 
-Kyuwon Cho (1):
-  netdevsim: fix the inverted queue count check in flow control
+Fixes: e34a07c0ae39 ("sock: redo the psock vs ULP protection check")
+Signed-off-by: Sechang Lim <rhkrqnwk98@gmail.com>
+---
+ net/ipv4/tcp_bpf.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
- drivers/net/netdevsim/netdev.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 788ce08eef4d..035894e5d923 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -810,6 +810,9 @@ int tcp_bpf_update_proto(struct sock *sk, struct sk_psock *psock, bool restore)
+ 		return 0;
+ 	}
+ 
++	if (inet_csk_has_ulp(sk))
++		return -EINVAL;
++
+ 	if (sk->sk_family == AF_INET6) {
+ 		if (tcp_bpf_assert_proto_ops(psock->sk_proto))
+ 			return -EINVAL;
 -- 
-2.43.0
+2.56.1
 
