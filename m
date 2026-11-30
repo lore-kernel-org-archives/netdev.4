@@ -1,83 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.148.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796012105;
-	b=5Q99zBcpsU5Ef4jjkuY+bI1OKpoMkyGQjEihzUBY9XrNcq6whvjyzcgQVgdMux4jCwhF
-	 SzTbIF9QKHhRzogSFfpYaBly6d23nBvT7V+pmRM1fQg+d3jSJIS9S0qAjnHdnXpAL3igi
-	 x2+4ssiZlp0ejHWydoRPh0aaw/iwfsCCwIj8zakHy80rtI5TJEQToBO+jtg28M4vM6FvB
-	 61kUZSziDa554WkUG6hL+tApxkkHNU4MYd3r4TlE/FRYpAb6ReNRk1RmWsDse/f7eA5ok
-	 oGvVv/chBXDMxtSpBxpGCG/JxdtnQeZjM+X4HBAoPm4MIaoJv3/sTYvJjjU8dky0B4w==
+	t=1796013280;
+	b=OWKvNSHeW7aFBw4kxcBzKXjwHF6ZczaAdsQONQ7wDa4iyPNCOGGFCRdQS/ypz5TAtJdJ
+	 Zm0rUSk0mUcW8vosJM0bCqfuK7redODBhITdsaygYwnBuOflcDHw9/txP9CgWtE7cfHer
+	 8zwr6tDHKOgDTqoGKHkrFOmjJa7C0aOTB9NEIhxe2JyTLvXPnw8zD3tshbxau+SxPkkU4
+	 jTBErbVnKOPecr4B1fUyqr4/jCg04QKSWBKITJpt4ahfF2MhIoYs70VotDeCzdnL/mtY1
+	 OvQx50exzCOvfcWJpJIn2aCOjBUcNnBz3UppkDcOsfUgV37TyGznrmACsk//jzrhOoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796012105;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version;
-	bh=fs+xP7J09v9N8CRMZA4kai9zbwEL4Iz2wqYc4PfGUuk=;
-	b=bdqlW4vHnGE6YJX596QgZhcbwRAXGk5bWHxVmjmqRDHx7zG8LG9OHL/EZQoE4KFbF/sR
-	 qLwg8UKQVkPPcUtu12FtaZtupUl1abJNm2vkjYor+ams9t6haEQWd6xavWMCWhtAsLaFQ
-	 qIvZKq42y5kCb0ukAEkUCsnU3sMtgsSaaYknPR1rxsU4YvBKeVPQ/cEaM+d8nqr20fpT6
-	 y7MJNLBtf6jwwf00HREzlqUDmwcHJ2BD5+XanojI7vijzx75W93QuE9wr485P18A6jV2P
-	 +qat9rfRFU3rj2sDgjwacxZk5HGvTaLqxyPDOokzrmOU+6fQLmM9G39jfOwry+JaQiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796013280;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3UYm6L97WiG4/sOrCa38d1+XzZbLjtCMJh8nv2u4zeE=;
+	b=XFK+XdxGsEUuik2Y4hsczM+nIkKiVbUcxgINWXbB659nOwGkLYzw0dnOmfPL0f2fuFkq
+	 oVyGir6NU09UYV90wAy0+DL8BHMy1L2GoQxGJCb3Y7aI/DOJiEylOCUXSx1PJeoB9jJa8
+	 P4SKeUnbM1jxymF/3nfNae1OlV2tRf21Q/1zalFVdhK/RL7fCceOsg7brI2tEfezgGwYj
+	 jV/X1P+PofDwhkBX58sesJBvwUhxn//HRNsoQuLlpB3I3GFZV5bEWQ54PL4iSZ/xorrYK
+	 q4kU87jlmy90KWtHpG7UpXIzi0asQHkQu6A8CkDlFFBd4l27CcESXyo9qee0VMrzERg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=marvell.com;
-	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=Q3yySgAS;
-	arc=none smtp.remote-ip=67.231.148.174
-Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu;
+	arc=none smtp.remote-ip=95.215.58.169
+Received: from mta1.migadu.com (out-169.mta1.migadu.com [95.215.58.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A354E606A327;
-	Mon, 30 Nov 2026 04:15:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A354E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C0E606A32E
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 04:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C0E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=Q3yySgAS
-Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
-	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0hdoM3762644;
-	Sun, 29 Nov 2026 20:14:41 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pfpt0220; bh=fs+xP7J09v9N8CRMZA4kai9zb
-	wEL4Iz2wqYc4PfGUuk=; b=Q3yySgASxvjavXYvpj9ZX2d/Pp3dqoSBJiwkjdPDz
-	8B5zsGXb64YFLRRi/IpQjQWGRuHh+OeHg27lVEA4DOzm34vNm+1k/mFgGF9XhS93
-	x0ffPqLX3qNsCNjz7Vv7ptsogQVzgS/JOKNRbyA4ZTL3xaCM4T3DjveT9iOySg6/
-	4Lfa++mmorIN5mlnS8pSCbmyEM2/3egN6zsDRRQz6LLOAUh/58GT7kwJGA2eZyZn
-	RrGWmsMTVR/i7bhjt10rI0zdv8RVd5saOGgmXYWJ65OBqtQzBfDoS8Byx/QiBcea
-	vXS9r8H3IUnG0jzCWoxQsdjPjrBMbwp9fJnHlpe+VaUsQ==
-Received: from dc5-exch05.marvell.com ([199.233.59.128])
-	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4j8m3dhvtt-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 20:14:41 -0800 (PST)
-Received: from DC5-EXCH05.marvell.com (10.69.176.209) by
- DC5-EXCH05.marvell.com (10.69.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Sun, 29 Nov 2026 20:14:40 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC5-EXCH05.marvell.com
- (10.69.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Sun, 29 Nov 2026 20:14:40 -0800
-Received: from rkannoth-OptiPlex-7090 (unknown [10.28.36.165])
-	by maili.marvell.com (Postfix) with SMTP id BC0293F70B4;
-	Sun, 29 Nov 2026 20:14:35 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:44:34 +0530
-From: Ratheesh Kannoth <rkannoth@marvell.com>
-To: Jack Wallner <jackwallner@gmail.com>
-CC: Kees Cook <kees@kernel.org>, <linux-hardening@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, Sunil Goutham <sgoutham@marvell.com>,
-        "Geetha
- sowjanya" <gakula@marvell.com>,
-        Subbaraya Sundeep <sbhatta@marvell.com>,
-        Bharat Bhushan <bbhushan2@marvell.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH 5/8] octeontx2-pf: Use ALIGN() on a DMA address
-Message-ID: <awz4KuOM3V9xOkYA@rkannoth-OptiPlex-7090>
-References: <20261129085612.22266-1-jackwallner@gmail.com>
- <20261129085612.22266-6-jackwallner@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BwwYiFebuwXuIZ/ovDQDKB4z/tfliAStAKvMVoKvF4Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796013276; v=1; x=1796618076;
+ b=mdoFcVRu/j/8Wv38wbAu1So+Ovfhxre4QDXWIE2fMyQ7nhBkFklQO2uscpD2yDrXN3gjn649
+ 7WJYTmV/oLeYuwjeACJX/rwYM8vr4Ld1NAAU7ect4DZc7WakxWhvN3ZoXN/rHBoF/RynT58aicH
+ HGwg2f4YVrVbvupHJbRWcU0I=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 3a63024b67896a95;
+	Mon, 30 Nov 2026 04:34:36 +0000
+X-Mizu-Trace-ID: 3a63024b67896a95
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 12:34:27 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Nikolay Aleksandrov <razor@blackwall.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net-next v2] bonding: check XDP support before enslaving
+ changes state
+Message-ID: <awz80xvZeZK1PQpN@fedora>
+References: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,51 +73,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129085612.22266-6-jackwallner@gmail.com>
-X-Proofpoint-ORIG-GUID: ya_l1qMrrGpB6dOZNcAXePLzWdqMGE69
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxNiBTYWx0ZWRfX+/IhdBNUIW1k
- JqbA5i3r9Edjpnd9zFsDauWNXRe1VFnSyphwATQGPP7gQrSbSNroQ8VvrnX7nZcPcix+imAmf4t
- wBgQPRiL7metM0H0XDKiN+wIURr9TIQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxNiBTYWx0ZWRfX0rIvH8JmJZDY
- UKus7jC/qnsNoDOkbWOv+eF59uYoT1eEQPvCUevAKK0h2+Hc3pwpFZLp/O6ml4QbzicLBT/Kruc
- g12hjBB3ovOg/cRPHtUZqDJHxhepA0/ydtv5ZOrdIJ3ugEJUcoa6H4kVeymfvnvKoWxlo7LjbXI
- JnVjkV6aRmi3OTTdc/RkIGUpltR8Y9Amf5CqoJN+FaESRdB4WUUJ3+xbE5sCnhxPqSMJzhc2baL
- q9q6Xo6VOUrZnWpo/8bDzzJR7skcfwVDvB0eshqR514mhiWe+YLz4SFNUPgDXQvZ+kxdgE+lmGx
- ynZ2hX1HWy6KquCNkm6OHM9TIBSKmjRzxUM5X67oTdBc4oYt5OZkibwu74f1DcHfL8Y8US+N2NV
- Z5oV+2uVjOmb6OdbKwpEgMagiBmYRG8UJcrzHYA68NqrhqExUiOUzkOy8+o6rVwDAXjB8v9sRtk
- GzvFpOsJ5jcQVv5Erjg==
-X-Proofpoint-GUID: ya_l1qMrrGpB6dOZNcAXePLzWdqMGE69
-X-Authority-Analysis: v=2.4 cv=cY1HPXDM c=1 sm=1 tr=0 ts=6b0cf831 cx=c_pps
- a=rEv8fa4AjpPjGxpoe8rlIQ==:117 a=rEv8fa4AjpPjGxpoe8rlIQ==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=l0iWHRpgs5sLHlkKQ1IR:22 a=TtqV-g6YmW1Jfm2GSLaY:22 a=pGLkceISAAAA:8
- a=M5GUcnROAAAA:8 a=EcSuSmsXkZ6MlM45dzIA:9 a=CjuIK1q_8ugA:10
- a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
+In-Reply-To: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
 
-On 2026-11-29 at 14:26:07, Jack Wallner (jackwallner@gmail.com) wrote:
-> PTR_ALIGN() is meant for pointers. cn10k_outb_cptlf_iq_alloc() passes it
-> a dma_addr_t. That compiles because PTR_ALIGN() casts its argument to
-> unsigned long and back.
->
-> A later patch in this series makes PTR_ALIGN() do pointer arithmetic on
-> its argument so that the compiler can keep track of the object size,
-> and documents that the argument has to be a pointer. Use ALIGN() for
-> this address, which works in the type of its argument.
->
-> No functional change: the driver depends on 64BIT, where both macros
-> give the same value.
->
-> Compile tested only.
->
-> The change and this changelog were written by an AI coding assistant
-> (Claude, run in Claude Code) at my direction. See the cover letter for
-> how it was used and tested.
->
-> Signed-off-by: Jack Wallner <jackwallner@gmail.com>
+On Fri, Nov 27, 2026 at 02:37:28PM +0800, Hangbin Liu wrote:
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+> 
+> The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
+> presence and whether the slave already runs an XDP program - run only
+> after the slave has been opened, linked and published to the
+> datapath. On failure the slave may already be bond->curr_active_slave
+> or reachable through bond->slave_cnt and the upper device list, so a
+> lot of state has to be undone, and bond_xdp_xmit() can observe the
+> slave before its capability was ever verified.
+> 
+> Move both checks into the validation section at the top of
+> bond_enslave(), before the first state change, so a rejected slave
+> returns directly with nothing mutated. bond_xdp_set() repeats the
+> same two checks for every slave, so factor them into a common
+> bond_slave_xdp_check() helper used by both paths.
+> 
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> ---
+> For Sashiko:
+> 
+> please ignore the bond's promiscuity/allmulti/ns maddrs leak issue
+> when xdp setup failed. It will be addressed in another patch.
+> 
+> please ignore the no unwind for bond_3ad_bind_slave if
+> dev_xdp_propagate failed. It will be addressed in another patch.
+> ---
+> Changes in v2:
+> - move the duplicate checking in bond_xdp_set to the new check function.
+> - Move the bond_xdp_xmit() fix in another patch and target to net (sashiko)
+> - Link to v1: https://patch.msgid.link/20261124-bond_xdp_fix-v1-1-e67983924324@kylinos.cn
+> ---
 
-Acked-by: Ratheesh Kannoth <rkannoth@marvell.com>
+Patch doesn't apply to latest net-next due to recent 802.3ad update.
+I will rebase the code and repost a new version.
+---
+pw-bot: cr
