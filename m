@@ -1,129 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032012;
-	b=Y0g6GnwD50gIUosCTDdW37NNtXMd7SQN5HErnCJ5mtT7ipgRE6rAfD6bka+MgKh1DLzL
-	 A+47U/5/qp2I/DoXJCorLnOubqokaUBXB1ey5PK2NqvzoG4HlfCyP6MmrCmfxLljJw8wU
-	 8IlWxTNhohL3l483hWMS7Bbp8YlSrNoYaovyTp+K8mq4fmsK4d7aGlABdACCPUCzcu+/3
-	 AWdHFD0+8XKv5A6JdC0UIgipGEs3Tvy8kPUd3OQvmp3MTI0C7W13r+8CTzn8qYEqpxRmB
-	 Q7EMV0v+IQvERYCDY8kMBhsON2dGBQ2S782O9JkgKQ8lA1ZUd34gZ9A9sswK/YEkbug==
+	t=1796032201;
+	b=f62zyh7rD+JScHJnTUJnU5koOR+nb7tIxQJPnt46aPP0XfAmwP6Pu/S+DpnDqK+JBAFE
+	 cPptuEi98A+4ZLty0NuiRwT4RjTkigRPOPtM693era4HMSVFZQDOCPTcsoKEoD9skJMrY
+	 F0uQ311SQbeUMCAeBF0d4klcg1qpPE/qgDM54CU5hyyA764Pukf+HahQQARVHL6RUgOoJ
+	 zBMRiKA3Xi1DefoY1OSD88l13BuilVKQJZNGev7w6rCnNp06uP5kRvqM46NYdtTb9iNQH
+	 XJ1RN9FKaP1mmagTZTtAejB6HCZDyf27klG1M2vwCLrDsz1atzzlodhWStjYur1E1YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032012;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Lnsc/pAbWFGGcHlMZrBHHNME2AT21JjPtp9TZlhtCA4=;
-	b=CVsC4IJLXdwENaYKi6nMje+bZhxIbxjaHtDbBOR99M8Kg1Dm5X+v+JWUARmkum7IVsI1
-	 6RIqvzwi4TiNXVOIUx4FGLZaziRYCgCu/yXBwoCIPqJI5Jab1iE3TyPB1f7tfdO4w9SBj
-	 S+qEehBV8BlO3CXv5S3kC3nMt/2KwhWrAnpesteEJxgh5o2fTV7WFbKjLFpehP6yYrfAg
-	 Tr9ZLs6QzvnB/e6T2anehFsMXBbOE/qOB4NYOrfbrhsMyEnGQ/idwLmQ7IOuGivZSV3qD
-	 l0lIq5VVLSGSWDPdLts2V0KHpJZd0HOAxPI9kxJ/nIDLOKWKMUtIplJP+YmEBjTIuyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032201;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xSGTyS/WrRCWBRAh6LcGIYsr/uP0shF7mv+4x+gY05Y=;
+	b=glcoG8AndIYRQFWWRtmXFYD2piZznDZ3MGWAQB9r87+m8KG5vr0MMwrlYIOWZ+Zmuge9
+	 nsaVsR9b3Ga6Ht7LIKcY1rrH3YlwvCy8LsVNIpaj3n3DleKBSLK4F8AOKwEta5DzNk3nc
+	 RpsfW+npNTPde1d/YmpH0lS/Nz82z4HqtIU6uGzWKweCOyOqqxFFsrC3oXRvsTbMnhEGO
+	 Tw5ljuSgbKRg1u6uFV9PI5Ev4eC8nRHjw/Mg3AWDX9xhqS7sU3kAEqMXj4b6WNr5WV7Za
+	 Zk3Crj94mkQSj7V0zxdU/cX6h+bITqQJpjP3uTja1QB0y7At9wx7zOWG1VqzI+32rdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=YE27ZW1j;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=E12EIBTS;
-	arc=none smtp.remote-ip=202.12.124.151
-Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=blockcast.net;
+	spf=pass smtp.mailfrom=blockcast.net;
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=taurjdz4;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401A7606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401A7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA90606A68C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA90606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=YE27ZW1j;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=E12EIBTS
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 902511D00549
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 04:46:46 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Mon, 30 Nov 2026 04:46:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796032002;
-	 x=1796118402; bh=Lnsc/pAbWFGGcHlMZrBHHNME2AT21JjPtp9TZlhtCA4=; b=
-	YE27ZW1jfsuVILohyEJWNd7mnHT4gvk9UDdbxb1Plf0Jn1iukXTArwbBIO5BK7PO
-	FWmy/8dGUiN+EgKFXRVTuMawe98VvaaIjYgnV3kl+kAKhChZQfaxFVLhwcvecgnL
-	Umk+furLvs4UHxqdTZXg9UfIkaKj/v1T36BJL4JjttMjqCwtbwWxzWvrjOcMZaJs
-	I0UyCcHV4KZA0x3/5r0ZWDnfSQXex5mr+LCVj07Fg6HpqaCJzvdzylIMqchPdLEy
-	Y6Zec736+pLWBgOiAJoyoZIWvRPS2EpLPxrUg8rAXlZcLYFSzt+sslG+qnLZoQSI
-	mfn6fesjgfMCux5Q3loZsw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796032002; x=
-	1796118402; bh=Lnsc/pAbWFGGcHlMZrBHHNME2AT21JjPtp9TZlhtCA4=; b=E
-	12EIBTS8fz//EovHCds5mv1oKw7erxMHexKr8ygGivwodiO3ahCxZQA5TTCN4Lg0
-	ZeksSbYAwhhq2fFGe5thzyEn3DoVshHHKxoagLIczXxu7OC2RwgxhbBNLLkpHCoP
-	mBq50vJ2s9yk26Bxtk7FxDnbU8C2DiYur7cKdgBVIATtxCF+WfN1ts4AQjIWUBT6
-	yhu+eAtGTMZxKYifGB9L5qrqpids3s07opV0fMF5RTeTmLbMTpS+TDC4e67iBs3o
-	EnZ67KrKNbcczrs+7msyD85eRcE6mwhfPWZaPUp+IdMHUa9PO9aygypRhFwy7KKW
-	OQvFK8oHaIL5bwsXO9N+Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796032002; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:dyb9az4rfFkU2fGA2VvqFsuv3n0iV/GpSs2ilyZUISgVNfX
-	l/8xbX0X0bR0K3IeUgQgxawxick+bv7w/gQwOHKP3m8AZ7PADfoSN0KWphJbpRW4
-	Lj3nFlcCUHP7UxQDr8S46d726NiVK4BPQ9LvOWD/6lO6EiFtBW7zubrK1EHPc/dw
-	xLU7JhmDqHIVKyA9RXtC8aoA1QKedfV+rKsUtA3Xqs0qzxu8q5J1AoPwVNQg8z04
-	JCK/jJ2eLC/p5A2YoJq2Rr4movG39Kb0HTa6CPVAnWxkI2Ai56PwvW2PhVzC/srR
-	SHyPwEiR/yY4CX07jImj23Ch/n50AyUw7jUgX0Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:t3nhA2/ztSKOj8OV/pHADfg0SntnDB3FlGCTlb0PJtg=:qmkOegHf/T8ixWy/HIpzizyCd3yK3j4YC/uOJIF90fw=;
-X-ME-Sender: <xms:AUYNa7UEtSmW-JNLxEsQZQGLC8KTCp1w7e6yjXusNc4uI_yRNBU39g>
-    <xme:AUYNazceDNKagwl4C7HtsuflwxKVG8Lk49QinthJuJjd7Rl_ENdiZEcQTKExmY-bU
-    rer9pKG54hYs9DOq2V7Ki71x_LvtfxlIOPHtXnzdiM68kRbDjaTYlt9>
-X-ME-Received: <xmr:AUYNa0tO2jWX02SzzEvoNmFDj-6oeHBjraKth2GMP_P0N1xlKlNVCtyu3iHn5f775tLuV_AI07aoyTzwy6Z0FCUb>
-X-ME-Proxy-Cause: dmFkZTG07pL2Q+EnsDbGX8JDermY0+iSq+FpdipK3IHN4RtfCWwLbJi0iqESmP7LeJ/7LO
-    yWWrktm64E3AXqgIwujm7ckgqeKS3qT35DH3mOhgMeMCwjmvOozLzb6iS6whJD4GtXiXjd
-    yUpAx6SN9sT6ZzlODQJ9egJ9nBydyD4UfpJkeiBXHNSGTPXhQXXY8uB8anWC2ba8cM5gYg
-    re/D/TPKJl/9SqHlnVQEeyFIXrFkS90Yz8OhpOINsbSThFbklZcdodQYt7mz5ymaH+ZleA
-    j7eWjw1a+dkvh3oemeJsOBOpy9MVfnhGscs6ISdCAq3ekR3/QyF5e6seZRl4iMMe6flkKN
-    apX5PPw40ndqjqqKfROEgvW5Q5dY2VxWd9LLo2k92KxTOPfLOqogF6K4iuaOJq/ZdJbi/w
-    AezfkowiQIy795gbNpTCVeObGaIheNp2+VcMN6TQEcIEq4KseVpdh3vx/Fhc9GpD3VE35W
-    P1kIlkTgup5FdycNoNt/MzJqxQl2VrxhKnopuXuM4gC/BXLoZNgrRv7qAGmcstrsgo4Kch
-    Hh/WHux6ddCXFLKzXwOpV87pVfq4h078chLgaheojol7R7ouk0Bh2k7rSLhsU2w5F2NYY7
-    t1S7b9nzONeQDcPHO8X87nKUHWNjm5CHJPGN7ZrM1TsP3I+fSD4ty9059JSg
-X-ME-Proxy: <xmx:AUYNayhvHy_PszQ91-KohTjOzAksgOYBEK7fBsKp4B1ErmXKHUo6YQ>
-    <xmx:AUYNaysZqK2najvTE0TC4KdG2B97Rm-pnUUBPw_i1_pVeNqfmIsSoQ>
-    <xmx:AUYNa06frceGHA-ZHTeDvKhtsHTp2jAH4EFRW7oA0zAOwkRyVC1RXw>
-    <xmx:AUYNa9ujRaCNp3-aJeS3MMwptxsCi-eXHtw61ebg8I8R2Uld88tk0Q>
-    <xmx:AkYNa61g3I5wY4wlrzpo1sUInsoa61bml5i737lgvWJtUEe1SUWVC7y4>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 04:46:36 -0500 (EST)
-Date: Mon, 30 Nov 2026 18:46:33 +0900 (JST)
-Message-Id: <20261130.184633.1152374256389299845.tomo@flapping.org>
-To: engineer.jjhama@gmail.com
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- netdev@vger.kernel.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v4 1/2] rust: net: phy: take &self in methods
- that do not need phy_device->lock
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <20261126-exp-phy-rs-maybelocked-v4-1-16f9a10bb579@gmail.com>
-References: <20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com>
-	<20261126-exp-phy-rs-maybelocked-v4-1-16f9a10bb579@gmail.com>
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=taurjdz4
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so14474952eec.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 01:50:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blockcast.net; s=google; t=1796032200; x=1796637000; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xSGTyS/WrRCWBRAh6LcGIYsr/uP0shF7mv+4x+gY05Y=;
+        b=taurjdz4ZT2WeEbypR4UpVKPnJ6EbnDN+p7+QdB4BgSXX3pl10KXZgIymNDEZQIUnF
+         MiSQw7no1zwVK42b5dF18x3HMcjVkbJLScP77fkAFfS16mp5tGDJ8Gi43eJF7Ny6Qwha
+         WTtRwizw9w4dfACpcrOKvqnY480/+ce+rGJid+1r8EVvXjInskth1zvcFRRktez2TdXu
+         VvS9GkTX7a3DK8uOxL5aBkZSg6KvdACHEpUj2leFxZzN90dv2N+1HEITDGEF5o+g0F1i
+         DXK1953qR629yNDufiK5D4Z4v4b5Xg/kFAXT8kY0vb24zNtp3zzDcmncRp7OsIKvUtlh
+         1nrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796032200; x=1796637000;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xSGTyS/WrRCWBRAh6LcGIYsr/uP0shF7mv+4x+gY05Y=;
+        b=aSTIxaFQ+MyHyFaNC5WjRGB1TzkGuHFe9UNq+ku5FohzMGyynTUd1oiuFOPAd8ZUBS
+         GWPbNUztARlVUqPsUmcExQbTnArbNvYbDb8otDzBZqIvUXUxZcEi1HKoSPSdBcjN5aW3
+         Ck40Vb8eC2RsOlWYRSwDJHwkcBqzLnUjyguyPfw2LLvpJJXaX9mS0sYUq2fbnlRZd+Qi
+         wH0w6a5xsDhvbi466xAhRCKu/fYx/U+kjjtq5FSowBK3Whqn1Wu4BEjTn2rhthnPsVzj
+         ZpWAnFLhoGE6GKioT4jw3tn+QOmJGghWmu+U/Mn2pqHdQLTQ49Aryov2vLY0JHqNQY2L
+         yc9A==
+X-Forwarded-Encrypted: i=1; AL+hErFVb+W7eMWh1vvnuwznLtUYveoFwR5vfQnYHfgJC75CKylf0gqknsFkP2w3S938uc4+XbcZD5k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/R1k8Tv2861QkH+AwbE1OR4y0mPFCwJoUgK0jAxA8gyg5MvjFn
+	SDwEiTKlRqfSOtPnh1vkDST147Td+ZBAcNZs5X4kq+VMddVMKaSJv0X4KJ2VAXtmS+4=
+X-Gm-Gg: AZFdTZePgTt6kIRRz/nxM/xrhXhsyTNdhis85J/nI8aSg1O+RJjhto1mAB1H17O8lcN
+	0BDj9qRKfuKo/e3x2HgLO7jjQ5hWuEFprUGSJ0UC05K9YX7hbuEsqHGuz4O1fzIHWD5NkVBx1p4
+	B+yDE2hU4RM/G+25uWgK0ZBDwxl9kRnCTWHfd9LXjOIoJvPWbcHiMR5+izq+Lwlt0Mwl3qbnYdH
+	K/twrmsxcKvPDlujBJHVZhtYXhLSJrTMqYOa1syY/Dq2QeRFOwEX8BL7wCIWR315DNAEevvhFZV
+	D3lt/AQOPDZRsz46XbsR6l52Zb+u2lbd76qCVXu9wSqFKgYIR2gL6C5EHHPHKW7aNJ7oHSbuLtY
+	PwbkMkXyeru1nHzEUlWNJ+TcOHp4bKvej4F8GIYid/s2pfuFFQ5yX6cwG3p7RHSiHqzuATC2R7p
+	egXOKN6f4F684+qNjNSvfaPlF7GO/DCZgds+vOr/hCkGo6Aio3DiSEkrlHCEU3tCHBhuGU6Skir
+	Dj6ELiZn+ND7evhml4ScaAiF3KOssL6A01tyaNwGn7+h1YnUE8572Y63V6fqEPmOGwfUOj9k8Pe
+	jq9SZhqApZGcMO/LtRkdUZhGvkHA6/ts/R9rIeePRS1PLiv7TS6mrAke7jK5+TVFsImVkTnUMPv
+	BD+umFdmBCXRbJW329RNidMkf4JI=
+X-Received: by 2002:a05:693c:8959:10b0:386:a603:506f with SMTP id 5a478bee46e88-386a60351eamr25559761eec.26.1796032200193;
+        Mon, 30 Nov 2026 01:50:00 -0800 (PST)
+Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566fdce48sm105065560eec.14.2026.11.30.01.49.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:49:59 -0800 (PST)
+From: Omar Ramadan <omar@blockcast.net>
+To: netdev-bot+sashiko@kernel.org
+Cc: ap420073@gmail.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	horms@kernel.org
+Subject: Re: [PATCH net-next v4 3/3] amt: make the per-tunnel group and source limits configurable
+Date: Mon, 30 Nov 2026 09:49:57 +0000
+Message-ID: <20261130094957.1296951-1-omar@blockcast.net>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179590132215.3135.4331794816051168597@kernel.org>
+References: <20261124210501.70394-4-omar@blockcast.net> <179590132215.3135.4331794816051168597@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -132,23 +104,49 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, 26 Nov 2026 23:08:32 +0900
-SeungJong Ha <engineer.jjhama@gmail.com> wrote:
+On Sat, 28 Nov 2026 21:28:42 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Do the defaults still keep the previous bound here? recs comes from
+> the relay amt device's own MTU.
 
-> -/// - Referencing a `phy_device` using this struct asserts that you are in
-> -///   a context where all methods defined on this struct are safe to call.
-> -/// - This struct always has a valid `self.0.mdio.dev`.
-> +/// - `self.0` is a valid `phy_device`, and `self.0.mdio.dev` is a valid `struct device`.
-> +/// - For the lifetime of a `&mut Device`, no other thread accesses the state of the `phy_device`
-> +///   that `phy_device->lock` protects.
+No. With the defaults the MTU term is the smaller one whenever the
+relay's amt MTU is 527 or less, as you compute (1792 * recs + 2816
+against 120,320), and below about 256 it is smaller than a full refresh
+of 32 groups. A gateway sizes its reports to its own MTU, so a relay
+whose MTU was lowered would truncate the same tail of every periodic
+refresh.
 
-read_paged() relies on phydev->drv being set, but this is not in the
-invariant. Can you add "self.0.drv points to a valid phy_driver" here
-for &mut Device, and the same to the safety requirements of
-from_raw_mut()? The callers can say that PHYLIB calls them through
-phydev->drv, and the SAFETY comment in read_paged() can refer to the
-invariant.
+v5 assumes at least an Ethernet link for the second bound, 1500 / 8 =
+187 records, and it floors that at min(max_groups, 187) groups. At the
+defaults the bound is 120,320 for a relay MTU of 528 or more, and no
+lower than the 60,160 that refreshing 32 groups costs below that. The
+comment and the message say so.
+
+> Does amt_report_budget() then really cap one Update at "about 416,000
+> visits at the ceilings", as the commit message says?
+
+No, for the reason you give: a lookup that misses walks its bucket's
+whole chain, about 16 entries at 4096 sources in 256 buckets, and it
+was charged as one visit. v5 charges each lookup ceil(max_sources /
+hash_buckets) visits, one at the defaults, so the default bound stays
+120,320, and 16 at the ceilings. The lookups the MTU bound may charge
+are capped at the sources one report can name, mtu / 4.
+
+Your example, one BLOCK record of about 16,000 absent sources against a
+full group, is then charged 7 * (256 + 4096 + 16000) + 8 * 16 * 16000 =
+2,190,464 against a budget of 440,448 at a relay MTU of 1500, and is
+truncated at once. The bound at the ceilings is about 3.0 million for
+the first term and about 440,000 for the MTU term, 3.7 times the
+default and above the roughly 357,000 that the largest legitimate
+report costs. The 416,256 in v4 left the chain length out. This is
+arithmetic on the code, and the UML timings in the cover are re-measured
+for v5.
+
+I will send v5.
+
+pw-bot: cr
+
+-- 
+Omar
