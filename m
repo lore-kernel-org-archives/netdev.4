@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074607;
-	b=iQSl0zq2/tj9T2NAj10e/3KXBZ6Mirrfxl4iSmBZyjnkYW2HE85/6NdI4BaJru3qLH0i
-	 BvVLvbYeKgnlbeTqkacMiD3dd3Qf/kQ4bRUosmthXfSVefdfjiy14X5pcemc1tq+/fFEO
-	 KP8zgqagTlwray1YIg2J5rZgqT3FuUtcqtVKd6aKukxpY6vyt4x1/ZlK+3uNBsd3TCjv5
-	 ENd44gishm79kg0df93gjyuAxHD64AP4SgPLb3QktNpe+bSyr+ELyrT0MRp3FW/RWjY2x
-	 PeWhGVM2+9FMObZES7PXx33lWLNuow3QWS7TXK2JRQ44g73PqVc4sZgZVP20lHra3WQ==
+	t=1796074673;
+	b=v+2d3qjlYofukZk+onny4e0xMsxJRhoKJuYLQitRdYpBP41HuWLvFLEXr6Qy7B6pFnx6
+	 c8FFKyn2gpNrSRrUAySoFwnoMluOu1LOhnXdMfSNON8PuPewSy57xUVfKH1sSpZY6LIZX
+	 A+DShVdCMX1i6v1/3cjdm8b6pGNbjnlk7tsaO6w80DTX7vmksmIR1dtxGke0TxRxGvBIc
+	 HdnP24cfPU7L84ko8bfQ5wjoYr8KHAZyfnJB62clpNFv43p7Zifqxc3ThFqsTxBEP6am4
+	 exOTz517uGiarUpQ2D05gwRVR2N/PqgWQUTRmAT4CA9KvBARu//hxM0bTCeFyCJ41LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074607;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=3s88L03YlQ4Q8SD/i0IaLH3rkR4wNCangKAR3QguO6s=;
-	b=TR9XOkgDRwS6YBMHMDYT3XQN13IH25Wv7Cd+lNZFxW+dZPdYr0HLWA5tsl+1Xabsckkq
-	 0eKHtSBEY0ii1DTWYDbL7wL8zdjJRiT2p04bk3ByjgNxQdQArezQ11ZUdu3aDKTwqBmow
-	 BHS8ti9FYuI0UaD3nhz5fcrzl8H5UaCjvSrY7nDfzGPFVQ8QCpRbiBwCKorKf484hIYiS
-	 N9JqgNK+uUaeRoOgaJ7tj4cMBPgqJwF0jOJBJXOHUNKRtRAMHDdIMNsBRziTWFD8qzdzx
-	 pttvsJF+ZTypyot2L6eZn+V0C2Q3h6g6tghuWcdHNxtFutZTGGB6dvBNTwexiJSbQ8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074673;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=jnW/D4uqqVrrPAuwQjLFJ2n1KV6MvoY3sQ37ugxKyvU=;
+	b=Rqw+U0ErRL27ROhSW8eZcy7YFfhIuHHmWZI0W7uRh7MKYCXgxcaYvVYt1VuXEmCKErVb
+	 2NcXOCkv8y4nId/lP8z4CO37t+ZGnXcCXUXrKbJ7w3+PowQykjGuuQgLpwvsIvgSvqrHT
+	 +TpP+CkRED+31l9AtByDRVxGO3aQT2F6tE2PlTlUhZoL2KWT9Jrkfgw65VXU1UYjTkEbJ
+	 WXLTo/us/oaYKkM2lF7gjyJ73xNSLJYH9H7beIhi3o7wBL12hPvVljm89PV2wMYj6ee1s
+	 RoGUntMThqEUKmF5sfRmxW//y5P2aKBv2qsJ6SL1JP2bGKmsHvgc+d6g3WNuV5yEOkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KtOyvA6b;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=xpX6ZkeY;
+	arc=none smtp.remote-ip=195.10.208.52
+Received: from mout-b-203.mailbox.org (mout-b-203.mailbox.org [195.10.208.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09417606A31A;
-	Mon, 30 Nov 2026 21:36:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09417606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C1AC606A320;
+	Mon, 30 Nov 2026 21:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C1AC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KtOyvA6b
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id D8A5D409F7;
-	Tue,  1 Dec 2026 08:36:41 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796074601;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=xpX6ZkeY
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA512)
+	(No client certificate requested)
+	by mout-b-203.mailbox.org (Postfix) with ESMTPS id 4jdcnR6PtRzLlyd;
+	Mon, 30 Nov 2026 22:37:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796074667;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=3s88L03YlQ4Q8SD/i0IaLH3rkR4wNCangKAR3QguO6s=;
-	b=KtOyvA6bqftTqMfK6BuuDy8TG86FGSnymgzLFESIQd2qX6+tXU9MVhsj9ILgmduYrbTlXQ
-	RZaCoySaF40/bo30HwDJ1QZdaD0pp650TlWPH1GQUQB/FYovQTal+h25x7BgBs83IE1zhk
-	XdZ7OrUVkjb3TOzc6iwITHImt9FJ5TeO/LC7QBZOxr1RUtpZ8dgRsQ/u14UXHBUL7YKpaX
-	EW80zZcLgSOUFjIpWDoDPJ4lwjK1PaV7Vr5tCiJ/uf5dUl1apavVIVm9Ekr4DssqYkeC3T
-	WWK9Uyd69aemxGhdeDMLS7JrvRQWiMjlnF26qVoLZRpdsalGGV5J8ErjKVjobw==
-Message-ID: <e635f2f3f053bf0c3705f1853500b1596bf37e2f.camel@d-silva.org>
-Subject: Re: [PATCH v2 7/7] arm64: dts: allwinner:
- sun60i-a733-orangepi-4-pro: Enable GMAC0 Ethernet
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Jacob George <jacob@by-ai-for-ai.com>
-Cc: andrew+netdev@lunn.ch, wens@kernel.org, jernej.skrabec@gmail.com, 
-	samuel@sholland.org, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- 	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev
-Date: Tue, 01 Dec 2026 08:36:41 +1100
-In-Reply-To: <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
-References: <20261130013002.3513695-1-alastair@d-silva.org>
-	 <20261130013002.3513695-8-alastair@d-silva.org>
-	 <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	 in-reply-to:in-reply-to:references:references;
+	bh=jnW/D4uqqVrrPAuwQjLFJ2n1KV6MvoY3sQ37ugxKyvU=;
+	b=xpX6ZkeYwQ0DxE5QGuq5JVs+W62nP7LeEAx/Q92d8s9+nIu2W5nwP01HOOGq48VR122ZVt
+	jVl7dwM6Bcv08vfPAD5JROOUp/g6KJn/C+ozTCJ6O61/Nv1KnywIy1HU3ACHZWQNsRNKg9
+	VJeoA5YJUHJGhxIoksC0IBI0V+ms0yI1DsbTOIf5DxSW1haPBaCpDKjncmU3yLYeZdKwcw
+	be/zdpTjhkfds+TthJ320LM6FtlvwBf/RKfbXVeAHbSw/dua2h0UnCfQuxVrl5ay9rq6O3
+	2QMjGP5teadL1G6k1sGGl3cW7ErbmBojXlUcCoJcWFeWVHgIcPhbZ7dWPrTfzA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v6 1/7] igb: don't wait for RTNL when runtime suspending
+Date: Mon, 30 Nov 2026 22:37:31 +0100
+Message-ID: <20261130213740.3323814-2-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130213740.3323814-1-antonio@mandelbit.com>
+References: <20261130213740.3323814-1-antonio@mandelbit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,54 +97,110 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jdcnR6PtRzLlyd
 
+The PM core marks the device as suspending before calling
+igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
+device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
+suspend to end, and the suspend waits for RTNL: both hang, with RTNL
+taken.
 
-On Mon, 2026-11-30 at 11:28 -0500, Jacob George wrote:
-Hi Alastair,
+The suspend still needs RTNL, as it closes the interface and frees the
+queues. When runtime suspending, only try to take it, and return -EBUSY
+if it's taken, which keeps the device active. Retry from a work item:
+resuming and releasing the device schedules a new suspend if the link
+is still down.
 
-On Mon, 30 Nov 2026 12:30:02 +1100, Alastair D'Silva wrote:
-+&mdio0 {
-+ ext_rgmii_phy: ethernet-phy@1 {
-+ compatible =3D "ethernet-phy-ieee802.3-c22";
-+ reg =3D <1>;
-+ clocks =3D <&ccu CLK_GMAC0_PHY>;
-+ motorcomm,clk-out-frequency-hz =3D <125000000>;
-+ reset-gpios =3D <&pio 7 16 GPIO_ACTIVE_LOW>; /* PH16 */
+Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
+Cc: stable@vger.kernel.org
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+---
+v6: new patch (Sashiko)
 
-Two observations from bringing up this board on a 6.18 BSP-based kernel,
-in case they are useful.
+ drivers/net/ethernet/intel/igb/igb.h      |  1 +
+ drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
 
-1. PH16 as the PHY reset: Orange Pi's own device tree for this board (the
-   one their 5.15 image ships) has an empty "reset-gpios;" in the PHY node,
-   i.e. no PHY reset line. PH16 is the PHY reset on the Radxa Cubie A7A.
-   Do you have a schematic reference for PH16 on the Orange Pi 4 Pro? If
-   not, it may be safer to leave reset-gpios out.
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index 8c9b020..4250b4d 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -586,6 +586,7 @@ struct igb_adapter {
+ 
+ 	struct work_struct reset_task;
+ 	struct work_struct watchdog_task;
++	struct work_struct rpm_retry_task;
+ 	bool fc_autoneg;
+ 	u8  tx_timeout_factor;
+ 	struct timer_list blink_timer;
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index d4a897a..fffcb31 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
+ static void igb_update_phy_info(struct timer_list *);
+ static void igb_watchdog(struct timer_list *);
+ static void igb_watchdog_task(struct work_struct *);
++static void igb_rpm_retry_task(struct work_struct *);
+ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device *);
+ static void igb_get_stats64(struct net_device *dev,
+ 			    struct rtnl_link_stats64 *stats);
+@@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
++	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
+ 
+ 	/* Initialize link properties that are user-changeable */
+ 	adapter->fc_autoneg = true;
+@@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
+ 
+ 	cancel_work_sync(&adapter->reset_task);
+ 	cancel_work_sync(&adapter->watchdog_task);
++	cancel_work_sync(&adapter->rpm_retry_task);
+ 
+ #ifdef CONFIG_IGB_DCA
+ 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+@@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+ 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+ 	bool wake;
+ 
+-	rtnl_lock();
++	/* The PM core marks the device as suspending before a runtime
++	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
++	 * waits for the suspend to end: waiting for RTNL here would deadlock.
++	 * Only try to take it: -EBUSY keeps the device active, and
++	 * igb_rpm_retry_task() schedules a new suspend.
++	 */
++	if (!runtime) {
++		rtnl_lock();
++	} else if (!rtnl_trylock()) {
++		schedule_work(&adapter->rpm_retry_task);
++		return -EBUSY;
++	}
+ 	netif_device_detach(netdev);
+ 
+ 	if (netif_running(netdev))
+@@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
+ 	return -EBUSY;
+ }
+ 
++/* Resuming and releasing the device runs igb_runtime_idle(), which schedules
++ * a new suspend if the link is still down
++ */
++static void igb_rpm_retry_task(struct work_struct *work)
++{
++	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
++						   rpm_retry_task);
++
++	pm_runtime_get_sync(&adapter->pdev->dev);
++	pm_runtime_put(&adapter->pdev->dev);
++}
++
+ static int igb_runtime_suspend(struct device *dev)
+ {
+ 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
+-- 
+2.56.1
 
-Yes. The Xunlong Orange Pi 4 Pro Rev 1.0 schematic (Sheet 08, "A733 GPIO")
-connects PH16 (pin AW2) to RGMII1_PHYRSTB via a 0-ohm resistor.
-
-
-2. RGMII delays: with "rgmii-id" and no rx/tx-internal-delay-ps, the YT8531
-   driver programs its defaults (1950 ps each). For comparison, under the
-   vendor 5.15 kernel the PHY runs with (read over MDIO):
-
-     ext 0xA001 =3D 0x8120   (RXC_DLY_EN =3D 1, i.e. ~1.9 ns RX delay)
-     ext 0xA003 =3D 0x00f1   (GE TX delay field =3D 1, i.e. 150 ps)
-
-   while the vendor MAC glue adds its own rx-delay =3D <0x0a> and
-   tx-delay =3D <0x0c>. On our kernel the MAC side adds no delay, and
-   transmit only worked once we matched the PHY to rx 1900 ps / tx 150 ps.
-   If your MAC glue also adds no delay, TX may be marginal with the 1950 ps
-   default; if it does, ignore this.
-
-
-In this series, patch 4 enables SYSCON_ERXIE (BIT(4)) in dwmac-sun55i.c
-to invert the RX clock on the A733 GMAC210 glue, and downgrades
-PHY_INTERFACE_MODE_RGMII_ID to PHY_INTERFACE_MODE_RGMII_TXID. As a
-result, the YT8531 PHY disables its internal RX delay and applies only
-its default 1950 ps TX delay while the MAC TX delay stays at 0.
-
-Cheers,
-
---=20
-Alastair D'Silva
