@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058945;
-	b=iMSNg/XA9pb+4e1fkkdB5UBwIWMX+Z+ZFABwVYAGC0FNz90zRk16EETKSlZxMCxnxWc0
-	 KrgL8bCDgc8hstg6gTTh4La7X+R2ZKQP5xx/o0tOYN3KhryVG6Lcs5P0Ci44YPmDG/7fC
-	 fIDcD178+/sSo+B7AwqzYNZbjztNEVLm4ai+WCSElf70/CKHAR0LcspT+ilCwgg702zfl
-	 Pe+TvADtZ2Vo34FDpQCWJUYMEB+4DSWWIO+fMvbEJuatd6nomJl7nKAeHKukvO1P1VSp3
-	 lQKlh256W5tRlMjoPD5aJK6F9J9vey691N9Yn2CPQ+pak1BUWSFrauKb9HskTlSiK4w==
+	t=1796059023;
+	b=RicUxydYP5SRSBc3g9aYm0LlTQWhKt/gzDci0mKQVl8O4/wCXfV+VPvCAGAxK/CAqrmJ
+	 n3o0dKG6zrIsy4I5hK6hdf1MQAAPgcIz/qkM/WSFfpp9VN8Z8tyqnTO9dk/bcG/XVa4SN
+	 284ZBnQ50Ut1UeaMErheEHRrOM6P0nxTx8D+GF4dTvBD+xWVipt2/ifImzsk+Uy+XI9uW
+	 lXMhdhMlu8m9JXXGBXCdbKHLXQK5tGEEI0NFn0GP332qymrGWyYJr+zZuMfWIH3F9tl7/
+	 gJrSDGkelU9KdfenSXzRI9Gi4kWi8nTmir5wJ4YhxA3p8P0j8cIt7yMDVhp45dbSBUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058945;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2oe+8vT44X71UO/3kKgkUEmReq6By8etRLAnLap1nNo=;
-	b=XYO7FKAPd7lB9b0SJoKlg6melaXRrBb40oayeUTgdB7TXx85H9vlrzgGClH5+eT/F3sY
-	 njewpBsMptX3ZidNhFvk0R6vRyVn6Q7GPWkbaYt6ggA3hmX7UK3+SDnLX55YnncDhpPMo
-	 oMDJy6KWQ1waTSbwwgUatIU+8SuIpDQb80sr2pIetZQPzcWwhx6/RXUBvk/LOWdwvcrV3
-	 jGfcpJCuldkCgjYY9uZwz2A0GcwGa6GrMTeCkA45NatSMuOI+/vf/V7us9WLqc+i7crwe
-	 0k6bo/1te74LL4CeoYfnbApNWkP7SdUlwCHeZO+QW0E6MLEX+PNAdmdsGePX/+RAgpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059023;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IdiKyj/iQUYlf3a+nF3Gr8bU2lIcHolwWMgTwBYjx9E=;
+	b=HUX19l+6hUG/zyeWk9ADPnpWFHclrgzFdtIa639zYeCLiNRwoR84p4kXlTEs6bRmSH1+
+	 EN5yLcCJcjGjktkwtnBRlJJ6TID72vJ0/a8V+9gk+HK/hpcnFofILo5KcvO+BLaBVG+xu
+	 R5DiZNp3ZPFFzfKSy4pKzGdxl/pdUlpGIKg3on9EPmu9ObskKd+nWVVJjhaHu6upday1F
+	 uen6VsTs5WiyzSxd1xP3hH7bGCUo8CP0dH7boLzgpaV6eAPYYJn4aLzJbTt6D1rG1g5Dh
+	 o9sn/y1uUnOJfIcxQlmfNHwNUOrno0wuKKCYt5Ue0bytgFZxN6ugEc7KEPZIm8ONobQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b="NHp8v/q2";
-	arc=none smtp.remote-ip=185.226.149.37
-Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLMwqwiJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3594C606A327;
-	Mon, 30 Nov 2026 17:15:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3594C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D27606A31C;
+	Mon, 30 Nov 2026 17:17:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=NHp8v/q2
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xY4yM-008KHq-IH; Mon, 30 Nov 2026 18:15:26 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=2oe+8vT44X71UO/3kKgkUEmReq6By8etRLAnLap1nNo=; b=NHp8v/q2kktRKTFK/LGjrXoD9t
-	YwaWL8UiCNvpI40PoiJIN6EkI71/dokSE3vPyyPyH2LYgwbCv9k7M1kdoulm6DkmR2H6xeVuRnWsV
-	q5Xhn91Z1wQ8pVzYWUBkIgDicm4s1JRUpYUlMXSKjOYeSIx1I0bKZj6zPqhul9dxbetJiIpPSJZ1Q
-	QnlyGEZVZcvIDWpSRaMGgZoEbgp0NVl1/ZAhF9iE7p8YKxireDvTypS0KsCCiPvic/F3RrkZdMIIy
-	tw+aSZdGw/whclqU8O3XRGG9qE1OFWuv/6CarNiMp0ZR4VS0y1/nu4BHj2qKGAFcPOx7ywNZHC5KE
-	kvrwWMlQ==;
-Received: from [10.9.9.72] (helo=submission01.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xY4y4-0003Bs-Ev; Mon, 30 Nov 2026 18:15:08 +0100
-Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xY4xt-008Q63-5n;
-	Mon, 30 Nov 2026 18:14:57 +0100
-Message-ID: <333652a2-6b2f-40a9-ac2c-660d57c63c31@rbox.co>
-Date: Mon, 30 Nov 2026 18:14:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLMwqwiJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3BB1F0089F;
+	Mon, 30 Nov 2026 17:16:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796059022;
+	bh=IdiKyj/iQUYlf3a+nF3Gr8bU2lIcHolwWMgTwBYjx9E=;
+	h=From:To:Cc:Subject:Date;
+	b=nLMwqwiJCrkBNRG7acBmLYcRJH3PITvTf7Xjb8lDkcgltwhfBsnbWJsYuH43yk87e
+	 NloZxKOSWHg0Cp9MAb59x9J03pW7MWAoaha3M2wpbvK+2jMpvA96mlyq9zkE68DtsH
+	 ByH30GRum+Zgg2Q5+WPFDyUyEua2/7cXRvVsQqd47oSClAEOFjLw7yiAnTh0vwDW6/
+	 LKJbbpzpVPQSlbvlyIuzGuIqOAqNt2yivjUFqk7jQF3AJjREvI2/xs8p/koK5LD5cw
+	 1/1vynEx2iRhTGJRA2ZHZw6g80azgS2YfZc+iehyv/Uul8juYrp3WA7ZaS3CoqneFi
+	 UVFUoBngD09uw==
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net-next v2 0/2] net: stmmac: add SL2610 ethernet support
+Date: Tue,  1 Dec 2026 00:56:37 +0800
+Message-ID: <20261130165639.12839-1-jszhang@kernel.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,47 +71,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v7 1/7] vsock: constify the transport in
- vsock_for_each_connected_socket()
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
-References: <20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com>
- <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <20261117-vsock-guest-ns-v7-1-7e522ea9dd9b@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/18/26 02:54, Bobby Eshleman wrote:
-> Allow const transports to be passed too. The function only compares the
-> pointer against vsk->transport, which is itself const, and never writes
-> through it.
-> 
-> No functional change.
+This series add SL2610 ethernet support.
+ 
+since v1:
+  - switch to one MDIO bus solution instead of MDIO demultiplexer
+  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
+    will be send separately
+  - add constraints for interrupts, clocks, resets and so on
+  - update dt-bindings example
+  - use .set_phy_intf_sel()
+  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
 
-Which made me wonder: why stop here? Constify all 'static struct
-vsock_transport *_transport'. I see no reason why all these transport
-callbacks are writable.
+A consolidated MAINTAINERS update will follow once the subsystem series
+have merged, avoiding overlapping changes to the Synaptics entry.
 
-I'm happy to post a patch, just making sure I haven't missed some good
-reason why not to.
+Jisheng Zhang (2):
+  dt-bindings: net: Add Synaptics SL2610 DWMAC
+  net: stmmac: Add glue layer for Synaptics SL2610 SoC
 
-thanks,
-Michal
+ .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 128 ++++++++++++++++
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
+ .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 141 ++++++++++++++++++
+ 5 files changed, 282 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
+
+-- 
+2.55.0
+
