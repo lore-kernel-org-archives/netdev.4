@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796000142;
-	b=jXCbPezQbQ7NQeZS/IanaGDCOHuoj3SPcbe575Bb53nFUh+Rg3Bq2zuchDOIQ2AO1sm5
-	 GjJgzQJap2WyyNWXN+3ns2Z10F9qDaqUNK3F19+m5NkQW/3vGt8cexXlkrrAIoy2C7Hh3
-	 HgX1vW+hvTixS8zE3K0QaC/WjdquOF+gCIcdgUSCKLnhe6fkUOOXeJyBZa5HiYgolSpQA
-	 80JLs49CdasOrOnHV4kn5ebYGVDZ4ihxerECYFyB3zLzwIB1/Jm/pvSdn1MGXpNRjrp95
-	 1bmrVRc7hpHaY1uhcKeTJR+/ZgLjIqcvlx6xST06E3gqrReBIHMKe3bRL1h05864sMQ==
+	t=1796000143;
+	b=GyWzlpNqPJAoiD3UI+nJyR9SSATObD0AslFgVYPOXOwLG0loBQLSjVW58U2DplNgKfaf
+	 FBl4VCTzQL5Nky6itH0mrIpcHhGP2IAJzP+qHnHbm3kIRD7df2Ki8W/PGkxBNX7PGxvmE
+	 xgGBCTVES+ZKYK7blbkfCmrB6x2cd1Cz/cnp4wIVrCBDBomCZ3O1o8xNZ+lRMr6Lwt4/O
+	 dgxadlWVEiuw2Nn+qRhZME28+aLLwqvPzOW4g9Q/LOGikpZUq7jQDu7yGLbf7dzVLP7mZ
+	 kK2LzcRg33ZPvd180yfBgQJW3bCsqMsxhm5sW7DmbMNTiXdw2AHsWBbrmvGKthLGk8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796000142;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=n7SCMwobdv12kx8EZqSS9I5UqysAiptP/g2RUPDoXYQ=;
-	b=esnuMWeLaW5+HGSAZWf6AFKgrjMdWV0ecflGqM/HZcccc5e+TrR45KUWl77B/9pZIYQA
-	 xJKfhJ7/OPGP2Hs5vvDBkBHvrf+SJ3ytA+qKWuEGx4Fo9haz5ybkqWLiH3QlfaEN+rTXO
-	 YRleG/rs8CUXcJpL1COcxhPoqYFGkxvtnc5kKEzq1KOHir3VVikMT6epR9LNlyXZc8BtD
-	 VRr0wrkujeAf/zOFKLfeq7QNb9iGWZevAFdACESx9McJaYEkay6tNeOv+9vuDRUfUx+mA
-	 uKKSb0IxZ3k9S/GbcA6NIRfdkggrdc72+STFeqBIqfGluV2UFcC61NF+PrCCcY7HMXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796000143;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=hF1uvPxozpvMxJUJ7aHhtteWMzPOzIgp4Q4Ef5DVr04=;
+	b=YIT4Vi90bg0TVxA4z6TyNYycTFfJgSXDS9qhWlyjkL+A9+YmHskQ28iV6VnHEPEFRqa+
+	 /xjzvzX+HW4djHlrFXW/Mav85WBENdOUiqcmivifon/T7WRS8JIKlwolE88GXd+qa8frc
+	 I8HXc8OGLOyIb47P66EHqAHT3PKVx6mvk1SFFMG5QYxiRrkCee6b5rmP9US0uLsycbavO
+	 xbPsO5uufHuv9H63rgLjhCxgJ1KWoiy3qhJzmWbdYqbhelkJ05I1WXtlC+kCXQRxbZ84j
+	 LxHQ9lbA7+gqxM3dwVp7hwT1a3fhGTeNsE9rGQALEU+kvCBP7XnrKDpLUtoRqur8rrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=AXMeIJUP;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=YvI0ypa3;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98F2606A325
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:55:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D98F2606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB57606A33C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:55:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB57606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=AXMeIJUP
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=YvI0ypa3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796000132;
-	bh=Oj02N9NMUnrn1NfZCDzan/IX/ZY+VYVF4aAs8n1SRMk=;
-	h=From:Subject:Date:To:Cc:From;
-	b=AXMeIJUP5bvvJq372JSDiVdtL2gJWYnaPGU7NJypLDwjcWEotoeaWo3gH85MlGSFm
-	 WxpCcWTbbyOe1toxBrJur7U5kESAbRKPpnfhiUZIAqn+Rr2pg3v6TwU+HIPbrp4DYR
-	 WHjbTnW8O3/cCpGf8OmEpx8J/Su65wHDSeSTUrDXBdUpyXCfnY/I+MEElxVrRv8BD1
-	 fWn3pkZhP4aNlAW3hfh6tQfAn43aMPNDgGUJynehgwtRzwjqQCMEz5tX0KFfYDdIL9
-	 oqGRBwai5VaWrUr3TamFq2wmCEQ4AKwZNSHJnt5Ee/T51gy1F8XTbpPTlLZSxRI3q5
-	 AX8r7Qv/lYr+w==
+	s=mail; t=1796000135;
+	bh=ZxNvEvjkJP7d+uNjKsK7horWKHPwQFvNRbnRIUbe+TQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=YvI0ypa3ckAm6LwlGl/wCY8tWoTON9J6dC/vJMPnLdUPUOcDOJryZBQB5StJVyU4p
+	 vJQbAP1hlR1ODFUBq8mJwMnYJar9RgvkudWQBVKLsyrRboAD1Rh4d5iU7V6RVYW4h0
+	 f/vikPVGZMhhX3tkYZw2wAUyd2FtQLqXE4p7tTv/lb0O5nfg7ofBxFT0Zfj60CZxeA
+	 BX1FRVJwV7rEa5UuM5Cc5WOpy7Isi6TPvSdtdRdbti6Ex0k1jBnB+WdQuJCCYIQWQE
+	 1GggWfIju6h5+8t4e6HhiB5leKTvPCndrdCcpJEa1mbOIZakVZNjxzLj8aoqi4xZfG
+	 iONOTEhSeyD1Q==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 634AB17E07C5;
-	Mon, 30 Nov 2026 01:55:32 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id CDC6617E0A61;
+	Mon, 30 Nov 2026 01:55:34 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Subject: [PATCH net 00/14] net: phy: as21xxx: Fix a batch of driver issues
-Date: Mon, 30 Nov 2026 02:55:07 +0200
-Message-Id: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
+Date: Mon, 30 Nov 2026 02:55:10 +0200
+Subject: [PATCH net 03/14] net: phy: as21xxx: Fix LED index bounds check
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,84 +64,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBREr0JmbRN+JQa8inFRYZTPoph+NE0Id
- 6fo8r3JmxXGpDRcqxWJXzWdYwE5VejHEF90OhSGr/1FxHcumJecs3tqpjl25yYMgW3bCErzTvw
- NJbkhcsH9L+3zmNgvxxO2bQfA/lYadgAAAA==
-X-Change-ID: 20261129-as21xxx-fixes-e934adae8841
+Message-Id: <20261130-as21xxx-fixes-v1-3-1bd2eae6ccbc@collabora.com>
+References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
+In-Reply-To: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
 To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
  Heiner Kallweit <hkallweit1@gmail.com>, 
  Russell King <linux@armlinux.org.uk>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: kernel@collabora.com, netdev@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: kernel@collabora.com, netdev@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-While refactoring the Aeonsemi AS21xxx driver to prepare support for the
-2nd PHY generation, a number of bugs were found in the existing code,
-all dating back to its initial support commit.
+The LED indexes are zero-based, so valid indexes are strictly less than
+the number of LEDs, AEON_MAX_LEDS.  However, the LED ops only reject
+indexes greater than AEON_MAX_LEDS, which wrongly accepts an index equal
+to AEON_MAX_LEDS, one past the last valid LED.
 
-Fix them in this series, which was developed and tested on Gen2
-hardware, and additionally verified on an Airoha AN7583 evaluation board
-with a Gen1 (AS21010JB1) PHY, running a 6.12.94 OpenWrt based kernel.
+Such an index makes VEND1_LED_REG() compute an address outside the LED
+register block.  A bogus LED node in the device tree can then cause
+reads and writes of an unrelated vendor register.
 
-Note the first two patches were cherry-picked from [1] to avoid bringing
-in a partial dependency, since the remaining patches in that series had
-to be replaced in order to address all the corner cases.
+Reject indexes greater than or equal to AEON_MAX_LEDS so that only valid
+LED indexes are accepted.
 
-In more detail, the series covers:
-
-- Link status, speed and duplex reporting: avoid reporting link up with
-  a stale speed while autoneg is restarting; fix the speed status mask
-  and the 10M status value (the mask bug had been hiding the latter);
-  read speed from VEND1_SPEED_STATUS on the autoneg path too and derive
-  duplex from the link partner abilities; read 10/100/1000 link modes
-  from the Clause 22 advertisement.
-
-- Autoneg advertisement: the PHY doesn't fully support the C45 AN
-  registers written by phylib, which can break the link when restricting
-  the advertisement.  Implement .config_aneg via the firmware IPC
-  command, which takes only a top speed, and reflect the result in
-  phydev->advertising.
-
-- IPC mailbox robustness: don't write the reply to a NULL buffer, take
-  ipc_lock before writing the payload, check payload write errors, and
-  reject odd payload lengths.
-
-- Bounds and validation: handle odd-length firmware without reading out
-  of bounds, fix the off-by-one LED index check, and return -EOPNOTSUPP
-  for unsupported LED hw control rules instead of overwriting the LED
-  configuration.
-
-- Reset handling: release the PHY reset before reading the ID in
-  .match_phy_device(), so rebinding the driver no longer leaves the PHY
-  stuck in reset.
-
-[1] https://lore.kernel.org/all/20261028073024.25175-1-ansuelsmth@gmail.com/
-
+Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
-Christian Marangi (2):
-      net: phy: as21xxx: handle stale link status during autoneg
-      net: phy: as21xxx: handle odd firmware on loading
+ drivers/net/phy/as21xxx.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Cristian Ciocaltea (12):
-      net: phy: as21xxx: Fix LED index bounds check
-      net: phy: as21xxx: Use the correct mask for the speed status
-      net: phy: as21xxx: Correct the 10M speed status value
-      net: phy: as21xxx: Do not write the IPC reply to a NULL buffer
-      net: phy: as21xxx: Write IPC payload under ipc_lock
-      net: phy: as21xxx: Handle IPC payload write errors
-      net: phy: as21xxx: Reject odd IPC payload lengths
-      net: phy: as21xxx: Fix LED hw control set for unsupported rules
-      net: phy: as21xxx: Read 10/100/1000 link modes from C22 advertisement
-      net: phy: as21xxx: Configure autoneg advertisement via IPC
-      net: phy: as21xxx: Fix speed and duplex reporting
-      net: phy: as21xxx: Release reset before reading ID in match
+diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
+index 5fb06cd765cf..5b38c641329a 100644
+--- a/drivers/net/phy/as21xxx.c
++++ b/drivers/net/phy/as21xxx.c
+@@ -781,7 +781,7 @@ static int as21xxx_led_brightness_set(struct phy_device *phydev,
+ {
+ 	u16 val = VEND1_LED_REG_A_EVENT_OFF;
+ 
+-	if (index > AEON_MAX_LEDS)
++	if (index >= AEON_MAX_LEDS)
+ 		return -EINVAL;
+ 
+ 	if (value)
+@@ -798,7 +798,7 @@ static int as21xxx_led_hw_is_supported(struct phy_device *phydev, u8 index,
+ {
+ 	int i;
+ 
+-	if (index > AEON_MAX_LEDS)
++	if (index >= AEON_MAX_LEDS)
+ 		return -EINVAL;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(as21xxx_led_supported_pattern); i++)
+@@ -813,7 +813,7 @@ static int as21xxx_led_hw_control_get(struct phy_device *phydev, u8 index,
+ {
+ 	int i, val;
+ 
+-	if (index > AEON_MAX_LEDS)
++	if (index >= AEON_MAX_LEDS)
+ 		return -EINVAL;
+ 
+ 	val = phy_read_mmd(phydev, MDIO_MMD_VEND1, VEND1_LED_REG(index));
+@@ -837,7 +837,7 @@ static int as21xxx_led_hw_control_set(struct phy_device *phydev, u8 index,
+ 	u16 val = 0;
+ 	int i;
+ 
+-	if (index > AEON_MAX_LEDS)
++	if (index >= AEON_MAX_LEDS)
+ 		return -EINVAL;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(as21xxx_led_supported_pattern); i++)
+@@ -859,7 +859,7 @@ static int as21xxx_led_polarity_set(struct phy_device *phydev, int index,
+ 	u16 mask, val = 0;
+ 	u32 mode;
+ 
+-	if (index > AEON_MAX_LEDS)
++	if (index >= AEON_MAX_LEDS)
+ 		return -EINVAL;
+ 
+ 	for_each_set_bit(mode, &modes, __PHY_LED_MODES_NUM) {
 
- drivers/net/phy/as21xxx.c | 496 +++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 420 insertions(+), 76 deletions(-)
----
-base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
-change-id: 20261129-as21xxx-fixes-e934adae8841
+-- 
+2.56.0
 
