@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044836;
-	b=3muwFiedCBb0E67Eu6EC3CJxUv5n86O9Un1nfZnTj8HRvSzeHbba8bQjSOviFJ1qzhF3
-	 TfuUN8zQLQzhj3fSL95xaeidDLXWNEtq1agjQYYLAf5nFJXUVznrqvRoLt8JC9tEyNLGo
-	 2irpPVtVf7UqIQhjfNhlTfTNMsSVlhc8nQU5AhIZqqxuaXITdBH2ityVW8a7V0oywoBA/
-	 5EInMAlWhKIWpGuGMEVf1hksRntwl4i8y2syw3RfLrGRYKg+ieU6uPe+LTTyFHQu1R29k
-	 V1AZyVpJW5hSZaweksSnDx/o3et7NYU5gvW/Rtw3o4vQ9aHMg5jFfvEfCtRNz0Af5bQ==
+	t=1796044844;
+	b=3vN4dKEZk+m7capmJAISKO7zPB6cmTzMalq74WThidqZ0Y3LELZx1uxTfl+CKHG9Lljh
+	 Yo4bJgjd5N0/ZesOF5xnQ1PZD5n7C6aCrfn4PNtXZQMLSKarujRsAmz/5UEUlBUU5DoL1
+	 GQQckwgTXwLtDppwHBS1Abt7VX8Yv8V/LXahjMexjHuAIlKM5IaL6O1quRSrOLKQwbXY8
+	 DGN5DdzebUjN/42DOB2LbNKcuquVgnMtgllhNNu01jmX9XisGYvhP8jDHJootikSB38wQ
+	 fzChmrM/nQ7z74haQSIoCo2LSX62jHF9ZH2LhhGEEcJPN8aZCEfvQPqRkKaLaTovNXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044844;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=T7EIljKJOuve1UeC4Uf6FlBZ93eW6Y6RKjh0VwMLjeU=;
-	b=giF7y5IMH7N9FIc/HKYiuMtpNOs575YR0bkAqRpwSkFsBQv1uj1BOOoWQ0d8DQrOg9iA
-	 WYARKarvQ5pgJM4+eD/uGJ6kyxjOiHpngaRN1DsBYZaBv1pPYgnoZ4h7tOkxyZj6YU5W3
-	 nJBTimogR38D/f7gXr3ulWOlXKVcHIxyErZ8Ci62wcxD6fiUbQzz0Ba9szDnNZ6tCppgh
-	 7eZLEK5j8xcvAr6SYrg3iXdCxC35X2oWIh8UsnKp3u+wowzHUQV9DUNnKIeOB5/Wy5RRH
-	 aizmi1zRBURKpXA6YgOwjV6RtAJ7sIAXiU6xD69d2Ijz7lb4K2CZI0MhEcF1p+BZf+Q==
+	bh=iSBqRIJ8VqTzdDGRlYAIjYJ2cauBSrCZ3ZFT07PnA3I=;
+	b=EmidlB2wUVzfQGjDhLxc86WCtsUYDnmJUotrdMwZ1fIXJNqh/+e4umqlBs8V+iMXb3uS
+	 GTSEytaSi9FfsoXfQkNdWuxyoVtYKw2j8Zu7HZoBBzwHJyfhfMMgtDeoFL4igEb7nQ8xB
+	 SYr+Cv6SGWvL1j/GvVMBSitR4Hcsv7t5M4Q6EU5qs0DM7/nqHn5byuhiatd2Hf8f51Ie1
+	 Xuv7U2/XzHuCvI2vdw11fwD03r3ytY+MOy7IvLomvW6Ff+7PKT/XItM+jlqL4UHhT2Sgh
+	 JSHf/pWZtHNOHJd9lBJhvmesejj/KBXXda6Q0RcliE6Z7mI6bdA/LHYgujdyA82s33w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EMTsD+Fa;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="VvmYGP/j";
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE7D4606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE7D4606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8261606A329
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8261606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EMTsD+Fa
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VvmYGP/j
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796044836;
+	s=mimecast20190719; t=1796044843;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=T7EIljKJOuve1UeC4Uf6FlBZ93eW6Y6RKjh0VwMLjeU=;
-	b=EMTsD+FapWHNNtvjKN26e1raWHLZYFVaQW5BmtOV2yn2r6l8b3Idc9LlMjldV8gXstF38g
-	74q2Wzmf1xOBpmb70pz18qCMfw+MYH4s7qpwCKrXor9D1JunJ9ML5dboK5LCqIpd7b+5og
-	JQzv/doW6qXqjKbr7oT2RMVSPKHqmVw=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=iSBqRIJ8VqTzdDGRlYAIjYJ2cauBSrCZ3ZFT07PnA3I=;
+	b=VvmYGP/jT22rJJ78ahIX3PJxtoKcrikwx2QJ5dhEVFfREWkHOYAmPeHN4HUH3dpi4MRdSX
+	CxoJaEzruGI+s1W/MiDdkqbuD7zN/FUAIbmq+vWfwWlj7khDawkhLxW7LZnzRqiQY35/YT
+	67qYx3QY/+xieaktwbyQyI2dOYzFUKo=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-286-_C2B3JSHObSXnRGx1QJCIQ-1; Mon,
- 30 Nov 2026 13:20:31 +0000
-X-MC-Unique: _C2B3JSHObSXnRGx1QJCIQ-1
-X-Mimecast-MFC-AGG-ID: _C2B3JSHObSXnRGx1QJCIQ_1796044828
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-60-gtctHlRfM8q8-nRHEoXGAw-1; Mon,
+ 30 Nov 2026 13:20:38 +0000
+X-MC-Unique: gtctHlRfM8q8-nRHEoXGAw-1
+X-Mimecast-MFC-AGG-ID: gtctHlRfM8q8-nRHEoXGAw_1796044835
 Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 88B9D195C241;
-	Mon, 30 Nov 2026 13:20:27 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 110311802571;
+	Mon, 30 Nov 2026 13:20:35 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3BBBC1955F70;
-	Mon, 30 Nov 2026 13:20:20 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EBB7C1956086;
+	Mon, 30 Nov 2026 13:20:27 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -88,11 +88,11 @@ Cc: Petr Oros <poros@redhat.com>,
 	netdev@vger.kernel.org,
 	intel-wired-lan@lists.osuosl.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v5 2/4] ice: do not leave switchdev mode while representors exist
-Date: Mon, 30 Nov 2026 14:20:05 +0100
-Message-ID: <20261130132009.1176908-2-poros@redhat.com>
-In-Reply-To: <179585820824.3135.14448452752875011743@kernel.org>
-References: <20261127085714.1207361-3-poros@redhat.com> <179585820824.3135.14448452752875011743@kernel.org>
+Subject: Re: [PATCH net v5 3/4] ice: resync uplink filters after a switchdev session
+Date: Mon, 30 Nov 2026 14:20:06 +0100
+Message-ID: <20261130132009.1176908-3-poros@redhat.com>
+In-Reply-To: <179585821029.3135.15212524449373068553@kernel.org>
+References: <20261127085714.1207361-4-poros@redhat.com> <179585821029.3135.15212524449373068553@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,36 +106,73 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-On Sat, 28 Nov 2026 09:30:08 +0000, netdev-bot+sashiko@kernel.org wrote:
+On Sat, 28 Nov 2026 09:30:10 +0000, netdev-bot+sashiko@kernel.org wrote:
 
-> - [Medium] The new `xa_empty(&pf->eswitch.reprs)` check in
->   ice_eswitch_mode_set() is protected only by the PF devlink lock, which…
+> - [Medium] The end-of-session uplink resync is not retried if its promisc
+>   step fails.
 
-Right. v6 checks pf->dyn_ports instead, which only changes under that
-lock.
+Right, and the same holds for every failed promisc step of any VSI
+since commit e94d44786693 ("ice: Implement filter sync, NDO operations
+and bump version"), because the service task skips a VSI that has only
+ICE_VSI_PROMISC_CHANGED set. The next rx mode change retries it.
+Without this patch a promiscuous uplink got 0 of 20 unknown unicast
+frames after a session, with it 20 of 20.
 
-> - [Low] The commit message understates what this patch fixes.
+> - [Medium] The patch adds two more open-coded `while
+>   (test_and_set_bit(ICE_CFG_BUSY, vsi->state)) usleep_range(1000,…
 
-Right. On the E810-C without the patch, devlink port del of the SF port
-after the switch to legacy returned 0, the representor netdev stayed
-registered, and KASAN reported a slab use after free in
-devlink_nl_port_fill() when the port list was read. The v6 message
-says so.
+The new sections have to exclude ice_vsi_sync_fltr(), and ICE_CFG_BUSY
+is what it and the VLAN ndos already use for that. Replacing the bit
+with a mutex for all its users is a cleanup for net-next.
 
-> - [Low] In ice_eswitch_mode_set(), the new
->   `!xa_empty(&pf->eswitch.reprs)` check (ice_eswitch.c:358) runs before…
+> - [Medium] When a session ends, the uplink's primary unicast MAC filter
+>   is rebuilt for port_info->mac.perm_addr, not for netdev->dev_addr, and…
 
-Right. v6 checks only on the way to legacy. With an SF port and DCB on,
-switchdev_inactive gets EINVAL "ice: Unknown eswitch mode" again, as
-without the patch.
+Right, and it is older than the series. ice_eswitch_release_env() has
+added back the permanent address since commit
+1a1c40df2e80 ("ice: set and release switchdev environment"). With a MAC
+address set on the PF before a session the E810-C receives 0 of 20
+frames to it after the session, with and without the series. The v6
+message names it as not fixed.
 
-> - [Low] The new gate checks whether pf->eswitch.reprs is empty, not
->   whether SF ports exist.
+> - [Low] The commit message does not say that this patch needs the earlier
+>   patch in the series, "ice: stop the service task before the PF is…
 
-v6 checks the SF ports. The failed xa_insert() in
-ice_eswitch_update_repr() itself is older than the series, from commit
-fff5cca345a6 ("ice: update representor when VSI is ready"), and is not
-changed here.
+Right, v6 says it.
 
-pw-bot: cr
+> - [Low] In ice_vsi_sync_fltr(), the ICE_VSI_ESWITCH_UPLINK gate sits
+>   after the uc/mc MAC-list sync, and ice_eswitch_resync_uplink() leaves…
+
+Right. v6 drops a pending filter sync when a session starts. After a PF
+reset of a session with one VF and the uplink down, v5 had 2 more MAC
+rules on the uplink than without the series, and v6 has none.
+
+> - [Low] A promiscuous VSI that already holds the DFLT Rx rule never has
+>   VLAN pruning turned off.
+
+For a promiscuous netdev ice_cfg_vlan_pruning() does not turn pruning
+on, so it stays off as ice_eswitch_setup_env() left it. After a
+promiscuous session the E810-C with the series receives unknown unicast
+on a VLAN the PF is not a member of 20 of 20 times.
+
+> - [Low] The new comment in ice_eswitch_disable_switchdev(), "after
+>   is_running is cleared, so no rx mode change is lost", assumes…
+
+Right for weakly ordered CPUs. v6 adds an smp_mb() before the
+is_running test in ice_set_rx_mode(), paired with the
+test_and_set_bit() in ice_eswitch_resync_uplink(). An x86 host has
+not shown the difference.
+
+The sashiko.dev review of this patch, which went to intel-wired-lan
+only, raised one more point.
+
+> - [High] ice: ice_vsi_sync_fltr() re-adds uplink MAC filters during
+>   switchdev
+
+Every session that starts with the uplink up does that since commit
+44ba608db509 ("ice: do switchdev slow-path Rx using PF VSI"), through
+the sync that ice_up() queues in ice_eswitch_setup_env(). On the E810-C
+the uplink had 4 MAC rules during such a session, on base9 and on v6a
+alike. This patch does not change it, and the v6 change above removes
+the one case v5 had added.
 
