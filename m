@@ -1,74 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052712;
-	b=TwShPjerrHYH0RRhdKh2AgW4vcedAYhYnLdpQzC8QzIXfNrIYAfMrlQfSOKiGdpJGxX1
-	 A5AFT37EvdE9Pz5nHrEw2NKsJGsnM8MDZHzrBXWkMnIoKzKSSoV07mGB9zNPCRo0qv5MW
-	 vBbxJtR+Oz7HGOQnIs99clqGbLThjRIgeFw3bmOYeMXF7pbIZO/H3mN+ncl/SeW7X3isy
-	 2W7k8cA4S/1VkmhGk38MK4zJXPSt8OS58NkLH/sqFUZsNuawFhXuE0Eb7pfY7goSNWXfk
-	 kJ7Zh0YlV5aZpqeJU162KOv5H1pkECKwViQLzgXCEMtC25Ba1myOICUBt8Nhmj6LEJQ==
+	t=1796052944;
+	b=o1k6JyNAGxC8Oy4+E+fKMXNCvTzuR+uQoGSyrNJCbEHYcdQ1nx60x4qfTS9avFXVpC87
+	 dhhr7JEfeYijE5YnAF4YtTzLNcP1K/xes1TqqLDRceoc7NT4FIU3PIp0CYIT0Eh+DlaiZ
+	 LAt0sXQe5X819K8M/h4GQQQGwo+UiSrRKV7UFk46oqc7JYLc4XTUa+pSz8vjSOovmLpGT
+	 pvJ9Qu1kAKHr7sefLbUVfNhr3ic1CUIqEy8UkVp7T6t3xAEh84GupQWzcnHMG7PCV4c47
+	 m+F4ArRn4nGxPoms/cZlFaaU/w0ihnbqXD9rN4YS1ddnY0rEY69khDkSRYH5q4tAJZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052712;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=SGSJ4yecW4DaAx1eRJk/SEd2jC3U7wVsqKEOKO7n4xU=;
-	b=LhuvS3dCI6oTLXGhHBQXdd+0NWWYjplyuYwRXIsyo9UgsjLGsUH0uNr0T164kn4M/c4C
-	 mw5mN+M1ZJExw0nd7wgV93WhgQuaO/l88pBmZysGHhBiGjCF4n23e3CU0quAuoGJgc++U
-	 b8J/zx6JUdMlK9OAP6QNJ6/U4uSvcWoPeD+axBoQ1mP8tNW6lRra+BdFBoFQ2s6zcvoME
-	 STxy5pYJOgYZ4dlAThgoXHgw5cCiGYlu6ZS/qentsRKyIAO4EknRrJ/bwgDxlGDi06vjC
-	 /KMSCV7941OQbquMbU6rdOII4r0q34B5RYSm7z5WeyBGsqETYSsE2jZC4BvURfVIe1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052944;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=wQ6JG85yB81gwH07UuqmTgsVrROL+7eCyuIu8kNOAcc=;
+	b=m/5TepZnRCWHsYPcsjvH71ekdDzQiPxgLRr4NjzAKnU7V0hyoi3TX1MNsnCF4AvQ+LnQ
+	 SiT7NgoXSY4zfMjAQNI8fHxGtS4Tq9RqsTUJXbkf2G4fRIoviCpKUMPcs/0ha1WvKT/ED
+	 Qx4H8RS+tOyiFyryGGNw8Tx4j9qGso8sOvMm+jxU/pzR+QAJ1+cP9hWXUNW2b4tXiIT1H
+	 9pbeaO0nVSgLFxzFiS8YdDz847l/Qm1yrnn9OlO4uIwONXhH2/j17MjACpuYTTYZ+gXqU
+	 2BXP/eYZqEdpjLKrga0apMY7hvPbw16CYHcPxnLjeJiOYDjwIeJCZNFvb8afqNHPBfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m7By6KC3;
-	arc=none smtp.remote-ip=74.125.224.71
-Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfoDHn81;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9818606A683
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 15:31:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9818606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A6C606A31C;
+	Mon, 30 Nov 2026 15:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m7By6KC3
-Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-679f81d5d7bso17280231d50.2
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 07:31:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796052711; x=1796657511; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SGSJ4yecW4DaAx1eRJk/SEd2jC3U7wVsqKEOKO7n4xU=;
-        b=m7By6KC3NGBD/OBuGA0NWDsc4rPOu3VL436ucbt4GUm93nruSZ4lq574j81nxTpEJz
-         QEU2y0gHhoaf/N7DvS0Z9ZhzKjxYTcMdDIwyO6PC0U2P8V2a2kHgbfp70cGA2szWdzde
-         12JiqoAP3kXihxI/PyRTtJEl0dN/Uy/OqBJ7gTLI95u+c+63cCLlXajYCDTcH7YDOgyt
-         cLHNXxKD/iEsgDFKXtwSwG59EpZGTHTeemJ+KkM8v5IVPxc4noQ162mrHe1qN8DnzvP6
-         w6yrge3ob0gPEUise9gZFHnX8NFfsiqAhigG6uC9U2z1dDQzl7g75tI3HFWsL79D8JAv
-         KeIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052711; x=1796657511;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SGSJ4yecW4DaAx1eRJk/SEd2jC3U7wVsqKEOKO7n4xU=;
-        b=POvjY2hGbEcqhjnqbzrn9IrEOykOXGnYv594yjI/QVrXMwCMjABBV6IwjNnUVG0S9M
-         WlhpNsgFEvdTgNgchUY9xsht+Jjernd+67EQz6CDlWmj/DcdDHwkW/KtJoUed3NKQia5
-         V2fXI51XWV1JsrGvBPjfrz1AQcZyd+DDgYBiy2oToBuhFDRwSh/A58oGfr82GHjz2/T3
-         m17/LhV3GoZHMEvFu0BEYGQUsKjyRKkTeEXFWhUfTkAn7JLxtFov2FZowaJh4KZzfLtL
-         3EzyRzY1HWJCorOSJNHNnqyyoqABv+OHFnwArcuOQ3pGX73zXkQUikOcAM9JegEo22yM
-         8g1w==
-X-Forwarded-Encrypted: i=1; AL+hErFfilkH+gkhjElD2VD2AoLknTpcndVlEZV2/MUDI18QiIneWYi/O0EAXxZBcJLQJuo6e6GK6IM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fQ6cSehoIIRbv936E1jNzaHhGKrXFuJ1D8Qyfo6gJC8SoXFDm
-	bLZ+mrzhKM2I5GzIfal3I0aQA0xjO/tU+TIrT7lHGml5JHrJvLXytbKB2PQtk43nkKf2SWxlldV
-	8avhxXF0BBA==
-X-Received: from qvbpx16.prod.google.com ([2002:a05:6214:510:b0:91e:b452:ac2f])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690e:4093:b0:67e:9b9c:e8dc
- with SMTP id 956f58d0204a3-67e9b9cf102mr891026d50.87.1796052710377; Mon, 30
- Nov 2026 07:31:50 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:31:49 -0500
-In-Reply-To: <20261125055416.1987174-1-starchang@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfoDHn81
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6B21F0089F;
+	Mon, 30 Nov 2026 15:35:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796052944;
+	bh=wQ6JG85yB81gwH07UuqmTgsVrROL+7eCyuIu8kNOAcc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=HfoDHn81CvYJcnKVOWlXo9AWhO5rBQ6nOrOzjNpNGXWzwckXmI0pts1wLCo/wkFex
+	 qpJNuiCXMi4Oewzk6iWWc6ijLf1wKfBpXfppx2chQR2ceMf37lNxYUomNIoeYthKjw
+	 jIjW4HAlfpT1fgC7snMjRVpA9o4jfYu3aB3x7+GlypmYkttXF9KA6AU+FVBnGAjxoJ
+	 Ju0MOhLl+vwStLjHwQnmjToGXFYvsjfSk9bkPe8N/h6U44sJI0OTlXjfDjr2krSw2w
+	 FxKz2RuD708m3JMcL6h2t0C6CIhyQoqlOKReHZ/Wx1I6pwtSNAz3VU1HjXgqNjiHH5
+	 ryDftgfC2b5YA==
+Message-ID: <6c029802-08ca-4858-b0e1-63e40c6c75fc@kernel.org>
+Date: Mon, 30 Nov 2026 16:35:34 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,96 +50,207 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261123144535.155300-1-starchang@google.com> <179553165359.3135.5730863120205025514@kernel.org>
- <20261125055416.1987174-1-starchang@google.com>
-Message-ID: <willemb.22688a3beb69d@google.com>
-Subject: Re: [PATCH net v7] arp: Do not update neighbours from ARP in L2
- multicast/broadcast frames
-From: willemb@google.com
-To: Star Chang <starchang@google.com>, netdev-bot+sashiko@kernel.org
-Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, Julian Anastasov <ja@ssi.bg>, Johannes Berg <johannes@sipsolutions.net>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, wangroger@google.com, starchang@google.com
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 0/4] net: skbuff: limit pagecache folio refcount
+To: willemb@google.com, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Stanislav Fomichev <sdf.kernel@gmail.com>,
+ Simon Horman <horms@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Kiryl Shutsemau <kas@kernel.org>, Song Liu <songliubraving@fb.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Rik van Riel <riel@surriel.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
+ Pedro Falcato <pfalcato@suse.de>, Chuck Lever <cel@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ stable@vger.kernel.org
+References: <20261126-skb_refcount_overflow-v2-0-a6f600a5634a@kernel.org>
+ <willemb.135c84bda1f65@google.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <willemb.135c84bda1f65@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Star Chang wrote:
-> Thanks for the review.
+On 11/30/26 15:42, willemb@google.com wrote:
+> David Hildenbrand (Arm) wrote:
+>> Hi,
+> 
+>> This is v2 of the remaining folio refcount overflow fixes that should go
+>> through the net tree, ideally soon. They address the known cases where
+>> networking can still overflow the folio refcount by taking unbounded
+>> references.
+> 
+>> The series is based on Linus' tree, which includes the MM prerequisite
+>> c6c9a4c1c9a16 ("mm: limit pagecache folio refcount when splicing into
+>> pipes") that adds the refcount limit checks to try_get_page().
+> 
+>> More details in [1], but in essence:
+> 
+>> There are ways to overflow the folio refcount and cause trouble either
+>> by letting it go negative or letting it go all the way back to 0.
+> 
+>> This is particularly easy with large pagecache folios, where page table
+>> mappings can "easily" create many references. The MM changes limit
+>> references from page tables, GUP and pipes, and leave some headroom for
+>> races, other bounded refcount users etc.
+> 
+>> However, skbs can easily multiply folio references, so any such skb path
+>> that can take unbounded folio references must also obey the new limits: we
+>> must use try_get_page() to obtain an additional folio reference and handle
+>> failures accordingly.
+> 
+>> Patch #1 introduces skb_frag_try_ref() and skb_frags_try_ref() and uses
+>> them when copying skb frag references. Patch #2 covers rearranging
+>> frags. Patches #3 and #4 cover splicing pages into skbs and splicing data
+>> from sockets into pipes.
+> 
+>> We use existing failure paths where possible. Socket splicing returns
+>> the bytes already spliced, or -EFAULT if no data could be spliced because
+>> try_get_page() failed.
+> 
+>> Net paths that take folio references that I don't touch because the
+>> references are either bounded or the paths are not relevant in practice:
+> 
+>>   - skb_split(): each reference needs a new socket-charged skb.
+>>   - IP-TFS reassembly: each reference needs a new inner skb.
+>>   - io_uring zerocopy send: each piece is charged >= 4 KiB of TCP memory.
+>>   - kTLS software splicing: only transfers references from the pipe.
+>>   - kTLS device offload: pushing the record fails in skb_append_pagefrags()
+>>     (patch #3), so a socket can exceed the limit by about one record.
+>>   - AF_XDP zerocopy TX, nfsd splice reads, sockmap / sk_msg, espintcp:
+>>     bounded, or require privileges / special setups.
+>>   - Other driver-specific paths: not looked into for now, as I can neither
+>>     test them nor see if they actually trigger unbounded references.
+>>   - page_pool and net_iov frags: not pagecache pages.
+> 
+>> The original refcount overflow problem was reported by Anthropic; we
+>> knew that it was possible in theory, but didn't expect to have easy ways
+>> to trigger it. After fixing the splice issue, I used AI to identify
+>> other unbounded folio refcount users, and it flagged various skb-related
+>> paths. I made it actually reproduce unbounded references. These patches
+>> address the paths that were actually reproduced.
+> 
+>> I ran tests before and after applying the changes, using a kernel with
+>> reduced folio refcount limits. These tests focused on exercising the new
+>> error paths and checking that the refcount limits were respected.
+> 
+>> These tests covered AF_PACKET, nft dup, NFQUEUE, software GSO
+>> segmentation, TCP receive coalescing with dropped ACKs, and socket
+>> splicing.
+> 
+>> I also ran the following networking selftests successfully:
+> 
+>>   - net:tls
+>>   - net:udp_splice_checksum
+>>   - net:udpgso.sh
+>>   - net:msg_zerocopy.sh
+> 
+>> If there are any further tests I can run, please let me know; help with
+>> testing would be appreciated as well, as I only have access to limited
+>> hardware and have limited net experience in general.
+> 
+>> [1]  
+>> https://lore.kernel.org/linux-mm/20261112-refcount_overflow_stable-v4-0-ad3deef0bd23@kernel.org/
+> 
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> ---
+>> Changes in v2:
+>> - "net: skbuff: limit folio refcount when copying skb frag references"
+>>    - Fix skb_zerocopy() kernel-doc indentation
+>> - "net: skbuff: limit folio refcount when splicing pages into skbs"
+>>    - Mention nfsd connection teardown in the description
+>> - "net: skbuff: limit folio refcount when splicing from sockets"
+>>    - Propagate the error through an "err" pointer
+>>    - Document the skb_splice_bits() return value
+>>    - Update the description accordingly
+>>    - Drop Pedro's Ack
+>> - Extend the cover letter
+>> - The GVE issue sashiko reported has already been fixed in commit
+>>    3946899dbeac ("gve: fix RX page refcount overflow from INT_MAX
+>>    pagecnt_bias").
+>> - Link to v1:  
+>> https://patch.msgid.link/20261118-skb_refcount_overflow-v1-0-5551b4954c3f@kernel.org
+> 
+>> ---
+>> David Hildenbrand (Arm) (4):
+>>        net: skbuff: limit folio refcount when copying skb frag references
+>>        net: skbuff: limit folio refcount when rearranging skb frags
+>>        net: skbuff: limit folio refcount when splicing pages into skbs
+>>        net: skbuff: limit folio refcount when splicing from sockets
+> 
+>>   include/linux/skbuff_ref.h |  53 ++++++++++++++++++++
+>>   net/core/skbuff.c          | 117  
+>> +++++++++++++++++++++++++++++----------------
+>>   net/ipv4/tcp_output.c      |   8 ++--
+>>   3 files changed, 134 insertions(+), 44 deletions(-)
+>> ---
+>> base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
+>> change-id: 20261117-skb_refcount_overflow-75a0034e469e
+> 
+>> Best regards,
+>> --
+>> David Hildenbrand (Arm) <david@kernel.org>
+> 
+> For the series:
+> 
+> Reviewed-by: Willem de Bruijn <willemb@google.com>
+> 
+> Thanks, David. Btw, definitely no expectation that all sashiko low
+> severity comments get a response, let alone are addressed.
+> 
+> The series has a merge conflict. Just figuring out how to best
+> handle that, but an LGTM in the meantime.
 
-> > [Medium] Should these packets be consumed instead of dropped?
+Thanks William! Just let me know if any action from my side is required (rebase
+against a specific branch, resend, etc ..).
 
-> I chose to drop them because, with the knob set, ARP in L2 BMC frames
-> is rejected for neighbour learning, similar to how the IP paths drop
-> unicast packets in L2 BMC frames. But you have a point that ordinary
-> broadcast requests for other hosts would then show up as drops. I'm
-> fine with switching to consume_skb() or a specific drop reason if the
-> maintainers prefer.
+-- 
+Cheers,
 
-> > [Medium] ... changes the semantics of an existing IP-only knob
-
-> This is intended. With the knob set, ARP in L2 BMC frames is not trusted
-> for neighbour learning: a forged GARP or broadcast reply/request with
-> sip = gateway is exactly the attack. Ignoring announcements and arp_accept
-> for such frames follows from that, and the knob is opt-in
-> (drop_gratuitous_arp already drops GARP entirely).
-
-> The same applies to IPv4 link-local peers that broadcast their replies
-> (RFC 3927): exempting them would let an attacker forge those entries
-> again, so I'd rather keep it strict and document it, if wanted.
-
-The following two likely are rewordings of the same issues raised by  
-Sashiko.
-
-     Reusing drop_unicast_in_l2_multicast to block all L2 BMC ARP learning  
-changes
-     the semantics of an existing IP-only (RFC 1122 3.3.6) knob that was  
-introduced
-     separately from drop_gratuitous_arp (commit 97daf3314550). Existing  
-users with
-     drop_unicast_in_l2_multicast=1 and drop_gratuitous_arp=0 will now  
-silently lose:
-       - IPv4 link-local (169.254/16) connectivity against RFC 3927 section  
-2.5
-         peers, which broadcast ARP replies (INCOMPLETE entries will never  
-resolve),
-       - GARP failover updates (VRRP/keepalived/bonding/arp_notify), and
-       - arp_accept for L2 BMC frames.
-
-Is it in any way possible to address the underlying bug, without such a
-behavioral change?
-
---
-
-     >  out_free_skb:
-     >      kfree_skb(skb);
-     >      return NET_RX_DROP;
-
-     [severity: medium, confidence: high]
-     Every ordinary broadcast ARP request for another host on the LAN falls  
-through
-     here. Before this patch those frames exited via out_consume_skb  
-(consume_skb()
-     and NET_RX_SUCCESS); now they hit kfree_skb() with  
-SKB_DROP_REASON_NOT_SPECIFIED
-     and return NET_RX_DROP through NF_HOOK() -> arp_rcv() ->  
-netif_receive_skb(),
-     triggering constant dropwatch/drop_monitor noise and inflating  
-rx_dropped in
-     drivers that check NET_RX_DROP (compare arp_rcv()'s explicit consumeskb  
-comment
-     just below).
-
-     Jumping to out_consume_skb here (and removing out_drop_dst) avoids  
-spurious
-     drops on background broadcast ARP requests while still releasing  
-reply_dst. (If
-     drop visibility is specifically desired for broadcast ARP replies, only  
-drop
-     ARPOP_REPLY with an explicit drop reason and consume ARPOP_REQUEST.)
-
-Is that last suggestion a way to avoid too many false positive drop counter
-increases? Else, consume_skb is probably preferable overall.
+David
