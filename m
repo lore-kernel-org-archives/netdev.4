@@ -1,59 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030614;
-	b=Q+mcUxMl8TuYD++b4Z1EDEkUqBYs7L+dc+o20jpz0KCiKfYd+uL4WtJi6CDFCihAro6V
-	 2650jMSntbC/8MVowscMClgOCv8iYJ2Tw/dz/qiLevDo8wKHG+FdiHnlFdCH+W8KMqv+z
-	 mn/xX9EWRSHR6v+39TiiEHtuJU1nIPEzMuoiq9qKHVD8FZBXr29zn5mi5zSVgtXzDiseK
-	 Y9dsnBDcyPrloPzlLXwjNfZSLGRVaxOb1Gs6E7iu9tZGQ1WpP43l5tLPGC0fRh6cSvShh
-	 36k+yuSzgjm8DZWSe6qKwKRsviyan3uWIOPS5mXd8Xs38pnu0trLHoRih2WUgE0ufvw==
+	t=1796031606;
+	b=X5z6jX6lfSpBPwAoai/jZqBSq8CweUD8BGsNnH+S+BXb0KTaYus7SbVq7EYt67Lgmr7/
+	 6ilXKAMPJ61cxfzh04H7XkfE7u+u1vPCPO46vevFk87qdOIDrkKO1OXx1LFYDDK8JGGyp
+	 opc/3Lvq5Dj0+vRMjZLa+rAnw+AIMQI620eaIN3flAP2tP7chw9hph5CQBv8jJjYrWIQZ
+	 rlucIj7Vz2I03lMnvzGVLRS4zmZ0cBaCebgpbstgE/i+y7vzvp1xAirE/TEVxPkDsbT9w
+	 SlBalzf3nil5V0uWD4UMia1wsvsrKinf38W0EsGB8ktFA8SslHvHS0nq5FzGaLoZTqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030614;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=nE1GFsDqLxEtfh/hfAXkKVbQGkc/waEjQnmJivR2gjGntKAXBar/p1LeZBtPOIqasHEv
-	 3i9ecT4+9/mVLB4Sd8ucrLGauq+ZjVOSGPOLw0vpm+LkagpWjre0I1nAWC0NBhOB7IZrm
-	 m9QczRTS1Y9cCa6xW+H8FF4JwUznJf0FADxCuLb8mWNPV89vKCu8G0RIGMoeKzjjxke7G
-	 dunsj1VTAcH8EvRNBWIG7qzrdHL9p+EkxSA6R3SWu8VFFzGkO3/hlARRfuQo+EPZ6xZQe
-	 jKrUD5qEOUx5DotVOxry3hoaQkbAgn70Se8Y0xrYOkr9/03GuJWjHhhxoTwLaaefzVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031606;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qEoE7G/4I2z/ZJitY+3BOTD+FktANRg+ZUUwlDFTPtE=;
+	b=isbgCNylhqnGJJaeQDa5eqvgLTd5hF1GADI8q7uWpExZ2EmcZ5UXcDf+VFe7RdPkpIeL
+	 c8RufJ/sqQHknPKuxo1xQ2FkBjZDsZbmkRSLY2cWP5dXYo43NmZrhMCvCo/6aqd/3PNlV
+	 6KiEPdQcjZ2NUwciJRB2RsxwLyQpGiOzCKDQQVeg4qugw+919DCj81N7vagFQnXcLTZXT
+	 tMTJQUUXmMYyxIu6v/pZruR6MLfNhGyZ3khO/BPXHzyjKwB71tep0IHACsdM6RlbrnuMc
+	 M3h+0h5xlU6dFc/A6oqeyLikO/TxHjDqrVqP/TdlLU9CERYAcGYs5GjZ/8aqQOTdN/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEn4vtLn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMBwkYHq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE5D606A31C;
-	Mon, 30 Nov 2026 09:23:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A26CA606A31C;
+	Mon, 30 Nov 2026 09:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEn4vtLn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF47F1F00896;
-	Mon, 30 Nov 2026 09:23:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMBwkYHq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678B01F000C1;
+	Mon, 30 Nov 2026 09:40:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796030613;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VEn4vtLnx0P63Q5QPoULB9T9ZT6GsYy/Tg6+WTXnQzABeFC/aCBsdBMWh6KHD69uf
-	 DGd8G19XIaxi2xpRYv3smL70ZSDQsprSqd1k7YZviy+xCWa+kr76Z+G/wABGsdSIhO
-	 /hr5e4dsixAhCDpeVvPpgZbVPz+LmRvxHQzl+6/OTq03gZTgpEdsdJIMWAYRTydY5S
-	 OBVpWMpCgE65dFdAaVfXjUoV2rEI0vCpc4UvJfCgpCThK6pXt46fPEQcPQ5oY1jTQH
-	 JcyRc9WaernuSeC9paiqYhC4AC9vlY2KM5S01rwuqrGdDZpCPIKWHkuHDXBF+LVSyx
-	 NBNxwPg1kxHmw==
-From: netdev-bot+sinfo@kernel.org
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, kernel@pengutronix.de, stable@vger.kernel.org
-Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
- completely before register_candev()
-Date: Mon, 30 Nov 2026 09:23:32 +0000
-Message-ID: <179603061245.3305.11118471376964921928@kernel.org>
-In-Reply-To: <20261130092003.1946901-2-mkl@pengutronix.de>
-References: <20261130092003.1946901-1-mkl@pengutronix.de>
- <20261130092003.1946901-2-mkl@pengutronix.de>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796031605;
+	bh=qEoE7G/4I2z/ZJitY+3BOTD+FktANRg+ZUUwlDFTPtE=;
+	h=From:To:Cc:Subject:Date;
+	b=KMBwkYHqxA3rHI1jUJ5B34FgeAexC4GQXJwjrHm2ei5pYcGT1I7ZWMWht1CXwwXn9
+	 BNFlDxF7ob6HNCFfJ3jUFl6JLFVirq0npG/aag5gMNTteixRofLBNR/U8oi3n3E/GN
+	 RldkYSjJhLjoBJ2hPcjsgTz8yyLsCsCyLqO0NYMo/W8Umun019gRRnTsAvsdAI2gwb
+	 tMqjApXWoqe8NSTEEoEDGsMjL55ylx5aTUQAfsMnVavL+DzGq3uiwuo/obW4Z0o2XW
+	 RHlFdk2Fg6MDQ2JWc5erTBGoCEkSmJliG3zmEiiN00tLuCy6eoP8Is/AK8HyJAOI4V
+	 fbk584DrOeh7w==
+From: hawk@kernel.org
+To: netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org,
+	mkroemeke@cloudflare.com,
+	matt@readmodwrite.com,
+	kernel-team@cloudflare.com,
+	hawk@kernel.org,
+	simon.schippers@tu-dortmund.de,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Toshiaki Makita <toshiaki.makita1@gmail.com>
+Subject: [PATCH net 0/3] veth: fix lost NAPI wakeup with threaded NAPI
+Date: Mon, 30 Nov 2026 10:39:57 +0100
+Message-ID: <20261130094000.2022376-1-hawk@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,22 +70,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+From: Jesper Dangaard Brouer <hawk@kernel.org>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On ARM64 servers (Ampere Altra Max) with threaded NAPI, veth TX queues
+can stall permanently. The peer rq has rx_notify_masked set while its
+NAPI is idle. Producers then skip scheduling NAPI, and nothing drains
+the ptr_ring. With a qdisc, the TXQ stays stopped, because of commit
+dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to
+reduce TX drops"). Without a qdisc, veth silently drops all packets for
+that queue.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+The cause is a missing write barrier. __veth_xdp_flush() stores
+rx_notify_masked = true, then __napi_schedule() sets
+NAPI_STATE_SCHED_THREADED with a relaxed set_bit(). On ARM64 the second
+store can become visible first. An awake NAPI kthread on another CPU
+then runs a full poll and stores rx_notify_masked = false, and the late
+true store lands after it. Commit 68468d8c4cd4 ("veth: fix races around
+rq->rx_notify_masked") opened this window, when it moved
+napi_schedule_prep() before the store.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Patch 1 is a failsafe. It enables dev_watchdog for veth and recovers
+the peer NAPI on TX timeout. A TXQ wake alone does not help, because
+veth_xmit() hits the full ring and stops the TXQ again. We found the
+bug fixed by commit 5442a9da6978 ("veth: more robust handing of race to
+avoid txq getting stuck") with a similar watchdog patch in production.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+Patch 2 is the fix: smp_wmb() in __veth_xdp_flush().
+
+Patch 3 adds the same barrier to the re-arm path in veth_poll(). That
+path can only race when a socket busy-polls a threaded NAPI. The patch
+moves the schedule sequence into one helper, so both paths share it.
+
+herd7 litmus tests back both patches, for LKMM and for herd7's arm64
+model. Without a barrier, the bad state is reachable. With patch 2
+only, it is still reachable through the busy poll re-arm. With both
+patches, no test reaches it. Tests and results:
+
+  https://github.com/netoptimizer/veth-backpressure-performance-testing/pull/15
+
+Testing: in virtme-ng we starved the peer NAPI kthread for 12 seconds
+under a UDP flood, on 6.18 and on the net tree. The watchdog fired, the
+queue recovered, and the kernel log had no warnings. The test cannot
+reproduce the ARM64 race, but it shows that the watchdog recovery
+works. selftests/net/veth.sh passes. The test is here:
+
+  https://github.com/netoptimizer/veth-backpressure-performance-testing/pull/14
+
+Jesper Dangaard Brouer (2):
+  veth: enable dev_watchdog and recover stalled peer NAPI
+  veth: order rx_notify_masked store in the veth_poll() re-arm path
+
+Marek Kroemeke (1):
+  veth: order rx_notify_masked store before __napi_schedule()
+
+ drivers/net/veth.c | 63 ++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 52 insertions(+), 11 deletions(-)
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.0
+
