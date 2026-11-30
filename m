@@ -1,87 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018357;
-	b=Og2tRLXAsQKsQIVc72HMuu5YPyV/s4RcQnt4JYJbPCOc14sO6JaSWJtJtK8oG3CqBWKR
-	 9BUN/mM/4L8Q3krOm07s349IVAGjPfk1q1DmQrcot7vNqidGtFyYhJ+O7X/lOI8N+X/m5
-	 PUXCIS/qXAoujKkHiHctWWzNk93KcoVRzS5gMfXiGcWsNhTbY3/4jvvDokzWc0JM1oZUH
-	 BKGxYB40wjcYq33Sf6vOsbP42am+W5C4dbPZfBSeh+HGMqwTrSh4gSq9T5RFgs0uB5mzy
-	 ORPBwZl9jEZ626daqme8dPGBwSzVhrgHaIShekDiLt+GnH7uzcVZ0lux0JDCQVHnrIQ==
+	t=1796018531;
+	b=NbH0ZCvbg3PHJtX+xZLc+5f8SPI4DmJjz+f/aIxscaA9mYs9ppjjJiCGdJwLvVhzbVnH
+	 dnHV2gnQGj/m8XCoeVj6zs+2KSDUNnSl49HH9DbATIG168fYvF7lI3d0nV+JxfexB+j89
+	 q5acMhUPG6lcuHMoCq011sEc6HWwbOvE+S+b0baEfcnDWLSlfjm4qum7hFYcL/Q0VM68R
+	 FMzT2t7X4M9adb/u7Ckm9dtARFqPbIH1Vcj/qypzlJPwe68ihkJ+YEraSqSiKhjT/0gE2
+	 WVps69+4n50C5CjlsLxgVopOnQ/xzJVfpcemwnti1QwJ7vQlm8oiLoVkXyomp9iA7SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018357;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YtlzsJnriEwjAAJi/L8xYpt1i+zZgkPw00taynsmp3o=;
-	b=LGLIupIvC4xxxu8H0o9KuqLL39D6L5//kJXGE8KJHc6Od3xsaNEy9YMtfohEQOw+0yI4
-	 SuNz1b2W3J6HDFuvXif5LcqkwsYAorNPQ/gqLlPimiQMqcGWDjWPrOtEtBBj+uvASERTg
-	 FtsRoKFjnEiEUucPW54SwQSVgVp1+rNYdBm//PjFM3+TQ517U6BHRy6YQV4Fjw90ez77K
-	 fBPgXq1+ryCE/zI4fSFzhpTVYPm4+foZlN78JDjGT8IsEPuAu5VLOmXmmlmhDsKvkVgCt
-	 7o06+xwjiXKq8ckTNmZ05ba/PxHiNZGAdTKX6zHFbjNIXdXqCDl6elZPD9GSw56vPUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018531;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=tlTUw0o3V9petdu18trztsK18DRWtt4JmQB34+FZjq0=;
+	b=RIhzBshOUZPH5n4aOVStTTdPAZv4aT/pLonFuWrmczwJ+IwFN8ig5aNj9FIdGVL3X+Md
+	 PURTKpePSw4yr4OewhLUdp8hj5T09sWguZE8oSOw8X6g2Pnz6X+emW6tX6CwHHacuKNr2
+	 qLZEeiV+ujFjakYqWn/d0cqWHsiMk8I+0N3gKis33wrOtowfigtA71n06fQUD65MQXFL7
+	 hrkO/6qjSGphxTYg1fEcBtg9CLVZ/BSU9PXIupVkdd3X5jhJHsAkDVshJ3BC/ZvwnrOhE
+	 qSeCPJ56fHwGOum7xDsDJ0+yErGjtq2TBilJWXNjgfEywvVzvCYrG30u9tID6EfXsSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lTpgwkRl;
-	arc=none smtp.remote-ip=95.215.58.240
-Received: from mta1.migadu.com (out-240.mta1.migadu.com [95.215.58.240])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJhM2NnZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44302606A32C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 05:59:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44302606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB038606A31C;
+	Mon, 30 Nov 2026 06:02:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lTpgwkRl
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7D8uRs9RXYu0tQiUcHPAAjUuViVqzcHfhD95+M1YxiY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796018354; v=1; x=1796623154;
- b=lTpgwkRlpNaraMLHOPWrx9TBvYLj8iUbXNAiRz2X9cr6MvpMI/BZ3UNih2qPH8BxREfZ3wUW
- u4s5A4oUHOOShic7T/rnwHce3C09QSu6LuA5ECmrnoAxc7S3+MMRgQ630e7dkAc47YTX3jwDG6C
- EQ1Ecuq1dE/Xpm1GCfUL59S4=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 18aa0b0a131a3350;
-	Mon, 30 Nov 2026 05:59:14 +0000
-X-Mizu-Trace-ID: 18aa0b0a131a3350
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 30 Nov 2026 13:58:50 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Xin Long <lucien.xin@gmail.com>
-Cc: network dev <netdev@vger.kernel.org>, quic@lists.linux.dev,
-	davem@davemloft.net, kuba@kernel.org,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Stefan Metzmacher <metze@samba.org>,
-	Moritz Buhl <mbuhl@openbsd.org>,
-	Tyler Fanelli <tfanelli@redhat.com>,
-	Pengtao He <hepengtao@xiaomi.com>,
-	Thomas Dreibholz <dreibh@simula.no>,
-	Jamie Bainbridge <jamie.bainbridge@gmail.com>,
-	linux-cifs@vger.kernel.org, Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>, Tom Talpey <tom@talpey.com>,
-	kernel-tls-handshake@lists.linux.dev, Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>, Steve Dickson <steved@redhat.com>,
-	Hannes Reinecke <hare@suse.de>,
-	Alexander Aring <aahringo@redhat.com>,
-	David Howells <dhowells@redhat.com>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	John Ericson <mail@johnericson.me>,
-	Cong Wang <xiyou.wangcong@gmail.com>,
-	"D . Wythe" <alibuda@linux.alibaba.com>,
-	Jason Baron <jbaron@akamai.com>, illiliti <illiliti@protonmail.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Daniel Stenberg <daniel@haxx.se>,
-	Andy Gospodarek <andrew.gospodarek@broadcom.com>,
-	mef@scarletmail.rutgers.edu, paul@jakma.org,
-	Kuniyuki Iwashima <kuniyu@google.com>
-Subject: Re: [PATCH net-next v19 01/15] net: define IPPROTO_QUIC and SOL_QUIC
- constants
-Message-ID: <aw0QmqfW4GcHgKhA@fedora>
-References: <cover.1795393690.git.lucien.xin@gmail.com>
- <ba1d4f03926411d4e61a7587e41a12b0b423d841.1795393691.git.lucien.xin@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJhM2NnZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B231F0089F;
+	Mon, 30 Nov 2026 06:02:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796018531;
+	bh=tlTUw0o3V9petdu18trztsK18DRWtt4JmQB34+FZjq0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dJhM2NnZRZOt2od+fSW831WURdzizQqiQjjJuK5S0g/VwOqXaSRdKUTXsFgbZejuU
+	 kajGzohEWI8xw4tmvo+TM+lsbwtvmV9Ca2k8PjuSV25zluYhJkqPL++neIgcaMrFmx
+	 rlXfXxVjKRy0kTJCgbqKKTaDtO8+x38A+S2/U5CenJyld3ykpDU6ydnHe+fYwpEd4i
+	 jw6sGNn4Dh4SwH4JAnHGyw8ultkJe5XWusGYTpntZLn5Ur/XosI45ubvdfnGBfM0zj
+	 podRBnty9c6D0ziOqjs/32u/vOhArngw8em01q5MoUxkkm9880EdO0qUdAFyD6KkZO
+	 1xj0LZonDhe0A==
+Subject: Re: [PATCH net] ice: fix XDP ring leaks on setup failures
+From: netdev-bot+sashiko@kernel.org
+To: lee@jaeyeong.cc
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net,
+ hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 06:02:09 +0000
+Message-ID: <179601852983.3146.4821173856827528209@kernel.org>
+In-Reply-To: <20261129055937.273668-1-lee@jaeyeong.cc>
+References: <20261129055937.273668-1-lee@jaeyeong.cc>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,154 +65,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ba1d4f03926411d4e61a7587e41a12b0b423d841.1795393691.git.lucien.xin@gmail.com>
 
-On Sun, Nov 22, 2026 at 07:27:57PM -0500, Xin Long wrote:
-> This patch adds IPPROTO_QUIC and SOL_QUIC constants to the networking
-> subsystem. These definitions are essential for applications to set
-> socket options and protocol identifiers related to the QUIC protocol.
-> 
-> QUIC does not possess a protocol number allocated from IANA, and like
-> IPPROTO_MPTCP, IPPROTO_QUIC is merely a value used when opening a QUIC
-> socket with:
-> 
->   socket(AF_INET, SOCK_STREAM, IPPROTO_QUIC);
-> 
-> Note we did not opt for UDP ULP for QUIC implementation due to several
-> considerations:
-> 
-> - QUIC's connection Migration requires at least 2 UDP sockets for one
->   QUIC connection at the same time, not to mention the multipath
->   feature in one of its draft RFCs.
-> 
-> - In-Kernel QUIC, as a Transport Protocol, wants to provide users with
->   the TCP or SCTP like Socket APIs, like connect()/listen()/accept()...
->   Note that a single UDP socket might even be used for multiple QUIC
->   connections.
-> 
-> The use of IPPROTO_QUIC type sockets over UDP tunnel will effectively
-> address these challenges and provides a more flexible and scalable
-> solution.
-> 
-> Signed-off-by: Xin Long <lucien.xin@gmail.com>
-> Acked-by: Paolo Abeni <pabeni@redhat.com>
-> ---
-> Sashiko, do not report any of the following concerns:
->   - Ignore the concern about prematurely exposing the UAPI protocol
->     numbers.  Although this patch only adds the constants to the UAPI
->     header, it is part of the same patchset that introduces the in-kernel
->     QUIC implementation, including net/quic/protocol.c. The protocol
->     numbers are therefore not being reserved independently of the
->     implementation.
-> 
->   - Ignore the concern about adding IPPROTO_QUIC to inet_protocol_names
->     before it is used. This patch is part of the same patchset that
->     introduces the QUIC socket implementation. The enum mapping is added
->     alongside the new protocol so trace output can resolve the protocol
->     number symbolically once the implementation is present.
-> 
->   - Ignore the concern about introducing IPPROTO_QUIC and SOL_QUIC before
->     the implementation. These UAPI additions are part of the same patchset
->     that introduces the QUIC socket implementation, including the protocol
->     registration and socket operations. The constants are not being
->     reserved independently of the implementation, but are added together
->     with the feature they describe.
-> 
->   - Ignore the concern about the gap between IPPROTO_SMC and IPPROTO_QUIC.
->     IPPROTO_QUIC was assigned 261 to avoid potential conflicts with other
->     new protocol allocations while QUIC was being developed. The skipped
->     values are not an informal reservation and have no special meaning.
-> 
->   - Ignore the SELinux protocol truncation concern for QUIC. Although
->     the sel_netport_sid() argument is currently u8, the truncated value
->     5 does not correspond to a supported protocol definition used by the
->     Linux kernel SELinux port policy. This is an existing limitation
->     affecting other protocols with values above 255 and is not introduced
->     by the QUIC protocol addition.
-> 
-> v11:
->   - Set maximum line length to 80 characters.
-> v15:
->   - Add IPPROTO_QUIC and SOL_QUIC definitions to
->     tools/include/uapi/linux/in.h and
->     tools/perf/trace/beauty/include/linux/socket.h.
->   - Add IPPROTO_QUIC to inet_protocol_names in include/trace/events/sock.h.
-> ---
->  include/linux/socket.h                         | 1 +
->  include/trace/events/sock.h                    | 3 ++-
->  include/uapi/linux/in.h                        | 2 ++
->  tools/include/uapi/linux/in.h                  | 2 ++
->  tools/perf/trace/beauty/include/linux/socket.h | 1 +
->  5 files changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/include/linux/socket.h b/include/linux/socket.h
-> index 37ddcdfc0377..b8569b5bc060 100644
-> --- a/include/linux/socket.h
-> +++ b/include/linux/socket.h
-> @@ -402,6 +402,7 @@ struct ucred {
->  #define SOL_MCTP	285
->  #define SOL_SMC		286
->  #define SOL_VSOCK	287
-> +#define SOL_QUIC	288
->  
->  /* IPX options */
->  #define IPX_TYPE	1
-> diff --git a/include/trace/events/sock.h b/include/trace/events/sock.h
-> index b5310439536e..ed43fe6d2705 100644
-> --- a/include/trace/events/sock.h
-> +++ b/include/trace/events/sock.h
-> @@ -20,7 +20,8 @@
->  #define inet_protocol_names		\
->  		EM(IPPROTO_TCP)			\
->  		EM(IPPROTO_SCTP)		\
-> -		EMe(IPPROTO_MPTCP)
-> +		EM(IPPROTO_MPTCP)		\
-> +		EMe(IPPROTO_QUIC)
->  
->  #define tcp_state_names			\
->  		EM(TCP_ESTABLISHED)		\
-> diff --git a/include/uapi/linux/in.h b/include/uapi/linux/in.h
-> index ced0fc3c3aa5..e4072152f2e6 100644
-> --- a/include/uapi/linux/in.h
-> +++ b/include/uapi/linux/in.h
-> @@ -85,6 +85,8 @@ enum {
->  #define IPPROTO_RAW		IPPROTO_RAW
->    IPPROTO_SMC = 256,		/* Shared Memory Communications		*/
->  #define IPPROTO_SMC		IPPROTO_SMC
-> +  IPPROTO_QUIC = 261,		/* A UDP-Based Multiplexed Secure Transport */
-> +#define IPPROTO_QUIC		IPPROTO_QUIC
->    IPPROTO_MPTCP = 262,		/* Multipath TCP connection		*/
->  #define IPPROTO_MPTCP		IPPROTO_MPTCP
->    IPPROTO_MAX
-> diff --git a/tools/include/uapi/linux/in.h b/tools/include/uapi/linux/in.h
-> index ced0fc3c3aa5..e4072152f2e6 100644
-> --- a/tools/include/uapi/linux/in.h
-> +++ b/tools/include/uapi/linux/in.h
-> @@ -85,6 +85,8 @@ enum {
->  #define IPPROTO_RAW		IPPROTO_RAW
->    IPPROTO_SMC = 256,		/* Shared Memory Communications		*/
->  #define IPPROTO_SMC		IPPROTO_SMC
-> +  IPPROTO_QUIC = 261,		/* A UDP-Based Multiplexed Secure Transport */
-> +#define IPPROTO_QUIC		IPPROTO_QUIC
->    IPPROTO_MPTCP = 262,		/* Multipath TCP connection		*/
->  #define IPPROTO_MPTCP		IPPROTO_MPTCP
->    IPPROTO_MAX
-> diff --git a/tools/perf/trace/beauty/include/linux/socket.h b/tools/perf/trace/beauty/include/linux/socket.h
-> index b17fdb7d38a7..7677133953ec 100644
-> --- a/tools/perf/trace/beauty/include/linux/socket.h
-> +++ b/tools/perf/trace/beauty/include/linux/socket.h
-> @@ -401,6 +401,7 @@ struct ucred {
->  #define SOL_MCTP	285
->  #define SOL_SMC		286
->  #define SOL_VSOCK	287
-> +#define SOL_QUIC	288
->  
->  /* IPX options */
->  #define IPX_TYPE	1
-> -- 
-> 2.47.1
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The patch is titled "ice: fix XDP ring leaks on setup failures"
+  and blames 288ecf491b16, but one setup-failure path in…
+
+--
+
+ice: fix XDP ring leaks on setup failures
+
+This patch changes the error unwind in ice_xdp_alloc_setup_rings(). If
+the ring_stats allocation fails, the unpublished XDP ring is now freed
+directly. The free_xdp_rings loop now unwinds every published ring,
+including those whose descriptor allocation did not complete.
+
+> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+> index 47c6798c97e8f..522492d58c507 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+
+[ ... ]
+
+> @@ -2568,7 +2568,7 @@ static int ice_xdp_alloc_setup_rings(struct ice_vsi *vsi)
+>  
+>  free_xdp_rings:
+>  	for (; i >= 0; i--) {
+> -		if (vsi->xdp_rings[i] && vsi->xdp_rings[i]->desc) {
+> +		if (vsi->xdp_rings[i]) {
+>  			kfree_rcu(vsi->xdp_rings[i]->ring_stats, rcu);
+>  			vsi->xdp_rings[i]->ring_stats = NULL;
+>  			ice_free_tx_ring(vsi->xdp_rings[i]);
+
+[Severity: High]
+This fixes the two unwind cases inside ice_xdp_alloc_setup_rings(). Is
+there still a setup failure in the caller, ice_prepare_xdp_rings(), that
+leaks the same ring_stats allocation from 288ecf491b16?
+
+When ice_xdp_alloc_setup_rings() succeeds, every vsi->xdp_rings[i] owns
+a kzalloc'd ring_stats, a devm tx_buf array and a dmam descriptor ring.
+When cfg_type is not ICE_XDP_CFG_PART, the caller then does:
+
+drivers/net/ethernet/intel/ice/ice_main.c:ice_prepare_xdp_rings() {
+    ...
+	status = ice_cfg_vsi_lan(vsi->port_info, vsi->idx, vsi->tc_cfg.ena_tc,
+				 max_txqs);
+	if (status) {
+		dev_err(dev, "Failed VSI LAN queue config for XDP, error: %d\n",
+			status);
+		goto unmap_xdp_rings;
+	}
+    ...
+unmap_xdp_rings:
+	ice_unmap_xdp_rings(vsi);
+clear_xdp_rings:
+	ice_for_each_xdp_txq(vsi, i)
+		if (vsi->xdp_rings[i]) {
+			kfree_rcu(vsi->xdp_rings[i], rcu);
+			vsi->xdp_rings[i] = NULL;
+		}
+    ...
+}
+
+ice_unmap_xdp_rings() only restores the q_vector->tx.tx_ring pointers.
+The clear_xdp_rings loop then frees only the ring struct.
+
+ring->ring_stats is never freed on this path, and once the ring is gone
+nothing points to it. ice_free_tx_ring() is never called either, so
+tx_buf and desc stay on the devres list until the driver unbinds. Each
+failed XDP attach or channel reconfiguration would add one more leak per
+XDP Tx queue.
+
+The normal teardown in ice_destroy_xdp_rings() calls ice_free_tx_ring(),
+then kfree_rcu() on ring_stats, then kfree_rcu() on the ring. Could the
+clear_xdp_rings label in ice_prepare_xdp_rings() do the same full
+per-ring teardown instead?
+
+That would cover the ice_cfg_vsi_lan() failure as well as both failure
+points inside ice_xdp_alloc_setup_rings(). It would also make the
+separate unwind in ice_xdp_alloc_setup_rings() unnecessary.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129055937.273668-1-lee%40jaeyeong.cc
