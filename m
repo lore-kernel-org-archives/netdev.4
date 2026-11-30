@@ -1,63 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008213;
-	b=bqly19y9vjTE5FmBevZoXCYjcAPBgKe4eGb4+8Labt4bTMK9GqR4gYnDzg3hIFC/sp7X
-	 akQKmdRVCOXVj3G7qqI3ncAZeaJmBopAmCDefE0LoatJmXbodjrUmb/I+Z/+qKQtgia8I
-	 3sYitzUXaNjCNsT+YUYmSOzOkXs2ULU/0bQTWO27cMoUxeV8odzBdi96wghuQvJfcyrNK
-	 4Kq5ozHkAZSWNSBj3sqKI/uyRLHMrrqN4EfseoObVjw7KPZejx/WPZBihPs+jninhsDVy
-	 fZGoTHxfBWHkySrrIZ8vZoBUJlpp5TxHjbCLYqvoHHK2a/qk9tV5tl+f8FrsIG+kDDQ==
+	t=1796008515;
+	b=rBxJQgplYApZOG6tRfs8gr1M4/tyajh6QRJarXO8Ksb08zgPPE0gG6v1j2VbMs1BkQd4
+	 8NcODdVLHiuclr3n1GAVdvLpWlQBkCNgsFdsfKSNC8blH/KdxhAG3ThmPKhxBhufmro6v
+	 FrUeJP6EfprG1O142paqDEwXk+d2fG1IN+9My5OcruBblmd3cRbwWyIUHqnF6MhTsGZrC
+	 elxAP1oKJHkivMydguxsiLCTABp3exIXaISWcsZBhuuRnZM6HgJeGwEogpZEX3+522AMH
+	 I4Uf8MkS1SuLPuV0IBhb24qVrWUFziYWn7D8GwFtebDUUC3yYNN2QvysFhUYKsnCQAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008213;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=gwOwRL0zza3lviymIPsGxwizqAGPcSwvjVp2+RjT3yg=;
-	b=kUwJ8lYcREzbwfUaNK9PpPaOpRupalTynxIFEqdrc2IlrLV2kphXHhIzPEU9dbac9vbg
-	 gyivebcy3HrhL4cgciENqMWVuSVfkhld3UTg6a3IQK13NmcgP4d2g8i9LB2QavYBMIIg8
-	 4xSl3Qexdv//Eku+RfzSql8CqfXrvr81BwnKTDLR7cVPDZUJjpu6EHeP3m0BT8DsZc/Wp
-	 CCC7lDh+p4bDto9linSfp4giOtXTSwl44sMMjNu+EA/WFLvGogGY4eSExkU7L6C3GuOAm
-	 ARhtzaVTHDBaPjaLDWD6LGkqrwTGSXuEZyN/rGFPyggxhAeAutnkaZxqCf/hWQ4I3Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008515;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pHbEteKO15x1Fh74L6lCvOQT5jGgk7LDp3O1auBJKck=;
+	b=dnd99tQjSHGaMz3MpD8XbJuGgPeDM/R25IO5h5eJHSBqvyN+TmYR3anRS1MH13aPl2vC
+	 OzFt+eBh/GPI8Nft3jIOcnHPpCZ9ldkigE/tXrQXLZmfdtRmPkVchlATvpeU7SH0vddyf
+	 JJoHte+SumCtm0gMNBVlooxn3iBlSLlza+d7qld2c1jkhk60L/Eetahf1+yFH2J+4cZLa
+	 5Xy3vB4zbndHnhVvFM1xYT8GM4wkqTd7z8TTB4SK8MgUbZ+sDO322PpEtMQp2ZVJww2Fk
+	 dz6DbOI0pFRcYBwZGx4vH0+93VFMT3MYlaXQwj+1fL6vyTbB3rJY9rj4WRlSS3lNLeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinsec.com.cn;
-	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=itNRRTzJ;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2970606A689;
-	Mon, 30 Nov 2026 03:10:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2970606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: zesmtpsz4t1796008196t769c1590
-X-QQ-Originating-IP: +00EK1Yoa7FTh5u5shlks12U3esHejU5kvqNanI7c8w=
-Received: from kylinsec-189.localdomain ( [175.0.188.152])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 11:09:54 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 15423179964704557128
-From: Hu Xinyao <huxinyao@kylinsec.com.cn>
-To: netdev-bot+sinfo@kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64F5606A329
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:15:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B64F5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=itNRRTzJ
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38644aedba1so16777237eec.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 19:15:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796008514; x=1796613314; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pHbEteKO15x1Fh74L6lCvOQT5jGgk7LDp3O1auBJKck=;
+        b=itNRRTzJGSrftOG75yG0cA6cR9p26Afu4WtMXjC+STEwcZlVPPWcO8AXg2U3e+X4WT
+         wme/VWFCVLFBjDeo7QDviv/F+uv42FLT9NPIvnq0inr21oq+4FWmEntcFncINKu49J0G
+         bTs9rb/yEjcRmoy//bKUsRrksRHFqjUnL2m7EPUm0dostcUgp/undgbU2RwX/R24XjXH
+         XAVL0B+k+syybzAEsusjOyXCyXxT+BBDDyrW+8JFQKSwRJEYI8bPkVKWye/PHUCrzWrV
+         03BQ0Dop7DiSEKQ2sblgJx6HPyaPzbYTvswVpDCiGUvvq4B0viukLRHflLn4OoEzl5jb
+         XeHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796008514; x=1796613314;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pHbEteKO15x1Fh74L6lCvOQT5jGgk7LDp3O1auBJKck=;
+        b=OKVWJuI0sj5sS7lfeQrZ+DIUHtZmBJ/z9QFgFPaLzQR8TS8JodE3WxC6UAr17f+PQR
+         ub8VwgeBsfRz0dBBseMkwKiB81GbCR3/6Qy/xMDb0JaJGa/Gqp9z5QfPgeXxNHPM14LC
+         tqV5pVjafXi/CYz79LrguVORU66GWmpl0/bbjHGzX4GriEsoQCExax1m0RAtiFIcrSLY
+         2M1mjiDFZ3JuIKD3brAjiwhCSOkZM6QJQnL3MnG1q7rgBi2A01+9sZ9kQ2zmwanvNxMP
+         /XGBlV5wgLYpc/vO/uRhptfYGWaQzXr5bxrCUcBcJVckJL4GSM9yMHRtObSrAbDnsG3B
+         Vgwg==
+X-Forwarded-Encrypted: i=1; AL+hErH6kPLcwzKupgyIQxRgfUrIJR9vMkIJ3Vfh45XB0q8PtDM4a+gIwlH6CTLmRDq3WxxIJhXZYHs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98r4teEmksGHw1UqHqW63FePVhcBdN2StMP5Qz9+QCtfWUQY+3
+	5hcZ7Q7BvyJBgWgNPI396S+eVzQroAyyV5DKsctwNxtMecFZGC5xXGB/
+X-Gm-Gg: AZFdTZfsizeqMeJ7OnkmxWEXoP2xiNBRB2hhnYFBxGkS2bdd9VcTUVCpAZz1f2pIPra
+	C3B/LsreAccQP0LbPtRQkhncMKHpgIeDQxV1sai6pOco9wPq2dkXQxUBALvzSfk95dldO5jlaWS
+	tNML+Sp0RFYETpn84UkFnCoiPo4JRQKuWiA6AWeuqmokTI4PGtDpl6nttyfSuxbJqIwkz2ZmAuV
+	RhNhJjO6YofWaYJajC1uOpEs8AfD7KAq85PVto5dwwdIa75j0rySxSWP2pbo9cZ0twAcawLqDft
+	RlkXNH2zFzC6k/a/8A6+nFHHQvo9PR0mj8Uvuo6z+Tm9TtXMcpznxQUQmsktRgkIHkPewUQh5uV
+	p4UhAErc7fGf4k5OI+3k89/+n38QpilKjfbvzuYD/vTb9nNjEjdzsoz+S8ld3oxRXfmSrbjbXcZ
+	uMBBcscGYG3w8zAYp7tYX5GfkJGPI8tgS0UqTQ+y3jlYOKcZvbBeTN/CYEbx4gdrpzbsLKbooNv
+	M+xt0KL/utE/XHSqB1+DMiW0ecB/WprVJYZRVEv6i0HCJmXfK2WNAjgUuEKSWkc/xIYKKLz0USE
+	DqeP1pg9791Fb2tM7qwEUx6Cq+7U
+X-Received: by 2002:a05:693c:42d1:b0:386:b0ea:327d with SMTP id 5a478bee46e88-386b0ea3549mr20366949eec.5.1796008513531;
+        Sun, 29 Nov 2026 19:15:13 -0800 (PST)
+Received: from ubuntu.. ([2405:201:8026:213e:92df:cd73:a4a4:dc5a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm15162698eec.4.2026.11.29.19.15.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:15:13 -0800 (PST)
+From: mdshahid03@gmail.com
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	matanb@mellanox.com,
+	ogerlitz@mellanox.com,
+	jackm@dev.mellanox.co.il,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] netfilter: nft_set_rbtree: clear stale rbe_end on unexpired start element
-Date: Mon, 30 Nov 2026 12:09:54 +0900
-Message-ID: <BD919C1CE4353D4C+1796008194.199402-sinfo-nft-huxinyao@kylinsec.com.cn>
-In-Reply-To: <179600755431.3305.2560932631899691797@kernel.org>
-References: <54EEAAE000DA2911+1796007358.199103-1-huxinyao@kylinsec.com.cn> <179600755431.3305.2560932631899691797@kernel.org>
+	linux-rdma@vger.kernel.org,
+	Mohammad Shahid <mdshahid03@gmail.com>
+Subject: [PATCH net] net/mlx4: fix missing error code in SR-IOV validation
+Date: Mon, 30 Nov 2026 08:44:53 +0530
+Message-ID: <20261130031453.15554-1-mdshahid03@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,45 +103,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
-X-QQ-XMAILINFO: NWwUqlpH66YHIheQK9wKvw88f4X9lhhwX226FIi6emhv5GrY1YAhgAxr
-	NUvIgH1yUG2AbxKqbdfSn+mipU1JRih6Hr+JjFYnLWPakS7RUuDkEK7plNXkkToydEyM+8I
-	nHZmbP68uH+ASMr4dxF4vItSdy76fKGYOua9Ju9yJttqNKyHzvhK7u1FFR69YXMclId7j0N
-	OXLuJbhwN5+0/E/h2EK2NJ6yiyoHlH+dz4QC4seE0yWPJ0IkvNVUSj1u2RjVgeBK22qJaqh
-	kqM1YOS9HEMtQh+s79pYcEp83VYW23UNrl58fuZSWANR4VyYNhvHNUdo8BOpFXwL3OI/ZC9
-	pesxn251d+iucVyghj3kArIAhPGULQ2BTIIsEdAcwWW1MfIji85Bbmh0ScFNOtMaDwJgs30
-	BWqrqgIBVyiKPrVC0bz1z4fCFG9j2olT/LC3xPLaH6YedzNW0aO70b0DbmXRg4vlOJvGQMq
-	m1uwWCTdKhMHA6/0eQrH8HxbtdEjqeUFwf0VYt5Nbau/ySC387oVOxIpE0vMgt79zVPNGoO
-	hqd9aX4XQb5QZRjAcMJ2jhh3mjhpSlOJ/n4sNFEfXSX0sZ+TYYtOsigw6SLHPvjUIffgYqv
-	eD/61eWaeHTwYyZcehrkaJwXEzfSIXEyv50tPi6ExyJQeETByAoZKUP7wb4+UwnRyZDB5tl
-	cw4WUdU6dzXMnEUclev/iqTkegY6pRXP3ph7bPWw5mFLWh7LGiSwOHgTVojF4ZsoBF9QXFv
-	TA7BoLzldlLYD3oX2FneZZQS6Noh85yJj89dzExa7yBsMA6YGXAzxHx9mbRxMMYCx5Rvdh5
-	q9UstP9WHdsS0FuhN4Kq935XnMneAeQUnukoOrlTI4NCmt359NHX7UvTfpRvLmasOJfZXh0
-	1fblU6shqQKVYh+lGBcl8E3tTZW89p6CmfdncPY+haciUJCOafTO3z+TsMWAOsIWQo5mY6N
-	gjV3/Guh9Pf1NLb1gab35zn1ZpLuuC97uUJhBzfbtIfnWSyEdWOwUwwdKOJvuUo+sNWYZjQ
-	8lD9pWRiM72WwwxOfg2aooAP4x83YfncKSW3kJ+Of8HCsXrj93j9slTF1vHf+AEAYlPqCep
-	A==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-RECHKSPAM: 0
 
-On Mon, 30 Nov 2026, netdev-bot+sinfo@kernel.org wrote:
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+From: Mohammad Shahid <mdshahid03@gmail.com>
 
-1. Discovery: Found during a GLM-5.4-assisted code audit of
-   net/netfilter/nft_set_rbtree.c and verified manually against v7.3.6
-   and mainline.
+Set err to -EINVAL when SRIOV_VALID_STATE() fails in the
+non-SYS_EQS path of mlx4_load_one()
 
-2. Testing: Compile-tested only (CONFIG_NF_TABLES=y with -Werror); not
-   triggered at runtime.
+Otherwise, mlx4_load_one() may return success even though
+SR-IOV initialization failed.
 
-Thanks,
-Hu Xinyao
+Fixes: 7ae0e400cd93 ("net/mlx4_core: Flexible (asymmetric) allocation of EQs and MSI-X vectors for PF/VFs")
+Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
+---
+ drivers/net/ethernet/mellanox/mlx4/main.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
+index 036135df23bf..c3661a346c19 100644
+--- a/drivers/net/ethernet/mellanox/mlx4/main.c
++++ b/drivers/net/ethernet/mellanox/mlx4/main.c
+@@ -3519,6 +3519,7 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
+ 				dev->flags = dev_flags;
+ 				if (!SRIOV_VALID_STATE(dev->flags)) {
+ 					mlx4_err(dev, "Invalid SRIOV state\n");
++					err = -EINVAL;
+ 					goto err_sriov;
+ 				}
+ 				err = mlx4_reset(dev);
+-- 
+2.43.0
+
