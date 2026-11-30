@@ -1,80 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069862;
-	b=Yov9kTuAwfrcDv0XXkxZoya7u3C0jIpfoicdjZ9kbxtp1QsyBlfeiViR9Ajp1sJ1HXgv
-	 jMVP7Xn2PXfOM/IDgjdkBRR0+Uax7A6FxpPIjxdSynFBqngiPQggVQHTvxWWGAE4o7CSp
-	 FWRmOy0AfJ4Nz9hmpb8eggYKwSNP+D03+PYOCH6ehMnGWyp+hkeUzbJzvRbj9fxLT26Ub
-	 rimd5lmJGgm1Du+oWOnbgbSbG1iW3/K3zwyOLUW44iSyz5GSUH8pc8FzruEFTEKYpdjTA
-	 8y6XHbRzbz0U0XY63bUZamb1NeNtcylgY5L4B4t5Sed3TKXZJMmlTW5Em0DcfwIsPAA==
+	t=1796069868;
+	b=YvexgxIl4quIeXolcMmZO1/zEw9gIL7u9+5NDRujQ4fHJGXfG1IfppzmU5UfofUc5A7V
+	 E9VmZgKpOGbKeE6EZHpSBvn9EHcObnhBi52yNzUrBIqK7HAqQHZhASbKD/NFry6qDIy43
+	 w9o0sOSnn0bbGqQnSxwSWmfbSJDN2tswNAHhPU5mSu8DJarwaUYf5ZbTX5tqG+c9BNZF2
+	 xOO2liaLspGnBev8okrrjFOKPkr0UiLEnT1XU3LA7l5wwK5JZ0Picn1TPf5nePclZup5z
+	 FLA5bIihE5C4wPMxxBjAX2DrAGZfxbUXlQDDXptv4DoTb+3mrpxshIXHDBm5kImE6qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069862;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=xQR5cxs2Eby1lUo1Cde4yNdV//a/2jFbsHsSvCCWP8w=;
-	b=baeq6YwRBsxds05nYrMaeeOu/yDCTTPC5zqL+TB7Md4JRBrZKcsnuVik4pDEoeQYB8Mh
-	 yU1/hekgdUJUm+lsBHYyn8UGQMXgGhWgYCKrPXsM5JS++zplUzKbwBV5U/coXRPW9xuzr
-	 2fZJEBn2qjoOIXpal64gd/2jJDKKNHTUyjLU/F+haT8kgo9Q+gPAtiSggQOaTT/EOmJ7A
-	 V/F65kLqN0qDzViNJqsX9qfVCsqgEaXfzpYQHND2J+yVIxjqEeB4JuaIumrIRLDd79xqf
-	 L9j+9AAzQsjdT+e05zWeGygL/4puqIt/6niD4D6/7NDueG5G57YOqvSKemR1y+VaJ9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069868;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=au8KuD3804O06GT6+P6nXK/PXblJ2JAcKN2vJ/qy0J4=;
+	b=g/t8ZNUoC/S2zv60A2dS4edo47l+xBLZcrqjOZTCC2c8murGPiNaMY18ujEnG7YBX8u1
+	 K0uKW0yQcLlsFdrnQU8JiZtO5jw7D67GAwAp5QR7bQmVrgcQ/sCQxaMQLx3+9gqLDvmlo
+	 NKn2gOu3YlitPtactZCwdCcjGnxSXM2XJetWV0XmQT7JV+ISxvmLkERjKBmmOdHl6ppph
+	 HYKJDVU+DyK4yJMDv/JSnsSaJoJvBUOW7sqqCTA+BB794URvkxoyInAH0KwbCVSumyibQ
+	 kR5L9C3uenhrhjR49IljC0D2zK8jI5YVaKCoIDth33cktDttHowwBl1PtMmVg2DK2mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hBtgaO1b;
-	arc=none smtp.remote-ip=66.163.187.32
-Received: from sonic308-9.consmr.mail.ne1.yahoo.com (sonic308-9.consmr.mail.ne1.yahoo.com [66.163.187.32])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Eyfv9d8K;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D352606A32A
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 20:17:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D352606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D26606A320
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 20:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14D26606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hBtgaO1b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069860; bh=xQR5cxs2Eby1lUo1Cde4yNdV//a/2jFbsHsSvCCWP8w=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=hBtgaO1bmaQu0PltCtF/WPO5XziRHwoGu7SRpLEff+1s6iW7aOUtPEXrFrwo0d+co1iqXdfKmFbunc8UHywqukGkUvT0U/XgHxffMxej9k/GmjHVKfqiCg0UKGy3HDBGzRzOnmaHUTvd7K+x1eeZZQlgH0TK9mkoNhdLxPTVnnRYTWC7VZBNGToKu9AUBWn6p4TnFlsS+30rl1PG2pXfS9afAYFvls+MVxOmb1pVqN6Kam3SwwTf/DhSpPBobCdWZ04eLkWispejclqV48uReLWsIaJxyw78GBV2bcbE901UqfLSXFVJe1EIQzKR48keBg+NfXRIkMmEGPQ9XLXUFg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069860; bh=ZO3TWBFG4ttCqIaeBjSkq9ig4sujrJksE9vNDbllQEG=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=dw+Bj9YPNsZRyjeWHeZl9vRax83kP9MWanMuHcdApBaiVlvkpLhDnyj3RgsKVuFuJb+WO53kmGWz57hepqpMlasaJAc66w2a7MZDbqP+rXBTBzxFUsKR/SUajxzbhsGsg7D+P3dZtdrwxidCkwwH7986XWGI2+jmEqDkTJjW9NHLBD8ZyWVjGJR0GFC3ljlLmdEy8KC2ugtMGmPESEM5g5G890WLzY3EZcAdCCFqEOQZC2+hxTs+fQtiOXF9sJWl0r0RpBjSgkfCoyBdXlZDqGTogO26aaW7vu0//i/LB/wAhoadz2SkRCurD5b4eWq/ydStbtH6Dhl9dADUIP1UDA==
-X-YMail-OSG: 6VuuEzoVM1lWvmoE5131Yz4D1M0TNEG06okvlezG2zFL9qxgIRRAMM1FdHLrZpU
- 8Whjdca3aLD9oohkeWc.Z0lEUfCJgokzoPLhQmk8XY8G2NMXAS2rNvQr9HesI8IoW4iYjSS7BIZS
- .KgXdFNtPwEZRAp.1gP8KLQhY9jzVgq4Qk9KzqSgO5xN_hq4XvQgjOEinaK5SoTQmMAydCg30094
- rSzg40FyIvH6XpZW0_v1gtTnVa1Yx6WUSw88IOkxj7wn7bBa81J5Vav.4oRMsev6rGBWs_BkIohm
- PyjUI._DUHGuo.pEOO17Kz2tljVsBWuzWJTIyRZ.zJJowXs6nAuRkMaCjKXAOf9A9r35wKKY1bMF
- PzYXt7R1Fh3egvI9rl1Nh0I_Qf6e0J3q80_UkNJOMc_cDil3YDkoGPuNAb1xf8y1X5JNsKRL3cvi
- pWpaCiMZszX5aiNLf6OY3uWXSsW5jc2FeKItfRJj_g2lYJpVGphn3tFbxWuEgApWL5gg_a8fg4xO
- aMdnWhnWZLM1n5LxyM7KsUeng8_KXjoFYpQf4uJPRa25WxEJf0GtAENyVtzzFi8wLHqGu.Z23Br9
- jJL2pr7rFYDPzPnVOUKk0o.PkvU0AC0.FQLzks3MgWaqtpOmX_DdbMFSEyvSmxPf3gZkW8onl8q2
- BhTyYKrAnik_f.nBQ62gbJbdQ_5WOsxiePShwSxZi3SwtpiwFwwJh6SJB0AwOcjiXYND65kGSEcR
- CffMoGSXEyXxksCaG.LfJuoo8F9KW9L18jor7ql2ZE0AhU1Sb4tt8DL088p5blphIaiPAUGcjSkQ
- pySMpxuVPzdis3rHO0LhqE_ZafRJ63IOibh65TgKH8ecgX69xayASVKHGBvgKLntdlA.LB1gSqny
- 5vTNTqh3hg6hpHJ2tCMuXex4Kv3aFfyKi6OYqlQ6hpGDOKxtS7_agSWkQw_PX2s9g36oEx0I6KEt
- PcWjNE.jhcZjRNnzml1ugifK3HjALd9VepehUzoVOWjjOARz1.8dxNVC34sw8pANIR2nEPIXOyno
- pRION5.fX_gwOtQVm1rGSHZnnD2Ga1QtJzcjslZhudfFX32whPH3je1o8AtJSYk7dMzr0NE6OCns
- 87rDEhOUiuIsfOS5nMEjQaX0twed_S3yZx0Gy.5ZMu3LnyAhsH1tbC8JB.luM31yLpm8Sx6fGXTX
- ueU2JRkJhh0TRp7CJGiki34Lmka1DuPnx9pNqJAOtOkElBqptYKU5nXGK46g1QJI7.R_WsrtmZTv
- cbWD5AScB.eePyxDiHC2R5lF4N7INv.KOMFAfXSwzfd0kgVpRe1PDox83q8vG3HFZrJED2y5PTVf
- Wnhid07fuB3djFHfThS3ZGkqi7RSQ8MhSvY_SA1sC2ToYzLABwNYOk3h5TDHwr3V.05AMF.Wgg87
- gQHoijq4ltSakEPrLisB8odtbdZHnZ_wDGgY67qBe8NBXw97ItN9AEB3SCZUB9zroh1pgE2GRNGY
- wXit91vS34atiwwKSdDNHW57JzcatOu4taPdpKE_Vs5NfHsbLmw93DIx9jflTCzOXcwz9kAUe2oh
- xeQI3y96cWDlHEhODRzhYCBmGUvlZkv1gaGFkjJh_.Kb.9C5f38I08mvbsSPSJ8XT1DHdws_29Pf
- hDnc3C0P43dAfR3GzA1VBsmX_uzFtVXwQCOQ3H0O.X6D.gcdNGNUjE3HecxE.3xbcLpGxSsrFpPM
- _7DDGfeEWGqqjZZPXjAp.psIF1Q7YswvYKm7HTsf_oE5UJ7CUXB5qQ5D0z7KIZf.ofEm4Xarru89
- vIjioHVRpk8.mzp8n91lmNZPlpVrvRM0NuDVUCzu8gsGWhpIUBAGZV9FYm1y6H3B6HnzxAM1MnWE
- AujI0Ne705BCGOXZqpmlZPjY1dtHnxBjZ03o71rkmula3Kywymb1gudUJfREHI0G6Wq3oRzB.0HX
- Fr_FnGOOwK3bAMrsHd7b098988FL2bqQaUDwX9yv4DhHlOAk4BiQBsoprjUDy1sujEuvPhylLkE5
- WyqDD8WT5OD4aa6QUoBpAyZZkB2V0jKrXAIFFju5Vt3wajWh_U.7eJ_NingGko9XO5xPEkFYeq5E
- 2OaLNrm_CaMSPfUBk2PzsBXo8UyNwGrVrPLU.Df.3ZM_KkrfWVxoYfLhpG0iHBEV2MWu_IiYyTdV
- z3uw_6MsMb9ia6sfOb3LHBtulMCNWABL21V_KGQa1Ei0cXB.N7RHnMFOkBgkp8nWPJVYmyJ1tF58
- PcgQnwHjv0UhW.TvcoODOp2kcFQRFd4loRvA0qsbdY9KQloiA8AB9DdrvXw15q.stKfZfAiD7m0G
- v1LMSHYr2.ZT0FZw7z9V55.l1QA7Gxq4luBa8yKpaGg_v5gkphETu
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: b5a97994-616c-4109-8864-661e5a0c361a
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic308.consmr.mail.ne1.yahoo.com with HTTP; Mon, 30 Nov 2026 20:17:40 +0000
-Received: by hermes--production-ir2-7c4859dc89-cgshs (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 1bba8b10488b15cf620ae01158557c78;
-          Mon, 30 Nov 2026 20:17:37 +0000 (UTC)
-Message-ID: <b5f48a35-314d-43a2-ab69-5eda29a82b22@yahoo.com>
-Date: Mon, 30 Nov 2026 21:17:34 +0100
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Eyfv9d8K
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-386d1859e1cso5011653eec.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:17:47 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796069867; x=1796674667;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=au8KuD3804O06GT6+P6nXK/PXblJ2JAcKN2vJ/qy0J4=;
+        b=X32eB1fm2eVX+cHFkEftKApAhsAFXF1Z6nJevlKvjg8kQL+CbxD7UVv/KjkiJnmoMR
+         i5oyN9mvIInEemR977Ou2sjs6lpcv5g0e9t+HpjwR8wRjmPxe8CbSTdOt7bx9XZNEqD7
+         PfnpLSUXJMId0A9NJmXQRxw1azsN0ZeCVB4a9dcZ1QcFk6cmF8YBirgFYTf2AlDVlZV2
+         /xiu3e2xuAIOeoKlxNqQF/726yIX5o49Ll3bOEbRvOJEqzj0Wh0BdfU9sQneu2b2cs2K
+         7K0VlzzZg8NU6Ki/N5KOTiZs72QekmWP3qt0VX1COZx3aWE8jMAZeuAchZ1gT8d/LB5d
+         mK3Q==
+X-Forwarded-Encrypted: i=1; AL+hErF4umBuWvF8266AzjQXwww2N7xHCvKsrzgG5t8bn33AxcxGAOGzM9txZrE9IhnQ4v8x9LpjPbA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/aRGfrEMWvu22naUweKC+efYjga4FZUTA8Xe3tthBrzcnXKcWL
+	oK7CqzcqHFYxI906a7FrDLRv+fff8FOq0qrTIa2yW3DrKZUOt5VbRGuUydZ1CcB12IuZ7ci3F/O
+	l19NlMJ/O/BWV8fXRYqw81FO7BhcxA4uIa2Lz5AONCLHSHE9RKOURvMW1GIMml5ltZZxyXGUqDy
+	w9iRwcwGgZhR3FAW6HEw+t2jbNREFFGZhXodA+lry6pXN1oCCOIsQWSegiLnfd5e8ZBuehhWaWl
+	AcXS6rVA0M=
+X-Gm-Gg: AZFdTZfTGmVMe++VIKTeREX3anWPG4zJpmXB40IeG72nhuvPsBYLJ3Y85KC97ud5xj0
+	PPr86eW7JBZWdwstuZ6NL/BrdtV0n/0/guvg1qocLcJ905EuUtx9zt/Nz2ekMxYq2+TsmJzHfZR
+	GKtrxIXtHVfk7BFUmCEeWyfx/COtjxV6i/zN/H2Mah4kr7nxTkukk/uTLfqUpREIfJHMGADRr/t
+	NXsXN6ICJs0ZxdEbgzjv9skmImS1XCVVfpFAIsFUODVInqPvbpVDs1bNmYy8JlF+a/cZvk++VmX
+	WqNvTQ+seI+R3ZRAkBVwTlpkqgQZd5f8iE1Y3ET3FR5BqQ4cj62EIZ9IW0WVXQKkKLxQnQvxeZi
+	m3Bv8q5REXO0ux/QBQWv6zoPOqCbQkzVCvAjaAlCAsRGs3bH6UnQHydn3WvkilMsGiwXGgX1Heb
+	sDXwAzKJ2y/r1zvdotnFZF/vWXsHQKu1dpZkKUuw==
+X-Received: by 2002:a05:693c:25cc:b0:369:f17d:efb with SMTP id 5a478bee46e88-384b3e77699mr47714300eec.10.1796069866739;
+        Mon, 30 Nov 2026 12:17:46 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38567da4fc9sm5424533eec.26.2026.11.30.12.17.46
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 30 Nov 2026 12:17:46 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c521ac612bfso73245466b.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:17:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796069865; x=1796674665; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=au8KuD3804O06GT6+P6nXK/PXblJ2JAcKN2vJ/qy0J4=;
+        b=Eyfv9d8K4Fg4zipK7HMfqSZCfKgXmZYYJixt15y9iV4Gdb6AqQ7A37FiezGxNP47/G
+         Sscgy0MvyEA8Z2yJgmqLttDvCRVB2YS6IZRoCC4mAM5S3L/X6kb2n1BJmETmXWgKCFvo
+         96+2NdD/JLNqdE5LMnrlP3Py2UJF1UIXWlHZQ=
+X-Forwarded-Encrypted: i=1; AL+hErHkfykzdSy69rq8XL6OIqqURFiO/brZ2b+kveezxyad+fneJm606y2r1X+0xBX0BrBbwcPMmEU=@vger.kernel.org
+X-Received: by 2002:a17:907:1043:b0:c42:3a77:80e5 with SMTP id a640c23a62f3a-c513ab1812dmr2083410466b.29.1796069864863;
+        Mon, 30 Nov 2026 12:17:44 -0800 (PST)
+X-Received: by 2002:a17:907:1043:b0:c42:3a77:80e5 with SMTP id
+ a640c23a62f3a-c513ab1812dmr2083409366b.29.1796069864451; Mon, 30 Nov 2026
+ 12:17:44 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,208 +98,168 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v17 15/15] net: dsa: realtek: rtl8365mb: add support
- for RTL8367S-VB
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <236d002f-5ca5-4f12-bf5b-0ed6442e5c9a@yahoo.com>
-Content-Language: pl
-In-Reply-To: <236d002f-5ca5-4f12-bf5b-0ed6442e5c9a@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+References: <20261126182520.3301627-1-usama.arif@linux.dev>
+In-Reply-To: <20261126182520.3301627-1-usama.arif@linux.dev>
+From: Michael Chan <michael.chan@broadcom.com>
+Date: Mon, 30 Nov 2026 12:17:32 -0800
+X-Gm-Features: Aa3M54q0lb3M57BzqDJjBX4Jn1q0xMuyvBxBj5mTk1g81TqqldT7X-pSh2x0PnI
+Message-ID: <CACKFLi=LDkqBrtv3K8AMKATeZVT2UJAKPihAWtB0BpKf2n_Ajg@mail.gmail.com>
+Subject: Re: [PATCH v2] eth: bnxt: fix the agg page pool recycle ring size
+To: Usama Arif <usama.arif@linux.dev>
+Cc: pavan.chebbi@broadcom.com, kuba@kernel.org, asml.silence@gmail.com, 
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	pabeni@redhat.com, bjorn@kernel.org, netdev@vger.kernel.org
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="0000000000004e81c60661841a31"
 
-Add the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the chip table.
-It is the first chip of family D, whose handling was added in the
-preceding patches, so this is the patch that makes it reachable.
+--0000000000004e81c60661841a31
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The chip exposes seven ports, numbered 0-4, 6 and 7, which port_mask in
-its chip info describes, as for the other chips. The SGMII/HSGMII
-SerDes sits on port 6 and the MII/TMII/RMII/RGMII interface on port 7,
-as on family C, but the external interface indices are one lower (EXT0
-and EXT1 instead of EXT1 and EXT2). rtl8365mb_family_d selects the
-family D implementations added in the preceding patches: the force-mode
-configuration, the VLAN 4k accessors, the PVID handling, the L2 entry
-(de)serializers and the QoS priority numbering.
+On Thu, Nov 26, 2026 at 10:25=E2=80=AFAM Usama Arif <usama.arif@linux.dev> =
+wrote:
+>
+> Commit f7dbedba6312 ("eth: bnxt: take page size into account for page
+> pool recycling rings") sized the recycle ring of the agg page pool in
+> pages, dividing the agg ring size by the number of agg buffers per page.
+> Commit c55bf90a2112 ("eth: bnxt: adjust the fill level of agg queues
+> with larger buffers") changed the divisor to rx_page_size /
+> BNXT_RX_PAGE_SIZE, which is wrong in two cases:
+>
+> - On 64K-page kernels rx_page_size can only be 32K, so the divisor is
+>   1, although each 64K page holds two agg buffers. With 1024 RX
+>   descriptors the agg ring posts 2048 buffers in 1024 pages, while the
+>   recycle ring can cache 2048 pages, or 128 MiB per RX queue.
+>
+> - When a memory provider sets rx_page_size above PAGE_SIZE, each buffer
+>   is its own allocation and the fill level is already divided by
+>   rx_page_size / BNXT_RX_PAGE_SIZE. Dividing again gives a 4K kernel
+>   with 16K buffers a 256-entry ring for 1024 posted buffers.
+>
+> Divide the fill level by the number of buffers per allocation,
+> max(PAGE_SIZE, rx_page_size) / rx_page_size. Nothing changes for
+> kernels with pages of 32K or less that use the default buffer size.
+>
+> On a 64K arm64 host with a BCM57508 (32 queues, 1024 RX descriptors), a
+> TCP receiver that drained its sockets every 1.5 s left about 1.8 GiB
+> less memory in the agg page pools after the fix, 64 MiB per busy queue.
+> This NIC's firmware lacks the VNIC RE_FLUSH capability bnxt needs for
+> the queue API, so memory providers could not be bound. Instead, a
+> test-only patch forcing rx_page_size to 16K and 32K on one queue of a
+> 4K kernel showed the ring going from 256 and 64 entries to 1024 and
+> 512, matching the buffers posted.
+>
+> Fixes: c55bf90a2112 ("eth: bnxt: adjust the fill level of agg queues with=
+ larger buffers")
+> Suggested-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> Reviewed-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
 
-Unlike family C, rtl8365mb_family_d leaves jam_table unset (NULL), so no
-family C initialization jam sequence is run during switch setup; the
-subsystems touched by family D program their required registers
-explicitly. This matches the vendor RTL8367D API, where
-dal_rtl8367d_switch_init() returns without writing anything. Several
-addresses of the family C jam table are other registers on family D
-(0x1303-0x1305 and 0x13F9 port_macForceLinkExt, 0x13EB combo port
-media, 0x09DA mirror leaky/keep, 0x18E0 RLDP). Tests on an EX511 v2
-pass the same without the jam, although 20 of the 26 jam registers then
-read differently than on an image that still writes it.
+Looks good.  Page pool now sized correctly according to the fill level
+of the HW rings.  Thanks.
+Reviewed-by: Michael Chan <michael.chan@broadcom.com>
 
-0x1200 and 0x0884, which the family C jam table sets, do not control
-the maximum frame length on family D (0x1200 is the egress threshold
-and IPG register there; 0x0884 does not exist in the vendor RTL8367D
-register map). The frame length limit is taken from 0x088C.
+--0000000000004e81c60661841a31
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-The L2 learning limit is the same as on family C (2112 entries), as
-given by the Realtek rtl8367 common API (rtl8367_common V1.4.2), so
-RTL8365MB_LEARN_LIMIT_MAX needs no per-family handling; only its
-comment is updated.
-
-Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port over HSGMII
-(2500base-x) to an IPQ5018) with bridge VLAN filtering and per-port
-PVIDs, and on a TP-Link EX511 v2 (RTL8367S-VB, CPU port over 1G SGMII
-to an IPQ5018). On the EX511 v2, jumbo frames up to MTU 8992 pass at 1G
-with only 0x088C written (0x0883 = 0, 0x03FA = 0x0007 after reset). RGMII
-mode and throughput above 1 Gbps on the SerDes port have not been tested.
-See the cover letter for details.
-
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
----
- drivers/net/dsa/realtek/Kconfig          |  3 +-
- drivers/net/dsa/realtek/rtl8365mb.h      |  4 --
- drivers/net/dsa/realtek/rtl8365mb_main.c | 59 +++++++++++++++++++++---
- 3 files changed, 55 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/dsa/realtek/Kconfig b/drivers/net/dsa/realtek/Kconfig
-index f1530ba..e366632 100644
---- a/drivers/net/dsa/realtek/Kconfig
-+++ b/drivers/net/dsa/realtek/Kconfig
-@@ -35,7 +35,8 @@ config NET_DSA_REALTEK_RTL8365MB
- 	depends on NET_DSA_REALTEK_SMI || NET_DSA_REALTEK_MDIO
- 	select NET_DSA_TAG_RTL8_4
- 	help
--	  Select to enable support for Realtek RTL8365MB-VC and RTL8367S.
-+	  Select to enable support for Realtek RTL8365MB-VC, RTL8367S and
-+	  RTL8367S-VB.
- 
- config NET_DSA_REALTEK_RTL8366RB
- 	tristate "Realtek RTL8366RB switch driver"
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 4ebc46d..e3d5b07 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -71,10 +71,6 @@ struct rtl8365mb_family_info {
- const struct rtl8365mb_family_info *
- rtl8365mb_get_family_info(struct realtek_priv *priv);
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause);
--
- static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
- {
- 	return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 7dcf401..19d7ab2 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -89,6 +89,18 @@
-  * things will work out-of-the-box for other chips, and a careful review of the
-  * vendor driver may be needed to expand support. The RTL8365MB-VC seems to be
-  * one of the simpler chips.
-+ *
-+ * The RTL8367S-VB (chip ID 0x6642) is not part of the family listed above. It
-+ * belongs to a newer generation, which this driver calls family D. Its
-+ * registers differ in the VLAN table, the external interface speed and RGMII
-+ * configuration, the SerDes, the L2 lookup table (FDB/MDB entry layout, no
-+ * EFID, LUT configuration registers) and the table access control register,
-+ * so the code paths specific to it are selected with rtl8365mb_is_d() or
-+ * through struct rtl8365mb_family_info. Unlike family C, it does not use an
-+ * initialization jam table: the vendor RTL8367D driver leaves switch_init()
-+ * empty, the max packet length is taken from 0x088C (selected by default
-+ * through 0x0883; the alternate config at 0x088D is not used), and 0x03FA
-+ * is left at its reset default.
-  */
- 
- #include <linux/bitfield.h>
-@@ -119,9 +131,9 @@
- #define RTL8365MB_NUM_PHYREGS		32
- #define RTL8365MB_PHYREGMAX		(RTL8365MB_NUM_PHYREGS - 1)
- #define RTL8365MB_MAX_NUM_PORTS		11
--/* Valid for the whole family except RTL8370B, which has 4160 entries.
-- * RTL8370B is mentioned in vendor code but it might not even belong
-- * to the same RTL8367C family.
-+/* Valid for the whole RTL8367C family (and for family D, RTL8367S-VB)
-+ * except RTL8370B, which has 4160 entries. RTL8370B is mentioned in
-+ * vendor code but it might not even belong to the same RTL8367C family.
-  */
- #define RTL8365MB_LEARN_LIMIT_MAX	2112
- #define RTL8365MB_MAX_NUM_EXTINTS	3
-@@ -824,6 +836,10 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 					    bool link, int speed, int duplex,
- 					    bool tx_pause, bool rx_pause);
- 
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause);
-+
- static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.family = RTL8365MB_FAMILY_C,
- 	.jam_table = rtl8365mb_c_init_jam,
-@@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
- };
- 
-+static const struct rtl8365mb_family_info rtl8365mb_family_d = {
-+	.family = RTL8365MB_FAMILY_D,
-+	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
-+	.vlan_4k_read = rtl8365mb_d_vlan_4k_read,
-+	.vlan_4k_write = rtl8365mb_d_vlan_4k_write,
-+	.vlan_port_get_pvid = rtl8365mb_d_vlan_port_get_pvid,
-+	.vlan_port_reset_pvid = rtl8365mb_d_vlan_port_reset_pvid,
-+	.vlan_pvid_port_set = rtl8365mb_d_vlan_pvid_port_set,
-+	.vlan_pvid_port_clear = rtl8365mb_d_vlan_pvid_port_clear,
-+	.l2_entry_size = RTL8365MB_D_L2_ENTRY_SIZE,
-+	.l2_data_to_uc = rtl8365mb_d_l2_data_to_uc,
-+	.l2_uc_to_data = rtl8365mb_d_l2_uc_to_data,
-+	.l2_data_to_mc = rtl8365mb_d_l2_data_to_mc,
-+	.l2_mc_to_data = rtl8365mb_d_l2_mc_to_data,
-+	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
-+	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
-+};
-+
- /**
-  * struct rtl8365mb_chip_info - static chip-specific info
-  * @name: human-readable chip name
-@@ -935,6 +969,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
- 		},
- 		.num_tx_queues = 8,
- 	},
-+	{
-+		.name = "RTL8367S-VB",
-+		.chip_id = 0x6642,
-+		.chip_ver = 0x0010,
-+		.family_info = &rtl8365mb_family_d,
-+		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
-+		.extints = {
-+			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
-+			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
-+				PHY_INTF(RMII) | PHY_INTF(RGMII) },
-+		},
-+		.num_tx_queues = 8,
-+	},
- };
- 
- enum rtl8365mb_stp_state {
-@@ -2026,9 +2073,9 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 	return 0;
- }
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause)
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause)
- {
- 	u32 r_tx_pause;
- 	u32 r_rx_pause;
---
-2.53.0
-
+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
+DPVtLUtep/P3evQuAtTQRaKedjamBcUpJ7qUhBuv/Z07LlLIlB/vfNSPWe1V+njTezc8m3VfvNEC
+qEpXasPSfDgfcuUhcPR+7++oUDaTt9iqGFOjwiURxx08pL6ogSuiT41O4Xu7msabnUE6RY0O0xR5
+5UGwbpC1QSmnBq7TAy8oQg/nNw4vowEh3S2lmjdHCOdR270Ygd7jet8WQKa5ia4ZK4QdkS8+5uLt
+rMMRyM3QurndiZZJBipjPvEWJR/+jod8867f3n0CAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
+oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
+Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
+BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
+IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
+FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
+hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
+BB0wG4EZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
+HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUJbO/Fi7RhZHYmATVQf6NlAH2
+qUcwDQYJKoZIhvcNAQELBQADggIBABcLQEF8mPE9o6GHJd52vmHFsKsf8vRmdMEouFxrW+GhXXzg
+2/AqqhXeeFZki82D6/5VAPkeVcgDeGZ43Bv89GHnjh/Vv0iCUGHgClZezpWdKCAXkn698xoh1+Wx
+K/c/SHMqGWfBSVm1ygKAWkmzJLF/rd4vUE0pjvZVBpNSVkjXgc80dTZcs7OvoFnt14UgvjuYe+Ia
+H/ux6819kbi0Tmmj5LwSZW8GXw3zcPmAyEYc0ZDCZk9QckL5yPzMlTAsy0Q+NMVpJ8onLj/mHgTk
+Ev8zt1OUE8MlXZj2+wgVY+az2T8rGmqRU2iOzRlJnc86qVwuwjL9AA9v4R13Yt8zYyA7jL0NiBNP
+WaOSajKBB5Z/4ZVtcvOMILD1+G+CVZX7GUWERT9NRXw/SyIEMU59lFbuvy4zxe3+RbOleCgp3pze
+q8HE2p9rkOJT3MkCNLxe+ij4RytIvPQXACsZeLdfTDUnjeXCDDJ9KugVhuqMelAZc4NissPz8FOn
+2NK++r5/QamlFqYRhsFxSBIvhkh2Q/hD3/zy4j17Yf/FUje5uyg03FblSBOk2WYpRpXEuCpyn5pb
+bYVIzfhQJgwGfO+L8BAeZIFjO1QL3s/zzn+RBlTl4wdDzh8L9eS+QEDhMcSsqb4fFRDbsoVuRjpx
+R5MunSUzk4GcmmM19m7oHhPGeKwIMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
+ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
+MjAyMwIMZh03KTi4m/vsqWZxMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCC69VKT
+K2AekmIxDz3FI+AXk44yRogQl22iyFHracPzbTAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
+CSqGSIb3DQEJBTEPFw0yNjExMzAyMDE3NDVaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
+MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
+SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQB/7o6Dywznwnv53oENyt3RkYqkOF8VzgBQTG9r+pMQ
+CvOZ5RbeFFrGQqtBBukD/Ib+U7IcJRIXkHD+U2rtJmNx818bgblpQL8mmXJLDN2SuGnOkPSq/sWb
+rGMITp9H0GljBv+6XMq/EXs7014Cu3gDPAUrbRNK+9F8FAVQnuexKh6VK2giPxrb+apxcqjBxHmb
+jzMrXamt5/uWGtE/TutLfZyLmEzQGkcCvVM0qy0cOMMBZ+IcaUshPi7LFX3TIAJG/thXTD8X78Ye
+EaYJ/FPoJdSK2vMI+bY/BShgRT/amCGoHrnTiI4aShB7YeBDVZ0Oq8y3CcOP2oUuP6hLOWbA
+--0000000000004e81c60661841a31--
