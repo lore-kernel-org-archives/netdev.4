@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060197;
-	b=dgfaoomUKGchJsiwqzBzE7QoRpOYZxI6XLQImcry2/QA+T/dmIRnnI/b2lcV0UFKsgPb
-	 8rTFENCgj8YQa3Hb0HR4PfVindd3TBe9OnRUa5QauhSSPUXSENwGkoc6XPQc7CdDixliR
-	 N5M2rwIhykyR6+ExI0FCpZgcrXJfzgA9gVjXJDga2BTwDmmj3+AszW2Eq8/nfDVeR0KQ3
-	 MbiM4rOoV+jzVY3o/LXaps+5wZDdF5x9U8qqO689k2McWz/+ajcnpYf7Nft1BHgrixvI6
-	 rj95dKYFv62GHwxHf67uhxOda4hWcx1cFZ+c/T9jAuC/QUDW4g87H3PCSYmsBQ2iOUw==
+	t=1796060198;
+	b=JFz6dEY7PexOQvQs9eFXjSh3eU1aXYdkYYYU1lDcHK3nCI4Fs9hl2YZDy6SWSBM7q14+
+	 SCH+BozwRUilyD5D900r2CohVF+ASUwhsCgk2uoXt07dmkBXzYgMv8Tf4J1oEHS6cPWt9
+	 PpRZH0iGDhzqE/+JtLe1VWxCEPNjJ4LrpUjWOzkRzrvT0kIbmRQ9qZ5L7kZlKlUZWR/80
+	 fjyn7TW/qhR1Ouc7in4lQ0Q+GeVi5KIdOYraXrsaW/s+kwtjw6zyAQQL9zO4DgSsMfeRj
+	 Jf95+DP9d3L+1kIpGcvyLoG3ADrcSpsaHBoKgJ90EIFzmxaatXF59VSkmYfZhtcH7PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060198;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=fz3a1sqhNfIGZhkKo/jItegHmQUDmRDIjXoxA29qErI=;
-	b=JBZkIYgCeQtKZ2rQz8/5go+1msmV44QufcSJRLvwI2yv1/x3pAYBwwdExhDNyRiYXm7t
-	 HU1xk+cSDPI7T/yb7b+JU5ourdvekjQYyVBXhC6h+OgQcbF95HUAptKzpWyGaqXrHsQ+8
-	 YQi4JKKfvg2/+5Bzvp2q9rzUc4Xz0RN8bImRSBgykO/RRDQnCzR5rOLEhKP14XAWAitf2
-	 e/NmkWic89b5FgwbSAZ5yWG67352MIZUEXouzdO5HuiI/KSY2bP2sZ/jKTR3t9eg9U88u
-	 Go8EFhvTv6v9BBVSvZrEzSzX0/f9I3cevz16CH9a8CDuCxBiozOQLqJJ9vQna7MuPZw==
+	bh=MEFuHJ3mke1qEblqtW3JNj+0TcfaptiKIOztC6qslgA=;
+	b=gkfcwgqIPbRtf58DOKkbHpZ8p6oOs1H0Qm2uXgWaxSgjQv2UyhgtOylzhTZ6mDz7VZtL
+	 Pz1Rv/4QfkBuYlrPQyHAD4FLVCgtR0g5HWBHZpOcUz0O52h/4vQAyy7cMMdArio3OGP9K
+	 PaZvrFF5LqLziYF/8qblPDwxLwQZ4XYUrY9NnSgJKJih/e/IT/xBpHApwlkafuqUy+oBY
+	 tFCfGakkqsLhXz7qts5cbU9E2llcRSmd4WFGk4HAOhDZK2ouuz1zLXdAZHFNz42rRGWjn
+	 ZOqW6fiiExt3nsFLEF/lZ3POL4/0ydLUtKMeLY3Y1/apmemzFU3Ez2JUkqaPTrwcvew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8y7Ckze;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdwaVtV6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B30C606A32D
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B55B606A32E
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:36:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8y7Ckze
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338E71F00898;
-	Mon, 30 Nov 2026 17:36:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdwaVtV6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0601F00898;
+	Mon, 30 Nov 2026 17:36:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796060196;
-	bh=fz3a1sqhNfIGZhkKo/jItegHmQUDmRDIjXoxA29qErI=;
+	s=k20260515; t=1796060198;
+	bh=MEFuHJ3mke1qEblqtW3JNj+0TcfaptiKIOztC6qslgA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=U8y7Ckze4/nYjWvZDbQkyNXpQbY1gEniJt+43DyJn1//LWk0Yz9t0lN4KSXT2dcEV
-	 wWOns+2QMz+PMwHegB9m9vrnMEs2hZ+BF400+y6J6mfLH6GYc1pCqJdVgtEmd30S2V
-	 DhlildzzLpdYMqpwUL09z7U1m/6ocoHSBwHjyDYO43ZymxQIkey/K3e+ZR1Hd0+jCe
-	 ht6saZKb8ABVnVXy8yTlXcpzGI4l8rPPFJVVfbs2uH5MGh4OMPP5ESAuLNTEqwwYTa
-	 vAViumuST6WGu4O+1OjrCG4snx9n65SV6jOXteLcAiOW69UX9pW9iKRAN/rZCRdDqm
-	 6ob88TcTAxfMg==
-Subject: Re: [PATCH net-next v2 3/5] packet: reset network header on all
- headerless devices
+	b=NdwaVtV6JkQT07vDA22kaWGuD7NxHfM1rm6pOcodxyGIR2fiIx5ndVe6M+Qoj/O8n
+	 UTkcT+K7jH15B4/HinmD/aooHI7RYz1T/ewV62MFl/g0UxQyJe+F2oVGxzj67If9Oy
+	 KGspLST9b7fzCI/+icpY7YxfyKseiaM1ywsStNDtVZco+G2keGX1fAp9sVft//VQce
+	 G+muXf7fq88NIBMfA8/QRryI3z+57peb1DK0pkdbAloAMSCeQ/7ylonVVva0vPQVMQ
+	 DwlxepggWRfNIyCwCOnD0fdWiQzloD5UPWEE61ZUxqXUTi8n9sSVHOn7Gd4/piS2nC
+	 md7/x1aqlnVwA==
+Subject: Re: [PATCH net-next v2 4/5] packet: use Ethernet header length in
+ vlan_get_tci()
 From: netdev-bot+sashiko@kernel.org
 To: willemb@google.com
 Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  elder@kernel.org
-Date: Mon, 30 Nov 2026 17:36:35 +0000
-Message-ID: <179606019574.3146.12031209728256474661@kernel.org>
-In-Reply-To: <20261129163327.893403-4-willemb@google.com>
-References: <20261129163327.893403-4-willemb@google.com>
-X-sashiko-severity: High
+Date: Mon, 30 Nov 2026 17:36:37 +0000
+Message-ID: <179606019715.3146.2252735958159883067@kernel.org>
+In-Reply-To: <20261129163327.893403-5-willemb@google.com>
+References: <20261129163327.893403-5-willemb@google.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -64,133 +64,105 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] packet_snd() (net/packet/af_packet.c) can build an skb whose
-  network header lies past the end of the packet, on devices that have a…
+- [Low] The patch fixes VLAN metadata that userspace sees, but the commit
+  has no Fixes: tag.
+- [Low] The commit message says the is_vlan_dev() fallback in
+  vlan_get_tci() 'has been obsolete since commit 447cbe95ebb9'.
 
 --
 
-packet: reset network header on all headerless devices
+packet: use Ethernet header length in vlan_get_tci()
 
-This replaces the min_header_len based heuristic in packet_snd() with a
-!dev_has_header(dev) check before resetting the network header on
-SOCK_RAW sends. It adds the same check to tpacket_fill_skb(). It also
-switches packet_sendmsg_spkt() from dev->header_ops to
-dev_has_header(dev).
+This commit makes vlan_get_tci() read the outer VLAN header at ETH_HLEN,
+and only for ARPHRD_ETHER and ARPHRD_LOOPBACK devices. The helper now
+returns whether a TCI was extracted. tpacket_rcv(), prb_fill_vlan_info()
+and packet_recvmsg() only set the VLAN valid flags when it was, and
+packet_recvmsg() no longer looks up the device under RCU.
 
-> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-> index 0ea3036bee249..4ff7a2cc11e54 100644
-> --- a/net/packet/af_packet.c
-> +++ b/net/packet/af_packet.c
+> vlan_get_tci() uses dev->min_header_len to locate the outer 802.1Q/AD
+> header on SOCK_DGRAM captures, with an is_vlan_dev() fallback that has
+> been obsolete since commit 447cbe95ebb9 ("vlan: fix skb_under_panic and
+> races when toggling HW VLAN offload") stopped adding VLAN_HLEN to
+> vlandev->hard_header_len.
+
+[Severity: Low]
+Is the is_vlan_dev() fallback really obsolete since 447cbe95ebb9? A VLAN
+device still inherits hard_header_len from its lower device:
+
+net/8021q/vlan_dev.c:vlan_dev_init() {
+    ...
+	dev->hard_header_len = real_dev->hard_header_len;
+    ...
+}
+
+vlan_transfer_features() does the same thing:
+
+	vlandev->hard_header_len = dev->hard_header_len;
+
+vlan_setup() calls ether_setup(), so min_header_len stays at ETH_HLEN.
+
+Some lower Ethernet devices have a hard_header_len larger than ETH_HLEN.
+smsc95xx is one:
+
+drivers/net/usb/smsc95xx.c:smsc95xx_bind() {
+    ...
+	dev->net->hard_header_len += SMSC95XX_TX_OVERHEAD_CSUM;
+    ...
+}
+
+rndis_host is another. For a VLAN device on top of one of these,
+min_header_len != hard_header_len, so the old vlan_get_tci() still took
+the is_vlan_dev() branch to get header_len = ETH_HLEN.
+
+The new code that reads at ETH_HLEN gives the right result either way,
+so only the explanation is affected. Could the wording be changed so
+backporters don't read it as a dependency on 447cbe95ebb9?
 
 [ ... ]
 
-> @@ -3125,8 +3127,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
->  			goto out_free;
->  	} else if (reserve) {
->  		skb_reserve(skb, -reserve);
-> -		if (len < reserve + sizeof(struct ipv6hdr) &&
-> -		    dev->min_header_len != hard_header_len)
-> +		if (!dev_has_header(dev))
->  			skb_reset_network_header(skb);
->  	}
->  
+> This changes the reported VLAN metadata in three cases:
+>
+> - Ethernet devices with hard_header_len != ETH_HLEN (e.g., smsc95xx,
+>   rndis_host) previously failed the min_header_len == hard_header_len
+>   test and reported TCI 0. They now report the actual TCI.
+> - Non-Ethernet devices and frames without an extractable VLAN header
+>   previously still set TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID:
+>   headerless devices (e.g., tun, rmnet) matched 0 == 0 and read payload
+>   bytes at offset 0 as TCI, while other non-Ethernet devices and
+>   truncated frames reported TCI 0. They now omit VLAN metadata and flags.
+> - packet_recvmsg() previously omitted the VLAN fields if the device
+>   had been unregistered since the packet was queued. It now fills
+>   them from the queued skb.
+>
+> Signed-off-by: Willem de Bruijn <willemb@google.com>
 
-[Severity: High]
-Can this leave skb->network_header past the tail of the skb on devices
-that have header_ops->create? GRE with ipgre_header_ops is one example.
+[Severity: Low]
+The first two cases fix wrong VLAN metadata that userspace sees, so
+should this have a Fixes: tag?
 
-packet_snd() reads the header length once and uses it for reserve:
+Two pieces of code come from 79eecf631c14. One is the min_header_len /
+hard_header_len / is_vlan_dev() logic in vlan_get_tci(). The other is
+the code in tpacket_rcv(), prb_fill_vlan_info() and packet_recvmsg() that
+sets TP_STATUS_VLAN_VALID | TP_STATUS_VLAN_TPID_VALID whatever
+vlan_get_tci() returns. The old return value of 0 could not be told apart
+from a valid TCI of 0.
 
-	hard_header_len = READ_ONCE(dev->hard_header_len);
-	if (sock->type == SOCK_RAW)
-		reserve = hard_header_len;
+Fixes: 79eecf631c14 ("af_packet: Handle outgoing VLAN packets without hardware offloading")
 
-The later short packet check reads the device field again:
+Since that commit, a SOCK_DGRAM capture of software-tagged VLAN traffic on
+smsc95xx reports TCI 0 with the valid flags set. Headerless devices report
+payload bytes as the TCI, also with the valid flags set.
 
-	if ((sock->type == SOCK_RAW &&
-	     len < READ_ONCE(dev->hard_header_len)) || !skb->len) {
-
-On GRE, hard_header_len can shrink at runtime under RTNL, and
-packet_snd() does not hold RTNL:
-
-net/ipv4/ip_gre.c:ipgre_link_update() {
-	...
-	if (dev->header_ops)
-		dev->hard_header_len += len;
-	else
-		dev->needed_headroom += len;
-	...
-}
-
-This runs from ipgre_changelink() and ipgre_tunnel_ctl() when the
-okey/csum/seq flags are cleared.
-
-Take a saved value of 28 (GRE with key) and a user len of 24. If the
-device value changes to 24 between the two reads, the 24 < 24 check
-passes. The skb then has len 24 with network_header at data + 28.
-
-The window between the two reads includes packet_alloc_skb(), which can
-block on sndbuf. It also includes skb_copy_datagram_from_iter(), which
-can fault.
-
-Before this patch, the old condition reset the network header in this
-case, because GRE leaves min_header_len at 0:
-
-	if (len < reserve + sizeof(struct ipv6hdr) &&
-	    dev->min_header_len != hard_header_len)
-
-That is the same protection commit 993675a3100b ("packet: reset network
-header if packet shorter than ll reserved space") added for the case
-where "skb->mac_len may exceed skb->len".
-
-Suppose a clsact egress filter with a mirred ingress action is installed
-on the GRE device. The skb would then reach:
-
-__dev_queue_xmit()
-  sch_handle_egress()
-    tcf_mirred_to_dev()
-
-net/sched/act_mirred.c:tcf_mirred_to_dev() {
-	...
-	expects_nh = want_ingress || !m_mac_header_xmit;
-	at_nh = skb->data == skb_network_header(skb);
-	if (at_nh != expects_nh) {
-		mac_len = at_ingress ? skb->mac_len :
-			  skb_network_offset(skb);
-		if (expects_nh) {
-			skb_pull_rcsum(skb_to_send, mac_len);
-	...
-}
-
-Here mac_len is 28 and the clone has len 24, so skb_pull_rcsum() hits:
-
-	BUG_ON(len > skb->len);
-
-On other paths, dev_queue_xmit_nit() would log "protocol %04x is buggy"
-for this skb, and ipgre_xmit() would drop it in pskb_inet_may_pull().
-
-The trigger needs CAP_NET_RAW and CAP_NET_ADMIN. An unprivileged user
-can get both in a user namespace with its own netns.
-
-The final state of the series ("net: remove unused
-net_device::min_header_len") seems to have the same code here, so no
-later patch fixes it.
-
-Could len be checked against the saved hard_header_len, the value used
-for reserve and linear, instead of re-reading dev->hard_header_len?
-Alternatively, could the network header still be reset when
-len < reserve?
+Without the tag, stable trees that carry 79eecf631c14 have nothing
+pointing them at this fix. The subject "use Ethernet header length in
+vlan_get_tci()" and the "removing the last min_header_len reader" framing
+also read like a refactor rather than a fix for wrong output.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129163327.893403-1-willemb%40google.com
