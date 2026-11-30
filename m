@@ -1,80 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.186.205
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069547;
-	b=LuvvQQPi0eIGrAfEedDTnf/0H5etmOdj67ueqtVTw8DxGdhz0ce5pZdW88YQ3MlN3A1d
-	 FhimGEHnMHb/YH1i16OWCtMHguG3IDixzsTc40dqCJH3dlHrkdmY6Qp7lqg7CnYpPi7Fz
-	 ozzJgI+jPWLcuYBzCeX2BR4XqjoHQqo419G+llyrvqVd59sYdaTk89oWDNYhwyusUUIDk
-	 g9OZU1XwAlqnyHNaEfIYb1j9AjDW13+vMVAgRYkZkYd8SCkRLIgKfISRCq/BJVx8LW5h3
-	 pFqdg2WD3UccMr0hpiC3mwil5ge2F3YDODaReeHsj+fzZPlVtfO3nYQuUcEB1LncNnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069547;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=zZr3XJHwa1b/UFn0qQhPMGuRXD0YTHKz4CeHiZa2liE=;
-	b=JdCydb+sxfkR4Lhdus5f3W5pW/SMM/eeMC7gvqsk/jRT5LqHTlpHF2SyqFGapNOmnn5B
-	 J6vLhoL2uyp2Xaao48N9ZMiQbeBYS+rYWxa5HFFVg76g/CUNdUn5VdNYWf75FyFhxguaN
-	 yzAzXe5scVNtW5F3H8gLyZYPEAH+8wCYn6KUO/Mh/UvtmwIb3sLdBbV5GCVSww5H2bjb7
-	 WRrw3hB14jnS6zvotKutWUDrOIn/IV5EVXGbWSM4PYhec9vWPwwxzJWfdmWj6wP62xH9V
-	 EviBffPiKxrZBHs1G7z6tuBw0D8hfublmtQGp6wBmpjpW9+QGZ95vskExGj54juyAIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=n1TTMXwo;
-	arc=none smtp.remote-ip=66.163.186.205
-Received: from sonic310-24.consmr.mail.ne1.yahoo.com (sonic310-24.consmr.mail.ne1.yahoo.com [66.163.186.205])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.83
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796069628;
+	b=UgF1Rwoq8h5yQHbTxu79VZlcY5qBV/Ashps29DuFloBQCuX+EK7r+jkLCP6WOhxsEe9O
+	 DeP2TLdLm+5WxACwsqz5/oZ/QFIdoOvdrUc0eUo5pgaI03Li+Fnv9I0+s2WjxfB9tFG5o
+	 Ggv0ISkFvCmxXp8eeYunQIgPnam0ewT/ppMiePYAFPL6M49+J7kUiYafabsNJQfeKbQ2x
+	 o7SSsiLPdrJr//zg4NUN331UiXAYhhd8syZ6BlNt2hCrLI4vB0B+v1wVZCYoXPbVGXTrt
+	 UAP0MEn2z6jtDVzkcqV5rkgO2Q+CZ7Bm+wr1vS+TEbuXkkRv/7QWOYCtO1qMeUdrZeA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069628;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7QvPCPYjmkGd0D0q7ShRvUyz0BMhb/8Uz5Y8+6+K3IU=;
+	b=UJ08CH9/KmIhDyH72CMsB0kJlOl17YMtqel6cKX1HkmCSC/8f83z96amgB4XqmTaCoC4
+	 1Pw04BF+G/1nHK94kABvqlPNp5/CiTTJe1ClZd0FgPXxcfoRsMPoX9/J+Wd6WWFyf6NIK
+	 cHz5f1Z2/pP87v5i4bjy00tvnFDyk1w7vSTfUjdf6yg9ZS0aAXX6ekxJO4I74C0sZBULW
+	 UrcjC4MJnksVRm5IXWhG8R/FtEqdbgbra2Ypr3Yv06vrw1o7O4AwuHNBAmglvYXJIfPNl
+	 tb+GM6GrF+w6mXxZf070xXVnWTX1IUz9CGJ4vx7XJ+aU2qtR5oPJiDUSDol8/Oif6dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=yacoub.de;
+	spf=pass smtp.mailfrom=yacoub.de;
+	dkim=pass header.d=yacoub.de header.i=@yacoub.de header.a=rsa-sha256 header.s=selector1 header.b=BilbE5pk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.83
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11021083.outbound.protection.outlook.com [52.101.65.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E78606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 20:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E78606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44CC606A31A;
+	Mon, 30 Nov 2026 20:13:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yacoub.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yacoub.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=n1TTMXwo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069545; bh=zZr3XJHwa1b/UFn0qQhPMGuRXD0YTHKz4CeHiZa2liE=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=n1TTMXwodOQe1G+sh7HxCKmTIycbsF1S+wTNr8CxzYbXrEiC1eUHkUuD6CwWNdLDtcE+ZfwaNtRG3NzPW0Uk8SXNYQvpnZ0OQl7BeD1coShgVIHt3wDOhLooIC1GLTkx0jIwqSb8ZGP6PyzindZpzPEJMEBAd8i41MUU1woL+7YOOgoaChGlVx/8H4F/EOTe9ainvgkb2Lt4G2eWBcoo7jYptGTafbVOcL5nENl8tXE93vcKbtlH7rCvclXM984shczU17Z3Ip2ips9TEWuvOHLWIzzXzhHL/ID6CoFJVQxVVooGJ4RDGiLFY++dN8kwau/8apeRD042Je0REVJn+w==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069545; bh=uJbuvlGuDmIYb+ytlkQyLTiQmaIc/dZVuc+F0zyWLA6=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=pizMy6/heRGiVpKtyZhznEmuxwcevcMJh8skGtU6z/D+i9TBsury7IkMKSbLqy71uoZBoQlBGrjqys2F5QW40fvyVgpgyAoGHUB1nA332syxNvp6hEwKlsQnrMaO1asF/QYxLL9DVMZJ1LkUBVgvukKCByquqY6qIl57etzzWjtZ1xcN79ZvKxOiei8Nu20Tt735Xp9/1uBRl39fKc103gJgsEocGa+5QtW/3ezulQHRcRaBWLgS2qQ8rWyVRN1yCK8UVBtZ1oi99lPnHTEhhLuuswkjplSYXYe6rmJHmae11yWClezwHEHFjRq7KVCc9eiVEx8anuWWdZgD6rUeAw==
-X-YMail-OSG: kc7CH.EVM1mwwH0IvhyeIfR3Xi0RPZf36q5tKoWex8WP_ZM5kdBq3nKVJ9Gy9yI
- mF9NZIYJLow5rDCLTQouwmfbZlLlUVX7BNmSP8d0lyv2xIgurqBPLCFGUVDwJ1HXNHM0d0pJ7zWq
- MbgRUNMiPC56vKLh7gG28Ord5sDAbbrmPqWTnwuv69WyE1rsuqwpOMPN2_lsHZJ02A2iBa9P3SH0
- CmmV5IvZwYguX3HzM42YENErzd5sNaExEGOs8VfUqfrJBYH6Yh3fR8SHSZ5wbP71KRmeiBkwSnbQ
- X5oRGMYO2CZ6u6Q.G0UAyC7_wQz3_1DlqZpnjvW7FAnSEse0HWviNvOrLPyR7UQQGGkSt9Jm82HP
- yCLOQ_hM5VUfNQwl6xqHTIhxFF.LSuu1cKmc0UmnvUdL7aTNmefTQxk6SeoNOmuM9.zb3bo8xkKe
- mAtoyNrS88vdNqYCcOpcQw6DQ7HRKKeIt1J8SX12j8DSEUJpAajEc8NfUqUtN7P8yEHNRd2hnO7b
- 23DJd_nb6_mnYnfzgRIhrZSrxmJDBVX1z2xUAYwkKgZFZvaSfmRdYgEbc79pnYlPoT8J7FkNjt32
- I0zvJCluzMjUl6CSuNq9JDCKf.VNb7_pCqVNwaEOzLClz3_L3.Fr2.xCs4zEbzwXX275cVhRMiuW
- VwpLo_uRYhc3O7JHcl9yelXGUZxO9EM5n3lJPbad94EwBUjqT7N7vNpfeTDHpLg4C_670KKWYzRP
- l0DG52iNyB0jcoxUmVSNncYC.PWZ.SGM1pNx9hVzHCwQFGdYVDKGkhSGM7McwR9rJgOfu3f2Ei7K
- ogzTpt8LWsoPf_puuVlqtAScv3_mqu1j3k_rm8Sy1mez8rsr7VyHJ6KGY.SezzP6sx.vfOoPof00
- V6XFJAzAKo4NGW92HLOJRVc20ALlo9aftF33fbvZNlx9bpz6oDLm2DSZOQ_C0dDAT5UbUNp3nVmY
- xBL_s42sRuqchsuN3amvKSpSHMd4nIW3zdfPOZAumHS8IC18x7Mnb5zsQs35zkm.aAHfUxUjYkET
- 2iM2m8_6CrUcqQNu_ixZaFrD7_aEUnie0LLW_35sk_2RPhVBxkI8ZROThrLvaj21Aulki8Smcaab
- D3p43YDVSRLwW9SiCxiQoqkmcN0rCm5zslkA_JdHrL1ZV6Um_Aqujg_J_h66MQNxBCNyhzvr7z3S
- VFOi8KRz5P5.6I.qeH3ufk7Dihag6dKAzCaS7M3Zcio6Ynz56UI.ZHGhi6mS0lizmxkJTHeqNYf9
- yXjevoxgqeSe7qY3Od_j8M6D.xgDLgxXs.VZw1Wz.n4I8_fGgGSbMNLr1mTaIImzJRXuYPQ4k4vA
- VbjJ2LHT1O1p5fhbcbLvYXxvrdMlg_7_5dHqJjvMRks.vtdCc_KcaoY08Iz7VyCwnsyWfjYeksn.
- L2MkHh1fQ62dJHFRk8db1t4elJ2o.BlsDWFs_lU_4_50P2BrVG.Zf8l0VOMoofUMmqsvktKUSVZD
- vTuxTo_V4bgYcR6YZB5fZ7yIs34OC1_OIoASaDThbdB3IcTBNxJbBRfwL.NEBFE23H2koNxOq06x
- qnQSFhgIVqdV2dtFwUHTeyyqGaR9Ppm_g.TC8Mg7XseYpYChPQ2LxG4D5AHc2lY7d7RXHS5QJ2f9
- 6fXdApe5E0aD1DDxrrbfWbDp3TA7QudtaSjZkNM64LranPEP5Wf30rVld3PoZhE4q1oT3IRP.ls5
- fsPGtkBAxL2rHKs2Gizuw9UIj772ityY.qh_Ml51xEJ0rUmng1YilW7.ONJ01eKsG.6C6efpYZ_x
- YwO5ZrCeItCosUf3HRqZ.T6CVW1xae403afZbPuuhHKv8P3VRtL31r1h90mqOWIyXPiMv0Xkny0m
- pyoqUjvCocPsbu3wHk41fUz0q1AlynaMY3Fg4heS.c5L5yccqvFNrECxs2aWQQ3C_abRps3vUD9W
- Mk7uHBCf0HiQ_dRGSvI7MXs2F2.2oOlkE9YDwQW361XDuhU_ET3RAgyOLHbUlmox3gk.0GqYBz.d
- 4skqrXb6oNog23O.J8yj2AuTsn7zslK3aQhlkjLLKWmXzt7z8P8nps24pB9qsuU5X5CB5DeqSeay
- pvTVy3omGDHSGXS_PdRcVyvCuuaGu2f7MAXlrwu80DWkmPSyG9DOh4EJvXb.bNrr4sWhO4Xuit5m
- m_nU5bc1sSdQxy.a_z3HcZVeLKsApAl1piHUcG4TM0jwMr9rwHZWa8vKHeE9ixzRxOkCpycQ_D_J
- FAA5uGrp52BE362NV46UIcNbNeeaTO5kxw8.75khDbEePbNnky4AFXXbH2eXgFr23p1e1VRllcqn
- u7h2cI58CvMsw3pTpKXtZcujTpwePCh5rv0ZKH7VSBEK7s4DuGQ--
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 1ed38117-efa8-4446-a896-d8a8cc127f23
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic310.consmr.mail.ne1.yahoo.com with HTTP; Mon, 30 Nov 2026 20:12:25 +0000
-Received: by hermes--production-bf1-8768df57c-hdswg (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID db6ed37712d12e3fffe8511af4c04237;
-          Mon, 30 Nov 2026 20:12:23 +0000 (UTC)
-Message-ID: <c694ebb2-fb72-4079-b032-d932cd3f410f@yahoo.com>
-Date: Mon, 30 Nov 2026 21:12:18 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=yacoub.de header.i=@yacoub.de header.a=rsa-sha256 header.s=selector1 header.b=BilbE5pk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dvwHnFuQKzx7yeuZoKB4QghQJlgktaFZVA1qcBrfbekBefn0Jugymq4OvYSvoh+UfKEXGcPt3p0w8ma+rSy2yU4bQNcEMDHYgHNsQ8g+JCQiQ0hFu9h0xvzOibsbMo31wvTLnB1l4+YN8fEekdOzmVp9ltW63T0zekTjWxIv1+hlV0ZLsg541h7vRoIz11mYVHscLCCDl+iR7SYgmHvdlYpH8xcDy/A3JsGejbL09bl64QE3QvArCXKByri5ktyM0g+s5ROvMiykiiF2q6hUhf+ggynh2wFX6U0eVzK+JaPNigb6rAOgb0g91ZeFyhe7wh3IoLFTSnEM4KgvuwnjxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7QvPCPYjmkGd0D0q7ShRvUyz0BMhb/8Uz5Y8+6+K3IU=;
+ b=k6x9X/xPrZ9QLQeNt8oGRED7PvTuaAg8AoyLqmd56OUVRiMfqq+3jBDJ6EPxXJMoOarWpINYKJKjXK8011aPXFeA6Qtf40xefwHiZiWST7L50p6rHl5nRDprSGOidJ2Kns+hzi0aEznwfLTgvYQOESYEgZgbZXgxEgwqDSKWMgYEmMu0jRwYeE0Z+hyrAkCXl8ZUBPyv4mT7BlwwmgYqp1NX/bPt/oh9iiZjvdUrAhzF7agj93rnwIhn5QkCBe1FvDaNdHdJW7yCveVsf5yH7lBJcMW1jV7VuaBL3WHlX3OE57+K9ejrRLn34hbGwJ+FWyxXaGzaAPlQ2479ex+krg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=yacoub.de; dmarc=pass action=none header.from=yacoub.de;
+ dkim=pass header.d=yacoub.de; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yacoub.de;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7QvPCPYjmkGd0D0q7ShRvUyz0BMhb/8Uz5Y8+6+K3IU=;
+ b=BilbE5pkMPqEguJeM/thm6cszjJgseqQc2+He5MrsCnqt5hwVufQTqp0hOVYBvLisfoKQvSnPwlTBEp+Day2eqdMvBxttUx8PFjf1aTTMUD31NPb5QMiiUsMaaYmUP9bWoWUowr8roPij9F2nRTtBkr0qwYamDrHTNG3L/f9Aak+I0tPUTn2DhwlXQY4gMxvSBjwXmi59nP21Vh9dtXXGvLlsxKsn0jerzlC8VFC/jGfhHIKYmzxsryiNRlYCsJtDalr4qYGCBa9Ce439Q2aq7SQOm8JIpe7L9itbm2DGaE9ZXJUz6HDsL9hGHZi2qqotgZTHhzqXO/+5jb6EOVm2w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=yacoub.de;
+Received: from MRWPR04MB12069.eurprd04.prod.outlook.com (2603:10a6:501:99::13)
+ by ZR6PR04MB579899.eurprd04.prod.outlook.com (2603:10a6:910:e1::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 20:13:43 +0000
+Received: from MRWPR04MB12069.eurprd04.prod.outlook.com
+ ([fe80::37b9:4b72:7864:5809]) by MRWPR04MB12069.eurprd04.prod.outlook.com
+ ([fe80::37b9:4b72:7864:5809%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 20:13:43 +0000
+From: Ramin Moussavi <ramin.moussavi@yacoub.de>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Puranjay Mohan <puranjay@kernel.org>
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Richard Cochran <richardcochran@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Nicolas Schichan <nschichan@freebox.fr>,
+	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v3] bpf, arm32: build constants inline instead of using a literal pool
+Date: Mon, 30 Nov 2026 21:13:37 +0100
+Message-ID: <20261130201337.3299286-1-ramin.moussavi@yacoub.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <DN850V177P5S.2F41971NJXQTD@gmail.com>
+References: <DN850V177P5S.2F41971NJXQTD@gmail.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0041.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c7::11) To MRWPR04MB12069.eurprd04.prod.outlook.com
+ (2603:10a6:501:99::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,341 +114,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v17 13/15] net: dsa: realtek: rtl8365mb: refactor QoS
- priority handling
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <236d002f-5ca5-4f12-bf5b-0ed6442e5c9a@yahoo.com>
-Content-Language: pl
-In-Reply-To: <236d002f-5ca5-4f12-bf5b-0ed6442e5c9a@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MRWPR04MB12069:EE_|ZR6PR04MB579899:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1d206d7e-c4e6-45d1-2661-08df4f1e6ebd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|7416014|376014|1800799024|23010399003|6133799003|22082099003|18002099003|11063799006|10067099003|56012099006|261026121527099003|261022075727099003|261022113327099003|261102123227099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	fDu/SVZk9GBNWMsR79xxGiRI2rNXJuBlqzvWuR5OLSyLlIgpavA+Cf54qbh3sYOkZCa9NXak7MzqPDjBqd8934JJuc61G0vrDasU1XxLN/qK4Xzkn5H3cYQk4lN9U8jRv1To/KWjbsDZHVTpnH/rG7i+PE1ZTHY6VM9nk6ofQRNdENNEm8EGk2SRpTwz8c4NRHf6b6vVfqbKMoFpgM3Ziq1ingUm35UN7RiZLTHIr89naTZvK37tjv7CXngBfS9f+W6OGJQgNyFBteUFMWdtUl+h98zgl+JE92ki4a4x9Eif2j2RPbksncauMrgdWoBPsgnfsu/RLS8X9z2X8CbS7Bugkfw3Ob7LNmDS6V7PViuQFJLYiPey3PHhcsuIjOZPVG2EUU3AG/CvvQpAPrl3//rfWms1U7vnDiLyhuDcgYCt72ehshQ+NfDAwet1yUiC1x0Yzn4eunVX+faL1+Qw3IeShoyqg8tsI7hJFgOaN2oLijM7MhLOcBHasbB/kTaXf2TZi0iLnWxH4wANpMocg5sr9+fSQHmlJtdhV2agNvATkwuTJOc5ZBRR59xEuA31ohSmzpp4q5U3Fyt+LolHgEkSPTUNp+TNZA3CJUIrIADX3dL1V6lHdk6GiHeeger7JiAwNiXEqdUBHDoUMc8uKgLovKimk2KU0m2QchxPfcI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MRWPR04MB12069.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(23010399003)(6133799003)(22082099003)(18002099003)(11063799006)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(261022113327099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?sh6egGliJD7l1daLG5rCoou7h+7ssSdQPS5sYFWJC6V1z6KhO3LxlK79x396?=
+ =?us-ascii?Q?yTJm2as8GrW2RVVE3hKBHL0kOIVNTzRc1bzYBpI4Z4HCvbpFzr0qp2ochM6d?=
+ =?us-ascii?Q?0Ikg5ZPbSkjPOWh0QSrH5jV6+bRoxEkmR8pzjGcWLSppOmnPqFkIBb+bBPxI?=
+ =?us-ascii?Q?peN/NfbSeJyyKlroNzxqLp4//++KgPlmfQlg5ieqhnJQkZyrz2ZdQR3oeCDm?=
+ =?us-ascii?Q?ZI4mw22Tb2g864yTnpyqskL9uc/Rc0Zro/L63+ov4uZbl54+bXK7dWWkO0mM?=
+ =?us-ascii?Q?3NCKJCJabp3rO1Pskx0RY/bR4vdKRnIL8EjZkP9teSy1jbEAlyWXZlyOyj/E?=
+ =?us-ascii?Q?NKCIMQ3kh1ElQUP1XJNQ4e0er/E5gLNExxqLAn/rU3kFVw6AAvkgn930J6oo?=
+ =?us-ascii?Q?Mgke5y96sDWYMoBvu7LSRK+GEZk3HKyz3HAic4HBsByyD4rt5cKC0q9JUK43?=
+ =?us-ascii?Q?hTVS8nScB5nBBwexSIMG8QAdcEM813LWMowCI50UlfWQE/l2rAi7K0CgvzuC?=
+ =?us-ascii?Q?fTjrls7NfsjO+ctA1I3J7LIMyi3n8s+xU4dXc0LMIH3v9Ydk77ic80cNDFU5?=
+ =?us-ascii?Q?wqzGF7AZBJp/fV6ATsgP7aB2tAYbvihRMypuYXoQY46ShylgrzljKek/2M5v?=
+ =?us-ascii?Q?Qz+hSsKBnBVOZ0BbK2LuOfySXa5/YIUhhffd9MHVH66FhYIiR0AIuAaxZO4A?=
+ =?us-ascii?Q?wfarrhJyzNiv2aG5L2vVG9zX12PdZC5sF4duqo2SLUpbM/hOsCDA1yd+69Ol?=
+ =?us-ascii?Q?JbytG1GJj+rWidrmT7hnPfNt+U/ybFGx3b7GA0UjbLAIOoCJPfyvrP2ZBp5Y?=
+ =?us-ascii?Q?RIqfZLZN9zBxFWYEevxoahynH6cv8JtE9TYpKAtGR1kQzhY6ErPbmpLCFCBg?=
+ =?us-ascii?Q?+0me0Kv0kF35S3EUx/JaDoybwMrm++84Ej2m4GFeRGNRFbTay0No8s9JFIaY?=
+ =?us-ascii?Q?lRJmFDSupkwWTKDqGY9FrSjjqWFIFAAjzwhkZV3Vds3CNoVvmJQXxgfY2bhM?=
+ =?us-ascii?Q?N3aHTq5N0Zk5UuuIFn17k37IEmRJZg3mrjjp4k2d8yEfpoUXKHQHQ8vvvdH4?=
+ =?us-ascii?Q?hHS9UF9VK1Ecc5WZIzCHwytLidhLik/+cbmQoXMEqPH4+sPMdZ5o2gAG5fYB?=
+ =?us-ascii?Q?ZkqnDzN+IzrIW6sqpIH44B7t8IxQh6H4/5JIH+3IXWIUWL8vk65Ukeym9OwG?=
+ =?us-ascii?Q?QUpbBZID2MeINvXmgtJFj47lf1eSFEHmSMVxljQPqGEIosg9DoD5qI5rjiHj?=
+ =?us-ascii?Q?K/9ABZYPbVV9pm+p1rO0qDUENQslUFO5/shUTyLmFiLqChn6ChB4O8c+V9W0?=
+ =?us-ascii?Q?fj8V3K4v+e6NbMm481lvPGpoQcX80+BjfUUR+/dBXhtbKmpjhsSXKCvbW47n?=
+ =?us-ascii?Q?EJLExY1h20Fpu5biODHRpnBjrG9OQv/V3D2X1ZK/IAIu6VjzbKuVCfBmPGfz?=
+ =?us-ascii?Q?8iWyrJsuek6ZTZeQvdGgRS81G8beyLYH7ozmKRT1I0yTsDnB/MyN7NWzSNSA?=
+ =?us-ascii?Q?s6GgvSfTjM07LoFLPNPcZfz9dxSKN/1IvMs6LHAc1twESW6Sug8tpCgvcVNc?=
+ =?us-ascii?Q?GHQR9nlzh2wrzr3gIwuB19FTw9rbs5mVlaBZVp3sT3YyYZaLjrhW++0bDCvz?=
+ =?us-ascii?Q?KArBZVM7ACH16cn0uBRP+llMT+51R8uHxQ9E628b0igCUeOmvJbsyUj6MfMO?=
+ =?us-ascii?Q?augafrLbMJQxnBJnXC+9RockFqLiWYAz/qsS6NEl2/BwsF4C5VtI53mY3DhU?=
+ =?us-ascii?Q?nR/MrZ5zU3RUCvGx3aboSJ9lOBWXkdk=3D?=
+X-OriginatorOrg: yacoub.de
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1d206d7e-c4e6-45d1-2661-08df4f1e6ebd
+X-MS-Exchange-CrossTenant-AuthSource: MRWPR04MB12069.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 20:13:43.7283
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 2e96c4fa-c0f0-4eed-b0b5-8f85f5e8376c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BDZYR0IdjrlcnOpvHvs/1fLE2ihWwwEwR4KUXRaFrYP3T88SgvgpXuKTXy4xQhq+dpEltaTF4gwH2e6FnnrAPVuMViXtkL3haGENA5D95Kw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR6PR04MB579899
 
-The shared QoS layer hands the backend internal priorities that are
-802.1Q traffic types, and the backend stores them in the chip as they
-are, together with a separate per-port PCP for untagged frames. Family D
-numbers its internal priorities differently and has no separate
-untagged-PCP register, which the next patch adds.
+Thanks for applying it.
 
-Move the conversion between a traffic type and the chip's priority, and
-the programming of the PCP of untagged frames, behind three new hooks in
-struct rtl8365mb_family_info, as for the VLAN, PVID and L2 helpers:
-qos_iprio_to_hw, qos_hw_to_iprio and qos_set_untag_pcp. The existing
-behaviour becomes the family C implementation: the traffic type is
-stored as it is and the untagged PCP register is written as before.
-rtl8365mb_qos_qmap_init() now iterates over the chip's priorities and
-converts each one back to its traffic type. Name the qmap index
-hw_prio throughout, because it is already in the chip's numbering.
+> but let me ask why do you care about arm32?
 
-No functional change.
+Because it is still very much alive in industrial equipment.
 
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
----
- drivers/net/dsa/realtek/rtl8365mb.h      |  25 +++++
- drivers/net/dsa/realtek/rtl8365mb_main.c |   3 +
- drivers/net/dsa/realtek/rtl8365mb_qos.c  | 119 ++++++++++++++++++-----
- drivers/net/dsa/realtek/rtl8365mb_qos.h  |   8 +-
- 4 files changed, 129 insertions(+), 26 deletions(-)
+It is also not limited to v5 and v6 silicon.  __LINUX_ARM_ARCH__ is 6 on
+any kernel built for v6 and v7 together, which imx_v6_v7_defconfig and
+omap2plus_defconfig both do, so current i.MX6 hardware takes this path
+as well.
 
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 9a69e85..7fb1a46 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -16,6 +16,27 @@ struct rtl8365mb_vlan4k;
- struct rtl8365mb_l2_uc;
- struct rtl8365mb_l2_mc;
- 
-+/**
-+ * struct rtl8365mb_family_info - family-specific data and operations
-+ * @family: silicon family identifier
-+ * @jam_table: family-specific initialization jam table
-+ * @jam_size: number of entries in @jam_table
-+ * @ext_config_forcemode: program an external interface force-mode register
-+ * @vlan_4k_read: read a 4K VLAN table entry
-+ * @vlan_4k_write: write a 4K VLAN table entry
-+ * @vlan_port_get_pvid: read a port PVID
-+ * @vlan_port_reset_pvid: restore a port PVID to its default
-+ * @vlan_pvid_port_set: add a port to a PVID
-+ * @vlan_pvid_port_clear: remove a port from a PVID
-+ * @l2_entry_size: number of words in an L2 table entry
-+ * @l2_data_to_uc: unpack a unicast L2 table entry
-+ * @l2_uc_to_data: pack a unicast L2 table entry
-+ * @l2_data_to_mc: unpack a multicast L2 table entry
-+ * @l2_mc_to_data: pack a multicast L2 table entry
-+ * @qos_iprio_to_hw: convert a traffic type to a hardware priority
-+ * @qos_hw_to_iprio: convert a hardware priority to a traffic type
-+ * @qos_set_untag_pcp: program the per-port untagged PCP where supported
-+ */
- struct rtl8365mb_family_info {
- 	enum rtl8365mb_family family;
- 	const struct rtl8365mb_jam_tbl_entry *jam_table;
-@@ -38,6 +59,10 @@ struct rtl8365mb_family_info {
- 	void (*l2_uc_to_data)(const struct rtl8365mb_l2_uc *uc, u16 *data);
- 	void (*l2_data_to_mc)(const u16 *data, struct rtl8365mb_l2_mc *mc);
- 	void (*l2_mc_to_data)(const struct rtl8365mb_l2_mc *mc, u16 *data);
-+	int (*qos_iprio_to_hw)(u8 iprio);
-+	int (*qos_hw_to_iprio)(u8 hw);
-+	int (*qos_set_untag_pcp)(struct realtek_priv *priv, int port,
-+				 u8 untag_pcp);
- };
- 
- const struct rtl8365mb_family_info *
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 05e0d58..7dcf401 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -840,6 +840,9 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.l2_uc_to_data = rtl8365mb_c_l2_uc_to_data,
- 	.l2_data_to_mc = rtl8365mb_c_l2_data_to_mc,
- 	.l2_mc_to_data = rtl8365mb_c_l2_mc_to_data,
-+	.qos_iprio_to_hw = rtl8365mb_c_qos_iprio_to_hw,
-+	.qos_hw_to_iprio = rtl8365mb_c_qos_hw_to_iprio,
-+	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
- };
- 
- /**
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.c b/drivers/net/dsa/realtek/rtl8365mb_qos.c
-index 5b9e1ab..d422955 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_qos.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_qos.c
-@@ -18,10 +18,12 @@
- #include <net/ieee8021q.h>
- 
- #include "realtek.h"
-+#include "rtl8365mb.h"
- #include "rtl8365mb_qos.h"
- 
--/* The chip's eight internal priorities carry 802.1Q traffic types, one
-- * internal priority per traffic type.
-+/* The shared rtl83xx-qos.c layer hands this backend internal priorities
-+ * that are 802.1Q traffic types. The chip's own priority is derived from
-+ * them through the qos_* hooks of struct rtl8365mb_family_info.
-  */
- static_assert(RTL8365MB_NUM_INTERNAL_PRIOS == IEEE8021Q_TT_MAX);
- 
-@@ -40,12 +42,12 @@ static_assert(RTL8365MB_QOS_SEL_BITS <= RTL8365MB_QOS_SEL_STRIDE);
- static_assert(RTL8365MB_QOS_SEL_STRIDE * RTL8365MB_QOS_SELS_PER_REG <=
- 	      RTL8365MB_QOS_REG_BITS);
- 
--/* qmaps: the queue id of each internal priority, one table per qmap */
-+/* qmaps: the queue id of each hardware priority, one table per qmap */
- #define RTL8365MB_QOS_QMAP_TBL_REGS \
- 	(RTL8365MB_NUM_INTERNAL_PRIOS / RTL8365MB_QOS_SELS_PER_REG)
--#define RTL8365MB_QOS_QMAP_TBL_REG(_m, _iprio) \
-+#define RTL8365MB_QOS_QMAP_TBL_REG(_m, _hw_prio) \
- 	(0x0904 + (_m) * RTL8365MB_QOS_QMAP_TBL_REGS + \
--	 (_iprio) / RTL8365MB_QOS_SELS_PER_REG)
-+	 (_hw_prio) / RTL8365MB_QOS_SELS_PER_REG)
- 
- /* The qmap each port reads, one select per port */
- #define RTL8365MB_QOS_PORT_QMAP_SEL_REG(_p) \
-@@ -218,54 +220,113 @@ static int rtl8365mb_qos_check_port(struct realtek_priv *priv, int port)
- 	return 0;
- }
- 
-+/* Family C stores the traffic type as the chip's priority */
-+int rtl8365mb_c_qos_iprio_to_hw(u8 iprio)
-+{
-+	return iprio;
-+}
-+
-+int rtl8365mb_c_qos_hw_to_iprio(u8 hw)
-+{
-+	return hw;
-+}
-+
-+int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
-+				  u8 untag_pcp)
-+{
-+	return rtl8365mb_qos_regmap_update_field(priv,
-+						 RTL8365MB_QOS_PORT_UNTAG_PCP_REG(port),
-+						 rtl8365mb_qos_sel_mask(port),
-+						 untag_pcp);
-+}
-+
-+/* Convert an internal priority (an 802.1Q traffic type) to the value the
-+ * chip uses. Return the value or a negative errno.
-+ */
-+static int rtl8365mb_qos_iprio_to_hw(struct realtek_priv *priv, u8 iprio)
-+{
-+	return rtl8365mb_get_family_info(priv)->qos_iprio_to_hw(iprio);
-+}
-+
-+/* Convert a chip priority back to an internal priority (a traffic type) */
-+static int rtl8365mb_qos_hw_to_iprio(struct realtek_priv *priv, u8 hw)
-+{
-+	return rtl8365mb_get_family_info(priv)->qos_hw_to_iprio(hw);
-+}
-+
- int rtl8365mb_qos_get_port_prio(struct realtek_priv *priv, int port)
- {
--	return rtl8365mb_qos_regmap_read_field(priv,
--					       RTL8365MB_QOS_PORT_PRI_REG(port),
--					       rtl8365mb_qos_sel_mask(port));
-+	int val;
-+
-+	val = rtl8365mb_qos_regmap_read_field(priv,
-+					      RTL8365MB_QOS_PORT_PRI_REG(port),
-+					      rtl8365mb_qos_sel_mask(port));
-+	if (val < 0)
-+		return val;
-+
-+	return rtl8365mb_qos_hw_to_iprio(priv, val);
- }
- 
- int rtl8365mb_qos_set_port_prio(struct realtek_priv *priv, int port, u8 iprio,
- 				u8 untag_pcp)
- {
--	u32 untag_reg = RTL8365MB_QOS_PORT_UNTAG_PCP_REG(port);
- 	u32 reg = RTL8365MB_QOS_PORT_PRI_REG(port);
- 	u32 mask = rtl8365mb_qos_sel_mask(port);
--	int ret;
-+	int hw, ret;
- 
- 	ret = rtl8365mb_qos_check_port(priv, port);
- 	if (ret)
- 		return ret;
- 
--	ret = rtl8365mb_qos_regmap_update_field(priv, untag_reg, mask,
--						untag_pcp);
-+	hw = rtl8365mb_qos_iprio_to_hw(priv, iprio);
-+	if (hw < 0)
-+		return hw;
-+
-+	ret = rtl8365mb_get_family_info(priv)->qos_set_untag_pcp(priv, port,
-+								 untag_pcp);
- 	if (ret)
- 		return ret;
- 
--	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, iprio);
-+	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
- 
- int rtl8365mb_qos_set_pcp_prio(struct realtek_priv *priv, u8 pcp, u8 iprio)
- {
- 	u32 reg = RTL8365MB_QOS_1Q_REMAP_REG(pcp);
- 	u32 mask = rtl8365mb_qos_sel_mask(pcp);
-+	int hw;
- 
--	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, iprio);
-+	hw = rtl8365mb_qos_iprio_to_hw(priv, iprio);
-+	if (hw < 0)
-+		return hw;
-+
-+	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
- 
- int rtl8365mb_qos_get_dscp_prio(struct realtek_priv *priv, u8 dscp)
- {
--	return rtl8365mb_qos_regmap_read_field(priv,
--					       RTL8365MB_QOS_DSCP_PRI_REG(dscp),
--					       rtl8365mb_qos_sel_mask(dscp));
-+	int val;
-+
-+	val = rtl8365mb_qos_regmap_read_field(priv,
-+					      RTL8365MB_QOS_DSCP_PRI_REG(dscp),
-+					      rtl8365mb_qos_sel_mask(dscp));
-+	if (val < 0)
-+		return val;
-+
-+	return rtl8365mb_qos_hw_to_iprio(priv, val);
- }
- 
- int rtl8365mb_qos_set_dscp_prio(struct realtek_priv *priv, u8 dscp, u8 iprio)
- {
- 	u32 reg = RTL8365MB_QOS_DSCP_PRI_REG(dscp);
- 	u32 mask = rtl8365mb_qos_sel_mask(dscp);
-+	int hw;
- 
--	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, iprio);
-+	hw = rtl8365mb_qos_iprio_to_hw(priv, iprio);
-+	if (hw < 0)
-+		return hw;
-+
-+	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, hw);
- }
- 
- static int rtl8365mb_qos_set_port_qmap(struct realtek_priv *priv, int port,
-@@ -280,10 +341,10 @@ static int rtl8365mb_qos_set_port_qmap(struct realtek_priv *priv, int port,
- }
- 
- static int rtl8365mb_qos_set_qmap_qid(struct realtek_priv *priv, int qmap,
--				      u8 iprio, u8 qid)
-+				      u8 hw_prio, u8 qid)
- {
--	u32 reg = RTL8365MB_QOS_QMAP_TBL_REG(qmap, iprio);
--	u32 mask = rtl8365mb_qos_sel_mask(iprio);
-+	u32 reg = RTL8365MB_QOS_QMAP_TBL_REG(qmap, hw_prio);
-+	u32 mask = rtl8365mb_qos_sel_mask(hw_prio);
- 
- 	return rtl8365mb_qos_regmap_update_field(priv, reg, mask, qid);
- }
-@@ -306,19 +367,27 @@ int rtl8365mb_qos_qmap_init(struct realtek_priv *priv)
- {
- 	unsigned int nq = priv->ds.num_tx_queues;
- 	struct dsa_port *dp;
--	int iprio, ret;
-+	int hw_prio, ret;
- 
--	for (iprio = 0; iprio < RTL8365MB_NUM_INTERNAL_PRIOS; iprio++) {
--		int tc = ieee8021q_tt_to_tc(iprio, nq);
-+	/* The table is indexed by the chip's priority, not by the traffic
-+	 * type.
-+	 */
-+	for (hw_prio = 0; hw_prio < RTL8365MB_NUM_INTERNAL_PRIOS; hw_prio++) {
-+		int tt = rtl8365mb_qos_hw_to_iprio(priv, hw_prio);
-+		int tc;
- 		u8 qid;
- 
-+		if (tt < 0)
-+			return tt;
-+
-+		tc = ieee8021q_tt_to_tc(tt, nq);
- 		if (tc < 0)
- 			return tc;
- 
- 		qid = rtl8365mb_qos_tc_to_qid(nq, tc);
- 		ret = rtl8365mb_qos_set_qmap_qid(priv,
- 						 RTL8365MB_QOS_QMAP_DEFAULT,
--						 iprio, qid);
-+						 hw_prio, qid);
- 		if (ret)
- 			return ret;
- 	}
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_qos.h b/drivers/net/dsa/realtek/rtl8365mb_qos.h
-index 9602807..70c50ab 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_qos.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb_qos.h
-@@ -14,7 +14,7 @@ struct realtek_priv;
- /* Ports the QoS code handles */
- #define RTL8365MB_QOS_MAX_PORTS		8
- 
--/* Internal priority -> queue id tables (qmaps) */
-+/* Hardware priority -> queue id tables (qmaps) */
- #define RTL8365MB_QOS_NUM_QMAPS		8
- 
- int rtl8365mb_qos_pridec_init(struct realtek_priv *priv);
-@@ -30,4 +30,10 @@ int rtl8365mb_qos_set_apptrust(struct realtek_priv *priv, int port,
- int rtl8365mb_qos_get_apptrust(struct realtek_priv *priv, int port, bool *trust,
- 			       unsigned int n);
- 
-+/* Hooks of struct rtl8365mb_family_info, one set per chip family */
-+int rtl8365mb_c_qos_iprio_to_hw(u8 iprio);
-+int rtl8365mb_c_qos_hw_to_iprio(u8 hw);
-+int rtl8365mb_c_qos_set_untag_pcp(struct realtek_priv *priv, int port,
-+				  u8 untag_pcp);
-+
- #endif /* _REALTEK_RTL8365MB_QOS_H */
---
-2.53.0
+> You didn't test it on real HW. Only on qemu.
 
+Neither this patch nor the follow-up series started in qemu - both came
+out of product kernels running on real hardware.  What I verified under
+qemu is the version rewritten for bpf-next, because that is where I can
+run the whole test_bpf suite across several configurations and compare
+the emitted code.
+
+Ramin
