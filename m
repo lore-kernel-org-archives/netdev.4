@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007335;
-	b=qlYFv2KDOo/EmiD5okACLoWNl4zzXwSbcvNklvPyV6owdGPpvuaWpfSPELWiWSE37u0o
-	 NaFs1Nf9EWM9ReKV78CKXXB4ZPGMIY0ig7UDT6MVBoOthBTQpnQ8Amg9Uv44HYfcQagt8
-	 zp1Smk4Nyx9fXxommorEsMPWWwT91cxGgR+8BAuJypQ+QBtNYMayrzqUYhnhPuLD6s3tB
-	 By0TT14mi7Vqc/82cOKo3wNDxhKTjXvLRYBp1Zi+2E6mc2NHP0N8gUMSehBrhvJO4YLak
-	 roBEtIkbCua34ObqpriVQb6hWdT7ti8fo2p/VW5jaemuS4XWJo/4QoNIDFTMvWygRBA==
+	t=1796007345;
+	b=I11yXqrG1xQmxe2Z0+1dZgywI8l2wS9lXN8jvK/qABmuca4zGc3+mnC2VOl4JNdJZtZf
+	 lnLftkaD4ny2esdP/tFNpzCQneEUEW+ZHuuVQBofVk+YwVKXHVkMHLydJdwd60mcHDf8k
+	 O8OgcEm/PPBtFgQwwW5AuEZhAzPw04mzELdid+wcjnlILAR9tNAmg5MyLZAAs4nYrw2ga
+	 l/O4v7A4ov8gI8vSIpY0c60DJNsDTtaaj4h6A7mOCwROAEYrQKvcCI07uIRMxu9EOYAPO
+	 xKeJSmtMBfnyEpBgFrMuGj0Huae3atDRRe/qIPT/OLzNQEEDd2AtWHL6Hk5cXWbSCOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007335;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=FtL58swYMqii8EMPy2iB8O6rgXrIudtRrMzrORB3eug=;
-	b=14GvwTS9F6plpKzEYFKcO0tWvDLRn/qtHPtq2jorQi2YRCu28JUtufvQKdcPF9uU8LQu
-	 VgyTm4zebPLN/DzOb1Vn+mfEfEY4C6XpaCdBbrVvYx8aK16o0zaYS6zmxZmsXBxwuCRg7
-	 aDxI8mID8J3rsWS4Y6I9AEGg4JSVUhI952Vs2gssjKPtO0eAl4MvQz8g39Rhu08c8vlbY
-	 L7onBDIKERvhqwn4dhgj3kLis5Jmw6DyUTPoww211ul464SuM2AZ8zoLbX5dOqV8P02/1
-	 iW/GuYRXY3luqR3H+HUCuj6xif7g4NqZbfnE2R6UhRe6eNeyWi+J5dDUiQdW1fmRNHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007345;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=ly7nqmRso0G1xi2JW39KrU/A2VdPDbqA2xrGrMdMEZ0=;
+	b=OhJY4h9AtH2Yl2UjcXBlL4vlUE8JKC3t2bdAkQ5rK5I3aoWqHYjoYj8yuOXJlKaBLorn
+	 mnHr7+Fxd4x8wvw9KmjmvJNoQKedwe3ygvRciuXdPQhKm/PQR9cWz0DExrPyUH6SdrGYB
+	 U7AV2EtUuFrMNY7ehOny4yo+rQ4/jyLMoBBaXzFNM9jDZXUwH99w/UqDH/Azn8X4dMZQL
+	 bbw/pXjcVhn2wono8oDuBTjveSHtbRgImAWf1EzQ8nUKwRjCSaeiOxoA3dhTa6J5Ql/iG
+	 YXSXdQblRA+R/ZdfJhQS1MuuxFAbU+AyGLUfhCOKfUA6ibYBU2Qlrum1MhZHmoWJW2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=u8QcFExF;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=kylinsec.com.cn;
+	spf=pass smtp.mailfrom=kylinsec.com.cn;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64907606A685
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 02:55:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64907606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=u8QcFExF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=FtL58swYMqii8EMPy2iB8O6rgXrIudtRrMzrORB3eug=; b=u8QcFExFnS7CHmWVpeQSvKELyc
-	27xuyhrReSz8kxy6ujFS2IxDa9OVYdTq1LEOwgdcb4dttRKkfFKQFEB4lTQjc+0/gKFZ5FG1ljuUe
-	0qDTrHgPe02hTgNJixkyeCCK3qbo1XW2mREO/U83iazqeWWpBBHRnY7iaxlJNyaYFynM=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xXrY4-002GVu-9a; Mon, 30 Nov 2026 03:55:24 +0100
-Date: Mon, 30 Nov 2026 03:55:24 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CD0606A31C;
+	Mon, 30 Nov 2026 02:55:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62CD0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
+X-QQ-mid: zesmtpsz7t1796007336tba33a015
+X-QQ-Originating-IP: 2U4ULgQP06xuUUSt5ZT55cy0zK+i/XzvDIeYJZIf/YM=
+Received: from kylinsec-189.localdomain ( [175.0.188.152])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 10:55:34 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 1848598217170501387
+From: Hu Xinyao <huxinyao@kylinsec.com.cn>
+To: Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Cc: Stanislav Fomichev <sdf@fomichev.me>,
+	David S. Miller <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	kernel@collabora.com, netdev@vger.kernel.org
-Subject: Re: [PATCH net 09/14] net: phy: as21xxx: Reject odd IPC payload
- lengths
-Message-ID: <af5350f6-c872-4fb6-8bbd-fee62061425b@lunn.ch>
-References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
- <20261130-as21xxx-fixes-v1-9-1bd2eae6ccbc@collabora.com>
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] xsk: Fix locked_vm leak on partial pin in
+ xdp_umem_pin_pages()
+Date: Mon, 30 Nov 2026 11:55:32 +0900
+Message-ID: <7E0188A1F2D2B61B+1796007332.199083-1-huxinyao@kylinsec.com.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,23 +64,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-as21xxx-fixes-v1-9-1bd2eae6ccbc@collabora.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Mailer: git-send-email-compatible/1.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: OPZaYMzr2GThUey17AX9Q9cNjMGPlpGhQIqySvryzwoDv6UMcPSGPWA6
+	FL12fIV1mUg0oDYp+3ZcbbuzXCPHNWoVDZJzrFpvI1aysrcJw2ulYEYj6tZKDO+iNlcsh/F
+	sApjt49RG7D6N7Wz5coCFC8kKXeWAMrM5rgM8uDP99QaFijTgnhFnVSOs2Hct2Mo/+mgRp6
+	wn4vdeDvZB6m3y1NxIAkKmIBctul6N2wK4HOTm46mjxnxfwycjVsTrQbuDXa+yn0+8E+miB
+	1iRda3PDuRRBmM4lfLBotGfcybUImmLtBGT1Mv57tO/SzgVv/qzq3uqu9KeTJNPQcTDqd+K
+	ZnrZI8okl2DY1frweqS0CrncAGc9s7+GhM66cdASQrwVxt3Cnu0zv2iGTgSZHP+7sev7Nwt
+	1iW6jb//w8HRFe6nbB+bx2Y/fx9pcmnAULUXNzIVgJKmWv7xezaGk3gGd+ajgM2Q5t3hppP
+	1hHmOL4eVzjs4/SjPUAEk5uKZEdhfzYXXGaOw1ABbMs7cigVofWyNZeBv8SX48Zu8ze2eSq
+	+1GkAU0ZI9OvmR+s9BWmn/efiO8Hj7fI1JHB136fDUZ+r+c1OjJjMrs+kr8EnSn8llBLXDf
+	1N684sRAFe8fpMTMtJReBYep8MDMz0ha3qDLxG6Edtfqz2AyMvbXojLB/JbpmSbHjMB+dch
+	UG/PXwq+nf4pBMY/+WtKwnvXeZpzEsgziTTQkbImzUJXwgv2InvYPS8hz+XR9hx7hWbcHKy
+	GrQE1q+PZDxL0GEw/qhIBRVGfKshUZusLTkkNJdEF4D7s7DlNJcoTvsqZdbYPMxnAojVYRG
+	x2O7xLM8E5iPcqIwkFTxq52fdRQdQbfFpLwV85gLuWuJIa0oF2xOmRkGSga1ApHFyZulwfJ
+	zlXZwteyfPV19jOdFyLLyaTeJ7O53Ggx77L1VPDrQpf+HwRL8m5pxqV9eEz2X7vHE2I6Be2
+	k8EtuWcLa0u7xfrH1iB8EUzkRX+giBlUS1JuXecI0S6ascpLOyGEjLD1VCxjX6qv/0CQl9N
+	5HVjZ2G1JNDSQt4n3uBLiiTm9ytwuZKxfG1cEm3lHBQk6dGfVXudZGxgMdF30=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-On Mon, Nov 30, 2026 at 02:55:16AM +0200, Cristian Ciocaltea wrote:
-> The IPC payload is transferred through 16-bit data registers, but
-> aeon_ipc_send_msg() advertises data_len bytes to the firmware while
-> writing only data_len / 2 registers.  For an odd length the last byte is
-> silently dropped, and the firmware reads whatever was left in the next
-> register.
-> 
-> Reject payload lengths that are not a multiple of the register width.
+xdp_umem_reg() accounts umem->npgs pages against user->locked_vm via
+xdp_umem_account_pages() before calling xdp_umem_pin_pages().
 
-Are there currently can callers which get this wrong?
+When pin_user_pages() pins fewer pages than requested (0 <= npgs <
+umem->npgs), xdp_umem_pin_pages() overwrites umem->npgs with npgs before
+returning -ENOMEM. xdp_umem_unaccount_pages() on the error path in
+xdp_umem_reg() then subtracts the reduced count, leaving the remaining
+pages permanently charged to user->locked_vm.
 
-Seems like net-next.
+Unpin the pinned pages directly without modifying umem->npgs and drop
+the now unused out_pin label.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Fixes: c0c77d8fb787 ("xsk: add user memory registration support sockopt")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
+---
+ net/xdp/xdp_umem.c | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-    Andrew
+diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
+index cd86433..2477746 100644
+--- a/net/xdp/xdp_umem.c
++++ b/net/xdp/xdp_umem.c
+@@ -108,18 +108,13 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
+ 	mmap_read_unlock(current->mm);
+ 
+ 	if (npgs != umem->npgs) {
+-		if (npgs >= 0) {
+-			umem->npgs = npgs;
+-			err = -ENOMEM;
+-			goto out_pin;
+-		}
+-		err = npgs;
++		if (npgs > 0)
++			unpin_user_pages_dirty_lock(umem->pgs, npgs, true);
++		err = npgs >= 0 ? -ENOMEM : npgs;
+ 		goto out_pgs;
+ 	}
+ 	return 0;
+ 
+-out_pin:
+-	xdp_umem_unpin_pages(umem);
+ out_pgs:
+ 	kvfree(umem->pgs);
+ 	umem->pgs = NULL;
+-- 
+2.43.0
+
