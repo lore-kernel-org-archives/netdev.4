@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796002508;
-	b=a8ScPsJk6EXBgJ/bvDiam4vYiZNFdRxvNrrvlbefk5+0DvZDEYgxN6ij1xuGcxC0nosV
-	 kqOAwfN519wqM4K4qJOrx5jMXwupjFZMqUY+XiIM2rJfSCmVqaeTQFYPQUgfAqRw2gd31
-	 pdUb3nI2KguH90pkMzz4zbWLUft99+hx4/tH8Apf09eqrL+xHGu3EX67GhITbkAc9/k2n
-	 WENaOjDDypDaylvdZnvafk5wPMtxw8sNr86OilPm9fplEGkF12Oh76Ya9MbMAYJgiV1Ca
-	 HFahrg+WFZZkVRZjjOcr8SpnQ9TA2qFuBGqX4XmZ3wVQW/2Qm9qvvoZbXbSN+XT+YUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002508;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1xbb63pjP486G37hsF9plgXLvfChku4VLfPQesBMcs4=;
-	b=g3RdRI0i5B51fWV733l6KjlcJbAn23oJ8wyJV1GgG5AWmosZBRESPC+xmm3NUXeGSzLF
-	 S7dgzxMqk84Ejjkdf2bWH2LFlM8aVNNFFkZfi9ZE0yvLZvj6fHQfAYfykn9X9VU8rBfsf
-	 T/P6aLc5GOqkcenBa1ip9470kDsQkRPpufawSnVU74rviJgMlsbwMYNkEe4rTyUCWOqjR
-	 Lh2l5Tm7HIslCzgbFQzyYQgstkpq5JMLRRqqlq2VEvrK6wEynCA2Kanhz+J2iEXu04wYd
-	 daF6fa/zE8wzFcpZGRUbniA7JD/pxAG5dBCkYBTu2OLXrAqj/YiYch74vIkbIDp0YXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EmWPl5TU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.66
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010066.outbound.protection.outlook.com [52.101.61.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.227
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796002566;
+	b=py+aFA6Tf573ayiPjfZlh75bW1jOvkd4c6NF5YLrEnY1cFEge1o4ctWd3U5ycYqkcNNi
+	 OW+Ot7uaFiD8N0XWYtip56SJAuqrjNAlwPDgvZ5cnN2tVl2htpYm4kSaB5Gk5KJsbedoA
+	 cVFZayndcDmVRBsHej1ifWzW8042woTJ0j04eVslzvBH4g2j2i1OHlNUE7ZHrvGjqS5gb
+	 3tvUGME3UabbJ8eGZOPxYPWOjrC2LM2xYEIu+5tbF38paSAb0VmiXGKJ38JvjvIiVXyNW
+	 qcYLAVVVObYpqRYa+yUj2JsFsR8r4Fyk5NEJZVn2y249+WZC/M1C311h7CFBFFljJwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002566;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oHHGRErwpSIoeeWvqa6u+QTxj+U4CV0s/CGVl+ko8HU=;
+	b=2OMYPk7r6nVa8mLqolytveyo03Ha72mTnJHmMvfbcEZyTjZztD2UolWO2wNdchVES9Pn
+	 TAdH2TuvtK/9N+ODBVdV2qGMN0I8NqPab2I3/EaFN+3tj1GEelYLWBMH21+89ykQk6ATt
+	 hD15oCSBOsZc9OG6wu+UOpOdHgwgc+A9OJvtWa8awuHJF+lL/F0N0BP1ukdq6ybv4RF8j
+	 JPIx8qtYtp/QyseOfwey7DS9drUV6Y5t7uUpUNwKEKAKpXlRfakwKnHcy9JzCxmVIBbzU
+	 hq677sWzweKVo8oeI2B0uMDpmCbY4TN3k0mT9nwtcuEsvEPRNVfSVWZUVLqUi8b9mvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=fTkFwy41;
+	arc=none smtp.remote-ip=209.85.222.227
+Received: from mail-qk1-f227.google.com (mail-qk1-f227.google.com [209.85.222.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57118606A330;
-	Mon, 30 Nov 2026 01:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57118606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6FD606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 01:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF6FD606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EmWPl5TU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eFHEafXExoL4F1WuXxAVvMSoPPLWq3xZC0ME/5vWPxBveYhqxSvtXUpmXermnD4Bk2zFZLV3DOnUr6UfLAfQ8rR8/gDxOrLl8TALXJzIkYIrJnIm1ZKMZSM1arAm/+DaTlVqRxIOa6yp458wdBhMCJK3wqWP474EaGGFYN17QahTkEtIzMpyFWzV9n6xA8gsEuqLyVIF4axbBgS2FiACRqgNGjlLtUb40p822V5hFm2zlIXZRS2vlr68JPcWL464rayyvt8ESpOoWHS6Maxgc8DvXOMPbPc3Shh2DXR/14DExmVAuyc9j3HG5qgVuWUVb33DwmHgI95SIKIURcrOJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1xbb63pjP486G37hsF9plgXLvfChku4VLfPQesBMcs4=;
- b=VDE76iyUnjIkpGsK61t000aLqNge3jNhYoHGP4OwmLhrYcwK+ByRIGXukoPEbuDUVKU/VSu2IOS1D+TOC9cpns/tSY2KveQA+Rnj67ZRVG/I8rRZawGYMnOXAuVxyozGWpFRsNUhQo/Tjq77oblB35o54eF/WyMc/+9QYIhPRg26s4H6OIsY96HM471h+0G5btNzfO+6x1nlU0BiI/LXgzuyl7iHH8PN+SZHtHn8CDAe0VXGNT7O+vmh4+VK+0vQrDTXNPzKQ8gHVkHQdYWgF3DcluGKQNg5KzxJDznN7SthuneVfSs+Elr206abShBKdyy+F2H6wmFIERMUiVKp1g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1xbb63pjP486G37hsF9plgXLvfChku4VLfPQesBMcs4=;
- b=EmWPl5TUDEjlOQBjylwO/ma+zJLFecfd0cZa+1JOAzksNMvBnIHxkgQeLYm6/BTe+HAZHHWHntyTLM8uYmUPVnsaGY3i+cPkDwK54SjqcBSQvbhy28N9I/yNdp/Sd4ZHpysbp4hfqp9qyUvITnvlpy0uxRf80I4bHlSbJwpmXcZwNmypGED0BFP3GI4lpVZY9KU9ASrfd6LDhZb4Lv9kv6OzAzbWkiBtp0Filc/CGDDtYTW42p2efIV4GGXJdteSHvuW4VfVT9BYcpmoiZEX8BcrdQ0qcBAFLmAeA5gq2HUnpUMdco8R9kynxz0RjH3SMFeVeDUT9tZd3FlWc4U0eg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by MN0PR12MB5953.namprd12.prod.outlook.com
- (2603:10b6:208:37c::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Mon, 30 Nov
- 2026 01:35:02 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 01:35:02 +0000
-Message-ID: <dba4f4d6-d710-4891-a0f6-5d7a3aae6c5e@nvidia.com>
-Date: Mon, 30 Nov 2026 09:34:52 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ipsec 2/4] xfrm: Serialize device state teardown
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev,
- steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, fw@strlen.de,
- linux-kernel@vger.kernel.org, cjubran@nvidia.com
-References: <20261125013412.1123866-3-jianbol@nvidia.com>
- <179591848106.3135.4138564500710245659@kernel.org>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <179591848106.3135.4138564500710245659@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: JH0PR01CA0178.apcprd01.prod.exchangelabs.com
- (2603:1096:990:75::7) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=fTkFwy41
+Received: by mail-qk1-f227.google.com with SMTP id af79cd13be357-9495c633eb5so554260085a.1
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 17:36:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1796002565; x=1796607365; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oHHGRErwpSIoeeWvqa6u+QTxj+U4CV0s/CGVl+ko8HU=;
+        b=fTkFwy41E/I+FvedrLqHUDWf6KQjVLwdPWhei19lZ0caZ3Wr3aIodAcYaMzZbpniKB
+         N0ZXhNp9dhwhUADUden/oFW7Fl+Gpjx3iKxZhJKAP1IKG2kzl41kVNbQ654rKxNQtrQi
+         ID65MMGDO55RJEPJgCsvVLXga2zO1KMHrI54tZ9Nz54ID/P+DpFNDb2CDNaZrOTmNmPW
+         rSsliEjC1qPa1RUJEzmPz86IhbL8XV3dVoAUnybpcG2dk0SAAHbgjlSyr/FCqmuxNtm3
+         dFeAhRzlJyR3SJXr3I3W3xBrRYYNKU/EtkJGhYVYjNuiEe5xANnwvVYtb+IsdFyJ7xH7
+         eLSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796002565; x=1796607365;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oHHGRErwpSIoeeWvqa6u+QTxj+U4CV0s/CGVl+ko8HU=;
+        b=Q8uxYRGBUtQMN0HaflsESbuLqs6iDM+YKfktUvOENegInewZ9uV1shXZWhO8SCnxr1
+         Af9lu8MujXUKxXiVos0EFeWYMND9OS67fSaTDM9JcoqOK6ZUUBGfp5zKeJTsaCSHSsQ5
+         fQ73l/ey+XyRw60kgNtEXtkG/5xLYg6qsoVB8sDO2u00oYulejgrWNFG1QWC4dsSKw4/
+         PbILWrl+4nanDuBWUAoPt7vuulqyqhOlWWcYO7dyGoIgBBC+oyUULJrzvoiEneAp+Nm2
+         BYbJ+ei6yoON1lHintLWbdPMnJIrr4m0tVJRulGKN7f8tPA0RdXtOnN5NVphLODC6IcS
+         9uVA==
+X-Forwarded-Encrypted: i=1; AL+hErGbZpW6/DputbpE5oZSk2xd87a4UgAOkfb7Hr9c0nryJHlIs0la/Ninh8Z+/fjANhN2X6c3Eok=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pqnPj4NZOK8wk/7dP185jZn1JiN0fVCXgk81Tx9Wb34t4yD90
+	uzBbYjWfkrk4FBSeonPKX8SO+gnMF4fATQpRe6W3BLcRXUbAhahC4nvFgYzuCoO0Ebq8hOMBXLZ
+	Jg2FAkGkCq657TRWHpdt33Wh2dMH5NnWIc3kmQsQfHJ0EoL206Gpw
+X-Gm-Gg: AZFdTZcdL8JprC8WXE8PvbnnofdEJqcqKgOMhJcNuzvD4ojpsxoDvWLd4mE3sljMdtz
+	MNS0KLIkFk5g5vZLX3h/vV2pNinHNmvgIh/e7Wffy29BzBY0To//jfT90chGOl9NX4l/eZAZsVF
+	EXriZwAuSVdyHCYSU5iFE5rFYAVBpDcNMWnUTxVtyDn0EwcbB462Q+GfsVzK21lIP+/xHx3qrNW
+	sFrh5FqY89ugWycULFGv3Svrs8wlmEs9Sltaciwx7HPrXWqflgQxtiEo6NVrxDdTEn36aDepyNy
+	mgqumcekVTiAcQvW4YjkrOm89Ae9oAa11RJk8HytU498XepRC38TfzGvFAsttBxxmPcp9RzNAZV
+	nZL9RKk1fYnb5gCm0xQ0nvCAJxUU=
+X-Received: by 2002:a05:620a:838a:b0:949:6f9f:34fe with SMTP id af79cd13be357-949ba9fe0acmr5479219185a.36.1796002564798;
+        Sun, 29 Nov 2026 17:36:04 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-949bb369035sm260192085a.10.2026.11.29.17.36.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 17:36:04 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: David Ahern <dsahern@kernel.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Christian Hopps <chopps@labn.net>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev
+Subject: [PATCH iproute2-next] ip: xfrm: add IP-TFS mode and iptfs-opts
+Date: Sun, 29 Nov 2026 18:36:02 -0700
+Message-ID: <310fdfc1-7a77-48eb-bcc7-2437ff3a653e@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,353 +98,609 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|MN0PR12MB5953:EE_
-X-MS-Office365-Filtering-Correlation-Id: b7ed79a5-651f-419b-e8dc-08df4e822755
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|4143699003|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|261102130727099003|11063799006|56012099006|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|261021121427099003|261021123027099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	27vKSfbhB9wTJy+yrhAgt8ssrASa8zjegAGMXMGoILWhQ7cp4inWLSHgsOBy8/mKvIfLWCGTEhDRYClI73A5Vhr1MXJ9/RvlJfdvZi1zafJwCKZaVUygLFrNmsoef3gt84ps2A+r6XUAMTsnrZS22Rose697ya143GvX111I+McJNksGyWprKs4JwrN+SENOtJeYShUQKc3s9zDAe+q/pf2QgPrTFRbgTl4mxtKFJpkVwa0cPUjqIXZMT6nc9BsGVKSoFr9TIK4Y1O8Z0Z8vCnvsUuzi2QQQY2oEB8GWpZqVQL74GSSbZN8V7iUXMr+QJm76rmuSKZZ7K5HkF8w7R5j+VInmY67VmtP62Uyvdczmw9FJOkYWUbBtUNMKZeqgKrp2bcMVDGoBl7ovUS5v3UYMrBzFfIipyMNvue/GYKyeNLc/bExJx8rEgGt4ZYc7NfMgQHAnf5EEuvDB648RLNeJRqu40rrxYhgdQ6/O4we7KF3jdwGg9Zt38wtlA8kOx75FiIUH2kt7uSYy2lq4ihSTbtP+YuI3gUO8iBtQ0CPGzqrjPkI2mjLbNftd6D7qeKMftgF1BxHsPWf7PObtphD/AtYI9RA4RAbipHgx1izGTQMWUfJZgS8m4BGIAHz/07gWAwHIsUdrKfzn4VT3mOoRu3JU92/l6uSnULayTm8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(261102130727099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261021123027099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MUpwWTN1QWtUejhUMDJ4RzhPZHJQK085dTNBei94MVR5ckpzejRqNElqdHZQ?=
- =?utf-8?B?WDBkTDdUMWFlS1k0UXdobWoxYm1vb3NSdmFtS2cwZ2UxVHdadmVLT0pLdnp1?=
- =?utf-8?B?eXQ3L2xZMjlxMXM5MmhNVkhYWTlXQjNPblQ5YnlmNzB0YjdqTHdnRnlFeHpo?=
- =?utf-8?B?ZzhQNmR5TDZvY3gvQ0M5SGNRWnBkUXNLc09MUXlndFYyM3hmakZHWi9ud0d6?=
- =?utf-8?B?NEI4VFpuZlZZWmxjekFQSjI4WEdsaVBFRjl3djcwN1JYcE5oTkk5Yi9HSHlD?=
- =?utf-8?B?UHhMUWhVR1dDM0FyZUpLdXFadzNmSnIvWUZ3Y05wWmdQajVHTFlNN1V2aDhL?=
- =?utf-8?B?eE5PTm9PRlNtNDVnSUZUWUNCSjRoalNabjMwKy9lNXlFajE1Y0VjYllxaXBH?=
- =?utf-8?B?SFlVcHFZcDBjUHpzdjQ0cVhKeC9xOXRpcFZTOVFVc2ROcXBhYXV3TU1ISDR6?=
- =?utf-8?B?YnlRdTNGR1JJM1FzWlArZzc0UjJUckp3ZWhSOEU2bUUrY3NLZEFtQk8xZ0k4?=
- =?utf-8?B?Rk5wbHNvY0ozUFFBRDdpbndUT3k0OGtqeTIzYjF4SXZLT2xJZTRtQXVmWkdS?=
- =?utf-8?B?RjlQeUVTOFAraXc5Qkh0a0FOTVhkcDMzaFY1T3BoTTI5N21qZTQ4YVRpZC9n?=
- =?utf-8?B?UWR0bjhpVFM5NThqNFpkS2o0djgyNnlWUlpPU1JOWVRmMnN5NWNIcVhPalJB?=
- =?utf-8?B?Sk9JcUM3WXBVUDFROExSZzBhZ1B4NzAvMnNXU2F1WEIvemlLSzB0SnA4YmZD?=
- =?utf-8?B?cHhIOEdFdEZ2YzF3QmZvUE1BRTE1NEZRVkZta09jeWxPN1pzeUVsY3BBWXVm?=
- =?utf-8?B?cU5rc216elJBMUEwZ0IwMmM2S0dXZkU2UjdHUXNjMHk3aEFBQi8zVGRuU2ZZ?=
- =?utf-8?B?UVE2RHIwNXV4QVd5Z0N6VU1GdUN3c2diRU9lV3Aza1N4VGRndnpPcHk5V0Vt?=
- =?utf-8?B?TzBBbGxIcWMwRDRJU090YlNYWk5HeW5MNzBsSDQ1eHB2M2hNRTJkckNFWE4w?=
- =?utf-8?B?RXpjNmd4L1FtK3ZicjV1ZGhXZTFLTjlOZnVwTDJQRnVuWVdjUmJiMkNUNjV3?=
- =?utf-8?B?aGk0Y3F0QktrZmlZQVJmZytRU2NzSmFCOGZLZ1Y2OTRvNFlKNDBlaXYwUkdZ?=
- =?utf-8?B?OEh0MWxyMmp0L2ZUQ1hqZTYxTUFpejFvV0xaYnBhQitjcndTak9JM0MrQ3dq?=
- =?utf-8?B?WEVHS25wYW5pUGFSRVhLN1FJUHFMTi8xa3pVMWE0Nis4SFp1VDdqTzRSWXVL?=
- =?utf-8?B?YVVaUUR2L2RMYkxqczNjMjFnUkNlK1RXM1NFSlpxMzhHdzd4RW9MeVNUalhO?=
- =?utf-8?B?dGltUmJjelU3eE1Qd3dmT0FidWY5cVRhdzhRRjFzMjFhYnF4MkE3VWNLanhB?=
- =?utf-8?B?VG9jL0xYUjZNZ2pNdWNramV6dzZ5YTBtbWNUMGtZanppMmRmRFNzU0hYekJs?=
- =?utf-8?B?QWdTN1ZKd0docndHV21xcUNxY0c5U2RGWld4dmN4Z1lPa3NZbmZHdTdhVFVw?=
- =?utf-8?B?S0JoR1o1Zy9SUmdyc1JMYnhLRkdsd0VBd1FHRHlmRDZpZHVvSmR6ckJSa1Q4?=
- =?utf-8?B?VFd3RXNadDJFeXlnYVMvQkZLMTFxWWl5N1FaUDVaMmM1cnZ3TElObHgxK295?=
- =?utf-8?B?cW5OdG9QZEtPamppd21QcHBIVWN4UHhiUURTMnA1WTZ1NUtaczJZU0hPcWRE?=
- =?utf-8?B?T21lUkhSRUNZVTZwbTAzOGhjcWJPK2Z1NG85N0h4eWdScXFvcVhMUFFieFZw?=
- =?utf-8?B?S3p5YXU3VWNKQzFyeWxmR0V2YnM4MTJIYWV6NnY4ajhJekEzQVBTT0ZkTXdt?=
- =?utf-8?B?emJPNW80ZWREQkFEc0ZyblY4VDVrSnNLd2FPcHRqZFZRVlEzbzA5TUFvVGNT?=
- =?utf-8?B?ZDhFMkg1OHlFV01LUHRjQ3BNUDRFUHIwWVUvMHJLb1Z1dldnTDhUTEhyOE1r?=
- =?utf-8?B?K0FSVlVxcEFManZKWFBCWWFZZUhoVFZPYVA2OElUTHhTQTg0TUh6SHVZT0lY?=
- =?utf-8?B?REtVNXBaMDkxdDBhNzJldlBlVGplYmtoaU5CYmNLTXJrY2FCZGVUWHlzR2h6?=
- =?utf-8?B?ci9EMk1EQ0RTR1g5Yk1KVWJnMitxcmFwa3JRNUJ1SU5NQmswT2toUFdoNjNK?=
- =?utf-8?B?UHBUSElZU1J2SEsrT1hjR2ZSWGpJQ1FxVGphSVBwa3IwcnVKZGQ0ZzI1bFFT?=
- =?utf-8?B?UTVacVRQMDZnUkVyUGtsV3U0Z1JZa2Y0Y0ZGUFdTaW1Xb3JtaW9iTU1PckNT?=
- =?utf-8?B?UHVIdTliYkpzcmFRZWwvRUpPMnRlS2l1VUpkMzQyeS9vT3VpRVlReDA4czBi?=
- =?utf-8?B?S3h5YTdDdWVjeHNqT3dWNGJlZ2YvSUswOUg2d1BjQmVkazlGbFpmUT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b7ed79a5-651f-419b-e8dc-08df4e822755
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 01:35:02.3914
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6CRSwa5Mfb+KwkXdXA5Uj/jwC7K/aciQdT/8gSRbXLTacdBcbrTKsRs4hNnMJuP0EOybSdcWApTsUj2qL7zY/g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5953
+Content-Transfer-Encoding: 7bit
 
+The kernel has IP Traffic Flow Security (RFC 9347) since v6.14, as
+XFRM_MODE_IPTFS with six XFRMA_IPTFS_* attributes, but ip xfrm cannot
+create such an SA or a policy template that uses the mode.
 
+Add "iptfs" to MODE for states and policy templates, and an
+"iptfs-opts" list for states: drop-time and reorder-window for inbound
+SAs; dont-frag, init-delay, max-queue-size and pkt-size for outbound
+SAs. The keywords follow the out-of-tree LabN iproute2 tree, so scripts
+written for it keep working. The list ends at the first word that is
+not an IP-TFS option, as FLAG-LIST does. Times take the get_time()
+units (us, ms, s and their long forms, in any case); a bare number is
+decimal microseconds, as in the kernel attributes. packet-size is an
+alias of pkt-size, the name other IPsec implementations use.
+Only the options given are sent, 0 included, so the kernel defaults
+apply to the others. Direction rules are left to the kernel, which
+names the offending option in its extack. The new mode word is matched
+exactly, so "mode i" still means in_trigger.
 
-On 11/29/2026 10:14 AM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [High] The new `!dev` rejection in xfrm_dev_offload_ok() does not stop
->    xfrm_dev_direct_output() from using a NULL device, although the commit…
-> - [Medium] xfrm_dev_state_flush() now skips states on
->    xfrm_state_dev_gc_list whose refcount is already zero (`if…
-> 
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but the patch's
->    design depends on it.
-> 
-> --
-> 
-> xfrm: Serialize device state teardown
-> 
-> This commit makes xfrm_dev_state_free() claim the device by clearing
-> xso->dev under x->lock and xfrm_state_dev_gc_lock. Only one caller then
-> unlinks the state and calls xdo_dev_state_free(). xfrm_dev_state_flush()
-> now takes a state reference before moving entries off the device GC list,
-> and xfrm_dev_offload_ok() rejects offloaded states with no device.
-> 
-> Link: https://lore.kernel.org/netdev/20260908224854.1591115-1-kuba@kernel.org/
-> 
->> diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
->> index f153bf695b9dd..3bbb970cd337f 100644
->> --- a/net/xfrm/xfrm_device.c
->> +++ b/net/xfrm/xfrm_device.c
->> @@ -422,11 +422,11 @@ bool xfrm_dev_offload_ok(struct sk_buff *skb, struct xfrm_state *x)
->>  	int mtu;
->>  	struct dst_entry *dst = skb_dst(skb);
->>  	struct xfrm_dst *xdst = (struct xfrm_dst *)dst;
->> -	struct net_device *dev = x->xso.dev;
->> +	struct net_device *dev = READ_ONCE(x->xso.dev);
->>  	bool check_tunnel_size;
->>  
->>  	if (!x->type_offload ||
->> -	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED && x->encap))
->> +	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED ? !!x->encap : !dev))
->>  		return false;
-> 
-> [Severity: High]
-> 
-> The commit message says this check stops xfrm_output() from using "the
-> NULL device in xfrm_dev_direct_output()". Does it cover that case?
-> 
-> The !dev test only looks at the local READ_ONCE() copy, and that copy is
-> never passed back to the caller. For a tunnel mode packet offload state
-> with !skb->sk, xfrm_output() does:
-> 
-> net/xfrm/xfrm_output.c:xfrm_output() {
->      ...
-> 	if (x->xso.type == XFRM_DEV_OFFLOAD_PACKET) {
-> 		if (!xfrm_dev_offload_ok(skb, x)) {
->      ...
-> 		if (x->props.mode == XFRM_MODE_TUNNEL && !skb->sk)
-> 			return xfrm_dev_direct_output(sk, x, skb);
->      ...
-> }
-> 
-> xfrm_dev_direct_output() then runs the LOCAL_OUT netfilter hooks. After
-> that it reads x->xso.dev again with a plain load and no NULL check:
-> 
-> net/xfrm/xfrm_output.c:xfrm_dev_direct_output() {
->      ...
-> 	err = skb_dst(skb)->ops->local_out(net, sk, skb);
-> 	if (unlikely(err != 1))
-> 		return err;
->      ...
-> 	skb->dev = x->xso.dev;
-> 	__skb_push(skb, skb->dev->hard_header_len);
-> 	return dev_queue_xmit(skb);
-> }
-> 
-> Suppose xfrm_dev_state_free() runs WRITE_ONCE(xso->dev, NULL) on another
-> CPU between the check and that read. Can skb->dev->hard_header_len then
-> dereference NULL?
-> 
-> In this commit the window looks wide. The first loop of
-> xfrm_dev_state_flush() calls xfrm_dev_state_free() right after
-> xfrm_state_delete(), while forwarded packets on other CPUs can still be
-> sending on the bundle:
-> 
-> 	err = xfrm_state_delete(x);
-> 	xfrm_dev_state_free(x);
-> 
-> The later commit in the series, "xfrm: Wait for an RCU grace period
-> before freeing device state", narrows the window but does not seem to
-> close it. synchronize_rcu() only waits for readers that were already
-> running when the grace period started.
-> 
-> For example, take a forwarded skb held by NFQUEUE in FORWARD or
-> POST_ROUTING. It still has a refcounted bundle dst that pins x. It can be
-> reinjected through nf_reinject() in a new RCU section after x has been
-> deleted. xfrm_output() does not check km.state on the packet offload path.
-> 
-> Would it be more robust to pass the checked dev into
-> xfrm_dev_direct_output()? Another option is to READ_ONCE() it there,
-> check for NULL and drop the packet.
+ip xfrm state prints the attributes the kernel returns as one
+iptfs-opts line that "ip xfrm state add" accepts back.
 
-The window is pre-existing. To close it, I think xfrm_output() has to 
-read the device once and pass it down. That is a change of its own, and 
-I'd rather leave it out of this fix.
+A kernel without IP-TFS support (CONFIG_XFRM_IPTFS off, or xfrm_iptfs
+not loadable) can accept an IP-TFS SA, drop its options and then fail
+its traffic. A kernel with it reports the SA's IP-TFS attributes back,
+defaults included, so after an IP-TFS add or update ip reads the SA
+back; without IP-TFS attributes it reports the missing support, does
+not keep an SA it just added, and exits with an error.
 
-> 
->> diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
->> index 3eb012ed86576..8465ae0647427 100644
->> --- a/net/xfrm/xfrm_state.c
->> +++ b/net/xfrm/xfrm_state.c
->> @@ -790,20 +790,28 @@ EXPORT_SYMBOL_GPL(xfrm_dev_state_delete);
->>  void xfrm_dev_state_free(struct xfrm_state *x)
->>  {
-> 
-> [ ... ]
-> 
->> +	spin_lock_bh(&x->lock);
->> +	spin_lock(&xfrm_state_dev_gc_lock);
->> +	dev = xso->dev;
->> +	if (!dev || !dev->xfrmdev_ops) {
->> +		spin_unlock(&xfrm_state_dev_gc_lock);
->> +		spin_unlock_bh(&x->lock);
->> +		return;
->>  	}
->> +	if (!hlist_unhashed(&x->dev_gclist))
->> +		hlist_del(&x->dev_gclist);
->> +	WRITE_ONCE(xso->dev, NULL);
->> +	spin_unlock(&xfrm_state_dev_gc_lock);
->> +	spin_unlock_bh(&x->lock);
->> +
->> +	if (dev->xfrmdev_ops->xdo_dev_state_free)
->> +		dev->xfrmdev_ops->xdo_dev_state_free(dev, x);
->> +	netdev_put(dev, &xso->dev_tracker);
->>  }
-> 
-> [Severity: High]
-> 
-> This isn't a bug introduced by this patch, but the new locking scheme
-> depends on it. The commit message says "x->lock also keeps xso->dev
-> stable for the stats updates that hold it". However, not every stats
-> caller holds x->lock.
-> 
+Made with an AI coding assistant, reviewed by the submitter.
 
-Already posted a seperate fix:
-https://lore.kernel.org/all/20261125020835.1132797-1-jianbol@nvidia.com/
-With it every stats refresh holds x->lock.
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+---
+Tested in QEMU guests on ipsec master kernels with CONFIG_XFRM_IPTFS=y,
+two of them debug builds with KASAN and lockdep: every option in both
+directions, add, update, get, delete and flush, policy templates with
+mode iptfs, the printed iptfs-opts line fed back to "ip xfrm state add",
+the time units and limits, the kernel's refusals, and traffic between two
+namespaces through IP-TFS SAs set up with ip alone. On a kernel built
+without IP-TFS support, ip reports it, removes the SA and exits 2.
+Builds with gcc, clang and gcc -m32 add no warnings.
 
-> copy_to_user_state() in net/xfrm/xfrm_user.c does this with only
-> xfrm_cfg_mutex held:
-> 
-> 	if (x->xso.dev)
-> 		xfrm_dev_state_update_stats(x);
-> 
-> There are two ways to reach it. One is xfrm_get_sa() ->
-> xfrm_state_netlink() -> dump_one_state(), with just a state reference.
-> The other is xfrm_notify_sa(), after xfrm_del_sa() has already put the
-> state on xfrm_state_dev_gc_list.
-> 
-> The mlx5 callback accepts xfrm_cfg_mutex as enough protection and reads
-> x->xso.dev again:
-> 
-> drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c:mlx5e_xfrm_update_stats() {
-> 	struct mlx5e_ipsec_sa_entry *sa_entry = to_ipsec_sa_entry(x);
-> 	...
-> 	struct net *net = dev_net(x->xso.dev);
-> 	...
-> 	lockdep_assert(lockdep_is_held(&x->lock) ||
-> 		       lockdep_is_held(&net->xfrm.xfrm_cfg_mutex) ||
-> 		       lockdep_is_held(&net->xfrm.xfrm_state_lock));
-> 	...
-> }
-> 
-> xfrm_dev_state_flush() runs from the netdev notifier and takes neither
-> xfrm_cfg_mutex nor xfrm_state_lock around xfrm_dev_state_free(). That
-> function clears xso->dev and then calls mlx5e_xfrm_free_state(), which
-> does kfree(sa_entry).
-> 
-> Could an XFRM_MSG_GETSA, or the notification sent for XFRM_MSG_DELSA,
-> race with NETDEV_DOWN and hit dev_net(NULL)? Could it use sa_entry after
-> it has been freed?
-> 
-> With this patch the NULL write now happens before the driver free, which
-> seems to make the dev_net(NULL) case more likely. The synchronize_rcu()
-> added later in the series won't help here, because this reader is not in
-> an RCU read-side section.
-> 
->> @@ -974,6 +982,7 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
-> 
-> [ ... ]
-> 
->> @@ -1012,21 +1021,29 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
->>  
->>  	mutex_lock(&xfrm_state_gc_mutex);
->>  	spin_lock_bh(&xfrm_state_dev_gc_lock);
->> -restart_gc:
->>  	hlist_for_each_entry_safe(x, tmp, &xfrm_state_dev_gc_list, dev_gclist) {
->>  		xso = &x->xso;
->>  
->>  		if (xso->dev == dev) {
->> -			spin_unlock_bh(&xfrm_state_dev_gc_lock);
->> -			xfrm_dev_state_free(x);
->> -			spin_lock_bh(&xfrm_state_dev_gc_lock);
->> -			goto restart_gc;
->> +			if (!refcount_inc_not_zero(&x->refcnt))
->> +				continue;
-> 
-> [Severity: Medium]
-> 
-> What happens to a state whose last reference is dropped at the same time
-> as this flush?
-> 
-> xfrm_state_put() does refcount_dec_and_test() first. Only after that does
-> __xfrm_state_destroy() queue the GC work:
-> 
-> net/xfrm/xfrm_state.c:__xfrm_state_destroy() {
-> 	...
-> 	spin_lock_bh(&xfrm_state_gc_lock);
-> 	hlist_add_head(&x->gclist, &xfrm_state_gc_list);
-> 	spin_unlock_bh(&xfrm_state_gc_lock);
-> 	schedule_work(&xfrm_state_gc_work);
-> }
-> 
-> The putter could be preempted or interrupted after the refcount reaches
-> zero but before schedule_work(). One example is a preemptible netlink
-> handler dropping its xfrm_state_lookup() reference. The flush would then
-> see refcount 0 here and skip the state.
-> 
-> The xfrm_flush_gc() at the end is only flush_work(&xfrm_state_gc_work),
-> so it does not wait for work that has not been queued yet.
-> 
-> In that case xfrm_dev_down() or xfrm_dev_unregister() could return while:
-> 
->    - xso->dev still points at the device
->    - the netdev_hold() reference is still held
->    - xdo_dev_state_free() has not run yet
-> 
-> The driver callback would run later from the GC worker, after the flush
-> has already returned.
-> 
-> Before this patch the flush called xfrm_dev_state_free() on every matching
-> dev_gc_list entry regardless of refcount, serialized with GC by
-> xfrm_state_gc_mutex. Is this gap intended? It also appears to remain at
-> the end of the series.
+Not done: no JSON output, as for the rest of ip xfrm.
 
-The flush does not free every state of the device before this patch
-either. __xfrm_state_delete() takes a state out of the bydst hash
-before xfrm_dev_state_delete() puts it on xfrm_state_dev_gc_list. A
-state that another task is deleting at that point is on neither
-list. Both loops of the flush miss it, and the GC frees its device
-state when the last reference is dropped, which can be much later.
+ ip/ipxfrm.c        | 162 +++++++++++++++++++++++++++++++++++++++++++++
+ ip/xfrm.h          |  22 ++++++
+ ip/xfrm_policy.c   |   2 +-
+ ip/xfrm_state.c    |  96 ++++++++++++++++++++++++++-
+ man/man8/ip-xfrm.8 | 110 +++++++++++++++++++++++++++++-
+ 5 files changed, 387 insertions(+), 5 deletions(-)
 
-So no caller can rely on all device states being freed when the
-flush returns.
+diff --git a/ip/ipxfrm.c b/ip/ipxfrm.c
+index 78d9e192..24d6dd9d 100644
+--- a/ip/ipxfrm.c
++++ b/ip/ipxfrm.c
+@@ -303,6 +303,9 @@ static void xfrm_id_info_print(xfrm_address_t *saddr, struct xfrm_id *id,
+ 	case XFRM_MODE_BEET:
+ 		fprintf(fp, "beet");
+ 		break;
++	case XFRM_MODE_IPTFS:
++		fprintf(fp, "iptfs");
++		break;
+ 	default:
+ 		fprintf(fp, "%u", mode);
+ 		break;
+@@ -907,6 +910,7 @@ void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
+ 		fprintf(fp, "tfcpad %u", tfcpad);
+ 		fprintf(fp, "%s", _SL_);
+ 	}
++	xfrm_iptfs_opts_print(tb, fp, prefix);
+ 	if (tb[XFRMA_SA_DIR]) {
+ 		__u8 dir = rta_getattr_u8(tb[XFRMA_SA_DIR]);
+ 
+@@ -1214,6 +1218,8 @@ int xfrm_mode_parse(__u8 *mode, int *argcp, char ***argvp)
+ 		*mode = XFRM_MODE_IN_TRIGGER;
+ 	else if (matches(*argv, "beet") == 0)
+ 		*mode = XFRM_MODE_BEET;
++	else if (strcmp(*argv, "iptfs") == 0)
++		*mode = XFRM_MODE_IPTFS;
+ 	else
+ 		invarg("MODE value is invalid", *argv);
+ 
+@@ -1243,6 +1249,162 @@ int xfrm_encap_type_parse(__u16 *type, int *argcp, char ***argvp)
+ 	return 0;
+ }
+ 
++/*
++ * IP-TFS times are microseconds, as in the kernel attributes. A bare
++ * number is decimal microseconds; a unit is one of the get_time() units,
++ * in any case. Unlike get_time(), refuse values that overflow or are not
++ * whole microseconds instead of truncating them.
++ */
++static int xfrm_iptfs_get_usec(__u32 *val, const char *arg)
++{
++	static const struct {
++		const char *name;
++		double mult;
++	} units[] = {
++		{ "s", 1e6 }, { "sec", 1e6 }, { "secs", 1e6 },
++		{ "ms", 1e3 }, { "msec", 1e3 }, { "msecs", 1e3 },
++		{ "us", 1 }, { "usec", 1 }, { "usecs", 1 },
++	};
++	unsigned int i;
++	double t;
++	char *p;
++
++	if (get_u32(val, arg, 10) == 0)
++		return 0;
++
++	t = strtod(arg, &p);
++	if (p == arg || t < 0 || !*p)
++		return -1;
++	for (i = 0; i < ARRAY_SIZE(units); i++)
++		if (strcasecmp(p, units[i].name) == 0)
++			break;
++	if (i == ARRAY_SIZE(units))
++		return -1;
++	t *= units[i].mult;
++	if (t > UINT32_MAX || (double)(__u32)t != t)
++		return -1;	/* out of range or not whole microseconds */
++
++	*val = t;
++	return 0;
++}
++
++static int xfrm_iptfs_opt_parse(struct xfrm_iptfs_opts *o, int *argcp,
++				char ***argvp)
++{
++	int argc = *argcp;
++	char **argv = *argvp;
++
++	if (strcmp(*argv, "drop-time") == 0) {
++		NEXT_ARG();
++		if (xfrm_iptfs_get_usec(&o->drop_time, *argv))
++			invarg("value after \"drop-time\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_DROP_TIME;
++	} else if (strcmp(*argv, "reorder-window") == 0) {
++		NEXT_ARG();
++		if (get_u16(&o->reorder_window, *argv, 0))
++			invarg("value after \"reorder-window\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_REORDER_WINDOW;
++	} else if (strcmp(*argv, "dont-frag") == 0) {
++		o->set |= XFRM_IPTFS_OPT_DONT_FRAG;
++	} else if (strcmp(*argv, "init-delay") == 0) {
++		NEXT_ARG();
++		if (xfrm_iptfs_get_usec(&o->init_delay, *argv))
++			invarg("value after \"init-delay\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_INIT_DELAY;
++	} else if (strcmp(*argv, "max-queue-size") == 0) {
++		NEXT_ARG();
++		if (get_u32(&o->max_qsize, *argv, 0))
++			invarg("value after \"max-queue-size\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_MAX_QSIZE;
++	} else if (strcmp(*argv, "pkt-size") == 0 ||
++		   strcmp(*argv, "packet-size") == 0) {
++		NEXT_ARG();
++		if (get_u32(&o->pkt_size, *argv, 0))
++			invarg("value after \"pkt-size\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_PKT_SIZE;
++	} else {
++		return -1;
++	}
++
++	*argcp = argc;
++	*argvp = argv;
++
++	return 0;
++}
++
++/* IPTFS-OPT-LIST: one or more options, ended by the first other word */
++int xfrm_iptfs_opts_parse(struct xfrm_iptfs_opts *o, int *argcp,
++			  char ***argvp)
++{
++	int argc = *argcp;
++	char **argv = *argvp;
++
++	if (xfrm_iptfs_opt_parse(o, &argc, &argv))
++		invarg("IPTFS-OPT value is invalid", *argv);
++
++	while (NEXT_ARG_OK()) {
++		NEXT_ARG();
++		if (xfrm_iptfs_opt_parse(o, &argc, &argv)) {
++			PREV_ARG(); /* back track */
++			break;
++		}
++	}
++
++	*argcp = argc;
++	*argvp = argv;
++
++	return 0;
++}
++
++void xfrm_iptfs_opts_addattr(struct nlmsghdr *n, int maxlen,
++			     const struct xfrm_iptfs_opts *o)
++{
++	if (o->set & XFRM_IPTFS_OPT_DROP_TIME)
++		addattr32(n, maxlen, XFRMA_IPTFS_DROP_TIME, o->drop_time);
++	if (o->set & XFRM_IPTFS_OPT_REORDER_WINDOW)
++		addattr16(n, maxlen, XFRMA_IPTFS_REORDER_WINDOW,
++			  o->reorder_window);
++	if (o->set & XFRM_IPTFS_OPT_DONT_FRAG)
++		addattr(n, maxlen, XFRMA_IPTFS_DONT_FRAG);
++	if (o->set & XFRM_IPTFS_OPT_INIT_DELAY)
++		addattr32(n, maxlen, XFRMA_IPTFS_INIT_DELAY, o->init_delay);
++	if (o->set & XFRM_IPTFS_OPT_MAX_QSIZE)
++		addattr32(n, maxlen, XFRMA_IPTFS_MAX_QSIZE, o->max_qsize);
++	if (o->set & XFRM_IPTFS_OPT_PKT_SIZE)
++		addattr32(n, maxlen, XFRMA_IPTFS_PKT_SIZE, o->pkt_size);
++}
++
++/* One line that "ip xfrm state add ... iptfs-opts" accepts back. */
++void xfrm_iptfs_opts_print(struct rtattr *tb[], FILE *fp, const char *prefix)
++{
++	if (!tb[XFRMA_IPTFS_DROP_TIME] && !tb[XFRMA_IPTFS_REORDER_WINDOW] &&
++	    !tb[XFRMA_IPTFS_DONT_FRAG] && !tb[XFRMA_IPTFS_INIT_DELAY] &&
++	    !tb[XFRMA_IPTFS_MAX_QSIZE] && !tb[XFRMA_IPTFS_PKT_SIZE])
++		return;
++
++	if (prefix)
++		fputs(prefix, fp);
++	fprintf(fp, "iptfs-opts");
++	if (tb[XFRMA_IPTFS_DROP_TIME])
++		fprintf(fp, " drop-time %u",
++			rta_getattr_u32(tb[XFRMA_IPTFS_DROP_TIME]));
++	if (tb[XFRMA_IPTFS_REORDER_WINDOW])
++		fprintf(fp, " reorder-window %u",
++			rta_getattr_u16(tb[XFRMA_IPTFS_REORDER_WINDOW]));
++	if (tb[XFRMA_IPTFS_DONT_FRAG])
++		fprintf(fp, " dont-frag");
++	if (tb[XFRMA_IPTFS_INIT_DELAY])
++		fprintf(fp, " init-delay %u",
++			rta_getattr_u32(tb[XFRMA_IPTFS_INIT_DELAY]));
++	if (tb[XFRMA_IPTFS_MAX_QSIZE])
++		fprintf(fp, " max-queue-size %u",
++			rta_getattr_u32(tb[XFRMA_IPTFS_MAX_QSIZE]));
++	if (tb[XFRMA_IPTFS_PKT_SIZE])
++		fprintf(fp, " pkt-size %u",
++			rta_getattr_u32(tb[XFRMA_IPTFS_PKT_SIZE]));
++	fprintf(fp, "%s", _SL_);
++}
++
+ /* NOTE: reqid is used by host-byte order */
+ int xfrm_reqid_parse(__u32 *reqid, int *argcp, char ***argvp)
+ {
+diff --git a/ip/xfrm.h b/ip/xfrm.h
+index 5238fc8b..ca1b6497 100644
+--- a/ip/xfrm.h
++++ b/ip/xfrm.h
+@@ -120,6 +120,28 @@ int xfrm_policy_default_print(struct nlmsghdr *n, FILE *fp);
+ int xfrm_id_parse(xfrm_address_t *saddr, struct xfrm_id *id, __u16 *family,
+ 		  int loose, int *argcp, char ***argvp);
+ int xfrm_mode_parse(__u8 *mode, int *argcp, char ***argvp);
++
++#define XFRM_IPTFS_OPT_DROP_TIME	BIT(0)
++#define XFRM_IPTFS_OPT_REORDER_WINDOW	BIT(1)
++#define XFRM_IPTFS_OPT_DONT_FRAG	BIT(2)
++#define XFRM_IPTFS_OPT_INIT_DELAY	BIT(3)
++#define XFRM_IPTFS_OPT_MAX_QSIZE	BIT(4)
++#define XFRM_IPTFS_OPT_PKT_SIZE		BIT(5)
++
++struct xfrm_iptfs_opts {
++	__u32 set;		/* XFRM_IPTFS_OPT_* given on the command line */
++	__u32 drop_time;	/* usec */
++	__u32 init_delay;	/* usec */
++	__u32 max_qsize;	/* octets */
++	__u32 pkt_size;		/* octets, 0: path MTU */
++	__u16 reorder_window;	/* packets */
++};
++
++int xfrm_iptfs_opts_parse(struct xfrm_iptfs_opts *o, int *argcp,
++			  char ***argvp);
++void xfrm_iptfs_opts_addattr(struct nlmsghdr *n, int maxlen,
++			     const struct xfrm_iptfs_opts *o);
++void xfrm_iptfs_opts_print(struct rtattr *tb[], FILE *fp, const char *prefix);
+ int xfrm_encap_type_parse(__u16 *type, int *argcp, char ***argvp);
+ int xfrm_reqid_parse(__u32 *reqid, int *argcp, char ***argvp);
+ int xfrm_selector_parse(struct xfrm_selector *sel, int *argcp, char ***argvp);
+diff --git a/ip/xfrm_policy.c b/ip/xfrm_policy.c
+index 5261a292..6b119b21 100644
+--- a/ip/xfrm_policy.c
++++ b/ip/xfrm_policy.c
+@@ -77,7 +77,7 @@ static void usage(void)
+ 		strxf_xfrmproto(IPPROTO_ROUTING),
+ 		strxf_xfrmproto(IPPROTO_DSTOPTS));
+ 	fprintf(stderr,
+-		"MODE := transport | tunnel | beet | ro | in_trigger\n"
++		"MODE := transport | tunnel | beet | ro | in_trigger | iptfs\n"
+ 		"LEVEL := required | use\n");
+ 
+ 	exit(-1);
+diff --git a/ip/xfrm_state.c b/ip/xfrm_state.c
+index dcd08d59..8f22cea5 100644
+--- a/ip/xfrm_state.c
++++ b/ip/xfrm_state.c
+@@ -48,6 +48,7 @@ static void usage(void)
+ 		"        [ offload [ crypto | packet ] dev DEV dir DIR ]\n"
+ 		"        [ output-mark OUTPUT-MARK [ mask MASK ] ]\n"
+ 		"        [ if_id IF_ID ] [ tfcpad LENGTH ] [ pcpu-num CPUNUM ]\n"
++		"        [ iptfs-opts IPTFS-OPT-LIST ]\n"
+ 		"Usage: ip xfrm state allocspi ID [ mode MODE ] [ mark MARK [ mask MASK ] ]\n"
+ 		"        [ reqid REQID ] [ dir DIR ] [ seq SEQ ] [ min SPI max SPI ] [ pcpu-num CPUNUM ]\n"
+ 		"Usage: ip xfrm state { delete | get } ID [ mark MARK [ mask MASK ] ]\n"
+@@ -84,7 +85,7 @@ static void usage(void)
+ 		"        %s", strxf_algotype(XFRMA_ALG_COMP));
+ 	fprintf(stderr,
+ 		" ALGO-NAME\n"
+-		"MODE := transport | tunnel | beet | ro | in_trigger\n"
++		"MODE := transport | tunnel | beet | ro | in_trigger | iptfs\n"
+ 		"FLAG-LIST := [ FLAG-LIST ] FLAG\n"
+ 		"FLAG := noecn | decap-dscp | nopmtudisc | wildrecv | icmp | af-unspec | align4 | esn\n"
+ 		"EXTRA-FLAG-LIST := [ EXTRA-FLAG-LIST ] EXTRA-FLAG\n"
+@@ -97,7 +98,12 @@ static void usage(void)
+ 		"LIMIT := { time-soft | time-hard | time-use-soft | time-use-hard } SECONDS |\n"
+ 		"         { byte-soft | byte-hard } SIZE | { packet-soft | packet-hard } COUNT\n"
+ 		"ENCAP := { espinudp | espinudp-nonike | espintcp } SPORT DPORT OADDR\n"
+-		"DIR := in | out\n");
++		"DIR := in | out\n"
++		"IPTFS-OPT-LIST := IPTFS-OPT [ IPTFS-OPT-LIST ]\n"
++		"IPTFS-OPT := drop-time TIME | reorder-window COUNT |\n"
++		"             dont-frag | init-delay TIME |\n"
++		"             max-queue-size SIZE | { pkt-size | packet-size } SIZE\n"
++		"TIME := NUMBER[us|usec|ms|msec|s|sec] (default unit: us)\n");
+ 
+ 	exit(-1);
+ }
+@@ -267,6 +273,66 @@ static void xfrm_dir_parse(__u8 *dir, int *argcp, char ***argvp)
+ 	*argvp = argv;
+ }
+ 
++/* Send GETSA or DELSA for the SA that xsinfo and mark identify. */
++static int xfrm_state_id_talk(struct rtnl_handle *rth, __u16 type,
++			      const struct xfrm_usersa_info *xsinfo,
++			      const struct xfrm_mark *mark,
++			      struct nlmsghdr **answer)
++{
++	struct {
++		struct nlmsghdr	n;
++		struct xfrm_usersa_id	xsid;
++		char			buf[RTA_BUF_SIZE];
++	} req = {
++		.n.nlmsg_len = NLMSG_LENGTH(sizeof(req.xsid)),
++		.n.nlmsg_flags = NLM_F_REQUEST,
++		.n.nlmsg_type = type,
++		.xsid.daddr = xsinfo->id.daddr,
++		.xsid.spi = xsinfo->id.spi,
++		.xsid.family = xsinfo->family,
++		.xsid.proto = xsinfo->id.proto,
++	};
++
++	if (mark->m)
++		addattr_l(&req.n, sizeof(req.buf), XFRMA_MARK, mark,
++			  sizeof(*mark));
++
++	return rtnl_talk(rth, &req.n, answer);
++}
++
++/*
++ * A kernel without IP-TFS support (CONFIG_XFRM_IPTFS off, or the
++ * xfrm_iptfs module not loadable) may accept an IP-TFS SA, drop its
++ * IP-TFS options and then fail its traffic. A kernel with it reports
++ * the SA's IP-TFS attributes back, defaults included, so ask.
++ */
++static bool xfrm_state_has_iptfs(struct rtnl_handle *rth,
++				 const struct xfrm_usersa_info *xsinfo,
++				 const struct xfrm_mark *mark)
++{
++	struct rtattr *tb[XFRMA_MAX + 1];
++	struct xfrm_usersa_info *info;
++	struct nlmsghdr *answer;
++	bool has = true;	/* if the kernel cannot tell us, trust it */
++	int len, i;
++
++	if (xfrm_state_id_talk(rth, XFRM_MSG_GETSA, xsinfo, mark, &answer) < 0)
++		return true;
++
++	info = NLMSG_DATA(answer);
++	len = answer->nlmsg_len - NLMSG_SPACE(sizeof(*info));
++	if (answer->nlmsg_type == XFRM_MSG_NEWSA && len >= 0) {
++		parse_rtattr(tb, XFRMA_MAX, XFRMS_RTA(info), len);
++		has = false;
++		for (i = XFRMA_IPTFS_DROP_TIME; i <= XFRMA_IPTFS_PKT_SIZE; i++)
++			if (tb[i])
++				has = true;
++	}
++	free(answer);
++
++	return has;
++}
++
+ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ {
+ 	struct rtnl_handle rth;
+@@ -310,6 +376,7 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ 	__u32 pcpu_num = -1;
+ 	__u32 if_id = 0;
+ 	__u32 tfcpad = 0;
++	struct xfrm_iptfs_opts iptfs = {};
+ 
+ 	while (argc > 0) {
+ 		if (strcmp(*argv, "mode") == 0) {
+@@ -463,6 +530,9 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ 			NEXT_ARG();
+ 			if (get_u32(&pcpu_num, *argv, 0))
+ 				invarg("value after \"pcpu-num\" is invalid", *argv);
++		} else if (strcmp(*argv, "iptfs-opts") == 0) {
++			NEXT_ARG();
++			xfrm_iptfs_opts_parse(&iptfs, &argc, &argv);
+ 		} else {
+ 			/* try to assume ALGO */
+ 			int type = xfrm_algotype_getbyname(*argv);
+@@ -653,12 +723,21 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ 	if (tfcpad)
+ 		addattr32(&req.n, sizeof(req.buf), XFRMA_TFCPAD, tfcpad);
+ 
++	if (iptfs.set) {
++		if (req.xsinfo.mode != XFRM_MODE_IPTFS) {
++			fprintf(stderr, "\"iptfs-opts\" requires \"mode iptfs\"\n");
++			exit(1);
++		}
++		xfrm_iptfs_opts_addattr(&req.n, sizeof(req.buf), &iptfs);
++	}
++
+ 	if (xfrm_xfrmproto_is_ipsec(req.xsinfo.id.proto)) {
+ 		switch (req.xsinfo.mode) {
+ 		case XFRM_MODE_TRANSPORT:
+ 		case XFRM_MODE_TUNNEL:
+ 			break;
+ 		case XFRM_MODE_BEET:
++		case XFRM_MODE_IPTFS:
+ 			if (req.xsinfo.id.proto == IPPROTO_ESP)
+ 				break;
+ 			/* fallthrough */
+@@ -781,6 +860,19 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ 	if (rtnl_talk(&rth, &req.n, NULL) < 0)
+ 		exit(2);
+ 
++	if (req.xsinfo.mode == XFRM_MODE_IPTFS &&
++	    !xfrm_state_has_iptfs(&rth, &req.xsinfo, &mark)) {
++		fprintf(stderr,
++			"Error: the kernel has no IP-TFS support (CONFIG_XFRM_IPTFS, module xfrm_iptfs)");
++		if (cmd == XFRM_MSG_NEWSA &&
++		    xfrm_state_id_talk(&rth, XFRM_MSG_DELSA, &req.xsinfo,
++				       &mark, NULL) == 0)
++			fprintf(stderr, "; the SA was not kept.\n");
++		else
++			fprintf(stderr, "; the SA cannot pass traffic.\n");
++		exit(2);
++	}
++
+ 	rtnl_close(&rth);
+ 
+ 	return 0;
+diff --git a/man/man8/ip-xfrm.8 b/man/man8/ip-xfrm.8
+index 50fbb1a7..895a232a 100644
+--- a/man/man8/ip-xfrm.8
++++ b/man/man8/ip-xfrm.8
+@@ -78,6 +78,8 @@ ip-xfrm \- transform configuration
+ .IR LENGTH " ]"
+ .RB "[ " pcpu-num
+ .IR CPUNUM " ]"
++.RB "[ " iptfs-opts
++.IR IPTFS-OPT-LIST " ]"
+ 
+ .ti -8
+ .B "ip xfrm state allocspi"
+@@ -169,12 +171,30 @@ ip-xfrm \- transform configuration
+ 
+ .ti -8
+ .IR MODE " := "
+-.BR transport " | " tunnel " | " beet " | " ro " | " in_trigger
++.BR transport " | " tunnel " | " beet " | " ro " | " in_trigger " | " iptfs
+ 
+ .ti -8
+ .IR SA-DIR " := "
+ .BR in " | " out
+ 
++.ti -8
++.IR IPTFS-OPT-LIST " := " IPTFS-OPT " [ " IPTFS-OPT-LIST " ]"
++
++.ti -8
++.IR IPTFS-OPT " := "
++.B drop-time
++.IR TIME " | "
++.B reorder-window
++.IR COUNT " | "
++.BR dont-frag " | "
++.B init-delay
++.IR TIME " |"
++.br
++.B max-queue-size
++.IR SIZE " | { "
++.BR pkt-size " | " packet-size " } "
++.I SIZE
++
+ .ti -8
+ .IR FLAG-LIST " := [ " FLAG-LIST " ] " FLAG
+ 
+@@ -425,7 +445,7 @@ ip-xfrm \- transform configuration
+ 
+ .ti -8
+ .IR MODE " := "
+-.BR transport " | " tunnel " | " beet " | " ro " | " in_trigger
++.BR transport " | " tunnel " | " beet " | " ro " | " in_trigger " | " iptfs
+ 
+ .ti -8
+ .IR LEVEL " :="
+@@ -558,6 +578,92 @@ Mobile IPv6 modes are route optimization
+ and inbound trigger
+ .RB "(" in_trigger ")."
+ 
++IPsec ESP also has IP Traffic Flow Security
++.RB "(" iptfs ","
++RFC 9347), which needs
++.BR dir " in or " out
++and takes
++.IR IPTFS-OPT-LIST "."
++
++.TP
++.I IPTFS-OPT-LIST
++sets IP-TFS parameters of an
++.B iptfs
++mode SA. Options not given keep the kernel defaults. Each option applies to
++one SA direction; the kernel refuses an option given for the other one.
++The list ends at the first word that is not an IP-TFS option.
++.I TIME
++is a decimal number with an optional unit
++.BR us ", " usec ", " ms ", " msec ", " s ", or " sec
++(also with a trailing
++.BR s ","
++in any case). Without a unit it is microseconds, unlike
++.B limit time-*
++(seconds). It must come to whole microseconds.
++.I SIZE
++and
++.I COUNT
++are plain numbers (octets, packets).
++The settings are fixed when the SA is created:
++.B ip xfrm state update
++does not change them on an existing SA (delete and add it again).
++The kernel needs
++.B CONFIG_XFRM_IPTFS
++(module
++.BR xfrm_iptfs ")."
++Some kernels without it accept an IP-TFS SA and then cannot pass its
++traffic;
++.B ip
++reads the SA back after
++.B add
++or
++.BR update ","
++reports an error, and does not keep an SA it just added.
++.RS
++.TP
++.BI drop-time " TIME"
++(in) how long to wait for a missing outer packet before treating it as lost
++(kernel default 1s).
++.TP
++.BI reorder-window " COUNT"
++(in) how many outer packets may be held to put them back in order; 0 turns
++reordering off (kernel default 3).
++.TP
++.B dont-frag
++(out) do not fragment inner packets across outer packets; an inner packet
++too large for one outer packet is dropped. This is not the DF bit of the
++outer IP header, nor
++.BR nopmtudisc .
++.TP
++.BI init-delay " TIME"
++(out) how long to wait for more inner packets before sending the first
++outer packet (kernel default 0).
++.TP
++.BI max-queue-size " SIZE"
++(out) the most octets of inner packets queued for sending (kernel default
++10485760, 10 MiB).
++.TP
++.BI pkt-size " SIZE"
++(out) the size of the outer packets in octets; 0 uses the path MTU (kernel
++default 0).
++.B packet-size
++is the same option.
++.RE
++.IP
++The RFC 9348 (YANG) names of these parameters are
++.B lost-packet-timer-interval
++.RB "(" drop-time "),"
++.B window-size
++.RB "(" reorder-window "),"
++.B dont-fragment
++.RB "(" dont-frag "),"
++.B max-aggregation-time
++.RB "(" init-delay "),"
++and
++.B outer-packet-size
++.RB "(" pkt-size ");"
++RFC 9348 counts times in milliseconds.
++
+ .TP
+ .I FLAG-LIST
+ contains one or more of the following optional flags:
 
-> 
->> +			hlist_del_init(&x->dev_gclist);
->> +			/* xfrm_dev_state_free() may consume dev_gclist. The
->> +			 * reference prevents state GC from using gclist until
->> +			 * this flush removes it and drops the reference.
->> +			 */
->> +			hlist_add_head(&x->gclist, &flush_list);
->>  		}
-> 
-> [ ... ]
-> 
->> +	hlist_for_each_entry_safe(x, tmp, &flush_list, gclist) {
->> +		hlist_del_init(&x->gclist);
->> +		xfrm_dev_state_free(x);
->> +		xfrm_state_put(x);
->> +	}
->> +
->>  	xfrm_flush_gc();
->>  
->>  	return err;
-> 
+base-commit: 8055701cb470fdc9e5e9909369bff3f7e24c872e
+-- 
+2.53.0
 
