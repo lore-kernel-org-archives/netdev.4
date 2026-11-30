@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998853;
-	b=EGif2+9zBTXyBubMfyHSrF1OrEPVrWLWEPfH9C6lppjYXKXIhgVWbIAVrdVix6QLW7sq
-	 eoil2J28/xHl2JXqEvQw7qDiv0Klxlf86+XuAmMyXYu9aX7IMalF0RRnAIT3UuDmnR9Lm
-	 U5E5WZppHBoen0o78RarwSPWE5aHTngi6pH/7sOiG2b9SS799sKP3wOcUJ8Zy4eHfC2+C
-	 BNGaj4AB3TU0hvpthzeHdwUpOqg/+Wr4rErjMZOY9rwYFV6bme8t06zPeuGFospK7hlrt
-	 deZYeHGM/ftwkGVIW6I+2CpNrLWJrrP3ZgbMHEMBy1DaFmTo8tmFyInESXYjChBJ8ag==
+	t=1795998977;
+	b=g5mAQxQW4VvXJ86x0FKUgTraYJL1HnCMVKu1ILBaut6khK9Rifp8Ri4GIXgUvDvQH1/P
+	 UCnxAkzst9Daeo3XwWYsI5/ER5AYFfSATaXWJsUCVEXq72qC7PVejCoPWAD5fpqFSUWWZ
+	 s7txUM045oG+mlYvI1ReJcrCBwI81eLa/+ogFt6sVfd6G6Z1sMXMbf/XHTl0uvBIBTzas
+	 6V6pxAdzUDYJAekeL4lU0k1Fujs5JgECWdzO+k7GtjzkDicEHH8KBDxDm4gvkduXjYgmu
+	 y8RTfwHrrWcyJ05L7/xdPA6KtxqFBynnL6Lj8UKziaJrInabX5zz4wvJrM1ogUeFvgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998977;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=OifBpZwnWd7Ep4Uj9tF7hAcuQIcqntifHMEKr4SrEWY=;
-	b=b8e5VQpBEjcxR52RzUj4v4SB2uPuLgn76TD21+7GPG1/XtnFHSCCROKeupShNNYmKl6a
-	 ozguM/nmY+ERIFGUwllb/6N4E6VrOsLUUAWbp24ejzQHVMnNLocguxzmpD+a1juZpaaQA
-	 wOOOgUbkE9CX7PXL0XzGlQ6HdahBLDX11WVP6YEuDHKv70f/SBEOu7Vh2dcdPy49sf8yl
-	 01YyWI4DROu1QVTE4Wj0upqOgq5+vdo0V+CTkxGXGz/WfrXG7lhUj912IXRbpN9LyB3Cv
-	 ivcqVKs965iCquvvsu5zvbMX5HouBUvsdCxcOz1CQHK+xWDbN0i/3CkR4CQQjAEKQ3w==
+	bh=gxBWlxtX9TRJujIxLd+D/ruiXZmHAb7W20JbMK02NuU=;
+	b=CrK9Z2Lh4bmxFjlHKVovuJStqg7rHsIWdytbZ8GWqziIGTGYEGMXN2S/maeJWTjv7xSX
+	 X4Qboqw7ihGHXP8TvMuRyn2xJ3UJxQtNAV1+s0nnoNdX3qBDFtfKO0EqnXIdHKMl0LyyQ
+	 fcB0CcjGVhEf9oKIG/16oSYIaAQ7jMY/v/GIaN46SDpiCqPyayM3RQSc8IYDG0AJxUTc6
+	 82gtm7ZWKm4G6y9Ad1dyu8QTbrNOc1L46VkXFYEUXAfN29TssJkk1QVMH/7/Ft6mUe6F/
+	 CBRRmndp3MLOMIHzrX4bmQ10qFV/mQVGaDQy8EWwc14/Y+RSbelsZCk/mIWlIuqLRxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Kar/LYmJ";
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DAxAMlkN;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CD9606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:34:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4CD9606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EB2606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66EB2606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kar/LYmJ
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so7901313a91.1
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:34:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DAxAMlkN
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f045e399acso88470805ad.2
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:36:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795998852; x=1796603652; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1795998977; x=1796603777; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OifBpZwnWd7Ep4Uj9tF7hAcuQIcqntifHMEKr4SrEWY=;
-        b=Kar/LYmJZbutR36hp+W7NpxurCCBzmavBx3Uq8qxpeit8uyyKQUEV/fShvTyci9m9V
-         /CGBXVi/uam0FRkMJ4gS37MYiQElWdovjQarxpBg5kL/kkpjKWFf9s3a19+cfJOdmVIL
-         5Y95vZZl6xtQRb0pV9X9w2TTrAAw2qJazJjBYDnClxw9dzE8C325v6tgFVRLxIjY3Xbq
-         AqUWhsXoXtEX96urpU6NKGwtypAiclTE+cbYo+19zrECAchBVLO4gfEtgXE80g43MDVA
-         n/QZPaWaxQvqc1j87+6xHab5qwkbdNLrVR+vgMU6ZrjwaBW/ZhGqb81tKqapf6Si32RR
-         hnig==
+        bh=gxBWlxtX9TRJujIxLd+D/ruiXZmHAb7W20JbMK02NuU=;
+        b=DAxAMlkNS9El3DeD/adZrZ+DAnBqMikw8zZMrAzW3t+DDzaMSRgsbmVNcmwya2J6Kr
+         P26J6BIylTgLAPsG71FqVqubaUnLpNUJABHlDDxulCyqK4baraP1rIULRimLCeMiMEbQ
+         cCLtvo1SqVMHapEAqWntd849Re6K8M1d7YkxpoJBO7wpPbCZNDedtF8DkDDIiN+E01ju
+         zeqfj1rJ2PCSB1YHORVquq3zuyvm6icYG1igG6EoYjEH4opXin3gCto+jS58pL7PdTLg
+         w7kbNklw2toe5Sw+12gX+13mpL+JSzv/17kmgAm3gtfgs2tJ1X5BnK0Sm50MEcmm5Yrv
+         gxXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795998852; x=1796603652;
+        d=1e100.net; s=20260707; t=1795998977; x=1796603777;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OifBpZwnWd7Ep4Uj9tF7hAcuQIcqntifHMEKr4SrEWY=;
-        b=V8r7iOb2ZYwOJnk04aDMY57t3E1/FaLnH+1E3npu7S9J+KwYB9LmyTBxE+xtE6VAG4
-         nnZEMcWAB4HGhhes3/GIhZxFN/G8AxCac7etbmjXh3qZxH2UwJzw68qS4Fc70jXHOCwD
-         piYQmnh6c4y1smIp142JAEHUfI9rxgg1aNUnT47zl1Ck2GWdwAdaL16xQ8shTTH1izIw
-         a2oytCLtw9sYKSjZPG4oAjzAUTzi8eGWQa1o4pNSV5kQIw/qcn1JNkGJnp9/x0mA8fZ2
-         hhoWEEhns+vIq6zYtEkMvs6Lf+RGWAGEZi1rnflgoCLUCffrsyf+iUioXLOroby/uBuu
-         d9cg==
-X-Forwarded-Encrypted: i=1; AL+hErFUQbkp1QPoTjMY507QaWtaned4ekGvs++Vn2eKtj4Aw1+XBDuRAdec4NsPUbyFhGyaJYhhtRg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+6JisiMy70HlOV/EoQ98Yar7FhFgQMogU4Swr5FoC2kRj7AJPr
-	I3Svb+ejn6VR2XROUP4iSqcikEKjAVqC+QPBtmNOrKKo7DuJFEPhKiizDCLTHHq8jqTo8FiOFx9
-	YKSlsqQ==
-X-Received: from plbjf22.prod.google.com ([2002:a17:903:2696:b0:2f0:fe7f:9bf5])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3f10:b0:3b3:b8f1:f152
- with SMTP id 98e67ed59e1d1-3b41c7e1414mr29827442a91.2.1795998851907; Sun, 29
- Nov 2026 16:34:11 -0800 (PST)
-Date: Mon, 30 Nov 2026 00:34:11 +0000
-In-Reply-To: <20261125124212.4145820-1-graypanda.inzag@gmail.com>
+        bh=gxBWlxtX9TRJujIxLd+D/ruiXZmHAb7W20JbMK02NuU=;
+        b=YLJmi7VZWa9tLz5MACir2mms4TDGOPy6/ffB7HFRYQS1kL2665CfOU/jBzYuL/Sx0j
+         WaG0K3Fwv+D0HrJ8l3vUKg/LOsu57addIzAUWhltBZ/72RMzsAWkmg3qi1gGXLZZEu0b
+         TjfpdG4DTF6IHEmpH8Hkq22+AkbWkdE9tAjkU/jYjnhshx/jfYpr6GVUJkdlj+X+ak4G
+         60h4MPe39yTtihCRMoNFIOPCOzAGVGEM/tjVeohE7eN2qIlgXsXYAMvQpsB2aPlqjkpp
+         wf7QVtKKZOsbncZiW7GYu4v4cfYR9kFDrU51+y7FbbY9Tizk+ZByFWEZLIiPAx8h+lt/
+         0w8Q==
+X-Forwarded-Encrypted: i=1; AL+hErGTPLajXao0aayEd8WPK8lvY8DqFJcq8fUSbWlAcvINMu6QNWPXa9Jyn5oP8kwNR6De1kGuti4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8C1xUEmaj8aeYby6KVcmrqjtdUCilTfwI4cd8CYauXLmOWp7E5
+	gQ49CJ1g/ckEx8oDcNNDmgCh73qXjkTpAvMXUFEjlqXQ1/WpK1mtfApsaKDi684qp2bleku4ZA0
+	zxSNtCA==
+X-Received: from ploh18.prod.google.com ([2002:a17:902:f712:b0:2ef:f5cd:c465])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2409:b0:2f0:436d:bdce
+ with SMTP id d9443c01a7336-2f0436dc520mr303432045ad.46.1795998976362; Sun, 29
+ Nov 2026 16:36:16 -0800 (PST)
+Date: Mon, 30 Nov 2026 00:36:15 +0000
+In-Reply-To: <20261124180600.71138-1-dmnk@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,46 +78,42 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261125124212.4145820-1-graypanda.inzag@gmail.com>
-Message-ID: <awzEeeArDb1tKnib@google.com>
-Subject: Re: [PATCH net] tcp: do not BUG on an unreadable urgent byte
+References: <20261124180600.71138-1-dmnk@google.com>
+Message-ID: <awzE9DaNkRY1LD5t@google.com>
+Subject: Re: [PATCH net v2] inet: release newly acquired port on
+ inet_csk_listen_start() hash error
 From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Junyoung Jang <graypanda.inzag@gmail.com>
+To: Dominik Maier <dmnk@google.com>
 Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
-	Gwanhyun Lee <gwanhyunlee@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+	Jakub Kicinski <kuba@kernel.org>, Joanne Koong <joannelkoong@gmail.com>, netdev@vger.kernel.org, 
+	dmnk+artist@google.com
 Content-Type: text/plain; charset="us-ascii"
 
-On Wed, 25 Nov 2026 21:42:11 +0900, Junyoung Jang wrote:
-> tcp_urg() checks that the urgent byte offset is within skb->len and
-> then calls skb_copy_bits(). The byte can still lie in an unreadable
-> Device Memory fragment. In that case skb_copy_bits() returns -EFAULT
-> and tcp_urg() calls BUG().
+On Tue, 24 Nov 2026 18:06:00 +0000, Dominik Maier wrote:
+> When inet_csk_listen_start() is called on a socket that has not been
+> explicitly bound, sk->sk_prot->get_port() allocates an ephemeral port
+> and links the socket into bhash and bhash2 without setting
+> SOCK_BINDPORT_LOCK. If sk->sk_prot->hash() then fails (for example, when
+> a prior failed connect() left icsk->unhashed_state set to TCP_SYN_SENT
+> so inet_hash() returns -EINVAL), inet_csk_listen_start() resets sk_state
+> to TCP_CLOSE and returns the error without releasing the newly acquired
+> port.
 > 
-> Mark the byte as TCP_URG_READ when the copy fails. Leaving
-> TCP_URG_NOTYET pending lets a later segment retry the old urgent
-> pointer: the unsigned offset can wrap into that segment's TCP header
-> and return a header byte through MSG_OOB. Clearing urg_data instead
-> would drop the urgent-byte hole and make ordinary recvmsg() hit
-> -EFAULT on the unreadable byte. TCP_URG_READ prevents the retry and
-> lets the receive path skip the hole until copied_seq passes urg_seq.
+> Because inet->inet_num remains non-zero while SOCK_BINDPORT_LOCK is
+> unset, a subsequent Fast Open connect on a dual-stack AF_INET6 socket
+> can update sk_v6_rcv_saddr via tcp_v4_connect() without rehashing the
+> bhash2 entry. Disconnecting with AF_UNSPEC then invokes
+> __inet_put_port(), which locks the new address's bhash2 bucket while
+> unlinking and freeing tb2 from the original bhash2 bucket without
+> holding its spinlock.
 > 
-> A custom LLM agent developed by the authors found this issue.
-> The author manually reviewed the root cause and tested the reproducer
-> and fix. A test-only netfilter module put a loopback MSG_OOB byte
-> in an unreadable skb fragment. On a 7.4.0-rc2 KASAN kernel, the
-> original code hit BUG(). The return-only fix avoided the BUG but let
-> a later MSG_OOB read return a byte from the next TCP header. With
-> this fix, that read returned -EINVAL, and a normal MSG_OOB control
-> still returned its byte. A test-only KUnit case seeded TCP_URG_READ
-> on a synthetic NET_IOV_DMABUF skb and confirmed that a successful
-> MSG_SOCK_DEVMEM read clears it. Device Memory hardware was not tested.
+> Record whether icsk->icsk_bind_hash was already populated before
+> get_port(). If sk->sk_prot->hash() fails on a newly bound socket, call
+> inet_put_port(sk) and clear inet->inet_sport before transitioning back
+> to TCP_CLOSE. Explicitly bound sockets retain their port.
 > 
-> Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
-> Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-> Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-> Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
+> Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dominik Maier <dmnk@google.com>
 
 Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
