@@ -1,124 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054110;
-	b=qQeWHw2H6DVwsk8EuY+VwPM3b/ZqLepqHbvjhxwChAUs/jM6Ygh8iagNg14OWi0yGOJG
-	 uOPZLcyR7cb0V17LOyZi/NxUsyJrNUtCSurdNEXtxNJvN1phMY5RGx+xNSBi0S3OLPqv4
-	 GbnuUWBmjHdYu9hSbeNB4v7knBDnZNAJIH4HZzBmE+DlHtBA0N9nno9QtwRpuqFWz8eEO
-	 URhEpZJfaJZVWzyZ4dw8TJcFgTbavJLhgf7ZVtkEUkCx/M6QeV8vSyqJMvQIfa0VlXCQl
-	 7cKnqNoMOQ+3eRuH38mOvjesE3y9SeQ+9E9utJt1D++FqYirREQpJpJv631yN8dGk9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054110;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=a9uKI485KDvGY+noptE3CLRCJPd5RmXVFdf/v5gkzq8=;
-	b=LfJQ9c1C8MxWJIWEBNflZVlt5L7lzNasNJUwp8GyO1xKRPl4O3cj3iCvixN8BqU86+Ze
-	 OCmSAft7uyuQvkdEUQcYD2akmchOOL93yJcwEbOms4vwbQ5J0sC2GFSzPS8ZLN9CG847G
-	 v9rMIq3DjWa7l38mKq/aQEouJnXFctovaKPz+yKzydZibaDF3/5iqYuM0VntwMtzIvAMh
-	 oEVq97nxxTAvDtmk3VQWgK9HxHP8I5C5MsD5WLF3WlBre+V1r1B+3VChrnwzKE0RaALxm
-	 vPjcRZ09TTNNQyY2BEKglth5RFp5j5WlETz54cgysvRYbzPUqSur9sB0sGUYGoGQfLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=dGO8yvC2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w87QzxvB;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796054497;
+	b=zudc9C+ZbYxMkC18mxvg5z9MDcUzBMQU90T3+5kMhPQEtXDalw1+JM5atVnJRA184Yho
+	 HhjNu99zqGPT2gcc/zkHLrzlESoSxReTEhseFQVK7rZ510noXz+CRb4/Q5BpYNAdaC74a
+	 zgdj7YCiml8Qqv+g9ftZMJNttZJj4ij/2008+YiLlTTJDG0onz2vrOUiP7ejpbGmn4UsL
+	 rU0HxmcE4tpULVLGNo9ZnmMO7rYyciwN2ilQcR8ovh7ajEr1YkbyA4sLDOArVTl5aW5x/
+	 bSosUmGaH19Bq8LWBrJmPSpHFN7R1dzp9q6wDXSrRVNtlw6ZMlAMXstTSGVhxHtNUJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054497;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=xgQpL2+rpEXCN4fEPVC5bVZMktcK6r7HiYC3nx1IXac=;
+	b=KaRHlTQLWdUR9rcIUwURG/TFIxwWB8E0Fxl1RQVhKNXf+zT7f41p7cHSEZ0PMAijwwPa
+	 KRgiYs1WmLQLmsudcvEulum0FqXmHFBrsIu7OcNcw0QavMmIm559WJSWRnAwnAmkWGsQO
+	 ZINr97wsVMOqYKoo91Zde+v0QEDZwDR9TVyE2HAZGH3v+UaCjMMq8FObE37dgnSf5hdyh
+	 jnlzbTWjjMpr8t8jp24RA7zEUNP9nX7aLzJyWHQXEb2YM76svpYi91coG5Yc8xmaynIFf
+	 XQ/rdTdgribKQk7qNp2PNj5/W7sFX3HDcgjlMq8cfI1NYEviSmdLnWkw7yTBHTjtB0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yf4oqJlj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0ED8606A325
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 15:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0ED8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E496606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:01:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E496606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=dGO8yvC2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w87QzxvB
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 1E4F01400938
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:55:09 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Mon, 30 Nov 2026 10:55:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796054109;
-	 x=1796140509; bh=a9uKI485KDvGY+noptE3CLRCJPd5RmXVFdf/v5gkzq8=; b=
-	dGO8yvC2+LQ0ZPOAd4/XySVhUtFUZn7Y67AbxIy6KXmchbjHcXWX84rgNmVjPaaZ
-	ZPHLnSXymFk2jEC1RHfw9HDjJGLIpoQYXAhXvmKVws1eqd8R9tVX6lvDK1Vg14k9
-	HWZFIzW9tq7prqQ28DOPCWb8dW1kiSdp6d7n4WRCFFMazoYrzFosQ04pbsv21xDs
-	/CFkxkILiGtj9PQCpwPusQQpEANA/oYP6+HwoxrDtTxAMqaNugYuYVH0qViQ5/Yt
-	/ov7AOpYf31NN7eczOPnPewVxSN++84hvofo5To6h8jqZDIxSWbY20LwyxoMQTb+
-	scsBLn355CX6lzQvflztGg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796054109; x=
-	1796140509; bh=a9uKI485KDvGY+noptE3CLRCJPd5RmXVFdf/v5gkzq8=; b=w
-	87QzxvBsHNVIZ0ERWbdWqlSBH/fSLNsTvvM84JpKYi86mhoLusfEjATgfWIA2lvI
-	88sPI0OAaII0Tbwghq/CW0tSx7nUMrlbUGAFEFqmc+b62qDcFODk2/zgpg/FiyFd
-	Fr08G0NwpERp9ZPAQD21bLznrM61hISJSF4qgHq7AqJwx4V7RyVVfINzJXwQwo82
-	E1p0aVinv0oEP9/4gR2BFlTfO6DygoqcLWxQGa4Hro/c/5zBOP0dHLawI82OieZM
-	/HqXRY8M2mmerNHAWi3uH+Yf8IzrYAAGHe7JQrvXhoUKpP7t8KgTjMefvKyuyMvU
-	Aw+QJ3NvDRvj+1tAQ++eg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796054109; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:anls7t2AaLf7pp7CQ/8Nk3Hih4xu8UgdBmb7uAcw/yKXCI9
-	CYwy6aq77Jkp9Fsr97NuB2Ufd50iKTASt/uAV+kXvJjAvYoFhrRZ62O1lGjwHtgk
-	O8cMghi33D246JiRvSYSVah9j1Mp959zObNmf6vpCiAU0ygiB27eG4FY8TpHJNfm
-	UXbEzurE7gCn8nka8mDkmeWXz8Mtm+WNI4GZ/VSpOHeQGTPZFynZUG4fZjicNOSU
-	cZyl1akxyET+LxCMsTTCovchHN/IMTLvd98+kTkqoFYU6XAzq3H130IIQwz+rPUL
-	Rw+vXZcefRtXBquikZFVDJKA2SYT7fczLB3u0Fw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Pa4VMr+1qXDU6aA/M2dxKEiyAB9lTPqx6kFl52p1WiQ=:U1xNMIAB2UY0LbHwtl0Mx87x0mI81upA5fuop/OiSro=;
-X-ME-Sender: <xms:XJwNa3mlSnzxbiwP9A9w9Xak2yMutE7M41MjLapbz-0uSKa6nRgW2A>
-    <xme:XJwNa2v942x037aW0YhoVIw0_6xAbxVKuOqB8lrGrugLzZtNdpwIbjOtvk2pNYoKm
-    d5V0c1_VGDjKFZL5tGD_L9z-MqzDFqhxmuSGpwAvTStpnEa6s9zgftY>
-X-ME-Received: <xmr:XJwNa6ojMGv1CHY3A_D_TKKwxDiKq4wmSGa1neNSkcPAmq1j_sYRR5u4cx8xD5vg0ucvNDBWy8AU-VVx5BripZyy6R_tmBM>
-X-ME-Proxy-Cause: dmFkZTGEOqfJhgWrh3tzu8TlYotNP1MC3Vs7zJlfxcE78d0NcrG+D+Zhcka27eFTYZc/xO
-    lhuu26hNMk1qcHOjrhZEYc2nilsim7rQpQTPo7OqsIA06lrWQdbpPqrkBExYM3pkKzSEoI
-    BrrdHFPlFWglelxiuNhSgWwHxTcqhOp5oZDjRmvAuuiGAh0/DXDPKuQQPh0S77tj6oz3j2
-    tzbmDG/SgEn7zrZ0G8lVPDak1fHz43R/aaDOVbkvual0gbNDXhl3EQt0fMPy8B9NsXaInB
-    pSGfHWg3sGE5bX+mvoDDOQo9hUYrxOhg/3Rg+WprAPuMIrT+xQ0Gae0lm1Pvy4ov0ujGMC
-    8D/KStBhC5ITczvwQaYj+yt0s0tXkykq9zOqNjCzeuXAeGujBniBWRw+uArzszhtZk/iGZ
-    FXWZI9Ch5dnUXRtoWAFEjac0+zsocSa7kcyNwiHIZ35UBXQUFcfWthofSxSvcWwQm1s5q0
-    ETF0AG1Ox/KfZ9rbJlicCJK8rnzqcsC/UYxjZJpnJcs7Bw6qlzFO65AqSACfOZ05ghYprx
-    9JS7xzJXoRrOGuzj5m2CylKTXFvQJOp4U/GyZovtH4kqkcXKjsfCC5bTPmkX+DKWu1tgtn
-    jXc7vTxKyKC/L3sYB7HSwAW9wGOWbeZ5GW7wFokTs2XudbF+Hc6gNyu+iUmg
-X-ME-Proxy: <xmx:XJwNa0dWc-3fvdInMnDhQDJ9APOW0DclvSKNSLO5c0UOciYNNXc1cQ>
-    <xmx:XJwNa6m_ZJ0HLtXV0zEpsRs5i0Z3pY4so42_6gNZae4iiDi9JeG_PQ>
-    <xmx:XJwNazaukfiKsUhl3YFrT-DiKLuZfV5MlXXWeaJ4QN4afpMORcqNCQ>
-    <xmx:XJwNa35H3mzAf4g5zJa9oEvRC0bI_hvkqOQwTrAL93oHFoCk7cQ9pA>
-    <xmx:XZwNax5iocO2GpRg-V4FnJ_1urMiXT_qmWKYJlPceuRkpe9LY3ZFoPqz>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 10:55:07 -0500 (EST)
-Date: Mon, 30 Nov 2026 16:55:06 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-Cc: paul@pbarker.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
-	netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, upstream+netdev@sigma-star.at
-Subject: Re: [PATCH] net: ravb: Honor the promsicuous mode state on device
- re-init
-Message-ID: <20261130155506.GA3157946@ragnatech.se>
-References: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yf4oqJlj
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67583c777abso11101923d50.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:01:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796054496; cv=none;
+        d=google.com; s=arc-20260327;
+        b=c43znxo/2tnNBJ/idp1/O9BVQSUOsuVHKkxHh8vTPExu5Y8mdMCFm8tci5IWBzuf0p
+         qNcamCpnybV2s2acPI0/gdIjZnAynr59zJaPqXSsyOLkms9Bha+AuvTCLlicSDGRwCVK
+         ElCesrU2Sju2Wlx5aM9loQ+NED7sHXNZgjyoaTfyrfEwV6J5ulajmvHgLFPIuaO2EXvw
+         N7EmHHrhcScC8QDhGPKZWhLLPAX9XC/qbmRnxZVzO8DjpAHVFOkZRXyeCB6BqT0rD4dv
+         lms9Kp1ycy2tQFUWFpptHNcRdurUWzL7CY8MJCJGyAZhTNesFhEkp8uHROl9PIZYvP/i
+         Pw0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=xgQpL2+rpEXCN4fEPVC5bVZMktcK6r7HiYC3nx1IXac=;
+        fh=au/QxI4U3sxlrRYmA/JndtfRv9U/F/u3vkXKPPx1y9s=;
+        b=OiBvDJIm+kZcGAoK4Fn6fNGGfUa6x8gAFrYy+fUcoK7uwtPi4ua5Ko6gyE0oM4QuxK
+         u47pURzILryo+KMi1LrxiRi4j+vUXwvYXy6R3FL1ZMRT6VgQTcU/hcNzT7wJ0I/7vojc
+         1lLAD6/R/dqIdYPQ4U4QOD9kWOiy+XpfVChFrS45V5CydcSvod9WjF5qn8tZ8rxCmV7O
+         xjpKwdTLcpmnczWsSrRHBO9d36La6mNoE7iY0121QzUW+wPSfBIpWV7+IUjrojQV2t4E
+         PcEeh++8uH4mJxrP8oUQlM6MUL09+FBVn4g9VyOnN9qeuPIZV6zLSajkDb5uj68Uoo1O
+         kQWQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796054496; x=1796659296; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xgQpL2+rpEXCN4fEPVC5bVZMktcK6r7HiYC3nx1IXac=;
+        b=yf4oqJljem/s/qXDqS7M3KDivSe+mPdkusZtfqTXyAsFLcLOkmwHHjOr/heMnJlotO
+         f2Fqw0w+Iez6d6ih+T9eMbC54UL35CLo3teUBwQ+D8aHAusPjhJ9O0HJBnP0IHJh0slZ
+         dQO6BZ0KICzKGShsFmxVK9U/9+ypUcspyoP5pkJxhEBkH2EVl2g4d2J4HNETtPMrVROI
+         +/Za1Ii3MyFSFy35QyGczOtozxfvDt9BVkF7QvL6S/UsZb1ypnA1V3dVEimZOq6LYRos
+         wJfBIAmv850nn0qPI6k8g8w42ZsypwjPJPv4LSXSeQX34bximj1tJaP6RMIilDm8G7em
+         xazQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054496; x=1796659296;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xgQpL2+rpEXCN4fEPVC5bVZMktcK6r7HiYC3nx1IXac=;
+        b=j2xBJEJ/sh1F8g+UJwvhKNCK//OkI7tQN2UMmCV4V5vnbI/FjYCXWwlErooXhMgXbh
+         11P1bj3Tfdl9xorEhyX0DXrktiLz/HBoJq+64U0wR4kObloUzIW/S8odHBRcKFM+J8aa
+         2vsg0kF0D27GThj1cCR9ghrJAhpp8xjAqjMypDog9/wJYlsDZ6yt1RvcSCLAZ6x/emCw
+         yHJyyPlF1owbgdXV16esncRhECtSiN9y6uu29PieK4y0lxpAp+ZOyL1JHsNQyOHfIlnf
+         KcbcwODyx9v2Ue+KQnUPkgTsjvcmX8nkpc0f/oTfJU0wqAHzPqrwKvKH/RRCRfVwJGVC
+         XMCw==
+X-Gm-Message-State: APuU4Z9jgfDTCZCj3JoTQG9muoiWpT8i9M1p1+NLjj/u7HEy0yzzy6JT
+	p/2lCh0Utdr9UFa4HkPP4bR8/uFVXIp6SYigoaLJUvC+lUJzZoEc/Unz/7bJtJjEgK1+QMHRjG4
+	pk/PcRk8RxwQX/qYyn5NNO1byC2twqw==
+X-Gm-Gg: AZFdTZedWtb//GlEieH1l3QHxo+pqBrORPSrlsRvvuTHeXNsI7LWtkz9MUL4hzw3r3U
+	IdwzlUrN5Z6HJUGVqLaXHTj4qCOdbpdQ6kyS69Tsyk1TYg9aJrbcAEp+HS889e8QKG3Ira4yfFU
+	LiOo4tZtgyAbBBUugXT/GV7ogFXuaOTYoq42e7ZoeI+CeiVf+yYsdNjCetLha8RkqysN85y62cF
+	kZ7GKGl+pHfanLIghESUm62cW/8ODHrPw2J2UjElz3kOmbyFnjKn0qsF17s0bBJLDdKzPY5Kolw
+	Jb39J9syQp91qMF4AMEiaXYyO8Zj8WX5AMiXUKF81QgN8lIlUcJOA2Od5xqY0utzENDzpvq8K8z
+	vYJe9rFuIhWrPCB5vG/QncCpotU8o8kFyBg==
+X-Received: by 2002:a05:690e:450e:10b0:67c:744:f66e with SMTP id
+ 956f58d0204a3-67df44077acmr7868173d50.9.1796054493929; Mon, 30 Nov 2026
+ 08:01:33 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -128,73 +102,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
+References: <20261129134257.2722047-1-montrealtango@gmail.com> <179604633086.3146.5693012654455711524@kernel.org>
+In-Reply-To: <179604633086.3146.5693012654455711524@kernel.org>
+From: Vlad Banea <montrealtango@gmail.com>
+Date: Mon, 30 Nov 2026 11:01:21 -0500
+X-Gm-Features: Aa3M54rUloNA-rvZoyaZNIuLLq1RLDU4V1lfBd9gUf0Aw7FMUnu5LudFvhXqHc8
+Message-ID: <CAODTFJS7tA6YM-Kz1hnT-KJzUp5JGSgXZsApM2emATFPzE9WRw@mail.gmail.com>
+Subject: Re: [PATCH net v2] r8169: recheck the TX descriptor after a
+ vector-map interrupt
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, hkallweit1@gmail.com, javen_xu@realsil.com.cn, 
+	nic_swsd@realtek.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi David,
+> - [Medium] The fix may not close the TX stall it targets.
 
-Thanks for your patch.
+You're right that the read is not guaranteed by PCIe ordering alone, and
+I cheecked: with the burst test that shows the stall (19 TX timeouts
+in 31 bursts without the fix):
 
-On 2026-11-30 08:28:55 +0100, David Oberhollenzer wrote:
-> When the device is initialized via ravb_emac_init, called from
-> the ndo_open implementation, the ECMR register is initialized
-> with a configuration that has the promiscuous mode bit cleared.
-> 
-> While this may be desireable for the default case, this device
-> (re-)initialization is also performed e.g. when changing the MTU
-> on a running device. An interface that has been set into
-> promiscuous mode (e.g because it has previously been attached to a
-> bridge), now silently drops out of promiscuous mode, but with the
-> IFF_PROMISC flag still set (leaving the bridge to no longer forward
-> frames correctly).
-> 
-> Make sure we honor the state of the IFF_PROMISC flag from the netdev
-> when initializing the ECMR.
-> 
-> Signed-off-by: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-> ---
->  drivers/net/ethernet/renesas/ravb_main.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 641ad4054df4..d57230492e04 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -533,6 +533,7 @@ static void ravb_emac_init_gbeth(struct net_device *ndev)
->  
->  	/* EMAC Mode: PAUSE prohibition; Duplex; TX; RX; CRC Pass Through */
->  	ravb_write(ndev, ECMR_ZPF | ((priv->duplex > 0) ? ECMR_DM : 0) |
-> +			 (ndev->flags & IFF_PROMISC ? ECMR_PRM : 0) |
->  			 ECMR_TE | ECMR_RE | ECMR_RCPT |
->  			 ECMR_TXF | ECMR_RXF, ECMR);
->  
-> @@ -569,6 +570,7 @@ static void ravb_emac_init_rcar(struct net_device *ndev)
->  	/* EMAC Mode: PAUSE prohibition; Duplex; RX Checksum; TX; RX */
->  	ravb_write(ndev, ECMR_ZPF | ECMR_DM |
->  		   (ndev->features & NETIF_F_RXCSUM ? ECMR_RCSC : 0) |
-> +		   (ndev->flags & IFF_PROMISC ? ECMR_PRM : 0) |
->  		   ECMR_TE | ECMR_RE, ECMR);
+  register read (IMR_CLEAR, ISR_VEC_MAP_REG or ChipCmd): 0 in 217 bursts
+  udelay(5) instead of the read:                         1 in 155 bursts
 
-I wonder if it would make more sens to add a call to ravb_set_rx_mode() 
-in ravb_emac_init()?
+So the effect is probably timing, and the read has not failed in testing,
+but the numbers do not actually prove that it orders the write-back.
 
-It would align with how the promiscuous mode is preserved when resuming 
-from suspend. If it's added there the direct call to ravb_set_rx_mode() 
-could even be dropped from ravb_resume() as it already calls ravb_open() 
-which in turn call ravb_emac_init().
+A fallback that keeps NAPI polling while the descriptor looks owned does
+not work well: at line rate the second look finds a descriptor still in
+flight in most TX polls, so it would busy-poll under load.
 
-That way we have a single point for this and don't need to spread code 
-in the gbeth and rcar codepaths, something I'm slowly working to join 
-back into one.
+The robust fix is to stop relying on the write-back. The RTL8125 has a
+"TX no-close" mode (TxConfig bit 6) in which the chip reports completion
+through a hardware pointer register (HW_CLO_PTR0, 0x2802) and the driver
+never checks DescOwn. An experimental patch for the RTL8125B gave 0 TX
+timeouts in 93 bursts and passes my other tests. Since vector-map mode is
+only enabled on the RTL8125B by my RSS series, I would propose no-close
+for net-next together with it, and keep this patch as the minimal fix
+for net.
 
->  
->  	ravb_set_rate_rcar(ndev);
-> -- 
-> 2.51.0
-> 
+Javen, does the RTL8127A support the same mode in vector-map operation,
+and would Realtek prefer it there too? I have no RTL8127A to test.
 
--- 
-Kind Regards,
-Niklas Söderlund
+Vlad
