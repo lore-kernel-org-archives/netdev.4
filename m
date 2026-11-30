@@ -1,77 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997021;
-	b=bB7BmlQZ56nNUjxjQJ5X0t15bGpuJrrt5Z1uo+08QTZjtXr8DFL747Q9JJOjrtw8cPBq
-	 +dgx4JTXBRaZ5uwcIvNNxz9+VrZUa5lTaByECHFmFt95g3TRQCq2IeyUC9t5GuP2rtKot
-	 6NKA77cinZZCoO3NLK7dMDeVU0kyzboMmrmhzw4boArYF5F2ktjw7/Nx+FiJxgdBdKIpB
-	 0p8AE3+G6fm6by8VpjY9VOShJwPgyW4asBVLfqq27lsqQ1GOETGljyGhLTxg4fvZGSvJM
-	 U1/CyTb49NHM5RN3hLFFIrM4YVm7eQtoIsZwV26IInLAX05BG90YfJgKgNnggVaC86A==
+	t=1795997212;
+	b=zrCO66/Hlb0+upoDOqEqxKsjL5LKqUFgG5Rnp9ZZEjx8bUJKrZsX1VaDcN89OYtRdjBn
+	 it5RkpzSEOM5++ZPVPLhSR4WxgRVNBvNc/dGj1Sp4BW9oY3WKrVqHddxYckNCot9TIhNh
+	 vLaqDK3kJ9CZ3XUHx1m5uPYyKtsqIiUHH9EHBBbXPYYeo8Vgopmrl3pMckKbfgJY3OKgz
+	 1yVHMNtdTKoCd9aNjr5VT9tcMu2LV68/mEnhTTsj+9GpFaZLTszQam16Bg5Y+62orbdIS
+	 PxrthH44zkMBtcjNXLRXZmF3pLYWDILviRMLmXnqSROzoKSADDpDdpDtz1xaxUoL6vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997021;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=QtcPWYkpSXgzR9CRKA/QT3PnlL8HVtrJxc9Mg5Es/kU=;
-	b=20Dx7zL9VPMduFlKMSkSHrE/rvZ0Xf3a0qMkhj59OBiC3iMSI69dyaiCFLrMDiFCUkad
-	 nXujGYxeDw4o0QztSPPHeVzE2ruAYOZvuu95T4S13rGn0n+FgV1OpfqsBnlCzO+e+wvjs
-	 8nZEReKl4LIya1RB7jKymprTy90HckNVMblYtk++5ypNZjdtV7hq2UOLZEYtsaM6F318z
-	 I/liuQEugK7f4WM8LMWwHr8/SU39q4wDk5bMxLegu3EP/GGmRrNDVyL4c4YvUL1NnUeYQ
-	 CsErYfGufPCVnBTwkx64ZndqEdVorLhIayiSAQJpaJQBPz9UJ3TTjmL5DxRh3tuXdIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997212;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RTsk+AfDQMFYla+ab+BAmMqQmP4uypNP1vHpM/OkMhQ=;
+	b=woaiyWmHLh3IgBd8kqjdfoEBZEQg7hROiflVyeQSzPaWKCZXFT5q+trcWHirQfePIEAF
+	 +qqkpWPjC9sPknm+yzHcdgQ9JOGG5I5t2NrkZAVuGklK9kRyPZ1aqEqqhN7X8uQMXnaBB
+	 2k0ATpYQTBAbJeoN1O7nvvO0BlnosnmkjJ/XDFSJU7zv/bFn6csXSus/cdT/Sj4S4QJAR
+	 CGFk7D0d1HKlbyyyf1uzL6gq31LXib1G1qh0ByCGaRdNXMIK6rm2P5EFnVkBr+PQp5XE5
+	 XiV72Zkv34yFD2S2AGW6LPz3gDWOfJs/SsUkAE0z2oF5XwlX7KCLHr4V0DiVBxGIdtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jonasjelonek.de;
-	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b="0/Fc9+xK";
-	arc=none smtp.remote-ip=212.227.126.135
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rR7QLLp7;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7641F606A337
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:03:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7641F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D0B8606A325
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D0B8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=0/Fc9+xK
-DKIM2-Signature:  i=1; m=1; t=1795997018;
- mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
- rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
- d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:NhLo9daDAiMvyDFE7HeM7/qI3flY
-   zrrm/q/PD+Pr5MhHgUpZkyN5dODONANEOsXcAvWletEyVJSfS9JbUqFSodx87m3ZbLam1H9WPDa
-   DB5t7PndLW8s3Vjrya0p+ekt2oUO5MZ060dsWPazgT9bc62PWvcLhtM8W6McKUHMiRZxTr3CRMF
-   ikrfX8BMuXZnIJ9r3xIYg7YfYQbjme6Ce4+0whk5Eb111tbBMZNI8mVCd/nSpLexmzaIL7/ch9N
-   we6+eJA9kWTGqwOmItd2FBU5Dbj5XWD9HIwJligD+R+16UygZGlbPw8E6CctfON47x9xuMCOdGn
-   gSbP7LR8+Kyk8g==;
-Message-Instance:  m=1;
- h=sha256:
-   NFxQLM1IzfnHlnJaaUS07ZEXsgSj0zcZj+51oJV/6PQ=:
-   QtcPWYkpSXgzR9CRKA/QT3PnlL8HVtrJxc9Mg5Es/kU=,
-  sha512:
-   yV3qF3cZa7zTNeb0wnUFvQaMmtV7g0U9Rk2lROM02WOwLs1wEOs+uC2dAxqs8PHCCat0Z/UR60PKZ9lDnnDlQA==:
-   eBJ+ogASa52zAuLeL2YkW2sNxNl5D1oFNPem1pCpk5oLU0TeWJhvNZPXwd6Hwpc4WZgMx78GEOF3D/g+zfOZRg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1795996958; x=1796601758; i=jonas@jonasjelonek.de;
-	bh=QtcPWYkpSXgzR9CRKA/QT3PnlL8HVtrJxc9Mg5Es/kU=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=0/Fc9+xKRgmzdNulRWS6NlCtAdXVtCw5QkEL1c6oqSz6SRmClqVnjJyhc/DUB95H
-	 YlnrE77O1SK2WIl/ULU6V90h7L0EHnUIZi8CijJeAEgIxvjQGQz4WZOoYBINiY1PM
-	 zTBXDzZWkzE1lzJuFhUBLrStE3ktPMOVabmZ6HUiYs6pRu/uGVdfizYyba1fvweBj
-	 7C38G0/7ktytxTUt59aYgtLRWFKITIEGyAtDE9EsX6k04sD9vfzUULYxW8E/Iyyzq
-	 BegM0yTYLE/vi62bW4B0Djzmp338un8sOtnjYumbsnZUnZPfcjgww0VROG7SXPvSk
-	 9sEcvZImyv4JkV3uzg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1MeTkC-1y5m9q1hn2-00iEzs; Mon, 30
- Nov 2026 01:02:38 +0100
-Message-ID: <3247ac84-8cbc-4c86-8bd1-4bc663af9de6@jonasjelonek.de>
-Date: Mon, 30 Nov 2026 01:02:30 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rR7QLLp7
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8253bc5a613so6243576a34.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 16:06:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795997211; x=1796602011; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RTsk+AfDQMFYla+ab+BAmMqQmP4uypNP1vHpM/OkMhQ=;
+        b=rR7QLLp7upvJbojv8deTjV5gmXRxZKMDWT7sZMieK4vU2f3sf3Kjg06JqijRFs04kp
+         Z705HqXaKk2J8m/XZAok315D8PVB62N+pBapo0sWMmcO23mfHw3ztDfiFLS/XqDZeOJK
+         nZeIkrKePprTANOFuQtcLqu+phlm7S5ED0P0rTsYfjKbbkC4/n3EBFVDDsQ25fAUsPTp
+         48zv67Tu8RxXc1ALIboQUKWJVg3ZjwH+kcfT4l/Gt6aI9D4tyzGJ3KQwizIbyZX//qsf
+         6AxGCMwUgxiPO8Ru94DWPspumfBfDt9chFZ0mA24JnEaouNwwoc/skRvcC7PbAtt302x
+         Zmow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795997211; x=1796602011;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RTsk+AfDQMFYla+ab+BAmMqQmP4uypNP1vHpM/OkMhQ=;
+        b=O7MkS6fDO79OHUK8fPuid0XRrTP7dOLJ/u2EECY8zeob1rHJA9xK5W5qI/2VqryrtE
+         9qPoR7ZfpzotjN2GI8LZdu/erZqIp9sY3v6UzsK64jbhvWVeW4O3raz7gKSJELPzZUK9
+         pkdHzzvooMf83jgUIWvJ1sLWe3QVmsng6lFCtF5vHjmsQNf5lhJooMHD9X4zs6JV0+Bm
+         eRXrhccTiqwJ/1brc+rwIyjfHg++PGOdzKu+llgk0HQKxdl4PhbhUKJ1kx5Lsnx4ep/a
+         xzuX8k44GP6gXDV8z6izMfW/jkZnEAk7Jrb7ad86nYacgbHJYNJYM0NC3XQswh2OFTk7
+         fnmQ==
+X-Gm-Message-State: APuU4Z8ca8u8wQcILFVwW9vYNUzmfCvW/450qR+6lD9ZWdE3G/G3GiLk
+	4QZ8ElXjif5zMhCTEUUf2MWJ+0zQ8mET1n8TAIdsb0m4g1vJUU2b4Sxf6H7OUw==
+X-Gm-Gg: AZFdTZdNv32yf6Uz7w0eb3mWXDKzG8PWw/L4QQHOveI6pa6fTBaAV0OJ0fB3lMc/RcO
+	tUiToqlbao5yWGzVJ2fE5nVXbGWq4b7qT0TPF/FHtZZ9EG0D2cVRe/LRXh1qJL/LKi1lZ4tcjsc
+	3RHqpDypAD6nM1jyu7wN1GgtqGM6COqEbabNYCUhOzI8mtPTuDBZEKUz3dsWHqzWTB4btE9GtlJ
+	dRvMIq55E6+fHVt2gwPaLuVXu6FVap4HHRQFcxw0w1O5ipUZvNMuaZQYcvs95YZz2q63d8T8ysu
+	KeLZCZF28bbXxe6Vnk520AtJsjsOSKc2xHp9T4+uyDIGyCivy4QNdH4f81YYos/DlYcUwU3Qk7v
+	b70bHHHQtsEIhSOX7jlmpszIcDfe2amc/NaRbXu5oxSq5gkXnQIRID6OECFXwN0qY0gibpNTk3c
+	X4PE9Msuihx5GLlDFKv/BYQ7+nuWG61RpEQ20DlRVBbTlMjO1FxuhFrnSvrFXSkXrKZC6hU+HSc
+	++DvVn7WrY0ZakbMQ2dNy7Okb4CN7d2XAnz08/6VYLagfQq+MkwPgWmNUF1hO6AKnFhzDLEPKGS
+	xErHjmY94oT2bVU4/cRS/9UGR5mkKbMKI180ElKbzM0/RnaZRFkkARAqEbVgKmOxvawTPxI+Tl0
+	8fYKBnbhrHuEESOAYSPh7p2Iyccm5LUIjTJqPcX8xD4b8Lx1dBDfrkPoEcqgOad3qiMU=
+X-Received: by 2002:a05:6830:438d:b0:84e:4a6e:5ced with SMTP id 46e09a7af769-863159f0374mr34164720a34.19.1795997211363;
+        Sun, 29 Nov 2026 16:06:51 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639825528bsm6084751a34.1.2026.11.29.16.06.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 16:06:50 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Arthur Kiyanovski <akiyano@amazon.com>,
+	David Arinzon <darinzon@amazon.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH net] net: ena: reset the device before freeing admin queues on restore error
+Date: Mon, 30 Nov 2026 00:06:33 +0000
+Message-ID: <20261130000647.1158646-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,208 +100,40 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH net-next 0/2] Add Realtek XSGMII interface mode
-Content-Language: en-US
-To: "Christian Marangi (Ansuel)" <ansuelsmth@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261117084748.2387647-1-jonas@jonasjelonek.de>
- <df35e0d4-9f1f-4882-bc6b-257add4e9fb1@lunn.ch>
- <6fecc631-e493-4e05-aa3c-61a8b0d2d1cc@jonasjelonek.de>
- <CA+_ehUy2UYqELMFhh7Gf0JZ2uwVHFg4kGFbz03DosfgQC5buJA@mail.gmail.com>
-From: Jonas Jelonek <jonas@jonasjelonek.de>
-In-Reply-To: <CA+_ehUy2UYqELMFhh7Gf0JZ2uwVHFg4kGFbz03DosfgQC5buJA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V03:K1:kwnwQgc5jCKhRwgjVA2HhN9h1GPaNGZCav1usV1Fs1GocAVN9Qw
- saEwo7r4f7/npoUZVPKBJK6o6YjOw2MppAghxZ0Ba41sTSvXCzI+5c1JyCjzxC2RKiIbqeT
- BKRClpA1LwzuCMxhhTN1yJRXAZaevXX/vBtDSJcBJe8/cxZJGG7VPWpJ/QGe/x9bgZFkxyM
- HzE3m8uFYavKTn5hgYbDQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:x+YPdwzbt2E=;mQBqSkMqBCv+HwolZFBRvMbtSR7
- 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
- nfZjo5HCtWaI3i5TlcOUyUaM=
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The ena_restore_device() error path frees the admin queues before it
+resets the device, so the device can still write AENQ events, such as
+the keep-alive, into freed memory. Reset the device first, as
+ena_destroy_device() does.
 
-On 23.11.26 13:44, Christian Marangi (Ansuel) wrote:
-> Il giorno lun 23 nov 2026 alle ore 13:36 Jonas Jelonek
-> <jonas@jonasjelonek.de> ha scritto:
->> Hi Andrew,
->>
->> On 22.11.26 22:24, Andrew Lunn wrote:
->>> On Tue, Nov 17, 2026 at 08:47:46AM +0000, Jonas Jelonek wrote:
->>>> Hi,
->>>>
->>>> This RFC adds an explicit PHY interface mode for Realtek's proprietary
->>>> XSGMII transport. It carries eight 10/100/1000 Mbps ports over one
->>>> 10.3125 Gbaud SerDes lane. Each logical port remains limited to 1 Gbps;
->>>> the aggregate serial rate is not a per-port Ethernet speed.
->>> We should be careful with naming. We have already have QSGMII and
->>> PSGMII, for Quad and Pent. X is too vague. So we should somehow
->>> indicate 8, Oct.
->> In principal I agree, the naming doesn't really fit the others. I just used
->> Realtek's naming for now, they use XSGMII everywhere for this.
->>
->>> But...
->>>
->>>> Protocol identity and naming
->>>> ----------------------------
->>>>
->>>> XSGMII is the name Realtek uses for this interface. Calling it simply
->>>> "octal SGMII" would describe its capacity without identifying its
->>>> protocol. Existing modes such as QSGMII and PSGMII already distinguish
->>>> multiplexed MAC-PHY transports; the PSGMII introduction is an example of
->>>> adding the generic mode definitions separately from a driver user [1].
->>>>
->>>> Cisco USGMII is a relevant comparison, but equivalent port capacity does
->>>> not establish interoperability. Cisco defines Q-USGMII for four ports
->>>> over 5.0 Gb/s and O-USGMII for eight ports over 10.0 Gb/s, using 8b/10b
->>>> coding and a packet-control header [2]. Linux already represents the
->>>> quad variant as "qusgmii", with its own control-word decoding [3].
->>>>
->>>> Realtek documents XSGMII and O-USGMII as separate RTL8218E interfaces:
->>>> XSGMII runs at 10.3125 Gb/s and O-USGMII at 10.0 Gb/s, with different
->>>> hardware strap selections [4]. The SDK also distinguishes them in
->>>> phy_8218e_macIntfSerdesMode_get() and applies separate initialization
->>>> tables. Realtek's O-USGMII is therefore the candidate for comparison
->>>> with Cisco's octal USGMII; it is not evidence that XSGMII can be renamed
->>>> to USGMII. Compatibility of those O-USGMII implementations would need
->>>> separate confirmation.
->>>>
->>>> This proposal retains the vendor's XSGMII name rather than assigning an
->>>> existing protocol name to a distinct hardware configuration. It does
->>>> not assume a particular XSGMII line encoding merely from the line rate.
->>> https://deepwiki.com/lotusmomo/airoha_sdk/3.1-sgmiixsgmii-drivers-and-apis
->>>
->>> Airoha also seems to have an XSGMII. Is it the same, or different?
->> Looking at the referenced code it seems to me that this is rather used
->> like 'xSGMII' - an umbrella term for SGMII, HSGMII and USXGMII in the
->> SDK code. Probably the deepwiki side summarized that incorrectly.
->>
->> Overall I found no other usage or naming of a real XSGMII mode apart
->> from Realtek switch SoCs and PHYs. Those PHYs (mostly RTL8218D
->> and RTL8218E) apparently are exclusively used with Realtek switches.
->> The RTL8218E might be used elsewhere too but in contrast, it explicitly
->> also support O-USGMII as a separate interface next to XSGMII.
->>
->>> Adding Christian.
->>>
->>> I hope we are not going to have vendors introducing there own
->>> variants, and we need
->>>
->>> PHY_INTERFACE_MODE_REALTEK_OSGMII & PHY_INTERFACE_MODE_AIROHA_OSGMII,
->>> etc.
->> Doing some more research on this, as already mentioned in the patch,
->> there is O-USGMII: described by Cisco, being compatible to SGMII and
->> QSGMII, using 8b/10b coding, 10Gbaud rate. Though, this should be
->> totally separate from the proposed mode because it uses 10Gbaud
->> instead of 10.3125Gbaud like XSGMII does.
->>
->> Apart from that I occasionally saw some vague information about an
->> extension to USXGMII, allowing 8 ports and reusing the USXGMII spec
->> control word and format.
->>
->> There is no detailed documentation about XSGMII, so assuming it uses
->> any standardized frame format would be risky and very likely doesn't
->> apply. The naming of the mode - given it'll be accepted somehow -
->> should reflect that and not conflict with variants like 10G-QXGMII.
->>
-> Hi Jonas and Andrew,
->
-> yes I agree with Jonas here... It seems to me any vendor after the 2.5g
-> ""apocalypse"" (2500base-x vs HSGMII) just decided to use random
-> naming as xSGMII with anything that transports 10g traffic.
+Fixes: d7703ddbd7c9 ("net: ena: fix rare bug when failed restart/resume is followed by driver removal")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+I used an LLM to help write this patch and its changelog.
 
-I think Realtek used X because of 10G, while Airoha seems to use that
-x just as placeholder.
+Compile-tested only: QEMU has no ENA device, and KASAN cannot see
+writes made by the device.
 
-> Also from what I can see in the datasheet, they don't really declare
-> a specific standard they follow aside from saying that the xSGMII port
-> can be paired with USXGMII and 10g base-t (following the fiber spec)
->
-> Honestly speaking from what I notice, xSGMII is more the 10.3125 fiber
-> spec than the ethernet one...
->
-> When configuring the the PCS with all the register, clocks and rate
-> they all gets set to 10.3125.
+ drivers/net/ethernet/amazon/ena/ena_netdev.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-So it seems like this is no explicit support for 8 ports carried over
-a 10G lane on the Airoha side.
+diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+index 560b20a5861c..5ef9c0967bb4 100644
+--- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
++++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+@@ -3370,8 +3370,8 @@ int ena_restore_device(struct ena_adapter *adapter)
+ err_device_destroy:
+ 	ena_com_abort_admin_commands(ena_dev);
+ 	ena_com_wait_for_abort_completion(ena_dev);
+-	ena_com_admin_destroy(ena_dev);
+ 	ena_com_dev_reset(ena_dev, ENA_REGS_RESET_DRIVER_INVALID_STATE);
++	ena_com_admin_destroy(ena_dev);
+ 	ena_phc_destroy(adapter);
+ 	ena_com_mmio_reg_read_request_destroy(ena_dev);
+ err:
 
-What might be the preferred way forward here regarding naming?
-I'd be fine with OSGMII instead of XSGMII if this doesn't expect
-any claims about the real wire protocol being the same as what is
-"standardized" in USGMII and USXGMII. But as said, at least I have
-no information about that.
-
-Best,
-Jonas
-
+base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
+-- 
+2.56.1
 
