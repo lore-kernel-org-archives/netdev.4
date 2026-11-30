@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796022265;
-	b=0VOpfXR6UlVqxMQ+ILjg19ERB65kihxBcGb+XwEbTmgOt2lKuWzQ4iCbqxAR6uro7VFX
-	 VE7MgGw+jr1dud51aDVQsElHvFP+dc9pTTSPgxpMHR6Gk+VyKUaPH/IQNpvtFllQMfNgE
-	 f3qQy2LhhGea1nbm/HVTvFHb+m7Fro7l6UtuvbJnOWEHmaXCwLKtO4/uvfSLRwp/CpnBo
-	 UBO8Wyw4O8cQ2vQJjAxc+SvyJz1yiEJ9kecB12dRpt72unD/aTa1KBcX1hUh8Gpc6JbW0
-	 O+7+JumM27xo6gwZYgTQhNte9ebI4rbDB8rN4Q91+dzhH1R+x48mzZUt/1Szm6wWYkA==
+	t=1796022288;
+	b=tM1NB8TwyAfl29MKMGbQpmcFKZXCJceApDr10ZwWbS3d6nTaGH2KJMxkZTRST3WZWQjs
+	 uJhxkHmoZRTt8fFRcbkoEvNl5orZrPEkgLZjApRfQuuBJkGhFiX9dbJ1nPGz4wAM7ED0k
+	 5mORZvfkrYIVv19WfYB6Cvznp0Z55XzQk2Gtjb5eaYLX979tanA6E4ICQjSvFWB3y6P0Y
+	 nga/ougOzZ9lfCvBEmwL9Z6V8AgtTtDzDmMW0yNbABdZ8izlBsaLHKoDkdjlnWkJklDDg
+	 l5ekhG9uyU5X52Ykf+rlWPHnJENbtf53tiEupFJ5xIjR9nnwp7AG3N854JYcZOTDI8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022265;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MO6n9xGcHev5jZwlV/pdIHefZTFQMXyslQqbLRe0rf8=;
-	b=hdQds0+WrX5AZW3KYHLEgyPwkUknR87bUWlW0Wlz5uO+GY/h7GzmPU30tMROj9QQMkfG
-	 V7G4oUrJgMgxkC+iakgXKKb81JitdJebJ2o4bVnTxJOtSnxxF+AIDBLPIbCiZh0nk2oPW
-	 lhRd5B3OyhR1xv6qY52pxPECvd+q43xCkeXwuK13MgVeB4hvHBBH2Q/toHNFBkxsHhgY1
-	 LHyCvPG+aSXkmT470iaj7AfFXluTALsFB6OGt4jnwsFF8MKPpXrjG/mDTt6LGN6lB+a2s
-	 gIh8VaSzEK5eKyJcU74/j4h8TaNCz6Bb1Ky9tfh6zTqoFjHNl+zrJJeK07T9O4eBs/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022288;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	b=cAFkNljzKdYtMrfwvagcYPANfS9KOoD1wXP1Osb3An98D5PkvrdKQ+CkFjWbh3zDyXUf
+	 i2Z8xItYd48UVtyRaTxe/lwglAVVfi7rA5fcjFiYtYWGopus35XIISdi9XhmM2kBd6wA7
+	 CxmcVtbjHCZ+M6d8K/EV8nyS+9nnKF4/bEkWToHEQ+cCtfHlBozcWRi31XD3qANKEbBIZ
+	 6KgmV+i4EPRcX8c/mVVGitOg2aZqeTnpEde9HRqGjtJ1H7sAzQNLAkBF2AKcFR3l3Pp1N
+	 5uqlqf2Fvw6UpE4mMyi9Qk0nsJtuNLsLEkvXn7bS/j5ZHRo32ZphDhj+GTsDmrS4pbw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JqIvNGCT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.15
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011015.outbound.protection.outlook.com [52.101.70.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lYHtH/Yb";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0010B606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 07:04:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0010B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF27606A31C;
+	Mon, 30 Nov 2026 07:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JqIvNGCT
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pYewqh1gAoIe5cmZ73yLbec8rMuNhViv1FNgJG1tOly/6zBETR4157/QtzeIofEdkx+VtjoVhmsjjZIFmJZCCXZa3gn+jeLa7/EGOk5Jwa2LQ4gNYG0hkObZeQFofAXelAzVTN+HdwxHvxi0sX+2YxQBHgIOmuAuTJuCVZLwsHgWIWyeg7YIfvu94A3sEh7AEGn1+2jUTwiR2GDdLSFRmU2gkNaCZO9QPygdl1xvu8MWjMUEz59fl5rGM7gYrAWtbcQRbMKbjdii9EwGRxz3hWbyp/xaeTNXaPlBPTOojpiS9XrkU1lV/v9JthW6BsKyGn+rp/aBsSuT8C0TT+nPIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MO6n9xGcHev5jZwlV/pdIHefZTFQMXyslQqbLRe0rf8=;
- b=dpD0su3g12XG6PQrsWYhi85u5oELNQl0QrMBiwNscoYzcIyTRx7oa3hrtoo7k2Ytb8naGEstPtrCnXAoOlIGz0U6uCRZDWgYPFPl9Wkg5RY3JARLBk3o7/75bbhaNB065bMwCFGV3mfzKl1hXKZGHBuZcc+OApzVDkdGhCt40RFr4uCBi8I/IX3KKFeSroLu7UigV+sBdP7EFiznLSpRxkc21RaENDZE6PutYXYWzE2SDuHYPFuS/Q6x0nAjA17ZZJjVMw2sUE/s4LUI2pfa4ScDcCQCFnn6l/05RCOOHcUasHMhYf6djVgp2XLZ3NDjgLm44MGCkZA2sN50lUdEng==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MO6n9xGcHev5jZwlV/pdIHefZTFQMXyslQqbLRe0rf8=;
- b=JqIvNGCT9z/qayLcMh+1+UKosty8+8/ucfnQDzskQJKWO8Ia55xQIH40mPGxmLsqd0K1kL74hyqAGhkCA4MTLHp605BZ+mzkjRTF6FJxMrUETyAhc0FELHi0LhrHwNR9jcqrELHC0sfcpQRGTApndcpI1hXcdXJxgKZq1fHFKo93+Q/PyBm1HbPAvmg6B0SpZVQIAw9qU6mAOxhF6HKbOFO5HDbmaKYBm7aObFN89QIPf1ilW9QRJyX4Qmgnp7SdEHQJOnDvu91v5hKqNRsD4XW/TP0dZrFHMLRv6jcT/F6uCOoQlLLSl6PlKAa+55DFG/Pq3cJYwphUyFM/o9KyqQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by AMZPR04MB664940.eurprd04.prod.outlook.com (2603:10a6:20b:7ca::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 07:04:22 +0000
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 07:04:22 +0000
-From: wei.fang@oss.nxp.com
-To: xiaoning.wang@nxp.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Cc: wei.fang@nxp.com,
-	imx@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: [PATCH net-next] net: dsa: tag_netc: improve log printing in netc_rcv()
-Date: Mon, 30 Nov 2026 15:09:19 +0800
-Message-Id: <20261130070919.2250959-1-wei.fang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI3PR01CA0013.apcprd01.prod.exchangelabs.com
- (2603:1096:4:296::12) To VE1PR04MB7216.eurprd04.prod.outlook.com
- (2603:10a6:800:1b0::22)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYHtH/Yb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796022288;
+	b=1wzNXgO/2/jCOtMwRyZe1+sXwun4IdIZjKxKv9xF8WuGSEFEZqhq6GQvGC9a2SXUU1Mj
+	 DjaW6OzMl2ze4YomZrqUHdo+eT1aF9pi705b1IVomVWtdcFk1JNX58HNZ0Rkk+TcUBMSH
+	 Kp1Whiu4ZKcM9ya6VBXX3U3LlStuewy8JzBk9Xi8wXrk2u2tKxLGbqJnKmhZ+F5eX37/b
+	 89QRcc1/pb5gN2FiP7oCfyYIgcVgYKQsiEryzUwNZi5cga/g2GYRA3cvF+j4qcUwmqetB
+	 2RvmdYRyfZ2PYCnrHPeiMyJd17wtBDnRoiIIAc69aWt1y7CK/KnsCbnzarkVMcaXJFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796022288;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	b=papIOjJsu9YQFh+2yZ754aazud1zoyj0ZLmKg2DqtVvJ1qSLjbblNi3j6wjPJvweG5St
+	 zuTXP/gT4ll6HRCK2OpBxkT/3d+BXqSfxJj4rxQigl8AgODwN8R6hryj9panOXhAVwpQ9
+	 9cK5JUEjOWE8TNfLqmj6wsYvlZG91yAuyjpOZVGnkXDmLI+mEy3txixKcGPJEwne+tcC/
+	 0GVBeYZI4+M/3LWpqfyJz9GdiYBj/SZypGRymAxCWqRwPV3l8sCvg/T8sQ1beLQI3HLcL
+	 IcKLQ52qIP61HEUsq9e9C/DLCEOkjA1vlq1JVTlkEQkD+vJoNqDH4lDqb0YM7pO/Vsw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C1411F00896;
+	Mon, 30 Nov 2026 07:04:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796022287;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lYHtH/YbzKfMowgHohcU+2d1Js6h3z6hHEPQCxVBzsNt40Hb21GfpCA78yBkGy59u
+	 cYw8vrF39tUZ2Dxk5ePXVDPLkSgOc1COwECEskyCxIl+weN8kd+tPDqxBpqLth6Zrl
+	 PLPK3Jed+cOAr1FUQf693KoJUssda4+/9K3KYslsBNfWj1XqoBHGnfWLBJRDW1ylq4
+	 bvgkKPFSBCTt7E1DQHVUPy+2HakA/nsnjFyGQ/t/97dvLiDeZ8+xXojP9nK57uJcHV
+	 at9/rVPxvx9F32MLqREtY1fQj6BIzQ+m1snwaIo7K6eu1X9OXVjl9VlhqWt3tqvNfg
+	 HTMGjBLcnJu3Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BA6094E736;
+	Mon, 30 Nov 2026 07:04:44 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Mon, 30 Nov 2026 07:04:35 +0000
+Subject: [PATCH net v9 1/5] net: phy: move irq_suspended and irq_rerun out
+ of the bitfield
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,89 +83,139 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|AMZPR04MB664940:EE_
-X-MS-Office365-Filtering-Correlation-Id: 26dcbdbf-fac4-4219-6259-08df4eb028d1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|23010399003|366016|11063799006|18002099003|3023799007|56012099006|10067099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261022113327099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	lgJ8dPakVPYCRVpMRoiQOZx8i1ecVxdcH8xeotMJYAySGe9LS2Ps1fDadL4kb2HieySL0iJqfx9Lo/iTIMmfCctniEaBBDqq8AuWC1WooN932YmWKe/ayLiEIZQhLCwGzmDwZCm5W6+dSwNMkJQs7IRpmGSnBtS85TPAJhHLMEtAMFLHvf3og1L30xVTusUGRz5kdxA7685r7VAX/wRa2gzv2wXm8pEP4D7PfZbtJil0491xvrRLvUwis9ph+UYfrlCmrfdRPeDHXp7r3oiPtfN2ttF8h437gNwkOiVW//fk1H4waHWQ0hknjS0ac8Xa0oL16JY29AxEkaHFRaKNYpMbeeo/2ngCRq6iWbrinomIb2LV9Nqu1oNSz51j6rxc4Rm42V39BK23mUdaRMtT0eNII5H+MGHI8JXFEOguO2mxdkQZQbYjMwkayrZZOFsFq2+/dogDhStSFri/IkJAaXnzlTDTDAmapBoF40d/ZpmTKfiQpZ21+iXqGiIPhSvdYtezt6tW0WIf6RklgHq4hfpSAwIXltZYBcCjVD/0Et6XFN0OP+oQfzHAngoBC9kEuhsGKNoPLanL04RHSw5NdySvzSf2W0F6eqX07yF/JtwPDdMi35bJYCqyeLaGqV6Mz/nsTuVKf6WIjzWtsdfn93SPIuJDq1GEk1CegJJ3SPs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:VE1PR04MB7216.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(23010399003)(366016)(11063799006)(18002099003)(3023799007)(56012099006)(10067099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022113327099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?4Yhh+MR5CTLK12NDo81Vk1x2cBHhoKkvlbB4hL8Kdxh6TRORc7jrF2EE3WJN?=
- =?us-ascii?Q?P1EpRKDjr/4m76Jz2ihcLODsQoM6CmglPaciQju9myKczZoYDBfDVeu9UXuo?=
- =?us-ascii?Q?wBTgjZPugjJbyuikcG69nK6lSvKa6lLuoes+FooGl+jP1qjGeMMf/oEeaDb1?=
- =?us-ascii?Q?9WyCN5U02UCi60wgsyafPgc6b0eACz6VlnhuJEpe3tJiwvHFLui6aCB8jwaK?=
- =?us-ascii?Q?j/TvXg6S6MiWx0WkEdCK7LJWAD+VKJHEmajXvqAsXFP3djZJgnRY/vR49xBJ?=
- =?us-ascii?Q?ukAqobbBlxvGrLLcm8nykPBnYdPWnBT43QqZUzxmcwNFjEq/Z+TSxCyfZVnD?=
- =?us-ascii?Q?G2zWKvVLPmTO6M3oX9AyP8/I5mFxoMJKJiL4to2smLKm6rC5ICU35KvxTfHU?=
- =?us-ascii?Q?79GWSx/RBsGna2+3Yg1zUPDG/QPQnbxt2fSI6h9l/LWy0DHac64rXyv//cEA?=
- =?us-ascii?Q?dzrH//fVm6m9QL8EYu+XE4yDRqmP9eAsjNDeBeR6m7mTAMomFZobgrZMi+IL?=
- =?us-ascii?Q?cNEGykU1Cdeluih5F47QpP3cTpJNX1wO8QxGVE+HRu7+mreF9Xzv/AAtZuaP?=
- =?us-ascii?Q?PpnOPvV+cxFx+uDn1Yly08Mz1UbY9DKrO7X4c83N3ogmgkC4TJdKiW82Wsph?=
- =?us-ascii?Q?mkAAIytPz59pTzvgEg7ZBld33qee3m8/hgfUvu3OacVl99wnsIxHnpO0Lsyf?=
- =?us-ascii?Q?HuyvR4DINcp9ZH/56SilvLqEf0S60YJwngLcnf116eVWw9+qjp1yXHA3tqqL?=
- =?us-ascii?Q?q5zsTb9AnNHP4O6Sw7kR72lhgjWigUjHYZxh3VHQo/AgFlaqE37/tjjYJC5M?=
- =?us-ascii?Q?AAVSPBpD2EpyVt5WtfDFEMneAN6MzDSJasBDomsprv1yFAu3Q4grfw3OovFX?=
- =?us-ascii?Q?Ei3fZsBv/IfPwKd+JyGioN8AUCTVDlI+SKfLFveNrzTZPCnYawbwvAdaBFab?=
- =?us-ascii?Q?nVyUCDI4/QBeKFfM5vOG9+mVUmJheLpadQEgxcxDse3U3KvWmdYE8kAlf9Bh?=
- =?us-ascii?Q?pG9baH5C6V461NBT4w+UeB7YiuoGxnZPSxmgzawBWFIu8CgcaorvqdYBVuXi?=
- =?us-ascii?Q?4Daud1LERO/P/CVenp3onVy1LqfwDPbKdbsytjbCvmYKrvSGJpHIbTba1F/c?=
- =?us-ascii?Q?EQAI3pFGq7d56bJlOyC6ek8qoXBChtIurtHezIBUQQ+4pPYviiEwHQvIekDU?=
- =?us-ascii?Q?lvNG8dgVFLIHDttDzsErekmB7IwZpmHked9OZZkoaqCK+VeE/xe6m9AK/XWn?=
- =?us-ascii?Q?Y2CQfcfduzjff+ScwAKze1a9D/0w9NvKq7rHisJnAfBME9m34rObGngmOEwP?=
- =?us-ascii?Q?REWyHTwUjZAL9U0stEHkjyLvrHI4V3LFBXL2czQZIe2E53gwDJo7LoMgdURs?=
- =?us-ascii?Q?96g7dsKpoH8XE4lXc05VhRSf4sxeghsdVqYvGCXYflu5omOxgac9TDwWOiUi?=
- =?us-ascii?Q?W3mO57oDuSZq6dlNdJEzCAjiDDWQpdWKwKMSXm9/kuPJc4PMh1dujJ7XQKMV?=
- =?us-ascii?Q?HWMMISaMNGPhOLMPAOb4mwzqJHOdSvYm5/OIi1IWGakfBE/DtIAKBY9rRox3?=
- =?us-ascii?Q?A5iB/sJyL1ibtjgLCZb61XpGMStIGtsbCpuO0L58dM6HjXj7nrm4j/fkY/M4?=
- =?us-ascii?Q?oJ6y1zD++Y7IhI7VPlTmhxJiGUro4cnb1bdiawit+yxWJn5LsCTc2tUbkKlW?=
- =?us-ascii?Q?OknvL6YS+os+lorrVWSqm3/XMh4kOMLd3nEJbrQTU+oEjtJ4XjA9g7upeiF3?=
- =?us-ascii?Q?8KZuzWNxB31vSMeJBRUBHVh6Ep4yKHzJUxFgGOpouW9px7iSFaIf?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 26dcbdbf-fac4-4219-6259-08df4eb028d1
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:04:22.2920
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YdqC+6AcFqytdhapKlw6ELBuH2ORkrskGsWt+Df43v4CvRTHW32AYeGeE8qtnCamHXkd7R34T/jU7kGJbeJOofuJjf8ay9kxzXlOvIdK1oXF/Cq+mAMb2XkfgqwrhO9U
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMZPR04MB664940
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-b4-phylib-mac-pm-irq-v3-v9-1-7b9c3c9ac9f7@iav.lv>
+References: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
+In-Reply-To: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Lukas Wunner <lukas@wunner.de>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ Wei Fang <wei.fang@nxp.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Paul Barker <paul@pbarker.dev>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Doug Berger <opendmb@gmail.com>, 
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3402; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=1XHRI0Nw53btbb+MtVePkDjlCIGcBTaEMAyG/nk44DY=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8Cpz3rmZ/qRa0Sv15OD3+17fVPeU/9i77aOl7JPcrw
+ +vOPW+ndpSyMIhxMciKKbJMOKRxK2PJ1b/+HuYPYOawMoEMYeDiFICJnBJiZJgsk+b8V8vrT4R6
+ tJJSoXljAZfHX5+H3cuPrFU/c8bh5XuGf+pTmR4eK2d4v+uA2wPpRZwSOvZemwStZKtv/DbSbw1
+ N5gYA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-From: Wei Fang <wei.fang@nxp.com>
+From: Igor Velkov <iav@iav.lv>
 
-When ENETC VFs are enabled, VFs send some broadcast frames, which are
-forwarded back to the CPU via the NETC switch. However, the VEPA switch
-are not currently supported, so these broadcast frames are dropped and
-a related log is printed. Continuously printing the log is pointless and
-can be annoying to users, so the log is changed to output only once.
+irq_suspended and irq_rerun share a word with link, autoneg_complete
+and interrupts. phy_interrupt() sets irq_rerun from the IRQ thread
+without phydev->lock, while the state machine writes link and
+autoneg_complete under it and phy_request_interrupt()/
+phy_free_interrupt() write interrupts, so one read-modify-write can
+undo another. A lost irq_rerun leaves the PHY interrupt disabled after
+resume, as phy_interrupt() has already disabled the line.
 
-Signed-off-by: Wei Fang <wei.fang@nxp.com>
+The last patch of this series sets irq_suspended for PHYs whose MAC
+driver manages PHY PM; with stmmac that happens before the MAC stops
+the PHY, which widens the window.
+
+Taking phydev->lock in phy_interrupt() alone does not close it:
+phy_suspend() stores suspended in the same word and cannot hold the
+lock across phy_may_wakeup(), which may take it, and phy_init_hw() and
+mdio_bus_phy_suspend() write the word unlocked too. Locking every
+writer, MAC drivers included, is a wide audit, and one missed now or
+added later reopens the race.
+
+Make both flags bools.
+
+Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
+Tested-by: Haoning Cheng <Haoning.CHENG@cn.bosch.com>
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- net/dsa/tag_netc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/phy/phy.c        | 2 +-
+ drivers/net/phy/phy_device.c | 6 +++---
+ include/linux/phy.h          | 7 +++++--
+ 3 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/net/dsa/tag_netc.c b/net/dsa/tag_netc.c
-index c1c0ffee75c1..9e637d0710b3 100644
---- a/net/dsa/tag_netc.c
-+++ b/net/dsa/tag_netc.c
-@@ -282,8 +282,8 @@ static struct sk_buff *netc_rcv(struct sk_buff *skb,
- 	sw_id = FIELD_GET(NETC_TAG_SWITCH, tag_cmn->switch_port);
- 	/* ENETC VEPA switch ID (0) is not supported yet */
- 	if (!sw_id) {
--		dev_warn_ratelimited(&ndev->dev,
--				     "VEPA switch ID is not supported yet\n");
-+		dev_info_once(&ndev->dev,
-+			      "VEPA switch ID is not supported yet\n");
- 		goto err_free_skb;
+diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+index fce9bc7be330..9af303d60bd6 100644
+--- a/drivers/net/phy/phy.c
++++ b/drivers/net/phy/phy.c
+@@ -1430,7 +1430,7 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
+ 				pm_wakeup_dev_event(parent, 0, true);
+ 		}
+ 
+-		phydev->irq_rerun = 1;
++		phydev->irq_rerun = true;
+ 		disable_irq_nosync(irq);
+ 		return IRQ_HANDLED;
+ 	}
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index b39e945cebd7..1791d578f4dd 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -344,7 +344,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
+ 	 * has resumed. Wait for concurrent interrupt handler to complete.
+ 	 */
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 1;
++		phydev->irq_suspended = true;
+ 		synchronize_irq(phydev->irq);
  	}
  
+@@ -394,14 +394,14 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+ 		return ret;
+ no_resume:
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 0;
++		phydev->irq_suspended = false;
+ 		synchronize_irq(phydev->irq);
+ 
+ 		/* Rerun interrupts which were postponed by phy_interrupt()
+ 		 * because they occurred during the system sleep transition.
+ 		 */
+ 		if (phydev->irq_rerun) {
+-			phydev->irq_rerun = 0;
++			phydev->irq_rerun = false;
+ 			enable_irq(phydev->irq);
+ 			irq_wake_thread(phydev->irq, phydev);
+ 		}
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index 21afc2082b17..23539e90c987 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -726,8 +726,11 @@ struct phy_device {
+ 
+ 	/* Interrupts are enabled */
+ 	unsigned interrupts:1;
+-	unsigned irq_suspended:1;
+-	unsigned irq_rerun:1;
++	/* Not bitfields: a bitfield store rewrites the whole word and can undo
++	 * a concurrent store to another of its bits
++	 */
++	bool irq_suspended;
++	bool irq_rerun;
+ 
+ 	unsigned default_timestamp:1;
+ 
+
 -- 
-2.34.1
+2.43.0
+
 
