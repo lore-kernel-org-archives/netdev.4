@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040308;
-	b=WfX1Ln10cOMRaf65LFZqukpX8TBwcPkPJBQe119lZ9yR0hjcIN4J/TuepLWghgz8HWcA
-	 dSv1NdviNPQKOVue4TDJ94kjNjXL/1bOjfyQ1Bj2XF95OTlzb0gHi6dbTQj0GqA90QSvP
-	 A/qEO09/z6GVSciDn2sePB02JdDiUhOKglfEoTYmcfX5OPfDAVRYBLaGk6AVTXtnD5jeh
-	 9vw09jRe2qqn/avKpMdKTInB0zH0LK5oNMIBhiVNRfNNUOtVOZ+HSB2SJIbmxCfQzcLdO
-	 rYX00RGL/uiGDyZlp9/Nn7RgaeJs0jrPLvlBvHVoTDFQH913AR2Wt0vbRV3zZg6aQJw==
+	t=1796040327;
+	b=kTVwBDqe3bDqd5uNViTCBEleL5DprqVplDrs9NGM/Zu8jGu0kvIIWgOyloP7+TogmqbJ
+	 Awb3RwBNGs12PFhzDsbIjnWfnbMzEk0b1UczRn7WEGhxTFY2KUurZ0UUEDx6Ihrr2oYGY
+	 CKzLDALQMXc69wET1X0oHMpb7SoZLT6aBBynsRX7kd9jWW5t8VWDD8KYpqsGJsFSqTMbr
+	 /uy6P8pfVOIzEpchwA+XuQmZjdvC8za5Iu7YPSulUfedRgcrMZuWjzv1VYG4HI25rgLAw
+	 dRphVfBzknqElFfBhGykKve1C3M0V5sTF4W6K2pI8BCAcezFj+GDOFxvJxwPa1hmxyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040308;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=PGuvYYuL+37BOVT47QH7Zu/42NoVrChaoZJs5fuY1vE=;
-	b=JYdu9vhKkdgpZj/BHSjtPc+0DxAGAQc7NjKYdoQA08jaJrTymre+DOfIz8dzqaWp0zGi
-	 gcbGZI9dHo2yMavtURH/C8Ys5FBjOV7MT0sp9VAFSNb3Hmwht2oq/bX6KXjrdNoCdmH3v
-	 rriLv93a2jHLb+X6zzgxCKfi/4+UnU/oyg9D96EiocfojHSZe8fXaAupXBLdFcQ7HAqhq
-	 237Xy97fc7EhDOlJKfiV2JyMYiKFyPhlrF9LhCEMB2lr7vYqRx6YDZ6NCQfXVPPNOFS3b
-	 gPtO6oCZIlqYQjwPVXSCE0vwqV/XjeDYx6sX61XSKa2KGF6Y9OtUee9+x4d+G+eN8qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040327;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=c5svYkAkd7HI/Rh0OBo5cThcLnMpnVO133cKbBF6Yso=;
+	b=JzaF9Iu9l73eHR+J1SlIPW73WA1v6INJV45pDUhUgSEOcJizJ8P7/hX3G2GUNNs8uFmy
+	 JwOO17sb3GWHZ2AVL8lwK1dPyFHU3SDstEzmQ/jAS8aV78v2YYtaieEMn/fruzyCDCSNS
+	 PUQ9Lh7YQqdorWBrCXMqR/ZSEV6X1pje7JP0T1rfAaLKU1Ra0U005K9KXGw5pA9n6eopQ
+	 /mhgnyTz92j+uUoNWDQKkBYobnrVLM1eg4U6nUTMDQvarB035PuD8vk7JtHAG/NAN/4wo
+	 AZK7uQC3VTLX5K0mRM3zQtt9aphCyXr3PrkDwj4XdD2jlSB30YO+M93kTYnunTfMjcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=GOTOqYnt;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mLgogSbh;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694A8606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 694A8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51171606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51171606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=GOTOqYnt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796040308; x=1827576308;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=hekcY+dZ7nsk6YswTOxqnQLjxfLjYPW50sPN6GWZGhs=;
-  b=GOTOqYntruXRnBSFbRB831CT68jyajPDwtaTGIm80LX+U7r3lOP2R3nT
-   6aHSE7fag+3etfMiDKuCOmcTCgsm56Eh7MHV5CJgTFgwkUmnk6pLNM2ql
-   PHI3KA25NkX/ffKpGzTXE6dyR1dXabkrTZbcpz42iKr1MPAtHvGJeJq7/
-   /6JtNE3Up22CADLcy/yYgRG9rThrzpL0eIbSCEqY2psmvbEdXzwof4yj0
-   YMYETTcxy2uFUwVqupLfD6BRCA1REqbQxO7Dapnxh0DNwoJMfmSoqlM8q
-   oCnmKjzqUmTCzhR1imB0oXmhLMGtoFMNgmRs5lQYxfcjhDkIUnc8iM3dP
-   A==;
-X-CSE-ConnectionGUID: yn+XeoUqTaCAAyxwmdk/TQ==
-X-CSE-MsgGUID: yHU640m6RX2wrQKg3grZrg==
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="298629099"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:05:06 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 30 Nov 2026 05:05:05 -0700
-Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 05:05:02 -0700
-Date: Mon, 30 Nov 2026 13:05:01 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Mingming Cao <mmc@linux.ibm.com>
-CC: <netdev@vger.kernel.org>, <nnac123@linux.ibm.com>, <maddy@linux.ibm.com>,
-	<mpe@ellerman.id.au>, <npiggin@gmail.com>, <chleroy@kernel.org>,
-	<ritesh.list@gmail.com>, <sshegde@linux.ibm.com>, <andrew+netdev@lunn.ch>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <linuxppc-dev@lists.ozlabs.org>, <horms@kernel.org>,
-	<davemarq@linux.ibm.com>, <haren@linux.ibm.com>, <ricklind@linux.ibm.com>,
-	<bjking1@linux.ibm.com>, <shaik.abdulla1@ibm.com>
-Subject: Re: [PATCH net-next v2 0/2] ibmveth: two TX and reset fixes
-Message-ID: <20261130120501.wkwn2i6uuesh7v7m@DEN-DL-M70577.microsemi.net>
-References: <20261123075102.2962-1-mmc@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mLgogSbh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796040325;
+	bh=idz1IZFAhlof6wWMZKQYd/aF3oIqTqRFOTsVq2LLB4E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=mLgogSbh6sI3pnDycTBUw0jISlMrd35llS/J7N3gKiocA5Qc+UD0Og4ka+6CizLjs
+	 0IJbzZGZWv22zYG5BhtPvccqGns5mMK1ptKNJywWx0Oho+Y2PK8mlgEil6jCU5RhX5
+	 7uJ+jXSubAKJrleVNIewQOp8gtUNsK1c0SeVAh0SB4oJVHaxe31ujXCdTMw61Eula2
+	 pi8LhncDcP+E0M7ggFm8HLNiHb1hxL2PMZlS9Fk0zKElq0jyIroDAvJ8RKHoevGdgL
+	 ct3w0fjhQoxwPsqJ6HpFNJb1VZl/TTPAT9lGvknz4ew02ArqqShsAJn8fQbSKtz49H
+	 EfrJdV3m68Mzg==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1545117E0528;
+	Mon, 30 Nov 2026 13:05:25 +0100 (CET)
+Message-ID: <9353844b-ac67-49b8-a89c-fa66e3ce0d63@collabora.com>
+Date: Mon, 30 Nov 2026 14:05:24 +0200
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,60 +61,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261123075102.2962-1-mmc@linux.ibm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 12/14] net: phy: as21xxx: Configure autoneg
+ advertisement via IPC
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, kernel@collabora.com, netdev@vger.kernel.org
+References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
+ <20261130-as21xxx-fixes-v1-12-1bd2eae6ccbc@collabora.com>
+ <aef4a28a-d59d-45f1-8215-77600288a174@lunn.ch>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <aef4a28a-d59d-45f1-8215-77600288a174@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Mingming
-
-> Two independent bugs in ibmveth that exist on today's kernels.
+On 11/30/26 5:43 AM, Andrew Lunn wrote:
+> On Mon, Nov 30, 2026 at 02:55:19AM +0200, Cristian Ciocaltea wrote:
+>> The PHY does not properly support the Clause 45 auto-negotiation
+>> registers that phylib writes from genphy_c45_config_aneg().  As a
+>> consequence, restricting the advertisement from userspace does not have
+>> the expected outcome on the wire.  For example, setting it to
+>> 2500baseT/Full will confuse the peer, as 5000baseT/Full still shows up
+>> in the link partner advertised link modes.  Even worse, setting it to
+>> 100baseT/Full + 1000baseT/Full will end up with a broken link, because
+>> the peer would only see the unrelated 2500baseT/Full + 5000baseT/Full
+>> modes.
+>>
+>> Since the firmware owns the advertisement and is reachable over IPC,
+>> implement the .config_aneg callback and pass the highest advertised
+>> speed.
 > 
->   1. After ethtool -L shrinks the TX queues, a sender that already
->      picked a removed queue (AF_PACKET PACKET_QDISC_BYPASS, pktgen)
->      can memcpy into a NULL long-term buffer. Drop that packet, and
->      stop TX with netif_tx_disable() so a sender already in xmit is
->      done before ethtool -L allocates or frees a buffer.
+> That is not technically correct.
 > 
->   2. ibmveth_reset() closes and reopens the device without checking
->      whether the admin already set it down, and can bring it back up.
->      Skip the reopen if the device is not running.
+> 	Supported link modes:   10baseT/Half 10baseT/Full
+> 	                        100baseT/Half 100baseT/Full
+> 	                        1000baseT/Full
 > 
-> Both came up during review of the v8 multi-queue series [1]: patch 1
-> on v8 06/15, patch 2 while splitting that series. Neither was
-> reproduced; the fixes are based on analysis of the code paths, and
-> each commit message says so. They carry Fixes: tags, but the
-> triggers are narrow and the second multi-queue series builds on them,
-> so please take them through net-next. The first multi-queue series,
-> posted separately, does not depend on them.
+> There is free choice of any combination of the supported modes.
+> It should be possible to ask it to advertise
 > 
-> Tested: on a PowerVM LPAR: ethtool -L TX shrink under traffic,
-> ifdown/up under iperf3, and a queued reset while the admin has set
-> the device down. v2 on QEMU pseries only: TX shrink and restore under
-> UDP traffic, MTU change, open/close churn.
-
-1/2 was pretty easy to reproduce in QEMU:
-
-  BUG: Kernel NULL pointer dereference on write at 0x00000000
-  NIP [c00000000009dac0] memcpy_power7+0x40/0x7d0
-  LR [c00800000079104c] ibmveth_start_xmit+0xd4/0x550 [ibmveth]
-  Call Trace:
-   pktgen_xmit+0x144/0x1490 [pktgen]
-   pktgen_thread_worker+0x12c/0xaa8 [pktgen]
-   kthread+0x124/0x130
-
-With the series applied, the splat is gone.
-
-Nit: in 1/2, the same buffer is called "ptr" in ibmveth_allocate_tx_ltb()
-and "ltb" in ibmveth_start_xmit().
-
+> 	Advertised link modes:  10baseT/Half 1000baseT/Full
 > 
-> Changes in v2:
-> - 1/2: wake the TX queues under netif_tx_lock_bh(), and map a new
->   long-term buffer before publishing its pointer (Sashiko)
-> - 2/2: say the bug was found during review and was not reproduced
-> 
-> v1: https://lore.kernel.org/netdev/20261119000235.15622-1-mmc@linux.ibm.com/
-> 
-> [1] https://lore.kernel.org/netdev/20261109235556.60604-1-mmc@linux.ibm.com/
+> I find it surprising it is totally broken. 10/100/1G are often in
+> vendor registers, so you might need to implement those link modes
+> separately to the standard C45 2500, 5000 and 10G.
 
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Yeah, this was unexpected for me as well, but I later confirmed it with the
+vendor: the firmware doesn't support arbitrary combinations of modes. It can
+only take a top speed, and everything below is implicitly advertised :-(
+
+Cristian
