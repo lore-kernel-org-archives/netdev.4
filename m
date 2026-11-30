@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010620;
-	b=sMDwZXj5KOt3hI74Ynskk7gHHd4UQMF3WDHRxCtubGCa4LxcXPj9RVspDIYf+CZcaaF2
-	 Dl+5TP5yqX5Sg5yA16g+lAoVzmwIrwMrYJ5yFfgz5ROyWKEnn1tMqspz3yUKcwQVczjHy
-	 V8cRDEyy/G6DnFoVvdz4KG6YfUQkUn8n1IvsHItTHNq3DyxpsEIks4KLMZ1fN/1yCcud1
-	 jl5PXxOpbDCgL8132TYXriTJo4gU+9AY2WV5dGuOW/9NHxAjb51arhFtYjK3TDSUF62Rw
-	 1SR0iR35TS9QlgamvrHcpUTTaGMpyUFU1kGlPra0GYyAasI1LqtI7VA8tlzJgTXm2Zg==
+	t=1796010621;
+	b=YAv4JiyivN6O0TVnCl7ItCte11IiXAIU9D0yHHg2ynqmYx6j6AkJtI6ofWZUtNOZxk6c
+	 iC0UFE2PXL5VlMMK0tcIeF+MMvrv1EYkvWJvO04NexZ3lR6OZdfjhjKVEFzQ9trVowtB9
+	 tSKHEzdPwRPwuqNQf+R1hFd3glHhZogS5gen7um79Ejacg6iXLQ2cdpi6n6rOkWmmOlBO
+	 js3AmcGwtXv5kVb7cmb4NOaDB49orthgB050BnKu64XBU9I2PCske9UaeFvF39Y4JqHTH
+	 gYAVvxRlUaGVil9HICkN5KbCm+ZTKDxc/OoHdZaFC1pljr2mlv//+j9wyoZT+afkaLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010621;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=jf+5OOzRKvTWJiLE9AKo21rGVJ42H2ND9f4Xd9IR8tI=;
-	b=Q3bcbQObZ6/BZUt8+valtX7hXoPOkti5pjus5WNDbQJlOAPe9kO6v64cfQE2a3j+kVRo
-	 CU0acdwHDRxlQs9O6+FReJFIwz/vCC+IvN2PsHwIzA691jXEYkbG87Da75OlrI1io7pHX
-	 Ki7kJfkhQ+vig6ep/qDF3Cf4GNFR/6xvxVbK9ZsRwzIbBWMgwztzzb6bRrp+fevYBng2C
-	 +IIYiDRRyv0ebZDk35qywaffDt4aWBAN64oGGpn6M7b4a1FzPJmHcFqI5DTRaSL4ktqQa
-	 o4kDJuB16nS9XdbpKpiWfB6ScoxO92NVzF3QrQUAfDvjf0nG25rk5m6iAOy8SpQyL2A==
+	bh=iRoszklwLKbmUUNfVr/n/vmfoP8meLZZV/DSSHRyhXY=;
+	b=AW1LVD+ext7+OUoqe3W73QqWoE9JB8rLDv+ujhDFzZOeS6faMm7wLM1F3QmOInBNYQIm
+	 2JE1hpOBDS4J4HJGBvJOjKUfvFDZ1nvnvmtF3IiqPcX4zJN0UpoqvbDLuDsQol8wPFkNe
+	 2Y2gOu9vuQxuv6RfY9onVUi2XgELiiWS+0ROjwPfhpNdBoFGLu9/U0QgYkmHv+u6ddGhu
+	 MdRW7kjEmZL/kFYqOKBdBnmlmaJxCkMJ3zmjuexpwWERngtW5KrLjRzJh+fssK1MwE5tM
+	 wJqdi6uR+336oupXgLU4e34JvyVliNBnNNdrpYM/JLzciS5Pq01jqBgr/zePk2y5gww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3T1U5wX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTVcmy+7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9E4606A68C;
-	Mon, 30 Nov 2026 03:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 977FF606A32A;
+	Mon, 30 Nov 2026 03:50:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3T1U5wX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5DD1F0092A;
-	Mon, 30 Nov 2026 03:50:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTVcmy+7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4393E1F00931;
+	Mon, 30 Nov 2026 03:50:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010619;
-	bh=jf+5OOzRKvTWJiLE9AKo21rGVJ42H2ND9f4Xd9IR8tI=;
+	s=k20260515; t=1796010621;
+	bh=iRoszklwLKbmUUNfVr/n/vmfoP8meLZZV/DSSHRyhXY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=X3T1U5wXEBIFW/QD3/3JmpLSZf9V8fl3C1kesHNPdvmu6B9ETfUX5F0P3CWUne4Lt
-	 WDmChP7VfIQS5HtMYiEAg7PzUq3jLULY3E/Q1QlTe3M9OvmKMZz2g86yYCJrmYnhgy
-	 /hnE9du8gqTUwHYU5OeJAsE4jHzhlalyYtbdLWG15ooKnCv+MiM3shfeNf3WD93JlV
-	 XSs9jyM2+qAAvs1T1XLO8jrGefI/94LWbu5n7F3tJIrVvdWNehX4+Pnx6mdOm4OEkD
-	 Dc0BRLCtDJ+D/oMUd2VvAWDPCJe/fMeXXmt00G387LvheGdJjt+2Da8qudYW+Smb3O
-	 d2mviAUvYeE3g==
+	b=eTVcmy+7eWMfx3QPoWFDvaOVLDfW9rPfqmfZ/kGjN8J3C27uPzu7EVmAMk98IlcLz
+	 XDiKW+hMdtFAGkSPLgccRlAZvQMmh1QKcPKzzHG6BNpEFPiblxKaRXraODLtnwsE97
+	 A6LfMZfH4R2oo+Zb/N9+B74lEi254PFD0ywQQLux123XDPOKI47wI8zqc8Qw+cYAlF
+	 JgULc8VlmLNjJGFJQslgjnsOBK5PthU8pKFZSfuQsjUHUnpaqhasv/dPNA2gWZ3T64
+	 cpaqOKZQopzRQF8jCKL12z8fTNFj2ciZeg/S7rpJ08mxZZOoWit3rM4POLEi01aexz
+	 skQIT55fzWAGA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8A0392EA7F;
-	Mon, 30 Nov 2026 03:50:19 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34885392EA7F;
+	Mon, 30 Nov 2026 03:50:21 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] sctp: preserve the peer transport during INIT
- error
- cleanup
+Subject: Re: [PATCH net] net/mlx5: E-Switch,
+ Fix offloaded nf flowtable rules never being hit
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179601061824.3033121.8835949784967442113.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:18 +0000
-References: <20261124022107.32283-1-ljp1205831794@gmail.com>
-In-Reply-To: <20261124022107.32283-1-ljp1205831794@gmail.com>
-To: Lin Jiapeng <ljp1205831794@gmail.com>
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- vladislav.yasevich@hp.com, linux-sctp@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, jiapenglin@tencent.com,
- stable@vger.kernel.org, corvus@tencent.com
+ <179601061974.3033121.13537698682317114835.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 03:50:19 +0000
+References: <20261125115815.87909-1-tariqt@nvidia.com>
+In-Reply-To: <20261125115815.87909-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, lariel@mellanox.com, cratiu@nvidia.com, gal@nvidia.com,
+ leon@kernel.org, linux-rdma@vger.kernel.org, mbloch@nvidia.com,
+ mzuhayr@earthlink.iq, roid@mellanox.com, saeedm@mellanox.com,
+ saeedm@nvidia.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 10:21:00 +0800 you wrote:
-> From: Lin Jiapeng <jiapenglin@tencent.com>
+On Wed, 25 Nov 2026 13:58:15 +0200 you wrote:
+> In switchdev mode, nf flowtable entries offloaded to the FDB are
+> installed but never hit, and the traffic keeps going through the slow
+> path.
 > 
-> sctp_process_init() removes non-ACTIVE peer transports when INIT processing
-> fails. The transport matching peer_addr may itself be UNCONFIRMED, because
-> sctp_assoc_add_peer() only promotes an existing UNKNOWN transport to
-> ACTIVE.
+> esw_chains_create() opens the nf flowtable chain, then the root table
+> (chain 0, prio 1), and only then sets the nf flowtable table as the end
+> table of the chains. mlx5_chains_create_prio() takes the miss
+> destination of a new prio from the end table when the prio is created,
+> which for the root is still the default table, i.e. the slow path. So
+> the root misses to the slow path, and the nf flowtable chain is never
+> reached.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] sctp: preserve the peer transport during INIT error cleanup
-    https://git.kernel.org/netdev/net/c/df41f9ba1ab1
+  - [net] net/mlx5: E-Switch, Fix offloaded nf flowtable rules never being hit
+    https://git.kernel.org/netdev/net/c/a00e4afd118e
 
 You are awesome, thank you!
 -- 
