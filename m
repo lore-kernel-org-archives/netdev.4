@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007763;
-	b=EQUFVg9QKCJ14dn0U4QVjE7+U5RqKBdM9GeDUpeolbf/cPhyUlX2jpIi74PyEFxe70Ob
-	 89YEFVjwjq7YoZhrSCsl9MRIA0bNz2ZyQfh7vUlbMfZHbmSAUXyneFoDYDviJFw1MhAzr
-	 p8hx/3E/l040/yBj+lIEWUHBtujxZi5gDeZMOzSt80gCEphJRhgPimFst9CYrA72/iSUX
-	 bWt5rSHm9PbB+BYXkzVCNlb7YzBqvtaa2ZZWexvbYeOPaHbCrK/c0rYCRpgHFI87AXmBb
-	 8nMolG4m6Z+vDY4D1LIayj5NH2qDOemKWfr+cIoysBqAFkIOMEKjAU5dC7MA7tiwLrQ==
+	t=1796007768;
+	b=Q0LcHdMnOLYKCGmXRaKoeEBzv1PkLe3RjlDwgTgmowAhgKqlB/2mDJH84mPGbL2GcNK3
+	 /e5DS3ftuXLGzMcHgJiiLdJnHCZjnvuw9emat6+9Fw/zpakYjDR3Lnk7r3kPAvQjqNu8W
+	 mKfKERAMOqBVxQ688G14yeUU7kpzOnGyIEnhuTfaoQACgqwcteY/S0a1qVVvXcAgvXFVh
+	 RflnY9edOjGVn0XE1AKfnj7PBQ6T1nkYTZ3K/BIoYpCC3wZQvLgyUlJvLi5ofPQjWoVov
+	 s2v8kJ5tRybAmkxr3YW0ie/4Kgm8oja+Q7s6zgtC9yy/4C6nCNzyvKIAozuxcgYNIow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007768;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=stDU7eVKAsenV7XqK3EQJsuIqaGE5g2JAPMGU3tkRMQ=;
-	b=EDnxZ3NZuHkbcqKO/NSFLv0fHxmTsmZdVSB+9dvLzQjFjG3HhL5grpsjcay7jpTPqMIj
-	 Je0DjIp/YXeAbPtJ7bi2wOXOTBei2xVRja68eSTmmYGMDuk33Dq8LgppoKkCiJwfDZvcL
-	 DqUo1NfwX+4jat77ymKzGKe7CHFhoXQdfV++Thd1ZO6duPPyBpkkfG0XilZkyc0CvVg8F
-	 +fuCvIK7CLQL7BooJQbd3GjDS4iDphe8401jgWbt4tz1K3qV7z4X0KY66tBZwsufhfYd7
-	 4UBEAnrwIwKYSiMSsDo17hKrqgGTGIP58+cDxihYkiouvxoadSKLh3uI4yi3sSy4TZw==
+	bh=6m795gWrQxaPsFvaB5EM+H71ny0/1k1gITmtn794yhs=;
+	b=vPoYTMFddOL5TCufjiVvasInvigQFRz6Yl5d4OBO9jrEVwrvLCmlyyTLOKrOUjMGqP7t
+	 Rf4ZxkM5juKhONBAw6RHl0/4CjKLbnXnPOnixtIBLLXDPfn60+jIFuCaWSOF5qUPdBb8H
+	 bkDrdRRQP4z8rRbg8nNUziJCf6qaeULIJqkxNb29f8iExVfOOq2i36b60omYBrt3QyX8b
+	 oyrurkd+/C2eqfFP9vyLNoBi/9d8lNsFsLkk+JxjEywaoKBla7s8RSZS6otmjpj2oND0Y
+	 GHAGeqJOLUfbyrSxYIGAZCw8qt9bEqdNlBxDqOzbYyjXTDcG3rXGXuIeRhW5OgNNbqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nebusec.ai;
 	spf=pass smtp.mailfrom=nebusec.ai;
-	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=rWOZ+NKB;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=lEr8cICS;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B38F606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:02:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B38F606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 102FC606A333
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:02:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 102FC606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nebusec.ai
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nebusec.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=rWOZ+NKB
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1aefd1bf74aso5948004c88.1
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 19:02:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=nebusec.ai header.i=@nebusec.ai header.a=rsa-sha256 header.s=google header.b=lEr8cICS
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5adf7eacdso952185c88.1
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 19:02:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nebusec.ai; s=google; t=1796007762; x=1796612562; darn=vger.kernel.org;
+        d=nebusec.ai; s=google; t=1796007767; x=1796612567; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=stDU7eVKAsenV7XqK3EQJsuIqaGE5g2JAPMGU3tkRMQ=;
-        b=rWOZ+NKBbPgg2oa7K/Sn6d/V5y6++k2f5KCdIci1RkbNLpJk0ZH1lNywKWpUmtSnCC
-         Si9N7NkCEwIWogbYRb7M94dtZht4esl0UQcZ0LL/n4aR1RJZ/3JbZBo8eslGKXXKF7NS
-         HSEs5baTPdoOEq3aoppEWbCk1s0StcvalaYK2/FG8zAnv7QuZCEjo85gQmSwk/bP6xIm
-         Nx+y9DYuHS15fu9tDkZraFern93MneWYxghH3/6vYRAIRmvYbsmjfgw+5hqz4s2oKOWp
-         OlyLwsj/qvaS8PawcjzXMUBFz57EdmZsMXMXdvhhno6Locap20sn/WteXfB33ui2URY4
-         NeXg==
+        bh=6m795gWrQxaPsFvaB5EM+H71ny0/1k1gITmtn794yhs=;
+        b=lEr8cICSEiLY9c1jy6jj4JhX3PgvlTyHkhCCZHls80COjc/vbkpS/1kP4RV1+VDkrI
+         0K9YpnNaj/N2rYoQpI7r/xOyhf/jtA8Vzl12ho42gl3eOUtUOpsEQL4jBbSZ6EymUwwW
+         Iy5pHxgxzt0PQq+7mthKJ/x06nko8ANMLA9zpJ2pjfHR7TNo+wL06wHcjDqMpa+A9M2D
+         I8/CPBtNvM+k0ieKjKWyFCDWD+wGtbsf4wKBA+oHBhbz3N9gmx3GwrUrjKwiVuP1TVpq
+         glKkoyVVTFXmYQba8a8PDnQr1fXL41dgRrK94CHRJtEqxCj3JdywPzeMb50Dy1EoHBmW
+         cbhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796007762; x=1796612562;
+        d=1e100.net; s=20260707; t=1796007767; x=1796612567;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=stDU7eVKAsenV7XqK3EQJsuIqaGE5g2JAPMGU3tkRMQ=;
-        b=BeGbeG670/FfZ+dm4G6LVrmMj6fchR7c9Xo6N6ceNV5dOD8KzqZhx0XXn/4izr6i7T
-         4wVMybqyrX97TaRt92+myXjddM1HoxFJczl+mxi6LY2RsqnA6QwnCMmFeU7RLypDUDrL
-         5qq+U+uOY97E5TMtNoGzeqr4ZVz6dZpwZw3RTrpGHXociJLZEPzelZ1d4pufZJzviMPQ
-         Z3H7ynXMqNNBzodlfzlPlKx+zNVeAK7ySfU1HH+wS08lOV6mADQExx2Hu0SdzQ/wOlOW
-         Es7GHnuL5mRhTEDwqO+ar/3EZZTGwWQ3JrzSFxA0N8inqMFK2lFILHMIIV4imLo0Ofxe
-         CJuw==
-X-Gm-Message-State: APuU4Z+kCND7YkzahMiB8M72uIUqNlIwaTyitcWst9uoU/KHovzgiCbG
-	W7xBrbZ9WVlN5un76PVmG12Q3QkRWFygtSPW4kUnV2Bh2Pf0Fii56w5NdqoiTid+h3fflEZ1qAl
-	Re6oLkQ==
-X-Gm-Gg: AZFdTZfhFLipBwZWOB4ymso9DvvHG8t3u4XenUI/Rf5HwefHr2EF7jvWTdICywVRrMT
-	q8z4kaX0AsOyH0JFtNZIBGAXbedexLXJbGlkCpWWRp2dx4gbDLDBconUjYIIASVvyOUrzmjr8gP
-	jVEqV/4g+SqigAcMz4w0E4cSsgQQ2SWndkq0+Od5EYsy8MWp9lsQnCtOMRENo7xyJBQDcbACv4e
-	mOtBWTbLe5URRCBrD+e8vExbHLZz37RL4rPlk202TuOa2DVNhy5lKstGI0hTDYP3QxriWyNF2hl
-	UL4v+q4+6axNEIsHD0ZUarH9m5KVUJSxW9cYI73s2SK0KhYKq0AFFTkTIEFHYHLhXl8s46oiztZ
-	m/bMuXCtU69ZCy7120CWRnX4TqCCrtX8bKqhyQzCbaV6I5ZP9EEDCP8B9/S4dzje77INcFulEjg
-	4SJFpk0TypEUGcOtn/jp8g4puiu1qkse+XC07Y84yu6FYwS97aCnxR9JwUUIRaKq3EWfPB9KAuU
-	YooyfxFr8de1eiDX11vscZ0uKui2tM/FmMXMxK/ubALg+6OmrjSt3Zg6DaCfiXpl08M/8kNJ1Ra
-	Xg5X9k+s03RutfzHgEjI6UScjIKa5rhGkNN2bg==
-X-Received: by 2002:a05:701b:21cd:b0:1b3:be0d:696c with SMTP id a92af1059eb24-1b5567e661emr30336943c88.1.1796007761811;
-        Sun, 29 Nov 2026 19:02:41 -0800 (PST)
+        bh=6m795gWrQxaPsFvaB5EM+H71ny0/1k1gITmtn794yhs=;
+        b=cPJ4evDwOUkYOZPEyUF/nwF5KyjFH1zYsk5dNbeeYmMdq/J3xTiasWIjJfzKFwLFuH
+         MP7djU9RTd8AkMNkNBeLOnLrNfwE3o7D5dMO9KKZKJQMB8ncGNu6QrJud3uwA39Bc1sC
+         u3xH4ll20F67l/cDInM8+2RhKU5kT6Ty+Ry3ebJIttpsyxJSP9WuE39wwReYPMrsXRdq
+         6etTse3u6BVpCy6SFy2Mjs8ax6cj7Pdql5+N3F2piyPnEqA2Rip3pJ0okM7UEjpRmjS/
+         LRQ+zjCWPBStmcyETpX3lpJcYVbXJzDRi/vqZ5kstdIbMa7nDESwJBSGwfnh1LGZcIjC
+         3M2A==
+X-Gm-Message-State: APuU4Z8a3Q/PNE7RqG/bJp3JRdLSgTJShsygBreFZF9JvYSUR8KKi5Lq
+	lyZ1NDVTt/rwL2uGSNPiFAARu23GDok2xtKoXqREPDlnyB5qoA+Mi25OuCo5NnuEtNvS/FST55k
+	dN2unUw==
+X-Gm-Gg: AZFdTZfmN3v1l/t4wiW2NsGXr/RGJZLTWLNncG38HKEhRBNmh9HH9DFjvYBriRHDjto
+	JjYowbayXUWb6MU8dGMt2AZpuR7JqrQjk9ObTdnpiBwSiQ0UXpyNv0ZL4LL7L7soWs41EI4AEx3
+	8C83mbbYPuT+RL/FB+yAM8p+7/N2spfYNsOlqY43GN+ETJyCJtc20PnX1/A38fmajNY21bRii3Q
+	QzzuYw/ACMjDEndWvg1WpcDwlmsloDPXgciD3FJlXlZycLXSS5mxRM743zLzNlMUOiAZvKtmP5r
+	Q2HnOu0syRnTJEPII4WTw3teimd6nMWG1MrEV4glIXhg4uN+6WHoSLu37Q7kFK7pFVzehMMgBO5
+	YjXd4FePWWScbSXmv/oq9tSXVE+NK9TfsIxoyToZLyz9fcIcuXIfY0xX8PS0c3lyFax5zdnMDYE
+	jJX63jdZZUn8leGLIe6qVu2KCV0cawdZaq/6Dy4Arz28Uf7HxoFFVw9udNjmLpLPqMuVES6e6V6
+	2EkDmd7j4DOFAIYv3JVA/Eloe3VSZkcENrhcMY121NWDqzaoXF0NsnNf4V7xvyhRHNGmw8LElPF
+	2KUB3uMbkzvlLE+CbiINcULTuVJ2c6JDsj/DFQ==
+X-Received: by 2002:a05:7022:4398:b0:1b2:610b:878 with SMTP id a92af1059eb24-1b556877921mr43144770c88.6.1796007767075;
+        Sun, 29 Nov 2026 19:02:47 -0800 (PST)
 Received: from enjou-Legion-Y7000P-2019 ([155.94.157.51])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm82393776c88.13.2026.11.29.19.02.36
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm82393776c88.13.2026.11.29.19.02.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:02:41 -0800 (PST)
+        Sun, 29 Nov 2026 19:02:46 -0800 (PST)
 From: Ren Wei <weir@nebusec.ai>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -98,9 +98,9 @@ Cc: davem@davemloft.net,
 	vega@nebusec.ai,
 	caoruide123@gmail.com,
 	weir@nebusec.ai
-Subject: [PATCH net 2/3] ipv6: udp: revalidate flowlabel after ancillary data
-Date: Mon, 30 Nov 2026 11:02:21 +0800
-Message-ID: <9aaca54ab8555a48300d2847a02520694fd4bcbc.1795693858.git.caoruide123@gmail.com>
+Subject: [PATCH net 3/3] ipv6: raw: revalidate flowlabel after ancillary data
+Date: Mon, 30 Nov 2026 11:02:22 +0800
+Message-ID: <c91c0e8850d0befbd088e68165e52c83b39eb715.1795693858.git.caoruide123@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795693858.git.caoruide123@gmail.com>
 References: <cover.1795693858.git.caoruide123@gmail.com>
@@ -117,19 +117,18 @@ Content-Transfer-Encoding: 8bit
 
 From: Ruide Cao <caoruide123@gmail.com>
 
-udpv6_sendmsg() looks up the flowlabel named by sin6_flowinfo before
+rawv6_sendmsg() looks up the flowlabel named by sin6_flowinfo before
 parsing ancillary data. An IPV6_FLOWINFO cmsg can then replace
-fl6->flowlabel, but the ownership lookup after ip6_datagram_send_ctl()
-is skipped when a flowlabel reference is already held. An unprivileged
-UDP socket can therefore name a label it owns in sin6_flowinfo,
-override it with another socket's exclusive label in the cmsg, and
-transmit the exclusive label, while fl6_merge_options() still uses the
-options of the stale label.
+fl6.flowlabel, but the ownership lookup after ip6_datagram_send_ctl()
+is skipped when a flowlabel reference is already held. A raw socket can
+therefore name a label it owns in sin6_flowinfo, override it with
+another socket's exclusive label in the cmsg, and transmit the
+exclusive label, while fl6_merge_options() still uses the options of
+the stale label. Creating the raw socket requires CAP_NET_RAW, which an
+unprivileged user can obtain in its own user and network namespace.
 
 Release the old reference when the final label differs from the one
-already held, and look up the final label before transmission. A cmsg
-that keeps the same label, or a connected socket's default label
-overridden by an owned label, behaves as before.
+already held, and look up the final label before transmission.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
@@ -137,24 +136,24 @@ Reported-by: Vega <vega@nebusec.ai>
 Signed-off-by: Ruide Cao <caoruide123@gmail.com>
 Signed-off-by: Ren Wei <weir@nebusec.ai>
 ---
- net/ipv6/udp.c | 5 +++++
+ net/ipv6/raw.c | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
-index a6886a0432f9..f23e7ed2a47b 100644
---- a/net/ipv6/udp.c
-+++ b/net/ipv6/udp.c
-@@ -1631,6 +1631,11 @@ int udpv6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
+diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
+index 00d832c7cdae..095e355ca162 100644
+--- a/net/ipv6/raw.c
++++ b/net/ipv6/raw.c
+@@ -849,6 +849,11 @@ static int rawv6_sendmsg(struct sock *sk, struct msghdr *msg, size_t len)
  			fl6_sock_release(flowlabel);
  			return err;
  		}
 +		if (flowlabel &&
-+		    flowlabel->label != (fl6->flowlabel & IPV6_FLOWLABEL_MASK)) {
++		    flowlabel->label != (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
 +			fl6_sock_release(flowlabel);
 +			flowlabel = NULL;
 +		}
- 		if ((fl6->flowlabel&IPV6_FLOWLABEL_MASK) && !flowlabel) {
- 			flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
+ 		if ((fl6.flowlabel&IPV6_FLOWLABEL_MASK) && !flowlabel) {
+ 			flowlabel = fl6_sock_lookup(sk, fl6.flowlabel);
  			if (IS_ERR(flowlabel))
 -- 
 2.47.3
