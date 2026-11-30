@@ -1,76 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050237;
-	b=4ztCLf9k0PJCouY+whVHmsYQKQnp5OyEmObT8ZojNmkN0r33BiD8Niu+iPRRwrDzmKz9
-	 BbIVaRyVCf8iRlBUYqu0wOQ7XLL2ZnAOxLPn3K8WQ1Ob3op8Y7a0HeirbMC/brS1OOWS9
-	 jJbsvXXfdmCmfhHDMkcbeV0q4JoG9eSQozgP9JDFZdMg4GCBYIV+pE6igV+t8f1QRf8LZ
-	 9fIEsJMYmjMiTWtHddYWtudY/C7ivnLQHEfsAhRGAbTEMGwfYkx0wqA9Xs9Gw9Sa3Y3Qh
-	 NXmFvlilfCLAyDTWArWX1+bN4oOHc/yPe4sjOBpDRvReHrH6JSdEOHT1Kz1oTgqmDCA==
+	t=1796050437;
+	b=AqLwTPqbu6eCjPuB9o77ygMFQPIfmWwEdtm/iLcLe7jLd1p/GaKxkVCCU/KeKpunT/me
+	 zfZDhU6QkLlECVt1bahK0g2dnMuY2Wj/VxueJE7wGHlUUcrebWAp1LvqcTmceUqaUyKYm
+	 XC5xazpX7txCI6yV34SUADvW3kjz2tJwnFBRzBT17N+oh/pNjuCDpDgpFRwk/1Sg50oC8
+	 Nga4bGkPZU608yhfT1LTrnldM9cfH76iy1N4ySlgiNHG5roDIcOnAgFqmYeVLtL3NOOhr
+	 zsYG0U+yhZHMJQY4IZE0TBBZwzAULmG5BjB9AN6eSvYvSTGJxJAUuNAYU6dP2wwiNTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050237;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tBFoLlL7AJU2mUdy++fYnEQNEkhIIK4Qa9a8vhe1QOs=;
-	b=RRVorAyhNcauZyjEhO4hdmpLMH6OfZPSWL12NTOtewGSRPaFjU7C0pTztHSxEhKrTpbV
-	 Pd7UAsvmPI3V5z4uAKudNyIsJLt1QtO63QeWsBFrTvgBU7ubp4ImYAAQJhcu0s7jdcqnK
-	 iqdN+EpE10F/bHCNhTnaonFNHDRbRvmIyq6y4ICAhTEY8byVc70M4vmID1KpBO/fL9q9D
-	 CRcVh53RBF9H5LlpMZfJl1vL4ZvgvBWhd1i3WkcHS/pZG0ezEsEjkOoDVn5oc4ncO1ynZ
-	 eSz+oMV4t/DbGOYXkOqxZOMin0SHBy7T53N+rrAFEWsdGIT/k+LPKzjPJdaJEbTOXBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050437;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Nwn06DX8SYBsbHSvI9RU53w2xBTuI7XdGFC8YRFIrdM=;
+	b=ZuLke18oleq2LKlFHZjjirhXbPyMGAPOR9UiNF8TfhGwd2kkRZ76d0Ddz+E80S67UDKU
+	 KrTNS3INV/t7upv/KR3TInXfKk3J+Tx5e9H6je5cJ3CRwpCy0psK12dZA5hUYJ5ZAxWlC
+	 f45SCPeGktmIHZDtkfqb6eStJVyjK3g3iQsM1wVCq6FBAOzVVr56SiGBNCiNuktLO6tG5
+	 datdOiYLzenLzbVzXUesjmJlAkyH088EUp731dn/W1zaSIyTmGkihxssYmJbylSmKQU0O
+	 5wMm6mT+lJ9qo9ixrLrR3lN5Zt4CzfnvaphthGxkWjHk1YLpXXHL5vmVnkRVBkePnzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e2v77DWA;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Lp5/3T6A";
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F6C606A327
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 14:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F6C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2BB606A31C;
+	Mon, 30 Nov 2026 14:53:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF2BB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=e2v77DWA
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9308eafb465so2024320785a.2
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 06:50:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lp5/3T6A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796050236; x=1796655036; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tBFoLlL7AJU2mUdy++fYnEQNEkhIIK4Qa9a8vhe1QOs=;
-        b=e2v77DWAMXwIrqg1REWoSvTK3yI5hWOJPeeRd2rZm0/9T8JiDMTZZ/oflGalmji7uK
-         Da6Zwn3gOHrE/CHbaYBlFz/iVdDQJNwlSotzh+Xhnr8r12N3ADRYRUtMwfm+QKBdmJN4
-         neZmjRFIu+TFPrMqo/pTbTuTBN9pOBIfz/HDelJ0k2wkNtDuxP8ojI3sx/PyZ/mF3fwr
-         2kcl7ENBXmbGrxW67v3tVjj3DK9/cczLMRAFMplVJKymA1U44CvU8k9uiPcfGo22sol0
-         FlVuKY9OlU94Q2aTpK1a2GFEp2OlNVa7RCmJQSrnyQAybvA6rzGYW311TYhgZgFg6TIX
-         UwxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050236; x=1796655036;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tBFoLlL7AJU2mUdy++fYnEQNEkhIIK4Qa9a8vhe1QOs=;
-        b=Pnkqz2WM/NfrIo7QBTuqlm8t/H2y5cMtMjtKryCA7fY9IaP+Ni6ARFThrFGnWJZ4x3
-         4tb49Y/7+4sH75JXwNU2j06z2V3EUwzKfoyyMY8r0+0cHNFCdfrrOnRvgbr1pkhZSxAw
-         m+hgfylicck6bTR6/r+YyBoTaQBLMz4bFMRrDjHwb8IYC9WkZwvG5ZTEq6dTG4iAQgkK
-         wXfjW17dAcfx/6QCJlPT7cacRZKF+qseUn6IGC+XwYwU6eL17f39HL7FREvTkWRNAdRz
-         Axz+/vkgsTBQ5wucMFGZpopWC6Wc/Ci4VuDoLwsi/UVOM3AgyDkjZkMEb+pgw/36zqkx
-         st4Q==
-X-Forwarded-Encrypted: i=1; AL+hErEufg89L4hp+cNBloU2mTNsDKga759U/pX7InMwUzMJBRGKTASrzDIjQaS89/CJM0qBOImHqLc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gKgOua4Sk1j5DDJc089DevlAGkCqlA/wyMFP8WyzLKdnoTH/K
-	NLRHuSLMOZ+rdFM0/GYZol0uDBDkk/0nTqEg2E0NcihrbDVTqiBmBS6+Ty8jqfYo4sTEMtNG6oU
-	Mv73lt57M5g==
-X-Received: from qkoe8.prod.google.com ([2002:a05:620a:12a8:b0:946:279:8863])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a094:b0:94a:8bf:19b2
- with SMTP id af79cd13be357-94a08bf1c6dmr2537095885a.31.1796050235649; Mon, 30
- Nov 2026 06:50:35 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:50:34 -0500
-In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796050437; x=1827586437;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Nwn06DX8SYBsbHSvI9RU53w2xBTuI7XdGFC8YRFIrdM=;
+  b=Lp5/3T6Ajzyr10SNn3Q3XMdOHk05o5cceokdG2mRPK+7zyA4w+bmUZZP
+   1FNsvHwwiWu9irkjsZ8Lg/rdvlFvAurTadh1d/fa9m8nCGDIlBHY5z6KB
+   aJD/4JjD8HrsMrMfujPgiHz9ATp7/glolZDvOBqNRZmQnoW5v/3nxOJv3
+   hbRJSy0JdACPoorQ6ZEWMUYPkm2vtss/2mkvWO06DxGu8/cyDeNbinpFm
+   OhG1lUEoL8nRMAiU3irGudePTai2jQB0FyJ/+pl3plHAjHyblQ4a+AerQ
+   IQig8qG5wjr4NLp3kUX6Eyc5w83u09SUorv8yv2SFa5CPhRmgTbGXWb68
+   Q==;
+X-CSE-ConnectionGUID: DR8vgavzSXqXNJw3w3PxXg==
+X-CSE-MsgGUID: JYilNVdISeGNjm/+9E/+pg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4798542"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4798542"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:53:56 -0800
+X-CSE-ConnectionGUID: rN1Mk2uxQCWHkPrHv/3OMA==
+X-CSE-MsgGUID: UMWfyHG5RYKQqjjkwN7agg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13275870"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:53:51 -0800
+Date: Mon, 30 Nov 2026 16:53:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, khtsai@google.com,
+	fangxy@xiaopeng.com, Randy Dunlap <rdunlap@infradead.org>,
+	dbrownell@users.sourceforge.net, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH v6 2/2] usb: gadget: u_ether: fix out-of-bounds read in
+ get_ether_addr
+Message-ID: <aw2N_CPGuC0V4nWX@ashevche-desk.local>
+References: <20261128080722.1469508-1-liuc63@xiaopeng.com>
+ <20261128080722.1469508-3-liuc63@xiaopeng.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,86 +86,151 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com> <179545031306.3135.11482802242328622537@kernel.org>
-Message-ID: <willemb.3ade2fe24e53d@google.com>
-Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
- ethernet ports
-From: willemb@google.com
-To: netdev-bot+sashiko@kernel.org, krzysztof.kozlowski@oss.qualcomm.com
-Cc: hauke@hauke-m.de, andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, matthias.bgg@gmail.com, 
-	angelogioacchino.delregno@collabora.com, woojung.huh@microchip.com, 
-	UNGLinuxDriver@microchip.com, jensemil.schulzostergaard@microchip.com, 
-	ansuelsmth@gmail.com, arinc.unal@arinc9.com, Landen.Chao@mediatek.com, 
-	dqfext@gmail.com, sean.wang@mediatek.com, daniel@makrotopia.org, 
-	marex@denx.de, john@phrozen.org, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
-Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128080722.1469508-3-liuc63@xiaopeng.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-bmV0ZGV2LWJvdCtzYXNoaWtvQCB3cm90ZToNCj4gVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1
-dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMSBwb3RlbnRpYWwNCj4gaXNzdWUocykgdG8g
-Y29uc2lkZXIuDQoNCj4gQ3JpdGljYWw6IDAgwrcgSGlnaDogMSDCtyBNZWRpdW06IDAgwrcgTG93
-OiAwDQoNCj4gSWYgeW91IGJlbGlldmUgbm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRl
-LCBwbGVhc2UgcmVwbHkgdG8gZWFjaA0KPiBpc3N1ZSBvZiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGln
-aGVyIGFuZCBleHBsYWluIHdoeSB0aGUgQUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFy
-ZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxhbiB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3Jr
-DQo+IGtub3cgYnkgaW5jbHVkaW5nICJwdy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQg
-dGhlIGVuZCBvZiB5b3VyIHJlcGx5DQo+IChvbmUgc3VjaCByZXBseSBwZXIgc2VyaWVzIGlzIGVu
-b3VnaCkuDQoNCj4gLSBbSGlnaF0gVGhlIGZpeCBpcyBpbmNvbXBsZXRlIGJlY2F1c2UgaXQgc2tp
-cHMgYSBzaWJsaW5nIERTQSBiaW5kaW5nDQo+ICAgIHRoYXQgaGFzIHRoZSBleGFjdCBkZWZlY3Qg
-ZGVzY3JpYmVkIGluIHRoZSBjb21taXQgbWVzc2FnZS4NCg0KPiAtLQ0KDQo+IGR0LWJpbmRpbmdz
-OiBuZXQ6IGRzYTogRmxhZyB1bmV4cGVjdGVkIGV0aGVybmV0IHBvcnRzDQoNCj4gU2V2ZXJhbCBE
-U0EgYmluZGluZ3MgcmVmZXJlbmNlIGRzYS55YW1sIHBvcnRzLCB1c2UgImFkZGl0aW9uYWxQcm9w
-ZXJ0aWVzOg0KPiB0cnVlIiwgYW5kIGxpbWl0IHRoZWlyIHBvcnQgbm9kZSBwYXR0ZXJuIHRvIGEg
-c3Vic2V0IG9mIHVuaXQgYWRkcmVzc2VzLg0KPiBCZWNhdXNlIG9mIHRoYXQsIHBvcnQgbm9kZXMg
-d2l0aCBhbnkgb3RoZXIgdW5pdCBhZGRyZXNzIHBhc3MgdmFsaWRhdGlvbg0KPiB3aXRob3V0IGEg
-d2FybmluZy4gVGhlIHBhdGNoIGRyb3BzIHRoZSB1bml0IGFkZHJlc3MgZnJvbSB0aGUgcGF0dGVy
-biBhbmQNCj4gbGltaXRzIHRoZSBwb3J0IHJlZyB2YWx1ZSB3aXRoIGEgbWF4aW11bSBpbnN0ZWFk
-Lg0KDQo+IFsgLi4uIF0NCg0KPiA+IGRpZmYgLS1naXQgYS9Eb2N1bWVudGF0aW9uL2RldmljZXRy
-ZWUvYmluZGluZ3MvbmV0L2RzYS9xY2E4ay55YW1sICANCj4gYi9Eb2N1bWVudGF0aW9uL2Rldmlj
-ZXRyZWUvYmluZGluZ3MvbmV0L2RzYS9xY2E4ay55YW1sDQo+ID4gaW5kZXggMTY3Mzk4YWIyNTNh
-YS4uMzg0MGIzMzZiZGI5MyAxMDA2NDQNCj4gPiAtLS0gYS9Eb2N1bWVudGF0aW9uL2RldmljZXRy
-ZWUvYmluZGluZ3MvbmV0L2RzYS9xY2E4ay55YW1sDQo+ID4gKysrIGIvRG9jdW1lbnRhdGlvbi9k
-ZXZpY2V0cmVlL2JpbmRpbmdzL25ldC9kc2EvcWNhOGsueWFtbA0KPiA+IEBAIC03NSwxMyArNzUs
-MTUgQEAgcGF0dGVyblByb3BlcnRpZXM6DQo+ID4gICAgICB0eXBlOiBvYmplY3QNCj4gPiAgICAg
-IGFkZGl0aW9uYWxQcm9wZXJ0aWVzOiB0cnVlDQo+ID4gICAgICBwYXR0ZXJuUHJvcGVydGllczoN
-Cj4gPiAtICAgICAgIl4oZXRoZXJuZXQtKT9wb3J0QFswLTZdJCI6DQo+ID4gKyAgICAgICJeKGV0
-aGVybmV0LSk/cG9ydEAiOg0KPiA+ICAgICAgICAgIHR5cGU6IG9iamVjdA0KPiA+ICAgICAgICAg
-IGRlc2NyaXB0aW9uOiBFdGhlcm5ldCBzd2l0Y2ggcG9ydHMNCj4gPg0KPiA+ICAgICAgICAgICRy
-ZWY6IGRzYS1wb3J0LnlhbWwjDQo+ID4NCj4gPiAgICAgICAgICBwcm9wZXJ0aWVzOg0KPiA+ICsg
-ICAgICAgICAgcmVnOg0KPiA+ICsgICAgICAgICAgICBtYXhpbXVtOiA2DQoNCj4gW1NldmVyaXR5
-OiBIaWdoXQ0KPiBXYXMgcmVuZXNhcyxyem4xLWE1cHN3LnlhbWwgbGVmdCBvdXQgb2YgdGhpcyBj
-b252ZXJzaW9uIG9uIHB1cnBvc2U/IEl0DQo+IGxvb2tzIGxpa2UgaXQgaGFzIHRoZSBzYW1lIHBy
-b2JsZW0gdGhlIGNvbW1pdCBtZXNzYWdlIGRlc2NyaWJlcy4gSXQNCj4gcmVmZXJlbmNlcyBkc2Eu
-eWFtbCBwb3J0cywgaXRzIGV0aGVybmV0LXBvcnRzIG5vZGUgdXNlcw0KPiBhZGRpdGlvbmFsUHJv
-cGVydGllczogdHJ1ZSwgYW5kIGl0cyBwb3J0IHBhdHRlcm4gc3RpbGwgbGltaXRzIHRoZSB1bml0
-DQo+IGFkZHJlc3M6DQoNCj4gRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL25ldC9k
-c2EvcmVuZXNhcyxyem4xLWE1cHN3LnlhbWw6DQoNCj4gYWxsT2Y6DQo+ICAgIC0gJHJlZjogZHNh
-LnlhbWwjLyRkZWZzL2V0aGVybmV0LXBvcnRzDQo+IC4uLg0KPiAgICBldGhlcm5ldC1wb3J0czoN
-Cj4gICAgICB0eXBlOiBvYmplY3QNCj4gICAgICBhZGRpdGlvbmFsUHJvcGVydGllczogdHJ1ZQ0K
-PiAgICAgIHBhdHRlcm5Qcm9wZXJ0aWVzOg0KPiAgICAgICAgIl4oZXRoZXJuZXQtKT9wb3J0QFsw
-LTRdJCI6DQoNCj4gVW5kZXIgYSByZW5lc2FzLHJ6bjEtYTVwc3cgc3dpdGNoLCBhIG5vZGUgc3Vj
-aCBhcyBwb3J0QDUgb3IgcG9ydEA3IGRvZXMNCj4gbm90IG1hdGNoIHRoaXMgcGF0dGVybi4gSXQg
-ZG9lcyBtYXRjaCB0aGUgZ2VuZXJpYw0KPiAiXihldGhlcm5ldC0pP3BvcnRAWzAtOWEtZl0rJCIg
-cGF0dGVybiBpbiBkc2EueWFtbCwgc28gb25seSB0aGUgZ2VuZXJpYw0KPiBkc2EtcG9ydC55YW1s
-IGNoZWNrcyBhcHBseSBhbmQgaXQgcGFzc2VzIHZhbGlkYXRpb24uIFRoaXMgaGFyZHdhcmUgb25s
-eQ0KPiBoYXMgcG9ydHMgMC00ICg0IHBvcnRzIHBsdXMgMSBDUFUgcG9ydCkuDQoNCj4gV291bGQg
-dGhlIHNhbWUgY2hhbmdlIHVzZWQgaGVyZSBmb3IgcWNhOGsueWFtbCB3b3JrIGZvciB0aGF0IGZp
-bGUgdG9vLA0KPiBpLmUuICJeKGV0aGVybmV0LSk/cG9ydEAiIHBsdXMgcmVnOiBtYXhpbXVtOiA0
-Pw0KDQo+IG54cCxuZXRjLXN3aXRjaC55YW1sIGhhcyBhIHdlYWtlciBmb3JtIG9mIHRoZSBzYW1l
-IGdhcDoNCg0KPiAgICBldGhlcm5ldC1wb3J0czoNCj4gICAgICB0eXBlOiBvYmplY3QNCj4gICAg
-ICBwYXR0ZXJuUHJvcGVydGllczoNCj4gICAgICAgICJeZXRoZXJuZXQtcG9ydEBbMC05YS1mXSQi
-Og0KPiAgICAgICAgICB0eXBlOiBvYmplY3QNCj4gICAgICAgICAgJHJlZjogZHNhLXBvcnQueWFt
-bCMNCg0KPiBBIG5vZGUgbmFtZWQgcG9ydEAxIChubyBldGhlcm5ldC0gcHJlZml4KSBvciBldGhl
-cm5ldC1wb3J0QDEwIGRvZXMgbm90DQo+IG1hdGNoIHRoaXMgcGF0dGVybi4gSW5zdGVhZCBpdCBt
-YXRjaGVzIHRoZQ0KPiAnXihldGhlcm5ldC0pP3BvcnRAWzAtOWEtZl0rJCcgcGF0dGVybiBpbiBl
-dGhlcm5ldC1zd2l0Y2gueWFtbCwgd2hpY2ggaXMNCj4gcmVhY2hlZCB0aHJvdWdoICRyZWY6IGRz
-YS55YW1sIyBhbmQgb25seSBhcHBsaWVzIHR5cGU6IG9iamVjdC4NCg0KPiBTdWNoIGEgbm9kZSBz
-a2lwcyB0aGUgTkVUQyBwb3J0IHNjaGVtYSwgaW5jbHVkaW5nIGRzYS1wb3J0LnlhbWwgYW5kIGl0
-cw0KPiB1bmV2YWx1YXRlZFByb3BlcnRpZXM6IGZhbHNlLCBhbmQgcGFzc2VzIHdpdGhvdXQgYSB3
-YXJuaW5nLg0KDQo+IFNob3VsZCB0aGlzIHBhdGNoIGNvdmVyIG54cCxuZXRjLXN3aXRjaC55YW1s
-IGFzIHdlbGw/DQoNCkNvdWxkIHlvdSBhbnN3ZXIgdGhpcyBzYXNoaWtvIHF1ZXN0aW9uPw0K
+On Sat, Nov 28, 2026 at 04:07:15PM +0800, Liu Chao wrote:
+> get_ether_addr() walks the MAC address string with a fixed six iteration
+> loop, calling hex_to_bin() twice per iteration, and never checks for the
+> terminating NUL.  A short string therefore makes it read past the end of
+> the buffer.  The dev_addr and host_addr module parameters of the legacy
+> gadget drivers are copied into their own kmalloc'ed buffer by
+> param_set_charp(), so the overrun crosses a slab boundary and KASAN
+> reports it at insmod time:
+> 
+>   # insmod g_ether.ko dev_addr=ab
+> 
+>   BUG: KASAN: slab-out-of-bounds in get_ether_addr+0x1ec/0x230
+>   Read of size 1 at addr ffff888009f91f53 by task insmod/70
+>   ...
+>    get_ether_addr+0x1ec/0x230
+>    gether_set_dev_addr+0x6b/0x180
+>    eth_bind+0xfd/0x3b0 [g_ether]
+>    composite_bind+0x1bb/0x7b0
+>    gadget_bind_driver+0x229/0xb00
+>   ...
+>   Allocated by task 70:
+>    __kmalloc_noprof+0x1d1/0x4a0
+>    param_set_charp+0x4a/0x220
+>    parse_args+0x267/0x5c0
+>    load_module+0x4f6a/0x6600
+>   ...
+>   The buggy address is located 0 bytes to the right of
+>    allocated 19-byte region [ffff888009f91f40, ffff888009f91f53)
+> 
+> Besides reading past the end of the string, the loop ignores what
+> hex_to_bin() returns: it yields -1 for a character that is not a hex
+> digit, and that value is shifted and OR'ed into dev_addr unchecked, so a
+> malformed address can be accepted as a valid one and the interface comes
+> up with an address that nobody asked for:
+> 
+>   # insmod g_ether.ko dev_addr=aazz:cc:dd:ee:ff
+>   # cat /sys/class/net/usb0/address
+>   aa:ff:cc:dd:ee:ff
+> 
+> The configfs dev_addr and host_addr attributes of the ECM, EEM, NCM,
+> RNDIS and subset functions reach the same parser through
+> gether_set_dev_addr() and gether_set_host_addr().  Their store handler
+> passes the whole configfs buffer on, so an overrun there stays inside the
+> same object and is never reported, but a malformed address is silently
+> accepted all the same.
+> 
+> Replace the open coded loop with parse_mac_pton() for the delimited
+> notations and hex2bin() for the raw one, and keep the existing
+> eth_random_addr() fallback for everything both of them reject.
+> parse_mac_pton() checks the minimum length and every digit before writing
+> anything to dev_addr, and hex2bin() stops at the first character that is
+> not a hex digit, which the NUL terminator is, so neither reads past the
+> end of the string.
+> 
+> The notations that keep working are the byte pair ones, ':' and '.', in
+> any mixture, and the separator-less "aabbccddeeff".  What stops working
+> is the Cisco notation "aabb.ccdd.eeff" and irregular groupings such as
+> "123456:789abc", which the old loop only accepted because it skipped a
+> delimiter wherever it happened to find one.  Supporting them would need
+> a parser per grouping, so such input is now rejected.
+> 
+> Neither of the two should be missed: they are historical notations that
+> are rarely met these days, and the commit that introduced the loop never
+> said that it accepted them.  That commit only explains that it resolves
+> a FIXME by adding module parameters for stable addresses, so skipping a
+> delimiter wherever one happens to turn up reads as a simplification of
+> the parser rather than as support for non-standard formats.
+> 
+> How a rejected address is reported depends on the caller.  The configfs
+> attributes of the ECM, EEM, NCM, RNDIS and subset functions go through
+> gether_set_dev_addr() and gether_set_host_addr(), which return -EINVAL,
+> so the store fails and the attribute keeps its previous value: writing
+> "aabb.ccdd.eeff" to dev_addr used to succeed and now fails.  The legacy
+> module parameters call the same two setters but silently ignore their
+> error, so the interface keeps the random address that
+> gether_setup_name_default() picked when it was created, with nothing in
+> the log to say why the requested address was not used.  Make both
+> setters warn when get_ether_addr() rejects an address the caller
+> actually supplied, so that the user sees which address was rejected and
+> that a random one is in use; the default case of no address given stays
+> silent.  Also document the accepted formats in the configfs ABI files of
+> all five functions.
+> 
+> Select GENERIC_NET_UTILS so that parse_mac_pton() is built in.
+> 
+> The loop is older than the git history.  It was introduced by the
+> commit 331a2d82bcaf ("[PATCH] USB: ethernet/rndis gadget address params")
+> from v2.6.7 in drivers/usb/gadget/ether.c, and commit 2b3d942c4878 ("usb
+> ethernet gadget: split out network core") copied it into u_ether.c.
+> That commit predates the git conversion and only resolves in the
+> historic tree history.git, so the Fixes: tag points at the start of the
+> official git era, commit 1da177e4c3f4 ("Linux-2.6.12-rc2"), and the
+> commit that actually introduced the loop is named here in prose.
+
+> Link: https://lore.kernel.org/all/20261117090110.3263592-3-liuc63@xiaopeng.com/
+
+Usually we don't put unreferred Link tags. I don't see something like [1] and
+the respective reference in the commit message above.
+
+> Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+
+...
+
+>  static int get_ether_addr(const char *str, u8 *dev_addr)
+>  {
+>  	if (str) {
+> -		unsigned	i;
+> +		bool valid;
+>  
+> -		for (i = 0; i < 6; i++) {
+> -			unsigned char num;
+> +		/* Try the delimited formats first */
+> +		valid = parse_mac_pton(str, dev_addr, ".:");
+> +		if (valid && is_valid_ether_addr(dev_addr))
+> +			return 0;
+>  
+> -			if ((*str == '.') || (*str == ':'))
+> -				str++;
+> -			num = hex_to_bin(*str++) << 4;
+> -			num |= hex_to_bin(*str++);
+> -			dev_addr [i] = num;
+> -		}
+> -		if (is_valid_ether_addr(dev_addr))
+> +		/* Fall back to the raw format */
+> +		valid = hex2bin(dev_addr, str, ETH_ALEN) == 0;
+> +		if (valid && is_valid_ether_addr(dev_addr))
+>  			return 0;
+>  	}
+
+If it's a pr_*(), why not place it here once for all?
+
+>  	eth_random_addr(dev_addr);
+
+	pr_warn("rejected device ethernet address %s, use random\n", str);
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
