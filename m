@@ -1,68 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.77.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031618;
-	b=vr+/ie8QblrNUZsj9EudtEEtWlyQaHlqX62EUsXZ4WLV/xsnonPjuD/NYAFklgUYSzPs
-	 TZqSbrR7GD3I8Qec30q50kbeyqnOypw+t9MqJD/7gwmz9oa2c8CJjMzctHLhDcJ4jDvOv
-	 ArRGkA7oBlJLG3lYY9PIxtzL1clnFXe69YYwuvd+6XPaw1garq2lqbHP182g0U6JlymzW
-	 5NMs4qGkqvVHMsJMOLL7aD0vDSXjcTElf+tlYRIpSiVEBmRha9U7Zqy7v/lAcnKbKT9jY
-	 0WuWrY/8UnWVbQO53vwOnc89sHjFTHeXYVWT6PqucBCVjkyIkKy7XvuknfTjXFmhCAw==
+	t=1796031731;
+	b=BViK7uc2QHgMQ0A6qEY4Kxu9oP3WcHUep1lmaldppB6UNwhhuWhcFL0SOh7nO0tEdh5i
+	 oMtA23AO6QJUw8rb+yKFeL0yo4cELWDyzDesCe1kH1Yb0Pxh1p4J5Um8JuohxFgkjeWQz
+	 U7aebje3xHjUf+FE8xGe5zDTFyMupGsY1gVOAPT4+OaTA2xHWw60rIKeYG+JE7hqawVNO
+	 MxEPweBu5OEID5v4oTzZE8B3Ql1c8wXarhDr27kmHp6axlCfxfvPyg9O2jz3kxTWy9IP4
+	 Nbk0h1A65+HOes5lHT0p+lT+r/+m02OXdiX4qZAzg+zLFMhpxROu4FaSVyr+nhG1lvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031618;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=O5crPKc58BajUv/xf7URTgDl9j4EfyVk4NGq4Tk7/Xo=;
-	b=V6WC6vLV5j6dj+QwXcY120vKM1oUUR+0jM3YODC6aMhN4wL53KhGKL0obyjnJ0LKr4zz
-	 sVon6TBeYFLnGfcx1eXf4zvH24Hh1xjg93RkTNW3+rJqReLxXdW9ocWOnV1XQ+uMToCBZ
-	 h4LDFIUapsCgVyhG1hkaEFsUivNNDSA5EljeLs/KR3pfVmggmVl+LIckbdCUKKg1+9O+x
-	 ZyNeDjv+5HATZV4E3t3tQ+1bYTanfs9HTOW9iuk2BnKVHVHxowqd3ATKzOO6PDFB67JaL
-	 0XUOkmuvTFaq8z7KYgO9SD5PrX+kMBHeYtuj9yaZ3QmzHun+sgog656+BZ6WagbWicg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031731;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-Id:Mime-Version:X-Mailer:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RvfcaecuFXome49gx98O63Hp0Rr7wJJu10CYgg+o6IQ=;
+	b=vfbGezyG5Rf7D8PfVn55C0px2NOypzP1twundUXEnT+lxD82OrAeDa6AGPXmYPgriGGo
+	 yaRLWc5UHaRR6CdOyXK+HjN41TrMK10uaaAn/DA20XkzyKGgEMw0PnzXebEYHCDvklA48
+	 /QCies5RnboI6Gn0hRP1eg2bf0z25OU21SekqAgx9tikhqo+gTFhPII6EZBQtPOHKUstn
+	 mmNGT/jShNLTmahITqv1q8LqrACXb4NvWNuju2fcENvRoNeHDJiq3H/1KQ5LrAXJdlHW8
+	 tayH/aCubrsRmJr7Idl/NgJSTKo2qalLb9Ysviac+EbDPiJeiN047IQjEn/nnJ77yzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVIHj+Tf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=email.cz;
+	spf=pass smtp.mailfrom=email.cz;
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b="Xz/eymBb";
+	arc=none smtp.remote-ip=77.75.77.23
+Received: from mxc.seznam.cz (mxc.seznam.cz [77.75.77.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91334606A325;
-	Mon, 30 Nov 2026 09:40:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE44B606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:42:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE44B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVIHj+Tf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97E371F00897;
-	Mon, 30 Nov 2026 09:40:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031617;
-	bh=O5crPKc58BajUv/xf7URTgDl9j4EfyVk4NGq4Tk7/Xo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DVIHj+TfGTDihlQxLAIfr9qSINEm2qd8z/GbVvj9gzeqVspqrP0i7MdsyYQoJDBfG
-	 +0pTXg8KPyYLIg6IdFUDQ4DuXCkjBxC3JDIM0v2uTq5S3vLSVSTzkcm++1rY65C7aa
-	 KoOTZ7ZcOwnxtT9smIwsXT+a7jyKJDW9pAQzDAqCQTurU23SUgUhPESVPWDhdUUxQr
-	 pNi/zQvwFVa652U4pkic6X/N8i+PYdRLdPn9amOJ/SGfUSePQ5RibW+hDUy9BVcZPL
-	 CYhhUtPMcB7LSnrX/QWwY9TCLWTeYI8cNyPE5QsSn1I0g2USA5XH0dJNE1TBnxs8HF
-	 3pp5rSxB/vsbw==
-From: hawk@kernel.org
-To: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	mkroemeke@cloudflare.com,
-	matt@readmodwrite.com,
-	kernel-team@cloudflare.com,
-	hawk@kernel.org,
-	simon.schippers@tu-dortmund.de,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=Xz/eymBb
+Received: from email.seznam.cz
+	by smtpc-mxc-86dd6649-b7sl4
+	(smtpc-mxc-86dd6649-b7sl4 [2a02:598:96:8a00::1200:585])
+	id 2afae6e7d40e544d2a7468ff;
+	Mon, 30 Nov 2026 10:40:54 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
+	t=1796031654; bh=RvfcaecuFXome49gx98O63Hp0Rr7wJJu10CYgg+o6IQ=;
+	h=From:To:Cc:Subject:Date:Message-Id:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=Xz/eymBb31cIw0lg1pomKeSuXOcYWO8zL2DQR7zvlpFJe3Y1AZCX8Da9astcfYuSA
+	 b4HTatjTuK255WSXfeeWYzWDQofQuQKCVQawFFP6j95WXVfohKKGbY2F2Bz1OBw6Nf
+	 idnLUPpjY2y49G4BL2huGJnu7eWTNUZqr3UnKEVuZw9vTLuOatDabxFz5heFaw8dbt
+	 PAYzHEbuBHLmHeAvueJjPIbWmr8MBHqtyn7rbyw6DTc3b5ufcrLuUU/OhHE4JXzCar
+	 UIciGSoDg+CFto7JjMzqHAH+R1Nv7D6ZyTSe636ZklON5faQPmQzs6MhHhCwz5WBLP
+	 4RKNaFF+jQpxQ==
+Received: from 215-143.ktuo.cz (215-143.ktuo.cz [82.144.143.215])
+	by email.seznam.cz (szn-email-ebox-5.1.36) with HTTP;
+	Mon, 30 Nov 2026 10:40:52 +0100 (CET)
+From: "Tomas Paukrt" <tomaspaukrt@email.cz>
+To: <netdev@vger.kernel.org>
+Cc: "Steffen Klassert" <steffen.klassert@secunet.com>,
+	"Herbert Xu" <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Toshiaki Makita <toshiaki.makita1@gmail.com>
-Subject: [PATCH net 3/3] veth: order rx_notify_masked store in the veth_poll() re-arm path
-Date: Mon, 30 Nov 2026 10:40:00 +0100
-Message-ID: <20261130094000.2022376-4-hawk@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130094000.2022376-1-hawk@kernel.org>
-References: <20261130094000.2022376-1-hawk@kernel.org>
+	"Eric Dumazet" <edumazet@kernel.org>,
+	"Jakub Kicinski" <kuba@kernel.org>,
+	"Paolo Abeni" <pabeni@redhat.com>,
+	"Simon Horman" <horms@kernel.org>,
+	"Miika Komu" <miika@iki.fi>,
+	"Diego Beltrami" <Diego.Beltrami@hiit.fi>,
+	"Kazunori Miyazawa" <miyazawa@linux-ipv6.org>
+Subject: [PATCH ipsec] xfrm: use encap_family when comparing tunnel addresses
+Date: Mon, 30 Nov 2026 10:40:52 +0100 (CET)
+Message-Id: <18m.Zrrn.2XmAJnzOvk9.1h3KIa@seznam.cz>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,106 +74,41 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (szn-mime-2.2.25)
+X-Mailer: szn-email-ebox-5.1.36
+Content-Type: text/plain;
+	charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Jesper Dangaard Brouer <hawk@kernel.org>
+For tunnel mode states, xfrm_state_ok() compares the outer addresses
+with the template using the family of the inner packet instead of the
+encapsulation family.  The kernel generated states already use
+tmpl->encap_family here.
 
-The re-arm path at the end of veth_poll() has the same store sequence
-as __veth_xdp_flush(), without the barrier added in the previous patch.
+With IPv6 in an IPv4 tunnel this compares all 16 bytes, so any garbage
+after the IPv4 address makes the check fail.  This happens e.g. with
+strongSwan after MOBIKE moves an SA from IPv6 to IPv4, and all inbound
+packets of the SA are dropped.
 
-Normally this is safe. The next poll runs in the same NAPI kthread, or
-in softirq on the same CPU, so program order keeps the two stores in
-order. Busy polling breaks this. veth GRO sets the NAPI ID on the skb,
-so a socket can busy-poll the veth NAPI from another CPU. When the busy
-poll loop ends, busy_poll_stop() calls veth_poll() on the busy-polling
-CPU, and the re-arm hands NAPI to the kthread on another CPU:
-
-  busy-poll CPU                   NAPI kthread
-  -------------                   ------------
-  busy_poll_stop()
-    veth_poll()
-      napi_schedule_prep()
-      WRITE_ONCE(masked, true)
-      set_bit(SCHED_THREADED)
-                                  test_bit(SCHED_THREADED)
-                                  veth_poll()
-                                    napi_complete_done()
-                                    smp_store_mb(masked, false)
-  store masked = true lands, overwrites false
-
-The race needs all three: threaded NAPI, busy polling on the same
-queue, and an awake kthread. A kthread that sleeps is woken by
-wake_up_process(), which orders the stores. The result is the same
-latch as in the previous patch. We found this by code review, not in
-production. herd7 confirms it: with the barrier only in
-__veth_xdp_flush(), the veth-busypoll-rearm litmus tests still reach
-the latch. With the helper, they do not. The tests are here:
-
-  https://github.com/netoptimizer/veth-backpressure-performance-testing/pull/15
-
-Move the schedule sequence into a helper, veth_napi_schedule(), and use
-it in both places. Both callers schedule NAPI the same way, so the
-ordering rule now lives in one place.
-
-No functional change for __veth_xdp_flush().
-
-Fixes: 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
-Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Fixes: 76b3f055f389 ("[IPSEC]: Add encapsulation family.")
+Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
 ---
- drivers/net/veth.c | 28 +++++++++++++++-------------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+ net/xfrm/xfrm_policy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 0988c7aadb5e..b0fd49dc839a 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -299,17 +299,23 @@ static void veth_ptr_free(void *ptr)
- 		kfree_skb(ptr);
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index d2e938d4db9a..de1736b745e6 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -3399,7 +3399,7 @@ xfrm_state_ok(const struct xfrm_tmpl *tmpl, const st=
+ruct xfrm_state *x,
+ 		(tmpl->allalgs || (tmpl->aalgos & (1<<x->props.aalgo)) ||
+ 		 !(xfrm_id_proto_match(tmpl->id.proto, IPSEC_PROTO_ANY))) &&
+ 		!(x->props.mode !=3D XFRM_MODE_TRANSPORT &&
+-		  xfrm_state_addr_cmp(tmpl, x, family)) &&
++		  xfrm_state_addr_cmp(tmpl, x, tmpl->encap_family)) &&
+ 		(if_id =3D=3D 0 || if_id =3D=3D x->if_id);
  }
  
-+static void veth_napi_schedule(struct veth_rq *rq)
-+{
-+	if (!napi_schedule_prep(&rq->xdp_napi))
-+		return;
-+
-+	WRITE_ONCE(rq->rx_notify_masked, true);
-+	/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED */
-+	smp_wmb();
-+	__napi_schedule(&rq->xdp_napi);
-+}
-+
- static void __veth_xdp_flush(struct veth_rq *rq)
- {
- 	/* Write ptr_ring before reading rx_notify_masked */
- 	smp_mb();
--	if (!READ_ONCE(rq->rx_notify_masked) &&
--	    napi_schedule_prep(&rq->xdp_napi)) {
--		WRITE_ONCE(rq->rx_notify_masked, true);
--		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED */
--		smp_wmb();
--		__napi_schedule(&rq->xdp_napi);
--	}
-+	if (!READ_ONCE(rq->rx_notify_masked))
-+		veth_napi_schedule(rq);
- }
- 
- static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
-@@ -1001,12 +1007,8 @@ static int veth_poll(struct napi_struct *napi, int budget)
- 	if (done < budget && napi_complete_done(napi, done)) {
- 		/* Write rx_notify_masked before reading ptr_ring */
- 		smp_store_mb(rq->rx_notify_masked, false);
--		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
--			if (napi_schedule_prep(&rq->xdp_napi)) {
--				WRITE_ONCE(rq->rx_notify_masked, true);
--				__napi_schedule(&rq->xdp_napi);
--			}
--		}
-+		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
-+			veth_napi_schedule(rq);
- 	}
- 
- 	/* Release backpressure per NAPI poll */
 -- 
 2.43.0
-
