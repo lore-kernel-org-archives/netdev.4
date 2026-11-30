@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030105;
-	b=JOadCqwOsJ1iwqfcjZ4JB2rdzSpCe+0gnLPwvWvFRGaD3+DtwiZLyW9QZBdVDi6SXLm3
-	 vAbrJFGH/aH/LCZl6BfI+vZMuPdLIdk8Q/DcOcHzGtSY5g2ws/PeJ1jo7EfyWGa/NzLzc
-	 HxYindfdE/OGnChBPcfAo2t2DI1v4zP4OiJNYZKGL+guSgj5+qGYDB4J3LiUuhYrg2s2n
-	 ZEN49Nc0QTisBaNf49YDj9EYoTdSoAwd8+UxETZxsp+rTDPx+m/jyvTB8NocUAZwobvNW
-	 nCFJwlP+ehtg032Dgxm55GhhZfHuc1e7OqCWnmt2yMZHIg4OQYUj115OnTAaERzS42w==
+	t=1796030107;
+	b=foX/nN5wJ4Hjj0PX/Bz0YVzg02Alxcb8Y3Wfy133jnDfTr/42wCBg0EX6/P6LRHB9IGy
+	 lTs8mA5lDYJ2+V94b6n6qOaPaa9nRRH7x5+MYLR7K2t53/78WZslYtMf0GLcznj/Ez7YB
+	 AU9eQ6El6f2zvuPCreLz1z/D3EHc17pn7HQ6J7YodbLG/MdG7oNOpQCrXjd+YxafoO1An
+	 RDfDgOy+oWa6scNaRAuO/Bvi8qZN5QHlFUdaSzgsvIoDeE3vN2TkOY/6KhWD6ETdM0lhW
+	 UEnnb8oXjCXXXJy6zJbK2jEpqGJWkdTd1R3r2KVUvkiG2IgZUSf+Tz0Xt/ZugFArdiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030107;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=iB9ME09GW6CmsY+k+yV51/xrYq6/QDBiZWnbJ6v9Vis=;
-	b=aArodyzwx+4vWqx0Vz4xh5IHQJhS09BeR73mNfwLkx5Ls4bF9BC357Pxq79hQhHhsNlM
-	 bNTfXHJuM3GX4hT14ntftWcvlVsC6Uxujts9I9BePjbkNeCd20r0lDbHidFtP3oOBDTQc
-	 p7R4kJuOH74YWfkXYbrU8PgaXbOsQ2PRcJ+Y3r//f/r/+4eOVH5I8qVi7vV1hnmXd/ZQH
-	 g6gIIS/x8NOJb7YTiyK0Au+5xuhTyRDIV5FqBJeWJiuh7skEKPNNrSO6ujfXLq9fx+0GS
-	 wV+VTNofKuTHwe4hQclgwFSLsXs7AAl90gTpdI67F7qc28SoZLR3o4lEJuSTdUChenw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1khyKxyKqaVm/bN/C4kiBhWx5BEcuf03JYGExzlqvUo=;
+	b=I8Jub+SWbH8uDYKSiDqL/bMEdaFPpDIsOL2HZd3EC4JGczt7PpSvkedGYugEf8XJB9Bx
+	 gN5RAZk1YWFW1nTfrth7PHe5azxfgRnTGV1Ud5SWz6B36ycBXn1eTgya/ABvLiZr9F/fi
+	 4veWka25IS3U4Y9qxV7iyOyeY++YldZ0n2IhvmFk8SInIYyQG78vL1x8XzW/JGjZ5VMUE
+	 M/Ls4SJD6SJMuguBpc7t+WUZgpWPCfS36GlmVHoes8bFwpPFaCw3Kd7aRjcIhbr0gjzMu
+	 OAuFHaVouhn+fR0+ff08023xBM/9PSSmKB0L27nAQqWBMFlG4iWI3Fs6Ca4iAwKppYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=octane.security;
 	spf=pass smtp.mailfrom=octane.security;
-	dkim=pass header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=Wl40h5wA;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=H+PcHJ4k;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00BA606A325
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:15:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A00BA606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E6C606A330
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:15:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E6C606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=octane.security
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=octane.security
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=Wl40h5wA
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385c497bf94so13173680eec.1
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 01:15:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=H+PcHJ4k
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3863db981d4so14297368eec.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 01:15:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=octane.security; s=google; t=1796030104; x=1796634904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iB9ME09GW6CmsY+k+yV51/xrYq6/QDBiZWnbJ6v9Vis=;
-        b=Wl40h5wAlUa7daZxugUV18yhDkd+DAF/bAqv0h6o54l3TpMky03C0dfWMU0cNpm3EZ
-         U3J8htRHUmi1EtNZ0rHA0ZhwsvqBZixGw1br9y/QbyzwQneRRFjEwvzlNhas1d/KrVzD
-         NnTiB/cTrRcOKwg2HyXMZZZnVc2hVmhA1upzy4WPy0NvZjR5wdvb7rppWxR1i/zsgnae
-         nLpcKIrcRbG6/TJeYiFMl11B8SC+vUzfKDwW5oK+dL+EQNffr36qQiUrMJX3fnALNvkz
-         AIRJEUHLE3LGrdiiEWKCvsTPSRAzC9/CVra6o1Bw0BoshcnY0MpzL0+2XmcRbQeHa/GN
-         4YPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796030104; x=1796634904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=octane.security; s=google; t=1796030106; x=1796634906; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iB9ME09GW6CmsY+k+yV51/xrYq6/QDBiZWnbJ6v9Vis=;
-        b=i7O685nfzjKKHRCx1sqKy8Mze9lGcxPFyleKQX+zvCBoDNIlygeaoCH/izSnhGjOn7
-         1ghsSjkzATaWbF+5EpVrhV/3rNuy5CHxKP66HuUyM8sJMvJ5X6CUoSfc2RsD++nwlckw
-         M2X0GRDifdtvGYcsHBu4HA7PDH0DI9L/07SUbidd6B1kdHHr6pgie+o1hVSh358cKbk+
-         +V9QQWojJ6Cp6gDJn8KsbdRVbZ3bPjZlRSR+VFLm8yXbsqXjWmwPAEWwhKhgcm5cNLbq
-         TQxqw+qXSq0oLu73OLfcdAY5FUKjnSs1IvcDHk2HAxlyqmmg3US86/lDnQhlY3ibRblK
-         ZLeg==
-X-Gm-Message-State: APuU4Z+MJ52v6zO1uz5oM2iFQdMGrRXPVp6lIeCPyEJ+rsH/LU/J83u5
-	im+zkBooR7D8Jf0ZmGO1BEFN+XItObDBlZ9AGPam92Q6PWn6a9NS6mwAzE0W66MT0kqM/pzalNi
-	OIi2M
-X-Gm-Gg: AZFdTZfkXyWQnHR7bYbCcGtFC2E1+lvM7ie+Z83vv0tkz9e8U5VKAZmtWyZyrQUDP6A
-	CNkOtk2izBE/ScpB3RZig/TcvsBt/bvCMyaQspcba6OEq4RXfDZr2tWty5PHUiwK379SBJR6i5h
-	+PRliNoyzQ7GH4aPSnLJcFYNxLjuvC3u2ow50IP2/3S0Ccou2TNRPpfMSBIPBkQcerOOI5Y8yE6
-	fFo9FvaEDLOzxYGTSCgpoiRb7TqHZbRWmxfdGYSjanBV/Ap8+6RI0N20idW/BzoU7peQq4hFMEd
-	OEPcXjtC8HJ3P89pckBRlZQMlfurUUdJcmZOMG9LQfU1wfHLOm6tpdd05JRAF2TytoHd1t7+YLl
-	IGxuOdfk5kWQWTK0R1G66x3d7W9cWUB2+Tkmj9EbOju1tEMD12KRgH7LzAewBGYHLD0jGry3pto
-	HIYIurJ2XKYMhtkXSqLlmJLgBitBdZZUbipYMJkfuOMxrXzJ/yxc0dpWApU/BWk3BAAM9sfZ6pA
-	tH5vEnZKoY228W6v/ezd1zg3vRZ4w7pVoWB0ninKoEe2GtMyOVISu+injXC3JgD+qjt6+58MPxd
-	wBdvKAWKqIxedHcJKr01qmo+85QhFtBqw3A46GMEDNLttoUXKcaYdLhURhfq+nxlb2rUkXVOC6C
-	YGnjRVQH9H2kTZV94fKboFqH9rrZi1c9XjnQllphisSokac6o
-X-Received: by 2002:a05:7301:4718:b0:380:9c6f:ad0a with SMTP id 5a478bee46e88-3856e63b224mr31956715eec.10.1796030103303;
-        Mon, 30 Nov 2026 01:15:03 -0800 (PST)
+        bh=1khyKxyKqaVm/bN/C4kiBhWx5BEcuf03JYGExzlqvUo=;
+        b=H+PcHJ4kIGXrQfUzuU6v76XYzyuiThMar73DZZR8qcVy8lKGYf4Xq6l8/WSdCkf4gS
+         XCbxeZ/f524eQudrwUo4EMj9CJvN3Go1Higs237kScH1rl2gLA+wwiN8OLl3yNt+YBZ9
+         L8yJaIP9fSPohIaH9ciVD0WTHpe/ol5UAMJPBH0jgT1HjlkvXwZBd1Xt07YxkOTfRhSK
+         JfBMhHIVLXPT4jpHkplIGZSlUQw+GzdBSSAnHOTIFwC2mdPvl/YTXUNzx6M2q87LuC/s
+         R+6s3wqFTmt7geLmYa9P/DMDShh1sYNtvOU8paXVOW02MSOBuF2HWgg+SDQc7n2D1NU7
+         3Nzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796030106; x=1796634906;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1khyKxyKqaVm/bN/C4kiBhWx5BEcuf03JYGExzlqvUo=;
+        b=2VYQXJrZxDUkavPrPnVDlU15YFNbiA/4XKu4/SftMTz2xQqZQnr6KsJB4dhyol73cS
+         n0eO6C5pDrpBkvN+KlIhJb8+oLxKkfOr4DK1VDUksS3QrnTj1mT6Nj6Yaa9N6lMnQtt2
+         BIxVNbTNIe40wSfCoPwzwFjxBe9haxre5bZZ7xU6aPESBZp+vEdx7rXWwHMWw9qW+EKC
+         tBKy4k6LmIKQHMm9JrakMoCFrJphvwUIS+l8E3nKTSmTdFvVckh8STDNyNn7iWU3rJ16
+         wI1unalhO6I5IJ89UMR1YrPliKRaJuSAflxfAF6gBX8XZTxPxl9iKhjwKYsqOzkghUTS
+         b5+w==
+X-Gm-Message-State: APuU4Z/WY5IXxGS+fpj1uvxDCq703/2vDXNSXyqUhxdL/q7v8loqH4ZF
+	IeOPr15bXVUrc50ecigdfNp1noAkw4aNTRIz0suTC3xpStupRFqZB6NYGSIG8CQTHHq3A5eivB1
+	sdUse
+X-Gm-Gg: AZFdTZe/vA40Rr094ZVcNn5caMwQkeAzEvsNgXsBGVTGE9IlckFxerq5kgGKFE3vutf
+	CTQz9R0NMuZ2EFXIIEpZarc27yTThNVt8GaO4xGe+Zrh4KftRe1EKmXIJYdW5Hy2js+QI5rIjbP
+	8xiEy6z9EViG6m3YiTQgLOgxanGgiKrXhmPlm7lbsbV00KwaxZnm8smZNCZ6kYodYgFNKkPwaGc
+	ickPFYt/KbMGENTVrqbP1/kp0bm7WzJ7XOFoVnPKDT1Do+v9521yP7HiU1WWCwVIXtXXfl67U+H
+	U0wAu28VMbuVWPOTNTBwYvIrHhNVZt8jrTMnYV61jfPEk27u2K3vu7UN7DlLFJubfgeauflLcZj
+	JshpbMb9IH74zTCcsbysLC+P5LtIMGLafECv8fztnjtWDNORQJv1UEdcUABRQUCnvtz0lXskchD
+	ZucBhxdsGkaS9AlNQi5jmOZ2RCZzDTsIlw2KzlB/NifLpssGl7CGX0M2L+A5r7URoFRNEG9St/K
+	tIcmYgNNcvz98KH7LDIGJV++0BMDUZh2gPC7rUii9f119rTFOMKj7x+Xgir3eN8+2Itv9CkRLwD
+	5GnGghmEjRuQLkhbBj311BAJdbWFCMETluTDOjPJH4Kc1mUW0uaZXVUtk+/bJLNNNbo33/3z8QU
+	ABWTJYZTBjMK/LgC1qKlyf9hnchcWJC4QB3pIh8vJ1iazLkVN
+X-Received: by 2002:a05:693c:88ce:10b0:387:13e7:d0bf with SMTP id 5a478bee46e88-38713e7d611mr866579eec.12.1796030106138;
+        Mon, 30 Nov 2026 01:15:06 -0800 (PST)
 Received: from localhost.localdomain ([103.47.169.47])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm13869349eec.22.2026.11.30.01.14.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm13869349eec.22.2026.11.30.01.15.03
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 01:15:02 -0800 (PST)
+        Mon, 30 Nov 2026 01:15:05 -0800 (PST)
 From: Shubham Antil <shubham@octane.security>
 To: netdev@vger.kernel.org
 Cc: Simon Horman <horms@kernel.org>,
 	gio@octane.security,
 	David Heidelberg <david@ixit.cz>,
 	oe-linux-nfc@lists.linux.dev
-Subject: [PATCH net v9 0/4] nfc: nci: uart: split lifecycle teardown fixes
-Date: Mon, 30 Nov 2026 14:44:52 +0530
-Message-ID: <20261130091456.62379-1-shubham@octane.security>
+Subject: [PATCH net v9 1/4] nfc: keep devices shut down until registration completes
+Date: Mon, 30 Nov 2026 14:44:53 +0530
+Message-ID: <20261130091456.62379-2-shubham@octane.security>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261130091456.62379-1-shubham@octane.security>
+References: <20261130091456.62379-1-shubham@octane.security>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,66 +102,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The v8 series combined core lifecycle work and its Marvell implementation
-in one large patch.  This submission keeps the UART lifecycle work
-separate from the other reported bugs and divides it into four reviewable
-steps:
+nfc_allocate_device() leaves shutting_down clear until unregister begins.
+A driver which publishes transport callbacks during registration can
+therefore receive an early request before registration has completed.
 
-  1. keep NFC request admission closed until registration completes
-  2. coordinate NCI command shutdown and transport flushing in the core
-  3. serialize and quiesce the generic NCI UART callbacks
-  4. adopt those lifecycle helpers in nfcmrvl
+Initialize the device in the shutting-down state, use one-copy stores
+when registration opens and closes admission, and only admit requests
+after the device has been fully registered.
 
-This series depends on the two-patch NCI UART driver-selection submission.
-Its patch IDs are recorded below so tooling can resolve the prerequisite.
+Discovered during an AI-assisted source audit using OpenAI Codex,
+gpt-5.6-sol. The early-publication condition was reproduced by racing
+NFC_CMD_DEV_UP with NCIUARTSETDRIVER on a pty-backed transport. An earlier
+high-concurrency pre-fix run also hit a general-protection fault in
+nfcmrvl_nci_uart_tx_start() with nu->drv_data still NULL. Patch development
+and test planning used the same assistant.
+Confirmed with repeated pty-backed NCI UART registration, open, reset, and
+hangup cycles. No physical NFC controller was available.
 
-The issues were found during an AI-assisted source audit using OpenAI
-Codex, gpt-5.6-sol.  The UART teardown issue was reproduced on a clean stock
-v7.3-rc1 kernel with 318 KASAN slab-use-after-free reports in
-nci_uart_write_work() after nci_uart_tty_close() freed tx_skb.  A separate
-high-concurrency pre-fix run hit a general-protection fault in
-nfcmrvl_nci_uart_tx_start() with nu->drv_data still NULL.  The remaining
-core timing condition was exercised through repeated lifecycle and
-incomplete-RX close tests, but no separate pre-fix failure was isolated.
-Patch development and test planning used the same assistant.
+Fixes: 9674da8759df ("NFC: Add firmware upload netlink command")
+Assisted-by: LLM (OpenAI Codex, gpt-5.6-sol)
+Signed-off-by: Shubham Antil <shubham@octane.security>
+---
+ net/nfc/core.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-The prerequisite mail patches and each patch in this series were applied
-to the base below on the Linux test host.  The affected NFC objects built
-after every patch with W=1 and sparse.  A KASAN, UBSAN, and lockdep kernel
-completed 20 concurrent driver-selection races, five publication tests,
-five open/down/reopen/unregister lifecycle tests, and a partial-RX
-close-time regression test without a diagnostic or leaked device.  No
-physical Marvell controller was available.
-
-Changes since v8:
-
-  - move the UART lifecycle work into its own submission
-  - split NFC admission, NCI core, generic UART, and nfcmrvl changes
-  - declare the driver-selection series as an explicit prerequisite
-  - avoid a receive gap while NCI_INIT transitions to NCI_UP
-  - drain close-time responses before the final command cancel
-  - combine UART queue admission and wakeup under one transmit lock
-  - preserve frame boundaries through ordered tty queue acceptance
-  - reject a close-time reset when an RX frame is incomplete
-  - reject firmware download on a poisoned UART transport
-  - add the requested AI-assistance trailer
-
-Shubham Antil (4):
-  nfc: keep devices shut down until registration completes
-  nfc: nci: coordinate transport shutdown in the core
-  nfc: nci: uart: quiesce callbacks during teardown
-  nfc: nfcmrvl: adopt the NCI UART lifecycle helpers
-
- drivers/nfc/nfcmrvl/main.c    |  46 +++++-
- drivers/nfc/nfcmrvl/nfcmrvl.h |   4 +
- drivers/nfc/nfcmrvl/uart.c    |  63 ++++++-
- include/net/nfc/nci_core.h    |  21 +++
- net/nfc/core.c                |   7 +-
- net/nfc/nci/core.c            |  83 +++++++---
- net/nfc/nci/rsp.c             |   3 +
- net/nfc/nci/uart.c            | 366 ++++++++++++++++++++++++++++++++++++++----
- 8 files changed, 532 insertions(+), 61 deletions(-)
-
+diff --git a/net/nfc/core.c b/net/nfc/core.c
+index f52166929..685d1727d 100644
+--- a/net/nfc/core.c
++++ b/net/nfc/core.c
+@@ -1065,6 +1065,9 @@ struct nfc_dev *nfc_allocate_device(const struct nfc_ops *ops,
+ 	if (!dev)
+ 		return NULL;
+ 
++	/* Reject requests until registration has finished. */
++	dev->shutting_down = true;
++
+ 	rc = ida_alloc(&nfc_index_ida, GFP_KERNEL);
+ 	if (rc < 0)
+ 		goto err_free_dev;
+@@ -1133,7 +1136,7 @@ int nfc_register_device(struct nfc_dev *dev)
+ 			dev->rfkill = NULL;
+ 		}
+ 	}
+-	dev->shutting_down = false;
++	WRITE_ONCE(dev->shutting_down, false);
+ 	device_unlock(&dev->dev);
+ 
+ 	rc = nfc_genl_device_added(dev);
+@@ -1167,7 +1170,7 @@ void nfc_unregister_rfkill(struct nfc_dev *dev)
+ 		rfk = dev->rfkill;
+ 		dev->rfkill = NULL;
+ 	}
+-	dev->shutting_down = true;
++	WRITE_ONCE(dev->shutting_down, true);
+ 	device_unlock(&dev->dev);
+ 
+ 	if (rfk) {
 
 base-commit: 30c71476d842b094651bd7712f6c8ee8716147d0
 prerequisite-patch-id: da5eea669279340f2925f9be0d203fd3bc407cc5
