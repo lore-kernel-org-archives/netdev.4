@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031614;
-	b=XLtW/puBaBbl5nn1lkOSD1vIy4Uqp14bPf+loqhQE9Ce4RnNy7X00OWVt4NOP0Lj3UH7
-	 sfGwNYIRpyl/5s2HJVIBLU1vAK10Y5W3ECaEVmjsUyTBWk44aE+WmJJKJt/eAO9kRaC0h
-	 tQDyoFPC0HZXMzjvu+cBtyM1XQ36Vn69LdnVGeRZkSsGypzlzju88zFO7GQ6MYL28pleP
-	 rqoyTEZHrArH6ZS0Nu3YbnecvKaqHyPgdqPK4PsFaxFjliTcCnK7vqY9egCCFzA2dElDg
-	 WCAAJDiapcFusSce1k1XIBRQZiNiPa9AfL2aOqbm31vNLkMsqJ9rCNKCPOGVWVbzPHg==
+	t=1796031618;
+	b=vr+/ie8QblrNUZsj9EudtEEtWlyQaHlqX62EUsXZ4WLV/xsnonPjuD/NYAFklgUYSzPs
+	 TZqSbrR7GD3I8Qec30q50kbeyqnOypw+t9MqJD/7gwmz9oa2c8CJjMzctHLhDcJ4jDvOv
+	 ArRGkA7oBlJLG3lYY9PIxtzL1clnFXe69YYwuvd+6XPaw1garq2lqbHP182g0U6JlymzW
+	 5NMs4qGkqvVHMsJMOLL7aD0vDSXjcTElf+tlYRIpSiVEBmRha9U7Zqy7v/lAcnKbKT9jY
+	 0WuWrY/8UnWVbQO53vwOnc89sHjFTHeXYVWT6PqucBCVjkyIkKy7XvuknfTjXFmhCAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CGu53c5/XkXhrIcNXVwyQTXK9ix0NZPKTLryfO4P7v4=;
-	b=IDkHlel1SZuEb1/VoVcovzeblVaI69JcPNTllEYThyr0eM1LtqBjo8EIkwLf/3CXH3MJ
-	 LWFnV6xEzUruG6XLpremefzPh8ye5CnNLCK+Eqd7RNtAV0gbIEOInGYiwpmZFcIx7nsG7
-	 Aj8z7tF7TSure3jqgGLSGW7HCRpxfHFMOEBtWMj8Tm24Xvx4V3XCvXS5yHzW01U+D1lA/
-	 98lSbrsTE0mZNXvXaiJfHiG08hBeH+1Gu30RGfxw7SywfMPQqwNYIagoG02Arj+yYdZNw
-	 KreHsk8f2mrFL3GPqFTuQD9reixjkGoyzGvC47vN1rcU2hMEIKMNzRC8tM6e1e9s0yw==
+	bh=O5crPKc58BajUv/xf7URTgDl9j4EfyVk4NGq4Tk7/Xo=;
+	b=V6WC6vLV5j6dj+QwXcY120vKM1oUUR+0jM3YODC6aMhN4wL53KhGKL0obyjnJ0LKr4zz
+	 sVon6TBeYFLnGfcx1eXf4zvH24Hh1xjg93RkTNW3+rJqReLxXdW9ocWOnV1XQ+uMToCBZ
+	 h4LDFIUapsCgVyhG1hkaEFsUivNNDSA5EljeLs/KR3pfVmggmVl+LIckbdCUKKg1+9O+x
+	 ZyNeDjv+5HATZV4E3t3tQ+1bYTanfs9HTOW9iuk2BnKVHVHxowqd3ATKzOO6PDFB67JaL
+	 0XUOkmuvTFaq8z7KYgO9SD5PrX+kMBHeYtuj9yaZ3QmzHun+sgog656+BZ6WagbWicg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0j2dX7e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVIHj+Tf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 603DE606A31C;
-	Mon, 30 Nov 2026 09:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91334606A325;
+	Mon, 30 Nov 2026 09:40:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0j2dX7e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC411F008A0;
-	Mon, 30 Nov 2026 09:40:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DVIHj+Tf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97E371F00897;
+	Mon, 30 Nov 2026 09:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031613;
-	bh=CGu53c5/XkXhrIcNXVwyQTXK9ix0NZPKTLryfO4P7v4=;
+	s=k20260515; t=1796031617;
+	bh=O5crPKc58BajUv/xf7URTgDl9j4EfyVk4NGq4Tk7/Xo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J0j2dX7ePSfqtU2WAXWjOGPAR5B5iN8Vm2c48n4Kjm9vZnXgEADKxsQchOgba6BwT
-	 gT1cYf20NDN0cCBChlEz9GRQa/goW03Ja0USY2V1UPxrYrDTLRW0FY6fNhFcXZ4I7g
-	 jDgLUfvQS+v4IiO+bfYURzA7XLf9u4sMxfrFebf881jUYyZwIbz3abWKa78EZ5x7Kf
-	 S5pcObj/AiM8MyL2QUe/sUIC1CpcLHXrd+IiYNcP7wEYlpJC+DEsmx6Lckemgh3fNc
-	 +SBNE9Y2ygv+f2FNreq0dQKoRu0Br0ep34F3xU7GtLYVfWgAEnq+JTdly/oJRMyzZx
-	 pkCCqdQgKvpIA==
+	b=DVIHj+TfGTDihlQxLAIfr9qSINEm2qd8z/GbVvj9gzeqVspqrP0i7MdsyYQoJDBfG
+	 +0pTXg8KPyYLIg6IdFUDQ4DuXCkjBxC3JDIM0v2uTq5S3vLSVSTzkcm++1rY65C7aa
+	 KoOTZ7ZcOwnxtT9smIwsXT+a7jyKJDW9pAQzDAqCQTurU23SUgUhPESVPWDhdUUxQr
+	 pNi/zQvwFVa652U4pkic6X/N8i+PYdRLdPn9amOJ/SGfUSePQ5RibW+hDUy9BVcZPL
+	 CYhhUtPMcB7LSnrX/QWwY9TCLWTeYI8cNyPE5QsSn1I0g2USA5XH0dJNE1TBnxs8HF
+	 3pp5rSxB/vsbw==
 From: hawk@kernel.org
 To: netdev@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -57,9 +57,9 @@ Cc: bpf@vger.kernel.org,
 	John Fastabend <john.fastabend@gmail.com>,
 	Stanislav Fomichev <sdf@fomichev.me>,
 	Toshiaki Makita <toshiaki.makita1@gmail.com>
-Subject: [PATCH net 2/3] veth: order rx_notify_masked store before __napi_schedule()
-Date: Mon, 30 Nov 2026 10:39:59 +0100
-Message-ID: <20261130094000.2022376-3-hawk@kernel.org>
+Subject: [PATCH net 3/3] veth: order rx_notify_masked store in the veth_poll() re-arm path
+Date: Mon, 30 Nov 2026 10:40:00 +0100
+Message-ID: <20261130094000.2022376-4-hawk@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130094000.2022376-1-hawk@kernel.org>
 References: <20261130094000.2022376-1-hawk@kernel.org>
@@ -74,90 +74,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marek Kroemeke <mkroemeke@cloudflare.com>
+From: Jesper Dangaard Brouer <hawk@kernel.org>
 
-__veth_xdp_flush() stores rx_notify_masked = true and then calls
-__napi_schedule(). With threaded NAPI, ____napi_schedule() sets
-NAPI_STATE_SCHED_THREADED with a relaxed set_bit() before
-wake_up_process(). An awake NAPI kthread in napi_thread_wait() sees the
-bit with test_bit(), without the barriers in wake_up_process().
+The re-arm path at the end of veth_poll() has the same store sequence
+as __veth_xdp_flush(), without the barrier added in the previous patch.
 
-On weakly ordered CPUs such as ARM64, the rx_notify_masked store can
-become visible after the set_bit(). The kthread can then complete a
-full poll in between (masked is rq->rx_notify_masked):
+Normally this is safe. The next poll runs in the same NAPI kthread, or
+in softirq on the same CPU, so program order keeps the two stores in
+order. Busy polling breaks this. veth GRO sets the NAPI ID on the skb,
+so a socket can busy-poll the veth NAPI from another CPU. When the busy
+poll loop ends, busy_poll_stop() calls veth_poll() on the busy-polling
+CPU, and the re-arm hands NAPI to the kthread on another CPU:
 
-  producer CPU                    NAPI kthread
-  ------------                    ------------
-  WRITE_ONCE(masked, true)
-  set_bit(SCHED_THREADED)
+  busy-poll CPU                   NAPI kthread
+  -------------                   ------------
+  busy_poll_stop()
+    veth_poll()
+      napi_schedule_prep()
+      WRITE_ONCE(masked, true)
+      set_bit(SCHED_THREADED)
                                   test_bit(SCHED_THREADED)
                                   veth_poll()
                                     napi_complete_done()
                                     smp_store_mb(masked, false)
   store masked = true lands, overwrites false
 
-  any producer CPU, later
-  __veth_xdp_flush()
-    masked is true: skip NAPI
-
-Now rx_notify_masked is true while NAPI is idle. __veth_xdp_flush()
-never schedules NAPI again, and the ring stays full. We saw this on
-ARM64 (Ampere Altra Max) with threaded NAPI and a qdisc on the veth:
-the TXQ stayed stopped. With the previous patch, the watchdog recovers
-it after 5 seconds.
-
-Without a qdisc, veth_xmit() drops the packet instead of stopping the
-TXQ. The stuck queue then silently drops all its packets, until the
-receiving veth goes down or the last of XDP and GRO is turned off on
-it. Kernels before commit dc82a33297fc ("veth: apply qdisc backpressure
-on full ptr_ring to reduce TX drops") drop in the same way, with or
-without a qdisc.
-
-Commit 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
-opened this window in v5.17, when it moved napi_schedule_prep(), a
-fully ordered atomic, before the store.
-
-Add smp_wmb() between the store and __napi_schedule(). On the kthread
-side, the test_bit() control dependency and the napi_complete_done()
-cmpxchg order the later smp_store_mb(). On x86_64 smp_wmb() is only a
-compiler barrier.
-
-The ordering gap is in the threaded NAPI handoff: ____napi_schedule()
-sets NAPI_STATE_SCHED_THREADED with a relaxed set_bit(). A barrier there
-would also cover other drivers with the same pattern. This patch fixes
-veth only, to keep the stable backport small. A core change can follow
-separately.
-
-Verified with herd7 7.58, with the LKMM of v6.18.65 and with herd7's
-arm64 model. Without smp_wmb(), every test reaches the bad state:
-rx_notify_masked is true while NAPI is idle. With smp_wmb() in
-__veth_xdp_flush(), the producer handoff tests report Never, also with
-two producers, with two polls by the kthread, and for arm64 with
-dmb ishst. The tests and results are here:
+The race needs all three: threaded NAPI, busy polling on the same
+queue, and an awake kthread. A kthread that sleeps is woken by
+wake_up_process(), which orders the stores. The result is the same
+latch as in the previous patch. We found this by code review, not in
+production. herd7 confirms it: with the barrier only in
+__veth_xdp_flush(), the veth-busypoll-rearm litmus tests still reach
+the latch. With the helper, they do not. The tests are here:
 
   https://github.com/netoptimizer/veth-backpressure-performance-testing/pull/15
 
+Move the schedule sequence into a helper, veth_napi_schedule(), and use
+it in both places. Both callers schedule NAPI the same way, so the
+ordering rule now lives in one place.
+
+No functional change for __veth_xdp_flush().
+
 Fixes: 68468d8c4cd4 ("veth: fix races around rq->rx_notify_masked")
-Suggested-by: Matt Fleming <matt@readmodwrite.com>
-Signed-off-by: Marek Kroemeke <mkroemeke@cloudflare.com>
 Signed-off-by: Jesper Dangaard Brouer <hawk@kernel.org>
 ---
- drivers/net/veth.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/veth.c | 28 +++++++++++++++-------------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index 819ae6141b41..0988c7aadb5e 100644
+index 0988c7aadb5e..b0fd49dc839a 100644
 --- a/drivers/net/veth.c
 +++ b/drivers/net/veth.c
-@@ -306,6 +306,8 @@ static void __veth_xdp_flush(struct veth_rq *rq)
- 	if (!READ_ONCE(rq->rx_notify_masked) &&
- 	    napi_schedule_prep(&rq->xdp_napi)) {
- 		WRITE_ONCE(rq->rx_notify_masked, true);
-+		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED */
-+		smp_wmb();
- 		__napi_schedule(&rq->xdp_napi);
- 	}
+@@ -299,17 +299,23 @@ static void veth_ptr_free(void *ptr)
+ 		kfree_skb(ptr);
  }
+ 
++static void veth_napi_schedule(struct veth_rq *rq)
++{
++	if (!napi_schedule_prep(&rq->xdp_napi))
++		return;
++
++	WRITE_ONCE(rq->rx_notify_masked, true);
++	/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED */
++	smp_wmb();
++	__napi_schedule(&rq->xdp_napi);
++}
++
+ static void __veth_xdp_flush(struct veth_rq *rq)
+ {
+ 	/* Write ptr_ring before reading rx_notify_masked */
+ 	smp_mb();
+-	if (!READ_ONCE(rq->rx_notify_masked) &&
+-	    napi_schedule_prep(&rq->xdp_napi)) {
+-		WRITE_ONCE(rq->rx_notify_masked, true);
+-		/* Order rx_notify_masked before NAPI_STATE_SCHED_THREADED */
+-		smp_wmb();
+-		__napi_schedule(&rq->xdp_napi);
+-	}
++	if (!READ_ONCE(rq->rx_notify_masked))
++		veth_napi_schedule(rq);
+ }
+ 
+ static int veth_xdp_rx(struct veth_rq *rq, struct sk_buff *skb)
+@@ -1001,12 +1007,8 @@ static int veth_poll(struct napi_struct *napi, int budget)
+ 	if (done < budget && napi_complete_done(napi, done)) {
+ 		/* Write rx_notify_masked before reading ptr_ring */
+ 		smp_store_mb(rq->rx_notify_masked, false);
+-		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring))) {
+-			if (napi_schedule_prep(&rq->xdp_napi)) {
+-				WRITE_ONCE(rq->rx_notify_masked, true);
+-				__napi_schedule(&rq->xdp_napi);
+-			}
+-		}
++		if (unlikely(!__ptr_ring_empty(&rq->xdp_ring)))
++			veth_napi_schedule(rq);
+ 	}
+ 
+ 	/* Release backpressure per NAPI poll */
 -- 
 2.43.0
 
