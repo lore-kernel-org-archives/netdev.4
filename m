@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055015;
-	b=mOfInNCmZNHYGAuextlNozycdbwl/QlZK3EggPrAEJGFme4FLPukBETnDdjheMk4wQCC
-	 XqG0FVgpQtlIS2C1WXm9suRuv8s/S8+aAUTqmXuHGHASp9ipOKry1ENLuNpbynH6ovWrW
-	 QSnbSbh2xlqWoUyqpv/2rTXFrCIdyqFS0ai4GXqjLNjdEZF4yl+FjQd+9SFr2Zmq59IYC
-	 Fm0rHc8CiB20UZg8+tjmsNd09obuMDEA375QVeP9vZlBtcBlpjoX5eO57TF1vb+xuio4a
-	 Eu8dAvbg2iwsfjk0zcpxct6uGgXihbD2bvL/VH8Bo3Q249YmuAJXWGoAW466oTnTclA==
+	t=1796055017;
+	b=xrjqBZTNnwne7zVmm8U16czDFihDxY6ZNQBM7bPvOWnYcOqr7ukU6kTcO1H3+sOJid8Q
+	 k7N7ztTekcG4y1IP3whNJtcuqj2ttnsB5ufsjJ7qo5JOUQyc3gRIBoaoUBbbSH+N1EFNv
+	 2fZTuZr+IUKYvCwCTRkWvVp2/j7XD4Yb4lUyaIwvjkiXK/iAMGpnR348WBE2VErmaaZAS
+	 XJCrnEKK0WjqzT++ocsQuEJ7fTWzae5u6RIBM6LxP+Ceg3+QuYF+0rmDIYeQ/EaquO295
+	 pRUTUxpohMSFf8APjTO9sa+0jGJQD6RxCdHTpXluGhfirf7V+AdR1t8MpiICg1l1fFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055017;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=PXccZAJ+Wt/OMIInyayag8YEE2SXzKFLPLgAMvvmDBE=;
-	b=d4AqWeyA7rqkA7pjhq8ZxcaLLUChAFPRQVhnTzAAjQPA2fsOmg/5HZA8zHgbTozwEuYM
-	 YHhIRy31ZzIB/3Kl2wVd0gMCyFVIeXCi+PjpIISgjYmkp04ODtLOfNJykz2CciuvhcErm
-	 FLbvw4MNMoIdsIHelC0h6OtmerL6K5myBzbAiDq1o6dzuGEeLNJmExGemr7sHBh0HATFR
-	 Ok89j/YEs5QmW2wSgXUhWqPbM3SdV2YQqc2rX1fgBWxThQavq9Qz22WewY2umZveONRwU
-	 wBbQS2ZmSMUnNgnNQZVyrd02U1EQqs0jfOobr1zVjWlDEuAuP8VNFf4VXUc2WfZmnNw==
+	bh=7cYS2XyFm4N5vLCcobNnaH8NnlnKxyfMg5wn0LxiBVM=;
+	b=k6jw6LAGlHzzXURnIj+nKwng93w9js49SvibeLnAPSU1fz/z+wM24EYnVNBSBHKPJje1
+	 CoXL+eRhPMddXAhCmZQVt/vfDqJwztm0t0MN2STYbKQKXPQIuZQFakO524INTAGSecbsy
+	 dlviltjAZeIHKlMreUfUfExde1EzzDV9rUI/tQV2lNRD0xI7er9mSC72HkChLxcoOo0wc
+	 EdzZyuKn3IO2jMeoqbO96oIRV85d35lGeCsoNmwUizRFFvPAA83yDds/iMIyo4fNF6SNy
+	 G6aqciHzpgBFLVbhRpoVzX/blJO3FtUe3QDM3gLysRwe28mxghDEGltgkB2IeVjvWHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzWG2ZVT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meF4xGpf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAEE0606A33D;
-	Mon, 30 Nov 2026 16:10:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4445F606A6B6
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:10:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzWG2ZVT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A4F91F0089B;
-	Mon, 30 Nov 2026 16:10:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meF4xGpf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 020611F00939;
+	Mon, 30 Nov 2026 16:10:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055015;
-	bh=PXccZAJ+Wt/OMIInyayag8YEE2SXzKFLPLgAMvvmDBE=;
+	s=k20260515; t=1796055017;
+	bh=7cYS2XyFm4N5vLCcobNnaH8NnlnKxyfMg5wn0LxiBVM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kzWG2ZVTKeB5Ni8w/QoWdP/aLqTBHRrYx1FnVHN71BHlT89s+4GsXgDFvt03yOeJ/
-	 3WIDUrBNrqNmkpef0O8YAQZdWKZ8zHh0B0xvZJjmvplYUnDM4akOYe5iPvIeNwtFfv
-	 nq2iObLP4q7XB3DZUMx8HkqL8Y79qjROakoq7VxEMAuvNS44NYtuxstPBoWrizrAgW
-	 s1wsIZ6LXNa0ZrXV/DuzDt0kFsw7I5vNkLrCY9APr09gazr5KlcKtdJ3R2HRGCkIo6
-	 p7LzRMGVzKDTEQ5Y92EgESVP1B0R0ggn9/sOkOdghMetAY392u9UZBcFq8enppz8Af
-	 3TeJU6ZLH1jdg==
+	b=meF4xGpf7JdGE0B1n2obN1Rlylv0b8e7gvOnrKeSj2GqIMU5RLSdSoZqLKbau9F+T
+	 Q4SAShFuc+22HSR3bEESnVeHchbNDqqg/4xy/aPPLyesEsv5awY6uLn78R75sSw4yv
+	 p9YBRdkcPzrM3LB0OQ2Lv9Rl5oZ4uTWcu01xl1Q7Wc3JDN53NT7iLC+QORsHMfR6qg
+	 xcPyrRgpzv3Iwau+kzQwZl2rqZJAXlYm7E+h7/7YpePcrECFjc3SlxTqGmBJr7/P0F
+	 Ouj3ftyzrrNTDF8l6pWNqdzvkhUXkC2Sr1AoAAlRlJE4jnQILMWHtloZ4+AsVJJpSt
+	 g3p9oJnYlho4w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 717CB39E4DAB;
-	Mon, 30 Nov 2026 16:10:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB98839E4DAB;
+	Mon, 30 Nov 2026 16:10:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: reuseport: honour SO_LOCK_FILTER in
- SO_DETACH_REUSEPORT_BPF
+Subject: Re: [PATCH net] ipv6: reject released nexthop object routes in
+ ip6_dst_check()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179605501400.3403811.14566651768406430340.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 16:10:14 +0000
-References: <20261122-reuseport-lock-filter-v1-1-a3e5324c8d55@gmail.com>
-In-Reply-To: <20261122-reuseport-lock-filter-v1-1-a3e5324c8d55@gmail.com>
-To: Wong Steve <shyckless@gmail.com>
-Cc: pabeni@redhat.com, edumazet@kernel.org, davem@davemloft.net,
- kuba@kernel.org, kuniyu@google.com, willemb@google.com,
- netdev@vger.kernel.org, bpf@vger.kernel.org, martin.lau@linux.dev,
- linux-kernel@vger.kernel.org, horms@kernel.org
+ <179605501549.3403811.1796770292058043171.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 16:10:15 +0000
+References: 
+ <20261123-bug-net-ipv6-dst-check-released-v1-1-769d320a2470@linux.dev>
+In-Reply-To: 
+ <20261123-bug-net-ipv6-dst-check-released-v1-1-769d320a2470@linux.dev>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, razor@blackwall.org, netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 22 Nov 2026 08:17:26 +0000 you wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
+On Mon, 23 Nov 2026 01:59:13 -0500 you wrote:
+> A per-cpu IPv6 route through a nexthop object records the fib6_sernum of
+> its netns, and ip6_dst_check() accepts it as long as that value matches
+> the fib6_sernum of the netns of its device, without looking at
+> dst->obsolete as it does for per-cpu routes without a nexthop object.
 > 
-> SO_LOCK_FILTER lets a process lock the filters on a socket before
-> handing it to a less privileged one. Once it is set, the existing attach
-> and detach paths reject changes to the socket's BPF filters with -EPERM,
-> but SO_DETACH_REUSEPORT_BPF does not check SOCK_FILTER_LOCKED. So an
-> unprivileged process that receives a locked socket can still remove the
-> reuseport program, which then changes how packets and connections are
-> spread over the whole reuseport group.
+> When such a route is released with dst_dev_put(), for example when its
+> nexthop is deleted from a group or replaced in place and the old
+> nexthop is freed, it is pointed to blackhole_netdev, which belongs to
+> init_net. For a socket in init_net the recorded fib6_sernum stays
+> current until something else changes the IPv6 routes there, so the
+> socket keeps sending into blackhole_netdev: send() succeeds and every
+> datagram is dropped.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: reuseport: honour SO_LOCK_FILTER in SO_DETACH_REUSEPORT_BPF
-    https://git.kernel.org/netdev/net/c/2b63c96c723c
+  - [net] ipv6: reject released nexthop object routes in ip6_dst_check()
+    https://git.kernel.org/netdev/net/c/86b669b1d3f0
 
 You are awesome, thank you!
 -- 
