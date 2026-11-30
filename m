@@ -1,52 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063005;
-	b=ft4K5p64zt1gsr/n2rFhmaIZs/+Nh3MN87y5xy3yLrlJQiAntvdH7mxSJoLcRBP8MmjU
-	 vxO9AeTovo6YCckIKKITZtsWdyN/zpq5n/A9CP5fIB+MRED4wknkwkvh2loi5hM2qu9c1
-	 Ju1S0oEuzHEFPQPfSNP/z2V4J9qKydjVyZBK6s0AiCmCVjl5Q/xu6JEgmbmiV+cU0g0LW
-	 z7nho08HlgiCiK/+cgyagt6wnyF2ayqYDY0kElnAPIPNUHl6I7YCBQ9mnofJUgM8S9H/h
-	 FDNY3Shyq4cJ2Fyky7HTuFBOfdhJXhnouCwHQMPaMfpLEoTpAOSXOn4MarO98YPQZnQ==
+	t=1796063080;
+	b=fzAj4B6wfj1kM9osaJ2WihNwl/+gPmDHQ7090uOfWB7wGY2wIuO0as2dRSqT3WkSWy5Z
+	 cjs+efITeVvjMamM8c4fu64UYZ66MJFCtJsqWShBrCGc0nZs7LpTi/Ez96D0GN2YDlxM0
+	 TygNVLwHxkwTcLy2XsaHxqJoa5Brp3y4fQgNPq/z+Wt9dH5eJafw7qI+vVqaQx69rd2jb
+	 XU3UUF6otuC5x/TyuDzocmOpYEEX60OOawwgNdbAV4KtZK1E49jqfmqjvoMkpqPXRFKN+
+	 vYAKzWmvlrlrb3IXEoAQaY2iL3iEILcM1FawO7ktdijCUhaoWEHFqG/TxOIY/VNFQVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063005;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Q/ONyWo/lsU5MGCcI2NnD06kbC20uhr+eArsZLZZ3hQ=;
-	b=bJcHp969jB/J09MCr26o1g46ZAB0J0vP2uRyZNDA4BMuLJ+Dr9QAFiXQ0+zQKXHmVX1X
-	 nAbkhh8IJqaV8jyiZ+CcJy118Vt+EQ19oORT1JK38MBQVEP5C8NIZAjhtwNDU0VgmE/JH
-	 jB44AQxqfns91ldzt0pLV5RT14vkAQxevB7PQFb4CEhr3AQ+Lr2JqKSVJEscuGB84n/rB
-	 l/gqzDazo4s5tpTeqQ2VcoxJzExcweS7+XSIVxDDGkpj5iP0vsjk202lWG6owD6kBWX7J
-	 cgiL8VPVgnISzRWXWT9YMdc5v2vmODs0lKZJcX6NBwsZf0Ab6TsetVI7mEsYMKFzdUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063080;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GICZLWlllc999lDF+42hGfwN3H0+D2aqzWrbgOp7AlI=;
+	b=J5Lecj+Dt65eL+Z7ZU/TCibz6axIKTs7urcg2mzZWLGsf9Lde5VtiXCpQJH7j9FBvqj5
+	 yPSi6b1IdH/Xj0Q95FAQiZLoDyWTQdrsoUqpyv4jsBM4PvYFESrkeZBYx5aApUOiYAtoS
+	 6bK/Jo9IrDAxnt6cq28cTR9/NLIJhpKiMZhUYRryPujuD11raGO8wpgybmJFgmVREbQ13
+	 KowwWBGBAgNJZyA8jq4JSU+gOK7YGj8USFU1UhBqHTI0tyLWe5wg/ylEOQc7wuYZxvAT8
+	 tQWIDuJsp3qkCfer34oPa4A237d1HWHd7Hgs8Ko1s6yVRwAIovL3xqlQnmxUTurNKZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=se1OvjOG;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=hz40U6K9;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B63606A31C;
-	Mon, 30 Nov 2026 18:23:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B63606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D7D606A320
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 18:24:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05D7D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=se1OvjOG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796062995; bh=HWYAlwEEkzDi4cKDQ0xAoVGG0rVMieJzUOjr5BzUmic=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=se1OvjOGjN3ImTJffp2NhlyvZBs7JkLxEoPUS419MKhS2MAhVFTHx5z6S9Oz5C0WK
-	 8q5xZQHDOzOOqz4t7PLLGMAU7VBGf5dvAAJ59yI5dyK+BT2SKat7rIu5nMGS6Ddk25
-	 aLNSGABnQNqk5DZo1yNcGS7Ll30HW4mTSkoUrFSdfLl1Norvf+Mu2d/HeCtM+ja+lm
-	 Pb0YEkK5nLcv6N66WAoNK05UVN4CMWR6sNdUha+J1HNy/qT73w/avdhU09zOvRUmS1
-	 UURnlmZTWoeOnNm8guVNcCdwzr4VeOJCLpH6FInIpC1qAsVIOK9nu4TNedAWYmw+sM
-	 2NDccRTzQljKA==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 0CD4244C4670;
-	Mon, 30 Nov 2026 19:23:13 +0100 (CET)
-Message-ID: <d366ab0c-ca43-4a53-9cb4-fed69cb1fb13@corp.free.fr>
-Date: Mon, 30 Nov 2026 19:23:13 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=hz40U6K9
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so93858205e9.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:24:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1796063078; x=1796667878; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GICZLWlllc999lDF+42hGfwN3H0+D2aqzWrbgOp7AlI=;
+        b=hz40U6K99FGAK90+EqjuH7EX4dpdfM4eWXvYi6a/txBDYRNerFkxV31s6NNNzj7k6m
+         evXNsN6KSqOlkDpzh5PCiEQQwR+8K1IavR8rctZt6jQ7tIOJWgf43EOvtTZK6eVfzqjD
+         Y672oqQQpTjKXZElt0185eddU51zplG7PahS70hrmdyid0wzG2Kum0h0/Od+3BWXGlHA
+         eNP3aHwBaZOyro51Q6brqd/7AvE1MBKBxi4ii6HEtecNXmwx1bdZvVGIoMauBi/rNxFp
+         8makuAk1711YLyYXPlQnJJDDnBAJqjPAQzQrcjnfBeyuv4iT+fb5ydtDbw7nwB1YW7nF
+         X2lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796063078; x=1796667878;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GICZLWlllc999lDF+42hGfwN3H0+D2aqzWrbgOp7AlI=;
+        b=FXUKVMKenuMH5umPuCmb1GyMzu88J0tPJLJcV+/8qzkuK8GEXtdmeMeVA3bQGC79ya
+         bvx03BB+A4mzRKDuVYq34nGubogpJ+TJaud0i5wYtdBXbndA6V7zUquz5pl5iw4XBslh
+         5IQS+M/9rePhChLIy2PYikqhCMxEg/INMSRA4zmbvj1a0jlSlgd4PnC+HzKHruXa97Fi
+         4fJ5OW72yW6dq3p6gZFwXDgkwTGn+RctVgPmOHlkPUP5uMXYu5x1ww9QPw7/zhhkLWu6
+         1DFOfQf2PvGDqgdnEDhAdFEHm9Le/j7sqm6566bQBR4SrBKcKOMnw1xZtDJ9awueFHhG
+         cUmg==
+X-Forwarded-Encrypted: i=1; AL+hErEiAjyf+HxYde65cUvIgho0EkkMXt9yCLwIta32kNWZ4Ou0Wvsqfoaw9HA3hmnigW+MWAGulOs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9SwCCOfiAhiFd1/K49KtK9XrUs7fW9GmocX7tHkQjHNz12nXzL
+	Oh0UlehSWeujSSc0sLw5vNeBqRapvFpDgXqQXgpN0Uv5HlDtbYFq2IwBcnfya8zmI9fGHhmwb/T
+	7pgmt5ioyHg==
+X-Gm-Gg: AZFdTZdVC9ICJMFhJjIH+3BWPE2gG3TRh+VGLp3jhnWcyCMJOYepJ/NlE1uBWQkkz2+
+	M34tHXxwWWQNZKJtAq2wdX/DF+xPBJfkovs9rBc906Bc2bDyW8U8aAL9DXleA0IEfUcrLD+Qjji
+	MA4zTS8E/6GEw1TQL4EK2ZkBgZPYN16n+a5R8KOPvPDqD1BmgjRx21V1Tp6v5D/Hz92V3zpuLa3
+	5bTbh7e5aDdptws9K01V/3DVtuCLMCcJcvMVry1nyruj2bIBuc9+nYzIrwSUVn+pafhpNDaONbA
+	sB1QMHnHphXnJOx6kACwgExVHj6JaEhAvdXVYtQIriH6LldQTNcHHrHVy1Q6CcGZVnyIRiGNllR
+	eP+LvVMwKW7K7cGhOQQ6/zCYEq5dGUnerRhH9cSZGMEZb6gm7bfvaiepYUZRJCTgg6Z1L7n1MTU
+	CT0fT/PJ2M/Q73e8L2HZ9LMPa5TukBht9jMG3Qmgfio6T0zE7G8Dj04pFcC1aFF8yAgcDZK2VeT
+	zUwbYAEdCube41+RvNtGJe7iDmZLapkyFKoinVXrmrwn1XuujV9lyZVJHQOuhL5RYV1mZWfHL4D
+	Ce5G/0g+S5JxhG2ddKf8+Ck357jOro5IhNzoQ3YmDaB5/mXaE6Q=
+X-Received: by 2002:a05:600c:3ba4:b0:4ba:493b:3401 with SMTP id 5b1f17b1804b1-4bb8880abafmr827028265e9.9.1796063078117;
+        Mon, 30 Nov 2026 10:24:38 -0800 (PST)
+Received: from localhost (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb853a9687sm1060929825e9.10.2026.11.30.10.24.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:24:37 -0800 (PST)
+From: Nikolay Aleksandrov <razor@blackwall.org>
+To: bpf@vger.kernel.org
+Cc: Nikolay Aleksandrov <razor@blackwall.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Martin KaFai Lau <kafai@fb.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Joe Stringer <joe@wand.net.nz>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH bpf] bpf: orphan unsafe prefetched sockets in skb_do_redirect
+Date: Mon, 30 Nov 2026 20:24:24 +0200
+Message-ID: <20261130182424.2879469-1-razor@blackwall.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -56,97 +105,108 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 10/11] net/mlx5e: TC, match the tunnel key
- without a tunnel device
-To: Jianbo Liu <jianbol@nvidia.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Michael Chan <michael.chan@broadcom.com>,
- Pavan Chebbi <pavan.chebbi@broadcom.com>,
- Potnuri Bharat Teja <bharat@chelsio.com>,
- Donald Hunter <donald.hunter@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- oss-drivers@corigine.com
-References: <20261122213200.3207385-1-acassen@corp.free.fr>
- <20261122213200.3207385-11-acassen@corp.free.fr>
- <e70f147f-d9b0-46b2-8104-2c1f7ceb782d@nvidia.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <e70f147f-d9b0-46b2-8104-2c1f7ceb782d@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+
+tc ingress can attach a prefetched socket that is borrowed under rcu.
+A sync-cookie request can also carry a borrowed listener. Redirects that
+queue the skb can outlive that protection and peer redirects can carry
+the assigned socket into another netns.
+
+In skb_do_redirect keep the assignment only for tc ingress-to-ingress
+redirects within the socket's netns when the skb already owns a reference
+to a full socket. Orphan other prefetched assignments before forwarding so
+the receiving stack can perform its normal lookup.
+
+The problem was found during reviews of patches that add bpf_sk_assign
+egress support and is very easy to hit, here's one way:
+ - TCP SYN arrives at tc ingress
+ - bpf_sk_assign attaches the listening tcp socket
+ - bpf_redirect sends the packet via iface egress
+ - The listener closes while the packet is still queued
+ - Releasing the packet accesses the freed socket
+
+A resolved trace looks like:
+ [   24.345648] BUG: KASAN: slab-use-after-free in sock_pfree (include/net/sock.h:2295 include/net/sock.h:3047 net/core/sock.c:2865)
+ [   24.345657] Read of size 1 at addr ffff88810cdf1a12 by task swapper/2/0
+
+ [   24.345663] CPU: 2 UID: 0 PID: 0 Comm: swapper/2 Not tainted 7.4.0-rc4-g7cd8495c0f16 #1 PREEMPT(full)
+ [   24.345666] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+ [   24.345669] Call Trace:
+ [   24.345672]  <IRQ>
+ [   24.345676]  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+ [   24.345681]  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+ [   24.345684]  ? sock_pfree (include/net/sock.h:2295 include/net/sock.h:3047 net/core/sock.c:2865)
+ [   24.345693]  kasan_report (mm/kasan/report.c:595)
+ [   24.345697]  ? sock_pfree (include/net/sock.h:2295 include/net/sock.h:3047 net/core/sock.c:2865)
+ [   24.345701]  ? ip_rcv_core (include/linux/skbuff.h:1330 net/ipv4/ip_input.c:601)
+ [   24.345704]  sock_pfree (include/net/sock.h:2295 include/net/sock.h:3047 net/core/sock.c:2865)
+ [   24.345707]  skb_release_head_state (net/core/skbuff.c:1167 (discriminator 8))
+ [   24.345711]  sk_skb_reason_drop (net/core/skbuff.c:1187 net/core/skbuff.c:1203 net/core/skbuff.c:1242)
+ [   24.345715]  ip_rcv_core (include/linux/skbuff.h:1330 net/ipv4/ip_input.c:601)
 
 
+Fixes: 7ae215d23c12 ("bpf: Don't refcount LISTEN sockets in sk_assign()")
+Fixes: 9aa1206e8f48 ("bpf: Add redirect_peer helper")
+Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
+Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
+---
+This patch was taken out of the bpf_sk_assign set, re-worked and re-tested.
 
-On 11/30/26 14:55, Jianbo Liu wrote:
-> enc_key_id is the key of a decapsulated tunnel, and patch 9 enforces
-> that in mlx5. Here it becomes a field on the wire that software can't
-> match. I'd like to see the dedicated key you offered in the cover
-> letter, but could you please get suggestions from the TC maintainers?
+For Sashiko and the other bots since they will complain:
+ Classic mirred redirects, bridge and OVS forwarding and tunnel
+ decapsulation can also queue borrowed assignments or carry a prefetched
+ socket across namespaces. Those paths need separate handling.
 
-Thanks for your review. ok for the dedicated key.
+CC: David S. Miller <davem@davemloft.net>
+CC: Eric Dumazet <edumazet@kernel.org>
+CC: Jakub Kicinski <kuba@kernel.org>
+CC: Paolo Abeni <pabeni@redhat.com>
+CC: Simon Horman <horms@kernel.org>
+CC: Alexei Starovoitov <ast@kernel.org>
+CC: Martin KaFai Lau <kafai@fb.com>
+CC: Daniel Borkmann <daniel@iogearbox.net>
+CC: Joe Stringer <joe@wand.net.nz>
+CC: Kuniyuki Iwashima <kuniyu@google.com>
+CC: netdev@vger.kernel.org
 
+ net/core/filter.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-Jamal, Jiri: which way sounds best to you ?
-
-(1) keep enc_key_id: withtout a tnl device it names the key on the wire 
-like cxgb4 and hns3 are doing today. skip_sw needed since only the HW 
-can match it.
-
-(2) Dedicated flower key for the tunnel key on the wire: as already 
-available for L2TPv3 session_id and IPsec SPI. sw would match it too. 
-flow dissector already read GRE key. for GTP-U, VXLAN and GENEVE it 
-would have to read the UDP payload on their related port.
-
-
-will respin then.
-
->> This covers NIC and eswitch flows. The other tunnel keys stay refused
->> without a tunnel device. On a VF representor the eswitch only reads the
->> headers the VF inlines, which can stop before the tunnel header. Refuse
->> the rule there unless the min inline mode is none.
-> 
-> What is the use case for the eswitch flows? The series is about RX
-> queue steering, and skbedit queue_mapping is only offloaded in NIC
-> flows. In switchdev mode the rule from the cover letter is refused on
-> the uplink too. The min inline check is build tested only. I would keep
-> this patch to NIC flows and add the eswitch part later, with a user and
-> a test on a device that needs inlining.
-
-Agreed. next version will keep it to NIC flows (and drop the min inline chk)
-
-
-
-> One more question. Why not let the sender choose the UDP source port 
-> from a hash of the TEID? Then RSS can spread the tunnels without the 
-> changes in this series.
-the goal is to select deterministically the rx_queue on which GTP-U 
-traffic for a specific TEID will land. I will try not to abuse mobile 
-network 3 letters buzzwords here, but mainly the sender is a gNB or 
-another UPF and you cant control the src_port they will use. It varies 
-from one vendor to another (sometime fixes but most of the time not).
-
-RSS only spreads by hash and you cant control it. This series lets a UPF 
-palce a session on the rx_queue it choose by allocating the TEID in a 
-specific range (one different range per rx_queue). You can then turn 
-this allocation mechanism into a real scheduling algo by reserving a set 
-of rx_queue (CPU) for specific traffic pattern or use-cases (premium or 
-whatever). That way your UPF can have fine control its resources by 
-placing session based on a set of metrics (CPU load, nb of session per 
-rx_queue, latency, current trend by CPU, ...)
-
-=> additionally when the UPF allocate a TEID to a session for its 
-uplink, it can pick the same CPU to match the L3 of the same session for 
-the downlink... that way both direction of your session will stick to 
-the same CPU/rx_queue.
-
+diff --git a/net/core/filter.c b/net/core/filter.c
+index ea20fd2be65c..9e7d6c03e542 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2553,6 +2553,21 @@ static struct net_device *skb_get_peer_dev(struct net_device *dev)
+ 	return NULL;
+ }
+ 
++static void skb_redirect_prefetched_sk(struct sk_buff *skb,
++				       const struct net_device *dev, u32 flags)
++{
++	struct sock *sk;
++
++	if (!skb_sk_is_prefetched(skb))
++		return;
++
++	sk = skb->sk;
++	if (!skb_at_tc_ingress(skb) || flags != BPF_F_INGRESS ||
++	    !net_eq(sock_net(sk), dev_net(dev)) || !sk_fullsock(sk) ||
++	    !sk_is_refcounted(sk))
++		skb_orphan(skb);
++}
++
+ int skb_do_redirect(struct sk_buff *skb)
+ {
+ 	struct bpf_redirect_info *ri = bpf_net_ctx_get_ri();
+@@ -2565,6 +2580,8 @@ int skb_do_redirect(struct sk_buff *skb)
+ 	ri->flags = 0;
+ 	if (unlikely(!dev))
+ 		goto out_drop;
++
++	skb_redirect_prefetched_sk(skb, dev, flags);
+ 	if (flags & BPF_F_PEER) {
+ 		dev = skb_get_peer_dev(dev);
+ 		if (unlikely(!dev ||
+-- 
+2.47.3
 
