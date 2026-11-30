@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027726;
-	b=YQ05qdEjm12L4+6O3vWzUmQixxmGAGY7BnEc8cZRiAT+oaQNHiRkTycGiMHOU/pP2Ih3
-	 8zvYT1LIz4EIKwgI2qQplQTNkWyDpTGHEwRS6kQ/rHIAQGJZxlHb+Z07XzUHXbsTw+27b
-	 EC+LKjyEn6Zwzjq7i7SEniQ0jS8nTWRBTJ60981/gN7fk94EelP4aZcN8YdxXcBjKk3SR
-	 VGuPwwktYwDNXLmgS/GJ1DyeGlLmF7Lxk8sXBNrZhJMAovw32QwDAjmittcX0wCTXDosJ
-	 U2hZHhZGH5VtOmARh54gM9QKI5uAW08VRjbh0d2JWNrd+kb4cqw7siei5CRGivpjyGQ==
+	t=1796027721;
+	b=IhUtAz/SGvD0xMycc4CX6e7C5LJogrzXKlAktMi6akSUXC4TKfV7DRxGZNyS7qzwzBVo
+	 WvrqQv1zIdcDqFCgKWpZRoUUy9zXecThmX1LtEcllxeJMW4Dmz1/0ekGPzTiA6l43nGMv
+	 OTH4Fy6s36WoSejtXWvcCL7QT895dsRr6BGir2nmZf0gSr1nbEWbS07qbWXBMXdayh3F5
+	 Fi/oRWPqe6SzJjplvbACT8sWJEezzkpE8X/FugldvWz64LCyIaly2xM/FaRNwOlrBaSF6
+	 YQmzVzaBa9OlTTz7bEboRldi9ldndF/5KPretfokLdIzI5W9jUkTCcKbN2oNqoFV8hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027726;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=3LeHlbcL9hNj//uw1KDuFAes1mWET7BqvUf41PgpOxQ=;
-	b=4GhbqZTVwvtsDBDDwJl8hB6eM4e7wC7lVn+c89Ld3aSgOxv3lPS8/HHk2nIr9X5KBnqX
-	 NSeI3KPf2p31do0pCp9ZvzO4przYmPZKwp07eV0yrEH5CVGB0rwzoZrvLmpirEsbALtU+
-	 Yf6j8NJEEB/XuON7t/2WbjmmYjqWKb2XKcB83HmrUoqnXTEsnD79iM8tdpsvM8nYwwq6x
-	 SROIFyGJ6/Jp7KNir7nYgGLvqsdsobLjDaZLaIiCS6+H1Fpr1LLpMbDo0BKKWc9TAZBKw
-	 Dcphnu3ZsmEUhfUJ92Du3BszGDQjCd1f3e7ZzSCx2Ta6rbHlW3jC6mQ/aejwUJZrk0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027721;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=pfVqDNCEPxIQv4waHIm061LYtsluTPQjgP9a6f1tU0c=;
+	b=MExZbNMc8I0dtVcvM2twxRXzwoWcy01CkiA9uww4GeXyA/z3kWbpG4KRXRlam040ihiW
+	 d3RuYeLX76lolUDMXkaWrXdx4kOcvDNXriA23iCurPDv1GzSNd/QRQakS9tQgOIKNA16f
+	 Nd9gnINQ+M16vZ/Jkf/4eCWMW3DHMggrQNSRfukbZsskwhYz+DylCiHshfHtcOvWK43NN
+	 4rcufO29ymogJvcHOKJzutkgp5KAgNvcttRhVhK253SDA4+CHz4qZmfW+bOPKSXYSzpqs
+	 wR4uQVjwSVRN6FC+wpZgdUX6BVGO/I49emtzpgSFOyodJJeYiwgQ90zWPasswFLrJBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=net-swift.com;
-	spf=pass smtp.mailfrom=net-swift.com;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q8n/9yiF";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214C5606A333
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 214C5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=net-swift.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=net-swift.com
-X-QQ-mid: esmtpgz15t1796027657t5a539910
-X-QQ-Originating-IP: xZcBgyhV317xEEb41vfNx76fVkLVNWsx+BuimcvGy8g=
-Received: from localhost.localdomain ( [115.227.136.129])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 16:34:16 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 13813394783309241495
-EX-QQ-RecipientCnt: 10
-From: Mengyuan Lou <mengyuanlou@net-swift.com>
-To: netdev@vger.kernel.org
-Cc: jiawenwu@trustnetic.com,
-	duanqiangwen@net-swift.com,
-	linglingzhang@net-swift.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	Mengyuan Lou <mengyuanlou@net-swift.com>
-Subject: [PATCH net-next v2 2/3] net: wangxun: expose queue stats via netdev-genl
-Date: Mon, 30 Nov 2026 16:34:06 +0800
-Message-Id: <20261130083407.78429-3-mengyuanlou@net-swift.com>
-X-Mailer: git-send-email 2.30.1
-In-Reply-To: <20261130083407.78429-1-mengyuanlou@net-swift.com>
-References: <20261130083407.78429-1-mengyuanlou@net-swift.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E73606A31C;
+	Mon, 30 Nov 2026 08:35:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8n/9yiF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9B51F00896;
+	Mon, 30 Nov 2026 08:35:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796027720;
+	bh=pfVqDNCEPxIQv4waHIm061LYtsluTPQjgP9a6f1tU0c=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Q8n/9yiFPqI3j1CIj5EwJwLNcFZBYOIMTxpdD4QqI/7gpjdfdcse9HheiOMF+y72Q
+	 czPR/dS3QfLOcUVpWsJSsrb1zd1janEbCW4XhjNTnxl3/rFBV5G7WxtPOVgHio/pb1
+	 u7HCxlX95DcRcBW+wTQphOFkTfBA1eBbbrdKOt/UMQ1y4mH9lZXQESNNUw7KFbvFJH
+	 x8FZVhfoRY0LqrXp45BjU23zDabKocCY+W5EOy2tp4y8/xLbuc+hzz5O0G62QgaceA
+	 SHtjXCAfziy8AV+QAvbgYCQhgn2NJ9nhW600jzsOFyh1ZBOMgcaGpGZYJ98DbElDtn
+	 ndPO4lrt2yu9w==
+Subject: Re: [PATCH net-next v2 1/2] net: usb: ax88179: Make receiving FCS on
+ AX88179A configurable
+From: netdev-bot+sashiko@kernel.org
+To: mail@birger-koblitz.de
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
+Date: Mon, 30 Nov 2026 08:35:19 +0000
+Message-ID: <179602771999.3146.10007976287622195841@kernel.org>
+In-Reply-To: <20261129-fcs-v2-1-f60d6b105a15@birger-koblitz.de>
+References: <20261129-fcs-v2-1-f60d6b105a15@birger-koblitz.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,233 +63,203 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:net-swift.com:qybglogicsvrgz:qybglogicsvrgz5b-1
-X-QQ-XMAILINFO: NwjOmmVAxEXugFIW4gi63yghg3winQgYWU+3Ej2ZC+3wg809y/vGoFHg
-	CBqjvmev4q9+Yt7N7L9Qgzh7sIi1grYUh+xZUK5c+GFTD53UccG0gFfM7bmXxIRwFeyoc1Q
-	455VKGARBAnLt/k4IsT2BRKEM39SPqRKfVmTNpWukDbHn7RiSXd/xbXo0ZrM2hE71K9ePer
-	b9KsVkFNuKzslg44kTgorAb5L19HMFowJ9MsBtQ8wWqlLBSjfJjEOQoiGbI+UXwaw5rvzaZ
-	74uzE33Q7rGwfn3Zct95RWKv/CRcQ9gYVs+sujCusXTX8kA9E1jcUD6xD0fw+kVUq1P7QvW
-	1zwNCYW50p0+6i36DMEfLKJ67xtXDi+nE2SenSEV9Sjr33LXqeWcilcYJLrtTmrbgckcp9x
-	H5UEEhwFt4ZnxlQYUmJqfgbRqco6kPSStUPVoFgvwldIKUZhG3K+cpDdDfYsfNZ+f0CP9Ea
-	c26AhEyfU4ab+uuqNpo8OQ3VhigXHoyt4hUCZfL0k1Bk0qwpru7/q8IQX/Vl0HsdamjGK9Y
-	X5/NMHw7b++ez/5oxPi41Sieu6zSdKUTWLpIc0V7WKW1yTTGRAdk9OQhy51SoMZdEloHOYS
-	CyUy+AQ1Q/ddhfAyR4eC+icV7aIZ0jtdKexGkwdpKz8AmjgO1Oad5puF4hpJUy6VZzC4Ixd
-	C0nuOknMTNbmKcMZe7p3tC1mZvbQ/fdkSAK6/VDOFo6AAO3eGtR56iM26nZYAfh1ZV4Vh7Z
-	l+urLJ32qetLPocKu99H1xs++c0nAtC9PiUngp4xgHnJeWWj/PJ1Wpc4qv/uoRzSgsczDBi
-	U4MlOmVlnRHayiYrqo9jvkWcc7770jtodCMBHH0Ux7HlESpb37BNAgCEvj3Ky0d3FZufoQ2
-	Hkjw2XONBGrW+c6EDb8feaNpxo5QQHhFx3O/ZBvJmKYQ1cINz4Dz/bGsCuO+erR2l+avK3x
-	tPmlHPcWC4f5HgkvXQzhsI2VEdE8j5KYhboT60W+lTJ1QNNCU3Xm7A9T3oOjgrovdZRo8Wl
-	WavuLaLGsQA0SqRK880IFR8skENYHp5Bh/1RjXLlIW0rFtOEwHaVXP8TV/hs/crcJQC4j27
-	eXrTS6h1rBBnegtEMpdn/4=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
 
-Implement the netdev_stat_ops callbacks in libwx and register them for
-the ngbe, ngbevf, txgbe and txgbevf netdevs, so that the queue statistics
-already collected by the driver are available through the standard
-netdev-genl interface instead of growing more driver-private ethtool -S
-strings.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-The per-queue callbacks read the live rings: packet and byte counters for
-both directions, the RX allocation failure and checksum counters that
-netdev-genl has attributes for, and the transmit queue stop and wake
-counts. The tx_busy counter is not reported, as it counts packets
-deferred because the ring was full rather than queue state changes.
+Critical: 0 · High: 1 · Medium: 0 · Low: 4 (1)
 
-get_base_stats() reports the counters retained when a queue vector is
-torn down, and netdev-genl adds the live queue statistics on top of
-them. A device total therefore keeps including the traffic of queues
-that no longer exist and does not drop when the ring count is lowered,
-while a plain sum over the current queues no longer adds up to that
-total.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The PF-only hardware counters that have no netdev-genl attribute stay
-available through ethtool -S, among them rdmdrop, which the driver
-reports as rx_no_dma_resources; a VF does not read them at all. The error
-counters and qmprc, as multicast, are also exported through
-rtnl_link_stats64. csum_err is reported as RX csum_bad, which is the
-counter that ethtool -S calls rx_csum_offload_errors.
+- [High] Legacy AX88179/AX88178A adapters
+  (drivers/net/usb/ax88179_178a.c) stop receiving after ifup.
+- [Low] In this patch alone, the new `net->features & (NETIF_F_RXFCS |
+  NETIF_F_RXALL)` test in `ax88179_set_multicast()` can never be true.
+- [Low] In this patch, `ax88179a_reset()` still sets AX_RX_CTL_DROPCRCERR
+  unconditionally in `data->rxctl` and in the hardware.
+- [Low] The comment in `ax88179a_bind()` says 'AX_RX_CTL_DROPCRCERR is
+  anyway set for all chips'.
+- [Low] Moving `ax88179_set_multicast()` from rebuilding rxctl to a read-
+  modify-write of `data->rxctl` also silently keeps AX_RX_CTL_AP…
 
-Signed-off-by: Mengyuan Lou <mengyuanlou@net-swift.com>
----
- drivers/net/ethernet/wangxun/libwx/wx_lib.c   | 90 +++++++++++++++++++
- drivers/net/ethernet/wangxun/libwx/wx_lib.h   |  1 +
- drivers/net/ethernet/wangxun/ngbe/ngbe_main.c |  1 +
- .../net/ethernet/wangxun/ngbevf/ngbevf_main.c |  1 +
- .../net/ethernet/wangxun/txgbe/txgbe_main.c   |  1 +
- .../ethernet/wangxun/txgbevf/txgbevf_main.c   |  1 +
- 6 files changed, 95 insertions(+)
+Pre-existing issues:
+- [Low] Three writers of AX_RX_CTL do not share a lock.
 
-diff --git a/drivers/net/ethernet/wangxun/libwx/wx_lib.c b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-index 2868232792588..0502b5d8e96e8 100644
---- a/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-+++ b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-@@ -5,6 +5,7 @@
- #include <net/ip6_checksum.h>
- #include <net/page_pool/helpers.h>
- #include <net/inet_ecn.h>
-+#include <net/netdev_queues.h>
- #include <linux/workqueue.h>
- #include <linux/iopoll.h>
- #include <linux/sctp.h>
-@@ -3193,6 +3194,95 @@ void wx_get_stats64(struct net_device *netdev,
- }
- EXPORT_SYMBOL(wx_get_stats64);
- 
-+static void wx_get_queue_stats_rx(struct net_device *dev, int idx,
-+				  struct netdev_queue_stats_rx *stats)
-+{
-+	struct wx_rx_ring_stats ring_stats;
-+	struct wx *wx = netdev_priv(dev);
-+	struct wx_ring *ring;
-+
-+	/* The ring pointer is published and cleared with RCU primitives, so
-+	 * a ring that a teardown has already cleared is simply skipped.
-+	 */
-+	if (idx < 0 || idx >= READ_ONCE(wx->num_rx_queues))
-+		return;
-+
-+	rcu_read_lock();
-+	ring = rcu_dereference(wx->rx_ring[idx]);
-+	if (!ring)
-+		goto out;
-+
-+	wx_ring_get_rx_stats(ring, &ring_stats);
-+	stats->packets = ring_stats.queue.packets;
-+	stats->bytes = ring_stats.queue.bytes;
-+	stats->alloc_fail = ring_stats.rx.alloc_rx_buff_failed;
-+	stats->csum_unnecessary = ring_stats.rx.csum_unnecessary_cnt;
-+	stats->csum_bad = ring_stats.rx.csum_err;
-+
-+out:
-+	rcu_read_unlock();
-+}
-+
-+static void wx_get_queue_stats_tx(struct net_device *dev, int idx,
-+				  struct netdev_queue_stats_tx *stats)
-+{
-+	struct wx_tx_ring_stats ring_stats;
-+	struct wx *wx = netdev_priv(dev);
-+	struct wx_ring *ring;
-+
-+	if (idx < 0 || idx >= READ_ONCE(wx->num_tx_queues))
-+		return;
-+
-+	rcu_read_lock();
-+	ring = rcu_dereference(wx->tx_ring[idx]);
-+	if (!ring)
-+		goto out;
-+
-+	wx_ring_get_tx_stats(ring, &ring_stats);
-+	stats->packets = ring_stats.queue.packets;
-+	stats->bytes = ring_stats.queue.bytes;
-+	stats->stop = ring_stats.tx.stop;
-+	stats->wake = ring_stats.tx.wake;
-+
-+out:
-+	rcu_read_unlock();
-+}
-+
-+static void wx_get_base_stats(struct net_device *dev,
-+			      struct netdev_queue_stats_rx *rx,
-+			      struct netdev_queue_stats_tx *tx)
-+{
-+	struct wx *wx = netdev_priv(dev);
-+
-+	/* Read the retained values the same way as wx_get_stats64(), so that
-+	 * they cannot be updated while they are being gathered.
-+	 */
-+	spin_lock(&wx->hw_stats_lock);
-+	rx->bytes = wx->qstats_base_rx.bytes;
-+	rx->packets = wx->qstats_base_rx.packets;
-+	rx->alloc_fail = wx->qstats_base_rx_stats.alloc_rx_buff_failed;
-+	rx->csum_unnecessary =
-+		wx->qstats_base_rx_stats.csum_unnecessary_cnt;
-+	rx->csum_bad = wx->qstats_base_rx_stats.csum_err;
-+	tx->bytes = wx->qstats_base_tx.bytes;
-+	tx->packets = wx->qstats_base_tx.packets;
-+	tx->stop = wx->qstats_base_tx_stats.stop;
-+	tx->wake = wx->qstats_base_tx_stats.wake;
-+	spin_unlock(&wx->hw_stats_lock);
-+}
-+
-+static const struct netdev_stat_ops wx_stat_ops = {
-+	.get_queue_stats_rx  = wx_get_queue_stats_rx,
-+	.get_queue_stats_tx  = wx_get_queue_stats_tx,
-+	.get_base_stats      = wx_get_base_stats,
-+};
-+
-+void wx_set_stat_ops(struct net_device *netdev)
-+{
-+	netdev->stat_ops = &wx_stat_ops;
-+}
-+EXPORT_SYMBOL(wx_set_stat_ops);
-+
- int wx_set_features(struct net_device *netdev, netdev_features_t features)
- {
- 	netdev_features_t changed = netdev->features ^ features;
-diff --git a/drivers/net/ethernet/wangxun/libwx/wx_lib.h b/drivers/net/ethernet/wangxun/libwx/wx_lib.h
-index 9d85d399e17f4..f9ce79ba350b7 100644
---- a/drivers/net/ethernet/wangxun/libwx/wx_lib.h
-+++ b/drivers/net/ethernet/wangxun/libwx/wx_lib.h
-@@ -30,6 +30,7 @@ void wx_free_resources(struct wx *wx);
- int wx_setup_resources(struct wx *wx);
- void wx_get_stats64(struct net_device *netdev,
- 		    struct rtnl_link_stats64 *stats);
-+void wx_set_stat_ops(struct net_device *netdev);
- int wx_set_features(struct net_device *netdev, netdev_features_t features);
- netdev_features_t wx_fix_features(struct net_device *netdev,
- 				  netdev_features_t features);
-diff --git a/drivers/net/ethernet/wangxun/ngbe/ngbe_main.c b/drivers/net/ethernet/wangxun/ngbe/ngbe_main.c
-index bef7089d0e47e..cdfb6e61f70af 100644
---- a/drivers/net/ethernet/wangxun/ngbe/ngbe_main.c
-+++ b/drivers/net/ethernet/wangxun/ngbe/ngbe_main.c
-@@ -771,6 +771,7 @@ static int ngbe_probe(struct pci_dev *pdev,
- 	wx->driver_name = ngbe_driver_name;
- 	ngbe_set_ethtool_ops(netdev);
- 	netdev->netdev_ops = &ngbe_netdev_ops;
-+	wx_set_stat_ops(netdev);
- 
- 	netdev->features = NETIF_F_SG | NETIF_F_IP_CSUM |
- 			   NETIF_F_TSO | NETIF_F_TSO6 |
-diff --git a/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c b/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c
-index c40b64564d41f..2df781150cc0e 100644
---- a/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c
-+++ b/drivers/net/ethernet/wangxun/ngbevf/ngbevf_main.c
-@@ -190,6 +190,7 @@ static int ngbevf_probe(struct pci_dev *pdev,
- 	wx->driver_name = KBUILD_MODNAME;
- 	wx_set_ethtool_ops_vf(netdev);
- 	netdev->netdev_ops = &ngbevf_netdev_ops;
-+	wx_set_stat_ops(netdev);
- 
- 	/* setup the private structure */
- 	err = ngbevf_sw_init(wx);
-diff --git a/drivers/net/ethernet/wangxun/txgbe/txgbe_main.c b/drivers/net/ethernet/wangxun/txgbe/txgbe_main.c
-index 3111409861590..f3c37609710d7 100644
---- a/drivers/net/ethernet/wangxun/txgbe/txgbe_main.c
-+++ b/drivers/net/ethernet/wangxun/txgbe/txgbe_main.c
-@@ -790,6 +790,7 @@ static int txgbe_probe(struct pci_dev *pdev,
- 	wx->driver_name = txgbe_driver_name;
- 	txgbe_set_ethtool_ops(netdev);
- 	netdev->netdev_ops = &txgbe_netdev_ops;
-+	wx_set_stat_ops(netdev);
- 	netdev->udp_tunnel_nic_info = &txgbe_udp_tunnels;
- 
- 	/* setup the private structure */
-diff --git a/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c b/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c
-index f1784c0ed114d..984ccb52bd6de 100644
---- a/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c
-+++ b/drivers/net/ethernet/wangxun/txgbevf/txgbevf_main.c
-@@ -255,6 +255,7 @@ static int txgbevf_probe(struct pci_dev *pdev,
- 	wx->driver_name = KBUILD_MODNAME;
- 	wx_set_ethtool_ops_vf(netdev);
- 	netdev->netdev_ops = &txgbevf_netdev_ops;
-+	wx_set_stat_ops(netdev);
- 
- 	/* setup the private structure */
- 	err = txgbevf_sw_init(wx);
+--
+
+net: usb: ax88179: Make receiving FCS on AX88179A configurable
+
+This commit changes ax88179_set_multicast() to start from the cached
+data->rxctl value. Before, it built the value from a fixed
+START | AB | DROPCRCERR seed. With this patch, AX_RX_CTL_DROPCRCERR is
+set on AX88179A only when NETIF_F_RXFCS or NETIF_F_RXALL is enabled, and
+is always set on the other chips.
+
+> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
+> index 821ee9cd8ded1..6a0023e6153dc 100644
+> --- a/drivers/net/usb/ax88179_lib.c
+> +++ b/drivers/net/usb/ax88179_lib.c
+> @@ -352,14 +352,19 @@ void ax88179_set_multicast(struct net_device *net)
+>  	struct usbnet *dev = netdev_priv(net);
+>  	u8 *m_filter = ((u8 *)dev->data);
+>  	struct ax88179_data *data;
+> -	u16 rxctl = 0;
+> +	u16 rxctl;
+>  
+>  	data = dev->driver_priv;
+>  
+> -	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
+> +	rxctl = READ_ONCE(data->rxctl);
+> +	rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
+> +		   AX_RX_CTL_AMALL | AX_RX_CTL_AM);
+
+[Severity: High]
+Does this stop RX on the legacy AX88179/AX88178A devices handled by
+ax88179_178a.c?
+
+The new code assumes data->rxctl already holds AX_RX_CTL_START and
+AX_RX_CTL_AB. The legacy driver never stores anything in that field.
+ax88179_bind() allocates ax179_data with kzalloc_obj(), so rxctl starts
+at 0. ax88179_reset() programs the register only from a stack buffer:
+
+drivers/net/usb/ax88179_178a.c:ax88179_reset() {
+    ...
+	*tmp16 = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_IPE | AX_RX_CTL_START |
+		 AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+	ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2, tmp16);
+    ...
+}
+
+On ifup the sequence is:
+
+__dev_open()
+  usbnet_open()
+    ax88179_reset()          /* START written to hardware only */
+  dev_set_rx_mode()
+    ax88179_set_multicast()  /* starts from data->rxctl == 0 */
+
+The value written to AX_RX_CTL and cached in data->rxctl then has
+neither AX_RX_CTL_START nor AX_RX_CTL_AB set.
+
+ax88179_link_reset() writes that cached value again on every link-up:
+
+drivers/net/usb/ax88179_178a.c:ax88179_link_reset() {
+    ...
+		mode = 0;
+		ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2, &mode);
+		ax88179_write_cmd(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 2,
+				  &ax179_data->rxctl);
+    ...
+}
+
+Wouldn't the receiver then stay disabled?
+
+If so, this statement in the commit message would not hold:
+
+  "For the older AX88179, the behaviour does not change."
+
+The follow-up patch "net: usb: ax88179: Support NETIF_F_RXFCS and
+NETIF_F_RXALL on AX88179A" does not touch ax88179_178a.c, so this
+appears to remain at the end of the series.
+
+[Severity: Low]
+Is it intended that AX_RX_CTL_AP now survives every rx_mode update on
+AX88179A/AX88772D/AX88279?
+
+ax88179a_reset() puts AP into data->rxctl:
+
+drivers/net/usb/ax88179a_devices.c:ax88179a_reset() {
+    ...
+	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
+		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
+    ...
+	WRITE_ONCE(ax179_data->rxctl, rxctl);
+	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
+}
+
+Before this patch, the first ndo_set_rx_mode call rebuilt the value,
+which cleared AP. The new clear mask leaves AP set, and
+ax88179a_mac_link_up() writes it again on each link-up.
+
+This changes the RX filter programming beyond the FCS change, and the
+commit message does not mention it. At the end of the series,
+ax88179a_reset() still sets AP and the mask is the same.
+
+> +
+>  	if (data->ip_align)
+>  		rxctl |= AX_RX_CTL_IPE;
+> -
+> +	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
+> +	    data->chip_version != AX_VERSION_AX88179A)
+> +		rxctl |= AX_RX_CTL_DROPCRCERR;
+
+[Severity: Low]
+Can the NETIF_F_RXFCS | NETIF_F_RXALL test ever be true with only this
+patch applied?
+
+ax88179a_bind() does not add either feature to hw_features. Neither
+ax88179a_set_features() nor ax88179_set_features() reprograms AX_RX_CTL
+when these features change. ax88179a_rx_fixup() also still drops
+errored frames, so RXALL would not deliver them.
+
+The follow-up patch "net: usb: ax88179: Support NETIF_F_RXFCS and
+NETIF_F_RXALL on AX88179A" adds the hw_features bits, the set_features
+handling and the rx_fixup changes. This only affects this patch when
+applied on its own.
+
+[Severity: Low]
+ax88179a_reset() still sets AX_RX_CTL_DROPCRCERR unconditionally, in
+both data->rxctl and the hardware (see the ax88179a_reset() snippet
+above).
+
+Nothing calls ndo_set_rx_mode after ax88179a_resume()->ax88179a_reset().
+Wouldn't AX88179A/AX88772D go back to appending the FCS after a resume?
+ax88179a_mac_link_up() would then write that value again on each
+link-up.
+
+The follow-up patch "net: usb: ax88179: Support NETIF_F_RXFCS and
+NETIF_F_RXALL on AX88179A" makes DROPCRCERR conditional in
+ax88179a_reset(). That makes the reset/resume path match
+ax88179_set_multicast().
+
+[Severity: Low]
+This isn't a bug, but this change makes the comment in ax88179a_bind()
+stale:
+
+	/* The AX88279 requires both the AX_RX_CTL_IPE and AX_RX_CTL_DROPCRCERR
+	 * bits set in AX_RX_CTL for creating correct RX-URBs. AX_RX_CTL_DROPCRCERR
+	 * is anyway set for all chips, make sure AX_RX_CTL_IPE is set via ip_align.
+
+DROPCRCERR is no longer set on AX88179A unless RXFCS or RXALL is
+enabled. The follow-up patch in the series rewrites this comment.
+
+>  	if (net->flags & IFF_PROMISC) {
+>  		rxctl |= AX_RX_CTL_PRO;
+>  	} else if (net->flags & IFF_ALLMULTI ||
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch.
+ax88179_set_multicast() ends with:
+
+	WRITE_ONCE(data->rxctl, rxctl);
+	ax88179_write_cmd_async(dev, AX_ACCESS_MAC, AX_RX_CTL,
+				2, 2, &data->rxctl);
+
+It runs under netif_addr_lock only. There are two other writers of
+AX_RX_CTL:
+
+ax88179a_mac_link_up() writes a READ_ONCE() snapshot synchronously,
+under medium_status_mutex.
+
+ax88179a_reset() on the resume path does its own WRITE_ONCE() and a
+synchronous write.
+
+These three writers don't share a lock. Can AX_RX_CTL end up holding an
+older value than the cached data->rxctl?
+
 -- 
-2.30.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129-fcs-v2-0-f60d6b105a15%40birger-koblitz.de
