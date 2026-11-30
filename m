@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033306;
-	b=h0w0eKnsGk7ElKxKzomrw4CXutktpe6tQuEUe1aMy55+gNotIE69X+8R190t9iCTwBon
-	 yAyJyMwLrLLkHrIt/IKASYm9oEo3fF2AG/6ue7gxG/ys5oZkrDdZXMv8ZIM4eXpSv75Ps
-	 cJVA/GxSYWOxsqf0VkakxpucPwhPMBvnOjPPHg+mrzNVF4OFzNW/fou2DjLaMx/GLm6Z+
-	 skuxEI9IMxayQ6Af+8o9VbeAnbAf/1tG5JD2JnhbsYJO8DOumBEI2BuA9+V2PTeWyj5an
-	 xYhaEBM9yFcJ6n822IL7wBkLs8kqc97/CtMAhBFcT6MxNZNRZsZ63A730jiWi+VtDiw==
+	t=1796033509;
+	b=jGquPM+27mbZnFMTB+Iv3t47qn3MDXbEXNWt6wTslCVCugYugd7VliiYTJbCDpy6Li26
+	 05fSMHlBWxbNO8FBPEa4ist+LvpcgiTSJfInb/AaZgCdJWj31Hmyo3BkfGXakUuykH46v
+	 CUMAGo8FbLsR5wfrpIwtZFjLqhyizvKJyXbdQcyVHjFilU8eEL2Q6tluwHld23KmBskFB
+	 bM1PJOYa0N3/6kyScvVXYO9vWMXnGSHFcAQXBmcGg8JH094ajZj3UjdEVD1vhrDxCgZ4N
+	 NaE19Ze665vpOlUd1mtg/M70Np/4ZipqQp2p4vOB4nOueVcoYh+fwjR/lBQtI38wHxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033306;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=tGFK1yT55tKgb2GU6zQYwYzSbmvXFii3KwbQGN1XFVw=;
-	b=1aL0P0i3U+7k69VH4kpWLoYqZ8vadvX8ZMTN39pi4uVlog0oNBNyDBj5c3pXM2ar2C6p
-	 oEtdSlnF5tM2w5mCE77x29bKRHq1prxGGphPU7sqORATa44uJDGGaw0thFQviHtmqGSHb
-	 L756BZg9qI2NfKPFxSxVcte1cF1pbTFAM9bhlhtzi9lAk1WIfHDTDn5nFvsLujozYXSSF
-	 hqOPABgn+/iCqaDb8kt6P7lyfdQAt7LldQZHHUcDLc6bcJ0mU01ayygNhdx9TqSJ3ze/4
-	 gtugpVJ63+lezUVxOpnlqKDNaTNd3s2tgi/I45J3fW/rFHLWVARYqsx2xwBZI4wvM0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033509;
+	h=DMARC-Filter:DKIM-Signature:To:Date:X-Mailer:X-Lms-Return-Path:
+	 Subject:Message-Id:Mime-Version:X-Original-From:Content-Type:Cc:From:
+	 Content-Transfer-Encoding;
+	bh=6w7vxULUiuKpWRpRtep+sNnOAk4bs7qXvn8oNsesbNI=;
+	b=ack96+7HZKdO6CctL78VcK7XH6G1CYX1zCgQEXLtjPZrb2XvH0ZcJZ52f8TuV7TmucXH
+	 9hNskTjuc27G9pZRLLK9TnZp/VvXaHXnDoUE7EFrTpOWl2eCsDX503ogNOaKYzPwyn6tG
+	 1f2IZLO6DyzTowu8PwrFiuW8xN1RGm//ualRhQ+oXH/9OVbDde01QVZoChjc6FRjTaLOZ
+	 nXRERU0s4Du8FYhx3THMGJWOKT+8Il4MzU7i7m1eVLDxF0oK7s3ZhGoum0DKCwWc8qPmQ
+	 WUlEaHItbNccr7pZGYQHzskQNAPLvmxPPbXKRnlsFGvXllKx5SPeIOc2JfkWUMdeJfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mBulXh4S;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=oHCFKxlR;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7ABC606A327
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:08:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7ABC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BDF606A320
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57BDF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mBulXh4S
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 4C2FE4E41766;
-	Mon, 30 Nov 2026 10:08:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 21F156007C;
-	Mon, 30 Nov 2026 10:08:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0954E11EA00BD;
-	Mon, 30 Nov 2026 11:08:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796033303; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=tGFK1yT55tKgb2GU6zQYwYzSbmvXFii3KwbQGN1XFVw=;
-	b=mBulXh4S8U8dLGfip6yli54JzwigcmvbckUhDIEJ1hPiRkv3qgKHcGNoRl0h3tbBdBYrWM
-	oQohzv61yZpHd0/1Y8gsMSeYG8oYuPYVH2QIdzW6Q0VdgBiXAxBpUjCwWE+tqGCvDtATY/
-	ET/l+E0SsgUuiIDHfkgr77Em++bQKQ4BDZIGRvEJwx1s2XTa6XUyyZJn0sxsJ5hc89muvC
-	nZ0kYLgeoDr/B2cuBWadX21/hMkjALYqpESjqFWYuiaGnAamL8mcFSRlZcOtgFVnSkRV+W
-	OeBn5GJOQpGUPGJhHB+L0N1EVoeN9YhW149htxRQYehw2VXqmDwnOigigGpArQ==
-Message-ID: <683a3f6f-2dbd-4e45-babf-2d852dab5f7b@bootlin.com>
-Date: Mon, 30 Nov 2026 11:08:19 +0100
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=oHCFKxlR
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796033503; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=6w7vxULUiuKpWRpRtep+sNnOAk4bs7qXvn8oNsesbNI=;
+ b=oHCFKxlR1ysV1EIn0L4rbXLKSw8qs0h8os0gS+K93CDfeQDqDrVtkN0ZXuhWifReSHbc9u
+ VhkCN6AwaGzpop2oUqu38SoGYr3htDawAdoB8lQ0p7SNcruGVU7+pUveUDHyULrBuYJC9u
+ 22XdT8yZl12Cep2aSfriapFjxANP+fyWpEhZfRoXYURUFC/XfHbJsSO4qNStc/0BF3nzhq
+ 1nGj4pX71FAY5wsLwRBY1/C81uVEE52nHkFiQ6eRrm8iVbN3APd73VMXiEW7EiiA1Ed3PO
+ bU0YRxvbY2/JHwF8y0wKAtSArLwVgvyNvWKNJeKyKOnjp8GIRuTh8YdvyB0drw==
+To: <netdev@vger.kernel.org>, "Andrew Lunn" <andrew@lunn.ch>, 
+	"Jakub Kicinski" <kuba@kernel.org>
+Date: Mon, 30 Nov 2026 18:11:20 +0800
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Lms-Return-Path: <lba+26b0d4bdd+795824+vger.kernel.org+zhaogongyi@bytedance.com>
+Subject: [PATCH net] ethtool: tsinfo: avoid holding a netdev reference across dumps
+Message-Id: <20261130101120.71070-1-zhaogongyi@bytedance.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,47 +58,117 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net] net: pse-pd: tps23881: fix the disconnect event
- decode
-To: Carlo Szelinsky <github@szelinsky.de>,
- Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261128100648.3237097-1-github@szelinsky.de>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261128100648.3237097-1-github@szelinsky.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Mime-Version: 1.0
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Cc: "Zhao Gongyi" <zhaogongyi@bytedance.com>, 
+	"David S . Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, 
+	"Willem de Bruijn" <willemb@google.com>, 
+	"Simon Horman" <horms@kernel.org>, 
+	"Kory Maincent" <kory.maincent@bootlin.com>, 
+	"Hui Peng" <benquike@gmail.com>, <stable@vger.kernel.org>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
 
-On 11/28/26 11:06, Carlo Szelinsky wrote:
-> tps23881_irq_event_handler() reads the fault register into ret, and
-> then overwrites ret with the return value of
-> tps23881_irq_event_over_current(). That value is 0 when
-> tps23881_irq_event_disconnection() runs, so the disconnect bits of the
-> fault register are never decoded, and no disconnect event is reported
-> from them. The read clears the register, so these bits are lost.
-> 
-> Keep the register value in val, as the detection block below already
-> does.
-> 
-> Fixes: 56cfc97635e9 ("net: pse-pd: tps23881: Add support for static port priority feature")
-> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
+A syzkaller workload issuing filtered TSINFO dumps reproduced a device
+unregister stall on arm64. A reduced six-call syzkaller program also
+reproduced the stall. With CONFIG_NET_DEV_REFCNT_TRACKER enabled, the
+remaining tracked reference was attributed to ethnl_tsinfo_start():
 
-I have found and fixed the same issue on my current tree but you send it 
-before me so:
-Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
-Tested-by: Kory Maincent <kory.maincent@bootlin.com>
+  unregister_netdevice: waiting for syz_tun to become free. Usage count = 2
+  ref_tracker: netdev@0000000068a552dd has 1/1 users at
+       netdev_get_by_index+0x54/0x98
+       ethnl_parse_header_dev_get+0xb0/0x2d4
+       ethnl_tsinfo_start+0x7c/0x164
+       genl_start+0x124/0x1a8
+       __netlink_dump_start+0x17c/0x2bc
 
-Thank you!
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+Filtered dumps retain this reference from .start() until .done(), making
+device removal depend on dump completion or socket teardown. This does
+not require a multi-skb reply: the initial netlink_dump() can fail its
+allocation or receive-buffer checks before calling .dumpit(), leaving
+the dump active for a later recvmsg() or socket release.
 
+Save the requested ifindex and release the parsed reference in .start().
+Look up the device under the ops compat lock for each dump callback,
+validating registration and namespace state before accessing it. Return
+-ENODEV if the device is no longer available.
+
+On the older arm64 test kernel, replays of the reduced syzkaller
+program with this fix reported no crash in a 30-second run and a
+six-minute run.
+
+Fixes: b9e3f7dc9ed9 ("net: ethtool: tsinfo: Enhance tsinfo to support several hwtstamp by net topology")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+---
+Earlier proposal by Hui Peng:
+  https://lore.kernel.org/netdev/20260919204803.2811673-1-benquike@gmail.com/
+Maintainer feedback:
+  https://lore.kernel.org/netdev/20260924090715.029f1550@kernel.org/
+
+This version uses the ops-compat lookup helper to validate the device
+under the lock.
+
+Runtime testing used the older arm64 setup tagged
+ af32da41b0327b9c6a37856ba82b6760d6c8d10e-mpam-workaround,
+rather than the net/main base below. The unpatched failure is from
+November 28; the fixed replays are from November 30. Contemporaneous
+Image/config hashes are missing for the unpatched run, so these
+records do not establish a paired runtime test on the submission base.
+
+Build comparison on the net/main base used arm64 GCC 8.3 / binutils
+2.31.1, W=1, and allyesconfig/allmodconfig with CONFIG_WERROR=n.
+Clean builds before and after this patch produced identical warning
+and error diagnostics in each configuration. tsinfo.o compiled without
+diagnostics. All four full builds failed at the same EFI zboot link:
+  ld: unknown architecture of input file 'arch/arm64/boot/vmlinuz.o'
+      is incompatible with aarch64 output
+
+ net/ethtool/tsinfo.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/net/ethtool/tsinfo.c b/net/ethtool/tsinfo.c
+index c9b680a9cc3fd080f032e3b38dd6afc4999eed14..5e3939ac4408a4d9523e348846e112a82902c5cc 100644
+--- a/net/ethtool/tsinfo.c
++++ b/net/ethtool/tsinfo.c
+@@ -297,6 +297,7 @@ struct ethnl_tsinfo_dump_ctx {
+ 	bool				netdev_dump_done;
+ 	unsigned long			pos_phyindex;
+ 	enum hwtstamp_provider_qualifier pos_phcqualifier;
++	int				req_ifindex;
+ };
+ 
+ static void *ethnl_tsinfo_prepare_dump(struct sk_buff *skb,
+@@ -476,10 +477,12 @@ int ethnl_tsinfo_dumpit(struct sk_buff *skb, struct netlink_callback *cb)
+ 	struct net *net = sock_net(skb->sk);
+ 	int ret = 0;
+ 
+-	if (ctx->req_info->base.dev) {
+-		struct net_device *dev = ctx->req_info->base.dev;
++	if (ctx->req_ifindex) {
++		struct net_device *dev;
+ 
+-		netdev_lock_ops_compat(dev);
++		dev = netdev_get_by_index_lock_ops_compat(net, ctx->req_ifindex);
++		if (!dev)
++			return -ENODEV;
+ 		ret = ethnl_tsinfo_dump_one_net_topo(skb, dev, cb);
+ 		netdev_unlock_ops_compat(dev);
+ 		return ret;
+@@ -530,6 +533,12 @@ int ethnl_tsinfo_start(struct netlink_callback *cb)
+ 		goto err_dev_put;
+ 	}
+ 
++	if (req_info->base.dev) {
++		ctx->req_ifindex = req_info->base.dev->ifindex;
++		ethnl_parse_header_dev_put(&req_info->base);
++		req_info->base.dev = NULL;
++	}
++
+ 	ctx->req_info = req_info;
+ 	ctx->reply_data = reply_data;
+ 	ctx->pos_ifindex = 0;
+
+base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
