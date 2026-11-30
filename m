@@ -1,98 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.59
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796027045;
-	b=uVBIVXlsYoMrWaDg+rTOCg1NXYl7OONCkQt+0xWjZzBzKFplxH4ZAK+DPCtRD1qLRbcA
-	 4tg71XJjlmqkKTMqIIJr5GN+TV9v3rDib+Y9e6Ily1ZHSK31b2oCPyjCb1cWttpUTWnoQ
-	 2LoCOHofyOePVs4Dlqp1NCacHTNuICRYCO91vtUqiqCf7XnCLLnsQYbJsk5kte79vp1XJ
-	 UIGNnVWD58uGd8Aaq5PtZmKZxlTjn4xGdqFzIq4KhI8fMBsA4DCZ3wAVtF9BTU8jlmnCp
-	 MLVlqTQYrR2kaBbmYiyPMOjHBBvLhm3bzw/l0TqZBB2ZA9Tp/5IcTiDEXCWGhjSRFDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027045;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wKq6/z/OMRWguJzH7AWRX7judjT6BuePJFuQGEIODJ4=;
-	b=NcMx0Q1Pwd7jFFdgcZzBAVYdzeLoeAQUBrc4pJUW4vUqsYEOxEWtMR7nSHKrMdFLitBq
-	 VtA+dm+eCC3niOCGmbZ6oGt3NBr5621ULgV1z1HN3YYbWpALfDEdIH3M/VQ484pYUfmus
-	 MUsn43dURgiE0O7JELkMmP9/e4M1CL9v2ytCP5WXUs55twHq7OhhxIR1bj7gXjrLk66sW
-	 bcCKeV+xVkoG5V3b+1P/r+jFGw3ZqChMNkpILChl428zmk3XV5GYraipY/yQsvR5dd0L5
-	 U9A2jbQb+fdBg5j/+GHqlspef9qi+FHnQJbgkcKs33b3KTkxrslFcKu/unIe+r+TXgg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gZCtItHs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.59
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013059.outbound.protection.outlook.com [52.101.83.59])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796027053;
+	b=w3UocE8CMjT4KwCopXzf9otNkt6q/ZSioacQZMJKVDBBB6SziQdGRYVNr5zFiFwE5qUS
+	 TxRh4xxvasKgebWS9tLL0NK900x/On5wWxWU9FCxWSTuM//gW8NbjEqpypmMysUvYtFGg
+	 OsmAx1uj1gpn7RDe+4FWo14CJtG9Tmg+q8oAGxuMU/+LMRwN0SjGPbtI9cb5PsjlFINga
+	 3yc4NOiFrybptcy3ctyRpFlBCTJwLaEUHIdA5ExNTOsNgamog7/HXeP3CbhypctsnVw3U
+	 FEoiPxSOqO0Gr0eguqK/FimnV7RqqmqZB4QXoJ/+Qpotpb52QfVEOrVg32CShcUQK0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027053;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=e3A/99ZvmInUOKYeV/y7TB18hXUQaOiK1JY/XXeasl8=;
+	b=4E3q6fQXVxjMuhN1vtw2yatZCIK8777LdDLdpD0fDuwDbVAxXOJ6085QbIj3RorxTNQg
+	 T0GlRhRa3XL+3YYaPxlDq2+owsXrC4o0UFkTH4Mqm/G77f9dCpMExiQCUmP2e73KJ9N1c
+	 TGatEO5Qs9f8drd6zcbhvMDNNYxA/rljFMziBHXLUFibOWmzOQrS49kEUwZu8h6DYnICF
+	 iA2RjlyrLiMB0JY6cOQExvtypHXCpEEj3pjygkQHsm3GspyxYLJdtrY3BtpXrOwhXXpiJ
+	 36EuIAG/rY6AFHHr4dSV4ciLsygv9bYPb9zktBECH83dhwtiFNT3Zgb5r2/1i8/s2nA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0HtWlyM7;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=AuSulz2J;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D736606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D736606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7FAA606A330
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:24:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7FAA606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gZCtItHs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qIplnUKORvgvmjS3ji0y6f3kXFojoePZgkInDpf/se+TF/cJn1xJRnflG4NTsDJk6fz+mN4JToORZn0zQaIQzE7E3jcjwaCBzXYtJaSMPp+xd1n4L6EFovY1i38P+LizQ04DZbX+FnbG5qHM9KPe+QKUQOOa+iNalU8MlECCiArxDOjT5HCmsL8IhusM/v4TdHq3qITB7Xc1yHoBx2dOnGCmOQcZaYsLS39iRUjPCXA9wzJfbIJVWJeLEJ43Wx/5IQVMH40nLmO+u8S9hHH5Cu9TZSnL8GpPxD03d4yhVoMW2ppn5Aqj4xsg8gyBco62d2LefKpCr0Ko6kJeUiogXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wKq6/z/OMRWguJzH7AWRX7judjT6BuePJFuQGEIODJ4=;
- b=LxPHRI4dy+PNewoBA1QKBTn9pNWWhHv3sZ0RkjmMopJG70jUA1Hpp5OwKEujSDIR6SSPOaEzLs7IqcY3wUB7iCRbzkokmPvqvR3DsE4TFVcX0PsDkOvdYFBJgMvYWws9kaS+eWkIqpV+1BDAn56WqKZenkqIIBwRKG4cjlYBmn7VxC4r+9xbF1Lm++l1fDUfzATyVveY/SYsovo1YoHErgOHeA2XODn6/qSHHYAUvnMVCP1z1iiEqOj9/+RGdaj6/hOHggy6sROrn2wrKbcAFflf2JLT15CXmrywJ+mi8y5iNVG4kInNky2Ycn5Y3Y6SGhefR3LtkjBzU02V1uxtYg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wKq6/z/OMRWguJzH7AWRX7judjT6BuePJFuQGEIODJ4=;
- b=gZCtItHs1tM0j9vQx8lzd0l3LIQ1lFWW4jnlv80/LymCn8QZVhntO3aj1PzLG3C0gOU13wLgmr6sdgiZqnqQab2FjhV4yss6rp0c54IJs3faUy+QaQ5gOdBPbkGCZ2ug+p8yIinD6sCjS4Jspa/ovrzDPjVbjKbqm7HZ70qUqN1eBnj8HT9iZBCDjnLOgMoPv66yF9EJ9gq+NT2D3LoWVN9dloUub+ek90qZA8fIVxGJG4syesQN1Rk4AW4j+tZjGYmHr5aqSmM3kS+ffFCp4BiS24Q6ZM4TcTUxthiWTGREh3jAQGAe0WgEo/qHJNqYmj3/sAgoFleBrua/+OZhKQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by MIWPR04MB013358.eurprd04.prod.outlook.com (2603:10a6:290:ec::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 08:24:02 +0000
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 08:24:02 +0000
-From: wei.fang@oss.nxp.com
-To: xiaoning.wang@nxp.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	richardcochran@gmail.com
-Cc: wei.fang@nxp.com,
-	imx@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: [PATCH net-next] net: dsa: netc: break tstamp_queue walk on first non-expired skb
-Date: Mon, 30 Nov 2026 16:29:08 +0800
-Message-Id: <20261130082908.3251260-1-wei.fang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SIAPR04CA0009.apcprd04.prod.outlook.com
- (2603:1096:4:28a::21) To VE1PR04MB7216.eurprd04.prod.outlook.com
- (2603:10a6:800:1b0::22)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=0HtWlyM7;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=AuSulz2J
+Date: Mon, 30 Nov 2026 09:24:08 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796027050;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=e3A/99ZvmInUOKYeV/y7TB18hXUQaOiK1JY/XXeasl8=;
+	b=0HtWlyM77vgLOcGIjCrYGkhisLtMGMLIMAmFVrUXdxmeTBzWUcWyCSHzCWWOw8obLl8Koc
+	nIKsgwW1+Uzee2zxPrHyDalYzPkX2ModxDKZQNIfdPLED4di6IHGkbNZECPGvVam+4UviL
+	DfIXRa5g/OQGKLTPQJbYTB/Kk3+mXu2Vi6C7ALubVVxu3AqwHEzHXD3GA+iD9qsvvaZN7F
+	d3sxllYXfFayk/dVMZ7Ay3EmduxhC4yLeHl41jDl9/nBEAhjQV0SdLi6HiGrgal2qNqAmV
+	cQhNxJBih0f6/0dAVqBqMdjoo1Zb4255Q1x1rvW5KIpi/UoKy4kFTypT+SATUg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796027050;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=e3A/99ZvmInUOKYeV/y7TB18hXUQaOiK1JY/XXeasl8=;
+	b=AuSulz2J05TvVRPFpdO6wBKetNhUtzyeXE3oEdVUyEpiCfSFN44bMQM9R1QmFDurcmzCB0
+	oQt/Y+PUReumApBw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
+	j-rameshbabu@ti.com, andrew+netdev@lunn.ch, danishanwar@ti.com,
+	d-qiu@ti.com, davem@davemloft.net, fmaurer@redhat.com,
+	kuba@kernel.org, neelima@ti.com, praneeth@ti.com, pratheesh@ti.com,
+	richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
+	willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
+	edumazet@kernel.org
+Subject: Re: [PATCH net-next v12 8/8] selftests: hsr: Add test for the inline
+ PTP header on HSR
+Message-ID: <20261130082408.IBVHHWXy@linutronix.de>
+References: <20261125-hsr_ptp-v12-8-9ddd2a73cb90@linutronix.de>
+ <179570404248.3135.7481792168822818977@kernel.org>
+ <20261127081254.HlnpJH-F@linutronix.de>
+ <142fd89e-a7c4-46e7-820f-51398743a719@redhat.com>
+ <20261129205339.yaDN_Oas@linutronix.de>
+ <13a68272-6b2e-441b-b679-53896229a78b@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,100 +82,18 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|MIWPR04MB013358:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0b1efec1-b68f-42a1-973a-08df4ebb4a34
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|19092799006|10067099003|56012099006|11063799006|261022113327099003|261022105027099003|261021121427099003|261021123027099003|261022075727099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	zBPUWuJxUqVk81MYoE487qOWZPo0neQgQKxYgo8SZ+0GXs7MGbTw8uqCRR33xwTT/ImTsr+r99YP3NDUaYwmQLjf9Q5puxZFKoiqFFR4aljLZuqZpYvqFI9TPnfZMmYZcrvbaTQ/RAJGUjmaqcua55NOZcWYimJ/tE33kOYIrKauwSipHFTiX7yusy0Re5dVs97iZu8cuMc2iKR7xvgbIhpM2m6FiCqtf81FWKeL2M57qft+cwdiJuNf+3Tvb12hjBdBrd9cx/o+WU5zj3QQNAWq6r7Hs+ALlnw5UrbbkevFv2Z42n2mAgdNKhoqQJYfJaTOr6JyfKqSkDDMsOQe1x6uIW2KdfIprUmG1ca2JU99KNYHESWxmEZL0+fIhFUhje6X8Yk+kZ+3/Ho49XnQ5kBogGToTW7z7/bp/hcSmrAHXpWBoHLyMZpjxGPRTtZnCnIlArfHz2gjBF8GVQxGzAV3dUGhYyXkhc6TxBG/xZ0KEE2jENTRxsSPX45SpoL7V9V8jLplhyHJyBkrC/1OYI0P1xJv7nOOBoM6C4IkoWHdnNlRlWLubdEqtLsTv86nT6ZB+b/aXfNS5n3Ea8axlqJVfp66aCTu9t8L+eXXFWrnmreI6UsDzWJhIKJaCL648HeF+dnz4sF3lbEmtNxPswc7yxR5s+OPm6QG9KjsYL0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:VE1PR04MB7216.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(19092799006)(10067099003)(56012099006)(11063799006)(261022113327099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022075727099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bW9ibHFnd0FWZ2NMbWxORVFOUmYyWGVWUzZOSEE3enRYOG50ZXFaT3lxOXl0?=
- =?utf-8?B?aUdhSHZLNmdUcEt6cUFMUXVBd2QySHZuMFNIdk11c1pNZkJYVDdHWkVWSitI?=
- =?utf-8?B?THRDYnRjeWRzUmVXK3ZzYzJQQXMvR29iUmFCdzk0TUpneWNPREEzemNEb01u?=
- =?utf-8?B?MkJvZzNJL0dPend2Y2xCbGE5eWpmTUduN3BET1NwaFRYOHVqcEt2VzBIaWR4?=
- =?utf-8?B?ZEJsb2M0Y2xJbTFyQkx1cEFEZVo2d0ZaWEphUlZuNFFHcTR5YjJNS01PZGRK?=
- =?utf-8?B?ZFZSZVJILzVIZGg2SVZJM0VMd0t4K2RBd1RIR1BFOXovQlMzSHBFYUFTVThu?=
- =?utf-8?B?bG81Y3kveVREalR3ZTdkWHBVeENCc3UzdmJ4emU4V1dON2xEVlhTQnJ2ZDh2?=
- =?utf-8?B?Tjd6L21UQnVTSWVHalg3ZERVZTNBN3ppYmlqdi82SEVxc3NEMFpWMFBCSkJj?=
- =?utf-8?B?QW9BcTRKYkZRbXNINXRtNWVVK25zTG0xOVNtWjBTODduN1l4aUhTcjloTnhP?=
- =?utf-8?B?WSttN2ExaS9rTHdEZXVscUtzTnk4NnVuSnczVDdQRjJuMFdjZmhIVXRjUmw2?=
- =?utf-8?B?RitCWjRmK0VVc1RpeWZWaTNDZGNwREhjbjFlQjlmWjlqcHlmMzZGVFQ5TGo5?=
- =?utf-8?B?NFFIdWJaVU54cTZqM3VWNU13aTVJajBKdzUrYnk1QXQxZmhReTJZMG8wMkFz?=
- =?utf-8?B?SWZyS0NoRFlXL3lGblp2cFFGdDVqSm16amNvTDE1YXVPZ2RxZlo2TytNVkhV?=
- =?utf-8?B?U3BRMjJPeXByMHNTNVluV0gvOEdreXNLcVNLREJLaCtVMlFYcVRFNHVoOXR6?=
- =?utf-8?B?d2V0YkVQYTl6WjRDSVc2YjBaTCtPMWpQdVI3Z0xrN0JIWlErdjZpMWEyM0xl?=
- =?utf-8?B?b213K3I1MGYyNHc1cU9vYUtBcmY3ZlVCcDJMYlZ2UWJEOS8xbVVZTkRteDVJ?=
- =?utf-8?B?VGdiTm5lOEhtT3N2ZXBiVm43OTB5dlFLT1VmNTBWL1N3c3k5QnhwZnIrWGtn?=
- =?utf-8?B?YlQ0T3UvUG1iSnlURlBXUzVMSkV3dnFka0JpUzM1NEhQMW9ZR2hwQ203US8v?=
- =?utf-8?B?SEJSM2pkU2cvN0dvTW5IS0xsSFQ4MWZ0Y2JDQlYzbjVsM3FJeHZ6dmhZN1FU?=
- =?utf-8?B?aEFmUkF0OVJCM1I1aEMwWXBtejZrR3VQa2kwWTQzempibXMzSXk4NXE2VXph?=
- =?utf-8?B?R2h4UzN2d2xjK1lmSTE1RVdjWlZVNC80WWVnRzZRbFE2VS9pOXVESVcyZkhi?=
- =?utf-8?B?cmRuL1VlRUs2MUV5ZURNTk9VdFZhcGhDN2VnRExSOGxhYjRkZC9veXBOVUt0?=
- =?utf-8?B?RVFOQzBwOFB0YU4xKzVEVG9FRDFQV1piaFUzVU1sbXVZNTdYWHRKM1BHVlJH?=
- =?utf-8?B?dWplQmdEWkkzQ1V6S2tqU0lGalRLbXh3SjVEWnc1Mml3SVZaWXVVL0RzRzFt?=
- =?utf-8?B?N3NEMGJZTGdUY2xGTmQyRS9GR2tMbHl4d2Q3VURHRldISENJYlJNc2VFTUQ3?=
- =?utf-8?B?SDFjbFZwcXJabGlCYUtzbTQ4TDJiY1F4TXdObE1Yc0FTK214ZjlxT3g5Uzg5?=
- =?utf-8?B?K3lxUFI5TTEwSjBTZmQrN3BIYlV0cFBTaVVkR3FkZ21pUWRMWk01R1E2OTc3?=
- =?utf-8?B?ZDFHY3JWMFlMK1VMZlE5em1EZGVHNmhtOHYwelJIaWpId1duT2NEVjlaZTdG?=
- =?utf-8?B?bTBKUmsvRzhKeFY1SGFNMlhhaGRid2JtTVNLUElvQiszZ2ZyMzZYUW1SeDlT?=
- =?utf-8?B?VmRhL28vZHpWWkJod21pV1FaSjlBSWNnQjhzOW9mcHRLSFJnZ3hkbkxuN3h3?=
- =?utf-8?B?SE1odW1TbmN1VjVaQWdnQXNNTkIrUHFQaVJJN3NrNEtJYXIwQUk4VVBXNVhl?=
- =?utf-8?B?L2JHYXZDWlA4QWRsdUY4ZndqeDhPTXRDRFB3S1U2bFE3Y3FPVXB5SWZxZ1Jx?=
- =?utf-8?B?TVdoZGpmbUV4Kzk1UThWY3BVcFlBb3RaekMxNkE0aExHTWZUVngzSnJsU3Zt?=
- =?utf-8?B?S1FVSitBeEJKTHlYdlBHaHVyL1JQZDhKRUFXeUQzZlNSMm56Um1JNk83TE1n?=
- =?utf-8?B?STU1cnZ3TGl1ZHYzc3BKTStjSVFzWm9zMG9ja3BYK2gxOG9qV0g5Yk03UHpB?=
- =?utf-8?B?UUNMMVdIeGpQd0ZnTW5LYTFBYmttbVFEY3VuREw4QUNsZzRzdzhQSSsyTVFm?=
- =?utf-8?B?Z3M3Q0ZGTWpLUEV5Q1ZEb2MyQmU1UGFxMkRMTFJ1aE40dHVxTEpsZk15V3JS?=
- =?utf-8?B?bHlrSmZRdTJvanlWZDdZWngxME5xNU9LbXRDT0w1bGxIZHloOWw0eTBvaU1i?=
- =?utf-8?B?c0czN0E2V0RKUk05RUpXQlZ0anJmZkxzeWNPeTI4SWY1UWE3bUI2N2NVRmV2?=
- =?utf-8?Q?0ub+r+xez6w6m2/6OMEflOfQFs5OnvY5EUM83?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0b1efec1-b68f-42a1-973a-08df4ebb4a34
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:24:02.4391
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: r8eA2vHs7N22oL40OPqKxVqRrAIhXInDOTGK8ThIScmgEcVpPNmfs4LB2jKpnYWg5y6fmN0AgB1eVq3oKVNpaaW/Hqd3oC3YFbdhMnmZUZub51KYHnC+GMoJXq0mmzEQ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MIWPR04MB013358
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <13a68272-6b2e-441b-b679-53896229a78b@redhat.com>
 
-From: Wei Fang <wei.fang@nxp.com>
+On 2026-11-30 09:21:35 [+0100], Paolo Abeni wrote:
+> Please resend the whole series with updated 8/8: incremental book-keeping
+> is hard to track with the PW tool(s).
 
-Replace the continue with break in netc_port_tstamp_timeout_work().
+Understood.
 
-The tstamp_queue is a bounded (max 16) skb queue. New SKBs are appended
-at the tail, and each SKB’s ptp_tx_time is later than the timestamps of
-earlier entries. skb_queue_walk_safe() walks from the head, so when the
-first non-expired SKB is reached all following SKBs are guaranteed to be
-non-expired. Normally, the queue rarely contains expired SKBs, stopping
-the walk early avoids unnecessary checks and improves efficiency.
+> Thanks,
+> 
+> Paolo
 
-Signed-off-by: Wei Fang <wei.fang@nxp.com>
----
- drivers/net/dsa/netc/netc_ptp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/dsa/netc/netc_ptp.c b/drivers/net/dsa/netc/netc_ptp.c
-index a7ab62f76e35..46aa3b7ba2d2 100644
---- a/drivers/net/dsa/netc/netc_ptp.c
-+++ b/drivers/net/dsa/netc/netc_ptp.c
-@@ -37,7 +37,7 @@ static void netc_port_tstamp_timeout_work(struct work_struct *work)
- 	skb_queue_walk_safe(&np->tstamp_queue, skb, skb_tmp) {
- 		if (time_is_after_jiffies64(NETC_SKB_CB(skb)->ptp_tx_time +
- 					    NETC_TSTAMP_TIMEOUT))
--			continue;
-+			break;
- 
- 		dev_dbg_ratelimited(np->switch_priv->dev,
- 				    "Port %d ts_req_id %u which seems lost\n",
--- 
-2.34.1
-
+Sebastian
