@@ -1,143 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.26
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796019253;
-	b=M6Aw67DpzXxxKu7gp1JgfHJfP6vOAM9i3uslpr9MCfQ0CcY4IrhUysIgT0oqVAZglPsB
-	 pTj7dRBIbc83qbh+rtDWwvqznx8uk1XApX9TdwyRdJppR2TIRuilAf2P9IGU8Hp3skrWd
-	 seaMcGdSsM4y+axW3mD8V8YnGBKTMr+e77YLdKny/jyHw65ZBU8tQYEDyp3KGnZd+BXME
-	 Q+rLYnTWqiS9xHDGImuKU3OJwRlyxHGhtGitFrw7/0XFIPFIXIhwW61xzpR7h4fgC7bQI
-	 JBVU536Ya8kRT6PMs+rIWhk/xE+IRlPPmfmytJ72maIY6xGILtt7E0LTJgE4AhPG1yg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019253;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hhkGHjOjV8RJARulVQ1LMQmkGlK5Ro/l4wJam5VEXug=;
-	b=lPpbDwIRBYn7XO47DSvXy5vtwc3feKEBmbXZYj8N/uRs5Y+9bzshNtzWaQHI4SCyWb8A
-	 h7DzYf+DBqq1iwsLUE/KkHzCVvQL92DXKOPLtyBfQfnFBtHwi6SGfRAmmI9KKkk0W5h6Q
-	 5sgCNUxXNNtB90fGQx6ZseV1xCrRAbu4DsJ6Um2y1g3yLWRiSdNauAIFp6sa3tu+vEqb1
-	 kF/EyCKQ0aA8JYimzG7vZtfqCuLx10uYS6wi6+LX9hje/Mzwg/UH7KGvRXrtCb9TGqC+l
-	 hRz38CkvlOVSDgxqHCrttCATFb7/g7iGSnM/N6CWPx1m+N7LjapCBhfAl03P9dIMtGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Ua20Kbie;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.26
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011026.outbound.protection.outlook.com [52.101.70.26])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796019591;
+	b=j4WkXjRAJRLGLs0yUvW/gmZNjRsdH+csZgo3eQsDHtG/CA1WnkhPqocBuAsEuSEWDEgw
+	 d/jHab1oJRUD+0AUnT1chP6RKL6nTUO+Vg5Zz1SQBeTYslUv/SqSiYBOjODInxez17nsN
+	 pZlNKt8pU9uXdujSbP6j8jZhpG9OG6S1NucCt2zf8EkAjUSHJ4/64gbnsqb6uqezz7V2d
+	 euBiGZ1hinHaIe35gYExFk39moE2+g5jM8aVOxbkyNwckoecjNqCo9cYOHDOK4TbD/nuu
+	 CkOih/EHd8rPax8vutqMDX1tUgfPNan7hXhPEqsGdKLQJYduWdQiAOTAgMnODiQ5jvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019591;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=u1DliAavYkWNNLJqfDO0jweTADhKcCl1/Xud9q1+Ias=;
+	b=1vhFPQ4jcT6URGhDnotxvwGvql+NVWjAF1tb4ONXB4bUJizL/odEaapjmARPV+fYkqhB
+	 ZI0tzO4NqMn8SuncDYfSe98WJUfj1QCqLkXkoqcB65dT0wEkjfhQz7ognRxtNV6Ud3AgW
+	 Dz5mYzGMLsjJZg4pVDRKOUzfdtroSPI9W0DINlhLMZgD/UBqUO49IbBtECXfA0p9jV0bz
+	 E17vsT7fua/AtbFtA1MaktPAybsWG005cnjKgd6BCx0iFTBwkR5g06XhdcLY+o3CmPMj4
+	 1qidWbznEyPetz8qXnjKPWyzG8afDGL5nEGCb89WOBct98hybUClbGUt2qopiTvbqcw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrHfkxAE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0476C606A329;
-	Mon, 30 Nov 2026 06:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0476C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A228F606A31C;
+	Mon, 30 Nov 2026 06:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Ua20Kbie
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lIuHXyvKgLHcS+CA/RFneCCb49um199Jl0WNu2k/XH9nGYWiFqpiiLIUfoVnfHnOZCnB2FeGNCMRgi1iFfAbEv/noWOheO6RPwVoY8CUAkHBBDVGEgSDynNWDrcqfMjtz2V4JEwP2prKgDtzs08mJOddYrpX6Wtk/Qzl/fg1JAXQyHXLmCYAU6OFJRdcTSS+TvYQNp8dh6nFS/p99CGS4v5h50jWEKt+AkNNVxvm/a6QP/e1+1iNLtAfp6iO7X756Q2s/jKyjZvAp8yuhJOjL8I5q1hUyp1cESz3mLt91S+NFJmALxCzJEIieqY/NFjKa48WvHKR2J0Cvn0EC/xYdw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hhkGHjOjV8RJARulVQ1LMQmkGlK5Ro/l4wJam5VEXug=;
- b=JrnHOawPo9GV6LTdPsrDCCkvZ2+m4cXbf8J3OLKXZJ3x3ziSYDn+VgIjAFTBQ2FG9mb/H43l3AMrbE5vn10vZgOYcPNOjKG7Mao0GRmcTVmEcrP64UHaavvUR4jx+YPjowOuvKMBJW0HQB9K+fC+S1z+m9ybQFWJXFF4jPEDYtMiJJwXD3PVpN5osnTC5V5tfW65VRONCsrL+7Jj+1hSSpG1JCwsOei6kI5Mp4LCzvHxXOE3XdmRnUZTheQJRPFTBIH3NAn6FaryHTz5qUfAuJWxRo+kLuQldLIv6mbOcpcWx82cTmjyRLT0Me4RCadWOFbEmjnvqg1xdXdzM56tQQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hhkGHjOjV8RJARulVQ1LMQmkGlK5Ro/l4wJam5VEXug=;
- b=Ua20KbieTQh1WJtG501Ez5l2+m8DQd6h9qI2cB0ZzCZ8fnllxTDbB9wV2o34FTYPj2Y6xn8xdcoU4IcaIM5CcFocZ6SK/YT8XtotUdeH+81CX7CHHN6wrGJm/WIyHgzUbvSLNkIHAALxHQaqQjolI69VxyTReOez/k0vRLZpVIoc78Ly/al+UsnHChemg/GMyG5KPX/N7ToUN59wiKMgZzVarVvEe27AS5Q4UGD32dk+NOfFYvVkt5Pqlf1bCrB8RDfvGKJn9Gahka5AQItTnek9uIWqZGE0yIKnOaU42T8mtkcSqE+eUp6eRxBzM5tLZ/vQ+qDwXNDd6tiu8c6Ubg==
-Received: from DB9PR04MB9332.eurprd04.prod.outlook.com (2603:10a6:10:36c::6)
- by VI2PR04MB11049.eurprd04.prod.outlook.com (2603:10a6:800:26d::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 06:14:09 +0000
-Received: from DB9PR04MB9332.eurprd04.prod.outlook.com
- ([fe80::75d8:3bd9:28df:cfdb]) by DB9PR04MB9332.eurprd04.prod.outlook.com
- ([fe80::75d8:3bd9:28df:cfdb%2]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 06:14:08 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: Keisuke Tsukuda <tkdkei@outlook.jp>
-CC: Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
-	<davem@davemloft.net>, "edumazet@kernel.org" <edumazet@kernel.org>,
-	"kuba@kernel.org" <kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>
-Subject: RE: [PATCH net v2] net: fec: fix TSO DMA mapping failure handling
-Thread-Topic: [PATCH net v2] net: fec: fix TSO DMA mapping failure handling
-Thread-Index: AQHdfzDAT7jK1PE/AUOGnF4jhwfOTLdF6kEg
-Date: Mon, 30 Nov 2026 06:14:08 +0000
-Message-ID:
- <DB9PR04MB9332547714CB2795F779E837884E2@DB9PR04MB9332.eurprd04.prod.outlook.com>
-References: <20261128120520.20974-1-tkdkei@outlook.jp>
-In-Reply-To: <20261128120520.20974-1-tkdkei@outlook.jp>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DB9PR04MB9332:EE_|VI2PR04MB11049:EE_
-x-ms-office365-filtering-correlation-id: 2515f77b-f363-4585-f709-08df4ea92515
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|19092799006|376014|366016|18002099003|22082099003|11063799006|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261026140227099003|261021121427099003|38070700021|261022075727099003;
-x-microsoft-antispam-message-info:
- LlMvSOULXSWYY3DJFQ6mnqpeGfWV905pogXH16Dbyj4pmbpI9CXCtPm9gTS3xuPaIA1QHBrNWXdviTBN9+LmGM0Skdc+UsjZplbMxxG45rQnrqfziIy7XZIypg4XGHZ6jo/+7ICpRDlpS2dKq/5BtILGAoUSm7Ki54E3NGjTsd8Lc/Khg8VHAIITOW3IB9kemHzBV/RjY0SlcjKTPbm6yjd4Tj7oMZn+U+rdgk4XLFxu7PJVD5TbRn/CjG1jm32kHfN3QTReb0aM7w9FQA4k4ZdXSzPF4zCBLE9pdmzSr2q3eC/6qKx0NDz40WO2Pg+XDR8AuZSQLZAKD8EjEdrARSllAfkgpaGatoEFDS0kNzFsTTfMGbP/IyY2XJBoN2wo38zciIJ6qCqC6EhvC+WO0pR0t2N9CD8059yyf7uYlKBZ3/PADcUirD6nDBvrkyM1e/3f29tygrFBa1ZJFmYMZhV2u+IXZVh6ockkUD1dOBwdmtcHw6BOIvOBK3z2VA60NHqEEDaGluwGqdlPiYqooY7aRKHLzK4RjkniRioiCXwYcRmkxsLN9qjgaqgb0qu8x7bjrVr6X0jx2KIVR07ahpEVx/hIPEjVrktrffMJuyMOAlaMna4fhk9bKpy1X9zGK7cEJNKb53TZ8NR7dstxFtr29ulOYI2D1IzWtHlwJ8mUCNQh9DxxvtHrET8pz80KIzK3hQzfWgaNBSsPJXy+EykKqvwZTQA9sEzArZ3DxBk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DB9PR04MB9332.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(19092799006)(376014)(366016)(18002099003)(22082099003)(11063799006)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261021121427099003)(38070700021)(261022075727099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?vxSmxxv2MhBri3Ekx2tlc/9atedg6SgjcqMVGZJXQwdqm5K7wdWS931sSyZg?=
- =?us-ascii?Q?kdTNZBqGTeBmvFV2JKz6su28F76CQ1kl02VRA19zQIadaVHBTH512PihlzRY?=
- =?us-ascii?Q?JLG7VRt3JCViziLazCdZ1oc/FVMcrJCnRu7xtInSxRmg3wdfGGApVTSG7yfE?=
- =?us-ascii?Q?ZVznrAJ+JiEbumIMXg/GTgEdWLWL3HdpsJhZt5ElLVQKKpTrD19iZTsTykdo?=
- =?us-ascii?Q?nfe4xpdJf0PFjO4KBxhHb0awpCSqabsElXBbte6fis4U3lAh1HIO/qXtpK+L?=
- =?us-ascii?Q?oCZzOfgz6Sh/9yZjxGmQBAV5K6uJ0R/itk7iDzjlyZfbGbFa6kcoP2X/ykDm?=
- =?us-ascii?Q?MkDWKMHOyrcJlxC1h5DdN2/9VFdSCK2PUiiMTzjL5a7ZJ79FD5+PlK3oK5ce?=
- =?us-ascii?Q?avJ4hmWe6F+nrT/nU5kDpKtFgi6ceB5Ylqrf5HH3ZB7vqt7FdSdgOZI7PHso?=
- =?us-ascii?Q?5IecWtkuXUm5zYY/Vt77OYoF4yaKo1l/jKa0wE0Vn5mFELTdF3W/eTnbXySU?=
- =?us-ascii?Q?XA/c4DdpGMEDEXIBC5vRDBB3H+aTIapKfwtv4cQtWuVWv6LsVV/vl3KJ9pDw?=
- =?us-ascii?Q?rCa9d2f3SjQ2m+JS8924Z/F17TJ3zG/pcf3m7Yj2NGWLUb3bkPrjmfWWZ+/u?=
- =?us-ascii?Q?/b1yiqLW8jOMyXPs5yVkALdu5fniZ4ugEGus9w12GPJa3y4J8Q8KXnAOhs84?=
- =?us-ascii?Q?qsWieciMXziNiS8MGWlX7ipf1DX34ns9r/DPYRvQ+WU/0BClVCmLc4J5AOdR?=
- =?us-ascii?Q?BeLvm/PIDWJLGKh5cPDLQc2iDMsSdpM22izLF+tlRI+Zj5xnyVFFFZkooB38?=
- =?us-ascii?Q?m9pw8HA/0HPcAhvlPLxBCLcUGljngI5dr48fKPiG409080pue7As3QXBujxw?=
- =?us-ascii?Q?b9dS9zhyhvCWQYAKoZZ9dy0RRBmQeoHnmmMXS1v1vcL+guwRFQRn1/gSHSF2?=
- =?us-ascii?Q?4VqR/e1Qsr7oScvKlL0a3D3V6cKW5OqzRj/fROD/NBl+fQMKGkTnFbxcDAFh?=
- =?us-ascii?Q?pKH4y27d/rXC6JxARZQzIgAQuk0tYK87qgPsrvP1VBjiyjsnV+iZwTHKCDL8?=
- =?us-ascii?Q?VmqDVgQrwpXls6f60e6sSRYVXUIYw9kuuNScKaQxx6+cfXU7pBu727Nr1ezA?=
- =?us-ascii?Q?2wVV8sOdTJ1wDj5xcFZRpZBuQOGxlQP9lUDO/doYSkFpQUDS/Ft0BPNEo0HN?=
- =?us-ascii?Q?1a6lB3yGsQ+q6UgGGOPxIVaoqtyR0C4vfcLbAPU3KU9khdBFTWvivw41O4Yv?=
- =?us-ascii?Q?Q2Nk/rFM3iWgrAFTWrydjPFR+gpJQQr1i4YJXB3DIC67lNsw8bPvhIxYOdyH?=
- =?us-ascii?Q?qGciB6QKWXlUB+EvPl7n+5pSp2Il7c9BwGLV1B5aHfDO1ZwQ8Dll3GY9MNAE?=
- =?us-ascii?Q?6ssI+5A8d5jKVu18OxAbRH14w1q9EsJETdBu//JOZ+2Del8Oeyst68y7w5HZ?=
- =?us-ascii?Q?TDBqOHLHvxNGpV0lskisNNMUyfSQrm2BkfT8PFlf0xMIku9wyFRMYUS1M4DY?=
- =?us-ascii?Q?8jC2x56j8z4cdEmwd7JZRIYsHAxsCXyFMOILjV0Nb5WikYMpkCc+mV6GUQrT?=
- =?us-ascii?Q?RK5peqR1nL3aIl7o2pw6UxrBy8/L9J5d5ATlNh6YoDSSSnw6587GByw6m5w8?=
- =?us-ascii?Q?3y+uucTweBlzPiDpAedwgTneykgBtgWbebI8qCrHHJSJV+pApVRHPAuTN1xt?=
- =?us-ascii?Q?GeFg35/p9mQwnAgB4xVPGcujP6mnPxS3n5frXzay4zSBDydl?=
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrHfkxAE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C895D1F00897;
+	Mon, 30 Nov 2026 06:19:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796019591;
+	bh=u1DliAavYkWNNLJqfDO0jweTADhKcCl1/Xud9q1+Ias=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YrHfkxAEFZg4oDIyN387LbY+bukbCAKhXk25LayrSb1QdVzUFYZBvnBqCvotI31lP
+	 p7z65Qhq2YKmLWwdng3TKJY8BoaPd6JMc7+LG+G62OAWMQqmz3NpX6xwxaF4RdwmNQ
+	 jJY75pBeD0DB+4Y6GUgNaTsk3BOsBZ0mDIvajljaiblh1F537qVvFDLBpr9wu0BI80
+	 /4DHcxjPoBDCs8Gi+d8BVeFRDiRJkvRiS/yQo44uiuxD+X36nkgB4dpo2Wed9/Iy+0
+	 ySprIbTmE7tu38cdu7ad16G3P7FbTd8svH+I+4ZQJibG6zh9PoHa48IrfKFP959F9L
+	 drR9O1ofUQgog==
+Message-ID: <044db48c2f9bcea1d814e72ed1a771ad86b28cb1.camel@kernel.org>
+Subject: Re: [PATCH net] net/rds: do not leave ic->i_cm_id pointing at a
+ freed cm_id
+From: Allison Henderson <achender@kernel.org>
+To: Piyus Kedia <piyus@iiitd.ac.in>, netdev@vger.kernel.org, 
+	linux-rdma@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
+Date: Sun, 29 Nov 2026 23:19:49 -0700
+In-Reply-To: <20261128033737.467966-1-piyus@iiitd.ac.in>
+References: <20261128033737.467966-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -147,55 +65,198 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DB9PR04MB9332.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2515f77b-f363-4585-f709-08df4ea92515
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 06:14:08.8292
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: I7pv19X78KCbbyC0oItDRBd5eGjemi+xdp0qp9xIJ11Q5KmtSOifoUk/cjdfnHRDqj0+k1T8dGpNFMLrEMczmg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2PR04MB11049
 
-> The TSO descriptor helpers free the skb and return NETDEV_TX_OK when
-> dma_map_single() fails. As this is zero, fec_enet_txq_submit_tso()
-> continues after the failure. A failed data mapping then reaches
-> tso_build_data() with the freed skb, causing a use-after-free.
+Hi Piyus,
+
+Thanks for the patch. The Sashiko review for this one didn't get mailed out=
+, so you may not have seen it:
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128033737.467966-1=
+-piyus%40iiitd.ac.in
+
+Comments below:
+
+
+On Sat, 2026-11-28 at 09:07 +0530, Piyus Kedia wrote:
+> rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and only
+> clears ic->i_cm_id afterwards:
 >=20
-> Return -ENOMEM from the helpers without freeing the skb. The caller
-> can unmap staged descriptors, free the skb once, and return
-> NETDEV_TX_OK after consuming the failed packet.
+> 	rdma_destroy_id(ic->i_cm_id);
+> 	if (ic->rds_ibdev)
+> 		rds_ib_remove_conn(ic->rds_ibdev, conn);
+> 	ic->i_cm_id =3D NULL;
 >=20
-> That cleanup must retain BD_ENET_TX_WRAP at the end of the ring.
-> It must also avoid touching descriptors already owned by the MAC:
-> the helpers currently set READY as each descriptor is built, so a
-> prior transmission can advance into a partly mapped TSO packet before
-> a later mapping fails. Leave the first descriptor unready until all
-> mappings succeed, then publish it after dma_wmb().
+> rds_ib_remove_conn() takes locks and can sleep, so the pointer is left
+> pointing at freed memory for a while.  Both FRMR paths read it with
+> nothing that excludes this teardown - rds_ib_get_mr() from sendmsg()'s
+> RDS_CMSG_RDMA_MAP handling, and rds_ib_unreg_frmr() from the MR pool
+> flush - and the NULL test in rds_ib_unreg_frmr() does not help, because
+> the pointer is not NULL, it is dangling:
 >=20
-> The error cleanup in fec_enet_txq_submit_tso() came from commit
-> 61dc1fd9205b ("net: fec: implement TSO descriptor cleanup").
-> Backports to older trees need that cleanup or an equivalent.
+>   BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
+>   Read of size 8 at addr ffff888022d67010
+>    rds_ib_unreg_frmr+0x119/0x860
+>    rds_ib_flush_mr_pool+0x685/0x9f0
+>    rds_ib_flush_mrs+0x57/0xc0
+>    rds_release+0xc9/0x220
+>    __sock_release+0x65/0x160
 >=20
-> The mismatch was found by inspecting the TSO error path. On an i.MX6Q
-> board, test-only 7.4.0-rc2 RAM kernels injected a failure before
-> the first data DMA mapping using an unregistered netdev and fake TX
-> ring. The unfixed full caller produced a KASAN use-after-free in
-> tso_build_data(). With this change, a ring-end test kept the first
-> descriptor unready, retained WRAP, and freed the skb once without a
-> KASAN report. The probes performed no real DMA map or transmission.
-> The hardware race and header mapping failure were not reproduced.
-> Network selftests were not run.
-> The updated FEC object built under ARM allyesconfig and allmodconfig
-> with W=3D1 using GCC 13.3.
+>   Allocated by task 37:
+>    __rdma_create_id+0x48/0x4f0
+>    __rdma_create_kernel_id+0x3c/0x80
+>    rds_ib_conn_path_connect+0xfa/0x320
 >=20
-> Fixes: 06a4df5863f7 ("net: fec: fix improper use of NETDEV_TX_BUSY")
+>   Freed by task 9508:
+>    kfree+0x1c7/0x660
+>    rds_ib_conn_path_shutdown+0xc2b/0xd30
+>    rds_conn_shutdown+0x3ca/0x940
+>=20
+> The same dangling pointer reaches the registration side, where a fuzzer
+> found it posting a work request to the QP of a cm_id already destroyed -
+> rxe reports that as "qp has been destroyed" from its own
+> WARN_ON_ONCE(!qp->valid) and then faults on qp->state_lock.
+
+The rxe "qp has been destroyed" crash doesn't look like it comes from the
+freed cm_id. rdma_destroy_qp() frees the QP and clears id->qp well before=
+=C2=A0
+rdma_destroy_id(), so that post went through a live cm_id. The new check in
+rds_ib_post_reg_frmr() doesn't close that. So please either drop that claim
+from the commit message or fix it separately.
+
+>=20
+> Clear ic->i_cm_id before destroying it, so a racing reader sees NULL
+> rather than freed memory, and check the pointer in rds_ib_post_reg_frmr()
+> the way rds_ib_unreg_frmr() already does - it is the one FRMR site that
+> dereferenced it without a test.
+>=20
+> This does not serialise the two sides: a reader that has already loaded a
+> non-NULL pointer can still be preempted before using it.  Closing that
+> would mean giving the registration path the exclusion the other users of
+> ic->i_cm_id have, which is a larger change than this one.
+>=20
+> We found this with a syzkaller-based fuzzing harness driven by an AI tool=
+.
+>=20
+> Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registrat=
+ion mode")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Keisuke Tsukuda <tkdkei@outlook.jp>
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 
-Thanks for fixing this issue.
+Nit: as written, the sob chain says Kapil handled the patch before its auth=
+or did. If
+Kapil co-developed this, his Signed-off-by needs a Co-developed-by ahead of=
+ it.
 
-Reviewed-by: Wei Fang <wei.fang@nxp.com>
+> ---
+>  net/rds/ib_cm.c   | 12 ++++++++++--
+>  net/rds/ib_frmr.c | 12 +++++++++++-
+>  2 files changed, 21 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+> index 16bfeaaf3b97..17d748f08607 100644
+> --- a/net/rds/ib_cm.c
+> +++ b/net/rds/ib_cm.c
+> @@ -1077,6 +1077,7 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path=
+ *cp)
+>  {
+>  	struct rds_connection *conn =3D cp->cp_conn;
+>  	struct rds_ib_connection *ic =3D conn->c_transport_data;
+> +	struct rdma_cm_id *cm_id;
+>  	int err =3D 0;
+> =20
+>  	rdsdebug("cm %p pd %p cq %p %p qp %p\n", ic->i_cm_id,
+> @@ -1178,7 +1179,15 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pat=
+h *cp)
+>  		if (ic->i_recvs)
+>  			rds_ib_recv_clear_ring(ic);
+> =20
+> -		rdma_destroy_id(ic->i_cm_id);
+> +		/* Clear the pointer before freeing what it points at.
+> +		 * rds_ib_unreg_frmr() and rds_ib_get_mr() read ic->i_cm_id
+> +		 * without holding anything that excludes this teardown, and
+> +		 * rds_ib_remove_conn() below can sleep, so a pointer left
+> +		 * behind here is one they dereference after the free.
+
+rds_ib_remove_conn() doesn't sleep, it only takes spinlocks, so the "can sl=
+eep"
+part should be reworded here and in the commit message. Also, the load and =
+NULL
+check are in rds_ib_post_inv(), not rds_ib_unreg_frmr(), so this comment, t=
+he one
+in rds_ib_post_reg_frmr() and the commit message should refer to that inste=
+ad.
+
+
+> +		 */
+> +		cm_id =3D ic->i_cm_id;
+> +		ic->i_cm_id =3D NULL;
+
+Since the readers are lockless, please use WRITE_ONCE() for the store and a
+single READ_ONCE() snapshot in the readers (rds_ib_get_mr() currently loads
+ic->i_cm_id twice). Also, the same free-then-clear ordering appears on both
+error paths in rds_ib_conn_path_connect(), so please apply the same change
+there.
+
+
+> +		rdma_destroy_id(cm_id);
+
+> =20
+>  		/*
+>  		 * Move connection back to the nodev list.
+> @@ -1186,7 +1195,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path=
+ *cp)
+>  		if (ic->rds_ibdev)
+>  			rds_ib_remove_conn(ic->rds_ibdev, conn);
+> =20
+> -		ic->i_cm_id =3D NULL;
+>  		ic->i_pd =3D NULL;
+>  		ic->i_send_cq =3D NULL;
+>  		ic->i_recv_cq =3D NULL;
+> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+> index 8397aa4a17ac..09e732ac2324 100644
+> --- a/net/rds/ib_frmr.c
+> +++ b/net/rds/ib_frmr.c
+> @@ -124,6 +124,7 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibm=
+r)
+>  {
+>  	struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
+>  	struct ib_reg_wr reg_wr;
+> +	struct rdma_cm_id *i_cm_id;
+>  	int ret, off =3D 0;
+> =20
+>  	while (atomic_dec_return(&ibmr->ic->i_fastreg_wrs) <=3D 0) {
+> @@ -164,7 +165,16 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ib=
+mr)
+>  			IB_ACCESS_REMOTE_WRITE;
+>  	reg_wr.wr.send_flags =3D IB_SEND_SIGNALED;
+> =20
+> -	ret =3D ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
+> +	/* Check it the way rds_ib_unreg_frmr() does: the teardown clears
+> +	 * ic->i_cm_id, and nothing here excludes it.
+> +	 */
+> +	i_cm_id =3D ibmr->ic->i_cm_id;
+> +	if (!i_cm_id || !i_cm_id->qp) {
+> +		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+> +		ret =3D -ECONNABORTED;
+
+This should return -ENODEV like rds_ib_get_mr() does, so that sendmsg() get=
+s
+-EAGAIN and a reconnect is started.
+
+> +		goto out_inc;
+> +	}
+> +	ret =3D ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
+>  	if (unlikely(ret)) {
+>  		/* Failure here can be because of -ENOMEM as well */
+>  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+
+Lastly, the CI shows a conflict with commit 5b61d9aed8f6 ("net/rds: give
+cm_id->context a reference on its  connection") in net-next. This patch tar=
+gets
+net, but we should mention the conflict below the --- in v2 so the maintain=
+ers
+know to expect it.
+
+Thanks for working on this!
+Allison
 
