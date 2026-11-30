@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007186;
-	b=yVqLifLEiZO8ELp6XdSmanpBNYKrhMwL48KlT9rv6b8gIlTL5tzmmfJLjWjyrKM+ZNHc
-	 06YZp/nMXngux2j0IwvGHBJCuUEiR0hMm/Pv3LEbAWwYOMOJ4hQ1Iq+S2DVs3Jtpjrdxs
-	 1dtB1WApQf69eFxzUnBpsxjlIQoIzHJT4cf0HieJBfZINE0DlAdenvBNdn6viupJnzuVE
-	 vCMDOgAzyqLlGMcgxYCYYx+HARP4w//mTfRA3SjMp6cVL28qw+O1s0t5qv/iw2UrLFV6r
-	 YxLhhrSY9mOYwkYBbr/537CmCU9Oz7Oas4ciu109j0rfaB+Xsne2raLw/ok7GljOcug==
+	t=1796007200;
+	b=2NJS+7I4HN2tiDXXuRFp8LyJ2hETtuzJM8wsLMbiRLUs9rBX8NggVay186axX91rF9rz
+	 xvX3j+tBlCCggGj2wmqWfs3ZiMxqakPUx7SNGrVSX1sgcoHfdLdMjQl9g/L+07DaS2e6E
+	 36le47rszmMnPiXUwe1B8QQC3q7+t1p1fy8rHquPSVzaaA69QSYD/TICnuVuaeL9WSSWo
+	 DQV9oQ094cAJtzVCDGk2N5C8iC3QE4BHE9OYt4vMWU3LaGSX0oGR9/Oy1sz1H2SnD3DPi
+	 i/M7LwA1OHkJF7efP2LPcYaVO1KW9T6z+NddawYwumn0UJcA/FCnWfkx4Gh2f9QvwEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007186;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=Ck5O/jwn/rqGQ8FpA962Hz0Y8MS6KpjzGQ2eVUwv7azSf1qTaVolEUtxdt92bVO6sT3C
-	 KXLjxB7DJf0AqNucY0CboYNhQxGmGL9hL1GBmgHBD2nen5dXZYy/KthZA0MTCgV511JUC
-	 x/OsckQyLAbHYfie25fJmdnFIUYvn6KbX5xlULLmTVqUdoObDIHA6UldUrUX1+W8Yt9UM
-	 DM4goJGnSoCLn7yMweLdyTAMn+MTOigoIsQ2ExYoeJk5/UlkgbLN9q/bE9057QwlRQV6L
-	 zfI1agzJaLbfHrEEpkvHEVOI27Fe7R6wOi3/01/6UpIBq+Cyb/qshehHlRMEAWIcVYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007200;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=feD6ot6/US0JmShXLI0aeaTGOhoAbp9zK9vjFtgIgI4=;
+	b=dG6bcqhbwZvVxU7BeSttWSc4mXlDN9YH9uKBMoci295oj23wj1ZD+MSTIRY3nX+v31G7
+	 i9otiey372310z7Zxexb3cF86czJzoBeshK0xbFqk41UQYNSitv6TBPNKDFqz2sKCpb+B
+	 zuLnK8YachP23QUIQqscuxbYCVlgfkzc49AcCA1F09jsnFH0y/F994FV9f51NSXPwT6JP
+	 rxnyVEJbe9NSk64pi0P/AO8wRxxCmyC0lxHZZhVr9jhjBUV6vNn3mUzQML1EKJzO5+GpV
+	 hdnbThijVpD0YU9Hh0A2CEMxymB5k/RwYXpfokTeGpWsPy2afq5X3O5+u99td3EvnKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dVv8D/yw";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=zHKPHaCH;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43694606A31D;
-	Mon, 30 Nov 2026 02:53:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94FDB606A325
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 02:53:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94FDB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVv8D/yw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 699A41F00898;
-	Mon, 30 Nov 2026 02:53:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796007185;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dVv8D/yw/XUNDEKPAXjhxECQiaWmIdFFYOpkT7W1TnFx8QrtTk8PohRcItqLFzB6H
-	 lGZf6bUiVPTis2VLi4jg5yqX6Vwx4zoOhp82+C3GLvXrl+nrPFGRbqECQIPKQ4M5kX
-	 I84qZZhfYI5yzo0ooA1CbcOCnJ/azae2T+jDVa+WV1Ar41CCiG+2sWQMSUTeIV3i7Q
-	 5cYMnrY9kwRr68qYt/cK8eUvzn2llYpBRSFE/WPphqaKThX28pg+jnVYamzQw7e8C3
-	 Vp8yr9+UH+M/SAjyeyrR02ytQ2xz0/prM4q1fGKP22NjIW2ztlLxTXzHsyS6IaYBpl
-	 +5RcvqiuamMDw==
-From: netdev-bot+sinfo@kernel.org
-To: mdshahid03@gmail.com
-Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net v2] net/mlx4: fix error propagation in mlx4_load_one()
-Date: Mon, 30 Nov 2026 02:53:04 +0000
-Message-ID: <179600718494.3305.3083691683714514614@kernel.org>
-In-Reply-To: <20261130024959.13483-1-mdshahid03@gmail.com>
-References: <20261130024959.13483-1-mdshahid03@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=zHKPHaCH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=feD6ot6/US0JmShXLI0aeaTGOhoAbp9zK9vjFtgIgI4=; b=zHKPHaCHnzOCWgEEPBW2L2b1PS
+	Nagn+bTIaSqOCbP3bjAIX7VR7RLCa8Y6XLnP/wN/0nRyguEVdJRv1DYJWbodIMNRjmGZUaclWfufn
+	oHQT/XyPqfN++4HovhmG4UyiIi3ECcrT+ispCPwKiQm7Xbw8kac+Tfqp8/nJ3viuXmII=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xXrVx-002GSZ-5P; Mon, 30 Nov 2026 03:53:13 +0100
+Date: Mon, 30 Nov 2026 03:53:13 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	kernel@collabora.com, netdev@vger.kernel.org
+Subject: Re: [PATCH net 07/14] net: phy: as21xxx: Write IPC payload under
+ ipc_lock
+Message-ID: <a606fc71-0c68-4f69-8a43-b6193b16bff8@lunn.ch>
+References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
+ <20261130-as21xxx-fixes-v1-7-1bd2eae6ccbc@collabora.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,30 +68,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-as21xxx-fixes-v1-7-1bd2eae6ccbc@collabora.com>
 
-Hi!
+On Mon, Nov 30, 2026 at 02:55:14AM +0200, Cristian Ciocaltea wrote:
+> aeon_ipc_send_msg() writes the message payload to the shared
+> VEND1_IPC_DATA registers before taking ipc_lock.  Two concurrent
+> senders may interleave, so that one overwrites the payload of the
+> other before the corresponding command is issued.  The firmware would
+> then execute a command with the wrong arguments.
+> 
+> Take ipc_lock before writing the payload, so that filling the data
+> registers and issuing the command happen atomically with respect to
+> other IPC users.  The argument checks remain outside the lock.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+How theoretical is this? phylib operations are protected by the phylib
+mutex. That should include LEDs.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+What is outside of phylib is things like hwmon devices. Does this
+driver have any paths which don't take the phydev mutex?
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+The patch seems theoretically valid, but does it actually bother
+anybody? If not, net-next.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+	 Andrew
