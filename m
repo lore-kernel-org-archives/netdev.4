@@ -1,129 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032490;
-	b=2oDWGtCV4N048wR6qJKTsQ3FqzbKM4l/tHif0AoRlEl8FSI045qyI/6OBPY8XM93Ix3l
-	 djIdZZtw2xmcBf0cFeOQqiWN7Fw2zTlBnDJ9glBTbfU/y2m5wUn1iVByZSgIClHyX5aBV
-	 fSmROkvKodlGQL+SEafUT+qjL7bZN2S0YrCyuCA/kFxrs8DiEUHWvWdI4OCy64i49fEFW
-	 p1JvXOVqRpnkRGSfg3Q4Kr/YQvOnwkf63QkVq7Ml1vv8zoSL8YWnoZ0h9k5eXguufrV5j
-	 lOjQZLhD63F6T3md+3G3y9/jBnWwjKzWy4Pt9TbfjwwZocWcBZEYCECsS9NVtIhx0Xw==
+	t=1796032821;
+	b=zXhdam7DkVVhZ73y2UkLbUkhkJkd/+9DDQ0JXq7lqlH5+79e67nItFOLKryRy3fm5Pfm
+	 Qn626rmudgXpNWSG0XjzZohD4RVArC+N5Hyx9uMmlbigg8/K59yB5Mn6aDa86IhNV7yMn
+	 QN8zW5TUtZe2UHUY1vl4vo9sJi3USVeXwQ+5yaFCO8l38qBy17bKW5Aro0NNM6keyoiHc
+	 no6O8mBxT/HN5EB5J6r5geaYP/v7I6KBrirunQrYjINWH1Vu3RaRSvCap7lnFHQA2n+iV
+	 RhSvfa926E+q41qZsaZptyS/MNd9wuyeuw9Fe60v2MYgTHz+S74kZ1PNyD3tE0pz51g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032490;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding;
-	bh=O++eZWEyl55hVtukhr7cN8jewqbmbB92S3hYbp3rScU=;
-	b=b8eyKOI/C5JRfA0rOg0+yxs7RKUaz4zAFFBADRh9CYavEd6qGHont3X7FLoV0yXbivMv
-	 aOG3ycI6OFHpVMu/qjC4mBHp3gSNSadgqMJYNgD0qsvfWgKKaXeGn+fGZB6f9+jY0kBXS
-	 iUQqBA59WfcWySziEBJW0vlJfY7ZSA2ZCxCS2AyuyNehLbIfscIbSLVCRKK15zfHAaKnO
-	 vyZcVKOJ5Q64CBNJdzC+5wOoM1sw1MS8KsBc5YaexUN81NZMrMRRZQA5mgBILSlPBW89A
-	 6NmvVIZI7g+rD0UM2bMNLcwXzSoqrp8MlUtRd3VrqydZKUM89XxTXV6IPWd5SrSxfEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032821;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status;
+	bh=BGQ40LJIWVvTCM3Da0P8I8vjrrk9JBF/B040Fb4DP5E=;
+	b=z+EToEC5BdMIFmxxroc+miI+7yriYYMjPH3SFuSrpd1mwkoBkjAEYzzIA4bCxPmApKFB
+	 KzOvhS9IO4exzKzcSra80F+nKVkMKgiDRlBudbFRdjPQvXzT8XCrRW4yVfzafwQW9kKKn
+	 1bAYr5JP2qZ/qkWP/ixKW8ylTIOqnxMCE4QWHbXZH/zM8Ra+wuX6plGxiqL8tXk+sms+H
+	 qQBbjc4NYe5+ZaRp4L19RP5U+VuKxqUevDsURMWoplADjMw2qzYT4iTsWbDNy37uyOx+K
+	 QRumVaFkmE7td9nkGSDX9MsNNNRLvyDd/Lk1NgXEXo0kKi6MbHnjUCRwqffl6P3es2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=O5uP7vEa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=zm5xhbDv;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dmarc=pass header.from=jmu.edu.cn;
+	spf=pass smtp.mailfrom=jmu.edu.cn;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21A0606A33E
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:54:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A21A0606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=O5uP7vEa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=zm5xhbDv
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id 00DDD1D00561
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 04:54:43 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Mon, 30 Nov 2026 04:54:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796032480;
-	 x=1796118880; bh=O++eZWEyl55hVtukhr7cN8jewqbmbB92S3hYbp3rScU=; b=
-	O5uP7vEawn6wuDgXEAZZD5nP9Zzim7qVzf7SX26bZFway/dZDgxOB92J4KhJpfqx
-	qkCj9sxFdQY18ve4YoOvkGVvmbZxE+qsA7ugdkMEDnqDM6n1kWa4xLGmyidWBmdl
-	caSYpCNiXWqwGZpE0oAuOz8QaFE4TIEmJOHtlnwe631p8NFj1aX1QaoWC+clLKAa
-	6IbxIL++1uhlNqhTNyf37fi8gJZ4Dy/VsOtDe89UyPyhDU8mVmCZdpvNDAMS+8So
-	C7Rw0oaUQoTrE/ZNg3IA9D3ju2mIoc6Q8zHEX59upEdONNm7IB4CiEj7lTqjHvx1
-	OBasNnShvMq3LmHyG2zW9A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796032480; x=
-	1796118880; bh=O++eZWEyl55hVtukhr7cN8jewqbmbB92S3hYbp3rScU=; b=z
-	m5xhbDv0pFNnReW0cM5IhfsjgYW8yRzHA1qnJ4eMWEpYwAKB3cbrgSl9LN0RW8Ku
-	auGzwO1jTT5K7XicIUE/jcPWztNKEKnjQAX4IgpEMtOoi7tJpiPCSYa8IMbSCjTi
-	KfcZfiWyTNR3K1UgpndlR6TCmxKwHXXcYtXv2IsLLmBBuoCSMQIndOJ/HBK5I1A5
-	Qg5Gqe9B04JOJz2Ta5PJlOLhhOqTwmuB2OWj8OZVHoK7xP0If8EXMq45IboTZ17g
-	nenBSqKTAi5MNgyFl+39DMRXVNByJx4g+jZ/btpD3O6ZoLW5xpUV8+fQcp1eZyS+
-	aASShhoxi9/TMiz9MUi7w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796032480; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:dymflu4XSP7IfHjILZLSwD+7gmBgrb1on7OFioQ/H4MrIfW
-	guV+XbKNJy7BCnWt0nNLsOpq8KDq9Wbj1ttfxlj/YV1z4d5/h3ebfmY4suNR9/XV
-	4igJ0KYnoon3fxY/F2kZTxV58xh50+RwvrAYSRfOy6xewuhSjGQJFUw3trF6yJyq
-	shvH7oeRLhEqbnGkhCIFN9IheM+OldW/0jl5Xjwz6dIphOqompWpEhvzScdd3xpH
-	ODo1v7iIYg6eDKoF/caRhBnbraYk5KjZ3t7TiacXDwuLeWfABHjqn8153U2EMJZf
-	XHaTHSxiQxwdoYTbmzXnCXm8/YWZoN46h61kezA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:APbrbJ6bZcF+Xe/INFqEzcV7KT58VgYPe6f/yWSzIdY=:2q1kZdMDmY9U7Szg/X0zuay7zQYCbKYHkqZUDemosQ0=;
-X-ME-Sender: <xms:30cNa6it33AistvMoRz00T9Mw2VNk6TaB01LFR_Rd-vYVfa-xpgDkQ>
-    <xme:30cNa65fBO0UO6Uk6oRxSYtu_uz-gslYvEwkjpldPJBWI3OJVu36PFclkTlPC9z3r
-    -_cpGcQtXs4PAAI9VUzJBkQqhCJqbRRzGOo8fzvEbSUdZxSCuSklQ>
-X-ME-Received: <xmr:30cNa_YXE0jcEa4uaZN95xS6q-PWDQRFw5um7LVXPY-e0LLM7LCWXQzkUx5OvF40D81pG0uOAOzKGWsdKa4xEmyQ>
-X-ME-Proxy-Cause: dmFkZTFrwrC4R33m+aIrfsTlVTXwGrgrzmTLT3RRVyCLVAkLml5JLcb/RddviBNAxNuEuL
-    fD28bKdOU8DJgJg8oVk6GtKkHvjR0fqqaEFMeIRay4w27EaVxHAK3zkrTsEVhXM1lxx7I/
-    kt58qYWVn63cyQunmYxelbmXjKUFK+GhMLW0oxLDsdwwtx9rEFfx1CkJv32DvOiwT2cUw3
-    LXbGxE1srbtxO3VX4uD4ZSgwQJq9yIplGKmGnveZCXIKJ9CoH6l45LKLNzujXaNjPHoAHx
-    f91SRygM7BPoeqMzMfZASVP32uKA7OM7cpMEfGfr4FitD4XlwCiqIjjkSuXbRbkH7BCeDO
-    o24yxUmgrmdKk4+f17YgjFejg6Y4QrZvjvdnlTQ3uwX2tIPwLAxgqbdxyoOEis9GWPczIU
-    2sgEaskv5ohmE+Nb5NPDrA5jnWk+KatMLPMvOKenPh6hMN1cwqN4j/3CftjWBUJWKe4iCs
-    jbkfAO8Yth/6AHSaVLANbLSIlKqne47IADBF5IudG8TIwuLsK4dnY0ZP54FtiAWOjcEWLf
-    UkwAUMAlB+24tBFhcjOfbrmvSOvlAYTIb3x2vej4XzLQSEsdirPBZ7KsGz8tNXNx9FZZ5S
-    5paOWzs4mIyGjQeLunIO47bmKa+DJUGf2Kfqh6wo7Hn6dVMHdT3yleeNi+Fw
-X-ME-Proxy: <xmx:30cNa_fuICpyOifWrJMqXJ8KIzlN4adiEZOcAOSq5qTD6xChKvA3Ng>
-    <xmx:30cNa05-8zrtoWd4b5LNN6CQmsCVOKYZaaQLd6h3FT9v-wZhCt4NUQ>
-    <xmx:30cNazUh6UOGYny9OKti6ILoe5NODgVd1GFr2p6SYQYy2-LBBH5wLA>
-    <xmx:30cNazZ9RQ9tWSCELSTBHW5nI6iESRsKz7W3r1Pi-GIesFSvltGBCQ>
-    <xmx:4EcNa8iKAiQIXv6sVuwgiIM7x5A4mIqwIfPNL7vsc7eY5TGV5a9mbYeJ>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 04:54:34 -0500 (EST)
-Date: Mon, 30 Nov 2026 18:54:31 +0900 (JST)
-Message-Id: <20261130.185431.878720321458571811.tomo@flapping.org>
-To: engineer.jjhama@gmail.com
-Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
- bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
- aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- netdev@vger.kernel.org, rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v4 2/2] rust: net: phy: pass &Device to
- suspend, read_mmd and write_mmd
-From: FUJITA Tomonori <tomo@flapping.org>
-In-Reply-To: <20261126-exp-phy-rs-maybelocked-v4-2-16f9a10bb579@gmail.com>
-References: <20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com>
-	<20261126-exp-phy-rs-maybelocked-v4-2-16f9a10bb579@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 986D1606A31C;
+	Mon, 30 Nov 2026 10:00:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 986D1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jmu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jmu.edu.cn
+Received: from Vostro-3710.. (unknown [14.220.232.40])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56806b043;
+	Mon, 30 Nov 2026 18:00:09 +0800 (GMT+08:00)
+From: Chukun Pan <amadeus@jmu.edu.cn>
+To: Frank <Frank.Sae@motor-comm.com>
+Cc: Andrew Lunn <andrew@lunn.ch>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Chukun Pan <amadeus@jmu.edu.cn>
+Subject: [PATCH net-next v3 1/2] net: phy: motorcomm: add led_brightness_set for YT8521
+Date: Mon, 30 Nov 2026 18:00:00 +0800
+Message-Id: <20261130100001.3346131-1-amadeus@jmu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -132,31 +56,123 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22be5caa003a2kunm2291d12143cc9e
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTkxLVhgdHR9NTB0ZTEIYTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKT1VJSUtVSUhJVU9LWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 
-On Thu, 26 Nov 2026 23:08:33 +0900
-SeungJong Ha <engineer.jjhama@gmail.com> wrote:
+Add support for manual brightness setting on YT8521/YT8531 PHY.
+Switching to the netdev trigger will disable led forced mode.
+Testing with netdev and heartbeat on the Radxa E20C (YT8531).
 
->      /// Overrides the default MMD read function for reading a MMD register.
-> -    fn read_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16) -> Result<u16> {
-> +    ///
-> +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`Device::read`] or
-> +    /// [`Device::write`] here deadlocks.
+Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
+---
+Changes in v3:
+  Use GENMASK() to describe the FORCE_MODE field
+Changes in v2:
+  Fix macro definition location
+  Add missing checks for using ytphy_read_ext()
+  Clear force led status in led_hw_control_set()
+---
+ drivers/net/phy/motorcomm.c | 49 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
-As sashiko pointed out, genphy_suspend() also takes the MDIO bus lock.
-Maybe say "methods that take the MDIO bus lock" instead of listing
-them.
+diff --git a/drivers/net/phy/motorcomm.c b/drivers/net/phy/motorcomm.c
+index a87e83fdf590..e0c6477a53e4 100644
+--- a/drivers/net/phy/motorcomm.c
++++ b/drivers/net/phy/motorcomm.c
+@@ -271,6 +271,10 @@
+  */
+ #define YTPHY_WCR_TYPE_PULSE			BIT(0)
+ 
++#define YTPHY_LED_GENERAL_CFG_REG		0xA00B
++#define YTPHY_LED_FORCE_EN(x)			BIT((x) * 3 + 2)
++#define YTPHY_LED_FORCE_MODE(x)			GENMASK((x) * 3 + 1, (x) * 3)
++
+ #define YTPHY_PAD_DRIVE_STRENGTH_REG		0xA010
+ #define YT8531_RGMII_RXC_DS_MASK		GENMASK(15, 13)
+ #define YT8531_RGMII_RXD_DS_HI_MASK		BIT(12)		/* Bit 2 of rxd_ds */
+@@ -1775,6 +1779,44 @@ static int yt8531s_config_init(struct phy_device *phydev)
+ 	return phy_restore_page(phydev, old_page, ret);
+ }
+ 
++static int yt8521_hw_led_on_set(struct phy_device *phydev, u8 index,
++				bool value)
++{
++	int reg, val;
++	u16 mask;
++
++	val = ytphy_read_ext(phydev, YTPHY_LED_GENERAL_CFG_REG);
++	if (val < 0)
++		return val;
++
++	mask = YTPHY_LED_FORCE_EN(index) | YTPHY_LED_FORCE_MODE(index);
++	/* 0: force OFF, 1: force ON, same as the value */
++	reg = (val & ~mask) | (value << (index * 3));
++	if (value)
++		reg |= YTPHY_LED_FORCE_EN(index);
++
++	if (reg == val)
++		return 0;
++
++	return ytphy_write_ext(phydev, YTPHY_LED_GENERAL_CFG_REG, reg);
++}
++
++static int yt8521_led_brightness_set(struct phy_device *phydev, u8 index,
++				     enum led_brightness value)
++{
++	int ret;
++
++	if (index >= YT8521_MAX_LEDS)
++		return -EINVAL;
++
++	/* clear HW LED setup */
++	ret = ytphy_write_ext(phydev, YT8521_LED0_CFG_REG + index, 0);
++	if (ret < 0)
++		return ret;
++
++	return yt8521_hw_led_on_set(phydev, index, (value != LED_OFF));
++}
++
+ static const unsigned long supported_trgs = (BIT(TRIGGER_NETDEV_FULL_DUPLEX) |
+ 					     BIT(TRIGGER_NETDEV_HALF_DUPLEX) |
+ 					     BIT(TRIGGER_NETDEV_LINK)        |
+@@ -1801,10 +1843,15 @@ static int yt8521_led_hw_control_set(struct phy_device *phydev, u8 index,
+ 				     unsigned long rules)
+ {
+ 	u16 val = 0;
++	int ret;
+ 
+ 	if (index >= YT8521_MAX_LEDS)
+ 		return -EINVAL;
+ 
++	ret = yt8521_hw_led_on_set(phydev, index, false);
++	if (ret < 0)
++		return ret;
++
+ 	if (test_bit(TRIGGER_NETDEV_LINK, &rules)) {
+ 		val |= YT8521_LED_10_ON_EN;
+ 		val |= YT8521_LED_100_ON_EN;
+@@ -3266,6 +3313,7 @@ static struct phy_driver motorcomm_phy_drvs[] = {
+ 		.soft_reset	= yt8521_soft_reset,
+ 		.suspend	= yt8521_suspend,
+ 		.resume		= yt8521_resume,
++		.led_brightness_set = yt8521_led_brightness_set,
+ 		.led_hw_is_supported = yt8521_led_hw_is_supported,
+ 		.led_hw_control_set = yt8521_led_hw_control_set,
+ 		.led_hw_control_get = yt8521_led_hw_control_get,
+@@ -3288,6 +3336,7 @@ static struct phy_driver motorcomm_phy_drvs[] = {
+ 		.get_wol	= ytphy_get_wol,
+ 		.set_wol	= yt8531_set_wol,
+ 		.link_change_notify = yt8531_link_change_notify,
++		.led_brightness_set = yt8521_led_brightness_set,
+ 		.led_hw_is_supported = yt8521_led_hw_is_supported,
+ 		.led_hw_control_set = yt8521_led_hw_control_set,
+ 		.led_hw_control_get = yt8521_led_hw_control_get,
+-- 
+2.34.1
 
-> +    fn read_mmd(_dev: &Device, _devnum: u8, _regnum: u16) -> Result<u16> {
->          build_error!(VTABLE_DEFAULT_ERROR)
->      }
->  
->      /// Overrides the default MMD write function for writing a MMD register.
-> -    fn write_mmd(_dev: &mut Device, _devnum: u8, _regnum: u16, _val: u16) -> Result {
-> +    ///
-> +    /// PHYLIB calls this with the MDIO bus lock held, so calling [`Device::read`] or
-> +    /// [`Device::write`] here deadlocks.
-
-Ditto.
