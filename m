@@ -1,93 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074687;
-	b=OBmGEfR+TQMPaBfSY73JnMwGvV3S1gzElyjV9es4w9WbompLVEe6f5qh9ycMFBzV3XwC
-	 SINtRiqfWvEPUe+jbJHo5dhNU1kmYoXqK2mtOPE8yNw9AA+9lqfbxomcsWlGno69Shr7G
-	 Lkg5bu5iQR8q8LCSrXIUpgCeDo8oTmvjwG+p7d1mD4VwJPJgB3pNW9RuziuY/YXrVheJ7
-	 bCj7VOnOBrQgp2C7OewzIC6+PNAfWeoXMTUrX7NNcvXg07CD+tYDGpitxHQ0XdEPUz5iU
-	 ZpXQRSkMIS8cEBs4VR0AHjc9AUX3VYQNAWJVw5W6qzZWS2Z88U8D21HZUSg0hdIBTIg==
+	t=1796075509;
+	b=c4LsgcbGN0UZE4uX9yWACju5ijQoevp0svDkCf/hOhajxfqKRVqryS1ZYeJgEs/6PT4h
+	 NpD+TrexIoKE5omiOlqDW3mBqyIJCjTl95Yp94udlff41C6/QCpS0Qd9Mtm8EtxeHpRa4
+	 ZxYST6VxlZrJwoZPxCg7zLUk5Va7nDrTWvm2EO0Roi8kDfvlHdMBMMKSICJV+h8qOJFvV
+	 u+qlD4XuLmvgZNMCPwAlETJkEHTkGBIIXIpDs2C5WlBYk8R+4V5u0VQcW5NevmcABe2x+
+	 RwL79toLcSxbKLhI2jZKGTLbz4i5V6GNavYEbR/IZpke4jQbqzxu8LmgHkbtlN1r9GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074687;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=gBXyZuhUUEh27uMgE1yVOfS2WVz9LEGN9AcnMwp+R+c=;
-	b=g09BbbGiXePgge1FANN+5yszEgSTJYRBlqAzXMAhW1Iv9qCHU/oJugPx/VSyVQc81+yg
-	 pnqFcyT8W3728kMqhwdsOyRQXUxD+2QaDM5iVuooCcnQ/0/b98EkNzZ1oqnKJcp8RvadI
-	 36uEbEo8j9RQcX3SAH0DMjPjz6DznhgijvLcLDqkKfO1Bkh1bpA7wcfBIZPGjsRab0yC0
-	 TEqMFBxFRpYPe8COgctLKICYZ7zVSBS9upJT9YkQSQJ9yykTb1VULeECjJ5+E++Goq1Id
-	 fQn5paxTYpHoz1HyQgJ0wNajW47BzoRLqvj0d9wzSdwlFPlh7xtnzCcQ3jC0l8cxWxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075509;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=fqOKfIdu1acP1Oac6fijCdQKfStLDvzkaMmX33YvRK4=;
+	b=yLol7P5c212HnWs+JktzpqCVGTzOWf1C2dUdEySu013WTArOUq4hH038kdQTklT0HAxk
+	 4iyPa9bs7vpLwVriTZ7TkyfjKa1OAVMAhzsJjHNNXtx1sl+TEn6Na3aGkUlDFIYEM7oH9
+	 mi6LqwJQ/OsbPXI5otqADq2x056gRTY4Cq+lg4o+i02ui6wjkuRJMNb2Sz5LumN2nzNnY
+	 XyGC519Mu0B5Bp6WaHPmXLN3hh17bFzYBzQJERcTLzmHdtOqtXA0DAhfjscQQAEIbI4DS
+	 EibOqxTnER2f2d13YOTS4MyTI+I+2f1JjD/cQZA4o3MkxU0Qz8yS3dtXkiWJ7NusX6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=DphwwjVq;
-	arc=none smtp.remote-ip=195.10.208.61
-Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DDx+4mZc;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54BA606A68E;
-	Mon, 30 Nov 2026 21:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A54BA606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE03F606A31A;
+	Mon, 30 Nov 2026 21:51:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE03F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=DphwwjVq
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jdcnc3Y74zLm37;
-	Mon, 30 Nov 2026 22:37:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796074676;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gBXyZuhUUEh27uMgE1yVOfS2WVz9LEGN9AcnMwp+R+c=;
-	b=DphwwjVqu6LNAEm3sA8DD2Ho96BS5MNVqmJNwjwV3n791bZXWqms+pGt/HKA1xmA8X/5QE
-	d/mcn5zSzRrZk2lI9fGHJqZHmvbk8XEBcCclQmG1FCEedfHrF0SRabGEy+6gAFjkw0xTK1
-	iWps1TSOo/FDd7tQOHGPxJj64jbj2ZUnCifp9xi2WeY+tDP7UGKNIHalWvOUNAXPeZDift
-	EXQmI/+wihH8lbNy8Fz+rhTNRVTe/H8xpbkC+BlfUVq/5qxigHaBcJMAV7g8WGIhWqIHig
-	O0sHJy2cG1oOuqTTI/2lhdOXTK6qaoTVTWd9xSKOjlpzr5e+Yqsv/3vfOBgX3A==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DDx+4mZc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796075506;
+	bh=fqOKfIdu1acP1Oac6fijCdQKfStLDvzkaMmX33YvRK4=;
+	h=From:To:Cc:Subject:Date:From;
+	b=DDx+4mZcJXLK4usIswjsuQ4jwf91sap3DJlGf/15vN2zT9lN8RLIx9A65qTvwOpVr
+	 +Qn+o0RRie+rBqiJJBGMpj1y0G9IojSsPQukiBgo1bt+toSUI4HIObqkKTTBnqsaNN
+	 ZQjeakhkIITxflFyu5XE41XveS8g4EFXt1b+CHt38dPMfw3dfZpBWCfc0BeY9K5rpg
+	 TEX6AsBNXlrqtroYLa6KKXuVlzItOmC1zm6oo89hnrcBCtgWkZ2juE5tXI9TY//fUH
+	 96an9rogRt+O4Yy8zOtMJiZsRkdQkEVLboLj+I1P8VPzS2wztf7GtpDu+hwFI531DW
+	 NLPVGbR1Rfegg==
+Received: from localhost.localdomain (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with ESMTPSA id 5CE716005E;
+	Mon, 30 Nov 2026 22:51:45 +0100 (CET)
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: netfilter-devel@vger.kernel.org
+Cc: davem@davemloft.net,
 	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v6 5/7] igb: link queues to NAPIs under RTNL after runtime resume
-Date: Mon, 30 Nov 2026 22:37:35 +0100
-Message-ID: <20261130213740.3323814-6-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130213740.3323814-1-antonio@mandelbit.com>
-References: <20261130213740.3323814-1-antonio@mandelbit.com>
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	fw@strlen.de,
+	ja@ssi.bg
+Subject: [PATCH net,v2 RESEND 00/10] Netfilter fixes for net
+Date: Mon, 30 Nov 2026 22:51:31 +0100
+Message-ID: <20261130215141.1009148-1-pablo@netfilter.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,85 +70,119 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jdcnc3Y74zLm37
 
-__igb_open() links queues to NAPIs with netif_queue_set_napi(), which
-requires RTNL, but RTNL isn't held when resuming from runtime suspend:
-this triggers "RTNL: assertion failed".
+v2: - add nft_synproxy to address SYN and ACK packets only patch.
+    - drop patches that need more work:
+      + flowtable hardware offload cleanup (3 patches)
+      + use ESTABLISHED state for TCP reject.
+      + AH conntrack defrag issue needs another round too.
+-o-
 
-Link them in __igb_open() only when RTNL is held, and from the work
-item that sets the real queue counts on runtime resume. The links can't
-be kept across a suspend, because __igb_shutdown() frees the q_vectors.
-The work item resumes the device and checks __IGB_DOWN under RTNL
-first, so the q_vectors exist when it links them.
+Hi,
 
-Tested with the 82576 emulated by QEMU.
+The following patchset contains Netfilter fixes for net:
 
-Fixes: b75a1dea500f ("igb: Link queues to NAPI instances")
-Cc: stable@vger.kernel.org # 6.16+
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
----
-v6: don't cancel the work item in __igb_shutdown() anymore: it resumes
-the device first (patch 3), and a runtime suspend no longer waits for
-RTNL (patch 1), so cancelling it there could deadlock (Sashiko); dropped
-Janis's Reviewed-by
-v5: cancel the work item before a suspend (Sashiko)
-v4: no changes
-v3: link the NAPIs from the work item added by the previous patch, and
-in __igb_open() whenever RTNL is held (also on system sleep resume);
-dropped Joe's Reviewed-by, as the patch changed
-v2: no code changes; mention the tested hardware
-
-Note: igc has the same issue: __igc_open() also links queues to NAPIs
-(igc_set_queue_napi()) on the RTNL-less runtime resume path. A fix will
-follow separately once it has been tested on igc hardware.
-
- drivers/net/ethernet/intel/igb/igb_main.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 8b8e8c3..55352df 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -4152,9 +4152,18 @@ static int igb_set_real_num_queues(struct igb_adapter *adapter)
- 	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
- }
+1) Allocate all ct extensions if ct helper extension is used, this is
+   needed because ct extension reallocation is possible while expectations
+   are already sitting in the expectation list. From Jaeyeong Lee.
  
-+static void igb_link_queue_napis(struct igb_adapter *adapter)
-+{
-+	int i;
-+
-+	for (i = 0; i < adapter->num_q_vectors; i++)
-+		igb_set_queue_napi(adapter, i, &adapter->q_vector[i]->napi);
-+}
-+
- /* Some settings need RTNL, which isn't held when resuming from runtime
-  * suspend: apply them from here instead, if the device is still up.
-- * Resuming the device first waits for a resume or suspend in progress.
-+ * Resuming the device first waits for a resume or suspend in progress, so
-+ * that the q_vectors aren't being freed or allocated meanwhile.
-  */
- static void igb_rtnl_resume_task(struct work_struct *work)
- {
-@@ -4168,6 +4177,7 @@ static void igb_rtnl_resume_task(struct work_struct *work)
- 		if (igb_set_real_num_queues(adapter))
- 			netdev_err(adapter->netdev,
- 				   "error setting real queue count\n");
-+		igb_link_queue_napis(adapter);
- 	}
- 	pm_runtime_put(&adapter->pdev->dev);
- 	rtnl_unlock();
-@@ -4246,7 +4256,8 @@ static int __igb_open(struct net_device *netdev, bool resuming,
- 	for (i = 0; i < adapter->num_q_vectors; i++) {
- 		napi = &adapter->q_vector[i]->napi;
- 		napi_enable(napi);
--		igb_set_queue_napi(adapter, i, napi);
-+		if (rtnl_held)
-+			igb_set_queue_napi(adapter, i, napi);
- 	}
+2) Restrict xt_IDLETIMER to init_netns. This xtables extensions exposes
+   a global sysfs interface. Follow ups are possible to restore this
+   feature if someone proves to be using this extension from netns.
+   From Zhiling Zou.
  
- 	/* Clear any pending interrupts. */
--- 
-2.56.1
+3) Prevent an unbound recursion in the synproxy transmit path. This is
+   similar to a recent fix to address a similar recursion in the reject
+   transmit path. Patch from Fernando F. Mancera.
+ 
+4) On conntrack module removal, wait for RCU quiescent state to address
+   possible use-after-free. From Chengfeng Ye.
 
+5) Updates nft_synproxy to address SYN and ACK packets only, just
+   like ip{6}t_SYNPROXY does, otherwise hook re-entering is possible.
+   From Fernando F. Mancera
+
+6) Restrict maximum number of chain of master conntracks to 8. This is
+   to address a recursion in the conntrack destroy path leading to
+   stack overflow. From Florian Westphal.
+ 
+7) Skip recycled unconfirmed conntracks seen from /proc/net/nf_conntrack
+   due to TYPESAFE_RCU, otherwise access to ct extension of this new
+   unconfirmed conntrack results in a crash. from Yiran Qiu.
+ 
+8) Detach ct template in conntrack bridge when packet is invalid,
+   otherwise ct template is exposed to follow up hooks in the pipeline.
+   From Luxiao Xu.
+ 
+9) In synproxy, fix incorrect handshake ACK sent to the backend carries
+   a TSecr uncovered since commit 3ba075278c11 ("tcp: be less liberal in
+   TSEcr received while in SYN_RECV state"). This bug has been
+   reported in production. Patch from Florian Westphal.
+ 
+10) Disable hook for dormant table only if transition to dormant state
+    took place in this transaction. From Ma Xinmen.
+
+Please, pull these changes from:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf.git nf-26-11-30
+
+Thanks.
+
+----------------------------------------------------------------
+
+The following changes since commit e1055cbfd6eb578417f3ce983cf44462e8465267:
+
+  Merge tag 'linux-can-fixes-for-7.4-20261124' of git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can (2026-11-26 15:47:14 +0100)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf.git nf-26-11-30
+
+for you to fetch changes up to ee5c04c7d9d5cefd08ca7eb6e9bf434fecf44f92:
+
+  netfilter: nf_tables: only disable tables on a dormant transition (2026-11-30 21:59:26 +0100)
+
+----------------------------------------------------------------
+netfilter pull request 26-11-30
+
+----------------------------------------------------------------
+Chengfeng Ye (1):
+      netfilter: conntrack: wait for RCU readers before freeing the hash
+
+Fernando Fernandez Mancera (1):
+      netfilter: synproxy: prevent unbounded recursion in transmit path
+
+Florian Westphal (2):
+      netfilter: conntrack: limit master chain depth
+      netfilter: synproxy: fix double tsoff application in server ACK TSecr
+
+Jaeyeong Lee (1):
+      netfilter: conntrack: prevent helper extension relocation
+
+Luxiao Xu (1):
+      netfilter: bridge: detach conntrack template on invalid IP frames
+
+Ma Xinmeng (1):
+      netfilter: nf_tables: only disable tables on a dormant transition
+
+Nguyen Ngoc Thang (1):
+      netfilter: nft_synproxy: only handle pure SYN and ACK packets
+
+Yiran Qiu (1):
+      netfilter: conntrack: skip unconfirmed entries in /proc/net/nf_conntrack
+
+Zhiling Zou (1):
+      netfilter: xt_IDLETIMER: restrict to init_net
+
+ include/net/netfilter/nf_conntrack_helper.h | 15 +++++++++++
+ net/bridge/netfilter/nf_conntrack_bridge.c  | 16 +++++++-----
+ net/netfilter/nf_conntrack_core.c           |  1 +
+ net/netfilter/nf_conntrack_expect.c         | 15 ++++++++---
+ net/netfilter/nf_conntrack_extend.c         | 31 +++++++++++++++--------
+ net/netfilter/nf_conntrack_netlink.c        | 36 ++++++++++++++++++--------
+ net/netfilter/nf_conntrack_standalone.c     |  3 +++
+ net/netfilter/nf_synproxy_core.c            | 39 ++++++++++++++++++++++++++---
+ net/netfilter/nf_tables_api.c               |  2 +-
+ net/netfilter/nft_synproxy.c                |  8 +++---
+ net/netfilter/xt_IDLETIMER.c                |  7 ++++++
+ 11 files changed, 135 insertions(+), 38 deletions(-)
