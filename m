@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028755;
-	b=0O6u+Ku7cNm/5Zr6DZd6cpKBU1uZFyJosw9x16TtkwYagiuCBgr13nI+WVwAJqD2wObx
-	 Rbav5zX+NB2u8HYyIoBwBo3Kvq7BHq3IuPzcttQY20Segbaz7e2YdgkcZ7f9OtShenJbJ
-	 k+eSt+0JGzvM+UFDTOWb/iwEHj/pdoiapE4UEA/ZMFOFQFggN9K5WXIBaR2lhzGQID4eH
-	 Ks9SDv0dfrIGfqSGH2OWu+TR0nVeInyGmYZVAKIN05Lp6klel6/Xma5Q4n3WRqro6QdGn
-	 DymVywiuDqn88ZLFXP7EuVmoMyqeab+Rsa1D9qfs633jhsX2Ub9MOjhJVWE0eFZeTXQ==
+	t=1796028787;
+	b=Dq2htKa40Y7EJbmXcBAdlQaskCDmJ97Z8NpeuKYK8qOOxELhjrJnk860dsmcvQyqzHha
+	 RWNFFRbLp6MvG6IRXX319vyPpwU/79lmq3a8S2bgrtU281bQQFzQyabhxT+fUjiQsnD7r
+	 Dx94hxG3ywwmazmn4m0WgquXM4EKexyOo1Oub310G3/8STbYLNntdRJD0UbIJQr+j/u/O
+	 EwQjdZUe3hDVmH6COGSGb3QyczwKaRle8YdRMYnpQlT3Mh1Dm3noq49wP8RFlD+MSkATX
+	 gAwXM4yeG4Zqe6r2434d8OnwgF0MVpOZRmyucm23OZCuEzAvOpP1AgMm1WHszXaZAcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028787;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=KNrnj4+ZROXjstopjHZbpT1F+ndyD9fa/vEbvTY8ntw=;
-	b=jt/irYD0Ew96J2hJL1XWt7PS+16k5ZADZ0a2VIYS141Ur0rF28YIrTqrrbIzaJCktuV7
-	 LY36ApDKQLWJMPyuhBU1Vur5zq2+bNpI+2Vg1l7/G96VQWjT7Z7/LHhG6ejXxAg+PjLT7
-	 lVgJSziNkJfNAdCm4X8uSgM551EK7/XqhsZRQb527CLmL5iafgF2/8csnfujvCNXvkx0k
-	 m0L1dx28inMar4ajjGn1z1ReWhzQD/o+wfMXUdQV6Oaxkw6/NvTzzq58kjGnXAqFqwBlO
-	 8sKisSpJMeMVWJeBJ6TO2Kj6/oPuHBA29i5DJstzACriy/CxtlD6zpykKXtAqxZ/5GQ==
+	bh=y2tZQa8wEI+5SZMD8/ckpmwNNP3zJBmFl+8io7Nihzo=;
+	b=W4mn0zdCJ7VrOu3D8bdkkHmGtXeoOcrdAajmcnzLKR+ERNsq/YsnTwPV0X0/X734scMn
+	 6yF/4+R/JsvqBZAPaE9HkWSbc8IOSD66YnlhaEQ63fcoa8oea7fatpE8gQe/yzbVRGlLL
+	 4ZpLfKu4wVW53cBBB/+xLtysHifnmBYc9jZk6Fq+lW8IiMrDK07qqd317DyDNyFnYIwsQ
+	 EYl6yCskVZsnFeHgALsiTh36hZmMwu3O3M60bICgB6Dw7qRYIuLU1U/yon3ePY2HrkUDB
+	 YF3feuphqRx88iMJTY3lJ7ApBud2aPxvfEBZVLSbEZm+xTppNgw+Kuodqt6eJHsxjaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=126.com;
 	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=mkTLrbEn;
-	arc=none smtp.remote-ip=117.135.210.8
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.8])
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=oiguMoo+;
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98339606A33D;
-	Mon, 30 Nov 2026 08:52:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98339606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7948A606A31C;
+	Mon, 30 Nov 2026 08:53:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7948A606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=mkTLrbEn
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=oiguMoo+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=KNrnj4+ZROXjstopjHZbpT1F+ndyD9fa/vEbvTY8ntw=;
-	b=mkTLrbEn2LgO+8+oNaWuTMKhnUyw6v7XqlblTCQ4nJlwRFa+hq+I3isp7VYkdX
-	+f3prKE5u/Ldx8NIDsbv/TOYUZEQvYSvttZ9XVeJdtutlm/tzAd69LSbRALhFwra
-	npgOKPK9TNkqxVie1AnZj6GS8sW/Yv10i9ZIsn+j/vkhQ=
+	MIME-Version; bh=y2tZQa8wEI+5SZMD8/ckpmwNNP3zJBmFl+8io7Nihzo=;
+	b=oiguMoo+CzbieZgsECVur8XnMDm32/WeTiIqhIG20VC2WXPGZ8aLDM9AU3urTl
+	BwGMJv2QcruyPk6cg7yC43Rd9UucylMxJy/094I9ywPupCUK3DWb0yKts5M/xAkQ
+	nQ1wBkQVXX1OtChNTyggDVgh6J0aLGF9XL6dVV4ONKRwE=
 From: Bilal Hashim <AeeSec@126.com>
-To: Stefan Hajnoczi <stefanha@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- "Eugenio Perez" <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] vhost/vsock: wait for RCU grace period before rehashing CID
-Date: Mon, 30 Nov 2026 16:52:07 +0800
-Message-ID: <179602872770.13688.17108715679213800277@126.com>
+To: Jiri Pirko <jiri@resnulli.us>, Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ [PATCH net] net: team: wait for RCU grace period before rehashing tx ports
+Date: Mon, 30 Nov 2026 16:52:19 +0800
+Message-ID: <179602873965.13688.342290887566008585@126.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -60,83 +60,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:QCkvCgAHGAo3OQ1reA+OEQ--.58894S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGw15ZF13tr4kWF48WFyUJrb_yoW5WFW3pr
-	yYk3s3tw47JF1j93WfAr47JF1UGwn5Ary7Xr97W3Zayr48Kr1j9rZFga4FkFnrtFZ7XFyr
-	JrsrKF15C34jyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UGeHDUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrBh6FWsNOTjiGQAA3H
+X-CM-TRANSID:_____wDXnyBEOQ1r0PljEA--.32732S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXFWfCrWfCF48tFWxAr1kKrg_yoW5Gr4UpF
+	95t3sYqFZrAFn09rZ7JF47Cr45Gwn7uFy7XrWUG347Cry3Xr4jgry7Kr90yF9xKrWxCa4Y
+	yFs8tryDCw4jvFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UiqXLUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrAZ9GGsNOUbizAAA34
 
-In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
-assigned, hash_del_rcu(&vsock->hash) is immediately followed by
-hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
-waiting for an RCU grace period.
+In __reconstruct_port_hlist(), when a TX-enabled team port is disabled
+or removed, every subsequent TX-enabled port is unlinked from
+team->tx_en_port_hlist with hlist_del_rcu(&port->tx_hlist) and
+immediately re-inserted into another hash bucket with
+hlist_add_head_rcu(&port->tx_hlist, ...) without waiting for an RCU
+grace period.
 
-Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
-its next pointer while concurrent RCU readers in vhost_vsock_get()
-(called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
-vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
-This can cause RCU readers to:
-- jump to another hash bucket or terminate early, missing unrelated active
-  vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
-  to reset healthy connections or vhost_transport_send_pkt() to return
-  -ENODEV); or
-- loop indefinitely inside an RCU read-side critical section (RCU stall /
-  soft lockup) when two instances in the same bucket are repeatedly
-  rehashed via VHOST_VSOCK_SET_GUEST_CID.
+Reusing port->tx_hlist immediately after hlist_del_rcu() overwrites
+its next pointer while concurrent TX softirq readers in
+team_get_port_by_tx_index_rcu() may still be traversing the previous
+bucket under rcu_read_lock(). This can cause RCU readers to jump to
+another bucket, miss active ports, or loop indefinitely in TX softirq.
 
-Fix this by returning early when the CID is unchanged, calling
-synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
-and re-inserting into vhost_vsock_hash, and annotating concurrent accesses
-to vsock->guest_cid with WRITE_ONCE()/READ_ONCE().
+All callers of __reconstruct_port_hlist() run in sleepable process
+context under team->lock. Unlink all affected ports first, wait for a
+single RCU grace period with synchronize_rcu() if any ports are being
+rehashed, and then update their tx_index and re-insert them into the
+hash table.
 
 Found by manual code inspection.
 
-Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
+Fixes: 3d249d4ca7d0 ("net: introduce ethernet teaming device")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bilal Hashim <AeeSec@126.com>
 ---
- drivers/vhost/vsock.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/net/team/team_core.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_g
- 
- 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
- 				   lockdep_is_held(&vhost_vsock_mutex)) {
--		u32 other_cid = vsock->guest_cid;
-+		u32 other_cid = READ_ONCE(vsock->guest_cid);
- 
- 		/* Skip instances that have no CID yet */
- 		if (other_cid == 0)
-@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(s
- 		hdr = virtio_vsock_hdr(skb);
- 
- 		/* Only accept correctly addressed packets */
--		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
-+		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
- 		    le64_to_cpu(hdr->dst_cid) ==
- 		    vhost_transport_get_local_cid())
- 			virtio_transport_recv_pkt(&vhost_transport, skb,
-@@ -856,10 +856,17 @@ static int vhost_vsock_set_cid(struct vh
- 		return -EADDRINUSE;
- 	}
- 
--	if (vsock->guest_cid)
-+	if (vsock->guest_cid == guest_cid) {
-+		mutex_unlock(&vhost_vsock_mutex);
-+		return 0;
-+	}
+diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
+index 65ac25e..44deeb1 100644
+--- a/drivers/net/team/team_core.c
++++ b/drivers/net/team/team_core.c
+@@ -1017,15 +1017,27 @@ static void __reconstruct_port_hlist(struct team *team, int rm_index)
+ {
+ 	struct hlist_head *tx_port_index_hash;
+ 	struct team_port *port;
+-	int i;
++	bool moved = false;
 +
-+	if (vsock->guest_cid) {
- 		hash_del_rcu(&vsock->hash);
-+		synchronize_rcu();
++	list_for_each_entry(port, &team->port_list, list) {
++		if (port->tx_index > rm_index) {
++			hlist_del_rcu(&port->tx_hlist);
++			moved = true;
++		}
 +	}
  
--	vsock->guest_cid = guest_cid;
-+	WRITE_ONCE(vsock->guest_cid, guest_cid);
- 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
- 	mutex_unlock(&vhost_vsock_mutex);
+-	for (i = rm_index + 1; i < team->tx_en_port_count; i++) {
+-		port = team_get_port_by_tx_index(team, i);
+-		hlist_del_rcu(&port->tx_hlist);
+-		WRITE_ONCE(port->tx_index, port->tx_index - 1);
+-		tx_port_index_hash = team_tx_port_index_hash(team,
+-							     port->tx_index);
+-		hlist_add_head_rcu(&port->tx_hlist, tx_port_index_hash);
++	if (!moved)
++		return;
++
++	synchronize_rcu();
++
++	list_for_each_entry(port, &team->port_list, list) {
++		if (port->tx_index > rm_index) {
++			WRITE_ONCE(port->tx_index, port->tx_index - 1);
++			tx_port_index_hash = team_tx_port_index_hash(team,
++								     port->tx_index);
++			hlist_add_head_rcu(&port->tx_hlist, tx_port_index_hash);
++		}
+ 	}
+ }
  
 
