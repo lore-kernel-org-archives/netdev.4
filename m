@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010623;
-	b=S0+/SX7h/sJaM2OYO6+P0lHhjE8MJDN2Tz3R0rc9dixaO4aiZz1kzjn/YC3bt6hBn6fm
-	 8UZYRje+V00lu5HYumvwClUlmp8HrB7kRN2QizWcFak8jODgrfpKH1hYF1Zhem9KGZO/b
-	 AY8rZ9IjG7Igsi/GhEzec5sZPQVN1YXXeA2Ib9+nZ4/TL8aV2Vit6HwyFaHrYEEnZ5KhS
-	 gUAROsELPvuWLfVolyrYFThN9Hmvb01fpZx5kj02F21RO1SYNus/VZGM6XjcsxoCGKZ8+
-	 k0tjFT8UC7qYILek82/jCqwL0qTsunUJ4foLGxEDxslO0ils9+tZwVWj+cnbwV7QkpA==
+	t=1796010618;
+	b=cynnG2BmAT4QblzG4WjYF9cOoRB1idUrFoDwH7dj347khbf5Og4eh6CojNiHRAOhzrn7
+	 DQRX993z1gWOt3DevQJSSjnvKYCr5r8uYZHn9LHAnuUcZ8yIaJLvn0kIZBcMOW0mR4Qj9
+	 J0feSbLZIt8oAwTg8lhpXgXPkWr/2HkqK6o72Z5gRjrO9x3Znw41Kou/qiFe5FGbbJcVH
+	 c8TWjIgaOluBWxLpvR/UnKLgyJ1Qelfa2SZZjFKQ54dnRtSrFH7zyTPsWIa7iAnZEbfXz
+	 WjvI9voYuEUwL5e0TgRfokAcH69gMkX+KwpkgFMqdAaszYX+4gGnN2g/6RdQnl7w7aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010623;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010618;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=BJdo1QvFHpXuj4u4f5j39nADaa4445ghOuxFDdZe4xA=;
-	b=iTOyiXOxFHUjLyfdwqsGnpZrpRsMSPXULtY5J/H2sSy27qzWW8GPu6rfC+9r0rjllFHN
-	 yu/1c6L+h+Jnf79tHq+UDeVJNU2DlCFFtSulTf05MfCqCZ1sPq0YX/+RrzX0p9ul/+Bon
-	 FtEZg7m2iaabAq71woU69xe8RbJ4Xay49445qJ9SeykwDJfmjePWiKr0DHQP9B6CngCg7
-	 Ck4C0pzvEixeW0d4IfBYvHuK+wgF1KGYukwJ8LUXiKbcoWp9pyNFhqUehjr4d36DkS/y5
-	 QokwKN/PMC4lWnkd8H3ZhhcjYtx1znYP5+30GzYGqDS4OBtm7DYEJImS861gk2+ATFg==
+	bh=AIbiRjeSNjm2oeEhpDKTx0JfGi4h3C97MgbqRAgkQkI=;
+	b=eghlosnO1YGIMNLzrTlWq0vXZViUE1z7JYoAatXwl/EX+2I3eWlSgBxSvJCFEtX3EGh9
+	 fkxDfAjrR4tjfiX5XQ6MdZQHz8sjaSPuke6h241ye5tt4CajYAsR1OQEDbAg7PZSNHFSu
+	 f0YyahgmRyXNGEHj/KZoBd8g90cBCD26rVmwfEOPvkO2lOBks2CgyeRS+Uqy/iLySEARi
+	 pMO8I/8XW4X60EtYzSo7VzQXUAtu9p0uE5amV9lKEKJir+BaXyl7ZNhM/ryKwAvQ4V3LA
+	 E6S44ipNb+i4NyVRQ+a61HneOPc2DEfcqVahvaq40jjnAANBwBQ+UjvSiRZEYb/OO3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4le0FBz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bh5OzGbD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 624F0606A32F
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:50:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE467606A680;
+	Mon, 30 Nov 2026 03:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4le0FBz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B81331F00896;
-	Mon, 30 Nov 2026 03:50:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bh5OzGbD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC571F00898;
+	Mon, 30 Nov 2026 03:50:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010622;
-	bh=BJdo1QvFHpXuj4u4f5j39nADaa4445ghOuxFDdZe4xA=;
+	s=k20260515; t=1796010618;
+	bh=AIbiRjeSNjm2oeEhpDKTx0JfGi4h3C97MgbqRAgkQkI=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=l4le0FBzfNUi0Wx4hm48Je12JUxW28VB7GVJ/4NtqMXMlQWJRgzYo9jHE5T6JOwbZ
-	 tjHn2uC9Acf5w0DoMhHIhlHQ7FeKil2x14L+SoBnm0BlxczVz0g6CxpetzlR90wBzO
-	 NChIxwB2xPHALggbWKk9ynzH5Hge1dVQZjvecoNGZKlFHDyqfniOtINKR1HbrLos2v
-	 3IzYjrr7FRDfcIHwYyOAqDPaRIxt+KG3O9tKeZhQRsUvU8G7PxbZNTifwgziBsedcv
-	 BDI9+d6C7F5yGBrobMYHHKQBNxTd6tCucuh6CiUH7B6hch1HqwvzNfnNRKtg/G+Kfm
-	 9msevww/cuRSQ==
+	b=Bh5OzGbDuDEqOCmxTRYHdZ1TlVpFQD+O81vy0BZoeP4z1xlsO56eCzPk5Fh8efUr3
+	 c86XW9Rfh9ZFU3iPhkCzWKuzbnTjTiX1rJnTJQdrAUM7PG1b30QdDO5bfkUnyrVodW
+	 Zm5xdnsqA0ZyXTcNX6FIJuwbvgdqiIyR3Kghs7gEeTHPwRUp6uMLRSwXAdsi8pVzJu
+	 y23d5uEOhmdrhS0IGp7TQD2BYWODwMzBnjhmj0zeUgFhz8hcJeILqUgeiVLBAuwpm1
+	 kPRC4dE9mTHoRCf0rCSzaQ1fckyGKVAvvdRfS/BOlbQzJF8LqAi43Izevxc2qFopKN
+	 QArSYYWqX1Erg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE78E392EA7F;
-	Mon, 30 Nov 2026 03:50:22 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 345FE392EA7F;
+	Mon, 30 Nov 2026 03:50:18 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,40 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] ipv6: anycast: delete the anycast route under
- idev->lock
+Subject: Re: [PATCH net v2] net: stmmac: fix uninitialized axi_blen array
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179601062124.3033121.14543573845022036942.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:21 +0000
-References: <179552107133.1345245.9532670970901182620@gmail.com>
-In-Reply-To: <179552107133.1345245.9532670970901182620@gmail.com>
-To: Kyuwon Cho <kyuwoncho18@gmail.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, dsahern@kernel.org, kuniyu@google.com,
- jiayuan.chen@linux.dev, idosch@nvidia.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org
+ <179601061674.3033121.1069362771615195273.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 03:50:16 +0000
+References: <20261124150144.7505-1-jszhang@kernel.org>
+In-Reply-To: <20261124150144.7505-1-jszhang@kernel.org>
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ rmk+kernel@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 22:32:26 +0900 you wrote:
-> IPV6_LEAVE_ANYCAST no longer holds RTNL, so a join of the same address
-> can run between the two halves of its last leave. __ipv6_dev_ac_dec()
-> unlinks the aca from idev->ac_list under idev->lock but deletes its
-> anycast route only after dropping the lock. A join in that window finds
-> no aca and creates a new one, and its ip6_ins_rt() fails with -EEXIST
-> because the old route is still in the table. __ipv6_dev_ac_inc()
-> ignores that error, the leave then deletes the old route, and the
-> address stays joined without an anycast route in the local table.
+On Tue, 24 Nov 2026 23:01:44 +0800 you wrote:
+> If platform doesn't provide "snps,blen" property, the axi_blen[] array
+> will contain random value from stack, then the array will be converted
+> to mask which will be written to DMA_AXI_BUS_MODE reg later. Fix it by
+> initializing the array.
+> 
+> Fixes: efd3c8cc52bb ("net: stmmac: remove axi_blen array")
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] ipv6: anycast: delete the anycast route under idev->lock
-    https://git.kernel.org/netdev/net/c/b5275fd42e75
+  - [net,v2] net: stmmac: fix uninitialized axi_blen array
+    https://git.kernel.org/netdev/net/c/771beab0f220
 
 You are awesome, thank you!
 -- 
