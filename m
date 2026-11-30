@@ -1,59 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027722;
-	b=DyFDYeuTA8SJxJGv6YS4YiB4pDCC3Fgk0E8Wve/QKj4S4yIT+V7wkP8UfgafFPmJoH21
-	 thMcsbp8ROQZsA04kU2IOp6CY1bKnuIwQRy8fo3XRGBHP1kQCF7aB3fP+bZ20rcjqRe0K
-	 BuAsxLsx1fahkgaysK/FQRfnscc2vej5bDqAavsyDo4+bdzCKp52wD8Db8JP8wK3k0Iil
-	 aLF2HJrCUYUmJZud+gqjsubB6P3BVuHSEIJbUeLGR562X694Wl/CiR97srs3ihDbiw8s7
-	 o7YFRBt7ogE4h8nUx/mug/faJpA6FfYTP2dfuDtxypwcZnAqvWS9Gha4WPt6GOjusvw==
+	t=1796027724;
+	b=dddznzKeCg5YfdlHv5Ow1H8L/bRQeUONPFd4ByRsR8uxeyQkY2CPtPpCESAk/BnjXDdY
+	 BZpnC7D8vDO0/Cyd/SB4jlMKWbKQciSItuxN72vBJpAe/cdOsD4Oq9FWP61QtLeZXp1bb
+	 cyHsLBVcDLGVyw+fidonogWmWVYCuh6T/3C1SrvvxjBiV/++S0U4uIWd97cyQ2q3+jt+S
+	 kCIg5yF5HqB4vIf80P1IMRQ8fZGFHrnnmcCy6zahufalt4xQYcAJ7TUnnrCAJN5jJoig9
+	 amDs7u8zJoZjPFeLB0+PIGkllqxg4vRLMY6ui32BNvmKD5XXYbb6msMYPOYYJfH7PWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027722;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=58MUlBFt0PE4Gc3OOuH8fqglarkaZuIaTypexg10GlI=;
-	b=Aqlg2ISX2LZTo6jIKPu2EDbgeNRxqCqJLDuIADVo/x77TKyd2O8pUA73BxJiJ2IBbmpp
-	 cUkCoFgVbTqJ18LQeV6u/dngVXSDRmgXTpH+/abOMorHTC6fACAOrxGAbfczRVar5Fepo
-	 KSd43ZO3n8xAsVWZHID2/NheWLEWbMZbhFDzDJE7xUHnKqKUvU3wrO111SiDf9KGJEi9C
-	 zUp604jfhpJhaYQ8wWsQk5VpUhlX5eJcqxGe4I+JzWziHjIW2eneSfnQT5/j4teW2TYoI
-	 fiDOayXUpqxM4nXMc3qcq2YXeM0SwVbrtQXplMwfol7z9HyCsqu2Bcq477Z6DFxdqMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027724;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gEtqLJ1QKHhDbpFUfSML2u/2YwpXnxONnxy6Q9dAZP8=;
+	b=1JRRWCTyDqPk1GdPDxdFyZHhGd7s4PJP/agr7gYczYLlzWc88ANqlKNd5EOdRzKCBdp5
+	 aoG7PX0DLLsxbeKmCmxGA7u4+gu0ShQSuSd8xaYXT2tORALjiW40TCKNpkL6rlfjCH+op
+	 pPa+oeJzOxvm3hYyChDVubtvTjhATY83FnlVIxFuKEHFifUEFt4Iql/MyIoTtgEucob9h
+	 bCrSunPL8TQb2kSLNNzN5L6BN4bSgPRKiJVeUYe/urVfYLPsbcvitivStm63fQ0jMCjR/
+	 d07Z2NFdM1mi/cpkSvv7ktN14A1kTkveCBtNybJRSY7/46Qcwe9PDbjutlbboVzFjUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/bGe0hI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ue9x5lJ1;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BB5606A32E;
-	Mon, 30 Nov 2026 08:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC5A606A332;
+	Mon, 30 Nov 2026 08:35:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DC5A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/bGe0hI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 906901F000C1;
-	Mon, 30 Nov 2026 08:35:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796027722;
-	bh=58MUlBFt0PE4Gc3OOuH8fqglarkaZuIaTypexg10GlI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P/bGe0hI+s5j5W2nBuqX87K/xbWiBfg36nm+KLiR3ng59pbxrwAMsVkx5nEQa2pfK
-	 gC1Sz1Ku07S5MmiWDax8taz0Y0+BFLln/KSicRyW3e6gdXU4N0WvLlXCC3/D8wLOZs
-	 TrRH6tCVShvlfxTJN4EKq9GmT7J9snLTLRXiq9RbLQTTTgQXw06JtvA0vha6dQFQ49
-	 PiH5IxtTYSUXyTMHbGWOPqGRlaQfyNe5ciWqoiwHPEP/PHdEyHQ+9tX4WK3Pb225vC
-	 fj7x5qYgOCErSAa4//8a7fYNMw5xBQtYUQ5jfeU49T0m7V17W96geTsfJqmIpxISso
-	 kzSbp4yd+Pq+Q==
-Subject: Re: [PATCH net-next v2 2/2] net: usb: ax88179: Support NETIF_F_RXFCS
- and NETIF_F_RXALL on AX88179A
-From: netdev-bot+sashiko@kernel.org
-To: mail@birger-koblitz.de
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-usb@vger.kernel.org, benjamin.larsson@genexis.eu
-Date: Mon, 30 Nov 2026 08:35:21 +0000
-Message-ID: <179602772117.3146.6275925348080038117@kernel.org>
-In-Reply-To: <20261129-fcs-v2-2-f60d6b105a15@birger-koblitz.de>
-References: <20261129-fcs-v2-2-f60d6b105a15@birger-koblitz.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ue9x5lJ1
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5ZOEq2283006;
+	Mon, 30 Nov 2026 08:35:00 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=gEtqLJ
+	1QKHhDbpFUfSML2u/2YwpXnxONnxy6Q9dAZP8=; b=Ue9x5lJ1E6qkCanI3wwjL7
+	H96tIbFZ+rjWuFqVXv4wa9QtvZSvK5mVQmcY1RziOYP39wXyKO6c5BnRmLIuBZWD
+	HT8sITr4+8OFsFlgK1+ZJa3xvPOkrIKYlpygZs5sem1h5rcAuQR3w32XzcXPbfqB
+	Wdz2yN64sEXFEwA065hZX6tliqLWuHLqgQAaxkyilVdFQ2ORHmzy0is1IAP7UmxL
+	slPNQpevrdG4jE8i6dSFwG78yg0dYCUD9QjowvFqYECnfJQ9tfbmXZRtogX5KIHu
+	oGY1yl03NqICzfbVK1xXKtH6qj9VzebOlIiZlMll0pfI55bAvM0k4n8n5rAQ1z2A
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mck6uc5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 08:34:59 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5JUUn3769562;
+	Mon, 30 Nov 2026 08:34:59 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byxux7p-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 08:34:59 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU8Yv8b30409338
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 08:34:57 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A8EBC5805A;
+	Mon, 30 Nov 2026 08:34:57 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7D7F758054;
+	Mon, 30 Nov 2026 08:34:52 +0000 (GMT)
+Received: from [9.39.21.33] (unknown [9.39.21.33])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 08:34:52 +0000 (GMT)
+Message-ID: <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com>
+Date: Mon, 30 Nov 2026 14:04:50 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,342 +86,109 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net v4 0/8] net/iucv: serialize the HiperSockets
+ receive path with the socket lock
+To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
+        Alexandra Winter <wintera@linux.ibm.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Thorsten Winkler <twinkler@linux.ibm.com>,
+        Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
+        linux-s390@vger.kernel.org
+References: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me>
+Content-Language: en-GB
+From: Hidayath Khan <hidayath@linux.ibm.com>
+In-Reply-To: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfX4tO58WZiFtll
+ CDcZ8xIDefzlyaCjD3Iw64Edj+uAvJo8fI/GWZd7b4db8R/KK51i2pjrnST8kwN9uR4s63hNCEy
+ VTGMrmK/mLDT9pg2b26W0bQ5TZ74DOI=
+X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0d3534 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=sPZjN-opspOW5t5DyPEA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNCBTYWx0ZWRfX6MqD01wFHBCF
+ UVqoB09cBawyLikjS2u3FjcTHjDwjdEs4BuaZsoKdxqB00R+tAQJrCYnWVDKQVwWmOUZv4r5RPU
+ QILVpfk1zicxbpMePDmTbBMrpBrolIBNmy83N0uvVRQioi4Zz7d8nWDGFvTGbY5lk2jOTVB0ezI
+ V9lyhcSzek2Z7V2BfVZY7NWPGeSxhJ4RQTz7JBb5pQHWnYTOrHZXb1txspbDKpa84g6Z5igV0Um
+ ugXNyEDFVAsyjeyNZYONc3uIORr7sSOx6vCtBZ1Lqv5I9XzHV17lON8briD1BX/kzfo8q3HpAEK
+ Wx83aIijH0rt1X1Uag8twmp4MeUsNkyVSeCZ/6E5b5rJl/MnO3rcQsDb4QCDoEJ8KAKaeZoVDSC
+ C9pLCL07br1LvbBdhqXLtdJMrhz43YDVzwLalgmW3LnClqEM3u36PH90F1V0df9KVAAqY3WNi0J
+ 6dSQQiyOt7Df+LKCwSA==
+X-Proofpoint-GUID: nKmCgNe-sLRKogEGzjdqtwAJi8Mbrgb6
+X-Proofpoint-ORIG-GUID: nKmCgNe-sLRKogEGzjdqtwAJi8Mbrgb6
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300034
+
+Hi Bryam,
+
+Here are the Stage 1 v4 patch series results from the z/VM machine.
+
+One z/VM guest with two HiperSockets, 7.4.0-rc4+, 4 CPUs, 
+afiucv_test_locking_hs.
+Baselines in brackets are my v1 run on net-next.
+
+   sk_shutdown      0 misses / 97678 cycles     (565 / 7281)
+   shut_rd          0 misses / 148 cycles       (32 / 212)
+   recvrecv         0 backwards / 4.2M words    (3917 backwards)
+   rxclose          0 of 127 races              (51 / 906)
+   fin_wake         32086 EOF, 0 ENOTCONN       (ENOTCONN 13627 / 13627)
+   msglimit_bound   0 lost / 16470 cycles       (1 lost / 6297)
+   backlog          0 lost over 312602 windows  (guard)
+
+msglimit_bound also ran three times for 300 s: 41234, 41393 and 41226 
+cycles,
+no data lost in any of them.
+
+KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP: no report from any scenario. 
+That
+is the control I expected rather than a result, since stage 1's defects are
+missing locks and show up as lost data or a wrong errno, not as bad memory.
+
+KCSAN: no af_iucv report left that this series owns. In a v3 run I did not
+post I had 19 reports between afiucv_hs_dispatch and iucv_send_ctrl, and 
+they
+are gone, so 2/8 does what it says on the z/VM machine too.
+
+Note: KCSAN has one af_iucv pair left, 22 reports: __iucv_sock_close against
+afiucv_hs_rcv on hs_dev, read from the NAPI receive path and written from
+close(). 1/2 of the two net fixes covers it, as your cover letter says.
+
+I went through the series as well. Two questions on 6/8, neither of which
+should change behaviour.
+
+In afiucv_hs_backlog_rcv(), on a data, SHT or WIN frame dev stays NULL and
+tracker is never set, and the netdev_put() at the end still runs. Harmless,
+since netdev_put() tests dev first, but should it be under if (dev) rather
+than passing the address of an uninitialised local? The rest of that 
+function
+looks right to me, including copying dev and the tracker out before the
+dispatch consumes the skb.
+
+afiucv_hs_backlog_add() reads sk->sk_max_ack_backlog plainly in softirq, 
+while
+iucv_sock_listen() writes it plainly under lock_sock(). sk_acceptq_is_full()
+uses READ_ONCE(), and v2 had a WRITE_ONCE() in listen() that v3 dropped.
+Should both be marked again? KCSAN did not report it here and a stale read
+costs one frame of budget, so this looks like annotation rather than a bug.
+
+On your question about 2/8, and on the stable tags and which tree the later
+patches belong in: Alexandra and I will come back to you on those together.
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issue(s) to consider.
+Thanks,
+Hidayath
 
-Critical: 0 · High: 0 · Medium: 6 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch contains the second half of the FCS-leak fix but has
-  no Fixes: tag, and its commit message does not mention the change to…
-- [Medium] ax88179a_rx_fixup() checks the minimum length (`pkt_len < 2 +
-  ETH_HLEN`, line 1079) before it strips the FCS (`pkt_len -=…
-- [Medium] The new error counting in ax88179a_rx_fixup() (lines
-  1081-1088) gives misleading uAPI statistics.
-- [Medium] ax88179a_rx_fixup() decides whether a frame carries a 4-byte
-  FCS trailer from dev->net->features (read per packet at line 1061),…
-- [Medium] The new RXFCS/RXALL branch in ax88179a_set_features() (lines
-  786-795) ignores the return value of ax88179_write_u16(dev,…
-- [Medium] Across this series ax179_data->rxctl has become a shared read-
-  modify-write variable, and no common lock covers its writers.
-- [Low] When RXFCS or RXALL changes, the new block in
-  ax88179a_set_features() (lines 786-795) writes the cached…
-- [Low] The two writers of ax179_data->rxctl in the AX88179A driver now
-  use different chip-version tests to decide on AX_RX_CTL_DROPCRCERR.
-- [Low] The new counters in ax88179a_rx_fixup()
-  (dev->net->stats.rx_dropped++, rx_crc_errors++, rx_errors++ at lines…
-
---
-
-net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL on AX88179A
-
-This patch adds NETIF_F_RXFCS and NETIF_F_RXALL support for the AX88179A.
-It accounts for a trailing FCS in the rx_fixup() length checks and counts
-dropped and bad-FCS frames. It also makes AX_RX_CTL_DROPCRCERR in
-ax88179a_reset() conditional on the new features, or on the AX88279.
-
-> diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
-> index 69095110e7043..21cf90d69f502 100644
-> --- a/drivers/net/usb/ax88179a_devices.c
-> +++ b/drivers/net/usb/ax88179a_devices.c
-
-[ ... ]
-
-> @@ -780,6 +782,18 @@ static int ax88179a_set_features(struct net_device *net, netdev_features_t featu
->  		if (ret < 0)
->  			return ret;
->  	}
-> +
-> +	if (changed & (NETIF_F_RXFCS | NETIF_F_RXALL)) {
-> +		u16 rxctl = READ_ONCE(ax179_data->rxctl);
-> +
-> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
-> +			rxctl |= AX_RX_CTL_DROPCRCERR;
-> +		else
-> +			rxctl &= ~AX_RX_CTL_DROPCRCERR;
-> +		WRITE_ONCE(ax179_data->rxctl, rxctl);
-
-[Severity: Medium]
-Can this read-modify-write of ax179_data->rxctl race with the other rxctl
-writers? This path runs under RTNL only.
-
-After the earlier patch in this series, ax88179_set_multicast() also does
-a read-modify-write of the same field. It holds only netif_addr_lock_bh(),
-and RTNL is not guaranteed on the __dev_set_rx_mode() path:
-
-drivers/net/usb/ax88179_lib.c:ax88179_set_multicast() {
-    ...
-	rxctl = READ_ONCE(data->rxctl);
-	rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
-		   AX_RX_CTL_AMALL | AX_RX_CTL_AM);
-    ...
-}
-
-ax88179a_mac_link_up() writes the cached value under medium_status_mutex.
-Neither of the other writers takes that mutex:
-
-	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, READ_ONCE(ax179_data->rxctl));
-
-Suppose set_multicast sets AX_RX_CTL_AM between the READ_ONCE() and the
-WRITE_ONCE() here. The stale copy then goes to both the cache and the
-hardware, and the multicast hash filter stays off until the next rx-mode
-event. IPv6 solicited-node multicast, for example, would not be received.
-The reverse interleaving loses the DROPCRCERR change instead.
-
-Does rxctl need one lock shared by all of its writers?
-
-> +		ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
-> +	}
-> +
->  	return 0;
->  }
-
-[Severity: Medium]
-Should the return value of ax88179_write_u16() be checked here? The VLAN
-branches above return ret on failure, but this branch always reaches
-return 0.
-
-WRITE_ONCE() has already updated the cache. If the control transfer fails,
-ax179_data->rxctl and the soon-to-be-committed dev->features have the new
-DROPCRCERR setting, while the hardware keeps the old one.
-
-ax88179a_rx_fixup() would then parse every frame with the wrong FCS
-assumption until mac_link_up() or reset() rewrites AX_RX_CTL from the
-cache. One example is enabling rx-all with rx-fcs off: 4 bytes of payload
-would be stripped from every frame.
-
-[Severity: Low]
-Can this write restart RX on an interface that is down? After
-ax88179a_stop() has done this:
-
-	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, 0);
-
-ax179_data->rxctl still holds AX_RX_CTL_START, AP, AMALL and AB.
-ndo_set_features is not gated on IFF_UP, so ethtool -K rx-fcs or rx-all
-on a down interface writes START back to the MAC.
-
-This write is also not serialized against ax88179a_mac_link_up(). That
-function runs from phylink's resolve work and does a stop, reconfigure,
-restart sequence:
-
-	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
-	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1, 0);
-	...
-
-Could a set_features call landing in that window restart RX before the
-bulk-in and MAC path setup is finished?
-
-[ ... ]
-
-> @@ -1039,9 +1058,14 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
->  	pkt_end = 0;
->  	while (pkt_cnt--) {
->  		u64 pkt_desc = get_unaligned_le64(pkt_desc_ptr);
-> +		netdev_features_t features = dev->net->features;
-
-[Severity: Medium]
-Is dev->net->features a reliable way to tell whether the hardware
-appended an FCS to this frame? In __netdev_update_features(),
-ndo_set_features() runs before dev->features is assigned:
-
-net/core/dev.c:__netdev_update_features() {
-    ...
-		err = dev->netdev_ops->ndo_set_features(dev, features);
-    ...
-}
-
-So ax88179a_set_features() changes DROPCRCERR in hardware while
-dev->features still holds the old flags. Some frames were formatted under
-the old setting: those already aggregated into outstanding bulk-in URBs,
-or queued on dev->done. They are then parsed with whatever features value
-is current at the time.
-
-Take turning rx-all off while rx-fcs is off. The MAC stops appending the
-FCS right away, but this loop can still see NETIF_F_RXALL and strip 4
-bytes of real payload. Turning it on can leave an FCS attached to frames
-treated as having none.
-
-There is a second path. ax88179_set_multicast() rebuilds DROPCRCERR from
-net->features and writes both the cache and the hardware. If it runs in
-the set_features window before the features are committed, it stores the
-old DROPCRCERR value. mac_link_up() later writes that value back from the
-cache. Could hardware and dev->features then disagree until the next
-rx-mode event or reset?
-
-Would resetting the RX path on these toggles help, as e1000e and igb do?
-
->  		u32 pkt_len_plus_padd;
-> +		u32 fcs_trailer = 0;
->  		u32 pkt_len;
->  
-> +		if (features & (NETIF_F_RXFCS | NETIF_F_RXALL))
-> +			fcs_trailer = ETH_FCS_LEN;
-> +
-
-[ ... ]
-
-> @@ -1050,10 +1074,19 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
->  		if (pkt_end > hdr_off || (pkt_cnt == 0 && pkt_end != hdr_off))
->  			goto err;
->  
-> -		if (pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK) ||
-> -		    pkt_len > (dev->hard_mtu + AX179A_RX_HW_PAD) || pkt_len < 2 + ETH_HLEN) {
-> +		if (((pkt_desc & AX179A_RX_PD_DROP || !(pkt_desc & AX179A_RX_PD_RX_OK)) &&
-> +		     !(features & NETIF_F_RXALL)) ||
-> +		    pkt_len > dev->hard_mtu + AX179A_RX_HW_PAD + fcs_trailer ||
-> +		    pkt_len < 2 + ETH_HLEN) {
->  			skb_pull(skb, pkt_len_plus_padd);
->  
-> +			if (pkt_desc & AX179A_RX_PD_DROP)
-> +				dev->net->stats.rx_dropped++;
-> +
-> +			if (!(pkt_desc & AX179A_RX_PD_RX_OK)) {
-> +				dev->net->stats.rx_crc_errors++;
-> +				dev->net->stats.rx_errors++;
-> +			}
-
-[Severity: Medium]
-Is it intended that these counters stop counting when rx-all is enabled?
-With NETIF_F_RXALL set, frames without AX179A_RX_PD_RX_OK no longer take
-this branch. They are delivered and counted as rx_packets by
-usbnet_skb_return(), so rx_crc_errors and rx_errors stay flat.
-
-Some frames have RX_OK set and DROP clear but are rejected only by the
-length checks (pkt_len > hard_mtu + pad + fcs_trailer, or
-pkt_len < 2 + ETH_HLEN). Those are not counted in rx_length_errors,
-rx_errors or rx_dropped. Does that match the commit message?
-
-  Count dropped packets and those with incorrect FCS.
-
-Also, AX179A_RX_PD_RX_OK is defined as a general RX status bit:
-
-	#define AX179A_RX_PD_RX_OK		BIT(11)
-
-Is it known that a missing RX_OK always means a CRC error, and not a
-runt, oversize or PHY error? These counters reach user space through
-dev_get_tstats64() -> netdev_stats_to_stats64().
-
-[Severity: Low]
-These are plain increments on dev->net->stats. ax88179a_rx_fixup() runs
-from usbnet_bh(), which is both the dev->delay timer callback and the body
-of bh_work. usbnet's rx_complete() also increments
-dev->net->stats.rx_errors from URB completion context.
-
-Can concurrent updates lose increments here? For rx_dropped,
-dev_core_stats_rx_dropped_inc() would avoid the race.
-
->  			/* Next RX Packet Descriptor */
->  			pkt_desc_ptr++;
->  			continue;
-> @@ -1063,6 +1096,9 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
->  		if (!ax_skb)
->  			goto err;
->  
-> +		if (!(features & NETIF_F_RXFCS))
-> +			pkt_len -= fcs_trailer;
-> +
->  		skb_put(ax_skb, pkt_len);
->  		memcpy(ax_skb->data, skb->data + (ax179_data->ip_align ? AX179A_RX_HW_PAD : 0),
->  		       pkt_len);
-
-[Severity: Medium]
-Can this subtraction produce an skb shorter than ETH_HLEN? The minimum
-length check above runs before it:
-
-		    pkt_len < 2 + ETH_HLEN) {
-
-With rx-all on and rx-fcs off, fcs_trailer is 4. A descriptor reporting a
-16 or 17 byte frame passes the check and is then cut to 12 or 13 bytes.
-rx-all lets runt frames through, so such a descriptor can come from a
-runt frame or from a crafted USB device. ax_skb was allocated with the
-longer length, so its remaining bytes are uninitialized.
-
-ax88179a_info uses FLAG_MULTI_PACKET, so rx_process() returns before its
-own ETH_HLEN check:
-
-drivers/net/usb/usbnet.c:rx_process() {
-    ...
-	if (dev->driver_info->flags & FLAG_MULTI_PACKET)
-		return -EALREADY;
-
-	if (skb->len < ETH_HLEN) {
-    ...
-}
-
-The short skb goes to usbnet_skb_return() -> eth_type_trans(). There
-eth_skb_pull_mac() fails without reporting it, and eth->h_proto is read
-from uninitialized bytes past skb->len.
-
-Should the lower bound include fcs_trailer, for example
-pkt_len < 2 + ETH_HLEN + fcs_trailer?
-
-[ ... ]
-
-> @@ -1216,12 +1252,14 @@ static int ax88179a_reset(struct usbnet *dev)
->  	ax88179_write_u8(dev, AX_ACCESS_MAC, AX_TXCOE_CTL, 1, *tmp);
->  
->  	/* Configure RX control register => start operation */
-> -	rxctl = AX_RX_CTL_DROPCRCERR | AX_RX_CTL_START | AX_RX_CTL_AP |
-> -		AX_RX_CTL_AMALL | AX_RX_CTL_AB;
-> +	rxctl = AX_RX_CTL_START | AX_RX_CTL_AP | AX_RX_CTL_AMALL | AX_RX_CTL_AB;
->  	if (ax179_data->ip_align)
->  		rxctl |= AX_RX_CTL_IPE;
->  	if (dev->net->flags & IFF_PROMISC)
->  		rxctl |= AX_RX_CTL_PRO;
-> +	if (dev->net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
-> +	    ax179_data->chip_version == AX_VERSION_AX88279)
-> +		rxctl |= AX_RX_CTL_DROPCRCERR;
-
-[Severity: Medium]
-This hunk stops setting AX_RX_CTL_DROPCRCERR unconditionally. That
-changes the default AX_RX_CTL value for every AX88179A/AX88772D user, not
-only those who enable the new features. The commit message does not
-mention this.
-
-The previous patch in the series, "net: usb: ax88179: Make receiving FCS
-on AX88179A configurable" (Fixes: 7d573278f9a5), says DROPCRCERR makes
-the MAC keep the 4-byte FCS on frames passed to the host. That patch only
-changed ax88179_set_multicast().
-
-With only that patch applied, ax88179a_reset() still sets DROPCRCERR.
-ax88179a_resume() calls ax88179a_reset() without re-running
-ndo_set_rx_mode, so the FCS comes back on every received frame after
-resume. The same happens in the window between reset() on open and the
-next set_multicast().
-
-Max-size jumbo frames would also be dropped in that configuration. The
-earlier patch does not account for the FCS in the rx_fixup() length
-check.
-
-This hunk completes that fix. Should it carry the same Fixes: tag, or be
-folded into the earlier patch, so a stable backport of the Fixes-tagged
-patch alone is not incomplete?
-
-[Severity: Low]
-This test uses chip_version == AX_VERSION_AX88279. ax88179_set_multicast()
-in ax88179_lib.c decides the same bit for the same rxctl shadow with a
-different test:
-
-	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
-	    data->chip_version != AX_VERSION_AX88179A)
-		rxctl |= AX_RX_CTL_DROPCRCERR;
-
-The two only agree for AX_VERSION_AX88179A and AX_VERSION_AX88279, and
-ax88179a_bind() does not reject other chip_version values. For any other
-value, reset() leaves DROPCRCERR clear and the next set_rx_mode sets it.
-
-Before this patch, reset() set the bit unconditionally, so both paths
-agreed. Could both paths use the same condition?
-
->  	WRITE_ONCE(ax179_data->rxctl, rxctl);
->  	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, rxctl);
->
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129-fcs-v2-0-f60d6b105a15%40birger-koblitz.de
