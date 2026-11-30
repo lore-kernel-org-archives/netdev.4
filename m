@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032201;
-	b=f62zyh7rD+JScHJnTUJnU5koOR+nb7tIxQJPnt46aPP0XfAmwP6Pu/S+DpnDqK+JBAFE
-	 cPptuEi98A+4ZLty0NuiRwT4RjTkigRPOPtM693era4HMSVFZQDOCPTcsoKEoD9skJMrY
-	 F0uQ311SQbeUMCAeBF0d4klcg1qpPE/qgDM54CU5hyyA764Pukf+HahQQARVHL6RUgOoJ
-	 zBMRiKA3Xi1DefoY1OSD88l13BuilVKQJZNGev7w6rCnNp06uP5kRvqM46NYdtTb9iNQH
-	 XJ1RN9FKaP1mmagTZTtAejB6HCZDyf27klG1M2vwCLrDsz1atzzlodhWStjYur1E1YQ==
+	t=1796032263;
+	b=0pa3tYWmd1f+Skdwilqq5LB+cm6jKnNZ8P03Yir1X71tIncB+mudLS8tZJkrF2LDf5NJ
+	 WTdvE0aErphSuhMH4XI5rxwqbYoQT91X93pnvOsU1c61qTgFh36cvPasOthnt6mujhXVc
+	 wsmR+skyB2TlkDS7CgDj5EqZC21E4Q6M+bG5QYeTNa31xOVGD5xAVxZIaYfUMG2wk+IIA
+	 xV79Pk4Ad2e5V7C4G1SFmm/TPYiXxrWJSPbp083Ldf5gijLYdl5tIgzpQrQYEgO/sdz6m
+	 t0RE82CzCKgc76qkgU5BH3w15SZPL5TkxUKf2rOkgIE0LryTMbKbyCM2RhvKbfQRfTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032263;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xSGTyS/WrRCWBRAh6LcGIYsr/uP0shF7mv+4x+gY05Y=;
-	b=glcoG8AndIYRQFWWRtmXFYD2piZznDZ3MGWAQB9r87+m8KG5vr0MMwrlYIOWZ+Zmuge9
-	 nsaVsR9b3Ga6Ht7LIKcY1rrH3YlwvCy8LsVNIpaj3n3DleKBSLK4F8AOKwEta5DzNk3nc
-	 RpsfW+npNTPde1d/YmpH0lS/Nz82z4HqtIU6uGzWKweCOyOqqxFFsrC3oXRvsTbMnhEGO
-	 Tw5ljuSgbKRg1u6uFV9PI5Ev4eC8nRHjw/Mg3AWDX9xhqS7sU3kAEqMXj4b6WNr5WV7Za
-	 Zk3Crj94mkQSj7V0zxdU/cX6h+bITqQJpjP3uTja1QB0y7At9wx7zOWG1VqzI+32rdg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kYb/KYV0+yQX9lLPTMiPCz3phqpK7Nx/2B2F+l+a5kk=;
+	b=PYhfmXFsgEKYBTltakyHPFH4gp7zLj8mhaFj8R+anIot5BT5HCgh0/9ldVpEgfjMdnW7
+	 gZfZSNXqHVTfHi1xtmZTlMFQM/JRqqYMcAVvow/NiN4Z5PFZEyy4szd+XqVr4gQYgH+k1
+	 rzthkDcDASs/vXoFOwjmsRePZqClQe+PUkb66TdAzW5LeKGfkCb7iUtHjVyMFhhxthdY0
+	 j/d87LhVxJj2pfEbRCCgYXEwNVXH2SctZ4wfIbsNz6fJPZy1AWqFYYkRrQlrmSqbDmY7r
+	 JvTR2DLIFmVkWaEVfylnPaTloVqC0Uhgac0kqKVlur7NdLavP65K/7IM4OwkFpCIbTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=taurjdz4;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b="EJ0z3Yf/";
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA90606A68C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA90606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB9F0606A32E
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB9F0606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=taurjdz4
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so14474952eec.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 01:50:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=EJ0z3Yf/
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b59dfe466bso2827629c88.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 01:51:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796032200; x=1796637000; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xSGTyS/WrRCWBRAh6LcGIYsr/uP0shF7mv+4x+gY05Y=;
-        b=taurjdz4ZT2WeEbypR4UpVKPnJ6EbnDN+p7+QdB4BgSXX3pl10KXZgIymNDEZQIUnF
-         MiSQw7no1zwVK42b5dF18x3HMcjVkbJLScP77fkAFfS16mp5tGDJ8Gi43eJF7Ny6Qwha
-         WTtRwizw9w4dfACpcrOKvqnY480/+ce+rGJid+1r8EVvXjInskth1zvcFRRktez2TdXu
-         VvS9GkTX7a3DK8uOxL5aBkZSg6KvdACHEpUj2leFxZzN90dv2N+1HEITDGEF5o+g0F1i
-         DXK1953qR629yNDufiK5D4Z4v4b5Xg/kFAXT8kY0vb24zNtp3zzDcmncRp7OsIKvUtlh
-         1nrg==
+        d=blockcast.net; s=google; t=1796032262; x=1796637062; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kYb/KYV0+yQX9lLPTMiPCz3phqpK7Nx/2B2F+l+a5kk=;
+        b=EJ0z3Yf/x1hACTch4tHIXi39vHkS+ePVJrN5NWb+iyw4INk4g5Gc1Mc2zLYjdXGiT1
+         XsfZw4pF37YgGDtU/DiGZTccv8XNFsY9qN0GuDmexRV6XR3shx6BUJOALr89tr72YG0B
+         HPElJq4ughIF/+f+HIqwIkVX1L+Q4VRqI+IRVhjAw1on3C1NedyOcTRWvKZ5nrUwDZVb
+         13fsvlJs8YiaOhJap2I/4D9UioCyups8mPMoGID1uYgNx3pNT5GRfgdxz2xgDOEL73hD
+         DpSeUXcBoNAUR+ZaUEikpB0ccs7f7iDhgbnl/Kxr98ViObvhTObixCmh7tz3aUhw+T/A
+         1V8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796032200; x=1796637000;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xSGTyS/WrRCWBRAh6LcGIYsr/uP0shF7mv+4x+gY05Y=;
-        b=aSTIxaFQ+MyHyFaNC5WjRGB1TzkGuHFe9UNq+ku5FohzMGyynTUd1oiuFOPAd8ZUBS
-         GWPbNUztARlVUqPsUmcExQbTnArbNvYbDb8otDzBZqIvUXUxZcEi1HKoSPSdBcjN5aW3
-         Ck40Vb8eC2RsOlWYRSwDJHwkcBqzLnUjyguyPfw2LLvpJJXaX9mS0sYUq2fbnlRZd+Qi
-         wH0w6a5xsDhvbi466xAhRCKu/fYx/U+kjjtq5FSowBK3Whqn1Wu4BEjTn2rhthnPsVzj
-         ZpWAnFLhoGE6GKioT4jw3tn+QOmJGghWmu+U/Mn2pqHdQLTQ49Aryov2vLY0JHqNQY2L
-         yc9A==
-X-Forwarded-Encrypted: i=1; AL+hErFVb+W7eMWh1vvnuwznLtUYveoFwR5vfQnYHfgJC75CKylf0gqknsFkP2w3S938uc4+XbcZD5k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/R1k8Tv2861QkH+AwbE1OR4y0mPFCwJoUgK0jAxA8gyg5MvjFn
-	SDwEiTKlRqfSOtPnh1vkDST147Td+ZBAcNZs5X4kq+VMddVMKaSJv0X4KJ2VAXtmS+4=
-X-Gm-Gg: AZFdTZePgTt6kIRRz/nxM/xrhXhsyTNdhis85J/nI8aSg1O+RJjhto1mAB1H17O8lcN
-	0BDj9qRKfuKo/e3x2HgLO7jjQ5hWuEFprUGSJ0UC05K9YX7hbuEsqHGuz4O1fzIHWD5NkVBx1p4
-	B+yDE2hU4RM/G+25uWgK0ZBDwxl9kRnCTWHfd9LXjOIoJvPWbcHiMR5+izq+Lwlt0Mwl3qbnYdH
-	K/twrmsxcKvPDlujBJHVZhtYXhLSJrTMqYOa1syY/Dq2QeRFOwEX8BL7wCIWR315DNAEevvhFZV
-	D3lt/AQOPDZRsz46XbsR6l52Zb+u2lbd76qCVXu9wSqFKgYIR2gL6C5EHHPHKW7aNJ7oHSbuLtY
-	PwbkMkXyeru1nHzEUlWNJ+TcOHp4bKvej4F8GIYid/s2pfuFFQ5yX6cwG3p7RHSiHqzuATC2R7p
-	egXOKN6f4F684+qNjNSvfaPlF7GO/DCZgds+vOr/hCkGo6Aio3DiSEkrlHCEU3tCHBhuGU6Skir
-	Dj6ELiZn+ND7evhml4ScaAiF3KOssL6A01tyaNwGn7+h1YnUE8572Y63V6fqEPmOGwfUOj9k8Pe
-	jq9SZhqApZGcMO/LtRkdUZhGvkHA6/ts/R9rIeePRS1PLiv7TS6mrAke7jK5+TVFsImVkTnUMPv
-	BD+umFdmBCXRbJW329RNidMkf4JI=
-X-Received: by 2002:a05:693c:8959:10b0:386:a603:506f with SMTP id 5a478bee46e88-386a60351eamr25559761eec.26.1796032200193;
-        Mon, 30 Nov 2026 01:50:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796032262; x=1796637062;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kYb/KYV0+yQX9lLPTMiPCz3phqpK7Nx/2B2F+l+a5kk=;
+        b=HCpLBEJfPqRn5MMpxdWw5/f+bEUMdoz6ltuBlCcKr5ZHViOhvbFkvj36jrjifE2xvj
+         CPbQUAQ12rxO549P+YnS39bo+yce8mN3kbM4Tav/fKSNMO+jiNsl/xl4BqwIV7+I29nM
+         kZdKWLceasZWceMui1ma4CdasLWv+wYZuWEsj6fDsiX4rtdskXlWhsUpveYeUPIreIe/
+         wkUZbWsgP3iZP2bPijpO86BsYDT0MqFG1gdogIQu+2ABNDO/Ah8tiV9UOiraOfgKylqG
+         ph6B9iJUxldY1pqSgpriCS6RN810uDqfv15UuL73XI8XVxYIr4Gw7KGqILi4AaKAsH90
+         0xuA==
+X-Gm-Message-State: APuU4Z/n5FprTCfXLpyGbG3wUDFsUtZJgnIRiVZAqvktchDoOkhKFGgH
+	d0pjM3IR2Odz870tvA2ED5BXezaNdCe57jHE6j6R6xR5MvbNJS/5jOlEutz3tJSjbek=
+X-Gm-Gg: AZFdTZduIy1fojhBDLgnOM3xYRDhw9M/9zyYYH5VwoWrizy2ykcLQC8H2PkM+rLff30
+	DLjf7gQpI1vVGq/yXi1FAz8+JnsFCtMT6mPa3T07dmP+W5Zazj9ncb6Rb1Kq81Sqn+sUlgK8e/g
+	muLRmb3kpfStHAjzs1nsQJ3tUc3KatS6a2fomyI0BrvYvz6n5T41DFcFmZAD84385RMVYQlwu1T
+	0AFMfxyNtUltgZGH3KOneK1WWJtr+AHxbIwBdArwE+x5xQRXscVVZmlpu+3GzCikb31iRjPJH1N
+	lhQbDAYIT3BLBdAQnGO4LVcZbDq28GO1i7jwFGFemoydw/G4KXvuyYtwuLEv9GDp/YBlYDftnFv
+	i9piZS80i01z61+w79p8skeTVvgIeQ/kAY+id4BsU4z+87tCzYyD+64O3TxcGK8bowg7rXorGOp
+	8j2OV7BfP2scWpzWLotJ+vD81IK+zAywjTJ9CsGeiqNkfG/dN+TmOc8REPgIXlv4ZRZlldC0wS6
+	rE/CRgzBX7KHWOruYZEJK5mauAdXUdGxZdDSLAV493SW2sm2OLfReFFz3Q0J1TyH9bKg9+s63OG
+	ArfhD56/3QiL32LB3bMUXTQ6jTBbCbR91wxu6L/pK40gSvf56Mu5vnNUd/AJ25G1MSSANK7cSzB
+	ym6ZPQohSEXH3hrTTWJeiyvzj/nXqotiZ4ShgeqebHtCQ4ipS
+X-Received: by 2002:a05:7022:299:20b0:1b5:877b:4894 with SMTP id a92af1059eb24-1b5877b4ae8mr17254309c88.14.1796032261761;
+        Mon, 30 Nov 2026 01:51:01 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566fdce48sm105065560eec.14.2026.11.30.01.49.59
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm93595422c88.5.2026.11.30.01.51.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:49:59 -0800 (PST)
+        Mon, 30 Nov 2026 01:51:01 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
-To: netdev-bot+sashiko@kernel.org
-Cc: ap420073@gmail.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+To: Taehee Yoo <ap420073@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	horms@kernel.org
-Subject: Re: [PATCH net-next v4 3/3] amt: make the per-tunnel group and source limits configurable
-Date: Mon, 30 Nov 2026 09:49:57 +0000
-Message-ID: <20261130094957.1296951-1-omar@blockcast.net>
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH net-next v5 0/3] amt: configurable per-tunnel limits, with bounded report work
+Date: Mon, 30 Nov 2026 09:50:56 +0000
+Message-ID: <20261130095059.1301582-1-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179590132215.3135.4331794816051168597@kernel.org>
-References: <20261124210501.70394-4-omar@blockcast.net> <179590132215.3135.4331794816051168597@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,46 +102,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 21:28:42 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Do the defaults still keep the previous bound here? recs comes from
-> the relay amt device's own MTU.
+A relay caps one gateway tunnel at 32 group and 128 source records, both
+compile-time constants. v2 made them configurable [1]. Sashiko and Paolo
+pointed out that at the new ceilings a single Membership Update can
+livelock the host: records are applied under tunnel->lock in softirq,
+and only the packet length bounds them [2].
 
-No. With the defaults the MTU term is the smaller one whenever the
-relay's amt MTU is 527 or less, as you compute (1792 * recs + 2816
-against 120,320), and below about 256 it is smaller than a full refresh
-of 32 groups. A gateway sizes its reports to its own MTU, so a relay
-whose MTU was lowered would truncate the same tail of every periodic
-refresh.
+This series keeps the processing in the RX path and bounds it instead:
 
-v5 assumes at least an Ethernet link for the second bound, 1500 / 8 =
-187 records, and it floors that at min(max_groups, 187) groups. At the
-defaults the bound is 120,320 for a relay MTU of 528 or more, and no
-lower than the 60,160 that refreshing 32 groups costs below that. The
-comment and the message say so.
+1/3 makes the A-B case of amt_lookup_act_srcs() linear. It used to
+    compare every source in the group with every source in the record.
+2/3 charges every group record for the passes it makes over its group
+    and stops applying records once a report exceeds twice the cost of
+    refreshing the tunnel's whole state. A record for a group the
+    tunnel has no room for does no walk of the group and is charged only
+    for the group lookup, so a host joined to more groups than
+    max_groups keeps its refreshes.
+3/3 is v2 with the group ceiling lowered from 1024 to 512. The hashes
+    keep their 256 buckets, so one tunnel at the ceilings holds about
+    2.75 MiB [estimated, from pahole sizes]. Since twice a full refresh
+    grows with the limits, it also caps the budget of 2/3 at what one
+    report as large as the device's MTU can cost: a host splits its
+    report to the MTU, so a report names at most mtu / 8 groups and
+    mtu / 4 sources.
 
-> Does amt_report_budget() then really cap one Update at "about 416,000
-> visits at the ceilings", as the commit message says?
+Changes in v5 (netdev's Sashiko review of v4 [4]):
+ - 3/3 (Medium): the MTU bound no longer drops below a legitimate
+   refresh when the relay's own MTU is low. It assumes at least an
+   Ethernet link and covers at least min(max_groups, 187) groups. At the
+   defaults the bound stays 120,320 unless the relay's MTU is below
+   528, and is then no lower than the 60,160 that refreshing 32 groups
+   costs; v4's message said the defaults always kept it.
+ - 3/3 (Medium): a lookup that misses walks the whole chain of its
+   bucket, which holds max_sources / hash_buckets entries on average,
+   and was charged as one visit. It is now charged for that many, one
+   at the defaults and 16 at 4096 sources, and the lookups the MTU bound
+   may charge are capped at the sources a report of that size can name.
+   The bound at the ceilings on a 1500-byte link is 440,448, up from
+   v4's 416,256, which left the chain length out.
+ - 2/3: a record for a group the tunnel has no room for is charged for
+   its group lookup, at most max_groups chain entries; v4 charged it
+   nothing, so one report of such records naming one group could repeat
+   that lookup thousands of times uncharged. The message says the
+   Update is reachable from the network, and the AMT_REC_LOOKUPS
+   comment lists amt_add_srcs() as the seventh lookup.
+ - The largest legitimate report at the ceilings on that link costs
+   about 357,000, not the 348,000 of v4's cover letter.
+ - I did not add Fixes: tags: 2/3 and 3/3 are net-next material here,
+   and 1/3 only changes the A-B walk's complexity.
 
-No, for the reason you give: a lookup that misses walks its bucket's
-whole chain, about 16 entries at 4096 sources in 256 buckets, and it
-was charged as one visit. v5 charges each lookup ceil(max_sources /
-hash_buckets) visits, one at the defaults, so the default bound stays
-120,320, and 16 at the ceilings. The lookups the MTU bound may charge
-are capped at the sources one report can name, mtu / 4.
+The work one Membership Update may cause, in bucket, source and
+chain-entry visits [estimated, from the code], at 32 groups / 128
+sources and at the ceilings of 512 groups / 4096 sources:
 
-Your example, one BLOCK record of about 16,000 absent sources against a
-full group, is then charged 7 * (256 + 4096 + 16000) + 8 * 16 * 16000 =
-2,190,464 against a budget of 440,448 at a relay MTU of 1500, and is
-truncated at once. The bound at the ceilings is about 3.0 million for
-the first term and about 440,000 for the MTU term, 3.7 times the
-default and above the roughly 357,000 that the largest legitimate
-report costs. The 416,256 in v4 left the chain length out. This is
-arithmetic on the code, and the UML timings in the cover are re-measured
-for v5.
+                          defaults    ceilings
+  v3                       120,320   3,850,240
+  v4                       120,320     416,256 (1500-byte stream link)
+  this version             120,320     440,448 (1500-byte stream link)
 
-I will send v5.
+Measured cost of one Membership Update under tunnel->lock, in a UML
+guest (KASAN off, so slower than native; compare the columns only), with
+the relay at the ceilings. v3 and this version were built from the same
+base and booted alternately on one machine, five rounds each
+[measured]. The measurement harness now fills the attack's group the way
+a host does, in records that each fit the link's MTU; v4's harness sent
+one 16 KB record at MTU 1500, which this version refuses:
 
-pw-bot: cr
+  one Update, relay at the ceilings           v3, ms        v5, ms
+  attack, stream MTU 1500 (64 KiB of empty
+  records naming one 4,096-source group)      14.4 - 17.6   2.4 - 3.2
+    records applied before the budget stops   119           14
+  the same attack, stream MTU 65535           14.4 - 17.7   15.5 - 18.7
+    records applied                           119           98
+  refresh of 512 groups x 8 sources in
+  1,400-byte reports, slowest report          0.19 - 0.28   0.14 - 0.23
+  the same refresh in one 64 KiB report       1.9 - 3.9     1.4
 
--- 
-Omar
+The runner was slower than the one v4 was measured on, so compare the
+columns, not v4's figures. At a relay MTU of 65535 this version does not
+bound the attack below v3's: the first bound, twice a refresh, now
+counts lookups by chain length, so it is about 1.5 times v4's 2.0
+million there.
+
+Without 2/3 (v2), the attack report held tunnel->lock for about two
+seconds (measured for v3's cover letter, on another machine).
+
+Deferring report processing to a per-tunnel work item would also take
+the work out of softirq. I have not done that here: with the work
+bounded, the deferral would add a queue and its own limits without
+changing the worst case much. Happy to do it if you prefer.
+
+This depends on the net series "amt: relay tunnel lifetime, validation
+and request-path hardening" [3], which is in net-next; this is based on
+ccb81d5e317b, which carries it.
+
+Testing: tools/testing/selftests/net/amt.sh, unmodified, on net-next
+24630ff92eff with this series applied, x86_64 under virtme-ng/KVM (4
+vCPUs, 4 GiB) with generic KASAN (inline), PROVE_LOCKING, PROVE_RCU and
+AMT=y: all six tests pass, amt.sh exits 0, and no KASAN, lockdep or
+WARNING report appeared during the run. amt.sh does not reach the new
+limits, so this covers the normal paths only; the budget is covered by
+the measurements above. Each patch builds with W=1 C=1, with IPv6=y and
+IPv6=n, with no warnings in amt. The struct layouts are unchanged from
+v4: pahole gave 200 bytes for amt_group_node and 168 for
+amt_tunnel_list, so with 256 bucket heads both stay within 4 KiB.
+
+[1] https://lore.kernel.org/netdev/20261015231825.2852054-1-omar@blockcast.net/
+[2] https://lore.kernel.org/netdev/361bbccf-6ce7-4b1f-bd55-4d8270423320@redhat.com/
+[3] https://lore.kernel.org/netdev/20261110210538.217936-1-omar@blockcast.net/
+[4] https://lore.kernel.org/netdev/20261124210501.70394-1-omar@blockcast.net/
+
+Omar Ramadan (3):
+  amt: make the A-B source walk linear
+  amt: bound the source-state work of one Membership Update
+  amt: make the per-tunnel group and source limits configurable
+
+ drivers/net/amt.c        | 161 +++++++++++++++++++++++++++++++++------
+ include/net/amt.h        |  21 +++++
+ include/uapi/linux/amt.h |   8 ++
+ 3 files changed, 167 insertions(+), 23 deletions(-)
+
+
+base-commit: ccb81d5e317b0ae2cc66ca1c628c0ca907928f94
