@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010637;
-	b=Qf54dGREdjYjHJP0aj8Zz/XWfXsnKi4O0p4y2mbDpxmH8hoQEONrKLYJBAcuNNZLMXHf
-	 PWH+AoO2cHIClwRV7+1VW2f2ykLUFCzmBBTu5fluFHaNMAMSgdSDGjuWpJOMYpvKzINCx
-	 szdA9URwiCsjyyuV8YcGjkvltJ8Hj/mQzCFn25oErZ9K53qcVMFKHbTdba4Vx+bIJD1m4
-	 ZNPeBq9UHiitMiPfxmzHHQ34DQql3FBDjlxp1xnf7G39HF0LnEVvR3KJB7kLZUugA3ipL
-	 NMRfsUOSyAf7Pvi8JzYLJHsU8WhSWs05coGLaULUaoqgs4dhOYp/ugwOEzJyQSgdd7Q==
+	t=1796010643;
+	b=cFLdlUhCQwT4kq1rYqYBWNAIC7DDlDx3xIoA+3XpvgnGLbwuP2Voo02GSr9ezgXAhmMJ
+	 nT/cEcEiIRO4Kd22KGb4kMRYxSn/Czn15mKj7jGaJT8vx2yNM2I2jQTL3rHMTLOSDPmfi
+	 ftvLKPDP2ifox5uvt+TQ+SRl9XUObhMSzghfHjhXtoAOBgSDk25prW9xZyuQvqI2XBgbX
+	 iem2cfBdkv4w7n/8yJaks3nmgW2XxxoxfuFfgq4JJriYL919mP0ozYm+AkwCStjklnXfy
+	 x2QBO+J9HnM975TYb7DESCLZaXF/F73zhdPe2lVFH4r7R7K7MN/Fnwcp6BxuFidM1Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010643;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=TJjGoYL53WXYnaqdFJleVmhUmInwUKQLdDF+a+yzXAI=;
-	b=uTZUXumnuKzI2C1FogVNvon1VALXP3ufpCTRglpFflB9kTjDBvXkwnZIgSGdxq+ZM4sD
-	 CsdXmDPJBxM5D93rlTWXK1Ldh3H3G3r8kE7uvXyofZ4njB4x4r71Kuj6V54PGlHBTq5Nl
-	 PM75Ulz9M3ejGfek4sxHOKwWxvfCBde6JhDHLt2l9DmC0e37xftrp0NSNp+3tAHTLilzT
-	 l5CRfzOaVJmwBe/M6vGODag19bQvuLUDrUK+5ZbYQ0BevxJmpzK24SomJEw0y0BXGAUyF
-	 R5sFF5sIpT+x4GCOC3lgo/hbgKkJM6n/Wlmon8brlGnDxIxPZJRFH2bjYFyh019YpxA==
+	bh=FNxQvXD3apDy0H67jjO8tSQn32IqEp610rgNL+kG8sQ=;
+	b=uH+vqM7tBAFxi+ClT+k6voihStj5PgcMQOJL+I4Lvv0gXqhZBCKUPdq2caaSofkwRql8
+	 ITLVqWBRAxFY2Zcm8Jmfauo7SPQ62P67zo8A2u+XHRw41pjvwRJH1I8HdcaL/FOv13IWM
+	 TBdZ+22Uu++pUwMI5V7R81FpDchMOZ1pZmaG+uR+rc2g1GCcNxfgwmcBXQXcZ+yXVNs1w
+	 Y0tzgWAD36tYDFgJ2dRvIZh6fhF/6ndcYJZHKh62gz0g9FQ4jYaDZbaeoEufvK0ZCSRv1
+	 4THrL5bJ2aD/TQj/1b3WSqv1AwV6MHlZjY42Mix6bCNCP1uvp4iCDyqdSel3/HAQzNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPMXI57P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U2/3yKbS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2900C606A681;
-	Mon, 30 Nov 2026 03:50:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB1B606A6AC
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPMXI57P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97B41F00927;
-	Mon, 30 Nov 2026 03:50:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U2/3yKbS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAF061F0089A;
+	Mon, 30 Nov 2026 03:50:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010636;
-	bh=TJjGoYL53WXYnaqdFJleVmhUmInwUKQLdDF+a+yzXAI=;
+	s=k20260515; t=1796010642;
+	bh=FNxQvXD3apDy0H67jjO8tSQn32IqEp610rgNL+kG8sQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=iPMXI57Ptg8KkSaPYZcv0/A4LXvSSb4HsfAUG7BfAj86dfZFAYhJkZBe86PlnWRUf
-	 Nf75XPk/5rSsFuJpLUm3v85b7BTdKlvB99oLXnSyFjiBaSWii4GDtX0/OvM9UDeZio
-	 B/zOKzzzFfGxZkktyxyh1/gAizXxPeDfzq1l2Sb5XNdLDS778sK+OX7PyR0tRpDBul
-	 t4DXxDJHuT6J4maVraLF1gUwupj2T+rWvtQnlmskSZwDLR+3k7U7P9Lf9xdjGrR65Q
-	 SzjM6WG+t3VkvDn+NKSJsg8FMmVf41FpgOT/0qcmCa+QL0VTeuMp8PEkHMvL3CWnTG
-	 mV1dIYwzH2/rw==
+	b=U2/3yKbSxAG5/bPmot9CFK6IoiVCY4qM59h7UQnC4RoTvO0KNrow7CNgnpjg30Bne
+	 vI0dQTrbcglpeip0KQ1rYsI4IF+xkbjOIWosEILjSS1tHjhUIf17xtlqWZAQmqwC6l
+	 QoEXPPNOjOMMfTNK1rhLq3dvGdqGC3QLac4Dbjl3kHnOKRchwVkzkaq+cbHEDzcf++
+	 Xwj/0D8NMR044uiTD7TMbbg+yFbdtPRJ6H3Hkk1I7e39MAykKwqj/D4D1tj0IdwivV
+	 qRIdd6poVqApt+P1sJ3+gD2riz6F1t7McjCaLCr8azx42+JJmZfAxfV9iPK1A+QTdb
+	 oRou2ncaesbGg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE906392EA7F;
-	Mon, 30 Nov 2026 03:50:36 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE819392EA7F;
+	Mon, 30 Nov 2026 03:50:42 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 0/2] selftests: drv-net: uso: test small MSS
+Subject: Re: [PATCH net-next] eth: mpnic: use netmem_get_pp() instead of
+ page->pp
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179601063524.3033121.17047583049980287891.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:35 +0000
-References: <20261125013838.3823834-1-joe@dama.to>
-In-Reply-To: <20261125013838.3823834-1-joe@dama.to>
-To: Joe Damato <joe@dama.to>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- narcisav.kernel@gmail.com, edumazet@kernel.org,
- linux-kselftest@vger.kernel.org, shuah@kernel.org
+ <179601064124.3033121.8419150065276285803.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 03:50:41 +0000
+References: <20261123192126.4012643-1-nilayvaish@google.com>
+In-Reply-To: <20261123192126.4012643-1-nilayvaish@google.com>
+To: Nilay Vaish <nilayvaish@google.com>
+Cc: alexanderduyck@fb.com, kuba@kernel.org, kernel-team@meta.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, netdev@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 17:38:34 -0800 you wrote:
-> Greetings:
+On Mon, 23 Nov 2026 11:21:26 -0800 you wrote:
+> mpnic reads the page_pool of a page straight from struct page when it
+> returns Rx pages. The page_pool fields of struct page are being moved
+> behind struct netmem_desc, and netmem_get_pp() is the accessor for them.
 > 
-> Jakub, Narcisa, and Sashiko previously discussed [1] how small MSS might
-> produce unsegmented skbs on bnxt; Jakub suggested that USO might trigger
-> this condition.
-> 
-> This series extends uso.py to test small MSS sizes. I ran the updated
-> uso.py on a bnxt thor1 device (with SW USO) and the test passed, as
-> expected.
+> Look the pool up through netmem_get_pp() and hand the same netmem
+> reference to the netmem variants of the put helpers, so that each page
+> is converted once. The XDP frags are taken as netmem directly with
+> skb_frag_netmem().
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,1/2] selftests: drv-net: uso: check datagram sizes at the receiver
-    https://git.kernel.org/netdev/net-next/c/ef73e5361947
-  - [net-next,2/2] selftests: drv-net: uso: add small MSS variants
-    https://git.kernel.org/netdev/net-next/c/701d53d72f9a
+  - [net-next] eth: mpnic: use netmem_get_pp() instead of page->pp
+    https://git.kernel.org/netdev/net-next/c/c1425c84e6af
 
 You are awesome, thank you!
 -- 
