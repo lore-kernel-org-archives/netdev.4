@@ -1,99 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796071630;
-	b=EUTaDWSB+FYCInJJnn6HRqic93Dvyad7Iut3fSOskjnU3WbIFmt+y5/LCq/RriS9YOR5
-	 Y13dQ1tN9o6Wt6Di6AzSoIm+TE1/tsX76f+Evd0076kpuMj/+qkUOBSK4nW9/9T+fZ/nx
-	 kHVRC6eKoFA6TH3uqZjnJ/dBrAEvUayNf6MT9OALsX1PjtSCh0AsFerGMKBsqyMNfzk7L
-	 X915LC5ln+/V2z9zWPCYssn8fFF6/qVKudG68Nf8qbFksETzgf0RJx5S375qqzoNIPSIZ
-	 fUzrY40VxKHiUQkv4+tn6cqoCrL9AMVomTUHGgMjhT2owwJpOOxvpiWM0vlsZFJh29Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071630;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796072594;
+	b=hrX0FQi7DZTotaM4Ub7KMBP5ejXPsw/+WjyiBlj5+qG7zyA8qNB8FxnpTVKhRfJMZZiW
+	 o+xu8QQLRwHyMcymzmR5cVQvHZLzd5PsyDrJZeNdyzyt9+cvUGIeIZ7af6BvdIWgwjE6A
+	 MP3NOWM+aZ2qUGLPi0oENq4G4tD8qXuSpkyhryI1ZaU1ILaprodrXqrhw8XIUDp6VGn7c
+	 FGlrPFndb5KKZ2U283IAic7eyIEUM/4mv0nKnSTTRY4/k2VhP5xFrSC2sQ/8uAzCfC38Y
+	 gFKOOoCU/KQzUTmaLsXxh/ASaiFDN/EHAPgNlLo/d9HTcV2N2rCmmfNhe7BIufuaQkA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072594;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4MYT+UTQoAdjAEiY7OTyyS+NSv/+5hGgLtGpGz+azus=;
-	b=3glVtXPlxXC0TR1PSIZMgprjWe62/NurR2VPZ3hmnnYJqzz5gYwbBSL6gQZcUV8ynxWd
-	 IBREACybid4Az39r7duSrBp+hGAQEcWlSe+NG6fi7LvRVSMKLHuBzHz7H9inlzrAQ9N5N
-	 iMjRoa2i3hIoDhYgAhn9LzNKhP4KGsdU3ZYBfszZ3GgFMlpZ/uLJcCLSavB3H4rw8vltC
-	 353wBdryB6B2t1bqxgp4dTLdK6O0kmYbVDcjxT7HntAmy6Q8DyZXgaizuEX8VRqJ3XF5F
-	 fdhVamKHd+yZL/9CwDdj8MwK1OdXGGMNdOjzIdZDv0ji+GZhlFqMuDwGLm9fDjQMcmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nccV8tjt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GU3m9AVguxT5hUiMwb7VNkpkH0DBd0rKeo1ZtiOsyyE=;
+	b=OlBQg5jdeWBGVjNoSJCQNm836Tf80uCOIq9Pz+W1Wg6hMXgtjgLatL0bUTDuPSMxy2Ki
+	 n+cTUDJdpiFrnuAjEU3CRfwY5Cx25I+Ex3cka90oQN/NSIZGxKaLgVxpMTtXyNQDIMndj
+	 jwQ1Pp/OWAHKtNyNduv81n0XxuPqTii8OLAeZShUVm+S+idGpTrfc7utgl+GZFZAHhjTW
+	 hfp1d+F2tKKSV/i2s7MobCekcOKoUG9STWf5KD+OcGee1KmS587YexdOR1NNNqoWSJxUa
+	 rzrXw3cOqZpeG5XyBa/5qggrhlvKngA99MPsN5yQo8XwiwJmZHSPw5pcJRtAQSJtBlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WXwx7OvU;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 245CA606A338
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 20:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 245CA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE98606A31A
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 21:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BE98606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nccV8tjt
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b5c3288e6cso4324905b3a.3
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:47:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796071629; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kn1FlL0oVagrx2+C2LNFqUufE1+CORHBWSP08pz8vSCcB382Afi9Zy6nJv34V3xzDT
-         bVcdxS+IIN1YqpeE2JlLRi/ubkPgZ6tq/kqDU8x1DeyON0QoBqkwnuQBblXytzuulpFG
-         aLFpTImg3897U3uwFQiWO004Yg6Qg8w6jJOtzdX5VHIOlr8A1eS+6qEUC1uLIMqdOfVn
-         xWj/GQCeCxQjfeAyMBQk3BOzdhKGx7IO/5MIq+8Ai3vI6rckVyF+OvcMptUzZqCCTSdr
-         jCqJNl+RILuVhk4sDO3IJRbXDQQ1Z8q1CE3V6p+LPbwM5CogMV0MG86A4cDc6IIHHl0S
-         S63Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4MYT+UTQoAdjAEiY7OTyyS+NSv/+5hGgLtGpGz+azus=;
-        fh=/agaPOIJ3CwIJHRDISD0mjdcooMIe8GVeXtU7pVME1o=;
-        b=pQzA8F1BZIU2a0t3VZndHQsEyaTAh8MdARo89isJ/qDP4Pr3QFYI4phusZsWJipnb1
-         bFV1biwRfKOAa22v9A0t7p4Eo090/4zxZBtosZevReNeZ5SF1ck6MSDZO0m8UCQFIwZl
-         yyv5W9HoF39EB5pdDH2k2CwJ7BS31eQLmPN8giXu2ejBMTHg245g22xvKKXyAIhUmteF
-         IUWMqfPEGyjgnKkfeZyK4cfkiXzra7kuVIS0Efhi6bG4S0tU0qh4KUlpOlvYeOgftOwK
-         rQcSt1Mw8WNC88K4/l/aUWhc6b3UdhaD/LMckesMNRo8vH6K1Dw/qaNBprBweUwlkbYH
-         wHUg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WXwx7OvU
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04f61282dso51723875ad.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:03:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1796071629; x=1796676429; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4MYT+UTQoAdjAEiY7OTyyS+NSv/+5hGgLtGpGz+azus=;
-        b=nccV8tjtGmt+p7+8cEy1SnoFYp+kQdq1AoPivACIPYchM5Y/nrcE5rMpsODivQSxed
-         Kv/UJBL1TOGVQ65cVOnduT4vpnTHOl0v46dEep6Pi9NldcSL0xuStXT3nBQexAuxdyPr
-         /l1+P2fWv5P82Bx10asYOXOC8mEX/sR3Q5P3fbPxYwLWgzWZi/28rV4eqp6hd7ZEbGtN
-         wbmUvmnGoa7Yad+fFqI/OhQTlFO6HR7xGsbz7a2cbQOZyuxh96HeGrfvhh/QjLDTnTsA
-         t+mA1+l4EHN91wnDfvlDQT7AtG8RQn7hRfkWzizqzqzrjhTaKXlz5KEQDN0eoH355M4t
-         MHEw==
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796072593; x=1796677393; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GU3m9AVguxT5hUiMwb7VNkpkH0DBd0rKeo1ZtiOsyyE=;
+        b=WXwx7OvUxaiMIijX5DJXd7CL9wLtDUv9ZgLMFqeK/PArz/Wr1K5oUk3FaFpTdYBxZd
+         CHfdwM3Acn154rvBJC33mU1HaOljs9V/eFsx4LE5s+FcpQ8e/RWLCDwzSGJ4LyTnlDMZ
+         1kbZvwzaUdAvJIqgBpmVl+YmEghjjR/WcUSCfxB/eUWqbB8tjZaBx9TbQsZAfozI7yAZ
+         GGBZKvrbCuJI8aT+PVg067TwOQIcLggGZPM64lXMU5Rqwt5V6XkVwDEc2p6weBQ+wCbU
+         tRcoaq+yjy3/81fVrhmHtmBf8DFX1N1LgX9nIm1ozMJSyA4P0ekpKCvaxqcqsSaYzmn5
+         2xwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796071629; x=1796676429;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4MYT+UTQoAdjAEiY7OTyyS+NSv/+5hGgLtGpGz+azus=;
-        b=sxkK0b48fNrDTzkHKFflxBU39RoKydOQiXdKMaPks2rnb/YaJyR6ry7GIpsP+ikwBJ
-         fy7aatL8dXSu10jTweKMjuCH00WK7R2bYcZgyVIVzVt08+/9EzKfswIO6ZSAx6Be2UBx
-         E3BpOdSluNElylz9xJNo8BDXG3kurZE1NqDoRZvwZNzPVoSAesba5ps/HbRbLP6vKK7n
-         k7/JSVHgcKOjHFUav01x+2zr0exEKkg2/dxlC7qwOkGT04Rrf1dyyq7hV3t+0pAJ/afu
-         FWz3ZE4uhs8WQ3XKykXxT2AS8Jvt2r9g4TSKFlv52EyNiePgEY55xppijooT84WimCMv
-         DkIg==
-X-Gm-Message-State: APuU4Z8rEs8PsyjbaToyT5HtyZYqXz6PA5SqSVpku3akMd469k4fbBHf
-	cBWP4yqP5LtRmMgQnOxqZjWXU2yxS0g4cTcJ+phjs60SE1qJlPMQyPZtYdjBoq+TP5hQhu+Mjqk
-	8mjjJyRwn31AMQwdIiozAsSI7F1oF6AkLKxQk8NFg
-X-Gm-Gg: AZFdTZfET/MOqKTFxzIwsGMwtT/To+/kI/LdThgh8riv06EDKVbKE57Nxz3Oi6T/1rW
-	xKl7eB2VEXZLJMGN+SlJSVzOTHze4HQXpozZiMbYAWKiW8qb1FbV4xzUIKtyfRCEFblv8LehNFJ
-	pN1a/tFRXhh52nUHXSFSBqceMrog5B09U13yrnvlr7iLUs2lqSQMAiv0xIPvjdeHcyuPas1OyeD
-	eeZOi4r6cgnEqH8ukTtzoVKQsZXWmdVRnuyrLrViygtqqbPEBs7z7URc6SAMokiAKRhQWDtPmlk
-	WguFFWQY9sQ9EMaZaEOorAcmMJ4AqXRlR6WwkVvvQZJizQuL+krVGg+tGrITdDjYq2E1s/2XFtO
-	4Kujs1jysdqj/hGoKgz89742Nk8PJIw058xHY0GJMclkbOI2sFLvttg+uH4S5jrWGQnqE
-X-Received: by 2002:a05:6a21:48f:b0:3fd:16e3:5868 with SMTP id
- adf61e73a8af0-4014db57f2emr35867948637.31.1796071629263; Mon, 30 Nov 2026
- 12:47:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796072593; x=1796677393;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GU3m9AVguxT5hUiMwb7VNkpkH0DBd0rKeo1ZtiOsyyE=;
+        b=1ULOfytDBjcpK8SX7hhVGsaiHGAeEmDywEDLJ6Cn1f8OaSHvwFRj1Y92ZEym5l3oVs
+         10EQ+hVjhfXdBX0CdBAaSsgr+wsabBWYPRQWmn5kxcX6KPkpN0GCZxv6k3NPV0LPsD4h
+         y0IthWrE0eiftP2DaFRsY6vbSD78txDliAURlWoznRGTghaWLkB9XFMBQTWxlut11MCh
+         L2gsDhm9OR5b6IqiHRlVY//DNlZyfAfZSNfn+x4IrKv3W7v3qk1zpBIUfyXIg3BkUhE/
+         wp7PGSHgmdOZuVA8NsnrTSnOBdF3xkRJd0CQknkfn1naRtoC4pFjpitqS2RNRsw7SOeA
+         0ZPw==
+X-Forwarded-Encrypted: i=1; AL+hErH1S4CBjSCFqX5N0WfZkSM0k+gJFg2FHaqeuFI178Y9U5rLFIpAn+3p3MbtlOqcdPA0XbTWHQs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8svGsDPA18doEs6vXHxnUC7y3xklMUjljMSDxgp0ymxZlm9J+O
+	FJ/YjNHEcWsGqZ3Gruwuz/vkHyiG31unYXBx7Wv9Wt63eK2rlvkLDCaUukkAxxh3gx0=
+X-Gm-Gg: AZFdTZeYEbsfvRRjBM7oOj713P9fZp3z4+ku5qC+D+M6jpaFP4HtVsKYWZuPNqT8S6q
+	55Nyn8cgyiY98qUwVUBvyMRuLscV/5+BBvRT/XLJ1zUFTM6DXMUj+tzeKj79n44pqj3AxSIIeYj
+	s3xe68p8TLkLuIvSXDBXS0VoXvL24mQmyjOTJEiGH/bBCR4BaRcCyCQLV3xOx+RqJ8r/supz38X
+	Lrw98ci3QlsPeTTWVyxx90PPcCantuMic3gmozr3218Dm4NVNCDRcf7IExCZttyU5fmi+5pZpgk
+	q/5BqRvxnuGQqi1lY+gectIS4EjCbn1/27aPJuhtaQrRRipmPrTxZfO44ReA8+2kMgDkYB9UYxk
+	lExXVsMdP8AmOREnF68k05LWeTFhb2my8LutDTK/HXqJTQPWNv1zUDV4J27z6V+mhNuWy1LBDut
+	hUSbo7QQtJI3oFhoERUcl/Y3IOZS8IlEd+JeANjlCSyE79CCqdIFvuYgmnnjltUZP96nJU7kI0K
+	Loi+cbnGa5n8dx7nhBBFpfInCA6B044gXy+DJsxLmqoEcjK6erDoc4X64ELzd1Xeq79ZogOdO40
+	OGISSjk2eVrcUAnOux7Y+USRTQV04P+lGEzcHP5CBw==
+X-Received: by 2002:a17:903:22c8:b0:2e2:dd98:59e8 with SMTP id d9443c01a7336-2f03ef59ce4mr343398005ad.3.1796072592564;
+        Mon, 30 Nov 2026 13:03:12 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:3::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84027sm170541655ad.7.2026.11.30.13.03.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 13:03:11 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:03:11 -0800
+From: Joe Damato <joe@dama.to>
+To: michael.chan@broadcom.com
+Cc: Narcisa Vasile <narcisav.kernel@gmail.com>,
+	netdev-bot+sashiko@kernel.org, kuba@kernel.org,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] eth: bnxt: report TX HW GSO queue stats
+Message-ID: <aw3kj/qRbgjuNIRA@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>, michael.chan@broadcom.com,
+	Narcisa Vasile <narcisav.kernel@gmail.com>,
+	netdev-bot+sashiko@kernel.org, kuba@kernel.org,
+	pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261116204313.23023-1-narcisav.kernel@gmail.com>
+ <179499144094.3136.198428718668517773@kernel.org>
+ <av/RAwaDfiQnPmbF@gmail.com>
+ <20261120154835.0f56c410@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,97 +108,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130204412.632027-1-xmei5@asu.edu>
-In-Reply-To: <20261130204412.632027-1-xmei5@asu.edu>
-From: Xiang Mei <xmei5@asu.edu>
-Date: Mon, 30 Nov 2026 13:46:58 -0700
-X-Gm-Features: Aa3M54q3MFF_I-8zdmIivhYohXxNuVcDE_Tox4eTQLUR-ipeLvjyeDqQB9xgumw
-Message-ID: <CAPpSM+RR2CobHuRXuXhE4ozF780jB45RTU2bXoE2jeiCmeEucA@mail.gmail.com>
-Subject: Re: [PATCH net v2] vrf: pull the full IPv4 header on xmit
-To: David Ahern <dsahern@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, nicolas.dichtel@6wind.com
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, co+bfd69dd4e073f1e9@bugs.sh
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120154835.0f56c410@kernel.org>
 
-CC: Nicolas
+On Fri, Nov 20, 2026 at 03:48:35PM -0800, Jakub Kicinski wrote:
+> On Thu, 19 Nov 2026 20:48:03 -0800 Narcisa Vasile wrote:
+> > > [Severity: Medium]
+> > > Can this over-count wire packets for GSO skbs that were sent through the
+> > > TX push path?
+> > > 
+> > > This block runs before the is_push early-out. It treats every completed
+> > > skb with skb_is_gso() && !is_sw_gso as segmented by the hardware.
+> > > However, the push path gate in bnxt_start_xmit() does not exclude GSO
+> > > skbs:
+> > > 
+> > > 	if (free_size == bp->tx_ring_size && length <= bp->tx_push_thresh &&
+> > > 	    skb_frags_readable(skb) && !lflags) {
+> > > 
+> > > The push BDs never set TX_BD_FLAGS_LSO or tx_bd_mss, so the NIC sends
+> > > the skb as a single frame.
+> > > 
+> > > Take an idle ring with tx_push_thresh at 164 and a GSO skb of 164 bytes
+> > > or less. Two examples are TCP with a peer-advertised MSS of 48 and 96
+> > > bytes of payload, or UDP_SEGMENT with gso_size=8 and 80 bytes of
+> > > payload. Either skb would be counted as 1 hw_gso_packet plus gso_segs
+> > > hw_gso_wire_packets, even though only one frame went on the wire.
+> > > 
+> > > tso.py reads these counters, so could this give misleading results
+> > > there? Fixing the push path issue described below would also fix this.
+> > 
+> > This couldn't give misleading results there, since no GSO skb in tso.py
+> > can be 164 bytes or less, so none can take the push path.
+> 
+> Fair, but UDP segmentation may sneak in there. I will check with Joe.
+> Either way, I agree that this is orthogonal.
 
-Thanks for your review at
-https://lore.kernel.org/netdev/32381389-f6ae-4a1e-b3ed-bcc445430a5a@6wind.c=
-om/
-V2 is attached to this thread with your suggestions.
+OK, so with the small mss USO tests that were just applied [1] I ran the test
+on both a thor1 with SW USO and a thor2 with HW USO and the test passed in
+both cases.
 
-Xiang
+It seems like the FW on both devices do not advertise TX push.
 
-On Mon, Nov 30, 2026 at 1:44=E2=80=AFPM Xiang Mei <xmei5@asu.edu> wrote:
->
-> A frame sent on a VRF device with AF_PACKET carries an IPv4 header
-> written by the user.  vrf_process_v4_outbound() makes sure the first 20
-> bytes are there, but never checks that the packet is as long as the
-> header says it is (ihl * 4).
->
-> With a transport-mode ESP SA, xfrm4_transport_output() strips ihl * 4
-> bytes from the front of the packet.  If the packet is shorter than that,
-> skb->len wraps around to ~4G and ESP walks off the end of the
-> scatterlist.  An unprivileged user can do this inside a user + net
-> namespace:
->
->   Oops: general protection fault, probably for non-canonical address ...
->   KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
->   RIP: 0010:scatterwalk_ffwd (crypto/scatterwalk.c:191)
->   Call Trace:
->    crypto_authenc_encrypt (crypto/authenc.c:201)
->    crypto_aead_encrypt (crypto/aead.c:91)
->    esp_output_tail (net/ipv4/esp4.c:600)
->    esp_output (net/ipv4/esp4.c:675)
->    xfrm_output_resume (net/xfrm/xfrm_output.c:562 net/xfrm/xfrm_output.c:=
-597)
->    xfrm_output (net/xfrm/xfrm_output.c:656 net/xfrm/xfrm_output.c:837)
->    __xfrm4_output (net/ipv4/xfrm4_output.c:28)
->    xfrm4_output (./include/linux/netfilter.h:314 net/ipv4/xfrm4_output.c:=
-33)
->    vrf_ip_local_out (./include/net/dst.h:471 drivers/net/vrf.c:485)
->    vrf_xmit (drivers/net/vrf.c:537 ... drivers/net/vrf.c:568)
->    dev_hard_start_xmit (net/core/dev.c:4084)
->    __dev_queue_xmit (net/core/dev.c:5101)
->    packet_xmit (net/packet/af_packet.c:274)
->    packet_sendmsg (net/packet/af_packet.c:3209)
->    __sock_sendmsg (net/socket.c:818)
->    __sys_sendto (net/socket.c:2283)
->    __x64_sys_sendto (net/socket.c:2286)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
->   Kernel panic - not syncing: Fatal exception in interrupt
->
-> Drop the frame if ihl < 5 or not all ihl * 4 header bytes are present,
-> the same checks ip_rcv_core() does for received packets.
->
-> Cc: stable@vger.kernel.org
-> Fixes: 193125dbd8eb ("net: Introduce VRF device driver")
-> Reported-by: co+bfd69dd4e073f1e9@bugs.sh
-> Signed-off-by: Xiang Mei <xmei5@asu.edu>
-> ---
->  drivers/net/vrf.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
-> index 79d433f49f80..d90b7e8fb158 100644
-> --- a/drivers/net/vrf.c
-> +++ b/drivers/net/vrf.c
-> @@ -499,6 +499,10 @@ static netdev_tx_t vrf_process_v4_outbound(struct sk=
-_buff *skb,
->         if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)))
->                 goto err;
->
-> +       if (ip_hdr(skb)->ihl < 5 ||
-> +           !pskb_may_pull(skb, ETH_HLEN + ip_hdr(skb)->ihl * 4))
-> +               goto err;
-> +
->         ip4h =3D ip_hdr(skb);
->
->         memset(&fl4, 0, sizeof(fl4));
-> --
-> 2.43.0
->
+@Michael, do any devices with recent FW support the push path? If so, I think
+HW USO might need a patch to avoid the issue mentioned above, maybe something
+like:
+
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -606,7 +606,7 @@ static netdev_tx_t bnxt_start_xmit(struc
+                lflags |= cpu_to_le32(TX_BD_FLAGS_NO_CRC);
+
+        if (free_size == bp->tx_ring_size && length <= bp->tx_push_thresh &&
+-           skb_frags_readable(skb) && !lflags) {
++           !skb_is_gso(skb) && skb_frags_readable(skb) && !lflags) {
+
+
+
+It looks to me that the SW USO path is unaffected, so this could only affect
+HW USO (I think).
+
+Are there any devices which support HW USO and also TX push? If not, then no
+reason to submit a patch for this.
+
+[1]: https://lore.kernel.org/netdev/20261125013838.3823834-1-joe@dama.to/
