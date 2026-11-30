@@ -1,102 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016488;
-	b=AK2R7zF3JWYxiOj5jHdQOTXD7lbRyztJL4cLQ9lib1R3IhWl2NvFEJDgDszL4D0PJIug
-	 ffewB0/rCryI0C92weI1Hlwxg8Rr29WBHBait0p5JEQ4uQ9Cj4w4eedsksacKkmtlcKG0
-	 ThW7MM9UiD5alVT9QWVkp6X80bQaQcMNllZUuPYai8MtLqzo9igY1LhNYCxVnV4UXqCWN
-	 oN7rzxe48AL508deRpxtfIURP0Bbrt0nIucP6dQgC6wQbqAATqmUFV/Cs8EsIlZ7XvzbB
-	 4Et8huUhSZ64rIvEMxxCDVxId6m0vH6okWhc1R26vY8AcSBGkeHDKAejUqwzLC/WiCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=D1GdOwsN8xTjIppwPV5c6f7yow6xqrQ2f7lvehhfMZk=;
-	b=VfkrhFkB4KdDgpReZOaYG7jWsZAGZ4Meg7AseZMeDLKE8+qtqNV6xxrynaphnnBax7Or
-	 w8xblY1fSWB40HNYpBKIKEuuAFlfZfAKxBJ+JgsS9p0q/Mo8DzSWugFaW5nGj3unrIbti
-	 lRjUb26zENnUDV+wUx/G9idFC/SWPC1qhCvjM+6Que6lGjknOti7dezryweaCR2QrcPrc
-	 VixzetBEvjNTbpYkExrESRQKJM1BrLpL+3VFhJKkWOVGhwgS9p0z0IhqJX0DHphCy8GJJ
-	 p8qB6jZm+i/PlabQ5fN2YuJT5vn5Z8e0FwsInWPMZ7vXJaCSWT2FI/ZIiCd3VOyVrng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qW/YNL32";
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796018052;
+	b=n/WO1r9wbRuCHaN/n5RMFO04YMst3VinhITT2HTM6LZiEMo1byMlOyzbgu2PsqBahBqN
+	 VHbPm9aY2V/6klBwrxwgZGAtM/JZ/93Z/MpJHmIk8wd67jG8i04sFgBxoK9cIQUHjXiAK
+	 Eu+bqJs5E4ohigpkor+Ja05WBlkFsg28N6hWB4RAG+PBs6O1OzQOOpfDPHk4D26ZLRLmA
+	 nOBe5f+IkslYP9ldCp/tP39/Ifn7rPYRg1rE4lzDodajwcWlOIgZFmVWgH6y3Z/63AwJc
+	 L+PnlPXPhskXlWUc0NjlkaTd4ib2rsOOZVOSUXKDn91XSFASttZBaz78xBErLGAwF+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018052;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=y0Y88GUow1cGPRL+l+wrKRTNRn0cnfIHtd7fzz6jEgk=;
+	b=YDEz7465deHvjv776BIhRFG8zmvYbX19tPQu6IYUdaFCcCDpytpyvQ1pyFyHwk2QAXNj
+	 ZgMnjteDIvgHzqkG5RjaOkbjO5O1FtLSW/QFVlwVnjT2jRsfDQjBv0IEq9RDhXWQUphkT
+	 xV07d6JcmxJbRTic0OUg6Bc9bVv+0Ya0iQhJezqvMH1Ek4LM22XuYqMvicJtR9LP9kxQ3
+	 0Gqb9KWkSqVHBr0q472BDpwjVvOreYbc5MhCmLrosz4N1zt3iQAcY9oxivO0ypqcX+FOp
+	 X9BRlpJ5e5VmpMQtA+sPSRmZ81MquNldGVtuLncFkW/pgxpj/xDP0cyP4d9tlo6pkrA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="BQe4X/9w";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7224606A327
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 05:28:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7224606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7221606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 05:54:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7221606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qW/YNL32
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so6502919a91.3
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 21:28:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796016487; x=1796621287; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=D1GdOwsN8xTjIppwPV5c6f7yow6xqrQ2f7lvehhfMZk=;
-        b=qW/YNL32FYG2CLTGIkDf9+8fDgmZkjA5//1lfpmhsLKuWP+BQ7ccEy7g2icW3/u7Bs
-         HB3axj/8F8F+Nmmcv1X8gOu4Hb1PHvlgS1CK9baAmQnIhg+VECHeY1duX4Ys+6QwSTdS
-         jMAl0SdfK9dPw7aTGusQtoBkIhy//qEwvOnWfDjnHSvL6ikDKkPlpIGWQLw54u6gV4kf
-         SKtxHprkcY66ovyE9C1VaTN5IvlFHCIQl1S1cLfU3VJcqCWE6QMXsvys336o3nQYvNaB
-         AD5Z50GezjxV2WpK0k9bhibPvLm8Fe8LVz1D0+Symd6fbiKW3p9MLCsV1P6Seu0SbuVm
-         iPPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796016487; x=1796621287;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D1GdOwsN8xTjIppwPV5c6f7yow6xqrQ2f7lvehhfMZk=;
-        b=z/URvwM6DZvQEAgMtpREcYQRu4A0hJw3SqsTZF5/VA5xJ27JnQekOtl8eE237EIAcW
-         m2jg5TzWOpoJCq2UkT503cgvIpMRf+jDklACHOeAppQq8nQ2dh0voLRSFrrcVXrxSHvg
-         v09Cv4aqVmDwHky22YQv8HUJ65ITzrnQ2Ex+ZBtWMKVw6+SyfxhaQhJKj9sVWuy4H+58
-         OHi6+/Qh2otMd79GKemMeCDt5M0bWYc+0b8nSDDhJw+VYNLzvgSVrDXh5j9BRp/WUwAf
-         3xlrylLuN15DiRpx9+NGCBn0v1sgccut4o33hXkMsoRCegISxGGLSHQ+J0ySTF9Kz591
-         +uqA==
-X-Forwarded-Encrypted: i=1; AL+hErE4MkMty327qzNZ0S25xlcLAiRng7u2rJelyHEMKYcCiaNSBus+RCqA4f+ya1g58HzxvNLMv5w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+M+RHOQXwD8Wipe7WtrM1ef3F9ZonVBvrgRac7p61xGWbSCJ9r
-	Xbk3716GfEpxeJD6EaeiCbnI6YXOdcjsX5X1UnzjCtkCs6D/UELjKXom
-X-Gm-Gg: AZFdTZecl1ffyaRDEb460Rnxukj+rDOxuFq+8f5UkYOl6D3WqAUVaV24JEa85dgqIKs
-	WuDqHEG35mL5rm0jCePM35X0g5v8k8H2dkk8M+f7j2NRMQqSUX41sQX3H/nM+o/6MXhuT2nzSTe
-	V5m4ft/wxYylZj5zZ7F0INqbtz9Lg9m0rwwm+9sYXxajzcMMSawLYr3ZrbMHGkptQNtzi0r9fsH
-	FGETpjkkdci59yfBuLArr1AMRa8SZPOPynpImApJucRaGDHCAfZ7gKo1DdT0Se+iDDR6h3Xfxqv
-	OG4hbOpOPLTDmL9Y9RcLKWAHbGwt5HgQ7Zftf7VZvyZBX0rRaVlI0N0UcwSyzmWWNrRbO+MwwaH
-	izwOaxT6AQdE7zcSU/qp2TKmuZIl+MnnwWFKeBoVzpqotuqE4pnzt0TjFsZJXX260AWrTQH49W4
-	Qp7I8xHK93N899aK3aS9xn96tWyVmDmcowrDL4/SEAV9wqFfJnWLZiVE1PQZwgUSjMtsaEXhw92
-	q626TI0SlozNsV2VTc3gHXKYLdBwZGgaQdyUSbYvfOgFYzID35ci6zEKXDZjC4GbFxMlvh9EX3K
-	tUdmYD41yZcQsn6GsoXYKSu/IC81F6y6GrAFi6705VDB4DDKRo3dp4QtEkNTnzNSMVfrqnWjLnZ
-	I05iZfy5UGDJSWMc1aQNodoAFYajrrWtsFlw=
-X-Received: by 2002:a17:90b:4e83:b0:3b3:ff70:4d06 with SMTP id 98e67ed59e1d1-3b41c9b324emr31183123a91.16.1796016486889;
-        Sun, 29 Nov 2026 21:28:06 -0800 (PST)
-Received: from localhost ([153.61.198.255])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm7087888a91.14.2026.11.29.21.28.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 21:28:06 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 05:28:06 +0000
-Message-Id: <DN8APJC61A66.1KO9ZDY5IPHWL@gmail.com>
-Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Stanislav Fomichev" <sdf@fomichev.me>, "Willem
- de Bruijn" <willemb@google.com>, "Chris Mason" <mason@kernel.org>,
- <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH bpf] bpf: Handle unset mac_header in
- bpf_skb_adjust_room() and bpf_skb_change_proto()
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Hu Xinyao" <huxinyao@kylinsec.com.cn>, "Daniel Borkmann"
- <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>
-In-Reply-To: <7917559651CE563A+1796014802.205272-1-huxinyao@kylinsec.com.cn>
-References: <7917559651CE563A+1796014802.205272-1-huxinyao@kylinsec.com.cn>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BQe4X/9w
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5BDA1200FED;
+	Mon, 30 Nov 2026 06:54:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796018049;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=y0Y88GUow1cGPRL+l+wrKRTNRn0cnfIHtd7fzz6jEgk=;
+	b=BQe4X/9wrJ+iXB/xGhEOe/odS5qgoGxV0Rlm73CeeMqJe26dmGucnPl4CPQ7NiqDfJKki4
+	M9acg4SBN3FXc8jjzTMgG2xQiYYPV6KxihXb8ErUMYT89ckYzGiL4mlX2U6ndRM9APEwei
+	KzbScJwzdYXIfjWOuuGfESgZbV6M403z7kZ0wYINB58rvpm/MTwVcbP9M6hAO+KSS581YY
+	H0dDdh8tGLh6xFdlLG9MaWnms1NPWahyGA6KvrdPcyzzGTKLPgdFk1jX4bVuSM3LGlkMYP
+	tfYpbCxCsevNg9NiXdUNKOlUlK/C6ZlGAPibKpgboLdzsODSZa0vQt+gqdmhzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796018049;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=y0Y88GUow1cGPRL+l+wrKRTNRn0cnfIHtd7fzz6jEgk=;
+	b=Xg7P5zmAZlLNwLC/P5md0E0udHDlOQVzC4mMDwu8BHBjjvoHqJluJosznCQ5qXcqeqh3e3
+	7goivt9N56qbfS7lfLXETNy/rGqeSSLLm3V5k2MRa7x0TONVSaBMdiHp4YxBM2RAgj66iI
+	azzE5AYdl9be9AiUrtlT3YagQWbkoiFBUJBnOVrLD3d9BRdWEwidDTYuZw3BYn3T7TNsmk
+	keZLoCQo/w3O8UK0rBz9m/VGGQcFr9MjyJyCxDvKAoWYNjBOZmjHuslWR5rlMNO6UXAXuJ
+	OlBPA2XL1+6m1nPYoiGT/LtuKr7GiJnOrvbxF07GUw+5RvszU6NjOUNkvYiQag==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796018049; a=rsa-sha256;
+	cv=none;
+	b=PVh2cDiFC4WgDXdiVIe6JidEaABpGfeAPUBN6yNPFPiwdMZoZR9egeTrux7aYcI+Rf9Bbd
+	lI0r1TsuCWFCJstyOlDCngeJQjNNEjeK5E64lvcs3OWLyv29SeL6JouXvxWAHv8z4+BtJC
+	5iCIdRorQhuMAVgEw9AH12kOt0/aKii1gtVepGYhArvMIYdXwYd6NWbvGfMJT5maGkSg1i
+	nwHqkpdO1pampv1VsPtoZEs5fl8uD1O0Ij4VoEh3fyni+CmgfwfzmSbosgPjunFhasS6uV
+	ZcpVSXef+EId4F3jyF38ta+OMmH5nKohOa5XbWkfuxxXdakqE3J41sGfGWFzMw==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id 349AC1BF65C; Mon, 30 Nov 2026 06:54:09 +0100 (CET)
+Date: Mon, 30 Nov 2026 06:54:09 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Ido Schimmel <idosch@nvidia.com>, netdev@vger.kernel.org,
+	bridge@lists.linux.dev, kernel@pengutronix.de
+Subject: Re: [PATCH net-next 1/5] net: dsa: tag_ksz: do not mark trapped
+ link-local frames as forwarded
+Message-ID: <aw0PgQEZy5Q8NVhT@pengutronix.de>
+References: <20261126-ksz-stp-link-local-v1-0-39aed15f6271@pengutronix.de>
+ <20261126-ksz-stp-link-local-v1-1-39aed15f6271@pengutronix.de>
+ <f2bf2333-8cbe-45d7-ae63-1cb0a15f9eb4@lunn.ch>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,26 +99,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <f2bf2333-8cbe-45d7-ae63-1cb0a15f9eb4@lunn.ch>
 
-On Sun, Nov 29, 2026 at 09:00 PM Hu Xinyao <huxinyao@kylinsec.com.cn> wrote:
-> On L3 interfaces such as IFF_TUN and wireguard, ingress packets enter TC
-> BPF programs with skb->mac_header unset (~0U) and skb->data at the
-> network header.
+On Thu, Nov 26, 2026 at 03:47:30PM +0100, Andrew Lunn wrote:
+> > +	/* The switch driver reports which link-local groups the switch sends
+> > +	 * to the CPU only. The switch did not forward frames to these groups,
+> > +	 * so do not mark them, and let the bridge apply its own rules
+> > +	 * (group_fwd_mask, STP state).
+> > +	 */
+> > +	if (!ksz_link_local_trapped(skb->dev, eth_hdr(skb)->h_dest))
+> > +		dsa_default_offload_fwd_mark(skb);
+>
+> There is a bit of a common pattern in tag drivers:
+>
+>         if (likely(!is_link_local_ether_addr(eth_hdr(skb)->h_dest)))
+>                 dsa_default_offload_fwd_mark(skb);
+>
+> Your variant is more specific, but does it need to be?
 
-No. Both drivers call skb_reset_mac_header() before the skb gets to tc:
+Yes. The KSZ8873 and the KSZ9893 use the same tag protocol, but they handle the
+link-local groups differently. I measured it on both, with this series applied,
+by dropping the bridge's software copies at the egress port and counting what
+still left the switch:
 
-  driver     where
-  ---------  ------------------------------------------------
-  tun        __virtio_net_hdr_to_skb(), from tun_get_user()
-  wireguard  wg_reset_packet(), from wg_packet_rx_poll()
+  group                 KSZ9893 (traps)     KSZ8873
+  01:80:C2:00:00:00     CPU only            CPU only
+  01:80:C2:00:00:02-0F  CPU only            forwarded by the switch,
+                                            and a copy to the CPU
 
-skb->data is at the network header at that point.
-So skb_mac_header_len() returns 0 and both helpers work.
+With is_link_local_ether_addr() alone, the KSZ8873 frames to :02..:0F
+would be forwarded twice whenever group_fwd_mask lets the bridge
+forward them: once by the switch, once by the bridge. On the KSZ9893
+the generic check would work, because the driver traps all these
+groups.
 
-> Found during a GLM-5.4-assisted code audit and verified manually against
-> mainline; compile-tested only (not triggered at runtime).
+I left the KSZ8 switches out of this series on purpose: their bitmap
+stays empty, so their frames are marked as before. The KSZ8873 cannot
+easily be changed to trap the other groups: each trapped group needs
+an entry in the static MAC table, which has only 8 entries, and one of
+them is already used for the STP trap. Leaving :00 unmarked on the
+KSZ8873 would open other problems: the CPU port would then have to
+stop learning, and every address behind it would need one of the same
+8 static entries.
 
-It cannot be triggered on tun or wireguard.
-Pls don't send fixes for bugs that you didn't reproduce.
+> Should we consider adding a variant of dsa_default_offload_fwd_mark()
+> which combines this into one? And then change the tag drivers to use
+> it?
 
-pw-bot: cr
+Yes, something like this?
+
+void dsa_link_local_offload_fwd_mark(struct sk_buff *skb, u16 trapped);
+
+It marks the frame unless it goes to a link-local group whose bit is
+set in trapped. tag_brcm.c and tag_mxl862xx.c would pass 0xffff,
+tag_ksz.c the bitmap from the switch driver. Should I add it?
+
+Oleksij
