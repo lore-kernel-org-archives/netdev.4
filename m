@@ -1,65 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080500;
-	b=dc26UDV6YKSYgtFaTj1ucZSNoAvmjdINA6FVywzLsWPghoDsTS0CrMMRwBgqYqjTYyZB
-	 1UzGAt8L1hHOsj+QQgoIJSrzr3pKR6t0vhl5FTzCt+MTNKoofi5+x4mMa6Y2EFZxO1dZW
-	 itO+NXFPXlUEtmHWMRRs5ZbNRPFnftGTqhfZd0QRWnXYIZQGBOLGCzSnvQburA/r1718Z
-	 BPALFJGzKlo+jgR7QRV9iBjSi2uYp81tB9AdQV9UB0fa8NU9CxNlm3yIztHwYEW2QEwcJ
-	 vltkDS011cTkeG2A2yn2CT7yiqKkhN3/QxO1iwuDcm8xdi6VqevLwEUg6dfwW1uPOwQ==
+	t=1796080575;
+	b=4j1WZ7/dGFhfourDXiVnxcKuiqT1Gcs8X6ZfcjCGQPJB99kcJKh/DeltzUvt3QrGeI4m
+	 mUhtLHfJiX3RtmBH7bXDm+meQRQirV7KRb8CPzos88HH96yQleN+Nuzytr62NGBFRMJyw
+	 Ajyc72NmwKgVK2G2Zl1SXzWjJyihyrkzekSF2gHqN1cL33EmwzY8fPhfIz/fOJBzGYw9H
+	 wxUuJsUjXUBgqqkqvDjvhSqSvazm/xodiAug0xRdmfCvSZnrvz4Xv9H98ZREkjY1P77dm
+	 mutcEOU3NxFX8luf7qdI1VnzXfKHL025ULNug22Fv51+jJjIKEfdVS3AOe4NQZ6B4EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080500;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=uSUqMSTec3NAgHCQe6EsIdq4k6wfzPEuEtWnqJlS0E4=;
-	b=LW8hdizPl2nPN0ea2CbaSFFz7zt0TTB7D+Gy+BEfPzPhmw0WfjGVV+0A63uk0epumOAL
-	 EJdltwsohhQgXaUgPfeSnCM1b0vWvApEBEpATDqMoG3iEpYeKolfyBEVy2ikPV3wH4aKd
-	 VKosCtsqdrFO/FKkeeXBp1TITZ1KoDpRo40Olb+7pcDoqwHGDKn9xzSt9Bon6nLPF3/JF
-	 5lM/VidkFg+Onot9cuzF8GXR3z6JQbVCVYkpp2/WjILroFNb+V4BzYD1mOmzZIgfYYfZC
-	 Pw8AGSlGyLu/5nM5rEksauuglUiUxaK/JZNT866QUZuUxUs6l6LXJp0LeLeDZrn4W5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080575;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Debian-User;
+	bh=Xf1wMnPb2QgPThWiDuLll0m7h5eAd4t9VENeoSNd0co=;
+	b=z7WMrPk0KitmXO5B0tKf3MJPObJlMGAHXaH3zzD5s7vGgOg7SBCT6G+jDUtuZk8cFV1P
+	 NjKZIHaIfYJbUrN0/VLqr839hVlAPrvIUgK6y12JPqF34LxqXlSu76dYrm8ZxzY19x2Ta
+	 oQWSLqMxglJor5M2AgntQ5JDZC6fKJhy0qT/D3tKgoi1lYr2ii3W0MzIzPnTWCSmZDFHv
+	 e/I3ZHixwFmpRNjqNFZadBFaN/KiAwuOhq7f1TuInNbn+P15OeanzLvYXsw0Y+g6EzXQ/
+	 pfM948aPZw5rmaWBRcJYhcdbhkbtMNJclJoBsGzbF9UpH8IQfybSeeAGXidrhdhvCuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kukPTDc9;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC542606A32A;
-	Mon, 30 Nov 2026 23:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC542606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Q04mIZz5;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A22B606A31A;
+	Mon, 30 Nov 2026 23:16:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A22B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kukPTDc9
-Received: by linux.microsoft.com (Postfix, from userid 1216)
-	id D54C320B7166; Mon, 30 Nov 2026 15:14:51 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D54C320B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796080491;
-	bh=uSUqMSTec3NAgHCQe6EsIdq4k6wfzPEuEtWnqJlS0E4=;
-	h=From:To:Cc:Subject:Date:From;
-	b=kukPTDc98d+CgE4MgBKRZEOvd6+vh9B1BJ/Qe74kqjb1cicQEc6UhanK6fmZPi+yM
-	 g3zNNvHTdeXSPYZzRyhN0hPbuAIgznABTMPS1l5R+LN04de15DLe1Gfn3KRCGp7xff
-	 5QR7HWzvqKx2TbBxbVR97vqk6z0UBN5grzuk4mTY=
-From: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-To: netdev@vger.kernel.org
-Cc: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Wei Hu <weh@microsoft.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-hyperv@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-Subject: [PATCH net-next] net: mana: add UDP segmentation offload support
-Date: Mon, 30 Nov 2026 18:14:09 -0500
-Message-ID: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=Q04mIZz5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:Content-Type
+	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Reply-To:Content-ID:Content-Description;
+	bh=Xf1wMnPb2QgPThWiDuLll0m7h5eAd4t9VENeoSNd0co=; b=Q04mIZz5iQJ1ySD4d7cEYLU/EX
+	avCnkZCNG5cSDTw5opLy9Gmgdvvfgzn2kmPvmaVZLp0tnt1sza4uDwfzGEEEWzXdqlHePUZ/jZC4R
+	JSOII0mek35ueUT+tNbIkes7EwmZ5KZwaiqFxbOdHfqpy/IpWcHUdW5Wyo0Fu8Rw7Wha7ET736b1H
+	CiQM8jn4rE8+wdF8hcBtJbNCRxI6+gg/2hXC0MLcdLISlAYaoBFbFxffqZx+90m1ZKqghrBJlDYqX
+	Nx5jDSQFwoD3lm8EY6RA/c43nAxcZ48ewhUWdl2PcSICb6TsAgPaEYODLCHubw0+tebN9LnM7q2lX
+	hZcTvOjQ==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128)
+	(Exim 4.96)
+	(envelope-from <bage@debian.org>)
+	id 1xYAbC-000Jvp-2H;
+	Mon, 30 Nov 2026 23:15:54 +0000
+Message-ID: <ca0d561e-7de8-4b6d-8713-6f68d4ed7343@debian.org>
+Date: Tue, 1 Dec 2026 00:15:53 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,153 +60,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3] net: mdio: handle broken-turn-around for
+ non-PHY MDIO devices
+To: Paolo Abeni <pabeni@redhat.com>, netdev-bot+sashiko@kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, linux@armlinux.org.uk,
+ olteanv@gmail.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261121193655.225520-1-bage@debian.org>
+ <179561837388.3135.1742234801401474384@kernel.org>
+ <31b55f18-483f-4bc1-a4cf-a4294bc646d0@redhat.com>
+Content-Language: en-US
+From: Bastian Germann <bage@debian.org>
+In-Reply-To: <31b55f18-483f-4bc1-a4cf-a4294bc646d0@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Debian-User: bage
 
-The hardware segments both TCP and UDP. In LSO mode it takes the L4
-protocol from the parsed header, rewrites the IP total/payload length,
-the IPv4 ID and the UDP length of each segment, and computes the L4
-checksum from scratch. However, it reports a non-fatal error if neither
-the TCP nor the UDP checksum offload bit is set in the TX OOB.
+On 11/30/26 17:42, Paolo Abeni wrote:
+> On 11/25/26 15:52, netdev-bot+sashiko@kernel.org wrote:
+>> - [Medium] Regression on the auto-scan path for PHY nodes that have no
+>>    `reg` property.
+>
+> AFACIS this does not impact any in tree devices.
+>
+>> - [Medium] Regression for PHYs registered through the exported helper
+>>    of_mdiobus_phy_device_register() /…
+>
+> This looks like a real regression that we should avoid, or at least
+> explicitly mention in the commit message. 
 
-Advertise NETIF_F_GSO_UDP_L4 and, for SKB_GSO_UDP_L4 skbs, set
-comp_udp_csum instead of comp_tcp_csum and seed the UDP checksum
-rather than the TCP one. Everything else, including the header size
-calculation in mana_get_gso_hs(), is shared with TSO.
-
-Advertise this change to the PF with the new driver capability flag
-GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD.
-
-Tested between two Azure Standard_E372is_v7 VMs on different hosts,
-where the MANA device is the VM's only network interface. The changes
-below are relative to the same kernel with tx-udp-segmentation turned
-off.
-
-udpgso_bench_tx, one sender pinned to a CPU, 61600 byte sends split
-into 1400 byte segments, median of three 10 second runs:
-
-                 throughput  CPU per byte
-  IPv4                +307%          -84%
-  IPv6                +348%          -84%
-  IPv4 zerocopy       +498%          -80%
-  IPv6 zerocopy       +190%          -79%
-
-CPU is the user plus system time of the sending process. With USO a
-single sender is no longer CPU bound. Its throughput varied widely,
-both within and between runs, but its CPU time per byte did not.
-
-With 8 IPv4 senders, each on its own core, the total throughput went
-up by 432% while the senders' CPU usage went down by 51%. With the
-default 212992 byte send buffer, a socket can only have about three
-such sends in flight, so the rate also depends on TX completion
-latency. With net.core.wmem_default raised to 4 MiB, 8, 16 and 32
-senders all came close to the VMs' network limit, with 604% to 656%
-more throughput than software GSO.
-
-Uploads with msquic's secnetperf (which uses UDP_SEGMENT):
-
-                 throughput  CPU per byte
-  1 connection         +39%          -48%
-  8 connections       +104%          -56%
-
-IPv6 results were similar. Sending without GSO is unaffected.
-
-NOTE: netvsc does not advertise NETIF_F_GSO_UDP_L4. On VMs with
-accelerated networking, where traffic goes through the netvsc device
-and is then passed to the VF, UDP GSO packets are therefore still
-segmented in software until netvsc supports USO as well. Where the
-MANA device is the VM's network interface, as in the tests above,
-this patch is enough.
-
-Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
----
- drivers/net/ethernet/microsoft/mana/mana_en.c | 26 ++++++++++++-------
- include/net/mana/gdma.h                       |  6 ++++-
- 2 files changed, 22 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3e1a8..b8c21e26a2aeb 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -441,6 +441,9 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
- 		ipv6 = true;
- 
- 	if (skb_is_gso(skb)) {
-+		bool is_uso = skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4;
-+		u8 l4_proto = is_uso ? IPPROTO_UDP : IPPROTO_TCP;
-+		__sum16 *l4_check;
- 		int num_sge;
- 
- 		gso_hs = mana_get_gso_hs(skb);
-@@ -465,7 +468,13 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
- 		pkg.tx_oob.s_oob.is_outer_ipv6 = ipv6;
- 
- 		pkg.tx_oob.s_oob.comp_iphdr_csum = 1;
--		pkg.tx_oob.s_oob.comp_tcp_csum = 1;
-+		if (is_uso) {
-+			pkg.tx_oob.s_oob.comp_udp_csum = 1;
-+			l4_check = &udp_hdr(skb)->check;
-+		} else {
-+			pkg.tx_oob.s_oob.comp_tcp_csum = 1;
-+			l4_check = &tcp_hdr(skb)->check;
-+		}
- 		pkg.tx_oob.s_oob.trans_off = skb_transport_offset(skb);
- 
- 		pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
-@@ -473,16 +482,14 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
- 		if (ipv4) {
- 			ip_hdr(skb)->tot_len = 0;
- 			ip_hdr(skb)->check = 0;
--			tcp_hdr(skb)->check =
--				~csum_tcpudp_magic(ip_hdr(skb)->saddr,
--						   ip_hdr(skb)->daddr, 0,
--						   IPPROTO_TCP, 0);
-+			*l4_check = ~csum_tcpudp_magic(ip_hdr(skb)->saddr,
-+						       ip_hdr(skb)->daddr, 0,
-+						       l4_proto, 0);
- 		} else {
- 			ipv6_hdr(skb)->payload_len = 0;
--			tcp_hdr(skb)->check =
--				~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
--						 &ipv6_hdr(skb)->daddr, 0,
--						 IPPROTO_TCP, 0);
-+			*l4_check = ~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
-+						     &ipv6_hdr(skb)->daddr, 0,
-+						     l4_proto, 0);
- 		}
- 	} else if (skb->ip_summed == CHECKSUM_PARTIAL) {
- 		csum_type = mana_checksum_info(skb);
-@@ -4000,6 +4007,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
- 	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
- 	ndev->hw_features |= NETIF_F_RXCSUM;
- 	ndev->hw_features |= NETIF_F_TSO | NETIF_F_TSO6;
-+	ndev->hw_features |= NETIF_F_GSO_UDP_L4;
- 	ndev->hw_features |= NETIF_F_RXHASH;
- 	ndev->features = ndev->hw_features | NETIF_F_HW_VLAN_CTAG_TX |
- 			 NETIF_F_HW_VLAN_CTAG_RX;
-diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
-index e17219a29fa5f..7d957241ee0c1 100644
---- a/include/net/mana/gdma.h
-+++ b/include/net/mana/gdma.h
-@@ -783,6 +783,9 @@ enum {
- /* Enforce min 1 usec, 1 frames for Interrupt Moderation */
- #define GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE BIT_ULL(33)
- 
-+/* Driver supports USO */
-+#define GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD BIT_ULL(35)
-+
- /* Capabilities in the PCI-only group below rely on dynamic MSI-X allocation
-  * and on the servicing and reset paths reached through
-  * mana_schedule_serv_work(). Transports that provide neither leave
-@@ -809,7 +812,8 @@ enum {
- 	 GDMA_DRV_CAP_FLAG_1_DYN_INTERRUPT_MODERATION | \
- 	 GDMA_DRV_CAP_FLAG_1_NON_CONTIGUOUS_BUFFERS | \
- 	 GDMA_DRV_CAP_FLAG_1_THROTTLED_EVENT_QUEUE | \
--	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE)
-+	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE | \
-+	 GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD)
- 
- #define GDMA_DRV_CAP_FLAGS2 0
- 
--- 
-2.56.1
+Actually, this is less of a regression than the auto-scan path. The only 
+PHY affected by this is nxp-tja11xx -- and only for port 1 which is a 
+child port of port 0. Port 1 is not directly connected to the bus, so 
+the broken-turn-around is not of interest for this usage, which is 
+confirmed by the only in-tree imx6qp-prtwd3.dts referencing that PHY.
 
