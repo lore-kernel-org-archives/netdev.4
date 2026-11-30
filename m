@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028816;
-	b=1Z8NEBniVfTQ+wmN6BzGeg9uCUYwha30N1bmVARZx7+E1pBFhNFGaXJsTdsmRPtszHRL
-	 czE1Cc6TLeNTbsPYCLopa55kajw6TP3ouVbfRcSr0Arpw2styXy4ubI465j2KVa6XOTdL
-	 v+zB4E2chGK27zhP4SwHD3EtxZUTCJqNF3bgRlq4fabqEp4/kbGk6Q2rG5VPn0N5cRSzz
-	 0hUkQTgl+sk7qTMOY7i7WEmInMAe89sc2esO+mSau/c3xigXDrDBc1zriQvSboaluzHVP
-	 w2FYt8gexXnij0fxmpCrm3Ik/FegjXpQCD/3nBlXmsP+Sl0TilVX1GSJYhWlsgg/2Pg==
+	t=1796029132;
+	b=vYnxQpUWYCb3kk5LB1fgu9jxIRikxaN33/3AVFy+Rzg6pSO9jVe89vEY3vK6fm8Bejhh
+	 pG64JFo4QL/BH6PGHPKbADrCEsc0IIXJfuxlJRPyrFrRHB/pHRsFdIdg77Vu3jJcPC5Tm
+	 BHfc4G53g9SXmjdB9hgl7zI2n//qYRaqjxxBk31eA2ft6eSfyZWZK78Ls/VT1TFvw5RS0
+	 loSxjGsk6jVcYM51JfTxYfEWx4ws9g8UgFEFpDB8EFBUFLjj6lim1krnx8oOHDwCSpRSh
+	 Mjzz1U1sW6gelRVimLapbTHzUbBxuu5H87v1wJS/jID8BT8qMxMm3Z9gRRBiUEcw5yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028816;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=NgJfQ+wUoXENtZVhmy3Zpo0l0I+VRPGxXQjc10qrNAA=;
-	b=ek19atPaIbZle32GB/rFOSM5hiw5Lw44KGIR77n+hx3/NNLgNUQLfi5j0i3/cRvdxOfj
-	 0PDj/tFlXgQBrQf+Xb0SGcVAXPJsl/hEUeF3pnhqa2LBb1IvUPK4PrjSUoFCqhNoOqKXF
-	 uAHURl1Ula68wbVwpdrffWmqTBnP61jsZZRfejPJIGFWKp1ZxUGoq89PSG2yrJNLmqySQ
-	 QEa3S8fDlp1uPJrGFUa5tC98dFQaG+fBnOfSRREaA0jjW97ek6II2VZm8ARz3jsC4rFXm
-	 YRqlXLUYydNtSLu+1RCrXYEMW1K3iEKryCYO02XveDSxsEpoQVy39CBSergX7d4Mtww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029132;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Ad7JIBMHz80xKgCn4uz0RqCm+HV3PZ/4Kdm6JLG4lqU=;
+	b=pi/+1N7EQIEpiaIEyEE31NpOuY/r14EhYCeUVuqU9lY9cR9pkPELX68aJt56PZYLdMC2
+	 Q16xyZt/d2mjkMHqpm6h39Ron56uX0z+1sQKTgBgyp/34ssX9nsiUbexatRsbgGoSyD9d
+	 zELkpNWO15idAz57TeZZX6/lKoLcPz6A4o38ngtoBTAp8KMZEvQBLGmeG/OjmQS7X7j3F
+	 ecuXPSQHYFpK8yy+e86uvFjkzJsFQH9pHVifHxu3qlf1/dGKmD0psbZoIMwpHx23q+xdi
+	 XWFijjtUdVvR/jG3DpLW10DO0pEB48A+8TP4PbzRBYIA/bPS+nPL/yXzZOP4Knlo3Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=N4dWdKuc;
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PRYbDq7C;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080B1606A320;
-	Mon, 30 Nov 2026 08:53:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 080B1606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2295F606A31C;
+	Mon, 30 Nov 2026 08:58:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2295F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=N4dWdKuc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=NgJfQ+wUoXENtZVhmy3Zpo0l0I+VRPGxXQjc10qrNAA=;
-	b=N4dWdKuclOPRlBACfW+xUysoA3/mp9dc4AnbCXBZhdC6p7D+dOkVoIavmc4VPJ
-	J49Pv//2pU0kNmPutrXrlNUrSy73xKWPxxIKvcuAf896++/ECOqTTaF9soFe/bge
-	GOqFDrQFXQcSxANLCr/Q/ULd6b8PzIcQrJaZ/6lrJeQsA=
-From: Bilal Hashim <AeeSec@126.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net] xfrm: do not move state_cache_input across CPUs without
- RCU grace period
-Date: Mon, 30 Nov 2026 16:52:10 +0800
-Message-ID: <179602873084.13688.6020955771339996047@126.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PRYbDq7C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ad
+	7JIBMHz80xKgCn4uz0RqCm+HV3PZ/4Kdm6JLG4lqU=; b=PRYbDq7CsDF+r1bUjz
+	dOgtPkY9jtMh1yDIYA+uxbcLBM0DB60Ut5vojfoua8Gk5bzwu7qULDbodsw6C5lK
+	1+XE0DRv3+2oHzsEkTHQrOGDjWSflzjSZRbgVkxde9zAMCv62xST7SXhwQvJXblV
+	ODhm6zT7EVn+g21LGlSb2kZzw=
+Received: from colol4bi5.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3n4OnOg1rwYv1LQ--.23636S2;
+	Mon, 30 Nov 2026 16:58:16 +0800 (CST)
+From: Binbin Deng <18983559317@163.com>
+To: ap420073@gmail.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Binbin Deng <18983559317@163.com>
+Subject: [PATCH v1] net: amt: store tunnel->key before adding tunnel to tunnel_list
+Date: Mon, 30 Nov 2026 16:58:14 +0800
+Message-ID: <20261130085814.152931-1-18983559317@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -61,71 +65,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3B108OQ1rlPogEA--.13700S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uF4kWFyxCw15Gw4Dur4fAFb_yoW5JF43pr
-	ZxGry7Kr48Zw40kr17tr1Uurn8C3s3CF1aqrWDCr43AFy5ZryrurnxAFZ0vFW8J3yxJa1U
-	Zw4UGrZ8ur45AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UJxhLUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrAF8F2sNOUHiewAA3B
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n4OnOg1rwYv1LQ--.23636S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uF1rAr1xJFy3XryfWw18uFg_yoW5JFy8pF
+	WkGrZ0yr4ktFs8Xw4xZFyUGa40934ftasrCF93CrWxZa90va92vayUtFy8WF4DCrWkAw1S
+	yF1UJr47Grn8ZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piLF4tUUUUU=
+X-CM-SenderInfo: jprymmytvvmjmrxbiqqrwthudrp/xtbC3wjWumsNOqgdwwAA3R
 
-In xfrm_input_state_lookup(), each CPU traverses its per-CPU
-net->xfrm.state_cache_input hlist locklessly under RCU via
-hlist_for_each_entry_rcu().
+amt_request_handler() publishes a newly created tunnel with
+list_add_tail_rcu(&tunnel->list, &amt->tunnel_list) and only afterwards
+stores tunnel->key = amt->key.
 
-When a lookup misses on one CPU and finds an xfrm_state that is already
-cached on another CPU's state_cache_input list, xfrm_input_state_lookup()
-acquires xfrm_state_lock and immediately executes:
+The lockless lookup at the top of the same function walks
+amt->tunnel_list without holding amt->lock, so a concurrent Request
+from the same source address can find the just-published tunnel, jump
+to the send label and read tunnel->key through siphash_3u32() while the
+creating CPU is still storing it. The Membership Query response is then
+MACed with a partially stored (e.g. all zero) key, and the plain
+16-byte store races the lockless 8-byte load.
 
-    hlist_del_rcu(&x->state_cache_input);
-    hlist_add_head_rcu(&x->state_cache_input, state_cache_input);
+BUG: KCSAN: data-race in amt_rcv / siphash_3u32
+write to 0xffff888102618098 of 16 bytes by interrupt on cpu 0:
+ amt_rcv+0x2218/0x3ca0
+ udp_queue_rcv_one_skb+0x48c/0x640
+ udp_queue_rcv_skb+0x112/0x4e0
+ udp_rcv+0x900/0x1020
+ ip_protocol_deliver_rcu+0x104/0x220
+ ip_local_deliver+0xad/0x1c0
+ ip_rcv+0x1aa/0x1d0
+ __netif_receive_skb+0x19/0xa0
+read to 0xffff8881026270a0 of 8 bytes by interrupt on cpu 1:
+ siphash_3u32+0x24/0x220
+ amt_rcv+0x1812/0x3c90
+ udp_queue_rcv_one_skb+0x48c/0x640
+ udp_rcv+0x900/0x1020 ...
 
-Re-inserting an hlist_node right after hlist_del_rcu() without waiting
-for an RCU grace period overwrites x->state_cache_input.next while
-concurrent softirq RCU readers on the previous CPU may still be
-traversing that list. This can cause readers to jump onto another CPU's
-list, miss valid states, or loop indefinitely in NET_RX_SOFTIRQ (RCU CPU
-stall / soft lockup) when two states bounce between per-CPU lists.
+Trigger environment: x86_64 QEMU/KVM guest, -smp 4, kernel built with
+CONFIG_KCSAN=y. An AMT relay (amt0, mode relay, local 10.1.0.1, UDP
+port 2268) with a veth uplink, and two sender threads on different CPUs
+emitting 8-byte AMT Request datagrams (type 3) to UDP port 2268 while
+rotating through the same set of source addresses, so that the request
+creating a new tunnel always races concurrent requests matching it.
 
-Since xfrm_input_state_lookup() runs in softirq context and cannot wait
-for an RCU grace period, match the outbound state_cache behavior and only
-insert the state into state_cache_input if it is currently unhashed.
-Also use hlist_unhashed_lockless() as a fast pre-check to avoid taking
-the global xfrm_state_lock on cross-CPU cache misses.
+Fix by storing tunnel->key before the RCU publication.
 
-Found by manual code inspection.
-
-Fixes: 81a331a0e72d ("xfrm: Add an inbound percpu state cache.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bilal Hashim <AeeSec@126.com>
+Fixes: cbc21dc1cfe9 ("amt: add data plane of amt interface")
+Signed-off-by: Binbin Deng <18983559317@163.com>
 ---
- net/xfrm/xfrm_state.c | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ drivers/net/amt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -1253,21 +1253,11 @@ struct xfrm_state *xfrm_input_state_look
- 	xfrm_hash_ptrs_get(net, &state_ptrs);
+diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+index bddc24e1856d..51125c85d135 100644
+--- a/drivers/net/amt.c
++++ b/drivers/net/amt.c
+@@ -2752,8 +2752,8 @@ static bool amt_request_handler(struct amt_dev *amt, struct sk_buff *skb)
  
- 	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
--	if (x) {
-+	if (x && hlist_unhashed_lockless(&x->state_cache_input)) {
- 		spin_lock(&net->xfrm.xfrm_state_lock);
--		if (x->km.state != XFRM_STATE_VALID) {
--			/*
--			 * The state is about to be destroyed.
--			 *
--			 * Don't add it to the cache but still
--			 * return it to the caller.
--			 */
--		} else if (hlist_unhashed(&x->state_cache_input)) {
-+		if (x->km.state == XFRM_STATE_VALID &&
-+		    hlist_unhashed(&x->state_cache_input))
- 			hlist_add_head_rcu(&x->state_cache_input, state_cache_input);
--		} else {
--			hlist_del_rcu(&x->state_cache_input);
--			hlist_add_head_rcu(&x->state_cache_input, state_cache_input);
--		}
- 		spin_unlock(&net->xfrm.xfrm_state_lock);
- 	}
+ 	INIT_DELAYED_WORK(&tunnel->gc_wq, amt_tunnel_expire);
  
+-	list_add_tail_rcu(&tunnel->list, &amt->tunnel_list);
+ 	tunnel->key = amt->key;
++	list_add_tail_rcu(&tunnel->list, &amt->tunnel_list);
+ 	__amt_update_relay_status(tunnel, AMT_STATUS_RECEIVED_REQUEST, true);
+ 	amt->nr_tunnels++;
+ 	mod_delayed_work(amt_wq, &tunnel->gc_wq,
+-- 
+2.43.0
 
