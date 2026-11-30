@@ -1,63 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075790;
-	b=CPNKQG+28ymgylF0ZiPWzPSmhV0oygswk7e5Geuo1Hb5bcC12LE6jNIeoQrR01xW9/54
-	 tci3QFk/WbFZx7nceTXgKIFEXjZNibfjUryLLLVy1BCfEzYBI9PZ1lHqiAtFl2ztwcWT4
-	 cZGx5vlBV6bzucxYH63ZZDc+UIrwZyqZ4M+8gr+U1i+CsBuXHcqNO+MPTJN/j90NlJI0n
-	 D7rCVcAf/QScG5LwWVplC4ADkdAyqv4fdN28LD4CMbG1KkqHmW2HnjJwGcRHkejwHgxdC
-	 fgaRrmNriYxOB2CqbQ8e3RVItVvptRXfMVvoRH36KOO2w9UJl91FT5xcLpXo9/8cOSg==
+	t=1796076128;
+	b=avUJQXJSoJTLE6TzlM8xvS0IR5bzjLaNreDXAOfnDpcGnZTXDPxUG5TZyivPtqbmPTkv
+	 MUtaSEx09y814tq/uek7cwYdiqPtasNu/IJUafzgpQhN+YplafJsn/+1aWdJj2fmZZy6S
+	 DwG5hhP0HWTAQYky1p3suzmc0g+ssyQlYuNKpNAww27YU2r0DO1d5wFwp9BynCLQyx2tq
+	 VaWqphC9KPMI0b5zYuko55MXL2euv5CDa2aO2cpaCOA45EMzj3mxPzg6slP1mStvQWj81
+	 bmfb4h7T/o2v5aP5ZXdJP8RWQ5+A9UAdcEgICM+wk6Dn6OeW8PIfGRigBdZkY4ZZAiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075790;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=rZ701pfavEea5iQacuml0MXjSxjkl3PJ0EIF8lqgXFw=;
-	b=FUmFoPRxeFwLkL5k2ecCbU+u4ilFZVMPGEZaSc2cr30PnGQpNAfc6vk03OkxvwwbNfUx
-	 AnxVk8+ByGX6gpFxVqmK12pQOAExg4RVMu7YEXlIgUOwStJUDTRFY4LIVvGaCE7bro984
-	 0wXwFokyASLx/Fox3k516L7iUiH2mWzTQYSHArKyeKxCdjyYi9yMyIkmcMg5Gyc5XXkGn
-	 d2HyynJjBiqqHSAVK0UaHh39HWNvPwko5qan/eWwaPA1ovfQfKDkTH0gq3/G3pTJKE7Ju
-	 9ZdrPuQdYTtR/E/OghQ/bcXsB4hiwQv97F9tPG40k2JZfLwu9HdsiCQxg5D8YKPDlTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076128;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=+1J50A8bEMsf0ZLHbXa5z530IvhQDYzlQR7jr/L3AoI=;
+	b=qJ3Dgs/uAGEC7xWrHphEYN4k0buDonRm4ivvjyAkO7uo5EoAAu5MMTdixn5RMItKEwhE
+	 yazM9BnqUsb2ABxLvtWB1woRUaGPuJm8p13tir0pDJsh463Qq/L31be9wX2a1EFnp9UO4
+	 mBgaxDDWvxoUHcwKU9dT+5klNBLtM+v8gSlkP4TGASZ9w5zBKOhl1ty5lR/jczPcylUXM
+	 abQA5KhPMjNI/OZXnq9nHkLohzU737OCM8rMtLy2hIIvRcCYkgtJ+Xyvh8O1t6tQGXytG
+	 w3lDe0Et4idWENTC43tgp2FIzwR3vixZFYWY2xbRX0R1WVD7ddwK2G81oEHsokWnK1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Cv9mrFAG;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=T1UGGA0u;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 40083606A31A;
-	Mon, 30 Nov 2026 21:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40083606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B93606A320
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 22:02:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B93606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Cv9mrFAG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796075788;
-	bh=rZ701pfavEea5iQacuml0MXjSxjkl3PJ0EIF8lqgXFw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Cv9mrFAGvPiti2twJW/psJN+9K+grXweqfkkBIf5Niqmio+UjNbXdP9Svr8b3yoqw
-	 YsqWVy1dH49V1E31a+Lplf4wUXQEWGsCXrPYFLRkeBYr7c1YJoL7kZg2two8ayQl5Z
-	 zgTORSADHeXvX+bqDIY5srqsUfzWKXrXCjjNgj8mfaWwEkxiUKryr8dT2oacdzaxQ0
-	 6kagilL639dKbzUrcyDMIbl6fuJGSByUv1lqjW+d2foiEhuNeisd5/jnKnak6q9sZM
-	 b7Y0+GiJwLHB7ibeV7g7PY7Lcx4Tou77BfAEQCOybYOBXavUwTWb67wWWrTa9TF0U3
-	 LfENpRlc/Manw==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 1314B6005F;
-	Mon, 30 Nov 2026 22:56:28 +0100 (CET)
-Date: Mon, 30 Nov 2026 22:56:25 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netdev-bot+sinfo@kernel.org
-Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
-	netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Subject: Re: [PATCH net 01/10] netfilter: conntrack: prevent helper extension
- relocation
-Message-ID: <aw3xCam3pWgOfZHa@chamomile>
-References: <20261130215141.1009148-1-pablo@netfilter.org>
- <20261130215141.1009148-2-pablo@netfilter.org>
- <179607565775.3305.8953966162138273416@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=T1UGGA0u
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jddKS07Pdz9tSD;
+	Mon, 30 Nov 2026 23:02:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796076124;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=+1J50A8bEMsf0ZLHbXa5z530IvhQDYzlQR7jr/L3AoI=;
+	b=T1UGGA0uZe9v5RAQ/DIqePAvKULLrnyk31MnV3iGk9wqfndSdotqyXmnBIwRQAk93pLTKh
+	ITsVX8ebJqBMvwO0ijDW8eSTEQNWg3OCVOjhKrPC2jGX4ZrXmFx9OFIeTFIzq7RmCNa0h/
+	BInvI5KWQ3e430SBc8XBiiooQFoSr9/CQjUmMBqR9M1tKPAKJPc0JFYOqrCGc9LUf6QrNw
+	j6PHMoH2lplBK2FIEs5MzfBLyFyYlVNeDl3qhneHm5s605MUMedEGWR0U3BRYQn3roPpAR
+	/oupgA3JN6JLinGbyrboQqYXbac2mfULFqYE6r3qsYVf/R2xpMd9wyMZ1a9AiA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: netdev@vger.kernel.org
+Cc: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Daniele Palmas <dnlplm@gmail.com>,
+	Koen Vandeputte <koen.vandeputte@citymesh.com>,
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: [PATCH net-next v3 0/3] net: qualcomm: rmnet: fix TX aggregation bugs
+Date: Mon, 30 Nov 2026 23:01:57 +0100
+Message-ID: <20261130220200.3378310-1-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,24 +79,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <179607565775.3305.8953966162138273416@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jddKS07Pdz9tSD
 
-On Mon, Nov 30, 2026 at 09:54:17PM +0000, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
-> 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+Fixes for rmnet TX aggregation bugs still present in net-next. Each
+commit message includes a reproducer; all three were reproduced in a VM
+(KASAN, kmemleak, DEBUG_OBJECTS) before the fix and are gone after it.
+Patch 2 needs a debug udelay() to widen the race window, patch 3 a
+32-bit kernel. The bugs were found while reviewing [1] and reproduced
+with AI assistance.
 
-This is a submission including netfilter fixes for net.
+Patches 1 and 2 build on 7bcccc40cdb5 ("net: qualcomm: rmnet: bound TX
+aggregates on byte-limit update"), which touches the same lines.
 
-This new round drops patches where sashiko reports issues.
+Changes in v3:
+- patch 1: refresh the timestamps on retry and flush at most once per
+  skb (Sashiko)
+
+Changes in v2:
+- drop patches 4-6, already fixed in net-next by 0af0e210b5bd and
+  4f89bcfa1e16
+- rebase on net-next, retarget to net-next like the related fixes
+
+[1] https://lore.kernel.org/netdev/20261002143529.3217189-1-koen.vandeputte@citymesh.com/
+
+v2: https://lore.kernel.org/netdev/20261127150827.785753-1-antonio@mandelbit.com/
+v1: https://lore.kernel.org/netdev/20261126163219.1744750-1-antonio@mandelbit.com/
+
+Antonio Quartulli (3):
+  net: qualcomm: rmnet: recheck the aggregate after flushing it
+  net: qualcomm: rmnet: always arm the flush timer for a new aggregate
+  net: qualcomm: rmnet: fix TX aggregation timeout overflow on 32-bit
+
+ .../ethernet/qualcomm/rmnet/rmnet_map_data.c  | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+
+base-commit: 02e8a63b4685a4321c60d562edabecc097f4a0d9
+-- 
+2.56.1
+
