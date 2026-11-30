@@ -1,67 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075523;
-	b=t68kjUDT1PKPp68874cZVwA/qwY5hzLFm/O1ntZ81YCTsDEKv9zSVVN7OA+SkrVWF6uT
-	 hTJHAC7Xj19QykZ55ltloMhjt1Ag4sL5cgvV4eFu/JRfiYdDhqSnoqe0Wig2WLJilpikU
-	 dY0vkW79dCOk28+AB1PjsC4b/NtJRKnn+onK0CWv+J8X573AZbPdoFvBubYPt7sWrn6jb
-	 3Rvb97u/V55LpKKO1fcMAD+zTL91JQ3S/rAzv0m6RQjFuTJXnK9HXje5NZxBuT1RDVGS5
-	 x9EQoltuPnaz/R/lMEca+iGDa6AMClL7jUw1afixc/sfRFlXLpOAQX5307hEnmZ2U/w==
+	t=1796075567;
+	b=UvEwdL2CtvgSoWuSPEM2yptbyyYOrkFyRTIgKKaU7NNBGvq3VU3m1Dj8LjXXKOHxoGhk
+	 3RgLLYmHxafaT7O0+FjBEmlVg4QlmVr6soVJSQcZ0ZQzks3lp9Sl1FKBoMBfMEKYN5qpA
+	 VtNqVa6irg+DAgsO5A8Al+nKqsbPtS1cw2DDkOUAwhljw8fUQsG3Ej5kEtjqgpLYiPz8K
+	 vKIIpY8Dq7m7cws61IJhcXcNXOuxvY56ZwbbLZFg+NSFZigXT2Ou0ERrEj5hctQzShve3
+	 CITjHXVYkPd8KSs3RDGQ1QPbS3v0RNtouSZvoK0R16u3JwjWQUKil4PUVQ7UVkNPriQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075523;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=AYL28BNW7iH9hny4NymuR97cTHok0NqqM5Z8O5cSQbo=;
-	b=HmVqqlCt1pBZseyWBJyqgE0bIY0voj5GM7Xqav9tk4djMUf5CGjcQ9du40kXH8XbJxZI
-	 56R48/akCIruKV7dYbyAP9scfJ50s26y1qIr1XfT2GbSD7FpPRNjYddJbMEOpNarSK3CN
-	 n1iMmOAl+FVgmd4bijZ5pTcBhORIx5VGRGtEyQIRmhRVwHNuAGm6h4YrXI3ZK8UXIQ3pi
-	 hwrim2aNvIcbWcv0X+9o5xXqHZ3gZZIeRL/hSNNpc2seTx4nCpp4s+EthSCBeWHYtR9OL
-	 pb6iT7rkFCpMm+T0kLB/MHfCADhLjIOZqDBixFhHGWBobCVa3ZKQlpGsog3GYYxTO8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075567;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=C4HoqXpsff1brFe28oZT8jfEws5s8VhfDPK4GmXExAE=;
+	b=LqzqNS7ZJNVBC+oZmYIJ3lU7WDsWc7EpZ585HCxsO5q+VY0tQZ4yoHXSESAXexWTts3K
+	 PZoRWfRlInA1WN79huO7QTvD3Ei+jt9uQbepZYuWStA7ia+/W3w0cvCEH7Df6L7AIgd9j
+	 7rMk4WOLdw93JoVr62gHmOQspeTARdBeVRCPqqv0U2frlpBTIPGBr8fhbIkwpF3xgDM7s
+	 HYkzmmZzZGDoRqdqKI+htC89q6OfH6ccyHS8cSWwifBEFzvp+YfL4N26lxbjA3093jIcg
+	 P7Hd740jPBp8qaNWnmNSY4CP4Ipsj+vWwUNjQLWjKqAVOXKD0qT7QQ3894zctF73iIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DDjc3rwb;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHNjTKO3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99623606A6AB;
-	Mon, 30 Nov 2026 21:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99623606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E919606A31A;
+	Mon, 30 Nov 2026 21:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DDjc3rwb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796075520;
-	bh=AYL28BNW7iH9hny4NymuR97cTHok0NqqM5Z8O5cSQbo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DDjc3rwbb8VU8INwiyDadBSqmowGYJF/ofPlAEIEg4Jl3XecKZa8pB2Cs+98aGh4v
-	 Q/K5lUNdTArNyF1ptL6kVWosHaoQqMiYMA5dTk5ai6XZeUjUEtugWt8XJ7hGdEkMRP
-	 a4P+UU+UJ2zmy+dQw4Vw1KGlhfCV4Ph9/gBALpV4QvCzL5ZLpizfIHHj676dvJJdMB
-	 XZmjJKudkpHBiRqYC9Osd/DzIx3aBG3JGN0EtvWiToUctlFsZXmEa8qE13sfzKofyX
-	 vyQm5SseG5ngeqjqfZi50yXY2KceGxUFXv/F8UIXZnC4OWJ7NHWL8keJmboeMajiAA
-	 ycoaO+O8tMs4Q==
-Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 598F660085;
-	Mon, 30 Nov 2026 22:52:00 +0100 (CET)
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netfilter-devel@vger.kernel.org
-Cc: davem@davemloft.net,
-	netdev@vger.kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	horms@kernel.org,
-	fw@strlen.de,
-	ja@ssi.bg
-Subject: [PATCH net 10/10] netfilter: nf_tables: only disable tables on a dormant transition
-Date: Mon, 30 Nov 2026 22:51:41 +0100
-Message-ID: <20261130215141.1009148-11-pablo@netfilter.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130215141.1009148-1-pablo@netfilter.org>
-References: <20261130215141.1009148-1-pablo@netfilter.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHNjTKO3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7ACF1F000C1;
+	Mon, 30 Nov 2026 21:52:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796075566;
+	bh=C4HoqXpsff1brFe28oZT8jfEws5s8VhfDPK4GmXExAE=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=JHNjTKO3SvvFsHLG0ppqf0uxVzkvz00sxNtmcvWMG6cS2gA86/Y/HhevrZ7fksitK
+	 l8Xx1NUyJpd6y/Vb1yW2YY/Ln851Y0kZgWpvjAZQDrluHJZtx0W+sW92ChY61JmT52
+	 1ifiPZTdYoYJHQ7CxjLXSdmVQt+n8iwND0x5+gpM0f5CHxdDVYXAWk5x+7Z6xRGySR
+	 3h9Bf+Gcd3qXqsUbHHYShH+unmRZI9Yq6Am5IGKJlrbf7X/M+6zPwA7dj8H9t+im3N
+	 16gtfU7eehQoghuKswqI/rCxqilFkkRVVIcHY6SQAzM4nA1/tkMZhgyOB4y03IO/z0
+	 LwwiYcxaHyCfQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AEA3638068C0;
+	Mon, 30 Nov 2026 21:52:46 +0000 (UTC)
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
+References: <20261130105008-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261130105008-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+X-PR-Tracked-Commit-Id: b31ad78b6fc87209556621f615020fc02390f005
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 95c201c4d3b78d2a1f273f40b13106a566de6272
+Message-Id: <179607556539.4041564.4077642661645801598.pr-tracker-bot@kernel.org>
+Date: Mon, 30 Nov 2026 21:52:45 +0000
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com, francesco@valla.it, gubin@cmss.chinamobile.com, jasowangio@gmail.com, jhubbard@nvidia.com, karthiproffesional@gmail.com, michael.christie@oracle.com, mst@redhat.com, oss.patchbox@gmail.com, sashiko-bot@kernel.org, shakeel.butt@linux.dev, shunsheng1218@gmail.com, stjepan.poljak@gmail.com, syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com, u.kleine-koenig@baylibre.com, virtualization@lists.linux.dev, yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com, zhaoguohan@kylinos.cn
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -70,50 +67,16 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Ma Xinmeng <1564938642@qq.com>
+The pull request you sent on Mon, 30 Nov 2026 10:50:08 -0500:
 
-nf_tables_commit() calls nf_tables_table_disable() for every NEWTABLE
-transaction that has NFT_TABLE_F_DORMANT set and __NFT_TABLE_F_UPDATE.
-Since table adoption introduced __NFT_TABLE_F_WAS_ORPHAN, UPDATE no
-longer implies a dormant state change: re-owning an already dormant
-PERSIST orphan sets UPDATE because of the adoption, even though the
-table never left the dormant state. The commit then clears DORMANT,
-walks the basechains, and unregisters a hook that was never registered,
-which triggers WARN_ONCE("hook not found") in __nf_unregister_net_hook().
+> https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
 
-Note that NAT hook refcount corruption is also possible along with
-WARN_ON(users == 0) since NAT hook unregistration follows a different
-path.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/95c201c4d3b78d2a1f273f40b13106a566de6272
 
-Use __NFT_TABLE_F_WAS_AWAKEN, which records an awake-to-dormant
-transition, instead of the current DORMANT flag. This skips the disable
-for an already dormant adopted table while preserving the genuine
-awake-to-dormant path.
+Thank you!
 
-Fixes: 31bf508be656 ("netfilter: nf_tables: Implement table adoption support")
-Signed-off-by: Ma Xinmeng <1564938642@qq.com>
-Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
----
- net/netfilter/nf_tables_api.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index 8b94b5e7dbdb..b184c739cb67 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -11078,7 +11078,7 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
- 					nft_trans_destroy(trans);
- 					break;
- 				}
--				if (table->flags & NFT_TABLE_F_DORMANT)
-+				if (table->flags & __NFT_TABLE_F_WAS_AWAKEN)
- 					nf_tables_table_disable(net, table);
- 
- 				table->flags &= ~__NFT_TABLE_F_UPDATE;
 -- 
-2.47.3
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
