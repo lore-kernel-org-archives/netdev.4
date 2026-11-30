@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041556;
-	b=Y3JNUeo070bWKFLY6Swxq3Srkmwnarqf6N2IuHuYCUpwp+YfalPUAuPmHwi+9j3c9mJg
-	 MVUdUE09gl1iCVeyrsKMOVveNqX5vzOztB9frVyFBJzH/JeMMgkjdUyj3X1S8yzBBrXPc
-	 bgx9IzYxWf5TP8NLVrU5Jpv7Lq8Lhu+w5ZPDINhUbTyjg2Ix6QmHCpb4bUGTb7EPzcdCw
-	 rL9yJBFnW8SZc8aoc6wt6OAWhcWVa1rETUb7rCMZIEKXG13dS8AHQgdHblEQZSj+hwquT
-	 VRSji2JxuMbVPg+HeRgxqkt3V89Rny1l5QIQxqZDl+9mRU6G9I09a32Coayl+pSP97g==
+	t=1796041558;
+	b=4yNU0zCAvaAnel6nmSXhIQLPXGozmXuUxeYJoFmevK2YCvo5XA93N33aNcCBOfkSAh9i
+	 pDPLrOOrUQfJ3pJhBQX3qkmJuRdgzbk2uT0vU6kqfdi571NnXWykEuo1Mrht0khjV+EAZ
+	 gu4LDoFliTqKofkesd0bnHgHJCma0WP+FoRCDXlPvffwvyxlxpMn87sH5Q7u/7zavO4Ql
+	 xn9aukSJP0O51rCVSLpc6UdwjVQUPYKvtzvhTV480DA9lh304qf8gLQdfXMPAqJvpApxA
+	 Lk/33FIJ93cITZ6aO7eRBh0nxkLqbNiY1ZkXzeMXuG7goSJW4hjfhbjhiMAZP9sdW3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041558;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=BWwkCWEtPiPeksqUdpvyrpAt1fRgvF8SbHVFZYddrMk=;
-	b=KW4dRSqD5iLEymasFCn5HKfm3Tt+UnLNuUgNLYavun+F2H7Rl7HMGw2DyASTiVDvVOCP
-	 u2EbBl5D2HV8i14Bbv98XzBPSLMW7U7Czngb9i8O6gJVYAYuno0WQ02qnJk+UrCMJ2ZmL
-	 i4KLf1rsXcBGxUO4FI+ZMRQJHaeBFokZi+IfbZ4ocSZVKKG6vguiyRq5N7MO4tF7p6avF
-	 vY5XfFdV9Vs1QwS49ytRWGJjjkOUY3rxIF3Gn7uiowcB+m2gV5Yrn901eg44SycrwitPw
-	 2DmP+8LTaHyLlb1/Ym/2upLRmClmXD7PE0sa/YHXS0CiKo3yS5G1LRTjK/5LIwDrYqg==
+	bh=lyncOSeYB5OV68nVCZT1DFdFt/lpUnWWqVx1WQcVv1Q=;
+	b=GFwLKkXJrdxXf/ilSfHQ2al49UwFjiAXmxbxj0ZGvMrqkdDrYmTCU+eIQYHfZfqR7/x/
+	 T+OGlGqxfeDfHetdKOzRHna4fJK7RLgbm2MSMnUAJuDxIOD/jNl5lelEn5oBlF5i7Wno4
+	 aA80atlblQh/vjgU1zc9gc3k9+EOd/V1QaW5zcOam4DUvc4+KwSrHcYErjh8mJf+RYtv4
+	 5g/NcAPpI1am4GWQ4QosvaH9bk4x9ffVyAzN3+DHLQqF0nOEzBFr5U8tpMa/9nDVdQOJU
+	 99VJqr3wLuHmx4IWprFEwSNY+/CLwerogN/EqzeBDTCVPOE9v6PZr7BDJxz/SbRnZhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgr0P47T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+4ooDVD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD82606A32F
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:25:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03567606A329
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 12:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgr0P47T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0341B1F00896;
-	Mon, 30 Nov 2026 12:25:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+4ooDVD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09CA51F00896;
+	Mon, 30 Nov 2026 12:25:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041556;
-	bh=BWwkCWEtPiPeksqUdpvyrpAt1fRgvF8SbHVFZYddrMk=;
+	s=k20260515; t=1796041557;
+	bh=lyncOSeYB5OV68nVCZT1DFdFt/lpUnWWqVx1WQcVv1Q=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kgr0P47TVbT8Iw+iFb7Fr52MILoWUrLulC02deNO2ZHE00Q97QeExsgsSlGNKIBjK
-	 2c6Djn/lly0b7/ztQJswKLnmsf49ABfIZpqV8Dld/iArxcQmYa9NOJ4t9N8GluuhKs
-	 JiMA3a2d0pLI6lLtZRL9jHM/5HThp+/NOYObYH5SIMeHjlUmLmjRhRGZFWSTXPf1Jx
-	 5HE15Wgx+09O/Sbk62n5arfJrO3sX7UYOi+DHAXCJbWzht+4L7BDZfNEHd7CNyCkzM
-	 DdoH3MYErLcVpk13BUcd4Q5k4eybeuy2N/iAeiwoMzt97xzrlbZ8U505D3l1JNZNxs
-	 DpXDk38uZ7Sww==
-Subject: Re: [PATCH net-next v2 3/5] net: dsa: motorcomm: Reject isolated
- redirect targets
+	b=j+4ooDVD1T7iHkRKXpvllY7nmp4mHEMctaB+NuUukDVSjvDdrzofhKmuMTaLvuLl0
+	 1nhKnsblUuxCgeSzLVrot/sBYYI8HS6VNEPNYl13Ne5d4yN7mIuSQF8JtnWGcr+aFk
+	 OWUh3BcwlaKTHmBuKIVk6NO4H32Y1dJxebiUQQhV68MyofSnvH/5B9hvA90ML1GY0X
+	 Sm6bBObT4B9v0wvkiXpHQHJpNs2UXLIvQWTbdcIU80aDPxlzmkaov1Ci204Ci3096i
+	 KNaUEzHR+J9PmGXnJKuMyOWQZIyEAaFOKKXyikqJJKa5afc7S4D7XlWoFBsQuYlp+S
+	 j6uhtogRcJJFw==
+Subject: Re: [PATCH net-next v2 4/5] net: dsa: motorcomm: Recompute redirect
+ rules on bridge changes
 From: netdev-bot+sashiko@kernel.org
 To: mmyangfl@gmail.com
 Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Date: Mon, 30 Nov 2026 12:25:55 +0000
-Message-ID: <179604155555.3146.15300874955804709416@kernel.org>
-In-Reply-To: <20261129115556.1669188-4-mmyangfl@gmail.com>
-References: <20261129115556.1669188-4-mmyangfl@gmail.com>
+Date: Mon, 30 Nov 2026 12:25:56 +0000
+Message-ID: <179604155661.3146.6089853869175513173@kernel.org>
+In-Reply-To: <20261129115556.1669188-5-mmyangfl@gmail.com>
+References: <20261129115556.1669188-5-mmyangfl@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -63,10 +63,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,165 +74,115 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This patch makes the REDIR-vs-TRAP decision once.
+- [High] yt921x_acl_recompute() in drivers/net/dsa/motorcomm/tc.c gets
+  the rule's source port wrong.
+- [Low] net: dsa: motorcomm: redundant ACL commits in
+  yt921x_acl_recompute()
 
 --
 
-net: dsa: motorcomm: Reject isolated redirect targets
+net: dsa: motorcomm: Recompute redirect rules on bridge changes
 
-This patch checks the port isolation mask while parsing a flower redirect
-action. If the redirect target is isolated, skip_sw rules are rejected.
-Other rules are marked sw_assisting, and yt921x_acl_commit() then installs
-them as TRAP instead of REDIR.
+This adds yt921x_acl_recompute(), which re-evaluates non-skip_sw redirect
+rules after bridge join, leave and flag changes rewrite the port isolation
+masks. It is called from yt921x_bridge_flags(),
+yt921x_dsa_port_bridge_join() and yt921x_dsa_port_bridge_leave().
 
 > diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
-> index e3f057ed580f5..20edfd53b230d 100644
+> index 20edfd53b230d..146db2a37c268 100644
 > --- a/drivers/net/dsa/motorcomm/tc.c
 > +++ b/drivers/net/dsa/motorcomm/tc.c
+> @@ -1394,6 +1394,56 @@ yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
 
 [ ... ]
 
-> @@ -1072,6 +1075,20 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
->  				goto fallback;
->  			}
->  
-> +			/* Port isolation takes after REDIR judgment, but
-> +			 * software delivers such frames.
-> +			 */
-> +			if (pp->isolation_mask & BIT(to_dp->index)) {
-> +				if (cls->common.skip_sw) {
-> +					if (to_dp->index == port)
-> +						reason = "Redirect to self, which is not hairpinning";
-> +					else
-> +						reason = "Redirect target isolated, or not in the same bridge";
-> +					goto fallback;
-> +				}
-> +				ruleext->r.sw_assisting = true;
-> +			}
+> +int yt921x_acl_recompute(struct yt921x_priv *priv, int port)
+> +{
+
+[ ... ]
+
+> +			src = ffs(aclrule->entries[0].key[1] &
+> +				  YT921X_ACL_KEYb_SPORTS_M) - 1;
+> +			dsts = FIELD_GET(YT921X_ACL_ACTc_FWD_REDIR_DPORTS_M,
+> +					 action[2]);
+> +			if (src != port && !(dsts & BIT(port)))
+> +				continue;
 > +
+> +			aclrule->sw_assisting =
+> +				!!(dsts & priv->ports[src].isolation_mask);
+                                          ^^^^^^^^^^^^^^^^^
 
 [Severity: High]
-Can sw_assisting go stale after the rule is installed? The isolation mask
-is read only once, when yt921x_acl_rule_ext_parse_flow_action() parses the
-rule, and the result is cached in aclrule->sw_assisting.
+Can this read past the end of priv->ports[]? The source port field is not
+shifted down before ffs(), and tc.h has:
 
-At this commit, yt921x_acl_commit() is called only from yt921x_acl_add()
-and yt921x_acl_del(). Nothing rechecks the REDIR vs TRAP choice after
-that.
+#define  YT921X_ACL_KEYb_SPORTS_M		GENMASK(20, 10)
+#define  YT921X_ACL_KEYb_SPORTn(port)		BIT((port) + 10)
 
-Several paths in chip.c rewrite PORTn_ISOLATION and isolation_mask but
-leave installed ACL rules alone:
+So a rule on port p gives src = p + 10. For p >= 1 that is 11..20, but
+ports[] only has YT921X_PORT_NUM (11) entries. For p == 0 it reads the
+isolation_mask of port 10 instead.
 
-drivers/net/dsa/motorcomm/chip.c:yt921x_userport_standalone() {
-    ...
-	ctrl = ~dsa_cpu_ports(ds);
-	res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port), ctrl);
-	if (res)
-		return res;
-	pp->isolation_mask = ctrl;
-    ...
-}
+The other decoders of this field, yt921x_acl_find(), yt921x_acl_add() and
+yt921x_acl_del(), all use FIELD_GET(YT921X_ACL_KEYb_SPORTS_M, ...). Should
+this be something like:
 
-drivers/net/dsa/motorcomm/chip.c:yt921x_isolate() {
-    ...
-		priv->ports[i].isolation_mask |= mask;
-    ...
-}
+	src = ffs(FIELD_GET(YT921X_ACL_KEYb_SPORTS_M,
+			    aclrule->entries[0].key[1])) - 1;
 
-drivers/net/dsa/motorcomm/chip.c:yt921x_bridge() {
-    ...
-		res = yt921x_reg_write(priv, YT921X_PORTn_ISOLATION(port),
-				       ctrl);
-		if (res)
-			return res;
-		pp->isolation_mask = ctrl;
-    ...
-}
+The same offset also breaks the filter above. Because src != port is
+almost always true, rules sourced on the port whose bridge state changed
+are skipped unless they also redirect to that port.
 
-For example, say swp1 and swp2 are both in br0, and this rule is added:
+As an example, take a non-skip_sw flower rule on port 1 that redirects to
+port 2. A bridge join or leave on port 2, or a BR_ISOLATED or
+BR_HAIRPIN_MODE change there, calls yt921x_acl_recompute(priv, 2). The
+rule passes the dsts & BIT(2) check, and priv->ports[11] is read. That
+value then decides whether yt921x_acl_commit() writes a REDIR or a TRAP
+action to YT921X_ACLn_ACT.
 
-  tc filter add dev swp1 ingress flower [skip_sw] \
-      action mirred egress redirect dev swp2
+The later patch in this series, "net: dsa: motorcomm: Reject bridge flags
+that break redirect rules", does not touch yt921x_acl_recompute(), so the
+problem is still there at the end of the series.
 
-BIT(2) is clear in the mask for swp1, so the rule is installed as REDIR.
-Then either swp1 or swp2 leaves br0, or BR_ISOLATED or BR_HAIRPIN_MODE
-changes.
+> +			entid = YT921X_ACL_ENT_PER_BLK * blkid + i;
+> +			res = yt921x_acl_commit(priv, entid, aclrule->mask);
+> +			if (res)
+> +				return res;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
 
-Isolation now blocks port 2, but the ACL entry still redirects to it.
-Would those frames be dropped in hardware without software ever seeing
-them? That is the case the commit message describes. For a skip_sw rule,
-tc would also still report the rule as offloaded.
+[Severity: Low]
+This calls yt921x_acl_commit() for every rule that passes the filter,
+whether or not the newly computed sw_assisting value differs from the
+one already programmed. Each commit rewrites the 96-bit action, the key
+and mask of every entry in the rule, and the block KEEP, ENTRY and CMD
+registers. All of that goes over MDIO while reg_lock is held in the
+bridge join, leave and flags paths.
 
-The reverse case looks wrong as well. A rule installed while the ports
-were isolated stays trapped to the CPU after they become bridged.
+FLOW_ACTION_DROP rules also get past the action check here.
+yt921x_acl_rule_ext_parse_flow_action() encodes them as
+YT921X_ACL_ACTc_FWD_EN | YT921X_ACL_ACTc_FWD_REDIR with an empty DPORTS
+field. For those rules dsts is 0, so sw_assisting always comes out false
+and the commit just writes back the action that is already there. Once
+src is decoded correctly, every non-skip_sw drop rule sourced on the
+port would be reprogrammed on each bridge change. The same applies to
+redirect rules whose destinations are not affected by the isolation
+change.
 
-Later commits in this series fix part of this:
+Nothing breaks functionally, but would it make sense to skip rules with
+dsts == 0? yt921x_acl_commit() could also be called only when
+sw_assisting actually flips, for example by computing the new value into
+a local, comparing it with aclrule->sw_assisting and continuing if they
+match.
 
-"Reject bridge flags that break redirect rules" rejects flag changes that
-would break skip_sw rules.
-
-"Recompute redirect rules on bridge changes" adds yt921x_acl_recompute()
-for non-skip_sw rules. Its own comment says skip_sw rules are not fixed up
-on bridge leave, because port_bridge_leave() cannot fail. So a skip_sw
-redirect installed while bridged would still drop traffic silently once
-either port leaves the bridge.
-
-yt921x_acl_recompute() also seems to derive the source port without
-FIELD_GET():
-
-	src = ffs(aclrule->entries[0].key[1] &
-		  YT921X_ACL_KEYb_SPORTS_M) - 1;
-	...
-	if (src != port && !(dsts & BIT(port)))
-		continue;
-
-	aclrule->sw_assisting =
-		!!(dsts & priv->ports[src].isolation_mask);
-
-YT921X_ACL_KEYb_SPORTS_M is GENMASK(20, 10), so src would be the real
-port plus 10. Two things follow from that:
-
-- The src != port check would skip rules whose source is the changing
-  port. For example, after swp1 leaves the bridge, its redirect to swp2
-  is never recomputed.
-
-- For rules that match through dsts, src can be as large as 20, but
-  priv->ports[] has only YT921X_PORT_NUM (11) entries. Does that read
-  priv->ports[] out of bounds?
-
-If so, this problem would still be reachable at the end of the series,
-for both skip_sw and non-skip_sw rules. Could isolation changes re-commit
-the affected ACL actions?
-
-> @@ -1301,8 +1318,20 @@ yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
->  	aclrule = aclblk->rules[binid];
->  
->  	/* Write actions */
-> -	res = yt921x_reg96_write(priv, YT921X_ACLn_ACT(entid),
-> -				 aclrule ? aclrule->action : zeros);
-> +	if (!aclrule || !aclrule->sw_assisting) {
-> +		res = yt921x_reg96_write(priv, YT921X_ACLn_ACT(entid),
-> +					 aclrule ? aclrule->action : zeros);
-> +	} else {
-
-[ ... ]
-
-> diff --git a/drivers/net/dsa/motorcomm/tc.h b/drivers/net/dsa/motorcomm/tc.h
-> index cc53f148d690f..81c29a8eec5ac 100644
-> --- a/drivers/net/dsa/motorcomm/tc.h
-> +++ b/drivers/net/dsa/motorcomm/tc.h
-> @@ -349,7 +349,11 @@ struct yt921x_acl_rule {
->  	enum tc_setup_type type;
->  
->  	u32 action[3];
-> -	bool sw_assisted;
-> +	bool sw_assisted:1;
-> +	/* not a TRAP rule, but installed as trapped as some conditions are not
-> +	 * met
-> +	 */
-> +	bool sw_assisting:1;
-
-[ ... ]
+Or is the unconditional rewrite intended to resync the hardware after
+an earlier failed commit? sw_assisting is updated before
+yt921x_acl_commit() runs, so after a failure the software state and the
+hardware can disagree.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129115556.1669188-1-mmyangfl%40gmail.com
