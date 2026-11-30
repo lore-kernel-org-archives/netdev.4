@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006254;
-	b=TL8tnSAOngcSbPtJqaXmiKDq9IJmMLN6oQPI292mXRl/lZvmQAuhx83WMzCytoqbV7rv
-	 nJ0kXD/VaELGk/OvPlXnW5NDDHENnQVjqIbLbDSce/B+/0Yx/cFM9DrYAGJ013poSUxPL
-	 djXEgl3OQqnctkr2gh97BNVdHMWKaXFakHtFhv7uCbdgYI3y/umrg0+LJN0W+vuaqh15m
-	 Yn7XYY+cxwktP9xcWxbm2r0rjJc7EqwKzluBsRO/eXFQl/dVtIKLMdVQj9GW5uQgRL1dN
-	 GOOL7hyM40gCbVMQXTdR+NGSmL+8cDszb6mc09CXkTwCTDdz5wlowjnGs1As2qmGJ9A==
+	t=1796006331;
+	b=MOuCSQ5tjJ4uWUW6jMZSDUgX2bcs/2z8YdrDyt1kZSJjBxqDkngn1BZeort5oZKK6wNY
+	 S6r5rLNIxOTbiwtJp+a/UUNqQvVKDuk3MOIgFdyPnvKcM1/t3855g58fKfixyBtzqeKIM
+	 Cb9MpfLryqHHC0+gzwySP0Y8KgHmiINKxCgTLMLfEuCczq0642f1n4hrhDuKO9Lhi1GhQ
+	 q6WDgRj/YYfY1H4dN9xx/rEgp6wcBd/I/j6Rltm5lbTf3n/5EKz6GMGeZ22yRL3CTye4J
+	 ruD1r7ApUGPtYoRuksok3frYr46lSS/l8aUWmPGP+H9+q8loQ4qqzSA1M16+PQph1ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006254;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=6bhCQNhL3R1YJnA/9xwZzOojV5QZj1eGNjPz+24TASU=;
-	b=H2aVrNHjOEZEyOjt6sYsD1pv4thpccRcnA+rMEkHWyQRQ3VQtvQzLldI2yVzxNv7tf1r
-	 nW9Ymr9PB+Nw01GkWH4obCc4EOfX96RMgH3zs4f8JfIWxes1J3MuLdiZBTw1S6KMAfvna
-	 pGy/WPGSI9fB9m57Rk44xTW74934aKwf/PvwOx9pDIMS+gFRuLxaUbXEKklex9FOwgDTJ
-	 vdIc4GLlEfaOMr4vAAF/TJZPELl8FE9UqsmRGE1Ba95x9HGYPO/ytrI5BpjP3e/eAaJuo
-	 gYVxDa8b3xjJKL0yefbVgK45eDU7DbITz8/Ltpvj1IQ+1eKckJoQA0uYOc5AwVqLJ8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006331;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=cvVCqY+CnTKPfP+nXBCBckkQkrgnjwiOCyvysGodOQY=;
+	b=bK9ZRUK3KSylMLmA5StC2O+o9CbI0bl70Cba/K6tilY/TjLRgAo7rayC1pvh/CexnZwH
+	 6TNiSChaB666AmOe8jPOkyF1t9jiEo1xJwW5CpG6MRLijJ9S4XLRnyH1eNcrUF5jlB4Jb
+	 xWwgG3sxUT5fkEHjNzsSrSaxj1XsBqgRLkC71RyV6lWZplQMYdUs+WDaiG0couj5+UqdT
+	 PQMvhlXrkVjcqlD07NTsHimgc4mW0iskzA0LNz0raQE79ZGdN83EXqq58nagY+TZC/moS
+	 N+4d3hNO0YrljxvNjnYXRD3t430USORgbFaXd8sebSGAGYc4D6oiWpBaFMQQ0OSI96g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=IUs0kavj;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KAaeoQ56;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68904606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 02:37:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68904606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F406606A33D
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 02:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F406606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=IUs0kavj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=6bhCQNhL3R1YJnA/9xwZzOojV5QZj1eGNjPz+24TASU=; b=IUs0kavj0UyBB+A7gUbgWN4Wjs
-	LPicSC1ziVrFdXhOcoqJAWfyO1NoMgDe7S0txs0a3anqQssS3XyBc8FebqfiswHbwkReZH1rI/hMe
-	9FNjh4TitKnDW+Tasjnfp9207yGvNyuw80kx1G33Kbq6rXyTz7G8QqCKGTkAcgI97VH0=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xXrGW-002G65-PL; Mon, 30 Nov 2026 03:37:16 +0100
-Date: Mon, 30 Nov 2026 03:37:16 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	kernel@collabora.com, netdev@vger.kernel.org
-Subject: Re: [PATCH net 03/14] net: phy: as21xxx: Fix LED index bounds check
-Message-ID: <e9d19a03-0a81-4063-b3a2-e5f739bb024f@lunn.ch>
-References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
- <20261130-as21xxx-fixes-v1-3-1bd2eae6ccbc@collabora.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KAaeoQ56
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=cv
+	VCqY+CnTKPfP+nXBCBckkQkrgnjwiOCyvysGodOQY=; b=KAaeoQ56cXQWXnMJbp
+	9IFbd+YSE++gcfQ7Q6PUcbZIJMoVPcyJ+eQU9HOfSR7tnXGQPqKjZv+S1S1p2o2w
+	hbm/TrBE9avUbVxaoY2FRqqtRAjXdvkQh5SxUZJNWBSJN17/rYBgHzhEz6HvYKQa
+	GRwsrBglWSB2k2QLpxnYpz4OA=
+Received: from Precision-7960.. (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDH7wOH4Qxrij_ZLw--.6755S5;
+	Mon, 30 Nov 2026 10:38:05 +0800 (CST)
+From: Hans Zhang <18255117159@163.com>
+To: andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
+	Hans Zhang <18255117159@163.com>
+Subject: [PATCH 3/4] net: ethernet: smsc9420: propagate mdiobus_register() errors
+Date: Mon, 30 Nov 2026 10:37:44 +0800
+Message-ID: <20261130023745.820141-4-18255117159@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130023745.820141-1-18255117159@163.com>
+References: <20261130023745.820141-1-18255117159@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,31 +68,37 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-as21xxx-fixes-v1-3-1bd2eae6ccbc@collabora.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDH7wOH4Qxrij_ZLw--.6755S5
+X-Coremail-Antispam: 1Uf129KBjvdXoW7JFyxGrWkuw43Cr13ur48JFb_yoWfKrcE9a
+	18Zr13JFZ5GF1Ykay0kr13Zr9F9F4kWr4fur1jg3y5Aa4293WUX3Z8ur1rAwn5ur1FyFZx
+	A34aga9rA34xKjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xRveHD5UUUUU==
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7A15HWsM4Y0LGwAA3e
 
-On Mon, Nov 30, 2026 at 02:55:10AM +0200, Cristian Ciocaltea wrote:
-> The LED indexes are zero-based, so valid indexes are strictly less than
-> the number of LEDs, AEON_MAX_LEDS.  However, the LED ops only reject
-> indexes greater than AEON_MAX_LEDS, which wrongly accepts an index equal
-> to AEON_MAX_LEDS, one past the last valid LED.
-> 
-> Such an index makes VEND1_LED_REG() compute an address outside the LED
-> register block.  A bogus LED node in the device tree can then cause
-> reads and writes of an unrelated vendor register.
-> 
-> Reject indexes greater than or equal to AEON_MAX_LEDS so that only valid
-> LED indexes are accepted.
-> 
-> Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
-> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+mdiobus_register() can return -EPROBE_DEFER.  Return that error instead
+of converting every failure to the initial -ENXIO so the driver can
+defer correctly when probed from async context.
 
-I'm not sure a Fixes tag is justified. Does this actually bother
-anybody? It requires a broken DT blob. Does mainline have one?
+Signed-off-by: Hans Zhang <18255117159@163.com>
+---
+ drivers/net/ethernet/smsc/smsc9420.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-I suggest this goes via net-next.
+diff --git a/drivers/net/ethernet/smsc/smsc9420.c b/drivers/net/ethernet/smsc/smsc9420.c
+index 0c97211b6254e..6b563b0c7cb06 100644
+--- a/drivers/net/ethernet/smsc/smsc9420.c
++++ b/drivers/net/ethernet/smsc/smsc9420.c
+@@ -1153,7 +1153,8 @@ static int smsc9420_mii_init(struct net_device *dev)
+ 	/* Mask all PHYs except ID 1 (internal) */
+ 	pd->mii_bus->phy_mask = ~(1 << 1);
+ 
+-	if (mdiobus_register(pd->mii_bus)) {
++	err = mdiobus_register(pd->mii_bus);
++	if (err) {
+ 		netif_warn(pd, probe, pd->dev, "Error registering mii bus\n");
+ 		goto err_out_free_bus_2;
+ 	}
+-- 
+2.43.0
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-
-    Andrew
