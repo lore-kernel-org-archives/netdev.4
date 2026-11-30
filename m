@@ -1,99 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018219;
-	b=UkmUSgyeqy4U69oTrvUq3rGv7bnzmAWnOgxpp64+NftGn4pVbExuIH9Q9DzjPD+UxHTd
-	 AhXrt8hD1YGkscmpNoZhA+sEa6YwUbINJgeWgDCHtQnuKkIvt/wiVtd+R1jvYgK9d4Hkb
-	 rHsoNS5LPXwQAcP01A/oAgfdtO36ZLMc4uepihxPhUvKQ8CRXtzHxk94cWkkowfowB6g7
-	 tFaYVnWlo69p8yUUqaHHnucwyiJgZscsS1zqM4G9GNWHFMOVylKePUgkiJrxxnlMc3uGQ
-	 W59hhkpJAVuOSzgdRBUW1JLoLNssZQbE6W+dNGflBJN13YqsGWbgYuqlGdkpsrqqxgw==
+	t=1796018270;
+	b=Kgj4TvAq6r67ZbtD5UClsbNsFn1OLbTXfW65KN1+G/Nh3ZIXNn9ZVKkROlmL8uVrSivj
+	 0YV+8nwsyBBRZT96RCnr9NM2WKy05RkCOayaYlEGpiLeyuPBbhgykADTs42bf5FXc7jqf
+	 mfErnQCi4P7yKeRq7UyH5rHG8XjjZ3PcsY93PafZTJJJaLFwhZDpzd1WUp1rzxajfWZgR
+	 jMjefjJVYBxPryE+T2t9KcUxdrps9u58PWMLi/FizHRO5xcdYVbv5C7FOLTGk21QmR2gY
+	 wvuUx3Lym6x7Rtg0FGvYnc2z9HHuSnrho0GIP5dzvlt3truPujt5sPfBK6a498VhY4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0DneSxctMeD1brAZoI7300rdt5M+Yn55foap0lbt/XU=;
-	b=U4lLGWVgbDaj5acQt5cxRTY3GidL9zJqrtIm7LbiWNdmOXSyFHzhvIT+zzUXwuMX3Urq
-	 WxG8YjjhG+Ek9MIxjPPq8xFGQY27N9U8FZhDCQ56RfCtxNV7j1+1ZHPCzCTUYxOTcm0QQ
-	 Lf/9RLJfv1v6FmuZ91V6d4C4F/aFIUV0MfXTjW6XixiuBGhGBOhM2EKwC92zEvNqfN9ZT
-	 V4UfuePnarHP33DjKRA9ZiHdlTfMHgyd9XTbEUSHA85ayJesbNz0My2FaqrlpVQkUmd+4
-	 PuHHKOS7NtNYw5kLzSk8F7LDY0kQb1DoOyraTn7BP8Vh4OnRVNPnleQO5md/Ehqspmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018270;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=n9mp2lqxznJfgJX3/GWUU38n9KKclpaZdoaSv9NrBfw=;
+	b=LMztslBMwy9lgUyOJF0+Ctq7nmbPLhqQUdWT7ExU1FNUuafEzWhKquywJ7QrQy6XWQ9s
+	 FuMVX06zNBLvnlThyGUB1HeEt1GhsqPytllyVFVzYdxi+/wQV9leQ6hcSsB7NULJZ5oRa
+	 OM1RmFg+d9z0kx7IvQokJH4Wv8OPA+hKXewEV9UbqXSyMmNlSfktrvVwEHkhCVqs2FDlB
+	 ih0jOIePaHUuJimc31VEodtQW2pLtKn5rgZd8l4rKgcpU2MTD7S+PJ22R9Qte2xY5Ns0j
+	 8jpjLRC6PXFtJ/xoFESKk7Q3V0yRGLxOqx1B85xRtfqyqMAQHvoGKG4EFuE6y/HSyzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QregmIv0;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ahqJuEjy;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F652606A32F
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 05:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F652606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB58606A325
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 05:57:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB58606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QregmIv0
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cde84cb8803so2810631a12.1
-        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 21:56:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796018218; x=1796623018; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0DneSxctMeD1brAZoI7300rdt5M+Yn55foap0lbt/XU=;
-        b=QregmIv0wgNYy60MMgaaif0EB5/IzjUyUmML3yWP1v8xuL3YN/D16MpnhIjryGDfKl
-         jrnNyOyNT1rknM5lr9Pje6PbEnWlZWSbWCOSoMH5V15sA6oFmOGfDJ0hF+wnUjW+aDin
-         APlsPcDkSQzJAG4sJ7WbL7GSHkXK3+J8HkhxGxaIh82RF8/APehoQe5g7zf2R1Dwv1zZ
-         udNM89/t8uwZIs20CFdYd3KOBHSwde+3FcAa/SUct4L77Br9ihwwb6o1dJ1Dv2ODBitL
-         Xf7lvD3q3LnNbhwGtwjRksNHX7OTyrgtvLM06ri+ETt4F1UyYwf/FE3GaJysI9crBqlZ
-         uA7w==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ahqJuEjy
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so3713874a91.1
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 21:57:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796018218; x=1796623018;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0DneSxctMeD1brAZoI7300rdt5M+Yn55foap0lbt/XU=;
-        b=KU5NfiTOyGgJK8mxIlBHR9NseCYFo3fApaiNq8voVhUcsUHYmHBjNeGl38vpVbh4gF
-         2HbJh2hE8RiRv8cbHI2Zn2VY3aZDqDofSoZEQFvq3dHHEBEE78qOqnT99IB0X6WX2V1Y
-         xJuAsZ+JMH4LCUb2fZJmPrNq6sULeUs+L39qLcqjsMJzFMGLw2VvIaH31Eujxmdv/wzr
-         CYFg7yK6nenDKSPshnnpryCpDAN52drj3PIFxsDFW9xMLEPy1KcqEDr14ABeG1k/Eit3
-         /dgaEpgaXG8+VdUg4DGg++FD5Eb3LmZ5DPAvrhya7fURhr1Xm40pY+3+Px2qQTY9fhSe
-         ooYw==
-X-Forwarded-Encrypted: i=1; AL+hErHym90NFicz6dX8EXyWCooUWIpMqp8oGoZw6CSXdsKDyI1VWSmv72gkK7DXbrvUN2AuQK6fEQE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eGRVwh0tuC4mYxVVX4TM+aUkXP0BZwE2Uwj5y6Kh8EV9LevF5
-	nkZ3LLLhBrSfvLNovXJ7xO2tnSUqlXZV6Zw/D/N35sN7cT3FSwqUEBF9
-X-Gm-Gg: AZFdTZdbvuNGjm56+dHM0uw6BoTzfKs1eBy7PoBKCZWHbKQ8zRqQkJ6HfkS6Wt1AIf5
-	dSbc51sVmkjLz/dSzSvDv2fpPQdZO9MehSmEWvkwbQA2/PTWvwNmTwCnJz9jzl6XD8nM5x8gxT6
-	QhHr5+618Mmp/y78hJmiwUFqrNmFFcgG8uj4zp++6Xdp5mmlfXbzi+x5i7FxoVXu5TPCU3kkLuz
-	UK8uri5oqk0pKxibHeRsxWjPG3adl7b66gT95J43Vo68PUG53nUeJPvfVF1Sih+pBdWb8lXdTgD
-	b2kcWJy8alDgryYVLdlStJkEOd4xlWUrfWYCHrA46wvVRWq8D9fzcJtYuwHNrCewbFqvglxvDW7
-	d+XZOj87g59wbvnrRw2jevEMxHzbNcdYP2RyyQr8EzoQMJ0Fv23b+jtUxT/1JZu9X62HmZoWKLN
-	RroKjlzoWoOfaSERwDMuiS1yOzCC0nADlbBSVkYPrNs/2JKHQEYXwqDof0yDyDNEzxckEcHgiU1
-	nkZKVIb90wfiwFR74TkrlpL+yDmAijsvAt6tRr3UfSBvg254AGY13SctpWIwuzhyiVAJ1bJWJaw
-	433MxJmVudq9ihtKiplUuzp3VPszYhMYgy205JJ/2VdKxcDv0NMBL43ENIg5TkcFws0=
-X-Received: by 2002:a17:90b:17cd:b0:3b0:ce1c:e74f with SMTP id 98e67ed59e1d1-3b41c8fe346mr31086105a91.27.1796018218405;
-        Sun, 29 Nov 2026 21:56:58 -0800 (PST)
-Received: from d20be28ee783.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm50685765a91.4.2026.11.29.21.56.55
+        d=1e100.net; s=20260707; t=1796018269; x=1796623069;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=n9mp2lqxznJfgJX3/GWUU38n9KKclpaZdoaSv9NrBfw=;
+        b=bDCLUtfBNhx+KQHWTl+Fe4V6oVh+24e4dUF8b81fMG9wqXBuWnNvspM7GU2ZRzfhiM
+         pNMZjUeRo21VCMfFqviWuQYGf8ygrYill2/R7rzWzFGpiIBfezfmDdpQDIaUob30BgE/
+         myQkmyhI88nQuXr7w+xB7QdOgB7+dQzqHzaYAOlUsGG92rbLBOoQF0CQu91ljua2s33A
+         CiOoSwQ34CXc4kWP5TyYZaouW8pFskQXn25b/OYcBkSmUrIfD4a7QjAgb2o/tQA7nH1s
+         KLAVT1Ff1xex7SoeCldC9yYjBappMBBJEqHK6v9NDu1EPb9yuk6QX5RCYrSnjSouDGV7
+         /LZA==
+X-Gm-Message-State: APuU4Z83DXdBpntFd5Lsb/eUG7622/9QIosMw5RM5GCgJgIPuEkaDtCg
+	8+Rr6Ls/rlWwEQpIRKJ/+XX3jjfZMjzT4lKYOz3WQJST4L4ieSxLbPOocFfvh5C3ObpZ4njxQw5
+	dZxUqDz5qY+ZvJYJscd6D/7xodVahAA+JRnsoow3pP8dBZP/2JOfohJ7HCe4N1IN+eKhP+hYh7y
+	yX4/bEo0hICHDL3mHdvBnAr9UphB9fPbDxhm08CsoEc6AlTlkyiXM8qvFzD2YiIBDsoRUckwIHs
+	rRUEuZeAw==
+X-Gm-Gg: AZFdTZdubupu0ZZ4h25MdOrjlGW67Cfk22gp3Syditcgg9h2n8CTgbbYUQPFnhVRDqB
+	RcuX7bWsb0S9IBYOPmPp+8/dVk5X1lbdkmp2Cn+Uupk2rUA/lWQUVrZ6X8XJUdBcpgJUcify7AX
+	+neSWcNeKh0kSzJZmc837B1NHaSPYu2pREr/Q5ecGlcubkWQmSsiI64ykqPcZkNxocW/vClMr/B
+	yWetSKIEQzr5r+wMIoKKb+7D0FnXaPkIsvqCjlPKQ2NRhLrkfMgd4/ts30zZ8b0JUN7MJSfsk56
+	BtFcsTR4g3yx+iXY8HPPnEDeWiNoT3f2q5q7Ve/2A4dHj8BYeQJTKspvYaCuik5czYC9j9tH5Nm
+	Cm3oXgDoBIr/j61oqx8cXbl4aIMXwnnqyQfSVGBS1zPYY+5NMLa+SyTgpfiHyua0hJmoqOVW56t
+	5fERdHdjLCmuK89VcBBENVkrt5SQfE3t3TXPkt
+X-Received: by 2002:a17:90b:1c08:b0:3b3:b632:7f2b with SMTP id 98e67ed59e1d1-3b41c98a3fdmr28838660a91.51.1796018269339;
+        Sun, 29 Nov 2026 21:57:49 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b4062eb7cdsm21703670a91.8.2026.11.29.21.57.48
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 29 Nov 2026 21:57:49 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5b37993ecso692738c88.0
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 21:57:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796018268; x=1796623068; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n9mp2lqxznJfgJX3/GWUU38n9KKclpaZdoaSv9NrBfw=;
+        b=ahqJuEjybskoL1MyfM6sknmUgYGjLn/vvG6ROE6N+HCuyw/SeP/Pei70J43l51RAdm
+         4SKBFJPF/LZpK4qrayMOfOxSSfhX+/KdDTwpEKZ6O3FUfKsD1rbErsGK4DWf9lJ0+6+b
+         7ahIjNVmddaPrkwaz1XbK0JpzUaqree810rGg=
+X-Received: by 2002:a05:701b:2616:b0:1b3:ba92:145a with SMTP id a92af1059eb24-1b5568e0a27mr28365272c88.19.1796018267721;
+        Sun, 29 Nov 2026 21:57:47 -0800 (PST)
+X-Received: by 2002:a05:701b:2616:b0:1b3:ba92:145a with SMTP id a92af1059eb24-1b5568e0a27mr28365250c88.19.1796018267014;
+        Sun, 29 Nov 2026 21:57:47 -0800 (PST)
+Received: from H5-S1 ([192.19.203.250])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm111911159c88.14.2026.11.29.21.57.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:56:58 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Breno Leitao <leitao@debian.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 1/1] netdevsim: fix the inverted queue count check in flow control
-Date: Mon, 30 Nov 2026 14:56:50 +0900
-Message-ID: <179601706910.5004018.0001.158406812152456751@gmail.com>
-In-Reply-To: <179601706910.5004018.0000.310885856232254824@gmail.com>
-References: <179601706910.5004018.0000.310885856232254824@gmail.com>
+        Sun, 29 Nov 2026 21:57:46 -0800 (PST)
+From: Vikas Gupta <vikas.gupta@broadcom.com>
+To: davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bhargava.marreddy@broadcom.com,
+	rahul-rg.gupta@broadcom.com,
+	vsrama-krishna.nemani@broadcom.com,
+	rajashekar.hudumula@broadcom.com,
+	dharmender.garg@broadcom.com,
+	ajit.khaparde@broadcom.com,
+	Vikas Gupta <vikas.gupta@broadcom.com>
+Subject: [PATCH net-next v11 00/10] add features to bnge
+Date: Mon, 30 Nov 2026 11:27:26 +0530
+Message-ID: <20261130055736.2306367-1-vikas.gupta@broadcom.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,65 +118,124 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-nsim_start_xmit() maps the TX queues of the sending device onto the RX
-queues of its peer, and flow control relies on one TX queue per RX
-queue: nsim_stop_tx_queue() stops TX queue N when RX queue N is full,
-and nsim_start_peer_tx_queue() wakes TX queue N after polling RX queue
-N. Both skip this unless the queue counts match, but they compare the
-wrong pair, the RX device's real_num_tx_queues with the TX device's
-num_rx_queues.
+Hi,
 
-A device with 8 queues whose channels were reduced to 1 with ethtool -L
-passes this check once it is relinked to a peer with a single queue. If
-one of its upper RX queues still holds traffic from the old peer,
-nsim_start_peer_tx_queue() wakes a TX queue that the peer does not have:
+This series adds ntuple filter, RSS context, and flow steering
+support to bnge driver.
+Patch 1 is a pure refactor (no functional change) that relocates the
+filter and VNIC related code into the appropriate files. Patch 7 drops
+the refcount usage from L2 filters, also with no functional change.
+The subsequent patches then add the ethtool commands for configuring 
+ntuple flows and RSS contexts.
 
-  BUG: KASAN: slab-out-of-bounds in nsim_poll (include/linux/netdevice.h:3834 drivers/net/netdevsim/netdev.c:60)
-  Read of size 8
-  Call Trace:
-   <IRQ>
-   nsim_poll (drivers/net/netdevsim/netdev.c:409)
-   __napi_poll.constprop.0 (net/core/dev.c:7997)
-   net_rx_action (net/core/dev.c:8217)
+Thanks,
+Vikas
 
-Compare the TX device's real_num_tx_queues with the RX device's
-num_rx_queues in both places. The polled RX queue index is below the RX
-device's num_rx_queues, so the queue woken is then always inside the
-peer's TX queue array. nsim_set_channels() can change
-real_num_tx_queues of the other device at the same time, so read it
-with READ_ONCE().
+v10-v11:
+    - Addressed valid comments from Sashiko
+      https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125115434.2080590-1-vikas.gupta%40broadcom.com
+      The fix is in patch 10. The other medium/low findings in the
+      remaining patches need no changes from v10.
 
-Fixes: ff2ac4df58ad ("netdevsim: implement peer queue flow control")
-Suggested-by: Willem de Bruijn <willemb@google.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
----
- drivers/net/netdevsim/netdev.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+v9-v10:
+    - Addressed valid comments from Sashiko
+      https://sashiko.dev/#/patchset/20261123100746.1975030-1-vikas.gupta%40broadcom.com
+      https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261123100746.1975030-1-vikas.gupta%40broadcom.com
 
-diff --git a/drivers/net/netdevsim/netdev.c b/drivers/net/netdevsim/netdev.c
-index eebc02ccc4a9..b0c4c00577e9 100644
---- a/drivers/net/netdevsim/netdev.c
-+++ b/drivers/net/netdevsim/netdev.c
-@@ -53,7 +53,7 @@ static void nsim_start_peer_tx_queue(struct net_device *dev, struct nsim_rq *rq)
- 
- 	/* TX device */
- 	peer_dev = peer_ns->netdev;
--	if (dev->real_num_tx_queues != peer_dev->num_rx_queues)
-+	if (READ_ONCE(peer_dev->real_num_tx_queues) != dev->num_rx_queues)
- 		goto out;
- 
- 	txq = netdev_get_tx_queue(peer_dev, idx);
-@@ -73,7 +73,7 @@ static void nsim_stop_tx_queue(struct net_device *tx_dev,
- 	/* If different queues size, do not stop, since it is not
- 	 * easy to find which TX queue is mapped here
- 	 */
--	if (rx_dev->real_num_tx_queues != tx_dev->num_rx_queues)
-+	if (READ_ONCE(tx_dev->real_num_tx_queues) != rx_dev->num_rx_queues)
- 		return;
- 
- 	/* rq is the queue on the receive side */
+v8-v9:
+    - Addressed valid comments from Sashiko
+      https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261116140653.1685797-1-vikas.gupta%40broadcom.com
+      https://sashiko.dev/#/patchset/20261116140653.1685797-1-vikas.gupta%40broadcom.com
+
+v7-v8:
+    - Addressed valid comments from Sashiko
+      https://sashiko.dev/#/patchset/20261114074742.1484603-1-vikas.gupta%40broadcom.com	
+
+v6-v7:
+    - Addressed valid comments from Sashiko
+      https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261106093524.838341-1-vikas.gupta%40broadcom.com
+      https://sashiko.dev/#/patchset/20261106093524.838341-1-vikas.gupta%40broadcom.com
+
+v5->v6:
+    - Addressed comments from Sashiko
+      https://sashiko.dev/#/patchset/20261103123651.442893-1-vikas.gupta%40broadcom.com
+    - Fix inline keyword use in C file.
+
+v4->v5:
+    - Addressed comments from Sashiko
+      https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260928061307.1172344-1-vikas.gupta%40broadcom.com
+
+v3->v4:
+    - Addressed comments from Sashiko
+      https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260917064548.773334-1-vikas.gupta%40broadcom.com
+      https://sashiko.dev/#/patchset/20260917064548.773334-1-vikas.gupta%40broadcom.com
+    - The patch count drops to 10 now that the HSI patches have been merged.
+
+v2->v3:
+   - Build fix.
+   - Addressed comments from Sashiko
+    https://sashiko.dev/#/patchset/20260908093053.2596020-1-vikas.gupta%40broadcom.com
+    Below Sashiko comments are not valid:
+     Patch-8: 
+                Comment under bnge_toeplitz().
+                 Explanation: bnge_toeplitz() is not used for aRFS.
+     Patch-9:
+                Comment regarding bnge_clear_usr_fltrs().
+                 Explanation:
+                  Both bnge_clear_usr_fltrs() (only invoked while the
+                  interface is down) and bnge_grxclsrule() execute
+                  under the netdev instance lock, so they are
+                  serialized and never touch the filter list at the 
+                  same time.
+      Patch-10: 
+                Comment "Does this direct dereference of the MAC
+                header need a linearization ...".
+                 Explanation: ndo_rx_flow_steer runs on the RX path
+                after eth_type_trans(), which already accesses and
+                pulls the Ethernet header.
+
+                Comment Related to bnge_cfg_ntp_filters().
+                 Explanation:
+                   bnge_cfg_ntp_filters() runs from bnge_sp_task(),
+                   which holds the netdev instance lock while executing.
+v1->v2:
+   - Build fixes.
+   - Addressed comments from Sashiko
+   https://sashiko.dev/#/patchset/20260814011435.194631-1-vikas.gupta%40broadcom.com
+
+Vikas Gupta (10):
+  bnge: restructure VNIC and filter code
+  bnge: add NTUPLE/ARFS VNIC
+  bnge: add helper functions for multi RSS contexts
+  bnge: add RXFH ethtool support
+  bnge: add ethtool support to manage RSS contexts
+  bnge: remove refcount from L2 filter
+  bnge: add NTUPLE filter infrastructure
+  bnge: add NTUPLE filter support in ethtool
+  bnge: add aRFS flow steering ndo support
+  bnge: add cpu_rmap support for IRQ affinity
+
+ drivers/net/ethernet/broadcom/bnge/Makefile   |    4 +-
+ drivers/net/ethernet/broadcom/bnge/bnge.h     |   28 +-
+ .../net/ethernet/broadcom/bnge/bnge_ethtool.c | 1140 +++++++++++++++++
+ .../net/ethernet/broadcom/bnge/bnge_filter.c  |  839 ++++++++++++
+ .../net/ethernet/broadcom/bnge/bnge_filter.h  |  137 ++
+ .../ethernet/broadcom/bnge/bnge_hwrm_lib.c    |  192 ++-
+ .../ethernet/broadcom/bnge/bnge_hwrm_lib.h    |    9 +-
+ .../net/ethernet/broadcom/bnge/bnge_netdev.c  |  689 +++++++---
+ .../net/ethernet/broadcom/bnge/bnge_netdev.h  |  102 +-
+ .../net/ethernet/broadcom/bnge/bnge_resc.c    |  164 ++-
+ .../net/ethernet/broadcom/bnge/bnge_resc.h    |   11 +-
+ .../net/ethernet/broadcom/bnge/bnge_vnic.c    |  379 ++++++
+ .../net/ethernet/broadcom/bnge/bnge_vnic.h    |   96 ++
+ 13 files changed, 3423 insertions(+), 367 deletions(-)
+ create mode 100644 drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+ create mode 100644 drivers/net/ethernet/broadcom/bnge/bnge_filter.h
+ create mode 100644 drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+ create mode 100644 drivers/net/ethernet/broadcom/bnge/bnge_vnic.h
+
 -- 
-2.43.0
+2.52.0
 
