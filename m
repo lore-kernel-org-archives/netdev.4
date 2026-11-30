@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.36
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.0
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043898;
-	b=xyd036eR36rQjkgT7pmQ7gG/68Dl9wTkGXk8mH4RSn/xzp51DgtKBEqUaBuzoqQNXsuM
-	 otemUMgq+KW91g3R/QuXwdyHcHXL668fnM1oujX/JPLfwQ6l96IL/biHD+elvD5EvRisI
-	 7Ah8EojnpRilB7RXc79tv2xDRIfiqLsc7WBKmadgRu503SloLNoSnZBlJlC8DJdo0qfPu
-	 zlp37uxgYXNKRZFghVEtzdp+O+BnPKWF4hA1lTdpcQ/upbqOQO1iAfq1jj5wtUxnrb1io
-	 vbOSMWH6gd9Itg10XKYayu8Mxz7yeO8Ac6jhBQCBH92ABlibpt3lMz96G309XnthhTA==
+	t=1796043907;
+	b=SghOTuiulDe35Foc2E8E9A0Yv55oyM/LeEL1hKCij9xQ1HI+KstfB9E6WIzqGsdRtzdK
+	 /B4//ymdUMMM8G+i3mLf2qb0xahGtd62/7mXrAY8Y19W8WziuGaT13ALm1ElEbXkMBiMQ
+	 p2sTDQJhCluZk/r+E6v8ysm1lzI45OiXyJBxHEJRqVm+ZvblfZLJdxbf7GaWfZUB6mCPC
+	 3WaacPOgg/Nh4y3d3v5x0tYwh9Po0hc+UcWEcnNllpumcVxiF+7/l/cRe3dXnz2vahF2V
+	 f26O5iQ4l8GyejZrMxpJThFxrojRfoe0o4fXjP5LAmCaJMFLHxGgpsYzOTBRH+Jsj4g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043907;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PyaaP25FVys55EQQ5uN/539pOwcopBwzEAXwZOOtXwQ=;
-	b=EbgAT5JBsO8zFe8N47xm/YqRF7VgpaT7K+9wZ32NyVj+FWZhZc+l7AMDsfBYLNPmARbW
-	 sbfJm0yuA9xtPvXWloEo+PCxrDoXL3T6ZHCGTu5OpE3/xCTCd+hVHPgAe4dJs4cbakIVa
-	 CagaCRvVq+ln+4H+V3aCN4upBbLvJ+EgarY4l3A7HbX2Qr2pOLAXy+QOG2H+T8/A5ZZuk
-	 epsNGrTY9e87JqMfSYE5yU3uy/aSJ/69IC8858kh7Mm43PfW1fa8UqMXdPVJ7Yfu49teR
-	 6tmuuLfdXsiIwjwYjSTKQ5zjsyiV1lEOTJzsLy/sljvOJ5GRRO/GfrqV1XnsoyG2PTQ==
+	bh=ttLfwP9L2MQs1XS1I0Hxfqb2lkA43Ax9oIFvhq6v7Yk=;
+	b=XQNovK+SmCrfxDMBOcBzrvFKCnHwpNZB5wGqO8s3PZwV9gciWWYXmXQVAkd4bYEbR89x
+	 0JWM1PPRoHQb1e3//XLsNfrm/m+5tpvrWR/Z0DoFTeGZ5qAGskv0W0M/jejT1Orcr+X3M
+	 dQ89Fw9NNoLe5YFlFj021994uabpMZ+9fCJgiPtJvq9w6PTYlYnSwKaxNbyZQkLB82cxy
+	 zTsqX3+AiLeDwgWZWs16vQIqTExCBg3VUvm4N/JQhTOXtpPytu3GojQv9/qZnFCYRxyAg
+	 huSdRl1buKOjxBkGP+2GJtvboCL1/raFYwKhHnJhXpX1Qtx2vdtweB2UfA5xJeUHM3Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GSshBkGr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.36
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012036.outbound.protection.outlook.com [40.93.195.36])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YxQOaxxQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.0
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011000.outbound.protection.outlook.com [52.101.52.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09461606A32F
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09461606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377CF606A325
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 13:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 377CF606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GSshBkGr
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YxQOaxxQ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YvTGh4miyfe9oaloD81kGfeJDBZs+OahV+G1Y5/rShS7YNPM+aALE/RO7NbHI1457mMsxdO0EEgm1AV/+mZ6DMa77bwxmrjlmUjqoOq0Xv8LkfgaeE8XhK2CP+Jc5eTEFYgwUzqVoMNqQGHZm6FNSY7aEaiW7XtVgLq2BAtKHIwW4uC4MpS4Bm2rRXkvFWnkuVApf9/0U/uJo5BRjQCg0PtL+LI4ExxCpyEeErfLmtrz1VyjCLRi2aSmBuCJr8B4L0TdHMKUY9yW/qTWANsd5tQp3G1o1ZfPcgRvFBdwlaaCBhUGZTBxlECQOzBqToHeG1Y79F2yl/clM3noYCbIAQ==
+ b=dVCATtLjEhj5YcgHo6wDTqQKU0NEixUxi4sbPsWY1MoHbhbh07BHHsULDsjN9/xTxxDy7KPP+8H0KBNBauZ5GAh09uNeT22E83WDhSB3z9bN/erY7PrCWkRwO5ujfGX172QyEmesTQY67AYPw4uy4LWqMXhL18xIgygvNqVtOn63FHyrKTzJvrhkKft1EPqV5nxZ029slfeSBRtAKo7CMSDG6+jGGPpS+WDg2sWZ1UyjHgB4ZVPFuIsyxCzmyv7XU8d0xsMtca6ah9pvt87Qyw0DecZnrn6omcNN67AEtCZesuv9QpnJ2FOwuMrWdayCPwois5kjl7nU2a6AcB2Rsg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PyaaP25FVys55EQQ5uN/539pOwcopBwzEAXwZOOtXwQ=;
- b=a2Y4PY6a2lJcLyt7FdKElaUlvAbvsULEE/qZBM5e/pSlrKrQCSVqh/PQ4Tqzk8S9LTey/wTXHbU0x9lZ2Uengj6d+6IVGYSgd6ak0dn4bIf9KDh0zrwogoDKCG1UWZsnw22EAkihMG14AtDUD/Tq5GsKYt3EGKkxDxmv+XtOcuHyyGNQIzaLxescv7efqChvT7u6vwqqbU6fQcrhKpfxRB7Enfx98GYpzGsD8UBhaQu3yg9mzrQAUmoCaGR9FaY3sGRZclcFmuRgdY1QTKH6IDXYFZXXME9EO1D9O/LW6q7U60hFFljG4d5jyrbMBox0IHg4dAbbb2djW1XIKvmvcA==
+ bh=ttLfwP9L2MQs1XS1I0Hxfqb2lkA43Ax9oIFvhq6v7Yk=;
+ b=eB5LQx5Mr4sXi/i6BssIVFB5b7gFbLUAL+EfQWi+0s9c4pgcPrhdNbNSLhBunlnRExz7Q97o/FJmgg7aUjYA9E+iIhPAJrgttD933ATzm/St47MUCMcK2/Dn5dL6CAMeW7hz6dWRQjwX+DWWSPyHIqugwgEXldX+hCCynOVOIBQwfKQgz8Lh+cZa8+e/g5RBRqVye3P2yM6v5jqVuNQxEE5WAHv5SRI+m773c24mFA3Dgd1wCBXGVT9ibI1sg8FoiNou+z+oVVHbF9DOIkiJ3WKSSQF1IDK6Y1Od01lk9aoAbOr2pVfWaE5vnGXzt2e80mHdlfokVuYz/146vlJCFA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=davemloft.net smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PyaaP25FVys55EQQ5uN/539pOwcopBwzEAXwZOOtXwQ=;
- b=GSshBkGrwCuT0C+Q493H9MBqWjSNclOvi9nFNSvoIH7u6OHHAv5tmwl+V/j80GIwky1Y9kj5asZuPDWIElf9iCwlc+KcFe8zQDST5SqMEG/P8IXMga2kiEdkgmaLm/+ZTQkcLSTQwMJlAcKqM+ADpedCMr+jt2IX8isUaf2TytJ1wd58l9Ab6SQQWHzI4EfjMnmC4wAzwdusOvW0HyZ7k9gDxLEPflzqVOj9PCEajfsI+tNf3Itw57Cf4f7jopvdSnsk6oJwnaYE4SB4x3bgTO1NGggXdmB2/M1t+dH8cZ6Z48zIhD1l4+13MCo7UnjqzWtlIG8yJkh24tBxS44Bdg==
-Received: from BY5PR04CA0005.namprd04.prod.outlook.com (2603:10b6:a03:1d0::15)
- by IA1PR12MB9522.namprd12.prod.outlook.com (2603:10b6:208:594::11) with
+ bh=ttLfwP9L2MQs1XS1I0Hxfqb2lkA43Ax9oIFvhq6v7Yk=;
+ b=YxQOaxxQRJ3o6telmk1xAmPnEz4MlNHet9tl4bdTwsVyi4kiBxRQQJEKoLz/06O225uMDkVM7CNZBGQg1Q+LN7X7igb1ddM+DEyRjjA0aidI/ZCtogEHSX2oYaupV+Cdp0ynRKzEQc1gzmW6FkI6ogIdLcwA9R/Bqt0Yw7TiqtntFNEWRKLN/lieAbr9l+5nOVj4OSijXV3fOEGAmjlbqHmEib2+oGDtmXSmiLIM/limSeuA9AWeJBQejeEqs+6Ok5fh+aOd3j3+Jv13ibt9j/dPCG5uaQuJyt6L72V4iAzqhsqePQODHyaEPa/yZ+fvM60hMVlptxNVEUV2n6ZfEA==
+Received: from BY5PR04CA0004.namprd04.prod.outlook.com (2603:10b6:a03:1d0::14)
+ by SA1PR12MB8744.namprd12.prod.outlook.com (2603:10b6:806:38c::10) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 13:04:51 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 13:04:46 +0000
 Received: from SJ1PEPF00002323.namprd03.prod.outlook.com
- (2603:10b6:a03:1d0:cafe::72) by BY5PR04CA0005.outlook.office365.com
- (2603:10b6:a03:1d0::15) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:a03:1d0:cafe::2d) by BY5PR04CA0004.outlook.office365.com
+ (2603:10b6:a03:1d0::14) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 13:04:51 +0000
+ 30 Nov 2026 13:04:46 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -83,15 +83,15 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
 Received: from mail.nvidia.com (216.228.117.160) by
  SJ1PEPF00002323.mail.protection.outlook.com (10.167.242.85) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:04:51 +0000
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:04:46 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 05:04:30 -0800
+ 2026 05:04:23 -0800
 Received: from tuxedo.docsis.vodafone.cz (10.126.230.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 05:04:23 -0800
+ 15.2.2562.57; Mon, 30 Nov 2026 05:04:15 -0800
 From: Petr Machata <petrm@nvidia.com>
 To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
@@ -100,10 +100,13 @@ To: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
 CC: Andrew Lunn <andrew+netdev@lunn.ch>, Nikolay Aleksandrov
 	<razor@blackwall.org>, <bridge@lists.linux.dev>, Ido Schimmel
 	<idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, Andy Roulin
-	<aroulin@nvidia.com>, <mlxsw@nvidia.com>
-Subject: [PATCH net-next v2 03/13] net: Pass portid to ndo_fdb_get through the structure
-Date: Mon, 30 Nov 2026 14:03:19 +0100
-Message-ID: <8a60d456d96fbb5735a716ee865ffbf6bc140559.1796041491.git.petrm@nvidia.com>
+	<aroulin@nvidia.com>, <mlxsw@nvidia.com>, Tony Nguyen
+	<anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	<intel-wired-lan@lists.osuosl.org>, Shahed Shaikh <shshaikh@marvell.com>,
+	Manish Chopra <manishc@marvell.com>, <GR-Linux-NIC-Dev@marvell.com>
+Subject: [PATCH net-next v2 02/13] net: Pass struct ndo_fdb_parms to ndo_dflt_fdb_{add, del}()
+Date: Mon, 30 Nov 2026 14:03:18 +0100
+Message-ID: <3df82ebea36142bcdfd18866a882c2e9341f9968.1796041491.git.petrm@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796041491.git.petrm@nvidia.com>
 References: <cover.1796041491.git.petrm@nvidia.com>
@@ -122,154 +125,238 @@ X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF00002323:EE_|IA1PR12MB9522:EE_
-X-MS-Office365-Filtering-Correlation-Id: 30712b9c-1e0e-4d5a-310b-08df4ee28552
+X-MS-TrafficTypeDiagnostic: SJ1PEPF00002323:EE_|SA1PR12MB8744:EE_
+X-MS-Office365-Filtering-Correlation-Id: 09c0ccf2-e5ca-425d-5041-08df4ee28252
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|11063799006|261009223027099003|18002099003|6133799003|22082099003|56012099006|10067099003|261102123227099003|261021121427099003|261021123027099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261022105027099003;
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|7416014|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021135927099003|261021121427099003;
 X-Microsoft-Antispam-Message-Info:
-	rEuleQ85wXVn3r/kCjYFsEQFVrPDwXq94cY6Ac40wHx14qx6CEGOfvTzNvkkN+v1hH/RxReOJ1kUxwka0ksK9/J4+y6oIBSIoyL6LPy7ge0NNF+nHiCDxCYkz4EDWr8ws+NB29bMNi5WGbnM+RZSXiRYLrlwMzsYMctYi/EI2XuAqSUUg6eDYYmkLUZovLCH2aOxmawKV+4Nr7VX04faHQ/MAobvVNSWGrhkkWa1JUfuxoFqn0V6SVmKWVFNkoHhI21sGeg8jVMl47pzqBxaZxICLj+vtuXpCGv3bB6Bl3P8raB7hQhPHZcJyf00wXgc8xAoq2gRgxDAzPnw2tkQvPxVge0imARkutrAQBPwzEO0fQnk5M/rr8wg4/IdNMmhZxWQaRfL9EyE3XHhLQ89ICpiIU5+0ZwNbebhsZBL4Ihuavwkp4rwAw2ZoVGp6f8GEn8jlEvHs4Akpi25etwZ7td7h9tlne0C2Bf7M23vF5Pe9rxcoTr7WZGMg12gCbfhh9qya/y5fWbPOTtzFX+pHTIXi/HJzQAxsKdJterfFF0iziHfvbf2qXe5g534qmR7
+	uIxj7RKOZ5CeK523uTYo6qCgFWm79LsmnLAXzk9v7ynpENFPHZqAjYc1av9q5tlSJwOVnhBY8dVIdkyFslRAZXuiGz7J0s0RWVd+XRq30f6jZDwpOvhxodNFOiWp57Zx3K8We6ZAUe+KpjSCwlv6XNAxvnw/cwdhvewEsZfPJm2u82jsRdyLajutiTDe4WchdpADVJKMjLf1AMvF5toi1JhsHg1y2Cx+tB9iQZxg60/LMATioYO/xHctY+3oryNuQJ+9t4ghMmOez7uYjRmUJRLLxXYDmFQTPQ38F8USjHC+Kq9Z4FCnrTIljm4RLpFrMkmi/9xvULpk0Xouv/Ng9+7jlshiD05QNbAWmrb07kocMYcKabaLCRCNAtHeaLsJjeU6PJSAdHWkhAVPjPDVBhNQ60wra8H+Z1BJwBgrGgJX15dpuxhgwOnIhUwiD0IPuWYippbXbJgyKqTMancX1/C9llJ3XDmHZDlj06iS10DwaXQVopDrnL6y1W5Ho5uk3P6CnE7/TOBtcKmBDouDyKOcPl4B/GQM/q8WaiB5HPx/ojBIFCobvv5hdXwSETwgHRfSDv2yHMEYJswKxitdkkM08Df7z0pjBUd1HZvlfvtoeObcvIzau4+Bq3yLuJpAg02fqw0pxizWkhRf92gdaLzXS0W+cdP/saadRbG5D3ugzuHSzQxdmnH8XjQG1j2YlvUZbddTrV4RVjjrPlsU7w==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(6133799003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261021123027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(7416014)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021135927099003)(261021121427099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	Hhv4X+Tol7JXYGVIuwK/WNIAql/eeHJ+gXHwT2QWF279oTPNN9NZ21BThHxt0bW2/lGFmRwVvcr8htig447AEQwdym6w82mE1kv8/rZrTQ4KvbwTSG8VgSu1caYr6b8iiB0POSk8HnuAU95zaDwfjUKNu4lL6Kppl2xqFhhOjOB1NK5SdvPs/Ukq8L+yLMrttEDv5RDprkAHvTPyQJ8d4Cpgha8EX9pqS270vtZE3ig9jgDgm+xbICWaMFPw3KA+roUvDe1LWhnS3mqP6fg6VOSUeTJONtU74Cm8k/ZpTCcnPD2GFDf8O0RS91TC4R+jQDNLuLEGtZ3pNNftz3Bq3SDlqz3GGm1JTpS96SAgRHKmX8iPVZEwaJ9WzVzW1WNSZRcB9K8JS5ZU+F42bTrZqz0U3w407ig4+PyEYNaHUcQv+Vz4o8SkvtjaEREGMrTH
+	zZrZrabvVWIWYHuBt6YeQcjvhJKFTehuA4S4OyPPTmnTZlEBfqB3jTDIwndj5fW3oyukkFlFHvzGvYky3JHpR6uouDhYZD5tVmgGXt/JhJTeWWYQ75FLb6+DCA/Cm8HE1KN8Oz4VfPisWkF/8JE/kEQXc9tQ4q1IZeyTDTLvM+CRynWFHqY1ptk9W2RGtYfqfSuuQyMQMskO9ykvc8qLcOGtQ6sXl1uLmNHgAaEAipsOdnOp2zWrJv5Grp2e6SbyAtDQm70yqMKvKQojkvZfikeRXXAVT23sHvRgfSHgEHvIqg2dUx63cgigAi8C3BNTK432CYub9u0lLGUpwETZlgRgobds4+XpCaIG1Z9WKwtq1jnSoDKp/uzrQZy1577Ox/ECqp97FSrnMud0APBgwIWmxWQFCpAq1c65dFSk/SPKUkVxzL3DaBQa0mQL3NZ3
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:04:51.5974
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:04:46.5609
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 30712b9c-1e0e-4d5a-310b-08df4ee28552
+X-MS-Exchange-CrossTenant-Network-Message-Id: 09c0ccf2-e5ca-425d-5041-08df4ee28252
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	SJ1PEPF00002323.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9522
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8744
 
-So far, portid was passed as a separate argument to ndo_fdb_get. In
-order to get the portid parameter to ndo_fdb_add and _del, we'll be
-adding it to struct ndo_fdb_parms. That will make portid as an
-explicit argument redundant.
+The previous patch converted the ndo_fdb_add, ndo_fdb_del and ndo_fdb_get
+callbacks to take their common arguments through struct ndo_fdb_parms. The
+default implementations, ndo_dflt_fdb_add() and ndo_dflt_fdb_del(), are
+called from those callbacks in several drivers (igb, ixgbe, qlcnic) and
+from rtnl_fdb_add() and rtnl_fdb_del() as a fallback. These default
+implementations have not been converted, and callers must unpack individual
+arguments.
 
-Make the move from argument to structure member for ndo_fdb_get now as
-a self-contained change. Proper support for ndo_fdb_add and _del will
-be done next.
+Convert the fallback functions to take the structure as well.
+
+No functional change intended.
 
 Signed-off-by: Petr Machata <petrm@nvidia.com>
 Reviewed-by: Ido Schimmel <idosch@nvidia.com>
 Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
 ---
- drivers/net/vxlan/vxlan_core.c | 4 ++--
- include/linux/netdevice.h      | 4 +++-
- net/bridge/br_fdb.c            | 5 ++---
- net/bridge/br_private.h        | 2 +-
- net/core/rtnetlink.c           | 4 ++--
- 5 files changed, 10 insertions(+), 9 deletions(-)
+CC: Tony Nguyen <anthony.l.nguyen@intel.com>
+CC: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+CC: intel-wired-lan@lists.osuosl.org
+CC: Shahed Shaikh <shshaikh@marvell.com>
+CC: Manish Chopra <manishc@marvell.com>
+CC: GR-Linux-NIC-Dev@marvell.com
 
-diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
-index 8d2b0cd4b683..c014307a693b 100644
---- a/drivers/net/vxlan/vxlan_core.c
-+++ b/drivers/net/vxlan/vxlan_core.c
-@@ -1399,7 +1399,7 @@ static int vxlan_fdb_dump(struct sk_buff *skb, struct netlink_callback *cb,
- 
- static int vxlan_fdb_get(struct sk_buff *skb,
- 			 struct nlattr *tb[],
--			 const struct ndo_fdb_parms *parms, u32 portid, u32 seq,
-+			 const struct ndo_fdb_parms *parms, u32 seq,
- 			 struct netlink_ext_ack *extack)
- {
- 	struct vxlan_dev *vxlan = netdev_priv(parms->dev);
-@@ -1424,7 +1424,7 @@ static int vxlan_fdb_get(struct sk_buff *skb,
- 		goto errout;
+ drivers/net/ethernet/intel/igb/igb_main.c     |  3 +-
+ drivers/net/ethernet/intel/ixgbe/ixgbe_main.c |  3 +-
+ .../net/ethernet/qlogic/qlcnic/qlcnic_main.c  |  6 +--
+ include/linux/rtnetlink.h                     |  9 +---
+ net/core/rtnetlink.c                          | 42 +++++++++----------
+ 5 files changed, 26 insertions(+), 37 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index 42b2fd3ed95c..b2efa0a1fa07 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -2531,8 +2531,7 @@ static int igb_ndo_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 			return -ENOMEM;
  	}
  
--	err = vxlan_fdb_info(skb, vxlan, f, portid, seq,
-+	err = vxlan_fdb_info(skb, vxlan, f, parms->portid, seq,
- 			     RTM_NEWNEIGH, 0, first_remote_rcu(f));
- errout:
- 	rcu_read_unlock();
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 0bfd36057d3a..233584013fc9 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -1093,12 +1093,14 @@ struct netdev_net_notifier {
-  * @addr: MAC address of the FDB entry
-  * @vid: VLAN ID of the FDB entry, 0 if none
-  * @flags: netlink message flags (NLM_F_*) of the request
-+ * @portid: netlink port ID of the requester
-  */
- struct ndo_fdb_parms {
- 	struct net_device	*dev;
- 	const unsigned char	*addr;
- 	u16			vid;
- 	u16			flags;
-+	u32			portid;
- };
+-	return ndo_dflt_fdb_add(ndm, tb, parms->dev, parms->addr,
+-				parms->vid, parms->flags);
++	return ndo_dflt_fdb_add(ndm, tb, parms);
+ }
  
- /*
-@@ -1645,7 +1647,7 @@ struct net_device_ops {
- 	int			(*ndo_fdb_get)(struct sk_buff *skb,
- 					       struct nlattr *tb[],
- 					       const struct ndo_fdb_parms *parms,
--					       u32 portid, u32 seq,
-+					       u32 seq,
- 					       struct netlink_ext_ack *extack);
- 	int			(*ndo_mdb_add)(struct net_device *dev,
- 					       struct nlattr *tb[],
-diff --git a/net/bridge/br_fdb.c b/net/bridge/br_fdb.c
-index 8ed7af3e410d..9e2fdcc5ca9b 100644
---- a/net/bridge/br_fdb.c
-+++ b/net/bridge/br_fdb.c
-@@ -1146,7 +1146,7 @@ int br_fdb_dump(struct sk_buff *skb,
- 
- int br_fdb_get(struct sk_buff *skb,
- 	       struct nlattr *tb[],
--	       const struct ndo_fdb_parms *parms, u32 portid, u32 seq,
-+	       const struct ndo_fdb_parms *parms, u32 seq,
- 	       struct netlink_ext_ack *extack)
- {
- 	struct net_bridge *br = netdev_priv(parms->dev);
-@@ -1161,8 +1161,7 @@ int br_fdb_get(struct sk_buff *skb,
- 		goto errout;
+ #define IGB_MAX_MAC_HDR_LEN	127
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+index 26d1a7253cf3..e444ebfe77fa 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+@@ -10617,8 +10617,7 @@ static int ixgbe_ndo_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 			return -ENOMEM;
  	}
  
--	err = fdb_fill_info(skb, br, f, portid, seq,
--			    RTM_NEWNEIGH, 0);
-+	err = fdb_fill_info(skb, br, f, parms->portid, seq, RTM_NEWNEIGH, 0);
- errout:
- 	rcu_read_unlock();
- 	return err;
-diff --git a/net/bridge/br_private.h b/net/bridge/br_private.h
-index 3f677a34452b..29d785be2f66 100644
---- a/net/bridge/br_private.h
-+++ b/net/bridge/br_private.h
-@@ -1030,7 +1030,7 @@ int br_fdb_add(struct ndmsg *nlh, struct nlattr *tb[],
- int br_fdb_dump(struct sk_buff *skb, struct netlink_callback *cb,
- 		struct net_device *dev, struct net_device *fdev, int *idx);
- int br_fdb_get(struct sk_buff *skb, struct nlattr *tb[],
--	       const struct ndo_fdb_parms *parms, u32 portid, u32 seq,
-+	       const struct ndo_fdb_parms *parms, u32 seq,
- 	       struct netlink_ext_ack *extack);
- int br_fdb_sync_static(struct net_bridge *br, struct net_bridge_port *p);
- void br_fdb_unsync_static(struct net_bridge *br, struct net_bridge_port *p);
+-	return ndo_dflt_fdb_add(ndm, tb, parms->dev, parms->addr,
+-				parms->vid, parms->flags);
++	return ndo_dflt_fdb_add(ndm, tb, parms);
+ }
+ 
+ /**
+diff --git a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+index 85017de2161b..6c48cdaf25c0 100644
+--- a/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
++++ b/drivers/net/ethernet/qlogic/qlcnic/qlcnic_main.c
+@@ -373,8 +373,7 @@ static int qlcnic_fdb_del(struct ndmsg *ndm, struct nlattr *tb[],
+ 	int err = -EOPNOTSUPP;
+ 
+ 	if (!adapter->fdb_mac_learn)
+-		return ndo_dflt_fdb_del(ndm, tb, parms->dev, parms->addr,
+-					parms->vid);
++		return ndo_dflt_fdb_del(ndm, tb, parms);
+ 
+ 	if ((adapter->flags & QLCNIC_ESWITCH_ENABLED) ||
+ 	    qlcnic_sriov_check(adapter)) {
+@@ -399,8 +398,7 @@ static int qlcnic_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+ 	int err = 0;
+ 
+ 	if (!adapter->fdb_mac_learn)
+-		return ndo_dflt_fdb_add(ndm, tb, parms->dev, parms->addr,
+-					parms->vid, parms->flags);
++		return ndo_dflt_fdb_add(ndm, tb, parms);
+ 
+ 	if (!(adapter->flags & QLCNIC_ESWITCH_ENABLED) &&
+ 	    !qlcnic_sriov_check(adapter)) {
+diff --git a/include/linux/rtnetlink.h b/include/linux/rtnetlink.h
+index a54ec40d095c..e963b43bce76 100644
+--- a/include/linux/rtnetlink.h
++++ b/include/linux/rtnetlink.h
+@@ -211,15 +211,10 @@ extern int ndo_dflt_fdb_dump(struct sk_buff *skb,
+ 			     int *idx);
+ extern int ndo_dflt_fdb_add(struct ndmsg *ndm,
+ 			    struct nlattr *tb[],
+-			    struct net_device *dev,
+-			    const unsigned char *addr,
+-			    u16 vid,
+-			    u16 flags);
++			    const struct ndo_fdb_parms *parms);
+ extern int ndo_dflt_fdb_del(struct ndmsg *ndm,
+ 			    struct nlattr *tb[],
+-			    struct net_device *dev,
+-			    const unsigned char *addr,
+-			    u16 vid);
++			    const struct ndo_fdb_parms *parms);
+ 
+ extern int ndo_dflt_bridge_getlink(struct sk_buff *skb, u32 pid, u32 seq,
+ 				   struct net_device *dev, u16 mode,
 diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-index e7d683952838..f31549923848 100644
+index b1649f1cb33a..e7d683952838 100644
 --- a/net/core/rtnetlink.c
 +++ b/net/core/rtnetlink.c
-@@ -5420,10 +5420,10 @@ static int rtnl_fdb_get(struct sk_buff *in_skb, struct nlmsghdr *nlh,
- 		.dev = dev,
- 		.addr = addr,
- 		.vid = vid,
-+		.portid = NETLINK_CB(in_skb).portid,
- 	};
+@@ -4749,9 +4749,7 @@ static void rtnl_fdb_notify(struct net_device *dev, u8 *addr, u16 vid, int type,
+  */
+ int ndo_dflt_fdb_add(struct ndmsg *ndm,
+ 		     struct nlattr *tb[],
+-		     struct net_device *dev,
+-		     const unsigned char *addr, u16 vid,
+-		     u16 flags)
++		     const struct ndo_fdb_parms *parms)
+ {
+ 	int err = -EINVAL;
  
--	err = ops->ndo_fdb_get(skb, tb, &parms, NETLINK_CB(in_skb).portid,
--			       nlh->nlmsg_seq, extack);
-+	err = ops->ndo_fdb_get(skb, tb, &parms, nlh->nlmsg_seq, extack);
- 	if (err)
- 		goto out;
+@@ -4759,27 +4757,28 @@ int ndo_dflt_fdb_add(struct ndmsg *ndm,
+ 	 * implement its own handler for this.
+ 	 */
+ 	if (ndm->ndm_state && !(ndm->ndm_state & NUD_PERMANENT)) {
+-		netdev_info(dev, "default FDB implementation only supports local addresses\n");
++		netdev_info(parms->dev, "default FDB implementation only supports local addresses\n");
+ 		return err;
+ 	}
  
+ 	if (tb[NDA_FLAGS_EXT]) {
+-		netdev_info(dev, "invalid flags given to default FDB implementation\n");
++		netdev_info(parms->dev, "invalid flags given to default FDB implementation\n");
+ 		return err;
+ 	}
+ 
+-	if (vid) {
+-		netdev_info(dev, "vlans aren't supported yet for dev_uc|mc_add()\n");
++	if (parms->vid) {
++		netdev_info(parms->dev, "vlans aren't supported yet for dev_uc|mc_add()\n");
+ 		return err;
+ 	}
+ 
+-	if (is_unicast_ether_addr(addr) || is_link_local_ether_addr(addr))
+-		err = dev_uc_add_excl(dev, addr);
+-	else if (is_multicast_ether_addr(addr))
+-		err = dev_mc_add_excl(dev, addr);
++	if (is_unicast_ether_addr(parms->addr) ||
++	    is_link_local_ether_addr(parms->addr))
++		err = dev_uc_add_excl(parms->dev, parms->addr);
++	else if (is_multicast_ether_addr(parms->addr))
++		err = dev_mc_add_excl(parms->dev, parms->addr);
+ 
+ 	/* Only return duplicate errors if NLM_F_EXCL is set */
+-	if (err == -EEXIST && !(flags & NLM_F_EXCL))
++	if (err == -EEXIST && !(parms->flags & NLM_F_EXCL))
+ 		err = 0;
+ 
+ 	return err;
+@@ -4884,8 +4883,7 @@ static int rtnl_fdb_add(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 			err = dev->netdev_ops->ndo_fdb_add(ndm, tb, &parms,
+ 							   &notified, extack);
+ 		else
+-			err = ndo_dflt_fdb_add(ndm, tb, dev, addr, vid,
+-					       nlh->nlmsg_flags);
++			err = ndo_dflt_fdb_add(ndm, tb, &parms);
+ 
+ 		if (!err && !notified) {
+ 			rtnl_fdb_notify(dev, addr, vid, RTM_NEWNEIGH,
+@@ -4902,8 +4900,7 @@ static int rtnl_fdb_add(struct sk_buff *skb, struct nlmsghdr *nlh,
+  */
+ int ndo_dflt_fdb_del(struct ndmsg *ndm,
+ 		     struct nlattr *tb[],
+-		     struct net_device *dev,
+-		     const unsigned char *addr, u16 vid)
++		     const struct ndo_fdb_parms *parms)
+ {
+ 	int err = -EINVAL;
+ 
+@@ -4911,14 +4908,15 @@ int ndo_dflt_fdb_del(struct ndmsg *ndm,
+ 	 * implement its own handler for this.
+ 	 */
+ 	if (!(ndm->ndm_state & NUD_PERMANENT)) {
+-		netdev_info(dev, "default FDB implementation only supports local addresses\n");
++		netdev_info(parms->dev, "default FDB implementation only supports local addresses\n");
+ 		return err;
+ 	}
+ 
+-	if (is_unicast_ether_addr(addr) || is_link_local_ether_addr(addr))
+-		err = dev_uc_del(dev, addr);
+-	else if (is_multicast_ether_addr(addr))
+-		err = dev_mc_del(dev, addr);
++	if (is_unicast_ether_addr(parms->addr) ||
++	    is_link_local_ether_addr(parms->addr))
++		err = dev_uc_del(parms->dev, parms->addr);
++	else if (is_multicast_ether_addr(parms->addr))
++		err = dev_mc_del(parms->dev, parms->addr);
+ 
+ 	return err;
+ }
+@@ -5019,7 +5017,7 @@ static int rtnl_fdb_del(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 				err = ops->ndo_fdb_del(ndm, tb, &parms,
+ 						       &notified, extack);
+ 			else
+-				err = ndo_dflt_fdb_del(ndm, tb, dev, addr, vid);
++				err = ndo_dflt_fdb_del(ndm, tb, &parms);
+ 		} else {
+ 			/* in case err was cleared by NTF_MASTER call */
+ 			err = -EOPNOTSUPP;
 -- 
 2.56.1
 
