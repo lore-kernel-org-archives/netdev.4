@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050980;
-	b=NdNLV/dmOCBTsfYL5QUIOl1rgHq+2tSBszCONjRGhTB8lf+XK/NBZrQHC1iNUf06KyEn
-	 IHSKdxlFz7h7sAeAoVQCMGu0JhXZMWTsL1CBrZEH0Jp906vGXMjh0K2LtduARTuinvI5L
-	 PczMKLNhL4TVmy3pL4WCuXehVK5QTCjwPY2lu/mRVGxwOP9kcf3HJpDtumuu7dpcHsbbj
-	 EPFaw7gXWCaSetzqCFpeaJH1iWWqCmxkPG1Ro7yERi0CXqCrnbMGXnX8YEFD4qHcQRwJv
-	 Tv4RbVRt47mLRLg2Ih+IBC1Q+5JjIfZOEgW2nes52Zzhq9H+VGqFkToBER37eEvmOig==
+	t=1796051381;
+	b=nX8+mEuyX3fV+CSwqj5kcdx4Kiv5rEeH4taitkNjU7x0ymNvipnnnojddaG5+QiTFP4O
+	 0gRsjISrGeakjLYb0tqbctkmf2tsO6l0nQyXO/Ic9eA+T8QjguhZy2Czymc9i/HV2hfLR
+	 m/Xa5imRV3gKxIbD57LMuul8tkGM+rg1HW5Z2OBWqn+iPWwJFNtY4TjbQlm83TnF+iqR4
+	 T5YSjGVISYbmforf2CGaqycFLHeVRa7y3n3oY9RGOFd+HP3kH0n6IGUGjNFhocuP2fbHK
+	 wxmGJos016HOFro/wZQ83t/nKh99lUzPYxAmsoFpe+iPlUD7GMDAoi9HE2/o+USjyhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050980;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=nmqp9LjyMDN8GSrlISVHP0LA4kMdLXM8zVEeMHBIocc=;
-	b=mnhFAwuRo0WxBVsW9lRmGO79MOdjuJdzkqUPc+iG8tRf/o6UsGsz2cZ2xNElqt7u+L0/
-	 UnO8d7Mn3aug5/zZbGoQkEFbmskRmP75DRP0IGnnYlwzcND6/ELnlFjlsBfoHC9aod5qv
-	 rtTw4Cz6aWszbc69sniNjKakyGKtvWsFB+8GBfYLP18imBn/9bHF8RreOp4VTz5s1hCkI
-	 LHk5lFcHngMJI+BMCEe5lKWPZr3SpskTc3wU+IJW9o4Scp+u+4X6/MgNIijozvwJw7tXq
-	 Slj4AzYOE75zkGuBQgD3cWHlasYiMq3uaWp0aUF6kAdjSWsGh7k35oRJ2KgpKzVZk6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051381;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=skPj4XuURWCZdRDlKoYVxz1KPGsDqmsUAc0XGGOZb/Y=;
+	b=RJOilhGqUtt3nEGkf0e/AnYqsfNW1apgsvEObmSRIpYEM32PmUIwg91eL79ULi0DAsCO
+	 v/AcdiFZE/q0xGrXVU3mLFI+GCtYZYEayfW8uPSKn/Wz+17Z92cQDp6s2z83zEM0gi4Ne
+	 s2tbPVbyjxPl1xwggTirrtrM7hHoW9dYeOnRyLbqi/V8vOboZ/yQ4f32iLQ5T8X2rJlOF
+	 vMtU2qWjJR4sdJ4TQtLBYJY0gLtogVH0sh2Z2zCsXuM4+k0srQRXAc7SWQB96V+qQ7aKR
+	 LBq6z/+rmBwIhOXmK1G1+a2V1J9SNAIn0PcrmYImybGYRjRUsNB4frblaIAGV/dBauA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JHich13j;
-	arc=none smtp.remote-ip=209.85.128.200
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tvr9rqCC;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71977606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 15:03:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71977606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BACD606A32C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 15:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BACD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JHich13j
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b50256700cso149029087b3.3
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 07:03:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796050979; x=1796655779; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nmqp9LjyMDN8GSrlISVHP0LA4kMdLXM8zVEeMHBIocc=;
-        b=JHich13jtdf2hMCb5bXI5o/V3MKCG80X1D08knps271WkUeMTsihlinyYL7FPrQebC
-         GOD2L/wRYqihkooxwcB+ibXd4kDFDKcixOLXYiEfQcKMc3hTQ7fnneoBqY/PQEwa84ww
-         47AYXyX7/e9vltNxliArJtxgnEPDgObmVFj136nYJIYknCWyUrmZznfGO31ZALgq/Mki
-         QLdC0MndoTlvrwrUmnKuOC+mYnXF9mYiXN10tD8JkYT3OQpaHV1uSZvi+S839E0p6o+R
-         yJ0VEA8cCbXn1++HJH5Gz1sPuEeiDiwpYpIbCaFm0Mc9HOtt6e773JaIPqXW8mt5luCY
-         ZR3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050979; x=1796655779;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nmqp9LjyMDN8GSrlISVHP0LA4kMdLXM8zVEeMHBIocc=;
-        b=rLFRAFnLFhk8CjMjYcU0AjW650jL1q/PBZQZ+aVhaCGFFQDJqfVO1F6lfrIfCMXonz
-         L3WLQxKyzfW/naMD8bJma152SteXLr0W5bTG0O5LnCZoIchy0f+I3iLTUC3b2yR+t5g7
-         cluTkrhq754oFi98pPHy2y4iD4GyIA6BESj7lfGiEUof7O01iv0hp+62FnbXd0At4Lez
-         TqU39QJKExqx/lzBH25buJmnZsSmggiQpJCQKB6ykGqQPBAQLS5YDNBWVmniI/AJhL5Z
-         ES+KyCDliPcXROBzKP1Zj268e8HlGsnumvypBjtikK/maG9EMcKKesK3NUfnODkzpjbe
-         Mw6w==
-X-Gm-Message-State: APuU4Z9jwb17d5TfcLAOl+rO7htNI0Xc5kRj7b+xkTWkYE2vQbrfhu2q
-	x/7vlOMrUEHUwxtsTrBam583tFeT/24faCjQjofFZpGeTQ5koceG+4TFAVE0QEhWoc3Frfrleyi
-	C0UwVVc0DgQ==
-X-Received: from qvblf6.prod.google.com ([2002:a05:6214:2cc6:b0:91e:eeb4:c2da])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690e:12cc:b0:67e:796c:b2ce
- with SMTP id 956f58d0204a3-67e796cb387mr2730030d50.162.1796050978749; Mon, 30
- Nov 2026 07:02:58 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:02:57 -0500
-In-Reply-To: <20261123121513.2112743-1-mhm.dawod@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tvr9rqCC
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 7D160C2AC4D;
+	Mon, 30 Nov 2026 15:09:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5D9746007C;
+	Mon, 30 Nov 2026 15:09:35 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1BAB811EA024F;
+	Mon, 30 Nov 2026 16:09:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796051370; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=skPj4XuURWCZdRDlKoYVxz1KPGsDqmsUAc0XGGOZb/Y=;
+	b=tvr9rqCCIQGFG7iGmkeuEo8D83suAJOIijsX9kjlG9ooW31bJLOVqPp6sB3isbQS85ylUR
+	ZCNLOEq7HcEOvmw22CWsbc+KuF2wUT9dPqCES4TLUnprRO/kKdg1KK0MDgvqHnBnfBYiyu
+	cYnvhe+gAFmVyJ6iH9H6KxCU3gOxRpyBxbCtTbJL+ifRbGSFYzbDNysJTk5IBy9r99lU+M
+	0/zuFZPffPC1vzF03mpuI7Onmuo7eKXpg9QCmnJh4IJ1SctTPXt7z5xiNwCO/evsrMFWGY
+	7DNMvYNkx0pPGftPK73bYaHDHqRtyBEUlcZD8SsVOsxgaIshxGqu+AnPQqMRnA==
+Message-ID: <e901e046-81b7-4fa3-9cfd-dd70a4d63712@bootlin.com>
+Date: Mon, 30 Nov 2026 16:09:25 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,51 +61,46 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261122064155.2094434-1-mhm.dawod@gmail.com> <20261123121513.2112743-1-mhm.dawod@gmail.com>
-Message-ID: <willemb.3b2f9c65d2223@google.com>
-Subject: Re: [PATCH net v2] net/sched: cbs: fix 32-bit overflow in
- transmission time estimate
-From: willemb@google.com
-To: Mohamed Dawod <mhm.dawod@gmail.com>, netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, vinicius.gomes@intel.com, jhs@mojatatu.com, 
-	jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, ye.zh-yuan@socionext.com, 
-	linux-kernel@vger.kernel.org, 163wangjack@gmail.com
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic
+ power management
+To: Jonas Jelonek <jonas@jonasjelonek.de>,
+ Oleksij Rempel <o.rempel@pengutronix.de>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, Russell Senior <russell@personaltelco.net>
+References: <20261129234635.3357243-1-jonas@jonasjelonek.de>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261129234635.3357243-1-jonas@jonasjelonek.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Mohamed Dawod wrote:
-> Thank you for the review.
+On 11/30/26 00:46, Jonas Jelonek wrote:
+> From: Russell Senior <russell@personaltelco.net>
+> 
+> The MCU may have any power management mode configuration by default
+> but the driver should ensure that the MCU performs dynamic power
+> management with priorities as advertised. On certain devices, the
+> default MCU configuration ships with another default, possibly
+> preventing any power delivery.
+> 
+> Both protocol generations define the mode-setting command, and no
+> firmware lacking it is known. Fail probe if the command fails rather
+> than register a controller advertising dynamic power management without
+> having established that policy in the MCU.
+> 
+> Select the mode before deasserting the hardware port gate, so a failure
+> to establish the management policy does not ungate the ports.
 
-> I agree with the concern that my patch alone does not guarantee  
-> idleslope-limited throughput on 32-bit kernels affected by the  
-> signed/unsigned rate-conversion issue.
+Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
 
-> However, this is a separate issue that is already addressed by Jack  
-> Wang's patch series:
+Thank you!
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
-> [PATCH net v3] net/sched: cbs: perform rate conversions in signed 64-bit  
-> arithmetic
-
-> https://lkml.iu.edu/2608.1/09680.html
-
-> My patch fixes the overflow in the transmission-time calculation in  
-> cbs_dequeue_soft(), while Jack's patch fixes the rate conversions in  
-> cbs_change() and cbs_set_port_rate().
-
-> Both fixes are needed for correct software CBS operation on affected  
-> 32-bit kernels.
-
-> I believe these changes should be integrated in the appropriate order,  
-> with the rate-conversion fix applied before my patch, so that the  
-> complete CBS functionality is restored.
-
-That patch was sent in August and evidently not applied.
-
-The most recent version still had feedback to address:
-
-https://lore.kernel.org/netdev/83a768c4-1200-4baa-bdc2-9d20960dc6d1@redhat.com/
-
-If your patch must be applied after that, can you send a series that  
-combines
-all the work. Or can the original author (Cc:ed) resubmit?
