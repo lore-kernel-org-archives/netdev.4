@@ -1,83 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036167;
-	b=CpZ2fUACjQQ1HLaiPclaJhzi+HFi1z6MpYh9mMgBENYaXGc8+KHAnbPS6x8k0YoIc1yV
-	 /0oMibLpkykAKz0UiZGhqgqiDemXf9TMS+GLbhqmgYIp3i05hHCTRX0Le5AQrTbIPNWbs
-	 bg5QmuCh4yZ0ZcGCfkox4DwDNzvZsPv3kegNA4GOeN02zlgWxc1N0aV22kLlgcmZTx+xC
-	 vPOgU0oSccsPT5fiHYws9sxSHBtNX9GldQ+4pLnzQdBHDyj3MFec1immg1OMOL2OwuRMe
-	 m60Xak0dRhgvdtAHAYUjBDxssc6Jm3oUwed/+cBc20DBfMQNIDrdl3AUsFohifcnu2w==
+	t=1796036651;
+	b=JtBvG9RcunZmbf1et7x2cEXwffqQiItesCKMuDQv3Gsv3QHR5NijrAfE/AzP6S7QtifQ
+	 OH3rYQXGGqMN/CbL0nqWzDUGs36kyytcCCr0lMgdP4iGfQ5hZ2PSw9dYB4RY+dJQ1Ksea
+	 GZs+lZR+cRBNS+1/C/29fq0ppEOcZ6CqILhkdmpzQHcoUCDBd2nV/Duz/u/QLnOKKUjvu
+	 Bg6bAkc2Qf50s0Hb482BDS0Ynh1ITYdjdEtSEO8ID6IJKFG9q3ryoGB6vi28pIayDEuSa
+	 b6cjJrutvATKLD7ynPkpdyk8dPEqWYdgsGPCv1vQmbdBB0Ouh+cK/k3aPi7Etwn2+ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036167;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Hm/jHxmL88X4de+aUYOgGIVs46stDmb5A+xgMDH9s3Y=;
-	b=UoYuUWqsJ/Ynh21BvxG5Kq9In836EsslFiCzHWZp1Z+FJgg2vp5+q5Z0oF+6Gq6HoGks
-	 SRGHepNRJgYvgA9aASgszuOm85aaewqlYWaRK/w5QBALKBDX57eEivACochiAHVHT68G+
-	 b81Uf4fVHWq+c6CXi3hP7KwzKTgmUR9xef9+23MpYW6P7EFhyhr4QUXRZSfGPcKjxf4Ti
-	 9IS7zC5Ewb+9/S4BInUC2vFM02Aw3As6TRLlOUzhMr8Ijp5VvFqVZnijUyvvZKEh3I5YH
-	 tyA5BlUb0QS7pDoMfXbf+nx9yyTdn9flo42MtiHEpWAtDNHnW+7Hi8N8jrFKyZPZyjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036651;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=gx4HIT/8Au/p5WbAI5fpq+k4fqAt/PP751PIlzU4XX0=;
+	b=Ztk8rxDV0LRy87cccUUIQuwAV26XxPExBEYOV5EZxZ1QZAA7/M4pemcn26ZMj2WR5oTm
+	 RuvMUhY71+SMplnWLtXuWJKcvDMrC4XYa1V9gS0TLxDFL7HLgQJfTlFm1jdsN1M7dc6Ox
+	 WUdJcsskWGqAjHoLuSyqp71xxqFwIqS1ncRFzGEjF+yvVbfStoILt7FfYBhkDmahWYZ+2
+	 doGpbzctzpfL022/h0P/wKTkLknJT1Q1OVOOaqobE8M50yGkp0G8PgnYLEf5ilB2sdp6z
+	 Q6A/NKfLaj7XCwy6Nmn32MxLz7PTBt3BZ++mMEfHSivL7O62JlEb7cWVOe1sF5Wlbyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DQ94dYc8;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQuU5620;
+	arc=none smtp.remote-ip=209.85.221.179
+Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC45E606A33B
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:56:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC45E606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2EB606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:04:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E2EB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DQ94dYc8
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQuU5620
+Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5ec20398b05so8536325e0c.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:04:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796036165; x=1827572165;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Hm/jHxmL88X4de+aUYOgGIVs46stDmb5A+xgMDH9s3Y=;
-  b=DQ94dYc8Y6UP3goKRCB0JaNc9IXEIlQVk1d+YupoWhV0i4Tk1dIJvlVs
-   tnruSMezcV5hvwnPnJ0UfPkFgx79PsvTRPq6kU3eNxDD53gzTGqLM4vDr
-   NomzH8U+0TM6uGCjOv7/GWoRbaZvRqve7/gwuIKXGVEHfhwIUtH7tb3eh
-   mMwEwmoKg3LzTDQI7yI7qSY7bFFyMvHkVi8IApZajukKnJT93mLLOIv03
-   vMEuU7qhRBS3Hjfda3A890/cj3rVNl7CI8UCyOACHPUaQ1staI4Gfvb2I
-   PomHRo5nVaxd7ktJElad0q61Z/PZvt6RIBkxLGku4OFHcKB2jE3Z+k0PE
-   w==;
-X-CSE-ConnectionGUID: MoIu2x2VSTq5jZ0aMYEPGQ==
-X-CSE-MsgGUID: UNcQN6E3Twajiujzx6TSUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4749807"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4749807"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:56:05 -0800
-X-CSE-ConnectionGUID: F0WwjLTcQIqJkljH6xppzw==
-X-CSE-MsgGUID: Cb/LA7k3Q7Cf8HPPAMXN4A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12933490"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 02:56:01 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXz37-00000001aYz-3WUS;
-	Mon, 30 Nov 2026 10:55:57 +0000
-Date: Mon, 30 Nov 2026 18:55:31 +0800
-From: kernel test robot <lkp@intel.com>
-To: Ren Wei <weir@nebusec.ai>, netdev@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	dsahern@kernel.org, idosch@nvidia.com, u9012063@gmail.com,
-	mvohra@vmware.com, matthias.may@westermo.com, vega@nebusec.ai,
-	sashiko-bot@kernel.org, rakukuip@gmail.com, weir@nebusec.ai
-Subject: Re: [PATCH net 1/1] net: erspan: avoid out-of-bounds reads on short
- non-IP frames
-Message-ID: <20261130185021.1198OdiG-lkp@intel.com>
-References: <c06f54ca06d68861e2b56ffcd25b2cedac04476a.1795833342.git.rakukuip@gmail.com>
+        d=gmail.com; s=20260707; t=1796036650; x=1796641450; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gx4HIT/8Au/p5WbAI5fpq+k4fqAt/PP751PIlzU4XX0=;
+        b=yQuU5620jsYdjSpfmCp4v5qvvqChsDj67IegCyBrVN9O5yY3wcjEhRi9/kKQdRtmE6
+         82vveTIqEbvcAFEKET/kxqCVZIr9nRd9T6QaZYAmk6ySOQkEhSNT0BZVxWBjM8p9o/PI
+         5el2buuTEUMX7QwEear4m/ndq85Cj32gfhViQeN5DqwfhPNnDTB8+YnJguDT4MD7rVV1
+         1DRWl+lnmv7NXruVUNxNsKOp/A96efzsr+nKFYUS1yibbROe2dPDTwweL0e/V3DDft4u
+         bxlsEIgQ2lJcWvO6GzbZTD/gJrXz7xKoGEEARE7Na+zpcfHLqmtjW0Yk4AGGTV0UZyvQ
+         XAlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796036650; x=1796641450;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gx4HIT/8Au/p5WbAI5fpq+k4fqAt/PP751PIlzU4XX0=;
+        b=WutTcrL7PtsOx7UHU7yh2r22cmKCNwuHof+w2sL27xQT3XrHG8zv9ZI5JIStQMzfKM
+         sadGxojRfMjDLaHSVe1WqM2irije8+79IidoqVVKXsGjxpXlFg/sgzvcJ1Ue+4XOj+VY
+         2ccCUr+f+PnNsSNWdaoNM2YSzYE/WCRqptewUNAkR8fdubeUpGS0Nj7RJl0gBO7TYEw5
+         DilML4yBf8D4jRuLgnmBD4fC1chzL0UDzAeS5tGNs6NXOGVOdub+Q+OT1riKEj+kFbXu
+         iLY9dphiMVEjvIg9WxMUJA00+zPDJR2puDLIXk32/2dNOOwEAiy/duHOCFivbzN8XLKH
+         i/rg==
+X-Forwarded-Encrypted: i=1; AL+hErEbnXRxJKN1BgEconqHRcjhksoQ6pAO87iUFwm7aTm9e76wxg3LG6RNXsfzg8JdEd1EHyZD+W4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tbzZt4IRyP1YYPVHKkRiYEZEx+ysJ8dpf+nWRFYog+oZhqFCz
+	XCjAhk94grBwIhSEp3ChD6Kk8A2KPJzEojgvryn5yCJZC+kCluabtREP
+X-Gm-Gg: AZFdTZdQReWhJ7cKe0Uf2numOXdVFlUJ8MO/zdv/6aKEIZyGGdN0y9Qj/4D5YLOOUoh
+	7UVY90juLrTr4tKt5m+6Xeh1eg17FWPqK5y9JDcBp2gpbsWf0lZEQvyCQG4J9b5hT68mCVNU5fk
+	q5YDX8LVc6aR1iqVZZw8Jo2JTGlAMKWOamJMP6F7Kn7uMNdXKeMJIUUa3kdDcGEWcLiOZgi7sWe
+	aI6bJBKulHm39ZsuGW+VuGuQ0DntGw19T8OFgmdbIqgdNnx49uiKmdiNnqophbr7Ejsko1i989e
+	KNEYpM4WCLBUVdjTl1uJfFWFjwKNIJL9uUGuScU/aGBOK6sRfqvflpXjcyZzTXplp6TOLoVBe2U
+	C5Qd+CO/fpmeFOtgz030EzpdtX6SRhtBgkop/P20kU1jbCui2cCE/6rFYYe7tIdFzGY/2CyxX82
+	XwOx9wr8ZCehNucoDDUeWYnCN/WKaeGFs2s2VP0fPo2E8WO6WuqUEt/8b580bDKmNlC3f0y4ugz
+	znFuz2tdgOcmHRobsbKqksakzTm9VmZhU86/iMyHEq1NhIF0QvJAhnPsxN3W+u6lQ5h0D9VTi+Z
+	psZX6BVGACpzbNiwQgRWzwbomf7b7Zhpf2s=
+X-Received: by 2002:a05:6122:78e:b0:5ea:e18b:32e3 with SMTP id 71dfb90a1353d-5ee8af747a9mr20318833e0c.15.1796036649871;
+        Mon, 30 Nov 2026 03:04:09 -0800 (PST)
+Received: from [127.0.1.1] ([2804:1b3:a700:1033:3e5f:a53d:1122:b984])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e0686b1sm34636961241.10.2026.11.30.03.04.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 03:04:09 -0800 (PST)
+From: Leonardo Costa <leoreis.costa@gmail.com>
+Subject: [PATCH net-next 0/5] net: ethernet: ti: am65-cpsw: Add
+ 10GBASE-R/XFI support for J784S4
+Date: Mon, 30 Nov 2026 08:02:42 -0300
+Message-Id: <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,80 +93,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c06f54ca06d68861e2b56ffcd25b2cedac04476a.1795833342.git.rakukuip@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIANJXDWsC/x3NwQrCMAyA4VcZORtYpoTNVxEPcU01oF1tu1EYe
+ 3eLx+/y/ztkTaYZrt0OSTfLtoQGOnUwvyQ8Fc01w9APTESMG6F8V3sLyocnFOewesO8xrikgv4
+ 8To+55wuNDC0Sk3qr/8ENghYMWgvcj+MHWTLX1HoAAAA=
+To: Vinod Koul <vkoul@kernel.org>, Roger Quadros <rogerq@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Russell King <linux@armlinux.org.uk>, Chintan Vankar <c-vankar@ti.com>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, 
+ Nora Schiffer <nora.schiffer@ew.tq-group.com>
+Cc: Matheus Barbosa <matheus.barbosa@toradex.com>, 
+ linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ netdev@vger.kernel.org, Leonardo Costa <leonardo.costa@toradex.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036644; l=2326;
+ i=leonardo.costa@toradex.com; s=20261001; h=from:subject:message-id;
+ bh=p2CVGN7T8TeFWwvpRfin5099B1JZmay8YQWFlA0iiBY=;
+ b=wBXrk+lWgdDEi8yQnUZ/yyzcJFSa5R0FSPE1loDcN341nAaiK9Jp8GO9mpB7VMKWtr4dRMA3b
+ L2241UQwqTQAKoNGKeE4McgmNvUqer7JgvYXhR9BO5vKabs5fmRg6n9
+X-Developer-Key: i=leonardo.costa@toradex.com; a=ed25519;
+ pk=4xvoVLDt+NxIz9D8BJHhT0fD43Ig6XgSDw4jRN/gHzk=
 
-Hi Ren,
+This patch series adds support for the 10GBASE-R network protocol over
+XFI for the TI J784S4 SoC family. The J784S4 has a CPSW9G with support
+for USXGMII/XFI on ports 1 and 2.
 
-kernel test robot noticed the following build errors:
+The patches introduce the following changes:
 
-[auto build test ERROR on net/main]
+ - Patch 1: Make phy-gmii-sel accept 10GBASE-R using the shared
+   USXGMII/XFI encoding, and enable it for J784S4.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Ren-Wei/net-erspan-avoid-out-of-bounds-reads-on-short-non-IP-frames/20261130-132241
-base:   net/main
-patch link:    https://lore.kernel.org/r/c06f54ca06d68861e2b56ffcd25b2cedac04476a.1795833342.git.rakukuip%40gmail.com
-patch subject: [PATCH net 1/1] net: erspan: avoid out-of-bounds reads on short non-IP frames
-config: x86_64-buildonly-randconfig-1005-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130185021.1198OdiG-lkp@intel.com/config)
-compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130185021.1198OdiG-lkp@intel.com/reproduce)
+ - Patch 2: Advertise asymmetric pause support for the CPSW MAC, this
+   applies to all CPSW instances, and allows phylink to bring up a link
+   when the PHY is connected to a lower-speed link partner.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130185021.1198OdiG-lkp@intel.com/
+ - Patches 3–4: Add support for 10GBASE-R on the CPSW driver and add a
+   PCS for 10GBASE-R ports, so that phylink can bring up a link when
+   running in in-band mode. The USXGMII portion of the code is left
+   unchanged.
 
-All errors (new ones prefixed by >>):
+ - Patch 5: Enable 10GBASE-R for the J784S4.
 
-   In file included from net/sched/act_tunnel_key.c:14:
->> include/net/erspan.h:211:9: error: call to undeclared function 'pskb_inet_may_pull'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     211 |         return pskb_inet_may_pull(skb);
-         |                ^
-   1 error generated.
+Patch 1 touches the TI gmii-sel PHY driver, while the rest of the series
+is for netdev. Vinod, if you ack the first patch, could it go through
+the net-next tree to simplify the merge process?
 
+This series was tested on a Toradex Aquila AM69 mated with the Lotus
+Carrier Board. The Lotus Carrier Board has an SFP+ cage that connects to
+the J784S4 CPSW port 2, on SERDES2 lane 3. An SFP-10G-T copper module
+(AQR113C PHY) was plugged into the cage, and connected to a 10Gbit/s link
+partner.
 
-vim +/pskb_inet_may_pull +211 include/net/erspan.h
+The Device Tree for the Lotus Carrier Board with the Aquila AM69 will
+follow in a later patch series to the TI tree.
 
-   175	
-   176	static inline bool erspan_xmit_prepare(struct sk_buff *skb)
-   177	{
-   178		__be16 type = skb->protocol;
-   179		int maclen = ETH_HLEN;
-   180		int nhlen = 0;
-   181	
-   182		if (!pskb_may_pull(skb, ETH_HLEN))
-   183			return false;
-   184	
-   185		skb_reset_mac_header(skb);
-   186	
-   187		if (eth_type_vlan(type)) {
-   188			skb->mac_len = 0;
-   189			type = __vlan_get_protocol(skb, type, &maclen);
-   190			if (!type)
-   191				return false;
-   192	
-   193			switch (type) {
-   194	#if IS_ENABLED(CONFIG_IPV6)
-   195			case htons(ETH_P_IPV6):
-   196				nhlen = sizeof(struct ipv6hdr);
-   197				break;
-   198	#endif
-   199			case htons(ETH_P_IP):
-   200				nhlen = sizeof(struct iphdr);
-   201				break;
-   202			}
-   203	
-   204			if (!pskb_may_pull(skb, maclen + nhlen))
-   205				return false;
-   206	
-   207			skb_set_network_header(skb, maclen);
-   208			return true;
-   209		}
-   210	
- > 211		return pskb_inet_may_pull(skb);
-   212	}
-   213	
+Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
+---
+Leonardo Costa (4):
+      phy: ti: gmii-sel: Add 10GBASE-R mode for J784S4
+      net: ethernet: ti: am65-cpsw: Add 10GBASE-R support
+      net: ethernet: ti: am65-cpsw: Add PCS for 10GBASE-R ports
+      net: ethernet: ti: am65-cpsw: Enable 10GBASE-R/XFI mode for J784S4 CPSW9G
 
+Matheus Barbosa (1):
+      net: ethernet: ti: am65-cpsw: advertise asymmetric pause support
+
+ drivers/net/ethernet/ti/am65-cpsw-nuss.c | 75 ++++++++++++++++++++++++++++++--
+ drivers/net/ethernet/ti/am65-cpsw-nuss.h |  2 +
+ drivers/phy/ti/phy-gmii-sel.c            |  5 ++-
+ 3 files changed, 77 insertions(+), 5 deletions(-)
+---
+base-commit: e20f88c4f08bc9dba09c48ddc9806015f79fb20b
+change-id: 20261116-v1-aquila-am69-add-xfi-support-f389bc064186
+
+Best regards,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Leonardo Costa <leonardo.costa@toradex.com>
+
