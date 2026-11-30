@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010612;
-	b=Ej8BVi8H2RNHKfwYixzYxaFb7fWXK9EGf1BiuXajQ2YIPhBUgXBTaq0W0uUh+/dJcnbf
-	 Mraz4kSPzIU2BK+V+bVAEEs6AE9IWh6b1d2QxVAcey/4ShUC2iiG6m7wlsPeU11r5pwmE
-	 a1u3dcdksVhydN2G0iVVusc2CTQpK07pk3+eDzEgBpwytTfyHyoT6i8b0vrtDTiDJPzO6
-	 D6HAhVfYaHqvuMu8htNU+cUOPaijGKdL/FmIwDSeJWYFqymEpA8uMgggg4JwHGO+sJsm2
-	 XTb784lWx5QLF0x3ctCWeovqlL/wlbT7YqnuDu9GqKk2qavXjLmPRmwung6YY4y2WGQ==
+	t=1796010614;
+	b=ZY9LTchkTNJBmlw15eG6bw7Ec/b0BxaO/BFaxzT/cLMwt6MIu1mijtu9xV+aP1Dv1qtT
+	 aNju4RL/6pEdWMWfCCU0cDIJu+ftCrbsFzCxDUw1CEC7XWDsB+DRsiRmV5Nw4DqKna6Mp
+	 TeX0zJyjxzaVt5t9VMuqGZEKPHI7QitbW8fOBbfSd02WQuXQR6UQclKUTAVFXCXGHCk+y
+	 b9QIDG3pDfZ9UJhO7J8n0cZEWOYqVWunI0hp0RlFdDQPceh2iJjtAN/IxO8T2hFsJ8p81
+	 qA+M1da0vS5n3N73sqD0pxN1IDgnc2Ih5mJiDWLrCkbhStFb3wn1jWacGWIQiSCIhWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010614;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=EO860eHS9fkOBqbxTe8VvM/eGCO40bnB1PC4XJSFLdU=;
-	b=YdwyRKKanweNTH3C7zG3r0TzioXwy1Ik0peh2o2ZxhNjskOW9XwRcRMc2kTcgqKj/gru
-	 +5/MXWyypUrCRV4cEiJMljKY88POkEQyYqVS9+8Fe4tHSTIatl5GQLAIOI3zuzZAWtk8/
-	 E4sZ/mtg3AKl+jkn/oCQA+gnQ9vxG34oLgkjt4koBgHi0QhfJZjLyL3Ri+HvsTc5bI8l/
-	 5cmC6YTFMYpdli6SsjPXntkq8iLEGu00mmko5lMyHqg5GVwYvmoCpulz95WXkDhb5NBjn
-	 AHubeojtGChCSiyBrtOnXEqn77tTia8v6aCG01hf6hbCFVkulswVJPLM0ZkVBVCFPeQ==
+	bh=1kK5uc4SvADfMbCdm/dFEy+G59PfzrQa6H1v3nNw/KQ=;
+	b=NVm0d4+FU4EAc8nO3Lcq882KaNXuw5Vp5AA/XPJQAN3Ax3oJis6E20Ch8T3TTDul4Ubc
+	 fwztED06OO6rzpp/o8qu7H8KtlUf5aa15qvo2SNCwQPhBkoRtfeZ7F8kLe7p+Z/8K5dFD
+	 oNNaDt6JiBZtvvYtiK5iRuer69JvTgpXXUxqCV9fc6GnmN+mLGD7SgXqQZuzHYSpTFPIo
+	 KVa8SPD1wm2ZuF1L17V86NKiLBIuNJ2HQQzRLVc+SI0lAxRaM7UAPM4ANQwfIrm0ammGC
+	 nGS/YcbvfHbIhvyxDx6vuqHyemkPx+5gnYxDg757ApGRbtkccLk33CWqOK9s4Vl///A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQc6axd9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJsLSz7q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3343606A334;
-	Mon, 30 Nov 2026 03:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57184606A682;
+	Mon, 30 Nov 2026 03:50:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQc6axd9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2AF1F00926;
-	Mon, 30 Nov 2026 03:50:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJsLSz7q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65041F00898;
+	Mon, 30 Nov 2026 03:50:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010612;
-	bh=EO860eHS9fkOBqbxTe8VvM/eGCO40bnB1PC4XJSFLdU=;
+	s=k20260515; t=1796010613;
+	bh=1kK5uc4SvADfMbCdm/dFEy+G59PfzrQa6H1v3nNw/KQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=JQc6axd94uCkwDdtvZpxcdsTKa469eodRVTAnMOTzJm9C2ZrxrAB3PK7umvgN9nYl
-	 f+I4dSzfBuOk4IM7v+lrs98fNx3RG2sqEhVFFkI4YtDxtx/TXTtSY3p/acoTrP6n7J
-	 riAdr/RIwNr4HVk+PSIF3pi1wCvmt2jGyW1sONPjs8V8Dx3riSOXXdDOMhN3uwzHGi
-	 P4NLFtgAo9MXgPr+6fHnu1Rk3ZLBA43xryoE0p19LMjbEUvSUviNrHHQYWosW3GQNw
-	 Au/6s0ZxAGpYFSyfgV1abMtRWYX28WrXhRx7uMq4QF9St/AnCWTNCxPufg1kIJ7nRO
-	 MVP5Rd6GOhz2g==
+	b=KJsLSz7qgh0MGbeEpvGL/GZzUg3zkDKa9lnvxXnc2VXa4k5F9O2bEuISmGx7kB0Df
+	 I0G2/reSnZEo4gbv1XMKzTAoQNm0SUORViP8HHBDoP0z9Wgmyx3ymSnUF5BgyEJzy2
+	 zkeACewLNEahAf+skWt2ISb9YPqN249D9BNssZ0Ai207cng/qOke1PU9MbU1d4JaoV
+	 7CjtVu6o/8+lkBlrpDTxBUJ6OSX2i1n1u6QRqjNjULxiHCc/tO+AkNgL2zL9jbmN5u
+	 npzYrfiGrLiFMIJnNpHyTpr3DAbkL2/LQpUA3S14Q9w0huyRmuFydmKKA0CmInHAi6
+	 OngYw+7P0Tzuw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347D9392EA7F;
-	Mon, 30 Nov 2026 03:50:12 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE756392EA7F;
+	Mon, 30 Nov 2026 03:50:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,48 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net: zero the tail of ha->addr when allocating
- address
- list entries
+Subject: Re: [PATCH net v2] net: pse-pd: tps23881: Fix reported power class
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179601061074.3033121.15523033785789678776.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:10 +0000
-References: <20261123121325.3137049-1-bsdhenrymartin@gmail.com>
-In-Reply-To: <20261123121325.3137049-1-bsdhenrymartin@gmail.com>
-To: henry martin <bsdhenrymartin@gmail.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, sdf.kernel@gmail.com, nicolas.dichtel@6wind.com,
- sigefriedhyy@gmail.com, horms@kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, daniel.machon@microchip.com
+ <179601061224.3033121.12642207634131929954.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 03:50:12 +0000
+References: <20261123133420.708557-1-kory.maincent@bootlin.com>
+In-Reply-To: <20261123133420.708557-1-kory.maincent@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: pabeni@redhat.com, o.rempel@pengutronix.de, kuba@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ thomas.petazzoni@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 23 Nov 2026 20:13:25 +0800 you wrote:
-> __hw_addr_create() allocates entries with kmalloc() and initializes only
-> addr_len bytes of ha->addr, but the dump paths emit each entry using the
-> current dev->addr_len, so an entry created with a smaller addr_len is
-> dumped with an uninitialized tail.
+On Mon, 23 Nov 2026 14:34:16 +0100 you wrote:
+> The driver reports an incorrect class for values above 4.
 > 
-> dev->addr_len can grow at runtime and nothing flushes the lists.  While
-> addr_len is 0 every addition collapses into one node, because
-> __hw_addr_add_ex() compares zero bytes, so the test adds one zero-length
-> multicast entry to each of 64 tun devices and switches them to
-> ARPHRD_IP6GRE (addr_len 16).  RTM_GETMULTICAST then returned 64 entries
-> of 16 bytes, 37 with non-zero bytes and 21 starting with a kernel heap
-> pointer (e.g. 0xffff8188_04857ee0).  tun has to flush dev->uc and
-> dev->mc in TUNSETLINK as well, which is a separate patch; qmi_wwan raw
-> IP mode and the HDLC attach/detach paths change addr_len in the same
-> way, so tun is not the only case.
+> The power class read from the classification register is not 1:1
+> aligned with the IEEE 802.3 class value. Add a lookup table to report
+> the correct class.
+> 
+> Fixes: 7f076ce3f1733 ("net: pse-pd: tps23881: Add support for power limit and measurement features")
+> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v3] net: zero the tail of ha->addr when allocating address list entries
-    https://git.kernel.org/netdev/net/c/0c79efef1680
+  - [net,v2] net: pse-pd: tps23881: Fix reported power class
+    https://git.kernel.org/netdev/net/c/239610a7f309
 
 You are awesome, thank you!
 -- 
