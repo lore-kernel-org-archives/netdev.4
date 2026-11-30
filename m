@@ -1,108 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037506;
-	b=b7oru86HxbWDAMpB315qGarvjFV2d/Aq8hxb/mR7eLc2RS/W2lEG78ZOtvD07Kv5pMnR
-	 7Qu0Tbpk1ifA4M8FxoGf3UZUKk7UUwRhP5eAB0v0A/Mc2DceoAmBjyRtnLZsOjAh43joL
-	 O79XmB6VTdchdxlc2QI+ssl65YYOzEZG4GFJUw0gqrsx7ZPRWJbLtgOp7MzK80CZBik75
-	 u/20IvNcmF0/YG7ZoBYb8N4VKOcD8AbXxM5GGSYI5IMLx184XcIZv5KinRC1C+1NnQ5M4
-	 7SI1pn9Avpgz9pz5lNtocceXLZnXSeGWILH9i6voM+l/7VDX2JCDHW2Y/DCn3qig6qw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037506;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lK7gfjqwhuElvrG7/0botuXXbl34I+qMYs1h4mIYMEw=;
-	b=zhPv4wE1CfDIVkIUkzSoAhvGFqpXPYQ31z/rydoflgef7y8M6I0Fwc/RH0KATdbbCKQ9
-	 2yIeGRx3RZo2EC2UHNzPCTr//9q4JxOO02IXvUJG/xSkl8GSovqJxk4m1Bbws71qi5/VQ
-	 noQlJClkjDsftQrTN3968vkTcjnzvjdDDwL6KNyreVIpWVbAtYL01iBh3sTFSA/MqBX/o
-	 cfrRmuOwBPUSsRPTt+wfFEyLIYRFReFos4x1ntyq/Ir3QbYSH16HFQsaAdN6c/rUu4B9N
-	 p1T9IxjkhKd7zV4RPyYvVpKXv7edhmTEIt+ST4h5U1ngnca4WmMXdOfp+gvR7W0N6AA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hOjNqtP1;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IgupXdx8;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796037769;
+	b=y/F/3K0gF2/vRWsMpAke4auffcVVvFdT2o8cxg1b/J/ZoKO3IdZ3SV6waF1CW9kkjPK2
+	 i+vEcha9e/dJPhHqh4FFILPH02sPpJ0tcoUScTHY3JIBG1r86GzGUr8tBg3D46x7wqvhk
+	 hJA3S0uiuAo8gT8REV55yoe+/n92gWpLU+gHxzGJcJH0ogYSFx4j48qOyTRNyq3kwopKc
+	 v2345s8LjadBDlb0qqpCaNXPq0EvR/27+HGDIzYWXSVL25G9pXzDMKzYD7YQguqTwMMHR
+	 CeBa6R6GIxbVXCbpSh8jeMLAy50xEWMSZOtuIdN9br3kimibX58yrVYHIcTvwz3QjEg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037769;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:In-Reply-To:References:User-Agent:Date:
+	 Message-ID:MIME-Version:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hkxG3mhi12OH3p+sa/MQH8zFoV8dXJvCo/dYLrXDEBE=;
+	b=cFDI7biRfdLA3PmxZ/uxWL+tcDBir4qAROBjAaf3uAl9uqqRDabrYEdBkfNj75/w3df+
+	 qej6Dxj7uFpvhpvmHYx3nYvet01S4PXWmUlLmkJ6FiuHEsE8q0IYsZn6gLVlhe25K764J
+	 PcGcDWie4VD2qDX9twu0RQ9tL9yDVOtuDboqFi9dSEzKi4fANnLOxI98XrygZEgRt8RWt
+	 9Lw9fv4nSnRtbXQtfH41DuUttaNcRXvSGSkNBPanP+UCKqyovNCiAa03ZO+ga/B+MI3Dz
+	 2x5FF5DBw6Rr4RpbqZG58P8IEZZA8bZI81m3TnSvS7xSXpswJPqZB5lb9jouV85dojw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oeIk2EaK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.52
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012052.outbound.protection.outlook.com [52.101.43.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2D6606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F2D6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06EDA606A331;
+	Mon, 30 Nov 2026 11:22:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06EDA606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hOjNqtP1;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=IgupXdx8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796037506;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lK7gfjqwhuElvrG7/0botuXXbl34I+qMYs1h4mIYMEw=;
-	b=hOjNqtP1fzaWSsqzfmGTKKi0naAz2Fg36mrmrey49zsWPjhdWxw3ZCnRGpmAi37FEwzhkt
-	3pSCcEON0Df2C2fGqYuwdwkYfXD7WXTpVfFcgOTMaVay2hn6sjIdHq06IWo28hLyhDog2r
-	OwTjb/kbzxP2esX/LBQr13hklkw+u1Y=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-93-HRBddyTfNWuEXrDFunpbTA-1; Mon, 30 Nov 2026 11:18:22 +0000
-X-MC-Unique: HRBddyTfNWuEXrDFunpbTA-1
-X-Mimecast-MFC-AGG-ID: HRBddyTfNWuEXrDFunpbTA_1796037502
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-499ca65ae87so4914536f8f.1
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:18:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796037501; x=1796642301; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lK7gfjqwhuElvrG7/0botuXXbl34I+qMYs1h4mIYMEw=;
-        b=IgupXdx8DQiFq5rJqWDbKEWkFYa5/FeZ1bSMhbQbje+jJ4WpKyIWI+NKraI+mXRy8O
-         FkZVhPtFfIGB64NuZyFS4HcDk3vcWjwva/kMSYdOPxMdix1+1Dlify2ry+w1RuOMgs2i
-         KIqMFOZeKX3M6pGBKOJjAwo/UsD8cyJjCuS5cOVtLr0ThwuT3Tz+PQ2iUJzUpB7fnGEc
-         gd5RSw1SR+stFQJHF61amQ7gaBFSeBz2dPtQEjAUwmAT5pJYcatBLMUzKJM9YTAv/Yj9
-         PjwpuC47hHPP9UukOqHaiOIbXKPpJyTFKu1ZAVP0NTh24RxrDjK+7JXk9jHEPM9XuS90
-         egaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796037501; x=1796642301;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lK7gfjqwhuElvrG7/0botuXXbl34I+qMYs1h4mIYMEw=;
-        b=AIgZdpKCWa/qrEaQfEC++vIVy+oWTX1IX2ZyFV6zycNIFJ+acNwHsFm/+vaquV1m+n
-         MeTbiGHOgprrtLtAgEj7G/UCtYx7boj8VAKuqyA234jv3/1MnMji/j7slFpBstbyI+fQ
-         u4N+IAFzNfZjSp7v472vGqG2xGifQP5RBX34BHdBMik8KRlpx071HFWncdjOmoUhTPl5
-         YgzcVOXrFhppoQMrjCzzpYJBX4wCkXwECDwGvfU/Q0zksQOMhneYI71/+VT4wkDTgmAx
-         TaxusZPPCw14OW+HMqfT3U1WfeuFtnk6Y5ZUSPokemaBr+5A/8baeXpzUwETPI4hMPgQ
-         XbNQ==
-X-Forwarded-Encrypted: i=1; AL+hErHxxTN5kcf4a376Kv9NBuRS8HoG8wUMuywtpsstaifVC/wlm8Gcb5Zbsgz5puHKc2I9feQIP2E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80pwkoJXvzLkKjBJIaRJuKK7DkBNGrjFydJJHUsBF8o9zYGd2w
-	h5dxkWk1j1qJWC4FLEAxUUyJWRmzNMudQwpIl0iW7otUPd73TnStuZnrTlERFaYKKcyl/aODD7Y
-	TYqIhITvlgf3jTwS71J1+C1EdP72qXJiqd47wtN7rej3ZBlWbbBt3E1MAaXI534CZJQ==
-X-Gm-Gg: AZFdTZdwh1ktANntk4ZkhMzrf83adZW91GAbHvxRSlaxV9GF3lPp/MPs/kNCjBPpW1l
-	9OXEah/Vi/v8scQJRFtx+xXLp+YVf1AXjnTXMlyypb5eV8UjAUuwJYjLBCmtQZINN2Ed3p+2mFE
-	pSF5GpW1huqLcLZCAq9A0hfXuTvTEWlVGySF2mvCNQtTDtsGCHG47+5W8lUjswrSQARCJqoUkPI
-	c5SIdAe8upp6AX8pvfjQa688N9dKql12GArkyUCGV7Ojy5L35ZMfawhI0V+6FNZ8med5V9E8Tff
-	/t1j4B7DaWzPo6csFAoWwTvAcdK7ZFSQqpN2R/GY9fEIkOv1L4RhAevU5C8jqZ+n4cxyfr04Uwq
-	+elI4WZPBCZTIit2mC4/E7e2qc7CksRo6l8r4z4Dril7pQe5u3b0gMa2deSJEJmXi9bealhJt37
-	wdGJOobDoVhkMuG64xwow350KSya3gZB+tvbaC9juzqugD
-X-Received: by 2002:a05:6000:2681:b0:4a7:dcc2:a36f with SMTP id ffacd0b85a97d-4aa5a2dc7bfmr87609199f8f.26.1796037501124;
-        Mon, 30 Nov 2026 03:18:21 -0800 (PST)
-X-Received: by 2002:a05:6000:2681:b0:4a7:dcc2:a36f with SMTP id ffacd0b85a97d-4aa5a2dc7bfmr87609091f8f.26.1796037500369;
-        Mon, 30 Nov 2026 03:18:20 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm67569820f8f.39.2026.11.30.03.18.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 03:18:19 -0800 (PST)
-Message-ID: <8ce868aa-76d8-43e1-b89c-4e7e2e136cb3@redhat.com>
-Date: Mon, 30 Nov 2026 12:18:17 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oeIk2EaK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UsHxVp+cVQW3Dg8v/ctdSbTb3o6kk2RrB24Yw8+BATaANgIJvkmVlFROkRdU10c19maC1TYwpsFl7G1dRzKUj6alEmE39kt6FqZhlyYUt/yd+qbfgP+tJYaMcaOKj2JJvkXygNJOXIijDtzpChCnab1lEufN27KdHG1GU4PpMqwAff0vKcd2aqZvw8imtuFQpas7ZFxdyqo690QFW1/AoW56BcVIOu3x/oUefq96jDGRuNC7McFIVdO46wRTOcOA1TyVjAUxClwAnTFnN5XpFv+FakipPKzGlNfF+VirMyMoXYNFVbER8xLfXYy44BGoDWPp0h35GhHV0IQ5uBRsgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hkxG3mhi12OH3p+sa/MQH8zFoV8dXJvCo/dYLrXDEBE=;
+ b=dZ1bHMoGYqyXkHbHRRmL2Aj41f31BvSaDw6ps79RiPw4SUa3OjEWzE4272yixl/l0aNOeg5sczNWafYiCpYBgNYZt/yXj/2AFDmEJsm/Ju1tCp39l4zycYTqA3sOqaTgxyyMXFGoc73D1VPIhH6Nyi3CAbv4Wy6uADWLpMoYAVGx6a1p1GKaGsbBw345+ASJSj91oeuZhipB/G5ilybQluzPDzcjyU7oL5D0OlWGMp/NAGVEAgZk+QDqVJ2O1BtqGGomRFPWgKj0OjYGSzMn8NReiBZiBqnmfv7kYTWI0kFHjOeKEtl3n/gdZrJaUWJju4ojnATn62fS3eZO5b0K5w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hkxG3mhi12OH3p+sa/MQH8zFoV8dXJvCo/dYLrXDEBE=;
+ b=oeIk2EaKqasVQPhiZXiDYubR1V3byWyeuiUbNAPqnGt+XegTLuaUmFQBdtqhcy5gUwdB1E7YYCNm5haZ+RjdHPYRwD+Ygu+PZYMl5pMNBlp6Ug9aiw4zelYjkeQtdHMI2b89I+MR00J5SSMY+nPfGO3ByTV2T71K9/MSg0XlsrNPHKzWFuRNF4arRtHPRHSNBa91m/vgyoQGtfe9pOrM9ruhk9maPKksYjUk2vTyv/4mymysbqnAE5zeOXdRox+kGBTbzzsyatArqUjrjYRCL293Y6CeqzfcXJG1dkADCOMONtABCXDQLAI5KMKFrc7cIozuOiyqFRzwtC0TOOrXmQ==
+Received: from CY5PR22CA0049.namprd22.prod.outlook.com (2603:10b6:930:1d::14)
+ by IA0PR12MB8647.namprd12.prod.outlook.com (2603:10b6:208:480::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 11:22:44 +0000
+Received: from MWH0EPF000D8953.namprd05.prod.outlook.com
+ (2603:10b6:930:1d:cafe::aa) by CY5PR22CA0049.outlook.office365.com
+ (2603:10b6:930:1d::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 11:22:44 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ MWH0EPF000D8953.mail.protection.outlook.com (10.167.249.219) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 11:22:44 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 03:22:26 -0800
+Received: from tuxedo (10.126.230.37) by rnnvmail201.nvidia.com (10.129.68.8)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 03:22:22 -0800
+From: Petr Machata <petrm@nvidia.com>
+To: Ziheng Wei <zihengw03@163.com>
+CC: Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>, "Andrew
+ Lunn" <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+	"Eric Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+	"Paolo Abeni" <pabeni@redhat.com>, <netdev@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] mlxsw: spectrum_switchdev: fix wrong list member in
+ flood rollback
+In-Reply-To: <20261130103229.1383713-1-zihengw03@163.com> (Ziheng Wei's
+	message of "Mon, 30 Nov 2026 18:32:29 +0800")
+References: <20261130103229.1383713-1-zihengw03@163.com>
+User-Agent: mu4e 1.12.15; emacs 30.2
+Date: Mon, 30 Nov 2026 12:22:12 +0100
+Message-ID: <87fqwiva1n.fsf@pmachata.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,481 +116,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 00/15] net: introduce QUIC infrastructure and
- core subcomponents
-To: Xin Long <lucien.xin@gmail.com>, network dev <netdev@vger.kernel.org>,
- quic@lists.linux.dev
-Cc: davem@davemloft.net, kuba@kernel.org, Eric Dumazet <edumazet@kernel.org>,
- Simon Horman <horms@kernel.org>, Stefan Metzmacher <metze@samba.org>,
- Moritz Buhl <mbuhl@openbsd.org>, Tyler Fanelli <tfanelli@redhat.com>,
- Pengtao He <hepengtao@xiaomi.com>, Thomas Dreibholz <dreibh@simula.no>,
- Jamie Bainbridge <jamie.bainbridge@gmail.com>, linux-cifs@vger.kernel.org,
- Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>,
- Tom Talpey <tom@talpey.com>, kernel-tls-handshake@lists.linux.dev,
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>,
- Steve Dickson <steved@redhat.com>, Hannes Reinecke <hare@suse.de>,
- Alexander Aring <aahringo@redhat.com>, David Howells <dhowells@redhat.com>,
- Matthieu Baerts <matttbe@kernel.org>, John Ericson <mail@johnericson.me>,
- Cong Wang <xiyou.wangcong@gmail.com>, "D . Wythe"
- <alibuda@linux.alibaba.com>, Jason Baron <jbaron@akamai.com>,
- illiliti <illiliti@protonmail.com>, Sabrina Dubroca <sd@queasysnail.net>,
- Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
- Daniel Stenberg <daniel@haxx.se>,
- Andy Gospodarek <andrew.gospodarek@broadcom.com>,
- mef@scarletmail.rutgers.edu, paul@jakma.org,
- Kuniyuki Iwashima <kuniyu@google.com>
-References: <cover.1795393690.git.lucien.xin@gmail.com>
- <CADvbK_ebg6ZP0WXDhzGETdkiEVg348bDP4p+GQeNGFmNn7Q2Qg@mail.gmail.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <CADvbK_ebg6ZP0WXDhzGETdkiEVg348bDP4p+GQeNGFmNn7Q2Qg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D8953:EE_|IA0PR12MB8647:EE_
+X-MS-Office365-Filtering-Correlation-Id: 26ca53c2-213f-43e0-9af3-08df4ed44136
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	0gS0YAdzDBGNyPkhOaXOTHb7otONFY0t92hB+JQiKHfOJtxJfxp8qKiKKvsZaQge/wa2rx0aPu0QqH06ucq123JUYhybVBsc+W7Np6z3E6noleH77fZk3SCWBe8U/1kPxpNQn0ioTfBsKdlDd/N/scV4AuX9jbjfKMObUQ4MsKuA0kC0td2+LSAHwsAvVgvLvrm+B5NgBEnlOsJz2dXOb1OPF8pgtMxM3qmraPhspt3W7vRRkwM95lhHal+cP2Iycgq95TepaZS7c2+g5AImy7t8PmzggxwntfhKrRuryHVha41KHKC/IeD1/o/Xb/kAznNmP1/0pFcvH3l8bwuBOYZIVHDxZqzQLIhO1MK+codSwQ5MPL3EcmNiFOxKEupgUaXiqQJ5KxRPNen32TLjKiOILsa+1iNqKDSecwjK08OLjWjlN1PCrIIIwH/Ss2BcQfpk494tX+ev1ER74td91LPFs6YVdS6tCJ3R0gdlvJcoZ94v98Ahnp9RxCY35cyMf2A3XiTVKr96HqSLlYXOWh3hX3sfVtzH2L5m5/ETAbIdSp4uYhvM4nEj2KmMv3eKEPUAm0smZj4+W0c4dy0Am378ije55YvX3EdH9sHIdFJyfN8JCvWIv4ebjEJbLxhZE8C6Hi7sgyddOQ4SDTn28zlQqLmm/GizvrcEZ0fuPmwrTzkaucpLa/KN4DYx33BTLVrrmUYYjie6drcoV7JHhA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	KGlyMs+cS8NXA85Q5/pV3hI6Yjhv9rz6UpxuGW4T1X+D4OU+zxIzdVQHPYgmzgtUoKFXOlY26YSn8dk9F5rdsucP8ygzd7RB6JWGTp+/QJSvAGKYvvomYodkH6ZtdQjZe8FPXegdy+JOioqmer0h+rtSUl11XBlmMiHko6VIYMwiPsZiYZ67brbcTFITtC+l/6Fugon+pbASab1GQOgfmvt7EASsTBPJZ+yKMSSa38hw5zxzmgKKrseygNU/7HTCd3Z+AIZatZny/sH5qTcjnzMibte1dFyug+v9eJinTCTbd2qbSM2HaIJeiZIs0KQBBgTJLOoQcd6LgqgSWcVoSEUajHn66I2Bs2yBvgvuHRaA/PAt35Qc9RYD5pDxceKCnDC0uuE2NQsQt6SL5v8uYkYhYyhgAmp4q7ZvQjPRdpQEZGZWr0gqiPxa2Q7TJj7S
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 11:22:44.3075
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26ca53c2-213f-43e0-9af3-08df4ed44136
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000D8953.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8647
 
-On 11/25/26 18:05, Xin Long wrote:
-> On Sun, Nov 22, 2026 at 7:29 PM Xin Long <lucien.xin@gmail.com> wrote:
->>
->> Introduction
->> ============
->>
->> The QUIC protocol, defined in RFC 9000, is a secure, multiplexed transport
->> built on top of UDP. It enables low-latency connection establishment,
->> stream-based communication with flow control, and supports connection
->> migration across network paths, while ensuring confidentiality, integrity,
->> and availability.
->>
->> This implementation introduces QUIC support in Linux Kernel, offering
->> several key advantages:
->>
->> - In-Kernel QUIC Support for Subsystems: Enables kernel subsystems
->>    such as SMB and NFS to operate over QUIC with minimal changes. Once the
->>    handshake is complete via the net/handshake APIs, data exchange proceeds
->>    over standard in-kernel transport interfaces.
->>
->> - Standard Socket API Semantics: Implements core socket operations
->>    (listen(), accept(), connect(), sendmsg(), recvmsg(), close(),
->>    getsockopt(), setsockopt(), getsockname(), and getpeername()),
->>    allowing user space to interact with QUIC sockets in a familiar,
->>    POSIX-compliant way.
->>
->> - ALPN-Based Connection Dispatching: Supports in-kernel ALPN
->>    (Application-Layer Protocol Negotiation) routing, allowing demultiplexing
->>    of QUIC connections across different user-space processes based
->>    on the ALPN identifiers.
->>
->> - Performance Enhancements: Handles all control messages in-kernel
->>    to reduce syscall overhead, incorporates zero-copy mechanisms such as
->>    sendfile() to minimize data movement, and is also structured to support
->>    future crypto hardware offloads.
->>
->> This implementation offers fundamental support for the following RFCs:
->>
->> - RFC9000 - QUIC: A UDP-Based Multiplexed and Secure Transport
->> - RFC9001 - Using TLS to Secure QUIC
->> - RFC9002 - QUIC Loss Detection and Congestion Control
->> - RFC9221 - An Unreliable Datagram Extension to QUIC
->> - RFC9287 - Greasing the QUIC Bit
->> - RFC9368 - Compatible Version Negotiation for QUIC
->> - RFC9369 - QUIC Version 2
->>
->> The socket APIs for QUIC follow the RFC draft [1]:
->>
->> - The Sockets API Extensions for In-kernel QUIC Implementations
->>
->> Implementation
->> ==============
->>
->> The central design is to implement QUIC within the kernel while delegating
->> the handshake to userspace.
->>
->> Only the processing and creation of raw TLS Handshake Messages are handled
->> in userspace, facilitated by a TLS library like GnuTLS. These messages are
->> exchanged between kernel and userspace via sendmsg() and recvmsg(), with
->> cryptographic details conveyed through control messages (cmsg).
->>
->> The entire QUIC protocol, aside from the TLS Handshake Messages processing
->> and creation, is managed in the kernel. Rather than using an Upper Layer
->> Protocol (ULP) layer, this implementation establishes a socket of type
->> IPPROTO_QUIC (similar to IPPROTO_MPTCP), operating over UDP tunnels.
->>
->> For kernel consumers, they can initiate a handshake request from the kernel
->> to userspace using the existing net/handshake netlink. The userspace
->> component, such as tlshd service [2], then manages the processing
->> of the QUIC handshake request.
->>
->> - Handshake Architecture:
->>
->>    ┌──────┐  ┌──────┐
->>    │ APP1 │  │ APP2 │ ...
->>    └──────┘  └──────┘
->>    ┌──────────────────────────────────────────┐
->>    │     {quic_client/server_handshake()}     │<─────────────┐
->>    └──────────────────────────────────────────┘       ┌─────────────┐
->>     {send/recvmsg()}      {set/getsockopt()}          │    tlshd    │
->>     [CMSG handshake_info] [SOCKOPT_CRYPTO_SECRET]     └─────────────┘
->>                           [SOCKOPT_TRANSPORT_PARAM_EXT]    │   ^
->>                  │ ^                  │ ^                  │   │
->>    Userspace     │ │                  │ │                  │   │
->>    ──────────────│─│──────────────────│─│──────────────────│───│───────
->>    Kernel        │ │                  │ │                  │   │
->>                  v │                  v │                  v   │
->>    ┌──────────────────┬───────────────────────┐       ┌─────────────┐
->>    │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐   │ handshake   │
->>    │                  ├───────────────────────┤   │   │netlink APIs │
->>    │ common, family,  │ outqueue  |  inqueue  │   │   └─────────────┘
->>    │                  ├───────────────────────┤   │      │       │
->>    │ stream, connid,  │         frame         │   │   ┌─────┐ ┌─────┐
->>    │                  ├───────────────────────┤   │   │     │ │     │
->>    │ path, pnspace,   │         packet        │   │───│ SMB │ │ NFS │...
->>    │                  ├───────────────────────┤   │   │     │ │     │
->>    │ cong, crypto     │       UDP tunnels     │   │   └─────┘ └─────┘
->>    └──────────────────┴───────────────────────┘   └──────┴───────┘
->>
->> - User Data Architecture:
->>
->>    ┌──────┐  ┌──────┐
->>    │ APP1 │  │ APP2 │ ...
->>    └──────┘  └──────┘
->>     {send/recvmsg()}   {set/getsockopt()}              {recvmsg()}
->>     [CMSG stream_info] [SOCKOPT_KEY_UPDATE]            [EVENT conn update]
->>                        [SOCKOPT_CONNECTION_MIGRATION]  [EVENT stream update]
->>                        [SOCKOPT_STREAM_OPEN/RESET/STOP]
->>                  │ ^               │ ^                     ^
->>    Userspace     │ │               │ │                     │
->>    ──────────────│─│───────────────│─│─────────────────────│───────────
->>    Kernel        │ │               │ │                     │
->>                  v │               v │  ┌──────────────────┘
->>    ┌──────────────────┬───────────────────────┐
->>    │ protocol, timer, │ socket (IPPROTO_QUIC) │<──┐{kernel_send/recvmsg()}
->>    │                  ├───────────────────────┤   │{kernel_set/getsockopt()}
->>    │ common, family,  │ outqueue  |  inqueue  │   │{kernel_recvmsg()}
->>    │                  ├───────────────────────┤   │
->>    │ stream, connid,  │         frame         │   │   ┌─────┐ ┌─────┐
->>    │                  ├───────────────────────┤   │   │     │ │     │
->>    │ path, pnspace,   │         packet        │   │───│ SMB │ │ NFS │...
->>    │                  ├───────────────────────┤   │   │     │ │     │
->>    │ cong, crypto     │       UDP tunnels     │   │   └─────┘ └─────┘
->>    └──────────────────┴───────────────────────┘   └──────┴───────┘
->>
->> Interface
->> =========
->>
->> This implementation supports a mapping of QUIC into sockets APIs. Similar
->> to TCP and SCTP, a typical Server and Client use the following system call
->> sequence to communicate:
->>
->>      Client                             Server
->>    ──────────────────────────────────────────────────────────────────────
->>    sockfd = socket(IPPROTO_QUIC)      listenfd = socket(IPPROTO_QUIC)
->>    bind(sockfd)                       bind(listenfd)
->>                                       listen(listenfd)
->>    connect(sockfd)
->>    quic_client_handshake(sockfd)
->>                                       sockfd = accept(listenfd)
->>                                       quic_server_handshake(sockfd, cert)
->>
->>    sendmsg(sockfd)                    recvmsg(sockfd)
->>    close(sockfd)                      close(sockfd)
->>                                       close(listenfd)
->>
->> Please note that quic_client_handshake() and quic_server_handshake()
->> functions are currently sourced from libquic [3]. These functions are
->> responsible for receiving and processing the raw TLS handshake messages
->> until the completion of the handshake process.
->>
->> For utilization by kernel consumers, it is essential to have tlshd
->> service [2] installed and running in userspace. This service receives
->> and manages kernel handshake requests for kernel sockets. In the kernel,
->> the APIs closely resemble those used in userspace:
->>
->>      Client                             Server
->>    ────────────────────────────────────────────────────────────────────────
->>    __sock_create(IPPROTO_QUIC, &sock)  __sock_create(IPPROTO_QUIC, &sock)
->>    kernel_bind(sock)                   kernel_bind(sock)
->>                                        kernel_listen(sock)
->>    kernel_connect(sock)
->>    tls_client_hello_x509(args:{sock})
->>                                        kernel_accept(sock, &newsock)
->>                                        tls_server_hello_x509(args:{newsock})
->>
->>    kernel_sendmsg(sock)                kernel_recvmsg(newsock)
->>    sock_release(sock)                  sock_release(newsock)
->>                                        sock_release(sock)
->>
->> Please be aware that tls_client_hello_x509() and tls_server_hello_x509()
->> are APIs from net/handshake/. They are used to dispatch the handshake
->> request to the userspace tlshd service and subsequently block until the
->> handshake process is completed.
->>
->> Use Cases
->> =========
->>
->> - Samba
->>
->>    Stefan Metzmacher has integrated Linux QUIC into Samba for both client
->>    and server roles [4].
->>
->> - tlshd
->>
->>    The tlshd daemon [2] facilitates Linux QUIC handshake requests from
->>    kernel sockets. This is essential for enabling protocols like SMB
->>    and NFS over QUIC.
->>
->> - curl
->>
->>    Linux QUIC is being integrated into curl [5] for HTTP/3. Example usage:
->>
->>    # curl --http3-only https://nghttp2.org:4433/
->>    # curl --http3-only https://www.google.com/
->>    # curl --http3-only https://facebook.com/
->>    # curl --http3-only https://outlook.office.com/
->>    # curl --http3-only https://cloudflare-quic.com/
->>
->> - httpd-portable
->>
->>    Moritz Buhl has deployed an HTTP/3 server over Linux QUIC [6] that is
->>    accessible via Firefox and curl:
->>
->>    https://d.moritzbuhl.de/pub
->>
->> - NetPerfMeter
->>
->>    The latest NetPerfMeter release supports Linux QUIC and can be used to
->>    run performance evaluations [10].
->>
->> Test Coverage
->> =============
->>
->> The Coverage (gcov) of Functional and Interop Tests:
->>
->> https://d.moritzbuhl.de/lcov
->>
->> - Functional Tests
->>
->>    The libquic self-tests (make check) pass on all major architectures:
->>    x86_64, i386, s390x, aarch64, ppc64le.
->>
->> - Interop tests
->>
->>    Interoperability was validated using the QUIC Interop Runner [7] against
->>    all major userland QUIC stacks. Results are available at:
->>
->>    https://d.moritzbuhl.de/
->>
->> - Fuzzing via Syzkaller
->>
->>    Syzkaller has been running kernel fuzzing with QUIC for weeks using
->>    tests/syzkaller/ in libquic [3].
->>
->> - Performance Testing
->>
->>    Performance was benchmarked using iperf [8] over a 100G NIC using
->>    various MTUs and packet sizes:
->>
->>    - QUIC vs. kTLS:
->>
->>      UNIT        size:1024      size:4096      size:16384     size:65536
->>      Gbits/sec   QUIC | kTLS    QUIC | kTLS    QUIC | kTLS    QUIC | kTLS
->>      ────────────────────────────────────────────────────────────────────
->>      mtu:1500    2.27 | 3.26    3.02 | 6.97    3.36 | 9.74    3.48 | 10.8
->>      ────────────────────────────────────────────────────────────────────
->>      mtu:9000    3.66 | 3.72    5.87 | 8.92    7.03 | 11.2    8.04 | 11.4
->>
->>    - QUIC(disable_1rtt_encryption) vs. TCP:
->>
->>      UNIT        size:1024      size:4096      size:16384     size:65536
->>      Gbits/sec   QUIC | TCP     QUIC | TCP     QUIC | TCP     QUIC | TCP
->>      ────────────────────────────────────────────────────────────────────
->>      mtu:1500    3.09 | 4.59    4.46 | 14.2    5.07 | 21.3    5.18 | 23.9
->>      ────────────────────────────────────────────────────────────────────
->>      mtu:9000    4.60 | 4.65    8.41 | 14.0    11.3 | 28.9    13.5 | 39.2
->>
->>
->>    The performance gap between QUIC and kTLS may be attributed to:
->>
->>    - The absence of Generic Segmentation Offload (GSO) for QUIC.
->>    - An additional data copy on the transmission (TX) path.
->>    - Extra encryption required for header protection in QUIC.
->>    - A longer header length for the stream data in QUIC.
->>
->> Patches
->> =======
->>
->> Note: This implementation is organized into five parts and submitted across
->> two patchsets for review. This patchset includes Parts 1–2, while Parts 3–5
->> will be submitted in a subsequent patchset. For complete series, see [9].
->>
->> 1. Infrastructure (2):
->>
->>    net: define IPPROTO_QUIC and SOL_QUIC constants
->>    net: build socket infrastructure for QUIC protocol
->>
->> 2. Subcomponents (13):
->>
->>    quic: provide common utilities and data structures
->>    quic: provide family ops for address and protocol
->>    quic: provide quic.h header files for kernel and userspace
->>    quic: add stream management
->>    quic: add connection id management
->>    quic: add path management
->>    quic: add congestion control
->>    quic: add packet number space
->>    quic: add crypto key derivation and installation
->>    quic: add crypto packet encryption and decryption
->>    quic: add timer management
->>    quic: add packet builder base
->>    quic: add packet parser base
->>
->> 3. Data Processing (8):
->>
->>    quic: add frame encoder and decoder base
->>    quic: implement outqueue transmission and flow control
->>    quic: implement outqueue sack and retransmission
->>    quic: implement inqueue receiving and flow control
->>    quic: implement frame creation functions
->>    quic: implement frame processing functions
->>    quic: implement packet creation functions
->>    quic: implement packet processing functions
->>
->> 4. Socket APIs (6):
->>
->>    quic: support bind/listen/connect/accept/close()
->>    quic: support sendmsg() and recvmsg()
->>    quic: support socket options related to interaction after handshake
->>    quic: support socket options related to settings prior to handshake
->>    quic: support socket options related to setup during handshake
->>    quic: support socket ioctls and socket dump via procfs
->>
->> 5. Documentation and Selftests (3):
->>
->>    Documentation: describe QUIC protocol interface in quic.rst
->>    quic: create sample test using handshake APIs for kernel consumers
->>    selftests: net: add tests for QUIC protocol
->>
->> Notice: The QUIC module is currently labeled as "EXPERIMENTAL".
->>
->> All contributors are recognized in the respective patches with the tag of
->> 'Signed-off-by:'. Special thanks to Moritz Buhl and Stefan Metzmacher whose
->> practical use cases and insightful feedback have been instrumental in
->> shaping the design and advancing the development.
->>
->> References
->> ==========
->>
->> [1]  https://datatracker.ietf.org/doc/html/draft-lxin-quic-socket-apis
->> [2]  https://github.com/oracle/ktls-utils
->> [3]  https://github.com/lxin/quic
->> [4]  https://gitlab.com/samba-team/samba/-/merge_requests/4019
->> [5]  https://github.com/moritzbuhl/curl/tree/linux_curl
->> [6]  https://github.com/moritzbuhl/httpd-portable
->> [7]  https://github.com/quic-interop/quic-interop-runner
->> [8]  https://github.com/lxin/iperf
->> [9]  https://github.com/lxin/net-next/commits/quic/
->> [10] https://www.nntb.no/~dreibh/netperfmeter/
->>
->> Changes in v2-v19: See individual patch changelogs for details.
->>
->> Xin Long (15):
->>    net: define IPPROTO_QUIC and SOL_QUIC constants
->>    net: build socket infrastructure for QUIC protocol
->>    quic: provide common utilities and data structures
->>    quic: provide family ops for address and protocol
->>    quic: provide quic.h header files for kernel and userspace
->>    quic: add stream management
->>    quic: add connection id management
->>    quic: add path management
->>    quic: add congestion control
->>    quic: add packet number space
->>    quic: add crypto key derivation and installation
->>    quic: add crypto packet encryption and decryption
->>    quic: add timer management
->>    quic: add packet builder base
->>    quic: add packet parser base
->>
->>   Documentation/networking/ip-sysctl.rst        |   39 +
->>   MAINTAINERS                                   |    9 +
->>   include/linux/quic.h                          |   38 +
->>   include/linux/socket.h                        |    1 +
->>   include/trace/events/sock.h                   |    3 +-
->>   include/uapi/linux/in.h                       |    2 +
->>   include/uapi/linux/quic.h                     |  242 +++
->>   net/Kconfig                                   |    1 +
->>   net/Makefile                                  |    1 +
->>   net/quic/Kconfig                              |   37 +
->>   net/quic/Makefile                             |    9 +
->>   net/quic/common.c                             |  567 +++++++
->>   net/quic/common.h                             |  220 +++
->>   net/quic/cong.c                               |  292 ++++
->>   net/quic/cong.h                               |  144 ++
->>   net/quic/connid.c                             |  313 ++++
->>   net/quic/connid.h                             |  191 +++
->>   net/quic/crypto.c                             | 1324 +++++++++++++++++
->>   net/quic/crypto.h                             |  104 ++
->>   net/quic/family.c                             |  441 ++++++
->>   net/quic/family.h                             |   48 +
->>   net/quic/packet.c                             | 1093 ++++++++++++++
->>   net/quic/packet.h                             |  109 ++
->>   net/quic/path.c                               |  608 ++++++++
->>   net/quic/path.h                               |  192 +++
->>   net/quic/pnspace.c                            |  273 ++++
->>   net/quic/pnspace.h                            |  201 +++
->>   net/quic/protocol.c                           |  405 +++++
->>   net/quic/protocol.h                           |   57 +
->>   net/quic/socket.c                             |  693 +++++++++
->>   net/quic/socket.h                             |  243 +++
->>   net/quic/stream.c                             |  426 ++++++
->>   net/quic/stream.h                             |  133 ++
->>   net/quic/timer.c                              |  154 ++
->>   net/quic/timer.h                              |   45 +
->>   tools/include/uapi/linux/in.h                 |    2 +
->>   .../perf/trace/beauty/include/linux/socket.h  |    1 +
->>   usr/include/Makefile                          |    1 +
->>   38 files changed, 8661 insertions(+), 1 deletion(-)
->>   create mode 100644 include/linux/quic.h
->>   create mode 100644 include/uapi/linux/quic.h
->>   create mode 100644 net/quic/Kconfig
->>   create mode 100644 net/quic/Makefile
->>   create mode 100644 net/quic/common.c
->>   create mode 100644 net/quic/common.h
->>   create mode 100644 net/quic/cong.c
->>   create mode 100644 net/quic/cong.h
->>   create mode 100644 net/quic/connid.c
->>   create mode 100644 net/quic/connid.h
->>   create mode 100644 net/quic/crypto.c
->>   create mode 100644 net/quic/crypto.h
->>   create mode 100644 net/quic/family.c
->>   create mode 100644 net/quic/family.h
->>   create mode 100644 net/quic/packet.c
->>   create mode 100644 net/quic/packet.h
->>   create mode 100644 net/quic/path.c
->>   create mode 100644 net/quic/path.h
->>   create mode 100644 net/quic/pnspace.c
->>   create mode 100644 net/quic/pnspace.h
->>   create mode 100644 net/quic/protocol.c
->>   create mode 100644 net/quic/protocol.h
->>   create mode 100644 net/quic/socket.c
->>   create mode 100644 net/quic/socket.h
->>   create mode 100644 net/quic/stream.c
->>   create mode 100644 net/quic/stream.h
->>   create mode 100644 net/quic/timer.c
->>   create mode 100644 net/quic/timer.h
->>
->> --
->> 2.47.1
->>
-> I've reviewed the Clashiko report:
-> 
->    https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1795393690.git.lucien.xin%40gmail.com
-> 
-> and commented on all findings across the patches.
-> 
-> There's only 1 Medium finding (04/15) is legit. Given its very low
-> practical risk, I can address it in a subsequent patchset when adding
-> a similar case.
-I agree that is better handled as a follow-up. I think even the shared
-random init should be addressed, but I think that even that should be
-a follow-up. My understanding is that always performing the rand init
-at accept time should address sashiko concerns.
+Ziheng Wei <zihengw03@163.com> writes:
 
-/P
+> mlxsw_sp_bridge_vlans_flood_set() inserts and walks entries on
+> bridge_vlan->port_vlan_list via mlxsw_sp_port_vlan->bridge_vlan_node,
+> but its err_fid_flood_set rollback path instead uses the list member in
+> list_for_each_entry_continue_reverse().
+>
+> Use bridge_vlan_node so rollback computes the proper container address
+> and walks the same list as the forward loop.
+>
+> Found by LLM-assisted static analysis. Compile-tested on x86_64 with
+> CONFIG_MLXSW_SPECTRUM=m; no hardware test.
+>
+> Fixes: a6f43b1dad80 ("mlxsw: spectrum_switchdev: Simplify mlxsw_sp_port_mc_disabled_set()")
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+
+Thanks for the patch! The issue is no regression though. The commit this
+is patching (itself a fix of a previously-erroneous behavior) introduced
+no regression. Previously, not even the forward loop was done, much less
+the rollback. Therefore please resend for net-next.
+
+Reviewed-by: Petr Machata <petrm@nvidia.com>
+
+pw-bot: rejected
