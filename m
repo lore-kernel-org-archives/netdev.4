@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795999740;
-	b=BTlE22jsYq/geSJtUz6mjmznb6CLvbeIOKvh60MKnuSaHA6wJNC1YXQa+HNZ+tmETc8V
-	 s8LXWSbkNthXXKVn2Csp1DHNiRUIW2NTeKquJ1HEheMMh5Kcqawjl9pqOAgD5AIGJNAQF
-	 LHDl3QpPHS2WBV0AZSgiDw1zfCT1A0O85YE9w6Cv+zdyUF/LeMku1JmY/8WcarH4IruCv
-	 ja6wO7+CMlZeHYHewE0Bldz0EHqkaDkIDTEXue8OoT9PyuY/AjselS87VDFrD11oZaDUe
-	 wqedGm5DAtuhxoCqLhjperv/0R8J87U7vEHkJbdZgQbQDK1SjVib05Eoi02zYmaVudA==
+	t=1796000141;
+	b=rPRbiUzINzpnY6K/cnNt67dn86t5Mqwp/49BqT0I+hnnonPzq/iwIMIYRM1HVMFSa2f3
+	 xDqsfwWt+lPAltGhg1GG5GG3zVjcnEwhB5oQJ2fZ5Q0oZexgq36kHDLaI9Ch1EbA6jVdb
+	 jMNLTg/sKJSbUQ+BgX6MseZjuVbHDzsvKuIhFswAfMPcCvdCwYhkLlxEvEVEZmyaaup+W
+	 hqFZNFYi0ehxyLqU5/AknkV8X8g+JCP4zp7N8XbJxDFzo224wMBCgLkadAeLN/Hw4CExb
+	 AiJBQr69yiCl2m+8x2ffz6pVPF+rF+wrkQWyLUyfdBeEWfwqlONJpRNPvQ4rwbo9aDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795999740;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=kCq+Bpf+gn4rfOPc1eI1+0hSr1PXbL9eerQ2TgILOr3etz7M6WuTllkDtJIFcu574OrE
-	 RVwxUA1CpDJftSuyEcAj1tJl3CMMP1TWynlSqd9/rYjZfh1HdFQRBE8FQ05K5qDZbLJzY
-	 rfcuWVJJ3hdfuOPs9accdl4zXdhC1VcMP9bLugDZhRYrXCOSjUqg/gwN4MmFChgkNTzou
-	 2IKayuItEwAhAfFSNB2CtPYUJ8lQYhr7fNtBPF++C06jHDOfQkUWV7qMXb17XjsP+gFPl
-	 ECXWSLGRS4X/hPMbuSWgU1XsIGOhl7DFTN5CEpIQ/K9mKckPORLXiDn4Kku/JrgJbpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796000141;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=sRjCIzFuRfILos/0/rxSQBG+uppiuNjs/GP1NDVvoRA=;
+	b=SwP4IJwdXgt9Uk9ggIak6EsAM8IESbwhRpaxk/jVavjpyOC6yHKFIcDVyoxt2iCR0tC6
+	 zxlbKdSt3aNYYGdgkYO0e/y0swB3ribADAvIeWUHq2lbJuVkrmoWSBh9vOXMFKoKya+pS
+	 B8vBFZFM3jVVNV4yqmmSrv0FeaQpvGHE+wfiLA62OpcqtSfQgiCM/luDmqOiUEhX4u/JL
+	 cdDN0yHerKKyPzQsDO2JrjI/U4EIEj8+H0VikLrW6JKOvN9GBUdbpi1rDwCV6oHGo4JOy
+	 Y5beHXiP9V19sUYJimxH2bZ0fV0cJeyfuGpgQcZnYC6e3mnxS94Y4ueUNaS5I6oO/LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="foUKb/ez";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ca2XMN9x;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD879606A31C;
-	Mon, 30 Nov 2026 00:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98D2606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:55:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D98D2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foUKb/ez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3DE81F00896;
-	Mon, 30 Nov 2026 00:48:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795999740;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=foUKb/ezlxK3IVyAQygCa2TmERWklduwqCQ1gZ5ELmyOsd4+Eg0lmwVkKZwAD8Xc4
-	 19qvgjSKZpK0bFf6O0naD//0y03Vwznc9LMWS7N5csx1wtmLfY2R4JNyZkDqJhHpMF
-	 1Erc55p59N8Jrvezvwa1EngsRwBdxWUBpAzHFMNZdoCR2ltxwLSKArbS6yRrf9urDO
-	 kDgZeIGrSkMQ+u0kZXGsz1rfoPTzwsynJdnFeoQR+8aEuBc96JryAnMhg/IBFSvpMQ
-	 jD6JgzXeXlcdxHucGG3OJi4dTgM/a/uKLBxIWb7TDA3K0ZQYq5HT53svF4rCy8dare
-	 tK9aLLsyAmj/A==
-From: netdev-bot+sinfo@kernel.org
-To: Dave Seddon <dave.seddon.ca@gmail.com>
-Cc: netdev@vger.kernel.org, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Yotam Gigi <yotamg@mellanox.com>,
- Thomas Graf <tgraf@suug.ch>, Shuah Khan <shuah@kernel.org>,
- linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 0/3] net/sched: fix the add notification of matchall
- and cgroup
-Date: Mon, 30 Nov 2026 00:48:59 +0000
-Message-ID: <179599973917.3305.4944259343041683692@kernel.org>
-In-Reply-To: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
-References: <20261130004241.4025907-1-dave.seddon.ca@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Ca2XMN9x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796000133;
+	bh=92SWFnsLWiZmpT93zqoQ3iFc0zrvA/gYAir4UBuKJqo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=Ca2XMN9xAL+hjZ4cRxxopUb9dDmWWqG3xS8U20ue47CnlkHFF2jLe/nKwbKl6dTrR
+	 L1zlTL/vgjRBHmPXSG2xzX0qBbt3PkouioJ0308uc1eIYd+n0bsDySwejTln+yL7Pl
+	 dMijWhY+p0htRQPeo58zUwBLmrBLOY66EcajvfHvbgvzAk3U9n4460zPBz2WZtsoKE
+	 Vp15ZQD2knAWHuXPeO9Ys5iwSvG3nYmDpTLC6KM+6mHrl3qH0+uE8UgwrRsKFsuklt
+	 sn8ZQ5NNvI6S3VSuwc3wq+Wbl/qAZXG4l6BbG8+OG05bssXuG+Nyx/OmxK2t85tDwV
+	 3jkZwHxGMPaBA==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3863217E0883;
+	Mon, 30 Nov 2026 01:55:33 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Date: Mon, 30 Nov 2026 02:55:08 +0200
+Subject: [PATCH net 01/14] net: phy: as21xxx: handle stale link status
+ during autoneg
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,22 +63,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-as21xxx-fixes-v1-1-1bd2eae6ccbc@collabora.com>
+References: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
+In-Reply-To: <20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc@collabora.com>
+To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
+ Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: kernel@collabora.com, netdev@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>
+X-Mailer: b4 0.15.2
 
-Hi!
+From: Christian Marangi <ansuelsmth@gmail.com>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+When autonegotiation is restarted, MDIO_STAT1_ANEGCOMPLETE may be
+cleared before MDIO_STAT1_LSTATUS. In this case, the link status bit
+may still indicate link up even though autonegotiation has not
+completed.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Force the link down when autonegotiation is enabled but has not
+completed, preventing as21xxx_read_status() from reporting a link up
+with an unknown or stale speed.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+---
+ drivers/net/phy/as21xxx.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
+index dbe6be963389..3db455314b67 100644
+--- a/drivers/net/phy/as21xxx.c
++++ b/drivers/net/phy/as21xxx.c
+@@ -657,6 +657,13 @@ static int as21xxx_read_link(struct phy_device *phydev, int *bmcr)
+ 		return status;
+ 
+ 	phydev->link = !!(status & MDIO_STAT1_LSTATUS);
++	phydev->autoneg_complete = !!(status & MDIO_AN_STAT1_COMPLETE);
++
++	/* Consider the case that autoneg was started and "aneg complete"
++	 * bit has been reset, but "link up" bit not yet.
++	 */
++	if (phydev->autoneg == AUTONEG_ENABLE && !phydev->autoneg_complete)
++		phydev->link = 0;
+ 
+ 	return 0;
+ }
+
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.56.0
+
