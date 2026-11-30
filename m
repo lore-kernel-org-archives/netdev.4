@@ -1,71 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.77.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031731;
-	b=BViK7uc2QHgMQ0A6qEY4Kxu9oP3WcHUep1lmaldppB6UNwhhuWhcFL0SOh7nO0tEdh5i
-	 oMtA23AO6QJUw8rb+yKFeL0yo4cELWDyzDesCe1kH1Yb0Pxh1p4J5Um8JuohxFgkjeWQz
-	 U7aebje3xHjUf+FE8xGe5zDTFyMupGsY1gVOAPT4+OaTA2xHWw60rIKeYG+JE7hqawVNO
-	 MxEPweBu5OEID5v4oTzZE8B3Ql1c8wXarhDr27kmHp6axlCfxfvPyg9O2jz3kxTWy9IP4
-	 Nbk0h1A65+HOes5lHT0p+lT+r/+m02OXdiX4qZAzg+zLFMhpxROu4FaSVyr+nhG1lvA==
+	t=1796032012;
+	b=Y0g6GnwD50gIUosCTDdW37NNtXMd7SQN5HErnCJ5mtT7ipgRE6rAfD6bka+MgKh1DLzL
+	 A+47U/5/qp2I/DoXJCorLnOubqokaUBXB1ey5PK2NqvzoG4HlfCyP6MmrCmfxLljJw8wU
+	 8IlWxTNhohL3l483hWMS7Bbp8YlSrNoYaovyTp+K8mq4fmsK4d7aGlABdACCPUCzcu+/3
+	 AWdHFD0+8XKv5A6JdC0UIgipGEs3Tvy8kPUd3OQvmp3MTI0C7W13r+8CTzn8qYEqpxRmB
+	 Q7EMV0v+IQvERYCDY8kMBhsON2dGBQ2S782O9JkgKQ8lA1ZUd34gZ9A9sswK/YEkbug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031731;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-Id:Mime-Version:X-Mailer:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RvfcaecuFXome49gx98O63Hp0Rr7wJJu10CYgg+o6IQ=;
-	b=vfbGezyG5Rf7D8PfVn55C0px2NOypzP1twundUXEnT+lxD82OrAeDa6AGPXmYPgriGGo
-	 yaRLWc5UHaRR6CdOyXK+HjN41TrMK10uaaAn/DA20XkzyKGgEMw0PnzXebEYHCDvklA48
-	 /QCies5RnboI6Gn0hRP1eg2bf0z25OU21SekqAgx9tikhqo+gTFhPII6EZBQtPOHKUstn
-	 mmNGT/jShNLTmahITqv1q8LqrACXb4NvWNuju2fcENvRoNeHDJiq3H/1KQ5LrAXJdlHW8
-	 tayH/aCubrsRmJr7Idl/NgJSTKo2qalLb9Ysviac+EbDPiJeiN047IQjEn/nnJ77yzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032012;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:Message-Id:To:Cc:Subject:From:In-Reply-To:References:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Lnsc/pAbWFGGcHlMZrBHHNME2AT21JjPtp9TZlhtCA4=;
+	b=CVsC4IJLXdwENaYKi6nMje+bZhxIbxjaHtDbBOR99M8Kg1Dm5X+v+JWUARmkum7IVsI1
+	 6RIqvzwi4TiNXVOIUx4FGLZaziRYCgCu/yXBwoCIPqJI5Jab1iE3TyPB1f7tfdO4w9SBj
+	 S+qEehBV8BlO3CXv5S3kC3nMt/2KwhWrAnpesteEJxgh5o2fTV7WFbKjLFpehP6yYrfAg
+	 Tr9ZLs6QzvnB/e6T2anehFsMXBbOE/qOB4NYOrfbrhsMyEnGQ/idwLmQ7IOuGivZSV3qD
+	 l0lIq5VVLSGSWDPdLts2V0KHpJZd0HOAxPI9kxJ/nIDLOKWKMUtIplJP+YmEBjTIuyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=email.cz;
-	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b="Xz/eymBb";
-	arc=none smtp.remote-ip=77.75.77.23
-Received: from mxc.seznam.cz (mxc.seznam.cz [77.75.77.23])
+	dmarc=none header.from=flapping.org;
+	spf=pass smtp.mailfrom=flapping.org;
+	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=YE27ZW1j;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=E12EIBTS;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE44B606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:42:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE44B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401A7606A320
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401A7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=Xz/eymBb
-Received: from email.seznam.cz
-	by smtpc-mxc-86dd6649-b7sl4
-	(smtpc-mxc-86dd6649-b7sl4 [2a02:598:96:8a00::1200:585])
-	id 2afae6e7d40e544d2a7468ff;
-	Mon, 30 Nov 2026 10:40:54 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1796031654; bh=RvfcaecuFXome49gx98O63Hp0Rr7wJJu10CYgg+o6IQ=;
-	h=From:To:Cc:Subject:Date:Message-Id:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	b=Xz/eymBb31cIw0lg1pomKeSuXOcYWO8zL2DQR7zvlpFJe3Y1AZCX8Da9astcfYuSA
-	 b4HTatjTuK255WSXfeeWYzWDQofQuQKCVQawFFP6j95WXVfohKKGbY2F2Bz1OBw6Nf
-	 idnLUPpjY2y49G4BL2huGJnu7eWTNUZqr3UnKEVuZw9vTLuOatDabxFz5heFaw8dbt
-	 PAYzHEbuBHLmHeAvueJjPIbWmr8MBHqtyn7rbyw6DTc3b5ufcrLuUU/OhHE4JXzCar
-	 UIciGSoDg+CFto7JjMzqHAH+R1Nv7D6ZyTSe636ZklON5faQPmQzs6MhHhCwz5WBLP
-	 4RKNaFF+jQpxQ==
-Received: from 215-143.ktuo.cz (215-143.ktuo.cz [82.144.143.215])
-	by email.seznam.cz (szn-email-ebox-5.1.36) with HTTP;
-	Mon, 30 Nov 2026 10:40:52 +0100 (CET)
-From: "Tomas Paukrt" <tomaspaukrt@email.cz>
-To: <netdev@vger.kernel.org>
-Cc: "Steffen Klassert" <steffen.klassert@secunet.com>,
-	"Herbert Xu" <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	"Eric Dumazet" <edumazet@kernel.org>,
-	"Jakub Kicinski" <kuba@kernel.org>,
-	"Paolo Abeni" <pabeni@redhat.com>,
-	"Simon Horman" <horms@kernel.org>,
-	"Miika Komu" <miika@iki.fi>,
-	"Diego Beltrami" <Diego.Beltrami@hiit.fi>,
-	"Kazunori Miyazawa" <miyazawa@linux-ipv6.org>
-Subject: [PATCH ipsec] xfrm: use encap_family when comparing tunnel addresses
-Date: Mon, 30 Nov 2026 10:40:52 +0100 (CET)
-Message-Id: <18m.Zrrn.2XmAJnzOvk9.1h3KIa@seznam.cz>
+	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=YE27ZW1j;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=E12EIBTS
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id 902511D00549
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 04:46:46 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Mon, 30 Nov 2026 04:46:46 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796032002;
+	 x=1796118402; bh=Lnsc/pAbWFGGcHlMZrBHHNME2AT21JjPtp9TZlhtCA4=; b=
+	YE27ZW1jfsuVILohyEJWNd7mnHT4gvk9UDdbxb1Plf0Jn1iukXTArwbBIO5BK7PO
+	FWmy/8dGUiN+EgKFXRVTuMawe98VvaaIjYgnV3kl+kAKhChZQfaxFVLhwcvecgnL
+	Umk+furLvs4UHxqdTZXg9UfIkaKj/v1T36BJL4JjttMjqCwtbwWxzWvrjOcMZaJs
+	I0UyCcHV4KZA0x3/5r0ZWDnfSQXex5mr+LCVj07Fg6HpqaCJzvdzylIMqchPdLEy
+	Y6Zec736+pLWBgOiAJoyoZIWvRPS2EpLPxrUg8rAXlZcLYFSzt+sslG+qnLZoQSI
+	mfn6fesjgfMCux5Q3loZsw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796032002; x=
+	1796118402; bh=Lnsc/pAbWFGGcHlMZrBHHNME2AT21JjPtp9TZlhtCA4=; b=E
+	12EIBTS8fz//EovHCds5mv1oKw7erxMHexKr8ygGivwodiO3ahCxZQA5TTCN4Lg0
+	ZeksSbYAwhhq2fFGe5thzyEn3DoVshHHKxoagLIczXxu7OC2RwgxhbBNLLkpHCoP
+	mBq50vJ2s9yk26Bxtk7FxDnbU8C2DiYur7cKdgBVIATtxCF+WfN1ts4AQjIWUBT6
+	yhu+eAtGTMZxKYifGB9L5qrqpids3s07opV0fMF5RTeTmLbMTpS+TDC4e67iBs3o
+	EnZ67KrKNbcczrs+7msyD85eRcE6mwhfPWZaPUp+IdMHUa9PO9aygypRhFwy7KKW
+	OQvFK8oHaIL5bwsXO9N+Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=flapping.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796032002; d=flapping.org;
+	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:dyb9az4rfFkU2fGA2VvqFsuv3n0iV/GpSs2ilyZUISgVNfX
+	l/8xbX0X0bR0K3IeUgQgxawxick+bv7w/gQwOHKP3m8AZ7PADfoSN0KWphJbpRW4
+	Lj3nFlcCUHP7UxQDr8S46d726NiVK4BPQ9LvOWD/6lO6EiFtBW7zubrK1EHPc/dw
+	xLU7JhmDqHIVKyA9RXtC8aoA1QKedfV+rKsUtA3Xqs0qzxu8q5J1AoPwVNQg8z04
+	JCK/jJ2eLC/p5A2YoJq2Rr4movG39Kb0HTa6CPVAnWxkI2Ai56PwvW2PhVzC/srR
+	SHyPwEiR/yY4CX07jImj23Ch/n50AyUw7jUgX0Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:t3nhA2/ztSKOj8OV/pHADfg0SntnDB3FlGCTlb0PJtg=:qmkOegHf/T8ixWy/HIpzizyCd3yK3j4YC/uOJIF90fw=;
+X-ME-Sender: <xms:AUYNa7UEtSmW-JNLxEsQZQGLC8KTCp1w7e6yjXusNc4uI_yRNBU39g>
+    <xme:AUYNazceDNKagwl4C7HtsuflwxKVG8Lk49QinthJuJjd7Rl_ENdiZEcQTKExmY-bU
+    rer9pKG54hYs9DOq2V7Ki71x_LvtfxlIOPHtXnzdiM68kRbDjaTYlt9>
+X-ME-Received: <xmr:AUYNa0tO2jWX02SzzEvoNmFDj-6oeHBjraKth2GMP_P0N1xlKlNVCtyu3iHn5f775tLuV_AI07aoyTzwy6Z0FCUb>
+X-ME-Proxy-Cause: dmFkZTG07pL2Q+EnsDbGX8JDermY0+iSq+FpdipK3IHN4RtfCWwLbJi0iqESmP7LeJ/7LO
+    yWWrktm64E3AXqgIwujm7ckgqeKS3qT35DH3mOhgMeMCwjmvOozLzb6iS6whJD4GtXiXjd
+    yUpAx6SN9sT6ZzlODQJ9egJ9nBydyD4UfpJkeiBXHNSGTPXhQXXY8uB8anWC2ba8cM5gYg
+    re/D/TPKJl/9SqHlnVQEeyFIXrFkS90Yz8OhpOINsbSThFbklZcdodQYt7mz5ymaH+ZleA
+    j7eWjw1a+dkvh3oemeJsOBOpy9MVfnhGscs6ISdCAq3ekR3/QyF5e6seZRl4iMMe6flkKN
+    apX5PPw40ndqjqqKfROEgvW5Q5dY2VxWd9LLo2k92KxTOPfLOqogF6K4iuaOJq/ZdJbi/w
+    AezfkowiQIy795gbNpTCVeObGaIheNp2+VcMN6TQEcIEq4KseVpdh3vx/Fhc9GpD3VE35W
+    P1kIlkTgup5FdycNoNt/MzJqxQl2VrxhKnopuXuM4gC/BXLoZNgrRv7qAGmcstrsgo4Kch
+    Hh/WHux6ddCXFLKzXwOpV87pVfq4h078chLgaheojol7R7ouk0Bh2k7rSLhsU2w5F2NYY7
+    t1S7b9nzONeQDcPHO8X87nKUHWNjm5CHJPGN7ZrM1TsP3I+fSD4ty9059JSg
+X-ME-Proxy: <xmx:AUYNayhvHy_PszQ91-KohTjOzAksgOYBEK7fBsKp4B1ErmXKHUo6YQ>
+    <xmx:AUYNaysZqK2najvTE0TC4KdG2B97Rm-pnUUBPw_i1_pVeNqfmIsSoQ>
+    <xmx:AUYNa06frceGHA-ZHTeDvKhtsHTp2jAH4EFRW7oA0zAOwkRyVC1RXw>
+    <xmx:AUYNa9ujRaCNp3-aJeS3MMwptxsCi-eXHtw61ebg8I8R2Uld88tk0Q>
+    <xmx:AkYNa61g3I5wY4wlrzpo1sUInsoa61bml5i737lgvWJtUEe1SUWVC7y4>
+Feedback-ID: i51fe4b43:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 04:46:36 -0500 (EST)
+Date: Mon, 30 Nov 2026 18:46:33 +0900 (JST)
+Message-Id: <20261130.184633.1152374256389299845.tomo@flapping.org>
+To: engineer.jjhama@gmail.com
+Cc: fujita.tomonori@gmail.com, tmgross@umich.edu, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ ojeda@kernel.org, boqun@kernel.org, gary@garyguo.net,
+ bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+ aliceryhl@google.com, dakr@kernel.org, daniel.almeida@collabora.com,
+ tamird@kernel.org, acourbot@nvidia.com, work@onurozkan.dev,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ netdev@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v4 1/2] rust: net: phy: take &self in methods
+ that do not need phy_device->lock
+From: FUJITA Tomonori <tomo@flapping.org>
+In-Reply-To: <20261126-exp-phy-rs-maybelocked-v4-1-16f9a10bb579@gmail.com>
+References: <20261126-exp-phy-rs-maybelocked-v4-0-16f9a10bb579@gmail.com>
+	<20261126-exp-phy-rs-maybelocked-v4-1-16f9a10bb579@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,41 +132,23 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (szn-mime-2.2.25)
-X-Mailer: szn-email-ebox-5.1.36
-Content-Type: text/plain;
-	charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+Content-Type: Text/Plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-For tunnel mode states, xfrm_state_ok() compares the outer addresses
-with the template using the family of the inner packet instead of the
-encapsulation family.  The kernel generated states already use
-tmpl->encap_family here.
+On Thu, 26 Nov 2026 23:08:32 +0900
+SeungJong Ha <engineer.jjhama@gmail.com> wrote:
 
-With IPv6 in an IPv4 tunnel this compares all 16 bytes, so any garbage
-after the IPv4 address makes the check fail.  This happens e.g. with
-strongSwan after MOBIKE moves an SA from IPv6 to IPv4, and all inbound
-packets of the SA are dropped.
+> -/// - Referencing a `phy_device` using this struct asserts that you are in
+> -///   a context where all methods defined on this struct are safe to call.
+> -/// - This struct always has a valid `self.0.mdio.dev`.
+> +/// - `self.0` is a valid `phy_device`, and `self.0.mdio.dev` is a valid `struct device`.
+> +/// - For the lifetime of a `&mut Device`, no other thread accesses the state of the `phy_device`
+> +///   that `phy_device->lock` protects.
 
-Fixes: 76b3f055f389 ("[IPSEC]: Add encapsulation family.")
-Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
----
- net/xfrm/xfrm_policy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index d2e938d4db9a..de1736b745e6 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -3399,7 +3399,7 @@ xfrm_state_ok(const struct xfrm_tmpl *tmpl, const st=
-ruct xfrm_state *x,
- 		(tmpl->allalgs || (tmpl->aalgos & (1<<x->props.aalgo)) ||
- 		 !(xfrm_id_proto_match(tmpl->id.proto, IPSEC_PROTO_ANY))) &&
- 		!(x->props.mode !=3D XFRM_MODE_TRANSPORT &&
--		  xfrm_state_addr_cmp(tmpl, x, family)) &&
-+		  xfrm_state_addr_cmp(tmpl, x, tmpl->encap_family)) &&
- 		(if_id =3D=3D 0 || if_id =3D=3D x->if_id);
- }
- 
--- 
-2.43.0
+read_paged() relies on phydev->drv being set, but this is not in the
+invariant. Can you add "self.0.drv points to a valid phy_driver" here
+for &mut Device, and the same to the safety requirements of
+from_raw_mut()? The callers can say that PHYLIB calls them through
+phydev->drv, and the SAFETY comment in read_paged() can refer to the
+invariant.
