@@ -1,92 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026012;
-	b=LmKbhKLyS7HQYn6Lvo402Pb/d2P/vuwaKbnVHm6nKKUCaz+wVsbTy4WS3N/ikY93JKSj
-	 rIuKOsrzOKqN0KQqwG4ptPtqBu8fcSkrIMF8O8VvVqgSrvJemOeVQbRowkzbIDBEz21Z3
-	 vYafWh/Lec1Ep+JVLAU0pe3C1Nkb+FmMZuYpgehBPpK4pTAuFCxlU0ZqfZMQl32zxjFcI
-	 akoxbLywbeUc2LMHqhnb26cnx7sNv7mJ8A5L2p/ZIalbRhcGjx0SyqXQfxhYemUnymDkK
-	 uPYawAjSOrwDRL4yqlh0ECAMfi66F38EPJ0/7A64pbJdrP4yVbbdeHWfotip05HTYUQ==
+	t=1796026015;
+	b=ymN6DPyRG+TdsuWnFaTH2zWVxOeVEpgRzZOFE2fayFWXcznbYI7WkeNqd/sCb/JiXJ+O
+	 3BBtCC4+evvpvtraiGX9bnR1bVUZcZAoOodX5nKImdY3F0dAKeHXdR8Qy2bcre42eR5l5
+	 LW3yA13uWQ4k/0DqEtwSElyQ0w11W5nWVeD1I4U1TbGmJeU0lSMDFmVpNwHVBEj/h4MRG
+	 w3t/llcutdpp9Qi89CYGG1l1p/5wuQXFQdaTpluzlUKQ1td8ZebmsLMRF9XtfnJEuuenv
+	 9AzYsyVLQJfiv6YgWrxLLfqN49v67b+SEBUI7lCVtrjZ13c8N5i2n3H+25GVKWiBwPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026015;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=54dBXNOxOgnSGfbno/olJRksDdNSr43mLw2ujhqdFHw=;
-	b=xbCWCRvle9XaL/DdjeLOf6CS8hV1IgexP28nrqkLY2nWpthDwHaDftLRcsuCGoerhAvv
-	 INfG6iNRiyoChZFqfoL1L/kOQWxPISA6LN1XRePXhHz2wZNOzYWVGz4s2RXfO5LC084i1
-	 K0oUgEzA8EgFpURvr9rRpfgiSnVv1+0Pc2GDHUvalExxiEfoTsMVU9zNYbWrz9+jOOqjo
-	 03CFiTMP0oY9wHt/C8JsV+vHCpBZwrb6/hNxAeyZBogmN19P17BP0XTAxVZhUdur0e3Ws
-	 1k4I5GV18NFurRL/cjHMn2quXPowt9ogShKMLISAah/Vd4AJCzQ58OsTkYhuXpIpQIw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zOg0HJHTGbgVRzzg7c+ml0u9dUwZ/X+8tgQScwPsd0A=;
+	b=kOO/jeh2te1GQtwUi0FJds0fad7HflCRx6x/8tbXFpRPMHuJQRGCuZMR8pbneI8H7qzf
+	 pnkZbUd1pRbcdYW688sGxPED5wjjflP9D86ggGnpDQPT/PtOlkItfLlzX8fQaQkSbE23b
+	 RgTgvrGCXFoJqVi69nhljjj8m+fhzd4IuRqq62Qb5+zrRI74DdKZuqPo8u7H2FsKJ3H21
+	 g+I0WcUgv6hd8Q4I4WyvwnGKryY5TIt72HNEV9HKoS+F5KGbgmH5tUUcEouWNeTOSAvxG
+	 +/8WFYcEZmZBxQ7X4JFflKs5Hu4y2SGrBGgNCzgRLXL7dRdaBKKHKGB6xXebuPskH6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=octane.security;
 	spf=pass smtp.mailfrom=octane.security;
-	dkim=pass header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=UfoV7uvT;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=BouNHG2n;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CA4606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:06:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2CA4606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB11A606A327
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:06:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB11A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=octane.security
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=octane.security
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=UfoV7uvT
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5786e099cso9658000c88.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:06:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=BouNHG2n
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38644aedba1so17144994eec.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 00:06:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=octane.security; s=google; t=1796026011; x=1796630811; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=54dBXNOxOgnSGfbno/olJRksDdNSr43mLw2ujhqdFHw=;
-        b=UfoV7uvTW4J4QDnE1d7Wd9yF6W86wdf6d9/CFH93Oh+c3imdhlRazOgZVMzYelVmFy
-         D+rLH8wYTWtyLPHkzJ3sOxTDUhhn1nckZG8uLrc3hcc864ivrOYLV8V0/mV66o90yLMJ
-         GU0QpI6sONdDV3G1QH6jlRXUWqtzJ1lfHS85ZwXIdS+CJZF5n19BibUX6fMDsI/DFzEi
-         jFSGfJDFTDwb8zrSLFthOKr1VF762eTU1ebuxI53mh1Hhbx3TfttcJUTv2sOpisV0bhw
-         I5oNuxckZ98Sncvn4A1dLbJ9Vh4FH4pn63vGnIJwiVJ3hgVfujSiHrLR9yyUiOxcQQJ0
-         eChA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796026011; x=1796630811;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=octane.security; s=google; t=1796026014; x=1796630814; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=54dBXNOxOgnSGfbno/olJRksDdNSr43mLw2ujhqdFHw=;
-        b=QbxPMBq34JBcMRCd8W8MHqnmgXfTCn5lKArekFzeC7J5aiUVRlDlrizPBQjFmsY3I1
-         uD4jGHq4+bT0dZR8SjsLVn97Nf7vSsoAbVWySMbeBPS7tvx5xBHy7roPrrD68QYalJhg
-         pG6dwAqw9etft3etVFUY1OrczPNiwuuMvWkDiiqTMo8FymOPH+ZnQCzcChWHIWvD5RYB
-         0fO0ZEYMLEyXUBJTkGmSJt8V0FLp06FslUiVIgdjKLfZiK0LFyA06iOrzNlB/oXwtIZq
-         2MSSf4/RsGsnYAIF48uMXsIJV4GZa/Ln9oKzsa7pG5oFy03mltryOboQW1NNl7uD6nMj
-         yvmQ==
-X-Gm-Message-State: APuU4Z/4e/ij2Ex5xFt468rs6wbpgLqR00VpT9D77MUMQSZuoWsULqNp
-	r8ImyBfq/WlFJLSOPO2PWIoTHuRHI4EA8lg4WGT4AgsbcHzXsTcweMh0IrWNehicwMBu4Efnhob
-	ZOjkR
-X-Gm-Gg: AZFdTZcaRkRKjE6nrbo9UbjXOhL0OAzdSe9NImCFt6r2u9U4ZEnSMjHZE7C1Aa0/02Q
-	vXq0yil/7g3rYQPSFRzeNSxT7Xx+pYYXhTuTfYEuukRLIXJIUzT869uwynqrfR4+ehsRv3m2U0I
-	qypWqQwh1BqBRwPtrXVKooLwlrEUS7CG/chy/HzE4TnvgXtWAvr9xX2rccaZgmk+gTeMWmbt794
-	bbrQLVS47Fea3kNgkdqZM+26R/EVkqFZhT9B/jZ5qXCnFnm0FpVIGkTLf3TM38kuHxUr8thDXV/
-	rV1oAf3Cj6WhkW+cUhVJ3UiYKJ6XWz3xiUORiZi7rfjwcY5YqrOYZ7I5sz1AZIHAf8zPBHhUOnS
-	hrfu8YsevxJkGW/2DxD94lTIGcwDbM+zVIEYleGe449JcHPbHel3S015PlA5zqKLoTQBeuQX/Qh
-	fna+anwQyZiHkSRvSRIUUfM7Fsgma6Iwj7rowY6c4cQs2sIlRVKKX0e5xdNs9GDrpt+AW2KR1zb
-	QeLRYypU42/ZuY6o10wm2VH+tttB0J18eF3zMQJ5C4/IOqhESEiS1eQn1nLylzw/quekdrgHQJc
-	0TENpGIlRlwfKXH2BLWrh6Eo1ewX9v0FX2uJ46fu8SGyz8rqPZ++7DhPSSlUxQ33nd5vYdrKBJD
-	QiRJ35PFxpW/4JsGQWimLKI0atHhJWLiG6FypagStxRWnfSQBRw==
-X-Received: by 2002:a05:701b:2083:10b0:164:4e36:f956 with SMTP id a92af1059eb24-1b5568b47a4mr33062960c88.16.1796026010614;
-        Mon, 30 Nov 2026 00:06:50 -0800 (PST)
+        bh=zOg0HJHTGbgVRzzg7c+ml0u9dUwZ/X+8tgQScwPsd0A=;
+        b=BouNHG2n6vFCRD/y2AHluL+uHJ56kAxAlhwpqmpdxZlQJw+iVOB3Ti/iXsMcX+j0yd
+         AzxMdfT3wRcjD3BDY7fjSucxrgTmPRFNaZcsvxezNsbGlmAbri+EXYIc95bBDzGFiA6K
+         bXbEM5yssmtIyqjjAy0AstgkqH44UKbNaA3KX+4RrCX9Bz+xcDu6iXtaIOt7qjUcceH5
+         dYT+TqvrqfGcpl2Ud9A5Z24e8Oyr15hcBWY96/9f3P7h8w3sWgafwgAB0EbAVZxz2hsF
+         PlmXUafs14jZjWQSdb5fG0VqhDx62+H8YG7onaQ2K9+VR2eMuU3h3S78E3BB3g0wqbML
+         rtkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796026014; x=1796630814;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zOg0HJHTGbgVRzzg7c+ml0u9dUwZ/X+8tgQScwPsd0A=;
+        b=kCmP8DV0aKypLGR9hSDRKggJqi8cz4xsRr90pcKDW1BoGE0Opd0MM2byf97xz77sqw
+         cmszGCdGkFiH5Y7P67MzK9eXIS+tsJRCAwPGjcySbqTuHn6yonBvxRXxwegrpoY1Zbo9
+         RfpGCMfVcVewtujtFmb+FNUvW9jWQF4MxHjGpvj9YDAalPjgY1ZsSKu04tbE1HHW/NO8
+         j1AJrzMyZOlaLjeTAhKsckwgN4O+7nZ3Q/53GNUJgtiAnOERiUujqcedaslwHtI+U3O5
+         m8qYlSWnJvkQlDB2RXWYLq72cyQ8J8FB7U7K23FKrtdtTf71x7acsBrwUxuuqOu/kUd1
+         W5ug==
+X-Gm-Message-State: APuU4Z81KuAycOyJ8uPcdL/65nGrJRGKkNbjp1kNm5Ttxsz/8qauBChK
+	ASPX0oDtvbJlu7SitQ/c7mmNKbb0k4gt77Wg8E2Hdyzbf/85iOme46uZeVmFwuR+bQiGMZSxtse
+	nTifq
+X-Gm-Gg: AZFdTZfDRWghWF/NFspmlKfd/7aiS0tGI4Sueo78LJyCeIsrNnEiAWLdBT6JZOG/tnm
+	+U+U9e0E18tcGC9090mveJ2038HrHJRrXkBHea+3rVcj1dvN2hl6qO+DTg43dF7AtlJmirc4TJd
+	bstVolnWEfvlALa+A8jLwpE8QiKufuUJIyAEuDmMUDviZZM0P5xItWnqfnkCbbEeeqAonymCp1b
+	WiTexqqvtxX6ZVABmfdVGqs0yvHIE2IY0RhGpeEc7PE1JjskyLwG2hVSgUIq6sewtl0iBhttq4u
+	qT/k39MnMRnn2YqN7Om0l1HOLNNjEbasld1X1eryQWovUldYBnkojrVN1Vq/8LVh+7/n0R9013L
+	eN1Epd9jSwp5L1QSn8iaWsLXmIDCOkT1H8EulOyWWyMLgFKl5cOX2GzHuoDaPW8cpfPOD4p2Bco
+	wTuX/ThLk5gCYVUdeBaYcol/QlenbZBnQLnrHpnJJAsb1Dw89YX9cqFdORG9idKWbLMQiOEKh/m
+	gaw2V7lisQXZw+W24T/9Im+9ZIpXXZST+nRFXTRyNxzmxKBiXR7Y+DyX/xe4wWMgrfe0FTfC3Mk
+	Znm80gEKVMO/IRQd93darKFBMut7Bg22xJghCj9YWeZcC8Iy8ZCpBuNQKSu8nLAW3wDfEiEfoRN
+	xQ6XfhsiLAaR88/uAAkQxNZWQ9BwLgQeySsLKQqOP/MSCgS1OuOYi1/pHuzgVc4VGzy6Ygw==
+X-Received: by 2002:a05:701a:ccda:10b0:1b5:7477:ff7d with SMTP id a92af1059eb24-1b574780064mr23174335c88.15.1796026013604;
+        Mon, 30 Nov 2026 00:06:53 -0800 (PST)
 Received: from localhost.localdomain ([103.47.169.47])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm123533184c88.9.2026.11.30.00.06.48
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm123533184c88.9.2026.11.30.00.06.50
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 00:06:50 -0800 (PST)
+        Mon, 30 Nov 2026 00:06:53 -0800 (PST)
 From: Shubham Antil <shubham@octane.security>
 To: netdev@vger.kernel.org
 Cc: Simon Horman <horms@kernel.org>,
 	gio@octane.security,
 	David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev
-Subject: [PATCH net v9 0/2] nfc: split firmware download admission fixes
-Date: Mon, 30 Nov 2026 13:36:43 +0530
-Message-ID: <20261130080645.60464-1-shubham@octane.security>
+	oe-linux-nfc@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH net v9 1/2] nfc: annotate firmware download state accesses
+Date: Mon, 30 Nov 2026 13:36:44 +0530
+Message-ID: <20261130080645.60464-2-shubham@octane.security>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261130080645.60464-1-shubham@octane.security>
+References: <20261130080645.60464-1-shubham@octane.security>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,41 +103,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The v8 series combined several independent NFC fixes.  This standalone
-submission contains only the core firmware-download admission fix.
+The firmware-download state is written from asynchronous completion and
+read from receive and transmit callbacks without a common lock. Mark
+every lockless access with READ_ONCE() or WRITE_ONCE() so the intended
+one-copy communication is explicit and data-race tooling does not treat
+the accesses as unrelated plain loads and stores.
 
-As requested in review, patch 1 adds the READ_ONCE() and WRITE_ONCE()
-annotations without changing the state machine.  Patch 2 then rejects an
-overlapping firmware request without disturbing the active request.
+This is a preparatory change for rejecting overlapping firmware
+downloads; it does not change the state machine.
 
-The issue was found during an AI-assisted source audit using OpenAI Codex,
-gpt-5.6-sol.  The overlapping-download condition was reproduced at runtime
+Discovered during an AI-assisted source audit using OpenAI Codex,
+gpt-5.6-sol. The overlapping-download condition was reproduced at runtime
 by issuing two NFC_CMD_FW_DOWNLOAD requests to a pty-backed controller.
-With this series the second request returned -EBUSY without disturbing the
-first.  No production incident or pre-fix kernel warning was observed.
-Patch development and test planning used the same assistant.
+No production incident or pre-fix kernel warning was observed. Patch
+development and test planning used the same assistant.
+Validated by inspecting every access to fw_download_in_progress and built
+with W=1 and sparse. The complete series was exercised with a pty-backed
+controller under KASAN, UBSAN, lockdep, and strict KCSAN. No physical NFC
+controller was available.
 
-Each mail patch was applied independently to the base below on the Linux
-test host.  The affected NFC objects built after every patch with W=1 and
-sparse.  A pty-backed controller was used for the overlapping-request
-test; no physical NFC controller was available.
+Fixes: 9674da8759df ("NFC: Add firmware upload netlink command")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM (OpenAI Codex, gpt-5.6-sol)
+Signed-off-by: Shubham Antil <shubham@octane.security>
+---
+ drivers/nfc/nfcmrvl/main.c | 2 +-
+ drivers/nfc/nfcmrvl/uart.c | 4 ++--
+ net/nfc/core.c             | 8 ++++----
+ 3 files changed, 7 insertions(+), 7 deletions(-)
 
-Changes since v8:
-
-  - send firmware-download admission as an independent patch set
-  - place the one-copy annotations in a preparatory patch
-  - record validation and hardware availability in the commits
-  - add the requested AI-assistance trailer
-
-Shubham Antil (2):
-  nfc: annotate firmware download state accesses
-  nfc: reject overlapping firmware downloads
-
- drivers/nfc/nfcmrvl/main.c |  2 +-
- drivers/nfc/nfcmrvl/uart.c |  4 ++--
- net/nfc/core.c             | 13 +++++++++----
- 3 files changed, 12 insertions(+), 7 deletions(-)
-
+diff --git a/drivers/nfc/nfcmrvl/main.c b/drivers/nfc/nfcmrvl/main.c
+index 6efa83219..b9b66127f 100644
+--- a/drivers/nfc/nfcmrvl/main.c
++++ b/drivers/nfc/nfcmrvl/main.c
+@@ -205,7 +205,7 @@ int nfcmrvl_nci_recv_frame(struct nfcmrvl_private *priv, struct sk_buff *skb)
+ 		}
+ 	}
+ 
+-	if (priv->ndev->nfc_dev->fw_download_in_progress) {
++	if (READ_ONCE(priv->ndev->nfc_dev->fw_download_in_progress)) {
+ 		nfcmrvl_fw_dnld_recv_frame(priv, skb);
+ 		return 0;
+ 	}
+diff --git a/drivers/nfc/nfcmrvl/uart.c b/drivers/nfc/nfcmrvl/uart.c
+index 9aedd1687..4b989fc4e 100644
+--- a/drivers/nfc/nfcmrvl/uart.c
++++ b/drivers/nfc/nfcmrvl/uart.c
+@@ -159,7 +159,7 @@ static void nfcmrvl_nci_uart_tx_start(struct nci_uart *nu)
+ {
+ 	struct nfcmrvl_private *priv = (struct nfcmrvl_private *)nu->drv_data;
+ 
+-	if (priv->ndev->nfc_dev->fw_download_in_progress)
++	if (READ_ONCE(priv->ndev->nfc_dev->fw_download_in_progress))
+ 		return;
+ 
+ 	/* Remove BREAK to wake up the NFCC */
+@@ -173,7 +173,7 @@ static void nfcmrvl_nci_uart_tx_done(struct nci_uart *nu)
+ {
+ 	struct nfcmrvl_private *priv = (struct nfcmrvl_private *)nu->drv_data;
+ 
+-	if (priv->ndev->nfc_dev->fw_download_in_progress)
++	if (READ_ONCE(priv->ndev->nfc_dev->fw_download_in_progress))
+ 		return;
+ 
+ 	/*
+diff --git a/net/nfc/core.c b/net/nfc/core.c
+index f52166929..91b3274da 100644
+--- a/net/nfc/core.c
++++ b/net/nfc/core.c
+@@ -53,10 +53,10 @@ int nfc_fw_download(struct nfc_dev *dev, const char *firmware_name)
+ 		goto error;
+ 	}
+ 
+-	dev->fw_download_in_progress = true;
++	WRITE_ONCE(dev->fw_download_in_progress, true);
+ 	rc = dev->ops->fw_download(dev, firmware_name);
+ 	if (rc)
+-		dev->fw_download_in_progress = false;
++		WRITE_ONCE(dev->fw_download_in_progress, false);
+ 
+ error:
+ 	device_unlock(&dev->dev);
+@@ -73,7 +73,7 @@ int nfc_fw_download(struct nfc_dev *dev, const char *firmware_name)
+ int nfc_fw_download_done(struct nfc_dev *dev, const char *firmware_name,
+ 			 u32 result)
+ {
+-	dev->fw_download_in_progress = false;
++	WRITE_ONCE(dev->fw_download_in_progress, false);
+ 
+ 	return nfc_genl_fw_download_done(dev, firmware_name, result);
+ }
+@@ -104,7 +104,7 @@ int nfc_dev_up(struct nfc_dev *dev)
+ 		goto error;
+ 	}
+ 
+-	if (dev->fw_download_in_progress) {
++	if (READ_ONCE(dev->fw_download_in_progress)) {
+ 		rc = -EBUSY;
+ 		goto error;
+ 	}
 
 base-commit: 30c71476d842b094651bd7712f6c8ee8716147d0
 -- 
