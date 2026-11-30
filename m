@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796066712;
-	b=Nd7hrL4+peko4+3ICddLyD89c++n3z+m2EDDs6QzEJPrCmwy3gskIo4cIAaCuaxweKNp
-	 Rf0nd2pAQangFKpTChapfRw2lxuPTmEbH+rXyUeT6dtElXdRskIf26Twe5P4ML1OpmPr+
-	 ZO7OON0SPXsOLBumYWibnOuNczUxxLvriAd/+iQOAsqGGxvbxAgMWOnAljnWTFFNPIMDr
-	 uOSEOK/BLxRryfDxd4qy4shgOrOR/Ju6qTcfU86WoR8hUP8NKHZ8d20ed9LQaQslhR2Cl
-	 iyMgipp1pFmAvSY03E9ns7TO2Ya7cLASQtN2eLNytYX5wweYfNlPdny4/EJL7KrJA0Q==
+	t=1796066795;
+	b=cICOcifz+6ZggbUrtkKb/AocKDCBT/rnjBIhzYJgwhd2rFxDURImx+eb8/6cnEkEHVCn
+	 fgWy+MIh6YMRl0xHRGMdwSEaJWVpz/fkhPuWOw9bKvNCnlYwUnTYcemlOCOk2ZmHAdPxH
+	 V0upv2dsF8vL5p2Os0vgtSxSF0oDzkrN8AeaAGTZcLY94jHp/ebFAVJYYE0c+PeSfYCi9
+	 9PXmMxUtKkgbfsqljNulaV1lm8y9yHef6ET6jmWCPE8cHLlaZClmP4sXhA0YbaPxObKIb
+	 hM53daQEzW+dZDEkPD7biKNfb3n8O7fpWBigi5JPZgOTVf2j3hfzjiPOw4sJneSKPbQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796066712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796066795;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Gt9FAjNUeTNSrzbf3ngYD4eRcuiSpvIH6TJUnF34nYI=;
-	b=VPwi2LZKbhvKRz6Rv3QiVeL4mEmPMz4UcIX0uj4IxcQunsDfASph2cbUw+NKVq8y2JCy
-	 bk/zj8KM4osMKZ0WEyBN1VHdp7s5c68Dyt2oG+r94H07hCK3sSTMgK5WQhCgOGt3My0vc
-	 08RXgBVb9RtXpc9Wvu2pU3vhMUpiwHeV+AjuX9579+57+hkIVVoKNs07uwu3YunHYZZRR
-	 8B81WGETRlxI21qN3i/XFaydIR1R39u+o3xCTw6bsf3HHCEuXsC4+MGxZh2qyMOsmOV8t
-	 IcYKRbEVbRsJvjOwUhUyCxLxopi6C0kM1FNdkSBysdDE1n3OGXXXnTFhSg5g3d/Xj1Q==
+	bh=IxLjqNZhl82TbkY6kk+Ng6jiaevJfs3ZJXfNCIMaJ38=;
+	b=TN0V1aL95f46URUgsRv/Mh0XO7HwQHZszWWK/wfUyTNcWCs0dqLZVA6jDqzU//mFcYCS
+	 2IeNpF66YMH5s6h2T4fUDNSHDX5zCliwj/it2FriSobl4K23ZtOtmpjU1mMGJRb/TnLVU
+	 BJZJVL+uIHDhCwyu1LahcY2OLTEWCata35AMXINHJrdar65JEwLFHdcMtA8tE0BeDK6NZ
+	 +kBsng+VG90bHdYBetzdQRpxXIM4tWkCPRMLqHnpsTQFTOCIqDoY1C7S0HfOOFppQ50+Q
+	 +IGjmcRbiwmdVXCHzxhYp+6iyvKKC6pcDYPneY4+kfr60d7BC7hTEjbmlwm19ZK4IQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mojatatu.com;
 	spf=none smtp.mailfrom=mojatatu.com;
-	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=LtFKL8oI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=PZlwKp3q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A9A1606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A9A1606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60636606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:26:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60636606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=LtFKL8oI
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a05b210703so5095106b3a.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:25:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796066712; cv=none;
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=PZlwKp3q
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so6914694b3a.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:26:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796066795; cv=none;
         d=google.com; s=arc-20260327;
-        b=pKI78b+z5me5LZAHbdVfp6mZn+IY8msGMoL+UDxjX4XUQVJ0gXuCcp7CdjDvm+lYbU
-         +f3dtIWKgJptZHZTsPuljijdYqvXzUgXm8CSBioN1GK8VwwZBclyg1N4ju/rI5ddRtW/
-         vyao4rDRo12R9z/l3YwQn2Fvk+Kso0vQoypbhTwcCux1My4omcWiTCybXM+gHLGLoT57
-         ENmR3bRFX1d78f0GcTxUxtTx1jiuACbKwADdBBqpzMSCbPkg18+fMr+ssEJyw0ksgFKB
-         qw+RuhR48gZBtyzDlTUiPVraNMPV3su1HX2XPPOmBwHeUQ2H3vgYGDXeAx+Pr9YWCSbB
-         FniA==
+        b=dtdptHJZI9ZQ362Zmduk0M/IShi1qd0kv6soQX8C0Rnt/figt90PEbSD96Jy05WskQ
+         5hbYfDDpYfIRntHSWizUsUo8Ljd1fpnNk7bzpnWEbIJ8/pEheugJpY578gTyCFWzK4Ql
+         qNWOh+SxzEHKzBujNbp2fe33bLOXwV+mIWQbtm281hYxFkKVEJG4e/9JMrMZiSNCxF/H
+         t4sn6KNsQEAnQqKqD9w9suDdvOHNQjE0cpIjlP6SS0HDZH5fKy6vKKm0eCGay6ZJvlbZ
+         YPXtqv+48QQtYwR0cntQCN7jMHpulcBXFF20KfeHKRKnjOa8eBtoBwALJhDhqlvE50az
+         9aCA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Gt9FAjNUeTNSrzbf3ngYD4eRcuiSpvIH6TJUnF34nYI=;
-        fh=z4yjVBYrMkhflaGaMwlH2UkcrBksxQMPp34b55KvISA=;
-        b=OemY1MaiDmkS3BCqnDJL+HEjKrfmIZxnslqbEtKTW/5tMsS/ToXVTBUkZ99flX1hYw
-         YvjPBCDyU5FR40jly7lwTs2T28DhRgdPHZO0CKsviSXmSyeLNVTacXi/HJe5Rfg9RcCk
-         88zDuaCNKlvO1fymaCpBV8s4cs2cgyI46v+yPWmRQKNci187UZPym7dk7I4T6UhB2I8Z
-         rajTQ6zm/r3UMOqMKITjwXSA3NUJfxchXZgDcsaStbxsJJl5nbNkKIHLZ/rdj2epiEva
-         LpR+KQwOcJuZCHevaopCi1wcT8mxyE8Vay9+rmVowncz1EBVNmqgAHnI5tSvLmyolkUM
-         sBow==;
+        bh=IxLjqNZhl82TbkY6kk+Ng6jiaevJfs3ZJXfNCIMaJ38=;
+        fh=dNdBziYFWTJvUNGPmK9o32USGyAG5bcBrw8+sDj1tbE=;
+        b=cnZ6jHyun/10lcPSu4sWDcobqYIuwLoEW47glUwysofbwMXYe+8Dlk/NuJcc/CCX76
+         WpNdpFBb7uoUXnetcXnrA7RzpNxkrFiadnx9M1TOgAMhPE153UR4FUJJdYev1T59DY+l
+         uAqM36r1wvufW8F7Qq4ekm0Q718oNkoYKQ6uUYGlB+Ix6GeWNMMa3rjhLy0Ksp4MGxq2
+         fXY39lwFDfd6fVPBDW9IK//Q/U7CnC/kuhxmRJx9UAm4L6jgywLdzs4H5i6AvEvNvOZ/
+         r00ogtlUqw69asyQwTcTpcNexJ6Lun5mNpPIX+uyzRdbJ7hzPAYsG4NQCJmlV1apDamL
+         d8Cg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mojatatu.com; s=google; t=1796066712; x=1796671512; darn=vger.kernel.org;
+        d=mojatatu.com; s=google; t=1796066795; x=1796671595; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Gt9FAjNUeTNSrzbf3ngYD4eRcuiSpvIH6TJUnF34nYI=;
-        b=LtFKL8oIgY1qcjJgb4f881k6glVw+6+4K5SSST5d2bFdDEViky8T6bPCLx2tas1c5q
-         421heohqeOvxwDIPRcWuxX3iWubEpbtZs8niZGIGbQkbys8K7xEYeC7RCrPp6CLib4rT
-         1YKgJTXUhNNHCPrGmqJ4lKMPXi6Toqx8WDsSo=
+        bh=IxLjqNZhl82TbkY6kk+Ng6jiaevJfs3ZJXfNCIMaJ38=;
+        b=PZlwKp3qyK+ZnGT9SjsSqmOH4t5q0GEramRQrDd3lOX/4cxl/o1ArArkgTG4DkJpbe
+         DZq0HA2lbcEm4oaIXFDWtW0rkmPnkOvfUlphAOxml9jKCE4KTiGVOdqeVuIEZd+spx3E
+         CRLqv3qi2FF91xZKXnI12zqX67EpNTQu8Ynvw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796066712; x=1796671512;
+        d=1e100.net; s=20260707; t=1796066795; x=1796671595;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Gt9FAjNUeTNSrzbf3ngYD4eRcuiSpvIH6TJUnF34nYI=;
-        b=YcGeruLQtsqLyJic92ltVVW6xC9BIH8lc3Pg7K6G9GoG00i6uuHefuDRZrqwO3RTuf
-         3f45FKfAmkEO45qZTDeE6GxvbVhk6RTiSVfx/2WD9z8AuveWgZnG5pGp2d5r9+3sZOck
-         6MYqwvJmVh45tWTv0g+Ukl6IEwaS7xg+ImnI3oTO8pFm+6zD9IqstKyH5WPMDgEQsUKU
-         irAxZn9gwZjVNfOewcGUuYzr1gjH9s9WRBBzDZoWiWrmEuf44aE0koVtXPYUZ5tQ7cMH
-         cE0Ha6xZKJ0jeu8I2eM80BHvEAFhCWjaguj4ZIsfR7sNTMxhXZ9soWgt/qOmxHuPhooA
-         f8zQ==
-X-Gm-Message-State: APuU4Z/ESnf5xGlKTbWji2eRRKVzCMSa/0yGlfcR9XvIlT56oQLSnRs6
-	59pOCn/I36m+YAz2fUYX4EJPXsuBPjwI8AObH0pZ66KdGA2I0OwH7ftv8CJwd32GDDa2LOqm/DD
-	9qPQL/b0p3nK03Wgp6IwJzAd1tHY230x+PynLUL4d
-X-Gm-Gg: AZFdTZfAR4m0Nvku0QvqSLOWNG0F54chh7VQ6SJI3LCPqiw1v65eTBix4m0V9vQqIir
-	T1N8LR972eh8GKplmIB1QZKog4NT+tjrdJJwNihLnzDHTEmx1za5EjRnqbV6Ep9qpA7VgbyKF/D
-	qkylyo5+NmUjF2UnuCk72a/KBIBcOqkDAH0s9+UjpucH8eTrjKTBUhI/NNqvpUEBWeI2vqU5FPX
-	k1Bh7K0N11Uxla1qcHoJVqwlAwIQim4CjY4JHZhw3iJnxKbp0T6zCtyq7H5mVprg4lUDicVB0KL
-	JjrviMD1vZF91+m+WRe8uI+fl0cW2bYbb2+fJEowcfqkViHgpTguf13t08KlHEk8u9MjLthzZgU
-	forBpk3XdLMXohRMFYAn2j0poQEtRN7QWTnDJ5zqj9KoBW/UcE3l5zRfKecHxSiYrmBDzDglau4
-	KbKqPL9+/roNNtRdxvvZBlg6LghdN7zmAYdIAgTPCcznw02aU0re49GB5hksx6sVrRixd2LDsJm
-	MOrlHUIHQ==
-X-Received: by 2002:a05:6a00:2d96:b0:890:e6dd:52ca with SMTP id
- d2e1a72fcca58-8c87d228520mr31219851b3a.47.1796066711797; Mon, 30 Nov 2026
- 11:25:11 -0800 (PST)
+        bh=IxLjqNZhl82TbkY6kk+Ng6jiaevJfs3ZJXfNCIMaJ38=;
+        b=OisoGjWRYc9TVZMYhhZD6Y2pVhK/mhjE595k78QuXGt1gYSDuTjnOsQ3v/jbDoxmV4
+         nzG/9za0oWt0K9TSRJ7qb9R1e3yMdEBjLDwXdBpKlaX7xNo+PvE79fXls59eD2/nOdgJ
+         U9KHdySABqzpyoNPEbgbl0CpUVe0WMNQJ4xztrgG8pY+lMl5SRXyrKzM/byOBy222Pnf
+         WHqx9zJbOxLBC071Z7m4NWU62wRSX/mY3P5F1bInnTk/7SG/sh6T+2+GaIbnqfFincCd
+         tJBw5nZ0BoiM8zM6suK1VSyy00il0kLTX35W8JeV0qQK4Gm8xYoyHMNx61mFp+liFAE6
+         G5EQ==
+X-Gm-Message-State: APuU4Z/AM87YQ+XxuW5/5xiLq1+955yPX02QrY+ZqLbO1GVeVQhz2vpu
+	WaFZakknaoPlcaa1SvUWHAcKmuqaYFJYqnAdA5pnJYlzxKRj2VLWJLJ2Z5EMZijISlsa/udsiol
+	CeDS46pW63tQY9tVzg4XM6Sx/877lWtcNArXSNANP
+X-Gm-Gg: AZFdTZem0r0Khs4gPr+L/6exJmcHMQsCs4zsiwSWTV5RG1jKtA06F8fDoJJH4LUTdcU
+	L/eam1tqu4ozTUk0HW4J3wnEepkIn+njB2oPPCjswaDCbmqFm/+wclI0mLTLDuncpCe1qdy9CYS
+	jE2Hcr4Lfy8bGofjgGSJNUiWwkzwxBtBlFDVvFlEOHKFaF2PUd6XLXmyUrMhVaIMvF7Bt9pkCih
+	SWTieqqQddojdl+Sdynb5nFiGwh0XlM4F+AKeRLTSkvzHseThc4C1qnfnN4m57TZlEcgkr/FA4t
+	88m031CTMUDK725Gly1IaETLHYz5JU1phpT0Ob0oJfFJ3XifdYws6m+AaXXlURkmb1OWP0Hm2s4
+	fIQd2tSAzP7Hv0mUOHz/Qo+braTb8OjvqL7p7HUM1xKdtzWyGf9Wz5eT6WpstTCRMWBnkas5tnR
+	j29qVp1In8Q/xDW0wABgucprFcWdm4Kt7jNpl7q4C4S2Zqc05DPW6jjmssbi92DNkCRee0mwNT0
+	n6kKv1Luw==
+X-Received: by 2002:aa7:8882:0:b0:89d:e6e2:b2a6 with SMTP id
+ d2e1a72fcca58-8c87ce33acamr34482563b3a.45.1796066794762; Mon, 30 Nov 2026
+ 11:26:34 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,99 +102,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130123028.516696-1-jedrzej.jagielski@intel.com> <20261130123028.516696-5-jedrzej.jagielski@intel.com>
-In-Reply-To: <20261130123028.516696-5-jedrzej.jagielski@intel.com>
+References: <20261130123028.516696-1-jedrzej.jagielski@intel.com> <20261130123028.516696-6-jedrzej.jagielski@intel.com>
+In-Reply-To: <20261130123028.516696-6-jedrzej.jagielski@intel.com>
 From: Jamal Hadi Salim <jhs@mojatatu.com>
-Date: Mon, 30 Nov 2026 14:25:00 -0500
-X-Gm-Features: Aa3M54rPPy7eZXQ48xejtTK3D3cWXmoVjz90mOoK5RM-RU1ZqrhLQw-8ooFy2Ns
-Message-ID: <CAM0EoMn0ypGEWHv0M9bMFxnZE30-qXNJ2fpo0SFwF9=ORb5kSg@mail.gmail.com>
-Subject: Re: [PATCH net v3 4/5] net/sched: cls_u32: feed u32_replace_hw_knode()
- with correct set of flags
+Date: Mon, 30 Nov 2026 14:26:23 -0500
+X-Gm-Features: Aa3M54p8g7ID4B1QgjaFUFiZbw-6iCFLyX9NX_4scT0ju9MLPhjOOaLOeB41Glo
+Message-ID: <CAM0EoMkS2zmO001h7cds5onEzg1HB4ssQnRyvjXVAUTtfBUm4Q@mail.gmail.com>
+Subject: Re: [PATCH net v3 5/5] selftests: tc-testing: add u32 skip_sw test
 To: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com, kuba@kernel.org, 
-	jiri@resnulli.us, edumazet@google.com, stable@vger.kernel.org, 
-	Marcin Szycik <marcin.szycik@linux.intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+	jiri@resnulli.us, edumazet@google.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Mon, Nov 30, 2026 at 7:53=E2=80=AFAM Jedrzej Jagielski
 <jedrzej.jagielski@intel.com> wrote:
 >
-> When trying to offload u32 cmd by adding skip_sw attributes it gets
-> ignored and it cannot be correctly processed by HW and tc_cls_u32_offload
-> struct which is then passed to driver lacks skip_sw var enabled.
+> Add a tdc test case checking that cls_u32 honors skip_sw. The dummy
+> device has no tc offload, so the block bound to its ingress qdisc
+> counts a non offload-capable device and a skip_sw filter cannot be
+> offloaded anywhere.
 >
-> Encountered the issue while developing ixgbe.
+> The filter add is expected to fail with EOPNOTSUPP (exit 2) and leave
+> no u32 filter behind. Before the fix, skip_sw was ignored for u32
+> knodes, the add silently succeeded and the filter matched neither in
+> software nor in hardware.
 >
-> u32_replace_hw_knode is fed with the TCA_ACT_* flags (bits 16+)
-> instead of TCA_CLS_* flags (bits 0-4) which actually stores the flags
-> parsed by tc, so tc_skip_sw() always returns false. This leads to
-> ignoring some of the attributes which meant to be configured on filter
-> setup.
->
-> None of the TCA_ACT_FLAGS_* is actually used within
-> u32_replace_hw_knode(), so there's no point in passing them.
->
-> Other classifiers do not put TCA_ACT_FLAGS_* during filter setup.
->
-> Looks like commit 695176bfe5de ("net_sched: refactor TC action init API")
-> shadowed the local flags variable which used to be set with
-> nla_get_u32(tb[TCA_U32_FLAGS]) with the flags as the new function param
-> while not replacing for none of the u32_replace_hw_knode() calls.
->
-> Because skip_sw is now honored, "tc ... u32 ... skip_sw" add/replace
-> commands that previously succeeded (and were silently skipped by the
-> software path) will now return -EOPNOTSUPP/-EINVAL when the block or
-> driver cannot offload the filter.
->
-> Fixes: 695176bfe5de ("net_sched: refactor TC action init API")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Marcin Szycik <marcin.szycik@linux.intel.com>
-> Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 > Signed-off-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
-> ---
->  net/sched/cls_u32.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
-> index bf4dc4244b84..48c581d6830c 100644
-> --- a/net/sched/cls_u32.c
-> +++ b/net/sched/cls_u32.c
-> @@ -956,7 +956,7 @@ static int u32_change(struct net *net, struct sk_buff=
- *in_skb,
->
->                 u32_bind_filter(tp, new, base, tb);
->
-> -               err =3D u32_replace_hw_knode(tp, new, flags, false, extac=
-k);
-> +               err =3D u32_replace_hw_knode(tp, new, userflags, false, e=
-xtack);
->                 if (err) {
->                         u32_unbind_filter(tp, new, tb);
->                         __u32_destroy_key(new);
-> @@ -1194,7 +1194,7 @@ static int u32_change(struct net *net, struct sk_bu=
-ff *in_skb,
->                 struct tc_u_knode __rcu **ins;
->                 struct tc_u_knode *pins;
->
-> -               err =3D u32_replace_hw_knode(tp, n, flags, true, extack);
-> +               err =3D u32_replace_hw_knode(tp, n, userflags, true, exta=
-ck);
->                 if (err)
->                         goto errunbind;
 
-skip_hw is still not honoured.
-u32_replace_hw_knode() and u32_replace_hw_hnode() only test
-tc_skip_sw(); a skip_hw filter is still handed to the driver, can pick
-up IN_HW/offloadcnt, and u32_reoffload() then skips its removal on
-unbind so the block stays offload-in-use. Please check both on
-!tc_skip_hw(flags) (cls_flower/cls_matchall do it themselves), or say
-on-list that it's deferred to the existing follow-up)
+This one looks good to me - assuming you did run it. I did a compile test o=
+nly.
+
+Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
+
+Please dont resend anything - wait for the sashikos to review.
 
 cheers,
 jamal
 
+> ---
+>  .../tc-testing/tc-tests/filters/u32.json      | 22 +++++++++++++++++++
+>  1 file changed, 22 insertions(+)
+>
+> diff --git a/tools/testing/selftests/tc-testing/tc-tests/filters/u32.json=
+ b/tools/testing/selftests/tc-testing/tc-tests/filters/u32.json
+> index edc5148a8d97..a97caf9ff85d 100644
+> --- a/tools/testing/selftests/tc-testing/tc-tests/filters/u32.json
+> +++ b/tools/testing/selftests/tc-testing/tc-tests/filters/u32.json
+> @@ -424,5 +424,27 @@
+>          "teardown": [
+>              "$TC qdisc del dev $DEV1 ingress"
+>          ]
+> +    },
+> +    {
+> +        "id": "a6e9",
+> +        "name": "Reject u32 with skip_sw on device without offload suppo=
+rt",
+> +        "category": [
+> +            "filter",
+> +            "u32"
+> +        ],
+> +        "plugins": {
+> +            "requires": "nsPlugin"
+> +        },
+> +        "setup": [
+> +            "$TC qdisc add dev $DUMMY ingress"
+> +        ],
+> +        "cmdUnderTest": "$TC filter add dev $DUMMY ingress u32 match u32=
+ 0 0 skip_sw",
+> +        "expExitCode": "2",
+> +        "verifyCmd": "$TC filter show dev $DUMMY ingress",
+> +        "matchPattern": "u32",
+> +        "matchCount": "0",
+> +        "teardown": [
+> +            "$TC qdisc del dev $DUMMY ingress"
+> +        ]
+>      }
+>  ]
 > --
 > 2.31.1
 >
