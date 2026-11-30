@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036651;
-	b=JtBvG9RcunZmbf1et7x2cEXwffqQiItesCKMuDQv3Gsv3QHR5NijrAfE/AzP6S7QtifQ
-	 OH3rYQXGGqMN/CbL0nqWzDUGs36kyytcCCr0lMgdP4iGfQ5hZ2PSw9dYB4RY+dJQ1Ksea
-	 GZs+lZR+cRBNS+1/C/29fq0ppEOcZ6CqILhkdmpzQHcoUCDBd2nV/Duz/u/QLnOKKUjvu
-	 Bg6bAkc2Qf50s0Hb482BDS0Ynh1ITYdjdEtSEO8ID6IJKFG9q3ryoGB6vi28pIayDEuSa
-	 b6cjJrutvATKLD7ynPkpdyk8dPEqWYdgsGPCv1vQmbdBB0Ouh+cK/k3aPi7Etwn2+ag==
+	t=1796036657;
+	b=lRVKyIyKXYYEli+OxuiTl9h4avy4xvH2leqQUvpyQx3/iPb65ZGohIUvp0qpLQV8/Ly6
+	 uVX5tV/t6ULww58u9JsvBRh6GrK6TM2FmYWu0C49c6SMzrKCITSSD0neIumxJyScRWVF0
+	 qLxqiFWNeFevGYuIYiI8hoKUSOWzVDbaFfODXLntliT5z3dBZlqdo3aOSM/UAL+gyFIZD
+	 D2TgoQF7TxcQk+KxWyZIydqIFKuPOWA/dq0lr4zTC7u/Uq4TJgZjEYmQk158sMHAH3uvc
+	 rDaArNTAEoxceu/0HPYxs4XX18p2A6SUfJt5HD8nKi6/UC2JZ+PnXo6V0j1kmFPCp7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=gx4HIT/8Au/p5WbAI5fpq+k4fqAt/PP751PIlzU4XX0=;
-	b=Ztk8rxDV0LRy87cccUUIQuwAV26XxPExBEYOV5EZxZ1QZAA7/M4pemcn26ZMj2WR5oTm
-	 RuvMUhY71+SMplnWLtXuWJKcvDMrC4XYa1V9gS0TLxDFL7HLgQJfTlFm1jdsN1M7dc6Ox
-	 WUdJcsskWGqAjHoLuSyqp71xxqFwIqS1ncRFzGEjF+yvVbfStoILt7FfYBhkDmahWYZ+2
-	 doGpbzctzpfL022/h0P/wKTkLknJT1Q1OVOOaqobE8M50yGkp0G8PgnYLEf5ilB2sdp6z
-	 Q6A/NKfLaj7XCwy6Nmn32MxLz7PTBt3BZ++mMEfHSivL7O62JlEb7cWVOe1sF5Wlbyg==
+	bh=AW6+OoT63HwPI6x9kmcPvSCijudaoUAMs/oNuA63vxY=;
+	b=bpct0Fnm3ZeLSqMdMGBKiWDONDR1pIx8B9bEnD/9F237YUWr1lSNLkAvA2DpDG9EXOYJ
+	 bUz2A1PJj4ifh15kbg0CayT1HbT+xlZAO3/m6Uou54/9mYXzzSfJkZNpiT5bJV/6n7XBY
+	 jR3nYL1ye81NYMf4OMa9cnU5WxZR6SCZvd+HM601/Mk1aLUm8YgAUMiiOEvivPxJgDJHi
+	 vg3w7GAmt/3dxM2QX8RGz9D8bExNL68vnzmKOdIf+a/24Mz73CLlxMw8wv+Xbnr8H6GLY
+	 j4onhIbA0aog1BLQiNap06TAq6mkQu0jl8uO5SWEeDf4qV8hh3pfh3k/acN8c6xX6Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQuU5620;
-	arc=none smtp.remote-ip=209.85.221.179
-Received: from mail-vk1-f179.google.com (mail-vk1-f179.google.com [209.85.221.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVPw1pB2;
+	arc=none smtp.remote-ip=209.85.221.170
+Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2EB606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:04:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E2EB606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C3D606A32C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 11:04:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C3D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yQuU5620
-Received: by mail-vk1-f179.google.com with SMTP id 71dfb90a1353d-5ec20398b05so8536325e0c.1
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:04:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FVPw1pB2
+Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5eae1276409so3584262e0c.3
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 03:04:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796036650; x=1796641450; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=gx4HIT/8Au/p5WbAI5fpq+k4fqAt/PP751PIlzU4XX0=;
-        b=yQuU5620jsYdjSpfmCp4v5qvvqChsDj67IegCyBrVN9O5yY3wcjEhRi9/kKQdRtmE6
-         82vveTIqEbvcAFEKET/kxqCVZIr9nRd9T6QaZYAmk6ySOQkEhSNT0BZVxWBjM8p9o/PI
-         5el2buuTEUMX7QwEear4m/ndq85Cj32gfhViQeN5DqwfhPNnDTB8+YnJguDT4MD7rVV1
-         1DRWl+lnmv7NXruVUNxNsKOp/A96efzsr+nKFYUS1yibbROe2dPDTwweL0e/V3DDft4u
-         bxlsEIgQ2lJcWvO6GzbZTD/gJrXz7xKoGEEARE7Na+zpcfHLqmtjW0Yk4AGGTV0UZyvQ
-         XAlQ==
+        d=gmail.com; s=20260707; t=1796036655; x=1796641455; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AW6+OoT63HwPI6x9kmcPvSCijudaoUAMs/oNuA63vxY=;
+        b=FVPw1pB2sNdi8vphHftxdYYEpRB+tSbFdAifegdJLs/6Vle1LNp0XhkVQGHyHX18uN
+         qBtq8FC7Ec+S1kJVe5C3V1oo8zmfquqZ7JRMeru/biTTrmybQrOP3bMiHtjzTOLf8nvZ
+         ik2IDrGZWlaFMJBCMkysD18th6pqaxXf+7QiyEsp63D9x1SLtt/+x6jsbvEClpIZIAI8
+         MCNjikQscDq8xNIN+Dcjbl+tHzlgbpRnWkhEAPXaDYbYjRKu8c2+OQWGQhlkwOSmxMli
+         0nYc1HJ7eHWTf65+Zb+qyWSLbsGwZr7H2DymsRiFbzBMSgaXeDXXonZ8zzOBMSC8uDWn
+         m/Sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036650; x=1796641450;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gx4HIT/8Au/p5WbAI5fpq+k4fqAt/PP751PIlzU4XX0=;
-        b=WutTcrL7PtsOx7UHU7yh2r22cmKCNwuHof+w2sL27xQT3XrHG8zv9ZI5JIStQMzfKM
-         sadGxojRfMjDLaHSVe1WqM2irije8+79IidoqVVKXsGjxpXlFg/sgzvcJ1Ue+4XOj+VY
-         2ccCUr+f+PnNsSNWdaoNM2YSzYE/WCRqptewUNAkR8fdubeUpGS0Nj7RJl0gBO7TYEw5
-         DilML4yBf8D4jRuLgnmBD4fC1chzL0UDzAeS5tGNs6NXOGVOdub+Q+OT1riKEj+kFbXu
-         iLY9dphiMVEjvIg9WxMUJA00+zPDJR2puDLIXk32/2dNOOwEAiy/duHOCFivbzN8XLKH
-         i/rg==
-X-Forwarded-Encrypted: i=1; AL+hErEbnXRxJKN1BgEconqHRcjhksoQ6pAO87iUFwm7aTm9e76wxg3LG6RNXsfzg8JdEd1EHyZD+W4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tbzZt4IRyP1YYPVHKkRiYEZEx+ysJ8dpf+nWRFYog+oZhqFCz
-	XCjAhk94grBwIhSEp3ChD6Kk8A2KPJzEojgvryn5yCJZC+kCluabtREP
-X-Gm-Gg: AZFdTZdQReWhJ7cKe0Uf2numOXdVFlUJ8MO/zdv/6aKEIZyGGdN0y9Qj/4D5YLOOUoh
-	7UVY90juLrTr4tKt5m+6Xeh1eg17FWPqK5y9JDcBp2gpbsWf0lZEQvyCQG4J9b5hT68mCVNU5fk
-	q5YDX8LVc6aR1iqVZZw8Jo2JTGlAMKWOamJMP6F7Kn7uMNdXKeMJIUUa3kdDcGEWcLiOZgi7sWe
-	aI6bJBKulHm39ZsuGW+VuGuQ0DntGw19T8OFgmdbIqgdNnx49uiKmdiNnqophbr7Ejsko1i989e
-	KNEYpM4WCLBUVdjTl1uJfFWFjwKNIJL9uUGuScU/aGBOK6sRfqvflpXjcyZzTXplp6TOLoVBe2U
-	C5Qd+CO/fpmeFOtgz030EzpdtX6SRhtBgkop/P20kU1jbCui2cCE/6rFYYe7tIdFzGY/2CyxX82
-	XwOx9wr8ZCehNucoDDUeWYnCN/WKaeGFs2s2VP0fPo2E8WO6WuqUEt/8b580bDKmNlC3f0y4ugz
-	znFuz2tdgOcmHRobsbKqksakzTm9VmZhU86/iMyHEq1NhIF0QvJAhnPsxN3W+u6lQ5h0D9VTi+Z
-	psZX6BVGACpzbNiwQgRWzwbomf7b7Zhpf2s=
-X-Received: by 2002:a05:6122:78e:b0:5ea:e18b:32e3 with SMTP id 71dfb90a1353d-5ee8af747a9mr20318833e0c.15.1796036649871;
-        Mon, 30 Nov 2026 03:04:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796036655; x=1796641455;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AW6+OoT63HwPI6x9kmcPvSCijudaoUAMs/oNuA63vxY=;
+        b=sfGz9TZG+AY9bpv50qnv426hPnyxsDZ2EcazwVKX9v6P1ZpCTEuAOuhKnr5Mm+cU+U
+         PBbupwS5Z0fCJzdrgENXVeoTpL+7RqQYwQkme4iWMdTx5jjDeMelZg6IEmxAyV+f0NEz
+         nbM496m7D3aeCin4vpbL1wGBWO+qCUhMEiRGRmI6O9Z6Q/pe+oi+NJ7qv2kLYHKp1d2u
+         QyuCVbFjyeyUXSFInAobc1S7/4NFZNlAMUA60y9AGExvPQJn7nCHpzggknzDnH4f+Q0Z
+         w39tGsiroyuWeRoUV8RAIXU3LxY7pilbeQWjW/B/O7zM2ZOMA+HMSeWWPVnFE+qpRyA6
+         wskg==
+X-Forwarded-Encrypted: i=1; AL+hErGs2VBqZCXRcA4yDDOeDICYCsk7LuKtXsrcmPGPnxl2cNg3NACjanaucPmr+Qkyvkdy6hWDwpo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AJ7jhGJa5Cli9sewGe0Y96igJxO1809qmeD7raFzyWJz6ew3P
+	MYFibtOk9k+Wf0vDSx3T2XA2RKQuB1GNQ6tswdpDQJ/Qm6gTQm22aYX4
+X-Gm-Gg: AZFdTZenNp/SJKDl+JrNO+AQX8tzAdjogBdzI6aewIh0NLVMAc3BgrchbDSSVY7RmG5
+	ka9x395xKE61En2W68clbmZs9EvdRgF3MVOCjMC8O0t1kLRGeu2hT0vyfRri+/mGpKq5tRhaXbR
+	7Kes6ltzzlrZ7lZWcH+ScQ+CdTktRgHFPSMJxtmlAJtCu8ot6JWrQMcgB+4/+Up5ontBjis7XFm
+	spEhmgKdbGghJHIinI9HZZLxK63N0GMyEio7ZNXcCOp1L1B22tTmiSW3rIVMZSBhy2r3UbwLudp
+	sNz2fVJQrg+35iuPE0OQ5NWTURC4V2AFmdR+Ojuqy43cM2/9EFu7WZo/6MHw9zOAqfKdBDmP90O
+	fv0FupVvXmGnXP2WwvHy+ZviP2PsjoLqRdVDgkhLL8AmCkpMHoykavCjm4LP1e12abILI3K7Rwf
+	Cm5aRjsQlD19ZVyGAbjwsjKz7kU1h1J5rV0iZmS1yRrltj4z6xlDM3jjiF8i8wxRTFz8VfOw+lz
+	AmvBkEkkDAFY38HGHckQ6m1biJsOjoCZjzQ0xmCuqz5AySa9IHysVrMHC8GIH0unwCDsWWQmdfP
+	zhqcb67rEKNUuJHLXHH+1Xy++2rRvTMaBaRAIvMut+FW62ydCGp2UssF
+X-Received: by 2002:a05:6122:3116:b0:5ec:4a13:8aae with SMTP id 71dfb90a1353d-5ee8af3116bmr19855133e0c.17.1796036655386;
+        Mon, 30 Nov 2026 03:04:15 -0800 (PST)
 Received: from [127.0.1.1] ([2804:1b3:a700:1033:3e5f:a53d:1122:b984])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e0686b1sm34636961241.10.2026.11.30.03.04.04
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e0686b1sm34636961241.10.2026.11.30.03.04.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:04:09 -0800 (PST)
+        Mon, 30 Nov 2026 03:04:15 -0800 (PST)
 From: Leonardo Costa <leoreis.costa@gmail.com>
-Subject: [PATCH net-next 0/5] net: ethernet: ti: am65-cpsw: Add
- 10GBASE-R/XFI support for J784S4
-Date: Mon, 30 Nov 2026 08:02:42 -0300
-Message-Id: <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
+Date: Mon, 30 Nov 2026 08:02:43 -0300
+Subject: [PATCH net-next 1/5] phy: ti: gmii-sel: Add 10GBASE-R mode for
+ J784S4
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,10 +94,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIANJXDWsC/x3NwQrCMAyA4VcZORtYpoTNVxEPcU01oF1tu1EYe
- 3eLx+/y/ztkTaYZrt0OSTfLtoQGOnUwvyQ8Fc01w9APTESMG6F8V3sLyocnFOewesO8xrikgv4
- 8To+55wuNDC0Sk3qr/8ENghYMWgvcj+MHWTLX1HoAAAA=
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-v1-aquila-am69-add-xfi-support-v1-1-d2a3ca4f284f@toradex.com>
+References: <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
+In-Reply-To: <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
 To: Vinod Koul <vkoul@kernel.org>, Roger Quadros <rogerq@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, 
@@ -111,67 +111,50 @@ Cc: Matheus Barbosa <matheus.barbosa@toradex.com>,
  linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, 
  netdev@vger.kernel.org, Leonardo Costa <leonardo.costa@toradex.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036644; l=2326;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036644; l=1425;
  i=leonardo.costa@toradex.com; s=20261001; h=from:subject:message-id;
- bh=p2CVGN7T8TeFWwvpRfin5099B1JZmay8YQWFlA0iiBY=;
- b=wBXrk+lWgdDEi8yQnUZ/yyzcJFSa5R0FSPE1loDcN341nAaiK9Jp8GO9mpB7VMKWtr4dRMA3b
- L2241UQwqTQAKoNGKeE4McgmNvUqer7JgvYXhR9BO5vKabs5fmRg6n9
+ bh=j5fYEHLKrzQEeV3VUCyBVJ6qLBfNiJVYprGvPrZXULE=;
+ b=Zvn7TT6TT3HSvriNV96mhoZTdBzMrZdKNpIW1Xc/hEY0UQnxhMfNxI0Dx6IAo/OlKZisVaQ5P
+ 4+lQ9H19MTCCE8NNHOUkRKPWuSsWHYQfTqprQkb9LDz2oshKNnNV+HX
 X-Developer-Key: i=leonardo.costa@toradex.com; a=ed25519;
  pk=4xvoVLDt+NxIz9D8BJHhT0fD43Ig6XgSDw4jRN/gHzk=
 
-This patch series adds support for the 10GBASE-R network protocol over
-XFI for the TI J784S4 SoC family. The J784S4 has a CPSW9G with support
-for USXGMII/XFI on ports 1 and 2.
+From: Leonardo Costa <leonardo.costa@toradex.com>
 
-The patches introduce the following changes:
-
- - Patch 1: Make phy-gmii-sel accept 10GBASE-R using the shared
-   USXGMII/XFI encoding, and enable it for J784S4.
-
- - Patch 2: Advertise asymmetric pause support for the CPSW MAC, this
-   applies to all CPSW instances, and allows phylink to bring up a link
-   when the PHY is connected to a lower-speed link partner.
-
- - Patches 3–4: Add support for 10GBASE-R on the CPSW driver and add a
-   PCS for 10GBASE-R ports, so that phylink can bring up a link when
-   running in in-band mode. The USXGMII portion of the code is left
-   unchanged.
-
- - Patch 5: Enable 10GBASE-R for the J784S4.
-
-Patch 1 touches the TI gmii-sel PHY driver, while the rest of the series
-is for netdev. Vinod, if you ack the first patch, could it go through
-the net-next tree to simplify the merge process?
-
-This series was tested on a Toradex Aquila AM69 mated with the Lotus
-Carrier Board. The Lotus Carrier Board has an SFP+ cage that connects to
-the J784S4 CPSW port 2, on SERDES2 lane 3. An SFP-10G-T copper module
-(AQR113C PHY) was plugged into the cage, and connected to a 10Gbit/s link
-partner.
-
-The Device Tree for the Lotus Carrier Board with the Aquila AM69 will
-follow in a later patch series to the TI tree.
+The CPSW9G on J784S4 supports 10GBASE-R (XFI), which the TRM encodes in
+CTRLMMR_ENETn_CTRL.PORT_MODE_SEL with the same value as USXGMII (0x5,
+"USXGMII/XFI"). Accept 10GBASE-R with the same encoding as USXGMII and
+enable it for J784S4.
 
 Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
 ---
-Leonardo Costa (4):
-      phy: ti: gmii-sel: Add 10GBASE-R mode for J784S4
-      net: ethernet: ti: am65-cpsw: Add 10GBASE-R support
-      net: ethernet: ti: am65-cpsw: Add PCS for 10GBASE-R ports
-      net: ethernet: ti: am65-cpsw: Enable 10GBASE-R/XFI mode for J784S4 CPSW9G
+ drivers/phy/ti/phy-gmii-sel.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Matheus Barbosa (1):
-      net: ethernet: ti: am65-cpsw: advertise asymmetric pause support
+diff --git a/drivers/phy/ti/phy-gmii-sel.c b/drivers/phy/ti/phy-gmii-sel.c
+index 3649dc75c2889..e3a167e45b7c1 100644
+--- a/drivers/phy/ti/phy-gmii-sel.c
++++ b/drivers/phy/ti/phy-gmii-sel.c
+@@ -118,7 +118,8 @@ static int phy_gmii_sel_mode(struct phy *phy, enum phy_mode mode, int submode)
+ 		break;
+ 
+ 	case PHY_INTERFACE_MODE_USXGMII:
+-		if (!(soc_data->extra_modes & BIT(PHY_INTERFACE_MODE_USXGMII)))
++	case PHY_INTERFACE_MODE_10GBASER:
++		if (!(soc_data->extra_modes & BIT(submode)))
+ 			goto unsupported;
+ 		else
+ 			gmii_sel_mode = J72XX_GMII_SEL_MODE_USXGMII;
+@@ -290,7 +291,7 @@ struct phy_gmii_sel_soc_data phy_gmii_sel_cpsw9g_soc_j784s4 = {
+ 		    BIT(PHY_GMII_SEL_FIXED_TX_DELAY),
+ 	.regfields = phy_gmii_sel_fields_am654,
+ 	.extra_modes = BIT(PHY_INTERFACE_MODE_QSGMII) | BIT(PHY_INTERFACE_MODE_SGMII) |
+-		       BIT(PHY_INTERFACE_MODE_USXGMII),
++		       BIT(PHY_INTERFACE_MODE_USXGMII) | BIT(PHY_INTERFACE_MODE_10GBASER),
+ 	.num_ports = 8,
+ 	.num_qsgmii_main_ports = 2,
+ };
 
- drivers/net/ethernet/ti/am65-cpsw-nuss.c | 75 ++++++++++++++++++++++++++++++--
- drivers/net/ethernet/ti/am65-cpsw-nuss.h |  2 +
- drivers/phy/ti/phy-gmii-sel.c            |  5 ++-
- 3 files changed, 77 insertions(+), 5 deletions(-)
----
-base-commit: e20f88c4f08bc9dba09c48ddc9806015f79fb20b
-change-id: 20261116-v1-aquila-am69-add-xfi-support-f389bc064186
-
-Best regards,
 -- 
-Leonardo Costa <leonardo.costa@toradex.com>
+2.43.0
 
