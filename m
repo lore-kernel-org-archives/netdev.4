@@ -1,65 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.205
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024383;
-	b=c9+wv4Pcvk2ZvD3RnZoTbH5NVO5iWsE3EeW1CYkg27VnvSDbaT2ND4IPHpfoaBCcKF1h
-	 xrsvO2+xLZ00pIei1sRSNwm6x42OnzCSsLPY18G2lx52fZal+PVjg8QZaTcRWP9Z/gocd
-	 o/fCHJaeEPu9R8speLbLB/r3v+8/Tf5lcxaIyb3b5k9fXv2OEUDahLpl9BSyw4KgK3sOt
-	 sbhH3XNrt7tJFiYlGblnkqwDUgi0PbWBiU2ItyAGjtqrhVg6vuwaki0wnVmPLDtn4kiQO
-	 hvPvCKKG4dvGVOTqW7Sr9LogY0Z/O0poyMcz7e4ifVc1NlyWQF589sQj/j0wK49JIvQ==
+	t=1796024397;
+	b=34bkCrZTgG9mzm8mEysqIE/dEJjb5FZVYmqZf9EKyHqvhd15oAS16kRALSfhjRpywd0I
+	 HXUhCsMZEZ62LDGMgjDVOrfsBsl/QfPWnzgLzYj4aXqwu+LCRDTz8lzx0rzC9VLvHgqV1
+	 OVtFZY6Mj/Vu6Ho4wxr4S828BwbVSb3LDkxcIcrtvMyqe1lkOWcbU94iZGD1nc05OhFR/
+	 Dv3/eI6fg5Mp807wx6sVHuHC4JIVqcuRuZke4mh7eUE9PR56i0y5pr+E93IbwN2vVs/5M
+	 745EBwHdfKoUvGQzFQX8SQmMmkqUBT4Afvv4VwZxVpQZMRWGvt5ukZtxw4WnYdotiJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024383;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
-	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
-	 In-Reply-To:X-QQ-mid;
-	bh=5yWFHaqiFdAUHSOOLmT45upCo5y3vL7WuHr2j/my//Q=;
-	b=1D0rWZVchzhkO18CF8hoifALH4YDk1OEPDzaSC7egMV2qvpV+ziCxmlLi1J+pZAUUhOi
-	 w2JJIy5yzoXRa/L7iUqI4BE2q3VyYh/qZaGSMnzd4kiNqCMDZEZ/zheffs5JqimWnUpIv
-	 asjg8Tx3A787LVFl6gibPE3olbM5QJMaiB681Vi6s3MBPskbyvtnLrB5ebb1Z+/FB2f73
-	 YtkwCiUlejUAzyfcUV2FEsmBdgKUp9NGinzJwJYzL3y2CHNMmEWPjba9DSQK9I7WQ7144
-	 9KJVBOeWNyDJJgrNx8NTxi/HQz8m6059BV4zIilTLimAY4ZvvyP4Zu9kLsNW6wCdFzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024397;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=LY2SWOxsJqbOxznpwl/qTBJZaImhznfIoKMaO+d3rnA=;
+	b=UzlMJ1+X1c8pvsRnf6xXACiMKk0byOn8asuW7vjVMJ+/u4mawoS85ShtleyJFYg6QIiw
+	 Uc/0jvtLauDcLWofrlM/KFN4dg8AktkJ3Se2EXwgbarvtMDegp8NRxA674rAh2Q7UxEbW
+	 5flnAIXsYR3scB42dT5avwS9bGQ3y1Cvgamz8pOpvNUUkbcKXV4UKf/k1vRNLgCTSaz54
+	 OaBbCWuFu2u3qcPugTAvdd1ffJdpVq+48kJauoIOJRLoq+C3YkiwwnT9mjQMv2zIjKucb
+	 dyuXMbqlk208T6B6ZcOV7ujlOR1NPVtqvitJt3CICeKQVSTJ4xzSBX5CTGfXN8SV5cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=XfEyhSmG;
-	arc=none smtp.remote-ip=203.205.221.205
-Received: from out203-205-221-205.mail.qq.com (out203-205-221-205.mail.qq.com [203.205.221.205])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SFp5kgGX;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F2C2606A31C;
-	Mon, 30 Nov 2026 07:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F2C2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C749606A325;
+	Mon, 30 Nov 2026 07:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C749606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=XfEyhSmG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796024371; bh=5yWFHaqiFdAUHSOOLmT45upCo5y3vL7WuHr2j/my//Q=;
-	h=From:To:Cc:Subject:Date:References:In-Reply-To;
-	b=XfEyhSmG+HQEcD/L05oVgbwAewEYfDpX8w3a/WOxQkckRZuqKTcWGXuDrhHVBoUyK
-	 vYDSnQVyAsJctYypRBks22GR4+K6ItW3zrSxPlEBHo28+DYkXoLC3dyY79ux2HNfqR
-	 z3TXfdrxc7kTRXL7vgGph8dnCzltVq0tiBIGvYgk=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-XMAILINFO: OL8zF8Nz2fr06HBS30VprutWdKfw26d+dZtIRIT3KB3xhnlun2vR35kRL4Jjuq
-	 XhAETsnlt/zQsDNWz1YwhKH4umAhb1FlXIjRE9WlZLdsdT+V4xTZfWHWw3sRcZhIkvdmQACv9huR4
-	 2eJjfBbdgJoQsWuYJqyF0xGWZFhDzyxdjdmJ6DvP04a00Z3S6YgrAkmU772n2H7d96os2UkXdV7Fu
-	 BurrT8c2X8WvyksMIZL5KNB3pEgkkdzxrHeLW4m6m7gd6ur0CJS6L1v8DmFdU4rFtTuvWXLJlGKNm
-	 4hiOEIUCW+g8diVdH7An0QCSnCQUpBfPrHOry9daL4NYnRAQx2Oj9Rw/0qTEen9RVjAFbdEP4sucp
-	 D2FgCf1HWjmBgZQWE8HPhTskhXcnjE8XM22v1hbuseanKSBFyrr75n/IZ1ZmBlJO20g4TwResFYEt
-	 lAtzLiTfcqCFQmSqeSW4QIpMkPfIkGIHg32G4EhWZ1jHb4HA96C0n65ZZPAY9yLMlqypmslZjcH6p
-	 zDNO8D7drTKYO1CB79oEW+4QoQcrEvLoQxoT7vhARkMhrSvNQ6Tkd05V1Cq4rV+GMbw6IksIvtZdP
-	 eeDAS1GZoUOnCEIWXP+6WDAW/zODZzEr5obXgOR9C6HPpJNiiTxykbgDIPkO5HNsT7BDkySlJzt5x
-	 akzmF7DhhzhdAC4IfVrRY2/IONQZ+pHatdIkA5/l/7pgEb6FJh3qh3wouMBZDkikQg6TSWxgwu8NH
-	 nrB2bBX4Dp2jUOOuhNg6DrYbudfHNAoWoo9hGAk7RX8lBAG+/vSHoYYBdKbaT2k/GPL1WekWY/wn3
-	 rLd4+cN72jau/oHqs07XHqkARdFD96UIsX6BmjPiyJaHyFyB4n0rEu2NHkyZ5nqcvlZXVeF6Tk6Yy
-	 HCfFyEKFoNJnj3CJYLJqSoUjSqzOXa1zfWFpMRtOMmHK4qPHoT/r52E8ZDjyk3jxF9E1tKLZB7qGr
-	 RoMJFoWpWAbCtbvkXJG3xPw3eEUPQT6x5Dokv3mPVSUWz6LaBmOV8glzoADRtz/2BwczpawWss7vt
-	 BAoIT0/nj1bjP0TYvA6beuniZY6QG6dK3llJFO1tdQmV3Oa0CdZfMdK3bjRNkW7c1Pns4pMZA+EOV
-	 UAErfzSMJOoJDh3Vpg3BvRQzO62zLMHBNwWJfidZrI/AmA==
-From: "=?utf-8?B?U3VwZXJTa2lkZGVy?=" <superskidder@qq.com>
-To: "=?utf-8?B?TWFydGluIFNjaGlsbGVy?=" <ms@dev.tdt.de>, "=?utf-8?B?d2lsbGVtYg==?=" <willemb@google.com>
-Cc: "=?utf-8?B?WXUgR2Fv?=" <SuperSkidder@qq.com>, "=?utf-8?B?bmV0ZGV2?=" <netdev@vger.kernel.org>, "=?utf-8?B?bGludXgteDI1?=" <linux-x25@vger.kernel.org>, "=?utf-8?B?QW5kcmV3IEx1bm4=?=" <andrew+netdev@lunn.ch>, "=?utf-8?B?RGF2aWQgUyAuIE1pbGxlcg==?=" <davem@davemloft.net>, "=?utf-8?B?RXJpYyBEdW1hemV0?=" <edumazet@kernel.org>, "=?utf-8?B?SmFrdWIgS2ljaW5za2k=?=" <kuba@kernel.org>, "=?utf-8?B?UGFvbG8gQWJlbmk=?=" <pabeni@redhat.com>, "=?utf-8?B?WGllIEhl?=" <xie.he.0141@gmail.com>, "=?utf-8?B?SGlsbGYgRGFudG9u?=" <hdanton@sina.com>, "=?utf-8?B?c3l6Ym90KzA1OWEyNzk1YWQ0Y2ZmMmEyNjk1?=" <syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com>, "=?utf-8?B?c3l6Ym90KzgzMjg1NzNlNGQwNTE0MzkyNDcx?=" <syzbot+8328573e4d0514392471@syzkaller.appspotmail.com>
-Subject: Re: [PATCH net 0/2] net: lapbether: fix lock cycles reported by syzbot
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SFp5kgGX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796024405; x=1827560405;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=AP1aVJcfWeQCRbRFuJA0bQ52dwt1E9dh4XOxNt6hqek=;
+  b=SFp5kgGXbt0JZGknD7xrvEi8ptEleMTCeLIU+jxoRItLZN2WnAEPKs7D
+   SAwhw+jmWBJ+VSl7jI4VUr3O67ELcg4qP3qoBOGxMEeeGzUPm/nsIP8Im
+   lmRYHA7cJ5OMDzNEoMX9hDysxtBWzqMawNmNy9qznt/87ErtSdXscPxls
+   p4XjGftqczmCxjnkOcihemxZvcj6u6V1doc/YTKywbVi4UAorEbn7fGF5
+   579T0ytR6E3FCnlMfC4sxtrWDINJecMZOW3LOZS6wJ7MAwslN3ikbkAmM
+   wWMMNMIcLdFEWPMsrwxyToXN2lDjxSIRyY80dBeKV4yJRu014uGHCPE+O
+   A==;
+X-CSE-ConnectionGUID: 1E5NOvkxSnKP7LELhxQ76A==
+X-CSE-MsgGUID: RoMoGX/nTW6jaIZQcJfxsw==
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="66225672"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:40:04 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 30 Nov 2026 00:39:55 -0700
+Received: from che-ll-i67131.microchip.com (10.10.85.11) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:39:34 -0700
+From: Manikandan Muralidharan <manikandan.m@microchip.com>
+To: <pratyush@kernel.org>, <mwalle@kernel.org>,
+	<takahiro.kuwano@infineon.com>, <miquel.raynal@bootlin.com>,
+	<richard@nod.at>, <vigneshr@ti.com>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+	<conor+dt@kernel.org>, <srini@kernel.org>, <nicolas.ferre@microchip.com>,
+	<alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
+	<linux@armlinux.org.uk>, <richardcochran@gmail.com>, <arnd@arndb.de>,
+	<linusw@kernel.org>, <aaro.koskinen@iki.fi>, <enelsonmoore@gmail.com>,
+	<pengpeng@iscas.ac.cn>, <mathieu.dubois-briand@bootlin.com>,
+	<gregkh@linuxfoundation.org>, <michael@walle.cc>,
+	<linux-mtd@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<netdev@vger.kernel.org>
+CC: <manikandan.m@microchip.com>
+Subject: [PATCH v11 8/8] ARM: configs: sama5: enable Microchip/SST SFDP EUI NVMEM layout
+Date: Mon, 30 Nov 2026 13:07:31 +0530
+Message-ID: <581c40e042fca3408b21f3b6fad591188aa7158f.1796023049.git.manikandan.m@microchip.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796023049.git.manikandan.m@microchip.com>
+References: <cover.1796023049.git.manikandan.m@microchip.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,26 +89,32 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Mon, 30 Nov 2026 15:39:29 +0800
-X-Priority: 3
-Message-ID: <tencent_D41C808C8ABBDB7D28EDE6A2CF1D4A97B705@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-References: <tencent_AD34C10B65771ADD86725F3221EE31778507@qq.com>
- <willemb.1ecc71273e778@google.com>
-	<b6f6ff77acd2ea23efc7dc9bae0a3f77@dev.tdt.de>
-In-Reply-To: <b6f6ff77acd2ea23efc7dc9bae0a3f77@dev.tdt.de>
-X-QQ-mid: xmsezc57-0t1796024369tc6nlwhbu
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-T24gTW9uLCAzMCBOb3YgMjAyNiAwODowMTo0OCArMDEwMCwgTWFydGluIFNjaGlsbGVyIHdy
-b3RlOgo+IFl1LCB3b3VsZCB5b3UgbGlrZSB0byByZXdvcmsgaXQgYXQgdGhlIExBUEIgbGV2
-ZWwgYWxvbmcgdGhlc2UgbGluZXM/Cj4gSSdtIGhhcHB5IHRvIHJldmlldyBpdCBhbmQgdG8g
-dGVzdCBpdCB3aXRoIFguMjUgb24gdG9wLgoKWWVzLCBJJ20gd29ya2luZyBvbiBhIGZpeCBp
-biBMQVBCIGFzIFdpbGxlbSBzdWdnZXN0ZWQuIFRoYW5rcyBmb3Igb2ZmZXJpbmcgdG8gdGVz
-dCBpdCB3aXRoIFguMjUu
+Enable CONFIG_NVMEM_LAYOUT_SST26VF_SFDP_EUI so the factory EUI-48 stored
+in the SST26VF QSPI flash SFDP can be used as a MAC address on boards
+such as the sama5d27_wlsom1.
+
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
+---
+ arch/arm/configs/sama5_defconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm/configs/sama5_defconfig b/arch/arm/configs/sama5_defconfig
+index 6e5f845e95db..4eb3238af5b7 100644
+--- a/arch/arm/configs/sama5_defconfig
++++ b/arch/arm/configs/sama5_defconfig
+@@ -219,6 +219,7 @@ CONFIG_PWM=y
+ CONFIG_PWM_ATMEL=y
+ CONFIG_PWM_ATMEL_HLCDC_PWM=y
+ CONFIG_PWM_ATMEL_TCB=y
++CONFIG_NVMEM_LAYOUT_SST26VF_SFDP_EUI=y
+ CONFIG_EXT4_FS=y
+ CONFIG_FANOTIFY=y
+ CONFIG_AUTOFS_FS=m
+-- 
+2.43.0
 
