@@ -1,94 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063573;
-	b=1n8gyre6w49+iKfv7LNGVBukRXEaMuKijF17hiyZ/peT7K+fL1IQz2DrpV0iI763fT83
-	 Mgd9Mz6hyh5MbGDpWV/4cgPyS689Km8vy07tk9Wxg5e8T5PFnYoig8+teIkGvCGVoSXOO
-	 13kZlGxbpRC7n9F7bbYPCcZHHigZv9DU4g2SR1nquI5ZVBsGEPLbTosm3vobfk4bFAPcp
-	 VMhC/8Cn3xNv4S3/tp8j1aR71mh3lCGK/TpGtHTBqaLuvMKP7TApv5pq6++3lV8eINTFI
-	 m1DOakjsFySH36n+BF5Lv9wpymbZctM80kgXLmLcAW+PSOK8XTgg85S4Gp9AZ4CWneA==
+	t=1796063574;
+	b=Q6HkTKcWXc/w5j9l839Leu5GfMGbMMUkJ9CL1iic6qoF8CWy1XyQGvSyR2Qo1Rt7yJT3
+	 JrGczwI/iolblzDZa4G4PRh0pkRQwN3HOP/jKTGfJeGPYkkYLams2yGMDqVm+Ny1no56M
+	 1+X3u7VEpydWmg38jaer+Sq52ML9w9US7QptNTNhHwM0fNJ1BpRRkifOQWJKHLr2GfeWl
+	 MU2VURK9MOLEAQNndZbyj6GJNploSb31bDunn5szaxNDtG4Z/TRvJwio4CgVLnhiSnRwA
+	 wr5c0a+XLqXXnD9PN+46beNlKYLpKyXkrTpSb21Qe9oeIkOmPPsRnLmte/6GAG8C6bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063573;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=YMKmAusE8rfLX+UP4OM4WaGNDgaHAE+qQi/hQjF0M8c=;
-	b=ebNfbMvwvgRxYXW4aj+0h5zdvF5dbEVxgInOUfbL5hZq6MrpZME5YrTAI7UZSiMZSaL8
-	 wZViY9jIkZt34NNHFG2n612EHbHjn509K3lK1F0KFpLY/ncLX1cGi520HPt9cZevRnvth
-	 8yTYE2ZjVoUzyrKoMAUZvtEqDIeKNNN6oKjnw0CkKSuKNsRZbrMb7SEh+C342z0x/8Wtl
-	 B4rEfx106HY0lthlats1jotULDZEyA8OO7szRSVBRhu98gltKfd5x14ItHjCprlIN6ANo
-	 dFfea9uCYJZopOeyTUQP7Y1xuBc8Dkz5+/gFy/mAuhhMElNBwrC1zIY/OcDuKcdRSLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063574;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fRzLt2NOucwQu7VLQwgCYuCBqDO8UW202aoLD5/0unE=;
+	b=w44bPrMUj52vOpM0moVU/WGlQpbhsE4NX4scFtqUhJEmtAvPXqEPxlq/FyYhEnRFHC/Y
+	 MrjsC6DhERH9krTItoOY2ABrT+P9SidiwOHooahqx4tytoPPNaiG5oHExuw6iPZDskxtx
+	 uLTD9ktmUtXXyBkWG6zPsovRbw69VaNCJbLEFwLP5m+tAXLJ3nILw2u4WZ3iQQY12rliw
+	 GPHiUouS1EtD4wyGOBrG8iVOwuH/lAf7J3/B37F/z2k14pEyrofEuRtHPDTSOyDK1SJMI
+	 RyaNUy4+ggbD7xsewNgVfhPrEFtluSv1H7OQOf9OeImko8eo6GbR67iYcF5ZMCw8OhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bP7eQbQ6;
-	arc=none smtp.remote-ip=74.125.82.100
-Received: from mail-dl1-f100.google.com (mail-dl1-f100.google.com [74.125.82.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbkd8WqR;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=oDM1i+c7;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C35606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 18:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8C35606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B10606A338
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 18:32:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B10606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bP7eQbQ6
-Received: by mail-dl1-f100.google.com with SMTP id a92af1059eb24-1b546061d58so315465c88.1
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:32:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063572; x=1796668372;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YMKmAusE8rfLX+UP4OM4WaGNDgaHAE+qQi/hQjF0M8c=;
-        b=wLwlpRB4teYrpEnaWuS8NAs26wPSq5jywdffqqDNOWtX1y0VvaLKpjtGEdF80tG0eM
-         laoJO4loOxNPSqqMPFoLE1gtM4lmXmH4cHTgIK3JzM1baNd0GQdVU5DKM9E4EiFJKn9u
-         4b0fhu710dGONsOP4q4+6jxq3PK+uSJfHgT+w0czTUNCdVAQcbhAu2OCPZvutQDmtg43
-         4gz7a5Y6zgLtL1IXf83tooKeSRX48RMyRMob34iv8dq9sv1i3AqvAHK9epktPMG4XKGl
-         oQrd5abuys89p1bd2MtMvaEo6PbdbhiOKE8Wz7ecWGVjED0URV3wO/G1cQcQR01m5Vd5
-         xv0A==
-X-Forwarded-Encrypted: i=1; AL+hErEz6Eeb4s/r1fax31tEBhT2mHC45iPzy2loJzwUcSVllSfesFu83dv/6IjWB3loIR4tLwxJllg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8hGWibWRVcoDKCLwkhjP6dO96oLQhu0louOwkXwuRGeygDJQS
-	UMgZwCtpAeFDTMDaUMmLZbCO3eFkA7a8zZfWeFWt7sRh+eOsF7EDF8xE6yBKYwGluaSF634uugy
-	s9IRdxN1Jw8Im6OxYQ7piqehYs2OuLvWW+CrRHN+KtF+3SJ7nOBXzXe+DxvdT0UOn1UBXBq17Bt
-	43VuQBfu4CeSYitVFUHAzJn3p2Vrq5S5asRcO1X/rrqMlXbpw3GQR76Aq0WySkqApVj/BykddoZ
-	nc9GZtRchc=
-X-Gm-Gg: AZFdTZc3vYifdmqVj8W+O9YeNE6qJn+cffpVnWEu+agHXuw652gDQtiqlJChYA2tIZz
-	iN/OSZoZ/kEOBJXYQIKumSW/teAEYSO5lLV7vT7qRc6sfD23/RSZ/q4WowZlYuezRkUV/uoKxIb
-	qXK5MLB69ScMTPNExnxIfKDf9wg+LBhVKKjhNqTKr1dP0i6DDrEbmOYb3riR5ybRhtec/z3/E2w
-	YzMCBP19mpO5+7WCMiK6OxiRsfCWrruUesq22DOQ+TFqplsVz4hVQxHwTBbXdQfG8gd4mKdViwW
-	gR0W417u6qoB9v45BvcM0qj1eCl4TFSYfucBmnAzCLaBY/duQ1V1Ft0NDH+hcbLoUIy9pOQfn6G
-	oOJgHGPOfvHUWTUcJRDzrAZag6xJgvjrcezZLMg2Ku7pvICXiZS9k/g+zqDo+l1RaIGccIZMqgA
-	mJBqwEP8lfCjX9+dKyEt5at6Z5OEp2+IU9noxkVg==
-X-Received: by 2002:a05:7022:ea46:20b0:1b5:23c0:4f15 with SMTP id a92af1059eb24-1b556918196mr32155033c88.39.1796063571416;
-        Mon, 30 Nov 2026 10:32:51 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-386c7c627b0sm3510952eec.23.2026.11.30.10.32.50
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 30 Nov 2026 10:32:51 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c40aa03ded8so105772366b.2
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tbkd8WqR;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=oDM1i+c7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796063573;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fRzLt2NOucwQu7VLQwgCYuCBqDO8UW202aoLD5/0unE=;
+	b=Tbkd8WqRVpxkE7GDAr1V3BiPYbXuEDa6B9GIp6QmDnjdVlsBHXzVN20mlCKWz+gMAs8ZZf
+	OEuwYe+usRaE2oFFojc4C8+XqvO6Sx2g6OTMopG+6Ni/dfoA7dVGD2XRXljFizfYY7uplG
+	+sclv/kIztBUTtJMuai7dXDiOoWc0/U=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-311-l16sCzgzOdS1IMN3ssefGA-1; Mon, 30 Nov 2026 18:32:50 +0000
+X-MC-Unique: l16sCzgzOdS1IMN3ssefGA-1
+X-Mimecast-MFC-AGG-ID: l16sCzgzOdS1IMN3ssefGA_1796063570
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb680f0ac4so76889415e9.0
         for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 10:32:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796063569; x=1796668369; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1796063569; x=1796668369; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YMKmAusE8rfLX+UP4OM4WaGNDgaHAE+qQi/hQjF0M8c=;
-        b=bP7eQbQ62zGGNLJGE+lRwdneoLwFx/1v0zxGb4JvGNWVoO88oCYWySAJ9wG4gkpPFP
-         msfBQnYu1gPktIrn8LNEUCJyLHDUa1QZ6Szbj1mvezkF7yBfckxDslKV8FiGw/E0pCN7
-         Kml41cGk9abB1PsFuMxjT2BaxXsXFhjkQ7Xaw=
-X-Forwarded-Encrypted: i=1; AL+hErH/OGyS6S+qDSOGn0yvdAxfmjHJQhJamCqewOHiRQzRqEuKVOjHz1w5OA7+Bb+mVgM8HNFlFis=@vger.kernel.org
-X-Received: by 2002:a17:907:d20:b0:c50:4983:5d8c with SMTP id a640c23a62f3a-c513ab42460mr2752378366b.34.1796063569378;
+        bh=fRzLt2NOucwQu7VLQwgCYuCBqDO8UW202aoLD5/0unE=;
+        b=oDM1i+c7J3fsLaJB8c4e6eO2ZoaFgGKS0btuerP2yihInGLrTnJwxxCKfH2lFmYYoX
+         UKQYCaACKXLadPjutVHxEbi+NvT7hK4kYA6b3uOJ1cvnWE89GbYWcFQlNnguaSPbtTQe
+         O4Qj+IxrK+vdRCpPqmgy9YbQUMygir8xxxLr/vNJu/5xYfASkx5bvxFD02frsBvovVtH
+         0KCP9tlGdHoT21ie/eUv1sukDbkVcy2NZslpx/wpjwMDA1wPM+WLA3mhSwDxwdseJe0B
+         zqVxkYgbXirbqW8YkuWahYQsj9XSPdLgsIYD9KMbm3Wl2615/ZpAnIC8iPldbq/ycV6E
+         vQ9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796063569; x=1796668369;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fRzLt2NOucwQu7VLQwgCYuCBqDO8UW202aoLD5/0unE=;
+        b=g3/RbOJ9AVYSdR+D6LOpEua+1gcZqm0hDShUd6XpsYPApvdcJz2LYsArH6mnL0knPP
+         MZ+kPUcEpFzK/tmwg9PE/uTl5zHKh1ca2sAKssglfxTkUkaCrMRFfSeoaB0uJ9IFqcof
+         KvLvPLHGiQyT2Qun5NLzBiTi64HRiTzo5xpTYoFXpZWgnMvR3iHXQKbQCZoApoSGFNR6
+         VtXFhwG91iFyanwIplCFSHEdOsJKfybMbjSSrs118/0zHPJqkEsiNQvMGevTntFqC6Gh
+         9Xi4WM4QZVhOrZKGQMUgysFwsx6RWnJpQ55WVqvlB+l8hBM9pz230msQYl+SxWZptz83
+         nkKg==
+X-Forwarded-Encrypted: i=1; AL+hErHe1Jy3Lo0c+VUqCLenLQ/FXsNwsWBv92D1gHztsGZRoR5hUzT2a5IzmeEGljWzI2UCfNzEbLw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GACT/+JyPkxBk+kA78uISNlxvDQ5hfwcLcYUkMpV95NKXeSj7
+	l5yx5kQ+JBaXbviqvNlv2HPRqPaV8ZWEJtNi9JXCmB4g8OTbjtUU1A6gc5sBgbYvPRM1IdPbHgP
+	pBjMtwQizkf3S124PB/iUcTBQVskq+5vMaM0cHqACeN9F+n58d+zFYtpKOA==
+X-Gm-Gg: AZFdTZci8HMEUj7KcO/GtCL5EFk2ApOAebVMzodTOUamu7JuOD+pun2UU0LUOmql7GU
+	vfO8B8NBzS6IKNYy/JWRqmab4fQNuuVFNI4UYzGqIcN3aq5a4kidwN0NEXOhFSWGiptfU0IULaZ
+	F0YznulWmZsVBp3yu6TkAt2pCSI2XL3EsuOZY1pet138wAvU4Mseqs8nZNjSE2DC8LRzYZ41QvS
+	8u3rHNwpjl7Omcpm7h/5oIKlrzAOEGKnfTuj8bxGiiaDsv+zlUJwypdNV5RBLgOKG05elpUa76x
+	TOaJ8el3O+Im1fGvJtBmNUw9++QdaCP8U1/h21Gs2qdr0USN9lxzLcamQ3YZz37thV4NWE5j6je
+	qIP6GR2/t7mEP/R2r7SRD3aMb4tLsDiRgSXWkK5UKSXCM/HxX+e8AfXDjEwKyEoPjfKYa76wGd7
+	AydBeRpoJ4VMkKkuAGOSjpOh4iq4uSq5PKMu4SD4hsrTGc
+X-Received: by 2002:a05:600c:840d:b0:4bb:6814:738c with SMTP id 5b1f17b1804b1-4bb88820cedmr720173705e9.22.1796063569598;
         Mon, 30 Nov 2026 10:32:49 -0800 (PST)
-X-Received: by 2002:a17:907:d20:b0:c50:4983:5d8c with SMTP id
- a640c23a62f3a-c513ab42460mr2752376766b.34.1796063568927; Mon, 30 Nov 2026
- 10:32:48 -0800 (PST)
+X-Received: by 2002:a05:600c:840d:b0:4bb:6814:738c with SMTP id 5b1f17b1804b1-4bb88820cedmr720173145e9.22.1796063569102;
+        Mon, 30 Nov 2026 10:32:49 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm68210150f8f.20.2026.11.30.10.32.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 10:32:48 -0800 (PST)
+Message-ID: <d15641c5-ec1f-4f71-b7d0-16cc367f2d1e@redhat.com>
+Date: Mon, 30 Nov 2026 19:32:47 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,201 +112,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119223854.3050-1-narcisav.kernel@gmail.com>
- <CACKFLinsQ6xLQMN9d_ZC+gy7S1PvXp2X6AXhwsMvqAeNs8BQ6w@mail.gmail.com>
- <awInrBIuavP3Z824@gmail.com> <20261128142952.GH31322@horms.kernel.org>
-In-Reply-To: <20261128142952.GH31322@horms.kernel.org>
-From: Michael Chan <michael.chan@broadcom.com>
-Date: Mon, 30 Nov 2026 10:32:36 -0800
-X-Gm-Features: Aa3M54qLKqBlbkrDRzE7ifhUGdINBh8wWxq7TYl7y60CpRUevHLtsYgeQdsxr5Q
-Message-ID: <CACKFLikcBhsddeFHxAZyr9gx06KfygNgfaa9nCEUwLPuLB8JYQ@mail.gmail.com>
-Subject: Re: [PATCH net] eth: bnxt: split TX buffers that don't fit in a
- single BD
-To: Simon Horman <horms@kernel.org>
-Cc: Narcisa Vasile <narcisav.kernel@gmail.com>, Pavan Chebbi <pavan.chebbi@broadcom.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Coco Li <lixiaoyan@google.com>, Stanislav Fomichev <sdf@fomichev.me>, netdev@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000115a69066182a3b1"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3] net/sched: act_ife: return -EAGAIN after dropping
+ rtnl_lock in load_metaops_and_vet()
+To: YanXin Li <fadouse@pm.me>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>
+Cc: Simon Horman <horms@kernel.org>,
+ Stephen Hemminger <stephen@networkplumber.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261123-b4-02-act-ife-rtnl-uaf-v3-3e43796c4fc1-v3-1-93fa0f782cf4@pm.me>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261123-b4-02-act-ife-rtnl-uaf-v3-3e43796c4fc1-v3-1-93fa0f782cf4@pm.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---000000000000115a69066182a3b1
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On 11/23/26 14:31, YanXin Li wrote:
+> load_metaops_and_vet() unlocks rtnl_lock() to invoke request_module()
+> when an IFE metadata provider module (such as act_meta_mark) is not
+> yet loaded, re-acquires rtnl_lock(), validates the metadata attribute,
+> and returns 0.
+> 
+> Returning 0 after dropping rtnl_lock() breaks the RTNL serialization
+> relied on by filter-replacement paths in classifiers such as cls_basic,
+> cls_flow, cls_fw, cls_route, and cls_u32 (the existing-filter branch
+> in u32_change()), which hold an unrefcounted filter pointer across
+> tcf_exts_validate() -> tcf_ife_init().  In cls_basic, a concurrent
+> RTM_DELTFILTER can delete and RCU-free fold during the unlocked
+> request_module() window, after which basic_change() executes
+> list_replace_rcu(&fold->link, &fnew->link) and queues a second
+> deletion on the freed filter.  Generic KASAN reports:
+> 
+>    BUG: KASAN: slab-use-after-free in basic_change+0xf4c/0x1220
+>    Read of size 8 at addr ffff88800e043c58 by task test_act_ife_rt/101
+>    ...
+>    Allocated by task 101:
+>     basic_change+0x1e0/0x1220
+>    Freed by task 57:
+>     ...
+>    Oops: general protection fault, probably for non-canonical address
+>    KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
+> 
+> Other TC module autoloaders that drop rtnl_lock() during filter
+> updates (tc_action_load_ops(), tcf_em_validate(), and em_text_change())
+> return -EAGAIN so tc_new_tfilter() and tcf_action_add() unwind and
+> replay under a fresh RTNL critical section.  (In cls_u32's new-key
+> path, the error unwind in u32_change() still accesses an unpinned
+> non-root hash table in idr_remove(&ht->handle_idr, handle); that is a
+> separate pre-existing cls_u32 issue also reachable via
+> tc_action_load_ops() and is not fixed here.)
+> 
+> Manipulating TC filters requires CAP_NET_ADMIN in the target network
+> namespace, which is reachable by an unprivileged local user inside a
+> user and network namespace when CONFIG_USER_NS=y, CONFIG_MODULES=y,
+> CONFIG_NET_ACT_IFE is enabled, and an IFE metadata module is not yet
+> loaded.
+> 
+> When load_metaops_and_vet() drops rtnl_lock() and loads the requested
+> metadata module, drop the module reference and return -EAGAIN so the
+> caller unwinds instead of continuing on the success path with stale
+> pointers.  With this change, the same concurrent RTM_NEWTFILTER and
+> RTM_DELTFILTER sequence on cls_basic cleanly loads act_meta_mark,
+> replays without touching the deleted filter, and completes with rc=0
+> and no KASAN or lockdep reports.  A finite two-thread state-space
+> interleaving model of the cls_basic filter-replacement scenario found
+> the old use-after-free and no use-after-free, double-free, or deadlock
+> in its reachable states after the change.
+> 
+> The vulnerable code is present in upstream mainline v7.4-rc3.
+> Runtime verification and fix validation were performed in an x86-64
+> QEMU/KVM guest running mainline after v7.4-rc3 with Generic KASAN,
+> UBSAN, and lockdep.
+> 
+> This issue was discovered through LLM-assisted code audit and manual
+> code inspection of net/sched/act_ife.c.
+> 
+> Fixes: ef6980b6becb ("introduce IFE action")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: YanXin Li <fadouse@pm.me>
+Broken since the beginning. Most distros don't even build IFE, even less
+load it.
+Redirecting to net-next and dropping stable.
 
-On Sat, Nov 28, 2026 at 6:29=E2=80=AFAM Simon Horman <horms@kernel.org> wro=
-te:
->
-> On Sat, Nov 21, 2026 at 03:22:20PM -0800, Narcisa Vasile wrote:
-> > On Fri, Nov 20, 2026 at 11:12:28AM -0800, Michael Chan wrote:
-> > > On Thu, Nov 19, 2026 at 2:39=E2=80=AFPM Narcisa Vasile
-> > > <narcisav.kernel@gmail.com> wrote:
-> > >
-> > > > @@ -546,8 +604,17 @@ static netdev_tx_t bnxt_start_xmit(struct sk_b=
-uff *skb, struct net_device *dev)
-> > > >                 goto tx_kick_pending;
-> > > >         }
-> > > >
-> > > > +       /* Data BDs after the long BD and the extended BD */
-> > > > +       nr_bds =3D bnxt_tx_nr_data_bds(skb);
-> > > > +       if (unlikely(nr_bds > TX_MAX_FRAGS)) {
-> > > > +               /* bnxt_features_check() makes the stack segment th=
-ese */
-> > > > +               netdev_warn_once(dev, "SKB needs too many (%d) TX B=
-Ds, max supported is %d\n",
-> > > > +                                nr_bds, TX_MAX_FRAGS);
-> > > > +               goto tx_free;
-> > > > +       }
-> > >
-> > > Is this check just defensive or can it actually happen?
-> >
-> > It's defensive. It's covered by the check in bnxt_features_check() for
-> > MAX_SKB_FRAGS > 22 and can't trigger for smaller MAX_SKB_FRAGS values.
-> > It's there in case BNXT_TX_MAX_SKB_BDS is ever wrong, so the skb is dro=
-pped
-> > instead of the NIC getting a wrong BD count.
-> > Would you prefer I drop it in v2?
-> >
-> > > > @@ -90,6 +91,20 @@ struct tx_bd {
-> > > >
-> > > >  #define TX_MAX_FRAGS           (TX_MAX_BD_CNT - 2)
-> > > >
-> > > > +/* Largest length that fits in TX_BD_LEN. */
-> > > > +#define BNXT_TX_MAX_BD_LEN     0xffff
-> > > > +
-> > > > +/* BD length for split buffers, a multiple of 4K so that 64K frags=
- don't
-> > > > + * end with a 1-byte BD.
-> > > > + */
-> > > > +#define BNXT_TX_SPLIT_BD_LEN   (BNXT_TX_MAX_BD_LEN & ~(SZ_4K - 1))
-> > > > +
-> > >
-> > > 1-byte BD should be fine.  Do you see better performance splitting it
-> > > at 60K + 4K?
-> >
-> > Only marginally. With PCIe being the bottleneck, the 0xF000 split showe=
-d slightly
-> > higher throughput than 0xFFFF:
-> >                    TX payload Gbps          throughput
-> >                  0xF000      0xFFFF         difference
-> >   1 flow         28.417      28.412         0.02% (noise)
-> >   8 flows        28.444      28.431         +0.046% 0xF000
-> >
-> > I used tcp_mmap with MSG_ZEROCOPY from a 2 MB hugepage and set the
-> > MSS with tcp_mmap's -M option to keep every split buffer 4K-aligned.
->
-> Hi Michael,
->
-> Maybe things have moved on for some reason that isn't obvious to me.
-> But I am wondering if you could offer some further guidance on the
-> direction you'd like this patch to take?
->
-
-Sorry I was on PTO last week.  The patch generally looks good.  I
-slightly prefer removing the defensive check if it can never happen.
-Thanks.
-
---000000000000115a69066182a3b1
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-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
-DPVtLUtep/P3evQuAtTQRaKedjamBcUpJ7qUhBuv/Z07LlLIlB/vfNSPWe1V+njTezc8m3VfvNEC
-qEpXasPSfDgfcuUhcPR+7++oUDaTt9iqGFOjwiURxx08pL6ogSuiT41O4Xu7msabnUE6RY0O0xR5
-5UGwbpC1QSmnBq7TAy8oQg/nNw4vowEh3S2lmjdHCOdR270Ygd7jet8WQKa5ia4ZK4QdkS8+5uLt
-rMMRyM3QurndiZZJBipjPvEWJR/+jod8867f3n0CAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
-oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
-Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
-BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
-IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
-FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
-hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
-BB0wG4EZbWljaGFlbC5jaGFuQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
-HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUJbO/Fi7RhZHYmATVQf6NlAH2
-qUcwDQYJKoZIhvcNAQELBQADggIBABcLQEF8mPE9o6GHJd52vmHFsKsf8vRmdMEouFxrW+GhXXzg
-2/AqqhXeeFZki82D6/5VAPkeVcgDeGZ43Bv89GHnjh/Vv0iCUGHgClZezpWdKCAXkn698xoh1+Wx
-K/c/SHMqGWfBSVm1ygKAWkmzJLF/rd4vUE0pjvZVBpNSVkjXgc80dTZcs7OvoFnt14UgvjuYe+Ia
-H/ux6819kbi0Tmmj5LwSZW8GXw3zcPmAyEYc0ZDCZk9QckL5yPzMlTAsy0Q+NMVpJ8onLj/mHgTk
-Ev8zt1OUE8MlXZj2+wgVY+az2T8rGmqRU2iOzRlJnc86qVwuwjL9AA9v4R13Yt8zYyA7jL0NiBNP
-WaOSajKBB5Z/4ZVtcvOMILD1+G+CVZX7GUWERT9NRXw/SyIEMU59lFbuvy4zxe3+RbOleCgp3pze
-q8HE2p9rkOJT3MkCNLxe+ij4RytIvPQXACsZeLdfTDUnjeXCDDJ9KugVhuqMelAZc4NissPz8FOn
-2NK++r5/QamlFqYRhsFxSBIvhkh2Q/hD3/zy4j17Yf/FUje5uyg03FblSBOk2WYpRpXEuCpyn5pb
-bYVIzfhQJgwGfO+L8BAeZIFjO1QL3s/zzn+RBlTl4wdDzh8L9eS+QEDhMcSsqb4fFRDbsoVuRjpx
-R5MunSUzk4GcmmM19m7oHhPGeKwIMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
-ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
-MjAyMwIMZh03KTi4m/vsqWZxMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCBCU09m
-1COMKkfy9ycumWQqVWkkkmtBXTnTtv8iEn44+TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
-CSqGSIb3DQEJBTEPFw0yNjExMzAxODMyNDlaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
-MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
-SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQBrMrdjq9vI6h84KHmcwbDh+aXSOa8YUWE3E9wFOThL
-lHBMGRoZA1ydVzBI1TgK0asjzYUdFB5wmEWaiPK2Ajpq6RtNspmgIyaOY6z4gqJ1MwxehP7DD/zh
-Obnu4egWhVg2uKvPFx+dQC/4Kb/QCmt/m8uL6heYpYnvMHUIc+q2PJfG/OtL8mfHYqh/JHGnHM1b
-Dp+YAD/YdrVjTmuTXMTmQ7NeYMuErR51heXTjN5js0rO+TYNa8qDOtPe+E4lrXN1WC3hcHOSaLeB
-rnXNjVM7Fik0n4FB/Ao6uNUhmW/w5cEbQ9DCXV5sQPjo/Hp6dgsZC/lyFYyvLfyG3aJXnWXA
---000000000000115a69066182a3b1--
+/P
