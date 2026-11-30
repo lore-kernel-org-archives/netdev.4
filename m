@@ -1,94 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061430;
-	b=ZuMnRBtrHgdwr8R4HGDbE9dXk/t19Ku0AoJfo595BN2uh5Tb1EcRlolexuoYX0VOIGtf
-	 64IC4wsDUzakFiLLzBsXm/8ciVfbUQ4x9k0QopcGLDekBPxfyOtK2ZJbk7SJyE3+gjcJy
-	 kP445BCcEBLTpGw2wWM6fpIodpL2XPFfKbiv1U7jtty9DYxmWio/TB0RlyXjG/MFSJFZB
-	 Koj765WEyT/cBv3dwTx6IjaF+QFDnbIGT23gJ9p8fGm0A61/q6dp6BMP6x48jseHsG4xU
-	 AiIZ+snY4S4Ix71D4yjHSHLd7JCwJR/9MwBQzvYoLNIWLfmW+r1syx1ghbih1dC8KwQ==
+	t=1796061517;
+	b=SbiONSqo/ScwqxTqNLN80HLu1ar65lo+oUwVCFysoHJbAQiQBcmMJDutUrtyJBW3TOLf
+	 E1PEeYH3PsGB1I55Nn8pgDQJzBgGnnULgfNlNe+k1Il7SAo5Jw6aL2IHOdWksULtbboRz
+	 nsTQh4IcjZTiqUGEdE4kFrJN0t1xH6oaDk9wjR18wIIfORqDDKUQvfoN7fJKBekERffzu
+	 /D8TDSS1NGk1Gy5pvvCEhX9o5tMMae64rvbVacOGuO1vKtoILVGqPlkzU6gImjpwA93df
+	 aycKsOVhFsV9BAzVEvy5qFexTetPoGxvoU+BzhjBHmwWxEWejKTvKkHj4WUREUoUBAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061430;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061517;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZnK+eJwN15E64qSfJoKkIx0eXosHEJGz8eCq8YV2ris=;
-	b=qVVx7MhvK5Twwhc18ywV18f4VY7cvdDjoJBBeJfqi0hpgFnqGOWaKgvkhkmqDp9A9aZq
-	 pRO7uhjz0zBrFeeYiiEMXWzVvoMpJaeN0o7bDmxbi5u7y3WzESl8vgmXjBLQ3eTMq95Uh
-	 2BjuiIknhJt3V58Zu1hYgPVSPKbcKjLRck4v271qEDNDq+Oci9nNV0mXMLmJVomyyQ35o
-	 SvUzpAQLU1vyr/La/q8Xxg4CnAadn8AivOdL9z+FxQ5pxrmP5ON26q+wJEYK46/X90kfe
-	 fPeVqYJXLr7oAgt9Y9FEI3k0A9htlK+HzPqm9CKhL9lLf+n0zu/yshY85icK2yxjfHQ==
+	bh=g8NcpJTArSTwEjyxUPxXYJuiEa0kerPmIg+75/A1aYI=;
+	b=XoFrOB+xmjaDsUAd9I3C8X15+gIAmmRFxF1EJC1PRGS6yt7FoHchT8E2TL+CVBxng74h
+	 kcYpg+dhA8KR8qVvHfo8Lfz5sikQ6Enh2CXSl6c8XsJUWxoGxSSlJfVRXxsrC9MxA0QKU
+	 cNdWb3YKf+Dsl0hKbWtxHw8FY3z3yNyH8HR3T1WGulct3u47NdctQjXPgC7fVW+ibmcNv
+	 ZFlnJQwULvHbEyveZ+haMrSamU1mzz1KCC6D+TKezrv7XdjniJaegghs1NgleLsiO97eK
+	 dwIEcF7x2RJ1+zXJu2qjqqJmV0gGhmNcsBz7mjgrL7rqWnaNJo3YokbmcW31B175mXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=networkplumber.org;
-	spf=pass smtp.mailfrom=networkplumber.org;
-	dkim=pass header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sFzQtiyS;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Sr9rff+6;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Qc2nHCrQ;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D6D606A332
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:57:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61D6D606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=networkplumber.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=networkplumber.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19119606A33A
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:58:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19119606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=networkplumber-org.20260707.gappssmtp.com header.i=@networkplumber-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sFzQtiyS
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f04e3bf46dso80754015ad.2
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:57:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Sr9rff+6;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Qc2nHCrQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796061515;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=g8NcpJTArSTwEjyxUPxXYJuiEa0kerPmIg+75/A1aYI=;
+	b=Sr9rff+6Zoq56uozxLAP0+rP9O0LrY5+/Fhi4Ji2z4mtNZODOE0Jf0QNzngTZlO9A92NjK
+	j+LKPJAFetxJEEdPmv4igK2A5/ot2IIQNxhE6akarFeQzvpeG8VQJ9i8bQ+kfrHq/QbZr1
+	qjxmf/V6llJJhlOQYaD2tujZNQDRIpw=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-56-JtilGHLjNMybzl8BFJgFgQ-1; Mon, 30 Nov 2026 17:58:32 +0000
+X-MC-Unique: JtilGHLjNMybzl8BFJgFgQ-1
+X-Mimecast-MFC-AGG-ID: JtilGHLjNMybzl8BFJgFgQ_1796061510
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb69d84053so83751425e9.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 09:58:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=networkplumber-org.20260707.gappssmtp.com; s=20260707; t=1796061430; x=1796666230; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZnK+eJwN15E64qSfJoKkIx0eXosHEJGz8eCq8YV2ris=;
-        b=sFzQtiySRqi+wRAm6M3aZ0HpecYxjjAylqehe62C4ZBpw9z8zV/JnyRmHJ+K7Hb7Uw
-         nxUQkrXABFqkOpHzf848Cy+QkSVswuuIcUnZB7DpkZmaBPZJ1DiDtn6LNxhdvBbtB/QM
-         Gm6QDQ6lUFCUu3uMtNbiE3Olf4up/ff6L4/udF7HueAUxIbJPS+5QTdtJUww8pKXrE8r
-         LO/nYp8FCZ3sT4vQy1Nc1CqWhhmqDu5jPNSNFS7usb2jtCsCSC7nWbOktB4kQHVFxo6L
-         0tTLxm9p8eEfyef0/SjN5dECTVdIMAmkYJEd3mPtB8Up8x9V6d1V3OxRSqFtuN9m16rL
-         YTGg==
+        d=redhat.com; s=google; t=1796061510; x=1796666310; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g8NcpJTArSTwEjyxUPxXYJuiEa0kerPmIg+75/A1aYI=;
+        b=Qc2nHCrQstzY5oF5iulgu3R3JBgE1cAjCn5DVq73VdTWVulKkqQHdVq9h8RFuAOjtG
+         mKlN+HH06+qGEG5o/IhEzUi+/WnyGxVYBaQtEkJYEmB/3yYi9m8Nt0tpfdOhQ2jb1cwn
+         ujS/g4m2TBAobLPCj9Wy221sgoePwzb4KlH5kR0agpaJ8ZYIs7oEMxKPliR13ainxsJ5
+         sWWqzK8dVLHExQyLfb60AXQbjl3W2/qZ6zy6LVJEtgZxx2fAwGRBBfGYCe+wC9RznBqN
+         TkSyraXGf5s1r+4PfFrwv+9bXYLi8YYZ2wADFEgNY5urg+jyV1i9Pnn/2MLXMw6Ad+Sk
+         lPAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061430; x=1796666230;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZnK+eJwN15E64qSfJoKkIx0eXosHEJGz8eCq8YV2ris=;
-        b=CREpmZrnizWOhEoRfITjMf+hV76JVfNx8wpz64QAMVd/uxCxn+HFheuZBF9FBfh3ZG
-         SYXemtORQQ6PHDWdIHVJ53EMGCcys9gPhLJxcXxXQ3IrV5dhCO2lsmGR61A00fpg71hK
-         I6oFUBxWvM0cSM3cuwTZvAi0F5Fo5/1VrP3iG2mqQ9RwcWHyrpCZ1U2f0/OCslfGOXsZ
-         omKZLPKNf9dP3AIjoGWRTUl7pNU6gaUJACU54SvtP3iHtE/dDGGSEtqK0bGhWxFsV7+d
-         t0Dy+Wwxxqrgrvyl00bPscCpoETfb6nylDH0uPcKB30mde6VhXAnXB8OagFZi107PsSb
-         lzBw==
-X-Gm-Message-State: APuU4Z83DBuTgnzF/llxIHxBwQ4ai9nsXwSk/TwAlxOUqi9UgTuC+s5N
-	f7r3gX14mVR3KIccj3pekrDlo5JoXt7mZUJsemZmJk+puFjY2v9iM9NbQYg0+sQ8mqNLnx+2D5o
-	i4pZy
-X-Gm-Gg: AZFdTZcZRYbi8W6QxWaP7r/dXWc4NhQNZ7FIlpTOkz7lZIT0kg3v6U28wZctYXTCf3V
-	0NO80ZzklMm5ZHemMLS7QSXXXKBYVTuiSKac/wOBkb9NUuWZ1GxeIviXFQMNifdntFvA6L4eyph
-	H3bTcu9Z6HZ35SfmgF/4BJkiFPzXwjhHtTpM/Tq/JPM0FHUtDZtA9RyXa/nvs324aRtMpzt7D9L
-	1pO83A1//qf4aPc3cOlS08Ka5wz44STxu30AroDWXOytqAXPPtpdB6P0khFpT30q/wG57p9Q2Hv
-	ann9JrxNM8EG52ALHzIY+5ICTllMPRLF0820fKCh1yJF6ehY9IrPJUsr2C2sA33INAJFqxeCBXy
-	NFVShs63Z/XUcPjIcoukiTj3IjorJMxV12X6gbHjIYI/jeuQzczEEZ5W/VudDZVhObU1s8jmP39
-	v9vtOP4Z3dhR7GDZMN2yA8Bh+QXHqqeLjaf215++ETZZ8kUjI3eFt7M4ke1aJsF5J49jjUdITKd
-	+3dvrmxUwSVF0UJV3EWexI/XB+6alawSnMV/K1DBM/hDWAvhZCywHOL6VycNHTombX8irHU2zEA
-	2plbmp0iM5q95uXUzksjLrGOTpsY9xU97MsO3Sj5e5bfMJG291UD+uHnacXvJ0ixw2oe
-X-Received: by 2002:a17:902:ce85:b0:2f0:3e44:4761 with SMTP id d9443c01a7336-2f03f25e801mr366894185ad.54.1796061429665;
-        Mon, 30 Nov 2026 09:57:09 -0800 (PST)
-Received: from phoenix.lan (204-195-112-43.wavecable.com. [204.195.112.43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0f5a31dcasm72384895ad.66.2026.11.30.09.57.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:57:09 -0800 (PST)
-From: Stephen Hemminger <stephen@networkplumber.org>
-To: netdev@vger.kernel.org
-Cc: dsahern@kernel.org,
-	jhs@mojatatu.com,
-	Stephen Hemminger <stephen@networkplumber.org>
-Subject: [PATCH iproute2-next v2 3/3] configure: use pkg-config instead of hand-rolled probes
-Date: Mon, 30 Nov 2026 09:57:05 -0800
-Message-ID: <20261130175706.336492-3-stephen@networkplumber.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130175706.336492-1-stephen@networkplumber.org>
-References: <20261130175706.336492-1-stephen@networkplumber.org>
+        d=1e100.net; s=20260707; t=1796061510; x=1796666310;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g8NcpJTArSTwEjyxUPxXYJuiEa0kerPmIg+75/A1aYI=;
+        b=GUvh4nOo6LRHsfxf4XMtJhtb3SOiriH7iX/yp2+tVFgOX/iBbytu9IJ8Ku8E3VCYYD
+         8V4zLax+l+Mj11O1GqZQTPFUffb9N0pL6KlF3N1cFCCjc7WPhzRNEpaWCKA078keWcrZ
+         rfO7mXX7XqjVsvRQGsAyN0FPQCIvn+6YKLcaAmQlzmOI9DNyL9n/yfcr+TlmWFxp5zPh
+         vGOFSGMWcH6tEN2QR3H3Tv/+WZLa1ijLjIt67FVZvS6j3a9nViEXTn8DQ4Iacx9jAnJn
+         er7WTTWDuG1r7QhZHVycOSMTtO7CeZc9nlcovt4c8NduFoFjoMhvL9YC7xyA7ugFz+iM
+         YvQA==
+X-Forwarded-Encrypted: i=1; AL+hErFO4hH8NLOXcTmJ9r1kfG8UkF0V8fHbYd4cg2iHeu72yb63YpC4cZN1eB3Ks4bLhvb9fn5WLnQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8P/Imtqng0rYRyriVjqpryCSVMlHS9jlDACXd6tZf3xiv9jJiw
+	xbi7dGVK5ApPnREwdXZMH2dFEB6e7ftH5GB8hSngURTFqbaC/ex+azi4hCpOkgPFMq4iHghDSQX
+	Av0ze1URo2weZvpCKRiKfOxqWsJhGyvE8T+iEkJ82VIv7NCF0+yOK7RN9UQ==
+X-Gm-Gg: AZFdTZfKPICspFurzo/7G8w6fjyLv7nfwN/RVCiRhagSvhLM2X9/itCoYoeX5Pa3hDp
+	Blkls1QzU8cFpWCZLe3YuSk13yrEHrVuA4l11gudWnFwHI3/eDr7Ud3/9Rxo/ZmzdiS1yrvWWNh
+	rlKRjTnVDEYuT3mqNFl50+mkqvwzg2WH+R7cThi6dtovJkxSD2y0BRR8tskjLebAhtHaeDxEVF6
+	Npn5yoQS783P0oOkyuq56Vynn7jUuFoNFKKv/zY4DTPqyctQVUghUEBBBvlnKe6HiR4rV8H7dCj
+	ZVxWaIbzZ1BUaibSkv1qj6e/HPQwB6OIvs22m6fnotfWQpSj/cyBU//G6zhTc39z07JQj0KqtEj
+	tFzooGrQLWFoldq/8B1xLjxhhHf/974mfuE9lfjLksZ/Oa+y/tuUkq529O0Cga7oqJSiD2hcBDo
+	HHieTdoWg4CrA413IB2Rp3gqWRmdCjHyYpAAEddzi/fkP1
+X-Received: by 2002:a05:600c:4753:b0:4a1:cfa7:e968 with SMTP id 5b1f17b1804b1-4bb8880c73emr710029005e9.21.1796061509913;
+        Mon, 30 Nov 2026 09:58:29 -0800 (PST)
+X-Received: by 2002:a05:600c:4753:b0:4a1:cfa7:e968 with SMTP id 5b1f17b1804b1-4bb8880c73emr710028615e9.21.1796061509545;
+        Mon, 30 Nov 2026 09:58:29 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442995sm1001954615e9.2.2026.11.30.09.58.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 09:58:29 -0800 (PST)
+Message-ID: <4bcd6f8d-a48f-4db9-9a19-93e76ea27406@redhat.com>
+Date: Mon, 30 Nov 2026 18:58:26 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,300 +112,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v6 0/4] net: dsa: Fix various issues in rzn1-a5psw
+ driver
+To: Prabhakar <prabhakar.csengg@gmail.com>,
+ =?UTF-8?B?Q2zDqW1lbnQgTMOpZ2Vy?= <clement.leger@linux.dev>,
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+ Ralph Siemsen <ralph.siemsen@linaro.org>, linux-renesas-soc@vger.kernel.org,
+ netdev@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>,
+ Biju Das <biju.das.jz@bp.renesas.com>,
+ Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+References: <20261123130852.3420491-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261123130852.3420491-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-libselinux, libtirpc, libmnl and libcap each had their own copy of the
-same pkg-config block, and the copies had drifted: two wrote LDLIBS
-before CFLAGS, two after. Add check_pkg() and use it for all four.
+On 11/23/26 14:08, Prabhakar wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> 
+> Hi all,
+> 
+> This series fixes several issues in the RZ/N1 Advanced 5-port Switch
+> driver, including the LK_LEARNCOUNT write mode encoding, VLANTransmitted
+> counter offset, MDIO clock divider calculation, and ensures the driver
+> data is set in the probe function.
+> 
+> Note these fixes were part of series [0] as suggested by the reviewers
+> sending this series to net instead of net-next and has been marked as v6.
+> 
+> [0] https://lore.kernel.org/all/20261120002549.1908299-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+IMO no patch in this series is net worthy, even less stable worthy:
+minor issues, broken from the first revision. We are deep in the
+release cycle only most critical stuff lands in 'net'.
 
-The libbpf version test compiled a program that only existed to fail on
-LIBBPF_MAJOR_VERSION < 1. pkg-config --atleast-version=1.0 answers that
-without running the compiler.
+Applying to net-next with stable tag stripped.
 
-check_xtables() wrote TC_CONFIG_NO_XT so the caller could grep config.mk
-to decide whether to run check_xt(). The symbol never changed anything:
-tc/Makefile tested it as the outer guard around an inner TC_CONFIG_XT
-test, and without the .pc file the compile test cannot set TC_CONFIG_XT
-anyway. Fold the existence test into check_xt(), which now also prints
-yes/no like the other probes.
-
-The setns, name_to_handle_at and strlcpy probes stay as compile tests
-since libc has no .pc file, check_ipset() reads kernel headers, and
-mnl_attr_get_uint() is in no released libmnl so there is no version to
-compare against.
-
-Signed-off-by: Stephen Hemminger <stephen@networkplumber.org>
----
- configure   | 146 ++++++++++++++++++----------------------------------
- tc/Makefile |  10 ++--
- 2 files changed, 53 insertions(+), 103 deletions(-)
-
-diff --git a/configure b/configure
-index ef155ab3..bb965538 100755
---- a/configure
-+++ b/configure
-@@ -26,16 +26,15 @@ check_toolchain()
-     echo "YACC:=${YACC}" >>$CONFIG
- }
- 
--check_xtables()
--{
--	if ! ${PKG_CONFIG} xtables --exists; then
--		echo "TC_CONFIG_NO_XT:=y" >>$CONFIG
--	fi
--}
--
- check_xt()
- {
--    #check that the xtables library is usable
-+    # The xtables .pc file can be present while the headers are not
-+    # usable, so compile against it rather than trusting --exists.
-+    if ! ${PKG_CONFIG} xtables --exists; then
-+	echo "no"
-+	return
-+    fi
-+
-     cat >$TMPDIR/ipttest.c <<EOF
- #include <xtables.h>
- #include <linux/netfilter.h>
-@@ -58,7 +57,9 @@ EOF
-     if $CC -I$INCLUDE -o $TMPDIR/ipttest $TMPDIR/ipttest.c \
- 	$(${PKG_CONFIG} xtables --cflags --libs) -ldl >/dev/null 2>&1; then
- 	echo "TC_CONFIG_XT:=y" >>$CONFIG
--	echo "using xtables"
-+	echo "yes"
-+    else
-+	echo "no"
-     fi
-     rm -f $TMPDIR/ipttest.c $TMPDIR/ipttest
- }
-@@ -72,6 +73,26 @@ check_lib_dir()
- 	echo "LIBDIR:=$LIBDIR" >> $CONFIG
- }
- 
-+# check_pkg <pkg-config module> <make variable> <cpp define>
-+#
-+# Most optional libraries follow the same shape: if pkg-config knows the
-+# module, export a HAVE_ make variable for the Makefiles, add -DHAVE_ for
-+# the sources, and append the module's cflags and libs.
-+check_pkg()
-+{
-+	local mod="$1" var="$2" def="$3"
-+
-+	if ! ${PKG_CONFIG} "$mod" --exists; then
-+		echo "no"
-+		return 1
-+	fi
-+
-+	echo "yes"
-+	echo "$var:=y" >>$CONFIG
-+	echo "CFLAGS += -D$def" "$(${PKG_CONFIG} "$mod" --cflags)" >>$CONFIG
-+	echo 'LDLIBS +=' "$(${PKG_CONFIG} "$mod" --libs)" >>$CONFIG
-+}
-+
- check_setns()
- {
-     cat >$TMPDIR/setnstest.c <<EOF
-@@ -144,36 +165,15 @@ EOF
- 
- check_elf()
- {
--    if ${PKG_CONFIG} libelf --exists; then
--	echo "yes"
--
--	echo 'CFLAGS += ' "$(${PKG_CONFIG} libelf --cflags)" >> $CONFIG
--	echo 'LDLIBS += ' "$(${PKG_CONFIG} libelf --libs)" >>$CONFIG
--    else
-+    if ! ${PKG_CONFIG} libelf --exists; then
- 	echo "no"
- 	echo "	libelf is required, install libelf-dev or elfutils-libelf-devel"
- 	exit 1
-     fi
--}
- 
--have_libbpf_basic()
--{
--    cat >$TMPDIR/libbpf_test.c <<EOF
--#include <bpf/libbpf.h>
--#if LIBBPF_MAJOR_VERSION < 1
--#error libbpf 1.0 or later is required
--#endif
--int main(int argc, char **argv) {
--    bpf_object__open_file(NULL, NULL);
--    return 0;
--}
--EOF
--
--    $CC -o $TMPDIR/libbpf_test $TMPDIR/libbpf_test.c $LIBBPF_CFLAGS $LIBBPF_LDLIBS >/dev/null 2>&1
--    local ret=$?
--
--    rm -f $TMPDIR/libbpf_test.c $TMPDIR/libbpf_test
--    return $ret
-+    echo "yes"
-+    echo 'CFLAGS += ' "$(${PKG_CONFIG} libelf --cflags)" >> $CONFIG
-+    echo 'LDLIBS += ' "$(${PKG_CONFIG} libelf --libs)" >>$CONFIG
- }
- 
- check_libbpf()
-@@ -185,51 +185,22 @@ check_libbpf()
-         exit 1
-     fi
- 
--    LIBBPF_CFLAGS=$(${PKG_CONFIG} libbpf --cflags)
--    LIBBPF_LDLIBS=$(${PKG_CONFIG} libbpf --libs)
-     LIBBPF_VERSION=$(${PKG_CONFIG} libbpf --modversion)
- 
--    if ! have_libbpf_basic; then
-+    if ! ${PKG_CONFIG} libbpf --atleast-version=1.0; then
-         echo "no"
-         echo "	libbpf version $LIBBPF_VERSION is too low, please update it to at least 1.0"
-         exit 1
-     fi
- 
--    echo 'CFLAGS += ' $LIBBPF_CFLAGS >> $CONFIG
-+    echo 'CFLAGS += ' "$(${PKG_CONFIG} libbpf --cflags)" >> $CONFIG
-     echo "CFLAGS += -DLIBBPF_VERSION=\\\"$LIBBPF_VERSION\\\"" >> $CONFIG
--    echo 'LDLIBS += ' $LIBBPF_LDLIBS >> $CONFIG
-+    echo 'LDLIBS += ' "$(${PKG_CONFIG} libbpf --libs)" >> $CONFIG
- 
-     echo "yes"
-     echo "	libbpf version $LIBBPF_VERSION"
- }
- 
--check_selinux()
--# SELinux is a compile time option in the ss utility
--{
--	if ${PKG_CONFIG} libselinux --exists; then
--		echo "HAVE_SELINUX:=y" >>$CONFIG
--		echo "yes"
--
--		echo 'LDLIBS +=' "$(${PKG_CONFIG} --libs libselinux)" >>$CONFIG
--		echo 'CFLAGS += -DHAVE_SELINUX' "$(${PKG_CONFIG} --cflags libselinux)" >>$CONFIG
--	else
--		echo "no"
--	fi
--}
--
--check_tirpc()
--{
--	if ${PKG_CONFIG} libtirpc --exists; then
--		echo "HAVE_RPC:=y" >>$CONFIG
--		echo "yes"
--
--		echo 'LDLIBS +=' "$(${PKG_CONFIG} --libs libtirpc)" >>$CONFIG
--		echo 'CFLAGS += -DHAVE_RPC' "$(${PKG_CONFIG} --cflags libtirpc)" >>$CONFIG
--	else
--		echo "no"
--	fi
--}
--
- have_mnl_attr_get_uint()
- {
-     cat >$TMPDIR/mnl_attr_get_uint_test.c <<EOF
-@@ -250,18 +221,12 @@ EOF
- 
- check_mnl()
- {
--	if ${PKG_CONFIG} libmnl --exists; then
--		echo "HAVE_MNL:=y" >>$CONFIG
--		echo "yes"
--
--		echo 'CFLAGS += -DHAVE_LIBMNL' "$(${PKG_CONFIG} libmnl --cflags)" >>$CONFIG
--		echo 'LDLIBS +=' "$(${PKG_CONFIG} libmnl --libs)" >> $CONFIG
-+	check_pkg libmnl HAVE_MNL HAVE_LIBMNL || return
- 
--		if have_mnl_attr_get_uint; then
--			echo "CFLAGS += -DHAVE_MNL_ATTR_GET_UINT" >>$CONFIG
--		fi
--	else
--		echo "no"
-+	# mnl_attr_get_uint() is not in any released libmnl, so there is no
-+	# version to test for; lib/mnl_utils.c carries a fallback.
-+	if have_mnl_attr_get_uint; then
-+		echo "CFLAGS += -DHAVE_MNL_ATTR_GET_UINT" >>$CONFIG
- 	fi
- }
- 
-@@ -291,19 +256,6 @@ EOF
-     rm -f $TMPDIR/strtest.c $TMPDIR/strtest
- }
- 
--check_cap()
--{
--	if ${PKG_CONFIG} libcap --exists; then
--		echo "HAVE_CAP:=y" >>$CONFIG
--		echo "yes"
--
--		echo 'CFLAGS += -DHAVE_LIBCAP' "$(${PKG_CONFIG} libcap --cflags)" >>$CONFIG
--		echo 'LDLIBS +=' "$(${PKG_CONFIG} libcap --libs)" >> $CONFIG
--	else
--		echo "no"
--	fi
--}
--
- check_color()
- {
- 	case "$COLOR" in
-@@ -424,11 +376,10 @@ check_toolchain
- 
- echo "TC schedulers"
- 
--check_xtables
--if ! grep -q TC_CONFIG_NO_XT $CONFIG; then
--	echo -n " IPT	"
--	check_xt
-+echo -n " IPT	"
-+check_xt
- 
-+if grep -q TC_CONFIG_XT $CONFIG; then
- 	echo -n " IPSET  "
- 	check_ipset
- fi
-@@ -442,11 +393,12 @@ check_setns
- echo -n "libc has name_to_handle_at: "
- check_name_to_handle_at
- 
-+# SELinux is a compile time option in the ss utility
- echo -n "SELinux support: "
--check_selinux
-+check_pkg libselinux HAVE_SELINUX HAVE_SELINUX
- 
- echo -n "libtirpc support: "
--check_tirpc
-+check_pkg libtirpc HAVE_RPC HAVE_RPC
- 
- echo -n "libbpf support: "
- check_libbpf
-@@ -461,7 +413,7 @@ echo -n "need for strlcpy: "
- check_strlcpy
- 
- echo -n "libcap support: "
--check_cap
-+check_pkg libcap HAVE_CAP HAVE_LIBCAP
- 
- echo -n "color output: "
- check_color
-diff --git a/tc/Makefile b/tc/Makefile
-index 0e48ba38..062a5102 100644
---- a/tc/Makefile
-+++ b/tc/Makefile
-@@ -81,12 +81,10 @@ TCMODULES += q_ets.o
- 
- TCSO :=
- 
--ifneq ($(TC_CONFIG_NO_XT),y)
--  ifeq ($(TC_CONFIG_XT),y)
--    TCMODULES += em_ipt.o
--    ifeq ($(TC_CONFIG_IPSET),y)
--      TCMODULES += em_ipset.o
--    endif
-+ifeq ($(TC_CONFIG_XT),y)
-+  TCMODULES += em_ipt.o
-+  ifeq ($(TC_CONFIG_IPSET),y)
-+    TCMODULES += em_ipset.o
-   endif
- endif
- 
--- 
-2.53.0
-
+/P
