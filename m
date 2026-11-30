@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055025;
-	b=TSEljpCrIRaeBW0Ntx4vsND8oBa0ikPHAyBum+vWjkzlg9wYFidtsLnr8qfZ83pnySts
-	 wNmwqaQILuWU0dmkT7kcZ6XR69OyILLTzQc2uvodWy3e83RdTztoiQRewo+zjAF9TKFdA
-	 FK71qVjzz329wTC/jFO39yl+yXd56YqAEs/tza9lEnLR++xK0IkTvhIPqfshx6kc6I6b7
-	 8WNJE6Yz45quXOdE3spJlEDM1NWev+sMFx/VuvOiNxTNjKwxlac1gvwRWfAaezZ72X9Fl
-	 7oaYZ6O0TNalzKx1gKvNSokZpZ3RiKVno92HEOUWL6SgJPLbFkkGMn1gEXQPGk6D0QQ==
+	t=1796055027;
+	b=4IL7UEISLQAdc4hHJkosaPuze4qdIVpTsY5FHQbATpU4att/P7/feSORdRMgLJoz8mtV
+	 xOJWgXNuagJGfUORjYVFIeM4EGAQjI5m+6AeK7JBQM8X9t99axBhBafZJCvudle2FRy+s
+	 2Gyj/QITegKQ7DDq3zkvl9RU+vER/Slm9LcpF3lL2WaZUHAhKGY9MVhcsN/JyxWhH5vNO
+	 ZnIcUnBKPxpu0qtLCBB7qRBh4zRVDZ+SUheTbvODxh7NhfWz38hWHHkqRBtTjgyylsBz4
+	 8vNfpl1JSPZN5JXquAeMCErsh07KjoVll7YNLKUzjNO7i+ut7dAlG+RvzrD1SQqCApQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055027;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=6E3gdKqheHGlMVXWVfuY1rE1/DV0qOugUs7jzGiKhsM=;
-	b=CvixP4iZehNvZJ1WC1e/3QmRFyIZFSMWNeqvrkG2IPrWkonKLDfnxK/VwLQSUMeyOp++
-	 if0OEW+xqWA9srfjnYLni+Urv/R7eBBOnyyKTkVujU90ejUvaIoLBhKIWau/dWkQ4NxWJ
-	 r5/F7TCY1mRO/RUWjUVhw4TLsJP7LWZjB+RKCfxJ1CG4+U72t9ZpRTBqKhJq1ug861m4x
-	 fE1FDFCAYpAtKU/GTEt4n0uWFwv+cDfXVJMKztg4MGEr85xOKRUeJBv4WmCrR94ywnEZj
-	 mtrXXBnln+0DLWeu3duIXtBSnZbiN+5oZhcjXkA0/X+u4JWnaKrRr9q2DvfXhedu8Tw==
+	bh=a3y+zdlOPKo2UWXiemTIZPcVKQb4/XMGrXMd5flT6XQ=;
+	b=Suko2haiUp+Dp0EXHhQDKJHEphzSE/4V9tCO9kRD3ORyo7jpZkqESPmp9BmJwnouLCJ0
+	 DJv4p+1SjxEZ2682uqH5Y3XXcywBTVEeEhNXARSUGy3TbnyfPdgUZp5zU8rUfLctgFnNQ
+	 KyST72odzt2jfUxERLbnZjbR0ZY9OvRiaqO9hRmEfMFShslhDiAlC3aHjitC0vvy29yJg
+	 rUxpU+GEVbPszlHCeuXONKjeSzgvZcmzN0OeKW85X4A5oOeuZGXtOzlq0ifTXN1Xg49UA
+	 gigCiHSPRNWirlZMNmFAFjI4TesJ6fEylCVLTWGGx+56eNNRK2wb4a/fJwlbC5KlGGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gM4ZHLC+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7ZoQbFP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D936606A338
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:10:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B68606A327
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:10:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gM4ZHLC+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C141F00899;
-	Mon, 30 Nov 2026 16:10:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7ZoQbFP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AD521F0089C;
+	Mon, 30 Nov 2026 16:10:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055025;
-	bh=6E3gdKqheHGlMVXWVfuY1rE1/DV0qOugUs7jzGiKhsM=;
+	s=k20260515; t=1796055026;
+	bh=a3y+zdlOPKo2UWXiemTIZPcVKQb4/XMGrXMd5flT6XQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gM4ZHLC+1sMnJ9z/0k+qOQfi0FGGWFhc+utNXPrOqfPEMA9E97wH2deO67I/UuFma
-	 TdoKvRxzfdWvU1+054ds9kl1BKEryvnQaJ93w2WPXZ1aw/lLwj+F8J1ue178Lq4aGe
-	 Rej+pjCintFO9ekvEZDkFl9CpGWz0yMghCemc55S6mHMmf7Fx4j639UMlhmyjWmjhS
-	 MDhOHYol4k+L64q4I1pwBxSdYITSFymHbqAbDkLUxd/ARSomvGGMWoTA/LeSL6Eswl
-	 m36f9g2hmT61lWJtQ+nZAjeJOSqSUicV/JHH6agaBbZcDxrnggcE707WX2lW7Xh8J6
-	 4b9LZwv36mR5A==
+	b=l7ZoQbFPDUyJqNwJN7x6Ww1sBmhcOGocK0l6ZaImLK6aHzsjLzBWaSbc1lwXK9sZK
+	 JppD8TrcE0/vk+HO9oJdrKWevUZCGVdNnhyBdTed9YZlUC0ljMmk1eVHvSgf8/BMC6
+	 ydIpnf2JWV3fLaoFLGPjN5/DIq5+m+S7Ebl30UNeDsD01L2k09+Ds1a1k32CgrNeLj
+	 X2l32dsdRMBWPmTNuJGW5o/THa+LjPDkYQ1cuKqYvUKHqFAFicsv/e/TsLJiBnaW+L
+	 Trw1sRgA7awqq3KTIcD4DkzNH4oMBFiBNGk6f0wdK9VeylB0LZ9XprShBM/uwfZRSC
+	 AN8wc6mQ1D2IQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB7FA39E4DAB;
-	Mon, 30 Nov 2026 16:10:24 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 718C339E4DAB;
+	Mon, 30 Nov 2026 16:10:26 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,37 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: selftests: use
- netmem_get_pp_ref_count_ref() in
- net_test
+Subject: Re: [PATCH net-next v4] net: phy: marvell: add support for PHY LEDs
+ polarity modes
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179605502349.3403811.232712597189496192.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 16:10:23 +0000
-References: <20261123192150.4012944-1-nilayvaish@google.com>
-In-Reply-To: <20261123192150.4012944-1-nilayvaish@google.com>
-To: Nilay Vaish <nilayvaish@google.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org
+ <179605502499.3403811.18384114976656139347.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 16:10:24 +0000
+References: <20261124202054.1070702-1-olek2@wp.pl>
+In-Reply-To: <20261124202054.1070702-1-olek2@wp.pl>
+To: Aleksander Jan Bajkowski <olek2@wp.pl>
+Cc: skyline@mail.ru, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 23 Nov 2026 11:21:50 -0800 you wrote:
-> The page_pool KUnit cases read page->pp_ref_count directly. The
-> page_pool fields of struct page are being moved behind struct
-> netmem_desc, and netmem_get_pp_ref_count_ref() is the accessor for the
-> reference count.
+On Tue, 24 Nov 2026 19:11:35 +0100 you wrote:
+> Add the led_polarity_set callback for setting LED polarity. Implement
+> this callback for the 88E1116R, 88E1318 and 88E1510 PHYs. This should
+> also work on other Marvell PHYs, but I don't have access to the TRM or
+> the hardware.
 > 
-> Read the count through a small helper built on that accessor, and pass
-> it the netmem reference that the tests already hold for the page. The
-> order-1 block of netmem_ref_test_pp_page() holds the reference of the
-> tail page while it checks the count of the head page, so it converts the
-> head page explicitly.
+> Tested on Adapteva Paralella board with Marvell 88E1318 PHY.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] net: selftests: use netmem_get_pp_ref_count_ref() in net_test
-    https://git.kernel.org/netdev/net-next/c/ac4607255f45
+  - [net-next,v4] net: phy: marvell: add support for PHY LEDs polarity modes
+    https://git.kernel.org/netdev/net-next/c/9b6d22791961
 
 You are awesome, thank you!
 -- 
