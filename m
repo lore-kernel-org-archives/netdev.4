@@ -1,59 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057081;
-	b=BJZSfeuB/S2Jwui53YChjrDjfgb2mE2Fom/akpwtAcsF3XC8yfh+XSs6sv/qzXaJS1YU
-	 aooX/TBT2EmDZLuXiY+IZ+G6ZPFl+QLbt8XveOK7nCJIuisQbnqviZux2d5gJ2tDaRzG1
-	 o2ButHe3GKz9IquTJx3XcwtrQ9WgzJzcr/1pqL0WOQyJDjZ8q/GHbeHfDT4MvPvRN2SY0
-	 gZjWUxzYmnhKJ+RP9oz8mILGXXunURnra/kIdZ7ZvHEAZqYuBcuNFbu0672l/BjfcJNG4
-	 bFA2cb0WbtzzKypIZpmXMwk9Ns4lNNDoDWfcJz+mFLIQO4CcA2Q6UXE9ap5ns56X8GA==
+	t=1796057141;
+	b=V9IhOwIT3gOH4w4ZXiLon1qCIOJxM6wUm6jOUFt9vQI1twekBFQZZSAFdCXA1HAH0TR9
+	 pT6BgyVrilXpOV1dWbChriRd1MJtlg1nZ5nKKEHbERz5XCyd+jRCwIAEJFDeaxs0Lq8Yk
+	 pUXDmuOFr+PcXA12TQR8I1KGTg9lIkRD+Uod51PMtN5oa7q4y/fjNfk9mZKy5W+56Looz
+	 99He+0ztVVeWo5E31Ia4s8+QOiRsNT1AK8jMFOWa6QVjLKrlbqBb4YoL92Jp+TR3pghX1
+	 vFKkx9Cy03h1e2n63ehXI3oseP/TkbvZ9j95+bhcWLItKIkyz9yTfoLEFCk2BgUVuuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057081;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=OXelfkeb7imgcd4MqjJFHbRceIkgIrahFlvKtpOOS28=;
-	b=oaXUV+C1pzKQYFqnsxZZPQ54wZ6W6qVtmL2Q70Uopm0Ewn6H1NdDEWqxVfEqJr/XDLTI
-	 oU+d8o3cC3UClMVktAb8PBtrSk0bRys2d2maqutaf7pH/hEpCJXeDYuesIlwRa38GGMai
-	 oTbk5U+ifRk7QYzwsCJKVf1g5lArF9x2f2yPKQQYbiZZcQq2//eL1sPbDg6qnQN/pYs1/
-	 oIkEmwdJAvpGJ0HfV27YDpXp0FA73uK3HGFuswDDbwE4dTrjANheAuzA50EunLqHjqWrK
-	 3ZW+MUYVDALaxCGvPX1HtRCXgrmMz6JSM9HXUt0TeleXcv2E3e4R8lS+16W+n9yzbHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057141;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Nlz6JEd8UANVoIyFSsWeCgHBam3Zy/rhcfsZ5Zs2l8k=;
+	b=tc/GSb8EfqIlGAc1Xmt6+CuQOHSNVRJ924ejWQxzXFbOXKpYyyx7O/V3Qphuk3RLorae
+	 DyULtUOOLpk0j6a25bsF5L/DprQlUTErn7RSJhoPS6bkOEXdjWTLQZwDNoAJeT1nsgBA3
+	 VcReJk88uJ/PFq4A8LmnCLnGZ4gMleXoLSDci+krlsM5NSUMSPyCGg8Rr4kCKYM1p6mPA
+	 l1pvfkjP4uZg2Qmepq4wexLRwYP14pVpcsezTVQCk1qUWKr65NQI5DvBJzNNVLXDa4rGK
+	 q+G5Ch8bG+BPNKG7WRxVdfjlv2sAA2n08/JUSwTGjWIoPfm56mDSO86YEfMfxaFQj6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLgYsRSZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zs8h3IM7;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B457A606A31C;
-	Mon, 30 Nov 2026 16:44:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507B8606A684
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:45:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 507B8606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLgYsRSZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4121F0092F;
-	Mon, 30 Nov 2026 16:44:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057080;
-	bh=OXelfkeb7imgcd4MqjJFHbRceIkgIrahFlvKtpOOS28=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lLgYsRSZlNh95Q8qK/CAK9eow4xMJk5m16p8oKgKH4rIaIfL34JxM/gzyXzhY6kLs
-	 LKzj8uzvKxbRUJd+ZD6l9No1LQ8WRcNi4Si8Ahw1vbCcwy48bp5/3zOc9wLFoQYLuY
-	 R19eMq7PdvND9go/AZ2dBUvfu5uZUiSiPS3S1Gq9MP6pd9M7TK8/yoooMplG3xJmEI
-	 UbkxMkwhJiZ4n7N9i5wBcBrgoZ50d0ZudLRcY30P5+byd1ibYaXqTV98XE8Kv72Ltp
-	 jhomM7ghjAfRksDP7seNXVQWhemdSq/uT3WBREsA2u8P5tyRRgNVTDzEDlD3HM/yX0
-	 XTTFv9fqB5P1Q==
-Subject: Re: [PATCH net v4 2/2] nfc: st21nfca: prevent double completion of SE
- APDU request
-From: netdev-bot+sashiko@kernel.org
-To: joasantonio108@gmail.com
-Cc: david@ixit.cz, krzk@kernel.org, oe-linux-nfc@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, horms@kernel.org,
- kuba@kernel.org
-Date: Mon, 30 Nov 2026 16:44:39 +0000
-Message-ID: <179605707981.3146.15516824656082527187@kernel.org>
-In-Reply-To: <20261129-st21nfca-v2-v4-2-7d18b104ad46@gmail.com>
-References: <20261129-st21nfca-v2-v4-2-7d18b104ad46@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zs8h3IM7
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f020d0169eso52844155ad.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 08:45:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796057140; x=1796661940; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nlz6JEd8UANVoIyFSsWeCgHBam3Zy/rhcfsZ5Zs2l8k=;
+        b=zs8h3IM7vDSwVZs2ayCSR039/SeZ0prFj/kqEWQ8y8Tw3eXy3RqKvB8ruZcEewuQwd
+         EqXMW2H6p7HjodzTrPDtSK8/jpdhpblkBEyRL628fCfOmxx+IWFObnQcDMKBLp/hqTy9
+         KEhIz+V29kPy6xKbI9n58B5QkQTFe4KiaPFs/vkUk8lS70ykb5hjTeJwt/qC53JCxPee
+         ZllhKKnM6R9Kb13ZZbJTLfxjCzUHkI96pdZG0fc4cfH0n0rVLC16rRKxMqFQzbIEac0D
+         Ab/XTtdjZ9yesK5Dld2OcQRgxpbQViXzUTDXgFcu4wLKPv3HopVS5IiGdpodki72+4jw
+         pdXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057140; x=1796661940;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nlz6JEd8UANVoIyFSsWeCgHBam3Zy/rhcfsZ5Zs2l8k=;
+        b=brANT9dbOOlJBuE069/O69QvT7y92t6WkNkpmGkkhPYJipT6ikoz5r5Rj4K+r/HnPT
+         hI6Y7HC8lLl0rDzTRLR8cjVHn+Bv9oZ5iNNg4Gggx2J5iWBpdnvmRVotV4Ccd0vfyXVc
+         AXa1sA1Tm4KEJsjenjlJ8tiNlRtLPtdo9laRhGnIgJUq7CV+jtj+FgGpJAjT5TnfAcjD
+         AvuaXUj6a7gt+dL6z/+HoiaKJiDP6566CfZu+jFSUcMJlCy1iwLvACZAzhOzv6qjPpyh
+         KGEOrXfgX1h2ZAMVJz7YZVsPqIyqDDiE8tkkQDjy0relhI53fSKRB6mamZqlO+oPTkxf
+         4kyw==
+X-Gm-Message-State: APuU4Z/9ZWwuzqFuC9SoX0EdghmpR4De6MKniI86PHPpuTxQQpBvUvQA
+	rWQkNtuOESZVoqViJ108G2ix5xeVaOVGqxEzN7vCzH1XjDi2L+5r3uN+N9rn5dyQ
+X-Gm-Gg: AZFdTZd9jPV+GFCWxCGTFBXb0NmmwPW3HsEdmFkuhIuG5noUNvnttomxqRt2ZDiienF
+	dlnlet5qrSnhB5KmvVefrrdDnJkqHIGY0U1zSTw1cyas2y9UiS0haMLB7d9Sfyl55mVgINiosuH
+	ZNy33dDHDjM3hEXfWqlkD6fZv7/mpfBYW93BIoQk3fxSFRRZLP2jYWP456ghgT/NBBhPn2jsckC
+	7o9W3DU+z154k8WYzDQ2RduEk3h27h0yp3b22RCfm1/kqIweDcfIpf0GncX67Xrc4R3UTsfkd5h
+	r3FU/mA2thxohP4tqDMN1PPGjxTfK/WOIPvBEvEg/zj78N+w4WZrzvkSQ8rlcHXtvPqrc+69URx
+	4FTISfNfq38wHlPKbBhdaRflvlCKT0ma37LncFX93J8L5PajLBEw14r2yI1j1GaSPzkD1HLzWec
+	KBNf7z6ocMOWYpg4dTWBMNch+/we318b9gz91CATA5vKI0YrEEaRQNCosebwxDMrdVLa9v90jV0
+	t6cNppnvi076OPo++/J3YgFhLJBFTSZVKtM29MuUarhQWQzKdVRfFqFchdwquBaprBZr9U4vi5d
+	xmVGNnuP+ahBKnjMEOwP9J+neOIk5Z3UHykM4ouDnJyUKg1+hfm/ECU=
+X-Received: by 2002:a17:90b:4490:b0:3ae:a531:4e73 with SMTP id 98e67ed59e1d1-3b41c7b606cmr34891880a91.7.1796057138313;
+        Mon, 30 Nov 2026 08:45:38 -0800 (PST)
+Received: from d.home.yangfl.dn42 ([2a09:bac1:7680:d30::4d0:13])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d63728sm59751864a91.8.2026.11.30.08.45.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:45:37 -0800 (PST)
+From: David Yang <mmyangfl@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Yang <mmyangfl@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH net-next v3] net: dsa: motorcomm: Add limited ACL flow statistics support
+Date: Tue,  1 Dec 2026 00:45:00 +0800
+Message-ID: <20261130164502.1863422-1-mmyangfl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,331 +97,385 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (2) · Medium: 3 (2) · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message says a response arriving after the timeout
-  gets "no callback".
-- [Medium] nfc: st21nfca: race on bwi_active and bwi_timer across SE APDU
-  paths
-- [Medium] nfc: st21nfca: missing rollback on send failure in
-  st21nfca_hci_se_io()
-
-Pre-existing issues:
-- [High] The double completion that this patch fixes in st21nfca is still
-  present, unchanged, in the sibling ST driver drivers/nfc/st-nci/se.c.
-- [High] bwi_timer can still be armed after the driver is removed, which
-  leads to a use-after-free on `info`.
-- [Medium] st21nfca_apdu_reader_event_received() leaks the callback
-  context when sending EVT_SE_END_OF_APDU_TRANSFER fails.
-- [Medium] A stale timeout work item can complete a newly submitted
-  request.
-
---
-
-nfc: st21nfca: prevent double completion of SE APDU request
-
-This patch checks bwi_active under se_lock in both the timeout work and
-the EVT_TRANSMIT_DATA handler, so an SE APDU request is completed at most
-once. It also makes st21nfca_hci_se_io() reject a new request with -EBUSY
-while one is pending, and frees cb_context in that case.
-
-> diff --git a/drivers/nfc/st21nfca/se.c b/drivers/nfc/st21nfca/se.c
-> index 3726b00b7580c..33882f8739099 100644
-> --- a/drivers/nfc/st21nfca/se.c
-> +++ b/drivers/nfc/st21nfca/se.c
-
-[ ... ]
-
-> @@ -269,6 +275,10 @@ static void st21nfca_se_wt_work(struct work_struct *work)
->  						se_info.timeout_work);
->  
->  	spin_lock(&info->se_info.se_lock);
-> +	if (!info->se_info.bwi_active) {
-> +		spin_unlock(&info->se_info.se_lock);
-> +		return;
-> +	}
->  	info->se_info.bwi_active = false;
->  	cb = info->se_info.cb;
->  	cb_context = info->se_info.cb_context;
-
-[Severity: Medium]
-This is a pre-existing issue, but can a stale timeout_work still complete
-a request that was just submitted?
-
-The new check only tests whether some request is pending. bwi_timer can
-be armed while nothing is pending in two ways:
-
-- the ST21NFCA_EVT_WTX_REQUEST case in
-  st21nfca_apdu_reader_event_received() calls mod_timer() without looking
-  at bwi_active.
-- st21nfca_hci_se_io() calls mod_timer() after dropping se_lock.
-
-Suppose that timer fires and st21nfca_se_wt_timeout() queues
-timeout_work. Then a new request is accepted before the work runs:
-
-st21nfca_hci_se_io()
-    info->se_info.bwi_active = true;
-    /* the queued timeout_work is not cancelled */
-
-st21nfca_se_wt_work()
-    if (!info->se_info.bwi_active)   /* passes for the new request */
-    ...
-    cb(cb_context, NULL, 0, -ETIME);
-
-The new request then completes with -ETIME before its own timeout has
-elapsed. The SE also gets a soft or hard reset and xch_error is toggled.
-The real response is dropped later, because active reads false.
-
-The pre-patch code had the same window with no guard at all. The new
-guard does close the case where a WTX arrives while idle and no new
-request follows.
-
-[ ... ]
-
-> @@ -395,6 +406,7 @@ int st21nfca_apdu_reader_event_received(struct nfc_hci_dev *hdev,
->  		cancel_work_sync(&info->se_info.timeout_work);
->  
->  		spin_lock(&info->se_info.se_lock);
-> +		active = info->se_info.bwi_active;
->  		info->se_info.bwi_active = false;
->  		cb = info->se_info.cb;
->  		cb_context = info->se_info.cb_context;
-> @@ -405,7 +417,9 @@ int st21nfca_apdu_reader_event_received(struct nfc_hci_dev *hdev,
->  		if (r < 0)
->  			goto exit;
-
-[Severity: Medium]
-What happens to the request state when nfc_hci_send_event() below
-fails? bwi_active stays true, bwi_timer stays armed and cb/cb_context
-stay installed. The error goes back to nfc_se_io(), which does not
-free cb_context once the driver has been called.
-
-nfc_hci_send_event() can fail synchronously with -EADDRNOTAVAIL when
-gate2pipe[ST21NFCA_APDU_READER_GATE] is NFC_HCI_INVALID_PIPE, with
--ENOMEM from nfc_hci_hcp_message_tx(), or with -ESHUTDOWN when
-hdev->shutting_down is set.
-
-Before this patch the next request simply overwrote the stale state.
-With the new bwi_active check, every NFC_CMD_SE_IO request now fails
-with -EBUSY until bwi_timer expires. st21nfca_se_wt_work() then sends
-a soft or hard reset to an SE that never received the APDU, toggles
-xch_error, and calls cb(cb_context, NULL, 0, -ETIME) for a request
-that userspace was already told had failed. If st21nfca_se_deinit()
-runs before the timer expires, the callback is never called and
-cb_context is leaked.
-
-Should the send failure path roll this back? The timer may already
-have fired and queued timeout_work by then, so it looks like
-cb_context can only be freed here if this path is the one that clears
-bwi_active under se_lock. Is that what you had in mind, or is there a
-reason to leave this to the timeout?
-
-[Severity: Medium]
-Can this check tell a late response for a timed-out request apart from
-a new request that was accepted in the meantime? bwi_active is a single
-bit with no request identity, and both st21nfca_se_wt_work() and
-st21nfca_hci_se_io() drop se_lock before the timer and the SE are
-touched.
-
-Suppose request A times out while its EVT_TRANSMIT_DATA is in flight,
-or while this handler is waiting in cancel_work_sync():
-
-st21nfca_se_wt_work()
-    bwi_active = false;
-    spin_unlock(&se_lock);
-    cb(ctxA, NULL, 0, -ETIME);
-
-st21nfca_hci_se_io()                    /* request B, not -EBUSY */
-    cb_context = ctxB;
-    bwi_active = true;
-    spin_unlock(&se_lock);
-    mod_timer(&bwi_timer, ...);
-
-st21nfca_apdu_reader_event_received()   /* late response for A */
-    timer_delete_sync(&bwi_timer);
-    active = bwi_active;                /* true, but that is B */
-    bwi_active = false;
-    cb(ctxB, skb->data, skb->len, 0);
-
-ctxB is completed and freed with A's data while B is still outstanding
-on the SE, and B's real response is dropped later.
-
-Because mod_timer() in st21nfca_hci_se_io() runs after spin_unlock(),
-the late response can also land between the two. Then
-timer_delete_sync() here has nothing to delete, bwi_active is cleared,
-and mod_timer() arms bwi_timer afterwards with bwi_active == false.
-The new check in st21nfca_se_wt_work() makes that timer harmless while
-the device is up, but st21nfca_se_deinit() only deletes bwi_timer when
-bwi_active is true. If the device is removed before the timer expires,
-st21nfca_se_wt_timeout() runs after kfree(info) and calls
-schedule_work() on freed memory.
-
-Would it make sense to arm bwi_timer under se_lock, and to delete the
-timer in st21nfca_se_deinit() unconditionally? The misattribution
-itself seems to need some notion of which request a response belongs
-to, or refusing new requests until the previous exchange has really
-finished. How do you want to handle that?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does this error path leak
-cb_context?
-
-At this point the request has already been claimed under se_lock.
-bwi_active is false, and cb/cb_context exist only in locals.
-
-nfc_hci_send_event() can fail here in three ways:
-
-- -EADDRNOTAVAIL for an invalid DEVICE_MGNT pipe
-- -ENOMEM from nfc_hci_hcp_message_tx()
-- -ESHUTDOWN when hdev->shutting_down is set
-
-In each case the exit label only frees the skb. nfc_se_io() in
-net/nfc/netlink.c frees cb_context only on its own error paths, before
-the driver is called. So the struct se_io_ctx is never freed, and
-userspace never gets a completion for the request.
-
-The pre-patch code also cleared bwi_active and skipped cb on this path.
-
->  
-> -		cb(cb_context, skb->data, skb->len, 0);
-> +		/* The request may have been completed by the timeout already */
-> +		if (active)
-> +			cb(cb_context, skb->data, skb->len, 0);
-
-[Severity: Medium]
-The commit message says:
-
-    A response that arrives after the timeout still gets its
-    EVT_SE_END_OF_APDU_TRANSFER, as before, but no callback.
-
-Does that still hold if a new request was accepted in the meantime?
-active only says that some request is pending. It does not say that this
-response belongs to that request.
-
-Consider:
-
-st21nfca_se_wt_work()
-    bwi_active = false;
-    cb(ctxA, NULL, 0, -ETIME);
-
-st21nfca_hci_se_io()                  /* request B passes -EBUSY check */
-    cb_context = ctxB;
-    bwi_active = true;
-    mod_timer(&bwi_timer, ...);
-
-st21nfca_apdu_reader_event_received() /* late response for A */
-    timer_delete_sync(&bwi_timer);      /* stops B's watchdog */
-    active = bwi_active;                /* true, but that is B */
-    cb(ctxB, skb->data, skb->len, 0);   /* A's data given to B */
-
-When B's real response arrives, active is false and the response is
-silently dropped. If it never arrives, nothing times B out, because B's
-timer was deleted.
-
-Each context is still completed at most once, so the double free is
-fixed, and this misattribution predates the patch. But bwi_active is a
-single bit with no request identity. The statement in the commit message
-only holds when no new request is submitted before the late response.
-
-There is also a smaller variant. st21nfca_se_wt_work() clears bwi_active
-and drops se_lock before it queues the soft or hard reset. A new APDU
-accepted in that window can be queued ahead of the recovery reset meant
-for the previous exchange.
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The
-same double completion still seems to be present in the sibling driver
-drivers/nfc/st-nci/se.c, which the commit message doesn't mention.
-
-st_nci_se_wt_timeout() completes the request without checking
-bwi_active:
-
-drivers/nfc/st-nci/se.c:st_nci_se_wt_timeout() {
-    info->se_info.bwi_active = false;
-    ...
-    info->se_info.cb(info->se_info.cb_context, NULL, 0, -ETIME);
-}
-
-A late ST_NCI_EVT_TRANSMIT_DATA then calls the callback again, with no
-check:
-
-drivers/nfc/st-nci/se.c:st_nci_hci_apdu_reader_event_received() {
-    ...
-    case ST_NCI_EVT_TRANSMIT_DATA:
-        timer_delete_sync(&info->se_info.bwi_timer);
-        info->se_info.bwi_active = false;
-        info->se_info.cb(info->se_info.cb_context,
-                         skb->data, skb->len, 0);
-    ...
-}
-
-se_io_cb() in net/nfc/netlink.c does kfree(ctx). Wouldn't the second
-call read ctx->dev_idx and ctx->se_idx from freed memory and then free
-ctx a second time?
-
-Two related problems exist in st-nci:
-
-- The ST_NCI_EVT_WTX_REQUEST case re-arms bwi_timer without checking
-  that a request is pending. The timer can then call the stale
-  cb/cb_context again.
-- st_nci_se_io() overwrites cb/cb_context of a pending request with no
-  busy check. This patch now rejects that case with -EBUSY in
-  st21nfca_hci_se_io().
-
->  		break;
->  	case ST21NFCA_EVT_WTX_REQUEST:
->  		mod_timer(&info->se_info.bwi_timer, jiffies +
-
-[Severity: High]
-This is a pre-existing issue, but can bwi_timer still be armed when info
-is freed during removal?
-
-This WTX case arms bwi_timer without checking or setting bwi_active. A
-WTX from the device while no APDU is pending leaves the timer armed with
-bwi_active == false. st21nfca_se_deinit() then skips the timer deletion:
-
-drivers/nfc/st21nfca/se.c:st21nfca_se_deinit() {
-    spin_lock(&info->se_info.se_lock);
-    bwi_active = info->se_info.bwi_active;
-    spin_unlock(&info->se_info.se_lock);
-
-    if (bwi_active)
-        timer_delete_sync(&info->se_info.bwi_timer);
-    ...
-    cancel_work_sync(&info->se_info.timeout_work);
-    ...
-}
-
-st21nfca_hci_remove() also calls st21nfca_se_deinit() before
-nfc_hci_unregister_device(). A concurrent st21nfca_hci_se_io() or
-another WTX event can therefore arm the timer after deinit has sampled
-the flag:
-
-st21nfca_hci_remove()
-    st21nfca_se_deinit(hdev);
-    nfc_hci_unregister_device(hdev);
-    nfc_hci_free_device(hdev);
-    kfree(info);
-
-When the timer expires, st21nfca_se_wt_timeout() runs on the freed info
-and calls schedule_work() on a freed work_struct. st21nfca_se_wt_work()
-can then read the freed bwi_active and call through a freed cb pointer.
-The new bwi_active check in st21nfca_se_wt_work() reads from the freed
-object, so it doesn't help here.
-
-The previous commit in this series, "nfc: st21nfca: add spinlock to
-serialize SE APDU request state", notes that the teardown ordering
-"need[s] a separate fix". No later patch in the series addresses it.
-
+Content-Transfer-Encoding: 8bit
+
+The hardware supports flow statistics, which might be used to implement
+.cls_flower_stats(). However, the number of flow counters is limited.
+Enable the counter unless disabled by user; reject rules with
+unsatisfiable stats configuration.
+
+Non-skip_sw rules are never refused this way: we cannot stop software
+from installing them, even with an error code; such traffic would never
+have a chance reaching CPU if not captured from the hardware.
+
+The counter supports byte and packet mode, but they are mutually
+exclusive. Choose packet mode here but keep the code for byte mode, in
+case you change your mind or a new API is available later.
+
+Signed-off-by: David Yang <mmyangfl@gmail.com>
+---
+v3:
+ - reword commit message
+ - fix configuration checks
+v2: https://lore.kernel.org/r/20261128031905.1355254-1-mmyangfl@gmail.com
+ - do not assign counter for police rules
+ - reject explicit delay request
+ - update lastused only when the counter changes
+v1: https://lore.kernel.org/r/20261126060127.185631-1-mmyangfl@gmail.com
+ drivers/net/dsa/motorcomm/chip.c |   1 +
+ drivers/net/dsa/motorcomm/chip.h |   3 +
+ drivers/net/dsa/motorcomm/tc.c   | 155 ++++++++++++++++++++++++++++++-
+ drivers/net/dsa/motorcomm/tc.h   |  18 +++-
+ 4 files changed, 172 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+index a21d4bb5e141..1281396941e5 100644
+--- a/drivers/net/dsa/motorcomm/chip.c
++++ b/drivers/net/dsa/motorcomm/chip.c
+@@ -2629,6 +2629,7 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
+ 	.port_policer_add	= yt921x_dsa_port_policer_add,
+ 	.port_setup_tc		= yt921x_dsa_port_setup_tc,
+ 	/* acl */
++	.cls_flower_stats	= yt921x_dsa_cls_flower_stats,
+ 	.cls_flower_del		= yt921x_dsa_cls_flower_del,
+ 	.cls_flower_add		= yt921x_dsa_cls_flower_add,
+ 	/* hsr */
+diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
+index fc315f1d8f87..fe6cf03a09c8 100644
+--- a/drivers/net/dsa/motorcomm/chip.h
++++ b/drivers/net/dsa/motorcomm/chip.h
+@@ -424,6 +424,8 @@ enum yt921x_fdb_entry_status {
+ /* Custom meters only, not including dedicated port meters (11) */
+ #define YT921X_METER_NUM	64
+ 
++#define YT921X_FLOWSTAT_NUM	64
++
+ #define YT921X_LAG_NUM		2
+ #define YT921X_LAG_PORT_NUM	4
+ 
+@@ -527,6 +529,7 @@ struct yt921x_priv {
+ 	u16 eee_ports_mask;
+ 
+ 	DECLARE_BITMAP(meters_map, YT921X_METER_NUM);
++	DECLARE_BITMAP(flowstats_map, YT921X_FLOWSTAT_NUM);
+ 
+ 	u8 acl_masks[YT921X_ACL_BLK_NUM];
+ 	struct yt921x_acl_blk *acl_blks[YT921X_ACL_BLK_NUM];
+diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+index e3f057ed580f..84875b311161 100644
+--- a/drivers/net/dsa/motorcomm/tc.c
++++ b/drivers/net/dsa/motorcomm/tc.c
+@@ -565,6 +565,11 @@ struct yt921x_acl_rule_ext {
+ 	struct yt921x_acl_rule r;
+ 
+ 	struct yt921x_marker marker;
++
++	/* acquire a counter if possible */
++	bool stat_applicable:1;
++	/* HW stats requested */
++	bool stat_required:1;
+ };
+ 
+ static int
+@@ -1034,6 +1039,7 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 	u32 *action = ruleext->r.action;
+ 	bool seen_priority = false;
+ 	bool seen_police = false;
++	bool stat_veto = false;
+ 	bool terminal = false;
+ 	bool redir = false;
+ 	const char *reason;
+@@ -1041,6 +1047,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 	int res;
+ 
+ 	memset(action, 0, 3 * sizeof(*action));
++	ruleext->stat_applicable = false;
++	ruleext->stat_required = false;
++
+ 	flow_action_for_each(i, act, flow_action) {
+ 		/* The flow action entry carries no mirred control, so there
+ 		 * is no way to tell whether software would continue past a
+@@ -1052,6 +1061,12 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			goto fallback;
+ 		}
+ 
++		if (act->hw_stats & FLOW_ACTION_HW_STATS_ANY) {
++			ruleext->stat_applicable = true;
++			ruleext->stat_required |= act->hw_stats !=
++						  FLOW_ACTION_HW_STATS_ANY;
++		}
++
+ 		switch (act->id) {
+ 		case FLOW_ACTION_ACCEPT:
+ 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
+@@ -1059,6 +1074,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			terminal = true;
+ 			break;
+ 		case FLOW_ACTION_DROP:
++			/* FLOWSTAT only counts passed frames */
++			stat_veto = true;
++
+ 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
+ 				     YT921X_ACL_ACTc_FWD_REDIR;
+ 			terminal = true;
+@@ -1117,6 +1135,9 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			if (res)
+ 				return res;
+ 
++			/* Meter may drop the exceeded frames */
++			stat_veto = true;
++
+ 			action[0] |= YT921X_ACL_ACTa_METER_EN;
+ 			break;
+ 		}
+@@ -1136,6 +1157,7 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			action[2] |= YT921X_ACL_ACTc_FWD_EN |
+ 				     YT921X_ACL_ACTc_FWD_TRAP;
+ 			terminal = true;
++			redir = false;
+ 			break;
+ 		}
+ 
+@@ -1143,7 +1165,29 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+ 			break;
+ 	}
+ 
++	/* Software counts frames for non-skip_sw rules; a hardware counter
++	 * would double count those. Do not assign a counter if the frames may
++	 * flow to CPU.
++	 */
++	if (!cls->common.skip_sw && !redir)
++		stat_veto = true;
++	if (stat_veto)
++		ruleext->stat_applicable = false;
++	/* Do not check on non-skip_sw rules: we can't stop software from
++	 * installing them.
++	 */
++	if (cls->common.skip_sw) {
++		if (!flow_action_mixed_hw_stats_check(flow_action, extack))
++			return -EOPNOTSUPP;
++		if (ruleext->stat_required && !ruleext->stat_applicable) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "HW stats not available for rules that may drop frames");
++			return -EOPNOTSUPP;
++		}
++	}
++
+ 	ruleext->r.sw_assisted = !cls->common.skip_sw;
++
+ 	return 0;
+ }
+ 
+@@ -1208,6 +1252,9 @@ yt921x_acl_rule_ext_parse_flow(struct yt921x_acl_rule_ext *ruleext, int port,
+ 	yt921x_acl_rule_set_ports(&ruleext->r, ord, BIT(port));
+ 	ruleext->r.tag = cls->cookie;
+ 	ruleext->r.type = TC_SETUP_CLSFLOWER;
++	/* Align with sja1105 */
++	ruleext->r.stat_pkt_mode = true;
++	ruleext->r.laststat = 0;
+ 	return 0;
+ }
+ 
+@@ -1281,6 +1328,45 @@ yt921x_acl_reserve(struct yt921x_priv *priv, unsigned int entscnt,
+ 	return UINT_MAX;
+ }
+ 
++static int
++yt921x_acl_stat(struct yt921x_priv *priv, enum tc_setup_type type,
++		unsigned long tag, u16 ports_mask, struct flow_stats *stats)
++{
++	struct yt921x_acl_rule *aclrule;
++	const struct yt921x_acl_blk *aclblk;
++	unsigned int statid;
++	unsigned int binid;
++	unsigned int blkid;
++	unsigned int entid;
++	u64 diff;
++	u64 stat;
++	int res;
++
++	entid = yt921x_acl_find(priv, type, tag, ports_mask);
++	if (entid == UINT_MAX)
++		return -ENOENT;
++
++	blkid = entid / YT921X_ACL_ENT_PER_BLK;
++	binid = entid % YT921X_ACL_ENT_PER_BLK;
++	aclblk = priv->acl_blks[blkid];
++	aclrule = aclblk->rules[binid];
++
++	if (!(aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN))
++		return -EOPNOTSUPP;
++
++	statid = FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M, aclrule->action[0]);
++	res = yt921x_counter_read(priv, YT921X_FLOWSTATn_STAT(statid), &stat);
++	if (res)
++		return res;
++
++	diff = stat - aclrule->laststat;
++	aclrule->laststat = stat;
++	flow_stats_update(stats, aclrule->stat_pkt_mode ? 0 : diff,
++			  !aclrule->stat_pkt_mode ? 0 : diff, 0,
++			  diff ? jiffies : 0, FLOW_ACTION_HW_STATS_IMMEDIATE);
++	return 0;
++}
++
+ static int
+ yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
+ {
+@@ -1413,9 +1499,13 @@ yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
+ 	}
+ 
+ 	if (aclrule->action[0] & YT921X_ACL_ACTa_METER_EN)
+-		clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
+-				    aclrule->action[0]),
+-			  priv->meters_map);
++		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_METER_ID_M,
++				      aclrule->action[0]),
++			    priv->meters_map);
++	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN)
++		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
++				      aclrule->action[0]),
++			    priv->flowstats_map);
+ 	priv->acl_masks[blkid] &= ~aclrule->mask;
+ 	kvfree(aclrule);
+ 	if (!priv->acl_masks[blkid]) {
+@@ -1435,6 +1525,7 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 	struct yt921x_acl_blk *aclblk;
+ 	bool use_trap = false;
+ 	unsigned int meterid;
++	unsigned int statid;
+ 	unsigned int binid;
+ 	unsigned int blkid;
+ 	unsigned int entid;
+@@ -1467,6 +1558,42 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 		}
+ 	}
+ 
++	if (!ruleext->stat_applicable) {
++		statid = YT921X_FLOWSTAT_NUM;
++	} else {
++		statid = find_first_zero_bit(priv->flowstats_map,
++					     YT921X_FLOWSTAT_NUM);
++		if (statid < YT921X_FLOWSTAT_NUM) {
++			u32 zeros[2] = {};
++
++			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
++			       YT921X_FLOWSTAT_CTRL_EN;
++			if (ruleext->r.stat_pkt_mode)
++				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
++			res = yt921x_reg_write(priv,
++					       YT921X_FLOWSTATn_CTRL(statid),
++					       ctrl);
++			if (res)
++				return res;
++
++			res = yt921x_reg64_write(priv,
++						 YT921X_FLOWSTATn_STAT(statid),
++						 zeros);
++			if (res)
++				return res;
++		} else if (ruleext->stat_required) {
++			if (!ruleext->r.sw_assisted) {
++				NL_SET_ERR_MSG_MOD(extack,
++						   "No more flowstats, but HW stats requested");
++				return -EOPNOTSUPP;
++			}
++			use_trap = true;
++		} else {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "No more flowstats, HW stats disabled");
++		}
++	}
++
+ 	/* Prepare acl block ctrlblk */
+ 	blkid = entid / YT921X_ACL_ENT_PER_BLK;
+ 	binid = entid % YT921X_ACL_ENT_PER_BLK;
+@@ -1507,6 +1634,9 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 		aclrule->action[0] |= YT921X_ACL_ACTa_METER_ID(meterid);
+ 	else
+ 		aclrule->action[0] &= ~YT921X_ACL_ACTa_METER_EN;
++	if (statid < YT921X_FLOWSTAT_NUM)
++		aclrule->action[0] |= YT921X_ACL_ACTa_FLOWSTAT_EN |
++				      YT921X_ACL_ACTa_FLOWSTAT_ID(statid);
+ 
+ 	/* Activate ACL if needed */
+ 	ctrl = 0;
+@@ -1535,7 +1665,9 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 		priv->ports[o].acl_cnt++;
+ 
+ 	if (meterid < YT921X_METER_NUM)
+-		set_bit(meterid, priv->meters_map);
++		__set_bit(meterid, priv->meters_map);
++	if (statid < YT921X_FLOWSTAT_NUM)
++		__set_bit(statid, priv->flowstats_map);
+ 	priv->acl_masks[blkid] |= aclrule->mask;
+ 	return 0;
+ 
+@@ -1548,6 +1680,21 @@ yt921x_acl_add(struct yt921x_priv *priv,
+ 	return res;
+ }
+ 
++int
++yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
++			    struct flow_cls_offload *cls, bool ingress)
++{
++	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
++	int res;
++
++	mutex_lock(&priv->reg_lock);
++	res = yt921x_acl_stat(priv, TC_SETUP_CLSFLOWER, cls->cookie,
++			      BIT(port), &cls->stats);
++	mutex_unlock(&priv->reg_lock);
++
++	return res;
++}
++
+ int
+ yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
+ 			  struct flow_cls_offload *cls, bool ingress)
+diff --git a/drivers/net/dsa/motorcomm/tc.h b/drivers/net/dsa/motorcomm/tc.h
+index cc53f148d690..9e50285d66f6 100644
+--- a/drivers/net/dsa/motorcomm/tc.h
++++ b/drivers/net/dsa/motorcomm/tc.h
+@@ -299,6 +299,16 @@ enum yt921x_udf_type {
+ #define  YT921X_METER_CTRLa_EIR_M		GENMASK(17, 0)
+ #define   YT921X_METER_CTRLa_EIR(x)			FIELD_PREP(YT921X_METER_CTRLa_EIR_M, (x))
+ #define YT921X_METERn_STAT(x)		(0x221000 + 8 * (x))
++#define YT921X_FLOWSTATn_STAT(x)	(0x221400 + 8 * (x))
++#define YT921X_FLOWSTATn_CTRL(x)	(0x221c00 + 4 * (x))
++#define  YT921X_FLOWSTAT_CTRL_EN		BIT(3)
++#define  YT921X_FLOWSTAT_CTRL_PKT_MODE		BIT(2)	/* 0: byte mode */
++#define  YT921X_FLOWSTAT_CTRL_TYPE_M		GENMASK(1, 0)
++#define   YT921X_FLOWSTAT_CTRL_TYPE(x)			FIELD_PREP(YT921X_FLOWSTAT_CTRL_TYPE_M, (x))
++#define   YT921X_FLOWSTAT_CTRL_TYPE_FLOW		YT921X_FLOWSTAT_CTRL_TYPE(0)
++#define   YT921X_FLOWSTAT_CTRL_TYPE_CPU_CODE		YT921X_FLOWSTAT_CTRL_TYPE(1)
++#define   YT921X_FLOWSTAT_CTRL_TYPE_DROP_CODE		YT921X_FLOWSTAT_CTRL_TYPE(2)
++#define   YT921X_FLOWSTAT_CTRL_TYPE_PORT		YT921X_FLOWSTAT_CTRL_TYPE(3)
+ 
+ #define YT921X_MIRROR			0x300300
+ #define  YT921X_MIRROR_IGR_PORTS_M		GENMASK(26, 16)
+@@ -349,7 +359,10 @@ struct yt921x_acl_rule {
+ 	enum tc_setup_type type;
+ 
+ 	u32 action[3];
+-	bool sw_assisted;
++	u64 laststat;
++
++	bool sw_assisted:1;
++	bool stat_pkt_mode:1;
+ 
+ 	u8 mask;
+ 	struct yt921x_acl_entry entries[YT921X_ACL_ENT_PER_BLK];
+@@ -368,6 +381,9 @@ int
+ yt921x_dsa_port_setup_tc(struct dsa_switch *ds, int port,
+ 			 enum tc_setup_type type, void *type_data);
+ int
++yt921x_dsa_cls_flower_stats(struct dsa_switch *ds, int port,
++			    struct flow_cls_offload *cls, bool ingress);
++int
+ yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
+ 			  struct flow_cls_offload *cls, bool ingress);
+ int
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129-st21nfca-v2-v4-0-7d18b104ad46%40gmail.com
+2.53.0
+
