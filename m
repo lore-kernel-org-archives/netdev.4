@@ -1,88 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051515;
-	b=GGAxn3FjBbYD/j93SHkJg1K60KGyL+Ksq/5HbtCxRqGBkvmjIVqpGysW93HZgiLoP2cj
-	 Lw1ByISSTi0TDgIu+GL15es0V2u/EImXvU2VEco3KVzkQxw+jNraK89lx8FZxn01HqzPc
-	 +I127j3w+agWJwcrKZ5wFtWr2How3TG7vQ6YJcuaVTLxWb0Yj1wY2kN9Y4VN/hj7a6PDp
-	 /3XKgJnNS1UB6oxTY5oDogOT9AwEVAGCxN64AXWNHJx2jbNJMSehgUjaJesjv6ZXsao+z
-	 BtI6xHCmJtc4Tfu403Kez3lI/CDY5BG2j7EY/ObwwQTfMwh3q5Db0Drt6jMD7TFLRQg==
+	t=1796051566;
+	b=Hdch+eeUqNNeTuH5R13twcBOmihEp0U0E5ktU+qhzU5DPU3kkpCbchGI78chkXdQY/lg
+	 /CPvud0pINU3Sj6upnuRfp3OJ6OlMF5llp6vsIXWNF2H3ds34GyuHPtttiS55xA4iczeB
+	 Fmhz1q6qTCqJnkWKK1ugaHmXLOUru0cW+6yuP4jeVP5AhWG5tBbj7DC91+/zAu2+PMt4x
+	 U5ntrTPiqnj0/4bUO00bdh+SvSTzoPWfTE2fQb2njVlO79PQLZJaHksdl1hj9y3wBG3RD
+	 Zoq+f3e/fq5k6JUIe74fz4DRIgrdVEMTdSQjkxM/zmrPlinl3feXeMv6PTwfGylP8JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:From:
-	 Content-Language:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VbZfvor+lAvm/ngwI8Pzg8wAHhJs1BpNu2+XFHFARL0=;
-	b=3e93crbGLg91QSG7Wzq3+7anDj4uthZ8owPCdobita06ItMGABY20DRjdi4GzBZr0Fgz
-	 OjnUsuuVNsb17GYKwKgPlkyrhStZEQs3aSD1cunYNaIIAnSkj0bvB3/EMGmuXhtQzFBRP
-	 M2EPs7M5wlep9Ia5p9UOhsJ9KxuCjCPT6RuRCMFgHRSfZWBh5vT8zFgP0bRCfyfz94Bjt
-	 j16J46vu1V5axxryMZjnYv03aGzLBWs4YH6UnpRpO/yZ2knU8AD7ra3eziffGUQgthF3N
-	 lppMjiQgq2bd54X7Rev0EzBQ9R+nXmDfH30WmMDh9v7NQjhvlaIovueZ7k5NDJKOVWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051566;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=JRYUi31wR+P/vOfP920/RFQ+pGiXW1it1lYMWtw5yO8=;
+	b=ecUo6wWk/WgRLbiz25jXBb6h7qm1Xl4ak6XzcsvVWZdka2RvnRco2H56CczrizTZhgqc
+	 oRyXa5uSx1yOQIG9QWm2ufP7agQT8n0pswv1t9JGkP0LaO+qtCdifC9Hmymis2u+AfEHE
+	 lvcbqJjjjO15DmbrYrNUiLQDWTVfDDP7qARnmIvy/6XMQSNTdxTuJ5juN93/DPi5czmXX
+	 5NRkQzXN9oAL6NeDgwYKLOguR+dViFPbJtL31EDuVlNQrSJEHFGldyKG1ML6IXz4QtjVR
+	 6xRFNgCyzSfah9X2qTjFaCxd5pG+BrxxAikJHDfc/kTogBfbLZX5D9SXCTrnzkNBNaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=JQhw3ILr;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBW4Fzdl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54803606A320
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 15:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54803606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89458606A685;
+	Mon, 30 Nov 2026 15:12:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=JQhw3ILr
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a440c9e13aso916455f8f.3
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 07:11:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796051514; x=1796656314; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=VbZfvor+lAvm/ngwI8Pzg8wAHhJs1BpNu2+XFHFARL0=;
-        b=JQhw3ILrRtlpPQSrJelecyVPlzx/D2gHlPmqRRKzhEdHODwhqJlmF/t5UDJwL1y+WQ
-         feym1lynUhf7N+Zc3oTuwNdhoQAmmULLAsNQQSgeOjjfCWDbSMr0E/bT5gUa1Mk4AXBG
-         Ho63ZWiaU4UeUCa6F2iGVeq9/q9nx/WDsooT0A8yXMZ4WgvHXYM5Zuy8db8P9tA7d8Ac
-         XiMOdSTs+Ilz5IWLX0MBoiFtnnBednjz7laSj9TaPN5V/aGWgbr/GFNcDu+wvtkt75zq
-         uqaazJjSeDIIe7qlKB9bfg0oFSukQmFhfhExq4Jr20SG+dFyEYaxJ3+iiujBVexcmEZR
-         DoMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051514; x=1796656314;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=VbZfvor+lAvm/ngwI8Pzg8wAHhJs1BpNu2+XFHFARL0=;
-        b=hwk02PEwaXpmAtKunOPNR94lEHCQnP9+ZVAT1tjHykldcK98hH+5y1t2F5VwGKFKqE
-         duQqv3KfbpnZ4ZQgqLRw3Kyrb41qx1Wz5LoGm2BLKvfMW70zsEwKlTkMhhi5jvE40dVl
-         wt90EaMwx24MKv0OWmc7vmvPvhU2+lVaGSzqNk7cUDN0FCIfs3Wkk7otidMpemKKOSR0
-         9WctyjvYsATFLZSrCPUoIf5rmwJqw5r3+Y9AC0pZS5QBSlgjomlp219bHxkkU2Aw6x+I
-         NkgqPkm2sl2Q0lRL34ZUcpiZh2JxBRkaN5K/UDqhGwKvraJ4XZ+KQZdUaAH+UolwWzN6
-         8MgA==
-X-Gm-Message-State: APuU4Z+k1pk6qnstWPq7QZ/+2bqs3eizuUdx9GJYtkCqyiW52rsETdFT
-	+FDYqaM8D5lpqLKY3OlJ/zEfL/nAVvpiiV0TKmq0nSdxN94g0I3uy8jaFYWZibXUZU8=
-X-Gm-Gg: AZFdTZcv106O8pCe3MPSesYzJ4R7a0rg4n0lSHXMtZ7m7PijjJNJaqHKScKzS97xYN4
-	zIWTkRWNWpno4fvlc6Z0AcZmSNXVwVIzUFxmSOhzlqOTcnXEX2AlYmisF8yvUodVn4DKWoddy7o
-	uEwZR36mo5MYcMuavGj5ytAbZe20AA6zsyWblepnP9gJ51KggX2dxGoK8VWtb+PKhDT1a4yazJm
-	K9ckSHrIgdkLeCMgAN8jPO1qjWcucWGYCokCfoyNiI87riFKYKMZBt1VpAOd4LqYhuMoaWt37jn
-	QD/il7VH7kLNlImknSc/d1LltrQf5f6W9+xIE6N5ZfhiftkB9FMvM2ojqdoUcTjC9jCp29B83SF
-	iaftg4GmRu3AkDaq5U7gNZ7qH3nHSZB4b6jNOwDEZCWGM/N22lGcEjHns6dzH6zxJWcw/KjDML9
-	7jo6z5Yi3X2Yf5TUp7w9rSggr3AY7pLIV/UCyhpV/tkmmDe5+gkklpzDg5+D1Hp60T8Qz/YNvdB
-	pDFB/f8RErGTpcGiVlBTU6KUlKeUYBgVkLwnVEwjsEwwPJzh4qM8ZSLIISGEcr9E9+2ZSCU9dmc
-	yrguTNe5FRn/B734MELFvn4bz0FhRYLVo8cYmgOLCZVIQPLuaTb249cMihBPh7ER9qGnqTyHoQn
-	mWrXqeg==
-X-Received: by 2002:a05:600c:154c:b0:4ad:5ec2:d3b3 with SMTP id 5b1f17b1804b1-4bb887f43d8mr654577105e9.1.1796051513701;
-        Mon, 30 Nov 2026 07:11:53 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm67217317f8f.20.2026.11.30.07.11.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 07:11:53 -0800 (PST)
-Message-ID: <32381389-f6ae-4a1e-b3ed-bcc445430a5a@6wind.com>
-Date: Mon, 30 Nov 2026 16:11:52 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBW4Fzdl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C271F000C1;
+	Mon, 30 Nov 2026 15:12:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796051565;
+	bh=JRYUi31wR+P/vOfP920/RFQ+pGiXW1it1lYMWtw5yO8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PBW4FzdlPASyHgrm8y5sNpuMFYFtM6AOVY1Mm3GgstC+YVceJ31eNu37f7Ko8ODqV
+	 rjby5CWm6qq2cjonHmjKuCn71SKIuJICwZV0uRCk2YhZyf0smXTf0T4eaEadke7/EF
+	 v2EU8EZlALtlj9GQryBbVojcJAPwcaG1tPxuMn7Kam10rn2vzHNtsImY01AG4O80G9
+	 VjedGfB8ilpAHOKXEiSXd3rwysol704XkQEslcW5zIKU4sgbLZSzKQPyYt3jo0G+zE
+	 amqufeqqXZnU0B0egTDrkEbiYzZt345E3zDfpMPXjtnEa7q72El2qdYmsvoEd15dkb
+	 ai0sCQ5p6Tozw==
+Subject: Re: [PATCH net-next v16 07/15] net: dsa: realtek: rtl8365mb: set and
+ get VLAN 4k for family D
+From: netdev-bot+sashiko@kernel.org
+To: namiltd@yahoo.com
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+Date: Mon, 30 Nov 2026 15:12:44 +0000
+Message-ID: <179605156446.3146.2067251065745661227@kernel.org>
+In-Reply-To: <388e3024-0731-4113-a25a-1e739d6a0c39@yahoo.com>
+References: <388e3024-0731-4113-a25a-1e739d6a0c39@yahoo.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,86 +67,185 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH net] vrf: pull the full IPv4 header on xmit
-To: Xiang Mei <xmei5@asu.edu>, David Ahern <dsahern@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, co+bfd69dd4e073f1e9@bugs.sh
-References: <20261129013404.3192386-1-xmei5@asu.edu>
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Content-Language: en-US
-Organization: 6WIND
-In-Reply-To: <20261129013404.3192386-1-xmei5@asu.edu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Le 29/11/2026 à 02:34, Xiang Mei a écrit :> A frame sent on a VRF device with
-AF_PACKET carries an IPv4 header
-> written by the user.  vrf_process_v4_outbound() makes sure the first 20
-> bytes are there, but never checks that the packet is as long as the
-> header says it is (ihl * 4).
-> 
-> With a transport-mode ESP SA, xfrm4_transport_output() strips ihl * 4
-> bytes from the front of the packet.  If the packet is shorter than that,
-> skb->len wraps around to ~4G and ESP walks off the end of the
-> scatterlist.  An unprivileged user can do this inside a user + net
-> namespace:
-> 
->   Oops: general protection fault, probably for non-canonical address ...
->   KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
->   RIP: 0010:scatterwalk_ffwd (crypto/scatterwalk.c:191)
->   Call Trace:
->    crypto_authenc_encrypt (crypto/authenc.c:201)
->    crypto_aead_encrypt (crypto/aead.c:91)
->    esp_output_tail (net/ipv4/esp4.c:600)
->    esp_output (net/ipv4/esp4.c:675)
->    xfrm_output_resume (net/xfrm/xfrm_output.c:562 net/xfrm/xfrm_output.c:597)
->    xfrm_output (net/xfrm/xfrm_output.c:656 net/xfrm/xfrm_output.c:837)
->    __xfrm4_output (net/ipv4/xfrm4_output.c:28)
->    xfrm4_output (./include/linux/netfilter.h:314 net/ipv4/xfrm4_output.c:33)
->    vrf_ip_local_out (./include/net/dst.h:471 drivers/net/vrf.c:485)
->    vrf_xmit (drivers/net/vrf.c:537 ... drivers/net/vrf.c:568)
->    dev_hard_start_xmit (net/core/dev.c:4084)
->    __dev_queue_xmit (net/core/dev.c:5101)
->    packet_xmit (net/packet/af_packet.c:274)
->    packet_sendmsg (net/packet/af_packet.c:3209)
->    __sock_sendmsg (net/socket.c:818)
->    __sys_sendto (net/socket.c:2283)
->    __x64_sys_sendto (net/socket.c:2286)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
->   Kernel panic - not syncing: Fatal exception in interrupt
-> 
-> Drop the frame unless all ihl * 4 header bytes are present, the same
-> check ip_rcv_core() does for received packets.
-ip_rcv_core() also rejects a header with ihl < 5. It would be nice to add the
-same check here to ensure the IP header validity.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 193125dbd8eb ("net: Introduce VRF device driver")
-> Reported-by: co+bfd69dd4e073f1e9@bugs.sh
-> Signed-off-by: Xiang Mei <xmei5@asu.edu>
-> ---
->  drivers/net/vrf.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
-> index 79d433f49f80..9453c26aca97 100644
-> --- a/drivers/net/vrf.c
-> +++ b/drivers/net/vrf.c
-> @@ -496,7 +496,8 @@ static netdev_tx_t vrf_process_v4_outbound(struct sk_buff *skb,
->  	struct net *net = dev_net(vrf_dev);
->  	struct rtable *rt;
+Low priority / nit picks for your consideration:
+
+- [Low] In rtl8365mb_d_vlan_4k_set_ivl()
+  (drivers/net/dsa/realtek/rtl8365mb_vlan.c), nothing guarantees the LUT…
+- [Low] The comment above rtl8365mb_d_want_ivl()
+  (drivers/net/dsa/realtek/rtl8365mb_vlan.c) says "@port/@filtering…
+
+--
+
+net: dsa: realtek: rtl8365mb: set and get VLAN 4k for family D
+
+This adds two-word CVLAN pack/unpack helpers for family D. It also makes
+IVL_EN follow a switch-wide policy: IVL while any user port is VLAN
+filtering, SVL otherwise. When a vlan_filtering change flips that policy,
+IVL_EN is rewritten on the entries tracked in the new vlan_4k_used bitmap,
+and the dynamically learned L2 entries are then flushed on all user ports.
+
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> index 566c6bc1449af..e923c7f3bb0a1 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+
+[ ... ]
+
+> @@ -277,6 +325,131 @@ int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
+>  				     data, ARRAY_SIZE(data));
+>  }
 >  
-> -	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)))
-> +	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)) ||
-> +	    !pskb_may_pull(skb, ETH_HLEN + ip_hdr(skb)->ihl * 4))
->  		goto err;
->  
->  	ip4h = ip_hdr(skb);
 
+[ ... ]
+
+> +/* Family D has no EFID. Use IVL while at least one user port is VLAN
+> + * filtering and SVL otherwise. The family D L2 helpers added later in the
+> + * series use the matching key for static FDB/MDB entries. @port/@filtering
+> + * override the state of the port currently being changed, as DSA updates
+> + * dp->vlan_filtering only after the driver callback returns. The result is
+
+[Severity: Low]
+Does this describe the DSA ordering correctly for every call of
+.port_vlan_filtering?
+
+In dsa_port_vlan_filtering(), the restore path calls the driver a second
+time after dp->vlan_filtering already holds the new value:
+
+net/dsa/port.c:dsa_port_vlan_filtering() {
+    ...
+	} else {
+		dp->vlan_filtering = vlan_filtering;
+
+		err = dsa_user_manage_vlan_filtering(dp->user,
+						     vlan_filtering);
+		if (err)
+			goto restore;
+	}
+    ...
+restore:
+	ds->ops->port_vlan_filtering(ds, dp->index, old_vlan_filtering, NULL);
+
+	if (ds->vlan_filtering_is_global)
+		ds->vlan_filtering = old_vlan_filtering;
+	else
+		dp->vlan_filtering = old_vlan_filtering;
+    ...
+}
+
+The code still seems to work in that case.
+rtl8365mb_d_vlan_4k_refresh_ivl() reads the current state through
+rtl8365mb_d_want_ivl(ds, -1, false). That value comes from the
+already-updated dp->vlan_filtering, so it matches what the forward call
+left in hardware.
+
+This only works because the ordering is the reverse of what the comment
+says. Could the comment be corrected so that later changes do not rely on
+it? One example would be caching the IVL state in the driver.
+
+The later commit "net: dsa: realtek: rtl8365mb: make L2/LUT access work
+on family D" repeats the same claim in the undo_refresh_ivl comment in
+rtl8365mb_port_vlan_filtering():
+
+    DSA updates dp->vlan_filtering only after this callback
+    returns, so old_ivl is the state before the change.
+
+In the DSA restore call, old_ivl is the state left by the forward call.
+It is not the state from before the original change.
+
+> + * switch-wide: a VLAN-unaware bridge that shares the switch with a
+> + * VLAN-aware one also gets IVL (known limitation).
+> + */
+
+[ ... ]
+
+> +int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl)
+> +{
+
+[ ... ]
+
+> +	for_each_set_bit(vid, priv->vlan_4k_used, VLAN_N_VID) {
+> +		ret = fi->vlan_4k_read(priv, vid, &vlan4k);
+> +		if (ret)
+> +			goto rollback;
+> +		if (!vlan4k.member || vlan4k.ivl_en == want_ivl)
+> +			continue;
+> +
+> +		vlan4k.ivl_en = want_ivl;
+> +		ret = fi->vlan_4k_write(priv, &vlan4k);
+> +		if (ret)
+> +			goto rollback;
+> +	}
+> +
+> +	dsa_switch_for_each_user_port(dp, ds)
+> +		rtl83xx_port_fast_age(ds, dp->index);
+> +
+> +	return 0;
+
+[Severity: Low]
+Can a failed flush go unnoticed here? The commit message says:
+
+    After a successful switch-wide IVL_EN change, flush the dynamically
+    learned L2 entries on every user port, so that none learned with the
+    previous SVL/IVL key remains ... Such entries must not occupy LUT
+    slots or become visible again after a later toggle.
+
+rtl83xx_port_fast_age() returns void. When l2_flush fails, it only logs
+the error:
+
+drivers/net/dsa/realtek/rtl83xx.c:rtl83xx_port_fast_age() {
+    ...
+	ret = priv->ops->l2_flush(priv, port, 0);
+	mutex_unlock(&priv->l2_lock);
+	if (ret)
+		dev_err(priv->dev, "failed to fast age on port %d: %d\n", port,
+			ret);
+}
+
+rtl8365mb_l2_flush() can fail on a regmap write or on a busy-poll
+timeout. In that case rtl8365mb_d_vlan_4k_set_ivl() still returns 0, and
+rtl8365mb_port_vlan_filtering() reports success. The dynamic entries
+learned under the old key then stay in the LUT until hardware aging
+removes them.
+
+> +
+> +rollback:
+> +	/* Best effort: restore the entries rewritten so far. IVL_EN is
+> +	 * switch-wide, so before the scan every entry in use had the old
+> +	 * value (!want_ivl) and every entry below @failed that now has
+> +	 * want_ivl was rewritten above. The entry that failed is included:
+> +	 * its write may have reached the chip before the error was reported.
+> +	 */
+> +	failed = vid + 1;
+> +	for_each_set_bit(vid, priv->vlan_4k_used, failed) {
+> +		if (fi->vlan_4k_read(priv, vid, &vlan4k))
+> +			continue;
+> +		if (!vlan4k.member || vlan4k.ivl_en != want_ivl)
+> +			continue;
+> +		vlan4k.ivl_en = !want_ivl;
+> +		fi->vlan_4k_write(priv, &vlan4k);
+> +	}
+> +	return ret;
+
+The rollback path has a similar gap. It returns IVL_EN to !want_ivl on
+the VIDs that were already rewritten, but it never flushes. Entries the
+chip learned under the temporary want_ivl key on those VLANs would stay
+in the LUT.
+
+Should this path also flush the user ports? And should a flush failure
+be returned to the caller rather than only logged?
+
+The outer undo_refresh_ivl path added in "net: dsa: realtek: rtl8365mb:
+make L2/LUT access work on family D" calls set_ivl() again. That does not
+cover the internal rollback here or a failed flush.
+
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/aebcc7f6-d5f8-4157-b63a-e2e707d9859b%40yahoo.com
