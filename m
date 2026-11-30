@@ -1,47 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060140;
-	b=vHROWqHt6029HsLH7lSlJjrDedJIslV5ZXVadU51qg4b2LjAB7s+YhzsMtH9WkNpB2Fq
-	 yf+ewT067iKiJ147Ur752dcmHaLmyOcvnTPFmSZDF6pTme7vSs9Fm0itl/YAXka0dt2sf
-	 vzgKP5wySmMfzmGs1szcvIjs0yZ1795/0nyJjBwsZRreDzxh+ix+Il3DIEgm97VqdJuH6
-	 Xxc4IgHHLVxPBBj8Aonl/dhhODuQEhr3c5YdcptSo6hv+zrcRG5i6qOAkshzUJXQ+OWqE
-	 MOvCMtQ1WCqEINlOaZ2p5ho/TJzhtDi3cTo0lFIdo8nPf65nf/hW94uT0WAhQmnJwjA==
+	t=1796060196;
+	b=UXaRhkJjjI0hg9GBk6kKwhz090Sa7Dyd756ftwiWYvtPoWFiZ2LreKdV7coZ9wByF5sZ
+	 1hS5ACSaycq1EoynYbi7WMq0Nlr1lZtBHKFMIbqcos8qBbS/2PgkebKHvt/bK+CJTQyAe
+	 UraMOqdYxUnx1NjtoJOHch/MEXU6JiZzOBkMgHpLeI0vt8Ecy2WX8+t24cuDJElbXb49e
+	 RMiH7zOlj1HYtXUtTDEH48qTzrTn/z2DgxEOH9XEwmqlRRhG49FulvAOy6LPhCl7kOvps
+	 1yDrdpeQfSsDwaKlrfHksaAd1HGrH6fpQ9iisFdB2rvqWMJTGK4Sh4N7dpxpw4/ZC6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060140;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2eoFSez/THgZZ5t1Qv4DI0HacUzdZI1nkl8ycZRAMs0=;
-	b=lUo5Ji5ad8ij76T1z0k92AZR7osdZEKftagFsjvQ5UxMOUtqTPZYo+txISduRB2Ie34I
-	 L4oj8tDhFO0S19mlvD5pSEjF0M+sOQcRF9IlAci3Lbsdub9yoKpp4VJ6eQqvgXwAaYQam
-	 AAdHZm/w7Ak7bVSsMgzOABNOwOdGD2lnkVMdgqWNMfOweTd62VLQw61/ncszBSLaqQUx4
-	 0mDgMimqNxiMZjJ3O+9mOjy1kG0FrPk5gPeqyMvbVi+xO2kDBWdmi1sJXQDQdD+3Uo7AB
-	 9bf8o8iTWGp3wBCaxqVB+YpktoxDNe4kAv2QuvdluFFBrbLnue6hvuFbWnewOOKk6ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060196;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XgkZvR8AJevoy0RxzcR61uyxyAVDfD/QX7iLRvmcLjI=;
+	b=5WyvUkNtIAjPDZpz62pZ00y3SO2fkhCDv6XJtu67h5qR5Yt3VRLROknXgbmpxJW8K2r6
+	 EEqRonXp4BB6o/5pPzFvLWBhSUo/Kxv1dV2+r6CD0j91RbanAtizjPoYvbBjfHkv1ocng
+	 Z16V34vh5UNT738sopqEf+/e85B7W7quLHcOIhp5ocELwgSsUsIRmb465Q3h/T+jPKk0e
+	 mM7IqaNSNDrGefvZ4OxEkUcrQZD1Fooz6GD1epdkDmTKkoXOLIQNgaDMe8nGDahRfjCf3
+	 8jjhFrkh7nXMVIjMcz0ylrSYfqD66Je4vgX6+4AfwQ/brdMytdhXZmSGvTIR3C46TSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnHKZmS0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlAJt9+E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CBD606A334;
-	Mon, 30 Nov 2026 17:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C9C6606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 17:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnHKZmS0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FDA1F00919;
-	Mon, 30 Nov 2026 17:35:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlAJt9+E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54491F00896;
+	Mon, 30 Nov 2026 17:36:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796060140;
-	bh=2eoFSez/THgZZ5t1Qv4DI0HacUzdZI1nkl8ycZRAMs0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cnHKZmS0BMdw1EaMXUYDOFZtyvpXa/w+bFQCh18JA2kyb+Xgb/EYu0PagAT32NLWD
-	 mXYCFDjCrQUWoXu5F7M8Yy32Q5zIO6CqB5aizFR/tVKXFUC6xCiBHMDgyDMRjkSw0T
-	 cD6YGfPiXsfi+Rcwlnv0X6DXe/YoelpYb0EW0AXhlqfHQ3MMSEfL5Y3a5yhvsppbzV
-	 vPgWRHzwbC4plaCnkpU3GyP6YnBqMRwOBbyCAxtEkNrXvjUN0j21gqlzwP/sUetlo3
-	 iafrWhp+ydQexNGXs4Qv09gGMbWH1uFFJM/lvBwQaxrkjJSrgiukAR0TQxTmUgZWq8
-	 8wP3V6aDfrJgA==
-Message-ID: <5db262d9-37e0-4c43-9037-fcece96f82ba@kernel.org>
-Date: Mon, 30 Nov 2026 18:35:33 +0100
+	s=k20260515; t=1796060195;
+	bh=XgkZvR8AJevoy0RxzcR61uyxyAVDfD/QX7iLRvmcLjI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VlAJt9+EutfGvrO0JbrOWFCR94KFS5cY5sCpc52bLwuJjhoDHxRNnLpJJfd8el0Zs
+	 mfQY80RuSWcsKKAibElSNz7WFguBixnCuIEAa+u8SezaeuK0oje98/QyFEHc3JXnLJ
+	 fhTFKdn96/kRf0b7OiRcRTfihIyw37A49dRU0Q5eDGU4j3qmYW5gefVX0QAvt1Ql5l
+	 B/99T9eE0gQ5iK8lFL5FPy5t78GRcxu833clsC4n+ZY7SGOJ+mbyW3iRSca0ls8a2S
+	 SUlareLqPGl9kscrhTdNKbe4+Kbb+lwvG6SlUqaI9cmSp7yz5586F8GuUUWqZ392sk
+	 XmGwQ4XTSwzDA==
+Subject: Re: [PATCH net-next v2 2/5] net: remove header_ops->validate and
+ dev_validate_header()
+From: netdev-bot+sashiko@kernel.org
+To: willemb@google.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ elder@kernel.org
+Date: Mon, 30 Nov 2026 17:36:34 +0000
+Message-ID: <179606019437.3146.10783592066760126998@kernel.org>
+In-Reply-To: <20261129163327.893403-3-willemb@google.com>
+References: <20261129163327.893403-3-willemb@google.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,89 +63,174 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v2 0/5] lisp: add a LISP (RFC 9300) tunnel device
-Content-Language: fr
-To: vjardin@free.fr
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- Nicolas Dichtel <nicolas.dichtel@6wind.com>, Simon Horman
- <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Danielle Ratson <danieller@nvidia.com>
-References: <20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Vincent,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-On 28/11/2026 01:41, Vincent Jardin via B4 Relay wrote:
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-(...)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> The lisp support of iproute2 is a separate series, for
-> iproute2-next. The tests are skipped without it:
-> 
->   https://lore.kernel.org/all/20261127-iproute2-lisp-v1-0-df8ea175bc06@free.fr/
+- [Medium] packet: re-reading hard_header_len in packet_snd() and
+  tpacket_fill_skb()
 
-@net maintainers: just added on the CI side, it CI should now stop
-skipping the new tests.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  rewrites the exact comparison involved and keeps it inconsistent.
 
-I don't know if I can reset this series to "active", let's try:
+--
 
-pw-bot: new
+net: remove header_ops->validate and dev_validate_header()
 
-Cheers,
-Matt
+This commit removes header_ops->validate and dev_validate_header(). AX.25
+was the only validate implementation and has been removed, and the
+CAP_SYS_RAWIO bypass is also gone. The three af_packet callers now compare
+directly against READ_ONCE(dev->hard_header_len).
+
+> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+> index 037b4e55ca3df..0ea3036bee249 100644
+> --- a/net/packet/af_packet.c
+> +++ b/net/packet/af_packet.c
+
+[ ... ]
+
+> @@ -2664,7 +2664,7 @@ static int tpacket_fill_skb(struct packet_sock *po, struct sk_buff *skb,
+>  		err = skb_store_bits(skb, 0, data, hdrlen);
+>  		if (unlikely(err))
+>  			return err;
+> -		if (!dev_validate_header(dev, skb->data, hdrlen))
+> +		if (hdrlen < READ_ONCE(dev->hard_header_len))
+>  			return -EINVAL;
+
+[Severity: Medium]
+This patch did not introduce this issue, because the removed
+dev_validate_header() read dev->hard_header_len the same way. Since
+these three checks are being rewritten anyway, could they compare
+against the local hard_header_len snapshot rather than doing a second
+READ_ONCE()?
+
+packet_snd() takes the snapshot once and lays out the skb from it:
+
+packet_snd()
+    hard_header_len = READ_ONCE(dev->hard_header_len);
+    if (sock->type == SOCK_RAW)
+        reserve = hard_header_len;
+    ...
+    linear = max(linear, min_t(int, len, hard_header_len));
+    skb = packet_alloc_skb(sk, hlen + tlen, hlen, len, linear, ...);
+    skb_reset_network_header(skb);
+    ...
+    skb_reserve(skb, -reserve);
+
+Take a SOCK_RAW socket on a device that has header_ops. The network
+header stays at offset reserve from skb->data. Suppose
+dev->hard_header_len shrinks between the snapshot and this check, for
+example through ipgre_link_update() when GRE key/csum/seq flags are
+dropped. A frame with len below the snapshot, but at or above the new
+value, then passes. skb_network_offset(skb) ends up larger than
+skb->len and points past skb_tail_pointer(skb). Is everything after
+packet_parse_headers() and packet_xmit() prepared for a network header
+that sits beyond the end of the packet?
+
+packet_sendmsg_spkt() has the same pattern. It keeps hard_header_len
+across the unlocked sock_wmalloc() and the retry lookup, and it uses
+that value for the headroom and the MTU checks. The retry lookup by
+name may resolve to a different net_device. Even so, the length check
+re-reads dev->hard_header_len. The layout there resets the network
+header when len < hhlen, so the effect looks limited to the check not
+matching how the skb was built.
+
+The tpacket_fill_skb() hunk has the same mismatch. There it is worse,
+because the skb can go out with linear bytes that skb_store_bits()
+never wrote.
+
+Triggering this needs CAP_NET_RAW to send, plus CAP_NET_ADMIN to
+reconfigure the device concurrently. Would something like this be
+enough?
+
+	if ((sock->type == SOCK_RAW && len < hard_header_len) ||
+	    !skb->len) {
+
+and in packet_sendmsg_spkt():
+
+	if (len < hard_header_len || !skb->len) {
+
+That would make all three checks match the value used to size and lay
+out the skb, which is what the earlier "packet: use consistent
+hard_header_len" changes seem to have intended.
+
+[Severity: High]
+This is a pre-existing issue that this patch did not introduce. Since this
+line is being rewritten anyway, should it compare against the
+hard_header_len parameter instead of reading dev->hard_header_len again?
+
+The linear area just above is sized from a snapshot that tpacket_snd()
+takes once, before its frame loop:
+
+tpacket_snd()
+    hard_header_len = READ_ONCE(dev->hard_header_len);
+    ...
+    do {
+        ...
+        copylen = max_t(int, copylen, hard_header_len);
+        ...
+        tp_len = tpacket_fill_skb(po, skb, dev, data, tp_len, proto,
+                                  addr, hlen, copylen, hard_header_len,
+                                  &sockc);
+
+In tpacket_fill_skb(), skb_push() and skb_put() set skb->len to copylen.
+However, skb_store_bits() only writes hdrlen = min(copylen, tp_len) bytes.
+
+Suppose dev->hard_header_len shrinks after the snapshot. A SOCK_RAW
+TX_RING frame with tp_len between the new value and the snapshot value
+then passes this check. to_write becomes 0, so no frags are added. The skb
+is sent with bytes [tp_len, copylen) never written, and those bytes come
+from sock_alloc_send_skb(), which does not zero memory.
+
+One way to shrink it at runtime is ipgre_changelink()->ipgre_link_update()
+on a GRE device that has header_ops, when key/csum/seq flags are removed:
+
+net/ipv4/ip_gre.c:ipgre_link_update() {
+    ...
+	if (dev->header_ops)
+		dev->hard_header_len += len;
+    ...
+}
+
+In that case len is negative. ipgre_xmit() then pulls only the current
+tunnel->hlen + sizeof(struct iphdr). Couldn't the leftover uninitialized
+bytes then be sent as GRE payload, and also be visible to packet taps?
+
+The race window can be wide, because tpacket_snd() keeps using the
+snapshot across wait_for_completion_interruptible_timeout(). The trigger
+needs CAP_NET_RAW and CAP_NET_ADMIN in the netns, and an unprivileged user
+namespace provides both.
+
+The removed dev_validate_header() read dev->hard_header_len the same way,
+so this patch does not change the behavior. The snapshot parameter has
+been in scope here since commit 21b5953e7494 ("packet: use consistent
+hard_header_len in TX_RING send path"). Would something like this close
+it?
+
+	if (hdrlen < hard_header_len)
+		return -EINVAL;
+
+This check is still unchanged at the end of the series, after "net: remove
+unused net_device::min_header_len".
+
+packet_snd() and packet_sendmsg_spkt() have the same mismatch between the
+snapshot and the second read. They copy the whole payload, though, so the
+effect there looks limited to an inconsistent network header offset rather
+than uninitialized bytes.
+
+>  
+>  		data += hdrlen;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129163327.893403-1-willemb%40google.com
