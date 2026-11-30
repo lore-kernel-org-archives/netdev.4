@@ -1,67 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022117;
-	b=UH+zl6j6YaUavVqyif5xW+9oF47YrtKh1K9/zNLB7GLY/5FaO0y0giT8bK1E3YPe25A1
-	 a1LCZw4q1CE86+Fma6e3EqW52QV2AX5GVwvJvANgLiUubK6ASoEL6QusWS5JIcRjQ+BGB
-	 mfgnePAQSwCAVk2iVF4rwyfjkUD8b1OAxCwumDYOE40StW0wKRFFH9nKHV+0k39QtvCiQ
-	 yZYdm7e34Y0QBYnIYWKIXHEJ0DoqzWMa4Tt1Tz3EM1/RFHAQUO06y5hWztebRrYGTUnDD
-	 xINoWZ1Y6a7leX7/JG9ZLdXlBRsaFVfsZDzvf7ox8F9sQP6B3epMNNOhbmsWxz4Sqsw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022117;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Date:From:To:Cc:Subject:
-	 Organization:In-Reply-To:References:Message-ID:X-Sender:User-Agent:
-	 X-Spam-Status:X-Spam-Checker-Version:Content-Transfer-Encoding:
-	 X-purgate:X-purgate-type:X-purgate-ID;
-	bh=yUWseaE4pHcfIrzTxZRRTwHj+4sq9IbTS6ra8FUAyrQ=;
-	b=qzdOTa8H+iZNUNQOQ/iuP6LgKvtSRIzdf6aDXF/4oWb5U1XqVtYRDZlVxAGvN/ENBqdo
-	 VqMmvxxmD0zoHAr4hwtVxBpa3W/Peqxw8hzZengGz+M2NFToAIx0UtcrFhPMEDTPXA1jj
-	 hekvlj2AvXLzjOf6i/bhe6w+y8uIIvNkrFc8fr4icIFYKDiYTNhckzfGnXm/+HeuA2hwV
-	 ouQJuBVCT3oy83Mww9PxIis96f8wybye7S/QQZtos/8vWDaMNCwaXMlljaNr5fegA1K0Y
-	 f3NvRzyIEbbvF+a0vtFTCdHLCol+V7rYp83q4OZ5Uokbppq4WUzXCvNhsjPIjyuf21Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=temperror header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=rZn2iN9q;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796022265;
+	b=0VOpfXR6UlVqxMQ+ILjg19ERB65kihxBcGb+XwEbTmgOt2lKuWzQ4iCbqxAR6uro7VFX
+	 VE7MgGw+jr1dud51aDVQsElHvFP+dc9pTTSPgxpMHR6Gk+VyKUaPH/IQNpvtFllQMfNgE
+	 f3qQy2LhhGea1nbm/HVTvFHb+m7Fro7l6UtuvbJnOWEHmaXCwLKtO4/uvfSLRwp/CpnBo
+	 UBO8Wyw4O8cQ2vQJjAxc+SvyJz1yiEJ9kecB12dRpt72unD/aTa1KBcX1hUh8Gpc6JbW0
+	 O+7+JumM27xo6gwZYgTQhNte9ebI4rbDB8rN4Q91+dzhH1R+x48mzZUt/1Szm6wWYkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022265;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=MO6n9xGcHev5jZwlV/pdIHefZTFQMXyslQqbLRe0rf8=;
+	b=hdQds0+WrX5AZW3KYHLEgyPwkUknR87bUWlW0Wlz5uO+GY/h7GzmPU30tMROj9QQMkfG
+	 V7G4oUrJgMgxkC+iakgXKKb81JitdJebJ2o4bVnTxJOtSnxxF+AIDBLPIbCiZh0nk2oPW
+	 lhRd5B3OyhR1xv6qY52pxPECvd+q43xCkeXwuK13MgVeB4hvHBBH2Q/toHNFBkxsHhgY1
+	 LHyCvPG+aSXkmT470iaj7AfFXluTALsFB6OGt4jnwsFF8MKPpXrjG/mDTt6LGN6lB+a2s
+	 gIh8VaSzEK5eKyJcU74/j4h8TaNCz6Bb1Ky9tfh6zTqoFjHNl+zrJJeK07T9O4eBs/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JqIvNGCT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.15
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011015.outbound.protection.outlook.com [52.101.70.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF2C606A31C;
-	Mon, 30 Nov 2026 07:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF2C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0010B606A31C
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 07:04:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0010B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=rZn2iN9q
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=68083b2ac5=ms@dev.tdt.de>)
-	id 1xXvOX-009dxK-Ev; Mon, 30 Nov 2026 08:01:49 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xXvOW-00DOoP-S1; Mon, 30 Nov 2026 08:01:48 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796022108;
-	bh=yUWseaE4pHcfIrzTxZRRTwHj+4sq9IbTS6ra8FUAyrQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=rZn2iN9qAwI14FIgQWm0RN5dzJz32LKLK2+gWTvqSw+dAt+7mbmgoymKcYDawxdC+
-	 cO5kneim0yagJmHhwbqIvH0jmx6t+iWkxNIW0Dr8MboKTrsh8LvP9N3p+uS7LMoJmx
-	 cREwmelOKGY6FehCYnm119nqMmtRdiFmIt8sUf45JZdU01BSrZNUHiFnZiGKbY7pfi
-	 DsAHeTsWfMM/4fGe2mkSeFlIJqJP6EhdM0JPXeA3QKgZ8rkULtiJIO16BNbHQDbe8l
-	 Cy+/k74SBRm/3CxuC/FySfGbHS/Yh6/wZjutppPUtkMXeqxLDJkq4xak7/vHtuJbfv
-	 9/13aEE+5F8Bw==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id 4EF3D240040;
-	Mon, 30 Nov 2026 08:01:48 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id 47A59240036;
-	Mon, 30 Nov 2026 08:01:48 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 1C32D2A686;
-	Mon, 30 Nov 2026 08:01:48 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=JqIvNGCT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pYewqh1gAoIe5cmZ73yLbec8rMuNhViv1FNgJG1tOly/6zBETR4157/QtzeIofEdkx+VtjoVhmsjjZIFmJZCCXZa3gn+jeLa7/EGOk5Jwa2LQ4gNYG0hkObZeQFofAXelAzVTN+HdwxHvxi0sX+2YxQBHgIOmuAuTJuCVZLwsHgWIWyeg7YIfvu94A3sEh7AEGn1+2jUTwiR2GDdLSFRmU2gkNaCZO9QPygdl1xvu8MWjMUEz59fl5rGM7gYrAWtbcQRbMKbjdii9EwGRxz3hWbyp/xaeTNXaPlBPTOojpiS9XrkU1lV/v9JthW6BsKyGn+rp/aBsSuT8C0TT+nPIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MO6n9xGcHev5jZwlV/pdIHefZTFQMXyslQqbLRe0rf8=;
+ b=dpD0su3g12XG6PQrsWYhi85u5oELNQl0QrMBiwNscoYzcIyTRx7oa3hrtoo7k2Ytb8naGEstPtrCnXAoOlIGz0U6uCRZDWgYPFPl9Wkg5RY3JARLBk3o7/75bbhaNB065bMwCFGV3mfzKl1hXKZGHBuZcc+OApzVDkdGhCt40RFr4uCBi8I/IX3KKFeSroLu7UigV+sBdP7EFiznLSpRxkc21RaENDZE6PutYXYWzE2SDuHYPFuS/Q6x0nAjA17ZZJjVMw2sUE/s4LUI2pfa4ScDcCQCFnn6l/05RCOOHcUasHMhYf6djVgp2XLZ3NDjgLm44MGCkZA2sN50lUdEng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MO6n9xGcHev5jZwlV/pdIHefZTFQMXyslQqbLRe0rf8=;
+ b=JqIvNGCT9z/qayLcMh+1+UKosty8+8/ucfnQDzskQJKWO8Ia55xQIH40mPGxmLsqd0K1kL74hyqAGhkCA4MTLHp605BZ+mzkjRTF6FJxMrUETyAhc0FELHi0LhrHwNR9jcqrELHC0sfcpQRGTApndcpI1hXcdXJxgKZq1fHFKo93+Q/PyBm1HbPAvmg6B0SpZVQIAw9qU6mAOxhF6HKbOFO5HDbmaKYBm7aObFN89QIPf1ilW9QRJyX4Qmgnp7SdEHQJOnDvu91v5hKqNRsD4XW/TP0dZrFHMLRv6jcT/F6uCOoQlLLSl6PlKAa+55DFG/Pq3cJYwphUyFM/o9KyqQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
+ by AMZPR04MB664940.eurprd04.prod.outlook.com (2603:10a6:20b:7ca::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 07:04:22 +0000
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 07:04:22 +0000
+From: wei.fang@oss.nxp.com
+To: xiaoning.wang@nxp.com,
+	andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Cc: wei.fang@nxp.com,
+	imx@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: [PATCH net-next] net: dsa: tag_netc: improve log printing in netc_rcv()
+Date: Mon, 30 Nov 2026 15:09:19 +0800
+Message-Id: <20261130070919.2250959-1-wei.fang@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI3PR01CA0013.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::12) To VE1PR04MB7216.eurprd04.prod.outlook.com
+ (2603:10a6:800:1b0::22)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,46 +103,89 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 08:01:48 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-To: willemb@google.com
-Cc: Yu Gao <SuperSkidder@qq.com>, netdev@vger.kernel.org,
-	linux-x25@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Xie He <xie.he.0141@gmail.com>,
-	Hillf Danton <hdanton@sina.com>,
-	syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com,
-	syzbot+8328573e4d0514392471@syzkaller.appspotmail.com
-Subject: Re: [PATCH net 0/2] net: lapbether: fix lock cycles reported by
- syzbot
-Organization: TDT AG
-In-Reply-To: <willemb.1ecc71273e778@google.com>
-References: <tencent_AD34C10B65771ADD86725F3221EE31778507@qq.com>
- <willemb.1ecc71273e778@google.com>
-Message-ID: <b6f6ff77acd2ea23efc7dc9bae0a3f77@dev.tdt.de>
-X-Sender: ms@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-Content-Transfer-Encoding: quoted-printable
-X-purgate: clean
-X-purgate-type: clean
-X-purgate-ID: 151534::1796022109-7B550B36-B6F956B6/0/0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|AMZPR04MB664940:EE_
+X-MS-Office365-Filtering-Correlation-Id: 26dcbdbf-fac4-4219-6259-08df4eb028d1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|23010399003|366016|11063799006|18002099003|3023799007|56012099006|10067099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261022113327099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	lgJ8dPakVPYCRVpMRoiQOZx8i1ecVxdcH8xeotMJYAySGe9LS2Ps1fDadL4kb2HieySL0iJqfx9Lo/iTIMmfCctniEaBBDqq8AuWC1WooN932YmWKe/ayLiEIZQhLCwGzmDwZCm5W6+dSwNMkJQs7IRpmGSnBtS85TPAJhHLMEtAMFLHvf3og1L30xVTusUGRz5kdxA7685r7VAX/wRa2gzv2wXm8pEP4D7PfZbtJil0491xvrRLvUwis9ph+UYfrlCmrfdRPeDHXp7r3oiPtfN2ttF8h437gNwkOiVW//fk1H4waHWQ0hknjS0ac8Xa0oL16JY29AxEkaHFRaKNYpMbeeo/2ngCRq6iWbrinomIb2LV9Nqu1oNSz51j6rxc4Rm42V39BK23mUdaRMtT0eNII5H+MGHI8JXFEOguO2mxdkQZQbYjMwkayrZZOFsFq2+/dogDhStSFri/IkJAaXnzlTDTDAmapBoF40d/ZpmTKfiQpZ21+iXqGiIPhSvdYtezt6tW0WIf6RklgHq4hfpSAwIXltZYBcCjVD/0Et6XFN0OP+oQfzHAngoBC9kEuhsGKNoPLanL04RHSw5NdySvzSf2W0F6eqX07yF/JtwPDdMi35bJYCqyeLaGqV6Mz/nsTuVKf6WIjzWtsdfn93SPIuJDq1GEk1CegJJ3SPs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:VE1PR04MB7216.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(23010399003)(366016)(11063799006)(18002099003)(3023799007)(56012099006)(10067099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022113327099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?4Yhh+MR5CTLK12NDo81Vk1x2cBHhoKkvlbB4hL8Kdxh6TRORc7jrF2EE3WJN?=
+ =?us-ascii?Q?P1EpRKDjr/4m76Jz2ihcLODsQoM6CmglPaciQju9myKczZoYDBfDVeu9UXuo?=
+ =?us-ascii?Q?wBTgjZPugjJbyuikcG69nK6lSvKa6lLuoes+FooGl+jP1qjGeMMf/oEeaDb1?=
+ =?us-ascii?Q?9WyCN5U02UCi60wgsyafPgc6b0eACz6VlnhuJEpe3tJiwvHFLui6aCB8jwaK?=
+ =?us-ascii?Q?j/TvXg6S6MiWx0WkEdCK7LJWAD+VKJHEmajXvqAsXFP3djZJgnRY/vR49xBJ?=
+ =?us-ascii?Q?ukAqobbBlxvGrLLcm8nykPBnYdPWnBT43QqZUzxmcwNFjEq/Z+TSxCyfZVnD?=
+ =?us-ascii?Q?G2zWKvVLPmTO6M3oX9AyP8/I5mFxoMJKJiL4to2smLKm6rC5ICU35KvxTfHU?=
+ =?us-ascii?Q?79GWSx/RBsGna2+3Yg1zUPDG/QPQnbxt2fSI6h9l/LWy0DHac64rXyv//cEA?=
+ =?us-ascii?Q?dzrH//fVm6m9QL8EYu+XE4yDRqmP9eAsjNDeBeR6m7mTAMomFZobgrZMi+IL?=
+ =?us-ascii?Q?cNEGykU1Cdeluih5F47QpP3cTpJNX1wO8QxGVE+HRu7+mreF9Xzv/AAtZuaP?=
+ =?us-ascii?Q?PpnOPvV+cxFx+uDn1Yly08Mz1UbY9DKrO7X4c83N3ogmgkC4TJdKiW82Wsph?=
+ =?us-ascii?Q?mkAAIytPz59pTzvgEg7ZBld33qee3m8/hgfUvu3OacVl99wnsIxHnpO0Lsyf?=
+ =?us-ascii?Q?HuyvR4DINcp9ZH/56SilvLqEf0S60YJwngLcnf116eVWw9+qjp1yXHA3tqqL?=
+ =?us-ascii?Q?q5zsTb9AnNHP4O6Sw7kR72lhgjWigUjHYZxh3VHQo/AgFlaqE37/tjjYJC5M?=
+ =?us-ascii?Q?AAVSPBpD2EpyVt5WtfDFEMneAN6MzDSJasBDomsprv1yFAu3Q4grfw3OovFX?=
+ =?us-ascii?Q?Ei3fZsBv/IfPwKd+JyGioN8AUCTVDlI+SKfLFveNrzTZPCnYawbwvAdaBFab?=
+ =?us-ascii?Q?nVyUCDI4/QBeKFfM5vOG9+mVUmJheLpadQEgxcxDse3U3KvWmdYE8kAlf9Bh?=
+ =?us-ascii?Q?pG9baH5C6V461NBT4w+UeB7YiuoGxnZPSxmgzawBWFIu8CgcaorvqdYBVuXi?=
+ =?us-ascii?Q?4Daud1LERO/P/CVenp3onVy1LqfwDPbKdbsytjbCvmYKrvSGJpHIbTba1F/c?=
+ =?us-ascii?Q?EQAI3pFGq7d56bJlOyC6ek8qoXBChtIurtHezIBUQQ+4pPYviiEwHQvIekDU?=
+ =?us-ascii?Q?lvNG8dgVFLIHDttDzsErekmB7IwZpmHked9OZZkoaqCK+VeE/xe6m9AK/XWn?=
+ =?us-ascii?Q?Y2CQfcfduzjff+ScwAKze1a9D/0w9NvKq7rHisJnAfBME9m34rObGngmOEwP?=
+ =?us-ascii?Q?REWyHTwUjZAL9U0stEHkjyLvrHI4V3LFBXL2czQZIe2E53gwDJo7LoMgdURs?=
+ =?us-ascii?Q?96g7dsKpoH8XE4lXc05VhRSf4sxeghsdVqYvGCXYflu5omOxgac9TDwWOiUi?=
+ =?us-ascii?Q?W3mO57oDuSZq6dlNdJEzCAjiDDWQpdWKwKMSXm9/kuPJc4PMh1dujJ7XQKMV?=
+ =?us-ascii?Q?HWMMISaMNGPhOLMPAOb4mwzqJHOdSvYm5/OIi1IWGakfBE/DtIAKBY9rRox3?=
+ =?us-ascii?Q?A5iB/sJyL1ibtjgLCZb61XpGMStIGtsbCpuO0L58dM6HjXj7nrm4j/fkY/M4?=
+ =?us-ascii?Q?oJ6y1zD++Y7IhI7VPlTmhxJiGUro4cnb1bdiawit+yxWJn5LsCTc2tUbkKlW?=
+ =?us-ascii?Q?OknvL6YS+os+lorrVWSqm3/XMh4kOMLd3nEJbrQTU+oEjtJ4XjA9g7upeiF3?=
+ =?us-ascii?Q?8KZuzWNxB31vSMeJBRUBHVh6Ep4yKHzJUxFgGOpouW9px7iSFaIf?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26dcbdbf-fac4-4219-6259-08df4eb028d1
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:04:22.2920
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YdqC+6AcFqytdhapKlw6ELBuH2ORkrskGsWt+Df43v4CvRTHW32AYeGeE8qtnCamHXkd7R34T/jU7kGJbeJOofuJjf8ay9kxzXlOvIdK1oXF/Cq+mAMb2XkfgqwrhO9U
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMZPR04MB664940
 
-On Mon, 30 Nov 2026 04:21:06 +0100, Willem de Bruijn wrote:
->      Decoupling this at the LAPB layer instead =E2=80=94 releasing lapb=
-_list_lock
->      right after unlinking in lapb_unregister() and not calling
->      callbacks->data_transmit() under &lapb->lock (e.g. deferring
->      transmit outside &lapb->lock) =E2=80=94 fixes the root lock invers=
-ion across
->      TX, RX, and timers without regressing TX loop detection.
+From: Wei Fang <wei.fang@nxp.com>
 
-Agreed. Patch 2 trades the TX loop detection for a hard deadlock, and
-the lapbether changes leave the inversion in LAPB itself in place. The
-usleep_range() under lapb_list_lock in lapb_unregister() needs fixing
-anyway.
+When ENETC VFs are enabled, VFs send some broadcast frames, which are
+forwarded back to the CPU via the NETC switch. However, the VEPA switch
+are not currently supported, so these broadcast frames are dropped and
+a related log is printed. Continuously printing the log is pointless and
+can be annoying to users, so the log is changed to output only once.
 
-So please consider my Acked-by on this series withdrawn. Yu, would you
-like to rework it at the LAPB level along these lines? I'm happy to
-review it and to test it with X.25 on top.
+Signed-off-by: Wei Fang <wei.fang@nxp.com>
+---
+ net/dsa/tag_netc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/net/dsa/tag_netc.c b/net/dsa/tag_netc.c
+index c1c0ffee75c1..9e637d0710b3 100644
+--- a/net/dsa/tag_netc.c
++++ b/net/dsa/tag_netc.c
+@@ -282,8 +282,8 @@ static struct sk_buff *netc_rcv(struct sk_buff *skb,
+ 	sw_id = FIELD_GET(NETC_TAG_SWITCH, tag_cmn->switch_port);
+ 	/* ENETC VEPA switch ID (0) is not supported yet */
+ 	if (!sw_id) {
+-		dev_warn_ratelimited(&ndev->dev,
+-				     "VEPA switch ID is not supported yet\n");
++		dev_info_once(&ndev->dev,
++			      "VEPA switch ID is not supported yet\n");
+ 		goto err_free_skb;
+ 	}
+ 
+-- 
+2.34.1
+
