@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796000839;
-	b=USFySJ5Pgkp3ZlE8ZakO4x+NrmJgRmKHfh+wuHmav9sKtzvCpWrUa1+3NdCBnWMz6Gdj
-	 54LPX6t248UvgtnQhN1aL8Dr0pSW3GMEEq0UEKxWx+HvyvSbeSkFAfoQJYpcPgP/cNwuV
-	 r5rFHm5lX/lotq504n1u+N0qGMUVqrqNpZ4np5geeKu9NvMoEssaiumWFOBjJVKr4gr2f
-	 DBaUVxZUaUgKc0R3j1CPt/VApjhX5RqCNx4/4eqM+EE28DUtiECu7A7439eH7v0wyiM6/
-	 UbqEWug18/5lRCTwf3leFisvos7ev0eSsDhveP5kAKAmnZXvA5v0npGFmsEoo7vbQkw==
+	t=1796000840;
+	b=th7NAWPl0o3zqPZIqA7uzx5O9w/Zl1Sur2IB8BVFr/lphXhbB6Exb2sRe2QbVd5Yhb/w
+	 zyAZrUv2h+7TNZlV2xbTU5AJcTuvXt5sMBADB8iPmBCdEcfR6pnqr1QbdtomEFqyvCfdD
+	 N+b+IdLkc1Ndz7yFh/ptHz+5vNLikVPXpQpkTnJxSfkAsulojhVaJegaIUAoyQqGT01EO
+	 lle3a6zQEzUZe47i3SH8sbqiqSvYYjLdRdfWg59eQqNMyDWnVDIMaT9sAePlQKNYvAvZ0
+	 JOT+K5njUQkZMw4tUeUVbhWzsG0CqIhnYd42cMI4crDAAa3W+rLw+mi4X2gXdaYY+Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796000839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796000840;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=ZJYLFMyye8UWTLI8FsK8i9QJjd9KGWrzHqs4TXbRf2s=;
-	b=Fg7PHjECxRXxT8Mlby7aFnCJ2nWT27cltGqgjjrEYUNUzF0Qi0xv+Ic29h2C+jGkAkC7
-	 wmp9wpaEqB74ch37s87NPBW8+rLUfUSPDyqw7PU3r1t+B+HLE+EtVBpHPjFyCVvNeYhvL
-	 R+LsdoRvRHqnlrILveX+1VDWWVCZDD03lklV8jcogxOTkpL6X54RssUvPV3wRDhhKsPkL
-	 xB1w1OPfTEG2nne+blppH4GuQuKHrsIKehgY/rI1XW5WO5T8pcVC3KVYVxAguF1srx78L
-	 2eGrK6uSE3dA402alCvCLvFW/qXVoamK7agwh/FqgT6nIzIYxA3H6Uv+RuaYVmH0BoQ==
+	bh=I1kQiS/xWMmDFFZGaKRRX7RPWUgdHbvv3j9p7OYoDZ0=;
+	b=c2jO/jDipcDbYJfNPYvff0s+SLX8RHQuUOh1QOcNpayO+nspbTPhDZNWcBNI4QmvE2tZ
+	 6IA65M0Yp69KnR9f1VFffIYaimnEnPwzMKRvNcNvNV0QDwNTlAnxMONptYsR2UOrOASRT
+	 KvwZq1/9pjhrgGEY1AXZNuGAX1dL+MJ+WYSZ2E48RcbwwORNqintVtFv3cqLEHH8vCXsf
+	 Yo9hsfFbTOALU5LEAsph2PnbmP3rNIyYSubwRMYx1/fWHSGLGAFiin26gTAb2qmhvCeHq
+	 2ugkB2RAVPvBYgxv0w1JCaRcVTfduFtqga0X7QNmeUAH0MTjvPrBjSsljrqVWbaWWQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iGLT83yR;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pk4pIceh;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D46606A31C
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 01:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49D46606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA4A606A327
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 01:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA4A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iGLT83yR
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pk4pIceh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=ZJYLFMyye8UWTLI8FsK8i9QJjd9KGWrzHqs4TXbRf2s=;
-	b=iGLT83yR9qk9KJi0QySoy8MXNc5QIkEzf4Z3gGLIsR9lm1AH6mvy1/w67wbU5W
-	o8FuOxnC8MTLofwc6lOJN4bxyswSg+grq2th5C0PPHnJauZO2t3d7+3SzfkIa9CR
-	AcdBVdSwcfXPiEJqQmFIR8Sdmq0/OfQHMrFBUIIyRQpKo=
+	Content-Type; bh=I1kQiS/xWMmDFFZGaKRRX7RPWUgdHbvv3j9p7OYoDZ0=;
+	b=pk4pIcehOHW3F/lVTndWNyZj07zmECsW3TfCdAYM+X/8N0Ap4vxEstOFw6cMsf
+	qD+2w+62sO5QJP752Eyis0vgb9W78x4/QG+93kGQD+PtO9g6TT2MDPD0uhGJBusX
+	YiioB3Tx1US610OZi0lSB1Y9H3Q3gvXCnAJblFW7ecPv0=
 Received: from ck.. (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wC3_zkfzAxrX3eGLQ--.64881S2;
-	Mon, 30 Nov 2026 09:06:40 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBnbpcWzAxrm_zbKQ--.43166S2;
+	Mon, 30 Nov 2026 09:06:31 +0800 (CST)
 From: chengke <mjkchengke@163.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: Frank.Sae@motor-comm.com,
@@ -55,12 +55,12 @@ Cc: Frank.Sae@motor-comm.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	mjkchengke@163.com
-Subject: Re: [PATCH v2 1/2] net: phy: motorcomm: return -ETIMEDOUT on BMCR reset timeout
-Date: Mon, 30 Nov 2026 09:06:39 +0800
-Message-ID: <20261130011500.1847020-3-mjkchengke@163.com>
+Subject: Re: [PATCH v2 2/2] net: phy: motorcomm: add downshift tunable support for YT8531S
+Date: Mon, 30 Nov 2026 09:06:30 +0800
+Message-ID: <20261130011500.1847020-2-mjkchengke@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179594504867.3146.1604168863152635818@kernel.org>
-References: <20261125091638.1847020-1-mjkchengke@163.com> <179594504867.3146.1604168863152635818@kernel.org>
+In-Reply-To: <179594505001.3146.1116683394141107973@kernel.org>
+References: <20261125091638.1847020-2-mjkchengke@163.com> <179594505001.3146.1116683394141107973@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,17 +72,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wC3_zkfzAxrX3eGLQ--.64881S2
+X-CM-TRANSID:_____wBnbpcWzAxrm_zbKQ--.43166S2
 X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfU0WlkUUUUU
-X-CM-SenderInfo: ppmnux5hqjyvi6rwjhhfrp/xtbC9gAZZ2sMzCAyywAA36
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRKnQUUUUUU
+X-CM-SenderInfo: ppmnux5hqjyvi6rwjhhfrp/xtbC1BcWZGsMzBdN-QAA39
 
 Hi,
 
-Thanks for the review. Legitimate: the commits were authored as "ck"
-while the Signed-off-by says "chengke". v3 will use
-"chengke <mjkchengke@163.com>" consistently in both the author field
-and the Signed-off-by of the whole series.
+Replying to the automated review (this is not a repost).
+
+[High] removal of ret = -ETIMEDOUT
+
+Legitimate and unintended. The tunable functions were reworked against
+the file without patch 1/2 applied, and rebasing them in silently
+dropped the assignment, reverting patch 1/2 exactly as you analyzed
+(the commit message sentence about relying on the fix became wrong
+too).
+
+v3 will keep "ret = -ETIMEDOUT;" in yt8521_modify_bmcr_paged() (patch
+1/2 stays as is), which also makes the 2/2 commit message sentence
+accurate again.
+
+pw-bot: cr
 
 Thanks,
 chengke
