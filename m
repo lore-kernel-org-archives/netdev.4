@@ -1,79 +1,168 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796022304;
-	b=qkrnIlkVc7CASJ7pkVm0KxrJa0nB2ILsL+S/llVm9wwSIcZs4ck3KZuEFQYBqiHDXDLD
-	 2908bEFIOTVKmhrLW5++SsEUWhxNdtpUJHcDbdfK54Vy/B78ACOF2vrN0hX9o99CImd3h
-	 qU5vhuUTr0QwPVzJZXeBPMESQbhpesAoKLHQAB2yILCkUeYhdWO3K+SwXjiiznZSyapM8
-	 CFS2OECjWlqd4prMZAXl2q6k/HHZ6QuaqLWwrF1IFaSclYOI7RXqSbcLDsew5plfz6jRo
-	 kNW2/KahQDL6vQfqEdW6laSrtFuNrMdn+luQQ5vPUBE85xogQ5rntCBVXNMoRfq/JPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022304;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4/8xe3qUi7RaXS5wxrFrPCt2aaCCke+414QFpcoLZVM=;
-	b=IOmuSoTD0jeSy0RD90kG6w+LUPFUtnguDxcn5tU+pzeG3tkAWboFZidkpfw+oeAE2YoV
-	 c/Yg+/ZSBghAVBAKVzEcvaQ8xsw7r0Tpj142zKMzqQ7FnaUU6lGn1f42nMmOI+7OEX6T5
-	 nK5vwwVZfZKN0oKSdXo1aBquUwRzH93wtMb82N+faY4ZmmVeghQHSLGrxHeyLUD9LUQOS
-	 aa5ZtUd3qB20DTaJVBTWIyF6cBiihzmohBwfu2Etp7+YunsdkThIOwo4bzBgV44i2qkZI
-	 I83v72FNm4lsBFGH9ZdNNwew32UR9kOASVN/YSH0lrMQIuv8M9fCTO6cBgwZqqaYgeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj76lgB3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1594D606A688;
-	Mon, 30 Nov 2026 07:05:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj76lgB3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796022303;
-	b=RQbDu+q3b/w313b+wvZ/f5xnI0IqHMDeEFVKKy/99d16ZbORM9dD9Mk5KUWF2a8hWaUY
-	 3uVgRAAaJirejHtpYIpuyg9ghpJNFaHlX/rCqmnxJ6IJJcN7mUVgCMLTEdJ7NpVotDbqv
-	 g8IRCBcq0GYEajKRxD22pWtQHpyc3koIzbP7t58wuZ29cC6phLU52DnJU3Vgc0ZdKj8Ug
-	 SAWVpclPWRKDYUIqqheZVS05nJWNWQieAFXMHGxwNAaZfuINc4Z04R9aUxyZ0aAhr2F0G
-	 gFVzfFG3nQTrFfm+L5UcheKRB9shq/7CisMqcoC9kZoobLU2Kk47d3A2lwZxdbVKcQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796022303;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4/8xe3qUi7RaXS5wxrFrPCt2aaCCke+414QFpcoLZVM=;
-	b=cvZ/AP9miOCuMxPpMMk7BGSbUT7Ovo2bGwjEnLbIyeUvjOnEtDsicsXR3S3IEFmd4JAd
-	 PDarR2Fi9k4MTaPkk46zIcrKW6D7gf8DzOzQQy2ZQYtwkiDhiggrYmqs8XYIZiFGv5p0q
-	 0TH77BNYTBBQtigQy70G68TPBvmENs/QqKJkeaQDc97mLusji26JmyYFsd220L150kvZ/
-	 /loeHadVJokZy7Z3Rvycca4iLWOf4UYTVIKWdBEGbbUQN+AaLvHELY2G0QuTazgHIXI3b
-	 5HEuRfSocQGDHoJ4zVpDUuzySSJDUJiNYaw/btM9hJmm3p1WpI22ZwvN1S6hCb1Nd6w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.153.120
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796022504;
+	b=HKz0I5IirK5U9az7TqFgcFkDG6KodLHUTPVDscZnYlBnkEftnJmchw84DkxQwJhdS1hg
+	 iYuGvu/sDNEpO7IMm6EGMIhMDVUszEMAuEHfj4DStSjv7GqAuhPQFEwgwRu/79XXwvRK0
+	 1/WIYjwhblR63fT0RZ9eN0yK/jGM8qxKh9YMZDgR6Zue0QKuVdG79Zg6mCE3VHnYmitWK
+	 VYEIZTvr05ROy/I/USS2PF2IIWy4y+oT5aMpXrwrelQDg1ZhtrE5rVguePhSQD+85bNg9
+	 xBxV6pr3Ci/sL+Ix2866jpqo86zevh5uzrUJVbaliu8TIxYARL3v8ieZTSFMskZmiSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022504;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Language:Content-Type:Content-Transfer-Encoding;
+	bh=CBDvT1NH9UsX7DJBUVlJJbszWYpwk9qfJKgL2VYsz1Y=;
+	b=YO2G4+mr6TUH34S18jn1TDnTPLHdk0LZVtyIMTKmmDm1+gNRft4fkEPD283XNQIAyd76
+	 ad7g/DfyFzaroxCn7PxrjBFQZjYk/DxVDxKyYsar7ZgFh0LG5WqIlRZczrBPwGULWnPWm
+	 KPEN+EH1xgouRbtaHCBVC4lCiJww+GLx65xVlXRo+prBjW9yVnJw+tCxk+9w5tOB88fHD
+	 Zx0pt0Rm+fKqJX4v7O8vZ+AC6Grgqr3DPV3YvRx4BEzpkjZ6CRHIHCsgieEumvB4NPwiH
+	 QkHaA5sp72tLk6qu7ED6Su6BHK4rQ38ggxhxV+bhOrInW1KiTRbKiadfYkvqBGKbA+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=onsemi.com;
+	spf=pass smtp.mailfrom=onsemi.com;
+	dkim=pass header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b="H7di/8YT";
+	arc=none smtp.remote-ip=170.10.153.120
+Received: from usb-smtp-delivery-120.mimecast.com (usb-smtp-delivery-120.mimecast.com [170.10.153.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 84C731F00896;
-	Mon, 30 Nov 2026 07:04:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022303;
-	bh=4/8xe3qUi7RaXS5wxrFrPCt2aaCCke+414QFpcoLZVM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cj76lgB3g6bVtRnmhBf2H3EuGt46D9hnXNZZ28UNNjvdYIyiuaqAxnl0k4Cpw2U42
-	 w1EUS+IDJ/Y7+kph6cGu/p1ESBKYA0Ka86UApIl+k0epMsr2NFYA46r8i8uuugr3Cq
-	 rGrWKQlow0LDyqnR0o2vFMsAUiTsKB+59T/o72u5LaIGT53e3RXgeFIKfZ5hCmiGJI
-	 Vh3ovwCCSNhkdqmBIoZzo9bSMNdPvQY2jlANq3sawEQQaUdMOvEiYBafB4W+ymUkoL
-	 87bIQyqo++I7i4HEfjOs+t7bqOc1FoXjFCK2eSR8hCJbTjjyVt+dL/F/Qv1npTH0We
-	 fEku2af6sYbTQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D8AB4E745;
-	Mon, 30 Nov 2026 07:04:45 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 30 Nov 2026 07:04:39 +0000
-Subject: [PATCH net v9 5/5] net: phy: postpone PHY interrupts during sleep
- with MAC-managed PM
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74AED606A329
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 07:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74AED606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=onsemi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onsemi.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=onsemi.com header.i=@onsemi.com header.a=rsa-sha256 header.s=mimecast20250127 header.b=H7di/8YT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onsemi.com;
+	s=mimecast20250127; t=1796022498;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CBDvT1NH9UsX7DJBUVlJJbszWYpwk9qfJKgL2VYsz1Y=;
+	b=H7di/8YTkLyvjIGHp8yww2NOoy2T5weRg/7eF3PSz+olrWfBw3Mg1bNYK7IKv5eI8bL0ta
+	xMv/AnkvIaz192MaJejKL6DbqnNqsy7Ntdo7/if00viuAGr9iA2K7FnPeYzVtExbrS+FW5
+	IWLnYuKzK3GjzTD5pC3FX2Ikdm83sVotud955oMUxtWGWoJvgZsGvW1pB53N3uevJwqWxb
+	BR6lPOZqnefmdTulgvEdIPGGAJzFZEENUnYXVFzzxl4P1ONnQN08i2zhBRZHOEj5ft1VXN
+	VdI0TxWRJJ/E3ZUn4eX/u+Fw9qfoQHZqxotjk6G/YjkVZlpUbas/ol2NDpCdhQ==
+X-MC-Rep: binary re single
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010001.outbound.protection.outlook.com [52.101.46.1]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id usb-mta-16-T8RZidNgMCal8RxakdkcmA-1; Mon,
+ 30 Nov 2026 07:08:04 +0000
+X-MC-Unique: T8RZidNgMCal8RxakdkcmA-1
+X-Mimecast-MFC-AGG-ID: T8RZidNgMCal8RxakdkcmA_1796022478
+Received: from CH0PR02MB7867.namprd02.prod.outlook.com (2603:10b6:610:110::22)
+ by DS0PR02MB9125.namprd02.prod.outlook.com (2603:10b6:8:131::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 07:07:55 +0000
+Received: from CH0PR02MB7867.namprd02.prod.outlook.com
+ ([fe80::d722:d686:a9cb:6c2e]) by CH0PR02MB7867.namprd02.prod.outlook.com
+ ([fe80::d722:d686:a9cb:6c2e%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 07:07:55 +0000
+From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "andrew@lunn.ch" <andrew@lunn.ch>, "hkallweit1@gmail.com"
+	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org"
+	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"parthiban.veerasooran@microchip.com" <parthiban.veerasooran@microchip.com>,
+	"richardcochran@gmail.com" <richardcochran@gmail.com>, "robh@kernel.org"
+	<robh@kernel.org>, "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
+	"conor+dt@kernel.org" <conor+dt@kernel.org>, "horms@kernel.org"
+	<horms@kernel.org>, "corbet@lwn.net" <corbet@lwn.net>,
+	"skhan@linuxfoundation.org" <skhan@linuxfoundation.org>,
+	"rdunlap@infradead.org" <rdunlap@infradead.org>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "piergiorgio.beruto@gmail.com"
+	<piergiorgio.beruto@gmail.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>, "jerry.ray@microchip.com"
+	<jerry.ray@microchip.com>, "ciprian.regus@analog.com"
+	<ciprian.regus@analog.com>
+Subject: RE: [PATCH net-next v12 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
+Thread-Topic: [PATCH net-next v12 07/15] net: ethernet: oa_tc6: Support for
+ hardware timestamp
+Thread-Index: AQHdfGCb6/SNgqYSwU28EGVLDdLHDLdEOrAAgAH9H8A=
+Date: Mon, 30 Nov 2026 07:07:55 +0000
+Message-ID: <CH0PR02MB7867BFA779198336C329DEE8834E2@CH0PR02MB7867.namprd02.prod.outlook.com>
+References: <20261124-s2500-mac-phy-support-v12-7-3575855d99f9@onsemi.com>
+ <179591261088.3135.11468838555901711637@kernel.org>
+In-Reply-To: <179591261088.3135.11468838555901711637@kernel.org>
+Accept-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH0PR02MB7867:EE_|DS0PR02MB9125:EE_
+x-ms-office365-filtering-correlation-id: cf8ec716-c37f-46da-7846-08df4eb0a83d
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|38070700021|10067099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261009223027099003|18002099003|22082099003|4143699003|5023799004|11063799006
+x-microsoft-antispam-message-info: UjuHAoURqN8Ub9MrZAqfOFD440Ds85ovbPFGVWq9kSMOHZBn6T9iCiVThlo2TJ3KFSAU3HKWqnRMqV5J81+4D1yo+Vi6kASm5rAoJq0Wf9Mko1nh/eCW6rSjy2N37xctE1jA/Rqbv4MBXW5sAxni6zIC/KnSMHn/kTa0OG/3dwhW8ELzZSTswutZBghH4anuFna1yAvYvphAf4un+CijVF3UVciiwWUCZr4XjU7TPUBfxVnmTLiJQ4qFOwgZshB7ZS7ERSp0+kVHp4IGJcPp9SNaomNgAqGxs25IIlwpp46BqmnpTpisEn4hRU915s+6zYnsAGHs0JWOasb5xfKiXj3CcmiofKjS1AlqcOyXFk5pS+LjTP2TBrKVo8nkCXO35BEfLa+IL91TAyofy7CKXWCGh7/Mm8EXfpHYeKxLiCknwMO5itZNWFj2R3hGEf4cRnIHthH+LuuFc1tIyioeVw35giYaFMTMKo4exqSSqJ/F8LkLdSyJlHdepT9IJlXrhP41vM1YqAH6/2JtA3vTxKW6Y8yRrCTbLb8WJVs/wJzRjSLSaq6pfYM3tuQAOEL9EMyT+/B/wbdqbCk7cz24x967UFlzdihAdGguGVCuJ6M9IsbMLSX42660MNryHs/XddwM+7PAk3p9WTcXFMn7G4Za1eAIfQCpvJqunoYOdB4=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR02MB7867.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(38070700021)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(5023799004)(11063799006);DIR:OUT;SFP:1101
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?VTR3ZFJtdlF4dURxL0diYmRyM2daRGl6cnB1YlJMekE3MkJBTCtJNkcwazJm?=
+ =?utf-8?B?RUhnWUwzQVYrbm1IZVcyNDlSV2xJRFVzU21aUXZXeHJkUXY0cGJlR3dBMlRm?=
+ =?utf-8?B?RVBTYzhGYXRQQVFWSnY0NkJwT0cxY0RETXQzbFNabnBtdC9RVElRaTdKVGxa?=
+ =?utf-8?B?aE9FeTg4SWZmMXcyQjFEVk9KTHhZdnIzbDQ0b1FrVUpNOGl1SHZIOGQ1Sm5O?=
+ =?utf-8?B?QW5CQlFzMFFBMVRxbVlWN3cxd0NSdVVpaDlFc3EzTlpwd3B4R2ZLKzU2VVlu?=
+ =?utf-8?B?bUV0MFVpZWowdmJTeDh5TjFuekhEOE41eTNUYkxoSmRadTFWdUMreUdLVU5Y?=
+ =?utf-8?B?aEtNVHFYc2Q0VGZ2VXJYcWpMUXJTdWVmWVlxZWFZdHMrRWZLTWxsQkE0ZFor?=
+ =?utf-8?B?MDZUakdYSFlGZE9IbllROStCTE9za05aZ2Y3WTlGbURubFdMNUZvd0NUSlBo?=
+ =?utf-8?B?cTFOMzVPalluaWFXQnNHeGJhaEtCRjRuWEFiNXYycmhZRi82dXBCYUJxcjV4?=
+ =?utf-8?B?OW1iRFJyRzN0dFNjWEZTK2ZMcGlnUFpNd0hFZCtWR0R0ZCt0ajB0elZuT3Ur?=
+ =?utf-8?B?Wm4zSWpxNi8yUldJN3A3ci9GSC9keXFZRWpGbGVUajFVN2FWU05rSkUzRXIz?=
+ =?utf-8?B?cDRQNXU0WUF1d09uaVNvajI4emx1cWVJaFg2VzJLZWZSK1B3OXVQTld0TmNK?=
+ =?utf-8?B?L08ydWZkT2lNeWpVZWtzcDVSZWNaNm5rbndJVEFxZHdnejFoWnBXZ0toKzNW?=
+ =?utf-8?B?cDFuUzJOc2R1MHFUZDdsNDhBRjF3aDExOFZQdjNiZHhPKzlSemFISFZISWRp?=
+ =?utf-8?B?TFp3VHEvMVJTdElaL0lFVVBHYUk1TE4vUS80a1VrTENrYnVyTkdlZmhIbmtK?=
+ =?utf-8?B?MkxVMTVmalBEay9PWGllWEFsWCtPbFU4M2FEdW12OStlSXlsUkthK3hLL1RQ?=
+ =?utf-8?B?K3hqdjF4b1dXWjZwRjZrQVVYdjNLQ3BXbmptc3VEZ2g4MkxnMU5SY3crM2Jn?=
+ =?utf-8?B?ZWljd3o4azdnbURXQVBJYUJvQ3ZjZmI4aWd4akFFbDl5alhyRGVTNnlJSmkv?=
+ =?utf-8?B?UkUwbUZZTm9sYU0zcGduZk9VODlnN3k0a1dVUTFUSnRPaVFFY3dFTHQva09N?=
+ =?utf-8?B?V2JIMCtlNHpVODZBUVRoZ2JGUDdQWlREazhia01Bajc5am1CRGh4VkQwMDZE?=
+ =?utf-8?B?dHRJMDB1V0QwTVZmbncvczlwUytnaDVYUkx4U2IrblE1RlV6eXphWTRFL1lj?=
+ =?utf-8?B?bHFYdGZucFA4cGtiNWp4WGlmVXh6Y0lldk5ITTNWc0dBUm54MUo1My9LRys1?=
+ =?utf-8?B?RTJxNTFEY3hzdVg0a0dCTUFhODE1TEcxamZ4bmlXZmhjcURZSDY3R0QxVlRO?=
+ =?utf-8?B?SGtHMkNNSkJncGZMekpkNnVDclFNSnJDVDZzWFFhUFlMTlZuQjlvQnRiQzdX?=
+ =?utf-8?B?bURpL25Qa01CdXF4S3l3aU1HUEM4c3cyWnYrQlEvZXo1YVNXQVlsam1FR1Ba?=
+ =?utf-8?B?RjIzakZ3eEZPYnFXbldLSitjU0Vkb3E1QU5lTHl6RktyTCtIQXp3U3hROVJF?=
+ =?utf-8?B?STUyZlo1eFZ6L2FkQkNvb2hUYVY1OTd4Ym9uNHNHS2Y4ZVpHay9qSmt5S2dI?=
+ =?utf-8?B?TFlkNVlXM1dZNkJVVjFnNml4NHBUeVpRdHJCMEtSWWQrdVQxK0czZGtpR0xs?=
+ =?utf-8?B?Z1ZtNjdJcnNCaVdoK0Z3aG5KL0FhU2xJMTZ1a0gzMjZyOVJmT0tQZ25sZlkw?=
+ =?utf-8?B?QmZ6UXRUK0crak13QzZOSmNNTDN0YTllV29vUGw2YVR1KytzSkllMGZOSlJU?=
+ =?utf-8?B?WCtRdkdTRlJEMVhkWUhaL29ES3gxclJiZ3p3N3Y2WGRySFJ2TWVKVkhxam1h?=
+ =?utf-8?B?RU45eHQweWt2TjRYSkMvWHFQRCtSUlhTNHo1OXlRUVc5ckwxdGFSS3p2clhN?=
+ =?utf-8?B?OGJwNEdKQXB0R1l5ODM1dmh0VlVFYlE3N2ppd2pKZ2toQmwyelkybkJpbXZj?=
+ =?utf-8?B?SDIwUGxOY2JwQzdFMXU0Ym9WczViM3FVTkx2a2VCYzYzck0zc0lKRUxGR2Iy?=
+ =?utf-8?B?TFE1cHU0ck43cFFRSDIwNXlHQWk5R2VROURKdXlYWnJ6UkxDdVlxa2E3WTFH?=
+ =?utf-8?B?Q2J2QlVEa1NubTI2eVdrQ0F6YWl4SUpyb0F5R3BGSEsxSnpobkppem9Vc2w0?=
+ =?utf-8?B?SHV6YmxpR3JBNkszYUl0azVDeWJFMXV0WFZIOXd2TkFzRVo4MVlzMjNwNUVi?=
+ =?utf-8?B?OVUwQlIzYWNNNDlwZVNPOHdtUldoOHNOL1VEOWFQY1RYcjQ2TkY1a0pJTTR1?=
+ =?utf-8?B?cEQxZkx1MTVxV0s5emY0OWpGd1dQZ1NQV1grY2lLL25ZQ2c3emVBc1pRQWhj?=
+ =?utf-8?Q?mqpN2e2Yzqnlioro=3D?=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,372 +172,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-b4-phylib-mac-pm-irq-v3-v9-5-7b9c3c9ac9f7@iav.lv>
-References: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
-In-Reply-To: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Lukas Wunner <lukas@wunner.de>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
- Wei Fang <wei.fang@nxp.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Paul Barker <paul@pbarker.dev>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Doug Berger <opendmb@gmail.com>, 
- Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
- Shenwei Wang <shenwei.wang@nxp.com>, 
- Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14214; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=GJ78WkiZwQ91y/yn6WpMoA/McqPQKrxXMJNBvxjV9oU=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8CtxXH+U+U/8mfuxI0dtdyblrGtr/qGRuPnvve1Cd4
- pRXD0RPdpSyMIhxMciKKbJMOKRxK2PJ1b/+HuYPYOawMoEMYeDiFICJaLxlZHjFe9Mi635GRuLm
- +PYbX85lWyutzt59dz3fmtOSp29YJrsy/HcT3Xvs7LHFvIk/nv3gPxe/hGfBxFr15RIKhZzJ3z6
- ca2cEAA==
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+X-Exchange-RoutingPolicyChecked: njGuhDCgsNhoBbw3SRbz8VT8FDOg3+Z/sjd4F6anj36Qum440SCdKxMQ2ddZiQxZvNUvROg5RUGi2oe73C1ZLsKXSQtHgk1gr9t9dzQvQKs/HBVYByqWd96RskVEnvdbyQZXXSOcvmD4sk4D2xpxvAEdr5dtVzZo2NSimr1n1UHtbf4yinAcCExppJQTXwHvBfWGuHKuSHMhPRbeRImWC3igwJ6o+rIy2ad+rVyixEGhk7nQY69Koeh9kI8lgqSx0MiF8zbfJ+687jCpFQK5YC1HBdWX33P4aoQrf3XMVjxiUJK5d9lGOAabw4hG4egc74DSWdP/3asnjfhpX++Nqw==
+X-OriginatorOrg: onsemi.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR02MB7867.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cf8ec716-c37f-46da-7846-08df4eb0a83d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 07:07:55.3247
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 04e1674b-7af5-4d13-a082-64fc6e42384c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: VThwkqU2c0U3m8Whu4EM40uHmhA+yM6gG6EfegwWSkBnfrXe6eLeLbGYsFtd18jpffHZzWbQyCSGyZNC0rm9dRZSZKSxcQJU6ZKaKfvglyA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR02MB9125
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: ZignLYRREyXqKvsx34Lcz6eFSVBrXe3xgstguotdH3s_1796022478
+X-Mimecast-Originator: onsemi.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-From: Igor Velkov <iav@iav.lv>
-
-mdio_bus_phy_suspend() and mdio_bus_phy_resume() return early when the
-MAC driver manages PHY PM, so the PHY never gets irq_suspended and
-phy_interrupt() runs the PHY driver's handler at any point of the sleep
-transition. If the MAC driver powers the MDIO bus down, the MDIO access
-in that handler can stall the CPU. This happens on both sides:
-
-- suspend: the MAC's suspend callback stops the PHY, the link goes
-  down, and the handler runs while the MAC powers down;
-- resume: resume_device_irqs() re-enables a pending interrupt before
-  the MAC resumes.
-
-On Helios64 (dwmac-rk, RTL8211F with its interrupt line described in DT)
-both hang the board: the handler reads INSR while the GMAC clocks are
-off, after rk_gmac_suspend() or before rk_gmac_resume(). The commit in
-the Fixes tag added the postponing after the early return for
-MAC-managed PHY PM, and stmmac has set mac_managed_pm since commit
-f151c147b3af ("net: stmmac: Enable mac_managed_pm phylink config").
-
-Postpone the interrupts of these PHYs too, and start in the prepare
-callback. The PM core calls prepare for all devices before the first
-suspend callback, so irq_suspended is set before any MAC driver
-suspends. The system still runs between prepare and the suspend
-callbacks, and for hibernation it allocates the image memory there: a
-link change of such a PHY in that window is handled only after resume or
-complete. mdio_bus_phy_suspend() is too late when the PHY sits on an
-MDIO bus the MAC does not own: phy_attach_direct() links the MAC as a
-consumer of the PHY, and the MAC suspends first. ODROID-HC4 (stmmac,
-RTL8211F behind mdio-mux-meson-g12a) takes this path. There, without
-this series, a magic packet that arrived after stmmac_suspend() ran the
-handler, which acknowledged the PME; the RTL8211F raises PME once per
-arming, and the board slept through the packets that followed. PHYs
-without MAC-managed PM still start postponing in mdio_bus_phy_suspend().
-
-The PM core skips the resume callback of a device whose suspend
-callback it did not call, so the complete callback stops the postponing
-when the transition aborted before mdio_bus_phy_suspend().
-
-The PHY device is a child of its MDIO bus, so mdio_bus_phy_resume() runs
-after the resume callbacks of the bus and its parents (with stmmac, the
-MAC) and replays the postponed interrupt then. The PM core resumes
-children of a device whose resume callback failed, and phylib cannot
-tell: if the MAC fails to power the bus up, the replay still reaches the
-bus. Behind the device link the PHY resumes before the MAC, so there
-the replay still runs before the MAC resumes, as the handler did from
-resume_device_irqs() before this change. phy_suspend(), phy_resume() and
-the state machine stay with the MAC driver, and no MAC driver needs a
-change. Doing this in phylink_suspend() instead would miss macb, which
-sets mac_managed_pm but suspends with phylink_stop().
-
-A postponed interrupt cannot read the PHY, so it cannot tell Wake-on-LAN
-from a link change. A PHY without MAC-managed PM reports what
-phy_interrupt() reports today. A PHY with MAC-managed PM reports no
-wakeup from the postponed interrupt: the MAC can change the link in its
-suspend callback, as stmmac lowers the link speed through
-phylink_suspend() when the PHY may wake the system.
-
-A postponed interrupt leaves its line disabled. suspend_device_irqs()
-runs before the noirq callbacks: it arms a wakeup line and leaves a
-disabled one disabled unless the irqchip has
-IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND, so a PHY whose interrupt line is also
-its wake IRQ would sleep through a wakeup. Enable the line a postponed
-interrupt disabled in the noirq suspend callback while it is still
-disabled and armed for wakeup, and disable it again in the noirq resume
-callback, before resume_device_irqs(). The irq core turns an interrupt
-on an armed line into a wakeup without running the handler, and clears
-the armed state before it disables the line, so a line that already woke
-the system is left alone, and so is a line that is no longer disabled.
-An edge the postponed interrupt consumed does not repeat, so on an
-edge-triggered line a magic packet that arrives during the transition
-does not abort it. The next one wakes the system if the PHY raises
-another edge for it; the RTL8211F, which raises PME once per arming,
-does not. On a level-triggered line, a PHY that keeps a link interrupt
-asserted, such as the one from the speed change above, aborts every
-suspend with Wake-on-LAN enabled: its driver has to restrict the
-interrupt to Wake-on-LAN in its suspend callback, as rtl8211f_suspend()
-does; with Wake-on-LAN enabled, phy_suspend() calls that callback only
-for a driver that sets PHY_ALWAYS_CALL_SUSPEND. The noirq callbacks also
-run as freeze_noirq and thaw_noirq, so all of this holds while a
-hibernation image is created.
-
-Tested with 7.4-rc4 and this series, s2idle with the link up.
-
-Helios64:
-- no Wake-on-LAN, GMAC clocks off in suspend: 10 of 10 cycles
-  suspended and resumed; on 7.3 without this series the same test hung
-  or reset the board after the link went down 10 of 10 times;
-- Wake-on-LAN in the PHY, so phylink_suspend() also drops the link
-  speed: a magic packet woke the board 4 of 4 times, no suspend
-  aborted;
-- the same under a flood of magic packets: a packet after
-  rtl8211f_suspend() was postponed and disabled the line, the noirq
-  callback enabled it, and the wakeup aborted the suspend 10 of 10
-  times, 5 of them after the interface went down and up (traced).
-
-ODROID-HC4:
-- Wake-on-LAN in the PHY under a flood of magic packets: a packet
-  after stmmac_suspend() was postponed, and the wakeup aborted the
-  suspend 10 of 10 times, 5 of them after the interface went down and
-  up (traced); without this series the board slept until the RTC
-  alarm 5 of 5 times;
-- Wake-on-LAN in the PHY, no packets: 3 of 3 slept until the RTC
-  alarm, with no PHY interrupt.
-
-Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
-Haoning Cheng's Tested-by on v5 is not carried: MAC-managed PHYs no
-longer report a wakeup.
----
- drivers/net/phy/phy.c        | 13 ++++++--
- drivers/net/phy/phy_device.c | 79 ++++++++++++++++++++++++++++++++++++++++++--
- include/linux/phy.h          | 18 ++++++----
- 3 files changed, 98 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-index 6dce49f01d2b..4a33100fa809 100644
---- a/drivers/net/phy/phy.c
-+++ b/drivers/net/phy/phy.c
-@@ -1419,7 +1419,10 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
- 	if (IS_ENABLED(CONFIG_PM_SLEEP) && READ_ONCE(phydev->irq_suspended)) {
- 		struct net_device *netdev = phydev->attached_dev;
- 
--		if (netdev) {
-+		/* With MAC-managed PM, a postponed interrupt cannot tell
-+		 * Wake-on-LAN from a link change the MAC causes.
-+		 */
-+		if (netdev && !phydev->mac_managed_pm) {
- 			struct device *parent = netdev->dev.parent;
- 
- 			if (netdev->ethtool->wol_enabled)
-@@ -1486,8 +1489,10 @@ void phy_request_interrupt(struct phy_device *phydev)
- 
- 	/* A line without users restarts at depth 0, so our disable is gone */
- 	mutex_lock(&phydev->irq_pm_lock);
--	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line)) {
- 		phydev->irq_rerun = false;
-+		phydev->irq_wake_enabled = false;
-+	}
- 
- 	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
- 				   IRQF_ONESHOT | IRQF_SHARED,
-@@ -1525,8 +1530,10 @@ void phy_free_interrupt(struct phy_device *phydev)
- 	/* free_irq() shuts down a line left without users and the next request
- 	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
- 	 */
--	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line)) {
- 		phydev->irq_rerun = false;
-+		phydev->irq_wake_enabled = false;
-+	}
- 	mutex_unlock(&phydev->irq_pm_lock);
- }
- EXPORT_SYMBOL(phy_free_interrupt);
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 16b398794486..eaa6e284cfd3 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -18,6 +18,7 @@
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
-+#include <linux/irq.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
- #include <linux/mdio.h>
-@@ -372,11 +373,41 @@ static __maybe_unused void mdio_bus_phy_resume_irq(struct phy_device *phydev)
- 	mutex_unlock(&phydev->irq_pm_lock);
- }
- 
-+static __maybe_unused int mdio_bus_phy_prepare(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	/* The MAC can suspend the PHY or power the MDIO bus down before our
-+	 * suspend callback runs, so we postpone interrupts from here on.
-+	 */
-+	if (phydev->mac_managed_pm) {
-+		mdio_bus_phy_suspend_irq(phydev);
-+		phydev->irq_prepared = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static __maybe_unused void mdio_bus_phy_complete(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	/* The PM core skips our resume callback if the transition aborted
-+	 * before our suspend callback.
-+	 */
-+	if (phydev->irq_prepared) {
-+		phydev->irq_prepared = false;
-+		mdio_bus_phy_resume_irq(phydev);
-+	}
-+}
-+
- static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
- 	int ret;
- 
-+	phydev->irq_prepared = false;
-+
- 	if (phydev->mac_managed_pm)
- 		return 0;
- 
-@@ -414,8 +445,10 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
- 	struct phy_device *phydev = to_phy_device(dev);
- 	int ret;
- 
--	if (phydev->mac_managed_pm)
-+	if (phydev->mac_managed_pm) {
-+		mdio_bus_phy_resume_irq(phydev);
- 		return 0;
-+	}
- 
- 	if (!phydev->suspended_by_mdio_bus)
- 		goto no_resume;
-@@ -446,8 +479,48 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
- 	return 0;
- }
- 
--static SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
--			 mdio_bus_phy_resume);
-+static __maybe_unused int mdio_bus_phy_suspend_noirq(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+	struct irq_data *d;
-+
-+	mutex_lock(&phydev->irq_pm_lock);
-+	/* We enable the line a postponed interrupt disabled if the irq core
-+	 * armed it for wakeup, so that it wakes the system.
-+	 */
-+	if (phydev->irq_rerun) {
-+		d = irq_get_irq_data(phydev->irq_rerun_line);
-+		if (d && irqd_irq_disabled(d) && irqd_is_wakeup_armed(d)) {
-+			enable_irq(phydev->irq_rerun_line);
-+			phydev->irq_wake_enabled = true;
-+		}
-+	}
-+	mutex_unlock(&phydev->irq_pm_lock);
-+
-+	return 0;
-+}
-+
-+static __maybe_unused int mdio_bus_phy_resume_noirq(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	mutex_lock(&phydev->irq_pm_lock);
-+	if (phydev->irq_wake_enabled) {
-+		phydev->irq_wake_enabled = false;
-+		disable_irq_nosync(phydev->irq_rerun_line);
-+	}
-+	mutex_unlock(&phydev->irq_pm_lock);
-+
-+	return 0;
-+}
-+
-+static const struct dev_pm_ops mdio_bus_phy_pm_ops = {
-+	.prepare = pm_sleep_ptr(mdio_bus_phy_prepare),
-+	.complete = pm_sleep_ptr(mdio_bus_phy_complete),
-+	SET_SYSTEM_SLEEP_PM_OPS(mdio_bus_phy_suspend, mdio_bus_phy_resume)
-+	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(mdio_bus_phy_suspend_noirq,
-+				      mdio_bus_phy_resume_noirq)
-+};
- 
- /**
-  * genphy_match_phy_device - match a PHY device with a PHY driver
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index 23d88cfa858b..e70cf66a60f2 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -649,11 +649,15 @@ struct phy_oatc14_sqi_capability {
-  * @mdix_ctrl: User setting of crossover
-  * @pma_extable: Cached value of PMA/PMD Extended Abilities Register
-  * @interrupts: Flag interrupts have been enabled
-- * @irq_suspended: Flag indicating PHY is suspended and therefore interrupt
-- *                 handling shall be postponed until PHY has resumed
-+ * @irq_suspended: Flag indicating a system sleep transition, so interrupt
-+ *                 handling shall be postponed until the PHY has resumed
-  * @irq_rerun: Set by the postponed interrupt that disabled the line
-  * @irq_rerun_line: The line the postponed interrupt disabled
-  * @irq_requested: Set while the PHY has its interrupt requested
-+ * @irq_wake_enabled: Set while @irq_rerun_line is enabled for the noirq
-+ *                    phase, as it wakes the system
-+ * @irq_prepared: Set for a PHY with MAC-managed PM from the prepare callback
-+ *                until the suspend callback runs
-  * @default_timestamp: Flag indicating whether we are using the phy
-  *		       timestamp as the default one
-  * @interface: enum phy_interface_t value
-@@ -677,9 +681,9 @@ struct phy_oatc14_sqi_capability {
-  * @max_n_ports: Max number of ports this PHY can expose
-  * @lock:  Mutex for serialization access to PHY
-  * @irq_pm_lock: Held by the PM callbacks, and by the requesting and freeing
-- *               of the interrupt where they test and clear @irq_rerun;
-- *               protects @irq_requested; taken before @lock;
-- *               phy_interrupt() never takes it
-+ *               of the interrupt where they test and clear @irq_rerun and
-+ *               @irq_wake_enabled; protects @irq_requested; taken before
-+ *               @lock; phy_interrupt() never takes it
-  * @state_queue: Work queue for state machine
-  * @link_down_events: Number of times link was lost
-  * @shared: Pointer to private data shared by phys in one package
-@@ -738,6 +742,8 @@ struct phy_device {
- 	bool irq_rerun;
- 	int irq_rerun_line;
- 	bool irq_requested;
-+	bool irq_wake_enabled;
-+	bool irq_prepared;
- 
- 	unsigned default_timestamp:1;
- 
-@@ -816,7 +822,7 @@ struct phy_device {
- 
- 	struct mutex lock;
- 	/* Protects irq_requested; held where the PM callbacks and the interrupt
--	 * request and free paths test and clear irq_rerun
-+	 * request and free paths test and clear irq_rerun and irq_wake_enabled
- 	 */
- 	struct mutex irq_pm_lock;
- 
-
--- 
-2.43.0
-
-
+DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IG5ldGRldi1ib3Qrc2FzaGlr
+b0BrZXJuZWwub3JnIDxuZXRkZXYtYm90K3Nhc2hpa29Aa2VybmVsLm9yZz4NCj4gU2VudDogU2F0
+dXJkYXksIE5vdmVtYmVyIDI4LCAyMDI2IDQ6MzcgUE0NCj4gVG86IFNlbHZhbWFuaSBSYWphZ29w
+YWwgPFNlbHZhbWFuaS5SYWphZ29wYWxAb25zZW1pLmNvbT4NCj4gU3ViamVjdDogUmU6IFtQQVRD
+SCBuZXQtbmV4dCB2MTIgMDcvMTVdIG5ldDogZXRoZXJuZXQ6IG9hX3RjNjogU3VwcG9ydCBmb3Ig
+aGFyZHdhcmUNCj4gdGltZXN0YW1wDQo+IA0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IENh
+biBhIGZyYW1lIHRoYXQgd2FzIHNpdHRpbmcgaW4gd2FpdGluZ190eF9za2Igd2hlbiB0aGUgaW50
+ZXJmYWNlDQo+IHdlbnQgZG93biBzdGlsbCBjbGFpbSBhIGNhcHR1cmUgcmVnaXN0ZXIgaGVyZT8N
+Cg0KDQpZZXMuIERyb3BwaW5nIGFueSBxdWV1ZWQgZnJhbWUgb24gaW50ZXJmYWNlIGRvd24gd2ls
+bCBwcmV2ZW50IG5ldw0KdGltZXN0YW1wIHJlcXVlc3RzIGFmdGVyIHRoZSBjbGVhbnVwLiBXaWxs
+IGZpeCBpdC4NCg0KPiANCj4gT24gZGV2X2Nsb3NlLCBuZG9fc3RvcCgpIHJ1bnMgYmVmb3JlIE5F
+VERFVl9ET1dOLiBUaGUgdmVuZG9yIHN0b3ANCj4gY2FsbGJhY2tzIHN0b3AgdGhlIFRYIHF1ZXVl
+LCBzdG9wIHRoZSBQSFkgYW5kIGNsZWFyIHRoZSBNQUMgVFhFTi4NCj4gTm90aGluZyBkcm9wcyB0
+YzYtPndhaXRpbmdfdHhfc2tiLg0KPiANCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBXaGF0
+IGhhcHBlbnMgaWYgdGhlIGNhcHR1cmUgZXZlbnQgZm9yIGEgY2xhaW1lZCByZWdpc3RlciBuZXZl
+ciBhcnJpdmVzPw0KDQoNClNvIGZhciwgdGhlcmUgaXMgbm8gZXZpZGVuY2UuIElmIGNhcHR1cmUg
+ZXZlbnQgZGlkbid0IGNvbWUsIHdlIHNob3VsZCBzdXNwZWN0DQpFdmVyeXRoaW5nLCBldmVuIHRo
+ZSBoYXJkd2FyZS4gV2UgcHJlZmVyIG5vdCB0byBhZGQgcmVjb3ZlcnkgdW50aWwgd2Ugc2VlIHNv
+bWUNCmV2aWRlbmNlLg0KDQo+IA0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IFdoYXQgc3Rh
+dGUgaXMgbGVmdCBiZWhpbmQgaWYgdGhpcyBDT05GSUcwIHdyaXRlIGZhaWxzPyBCeSB0aGVuDQo+
+IElOVF9NQVNLMCBoYXMgYWxyZWFkeSBiZWVuIHdyaXR0ZW4sIGJ1dCB0YzYtPnRzX2NmZyBzdGls
+bCBob2xkcyB0aGUNCj4gb2xkIGNvbmZpZy4NCg0KDQpJZiBTUEkgcmVhZC93cml0ZSBmYWlscywg
+Y29udHJvbCBwbGFuZSBjb2RlIGlzIGxlYXN0IG9mIG91ciB3b3JyaWVzLiBJdCB3b3VsZA0KYWZm
+ZWN0IHRyYWZmaWMgaGVhdmlseS4gV2UgY2FuJ3QgY29tZSB1cCB3aXRoIHJvYnVzdCByZWNvdmVy
+eSB3aGVuIHVuZGVybHlpbmcNCnJlYWQvd3JpdGUgZmFpbHMgZWl0aGVyIGNvbnNpc3RlbnRseSBv
+ciByYW5kb21seS4gU28sIGJldHRlciBub3QgdG8gYWRkcmVzcyB0aGlzLg0KDQo+IA0KPiANCj4g
+LS0NCj4gU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9uZXRkZXYtYWkuYm90cy5saW51eC5k
+ZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIwMjYxMTI0LXMyNTAwLQ0KPiBtYWMtcGh5LXN1cHBvcnQt
+djEyLTAtMzU3NTg1NWQ5OWY5JTQwb25zZW1pLmNvbQ0KPiA8aHR0cHM6Ly9uZXRkZXYtYWkuYm90
+cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIwMjYxMTI0LXMyNTAwLW1hYy1waHktc3Vw
+cG9ydC12MTItMC0zNTc1ODU1ZDk5ZjklNDBvbnNlbWkuY29tDQo+ID1uZXRkZXYtYWkuYm90cy5s
+aW51eC5kZXY+DQoNCg0KcHctYm90OiBjcg0KDQo=
