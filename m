@@ -1,62 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014913;
-	b=gSmtGRrD3ZgDh/uMITxpoLOCPagccHFnhlCTm31s8u7tOAEFzV5QAB4Wuj9eGrVtZhg7
-	 bo134sXeNJefPJjx6CsVkFDXissrw4tkSNJZCcMqgmqusQTfmIC/+etfVhAHvW+HP6VRC
-	 cG1RdiyVJTGdShP0StcUJsS15LpKFUIU3JTgUBNvW0ic06OKjfhxrN7Cp++jVcg6LJjNz
-	 FjBlbrk7mpVIeHFeQBDx7YJcZwUXC13X/VZjzxCIviih/jfJlTwp1lN0bohTNLA8iP93c
-	 eny+kLz/koyN4aUS378p1ILPHvWKia2/84qgYixCvVtsGpGmgPS/cLiv+GF6xMXf8Ew==
+	t=1796015256;
+	b=UZSz/c1i29g3s0F5wfHl8wpd+yXpmzmBeHewVV5DSVS1HUmqDTZx4WZPgDQx6NGjANz2
+	 C4ZgL127IN665g3EANEX13PMlhpSECdqlYODfAs9QuWSvdgTiJnlQybYyzDM3vJ9EBIPi
+	 v5UeafqqfzONSs+NT1A/wDWYRGpYh3+QEBG0oCqZXM1rP2+Tf+Ee4SvmVa5BQzXatYwuf
+	 8Vp5Z25rrm0Y8OLv3hSROxpPAf9EmbPU8OVAv1sBGkk+bpjtHEdPktFaKSIkflFd5AzLA
+	 kyXMQ3L6OySR2Pa/kt7BwDScO2XerW+GqVibKmVrcdyClMAYxX8moNY2KVkjvQpAxcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014913;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=Mn4EsASTGNrINynZWda3+WqX59/pQnwl1F3/TSM2YLY=;
-	b=Ix6o3GD+i9sGL1ZtGViTvnn9ngBHsZT5+JSMgM7Mgx1zZWQ05Dehzs8abBPvk/sreGY3
-	 BCvg8NLvOz/2nESl8I04FkOCnKkULkOw2V55UGN2jjE53rXGV9n0Sk0O4VonN0lN/ATKr
-	 3XTfVD6NRyWVImkijzgoYn6iwGbzQHO3SYL8vOJ6QgNm02RZPaA29o82XfLKVmxCmb1L1
-	 VZeq91zFl0G6Zxvq45p1IGFuL8MHK74iYtPRK/1Gy7VG1EL/OqTWx9MAKbSWe4rgL/cCT
-	 AMavJvvLS9vtCgXsErygxqDxAuxmS+HDXdI1z3kJJLFYrRrRTRJ6Ze32MYwjKUsDfDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796015256;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+ipvQ1ru0Ak/gW59wqE+lg5pLKq/R9GPYSwS0rk8o1Y=;
+	b=y1GyfjC8ahhwwMuRR+S67JUE5pyMj+7tfuHe+0X6+X5zNSuuo7uxX3PjhG/ddlOvgzl9
+	 k6M1xcE41Xk+ix56vSgyjYfnHwRg+262julImdZgONuaycofJ1qUdT7cWioekuICoyi97
+	 e1nTiGZW34NQwp/qFu7yuYx6SFLNz2I8LAhc1UKEbfdemlJlwZbiLcQLhf8L1iENsenQJ
+	 CzmMvUH8dL/FxqlnlweKGvX41tlUcmZya8AcdJxvlcg7ChjstCMDRI+h2paCTMlZSkm9w
+	 u+aY5ZV1ZDGo41AGmHb8LhVFg48jMhQ4v45oWMGp/1MkjFii4d0Fp/bO6QulYc+Bg9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinsec.com.cn;
-	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.204.34.129
-Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVWbmOV0;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B59606A31C;
-	Mon, 30 Nov 2026 05:01:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B59606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: esmtpsz18t1796014786td5f7c71a
-X-QQ-Originating-IP: NyIisHVX/PY09TgIt9BhMuLfk1wss8oEA5pTAPAlWgE=
-Received: from kylinsec-189.localdomain ( [175.0.188.152])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 12:59:44 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2374094818102076476
-From: Hu Xinyao <huxinyao@kylinsec.com.cn>
-To: Stefan Hajnoczi <stefanha@redhat.com>,
-	Stefano Garzarella <sgarzare@redhat.com>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
-	Michael S. Tsirkin <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Eugenio Perez <eperezma@redhat.com>,
-	David S. Miller <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25364606A325
+	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 05:07:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25364606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVWbmOV0
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b0d126f631so85329577b3.2
+        for <netdev@vger.kernel.org>; Sun, 29 Nov 2026 21:07:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796015255; x=1796620055; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+ipvQ1ru0Ak/gW59wqE+lg5pLKq/R9GPYSwS0rk8o1Y=;
+        b=eVWbmOV0oJmuFmTLwYmr6AQfD3b6YBudDgI2IEiOdangkZcvRoYk2I3BhVID0HcqI6
+         YCzh/s+LqKPj8QFlyclulOrrno6Xdz4mP+s7nZpgzaxX520zyDsr1bf05Gk9sHgeVjH+
+         g6IEN8JcwbtBZcdBakhXduA2K7Vub2xgj8rqlim5Egyies3nZdx+HbckzbuOUeP0gjF2
+         tWWq7cjHm2BAzktMpvYzsoOqebScioOumyTKj505dSLZqp5zY1KgOXIxl+fBgTKP5P+g
+         rL7c/ffFPlKenjwLx4CGwe+BNchtUxa8xq2BftWqzR/7ugkS1zGY6h51nKqFtaRejqRv
+         985w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796015255; x=1796620055;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+ipvQ1ru0Ak/gW59wqE+lg5pLKq/R9GPYSwS0rk8o1Y=;
+        b=J25HfNpqvr/TbbohtypdcpXXqa3XRWQ7Cjnlj00MzfDDM7AFbEhHTtvJofq5aVnoUW
+         VbOMQ+8thU1Lq5DLOVcFkkM68RC+MLxduKo5ebJKHevMUxFLgBrOLxvFiQziynaxBMhw
+         /rYdtFFNTCvoGLNDkoKmMoi6bQn6Qoyxs3RUBguWBXXOAAoudTYMlOTgmgXlTJlS/DIT
+         dL7Fx6GIgYmS0iZEUYGR6ldBpC+ja1OJVr8OqK5fO+ZQCJrXUwe4kuKS7maghTj+enV3
+         6uDFpNxzw+a8Tf5OyNLJ9ZZKRQBGQI0XmYHA1iQ2xIGB+hXGqUGn72U+/4yu09hzOO55
+         4F4A==
+X-Forwarded-Encrypted: i=1; AL+hErHQROsD8RFA0PZck0qiwA3lIz2Xu10nJud3PVYGD/s3MZbFhEWDTrVCVPWhF2ym3yrZl1UbZlY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9oEwj6cesC2AqEM4z5+xViHXW6mdL9X50+5svwaJHDvZ/Yaek4
+	90hQwA5wYDBevOJyPHVi2GtjiI4972nUf7nnShWwYTp4OUZSyI7bm2ra
+X-Gm-Gg: AZFdTZe/3JWqpw0z53gucfXJMpQZXIeGySC/L0Q6uS9Du9hJN1SP8H1DBH1Kk3KeSxe
+	s9gwgI+LSILa0hZz8fUc/RdAANbVoBGIV7w/RzYZX4oeMsXehz2XIxgLsan8YMlfNSIT5saSx1M
+	+YFJRl+QjVEYja3Ot2p4ki2UoXoPsR9LmEH9GdqTeuOifD5NCBdR7HiNdAXZS9U5F27SONoJPOr
+	gq/5ixkfQor6sfx6u2kKzQt6Qrc14vcSb2QGK0Xdj8W9n6NN2AdjQEQFgI1j9kXMoMzXR9Qb9NP
+	iXlOq8maCbfKIV8d0S/WVFEpvfguWC50aDv11J+jzQsaRapDs0oGh46CSJJMtqw1tNfVLUib5P4
+	Rufyv/x1c1lcKUMvm4FfuaFFKiLOi6jPUJBaW5dGVfCxG7/gpfXcfzLfndqQJqFr8UPzTw0oraP
+	RD/kRvNPVknDztHdebdC0PsKvF3adX5ZOlJGVGxtjB7mcbKtN30GQkdVAVKG+CJgLyFr7xgT+pZ
+	zdztdYqZaJu0LX1sG6IKXCsF4UzR6srUYJWZ2X18ZAO6tA27wWAMFzqWml5EKHjnDl8gTfwVL0B
+	BhTHmzltVU/uAspdrfusfSeCrNri0HzcG/UOXAmpozQrZiTyxczkk5bMgGu2QOoTf0Kn4rAkDQ=
+	=
+X-Received: by 2002:a05:690c:4a05:b0:8b4:f721:fd62 with SMTP id 00721157ae682-8b5204e1c88mr123810927b3.48.1796015254998;
+        Sun, 29 Nov 2026 21:07:34 -0800 (PST)
+Received: from VPN-156-19.vpn.usf.edu ([2607:fe50:0:f802::4046])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028c7f5sm126540357b3.12.2026.11.29.21.07.32
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 21:07:34 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: horms@kernel.org,
+	kuniyu@google.com,
+	willemb@google.com,
+	willemdebruijn.kernel@gmail.com,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	shuah@kernel.org,
+	tpluszz77@gmail.com,
+	brauner@kernel.org,
+	alice.kernel@fastmail.im,
+	kylebot@openai.com,
+	joe@dama.to,
+	leitao@debian.org,
+	xudu@redhat.com,
 	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] vsock/virtio: Fix sock leak on close_timeout race with
- peer close
-Date: Mon, 30 Nov 2026 13:59:42 +0900
-Message-ID: <580BB20747AD7900+1796014782.205252-1-huxinyao@kylinsec.com.cn>
+Subject: [PATCH net v2 0/3] udp: Fix bind conflict check bypasses
+Date: Mon, 30 Nov 2026 00:07:26 -0500
+Message-ID: <20261130050729.893-1-juanagusnicco@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,76 +113,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Mailer: git-send-email-compatible/1.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
-X-QQ-XMAILINFO: MIOIR13r2QjGGaMuohr7Baf+lfbjpYAJC8H+AyKMl4Bto7O+Wl+NcW8V
-	qALS4h2aTxkJUiFb/GrpeAIsIToQ347ps1BZvBXais1QhmG79UVrqSlOOPqk3CZxPy2WCB5
-	EqKCFpZ38AVvM6soVNOHiJfoUPwFL8UE9No00dGTPtfBAEiDe3c9yzsCB2zW78d5A2YRNNg
-	eDZEvy6hXQNwfHKv3E1iyqZ4wyRkAqDB3HNtcK1mX2ugePYROBMmqjE5H1zyxfnq8AglIPN
-	j9PggbKI+rWRpZPaPvGGTdixSnd0vHBKzjEbWZfZ+CRB3pFkPXELmfijSu4tdR4vWg0IIbw
-	DvUoVr+5xvjw9Gv03qFuBk6iVXczsUCQlOeSIIV1CMJ7rpC3qcv+idXw1d1gs5DI5QjXKvB
-	al4Z7P3IyNVj+mz2UigQqtE/binUZo3ko3Ri/KaVkCRbIZi2h6BzkaJHt6NZCIvEdZT0XLQ
-	6mT33RZe5FWJQI0yV0YIGaB+njT1/1miIo29mx922E7FFBVPHx+z50B2m10nOeh57cWE6IR
-	bqn9igW9RWX09nfFFXWJ4WgM4VC+7d9vlbeK2im8Q2bWdQOFNh724fZpCUVT2KQ+SFwPNdF
-	iqTtuHQbA4rslNlXv9ZEvvaLSzyn0vGQXYT6+axpkemn9qFYhl+FYysUJmdsSMxueU2AiwQ
-	nYJFQWvFGx/x1LV/faknnWhpDyQ5fD77Zu48Gg4vsoFcOaqvhMfU3f8To43EoXnmHxJHRRM
-	yEdECV6YtxXV6ym86ZGy+VNcVWgDEGS+m9LjVL7Ifr1C19NMJ5CKDndIJOEKG5Hh7yRZHEW
-	pJdqhuGFywhl/G25FI2BY7T7DMI/Yi3Qy+Fvyz5SO1fBMCRu8B5mkWlDlSeiGFJqL/1bLpY
-	sfI9TiroU/5y6U7j/yy5DrnaMczwmWi5tVD2nx5LH7ziR07fyRtIDCsQTwg1o1+ZvYXmOJV
-	MuHefH72B7ojOMfbB27kC4eusDRLbk2XkEFC9qOzBvR6hhIjY3s4zKKm0ulZshgf158YhRZ
-	YLGZKwLt4evD8ywz0PyfwujiYdtTQ=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
 
-virtio_transport_close() takes a socket reference and schedules
-vsk->close_work with vsk->close_work_scheduled set.
+An unprivileged user can get a UDP socket bound to an address and port
+that another user's socket holds, in a state bind() would have refused,
+and receive that socket's datagrams. This series fixes two bugs that
+allow that, both through the bound device, and adds a selftest.
 
-Once a worker dequeues close_work, WORK_STRUCT_PENDING_BIT is cleared
-before virtio_transport_close_timeout() acquires lock_sock(sk). If a
-peer RST or SHUTDOWN arrives while close_timeout is waiting for the
-socket lock, virtio_transport_do_close(vsk, true) sets SOCK_DONE and
-calls virtio_transport_cancel_close_work(vsk, true), where
-cancel_delayed_work() returns false and skips releasing the close_work
-socket reference and removing the socket.
+These are sibling vulnerabilities of the TCP one fixed by my
+commit f675070191f2 ("tcp: Fix the SO_REUSEPORT bind cache admitting a
+conflicting socket"). Both predate git. They were discovered during an
+LLM-based audit.
 
-When virtio_transport_close_timeout() then acquires lock_sock(sk), it
-sees SOCK_DONE already set, skips virtio_transport_do_close(vsk, false),
-and clears vsk->close_work_scheduled, permanently leaking the socket
-reference (and on OP_RST, leaving the socket in the connected table).
+v2:
+- Drop v1 patch 1, which commit d77700039d09 ("udp: only quit inuse
+  scan early on identical SO_REUSEPORT sockets") fixed, and rebase on
+  it (Willem).
+- Patch 1: take the socket lock on IPv6 ping, raw and L2TP disconnect,
+  which now writes sk_userlocks (Willem).
+- Patch 1: move the VRF behaviour change from the notes into the
+  commit message (Willem).
+- Patch 2: read the device of the socket being bound directly and load
+  the other socket's device once (Willem).
+- Patch 3: keep the SO_REUSEPORT tests and update the commit message
+  (Willem).
+- v1: https://lore.kernel.org/netdev/20261120174341.35873-1-juanagusnicco@gmail.com/
 
-Call virtio_transport_cancel_close_work(vsk, false) when SOCK_DONE is
-already set so whichever side runs last completes the cleanup.
+Juan Agustin Niccolini (3):
+  udp: Keep the bound device on disconnect unless connect() set it
+  udp: Ignore a connect()-set device in the bind conflict check
+  selftests: net: Add UDP bind conflict tests
 
-Found during a GLM-5.4-assisted code audit and verified manually against
-mainline; compile-tested only (not triggered at runtime).
+ include/net/ipv6.h                            |   1 +
+ include/net/sock.h                            |   4 +
+ net/core/sock.c                               |   3 +
+ net/ipv4/udp.c                                |  55 ++++-
+ net/ipv6/datagram.c                           |  35 ++-
+ net/ipv6/ping.c                               |   2 +-
+ net/ipv6/raw.c                                |   2 +-
+ net/l2tp/l2tp_ip6.c                           |   2 +-
+ tools/testing/selftests/net/.gitignore        |   1 +
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../testing/selftests/net/udp_bind_conflict.c | 228 ++++++++++++++++++
+ 11 files changed, 317 insertions(+), 17 deletions(-)
+ create mode 100644 tools/testing/selftests/net/udp_bind_conflict.c
 
-Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
----
- net/vmw_vsock/virtio_transport_common.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 1e762a4..9dade6e 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -1411,10 +1411,10 @@ static void virtio_transport_close_timeout(struct work_struct *work)
- 		(void)virtio_transport_reset(vsk, NULL);
- 
- 		virtio_transport_do_close(vsk, false);
-+	} else {
-+		virtio_transport_cancel_close_work(vsk, false);
- 	}
- 
--	vsk->close_work_scheduled = false;
--
- 	release_sock(sk);
- 	sock_put(sk);
- }
+base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
 -- 
 2.43.0
 
