@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014049;
-	b=Ki+7QVDyLQLRBJTJPT8cFyVMmQClW5/Z6+/A8Y9IUg69g8LMZJ1ltrI5+Xf03Qb74Zxf
-	 F4sBo4QMeDWFW6hYwPbynkLkeK+FayUyWL79C5WZDWjMZ25ZO0QETyHzzaVFDoBADMZIP
-	 3C3rKhmajyYMM4h0bFyhJjoHgCMmUMqDtdTV8p0OqfsuKrMaKJbzdlntExxlbG/qQzmrL
-	 Se2pqtXQI8arrLGejvPJLUAsVcrh0ssEjtrm2GZ/HqGBlCO1WM58umcFPQDCfXdgm6cX7
-	 VULDxhRknh8+GgArzPjnbnbqQ9H9Wavway2AhqTE8t/61BdaLZn9zyGPTrS7ANVwETg==
+	t=1796014343;
+	b=B9QJp+FXZgP76hgsU3nRAnu/Feh9rFGPeryRW7tY3XEQ05dpqzGg9uaFd0ybNlHRP2XH
+	 9aFQX/8yDaVirhCIkYKyFR0Br2dMgbdnZq0ghKSRau/ZOEEAjCFjC0JZXddrZr8rfiLTW
+	 Kg+Q3LiUVrF3c0E0dcPcXRfrDGysHgrfwW75eyWwAWBJ8rN/JRGU4ubu4FHbBB1W/ekTG
+	 AunRDm3wtT0OyO8z9AMClFJ2gsVDELJSqgJsAzz+mNfVaP3aGS5xZfRKn5bXxsWtFsNz6
+	 KHvKAseUvN8u//2ykXTpIwbzZ0EvmfVoDz3LfZbYxUmEozcoOdOaSR1nPSQNDSN4J/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014049;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=92vjNxn7OyQVpDLRUdycOOF5FPWIfmDBPZb49eJSwh0=;
-	b=rBl4nsFS9rmVL7SwGhBdGkXpaBvaMUUVzXShUaNTrl70t4Ucyjp4jkija7zm44g+KHPX
-	 h7HJlHgbwq1hhrpGI9dwsRkzgvZgKZYNkAC69tk5DXiR9ow2VjgEpmd9UNp9GIhtoQMer
-	 M4HCkRxBuMjxn/yLEzjbVMoWtQiod1Ol2icf8BxTKZNoQW0z4NUBoT6asLxfL3PBRZZDm
-	 IamHyrUUsBAgALXAG2wnYyF+LjMTXX4XR6UapJCd2c/oXqNMe6vOogtx+JSItxRtV3BGV
-	 NrTvt5sUer3FpJT7pm4YD1K1q7CkY/WLss7RqfDUkD5o0dRDt1A9AHT17vFhpkypKTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014343;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Xx3fGZm2WBcPM96AQVPwnARVkYzeY0SKSmvMYwfPxSY=;
+	b=zc1Pa1T9oKYECQUbwKwRI6tqDe3CgecwMI/PY/iFHlirNVmSh0m5fWpIbEgo0luvGUde
+	 fIOkFVKuvxIqrydV2X5dvSztaOjVU/GQAas6ju9Hhd/43w3gugSBue81+cJgX04JSvBDL
+	 zQD2MbyvmIMIEnMc/dP1sVMY7csWBLln3P6J9hMWXFCjgk1e9RKxnhSUAYioMfng76T5p
+	 POU04dQsv2W2u4ZeIRxuAmMCmVqyxqnba7T6Szcpavtu2a8CToEDZX55yfqrNE3ldL4kW
+	 XY1SS57qHj9FgQEWGNG3rrIXZhz/P/Iw7uwFr2xyO8aJiaJue0kTSExbTfb+YoeUz8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="n/SYjuI/";
-	arc=none smtp.remote-ip=95.215.58.245
-Received: from mta1.migadu.com (out-245.mta1.migadu.com [95.215.58.245])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXqz0Xu0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5FB606A325
-	for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 04:47:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5FB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30471606A31C;
+	Mon, 30 Nov 2026 04:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n/SYjuI/
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XmRwlfhapukD3zXVNJpE1nLZ3UORTZ6T7R4Eo+bojSY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796014045; v=1; x=1796618845;
- b=n/SYjuI/2TuHDrIHWo/as6gNvhPU0ZT0Nm+zjVGxgElQmxip7Gop3t0PyU27tRvJa29JaV7+
- fHdUx5Jbprpb8Q2kEDS+76VDmEhjkJ7v/QowrW/F6tAKVjzmWWx+dMV0WNdjXmPl96hrygCbXs4
- sh+lKPyNzpNqU9jaFYRBe/Ao=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 3d7f987855c6879b;
-	Mon, 30 Nov 2026 04:47:25 +0000
-X-Mizu-Trace-ID: 3d7f987855c6879b
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Mon, 30 Nov 2026 12:47:09 +0800
-Subject: [PATCH net-next v3] bonding: check XDP support before enslaving
- changes state
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXqz0Xu0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CEA1F000C1;
+	Mon, 30 Nov 2026 04:52:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796014343;
+	bh=Xx3fGZm2WBcPM96AQVPwnARVkYzeY0SKSmvMYwfPxSY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XXqz0Xu0SqEx+LxZiiHig+zlwxbEgX8f+QbtYEA31kePWlIlVYrKO/HDcEwKQ0fqr
+	 n8Q+jbWUTGLz3lxWYq1bHWnFlyqBZQrJb/Jnga5VRLgKp+2SFcO/k5ClLfk8U8mc5s
+	 99AO6uKCsUitkAqw0p8wPaAo2xLW1z9N0tuhYqLaoMVA7d599vHORdZb48y6ph1o4X
+	 CxVz2LMECuYJxmccYNH8GnsfJ16fEBJ9DwbE99OM1J3fB8qp6MpK7qFJziepI97ygM
+	 NA+Se7MyXmwXgULa9we08B4ucjWpgTfza7bDQwircjep0QJwC5/JdA3Na0l2T419XF
+	 +YzvoX1TSS+7A==
+Subject:
+ Re: [PATCH ipsec 1/3] xfrm: iptfs: don't let the inner MTU wrap around
+From: netdev-bot+sashiko@kernel.org
+To: opensource@andrii.net
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, willemb@google.com, chopps@labn.net, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 04:52:21 +0000
+Message-ID: <179601434170.3146.9884657168587090352@kernel.org>
+In-Reply-To: <10ceac4a-a93a-4ed9-9ea5-356c931664fe@mid.andrii.net>
+References: <10ceac4a-a93a-4ed9-9ea5-356c931664fe@mid.andrii.net>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,169 +64,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Nyw7CIBBFf8WwFtMB+nLlfxjT9DG1qIEGkLRp+
- u9S3KhxNbkzc85diEUj0ZLjbiEGvbRSqxD4fkfaoVZXpLILmbCEZQBM0Earrpq6serlRHmfYpO
- lPMyEBGQ0GNZRdyYKHVU4OXJ5X+yzuWHrNtv2O0jrtJljs4dI/C/xQIFilpcFL5ngTJzu80Mqb
- Q+tim7PPun8h2aBBkzSAopaAPZf9LquLycBeLkDAQAA
-X-Change-ID: 20261124-bond_xdp_fix-3f5eb6533f50
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>, 
- Nikolay Aleksandrov <razor@blackwall.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
-presence and whether the slave already runs an XDP program - run only
-after the slave has been opened, linked and published to the
-datapath. On failure the slave may already be bond->curr_active_slave
-or reachable through bond->slave_cnt and the upper device list, so a
-lot of state has to be undone, and bond_xdp_xmit() can observe the
-slave before its capability was ever verified.
+Low priority / nit picks for your consideration:
 
-Move both checks into the validation section at the top of
-bond_enslave(), before the first state change, so a rejected slave
-returns directly with nothing mutated. bond_xdp_set() repeats the
-same two checks for every slave, so factor them into a common
-bond_slave_xdp_check() helper used by both paths.
+- [Low] This patch makes __iptfs_get_inner_mtu() return 0 when nothing
+  fits.
+- [Low] The kernel-doc of iptfs_get_inner_mtu()
+  (net/xfrm/xfrm_iptfs.c:2535) still says 'Return: Correct MTU taking in…
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
-For Sashiko:
+--
 
-Please ignore the bond's promiscuity/allmulti/ns maddrs leak issue
-when xdp setup failed. It will be addressed in another patch.
+xfrm: iptfs: don't let the inner MTU wrap around
 
-Please ignore the no unwind for bond_3ad_bind_slave if
-dev_xdp_propagate failed. It will be addressed in another patch.
----
-Changes in v3:
-- rebase to latest net-next, no code change
-- Link to v2: https://patch.msgid.link/20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn
+This patch makes __iptfs_get_inner_mtu() return 0 instead of wrapping
+around when the outer MTU is too small for the SA overhead. It also drops
+such packets in iptfs_output_queued(). The get_inner_mtu callback raises
+the 0 to 1, as xfrm_state_mtu() does.
 
-Changes in v2:
-- move the duplicate checking in bond_xdp_set to the new check function.
-- Move the bond_xdp_xmit() fix in another patch and target to net (sashiko)
-- Link to v1: https://patch.msgid.link/20261124-bond_xdp_fix-v1-1-e67983924324@kylinos.cn
----
- drivers/net/bonding/bond_main.c | 58 ++++++++++++++++++++---------------------
- 1 file changed, 29 insertions(+), 29 deletions(-)
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index 76272b0a18296..ea88c6618ca73 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 754048ef4835..23f78f0f80fc 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1866,6 +1866,26 @@ static void bond_ether_setup(struct net_device *bond_dev)
- 	bond_dev->priv_flags &= ~IFF_TX_SKB_SHARING;
- }
- 
-+static int bond_slave_xdp_check(struct net_device *bond_dev,
-+				struct net_device *slave_dev,
-+				struct netlink_ext_ack *extack)
-+{
-+	if (!slave_dev->netdev_ops->ndo_bpf ||
-+	    !slave_dev->netdev_ops->ndo_xdp_xmit) {
-+		SLAVE_NL_ERR(bond_dev, slave_dev, extack,
-+			     "Slave does not support XDP");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (dev_xdp_has_own_prog(slave_dev)) {
-+		SLAVE_NL_ERR(bond_dev, slave_dev, extack,
-+			     "Slave has XDP program loaded, please unload before enslaving");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
-+}
-+
- void bond_xdp_set_features(struct net_device *bond_dev)
- {
- 	struct bonding *bond = netdev_priv(bond_dev);
-@@ -1962,6 +1982,12 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 		return -EINVAL;
- 	}
- 
-+	if (bond->xdp_prog) {
-+		res = bond_slave_xdp_check(bond_dev, slave_dev, extack);
-+		if (res)
-+			return res;
-+	}
-+
- 	/* set bonding device ether type by slave - bonding netdevices are
- 	 * created with ether_setup, so when the slave type is not ARPHRD_ETHER
- 	 * there is a need to override some of the type dependent attribs/funcs.
-@@ -2319,15 +2345,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 		unblock_netpoll_tx();
- 	}
- 
--	if (!slave_dev->netdev_ops->ndo_bpf ||
--	    !slave_dev->netdev_ops->ndo_xdp_xmit) {
--		if (bond->xdp_prog) {
--			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
--				     "Slave does not support XDP");
--			res = -EOPNOTSUPP;
--			goto err_dec_slave_cnt;
--		}
--	} else if (bond->xdp_prog) {
-+	if (bond->xdp_prog) {
- 		struct netdev_bpf xdp = {
- 			.command = XDP_SETUP_PROG,
- 			.flags   = 0,
-@@ -2335,13 +2353,6 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 			.extack  = extack,
- 		};
- 
--		if (dev_xdp_has_own_prog(slave_dev)) {
--			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
--				     "Slave has XDP program loaded, please unload before enslaving");
--			res = -EOPNOTSUPP;
--			goto err_dec_slave_cnt;
--		}
--
- 		res = dev_xdp_propagate(slave_dev, &xdp);
- 		if (res < 0) {
- 			/* ndo_bpf() sets extack error message */
-@@ -5740,20 +5751,9 @@ static int bond_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 	bond_for_each_slave(bond, slave, iter) {
- 		struct net_device *slave_dev = slave->dev;
- 
--		if (!slave_dev->netdev_ops->ndo_bpf ||
--		    !slave_dev->netdev_ops->ndo_xdp_xmit) {
--			SLAVE_NL_ERR(dev, slave_dev, extack,
--				     "Slave device does not support XDP");
--			err = -EOPNOTSUPP;
-+		err = bond_slave_xdp_check(dev, slave_dev, extack);
-+		if (err)
- 			goto err;
--		}
--
--		if (dev_xdp_has_own_prog(slave_dev)) {
--			SLAVE_NL_ERR(dev, slave_dev, extack,
--				     "Slave has XDP program loaded, please unload before enslaving");
--			err = -EOPNOTSUPP;
--			goto err;
--		}
- 
- 		err = dev_xdp_propagate(slave_dev, &xdp);
- 		if (err < 0) {
+[ ... ]
 
----
-base-commit: 81159a672c331993566a12ad8e07532b38355cba
-change-id: 20261124-bond_xdp_fix-3f5eb6533f50
+> @@ -2505,17 +2506,25 @@ static int iptfs_prepare_output(struct xfrm_state *x, struct sk_buff *skb)
+>   * @x: xfrm state.
+>   * @outer_mtu: the outer mtu
+>   *
+> - * Return: Correct MTU taking in to account the encap overhead.
+> + * Return: Correct MTU taking in to account the encap overhead, or 0 if the
+> + * outer MTU leaves no room for data.
+>   */
+>  static u32 __iptfs_get_inner_mtu(struct xfrm_state *x, int outer_mtu)
+>  {
+>  	struct crypto_aead *aead;
+> -	u32 blksize;
+> +	u32 blksize, overhead, payload;
+>  
+>  	aead = x->data;
+>  	blksize = ALIGN(crypto_aead_blocksize(aead), 4);
+> -	return ((outer_mtu - x->props.header_len - crypto_aead_authsize(aead)) &
+> -		~(blksize - 1)) - 2;
+> +	overhead = x->props.header_len + crypto_aead_authsize(aead);
+> +	if (outer_mtu <= overhead)
+> +		return 0;
+> +
+> +	payload = (outer_mtu - overhead) & ~(blksize - 1);
+> +	if (payload <= 2)
+> +		return 0;
+> +
+> +	return payload - 2;
+>  }
 
-Best regards,
---  
-Hangbin Liu <liuhangbin@kylinos.cn>
+[Severity: Low]
+Only iptfs_get_inner_mtu() raises the new 0 return value to 1.
+iptfs_get_cur_pmtu() is the other caller, and it passes the raw value
+through:
 
+net/xfrm/xfrm_iptfs.c:iptfs_get_cur_pmtu() {
+	...
+	u32 pmtu = __iptfs_get_inner_mtu(x, xdst->child_mtu_cached);
+
+	if (payload_mtu && payload_mtu < pmtu)
+		pmtu = payload_mtu;
+
+	return pmtu;
+}
+
+Take a dont_frag SA whose outer MTU is at most the overhead, such as the
+IPv4 MTU 68 with AES-CBC-256/HMAC-SHA512-256 case from the commit
+message. In that case iptfs_output_collect() passes pmtu == 0 to
+iptfs_is_too_big(). That function treats every packet as too big and
+reports the 0:
+
+net/xfrm/xfrm_iptfs.c:iptfs_is_too_big() {
+	...
+	if (sk)
+		xfrm_local_error(skb, pmtu);
+	else if (ip_hdr(skb)->version == 4)
+		icmp_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED, htonl(pmtu));
+	else
+		icmpv6_send(skb, ICMPV6_PKT_TOOBIG, 0, pmtu);
+	...
+}
+
+Would this put an MTU of 0 in the ICMP FRAG_NEEDED and PKT_TOOBIG
+messages and in the socket error queue? For the same SA,
+xfrm_state_mtu() reports 1.
+
+Before this patch the value wrapped to about 4G, so this path never ran
+for this configuration. iptfs_output_queued() drops on !mtu without
+reporting any MTU, so this enqueue path is the only place that reports 0.
+
+The later patches in the series leave iptfs_get_cur_pmtu() and
+iptfs_is_too_big() unchanged here. After "xfrm: iptfs: keep outer packets
+within pkt_size", iptfs_get_cur_pmtu() still returns 0 when
+child_mtu_cached leaves no room.
+
+The packets are dropped either way, so only the reported value differs.
+Should iptfs_get_cur_pmtu() or iptfs_is_too_big() use the same "?: 1"
+floor so both paths report the same MTU?
+
+>  
+>  /**
+> @@ -2532,7 +2541,8 @@ static u32 iptfs_get_inner_mtu(struct xfrm_state *x, int outer_mtu)
+>  	/* If not dont-frag we have no MTU */
+>  	if (!xtfs->cfg.dont_frag)
+>  		return x->outer_mode.family == AF_INET ? IP_MAX_MTU : IP6_MAX_MTU;
+> -	return __iptfs_get_inner_mtu(x, outer_mtu);
+> +	/* Like xfrm_state_mtu() for the other modes, never return 0 */
+> +	return __iptfs_get_inner_mtu(x, outer_mtu) ?: 1;
+>  }
+
+[Severity: Low]
+This isn't a bug, but the kernel-doc above iptfs_get_inner_mtu() still
+says:
+
+ * Return: Correct MTU taking in to account the encap overhead.
+
+The function now also returns 1 when the outer MTU can't carry any data.
+The patch updated the Return: line of __iptfs_get_inner_mtu() for its 0
+case. Could this Return: line mention the 1 case too? The later patches
+in the series don't change this comment either.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/8cfaaaca-0668-485f-bc87-f9fde6c4b25d%40mid.andrii.net
