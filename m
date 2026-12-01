@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121395;
-	b=2ipQY1paL/DUZ0u4BCr+bpIGgKRkCeOZv/htNCTMwELYe5XMUuA8UeLt1SO2BbizM2p9
-	 nn+pnDQc7yEsNPqW0egbgKeoUocL2I9MM2ex7wrwuWy0ZA6vmRb0b/+1xHyfmJNjG8/n1
-	 RoaRjL4yXQhEUpsBB+TP5vUZlCPwjGraXr9wZcu/t6qVmoXPTKjalymRPYFjFwMgh/Xem
-	 /YBBdyHO1SbwOwmyKgkJYW8ki1nzWsj9eFDiBFbd2PjpEhnr1QDrQ4pcvSnWoKeZ9ssWc
-	 qJMbV5kIQQ76XWRMyeGANaGemjFYIZW2pV3bLVTIcJRhumhBcQPD3854z8h41JbjNbA==
+	t=1796121434;
+	b=tvAPyq5zPkb6J6vPHpBf9shlhXIW7i1L0X6erBOg0RL2hV2Z80Ippu1pwwep9ff6+eA6
+	 YRVqTljMwB897XMI51D85HWgmedPofilYS7Xzcjz5vCVS41tcBW9BCsMHdcFE81BYc63m
+	 Tp77eOcvVIVnZ7wiz96n5J9Wws1/hLFowohJSoaet7jxusl98pOeibB0H6eEoZ4kai00D
+	 T5RosJkYFo8XEypl4aj7n28uQ3FHcNjb+IIKEA4fJah9u+yuMHj/0fC4CSjdzvh7ItOwo
+	 S4k/ZiTQctkLagCazk1OXLQen6K4J3QC3KT33Y5VUzodm4d1v3danlmyBvT5z6JdEgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121395;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=vAq9CoFsGG3GXtTVv4fb3tMMoJLXvpud+FmTylKaKrY=;
-	b=yG6dGE4M+MoUmS4oOPqNDag/aV+XqgDdRCe5ZP+znYJDePFP2szcqVPLWui4uVeC9iKF
-	 VldkIj8utTn2oQd0AZbBDnCJzjnFwlwcJ8dI4Ei8ytzdWPSTglxG6PoQlERoXxY4InH34
-	 l/3/v2qjvk5qWnzYRAh/luAS3Ln/MIdiv7qyQkirgAqxF3NtxckpFSr4B/OF4ICnB8Xvo
-	 Q3xkgwzgroRUDpxREOwdsVeThdAfb7kJTijqDrrDomr9Xsc8kTlwobG9DSLx3b9lPUucP
-	 JnlNe4xxduT53sTLVGaC675YRD6usH95igpZiKfSM+wNQHLm4ttQKA5b13Pxz2dBgQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121434;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=XtY6D6yrbbOcf3NKBiT2iolQaDxdxnV+1qcV76V6WlE=;
+	b=ryhSltX2iyN1tvzbs2+C5l1CgkGAI5jk96HdwO/hK5WoLKNTsKcOgIwu3QtOLyk72qXT
+	 K2xQC1XFf5fQg89GL6/8o8J1D0pE9mhsbXiCs7kNfcTdkRSwNRaC3rmTuqOr4KVvLmiku
+	 Vlpq/2eYaapbGrWqUNESBsR24KWiP92rtJVG1ueXOfIcnoCNrk8m1Ad2jgdK4S84A8djg
+	 KZsDLPx9eFacDExQIkaC+nC7v0YCGl0egUvZxNgM24qib+MZiVTz5GQktSoA6/gfMk6rP
+	 R8yeGXpyClvh489Y+C7ywwv2k6ZD28y9Ea8pyRF7E5vrh4sJc8uaGROxk6SthixI/gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=q6iD9co8;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKKxQuWe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124F7606A31A;
-	Tue,  1 Dec 2026 10:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 124F7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF922606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 10:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=q6iD9co8
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 06D4DA157F;
-	Tue, 01 Dec 2026 11:36:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796121392; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=vAq9CoFsGG3GXtTVv4fb3tMMoJLXvpud+FmTylKaKrY=;
-	b=q6iD9co8KnBx5QqOcRKXwDDQLe1rd0306OlI8mfhrlvUjREn5vzmSggyTmEWncAP+b6k1k
-	CUTY2NuA83ry8qmjfc/4FiNyKA/Dss1UyORiklkwIYTbVoPndQ28FmKiK/ZEUep2O82SvY
-	mt4iv5IQvkhrJOzf1YVT7wOd1mZVsCm5Y8A2IVVVKJN7vep5eQzkl2fke9YLZOzKJhzRW2
-	EB+D0lUXoFdehYPEFmY7INRk6XsYrNLa6g/+8T95BBgmZjX32Sci1bpd2spsLnOS4LWBHJ
-	Lw6byI74FlnhxA5QYd9ZQAy1TtxvONwGz4Qi/0ESo3uOB6AjZJ0mbk/KSP470A==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKKxQuWe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700CF1F00893
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 10:37:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796121434;
+	bh=XtY6D6yrbbOcf3NKBiT2iolQaDxdxnV+1qcV76V6WlE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=GKKxQuWeRk862/ttmv8GXjp4vjIrT4QUNHkxNWwLTaT9yuVMA2eiQttbefpab36Jd
+	 WCGfouQwPHnTHM6oGdf/SUYbwQGxECG4twnsorF+CKIsoRmZj+biaoAiVWglWh935X
+	 bQcwt8QvgIQRKOvSso/I01k8gxF4S0B2yIv97nCsx3Q++cYTztZnTOhtNagtJ9kca7
+	 DTXWiLYx6X7IDe96Ixl4pvYhnk/ryelf7TiurITnrAZINPga7mGaMbdoYlwcSHZtBb
+	 ULYJqdMDCcTJb2ruUggti8hGvPGa0iljFSHMkoVJu0HgJoneZk5AvG6mfoGd7+l1If
+	 nFuJLoJmU9fdw==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso11071911e87.0
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 02:37:14 -0800 (PST)
+X-Gm-Message-State: APuU4Z/NY452VL2pHFKc8Tbu6uHl2VvgEQ6ezASbdnoS+INl/d9Tt4yD
+	0roAop3bvyxV2HuCftA3v2Yf9Z7xuaTwRLvox9wBXB2NRgLsWHHmebbNvybAOvN6HHnqCpRHNiQ
+	oWdmkRtaOCstGmPFlED1dZHZYvbL8GEY=
+X-Received: by 2002:a05:6512:2c0f:b0:5c3:5bd9:4b8a with SMTP id
+ 2adb3069b0e04-5c35bd950demr1690409e87.39.1796121433262; Tue, 01 Dec 2026
+ 02:37:13 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,83 +58,27 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 01 Dec 2026 11:36:30 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: javen <javen_xu@realsil.com.cn>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Subject: Re: [PATCH net-next v5 4/4] net: phy: realtek: add hardware
- timestamping for RTL8127a
-In-Reply-To: <20261201094454.1150-5-javen_xu@realsil.com.cn>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-5-javen_xu@realsil.com.cn>
-Message-ID: <ee0e8ff5b792b14d76daefd73359f6f9@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261120-gemini-ethernet-fixes-3-v9-0-298671d799d5@kernel.org>
+In-Reply-To: <20261120-gemini-ethernet-fixes-3-v9-0-298671d799d5@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 11:37:01 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmbBcmQzbZoUbAnMaxK9YS3=G0N4jb-z0zJO9GbtrFOow@mail.gmail.com>
+X-Gm-Features: Aa3M54pGa5oVH3336nUubT3L_JCuFMe7FiMheER6MLF_ZVxvs5j43iIL7nBbrFw
+Message-ID: <CAD++jLmbBcmQzbZoUbAnMaxK9YS3=G0N4jb-z0zJO9GbtrFOow@mail.gmail.com>
+Subject: Re: [PATCH net-next v9 00/14] net: ethernet: cortina: Fix Gemini RX
+ buffer management
+To: Hans Ulli Kroll <ulli.kroll@googlemail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	=?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, 
+	Myeonghun Pak <mhun512@gmail.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Javen
+I think I responded to all medium+ comments from Sashiko on this
+patch series, mostly potential HW failure and things being fixed
+in the split-off patch series to keep the 15 patches rule.
 
-On 1.12.2026 10:44, javen wrote:
-> From: Javen Xu <javen_xu@realsil.com.cn>
-> 
-> The PTP block of the RTL8127a internal PHY also timestamps PTPv2 event
-> messages over UDP in both directions. Register a mii_timestamper for 
-> it,
-> so the PHY can provide hardware timestamps without any support from the
-> MAC driver.
-> 
-> The timestamps are read out over MDIO, which may sleep, so this is done
-> from the PTP aux worker. Received packets are queued until their
-> timestamp has been read, transmitted packets are completed once the
-> hardware reports their timestamp.
-> 
-> The hardware only keeps the most recent timestamp per message type and
-> direction and does not record the sequenceId. Hence only one TX
-> timestamp can be pending at a time, it is dropped if nothing arrives
-> within 15 seconds, and an RX timestamp may be overwritten by a later
-> message of the same type before it has been read.
-> 
-> Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
-> ---
+Maybe it is finally ready to go in.
 
-> [...]
-
-> +void rtl8127a_ptp_link_change_notify(struct phy_device *phydev)
-> +{
-> +	struct rtl8127a_ptp *ptp = phydev->priv;
-> +	int ret = 0;
-> +
-> +	if (!ptp || !phydev->link)
-> +		return;
-> +
-> +	mutex_lock(&ptp->lock);
-> +	/* Restore timestamping in case the PTP block was reset. */
-> +	if (ptp->hw_enabled) {
-> +		ret = rtl8127a_ptp_read(ptp, RTL8127A_PTP_CTL);
-> +		if (ret >= 0 && !(ret & RTL8127A_PTP_CTL_EN))
-> +			ret = __rtl8127a_ptp_hwtstamp_enable(ptp, true);
-
-phy_detach() clears dev->hwprov on down/up, so the PHY is no longer the
-selected after that. Should this still turn timestamping back on?
-
-> [...]
-
-> +static int rtl8127a_ptp_ts_info(struct mii_timestamper *mii_ts,
-> +				struct kernel_ethtool_ts_info *info)
-> +{
-> +	struct rtl8127a_ptp *ptp = container_of(mii_ts, struct rtl8127a_ptp,
-> +						mii_ts);
-> +
-> +	info->so_timestamping = SOF_TIMESTAMPING_TX_SOFTWARE |
-
-Please drop TX_SOFTWARE, that's for the MAC to report.
-
-> [...]
-
-Thanks,
-Nicolai
+Yours,
+Linus Walleij
