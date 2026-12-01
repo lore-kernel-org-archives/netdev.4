@@ -1,59 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127464;
-	b=2tsTiCK2jWVFDqhVdIe5OpOFFbk5kqRi2pSdCthWrOnVYjob0AtPF+TLX8u9AZXQGEO8
-	 qjEAKNAEwKr2+nTFG9GMqGxoPItBbqkUqdA20uico//uopxWVl3lCtrzpnaYiTbjoWOwQ
-	 ra6GunL7pHuxFga5NaxlKv/fi6wb0M4uf5rWkjIyRvNQeFLDERuSpcRrz/0P5w2vUUASV
-	 3eNXzEScEc3tdO3tUm/OoJFRVUoy3i1yDVVrD4tF0cw3w1o9CzusxN2thEFgp5VRTDw8m
-	 53uj+EJek6nkbyMnOzuIWXBDqVV9wsNq8xHy+V4O49SGx7CT6HVKJo7Z4sKqWmboCxg==
+	t=1796127534;
+	b=pweB/6H1MhBdpRIgqxNe+i9/sLoYpsubX3Mh9Nv9XI17WgMXdGDxAPCZc5qrYSJxSD71
+	 B31FDx19zSKs0OsYLojgIABpNJ015WyeUI9iPBKzvOov/eqsncvU4ffkin79Xb/v2AXSh
+	 lw9KjjzpgqDKhW2of3vAUtaR8+2YdCip/p5uUGOcR3vfoH0xZu08obwlTiJQzWl0iQAT3
+	 Pp6VcMDIWXtXVPxIJ8GuJV5v8jBhLO8uHLnkTSIJxDPXtKN3YVbcOHqEXMD6kiYZ3HI9U
+	 vs0sEwze+a4wlKivG5D7thnu/7rVNxqvlxdmdF+9T506WUWH1N2pONP40Cgc0LNrSnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127464;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=c7KPueoXj3VzGcxKSPMkMvI/Yg+NjtMgOs6A6l3ZL6s=;
-	b=302R7XyaHGEONEOqx4rheX/BIKlLfLoMIYPqgr0URiEkMjbGhI7H1Y9pXDGu/sU4qpqg
-	 SYH5ouWiaF073FA2acHWsSL3r2nx5UYw5DkATMVmZBjZFKpKR+W/azL8j4Fmx0P82O3wz
-	 DtHpjCaSEtAgD/6BydwYi1zpMiAIbCnuLLEkj7yJC0reJvksSDSjWMn4JmLw00cEuS/f1
-	 DGQEP0M8WPi1HQ8sz0vOVGjQaC881JwP++0FI25X3xPmfW9kyhxXrFXrcPnNivdnp7px/
-	 zV2VnDcZWwUbXWfC/TKqVsEhdrP9PMugc0Nty7Q18jzwHKUcaF2em4WymSHKki5NowQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127534;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kaCWkPSegj+y4F7N9muT5kiKkv5yHGCsnte3MKCiHsQ=;
+	b=v3/a6BtrqGGcTB3ueBmPuFT246GIwJ7Onlgos90n/2IHFrsOOuNj5AfBzN/vEgE+KPy/
+	 3C1cmYUSz4TUCbiqcfHamBTSi31i9mjHQGwYDD1MtUFtDmHxPfyff4feln+1gxOyTj3QD
+	 cixMXxp9knO8Ops6j8QBI8qnsU6kH3BvOLI2Ah/sF6kUkRiez0nFRBv8/yFsHmJ1O2ty2
+	 Bi9vB7Pm2AN5BHRP1pEB0nnRL/OSpYwj5bxvlGEQxEyu2FTeZzcpgGwuccA+TWAH/RR6k
+	 P72+aI5QSd91YeyzVUXBeLzYc/t3X7fG7C/EDWzbXHtdBZqS/xmeiOimTM6PA1mWTpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYv6IGWX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=K8SBNbLR;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=T1mwx07a;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4363606A33F
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:17:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6463606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6463606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYv6IGWX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 372C01F0089B;
-	Tue,  1 Dec 2026 12:17:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127464;
-	bh=c7KPueoXj3VzGcxKSPMkMvI/Yg+NjtMgOs6A6l3ZL6s=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TYv6IGWXvtLsZrpfleyR+z8ge9Yv45hcW6YJ69F10CPoN2gmQbq7vR2ni46lJL3yP
-	 vskU5qH1Y7F1PdswqOHpV0eYu0lnN7cBix7vUhAcV9Mu9quz6u6R2krv+bAUqWNIRc
-	 Gi2wdpPHmhXyK4/8G6+D1O/amKm+lx5eFMhBpgEBJyHPYM0vAgb/+NYP0FqYvQpu4b
-	 RPdPcqmVIrphdUYfy8dqR9khs6ittOt0iU8I8gHJ0O4a9OMNE6EVosAypZFrXujoCi
-	 g80aQ9qmVpjb1+fgwRyimbA2FWS3B/paS1QpXwDrkujCOIDmS01dvZpwlBsANnmwpr
-	 d7QhESAxV/qKA==
-Subject: Re: [PATCH v3 2/4] net: thunderbolt: Stop queueing Rx buffers if
- allocation fails
-From: netdev-bot+sashiko@kernel.org
-To: mika.westerberg@linux.intel.com
-Cc: netdev@vger.kernel.org, YehezkelShB@gmail.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- westeri@kernel.org
-Date: Tue, 01 Dec 2026 12:17:43 +0000
-Message-ID: <179612746376.3146.3895025036613839913@kernel.org>
-In-Reply-To: <20261130113657.3440005-3-mika.westerberg@linux.intel.com>
-References: <20261130113657.3440005-3-mika.westerberg@linux.intel.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=K8SBNbLR;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=T1mwx07a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796127533;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kaCWkPSegj+y4F7N9muT5kiKkv5yHGCsnte3MKCiHsQ=;
+	b=K8SBNbLRPaqjDBU1ASystY6TZJZWkWNptUCpt2NRRhKOPpgoZa31LDexsnhkzqYdyUj6cn
+	qGwE1rrz27FHBtgFTdNwF/zDhnTIA9xJgoJDo0OCWnnGj3a5hCLvqXQ2ge5dmU3yUQ5kyg
+	4JKIfPnBDkZRDZXCUI6Cdfacd9QiKmU=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-621-sFnUepn1Pcqhmq5HT7tDFw-1; Tue, 1 Dec 2026 12:18:51 +0000
+X-MC-Unique: sFnUepn1Pcqhmq5HT7tDFw-1
+X-Mimecast-MFC-AGG-ID: sFnUepn1Pcqhmq5HT7tDFw_1796127530
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-49953abe51fso84342115e9.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 04:18:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796127530; x=1796732330; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kaCWkPSegj+y4F7N9muT5kiKkv5yHGCsnte3MKCiHsQ=;
+        b=T1mwx07aseDl0ZPQzDOu7Gofgqzx4A5bpdth89DXCmSe2SARjMpFbsIA2SPksnq8bH
+         IuVLlQpQ4s8AKbrNnPs9oVTPuBL1oLqezs6lMMHAybePePsfWbPY+87K9VveFz5A7WHb
+         QZwtbn5QlMIcv062SSRzalgfOObAcX5h82w6oXg05owwoXM2PFxlwGZ08b19YVutZCvS
+         dlzdPplYgbF0Tj0T1iLnr6Ocekyd9CMVckjUvfEOyipQZLfqBua298jbxZLCI7hSCkzD
+         UIuqQlRZ/icPBt+w4aniaMXOdMh2S11HC1Hy3Xmf2kN6sbxJZ6MyL3nTW7ihyISPM1cM
+         890Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796127530; x=1796732330;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kaCWkPSegj+y4F7N9muT5kiKkv5yHGCsnte3MKCiHsQ=;
+        b=J3mJw+OmPNHH0IlQnngFv1jMzKowUNFVeTg5N/4NAmP14Cd2KzLK8uVAUnUiOohDiD
+         paqDkZdi5pH5xsAUsYnORxo9PquO6lio/wg7xToORxhqZv6fViF5H3hs6xxnc5VoJDd2
+         aO6nnYjUay9pus0BHN7J/tQMx9QvTUhQKfu6CqjHXvALwT9xw+K25ozIrOsvDLyyaqgX
+         Pt4UppIfbbJ8w4GZN2d7F2+Z6t2CclJH82LLmLTH6OuA9XyDik8D/vv1AUY60TsvTXbY
+         qTsvxd4EWTqrxQEj0E4WH33YPd5rebAsOrftwty4LMXuMP5lS5Piw35OcWv7KLAD/LAK
+         FTVg==
+X-Forwarded-Encrypted: i=1; AL+hErGaFDKAfgKjeXV+udekIEfCzyo8u/1L1IkZMovJEsfHCPIYX+zdThljCNdaiF1DeHdVStR4bSA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/YseVDp5corJRcOew+o24py5JSLf8FPXcdMw867AMijL0hj22D
+	ntQ62adFHMhn9YutVKBI7kWHMPAumGpXqhOBhxcMjaykE9HWyq8z3MWbPfdHAUB503mstw6i55w
+	wlntY70RcMGRJIsb//EWM9bWotAOQro+9L7rFaP89iW+k4/yKLec3Cn13yA==
+X-Gm-Gg: AZFdTZfftpH1h15IjyUgzhe4xmR7rtKwus93xoXVGjzC5+UKsVQXGVxrO5azKFdIWU+
+	PYVrXnGUsic0+ADozAFFdVuz6esFtvuKDlx5L/3nsYEWvaTJiYjCjnJKynjGKSFL2JAvR/nLvIX
+	9uXfesZZAKQ8qQ7Lu9lTAskMePnUY/8yzSMnx9VdbkCAjT0nKLfhl+n3nEBgaGcMvGJ2Lnvcy+M
+	sGlV39RYBaEzjlPRa3qEAc8IY7VZoHcxipkxCsi67ngEaxfFNB+aUQIfrDTCQcc2T6eTcVKy3n1
+	WQL+of0MDBXUvMbtSWSzM4KexoitVoXIV4vJF6uKIKTLcwkMkzNtRSLhdQVgyjgIi3c4wCM+ZI5
+	hxuGrIAyZmpIrji2r4F71LNgbmzcUB7BUPMb+R/jV4gvmi7CRe2G7F97080jLYCzXMYdI2XnpY9
+	FkfUS86yZ2VQDlNMCDZdfz6k4HxObNprfqf5AMQ5xQfF0=
+X-Received: by 2002:a05:600c:3b98:b0:4bb:7033:c92f with SMTP id 5b1f17b1804b1-4bb88826810mr730169165e9.11.1796127530074;
+        Tue, 01 Dec 2026 04:18:50 -0800 (PST)
+X-Received: by 2002:a05:600c:3b98:b0:4bb:7033:c92f with SMTP id 5b1f17b1804b1-4bb88826810mr730168595e9.11.1796127529677;
+        Tue, 01 Dec 2026 04:18:49 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm531105825e9.3.2026.12.01.04.18.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 04:18:49 -0800 (PST)
+Message-ID: <f6c351cb-73a4-48f8-8df7-673f2a150dc6@redhat.com>
+Date: Tue, 1 Dec 2026 13:18:48 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,84 +112,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3] net: mlx5: Allow police as the last action of
+ a TC rule
+To: Mohsin Bashir <mohsin.bashr@gmail.com>, netdev@vger.kernel.org
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ cjubran@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261124220251.776944-1-mohsin.bashr@gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261124220251.776944-1-mohsin.bashr@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 11/24/26 23:02, Mohsin Bashir wrote:
+> From: Mohsin Bashir <hmohsin@meta.com>
+> 
+> In switchdev mode, mlx5 does not offload a rule where police is the last
+> action, although TC needs no other action for such a rule. The upcoming
+> selftest series relies on these rules. With nothing after police, the
+> police result alone decides where the packet goes, so each result must
+> be offloaded as TC executes it. The driver does not do that today. An ok
+> result is handled as pipe and runs the actions after police, a pipe
+> result always returns to the post action table, and a jump is counted
+> from police while TC counts it from the start of the action list. A rate
+> police is also rejected by verify_attr_actions(), as its forward to the
+> post meter table is added only after the check.
+> 
+> Make the offloaded rule behave as it does in TC. An ok result ends
+> processing in TC. A pipe result does the same when police is the last
+> action. Send both to the end of the TC chains as the driver already does
+> for gact ok. For jump, offload only the simple case where police is the
+> first action and the skipped actions are all drop or all ok. Reject the
+> rest. Existing rules where police is followed by other actions also
+> change. An ok result now accepts the packet instead of running those
+> actions. Finally set the forward to the post meter table while parsing
+> police. This is already done for police with mtu and lets a police-only
+> rule pass verify_attr_actions().
+> 
+> Tested on a ConnectX-7 in switchdev mode with the commands below. The
+> hardware drop counter showed that the rules are offloaded and limit the
+> traffic to the configured rate, that the second police only sees the
+> packets conforming to the first, and that the jump lands on its target.
+> 
+>    tc filter add dev eth0 ingress pref 100 protocol ipv6 flower skip_sw \
+>      ip_proto udp dst_port 5201 \
+>      action police rate 100mbit burst 1m conform-exceed drop/ok
+> 
+>    tc filter add dev eth0 ingress pref 100 protocol ipv6 flower skip_sw \
+>      ip_proto udp dst_port 5201 \
+>      action police rate 200mbit burst 1m conform-exceed drop/pipe \
+>      action police rate 100mbit burst 1m conform-exceed drop/pipe
+> 
+>    tc filter add dev eth0 ingress pref 100 protocol ipv6 flower skip_sw \
+>      ip_proto udp dst_port 5201 \
+>      action police rate 100mbit burst 1m conform-exceed drop / jump 2 \
+>      action drop action ok
+> 
+> Cc: Carolina Jubran <cjubran@nvidia.com>
+> Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
+@nvidia: could you please TAL here?
 
-Low priority / nit picks for your consideration:
+Thanks,
 
-- [Low] tbnet_connected_work() in drivers/net/thunderbolt/main.c gains a
-  napi_enable()/napi_schedule() pair in this patch.
-
---
-
-net: thunderbolt: Stop queueing Rx buffers if allocation fails
-
-With this patch, tbnet_alloc_rx_buffers() stops and keeps the buffers it
-has already queued when an allocation fails, instead of freeing them while
-their descriptors are still in the hardware ring. tbnet_poll() keeps NAPI
-polling so the allocation can be retried. NAPI enable and disable move into
-tbnet_connected_work() and tbnet_tear_down() so that they bracket the time
-the rings are running.
-
-Closes: https://sashiko.dev/#/patchset/20260902082128.1148463-1-mika.westerberg%40linux.intel.com
-
-> diff --git a/drivers/net/thunderbolt/main.c b/drivers/net/thunderbolt/main.c
-> index ede105cdc3a37..d5e49bc381041 100644
-> --- a/drivers/net/thunderbolt/main.c
-> +++ b/drivers/net/thunderbolt/main.c
-
-[ ... ]
-
-> @@ -691,7 +698,11 @@ static void tbnet_connected_work(struct work_struct *work)
->  
->  	ret = tbnet_alloc_tx_buffers(net);
->  	if (ret)
-> -		goto err_free_rx_buffers;
-> +		goto err_stop_rings;
-> +
-> +	napi_enable(&net->napi);
-> +	/* Unmasks the ring interrupt if it was masked */
-> +	napi_schedule(&net->napi);
-
-[Severity: Low]
-tbnet_connected_work() is a work item queued on system_long_wq. It runs in
-a kworker in process context with BH enabled.
-
-Called from there, napi_schedule() leads to:
-
-napi_schedule()
-  __napi_schedule()
-    ____napi_schedule()
-      raise_softirq_irqoff(NET_RX_SOFTIRQ)
-
-Because !in_interrupt(), raise_softirq_irqoff() only marks NET_RX_SOFTIRQ
-pending and wakes ksoftirqd. The softirq does not run right away.
-
-Does that mean the first tbnet_poll() waits for ksoftirqd or the next
-irq_exit? If so, the tb_ring_poll_complete() call that unmasks the Rx ring
-interrupt, which the comment above refers to, waits as well.
-
-Other drivers wrap this call in a BH-disabled section, for example
-virtnet_napi_do_enable() in drivers/net/virtio_net.c:
-
-	napi_enable(napi);
-	...
-	 * Call local_bh_enable after to trigger softIRQ processing.
-	 */
-	local_bh_disable();
-	virtqueue_napi_schedule(napi, vq);
-	local_bh_enable();
-
-Would wrapping this napi_schedule() in local_bh_disable() and
-local_bh_enable() make the initial poll run as soon as BH is re-enabled?
-
->  
->  	ret = tb_xdomain_enable_paths(net->xd, net->local_transmit_path,
->  				      net->tx_ring.ring->hop,
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130113657.3440005-1-mika.westerberg%40linux.intel.com
+Paolo
