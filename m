@@ -1,59 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093196;
-	b=Q1pSN+FXAOSHOD0kKrViBTirrIhlVRpSE58Us/kyb6Dj/qQATLosecEXK/KmYT4jJm2v
-	 KLeLngi0wEvgsOb7vl97SuMv/VzjJcEHVEawrQQEaCJdC2CR9+qJ0EteQoDXfBvJcC5H6
-	 +NvAfxJPs3gWwHtBjdxpFX5x96bamgjYZcKP0r2ijYvfwtFB1hTtBFn0bPwKeDQBVeLGR
-	 LDKLTPV4PKOju0JstWZusL+Y/OytlijArPkpAa0JohVNAorpURXvzSKQ/y0aCQ4JeZMTU
-	 0NqIhenDzo2p1dCTgPL0CS2sQOHpustsOBH17yZdKjdsQ84gzJ+N0odupXjYXn4krPA==
+	t=1796093544;
+	b=oG2YEs0QiN9BN5ny19XvIoNWIsMyVqFuEBXEr+/v9XrQdfneOHo/jsK0HojvsIxltJ4V
+	 V6GFhfj2ChD0ee8jXYA/BpB1HfKc4UC8t2JMNInVMnzmT+Ppq/O4cXMpYNFcsrcZ8PtML
+	 Jfk3pA1ZX8+AoKuXQM7xcFHVZrXSTLS8IIp9GlpQwfI7otTLnYYE92UvhvEHCsP6bezkr
+	 CPs9cNCHBIAeKvy/PtI7Qt07StHtc0q3BA8OL5jgTNurOl3iCZsQxg/o3NpJ6XG080OU5
+	 F5vIIbmjk7fc+YKQurTSzCcUS6kX9RozKB2vR3to55Bva07mz7yBpahtpkb7Y7xe+5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093196;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=bJ5xhCwbVp5+5IOFkSNp4yrhLMuu2cmCPnbpOq05+I0=;
-	b=PxOzlLcmzQMgPlSK5yIKccvHunb5FFMTeUOo3IKmpJaiMfC/uERQAdvwO5g4yZthUdj2
-	 kpB2xP3ZemzfAVwxGnqy+0R4B1cRlL76TajFe7crsmboYVm1o4FBT/WnhJHRm12OTtKOE
-	 yKYMxOCIqX2li4JESfCOiXPBpYc47wZRKqq2FikLysibwJD0vrprjiVv9srWIcCvjHxYG
-	 26JJOMpVOv+seldj5tw1Efp05RpcgLcGlZNpLI6NbASvUFvZ912R976JAmo/h1fkGZdZm
-	 TKUZ6l/UftS1Xhhs8zWVFH8VajROaqe4caIxI1YJmTwOsB/Nr/plWkpnReFnu7Rdvbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093544;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qyYF3AMZiZ4mnoCmfJRARWpfBGyZ26PnsYw+9vcDcrU=;
+	b=EcNcNhVNgJ8cEftU/tSoQHs8rdQsDONZI3+4F7YuMU8kJc9UklxasA9HmzxJKG+TGgJx
+	 AZZ79gFQmaCiKpaiUO6rDmd58bmCo21eq1XCIMn1vVn5epJAi7eWfy7q5eE4fyji93kLv
+	 S5TOI5HFma/8LQufU3YENb6ShfddGgwdjlgI5d1ORiaQJmH3DseMh6LRud63bgAIcvTgS
+	 Ro1VDI6rbswV0XtayTdM3hNUsA9KDSvlYb2HEHnYcVlRml3wTdfsT3MAI3QfDP2KkmRNl
+	 8stgr4niMdHEc9OgSFbXIi/7ELS7Jb+teQiXiTAEpOI+xr5BCIgwIo52qMkSag/pyyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3ht4Eyg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h0jZsxaY;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BAD606A32E
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 02:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E455606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 02:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E455606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3ht4Eyg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093FC1F00899;
-	Tue,  1 Dec 2026 02:46:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796093195;
-	bh=bJ5xhCwbVp5+5IOFkSNp4yrhLMuu2cmCPnbpOq05+I0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=C3ht4EygoJKIiQ7g5AZCEmTbJtXiXKdvNnYrJrjL39jlIgdQntwKhT39H7HhTbRP3
-	 FcSYbXfJeOisCd2/WCiR0G3tqHv7MBruJc/0a+Lgh/C1UoRbT26fA04WyB4woIdm7p
-	 9S65xQpBQKQWjPxAt0Gz+F8oSKYVp7rW9kqdq53N9JTP4hqhyI/G4BPZ6McTBDHirM
-	 rktrMl7jIogdj0Dh9FrAqMC4Bo2ceqPV078ywcEunfpabM0qlBauViYWsTWuABvh7A
-	 XPfl9aY0Cq7QvX1ygzaUcMxMnh/4W435pqmNcHyMA0qFDIrmNGK+TdxcilvHsscTWr
-	 xL9BQfwEKpBjQ==
-Subject:
- Re: [PATCH 4/4] net: use dev_err_probe() for MDIO bus registration errors
-From: netdev-bot+sashiko@kernel.org
-To: 18255117159@163.com
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux@armlinux.org.uk, netdev@vger.kernel.org
-Date: Tue, 01 Dec 2026 02:46:34 +0000
-Message-ID: <179609319455.3146.5862482102202898960@kernel.org>
-In-Reply-To: <20261130023745.820141-5-18255117159@163.com>
-References: <20261130023745.820141-5-18255117159@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=h0jZsxaY
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9211d51dd37so220444046d6.3
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 18:52:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796093542; x=1796698342; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=qyYF3AMZiZ4mnoCmfJRARWpfBGyZ26PnsYw+9vcDcrU=;
+        b=h0jZsxaY/UEXY0iV33aJQpyIEfthiI1FEC+3cNSESLF4gbU282r4GbbdDrgC5xnMpJ
+         ed+NtFG5IpvZefwGvO5zezsCVlXDr0/RtiIq9S6xX2H3xrtAPC0Eg/ExiBmgO78H1LW2
+         XTO365ldc/UcbkBYMm9poIeZAr4QfebUQETHXN6YzZA0Mdlju+3lWRrLy13kcRyqEm5B
+         fo5CiteDNbl3UhqezTd76mGjycdwR2F4g5/Ri+U5hKb7Q5iHab/W7iMFgXE56Z6kOYBm
+         ux7/cQ5lpyi2Il+u6pJlzRiTCvdIbOy9roKOJ0jPYuFVmyp7VznnYicaeKC6Ctg3vSI6
+         lsJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796093542; x=1796698342;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qyYF3AMZiZ4mnoCmfJRARWpfBGyZ26PnsYw+9vcDcrU=;
+        b=rRHk1e2r6g7JuoU7DMW6c65husnRBJsMtL4RzoFosCW/BChbFkN3hOSKsjvv48TZDC
+         IgRoYwZ2FeMcOTTR0M4ZxjyxfbblCel00yAfcVBXicUXAbSfX/V2JLTxA4N45rFuC3w7
+         KYZhZGfKQ60B6Fun7/3jLBf9CLXYtdNWGi+G4cS7IrGYGYrnSZzeuJ3CrO9kQIJgcCb/
+         Fb0yuyuZWQ8YgJNAmf8Vjk0vKPi82/BDcyymICHTuf1R18glOKLGBudcuGNI0PQ+gNld
+         t4qVmPYC4QOFD3AB17bPiB8Xc6/eW7hi8BHfGCGniV6VWtsvnE7xAnHvz1wpDylrd7DV
+         324g==
+X-Forwarded-Encrypted: i=1; AL+hErFvCP8Nqo3vO4+tqoZj74mCROVHGj4Zz0m1H5ad5U29f2qh5ctnMIxJYNXVm49Ab03eaUkY4ME=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/mYm+znFbXUzd1SIrPTTmrBn1WJ3P6O4yX3C6SE3ZaqDYRMThF
+	/4ec0zEVkX1ytrnbdDWdyKiWdgu3rbu+WvXm/aUH+0uoolz56ausiHMrY9GoCyhInRTlxEZ05IO
+	adT81bwbPZQ==
+X-Received: from qvbk15-n1.prod.google.com ([2002:a05:6214:61cf:10b0:921:29d:dab3])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4413:b0:921:2ac0:980f
+ with SMTP id 6a1803df08f44-92134ba4d22mr655335006d6.55.1796093542139; Mon, 30
+ Nov 2026 18:52:22 -0800 (PST)
+Date: Mon, 30 Nov 2026 21:52:21 -0500
+In-Reply-To: <179553560643.3135.4325165389540156144@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,211 +79,95 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261123-ynl-scope-v2-1-f5b8c6bb31c1@kernel.org> <179553560643.3135.4325165389540156144@kernel.org>
+Message-ID: <willemb.1bc16eae1189b@google.com>
+Subject: Re: [PATCH net-next v2] tools: ynl-gen: avoid shadow local variable declarations
+From: willemb@google.com
+To: netdev-bot+sashiko@kernel.org, horms@kernel.org
+Cc: donald.hunter@gmail.com, kuba@kernel.org, davem@davemloft.net, 
+	edumazet@kernel.org, pabeni@redhat.com, ast@fiberby.net, cel@kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 1 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] Eight converted call sites pass the net_device's embedded struct
-  device to dev_err_probe(): &netdev->dev, &ndev->dev, &tc6->netdev->dev…
-- [Medium] The commit message says these callers already propagate
-  -EPROBE_DEFER, and that is the reason it gives for demoting the…
-- [Low] The commit message calls the conversion 'mechanical' and says it
-  only suppresses messages for deferred probes.
-- [Low] In thunder_mdiobus_pci_probe() the converted
-  dev_err_probe(&pdev->dev, err, ...) allocates a deferred_probe_reason…
-
---
-
-net: use dev_err_probe() for MDIO bus registration errors
-
-This converts the MDIO bus registration error messages in a number of
-networking drivers from dev_err(), netdev_err() and dev_warn() to
-dev_err_probe(). The goal is to suppress the message when registration
-returns -EPROBE_DEFER. The return paths are meant to stay the same.
-
-> diff --git a/drivers/net/ethernet/altera/altera_tse_main.c b/drivers/net/ethernet/altera/altera_tse_main.c
-> index 9eed0be4411e4..0c72b137c6148 100644
-> --- a/drivers/net/ethernet/altera/altera_tse_main.c
-> +++ b/drivers/net/ethernet/altera/altera_tse_main.c
-> @@ -157,8 +157,8 @@ static int altera_tse_mdio_create(struct net_device *dev, unsigned int id)
->
->  	ret = of_mdiobus_register(mdio, mdio_node);
->  	if (ret != 0) {
-> -		netdev_err(dev, "Cannot register MDIO bus %s\n",
-> -			   mdio->id);
-> +		dev_err_probe(&dev->dev, ret, "Cannot register MDIO bus %s\n",
-> +			      mdio->id);
-
-[Severity: High]
-
-Is &dev->dev safe to pass to dev_err_probe() at this point?
-
-altera_tse_probe() reaches altera_tse_mdio_create() through
-altera_tse_phy_get_addr_mdio_create(), before register_netdev() is
-called. The net_device's embedded struct device only goes through
-device_initialize() and device_add() in netdev_register_kobject(), so
-dev->dev.p is still NULL here.
-
-of_mdiobus_register() can return -EPROBE_DEFER. One way is the reset
-GPIO lookup in __mdiobus_register(). Another is
-fwnode_mdiobus_phy_device_register() when the PHY interrupt provider
-hasn't probed yet. In that case the call chain is:
-
-dev_err_probe()
-  __dev_probe_failed()
-    device_set_deferred_probe_reason()
-      mutex_lock(&deferred_probe_mutex);
-      __device_set_deferred_probe_reason()
-        kfree(dev->p->deferred_probe_reason);
-
-Can this dereference the NULL dev->p while the global
-deferred_probe_mutex is held? If so, the mutex is never released, and
-every later deferred probe on the system would block on it.
-
-The old netdev_err() only printed and never touched dev->p.
-
-These other converted sites use the same pattern, and all of them run
-before the net_device is registered:
-
-  ethoc_probe(): &netdev->dev
-  oa_tc6_mdiobus_register(): &tc6->netdev->dev, reached through
-    oa_tc6_init() from the lan865x and adin1140 probe paths
-  sxgbe_mdio_register(): &ndev->dev
-  ax88772_init_mdio(), ax88172a_init_mdio(), lan78xx_mdio_init(),
-    smsc95xx_bind(): &dev->net->dev, called from the usbnet bind
-    callback before register_netdev() in usbnet_probe()
-
-The USB drivers would hit this on hot-plug.
-
-Would it work to pass the parent or bus device at these sites, for
-example &pdev->dev, &spi->dev, &intf->dev or dev->net->dev.parent? The
-other option is to keep netdev_err() there.
-
->  		goto out_free_mdio;
->  	}
->  	of_node_put(mdio_node);
-> diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-> index 95827df4cf6a1..09dbeb6d29db1 100644
-> --- a/drivers/net/ethernet/broadcom/tg3.c
-> +++ b/drivers/net/ethernet/broadcom/tg3.c
-> @@ -1557,7 +1557,7 @@ static int tg3_mdio_init(struct tg3 *tp)
->
->  	i = mdiobus_register(tp->mdio_bus);
->  	if (i) {
-> -		dev_warn(&tp->pdev->dev, "mdiobus_reg failed (0x%x)\n", i);
-> +		dev_err_probe(&tp->pdev->dev, i, "mdiobus_reg failed\n");
-
-[Severity: Low]
-
-This isn't a bug, but the commit message says:
-
-  Convert the networking callers to dev_err_probe() so the message is
-  suppressed for deferred probes.  This is a mechanical change and does
-  not alter the return path.
-
-In tg3_mdio_init() the log level goes up from dev_warn to dev_err. The
-"(0x%x)" errno output is also replaced by the "error %pe:" prefix from
-__dev_probe_failed().
-
-__dev_probe_failed() also prints nothing for -ENOMEM:
-
-	case -ENOMEM:
-		/* Don't print anything on -ENOMEM, there's already enough output */
-		break;
-
-That makes -ENOMEM failures from MDIO registration silent at all the
-converted sites, not only -EPROBE_DEFER.
-
-Could the commit message mention these changes?
-
->  		mdiobus_free(tp->mdio_bus);
->  		return i;
->  	}
-
-[ ... ]
-
-> diff --git a/drivers/net/mdio/mdio-thunder.c b/drivers/net/mdio/mdio-thunder.c
-> index aea067658de2d..a77381f84e871 100644
-> --- a/drivers/net/mdio/mdio-thunder.c
-> +++ b/drivers/net/mdio/mdio-thunder.c
-> @@ -99,7 +99,7 @@ static int thunder_mdiobus_pci_probe(struct pci_dev *pdev,
->
->  		err = of_mdiobus_register(bus->mii_bus, node);
->  		if (err)
-> -			dev_err(&pdev->dev, "of_mdiobus_register failed\n");
-> +			dev_err_probe(&pdev->dev, err, "of_mdiobus_register failed\n");
-
-[Severity: Medium]
-
-The commit message says:
-
-  When __mdiobus_register() returns -EPROBE_DEFER, these
-  callers already propagate the error
-
-Does that hold for thunder_mdiobus_pci_probe()? The error from
-of_mdiobus_register() is dropped here. The loop continues and the probe
-returns 0:
-
-		err = of_mdiobus_register(bus->mii_bus, node);
-		if (err)
-			dev_err_probe(&pdev->dev, err, ...);
-		...
-	}
-	return 0;
-
-On -EPROBE_DEFER, dev_err_probe() now only logs at dev_dbg() level, but
-the bus is never retried. The failure is silent at default log levels,
-where the old dev_err() printed it.
-
-altera_tse_mdio_create() has a similar problem. Its caller,
-altera_tse_phy_get_addr_mdio_create(), does this:
-
-	ret = altera_tse_mdio_create(dev,
-				     atomic_add_return(1, &instance_count));
-
-	if (ret)
-		return -ENODEV;
-
-so -EPROBE_DEFER turns into a permanent -ENODEV probe failure, and the
-message that explained it is now hidden.
-
-[Severity: Low]
-
-Does this also leak the deferred probe reason string for pdev->dev?
-
-On -EPROBE_DEFER, dev_err_probe() calls
-device_set_deferred_probe_reason(), which allocates
-dev->p->deferred_probe_reason with kasprintf().
-
-thunder_mdiobus_pci_probe() then returns 0, so the device is never put
-on the deferred list. That means driver_deferred_probe_del() never
-clears the reason:
-
-	if (!list_empty(&dev->p->deferred_probe)) {
-		dev_dbg(dev, "Removed from deferred list\n");
-		list_del_init(&dev->p->deferred_probe);
-		__device_set_deferred_probe_reason(dev, NULL);
-	}
-
-device_release() later frees dev->p with kfree(p) without freeing
-p->deferred_probe_reason.
-
-The old dev_err() didn't allocate anything.
-
->
->  		dev_info(&pdev->dev, "Added bus at %llx\n", r.start);
->  		if (i >= ARRAY_SIZE(nexus->buses))
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130023745.820141-1-18255117159%40163.com
+bmV0ZGV2LWJvdCtzYXNoaWtvQCB3cm90ZToNCj4gVGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1
+dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQgMiBwb3RlbnRpYWwNCj4gaXNzdWUocykgdG8g
+Y29uc2lkZXIuDQoNCj4gQ3JpdGljYWw6IDAgwrcgSGlnaDogMCDCtyBNZWRpdW06IDEgwrcgTG93
+OiAxDQoNCj4gSWYgeW91IGJlbGlldmUgbm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRl
+LCBwbGVhc2UgcmVwbHkgdG8gZWFjaA0KPiBpc3N1ZSBvZiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGln
+aGVyIGFuZCBleHBsYWluIHdoeSB0aGUgQUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFy
+ZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxhbiB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3Jr
+DQo+IGtub3cgYnkgaW5jbHVkaW5nICJwdy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQg
+dGhlIGVuZCBvZiB5b3VyIHJlcGx5DQo+IChvbmUgc3VjaCByZXBseSBwZXIgc2VyaWVzIGlzIGVu
+b3VnaCkuDQoNCj4gLSBbTWVkaXVtXSBJbiBgX211bHRpX3BhcnNlKClgICh0b29scy9uZXQveW5s
+L3B5eW5sL3lubF9nZW5fYy5weSksIHRoZQ0KPiAgICBwYXRjaCBtb3ZlcyB0aGUgcGVyLWF0dHJp
+YnV0ZSBjb3VudGVyIGRlY2xhcmF0aW9ucyBgdW5zaWduZWQgaW504oCmDQo+IC0gW0xvd10gSW4g
+YF9tdWx0aV9wYXJzZSgpYCwgdGhlIHBhdGNoIHJlbW92ZXMgdGhlIGJsb2NrLWxvY2FsDQo+ICAg
+IGByaS5jdy5wKCd1bnNpZ25lZCBpbnQgbGVuOycpYCBmcm9tIHRoZSBtdWx0aS1hdHRyIHN0cmlu
+ZyBicmFuY2ggYnV04oCmDQoNCj4gLS0NCg0KPiB0b29sczogeW5sLWdlbjogYXZvaWQgc2hhZG93
+IGxvY2FsIHZhcmlhYmxlIGRlY2xhcmF0aW9ucw0KDQo+IFRoaXMgY29tbWl0IG1vdmVzIHRoZSBi
+bG9jay1zY29wZWQgbGVuIGRlY2xhcmF0aW9ucyBpbiBfbXVsdGlfcGFyc2UoKSB0bw0KPiBmdW5j
+dGlvbiBzY29wZSwgdXNpbmcgdGhlIHNldC1iYXNlZCBtZWNoYW5pc20gZnJvbSBjb21taXQgMDk5
+OTAyZmM2NmY4LiBJdA0KPiBhbHNvIHJlbmFtZXMgdGhlIHNpemVfdCB2YXJpYW50IG9mIGxlbiB0
+byBzaXplLCBzbyB0d28gdmFyaWFibGVzIHdpdGgNCj4gZGlmZmVyZW50IHR5cGVzIGRvbid0IHNo
+YXJlIGEgbmFtZSBpbiB0aGUgc2FtZSBzY29wZS4NCg0KPiA+IGRpZmYgLS1naXQgYS90b29scy9u
+ZXQveW5sL3B5eW5sL3lubF9nZW5fYy5weSAgDQo+IGIvdG9vbHMvbmV0L3lubC9weXlubC95bmxf
+Z2VuX2MucHkNCj4gPiBpbmRleCA0YWNhNTEzOTZhOWUyLi44MGI1NDE2MTlkZjQ5IDEwMDc1NQ0K
+PiA+IC0tLSBhL3Rvb2xzL25ldC95bmwvcHl5bmwveW5sX2dlbl9jLnB5DQo+ID4gKysrIGIvdG9v
+bHMvbmV0L3lubC9weXlubC95bmxfZ2VuX2MucHkNCg0KPiBbIC4uLiBdDQoNCj4gPiBAQCAtMjIx
+OCw3ICsyMjE4LDE0IEBAIGRlZiBfbXVsdGlfcGFyc2UocmksIHN0cnVjdCwgaW5pdF9saW5lcywg
+IA0KPiBsb2NhbF92YXJzKToNCj4gPiAgICAgIGFsbF9tdWx0aSA9IGluZGV4ZWRfYXJyYXlzIHwg
+bXVsdGlfYXR0cnMNCj4gPg0KPiA+ICAgICAgZm9yIGFyZyBpbiBzb3J0ZWQoYWxsX211bHRpKToN
+Cj4gPiAtICAgICAgICBsb2NhbF92YXJzLmFwcGVuZChmInVuc2lnbmVkIGludCBuX3tzdHJ1Y3Rb
+YXJnXS5jX25hbWV9ID0gMDsiKQ0KPiA+ICsgICAgICAgIGFzcGVjID0gc3RydWN0W2FyZ10NCj4g
+PiArICAgICAgICB2YXJfc2V0LmFkZChmJ3Vuc2lnbmVkIGludCBuX3tzdHJ1Y3RbYXJnXS5jX25h
+bWV9ID0gMDsnKQ0KPiA+ICsgICAgICAgIGlmIGFzcGVjLnR5cGUgPT0gJ2JpbmFyeScgYW5kICdz
+dHJ1Y3QnIGluIGFzcGVjOg0KPiA+ICsgICAgICAgICAgICB2YXJfc2V0LmFkZCgnc2l6ZV90IHNp
+emU7JykNCj4gPiArICAgICAgICBlbGlmIGFzcGVjLnR5cGUgPT0gJ3N0cmluZyc6DQo+ID4gKyAg
+ICAgICAgICAgIHZhcl9zZXQuYWRkKCd1bnNpZ25lZCBpbnQgbGVuOycpDQo+ID4gKw0KPiA+ICsg
+ICAgbG9jYWxfdmFycyArPSBsaXN0KHZhcl9zZXQpDQoNCj4gW1NldmVyaXR5OiBNZWRpdW1dDQoN
+Cj4gQ2FuIHRoaXMgbWFrZSB0aGUgZ2VuZXJhdG9yIG91dHB1dCBkaWZmZXIgZnJvbSBydW4gdG8g
+cnVuPw0KDQo+IFRoZSBuXyBjb3VudGVyIGRlY2xhcmF0aW9ucyB1c2VkIHRvIGJlIGFwcGVuZGVk
+IGluIHNvcnRlZChhbGxfbXVsdGkpDQo+IG9yZGVyLiBOb3cgdGhleSBnbyBpbnRvIHZhcl9zZXQu
+IFRoZSBvcmRlciBvZiBsaXN0KHZhcl9zZXQpIGZvbGxvd3MNCj4gUHl0aG9uJ3Mgc2V0IGl0ZXJh
+dGlvbiBvcmRlciwgd2hpY2ggZGVwZW5kcyBvbiB0aGUgcmFuZG9taXplZCBzdHIgaGFzaA0KPiAo
+UFlUSE9OSEFTSFNFRUQpLg0KDQo+IEFmdGVyIHRoYXQsIENvZGVXcml0ZXIud3JpdGVfZnVuY19s
+dmFyKCkgb25seSBkb2VzOg0KDQo+ICAgICAgICAgIGxvY2FsX3ZhcnMuc29ydChrZXk9bGVuLCBy
+ZXZlcnNlPVRydWUpDQoNCj4gVGhhdCBzb3J0IGlzIHN0YWJsZSBhbmQgdXNlcyBvbmx5IHRoZSBs
+ZW5ndGguIERlY2xhcmF0aW9ucyBvZiBlcXVhbCBsZW5ndGgNCj4ga2VlcCB3aGF0ZXZlciBvcmRl
+ciB0aGUgc2V0IGdhdmUgdGhlbS4NCg0KPiBUaGlzIGxvb2tzIHJlYWNoYWJsZSBpbi10cmVlIHRv
+ZGF5LiBJbiAgDQo+IERvY3VtZW50YXRpb24vbmV0bGluay9zcGVjcy9uZnNkLnlhbWwsDQo+IHRo
+ZSBzZXJ2ZXItc3RhdHMtZ2V0IGR1bXAgcmVwbHkgaGFzIHRoZSBtdWx0aS1hdHRyIG1lbWJlcnMg
+cHJvYzItb3BzLA0KPiBwcm9jMy1vcHMgYW5kIHByb2M0LW9wcy4gVGhleSBnZW5lcmF0ZToNCg0K
+PiAgICAgIHVuc2lnbmVkIGludCBuX3Byb2MyX29wcyA9IDA7DQo+ICAgICAgdW5zaWduZWQgaW50
+IG5fcHJvYzNfb3BzID0gMDsNCj4gICAgICB1bnNpZ25lZCBpbnQgbl9wcm9jNF9vcHMgPSAwOw0K
+DQo+IEFsbCB0aHJlZSBoYXZlIHRoZSBzYW1lIGxlbmd0aC4gVGhlaXIgb3JkZXIgaW4gdGhlIGdl
+bmVyYXRlZCBuZnNkLXVzZXIuYw0KPiBwYXJzZSBmdW5jdGlvbiBjYW4gY2hhbmdlIGJldHdlZW4g
+cnVucyBvbiB0aGUgc2FtZSBzcGVjLiBUaGF0IGh1cnRzDQo+IHJlcHJvZHVjaWJsZSBidWlsZHMg
+b2YgdGhlIFlOTCB1c2VyIGxpYnJhcnkuIEl0IGFsc28gZGVmZWF0cyB0aGUNCj4gZmlsZWNtcC5j
+bXAoKSBjaGVjayBpbiBDb2RlV3JpdGVyIHRoYXQgc2tpcHMgcmV3cml0aW5nIHVuY2hhbmdlZCBv
+dXRwdXQuDQoNCj4gVGhlIG5fIG5hbWVzIGFyZSBhbHJlYWR5IHVuaXF1ZSBwZXIgYXR0cmlidXRl
+LCBzbyB0aGV5IGRvbid0IG5lZWQNCj4gZGVkdXBsaWNhdGlvbjsgb25seSBsZW4gYW5kIHNpemUg
+ZG8uIFdvdWxkIGl0IHdvcmsgdG8ga2VlcA0KPiBsb2NhbF92YXJzLmFwcGVuZCgpIGZvciB0aGUg
+bl8gY291bnRlcnMsIG9yIHRvIHVzZQ0KPiBsb2NhbF92YXJzICs9IHNvcnRlZCh2YXJfc2V0KSBp
+bnN0ZWFkPw0KDQo+IFRoZSBjb21taXQgbWVzc2FnZSBhbHNvIGRvZXNuJ3QgbWVudGlvbiB0aGF0
+IHRoZSBuXyBkZWNsYXJhdGlvbnMgbm93IGdvDQo+IGludG8gdGhlIHNldC4NCg0KUFRBTCBhdCB0
+aGlzIHNhc2hpa28gY29tbWVudA0KDQo+ID4NCj4gPiAgICAgIHJpLmN3LmJsb2NrX3N0YXJ0KCkN
+Cj4gPiAgICAgIHJpLmN3LndyaXRlX2Z1bmNfbHZhcihsb2NhbF92YXJzKQ0KPiA+IEBAIC0yMzA0
+LDEzICsyMzExLDEyIEBAIGRlZiBfbXVsdGlfcGFyc2UocmksIHN0cnVjdCwgaW5pdF9saW5lcywg
+IA0KPiBsb2NhbF92YXJzKToNCg0KPiBbIC4uLiBdDQoNCj4gPiAgICAgICAgICBlbGlmIGFzcGVj
+LnR5cGUgPT0gJ3N0cmluZyc6DQo+ID4gLSAgICAgICAgICAgIHJpLmN3LnAoJ3Vuc2lnbmVkIGlu
+dCBsZW47JykNCj4gPiAgICAgICAgICAgICAgcmkuY3cubmwoKQ0KPiA+ICAgICAgICAgICAgICBy
+aS5jdy5wKCdsZW4gPSBzdHJubGVuKHlubF9hdHRyX2dldF9zdHIoYXR0ciksICANCj4geW5sX2F0
+dHJfZGF0YV9sZW4oYXR0cikpOycpDQoNCj4gW1NldmVyaXR5OiBMb3ddDQoNCj4gVGhpcyBpc24n
+dCBhIGJ1ZywgYnV0IHNob3VsZCB0aGUgcmkuY3cubmwoKSBiZSByZW1vdmVkIGFsb25nIHdpdGgg
+dGhlDQo+IGRlY2xhcmF0aW9uPw0KDQo+IFRoaXMgYnJhbmNoIGlzIGVtaXR0ZWQgcmlnaHQgYWZ0
+ZXIgYmxvY2tfc3RhcnQoKSBvcGVucyB0aGUNCj4gaWYgKHlubF9hdHRyX3R5cGUoYXR0cikgPT0g
+Li4uKSBibG9jay4gQ29kZVdyaXRlci5wKCkgd3JpdGVzIHRoZSBwZW5kaW5nDQo+IG5ld2xpbmUg
+YmVmb3JlIHRoZSBuZXh0IGxpbmUsIHNvIHRoZSBnZW5lcmF0ZWQgQyBub3cgaGFzIGEgYmxhbmsg
+bGluZQ0KPiByaWdodCBhZnRlciB0aGUgb3BlbmluZyBicmFjZS4gY2hlY2twYXRjaCBmbGFncyB0
+aGF0ICgiQmxhbmsgbGluZXMgYXJlbid0DQo+IG5lY2Vzc2FyeSBhZnRlciBhbiBvcGVuIGJyYWNl
+IikuDQoNCj4gLS0NCj4gU2FzaGlrbyBBSSByZXZpZXcgwrcgIA0KPiBodHRwczovL25ldGRldi1h
+aS5ib3RzLmxpbnV4LmRldi9zYXNoaWtvLyMvcGF0Y2hzZXQvMjAyNjExMjMteW5sLXNjb3BlLXYy
+LTEtZjViOGM2YmIzMWMxJTQwa2VybmVsLm9yZw0KDQoNCg==
