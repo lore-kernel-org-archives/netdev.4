@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796152402;
-	b=xPXupsgXPePUegNxrMmOMQhks3T0byI5ho79KkFbiLJLodhzSmVMfyJ+0RDEKVlRhPk7
-	 iFPuzskcIWawgikLC8dN0cvVFajuR/QjXBBPepxkD0y2jLTFzNBxKXC+WUoxzV7itPzxL
-	 pjYHhBIbDaEp53xUatUmlHr4XZu+n95meNUwcUwJtLGdcv3wyYgwcT9Kd9QhS2qqE+Dn5
-	 FXSsRBe28SZDgUhYLuwePn6jziFHuGHfOP1ESjuvz4pEy4jIicsFxBFWXp73PhTUU97t4
-	 98hGpMxgpwZ0oSrSVAJ5mXtnfGM0wg9q+77uskGQjgdsZyuB2ujfYkur22yZjoWWLVQ==
+	t=1796152407;
+	b=eojGUATUQn/RalTFFo8H+vhRLB21zZBJ3S3eTltXhcgv+nGRtFR46yWcbiLdNV3drq2J
+	 /NMcsR+lFb4E6g8SMRTRU84Lms5IfRTapNF/01w1knnnTAWCAfzvfJMfRVx3X1hjkeiE4
+	 nMiJBviAtriiXhVxB5KWadUbWlaXyywUfGpddta79qQKdaTmMyAPfwTTvQljFSDlMyAe9
+	 VhW8q8L+PDtVHo/j0Tuftq/4YEIFbhyWzE+JYcyx4ndStGmi0yB9FU4JzzOVc7EFyCWkX
+	 As+oaxTFzbXTioHACRdSKOi2d7OwF0XGgi5mUDfkIbQtJpwU9l9lhm4RmUiUwZRgtHw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152407;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aWwLgZNz1AL9+FMkHTRuh7ms2QsX2N8l+rLnOtPFXQ0=;
-	b=PgkD5AbFzClH9zUJKURUPYqduUnBPKz6fQHPcZzJftMkxo6JUnas4oNA8XDxeCUtkzYt
-	 g00PA/jBkzQOAqiv1zjmftGm8UhJOK405Iba4GFUk/4ZH1kEhi1xnci70RpqCWWVIrfL3
-	 DWqlSbnK0KLcDXISCtg/GJF1bYby9IR+S9jB47tfSJvH7LRqulznsw/yeMY+HZPyAS3kC
-	 pUsrF8kg8ZCwpm963Geld6ZQy8O01dek+vJbKq+4gsfujpigiGumrYtuceNQOm5N+HsHx
-	 M4+WCmMa2xpLhwR/LGati8eY5qmDpvBMSvPMDP0ie1CDtPKJSBB7mwjdTsIBCXlauGg==
+	bh=GKVd8m9ptId0xuP9BcbS8ORVOkbezgLfy1obtXhNSrM=;
+	b=n6yQKxWVdPRwL96MZJYQqtjeF0ST1JxFqC8PThY/fM9ZxQTneHIqwf0J50wJDm2lUzvd
+	 lDUnt7irgvdFwImDe6+OMOAyUS7p8BdZe5f6c5Yr+8J+Ss/8gGkkU66iJ1p+kCBckPKHX
+	 8nc/yIvWDGk9FHhW1lyWHqjgQN1IJcoa5QzuVhgwlcEQVZC+nFZhlOMldUIcgDErDQlUR
+	 ZIkZEpzVWGW3TP5x+WsnyLhRTn+DtfyyzQIWQVQKSigfd4TB7h2R1xiM6IOd+7u1GpMAM
+	 w80zcmCTsu5R0Hz4HOr9Ke5teZRX79RjECOWgn7Czf9wWxFgSoaja46iXbtN6XKVV0w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITAr0Q9a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMrqMlAl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D247F606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 19:13:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FC7606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 19:13:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITAr0Q9a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMrqMlAl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152402;
-	b=a3T4tVFCWc12hRusHZz6dis6T8vjYA5sPq3ax9J2D+AOAUFMDN/npuQipTc2mqtPOHe1
-	 UJSwMtiPcyZA+coiQcpA0woTL2eCC4ZcSbrL9xfbbT/Wz24Ndli8yjkAnQZUKTeTdWmPM
-	 rnbRI13pZ8ddSlraPoV/UzzlBifoP6CohFQRCQ3El5UZPNB+2/KLxqELYvBAhi4hAVeVK
-	 rmekSAjhlrCTdaO/ltA4ZNQ4agjD4WyXDxwSgQyjRKChL92T5gdGBiJdsfKMI5RD7rKzJ
-	 DBzszxHn7ZHwlbS2HmkcC7XEXwdNXF6cUQtIJORhdmgg4YBPlMOM51FK+W3MtjwKBCA==
+	t=1796152406;
+	b=T3KTVZEKla/gxZz8Qxq3yeqTXvoQ8mYUWPg9wI/NNVovByX1N2ODv48a0LmbHMeJE1PA
+	 3O4pcQUtO7EPNEq1i5EDLhrwYpzIp85RVvhSNevtHRYckIkkqE4/IPLCzrhPpWrNz9ttJ
+	 yodz+jLqULK/SvufH7hHbdaylX30+miP13Vh7jO/oNIA+yy6gc1GKrjUihIxqRcC3Vw1O
+	 7qA9ovQdfuqj/XBUlxnjzDr8EsWanyFlam4TV49JIt2YSze9+6hlFwtPuMWOHMPGAT6WA
+	 eNg3mf2n/UBVbdK0vMwX5oDhZz6zLBNbB/VgVGza8Ddz39GRIgllQDHMVM+Em5qnkwQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152402;
+	c=relaxed/relaxed; t=1796152406;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aWwLgZNz1AL9+FMkHTRuh7ms2QsX2N8l+rLnOtPFXQ0=;
-	b=xq6UyNmstGwwvOAOepb1IBF9A3QRwxVu2noy9um19y8Xn3I19A8wYI0DIlx0NbDl8PRR
-	 rZgExNYBqYHgUoHb6UhSaNr8tSpS9YHjdDvfSxixBNAYC8F96GoatM43+FMziOOZwxo3u
-	 DYBjbNaAcjPdJ6AtDm4B07gvGwNgYkm02SEC3KJiF1LcyNiq9VIXfdA9wGwCtDteOi6+4
-	 tssMLJdAgm8PDKlKo9XLH0gAj+4iPcg+wZmFXLz6RnM68I6WgO1RBZcIfArcarK/hDt4g
-	 Bb5+PfLhkMC27xTGqpBlZ4dcPBG+qv33cHiFc3mIm+rHI+FyfbeiDZItcIZ78iWatWA==
+	bh=GKVd8m9ptId0xuP9BcbS8ORVOkbezgLfy1obtXhNSrM=;
+	b=JKhT53I6vm+OmmQPzx8jZoXAKC8U/VfRQ3TOVLsu5QaekOkWQ+1rF13eN82380cAuAMb
+	 L1JThOr1quoMsmOkc4F1SED2FdMnQrZKzjlQCtTPFvV+1ThEoBtlAtpfimm75gjA+5tDm
+	 iaxRLf7Z4IVRcWiLUL1y7JYQmRn+4gQ8Jp3LZvmTluKsWX85UAGh2b70jnQ7pSw80s9vT
+	 Xm9hiWrFje5vulGSUE1wSUagqsCvIw8cBZ0RVq8QTHYmzPFb5pzs2GXgWmJCUmhCDM5l5
+	 BuYgC3UkT5foM8nKGjywh7AQWyiCL9sKTgW9PGsGuwNe7LjzPRnxlHdXKeEIN6WbqVQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 989521F00919;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4E88B1F0089F;
 	Tue,  1 Dec 2026 19:13:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152402;
-	bh=aWwLgZNz1AL9+FMkHTRuh7ms2QsX2N8l+rLnOtPFXQ0=;
+	s=k20260515; t=1796152406;
+	bh=GKVd8m9ptId0xuP9BcbS8ORVOkbezgLfy1obtXhNSrM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ITAr0Q9aTOXo8oE+TzvAMNywjpDh5WIMV1zxDRfzLZkV+/U5CbcdeELOQZfpZjDLs
-	 NOL3M3li0K947JasMU5UuD39v9asHGSFWJFub+evPo6+rYKJnSVlvesWvAVtX1hBpH
-	 iMiJwCKNOFORzGjU4q+6lK+h4i4jApwWrmUoOpUzbbNd4rJZs+ssP9GykYHkWLvuzR
-	 7uLnvQOsl61SRnWXVEfnmSnh/fmnplX/gZPyu023mfh+GDgXBa1HPBDkL2dFu8dBFQ
-	 6ry+TNOGZbvAKvaiLWlJDVUoyLfKRIoVGS5rzXFpRkuGhQtEfOOsHCk5vl3iCPQI8A
-	 vVrez31kVpbeQ==
+	b=JMrqMlAlgs8pA/0MV59mWn5WgMWfMMYCta9owi+1gjA2MfCZWDXBeWd3BWUXt4fbN
+	 nm0EY1vgY5gilIjl2aWRboD+P4rRqLgwPokKhSnZuWS6gKz96rk6c/NSzlz3LE4qJE
+	 /vE9AJMc+nHC7qIeBHJN1uz5A3cZIHCjdGXRa0cb2EdB16/KeR206PQ2UppnPHBDxI
+	 EAb0wWPxvNccY0aSHcbO0HWTz3t/p0ONUyHcBgRx4dWxatE0B8EcaJiV9QznzGLgYm
+	 8/Ewq4QkQLLrobyI21xBvlg7rBxVMV9iDuRnPqTrZXR+3G+w3ugIWMAoeD22UKi8Oj
+	 zzHdq9UwhXtxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 264764EF94;
-	Tue,  1 Dec 2026 19:13:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D438F4EF90;
+	Tue,  1 Dec 2026 19:13:03 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:13:02 +0400
-Subject: [PATCH net 3/3] net: ftmac100: release the memory region with
- release_mem_region()
+Date: Tue, 01 Dec 2026 23:13:00 +0400
+Subject: [PATCH net 1/3] net: natsemi: xtsonic: fix release of the register
+ memory region
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-net2-v1-3-53345764a1dc@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-net2-v1-1-53345764a1dc@mbzuai.ac.ae>
 References: <20261201-s2p-net2-v1-0-53345764a1dc@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-net2-v1-0-53345764a1dc@mbzuai.ac.ae>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -96,11 +96,11 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, Max Filippov <jcmvbkbc@gmail.com>, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152382; l=1555;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152382; l=2351;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=FeAeraYRJ5CSpzt/pXt8uX+tPLkxNjalRrfGetsqsKE=;
- b=UZkq3NJ7jlfd1XMaWBJ2/MtJUsEvwFNjmRDQy5zkKNMPIf4oWKqENL61KXd4DTN5iQrW8e8nf
- EafcG6ZjSE8BxVRfg8jhVTi2Xy7vYYIX8JHq6/KOkwAJKnapVeC4Trz
+ bh=qYdk6K8lhEJQ7+AVXeepLtHfHoUe623m/UXRqs50muk=;
+ b=DoWPjGySMmlF8obiuhTdrQjNHRluB87oEkhaz8DpDVyTavl9iu3AeJvCTgqkpRM0rVoeDRcNb
+ sLsw/mCIp7QB2/SOE9UZhjCknqumh6Mn6QRdxV9Yh4P5SAyALBGKt1I
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -111,44 +111,67 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-ftmac100_probe() reserves the register area with request_mem_region(),
-which allocates the struct resource it returns. The probe error path
-and ftmac100_remove() hand that pointer to release_resource(), which
-only unlinks the resource from the tree and does not free it. The
-struct resource is leaked on every unbind and on every probe that
-fails after the region was reserved.
+sonic_probe1() reserves the register area with request_mem_region(),
+but the error paths of sonic_probe1() and xtsonic_probe() and
+xtsonic_device_remove() release it with release_region(). That looks
+the range up in the I/O port resource tree, where it was never
+inserted, so __release_region() prints "Trying to free nonexistent
+resource" and the memory region stays reserved. The next probe of the
+device then fails with -EBUSY.
 
-Use release_mem_region(), which removes the region and frees the
-struct resource.
+sonic_probe1() also returns -ENODEV without releasing the region when
+the silicon revision is not a known one.
 
-Fixes: 8d77c036b57c ("net: add Faraday FTMAC100 10/100 Ethernet driver")
+Use release_mem_region() in all three places and leave through the
+existing error label when the revision check fails.
+
+Fixes: 74f2a5f0ef64 ("xtensa: Add support for the Sonic Ethernet device for the XT2000 board.")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- drivers/net/ethernet/faraday/ftmac100.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/natsemi/xtsonic.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/faraday/ftmac100.c b/drivers/net/ethernet/faraday/ftmac100.c
-index 40ba001d4b3f..1c23029d9e17 100644
---- a/drivers/net/ethernet/faraday/ftmac100.c
-+++ b/drivers/net/ethernet/faraday/ftmac100.c
-@@ -1209,7 +1209,7 @@ static int ftmac100_probe(struct platform_device *pdev)
- err_register_netdev:
- 	iounmap(priv->base);
- err_ioremap:
--	release_resource(priv->res);
-+	release_mem_region(res->start, resource_size(res));
- err_req_mem:
- 	netif_napi_del(&priv->napi);
- defer_get_mac:
-@@ -1229,7 +1229,7 @@ static void ftmac100_remove(struct platform_device *pdev)
- 	unregister_netdev(netdev);
+diff --git a/drivers/net/ethernet/natsemi/xtsonic.c b/drivers/net/ethernet/natsemi/xtsonic.c
+index ca229c688a71..d727bf3eae76 100644
+--- a/drivers/net/ethernet/natsemi/xtsonic.c
++++ b/drivers/net/ethernet/natsemi/xtsonic.c
+@@ -146,7 +146,8 @@ static int sonic_probe1(struct net_device *dev)
+ 	if (known_revisions[i] == 0xffff) {
+ 		pr_info("SONIC ethernet controller not found (0x%4x)\n",
+ 			silicon_revision);
+-		return -ENODEV;
++		err = -ENODEV;
++		goto out;
+ 	}
  
- 	iounmap(priv->base);
--	release_resource(priv->res);
-+	release_mem_region(priv->res->start, resource_size(priv->res));
+ 	/*
+@@ -187,7 +188,7 @@ static int sonic_probe1(struct net_device *dev)
  
- 	netif_napi_del(&priv->napi);
- 	free_netdev(netdev);
+ 	return 0;
+ out:
+-	release_region(dev->base_addr, SONIC_MEM_SIZE);
++	release_mem_region(dev->base_addr, SONIC_MEM_SIZE);
+ 	return err;
+ }
+ 
+@@ -238,7 +239,7 @@ undo_probe1:
+ 	dma_free_coherent(lp->device,
+ 			  SIZEOF_SONIC_DESC * SONIC_BUS_SCALE(lp->dma_bitmode),
+ 			  lp->descriptors, lp->descriptors_laddr);
+-	release_region(dev->base_addr, SONIC_MEM_SIZE);
++	release_mem_region(dev->base_addr, SONIC_MEM_SIZE);
+ out:
+ 	free_netdev(dev);
+ 
+@@ -258,7 +259,7 @@ static void xtsonic_device_remove(struct platform_device *pdev)
+ 	dma_free_coherent(lp->device,
+ 			  SIZEOF_SONIC_DESC * SONIC_BUS_SCALE(lp->dma_bitmode),
+ 			  lp->descriptors, lp->descriptors_laddr);
+-	release_region (dev->base_addr, SONIC_MEM_SIZE);
++	release_mem_region(dev->base_addr, SONIC_MEM_SIZE);
+ 	free_netdev(dev);
+ }
+ 
 
 -- 
 Git-157)
