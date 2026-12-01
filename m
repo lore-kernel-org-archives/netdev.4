@@ -1,115 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135614;
-	b=PzctT64iZO3Gkkg5GybU2Jky/RhZjMIcoMaTDQ7oeXatqOKdI++R7bDdpyn6QClyuUQk
-	 xbgM8t3VWd6W2/d0hVAF8OjhxREnopRcxzXUDg6oOeo0MFdXjiuOvtyZnxH3GIdi7UFlB
-	 8hTcV64DFD9WcsIwJtzkcz2ZRvq9GdXsnoMEgmG6kAnEzUX038aPFcf0L6fxAuHSzjrnf
-	 pVV/BsbReCo5KWrjInBdi/i5pTMxRM4fQc4QUUpbxPUBLkcSjdvHwliAUWoX+AEXlNTjO
-	 Jspvj38fKIw2jx6W3L26hUdJj6i5lblM1NBNh1vaU1nrnonGtVSY2NX6bgkxFctzTSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135614;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WSusl5792GZP9GHF0XW43mj40nvpHpXKFvSJktndXsA=;
-	b=pFKoFvKY+LOb7YySMJs8s+ByrorbPdDAPcAP5Ctm2/tiUZ7FWd/dYxosm0Y1b9GnmVox
-	 pWN2m6ts/3ucCU4vGYA40j4lnckfo3/UxgKtBYxWNaJK/YfSgEcsq7jYSaHyNs5leEgZ0
-	 5o6Zyhlo5UBzfehaG10YRhWUydBlAUSaVWV2wZtzGofFmLIcDMGyJf2rQtKEUvgtUaA25
-	 qewQWSl4APHn+xWw82/GvEUjmEDQOn4adGUn3Vo9bzwzDTL1Zh2h4ptnjq7RpcbqSEl63
-	 QSU4lC9jTp/zRPnPTvoekMjp7Nbd1zXiJ6ogjdM0aoz7Lj0hJg0vPiFee0aPi/LvJvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OJT9zFD9;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=baqop7Uu;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796135958;
+	b=dXd8isfEyHIGUhtDY2h5XV/N270s90F8tBKDTNj8XAKGGlh9Kc0fIYXeb1za3SxHSuao
+	 RA/a58MCoAvucYg317CNTJsgKAKnleeeX6Y1q6VH0xqZIGz/du5JxqoUxZ2GFxK0UCqYb
+	 DjF181UYOo7VvjDw3Qc4kUy2qY0AEKemqw++kU+SvhTy9rNtacUOmnU/OyclfBTOM8bUE
+	 gZO+yd8kCyqMgtECFcSmdgDdcJ3USKGjmkihCnIT+77YLkPl5NvkIL3L6HJSdJVVj9inv
+	 XY/bwWEJ0UlrGrOInsdC+3D2/J3t/6LRH0bnBQm7hQd0E+RHOvNq/bXhvA2IwF0b8Lw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135958;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ExMsS5htYpCBrirn22X7JJAf5AdwAzOBOdwQF6+4pOg=;
+	b=boHnd5BITNr2d3AYD/OzHNHGWl2BxOPD2WH+WRT324p3VsP6zHYOjaI/042Fb4ZwU4Ap
+	 2pjszvlnyzcsfScJrXP/M+PN7FPm1Mf380ZrA8nGOqYOsUzg/20TaQJSd7rucQUSVl5kU
+	 FvPqNKTUmMNDOHUAznopDjF0D4qm62kKv28FhPUAF0+n7gXNSl3v/BDggT7Y+e+qSlzFf
+	 +xPZqcVO9XGK9tf7nNFtGEEoCjr3D4ZG+DwFPhO/a2XjB8DVnfYAmmqHXvgj/q0qik8vb
+	 7j+foMRrbsYSATL4xzpZD1b9Ky13VuEgs99+WsZO1IBCbZKCcABHlIGecQmtCxGzZPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ip2WKY1S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.18
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010018.outbound.protection.outlook.com [40.93.198.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84BD606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84BD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D31606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:39:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69D31606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OJT9zFD9;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=baqop7Uu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796135612;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WSusl5792GZP9GHF0XW43mj40nvpHpXKFvSJktndXsA=;
-	b=OJT9zFD9R998jyBZC2yq1CRHoCoITsrA7iDwuH0wKRsAUTRA2fPbcBg/5yCQmdhGEgVWPp
-	7Ook89XRDppApwuPhotB3x1GDbM1aQvNpEDOBTJJF6la7o7ifsnxXI6sjncskDeVrOcXl5
-	EWia56WHcX6NcGLoGNDzqdV6V9L+Fyo=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-601-8oSMKIdhP_CScNnbSamSmQ-1; Tue, 1 Dec 2026 14:33:30 +0000
-X-MC-Unique: 8oSMKIdhP_CScNnbSamSmQ-1
-X-Mimecast-MFC-AGG-ID: 8oSMKIdhP_CScNnbSamSmQ_1796135610
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e0fc747a7so7644401f8f.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 06:33:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796135609; x=1796740409; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WSusl5792GZP9GHF0XW43mj40nvpHpXKFvSJktndXsA=;
-        b=baqop7UurIjBjbv8LARcGSf2f2hmUj+Iwy9L66o4hPNAOsVP6uyvQK3sFwGzNJUNKD
-         xgxlBKamZpnSEzUKK7ZBn+G/gfeXBXYr40N7K9ANiWKevdbuBEtJFlkhGvscHPaU88C7
-         3hvnsIqevzz+DL49Sucv1FjMa/I1qOkUm86QEqVG5q80MvU07wOYxAm64JFWXXWox7PA
-         okyQ7X475uJDefmKpCEkbuqcMTBl+BFQ/1pjbjtbo6+xQ3e33Q7z+UzCXUGhTTEwWhJr
-         okaAz3BznR8/ocxhabt685d76RCOs3U8jj6YL4B010aR053BdRqQPbxE4pkDSU1q3P+e
-         42rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796135609; x=1796740409;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WSusl5792GZP9GHF0XW43mj40nvpHpXKFvSJktndXsA=;
-        b=nZ5nYnC1YA6YhQffhU9FB2scqWrhZeBGB3eXWNVNt5EpN1kK6LpPD0hhZUorh2Vc6M
-         FOc7FyogyFOxXHXUm0Oezx3mqGFjsh1mtu+/bG1+lculkg2su3Jt6Id1G5QZbWKLoPXb
-         iVkgrHkiooU1Q83g5qhRg/CMyTTsA0g4RgG8XPsLY4IodAUWCRqVfcDLPisq6/gj/WyC
-         /i5DLzLgWb3mMptr0IFUk7BbaBQ6eCJETwdiyG70ve0x0ZhcCOqOGzYQkoYFewgQp5UR
-         mMkmXD7jcUPDrn7XckmwTnSV59MK0/Jb2NDVQn0kMyKf51aGjNUnjTcDU10CbvbguyAb
-         GvvA==
-X-Forwarded-Encrypted: i=1; AL+hErGmjUVGlAiLj6SC9UrD2V6yQHZ+t4Ma/WNzFRu8QAz9jNunKdNa2YUrtHWjWWiRBQ0qilnvdt0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/2iiTlUthbj8CtkSYYyoAsnWIIpQpweYytJFk1VcGk5nygXgq
-	MwcsQ8Ldmeg9+16FrnTQRSJU6M9yZ1MwgLoEhbYKD5C9CVid4/HZT2mNJkSnUeOLdPPXhQ4rgcR
-	R8I0poEBlpf0DLTO0droMo0YjrKLvx8QPMVW6P84rzbK5Krfy5XeiEZxNUg==
-X-Gm-Gg: AZFdTZfRLRsHWG9v9AoHTmc89z03rbwxkasWDdpGq7iRnKL7bBbRCffoIWSmLUTlOio
-	V+n5vHpJmo18shLngOnFRp1TcVCnbqZ20TlPoya8Ko7hXJBuaZ8Cdmdp78/16K65LNoawI4bJdm
-	cY8iLqmL733+KBBs5p2OOfWR7i1QH/f2Ikt93XDDOyoG8+tG33aaS5fwazlhPiyYa2/BgQZLDTc
-	Ct46JO5otPBV0qaaRSFz43xjtMBOObcL09IpZq73uB9a14X7q4TY4HDvhM8bJFv5Kq1+TsJhbQQ
-	izxpAYqciS7CwJf/TL6iUTp4jSkeBe4EHLz3N+hoSjjXfecstH22Lig1XQXLXseiqQuUOQLXkiT
-	5fE6TRF9EuStHzHFHOUv0NKWuXTjPL8kSVqhjUzH5MmKekdTuILLnkwIw0LfIO37I3JhbxdA+/+
-	n6dXBFK+47EtNyMg==
-X-Received: by 2002:a5d:574e:0:b0:4a4:f208:6a4c with SMTP id ffacd0b85a97d-4abb41f4dbbmr56608768f8f.43.1796135609520;
-        Tue, 01 Dec 2026 06:33:29 -0800 (PST)
-X-Received: by 2002:a5d:574e:0:b0:4a4:f208:6a4c with SMTP id ffacd0b85a97d-4abb41f4dbbmr56608722f8f.43.1796135608910;
-        Tue, 01 Dec 2026 06:33:28 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm69992877f8f.49.2026.12.01.06.33.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:33:27 -0800 (PST)
-Date: Tue, 1 Dec 2026 15:33:23 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Ren Wei <weir@nebusec.ai>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	bobbyeshleman@meta.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	arseny.krasnov@kaspersky.com, vega@nebusec.ai, caoruide123@gmail.com
-Subject: Re: [PATCH net 2/2] vsock/test: add stream MSG_WAITALL receive
- timeout test
-Message-ID: <aw6_0ABpilOjBAYx@sgarzare-redhat>
-References: <cover.1795587333.git.caoruide123@gmail.com>
- <503c1d5538f5b41f8eda756f5ea4491f0bd44518.1795591531.git.caoruide123@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ip2WKY1S
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xJtd2pq5HfaftmTMw+PwllEkEut4nyYSsf20fRZC4EqF8DBR4zXaLFYUJi49X35evaBGmG3k7ErH8s9giiVXbgZjrThiWTypCgWTkzgre1LpgU9NpGvFr3apVvQu5Bgv+sFnJeSl077f+f+xWVHEmORn//7Uz8exlyMPQTOecQFYrVbak8rbsHxJX2rBTObyohCGI/K62RRHUvcafBe+xTGHHGYo8G4upacVu8eAjrLDi56HB8I0Loy/WT5wjTSuiaAQhz42u5NBMfn1rKkpuHMTqCyXQrJ+1eCu6UU5qwnS/cgY0eo+MNQd9hBMOas8ZET/HCMiUCNbQsw7DjhGNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ExMsS5htYpCBrirn22X7JJAf5AdwAzOBOdwQF6+4pOg=;
+ b=tRCFqMrRO//EIX/9TKLsUMOyq9C/7UMNu11g/gXlSHI8vyW70u3AN4Rq7QysbHKcGQkLybs2durMkjVqEX2G+yeFvF1ckXOEKGie7mUCJsPk+J2y8x6DKOn9uny/8bJ1oGtjGrFhc5c5PIUFwn4x7Q6rBo38N4Bv4mjIRWTobIedlJD/YyChqI4v3H/OmR/eS43B8rnwsGRVjuUltO84bRXpxbi4xCbkq3eufJvsydsDnG6oHLfbT6KVRvm3z+B9gk8eMOcgbOydT4p+7SNGjoYXF2/2M+kmiATZyDTt2ikXkFE0FJ2CcRZdpiKhk5Ncnnv6Bhv3W0KnMj88UmUrcg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ExMsS5htYpCBrirn22X7JJAf5AdwAzOBOdwQF6+4pOg=;
+ b=ip2WKY1StbCtIfe+4qCAbMhb8fd9BSKtPUlH0Jstq18UyEgidkrUppC11Jjfz8aLfz53jWnRxY/V2Bc/7E5pQJpw4SY048ax/OM0hb+Ttbq/t0WoLGhQSx9y9MWpfL0kb9fBmJWqMg+bckSowfnk3mlZ/o8reF7y/w+pesioX4//aFHdyIuFnBvWvS7U+PsZyzdhHDuKZowH0XNK/Rcu/AXAN5jjOrHJdf+IjtFDY52iBVOS52LPFEtntJLDNXy5I+e+04YRgdWzOYurKl3U53Wv/uXvM73r8XxefUR8m5ETTuq5XXYDBfmcOEW/H8uB1ryprCtU/3RuHOh745ZfBg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
+ by PH7PR12MB6540.namprd12.prod.outlook.com (2603:10b6:510:213::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 14:35:27 +0000
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 14:35:27 +0000
+Message-ID: <0ce163bd-aca1-4ec6-8f72-8311d911ad9c@nvidia.com>
+Date: Tue, 1 Dec 2026 16:35:22 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [net-next,v23,03/14] virtio: Add config_op for admin commands
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
+ pabeni@redhat.com, virtualization@lists.linux.dev, parav@nvidia.com,
+ yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
+ jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+ edumazet@google.com, danielj@nvidia.com
+References: <20260831161109.2999926-4-shshitrit@nvidia.com>
+ <178835473869.3394541.13020013369139989380@kernel.org>
+Content-Language: en-US
+From: Shahar Shitrit <shshitrit@nvidia.com>
+In-Reply-To: <178835473869.3394541.13020013369139989380@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL2P290CA0024.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::8)
+ To BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -119,180 +100,330 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <503c1d5538f5b41f8eda756f5ea4491f0bd44518.1795591531.git.caoruide123@gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|PH7PR12MB6540:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8f0676aa-57fb-40c4-a3e7-08df4fb85748
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|4143699003|11063799006|6133799003|261009223027099003|18002099003|22082099003|3023799007|261028144727099003|56012099006|261021123027099003|261026121527099003|261102123227099003|10067099003|261026140227099003|261021121427099003|261022075727099003|261022113327099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	kCaBHCEoycAhuFYY01LiH0MBXszaZ9Pe7rN0/+DYMwmHhyZGGPbtuX90My2SA6Slpd50k5s11GozeIdnMePAMKhV9iQmLCPJFTj3fiWdX05GDhjLOttjr2pkvbOkPN7YhQZdN0T28eZlFx+dIiPXnVjhlnNzT+rMm6o4oDTLmrstkEAmxeMO3v24dxTNWqrHrHLmbHCMvT0B1L7wdyMgO5pNGWfAhwubPC1vx/TKkC5AL+DUAPVmZWj2oHTwwmHxOoFPtP0z3eXwSOC5U8O5uv64AXoEMiYKl/SqcosUM4GTv4eumHTU1mhfH9FDylhD8xBG7G/yIm4UGRy1hhaEX4198CJEZQg/opiypZuutdHirDOwEmfqY2PYQh4rNbI4GrLbf/pWm+plcqdbo9b7aparu3coLegelSkF2U6+FAZCeMY1OZffjPDtUFsm0PWhGBp2UyA+m5Fl9YXGI4SF04gS87pcr9BDCuBhXcNfrT4WGEfDI9gtmzGdoHLWGvyYbOElYB72kk3hyzDCpRQ54WO1QdbKjZzI0z92DVcNn5xz6WCui82t705crBCMFnrT2rSZjo8X2fxnpgwGkVG3IEABm8CNIak7ZK+gTjUj5Uw8Fsjev4B/X5wBjVVfSL8JARvb9WfzmzarA1fdLhUKgs1NbS9I8HS5uGF178FAHiQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(261028144727099003)(56012099006)(261021123027099003)(261026121527099003)(261102123227099003)(10067099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022113327099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?aElrQmdReEhKdTArR25MUlZmY2F6L2grNjZyQTJqTmplRWpLcWsvSStleksz?=
+ =?utf-8?B?K3UrVlpTUWZBNXNveW8velBqS3pvNFY4WWJUbDRFM1ljZDlTOUtkUUFZc2ZK?=
+ =?utf-8?B?YnZJRTRiWm53MHlwdDNpbFBjV3RkZHVZcERkRTBUc2NENGxvekdsdkZ2T3B5?=
+ =?utf-8?B?ZEtubXRTK3NLU2Z4Z1hxMG9HNERpQXNnY25DbGc5Q3JwR1RiK1dnRDNpQ1gz?=
+ =?utf-8?B?VDFoU1FTMUNFZ1VSOVc1ekg2M2RVL2ZWWnVHdDZaNEZCdkRheG54NEdOK0F3?=
+ =?utf-8?B?SzFMV0hyWXJtSnk0SmFiUXdidGQ1ZjA5ekNIci9sTEpxNTlIWjRJSjB4a1lv?=
+ =?utf-8?B?Qk11Q25PZGwyS0prRFRqWkI2VkZnK2QyaUx1ckVuL3R3K3lLVGhpNm10am52?=
+ =?utf-8?B?WGVXaVpDNmFDTkxXVFhQSDF0SmtlYzJFSHoxOFlsR0xPRmZiYkVJQ3lOY0d6?=
+ =?utf-8?B?bmJ4d3ArTDJQZHdsNDIyVEk3SWlKdTJ1ZG5hN1NJUEtrclc1Z3J1bHB4UFg1?=
+ =?utf-8?B?ekNYbEt0QVlOdlBUNjJZL0hhQnIwQ0VZNWJsdThjNG5rQWJyZkUyeVJaRkhr?=
+ =?utf-8?B?TnJTQkVsanVkV2xUVTZwbm9nbWRlZkt5RWpNOVB4S3JHOTEwRmdxVDRrck5W?=
+ =?utf-8?B?aGRXWEhCalRKcGRJNGttTVRsdk4wWmFjWmQxT3JHN0V1UHMzbjdROXJxK0FU?=
+ =?utf-8?B?Wnc5Z3V0MnZPTytRUjdzaTdZVDB3S3d5NDR4SVV3bWtHSG9tS0dkSlhJK3lV?=
+ =?utf-8?B?Smc3aUl6cEJWZFk1VktkcVVtVjBDSjZhcHdFeE14Q245Nk8vd1lscFowM2F6?=
+ =?utf-8?B?MHBZR0wwUUtpOG9yNmRFVmJURHhOUFdyWnBRbTlsYXpwUDNTb3h6dVNUSnJT?=
+ =?utf-8?B?ZU03ZVBmZVpacjNIUzFSODRLT1JCaEhyemR2aTJPNEZGVGltTHY4QVlLWkVZ?=
+ =?utf-8?B?UmZ4ODNPZ3N0M1FUUWx4cWU0WXhQTjFrU2ZOMDVveFhXbjhpaFIzR2IwUWww?=
+ =?utf-8?B?dzcvc2NDbDdtOCtwWHo3YnZZNEtIM0hPaWt3bUpWR0p5dmd0UWNaR1hoRHZo?=
+ =?utf-8?B?akJJZTVMV3c0UkVUYnBqdVd6TUtzZGwxZ0MyK1lkOVgvcUtFNzhrNmQ1VmNX?=
+ =?utf-8?B?dHlmazMyTDB3Q1QySit0S0FLVWJ3cVVNS3h2cExLNXh3NUlJOUNEZTdBK3Vy?=
+ =?utf-8?B?TGZQS2VzK0RqQms0YzQwQVNmanlyQ0hUbWxMbFlKVXB0QnMwY29NR3JrREJa?=
+ =?utf-8?B?cFpjNkNSSkpROWJYSXZQU01qd2oxN0lFdDNzWGZobUZPdklTQnoxendReDBI?=
+ =?utf-8?B?S0QwNzdLY2psVnhqR1lNWW00ZXV1TWpldUxUMkIvakJTaGU3VFJ3L3dad3g0?=
+ =?utf-8?B?YXNuMWJxVE9vWnhXRlN2d3ZOWjhIbEw5L3MyNTQ1WGFtR1FNelpHOENmTlF5?=
+ =?utf-8?B?LzMvTVpaRlV1ZU5MWXVkR1lQekhKdFNtRlEzejZvL0JHZ3hJR0JKOGN2NTVY?=
+ =?utf-8?B?bVo2U1JxUU5ybm8rTTJMRWlVM25xMHlBcDUvV281L0Qrcnk2NitzdlNPRFJk?=
+ =?utf-8?B?Q3FKTHdBY04zNmlubTJ2RGRlZ21mSExYSkVlMG1zZXFKdlpxbCtVWmRQRnZX?=
+ =?utf-8?B?SlpscnA2aHpMRmcwU3h4cmVnQ28vdWR1QU5vempCbUp1Qk9qbVR6UWNnT0tP?=
+ =?utf-8?B?Z0FBRysxVVJzL2VQMnNpdlJrWUVyNVRhOXZqb2lUS1dzenY5WTFoZ0J6bnVz?=
+ =?utf-8?B?bTlackY1YUpiR2lTTm9ZNmhPZG9IOFVPaXVpYk9jNG14TDZrVHdZUzdsRWlv?=
+ =?utf-8?B?NWExVGl0eDB0VFp5NW4vLzRBOVk5bm5uMm1nVEtRTjZtb2tidWY3cStTNWV4?=
+ =?utf-8?B?NEdpTWdFYmtEV1QrV2dPdVJaa1hDZWkxOHJTSXh3MTdvSWNldUdhVHRwc0lq?=
+ =?utf-8?B?Q2FKTEJrL0dvcGwrdXQzVEtLdXkwMWtYNDRjSjBRRzVIdXBSQy9vM2tDc0JF?=
+ =?utf-8?B?N0lMT2llamZoa01kYkpPK3BJZlRYbS85RDl6NGRZOHE2amdzYjhxelVMM0tu?=
+ =?utf-8?B?VXU3RGVPd2JDS2lDcmxpck5vOVM0WnRMdkZGNk00R2dGUFB4Tjd2OVRmZXhY?=
+ =?utf-8?B?YVUwUWNPRUlldzR2OFVlaFVlck1CMStKMVovY3BwZzZCNFh6eG5xVEV0SVlw?=
+ =?utf-8?B?VnpjOTFwNDduNFZDd0tnSjd3OCt4eUxOcmprUFdaL3B2L1Y0Z21LYkNyNW1i?=
+ =?utf-8?B?T2tGUFVXOTJiQlFsNkFDRlBxaklOMkRjQjBTSTVsSGhPZDVKRWNlb1RzajM0?=
+ =?utf-8?B?RjlkS1JIdFllcnFzbzBmdTBIV1VrcUprZk5GMHBhU2tqdUU4NnlmUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8f0676aa-57fb-40c4-a3e7-08df4fb85748
+X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:35:26.9480
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: srPe4aaKyQmFpOlF+H4j6CBwmLAwOqsxk44vcYy6Q3qbYafSZ8k/vV63egIww9K7jYj38MgzuHx5HKjwbzXUog==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6540
 
-On Fri, Nov 27, 2026 at 01:19:14PM +0800, Ren Wei wrote:
-> From: Ruide Cao <caoruide123@gmail.com>
+
+
+On 02/09/2026 16:12, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider:
 > 
-> test_seqpacket_timeout covers SOCK_SEQPACKET with SO_RCVTIMEO, but there
-> is no SOCK_STREAM test for a cumulative receive timeout across partial
-> reads.
+> Critical: 0 · High: 0 (3) · Medium: 1 · Low: 1
 > 
-> Have the peer drip-feed one byte every 0.8s while the client issues
-> recv(MSG_WAITALL) with a 1s SO_RCVTIMEO. Without the timeout being
-> preserved, the wait budget is restarted after each byte and the recv
-> completes after several intervals. With the fix, the call must return
-> around the original timeout, either with EAGAIN or with a partial read
-> shorter than the MSG_WAITALL request.
+> - [Medium] The newly published `->admin_cmd_exec` transport op has no
+>   lifecycle precondition check or documentation:…
+> - [Low] The kernel-doc added for `@admin_cmd_exec` in
+>   include/linux/virtio_config.h states no calling-context constraint,…
 > 
-> Keep the data socket open until both sides confirm: the client writes
-> WAITDONE after recv returns, the server finishes sending all six bytes
-> and acknowledges, and only then is the socket closed. Failure paths
-> complete the same handshake so the server does not hang.
+> Pre-existing issues:
+> - [High] Free-while-in-flight / use-after-free on the admin-command kick-
+>   failure path.
+> - [High] The admin-command path accesses `admin_vq->info` with no
+>   synchronization against admin-queue teardown, and the newly published…
+> - [High] `struct virtio_admin_cmd::result_sg_size`, now part of the
+>   generic `->admin_cmd_exec` contract, is filled in…
 > 
-> Signed-off-by: Ruide Cao <caoruide123@gmail.com>
-> Signed-off-by: Ren Wei <weir@nebusec.ai>
-> ---
->  tools/testing/vsock/vsock_test.c | 112 +++++++++++++++++++++++++++++++
->  1 file changed, 112 insertions(+)
+> --
 > 
-> diff --git a/tools/testing/vsock/vsock_test.c b/tools/testing/vsock/vsock_test.c
-> index 10b9074fb87f..868792f7729c 100644
-> --- a/tools/testing/vsock/vsock_test.c
-> +++ b/tools/testing/vsock/vsock_test.c
-> @@ -662,6 +662,113 @@ static void test_seqpacket_timeout_server(const struct test_opts *opts)
->  	close(fd);
->  }
->  
-> +#define STREAM_RCVTIMEO_DRIP_BYTES	6
-> +#define STREAM_RCVTIMEO_DRIP_USEC	800000 /* 0.8s, inside the 1s timeout */
-> +
-> +/* Keep the data socket open until both sides confirm. The client
-> + * writes WAITDONE when recv() returns, but must not close until the
-> + * server has finished drip-feeding all 6 bytes and acknowledged;
-> + * otherwise later sends hit EPIPE. Failure paths complete the same
-> + * handshake so the server is not left in control_expectln("WAITDONE").
-> + */
-> +static void test_stream_timeout_waitall_done(int fd)
-
-why we need this function? Can we inline those since this is called in a 
-single point.
-
-> +{
-> +	control_writeln("WAITDONE");
-
-Why we need this sync point (i.e. WAITDONE)?
-
-> +	control_expectln("SRVDONE");
-> +	close(fd);
-> +}
-> +
-> +static void test_stream_timeout_waitall_client(const struct test_opts *opts)
-> +{
-> +	char buf[STREAM_RCVTIMEO_DRIP_BYTES];
-> +	time_t read_enter_ns;
-> +	struct timeval tv;
-> +	time_t read_ns;
-> +	int failed = 0;
-> +	ssize_t n;
-> +	int fd;
-> +
-> +	fd = vsock_stream_connect(opts->peer_cid, opts->peer_port);
-> +	if (fd < 0) {
-> +		perror("connect");
-> +		exit(EXIT_FAILURE);
-> +	}
-> +
-> +	tv.tv_sec = RCVTIMEO_TIMEOUT_SEC;
-> +	tv.tv_usec = 0;
-> +
-> +	setsockopt_timeval_check(fd, SOL_SOCKET, SO_RCVTIMEO, tv,
-> +				 "setsockopt(SO_RCVTIMEO)");
-> +
-> +	/* Enter recv() before the peer starts drip-feeding, so the first
-> +	 * byte cannot already be queued.
-> +	 */
-> +	control_writeln("CLNSENT");
-> +
-> +	read_enter_ns = current_nsec();
-> +	n = recv(fd, buf, sizeof(buf), MSG_WAITALL);
-> +	read_ns = current_nsec() - read_enter_ns;
-> +
-> +	/* Unfixed kernels restart the full SO_RCVTIMEO after each partial
-> +	 * read, so this recv() returns 6 bytes after ~4.8s. A cumulative
-> +	 * 1s timeout returns much sooner; use 2s as the cap so the two
-> +	 * outcomes cannot be confused.
-> +	 */
-> +	if (read_ns >= 2ULL * NSEC_PER_SEC * RCVTIMEO_TIMEOUT_SEC) {
-> +		fprintf(stderr,
-> +			"recv(MSG_WAITALL) exceeded SO_RCVTIMEO, %lu ns\n",
-> +			read_ns);
-> +		failed = 1;
-> +	}
-> +
-> +	if (n == sizeof(buf)) {
-> +		fprintf(stderr,
-> +			"recv(MSG_WAITALL) completed under drip-feed\n");
-> +		failed = 1;
-> +	}
-> +
-> +	if (n < 0 && errno != EAGAIN) {
-> +		perror("EAGAIN expected");
-> +		failed = 1;
-> +	}
-> +
-> +	if (n == 0) {
-> +		fprintf(stderr, "unexpected EOF on recv(MSG_WAITALL)\n");
-> +		failed = 1;
-> +	}
-> +
-> +	test_stream_timeout_waitall_done(fd);
-> +	if (failed)
-> +		exit(EXIT_FAILURE);
-> +}
-> +
-> +static void test_stream_timeout_waitall_server(const struct test_opts *opts)
-> +{
-> +	int fd;
-> +	int i;
-> +
-> +	fd = vsock_stream_accept(VMADDR_CID_ANY, opts->peer_port, NULL);
-> +	if (fd < 0) {
-> +		perror("accept");
-> +		exit(EXIT_FAILURE);
-> +	}
-> +
-> +	control_expectln("CLNSENT");
-> +
-> +	/* Drip-feed all 6 bytes even after the client times out, so an
-> +	 * unfixed kernel still collects a full 6-byte recv and fails.
-> +	 * The client keeps the data socket open until SRVDONE.
-> +	 */
-> +	for (i = 0; i < STREAM_RCVTIMEO_DRIP_BYTES; i++) {
-> +		timeout_usleep(STREAM_RCVTIMEO_DRIP_USEC);
-> +		send_byte(fd, 1, 0);
-> +	}
-> +
-> +	control_expectln("WAITDONE");
-> +	control_writeln("SRVDONE");
-> +	close(fd);
-> +}
-> +
->  static void test_seqpacket_bigmsg_client(const struct test_opts *opts)
->  {
->  	unsigned long long sock_buf_size;
-> @@ -2739,6 +2846,11 @@ static struct test_case test_cases[] = {
->  		.run_client = test_seqpacket_timeout_client,
->  		.run_server = test_seqpacket_timeout_server,
->  	},
-> +	{
-> +		.name = "SOCK_STREAM MSG_WAITALL timeout",
-> +		.run_client = test_stream_timeout_waitall_client,
-> +		.run_server = test_stream_timeout_waitall_server,
-> +	},
-
-Please add new test at the bottom, we used id to skip them, so we should 
-not put tests in the middle (I need to add a comment about that in the 
-code).
-
-Thanks,
-Stefano
-
->  	{
->  		.name = "SOCK_SEQPACKET invalid receive buffer",
->  		.run_client = test_seqpacket_invalid_rec_buffer_client,
-> -- 
-> 2.47.3
+> virtio: Add config_op for admin commands
 > 
+> This adds a new optional admin_cmd_exec callback to struct
+> virtio_config_ops and points it at vp_modern_admin_cmd_exec() in both
+> modern virtio-pci config op tables, so that virtio device drivers can
+> issue admin commands through the transport.
+> 
+> No Link: tags in the commit header.
+> 
+> A few questions about the newly published op below.
+> 
+>> diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
+>> index dab63b044a312..3b2515e29728a 100644
+>> --- a/drivers/virtio/virtio_pci_modern.c
+>> +++ b/drivers/virtio/virtio_pci_modern.c
+>> @@ -1248,6 +1248,7 @@ static const struct virtio_config_ops virtio_pci_config_nodev_ops = {
+>>  	.get_shm_region  = vp_get_shm_region,
+>>  	.disable_vq_and_reset = vp_modern_disable_vq_and_reset,
+>>  	.enable_vq_after_reset = vp_modern_enable_vq_after_reset,
+>> +	.admin_cmd_exec = vp_modern_admin_cmd_exec,
+>>  };
+> 
+> [Severity: Medium]
+> Now that any bound driver can reach this path, is there anything that keeps
+> admin_vq.info valid at the entry point?  virtqueue_exec_admin_cmd() starts
+> with:
+> 
+> 	vq = admin_vq->info->vq;
+> 	if (!vq)
+> 		return -EIO;
+> 
+> The guard tests the inner vq pointer, so it does not catch info == NULL.
+> The only precondition tested by vp_modern_admin_cmd_exec() is:
+> 
+> 	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
+> 		return -EOPNOTSUPP;
+> 
+> That feature bit is set by vp_finalize_features() before the driver's probe
+> runs and it stays set across del_vqs(), while vp_del_vq() in
+> virtio_pci_common.c does:
+> 
+> 	if (vp_is_avq(vq->vdev, vq->index)) {
+> 		cancel_work_sync(&vp_dev->admin_vq.work);
+> 		vp_dev->admin_vq.info = NULL;
+> 	}
+> 
+> 	vp_dev->del_vq(info);
+> 	kfree(info);
+> 
+> So admin_vq.info is NULL before find_vqs() creates the admin queue, on the
+> find_vqs() error path, and after del_vqs().  Can a call made outside the
+> find_vqs()..del_vqs() window dereference NULL here?
+> 
+> The virtio_net consumers added later in this series do appear to stay inside
+> that window, so this may not be reachable in-tree today.  Would it still be
+> worth checking admin_vq->info and spelling out the required device/VQ state
+> in the new kernel-doc?
+Will document in the admin_cmd_exec kernel-doc: it must only be called
+after find_vqs() and before del_vqs(). No extra check, callers are
+expected to stay in that window.
+
+> 
+> [Severity: High]
+> This isn't a bug introduced by this patch, but the kick-failure path in
+> virtqueue_exec_admin_cmd() looks like it leaves a descriptor in flight:
+> 
+> 	mutex_lock(&admin_vq->lock);
+> 	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_KERNEL);
+> 	...
+> 	if (!virtqueue_kick(vq))
+> 		goto unlock_err;
+> 	...
+> unlock_err:
+> 	mutex_unlock(&admin_vq->lock);
+> 	return -EIO;
+> 
+> virtqueue_kick() returns false when the vring is broken, and
+> virtio_break_device() can be called asynchronously, for example from
+> virtio_pci_remove():
+> 
+> 	if (!pci_device_is_present(pci_dev))
+> 		virtio_break_device(&vp_dev->vdev);
+> 
+> so the state can change between the virtqueue_is_broken() pre-check and the
+> kick.  The descriptor added by virtqueue_add_sgs() is not reclaimed on that
+> path, and vp_modern_admin_cmd_exec() then frees the buffers it published:
+> 
+> err_cmd_exec:
+> 	kfree(va_hdr);
+> err_alloc:
+> 	kfree(va_status);
+> 	return ret;
+> 
+> The token handed to virtqueue_add_sgs() is the caller's struct
+> virtio_admin_cmd, which goes out of scope when the caller returns.  When the
+> following reset runs vp_modern_avq_cleanup():
+> 
+> 	while ((cmd = virtqueue_detach_unused_buf(vq))) {
+> 		cmd->ret = -EIO;
+> 		complete(&cmd->completion);
+> 	}
+> 
+> does this write through a stale token belonging to another task's stack
+> frame, and can the device still DMA into the freed, device-writable
+> va_status?  Should the error path detach the descriptor (or defer the frees)
+> before this op is exposed to more drivers?
+> 
+> [Severity: High]
+> This is a pre-existing issue, but the admin queue accesses do not share a
+> lock with admin queue teardown, and this patch widens the set of contexts
+> that can submit commands without adding a serialization rule.
+> 
+> Reader side, with no lock held:
+> 
+> virtio_pci_modern.c:virtqueue_exec_admin_cmd() {
+> 	vq = admin_vq->info->vq;
+> 	if (!vq)
+> 		return -EIO;
+> }
+> 
+> virtio_pci_modern.c:vp_modern_avq_cleanup() {
+> 	vq = vp_dev->admin_vq.info->vq;
+> 	if (!vq)
+> 		return;
+> 
+> 	while ((cmd = virtqueue_detach_unused_buf(vq))) {
+> }
+> 
+> vp_modern_avq_work() also reads admin_vq->info->vq before taking the mutex.
+> 
+> Writer side, holding only vp_dev->lock for the list removal:
+> 
+> virtio_pci_common.c:vp_del_vq() {
+> 	if (vp_is_avq(vq->vdev, vq->index)) {
+> 		cancel_work_sync(&vp_dev->admin_vq.work);
+> 		vp_dev->admin_vq.info = NULL;
+> 	}
+> 
+> 	vp_dev->del_vq(info);
+> 	kfree(info);
+> }
+> 
+> Since admin_vq->lock is not held by the cleanup or the teardown, can a
+> command submitted from an unrelated driver context concurrently with
+> del_vqs() or reset dereference NULL or the freed struct
+> virtio_pci_vq_info, and then operate on a destroyed vring?
+> 
+> The concrete unsynchronized submitter today is the existing
+> virtio_pci_admin_* path used by virtio-vfio-pci, which reaches a PF admin
+> queue while the PF's virtio driver can be unbound independently.  Should the
+> new kernel-doc carry an analogue of the @reset rule about not running in
+> parallel with virtqueues being added or removed?
+> 
+Not introduced by this series, and the kick-failure path is unchanged
+here, so no fix in this series (like all other pre-existed bugs).
+
+>>
+>>  static const struct virtio_config_ops virtio_pci_config_ops = {
+>> @@ -1268,6 +1269,7 @@ static const struct virtio_config_ops virtio_pci_config_ops = {
+>>  	.get_shm_region  = vp_get_shm_region,
+>>  	.disable_vq_and_reset = vp_modern_disable_vq_and_reset,
+>>  	.enable_vq_after_reset = vp_modern_enable_vq_after_reset,
+>> +	.admin_cmd_exec = vp_modern_admin_cmd_exec,
+>>  };
+>>  
+>>  /* the PCI probing function */
+>> diff --git a/include/linux/virtio_config.h b/include/linux/virtio_config.h
+>> index 69f84ea85d71a..e36a32e0a20c8 100644
+>> --- a/include/linux/virtio_config.h
+>> +++ b/include/linux/virtio_config.h
+>> @@ -108,6 +108,10 @@ struct virtqueue_info {
+>>   *	Returns 0 on success or error status
+>>   *	If disable_vq_and_reset is set, then enable_vq_after_reset must also be
+>>   *	set.
+>> + * @admin_cmd_exec: Execute an admin VQ command (optional).
+>> + *	vdev: the virtio_device
+>> + *	cmd: the command to execute
+>> + *	Returns 0 on success or error status
+> 
+> [Severity: Low]
+> Could this kernel-doc also state the calling context?  The implementation
+> sleeps in several places: two kzalloc_obj() GFP_KERNEL allocations in
+> vp_modern_admin_cmd_exec(), and in virtqueue_exec_admin_cmd():
+> 
+> 	mutex_lock(&admin_vq->lock);
+> 	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_KERNEL);
+> 	...
+> 	wait_for_completion(&cmd->completion);
+> 
+> The wait has no timeout and is only woken by vp_modern_avq_work() or by
+> vp_modern_avq_cleanup() on reset.
+> 
+> The header of this struct is otherwise explicit about context, for example
+> that @get/@set, @get_status/@set_status and @get_features/@finalize_features
+> are not safe from atomic context, and that a device must not be reset from
+> its vq or config callbacks.
+> 
+> No in-tree caller violates this today.  Would it help to note that
+> admin_cmd_exec may sleep, must be called from process context, and can block
+> until the device completes the command or the device is reset?
+> 
+> [Severity: High]
+> This is a pre-existing issue, but the cmd->result_sg_size field that this
+> contract now exposes to arbitrary drivers is filled straight from the
+> device-written used ring length.  In vp_modern_avq_work():
+> 
+> 		while ((cmd = virtqueue_get_buf(vq, &len))) {
+> 			if (len < status_size)
+> 				cmd->result_sg_size = 0;
+> 			else
+> 				cmd->result_sg_size = len - status_size;
+> 
+> virtio_ring does not clamp that length against the posted buffer; in
+> virtqueue_get_buf_ctx_split() and virtqueue_get_buf_ctx_packed() only the
+> descriptor id is range-checked while the length is taken verbatim:
+> 
+> 	*len = vring_read_split_used_len(vq, last_used);
+> 
+> Is result_sg_size therefore fully device-controlled and able to exceed the
+> caller's result scatterlist?  The existing consumer already trusts it:
+> virtio_pci_admin_dev_parts_get() does *res_size = cmd.result_sg_size; and
+> drivers/vfio/pci/virtio/migrate.c does buf->length = res_size; for a buffer
+> whose real size is ctx_size, which the migration file then reads from.
+> 
+> Should the transport clamp result_sg_size to the total length of the
+> caller's result_sg before completing the command, and should the new
+> kernel-doc say that this field is untrusted device input?
+> 
+>>   */
+>>  struct virtio_config_ops {
+>>  	void (*get)(struct virtio_device *vdev, unsigned offset,
+>> @@ -137,6 +141,8 @@ struct virtio_config_ops {
+>>  			       struct virtio_shm_region *region, u8 id);
+>>  	int (*disable_vq_and_reset)(struct virtqueue *vq);
+>>  	int (*enable_vq_after_reset)(struct virtqueue *vq);
+>> +	int (*admin_cmd_exec)(struct virtio_device *vdev,
+>> +			      struct virtio_admin_cmd *cmd);
+>>  };
+> 
+
