@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129136;
-	b=jbLpELxLfB0kIORHEnGEEuHX9NbN/SHHMrznKSBWKAtIg3wV9folo88jtynUUXX6qvaH
-	 6y0Vby9OyVaXdb1exvbzcRyt+Et+PhhK7LpYbDRpUdsQd7QSBVBbwhmScU1reNhWofb++
-	 6eji7kjOQ+WmBzBY/oTCX+ubhZHXiCrRDnEAROW6+UROnuqZDb6p/etqcsjV6kO1ovRN0
-	 emhtR2zU39fWQH88W7wBNhPaPtYGAmNcSEF/Swsfb02KA35pQJbqZ1s3PxDN+PIoPs+wI
-	 14llqm9gdCJV5gQ29pBxUNiwps28B4Y4hAy+3Z3R5pS7YLL1/mIb6IEv+BkzVzeEL9Q==
+	t=1796129162;
+	b=vIn9+DVz9cxwWG+AKfj1CdHDexWljXZRc+Gra0EpjGzMZ+NWoQtdsmGywW0dnuN9ivPw
+	 XUv+nuCmpkkc0mtbY1X+X+0LtJ9R8a6cc9UQRZSC6ZFSf6jmDo68CWvYZds1Y004E3HLk
+	 nVRPfAVfuuNVPSK7AzR28XG0GeXImQ1hmDkU0TamgfIFayGHWLPesQtHQPAv3b7WXOGA7
+	 0E0TcgNcBza3wvVMmHnUB1jSP0CTUJfvBRiOTQQQJ1vYT0zgIdJmVj3wZxBs2QWvAypps
+	 cohUTQ+zP8L4931GTGbZXlx+NhJBvaYe2SFjrfnky45A/PHjsITTkPVUylVTrv7+8nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129162;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+i6fLZOGMrupNJu0GnvWlNE/qzoYsu3os0QRzrxfAng=;
-	b=kXXeHnFuisXMj9shAif+W6SezGg3xl7hj8bsq7kRxkAJwhjpS4WfRGqtI9H1R8YTAHSu
-	 oOGw3H6bMkGTFrUtWMVBTvhmKdeE9ydvCwpuMDlV3CBggHjywds+Da+hptHaxvpiz33V6
-	 RzW8D1vpjltTi2epUIORkGBp9KJq+NyyPRiX69XzZd91R+Sel3si7M1db1X2fhUnhSgTs
-	 NRCS9o1ULfK8Cy92AHLCxxqcwkRXm0lppVDHX1an3L/Zy/X0hlhDCbcrxzGH6XZjT6J07
-	 /dO9anrFTLofhF+JhZ+767/hvk/NKVJAKYnXYuLlhgWi5TCEdRO6SWpo64hI2+5w3rg==
+	bh=kNTkw2Liyj3rEBtPmyv+N04UXmFddDqIt/ISGgdwZ4s=;
+	b=t8lJErR7y6PmmA8ZJPKKCNMFTGr/FeeZXF7o/RgVMF5sPgvzaFyZIRvwMKrZOpSHmL+I
+	 Aldo9cO7Audp6o1dmBShjZdy4nLoG/V/jm0KWKeHMq8kelOSRgcIHFnrfKgXsi5mGzGu3
+	 pxEuAZ41ofFii5wMHCZ3Bme9PsgYkt+dBh5hpsBz69MUTfdu+rRXNgKSMeAMadTFiD0RN
+	 +S7sjlLefyUKd3f4TfuOlwFR2fRpwA8+i92H+USzkWBXfnobsmIPrIwYevXhs9weW0M1C
+	 e4N1axyJAAgZgZxUolLt6/qa4+JYJBhOwh9kEP9wKoGgBsahNNrsJXvt2YmF1HKz6bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chelsio.com;
 	spf=pass smtp.mailfrom=chelsio.com;
@@ -23,22 +23,22 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from stargate.chelsio.com (unknown [12.32.117.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F20606A688
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:45:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24F20606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3976D606A6B9
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3976D606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
 Received: from mehrangarh-blr-asicdesigners-com.asicdesigners.com (mehrangarh.blr.asicdesigners.com [10.193.185.169])
-	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6B1Ci7oT026690;
-	Tue, 1 Dec 2026 04:45:00 -0800
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6B1Ci7oV026690;
+	Tue, 1 Dec 2026 04:45:22 -0800
 From: Potnuri Bharat Teja <bharat@chelsio.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net, kuba@kernel.org, edumazet@google.com,
         pabeni@redhat.com, andrew+netdev@lunn.ch, bharat@chelsio.com,
         harshitha.vr@chelsio.com
-Subject: [PATCH net-next v6 05/12] cxgb4: add T7 support to the main driver
-Date: Tue,  1 Dec 2026 17:15:49 -0500
-Message-Id: <20261201221556.251018-6-bharat@chelsio.com>
+Subject: [PATCH net-next v6 07/12] cxgb4: extend ethtool support for T7 adapters
+Date: Tue,  1 Dec 2026 17:15:51 -0500
+Message-Id: <20261201221556.251018-8-bharat@chelsio.com>
 X-Mailer: git-send-email 2.39.1
 In-Reply-To: <20261201221556.251018-1-bharat@chelsio.com>
 References: <20261201221556.251018-1-bharat@chelsio.com>
@@ -53,871 +53,831 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the T7 generation in the NIC driver proper, on top of the PCI
-and helper rework done in the previous patch.
+Extend the ethtool implementation for the T7 port types, link modes
+and module types, and add RSS hash key and paged module EEPROM
+support.
 
-Firmware and configuration:
+Port and module types:
 
-  - Add FW7_FNAME/FW7_CFNAME, the T7 entry in fw_info_array[] and the
-    matching case in adap_init0_config().
-  - Bound the configuration file against the size reported by
-    t4_flash_location_size(FLASH_LOC_CFG) rather than the fixed
-    FLASH_CFG_MAX_SIZE, which no longer describes every generation.
-  - The high priority filter and PPOD EDRAM setup is enabled for
-    T6 and later rather than T6 only.
-  - Enable the T7 PCI device IDs for cxgb4 (CH_PCI_DEVICE_ID_T7).
+  - Handle the T7 port types (SFP56, QSFP56, QSFP56 4x50G/2x50G/2x100G,
+    QSFP-DD, QSFP-DD 2x200G/4x100G, OSFP, OSFP 2x200G, and the
+    50G/100G/200G/400G backplane types) when reporting the port type
+    and reading module information.
+  - Report the DR and LR_SIMPLEX module types as fibre.
 
-Reporting:
+Link modes:
 
-  - link_report() learns 200G and 400G.
-  - t4_os_portmod_changed() learns the LR_SIMPLEX and DR module types.
+  - fw_caps_to_lmm() now derives the reported link modes from the
+    port type and the module type (backplane, BASE-T, DA copper, SR,
+    LR/ER, DR, LRM) instead of from the port type alone, and covers
+    speeds up to 400G.  This also changes the modes reported on
+    earlier adapters: for example an SFP port with an SR module now
+    reports 10000baseSR rather than 10000baseT, and no medium
+    specific modes are reported while no module is present.
+    ethtool has no 25G LR/ER mode, so 25G on LR/ER modules is reported
+    as 25000baseSR.
+  - lmm_to_fw_caps() accepts all of these modes when setting the
+    advertised link modes.
+  - eth_to_cc_fec() turns FEC off only when ETHTOOL_FEC_OFF is the
+    only requested mode.
 
-Channel programming:
+Firmware port commands, port statistics and module I2C accesses use
+the logical port number (pi->lport) rather than pi->tx_chan, which
+differs from it on T7.
 
-  - Port related firmware commands and register accesses now use the
-    logical port number (pi->lport) rather than pi->tx_chan.  These are
-    identical on T4/T5/T6; on T7 the TP channel for a port is supplied
-    by firmware via FW_PARAMS_PARAM_DEV_TPCHMAP and is read through
-    cxgb4_port_chan(), which the SGE queue allocation paths now use.
-  - t4_set_trace_rss_control() replaces the open coded, chip
-    conditional MPS trace RSS control register write.
+RSS: add get_rxfh_key_size() and support reading and writing the RSS
+hash key through get_rxfh()/set_rxfh().  A request to change the
+indirection table before the interface has been brought up is
+rejected before the key is written.
 
-UDP tunnels:
+Module EEPROM:
 
-  - VXLAN and GENEVE RX type registers moved on T7; select between the
-    legacy and T7 register offsets.
-  - cxgb_udp_tunnel_set_port() unwinds the MAC filters it allocated if
-    a later port fails, and only records the port and programs the MPS
-    register once every filter is in place.
-
-Multiple uP cores:
-
-  - t4_sge_alloc_eth_txq() and t4_sge_alloc_ctrl_txq() take a queue
-    index and program FW_EQ_{ETH,CTRL}_CMD_COREGROUP so that queues are
-    distributed across the available cores.
-  - setup_sge_queues() allocates num_up_cores control queues per port,
-    and cfg_queues()/enable_msix() size the offload queue sets and
-    vector requirements accordingly.
-
-SGE:
-
-  - On T7 and later the firmware derives the congestion channel map
-    from the configured load balancer mode, so the driver passes the
-    channel vector directly instead of building the map itself.
-  - t4_sge_init() handles the T7 chip version.
-
-Memory access:
-
-  - cxgb4_read_tpte() reads the TPT entry through the NIC memory window
-    at its offset in adapter memory, after checking that it lies within
-    the STAG region, instead of decoding the memory type by hand.
+  - get_module_info() returns -EOPNOTSUPP for CMIS modules (QSFP-DD,
+    OSFP, QSFP+ CMIS), identified by their SFF-8024 identifier, since
+    they have no legacy ethtool module type.
+  - Add get_module_eeprom_by_page().  SFF-8636 and CMIS modules select
+    the requested upper page through the page select byte and restore
+    page 0 afterwards; SFF-8472 modules are not paged.  Banks are not
+    supported.
 
 Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
 ---
- drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |   4 +-
- .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   | 265 +++++++++---------
- .../net/ethernet/chelsio/cxgb4/cxgb4_pci.c    |   1 +
- .../chelsio/cxgb4/cxgb4_tc_matchall.c         |   2 +-
- .../ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.c  |   2 +-
- drivers/net/ethernet/chelsio/cxgb4/sge.c      |  61 ++--
- 6 files changed, 184 insertions(+), 151 deletions(-)
+ .../ethernet/chelsio/cxgb4/cxgb4_ethtool.c    | 520 ++++++++++++++----
+ 1 file changed, 401 insertions(+), 119 deletions(-)
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-index 5872c5b30b76..ca0ef5ab7040 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-@@ -1660,10 +1660,10 @@ int t4_sge_alloc_rxq(struct adapter *adap, struct sge_rspq *iq, bool fwevtq,
- 		     rspq_flush_handler_t flush_handler, int cong);
- int t4_sge_alloc_eth_txq(struct adapter *adap, struct sge_eth_txq *txq,
- 			 struct net_device *dev, struct netdev_queue *netdevq,
--			 unsigned int iqid, u8 dbqt);
-+			 unsigned int iqid, u8 dbqt, int index);
- int t4_sge_alloc_ctrl_txq(struct adapter *adap, struct sge_ctrl_txq *txq,
- 			  struct net_device *dev, unsigned int iqid,
--			  unsigned int cmplqid);
-+			  unsigned int cmplqid, int index);
- int t4_sge_mod_ctrl_txq(struct adapter *adap, unsigned int eqid,
- 			unsigned int cmplqid);
- int t4_sge_alloc_uld_txq(struct adapter *adap, struct sge_uld_txq *txq,
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-index 2d26050d3983..11e0479db7b4 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-@@ -92,7 +92,7 @@
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+index c72c0bcd45c8..f77f6482bd00 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
+@@ -5,6 +5,7 @@
  
- char cxgb4_driver_name[] = KBUILD_MODNAME;
+ #include <linux/firmware.h>
+ #include <linux/mdio.h>
++#include <linux/unaligned.h>
  
--#define DRV_DESC "Chelsio T4/T5/T6 Network Driver"
-+#define DRV_DESC "Chelsio T4/T5/T6/T7 Network Driver"
+ #include "cxgb4.h"
+ #include "t4_regs.h"
+@@ -14,6 +15,8 @@
+ #include "cxgb4_tc_flower.h"
  
- #define DFLT_MSG_ENABLE (NETIF_MSG_DRV | NETIF_MSG_PROBE | NETIF_MSG_LINK | \
- 			 NETIF_MSG_TIMER | NETIF_MSG_IFDOWN | NETIF_MSG_IFUP |\
-@@ -101,9 +101,11 @@ char cxgb4_driver_name[] = KBUILD_MODNAME;
- #define FW4_FNAME "cxgb4/t4fw.bin"
- #define FW5_FNAME "cxgb4/t5fw.bin"
- #define FW6_FNAME "cxgb4/t6fw.bin"
-+#define FW7_FNAME "cxgb4/t7fw.bin"
- #define FW4_CFNAME "cxgb4/t4-config.txt"
- #define FW5_CFNAME "cxgb4/t5-config.txt"
- #define FW6_CFNAME "cxgb4/t6-config.txt"
-+#define FW7_CFNAME "cxgb4/t7-config.txt"
- #define PHY_AQ1202_FIRMWARE "cxgb4/aq1202_fw.cld"
- #define PHY_BCM84834_FIRMWARE "cxgb4/bcm8483.bin"
- #define PHY_AQ1202_DEVICEID 0x4409
-@@ -115,6 +117,7 @@ MODULE_LICENSE("Dual BSD/GPL");
- MODULE_FIRMWARE(FW4_FNAME);
- MODULE_FIRMWARE(FW5_FNAME);
- MODULE_FIRMWARE(FW6_FNAME);
-+MODULE_FIRMWARE(FW7_FNAME);
+ #define EEPROM_MAGIC 0x38E2F10C
++#define RSS_HASH_KEY_SIZE 40
++#define CMIS_PAGE_SELECT_REG 127
  
- /*
-  * The driver uses the best interrupt scheme available on a platform in the
-@@ -196,6 +199,12 @@ static void link_report(struct net_device *dev)
- 		case 100000:
- 			s = "100Gbps";
- 			break;
-+		case 200000:
-+			s = "200Gbps";
-+			break;
-+		case 400000:
-+			s = "400Gbps";
-+			break;
- 		default:
- 			pr_info("%s: unsupported speed: %d\n",
- 				dev->name, p->link_cfg.speed);
-@@ -283,7 +292,8 @@ void t4_os_link_changed(struct adapter *adapter, int port_id, int link_stat)
- void t4_os_portmod_changed(struct adapter *adap, int port_id)
+ static u32 get_msglevel(struct net_device *dev)
  {
- 	static const char *mod_str[] = {
--		NULL, "LR", "SR", "ER", "passive DA", "active DA", "LRM"
-+		NULL, "LR", "SR", "ER", "passive DA", "active DA", "LRM",
-+		"LR_SIMPLEX", "DR"
- 	};
+@@ -358,7 +361,7 @@ static void get_stats(struct net_device *dev, struct ethtool_stats *stats,
+ 	int i;
+ 	u64 *p0;
  
- 	struct net_device *dev = adap->port[port_id];
-@@ -528,8 +538,7 @@ static int link_start(struct net_device *dev)
- 		ret = cxgb4_update_mac_filt(pi, pi->viid, &pi->xact_addr_filt,
- 					    dev->dev_addr, true, &pi->smt_idx);
- 	if (ret == 0)
--		ret = t4_link_l1cfg(pi->adapter, mb, pi->tx_chan,
--				    &pi->link_cfg);
-+		ret = t4_link_l1cfg(pi->adapter, mb, pi->lport, &pi->link_cfg);
- 	if (ret == 0) {
- 		local_bh_disable();
- 		ret = t4_enable_pi_params(pi->adapter, mb, pi, true,
-@@ -1073,7 +1082,7 @@ static int setup_sge_queues(struct adapter *adap)
- 	struct sge_uld_rxq_info *rxq_info = NULL;
- 	struct sge *s = &adap->sge;
- 	unsigned int cmplqid = 0;
--	int err, i, j, msix = 0;
-+	int err, i, j, k, msix = 0;
+-	t4_get_port_stats_offset(adapter, pi->tx_chan,
++	t4_get_port_stats_offset(adapter, pi->lport,
+ 				 (struct port_stats *)data,
+ 				 &pi->stats_base);
  
- 	if (is_uld(adap))
- 		rxq_info = s->uld_rxq_info[CXGB4_ULD_RDMA];
-@@ -1105,8 +1114,7 @@ static int setup_sge_queues(struct adapter *adap)
- 					       msix, &q->fl,
- 					       t4_ethrx_handler,
- 					       NULL,
--					       t4_get_tp_ch_map(adap,
--								pi->tx_chan));
-+					       t4_get_tp_ch_map(adap, pi->lport));
- 			if (err)
- 				goto freeout;
- 			q->rspq.idx = j;
-@@ -1118,7 +1126,7 @@ static int setup_sge_queues(struct adapter *adap)
- 			err = t4_sge_alloc_eth_txq(adap, t, dev,
- 					netdev_get_tx_queue(dev, j),
- 					q->rspq.cntxt_id,
--					!!(adap->flags & CXGB4_SGE_DBQ_TIMER));
-+					!!(adap->flags & CXGB4_SGE_DBQ_TIMER), j);
- 			if (err)
- 				goto freeout;
- 		}
-@@ -1131,25 +1139,26 @@ static int setup_sge_queues(struct adapter *adap)
- 		if (rxq_info)
- 			cmplqid	= rxq_info->uldrxq[i].rspq.cntxt_id;
- 
--		err = t4_sge_alloc_ctrl_txq(adap, &s->ctrlq[i], adap->port[i],
--					    s->fw_evtq.cntxt_id, cmplqid);
--		if (err)
--			goto freeout;
-+		/* Allocate at least num_up_cores control queues per port */
-+		j = i * adap->params.num_up_cores;
-+		for (k = 0; k < adap->params.num_up_cores; k++, j++) {
-+			err = t4_sge_alloc_ctrl_txq(adap, &s->ctrlq[j], adap->port[i],
-+						    s->fw_evtq.cntxt_id, cmplqid, k);
-+			if (err)
-+				goto freeout;
-+		}
- 	}
- 
- 	if (!is_t4(adap->params.chip)) {
- 		err = t4_sge_alloc_eth_txq(adap, &s->ptptxq, adap->port[0],
- 					   netdev_get_tx_queue(adap->port[0], 0)
--					   , s->fw_evtq.cntxt_id, false);
-+					   , s->fw_evtq.cntxt_id, false, 0);
- 		if (err)
- 			goto freeout;
- 	}
- 
--	t4_write_reg(adap, is_t4(adap->params.chip) ?
--				MPS_TRC_RSS_CONTROL_A :
--				MPS_T5_TRC_RSS_CONTROL_A,
--		     RSSCONTROL_V(netdev2pinfo(adap->port[0])->tx_chan) |
--		     QUEUENUMBER_V(s->ethrxq[0].rspq.abs_id));
-+	t4_set_trace_rss_control(adap, netdev2pinfo(adap->port[0])->tx_chan,
-+				 s->ethrxq[0].rspq.abs_id);
- 	return 0;
- freeout:
- 	dev_err(adap->pdev_dev, "Can't allocate queues, err=%d\n", -err);
-@@ -2282,70 +2291,16 @@ EXPORT_SYMBOL(cxgb4_sync_txq_pidx);
- 
- int cxgb4_read_tpte(struct net_device *dev, u32 stag, __be32 *tpte)
- {
--	u32 edc0_size, edc1_size, mc0_size, mc1_size, size;
--	u32 edc0_end, edc1_end, mc0_end, mc1_end;
--	u32 offset, memtype, memaddr;
--	struct adapter *adap;
--	u32 hma_size = 0;
-+	struct adapter *adap = netdev2adap(dev);
-+	u32 offset;
- 	int ret;
- 
--	adap = netdev2adap(dev);
--
- 	offset = ((stag >> 8) * 32) + adap->vres.stag.start;
--
--	/* Figure out where the offset lands in the Memory Type/Address scheme.
--	 * This code assumes that the memory is laid out starting at offset 0
--	 * with no breaks as: EDC0, EDC1, MC0, MC1. All cards have both EDC0
--	 * and EDC1.  Some cards will have neither MC0 nor MC1, most cards have
--	 * MC0, and some have both MC0 and MC1.
--	 */
--	size = t4_read_reg(adap, MA_EDRAM0_BAR_A);
--	edc0_size = EDRAM0_SIZE_G(size) << 20;
--	size = t4_read_reg(adap, MA_EDRAM1_BAR_A);
--	edc1_size = EDRAM1_SIZE_G(size) << 20;
--	size = t4_read_reg(adap, MA_EXT_MEMORY0_BAR_A);
--	mc0_size = EXT_MEM0_SIZE_G(size) << 20;
--
--	if (t4_read_reg(adap, MA_TARGET_MEM_ENABLE_A) & HMA_MUX_F) {
--		size = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
--		hma_size = EXT_MEM1_SIZE_G(size) << 20;
--	}
--	edc0_end = edc0_size;
--	edc1_end = edc0_end + edc1_size;
--	mc0_end = edc1_end + mc0_size;
--
--	if (offset < edc0_end) {
--		memtype = MEM_EDC0;
--		memaddr = offset;
--	} else if (offset < edc1_end) {
--		memtype = MEM_EDC1;
--		memaddr = offset - edc0_end;
--	} else {
--		if (hma_size && (offset < (edc1_end + hma_size))) {
--			memtype = MEM_HMA;
--			memaddr = offset - edc1_end;
--		} else if (offset < mc0_end) {
--			memtype = MEM_MC0;
--			memaddr = offset - edc1_end;
--		} else if (is_t5(adap->params.chip)) {
--			size = t4_read_reg(adap, MA_EXT_MEMORY1_BAR_A);
--			mc1_size = EXT_MEM1_SIZE_G(size) << 20;
--			mc1_end = mc0_end + mc1_size;
--			if (offset < mc1_end) {
--				memtype = MEM_MC1;
--				memaddr = offset - mc0_end;
--			} else {
--				/* offset beyond the end of any memory */
--				goto err;
--			}
--		} else {
--			/* T4/T6 only has a single memory channel */
--			goto err;
--		}
--	}
-+	if (offset >= (adap->vres.stag.start + adap->vres.stag.size))
-+		goto err;
- 
- 	spin_lock(&adap->win0_lock);
--	ret = t4_memory_rw(adap, 0, memtype, memaddr, 32, tpte, T4_MEMORY_READ);
-+	ret = t4_memory_rw(adap, MEMWIN_NIC, MEM_EDC0, offset, 32, tpte, T4_MEMORY_READ);
- 	spin_unlock(&adap->win0_lock);
- 	return ret;
- 
-@@ -3037,8 +2992,7 @@ static void cxgb_get_stats(struct net_device *dev,
- 		spin_unlock(&adapter->stats_lock);
- 		return;
- 	}
--	t4_get_port_stats_offset(adapter, p->tx_chan, &stats,
--				 &p->stats_base);
-+	t4_get_port_stats_offset(adapter, p->lport, &stats, &p->stats_base);
- 	spin_unlock(&adapter->stats_lock);
- 
- 	ns->tx_bytes   = stats.tx_octets;
-@@ -3376,7 +3330,7 @@ static int cxgb4_mgmt_set_vf_rate(struct net_device *dev, int vf,
- 			      SCHED_CLASS_MODE_CLASS,
- 			      SCHED_CLASS_RATEUNIT_BITS,
- 			      SCHED_CLASS_RATEMODE_ABS,
--			      pi->tx_chan, class_id, 0,
-+			      pi->lport, class_id, 0,
- 			      max_tx_rate * 1000, 0, pktsize, 0);
- 	if (ret) {
- 		dev_err(adap->pdev_dev, "Err %d for Traffic Class config\n",
-@@ -3574,7 +3528,7 @@ static int cxgb_set_tx_maxrate(struct net_device *dev, int index, u32 rate)
- 	p.u.params.mode     = SCHED_CLASS_MODE_CLASS;
- 	p.u.params.rateunit = SCHED_CLASS_RATEUNIT_BITS;
- 	p.u.params.ratemode = SCHED_CLASS_RATEMODE_ABS;
--	p.u.params.channel  = pi->tx_chan;
-+	p.u.params.channel  = pi->lport;
- 	p.u.params.class    = SCHED_CLS_NONE;
- 	p.u.params.minrate  = 0;
- 	p.u.params.maxrate  = req_rate;
-@@ -3760,16 +3714,19 @@ static int cxgb_udp_tunnel_unset_port(struct net_device *netdev,
- 	struct port_info *pi = netdev_priv(netdev);
- 	struct adapter *adapter = pi->adapter;
- 	u8 match_all_mac[] = { 0, 0, 0, 0, 0, 0 };
-+	u32 chip_ver, reg;
- 	int ret = 0, i;
- 
-+	chip_ver = CHELSIO_CHIP_VERSION(adapter->params.chip);
-+
- 	switch (ti->type) {
- 	case UDP_TUNNEL_TYPE_VXLAN:
- 		adapter->vxlan_port = 0;
--		t4_write_reg(adapter, MPS_RX_VXLAN_TYPE_A, 0);
-+		reg = chip_ver >= CHELSIO_T7 ? T7_MPS_RX_VXLAN_TYPE_A : MPS_RX_VXLAN_TYPE_A;
- 		break;
- 	case UDP_TUNNEL_TYPE_GENEVE:
- 		adapter->geneve_port = 0;
--		t4_write_reg(adapter, MPS_RX_GENEVE_TYPE_A, 0);
-+		reg = chip_ver >= CHELSIO_T7 ? T7_MPS_RX_GENEVE_TYPE_A : MPS_RX_GENEVE_TYPE_A;
- 		break;
- 	default:
+@@ -396,7 +399,7 @@ static int restart_autoneg(struct net_device *dev)
+ 		return -EAGAIN;
+ 	if (p->link_cfg.autoneg != AUTONEG_ENABLE)
  		return -EINVAL;
-@@ -3782,17 +3739,16 @@ static int cxgb_udp_tunnel_unset_port(struct net_device *netdev,
- 		return 0;
- 	for_each_port(adapter, i) {
- 		pi = adap2pinfo(adapter, i);
--		ret = t4_free_raw_mac_filt(adapter, pi->viid,
--					   match_all_mac, match_all_mac,
--					   adapter->rawf_start + pi->port_id,
--					   1, pi->port_id, false);
--		if (ret < 0) {
--			netdev_info(netdev, "Failed to free mac filter entry, for port %d\n",
--				    i);
--			return ret;
--		}
-+		ret = t4_free_raw_mac_filt(adapter, pi->viid, match_all_mac, match_all_mac,
-+					   adapter->rawf_start + pi->port_id, 1, pi->port_id,
-+					   false);
-+		if (ret < 0)
-+			netdev_info(netdev,
-+				    "RAW MAC Filter free failed for port %d, UDP port %u, ret: %d\n",
-+				    i, be16_to_cpu(ti->port), ret);
- 	}
- 
-+	t4_write_reg(adapter, reg, 0);
+-	t4_restart_aneg(p->adapter, p->adapter->pf, p->tx_chan);
++	t4_restart_aneg(p->adapter, p->adapter->pf, p->lport);
  	return 0;
  }
  
-@@ -3803,18 +3759,24 @@ static int cxgb_udp_tunnel_set_port(struct net_device *netdev,
- 	struct port_info *pi = netdev_priv(netdev);
- 	struct adapter *adapter = pi->adapter;
- 	u8 match_all_mac[] = { 0, 0, 0, 0, 0, 0 };
-+	u32 chip_ver, reg, val;
-+	__be16 *port_save;
- 	int i, ret;
- 
-+	chip_ver = CHELSIO_CHIP_VERSION(adapter->params.chip);
-+
- 	switch (ti->type) {
- 	case UDP_TUNNEL_TYPE_VXLAN:
--		adapter->vxlan_port = ti->port;
--		t4_write_reg(adapter, MPS_RX_VXLAN_TYPE_A,
--			     VXLAN_V(be16_to_cpu(ti->port)) | VXLAN_EN_F);
-+		port_save = &adapter->vxlan_port;
-+		reg = chip_ver >= CHELSIO_T7 ? T7_MPS_RX_VXLAN_TYPE_A :
-+					       MPS_RX_VXLAN_TYPE_A;
-+		val = VXLAN_V(be16_to_cpu(ti->port)) | VXLAN_EN_F;
- 		break;
- 	case UDP_TUNNEL_TYPE_GENEVE:
--		adapter->geneve_port = ti->port;
--		t4_write_reg(adapter, MPS_RX_GENEVE_TYPE_A,
--			     GENEVE_V(be16_to_cpu(ti->port)) | GENEVE_EN_F);
-+		port_save = &adapter->geneve_port;
-+		reg = chip_ver >= CHELSIO_T7 ?
-+			T7_MPS_RX_GENEVE_TYPE_A : MPS_RX_GENEVE_TYPE_A;
-+		val = GENEVE_V(be16_to_cpu(ti->port)) | GENEVE_EN_F;
- 		break;
- 	default:
- 		return -EINVAL;
-@@ -3835,13 +3797,27 @@ static int cxgb_udp_tunnel_set_port(struct net_device *netdev,
- 					    adapter->rawf_start + pi->port_id,
- 					    1, pi->port_id, false);
- 		if (ret < 0) {
--			netdev_info(netdev, "Failed to allocate a mac filter entry, not adding port %d\n",
--				    be16_to_cpu(ti->port));
--			return ret;
-+			netdev_info(netdev,
-+				    "RAW MAC Filter alloc failed for port %d, UDP port %u, ret: %d\n",
-+				    i, be16_to_cpu(ti->port), ret);
-+			goto out_free;
- 		}
+@@ -440,11 +443,23 @@ static int from_fw_port_mod_type(enum fw_port_type port_type,
+ 		   port_type == FW_PORT_TYPE_CR4_QSFP ||
+ 		   port_type == FW_PORT_TYPE_CR_QSFP ||
+ 		   port_type == FW_PORT_TYPE_CR2_QSFP ||
+-		   port_type == FW_PORT_TYPE_SFP28) {
++		   port_type == FW_PORT_TYPE_SFP28 ||
++		   port_type == FW_PORT_TYPE_SFP56 ||
++		   port_type == FW_PORT_TYPE_QSFP56 ||
++		   port_type == FW_PORT_TYPE_QSFP56_4_50G ||
++		   port_type == FW_PORT_TYPE_QSFP56_2_50G ||
++		   port_type == FW_PORT_TYPE_QSFP56_2_100G ||
++		   port_type == FW_PORT_TYPE_QSFPDD ||
++		   port_type == FW_PORT_TYPE_QSFPDD_2_200G ||
++		   port_type == FW_PORT_TYPE_QSFPDD_4_100G ||
++		   port_type == FW_PORT_TYPE_OSFP ||
++		   port_type == FW_PORT_TYPE_OSFP_2_200G) {
+ 		if (mod_type == FW_PORT_MOD_TYPE_LR ||
+ 		    mod_type == FW_PORT_MOD_TYPE_SR ||
+ 		    mod_type == FW_PORT_MOD_TYPE_ER ||
+-		    mod_type == FW_PORT_MOD_TYPE_LRM)
++		    mod_type == FW_PORT_MOD_TYPE_DR ||
++		    mod_type == FW_PORT_MOD_TYPE_LRM ||
++		    mod_type == FW_PORT_MOD_TYPE_LR_SIMPLEX)
+ 			return PORT_FIBRE;
+ 		else if (mod_type == FW_PORT_MOD_TYPE_TWINAX_PASSIVE ||
+ 			 mod_type == FW_PORT_MOD_TYPE_TWINAX_ACTIVE)
+@@ -453,7 +468,12 @@ static int from_fw_port_mod_type(enum fw_port_type port_type,
+ 			return PORT_OTHER;
+ 	} else if (port_type == FW_PORT_TYPE_KR4_100G ||
+ 		   port_type == FW_PORT_TYPE_KR_SFP28 ||
+-		   port_type == FW_PORT_TYPE_KR_XLAUI) {
++		   port_type == FW_PORT_TYPE_KR_XLAUI ||
++		   port_type == FW_PORT_TYPE_KR_50G ||
++		   port_type == FW_PORT_TYPE_KR2_100G ||
++		   port_type == FW_PORT_TYPE_KR4_200G ||
++		   port_type == FW_PORT_TYPE_KR8_400G ||
++		   port_type == FW_PORT_TYPE_KR2_50G) {
+ 		return PORT_NONE;
  	}
  
-+	*port_save = ti->port;
-+	t4_write_reg(adapter, reg, val);
+@@ -490,9 +510,103 @@ static unsigned int speed_to_fw_caps(int speed)
  	return 0;
+ }
+ 
++enum link_medium {
++	LINK_MEDIUM_NONE,
++	LINK_MEDIUM_TP,		/* plain copper baseT               */
++	LINK_MEDIUM_KR,		/* electrical backplane             */
++	LINK_MEDIUM_CR,		/* copper direct-attach (TwinAx)    */
++	LINK_MEDIUM_SR,
++	LINK_MEDIUM_LR,		/* also covers ER FR                */
++	LINK_MEDIUM_DR,
++	LINK_MEDIUM_LRM,
++};
 +
-+out_free:
-+	while (i-- > 0) {
-+		pi = adap2pinfo(adapter, i);
-+		t4_free_raw_mac_filt(adapter, pi->viid, match_all_mac,
-+				     match_all_mac,
-+				     adapter->rawf_start + pi->port_id,
-+				     1, pi->port_id, false);
++static bool fw_port_is_backplane(enum fw_port_type port_type)
++{
++	switch (port_type) {
++	case FW_PORT_TYPE_KX:
++	case FW_PORT_TYPE_KX4:
++	case FW_PORT_TYPE_BP_AP:
++	case FW_PORT_TYPE_BP4_AP:
++	case FW_PORT_TYPE_BP40_BA:
++	case FW_PORT_TYPE_KR:
++	case FW_PORT_TYPE_KR_50G:
++	case FW_PORT_TYPE_KR_SFP28:
++	case FW_PORT_TYPE_KR_XLAUI:
++	case FW_PORT_TYPE_KR2_100G:
++	case FW_PORT_TYPE_KR4_100G:
++	case FW_PORT_TYPE_KR4_200G:
++	case FW_PORT_TYPE_KR8_400G:
++	case FW_PORT_TYPE_KR2_50G:
++		return true;
++	default:
++		return false;
++	}
++}
++
++static bool fw_port_is_electrical_tp(enum fw_port_type port_type)
++{
++	switch (port_type) {
++	case FW_PORT_TYPE_BT_SGMII:
++	case FW_PORT_TYPE_BT_XFI:
++	case FW_PORT_TYPE_BT_XAUI:
++		return true;
++	default:
++		return false;
++	}
++}
++
++static bool fw_port_is_fixed_baset(enum fw_port_type port_type)
++{
++	switch (port_type) {
++	case FW_PORT_TYPE_FIBER_XFI:
++	case FW_PORT_TYPE_FIBER_XAUI:
++		return true;
++	default:
++		return fw_port_is_electrical_tp(port_type);
++	}
++}
++
++static int fw_port_class_bit(enum fw_port_type port_type)
++{
++	if (fw_port_is_backplane(port_type))
++		return ETHTOOL_LINK_MODE_Backplane_BIT;
++	if (fw_port_is_electrical_tp(port_type))
++		return ETHTOOL_LINK_MODE_TP_BIT;
++	return ETHTOOL_LINK_MODE_FIBRE_BIT;
++}
++
++static enum link_medium fw_port_medium(enum fw_port_type port_type,
++				       enum fw_port_module_type mod_type)
++{
++	if (fw_port_is_backplane(port_type))
++		return LINK_MEDIUM_KR;
++	if (fw_port_is_fixed_baset(port_type))
++		return LINK_MEDIUM_TP;
++
++	switch (mod_type) {
++	case FW_PORT_MOD_TYPE_TWINAX_PASSIVE:
++	case FW_PORT_MOD_TYPE_TWINAX_ACTIVE:
++		return LINK_MEDIUM_CR;
++	case FW_PORT_MOD_TYPE_SR:
++		return LINK_MEDIUM_SR;
++	case FW_PORT_MOD_TYPE_LR:
++	case FW_PORT_MOD_TYPE_ER:
++	case FW_PORT_MOD_TYPE_LR_SIMPLEX:
++		return LINK_MEDIUM_LR;
++	case FW_PORT_MOD_TYPE_DR:
++		return LINK_MEDIUM_DR;
++	case FW_PORT_MOD_TYPE_LRM:
++		return LINK_MEDIUM_LRM;
++	default:
++		return LINK_MEDIUM_NONE;	/* no module / unreadable */
++	}
++}
++
+ /**
+  *	fw_caps_to_lmm - translate Firmware to ethtool Link Mode Mask
+  *	@port_type: Firmware Port Type
++ *	@mod_type: Firmware Module Type
+  *	@fw_caps: Firmware Port Capabilities
+  *	@link_mode_mask: ethtool Link Mode Mask
+  *
+@@ -500,114 +614,98 @@ static unsigned int speed_to_fw_caps(int speed)
+  *	Link Mode Mask.
+  */
+ static void fw_caps_to_lmm(enum fw_port_type port_type,
++			   enum fw_port_module_type mod_type,
+ 			   fw_port_cap32_t fw_caps,
+ 			   unsigned long *link_mode_mask)
+ {
+-	#define SET_LMM(__lmm_name) \
+-		do { \
+-			__set_bit(ETHTOOL_LINK_MODE_ ## __lmm_name ## _BIT, \
+-				  link_mode_mask); \
+-		} while (0)
++	enum link_medium medium = fw_port_medium(port_type, mod_type);
+ 
+ 	#define FW_CAPS_TO_LMM(__fw_name, __lmm_name) \
+ 		do { \
+ 			if (fw_caps & FW_PORT_CAP32_ ## __fw_name) \
+-				SET_LMM(__lmm_name); \
++				__set_bit(ETHTOOL_LINK_MODE_ ## __lmm_name ## _BIT, \
++					  link_mode_mask); \
+ 		} while (0)
+ 
+-	switch (port_type) {
+-	case FW_PORT_TYPE_BT_SGMII:
+-	case FW_PORT_TYPE_BT_XFI:
+-	case FW_PORT_TYPE_BT_XAUI:
+-		SET_LMM(TP);
+-		FW_CAPS_TO_LMM(SPEED_100M, 100baseT_Full);
+-		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseT_Full);
+-		break;
+-
+-	case FW_PORT_TYPE_KX4:
+-	case FW_PORT_TYPE_KX:
+-		SET_LMM(Backplane);
+-		FW_CAPS_TO_LMM(SPEED_1G, 1000baseKX_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKX4_Full);
+-		break;
++	if (medium != LINK_MEDIUM_NONE)
++		__set_bit(fw_port_class_bit(port_type), link_mode_mask);
+ 
+-	case FW_PORT_TYPE_KR:
+-		SET_LMM(Backplane);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
+-		break;
+-
+-	case FW_PORT_TYPE_BP_AP:
+-		SET_LMM(Backplane);
+-		FW_CAPS_TO_LMM(SPEED_1G, 1000baseKX_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseR_FEC);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
+-		break;
+-
+-	case FW_PORT_TYPE_BP4_AP:
+-		SET_LMM(Backplane);
+-		FW_CAPS_TO_LMM(SPEED_1G, 1000baseKX_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseR_FEC);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKX4_Full);
+-		break;
+-
+-	case FW_PORT_TYPE_FIBER_XFI:
+-	case FW_PORT_TYPE_FIBER_XAUI:
+-	case FW_PORT_TYPE_SFP:
+-	case FW_PORT_TYPE_QSFP_10G:
+-	case FW_PORT_TYPE_QSA:
+-		SET_LMM(FIBRE);
+-		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseT_Full);
++	switch (medium) {
++	case LINK_MEDIUM_TP:
++		FW_CAPS_TO_LMM(SPEED_100M, 100baseT_Full);
++		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
++		FW_CAPS_TO_LMM(SPEED_10G,  10000baseT_Full);
+ 		break;
+ 
+-	case FW_PORT_TYPE_BP40_BA:
+-	case FW_PORT_TYPE_QSFP:
+-		SET_LMM(FIBRE);
+-		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseT_Full);
+-		FW_CAPS_TO_LMM(SPEED_40G, 40000baseSR4_Full);
++	case LINK_MEDIUM_KR:
++		FW_CAPS_TO_LMM(SPEED_1G,   1000baseKX_Full);
++		FW_CAPS_TO_LMM(SPEED_10G,  10000baseKX4_Full);
++		FW_CAPS_TO_LMM(SPEED_10G,  10000baseR_FEC);
++		FW_CAPS_TO_LMM(SPEED_10G,  10000baseKR_Full);
++		FW_CAPS_TO_LMM(SPEED_25G,  25000baseKR_Full);
++		FW_CAPS_TO_LMM(SPEED_40G,  40000baseKR4_Full);
++		FW_CAPS_TO_LMM(SPEED_50G,  50000baseKR_Full);
++		FW_CAPS_TO_LMM(SPEED_50G,  50000baseKR2_Full);
++		FW_CAPS_TO_LMM(SPEED_100G, 100000baseKR2_Full);
++		FW_CAPS_TO_LMM(SPEED_100G, 100000baseKR4_Full);
++		FW_CAPS_TO_LMM(SPEED_200G, 200000baseKR4_Full);
++		FW_CAPS_TO_LMM(SPEED_400G, 400000baseKR8_Full);
+ 		break;
+ 
+-	case FW_PORT_TYPE_CR_QSFP:
+-	case FW_PORT_TYPE_SFP28:
+-		SET_LMM(FIBRE);
+-		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseT_Full);
+-		FW_CAPS_TO_LMM(SPEED_25G, 25000baseCR_Full);
++	case LINK_MEDIUM_CR:
++		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
++		FW_CAPS_TO_LMM(SPEED_10G,  10000baseCR_Full);
++		FW_CAPS_TO_LMM(SPEED_25G,  25000baseCR_Full);
++		FW_CAPS_TO_LMM(SPEED_40G,  40000baseCR4_Full);
++		FW_CAPS_TO_LMM(SPEED_50G,  50000baseCR_Full);
++		FW_CAPS_TO_LMM(SPEED_50G,  50000baseCR2_Full);
++		FW_CAPS_TO_LMM(SPEED_100G, 100000baseCR2_Full);
++		FW_CAPS_TO_LMM(SPEED_100G, 100000baseCR4_Full);
++		FW_CAPS_TO_LMM(SPEED_200G, 200000baseCR4_Full);
++		FW_CAPS_TO_LMM(SPEED_400G, 400000baseCR8_Full);
+ 		break;
+ 
+-	case FW_PORT_TYPE_KR_SFP28:
+-		SET_LMM(Backplane);
+-		FW_CAPS_TO_LMM(SPEED_1G, 1000baseT_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
+-		FW_CAPS_TO_LMM(SPEED_25G, 25000baseKR_Full);
++	case LINK_MEDIUM_SR:
++		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
++		FW_CAPS_TO_LMM(SPEED_10G,  10000baseSR_Full);
++		FW_CAPS_TO_LMM(SPEED_25G,  25000baseSR_Full);
++		FW_CAPS_TO_LMM(SPEED_40G,  40000baseSR4_Full);
++		FW_CAPS_TO_LMM(SPEED_50G,  50000baseSR_Full);
++		FW_CAPS_TO_LMM(SPEED_50G,  50000baseSR2_Full);
++		FW_CAPS_TO_LMM(SPEED_100G, 100000baseSR2_Full);
++		FW_CAPS_TO_LMM(SPEED_100G, 100000baseSR4_Full);
++		FW_CAPS_TO_LMM(SPEED_200G, 200000baseSR4_Full);
++		FW_CAPS_TO_LMM(SPEED_400G, 400000baseSR8_Full);
+ 		break;
+ 
+-	case FW_PORT_TYPE_KR_XLAUI:
+-		SET_LMM(Backplane);
+-		FW_CAPS_TO_LMM(SPEED_1G, 1000baseKX_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
+-		FW_CAPS_TO_LMM(SPEED_40G, 40000baseKR4_Full);
++	case LINK_MEDIUM_LR:
++		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
++		FW_CAPS_TO_LMM(SPEED_10G,  10000baseLR_Full);
++		/* ethtool has no 25G LR/ER link mode; report 25000baseSR so
++		 * the speed stays visible and can be advertised.
++		 */
++		FW_CAPS_TO_LMM(SPEED_25G,  25000baseSR_Full);
++		FW_CAPS_TO_LMM(SPEED_40G,  40000baseLR4_Full);
++		FW_CAPS_TO_LMM(SPEED_50G,  50000baseLR_ER_FR_Full);
++		FW_CAPS_TO_LMM(SPEED_100G, 100000baseLR2_ER2_FR2_Full);
++		FW_CAPS_TO_LMM(SPEED_100G, 100000baseLR4_ER4_Full);
++		FW_CAPS_TO_LMM(SPEED_200G, 200000baseLR4_ER4_FR4_Full);
++		FW_CAPS_TO_LMM(SPEED_400G, 400000baseLR8_ER8_FR8_Full);
+ 		break;
+ 
+-	case FW_PORT_TYPE_CR2_QSFP:
+-		SET_LMM(FIBRE);
+-		FW_CAPS_TO_LMM(SPEED_50G, 50000baseSR2_Full);
++	case LINK_MEDIUM_DR:
++		FW_CAPS_TO_LMM(SPEED_50G,  50000baseDR_Full);
++		FW_CAPS_TO_LMM(SPEED_100G, 100000baseDR2_Full);
++		FW_CAPS_TO_LMM(SPEED_200G, 200000baseDR4_Full);
++		FW_CAPS_TO_LMM(SPEED_400G, 400000baseDR8_Full);
+ 		break;
+ 
+-	case FW_PORT_TYPE_KR4_100G:
+-	case FW_PORT_TYPE_CR4_QSFP:
+-		SET_LMM(FIBRE);
+-		FW_CAPS_TO_LMM(SPEED_1G,  1000baseT_Full);
+-		FW_CAPS_TO_LMM(SPEED_10G, 10000baseKR_Full);
+-		FW_CAPS_TO_LMM(SPEED_40G, 40000baseSR4_Full);
+-		FW_CAPS_TO_LMM(SPEED_25G, 25000baseCR_Full);
+-		FW_CAPS_TO_LMM(SPEED_50G, 50000baseCR2_Full);
+-		FW_CAPS_TO_LMM(SPEED_100G, 100000baseCR4_Full);
++	case LINK_MEDIUM_LRM:
++		FW_CAPS_TO_LMM(SPEED_1G,   1000baseT_Full);
++		FW_CAPS_TO_LMM(SPEED_10G,  10000baseLRM_Full);
+ 		break;
+ 
++	case LINK_MEDIUM_NONE:
+ 	default:
+ 		break;
+ 	}
+@@ -616,7 +714,7 @@ static void fw_caps_to_lmm(enum fw_port_type port_type,
+ 		FW_CAPS_TO_LMM(FEC_RS, FEC_RS);
+ 		FW_CAPS_TO_LMM(FEC_BASER_RS, FEC_BASER);
+ 	} else {
+-		SET_LMM(FEC_NONE);
++		__set_bit(ETHTOOL_LINK_MODE_FEC_NONE_BIT, link_mode_mask);
+ 	}
+ 
+ 	FW_CAPS_TO_LMM(ANEG, Autoneg);
+@@ -624,7 +722,6 @@ static void fw_caps_to_lmm(enum fw_port_type port_type,
+ 	FW_CAPS_TO_LMM(802_3_ASM_DIR, Asym_Pause);
+ 
+ 	#undef FW_CAPS_TO_LMM
+-	#undef SET_LMM
+ }
+ 
+ /**
+@@ -648,11 +745,49 @@ static unsigned int lmm_to_fw_caps(const unsigned long *link_mode_mask)
+ 
+ 	LMM_TO_FW_CAPS(100baseT_Full, SPEED_100M);
+ 	LMM_TO_FW_CAPS(1000baseT_Full, SPEED_1G);
++	LMM_TO_FW_CAPS(1000baseKX_Full, SPEED_1G);
+ 	LMM_TO_FW_CAPS(10000baseT_Full, SPEED_10G);
+-	LMM_TO_FW_CAPS(40000baseSR4_Full, SPEED_40G);
++	LMM_TO_FW_CAPS(10000baseKX4_Full, SPEED_10G);
++	LMM_TO_FW_CAPS(10000baseR_FEC, SPEED_10G);
++	LMM_TO_FW_CAPS(10000baseKR_Full, SPEED_10G);
++	LMM_TO_FW_CAPS(10000baseCR_Full, SPEED_10G);
++	LMM_TO_FW_CAPS(10000baseSR_Full, SPEED_10G);
++	LMM_TO_FW_CAPS(10000baseLR_Full, SPEED_10G);
++	LMM_TO_FW_CAPS(10000baseLRM_Full, SPEED_10G);
++	LMM_TO_FW_CAPS(25000baseKR_Full, SPEED_25G);
+ 	LMM_TO_FW_CAPS(25000baseCR_Full, SPEED_25G);
++	LMM_TO_FW_CAPS(25000baseSR_Full, SPEED_25G);
++	LMM_TO_FW_CAPS(40000baseKR4_Full, SPEED_40G);
++	LMM_TO_FW_CAPS(40000baseCR4_Full, SPEED_40G);
++	LMM_TO_FW_CAPS(40000baseSR4_Full, SPEED_40G);
++	LMM_TO_FW_CAPS(40000baseLR4_Full, SPEED_40G);
++	LMM_TO_FW_CAPS(50000baseKR_Full, SPEED_50G);
++	LMM_TO_FW_CAPS(50000baseKR2_Full, SPEED_50G);
++	LMM_TO_FW_CAPS(50000baseCR_Full, SPEED_50G);
+ 	LMM_TO_FW_CAPS(50000baseCR2_Full, SPEED_50G);
++	LMM_TO_FW_CAPS(50000baseSR_Full, SPEED_50G);
++	LMM_TO_FW_CAPS(50000baseSR2_Full, SPEED_50G);
++	LMM_TO_FW_CAPS(50000baseLR_ER_FR_Full, SPEED_50G);
++	LMM_TO_FW_CAPS(50000baseDR_Full, SPEED_50G);
++	LMM_TO_FW_CAPS(100000baseKR2_Full, SPEED_100G);
++	LMM_TO_FW_CAPS(100000baseKR4_Full, SPEED_100G);
++	LMM_TO_FW_CAPS(100000baseCR2_Full, SPEED_100G);
+ 	LMM_TO_FW_CAPS(100000baseCR4_Full, SPEED_100G);
++	LMM_TO_FW_CAPS(100000baseSR2_Full, SPEED_100G);
++	LMM_TO_FW_CAPS(100000baseSR4_Full, SPEED_100G);
++	LMM_TO_FW_CAPS(100000baseLR2_ER2_FR2_Full, SPEED_100G);
++	LMM_TO_FW_CAPS(100000baseLR4_ER4_Full, SPEED_100G);
++	LMM_TO_FW_CAPS(100000baseDR2_Full, SPEED_100G);
++	LMM_TO_FW_CAPS(200000baseKR4_Full, SPEED_200G);
++	LMM_TO_FW_CAPS(200000baseCR4_Full, SPEED_200G);
++	LMM_TO_FW_CAPS(200000baseSR4_Full, SPEED_200G);
++	LMM_TO_FW_CAPS(200000baseLR4_ER4_FR4_Full, SPEED_200G);
++	LMM_TO_FW_CAPS(200000baseDR4_Full, SPEED_200G);
++	LMM_TO_FW_CAPS(400000baseKR8_Full, SPEED_400G);
++	LMM_TO_FW_CAPS(400000baseCR8_Full, SPEED_400G);
++	LMM_TO_FW_CAPS(400000baseSR8_Full, SPEED_400G);
++	LMM_TO_FW_CAPS(400000baseLR8_ER8_FR8_Full, SPEED_400G);
++	LMM_TO_FW_CAPS(400000baseDR8_Full, SPEED_400G);
+ 
+ 	#undef LMM_TO_FW_CAPS
+ 
+@@ -688,14 +823,14 @@ static int get_link_ksettings(struct net_device *dev,
+ 		base->mdio_support = 0;
+ 	}
+ 
+-	fw_caps_to_lmm(pi->port_type, pi->link_cfg.pcaps,
++	fw_caps_to_lmm(pi->port_type, pi->mod_type, pi->link_cfg.pcaps,
+ 		       link_ksettings->link_modes.supported);
+-	fw_caps_to_lmm(pi->port_type,
++	fw_caps_to_lmm(pi->port_type, pi->mod_type,
+ 		       t4_link_acaps(pi->adapter,
+ 				     pi->lport,
+ 				     &pi->link_cfg),
+ 		       link_ksettings->link_modes.advertising);
+-	fw_caps_to_lmm(pi->port_type, pi->link_cfg.lpacaps,
++	fw_caps_to_lmm(pi->port_type, pi->mod_type, pi->link_cfg.lpacaps,
+ 		       link_ksettings->link_modes.lp_advertising);
+ 
+ 	base->speed = (netif_carrier_ok(dev)
+@@ -752,7 +887,7 @@ static int set_link_ksettings(struct net_device *dev,
+ 	/* If the firmware rejects the Link Configuration request, back out
+ 	 * the changes and report the error.
+ 	 */
+-	ret = t4_link_l1cfg(pi->adapter, pi->adapter->mbox, pi->tx_chan, lc);
++	ret = t4_link_l1cfg(pi->adapter, pi->adapter->mbox, pi->lport, lc);
+ 	if (ret)
+ 		*lc = old_lc;
+ 
+@@ -800,7 +935,7 @@ static inline unsigned int eth_to_cc_fec(unsigned int eth_fec)
+ {
+ 	unsigned int cc_fec = 0;
+ 
+-	if (eth_fec & ETHTOOL_FEC_OFF)
++	if (eth_fec == ETHTOOL_FEC_OFF)
+ 		return cc_fec;
+ 
+ 	if (eth_fec & ETHTOOL_FEC_AUTO)
+@@ -850,8 +985,7 @@ static int set_fecparam(struct net_device *dev, struct ethtool_fecparam *fec)
+ 	 * effort.  If it fails, revert the attempted change.
+ 	 */
+ 	lc->requested_fec = eth_to_cc_fec(fec->fec);
+-	ret = t4_link_l1cfg(pi->adapter, pi->adapter->mbox,
+-			    pi->tx_chan, lc);
++	ret = t4_link_l1cfg(pi->adapter, pi->adapter->mbox, pi->lport, lc);
+ 	if (ret)
+ 		*lc = old_lc;
+ 	return ret;
+@@ -885,8 +1019,7 @@ static int set_pauseparam(struct net_device *dev,
+ 	if (epause->tx_pause)
+ 		lc->requested_fc |= PAUSE_TX;
+ 	if (netif_running(dev))
+-		return t4_link_l1cfg(p->adapter, p->adapter->mbox, p->tx_chan,
+-				     lc);
++		return t4_link_l1cfg(p->adapter, p->adapter->mbox, p->lport, lc);
+ 	return 0;
+ }
+ 
+@@ -1576,6 +1709,11 @@ static int get_ts_info(struct net_device *dev, struct kernel_ethtool_ts_info *ts
+ 	return 0;
+ }
+ 
++static u32 get_rss_key_size(struct net_device *dev)
++{
++	return RSS_HASH_KEY_SIZE;
++}
++
+ static u32 get_rss_table_size(struct net_device *dev)
+ {
+ 	const struct port_info *pi = netdev_priv(dev);
+@@ -1590,8 +1728,21 @@ static int get_rss_table(struct net_device *dev,
+ 	unsigned int n = pi->rss_size;
+ 
+ 	rxfh->hfunc = ETH_RSS_HASH_TOP;
++
++	if (rxfh->key) {
++		u32 key[10];
++
++		t4_read_rss_key(pi->adapter, key, true);
++		/* key[] holds TP_RSS_SECRET_KEY0..9.  The ethtool key is a
++		 * byte stream that starts with the MSB of TP_RSS_SECRET_KEY9.
++		 */
++		for (int i = 0; i < 10; i++)
++			put_unaligned_be32(key[9 - i], rxfh->key + i * 4);
 +	}
 +
-+	return ret;
+ 	if (!rxfh->indir)
+ 		return 0;
++
+ 	while (n--)
+ 		rxfh->indir[n] = pi->rss[n];
+ 	return 0;
+@@ -1607,22 +1758,33 @@ static int set_rss_table(struct net_device *dev,
+ 	/* We require at least one supported parameter to be changed and no
+ 	 * change in any of the unsupported parameters
+ 	 */
+-	if (rxfh->key ||
+-	    (rxfh->hfunc != ETH_RSS_HASH_NO_CHANGE &&
+-	     rxfh->hfunc != ETH_RSS_HASH_TOP))
++	if (rxfh->hfunc != ETH_RSS_HASH_NO_CHANGE &&
++	    rxfh->hfunc != ETH_RSS_HASH_TOP)
+ 		return -EOPNOTSUPP;
+-	if (!rxfh->indir)
+-		return 0;
+ 
+-	/* Interface must be brought up atleast once */
+-	if (pi->adapter->flags & CXGB4_FULL_INIT_DONE) {
+-		for (i = 0; i < pi->rss_size; i++)
+-			pi->rss[i] = rxfh->indir[i];
++	/* The indirection table can only be programmed once the interface
++	 * has been brought up at least once.  Check this before touching
++	 * the key so that a rejected request leaves the hardware unchanged.
++	 */
++	if (rxfh->indir && !(pi->adapter->flags & CXGB4_FULL_INIT_DONE))
++		return -EPERM;
++
++	if (rxfh->key) {
++		u32 key[10];
+ 
+-		return cxgb4_write_rss(pi, pi->rss);
++		/* Same byte order as get_rss_table() */
++		for (i = 0; i < 10; i++)
++			key[i] = get_unaligned_be32(rxfh->key + (9 - i) * 4);
++		t4_write_rss_key(pi->adapter, key, -1, true);
+ 	}
+ 
+-	return -EPERM;
++	if (!rxfh->indir)
++		return 0;
++
++	for (i = 0; i < pi->rss_size; i++)
++		pi->rss[i] = rxfh->indir[i];
++
++	return cxgb4_write_rss(pi, pi->rss);
  }
  
- static const struct udp_tunnel_nic_info cxgb_udp_tunnels = {
-@@ -4471,14 +4447,15 @@ static int adap_init0_phy(struct adapter *adap)
-  */
- static int adap_init0_config(struct adapter *adapter, int reset)
- {
-+	unsigned int chip_ver = CHELSIO_CHIP_VERSION(adapter->params.chip);
- 	char *fw_config_file, fw_config_file_path[256];
- 	u32 finiver, finicsum, cfcsum, param, val;
- 	struct fw_caps_config_cmd caps_cmd;
- 	unsigned long mtype = 0, maddr = 0;
- 	const struct firmware *cf;
- 	char *config_name = NULL;
--	int config_issued = 0;
--	int ret;
-+	int ret, config_issued = 0;
-+	int devid = 0;
+ static struct filter_entry *cxgb4_get_filter_entry(struct adapter *adap,
+@@ -2007,11 +2169,18 @@ static bool cxgb4_fw_mod_type_info_available(unsigned int fw_mod_type)
+ 		fw_mod_type != FW_PORT_MOD_TYPE_ERROR);
+ }
  
- 	/*
- 	 * Reset device if necessary.
-@@ -4495,7 +4472,8 @@ static int adap_init0_config(struct adapter *adapter, int reset)
- 	 * to be performed after any global adapter RESET above since some
- 	 * PHYs only have local RAM copies of the PHY firmware.
- 	 */
--	if (is_10gbt_device(adapter->pdev->device)) {
-+	devid = adapter->pdev->device;
-+	if (is_10gbt_device(devid)) {
- 		ret = adap_init0_phy(adapter);
- 		if (ret < 0)
- 			goto bye;
-@@ -4505,7 +4483,7 @@ static int adap_init0_config(struct adapter *adapter, int reset)
- 	 * then use that.  Otherwise, use the configuration file stored
- 	 * in the adapter flash ...
- 	 */
--	switch (CHELSIO_CHIP_VERSION(adapter->params.chip)) {
-+	switch (chip_ver) {
- 	case CHELSIO_T4:
- 		fw_config_file = FW4_CFNAME;
- 		break;
-@@ -4515,9 +4493,12 @@ static int adap_init0_config(struct adapter *adapter, int reset)
- 	case CHELSIO_T6:
- 		fw_config_file = FW6_CFNAME;
- 		break;
-+	case CHELSIO_T7:
-+		fw_config_file = FW7_CFNAME;
-+		break;
- 	default:
- 		dev_err(adapter->pdev_dev, "Device %d is not supported\n",
--		       adapter->pdev->device);
-+		       devid);
- 		ret = -EINVAL;
- 		goto bye;
- 	}
-@@ -4543,9 +4524,10 @@ static int adap_init0_config(struct adapter *adapter, int reset)
- 			"/lib/firmware/%s", fw_config_file);
- 		config_name = fw_config_file_path;
- 
--		if (cf->size >= FLASH_CFG_MAX_SIZE)
-+		ret = t4_flash_location_size(adapter, FLASH_LOC_CFG);
-+		if (ret < 0 || cf->size >= ret) {
- 			ret = -ENOMEM;
--		else {
-+		} else {
- 			params[0] = (FW_PARAMS_MNEM_V(FW_PARAMS_MNEM_DEV) |
- 			     FW_PARAMS_PARAM_X_V(FW_PARAMS_PARAM_DEV_CF));
- 			ret = t4_query_params(adapter, adapter->mbox,
-@@ -4689,7 +4671,7 @@ static int adap_init0_config(struct adapter *adapter, int reset)
- 		dev_err(adapter->pdev_dev,
- 			"HMA configuration failed with error %d\n", ret);
- 
--	if (is_t6(adapter->params.chip)) {
-+	if (chip_ver >= CHELSIO_T6) {
- 		adap_config_hpfilter(adapter);
- 		ret = setup_ppod_edram(adapter);
- 		if (!ret)
-@@ -4767,7 +4749,23 @@ static struct fw_info fw_info_array[] = {
- 			.intfver_iscsi = FW_INTFVER(T6, ISCSI),
- 			.intfver_fcoepdu = FW_INTFVER(T6, FCOEPDU),
- 			.intfver_fcoe = FW_INTFVER(T6, FCOE),
--		},
-+			},
-+	}, {
-+		.chip = CHELSIO_T7,
-+		.fs_name = FW7_CFNAME,
-+		.fw_mod_name = FW7_FNAME,
-+		.fw_hdr = {
-+			.chip = FW_HDR_CHIP_T7,
-+			.fw_ver = __cpu_to_be32(FW_VERSION(T7)),
-+			.intfver_nic = FW_INTFVER(T7, NIC),
-+			.intfver_vnic = FW_INTFVER(T7, VNIC),
-+			.intfver_ofld = FW_INTFVER(T7, OFLD),
-+			.intfver_ri = FW_INTFVER(T7, RI),
-+			.intfver_iscsipdu = FW_INTFVER(T7, ISCSIPDU),
-+			.intfver_iscsi = FW_INTFVER(T7, ISCSI),
-+			.intfver_fcoepdu = FW_INTFVER(T7, FCOEPDU),
-+			.intfver_fcoe = FW_INTFVER(T7, FCOE),
-+			},
- 	}
- 
- };
-@@ -4788,12 +4786,11 @@ static struct fw_info *find_fw_info(int chip)
-  */
- static int adap_init0(struct adapter *adap, int vpd_skip)
- {
-+	unsigned int chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
- 	struct fw_caps_config_cmd caps_cmd;
--	u32 params[7], val[7];
-+	u32 port_vec, v, params[7], val[7];
- 	enum dev_state state;
--	u32 v, port_vec;
--	int reset = 1;
--	int ret;
-+	int ret, reset = 1;
- 
- 	/* Grab Firmware Device Log parameters as early as possible so we have
- 	 * access to it for debugging, etc.
-@@ -4823,20 +4820,20 @@ static int adap_init0(struct adapter *adap, int vpd_skip)
- 	if (ret)
- 		state = DEV_STATE_UNINIT;
- 	if ((adap->flags & CXGB4_MASTER_PF) && state != DEV_STATE_INIT) {
--		struct fw_info *fw_info;
--		struct fw_hdr *card_fw;
- 		const struct firmware *fw;
- 		const u8 *fw_data = NULL;
- 		unsigned int fw_size = 0;
-+		struct fw_info *fw_info;
-+		struct fw_hdr *card_fw;
- 
- 		/* This is the firmware whose headers the driver was compiled
- 		 * against
- 		 */
--		fw_info = find_fw_info(CHELSIO_CHIP_VERSION(adap->params.chip));
-+		fw_info = find_fw_info(chip_ver);
- 		if (fw_info == NULL) {
- 			dev_err(adap->pdev_dev,
- 				"unable to get firmware info for chip %d.\n",
--				CHELSIO_CHIP_VERSION(adap->params.chip));
-+				chip_ver);
- 			return -EINVAL;
- 		}
- 
-@@ -5339,7 +5336,7 @@ static int adap_init0(struct adapter *adap, int vpd_skip)
- 			goto bye;
- 		adap->vres.iscsi.start = val[0];
- 		adap->vres.iscsi.size = val[1] - val[0] + 1;
--		if (is_t6(adap->params.chip)) {
-+		if (chip_ver >= CHELSIO_T6) {
- 			params[0] = FW_PARAM_PFVF(PPOD_EDRAM_START);
- 			params[1] = FW_PARAM_PFVF(PPOD_EDRAM_END);
- 			ret = t4_query_params(adap, adap->mbox, adap->pf, 0, 2,
-@@ -5524,7 +5521,7 @@ pci_ers_result_t cxgb4_pci_eeh_slot_reset(struct pci_dev *pdev)
- 		struct port_info *pi = adap2pinfo(adap, i);
- 		u8 vivld = 0, vin = 0;
- 
--		ret = t4_alloc_vi(adap, adap->mbox, pi->tx_chan, adap->pf, 0, 1,
-+		ret = t4_alloc_vi(adap, adap->mbox, pi->lport, adap->pf, 0, 1,
- 				  NULL, NULL, &vivld, &vin);
- 		if (ret < 0)
- 			return PCI_ERS_RESULT_DISCONNECT;
-@@ -5674,7 +5671,7 @@ static inline bool is_x_10g_port(const struct link_config *lc)
-  */
- static int cfg_queues(struct adapter *adap)
- {
--	u32 avail_qsets, avail_eth_qsets, avail_uld_qsets;
-+	u32 avail_qsets, avail_eth_qsets, avail_uld_qsets, min_uld_qsets;
- 	u32 ncpus = num_online_cpus();
- 	u32 niqflint, neq, num_ulds;
- 	struct sge *s = &adap->sge;
-@@ -5772,14 +5769,23 @@ static int cfg_queues(struct adapter *adap)
- 		 * capped by the number of available cores.
- 		 */
- 		num_ulds = adap->num_uld + adap->num_ofld_uld;
++/* SFF-8024 Identifier, byte 0 of the module EEPROM */
++#define SFF_ID_ADDR			0x0
++#define SFF_ID_LEN			1
++#define SFF_ID_QSFP_DD			0x18
++#define SFF_ID_OSFP			0x19
++#define SFF_ID_QSFP_PLUS_CMIS		0x1e
 +
-+		/* With TID based queue selection every port needs an offload
-+		 * queue set per uP core.
-+		 */
-+		min_uld_qsets = adap->params.nports;
-+		if (adap->params.tid_qid_sel_mask)
-+			min_uld_qsets *= adap->params.num_up_cores;
-+
- 		i = min_t(u32, MAX_OFLD_QSETS, ncpus);
--		avail_uld_qsets = roundup(i, adap->params.nports);
--		if (avail_qsets < num_ulds * adap->params.nports) {
-+		avail_uld_qsets = max_t(u32, roundup(i, adap->params.nports),
-+					min_uld_qsets);
-+		if (avail_qsets < num_ulds * min_uld_qsets) {
- 			adap->params.offload = 0;
- 			adap->params.crypto = 0;
- 			s->ofldqsets = 0;
- 		} else if (avail_qsets < num_ulds * avail_uld_qsets || !n10g) {
--			s->ofldqsets = adap->params.nports;
-+			s->ofldqsets = min_uld_qsets;
- 		} else {
- 			s->ofldqsets = avail_uld_qsets;
- 		}
-@@ -5930,7 +5936,7 @@ static int enable_msix(struct adapter *adap)
- 	u32 eth_need, uld_need = 0, ethofld_need = 0, mirror_need = 0;
- 	u32 ethqsets = 0, ofldqsets = 0, eoqsets = 0, mirrorqsets = 0;
- 	u8 num_uld = 0, nchan = adap->params.nports;
--	u32 i, want, need, num_vec;
-+	u32 i, want, need, num_vec, min_uld_qsets = 0;
- 	struct sge *s = &adap->sge;
- 	struct msix_entry *entries;
- 	struct port_info *pi;
-@@ -5947,9 +5953,14 @@ static int enable_msix(struct adapter *adap)
- #endif
- 	eth_need = need;
- 	if (is_uld(adap)) {
-+		/* Must match the minimum used by cfg_queues() */
-+		min_uld_qsets = nchan;
-+		if (adap->params.tid_qid_sel_mask)
-+			min_uld_qsets *= adap->params.num_up_cores;
-+
- 		num_uld = adap->num_ofld_uld + adap->num_uld;
- 		want += num_uld * s->ofldqsets;
--		uld_need = num_uld * nchan;
-+		uld_need = num_uld * min_uld_qsets;
- 		need += uld_need;
- 	}
- 
-@@ -6015,7 +6026,7 @@ static int enable_msix(struct adapter *adap)
- 		 */
- 		ethqsets = eth_need;
- 		if (is_uld(adap))
--			ofldqsets = nchan;
-+			ofldqsets = min_uld_qsets;
- 		if (is_ethofld(adap))
- 			eoqsets = ethofld_need;
- 		if (s->mirrorqsets)
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
-index be33099ced0a..a9f1815b72cd 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
-@@ -302,6 +302,7 @@ static void cxgb4_pci_shutdown_one(struct pci_dev *pdev)
- static const struct pci_device_id cxgb4_pci_tbl[] = {
- #define CH_PCI_DEVICE_ID_FUNCTION CXGB4_UNIFIED_PF
- #define CH_PCI_DEVICE_ID_FUNCTION2 0x0
-+#define CH_PCI_DEVICE_ID_T7
- 
- #define CH_PCI_ID_TABLE_ENTRY(devid) \
- 	{ PCI_VDEVICE(CHELSIO, (devid)), CXGB4_UNIFIED_PF }
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.c
-index bc290430245e..f74f23c18c91 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_matchall.c
-@@ -196,7 +196,7 @@ static int cxgb4_matchall_alloc_tc(struct net_device *dev,
- 
- 	/* Convert from bytes per second to Kbps */
- 	p.u.params.maxrate = div_u64(entry->police.rate_bytes_ps * 8, 1000);
--	p.u.params.channel = pi->tx_chan;
-+	p.u.params.channel = pi->lport;
- 	e = cxgb4_sched_class_alloc(dev, &p);
- 	if (!e) {
- 		NL_SET_ERR_MSG_MOD(extack,
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.c
-index 0f67d94e7f3b..7343fa4d4917 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.c
-@@ -332,7 +332,7 @@ static int cxgb4_mqprio_alloc_tc(struct net_device *dev,
- 	u8 i;
- 
- 	tc_port_mqprio = &adap->tc_mqprio->port_mqprio[pi->port_id];
--	p.u.params.channel = pi->tx_chan;
-+	p.u.params.channel = pi->lport;
- 	for (i = 0; i < mqprio->qopt.num_tc; i++) {
- 		/* Convert from bytes per second to Kbps */
- 		p.u.params.minrate = div_u64(mqprio->min_rate[i] * 8, 1000);
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/sge.c b/drivers/net/ethernet/chelsio/cxgb4/sge.c
-index 492cd35ce9d2..71d936810696 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/sge.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/sge.c
-@@ -1697,7 +1697,7 @@ static netdev_tx_t cxgb4_eth_xmit(struct sk_buff *skb, struct net_device *dev)
- #endif /* CONFIG_CHELSIO_T4_FCOE */
- 	}
- 
--	ctrl0 = TXPKT_OPCODE_V(CPL_TX_PKT_XT) | TXPKT_INTF_V(pi->tx_chan) |
-+	ctrl0 = TXPKT_OPCODE_V(CPL_TX_PKT_XT) | TXPKT_INTF_V(pi->lport) |
- 		TXPKT_PF_V(adap->pf);
- 	if (ptp_enabled)
- 		ctrl0 |= TXPKT_TSTAMP_F;
-@@ -2003,7 +2003,7 @@ static netdev_tx_t cxgb4_vf_eth_xmit(struct sk_buff *skb,
- 
- 	 /* Fill in the TX Packet CPL message header. */
- 	cpl->ctrl0 = cpu_to_be32(TXPKT_OPCODE_V(CPL_TX_PKT_XT) |
--				 TXPKT_INTF_V(pi->port_id) |
-+				 TXPKT_INTF_V(pi->lport) |
- 				 TXPKT_PF_V(0));
- 	cpl->pack = cpu_to_be16(0);
- 	cpl->len = cpu_to_be16(skb->len);
-@@ -2326,7 +2326,7 @@ static int ethofld_hard_xmit(struct net_device *dev,
- 		cntrl |= TXPKT_VLAN_VLD_F | TXPKT_VLAN_V(skb_vlan_tag_get(skb));
- 
- 	cpl->ctrl0 = cpu_to_be32(TXPKT_OPCODE_V(CPL_TX_PKT_XT) |
--				 TXPKT_INTF_V(pi->tx_chan) |
-+				 TXPKT_INTF_V(pi->lport) |
- 				 TXPKT_PF_V(adap->pf));
- 	cpl->pack = 0;
- 	cpl->len = cpu_to_be16(skb->len);
-@@ -2587,9 +2587,9 @@ int cxgb4_ethofld_send_flowc(struct net_device *dev, u32 eotid, u32 tc)
- 	flowc->mnemval[0].mnemonic = FW_FLOWC_MNEM_PFNVFN;
- 	flowc->mnemval[0].val = cpu_to_be32(FW_PFVF_CMD_PFN_V(adap->pf));
- 	flowc->mnemval[1].mnemonic = FW_FLOWC_MNEM_CH;
--	flowc->mnemval[1].val = cpu_to_be32(pi->tx_chan);
-+	flowc->mnemval[1].val = cpu_to_be32(pi->lport);
- 	flowc->mnemval[2].mnemonic = FW_FLOWC_MNEM_PORT;
--	flowc->mnemval[2].val = cpu_to_be32(pi->tx_chan);
-+	flowc->mnemval[2].val = cpu_to_be32(pi->lport);
- 	flowc->mnemval[3].mnemonic = FW_FLOWC_MNEM_IQID;
- 	flowc->mnemval[3].val = cpu_to_be32(rxq->rspq.abs_id);
- 	flowc->mnemval[4].mnemonic = FW_FLOWC_MNEM_SCHEDCLASS;
-@@ -4400,7 +4400,7 @@ int t4_sge_alloc_rxq(struct adapter *adap, struct sge_rspq *iq, bool fwevtq,
- 		FW_IQ_CMD_IQANUD_V(UPDATEDELIVERY_INTERRUPT_X) |
- 		FW_IQ_CMD_IQANDSTINDEX_V(intr_idx >= 0 ? intr_idx :
- 							-intr_idx - 1));
--	c.iqdroprss_to_iqesize = htons(FW_IQ_CMD_IQPCIECH_V(pi->tx_chan) |
-+	c.iqdroprss_to_iqesize = htons(FW_IQ_CMD_IQPCIECH_V(cxgb4_port_chan(dev)) |
- 		FW_IQ_CMD_IQGTSMODE_F |
- 		FW_IQ_CMD_IQINTCNTTHRESH_V(iq->pktcnt_idx) |
- 		FW_IQ_CMD_IQESIZE_V(ilog2(iq->iqe_len) - 4));
-@@ -4527,13 +4527,21 @@ int t4_sge_alloc_rxq(struct adapter *adap, struct sge_rspq *iq, bool fwevtq,
- 		if (cong == 0) {
- 			val = CONMCTXT_CNGTPMODE_V(CONMCTXT_CNGTPMODE_QUEUE_X);
- 		} else {
--			val =
--			    CONMCTXT_CNGTPMODE_V(CONMCTXT_CNGTPMODE_CHANNEL_X);
--			for (i = 0; i < 4; i++) {
--				if (cong & (1 << i))
--					ch_map |= 1 << (i << cng_ch_bits_log);
-+			if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7) {
-+				/*
-+				 * For T7+, firmware calculates the congestion channel
-+				 * map internally based on configured LB_MODE.
-+				 */
-+				val = T7_DMAQ_CONM_CTXT_CH_VEC_V(cong);
-+			} else {
-+				val =
-+				    CONMCTXT_CNGTPMODE_V(CONMCTXT_CNGTPMODE_CHANNEL_X);
-+				for (i = 0; i < 4; i++) {
-+					if (cong & (1 << i))
-+						ch_map |= 1 << (i << cng_ch_bits_log);
-+				}
-+				val |= CONMCTXT_CNGCHMAP_V(ch_map);
- 			}
--			val |= CONMCTXT_CNGCHMAP_V(ch_map);
- 		}
- 		ret = t4_set_params(adap, adap->mbox, adap->pf, 0, 1,
- 				    &param, &val);
-@@ -4584,10 +4592,11 @@ static void init_txq(struct adapter *adap, struct sge_txq *q, unsigned int id)
-  *	@netdevq: the corresponding Linux TX Queue
-  *	@iqid: the Ingress Queue to which to deliver CIDX Update messages
-  *	@dbqt: whether this TX Queue will use the SGE Doorbell Queue Timers
-+ *	@index: the queue index within the port, used to pick the uP core group
-  */
- int t4_sge_alloc_eth_txq(struct adapter *adap, struct sge_eth_txq *txq,
- 			 struct net_device *dev, struct netdev_queue *netdevq,
--			 unsigned int iqid, u8 dbqt)
-+			 unsigned int iqid, u8 dbqt, int index)
+ static int cxgb4_get_module_info(struct net_device *dev,
+ 				 struct ethtool_modinfo *modinfo)
  {
- 	unsigned int chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
  	struct port_info *pi = netdev_priv(dev);
-@@ -4595,6 +4604,9 @@ int t4_sge_alloc_eth_txq(struct adapter *adap, struct sge_eth_txq *txq,
- 	struct fw_eq_eth_cmd c;
- 	int ret, nentries;
+-	u8 sff8472_comp, sff_diag_type, sff_rev;
++	u8 sff8472_comp, sff_diag_type, sff_rev, sff_id;
+ 	struct adapter *adapter = pi->adapter;
+ 	int ret;
  
-+	if (adap->params.num_up_cores > 1)
-+		txq->group_id = index % adap->params.num_up_cores;
+@@ -2022,12 +2191,13 @@ static int cxgb4_get_module_info(struct net_device *dev,
+ 	case FW_PORT_TYPE_SFP:
+ 	case FW_PORT_TYPE_QSA:
+ 	case FW_PORT_TYPE_SFP28:
+-		ret = t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
++	case FW_PORT_TYPE_SFP56:
++		ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport,
+ 				I2C_DEV_ADDR_A0, SFF_8472_COMP_ADDR,
+ 				SFF_8472_COMP_LEN, &sff8472_comp);
+ 		if (ret)
+ 			return ret;
+-		ret = t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
++		ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport,
+ 				I2C_DEV_ADDR_A0, SFP_DIAG_TYPE_ADDR,
+ 				SFP_DIAG_TYPE_LEN, &sff_diag_type);
+ 		if (ret)
+@@ -2046,11 +2216,34 @@ static int cxgb4_get_module_info(struct net_device *dev,
+ 		break;
+ 
+ 	case FW_PORT_TYPE_QSFP:
++	case FW_PORT_TYPE_QSFP56:
++	case FW_PORT_TYPE_QSFP56_4_50G:
++	case FW_PORT_TYPE_QSFP56_2_50G:
++	case FW_PORT_TYPE_QSFP56_2_100G:
++	case FW_PORT_TYPE_QSFPDD:
++	case FW_PORT_TYPE_QSFPDD_2_200G:
++	case FW_PORT_TYPE_QSFPDD_4_100G:
++	case FW_PORT_TYPE_OSFP:
++	case FW_PORT_TYPE_OSFP_2_200G:
+ 	case FW_PORT_TYPE_QSFP_10G:
+ 	case FW_PORT_TYPE_CR_QSFP:
+ 	case FW_PORT_TYPE_CR2_QSFP:
+ 	case FW_PORT_TYPE_CR4_QSFP:
+-		ret = t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
++		ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport,
++				I2C_DEV_ADDR_A0, SFF_ID_ADDR,
++				SFF_ID_LEN, &sff_id);
++		if (ret)
++			return ret;
++		/* CMIS modules have no legacy ethtool module type, their
++		 * EEPROM is read with get_module_eeprom_by_page(). The
++		 * Identifier is checked rather than the port type, as a
++		 * QSFP-DD cage also accepts SFF-8636 QSFP modules.
++		 */
++		if (sff_id == SFF_ID_QSFP_DD || sff_id == SFF_ID_OSFP ||
++		    sff_id == SFF_ID_QSFP_PLUS_CMIS)
++			return -EOPNOTSUPP;
 +
- 	/* Add status entries */
- 	nentries = txq->q.size + s->stat_len / sizeof(struct tx_desc);
++		ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport,
+ 				I2C_DEV_ADDR_A0, SFF_REV_ADDR,
+ 				SFF_REV_LEN, &sff_rev);
+ 		/* For QSFP type ports, revision value >= 3
+@@ -2083,14 +2276,14 @@ static int cxgb4_get_module_eeprom(struct net_device *dev,
  
-@@ -4611,7 +4623,9 @@ int t4_sge_alloc_eth_txq(struct adapter *adap, struct sge_eth_txq *txq,
- 			    FW_EQ_ETH_CMD_PFN_V(adap->pf) |
- 			    FW_EQ_ETH_CMD_VFN_V(0));
- 	c.alloc_to_len16 = htonl(FW_EQ_ETH_CMD_ALLOC_F |
--				 FW_EQ_ETH_CMD_EQSTART_F | FW_LEN16(c));
-+				 FW_EQ_ETH_CMD_EQSTART_F |
-+				 FW_EQ_ETH_CMD_COREGROUP_V(txq->group_id) |
-+				 (sizeof(c) / 16));
+ 	memset(data, 0, eprom->len);
+ 	if (offset + len <= I2C_PAGE_SIZE)
+-		return t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
++		return t4_i2c_rd(adapter, adapter->mbox, pi->lport,
+ 				 I2C_DEV_ADDR_A0, offset, len, data);
  
- 	/* For TX Ethernet Queues using the SGE Doorbell Queue Timer
- 	 * mechanism, we use Ingress Queue messages for Hardware Consumer
-@@ -4628,7 +4642,7 @@ int t4_sge_alloc_eth_txq(struct adapter *adap, struct sge_eth_txq *txq,
- 		htonl(FW_EQ_ETH_CMD_HOSTFCMODE_V((chip_ver <= CHELSIO_T5) ?
- 						 HOSTFCMODE_INGRESS_QUEUE_X :
- 						 HOSTFCMODE_STATUS_PAGE_X) |
--		      FW_EQ_ETH_CMD_PCIECHN_V(pi->tx_chan) |
-+		      FW_EQ_ETH_CMD_PCIECHN_V(cxgb4_port_chan(dev)) |
- 		      FW_EQ_ETH_CMD_FETCHRO_F | FW_EQ_ETH_CMD_IQID_V(iqid));
+ 	/* offset + len spans 0xa0 and 0xa1 pages */
+ 	if (offset <= I2C_PAGE_SIZE) {
+ 		/* read 0xa0 page */
+ 		len = I2C_PAGE_SIZE - offset;
+-		ret =  t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan,
++		ret =  t4_i2c_rd(adapter, adapter->mbox, pi->lport,
+ 				 I2C_DEV_ADDR_A0, offset, len, data);
+ 		if (ret)
+ 			return ret;
+@@ -2101,10 +2294,97 @@ static int cxgb4_get_module_eeprom(struct net_device *dev,
+ 		len = eprom->len - len;
+ 	}
+ 	/* Read additional optical diagnostics from page 0xa2 if supported */
+-	return t4_i2c_rd(adapter, adapter->mbox, pi->tx_chan, I2C_DEV_ADDR_A2,
++	return t4_i2c_rd(adapter, adapter->mbox, pi->lport, I2C_DEV_ADDR_A2,
+ 			 offset, len, &data[eprom->len - len]);
+ }
  
- 	/* Note that the CIDX Flush Threshold should match MAX_TX_RECLAIM. */
-@@ -4681,13 +4695,17 @@ int t4_sge_alloc_eth_txq(struct adapter *adap, struct sge_eth_txq *txq,
- 
- int t4_sge_alloc_ctrl_txq(struct adapter *adap, struct sge_ctrl_txq *txq,
- 			  struct net_device *dev, unsigned int iqid,
--			  unsigned int cmplqid)
-+			  unsigned int cmplqid, int index)
++static int
++cxgb4_get_module_eeprom_by_page(struct net_device *dev,
++				const struct ethtool_module_eeprom *page_data,
++				struct netlink_ext_ack *extack)
++{
++	unsigned int devid = page_data->i2c_address << 1;
++	struct port_info *pi = netdev_priv(dev);
++	struct adapter *adapter = pi->adapter;
++	bool select_page;
++	int ret, ret2;
++	bool paged;
++	u8 page;
++
++	if (!cxgb4_fw_mod_type_info_available(pi->mod_type)) {
++		NL_SET_ERR_MSG_MOD(extack, "No module present");
++		return -ENODEV;
++	}
++
++	switch (pi->port_type) {
++	case FW_PORT_TYPE_SFP:
++	case FW_PORT_TYPE_QSA:
++	case FW_PORT_TYPE_SFP28:
++	case FW_PORT_TYPE_SFP56:
++		/* SFF-8472: flat memory at A0h and A2h, byte 127 of A0h
++		 * is vendor data, not a page select register.
++		 */
++		paged = false;
++		break;
++	case FW_PORT_TYPE_QSFP:
++	case FW_PORT_TYPE_QSFP56:
++	case FW_PORT_TYPE_QSFP56_4_50G:
++	case FW_PORT_TYPE_QSFP56_2_50G:
++	case FW_PORT_TYPE_QSFP56_2_100G:
++	case FW_PORT_TYPE_QSFPDD:
++	case FW_PORT_TYPE_QSFPDD_2_200G:
++	case FW_PORT_TYPE_QSFPDD_4_100G:
++	case FW_PORT_TYPE_OSFP:
++	case FW_PORT_TYPE_OSFP_2_200G:
++	case FW_PORT_TYPE_QSFP_10G:
++	case FW_PORT_TYPE_CR_QSFP:
++	case FW_PORT_TYPE_CR2_QSFP:
++	case FW_PORT_TYPE_CR4_QSFP:
++		/* SFF-8636 and CMIS: upper page selected by byte 127 */
++		paged = true;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	if (page_data->bank) {
++		NL_SET_ERR_MSG_MOD(extack, "Module EEPROM banks are not supported");
++		return -EOPNOTSUPP;
++	}
++
++	if (page_data->page && !paged) {
++		NL_SET_ERR_MSG_MOD(extack, "Module EEPROM is not paged");
++		return -EOPNOTSUPP;
++	}
++
++	/* Bytes 0-127 always map to page 0. For the upper half, select the
++	 * page even when it is 0, as firmware may have left another page
++	 * selected.
++	 */
++	select_page = paged && page_data->offset >= 128;
++	if (select_page) {
++		page = page_data->page;
++		ret = t4_i2c_wr(adapter, adapter->mbox, pi->lport, devid,
++				CMIS_PAGE_SELECT_REG, 1, &page);
++		if (ret)
++			return ret;
++	}
++
++	ret = t4_i2c_rd(adapter, adapter->mbox, pi->lport, devid,
++			page_data->offset, page_data->length, page_data->data);
++
++	/* Restore page 0 for cxgb4_get_module_eeprom() */
++	if (select_page && page_data->page) {
++		page = 0;
++		ret2 = t4_i2c_wr(adapter, adapter->mbox, pi->lport, devid,
++				 CMIS_PAGE_SELECT_REG, 1, &page);
++		if (!ret)
++			ret = ret2;
++	}
++
++	return ret ? ret : page_data->length;
++}
++
+ static u32 cxgb4_get_priv_flags(struct net_device *netdev)
  {
- 	unsigned int chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
--	struct port_info *pi = netdev_priv(dev);
- 	struct sge *s = &adap->sge;
- 	struct fw_eq_ctrl_cmd c;
--	int ret, nentries;
-+	int ret, nentries, ngroups;
-+
-+	ngroups = (adap->params.tid_qid_sel_mask >>
-+			adap->params.tid_qid_sel_shift) + 1;
-+	if (adap->params.tid_qid_sel_mask)
-+		txq->tid_qid_group_id = index % ngroups;
- 
- 	/* Add status entries */
- 	nentries = txq->q.size + s->stat_len / sizeof(struct tx_desc);
-@@ -4703,12 +4721,14 @@ int t4_sge_alloc_ctrl_txq(struct adapter *adap, struct sge_ctrl_txq *txq,
- 			    FW_EQ_CTRL_CMD_PFN_V(adap->pf) |
- 			    FW_EQ_CTRL_CMD_VFN_V(0));
- 	c.alloc_to_len16 = htonl(FW_EQ_CTRL_CMD_ALLOC_F |
--				 FW_EQ_CTRL_CMD_EQSTART_F | FW_LEN16(c));
-+				 FW_EQ_CTRL_CMD_EQSTART_F |
-+				 FW_EQ_CTRL_CMD_COREGROUP_V(txq->tid_qid_group_id) |
-+				 (sizeof(c) / 16));
- 	c.cmpliqid_eqid = htonl(FW_EQ_CTRL_CMD_CMPLIQID_V(cmplqid));
- 	c.physeqid_pkd = htonl(0);
- 	c.fetchszm_to_iqid =
- 		htonl(FW_EQ_CTRL_CMD_HOSTFCMODE_V(HOSTFCMODE_STATUS_PAGE_X) |
--		      FW_EQ_CTRL_CMD_PCIECHN_V(pi->tx_chan) |
-+		      FW_EQ_CTRL_CMD_PCIECHN_V(cxgb4_port_chan(dev)) |
- 		      FW_EQ_CTRL_CMD_FETCHRO_F | FW_EQ_CTRL_CMD_IQID_V(iqid));
- 	c.dcaen_to_eqsize =
- 		htonl(FW_EQ_CTRL_CMD_FBMIN_V(chip_ver <= CHELSIO_T5
-@@ -5196,6 +5216,7 @@ int t4_sge_init(struct adapter *adap)
- 		egress_threshold = EGRTHRESHOLDPACKING_G(sge_conm_ctrl);
- 		break;
- 	case CHELSIO_T6:
-+	case CHELSIO_T7:
- 		egress_threshold = T6_EGRTHRESHOLDPACKING_G(sge_conm_ctrl);
- 		break;
- 	default:
+ 	struct port_info *pi = netdev_priv(netdev);
+@@ -2205,6 +2485,7 @@ static const struct ethtool_ops cxgb_ethtool_ops = {
+ 	.get_rxnfc         = get_rxnfc,
+ 	.set_rxnfc         = set_rxnfc,
+ 	.get_rx_ring_count = get_rx_ring_count,
++	.get_rxfh_key_size = get_rss_key_size,
+ 	.get_rxfh_indir_size = get_rss_table_size,
+ 	.get_rxfh	   = get_rss_table,
+ 	.set_rxfh	   = set_rss_table,
+@@ -2217,6 +2498,7 @@ static const struct ethtool_ops cxgb_ethtool_ops = {
+ 	.get_dump_data     = get_dump_data,
+ 	.get_module_info   = cxgb4_get_module_info,
+ 	.get_module_eeprom = cxgb4_get_module_eeprom,
++	.get_module_eeprom_by_page  = cxgb4_get_module_eeprom_by_page,
+ 	.get_priv_flags    = cxgb4_get_priv_flags,
+ 	.set_priv_flags    = cxgb4_set_priv_flags,
+ };
 -- 
 2.39.1
 
