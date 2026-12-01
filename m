@@ -1,64 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118086;
-	b=fHEDm7EGHDj7JkXK2GMDBPq1K9yA8Dxe+HZvS61DMZZcwTKV5H5fWQ7dIi9aNdox8TZE
-	 1Ef7Tw1bgSyyYsMuXyBESJyl9dpEoPDG6q33iPo7kDpZmCXKBDnUOVwydTeMO+LGrIyS+
-	 G8AkNFnvSabFKTCeSyf2u9SSc++7fzjzc3hoZGQS0jF9XAWV05z0mlbpME4nx7ZY6LyH8
-	 3ydxg+clADI6WF/WwMXwpHTaTJPeOvkfU/Hx3UgYuqOjM0f4VrF/PoxTsy69nJm/Zszop
-	 v5YMDdIxKeh15qsJGPOhPqF2+8YZ3mFWcC2FEliPZb1e0sGvYeVdyYnNJniwD2y3XVQ==
+	t=1796118091;
+	b=j3FWQeh+qs7yA87N4kOVKSsFNtZuqPrJUddVz7hY9dG5PXxcfXO7IHq5cHYaG424alJI
+	 boGF5Su7EJx/ScErq8XEFX5TRAmc2qlBJ6Tu8VqoOppPIdyFgFUJ3sI0D1alIAUQV+tLB
+	 aaNw+dC3EjmBSIMu/djLc2e/Uo5MB/BFXs6AGlGPBvXnwX9k3GOSQIuj/+yuIdYHAyF1G
+	 BiBEops2J+/yOQzqmu8TzQIIIOTLbbn4IgasPN1EQfC/fHX/cAYKm+6txA940sBMVg5wS
+	 RojqdfZNgT2q1DXlUHPd3oxIYScaoq9ZaCYfz8ECJizvMys1fx2sa5TNPVo+acY53sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118086;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
-	b=VeEZt4ORTUKVqkeKLpBqYtv9RXzoPjixLNss5Yj+gvZlC/9VsG0n/M2TaerwrP8ExqNC
-	 xAWrPtF3kd+QFkPCWF2i/YqSrxp77xhHW3YXQ+6IkRh8gPDRvFA+iXOQLf4yT9j+iLDvp
-	 pRLOkRcz/OtST8/63hGu0KeKJqYVkRPDnGpB4hbtbnyd/M4EhBTFcig7Hsband3lRgwGO
-	 6elrctl8nPMbGhntCbfRGAtry8z1DWtHkVCgmpPWy/YRBZ7XMN4I27tFZrskkiGu/6Uzl
-	 /xeIwhCK8P/3/7Xrc/5IJVnrowpNlA/1U6rlfTSWRSXRIJI5OBkqlekDGV0gzIsqw+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118091;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=7Tmq97lcEWKAGzzDmW9NdzRYWi0Vm/TBr9TXM6U9nTU=;
+	b=Ub1WGdoYEapkbdK0lffPVIpcudyLniQixYCUyYGy+fbCqzmhj6ayby2or3QTzYxy4w84
+	 TsHrnyXDbMYPKLPWwyrmMmJARBSP5ngaQ8HiB8xBKObJRl1JL0C9uIIDAvJkldbv24EPO
+	 qqkIV0gDL6UjLSOWWq4CuXXw6d0pyxst3HRSLJf4qwJhuLnRSK4V4d4DX/XHx60bIzo1F
+	 iWAYg0B8c5ViH8n/2EkAJjI00zoThrv4lusu4F3VxqsoALUxdklWl9OQ1fhix649Ki9oP
+	 tg8k8tqJpvJcf8zIHOz8A13eGUfCL0A50oc905cv0VLeXUW9TGQ3E1iVLlI2RwlSBYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy;
-	arc=none smtp.remote-ip=115.124.28.145
-Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LusXzd0R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC71606A31A;
-	Tue,  1 Dec 2026 09:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC71606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D73F4606A325;
+	Tue,  1 Dec 2026 09:41:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796118076; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
-	b=PG6JiJjyHBwIVUASVTD3daLZsCbNLK9qZiDhP8LO1C5MfuGQJye//bCB6evIjEnN2NnWLxLkkyHjOGQpD2x3KOfQjRxqCa6I4M0rUu4Fpda+QZC90Yoz9cRdefeHBuch+815yCe2kvzEsOkMwp5mYy98/BfhWOf4ejp7yRmEXik=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09639896|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.065667-0.00351377-0.930819;FP=7617729374879889147|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kE3YeJS_1796118074;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3YeJS_1796118074 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:41:15 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	"Jason Wang" <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Xie Yongji" <xieyongji@bytedance.com>,
-	xiongweimin <xiongweimin@kylinos.cn>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] vhost-vdpa: skip unmapped gap in vhost_vdpa_va_map()
-Date: Tue,  1 Dec 2026 17:41:14 +0800
-Message-ID: <20261201094114.70256-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <20261126072414.97199-1-fangxy@xiaopeng.com> <OS3PR01MB102513620123817B5CC67D58CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com> <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LusXzd0R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4B861F00897;
+	Tue,  1 Dec 2026 09:41:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796118091;
+	bh=7Tmq97lcEWKAGzzDmW9NdzRYWi0Vm/TBr9TXM6U9nTU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LusXzd0RYcUQv41KhxKfNFlfp5xn2fJEWwAyhhb4gQi7r6s+oOWmlDoTa3yXG5QTZ
+	 2EuVQj4c/tYKV0HcdcjceOcQqku7Pc6F2cutQZCkybWDCQz5Vem0oi7sGRYOYN0GHR
+	 mslEqFimvvwuDkQ6T4Ei50XWOLZwF/gnK5S2giLLMGr7zfnBkMUhsNI/wInMTzaqpN
+	 g9UDFrP+NUAImymIXVilHFGbEQ5TcEelzi9vVpPOwl5Bbp0ZrDWMxZhAL08vsyDlKD
+	 vNYukd2BojPtAte+ft+9P7wNB2yd7Rh0sYVSTxagYoUiIrqSrZH/mcxljlG5NfN736
+	 O2eCXjKdNAtig==
+Subject: Re: [PATCH net-next 8/9] can: gs_usb: gs_usb_receive_bulk_callback():
+ use dev_info_ratelimited() to print re-submit info messages
+From: netdev-bot+sashiko@kernel.org
+To: mkl@pengutronix.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, kernel@pengutronix.de, shuangpeng.kernel@gmail.com,
+ stable@vger.kernel.org, vadim.fedorenko@linux.dev
+Date: Tue, 01 Dec 2026 09:41:30 +0000
+Message-ID: <179611809021.3146.12955719357828172247@kernel.org>
+In-Reply-To: <20261130092003.1946901-9-mkl@pengutronix.de>
+References: <20261130092003.1946901-9-mkl@pengutronix.de>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,37 +63,77 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Jiaming,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-> Weimin already sent the rollback fix in July [1]. I've asked him for a
-> rebased v2, vma_lookup() can go on top of that.
+Low priority / nit picks for your consideration:
 
-Done, in that order: patch 1 is Weimin's July change rebased onto
-v7.4-rc5 with his authorship and Eugenio's Acked-by kept, patch 2 is
-your line, with Suggested-by on it.  The gap-skipping is gone.
+- [Low] The commit "can: gs_usb: gs_usb_receive_bulk_callback(): use
+  dev_info_ratelimited() to print re-submit info messages" fixes a…
 
-> vma_lookup() just makes it easier to hit.
+--
 
-Right, and that is what puts patch 1 in front: with patch 2 alone, the
-request that fails on a gap takes every mapping of the address space
-with it.  The four-state numbers are in the notes of patch 1.
+can: gs_usb: gs_usb_receive_bulk_callback(): use dev_info_ratelimited() to print re-submit info messages
 
-> Are you planning a v3? If not I'm happy to pick it up and keep you
-> credited.
+When re-submitting the IN URB fails in gs_usb_receive_bulk_callback(),
+the message is now printed with dev_info_ratelimited() on the USB device.
+It used to go through net_ratelimit() and netdev_info(). This avoids
+logging against a NULL net_device when the URB is resubmitted before the
+netdev is known, and it drops the NULL initialization of netdev.
 
-Posted just before this reply, as its own thread so that the cover
-carries the defect:
+Link: https://patch.msgid.link/20261130-gs_usb-fixes-v12-8-9ba1f84c179a@pengutronix.de
 
-https://lore.kernel.org/all/20261201091722.46805-1-fangxy@xiaopeng.com/
+> diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+> index 2b23246fb8ebd..10769296c6e0b 100644
+> --- a/drivers/net/can/usb/gs_usb.c
+> +++ b/drivers/net/can/usb/gs_usb.c
 
-Nothing to pick up, thanks - Weimin has the choice to resend patch 1
-himself, which I offered him in the cover.  Patch 1 deliberately
-carries no Cc stable, for the reason in its notes; patch 2 does.
+[ ... ]
 
-Thanks again for the pointer and the repro.
+> @@ -797,9 +797,10 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+>  			if (parent->canch[rc])
+>  				netif_device_detach(parent->canch[rc]->netdev);
+>  		}
+> -	} else if (rc != -ESHUTDOWN && net_ratelimit()) {
+> -		netdev_info(netdev, "failed to re-submit IN URB: %pe\n",
+> -			    ERR_PTR(rc));
+> +	} else if (rc != -ESHUTDOWN) {
+> +		dev_info_ratelimited(&parent->udev->dev,
+> +				     "failed to re-submit IN URB: %pe\n",
+> +				     ERR_PTR(rc));
+>  	}
+>  }
 
-Fang Xieyan
+[Severity: Low]
+This patch fixes a reported problem and has Reported-by: and Closes:
+tags, but it has no Fixes: tag. Should one be added?
 
-[1] https://lore.kernel.org/all/20260716030238.124368-1-xiongwm2026@163.com/
+The NULL netdev case comes from the early header length check in
+gs_usb_receive_bulk_callback(), which commit 6fe9f3279f7d added:
+
+	minimum_length = sizeof(hf->header);
+	if (urb->actual_length < minimum_length) {
+		dev_err_ratelimited(&parent->udev->dev,
+				    "short read (actual_length=%u, minimum_length=%u)\n",
+				    urb->actual_length, minimum_length);
+
+		goto resubmit_urb;
+	}
+
+This goto reaches resubmit_urb before netdev = dev->netdev runs. If
+usb_submit_urb() then fails with an error other than -ENODEV or
+-ESHUTDOWN, the old netdev_info() call logged "(NULL net_device)".
+
+Before 6fe9f3279f7d, every goto resubmit_urb ran after netdev was
+assigned.
+
+Commit 6fe9f3279f7d has its own Fixes: tag, so stable trees may pick it
+up. Without a Fixes: tag here, those trees could miss this follow-up.
+Would this tag fit?
+
+Fixes: 6fe9f3279f7d ("can: gs_usb: gs_usb_receive_bulk_callback(): check actual_length before accessing header")
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130092003.1946901-2-mkl%40pengutronix.de
