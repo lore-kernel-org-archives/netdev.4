@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141086;
-	b=4g1pDQut8IvUTRRjK9ntZ5Qv6doLnPiBtUPMHlmdqVdgExaU4BpNip1r5wSZmlhKOPtF
-	 sIMljooMxs4dQZOcmjuopIzT1BV6KP39yLqMXpu6Wbokvw7gUpqjRKw8oXEhfsxHIOCHb
-	 X9SyUPRMiWbdfSH/HVqYqPI7/k1SqIfYMyx1SmGvZWSEycRiy9jj7LglxMTYsyAkd+EZp
-	 bjiLGbhRIz4SCcKJ0ntTYwPKT7RLkKmYvyXV7KxhmdzQtElOns5A6ptObioUDdtoUWCN5
-	 WKnuro+koNIFBmtebVebUXBbldvgXTJ4n5NT0FfcfSt+InUp2fwYxODZIJYoWVrx63g==
+	t=1796141867;
+	b=fbLygUY8q4r77XWwLdCdYIDgkZOU+2EhS85KwoQMdjO2+KEaSvhspJXCQaIOYkaq1Vxm
+	 1DuPegi/drVe2owejiNTNQ+5jlczvuam3pPy087O2LmA5QPCWRRglpo3lN10p2Fo3v/9a
+	 6fPaOyZy5XarDhEf2qu95jg5W/Jf8yYHi8NUwB99ReR2MF/f9u6NZm2lP01mz1egB1fYA
+	 W3Su3/146NrHbLHGGZTlITaxw6h1ARIOZ8RS1ip90k7KoTJDvgF3qFSCLBu99JcWiVpWR
+	 VKjIaXte8CX6QenjGDInGH/hndC+8rJDwKdD91hblCG/fnbRREckxy8y03/OBHBrJWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141086;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lKP5/V+ERTXsqB+ooZhAyXMy4j5pRof1lp2PrJAWNLk=;
-	b=KgP+5NmfEBqScCt0z8XVANLMYkumjv/u8lmTyqUNneFjuZPodFbXMJlfmcaDsDi7T9Mb
-	 Oc2OvBS0ylAN+sg79CFbJqtA++PWsTKA0cTbUy5p8zGFe7nuPY4fiHGJym1TpUOqb9KA9
-	 YJW2gnkkRC3yEfKPHXUYCic9oPg2GozIHlc7i9lJiuFPShKNbalyzLGN7mHExsIUJ5YOR
-	 oH0wo8kY7zzcT2v3qUHEeTWKZEkPz+oAsiNy29PCOr9cGVs7ajVPRsMZxuclII47aAEhe
-	 uMu5lRBOW2R/ol5yD2KhxuzXD0biUu1fjXdXqNLPULh+OcdhrpBjmbPisshpyhLHyiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141867;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=rAkPc8wX8wwfga+cIdTomzEkO3vLwNV3JphX8uJvjDc=;
+	b=ICjXXPYFlEHW30AdYgwB6hxIvrh+UY0WHup7yJpps33X+khE0KWKyWVZGkcZLifgDR3K
+	 jRmPLrtorqYGdKLCGISxlo3oqhczvQF3l6mSN0RkjjtxyTsl0ajxv2QVG4kPeeDKWzXJm
+	 2Tll3YXKFs74PNkNNpvjWFagd4VW/W8yic8NPeTjhPuvj+WAaecdYETEJ6vmZFh9epiPn
+	 MmusI1YNvP5lQj7LnY+KYhI9bp/msxWfR7uexf6nfj3SUq6GyFpdmoJ3KaSbKzfkx6u7D
+	 eXLlKg7oksfH4r9W5Sx9J4bh9wIC1jAW8Bs3yK801pAnvBQgO/Sk88hv5nwYE0sZ9SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QTKEf/EN";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h6T8TkD6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=nG8P2SGs;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B976606A327
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 16:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA26E606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 16:17:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA26E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTKEf/EN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7E9D1F00A2A;
-	Tue,  1 Dec 2026 16:04:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141085;
-	bh=lKP5/V+ERTXsqB+ooZhAyXMy4j5pRof1lp2PrJAWNLk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QTKEf/ENjGx0lsUPb6MWH8POm954J9RhCYjtGnG9gN87wlRVEn2lprq6OHzPzrbw8
-	 oj9b33DtcI4LWDyD+Z6v+Pv2UB7J2ouhXLy/it9GgCISn1f5KsXPDif29Udd4QwkuS
-	 A2wjc8eWhUBUhNw3nO+8XmASrn7Z5qAHqU7+hL0047rbIhzc9U1S1IukjgE25um9ju
-	 qqYGwlip9tX8uoEREOka7KUb6M/mm4RvCQcGgJeD0D7OJSEMoxd3TiMJt82lWJEmA5
-	 uAu4OMWQ5Ytsp7BbsgllltcbFIuWQ1F9hqOB3AJcY3VmgxHp2nscxk+MS8J+VIxn/d
-	 QtyK7AsTYy4uQ==
-Subject: Re: [PATCH net v3] inet: reject multicast and broadcast bind
- addresses on SOCK_STREAM
-From: netdev-bot+sashiko@kernel.org
-To: dmnk@google.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, dsahern@kernel.org, idosch@nvidia.com, horms@kernel.org,
- kuniyu@google.com, joannelkoong@gmail.com, netdev@vger.kernel.org,
- dmnk+artist@google.com
-Date: Tue, 01 Dec 2026 16:04:44 +0000
-Message-ID: <179614108438.3146.3576948972381397740@kernel.org>
-In-Reply-To: <20261130160424.2650506-1-dmnk@google.com>
-References: <20261130160424.2650506-1-dmnk@google.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h6T8TkD6;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=nG8P2SGs
+Date: Tue, 1 Dec 2026 17:17:42 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796141864;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rAkPc8wX8wwfga+cIdTomzEkO3vLwNV3JphX8uJvjDc=;
+	b=h6T8TkD6knVDwxa8oaSFHo8PRc0nv6VW6zGU6a9SWhkysaCZEx708UZngN6jLQOkDPe+SM
+	HTgJAP05rhVL8OJCra540HDff4a/6fV3DT1Dtd7bwQesKTWXDA2Wn3hmOEHLAmJXMWszAT
+	jLboiX45kVlwv6eadvAQnHICj54WxEc+4PhdfZp7pP1C87YRk07jZI+N9Ymp65RLk15yQg
+	wfn2jdrJgoSWxo35L50jVXInu00Qliv3nPzp/m8jsZBSiVu9gp/BmfoMRsTvCSSGMq635L
+	GJp8Zd9d4wo9jY9tIbJ/kGQrE6IWcjTHbZIn6YNrWRNQpsVG30gWZl/w4d1oLQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796141864;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rAkPc8wX8wwfga+cIdTomzEkO3vLwNV3JphX8uJvjDc=;
+	b=nG8P2SGsrYe0un7fynb0UkbrahQGr1Y588f6RRsGXX8v3poMKasVfAPxBf91PfVgki2VyD
+	WVYAuW8Au/GhdLAQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
+	danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net,
+	fmaurer@redhat.com, kuba@kernel.org, neelima@ti.com,
+	pabeni@redhat.com, praneeth@ti.com, pratheesh@ti.com,
+	richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
+	willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
+	edumazet@kernel.org
+Subject: Re: [PATCH net-next v13 2/8] hsr: Use skb_clone() while adding the
+ HSR header
+Message-ID: <20261201161742.2Mm5Lyp6@linutronix.de>
+References: <20261130-hsr_ptp-v13-2-598326208fc5@linutronix.de>
+ <179611532484.3146.5556869122774544940@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,198 +80,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <179611532484.3146.5556869122774544940@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+On 2026-12-01 08:55:24 [+0000], netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>=20
+=E2=80=A6
+> > @@ -342,33 +341,40 @@ struct sk_buff *hsr_create_tagged_frame(struct hs=
+r_frame_info *frame,
+> >  		/* set the lane id properly */
+> >  		hsr_set_path_id(frame, hsr_ethhdr, port);
+> >  		return skb_clone(frame->skb_hsr, GFP_ATOMIC);
+> > -	} else if (port->dev->features & NETIF_F_HW_HSR_TAG_INS) {
+> > -		return skb_clone(frame->skb_std, GFP_ATOMIC);
+> >  	}
+> >
+> > -	/* Create the new skb with enough headroom to fit the HSR tag */
+> > -	skb =3D __pskb_copy(frame->skb_std,
+> > -			  skb_headroom(frame->skb_std) + HSR_HLEN, GFP_ATOMIC);
+> > +	skb =3D skb_clone(frame->skb_std, GFP_ATOMIC);
+> >  	if (!skb)
+> >  		return NULL;
+> > -	skb_reset_mac_header(skb);
+> >
+> > -	if (skb->ip_summed =3D=3D CHECKSUM_PARTIAL)
+> > -		skb->csum_start +=3D HSR_HLEN;
+> > +	if (port->dev->features & NETIF_F_HW_HSR_TAG_INS)
+> > +		return skb;
+> > +
+> > +	/* Ensure the cloned skb has enough headroom to fit the HSR tag */
+> > +	if (skb_cow_head(skb, skb_metadata_len(skb) + HSR_HLEN))
+> > +		goto err;
+>=20
+> [Severity: Medium]
+> Can the HW timestamp requested for these tagged frames ever be delivered?
+=E2=80=A6
+> The timestamp is then dropped.
+>=20
+> The path is hsr_dev_xmit() -> hsr_forward_skb() -> hsr_forward_do() ->
+> hsr_create_tagged_frame() -> hsr_xmit() -> dev_queue_xmit(). If HW TX
+> timestamping is enabled on the slave NICs, could every timestamp-requesti=
+ng
+> frame sent through hsr0 use the TX timestamp resource on both ports for
+> nothing? On drivers with a single outstanding TX timestamp slot, could
+> this cause real PTP frames on that port to lose their timestamps?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4
+The socket is attached later in the series. It is possible to forward
+the timestamp properly within this series.
+=E2=80=A6
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The fix is gated only on `sk->sk_type == SOCK_STREAM`.
-- [Low] `__inet_dev_addr_type()` (net/ipv4/fib_frontend.c:236-237)
-  returns RTN_BROADCAST for every 0.0.0.0/8 address before any FIB…
-- [Low] `inet_addr_is_mcast_or_bcast()` is exported with
-  `EXPORT_SYMBOL()` in net/ipv4/fib_frontend.c, but its only caller is…
-- [Low] The v4-mapped branch of `__inet6_bind()`
-  (net/ipv6/af_inet6.c:322-331) has the comment "Reproduce AF_INET…
-- [Low] The comment above `lock_sock()` in `__inet_bind()` says rcv_saddr
-  and saddr "are the same except where it would be illegal to use them…
-
---
-
-inet: reject multicast and broadcast bind addresses on SOCK_STREAM
-
-This patch makes __inet_bind() return -EINVAL for SOCK_STREAM sockets
-bound to multicast, limited broadcast, or FIB-confirmed subnet broadcast
-addresses, using a new inet_addr_is_mcast_or_bcast() helper. It also
-stops clearing inet_saddr for SOCK_STREAM sockets. The goal is to stop
-connect() from moving a socket into another user's bhash2 unicast bucket
-without a bind-conflict check.
-
-> diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-> index 5d03a9149b40f..020924100d9ce 100644
-> --- a/net/ipv4/af_inet.c
-> +++ b/net/ipv4/af_inet.c
-> @@ -500,6 +500,12 @@ int __inet_bind(struct sock *sk, struct sockaddr_unsized *uaddr, int addr_len,
->  	tb_id = l3mdev_fib_table_by_index(net, sk->sk_bound_dev_if) ? : tb_id;
->  	chk_addr_ret = inet_addr_type_table(net, addr->sin_addr.s_addr, tb_id);
->  
-> +	err = -EINVAL;
-> +	if (sk->sk_type == SOCK_STREAM &&
-> +	    inet_addr_is_mcast_or_bcast(net, tb_id, addr->sin_addr.s_addr,
-> +					chk_addr_ret))
-> +		goto out;
-
-[Severity: Medium]
-Does this fully close the bypass in the stable trees the patch is tagged
-for?
-
-Mainline no longer has DCCP, so SOCK_STREAM covers every bhash2 user
-there. The patch carries Cc: stable and Fixes: 28044fc1d495 (v6.1),
-though, and the 6.1, 6.6 and 6.12 trees still have DCCP. DCCP sockets
-use .bind = inet_bind and reach __inet_bind() with sk_type ==
-SOCK_DCCP.
-
-On those trees, a DCCP socket bound to something like 224.0.0.1:P skips
-the new -EINVAL check. inet_saddr is still cleared for it, because the
-new sk_type != SOCK_STREAM condition further down is true for DCCP.
-connect() then goes:
-
-dccp_v4_connect()  (or dccp_v6_connect())
-    if (inet->inet_saddr == 0)
-        inet_bhash2_update_saddr()
-            __inet_bhash2_update_saddr()
-
-That relinks the socket into the (real_saddr, P) bucket with no
-bind-conflict check. tcp_v4_connect() does the same move.
-
-Should the backports cover SOCK_DCCP as well? Or could the commit
-message at least warn backporters about this gap?
-
-[Severity: Low]
-Should the v4-mapped branch of __inet6_bind() in net/ipv6/af_inet6.c
-get the same check? That branch says it reproduces the AF_INET checks:
-
-	/* Reproduce AF_INET checks to make the bindings consistent */
-	v4addr = addr->sin6_addr.s6_addr32[3];
-	chk_addr_ret = inet_addr_type_dev_table(net, dev, v4addr);
-	rcu_read_unlock();
-
-	if (!inet_addr_valid_or_nonlocal(net, inet, v4addr,
-					 chk_addr_ret)) {
-
-inet_addr_valid_or_nonlocal() accepts RTN_MULTICAST and RTN_BROADCAST.
-The earlier IPV6_ADDR_MULTICAST && SOCK_STREAM check does not catch
-these addresses, because ipv6_addr_type() reports them as
-IPV6_ADDR_MAPPED.
-
-As a result, a dual-stack TCP socket can still bind to ::ffff:224.0.0.1,
-::ffff:255.255.255.255 or a mapped subnet broadcast address. An AF_INET
-TCP socket that asks for the same IPv4 address now gets -EINVAL.
-
-The conflict bypass is not reachable this way.
-__inet6_bind() sets inet->inet_saddr = v4addr and never clears it, so
-connect() fails in ip_route_output_key_hash_rcu(). The two bind paths
-still give different results, though, and the socket ends up bound to an
-address it cannot use.
-
-> [ ... ]
-> @@ -535,7 +541,8 @@ int __inet_bind(struct sock *sk, struct sockaddr_unsized *uaddr, int addr_len,
->  		goto out_release_sock;
->  
->  	inet->inet_rcv_saddr = inet->inet_saddr = addr->sin_addr.s_addr;
-> -	if (chk_addr_ret == RTN_MULTICAST || chk_addr_ret == RTN_BROADCAST)
-> +	if (sk->sk_type != SOCK_STREAM &&
-> +	    (chk_addr_ret == RTN_MULTICAST || chk_addr_ret == RTN_BROADCAST))
->  		inet->inet_saddr = 0;  /* Use device */
-
-[Severity: Low]
-This isn't a bug, but the comment just above lock_sock() in
-__inet_bind() no longer matches what happens for SOCK_STREAM:
-
-	 *      In the BSD API these are the same except where it
-	 *      would be illegal to use them (multicast/broadcast) in
-	 *      which case the sending device address is used.
-
-For SOCK_STREAM, some addresses are classified RTN_BROADCAST by
-inet_addr_type_table() but pass the new helper. Examples are 0.0.0.0/8
-and the missing-FIB-table fallback. These now keep the bound address in
-inet_saddr.
-
-Could a short comment explain why stream sockets are excluded here? It
-would make it less likely that a later cleanup restores the clearing and
-reopens the bhash2 bypass.
-
-> diff --git a/net/ipv4/fib_frontend.c b/net/ipv4/fib_frontend.c
-> index 8c123b111b3d8..10edb607d99db 100644
-> --- a/net/ipv4/fib_frontend.c
-> +++ b/net/ipv4/fib_frontend.c
-> @@ -289,6 +289,30 @@ unsigned int inet_addr_type_dev_table(struct net *net,
->  }
->  EXPORT_SYMBOL(inet_addr_type_dev_table);
->  
-> +bool inet_addr_is_mcast_or_bcast(struct net *net, u32 tb_id, __be32 addr,
-> +				 unsigned int addr_type)
-> +{
-> +	struct flowi4 fl4 = { .daddr = addr };
-> +	struct fib_result res;
-> +	bool is_bcast = false;
-> +	struct fib_table *tb;
-> +
-> +	if (addr == htonl(INADDR_ANY))
-> +		return false;
-> +	if (addr_type == RTN_MULTICAST || ipv4_is_lbcast(addr))
-> +		return true;
-> +	if (addr_type != RTN_BROADCAST)
-> +		return false;
-> +
-> +	rcu_read_lock();
-> +	tb = fib_get_table(net, tb_id);
-> +	if (tb && !fib_table_lookup(tb, &fl4, &res, FIB_LOOKUP_NOREF))
-> +		is_bcast = res.type == RTN_BROADCAST;
-> +	rcu_read_unlock();
-> +	return is_bcast;
-> +}
-
-[Severity: Low]
-How are 0.0.0.0/8 addresses meant to be handled here?
-__inet_dev_addr_type() returns RTN_BROADCAST for them before any FIB
-lookup:
-
-	if (ipv4_is_zeronet(addr) || ipv4_is_lbcast(addr))
-		return RTN_BROADCAST;
-
-A 0.x.y.z address normally has no RTN_BROADCAST route in tb_id, so this
-helper returns false for it. inet_addr_valid_or_nonlocal() accepts
-RTN_BROADCAST, so a TCP bind() to a non-local 0.1.2.3 still succeeds,
-even without IP_FREEBIND.
-
-Before this patch, __inet_bind() cleared inet_saddr for such a socket.
-tcp_v4_connect() then moved it with inet_bhash2_update_saddr(), which is
-the same bypass.
-
-With this patch, only the "never clear inet_saddr on SOCK_STREAM" change
-closes this case. inet_saddr stays 0.1.2.3, and connect() now returns
--ENETUNREACH, because __ip_dev_find() fails for a non-local saddr in
-ip_route_output_key_hash_rcu(). Before the patch, connect() succeeded
-with a routed source address.
-
-The commit message describes the saddr change only as covering the case
-"when a missing FIB table falls back to broadcast". Could it also say
-that this change is what closes the 0.0.0.0/8 case? It could also note
-that bind() to these addresses still succeeds while connect() now fails.
-
-> +EXPORT_SYMBOL(inet_addr_is_mcast_or_bcast);
-
-[Severity: Low]
-Is this export needed? The only caller is __inet_bind() in
-net/ipv4/af_inet.c. Both files are always-built-in IPv4 core, so no
-module can use it.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130160424.2650506-1-dmnk%40google.com
+Sebastian
