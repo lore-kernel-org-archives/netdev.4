@@ -1,60 +1,149 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089863;
-	b=HPCmNtSLhl2PZt/x4qxIguEXsVDun9N49x3hinXPf/zi5C6xMrmw5MCffEfOt5rpyEcC
-	 STGnHhCe2eUEfaMty/yfRmh6NsBVlCJayTcOr1EGEjdjKZnw+2iXjCVvmMbnd7pdnO+EL
-	 iv7hpVdd2rAZQT0w8oAy9Vhem+Q6mc65XtOHI5zERhf2+7Ucm3DQBGj4Fz4CLjhFHWe6k
-	 j9wNGA0juKFEELFcWYKHplfVt/DrsvoNKFhc02ZR+eQI4SHb/udCiu6iVcUwbBjUxs927
-	 zo1EWm9G7jEo9Hatam7GM8olFch94T7icLwDTGOshzNcBRpw262BohYcBhZEi1+UPSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089863;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4DlgHX0Hq1L5rg5PSWLZgIcJWEapKTP7QV3PayIaBxA=;
-	b=CCmaLbKU209y5VkNGZDEPmtfaHDNRLnxHl2GGEL+UKnsa7T5LgMQTsr9mIiLpxc5zpTe
-	 iYw7SYGypeNEWwDSp7PyU77328ZFImaFhmxhVleXlha8J6ZjBjXlE9lKQobi02rqp6OPZ
-	 4pkhZgeUDPLlNPJMj6SO+2the0k/iTkg5bXU1iegUVuvNthjw5K/dX6jMb1IyCudJuquo
-	 wqEn6iTfJQt8Q7VE46cwVVmfkVIgebbLIZGKFu8B6unDsEMDi39wyZFyJ/vgrxgUh5pBu
-	 mvScefsrb/khU7xB5cf/Zx9zqW6HsxuH1CyTsQc6oB8qi4OJFwTK4x+bSMnbHMrNT9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjbHkHUX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.1
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796090062;
+	b=KxlUHLxZpW6QRjgRkJ/nOk1IBJUFKQZnJ2MAMGaYlAt77lNUsbafXL5cyux3RzDZVGXv
+	 QPMEX/q0k4ruojASYlV8MmuAmjGhRVbtlGOvxQoC0sMxWMJ40ZqrizXE+DygoREkUXqc1
+	 Pgc9uPwHsVe3aGiqU8TGNHaO9+zPctYqoFrOUrDwaHLeMvyloizJcNri1o9ED4/gZntho
+	 qdNXSQskR5rwwB59nPpqrB9EB12LkPggiAqg9u9eu5JUHxDmzbZRtYTQSYfHsNIZ25cqp
+	 7ZZPODKe3j+JQU/9cX0CpM3HnE0qNq2DdGpA8okE5Hj81PQkZvLyPUuo3Y/f6iBFQIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796090062;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lLPIzMSC6RpjxviEB0Jt4Vit2tnnWNDCNRpXXXi4Wgk=;
+	b=pJN74JaQyUhv7uVsSpiE6YXPSn5z8no7OYxbbNIyua3b3G21jb3LHKXyDl0pBX035DrV
+	 aj6AvuBiF7rSW1NmboMoR5W7qFmUaxfVSWoBcjGzvmTyRHHpGKgJTgInOlQJNzhR9b2Fx
+	 nGKR0qdeCvAomB4DvHZqDC245SBoJOuAi79zzqNlMKy5IpBFCFKWXgJ1VsMu9GE/6Ik7c
+	 rqf3hPpFOoZid6fMYCJBsidlaauKS87m2HKaGjhhA2lzq+nMN1CcPyqefivaqOFTOeMPi
+	 C4UcDNPNppwyT27Qb127QNK2hknGUUzdfhnvYNfJs/xuv6+RZlqdcUiZhDf4ZwjWlYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=l3lzMl06;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.1
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012001.outbound.protection.outlook.com [52.101.66.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B054D606A32F
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 01:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A94D8606A325;
+	Tue,  1 Dec 2026 01:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A94D8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjbHkHUX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7331F00897;
-	Tue,  1 Dec 2026 01:51:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796089863;
-	bh=4DlgHX0Hq1L5rg5PSWLZgIcJWEapKTP7QV3PayIaBxA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IjbHkHUXx7sTFVOndz7LWb0NEzc30QebwmWZMwYAPdB7m3WI00jhqT9uktmjDvzyS
-	 DrXhSmpbhcZ2mME95IyOstl/AxABC+rTCytEw93h+F2Td7cOJAfrR2Q02G20Acdiaw
-	 YO1eTS63wPZRjq0G1CBgxPZPCC6KOnczmJWrFLJWtAE1OpeeLCdOqNX+Zt729gEG5J
-	 1En/ZZ+dXQPnM/gWKRgKFFIhdT5YBdSahWXN7F/WJn+igtlf3iboydxEthgB+dGmES
-	 wtZjFc1rgvGBriyRDpNB2nOmeV3TDm6e8Y7L6zj2UMH1orRMSturo/92oi2b8TMpB0
-	 SLkjGyHv3917w==
-Subject: Re: [PATCH net 14/14] net: phy: as21xxx: Release reset before reading
- ID in match
-From: netdev-bot+sashiko@kernel.org
-To: cristian.ciocaltea@collabora.com
-Cc: ansuelsmth@gmail.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kernel@collabora.com,
- netdev@vger.kernel.org
-Date: Tue, 01 Dec 2026 01:51:02 +0000
-Message-ID: <179608986208.3146.3404338359227024241@kernel.org>
-In-Reply-To: <20261130-as21xxx-fixes-v1-14-1bd2eae6ccbc@collabora.com>
-References: <20261130-as21xxx-fixes-v1-14-1bd2eae6ccbc@collabora.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=l3lzMl06
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=O2eJqwi+9H+reTsQKAADw6vOrTUbJSNbbartRp4Z6gu9mBgpbjeUXd+7CLzNdni8p20wbJ9gU0Y4GiryFLNtdW6FRnJLA/dqdvnI1N1xIEERqRg4s7fRtl6hD05zcshuCOaSsHT7oeznrq7z8iMXlKjfYsobIJhiKy87SDsUgJo/KGr6fAdYxZbv8vE/bvZnIfbuPEzvky1ikrekgasWUiOxDW1iJDCvsb5cQDOWTbD4WBjxnQoO4jCTDcJtWt9/B7653yyZvj6XhbQBvxN7WI3asufdeev3kDObGThDZvuygnIE5jSm7j2UjbvJs6pcoefdjtmooxlMJ3dCHWh6Qw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lLPIzMSC6RpjxviEB0Jt4Vit2tnnWNDCNRpXXXi4Wgk=;
+ b=v9C2jK2hGqfbMQTY23p2bEjoKWu2PQBoCWm+uDbqLtNrfGfGmlXKi+iChrSsI8ZmQTAofSQnIhLKJ1sAdVCK6qdGqMiceAWpZnTkYAc0TJGxWsAxpTJzAds4v5aeg2hWLLejmnRSRglE6zOLdYTxczcvj9cMcJtgck5TEmAM2BlorjDpsQE5Gxwupqj/cfgytNAxzEHQ48hRLTNnn4/j6MC3vJwE1j+WlZ3kzyGC7ysULfhNskHgRu0gKHiarwK0jXg7oQgEKwBG7tIMW78Pn+Ciy2xc6/OOO4FptQAeVrOEcCzU5vha2PaiSFimQpg/ZV6ckl5IJStzrWKwx38OuA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lLPIzMSC6RpjxviEB0Jt4Vit2tnnWNDCNRpXXXi4Wgk=;
+ b=l3lzMl06xFVQ31gwCPeh4iPOZRlsWzhN1AmlNf7Y3pjD2CEpI8WWHAPJf/+lWDS/ryJ6WRrG3Idj8hrDrbsQXOeiSzCorZYCqwAckFoTkjw1h8EF7v52ikTWq9JnCEt4xD16R2X5iB/Lb+oreuQcMdjYQSoTJLzPlDjpKCj2/xCr/P9KSoBJ+dYXI0Rgk46OV+Yg2C7sunjb+YO+SBXW9QgfmNSRV0sR6Ews1nbzblaoooJ7AXNSZbYPxghf4995T449sjR6nrBoCUttuREE5ibRGUlhwjHIFWwB0yJfqi44tT0R3Bo+sP+4ONXaY/UCFWBwilcGUFQXsdeP6Yj3FA==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by GVXPR04MB10449.eurprd04.prod.outlook.com (2603:10a6:150:1dd::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 01:54:18 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 01:54:17 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
+CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
+	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Richard Cochran
+	<richardcochran@gmail.com>, "imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Clark Wang
+	<xiaoning.wang@nxp.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)"
+	<daniel.baluta@oss.nxp.com>, "frieder.schrempf@kontron.de"
+	<frieder.schrempf@kontron.de>
+Subject: RE: [PATCH net-next V2 6/7] net: enetc: add i.MX952 ENETC support
+Thread-Topic: [PATCH net-next V2 6/7] net: enetc: add i.MX952 ENETC support
+Thread-Index: AQHdflSzFkk6DAuEJEetjOFYFfkbvbdHcEaA
+Date: Tue, 1 Dec 2026 01:54:17 +0000
+Message-ID:
+ <AS4PR04MB9338AC2598F9F8ACC4363F4E884D2@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261127094729.1061755-1-xiaoning.wang@oss.nxp.com>
+ <20261127094729.1061755-7-xiaoning.wang@oss.nxp.com>
+In-Reply-To: <20261127094729.1061755-7-xiaoning.wang@oss.nxp.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|GVXPR04MB10449:EE_
+x-ms-office365-filtering-correlation-id: 58b723de-e909-421b-84e8-08df4f4e0295
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|7416014|376014|38070700021|56012099006|10067099003|22082099003|18002099003|4143699003|11063799006;
+x-microsoft-antispam-message-info:
+ WEkoPGFkTq1TKbQmlfqRX5ILm1bjAvcFJfTYPI2Qfty8NdX0rcS6bKdvTXQR6hyfenlY+54amFtFcM1KlLkXX1coKoIpBPL9vaKJanrINbq0LqsKkHa/KnvDmrzwPNhDbwxp+3jpWptLh6m6cWv20YAnlbfRkXXoUPnZS2FTK2QrazujlePMp6R3qkGh7itu53v+/T0vh1zRT4fj9G5SkNClFr2AR5blU3hLevIZDrZS5Jag2JABRC4dMxZ0nn6/IUm8rEel+OJDTe6MyUa1Rp3eNCPYgGwIW5/rEZZy89EY48+SRtCquh2hoXKocpiwWagNSaIqMTgrp1J+bm414+gdGeackFHdVSq125Sz4lr2wMX2Pi5evgmIRsioGDNNl5gntj+bcXWM1lgnn/ajIlgUNRlNF8RLaAEmjHLf95i5VO58qhtou/Ap5SLlWS5Bo6ImDs4taZDHhgYLFh1kvdkc8Dax4WxR7ua776DDy1ykBpfJbrZF0STcd8dGdw8utOTjWfdkla+R3aPeZPee/okuIb3quLbaJ7M7Ip9a8NKvinx4gj5O5yhFdBqMLSIW053lGlXPvSvG485cPT1Ezj2fdaLVOBJvfyO9SlUSUaUic+060n2KDNguwSnFR5HUorPvPVwYNOFnQ0x1+/Uq93H9aB2KueCk/w/6bSv5xw8Xl1/Jcx3o+cV8B8/iHNvabAcPDTQX95beZ5tGfYgbP1cwEKweyl1m54UXPsoaPIU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS4PR04MB9338.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(7416014)(376014)(38070700021)(56012099006)(10067099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?lpD8zP2u03MPvw69vIpjRm3mtFf6cfGdmFTz+5CsQfBEOgCpPnekd3dfPui8?=
+ =?us-ascii?Q?2IlunO+jh+53sczu+wo7dGQlR8ecLecGypduqZ2b7t56YB/M03xhfKKoUeNX?=
+ =?us-ascii?Q?fo/LtQkT81D/yVpyHXHEv3gS8DVRayMHYPrrrBODwzu6APaVXWt3/vq9+apO?=
+ =?us-ascii?Q?1dLpjTM+P7KrfLiXc7SDTFW3DYv9V8oFeuOr9cIFsN0rVjOBTrUVCV79YbQN?=
+ =?us-ascii?Q?ssxnb8TrpTGetC8gIovo5O4zkC2d8msSFE08FW9eumee+4HV8GwCq3ip5Y59?=
+ =?us-ascii?Q?X4tRd5bXO8T2Fq+/BOLReevnMCE61p3qSKQB6AlNfNJ5LRV7lelVOfzqjVf0?=
+ =?us-ascii?Q?sTape6apbbJYtk8/2UvOq42UU5WTTPN+DFIQX97n/GOd7HYDxCd9nFzCY83F?=
+ =?us-ascii?Q?X8B3FTFiY5SnvjsEEZwGxUJ0LrS1WUe6uS2LJEjbed9u/cq42asfwBEK28M0?=
+ =?us-ascii?Q?GWUEX5LSswaasx5tHWhq7fWEVoJHTFF8vtzGsGKZjkC1QLpEpDeYsUqynX6r?=
+ =?us-ascii?Q?RUYuT0DffU+NObtJYc7B8yTM6cjbMEVWbxsXISFTCod0/zwui5Oq6Owb7+Sx?=
+ =?us-ascii?Q?OOZ3nmbS4u6SC+o6fha7K75IojJ9tufnkbNFuOn0qZP1xIylhdiQ37vvi2FJ?=
+ =?us-ascii?Q?42GQxCFMC2rA5F2L7z8YcYlwWdv3zxDPcAq+XZYObjilhvMcz219Pw6vMjJK?=
+ =?us-ascii?Q?ffXlLP62Sw2P2WECc18dVGdVW19SLjMYY1b8jwQ1jQC0mW2BJTCFdW+LfSU4?=
+ =?us-ascii?Q?qGDwWhW01rYJiffjlXPGjAtoyEKN07BkXzqT0E+jbHjUYlevNRQCFoGepcI7?=
+ =?us-ascii?Q?gTOISvB6sfHA4aPM7eUt+TydOcqCd/MC2DsJ/L4JvQsiSolHgjT0StKU2AAY?=
+ =?us-ascii?Q?DOJAL54hID5YAEt6jKMPM2dSg26zK55uFQ4Q+M8qo5GNJOCQQfE78f+1VsBY?=
+ =?us-ascii?Q?lwxvfG7DihJPUt42pXTWfRY7XUtk8IuHzxLqjkv0fzzvXZRrpRyHka2+d1me?=
+ =?us-ascii?Q?8mEA+rf5xbeLRGpxCO/yGVQh7IUhJ8/e+OJqhvwakbIy5M0vvjYRk0B6JzGn?=
+ =?us-ascii?Q?OM90YmTUHACoexk1j/2MK1+tQWrrB0WJSXYZZOAgENwmlV2QNI+nX4HIhkZ/?=
+ =?us-ascii?Q?+TnHTlJJQy67/46rdcuLxRusf0DOb77xXhDmuT2lBlXej3GOzaGK5537x9/j?=
+ =?us-ascii?Q?REP5XcrjY0sFZ2GhzEAiOdfaxqC71TDAkBrf7y38oNn0zpgG6C1J/XUezF/5?=
+ =?us-ascii?Q?xnB1PFe7OAGDoUZBbIzfsyqBE7LMUXXdS13Zic9lOPKvgHy0Xdh7Zbt2Yd2f?=
+ =?us-ascii?Q?SXvC+aWfZgCYXPpEES7IlvqH/IPOuFjFc8rtJY48p1GM3ajsv2mayho11GT9?=
+ =?us-ascii?Q?vtAWptAlFysPX2tralT2nbJG84b6hQuMvu1EdmZnaAQ0bpqpWvxiFfY1h4cm?=
+ =?us-ascii?Q?KYM8VHv6fW3o8LUJpzlrP0IpcyURUk/0Vwt84HNsLJzEfbg5GVa/I9dBjnum?=
+ =?us-ascii?Q?DHtmUETGL1Spfmtqo4lHZmAEjQxCaN1VStBmjGvlULiwvJSYoHenGE9WxRta?=
+ =?us-ascii?Q?dNhAr/Ryj2zohHFONHYYsyPn/KSayq9IslU1RH38vhaqxaSEMb/ICFH+Is90?=
+ =?us-ascii?Q?TKD2FrlOt9Pr/mM/yra3b0wEaabhnVbKOiMDqIyulQdVXDJrPjxgRmq+TECc?=
+ =?us-ascii?Q?yBNKVQ8K2Yi1FYlt8vWdxsVizl7yrhtUYnnMb10RtT47HXLb?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,157 +153,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 58b723de-e909-421b-84e8-08df4f4e0295
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 01:54:17.8838
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 5/d6A0ucxs0qpzqVwfggvW6mCdkCpq5cCoBg7jhCCvXV2rLKvMXiEQbXt2U4+7oI0U5vzflGoxJAwveN3OvgWg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10449
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+> +#define ENETC_CLK_133M		133000000ULL
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+Using 133333333 is more precise. It would also be best to add a
+separate patch to change ENETC_CLK_333M to 333333333.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+>  #define ENETC_CLK_333M		333000000ULL
+>  #define ENETC_CLK_400M		400000000ULL
+>  #define ENETC_CLK_500M		500000000ULL
+> --
+> 2.43.0
 
-- [Medium] The new phy_device_reset(phydev, 0) call in
-  as21xxx_match_phy_device() (as21xxx.c:1203) writes the reset line and…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a
-  serious one.
-
---
-
-net: phy: as21xxx: Release reset before reading ID in match
-
-This patch deasserts the PHY reset in as21xxx_match_phy_device() before
-the PHY ID is read from the hardware. Without it, a PHY that phy_remove()
-left in reset reports an invalid ID on rebind and never matches. Once out
-of reset, the PHY reports the generic ID again and the existing firmware
-loading path runs.
-
-> diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-> index 5eea6baa75bfc..761458c606a26 100644
-> --- a/drivers/net/phy/as21xxx.c
-> +++ b/drivers/net/phy/as21xxx.c
-> @@ -1196,6 +1196,12 @@ static int as21xxx_match_phy_device(struct phy_device *phydev,
->  				   PHY_VENDOR_AEONSEMI))
->  		return genphy_match_phy_device(phydev, phydrv);
->  
-> +	/* phy_remove() leaves the PHY in reset and only phy_probe() releases
-> +	 * it, so release it here to be able to read the ID on rebind. No-op
-> +	 * if there is no reset or it is already released.
-> +	 */
-> +	phy_device_reset(phydev, 0);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The
-comment above says "only phy_probe() releases it". Doesn't phy_init_hw()
-also release the reset on a PHY that is still bound to the as21xxx driver?
-
-phy_detach() always asserts the reset, but it only releases the driver
-when genphy is in use:
-
-drivers/net/phy/phy_device.c:phy_detach() {
-    ...
-	if (phydev->is_genphy_driven) {
-		...
-		device_release_driver(&phydev->mdio.dev);
-		phydev->is_genphy_driven = 0;
-	}
-
-	/* Assert the reset signal */
-	phy_device_reset(phydev, 1);
-    ...
-}
-
-On the next phy_attach_direct(), the as21xxx driver is still bound, so
-neither match nor probe runs. phy_init_hw() then deasserts the reset:
-
-drivers/net/phy/phy_device.c:phy_init_hw() {
-    ...
-	/* Deassert the reset signal */
-	phy_device_reset(phydev, 0);
-    ...
-}
-
-The commit message says the PHY comes out of reset with its firmware
-unloaded. aeon_firmware_load() is only called from
-as21xxx_match_phy_device(), and the driver has no .soft_reset.
-as21xxx_config_init() only clears priv->top_spd:
-
-drivers/net/phy/as21xxx.c:as21xxx_config_init() {
-    ...
-	priv->top_spd = 0;
-
-	return 0;
-}
-
-Would the bound driver then send IPC commands (config_aneg, LEDs and so
-on) to a PHY with no firmware running?
-
-In that case aeon_ipc_wait_cmd() would time out, and priv->parity_status
-would no longer match the hardware. The IPC parity sync, PTP clock enable
-and DPC RA setup done in as21xxx_probe() would also be lost and never set
-up again.
-
-A plain ifdown/ifup looks enough to reach this on MACs that connect the
-PHY in ndo_open and disconnect it in ndo_stop. stmmac is one example: it
-calls stmmac_init_phy() at open and phylink_disconnect_phy() at release.
-It needs a board that describes a reset GPIO or reset controller for the
-PHY. The match-time deassert added here does not cover that path.
-
-[Severity: Medium]
-Can this new call race with other reset writers on the same PHY?
-
-as21xxx_match_phy_device() is called through
-__driver_attach()->driver_match_device()->phy_bus_match() before
-device_lock is taken.
-
-phy_attach_direct() probes genphy through phy_probe()->phy_device_reset(0),
-and phy_detach() asserts the reset. Both run under RTNL only, so nothing
-seems to serialize them against the match path.
-
-mdio_device_reset() does an unlocked check-then-act. It only stores
-reset_state after it has driven the line and slept:
-
-drivers/net/phy/mdio_device.c:mdio_device_reset() {
-    ...
-	if (mdiodev->reset_state == value)
-		return;
-
-	if (mdiodev->reset_gpio)
-		gpiod_set_value_cansleep(mdiodev->reset_gpio, value);
-    ...
-	d = value ? mdiodev->reset_assert_delay : mdiodev->reset_deassert_delay;
-	if (d)
-		fsleep(d);
-
-	mdiodev->reset_state = value;
-}
-
-Take an unbound PHY held in reset (reset_state == 1). Could this sequence
-happen?
-
-  match path (modprobe)          ifup / ifdown path
-  mdio_device_reset(0)
-    GPIO = 0
-    fsleep()
-                                 phy_probe()->mdio_device_reset(0)
-                                   GPIO = 0, reset_state = 0
-                                 phy_detach()->mdio_device_reset(1)
-                                   GPIO = 1, reset_state = 1
-    reset_state = 0
-
-The line would then be asserted while reset_state says it is released.
-Every later phy_device_reset(phydev, 0) from phy_probe(), phy_init_hw() or
-this match call would return early.
-
-Wouldn't that leave the PHY stuck in reset, which is the state this patch
-is meant to fix?
-
-Before this patch, the match path only did MDIO reads under the bus lock
-and never touched reset_state.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc%40collabora.com
