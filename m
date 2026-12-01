@@ -1,70 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796093617;
-	b=F2pRqY+NCCTX88RcpgUkKgh1HjRrcu68M0hTv4kVQdaTBGQ87QlqA7mqCJI5vaIVIV5E
-	 2e/c74saUYnGWl++4/Oy898kg1QyRex8BMyWxp3E4xNuvWiiNw25eOuACpGU6mYOaJFoO
-	 zV5Nnk4EkpVzagHUf3JwVq3YcBdJ3ET0Q6cSB72aQZhIblGKiEz+mi7rk3BiTBLcLPYFh
-	 Kc5yOLT4NWHxl37v1jYp1qtpZ8tg93XYbWpTi3e51+UK7x1OMbD4jYky+vcyrU6yME3Mz
-	 I7NV98TToSQZ6Xyhu8uI6IHB6IvWsq0EBmz+JwwWN04I7ZCMBo1qPOk/wuu7abIpFLQ==
+	t=1796093659;
+	b=ZcjaEkBAncySUnXwlMCMkTtiZH9+ABZRrvjlAZZNv0QNbZWEkrDMZext6SA1BqHbibXn
+	 UOzEN69IFmixlv+6xRfFAsSZh0XRQz4t/veE4TLlqNuBe+SIcRlDmc17qdHk1m4sxgRfE
+	 crARsGxZdGeLfXS9zTIxz/ScYZO9hijA6CCIAUQT1WtEqEGN7qYZUnQUmqMcZHOuwkFUC
+	 KHqA5bT/qgdh0z5cbRGYAJRS43/1Ky8Hy+F0LdPSR2iF4kVqH/4Ck8YCIi785pjalMCvV
+	 uZP+0qgvmNMyRixKa+QHkpxweTEMwp2BqVHL3koF+AS4GB94itoWXPQWbh29z9IepVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093617;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yP+Jh9D2L6cf4oouoLPIfJun0kylTDrzdzuej5TSfUM=;
-	b=VtB/50iyY52z9ILtj8QO8eNuCVce5C/+Z+UTcoi0ORiUadXoT9xIoFBXWrLLa0g6gxAC
-	 mKv/XpK0K3UAn76cfkMVSjxbj6iUhoVy6eBRFIWx23asbL4oQHTnAgVWgFGnD6mGVAFou
-	 CfNixhw9jwW+qg392gtHvVkT+BhGF4F0OvHSKhls8j+ar6QGK+5NKSgyJaLD8It/Px6K+
-	 8AIU6OHl5GXbJlGwpYIFWXf5B+RD+ePTz2hDBvS1xK71FwCJsGHSCC5fuT/VL7kTt/kUl
-	 X6NNuUa1lTausV+RJn4vywWNzPlC/Rh3Cd1I3QxBSGyATe0HUNSs94J1vdncPXuw3dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XwkJzQrNBsB97OuYp4CajwQJej1UXwyZBQoW5J/cEFI=;
+	b=RtT7eu11+GvvclSGqG2pB9eKOd6ksYESqn4PjoMBgrK1lFM+08L8vwrk18RTa94YlpE+
+	 COFydfHrH50BIRfjMlqDU+hnQlA3/82bnWcH7c8kAIV149dgagrTX3BrmFMrFOqW1M7kt
+	 /LHq64TxwwrZxvGFZanYGkchHjNyXCIkpOiymxKCbxatYQu+Ctb8XupZIPCLDMkxwWFsA
+	 IPYJ4klGySULPPVOWUl+0VMHIhDcNrbNKTAe6LOqDnUc4xtxbaHd9LEGAJZtKckRIzQp0
+	 bbngwifFl9q3jB76UIlMT+MGSaUq21GnfRmNmTBuiRZUBuJ1HgMHGQv0K+PxgcWAHdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoOdDE2P;
-	arc=none smtp.remote-ip=91.218.175.190
-Received: from mta0.migadu.com (out-190.mta0.migadu.com [91.218.175.190])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KpDiTbWR;
+	arc=none smtp.remote-ip=209.85.160.200
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4728C606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 02:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4728C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EE6606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 02:54:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50EE6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hoOdDE2P
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=X1K0gD0b/sNJe2kIToYzkHHNog6yR1MwrM5fdniMR5k=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796093613; v=1; x=1796698413;
- b=hoOdDE2Pb6D+MSX1btgxSzljlYZ5H4Ry/Yiw38Gr1o51veVoJkCEtgygDDljF23EzLFbVyGY
- nq0/VXK6qxVtMZmQwhDdmnm9htx/LOq3B/qQ0CobIeGz2ao22CP/H8DAU5pFrx3LRU9Xqu5WldT
- 7t9NmMDR+2+bhn+VB0+5i/k8=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 0c7c75fa7ccb709c;
-	Tue, 01 Dec 2026 02:53:33 +0000
-X-Mizu-Trace-ID: 0c7c75fa7ccb709c
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 1 Dec 2026 10:53:21 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>,
-	Andrea Mayer <andrea@common-net.org>
-Subject: Re: [PATCH net-next v5 5/5] selftests: seg6: add PSP flavor testing
- for SRv6 End.X
-Message-ID: <aw42oTMEOCMvC22o@fedora>
-References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
- <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
- <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KpDiTbWR
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55db3f05536so93591581cf.3
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 18:54:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796093658; x=1796698458; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XwkJzQrNBsB97OuYp4CajwQJej1UXwyZBQoW5J/cEFI=;
+        b=KpDiTbWR/PIzN/iogn/Sv/lSy8LCNjQrtK0/O52LR3QA1mCsR1IONehEuqciQoa7LN
+         WGdyFsJQZALI79TDyJz3PZFObL08UYeogg55DpqWGypoNYR1TQvuTu0H9g91kroJWLTI
+         Fl6E33X5duaT1U1T3wccDZ/bgxQj4MZ9ZEPmYozdy7LuufKNJzt352lil9K1v2cjf9Rw
+         nhh4eb+NmWiN+FcXr85kd2aXxcoCwItssIbqi83mL5Q5267vDm79h09EsTJdMaD41264
+         TzD4T8Z/pAEsZ4pxOH9zYQEIewWpgEsxWESRA2vKgGdqBoR333g8PKloL9QSrBNUQDAv
+         +mag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796093658; x=1796698458;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XwkJzQrNBsB97OuYp4CajwQJej1UXwyZBQoW5J/cEFI=;
+        b=XQPTj1lAy5YKA/C91ePDIO1ySiLwp/I7lpiVReSRae91/dc13pk9U5rlyCbHXhFvvw
+         GS1qUKlxHSdZJkRMHUfST+7VDM+55ERsokQM0SscPmCQjNFrjMRwEkWJ1oVR4TPdVqMm
+         7K3jJUl991qICn44LQarAZRDoY+ATUxwzWwUOTs0Xfg3jlCQM15gWtzpiZOYIbTo5UTi
+         aySYWRL25m9z2w9dTD27ymCk8Dda2JWUK1PzE1PchqN2zwDYx33MmjBWSkaICTfHpmcy
+         WDamU4aJydqDUBxwWdmzTaAH7L+pKRbzicH6zY7S2pBvuVyJAfUObUl5p3z+IEgNrJzo
+         XyQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBvzs1zBuA1j8EBT+ZjNaBw+FM1+Byb5is2cv25VqPa8b2v+hN83MDbOVdf6qbudPBCle8y30=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vUDs18+14RRoU+ltqdWqqc8RmvFfH6YzVpiV6u8Is6We+/ltV
+	WLSTtz94mct48njP2WjTWff2TJ5fx9yEuSHquZzIoG/cwQiAbJ6UHQKJ2h9n7CjyDllSElpCjoY
+	gGvZEP7OPog==
+X-Received: from qvhh8.prod.google.com ([2002:a05:6214:da8:b0:920:f726:dc37])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1212:b0:535:a5fc:3b53
+ with SMTP id d75a77b69052e-55d76b25bdcmr691071041cf.63.1796093657865; Mon, 30
+ Nov 2026 18:54:17 -0800 (PST)
+Date: Mon, 30 Nov 2026 21:54:17 -0500
+In-Reply-To: <179550535135.21127.16258389542236461283@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,245 +77,103 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
+Mime-Version: 1.0
+References: <179550535135.21127.16258389542236461283@gmail.com>
+Message-ID: <willemb.db8d33da2b70@google.com>
+Subject: Re: [PATCH net v2] net/smc: serialize clcsock release against CDC
+ receive path
+From: willemb@google.com
+To: Qican Ma <goonsomeway@gmail.com>, alibuda@linux.alibaba.com, 
+	dust.li@linux.alibaba.com, sidraya@linux.ibm.com, mjambigi@linux.ibm.com
+Cc: tonylu@linux.alibaba.com, guwen@linux.alibaba.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Hi Andrea,
-On Tue, Dec 01, 2026 at 01:14:21AM +0100, Andrea Mayer wrote:
-> On Thu, 26 Nov 2026 14:27:27 +0800
-> Hangbin Liu <hangbin.liu@linux.dev> wrote:
-> 
-> Hi Hangbin,
-> thanks for the v5, and for all the work across the versions.
-> 
-> The main points are on the commit message, setup_rt_unreachable() and
-> the probe helper. The rest are smaller points.
+Qican Ma wrote:
+> In smc_cdc_msg_recv_action(), receiving a close or senddone flag writes
+> RCV_SHUTDOWN to smc->clcsock->sk->sk_shutdown while holding only
+> bh_lock_sock(&smc->sk). Meanwhile __smc_release() drops the socket lock
+> and calls smc_clcsock_release() (which clears smc->clcsock and calls
+> sock_release() under clcsock_release_lock) before calling
+> smc_conn_free(&smc->conn). Even on paths that call smc_conn_free() first,
+> an in-flight SMC-R softirq that already looked up the connection in
+> smc_cdc_rx_handler() can still enter smc_cdc_msg_recv() concurrently with
+> smc_clcsock_release() and dereference or write through a freed clcsock.
 
-Thanks for your review. I'm really not good at documentation :)
-I appreciate your help. I will update them with my best effort.
+> Free the SMC connection before releasing clcsock in __smc_release(),
+> matching smc_close_active_abort() and smc_close_passive_work(). Because
+> smc_conn_free() sets conn->freed = 1 while lock_sock(sk) is held and
+> release_sock(sk) synchronizes on sk->sk_lock.slock before
+> smc_clcsock_release() runs, checking !smc->conn.freed under
+> bh_lock_sock(&smc->sk) in smc_cdc_msg_recv() guarantees that no CDC
+> handler accesses smc->clcsock once smc_clcsock_release() can start.
 
-> 
-> > From: Hangbin Liu <liuhangbin@kylinos.cn>
-> >
-> > Add an End.X flavor scenario to srv6_end_flavors_test.sh that applies
-> > the same PSP policies as the End scenario, alone and combined with
-> > NEXT-C-SID, with every node bound through its adjacency (e.g. 4>2 for
-> > rt-4 towards rt-2, 2>h towards the host).
-> >
-> > Teach the policy helpers about <nodeid:op:act> elements:
-> >   - __get_srv6_node_id() and __get_srv6_adjacent_id() return the node
-> >     and adjacent id
-> >   - __get_srv6_rtcfg_act() extracts the action
-> >   - __get_srv6_act_cfg() derives the End.X next hop (nh6)
-> >   - __get_srv6_param() takes the behavior parameter (adjacency for
-> >     End.X, 0 for End)
-> >   - __get_srv6_func() picks the Function for an <act> <op> pair
-> >   - build_csid()/get_rt_sid() encode the parameter and adjacency into
-> >     the SIDs (e.g. fcbb:0:34a9:: is End.X on rt-3 towards rt-4)
-> >   - __check_srv6_rtcfg() validates each element node against the
-> >     behavior with a per-act regular expression
-> >
-> > Reuse the existing psp and next-csid,psp helpers for End.X, and add a
-> > consumed-SRH test that inserts the extra SRH on the ingress router,
-> > since the End.X policy forces the next hop.
-> >
-> > Install unreachable routes in table 90 for the next SID of each End.X
-> > hop under test, so that a broken End.X that falls back to End fails the
-> > lookup while a working End.X still forwards via nh6.
-> 
-> If I read the setup right, the routes are not for each End.X hop,
-> only for the ones on rt-3 and rt-4 from hs-1 to hs-2. These seem to
-> be enough, as on these hops the packets take the paths of
-> input_action_end_x() without flavors, with the RFC 8986 flavors and
-> with the NEXT-C-SID shift. Thanks also for the route on rt-4 for
-> (i.c), which is the one for the shift.
+> Found with an LLM-assisted code review tool and verified by inspection on
+> v7.4-rc4 (b6a9fa34ce4). Build-tested only; not runtime-tested due to lack
+> of an SMC-R/SMC-D setup.
 
-Yes, I will update it.
+> Fixes: b38d732477e4 ("smc: socket closing and linkgroup cleanup")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Qican Ma <goonsomeway@gmail.com>
+> ---
+> v2: resend via direct SMTP to fix line-wrapping corruption in v1;
+>      verified clean git am on net/main both standalone and on top of
+>      Bryam Vargas's v9 CDC cursor bounds series.
 
-> 
-> >
-> > Extend test_kernel_supp_or_ksft_skip() to probe End.X psp as well as
-> > End psp. Failures after a successful probe no longer abort the run, and
-> > when End.X psp is missing the scenario is skipped through
-> > log_test_skipped() so it still appears in the summary. iproute2 already
-> > supports the PSP flavor with End.X.
-> >
-> > Add the packet path to each test section so the route taken by the
-> > traffic is clear.
-> >
-> > Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> > ---
-> >
-> > Hi Andrea, The changelog line is getting extremely long. Please let me
-> > know if you'd like me to split this into smaller pieces. Thanks a lot
-> > for your kind review.
-> 
-> To me most of the changes look tied together. The new helpers are
-> added for the End.X elements, and without the End.X scenario their
-> End.X parts would have no user.
-> 
-> One part that could be split out is the read back of the route in
-> the probe. It also applies to the End probe, which is already in the
-> tree, so it could be its own patch, before this one.
+>   net/smc/af_smc.c  | 4 ++--
+>   net/smc/smc_cdc.c | 3 ++-
+>   2 files changed, 4 insertions(+), 3 deletions(-)
 
-Sorry, which probe do you mean? I didn't get.
+> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
+> index bfc0c7e71a1..1d8a602729c 100644
+> --- a/net/smc/af_smc.c
+> +++ b/net/smc/af_smc.c
+> @@ -313,13 +313,13 @@ static int __smc_release(struct smc_sock *smc)
+>   	sk->sk_prot->unhash(sk);
 
-> 
-> Just an idea on the length of the message. The other paragraphs
-> already say what the tests cover, how they catch an End.X that falls
-> back to End, and when they are skipped. IMHO the list of the helpers
-> is the part that could be shorter, for example a few lines on what
-> changes in the elements and in the SIDs, such as the adjacency in
-> the End.X SIDs (e.g. fcff:3::400a, fcbb:0:34a9::).
+>   	if (sk->sk_state == SMC_CLOSED) {
+> +		if (!smc->use_fallback)
+> +			smc_conn_free(&smc->conn);
+>   		if (smc->clcsock) {
+>   			release_sock(sk);
+>   			smc_clcsock_release(smc);
+>   			lock_sock(sk);
+>   		}
+> -		if (!smc->use_fallback)
+> -			smc_conn_free(&smc->conn);
+>   	}
 
-Will do.
+>   	return rc;
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 32d6d03df32..499a2473b79 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc,  
+> struct smc_cdc_msg *cdc)
+>   {
+>   	sock_hold(&smc->sk);
+>   	bh_lock_sock(&smc->sk);
+> -	smc_cdc_msg_recv_action(smc, cdc);
+> +	if (!smc->conn.freed)
+> +		smc_cdc_msg_recv_action(smc, cdc);
+>   	bh_unlock_sock(&smc->sk);
+>   	sock_put(&smc->sk); /* no free sk in softirq-context */
 
-> > [snip]
-> > +# Set up an unreachable route on a router so that a lookup of the next SID
-> > +# fails under End, while End.X still forwards via its adjacency (nh6).
-> > +# args:
-> > +#  $1 - router to configure
-> > +#  $2 - adjacent router, or a NEXT-C-SID node list (e.g. "4" or "4>2,2>h")
-> > +#  $3 - operation <op> of the element (e.g. "psp" or "next-csid,psp")
-> > +setup_rt_unreachable()
-> > +{
-> > +	local rt="$1"
-> > +	local adj="$2"
-> > +	local op_type="$3"
-> > +	local net_prefix
-> > +	local devname
-> > +	local nsname
-> > +	local sid
-> > +
-> > +	nsname="$(get_rtname "${rt}")"
-> > +
-> > +	case "${op_type}" in
-> > +	"psp")
-> > +		sid="${LOCATOR_SERVICE}:${adj}::/32"
-> > +		devname="veth-rt-${rt}-${adj}"
-> > +		net_prefix="$(get_network_prefix "${rt}" "${adj}")"
-> > +		ip -netns "${nsname}" -6 route \
-> > +			change unreachable "${sid}" \
-> > +			table "${LOCALSID_TABLE_ID}"
-> > +		defer ip -netns "${nsname}" -6 route \
-> > +			change "${sid}" \
-> > +			table "${LOCALSID_TABLE_ID}" \
-> > +			via "${net_prefix}::${adj}" dev "${devname}"
-> > +		;;
-> 
-> This case changes the underlay /32 into an unreachable route and
-> restores it in the defer. As in the next-csid,psp case below, an
-> unreachable route for the exact address, e.g. fcff:4::2af1, would
-> leave the underlay /32 as it is. Or am I missing something?
+     smc_conn_free() sets conn->freed = 1 (net/smc/smc_core.c:1287) under
+     lock_sock(sk) without holding sk->sk_lock.slock, whereas
+     smc_cdc_msg_recv() now reads smc->conn.freed concurrently under
+     bh_lock_sock(&smc->sk). Even though release_sock(sk) synchronizes on
+     sk->sk_lock.slock before smc_clcsock_release() starts, the concurrent
+     write and read are not mutually excluded and will trigger a KCSAN data
+     race. Use READ_ONCE(smc->conn.freed) here paired with
+     WRITE_ONCE(conn->freed, 1) in smc_conn_free() (and WRITE_ONCE() in
+     smc_conn_create()).
 
-The psp and next-csid,psp use different unreach route
+>   }
+> --
+> 2.50.1 (Apple Git-155)
 
-psp use fcff:4::/32 or fcff:2::/32
-next-csid,,psp use exact route like fcbb:0:42a9:20a9:: or fcbb:0:20a9::
 
-The previous routing on rt3 for End is
-fcff:4::/32 table 90 via fcf0:0:3:4::4 dev veth-rt-3-4
 
-I changed it to unreachable so End.X doesn't read the nh via it.
-
-> 
-> > +	"next-csid,psp")
-> > +		sid="$(build_csid_container "${adj}" "End.X" \
-> > +			"${ENDX_CSID_PSP_FUNC}")"
-> > +		ip -netns "${nsname}" -6 route \
-> > +			add unreachable "${sid}" \
-> > +			table "${LOCALSID_TABLE_ID}"
-> > +		defer ip -netns "${nsname}" -6 route \
-> > +			delete "${sid}" \
-> > +			table "${LOCALSID_TABLE_ID}"
-> > +		;;
-> > +	esac
-> > +}
-> 
-> If the /32 is not needed, why not make the function take two
-> arguments, the router and the element of the next SID, as in the
-> Policies? For example:
-> 
-> 	setup_rt_unreachable 3 "4>2:psp:End.X"
-> 	setup_rt_unreachable 3 "4>2,2>h:next-csid,psp:End.X"
-> 
-> The SID could then come from get_rt_sid() or build_csid_container(),
-> as in __setup_rt_policy().
-
-The when defer the PSP route, we need nh6 addr and device name.
-If we take the total element like "4>2:psp:End.X", we still need
-to get the  "4>2" part first then call __get_srv6_adjacent_id() to
-get the "${adj}", I think it takes 2 more efforts.
-
-I can make the function take 2 arguments if you want.
-
-> 
-> > +	setup_rt_unreachable 3 4 "psp"
-> > +	setup_rt_unreachable 4 2 "psp"
-> > +	setup_rt_unreachable 3 "4>2,2>h" "next-csid,psp"
-> > +	setup_rt_unreachable 4 "2>h" "next-csid,psp"
-> 
-> If the function keeps its three arguments, the exact address could come
-> from "4>2" in $2, and "2>h" would keep the two calls in the same form:
-
-Hmm, you want to add exact unreach route for PSP. e.g.
-unreachable fcff:4::2af1 on rt3? That OK for me. I think
-unreachable fcff:4::2af1 and unreachable fcff:4::/32 take the same effect
-on rt-3, no?
-
-> 
-> 	setup_rt_unreachable 3 "4>2" "psp"
-> 	setup_rt_unreachable 4 "2>h" "psp"
-> 
-> "psp" can stay, as it is already the <op> of the element of the next
-> SID, 4>2:psp:End.X.
-> 
-> > [snip]
-> > +test_kernel_supp_or_ksft_skip End psp
-> > +test_kernel_supp_or_ksft_skip End.X psp && HAS_ENDX_PSP=true
-> 
-> Here the helper exits for End and returns for End.X when the action
-> is not supported, but its name says that it skips. In v4 the probe
-> was inside this helper, while in v5 it is on its own, in
-> __test_kernel_supp_or_ksft_skip(), and returns on every path. Could
-> the probe be renamed, for example to check_kernel_support(), and called
-> directly by the End.X line, as check_srh_match_support() is? Then the
-> helper could always exit when the probe fails, and the test results
-> stay the same:
-> 
-> 	# Exit with ksft_skip when check_kernel_support() fails, e.g. when
-> 	# the action with the flavor is not supported.
-> 	test_kernel_supp_or_ksft_skip()
-> 	{
-> 		local action="$1"
-> 		local flavor="$2"
-> 
-> 		if ! check_kernel_support "${action}" "${flavor}"; then
-> 			exit "${ksft_skip}"
-> 		fi
-> 	}
-> 	...
-> 	test_kernel_supp_or_ksft_skip End psp
-> 	if check_kernel_support End.X psp; then
-> 		HAS_ENDX_PSP=true
-> 	fi
-
-OK, with this, the End is the only caller of test_kernel_supp_or_ksft_skip().
-Maybe let End also calls check_kernel_support and exit directly? e.g.
-
- 	if ! check_kernel_support End psp; then
-		exit "${ksft_skip}"
-	fi
- 	if check_kernel_support End.X psp; then
- 		HAS_ENDX_PSP=true
- 	fi
-
-If make it shorter
-
-! check_kernel_support End psp && exit "${ksft_skip}"
-check_kernel_support End.X psp && HAS_ENDX_PSP=true
-
-Thanks
-Hangbin
