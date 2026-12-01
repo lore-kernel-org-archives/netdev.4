@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118141;
-	b=hmDcJRVnlzgCfIifd0aRHrSxhzdsEvBkojdjweC5v2zfy3njF5xJxQ+y/uNTJ5FkflDN
-	 t4mSRt8yRqGnziGFOAVQa9cw623QeY+wp3ckgS9N3rqzxHJQgfpD6A573MRvgXv2f2Nfz
-	 Vsb1Kqb+OlqwkAbt9marDZHEQZ/fVzSNHuon/FVQJNZ1oeQh3/Kjn/IsZ0GMp7Z9g+gWP
-	 Pno7FFc4QAZCfvfZmWNMaA6PUj0hQSfwSPG12JmwPdTgN27zu9ZEvhI6t1IECUrBkJBLK
-	 H+YhrOhygheP2tc4OCmfRkis3Kb5QgqWWBwAsVjdNKxOaHx2vOnJ1d5cbkts0Q49RxA==
+	t=1796118258;
+	b=hd1iMOfVQOcg9wK/q9iJis6ALCmjCoesfsfM11LGxu/v8igmiMjKQiZVNnORjW2rQK05
+	 Xt+JYMWs7l05gOFd2a3IrMski3l68DK9g54lRdPzx0mDTlN3wUm53WLTsMoRTsfjyXABp
+	 HWe5CyesyqhR8XD3Wx4tA3VgY1Ghk+cM76Lufvwu1yXOBW2RMPvmc5osCHE0KjzyTwesM
+	 zy/QNcTProqwwR9lPaPDDo66XNoAngDnMzNg+yawF58N2ej2cSlYqqyLzLyo0SYKVi5xY
+	 DjzNS+QGiuna+isv2nrGoDYvBQnKAypl7a3g9OoQQJKbKJKOxqFd1grzRr4iCHpT/qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118141;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=rvRWo6dqGXMe89+3JrZryLztGAtqp7HKO+XlafHV3aw=;
-	b=0DABEilj5fVCYJpbr3lQZmw84j5hxcTZR98aEyWfEYA9iJQBUlA0wDrOLIec12qCJu6W
-	 Idd0/2W37naG6i+2oQtiOZlOfvXnx1Uu2X7Cvt+sH4UvV0iDuYj3F0ClOhLSfMohipCVD
-	 UQpMpK/juAKxu6FsiSELGTh78UYOnmHLU/JAfb5eMUwOe+aJRm8t6YcFBoPq8dNjDUxxH
-	 26rGLubROA9S2rQg1D4KkI0rwL+BeKEEVDucNQaz5VNLdV38D4ncNMOWRRYni2FNbDrIw
-	 DZpwT4iDE8XFzSoXFCYb+30OR0trfGhsqMUFblGW0HjnLy35FTbgaq7A7bgHEeyacJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118258;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ofStxoao7VML5UGWLc3cpKcV8O9+FkGh+NfPSIa7qwU=;
+	b=gDG2DU2u2Ngxg4qocgctnFxzpJso2Si7y8KcZH9o5yeY17yiH0goace/C7InzDkVh6N1
+	 EN7Aevxoik0FIqOnieODC3P/FTTF14fRlYwv9ilIWA6L/hcqRSxPdV9ibWSXh6ORQuJu2
+	 FY6eggF38ipn/PTCjhUmnperse8aHxf8L7DT64m2I9RKMSc0gLbXo8HoIv2xS3jOa5fDb
+	 7oOALYu/J8OjpBEN7qR6IwaecI0d9nqDle26atQa5JqDVREzgYWchHyxVzfxSTY83YE8V
+	 RODJo5aN/tmcxPUgciBulzmzd74zNUULMUvw/MBynYS8MXf/c46UwA9V1NCGCvMsehA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b6kr1ut5;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.53
+Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8DD606A31A;
-	Tue,  1 Dec 2026 09:42:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF8DD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=b6kr1ut5
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 2BFE24E417EF;
-	Tue,  1 Dec 2026 09:42:19 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id F1DA3603CB;
-	Tue,  1 Dec 2026 09:42:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3811F11EA0B38;
-	Tue, 01 Dec 2026 10:42:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796118134; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=rvRWo6dqGXMe89+3JrZryLztGAtqp7HKO+XlafHV3aw=;
-	b=b6kr1ut5+5Ytxy/Y5fRhBuAYhOd3vyMzVZf/qleZQLqfksKBHeZAtSFNRUWXQIRmEEn0gS
-	a2Db1e3OCAQHqVROCgFApPTI6K8cScXuTtXBWKIZ1lI8yC9aw7YCbJRv7fS8aNwo3IUw93
-	l9IijLVci+1SsSVKAOHOCce141rv4YYrf/kiDofla7XLH1lbPx0kBivNLSBFDvqLRsziwC
-	lIYpCW49jUVrv0avCIJIBV5KU0344h4NQI+1yhFwty1UR6a6sQYOOEaOEZPBWTD3AHpXME
-	+tk5FOktGozTNMhR4WEsA1i/UhTmyrHV3JPfK6iX7sPseGy9mcztZjZn6E3GhQ==
-Message-ID: <0cbf3fdb-3e8c-4bec-afcc-203a5ebaa786@bootlin.com>
-Date: Tue, 1 Dec 2026 10:42:04 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D23606A31A;
+	Tue,  1 Dec 2026 09:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0D23606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06736001|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04611-0.00409288-0.949797;FP=6980782540147139701|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kE3pRqL_1796118245;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kE3pRqL_1796118245 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 17:44:11 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	Frank.Sae@motor-comm.com,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com
+Subject: [PATCH net-next V29 1/3] dt-bindings: net: Document Motorcomm YT8824 PHY package
+Date: Tue,  1 Dec 2026 17:44:02 +0800
+Message-Id: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,49 +65,156 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next 4/4] e1000: disable EEE on a CE4100 PHY under
- phylink
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
- <20261201-e1000-phylink-v1-4-21e6f1c816a0@telaak.dev>
- <692d8ade-7578-4c76-98f0-8329d4226500@bootlin.com>
- <CAPY4CJ7jNYQzHjQZAD9EQdrJPOnXPs-w_sXbnAYSZNuDmg6_Qg@mail.gmail.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <CAPY4CJ7jNYQzHjQZAD9EQdrJPOnXPs-w_sXbnAYSZNuDmg6_Qg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
+Add Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+describing the Motorcomm YT8824, a PHY package containing four PHYs,
+built on top of ethernet-phy-package.yaml.
 
+The binding introduces a new vendor property, motorcomm,package-mode,
+to describe whether the package operates in internal or external mode.
+This is new DT ABI.
 
-On 12/1/26 10:24, Joseph Telaak wrote:
-> Hi Maxime,
-> 
-> On 12/1/26, Maxime Chevallier wrote:
->> I haven't looked too much into that part yet, but this seems like a shortcoming
->> in phylink itself. Can you look into why phylink behaves this way, and
->> if there's no justification, maybe address this in phylink ?
-> 
-> I looked, and it is on purpose. When phylink gained EEE management in
-> 03abf2a7c654 ("net: phylink: add EEE management"), it kept the old
-> behavior for MACs without the LPI operations, since those may still
-> handle EEE themselves and pass get_eee/set_eee straight to the PHY.
-> Disabling EEE in the PHY would break them. The same commit describes
-> providing the operations with no LPI capabilities as the way for a MAC
-> to say it has no EEE, which is what this patch does.
+The binding also specifies that the package reg property gives the
+address of the shared top extended register block, which is different
+from the usual ethernet-phy-package.yaml convention where reg is the
+first member PHY's address.
 
-Ah alright, thanks for looking this up then :)
+In addition, add a new M: entry for Kyle Switch to the existing
+MOTORCOMM PHY DRIVER section in MAINTAINERS, and list the new binding
+in that section's F: entries. Note that this makes Kyle a maintainer
+of all existing Motorcomm PHY code (drivers/net/phy/motorcomm.c and
+motorcomm,yt8xxx.yaml), not only the new binding.
 
-Maxime
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+---
+ .../bindings/net/motorcomm,yt8824.yaml        | 100 ++++++++++++++++++
+ MAINTAINERS                                   |   2 +
+ 2 files changed, 102 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+
+diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+new file mode 100644
+index 000000000000..1065e5382670
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+@@ -0,0 +1,100 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/motorcomm,yt8824.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MotorComm YT8824 Ethernet PHY
++
++maintainers:
++  - Kyle Switch <kyle.switch@motor-comm.com>
++
++description:
++  Motorcomm YT8824 Ethernet PHY is a PHY package of 4 PHYs.
++
++$ref: ethernet-phy-package.yaml#
++
++properties:
++  compatible:
++    enum:
++      - motorcomm,yt8824-package
++
++  motorcomm,package-mode:
++    description: |
++      PHY package can be configured in 2 modes:
++      - internal: YT8824 is embedded in the switch, using
++        an internal interface to the MAC. The member PHYs are
++        fixed at MDIO addresses 4..7 and the shared top
++        extended register block is at address 9.
++      - 10g-qxgmii: YT8824 is a standalone external PHY,
++        connected via 10G QXGMII. The member PHYs start at
++        the base MDIO address and the shared top extended
++        register block is at base + 4.
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [ internal, 10g-qxgmii ]
++
++  reg:
++    description:
++      The absolute MDIO address of the YT8824 shared top extended
++      register block.
++      For internal mode, this is fixed at 9;
++      For external mode, it is the base MDIO address of the four
++      member PHYs plus 4, where base is typically 0x0.
++      Note that this is NOT the reg of the first member PHY.
++
++required:
++  - compatible
++  - motorcomm,package-mode
++  - reg
++
++allOf:
++  - if:
++      properties:
++        motorcomm,package-mode:
++          const: internal
++    then:
++      properties:
++        reg:
++          const: 9
++  - if:
++      properties:
++        motorcomm,package-mode:
++          const: 10g-qxgmii
++    then:
++      properties:
++        reg:
++          const: 4
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    mdio {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        ethernet-phy-package@9 {
++            #address-cells = <1>;
++            #size-cells = <0>;
++            compatible = "motorcomm,yt8824-package";
++            reg = <9>;
++
++            motorcomm,package-mode = "internal";
++
++            ethernet-phy@4 {
++                reg = <4>;
++            };
++
++            ethernet-phy@5 {
++                reg = <5>;
++            };
++
++            ethernet-phy@6 {
++                reg = <6>;
++            };
++
++            ethernet-phy@7 {
++                reg = <7>;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9336fa93ce38..bcd50f16f062 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -18927,8 +18927,10 @@ F:	drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+ 
+ MOTORCOMM PHY DRIVER
+ M:	Frank <Frank.Sae@motor-comm.com>
++M:	Kyle Switch <kyle.switch@motor-comm.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
++F:	Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+ F:	Documentation/devicetree/bindings/net/motorcomm,yt8xxx.yaml
+ F:	drivers/net/phy/motorcomm.c
+ 
+-- 
+2.25.1
 
