@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130626;
-	b=pswyrmvs3R0Nk0W8AMPxIGaQPI3dsFaZOLtyFdc6lZi3h7oyPT/6JzCWjZKXKZybP/MK
-	 OyH0XLcoXn7XTPSstYRqq9FVs1gof3HqLmbmTAOKjR8hE/2rD80yJ7DoldSgysJK7reBQ
-	 n1EM3eUDhqBbZ2aExXAkkheCCK33rtR0C8JokpEfyBWcASF7sE12/eVKAcsaXSt2NcPKt
-	 PZpSUW1EKR8RamSmCd25eg5+PqCa10q8ul0hCrERr4iNGHaf4urLIEhdy5TVPRuVKfv8X
-	 h0owpMHwGmEByuSNtza+HoNyQICjE8EwO8dOU8FcGIsu0V2jXZnp8nx040EP4ehTK5w==
+	t=1796130632;
+	b=xuigKohzzA1wqsr+a3C17eRr//G4Nbxt+N3tncMZn/+h08OJ1BAeIh/sdX6VxjOfR8TB
+	 wAJMzRZWLXRM7LPtFhYIo6SZp1FOLwAsWZkY659YMvSa33RhHFG5UodBO8BkrFn6YZ82f
+	 QsmUNX98UzXkZL0BXKVlUjxXlKOsfG3qbeJdq6yGQcjwGqf8BnmDkU033AE0qa6tNttBV
+	 6kn57+C7Xqkp7/GMgZBtce9SZn4MifSn1Hi9xOQWM/HrSysitjI5kSfz/ZBB7fmFMPLLY
+	 9VlVrH9y4/1f2YDktXwLYzZXl6eD2D6fmXu6hAD13tqe4Ae2h4k7MaS8jpR7ssA+iRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130632;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PDdUJ2uVIsX6UDLWzF4k0PZ/m/iZyi0iHSSiqinJIg0=;
-	b=FrgnT3QBd16LmcRDZWQqVMEKAs51l6HwKdQbpfpslZ40UZgDFbqQw2xsqSeTcR1U0AnW
-	 7YFFvjCrvferi0y8NSpYo9pSzY8Zxor9t1JPQW/OaZpJi/mOkml+MwDsyf+0hZILLGEvN
-	 6PtslbpdC2XKdIni/mwmEW4e1NMKsq5DNKIlk9wfEuw7/hpT97QE/9Upo5yvYvekfPpxQ
-	 H93bo63rVU3wK8kTSFJa3JXrpikAoBCHlr4ZJ/DiJTssMaAjwNbF0uKSIEAIE2ZbO6M5X
-	 sdPH8lk6UWxXSsUHMM8qRGrIQTDC2FWx6arWshQwQYFpk13h9XJwx8+8R/2u5TggqHg==
+	bh=mlLuagojTRuKe0cvatsvTZiNpzVvdjZpC5y0IGaj0kA=;
+	b=u8MPxMN1+qJ/BhhjzoZ0RTq2CPOfl26BEiTZ7r881dZ2kOT3cAXYbNuTzb1/ONlAjrEj
+	 R+gQdfJaxQ6UBcwes6Qg3ht+KgJCoyDfnh0ZkPiqE8y8oE8Qhg1KkrM2UAftTt4tNnAdj
+	 The2cccu/tBlrtiNWpOasT88xG+gV0O2wqu6rcJkb+i1S64tXF32Shwrm74JUsxxYKVbO
+	 UurUPMwfQKjCTwcI44lBFbcwADEF3WjTlbFuUIzB9sA7mhRUBFlAA2I0ZsVnv76XC09IS
+	 8EC9P3O/kpmGzTOumfBfjeVQy0QAF0wH1J2VsXqNyawnnP8KsjqtWCoFm62fYi0qqCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ap3mjnfK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2on6g43;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D844606A336;
-	Tue,  1 Dec 2026 13:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCCB606A33F;
+	Tue,  1 Dec 2026 13:10:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ap3mjnfK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870DD1F000C1;
-	Tue,  1 Dec 2026 13:10:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2on6g43
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E5831F00937;
+	Tue,  1 Dec 2026 13:10:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130625;
-	bh=PDdUJ2uVIsX6UDLWzF4k0PZ/m/iZyi0iHSSiqinJIg0=;
+	s=k20260515; t=1796130631;
+	bh=mlLuagojTRuKe0cvatsvTZiNpzVvdjZpC5y0IGaj0kA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ap3mjnfKTyYBPbwwiaw/7qaingcROHZEqQks8xPd4SOM5K9W8Lm2tFLD4MZ0JITXf
-	 vVUp+7p3+x4kcGtrFm6JMCrXG7O74LxHuqCb+/i6suoSm4uxrFVlZrci3/51+hv9nI
-	 qw08QR+lvuVBfXMZmd1+E3lxKsCJUJGlrb1bT3DOwQTJEZaSR1HTaokYvD2LKbEg9b
-	 7q2fnl8zyC04BHCyFnKSOZil9BJqad79Iokvmk+c/+L2jFHx/n0nc4AteARuatq+C4
-	 Hxs3mPPAB9hCsveqXLrnr1kgE7ce8zKsrn2tgPEwEVal2aFrQscHTS8jQdKdRELiYt
-	 icOGa1AXUzNOA==
-Subject: Re: [PATCH net-next v5 4/4] tcp: add MSS ceiling callback for
- congestion control
+	b=J2on6g43ZFfnJpSs9QbYP70odvwX88w8MIQ7kguVnre8VGg9weIsXNSoOppYNS0Yt
+	 kE6BGWR+A/fkmNTa+qfTCrpOelek8MKN/R1RD4Qg7XvzsUEOcvnPuVXJoeTUhM/dgU
+	 TqxPBwAnfFYDj4vMLCg0QIupwnaXCHf77kIExreVj1yqzWCsQ5L2TnDPxJIEAp0RtM
+	 TYGZKiuIc/hcaUeNjHhFlDubhHsVm+hDQ3tWZx5itKQ/4rPgRajUyJhbdn5Qdfrxk7
+	 qQFm9/YYYGSbA7/vG3NTqO5OLopzmgQ3mwt8LVdQdO/r+CeiWpaGnWcd/bQzGsqjBR
+	 5gZtc2P/QRPfw==
+Subject: Re: [PATCH net-next v2 06/13] net: vxlan: Pass portid through FDB
+ notifications
 From: netdev-bot+sashiko@kernel.org
-To: chia-yu.chang@nokia-bell-labs.com
-Cc: emil@etsalapatis.com, martin.lau@kernel.org, ast@kernel.org,
- kafai.wan@linux.dev, bpf@vger.kernel.org, willemb@google.com,
- horms@kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org,
- netdev@vger.kernel.org, pabeni@redhat.com, davem@davemloft.net,
- edumazet@kernel.org, kuniyu@google.com, ij@kernel.org, ncardwell@google.com,
- koen0607@gmail.com, g.white@cablelabs.com, ingemar.s.johansson@ericsson.com,
- mirja.kuehlewind@ericsson.com, cheshire@apple.com, rs.ietf@gmx.at,
- Jason_Livingood@comcast.com, vidhi_goel@apple.com, Mike_Rudolph@comcast.com,
- Jeff_Howe@comcast.com, srichard@netapp.com
-Date: Tue, 01 Dec 2026 13:10:24 +0000
-Message-ID: <179613062412.3146.15940448870863825733@kernel.org>
-In-Reply-To: <20261130125658.20292-5-chia-yu.chang@nokia-bell-labs.com>
-References: <20261130125658.20292-5-chia-yu.chang@nokia-bell-labs.com>
-X-sashiko-severity: High
+To: petrm@nvidia.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, razor@blackwall.org, bridge@lists.linux.dev,
+ idosch@nvidia.com, aroulin@nvidia.com, mlxsw@nvidia.com, shuah@kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Tue, 01 Dec 2026 13:10:30 +0000
+Message-ID: <179613063063.3146.13945368265097568130@kernel.org>
+In-Reply-To: <af8d0ed64ebffc05ed2d247dafd7a0adc2458f5f.1796041491.git.petrm@nvidia.com>
+References: <af8d0ed64ebffc05ed2d247dafd7a0adc2458f5f.1796041491.git.petrm@nvidia.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -70,263 +66,90 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] Unbounded recursion that can overflow the kernel stack.
-- [Medium] The MSS ceiling only takes effect inside tcp_sync_mss(), and
-  nothing re-syncs mss_cache when the congestion control is initialised…
-- [Medium] tcp: mss_ceiling in tp->mss_cache corrupts MTU probing
-  search_low and snd_cwnd
-- [Low] The mss_ceiling() callback is documented in include/net/tcp.h as
-  returning 'the maximum value allowed for tp->mss_cache', but in…
-- [Low] The patch adds a new tcp_congestion_ops member (mss_ceiling), a
-  matching BPF struct_ops CFI stub slot, and a new EXPORT_SYMBOL_GPL…
+- [Low] This concern does not hold up for the reviewed patch, commit
+  "net: vxlan: Pass portid through FDB notifications".
 
 --
 
-tcp: add MSS ceiling callback for congestion control
+net: vxlan: Pass portid through FDB notifications
 
-This adds an optional mss_ceiling() callback to tcp_congestion_ops.
-tcp_sync_mss() uses it to cap tp->mss_cache. The patch also adds
-tcp_update_mss_ceiling(), which is exported and registered as a tcp_ca
-kfunc, so a congestion control can force mss_cache to be recomputed after
-it changes its ceiling.
+This commit threads a portid argument through the VXLAN FDB notify,
+update, delete, destroy and flush helpers. The value is used as the
+netlink port ID of the RTM_NEWNEIGH / RTM_DELNEIGH notifications.
+vxlan_fdb_add() and vxlan_fdb_delete() pass parms->portid, and all other
+callers pass zero.
 
-> diff --git a/net/ipv4/bpf_tcp_ca.c b/net/ipv4/bpf_tcp_ca.c
-> index 2a71dc81562f4..b03cc9e9c0641 100644
-> --- a/net/ipv4/bpf_tcp_ca.c
-> +++ b/net/ipv4/bpf_tcp_ca.c
-> @@ -195,6 +195,7 @@ BTF_ID_FLAGS(func, tcp_reno_undo_cwnd)
->  BTF_ID_FLAGS(func, tcp_slow_start)
->  BTF_ID_FLAGS(func, tcp_cong_avoid_ai)
->  BTF_ID_FLAGS(func, tcp_tso_autosize)
-> +BTF_ID_FLAGS(func, tcp_update_mss_ceiling)
-
-[Severity: High]
-Can a BPF mss_ceiling() implementation recurse without bound through this
-kfunc?
-
-bpf_tcp_ca_kfunc_set has only .owner and .set and no .filter, and it is
-registered for BPF_PROG_TYPE_STRUCT_OPS. Every tcp_congestion_ops member
-program can therefore call tcp_update_mss_ceiling(), including the program
-that implements the new .mss_ceiling member.
-
-On an established socket, icsk_ca_initialized, icsk_ca_ops->mss_ceiling and
-icsk_pmtu_cookie are all set. The gate in tcp_update_mss_ceiling() passes,
-so the calls go:
-
-bpf mss_ceiling()
-  tcp_update_mss_ceiling()
-    tcp_sync_mss()
-      icsk->icsk_ca_ops->mss_ceiling()
-        tcp_update_mss_ceiling()
-          tcp_sync_mss()
-            ...
-
-The trampoline does not seem to stop this either. For STRUCT_OPS,
-bpf_prog_check_recur() returns prog->aux->jits_use_priv_stack. That is
-false for tcp_ca programs, so __bpf_prog_enter() runs without the
-prog->active recursion check.
-
-Each level adds a trampoline frame, up to 512 bytes of BPF stack, and the
-tcp_update_mss_ceiling() and tcp_sync_mss() frames. Any tcp_sync_mss() on
-such a socket can start the loop, for example:
-
-  - tcp_current_mss() on a PMTU change
-  - tcp_v4_mtu_reduced()
-  - tcp_ack_update_window() when the peer window grows
-
-net/core/filter.c uses bpf_chg_cc_inprogress to guard a similar struct_ops
-self-recursion in bpf_setsockopt(TCP_CONGESTION). Does this path need a
-re-entrancy guard, or a kfunc filter that keeps the mss_ceiling member from
-calling this kfunc?
-
->  BTF_KFUNCS_END(bpf_tcp_ca_check_kfunc_ids)
->  
->  static const struct btf_kfunc_id_set bpf_tcp_ca_kfunc_set = {
+> diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
+> index c014307a693b9..9df9f7a8cde70 100644
+> --- a/drivers/net/vxlan/vxlan_core.c
+> +++ b/drivers/net/vxlan/vxlan_core.c
 
 [ ... ]
 
-> diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-> index 7b694479095e0..96ed9ba7abe6d 100644
-> --- a/net/ipv4/tcp_output.c
-> +++ b/net/ipv4/tcp_output.c
-> @@ -2147,6 +2147,21 @@ unsigned int tcp_sync_mss(struct sock *sk, u32 pmtu)
->  	mss_now = tcp_mtu_to_mss(sk, pmtu);
->  	mss_now = tcp_bound_to_half_wnd(tp, mss_now);
+> @@ -1276,7 +1279,7 @@ static int vxlan_fdb_add(struct ndmsg *ndm, struct nlattr *tb[],
+>  			       parms->flags,
+>  			       port, src_vni, vni, ifindex,
+>  			       ndm->ndm_flags | NTF_VXLAN_ADDED_BY_USER,
+> -			       nhid, true, extack);
+> +			       nhid, parms->portid, true, extack);
+>  	spin_unlock_bh(&vxlan->hash_lock);
 >  
-> +	/*
-> +	 * Apply an optional MSS ceiling requested by the congestion control
-> +	 * module. Values below the effective minimum send MSS are clamped.
-> +	 */
-> +	if (icsk->icsk_ca_initialized && icsk->icsk_ca_ops->mss_ceiling) {
-> +		u32 mss_ceiling = icsk->icsk_ca_ops->mss_ceiling(sk);
-> +
-> +		if (mss_ceiling && mss_ceiling < mss_now) {
-> +			u32 min_snd_mss = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_min_snd_mss) -
-> +					  (tcp_sk(sk)->tcp_header_len - sizeof(struct tcphdr));
-> +
-> +			mss_now = max(mss_ceiling, min_snd_mss);
+>  	if (!err)
 
-[Severity: Medium]
-Does folding the CC ceiling into tp->mss_cache confuse MTU probing?
+[ ... ]
 
-When icsk_mtup.enabled is set (tcp_mtu_probing=2, or 1 after a
-blackhole is detected), the probing code treats tp->mss_cache as the
-MSS the path is currently known to carry. With this change it can be
-the much smaller CC ceiling instead. That value then leaks into the
-search state in two places.
-
-First, tcp_mtu_check_reprobe() rebuilds the search range from the
-cached value once tcp_probe_interval has elapsed:
-
-net/ipv4/tcp_output.c:tcp_mtu_check_reprobe() {
-    ...
-		int mss = tcp_current_mss(sk);
-    ...
-		icsk->icsk_mtup.search_low = tcp_mss_to_mtu(sk, mss);
-    ...
-}
-
-If the ceiling is in effect at that point, search_low drops to the MTU
-that matches the ceiling. Later the CC may raise or drop its ceiling
-and call tcp_update_mss_ceiling(). tcp_sync_mss() still applies
-min(mss_now, tcp_mtu_to_mss(sk, search_low)), so mss_cache stays at
-the old ceiling. It only recovers as new probes succeed and walk
-search_low back up.
-
-Second, tcp_mtu_probe() picks probe_size from search_low and
-search_high without looking at the ceiling. The probe segment is
-therefore larger than what the CC asked for. When it is ACKed,
-tcp_mtup_probe_success() rescales cwnd on the assumption that
-mss_cache is about to grow to the probe size:
-
-net/ipv4/tcp_input.c:tcp_mtup_probe_success() {
-    ...
-	val = (u64)tcp_snd_cwnd(tp) * tcp_mss_to_mtu(sk, tp->mss_cache);
-	do_div(val, icsk->icsk_mtup.probe_size);
-    ...
-	icsk->icsk_mtup.search_low = icsk->icsk_mtup.probe_size;
-	icsk->icsk_mtup.probe_size = 0;
-	tcp_sync_mss(sk, icsk->icsk_pmtu_cookie);
-    ...
-}
-
-The final tcp_sync_mss() re-applies the ceiling, so mss_cache does not
-grow. By then snd_cwnd has already been scaled by the ratio of the
-mss_cache MTU to probe_size. With a 500 byte ceiling and a 1500 byte
-probe, cwnd is cut to roughly a third, and no larger segments make up
-for it. Every further successful probe in the same search cuts it
-again.
-
-Should the ceiling be kept apart from the path MSS that MTU probing
-works with? For example, tcp_mtu_check_reprobe() and
-tcp_mtup_probe_success() could use the uncapped value, or the ceiling
-could be applied somewhere other than tp->mss_cache. Or is the intent
-that a CC using mss_ceiling() is never combined with icsk_mtup?
+> @@ -1337,7 +1340,7 @@ static int vxlan_fdb_delete(struct ndmsg *ndm, struct nlattr *tb[],
+>  
+>  	spin_lock_bh(&vxlan->hash_lock);
+>  	err = __vxlan_fdb_delete(vxlan, parms->addr, ip, port, src_vni, vni,
+> -				 ifindex, true);
+> +				 ifindex, parms->portid, true);
+>  	spin_unlock_bh(&vxlan->hash_lock);
+>  
+>  	if (!err)
 
 [Severity: Low]
-Can this raise mss_cache instead of capping it?
+This isn't a bug, just a note on parms->portid. At this commit,
+rtnl_fdb_add() and rtnl_fdb_del() in net/core/rtnetlink.c don't fill in
+.portid:
 
-include/net/tcp.h documents the callback as returning "the maximum value
-allowed for tp->mss_cache". At this point, though, mss_now has already been
-through tcp_bound_to_half_wnd(). That function can lower it below
-sysctl_tcp_min_snd_mss, down to max(cutoff, 68 - tcp_header_len). The max()
-here can then push it back above that bound.
-
-For example, take tcp_min_snd_mss = 1000, timestamps enabled, and a peer
-max_window of 1200. Then cutoff is 600 and mss_now is 600. If mss_ceiling()
-returns 300, mss_now becomes max(300, 988) = 988, which is above the
-half-window bound computed just before.
-
-Would min(mss_now, max(mss_ceiling, min_snd_mss)) keep the documented
-semantics?
-
-Also, the comment in include/net/tcp.h does not say that a return value of
-0 means no ceiling. This code and the BPF CFI stub both rely on that.
-
-> +		}
-> +	}
-> +
->  	/* And store cached results */
->  	icsk->icsk_pmtu_cookie = pmtu;
->  	if (icsk->icsk_mtup.enabled)
-> @@ -2190,6 +2205,18 @@ unsigned int tcp_current_mss(struct sock *sk)
->  	return mss_now;
->  }
->  
-> +__bpf_kfunc unsigned int tcp_update_mss_ceiling(struct sock *sk)
-> +{
-> +	struct inet_connection_sock *icsk = inet_csk(sk);
-> +
-> +	if (icsk->icsk_ca_initialized &&
-> +	    icsk->icsk_ca_ops->mss_ceiling &&
-> +	    icsk->icsk_pmtu_cookie)
-
-[Severity: Medium]
-Does this gate turn the helper into a no-op in the two places a congestion
-control is most likely to need it?
-
-First, tcp_init_congestion_control() calls ->init() before it sets
-icsk_ca_initialized:
-
-net/ipv4/tcp_cong.c:tcp_init_congestion_control() {
+net/core/rtnetlink.c:rtnl_fdb_add() {
     ...
-	if (icsk->icsk_ca_ops->init)
-		icsk->icsk_ca_ops->init(sk);
+	parms = (struct ndo_fdb_parms) {
+		.dev = dev,
+		.addr = addr,
+		.vid = vid,
+		.flags = nlh->nlmsg_flags,
+	};
     ...
-	icsk->icsk_ca_initialized = 1;
 }
 
-So if a CC calls tcp_update_mss_ceiling() from init(), nothing happens. The
-connection-setup tcp_sync_mss() calls also all run before CA init:
+As a result, vxlan_fdb_add() and vxlan_fdb_delete() always read 0 here,
+even though the struct ndo_fdb_parms kernel-doc says "@portid: netlink
+port ID of the requester".
 
-  - tcp_connect_init()
-  - tcp_rcv_synsent_state_process(), before tcp_finish_connect()
-  - tcp_v4_syn_recv_sock() and tcp_v6_syn_recv_sock()
+The commit message already covers this:
 
-As a result the ceiling is not in effect when the connection becomes
-established. It stays off until some unrelated tcp_sync_mss() trigger.
+  "As rtnl_fdb_add() and rtnl_fdb_del() do not yet fill in the port ID in
+  struct ndo_fdb_parms, all notifications are still sent with zero."
 
-Second, tcp_reinit_congestion_control() swaps icsk_ca_ops and calls
-tcp_init_congestion_control(), but it never calls tcp_sync_mss(). Suppose a
-socket switches with setsockopt(TCP_CONGESTION) from a CC that set a
-ceiling to one without mss_ceiling, such as cubic. tp->mss_cache keeps the
-reduced value. This helper cannot fix that, because it returns early when
-the new ops have no mss_ceiling.
+The later patch "net: rtnetlink: Report port ID in bridge and VXLAN FDB
+notifications" sets .portid in both functions, so nothing visible changes
+at this commit.
 
-After that, mss_cache is only recomputed on a PMTU change, a successful MTU
-probe, peer window growth in tcp_ack_update_window(), or a mss_clamp
-change. On a stable path with tcp_mtu_probing=0 and a steady peer window,
-would the old CC's ceiling stay in effect for the rest of the connection?
+Separately, rtnl_fdb_del() also never sets .flags, and it still doesn't at
+the end of the series. No ndo_fdb_del implementation reads parms->flags,
+and the compound literal zeroes the field. That wording goes back to the
+patch that added struct ndo_fdb_parms, not this one.
 
-> +		return tcp_sync_mss(sk, icsk->icsk_pmtu_cookie);
-> +	return tcp_sk(sk)->mss_cache;
-> +}
-> +EXPORT_SYMBOL_GPL(tcp_update_mss_ceiling);
-
-[Severity: Low]
-This isn't a bug, but nothing in the tree uses the new mss_ceiling member
-or the tcp_update_mss_ceiling() export and kfunc. There is also no BPF
-selftest under tools/testing/selftests/bpf for the new struct_ops member or
-the kfunc. The only stated user is the upcoming TCP Prague.
-
-Could an in-tree user or a selftest be added with this series? No existing
-test would catch the issues above.
-
-> +
->  /* RFC2861, slow part. Adjust cwnd, after it was not full during one rto.
->   * As additional protections, we do not touch cwnd in retransmission phases,
->   * and if application hit its sndbuf limit recently.
+Would it make sense to adjust the kernel-doc so it doesn't suggest that
+flags is filled in for deletes?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130125658.20292-1-chia-yu.chang%40nokia-bell-labs.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796041491.git.petrm%40nvidia.com
