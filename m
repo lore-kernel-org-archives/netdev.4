@@ -1,82 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796126396;
-	b=pQYMrMiwoz9rSdGEv+l+8bbWz/X8vuz9rMJVj/6YCXmbX/iwS6BbsRaApIZn7jQQdegc
-	 E1xqGaXAoTw7CJVO1IdiqngNxCowQ02ONT2c39GVRpJBEOPh1u8F5mYnyL8FOzmJfQQlk
-	 SMsc0OnFKPT8OkN4HbSFvUznorcsVctlDTdoXK39UdWDic2ft63393XLn/V/In5DXJ4j7
-	 I8+2/+4frgt1FWzoQRXb0/5YTwUpkzpmnaBdLaZj6qczJcXb9byhFHNWWrBpE8l5zjD8j
-	 x6hPDy35ONi67K7J0G6liEBPxZgLP9DtJ2BuLsx/QmMN+TnDvJBWGNV/3WFkrIExu0w==
+	t=1796126398;
+	b=1NBr+/tSaKz/6g2S5305hBw4sxw9cXJIMVwLdIUG3JF4RP0+UNNE9JEOpY2awYrDdXJH
+	 rkG3Fzfw+kTTqRtax2T8jw52Fps9o0cRaJZK2WHj24ygiKYsqzWockckRLZVi+sFpgWHv
+	 StV9VmzatyHcbZ3RKvZlqeSIvJEgM7rDrpUXwAA38pGvIFR61anaimE1KFuv5hx/uh12B
+	 YMYEo6beAOIf+W64scTi4Zcmx+cjuf/BrFtU5PZbRu3bXqv2Logr1qfg7uC70NojXDZiv
+	 UpPZuL7rlNeouqRN34TWclFbP7IPmjIf2hmv/aSbINPs8EwN96FQFHhx0zVqYsIPxOA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126398;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=my4qjkuJYc6Mkld3cALgWnLQPSpRbfiRtaEj3DRGJ/c=;
-	b=4GhlVoEX4hmKtWQB8gtp/j3uIhxl0+DD14r4qaOQZv3hTydO7zGy3JokhoT++4yWBM3+
-	 R6bFJq42UV5V3iOA1U0PTTGgnzwBCi6gB4mjKhSE7PejerMdiQ6tJXeDWegubX3FnYxOF
-	 3ffJv3pKxhB7XZBxo9I149IOY8hZTKoWmA8y3Kxm55+rImqPVseLSH25aQiULFLKVzMNp
-	 2VoZoFYv4mBJPCqLMRzoVo/v87Hv+1/AiaCBRe3oXlYGnyzTq7TqFu1gxAMTQeJ0xvR0c
-	 uMeXLuYTRUrK7mPWF3+/22bQ21UfgD5Qa8X29VkCT2cdT6UKipWvE9iqI1YfIX4MLFw==
+	bh=WwZyZjbicmpp/PCIz9QLxs0afpIcVzgAl0+TwZZk4Gc=;
+	b=sYlYwurf3b3jiSJGaDwybDVkX5q6rj0cS4dnwjbE+ve85A9b07Ev9ot0XpfaLZWe6AMO
+	 bfRHdPyuB5y8kkxYDn5h7idOK/NySdH/j/TXoszOc30rlOSn89wwUcIQcOna9Iuo5e+Ai
+	 NtB0N/V62R9CnTmvLqjNtoKERkODU/jNue72VCaupIANj/rRmwOYNcQLKB1xoz0Ky0+r7
+	 wYqTtw3anDSpIrcNilI0uQOONTHMEiNCysn02iH1eL+0TIrNgEVNF9iTB+smZ1FCpve4z
+	 etGD2Ofua6pDh6YCX920t6dMHruV2zxeHvz/zShrSEAvq3MEFigon40xDPBYMA6RXUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=API5LFZp;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IeGh7DoX;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5C2606A32A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 11:59:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5C2606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D22606A339
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 11:59:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D22606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=API5LFZp
-Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::ac])
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IeGh7DoX
+Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
 	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4EB9D200883;
-	Tue, 01 Dec 2026 12:59:48 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8A8C620284D;
+	Tue, 01 Dec 2026 12:59:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796126388;
+	s=20260414; t=1796126392;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=my4qjkuJYc6Mkld3cALgWnLQPSpRbfiRtaEj3DRGJ/c=;
-	b=API5LFZpz5leKaU8Ckf5S1xnx0Q32xhF0zsT0CB/s7TH9ugMRh2KD8lHJJNHe0HaCGY+iT
-	PY6kRkZe2akRH98mcXRgMEt51/mz5ny8j5TURiuIB8/uYjzlgX9sRl2NHVpIA0w+4zP1Pl
-	3pNLgKiE9tFZ4H7Uw7oR6BGScXt7femRG6cXPQn4Ndn+w8HQzABInm3LYKPaWjmMRPKeUj
-	HzJkBTd7VEOFfAKXSdOMfJcOxEdEl2uHp5r8obU/1GbG7VgP6lkP4NqD+PMK6okFY7sBgO
-	6eyu5sqeF8sa/ptZfgcg7HgdQt+cWVf47MmpF3auwVDhrrt0/Q0kxOIYNmIcvg==
+	bh=WwZyZjbicmpp/PCIz9QLxs0afpIcVzgAl0+TwZZk4Gc=;
+	b=IeGh7DoXTJrk/IdSCBkaLlnqbgGgLmG5jrI+enkM7FnC/GdwcOb1ufcVdtslOfASWrmQ2a
+	iijTr/vVAq7quTB+a22i8/Ro+Jc80BI2LQyPxPK8rehD3mk86TozMknN87i6ldYs13hWKc
+	uJwifFQ4vuvB6zST8suiEqjaIPsKcFvIxkrmldWiBuRhhpD71QHFJEejXUf5H7UXnwUOxk
+	xkHmBZtYAQaD6LXsgLTv/7C5HGHZWgSqgelXHTT+WbBNh4cqNFW8TSJB3xEJz1o4TxIeqH
+	TIhOPQ/v8uRWTYBVkZnkxjORrmsjC6am9wQjHsjoauhWlZu++WWn4dfm6jVUMw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796126388;
+	s=20260414; t=1796126392;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=my4qjkuJYc6Mkld3cALgWnLQPSpRbfiRtaEj3DRGJ/c=;
-	b=YnpTnp/JRExooErEopL9wk3e6VK0EHKKNwkjNsuAfRb3XMQpKVTCQuOo4Gh2gZfkx0QN8d
-	lpg4tPj8zGbTyGJqYRRttEJ5G66nWdrofdg+hHhnwcu+1GnOvXEDoqcsAIkD+DYFAdN1+e
-	DTb7lg1Y4Z7w+7eAsLTfc4XKpPRqAf7Vs5nyaPNptOpDVWkmslbitJBLKFyAEVRg8vvi3t
-	ZGsn6MwAMp/L8AqpUmH2oxAeAg4flqjUV8o+CAMKTQpXF9Hghc1uJXd16U4DMzDAMBTBgP
-	c9aBWRNyvDVjfAe7/KdNjuDEY75TY6yxLjt59tlbIEkuLBLnRoaeAU8Q+5F4hA==
+	bh=WwZyZjbicmpp/PCIz9QLxs0afpIcVzgAl0+TwZZk4Gc=;
+	b=LIuY2+hdw+MQHPE1yquPy/BtldiEP2SUXzzdFE//ZshuC/lm5PplJByEUcN8OQBAV2t8JE
+	4XARY3Glwr60MAY/JD3kb1B+GwfMKMJbo/P6+mPBHuUzHqLuAaW2+9CeSeQcINv9wG3UPE
+	WmmPpdSyN51gN/RiZTMstGIfYVLz75w7hOqO+Ym40EGOSUMCXED6PhC5Gkyb+wtkH1Dnoe
+	KUOZCzTRIwucWRBcE7hR8ZrZ6WBDMRutB7SCc9iRLztwbR+ICqcIV5epBVlz9nkuHDCdDO
+	BNYVy0pP8xXwzVxFAgSnIkxpj12KGWR6dXUeuc1WXYbucSQmwsJCZqUmVjkIRQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796126388; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796126392; a=rsa-sha256;
 	cv=none;
-	b=bD0q2DeEWFiis3m1Ahlh5CWiuNb8u1vcnB6KCPhzfZaGJO6pbiCA9IqQzCZyolDdMxCHJ1
-	JCAXeOO3miHQ1E/mQ9XlynAj/PRgJtxZ/C9kcb/mYZbgo0CMEIEKGufRY9deOO1hAWy7ix
-	C3VGse9M7NoXamgEENqv41iSudccWoV5LBbmN/wgr2w99V0HE+363uN9RVhZFmxZg6hWBU
-	YNdyBt6tA9ngMnZ11JbBYZwFq6mtgUbpnzXKRVHr4iMhARGuDlTh5lWeuWRwVg6C6Dm5n0
-	I4BkNlMfTu+gLY1WgV0tf3bnUtSq/ei16I+BfpLQB+UBC0YEtYMlev498PrGCw==
+	b=JWlmBLnDLi2GQ3UFCxH8a2ze6QfT41rr61YhdlDtdLQiHcLYuuF09hmZuKM3MciRjTBS/l
+	Uw14q6RnOzefHLDCOyjFKYHHJ2tIQcLdTMs7UUynke9cg/RUMZftb8wGDoFoSxCYSs4Awv
+	Cb9mli+BSx0B9LmSx07mGZWhiCNs27gWVmSn9cGFMnRjC1VOcZMFRKMYSlI6Ht6nVCN6ZH
+	iaLgyfa3e8jHvnFl6bYPia5V3cTPwNSNRaib3VFo8tiFF5OgxO0us+5cMMl/CTNfXZJv7J
+	+TMvOL3Ta601SPyeyAGR1hl2K3mA70JluZZRv3QWtA+I8dLK8gawqnnkrAhUjg==
 Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id 35AF838045F; Tue, 01 Dec 2026 12:59:48 +0100 (CET)
+	id 3F11E3815D5; Tue, 01 Dec 2026 12:59:48 +0100 (CET)
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 01 Dec 2026 12:59:44 +0100
-Subject: [PATCH net-next v2 1/7] net: dsa: add
- dsa_link_local_offload_fwd_mark()
+Date: Tue, 01 Dec 2026 12:59:49 +0100
+Subject: [PATCH net-next v2 6/7] net: dsa: microchip: ksz9477: refuse
+ FDB/MDB entries for trapped groups
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,7 +88,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-ksz-stp-link-local-v2-1-5dd1201d67c6@pengutronix.de>
+Message-Id: <20261201-ksz-stp-link-local-v2-6-5dd1201d67c6@pengutronix.de>
 References: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
 In-Reply-To: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
 To: Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com, 
@@ -103,61 +103,158 @@ Cc: Simon Horman <horms@kernel.org>,
  Oleksij Rempel <o.rempel@pengutronix.de>
 X-Mailer: b4 0.14.2
 
-Add a helper that marks a received frame like
-dsa_default_offload_fwd_mark(), except for link-local frames that the
-switch traps to the CPU.
+Refuse FDB and MDB entries for trapped link-local groups on user ports,
+so that they cannot bypass the trap.
 
-Some switches trap all link-local groups (01:80:C2:00:00:00 to :0F),
-others only some of them. The tagger must not mark a trapped frame, so
-that the bridge decides whether to forward it. tag_mxl862xx.c
-open-codes this check for all groups; tag_ksz.c needs it for a set of
-groups that depends on the switch.
+On a KSZ9893, an FDB or MDB entry for a trapped group takes precedence
+over the reserved multicast table. With an MDB entry for
+01:80:C2:00:00:0E on lan2, the switch forwarded these frames from lan1
+to lan2, although group_fwd_mask did not allow it. With a host FDB
+entry for 01:80:C2:00:00:00, a Blocking port no longer passed BPDUs to
+the CPU.
 
-Suggested-by: Andrew Lunn <andrew@lunn.ch>
+On the CPU and DSA ports, accept such entries without writing them, as
+the trap already sends these frames to the CPU. LAN937x uses the same
+code.
+
+Until the next patch, "report the trapped link-local groups", frames to
+a group with a refused entry are not forwarded between switch ports.
+So this patch has no Fixes tag and must not be backported without it.
+
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
 Changes in v2:
-- New in v2 (Andrew).
+- Update the bitmap group by group, so that it matches the table if a
+  later group fails (sashiko).
+- Commit message: name LAN937x (sashiko).
+- Commit message: say why there is no Fixes tag (sashiko).
+- Rename ksz9477_link_local_entry_err() to ..._entry_ret(). Its comment
+  gives the trap as the reason to accept entries on the CPU and DSA
+  ports.
 ---
- net/dsa/tag.h | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ drivers/net/dsa/microchip/ksz9477.c    | 46 ++++++++++++++++++++++++++++++++++
+ drivers/net/dsa/microchip/ksz_common.h |  2 ++
+ 2 files changed, 48 insertions(+)
 
-diff --git a/net/dsa/tag.h b/net/dsa/tag.h
-index cf52283fe9df47685a2c8b605f42727691439830..d3a55438fc7a78b689f1a68c6dd9a7c22a3cbea4 100644
---- a/net/dsa/tag.h
-+++ b/net/dsa/tag.h
-@@ -241,6 +241,31 @@ static inline void dsa_default_offload_fwd_mark(struct sk_buff *skb)
- 	skb->offload_fwd_mark = !!(dp->bridge);
+diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microchip/ksz9477.c
+index 2b563e44945413b95941776146b05399cda11ab8..095830fb5273ed4164af7955a5485290bf1e9c6e 100644
+--- a/drivers/net/dsa/microchip/ksz9477.c
++++ b/drivers/net/dsa/microchip/ksz9477.c
+@@ -768,6 +768,19 @@ int ksz9477_port_vlan_del(struct dsa_switch *ds, int port,
+ 	return 0;
  }
  
-+/* All link-local groups, 01:80:C2:00:00:00 to :0F */
-+#define DSA_LINK_LOCAL_ALL	GENMASK(15, 0)
-+
-+/**
-+ * dsa_link_local_offload_fwd_mark - mark a frame unless the switch trapped it
-+ * @skb: received frame
-+ * @trapped: link-local groups that the switch traps to the CPU, bit N for
-+ *	     01:80:C2:00:00:0N
-+ *
-+ * Like dsa_default_offload_fwd_mark(), but leave frames to the groups in
-+ * @trapped unmarked. The switch did not forward them, so the bridge decides.
-+ */
-+static inline void dsa_link_local_offload_fwd_mark(struct sk_buff *skb,
-+						   u16 trapped)
++static bool ksz9477_link_local_is_trapped(struct ksz_device *dev,
++					  const unsigned char *addr)
 +{
-+	const u8 *addr = eth_hdr(skb)->h_dest;
-+
-+	/* is_link_local_ether_addr() limits addr[5] to 0x00..0x0f */
-+	if (unlikely(is_link_local_ether_addr(addr)) &&
-+	    (trapped & BIT(addr[5])))
-+		return;
-+
-+	dsa_default_offload_fwd_mark(skb);
++	return is_link_local_ether_addr(addr) &&
++	       (dev->link_local_to_cpu & BIT(addr[5]));
 +}
 +
- /* Helper for removing DSA header tags from packets in the RX path.
-  * Must not be called before skb_pull(len).
-  *                                                                 skb->data
++/* The trap already sends these frames to the CPU */
++static int ksz9477_link_local_entry_ret(struct dsa_switch *ds, int port)
++{
++	return dsa_is_user_port(ds, port) ? -EOPNOTSUPP : 0;
++}
++
+ int ksz9477_fdb_add(struct dsa_switch *ds, int port,
+ 		    const unsigned char *addr, u16 vid, struct dsa_db db)
+ {
+@@ -776,6 +789,9 @@ int ksz9477_fdb_add(struct dsa_switch *ds, int port,
+ 	u32 data;
+ 	int ret = 0;
+ 
++	if (ksz9477_link_local_is_trapped(dev, addr))
++		return ksz9477_link_local_entry_ret(ds, port);
++
+ 	mutex_lock(&dev->alu_mutex);
+ 
+ 	/* find any entry with mac & vid */
+@@ -840,6 +856,10 @@ int ksz9477_fdb_del(struct dsa_switch *ds, int port,
+ 	u32 data;
+ 	int ret = 0;
+ 
++	/* never written, see ksz9477_link_local_entry_ret() */
++	if (ksz9477_link_local_is_trapped(dev, addr))
++		return 0;
++
+ 	mutex_lock(&dev->alu_mutex);
+ 
+ 	/* read any entry with mac & vid */
+@@ -989,6 +1009,9 @@ int ksz9477_mdb_add(struct dsa_switch *ds, int port,
+ 	u32 mac_hi, mac_lo;
+ 	int err = 0;
+ 
++	if (ksz9477_link_local_is_trapped(dev, mdb->addr))
++		return ksz9477_link_local_entry_ret(ds, port);
++
+ 	shifts = dev->info->shifts;
+ 	masks = dev->info->masks;
+ 
+@@ -1069,6 +1092,10 @@ int ksz9477_mdb_del(struct dsa_switch *ds, int port,
+ 	int index;
+ 	u32 data;
+ 
++	/* never written, see ksz9477_link_local_entry_ret() */
++	if (ksz9477_link_local_is_trapped(dev, mdb->addr))
++		return 0;
++
+ 	shifts = dev->info->shifts;
+ 	masks = dev->info->masks;
+ 
+@@ -1554,6 +1581,16 @@ static void ksz9477_config_cpu_port(struct dsa_switch *ds)
+ 
+ static u8 reserved_mcast_map[RESV_MCAST_CNT] = { 0, 1, 3, 16, 32, 33, 2, 17 };
+ 
++/* Link-local addresses (bit X: 01:80:C2:00:00:0X) of each entry of the
++ * reserved multicast table, indexed like reserved_mcast_map.
++ */
++static const u16 ksz9477_resv_mcast_link_local[RESV_MCAST_CNT] = {
++	[0] = BIT(0),			/* STP BPDUs */
++	[1] = BIT(1),			/* MAC control (e.g. PAUSE), dropped */
++	[2] = BIT(3),			/* 802.1X (EAPOL) */
++	[6] = BIT(2) | GENMASK(15, 4),	/* LACP, LLDP and others */
++};
++
+ int ksz9477_enable_stp_addr(struct ksz_device *dev)
+ {
+ 	u8 i, ports, update;
+@@ -1563,6 +1600,7 @@ int ksz9477_enable_stp_addr(struct ksz_device *dev)
+ 	int ret;
+ 
+ 	masks = dev->info->masks;
++	dev->link_local_to_cpu = 0;
+ 
+ 	/* Enable Reserved multicast table */
+ 	ksz_cfg(dev, REG_SW_LUE_CTRL_0, SW_RESV_MCAST_ENABLE, true);
+@@ -1648,6 +1686,14 @@ int ksz9477_enable_stp_addr(struct ksz_device *dev)
+ 			if (ret < 0)
+ 				return ret;
+ 		}
++
++		/* Record entry i only after it is written, so that the bitmap
++		 * matches the switch if a later write fails.
++		 */
++		if (update == BIT(dev->cpu_port)) {
++			dev->link_local_to_cpu |=
++				ksz9477_resv_mcast_link_local[i];
++		}
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
+index 8819670cbb053eeb73ea4a7685303d9849bd6efb..7b96d110b1f64f4226ee7a371da38cd7e5b3767a 100644
+--- a/drivers/net/dsa/microchip/ksz_common.h
++++ b/drivers/net/dsa/microchip/ksz_common.h
+@@ -243,6 +243,8 @@ struct ksz_device {
+ 	u16 mirror_rx;
+ 	u16 mirror_tx;
+ 	u16 port_mask;
++	/* link-local groups sent to the CPU only, bit X: 01:80:C2:00:00:0X */
++	u16 link_local_to_cpu;
+ 	struct mutex lock_irq;		/* IRQ Access */
+ 	struct ksz_irq girq;
+ 	struct ksz_ptp_data ptp_data;
 
 -- 
 2.47.3
