@@ -1,103 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095217;
-	b=CcJhGE+n5dn4l3/iK4l7YQlOtHFn5R1FVaRtFhtLPsA6DDP2CHqGnhcMpwj+6Asdb4hL
-	 aWC0wdj593fNCMh3dNMoNasbGUNAGFVdvdWdVQ8dL+B63Dwy/woUSmKMlhMXe21ubd0xr
-	 5KK3qyx6kHRyI5vrqj0LspJ+geEltMY5H0NFbEKgugDdzesPVs7b8nOE8ZE7lH1CjTtos
-	 5dCWPD+8gNw9tbZZku/4cuntlIzErNMEg3ua/hE0Tnj8OHT3RgwOTQlqrB49HxbPlbYbS
-	 ASO/TQmVzmw8kdQ0cxmkPc7EX3tnF0PjZAbTrHiBKdShuoDlqamiwkN4uYy3NrClXOQ==
+	t=1796095327;
+	b=fkNuIvSvVxJs/uj/MHKd33bvny+am/9oWeo5O+D4NSf3Pl1cEwZC7ufN/rb8Ow22Msyn
+	 /CeOltc0naX9GZKC2ND7E9clka2glsgt+6c8Yfq0Bgf6l59hs/mbxKBmZuibjTeYKXaIj
+	 qDcGchT2L54x0Utr1owibzbvaeckISGlWsJBfW10bmXdAhZPKj8wM1xqyOe7pQo/aGuAP
+	 BqUD0iSdhZBTXz4NHZ+eHSsuLfbze1hv5atXuO2ZKYDrctMd1j+hBcoPZD1Z3Ip+s25mG
+	 jWdUGrGLQWPE62jyWQW2FtiQbdKR+PydbFCnqDIZwTD0NL/asgGtXBKwSHc6F1tnGRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095327;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HTlXHhkby36jEU33KPpRfKYNQdM/jW2GmvSxL9k7esU=;
-	b=Xy81cgdURPj7CJuCNCUBacLEu+a1QVsUOx5Vl2BCfIb95D2rpgym+wvU7De0G0y9iPkZ
-	 Lxk6wqQm8gZ4sWTfdGGT/TP9P4PLJ43mduNnWTb75hXaFlwuaAkxqutQp1BiAKJJk7EbL
-	 hMJ8DGAK57b0E/cD9QerFvh7IKD/kJzJw3/BpSikx2ZSxo52VuOn8s0KJu21m5KrrKl+/
-	 QHcjTu3GFIDXmUARU3SdINTZyChtFfn4lBGK75YAaTjJyzeD5TLSrOIffvEhxGp+dF8t+
-	 a88YekyA7CTMgOIdpXbFk/dP4AszxKEneenWI3NNxCsZ6VqBsTznHqCwb+KzFrrR/BA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=bUcXBPcM9zeNJqlLfJ8sfhAwh5M7CteRwHj6fhGMp9s=;
+	b=Cc/g4XLwt38xLT/tSmAGnhtoJSoWRZrd6lWqlNadKuMKBka75EQrIVC5G4YApD0ygn8o
+	 DojqDtaZZq75pMbfMLQQNy//tWE1+x813FY+3645WB6O+w6qeh5u2tK6H81NCMgM3PkSX
+	 4utoT68xOaV+VzFk9R3WUw670E8q6HyW7DLaQJLAZ94ku3B3LN5MNH57MIIAXH2cNaxyP
+	 qI2wNF168ezolix4i4vYKy+a/my14kVKaf8OELo/oeEj59O8kdEdPqmka0NmvAeLVQ6by
+	 B4zp3zTSBBNH3Feev/KPZZX4RsGoLjhIMDAzkSqiEmg7HqEVTjnZlyN4R9j0sHoFSCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5RMYuAY;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Xy1GG/bW";
+	arc=none smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D503A606A32E
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D503A606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA00606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DA00606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5RMYuAY
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so7353187a91.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:20:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xy1GG/bW
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4d543b6b6so67344647b3.3
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:22:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796095215; x=1796700015; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HTlXHhkby36jEU33KPpRfKYNQdM/jW2GmvSxL9k7esU=;
-        b=W5RMYuAY+jGgJjNdUqxAXf/9X6HOj3dOyQ3TdInamH9BhqZRWiQjI4g9LxJTjwBbxE
-         QqCU9zjJrgp+5j9SsMOY7Jvrmh8bw0NnDdLLZCfNZzHJTIlHkWn6VeW6RYiFtOsYORb+
-         kGjoAJABtvTDbD1hM0WFutv5imkku+h5+sUCjaU+CnPcbMpilrgJwE0A5SLVI2Oh6HHM
-         ZFxBz0NLEHjWgiM513FK3U4Lhkec4DaKE5iCyKpW6WxmniCm8v5VLcWfmK84HVDlStVg
-         DRL1Zs0zybxeYf+Pr99cSjfd1wkwIFqXivWmRzhRsEXSHQmmuujDyeT3QIpJ9gaxy51I
-         xwmg==
+        d=gmail.com; s=20260707; t=1796095326; x=1796700126; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bUcXBPcM9zeNJqlLfJ8sfhAwh5M7CteRwHj6fhGMp9s=;
+        b=Xy1GG/bWOeBwc8D4f3dXTKKchFkP9eEdaaD78BOPZqHT73T7FKrchWEkk0be2o7MTa
+         4g9dc0tjMODg+DRRs2DCHOngxIUHxv5P8KvyH9eIbUusck9drvqFfmQ0/tQMvWaZHajH
+         jAiY0d+AmwpCiyPq9t7sY45BcychkaKfiXheOqh6moBPgV0tFrd+uCLg+dXBEscChyvr
+         RK2Yf8I+GB77KqNv8+xxVNjz7syPsWzNlv3MBSc7Cn9ST/v4w/HV04XYVxirI3k9M73f
+         VT7rFxcHB7bFeX+4vUyZalpFDqbi0WHiOMmLnHbnEpHrcAqcEC02syvDCGrtjBlmsyin
+         nJZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796095215; x=1796700015;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HTlXHhkby36jEU33KPpRfKYNQdM/jW2GmvSxL9k7esU=;
-        b=hjG8qsAalKQ/YyrblWpAUNbOx2C4/29pSajYpTNOXF2FDxBtM2uOexi4W2XhAUQDO9
-         d+2GKeI0FM7aTr5YlBTtUXk95T8Od9IkvhWrOSWKROOu6ctAHk3o33bFMzb91jAJMe3k
-         THraX4hON12Rb8aRMJtasR+I6hhpPtNdrwUb9Aa/fztk/K4z5THzfBCsxjn7fEzxKP9l
-         /oMmRIRpkpZZSzEskrgSeGg1Z1h+FE/hXkkoodaATV3FNyyVbAmg2+UranpGPtvgJQaC
-         ldrPqSl/0C2AKgi4BpD1eQjDCA1+GBM7m32fRDBPFZhmq21GJGUXvqOGKz/OKt+UWVuN
-         lJIQ==
-X-Gm-Message-State: APuU4Z9jbdVm16dZimUh+4eP96V2AV3xo+7Qagov8ZC8tMcx5m9DXZ5f
-	b8r92wlNd0L4If4SCuDTBe4Yc1tA+51baZ6IUfI/7n4QfVnLfZlHUze4u2/Rzw==
-X-Gm-Gg: AZFdTZf2qX0DAYdKPj1IZUiN1/EgrCSq4COGY3eEa/GJjNIAbXBXB/1vWXIwLCkJNOu
-	DD1rz3Xae13AxcpvodoImvQjvITEBtSmyl+PdRS+hSpKdqrv6R9yDhmrnrT9dGptDUlK0HGnLaq
-	tNSEv7/2ScZMzbZguITI1pQLK3ekn6AOUQmqpZzDljrruJJuSgV8eso+Qq4XSOeJRHMn+9lVsQJ
-	bRhQmLtU8N33+38dIsKfC5cYtWMv/gUywZEGHkugZacC1bl5ii4v0vQ62zo6KuU2oSsUDHRy1Po
-	BLuBFlAj2n597hKngbkB9LqpwmS5R6X40fQl9j/nh/ksfgEZAkl5GOQ82ubLiAogLSB8UwltCSY
-	n9kvJvQvcFe94fvlDGU5A7SyCT3kOW4ALfjDW4S81QdBJ1lJ+F0Bt67c7WGTs5UZNMhqm/4+ClD
-	PhRKtkS1RY1ZjbUTZAOmctXok3iroqDK2K1MT1ZomIPYyqSjW7ig0coqmXfk50gDPw7eU+hhI9q
-	96OdEnNfWhQ7Rjzosoud2ntFl9STkG9sEBXLOomk5Y5/vwoM21FMFdLJeUvdXBuOUNvXcls8rbd
-	MdbnV1Rv5RwSEXqdtBkOGpeRmYkkcGtkNRynEBYQYgMIsDfxyt771WIvphBvdljZ401wfhMV3tC
-	mLQlwokgzf5eNVLqSe/vVk4GjFJ1dmvsCXNs=
-X-Received: by 2002:a17:90b:380e:b0:3a6:e99b:bbdb with SMTP id 98e67ed59e1d1-3b41c9493ccmr35917807a91.50.1796095214877;
-        Mon, 30 Nov 2026 19:20:14 -0800 (PST)
-Received: from localhost ([153.61.198.247])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdec1168866sm9207255a12.25.2026.11.30.19.20.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:20:14 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 03:20:14 +0000
-Message-Id: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
-Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Martin KaFai
- Lau" <martin.lau@linux.dev>, "Yonghong Song" <yonghong.song@linux.dev>,
- "Jiri Olsa" <jolsa@kernel.org>, "Song Liu" <song@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
- "Stanislav Fomichev" <sdf@fomichev.me>
-Subject: Re: [BUG] KASAN: slab-use-after-free in bpf_skc_to_* via fexit on
- sk_common_release
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "MahnurA" <s.mahnur.a@gmail.com>, <bpf@vger.kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
- <memxor@gmail.com>
-In-Reply-To: <20261130151212.504961-1-s.mahnur.a@gmail.com>
-References: <20261130151212.504961-1-s.mahnur.a@gmail.com>
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796095326; x=1796700126;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bUcXBPcM9zeNJqlLfJ8sfhAwh5M7CteRwHj6fhGMp9s=;
+        b=wseyvUv3K4aKNlSIed2jpNOhuxak7saD1zhES3N2ShcVUhkMn8Plif3trXoR+m9pyf
+         HjrD6q32YSjM8gGR+UYFDjq8rEy/Uc8fQGydFQCZyxtwo/+LASKI8yuhbPoluXEvMGd5
+         WH8WMLPy/8wUPhct1jzoV0hZyduyJscfpXrnxjbPhQBBRpdlP1FENWS9mAbRAbQ7VR52
+         ZlGrtpir8qDLVLGklyc2orj6HvBqsgJY9hyQAOj2XbJVTFcJv1d6iJ4tH8Hh9eW8Ek5M
+         Tm7wmQDuPjg9AD8/0NEqT7eMSBSAKfB8WfXqIi/WK/NbZXsKbigsbdA4mp2uEoNGwqve
+         +03g==
+X-Gm-Message-State: APuU4Z/a5EyujmEk14xcUDqIaRqelHgHgoVPQY3qajq+pnwRLBKj0jSB
+	DuLjKCfMpYr0LqFKXoN/m6+f5gRGaEmKePT4GaYHcZch3Fg5FPakUV49
+X-Gm-Gg: AZFdTZeR/RsX7ENSXBuJeHjagyV/DeshrciBGkkCt56Uf16eWk+XT5brCzGhfBrLO/y
+	cOua5fvvtakdZnJbKVbeYknBbOVudc6+BucnMyanMSV+XuByqJAlmwhWgXzLwVgBe28103QVQKd
+	CNk0N7be72key7rrxaGZtVeswexSy5JzDA++KhyLt40dDv6D6HM50jf+lHCYJgt033FvK9n347u
+	9Q1TFuVtQOWsh+xgqp7gdZHqvN+UfQKK/P7VxtX3vMuSuUKa1V0y43X5uPzJjE1dy1gu+7y3e+K
+	TRUTCfGD8UNRgKzvujx91HCtmf594dkOD5IaA8z+l1yqnoNREa91Qs8UYY4lBZXzx8FYvlRpmdo
+	T9uNPu2S3tbAFjZodQDnErH6WvKhu7FCJ/3V0or9Ma87AVGhlr0Dt9Le/FzEFgKWaRdvw1DeDPj
+	yS7HLsnZJnXAWLhuP8+mQ60JIgJ5G4n34WfhE0iwk73Ius6MMLQ4Qkdz7VxAhkITwEeTyinJdFx
+	LFiQVD4mo0cOtVnzFZ+eq0qXKP1VVSnVvGXra3Cu37qytMJj9Ixd1AuVwaxPEIpkKUXoSUNCW7E
+	lSPO1yXsP4yoVd7m84ZDF+UTXovpb/2pJ7FfNpu3qDew5a9QDOhzVZldQ+xQAHwVT7Tigyt6cg=
+	=
+X-Received: by 2002:a05:690c:9b09:b0:8b4:a39e:48a2 with SMTP id 00721157ae682-8b520436896mr142326637b3.21.1796095326339;
+        Mon, 30 Nov 2026 19:22:06 -0800 (PST)
+Received: from VPN-156-19.vpn.usf.edu ([2607:fe50:0:f802::4046])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df30e4407sm16484916d50.0.2026.11.30.19.22.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 19:22:05 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Christian Hopps <chopps@labn.net>,
+	Antony Antony <antony.antony@secunet.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Shaomin Chen <eeesssooo020@gmail.com>,
+	Roshan Kumar <roshaen09@gmail.com>
+Subject: [PATCH ipsec 0/4] xfrm: iptfs: fix use-after-free by held and queued packets
+Date: Mon, 30 Nov 2026 22:21:56 -0500
+Message-ID: <20261201032200.37030-1-juanagusnicco@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,87 +105,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Not a new issue. I guess it's time to close it.
-How about something like this:
+IP-TFS keeps packets for later on both sides: received packets in its
+reorder window and reassembly buffer, and outgoing packets on its output
+queue until the send timer fires. A kept packet points at its device,
+and through its SA at its network namespace, without keeping either
+alive. Each side can be left holding a freed object of each kind, which
+gives four use-after-frees:
 
-diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
-index 50b3f8ab9720..5562e5d746e7 100644
---- a/include/linux/bpf_verifier.h
-+++ b/include/linux/bpf_verifier.h
-@@ -1739,6 +1739,7 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 			    const struct bpf_prog *tgt_prog,
- 			    u32 btf_id,
- 			    struct bpf_attach_target_info *tgt_info);
-+bool bpf_prog_args_freed(const struct bpf_prog *prog);
- int bpf_check_ext_prologue(struct bpf_verifier_log *log,
- 			   const struct bpf_prog *tgt_prog, u32 btf_id);
- void bpf_free_kfunc_btf_tab(struct bpf_kfunc_btf_tab *tab);
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index f2d2f4fdeca5..0e400d63a994 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -7285,6 +7285,40 @@ static bool prog_args_trusted(const struct bpf_prog *prog)
- 	}
- }
- 
-+/* Functions that can free the socket that they take as an argument */
-+static const char * const sk_free_funcs[] = {
-+	"__sk_free",
-+	"__vsock_release",
-+	"dgram_close",
-+	"l2tp_ip6_close",
-+	"l2tp_ip_close",
-+	"mctp_sk_close",
-+	"pep_sock_close",
-+	"ping_close",
-+	"pn_sock_close",
-+	"raw_close",
-+	"rawv6_close",
-+	"sctp_close",
-+	"sk_common_release",
-+	"sk_destruct",
-+	"sk_free",
-+	"sk_prot_free",
-+	"sock_gen_put",
-+	"udp_lib_close",
-+	"unix_release_sock",
-+};
-+
-+bool bpf_prog_args_freed(const struct bpf_prog *prog)
-+{
-+	enum bpf_attach_type atype = prog->expected_attach_type;
-+
-+	if (prog->type != BPF_PROG_TYPE_TRACING || prog->aux->saved_dst_prog_type ||
-+	    (atype != BPF_TRACE_FEXIT && atype != BPF_TRACE_FSESSION))
-+		return false;
-+	return match_string(sk_free_funcs, ARRAY_SIZE(sk_free_funcs),
-+			    prog->aux->attach_func_name) >= 0;
-+}
-+
- int btf_ctx_arg_offset(const struct btf *btf, const struct btf_type *func_proto,
- 		       u32 arg_no)
- {
-@@ -7680,6 +7714,8 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
- 	info->reg_type = PTR_TO_BTF_ID;
- 	if (prog_args_trusted(prog))
- 		info->reg_type |= PTR_TRUSTED;
-+	else if (bpf_prog_args_freed(prog))
-+		info->reg_type |= PTR_UNTRUSTED;
- 
- 	if (btf_param_match_suffix(btf, &args[arg], "__nullable"))
- 		info->reg_type |= PTR_MAYBE_NULL;
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index facb0d6d2e8d..ec4dd50d2f1a 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -2881,6 +2881,8 @@ static u64 bpf_prog_hook_key(const struct bpf_prog *fp)
- {
- 	if (IS_ENABLED(CONFIG_BPF_SYSCALL) && fp->aux->attach_btf_trace)
- 		return btf_raw_tp_null_mask(fp);
-+	if (IS_ENABLED(CONFIG_BPF_SYSCALL) && bpf_prog_args_freed(fp))
-+		return U64_MAX;
- 	if (fp->type == BPF_PROG_TYPE_TRACING && fp->expected_attach_type != BPF_TRACE_ITER)
- 		return fp->aux->saved_dst_ctx_type;
- 	if (fp->type == BPF_PROG_TYPE_TRACING || fp->type == BPF_PROG_TYPE_LSM)
+  receive,  namespace  patch 1
+  receive,  device     patch 2
+  transmit, namespace  patch 3
+  transmit, device     patch 4
+
+An unprivileged user can trigger all four from a user and network
+namespace on any kernel with CONFIG_XFRM_IPTFS; no IPsec needs to be
+configured, as the user creates the SA. The receive device bug gives an
+addition of a chosen value at a chosen kernel address, enough to gain
+root. On a configured IP-TFS gateway, the packets queued on transmit
+are forwarded traffic, which any host can send without credentials.
+
+Packets that arrive through a vti device also keep vti's tunnel pointer
+in skb->cb while held; that is a separate bug in vti and is not
+addressed here.
+
+2/4 was discovered by LLM-based static analysis. 1/4 was discovered
+while testing the patch for 2/4 on a KASAN build. The other two were
+discovered by more thorough static analysis after that unexpected
+discovery.
+
+Reproducers: https://github.com/AgusNicco/iptfs-uafs
+All 4 untrimmed KASAN reports are also in that repo.
+
+Juan Agustin Niccolini (4):
+  xfrm: iptfs: free held packets on SA delete to fix a netns UAF
+  xfrm: iptfs: look up the device of held packets again to fix a UAF
+  xfrm: iptfs: free queued packets on SA delete to fix a netns UAF
+  xfrm: iptfs: don't keep the input device of queued packets to fix a
+    UAF
+
+ include/net/xfrm.h     |  3 ++
+ net/xfrm/xfrm_iptfs.c  | 83 ++++++++++++++++++++++++++++++++++++++++--
+ net/xfrm/xfrm_policy.c |  1 +
+ net/xfrm/xfrm_state.c  |  3 ++
+ 4 files changed, 87 insertions(+), 3 deletions(-)
+
+
+base-commit: 1213df0bc5993e479706c5eba5830243d778f164
+-- 
+2.53.0
 
