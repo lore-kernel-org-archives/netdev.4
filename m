@@ -1,81 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796104102;
-	b=Am2HaOjpmdMLIKDVuXvfrdrEs4vuWpPbVIkitcS/lJP5aeAoKj9VuPl899ikQASSInmN
-	 7dxP6hn7pPymIljVYsiL43kPDOgbhn8lbMYTB6Ne1120WXBvaoLvdww8fT5O1BB/F3Mhz
-	 gVaKOaaRCStzty+pdYpR0M1MCy1I57jR6oJvqLN+KEavL0rEzBOFzMY4c6b5NDRHuZ6QF
-	 RUZXooqZErYh33TIfJpq5oZpVF9YDP6luPTqrPYVmPuwElrrVh4Pqrc37Cu8kYlOEgcNh
-	 NWQMwJgGkbI1mwQfa6Z5LLFWb2R2kmM7dgcZFALo77hfSz0tfVA5scIIPkVbZ+zV7ZQ==
+	t=1796104358;
+	b=paAReECpebrtySa2KHQlDwWmBV7VdrmfoYyI2LntBFOeVh5omh502mf4UUQytjfx2zYA
+	 93vJ9DdlmumMd08guhoAWpHbA8AneEeUjs68qbwhnvlAnRm7bfgn3c1SwHGnGzygs8ltR
+	 CtTthyBNC3lWmo0m7Own4DRx5mjq6bKrRNLpF46UAtID2qmdST3mcBW4ypn37zT4jR0Pc
+	 rWAQIGl/vCB3wnGiPdOUuErz/83ygLRszMcJnPs+Jmhsb163/kqtCehYqqENiGjIy+dNG
+	 cIL3WV0n1LTOih61idES3eVtEaX5ZZxsqUvz6Z2mf2Ev0c136kKB8lOY8lx5Jo6tgDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796104102;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=4xHyqbCnnxSzN0PaFfOtIJ9dJV32whqubBJSqzKrNtw=;
-	b=VNy4kzQK2e9lBEhO45T97kUoCAwnrsQkJpfyCqqETnV3fj+DSEmkPkwT4825bY/PuMQB
-	 /oXTHJALpDA0k+FcIj533mtHBiCGBb8RYUQZ1d38TpvHWETNrc2B/ndYmO9kQmS6pSe5f
-	 TORxjCiDsYPgYL33Tw7CplZdefFxpdiDkRf1vP3mpj6rg9Fopox+ZVRCigmHNYfwwadpl
-	 qyMu8bn1c5e+qCuVtg593ChD5M0zjYRYKDN4FfXBGKE9fR1oSzjW6dy4/2FsWQxWW9QzZ
-	 FUKRiqTtW0QQgP5f9L7GUeyJjakP1p/x5PzwDO8MBGk2okOyh6E6xElrBhKvhyTWpaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104358;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=UVmRwVxIbAaGCPMyc9UUBNbi0KYs/upk9Via7VralfY=;
+	b=W79AbXSux1HSSGwy6pas11EyrsT+c2PQzagdjgHLQFJlkyGwyn+s39tq9vk753ukd5bH
+	 0k57bDPvcN/i3XPa6Wkxrb7JKGpjWshuXeazSQueuvP1MVcNG4XR+7pAGwNNgUs2Y87+D
+	 ubXmchpKrtPLSZAOM8PaXnFjDj5xtxayi3p2DJ/eipTu9jGu6IrJethxEgQK3X/CP1Hkh
+	 URcXhmraDUnXQAitxnnwnZkf9bxQt2Ki8gqXo4fVWCKAxkgpnsIZ1i9by2W1KHkxzkTF/
+	 oVmTKPdCb22Ni7qXRH1VtHFnkTLZy9qRGA6QIY6RoyI6BiQXvHuBwmwJJK0lRc1B+YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qMe0N1+C;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=realsil.com.cn;
+	spf=pass smtp.mailfrom=realsil.com.cn;
+	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=Q64e8E8a;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EA6606A32A;
-	Tue,  1 Dec 2026 05:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25EA6606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F76B606A31A;
+	Tue,  1 Dec 2026 05:52:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F76B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qMe0N1+C
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Z5N3783164;
-	Tue, 1 Dec 2026 05:48:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=4xHyqb
-	CnnxSzN0PaFfOtIJ9dJV32whqubBJSqzKrNtw=; b=qMe0N1+C8ZKUA81udNvcQ+
-	GMg4FEWkjln3rnLOJX3vfLMn99yRxaw+OAprdftZB5hk+f49MGJSiMDrmVwXHDTk
-	7VLYCNtIj3ADsVhMn3+9Ksk8kxkQot+5ZZ+bEh/9rloKHJ6pe/T0bSyDyaOaDo5Y
-	b13Wd7E+e6GfkEPAZW1iObGl6t4AQvPYk34HiTRbjsgkLriIS8VvY4NROepFHOvJ
-	OlbauCpLdMIlb4ZHQ0NZN1vxIJvLIKkUASlsYeskdVg1QvJ4wgkJ3Ktrs4pH/tnw
-	a3hm9xIF1JfMqNwiTfQNlXKjY2JEH4QSH+oVUYiGBf5nBb/zTPy1S92sLWYkBG0g
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3ua4h-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 05:48:14 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12JLCL939098;
-	Tue, 1 Dec 2026 05:48:13 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byxynpn-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 05:48:13 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B15mCCU7471680
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 05:48:12 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A53885805C;
-	Tue,  1 Dec 2026 05:48:12 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B21FA58051;
-	Tue,  1 Dec 2026 05:48:06 +0000 (GMT)
-Received: from [9.123.8.233] (unknown [9.123.8.233])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  1 Dec 2026 05:48:06 +0000 (GMT)
-Message-ID: <f515dff5-1d88-441b-972c-4b4f0cde0f89@linux.ibm.com>
-Date: Tue, 1 Dec 2026 11:18:05 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=Q64e8E8a
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B15oqvbF3992233, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
+	s=dkim; t=1796104253;
+	bh=UVmRwVxIbAaGCPMyc9UUBNbi0KYs/upk9Via7VralfY=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Q64e8E8aMjX2PlHq+72gIqZA2jbi++8kinhee05uvWOgAO1WViBT8vbBzYh/keKAl
+	 5GHVj4PY/8OUMa15fdxnYCFUMt9s3FWop3lrP6YglagM8s7KOa8vPXJ1TS2KRj4QYi
+	 zSAo0L1lF1jeGjFHKnVKQd6q/oYA6jj1zHdDbxmzelyfmU8HcqNDojzxjaBrm3xMqQ
+	 yuva18VBJx3tOXLRiPrORd+UyrEQkAfMldLCmkN3qzZOSOO5Iw/E3NYAQnkKSjumwv
+	 WygjP6MJffO3+YTmFZiTa0m5eP7uZ8qTp7EaXrMf9sL5QBm+AWcly4FZj/RIXDzLAh
+	 Bq0/UTrV+3Xnw==
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B15oqvbF3992233
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 1 Dec 2026 13:50:53 +0800
+Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
+ RS-EX-MBS3.realsil.com.cn (172.29.17.103) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 1 Dec 2026 13:50:53 +0800
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
+ RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.056; Tue,
+ 1 Dec 2026 13:50:53 +0800
+From: Javen <javen_xu@realsil.com.cn>
+To: Andrew Lunn <andrew@lunn.ch>
+CC: Vladimir Oltean <vladimir.oltean@nxp.com>, "hkallweit1@gmail.com"
+	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
+	<edumazet@google.com>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "nb@tipi-net.de" <nb@tipi-net.de>,
+	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"daniel@makrotopia.org" <daniel@makrotopia.org>
+Subject: RE: [PATCH net-next v4 3/3] net: phy: realtek: add hardware
+ timestamping for RTL8127a
+Thread-Topic: [PATCH net-next v4 3/3] net: phy: realtek: add hardware
+ timestamping for RTL8127a
+Thread-Index: AQHdfLusREI69QMHwUie9alKwtUlK7c+iZ7RgAFTcXCAAAKPgIAGGtwwgADrjgCAAM1H4A==
+Date: Tue, 1 Dec 2026 05:50:52 +0000
+Message-ID: <a25da8faf3a644f7b73f283d1498f858@realsil.com.cn>
+References: <20261125090217.1198-1-javen_xu@realsil.com.cn>
+ <20261125090217.1198-1-javen_xu@realsil.com.cn>
+ <20261125090217.1198-4-javen_xu@realsil.com.cn>
+ <20261125090217.1198-4-javen_xu@realsil.com.cn>
+ <awathfkR13ZQH6g9@lxl00025.wbi.nxp.com>
+ <15f473435a41440da45c6d070edc1128@realsil.com.cn>
+ <07ddc9e6-2604-47d4-9e68-eedfaa4ee142@lunn.ch>
+ <43e9de91177b4ffaa7b1c22c45109578@realsil.com.cn>
+ <907fa080-bc18-4c1f-8b52-b06b892cdaa5@lunn.ch>
+In-Reply-To: <907fa080-bc18-4c1f-8b52-b06b892cdaa5@lunn.ch>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,80 +98,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/smc: fix sock reference leak on abort_work cancel
-To: netdev-bot+sinfo@kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
-        kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
-        dust.li@linux.alibaba.com, sidraya@linux.ibm.com,
-        hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
-        tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
-        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
-        linux-rdma@vger.kernel.org, stable@vger.kernel.org
-References: <20261124073602.2341904-1-mjambigi@linux.ibm.com>
- <179550622759.3294.11500155506194750683@kernel.org>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <179550622759.3294.11500155506194750683@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX28edkgid7iWL
- 58E+Gx0IXclejzQXI4OVemLgsA+urEE7hs3X+gsfA73mILY0iCMeWzDvUQ7ZceKBRfbU3lJVyMt
- 3W8x1H1vebJg64GIiqFJinT1c+3gKhQ=
-X-Proofpoint-ORIG-GUID: dLZai7Ao-5NqQVWoh2PZxjG3YuevPESW
-X-Proofpoint-GUID: CYX-UPlQWJ6KbPmZCjHAvhQ08p4OqJv9
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0e5f9e cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=dcj2vVfg1v-xAQKbY6oA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX4d6pMvb7gVJk
- fO9HQAZGGzIZ44NlBjs0DRQWNsnUqX6zJ/A4xuhTP/ZFu0u+s3d6SwWntuozjarw5LgnCCCwbUz
- E5euOxFCHFPiY+WkEROQVCjq/h97pIDddj7eJo+5XbhPJaBBFHhdZ2EoQ3yvwpDJC2cH6o9HCdP
- CieZYskd13vkjqmsHkQqHvK5JY0/BcvjovJEWDPcDlXzPkCtrWC7zZvHGs7/6uJTRhjkS6bHE06
- VVO3f2CqV7PSW5+WZiIWpjFjuE1ptX6MgPg2Er89QS6LkrlmOsowdT9ACwowgk0DWS440vLNdxi
- nq37GM1zuJ7bITxLDm5IOAev61pNIRkJjQ847VHSsZsGKoFMJ9Ukgv/fdm02T2UkzvDnYCO9Ml9
- BpsMY9X8Vam9D750EdZtdTbI9Jl6Jxxa04Urgq7LmOQYD9m6xsrYCC2QH2UqmvZeqE5gS58+DQf
- oJYhutduw8//oJ1zGgw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010022
 
+>
+>> When both mac and phy support ptp timestamp, and the user has not
+>> selected a provider(dev->hwprov is NULL), the core uses the mac.
+>
+>We try to keep policy out of the kernel. It is policy to decide which stam=
+per to
+>use, so it should be userspace which decides and sets
+>dev->hwprov. This is however a new feature, so we need to ensure it
+>does not cause regressions with older code. So that is what this
+>phy_is_default_hwtstamp() is about. The Marvell stampers have been around
+>a while.
+>
+>Since yours is a new device, you should be using dev->hwprov. I guess it i=
+s a
+>reasonably simple patch to ptp4l.
 
+Hi Andrew,
 
-On 24/11/26 1:13 pm, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
+When I tried this on RTL8127A, I found that the provider cannot be selected=
+ at all. r8169 has no ndo_hwtstamp_set(), so after dropping default_timesta=
+mp the netdev has no active time stamping source, and TSCONFIG_SET fails:
 
-Manual code inspection while reviewing the CDC validation and tear-down
-paths. No report, no reproducer, no tool.
+sudo tools/net/ynl/pyynl/cli.py \
+--spec Documentation/netlink/specs/ethtool.yaml --do tsconfig-set \
+--json '{"header":{"dev-name":"enp2s0"},"hwtstamp-provider":{"index":0,"qua=
+lifier":0}}'
 
-> 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+There are two places in ethnl_set_tsconfig() that block it:
+1. The entry check returns -EOPNOTSUPP before the provider attribute is eve=
+n parsed, since there is no ndo_hwtstamp_set(), no default PHY and no hwpro=
+v yet.
+2. Before switching the provider, the current source is disabled with a zer=
+o config through dev_set_hwtstamp_phylib(). With no hwprov and no default P=
+HY it goes to the MAC path and returns -EOPNOTSUPP, as there is nothing to =
+disable.
 
-Not triggered at runtime, and there is no stack trace to include: the
-failure is silent, the socket is simply never freed.
+With the change below, the request is only let through when a provider is g=
+iven.
 
-smc_cdc_msg_validate() holds a reference only when queue_work()
-succeeds, and smc_conn_abort_work() is the only place that drops it.
-When smc_conn_free() cancels the work while it is still pending,
-cancel_work_sync() removes it, the handler never runs and the reference
-is lost. Once the work is running, cancel_work_sync() waits for it and
-returns false, so the leak needs the queued-but-not-started window, for
-example a close racing with a failed CDC validation.
+net/ethtool/tsconfig.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
+diff --git a/net/ethtool/tsconfig.c b/net/ethtool/tsconfig.c
+index 2db0e7ba8b9f..9c983666a1b0 100644
+--- a/net/ethtool/tsconfig.c
++++ b/net/ethtool/tsconfig.c
+@@ -300,14 +300,16 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *=
+req_base,
+ 	struct hwtstamp_provider *hwprov =3D NULL;
+ 	struct net_device *dev =3D req_base->dev;
+ 	struct nlattr **tb =3D info->attrs;
++	bool has_hwts;
+ 	int ret;
+=20
+ 	if (!netif_device_present(dev))
+ 		return -ENODEV;
+=20
+-	if (!dev->netdev_ops->ndo_hwtstamp_set &&
+-	    !phy_is_default_hwtstamp(dev->phydev) &&
+-	    !netdev_ops_lock_dereference(dev->hwprov, dev))
++	has_hwts =3D dev->netdev_ops->ndo_hwtstamp_set ||
++		   phy_is_default_hwtstamp(dev->phydev) ||
++		   netdev_ops_lock_dereference(dev->hwprov, dev);
++	if (!has_hwts && !tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER])
+ 		return -EOPNOTSUPP;
+=20
+ 	if (tb[ETHTOOL_A_TSCONFIG_HWTSTAMP_PROVIDER]) {
+@@ -411,9 +413,12 @@ static int ethnl_set_tsconfig(struct ethnl_req_info *r=
+eq_base,
+ 		/* Disable current time stamping if we try to enable
+ 		 * another one
+ 		 */
+-		ret =3D dev_set_hwtstamp_phylib(dev, &zero_config, info->extack);
+-		if (ret < 0)
+-			goto err_free_hwprov;
++		if (has_hwts) {
++			ret =3D dev_set_hwtstamp_phylib(dev, &zero_config,
++						      info->extack);
++			if (ret < 0)
++				goto err_free_hwprov;
++		}
+=20
+ 		/* Change the selected hwtstamp source */
+ 		__hwprov =3D rcu_replace_pointer(dev->hwprov, hwprov,
+
+Is this the right way to fix it? If so, I will add it as the first patch of=
+ v5.
+
+Looking forward to your advice.
+
+Thanks,
+Javen
+>
+>   Andrew
