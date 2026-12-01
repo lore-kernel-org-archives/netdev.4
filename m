@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088190;
-	b=QTmnW1eoyaQdYdhCOKI2ooEnGx79+FrT+6D5KKB4z9u6EckR7yo2/hBsL7Ro1woVbeXz
-	 +n4AVReTQ40BIXk3mPGoqImGBgdwCdwb8T1d4PXZnRAeP967ASs7DPjao3xdxRqvXFPL6
-	 ZjrRC9YukVyC2I+px54m9LySwwZxFIIcqv65XtIRvcvzyCcYBACkR6LL+LGDykvUwIbpr
-	 LDxv4BnBQCaW/iS/mZaVlOLZLDDW2N/eB9f5DXfE0S+WLEu3pLbvuRkEQqqHwxb3Eyq6k
-	 LA1hhWsJkbutUNW2P03tbqm5UVLJH0JL5QKn/ZGT8DDnN/oNw4dlZek1e4c+LNVMCYg==
+	t=1796088349;
+	b=tgAlkUpmSPwIsNdGxJGV9WM6dtHznov47Bs2U1tYt6DFi4WDwV0AshN8vZNC41gY3CKV
+	 zDB/cx6uXpILi3pqPCCpQ/awoBsZrn6sKJR5RG3xQN5blF3fZ5MSniyX87IV2MpaOeOnw
+	 2serSFDYCUhAX44QVh0LgLLFKjCle/utipiVjKbheIeBBU3CbCjQrgaAB/yzYve4GxDXP
+	 Rc4y9wXwJUex32oMTkEaLKk2AzjWGaYm9YsDZ2v4dTU2E6vjSEJvwUFI0wMwDQNWj8pjn
+	 /dXqzEaaDbHvX8Cw9LJ++dFwHhLw9YXLWDL3aEJnxVB77307T1tZX/eyHCI//e614Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088190;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=iuH5LZPZkGefr2cwUlkcNgsMOHWDaxh4NxS4LYTEjYg=;
-	b=2LS6RFjezxjHZgG4TBVxFQkiqwoE8zz2N7JQexs41FdPjT75D+iIltUR8qIujcyQaJrj
-	 E8thVrdfm18LL2sDN9WglxcOo3A7iS+9Ik+8JoUzE/26g1qeUkFImhQzXNujZBluXqwn4
-	 14cLSgsVwd7Mi1ZByz18M3xRcGCdKg36Jyec2AbWqvQpVoFKKGsirBU5jpIF24mzw2GhV
-	 hQm2v8mPW/cGoiSSt/3SC06lhAZeWz4wT3eweYSZwO2D1hb/c8VDHbBrDpHwSRBEy+uq8
-	 n18J89wGmmn+eRny9wMq8hPs9ifm2aiUrMJrOgtESS8rXG0puT9zCaIu9yQ99CpMmRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088349;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=LkgAf+T0Q2pxQTGSmX5cCHmzEJyEewKKLP/yvQ8VJ7U=;
+	b=U8bgn8YdnXlYGphvunv2egLaxYJyoFflBuU6YaZCpMGi0wC2+CFMEPWCbssVhwP8Eu/0
+	 D8B/v29JhXvdiYbqx7t1/6wiiAl8H97CMFJWjPCKWZY1HW3aTMSR1nUE20/ZAnsmkhXie
+	 dZftkseDbUo6grSZRpHq114dctvFCFSpGdFWQTSUw2d0wr+BQwU8O9FvFZABUkY6zhGzn
+	 tWUWhQxJ96Cy1mgEYM5KU/KdvYdXAB2KKnPmnrkvGl/gQDTA4I4ICvkpBae+uDgMALSCi
+	 lmtn4Uih18EYRS1xehSHC1zvzY/Ckg751oBp63dr27qFbyR11UieleIgsT7nw40umcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bKozmxQR;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vBIoCuP6;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2431606A31A;
-	Tue,  1 Dec 2026 01:23:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2431606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 506D0606A31A;
+	Tue,  1 Dec 2026 01:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 506D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bKozmxQR
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKVWBe424732;
-	Mon, 30 Nov 2026 17:23:02 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=iuH5LZPZk
-	Gefr2cwUlkcNgsMOHWDaxh4NxS4LYTEjYg=; b=bKozmxQR5BLZxwQ1Vre/2lbNK
-	uZ4U5K8HAusIKLV3sl0JQSvisC766JEj9cgtwDajoR/ZOxvG2podLAkVtBu9n40a
-	1NKmsFCAd0PU792CnMdwpgCqYo0i4tzYxTMU97D4SYpsunaw1/Cva8bCXQVkZ3me
-	Hp2JubsZ546wCutOehl0OkhyrVr3GgAtA3rAEXjbbR11eI0dL2cwBKdngOg+1YQr
-	to/CseUfOb/3/c22QIl1mORWu/lzMwqAaZOZuLkSE08R828i7ia5y+e5bPlcs3BE
-	peWMNMC4EoAGNQqsfw/DQ6h9iVmC3ccAzV5ZrR7GEiocMQ+32aDT4zc9LbQCQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j8gfp3hhm-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 30 Nov 2026 17:23:02 -0800 (PST)
-Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
- 2026 01:23:01 +0000
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 30 Nov 2026 17:22:30 -0800
-Subject: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
- co-maintainer
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vBIoCuP6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=LkgAf+T0Q2pxQTGSmX5cCHmzEJyEewKKLP/yvQ8VJ7U=; b=vBIoCuP6Bnzdn+cn4gD/tGBdB1
+	xxWUjB02G4gZLn2n1fabgFZlaaWcPq0lHmRqpGdV/9aCtqqZqBYT1Qpu9HSbdPDZtu/sECaaDnPV3
+	OJs7eVXM2MuEdeNITejzkuWWhj0UDv0iQjYNJtml8hB28UwZliHVTpPVCMMRnAkUIv+U=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYCcI-002Twf-Kx; Tue, 01 Dec 2026 02:25:10 +0100
+Date: Tue, 1 Dec 2026 02:25:10 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Javen <javen_xu@realsil.com.cn>
+Cc: Vladimir Oltean <vladimir.oltean@nxp.com>,
+	"hkallweit1@gmail.com" <hkallweit1@gmail.com>,
+	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@google.com" <edumazet@google.com>,
+	"kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>,
+	"nb@tipi-net.de" <nb@tipi-net.de>,
+	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"daniel@makrotopia.org" <daniel@makrotopia.org>
+Subject: Re: [PATCH net-next v4 3/3] net: phy: realtek: add hardware
+ timestamping for RTL8127a
+Message-ID: <907fa080-bc18-4c1f-8b52-b06b892cdaa5@lunn.ch>
+References: <20261125090217.1198-1-javen_xu@realsil.com.cn>
+ <20261125090217.1198-1-javen_xu@realsil.com.cn>
+ <20261125090217.1198-4-javen_xu@realsil.com.cn>
+ <20261125090217.1198-4-javen_xu@realsil.com.cn>
+ <awathfkR13ZQH6g9@lxl00025.wbi.nxp.com>
+ <15f473435a41440da45c6d070edc1128@realsil.com.cn>
+ <07ddc9e6-2604-47d4-9e68-eedfaa4ee142@lunn.ch>
+ <43e9de91177b4ffaa7b1c22c45109578@realsil.com.cn>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,87 +79,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
-X-B4-Tracking: v=1; b=H4sIAFYhDmsC/x3MQQqDMBAF0KsMf23AiSKYq5Qugv62s+goSSiCe
- PeC7wDvRGUxViQ5UfizapsjiXaC5ZP9zWArkiD2cVId+vDN5i2bs9QwM6quHEdOMzrBXviy494
- ecLbgPBqe1/UH+RsIcWcAAAA=
-X-Change-ID: 20261130-maintainers-9e211de44e69
-To: Stefano Garzarella <sgarzare@redhat.com>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>
-CC: "Michael S. Tsirkin" <mst@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
-        "David
- S. Miller" <davem@davemloft.net>,
-        Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        Bobby Eshleman <bobbyeshleman@meta.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-GUID: DPXf1KEgGLWfGfe-1o45BLCrGZuMIvYH
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwNSBTYWx0ZWRfX0e5RFaBVecu+
- Rvf3rrEkvtAg7hG3FdAc1OymvYiWs67bG4Gkcg1ZVc1Vno+PPINKlQ3oLR12QzGTXQfk2KHlIi2
- G0btq0v7mgvG7Srd6ZmjfPiUJyuXYw4fvjJRmbhf2oL4N3wzReePciaOyYnglBareXHVQVCkPSK
- olETuCyRe8aVwaF8HGpXHazxH7G9q/RwiNT12fQdejN87t5lQnlq2dC61fApDWbeep61euphMcN
- kd3u+JnvNAWQF2BpITVq24m/L04O/QpScqCV4wMWElhPEmt/SVkwxMGW/yt7DtCkMaKa81ruzsV
- cMEMOsMzmTJK4ZlTXu8FQz8JTkcIcdtN/A++Gj1XFpg8I//B2kyJT/NYCQsp//QZmlT5N2n8UAo
- pBn4bC2vrj28ZXFUfr2CTnQO7Olevio6kAAuejcifhOyc0vo+wMjpi3JZpj6KZLN49DJFMQnSR3
- Il5gzpmRuTuhPVxmvsQ==
-X-Authority-Analysis: v=2.4 cv=MsPHeGae c=1 sm=1 tr=0 ts=6b0e2176 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=VabnemYjAAAA:8
- a=20KFwNOVAAAA:8 a=VwQbUJbxAAAA:8 a=69LWc1rl86c1DZQ69rIA:9 a=QEXdDO2ut3YA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-ORIG-GUID: DPXf1KEgGLWfGfe-1o45BLCrGZuMIvYH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwNSBTYWx0ZWRfX1tay33kJtmoq
- o/Obn3UiLfBeWsl1m9L/Oes+H/LE5ze/Jd/Q5mAoHIB0aAZRuioyzx3RlfVhHCaVyLb3QBCugeT
- 5FVoBKP/tyJMQOl20LqCOv1INh/CUS4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <43e9de91177b4ffaa7b1c22c45109578@realsil.com.cn>
 
-Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
-VHOST VSOCK DRIVER to further help with patch review and ongoing
-maintenance.
+> When both mac and phy support ptp timestamp, and the user has not
+> selected a provider(dev->hwprov is NULL), the core uses the mac.
 
-For context, discussed offlist with Stefano and Stefan beforehand.
+We try to keep policy out of the kernel. It is policy to decide which
+stamper to use, so it should be userspace which decides and sets
+dev->hwprov. This is however a new feature, so we need to ensure it
+does not cause regressions with older code. So that is what this
+phy_is_default_hwtstamp() is about. The Marvell stampers have been
+around a while.
 
-Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
----
- MAINTAINERS | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since yours is a new device, you should be using dev->hwprov. I guess
+it is a reasonably simple patch to ptp4l.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..5d7e26b383e2 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29628,7 +29628,7 @@ F:	virt/lib/
- VIRTIO AND VHOST VSOCK DRIVER
- M:	Stefan Hajnoczi <stefanha@redhat.com>
- M:	Stefano Garzarella <sgarzare@redhat.com>
--R:	Bobby Eshleman <bobbyeshleman@meta.com>
-+M:	Bobby Eshleman <bobbyeshleman@meta.com>
- L:	kvm@vger.kernel.org
- L:	virtualization@lists.linux.dev
- L:	netdev@vger.kernel.org
-@@ -29945,7 +29945,7 @@ F:	drivers/media/test-drivers/vivid/*
- 
- VM SOCKETS (AF_VSOCK)
- M:	Stefano Garzarella <sgarzare@redhat.com>
--R:	Bobby Eshleman <bobbyeshleman@meta.com>
-+M:	Bobby Eshleman <bobbyeshleman@meta.com>
- L:	virtualization@lists.linux.dev
- L:	netdev@vger.kernel.org
- S:	Maintained
-
----
-base-commit: ac4607255f45f64654ba7dbacc26ffcdef21576f
-change-id: 20261130-maintainers-9e211de44e69
-
-Best regards,
--- 
-Bobby Eshleman <bobbyeshleman@meta.com>
-
+   Andrew
