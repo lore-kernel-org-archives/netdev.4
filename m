@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127766;
-	b=Q7+1oiJPgegrsqS5KKDhKGfbUzo7Ae0SZ4FFhEjh3JKqcYlKBMLaHE6DPb5F6cdWTSXE
-	 jhTMPQ9Qao1GHa+BG6VqV4m/VRrOp45i7yP1+GnIeTCKk5Aq8tvx+dR5XOb/rrob58NzK
-	 Eny278j/fvtB5pX5vVJVHD6Pbd3+H9lp6Y6TdfpZ86gsuV7Xwb3QamH/MlJbnaTT037E8
-	 PCZK68CNzOC1jJLg8XrBV5uhuvX8oNNBr2qnpeX+tQUt5WD0QwWm38tfmetdqy93UJPbp
-	 LKd8dulcX2vKPPUf2SUlkU08ThHM/hHY+Gxp857WNA3Myas04PeuGN/haLlbOSdUbJg==
+	t=1796127788;
+	b=2KQhy1kD3UrDhFMQjMwtAHbXjp4rTE0ehFzjN9ai32mR88lnhHMgRsALb7Vj+AERalqD
+	 VWZcF0YUgT36ZIQh2p5nmmShIJTg4O3TAX5g4IkLKocN3cA9rKBoifxM9ctwS9am+LTGc
+	 hv4ZMyDFaw6pIwCVjUwtXne+7ujF+oEo0VZUenUEDAnkpOAVdS6m6/3z/YpyEms7XtUVC
+	 wIhE2068TJ8FJuNaPiFRoA5Csn4ADc8hE1IMcmYnjLwyQzzJ4pcdUaN4oif/eWQZ0bnOC
+	 +VacMFul3qN2NR2C/1dOUIkkOFAGpoYOsw9F0eexDzlHJZDtBz1KHHWpXaAZfwplaTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127788;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QztZm4mlN0ouxgvbqSSOnp39UdxDKrdTdGbCZmEv2/Q=;
-	b=Ex2Os9CUAjkYGbRHpdsn9MlFmQtB/howsJy8ZiVkz6Vx7LrtFqyLJKL/o3OVAnVwGyUp
-	 Qov3Jsi4fuDhH5Y6L89SilRrke19EQ5qrzc2q9RQxPun32NzwkbrwL5rZKhWW2TW6978a
-	 f/fo4LXDH7+4eT84nM2HUIqBIyPzB0zTiIoBOYRd/HNWfhz6xoH8b3nZ3J/F9G5O3Oq1I
-	 1Imh2L7554f/J6QbAhDPdBTnTa6/hpbcnVU7C4ce+FASJHrPZcnwdWUw2c+yRfnNozDhr
-	 CJh9Gmi4J7Bw+TRTpT/nbebfLobOUSAzOsMP/POD93dO0i27Fxo3hHWPuKmsZlaRf2g==
+	bh=xdl5WmIdbMW7+KGkfjURAsNx83WH1y9YHMn7yN0nztc=;
+	b=C/J2q0WVffN6yw8PQJ5g7JNXI9kXp4brggFY81dj+7JJ7kh3+UXA3K0lecxRBdrCrPQa
+	 yACAUkwWHvUEQNKQRnvf1N8cvq/wHPg7a9Flb/Ek/stzk1wELpHro6X6DF8SiwufXzuEI
+	 F+ivjjFhs39sxr+91nUzCp0LhQ+qu0hhiwJBIxCAd1LoaID9hqLB0Q3OV7xXxpnueTk3Z
+	 HXwrIp6JYnLYk+zQKLweN0MBtolr2WtTWCbH4Sh3wPgumavqCp23owNfv91V2mVO+ZJ9d
+	 7hhthQsZnGpV4ZxAUO2+vL7qUh/DcAT2LdTEaNrnTgGsXn1+WFC1y6fXGn/a2zENERA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cKn90T3B;
-	arc=none smtp.remote-ip=91.218.175.72
-Received: from mta0.migadu.com (out-72.mta0.migadu.com [91.218.175.72])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeeUGbDk;
+	arc=none smtp.remote-ip=91.218.175.94
+Received: from mta0.migadu.com (out-94.mta0.migadu.com [91.218.175.94])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7239606A32A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:22:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7239606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F282F606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F282F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cKn90T3B
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeeUGbDk
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4leMXSPuUAPtOYEiyxlqxwznQbTWmlATGeGrly814MQ=;
+DKIM-Signature: a=rsa-sha256; bh=AsgQBXUDB0Jj+z7dRPBkFD8vX57Y9zxV85IR6AF0xp8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127763; v=1; x=1796732563;
- b=cKn90T3Bd6szdcq6RbDp45oZ06SgAES+XN3azToNwQwgfAvyjpKUIHialuVAf5QMR7nrKT6r
- Gf1rbLZK9cv+rvg2Vb20nUj5ZfLmWP25ams3x6Xl/oihhmQ89r6RZHQLMJ/r1ActnLDDOBsufzV
- JcVOlE0STNW25lc44UvK1TpM=
+ t=1796127786; v=1; x=1796732586;
+ b=jeeUGbDkD+0aUMu2zZYI2u+MmifBWrxvTGYIxsqA26lw6lswWxwr5tHoeXBA76k2VXR8uvK3
+ T2g4CsuBpF0k6QrKGOcQ+wiFVWPo7omeSHugeDZ7iAVqgDOjlFzouNnvY36/R7ogq24IGlECZPf
+ CoCTdK+RjTYOf9tpO3bnGzAA=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4aa737073f3684b3;
-	Tue, 01 Dec 2026 12:22:42 +0000
-X-Mizu-Trace-ID: 4aa737073f3684b3
+Received: by smtp.migadu.com with ESMTPS id a036d0a3566caa34;
+	Tue, 01 Dec 2026 12:23:05 +0000
+X-Mizu-Trace-ID: a036d0a3566caa34
 X-Migadu-Flow: FLOW_OUT
 From: Jiayuan Chen <jiayuan.chen@linux.dev>
 To: bpf@vger.kernel.org
@@ -60,28 +60,28 @@ Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Neal Cardwell <ncardwell@google.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
 	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Martin KaFai Lau <martin.lau@linux.dev>,
 	Song Liu <song@kernel.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
 	Shuah Khan <shuah@kernel.org>,
 	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
 	Michal Luczaj <mhal@rbox.co>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
 	Zijian Zhang <zijianzhang@bytedance.com>,
 	linux-kernel@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 03/10] bpf, sockmap: Fix empty sk_msg queued by ingress redirect
-Date: Tue,  1 Dec 2026 20:18:51 +0800
-Message-ID: <20261201122055.269577-4-jiayuan.chen@linux.dev>
+Subject: [PATCH bpf v2 04/10] bpf, sockmap: Fix concurrent senders on one psock
+Date: Tue,  1 Dec 2026 20:18:52 +0800
+Message-ID: <20261201122055.269577-5-jiayuan.chen@linux.dev>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
 References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
@@ -96,40 +96,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An SK_MSG program can pop the whole message with bpf_msg_pop_data() and
-then redirect it with BPF_F_INGRESS. tcp_bpf_send_verdict() does not
-check for that and calls bpf_tcp_ingress() with nothing to send. Its
-do-while loop still walks the empty ring, charges zero bytes and queues
-a zero sized sk_msg on the peer's ingress_msg.
+tcp_bpf_sendmsg() keeps the state of the current send in the psock:
+the verdict in eval, the byte budget in apply_bytes, the redirect
+target in sk_redir and the message being built in cork. The socket lock
+does not protect that state all the way through. tcp_bpf_push() drops
+it in sk_stream_wait_memory(), and the SK_REDIRECT branch of
+tcp_bpf_send_verdict() drops it around tcp_bpf_sendmsg_redir(). A
+second sendmsg() on the same socket then runs with the state of the
+first one.
 
-__sk_msg_recvmsg() hits the zero length element first, returns -EFAULT
-and never dequeues it, so every later message on that socket sits
-behind it and recvmsg() keeps failing. Only tearing down the psock gets
-rid of it.
+The cork is the worst case. The SK_PASS branch pushes psock->cork while
+it is still attached. When the push sleeps, the second sender picks the
+same cork up through psock->cork, appends to it, runs the prog on it,
+and on SK_REDIRECT frees it. The first sender wakes up in
+tcp_bpf_push() and writes to a freed sk_msg. The other fields are not
+freed, but the second sender sends without a verdict, or with the
+verdict and the budget of the first one.
 
-Return early from bpf_tcp_ingress() when the message is empty. SK_PASS
-and egress redirect already send nothing in that case.
+Plain TCP has no state of this kind, and two senders on one stream
+socket only get their bytes interleaved. Add a mutex to the psock and
+hold it for the whole tcp_bpf_sendmsg(). A second sender waits for it.
 
-Fixes: 5d609ba26247 ("bpf, sockmap: Several fixes to bpf_msg_pop_data")
+tls_sw_sendmsg() does the same with tx_lock, and the wait is the same
+as there. The mutex is taken with MSG_DONTWAIT as well, and SO_SNDTIMEO
+does not apply to it. A trylock that returns -EAGAIN has nothing to wake
+the sender up later, since the send buffer is not full.
+
+sk_psock_backlog() is a sender too when an skb is redirected to the
+egress of a socket with an sk_msg prog. So a bit in psock->state that
+fails the second sender with -EBUSY is smaller, but it breaks the
+backlog and a single user sender that runs into it.
+
+Redirects to another socket go through tcp_bpf_push_locked() and
+bpf_tcp_ingress() and do not touch the target's send state, so they are
+not affected.
+
+tcp_bpf_send_verdict() already has a few checks for a second sender,
+added by earlier fixes. They do no harm with the mutex and are left
+as they are, comments included, to keep this patch small.
+
+Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
 Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 ---
- net/ipv4/tcp_bpf.c | 3 +++
- 1 file changed, 3 insertions(+)
+ include/linux/skmsg.h |  1 +
+ net/core/skmsg.c      |  2 ++
+ net/ipv4/tcp_bpf.c    | 14 +++++++++++++-
+ 3 files changed, 16 insertions(+), 1 deletion(-)
 
+diff --git a/include/linux/skmsg.h b/include/linux/skmsg.h
+index f0e27b4b929f1..a86d58088f2ad 100644
+--- a/include/linux/skmsg.h
++++ b/include/linux/skmsg.h
+@@ -118,6 +118,7 @@ struct sk_psock {
+ 				     bool restore);
+ 	struct proto			*sk_proto;
+ 	struct mutex			work_mutex;
++	struct mutex			tx_mutex;
+ 	struct sk_psock_work_state	work_state;
+ 	struct delayed_work		work;
+ 	struct sock			*sk_pair;
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index b81abb3da379a..dcae3cd968edc 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -801,6 +801,7 @@ struct sk_psock *sk_psock_init(struct sock *sk, int node)
+ 
+ 	INIT_DELAYED_WORK(&psock->work, sk_psock_backlog);
+ 	mutex_init(&psock->work_mutex);
++	mutex_init(&psock->tx_mutex);
+ 	INIT_LIST_HEAD(&psock->ingress_msg);
+ 	spin_lock_init(&psock->ingress_lock);
+ 	skb_queue_head_init(&psock->ingress_skb);
+@@ -889,6 +890,7 @@ static void sk_psock_destroy(struct work_struct *work)
+ 	cancel_delayed_work_sync(&psock->work);
+ 	__sk_psock_zap_ingress(psock);
+ 	mutex_destroy(&psock->work_mutex);
++	mutex_destroy(&psock->tx_mutex);
+ 
+ 	psock_progs_drop(&psock->progs);
+ 
 diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index e59103e77aa5f..7191b95c7b1c7 100644
+index 7191b95c7b1c7..49b34941bf13c 100644
 --- a/net/ipv4/tcp_bpf.c
 +++ b/net/ipv4/tcp_bpf.c
-@@ -39,6 +39,9 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
- 	struct sk_msg *tmp;
- 	int i, ret = 0;
+@@ -602,8 +602,19 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 	if (unlikely(!psock))
+ 		return tcp_sendmsg(sk, msg, size);
  
-+	if (!msg->sg.size)
-+		return 0;
+-	lock_sock(sk);
+ 	timeo = sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
++	/*
++	 * The verdict, apply_bytes, sk_redir and the cork live in the psock
++	 * and span the places where the socket lock is dropped below. They
++	 * can only serve one sender at a time.
++	 */
++	err = mutex_lock_interruptible(&psock->tx_mutex);
++	if (err) {
++		sk_psock_put(sk, psock);
++		return sock_intr_errno(timeo);
++	}
 +
- 	tmp = kzalloc_obj(*tmp, __GFP_NOWARN | GFP_KERNEL);
- 	if (unlikely(!tmp))
- 		return -ENOMEM;
++	lock_sock(sk);
+ 	while (msg_data_left(msg)) {
+ 		bool enospc = false;
+ 		u32 copy, osize;
+@@ -677,6 +688,7 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 	if (err < 0)
+ 		err = sk_stream_error(sk, msg->msg_flags, err);
+ 	release_sock(sk);
++	mutex_unlock(&psock->tx_mutex);
+ 	sk_psock_put(sk, psock);
+ 	return copied > 0 ? copied : err;
+ }
 -- 
 2.43.0
 
