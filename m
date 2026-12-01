@@ -1,62 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113729;
-	b=PZldZOja1YqfpKQG5igLIaOWEV2lvnKN0iT9MJIl0MFoLkOXfqMlSrQrobG01tyhghGC
-	 mA1nvMHkVkrLLwgAabCWCAKbvCpEiONmIzNdJdwWRI3Nhh32CxtumUfE59p4f4Oulh5SS
-	 P57HC8CIPCp16Bct2pyBQtAGK5Pfhp7Fn4MDybl1uWax5XlqYOLRO2d0q0pU6O9Cp07/8
-	 AzCdPW3KNVdusR3BkPS4s0njnErUhJj0x5P+xff8Q9Gb+8TD8LGz3f4llFvmVeHTdqkhh
-	 vQTmg/9OqyW+AFPQuTbfIRxn3XuiFAtIY4UIqBfIWBcDrGsBdYRDyrKSJu02emNCifA==
+	t=1796113771;
+	b=plx11i2bgSmIY1vuZX9R3wEEwT/7zLBZsBS+VFyyUhUffmI9UbkTSxbDN1qKQmODXw1d
+	 BXApnDDtkFJPpWeTew7yhslC3tNxMIZQ6J6D/xlsHsNNSk68haFrdQ5qYHFrojL6uLdyc
+	 ROVKdmWvhruEQlwHInqRkw4pTkJboNJ9ePSlX1fVFaC1dKYUx94bZ29itxUUv3iO5fpoF
+	 AmwjNhzfSMT74yFSvgKM1X0iflam5FqVq2Prv5eC+td3fPK1Gk5QxKEZd2ewkR26BXZN0
+	 2qHBOELbdVIw0hm2JbQj7h+f8zuwqDF0nNq6DpUhclprzRgUy9bzEmp97wdopvNehOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113729;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=s9F4q6ypBgdnrMVgS6C3liToSzG4ditXll+ARLearX++ACEZiyMfKWbSxsmG+c5nN8q4
-	 LXvPy6OP2dsNW/hCwlCApd+vVC/AlfgWnNHptjtPQSCbvZwU6ocbVXWjW4wyzDfk+JLsT
-	 MVUOCZpfgu03mRZFOgeKK0qh8pb8Eka0b7KT8mN4gSbg6EuRHAcJZAmE8HzZfrpNzmb4n
-	 RxppqhWXGApxmg3fZ2B45q8ehmE1VwmI5meexWLpePCRFwsbzpwrMBTu31oQM337+S5io
-	 DckV7l/wRVJJY83nwB7corKQpvHGfIYvtkW5s/Q/RvHwVp9wwmqzd1SS9EaQyT3D5Pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rxALb/2J0Lopcyg1a50poxtDnymekbd5aQ4YeDQMjS0=;
+	b=sWZPZJiWkuupkKd/vHDDDS3mklx33SET3PJ+VvtrdD8b7Ssot4ub+DApRjZybomecXNi
+	 UiTJpFqUzBkJq+K4Kv89N/CaipuLexmc9X5UV6uCvkcBMuZUkl7iSMuLSY3pP6VaU34+t
+	 9uwv0aLVkRxykQJjoL4To6+0zNGSrEYi/az9/1la4L401c3+cf/NwoQUFf+frocHvJZIm
+	 EJE+cFZu0/nHvnJJb7Aw+iuAaSw/qDwp7/HjWms5u8ajBNlgs6P8GbyZmxv1Wp7GsPzko
+	 I8454q/TFIqmkQOfdRd3JmHrFNRdTYP2ms2e4pXndtfwfvhehfYfVN5s1kIQnmaWTDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V83EqTtX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qJQktBDC;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56209606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D58606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:29:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D58606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V83EqTtX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43FFC1F0092A;
-	Tue,  1 Dec 2026 08:28:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796113728;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V83EqTtXFyE1ZMac1smq0y0FkYE8+hckuraZX9C4lVxTx7UUJyOMU9pgkY9bB1r/T
-	 nJZIxXHKWb8nmPhM3mgllldlkxD8Q8VFcnD5U0GjOrLZCx2OM96mknig8i2U/xYgeM
-	 rLGw8Mg0OwlX8hn8U8D1g9iCFgJE/141t14/NDPM243aQajdk6N7G1zbz94qRoPRIM
-	 33bEqnoEjpCZqIB6OEKg9eLgXyRRA2tTR+oMGbK7WKA0Rvw3upI11fFCsjKngpU5lt
-	 VLoitziigp15bmimY0VXYgjgM4elfzAPiB3yohwglRu0OjVxOQO+N0W93t+YotOMCM
-	 prbhOb3ZKKyYw==
-From: netdev-bot+sinfo@kernel.org
-To: lirongqing <lirongqing@baidu.com>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Dave Ertman <david.m.ertman@intel.com>,
- Daniel Machon <daniel.machon@microchip.com>, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org
-Subject: Re: [PATCH net] ice: Fix uninitialized ndlist in ice_lag_rebuild()
-Date: Tue, 01 Dec 2026 08:28:47 +0000
-Message-ID: <179611372777.3305.14460916534844535223@kernel.org>
-In-Reply-To: <20261201082402.2986-1-lirongqing@baidu.com>
-References: <20261201082402.2986-1-lirongqing@baidu.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qJQktBDC
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso6859834a91.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 00:29:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796113770; x=1796718570; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rxALb/2J0Lopcyg1a50poxtDnymekbd5aQ4YeDQMjS0=;
+        b=qJQktBDCu1Bi9Px9P4NOTAdpgMcRkEcw0rtHIQ9LNBFOh59iKB3TlgkMpoQlPsZLMV
+         aUp0aCL0IJvYAuy33Wdy+HEgWse7/e5wO31RYfysY458EKjyM2Cg6gyJtnYdJres/TSd
+         +ANLZ8H1gjI7cwx1GMMrMcMlqye6OfPz5U4CxoASWaqb57vBb9ODN7CL7hQoMiMOeKz2
+         De1bTa4LwuOJ9wAqoo9wAF+58/p4bQERmJ7SPYnMyOVFpZsQm0okj7b4I1Fuj2Q21AoK
+         saJJRjZdgtUWr5Etyf0jdYl4E8epTBVXYfMvar9Vv/Y6dKaBsXDSWfbQCKlq55/3BETh
+         tSkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796113770; x=1796718570;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rxALb/2J0Lopcyg1a50poxtDnymekbd5aQ4YeDQMjS0=;
+        b=iUKJk6ciqceLedYYHlLW3rEaodCAgrvYATlNcd0jH5bFUPRyjrDffsfzRwlSrgVnCj
+         ycc14V0OPbplfiMt6HLr3pWIt+7kRmS7QEgDgkm7EJiACrtzD81R/kCtt3S8h6UAkT7Z
+         UL+b3+05Yya3cxY6h4hmdI+ZmEtAyTEpqHkbEpMStfPHUI0VvBEnET+s+/e2WmjfXtsP
+         KnOSh9RdOSdowFRa5Kyz3eRDJEDGu0kERtzi0k+fhvqBXu4yO+cdEaDqosI8QdxkcoPY
+         2BcJJN4Q+sNHPPK9pnJFUD6VJLcTwukzJqewJGAFncT+NGxWEyAkCEBeDUqgaM2kgxVZ
+         tgFg==
+X-Gm-Message-State: APuU4Z/2NCtK5voehNdv834mgnG/KlC/T55dRVHJMRbeVf03vjoTWhM2
+	PYeLTTiiJoxV9NfR8r88GHK/lREL1MsWqOtJe8lvPIsOF5t0fwFei5K9nP8h7mv7rA==
+X-Gm-Gg: AZFdTZfHTdRdOtmQKeW7Bdax0xkL9uA3hgN0TZqj4vwnNx3iTE02lvtBSml3mERfZcX
+	xMxDicAUe/tZ0/6XKFfOzQifZtNOPtsr/Ucci/O63e/uy6yAqAZBNIB+QzXjpNFMAdZmYLXA88Y
+	13ZR2gpNg5iBah/UHT7/C1j0t2Wk6THbNSrQ3/1tZObmYqfioE4hb88e+mMLzlodcqW4Say8odl
+	2TiUzO/x7nZ6VUMIEOOjfxfGYD/dMPhFhICjCN1OY/+HXuN1CUOK3iJ+G/ViuN8PPgdAAAYU/hd
+	vdV7B7Y4Lf5Ds7D9ewEEdjBiadky6QPInPuzlA1xxEeZ+12YABRDNbg+wDCTNhroKngMbcCyAHD
+	I9aczvIUetgO2QsboWXvHFx87DZIfMKGkx8KQ91rysJplfT5LdRWkInxDZShnHOUbJzy+xZ1gAG
+	vj1oEpjmAWD6bj/9PTY6N0HxZK4n3H/A98JndC5jlEwLoNNkXVDQi9Gn1LtmiPpio9UkCt4ad6n
+	HIEDEViYWQuriztpti9ZsHW/qfJdSp5fK0FQUhsSTWumNguwIh0kPFV9UILyVUNm/ekUAzXmjbB
+	8p52uZEryVCxU0MGDSnTQzowNxro6xke7zfy4z4bplBO5rljLUi5kHHWUJwFHoyQuV7uWdKLZSq
+	8PP7lVs1x2iOguQMJwWs=
+X-Received: by 2002:a17:90a:e7c2:b0:3b4:f983:e52b with SMTP id 98e67ed59e1d1-3b4f983e5f7mr14789306a91.5.1796113769970;
+        Tue, 01 Dec 2026 00:29:29 -0800 (PST)
+Received: from cantal.lan ([58.136.75.118])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm41081844a91.5.2026.12.01.00.29.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:29:29 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Richard Cochran <richardcochran@gmail.com>
+Cc: netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH net-next 0/2] net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from the FPGA
+Date: Tue,  1 Dec 2026 15:29:21 +0700
+Message-ID: <cover.1796106489.git.jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,30 +106,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+On Agilex 5, an external timestamp trigger driven by the FPGA design
+never reaches the EMAC. The EMAC's trigger input takes its signal from
+an HPS pin unless a bit in the System Manager selects the FPGA fabric.
+Nothing in the kernel sets that bit.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Patch 1 adds a boolean device tree property for an EMAC whose trigger
+is driven by the FPGA design. Patch 2 makes dwmac-socfpga set the bit
+from it.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Tested on a Terasic DE25-Nano, where the trigger can only come from the
+FPGA. External timestamp events on XGMAC cores also need a separate
+series, which will follow.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+I used an LLM coding assistant to help prepare these patches.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+James Clark (2):
+  dt-bindings: net: altr,socfpga-stmmac: add altr,f2h-ptp-aux-trig
+  net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from
+    the FPGA
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+ .../bindings/net/altr,socfpga-stmmac.yaml       | 10 ++++++++++
+ .../net/ethernet/stmicro/stmmac/dwmac-socfpga.c | 17 +++++++++++++++++
+ 2 files changed, 27 insertions(+)
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+
+base-commit: d35a725a7c96504f7deece4dfaa83bee6a98fe0e
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.56.1
+
