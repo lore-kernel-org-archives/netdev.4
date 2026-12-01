@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131282;
-	b=aBQTxV5/D3/FhSE+BUzuKJEyJ98VSgoj5Lk56ahly4GnAlwzOUxgSZ/X4uX0xmyIRjgL
-	 hqXH0hOYjqhBzPP22MJ3MfaRTUtrvuGWN9huGulZVf2D61Zi/r+lSyqOPjlXXJYKUMstj
-	 tDb+Sk+JQ5u8fCECMXUKCiW68Do4vWaVFjJI54rQr/YKy1Iglp8rriGGU8/64/qYvB2V8
-	 /2D8oaWYRJcmM/v14dlTTbkeAelgePySuZS8xFZv8yo3owZJfHMsHgDyaOig59CUxfoyp
-	 y+lXKZakWR/FoJsqt2WgjwzvIFS4XclhLjxotBFx16Ofn3QaSZgBNP1+lx1FscnNagA==
+	t=1796131288;
+	b=cxTHzpHr71PikSwW3stqBcncXNdLrodP3s6G/L7tH+DaKCpW//FMJb1Hf/hmQhJ7yCwS
+	 znDZp/bmQ2wVV2lfRdBFpiJxaojZML4hj0duVHADad3uc3/drRLDBvou8Ht/MiuNqQMsN
+	 BDaSOoEzYyR0sy1K05/ypGvyqcjZWr/Ya5/iHhpsKn9IyfUntl3LIMiNIwf7qVNRCCS8L
+	 hlKXzDgaxsjqzEfGOqdkojHC1kRUCXdbzshWz8t/HToOXXDLDJwt17zGvuY/VBU4XoDPP
+	 57syLy0LWiEh5+9j7/ysncwHW/dKICnjNtGLSBNB1Ca3ixrs0t8+D49y9iSro6Y5LrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131288;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=T469Qw9EXl1jb8IxflQr0sUD3a6NAgJGndxJ7e+wG/4=;
-	b=KTUGKeXY7mVfsioGQ2G0PHiPvUTwlWMxJO62aZ7Ugtez/5K3ScZ9za3VeFDrAmDcb9Go
-	 ChqwdEoQHN5vGQg991Fcd8yZppa92gTR9FWzZrbVlwdgrYADEr8tYy5pIb5TKf++1FM5h
-	 5LDbNGsIiMAQieC1wC3meflC7kovtn2Q8M9fx4XSFhs1xrMlcSMYIsdRWtTb8LYT+qWuU
-	 8Wm8GWMsHz1yDvNgVxfFwryfYElD1jLq6rTORViA4ZQNwxhT8Y7ZGIYeaTcG4/3mIM4Y/
-	 Yum9US2DviXQyiQeDxZ/E/LXG/mZvMVEyF9R8JSDPZQs6ISdZDME77911Qm3u3VnEJw==
+	bh=1bYgnYoXCEbn/F8kvhnuwJkbE6n3NTQcSjiQgfAbSRM=;
+	b=wCbhBXI75FQjK7zJDrh3PoqcaI2ozmGeS7nDy2bG1t21bcHFLnb9dFjQWJXRrEQbO0fa
+	 R5m6EIWNvdauuoXEsCO4QK23b3VQrzy/HVbxlLq5A5HUGxfVdUsEPR/bRTnb+gmgLQjIW
+	 8+rTDjFxNtMISvfBvk7y3zfZJwPtmTN80CDYz/vVpZc4AWYxQsg0/RQFS+vrFgqe1OEsG
+	 jORa8TqBhe9RMIa/sDqgMBtBYwP7T7ksSeq2eJwTegX3rasBcNsei0caA9XX2tTLMbAnL
+	 qJogeyR2H7UfjYKrQmaIKFsRwZyDeBIXn9Fp5Abb2FFj0onZy8ZdqPq7Ip8ZuCW2Z8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AVMI+dw8;
-	arc=none smtp.remote-ip=209.85.216.99
-Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JQh9Iz0m;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79D2606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 13:21:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79D2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B19A606A334
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 13:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B19A606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AVMI+dw8
-Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so2957238a91.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 05:21:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JQh9Iz0m
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so6631712a91.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 05:21:27 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131281; x=1796736081;
+        d=1e100.net; s=20260707; t=1796131287; x=1796736087;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=T469Qw9EXl1jb8IxflQr0sUD3a6NAgJGndxJ7e+wG/4=;
-        b=rtoil04hMe+iUO4A7maJ7/G+9puaPCaBTMfWR1e5T3iAVPRNH4/GsXPe6L+AMZIc8H
-         byZU4etPcGcxi8jzxyhq3fCOgDCR3ks/Brx/yGsTEl3fnE+IFZFWqduV/6tTJK4KE/c3
-         TdR6o5wmFAnxJEWGbEOT8xSiXv9ni4W8YVSZK1MGfouNCGPZZ1O0B9btMoDW0+s6Dkh0
-         J5ASjbN+9VlzD7w4MEHIisxZ2Wl6sN0GcRjj7XS1F+dpSFdPJ4wkoYQKn+3HHqo/o9CP
-         pM/VheLZbrGdH8+uFOWj3fo7iAddf3b9sXYdsEhMR9FnJXwHAxZGwDTgYFRPidfBzXo0
-         Bkow==
-X-Gm-Message-State: APuU4Z8GUUMivNBaFlI91o84JQQHjV7ql8sFtAYiUxIvOQJjsm/s06iO
-	YLIBz4kVhToktVWpg84ho3DZ9jl1bd5/tcAVCUBEQvpwknQb60zWvVJDH7aAkZLXgY3SswhPMm/
-	cRQS+WzA2H1pdCGhk9wE8/xr0nBT5UaAl05GKz8xLVXBv2DcgzxJQd4tM0ocYIFz8kLwNUXctDh
-	us5ceSCtx9M/UOaew6QfFW+gxCx9BRy3gdOAth4MJVp6VHRB1vsP258NfXqnJK/546cmZXEzTzK
-	AEPAe/lsA==
-X-Gm-Gg: AZFdTZfGRG155+SgSPSmNnCKNxwxUBnF9+hdCH81A6fjcHQUmdH00sbnVPKH+OprTVu
-	LRNtSSiMQwP9HPk5yAV5JzeWZY9gZ2a/G1qBgFCkUzFPvmibf8fJkPjl1ejDIymeaBUJBDwiL3v
-	dmBxVWZT2/K/L751cgmT9nbGQ2+ZyIpvYdRf3L53QFEmWUZwseEw1VjXd6xHIpZz9RiNgA0Qj5H
-	jDtCKk+pwT5t5/lHPrtY7qcX/k5pWEBixYP8HLn0O3fi4T4JQyo3zQ91/lKaZhfAJl0aOQ3x6ok
-	8y+8UhFDNxLo7n8f8+jJL7Cm2FJhqzUpL5BJ9lEJojO8Pj7Y+KHR11ARXVQrIrQmE4/vUyj1gOG
-	r9R0bGPLcoYUUp9XhQo1hDbJ1mndW9zDpMYGb8jYS/LFgRI4uwzFAVSxvWOe74Ha92mqXRvIBCZ
-	cnH5WLtUhOa0ZsqCUn+PmJVBqzmbVjKyUscg==
-X-Received: by 2002:a17:90b:35c3:b0:39d:f08e:e6e7 with SMTP id 98e67ed59e1d1-3b41c7d5bc0mr32667973a91.9.1796131280573;
-        Tue, 01 Dec 2026 05:21:20 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b42005a1a1sm23759151a91.0.2026.12.01.05.21.20
+        bh=1bYgnYoXCEbn/F8kvhnuwJkbE6n3NTQcSjiQgfAbSRM=;
+        b=dcspYAnjdox6f/8I0aH312tr97lhd3GdQ9lMD5wUtp5pE2BvdrAac6Q0mn8uiBOFib
+         Ylw2ck/iFDI6YRUtIMHkA182ydXtEe7XPDHn2Jurmlt836w10mgT0j0RYdY3Z7A8hhzn
+         qmTYq6NNmRFBlw6wpBLDHEuryNOjb5DplfN1oEVgw8NHswm6NXB8OZ/GsB+E1xFctcj9
+         J57pyJTeMpcW9c0wSO9o8BFtv0a4XxhNXgFe0XFJUmOVEA5QhsAljyZQz2Zs409duzdd
+         a4vmb3FhH+E67pqutZyWL9KC5v6f3fKCzQUG5ZGQSBVmmoFW35i696dOMiYIPrB1xTor
+         aXmQ==
+X-Gm-Message-State: APuU4Z9f5F/VvdvkeMJRDXaBEOafjpEP8+Gz3gJGCxOiLi2MtoD75may
+	VgcgDJ+obS5xC9FbD0uqaxf4KI5RUaS6DqJzDopMgEZ8o/RgoIIvBuf/pK+ENlvi1gxmQtDssrj
+	OKrf4R7lAqIkFR2ylVP4KVLe0PihQC5edXxiLxi7N2EIbjVBXGqBCyQriI1m6C0sBwL7GkQAQMg
+	biW95Im4zSB2tqPm4RdO+sMwQqisNLSEzxpQZTYsd5qEp+HIxCsCVVDPg5CzXgIjxktnPJAFKeo
+	jHaMc/8ow==
+X-Gm-Gg: AZFdTZfUuA2IskdFp+s5QCrNZtgO95ccwuWhGYza7uNlDPki4Cq5okZJy5vLSpwa/DX
+	IzkqNk+fVerenwYr2zV/3iieJjGOMYm3fSiqdw3IDjszsKZi7tsg0YErfOmuIIZCjVFU+alT1Nu
+	WYK/JVE1Merxe34rRquOpj7wGTrdZr51E7BlI/zy0P1X54w2iGmg6iykXrk5NM4OijtKS165iJo
+	EZaGZ+YdyJbxaxPEGcBS8BeEjTIOHql6MCzHbtrB/AmCJpDsBBRJYP7Wfxi/ic3/rIW+MiXMIQI
+	lwJp8+7DIV+TgonF5LqTCmA9gGASaZc4hgs7YDxRveMPZPZ41cWP8dpKg1iytNHj5JPu9bXB8GS
+	rTHdzFhRCthc5gV8sXkplMri+axvNLd+2OfUUkiRq3gqdn5btNYTuZxHkJw1w62NnQipfxJ7PIY
+	GPnlK/IuG7bH9rhPb4VviHz7O3jU0M4gUccN58
+X-Received: by 2002:a17:90a:e7d0:b0:3ac:b2e6:317d with SMTP id 98e67ed59e1d1-3b41c9e52f6mr37949004a91.35.1796131286478;
+        Tue, 01 Dec 2026 05:21:26 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b40625d683sm24765296a91.3.2026.12.01.05.21.26
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 05:21:20 -0800 (PST)
+        Tue, 01 Dec 2026 05:21:26 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b0bf2140b7so160863897b3.3
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 05:21:19 -0800 (PST)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b3b7d66416so162076337b3.3
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 05:21:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796131279; x=1796736079; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796131285; x=1796736085; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=T469Qw9EXl1jb8IxflQr0sUD3a6NAgJGndxJ7e+wG/4=;
-        b=AVMI+dw8nuvfwlLoJB3F8ZxOgoKCKiv/y8ZTw9CO0odpR+D5li1hPFprlfLSU1KuR0
-         AqYuMA+Fc++59Vzpk1h/c1LpKLVdh/KNgo1SR8zmogO7vG5aRGjP9uJbOMG/pLwKkoBH
-         DWLBtTKTXJu47SVGbVwjtjgZTTd2lVZrZjvQ0=
-X-Received: by 2002:a05:690c:6a10:b0:8b3:1f74:c59d with SMTP id 00721157ae682-8b52052474emr170795607b3.48.1796131278989;
-        Tue, 01 Dec 2026 05:21:18 -0800 (PST)
-X-Received: by 2002:a05:690c:6a10:b0:8b3:1f74:c59d with SMTP id 00721157ae682-8b52052474emr170795367b3.48.1796131278276;
-        Tue, 01 Dec 2026 05:21:18 -0800 (PST)
+        bh=1bYgnYoXCEbn/F8kvhnuwJkbE6n3NTQcSjiQgfAbSRM=;
+        b=JQh9Iz0mvP46bzOFwqhmlwNL4nXYXjXYl/aE1JD1PsSrhNHhPDPKDcWH5BCsuNagUH
+         PFj+i8NIoYT+W07K+yQAYvp85wAWWlTXoEj9X8eb+2BEYIvFHSLMqDVOcf9sWFWJ7wR9
+         mErhgLje0NgV6WYgiJpIzMMi2/PGhLqbT1qdM=
+X-Received: by 2002:a05:690c:e3e1:b0:8b0:cdf4:94a9 with SMTP id 00721157ae682-8b520435e30mr132052047b3.16.1796131285017;
+        Tue, 01 Dec 2026 05:21:25 -0800 (PST)
+X-Received: by 2002:a05:690c:e3e1:b0:8b0:cdf4:94a9 with SMTP id 00721157ae682-8b520435e30mr132051747b3.16.1796131284237;
+        Tue, 01 Dec 2026 05:21:24 -0800 (PST)
 Received: from H5-S1 ([192.19.203.250])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm143419527b3.37.2026.12.01.05.21.12
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm143419527b3.37.2026.12.01.05.21.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:21:17 -0800 (PST)
+        Tue, 01 Dec 2026 05:21:23 -0800 (PST)
 From: Vikas Gupta <vikas.gupta@broadcom.com>
 To: davem@davemloft.net,
 	edumazet@google.com,
@@ -106,9 +106,9 @@ Cc: netdev@vger.kernel.org,
 	dharmender.garg@broadcom.com,
 	ajit.khaparde@broadcom.com,
 	Vikas Gupta <vikas.gupta@broadcom.com>
-Subject: [PATCH net-next v12 09/10] bnge: add aRFS flow steering ndo support
-Date: Tue,  1 Dec 2026 18:50:10 +0530
-Message-ID: <20261201132011.2705569-10-vikas.gupta@broadcom.com>
+Subject: [PATCH net-next v12 10/10] bnge: add cpu_rmap support for IRQ affinity
+Date: Tue,  1 Dec 2026 18:50:11 +0530
+Message-ID: <20261201132011.2705569-11-vikas.gupta@broadcom.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261201132011.2705569-1-vikas.gupta@broadcom.com>
 References: <20261201132011.2705569-1-vikas.gupta@broadcom.com>
@@ -124,546 +124,432 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Introduce the ndo_rx_flow_steer callback (bnge_rx_flow_steer) to
-support aRFS.
+When CONFIG_RFS_ACCEL is enabled, allocate and populate a cpu_rmap
+for the RX IRQ vectors so that the kernel's aRFS infrastructure can
+correctly map flows to the RX queues serviced by the nearest CPU.
 
-This callback creates an NTUPLE filter that steers matching packets
-to the appropriate RX queue. The implementation dissects flow keys
-from the SKB, creates an NTUPLE filter with the associated L2 filter,
-inserts it into the NTUPLE hash table, and schedules the sp_task
-workqueue via BNGE_RX_NTP_FLTR_SP_EVENT to program the filter
-in the firmware.
+This ensures that NTUPLE rules created by the kernel steer packets
+to the optimal queue based on CPU/IRQ affinity.
 
-bnge_rx_flow_steer() is not called yet. set_rps_cpu() calls
-ndo_rx_flow_steer only when dev->rx_cpu_rmap is set, which is first
-done in "bnge: add cpu_rmap support for IRQ affinity". That patch
-turns aRFS on.
+Also, This is the patch that turns aRFS on. Before it dev->rx_cpu_rmap
+was never set, so set_rps_cpu() took its early exit and
+bnge_rx_flow_steer() from the previous patch was never called.
+The rmap is allocated at open when NTUPLE is enabled. A failed rmap
+allocation does not fail the open; aRFS stays off.
 
-Add bnge_cfg_ntp_filters() called from the periodic timer via sp_task
-to handle deferred filter programming and expiration via
-rps_may_expire_flow().
+Do not fill the rmap with irq_cpu_rmap_add(). It installs a notifier
+but does not read the current affinity of the IRQ, so an entry gets a
+CPU only when the affinity changes after the notifier exists. NQ0 is
+requested once at probe, before the rmap exists, and is not requested
+again at open, so its entry would stay empty and aRFS would steer the
+flows of its CPU to a neighbouring ring.
 
-bnge_timer() queues aRFS aging only while NTUPLE is enabled. NTUPLE
-can only be turned off with the interface closed, and
-bnge_close_core() then deletes the timer and purges dynamic
-aRFS filters.
+Use a driver affinity notifier instead. It is installed in
+bnge_nq_request_irq() for every NQ that has an RX ring and for NQ0,
+independent of the allocation of the affinity hint mask, and removed in
+bnge_nq_free_irq(). It updates the rmap entry of its ring whenever the
+affinity of the IRQ changes. The entries are indexed by the RX ring
+number, so the rmap does not depend on the order in which the vectors
+are added.
 
-An aRFS rule records the L2 filter it is bound to by key (MAC and
-VLAN), and so does a user ntuple rule. The firmware id of the L2
-filter changes whenever the filter is recreated, for example on open
-or after a unicast address list change, so the id is only used to
-program the rule: sp_task looks it up again from the key just before
-it programs an aRFS rule, and drops the rule if the L2 filter is gone.
+The notifier of NQ0 lives from probe to remove, so it also runs while
+the interface is down, when there is no rmap. It keeps the affinity it
+is given in bn->nq0_aff. At open, bnge_nq0_seed_cpu_rmap() writes that
+affinity into entry 0 of the new rmap. The IRQ core can defer an
+affinity move to the next interrupt. Then the mask that
+irq_get_affinity_mask() returns is still the old one while the notifier
+already reports the new one, so the seed does not read that mask. If no
+affinity was reported yet, the seed reads it. Embed bn->nq0_aff in
+struct bnge_net so saving the affinity needs no separate allocation.
+The affinity of NQ0 is not applied again at open, so a CPU chosen by
+the administrator or irqbalance is kept.
 
-The patch also changes the existing ethtool n-tuple code:
-  - bnge_fltr_match() compares l2_key and not l2_filter_id.
-  - bnge_add_ntuple_cls_rule() and bnge_cfg_one_usr_fltr() set l2_key,
-    the latter does it together with l2_filter_id, under
-    ntp_fltr_lock.
-  - bnge_get_all_fltr_ids_rcu() and bnge_get_one_fltr_rcu() select
-    user rules with bnge_is_usr_fltr(), which is no longer static,
-    and not with fltr->flags.
-  - bnge_del_ntp_filter_rcu() uses hlist_del_init_rcu().
+The notifier does not write to the cpumask that is registered as the
+affinity hint, so the hint keeps showing the value chosen by the
+driver. For this the calls to irq_set_affinity_hint() are replaced. The
+one that sets the CPU becomes irq_set_affinity_and_hint(), which is
+what irq_set_affinity_hint() calls, and the one in bnge_nq_free_irq()
+becomes irq_update_affinity_hint(), which only clears the hint.
+
+An error from cpu_rmap_update(), from the allocation of the hint mask
+or from the installation of the notifier is reported with a warning
+and does not turn aRFS off. A ring whose hint mask could not be
+allocated has no affinity set by the driver, so its entry keeps the
+placeholder value until its affinity changes.
+
+bn->rmap_lock orders the update of the rmap by the notifier and by the
+seeding of NQ0 against the creation and teardown of the rmap. It is
+needed because the notifier of NQ0 can run while the interface is down
+and the rmap is being freed.
 
 Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
 Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
 ---
- .../net/ethernet/broadcom/bnge/bnge_ethtool.c |   6 +-
- .../net/ethernet/broadcom/bnge/bnge_filter.c  | 133 ++++++++++++++-
- .../net/ethernet/broadcom/bnge/bnge_filter.h  |  12 +-
- .../ethernet/broadcom/bnge/bnge_hwrm_lib.c    |   2 +-
- .../net/ethernet/broadcom/bnge/bnge_netdev.c  | 152 ++++++++++++++++++
- .../net/ethernet/broadcom/bnge/bnge_netdev.h  |   1 +
- 6 files changed, 296 insertions(+), 10 deletions(-)
+ .../net/ethernet/broadcom/bnge/bnge_netdev.c  | 201 +++++++++++++++++-
+ .../net/ethernet/broadcom/bnge/bnge_netdev.h  |  19 ++
+ .../net/ethernet/broadcom/bnge/bnge_resc.h    |   8 +
+ 3 files changed, 225 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-index 77edcd564b61..7b1b1a188013 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-@@ -1272,7 +1272,7 @@ static int bnge_get_all_fltr_ids_rcu(struct bnge_net *bn,
- 
- 		head = &tbl[i];
- 		hlist_for_each_entry_rcu(fltr, head, hlist) {
--			if (!fltr->flags ||
-+			if (!bnge_is_usr_fltr(fltr) ||
- 			    test_bit(BNGE_FLTR_FW_DELETED, &fltr->state))
- 				continue;
- 			if (j == id_cnt)
-@@ -1296,7 +1296,8 @@ static struct bnge_filter_base *bnge_get_one_fltr_rcu(struct bnge_net *bn,
- 
- 		head = &tbl[i];
- 		hlist_for_each_entry_rcu(fltr, head, hlist) {
--			if (fltr->flags && fltr->sw_id + offset == id)
-+			if (bnge_is_usr_fltr(fltr) &&
-+			    fltr->sw_id + offset == id)
- 				return fltr;
- 		}
- 	}
-@@ -1535,6 +1536,7 @@ static int bnge_add_ntuple_cls_rule(struct bnge_net *bn,
- 
- 	l2_fltr = bn->vnic_info[BNGE_VNIC_DEFAULT].l2_filters[0];
- 	new_fltr->l2_filter_id = l2_fltr->base.filter_id;
-+	new_fltr->l2_key = l2_fltr->l2_key;
- 	fmasks = &new_fltr->fmasks;
- 	fkeys = &new_fltr->fkeys;
- 
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-index 639c36d571f2..b7261018216b 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-@@ -56,7 +56,7 @@ const struct bnge_flow_masks BNGE_FLOW_IPV4_MASK_ALL = {
- 	},
- };
- 
--static bool bnge_is_usr_fltr(struct bnge_filter_base *fltr)
-+bool bnge_is_usr_fltr(struct bnge_filter_base *fltr)
- {
- 	return (fltr->type == BNGE_FLTR_TYPE_L2 &&
- 		fltr->flags & BNGE_ACT_RING_DST) ||
-@@ -116,7 +116,7 @@ void bnge_del_ntp_filter(struct bnge_net *bn, struct bnge_ntuple_filter *nfltr)
- 	hlist_del(&fltr->hlist);
- 	bnge_del_usr_fltr_node(bn, fltr);
- 	clear_bit(fltr->sw_id, bn->ntp_fltr_bmap);
--	bn->ntp_fltr_count--;
-+	WRITE_ONCE(bn->ntp_fltr_count, bn->ntp_fltr_count - 1);
- 	kfree(fltr);
- }
- 
-@@ -124,10 +124,10 @@ void bnge_del_ntp_filter_rcu(struct bnge_net *bn,
- 			     struct bnge_ntuple_filter *fltr)
- {
- 	spin_lock_bh(&bn->ntp_fltr_lock);
--	hlist_del_rcu(&fltr->base.hlist);
-+	hlist_del_init_rcu(&fltr->base.hlist);
- 	bnge_del_usr_fltr_node(bn, &fltr->base);
- 	clear_bit(fltr->base.sw_id, bn->ntp_fltr_bmap);
--	bn->ntp_fltr_count--;
-+	WRITE_ONCE(bn->ntp_fltr_count, bn->ntp_fltr_count - 1);
- 	spin_unlock_bh(&bn->ntp_fltr_lock);
- 
- 	kfree_rcu(fltr, base.rcu);
-@@ -208,6 +208,16 @@ __le64 bnge_lookup_l2_filter_rcu(struct bnge_net *bn,
- 	return id;
- }
- 
-+__le64 bnge_lookup_l2_filter_from_key(struct bnge_net *bn,
-+				      struct bnge_l2_key *key)
-+{
-+	u32 idx;
-+
-+	idx = jhash2(&key->filter_key, BNGE_L2_KEY_SIZE, bn->hash_seed) &
-+	      BNGE_L2_FLTR_HASH_MASK;
-+	return bnge_lookup_l2_filter_rcu(bn, key, idx);
-+}
-+
- static struct bnge_l2_filter *bnge_alloc_l2_filter(struct bnge_net *bn,
- 						   struct bnge_l2_key *key,
- 						   gfp_t gfp)
-@@ -497,12 +507,17 @@ static bool bnge_fltr_match(struct bnge_ntuple_filter *f1,
- 			return false;
- 	}
- 
-+	/* Compare the L2 filter by key, not by firmware id: the id changes on
-+	 * every open, the key does not.
-+	 */
- 	return keys1->ports.src == keys2->ports.src &&
- 	       masks1->ports.src == masks2->ports.src &&
- 	       keys1->ports.dst == keys2->ports.dst &&
- 	       masks1->ports.dst == masks2->ports.dst &&
- 	       keys1->control.flags == keys2->control.flags &&
--	       f1->l2_filter_id == f2->l2_filter_id;
-+	       ether_addr_equal(f1->l2_key.dst_mac_addr,
-+				f2->l2_key.dst_mac_addr) &&
-+	       f1->l2_key.vlan == f2->l2_key.vlan;
- }
- 
- int bnge_insert_ntp_filter(struct bnge_net *bn, struct bnge_ntuple_filter *fltr,
-@@ -538,7 +553,7 @@ int bnge_insert_ntp_filter(struct bnge_net *bn, struct bnge_ntuple_filter *fltr,
- 	hlist_add_head_rcu(&fltr->base.hlist, head);
- 
- 	bnge_insert_usr_fltr(bn, &fltr->base);
--	bn->ntp_fltr_count++;
-+	WRITE_ONCE(bn->ntp_fltr_count, bn->ntp_fltr_count + 1);
- 
- 	spin_unlock_bh(&bn->ntp_fltr_lock);
- 
-@@ -643,7 +658,11 @@ static void bnge_cfg_one_usr_fltr(struct bnge_net *bn,
- 	if (fltr->type == BNGE_FLTR_TYPE_NTUPLE) {
- 		ntp_fltr = container_of(fltr, struct bnge_ntuple_filter, base);
- 		l2_fltr = bn->vnic_info[BNGE_VNIC_DEFAULT].l2_filters[0];
-+		/* bnge_rx_flow_steer() can already run and match this rule */
-+		spin_lock_bh(&bn->ntp_fltr_lock);
- 		ntp_fltr->l2_filter_id = l2_fltr->base.filter_id;
-+		ntp_fltr->l2_key = l2_fltr->l2_key;
-+		spin_unlock_bh(&bn->ntp_fltr_lock);
- 		if (bnge_usr_fltr_ring_lost(bn, fltr) ||
- 		    bnge_hwrm_cfa_ntuple_filter_alloc(bn->bd, ntp_fltr)) {
- 			netdev_err(bn->netdev,
-@@ -716,3 +735,105 @@ void bnge_clear_usr_fltrs(struct bnge_net *bn)
- 		}
- 	}
- }
-+
-+void bnge_cfg_ntp_filters(struct bnge_net *bn)
-+{
-+#ifdef CONFIG_RFS_ACCEL
-+	struct bnge_ntuple_filter *fltr, *tmp;
-+	LIST_HEAD(install_list);
-+	LIST_HEAD(update_list);
-+	LIST_HEAD(expire_list);
-+	__le64 l2_id;
-+	u32 flow_id;
-+	int i, rc;
-+	u16 rxq;
-+
-+	rcu_read_lock();
-+	for (i = 0; i < BNGE_NTP_FLTR_HASH_SIZE; i++) {
-+		hlist_for_each_entry_rcu(fltr, &bn->ntp_fltr_hash_tbl[i],
-+					 base.hlist) {
-+			if (test_bit(BNGE_FLTR_VALID, &fltr->base.state)) {
-+				if (fltr->base.flags & BNGE_ACT_NO_AGING)
-+					continue;
-+				if (test_and_clear_bit(BNGE_FLTR_RXQ_UPDATE,
-+						       &fltr->base.state)) {
-+					list_add(&fltr->base.list_node,
-+						 &update_list);
-+					continue;
-+				}
-+				rxq = READ_ONCE(fltr->base.rxq);
-+				flow_id = READ_ONCE(fltr->flow_id);
-+				if (rps_may_expire_flow(bn->netdev, rxq,
-+							flow_id,
-+							fltr->base.sw_id))
-+					list_add(&fltr->base.list_node,
-+						 &expire_list);
-+			} else {
-+				clear_bit(BNGE_FLTR_RXQ_UPDATE,
-+					  &fltr->base.state);
-+				/* Order the clear before the rxq read in
-+				 * the install below.
-+				 */
-+				smp_mb__after_atomic();
-+				list_add(&fltr->base.list_node, &install_list);
-+			}
-+		}
-+	}
-+	rcu_read_unlock();
-+
-+	/* Free the old HW rule; reinstall it below on the new queue. */
-+	list_for_each_entry_safe(fltr, tmp, &update_list, base.list_node) {
-+		list_del_init(&fltr->base.list_node);
-+		/* If the free fails the rule stays on the old queue. It is not
-+		 * retried, so a firmware that keeps failing is not hit on every
-+		 * tick.
-+		 */
-+		if (bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr))
-+			continue;
-+		clear_bit(BNGE_FLTR_FW_DELETED, &fltr->base.state);
-+		list_add(&fltr->base.list_node, &install_list);
-+	}
-+
-+	list_for_each_entry_safe(fltr, tmp, &install_list, base.list_node) {
-+		list_del_init(&fltr->base.list_node);
-+		/* The firmware id of the L2 filter changes whenever the filter
-+		 * is recreated, so look it up again from the key before
-+		 * programming the rule.
-+		 */
-+		l2_id = bnge_lookup_l2_filter_from_key(bn, &fltr->l2_key);
-+		if (l2_id == BNGE_FLTR_ID_INVALID) {
-+			bnge_del_ntp_filter_rcu(bn, fltr);
-+			continue;
-+		}
-+		fltr->l2_filter_id = l2_id;
-+		rc = bnge_hwrm_cfa_ntuple_filter_alloc(bn->bd, fltr);
-+		if (rc)
-+			bnge_del_ntp_filter_rcu(bn, fltr);
-+		else
-+			set_bit(BNGE_FLTR_VALID, &fltr->base.state);
-+	}
-+
-+	list_for_each_entry_safe(fltr, tmp, &expire_list, base.list_node) {
-+		list_del_init(&fltr->base.list_node);
-+		/* Decide again under ntp_fltr_lock: the scan ran without it and
-+		 * the firmware calls above can take long. Use the rxq and
-+		 * flow_id that bnge_rx_flow_steer() writes under it. Unlink
-+		 * here too, so a flow cannot be retargeted onto a filter that
-+		 * is about to be freed. The firmware free comes after the
-+		 * unlock.
-+		 */
-+		spin_lock_bh(&bn->ntp_fltr_lock);
-+		if (test_bit(BNGE_FLTR_RXQ_UPDATE, &fltr->base.state) ||
-+		    !rps_may_expire_flow(bn->netdev, fltr->base.rxq,
-+					 fltr->flow_id, fltr->base.sw_id)) {
-+			spin_unlock_bh(&bn->ntp_fltr_lock);
-+			continue;
-+		}
-+		hlist_del_init_rcu(&fltr->base.hlist);
-+		spin_unlock_bh(&bn->ntp_fltr_lock);
-+
-+		bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr);
-+		bnge_del_ntp_filter_rcu(bn, fltr);
-+	}
-+#endif
-+}
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.h b/drivers/net/ethernet/broadcom/bnge/bnge_filter.h
-index 27fab050565e..f87d229a31cd 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.h
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.h
-@@ -19,7 +19,8 @@ enum {
- 
- enum {
- 	BNGE_FLTR_VALID,
--	BNGE_FLTR_FW_DELETED
-+	BNGE_FLTR_FW_DELETED,
-+	BNGE_FLTR_RXQ_UPDATE
- };
- 
- enum {
-@@ -88,6 +89,11 @@ struct bnge_ntuple_filter {
- 	struct bnge_filter_base	base;
- 	struct flow_keys	fkeys;
- 	struct bnge_flow_masks	fmasks;
-+	/* Key of the L2 filter the rule is bound to. It identifies the filter
-+	 * across close/open, unlike l2_filter_id, which is reassigned by
-+	 * firmware on every open and is only used to program the rule.
-+	 */
-+	struct bnge_l2_key	l2_key;
- 	__le64			l2_filter_id;
- 	u32			flow_id;
- };
-@@ -97,6 +103,7 @@ struct bnge_ntuple_filter {
- #define BNGE_FLTR_ID_INVALID	cpu_to_le64(0xffffffffffffffffULL)
- 
- void bnge_free_ntp_fltrs(struct bnge_net *bn, bool skip_user_filters);
-+bool bnge_is_usr_fltr(struct bnge_filter_base *fltr);
- u32 bnge_get_ntp_filter_idx(struct bnge_net *bn, struct flow_keys *fkeys,
- 			    const struct sk_buff *skb);
- int bnge_insert_ntp_filter(struct bnge_net *bn, struct bnge_ntuple_filter *fltr,
-@@ -110,6 +117,8 @@ void bnge_del_usr_l2_filter(struct bnge_net *bn, struct bnge_l2_filter *fltr);
- __le64 bnge_lookup_l2_filter_rcu(struct bnge_net *bn,
- 				 struct bnge_l2_key *key,
- 				 u32 idx);
-+__le64 bnge_lookup_l2_filter_from_key(struct bnge_net *bn,
-+				      struct bnge_l2_key *key);
- void bnge_free_l2_filters(struct bnge_net *bn);
- int bnge_hwrm_set_vnic_filter(struct bnge_net *bn, u16 vnic_id, u16 idx,
- 			      const u8 *mac_addr);
-@@ -124,4 +133,5 @@ void bnge_del_ntp_filter_rcu(struct bnge_net *bn,
- void bnge_cfg_usr_fltrs(struct bnge_net *bn);
- void bnge_clear_usr_fltrs(struct bnge_net *bn);
- bool bnge_has_usr_ntp_fltr(struct bnge_net *bn);
-+void bnge_cfg_ntp_filters(struct bnge_net *bn);
- #endif /* _BNGE_FILTER_H_ */
-diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c
-index 983f1b67df1f..4d535fdef2fa 100644
---- a/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c
-+++ b/drivers/net/ethernet/broadcom/bnge/bnge_hwrm_lib.c
-@@ -986,8 +986,8 @@ bnge_cfg_rfs_ring_tbl_idx(struct bnge_dev *bd,
- 			  struct bnge_ntuple_filter *fltr)
- {
- 	struct bnge_net *bn = netdev_priv(bd->netdev);
-+	u32 rxq = READ_ONCE(fltr->base.rxq);
- 	struct bnge_vnic_info *def_vnic;
--	u32 rxq = fltr->base.rxq;
- 	u32 enables;
- 
- 	if (fltr->base.flags & BNGE_ACT_RSS_CTX) {
 diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-index 44637152b075..de7320521a3e 100644
+index de7320521a3e..54ea9aa5b0d3 100644
 --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
 +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-@@ -303,6 +303,12 @@ static void bnge_timer(struct timer_list *t)
- 	if (BNGE_LINK_IS_UP(bd) && bn->stats_coal_ticks)
- 		bnge_queue_sp_work(bn, BNGE_PERIODIC_STATS_SP_EVENT);
+@@ -6,6 +6,7 @@
+ #include <linux/dmapool.h>
+ #include <linux/delay.h>
+ #include <linux/errno.h>
++#include <linux/irq.h>
+ #include <linux/kernel.h>
+ #include <linux/list.h>
+ #include <linux/pci.h>
+@@ -18,6 +19,7 @@
+ #include <net/ip.h>
+ #include <linux/skbuff.h>
+ #include <net/page_pool/helpers.h>
++#include <linux/cpu_rmap.h>
  
+ #include "bnge.h"
+ #include "bnge_hwrm.h"
+@@ -2539,10 +2541,28 @@ static int bnge_setup_interrupts(struct bnge_net *bn)
+ {
+ 	struct net_device *dev = bn->netdev;
+ 	struct bnge_dev *bd = bn->bd;
++	int rc;
+ 
+ 	bnge_setup_msix(bn);
+ 
+-	return netif_set_real_num_queues(dev, bd->tx_nr_rings, bd->rx_nr_rings);
++	rc = netif_set_real_num_queues(dev, bd->tx_nr_rings, bd->rx_nr_rings);
++	if (rc)
++		return rc;
++
 +#ifdef CONFIG_RFS_ACCEL
-+	if ((bn->priv_flags & BNGE_NET_EN_NTUPLE) &&
-+	    READ_ONCE(bn->ntp_fltr_count))
-+		bnge_queue_sp_work(bn, BNGE_RX_NTP_FLTR_SP_EVENT);
++	if (bn->priv_flags & BNGE_NET_EN_NTUPLE) {
++		struct cpu_rmap *rmap = alloc_irq_cpu_rmap(bd->rx_nr_rings);
++
++		if (!rmap)
++			netdev_warn(dev, "Unable to allocate the CPU rmap, aRFS disabled\n");
++		/* Publish under rmap_lock: the NQ0 notifier reads it. */
++		mutex_lock(&bn->rmap_lock);
++		dev->rx_cpu_rmap = rmap;
++		mutex_unlock(&bn->rmap_lock);
++	}
 +#endif
 +
- 	mod_timer(&bn->timer, jiffies + bn->current_interval);
++	return rc;
  }
  
-@@ -444,6 +450,9 @@ static void bnge_sp_task(struct work_struct *work)
- 			bnge_init_ethtool_link_settings(bn);
- 	}
+ static void bnge_hwrm_resource_free(struct bnge_net *bn, bool close_path)
+@@ -2552,14 +2572,155 @@ static void bnge_hwrm_resource_free(struct bnge_net *bn, bool close_path)
+ 	bnge_hwrm_stat_ctx_free(bn);
+ }
  
-+	if (test_and_clear_bit(BNGE_RX_NTP_FLTR_SP_EVENT, &bn->sp_event))
-+		bnge_cfg_ntp_filters(bn);
++#ifdef CONFIG_RFS_ACCEL
++/* The aRFS cpu_rmap is indexed by RX ring number. The affinity notifier updates
++ * the rmap entry of a ring whenever the affinity of its IRQ changes, and
++ * bnge_nq0_seed_cpu_rmap() writes the first entry of ring 0 at open, from the
++ * affinity of NQ0 that the notifier kept in bn->nq0_aff. The notifier does not
++ * touch @cpu_mask, which only holds the affinity hint of the IRQ.
++ * bn->rmap_lock orders both writers against each other and against
++ * bnge_free_cpu_rmap() tearing the rmap down, which matters because NQ0's
++ * notifier is persistent (probe to remove) and can fire while the interface is
++ * down.
++ */
++static void bnge_irq_affinity_notify(struct irq_affinity_notify *notify,
++				     const cpumask_t *mask)
++{
++	struct bnge_irq *irq = container_of(notify, struct bnge_irq,
++					    affinity_notify);
++	struct bnge_net *bn = irq->bn;
++	struct cpu_rmap *rmap;
++	int rc;
 +
- 	netdev_unlock(bn->netdev);
- }
++	mutex_lock(&bn->rmap_lock);
++	/* Keep the mask of NQ0 even if there is no rmap, so that the seed at
++	 * the next open does not depend on a move being already applied.
++	 */
++	if (!irq->ring_nr) {
++		cpumask_copy(&bn->nq0_aff, mask);
++		bn->nq0_aff_valid = true;
++	}
++	rmap = bn->netdev->rx_cpu_rmap;
++	if (rmap && irq->ring_nr < bn->bd->rx_nr_rings) {
++		rc = cpu_rmap_update(rmap, irq->ring_nr, mask);
++		if (rc)
++			netdev_warn(bn->netdev,
++				    "aRFS rmap update failed: %d\n", rc);
++	}
++	mutex_unlock(&bn->rmap_lock);
++}
++
++static void bnge_irq_affinity_release(struct kref *ref)
++{
++	/* The bnge_irq and its notifier are owned by irq_tbl, nothing to do. */
++}
++
++static void bnge_register_irq_notifier(struct bnge_net *bn,
++				       struct bnge_irq *irq)
++{
++	struct irq_affinity_notify *notify = &irq->affinity_notify;
++	int rc;
++
++	irq->bn = bn;
++	notify->irq = irq->vector;
++	notify->notify = bnge_irq_affinity_notify;
++	notify->release = bnge_irq_affinity_release;
++	rc = irq_set_affinity_notifier(irq->vector, notify);
++	if (rc)
++		netdev_warn(bn->netdev,
++			    "Set affinity notifier failed, IRQ = %d: %d\n",
++			    irq->vector, rc);
++}
++
++static void bnge_release_irq_notifier(struct bnge_irq *irq)
++{
++	/* Cancels any pending notify work, so it cannot touch the rmap after
++	 * this returns.
++	 */
++	irq_set_affinity_notifier(irq->vector, NULL);
++}
++
++/* set_rps_cpu() reads rx_cpu_rmap under rcu_read_lock(). Hide the pointer so
++ * that new readers do not see it, wait for the readers that already loaded it,
++ * and serialise against the affinity notifier via rmap_lock before the rmap is
++ * freed. set_rps_cpu() loads the pointer twice with plain loads, so a reader
++ * that is between the two loads is not covered; that has to be fixed in the
++ * core.
++ */
++static void bnge_free_cpu_rmap(struct bnge_net *bn)
++{
++	struct cpu_rmap *rmap;
++
++	mutex_lock(&bn->rmap_lock);
++	rmap = bn->netdev->rx_cpu_rmap;
++	WRITE_ONCE(bn->netdev->rx_cpu_rmap, NULL);
++	mutex_unlock(&bn->rmap_lock);
++
++	if (!rmap)
++		return;
++
++	synchronize_net();
++	free_irq_cpu_rmap(rmap);
++}
++
++static void bnge_nq0_seed_cpu_rmap(struct bnge_net *bn)
++{
++	const struct cpumask *mask;
++	unsigned int vector;
++	u16 map_idx;
++	int rc;
++
++	map_idx = bn->nq0->nq_ring.ring_struct.map_idx;
++	vector = bn->bd->irq_tbl[map_idx].vector;
++
++	mutex_lock(&bn->rmap_lock);
++	/* Prefer the mask reported by the notifier. The IRQ core may still
++	 * hold a newer affinity of NQ0 as a pending move that the applied
++	 * mask does not show yet.
++	 */
++	if (bn->nq0_aff_valid)
++		mask = &bn->nq0_aff;
++	else
++		mask = irq_get_affinity_mask(vector);
++	if (bn->netdev->rx_cpu_rmap && mask) {
++		rc = cpu_rmap_update(bn->netdev->rx_cpu_rmap, 0, mask);
++		if (rc)
++			netdev_warn(bn->netdev,
++				    "aRFS rmap seed failed: %d\n", rc);
++	}
++	mutex_unlock(&bn->rmap_lock);
++}
++#else
++static void bnge_register_irq_notifier(struct bnge_net *bn,
++				       struct bnge_irq *irq)
++{
++}
++
++static void bnge_release_irq_notifier(struct bnge_irq *irq)
++{
++}
++
++static void bnge_free_cpu_rmap(struct bnge_net *bn)
++{
++}
++
++static void bnge_nq0_seed_cpu_rmap(struct bnge_net *bn)
++{
++}
++#endif
++
+ static void bnge_nq_free_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
+ {
+ 	int map_idx = bnapi->nq_ring.ring_struct.map_idx;
+ 	struct bnge_irq *irq = &bn->bd->irq_tbl[map_idx];
  
-@@ -3433,6 +3442,146 @@ static int bnge_set_features(struct net_device *dev, netdev_features_t features)
+ 	if (irq->requested) {
++		/* Drop the affinity notifier before freeing the IRQ and the
++		 * rmap.
++		 */
++		bnge_release_irq_notifier(irq);
+ 		if (irq->have_cpumask) {
+-			irq_set_affinity_hint(irq->vector, NULL);
++			irq_update_affinity_hint(irq->vector, NULL);
+ 			free_cpumask_var(irq->cpu_mask);
+ 			irq->have_cpumask = 0;
+ 		}
+@@ -2583,6 +2744,16 @@ static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
+ 		return rc;
+ 
+ 	irq->requested = 1;
++	irq->ring_nr = bnapi->index;
++
++	/* The affinity notifier keeps the aRFS rmap entry of this ring
++	 * current. It does not use cpu_mask, so install it independent of
++	 * the allocation of the hint mask below. NQ0 is requested at probe,
++	 * when it has no rx_ring yet, and its notifier must exist from then
++	 * on.
++	 */
++	if (bnapi->rx_ring || bnapi == bn->nq0)
++		bnge_register_irq_notifier(bn, irq);
+ 
+ 	if (zalloc_cpumask_var(&irq->cpu_mask, GFP_KERNEL)) {
+ 		int numa_node = dev_to_node(&bd->pdev->dev);
+@@ -2590,9 +2761,12 @@ static int bnge_nq_request_irq(struct bnge_net *bn, struct bnge_napi *bnapi)
+ 		irq->have_cpumask = 1;
+ 		cpumask_set_cpu(cpumask_local_spread(bnapi->index, numa_node),
+ 				irq->cpu_mask);
+-		if (irq_set_affinity_hint(irq->vector, irq->cpu_mask))
++		if (irq_set_affinity_and_hint(irq->vector, irq->cpu_mask))
+ 			bnge_warn(bd, "Set affinity failed, IRQ = %d\n",
+ 				  irq->vector);
++	} else {
++		bnge_warn(bd, "No affinity hint mask, IRQ = %d\n",
++			  irq->vector);
+ 	}
  	return 0;
  }
+@@ -2602,8 +2776,14 @@ static void bnge_free_irq(struct bnge_net *bn)
+ 	struct bnge_dev *bd = bn->bd;
+ 	int i;
  
-+#ifdef CONFIG_RFS_ACCEL
-+/* Called with ntp_fltr_lock held. Returns true if sp_task must be queued. */
-+static bool bnge_ntp_fltr_retarget(struct bnge_net *bn,
-+				   struct bnge_ntuple_filter *fltr,
-+				   u16 rxq_index, u32 flow_id)
-+{
-+	if ((fltr->base.flags & BNGE_ACT_NO_AGING) ||
-+	    READ_ONCE(fltr->base.rxq) == rxq_index)
-+		return false;
-+
-+	WRITE_ONCE(fltr->base.rxq, rxq_index);
-+	WRITE_ONCE(fltr->flow_id, flow_id);
-+	/* Pairs with test_and_clear_bit() in sp_task */
-+	smp_mb__before_atomic();
-+	set_bit(BNGE_FLTR_RXQ_UPDATE, &fltr->base.state);
-+	return true;
-+}
-+
-+static int bnge_rx_flow_steer(struct net_device *dev, const struct sk_buff *skb,
-+			      u16 rxq_index, u32 flow_id)
-+{
-+	struct ethhdr *eth = (struct ethhdr *)skb_mac_header(skb);
-+	struct bnge_ntuple_filter *fltr, *new_fltr;
-+	struct bnge_net *bn = netdev_priv(dev);
-+	struct flow_keys *fkeys;
-+	__le64 filter_id;
-+	u32 flags, idx;
-+	int rc = 0;
-+
-+	/* Hold rcu_read_lock() across the L2 filter lookup and check
-+	 * BNGE_STATE_OPEN inside it. bnge_close_core() clears the
-+	 * flag before bnge_shutdown_nic() frees the L2 filters via
-+	 * kfree_rcu(), so if we observe the device open here the
-+	 * filter cannot be freed under us for the duration of
-+	 * this critical section.
++	/* Release the open NQ notifiers (and their IRQs) before the rmap, so no
++	 * notify work can reference it while it is freed. NQ0's notifier is
++	 * persistent and is serialised against the free via rmap_lock instead.
 +	 */
-+	rcu_read_lock();
-+	if (!test_bit(BNGE_STATE_OPEN, &bn->bd->state)) {
-+		rcu_read_unlock();
-+		return -EINVAL;
-+	}
+ 	bnge_for_each_open_nq(i, bd)
+ 		bnge_nq_free_irq(bn, bn->bnapi[i]);
 +
-+	if (ether_addr_equal(dev->dev_addr, eth->h_dest)) {
-+		struct bnge_vnic_info *vnic = &bn->vnic_info[BNGE_VNIC_DEFAULT];
-+		struct bnge_l2_filter *l2_filter;
-+
-+		if (!vnic->uc_filter_count) {
-+			rcu_read_unlock();
-+			return -EINVAL;
-+		}
-+		l2_filter = vnic->l2_filters[0];
-+		filter_id = l2_filter->base.filter_id;
-+	} else {
-+		struct bnge_l2_key key;
-+
-+		ether_addr_copy(key.dst_mac_addr, eth->h_dest);
-+		key.vlan = 0;
-+
-+		filter_id = bnge_lookup_l2_filter_from_key(bn, &key);
-+		if (filter_id == BNGE_FLTR_ID_INVALID) {
-+			rcu_read_unlock();
-+			return -EINVAL;
-+		}
-+	}
-+	rcu_read_unlock();
-+
-+	new_fltr = kzalloc_obj(*new_fltr, GFP_ATOMIC);
-+	if (!new_fltr)
-+		return -ENOMEM;
-+
-+	fkeys = &new_fltr->fkeys;
-+	if (!skb_flow_dissect_flow_keys(skb, fkeys, 0)) {
-+		rc = -EPROTONOSUPPORT;
-+		goto err_free;
-+	}
-+
-+	if ((fkeys->basic.n_proto != htons(ETH_P_IP) &&
-+	     fkeys->basic.n_proto != htons(ETH_P_IPV6)) ||
-+	    (fkeys->basic.ip_proto != IPPROTO_TCP &&
-+	     fkeys->basic.ip_proto != IPPROTO_UDP)) {
-+		rc = -EPROTONOSUPPORT;
-+		goto err_free;
-+	}
-+	new_fltr->fmasks = BNGE_FLOW_IPV4_MASK_ALL;
-+	if (fkeys->basic.n_proto == htons(ETH_P_IPV6))
-+		new_fltr->fmasks = BNGE_FLOW_IPV6_MASK_ALL;
-+
-+	flags = fkeys->control.flags;
-+	if (flags & FLOW_DIS_IS_FRAGMENT) {
-+		rc = -EPROTONOSUPPORT;
-+		goto err_free;
-+	}
-+
-+	new_fltr->l2_filter_id = filter_id;
-+	/* Both branches above look the L2 filter up by eth->h_dest, vlan 0 */
-+	ether_addr_copy(new_fltr->l2_key.dst_mac_addr, eth->h_dest);
-+	new_fltr->l2_key.vlan = 0;
-+
-+	idx = bnge_get_ntp_filter_idx(bn, fkeys, skb);
-+	rcu_read_lock();
-+	fltr = bnge_lookup_ntp_filter_from_idx(bn, new_fltr, idx);
-+	/* Filter already exists. If the flow moved to another queue,
-+	 * retarget it, sp_task reprograms it in hardware.
-+	 */
-+	if (fltr) {
-+		bool kick = false;
-+
-+		spin_lock_bh(&bn->ntp_fltr_lock);
-+		/* sp_task unlinked it to expire it, treat it as not found */
-+		if (hlist_unhashed(&fltr->base.hlist)) {
-+			fltr = NULL;
-+		} else {
-+			kick = bnge_ntp_fltr_retarget(bn, fltr, rxq_index,
-+						      flow_id);
-+			rc = fltr->base.sw_id;
-+		}
-+		spin_unlock_bh(&bn->ntp_fltr_lock);
-+		if (kick)
-+			bnge_queue_sp_work(bn, BNGE_RX_NTP_FLTR_SP_EVENT);
-+		if (fltr) {
-+			rcu_read_unlock();
-+			goto err_free;
-+		}
-+	}
-+	rcu_read_unlock();
-+
-+	new_fltr->flow_id = flow_id;
-+	new_fltr->base.rxq = rxq_index;
-+	rc = bnge_insert_ntp_filter(bn, new_fltr, idx);
-+	if (!rc) {
-+		bnge_queue_sp_work(bn, BNGE_RX_NTP_FLTR_SP_EVENT);
-+		return new_fltr->base.sw_id;
-+	}
-+
-+err_free:
-+	kfree(new_fltr);
-+	return rc;
-+}
-+#endif
-+
- static const struct net_device_ops bnge_netdev_ops = {
- 	.ndo_open		= bnge_open,
- 	.ndo_stop		= bnge_close,
-@@ -3442,6 +3591,9 @@ static const struct net_device_ops bnge_netdev_ops = {
- 	.ndo_features_check	= bnge_features_check,
- 	.ndo_fix_features	= bnge_fix_features,
- 	.ndo_set_features	= bnge_set_features,
-+#ifdef CONFIG_RFS_ACCEL
-+	.ndo_rx_flow_steer	= bnge_rx_flow_steer,
-+#endif
- };
++	bnge_free_cpu_rmap(bn);
+ }
  
- static void bnge_init_mac_addr(struct bnge_dev *bd)
+ static int bnge_request_irq(struct bnge_net *bn)
+@@ -2616,6 +2796,14 @@ static int bnge_request_irq(struct bnge_net *bn)
+ 		netdev_err(bn->netdev, "bnge_setup_interrupts err: %d\n", rc);
+ 		return rc;
+ 	}
++
++	/* NQ0 is persistent (requested at probe) and is not one of the open NQs
++	 * below, so it is not re-requested here and its affinity is left
++	 * untouched. Seed the freshly allocated rmap entry of RX ring 0 from
++	 * the current affinity of NQ0.
++	 */
++	bnge_nq0_seed_cpu_rmap(bn);
++
+ 	bnge_for_each_open_nq(i, bd) {
+ 		rc = bnge_nq_request_irq(bn, bn->bnapi[i]);
+ 		if (rc)
+@@ -3749,6 +3937,11 @@ int bnge_netdev_alloc(struct bnge_dev *bd, int max_irqs)
+ 	bn->netdev = netdev;
+ 	bn->bd = bd;
+ 
++	/* Must be ready before bnge_nq0_init() requests NQ0's IRQ, whose
++	 * affinity notifier takes this lock.
++	 */
++	mutex_init(&bn->rmap_lock);
++
+ 	netdev->min_mtu = ETH_ZLEN;
+ 	netdev->max_mtu = bd->max_mtu;
+ 
+@@ -3885,6 +4078,7 @@ int bnge_netdev_alloc(struct bnge_dev *bd, int max_irqs)
+ err_free_workq:
+ 	destroy_workqueue(bn->bnge_pf_wq);
+ err_netdev:
++	mutex_destroy(&bn->rmap_lock);
+ 	free_netdev(netdev);
+ 	bd->netdev = NULL;
+ 	return rc;
+@@ -3913,6 +4107,7 @@ void bnge_netdev_free(struct bnge_dev *bd)
+ 
+ 	bnge_free_port_stats(bn);
+ 
++	mutex_destroy(&bn->rmap_lock);
+ 	free_netdev(netdev);
+ 	bd->netdev = NULL;
+ }
 diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-index e0efd0d35061..73879ba7f129 100644
+index 73879ba7f129..acd9c5045106 100644
 --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
 +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.h
-@@ -283,6 +283,7 @@ enum bnge_sp_event {
- 	BNGE_LINK_CFG_CHANGE_SP_EVENT,
- 	BNGE_UPDATE_PHY_SP_EVENT,
- 	BNGE_PERIODIC_STATS_SP_EVENT,
-+	BNGE_RX_NTP_FLTR_SP_EVENT,
+@@ -5,7 +5,9 @@
+ #define _BNGE_NETDEV_H_
+ 
+ #include <linux/bnge/hsi.h>
++#include <linux/cpumask.h>
+ #include <linux/io-64-nonatomic-lo-hi.h>
++#include <linux/mutex.h>
+ #include <linux/refcount.h>
+ #include <linux/u64_stats_sync.h>
+ #include <net/netdev_queues.h>
+@@ -395,6 +397,23 @@ struct bnge_net {
+ 	 * lock instead.
+ 	 */
+ 	spinlock_t		ntp_fltr_lock;
++
++	/* Serialises aRFS cpu_rmap updates (IRQ affinity notifier, NQ0 seed)
++	 * against the creation and teardown of the rmap. Needed because NQ0's
++	 * notifier is persistent (probe to remove) and can fire while the
++	 * interface is down and the rmap is being freed.
++	 */
++	struct mutex		rmap_lock;
++
++	/* The affinity of NQ0 as last reported by its notifier, kept under
++	 * rmap_lock. NQ0's notifier runs from probe on, when there is no rmap
++	 * yet. A move that the IRQ core defers is reported by the notifier but
++	 * is not returned by irq_get_affinity_mask() until the next interrupt,
++	 * so the seed of RX ring 0 at open reads this copy. @nq0_aff_valid
++	 * tells that @nq0_aff holds a reported mask.
++	 */
++	cpumask_t		nq0_aff;
++	bool			nq0_aff_valid;
  };
  
- #define BNGE_NTP_FLTR_HASH_SIZE	512
+ #define BNGE_DEFAULT_RX_RING_SIZE	511
+diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
+index 99354ebbe911..be9e753babc8 100644
+--- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
++++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.h
+@@ -4,6 +4,7 @@
+ #ifndef _BNGE_RESC_H_
+ #define _BNGE_RESC_H_
+ 
++#include <linux/interrupt.h>
+ #include "bnge_netdev.h"
+ #include "bnge_rmem.h"
+ 
+@@ -61,6 +62,13 @@ struct bnge_irq {
+ 	u8		have_cpumask:1;
+ 	char		name[IFNAMSIZ + BNGE_IRQ_NAME_EXTRA];
+ 	cpumask_var_t	cpu_mask;
++	/* aRFS IRQ affinity notifier state. @cpu_mask above only holds the
++	 * affinity hint of the IRQ. @bn and @ring_nr are used by the notifier:
++	 * @ring_nr is the RX ring (and rmap) index this vector serves.
++	 */
++	struct bnge_net	*bn;
++	int		ring_nr;
++	struct irq_affinity_notify affinity_notify;
+ };
+ 
+ int bnge_reserve_rings(struct bnge_dev *bd);
 -- 
 2.52.0
 
