@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127945;
-	b=xVzPwQNisUjRB2iQKZIhqV2P5phEUnIr4JvbhJc7Vrdm9eAn1fUDccO6obKw46UA21gd
-	 aWdh91ejNIOxwvjoO6/oVoydpsLm5mlhOsYJ9DAXMXhpx16goIXaBEj7ZZ9wbzYrcpQEn
-	 QJjZC+I01SoEbCsNr1bRltEnrhjOqc1ZLEYDGMRygvqz1/irwOhkZ2G381xb4SSFsLZUh
-	 t66KbJsxUQLCxhhQcUTKYC/tVTwYqNhZv+YX3WMP34/oe3wVLJMjTzlK+3FDFA76xqNu2
-	 gct5aSrvqUfwi49pgBALWquPQxufSO9p0bszMYXAsBsJBvhbhz8zZyR6hnL1ZaYs0qQ==
+	t=1796128044;
+	b=x8xupv1v6odwAF8fNCFZ/JDatZWxv4en0I3xNK+8mXootX74gSmrjoTwE9e0hIuYRj94
+	 RiLo8tQHhl69m9WFlCpN8C30aj1/KoD9Ns2Nu5kAVxwGS4dbrIc8EVPb7zjANX8YJwDZ8
+	 vR4cOFZpjBsM76cjapN3sF9iwL91iTCdKOkU981ezbzdr3V2CNeSi+lw7KlaQ67VeiRP9
+	 P8fAhi1I+Q+7mpN/kYSgA+vyXYck+1629DGzw8tBAC47y7/Vu7sCX0WBzoL30V3E+2Ebj
+	 8IqWzgalFxZLFEPoAsdTr4e50j6EuqpU5ozYMu3Cp4Jtehw8+13VP2rCu3/BctAZAig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127945;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vzL7OZ78FCJCA7+dBpZt/8Px2Lw+1L+aRqKuEWDIegk=;
-	b=cqchug2PEyUduE5VPBabmn01rxyE24abyvaZp7HoPlVmrJTbJoINIot6w9y8N++Ww3wn
-	 L79Qz5oD0M+vFdYkZxxCU41DvOgS2Dhe0uRJVoQ7vh8NMB68YF7Gg7NbREP/mlc8OewJw
-	 FGKUXywWwOipGHwrPatbPWFP+vtUwBaLmEj9bRLUM8d9fEWZXfAhsoUjmJwiKec5u6Fev
-	 h+nGgM93eCcbITRkubyPnfwEvCPTsLO5LkbFtD3SqgJom8pM/Jh4n8PkkryzDPxnHbkFm
-	 DHmEbDf3JOrgC9TwotaxGQKLXk/BoZ/vgsmrhGFriaGUjhuzUBzjV08yUQzhOZQSG+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128044;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/SsLQZtihWR9BDy/Kk+3aNqSQBYrfe3jDS0HomprRbU=;
+	b=PvmQVFBJFXh0NbEmgC6mjYB5jllgVIf1xSGMkOFbX+nFRElDG6BLwhH3eCXXjFHjTOJ6
+	 4SRc5t94DaYQR6eWPNCTKe76lnMNo+d285tGT8bzSqqIVDs/TFAPQ1BeCd4iiiaCTd7rF
+	 45kcLvwUHg9HX6eJN15tms5/a0GqsJcLf+QHh/RXKzy768FhUjFnjhE15ZgVFQPcaZjRF
+	 686OR4/kB75nI3U1ZSl9X9Ocx5cY6F72mECe8+Ryivu1afV6fgVVIQ1duq3nQXicXySM3
+	 1oF/N5zqXtuK4/OSe+jKp/y/fhuXqmHyiPZs6GWru52n/DmXuoCRsPg3nEdrjspG8LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gh8AOHWn;
-	arc=none smtp.remote-ip=95.215.58.108
-Received: from mta1.migadu.com (out-108.mta1.migadu.com [95.215.58.108])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDstODfl;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC9C606A32D
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:25:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC9C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A6EA606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A6EA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gh8AOHWn
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=w0drH2z2Hn/mfe5505Dfkw+sLs+x0GacfO7VVM4vud4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127942; v=1; x=1796732742;
- b=Gh8AOHWnsTjWq0VO9J+Nl9usiNbs6ss7CscYQz+6qpYTsqHokqAPp0/amYId0w3FtMsw4GzN
- sw5x8FgJIFYN0+bsMRP/xPFwj3EKl9nbq/aPhXozY2FDifd3xwR7EIFs5l8nfUBQjeuztP3OMZZ
- lbsp0I6HYZmDJNiv9fcV641Q=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 512eab753d8e8ba3;
-	Tue, 01 Dec 2026 12:25:34 +0000
-X-Mizu-Trace-ID: 512eab753d8e8ba3
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDstODfl
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso4755867a91.0
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 04:27:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796128043; x=1796732843; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/SsLQZtihWR9BDy/Kk+3aNqSQBYrfe3jDS0HomprRbU=;
+        b=lDstODfl/I4X3qMJLCaS93X55kRSs98y6FRskv67z/fpcbXEyZnlC6F8IhhZLPCfFP
+         m+hZo7KJdeMLSkyVL2w3RnH5m+zKXYXsRda+GgbXZXFdHFQRYqRp9GWPsybGQwq4ismP
+         70hi2nv63Txvq3zgPgCS/6ZZaf9SEsaRReMd2ftJBpzVkvNpbVox0knJr+X8CQn3hN8P
+         XZpAEExBmgSQijz6geH1u0WKkcqcp4DZ0f31lw2ROP20xTmRvURbAxPnXtxHBaqcOsn2
+         EEPv9amMNaIaXWPWWQizxl2e4KS/l8SR/yV7Amh5WifSoryJLS8xw/i/MGxsYFs9pD9t
+         FOzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796128043; x=1796732843;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/SsLQZtihWR9BDy/Kk+3aNqSQBYrfe3jDS0HomprRbU=;
+        b=hmKJHbA1SoRNvrWWZNChNWWJXfh51O1UHkGpRc7YpzUw99fgNhxqGVJdJbvAN+z+Pu
+         wgk0DF2XFQowagB/V5qKNDO/JtKdcGFO18Kll1frnAlA/YNmhAmFr4Zi/hhfWAmU0lBI
+         ZHEqJcoBdfes7OAZleGb6EZtSktygFfltafPMQdgc76ISmz4TX/C956S8teIJEm7Bw+4
+         J5fsEA34ZSOTEMQ52jhKBOb+ftMYD4o4xjRe9CDkBWV3yIElQvEQPtHIZ7lCYbOB9K7l
+         gE8YfEQHp8xJ38bgipqqnh4UpWCiKE/5dKaR4dJ2vJ8PlSB9B8CcG9hqiHyoIyP8XwGB
+         ozAA==
+X-Gm-Message-State: APuU4Z/VRp/RVF/8LkmiLonHGMPk7BX5Um6QHr5K27dk5pSuOuzB12Em
+	c57WgBHHoFbzy8WAypu0aJTp3w8xUWlSMmvL1zLVtMW0Oh3sL2NDrXWHF4vcQEVxV2I=
+X-Gm-Gg: AZFdTZfGhEOICKbvpeHXR1NpeljO1u3zOW4nPbEJDCGYsCQ8nt+iuU5CmaP5Gp32qmZ
+	ufd64a6m09OM4M/NjBGr7nXykoqnKmlLSf4QSn8+E6yLvD0ST7aFpKYFKaz4lfcrc/AiLNtOxzz
+	GVicN0FE6+9UUvS0dNZS3MMOuily4DBnUuo9ebdXDeTEs/3xEpjDGVkZ8sXI6kQUVdXVgi2nG5b
+	3DDCqBIv8SyF52LKSaUhM6VXF+ZRff3uFWqS4Mvg7XRlJv2Gm3Jh96hYVzZogwkj6T+ANTtgLMR
+	opuf0n1XjEb56jgaDBSiiyVQaNFwceKE3SvbvO1+BsSbbiouVOKRvuly/N+EQCbMZJp8x39ygsn
+	z5E7mhrIcGCSUA7/KW2p2zEtnEkcRoRh/t13UWrC6DULkqe4VmBsVxGY+id+weEl+3rVH1dPT6Q
+	v/7jnvt20H2JXNb+A2WJ+xAtEdQ8iJDvAA2lEvIc5xo9ACqqEIqV85nwPOEEZfqHu+0ntrE/X8R
+	Ygn54A03FF51IthUT5S7e+b1Odzjf9X8zI9j2+ivOjyyq3zRr6OO5m8Jo+e9Zx+l35AGp27aB6B
+	2ofhB3ihlSVf6j/Voc6JSs/Fo5N7/Xaj7tMSXfcJTc6VrQ7F/Rs=
+X-Received: by 2002:a17:90b:1644:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b41c911824mr35927547a91.24.1796128042954;
+        Tue, 01 Dec 2026 04:27:22 -0800 (PST)
+Received: from [127.0.0.1] ([43.132.141.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40a878d50sm60556946a91.11.2026.12.01.04.27.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:27:22 -0800 (PST)
+From: zhuorao yang <alex000young@gmail.com>
+To: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Zijian Zhang <zijianzhang@bytedance.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v2 10/10] selftests/bpf: Add test for apply_bytes when a redirect sends a part
-Date: Tue,  1 Dec 2026 20:18:58 +0800
-Message-ID: <20261201122055.269577-11-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
-References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
+	Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org
+Subject: [PATCH net] ipv6: reject permanent flag on temporary addresses
+Date: Tue,  1 Dec 2026 20:26:05 +0800
+Message-ID: <20261201122605.8080-1-alex000young@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,238 +99,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An sk_msg prog parses the header of a message and applies its verdict
-to the whole message with bpf_msg_apply_bytes(), so it runs once per
-message, at the header:
+RTM_NEWADDR always adds IFA_F_PERMANENT to cfg->ifa_flags.
+inet6_addr_modify() clears the permanent bit on the existing address,
+then ORs the requested flags back, but leaves IFA_F_TEMPORARY set. This
+can create a temporary address with permanent semantics.
 
-  +-----+-----------+-----+-------+------
-  | hdr |   body    | hdr | body  | ...
-  +-----+-----------+-----+-------+------
-  ^                 ^
-  prog: apply(len1) prog: apply(len2)
+If keep_addr_on_down is enabled, addrconf_ifdown() first removes the
+address from tempaddr_list and then preserves it because it is marked
+permanent. A later RTM_DELADDR calls ipv6_del_addr(), which deletes the
+already poisoned tmp_list node and crashes the kernel.
 
-The test sends one such message and redirects it to the egress of a
-socket that has the smallest send buffer, whose peer has the smallest
-receive buffer. The redirect sends only a part, so send() returns
-early, and the test sends the rest:
+Reject attempts to change a temporary address to permanent semantics.
+Temporary addresses are managed through their public prefix.
 
-  +-----+-----------+
-  | hdr |   body    |
-  +-----+-----------+
-  |<-- send -->|
-               |<-->| send again
-
-Check that the prog ran once, at the header, and that the peer gets the
-whole message.
-
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Fixes: f1705ec197e7 ("net: ipv6: Make address flushing on ifdown optional")
+Signed-off-by: zhuorao yang <alex000young@gmail.com>
 ---
- .../selftests/bpf/prog_tests/sockmap_basic.c  | 126 ++++++++++++++++++
- .../bpf/progs/test_sockmap_msg_apply.c        |  46 +++++++
- 2 files changed, 172 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-index 1fef6ec2ba7ae..3979cbab7dc76 100644
---- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-+++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-@@ -14,6 +14,7 @@
- #include "test_sockmap_drop_prog.skel.h"
- #include "test_sockmap_change_tail.skel.h"
- #include "test_sockmap_msg_pop_data.skel.h"
-+#include "test_sockmap_msg_apply.skel.h"
- #include "bpf_iter_sockmap.skel.h"
+Vulnerability report
+
+Affected versions: Linux v4.6 and later with CONFIG_IPV6 and
+  keep_addr_on_down support; reproduced on Linux 7.4-rc5.
+Trigger conditions: Attacker has CAP_NET_ADMIN in the target netns
+  (obtainable in an unprivileged user namespace); device type allows
+  temporary addresses (e.g. veth/dummy); net.ipv6.conf.*.use_tempaddr>=1
+  and keep_addr_on_down=1 set. Steps: add a /64 public address with
+  IFA_F_MANAGETEMPADDR (or via RA) creating an IFA_F_TEMPORARY address
+  on idev->tempaddr_list; send RTM_NEWADDR with NLM_F_REPLACE and no
+  IFA_CACHEINFO, which unconditionally sets IFA_F_PERMANENT
+  (addrconf.c:5054) and inet6_addr_modify (addrconf.c:4942-4945) does
+  not reject TEMPORARY, yielding IFA_F_TEMPORARY|IFA_F_PERMANENT with
+  INFINITY lifetime; bring the device down triggering
+  addrconf_ifdown(dev,false), which removes the address from
+  tempaddr_list (addrconf.c:3978-3992) but the keep check
+  (addrconf.c:4008-4009) returns true for PERMANENT non-link-local,
+  retaining the address with state PREDAD (addrconf.c:4013-4021); then
+  send RTM_DELADDR (or any path invoking ipv6_del_addr()) causing
+  ipv6_del_addr at addrconf.c:1343-1344 to list_del the already-removed
+  tmp_list again.
+Reproducer status: Same-version Linux 7.4-rc5 KASAN QEMU: RTM_NEWADDR
+  replace created a temporary address with permanent semantics; ifdown
+  retained a poisoned tmp_list address and RTM_DELADDR caused an
+  ipv6_del_addr LIST_POISON fault and kernel panic. With this patch,
+  replace returned EINVAL, the temporary address retained finite
+  lifetimes, ifdown removed it, and the kernel powered down without
+  KASAN or panic.
+Reproducer material is intentionally withheld from this public message.
+
+AI assistance: DeepSeek identified the issue and drafted the patch.
+The submitter reviewed the code and certified the Developer Certificate
+of Origin.
+
+ net/ipv6/addrconf.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net/ipv6/addrconf.c b/net/ipv6/addrconf.c
+index d9d13e78bf13..0942bffbae97 100644
+--- a/net/ipv6/addrconf.c
++++ b/net/ipv6/addrconf.c
+@@ -4921,6 +4921,10 @@ static int inet6_addr_modify(struct net *net, struct inet6_ifaddr *ifp,
  
- #include "sockmap_helpers.h"
-@@ -1362,6 +1363,129 @@ static void test_sockmap_no_verdict_fionread(void)
- 	test_sockmap_pass_prog__destroy(skel);
- }
+ 	ASSERT_RTNL_NET(net);
  
-+#define APPLY_MSG_MAGIC 0xbeefcafe
++	if ((ifp->flags & IFA_F_TEMPORARY) &&
++	    (cfg->ifa_flags & IFA_F_PERMANENT))
++		return -EINVAL;
 +
-+/*
-+ * One message: a header with its length, then the body. The sk_msg prog
-+ * applies the verdict to the whole message and redirects it to the egress
-+ * of b. b has the smallest send buffer and its peer the smallest receive
-+ * buffer, so the first send() stops in the middle of the message. The rest
-+ * must still go to b without another run of the prog.
-+ */
-+static void test_sockmap_msg_verdict_apply_partial(void)
-+{
-+	int a = -1, a_peer = -1, b = -1, b_peer = -1, s = -1;
-+	struct test_sockmap_msg_apply *skel;
-+	int err, map, one = 1, zero = 0;
-+	struct sockaddr_storage addr;
-+	size_t len, off = 0, got = 0;
-+	char *buf = NULL, *rbuf = NULL;
-+	int sndbuf, rcvbuf;
-+	socklen_t optlen;
-+	struct {
-+		__u32 magic;
-+		__u32 len;
-+	} hdr;
-+	ssize_t n;
-+
-+	skel = test_sockmap_msg_apply__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "open_and_load"))
-+		return;
-+	map = bpf_map__fd(skel->maps.sock_map);
-+
-+	err = bpf_prog_attach(bpf_program__fd(skel->progs.prog_msg_apply_redir),
-+			      map, BPF_SK_MSG_VERDICT, 0);
-+	if (!ASSERT_OK(err, "bpf_prog_attach"))
-+		goto out;
-+
-+	err = create_pair(AF_INET, SOCK_STREAM, &a_peer, &a);
-+	if (!ASSERT_OK(err, "create_pair"))
-+		goto out;
-+
-+	/* The peer of b gets its receive buffer before the handshake */
-+	s = socket_loopback(AF_INET, SOCK_STREAM);
-+	if (!ASSERT_GE(s, 0, "socket_loopback"))
-+		goto out_close;
-+	if (xsetsockopt(s, SOL_SOCKET, SO_RCVBUF, &one, sizeof(one)))
-+		goto out_close;
-+	b = xsocket(AF_INET, SOCK_STREAM, 0);
-+	if (b < 0)
-+		goto out_close;
-+	if (xsetsockopt(b, SOL_SOCKET, SO_SNDBUF, &one, sizeof(one)))
-+		goto out_close;
-+	optlen = sizeof(addr);
-+	if (xgetsockname(s, sockaddr(&addr), &optlen))
-+		goto out_close;
-+	if (xconnect(b, sockaddr(&addr), optlen))
-+		goto out_close;
-+	b_peer = xaccept_nonblock(s, NULL, NULL);
-+	if (b_peer < 0)
-+		goto out_close;
-+
-+	optlen = sizeof(sndbuf);
-+	if (xgetsockopt(b, SOL_SOCKET, SO_SNDBUF, &sndbuf, &optlen))
-+		goto out_close;
-+	optlen = sizeof(rcvbuf);
-+	if (xgetsockopt(b_peer, SOL_SOCKET, SO_RCVBUF, &rcvbuf, &optlen))
-+		goto out_close;
-+	/* Larger than what b and its peer can hold */
-+	len = 4 * (sndbuf + rcvbuf);
-+
-+	err = bpf_map_update_elem(map, &zero, &b, BPF_NOEXIST);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem(b)"))
-+		goto out_close;
-+	err = bpf_map_update_elem(map, &one, &a, BPF_NOEXIST);
-+	if (!ASSERT_OK(err, "bpf_map_update_elem(a)"))
-+		goto out_close;
-+
-+	buf = malloc(len);
-+	rbuf = calloc(len, 1);
-+	if (!ASSERT_OK_PTR(buf, "malloc") || !ASSERT_OK_PTR(rbuf, "calloc"))
-+		goto out_close;
-+	memset(buf, 0xaa, len);
-+	hdr.magic = APPLY_MSG_MAGIC;
-+	hdr.len = len;
-+	memcpy(buf, &hdr, sizeof(hdr));
-+
-+	while (got < len) {
-+		if (off < len) {
-+			n = send(a, buf + off, len - off, MSG_DONTWAIT);
-+			if (!ASSERT_TRUE(n >= 0 || errno == EAGAIN, "send"))
-+				break;
-+			if (n > 0) {
-+				if (!off && !ASSERT_LT(n, len, "first send partial"))
-+					break;
-+				off += n;
-+			} else {
-+				usleep(1000);
-+			}
-+		}
-+		while (got < off) {
-+			n = recv_timeout(b_peer, rbuf + got, off - got, 0,
-+					 IO_TIMEOUT_SEC);
-+			if (!ASSERT_GT(n, 0, "recv_timeout"))
-+				goto out_close;
-+			got += n;
-+		}
-+	}
-+
-+	ASSERT_EQ(got, len, "received");
-+	ASSERT_OK(memcmp(buf, rbuf, len), "data");
-+	ASSERT_EQ(skel->bss->good_hdrs, 1, "prog runs on the header");
-+	ASSERT_EQ(skel->bss->bad_hdrs, 0, "prog runs in the body");
-+
-+out_close:
-+	free(buf);
-+	free(rbuf);
-+	close(s);
-+	close(a);
-+	close(a_peer);
-+	close(b);
-+	close(b_peer);
-+out:
-+	test_sockmap_msg_apply__destroy(skel);
-+}
-+
- void test_sockmap_basic(void)
- {
- 	if (test__start_subtest("sockmap create_update_free"))
-@@ -1438,4 +1562,6 @@ void test_sockmap_basic(void)
- 		test_sockmap_multi_channels(SOCK_STREAM);
- 	if (test__start_subtest("sockmap udp multi channels"))
- 		test_sockmap_multi_channels(SOCK_DGRAM);
-+	if (test__start_subtest("sockmap msg_verdict apply_bytes partial redirect"))
-+		test_sockmap_msg_verdict_apply_partial();
- }
-diff --git a/tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c b/tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
-new file mode 100644
-index 0000000000000..6e24117933d03
---- /dev/null
-+++ b/tools/testing/selftests/bpf/progs/test_sockmap_msg_apply.c
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include "vmlinux.h"
-+#include <bpf/bpf_helpers.h>
-+
-+struct {
-+	__uint(type, BPF_MAP_TYPE_SOCKMAP);
-+	__uint(max_entries, 2);
-+	__type(key, int);
-+	__type(value, int);
-+} sock_map SEC(".maps");
-+
-+#define MSG_MAGIC 0xbeefcafe
-+
-+struct msg_hdr {
-+	__u32 magic;
-+	__u32 len;
-+};
-+
-+int good_hdrs;
-+int bad_hdrs;
-+
-+/*
-+ * Each message starts with a header. Apply the verdict to the whole
-+ * message, so the prog runs again at the next header.
-+ */
-+SEC("sk_msg")
-+int prog_msg_apply_redir(struct sk_msg_md *msg)
-+{
-+	struct msg_hdr *hdr;
-+
-+	if (bpf_msg_pull_data(msg, 0, sizeof(*hdr), 0))
-+		goto bad;
-+
-+	hdr = msg->data;
-+	if ((void *)(hdr + 1) > msg->data_end || hdr->magic != MSG_MAGIC)
-+		goto bad;
-+
-+	good_hdrs++;
-+	bpf_msg_apply_bytes(msg, hdr->len);
-+	return bpf_msg_redirect_map(msg, &sock_map, 0, 0);
-+bad:
-+	bad_hdrs++;
-+	return SK_DROP;
-+}
-+
-+char _license[] SEC("license") = "GPL";
+ 	if (cfg->ifa_flags & IFA_F_MANAGETEMPADDR &&
+ 	    (ifp->flags & IFA_F_TEMPORARY || ifp->prefix_len != 64))
+ 		return -EINVAL;
 -- 
-2.43.0
+2.56.0
 
