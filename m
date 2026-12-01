@@ -1,64 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118266;
-	b=klqbi/ZNqgzmWEkt362wd+v+uRFdrPw5qgM0UnZ0RW8T4m8Sfw+2/ZUN6jpcQTMdxALI
-	 kUaoKAHxLzaWcXXMM+EQeiDyYNLU+Z6bdpyeyDPDlEXxaIRh7DtpbGjH+BZNBAkp+mjV4
-	 jQKY4JENZOVXcW3zT4bqe54e/yf5751r7CGhz/1nUob9mmmWoOgna75R62N3ETWL3wr2f
-	 004gfLJX54d5ck1TtqWkb6nhQbfnWmwIBtcgW/VgvHtfQ4eDXh84phK2R82w50XyZQdho
-	 YAnGns/roKSmQyOCsRQtf8XEwHZxyFBd1sFCu+UmuWr0hY5gxhsEdI5ngcbIkfdOrUA==
+	t=1796118338;
+	b=cKmgbCt/r16GiQcUoKaU42+M+RLF11XhJelhGQtURFtK9sgbbfMxnFiQBfnd6KwlZC7D
+	 7pyerILzdcc9IPwrlHlLop+0o4PaodjcvuA7zyjdfCh5oOm1QNJOMa9RKKD49eFcGZzJu
+	 ATXDEu3J3MuSdoVEKYmSp9eY1XeCYYhyqjeuU/2XxtyOLDk9oWFy9F6eUNLzpm2sNUfGg
+	 462Pq1JnWlgS3htYP2+ABE/r1xiulHhpsm0MzYa3AC8jsOD5NwMYVtrnJj5K/dKUT+GAb
+	 vUJXKQ2C3c81gb+G7TEbR1msIlBkMcr/J3IZNa6nl5czm39ugWXrT5N7ao0j9kyhB2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118266;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ofStxoao7VML5UGWLc3cpKcV8O9+FkGh+NfPSIa7qwU=;
-	b=JQR6SJbXan6CfXmvOlQQdq6h4/xMvbIfmzblzkPjes8My3+9oqCkS8/gP9ws5Jm1lM9o
-	 FX5GaSE1AQ8Qm5LIta36UMOWqiEtH8eoagDdWUmI3h/1J2iY89s49eZudW4SZ8wNXG8AS
-	 8hRRBABTDnN8nC5qCeD5aeovyLpd8zK55CSfZSVLdOFX5gG8Z8zSxr6KwETD4VAkMa6P2
-	 EdYDwDBrvwHZsd0Y0aAkzziIa0MIj7Ee6oX7UmLdG7V6P6BEr7gTx04kxnfElhsM6ahPQ
-	 NzI68LjYVP/bMs52gOWqf+hv5+sBcmBOb64scnqTr7RcThzasikTT5w1ogt7XIwKt1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118338;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version;
+	bh=hPjDcckheWf6oYLCmwuNAde7ONIduCgpmZ565q50VFk=;
+	b=wlkcXl6rwrxbksXG3sU7VMNgFSJST7D6EYN0H6JyGtPMSQ0A4Pi60KcTKfMgXYHWUihC
+	 9uiSw2N1ZkxDHsP9jnUcIcg97IbyG5raJsuGD0+sVnZbAIxBbCOqqpNnMr6Z33EsjdxDX
+	 TP23bMzj2pnp0s//50AIJNnEBVWVM+CTqIr5r8Oces5wDDwWRhkPZlxMOcGdG/6pjQLbU
+	 q+638c2GpceJvPYb0B9qI1S/sn7oK3tK0XFujojEZPxih76DJK4kOmHYkEZmIiIn2blc+
+	 D3ZnPJL7UfXXusVYJ04hA1yARzJoTVWDAMUgicByBGOVu43WeNd4Ttrm2jG5/Cjq5Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.147
-Received: from out28-147.mail.aliyun.com (out28-147.mail.aliyun.com [115.124.28.147])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gLITRBDh;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MI5Ltc+5;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6523606A33C;
-	Tue,  1 Dec 2026 09:44:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6523606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06736001|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04611-0.00409288-0.949797;FP=6980782540147139701|1|1|9|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kE3pRwT_1796118252;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kE3pRwT_1796118252 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:44:13 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk,
-	Frank.Sae@motor-comm.com,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com
-Subject: [PATCH net-next V29 1/3] dt-bindings: net: Document Motorcomm YT8824 PHY package
-Date: Tue,  1 Dec 2026 17:44:03 +0800
-Message-Id: <20261201094405.3036391-2-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
-References: <20261201094405.3036391-1-kyle.switch@motor-comm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCA1D606A338
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 09:45:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCA1D606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gLITRBDh;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MI5Ltc+5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796118336;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hPjDcckheWf6oYLCmwuNAde7ONIduCgpmZ565q50VFk=;
+	b=gLITRBDhB5jJXz8bYEBjiEPhO+itdfqKi6HS2E4YuohVjk7Z7o1RGsQUmvA8Zv4P9b3Rxe
+	kFJM7WJTeTLpQBTwroYt3p5zhgWy48Cl2H+cWhXEVibe33pPNb7purXhFRPOiZJyHYoxHW
+	q6KthBgp7Ah67u5lAUpnEHvoCXAexQo=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-678-khqAlwprO6C4K3_omJ6TNA-1; Tue, 1 Dec 2026 09:45:34 +0000
+X-MC-Unique: khqAlwprO6C4K3_omJ6TNA-1
+X-Mimecast-MFC-AGG-ID: khqAlwprO6C4K3_omJ6TNA_1796118333
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4a7c864000eso6745847f8f.0
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 01:45:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796118333; x=1796723133; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=hPjDcckheWf6oYLCmwuNAde7ONIduCgpmZ565q50VFk=;
+        b=MI5Ltc+5zaFqR9AP8brnryrryw3M6YVPMa0gna9WwYArarMVBS8TQnrlbcDYNcMfn2
+         OrUBXGOGr+xVuSN+xGw5oDO5k3ISfe9IcZqmZtjTlQw+Y2M6RfuZ1Vllvd7/2xNQhNnR
+         ffgFloSUV3XlfAKd+2DyuT9DuLiUkfHVtyvhYWmdh5pxpZEhIg2QxyYC5zg00j+nP1gM
+         91yFNqMJVnEnn07LqL910HQQsVVliuSqkfblNX3MmTjvKXEBap4QfVjOB9UWWeRiKP7z
+         pE6NTr/6pmpReK0BZIjQCCAFJZXmH8mwpVJk0OCM+PEqLkGGJftEj8BGuEkAqRTzpsjk
+         CsmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796118333; x=1796723133;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hPjDcckheWf6oYLCmwuNAde7ONIduCgpmZ565q50VFk=;
+        b=VHV/zGLYBgUOLaatxYJp5rPHSNquS2bAE4sYT4+4CyrUG6UitbmLsSe0P43GRIOtKh
+         cb0v2SrErEGRaiF82CRRpI7MXaw/a6pOomIkz/fftPDW6d+GTafiL0niArxiT1P0aeBd
+         E63rQPsZx25mtrhNYgDVpYAk1sd5mrw9CsuW2IU4gvOyAaU6Cbs1ZaTWSSfR8nyEb1rG
+         Kqk7pLRPVryS8tG/Z1rC6tsPG0RU6dDcWQErVEdWVv2lceGWrb50fjR5EpjQ5frZHugd
+         Wkn7PkWlauO2uI+GX7UW3KhFiCN7UCjbDtuLOF8smr/3dpuYQ2u0JRSpeS5gOhSUHkTA
+         pRJA==
+X-Forwarded-Encrypted: i=1; AL+hErGVd3zvsb1Hd4gYAtyeKgNVlDqWGoow07NebIhQfMoC54CSkyT+5KgwmNzcCLVgi7V8zsbNctM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5I02rV+sEPCnOfkTj1i2SKn6M9Zm14iL1+HmUGQBBa6YAV60i
+	zamiEwzF3Czh5hpUUUt+sJLJfKGuHz2poUF9w8Glg+6Jugi3asggULpVVy4UqZmQ+DBA+lVY1b5
+	re0TY82HAqvyFFCJtRLzYqWq9yM616/lGHbnsEBbo+umcMAh1pW7yg22w8g==
+X-Gm-Gg: AZFdTZfkT/wcyZpQaHwp0Fs+q8IMc26NRl4pwYtLxtsVMXpRS3g8RoJFoCRIKRp77uq
+	6/eZcPmEfemHGTV6DLyEJgOj2WP/pxffbkkCHVX/dl7YQIrS9sLx7WawNaioEA7B6J/UueqvQ2y
+	VyhU7w452UHKqs9G+5QxjFbtXEHuJzAGVbqXu4UQG7FrPO4xdhPDqEI1j599bb2Me86N8ClDTiQ
+	t3gyUoYsNu0W95+hRmvkEHLbB55n1QWHkoR4ISRg2MHcWjZuE+DD7bEsJKRXvV2MWw/P7z61lrk
+	jPCih3DGVskuhWi4TN0UTXuT4aMc3+6GwDGTXJyniF5OAGumWfFBdYcjO/VBcI+GNliiLhje14A
+	3h0HlyWoaBKAi5z9kLyFCSNi0yRq9jNBkGy95NhihXT9E0Vj0vKQQ+ME23lGQ/TX3FV90H6rWZ7
+	Gtd++OrSXeHE/HhDHUuGPeiuEG3yELAa7SCQ9xjLDK25/nnuJfi9NM4Ah/OLGTbrL0qGE/AJJsn
+	tFX2GaIolvX
+X-Received: by 2002:a05:600d:4:b0:4bb:abe2:bbd4 with SMTP id 5b1f17b1804b1-4bbabe2bcfdmr317210605e9.19.1796118333534;
+        Tue, 01 Dec 2026 01:45:33 -0800 (PST)
+X-Received: by 2002:a05:600d:4:b0:4bb:abe2:bbd4 with SMTP id 5b1f17b1804b1-4bbabe2bcfdmr317210295e9.19.1796118333097;
+        Tue, 01 Dec 2026 01:45:33 -0800 (PST)
+Received: from ?IPv6:2001:16b8:2dff:3100:57ca:6543:aa03:6b50? (200116b82dff310057ca6543aa036b50.dip.versatel-1u1.de. [2001:16b8:2dff:3100:57ca:6543:aa03:6b50])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm69898756f8f.51.2026.12.01.01.45.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:45:32 -0800 (PST)
+Message-ID: <97494bf10c949bc3a6845f79aef02ca52afe945f.camel@redhat.com>
+Subject: Re: [PATCH net] net: wwan: t7xx: Do not call pcim_enable_device()
+ on every reinit
+From: "pstanner@redhat.com" <pstanner@redhat.com>
+To: Bjorn Helgaas <helgaas@kernel.org>, Arina Kharlamova
+	 <arina.kharlamova@mbzuai.ac.ae>
+Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>, Liu Haijun	
+ <haijun.liu@mediatek.com>, Ricardo Martinez
+ <ricardo.martinez@linux.intel.com>,  Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+ Johannes Berg	 <johannes@sipsolutions.net>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,  Paolo
+ Abeni <pabeni@redhat.com>, Krzysztof =?UTF-8?Q?Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ netdev@vger.kernel.org
+Date: Tue, 01 Dec 2026 10:45:31 +0100
+In-Reply-To: <20261201000233.GA399004@bhelgaas>
+References: <20261201000233.GA399004@bhelgaas>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,156 +132,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-describing the Motorcomm YT8824, a PHY package containing four PHYs,
-built on top of ethernet-phy-package.yaml.
+On Mon, 2026-11-30 at 18:02 -0600, Bjorn Helgaas wrote:
+> On Tue, Dec 01, 2026 at 02:56:31AM +0400, Arina Kharlamova wrote:
+> > t7xx_pcie_reinit() runs on resume from L2 or L3 and on every reprobe
+> > after a modem reset. It calls pcim_enable_device(), which did nothing
+> > for an already enabled managed device until commit 77f79ac8de0f
+> > ("PCI: Remove struct pci_devres.enabled status bit"). Since then each
+> > call raises the enable count. Since commit f748a07a0b64 ("PCI: Remove
+> > legacy pcim_release()") each call also registers a new
+> > pcim_disable_device() devres action, and the actions pile up until the
+> > device is unbound.
+> >=20
+> > The device is enabled once in t7xx_pci_probe() and the driver never
+> > disables it, so drop the call from the reinit path.
+>=20
+> This and the loongson/lsdc issue
+> (https://lore.kernel.org/all/20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac=
+.ae)
+> seem like basically the same issue, so I wonder if the pcim API could
+> be improved to avoid it.=C2=A0 It seems a bit subtle and like something
+> driver authors are likely to trip over.
 
-The binding introduces a new vendor property, motorcomm,package-mode,
-to describe whether the package operates in internal or external mode.
-This is new DT ABI.
+I don't think that the APIs behavior should be guarded with more checks
+(like "already enabled" checks). In the past, first the managed API was
+added, and then (for unknown reasons) counter APIs were added to revoke
+the managed actions. Look at pcim_pin_device(). IMO that makes the API
+more convoluted, inconsistent and even harder to understand.
 
-The binding also specifies that the package reg property gives the
-address of the shared top extended register block, which is different
-from the usual ethernet-phy-package.yaml convention where reg is the
-first member PHY's address.
+But it's true that drivers often don't seem to understand what a
+managed interface is, proven by the fact that many of them also called
+pcim_disable_device() in their remove(), which leads the entire design
+ad absurdum.
 
-In addition, add a new M: entry for Kyle Switch to the existing
-MOTORCOMM PHY DRIVER section in MAINTAINERS, and list the new binding
-in that section's F: entries. Note that this makes Kyle a maintainer
-of all existing Motorcomm PHY code (drivers/net/phy/motorcomm.c and
-motorcomm,yt8xxx.yaml), not only the new binding.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
----
- .../bindings/net/motorcomm,yt8824.yaml        | 100 ++++++++++++++++++
- MAINTAINERS                                   |   2 +
- 2 files changed, 102 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+I think what we can is to document more explicitly what functions you
+could use when and for what purpose. Especially, we should deprecate
+pcim_disable_device(), pcim_iounmap() et al.
 
-diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-new file mode 100644
-index 000000000000..1065e5382670
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-@@ -0,0 +1,100 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/motorcomm,yt8824.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: MotorComm YT8824 Ethernet PHY
-+
-+maintainers:
-+  - Kyle Switch <kyle.switch@motor-comm.com>
-+
-+description:
-+  Motorcomm YT8824 Ethernet PHY is a PHY package of 4 PHYs.
-+
-+$ref: ethernet-phy-package.yaml#
-+
-+properties:
-+  compatible:
-+    enum:
-+      - motorcomm,yt8824-package
-+
-+  motorcomm,package-mode:
-+    description: |
-+      PHY package can be configured in 2 modes:
-+      - internal: YT8824 is embedded in the switch, using
-+        an internal interface to the MAC. The member PHYs are
-+        fixed at MDIO addresses 4..7 and the shared top
-+        extended register block is at address 9.
-+      - 10g-qxgmii: YT8824 is a standalone external PHY,
-+        connected via 10G QXGMII. The member PHYs start at
-+        the base MDIO address and the shared top extended
-+        register block is at base + 4.
-+    $ref: /schemas/types.yaml#/definitions/string
-+    enum: [ internal, 10g-qxgmii ]
-+
-+  reg:
-+    description:
-+      The absolute MDIO address of the YT8824 shared top extended
-+      register block.
-+      For internal mode, this is fixed at 9;
-+      For external mode, it is the base MDIO address of the four
-+      member PHYs plus 4, where base is typically 0x0.
-+      Note that this is NOT the reg of the first member PHY.
-+
-+required:
-+  - compatible
-+  - motorcomm,package-mode
-+  - reg
-+
-+allOf:
-+  - if:
-+      properties:
-+        motorcomm,package-mode:
-+          const: internal
-+    then:
-+      properties:
-+        reg:
-+          const: 9
-+  - if:
-+      properties:
-+        motorcomm,package-mode:
-+          const: 10g-qxgmii
-+    then:
-+      properties:
-+        reg:
-+          const: 4
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    mdio {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        ethernet-phy-package@9 {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
-+            compatible = "motorcomm,yt8824-package";
-+            reg = <9>;
-+
-+            motorcomm,package-mode = "internal";
-+
-+            ethernet-phy@4 {
-+                reg = <4>;
-+            };
-+
-+            ethernet-phy@5 {
-+                reg = <5>;
-+            };
-+
-+            ethernet-phy@6 {
-+                reg = <6>;
-+            };
-+
-+            ethernet-phy@7 {
-+                reg = <7>;
-+            };
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..bcd50f16f062 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -18927,8 +18927,10 @@ F:	drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
- 
- MOTORCOMM PHY DRIVER
- M:	Frank <Frank.Sae@motor-comm.com>
-+M:	Kyle Switch <kyle.switch@motor-comm.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
-+F:	Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
- F:	Documentation/devicetree/bindings/net/motorcomm,yt8xxx.yaml
- F:	drivers/net/phy/motorcomm.c
- 
--- 
-2.25.1
+I can send a patch for that.
 
+
+P.
