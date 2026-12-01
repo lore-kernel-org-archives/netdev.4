@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796146147;
-	b=U/B6iSg7NrC93Z+tSIarjX5YIbG2pfghtfDp5mjGZcPTsK5JUoqAayvkg0n4k8fqnOUX
-	 l3H+ur2ycfVZdoKKNuFD4fK47hVLx4oMuyqxqNwAPzqmZ4NHB6OwCHEGAJTO67NoqsTYj
-	 oiwjymds4HfdWaWOhOX442QTn3ef+nagSYTUcn5Q+ZmkIXpALWp6Jn0dgh7J9BbzwwESw
-	 9ADKRQB4Ex8NY3Y/LICohS8fu5jMMHkjToUK1UuxzfNMSayXhAbAPZcryCb3nCW7+Ibyk
-	 QyFFkAzOOIlmrp2Mo02AdCTOYqN0o4j+pP+rGMzEkYWUJeF+v1JpYVa9trQxUEISNXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146147;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5yrWoOkp0xAz0Tqs6VlhMteSDlvPLw5wOFhq4Ht/UXQ=;
-	b=VjUnEfKRCCVhvbv7m65ceo7EaCywIfNfWvzeWd5vw8HuhDg9Zc5OxpRmiNF97qreSnII
-	 sEQadW4iNdbSKQHdP3VWGVd8R0CxmIMDLBWJVVI+hoFe0nb7Uk7IsBQgeDUz6b66X4lAQ
-	 Soj7sVUmx8IYB4P1zjaU2gwfXxvCaEmPdrZD1GtFt1yus2yjteV3GU/eoKokxG4e+FW84
-	 haeuWwRvdSnFWioPN4pybRokX5Uf38vRdogovMkLsZ9DGOs2xf3ralhIySNwdXs8dgrGR
-	 VlsmZz8UpFT+J/zTQmVhOFBXtxyGqf2ADNMxNz2Rvp7zC23kKtuqTnjWuUZ8SERvR1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="J+2iE/GD";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796146227;
+	b=EA3sSfDawwih65v3Pox9stCNTwJnHm8+md0MWfDgM9nboXvCtIA+tY7qzcBjbC5hHtq3
+	 yItLiZCysETX0UMDb6U0U0CSjY1QcrETHHkVhEvE3MDPOOiyyefgTesicxxfA/hisWH6k
+	 gkQp2P3XzDn+It36MZY614iotUspGOwiaX3/nFEZUzQGRw0VJ3GHQ3hy5gLpSkq9Mud4o
+	 vI7gqwyzTkYd8MYNx6vypV8mGpnO/uJ/Fe9tS2bIvBEEOwHw4PmZR22qhJfNB8Hvd0/5h
+	 5297si9UN1n8dBtWyPyjAlq02ic8Jx0TVT1EAaVioduRR22pAqyzO9MlkikBxKlIjUw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146227;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Q2bUtIU8yL+m/fJtW/ElIP3SVMwxjjHmeea1pihmfmc=;
+	b=Fr2tueOyjaWJ/LVeE5UzYMiswBgKvYqVfWXZSEQdOlMf++LS5AacZ/Fz9jY72G+8Tb3G
+	 z65AXWZSBA4brDLdMDVwBZIitNnMiA6q/In1SZydXk1/gT2MIQzXI17dV+J0pIQuVZQFy
+	 WcLFNPERLbNgztIJ3DzNEq27VC652UxVHaesgRkZbpQQXv51UjjZM5CxDJ24wKJB3g5sq
+	 FfpodDlGmB5kV9/8SwSMycES9jtUBJpRDtH80uhG1jBgGCm38XXJdv+Qc/84Z523nwqV5
+	 hCTNUmmvVf43jrrw6AUVrIt7W/b58qFk4H+VDSHwLvbunNpGJJ6O+1MsiTiXYLjzQsA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RL/o6IFB";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24067606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24067606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD1D606A32C
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J+2iE/GD
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bc4867022dso931565a12.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 09:29:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796146145; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NUxvQX4QcpiKrmcYdI48LjosDG+EcK88Hb9ott4rns23tI2Laq8fPxwpz6yXlwnrMV
-         M6kUSKvoIizDW020KDMBBmW42bp9pADlWvbghhYij/yp9A9F1ZwIb9bP1iyRL0SZcUFe
-         mINuXJl1/8ugon4V4hPODgNEDd/KYPlnU8wcw+jNzIX+cqbrJMQv/iEVkdLkRWQLhDTf
-         TQNjq/NaH9K6fEju/cguYCgqmLfEPl7k96qTRp0GAMCGqqV2FOiT2FgDLGMXFcQgXOTS
-         CNu8fZgWSqiFCnDWapKObBDurFHO8S8IudngxT3N9S35ysWSb2JT+KGqc0RkYJlJEFvT
-         0BxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5yrWoOkp0xAz0Tqs6VlhMteSDlvPLw5wOFhq4Ht/UXQ=;
-        fh=l2Hv5jJzy1pDpwQs3ui4JCE11i3BenypbaXZYtEQnOY=;
-        b=nHPbLS3X1hr7lxfcOq3xtGOkX4duK68qvmiwtYziKsgKv7KXngPwSidUY/xAL41DXz
-         W2547tUZb+QADzulPv/Q1g1H6clzjE64tGopNvz1J8qu/r2M/TWO1RhAj75AV4mxsCqY
-         YpFaGMc8T4U8EkXX+MzJW5srbVKUt7de1m9hTRzDyjNdq8a6VDA6tp+Xwpit8OP4XbZg
-         UrhEcwedVRlCmHXNKjIjN8f6/ACH8q3747gjYjJ9k1AZ0mtVBsx5X4rLrHQMQ3gYEcZZ
-         QK+Jg/ufaMofLI+H7HCIwZjKsA7SNewbzHAjJeUOHTMw2aQX7NteOVV1bi4Vp/QsYUCs
-         FclA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796146145; x=1796750945; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5yrWoOkp0xAz0Tqs6VlhMteSDlvPLw5wOFhq4Ht/UXQ=;
-        b=J+2iE/GDwZscLiThHolb5E8LJdXgssLin377K1tle8sOdzbim5hxbprzBM0+a/jocc
-         ZIZ7FX4GT+ybyvG33bP25TVHcXYnpEMN1X7pUDFkWlX9oCD3dy1FJBccxpYv04IdHUMP
-         U5O4Ke6DmF10dWMXmtTC7MnNXqqtw9I5ErYcYHdmR4PXM4OFFycsMlRrmG9oGmLKDDCv
-         94yEM6JIf6wp0leRR/1ijatYot1cxwgwKuwxXodPYpg4PtDjD93iaxwc04b4UwZW+65+
-         ChJHzQ8TT1XEKy+5BStrp04RkKe3mp3aaWbtszKq2XS5Djh0MVKrjdYOdvyix+3OJbeu
-         4OAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146145; x=1796750945;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5yrWoOkp0xAz0Tqs6VlhMteSDlvPLw5wOFhq4Ht/UXQ=;
-        b=ykmYsre4XC/b+DWgkui1t7Jdd8K+3bvHxVXQBul9lcTIiA3s6ZGzHRfPhxfTA/5Ain
-         /tSA6tP+MwQOjLGdl6LHjcpaLZCdXXu2oVHnrY19vhJhg2KJhJwcsUreBJYH3qK8M4RR
-         dorkZFXQx6emeDAvaclvPwLqkct5QurrB8bAdmbOuxZ6jppr93eeCGEHiexOvDr3QAte
-         QgygZKUsscLeZuNuCDvW86F6HA9IEWu37myuM2fFbzQ+RIJZGjhNHhY61K1zRllHf7PU
-         DBgSKAPI/j3Gd4QCzSuksWQk1Jw3n0hV564RUkICoXZD1edG2yyP7KFlXlZrJUZtKG4V
-         d/ig==
-X-Forwarded-Encrypted: i=1; AL+hErGUGZ2uoyEEyIyHfKGWNVVyNdCN93qr/JvcEgq8Yy2CFWe8OR3TmbND4LcsQPDSiJsKV9ZxHfk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tVrJe+G9ps17CfSbVG3z7mdiYQeg73DhuDx31xwlErtmnPUY3
-	ab1w6JGIDRmlsQoSpny3K7SnsR5Hdx7Q/bN9KzZRMdKINLm2Exg4VBW9loaWH1Tut1OOtkU9N1L
-	26ol39S3l3ZNtdATGbHiBMWpbwKQj8c4ltRDzNJyL
-X-Gm-Gg: AZFdTZcwnv0Bp+aPVsLoHsHIrY5oDpoYum+tiQ4RNIcN10orZu01PLNny56S6rSihzF
-	v7JKQWdpc0wEkcxTYs8sNtibKu/towy4ZVLIzp764sx1EZlHFchhBQ39NVoQIyoPRAULpImxRVS
-	OQK0jlsbKpSB9Qc9/NR4OaYiZa6IgnIfxgdZQE9XKQ8FxGbKs+EzKGnR058x1YBu64wLwn84tak
-	TCPnTL4+Fzk95AjLEXGn3eBCJfxPUWWQ4zcZF0GjCWc3YBJOm2pQ4HwjPkYPLnP3V68gkkj9HSu
-	OWcOf1KjvKXZJTZrFXve1n50QGTKLvWYa5uy8RkZoHEOXxx7zxdZ9so+Yzht+HYM5W4+AAf40YI
-	wt/nSo2173zPrMa+gF2BDC+N6a/MzhkWwKYMC7xnitVftDMlUDoTstX6JZbzjiMFyVDX0IG/XY9
-	zeY+J/4XnD9MxQfmTz/8RxSDs=
-X-Received: by 2002:aa7:c689:0:b0:6b5:8695:f838 with SMTP id
- 4fb4d7f45d1cf-6ba37ec7e1cmr21248368a12.39.1796146144956; Tue, 01 Dec 2026
- 09:29:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RL/o6IFB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ACA51F00898;
+	Tue,  1 Dec 2026 17:30:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796146227;
+	bh=Q2bUtIU8yL+m/fJtW/ElIP3SVMwxjjHmeea1pihmfmc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RL/o6IFBFdGb9DGguVRIhwL+SDPCqhL8MyHkDUrqxbkRG2TT8ocrUlzUm3H6LuimK
+	 En0Jlz9hK1FdfllMWWrW5IdfDNfykbH3zH4TFx8/NIjSx8aGhpbVThHieBqjryxe8z
+	 emPmaMEuskssDNuKePv4gofdLF0svgo9abU4iz/yHlKs9s1rkjHaxnZx2cBOijrNsu
+	 OiL3x7chT/RNdpGMpClWdbDH8OXbknqAsatM6hviKDKtyWr3Nipd8lJMjN6HJQpXzb
+	 1Y0QeWSBjCQl/z6uPWpjwP5MDTNu/5kCGNTTkwlZFVlzAFeCaVROkUBHuPBedvv/kB
+	 0Kxuk/wPsYaZw==
+Subject: Re: [PATCH net-next v3] net: dsa: motorcomm: Add limited ACL flow
+ statistics support
+From: netdev-bot+sashiko@kernel.org
+To: mmyangfl@gmail.com
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Date: Tue, 01 Dec 2026 17:30:26 +0000
+Message-ID: <179614622659.3146.9681438198461859620@kernel.org>
+In-Reply-To: <20261130164502.1863422-1-mmyangfl@gmail.com>
+References: <20261130164502.1863422-1-mmyangfl@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,107 +62,252 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201104011.2286047-1-kuniyu@google.com>
-In-Reply-To: <20261201104011.2286047-1-kuniyu@google.com>
-From: Yuchung Cheng <ycheng@google.com>
-Date: Tue, 1 Dec 2026 09:28:26 -0800
-X-Gm-Features: Aa3M54pWdd44umVepg9UxtQZcyQ-pvL9pQfxB1rGU2Bh2yHMalUrTYPIwvINlVY
-Message-ID: <CAK6E8=dZbWL9cQMcarZpbz4syjuz89PMH6vgGyRXdskTMe8Ggw@mail.gmail.com>
-Subject: Re: [PATCH v1 net] tcp: Skip active TFO blackhole detection for
- passive sockets.
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 2:40=E2=80=AFAM Kuniyuki Iwashima <kuniyu@google.com=
-> wrote:
->
-> tcp_fastopen_active_detect_blackhole() checks tp->syn_fastopen,
-> tp->syn_data, and tp->syn_data_acked to pause active Fast Open
-> globally when an outbound TFO connection hits consecutive timeouts.
->
-> However, tcp_fastopen_add_skb() also sets tp->syn_data_acked
-> to 1 on passive child sockets when accepting data in SYN.
->
-> When such a passive socket later hits consecutive RTOs,
-> tcp_fastopen_active_detect_blackhole() misidentifies it as an
-> active client socket and calls tcp_fastopen_active_disable(),
-> disabling active TFO for the entire netns.
->
-> This can be reproduced with the script below:
->
->     0 `sysctl -q net.ipv4.tcp_fastopen=3D0x203 \
->        net.ipv4.tcp_fastopen_blackhole_timeout_sec=3D3600 \
->        net.ipv4.tcp_early_retrans=3D0`
->    +0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) =3D 3
->    +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) =3D 0
->    +0 bind(3, ..., ...) =3D 0
->    +0 listen(3, 1) =3D 0
->    +0 setsockopt(3, SOL_TCP, TCP_FASTOPEN, [1], 4) =3D 0
->    +0 < S 0:1000(1000) win 32792 <mss 1460,sackOK,nop,nop>
->    +0 > S. 0:0(0) ack 1001 <...>
->    +0 accept(3, ..., ...) =3D 4
->    +0 %{ assert (tcpi_options & TCPI_OPT_SYN_DATA) !=3D 0, tcpi_options }=
-%
->    +0 read(4, ..., 1024) =3D 1000
->    +0 < . 1001:1001(0) ack 1 win 5840
->    +0 write(4, ..., 1000) =3D 1000
->    +0 > P. 1:1001(1000) ack 1001
->   +.2 > P. 1:1001(1000) ack 1001
->   +.4 > P. 1:1001(1000) ack 1001
->   +.8 > P. 1:1001(1000) ack 1001
->    +0 `nstat -z -a TcpExtTCPFastOpenBlackhole TcpExtTCPFastOpenActiveFail=
- \
->        | grep -E "TcpExtTCPFastOpen(Blackhole|ActiveFail)\s+1"`
->
-> Without the fix, the last nstat shows these incremented by
-> a passive TFO sk:
->
->   TcpExtTCPFastOpenActiveFail     1                  0.0
->   TcpExtTCPFastOpenBlackhole      1                  0.0
->
-> Let's skip passive TFO sk in tcp_fastopen_active_detect_blackhole().
->
-> Note that tcp_rcv_fastopen_synack() sets tp->syn_data_acked to
-> tp->syn_data so there is no path where only tp->syn_data_acked
-> is set to 1 on the active side.
->
-> We could check tp->syn_fastopen_child and return early but removing
-> tp->syn_data_acked check is stable-friendly.
->
-> Fixes: 7268586baa53 ("tcp: pause Fast Open globally after third consecuti=
-ve timeout")
-> Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Yuchung Cheng <ycheng@google.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Great catch!
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
-> ---
-> Found by LLM with packetdrill
-> ---
->  net/ipv4/tcp_fastopen.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
-> index 7f7eb3cc1c04..61e57f21e4e4 100644
-> --- a/net/ipv4/tcp_fastopen.c
-> +++ b/net/ipv4/tcp_fastopen.c
-> @@ -685,7 +685,7 @@ void tcp_fastopen_active_detect_blackhole(struct sock=
- *sk, bool expired)
->          * Fast Open globally after hitting the third consecutive timeout=
- or
->          * exceeding the configured timeout limit.
->          */
-> -       if ((tp->syn_fastopen || tp->syn_data || tp->syn_data_acked) &&
-> +       if ((tp->syn_fastopen || tp->syn_data) &&
->             (timeouts =3D=3D 2 || (timeouts < 2 && expired))) {
->                 tcp_fastopen_active_disable(sk);
->                 NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPFASTOPENACTIVEFA=
-IL);
-> --
-> 2.56.1.839.g22a8290db9-goog
->
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] yt921x_acl_rule_ext_parse_flow_action() in
+  drivers/net/dsa/motorcomm/tc.c treats FLOW_ACTION_HW_STATS_DONT_CARE…
+- [Medium] A DELAYED-only stats request (tc `hw_stats delayed`,
+  FLOW_ACTION_HW_STATS_DELAYED = 2) is accepted even though the hardware…
+- [Low] The commit message says 'Enable the counter unless disabled by
+  user', but yt921x_acl_rule_ext_parse_flow_action() never assigns a…
+- [Low] yt921x_acl_add() enables a hardware FLOWSTAT counter (writes
+  YT921X_FLOWSTATn_CTRL(statid) = TYPE_FLOW | CTRL_EN, then zeroes STAT)…
+
+--
+
+net: dsa: motorcomm: Add limited ACL flow statistics support
+
+This commit adds .cls_flower_stats() support to the yt921x DSA driver. It
+uses the 64 hardware FLOWSTAT counters in packet mode and assigns them to
+ACL rules where possible. skip_sw rules with an unsatisfiable stats
+configuration are rejected.
+
+> diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
+> index e3f057ed580f5..84875b311161e 100644
+> --- a/drivers/net/dsa/motorcomm/tc.c
+> +++ b/drivers/net/dsa/motorcomm/tc.c
+
+[ ... ]
+
+> @@ -1052,6 +1061,12 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+>  			goto fallback;
+>  		}
+>  
+> +		if (act->hw_stats & FLOW_ACTION_HW_STATS_ANY) {
+> +			ruleext->stat_applicable = true;
+> +			ruleext->stat_required |= act->hw_stats !=
+> +						  FLOW_ACTION_HW_STATS_ANY;
+> +		}
+
+[Severity: Medium]
+
+Does this treat FLOW_ACTION_HW_STATS_DONT_CARE as an explicit stats
+request?
+
+DONT_CARE is 0x7 (IMMEDIATE | DELAYED | DISABLED). It passes the ANY mask
+test and is also != ANY, so both stat_applicable and stat_required get set.
+
+flow_rule_alloc() gives every action this value by default:
+
+net/core/flow_offload.c:flow_rule_alloc() {
+    ...
+	rule->action.entries[i].hw_stats = FLOW_ACTION_HW_STATS_DONT_CARE;
+    ...
+}
+
+nftables netdev hardware offload never changes it. Also,
+nft_flow_cls_offload_setup() memsets cls_flow, so skip_sw is false. The
+rule then reaches yt921x_dsa_cls_flower_add() through
+dsa_user_setup_tc_block() as a CLSACT_INGRESS flower rule.
+
+An nft "fwd to" rule that targets a port on the same switch becomes a
+FLOW_ACTION_REDIRECT. redir stays true and stat_veto stays false, so each
+such rule takes one of the 64 FLOWSTAT counters.
+
+Once the counters run out, yt921x_acl_add() takes this branch:
+
+	} else if (ruleext->stat_required) {
+		if (!ruleext->r.sw_assisted) {
+			...
+			return -EOPNOTSUPP;
+		}
+		use_trap = true;
+
+sw_assisted is true here, so the hardware redirect is replaced by FWD_TRAP
+and all matching traffic goes to the CPU. This happens even though the
+requester said it doesn't care about stats; the value even includes the
+DISABLED bit.
+
+These rules also use up counters that later tc "skip_sw hw_stats
+immediate" rules then can't get ("No more flowstats, but HW stats
+requested").
+
+For comparison, mlxsw's spectrum_flower.c checks
+hw_stats & FLOW_ACTION_HW_STATS_DISABLED first and installs no counter in
+that case. Should DONT_CARE be handled the same way here?
+
+[ ... ]
+
+> @@ -1143,7 +1165,29 @@ yt921x_acl_rule_ext_parse_flow_action(struct yt921x_acl_rule_ext *ruleext,
+>  			break;
+>  	}
+>  
+> +	/* Software counts frames for non-skip_sw rules; a hardware counter
+> +	 * would double count those. Do not assign a counter if the frames may
+> +	 * flow to CPU.
+> +	 */
+> +	if (!cls->common.skip_sw && !redir)
+> +		stat_veto = true;
+> +	if (stat_veto)
+> +		ruleext->stat_applicable = false;
+
+[Severity: Low]
+
+The commit message says:
+
+  "Enable the counter unless disabled by user"
+
+With this veto, some rules never get a counter:
+
+  - FLOW_ACTION_DROP rules
+  - FLOW_ACTION_POLICE rules
+  - non-skip_sw rules that don't end in a local redirect (accept,
+    priority-only, trap and fallback)
+
+For example, a non-skip_sw drop rule with an explicit "hw_stats immediate"
+is accepted without any warning. Hardware drops the frames and tc reports
+0. Non-skip_sw accept rules forwarded in hardware behave the same way.
+
+Could the commit message describe when counters are actually assigned?
+
+Separately, the commit message doesn't mention that the existing
+meters_map updates in yt921x_acl_add() and yt921x_acl_del() change from
+set_bit()/clear_bit() to __set_bit()/__clear_bit(). That looks safe, since
+all meters_map accesses happen under priv->reg_lock. Should it be
+mentioned in the commit message or split into its own patch?
+
+> +	/* Do not check on non-skip_sw rules: we can't stop software from
+> +	 * installing them.
+> +	 */
+> +	if (cls->common.skip_sw) {
+> +		if (!flow_action_mixed_hw_stats_check(flow_action, extack))
+> +			return -EOPNOTSUPP;
+> +		if (ruleext->stat_required && !ruleext->stat_applicable) {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "HW stats not available for rules that may drop frames");
+> +			return -EOPNOTSUPP;
+> +		}
+> +	}
+
+[Severity: Medium]
+
+Is a DELAYED-only request (tc "hw_stats delayed") meant to be accepted
+here?
+
+FLOW_ACTION_HW_STATS_DELAYED is 2. In the loop above, (2 & ANY) sets
+stat_applicable and (2 != ANY) sets stat_required.
+flow_action_mixed_hw_stats_check() only checks that all actions use the
+same type, not which type it is. Nothing here rejects a type the hardware
+can't provide.
+
+yt921x_acl_add() then allocates an immediate counter, and
+yt921x_acl_stat() always reports IMMEDIATE:
+
+	flow_stats_update(stats, aclrule->stat_pkt_mode ? 0 : diff,
+			  !aclrule->stat_pkt_mode ? 0 : diff, 0,
+			  diff ? jiffies : 0, FLOW_ACTION_HW_STATS_IMMEDIATE);
+
+As a result, TCA_ACT_USED_HW_STATS reports a type outside the requested
+mask.
+
+For non-skip_sw rules, a DELAYED-only request is also treated as required.
+When the counters run out, it triggers the CPU trap fallback in
+yt921x_acl_add().
+
+The commit message says:
+
+  "reject rules with unsatisfiable stats configuration"
+
+and the v2 changelog says "reject explicit delay request". This version
+doesn't seem to have such a check. mlxsw's spectrum_flower.c returns
+"Unsupported action HW stats type" for types that are neither immediate
+nor disabled, and mlx5/nfp use flow_action_hw_stats_check(). Would a
+similar check be needed here?
+
+[ ... ]
+
+> @@ -1467,6 +1558,42 @@ yt921x_acl_add(struct yt921x_priv *priv,
+>  		}
+>  	}
+>  
+> +	if (!ruleext->stat_applicable) {
+> +		statid = YT921X_FLOWSTAT_NUM;
+> +	} else {
+> +		statid = find_first_zero_bit(priv->flowstats_map,
+> +					     YT921X_FLOWSTAT_NUM);
+> +		if (statid < YT921X_FLOWSTAT_NUM) {
+> +			u32 zeros[2] = {};
+> +
+> +			ctrl = YT921X_FLOWSTAT_CTRL_TYPE_FLOW |
+> +			       YT921X_FLOWSTAT_CTRL_EN;
+> +			if (ruleext->r.stat_pkt_mode)
+> +				ctrl |= YT921X_FLOWSTAT_CTRL_PKT_MODE;
+> +			res = yt921x_reg_write(priv,
+> +					       YT921X_FLOWSTATn_CTRL(statid),
+> +					       ctrl);
+> +			if (res)
+> +				return res;
+
+[Severity: Low]
+
+The counter is enabled in hardware here, before several steps that can
+still fail:
+
+  - the STAT write just below
+  - kvzalloc_obj() / kvmemdup()
+  - the YT921X_ACL_PORT write
+  - yt921x_acl_commit()
+
+None of the error paths after this point write
+YT921X_FLOWSTATn_CTRL(statid) back to disabled. Is that intended?
+
+yt921x_acl_del() also only releases the ID in the software bitmap:
+
+	if (aclrule->action[0] & YT921X_ACL_ACTa_FLOWSTAT_EN)
+		__clear_bit(FIELD_GET(YT921X_ACL_ACTa_FLOWSTAT_ID_M,
+				      aclrule->action[0]),
+			    priv->flowstats_map);
+
+In the normal path, nothing references the counter after it is released,
+and reuse reprograms it.
+
+After a register I/O failure, though, a stale hardware entry can still
+reference it:
+
+  - yt921x_acl_del() continues after a failed yt921x_acl_commit() ("the
+    kernel never rolls back on failure").
+  - A partially failed commit in yt921x_acl_add() can leave an ACL action
+    with FLOWSTAT_EN | FLOWSTAT_ID(statid) in hardware.
+
+Can that stale entry keep incrementing a counter the driver has released?
+If so, the next rule given that ID would report traffic it never matched.
+
+Disabling the counter on release and on add failure would keep hardware
+in step with flowstats_map. A complete fix would also avoid releasing the
+ID while hardware may still reference it. The meter handling has the same
+lack of rollback.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130164502.1863422-1-mmyangfl%40gmail.com
