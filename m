@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155275;
-	b=09Eur07D1QdCLa7GsaIxdvGfdUDYYzI+gK44fkz4D/HJ/KRiVrOLM3zrmKgGlKH6R09B
-	 Y6z7p+wJPpMqGTdB/i9mH6GZvw+2elDTRdOLFtR0cj4iufweVxl+OWoQSCJw1/qd9Q6JS
-	 VxYQllvMfl/+WDa+nYTrXKZ6DJd5uKg+teKSoH2flS+/4I033K1eujEKpVVLBKQ40lGnt
-	 yugB8FeCtbaO4HIAuDNN3YHw8/RsdPDK1VnzNqynbqcCKz8wytPbI5oZBNGHvx4JrWq4q
-	 6/RYZXe6jOnMxlmVebKR22WKYGQXXlqi2DiBCviIesd5R9VM2iu48CyZ3F/to6neFHA==
+	t=1796155277;
+	b=G25XyZBZIvI4wkugNsOQUC+30Wcz5k4ChRuyUxC+yd3srGOZh8kqi6T1vomH3UOvwOnX
+	 u+ahmeWitQQtTT15z/7SMNcV83FIOyz9DA1VBIyjCZiAnqp01EcrGqTAzj4IgkbkfR1hG
+	 6mK823f+6w6bOJL0FUyO7iQjQE9WZtUNpaxWyz3VYokty/s4KHfyoeyBYwjLnRXws0YS3
+	 8/P0y8CGXZXA5SZ9R4LkE4pb70xXmgi18uDsfb4dyJ2uvZAiGSvdCQyC4bCkNm4zfEnjz
+	 f96qaW/lNqTfjwxCOUD2NcBk/KwsKtCAw19/RQ3l3/clJbWfoO0hkaA6RtGT9IPl+nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155277;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fcbsqC4WbGlSS9+iCMDCSLSG/cDhamcmV06we1y2fv8=;
-	b=KnsRKhXLQgqWDLyKiJ5oSGX5LtzCJS2ETXsqfGzAPLuGGdI6VWVuix9gbfKuJpf8sP/X
-	 iTewzokbzq5e4KvDqqr2UxYgGf9x76Tacy8FtW+QawzNwweA1toj/6o9WCNp+Nk+BNzbu
-	 UDXOjhxkSNnySn0dnX6ozN4V8rEq1nsVINBcKH97c0s9nHXWwtkFrzA8c1tbtDOUlTwev
-	 7trqvPWpYKz++Z/EMiIlqGQ/jRPiiWQ+HXZG6F9oDaUwkAuYScv5SSG7PftVEk0EbFmru
-	 e4kEA8cxbt00KK5kQWSQ/RGShHrQWn1xqRf+GvtygtyV95bEGxYWYUAKB/D7i/sCuRA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LCNLsOuj5h4zOEftaLdOJ1jqlpQRamqoV304DMtD/wE=;
+	b=lhorD7HfLoMNttNvJrdrIShQ1o4XU8zED0YpJILm5WbGeBIZF7fl92DMM7MOmk+fpzLg
+	 X9PE6LpFu1YF9cNMtWJ4w/EIyd5A6x9VLLnpcHl2BJ1IgLnLfXql0DRewG3vtZNP8Ln86
+	 pA2zpqIioUf4rRalESRmrbU3IqktpFbY9kR81v3FTVirrKFGH3AvWKjRlVzCVaY40EUmo
+	 qm1ktv889YcM9Mi0cgoNt/IHRI1HEYqjmknMvl17kz1CQUCa49n/rCrW6ANWs2N/Ydwt8
+	 DEWAw1nGniYj/PfSg9XpzGA2nKpmxAEJxLzV5Ms7K8UXhMmUhoGYJIalPp67nyK2t/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=YtvPjha4;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WX545tei;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475DC606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:01:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 475DC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B9C606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B9C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=YtvPjha4
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b563e32936so7805131c88.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 12:01:14 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WX545tei
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b546061d58so3627985c88.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 12:01:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796155273; x=1796760073; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fcbsqC4WbGlSS9+iCMDCSLSG/cDhamcmV06we1y2fv8=;
-        b=YtvPjha4MYiu0zCqL6XTIF7TnLqQqqjWgEXqq6L1NlIyOIxHbcNa2/fXxIBbOSJ+vo
-         eOq2QXRAfxFrAngtwjMlvy4AG+r23/I5i33GUCV41w3XmEwTbym0p3Watec+EtojxDeQ
-         iWsQCtEqY9yNxPYQ/kHXXWyO7qP7VGtGiHKvs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155273; x=1796760073;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=chromium.org; s=google; t=1796155276; x=1796760076; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fcbsqC4WbGlSS9+iCMDCSLSG/cDhamcmV06we1y2fv8=;
-        b=Jw7LMUZcLSnaeDqf1VcaSWiqrjn1EuxZrL9AQOWw5razCo0er4ufjqg1wHNF4kdMFF
-         Fnw4wtvEf+h/rv6bOJ+OL8CzA1H6jz2nqFaYVXmyW/6GWlbDYVyfIn4d4WdY2AX3OWkq
-         fdax27TOPiofD5YqUkZIl0whnQgah3oNLWYl09wSkKD4m/gsV59Jl9kxHpUA5U+24aiK
-         qzV+z4yG02jsSrX8//fywMg2KABFaHlaJhgJHZWKGQ5RfqMyYLT9k1lhQ3lRFLp5LKhK
-         5hND1JTB3bT++KXRauETfvGMxhwtiDXQUP87WWhZ2mo3B2ti9eJxXGWhAqD5PcNRWDy6
-         57Jg==
-X-Forwarded-Encrypted: i=1; AL+hErEVWKZtstp6l916gwAPypi4ryw7OkJK7a8Oh9fMr28WB8vTIb0kX+IsFCa1+HfX15CMOZaLb8I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zNcxAuBI9RlE15RqX54hRV1u7Vkzkwu3qQvlMNYirwZGK/cxa
-	ExT5X6wx6O3mJ2BhsbZ7j88+Pqa5Paz5llGR0jVqC7JfWm37Rbs07/Jsj2UegJni/g==
-X-Gm-Gg: AZFdTZdsO8XSfnqakfkXx5eY2a3SeJ9f7tClc9vZ9TP5SrS8Rqq9aNTgwbXbC6/Rx+n
-	TL1rGqqrlbJrkkKAsfpxQkWsbecTiT9K3dtRwQrRu0ljf86sEcdXUp+03gM9eQAestanmqyHBng
-	+FXCcM8wKoo2pImJZcjV7I5zmvyo3UlmZ6hBLLFy0hUUQT2A6pbxw7eF9yzhfWfoSYPE62XwmS3
-	LmxJ0xl1kcyJz6wlkXvma9dvD4HpCKaxvMhuSpq+ouf4Q3SndGnPdFbc89NFNIRafCZlwPhJGkc
-	nqrmAd5DCZ8uMAZDafLQ6hIhBw3uOdSxo+F8wxay1hyvVTj2xIYa94k9Pb4tP9lKT6IJeYAx4+F
-	L+jrnUrl92GE9ksxaUsmPezqblgYCXMTJ1mXaX+ShZapo5vbKe0v347BRgMUFJ45Go6e1w5F8ZW
-	VU5RE8Z7C5ZPvzGYpoAhcta5Cr36GY4V0ARwqnaoSD2cXS6grGALv+UT7KU6q67rXttBP72sE97
-	72YtN216hKNl8zKLteGx7ap9YJxisYqCF7HdNVDV3KTmnO8QfgVpiu9nNB+nKhZ2o8lusPN4fRW
-	el6ubZ7/2eHxnm0Hm4mzbLYLJ1IP+oqeHONHtl5ruZ1LMgv//M1YZAufU/BCgY44h20=
-X-Received: by 2002:a05:701b:4583:10b0:1b5:5915:bb34 with SMTP id a92af1059eb24-1b55915bd9amr32392534c88.4.1796155273184;
-        Tue, 01 Dec 2026 12:01:13 -0800 (PST)
+        bh=LCNLsOuj5h4zOEftaLdOJ1jqlpQRamqoV304DMtD/wE=;
+        b=WX545tei4AbAdA2NJoX6tnYZSWJw4Krs+bQjnIuc3lEQPFwbdEXqu9HoUjIHNKxoRD
+         v/EWHROmykHgKaM7v+1Y9v1xDlWuKG3AeUL22PzkJyDdugO2JKhYwaV6fEeSUmrmjqX/
+         iTR2HnkCHpHtw5v/LgCesXUK4FEDwBwYHl2ag=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796155276; x=1796760076;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LCNLsOuj5h4zOEftaLdOJ1jqlpQRamqoV304DMtD/wE=;
+        b=KLjk1ps1Ex4cW4arFYIVGq5n0Hax3lm8fjEVR+gItS8c5vhzjbGfEJz0h6RODnVxw0
+         zf7Korc0zfmX0YhXdNhsc6YHq6g827gW2Fhn3RwmjxM9dkud9cQUqU84eiocdZwL/Zj+
+         A6JhimvmxlnVnlnQjoun18AA4EF34hQKfLqyRwaOCz2pcsBLHN7mvcDYXV0yw6BuEDQ4
+         3ZFzmYCfDcqgOb6JszZW8olNhYtcsVhhjl4sosHbeT5rAN9FwbCJJxRQ29ChhICDUmog
+         rTWOn1DucypRBwbXFTeOAOcZmvTORnREM9MN5X4WblFByJtnKSKwsFuFgaQIjEDWOXBm
+         yBCg==
+X-Forwarded-Encrypted: i=1; AL+hErGoCzSTT7E3csMy22kMoKHcPjNmf8mpom+w/gukXIi4kVdD0LAkK02gY5Jpg8LojLBgIl4qwRw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+p/3rpBgcytgU5VdLoubGhoyzLurNUf0XvXCDATj/OdJvbACKD
+	rosMjrcrUjQeVLRqsSAQsYXbiMhzBBM5fjuljk7RXysmZTIqdL6re76yV6INETwSrA==
+X-Gm-Gg: AZFdTZdVqFfa6HTp9xRI1QR2zmdmuSiI3kguiVbfrWFnIbRQimSwUie/xsmeBa4jC7v
+	K393kgI0Bb6yOrjQqZEVKHaRJfSMA728+EZDj7QpLYm5Y9mhP7P0mgKGnheNxRQbJmbtmjHo+3H
+	4WsKoeXQgYFXOX1xqBdejWyYDywbTmccCAAH94GvyyYiJII9P50b/u329A4IzFVLPdd/KhE0A3E
+	rrbQd9PxNrbWF9dORdFQoE20+PI2jOYvBQWn++JAk6nkb3+b8KItXScbH4VE0204GrYEobzDfdQ
+	jrsKJvQvPS/M0JYmpnPCTbti6emaEzaiVqyd6vPp80+XpuxXKui151PC3503KkeWzLnSq3oXsDF
+	WqFKZcifgll6hYWiryjAHmEPnbJCxa1X6g2X6GWIlqEqA1k02P4WTa0q5RICbiDWEKC9B8FW3UD
+	khAoMNJ9vYf1emsaGABpK+8+UXh91Y4iTf0Z7lLt/A/UIYqx/BGf+ci1HgVP5QXKnIgg4LhORVC
+	kibkjYR2ZOZ1DOQ/L5AMl1e8pk6e8Nf1Rke7Ji2D/e1ukBtGMzZGAANHRg7hTXgyOs81/T0pk1+
+	U98UapYQfPSG2hHXrnCgxBsd3iz9dkY67PUMFqtx+kZLLpNS6SoZPwNTeGHRXoNeCXI=
+X-Received: by 2002:a05:7300:5994:b0:386:a915:8b97 with SMTP id 5a478bee46e88-386a9158dcamr36674553eec.27.1796155275826;
+        Tue, 01 Dec 2026 12:01:15 -0800 (PST)
 Received: from localhost ([2a00:79e0:2e7c:8:4a1f:3e7:2ac1:9562])
-        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b5566c3052sm86175502c88.1.2026.12.01.12.01.11
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-386ffc4ab65sm25714540eec.22.2026.12.01.12.01.14
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 12:01:12 -0800 (PST)
+        Tue, 01 Dec 2026 12:01:14 -0800 (PST)
 From: Brian Norris <briannorris@chromium.org>
 To: Heiner Kallweit <hkallweit1@gmail.com>,
 	nic_swsd@realtek.com,
@@ -88,10 +89,12 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Javen Xu <javen_xu@realsil.com.cn>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Brian Norris <briannorris@chromium.org>
-Subject: [PATCH net-next 1/2] r8169: hold runtime PM reference while link is up
-Date: Tue,  1 Dec 2026 11:59:19 -0800
-Message-ID: <20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid>
+Subject: [PATCH net-next 2/2] r8169: convert to runtime PM autosuspend and drop runtime_idle
+Date: Tue,  1 Dec 2026 11:59:20 -0800
+Message-ID: <20261201115920.net-next.2.I545ce58606cd838e64ebecc272cf6fe982729d69@changeid>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To: <20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid>
+References: <20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,79 +106,168 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 8a3c76523e44 ("r8169: add support for phylink") moved link
-handling from phylib to phylink. Unlike phylib, which calls
-netif_carrier_on() before adjust_link(), phylink_link_up() calls
-.mac_link_up() before netif_carrier_on(). This can cause problems in the
-following scenario:
+With rtl_mac_link_up() and rtl_mac_link_down() holding a runtime PM
+reference while the link is up, rtl8169_runtime_idle() no longer needs
+to inspect netif_running() or netif_carrier_ok() to decide whether to
+suspend.
 
-1) phylink_link_up() -> rtl_mac_link_up() -> pm_request_resume()
-   (no runtime PM reference held)
+The remaining job of rtl8169_runtime_idle() is to prevent runtime
+suspend when DASH is enabled (which is determined once during probe) and
+to enforce a 10-second suspend delay (i.e., reimplementing autosuspend).
 
-2) rpm_resume() may immediately queue an idle notification
+Thus, we can replace rtl8169_runtime_idle() with:
 
-3) rtl8169_runtime_idle() observes !netif_carrier_ok() and schedules a
-   suspend for 10 seconds later
+1) holding a persistent refcount for tp->dash_enabled and
 
-4) phylink_link_up() calls netif_carrier_on(), too late
-   (note: #3 and #4 race, as the rpm_idle() behavior here is async)
+2) configuring 10-second autosuspend
 
-5) step 3 + 10 seconds: rpm_suspend() -> rtl8169_runtime_suspend()
-   suspends an active link
+Note about some subtlety: pm_runtime_put_sync() appears "synchronous",
+yet in practice, rtl8169_runtime_idle() would always kick a timer
+instead of suspending immediately. This is important, because we want to
+avoid rtl8169_runtime_suspend() -> rtnl_lock() in the wrong context. So
+we avoid "sync" helpers, and use (async) pm_runtime_put_autosuspend()
+instead, in case autosuspend delay is ever configured to 0.
 
-This whole construct relies on carefully written
-.runtime_{idle,suspend}() callbacks. It's better to maintain runtime PM
-reference counts if we can manage it. Phylink guarantees balanced
-.mac_link_up()/.mac_link_down() pairing, including via phylink_stop() on
-close, so they are an appropriate place for reference counts.
+Note that after work present in the linux-pm tree ("PM: runtime: Update
+last_busy before calling rpm_suspend() in rpm_idle()" and friends),
+there is very little difference between pm_runtime_put() and
+pm_runtime_put_autosuspend() for drivers without .runtime_idle(). I
+stick with *_autosuspend() for now, as there is still more cleanup to do
+before any *_autosuspend() variants can be dropped.
 
-Use the asynchronous get/put helpers rather than the synchronous
-variants to avoid lock-ordering deadlocks with rtnl_lock() taken in
-rtl8169_runtime_suspend(). This imitates pre-commit-8a3c76523e44
-behavior, where rtl8169_runtime_suspend() was never invoked
-synchronously.
+This is a step toward removing .runtime_idle() support from the PM core,
+as discussed in a few places, including:
+https://lore.kernel.org/all/avXs826ikSctpUnA@google.com/
 
-This issue was noticed by inspection [1], in part because I'm looking at
-removing all .runtime_idle() support, as they tend to do one or more of:
+This conversion was only compile-tested and not tested on hardware.
 
-1) duplicate core runtime PM features (such as autosuspend)
-2) support strange, buggy, or fragile patterns
-
-I have only compile-tested.
-
-Fixes: 8a3c76523e44 ("r8169: add support for phylink")
-Link: https://lore.kernel.org/all/aw4WwwCvh_cbkKpu@google.com/ [1]
 Signed-off-by: Brian Norris <briannorris@chromium.org>
 ---
 Patch 1 is a 'net' candidate (the regression is in v7.4-rc). Patch 2 may
 not be, but it is highly related. I'm not sure how that should be
 handled, so I've kept the whole thing as 'net-next'.
 
- drivers/net/ethernet/realtek/r8169_main.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/realtek/r8169_main.c | 41 +++++++++--------------
+ 1 file changed, 16 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-index f151ab681393..79da7b72dfd2 100644
+index 79da7b72dfd2..cacb24bd743c 100644
 --- a/drivers/net/ethernet/realtek/r8169_main.c
 +++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -6411,7 +6411,7 @@ static void rtl_mac_link_down(struct phylink_config *config, unsigned int mode,
+@@ -1075,7 +1075,7 @@ int rtl8168_led_mod_ctrl(struct rtl8169_private *tp, u16 mask, u16 val)
+ 	RTL_W16(tp, LED_CTRL, (RTL_R16(tp, LED_CTRL) & ~mask) | val);
+ 	mutex_unlock(&tp->led_lock);
+ 
+-	pm_runtime_put_sync(dev);
++	pm_runtime_put_autosuspend(dev);
+ 
+ 	return 0;
+ }
+@@ -1091,7 +1091,7 @@ int rtl8168_get_led_mode(struct rtl8169_private *tp)
+ 
+ 	ret = RTL_R16(tp, LED_CTRL);
+ 
+-	pm_runtime_put_sync(dev);
++	pm_runtime_put_autosuspend(dev);
+ 
+ 	return ret;
+ }
+@@ -1119,7 +1119,7 @@ int rtl8125_set_led_mode(struct rtl8169_private *tp, int index, u16 mode)
+ 	RTL_W16(tp, reg, val | mode);
+ 	mutex_unlock(&tp->led_lock);
+ 
+-	pm_runtime_put_sync(dev);
++	pm_runtime_put_autosuspend(dev);
+ 
+ 	return 0;
+ }
+@@ -1136,7 +1136,7 @@ int rtl8125_get_led_mode(struct rtl8169_private *tp, int index)
+ 
+ 	ret = RTL_R16(tp, reg);
+ 
+-	pm_runtime_put_sync(dev);
++	pm_runtime_put_autosuspend(dev);
+ 
+ 	return ret;
+ }
+@@ -5780,7 +5780,7 @@ static int rtl8169_close(struct net_device *dev)
+ 	tp->TxDescArray = NULL;
+ 	rtl8169_free_rx_desc(tp);
+ 
+-	pm_runtime_put_sync(&pdev->dev);
++	pm_runtime_put_autosuspend(&pdev->dev);
+ 
+ 	return 0;
+ }
+@@ -5840,7 +5840,7 @@ static int rtl_open(struct net_device *dev)
+ 	rtl8169_init_counter_offsets(tp);
+ 	netif_start_queue(dev);
+ out:
+-	pm_runtime_put_sync(&pdev->dev);
++	pm_runtime_put_autosuspend(&pdev->dev);
+ 
+ 	return retval;
+ 
+@@ -5983,23 +5983,9 @@ static int rtl8169_runtime_suspend(struct device *device)
+ 	return 0;
+ }
+ 
+-static int rtl8169_runtime_idle(struct device *device)
+-{
+-	struct rtl8169_private *tp = dev_get_drvdata(device);
+-
+-	if (tp->dash_enabled)
+-		return -EBUSY;
+-
+-	if (!netif_running(tp->dev) || !netif_carrier_ok(tp->dev))
+-		pm_schedule_suspend(device, 10000);
+-
+-	return -EBUSY;
+-}
+-
+ static const struct dev_pm_ops rtl8169_pm_ops = {
+ 	SYSTEM_SLEEP_PM_OPS(rtl8169_suspend, rtl8169_resume)
+-	RUNTIME_PM_OPS(rtl8169_runtime_suspend, rtl8169_runtime_resume,
+-		       rtl8169_runtime_idle)
++	RUNTIME_PM_OPS(rtl8169_runtime_suspend, rtl8169_runtime_resume, NULL)
+ };
+ 
+ static void rtl_shutdown(struct pci_dev *pdev)
+@@ -6034,8 +6020,10 @@ static void rtl_remove_one(struct pci_dev *pdev)
+ {
+ 	struct rtl8169_private *tp = pci_get_drvdata(pdev);
+ 
+-	if (pci_dev_run_wake(pdev))
++	if (pci_dev_run_wake(pdev) && !tp->dash_enabled) {
+ 		pm_runtime_get_noresume(&pdev->dev);
++		pm_runtime_dont_use_autosuspend(&pdev->dev);
++	}
+ 
+ 	disable_work_sync(&tp->wk.work);
+ 
+@@ -6411,7 +6399,7 @@ static void rtl_mac_link_down(struct phylink_config *config, unsigned int mode,
  						  phylink_config);
  
  	tp->speed = SPEED_UNKNOWN;
--	pm_runtime_idle(tp_to_dev(tp));
-+	pm_runtime_put(tp_to_dev(tp));
+-	pm_runtime_put(tp_to_dev(tp));
++	pm_runtime_put_autosuspend(tp_to_dev(tp));
  }
  
  static void rtl_mac_link_up(struct phylink_config *config,
-@@ -6437,7 +6437,7 @@ static void rtl_mac_link_up(struct phylink_config *config,
- 	 * handles it automatically based on PHY result; if autoneg is OFF,
- 	 * hardware forces pause to be disabled. No software override exists.
- 	 */
--	pm_request_resume(d);
-+	pm_runtime_get(d);
- }
+@@ -7054,8 +7042,11 @@ static int rtl_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (rtl_is_8116af(tp))
+ 		rtl_lowpower_hidden_functions(tp->pci_dev);
  
- static struct phylink_pcs *rtl_mac_select_pcs(struct phylink_config *config,
+-	if (pci_dev_run_wake(pdev))
+-		pm_runtime_put_sync(&pdev->dev);
++	if (pci_dev_run_wake(pdev) && !tp->dash_enabled) {
++		pm_runtime_set_autosuspend_delay(&pdev->dev, 10000);
++		pm_runtime_use_autosuspend(&pdev->dev);
++		pm_runtime_put_autosuspend(&pdev->dev);
++	}
+ 
+ 	return 0;
+ 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
