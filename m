@@ -1,88 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796086390;
-	b=TXhdmm57oxWpKc/gHk+dErTyHXv0iM9CJXCZvpQHvKGS68o4+dpckokTITuwd6eh5FdJ
-	 OcjXpebwyzusf+YzlGQYzdkK8s9UD5ZVF1gkeeDTBK4/afzgfxNJCTQOlRP3N8IQuVOgA
-	 Te5VnIUy4T6o24gwzt2kzCW7LVIKZz04dKm8styjA8oC8jK6/4kdD/wI7L8ey5+ZtXG/b
-	 02wxH5jJaTLLoI6WszN99KmWRc3ODuJhZN9lHwqUEYJ+T6BbyWa1JpBv0EoSjnclAEncW
-	 ygLABSFhGGo54O9whAFW6BjlozpdE73PeA1kCmYZGFoFLMMH6jGgU1qy14fmpdTx7OQ==
+	t=1796086440;
+	b=JeyRLg0WDSp1DjRRRDE9AfHOnY6Ct7en91vYemMblaUUUKirn1+64rpsmnvvI86HfaZC
+	 DcrtUfi0ILDGQAY+PjGCwt2psT43+Rc+nfq2jt/QCUpzsEYjX1/Q1MPdUS8uORWr+Ap+1
+	 qmDy9NjRivMEyVUyj/1aFauKKHLtbkqNuaCyR33RkWS3Xcbz90a1GTv70vdISv71Gh2ZD
+	 aaF5ZuLf8LgtyE3FYQ31h8Z6ZiRirU7sXfi1NdUotsKMIlkUTebu5faI/kBq8CG7ky/In
+	 d+MuEVftTNH0DZDdshzRxutHVm/wV9KOf4aVZp6csjAVhr2nHVtmMXJxpUE4nIrRZRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086390;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oJrJyMNmrKL/ZQxW1vxX+5H2Q2kLOwqPRFLeu5FlTjE=;
-	b=Kd1MU8P1JyYvZO1mkEpYolYotMLIAyzB13dTcyauDJdYVzuMOsFb1uRiwvAcBXgYoE+u
-	 frsBOPJ8Grp8aONBQqNnFTLX6jDUB6yXlflZlP1U/DyptZkylT0HIX58fTkW/DMpDxmsC
-	 c/asUz+wEUcCcDDYk1DRKSKHuToRc/ngeLsVS82OgHdoFpUVLcTj3KiYi9pxfgJYeGPlQ
-	 BCrPQAHgcLLiOmjjL6BWk0PKnmg5bbwq0pK5gOG7twKjfojAUbzb69MQgLtnw0gsMO0BN
-	 qMzUeqrlLSH+Bid5IQ4f5l1jWrWzoy9CFBdzM3ZUbWOdd8C7gJMZt9lSh0HKLG55dyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796086440;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=AbwfQLsZqNjkki2jlUN1e2Oi1OCjFMB3qHzxGgfQ6Tw=;
+	b=tsW4K9DdmN/6LvlNU7DwcuW/ZS8Zw19eoqrbxgQuJ85ZKl/uXUELOEmFHwIp/hO1nJ1T
+	 69RTtw93liqFcpxdRhnEO6DWO3VT7OKTgU7cjYeIiMFNBf+9tSQev5yw6B9nignBMa+MG
+	 cHD07T8ztVA/MemgxApb7FI+EjRpTr9Z3f1CBj3i0mI6YKHK472V8GXwQ157Pe3m6mpWv
+	 r6sP1TrAGxBo2gflPahlrcDEjwtJLckzoKvaQ3DD7XCI2vaWYM1UgOZ9n4kFuGCCzRFg6
+	 XXwIQM0oRm+3WoiUz4qrwvZBEq97AJhI6FTiP407GzYtDZqybdKaK7wSrD4j9GKR9xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hvt5YEQu;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="A/nQuZnU";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31201606A32D
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 00:53:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31201606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A1D606A31A;
+	Tue,  1 Dec 2026 00:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3A1D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hvt5YEQu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796086390; x=1827622390;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=oJrJyMNmrKL/ZQxW1vxX+5H2Q2kLOwqPRFLeu5FlTjE=;
-  b=hvt5YEQucHAwc1UgZac/G+QNm+T8lvwupjmbZECwyqVYyXMO+fJHQI62
-   ty3wb54VYn1fB0uAAJpU1fByRLbXSS9nFNRKm4ZefWw0psTa5afZjw8oU
-   Y1cx5e3II1+o/Tj4sDZQ/MC8J5AlcY2lmQUYKCad6cgKH6Ajwed1TScaO
-   v+IgG1W2YJw3Sn40DGftaJxQdk2I5UfZi+sSpTKs2YrjNx5TDmHDXg/yN
-   bzB2Gx4LyrjO4zUFpUDjngjFt6Jh+pWE0s9OQnMm36DsUuDgzPv72mXo1
-   I99cx5sYCRrmxvxPgMupH3iFfWEBLlrvSXdORiooUEqw7DUAiNPgqk9sO
-   A==;
-X-CSE-ConnectionGUID: LEJr+n41ToetS2A6h6v9uA==
-X-CSE-MsgGUID: 33cBX6j/Qsq+NEdBx3EP1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4941452"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4941452"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 16:53:10 -0800
-X-CSE-ConnectionGUID: qkrliHIxSuigWii5WYp4tw==
-X-CSE-MsgGUID: WcINi/pZR7WNpf4qMVjX8g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="14837750"
-Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
-  by fmviesa011.fm.intel.com with ESMTP; 30 Nov 2026 16:53:09 -0800
-From: Tony Nguyen <anthony.l.nguyen@intel.com>
-To: davem@davemloft.net,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	andrew+netdev@lunn.ch,
-	netdev@vger.kernel.org
-Cc: Jacob Keller <jacob.e.keller@intel.com>,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	maciej.machnikowski@intel.com,
-	grzegorz.nitka@intel.com,
-	paul.greenwalt@intel.com,
-	maciej.fijalkowski@intel.com,
-	richardcochran@gmail.com,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH net v2 3/3] ice: fix computation of ETF timestamps for E830
-Date: Mon, 30 Nov 2026 16:52:56 -0800
-Message-ID: <20261201005258.1323948-4-anthony.l.nguyen@intel.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261201005258.1323948-1-anthony.l.nguyen@intel.com>
-References: <20261201005258.1323948-1-anthony.l.nguyen@intel.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=A/nQuZnU
+Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKVSPV1362034;
+	Mon, 30 Nov 2026 16:53:46 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=AbwfQLsZq
+	Njkki2jlUN1e2Oi1OCjFMB3qHzxGgfQ6Tw=; b=A/nQuZnUIMyeM88jztWSU0g+J
+	N+Fk4EGbwL/nYvr1HraQCzR5HPRR2QRej/IiMQD9YAZEhvTkji7DNVjQGRiYsgVK
+	q8QUIC0a/rFikNehSfmIPaBzfNQV8ZVzmGldv+niQQdxWkrMV+5t3RHxWpfa7Ruc
+	tvlvFmIkM9k3NbJDsidwZZ0XBEqi4HrQl4z/UvRQbm8hW4TtZscd4P7bsrjdHxNS
+	indI77WOUNyqFDgmgbgo2L/X7BrxNzxdofTa0mBr/L30uFoSO/blCSoYLZfHleGR
+	OvdSLFY5CFMzTb2IR45v9FpS1FBgFkT45nBokP7VFOkI0K42VNGYxcDCtD9Cw==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j7wnbpfmx-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 30 Nov 2026 16:53:45 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
+ 2026 00:53:29 +0000
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+Date: Mon, 30 Nov 2026 16:52:53 -0800
+Subject: [PATCH net v3] vsock: only undo SS_CONNECTING when connect() fails
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,106 +68,151 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com>
+X-B4-Tracking: v=1; b=H4sIAGQaDmsC/33NQQ6CMBBA0as0s2YM0wpFVt7DuKDtII3aGkoaD
+ eHuJl2xMK5/8v4KiWfPCXqxwszZJx8D9EJVAuw0hBujd9ALkLVsiajFnKK9o40hsF3QPmJiJMN
+ GW9MQ6wEqAa+ZR/8u6gUCL3CtBEw+LXH+lFOmkv6imZDwqEZDsjlp5dz5yctwsPFZuCz3hP5NS
+ CR0plFdp6TSut4R27Z9Ab0wG+D9AAAA
+X-Change-ID: 20261116-vsock-connect-close-1beb7cb51e7a
+To: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>,
+        George Zhang <georgezhang@vmware.com>, Andy King
+	<acking@vmware.com>,
+        Dmitry Torokhov <dtor@vmware.com>,
+        Willem de Bruijn
+	<willemb@google.com>
+CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, Kyle Zeng <kylebot@openai.com>,
+        Michal Luczaj
+	<mhal@rbox.co>, Bobby Eshleman <bobbyeshleman@meta.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-GUID: 3tuFMPovA0wfYtEi89CJ4u2BL_-DxXUv
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwMyBTYWx0ZWRfX4VOMW3OvNLs2
+ bys2g7hyTiUxREUUgEhlhU4hCJmLy9L6Oy1YokHViX25We4gAHDwkG0exGR2zIhlsubg4EjGhcX
+ 4/aE0oGw6/2X5+Y1DRKCq0OJUa1+yFhI+Em+bfuzZYYSr9bwG50nF2mcSXSsXFxvWQQePItYnTv
+ aMO9OPYkX84FQeEGYqF+84Y/oIxRK6DnK/sA/SBvFlwgovXBvLi3mCsFdLZstHRcrZvWkC69/GA
+ 5NGeOROHTUtr6uUFxQuuzUCK4muVtwwDy5X8ikCD4rdNC+B8SsN3uQ3LabkRIAEskyHWbTHyNlz
+ VtXDTxDeO6oRRz7DktTETmPLwoC7y42FgwCgacNfTsLrtlUzFvgOZri90t/BvKhDZkIMKI3IMjs
+ pCS48uEvrn0Jauz8kdeUdHHxGbyQy5lqk+wkpsyVwDsRregcvGF/hAFcfAmD50EA6NA1XHwzZbs
+ DI5sWZbYwRmTFUfu18Q==
+X-Proofpoint-ORIG-GUID: 3tuFMPovA0wfYtEi89CJ4u2BL_-DxXUv
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwMyBTYWx0ZWRfX5K310qp9d5bB
+ V5jciJFaFS2k6iMZhcrBwvTM/H2lOka1TAvI2XdxWwsG2hqt6JUN31Bd1WQiDGs9ihb0EB6BdoC
+ ZTXDIlm4IdeOlbeP/maOXGV91Y/DRNM=
+X-Authority-Analysis: v=2.4 cv=ct0OAF4i c=1 sm=1 tr=0 ts=6b0e1a99 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=LG5T7v2SAAAA:8 a=dWtmrrPeSTUMx1N8XlQA:9 a=QEXdDO2ut3YA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 
-From: Jacob Keller <jacob.e.keller@intel.com>
+vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
+can complete the handshake, setting sock->state to SS_CONNECTED, and then
+reset the connection, e.g. in vhost_vsock_reset_orphans(),
+virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
+connect() gets the lock back, it finds sk_err set and moves the socket
+back to SS_UNCONNECTED. Userspace can then connect() the socket again,
+and a connect() to a CID on another transport makes
+vsock_assign_transport() release the transport the socket was connected
+on.
 
-When Earliest TxTime First offload is enabled, the ice_tx_map() function
-computes the appropriate timestamps for the timestamp ring used to set the
-transmit times for each packet.
+Only move the socket back to SS_UNCONNECTED if it is still
+SS_CONNECTING. A socket that got connected stays SS_CONNECTED, and
+another connect() fails with -EISCONN.
 
-It computes this by converting the skb->tstamp into a timespec and then
-taking the sub-second portion from tv_nsec and dividing it by the timestamp
-resolution. This value is then inserted into the timestamp descriptor using
-ice_build_tstamp_desc().
+Likewise, only move sk_state to TCP_CLOSE if it is still TCP_SYN_SENT.
+Otherwise a second thread blocked in connect() on the same socket can
+time out after the first one failed and called listen(), and overwrite
+TCP_LISTEN.
 
-At first glance this may seem reasonable. After all, the Tx timestamp
-descriptor field has a mask defined by ICE_TXTIME_STAMP_M which is
-GENMASK(31,13). This is a 19-bit wide field. With a unit size of 128
-nanoseconds, the maximum representable time is only ~67 milliseconds, far
-below the size of the tv_nsec field (just shy of one second).
-
-The E830 device time is represented as a single 64-bit nanosecond value as
-seen by ice_ptp_read_src_clk_reg() using a simple rd64 on the GLTSYN_TIME_L
-register.
-
-According to the data sheet, the hardware uses the following flow to
-determine when to transmit the next packet in the paced queue:
-
-  half_window = window_size / 2
-  if (ts <= timer) {
-    if (timer - ts < half_window) {
-      // timestamp expired
-      pass
-    } else {
-      // wait before sending
-      stall
-    }
-  } else {
-    // Handle possible rollover case
-    if (ts - timer < half_window) {
-      // wait before sending
-      stall
-    } else {
-      // timestamp expired
-      pass
-    }
-  }
-
-Here, window_size is the maximum value that fix in the 19 bit sized
-timestamp field, ts is the next packet timestamp waiting in the queue, and
-timer is the 19 bits of the GLTSYN_TIME MAC timer. The configured timestamp
-"resolution" determines at which bit position to capture from the
-GLTSYN_TIME registers. This logic does not perform any computation to
-divide out seconds or to handle anything like a timespec. The timestamp and
-timer values are compared directly with logic to account for handling
-rollover.
-
-Because of the faulty logic, all of the timestamps computed and placed in
-the ring will result in the transmit time not matching the desired time per
-the skb. Consider a timestamp exactly on a second boundary. The computed
-timestamp will be 0, while the actual value should be (1,000,000,000 / 128)
-mod 2^19 or 472,468 (0x73594).
-
-Fix this by directly converting the ktime to nanoseconds rather than
-converting to a timespec64.
-
-Fixes: ccde82e90946 ("ice: add E830 Earliest TxTime First Offload support")
-Signed-off-by: Jacob Keller <jacob.e.keller@intel.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Fixes: d021c344051a ("VSOCK: Introduce VM Sockets")
+Reported-by: Kyle Zeng <kylebot@openai.com>
+Link: https://lore.kernel.org/netdev/20260909-vsock-connect-reset-closing-v1-1-50298b9ccfbf@rbox.co/
+Suggested-by: Michal Luczaj <mhal@rbox.co>
+Reviewed-by: Michal Luczaj <mhal@rbox.co>
+Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 ---
- drivers/net/ethernet/intel/ice/ice_txrx.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Changes in v3:
+- Explain why vsock_connect_close() undoes only the state that connect()
+  set (Stefano)
+- Pick up Michal's RoB
+- Link to v2: https://lore.kernel.org/r/20261117-vsock-connect-close-v2-1-db5388323770@meta.com
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.c b/drivers/net/ethernet/intel/ice/ice_txrx.c
-index 35a480a1e172..ca98394caa04 100644
---- a/drivers/net/ethernet/intel/ice/ice_txrx.c
-+++ b/drivers/net/ethernet/intel/ice/ice_txrx.c
-@@ -1522,10 +1522,9 @@ ice_tx_map(struct ice_tx_ring *tx_ring, struct ice_tx_buf *first,
+Changes in v2:
+- Only reset sk_state if it is still TCP_SYN_SENT, so a concurrent
+  connect() caller that times out late doesn't overwrite TCP_LISTEN
+  (Sashiko).
+- Drop Michal's Reviewed-by since the code changed.
+- Link to v1: https://lore.kernel.org/r/20261116-vsock-connect-close-v1-1-43fb125973dd@meta.com
+---
+ net/vmw_vsock/af_vsock.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 1d7d53542724..782bcb2eb956 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -1704,6 +1704,21 @@ static void vsock_connect_timeout(struct work_struct *work)
+ 	sock_put(sk);
+ }
  
- 	if (ice_is_txtime_cfg(tx_ring)) {
- 		struct ice_tstamp_ring *tstamp_ring;
--		u32 tstamp_count, j;
- 		struct ice_ts_desc *ts_desc;
--		struct timespec64 ts;
--		u32 tstamp;
-+		u32 tstamp_count, j;
-+		u64 tstamp;
++/* Undo only the state this connect() attempt set. While we slept, the
++ * transport may have connected and then reset the socket (it is still in
++ * vsock_connected_table, so it must not go back to SS_UNCONNECTED), or
++ * another thread may have turned it into a listener.
++ */
++static void vsock_connect_close(struct socket *sock)
++{
++	struct sock *sk = sock->sk;
++
++	if (sk->sk_state == TCP_SYN_SENT)
++		sk->sk_state = TCP_CLOSE;
++	if (sock->state == SS_CONNECTING)
++		sock->state = SS_UNCONNECTED;
++}
++
+ static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+ 			 int addr_len, int flags)
+ {
+@@ -1862,8 +1877,7 @@ static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+ 			 * sk_state == TCP_SYN_SENT, which hereby we break.
+ 			 * In such case VIRTIO_VSOCK_OP_RST will follow.
+ 			 */
+-			sk->sk_state = TCP_CLOSE;
+-			sock->state = SS_UNCONNECTED;
++			vsock_connect_close(sock);
  
- 		smp_rmb();	/* order flag read before pointer read */
- 		tstamp_ring = READ_ONCE(tx_ring->tstamp_ring);
-@@ -1535,8 +1534,8 @@ ice_tx_map(struct ice_tx_ring *tx_ring, struct ice_tx_buf *first,
- 		tstamp_count = tstamp_ring->count;
- 		j = tstamp_ring->next_to_use;
+ 			/* Try to cancel VIRTIO_VSOCK_OP_REQUEST skb sent out by
+ 			 * transport->connect().
+@@ -1877,10 +1891,8 @@ static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+ 	}
  
--		ts = ktime_to_timespec64(first->skb->tstamp);
--		tstamp = ts.tv_nsec >> ICE_TXTIME_CTX_RESOLUTION_128NS;
-+		tstamp = ktime_to_ns(first->skb->tstamp);
-+		tstamp >>= ICE_TXTIME_CTX_RESOLUTION_128NS;
+ 	err = sock_error(sk);
+-	if (err) {
+-		sk->sk_state = TCP_CLOSE;
+-		sock->state = SS_UNCONNECTED;
+-	}
++	if (err)
++		vsock_connect_close(sock);
  
- 		ts_desc = ICE_TS_DESC(tstamp_ring, j);
- 		ts_desc->tx_desc_idx_tstamp = ice_build_tstamp_desc(i, tstamp);
+ out_wait:
+ 	finish_wait(sk_sleep(sk), &wait);
+
+---
+base-commit: 76fca30e8d34eb151fcf4f363b51c21b7e8c4709
+change-id: 20261116-vsock-connect-close-1beb7cb51e7a
+
+Best regards,
 -- 
-2.47.1
+Bobby Eshleman <bobbyeshleman@meta.com>
 
