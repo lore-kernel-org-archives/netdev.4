@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134805;
-	b=3mrbn7YVWIYCL+XWyS3yc6k9qVAym2ysRGD0b57YkYRr3PTdPg/AYzFJ79LSq/f1Rycu
-	 g4iqqYFK+C6NyEVI2AZk81u25aGd09/XOeM70rkXQM0DbZvdo8YD/W4kxR8XGWnUwe3Fi
-	 288ic+9HuIjbtbGQUz07LjYSVR2X2GtcCYNOIo23lwhr3u/c87rdxidivNUiliN9Glmat
-	 VrRem/7Vy5N5z9vHSR7tXl4ry7sv7/gFZhp2xM3Wf6Zy2ca1+y1IeNzkO8GOoKAXnlamz
-	 dy2CNt49LARw0RPPZRRUCJt/XLvGh1cZa3p4243zB/vJdCsnvcYxNWavWakU9nTUsRg==
+	t=1796134874;
+	b=DZjdigpb+AcEwzQLmDD/KJL286T3IqGCwcxzwA7+CrB/RBjOgRucqoxvK5eoR1N0v3eP
+	 ZjReMnk5gXF0bBZoYAlb4rdq0Km8LwrhI2Z8M8hN6gSbf0T7BvL0smMS8ma9OnYMseuiY
+	 F5TEV66bbTclLsDCacacYiVuJAnv66yF14nL77PTqXDO2qptiyYi6rC0/NWeP1kE2Wwrx
+	 cPP1C+SHy1/oACTiN7/XoBRVafOkKXtjHHDhgEcjuoUrpIW1RJN0k9TMD5NQlLb8z76UM
+	 a/fiW+y88Y2ipfVNDkDCJAsuqUCSclV4Yeyz5ogyskH4BVS5bavWF2gZ/xbnaTQSLxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134805;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=ni3YIU3xd9eAwssLtDzNa9dOhgrQwYI/OsgUdmiTzrg=;
-	b=kFyglZx96YRBAWHKP6F99uQP9EgriadRuCv17R12vbfMvupn5Yw0w0IS17xxEwMijLQA
-	 iIr6h05zAdvMJBp5/XZIqWnP9YgCDjHnQNtI1SA1ucB/r6mskjObg7fumqLE7JB9QY0CS
-	 dHFU2LoTEkIBL84ojePPs8Zf40XqT67Ee/lasUoXNEzckw+s8zhR0JQPR3X7YfOL7WKff
-	 SiI/PyrYTINtTzGT1v/WAnOUpOz7whk5ScxF77q78Ts4Kh4U4tyBecSZoe9es07X1vcrl
-	 ElEsFhvVh1iranvVcmiAJ8KOw6a0d5Xg0U9wT/XUCeuar9ZRRXMRkUL+n7NJgalEpHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134874;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=U3AiJ1cwQ1jHpBhpYVqf0PW2RMIgMqXZszzweMb1g3c=;
+	b=OT1O26BHvuP2r6o8J9mXHBCl+ThR7V/EJ1ypVuGaU3rWOeL2zX0rp2BF8dCz7n5/0wUB
+	 va8d5F0jpf1wdDQT8ChNAnpPdI8C+CkttqMbZi6tPp1VYvP8BglsLDX7rm+RXW+xPF9eY
+	 HZ7a2cx6TBbMBO0vwsfMkEmnZO3+fzFgnmLTYlaqEQwknxpIjgyoiUAsLktq2y783XKx9
+	 2Ze4VFV/NKT68RO866/BcfwSEgAnXEpSmoPtyv6K4/T1nuLbRuzEzAjRkePMNnDy045gJ
+	 jvdTw8TFvHUhbXL1/NDk9khR5tKDTNlYFY/FlJOGVqE/0rsn1c3A3o5tGWuPxYOpy7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cT+6auEz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FV9TOFUn;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5CD606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A8B606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09A8B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cT+6auEz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F1B01F00925;
-	Tue,  1 Dec 2026 14:20:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134805;
-	bh=ni3YIU3xd9eAwssLtDzNa9dOhgrQwYI/OsgUdmiTzrg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=cT+6auEzJTt7udSmnrLmNpivJAjU8diWqQgouWiud+GuPB/KPX9l/EpHfOfUm00n2
-	 GFnKPNbbCMjPQ56hTjjarp3svZ2Z2WvGQgcd6kh28XgRyyc03nhhmbBbDJxw9TACum
-	 eYP6NmeUqq5gnVMjyAmJDja7WO/nVTp0Bo/eM6l/CfOaGdwe5eUtujqyAy6GOIzAJf
-	 LqlxkRGgTDZVzkrlrMwtVMSMknDerNexU979mQuVIJqtEThxu+M1uGpJRwd2ibHnMS
-	 Q0pRVnhZLnipe8k1Yi56gkTBhTMdhdgc9FIlA9A/QnH/lHXNZQaC1VCSrOPqjdGKCl
-	 fSFqBxLm3SLNA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346C6380821E;
-	Tue,  1 Dec 2026 14:20:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FV9TOFUn
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 251951A18AA;
+	Tue,  1 Dec 2026 14:21:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EB08A603CB;
+	Tue,  1 Dec 2026 14:21:11 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 68D5411EA25CE;
+	Tue, 01 Dec 2026 15:21:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796134871; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=U3AiJ1cwQ1jHpBhpYVqf0PW2RMIgMqXZszzweMb1g3c=;
+	b=FV9TOFUnP2pkvLdLiK7PpTJ6bFg21esVEEiXgkBrwvp91uz04I2RTeLb+cFJEi1te/qGYl
+	Cx62vHBZboA6QjIpH75csvFjBOo+6yY0wfKOmL1vXsaZsWIAICBZisoy8hzpDTzY8cT8hX
+	x0Jju1hNgrYIjDRHdKlYI/lWBhY0YYvN7jfu5rwtOInrEDU0QYOvstuU+3zNwuMO2lNMCv
+	DBRyuVRe7k9fohvHzqpFgnIRCg42uwyEE7ZeosPVsiD2hiC/z2Ec+lY7CgUhcBDOMTBDhD
+	KlQcIV+Mi33k55gfHg4w7WL6IlwAJu6GKHAnbYiVg9NuHeaVc3tWwC/oFIlZHQ==
+Message-ID: <d64b1e0e-84a2-4022-8beb-4c288d091402@bootlin.com>
+Date: Tue, 1 Dec 2026 15:21:02 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,46 +62,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2 0/2] net: hinic: Don't fail probe when firmware
- lacks
- rx-vlan-filter
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179613480400.306881.3496318216814937084.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 14:20:04 +0000
-References: <20261124030946.1229396-1-ruanjinjie@huawei.com>
-In-Reply-To: <20261124030946.1229396-1-ruanjinjie@huawei.com>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: cai.huoqing@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net: phy: dp83822: add EDPD support for DP83826
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Jie Gu <jie.gu@leica-geosystems.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ Jie Gu <jie.gu@leica-geosystems.com.cn>
+References: <20261201064909.2698827-1-jie.gu@leica-geosystems.com>
+ <96d79cf6-6451-4c36-942b-f1c424724fa2@bootlin.com>
+ <36f6f4aa-dc85-46f5-aa2a-6f0251b737db@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <36f6f4aa-dc85-46f5-aa2a-6f0251b737db@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello:
+Hi,
 
-This series was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Tue, 24 Nov 2026 11:09:44 +0800 you wrote:
-> Fix two hinic bugs, don't fail probe when firmware lacks rx-vlan-filter,
-> and zero-initialise the VLAN filter request.
+On 12/1/26 14:47, Andrew Lunn wrote:
+> On Tue, Dec 01, 2026 at 09:24:12AM +0100, Maxime Chevallier wrote:
+>> Hi,
+>>
+>> On 12/1/26 07:49, Jie Gu wrote:
+>>> From: Jie Gu <jie.gu@leica-geosystems.com.cn>
+>>>
+>>
+>> I have a few questions about the technology itself, to see if this is
+>> the right API for that.
+>>
+>>> The DP83826 supports Active Sleep, a link-down power-saving mode that
+>>> periodically transmits normal link pulses to detect a link partner.
+>>> Expose this mode through the ethtool energy-detect power-down tunable.
+>>
+>> Is this something standard that other PHYs could potentially implement
+>> too ?
 > 
-> Changes in v2:
-> - Zero-initialise the VLAN filter request.
-> - Fix sashiko issues.
-> - v1: https://lore.kernel.org/all/20261116021858.273519-1-ruanjinjie@huawei.com/
+> adin.c:			*tx_interval = ETHTOOL_PHY_EDPD_DFLT_TX_MSECS;
+> adin.c:			*tx_interval = ETHTOOL_PHY_EDPD_NO_TX;
+> adin.c:		*tx_interval = ETHTOOL_PHY_EDPD_DISABLE;
+> adin.c:	if (tx_interval == ETHTOOL_PHY_EDPD_DISABLE)
+> adin.c:	case ETHTOOL_PHY_EDPD_DFLT_TX_MSECS:
+> adin.c:	case ETHTOOL_PHY_EDPD_NO_TX:
+> adin.c:	case ETHTOOL_PHY_EDPD:
+> adin.c:	case ETHTOOL_PHY_EDPD:
+> adin.c:	rc = adin_set_edpd(phydev, ETHTOOL_PHY_EDPD_DFLT_TX_MSECS);
+> bcm54140.c:		*tx_interval = ETHTOOL_PHY_EDPD_DISABLE;
+> bcm54140.c:	if (tx_interval == ETHTOOL_PHY_EDPD_DISABLE)
+> bcm54140.c:	case ETHTOOL_PHY_EDPD_DFLT_TX_MSECS:
+> bcm54140.c:	case ETHTOOL_PHY_EDPD_DISABLE:
+> bcm54140.c:	case ETHTOOL_PHY_EDPD:
+> bcm54140.c:	case ETHTOOL_PHY_EDPD:
+> marvell10g.c:		*edpd = ETHTOOL_PHY_EDPD_NO_TX;
+> marvell10g.c:		*edpd = ETHTOOL_PHY_EDPD_DISABLE;
+> marvell10g.c:	case ETHTOOL_PHY_EDPD_DFLT_TX_MSECS:
+> marvell10g.c:	case ETHTOOL_PHY_EDPD_NO_TX:
+> marvell10g.c:	case ETHTOOL_PHY_EDPD_DISABLE:
+> marvell10g.c:	err = mv3310_set_edpd(phydev, ETHTOOL_PHY_EDPD_DFLT_TX_MSECS);
+> marvell10g.c:	case ETHTOOL_PHY_EDPD:
+> marvell10g.c:	case ETHTOOL_PHY_EDPD:
+> smsc.c:		*edpd = ETHTOOL_PHY_EDPD_DISABLE;
+> smsc.c:		*edpd = ETHTOOL_PHY_EDPD_NO_TX;
+> smsc.c:	case ETHTOOL_PHY_EDPD_DISABLE:
+> smsc.c:	case ETHTOOL_PHY_EDPD_NO_TX:
+> smsc.c:	case ETHTOOL_PHY_EDPD_DFLT_TX_MSECS:
+> smsc.c:	case ETHTOOL_PHY_EDPD:
+> smsc.c:	case ETHTOOL_PHY_EDPD:
+
+Ha. I'm too busy complaining that people don't read the code anymore that I
+forgot to grep myself... That'll teach me.
+
 > 
-> [...]
+> This patch is just wiring up an existing API for this device.
+> 
+> I'm not sure it is part of 802.3, but vendors implement it about the
+> same, because there is not much you can do differently and have it
+> still work.
 
-Here is the summary with links:
-  - [net,v2,1/2] net: hinic: Don't fail probe when firmware lacks rx-vlan-filter
-    https://git.kernel.org/netdev/net/c/c712df600d05
-  - [net,v2,2/2] net: hinic: Zero-initialise the VLAN filter request
-    (no matching commit)
+Ok so right API then :) I never heard of EDPD before hence the suprise.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Thanks,
+
+Maxime
 
 
