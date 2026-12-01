@@ -1,71 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126521;
-	b=ZjgHi+Zy3x8tAvsKoS9U9nURKhqxwm9m3isPXeqfeL72zJ4d00trmyrJkpnL2MqBer3E
-	 2aJojtHDmsrXs7bU5Wi78iDnnImF0ieny4M6tceCiJ/l4/WZ2yDK2qZk+dJPa0h75VcV9
-	 QKJDBtLAYuu7gvcX6PgTmtmFKZJg//YZgf4QW24WXIfcLV3mmTE+Cs8WWyWePcqP87KMr
-	 kDsaJVMhMqF8aoFAvmt7Vk2+hn5G0mnG3yo5ZxIAGz8d0dkCHYixXDfJmWn2g0r9JNxbX
-	 qHMTn9nfL/j6EEPT68AadxFnnR1GTOS832oEt0wVcs1HBlEkHVnS9B2PtQKZ1X7v5rQ==
+	t=1796126625;
+	b=ODqc//urXlASwCLMsHecb2uQlsYLIPR9O2lZaPNSr4jrpHKI9afc0ZuuG+OJ1sqGZYNy
+	 IqraedIebyffbuJm+nPQb55qY0MnPlhjzFi3Uaj1oUHJ7UAJfCsoR7k83e0ErFY5scEm6
+	 bql9I5DhkVsQqFiNmSLhVnNrQt3LjSklRclSC5wlrS0sB3rhf8gi6usYe0VrO85PfCKD5
+	 n6xZhAzbvCha8FFPxC0TDps0uMlvhxSq3KdASBPQNudmzbJBmuiHgMBgkw9LhJ9TQPV3N
+	 kChL+q1Mw2ggTBTJTBw3TrehbAlTjUIFo0f8q4fBq26m9ZShSYyV7GAaFpVYQ82SVow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126521;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Spam-Status:
-	 X-Spam-Checker-Version:X-purgate-type:X-purgate-ID:X-purgate;
-	bh=w+EougH6CapFvM6V79G5I6wq9YhPZBI0yIWH2F+sjLU=;
-	b=X2nehgA79MLmTIM8uHERGgjR90+5w3HGDkXXXpM3VRHmxbJvVkWKEoMUrNS86pCLvpqc
-	 A8z2d+T9PtX3KDxfbwmPh6jm7ovKOSSTO5T6i4CPCqFtlNoZE/RQzQNO/o2CUZJtoBxSM
-	 jjTf8/dXF0gRBtLPObESISrAhDXEaNUOZCS32ewveQudjsTtIieu7K1v83dyHKF+JKxIN
-	 /DokUKf07JVusrI+JEyBnqixLYix6F+ouq6gKNoj9CuTdO8DSxSGod27xBvsa5BUTOh5E
-	 ocaZqOYhE3wuQfVR8EPSNofJemgI8S+KB3f+APaixx7/gYlU9gcByT+s3n0jx3JWX8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vGamwsm1qHBKa5VZpBUhQ/zrF1IrCpIVBT+hVV+VPsE=;
+	b=FXz+b4Lcuk7gEoOey1hSr+xJmPu+vWP3AuBZeAubrBlbpxMBcVhlBtao1CYvQJqsWo3U
+	 AfTNT7QrdC69zdFrHxkuixY223tikkPfc5xepQhYvgMuacF1tFCRPGPHAWX6gu78+pNoA
+	 Kl7F68+H924KQGoz60TDrH+9+6UirmSdQ34qpoCqIAFJfiuGbWBA0eXDLLshuadzTJddi
+	 C4rGJeBYjdeA303z0D7ULhOUsdKqt1R+7Z32HiGsl5CPhhruYEp3jHZjwMd9XssUk/OVj
+	 kLArb0v2WW054aYvAWQjTWKC/KYrOABpVRNeha7dqUCd5VXGSO22KVYz7x/JLiZCMfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b="Uo/VrTkt";
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=VMuc6Uz7;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E450606A325;
-	Tue,  1 Dec 2026 12:02:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E450606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8838606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8838606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=Uo/VrTkt
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=6809d4f748=ms@dev.tdt.de>)
-	id 1xYMYD-009Mbx-6d; Tue, 01 Dec 2026 13:01:37 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xYMYC-00GYyi-C5; Tue, 01 Dec 2026 13:01:36 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796126495;
-	bh=w+EougH6CapFvM6V79G5I6wq9YhPZBI0yIWH2F+sjLU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Uo/VrTktqV5fs+bmowOUkUmWlsh39aLZ+wXDmFbR3UeEYlafNpR5aj51Ri6cf08Ho
-	 01uX5tSIxqhf1XM+TveKUpAipAJjeoWUXdoPXA/uAjFOCneziSlYjbMaSe//9jKF3v
-	 c96VmeCrLUn5g3Sy2w4GcUGvg04Hhq9ta+RjWEUnww8J8+lZBctTrn0ZJBSU8JkPM4
-	 CcBGuKPO7FZoOspvXgIHTPg3bCIH902+ufbPU8mCOE0TQxvw5R1Sy0vC1VfUO9MNim
-	 jVJzsJsDa2sDCqhguJSkW2jxIIkCL4lmrLDnVtuDN68B9XDavqj8Y7bDKz6p2e5Gst
-	 M+qreqqjYXclA==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id AF8E0240042;
-	Tue,  1 Dec 2026 13:01:35 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id A05F8240036;
-	Tue,  1 Dec 2026 13:01:35 +0100 (CET)
-Received: from [127.0.1.1] (unknown [10.2.3.19])
-	by mail.dev.tdt.de (Postfix) with ESMTPSA id 182A32B3AE;
-	Tue,  1 Dec 2026 13:01:34 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-Date: Tue, 1 Dec 2026 13:01:23 +0100 (CET)
-Subject: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq in
- x25_kill_by_neigh()
+	dkim=pass (1024-bit key, unprotected) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=VMuc6Uz7
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso1212198c88.0
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 04:03:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796126623; x=1796731423; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vGamwsm1qHBKa5VZpBUhQ/zrF1IrCpIVBT+hVV+VPsE=;
+        b=VMuc6Uz7z59Mg1c0utc3qh979Fdf1oejMucL+YD3fWenU8hcvsF321dCU+1dHvG7sD
+         DtPURmaHBwKzGOQokwE0Jg34mw31HJlIhfXqgWW8e5ePJLU1XpufJB0T/EGWATOoxaIo
+         Q/mF1B/YgWbbWBSVphLtKctWFUgMsAoiPxSpc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796126623; x=1796731423;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vGamwsm1qHBKa5VZpBUhQ/zrF1IrCpIVBT+hVV+VPsE=;
+        b=QtsHYw3HoZYOhxsGHepFfBFl6MsaCT0kCUOzpC5vd02+QzT3/M54AtUtBv3viX8MxY
+         aMBbezxgXQcO5Jsct3hc9qvU3dhwClBMdbTZUIbWCcNU2ZPro/nswXFfsXXCIWvtjb4P
+         XX3LMAZmWB7P2TTEGxDYXWAcJSuJmfPiamYcFIM6fFasbsOdWgVE2VbfSMd6P4zeR0Rv
+         BQeqiL3e6GlSatlUiq99lzWHmmVc2eyDFBDrLLi0+RY6a03Q3Iu+XBbtyzeuhI5LnKxT
+         CuywG0x3uFRDr0JQINjz38pfCoOo/ERF9wxIGnrLt0OSp4GtsUtrcUnvtDmzjUqMdPPv
+         wkEw==
+X-Forwarded-Encrypted: i=1; AL+hErGgQdPPzoYf2K70yLrcTvcxt5N+ev1qIFonQ6+o5CXczft/MA2kWYgx/qFyxS8w3Cr9YZ2mWf4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gHb3P1h/MwHea1WkM8DVlasf5A/Q1sLqB90ZQHiUIGo1VCjtf
+	ceMrf2s47+UGLUCCaNyP5fs/t5rfIbRanWgjxgk2+YVLbssFpJPRXaefIDKNaMekOw0=
+X-Gm-Gg: AZFdTZfuCdO8Oh5Rj2/rVK1UZO+6Upfp7wAE+ceIQyTeX0sCzp95LmtCTtAA0bjDB3i
+	6V/ARcG4ZDFmpKm4S5nOkqRcW9/3N8JaZFRbhKQGYwHu3tdF/mF/0fQ1vTe7osAl7xWBgpABGur
+	b/95tnFC+YGvoZ7fE0IigAj0fmLguMbUcOJu0/m5cvrKTuzgQ+Gd5oUykS16DJIEsKvGiIdZDmz
+	vLFxUF/Bg/HUFF0u3ff0WD0vKE6on8YEntHXUdzo/3Ka7YBc29AV2P2Pb6ecFapWqWfBuIH7iPj
+	FNbxO8dZpcyFSl7p+xsNEeUVHB4XRUxw8yi1IgaqQ9gL8C5Om90xRFD0ugOxoXcox67MQDlM9fL
+	qhqgOiL9dM3uyuRE6jbeQPzxVPJnUmya2yeiK5OfP4DCPS/UIJEEtg+DAybI+DHbnAKTLAnehWL
+	OiCiYQcLTxAw6WaIGZk8QsPD3zbX5I/j8gl/+gYx4Y4O8dVgS5jVDbHlBAg+WOctPjWyKoM34pY
+	eictdiCk4cNK7XmbsTtDOCYUV1SIws79MFbBd098whkGQvUmBc5SGd3NfAfkBvPtxmo1Vke/hk2
+	PpjenQAAbsI0ZOGHXtJYnoh6rFJ8piokFr9Sar/48c6tzUQXUwstdQnxGNsFcoghdRJQmoZ3h1y
+	fm11XQJ2Sr+paAWDq6Ga5JO4/EO3ZLg9CTbm6ghVIaQBWDJwxpBIuMrExwUn8RKxva1L3Qf8xC4
+	mn5PbOB1ioTg==
+X-Received: by 2002:a05:701b:2608:b0:15b:afce:62c2 with SMTP id a92af1059eb24-1b55691337bmr30949160c88.41.1796126622491;
+        Tue, 01 Dec 2026 04:03:42 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm81475969c88.4.2026.12.01.04.03.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:03:41 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Allison Henderson <achender@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	rds-devel@oss.oracle.com
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Avinash Repaka <avinash.repaka@oracle.com>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH net v2] net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
+Date: Tue,  1 Dec 2026 17:33:35 +0530
+Message-Id: <20261201120335.3527546-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,411 +104,270 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
-References: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
-In-Reply-To: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Lin Ma <linma@zju.edu.cn>,
-	Duoming Zhou <duoming@zju.edu.cn>,
-	Xiyu Yang <xiyuyang19@fudan.edu.cn>, Xin Tan <tanxin.ctf@gmail.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Shuai Liu <847807867@qq.com>,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com,
-	syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev,
-	Martin Schiller <ms@dev.tdt.de>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796126493; l=12698;
- i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
- bh=5tnCHbYdfyhMQS5hfBGQIEMyfqwJFR5mxxri9+5dDbg=;
- b=x/pDKWZ8a/3q3jGwWujvBOERj4V21P4DsPZq/N95nzSgiVrYvN6/5B09H+uBud4/aaFhB+uy/
- YAHbj1g9jFoA2iCq5TPfW+fI+X3YQQyZFCnN0vNJquCA8Ymlgqh6vBh
-X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
- pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
-X-purgate-type: clean
-X-purgate-ID: 151534::1796126497-A3680872-8C7D9589/0/0
-X-purgate: clean
+Content-Transfer-Encoding: 8bit
 
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and only
+clears ic->i_cm_id afterwards:
 
-x25_kill_by_neigh() is reached from the receive path when the link layer
-goes away or the peer restarts:
+	rdma_destroy_id(ic->i_cm_id);
+	if (ic->rds_ibdev)
+		rds_ib_remove_conn(ic->rds_ibdev, conn);
+	ic->i_cm_id = NULL;
 
-  net_rx_action()
-    lapbeth_napi_poll()
-      x25_lapb_receive_frame()
-        x25_link_terminated() / x25_link_control()
-          x25_kill_by_neigh()
-            lock_sock()
+so between the free and the clear the field points at freed memory.  Both
+FRMR paths read it with nothing that excludes this teardown -
+rds_ib_get_mr() from sendmsg()'s RDS_CMSG_RDMA_MAP handling, and
+rds_ib_post_inv() from the MR pool flush - and the NULL test in
+rds_ib_post_inv() does not help, because the pointer is not NULL, it is
+dangling:
 
-lock_sock() may sleep, which is not allowed in softirq context:
+  BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
+  Read of size 8 at addr ffff888022d67010
+   rds_ib_unreg_frmr+0x119/0x860
+   rds_ib_flush_mr_pool+0x685/0x9f0
+   rds_ib_flush_mrs+0x57/0xc0
+   rds_release+0xc9/0x220
+   __sock_release+0x65/0x160
 
-  BUG: sleeping function called from invalid context at net/core/sock.c:3832
-  in_atomic(): 0, irqs_disabled(): 0, non_block: 0, pid: 29, name: ktimers/1
-  RCU nest depth: 2, expected: 0
-  ...
-   lock_sock_nested+0x56/0x130 net/core/sock.c:3832
-   x25_kill_by_neigh+0x134/0x2a0 net/x25/af_x25.c:1778
-   x25_lapb_receive_frame+0x1b0/0xfb0 net/x25/x25_dev.c:138
+  Allocated by task 37:
+   __rdma_create_id+0x48/0x4f0
+   __rdma_create_kernel_id+0x3c/0x80
+   rds_ib_conn_path_connect+0xfa/0x320
 
-Without PREEMPT_RT, lockdep reports an inconsistent lock state on
-sk_lock-AF_X25 instead. syzbot found this, and it is easy to trigger:
-"ip link set lapb0 down" on a lapbether device with a connected peer
-makes LAPB send a DISC, and the peer clears its calls from softirq.
+  Freed by task 9508:
+   kfree+0x1c7/0x660
+   rds_ib_conn_path_shutdown+0xc2b/0xd30
+   rds_conn_shutdown+0x3ca/0x940
 
-Take the socket spinlock instead, the same way the x25 timers and receive
-path already do. If the socket is not owned by user, disconnect it right
-away. If it is, mark it with X25_KILL_FLAG and let a new release_cb do
-the disconnect when the owner releases the socket. This keeps the
-serialization against x25_sendmsg()/x25_recvmsg()/x25_connect() that
-commit 7781607938c8 ("net/x25: Fix null-ptr-deref caused by
-x25_disconnect") added lock_sock() for. Sockets that already have the
-flag set are skipped, so the rescan loop always terminates.
+The load and the NULL test that KASAN caught are in rds_ib_post_inv(),
+which the compiler inlines into rds_ib_unreg_frmr(), hence the frame.
 
-NETDEV_DOWN runs in process context and the device may be freed right
-after, so keep waiting for socket owners there as before: a sleeping
-sweep makes sure no socket still uses the neighbour on return.
+Clear ic->i_cm_id before destroying it, so a racing reader sees NULL
+rather than freed memory, and test the pointer in rds_ib_post_reg_frmr()
+the way rds_ib_post_inv() already does - it is the one FRMR site that
+dereferenced it without a test, and -ENODEV is what rds_ib_get_mr()
+already reports for the same condition, so __rds_rdma_map() starts a
+reconnect and rds_sendmsg() returns -EAGAIN.
 
-Until its owner releases it, a flagged socket still holds the LCI of a
-call that no longer exists, while x25_link_control() may already have
-confirmed the restart. The LCI can then be reused, by the peer or
-locally through x25_new_lci(). Skip flagged sockets in
-__x25_find_socket(), so that frames for a reused LCI no longer end up in
-the old socket, and clear the flag only after x25_disconnect() has reset
-the LCI.
+The readers hold no lock, so the store is WRITE_ONCE() and each reader
+takes a single READ_ONCE() snapshot; rds_ib_get_mr() was loading the
+field twice.  rds_ib_conn_path_connect() frees before clearing on both of
+its failure paths and gets the same treatment.
 
-Keep flagged sockets from transmitting in x25_kick() and
-x25_write_internal(). As the flag is set under the socket spinlock, take
-it around transmissions in process context and around the backlog
-processing too; otherwise a transmission that was already under way
-could still send frames of the old call after the restart has been
-confirmed. With that, the deferred x25_disconnect() only changes local
-state, and the old call is gone on the wire before the restart is
-answered, as it was before.
+This does not serialise the two sides: a reader that has already loaded a
+non-NULL pointer can still be preempted before using it.  Closing that
+would mean giving the registration path the exclusion the other users of
+ic->i_cm_id have, which is a larger change than this one.
 
-x25_connect() accepts a listening socket, so a listener can carry the
-flag. Clear it in x25_make_new(), which copies the listener's flags.
+We found this with a syzkaller-based fuzzing harness driven by an AI tool.
 
-Fixes: 7781607938c8 ("net/x25: Fix null-ptr-deref caused by x25_disconnect")
-Reported-by: syzbot+9faa82ae2e94c5c7d2ef@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9faa82ae2e94c5c7d2ef
-Reported-by: syzbot+300375dfd44665f063a6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=300375dfd44665f063a6
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-[ms: hide flagged sockets and keep them silent, add the current report]
-Signed-off-by: Martin Schiller <ms@dev.tdt.de>
+Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registration mode")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/20261128033737.467966-1-piyus@iiitd.ac.in/
+Suggested-by: Allison Henderson <achender@kernel.org>
+Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
- include/net/x25.h  |   1 +
- net/x25/af_x25.c   | 115 +++++++++++++++++++++++++++++++++++++++++++++++------
- net/x25/x25_in.c   |   7 +++-
- net/x25/x25_out.c  |   3 +-
- net/x25/x25_subr.c |   4 ++
- 5 files changed, 115 insertions(+), 15 deletions(-)
 
-diff --git a/include/net/x25.h b/include/net/x25.h
-index 414f3fd99345455dd30f0cc827736fbce61fd99a..ed8ba01fa3cb396f80344a23f4de8d23d5e4a010 100644
---- a/include/net/x25.h
-+++ b/include/net/x25.h
-@@ -118,6 +118,7 @@ enum {
- #define X25_Q_BIT_FLAG		0
- #define X25_INTERRUPT_FLAG	1
- #define X25_ACCPT_APPRV_FLAG	2
-+#define X25_KILL_FLAG		3
+Changes in v2, all from Allison Henderson's review of v1
+<https://lore.kernel.org/all/20261128033737.467966-1-piyus@iiitd.ac.in/>:
+
+ - the claim that the rxe "qp has been destroyed" crash comes from the freed
+   cm_id is gone from the commit message.  The review is right, as is the same
+   point in the Sashiko review of v1 <sashiko-outbox-239301@kernel.org>:
+   rdma_destroy_qp() frees the QP inside ib_destroy_qp() and clears id.qp only
+   afterwards, so that post went through a live cm_id and the new test here does
+   not close it.  It needs its own fix, which I will send separately rather than
+   keep the claim.
+ - "rds_ib_remove_conn() can sleep" is gone from the comment and the commit
+   message.  It takes ib_nodev_conns_lock and rds_ibdev->spinlock and does a
+   kref put; nothing in it sleeps.  The reorder stands on the window itself,
+   however short it is.
+ - the load and the NULL test are rds_ib_post_inv()'s, not rds_ib_unreg_frmr()'s.
+   The comment in rds_ib_conn_path_shutdown(), the new comment in
+   rds_ib_post_reg_frmr() and the commit message all name post_inv now, and the
+   message says why KASAN prints the other frame.
+ - WRITE_ONCE() for the store, and a single READ_ONCE() snapshot in each reader.
+   rds_ib_get_mr() was loading ic->i_cm_id twice; it takes one snapshot now.
+ - both failure paths of rds_ib_conn_path_connect() clear the field before the
+   free, the same way the shutdown path now does.
+ - rds_ib_post_reg_frmr() reports -ENODEV, not v1's -ECONNABORTED, so
+   __rds_rdma_map() calls rds_conn_connect_if_down() and rds_sendmsg() returns
+   -EAGAIN and retries once the connection is back.
+ - Co-developed-by: added ahead of Kapil's Signed-off-by, which otherwise read
+   as if he had handled the patch before its author.
+
+CONFLICT WITH net-next.  This targets net.  The CI on v1 reported a conflict
+with commit 5b61d9aed8f6 ("net/rds: give cm_id->context a reference on its
+connection") in net-next, and v2 still touches the same two regions: both
+failure paths of rds_ib_conn_path_connect().  Both should resolve as "keep both
+sides" - clear ic->i_cm_id, then rdma_destroy_id(), then whatever that commit
+adds to the same path.  I do not have net-next here to build that merge, so
+the resolution above is its shape and not a tested one; happy to post a
+net-next version separately if that is easier to carry.
+
+Compile-tested on the base below with CONFIG_RDS_RDMA=y: net/rds builds clean
+and checkpatch --strict is quiet.
+
+Both reproducers are available on request; per security-bugs.rst they are not
+posted.
+ net/rds/ib_cm.c   | 27 ++++++++++++++++++++-------
+ net/rds/ib_frmr.c | 19 +++++++++++++++++--
+ net/rds/ib_rdma.c |  7 ++++++-
+ 3 files changed, 43 insertions(+), 10 deletions(-)
+
+diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
+index 16bfeaaf3b97..1de3866b1ab6 100644
+--- a/net/rds/ib_cm.c
++++ b/net/rds/ib_cm.c
+@@ -978,6 +978,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
+ 	struct sockaddr_storage src, dest;
+ 	rdma_cm_event_handler handler;
+ 	struct rds_ib_connection *ic;
++	struct rdma_cm_id *cm_id;
+ 	int ret;
  
- /**
-  *	struct x25_route - x25 routing entry
-diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-index 802688d5ad5687850764d0b779c72f039097b3d5..43c606a6bfa5a3cf69c905f230edf2c37a85e25d 100644
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -200,6 +200,32 @@ static void x25_remove_socket(struct sock *sk)
- 	write_unlock_bh(&x25_list_lock);
- }
+ 	ic = conn->c_transport_data;
+@@ -994,7 +995,7 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
+ 				     RDMA_PS_TCP, IB_QPT_RC);
+ 	if (IS_ERR(ic->i_cm_id)) {
+ 		ret = PTR_ERR(ic->i_cm_id);
+-		ic->i_cm_id = NULL;
++		WRITE_ONCE(ic->i_cm_id, NULL);
+ 		rdsdebug("rdma_create_id() failed: %d\n", ret);
+ 		goto out;
+ 	}
+@@ -1006,8 +1007,12 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
+ 	ret = rdma_restrict_node_type(ic->i_cm_id, RDMA_NODE_IB_CA);
+ 	if (ret) {
+ 		rdsdebug("rdma_restrict_node_type() failed: %d\n", ret);
+-		rdma_destroy_id(ic->i_cm_id);
+-		ic->i_cm_id = NULL;
++		/* Clear it before the free, as rds_ib_conn_path_shutdown()
++		 * does: the readers below take no lock.
++		 */
++		cm_id = ic->i_cm_id;
++		WRITE_ONCE(ic->i_cm_id, NULL);
++		rdma_destroy_id(cm_id);
+ 		goto out;
+ 	}
  
-+/*
-+ * Process context only: wait for owners that x25_kill_by_neigh() deferred,
-+ * so no socket still uses nb once the device goes away.
-+ */
-+static void x25_kill_by_neigh_sync(struct x25_neigh *nb)
-+{
-+	struct sock *s;
-+
-+again:
-+	write_lock_bh(&x25_list_lock);
-+
-+	sk_for_each(s, &x25_list) {
-+		if (x25_sk(s)->neighbour == nb) {
-+			sock_hold(s);
-+			write_unlock_bh(&x25_list_lock);
-+			lock_sock(s);
-+			if (x25_sk(s)->neighbour == nb)
-+				x25_disconnect(s, ENETUNREACH, 0, 0);
-+			release_sock(s);
-+			sock_put(s);
-+			goto again;
-+		}
-+	}
-+	write_unlock_bh(&x25_list_lock);
-+}
-+
- /*
-  *	Handle device status changes.
-  */
-@@ -222,6 +248,7 @@ static int x25_device_event(struct notifier_block *this, unsigned long event,
- 			nb = x25_get_neigh(dev);
- 			if (nb) {
- 				x25_link_terminated(nb);
-+				x25_kill_by_neigh_sync(nb);
- 				x25_neigh_put(nb);
- 			}
- 			x25_route_device_down(dev);
-@@ -305,13 +332,16 @@ static struct sock *x25_find_listener(struct x25_address *addr,
+@@ -1047,8 +1052,9 @@ int rds_ib_conn_path_connect(struct rds_conn_path *cp)
+ 	if (ret) {
+ 		rdsdebug("addr resolve failed for cm id %p: %d\n", ic->i_cm_id,
+ 			 ret);
+-		rdma_destroy_id(ic->i_cm_id);
+-		ic->i_cm_id = NULL;
++		cm_id = ic->i_cm_id;
++		WRITE_ONCE(ic->i_cm_id, NULL);
++		rdma_destroy_id(cm_id);
+ 	}
  
- /*
-  *	Find a connected X.25 socket given my LCI and neighbour.
-+ *	Sockets flagged by x25_kill_by_neigh() are skipped: their call no
-+ *	longer exists, and the LCI may already belong to a new one.
-  */
- static struct sock *__x25_find_socket(unsigned int lci, struct x25_neigh *nb)
- {
- 	struct sock *s;
- 
- 	sk_for_each(s, &x25_list)
--		if (x25_sk(s)->lci == lci && x25_sk(s)->neighbour == nb) {
-+		if (x25_sk(s)->lci == lci && x25_sk(s)->neighbour == nb &&
-+		    !test_bit(X25_KILL_FLAG, &x25_sk(s)->flags)) {
- 			sock_hold(s);
- 			goto found;
- 		}
-@@ -331,7 +361,8 @@ struct sock *x25_find_socket(unsigned int lci, struct x25_neigh *nb)
- }
- 
- /*
-- *	Find a unique LCI for a given device.
-+ *	Find a unique LCI for a given device. The LCI of a socket flagged
-+ *	by x25_kill_by_neigh() counts as free, its call has already ended.
-  */
- static unsigned int x25_new_lci(struct x25_neigh *nb)
- {
-@@ -492,10 +523,25 @@ static int x25_listen(struct socket *sock, int backlog)
- 	return rc;
- }
- 
-+/* Finish a link teardown that hit while the socket was owned by user. */
-+static void x25_release_cb(struct sock *sk)
-+{
-+	struct x25_sock *x25 = x25_sk(sk);
-+
-+	if (!test_bit(X25_KILL_FLAG, &x25->flags))
-+		return;
-+
-+	/* Stay hidden from __x25_find_socket() until the LCI is reset */
-+	if (x25->neighbour)
-+		x25_disconnect(sk, ENETUNREACH, 0, 0);
-+	clear_bit(X25_KILL_FLAG, &x25->flags);
-+}
-+
- static struct proto x25_proto = {
- 	.name	  = "X25",
- 	.owner	  = THIS_MODULE,
- 	.obj_size = sizeof(struct x25_sock),
-+	.release_cb = x25_release_cb,
- };
- 
- static struct sock *x25_alloc_socket(struct net *net, int kern)
-@@ -611,11 +657,39 @@ static struct sock *x25_make_new(struct sock *osk)
- 	x25->cudmatchlength = ox25->cudmatchlength;
- 
- 	clear_bit(X25_INTERRUPT_FLAG, &x25->flags);
-+	clear_bit(X25_KILL_FLAG, &x25->flags);
- 	x25_init_timers(sk);
  out:
- 	return sk;
- }
- 
-+/*
-+ * x25_kill_sock() flags a socket that is owned by user while holding the
-+ * socket spinlock. Transmissions in process context take it as well, so
-+ * that a flagged socket sends nothing more, not even from a transmission
-+ * that was already under way when the flag was set.
-+ */
-+static void x25_write_internal_owned(struct sock *sk, int frametype)
-+{
-+	spin_lock_bh(&sk->sk_lock.slock);
-+	x25_write_internal(sk, frametype);
-+	spin_unlock_bh(&sk->sk_lock.slock);
-+}
-+
-+static void x25_kick_owned(struct sock *sk)
-+{
-+	spin_lock_bh(&sk->sk_lock.slock);
-+	x25_kick(sk);
-+	spin_unlock_bh(&sk->sk_lock.slock);
-+}
-+
-+static void x25_check_rbuf_owned(struct sock *sk)
-+{
-+	spin_lock_bh(&sk->sk_lock.slock);
-+	x25_check_rbuf(sk);
-+	spin_unlock_bh(&sk->sk_lock.slock);
-+}
-+
- static int x25_release(struct socket *sock)
+@@ -1077,6 +1083,7 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
  {
- 	struct sock *sk = sock->sk;
-@@ -640,7 +714,7 @@ static int x25_release(struct socket *sock)
- 		case X25_STATE_3:
- 		case X25_STATE_4:
- 			x25_clear_queues(sk);
--			x25_write_internal(sk, X25_CLEAR_REQUEST);
-+			x25_write_internal_owned(sk, X25_CLEAR_REQUEST);
- 			x25_start_t23timer(sk);
- 			x25->state = X25_STATE_2;
- 			sk->sk_state	= TCP_CLOSE;
-@@ -651,7 +725,7 @@ static int x25_release(struct socket *sock)
- 			break;
+ 	struct rds_connection *conn = cp->cp_conn;
+ 	struct rds_ib_connection *ic = conn->c_transport_data;
++	struct rdma_cm_id *cm_id;
+ 	int err = 0;
  
- 		case X25_STATE_5:
--			x25_write_internal(sk, X25_CLEAR_REQUEST);
-+			x25_write_internal_owned(sk, X25_CLEAR_REQUEST);
- 			x25_disconnect(sk, 0, 0, 0);
- 			__x25_destroy_socket(sk);
+ 	rdsdebug("cm %p pd %p cq %p %p qp %p\n", ic->i_cm_id,
+@@ -1178,7 +1185,14 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
+ 		if (ic->i_recvs)
+ 			rds_ib_recv_clear_ring(ic);
+ 
+-		rdma_destroy_id(ic->i_cm_id);
++		/* Clear the pointer before freeing what it points at, so a
++		 * racing reader sees NULL instead of a dangling pointer.
++		 * rds_ib_post_inv() and rds_ib_get_mr() read ic->i_cm_id
++		 * without holding anything that excludes this teardown.
++		 */
++		cm_id = ic->i_cm_id;
++		WRITE_ONCE(ic->i_cm_id, NULL);
++		rdma_destroy_id(cm_id);
+ 
+ 		/*
+ 		 * Move connection back to the nodev list.
+@@ -1186,7 +1200,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
+ 		if (ic->rds_ibdev)
+ 			rds_ib_remove_conn(ic->rds_ibdev, conn);
+ 
+-		ic->i_cm_id = NULL;
+ 		ic->i_pd = NULL;
+ 		ic->i_send_cq = NULL;
+ 		ic->i_recv_cq = NULL;
+diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
+index 8397aa4a17ac..1fd7837dd53b 100644
+--- a/net/rds/ib_frmr.c
++++ b/net/rds/ib_frmr.c
+@@ -123,6 +123,7 @@ static void rds_ib_free_frmr(struct rds_ib_mr *ibmr, bool drop)
+ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
+ {
+ 	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
++	struct rdma_cm_id *i_cm_id;
+ 	struct ib_reg_wr reg_wr;
+ 	int ret, off = 0;
+ 
+@@ -164,7 +165,21 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
+ 			IB_ACCESS_REMOTE_WRITE;
+ 	reg_wr.wr.send_flags = IB_SEND_SIGNALED;
+ 
+-	ret = ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
++	/* Test it the way rds_ib_post_inv() does: the teardown clears
++	 * ic->i_cm_id and nothing here excludes it.  -ENODEV is what
++	 * rds_ib_get_mr() reports for the same condition, and
++	 * __rds_rdma_map() turns that into rds_conn_connect_if_down() and
++	 * rds_sendmsg() into -EAGAIN, so the caller retries once the
++	 * connection is back.
++	 */
++	i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
++	if (!i_cm_id || !i_cm_id->qp) {
++		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
++		ret = -ENODEV;
++		goto out_inc;
++	}
++
++	ret = ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
+ 	if (unlikely(ret)) {
+ 		/* Failure here can be because of -ENOMEM as well */
+ 		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
+@@ -270,7 +285,7 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
+ {
+ 	struct ib_send_wr *s_wr;
+ 	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
+-	struct rdma_cm_id *i_cm_id = ibmr->ic->i_cm_id;
++	struct rdma_cm_id *i_cm_id = READ_ONCE(ibmr->ic->i_cm_id);
+ 	int ret = -EINVAL;
+ 
+ 	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
+diff --git a/net/rds/ib_rdma.c b/net/rds/ib_rdma.c
+index db7e92e7bd29..b85486734a4b 100644
+--- a/net/rds/ib_rdma.c
++++ b/net/rds/ib_rdma.c
+@@ -549,6 +549,7 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned long nents,
+ 	struct rds_ib_device *rds_ibdev;
+ 	struct rds_ib_mr *ibmr = NULL;
+ 	struct rds_ib_connection *ic = NULL;
++	struct rdma_cm_id *i_cm_id;
+ 	int ret;
+ 
+ 	rds_ibdev = rds_ib_get_device(rs->rs_bound_addr.s6_addr32[3]);
+@@ -604,7 +605,11 @@ void *rds_ib_get_mr(struct scatterlist *sg, unsigned long nents,
+ 
+ 	if (conn) {
+ 		ic = conn->c_transport_data;
+-		if (!ic || !ic->i_cm_id || !ic->i_cm_id->qp) {
++		/* One snapshot: the teardown can clear ic->i_cm_id between
++		 * two loads of it.
++		 */
++		i_cm_id = ic ? READ_ONCE(ic->i_cm_id) : NULL;
++		if (!i_cm_id || !i_cm_id->qp) {
+ 			ret = -ENODEV;
  			goto out;
-@@ -805,7 +879,7 @@ static int x25_connect(struct socket *sock, struct sockaddr_unsized *uaddr,
- 
- 	x25->state = X25_STATE_1;
- 
--	x25_write_internal(sk, X25_CALL_REQUEST);
-+	x25_write_internal_owned(sk, X25_CALL_REQUEST);
- 
- 	x25_start_heartbeat(sk);
- 	x25_start_t21timer(sk);
-@@ -1257,7 +1331,7 @@ static int x25_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 			len++;
- 	}
- 
--	x25_kick(sk);
-+	x25_kick_owned(sk);
- 	rc = len;
- out:
- 	release_sock(sk);
-@@ -1359,7 +1433,7 @@ static int x25_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 		msg->msg_namelen = sizeof(*sx25);
- 	}
- 
--	x25_check_rbuf(sk);
-+	x25_check_rbuf_owned(sk);
- 	rc = copied;
- out_free_dgram:
- 	skb_free_datagram(sk, skb);
-@@ -1598,7 +1672,7 @@ static int x25_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 		/* must call accptapprv above */
- 		if (test_bit(X25_ACCPT_APPRV_FLAG, &x25->flags))
- 			goto out_sendcallaccpt_release;
--		x25_write_internal(sk, X25_CALL_ACCEPTED);
-+		x25_write_internal_owned(sk, X25_CALL_ACCEPTED);
- 		x25->state = X25_STATE_3;
- 		rc = 0;
- out_sendcallaccpt_release:
-@@ -1762,6 +1836,23 @@ static struct notifier_block x25_dev_notifier = {
- 	.notifier_call = x25_device_event,
- };
- 
-+/* May run in softirq, so lock_sock() is not an option. */
-+static void x25_kill_sock(struct sock *sk, struct x25_neigh *nb)
-+{
-+	struct x25_sock *x25 = x25_sk(sk);
-+
-+	local_bh_disable();
-+	bh_lock_sock(sk);
-+	if (x25->neighbour == nb) {
-+		if (sock_owned_by_user(sk))
-+			set_bit(X25_KILL_FLAG, &x25->flags);
-+		else
-+			x25_disconnect(sk, ENETUNREACH, 0, 0);
-+	}
-+	bh_unlock_sock(sk);
-+	local_bh_enable();
-+}
-+
- void x25_kill_by_neigh(struct x25_neigh *nb)
- {
- 	struct sock *s;
-@@ -1770,13 +1861,11 @@ void x25_kill_by_neigh(struct x25_neigh *nb)
- 	write_lock_bh(&x25_list_lock);
- 
- 	sk_for_each(s, &x25_list) {
--		if (x25_sk(s)->neighbour == nb) {
-+		if (x25_sk(s)->neighbour == nb &&
-+		    !test_bit(X25_KILL_FLAG, &x25_sk(s)->flags)) {
- 			sock_hold(s);
- 			write_unlock_bh(&x25_list_lock);
--			lock_sock(s);
--			if (x25_sk(s)->neighbour == nb)
--				x25_disconnect(s, ENETUNREACH, 0, 0);
--			release_sock(s);
-+			x25_kill_sock(s, nb);
- 			sock_put(s);
- 			goto again;
  		}
-diff --git a/net/x25/x25_in.c b/net/x25/x25_in.c
-index e47ebd8acd21bff8d8fa1f5f48163145e9ac00f2..297acfdbfb05da00894651bb7ee27d8753ef3339 100644
---- a/net/x25/x25_in.c
-+++ b/net/x25/x25_in.c
-@@ -450,7 +450,12 @@ int x25_process_rx_frame(struct sock *sk, struct sk_buff *skb)
- 
- int x25_backlog_rcv(struct sock *sk, struct sk_buff *skb)
- {
--	int queued = x25_process_rx_frame(sk, skb);
-+	int queued;
-+
-+	/* Serialize against x25_kill_sock() like the softirq receive path */
-+	spin_lock_bh(&sk->sk_lock.slock);
-+	queued = x25_process_rx_frame(sk, skb);
-+	spin_unlock_bh(&sk->sk_lock.slock);
- 
- 	if (!queued)
- 		kfree_skb(skb);
-diff --git a/net/x25/x25_out.c b/net/x25/x25_out.c
-index f8922b0e23a4f17c1f5f74aa24806a35325e92dd..f710d015fcc2ffd6a6922a0c29876bb248125666 100644
---- a/net/x25/x25_out.c
-+++ b/net/x25/x25_out.c
-@@ -140,7 +140,8 @@ void x25_kick(struct sock *sk)
- 	int modulus;
- 	struct x25_sock *x25 = x25_sk(sk);
- 
--	if (x25->state != X25_STATE_3)
-+	if (x25->state != X25_STATE_3 ||
-+	    test_bit(X25_KILL_FLAG, &x25->flags))
- 		return;
- 
- 	/*
-diff --git a/net/x25/x25_subr.c b/net/x25/x25_subr.c
-index 159708d9ad20cb2e6db24ead67daf1e9d6258f64..dba3b8eb10b0f21402592fe5775e1670f68ed4ee 100644
---- a/net/x25/x25_subr.c
-+++ b/net/x25/x25_subr.c
-@@ -120,6 +120,10 @@ void x25_write_internal(struct sock *sk, int frametype)
- 	 */
- 	int len = X25_MAX_L2_LEN + X25_EXT_MIN_LEN;
- 
-+	/* The call has already been cleared by a link failure or restart */
-+	if (test_bit(X25_KILL_FLAG, &x25->flags))
-+		return;
-+
- 	/*
- 	 *	Adjust frame size.
- 	 */
 
+base-commit: 639a75a3539f621e4437ffeec7ab51bf8a1fb170
 -- 
-2.47.3
+2.34.1
 
