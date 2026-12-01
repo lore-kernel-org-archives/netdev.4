@@ -1,71 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145457;
-	b=0VSV3Xr1XqozPRmgYOL/heOjqjcjSaI+1DSR9x4rADbg8uebVHe9s5sM6dBhM1DHJByk
-	 kiWIo/y2+KoWEzsvyvc6Dpwki518J0A/7TXAwmeQCqxsTBtNm3rXvPs002jP0kx7mSEXF
-	 /jNKmZR/dZdEtkMH7Z4Auw+nwbDJA7iPsWKpoJwGLaSEojSf3QEZmACDmGUDfytmvMVkt
-	 ji542D+lH1U7vQynWsNVcDZVdche3/TlAV0RuXDurH2ztuEdk+EryrRY4bauBhxApqg04
-	 ITHI9c6njSluSJo/Foyt4l1RQD25WPoxOqKPkqy+YFXP7qSQEjznhKjXJikjQ+bSfog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145457;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Jkvu+WL+sUTs9MfKTRQT9i5cNn0grWD/1U4cG54rYok=;
-	b=h5X1qKTiPYXYX+wMh8IYAdE8vlRy9vHTwDm0tyobswaxdueY4ZYLhvxC1Ejh6JSeCGwS
-	 Vyem63KBPDLvV4NbhhsXgGSHHMzPlV3WrthvesMkufYoxwkM7RvsZrUBDQ9v0+sdh2GCI
-	 D7O6iPruNJ3jzr/zs3CfXT4Qm/WvAnQiSiz1nMD+PCHuMZD1tEJ0UVQB4cml63CyZkdVM
-	 1sXVUSEIaheyf6rMNwVFEYAA53+eQbZikJYOwZoftKUyeIyaFAmVoKSAaoRllqY1j2dNy
-	 gn91qtYwhZZDZuhns75br5YPKfx1NzFu/vQmPFMS335eF+K0VffJHl2u5NqRqHbr4Mg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Vy2CsMNd;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=z7ZPdwH3;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796145512;
+	b=tb2gGmm6WkLvQlpboVkY/xx+kvAf341xmyD7qzxDuXe68q7yOkJ7Pcl7l7zj+CJgHtE3
+	 lPyFYzb7ZAhAYiGCDEoBFfeUIPxK9ZSOnnbeTNNoCOjv0A28oMK5D+a4w/jHr8dVjSSpx
+	 RmJ89Dr4d00JJ7SWbiayTpJRjYL2SDgC4cBm98jKj6ZKPO6zHtD494LQlGbTTYxjDdAJs
+	 w0KzrUNWtPW/811xFVpBYGtP9XG4iosRoaznQBkHjOaislLCNjGIpRUHTGorolB1Nm87g
+	 Syl13rlS7x85wwvhucDCyiNjHB5Wpao2MtM9Ii3+R6Tuskx+qUkUYEke/Q0ICL1a1dA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145512;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dsBK/hT6qT6nqBrwSMCxjVX84bKETvJv30Sv19HhhKo=;
+	b=PsKlIFBOoBixFo4laTIjEJuNYqrE+n4RDT+TrbZIJbvrRk4aAQ1hRNo9VbG9lUotXMWn
+	 CTtN0c5fAxY3uodGuCuq9fOfgS0raqb+h7r1zuhrUDrShYHKtdgF18G4NnrFfVNP9/zsh
+	 jp51takW7phix4YAZk2ZZkqvXMvQ5E3H8lIVdDXZEIehXYdufuuADgaALpA7a0R1KhS80
+	 hAHjqzu411czt3tff67lp/GRsc8rDcYGTm3yuc/letxSG6XxhhW3696FlkERK3PcJ5nD/
+	 IpG8gRz5UntQAYbtnHfej+NlUGJQzaliwnaXu5jieGZ7NUulsE9SQ595BT4tkPIK/cA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxLitFed;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D59E606A320;
-	Tue,  1 Dec 2026 17:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D59E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5500F606A320;
+	Tue,  1 Dec 2026 17:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=Vy2CsMNd;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=z7ZPdwH3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796145455;
-	bh=55Z1oNXmEc27Dw4ChoGksQlGTGCCqVMWi3bOfNGgwVs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Vy2CsMNdwpadvOWd5baxaIJTTSnLzFA85UcSN/pHXKaGBRfswlwYzWwKt0vo6rZf+
-	 msvach5TbMW41b/A2c1iaNur+qbkb+L9rVWZlaVDtUGrSW0wBMfZ07YCVKyHJW7Ziw
-	 5I4URwwmMALoqYrjqPnDMjzfhpHpeq2Pxy3M2WXWIExd6DMs7f29EXB2/OjX4RfF6w
-	 emg9wECJD4SI3V4PdQ5ep2KDEN6wsqeVu5ZqvDJ0bRO7jNvvXaBn42BNjnlWFu82T8
-	 1Q3yQZjbxJdO8dR0LPFBmauCBE+cGB4Rzj4ySEGpimBsazFM6oOaV/d/yUXdB5gP+6
-	 scyhWo0o3k7kw==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 0B85E4A261; Tue,  1 Dec 2026 17:17:35 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796145454;
-	bh=55Z1oNXmEc27Dw4ChoGksQlGTGCCqVMWi3bOfNGgwVs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=z7ZPdwH3NqlVhdQknAuxFupUdt8hNcwd+B+T8UFYJFYTMo5yJTcDFPr1RsopLZ5+W
-	 ansiiIMibQI8sJaxQbKg/0DXgnYedtSGGJZPyTmZ7FYQELo7nLyth9RrtWn/DY7xLB
-	 TcDkZ0fasUQKy/11oWCN6+9Sn2izfHhAUF0iT4EIs3xrk7FcIewIAn60ABCkHqWsgW
-	 cdFiYMqPFW3LnB1vbqsC1cz7wJi/JvWmTXeCMFRX8bKwk0S1cYLwP5sMdv8EBCe2c3
-	 XH6Tk95lKJ9zrUaI0RbEqs6quYYCj8lhHqXai8Y+/STDSN/bsIfVQwEI6RM/DlY39B
-	 hs/a/bU0RfBAA==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 061D14A25D;
-	Tue,  1 Dec 2026 17:17:34 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Tue, 01 Dec 2026 18:17:29 +0100
-Subject: [PATCH net-next v3 1/2] net: usb: ax88179: Make receiving FCS on
- AX88179A configurable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxLitFed
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796145511;
+	b=PDWOSfPWUDbTnKj0dEPjLQzTDnLLB4rSLDAHucmq96Bae2OzsETcVs+WE5GedsiZJCDF
+	 Ho9oqmhYgIDehY8KDFdsjvvuGSgO3j7TXxQN4IdZcql3pQnMtBYHvQTAgmkeNymokHbaJ
+	 er+gJiEFR2uW0tlu1N+VT8l9OnxDWCJrevBFLE/6EIhsdS7UFbw7hnc+wGm5+Eh6o8GF0
+	 hf+b1L45tfUUP6z9t1BjNjxjcunT6J+8ZPA1+tdf/eGlBwMKsZnVn3/3xJ26L5Dw60lTr
+	 yksGKLTJrNbPhRnUIQX61ZRnVaz8e/w/+IdfFoLmerPIGtJQqOUjKC2x/4COaVodMnA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796145511;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dsBK/hT6qT6nqBrwSMCxjVX84bKETvJv30Sv19HhhKo=;
+	b=gfXLL2Uqdle2RpMJDMg4MStNXHTOlHKaxEHI9UbwVSnfcz+hE2UbuwDtyX/7YGie0yhU
+	 7qsGTtC8RtEZfapnnx2PnothFKgy7Wj2wsb5SU45xfWsZz9vX145luJGwGQJLK5PfUpsa
+	 3cjkm5JR5cLCJ3RUAUOjwoS0f1RuU82P8jom9sdvNGdxwQOObJbq1VeqaTUak/F9T/dkp
+	 s48wBRH0d3RZJ3zzbgEjRCNt7tHeaIDW2h8C81/BvxKjV+4crtkNcNERL3uXde+0cRMt1
+	 QLEPTHFohB0DqlMtT/fjt/XwpszY1hv1O2oF/PPD8rMW2bPVsHULit+Dyr/4JiN8vcw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 268E41F000C1;
+	Tue,  1 Dec 2026 17:18:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145511;
+	bh=dsBK/hT6qT6nqBrwSMCxjVX84bKETvJv30Sv19HhhKo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=QxLitFedRPH8Joa/zRycfQp4MxHOCiUycdUxiJFMAENKqu6mUQDYxnGmo9wpCqNRQ
+	 Ptkr4oDyFquPNPxgJvG4rCHkp9GTkh3mZfFTrfhAkyUAw83AY0drPFD4xfKRfoNpZj
+	 eUWnC9fd2hvWGYkwjYxJBnG5PFMknEGK9TR4H9SG4z20jj+rCn6Rpm5xYFu/lHL5eD
+	 JW5CM5X5QtuHJn+e2PiZDppRNbbDxCR/v8RIHMC1+4QFNYc6Mi0gCdWLQw8xDIXAg2
+	 6z/+hIiLnx2LNT4ooMuP1QPmcn+4ZNf8PDFp2CyGyWZpQ89a228YnIJ9zeBNaxij6P
+	 s0uROVGfDv5Kw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A5C814EEE5;
+	Tue,  1 Dec 2026 17:18:23 +0000 (UTC)
+From: Yu Gao via B4 Relay <devnull+SuperSkidder.qq.com@kernel.org>
+Date: Wed, 02 Dec 2026 01:18:17 +0800
+Subject: [PATCH net v3 2/3] net: lapbether: bound the receive queue
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,75 +83,92 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-lapb-unlock-v3-v3-2-65b6ce65141b@qq.com>
+References: <20261202-lapb-unlock-v3-v3-0-65b6ce65141b@qq.com>
+In-Reply-To: <20261202-lapb-unlock-v3-v3-0-65b6ce65141b@qq.com>
+To: Martin Schiller <ms@dev.tdt.de>, netdev@vger.kernel.org
+Cc: Hillf Danton <hdanton@sina.com>, 
+ "David S. Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>, 
+ Xie He <xie.he.0141@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ Eric Dumazet <edumazet@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Willem de Bruijn <willemb@google.com>, 
+ syzbot+8328573e4d0514392471@syzkaller.appspotmail.com, 
+ linux-doc@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, linux-x25@vger.kernel.org, 
+ syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796145501; l=2021;
+ i=SuperSkidder@qq.com; s=20261125; h=from:subject:message-id;
+ bh=7XmQEfykwsqaZDHi9fsBVhsMV8OOY1zXSj3RY2ZcqQ0=;
+ b=UydGWL3/w+EnMsA+7laXFEFnHA/SLORCXrxAFAIhT0nHPe4wnRCpKxHmpWNUmsIfrCWAXj9Nu
+ iWN3U6SljpvCF+5u1YxnT4iUOAX+eXpHg8UJUI7X3hq4sgGT0C3KnMF
+X-Developer-Key: i=SuperSkidder@qq.com; a=ed25519;
+ pk=HtDU+fHDhp/b7yb+opRFNaSEtNxybJRlJ2dM9BnxMwU=
+X-Endpoint-Received: by B4 Relay for SuperSkidder@qq.com/20261125 with
+ auth_id=1634
+X-Original-From: Yu Gao <SuperSkidder@qq.com>
+Reply-To: SuperSkidder@qq.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-fcs-v3-1-6c355917b17e@birger-koblitz.de>
-References: <20261201-fcs-v3-0-6c355917b17e@birger-koblitz.de>
-In-Reply-To: <20261201-fcs-v3-0-6c355917b17e@birger-koblitz.de>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Birger Koblitz <mail@birger-koblitz.de>
-X-Mailer: b4 0.14.2
 
-Make reception of FCS on AX88179A configuration-dependent.
+From: Yu Gao <SuperSkidder@qq.com>
 
-In contrast to what the name suggests, AX_RX_CTL_DROPCRCERR
-actually instructs the MAC to leave the FCS attached to the end of the
-Ethernet frame when sent by the USB-adapter to the host. This was
-tested for AX88179A as well as on the AX88772D, which behaves the same
-as the AX88179A in respect of this flag, as this refers to MAC
-functionality and the AX88772D is merely a AX88179A with a different
-integrated 100Mbit PHY.
-For the older AX88179, the behaviour does not change.
+lapbeth queues LAPB's indications on rx_queue and passes them up from
+its NAPI poll. Nothing limits that queue, so it grows when a peer
+makes LAPB produce indications faster than the poll delivers them.
+The transmit change later in this series makes that easier to hit.
 
-For AX88279-based adapters, the flag must be set in order to receive
-complete frames, however, the FCS is not necessarily usable, as it
-is only part of the transferred up-to 8-byte padding area, and for
-some frame-lengths only 2 of the 4 bytes of the FCS are transferred
-to the host.
+Drop received frames in lapbeth_rcv() once the queue reaches
+netdev_max_backlog, the limit netif_rx() applied before the commit
+below. The frame is dropped before LAPB sees it, so the peer retransmits
+it and nothing LAPB has accepted is lost. Purge the queue on close, so
+stale entries don't count against the limit after the device is
+reopened.
 
-The AX_RX_CTL_DROPCRCERR flag has no influence on dropping of corrupt
-frames already by the USB adapter.
-
-Fixes: 7d573278f9a5 ("ax88179_178a: Add HW support for AX179A-based chips")
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
+Fixes: 514e1150da9c ("net: x25: Queue received packets in the drivers instead of per-CPU queues")
+Signed-off-by: Yu Gao <SuperSkidder@qq.com>
 ---
- drivers/net/usb/ax88179_lib.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/net/wan/lapbether.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
-index 821ee9cd8ded1b8f1e425bcef493fb175ed30376..353b3a74793084085c42c1068caf5922e0681ad3 100644
---- a/drivers/net/usb/ax88179_lib.c
-+++ b/drivers/net/usb/ax88179_lib.c
-@@ -352,14 +352,22 @@ void ax88179_set_multicast(struct net_device *net)
- 	struct usbnet *dev = netdev_priv(net);
- 	u8 *m_filter = ((u8 *)dev->data);
- 	struct ax88179_data *data;
--	u16 rxctl = 0;
-+	u16 rxctl;
+diff --git a/drivers/net/wan/lapbether.c b/drivers/net/wan/lapbether.c
+index c3630a8..ab71afa 100644
+--- a/drivers/net/wan/lapbether.c
++++ b/drivers/net/wan/lapbether.c
+@@ -39,6 +39,7 @@
+ #include <linux/lapb.h>
+ #include <linux/init.h>
  
- 	data = dev->driver_priv;
++#include <net/hotdata.h>
+ #include <net/netdev_lock.h>
+ #include <net/x25device.h>
  
--	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
-+	if (data->chip_version >= AX_VERSION_AX88179A) {
-+		rxctl = READ_ONCE(data->rxctl);
-+		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
-+			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
-+	} else {
-+		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
+@@ -132,6 +133,16 @@ static int lapbeth_rcv(struct sk_buff *skb, struct net_device *dev,
+ 	if (!lapbeth->up)
+ 		goto drop_unlock;
+ 
++	/* A frame dropped before LAPB sees it is like one lost on the wire,
++	 * and the peer retransmits it. This keeps a peer from growing
++	 * rx_queue without limit.
++	 */
++	if (skb_queue_len_lockless(&lapbeth->rx_queue) >=
++	    READ_ONCE(net_hotdata.max_backlog)) {
++		DEV_STATS_INC(lapbeth->axdev, rx_dropped);
++		goto drop_unlock;
 +	}
- 	if (data->ip_align)
- 		rxctl |= AX_RX_CTL_IPE;
--
-+	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL) ||
-+	    data->chip_version != AX_VERSION_AX88179A)
-+		rxctl |= AX_RX_CTL_DROPCRCERR;
- 	if (net->flags & IFF_PROMISC) {
- 		rxctl |= AX_RX_CTL_PRO;
- 	} else if (net->flags & IFF_ALLMULTI ||
++
+ 	len = skb->data[0] + skb->data[1] * 256;
+ 	dev->stats.rx_packets++;
+ 	dev->stats.rx_bytes += len;
+@@ -352,6 +363,7 @@ static int lapbeth_close(struct net_device *dev)
+ 		pr_err("lapb_unregister error: %d\n", err);
+ 
+ 	napi_disable(&lapbeth->napi);
++	skb_queue_purge(&lapbeth->rx_queue);
+ 
+ 	return 0;
+ }
 
 -- 
-2.47.3
+Git-157)
+
 
