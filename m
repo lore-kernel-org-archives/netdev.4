@@ -1,49 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094025;
-	b=cJkrhMK6Pu9sWlD1eMgvWHuMXgx6aFK8G7LX5qAhc/4/fPpfijwIQ3UZIclUrVZz01YU
-	 eB+lUd+YFpM4q5CAKctU2kswwoBOsG1XNOJ/ayzqnxe0NZKIpnYxxpSbm2gYOcxVCw/ek
-	 6/zKgXr+sgimV5EWVwpwB/CPZhCk1aSEtdt9EoPMl9uMZr2gwBx7ucB4j1OMEbmzXDTSg
-	 Dfca252pBRFtftXMqPad2eBTQmZrOI1j0XTbsF8Al/6r0w0Pt1iaG4oxNJII7F21ll61a
-	 aYqov9/pa2mMyFU4oJ1NhwBhUwRBVIFTMKMY4J4IviP3cw/gkfknfsIX2/N0l63WC3Q==
+	t=1796094165;
+	b=qKkNcDS35XhFqxJZ1ypUlqlt70PDAmUe7o4VGf4+gA9zr8kh5rDM8KQ0YVS8k8EIkpPO
+	 Szmp6a+IOUbSbU+C4vBlMwzibujnJn04oN2cpJDQMeW+eH5B2sL+2/v6iADRwjKA1cI2x
+	 ZFbs0dNQZn8W1nwXr90T13ibf0AeGSeoSP8O63qjuZg47umHhjcpJCcAhUF+u9pz/9j33
+	 8DMEACD3E/okkxZky/2Dq46bwQ9nOWymuf46wq36GLGrxFprKxGfaSUqRhwudpUrkSUlC
+	 65AaCpzEkJgOxd48qF+Un2Q5KwsZOqe/wodiVlcdQFl0wT4yJmMBSwT0TaiGetsc+Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094025;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=/IyET+p/m+U4hPKNdoyow8e9ogx1/W5sSK5xDJiFuDc=;
-	b=oW27sCCkrK1/crZDv2XqwgiMCLuf7/adsH6SdX9n6Oim6Bdq8kYFl1i7cvC6f1XWHupQ
-	 9LgBqzZLk6t9L7XSU37OSW7F3JEx8SjgeT7/Ww5KJfs2Csx1BGpSteIIPyQasE2dWiV7U
-	 LhmAvxsqFnfUbd/jgGT0oubB99azHz6oLohDof3tLEVjlbWaLUaEvWsrGKtoKQBd57S1G
-	 ++z28fULLMkZmgqeQ7L3CAHV9w3PoAUAzLibEwY0jDlZVI3k9gB7fRs9bsEifpNdu6YWS
-	 GcyAubhu4/UzN7LnoMGA2FkDBSSCxmYvrx47epOnhiBLlrres+maqXNEwK+plmdWMIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094165;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XlBLcFJeMb4R/b9DJSZTgjmp1IZkUU7O3v+tAZ8w8EI=;
+	b=k+46/O5lOYs0CttN829doReJ//U3/WZpReClDtNH2Zq4nGc+eyA1ZFnzMurkgZWfcEEv
+	 W8yw55AITYj0Jqv3fZpuqk5E5XZX/FhnEFFJuXcjCcqEfuX4u3XAPhLr/IKod1HAcE2hY
+	 vv3+UQ9pSxx7BeY+MYkrB4/gBJIKscMB57/tuRn0FudVcLEZXLwrJ/rrIrifQ5Xg2R8fH
+	 PGPSnoHc37kquwj5Z4V5rwLuYcPasE3Snib7fNuUU0PosDHgkHeZdJC+i9ROAQuOV6z3b
+	 fZFcb2EJScivYA8kPd5zvq+ay+5hTr2UnEvvmrCeV/7Jck8f1pIXpNhAMZCp8TTZYyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTCYtynF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ep5szvug;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8941B606A680;
-	Tue,  1 Dec 2026 03:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F50606A31A;
+	Tue,  1 Dec 2026 03:02:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTCYtynF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74711F0092F;
-	Tue,  1 Dec 2026 03:00:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ep5szvug
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9E11F00893;
+	Tue,  1 Dec 2026 03:02:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094024;
-	bh=/IyET+p/m+U4hPKNdoyow8e9ogx1/W5sSK5xDJiFuDc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=QTCYtynFkgqVyj+a90qAIO0riSGxugGHLdyU1c8XVa3557yBKeOR/MvEQcuSlcLAp
-	 wzvlQKQihFTdTqMW9gErS2E45JjetZE9HV+xvRebbLnNj41tk0VvgIq2kv/gNVx1h5
-	 x6JQnH95lp78sVZ8eED6VHome20Tc5nP/7+57cCx4BrXWHr4Y0grA/j7jgTECVOn4x
-	 O71JQtVuemtuWPYt7QxnFijXDi4iCAk63tIW/WyWJJ/W2Wcd2CAbb14eO2Z5s+TC9N
-	 jviE/5Ign2qZxbYBnDBIOdsbv15KXLY20X/Re8VkxOBY6NvoxTctbXPxpjDRdd3bEU
-	 8jVMTjEb3vJcg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE88A38068C0;
-	Tue,  1 Dec 2026 03:00:24 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796094165;
+	bh=XlBLcFJeMb4R/b9DJSZTgjmp1IZkUU7O3v+tAZ8w8EI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ep5szvugRdLp/a+P778NH3iUzNDVpTHw/JWA3JCoU0oIAEyOC0rIZqknFRH98Mg2i
+	 CxveKZPi4Q0cMnymhZKdlvSKKqlcxXnW9jnstEKZV9W8SOLrdxc6IXbHfky3uLaNfV
+	 Qr8lKQALfLVaFpnd3PY+Etwhn6YjJUlnCy+ii0FKo4nxWE63RVO1+S6cBRARf42GiU
+	 /jfEcjEDhyKoTF1K4TwrXTPnZ63b/KeyHge5ZGsxKbF3blm0nBeXZ8CUBcJhQ4lIiO
+	 zkUiHm1fK9/al2jj1hZ0qyTbD+hLMRqYoI6ONelX8DFocxfRUwN+tMWdS7eQS6yWRg
+	 9LOKzcG2nqzUw==
+Date: Mon, 30 Nov 2026 21:02:42 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: =?utf-8?B?QXLEsW7DpyDDnE5BTA==?= <arinc.unal@arinc9.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Sean Wang <sean.wang@mediatek.com>, devicetree@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-mediatek@lists.infradead.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Jens Emil Schulz =?iso-8859-1?Q?=D8stergaard?= <jensemil.schulzostergaard@microchip.com>,
+	linux-arm-kernel@lists.infradead.org,
+	John Crispin <john@phrozen.org>, UNGLinuxDriver@microchip.com,
+	Daniel Golle <daniel@makrotopia.org>, linux-kernel@vger.kernel.org,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>,
+	Marek Vasut <marex@denx.de>, Conor Dooley <conor+dt@kernel.org>,
+	Landen Chao <Landen.Chao@mediatek.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Hauke Mehrtens <hauke@hauke-m.de>, DENG Qingfang <dqfext@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	Woojung Huh <woojung.huh@microchip.com>
+Subject: Re: [PATCH net-next 1/2] dt-bindings: net: dsa: nxp,sja1105:
+ Properly apply ports up to 11th port
+Message-ID: <179609416219.4035596.12043024099927951818.robh@kernel.org>
+References: <20261122160907.200727-3-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,50 +76,23 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] octeontx2-pf: handle cn20k_pfvf_mbox_alloc() failure
- in
- otx2_pfvf_mbox_init()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179609402324.4152033.14536434502883640746.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 03:00:23 +0000
-References: <20261120192408.2872793-1-elkin@google.com>
-In-Reply-To: <20261120192408.2872793-1-elkin@google.com>
-To: Elkin Cruz <elkin@google.com>
-Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
- sbhatta@marvell.com, bbhushan2@marvell.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- irogers@google.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122160907.200727-3-krzysztof.kozlowski@oss.qualcomm.com>
 
-Hello:
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Fri, 20 Nov 2026 19:24:08 +0000 you wrote:
-> On CN20K, cn20k_pfvf_mbox_alloc() returns ERR_PTR(-ENOMEM) when
-> qmem_alloc() fails, but otx2_pfvf_mbox_init() assigns hwbase without
-> checking IS_ERR(hwbase). On allocation failure, the error pointer is
-> passed directly into otx2_mbox_init(), which writes reset headers to
-> hwbase + devid * MBOX_SIZE and crashes the kernel.
+On Sun, 22 Nov 2026 17:09:08 +0100, Krzysztof Kozlowski wrote:
+> nxp,sja1110 devices have up to 11 ports in DTS (highest port@a), so the
+> pattern was missing applying schema to the last one.  Fix this by
+> dropping the unit address from the pattern completely and adding proper
+> constrain on the 'reg' property, so child nodes beyond port@a will be
+> properly flagged as incorrect.
 > 
-> In addition, if otx2_mbox_init() fails on CN20K after
-> cn20k_pfvf_mbox_alloc() succeeded, free_iomem: skips
-> qmem_free(&pf->pdev->dev, pf->pfvf_mbox_addr), leaking the DMA mailbox
-> allocation, and if the second otx2_mbox_init(&mbox->mbox_up, ...) call
-> fails, &mbox->mbox is not destroyed.
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/net/dsa/nxp,sja1105.yaml | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
 > 
-> [...]
 
-Here is the summary with links:
-  - [net] octeontx2-pf: handle cn20k_pfvf_mbox_alloc() failure in otx2_pfvf_mbox_init()
-    https://git.kernel.org/netdev/net-next/c/1fdb3da048ab
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
