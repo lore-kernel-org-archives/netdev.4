@@ -1,72 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147201;
-	b=Q2WYMW8n/2bAQ6yd1i4ghleDOcwqeWNkDmpEywYJOpJUpcQbTAoVpAViOGY02s6wNYkD
-	 BjZjIAGYVwSFLy/vI177A/adGSs5e9ko/bK+z14UoDASU1erFeg5okaMXGrgqI36sTEGd
-	 2E1n44WYyC7oMBPTBIN9lepz6Ex7+Rf1DUJ4SKnU/ZDbN6UJ3HXDaQPZFqd1alfSJ0jy2
-	 DPFOd76rz5tj7ZZIlqQGnRgf8UAbLD2xP6QYJnfYJzOB7/rFZP1OSlYJCaeUWQQHcJLLz
-	 S+oBmjv5dcXdr3cbhYCcdKgh2FV2a9C5btPUziRbi/QTemmFI1i2XtfaJZSBnjWy7bg==
+	t=1796148440;
+	b=gW3bN7BKpRKHh3kV60OempfjKI016ZzAgXEIwzLy8NnzQ9zS6a23S/erJCuj51Ry4sxz
+	 m2xHw0WGS4UCmT9qvxOKyAyrlthsDJ2aVXFBHGTk2xP36pj7ool3cKoY845NWv146Z1nj
+	 PH+VSdbgnQ7au8aqH9o5YzJC505H8/qtPF3c8/6Uqe43n2/U+VLDz6m/vq/FZM1U1UNA/
+	 2aqXj4vyapFgA6D7VPkHz7rdJfzVdaOk8S6EA7aVhsKJXpNejAoD8MGzAh34WFzfzc8zR
+	 zOWGkAaXqhM1+NuoT/vrHXzZ/ioE6IJfj3N97ImII2OQWWfLKcESSa3BS+AyUaCf1OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147201;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=isiABbeCiFStd7zfxykBOdMJAViGeLMuwPwc2oA1hlg=;
-	b=CLlrc2RHUrsYBOKvL/04a0oEik3ThXchlvxVl8GQY37cL3rzxqB4+dBgg/8iMY9MjPwm
-	 FROWHa9x3/mzHzVN+lkvjEbKE8+7q+UMtngddEIjr6vWY7ctgI9FwO7F4HG7T1Sjwfx0J
-	 y5+SA4y2oLudQoNOp0eJ8QHYR9d9I7/OeDcuP30cSwlxehl/H2ltvW+bl3K7coG5jrwSJ
-	 IZH8sVOEckkWXH6x68dQzW5fiyH7HQIfhcuHOH0xC59emSME1m7hUC2Jx1EeAlOcSzh25
-	 OHCPM6zU8HgYrECEHY7sYZlEdlGg8bhbOdzTA8j+EOSrCi1Sx3C+2s1BtE3wACo/v5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148440;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zoPVagDJEqg93RjUZpzvXNArsBMk9ucF/ejlJBcFgFo=;
+	b=XIh3D5os4N/NOkS05v8MBKdZie5XUPY4sqi70KN+lTwhs4gSTL0Oi31k6L5Ri9zb1QMi
+	 IEWrpBbotwhQuq6l8E0ZoD1Ey4v/2It3xUgdgh+24UY7MmLl+/SF91BYabSRVJhULoLfv
+	 lizJWUdx+IQqbSN1h4cxnNGSPTN8byzpLSulbpZB3C0zWMZu5yFIKBK7hB9bAQzL007uQ
+	 BOwoCEE930EMWtVYa/rfQp3CFPDD0ymnQA7dU0OQkRB9P+puSE7xfdGz8SP9ivaUOf5aB
+	 rYBBrqCMnoqhcBYvRGQQ6YRn7CW8p62rgT8Ce/5xdJ7vNuQpnIcyeRDXXj1RZyvvaIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JXZXaBuG;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDs9zlz0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFE2606A332
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFE2606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777F0606A320;
+	Tue,  1 Dec 2026 18:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JXZXaBuG
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a0f79047so13355186eec.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 09:46:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796147201; x=1796752001; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=isiABbeCiFStd7zfxykBOdMJAViGeLMuwPwc2oA1hlg=;
-        b=JXZXaBuGD0wZg/dCw2xOxvPx8EhN13axZQxovuMfNnYpYytR5lnCZYDEBZj1dkVz5c
-         hZzwTg2/U0S6nv7vsMoJWcUQR6+WHzwbXqbfzdyDZ494HOK1KAwpXX85BG26E1HiHKTn
-         KfrhM1Fqv48Ga7A/M6QEOyAlFEtOZyhRrmoflGMFuW3B7ul9GCyaZ+a8qBTgdyHrYjPe
-         7o4R09dp6vkslHd2bm27HMC7RvflqwERVzBU10H+GXgnKuiOIwAv+3JsYPIKGv9pbP/P
-         8KqX65fyc5Gww+i4AwP2WrZx7CQc88++AavxfvifZ7k0SSLdk58z5h5mPiTLW0PRIIc7
-         y3EA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796147201; x=1796752001;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=isiABbeCiFStd7zfxykBOdMJAViGeLMuwPwc2oA1hlg=;
-        b=DVQqHoYkumyuD6xvtF3C0RUyr7xLGFRNBv7RV7SZcNEanZ0/4q5snXfkIONwddefZx
-         HxcdLNqHPzG78KRYbUZE+L4aVMAwwrrVZhCSK6wtDCus906wKJb6QpYDaa3UFTHEz0Ex
-         5PHWFdKU1D8hGp90gHHUd2JcyvoEzscH+OpZKz3/pkpHlaLfP9vmuG0CmrLwcUDDonvU
-         XNTg3NtIwhbtvJZowmWwBqIUSKMn32VzTdbf22DfEm7dCKdeYVbRni6kDsF/KBHC8FGc
-         Too+2wksp/Y+GWUYnkAYK4YgYHcoR8copfIEV+8ZMGSAAXsfPZw0DVSV3D6UOMozkeJh
-         N2Ww==
-X-Forwarded-Encrypted: i=1; AL+hErHrt+D3qHB8tSmVGNMzJgzHtlO5Uz0GaEz7pW2o1H2XNNPKtRuQ3RQjxKexBoGeFPIzpX9mCdU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kBCyHvgdkBtIz8pMcNb/jH/M546FoILEs2S3g3XeeK99b0wC/
-	XE1n+5JLOukMSbo2xEU9FxebiJClwCdWt4RE8RIZ8bHV8eshyvjfia0lZSYKPXQu54B/HAlmfK/
-	UrDFJs4q82w==
-X-Received: from dycc21.prod.google.com ([2002:a05:693c:60d5:b0:36d:8068:9180])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:bf11:b0:368:7c2d:a612
- with SMTP id 5a478bee46e88-3856fe59b16mr36601485eec.10.1796147200114; Tue, 01
- Dec 2026 09:46:40 -0800 (PST)
-Date: Tue,  1 Dec 2026 09:44:40 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDs9zlz0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257551F000C1;
+	Tue,  1 Dec 2026 18:07:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796148440;
+	bh=zoPVagDJEqg93RjUZpzvXNArsBMk9ucF/ejlJBcFgFo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CDs9zlz07s7mMzAR8n7lAiituyM5pl8YVxWgXE+A813hM+/ujL5qDZS/BM0+kyH5v
+	 jiu+97731+7UjsFarxBijxrZJVj82FpnAP7bq6Ox1s8MZVV3iWIXLFsupFtM/EbhxF
+	 887/PVmocwWWctbpnCikMteGbPNTF5Cvy1VMaz+bQI7zxSOV234t8KZ/aQv9vucv1Y
+	 ogZv+H9O2frg2BdNfM8xwlzd02uvR0gW0NTgVtH5jcIgK/cg/PX4wsFjMoTeRMgpTt
+	 6vqqCQKE9MRjyTYJFMi4+ehm+2mSTO4LOFNw2N+zge0QglPpDf9aZCDoakEX3FFVDs
+	 cxju440+XMZGg==
+Subject:
+ Re: [PATCH net-next v2 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
+From: netdev-bot+sashiko@kernel.org
+To: jszhang@kernel.org
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Date: Tue, 01 Dec 2026 18:07:18 +0000
+Message-ID: <179614843869.3146.7643212432340611203@kernel.org>
+In-Reply-To: <20261130165639.12839-2-jszhang@kernel.org>
+References: <20261130165639.12839-2-jszhang@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,324 +66,191 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201174440.1437470-1-irogers@google.com>
-Subject: [PATCH net v2] sctp: Fix uninitialized new_value in custom sysctl handlers
-From: Ian Rogers <irogers@google.com>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, Xin Long <lucien.xin@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, linux-sctp@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-proc_sctp_do_rto_min(), proc_sctp_do_rto_max(), proc_sctp_do_auth(),
-proc_sctp_do_udp_port(), and proc_sctp_do_probe_interval() point
-tbl.data at an uninitialized stack variable new_value before calling
-proc_dointvec() on writes.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-proc_dointvec() can return 0 without writing to tbl.data, for example on
-a zero-length write (*lenp == 0) or a write at a non-zero file offset
-ignored by proc_first_pos_non_zero_ignore(). When that happens,
-proc_sctp_do_auth() stores uninitialized stack bytes into
-net->sctp.auth_enable and sctp_sk(sk)->ep->auth_enable (leaking them on
-the next read), while the remaining handlers validate and apply
-uninitialized stack bytes if they happen to fall in range.
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-Address all five handlers without introducing data races or stale
-writebacks on ignored writes:
-- Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-  proc_dointvec_minmax(), which validates against extra1/extra2 and
-  leaves the target unchanged on ignored writes.
-- In proc_sctp_do_auth() and proc_sctp_do_probe_interval(), return early
-  on reads (!write), initialize old_value and new_value via READ_ONCE(),
-  and only update the sysctl with WRITE_ONCE() when new_value !=
-  old_value.
-- In proc_sctp_do_udp_port(), return early on reads (!write) and hold
-  sctp_sysctl_mutex across new_value = net->sctp.udp_port and
-  proc_dointvec(), writing back with WRITE_ONCE() only when new_value
-  changed.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Converting other readers of these net->sctp fields outside sysctl.c to
-READ_ONCE() is left for a separate change.
+- [Medium] The binding does not say how the RGMII/RMII transmit clock
+  follows link speed.
+- [Low] The example in
+  Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml cannot be…
+- [Low] The 'syna,syscon' property does more than its description says.
+- [Low] The binding defines 'resets'/'reset-names' (lines 56-60), and the
+  example wires a dedicated SoC reset line (RST_SOC_GETH1), but neither…
 
-Discovered via Clang's -Wconditional-uninitialized on an x86_64
-allyesconfig build; Gemini assisted with triaging the warning, drafting
-the fix and commit message, and writing the QEMU test scripts. Without
-this patch on an unmodified kernel booted in QEMU (built with
-CONFIG_INIT_STACK_NONE=y, no kernel modifications or error injection), a
-zero-length write:
+--
 
-  fd = os.open("/proc/sys/net/sctp/auth_enable", os.O_WRONLY)
-  os.write(fd, b"")
+dt-bindings: net: Add Synaptics SL2610 DWMAC
 
-corrupted auth_enable from 0 to -29894, and the same zero-length write
-or os.pwrite(fd, b"1\n", 1) returned -EINVAL on rto_min, rto_max,
-udp_port, and plpmtud_probe_interval.
+This adds a DT binding for the Synaptics SL2610 integration of DWMAC 5.20.
+On this SoC the PHY interface mode and the shared MDC/MDIO routing are
+controlled through system-controller registers. The patch also adds the
+compatible to the common snps,dwmac.yaml schema and adds a MAINTAINERS
+entry.
 
-Build-tested with LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized.
-Runtime-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
-CONFIG_KCSAN_STRICT=y, and CONFIG_PROVE_LOCKING=y: all five sysctls
-preserve their values across zero-length and non-zero-offset writes,
-reject out-of-range and negative inputs, and pass concurrent
-read/write/ignored-write stress with no KCSAN or lockdep reports in
-SCTP. Also ran tools/testing/selftests/net/sctp_vrf.sh (all 24 IPv4 and
-IPv6 tests passed).
+> diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+> new file mode 100644
+> index 0000000000000..eaa8b86dd358e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
 
-Fixes: 4f3fdf3bc59c ("sctp: add check rto_min and rto_max in sysctl")
-Fixes: b14878ccb7fa ("net: sctp: cache auth_enable per endpoint")
-Fixes: 046c052b475e ("sctp: enable udp tunneling socks")
-Fixes: d1e462a7a5f3 ("sctp: add probe_interval in sysctl and sock/asoc/transport")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
+[ ... ]
 
-Notes:
-    v2:
-      - Replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-        proc_dointvec_minmax() (Xin Long).
-      - Return early on reads (!write), use READ_ONCE()/WRITE_ONCE() with
-        new_value != old_value gating in proc_sctp_do_auth() and
-        proc_sctp_do_probe_interval(), and hold sctp_sysctl_mutex across
-        new_value initialization and proc_dointvec() in
-        proc_sctp_do_udp_port() (Willem de Bruijn, Xin Long).
-      - Reproduced the unpatched stack leak/-EINVAL in QEMU with
-        CONFIG_INIT_STACK_NONE=y and verified the fix under
-        CONFIG_KCSAN_STRICT=y, CONFIG_PROVE_LOCKING=y, and
-        tools/testing/selftests/net/sctp_vrf.sh.
-    
-    v1: https://lore.kernel.org/r/20261119170342.1508789-1-irogers@google.com
+> +  clocks:
+> +    items:
+> +      - description: MAC clock
+> +      - description: Peripheral register interface clock
+> +      - description: PTP reference clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: stmmaceth
+> +      - const: pclk
+> +      - const: ptp_ref
 
- net/sctp/sysctl.c | 150 +++++++++++++++-------------------------------
- 1 file changed, 48 insertions(+), 102 deletions(-)
+[Severity: Medium]
+How is the RGMII/RMII transmit clock expected to follow the link speed on
+this SoC?
 
-diff --git a/net/sctp/sysctl.c b/net/sctp/sysctl.c
-index 2b94c211427d..51ab1df526d9 100644
---- a/net/sctp/sysctl.c
-+++ b/net/sctp/sysctl.c
-@@ -45,10 +45,6 @@ static unsigned long max_autoclose_max =
- 
- static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 				 void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos);
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write, void *buffer,
--				size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write, void *buffer,
- 				 size_t *lenp, loff_t *ppos);
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
-@@ -98,7 +94,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_min,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_min,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = SYSCTL_ONE,
- 		.extra2         = &init_net.sctp.rto_max
- 	},
-@@ -107,7 +103,7 @@ static const struct ctl_table sctp_net_table[] = {
- 		.data		= &init_net.sctp.rto_max,
- 		.maxlen		= sizeof(unsigned int),
- 		.mode		= 0644,
--		.proc_handler	= proc_sctp_do_rto_max,
-+		.proc_handler	= proc_dointvec_minmax,
- 		.extra1         = &init_net.sctp.rto_min,
- 		.extra2         = &timer_max
- 	},
-@@ -419,62 +415,6 @@ static int proc_sctp_do_hmac_alg(const struct ctl_table *ctl, int write,
- 	return proc_dostring(&tbl, 0, buffer, lenp, ppos);
- }
- 
--static int proc_sctp_do_rto_min(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_min);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_min;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_min = new_value;
--	}
--
--	return ret;
--}
--
--static int proc_sctp_do_rto_max(const struct ctl_table *ctl, int write,
--				void *buffer, size_t *lenp, loff_t *ppos)
--{
--	struct net *net = container_of(ctl->data, struct net, sctp.rto_max);
--	unsigned int min = *(unsigned int *) ctl->extra1;
--	unsigned int max = *(unsigned int *) ctl->extra2;
--	struct ctl_table tbl;
--	int ret, new_value;
--
--	memset(&tbl, 0, sizeof(struct ctl_table));
--	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.rto_max;
--
--	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		net->sctp.rto_max = new_value;
--	}
--
--	return ret;
--}
--
- static int proc_sctp_do_alpha_beta(const struct ctl_table *ctl, int write,
- 				   void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -489,22 +429,24 @@ static int proc_sctp_do_auth(const struct ctl_table *ctl, int write,
- 			     void *buffer, size_t *lenp, loff_t *ppos)
- {
- 	struct net *net = container_of(ctl->data, struct net, sctp.auth_enable);
-+	int old_value, new_value, ret;
- 	struct ctl_table tbl;
--	int new_value, ret;
-+
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
-+	old_value = READ_ONCE(net->sctp.auth_enable);
-+	new_value = old_value;
- 
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.auth_enable;
-+	tbl.data = &new_value;
- 
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0 && new_value != old_value) {
- 		struct sock *sk = net->sctp.ctl_sock;
- 
--		net->sctp.auth_enable = new_value;
-+		WRITE_ONCE(net->sctp.auth_enable, new_value);
- 		/* Update the value in the control socket */
- 		lock_sock(sk);
- 		sctp_sk(sk)->ep->auth_enable = new_value;
-@@ -525,36 +467,37 @@ static int proc_sctp_do_udp_port(const struct ctl_table *ctl, int write,
- 	struct ctl_table tbl;
- 	int ret, new_value;
- 
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
-+	tbl.data = &new_value;
- 
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.udp_port;
--
-+	mutex_lock(&sctp_sysctl_mutex);
-+	new_value = net->sctp.udp_port;
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
--		struct sock *sk = net->sctp.ctl_sock;
--
--		if (new_value > max || new_value < min)
--			return -EINVAL;
--
--		mutex_lock(&sctp_sysctl_mutex);
--		net->sctp.udp_port = new_value;
--		sctp_udp_sock_stop(net);
--		if (new_value) {
--			ret = sctp_udp_sock_start(net);
--			if (ret)
--				net->sctp.udp_port = 0;
-+	if (ret == 0) {
-+		if (new_value > max || new_value < min) {
-+			ret = -EINVAL;
-+		} else if (new_value != net->sctp.udp_port) {
-+			struct sock *sk = net->sctp.ctl_sock;
-+
-+			WRITE_ONCE(net->sctp.udp_port, new_value);
-+			sctp_udp_sock_stop(net);
-+			if (new_value) {
-+				ret = sctp_udp_sock_start(net);
-+				if (ret)
-+					WRITE_ONCE(net->sctp.udp_port, 0);
-+			}
-+
-+			/* Update the value in the control socket */
-+			lock_sock(sk);
-+			sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
-+			release_sock(sk);
- 		}
--
--		/* Update the value in the control socket */
--		lock_sock(sk);
--		sctp_sk(sk)->udp_port = htons(net->sctp.udp_port);
--		release_sock(sk);
--		mutex_unlock(&sctp_sysctl_mutex);
- 	}
-+	mutex_unlock(&sctp_sysctl_mutex);
- 
- 	return ret;
- }
-@@ -564,23 +507,26 @@ static int proc_sctp_do_probe_interval(const struct ctl_table *ctl, int write,
- {
- 	struct net *net = container_of(ctl->data, struct net,
- 				       sctp.probe_interval);
-+	int old_value, new_value, ret;
- 	struct ctl_table tbl;
--	int ret, new_value;
-+
-+	if (!write)
-+		return proc_dointvec(ctl, write, buffer, lenp, ppos);
-+
-+	old_value = READ_ONCE(net->sctp.probe_interval);
-+	new_value = old_value;
- 
- 	memset(&tbl, 0, sizeof(struct ctl_table));
- 	tbl.maxlen = sizeof(unsigned int);
--
--	if (write)
--		tbl.data = &new_value;
--	else
--		tbl.data = &net->sctp.probe_interval;
-+	tbl.data = &new_value;
- 
- 	ret = proc_dointvec(&tbl, write, buffer, lenp, ppos);
--	if (write && ret == 0) {
-+	if (ret == 0) {
- 		if (new_value && new_value < SCTP_PROBE_TIMER_MIN)
- 			return -EINVAL;
- 
--		net->sctp.probe_interval = new_value;
-+		if (new_value != old_value)
-+			WRITE_ONCE(net->sctp.probe_interval, new_value);
- 	}
- 
- 	return ret;
+The binding lists only stmmaceth, pclk and ptp_ref. The example maps
+stmmaceth to CLK_GETHRGMII1.
+
+In the later patch "net: stmmac: Add glue layer for Synaptics SL2610 SoC",
+syna_dwmac_probe() sets only these two hooks:
+
+	plat->init = syna_dwmac_init;
+	plat->set_phy_intf_sel = syna_dwmac_set_phy_intf_sel;
+
+The glue sets no plat->set_clk_tx_rate and no clk_tx_i. Because of that,
+stmmac_mac_link_up() never adjusts a TX clock:
+
+	if (priv->plat->set_clk_tx_rate) {
+
+Some integrations, such as Rockchip, i.MX or T-HEAD, need software to
+switch the TX clock between 125, 25 and 2.5 MHz. If SL2610 does too, would
+RGMII links at 10/100 Mbps fail to pass traffic? Adding the clock later
+would also change the binding ABI.
+
+If the hardware derives the TX clock from the MAC speed signals on its
+own, could the binding say so?
+
+A separate point: stmmac uses the stmmaceth clock rate as the CSR clock
+when it computes the MDC divider. CLK_GETHRGMII1 may be the RGMII
+interface clock and not the CSR clock. In that case, could the MDC divider
+for the shared MDIO bus be computed from the wrong rate?
+
+[ ... ]
+
+> +  syna,syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: Phandle to the SL2610 system controller.
+> +          - description: Offset of the Ethernet interface control register.
+> +            enum: [0xa18, 0xa3c]
+> +    description:
+> +      Phandle and register offset used to configure the Ethernet PHY
+> +      interface mode.
+
+[Severity: Low]
+Does this description cover everything the property is used for?
+
+The commit message says "the routing of the shared MDC/MDIO signals are
+controlled through system-controller registers". This description only
+mentions the PHY interface mode.
+
+In the later patch "net: stmmac: Add glue layer for Synaptics SL2610 SoC",
+syna_dwmac_init() also uses the same offset (0xa18 or 0xa3c) as a MAC
+instance ID. It then sets the MDIO master-select bit in a separate,
+hardcoded syscon register, SYNA_TW_PORT_CTRL (0xa04). It does this only
+for the MAC whose mdio child is present and available:
+
+	return regmap_update_bits(dwmac->regmap, SYNA_TW_PORT_CTRL,
+				  SYNA_MDIO_MASTER_SEL, mdio_sel);
+
+This works at runtime, because the driver programs the mux before
+stmmac_dvr_probe() registers the MDIO bus.
+
+Could the binding document that the offset also selects the MDIO master?
+It could also say that the controller with the enabled mdio child takes
+over the shared pins through the syscon. This could go here or in the
+top-level description of the shared bus.
+
+[ ... ]
+
+> +required:
+> +  - compatible
+> +  - clocks
+> +  - clock-names
+> +  - syna,syscon
+> +  - phy-mode
+> +
+> +dependencies:
+> +  resets: [reset-names]
+> +  reset-names: [resets]
+
+[Severity: Low]
+Should resets and reset-names be required here?
+
+The example wires a dedicated SoC reset line (RST_SOC_GETH1) for the MAC.
+The dependencies block only makes the two properties appear together, so a
+node with no reset still passes validation.
+
+stmmac gets the stmmaceth reset as optional in
+devm_stmmac_probe_config_dt():
+
+	plat->stmmac_rst = devm_reset_control_get_optional(&pdev->dev,
+							   STMMAC_RESOURCE_NAME);
+
+The SL2610 glue driver does no reset handling of its own.
+
+Suppose such a DT is used and firmware left the GETH block in reset, for
+example on a second MAC the bootloader never touched. Would stmmac then
+access the DWMAC registers while the block is held in reset, and fail to
+probe or fault on the bus?
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/syna,sl2610.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/reset/syna,sl2610-reset.h>
+> +
+> +    ethernet@f7a06000 {
+> +        compatible = "syna,sl2610-dwmac", "snps,dwmac-5.20";
+> +        reg = <0xf7a06000 0x2000>;
+> +        interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "macirq";
+> +        clocks = <&clk CLK_GETHRGMII1>, <&clk CLK_GETHRGMII1SYS>,
+> +                 <&clk CLK_GE1_PTP_REF>;
+> +        clock-names = "stmmaceth", "pclk", "ptp_ref";
+> +        resets = <&rst RST_SOC_GETH1>;
+
+[Severity: Low]
+Do these clock and reset headers exist yet?
+
+Neither include/dt-bindings/clock/syna,sl2610.h nor
+include/dt-bindings/reset/syna,sl2610-reset.h exists at this commit, and
+no later patch in the series adds them. CLK_GETHRGMII1, CLK_GETHRGMII1SYS,
+CLK_GE1_PTP_REF and RST_SOC_GETH1 are not defined anywhere in the tree.
+
+dt_binding_check runs each example through cpp. Won't it stop with a "No
+such file or directory" error on this binding?
+
+If this depends on a pending SL2610 clock/reset binding series, could the
+commit message say so? Another option is to use plain numbers in the
+example in place of the macros.
+
 -- 
-2.56.1.839.g22a8290db9-goog
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130165639.12839-1-jszhang%40kernel.org
