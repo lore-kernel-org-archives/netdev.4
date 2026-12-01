@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113465;
-	b=qmw972+v1kXGCJiu6ClD8Q/IbYWBhWjJJOm4XWEVu13ORaHP1qhpVVsFAUV4O6LXVXXI
-	 2kvr9q/R4mT6F+3SHZfKRjdY5GiT57VubGXatxPUYegBJfNs7VDKmh1Yu5V6LTeQ0Qqos
-	 F6QTtOcQsh9xgor0Ko64E9hN3Yg3CmgHR1ewSH9XcvisjXrxZptzZsjbq3P9UWK3zi2IG
-	 MNyt23qlnt6fYSrdorizXHf5MOa0qgVOaQfDG2YjXPHwmpCtotiFbTVvnriCse3UjeUcM
-	 YTR1m+cOm0m9YM1ke1jj10ukB22MUn5TOH59C6rt4ZLcwXH4Z7UCOrqf4hqzcAf1eeg==
+	t=1796113729;
+	b=PZldZOja1YqfpKQG5igLIaOWEV2lvnKN0iT9MJIl0MFoLkOXfqMlSrQrobG01tyhghGC
+	 mA1nvMHkVkrLLwgAabCWCAKbvCpEiONmIzNdJdwWRI3Nhh32CxtumUfE59p4f4Oulh5SS
+	 P57HC8CIPCp16Bct2pyBQtAGK5Pfhp7Fn4MDybl1uWax5XlqYOLRO2d0q0pU6O9Cp07/8
+	 AzCdPW3KNVdusR3BkPS4s0njnErUhJj0x5P+xff8Q9Gb+8TD8LGz3f4llFvmVeHTdqkhh
+	 vQTmg/9OqyW+AFPQuTbfIRxn3XuiFAtIY4UIqBfIWBcDrGsBdYRDyrKSJu02emNCifA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113465;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=2s4KlUy7kTwwkWYZZeXcz7ait5nlGL8rbzBtBE+cXE8=;
-	b=NHOCGdkyl0E4HC37IKuURUjWIFxQfxG36doh7n9ehLQAQ8IUdHpMqtB6yDvBPvINratz
-	 c9jix0NIk4BLZ1AgeP9MQYU1H5FyGDS7KCEnf7J2Ntdw9j7cHO/ZVENj3nvSL2NGN1g+T
-	 bZTfNMPUrqMuAqnM3QQxRbr8FK9s2qVLwUxRLKXo/4lIxKPfU+51QWYljirCZ9r1aknOi
-	 Pq2ON25jtzkqoOf1+GUKxVlBdZTtuPfX3Dg87WPY+ryhtmFm+8+HZTgIzW1gdkf50KMAk
-	 xBm5ll1Wq91JCgVwwNgYJu/55EgCsRgJpyM6N3RQ2t4vyx7XAsUvTgDPVf26bn8DXEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113729;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=s9F4q6ypBgdnrMVgS6C3liToSzG4ditXll+ARLearX++ACEZiyMfKWbSxsmG+c5nN8q4
+	 LXvPy6OP2dsNW/hCwlCApd+vVC/AlfgWnNHptjtPQSCbvZwU6ocbVXWjW4wyzDfk+JLsT
+	 MVUOCZpfgu03mRZFOgeKK0qh8pb8Eka0b7KT8mN4gSbg6EuRHAcJZAmE8HzZfrpNzmb4n
+	 RxppqhWXGApxmg3fZ2B45q8ehmE1VwmI5meexWLpePCRFwsbzpwrMBTu31oQM337+S5io
+	 DckV7l/wRVJJY83nwB7corKQpvHGfIYvtkW5s/Q/RvHwVp9wwmqzd1SS9EaQyT3D5Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=Rn37afR0;
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id E8EA2606A325
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:24:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8EA2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V83EqTtX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56209606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:28:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=Rn37afR0
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: lirongqing <lirongqing@baidu.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
-	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S
- . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Dave Ertman
-	<david.m.ertman@intel.com>, Daniel Machon <daniel.machon@microchip.com>,
-	<intel-wired-lan@lists.osuosl.org>, <netdev@vger.kernel.org>
-CC: Li RongQing <lirongqing@baidu.com>
-Subject: [PATCH net] ice: Fix uninitialized ndlist in ice_lag_rebuild()
-Date: Tue, 1 Dec 2026 16:24:02 +0800
-Message-ID: <20261201082402.2986-1-lirongqing@baidu.com>
-X-Mailer: git-send-email 2.17.1
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V83EqTtX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43FFC1F0092A;
+	Tue,  1 Dec 2026 08:28:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796113728;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=V83EqTtXFyE1ZMac1smq0y0FkYE8+hckuraZX9C4lVxTx7UUJyOMU9pgkY9bB1r/T
+	 nJZIxXHKWb8nmPhM3mgllldlkxD8Q8VFcnD5U0GjOrLZCx2OM96mknig8i2U/xYgeM
+	 rLGw8Mg0OwlX8hn8U8D1g9iCFgJE/141t14/NDPM243aQajdk6N7G1zbz94qRoPRIM
+	 33bEqnoEjpCZqIB6OEKg9eLgXyRRA2tTR+oMGbK7WKA0Rvw3upI11fFCsjKngpU5lt
+	 VLoitziigp15bmimY0VXYgjgM4elfzAPiB3yohwglRu0OjVxOQO+N0W93t+YotOMCM
+	 prbhOb3ZKKyYw==
+From: netdev-bot+sinfo@kernel.org
+To: lirongqing <lirongqing@baidu.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Dave Ertman <david.m.ertman@intel.com>,
+ Daniel Machon <daniel.machon@microchip.com>, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net] ice: Fix uninitialized ndlist in ice_lag_rebuild()
+Date: Tue, 01 Dec 2026 08:28:47 +0000
+Message-ID: <179611372777.3305.14460916534844535223@kernel.org>
+In-Reply-To: <20261201082402.2986-1-lirongqing@baidu.com>
+References: <20261201082402.2986-1-lirongqing@baidu.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,51 +66,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: bjhj-exc10.internal.baidu.com (172.31.3.20) To
- bjkjy-exc3.internal.baidu.com (172.31.50.47)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1796113453;
-	bh=2s4KlUy7kTwwkWYZZeXcz7ait5nlGL8rbzBtBE+cXE8=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=Rn37afR0sHjaCAFiDIsLmextH5jQbmGOZOyUCdHZHRljTJcIH+XBeIfC3KjjT4N0b
-	 A/4rOQP4XR92BBz6eHvlzbA6fV7/252anH7YRQ34EaFUe8D2Dif2wgDTyK8KNjqdr/
-	 Mw7HMWfJceUAPoSUZLMvlD+rowCMFqDMJ7ede1tHRQ7YbPthktXGw2roXlnS3pcMST
-	 9KrKUHso/5NF5iBOmQzZxvc5wOX/WzbiWzc5hfBlSBR61/kho8u0FMj1xl1OQGF++8
-	 kUe2QSNbA2UnJsc1qQKJ8YaY91FNqN/XVS/Xsoa2v6t9GQEnxKYyRSPn2hYTLd6nwG
-	 /n+u1CHPr5tMQ==
 
-From: Li RongQing <lirongqing@baidu.com>
+Hi!
 
-ice_lag_rebuild() only populates ndlist when the local interface is not
-the primary interface of the aggregate, yet it unconditionally passes
-ndlist to ice_lag_destroy_netdev_list() on exit. When rebuilding on a
-primary interface, ndlist.node remains uninitialized, causing the cleanup
-path to traverse garbage stack memory and pass invalid pointers to kfree().
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Initialize ndlist.node prior to acquiring lag_mutex and checking the
-primary interface status so the cleanup path always operates on a valid
-list head.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: 3579aa86fb40 ("ice: update reset path for SRIOV LAG support")
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
----
- drivers/net/ethernet/intel/ice/ice_lag.c | 2 ++
- 1 file changed, 2 insertions(+)
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_lag.c b/drivers/net/ethernet/intel/ice/ice_lag.c
-index 08a17de..18b11ef 100644
---- a/drivers/net/ethernet/intel/ice/ice_lag.c
-+++ b/drivers/net/ethernet/intel/ice/ice_lag.c
-@@ -2706,6 +2706,8 @@ void ice_lag_rebuild(struct ice_pf *pf)
- 	if (!pf->lag || !pf->lag->bonded)
- 		return;
- 
-+	INIT_LIST_HEAD(&ndlist.node);
-+
- 	mutex_lock(&pf->lag_mutex);
- 
- 	lag = pf->lag;
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.9.4
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
