@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.86.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.86.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796087770;
-	b=kzvuDCVgTOW2Z4nUEhjEdcoTowr2ZbDEITX7N+d/ZWegyRIX5ln7lngVTzYJUmw/GdUc
-	 qmLGVPfiqkiAp2t7G9+dPTqZ/YqMs1OkQ2m9dkTFHGzty/Rmi9GfTrsZQ5WRi6Q28PUj3
-	 fYtPzndk14T2dUOcgxZyg0mrA02F+TWUWFJMpj0tv/Q7k6rmrwzpfR7cP1mX3jyDhVN7B
-	 QFPwMu3yuPYlCPb2EdpwEpNMHUPlLMKQeSDRqOEWlpwTzLJcDAVoUqhukHVponEDPWYc8
-	 tZhTCaCf+VTKMJmNiqf3wGRpS5RdBs4YK5ShDy1qZmrxoutWckoMjCl/CwE4T/1e4Wg==
+	b=fO9sOs+iaTsg+9WvNqf4fOqcIueLCjV9Wfutin5QnUDZw+xcV5Inl9Zf/Y+FEV3LUGDr
+	 LdJ5rWv5mkLpurpRcapUnMau9SNTpsSXHPn8vknR60mmecEh8pWKnK3tvoQXdXEVIGVUL
+	 FSgLOtzLBeM7Xl6dPgv5IeEj6viENX8LcvGntXVzqF4+gF3bEqyT3zBNB1sxJDljd9n9P
+	 T9sgFeCX/t1W1UBLonpq6V3ZI17nONLrHcoSHTwh2v2cxOlSty3ftkxF7LTDLQ/WseB8G
+	 s3FLGmA6kGZuBImFBQVe0dRdk7gT3AnTQd7Noa0EDnIU2EB5jdDHgxvB/Lnn5is9XRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796087770;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -15,92 +15,91 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Outbound-Client-TLS:X-Outbound-SMTP-Client:
 	 X-Outbound-Node;
-	bh=KQoR5ZzXWBmAtmpS6/+55YdWWZqj0bnhLgaJBrETYMk=;
-	b=tSewYCpN8fid1ov+XHnsuJ1ZhsAQYE3mR/jlcDDapIsKxqL8X5m+ErFfIb2cV3pTDwGp
-	 2pHa89XZrPgTOxmvVdotv86UMDGuJhB1okoi3NOJutSnYYiWvdTlAqaD/eR7AjgeJPzU7
-	 wJpt72GyWY/R6mpAJ4r4cJ/9+YntfQoo5PejYx8TRn/Q2Cs9uHcqIcykVoHB7DyRZV+dD
-	 PWFI6d5qf/9MGpMl95O4pmaAr7ZFW+0nEs3ZCTx+P9iL9T6LR3F9pXWvGFKXzvtDlhBjQ
-	 gyHkLSjUI02DnD+ACjS5EWI8yievMp8A5JS6Q9V0uJ2Owm0Zwo/dea5s6tQ0tvHa89g==
+	bh=5MKuRoV3BbNzC3nltTbnRmpMvIARxixfyLJjZCdmw9k=;
+	b=mZfmTEfQ6xu8pQ++R33+bqkhAZd2GOG+NRuFVuF+1ihjaHT7A7+d3M4cqpL/y6tHfN1A
+	 teJ+JAEVal45dCvWhXNCdeyX1RT0KQLJIQYxxqCjQhgc4bDyIDVGSLQpQXvR4Yes1pXj0
+	 BUJ4H4+rJ6Ed0P3yOJYCTBnc3gXusd/RzvwT7P/nu30d1y3CCP6ydiWRF3EcP7uVhl1bZ
+	 WIl2/k3cJLAjrjac9rAmuHOlZXMkdFvud4ZbbO3RKC2xGSr5b/xBSZaHGnoRU289PuvTa
+	 6NL5bneWf092LDPE76SFmQzagtCINmoOrpv84uzp9Rzbn31NSbxP7A5dx3oOCnZVb3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cisco.com;
 	spf=pass smtp.mailfrom=cisco.com;
-	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=PjuzRpuG;
-	arc=none smtp.remote-ip=173.37.86.75
-Received: from rcdn-iport-4.cisco.com (rcdn-iport-4.cisco.com [173.37.86.75])
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=ApdUzHrD;
+	arc=none smtp.remote-ip=173.37.86.73
+Received: from rcdn-iport-2.cisco.com (rcdn-iport-2.cisco.com [173.37.86.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756DE606A32A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168D2606A333;
 	Tue,  1 Dec 2026 01:16:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 756DE606A32A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 168D2606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=PjuzRpuG
+	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=ApdUzHrD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=2589; q=dns/txt;
-  s=iport01; t=1796087769; x=1797297369;
+  d=cisco.com; i=@cisco.com; l=2648; q=dns/txt;
+  s=iport01; t=1796087770; x=1797297370;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=KQoR5ZzXWBmAtmpS6/+55YdWWZqj0bnhLgaJBrETYMk=;
-  b=PjuzRpuG/PXFc/ZOCq/S/NxG7kYOj9mWLe78bdZzlad958/NexUnCvhP
-   30BrSVH6LQ2H8O7J9lO8/LHT1kMkwPtNOV/2R1xm4FseEWJn3JCut+E0B
-   XxpbX5GvSfwhwB+cv3Tbt8uFxxlbdTOvnAIQjNJT8LTa/i7m0WoXhtevv
-   08Kq8Wz45YbieXJdfM512EJdvWVuKUjziNQdk5zPien7QX9NyKqdB+L4I
-   ndaJ08HVqbF/15Y8BDC8kynqlYJXC4m4PGJesAvtQMBSyiK/zTsxH28ot
-   0SKnPcgOSAWCrq2X1MXGNZ1fHSNkbGQOPoyu+G23eTzsgcEtk4MVQenm1
+  bh=5MKuRoV3BbNzC3nltTbnRmpMvIARxixfyLJjZCdmw9k=;
+  b=ApdUzHrDR9hIiIhFaHIdNsJwMQE95vC/jtagHh/6EbiRhkYF6EpokIHM
+   +hdDGyrrdOAK92ekUJsHTd7w1M5zZHYDdfYCvzKluqMI3J32CmFeF3nqy
+   aU7NiUtgDYugeo99sVoMn/tt51hJ/zCCE3UYjvbSQ0e7mDMWNtHDzJkus
+   23g2qzurreCI1ngUdbYTUfoHHOeyVCMbKKMrhEQAt4pP7ngIiMItg4nYp
+   dH6X954nGEewmhy8o693u6rI+Uliy/tUiAaGLvlAvjHHPi4Kqi6Qzaxp5
+   a+qsCa9KWxJDDE121Y26AKRkVpqVvyv6iwy1tnyKrMcNZmR+Dus1vrNt6
    A==;
-X-CSE-ConnectionGUID: K/BkmzjKQKOSjbz/P/PRCQ==
-X-CSE-MsgGUID: ieHNSxQGQda8lM10Q+DVTg==
-X-IPAS-Result: =?us-ascii?q?A0BFAgC6Hg5r/5D/Ja1aglmCV4FVQ0mEV49TgiGeLIF+D?=
- =?us-ascii?q?wEBAQ9RBAEBhQUCjiMCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBAQECA?=
- =?us-ascii?q?QcFgQ4ThlyQEwIBAyMEUhAlAiYCAkYQEAmDAoJ1A7ocen8zgQGEftlLgWgBC?=
- =?us-ascii?q?xQBgQouhXSCbgGBcYQJhH4nG4FJRIEVg2qFEIMPgmoEgg2BDxKEdIMZkRkJP?=
- =?us-ascii?q?4ECHANZLAFVEw0KCwcFY4EFAzUSKhVuMh2BIzsXL1gbBgWBHIEHBBOBEoEDW?=
- =?us-ascii?q?4ErJl0BIYEGgXYCglGCAAIBRkEOB0VTCSVDEkckIggSCQETGiwKgRo1PAkmP?=
- =?us-ascii?q?xUMZwgDGgVAAh8IAg0McjkQMBwkLwUXJjwbB4EMJx0bFw4CKAYVIQtuGA1IE?=
- =?us-ascii?q?Sw3FRkEPQFuB5Q0gx49PgkKgkUiPJJsAYMrAUmNXWuhEYQrgWigEAEyl2qTC?=
- =?us-ascii?q?ZkIqUaBaDyBWTMaCBsVgyJTGQ+OLhbSOyYyPwcCBw8Ck3EBAQ?=
-IronPort-Data: A9a23:zDIjj6jcEDZ2qLILu5VwOOtTX161XxAKZh0ujC45NGQN5FlHY01je
- htvDW+EPP3cNGOjLdp1aouw/E8EuZfQyNFiTAc/ry1mHi5jpJueD7x1DKtf0wB+jyHnZBg6h
- ynLQoCYdKjYdleF+FHwdOCn/SMhvU2xbuKUIPbePSxsThNTRi4kiBZy88Y0mYcAbeKRW2thg
- vus5ZeAULOZ82QsaDxNsvnb8EkHUMna4Vv0gHRvPZing3eG/5UlJMp3Db28KXL+Xr5VEoaSL
- 87fzKu093/u5BwkDNWoiN7TKiXmlZaLYGBiIlIPM0STqkAqSh4ai87XB9JAAatjsAhlqvgqo
- Dl7WTNcfi9yVkHEsLx1vxC1iEiSN4UekFPMCSDXXcB+UyQqflO0q8iCAn3aMqU7vcx0BHNM1
- sU7DwsPZALEv6WO+pmCH7wEasQLdKEHPasFsX1miDWcBvE8TNWbHOPB5MRT23E7gcUm8fT2P
- pVCL2EwKk6dPlsWZgt/5JEWxI9EglHkeiFZs1KWpYI84nPYy0p6172F3N/9J4HTGZsOxR/Az
- o7A12X0IjchJOWw8DaMonaJ37f23g/FZI1HQdVU8dYv2jV/3Fc7BBQIWF6TrfCnh0u6XNxDb
- UoZ5kIGtqQ83EKsS9j2XxCm5nuJ1jYeXNpWVeMz8x2EwKfS7y6WA2EFSnhKb9lOnMo/Tj0n1
- BmHntHgAT9or6aWSFqc8KuZqXW5Pi19BWoLaikZVk0G6sPnu5o0iDrOSMpuFOi+ididMT35x
- TGHqAA/gLoehNQB0LX9+13b6xqlvYThTQMv4AjTGGW/4WtRaYK4YoW65ETz7vtaKoudCF6bs
- xAsm8GB78gNAIuLmSjLR/8CdJmp4OyAKxXfjERpEp1n8C6ik1agYIpZyDJzPkFkNoADYzCBS
- FTTpApRzJxeJn2naelweY3ZI80swbLtCpfjW+zYY8RmZoV3ckmM/ElGfUea0mbsuFIhnaE2J
- dGQdsPEJXwCB4x5wzesAeQQy7kmwmY532y7bZT6yQm3lLmTfniYTZ8bP1aUKOM09qWJpEPS6
- dk3H8+LzQhPFe7lby3Z7YMIMXgUInUhQ5P7scpacqiEOAUOMGcsF/Pc35s/dIF/2adYjOHF+
- je6QEAw9bbkrWfMJQPPbjVob6niGM4g63k6Jicre12v3hDPfLqS0UvWTLNvFZFPyQCp5acco
- yUtEylYPslydw==
-IronPort-HdrOrdr: A9a23:DzorbakDck4zPL5CWiSXScIqcnHpDfIK3DAbv31ZSRFFG/FwWf
- re+MjzsiWUtN9xYh8dcL+7VZVoLUm3yXcx2/hyAV7AZmbbURWTTL2KhLGKq1bd8m/Fh41gPM
- xbH5SWZueAaGSS9fyKhzWQIpIH3MSN9ryuiKP1yndgShwvVoRbhj0JbDpy1iZNNXF77V1TLu
- vk2vZ6
-X-Talos-CUID: =?us-ascii?q?9a23=3ACMV5UWlT/eBZoFfqd2hjvmJwNfTXOV6a5nTVMU2?=
- =?us-ascii?q?bMEVOc7+fWxiov5teuPM7zg=3D=3D?=
-X-Talos-MUID: 9a23:wwiNaQrCj7C73u3pr30ezzBvFOFT852BMUwEwZEj4pG9dgBOBzjI2Q==
+X-CSE-ConnectionGUID: k77sshsQRqSLsE5faK3PpQ==
+X-CSE-MsgGUID: V+ZMrR9jQeqDKaKX03P2ig==
+X-IPAS-Result: =?us-ascii?q?A0BDAgC6Hg5r/5D/Ja1aglmCV4FVQ0mEV49ToE2Bfg8BA?=
+ =?us-ascii?q?QEPUQQBAYUFAo4jAiY0CQ4BAgQDAgMBAQEBAQEBAQEBAQEKAQEFAQEBAgEHB?=
+ =?us-ascii?q?YEOE4ZckBMCAQMjVhAlAiYCAkYQGYMCgnUDuhx6gTKBAYR+2UuBaAELFAGBC?=
+ =?us-ascii?q?i6FdIJuAYFxhAmEficbgUlEhH+FEIMPgmoEgxwSmSYJP4ECHANZLAFVEw0KC?=
+ =?us-ascii?q?wcFY4EFAzUSKhVuMh2BIzsXL1gbBgWBHIEHBBOBEoEDW4ErJl0BIYEGgXYCg?=
+ =?us-ascii?q?lGCAAIBRkEOB0VTCSVDEkckIggSCQETGiwKgRo1PAkmPxUMZwgDGgVAAh8IA?=
+ =?us-ascii?q?g0McjkQMBwkLwUXJjwbB4EMJx0bFw4CKAYVIQtuGA1IESw3FRkEPQFuB5Q0g?=
+ =?us-ascii?q?iJ8gQQLghMxlnYBSY1da6ERhCuBaKAQATKEBJNmkwkumFqCWaZtgWg8gVkzG?=
+ =?us-ascii?q?ggbFYMiUxkP4H8mMj0CBwIHDgMLk2YBAQ?=
+IronPort-Data: A9a23:Fwz/2qsPekMSEJTqhAI3OCLdqefnVGleMUV32f8akzHdYApBsoF/q
+ tZmKWnVbKzcN2vye4gnbtu+90MG6MeHmNMxQQVsqX8yFnxAgMeUXt7xwmUckM+xwmwvaGo9s
+ q3yv/GZdJhcokf0/0nrb/656ykmiMlkf5KkYMbcICd9WAR4fykojBNnioYRj5Vh6TSDK1vlV
+ eja/YuFZzdJ5xYuajhKsvvY8Es11BjPkGpwUmIWNKgjUGD2zxH5PLpHTYmtIn3xRJVjH+LSb
+ 47r0LGj82rFyAwmA9Wjn6yTWhVirmn6ZFXmZtJ+AsBOszAazsAA+v9T2Mk0NS+7vw60c+VZk
+ 72hg3AfpTABZcUgkMxFO/VR/roX0aduoNcrKlDn2SCfItGvn3bEm51T4E8K0YIw+bkoGnpO7
+ sUiMQspdT3eieuVm4qjc7w57igjBJGD0II3oHpsy3TdSP0hW52GG/qM7t5D1zB2jcdLdRrcT
+ 5NGMnw0M1KaPkAJYwtLYH49tL/Aan3XaDREqUmVpqof6GnIxws327/oWDbQUoHRGpwFwR/J+
+ Aoq+UzHQSM/LubOywOI616Pj8z/xXjDAoMdQejQGvlCxQf7KnYoIBEfS1a+ifWwlEO7X9VRN
+ woS9zZGhbM++mSlSdz8VB21vjiBs3Y0Wd1QFas04RqRw6DZ5QqxCW0NTzoHY9sj3OczTDcr2
+ 13PkdLrDDhst6KOSnO197GIoDf0Mi8QRUcHbCACUBBD4ND5pJooiRTnT9B/HarzhdrwcRn8y
+ jaLoSwWhrIcgMcR3aKru1bKn1qEr4PVZg04/APaWiSi9AwRTIOpeomh+1XHxfVNNoCUSh+Gp
+ ndss8iX8+MmDpyXkiGJBuIXE9mB5/GfNSb0glN1GZQlsTO39BaLfp1a6Rl9KV1vP8JCfiXmC
+ GfIuR5Y5LdQMWGsYKsxZJi+Y+wjy6T6GMumUP3IYtdQSpxscgnB9yEGTVaZ1W3rkWA2nK0/M
+ IvdesGpZV4QEapP0jW7XaEe3KUtyyR4wnncLbj/zhK6wf+daWSTRLMtLlSDdKY64bmCrQGT9
+ MxQX+OOyhNCQKj9eSTT/5IeNkwiM3c2H9b1ptZRe+rFJRBpcEknBuPdzK0JZYNoheJWm/3O8
+ 3X7XVVXoGcTnlXdIgmML3QmY7T1UNMn8jQwPDcnOhCj3H1LjZuT0ZrzvqAfJdEPnNGPB9YuJ
+ xXZU61s2shydwk=
+IronPort-HdrOrdr: A9a23:HjXoj64LjplpwuhOBAPXwO7XdLJyesId70hD6qm+c20wTiX+ra
+ GTdZUguyMc5wx9ZJhNo7q90ey7MBHhHP1OjrX5Q43DYOCOggLBR72Kr7GSoAEIcBeTygcy79
+ YET0EHMqyWMXFKyeDn/QK/D9EshPOD8KyumKPi6k0Fd3ANV0mlhD0Jcjpy1SZNNXB7OaY=
+X-Talos-CUID: =?us-ascii?q?9a23=3Al+d28WoG01YSCdsYTbTsCjHmUcN6LWbGzGzpGVa?=
+ =?us-ascii?q?DLX1EFbOcagSo4Joxxg=3D=3D?=
+X-Talos-MUID: 9a23:NhOIrwmcimAu3QTCzTnkdnpcd/VN+Z7/CnkAiLklsuq0bXdIYTaS2WE=
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.27,243,1787011200"; 
-   d="scan'208";a="551463310"
+   d="scan'208";a="537187196"
 Received: from rcdn-l-core-07.cisco.com ([173.37.255.144])
-  by rcdn-iport-4.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 01 Dec 2026 01:16:03 +0000
+  by rcdn-iport-2.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 01 Dec 2026 01:16:07 +0000
 Received: from [127.0.0.1] (unknown [10.25.129.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by rcdn-l-core-07.cisco.com (Postfix) with ESMTPS id 04FE2180004AB;
-	Tue,  1 Dec 2026 01:16:01 +0000 (GMT)
+	by rcdn-l-core-07.cisco.com (Postfix) with ESMTPS id 18E2818000489;
+	Tue,  1 Dec 2026 01:16:06 +0000 (GMT)
 From: Satish Kharat <satishkh@cisco.com>
-Date: Mon, 30 Nov 2026 17:15:25 -0800
-Subject: [PATCH RFC net-next 01/12] net: enic: bound skb TX rollback to
- current packet
+Date: Mon, 30 Nov 2026 17:15:28 -0800
+Subject: [PATCH RFC net-next 04/12] net: enic: expose per-queue XDP and
+ AF_XDP counters
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,7 +111,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-enic-xdp-rfc-p1-20261130-v1-1-3be5458c9118@cisco.com>
+Message-Id: <20261130-enic-xdp-rfc-p1-20261130-v1-4-3be5458c9118@cisco.com>
 References: <20261130-enic-xdp-rfc-p1-20261130-v1-0-3be5458c9118@cisco.com>
 In-Reply-To: <20261130-enic-xdp-rfc-p1-20261130-v1-0-3be5458c9118@cisco.com>
 To: netdev@vger.kernel.org
@@ -134,72 +133,82 @@ X-Outbound-Client-TLS: ANONYMOUS;unknown [10.25.129.52];TLSv1.3;TLS_AES_256_GCM_
 X-Outbound-SMTP-Client: 10.25.129.52, [10.25.129.52]
 X-Outbound-Node: rcdn-l-core-07.cisco.com
 
-A DMA mapping failure must unwind only descriptors posted for the
-current skb. The old loop stopped at an os_buf marker, but an
-outstanding AF_XDP descriptor has no os_buf. Save the producer position
-before posting and return to that boundary, restoring one credit per
-descriptor. If xmit_more deferred an earlier skb, ring the surviving
-producer position before leaving the error path.
-
-Code inspection during shared-WQ AF_XDP work identified this rollback
-boundary. A test-only failure after a non-EOP TSO descriptor
-exercised rollback with an outstanding XSK descriptor on an E2
-VIC 1137:0043 vNIC. With this fix, all 16,000 XSK frames completed
-and arrived once, and a concurrent 1 GiB TCP transfer finished.
-The test did not force a real DMA mapping failure, ring wrap, or
-deferred xmit_more.
+Add receive action, AF_XDP fill, and AF_XDP transmit counters to the
+existing ethtool per-queue statistics. The data paths added later in
+this series update these counters.
 
 Signed-off-by: Satish Kharat <satishkh@cisco.com>
 ---
- drivers/net/ethernet/cisco/enic/enic_main.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ drivers/net/ethernet/cisco/enic/enic.h         | 15 +++++++++++++++
+ drivers/net/ethernet/cisco/enic/enic_ethtool.c | 15 +++++++++++++++
+ 2 files changed, 30 insertions(+)
 
-diff --git a/drivers/net/ethernet/cisco/enic/enic_main.c b/drivers/net/ethernet/cisco/enic/enic_main.c
-index dde9098357d1..f88ae4bd85be 100644
---- a/drivers/net/ethernet/cisco/enic/enic_main.c
-+++ b/drivers/net/ethernet/cisco/enic/enic_main.c
-@@ -825,6 +825,7 @@ static inline int enic_queue_wq_skb_encap(struct enic *enic, struct vnic_wq *wq,
- static inline int enic_queue_wq_skb(struct enic *enic,
- 	struct vnic_wq *wq, struct sk_buff *skb)
- {
-+	struct vnic_wq_buf *first = wq->to_use;
- 	unsigned int mss = skb_shinfo(skb)->gso_size;
- 	unsigned int vlan_tag = 0;
- 	int vlan_tag_insert = 0;
-@@ -857,16 +858,12 @@ static inline int enic_queue_wq_skb(struct enic *enic,
- 	if (unlikely(err)) {
- 		struct vnic_wq_buf *buf;
+diff --git a/drivers/net/ethernet/cisco/enic/enic.h b/drivers/net/ethernet/cisco/enic/enic.h
+index 1dc2be74f1cd..02fc3880a22b 100644
+--- a/drivers/net/ethernet/cisco/enic/enic.h
++++ b/drivers/net/ethernet/cisco/enic/enic.h
+@@ -200,6 +200,10 @@ struct enic_wq_stats {
+ 	u64 null_pkt;		/* skb length <= 0 */
+ 	u64 skb_linear_fail;	/* linearize failures */
+ 	u64 desc_full_awake;	/* TX ring full while queue awake */
++	u64 xsk_tx_pkts;
++	u64 xsk_tx_bytes;
++	u64 xsk_tx_no_room;
++	u64 xsk_tx_completed;
+ };
  
--		buf = wq->to_use->prev;
--		/* while not EOP of previous pkt && queue not empty.
--		 * For all non EOP bufs, os_buf is NULL.
--		 */
--		while (!buf->os_buf && (buf->next != wq->to_clean)) {
-+		while (wq->to_use != first) {
-+			buf = wq->to_use->prev;
- 			enic_free_wq_buf(wq, buf);
- 			wq->ring.desc_avail++;
--			buf = buf->prev;
-+			wq->to_use = buf;
- 		}
--		wq->to_use = buf->next;
- 		dev_kfree_skb(skb);
- 	}
- 	return err;
-@@ -917,8 +914,12 @@ static netdev_tx_t enic_hard_start_xmit(struct sk_buff *skb,
- 		return NETDEV_TX_BUSY;
- 	}
+ struct enic_rq_stats {
+@@ -217,6 +221,17 @@ struct enic_rq_stats {
+ 	u64 no_skb;			/* out of skbs */
+ 	u64 desc_skip;			/* Rx pkt went into later buffer */
+ 	u64 pp_alloc_fail;		/* page pool alloc failure */
++	u64 xdp_pass;
++	u64 xdp_drop;
++	u64 xdp_tx;
++	u64 xdp_tx_drops;
++	u64 xdp_redirect;
++	u64 xdp_redirect_drops;
++	u64 xdp_aborted;
++	u64 xdp_invalid;
++	u64 xsk_rx_pkts;
++	u64 xsk_rx_bytes;
++	u64 xsk_fill_empty;
+ };
  
--	if (enic_queue_wq_skb(enic, wq, skb))
-+	if (enic_queue_wq_skb(enic, wq, skb)) {
-+		/* Do not strand an earlier skb deferred by xmit_more. */
-+		if (wq->to_use != wq->to_clean)
-+			vnic_wq_doorbell(wq);
- 		goto error;
-+	}
+ struct enic_wq {
+diff --git a/drivers/net/ethernet/cisco/enic/enic_ethtool.c b/drivers/net/ethernet/cisco/enic/enic_ethtool.c
+index 61541fb8db7b..ca1d9ae27d82 100644
+--- a/drivers/net/ethernet/cisco/enic/enic_ethtool.c
++++ b/drivers/net/ethernet/cisco/enic/enic_ethtool.c
+@@ -51,6 +51,17 @@ static const struct enic_stat enic_per_rq_stats[] = {
+ 	ENIC_PER_RQ_STAT(napi_repoll),
+ 	ENIC_PER_RQ_STAT(no_skb),
+ 	ENIC_PER_RQ_STAT(desc_skip),
++	ENIC_PER_RQ_STAT(xdp_pass),
++	ENIC_PER_RQ_STAT(xdp_drop),
++	ENIC_PER_RQ_STAT(xdp_tx),
++	ENIC_PER_RQ_STAT(xdp_tx_drops),
++	ENIC_PER_RQ_STAT(xdp_redirect),
++	ENIC_PER_RQ_STAT(xdp_redirect_drops),
++	ENIC_PER_RQ_STAT(xdp_aborted),
++	ENIC_PER_RQ_STAT(xdp_invalid),
++	ENIC_PER_RQ_STAT(xsk_rx_pkts),
++	ENIC_PER_RQ_STAT(xsk_rx_bytes),
++	ENIC_PER_RQ_STAT(xsk_fill_empty),
+ };
  
- 	if (vnic_wq_desc_avail(wq) < MAX_SKB_FRAGS + ENIC_DESC_MAX_SPLITS) {
- 		netif_tx_stop_queue(txq);
+ #define NUM_ENIC_PER_RQ_STATS   ARRAY_SIZE(enic_per_rq_stats)
+@@ -64,6 +75,10 @@ static const struct enic_stat enic_per_wq_stats[] = {
+ 	ENIC_PER_WQ_STAT(null_pkt),
+ 	ENIC_PER_WQ_STAT(skb_linear_fail),
+ 	ENIC_PER_WQ_STAT(desc_full_awake),
++	ENIC_PER_WQ_STAT(xsk_tx_pkts),
++	ENIC_PER_WQ_STAT(xsk_tx_bytes),
++	ENIC_PER_WQ_STAT(xsk_tx_no_room),
++	ENIC_PER_WQ_STAT(xsk_tx_completed),
+ };
+ 
+ #define NUM_ENIC_PER_WQ_STATS   ARRAY_SIZE(enic_per_wq_stats)
 
 -- 
 2.43.0
