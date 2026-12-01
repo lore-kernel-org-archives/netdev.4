@@ -1,99 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146529;
-	b=U3nGUnY6D5J1CjC/PdrQz262JzBn4VZMLBsPedakZ09MJDR+oBebO07O/NLGdgt4NjQk
-	 DNdtLldq1tMywhNwQ0N88KrTVxghfti1M7G5Bm5WXWOUGiNOK0r/mdGRSAafdzdvzShXw
-	 60Im6CsfDEnqvuIvV7IMHUJ3Ozaf/9pxh2V5aK2HUaTyZchsFLSVrg+VrSTIHLStsVDm4
-	 TpAY+2qyvK6sq2R+/ha+FZsHkwZuIiIjaz1BeyDcgeIA8x9t+1W+2eMl558UZZDaeDkem
-	 C1UjXtCIdeqLESXG6plM/QJBEsUMj0vVtNPBCPpdx7t4yIyY982t66iheS6A84POIZA==
+	t=1796146565;
+	b=SKiPP/MwaRfQsQgr6mtWUQYhxI1sNlGCwv0ATbtfedBzHGv5oaIiFqiNFSuPOGXqvlRf
+	 jO65nTFfrPEf8iHIKvGtbsI46eG5Jm97LjZEZVohCtNz3L+Ipt6KRZSu/KY4kZnEsj1yh
+	 r5DAGt2uGGZYoYNuYewKm1QJZqVixWcAxtVzvEIPTpbGg/Zh7+MRZHYDA9AF3AiFhf6X0
+	 HJGH3apCkvfs52+D5X0eVaQYzgm2mV8x7tJdr9OBekca/3RCHTF7iHncyJt/drpEfWpXN
+	 TZZ73MoVjqDhZtexZDeXw0GRMqbwiz6h6lMKrTWJJt3Xy0U78hPf2/VnDb9R1u4z3ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146565;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vkbdSmu+dQraZUo0QnE+FtMSYXYndybzNJM37bWuN9I=;
-	b=OandxiA6O3+n7sbSLfZ26Ex9znqZiKRWYh35Wd85X0P9EfLEfsqygNHi+bFUv0SutsmC
-	 kMaFziuywYhFPYIwbOxjhPPgLpz0wjGKtPV7derVpfD9iuq6Sh7cvQlerGA8E2utl4m1k
-	 aW+FdGnF2uqlmFHCwh6W3GSpxPF+HxW2lsf8xBK5LfZRjfb5NMnaEKDw4rlX8Uat+knfJ
-	 0liZA6MuEIx5CWMGMFhrxlXUy0tQKuVOE/2q4TXtlq90X0SksvQTwlEzRgaf/auPV51h+
-	 /5fj4Xr0ntCpG9RaniCL6Xo/m0IM8Bi5leD1Vt7DrPmwvO09+S1uZ8wm50QvEvmjTTg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=H8KZzNMqcJjupKJsPfPMnc4YVjp3tJhmz2pDEpX6b+0=;
+	b=ddiMH0whlsO2orUnh5e5BnmJfNSRpyEeoWLQZlM81oc/bctOvHv2GEmFc0DjeX/xx4YE
+	 zgdm8gG585kMD5dR0lwbfpgtddZmvxUg4OXr3t9PoLtIbMYc/NgrGg4F2woQ/BIyTbfo8
+	 d/UyfXPkJ62xogGQ5d/uiCsVPgMqdOa7VBOpkpP+5ZLEJuLjyRqqHFkSBPwaqBIe2Ht1g
+	 uspz50hT/wmBs8yisHU+ZRNrchW3F5Qw3zHoRlxfeh4YyxqTErx2K5Hst6NePo6Ra2aiU
+	 PdH0EiWOkFgg/iQOaPxhNDTypOQn5Hku/YqdZLVr7PUXzDM3y1CWhLdP8nDqo7xFDCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=Ha9sa+aA;
-	arc=none smtp.remote-ip=209.85.128.100
-Received: from mail-wm1-f100.google.com (mail-wm1-f100.google.com [209.85.128.100])
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Fq7QhIkd;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7CFA606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7CFA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92980606A68A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92980606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=Ha9sa+aA
-Received: by mail-wm1-f100.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so11334725e9.0
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 09:35:28 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Fq7QhIkd
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so4730283b3a.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 09:36:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796146527; x=1796751327; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vkbdSmu+dQraZUo0QnE+FtMSYXYndybzNJM37bWuN9I=;
-        b=Ha9sa+aARyWG4RwXUkLXZUngBDf98k+gY703un7UcnudoyJS6k/Bu+9HipUAHRced5
-         gnozNqyRhVGBOhRFzqGD9502k/FuqFHak3deijrcbehadgIa+pXFoZz0uUgrkZZCS5Uq
-         8c4alZRW+MLmVsWV5BVMcGjWDv/RzYiwW6ox7IbqWOlQlbkmxyr0ZZykH8H4/ST4d7VW
-         0snJUwPRVbPH5R49pz1qakNLJkGBcp6dXHDdXzuyrgku/utTE+UK2bRg+wEN4p7OkY4G
-         0YHIFvRpQ5CHSlm/1C9mVL21nFcWpk7pnNhC/3OvxLGjeyk3/xnqg9T9W/A6ir2Um8Et
-         1Otg==
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796146564; x=1796751364; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H8KZzNMqcJjupKJsPfPMnc4YVjp3tJhmz2pDEpX6b+0=;
+        b=Fq7QhIkdWXRwtxoOju4yy+ZTxugplg/ppGbHlpra+3k9vxZ4OurG/Nm5TIBS8MN9zn
+         axXE817gQ7z6arMaC6jUykPyhYQn+5p9iPrnTykwoA/UZhtmtgYCw8EMenqgkkDAm0Aj
+         P2H1qxDO03sVr+gOpXSBQHWJABs06L+SRnp+9mBtyr4kFjUxJmujqrCipoOGTPJvE1E/
+         2iG5L7xfUjchXaTItyRaA+oFIfgz+DnH0UHrjUwZ3jVIn0euU3PrmVSGOGAAziDOGQfl
+         kwiXK5FW8KVj/HuXsQo1yD9n2RNRcU2i3V+uldBLgNI3v9DObrHxW7tnh3Via9J1c78J
+         ko2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146527; x=1796751327;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vkbdSmu+dQraZUo0QnE+FtMSYXYndybzNJM37bWuN9I=;
-        b=nMhhYWIpjSegX4JKnlS8bPPwJ51b4anz/zV3ild9MzKsaoBkrkHYdDV2H7L+ZMGeRh
-         M9+wwP/T6/wH9LlQSD7UNtfKPpDs5+rfA4d6IhzJyMlutZGsvO8xqdvcRvuxz7nvkaf9
-         pwctJtkvZmHgFWdcf/5NE5A2aWOcJi9P3yIhCi2efTty1gTIlDGTklVzsV5UlrIoq+s7
-         mm4s/lbvshn/QRMs9hAHmt+bqH1epJxJFQ2UO200jO6Pb5wNh/ixQkbmrhwrJJBZHtUL
-         JfqXVIRD+AzohM5eGF3wphokR7SpfGPedZUfb65KxoAKTiGfaXBHM1CeyjDsLgmwsijg
-         ILXw==
-X-Gm-Message-State: APuU4Z8S3x1/Je5fUvjSflz9CYPaqRXkfcoGnUlQrYlAz6GEIydB7F1J
-	E7TTz0sUnRMb4MUCADyK5fWbdT+DYD0v7etvpgnryyjxltlGTydzgLNHR3SnfiDE4DhIIO+yV8z
-	sZeRhaUjK989XOGU4xsJlBK9kJUrj3Yl6TXne
-X-Gm-Gg: AZFdTZfJWMqOnJ2W5i1uy7UauYpgvqqayUSU8fpv1IWJBNqHkD2wruCLS6+uviM7gMv
-	rTIf/IuAloz+K1tjG62Wsl7RDcjeZDTWTF6ao/7C/tlbdGNhj32aiaXf3zBXH/8iD/8aSmcipoy
-	AMe3oSol4K51C2IVoZ420vSSVkx+/E0zuSS27DT0De3QIPwvS+53PKf6VFumHw6QNtKLHtXxFj/
-	XTcuu1OgsVoAeTvWydnFB3k+xJTrhdj0KcXwgDwIvZjz3++GPjB7ZckQ+iyMARjdEB3JMEIRAvM
-	RlfuHJGQx46YVSoBZP+0kez2STgTJdLRXu71zHKFgP+yqK2LpAY1EDCTXOYMxLy9zhMObl338bG
-	j6JUniPupr4EBPsjLLsgTgP3kUg==
-X-Received: by 2002:a05:600c:8210:b0:4bb:7ad8:99f2 with SMTP id 5b1f17b1804b1-4bb88785da4mr695596895e9.0.1796146527161;
-        Tue, 01 Dec 2026 09:35:27 -0800 (PST)
-Received: from smtpservice.6wind.com ([185.13.181.2])
-        by smtp-relay.gmail.com with UTF8SMTP id 5b1f17b1804b1-4bb8843da6esm134310045e9.2.2026.12.01.09.35.27;
-        Tue, 01 Dec 2026 09:35:27 -0800 (PST)
-X-Relaying-Domain: 6wind.com
-Received: from localhost (bretzel.dev.6wind.com [10.17.1.57])
-	by smtpservice.6wind.com (Postfix) with UTF8SMTP id 0622610D14;
-	Tue,  1 Dec 2026 18:35:27 +0100 (CET)
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+        d=1e100.net; s=20260707; t=1796146564; x=1796751364;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=H8KZzNMqcJjupKJsPfPMnc4YVjp3tJhmz2pDEpX6b+0=;
+        b=1I2AwLzNPP3WDnXVQIQygRHwZ3H1Ds/MAGAXxmfkT3CCBZ2aKMCRSfsgKNh7lSt+x2
+         kOanNeS8+oonxawWMVRIMqOVrfyBWzxgIgwn973XNOkvvYugqkvUgyPt6UpvHYjFTMPL
+         g96EXwbot3QoEX9ki25Obz1FmLTLAXHKgvUJOvwKXkMPYRq9ak67OiQNmdw1U2q5jnCj
+         jA9XXmpnQhVLo2KWekgIFZIuhEF/YQiLV03yXKHGkAS0BpGTzZ4uBb0GaH9aA3TUpzJV
+         YTAl4DY5XHhomSrAbwgcobw9zFMrGsDQSWBghPSeKFw6vXdpgAPuUGyBNOG7WbGsDezH
+         An2w==
+X-Gm-Message-State: APuU4Z+0NW/bc7ZMp9grFWVCDkLp4g70+olTqN9gm+w+2fDWsFbXu7Xg
+	Q4bVmYgqZOoO7pw8wrXSb/veTzrkZp9bYVQO7SdsDmYS7fZFQfv05Ow7BcUMEgnni1Y=
+X-Gm-Gg: AZFdTZfLLbRmQsgPGpFhVmTCJxW1hcZkUAyMJPSNB7bFYym3SyzT65K7Nr3enfqqYyh
+	J4esgKvpgffT6d7gyWqMAlB1Dd1qqlbQJNsg1mD8YyLS8qh7PkzMi8pjFPbtWy7r8R6q13HI+Tq
+	F4niKLRi25AeNCodcx6CIWZ/jXssAexkAFyqKgL0Sjp5uNvzlKk9CA9bYgRfIHtm4syjejVKSUv
+	a9y3M550eBDSE7hk1TudMdqB2WSdNjKNlDzgWSi+oD49XOD4BRNJT8GnGQto+mpJ9LL+d9pErST
+	Aj0PfioY4kP7xIvZWucMV8r7s18ZJUfTrxs3D9zsU4hJCdUDuAvzId/SvbujI3g042LMT0DyJgG
+	3NmNzGKw84FivSb99CZnAcO3ohYkQKIQ7UVBXAVIyOCNfx8MwV19CHt2r4mZ2ZN6JmcuZZQ4tqb
+	RRVVWiHWpuG8/jBFlt/OGC6g6DP/OaYnJcJqB83HLUiiKy6ofYX0pN0qtoEEq+KIEakxvK2oXh3
+	uQ2fic1dagQH3X2tffxv2lM75EI3QB2qpY7hCoiSa0ENVf9gmOCuwrUk/5mtTZB/QrmF6pVR9pY
+	hLe0Kzcqu+jfXu58yEpwheVMOjP83FKvKmZMbhMMaw==
+X-Received: by 2002:a05:6a21:a92:b0:3dd:a196:30a1 with SMTP id adf61e73a8af0-4014e255570mr37161086637.81.1796146563590;
+        Tue, 01 Dec 2026 09:36:03 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:43::])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdebb45c972sm11780854a12.20.2026.12.01.09.36.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:36:03 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:36:02 -0800
+From: Joe Damato <joe@dama.to>
+To: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+Cc: netdev@vger.kernel.org, Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
-	James Chapman <jchapman@katalix.com>,
-	Simon Horman <horms@kernel.org>,
-	Qingfang Deng <qingfang.deng@linux.dev>
-Cc: netdev@vger.kernel.org,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v3] pppox: drop queued packets on channel handoff
-Date: Tue,  1 Dec 2026 18:34:40 +0100
-Message-ID: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
-X-Mailer: git-send-email 2.47.3
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Wei Hu <weh@microsoft.com>,
+	Konstantin Taranov <kotaranov@microsoft.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, linux-hyperv@vger.kernel.org,
+	linux-rdma@vger.kernel.org
+Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
+Message-ID: <aw8FgmiM7MUFcwSt@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>,
+	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>,
+	netdev@vger.kernel.org, Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Wei Hu <weh@microsoft.com>,
+	Konstantin Taranov <kotaranov@microsoft.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, linux-hyperv@vger.kernel.org,
+	linux-rdma@vger.kernel.org
+References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,166 +117,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
 
-Commit 92c1bf630abf ("pppox: drain queued packets on channel handoff")
-added a synchronize_net() call to PPPIOCGCHAN, so that the receive paths
-that observed the old state finish queueing their packets before the queue
-is drained.
+On Mon, Nov 30, 2026 at 06:14:09PM -0500, Hamza Mahfooz wrote:
+> The hardware segments both TCP and UDP. In LSO mode it takes the L4
+> protocol from the parsed header, rewrites the IP total/payload length,
+> the IPv4 ID and the UDP length of each segment, and computes the L4
+> checksum from scratch. However, it reports a non-fatal error if neither
+> the TCP nor the UDP checksum offload bit is set in the TX OOB.
+> 
+> Advertise NETIF_F_GSO_UDP_L4 and, for SKB_GSO_UDP_L4 skbs, set
+> comp_udp_csum instead of comp_tcp_csum and seed the UDP checksum
+> rather than the TCP one. Everything else, including the header size
+> calculation in mana_get_gso_hs(), is shared with TSO.
+> 
+> Advertise this change to the PF with the new driver capability flag
+> GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD.
+> 
+> Tested between two Azure Standard_E372is_v7 VMs on different hosts,
+> where the MANA device is the VM's only network interface. The changes
+> below are relative to the same kernel with tx-udp-segmentation turned
+> off.
+> 
+> udpgso_bench_tx, one sender pinned to a CPU, 61600 byte sends split
+> into 1400 byte segments, median of three 10 second runs:
+> 
+>                  throughput  CPU per byte
+>   IPv4                +307%          -84%
+>   IPv6                +348%          -84%
+>   IPv4 zerocopy       +498%          -80%
+>   IPv6 zerocopy       +190%          -79%
+> 
+> CPU is the user plus system time of the sending process. With USO a
+> single sender is no longer CPU bound. Its throughput varied widely,
+> both within and between runs, but its CPU time per byte did not.
+> 
+> With 8 IPv4 senders, each on its own core, the total throughput went
+> up by 432% while the senders' CPU usage went down by 51%. With the
+> default 212992 byte send buffer, a socket can only have about three
+> such sends in flight, so the rate also depends on TX completion
+> latency. With net.core.wmem_default raised to 4 MiB, 8, 16 and 32
+> senders all came close to the VMs' network limit, with 604% to 656%
+> more throughput than software GSO.
+> 
+> Uploads with msquic's secnetperf (which uses UDP_SEGMENT):
+> 
+>                  throughput  CPU per byte
+>   1 connection         +39%          -48%
+>   8 connections       +104%          -56%
+> 
+> IPv6 results were similar. Sending without GSO is unaffected.
+> 
+> NOTE: netvsc does not advertise NETIF_F_GSO_UDP_L4. On VMs with
+> accelerated networking, where traffic goes through the netvsc device
+> and is then passed to the VF, UDP GSO packets are therefore still
+> segmented in software until netvsc supports USO as well. Where the
+> MANA device is the VM's network interface, as in the tests above,
+> this patch is enough.
+> 
+> Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+> ---
+>  drivers/net/ethernet/microsoft/mana/mana_en.c | 26 ++++++++++++-------
+>  include/net/mana/gdma.h                       |  6 ++++-
+>  2 files changed, 22 insertions(+), 10 deletions(-)
+>
 
-PPPIOCGCHAN is issued once per session by PPP daemons, so each session
-setup now waits for a full RCU grace period. With accel-ppp, the PPPoE
-session setup rate drops from ~1100 to ~250 sessions per second, and the
-latency of pppox_ioctl() goes from a few microseconds to 4-8 ms. L2TP is
-affected as well: the setup rate of an LNS is more than halved.
+Did you run uso.py from the selftests? Asking because it wasn't mentioned and
+it might be worth running if you already have the test environment setup. You
+might want to run it from the latest net-next because I recently added small
+MSS size tests.
 
-The regression was triggered in CI testing by a PPPoE performance test
-(accel-ppp server in a VM using ConnectX-6 VFs, bngblaster client) on an
-unmodified kernel. It was validated by reverting 92c1bf630abf, which
-restores the v7.2 setup rate, and by measuring the latency of pppox_ioctl()
-while PPPoE sessions are being set up:
+Other than the nit above about running the selftests, I spent a bit of time
+reading the patch and it looks vaguely right to me with the caveat that I am
+not super familiar with this driver, but:
 
-  bpftrace -e 'kprobe:pppox_ioctl { @s[tid] = nsecs }
-    kretprobe:pppox_ioctl /@s[tid]/ {
-      @us = hist((nsecs - @s[tid]) / 1000); delete(@s[tid]); }'
-
-Waiting for a grace period only for the lockless receive paths is not an
-option, as PPPoE is going to receive packets without serialization as well,
-once its __sk_receive_skb() call is removed.
-
-Purging the queue right away is not enough either: a receive path that
-observed the old state can still queue packets after the purge. Instead,
-defer the work to an RCU callback, so that PPPIOCGCHAN does not block: on
-the PPPOX_BOUND transition, take a reference on the socket and queue an RCU
-callback. Once the receive paths that observed the old state are done,
-the callback purges the receive queue and releases the socket.
-
-The queued packets are dropped rather than delivered to generic PPP, as
-the callback runs in softirq context and cannot serialize with the
-unregistration of the channel. These packets are early PPP control frames,
-which the peer retransmits. Before the faulty commit, they were not
-delivered either: they stayed in the queue until the socket was destroyed.
-
-The rcu_head cannot be reused while a callback is pending. This can happen
-if a PPPoE socket is reconnected and bound again within a grace period: in
-that rare case, wait for the grace period and purge the queue
-synchronously. Nothing is done when PPPIOCGCHAN is issued on an already
-bound socket. pppox_exit() waits for the pending callbacks.
-
-This fix was tested against the reproducer: the PPPoE setup rate goes
-from ~250 to ~1020 sessions per second, and the L2TP (LNS) setup rate
-from ~270 to ~650 sessions per second. The pppoe.sh and pppol2tp.sh
-selftests also pass.
-
-Fixes: 92c1bf630abf ("pppox: drain queued packets on channel handoff")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
----
-
-v3:
-  - defer the purge to an RCU callback (Qingfang)
-  - do nothing when PPPIOCGCHAN is issued on an already bound socket
-  - if the purge of a previous binding is still pending, wait for a grace
-    period and purge the queue synchronously
-  - wait for the pending callbacks in pppox_exit()
-  - add the L2TP setup rates to the commit log
-
-v2: https://lore.kernel.org/netdev/20261130101628.1560335-1-nicolas.dichtel@6wind.com/
-  - drop the queued packets instead of waiting for a grace period
-    only for lockless receive paths (Qingfang)
-  - new subject, was "pppox: only wait for a grace period for lockless
-
-v1: https://lore.kernel.org/netdev/20261127152822.2098330-1-nicolas.dichtel@6wind.com/
-
- drivers/net/ppp/pppox.c  | 37 +++++++++++++++++++++++++++----------
- include/linux/if_pppox.h |  3 +++
- 2 files changed, 30 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
-index a6f72c813bef..605054013a34 100644
---- a/drivers/net/ppp/pppox.c
-+++ b/drivers/net/ppp/pppox.c
-@@ -64,6 +64,17 @@ EXPORT_SYMBOL(register_pppox_proto);
- EXPORT_SYMBOL(unregister_pppox_proto);
- EXPORT_SYMBOL(pppox_unbind_sock);
- 
-+static void pppox_purge_rcv_queue(struct rcu_head *head)
-+{
-+	struct pppox_sock *po = container_of(head, struct pppox_sock,
-+					     purge_rcu);
-+	struct sock *sk = &po->sk;
-+
-+	skb_queue_purge(&sk->sk_receive_queue);
-+	WRITE_ONCE(po->purge_pending, false);
-+	sock_put(sk);
-+}
-+
- int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- {
- 	struct sock *sk = sock->sk;
-@@ -74,7 +85,6 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 
- 	switch (cmd) {
- 	case PPPIOCGCHAN: {
--		struct sk_buff *skb;
- 		int index;
- 
- 		rc = -ENOTCONN;
-@@ -91,17 +101,22 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 		 * generic PPP; pppd then attaches the returned channel to
- 		 * /dev/ppp.
- 		 */
-+		if (sk->sk_state & PPPOX_BOUND)
-+			break;
- 		sk->sk_state |= PPPOX_BOUND;
--		/* Let lockless receive paths finish queueing against the old
--		 * state.
-+		/* A bound socket is no longer readable: drop the packets
-+		 * queued before the handoff, once the receive paths that
-+		 * observed the old state are done. Do not wait for them here:
-+		 * this ioctl is issued for each session setup.
- 		 */
--		synchronize_net();
--		/* Drain packets queued before the handoff because a bound
--		 * socket is no longer readable.
--		 */
--		while ((skb = skb_dequeue(&sk->sk_receive_queue))) {
--			skb_orphan(skb);
--			ppp_input(&po->chan, skb);
-+		if (READ_ONCE(po->purge_pending)) {
-+			/* The purge of a previous binding is still pending. */
-+			synchronize_net();
-+			skb_queue_purge(&sk->sk_receive_queue);
-+		} else {
-+			WRITE_ONCE(po->purge_pending, true);
-+			sock_hold(sk);
-+			call_rcu(&po->purge_rcu, pppox_purge_rcv_queue);
- 		}
- 		break;
- 	}
-@@ -161,6 +176,8 @@ static int __init pppox_init(void)
- static void __exit pppox_exit(void)
- {
- 	sock_unregister(PF_PPPOX);
-+	/* Wait for pending pppox_purge_rcv_queue() calls. */
-+	rcu_barrier();
- }
- 
- module_init(pppox_init);
-diff --git a/include/linux/if_pppox.h b/include/linux/if_pppox.h
-index 594d6dc3f4c9..f9e6c261b002 100644
---- a/include/linux/if_pppox.h
-+++ b/include/linux/if_pppox.h
-@@ -47,6 +47,9 @@ struct pppox_sock {
- 		struct pptp_opt  pptp;
- 	} proto;
- 	__be16			num;
-+	/* Purge of the receive queue after the PPPOX_BOUND transition */
-+	struct rcu_head		purge_rcu;
-+	bool			purge_pending;
- };
- #define pppoe_dev	proto.pppoe.dev
- #define pppoe_ifindex	proto.pppoe.ifindex
--- 
-2.47.3
-
+Reviewed-by: Joe Damato <joe@dama.to>
