@@ -1,44 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146863;
-	b=Q9jqWQ6MUtloxqXY8aESzhL9HVzH2e9bVh50yNYus7ByJ7afNPIF3vhyjN8eBVlpT38y
-	 R5w0mqCMhzGWEluRKcDZIO31KSb85M8v6N88hSQT5vu9KCxm/MJ1BPRSrZ0nEyayxrTol
-	 mlx2gY00c0vVp+CoisnOlOuJ09H0aNYVH9IxyF/+7e+OknZ5O7qAdc9w3qECFmthDXO9d
-	 5SO0YU0bqKJItkbEM45HgtfSOobWKkGmUwzKq90AAglJ3DzbRuDTvhNRfuaDqsKnQ917B
-	 bNXhl33uBoqLdhO2Npu/3YwRO3aSFrAOh+eXAtlKZDzH4x+c6KDXX1dupjGh1YABmwA==
+	t=1796146864;
+	b=eddlQCDGq2dy5b5eaLOWuAGs0mEG8HQheQ4NiR8pjeFrixl8fXwg2d+kkQbJAGWr2Kau
+	 79swPFmxzWtzv2ikf/p+FYM80wzGVDLvJ4co7gSVue3yez/QraFRQ+Q/1Xu7TNQ2Sj88v
+	 MSFPTXycp6D8ZswdJY1cfHzI2SB1S2C05E5yPXU2ISTTXsRvhccFEU5lEMWmnPUrdL/5x
+	 sR7gQjPO5Uy5ACdUM+4gnCrrDbC6y/akN67J2cKHODS7uQnxNeZb4pg6GcL2qX5f+gDTR
+	 KomWBIGZk8k2uXpVSVrcmmviH8JT9+viFLufaEQ1IMmXjIPXLBTaEqHkcIX4/8Rpjjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zAN2qqoJtcSelGCw27D53NDlA0Ce0ZwWItYo5sp3gMI=;
-	b=uXUAu0JgZyYMBO3Jfx8ZVN2Yv3l8oNUpm1YGGfOwLa8fMjaRff0p/Cit75upCpZyCA0i
-	 IsMCV+q+cai0YnxWjkWkIxLpgmnM6B9Vgqi1h0O9ogc3lcR0HF+e6YzqMMgUGjuCCXtVj
-	 46D4+RwjBiyxZObNDxwPl4dgRGp97zkQRXXf3xvzH60h1SbvvJtQxxV692+QcBGB5uqbQ
-	 hP97xRKxEigGiTKpz4VVp/cDIWmTF5Dw3cDoLCosnehjcs9XfKsh/WJxRyNkuxXmRWGp5
-	 22INvq0we3qaR4WH+KIvFdHN/8eT86sE2evqy4shjzF0tx1YRFiKHBVpIbqvYWMKMqA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9VyDZEv23BvcX7vVp78Vi/R/LVAtah78Cem9kFMvUnA=;
+	b=49rKa6qOEwzJBeO+IrIoA4pm2njSfCUMlYlVq+43bUWUCdq38YnAOG/ZCXx7a4rUBcrG
+	 f6mRVJrs5CPgsXBRWPfXs5YzJA6V+s/Vjq1uDzMa/8+1ytkskePLV8ddLiXUM/DvnZP+u
+	 C03aNfBmqsStqnWnIXFbgkR/MEZZcysIXgbHWGZhMlpeG/gXyYcbR+8ebSvg3WapuYjRu
+	 WkEpIR55xGznlZOCVEvJVRTpee7IUbYthlMrIGismzIzJF/ljEUeVFhkgQOZW4GJ4CyKr
+	 8A4fjFw8tL6Ije2AREIzuB9lrDK3zepdRpFW07JDKOy9DG6u90DQkYGVnQ/LQHuicgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dI9bX85S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIckeiAX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCEA606A6A8
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:41:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA64606A6AE
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:41:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dI9bX85S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F274F1F0089C;
-	Tue,  1 Dec 2026 17:41:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIckeiAX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255031F0093B;
+	Tue,  1 Dec 2026 17:41:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796146863;
-	bh=zAN2qqoJtcSelGCw27D53NDlA0Ce0ZwWItYo5sp3gMI=;
+	s=k20260515; t=1796146864;
+	bh=9VyDZEv23BvcX7vVp78Vi/R/LVAtah78Cem9kFMvUnA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dI9bX85SV4/j5D2mRiWVnMmTyZnH6E771A44ML9rwmvrYXvH8NJo9Fja9MC5DrApd
-	 FNkfX+vHJpn02/lApvF3vAoGN3U0rld2vgo+hl7Ax3WUmue0qCuhwlOOxkLycBW7oF
-	 MyxFBE32q/2h2NJk2JELJ1NaIV3bkGmgwVedeyatPQce4FZdWYdY73Ji/sTx6gV58r
-	 F6xxHexnXJwb7+6inzxDJj3CutTe7qtHp4+hfD0tnF1dxc4hlONfd5ArzwCkIv6OwC
-	 kdRGFWQo4t5rXvPxwBXy9/aMkspxI5dKUNG2rcRmszAEpCvzJwyd6Dr3n1PaooAiOI
-	 1gFaXD2Hd+tyA==
+	b=mIckeiAXPPybMQpMLonjWEAuEYY+sMZCc+BhDDQD1sdqhhfc5c3CnHkV92icLrBCr
+	 fYhun7pfJbYY41ROEOPdDF4/HcGDHKaj9FOXigYxAae23U+Ls9F5tbExnvNa1d2Hgo
+	 +3An5DYm+ASwhl4gQ8h7MAEE42v7Qj1ZQPmNUT1tpoVX1btHTotJ+f3dbKp5nZVSlu
+	 cdhmuo4qyDgDv46iDuWCvCRFvWkijkVRRJVB4d3u0AJDe7D44kvuw3TMvsg2u2EbZV
+	 gUEJ2ORT55zswCrA+NzOsljqWQuFTNxqDjyfeGXCH0kPa93w3AJmB9TbC3nuxHuz5T
+	 990ouU2+Jk3Uw==
 From: David Ahern <dsahern@kernel.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
@@ -51,9 +52,9 @@ Cc: dsahern@kernel.org,
 	ralf@mandelbit.com,
 	ja@ssi.bg,
 	David Ahern <dahern@nvidia.com>
-Subject: [PATCH net-next v3 08/13] nexthop: factor out nh_has_f6i()
-Date: Tue,  1 Dec 2026 10:40:09 -0700
-Message-ID: <20261201174021.7211-9-dsahern@kernel.org>
+Subject: [PATCH net-next v3 09/13] nexthop: bump the IPv6 route generation on group changes
+Date: Tue,  1 Dec 2026 10:40:10 -0700
+Message-ID: <20261201174021.7211-10-dsahern@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261201174021.7211-1-dsahern@kernel.org>
 References: <20261201174021.7211-1-dsahern@kernel.org>
@@ -66,59 +67,90 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: David Ahern <dahern@nvidia.com>
 
-nh_rt_cache_flush() open codes a locked check of whether any IPv6
-routes use a nexthop. Move it into a helper, placed ahead of
-remove_nexthop_from_groups(), so the next patch can use it there as
-well.
+IPv6 dsts are invalidated by bumping the netns route generation, but
+two nexthop object changes did not do so:
 
-No functional change.
+ - Replacing a nexthop that is a member of a group only bumped if the
+   member itself had IPv6 routes, not when routes used a group
+   containing it.
+ - Removing a member from a group republishes the group array without
+   any bump, so dsts built from the old group stayed valid.
+
+Bump in both cases when IPv6 routes use the nexthop, directly or
+through a group.
 
 Signed-off-by: David Ahern <dahern@nvidia.com>
 ---
- net/ipv4/nexthop.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ net/ipv4/nexthop.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
 diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
-index 42e55b5a755e..53431fe7d328 100644
+index 53431fe7d328..7cf496589f4f 100644
 --- a/net/ipv4/nexthop.c
 +++ b/net/ipv4/nexthop.c
-@@ -2109,6 +2109,17 @@ remove_nh_grp_entry(struct net *net, struct nh_grp_entry *nhge,
- 	return false;
+@@ -2120,6 +2120,21 @@ static bool nh_has_f6i(struct nexthop *nh)
+ 	return have_f6i;
  }
  
-+static bool nh_has_f6i(struct nexthop *nh)
++/* true if IPv6 routes use @nh directly or through a group containing it */
++static bool nh_used_by_f6i(struct nexthop *nh)
 +{
-+	bool have_f6i;
++	struct nh_grp_entry *nhge;
 +
-+	spin_lock_bh(&nh->lock);
-+	have_f6i = !list_empty(&nh->f6i_list);
-+	spin_unlock_bh(&nh->lock);
++	if (nh_has_f6i(nh))
++		return true;
 +
-+	return have_f6i;
++	list_for_each_entry(nhge, &nh->grp_list, nh_list)
++		if (nh_has_f6i(nhge->nh_parent))
++			return true;
++
++	return false;
 +}
 +
  static bool __must_check
  remove_nexthop_from_groups(struct net *net, struct nexthop *nh,
  			   struct nl_info *nlinfo)
-@@ -2248,16 +2259,12 @@ static void nh_rt_cache_flush(struct net *net, struct nexthop *nh,
- 			      struct nexthop *replaced_nh)
- {
- 	struct nh_group *nhg;
--	bool have_f6i;
- 	int i;
+@@ -2127,6 +2142,7 @@ remove_nexthop_from_groups(struct net *net, struct nexthop *nh,
+ 	struct nh_grp_entry *nhge, *tmp;
+ 	LIST_HEAD(deferred_free);
+ 	bool need_flush = false;
++	bool have_f6i = false;
  
+ 	/* If there is nothing to do, let's avoid the costly call to
+ 	 * synchronize_net()
+@@ -2134,13 +2150,19 @@ remove_nexthop_from_groups(struct net *net, struct nexthop *nh,
+ 	if (list_empty(&nh->grp_list))
+ 		return false;
+ 
+-	list_for_each_entry_safe(nhge, tmp, &nh->grp_list, nh_list)
++	list_for_each_entry_safe(nhge, tmp, &nh->grp_list, nh_list) {
++		have_f6i |= nh_has_f6i(nhge->nh_parent);
+ 		need_flush |= remove_nh_grp_entry(net, nhge, nlinfo,
+ 						  &deferred_free);
++	}
+ 
+ 	/* make sure all see the newly published array before releasing rtnl */
+ 	synchronize_net();
+ 
++	/* a group lost a member: dsts built from the old group are stale */
++	if (have_f6i)
++		rt_genid_bump_ipv6(net);
++
+ 	/* Now safe to free percpu stats — all RCU readers have finished */
+ 	list_for_each_entry_safe(nhge, tmp, &deferred_free, nh_list) {
+ 		list_del(&nhge->nh_list);
+@@ -2264,7 +2286,8 @@ static void nh_rt_cache_flush(struct net *net, struct nexthop *nh,
  	if (!list_empty(&nh->fi_list))
  		rt_cache_flush(net);
  
--	spin_lock_bh(&nh->lock);
--	have_f6i = !list_empty(&nh->f6i_list);
--	spin_unlock_bh(&nh->lock);
--	if (have_f6i)
-+	if (nh_has_f6i(nh))
+-	if (nh_has_f6i(nh))
++	/* dsts are validated against the netns route generation */
++	if (nh_used_by_f6i(nh))
  		rt_genid_bump_ipv6(net);
  
  	/* if an IPv6 group was replaced, we have to release all old
