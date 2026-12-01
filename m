@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094023;
-	b=1ena1tmEMnquRXc/vf/KGe5VvyJq+buBP8dghnQ2BWQgUnwzWFszZXTAOISip6cwupSB
-	 i7Wakt9uHiUJhUMtttWJnani16JmH9Obv+IFADTom4Qz6UmuEWjx/xDQ317xSqIkVbrEU
-	 mqpQyqOgpxPRkhwdoKjTILZ6u3RWAmDHh26RSrO5BKQEYCbxxm8iRzq9RFBafAD+elsz1
-	 sd2gqPwxOIDVJ1WoIZP8H7cWbS1qTjTdVTZaHvwweAhn5onk1FI/ZbunD/BcMKeKePXMn
-	 9pdm4We1AgqWCmiaAtz9TtmNr9XW5EReUxY821hysA74yM5CCD9fze1cgJMV/UjYK3A==
+	t=1796094025;
+	b=cJkrhMK6Pu9sWlD1eMgvWHuMXgx6aFK8G7LX5qAhc/4/fPpfijwIQ3UZIclUrVZz01YU
+	 eB+lUd+YFpM4q5CAKctU2kswwoBOsG1XNOJ/ayzqnxe0NZKIpnYxxpSbm2gYOcxVCw/ek
+	 6/zKgXr+sgimV5EWVwpwB/CPZhCk1aSEtdt9EoPMl9uMZr2gwBx7ucB4j1OMEbmzXDTSg
+	 Dfca252pBRFtftXMqPad2eBTQmZrOI1j0XTbsF8Al/6r0w0Pt1iaG4oxNJII7F21ll61a
+	 aYqov9/pa2mMyFU4oJ1NhwBhUwRBVIFTMKMY4J4IviP3cw/gkfknfsIX2/N0l63WC3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094025;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=aMBSsDq8dnqjvBQSTTFjNCI58DONEuJHavZ8AY6nX7s=;
-	b=EdbZqbpnGETcCYOhkuEQSuz5N8L49p0eJqDN5tLUTrvmsYXKa7yzMwIznhs/Y5jBSLYz
-	 EVztIkKMhSO0YGf3+GBcP9WSi7QM9zyODJneCzrRuRVcUG/N06v2+uRORDE3R/sCb3r7Z
-	 bwuR8uiR8QF3MQ251dMTTmg1IObUDfDrLtqLFwb2De2FlH1f6LpcFqsFLZukE9S9Cdjuo
-	 egkEJSwwbW+Aj170mDgnzDyYgHsKRSezINkC5w+73jRUtQGkUWOKvvmt3QcEplPqH8ojf
-	 1DIhH6ZyuFqVwPUebtCj10rsby/g1oG7GLU58X3A9DFXK35K6wNQ8dS2/UVdFXNFdIA==
+	bh=/IyET+p/m+U4hPKNdoyow8e9ogx1/W5sSK5xDJiFuDc=;
+	b=oW27sCCkrK1/crZDv2XqwgiMCLuf7/adsH6SdX9n6Oim6Bdq8kYFl1i7cvC6f1XWHupQ
+	 9LgBqzZLk6t9L7XSU37OSW7F3JEx8SjgeT7/Ww5KJfs2Csx1BGpSteIIPyQasE2dWiV7U
+	 LhmAvxsqFnfUbd/jgGT0oubB99azHz6oLohDof3tLEVjlbWaLUaEvWsrGKtoKQBd57S1G
+	 ++z28fULLMkZmgqeQ7L3CAHV9w3PoAUAzLibEwY0jDlZVI3k9gB7fRs9bsEifpNdu6YWS
+	 GcyAubhu4/UzN7LnoMGA2FkDBSSCxmYvrx47epOnhiBLlrres+maqXNEwK+plmdWMIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ma8ys9SZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTCYtynF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6A6606A68A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8941B606A680;
+	Tue,  1 Dec 2026 03:00:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ma8ys9SZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2C71F00923;
-	Tue,  1 Dec 2026 03:00:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTCYtynF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74711F0092F;
+	Tue,  1 Dec 2026 03:00:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094023;
-	bh=aMBSsDq8dnqjvBQSTTFjNCI58DONEuJHavZ8AY6nX7s=;
+	s=k20260515; t=1796094024;
+	bh=/IyET+p/m+U4hPKNdoyow8e9ogx1/W5sSK5xDJiFuDc=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ma8ys9SZIJ7k0FtAZTekxjZoM2Yuq4XHJN6hEfY4kFlS1UNtygH78sx3UWnJka3GN
-	 VdbFypFqlHRhibGpSQmuSfXDD2lrpTfFClGsC9ch6YN2XT8r3c7BWoL4qjmUcVUePm
-	 swvYfVHizbJKVl9tvsQYUnUwvhmNWPudhiNmGtDxo0Uvi5Kq0jz1azKa8VxdseIJlj
-	 rd89s9WyDxaMU8tM2dGJu6Z7xkkRQCyhUuCg41bi99p5IBWDz0YLZnvg0a8HhFr4gG
-	 1sYhCHj4T/ZMzxi+DdGlpAK8a7ClvRrVcRRi2mOD9LoHdZoDClbD7kKrobXrestL09
-	 ouVOgv/AEUeIA==
+	b=QTCYtynFkgqVyj+a90qAIO0riSGxugGHLdyU1c8XVa3557yBKeOR/MvEQcuSlcLAp
+	 wzvlQKQihFTdTqMW9gErS2E45JjetZE9HV+xvRebbLnNj41tk0VvgIq2kv/gNVx1h5
+	 x6JQnH95lp78sVZ8eED6VHome20Tc5nP/7+57cCx4BrXWHr4Y0grA/j7jgTECVOn4x
+	 O71JQtVuemtuWPYt7QxnFijXDi4iCAk63tIW/WyWJJ/W2Wcd2CAbb14eO2Z5s+TC9N
+	 jviE/5Ign2qZxbYBnDBIOdsbv15KXLY20X/Re8VkxOBY6NvoxTctbXPxpjDRdd3bEU
+	 8jVMTjEb3vJcg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3478D38068C0;
-	Tue,  1 Dec 2026 03:00:23 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE88A38068C0;
+	Tue,  1 Dec 2026 03:00:24 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,45 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: dsa: qca8k: select two-byte headers during
- setup
+Subject: Re: [PATCH net] octeontx2-pf: handle cn20k_pfvf_mbox_alloc() failure
+ in
+ otx2_pfvf_mbox_init()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179609402174.4152033.16041427865618651968.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 03:00:21 +0000
-References: 
- <20261124-b4-qca8k-two-byte-header-init-v1-1-c644025b69fa@gmail.com>
-In-Reply-To: 
- <20261124-b4-qca8k-two-byte-header-init-v1-1-c644025b69fa@gmail.com>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: ansuelsmth@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
+ <179609402324.4152033.14536434502883640746.git-patchwork-notify@kernel.org>
+Date: Tue, 01 Dec 2026 03:00:23 +0000
+References: <20261120192408.2872793-1-elkin@google.com>
+In-Reply-To: <20261120192408.2872793-1-elkin@google.com>
+To: Elkin Cruz <elkin@google.com>
+Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
+ sbhatta@marvell.com, bbhushan2@marvell.com, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ irogers@google.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 04:43:29 +0300 you wrote:
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
+On Fri, 20 Nov 2026 19:24:08 +0000 you wrote:
+> On CN20K, cn20k_pfvf_mbox_alloc() returns ERR_PTR(-ENOMEM) when
+> qmem_alloc() fails, but otx2_pfvf_mbox_init() assigns hwbase without
+> checking IS_ERR(hwbase). On allocation failure, the error pointer is
+> passed directly into otx2_mbox_init(), which writes reset headers to
+> hwbase + devid * MBOX_SIZE and crashes the kernel.
 > 
-> The QCA tagger handles two-byte switch headers, but setup only programs
-> per-port header enable modes. The global HEADER_CTRL length selector can
-> remain in four-byte mode when firmware configured it and no reset GPIO
-> is supplied. Software tagger selection then disagrees with the switch.
+> In addition, if otx2_mbox_init() fails on CN20K after
+> cn20k_pfvf_mbox_alloc() succeeded, free_iomem: skips
+> qmem_free(&pf->pdev->dev, pf->pfvf_mbox_addr), leaking the DMA mailbox
+> allocation, and if the second otx2_mbox_init(&mbox->mbox_up, ...) call
+> fails, &mbox->mbox is not destroyed.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] net: dsa: qca8k: select two-byte headers during setup
-    https://git.kernel.org/netdev/net-next/c/5f85cc591e85
+  - [net] octeontx2-pf: handle cn20k_pfvf_mbox_alloc() failure in otx2_pfvf_mbox_init()
+    https://git.kernel.org/netdev/net-next/c/1fdb3da048ab
 
 You are awesome, thank you!
 -- 
