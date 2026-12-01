@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107181;
-	b=yY7u2PfIkQcyCO3Wvtw1zERJeb29P9Pkstdy2qG4xKHVxnNDVgxCXjsmyvEzQ5u0PUwF
-	 rBMsswgC1R0a1t0qtM2s3YU/QVcT2An59rh7rAwOhlvLyAHRZP8DpcLsKBD/DZFOu/bk0
-	 tpdRlr64mjPfAGbzJvTq76l85SU2cAYsfjVnyandAOG5nlNMRLfCIhpbLv1stkms+P/5V
-	 /J0MQ+WSaOirCLcWQ9ZFlPre2WQSFbateWhOQaJTkcKcXzlKUJu+A884ZfzGfExk2cKNn
-	 iXVqjLd2lwdTZpjccsv9Zf+u6fY0KD6OOqFPJ+zjklkEMbZG9afk1jN28bgd3g5AwAg==
+	t=1796107187;
+	b=357fkJyQOLIMsuisnA09WYqVGfV2z/3EhiushE+HhHkdH9f+zZIhqhG9zUVXb6lu9ZoU
+	 H8H/F+c6D0F5st943Ofv3rCkMUk40+r/9FF51Y0+C3N0r+jv2Ie0nb8+uWR3qHvOEvxnB
+	 jupJpuvdQNmSUFnCzIYRL/e62PIpcJKzvq4kg/hciTEU9sPiU63eGYMGTz4F3i6kvwTL9
+	 LvH8Ylx/QlcFwGo813GkK4d8Z0LZOpHwNQPA46khOB3nYYrtWrFqVQhrb7s2oRNkmIl+9
+	 lf8BxRLIVX+r81SIokv3vHs7oFnkVn2LUB+G42NN9EQl+C9FvbXQ1DdSFD95YZkdNcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107187;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pzMaEtI0gDp7NitsJVLqlzM5kqkH7oOSbJZdOXLUEtI=;
-	b=3RynyPD5ivfV4I7u26kMaUMm7bE+jav4VRNCNUwy0niNyjji5IzDFhS6xD7wzFnCuY5a
-	 OJxlITfwTEfXzMZIPBx8Go34Y0Jo0PXdpces2sxZjtG2rTCONcL4YG0rg0Iji5q/f880A
-	 HAkznwrs4DcoAlYJywCy6rxJ5Kwn7KySfk9ate22Dev8NsOcnSyc8vsgfxhplqXH07tVN
-	 L2JlO2mBZmcbxNPTuWZjzKp07w2mXrxwgFf8yDdItt97JD6D0nibvDQZ67uOwJj5mjhpF
-	 5tkaqHKM28sqCD6xpfAZbx7c7tgX7ohAMUpbP895LrVHzfiE/uJw92B9muEqnBd+tmw==
+	bh=8X7BxYxFRftioOrrdsLuhbAlET/wwofQkd2phMJ0tbU=;
+	b=vNUJUhak2NChqbUd6rRp8zhuxZsgZToWUBiiGR891OMLkV6IaLwni6nMwzKY7GjwsRua
+	 Tiy1zFKIpGL0sxKVqyz2n2eurZlaHeHz3qadT25ITEfETuSa4XE5W5a4PjnvlC4sec4Gs
+	 MVfH1C4w5k9QAF9j2M2M1+5ZGMsaCjr8SBNx6GcQqbUgMZnYb3ZfrqXlYZFx1ZsqeftdG
+	 5hfPk8OqYIL9/noyy9DPDPtGEJy135yViBI5LZdb3K79OrIjT8Lig2on2zA5Jl2Hovxh+
+	 Q21laTYpRUKmbwp6vZ14JF8dVFr+u3VrrnS/pnLdP7wteEmS/0BLGiqhJuT6jo34Zyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7oFHa6z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WhnZ3HMp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16960606A695;
-	Tue,  1 Dec 2026 06:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E467606A690;
+	Tue,  1 Dec 2026 06:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7oFHa6z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56261F000C1;
-	Tue,  1 Dec 2026 06:39:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WhnZ3HMp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5DF81F00897;
+	Tue,  1 Dec 2026 06:39:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107180;
-	bh=pzMaEtI0gDp7NitsJVLqlzM5kqkH7oOSbJZdOXLUEtI=;
+	s=k20260515; t=1796107186;
+	bh=8X7BxYxFRftioOrrdsLuhbAlET/wwofQkd2phMJ0tbU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=T7oFHa6z7QZl1h6KB9iJ8aawJo0FU2hFiIIrP5B0ZNTrxNKzJ3q2nwbMctrGPHsz/
-	 HNuarqb0lr1MCEOqpaouLa8/dJOqdjK7Wq6pa8yT0kFaC4y+gXZgUxCz3JNHkqAUjw
-	 eLrV0rFu8NBYL+2P3/awNsGPyHs/twgi1eF8Kr4ngEIavT5fYSrvDAx0vhjFCwlHFy
-	 xEtOr7D4UobR8IWLo0vRHk5Oh3nFCTmDrPojyRSmsvXciml1LWevbWbLFmUXKrbNQ+
-	 Ka51wfj6eA6zGjCEHde858ZNCeKf0z+nPAlwDHqP1o4oOx2QW0JUGUoikoXH/aBA9N
-	 bXS7Ux6AqB8VA==
-Subject: Re: [PATCH net-next v11 04/10] bnge: add RXFH ethtool support
+	b=WhnZ3HMp6FOZZsyv95MbOEf44Ljpd1jx9iIarE7QlTX3FLh2r2kJ4bZWYWV3Loeok
+	 ceLEqlpoxpn5QnBRTqzwDfb7fR/WX/IhoNlRbYbHgHtBV7tI6SagzdDuhsV1RHZcVQ
+	 4cQ7iGJ9xu0ehX2lMnFnPPdxm1KQJc7+byYidC6ZevucROhQQiEjOYkM2bgddUcvVT
+	 Sj9aqcc7hkQ3wrlf76a/dtUg8SSyNrdSYy1u3euUDH73QzW8fxAM+hmDHBpPqVqJFj
+	 W7vvmaP1kXMn8HEfr3A539MVITyO35zikHfz+SD4Qi7/NVvJldITVraE7qb66wsCjU
+	 Y2eTytn5Foudg==
+Subject:
+ Re: [PATCH net-next v11 09/10] bnge: add aRFS flow steering ndo support
 From: netdev-bot+sashiko@kernel.org
 To: vikas.gupta@broadcom.com
 Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
@@ -49,10 +50,10 @@ Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
  bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
  vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
  dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Tue, 01 Dec 2026 06:39:39 +0000
-Message-ID: <179610717939.3146.6640777046198275654@kernel.org>
-In-Reply-To: <20261130055736.2306367-5-vikas.gupta@broadcom.com>
-References: <20261130055736.2306367-5-vikas.gupta@broadcom.com>
+Date: Tue, 01 Dec 2026 06:39:45 +0000
+Message-ID: <179610718537.3146.5243328929678398709@kernel.org>
+In-Reply-To: <20261130055736.2306367-10-vikas.gupta@broadcom.com>
+References: <20261130055736.2306367-10-vikas.gupta@broadcom.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,179 +78,116 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In bnge_get_rxfh_fields()
-  (drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c), the…
-- [Low] bnge_reserve_rings()
-  (drivers/net/ethernet/broadcom/bnge/bnge_resc.c) treats any change in…
+- [Medium] In the expire loop of bnge_cfg_ntp_filters()
+  (bnge_filter.c:835-836), the return value of…
 
 --
 
-bnge: add RXFH ethtool support
+bnge: add aRFS flow steering ndo support
 
-This adds ethtool get/set_rxfh and get/set_rxfh_fields support to bnge.
-Configuration changes are only allowed while the device is down. It also
-moves the default RSS key to netdev_rss_key_fill(), and makes
-bnge_reserve_rings() keep a user-configured indirection table when it
-still fits, reporting a reset table with ethtool_rxfh_indir_lost().
+This patch adds the ndo_rx_flow_steer callback to bnge. The callback
+builds an ntuple filter from the skb flow keys and queues sp_task to
+program it in firmware. It also adds bnge_cfg_ntp_filters(), which
+installs, retargets and expires aRFS filters from sp_task, and changes
+ntuple filter matching to compare the L2 filter by key rather than by
+firmware id.
 
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-> index 2467e44de291a..878fe4888160f 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
-
-[ ... ]
-
-> +static u64 bnge_get_ethtool_ipv6_rss(struct bnge_dev *bd)
-> +{
-> +	if (bd->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_IPV6)
-> +		return RXH_IP_SRC | RXH_IP_DST;
-> +	if (bd->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_IPV6_FLOW_LABEL)
-> +		return RXH_IP_SRC | RXH_IP_DST | RXH_IP6_FL;
-> +	return 0;
-> +}
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+> index 639c36d571f24..b7261018216bc 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
 
 [ ... ]
 
-> +	case TCP_V6_FLOW:
-> +		if (bd->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_TCP_IPV6)
-> +			cmd->data |= RXH_IP_SRC | RXH_IP_DST |
-> +				     RXH_L4_B_0_1 | RXH_L4_B_2_3;
-> +		cmd->data |= bnge_get_ethtool_ipv6_rss(bd);
-> +		break;
-
-[ ... ]
-
-> +static int bnge_set_rxfh_fields(struct net_device *dev,
-> +				const struct ethtool_rxfh_fields *cmd,
-> +				struct netlink_ext_ack *extack)
+> @@ -716,3 +735,105 @@ void bnge_clear_usr_fltrs(struct bnge_net *bn)
+>  		}
+>  	}
+>  }
+> +
+> +void bnge_cfg_ntp_filters(struct bnge_net *bn)
 > +{
 
 [ ... ]
 
-> +	if (cmd->data == RXH_4TUPLE ||
-> +	    cmd->data == (RXH_4TUPLE | RXH_IP6_FL))
-> +		tuple = 4;
-
-[ ... ]
-
-> +	case IPV6_FLOW:
-> +		if (cmd->data & RXH_IP6_FL) {
-> +			rss_hash_cfg |= VNIC_RSS_CFG_REQ_HASH_TYPE_IPV6_FLOW_LABEL;
-> +			rss_hash_cfg &= ~VNIC_RSS_CFG_REQ_HASH_TYPE_IPV6;
-> +		} else if (tuple == 2 ||
-> +			   (tuple == 4 &&
-> +			    (rss_hash_cfg &
-> +			     VNIC_RSS_CFG_REQ_HASH_TYPE_IPV6_FLOW_LABEL))) {
-> +			rss_hash_cfg |= VNIC_RSS_CFG_REQ_HASH_TYPE_IPV6;
-> +			rss_hash_cfg &= ~VNIC_RSS_CFG_REQ_HASH_TYPE_IPV6_FLOW_LABEL;
-
-[Severity: Medium]
-
-Can the hardware hash on the L4 ports and the IPv6 flow label at the same
-time?
-
-bnge_set_rxfh_fields() accepts RXH_4TUPLE | RXH_IP6_FL as tuple 4. For
-tcp6 this sets TCP_IPV6 and IPV6_FLOW_LABEL and clears IPV6. After that,
-bnge_get_rxfh_fields() reports tcp6 as RXH_4TUPLE | RXH_IP6_FL, because
-the TCP_V6_FLOW case ORs in bnge_get_ethtool_ipv6_rss().
-
-The RX completion hash types decoded by bnge_rss_ext_op() in
-bnge_hw_def.h appear to cover only the 4-tuple or the flow-label 3-tuple:
-
-#define EXT_OP_INNER_4		0x0
-#define EXT_OP_OUTER_4		0x2
-#define EXT_OP_INNFL_3		0x8
-#define EXT_OP_OUTFL_3		0xa
-
-None of these is a ports-plus-flow-label type. That would mean TCP over
-IPv6 is still hashed on the 4-tuple only.
-
-If so, "ethtool -N <dev> rx-flow-hash tcp6 sdfnl" doesn't change tcp6
-hashing. What it does change is all other IPv6 traffic, which moves from
-the 2-tuple hash to the flow-label 3-tuple hash.
-
-The reverse also happens. Setting plain RXH_4TUPLE on tcp6 while the
-flow label is enabled takes the "tuple == 4 && IPV6_FLOW_LABEL" branch
-above. That turns off flow-label hashing for every IPv6 flow type.
-
-For comparison, bnxt_set_rxfh_fields() only accepts RXH_IP6_FL with the
-2-tuple. Should bnge reject RXH_4TUPLE | RXH_IP6_FL in the same way?
-And should bnge_get_rxfh_fields() stop reporting RXH_IP6_FL for an L4
-flow type when that type's 4-tuple hash is enabled?
-
-This code is unchanged at the end of the series.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> index 5207091a72901..c1064e53cfbf8 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-
-[ ... ]
-
-> @@ -372,16 +386,31 @@ int bnge_reserve_rings(struct bnge_dev *bd)
->  	if (!bd->num_tc)
->  		bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
->  
-> -	if (rx_rings != bd->rx_nr_rings)
-> +	rx_changed = rx_rings != bd->rx_nr_rings;
-> +	if (rx_changed) {
->  		dev_warn(bd->dev, "RX rings resv reduced to %d than earlier %d requested\n",
->  			 rx_rings, bd->rx_nr_rings);
-> +		indir_lost = bd->netdev &&
-> +			     netif_is_rxfh_configured(bd->netdev) &&
-> +			     (bnge_cal_nr_rss_ctxs(bd->rx_nr_rings) !=
-> +			      bnge_cal_nr_rss_ctxs(rx_rings) ||
-> +			      bnge_get_max_rss_ring(bd) >= rx_rings);
+> +	/* Free the old HW rule; reinstall it below on the new queue. */
+> +	list_for_each_entry_safe(fltr, tmp, &update_list, base.list_node) {
+> +		list_del_init(&fltr->base.list_node);
+> +		/* If the free fails the rule stays on the old queue. It is not
+> +		 * retried, so a firmware that keeps failing is not hit on every
+> +		 * tick.
+> +		 */
+> +		if (bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr))
+> +			continue;
+> +		clear_bit(BNGE_FLTR_FW_DELETED, &fltr->base.state);
+> +		list_add(&fltr->base.list_node, &install_list);
 > +	}
 
-[Severity: Low]
-
-Is a change in bnge_cal_nr_rss_ctxs() enough by itself to treat the
-user's table as lost?
-
-bnge_get_rxfh_indir_size() is nr_rss_ctxs * BNGE_RSS_TABLE_ENTRIES, so a
-change in the context count means the table shrinks. The ethtool core
-already provides ethtool_rxfh_indir_can_resize() and
-ethtool_rxfh_indir_resize() for this case. ethtool_rxfh_can_resize()
-allows a shrink when the table is periodic:
-
-	if (new_size < old_size) {
-		if (new_size < user_size)
-			return false;
-		if (old_size % new_size)
-			return false;
-		if (!ethtool_rxfh_is_periodic(tbl, old_size, new_size))
-			return false;
-		return true;
-	}
-
-A short table set over netlink is replicated across the device table, so
-it meets these conditions. One example is a 64-entry user table whose
-entries all point at rings below the new rx count.
-
-In bnge_reserve_rings() such a table is still reset by
-bnge_set_dflt_rss_indir_tbl(). ethtool_rxfh_indir_lost() is then called,
-which does three things:
-
-- logs "device error, RSS indirection table lost"
-- clears rss_indir_user_size
-- sends ETHTOOL_MSG_RSS_NTF
-
-The ethtool_rxfh_indir_lost() kernel-doc says to call it when the device
-can no longer maintain the user-configured indirection table.
-
-bnxt_reserve_rings() uses the same conservative condition. The commit
-message also says the table is reset when it no longer "fits", so this
-looks intentional.
-
-Would it make sense to check with the core helpers whether the table can
-be folded into the smaller size before dropping it?
-
-This code is unchanged at the end of the series.
-
 [ ... ]
+
+> +	list_for_each_entry_safe(fltr, tmp, &expire_list, base.list_node) {
+> +		list_del_init(&fltr->base.list_node);
+> +		/* Decide again under ntp_fltr_lock: the scan ran without it and
+> +		 * the firmware calls above can take long. Use the rxq and
+> +		 * flow_id that bnge_rx_flow_steer() writes under it. Unlink
+> +		 * here too, so a flow cannot be retargeted onto a filter that
+> +		 * is about to be freed. The firmware free comes after the
+> +		 * unlock.
+> +		 */
+> +		spin_lock_bh(&bn->ntp_fltr_lock);
+> +		if (test_bit(BNGE_FLTR_RXQ_UPDATE, &fltr->base.state) ||
+> +		    !rps_may_expire_flow(bn->netdev, fltr->base.rxq,
+> +					 fltr->flow_id, fltr->base.sw_id)) {
+> +			spin_unlock_bh(&bn->ntp_fltr_lock);
+> +			continue;
+> +		}
+> +		hlist_del_init_rcu(&fltr->base.hlist);
+> +		spin_unlock_bh(&bn->ntp_fltr_lock);
+> +
+> +		bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr);
+> +		bnge_del_ntp_filter_rcu(bn, fltr);
+                ^^^^
+
+[Severity: Medium]
+What happens to the firmware ntuple rule in the expire loop of
+bnge_cfg_ntp_filters() if bnge_hwrm_cfa_ntuple_filter_free() fails?
+
+bnge_hwrm_cfa_ntuple_filter_free() in bnge_hwrm_lib.c only invalidates
+filter_id on success:
+
+	rc = bnge_hwrm_req_send(bd, req);
+	if (!rc)
+		fltr->base.filter_id = BNGE_FLTR_ID_INVALID;
+	return rc;
+
+Here the return value is ignored and bnge_del_ntp_filter_rcu() always
+runs. That clears sw_id in ntp_fltr_bmap, decrements ntp_fltr_count and
+calls kfree_rcu() on the only object that holds the firmware handle.
+
+If bnge_hwrm_req_init() or bnge_hwrm_req_send() fails, does the rule stay
+programmed in the CFA table? It would then keep steering the flow to its
+old RX ring, and the driver would have no record of it.
+
+Close won't free it either. bnge_hwrm_cfa_ntuple_filter_free() returns 0
+when BNGE_STATE_OPEN is clear, so the rule looks like it stays in place
+until VNIC teardown.
+
+A later aRFS request for the same flow would send
+HWRM_CFA_NTUPLE_FILTER_ALLOC for an identical tuple. Depending on the
+firmware, that could be rejected as a duplicate, in which case sp_task
+deletes the new entry and the flow can no longer be steered. It could
+also install a second rule that conflicts with the first.
+
+The update loop above checks the same return value and keeps the
+software entry when the free fails. Should the expire loop handle a
+failure the same way, instead of dropping the only record of the
+firmware filter?
+
+This path becomes reachable once "bnge: add cpu_rmap support for IRQ
+affinity" turns aRFS on.
+
+> +	}
+> +#endif
+> +}
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130055736.2306367-1-vikas.gupta%40broadcom.com
