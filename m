@@ -1,85 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796123154;
-	b=EUAUTzh1ziNsd61JEiU71NX9+mYLsEm6Gwl/Vm9iR4RYTHXR6oyBuuw7UlDpvViSdoLs
-	 V9n5OvFRjb2HgSzoxk/BLHzmB6895ninOMlZzzJUkadP+GVCmbCnwb9NUNHrrQaTrdTrR
-	 caJwidoOTBEcFKi06VMfogYWxCjpeuq8BDbT+H2UzXmK7inMOBOnyLNnSFy3FSAx4fUtN
-	 yYXKS61LdrS27RK9TNYO7J2J0tvKmqoeg4VPGi5eB4lKTxHelv+DbxiBilSdtRI2PpI6C
-	 vhLYZkuAktjJiCpm2YHTW7l87WK7GjR/Ntkikk/0FKpPSPkGGjaR9p753Gn0eE7MPUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123154;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796123364;
+	b=BkiTYtRCOPqhmhWMnDauXCadqQDJTo5vGfP4r/EfHoX343KhRS3A12vBEv++MEhHLYsn
+	 bYwi/gEJynNzBl9DJbRNfm3s5Txul4fIXARfnxE/ygY/+7+z7B2seNS1qETpcBmngTpCG
+	 +kuaMLSr9a4qxXSfWIv6YKJhkrgI4jrO/G8M451RIZRxpGW+PVqHjLgTJleD7MEQvtcl3
+	 QLslWFzat50ao1cYkjpR01o5/BH4v870A92hunK+XMFFU1wD0Xwh34/whkJLXUwa4fRau
+	 0yzhTOOYOHvd7XT+7rpVMwPNuGe6ppD4Ng6x43OD0XV4dBCxIA0mdhaav7XzyJqAEGQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123364;
 	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=WUlx9r3GmKKMMHq9TfjqJfqdtkQUW/aiWvPYlXUV+ow=;
-	b=UAIhSl1LJ1R9xuuAQKlu7Rm9re/AFidrkiNZgr8M7Q4jYCasurBIPW3mu3bEb1v5N218
-	 E2O7Z7hTR6Iio9NGNPPRWUTJR1uJBTahdcTkZzEN06niTgGE7DBPam7SaZbg5oLwH0s9s
-	 kbP3kV5H/uiaRJPQ0PXKP/YGy4nID8c/VkfwYVKrjiu6uXIYkpEhlIKxnkYU1PCDQu3H7
-	 Nc7XhBtvCsQuSQPpzcc53CKu+PpxK36OOW3Z9esHc+elSBZELwGOToIlhzDcrhrkOdLbF
-	 maHzHptUvMKuC8yX2Y63IXMmr8kjadKyXG++dht//c/C0gtd2UjxV1vNvXT0nqa8XHA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UXW6M+aY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=fvNChe0O9dnhxErJpCZs6HdRDrPjOfNrrHrMJsDC3Iw=;
+	b=dbnAeM28CUanKm29xW0cJGseVvDRfKyO2V7LMTTaOsZahE8gNP/5DlCiHXXSwPmCv1tI
+	 83KYI4D1tuRFTWAfUZKBgZw+HTpWbCB1b3KqsvebrzLQHFqFS8xD9VX/DEgXz6xhW/8Sw
+	 ZPidBDfv/dU5zg+85Qkvqo7n4im9CsS7Gq9W1vtqiyTA+6Hqb/rADEmP8ATWMPTUBNpld
+	 LYce31DXojaRyxXM0fh9JB6QY+vXqXcW3Z9Xi2ctQaIqJ2riprU7VCuXHFoZGEJ7OfMFW
+	 W2lT/y0/MfbXNZk2o424LEjZtgZELBUnVADYdOZghi3icA9l5Q+2PuHL0yh1sX+f4ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=Rfuus9W0;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23EC606A31A;
-	Tue,  1 Dec 2026 11:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F23EC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827DE606A320;
+	Tue,  1 Dec 2026 11:09:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 827DE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UXW6M+aY
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 79B18200EA6;
-	Tue, 01 Dec 2026 12:05:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796123150;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WUlx9r3GmKKMMHq9TfjqJfqdtkQUW/aiWvPYlXUV+ow=;
-	b=UXW6M+aYaWVcP4GuK4cz4DVMkByydDElb6M/4KT2thWkFqA6lVm0IpxDgJir1hfe3eMI6w
-	4cP4UUIgw2TdCc4mWTPnW4fvimIGH+dIl9orkO09DDNd+nZcPgwIDR9Hbof5B22Wh+jeFy
-	wyNt0+IpOcbcIuRnoHingtcOEEgLL7uCsF4MBb4XHquOQojWQ/nzlMcQBGwS3UxJstCCzt
-	/rbLQruo5OdljOp4sDRr73MLaTWvBfcbuKoE0nVqEKTDjQiie83TQ2+MlNGvG7IBnGPSld
-	9QikP9f1f3Q6na61THxQMtig8bb4TF4Owf0ZV3lG1HAkiyiJcwB3jVB+wEpwpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796123150;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WUlx9r3GmKKMMHq9TfjqJfqdtkQUW/aiWvPYlXUV+ow=;
-	b=DAMPwD31e9J4zAPlt64S15plUfw6xuFwQVNdXHBT3qEpbN3HDJBza6VwhFuGuHMtWek4j/
-	2AOzueb9NzZu9LDqPcI17I9HpF8TbhEkr+us5+fEQNr2fVf9cw8ruyUFayCHTzvo/LM1Bv
-	gLaKxbHG9ksCg4oUWoAu6Efa/D6QYA11ZHM12TLlTsWyqvG7sxwV31j7m1F9JA4Frvvj9J
-	C52REu06SnxCQliMMa1fUff/owXvLV0V8uBOu+m9pszUnp2q55Xuv6ZqkWQCYW/5fAp83I
-	Dm04i2CMmukdkyPNnFJmB9rVRZI6m9rDYrhnixuQJu0CT+FuNAiz6QEbmgDmkg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796123150; a=rsa-sha256;
-	cv=none;
-	b=GBGzv6kpqstfGf3cNSBeCn6890RJSnP9y4xpY6ti/JrJhXNzet+hPKceiho2MbvYISSzY5
-	b2heOFqN2+B79EgpTxRjQ1oKirvdTr1DpwOxRXBpSif1b0/x6/IkGFtbzcIOca6vmke8LJ
-	YGEirNggOHtS98gbG2mcQ7mp1oMwHUsk/q/nD2vB/GHBed2uO5mVc2HbyGJrCpkFQ93wP7
-	y7urWatu44Xh73tf9Y77fMmGl1yzc3g6AzJly+HfOzIzG5JKT5QrUPvzt8zHSLn5ARFlXx
-	WM2gBbKRsCPkYn50Qk+sZTkEhGrx7vFDxw2UNWokT7eMOHkBONdL0r5fNF/UFw==
-Date: Tue, 1 Dec 2026 12:05:50 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, kernel@pengutronix.de, shuangpeng.kernel@gmail.com, 
-	stable@vger.kernel.org, vadim.fedorenko@linux.dev
-Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
- completely before register_candev()
-Message-ID: <20261201-elite-uakari-of-promise-38a90c-mkl@pengutronix.de>
-References: <20261130092003.1946901-2-mkl@pengutronix.de>
- <179611808903.3146.10926780520247936704@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=Rfuus9W0
+Received: from francesco-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch [83.173.201.248])
+	by mail11.truemail.it (Postfix) with ESMTPA id 1148C1FB26;
+	Tue,  1 Dec 2026 12:09:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1796123353;
+	bh=fvNChe0O9dnhxErJpCZs6HdRDrPjOfNrrHrMJsDC3Iw=; h=From:To:Subject;
+	b=Rfuus9W0ATXgdFgf0nAgmSFneNunCYMEb0Gj2izwWlOpFl923UTuBcVD8eOMpjkrR
+	 YIaikxQSxQQgUXp/v6iybjnkzrGp9LqlYwTl1JlTFEWYwQgFqFoviJXh9c2qk8IerI
+	 5RY0ahw8I6jr6UKLFbWV1dBrGPt18DF0Ios8Cl1X0li41tn17bXKNFC51WdXjWesHx
+	 O8NDpOxepoRb3N5VCYfzTrn/jPott5KLUcr/19TCXPJm2XmPmjk90KLAJvkbRIP+38
+	 thiYsuHgTcJSERg0r3zF5YN4lI+lWiEVXFHtUqE2yb89qjRbSTDCTyiY2MUDi74GAW
+	 0F/VbnhM0n56A==
+Date: Tue, 1 Dec 2026 12:09:09 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Leonardo Costa <leoreis.costa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Roger Quadros <rogerq@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Chintan Vankar <c-vankar@ti.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Nora Schiffer <nora.schiffer@ew.tq-group.com>,
+	Matheus Barbosa <matheus.barbosa@toradex.com>,
+	linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, Leonardo Costa <leonardo.costa@toradex.com>
+Subject: Re: [PATCH net-next 0/5] net: ethernet: ti: am65-cpsw: Add
+ 10GBASE-R/XFI support for J784S4
+Message-ID: <20261201110909.GA305412@francesco-nb>
+References: <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,56 +75,48 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xrzjsoxmovxuurru"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179611808903.3146.10926780520247936704@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
 
+On Mon, Nov 30, 2026 at 08:02:42AM -0300, Leonardo Costa wrote:
+> This patch series adds support for the 10GBASE-R network protocol over
+> XFI for the TI J784S4 SoC family. The J784S4 has a CPSW9G with support
+> for USXGMII/XFI on ports 1 and 2.
+> 
+> The patches introduce the following changes:
+> 
+>  - Patch 1: Make phy-gmii-sel accept 10GBASE-R using the shared
+>    USXGMII/XFI encoding, and enable it for J784S4.
+> 
+>  - Patch 2: Advertise asymmetric pause support for the CPSW MAC, this
+>    applies to all CPSW instances, and allows phylink to bring up a link
+>    when the PHY is connected to a lower-speed link partner.
+> 
+>  - Patches 3–4: Add support for 10GBASE-R on the CPSW driver and add a
+>    PCS for 10GBASE-R ports, so that phylink can bring up a link when
+>    running in in-band mode. The USXGMII portion of the code is left
+>    unchanged.
+> 
+>  - Patch 5: Enable 10GBASE-R for the J784S4.
+> 
+> Patch 1 touches the TI gmii-sel PHY driver, while the rest of the series
+> is for netdev. Vinod, if you ack the first patch, could it go through
+> the net-next tree to simplify the merge process?
+> 
+> This series was tested on a Toradex Aquila AM69 mated with the Lotus
+> Carrier Board. The Lotus Carrier Board has an SFP+ cage that connects to
+> the J784S4 CPSW port 2, on SERDES2 lane 3. An SFP-10G-T copper module
+> (AQR113C PHY) was plugged into the cage, and connected to a 10Gbit/s link
+> partner.
+> 
+> The Device Tree for the Lotus Carrier Board with the Aquila AM69 will
+> follow in a later patch series to the TI tree.
+> 
+> Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
 
---xrzjsoxmovxuurru
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
- completely before register_candev()
-MIME-Version: 1.0
+For the whole series
 
-On 01.12.2026 09:41:29, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] This patch moves register_candev() out of gs_make_candev()
->   into a second loop in gs_usb_probe().
+Reviewed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Will fix.
-
-pw-bot: cr
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---xrzjsoxmovxuurru
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw6qCwAKCRDMOmT6rpmt
-0nB7AP4+gZfdIQa36IE0Nkc8N0jvMvMvYoog/F9Ua5tm0z5pzQD/XPABTrf5X/cn
-k8cAO913+8E0d8e9UX/FxUpt9BVBGQM=
-=4PjV
------END PGP SIGNATURE-----
-
---xrzjsoxmovxuurru--
