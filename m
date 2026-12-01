@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099830;
-	b=OikhMsqIM/85X8TA+1jJ83py9muItTxXSY8rbl/ojFv9Cva/KShG2m2QUOl8peVcsH2Z
-	 3TSa4xCMwrGB1dmx3/i6z3VAKxcYH3tDWVp9+unUuV4q/QBFYj4ManPzoFyMO7jcuV801
-	 jH9TT6b5/5vbQtPXif/s6eeZ4iot5KZAgJ9alQu+BaZJToXujqCAO8X+joJM3SVWSgt+h
-	 Un97SrHqS3tk3ziZJ3mDkorfn5S3duy5bX8VVDAHLG8YgVpyzhqkhFrVThuDMY8UtJzSP
-	 yD9HZy4MlcELE4C2C52Xn/buZi4S7BZRxbWXhNshu1oNwFXpPdROCazqZUzIC5VCbkA==
+	t=1796100017;
+	b=qJd7MHYCQ9tSKzF8dFA1xT3rscPHh3keG2s5vKU5ouiIhNRWJahMVbuVh3pF8j223Hxu
+	 Yu5Sw0hFEl5E911/Mq+1f5OnndA2Isb4hbGbPG9d5w6X9kl6fZJs4zOKP0MgTarVoYrD7
+	 I2wwH110fS1HovoQsrI+14N+U/koo6yMmTK67Qqd3BcT2ZKA43NvJeOkptircL8166uYn
+	 HyxOVp+mw+xRh775ks/K7lLN88fIJ40IsjFEdaF/W7tCocQNzrFu9sMoYLXnxxzz0NUo4
+	 oND+C6d0VZYtmXp4A/lLAvyqWmTNvhTtW4L0nMvg1UADkByjFW2uFIweijmjBlHpvWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100017;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=bQ525OLciFFE9LkeJD8/5sSXUNy5sYut8yKVBNK+Pns=;
-	b=uCsfD2l6rusKefdNQsm5wmjiiPg5FrFkakByd+2i6QA8YkWL9cVwGuPF3TRpMxnhu/vF
-	 ihTQwD8xzM/TSfZuKCOts7hoemJZA8N/S40SQQR2Uy3IhkmEOZkUJdIhsFa+xOAB6yhKk
-	 ymNc8FOXmSre4VybcNz9Ob40/SbtAp9a2UNkJUdMtGJbvE+f8pv0ftadhovIJiuvhEeaZ
-	 htg8PLLPGvGVCT1c0Q41oYAUyFUAAcG6X246AN1rBifL8L3VrVzby3Rzajq1rmJQWHZFd
-	 xT5GigCH5FcKWjnm/LTNUbc0Swiv5xwg9rVn3f5UKU7vPvTfwzDL8K6t+iEgfPt71UQ==
+	bh=gRAA6O4CVE89XGs12IKZrAo26qv6Q7tMyduX9uhpHB8=;
+	b=r/krOG0vDZq481NZy3OOxfbENGGCdUNXX8sWnZx6XkaxRw4rU54NnyALj8QP/09WerF8
+	 Q7OQJJAfHHbO0hHe4JcN9NOnwpcTIBJfj+totEKJycTX/12MLfD8UwNDdbSB1XQ/26OAL
+	 7IzZR+koAgXK/wGlwN+4pnCksytQM0oyVP05PUlDhwQeKQqmGYZ+AlL7dWcmgQsO83Z08
+	 RsfYn/1kcaISVmgqohsliq7ISPmvW6hRhR1YUBdmrGrd4wXsKgyzPo/uV0mQXdRqeaMS7
+	 lqv0aD6WoIu5AB5viRenWs9WlnZE+/cYM/DLifbTeisHJTwcd5Bnn0f9YkKStxoi4Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixtiHcAF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFEfEThl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD72606A338
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 04:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39FD606A320;
+	Tue,  1 Dec 2026 04:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixtiHcAF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE09A1F00893;
-	Tue,  1 Dec 2026 04:37:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFEfEThl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBB2D1F008A0;
+	Tue,  1 Dec 2026 04:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099830;
-	bh=bQ525OLciFFE9LkeJD8/5sSXUNy5sYut8yKVBNK+Pns=;
+	s=k20260515; t=1796100017;
+	bh=gRAA6O4CVE89XGs12IKZrAo26qv6Q7tMyduX9uhpHB8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ixtiHcAFM5Xpd4fon+b9YbGfoYJ25pVIL2U01fuKzsps9lcr90e13dCY8rwBs1xm2
-	 TZyYTPiKj8MZBdSwpcUeGaDfVQ9FBold8SIlla0l5hTin3mJVxA+IbYQ0LrzVg3Ibd
-	 sW+bdbwpfffwoqkpRbtw43Qb+DGX3rmkmtT+7r+7Sv9mE9LvHY75HY5lwMwnn0Sudw
-	 cJgKgNdhRi/OPYCVk66mIu0nhvNWioT+HWwTSs4tzSyll8c6gO3+N3yx2nW2nnJtZ5
-	 4znApE0XHQ/FZhsvmeY7jRpvIs8XYNHsTD5oJinHhQ43aA9nQJ7ZiNwnvBFMyFNGb5
-	 6H1TjF/6B3FQg==
-Subject: Re: [PATCH net 2/2] net: airoha: retry WLAN initialization commands
+	b=jFEfEThlytoo6PTD9jn1UIcW1JF3qq9dKaqFKTGsYhw9aU7T4Fo8/SgdawU7KEJb6
+	 RERSuFGlQ33hzS2WstOhbTk+4t7ujzkLlCfvP6J524UAX21WKjXvoCkZrIhwY0gVEg
+	 8ByvWAxz6F6CGdPnwLknxpVukStwN8qEMUuXJvzMzskakLZCu2gtaJh4tIDzGBctJJ
+	 lRmQXpIl4TgHRbzpg9qtXxNyfJXOAkkbQUAjF4EXjnfJxSWMUPsPIpT9yiiTlKS7cu
+	 KnWKRgNX/PUlAtgerp5z59JY16lD25GJPuRTqVQrqIjiqj1JAuP7oHW7CnUHXQ7NK3
+	 OnxfP851uqoEQ==
+Subject: Re: [PATCH v2] net: ethernet: sunplus: spl2sw: fix OF node leak in
+ spl2sw_probe()
 From: netdev-bot+sashiko@kernel.org
-To: faliang.wang@airoha.com
-Cc: netdev@vger.kernel.org, lorenzo@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Tue, 01 Dec 2026 04:37:09 +0000
-Message-ID: <179609982939.3146.14641487017626663057@kernel.org>
-In-Reply-To: <20261130034106.869059-3-faliang.wang@airoha.com>
-References: <20261130034106.869059-3-faliang.wang@airoha.com>
-X-sashiko-severity: Medium
+To: zhaofeng2@cmss.chinamobile.com
+Cc: wells.lu@sunplus.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kuba@kernel.org
+Date: Tue, 01 Dec 2026 04:40:16 +0000
+Message-ID: <179610001649.3146.6303117369174207988@kernel.org>
+In-Reply-To: <20261130043859.1883-1-zhaofeng2@cmss.chinamobile.com>
+References: <20261130043859.1883-1-zhaofeng2@cmss.chinamobile.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -63,10 +63,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 2
+Critical: 0 · High: 2 (1) · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,260 +74,149 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message is an unfilled template.
-- [Medium] airoha_npu_wlan_cmd_with_retry() resends a WLAN mailbox
-  command after airoha_npu_send_msg() has failed.
-- [Medium] airoha_npu_wlan_cmd_with_retry() retries on any non-zero
-  return, including errors that are certain to recur.
-- [Low] If NPU mailbox commands really can fail transiently, the patch
-  handles it only in airoha_npu_wlan_init_memory().
-- [Low] The new helper airoha_npu_wlan_cmd_with_retry() uses a bool flag
-  to choose between two unrelated operations.
+- [High] The patch is titled "fix OF node leak in spl2sw_probe()" and
+  describes itself as the result of an OF reference-counting audit of…
+- [High] On the in-loop error paths this patch edits, the phy_np
+  reference from of_parse_phandle(port_np, "phy-handle", 0)…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but spl2sw_probe()
+  publishes each net_device to userspace before it is fully initialized.
 
 --
 
-net: airoha: retry WLAN initialization commands
+net: ethernet: sunplus: spl2sw: fix OF node leak in spl2sw_probe()
 
-This commit adds airoha_npu_wlan_cmd_with_retry(). The helper wraps the
-WLAN initialization mailbox commands sent from
-airoha_npu_wlan_init_memory(). It makes up to three attempts and sleeps
-10 ms between failed attempts.
+This patch drops the reference on the "ethernet-ports" node that
+of_get_child_by_name() returns in spl2sw_probe(). The reference is now
+dropped after the port setup loop completes and on each of the three
+in-loop error exits that jump to out_unregister_dev.
 
-> net: airoha: retry WLAN initialization commands
->
-> DESCRIBE_THE_CONFIRMED_FAILURE_AND_WHY_RETRYING_IS_SAFE.
->
-> Allow up to three total attempts for WLAN initialization commands,Sleep for 10 ms between failed attempts before reporting the final error.
->
-> Fixes: REAL_LINUX_SHA ("EXACT_ORIGINAL_COMMIT_SUBJECT")
+> diff --git a/drivers/net/ethernet/sunplus/spl2sw_driver.c b/drivers/net/ethernet/sunplus/spl2sw_driver.c
+> index b5ae950f6d5b0..1aeff3bf550dc 100644
+> --- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
+> +++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
+> @@ -446,6 +446,7 @@ static int spl2sw_probe(struct platform_device *pdev)
+>  		/* Get mac-address from nvmem. */
+>  		ret = spl2sw_nvmem_get_mac_address(&pdev->dev, port_np, mac_addr);
+>  		if (ret == -EPROBE_DEFER) {
+> +			of_node_put(eth_ports_np);
+>  			goto out_unregister_dev;
 
-[Severity: Medium]
-The commit message looks like an unfilled template. The body is still
-the placeholder text. The Fixes: tag does not point at a real commit, so
-stable and backport tooling can't use it.
+[Severity: High]
+This patch is about OF node leaks in spl2sw_probe(). Does it also need to
+drop the port_np reference?
 
-Could the message say which of the WLAN init commands fail? It would
-help to know the error returned (-ETIMEDOUT from the mailbox poll, or
--EINVAL from a firmware status), the platform or firmware version, and
-why resending an NPU mailbox command is safe.
+spl2sw_get_eth_child_node() returns from inside for_each_child_of_node(),
+so the caller gets port_np with a reference still held:
 
-The message also says the code sleeps "before reporting the final
-error". airoha_npu_wlan_cmd_with_retry() doesn't report anything,
-though. It just returns err.
-
-There is also a missing space in "commands,Sleep".
-
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
-> index 7f7cdc2553ad4..6fb4eec20c206 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -527,44 +527,65 @@ airoha_npu_wlan_set_reserved_memory(struct airoha_npu *npu,
->  	return airoha_npu_wlan_msg_send(npu, ifindex, func_id, &val,
->  					sizeof(val), GFP_KERNEL);
->  }
-> +static int airoha_npu_wlan_cmd_with_retry(struct airoha_npu *npu,
-> +					  int ifindex,
-> +					  enum airoha_npu_wlan_set_cmd cmd,
-> +					  const char *name, bool is_msg_send,
-> +					  u32 *val)
-> +{
-> +	int retry, err;
-> +
-> +	for (retry = 0; retry < 3; retry++) {
-> +		if (is_msg_send)
-> +			err = airoha_npu_wlan_msg_send(npu, ifindex, cmd, val,
-> +						       sizeof(*val),
-> +						       GFP_KERNEL);
-> +		else
-> +			err = airoha_npu_wlan_set_reserved_memory(npu, ifindex,
-> +								  name, cmd);
-> +		if (!err)
-> +			return 0;
-> +
-> +		if (retry < 2)
-> +			msleep(10);
-> +	}
-
-[Severity: Medium]
-Is it safe to resend the mailbox command without first resetting or
-quiescing the NPU MBQ0 mailbox?
-
-When airoha_npu_send_msg() times out, nothing aborts the pending
-request. The CTRL(2) doorbell counter has already been advanced, the
-buffer is unmapped, and airoha_npu_wlan_msg_send() then frees it:
-
-airoha_npu_send_msg() {
+drivers/net/ethernet/sunplus/spl2sw_driver.c:spl2sw_get_eth_child_node() {
     ...
-	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(3) + offset, val);
-	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
-	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
-
-	ret = regmap_read_poll_timeout_atomic(npu->regmap,
-					      REG_CR_MBQ0_CTRL(3) + offset,
-					      val, (val & MBOX_MSG_DONE),
-					      100, 100 * MSEC_PER_SEC);
-    ...
-	dma_unmap_single(npu->dev, dma_addr, size, DMA_BIDIRECTIONAL);
+	for_each_child_of_node(ether_np, port_np) {
+		...
+		if (port_id == id)
+			return port_np;
+	}
     ...
 }
 
-airoha_npu_wlan_msg_send() {
-    ...
-	err = airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
-	kfree(wlan_data);
-    ...
-}
+In spl2sw_probe(), port_np is used only for of_get_phy_mode(),
+of_parse_phandle() and of_nvmem_cell_get(). Nothing calls
+of_node_put(port_np) on any of these paths:
 
-The unmap and free after a single timeout predates this patch. Before
-it, though, a timeout ended mt76_npu_init(). Now the retry posts a new
-buffer, rewrites CTRL(0/1/3) and advances CTRL(2) again, while the first
-request may still be pending in the firmware.
+  - the normal end of each iteration
+  - the two continue paths (missing phy-mode, missing phy-handle)
+  - the three goto out_unregister_dev paths touched by this patch
 
-Suppose the NPU was slow rather than dead and completes the stale
-request late. Could the retry's poll then treat that DONE/STATUS as the
-completion of the new command?
+Doesn't that leak one reference per configured port on every successful
+probe? It also looks like each -EPROBE_DEFER retry leaks one more while
+the nvmem provider is not ready yet.
 
-If so, the new buffer would be unmapped and freed while the firmware
-still has one more doorbell to process. Because the buffer is mapped
-DMA_BIDIRECTIONAL, could the device then touch freed memory, or run the
-command twice?
+Would an of_node_put(port_np) after its last use and on each exit cover
+these paths? Scoped cleanup with __free(device_node) would also work.
 
-The loop also retries -EINVAL. That error means the firmware already
-processed and rejected the command:
+[ ... ]
 
-	if (!ret && FIELD_GET(MBOX_MSG_STATUS, val) != NPU_MBOX_SUCCESS)
-		ret = -EINVAL;
+> @@ -454,8 +455,10 @@ static int spl2sw_probe(struct platform_device *pdev)
+>  
+>  		/* Initialize the net device. */
+>  		ret = spl2sw_init_netdev(pdev, mac_addr, &ndev);
+> -		if (ret)
+> +		if (ret) {
+> +			of_node_put(eth_ports_np);
+>  			goto out_unregister_dev;
+> +		}
 
-Are the WLAN_FUNC_SET_WAIT_* commands known to be idempotent, so that
-resending the same payload is harmless? If they are not, a safe retry
-would seem to need a mailbox reset or abort, or a confirmation from the
-firmware.
+[Severity: High]
+What happens to phy_np on this path and on the -EPROBE_DEFER path above?
+
+phy_np is taken earlier in the same iteration:
+
+	phy_np = of_parse_phandle(port_np, "phy-handle", 0);
+
+It is stored in mac->phy_node only after spl2sw_init_netdev() succeeds.
+On these two exits, nothing releases it.
+
+The spl2sw_mac_addr_add() failure path and the post-loop
+spl2sw_phy_connect() failure path have a related problem. The phy_node
+references already stored for earlier ports are never dropped, because
+the unwind only does this:
+
+out_unregister_dev:
+	for (i = 0; i < MAX_NETDEV_NUM; i++)
+		if (comm->ndev[i])
+			unregister_netdev(comm->ndev[i]);
+
+The only of_node_put(mac->phy_node) is in spl2sw_phy_remove(). That is
+reached only from spl2sw_remove(), after a successful probe.
+
+The commit message says:
+
+    The post-loop error paths (no valid port, phy
+    connect failure) are covered by the post-loop put.
+
+Is that accurate for the phy-handle references?
+
+For example, if port 1 returns -EPROBE_DEFER, both port 1's phy_np and
+port 0's mac->phy_node seem to leak. That would repeat on every probe
+retry.
 
 >  
-> +	return err;
-> +}
+>  		ndev->irq = irq;
+>  		comm->ndev[i] = ndev;
 
-[Severity: Low]
-If NPU mailbox commands can fail transiently, why is the retry only
-applied in airoha_npu_wlan_init_memory()?
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. Is the
+net_device visible to userspace before it is fully initialized here?
 
-Every other user of airoha_npu_send_msg() still fails on the first
-error. That includes airoha_npu_wlan_msg_send() and
-airoha_npu_wlan_msg_get() when mt76 reaches them through
-ops.wlan_send_msg and ops.wlan_get_msg. It also includes the PPE init,
-stats and flush commands. For example, mt76_npu_send_txrx_addr() in
-drivers/net/wireless/mediatek/mt76/npu.c does:
+spl2sw_init_netdev() calls register_netdev(ndev) and returns. Only after
+that does spl2sw_probe() set these fields:
 
-	err = airoha_npu_wlan_send_msg(npu, ifindex,
-				WLAN_FUNC_SET_WAIT_INODE_TXRX_REG_ADDR,
-				&info, sizeof(info), GFP_ATOMIC);
+  - comm->ndev[i]
+  - mac->phy_node
+  - mac->phy_mode
+  - mac->comm
+  - mac->lan_port
 
-A firmware not-ready condition right after boot would explain limiting
-the retry to init. The commit message doesn't say whether that is the
-cause, though.
+ndev->phydev is set even later, in spl2sw_phy_connect(). NAPI is added
+after that, with netif_napi_add() and netif_napi_add_tx().
 
-That caller runs under rcu_read_lock() with GFP_ATOMIC, and
-airoha_npu_send_msg() runs under spin_lock_bh(). An msleep() based retry
-couldn't simply be moved into the shared path either.
+If userspace brings the interface up in that window,
+spl2sw_ethernet_open() runs:
 
->  static int airoha_npu_wlan_init_memory(struct airoha_npu *npu)
->  {
->  	enum airoha_npu_wlan_set_cmd cmd = WLAN_FUNC_SET_WAIT_NPU_BAND0_ONCPU;
->  	u32 val = 0;
-> -	int err;
-> -
-> -	err = airoha_npu_wlan_msg_send(npu, 1, cmd, &val, sizeof(val),
-> -				       GFP_KERNEL);
-> +	int err = 0;
-> +	err = airoha_npu_wlan_cmd_with_retry(npu, 1, cmd, "band0_oncpu",1, &val);
->  	if (err)
->  		return err;
->  
->  	cmd = WLAN_FUNC_SET_WAIT_TX_BUF_CHECK_ADDR;
-> -	err = airoha_npu_wlan_set_reserved_memory(npu, 0, "tx-bufid", cmd);
-> +	err = airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "tx-bufid", 0, NULL);
+	struct spl2sw_common *comm = mac->comm;
+	...
+	comm->enable |= mac->lan_port;
+	...
+	phy_start(ndev->phydev);
 
-[Severity: Medium]
-The loop retries any non-zero return. Should it be retrying errors that
-are certain to happen again?
+Could that dereference a NULL mac->comm, or pass a NULL phydev to
+phy_start()?
 
-When is_msg_send is false, each attempt repeats the DT lookup in
-airoha_npu_wlan_set_reserved_memory():
-
-	err = of_reserved_mem_region_to_resource_byname(dev->of_node, name,
-							&res);
-	if (err)
-		return err;
-
-The result of that lookup depends only on static DT content. When
-reserved-mem support isn't built, it is -ENOSYS from the stub.
-
-The binding in
-Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml sets
-minItems: 1 for memory-region-names. That makes "pkt", "tx-pkt" and
-"tx-bufid" optional. Only "ba" is checked with of_property_match_string()
-before the call; the other three go straight into the retry loop.
-Requiring those regions predates this patch, but retrying the lookup is
-new.
-
-The loop also retries -ENOMEM, dma_mapping_error() failures and firmware
-rejections (-EINVAL), each time with the same payload.
-
-Each of these failures now costs three attempts and two msleep(10)
-calls, and the result is the same. Each mailbox attempt can also
-busy-wait for up to 100 ms with BH disabled under cores[0].lock.
-mt76_npu_init() holds dev->mutex for all of it.
-
->  	if (err)
->  		return err;
->  
->  	cmd = WLAN_FUNC_SET_WAIT_PKT_BUF_ADDR;
-> -	err = airoha_npu_wlan_set_reserved_memory(npu, 0, "pkt", cmd);
-> +	err = airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "pkt", 0, NULL);
->  	if (err)
->  		return err;
->  
->  	cmd = WLAN_FUNC_SET_WAIT_TX_PKT_BUF_ADDR;
-> -	err = airoha_npu_wlan_set_reserved_memory(npu, 0, "tx-pkt", cmd);
-> +	err = airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "tx-pkt", 0, NULL);
->  	if (err)
->  		return err;
->  
->  	if (of_property_match_string(npu->dev->of_node, "memory-region-names",
->  				     "ba") >= 0) {
->  		cmd = WLAN_FUNC_SET_WAIT_DRAM_BA_NODE_ADDR;
-> -		err = airoha_npu_wlan_set_reserved_memory(npu, 0, "ba", cmd);
-> +		err = airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "ba",false, NULL);
->  		if (err)
->  			return err;
->  	}
->  
->  	cmd = WLAN_FUNC_SET_WAIT_IS_FORCE_TO_CPU;
-> -	return airoha_npu_wlan_msg_send(npu, 0, cmd, &val, sizeof(val),
-> -					GFP_KERNEL);
-> +	return airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "force_to_cpu", 1,&val);
->  }
-
-[Severity: Low]
-This isn't a bug, but there are a few style issues in the new code.
-
-The is_msg_send flag selects between two unrelated operations. name is
-ignored when is_msg_send is true, yet the callers pass "band0_oncpu" and
-"force_to_cpu", which are not DT region names. val is NULL on the other
-branch. The same bool is passed as 1, 0 and false at different call
-sites.
-
-The value in "int err = 0;" is overwritten right away, and there is no
-blank line after the declarations.
-
-The 3, 2 and 10 in the retry loop are magic numbers.
-
-Two blank lines between functions are missing: one after
-airoha_npu_wlan_set_reserved_memory() and one after the new helper,
-before airoha_npu_wlan_init_memory().
-
-Spaces are missing after the commas in "band0_oncpu",1 and "ba",false
-and 1,&val.
+Open also unmasks MAC_INT_TX and MAC_INT_RX, and the IRQ is already
+requested at that point. Could spl2sw_ethernet_interrupt() then call
+napi_schedule() on comm->rx_napi or comm->tx_napi before those NAPI
+instances have been added?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130034106.869059-1-faliang.wang%40airoha.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130043859.1883-1-zhaofeng2%40cmss.chinamobile.com
