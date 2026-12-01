@@ -1,81 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796126395;
-	b=1cf22flJuM7hIoyMNqi1z3YXzkRuxP5up+OxhXy4x09EHi48JOR1WgB9r0EoECN1JLeM
-	 8IPACvTF5G/odK0k5pOSaGbtYtceJLYj91r+RJkHlceLE1OO9ZJAANVu3xpSgHiSnyG7V
-	 fBO2PTE1PSBv7pt4Adr+yjMSaVw7y5N2gHleqUhhBvekJS6Qg1DA07oGg/dki3VZ6m2ZB
-	 /ONk1qKhIlZ5CEw0m4P3283qEht6lKOCZ6cF5pdTYKAW+3Wegldm2cvZVH0SfGxPnI31T
-	 Kzz0CbRftf877DivmU9+Sc15pOIcL+Yit7nKs+SBU9mHFUyVNxrlfnbWWuiKaaQJqWQ==
+	t=1796126396;
+	b=0LwNCT3szXI+KdB9wIiuBC/+9Xz84laXYlvYHLJ5Ibn9vB+jnKOJtMxJttCQyibY53Ex
+	 yHecsficO1N1aXpQGjyCtKbwkCooGFSj0h1ZSpcg2YI2l/PJhiIfGtsP4NrYK4JXxOpJH
+	 k3om/44dlMNVzJla1AYbehjUBmpGumHgC+QK9rKxcbtQH3Bxd7GF5fyGJWGlyrlfeWmgL
+	 BccDZSq+5Gm/QfSkKntyWbgeBK/Vl4zSD3kHZq+ehUlq8cBsu/N3qIdJ2A+PuByS9q5o+
+	 zklqf/7+tLUvF+fGwpZLUWZJH0GcbcGTaKX0kL7AScycocdMKPSnA/clWYTH5mqYovg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126395;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=2B43NpGPe8HJUNuQfGGICZ6nqPGMvpGxWxMxfbT4EuU=;
-	b=TvbehtpNsC3GWOR6tvGh6JQo/XO7H87e4bAMKsty0MASe4qTo/DWSYphLfcQp/TudBb7
-	 u01zQHoC3yfc6XJ3jl1Qo/vEQkVa/c0JX68oemAB8whC+ypefx3M/CuKzntbF9peU+IXg
-	 X1RS3vTNHsEhbnFdwAXKfuSW80OTe4xU+kr3k7YJCrFRexJOOQ9z+divbFtTTpaCv0LVF
-	 davL4I4dniYR72qnnwA2qft6Qwj20UvhDNpzbblfjguvzVy49RFZI3Nfwm0DAmlzosnXa
-	 yBgULvAjc4WwuE+NRFyS2HlyGr+s/UyasM1ATIn6vK6FModem/Q4HsvaUsh+D72ozXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126396;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=nrpCxAJUKl/lQ9kSbNNKBVzwFSqpTzPp+cYytoxsLlU=;
+	b=HeDk1/naR+WgikeMgShte7tXwbIBNWYArvZYG3hRgjSkemYBH8sXe5PqT2DnyY3fQGIf
+	 Q2B6dYrEd9DKY5/crjTWohFGm8Ww7VW7MWNTH4vLxqO015cE4IyQb4oh3DMMRmMNXVhmw
+	 zBhMrU9Or2R11JIKRZ4gT0B5fSEkr+k689nm28Vh3Sne7SY07g8wwO0p8cC2aWAgsOYwU
+	 +XDEohDa0tXApf2BU78MuM4P8VZmiEa52jAbIVNi9a5mlMQV0fy9z0oaZSuAkSLnM65x9
+	 g7wrUgeLiIHKyigAhZnFDy71p1HAUYYEQpvCduJbGiDfV8OHS42x2r+5mmh9vp5dpww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MpKYMgG0;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MoQDLiIl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5F1606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB82606A32F
 	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 11:59:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5F1606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDB82606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MpKYMgG0
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MoQDLiIl
 Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::ac])
 	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 407FE200033;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 691CA20200B;
 	Tue, 01 Dec 2026 12:59:48 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796126388;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=2B43NpGPe8HJUNuQfGGICZ6nqPGMvpGxWxMxfbT4EuU=;
-	b=MpKYMgG02bPn8LB51CPnsYAclr0+jwnn8e6UaJpEsslWBTir+rIn6EMMEHPfdNssnW/ucv
-	hCwHUTHGqb8z5sJ0KJrZtS9jSgrK8NzSsZnHezlXQQRati///r4le4ySwsBIBYIYtNfwyo
-	DRawLmpJ7BMHScR8ALxWJfILEH8Xhevh5ir09TLyOD0xy9AUht6qEyrDCcu9yFUxlF7ATz
-	i7P/51krCJVTTf/FNeuwXTYu5R19iRjNARPS8TjkUsHqLp7j/XDZFAHOZbS0JNW2remK7Z
-	K7qG0I0g8S3hJ/foxpMuyiWvx2pHSHJ+EoGjIq5IwrwBJ8AngC2ixIIgM6vd0w==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nrpCxAJUKl/lQ9kSbNNKBVzwFSqpTzPp+cYytoxsLlU=;
+	b=MoQDLiIlA5gpQ9Vy+N54BxTGPAbFDEfTjalwydyF318myfB5kj5raGw6ohSRQddxdSWQ6t
+	86zDGmi6O2KfhTuOtuaSELadDojBRW6GwsfRNJ1KGYujPh4KJt0N0es6YejMZLzu/9DU4t
+	42FU7qReUrXLYhCqgNolB+MzBJXAS+o63X+cBG6BpMaGwFL7cgWrQCMl4Z2lYuqUObVqmO
+	1eSLsGA7rHeqnUhv7L7oPhOWUc+4zWsUZLTK9ufqqaneuOKtzDIKDM9ckVVvNcxsIMpS7g
+	xeReJC5IDe2Jc2kThpy8vE8RFqHW2Pz6y5JqgyV7itjGfki5L7gybnJQOOeA9A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796126388;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=2B43NpGPe8HJUNuQfGGICZ6nqPGMvpGxWxMxfbT4EuU=;
-	b=gkXi7RRGNNG0dWP9XCyccb1TbvpByJjEqheBpq/7TZjHcqQL7Ca/hmtMWlSgnz7qQj47wy
-	GRPwS3xI2llUmxY6Ev/ZZFvDvYKGS4I5w6MFxi6Xhm4QWVJRcKstxgnap+YlgHSDMr30d2
-	VGt0hemKhWn7B35oKyS/sh5Gji109HHadPyH6ryisDUZTTr6NPv4/7S1TWAqp2jJ90WUPC
-	iiET1qxJHLt36XnPNvUzmRHUTdeNXzEys8Pu1xA2u/tE31Wrx3+eBbL/GHyy67F8JjrdEU
-	b++UVa5wu5vKbOsnzF7LvJG3wUCqCQVetLVjpmfDvWPQwDdezw3qzWpQpeTe1A==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nrpCxAJUKl/lQ9kSbNNKBVzwFSqpTzPp+cYytoxsLlU=;
+	b=No9mF8IugrcfEDOoZBhBR72YRQwHXafJmYVzHRXmTLVl1QGND2kg5ussdB1Ac8PRUyd6QH
+	IsewQDJLqJaE+PdSjBFQxRH2Tc0WN7dGhj2KI2yCwAUoAApIAB834GSuI1dCpsrNbJmocl
+	9JEfNU6lIe9JCqcVS2wVq2HzmZ+ZqbxucPKHcG3fuX58ciHW3a3uOSp3zCcz8nkDJo0RfT
+	qu654UhbL3O18Qy7E97MDS/WcSavidHjO54wE2+zh9YcQpXpJS3nyxd1vp35m2WZiZSGzI
+	nJI2crg+Hz5rfkD4YX+N7XlUDyIzsxM4cWybC2BqR+uLOylLDgjFP4ZNFDyhfQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796126388; a=rsa-sha256;
 	cv=none;
-	b=MCLegCHSoxAVhosNkM44LK/s0faejb9clupB6pet4WOgYqmImKbING1UOX17dvsP/P3636
-	PCrjB1cJ4rrNIilcJAtVef+L1Nu6FaVHRYAjgRgt4003UD3GqP9+P+V0PxnknvVz33mB2D
-	iIS3lIndTfFhPwP3pgWJUJC6QVP/QNDWvpHTog2Rz0ID02M/jupi2lftPD+kCAQpivC12x
-	aupCU0v76Io7M5FncH8RcP4nXB/UoRMGL27yZ8A/aSzwc481PKbqRXhnpsYU7Sm5jJ4Mxw
-	VFEn3FhwQQTLS3TpngW8ydwDVikPD6H689WkN2mrlRwZVby7y3O7NXJxyY4KBA==
+	b=OIyEKVKaPy1afmHkHT+RYDwIo6zaPDQI+rV8QGXasskqAk69iZzXKFlatraZYRBTyv3w+W
+	6k5CBblFnvNIQb2hPA6ixabI5ihyYMDDxN30l0VxdnPCd8/nbpGH3enBflq/+nKhdScZ+R
+	pe0hPddTz3lMEGt+KcXwPfjRef8h0/jrhDHzv9qiP1J6pClQ6/Vi/rvLFwZrfdEZtS3Pgd
+	QyyFx6REA7xUsQLuGEtOyA5r9zV2eKq25c0ObIof59YCKuhZHsX5p42QyCvtZc6SZN62/I
+	T/t8IujAG0GtbuC78mH6rVaA6VWojreGw6Rx+qQPX4FND7hTI10J7U/fUdPPyA==
 Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id 337863808B5; Tue, 01 Dec 2026 12:59:48 +0100 (CET)
+	id 39572380CEA; Tue, 01 Dec 2026 12:59:48 +0100 (CET)
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-Subject: [PATCH net-next v2 0/7] net: dsa: microchip: let the bridge decide
- about link-local frames
-Date: Tue, 01 Dec 2026 12:59:43 +0100
-Message-Id: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
+Date: Tue, 01 Dec 2026 12:59:46 +0100
+Subject: [PATCH net-next v2 3/7] net: dsa: tag_ksz: do not mark trapped
+ link-local frames as forwarded
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,11 +88,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALC2DmsC/22OwQ6CMBBEf8Xs2VVaQg2e/A/DoZYFNuBC2kpQw
- 78LRG8eJzPzZt4QyDMFOO/e4GnkwL0sQu934BorNSGXiwadaKOUzrANLwxxwI6lxa53tsPMZWm
- aG+dyk8BSHDxVPG3QKwhFFJoiFItzs4Hw5q24ZoWWdqQ7/hLHu2VZ+w2H2Pvn9mlUG+U7b/7Nj
- woTTHNLpcoqo0/qMpDUj+h74elQEhTzPH8AUtmDCOkAAAA=
-X-Change-ID: 20261125-ksz-stp-link-local-5c53396cc960
+Message-Id: <20261201-ksz-stp-link-local-v2-3-5dd1201d67c6@pengutronix.de>
+References: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
+In-Reply-To: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
 To: Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com, 
  Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -104,71 +103,112 @@ Cc: Simon Horman <horms@kernel.org>,
  Oleksij Rempel <o.rempel@pengutronix.de>
 X-Mailer: b4 0.14.2
 
-On networks of KSZ9893-based devices, we saw frames take unexpected
-paths and suspected a loop. With STP off, the KSZ bridges could not
-help to find it: unlike a software bridge, they did not relay BPDUs,
-so other bridges could not detect a loop through them. With STP on, we
-hit other problems, fixed in net-next by the series merged in
-6e0542a18a75 ("Merge branch
-'net-dsa-make-a-shorter-bridge-ageing-time-take-effect'").
+Do not mark a link-local frame as forwarded in hardware if the switch
+trapped it to the CPU. The switch did not forward such a frame, so the
+bridge has to decide whether to forward it.
 
-A Linux bridge with STP off relays BPDUs between its ports (commit
-a598f6aebea2 ("bridge: relay bridge multicast pkgs if !STP")), and so do
-bridges on mv88e6xxx and b53 switches. On the KSZ9477 family and
-LAN937x, the switch traps BPDUs to the CPU, and the tagger marks them as
-forwarded in hardware, so the bridge never sends them to the other ports
-of the switch.
+Not all Microchip KSZ switch families trap the full set of link-local
+groups. The KSZ9477 family traps all groups from 01:80:C2:00:00:00 to
+:0F except :01. The KSZ8873 uses the same tag as the KSZ9893, but traps
+only :00 and floods most other groups like normal multicast. These
+flooded frames must stay marked, or the bridge would forward them a
+second time.
 
-This series leaves trapped link-local frames unmarked, with a new DSA
-helper. As a side effect, group_fwd_mask now also works for most other
-trapped groups. The other patches handle what follows from that. FDB and
-MDB entries for these groups would bypass the trap, so the driver
-refuses them. The bridge now sends such frames back through the CPU
-port, so the CPU port no longer learns addresses. That makes an old FDB
-bug easy to hit; without the series it is hard to hit, so its fix comes
-with the series to net-next.
+The switch driver therefore gives the tagger a bitmap of the groups
+that the switch traps. No driver fills the bitmap yet, so frame
+handling does not change with this patch alone.
 
-The ksz8.c switches keep their behaviour. On the KSZ88x3 and KSZ8463
-the static MAC table has only 8 entries, and of the ksz8.c switches I
-can test only a KSZ8873.
+The tagger now reads its data for every KSZ tag, so the KSZ8795 tag
+gets a connect callback that allocates it.
 
-To reproduce on a KSZ9893, with link partners on lan1 and lan2:
-
-  ip link add br0 type bridge    # STP off by default
-  ip link set lan1 master br0 up; ip link set lan2 master br0 up
-  ip link set br0 up
-  # Send BPDUs (01:80:C2:00:00:00) into lan1. Without the series none
-  # reach lan2; with it, all do.
-
-Tested on a KSZ9893.
-
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+---
 Changes in v2:
-- Link to v1: https://lore.kernel.org/r/20261126-ksz-stp-link-local-v1-0-39aed15f6271@pengutronix.de
-
+- Use dsa_link_local_offload_fwd_mark() (Andrew).
+- Commit message: shorten it.
 ---
-Oleksij Rempel (7):
-      net: dsa: add dsa_link_local_offload_fwd_mark()
-      net: dsa: tag_mxl862xx: use dsa_link_local_offload_fwd_mark()
-      net: dsa: tag_ksz: do not mark trapped link-local frames as forwarded
-      net: dsa: microchip: ksz9477: do not keep the learned port in FDB entries
-      net: dsa: microchip: ksz9477: do not learn addresses on the CPU port
-      net: dsa: microchip: ksz9477: refuse FDB/MDB entries for trapped groups
-      net: dsa: microchip: ksz9477: report the trapped link-local groups
+ include/linux/dsa/ksz_common.h |  5 +++++
+ net/dsa/tag_ksz.c              | 25 +++++++++++++++++++++++--
+ 2 files changed, 28 insertions(+), 2 deletions(-)
 
- drivers/net/dsa/microchip/ksz9477.c      | 103 ++++++++++++++++++++++++++++---
- drivers/net/dsa/microchip/ksz_common.c   |   9 +++
- drivers/net/dsa/microchip/ksz_common.h   |  10 +++
- drivers/net/dsa/microchip/lan937x_main.c |  10 +--
- include/linux/dsa/ksz_common.h           |   5 ++
- net/dsa/tag.h                            |  25 ++++++++
- net/dsa/tag_ksz.c                        |  25 +++++++-
- net/dsa/tag_mxl862xx.c                   |   3 +-
- 8 files changed, 169 insertions(+), 21 deletions(-)
----
-base-commit: d7f7fac1c3220a430559c6d43904e27917ae1eb0
-change-id: 20261125-ksz-stp-link-local-5c53396cc960
+diff --git a/include/linux/dsa/ksz_common.h b/include/linux/dsa/ksz_common.h
+index 576a99ca698d13cc3debd41a310502b29fc85c63..cef71188a6c651dae37d4238b527c89a303f6b79 100644
+--- a/include/linux/dsa/ksz_common.h
++++ b/include/linux/dsa/ksz_common.h
+@@ -32,6 +32,11 @@ struct ksz_deferred_xmit_work {
+ struct ksz_tagger_data {
+ 	void (*xmit_work_fn)(struct kthread_work *work);
+ 	void (*hwtstamp_set_state)(struct dsa_switch *ds, bool on);
++	/* Bit N: the switch traps frames to 01:80:C2:00:00:0N to the CPU.
++	 * A switch driver that traps link-local groups sets it in
++	 * .connect_tag_protocol, before the tagger receives any frame.
++	 */
++	u16 link_local_to_cpu;
+ };
+ 
+ struct ksz_skb_cb {
+diff --git a/net/dsa/tag_ksz.c b/net/dsa/tag_ksz.c
+index b0340a7be8c9a6dcd52a64117e10fe3e134026e6..413794e97e1594931ad0505b88299b47030d2172 100644
+--- a/net/dsa/tag_ksz.c
++++ b/net/dsa/tag_ksz.c
+@@ -48,11 +48,27 @@ static void ksz_disconnect(struct dsa_switch *ds)
+ {
+ 	struct ksz_tagger_private *priv = ds->tagger_data;
+ 
+-	kthread_destroy_worker(priv->xmit_worker);
++	/* Tags without deferred xmit have no worker */
++	if (priv->xmit_worker)
++		kthread_destroy_worker(priv->xmit_worker);
++
+ 	kfree(priv);
+ 	ds->tagger_data = NULL;
+ }
+ 
++static int ksz8795_connect(struct dsa_switch *ds)
++{
++	struct ksz_tagger_private *priv;
++
++	priv = kzalloc_obj(*priv);
++	if (!priv)
++		return -ENOMEM;
++
++	ds->tagger_data = priv;
++
++	return 0;
++}
++
+ static int ksz_connect(struct dsa_switch *ds)
+ {
+ 	struct ksz_tagger_data *tagger_data;
+@@ -85,6 +101,8 @@ static struct sk_buff *ksz_common_rcv(struct sk_buff *skb,
+ 				      struct net_device *dev,
+ 				      unsigned int port, unsigned int len)
+ {
++	struct ksz_tagger_data *tagger_data;
++
+ 	skb->dev = dsa_conduit_find_user(dev, 0, port);
+ 	if (!skb->dev) {
+ 		kfree_skb(skb);
+@@ -96,7 +114,8 @@ static struct sk_buff *ksz_common_rcv(struct sk_buff *skb,
+ 		return NULL;
+ 	}
+ 
+-	dsa_default_offload_fwd_mark(skb);
++	tagger_data = ksz_tagger_data(dsa_user_to_port(skb->dev)->ds);
++	dsa_link_local_offload_fwd_mark(skb, tagger_data->link_local_to_cpu);
+ 
+ 	return skb;
+ }
+@@ -360,6 +379,8 @@ static const struct dsa_device_ops ksz8795_netdev_ops = {
+ 	.proto	= DSA_TAG_PROTO_KSZ8795,
+ 	.xmit	= ksz8795_xmit,
+ 	.rcv	= ksz8795_rcv,
++	.connect = ksz8795_connect,
++	.disconnect = ksz_disconnect,
+ 	.needed_tailroom = KSZ_INGRESS_TAG_LEN,
+ };
+ 
 
-Best regards,
 -- 
-Oleksij Rempel <o.rempel@pengutronix.de>
+2.47.3
 
