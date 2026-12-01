@@ -1,114 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137031;
-	b=AiY62P072xMQIhAv60Yi2dPgZGoAsh/1Ocus9MmQlt/XHkpo9mrzVUMSiwrPsKulMn1D
-	 LYrdwj2bjGfAakRh2p46a2TGvfuzHdrsUrXW7+okB3csRLTJMNByliaCAYSibLTUS1Y3r
-	 wyXv7scFH9x3M150H+mM4/tQ0fXo4i/g3I7VIOBY/C8yZLTYud0/AqjNlCbwlii7rUNuC
-	 o8boz1anGHn8a3RwhBok4XTOKkK9/AjUKyog6z5iob5E3UPU+b4K53gP+h23mJwD6InOZ
-	 DEhcgcq4ETrvde+GwclyfZIrLEdmgTGRbgtt/3s9qdlLw/b1LqlVJ/xHKH1TuZS+Nzg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137031;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MaZS7WybMW7W0ZwBqeGAPD1oS8DSSeNP8Urn9tWB5Ts=;
-	b=C/bakIdc1jZygAMJEbmt7+4MQkbcCTGXzZah56TPEvmZ1PHASUbYi64MUuYJyfB9XAkx
-	 2G50A3DiBEBIx8YBB+0Y8VU3RhaJAqmdlz4sa/N9lFu2SsGPS6yfnTA0//PQmfeu2fhxp
-	 4N5lMztxmdfh4+ZYmvRSViSuR+EwOtuD6y+Iapf3ALEBnbuFJOvarQbsUNsM94hVawrb5
-	 5fdmcr+6urSCAxsFLwpEI91kA4ten91zzAGmr7+YpmNrg9m2qkPV/CVJSCz5pDoNHIBxZ
-	 wUB6KjGHdYH0vUsfda5bJnPuaN0OBEjFYwJ6yIFtoqNO840b1obLC6PHp3bbBrJ8V5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U3xIJ1qn;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VJDFFMC8;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796137043;
+	b=ll9OztHSRYAY4pXmIO2Pw2r/J2fcGzn86lZob7hs8j2FwDZz6D/tFkrPri82nb2rWlF9
+	 yRFmg+lCINs2weL6HajZir+P61abTpjufsW/RI2Yun7cXdiUJJVx9NGVd1bHg5LTxjhch
+	 ALI2iuTa6c0TdCKOeJIahvtRqIJpEHIKtAR1XnLiRuEggVJd0BU1wFK8qgvw5GAfPnJh9
+	 LOB0H0evChzjDd59XR5Gefi+Y8HviRZS0eDREipwxu9eh2m6No2j1j+ZG8YsuXxq1DyPF
+	 yTJQImu022RM/RQrFu0V+EwqHC9KZp92gVpwXBDCn1O3AC3afjnG4JmUpB92kjVlR/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137043;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TS+G0NP7DJwe0V/HJJN/0aiSiQYB0rEIlYzll9eeSHo=;
+	b=uhCpiQp6u/9TXtKK6Yrj3xcWzWnHYnBoInIpOexLOME8oeSJtRzqy/qDNFyEGXhzzrsd
+	 eOjsqDgm131Ah5b2i71GkzVPst3zS/HcTu2PhYVPS9F6AS0UzRJWj9VbflWjBk53AasuD
+	 QIX1o4aMWPOgeV8pq8BfxjhNsCBAg4ocvwKfzR6afBtZn6d74P+vx7SOj97nKf+7JWz7r
+	 qNQX1K8gwM2gOaVY6f2iTuY8k+QZKNqYiobVxKIuhqHcYSQob8De4LjR7XGHs4SvR4IAP
+	 80LCb5sQRLl6xlAq639G2sE2plpcVa3DKFIeNpCqSjYBSAigDM3iTmtOVw8nQ48IhRQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IoCqPoiw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.17
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012017.outbound.protection.outlook.com [40.107.200.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2D1606A335
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:57:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E2D1606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A40A606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A40A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U3xIJ1qn;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=VJDFFMC8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796137029;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MaZS7WybMW7W0ZwBqeGAPD1oS8DSSeNP8Urn9tWB5Ts=;
-	b=U3xIJ1qnuRKRD8RP7WBo/LmiCfGYbj+Rp7zP5hx4qJBdfobGH4mnC67/ZIF4HL1XeVl+xV
-	wp2npXYa7zSjSjx9qwZUehH7xfHGmevZoIyOwQsDvKtgJjv7+DEIhse65qcqB4b592pBh3
-	NSouRwP4NtsS+d/N9VktmZoNm7eV1rI=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-361-323bdDzRMMG9hy1J9LnK0g-1; Tue, 1 Dec 2026 14:57:07 +0000
-X-MC-Unique: 323bdDzRMMG9hy1J9LnK0g-1
-X-Mimecast-MFC-AGG-ID: 323bdDzRMMG9hy1J9LnK0g_1796137026
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a68703d177so5860617f8f.2
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 06:57:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796137026; x=1796741826; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MaZS7WybMW7W0ZwBqeGAPD1oS8DSSeNP8Urn9tWB5Ts=;
-        b=VJDFFMC80PUeEz+X0WxtHJtzXftmWmutywtDy0BnYnRWkALPutaz8RD8v9sfcvLu9g
-         DY0M3LHhDqgiLDRhjaQeygu/YuVaNkwQ3I29RZW7L97qkMPs7DFvPspfEohkTXNoQwxQ
-         k3vBr3uJqSwbemV8RF61IFYCwliacGt4UQ3Q0mQAaUSZBwnarQNCUsL+GAVUcVk0YvYo
-         JxYYxIp2XDoXdB3UDfHAnxn+E1e/HIUHVIQ/10g2woxLJ0ywOdE8PZGdm2enOaCAJhMu
-         p5jrkv8/mSimbi4emqVcb277t/3+MBIacJTaYRGcdvVZXptCcJCrmBd8XX1f0kHab8gw
-         ks+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137026; x=1796741826;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MaZS7WybMW7W0ZwBqeGAPD1oS8DSSeNP8Urn9tWB5Ts=;
-        b=cvv4l6OGGMJ3NdemQW686OFES5qgIzfk96ZDjZ2RlaGw6tpWaMWD59izQqxw6DFUuq
-         OXNPqApi3A5PqPtuBM6+smWBXQSZevDfD20GX9dtE7kW3QNa1FpscBbkj03xakVTUecT
-         ItMi+51jzNK1YoXMuq02TwwESK4YLDfwjmtrk6JM56IU7B0K34lfIv3n7NhvN7Fb/19F
-         4yKSAlJrwM5AIdc1eKjxJbTbS+48EB+u8st1AA9g/bwn6wheLOgZUdlST4qymRpsSvea
-         ykURGseo9pPMMsrynREde1VOzVfCUJd1DxPVEv9uIRvdLX90wpOQRrL6FP7JoRf4qvtP
-         vbAw==
-X-Forwarded-Encrypted: i=1; AL+hErGeCXozPFv9lg/a3LJ7P9IL6WGDQ/hO1XHoEzz5b43jzAZe/wGzXzvIxrT+cpS/E4/O0CjBV3U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9SrygiCUAGtvgJk4v3xh+n28NKUlRWny1cRHWNgPuqTDan/KM/
-	QZrqW7BtoyAVkvClL7BIvToxzC1WVOE9XJbr29rhbW5akY5sycWrhLmMCbci+xEjsQ6hsfN5PcL
-	dqV1HG9RgUgvJWba2XPB7o0UsK8zvfrsq8gB9ujbGcXybDU14d0vX14Fqmg==
-X-Gm-Gg: AZFdTZfYHi3fUm1M+hBvqtrZREgI9tNbZeJfRYJJ2ysWLFCbBFMZILohgur7RWuWeiu
-	vzN3i+o0lJg0YF5eCi3ATGi4kuQconpDusY/jT3TzV0iNkjSxt5vh7Ne28t5+fvBaY+TjOzDbz4
-	EP+SoQmlDVR3/1dWpDPQesRsfxolK+u91FD4ftzofEGKQg+MNBI5wcfddirZjjY3H9JRLqR1QAy
-	N0E4XeXRAZhD04qlFqR6H3T3VEj5TTVZWl1wBt4Mc34bwQ8B1xtUWaGlyBcN3E2MTZJB+tEnidH
-	n6/g5+vtferqQM5B/JW0bY8JP6kWZmg8wmdpQBhcotB3taAs15MGAS9lRvVIHFFh8R+hdo+fnCH
-	wnO6JOafQ9N2EyTfwAPmDGabrGVAqj1eugPrxrSnonjGgB9jpiDe6kiQ7xsHb8ALAewGAdoC9/w
-	By/3zDFGSWxBHg/w==
-X-Received: by 2002:a05:6000:27c1:b0:4a5:26ff:13d0 with SMTP id ffacd0b85a97d-4abb0f3b5bdmr47379463f8f.14.1796137026094;
-        Tue, 01 Dec 2026 06:57:06 -0800 (PST)
-X-Received: by 2002:a05:6000:27c1:b0:4a5:26ff:13d0 with SMTP id ffacd0b85a97d-4abb0f3b5bdmr47379422f8f.14.1796137025567;
-        Tue, 01 Dec 2026 06:57:05 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm71471716f8f.51.2026.12.01.06.57.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:57:04 -0800 (PST)
-Date: Tue, 1 Dec 2026 15:56:58 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Bilal Hashim <AeeSec@126.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio Perez <eperezma@redhat.com>, kvm@vger.kernel.org, virtualization@lists.linux.dev, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing
- CID
-Message-ID: <aw7fDHS1lUMOlvb2@sgarzare-redhat>
-References: <179602872770.13688.17108715679213800277@126.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IoCqPoiw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KtYoRBhETrlfmpM6lOAAkST6Rg33cWMNt82/0zCEKEax6eHBV5uyIuOOuLna145E3gmTEx2t7OEZ+Ll21Q9IwBEBAFV+o2SNrGybGHqei1EpcpAa/ZDPq/Nfetbvez+fI15IoJ0fvn7lsOVD+NnWQFCnIqugjn38qfdMcPwHT3UuHpb7Q59w2korbQ39I9BurKcNvdPvvZv7Yz/eCr0BQHDA62wgXzfj86FXheodNYjDaehFMSIRwFUrnBheld7kx2EQ/f74OffdJSx13TiQzkQaQK9sTfFFDjkX4GnDLQTg949mkBvo6QaZAscI+OLxukZ8UxHcVupoHOY/5hj00Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TS+G0NP7DJwe0V/HJJN/0aiSiQYB0rEIlYzll9eeSHo=;
+ b=LIXLFregAX9zA2cCoez2DTTDJ7MswgAU/PvHNcyemPKev6lOmXah9ch1xq7w/NyfCMjU35LCgw0+q2DAcpuqwMVDeAX6PvLd6QO7dkaAEl6yE5BHfQq7UHxp3sgJgXEZ8DNeQsQ0nguRufpk/ruzzh3zfTyAnl8L9PMAFCDboukHryOxT26godwsnE74dRJeY074oLHcNaesi44GK6rhPBW5l6RbjjPcJ6I1nCFDo5tct8jQXpexoRIiXTq1Amz16UFGU3z7tTdO5kjLEfnSNA35F5DE9Y32jobk33lF9RVa6OJKJFsPUZV63G13zk6Y4t4T5J+w99wJdVU4e3BYIA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TS+G0NP7DJwe0V/HJJN/0aiSiQYB0rEIlYzll9eeSHo=;
+ b=IoCqPoiwzplq5M2opZQ7Nc7FRQeuVIK3FXML/MU/+UaBQEUrmLoBvDZ3RhmmR7KZLW2TA5YVpT/HG8rEGWVkj50JWa1Z0htTIQ0t7m5PWJbJ/32iBztd5zsRrTFo2sfRsjB+v++2YhuMNtR8JL4l5u845lw0KCs6Vg14ZWjgPzzd94V/0OPHS+nF3QaaUCCc/yRbeCwjZSd5a2tzgEICPDsvKmE6Iyd7zZks5a+dUHLjTKd7CA7eMCP77EVq0Z3VyG8P046NyhhXfX4B3Jr94sSQVxqDwRAWOXDN+iuE6zHLX32/G4waMvr7YKPbXQuPTaGU6DzJU/GEhQR2WIpF1w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
+ by DS0PR12MB7948.namprd12.prod.outlook.com (2603:10b6:8:152::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 14:57:09 +0000
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 14:57:09 +0000
+Message-ID: <cee6177f-853c-4ee5-b7b7-bf4119877bd6@nvidia.com>
+Date: Tue, 1 Dec 2026 16:57:04 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [net-next,v23,11/14] virtio_net: Implement IPv4 ethtool flow
+ rules
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
+ pabeni@redhat.com, virtualization@lists.linux.dev, parav@nvidia.com,
+ yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
+ jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+ edumazet@google.com, danielj@nvidia.com
+References: <20260831161109.2999926-12-shshitrit@nvidia.com>
+ <178835474877.3394541.3251614086995049997@kernel.org>
+Content-Language: en-US
+From: Shahar Shitrit <shshitrit@nvidia.com>
+In-Reply-To: <178835474877.3394541.3251614086995049997@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL2P290CA0018.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::17) To BL0PR12MB5505.namprd12.prod.outlook.com
+ (2603:10b6:208:1ce::7)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,96 +102,244 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <179602872770.13688.17108715679213800277@126.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|DS0PR12MB7948:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3f597de1-1e03-4bd4-080e-08df4fbb5f5e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|4143699003|18002099003|6133799003|261009223027099003|3023799007|22082099003|56012099006|10067099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	BvxKUCkGWL8VRlnWVWcIEl68pOiqCUUN4ACAvfyoaYE1M/RDisYR74Agm9lqGbtZZ8iPiApks2XVE0w7dwr6WPqXp0Tjtpbi3hpq34C4XVmtslfmGFTs2kQ9ciPOOzlJj40SMzra7WyiKmvWDu6cs8BCC8eYm+pZlIyG9lcWX6TzOS0afBQoyCWWjL2UxE4yhYL4wYhOZgJZdBv50v1TkBrWmMN3xA9OISAAGdf26BmUerR83V3dtQCvBYB0vXVrsDGBuD5iH6qI9lHLn8M2IZ0HvP6Vn7PUNnPRRIJu5+Dw0nwhHte/yoU+X3KVtFPu1yT21t3OW2ioUgD7a50CY58Cj1Uya5mFvsKB+lPHwew3s6alJ3fE32f5VdXYz73+FKlTI/lczyrE4CrrHDZ9xypgQ0iLkdw4IP+TzhvCP2yv5kiFLwwAkglHMfPBn1kJUcdCwOmjtWRa1XAUGqqpRNRCcusuEOwKnJysFkQ+prFEmu8c0AokW6gTxSkLs6vhAJfNSlzGlxNTWo3zfOmgNkd0gSn2SK674Yt4tNWA7KyIF9khhnQjx5pkLJk2weN/0a3rvvFbsBe2qiwD25HtXIwX/1QymjJl0TT+PfIimMWfOtvKjigLTcuwpzJIBmKlsuQnBB3g2Vb+YLh3Pu6PXThz4vstUsmisMStexm6hAg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(4143699003)(18002099003)(6133799003)(261009223027099003)(3023799007)(22082099003)(56012099006)(10067099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NE1ieVFRalhkVXRRZVoydlA2VEdCOXFsMEtoUHlEMVFvWHprNjZ5OHZjU0cw?=
+ =?utf-8?B?aml4M24xdTk4STFyaXlYVE5TajRWTU1yN3JOM2FMZjJNVFhtT1IxZzkwU0ky?=
+ =?utf-8?B?RmVPaEcxQVorMi9vMWF5eGVqNjhKQ25ZdDNlR2Zhc1E1TlQyaU5GRnVZSHpq?=
+ =?utf-8?B?QVlTVVNWZ0V2U3lDNE1QbEFsTnhycXdkeUYvNzBQZXNFUFQ1L3RtWlJZWGVn?=
+ =?utf-8?B?dmxjMmFxSzJHaEdQS1dDbWtTMEkrdVIwNTVDMmxvN1pXemZGTjhKNjdYK2po?=
+ =?utf-8?B?TndBTHFnTHhyNW5nOEREUlRQVTlPekpvc0c3bHVtWFhsWCs3VTBDb2V6eWVW?=
+ =?utf-8?B?QVp4c3NLRDNHSUpPbjN0STBBeExFSmswdU9DZ2g1SkVBUTRUQmZ0ZGhTeVVt?=
+ =?utf-8?B?WlBlbXB5NTJhY2RrSDFvZ3dXQTRiOFBFZE9VS2NmdmxMWXRSYlY1VXQrT1JK?=
+ =?utf-8?B?SE90SS8wUGlxVHEvRnBzazhyQ3VPaGEzQld6UGxhcUN3SUREZ0Z0RXArWEc3?=
+ =?utf-8?B?UXhSYzNjM3RIVDVaclVBU3V6UzJpUTZNaXo2Tk11YUNnRzcyWXZicnRJQTk5?=
+ =?utf-8?B?SmVObWJidVFCOStMemJTTzZWOEZZTVo4b1FsbXpFMmFPOUdINVl4aEVEVGxT?=
+ =?utf-8?B?WGhUOHlCM0xQQk8rMTJ6NlBGcHFwL3ZnRURzMDJvRlpVTnVVSldOUjdaWU01?=
+ =?utf-8?B?YmJvb1E4WkQ5eXVNZGRRT2l2MDRXMU1sS1M1YnQ3VFVCZHZiQlJZOXIwUUlw?=
+ =?utf-8?B?ekFmSmI3TFJjS3dUbXNZVWNuZ2lJUnRJTGE4QkVtYjYrMTYrZG5weC9LM3N2?=
+ =?utf-8?B?TUw4emhyemxGL25uTFN3TzRWa2gwOUg5TlpQcUd6R3NydWtsRVhidXBITFFV?=
+ =?utf-8?B?Yk5MZkNqRUtPWXJOM1EvT0wrd2lJZGZKQ09vRDl2OFNZNDM5YjdBVi8rT1Zu?=
+ =?utf-8?B?MHViV0hFZkZ4b2hoUnhmTVJVVGJxTHp2bE5BSzBOWThNNWhsWHRIcExiR1lk?=
+ =?utf-8?B?TjlGR29GMWFFcVFUejlLcHRQWDQxaldCd0NJRkFGb1JPdTAzZzF2cTYxeXh5?=
+ =?utf-8?B?OXZlNDRhU0FyTW04Wnc3WEJYNElGOTJ5eURXVUJCUHFUc09DNVJrRktRWW1n?=
+ =?utf-8?B?V2dzVThMWUdFNm5KNzd4RVpuVVh4akdGNXJScWFRYnhjeUZacnBkY3IrZ0hr?=
+ =?utf-8?B?ZGQ4RWI2WEZFRFU3dEE5MEgzdFpBeXZqYk5nQ1VzNmQ2Qk9OZis5K3FGS2tS?=
+ =?utf-8?B?WTZZWmxuL1BzUWdPWmpaN29TSlJWT0dyZE5DQzUrWm9nTUE1ZnNHdzQ0UnFO?=
+ =?utf-8?B?TGN2ZDNMem50dUw0TXRkN2J1eVAxMzFUTlcvbE9qYUVuYVc1ck9lajdwUUJP?=
+ =?utf-8?B?OUJWOE5yWWREWDZrcnljcXBDVFpsUldWeFFUeWNVVkFJQW4ycmRPaGh5TlF6?=
+ =?utf-8?B?cWxNSGJRUjVudmthUWFMTFlNUnRTTFVLUk0yZFlIaXpwRmVRaUhLd0IzSEpu?=
+ =?utf-8?B?RkI4d2sxcEdmTnVHSmt4SVFhektveVVLNndrZm5MQXlpTGRhOXdvdWw4RmJx?=
+ =?utf-8?B?M1lUZHZQSjZYNnIvM0IzMDVjWjFHOUpxaTdXRFZjZkw5UTdnWjdhcVJLbTQv?=
+ =?utf-8?B?dER5eko1OVV2TDA5cnMyOWsvWDZUWmJ3TXJuVDhINlNaYWdaMjhRYngzNHhw?=
+ =?utf-8?B?K3BRMGFzbDNXM1V0S21iOEkvKzVXSE9sZkJLVG0yREdXeVh4L2p1WmtCWTdC?=
+ =?utf-8?B?UmJBQXV6c2d4cDNVaGxDbUthR1NMNjdvZGozRnpmNUNXNC9TV3BueDZkUURC?=
+ =?utf-8?B?dTJKQUtxY1c0ajJjMkUzcG1jd0lNVWFKVDJRZ3RYV1Y3M1dYWkh2ZGUvZXhO?=
+ =?utf-8?B?UExGT2t0TWhqZVBPelFrNDErSGE5V2FSY2g3YTdqU3U2WUUwZ2V3K01UaThU?=
+ =?utf-8?B?Rno1VTNqSXFMb2o2QWNpbURVQW5uRWh1SGFhenFQbnVDRFZJVE5qaG5BQno4?=
+ =?utf-8?B?YTRVUUgrK2R4bzRNRHc0a2VlZS9tVkpFb3FhQ1hlT2RMdXRHd2VHSDM4U20x?=
+ =?utf-8?B?blEzbURvN3l3UC8rL1NlazFaYkNHSURVZjFONHZ5UTVWMi9JeTBvRU9WUC84?=
+ =?utf-8?B?bjNXMElNVHNxNnVmUWM0UVFFcEFKWm1HRWJWcGxVemd5S1hIeWg2aTN2QnNO?=
+ =?utf-8?B?RU9JRDhFOUFJdWFkT1hJWDllRnlsVy9vaHdzb1FvS29TcnYyVDladHd5aExv?=
+ =?utf-8?B?SzhCeHBkNU1sSHF0RHlobC9WTmJrODVxOWdRdVk2Ym1GaVU2YXVCREp4TXFV?=
+ =?utf-8?B?bjl1RXhaNTkzdEc4bU9PYW9NaE0xOUVPTDFqOG9jMks4b3ZMZ2gzQT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3f597de1-1e03-4bd4-080e-08df4fbb5f5e
+X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:57:08.9028
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lND1UKjRcMdObifILpHp4fpuA1wrozgN4JgNpUYAfBXvBSwEQPnBBmUDc39CoerbXDlRE9gJD+FQwpqzsQ/t3Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7948
 
-On Mon, Nov 30, 2026 at 04:52:07PM +0800, Bilal Hashim wrote:
->In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
->assigned, hash_del_rcu(&vsock->hash) is immediately followed by
->hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
->waiting for an RCU grace period.
->
->Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
->its next pointer while concurrent RCU readers in vhost_vsock_get()
->(called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
->vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
->This can cause RCU readers to:
->- jump to another hash bucket or terminate early, missing unrelated active
->  vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
->  to reset healthy connections or vhost_transport_send_pkt() to return
->  -ENODEV); or
->- loop indefinitely inside an RCU read-side critical section (RCU stall /
->  soft lockup) when two instances in the same bucket are repeatedly
->  rehashed via VHOST_VSOCK_SET_GUEST_CID.
->
->Fix this by returning early when the CID is unchanged, calling
->synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
->and re-inserting into vhost_vsock_hash, and annotating concurrent accesses
->to vsock->guest_cid with WRITE_ONCE()/READ_ONCE().
->
->Found by manual code inspection.
 
-mmm, really, it seems related to https://lore.kernel.org/all/sashiko-outbox-222286@kernel.org/
-no?
 
-Also why mixing READ_ONCE/WRITE_ONCE in this patch?
+On 02/09/2026 16:12, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider:
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> - [Medium] IP_USER_FLOW support silently ignores the ethtool `proto`
+>   match field.
+> - [Low] While adding the `int num_hdrs` parameter, the patch also de-
+>   indents the two pre-existing continuation lines of…
+> 
+> --
+> 
+> virtio_net: Implement IPv4 ethtool flow rules
+> 
+> This adds support for ethtool IP_USER_FLOW rules to the virtio_net flow
+> filter code, building an extra IPv4 selector after the ethernet selector
+> and matching on source/destination address and tos. The ethernet selector
+> is forced to match ethertype IPv4 whenever an IPv4 header follows.
+> 
+> (No Link: tags in the commit header.)
+> 
+>> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+>> index 6c07eab047afe..c33bbdda75590 100644
+>> --- a/drivers/net/virtio_net.c
+>> +++ b/drivers/net/virtio_net.c
+> 
+> [ ... ]
+> 
+>> @@ -5809,6 +5810,39 @@ static bool validate_eth_mask(const struct virtnet_ff *ff,
+>>  	return true;
+>>  }
+>>  
+>> +static bool validate_ip4_mask(const struct virtnet_ff *ff,
+>> +			      const struct virtio_net_ff_selector *sel,
+>> +			      const struct virtio_net_ff_selector *sel_cap)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	if (mask->protocol &&
+>> +	    !check_mask_vs_cap(&mask->protocol, &cap->protocol,
+>> +			       sizeof(u8), partial_mask))
+>> +		return false;
+>> +
+> 
+> [ ... ]
+> 
+>> @@ -5820,11 +5854,41 @@ static bool validate_mask(const struct virtnet_ff *ff,
+> 
+> [ ... ]
+> 
+>> +static void parse_ip4(struct iphdr *mask, struct iphdr *key,
+>> +		      const struct ethtool_rx_flow_spec *fs)
+>> +{
+>> +	const struct ethtool_usrip4_spec *l3_mask = &fs->m_u.usr_ip4_spec;
+>> +	const struct ethtool_usrip4_spec *l3_val  = &fs->h_u.usr_ip4_spec;
+>> +
+>> +	if (l3_mask->ip4src) {
+>> +		put_unaligned(l3_mask->ip4src, &mask->saddr);
+>> +		put_unaligned(l3_val->ip4src, &key->saddr);
+>> +	}
+>> +
+>> +	if (l3_mask->ip4dst) {
+>> +		put_unaligned(l3_mask->ip4dst, &mask->daddr);
+>> +		put_unaligned(l3_val->ip4dst, &key->daddr);
+>> +	}
+>> +
+>> +	if (l3_mask->tos) {
+>> +		mask->tos = l3_mask->tos;
+>> +		key->tos = l3_val->tos;
+>> +	}
+>> +}
+> 
+> [ ... ]
+> 
+>> @@ -6016,8 +6091,9 @@ static void calculate_flow_sizes(struct ethtool_rx_flow_spec *fs,
+>>  }
+>>  
+>>  static void setup_eth_hdr_key_mask(struct virtio_net_ff_selector *selector,
+>> -				   u8 *key,
+>> -				   const struct ethtool_rx_flow_spec *fs)
+>> +				  u8 *key,
+>> +				  const struct ethtool_rx_flow_spec *fs,
+>> +				  int num_hdrs)
+> 
+> [Severity: Low]
+> This isn't a bug, but the two pre-existing continuation lines lost one
+> space of indentation here while the new num_hdrs parameter was added.
+> "static void setup_eth_hdr_key_mask(" puts the open parenthesis one column
+> further right, so the continuation lines no longer line up with it and
+> checkpatch reports "Alignment should match open parenthesis". Was the
+> re-indent intentional? Only the "int num_hdrs" line seems to need
+> touching. The same alignment persists through the end of the series.
+> 
+>>  {
+>>  	struct ethhdr *eth_m = (struct ethhdr *)&selector->mask;
+>>  	struct ethhdr *eth_k = (struct ethhdr *)key;
+>> @@ -6025,8 +6101,35 @@ static void setup_eth_hdr_key_mask(struct virtio_net_ff_selector *selector,
+> 
+> [ ... ]
+> 
+>> +static int setup_ip_key_mask(struct virtio_net_ff_selector *selector,
+>> +			     u8 *key,
+>> +			     const struct ethtool_rx_flow_spec *fs)
+>> +{
+>> +	struct iphdr *v4_m = (struct iphdr *)&selector->mask;
+>> +	struct iphdr *v4_k = (struct iphdr *)key;
+>> +
+>> +	selector->type = VIRTIO_NET_FF_MASK_TYPE_IPV4;
+>> +	selector->length = sizeof(struct iphdr);
+>> +
+>> +	if (fs->h_u.usr_ip4_spec.l4_4_bytes ||
+>> +	    fs->h_u.usr_ip4_spec.ip_ver != ETH_RX_NFC_IP4 ||
+>> +	    fs->m_u.usr_ip4_spec.l4_4_bytes ||
+>> +	    fs->m_u.usr_ip4_spec.ip_ver ||
+>> +	    fs->m_u.usr_ip4_spec.proto)
+>> +		return -EINVAL;
+>> +
+>> +	parse_ip4(v4_m, v4_k, fs);
+>> +
+>> +	return 0;
+>>  }
+> 
+> [Severity: Medium]
+> What happens to h_u.usr_ip4_spec.proto here? Every other unsupported
+> IPv4 field is rejected, but a non-zero h_u.usr_ip4_spec.proto is neither
+> rejected nor programmed.
+> 
+> include/uapi/linux/ethtool.h documents the field for struct
+> ethtool_usrip4_spec as:
+> 
+>  * @proto: Transport protocol number; mask must be 0
+> 
+> So a conforming userspace passes the protocol in h_u with a zero mask in
+> m_u, which is exactly the combination that passes all five checks above.
+> parse_ip4() then only copies ip4src, ip4dst and tos, leaving
+> key->protocol and mask->protocol zero in the zeroed key/classifier
+> buffers.
+> 
+> Does this mean
+> 
+>   ethtool -U ethX flow-type ip4 src-ip 192.168.51.101 l4proto 6 action -1
+> 
+> installs a rule that matches ethertype IPv4 plus src-ip only, and
+> therefore drops every protocol from that address rather than just TCP,
+> without returning an error? Would it be better to either program
+> iphdr->protocol from h_u.usr_ip4_spec.proto, or return -EINVAL when it is
+> non-zero?
+> 
+> There also seems to be a disagreement between the two new functions: the
+> protocol check in validate_ip4_mask()
+> 
+> 	if (mask->protocol &&
+> 	    !check_mask_vs_cap(&mask->protocol, &cap->protocol,
+> 			       sizeof(u8), partial_mask))
+> 		return false;
+> 
+> looks unreachable for IP_USER_FLOW, since a non-zero
+> m_u.usr_ip4_spec.proto always returns -EINVAL in setup_ip_key_mask()
+> first and parse_ip4() never sets mask->protocol. Is that intended?
+> 
+> Checking the rest of the series, at 04f0a1ab the behaviour looks
+> unchanged: setup_ip_key_mask() still returns -EINVAL for
+> m_u.usr_ip4_spec.proto with num_hdrs == 2, parse_ip4() still never writes
+> iphdr->protocol, and the protocol key is only filled in for
+> TCP_V4_FLOW/UDP_V4_FLOW.
 
-FYI that is fixed by https://lore.kernel.org/all/20261129050514.1278990-1-phind.uet@gmail.com/
+Will fix by rejecting a non-zero h_u.usr_ip4_spec.proto for ip4 rules
+with -EINVAL, since the protocol was silently ignored and the rule
+matched all protocols; use tcp4/udp4 for protocol matching.
+> 
+> [ ... ]
+> 
 
-Please, sync with Nguyen about how to handle both patches. The best will 
-be to have a single series, or just rebase this on top of the other 
-patch that I guess is going to be merged.
-
-Stefano
-
->
->Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
->Cc: stable@vger.kernel.org
->Signed-off-by: Bilal Hashim <AeeSec@126.com>
->---
-> drivers/vhost/vsock.c | 15 +++++++++++----
-> 1 file changed, 11 insertions(+), 4 deletions(-)
->
->--- a/drivers/vhost/vsock.c
->+++ b/drivers/vhost/vsock.c
->@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_g
->
-> 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
-> 				   lockdep_is_held(&vhost_vsock_mutex)) {
->-		u32 other_cid = vsock->guest_cid;
->+		u32 other_cid = READ_ONCE(vsock->guest_cid);
->
-> 		/* Skip instances that have no CID yet */
-> 		if (other_cid == 0)
->@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(s
-> 		hdr = virtio_vsock_hdr(skb);
->
-> 		/* Only accept correctly addressed packets */
->-		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
->+		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
-> 		    le64_to_cpu(hdr->dst_cid) ==
-> 		    vhost_transport_get_local_cid())
-> 			virtio_transport_recv_pkt(&vhost_transport, skb,
->@@ -856,10 +856,17 @@ static int vhost_vsock_set_cid(struct vh
-> 		return -EADDRINUSE;
-> 	}
->
->-	if (vsock->guest_cid)
->+	if (vsock->guest_cid == guest_cid) {
->+		mutex_unlock(&vhost_vsock_mutex);
->+		return 0;
->+	}
->+
->+	if (vsock->guest_cid) {
-> 		hash_del_rcu(&vsock->hash);
->+		synchronize_rcu();
->+	}
->
->-	vsock->guest_cid = guest_cid;
->+	WRITE_ONCE(vsock->guest_cid, guest_cid);
-> 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
-> 	mutex_unlock(&vhost_vsock_mutex);
->
->
->
