@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135247;
-	b=3dYvlI2khqvbDZzlmPZeE1Km7lD6StmHBjBgN4gCOMi4t7Xp60LAYEXokbMLb/6g0Tt5
-	 mTsxWxQEnM7TlnUrupqupYHA0LAhKhag6QeZ1y0vRgHzvz1J7LbJQb8DR+ucDl21nKhi4
-	 tBTksFCZNAFb5ze9lFCgDT0xPzEz3XCCU6c/9qAuj77WaOR9to2j2/QQEYFa/3x5ezq0t
-	 RZLWzsqP1SXlslrQkK/Kn0XcKXGfpL5gjYLL4MuGnETthBIvc/ecpGjE4QknulGPtMe5x
-	 49wVIcVU9boCJg1B8swXWf3vEGJLP2qG+oCBOJ0WdMyChtSCBILMrJf+ql8Rejmfnwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135247;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=pLTnJzocCQhHimBbxOnNH6wURHHp3YttDYUy8FAVbFQ=;
-	b=t9JWt3CojeoYlck8ULeoHVOt+7x1cm/EgAkYleEneqSjZr57jgj5f5na2ScNWRdp0viK
-	 nG2hDH16xBlWxLu9G65yUbkM6/cjxn1njmyrD2a9RKuMZfzjd9jxlwhQgJgxcS5ubtiVe
-	 nUznvf0HqZ3HIxon7C85jXZXx4FJJB2kblg0FdXAxfDp86oMyKqfIgNmjc/dhGqDk5l06
-	 HbuvhCP3a+t6lfAcb1IbjkF7K0JziYQSUQauEgk+Vooz2KMh4GBC82IKvFYxX8Nf35gYO
-	 zeAlAi9i0Nbohi2yR0EbmUY/3onK/oWYjDyQBxt0ZQ369mopDl9OlwToHynkKd8eusQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrgxE1yW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796135251;
+	b=vZ8bFsqAVjky1ga3R6sKlNgLGbwEgBEjHMmiu7yKk7m3HQ4csQFByzvtFzTN14jBQRTD
+	 Pd2o0gmjwp1CnhS9F9sFbb6drt2qxBNaQdhoXAaxKF1aCWxJC/AbFGyWsLMKVvv7q/1yN
+	 fIkDvtmBCN3OwGkiB576TATYH2qV7abMOoVk4ADtk7wra+YKb8yTjtimHB4qtOWCvratl
+	 vNFgtiWTtKYW9gbaWcrS/sevH0C1NjoviSirCSG2tO3sLMByB4BXQaoBBCMZWf+hMG5ge
+	 eUg5qY8KzeN/ZK+W1TCO/mkVXKNxqAnHZypGJl6KVyqiq39/ut09jaruSGhdWLaFDEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135251;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4Kg4g2sQy0b1jPo8xTtiKAdvnJPmTtbY1ARqp9pWMK8=;
+	b=CXOfzRU5YKmHcUKOYr/C3lUQFIOlCXxuqzgQl7MHZXg7UfWWLPB3J83iMiVUszoWhUFO
+	 bzvqWnPsaVZQ5jBNmwdZWOoI4TQgPTruRGWsSTbfMnZAFU2XF1en2gb1Qb6uawro6Aq6n
+	 2A1YvfGNwzUOlcct3uEsZrUaIfMaDrUs3Fn3wtTmjUBjook9M22Jx+bHDAxSOk/KEGQFs
+	 Gbh5SMiM8Hmws/Q8rW6wnV3VMQYizO6tgxG9PqRGUXlqFxPSKdQsbSGGpa68rN6K9fkOb
+	 uKRkVQvvL+xITcUgaeLBOohzdE6E5+BaTSfeZXZdUNR2y6zvH46i4LlkjBi4fKiSd0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MlHAeNks;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.61
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012061.outbound.protection.outlook.com [40.93.195.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C916E606A68D;
-	Tue,  1 Dec 2026 14:27:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF49B606A32D
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF49B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrgxE1yW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC03F1F008A0;
-	Tue,  1 Dec 2026 14:27:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135247;
-	bh=pLTnJzocCQhHimBbxOnNH6wURHHp3YttDYUy8FAVbFQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UrgxE1yWOKnh06eeJdxlDtUY6uMHS2PYLGQCA6Vt1ODN1tvUe+EQ+0dUEqax8tXZT
-	 hrkIVuapqTD05WpiWFmqunWKxJohDTW5JYHpx3MTmPPsXjBPmgmLnzZKgQEFX6+hUR
-	 8f5AGqhJEbbWBv30rizqpZ9P/6rytHGDdomeqF7jCthSlt2bSxKJo10DV88aWVUHtN
-	 mdv77HHdGpp1lVk6xshEIaKnXDTOtDeAa5OmbXxskmir5sbGF3Xl/3N8Y0WWB/kahm
-	 GdSsNeBYJ82VW3Rpkn741qDr5RKpIdns792mKQjkScUOy4bqr2gNQq+X/ABj0H/af4
-	 l14DvjXtr/eZA==
-Subject:
- Re: [PATCH net v3] net/mlx5e: Wait for flow setup outside encap_tbl_lock
-From: netdev-bot+sashiko@kernel.org
-To: ziyuzhang201@gmail.com
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, roid@nvidia.com,
- baijiaju1990@gmail.com
-Date: Tue, 01 Dec 2026 14:27:26 +0000
-Message-ID: <179613524627.3146.8229945560228350466@kernel.org>
-In-Reply-To: <20261130140215.66953-1-ziyuzhang201@gmail.com>
-References: <20261130140215.66953-1-ziyuzhang201@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MlHAeNks
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zNXbe4Eli+CY7FMapkkGBWUwWn/EUBN4F3paFARu8lbOr9l5m0aisDOu1MuoO9T0ctpxTj0kws/DSeP8WlgLBqoKP3GXMVgiWN9sRlaLWKUyrCH0SRWCkIcK0RmGstwtJ+dwDH7vB4jxS1P2HG8VFfAIV4qfejZU6tYrfvLfXmIPZGtF+6UTNYSM8nKhn1JRHVKNFstndQmQcONFCqKwfk8P8TLUVa64yHQjoiZYpIM8a7VFvXVoYSDRMGce6QQEn9udkhmduh0jtHvCDaJTGCSwFuRCWN384wCoUTzQ8r6J518j3nDVaNG0hsPTdso2lTq4Asa7WmgIFrDMJyZiKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4Kg4g2sQy0b1jPo8xTtiKAdvnJPmTtbY1ARqp9pWMK8=;
+ b=RN9Vw/euHuzuoEmmsPDPuoRZzLSHukgPVHDw8hGbj2Z7uxaDLCemZSXhRAl6a9ZqcXOTDGkzGohPTLoJCdZMyYIethLfjUcV8dMYqw7TscpWRd7y2n+FDq7K9bKyWBskvSGSn+DUVbqbwJwSAd+od4rQBGu8egI0RCoc3y/q1kWyy2xNzY+04cpoAoqB+WXPwa7YPfs+0ZdVA1sLaD6Agc+pr0kwUcrHCHMs62gTY6QtjyUy+kE7dDU+cvF/09kuRza5zSegRPv7E35oTp/iFRNpA5fhtOgm+v+AnNjcNZ/CNBcOmFQ+2IAtVRRqusW4E9xRmJDaUH1VPMBz/uSAyg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4Kg4g2sQy0b1jPo8xTtiKAdvnJPmTtbY1ARqp9pWMK8=;
+ b=MlHAeNks+39SoSEtqztCJ5Qi1qgZYUb2QXzu4gBhe49Cix6zQr8a/5pFj3C/poHMkNBiLYCT65sCXISP08Dt65hABNhfwL3SCwuz0ipsaS2710pQH8d1ES/gfdZeg5BIA5EuROqKvV9vI9tWu+8hqGKE4UmiKo4gILMhvL2hOVVhCiFAZfsrz4+BIz+vo8n8l7Ueb3oCERIo8eDUk9Kj7xHng8fLZ4HuhVi6XKSMgrpeDKo6v5bK/i4oK6iIn3g/OhznqRlhapq9BLh+dSzu4vFe9ql6DVT5wDNrCAUKudvHdbvrwv+L1sFbMfKq7t+mI16qwmVrFWBCOndzQqT3jw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
+ by MN6PR12MB8590.namprd12.prod.outlook.com (2603:10b6:208:47c::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 14:27:18 +0000
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 14:27:18 +0000
+Message-ID: <0fd021c9-a3ee-4f20-a547-f9d5106eaaf2@nvidia.com>
+Date: Tue, 1 Dec 2026 16:27:11 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [net-next,v23,02/14] virtio_pci: Fix sleeping under spinlock in
+ admin command path
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
+ pabeni@redhat.com, virtualization@lists.linux.dev, parav@nvidia.com,
+ yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
+ jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
+ edumazet@google.com, danielj@nvidia.com
+References: <20260831161109.2999926-3-shshitrit@nvidia.com>
+ <178835473723.3394541.8002424749068111766@kernel.org>
+Content-Language: en-US
+From: Shahar Shitrit <shshitrit@nvidia.com>
+In-Reply-To: <178835473723.3394541.8002424749068111766@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL2P290CA0018.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::17) To BL0PR12MB5505.namprd12.prod.outlook.com
+ (2603:10b6:208:1ce::7)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,211 +102,472 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|MN6PR12MB8590:EE_
+X-MS-Office365-Filtering-Correlation-Id: 20529d9b-1be9-444c-185c-08df4fb733d7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|7416014|376014|366016|6133799003|22082099003|18002099003|3023799007|56012099006|5023799004|11063799006|4143699003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	NeFs8beBG7VV1muPCj/cwivSVfkUrSUl0ua9IiOS/XTKgjhGswcxfXeYXc0jz1Xr+p/ozHpjugMyJrDoLtCbpUrMDJLzw+DYN+Ubv43fjY7sWzG4wyKEewn2AVHl+O9j99La8tQq/0Sd20ZDQURnbuLHgE56UWvmfJEwe2tCh9s9ShZunzdI9yknGaksmVWeIc/bySHoBNqNw94HGDPi00jG5GNSTzHPG1x1T5NbYAyf7NhA3IGpJIiNorW+Sbpaww+45pX35QiB6dMAq9Q0F3FXZldn85Sdgix7ANJIkN3IcYbjN/ZLV/k8/t5/ZYz7tAgZEz0PZYBn7fbVe0NuA/6AXV1cs0v0YIsswz1X2u8GzQmiCLMTmaEFHLXYxweeY333ldw28b8DV3YW3Pjg8YL5NO0nUHp2kgRkEvPwB5hLyUz1mNGE/UEeVz6QJT6LtqS1yU5UVoxhcpja/6zR/2cgZacXkxS8lJreLnU6+/Mz6hfhWm63mt+/WBBi1EPGHIi9yt47lJx8oOGPWdjr4Rp2WD21EoBvh9+gud8mF7qIPUfqhUyum8Ye3EJ5pW162w3aeWSGPsuWiW2uqxTR5d2rj6gTzVJP27hi+OGF/75N7kyGMoLUZmfQq25kU3AT8zssr3aZAzgHkbXhwcTEEfoS6EPNfT8EK4aNk7Eee3I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(376014)(366016)(6133799003)(22082099003)(18002099003)(3023799007)(56012099006)(5023799004)(11063799006)(4143699003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?WVZJUmlRN2lEV3VmeUd0YTg1ZXVMVVUyQUE5czlRczMxK3MrR2ZKUWhUSG41?=
+ =?utf-8?B?ZUhMbDVxdXhtWVIyelVPSzRtRTlFUEVabDVLbWJwa0JDbXFzSXFtUHZMZ3ZJ?=
+ =?utf-8?B?aUlWOFFMaDhCMGIydXYrelRQc3pJOGp3dGsvb1NwT0JHckE0Ti90NXl4Qzl6?=
+ =?utf-8?B?SEg0RDdIdXY1NTdrbjRBTFg5Q3dXcjRoNHROQWtkcVBZZXhDV0VrRTZrMlJx?=
+ =?utf-8?B?Z1BRV3Vwa29qNUQyZ0k2b2E1N0t0UzN6NWNzdVYwRzgrNFFKUDRyTVNKL0lw?=
+ =?utf-8?B?bFZHcStadUl2Q1Q2dldyNUVIaFFiYUU2Y1BWZkZjaytwQXNyOEptdWYyM0Uy?=
+ =?utf-8?B?Skw1bnc0UVlkQ3V3bXg4M2dwQ0ZRdzkzYjBaRnBHQWxSZTJmS2Zpc1FxMU5T?=
+ =?utf-8?B?eTFrU1I0ZUNxNTJBL200TlR0eHBTZWIwbjFXWldzZ1dkeTY4VzRwTTcySnp5?=
+ =?utf-8?B?WURwTStzYm9ySVdvWDFJamYxcTJpcGZhNktTaHJoU0FPV1NNSUpTcTlRZGUy?=
+ =?utf-8?B?UWRndWNMbllXZGFrVm9DV3hIbzZOM2ZYMTdmMjg4S2lvU1hGaVg3bjN3S0JY?=
+ =?utf-8?B?OTdQOWpuVUFEOGlSeTNHaXg0SmVLaVlHUkFWV0JXMEhMQjl0WDdTTlpSWWVa?=
+ =?utf-8?B?M0tFNkVuT21DNVVFN2dnZ2FHRWRQaWpLdjJHZHJDQXVoUHo5aTh2TTVpVUV1?=
+ =?utf-8?B?aGVaMXkzWUo0U0w4bnZ2ek9pS1pWWXNZMVU5UkYvRldkbWhvQnpXb1E3RzVu?=
+ =?utf-8?B?UHV2ekxrK3R1QjJCK2xxQlpERU9RVTZuNCtuaG00aXE5N0FzRTFPWGZKMFBF?=
+ =?utf-8?B?U1BMSkJLbTVwN3FRaXliZC9SWG0rcEFzNmNCM3J2UmpoN091WEg3eE81VXAv?=
+ =?utf-8?B?RWhVUG9UMHMzeFNjR1lvNVNieWpqTGZoeFV2K1Ztck1YSHI5dE1iUm9zdm0z?=
+ =?utf-8?B?VFFONndjajhraWJPdFM4MGxCTWdQbUt6cTVFdGRGQkxFbUk0T0lyaWxWY1pt?=
+ =?utf-8?B?UlF5QVhGVk1GQ3ZpMCtxVkFRWWNWYThvZDU0UzlzZTNJOThmNWptaWN6RkZZ?=
+ =?utf-8?B?bUgzTWpFdjdsZFFaZVZnc2RLUkNnTEtRbnpoTXpYeDFneE5sSmxqUHp6REhX?=
+ =?utf-8?B?MisrMWFHbkJVYmNycTRlVENRT0NVSEFkWDR2YlRWeXpnNjdRV0ZLcDBzSW5R?=
+ =?utf-8?B?YUsrTVhOcy9nNGJUL3YzcnlUYWFqL25td2s0c2JFeHhNbnN4Sm1YRkFRZWt1?=
+ =?utf-8?B?RU9aQjlMTXdXNkF0MW1mdGFQV0dXell6dTQ5emoyU2NvM015cTBSdTFwam1Z?=
+ =?utf-8?B?eDdrSTRiZ09BQWFkT3cvSzlCWVdjYVVvK3Yxa3AydnE4QnM4RGE2ejIwSXBC?=
+ =?utf-8?B?dVZoUXZvTmIxVkdYa1kyb0d2UWlTRS83Zmp3M1dmMllpUzY1RWVoanNuUGl6?=
+ =?utf-8?B?Z0syTCs0ZGZhMzdmcEpxS001ZUd6QmVheVBJY21leCs2eVR0V1c5MHhhMk9m?=
+ =?utf-8?B?RjBybmNjajF3Vnl6MGs4YlhvbURPWmRWeDJHU0pDTmpCWEw2MjJUSXZXdnpI?=
+ =?utf-8?B?UjUya0l3Ykc2aFpaNkQ3T0k3ZitEVDY3cFk0b2VkSEtJK2NTTldiWCs3UjdJ?=
+ =?utf-8?B?N1EybkFVUnBNOXlLeHNIVU1BNWtrNDJaQ2cvSmNyZDg0NHdYNjhVSVc4VUFj?=
+ =?utf-8?B?R1A4cW1OT0N4WndPaytTeXJEdkdVYlBWc0hjR0ZyNnBJNUZ4SWhhWkdzYlNX?=
+ =?utf-8?B?TXFJa3B6S0xQMmh4aG1XcjNET0lROGVsM1VGM1pidVBKU1Z6ZUkzUVBvV0FS?=
+ =?utf-8?B?MTV0ekNiaWZGU2RtUWVUVGZ4TXVSeEN4dGFpVTJZdFdEUjBHcXZVTXhMT21V?=
+ =?utf-8?B?RW5BWVZPVlFLb2FhSjdNeHlNUEYvcmJjMmpQZDBucTVieWhyYU5teVZ2aXhL?=
+ =?utf-8?B?V1FrNzd5NTd5aGN1Zk1iVThTem5zelE0Zm5rV05tWmpkTFBjZWJYcGlCbFVH?=
+ =?utf-8?B?emF6bmRJeUdBaXBXZ1pacXdaaCsvcUtvQUhxaUtrMzVUTVhwa216SERBdmtn?=
+ =?utf-8?B?dklWeXdSUU5RK28xNVFiVG9NTnFuWm5wSytsRkZZSGZXVGh1VEswVDdtY0FJ?=
+ =?utf-8?B?cWNrVXM0elRjTjRWSmY0TW42aEFvVWhiYVlxRVFCNjFzU01ra29ZQVcrZHlo?=
+ =?utf-8?B?SldmMDBLRWxBNmpMNnNBVklDMHFFczZ5Nm9mc3VTbnJ4QW0rMVhHZERWcTYz?=
+ =?utf-8?B?c0M5N0dqSDYvamFXYTE2S0o0NHVpWWYwRnpEVlVGVW5sNXZFbVAxQ2l0MFRw?=
+ =?utf-8?B?azVETHF6SEMvWDE1TllMWEI2ZzF4L081dG43TWgrbmZoYVkzTE10QT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 20529d9b-1be9-444c-185c-08df4fb733d7
+X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:27:18.0494
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VEBS7fGxhAnl/oCdgLGiSyh+Yssxmt/yMZqqRmhqi+p3hydLVOJmbQ3gPkI6arsylfSZoTe2ow/gaJYAo1tyiA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR12MB8590
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 1 · Low: 1
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 02/09/2026 16:12, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issue(s) to consider:
+> 
+> Critical: 0 · High: 2 (2) · Medium: 2 · Low: 1
+> 
+> - [High] The patch adds a new `vp_dev->admin_vq.info = NULL` store in
+>   vp_del_vq() (drivers/virtio/virtio_pci_common.c:261) but does not…
+> - [High] Forward-progress regression / livelock in the -ENOSPC retry loop
+>   of virtqueue_exec_admin_cmd().
+> - [Medium] Missing `Fixes:` tag and `Cc: stable` for a live sleep-in-
+>   atomic defect.
+> - [Medium] vp_modern_avq_work() dereferences admin_vq->info at function
+>   entry (drivers/virtio/virtio_pci_modern.c:59) with no NULL check, but…
+> - [Low] vp_modern_avq_done() no longer touches the virtqueue at all - it
+>   only calls schedule_work() (drivers/virtio/virtio_pci_modern.c:47-52).
+> 
+> Pre-existing issues:
+> - [High] Admin-command submission, reset cleanup and queue deletion do
+>   not share the admin_vq lock, so teardown can run concurrently with…
+> - [High] The admin-queue completion path converts the device-supplied
+>   used length into a result size without bounding it against the…
+> 
+> --
+> 
+> virtio_pci: Fix sleeping under spinlock in admin command path
+> 
+> Replaces the admin virtqueue spinlock with a mutex so that
+> virtqueue_add_sgs() may use GFP_KERNEL, and moves the admin virtqueue
+> completion handling out of the interrupt callback into a work item, since a
+> mutex cannot be taken from interrupt context.
+> 
+> No Link: tags present in the commit header.
+> 
+> A few questions below about the new teardown/NULL handling, the -ENOSPC
+> retry loop, and the missing Fixes: tag.
+> 
+>> virtqueue_exec_admin_cmd() calls virtqueue_add_sgs() with GFP_KERNEL
+>> while holding a spinlock. GFP_KERNEL allocations can sleep, which is
+>> illegal in atomic context.
+>>
+>> The issue becomes more significant with the next commit, which exposes
+>> vp_modern_admin_cmd_exec() through virtio_config_ops. This makes the
+>> admin command path available to device drivers and potentially reachable
+>> from userspace, increasing the likelihood of hitting the invalid sleep
+>> under memory pressure.
+> 
+> [Severity: Medium]
+> Should this patch carry a Fixes: tag and a stable Cc?
+Will add a Fixes: tag.
+> 
+> Both the spin_lock_irqsave(&admin_vq->lock, flags) and the
+> virtqueue_add_sgs(..., GFP_KERNEL) it wraps in virtqueue_exec_admin_cmd()
+> were added by:
+> 
+>   4c3b54af907e ("virtio_pci_modern: use completion instead of busy loop to
+>   wait on admin cmd result")
+> 
+> The sleep looks reachable on released kernels rather than only after the
+> follow-up commit: virtqueue_add_split() allocates before the -ENOSPC check,
+> 
+> drivers/virtio/virtio_ring.c:virtqueue_add_split() {
+> 	...
+> 	if (virtqueue_use_indirect(vq, total_sg))
+> 		desc = alloc_indirect_split(vq, total_sg, gfp);
+> 	...
+> }
+> 
+> and alloc_indirect_split() does a kmalloc(size, gfp), so any admin command
+> with total_sg > 1 on a device that negotiated VIRTIO_RING_F_INDIRECT_DESC
+> does a GFP_KERNEL kmalloc with interrupts disabled and the spinlock held.
+> The vfio-virtio migration ioctls already drive that path today. Would the
+> wording "becomes more significant with the next commit" be better phrased
+> as the bug being reachable now, with a Fixes: tag so backporting tooling
+> can pick it up?
+> 
+>> diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
+>> index 10371ecbc054c..6bc0c0f6ac503 100644
+>> --- a/drivers/virtio/virtio_pci_common.c
+>> +++ b/drivers/virtio/virtio_pci_common.c
+>> @@ -256,6 +256,11 @@ static void vp_del_vq(struct virtqueue *vq, struct virtio_pci_vq_info *info)
+>>  		spin_unlock_irqrestore(&vp_dev->lock, flags);
+>>  	}
+>>  
+>> +	if (vp_is_avq(vq->vdev, vq->index)) {
+>> +		cancel_work_sync(&vp_dev->admin_vq.work);
+>> +		vp_dev->admin_vq.info = NULL;
+>> +	}
+>> +
+> 
+> [Severity: High]
+> Can this NULL store oops the next reset?
+> 
+> All three consumers of admin_vq.info dereference it and only test the
+> member, not the container pointer:
+> 
+> drivers/virtio/virtio_pci_modern.c:vp_modern_avq_cleanup() {
+> 	...
+> 	vq = vp_dev->admin_vq.info->vq;
+> 	if (!vq)
+> 		return;
+> 	...
+> }
+> 
+> drivers/virtio/virtio_pci_modern.c:virtqueue_exec_admin_cmd() {
+> 	...
+> 	vq = admin_vq->info->vq;
+> 	if (!vq)
+> 		return -EIO;
+> 	...
+> }
+> 
+> drivers/virtio/virtio_pci_modern.c:vp_modern_avq_work() {
+> 	...
+> 	struct virtqueue *vq = admin_vq->info->vq;
+> 	...
+> }
+> 
+> The suspend/reset flows appear to reach the first one with info == NULL:
+> 
+> virtblk_freeze_priv()			(also used for .reset_prepare)
+>     virtio_reset_device()
+>     vdev->config->del_vqs()
+>         vp_del_vqs() -> vp_del_vq() -> admin_vq.info = NULL
+> 
+> then on restore/reset_done:
+> 
+> virtio_device_restore_priv()
+>     virtio_reset_device()
+>         vp_reset() -> vp_modern_avq_cleanup() -> admin_vq.info->vq
+> 
+> virtio_reset_device() only writes status 0, so vdev->features still has
+> VIRTIO_F_ADMIN_VQ set and the feature-bit guard at the top of
+> vp_modern_avq_cleanup() does not stop it. virtnet_freeze() ->
+> remove_vq_common() has the same shape.
+> 
+> Would it make sense to check info itself at every consumer, and to
+> publish/clear it under the same lock the readers use? Right now the store
+> is done with no lock at all while the completion worker and command
+> submitters can be reading it.
+> 
+> Also, the reordering of vp_synchronize_vectors() and
+> vp_modern_avq_cleanup() in vp_reset() is explained only in the added code
+> comment. Could the commit message mention that behavioural change too?
+> 
+>>  	vp_dev->del_vq(info);
+>>  	kfree(info);
+>>  }
+V24 will be rebased on the series that moves avq cleanup from reset to
+del_vqs and syncs callbacks in the core, so vp_reset() doesn't touch the
+admin vq. I will drop the admin_vq.info = NULL store and the extra
+locking and NULL checks.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
+>> index ef4a64eb99824..dab63b044a312 100644
+>> --- a/drivers/virtio/virtio_pci_modern.c
+>> +++ b/drivers/virtio/virtio_pci_modern.c
+>> @@ -47,13 +47,20 @@ static int vp_avq_index(struct virtio_device *vdev, u16 *index, u16 *num)
+>>  void vp_modern_avq_done(struct virtqueue *vq)
+>>  {
+>>  	struct virtio_pci_device *vp_dev = to_vp_device(vq->vdev);
+>> -	struct virtio_pci_admin_vq *admin_vq = &vp_dev->admin_vq;
+>> +
+>> +	schedule_work(&vp_dev->admin_vq.work);
+>> +}
+> 
+> [Severity: Low]
+> This isn't a bug, but should the callback suppress further notifications
+> before deferring?
+> 
+> virtqueue_disable_cb() now runs only inside vp_modern_avq_work(), so
+> VRING_AVAIL_F_NO_INTERRUPT (or used_event with VIRTIO_RING_F_EVENT_IDX) is
+> not armed for the whole window between the device notification and the
+> worker being picked up. During that window every completed admin command
+> raises an interrupt whose only effect is a schedule_work() that returns
+> false because the work is already pending.
+> 
+> Since the admin queue normally shares the config/slow-path MSI-X vector
+> (vp_find_one_vq_msix() with slow_path=true uses VP_MSIX_CONFIG_VECTOR),
+> those extra interrupts also re-walk slow_virtqueues under vp_dev->lock with
+> interrupts disabled.
+> 
+> The usual virtio pattern is to disable the callback first, as
+> virtqueue_napi_schedule() does in virtio_net:
+> 
+> 	if (napi_schedule_prep(napi)) {
+> 		virtqueue_disable_cb(vq);
+> 		...
+> 	}
+> 
+>> +
+>> +static void vp_modern_avq_work(struct work_struct *work)
+>> +{
+>>  	unsigned int status_size = sizeof(struct virtio_admin_cmd_status);
+>> +	struct virtio_pci_admin_vq *admin_vq =
+>> +		container_of(work, struct virtio_pci_admin_vq, work);
+>> +	struct virtqueue *vq = admin_vq->info->vq;
+> 
+> [Severity: Medium]
+> Can this dereference run before admin_vq.info has been published?
+> 
+> vp_setup_vq() enables the queue and links it into the dispatch list before
+> assigning the admin info pointer:
+> 
+> drivers/virtio/virtio_pci_common.c:vp_setup_vq() {
+> 	...
+> 		if (!vp_is_slow_path_vector(msix_vec))
+> 			list_add(&info->node, &vp_dev->virtqueues);
+> 		else
+> 			list_add(&info->node, &vp_dev->slow_virtqueues);
+> 	...
+> 	*p_info = info;
+> 	...
+> }
+> 
+> In the shared-vector and INTx configurations the handler is registered
+> before any virtqueue exists, so vp_vring_interrupt() /
+> vp_vring_slow_path_interrupt() can call vring_interrupt() on the admin vq
+> inside that window if the device has advanced the used index. That runs
+> vp_modern_avq_done() -> schedule_work(), and the worker then reads
+> admin_vq->info->vq while info is still NULL (vp_dev is zero-allocated).
+> 
+> The old callback was immune because it received the vq as its argument and
+> never touched admin_vq->info. Would a NULL check on info here, or
+> publishing info before the queue is exposed to interrupt dispatch, be
+> preferable?
+> 
+>>  	struct virtio_admin_cmd *cmd;
+>> -	unsigned long flags;
+>>  	unsigned int len;
+>>  
+>> -	spin_lock_irqsave(&admin_vq->lock, flags);
+>> +	mutex_lock(&admin_vq->lock);
+>>  	do {
+>>  		virtqueue_disable_cb(vq);
+>>  		while ((cmd = virtqueue_get_buf(vq, &len))) {
+The work is only scheduled from the avq callback, which requires a used
+buffer, so it needs a submitted admin command. Commands can't be issued,
+and the queue isn't enabled, until find_vqs() has returned and
+admin_vq.info is set. So the work can't run before info is set.
+> 
+> [Severity: High]
+> This isn't a bug introduced by this patch, since the length handling was
+> moved verbatim from vp_modern_avq_done() into the new work item, but can
+> this leak uninitialized page contents to userspace?
+> 
+> The length written by the device is only checked against a lower bound, and
+> never against the size of the result scatterlist that was submitted:
+> 
+> drivers/virtio/virtio_pci_modern.c:vp_modern_avq_work() {
+> 	...
+> 			if (len < status_size)
+> 				cmd->result_sg_size = 0;
+> 			else
+> 				cmd->result_sg_size = len - status_size;
+> 	...
+> }
+> 
+> virtqueue_get_buf() validates the descriptor id, not the length, and
+> virtio_pci_admin_dev_parts_get() passes the value straight out:
+> 
+> 	ret = vp_modern_admin_cmd_exec(virtio_dev, &cmd);
+> 	if (!ret)
+> 		*res_size = cmd.result_sg_size;
+> 
+> drivers/vfio/pci/virtio/migrate.c then trusts it:
+> 
+> virtiovf_read_device_context_chunk() {
+> 	...
+> 	buf->length = res_size;
+> 	...
+> }
+> 
+> virtiovf_buf_read() {
+> 	...
+> 	copy_len = min_t(size_t,
+> 			 vhca_buf->start_pos + vhca_buf->length - *pos, *len);
+> 	...
+> }
+> 
+> and the backing pages are not zeroed:
+> 
+> virtiovf_add_migration_pages() {
+> 	...
+> 		filled = alloc_pages_bulk(GFP_KERNEL_ACCOUNT, to_fill,
+> 					  page_list);
+> 	...
+> }
+> 
+> So a device reporting a used length larger than what it actually wrote gets
+> stale kernel page contents copied to the migration fd reader; the page
+> lookup only fails past allocated_length, after earlier copy_to_user() calls
+> have already run. Should result_sg_size be clamped to the length of the
+> result scatterlist that was submitted?
+> 
+> [ ... ]
+> 
+>> @@ -100,11 +106,11 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
+>>  	if (virtqueue_is_broken(vq))
+>>  		return -EIO;
+>>  
+>> -	spin_lock_irqsave(&admin_vq->lock, flags);
+>> +	mutex_lock(&admin_vq->lock);
+>>  	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_KERNEL);
+>>  	if (ret < 0) {
+>>  		if (ret == -ENOSPC) {
+>> -			spin_unlock_irqrestore(&admin_vq->lock, flags);
+>> +			mutex_unlock(&admin_vq->lock);
+>>  			cpu_relax();
+>>  			goto again;
+>>  		}
+> 
+> [Severity: High]
+> Can this retry loop stop making progress now?
+> 
+> Before the patch, descriptors were reclaimed inline in the interrupt
+> callback, so the hard interrupt preempted the spinning task and freed ring
+> slots. After the patch the only remaining caller of virtqueue_get_buf() on
+> the admin vq is vp_modern_avq_work(), which has to be picked up by a
+> per-CPU bound worker on system_percpu_wq:
+> 
+> vp_modern_avq_done()
+>     schedule_work(&vp_dev->admin_vq.work)	/* system_percpu_wq */
+>         vp_modern_avq_work()
+>             virtqueue_get_buf()			/* only reclaim site */
+> 
+> The retry path has no guaranteed scheduling point: virtqueue_is_broken() is
+> a READ_ONCE, the uncontended mutex_lock()/mutex_unlock() fast paths only
+> reach might_sleep(), and cpu_relax() does not yield. With
+> CONFIG_PREEMPT_NONE=y (or PREEMPT_DYNAMIC booted with preempt=none), if the
+> work item is queued to the CPU running the busy loop, the bound worker
+> never gets to run, no descriptors are freed, and virtqueue_add_sgs() keeps
+> returning -ENOSPC. On a single-vCPU guest that CPU match is automatic.
+> 
+> The loop's only exits are success, virtqueue_is_broken() and a non-ENOSPC
+> error, none of which can become true without the worker running. Would a
+> cond_resched() here, or waiting on an event signalled by the completion
+> worker, or an unbound/WQ_MEM_RECLAIM workqueue, address this? Related: the
+> untimed wait_for_completion() below now also depends on worker
+> availability, and system_percpu_wq is not WQ_MEM_RECLAIM.
+Will replace cpu_relax() with cond_resched() in the -ENOSPC retry, so
+the worker can run.
 
-- [High] The flow's extra-split post-action rule (flow->extra_split_attr)
-  keeps pointing at the encap entry's freed pkt_reformat, and the live-…
-- [High] Lost wakeup when the flow and the neighbour waiter use different
-  eswitches: the neighbour worker can sleep forever in…
-- [Medium] The new waits only finish when every flow on the entry or
-  route is ready at the same moment, and nothing guarantees that moment…
-- [Low] The commit combines three separate fixes under one Fixes: tag.
+> 
+> [ ... ]
+> 
+>> @@ -350,6 +356,8 @@ static void vp_modern_avq_cleanup(struct virtio_device *vdev)
+>>  	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
+>>  		return;
+>>  
+>> +	cancel_work_sync(&vp_dev->admin_vq.work);
+>> +
+>>  	vq = vp_dev->admin_vq.info->vq;
+>>  	if (!vq)
+>>  		return;
+> 
+> [Severity: High]
+> This is a pre-existing issue, as the cleanup path and vp_del_vq() ignored
+> the former spinlock too, but does the new cancel_work_sync() cover enough?
+> It serializes the completion worker only, not command submitters.
+> 
+> Nothing holds admin_vq->lock on the teardown side:
+> 
+> drivers/virtio/virtio_pci_modern.c:vp_modern_avq_cleanup() {
+> 	...
+> 	while ((cmd = virtqueue_detach_unused_buf(vq))) {
+> 		cmd->ret = -EIO;
+> 		complete(&cmd->completion);
+> 	}
+> }
+> 
+> drivers/virtio/virtio_pci_common.c:vp_del_vq() {
+> 	...
+> 	vp_dev->del_vq(info);
+> 	kfree(info);
+> }
+> 
+> while a submitter caches the queue pointer outside the lock:
+> 
+> drivers/virtio/virtio_pci_modern.c:virtqueue_exec_admin_cmd() {
+> 	...
+> 	vq = admin_vq->info->vq;
+> 	if (!vq)
+> 		return -EIO;
+> 	...
+> 	mutex_lock(&admin_vq->lock);
+> 	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_KERNEL);
+> 	...
+> }
+> 
+> So a vp_reset() (suspend, FLR, unbind) on one CPU can detach descriptors
+> while another CPU is inside virtqueue_add_sgs() on the same vring, or free
+> the virtqueue and info after a submitter cached vq, or leave a command
+> waiting forever on a queue that was reset. The "caller must serialize
+> access for the given device" note on virtio_pci_admin_dev_parts_*() only
+> covers admin-command callers among themselves, not the PM/reset path.
+> Should the teardown side take admin_vq->lock as well?
+> 
+> [ ... ]
+> 
 
---
-
-net/mlx5e: Wait for flow setup outside encap_tbl_lock
-
-This patch replaces the per-flow init_done completion with a bool and a
-per-eswitch waitqueue. Neighbour and FIB updates now sleep with
-encap_tbl_lock dropped until every flow on the affected encap entry or
-route is ready. It also processes encap entries that have an empty flow
-list, and removes post-action rules (including the extra split rule)
-before signalling del_hw_done.
-
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
-> index e1ebc9b2d061d..1522458213bff 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
-> @@ -103,6 +103,9 @@ void mlx5e_rep_update_flows(struct mlx5e_priv *priv,
->  	if (encap_connected == neigh_connected && ether_addr_equal(e->h_dest, ha))
->  		goto unlock;
->  
-> +	wait_event_cmd(esw->offloads.encap_flow_wait, mlx5e_encap_flows_ready(e),
-> +		       mutex_unlock(&esw->offloads.encap_tbl_lock),
-> +		       mutex_lock(&esw->offloads.encap_tbl_lock));
-
-[Severity: High]
-Can this waiter end up sleeping on a different eswitch's waitqueue than
-the one the flow wakes?
-
-Here esw comes from priv. mlx5e_rep_neigh_update() derives priv from
-e->out_dev while it holds rtnl_lock:
-
-mlx5e_rep_neigh_update()
-    rtnl_lock();
-    ...
-    while ((e = mlx5e_get_next_init_encap(nhe, e)) != NULL)
-        mlx5e_rep_update_flows(netdev_priv(e->out_dev), e, neigh_connected, ha);
-
-get_route_and_out_devs() can return a peer PF's uplink as out_dev.
-mlx5e_is_valid_eswitch_fwd_dev() accepts it through is_lag_dev() or
-is_multiport_eligible() in multipath/LAG or MPESW setups. The encap entry
-and its e->flows list, though, belong to flow->priv's eswitch.
-
-The flow side only wakes the waitqueue of its own eswitch:
-
-__mlx5e_add_fdb_flow()
-    smp_store_release(&flow->init_done, true);
-    wake_up_all(&priv->mdev->priv.eswitch->offloads.encap_flow_wait);
-
-mlx5e_tc_del_fdb_flow()
-    if (!READ_ONCE(flow->init_done))
-        wake_up_all(&esw->offloads.encap_flow_wait);
-
-Suppose a flow on PF0 is still being set up, its out_dev is PF1's uplink,
-and a neighbour update for the tunnel nexthop arrives. Would the worker
-then stay in TASK_UNINTERRUPTIBLE with rtnl_lock held until some
-unrelated flow on PF1 happens to be added?
-
-The old per-flow completion did not depend on which eswitch the waiter
-used.
-
-The repeated mlx5e_encap_flows_ready() walk also runs under the peer
-eswitch's encap_tbl_lock, not the lock that protects e->flows. The
-existing list walk in this function already had that problem, but the
-rescan loop makes the window larger.
-
->  	mlx5e_take_all_encap_flows(e, &flow_list);
->  
->  	if ((e->flags & MLX5_ENCAP_ENTRY_VALID) &&
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
-> index 4f9f8beffbc8d..59fb5c15c875e 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
-
-[ ... ]
-
-> @@ -1594,8 +1627,6 @@ static int mlx5e_update_route_encaps(struct mlx5e_priv *priv,
->  		LIST_HEAD(encap_flows);
->  
->  		mlx5e_take_all_encap_flows(e, &encap_flows);
-> -		if (list_empty(&encap_flows))
-> -			continue;
-
-[Severity: Low]
-This isn't a bug, but the patch seems to put three separate changes under
-one Fixes: tag:
-
-  - replacing the init_done completion with a bool plus a waitqueue
-  - removing the list_empty() skip here
-  - deleting the post-act and extra split handles before
-    complete_all(&flow->del_hw_done) in mlx5e_tc_del_fdb_flow()
-
-The list_empty() skip came from 8914add2c9e5, and the extra_split_attr
-handling was added by 16bb8c613379. Neither comes from the cited
-8300f225268b.
-
-The last two changes fix problems that occur even without an init_done
-waiter. Could they go into their own patches with matching Fixes: tags,
-so they can be backported, bisected and reverted separately?
-
->  
->  		if (mlx5e_route_entry_valid(r))
->  			mlx5e_invalidate_encap(priv, e, &encap_flows);
-> @@ -1704,6 +1735,12 @@ static void mlx5e_tc_fib_event_work(struct work_struct *work)
->  	if (!mlx5e_route_entry_valid(r) && !replace)
->  		goto out;
->  
-> +	/* Setup and error unwind both need encap_tbl_lock. Rescan the route
-> +	 * after waking, before changing any of its entries.
-> +	 */
-> +	wait_event_cmd(esw->offloads.encap_flow_wait, mlx5e_route_flows_ready(r),
-> +		       mutex_unlock(&esw->offloads.encap_tbl_lock),
-> +		       mutex_lock(&esw->offloads.encap_tbl_lock));
-
-[Severity: Medium]
-What guarantees that this wait finishes while new flows keep attaching to
-the route?
-
-mlx5e_route_flows_ready() and mlx5e_encap_flows_ready() walk the live
-r->encap_entries, e->flows and r->decap_flows lists. While
-encap_tbl_lock is dropped, other __mlx5e_add_fdb_flow() callers can
-attach new flows with init_done == false through mlx5e_attach_encap() or
-mlx5e_attach_decap_route(). Flower offload on reps does not take rtnl.
-
-Each publish wakes the waiter, which can then find another unready flow
-and go back to sleep. Consider a steady stream of inserts that share one
-tunnel, for example OVS offloading many flows to the same VXLAN remote
-from several handler threads. Could this worker then hold rtnl_lock in
-TASK_UNINTERRUPTIBLE for as long as the stream lasts?
-
-The new wait in mlx5e_rep_update_flows() follows the same pattern.
-
-The old wait ran under encap_tbl_lock, so the set of flows it waited on
-was fixed.
-
->  	err = mlx5e_update_route_encaps(priv, r, &flow_list, replace);
->  	if (err)
->  		mlx5_core_warn(priv->mdev, "Failed to update route encaps, %d\n",
-> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> index 011741553f5b9..1688f8951581e 100644
-> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-
-[ ... ]
-
-> @@ -2079,6 +2089,11 @@ static void mlx5e_tc_del_fdb_flow(struct mlx5e_priv *priv,
->  		else
->  			mlx5e_tc_unoffload_fdb_rules(esw, flow, attr);
->  	}
-> +	/* An encap update may free the reformat object once del_hw_done fires. */
-> +	list_for_each_entry(post_attr, &flow->attrs, list)
-> +		mlx5e_del_post_act_handle(flow, post_attr);
-> +	if (flow->extra_split_attr)
-> +		mlx5e_del_post_act_handle(flow, flow->extra_split_attr);
->  	complete_all(&flow->del_hw_done);
-
-[Severity: High]
-The commit message says the post-action rules, "including an extra split
-rule", are removed "before signalling del_hw_done so the update can
-release the reformat object safely". That covers flows being deleted.
-What about live flows with an extra split rule during an encap update?
-
-extra_split_attr_dests() struct-copies the dests after split_count into
-attr2, including pkt_reformat and the encap flags:
-
-	for (i = split_count, j = 0; i < esw_attr->out_count; i++, j++)
-		esw_attr2->dests[j] = esw_attr->dests[i];
-
-attr2 is offloaded as its own post-act rule. It is stored only in
-flow->extra_split_attr and is not linked into flow->attrs. Both
-mlx5e_tc_unoffload_flow_post_acts() and mlx5e_tc_offload_flow_post_acts()
-only walk flow->attrs.
-
-On a neighbour down or MAC change, mlx5e_tc_encap_flows_del() calls
-mlx5_packet_reformat_dealloc() on e->pkt_reformat.
-mlx5e_invalidate_encap() does the same on a FIB event, and with this
-patch it also runs when the flow list is empty. At that point the extra
-split rule is still installed and still references the freed reformat.
-
-mlx5e_reoffload_encap() then updates only
-mlx5e_tc_get_encap_attr(flow)->esw_attr->dests[]. The extra split rule
-is never rebuilt with the new e->pkt_reformat.
-
-Take a rule with split_count > 0 (for example a vlan push) that has both
-a plain uplink and an encap mirred after the split. Would the mirrored
-copy then be sent through a released reformat object? In HWS/SWS modes
-another tunnel could reuse that object.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130140215.66953-1-ziyuzhang201%40gmail.com
