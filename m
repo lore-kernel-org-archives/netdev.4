@@ -1,60 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122990;
-	b=2rM3D7hdmiXi0w9FYIwWvC4dBAHep8YFkwsrO22JNSX3zaIIlYXSlkMzsmfIk+WhwtOX
-	 rMhUmRSCOf1auTi6OxL15mzB4GfUs03591HsEJhxQL7JCU5ZCd/f3U/dS/PPWZBicCb4L
-	 l9M5rvkzsKMNRAlfLN9NnpVGuKNRBWg0huVE7QuZOyPzD0cR5kAETcjJVQcCDy5I0c1em
-	 hIFgXahCpan60iME5VjWVfwqT5V4ivtVCMI9s3lBqV6urfTrxWk0Rdbw/3uHfepKf1Zmj
-	 oLCbAYrTs6SZ7R1/qzs1UdsM0IpUBzSju51DscNHWNNeD4DQPbro99RHeyqZ1RBV1Ew==
+	t=1796123013;
+	b=cwcCfZtH3cmDMuzzUmhzxOVy9OnYM/9CxRQ+NHRNZ36fRlpcgZLRjKOrT4z6L2jYIIed
+	 VYPbJrHqB2+X0W7hvVDTk5NIVAjFc9NRL5/3wrVRh1oLUV7zCkINcG6WB3LmqbOJk0UAZ
+	 P+ZL3ASHVye3gB+dAzr5mytmp32u6iQqNjV7Jvcz+K8j7kK8CFWUf+A+vSHqJidCDk48u
+	 gWDqXCbdcB5mLo7dnWprhcTk0UjViBhaZ63fWGPaZ5ieX2kfTBr0cth/tbCVQQp6OuoIF
+	 KoO/gbz3jPBw47n14rtwVlS+wj3ayw/aLUsHL/7H8y6PloItYuXcESV5MkwNYEbhHDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122990;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6nGmuMpZCEZjQGVyIa1Jy4kE8hiANe0cjnA4MaoQdt0=;
-	b=oOewryH/9l3z8yKp4wGWAsu1Ax21VbQsQh3NZFFGpJgJLc78izxyGMvV17FSbtAwcDJx
-	 Pk+DmFJn216Xsr8zAUVKqOrdlIPWk1dax60lythZQtcpj6Jnurg9M73f/XvSyFl1ZCs9q
-	 3Z2aQlkqiK2fDLuAPelYcRsqpgPwhmkzPsPqUlM5Mu5AdcG9JXvUsUHO5eGe5+JLl5dWb
-	 VMexbaMK2BUyhN94zEFXBUk5pqhR2NKSNUY25k3BhQCib5sz+B249rSiUETF69F1m0KBM
-	 g50eFYnnOsVdXWID6WIND5T6Un3RhkD+4kzlAriFYAjaaHg5VvtVYmxKDZAO0hzW50Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123013;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=3t3rzzRB8VBwhHF0Bwi5vHZ7DyJR4ZyQDs9FhTBWq70=;
+	b=jm4HlisaRiyOj0VY+T8OV9rwvvJ1NNGzhBQQWBDh+izl9kUh2GX3Bmj48cpMDGN6r6yx
+	 7N0GLxFcIVdl46b2Ohaf8sq9X2Q5BGEa1EjRHmwbqjlaOeIq6Ud+zptsplwBODdhC/Anz
+	 nzKBtiEHb/Z6JAw0UmcA+1DYDthK+6qyLvNlN30l7+nKe7khQgGn6AlAlHHwOhAZjNofy
+	 tK/QGXBg2Yu2Ayim+tXxFsFDL43fXax8fUVQrfjmlC3oe3B9eitgGyPkLL7BVZ4toLWTY
+	 uZ7ySZTTVu4hdGVXEAmpMT7XTcSEqWnpkZRtxIw4L07xJZTZHgNYdeuRtsSMFOOMbZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFtHTWT4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="J+8NE/Vc";
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86504606A320;
-	Tue,  1 Dec 2026 11:03:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B50606A335
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 11:03:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B50606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFtHTWT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CC3C1F00923;
-	Tue,  1 Dec 2026 11:03:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122990;
-	bh=6nGmuMpZCEZjQGVyIa1Jy4kE8hiANe0cjnA4MaoQdt0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZFtHTWT4vy0KqoD2oezeGSY8n8KmBI9RHf6oiq5St6wOqJOPjPFiIbLgBNSQhwVqV
-	 41ySlxKo3KVKzV10oKAh275aLp0WApZ5aOUbHr+jUndOz/e48U3KgHrZkwevD7SIQ/
-	 wGcqWDd7b4taChqwp9m6sJK94At38e+hPjDInHP0JBNB5Nxw2n1pbTc4liOCWTaGc6
-	 Aw4NzN6Me/jblE4ufoYfx0uBWml/zVL36jppLc1KpVPyKgMmhzMEiqSMpIb9L0OvBb
-	 irYrVKQWk8nECgm9rO6OR4TVZNeUYmaz7R8fd17qLY5fIGkUTKDMNV7tw1MsNax2Hr
-	 eWqrPrWAQgNag==
-Date: Tue, 1 Dec 2026 11:03:04 +0000
-From: Simon Horman <horms@kernel.org>
-To: Florian Fainelli <f.fainelli@gmail.com>
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
-	linux@armlinux.org.uk, shaojijie@huawei.com, runyu.xiao@seu.edu.cn,
-	mmyangfl@gmail.com, hvr@gnu.org, danny.kukawka@bisect.de,
-	mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
-	linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
-Subject: Re: [PATCH net v4 07/10] net: au1000: restore RX buffer addresses
- when restarting the MAC
-Message-ID: <20261201110304.GU804035@horms.kernel.org>
-References: <20261121004809.1690280-8-f.fainelli@gmail.com>
- <179557011055.3135.6140198422373932770@kernel.org>
- <b14f881d-78e2-420f-8395-6f10028fe597@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=J+8NE/Vc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796123012; x=1827659012;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=pBdJIB5H+pwNAcLabY2ZANHpKbMaajBItfL2t/Rng+s=;
+  b=J+8NE/VcYd6gFccHw8qTsDdMglhd+XU9VFnY8adwkkWgbBj17vc7RVZQ
+   WarCjBYs/HAkOVoH0AM17SqhBujopmq2nB1kbe2qTaKDnUWo5qMVdP7tg
+   g1yy4tZ0qDVe43EJnlKU3eGs1aRfPsYmwsLfvcYyORRBqSMt+eg02yveH
+   HFrV31jpzr2f5yqf4L3VWb2WaBK+SFjYjriV/o2xlDbGRcfRUwfydhSAK
+   9wtJeKGCTuSWjfJTe8OUoUxgTMN6CK7iUmIk9ObttOwqm3TCBY/ZGEZp8
+   3z47T0LCGZzb3fUhLFXqFFdu0SYV5NjWt02Ta00a5YKjgbqiKbLdEf0I3
+   A==;
+X-CSE-ConnectionGUID: d56EsUZ6QuSxhZQRQCNM0Q==
+X-CSE-MsgGUID: t/c2bnShQkuttuZiVa546Q==
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="67502872"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:03:25 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Tue, 1 Dec 2026 04:03:24 -0700
+Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex02.mchp-main.com
+ (10.10.85.144) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Tue, 1 Dec 2026 04:03:23 -0700
+Date: Tue, 1 Dec 2026 12:03:22 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Alexander Duyck <alexander.duyck@gmail.com>
+CC: <netdev@vger.kernel.org>, <andrew+netdev@lunn.ch>, <davem@davemloft.net>,
+	<edumazet@google.com>, <horms@kernel.org>, <kernel-team@meta.com>,
+	<kuba@kernel.org>, <pabeni@redhat.com>
+Subject: Re: [net PATCH 1/3] fbnic: Limit TLV_MAX_DATA to the firmware's 4K
+ page
+Message-ID: <20261201110322.wprte4iyeumrkfae@DEN-DL-M70577>
+References: <179555657536.7867.497419917946087787.stgit@ahduyck-xeon-server.home.arpa>
+ <179555666503.7867.5412092334351708366.stgit@ahduyck-xeon-server.home.arpa>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,30 +81,21 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <b14f881d-78e2-420f-8395-6f10028fe597@gmail.com>
+In-Reply-To: <179555666503.7867.5412092334351708366.stgit@ahduyck-xeon-server.home.arpa>
 
-On Tue, Nov 24, 2026 at 07:45:54PM -0800, Florian Fainelli wrote:
+> From: Alexander Duyck <alexanderduyck@fb.com>
 > 
+> The firmware builds and parses mailbox messages in a 4K page, but
+> TLV_MAX_DATA is derived from PAGE_SIZE. With 64K pages it becomes 65024
+> bytes, so FW core dump reads fail with "No data for core dump chunk"
+> and the dump is split into fmsg items larger than devlink allows.
 > 
-> On 11/24/2026 5:28 PM, netdev-bot+sashiko@kernel.org wrote:
-
-...
-
-> > There's no runtime difference. MIPS_AU1X00_ENET depends on
-> > MIPS_ALCHEMY, which only supports little-endian, so writel() and the
-> > plain store write the same bits.
-> > 
-> > Would a plain store match the surrounding code better, like this:
-> > 
-> > 	aup->rx_dma_ring[i]->buff_stat =
-> > 		lower_32_bits(aup->rx_db_inuse[i]->dma_addr) | RX_DMA_ENABLE;
-> > 
-> > The other option is to mark rx_dma_ring and tx_dma_ring as __iomem
-> > and convert every access to readl()/writel().
+> Base TLV_MAX_DATA on the 4K firmware page instead. Nothing changes on
+> hosts with 4K pages.
 > 
-> These are good suggestions as non bug fixes but for now, this will do.
+> Fixes: c6203e678cc9 ("eth: fbnic: Add message parsing for FW messages")
+> Signed-off-by: Alexander Duyck <alexanderduyck@fb.com>
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
