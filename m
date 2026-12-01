@@ -1,94 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.65.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119940;
-	b=IX34NLfLKwSrYKA5KkwiYURCpxsemXN+RbC/c2o3mrLh14YdvD35x6v5VSxw6+4yUQLP
-	 aR6sj4j/uEKyGZRXEA0znq+U55FM+ABt9Mio+5PpaGw9bHpTGVHwULKLqOXAr3UqiuKN6
-	 dRK9M3mU7ilVIw+2EUx08B5oVtVxhlEr3+i9aXgC+kplkEdf0bUHJ0kV43yf+NIG4wuar
-	 FB8AD4HCFEHG3hQWRQASEL/HtpZgQZYZjMCIwi5tIM/k2FIqSjnZhxtqyv26MkkO5IHeS
-	 B+pRW+NB9PsNlyUZqvIefG7QRB/OaN7UanIyq+DEd1ywwR8YeunpTMlOFiGSAA4oQ/Q==
+	t=1796120075;
+	b=Yz/uiuYIbyfyo9nounewcSk0JzNvwBBAXd5EBnlDkDCqhiAhB4u5AyWPPGZGQFXe8QgC
+	 AJjf/c74W78rc7w+wT29C8n6PRN3G2DkzW9w8F4UABkP8FPX0o4VBAi3lz+0jU5kiXknL
+	 Si6eUU4YyfFJei1US82gIb+KrW+zHIHv7JICKK4H5KZHVGjBAyDpPTSPq49++IzKkDD73
+	 54L9m9mVI69XazjOwXl5jCECjHPj0zSKYsq/oN+ZSk+C050A/WcM8uD/BBvBK/YgoG6tC
+	 QXe6d1BkOD5kSIHjKDLmWDho23lV5hTpO6UjCZaulY585YktTLBgsu6rae4TBW8M05A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119940;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=aiPCldzlebrTnFvrjfBslE6kRKyDBnrASTaAocyYVa8=;
-	b=Hkvk9LfnHJ4skyzFlyWyPYXNqYwhuRn3udJwa0i+bc3xjiQ0qQQym7N3bOBiY5GnMYRk
-	 FB9TRfE3b9M38JvZcr0ABZbk/y83d2MmxG29IX8Go620nx3yD3cMAqL5+sqV6h56X8jDG
-	 uOUi+iHV7zdbchGlTZab4bupitLY1xKARlJUuz9cC7f7m7ZrLCO0qWJe68vbELAqwScOK
-	 nF2DOsLtSuRDIMScu/W0aHAbMl31GCfgSIa5q9PHRpbzACCQzEm7Oo8WG60KiRzeH/WKg
-	 QSyepp0D51u8hupfYo+vx5U4vTfG2L2008t/Ddj5oY+MPXa+zxCWpy+0ytS+hdJcVdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120075;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-JNJ;
+	bh=EMoYitAXNjXuyH3RU0RN4qKiMRGiasCLYRdROVCCEDk=;
+	b=lG0m4dEvPDDjFYkfoiDoH4ROuYMPjxuXNZaU0jMjn2VmbOec+BCnrG7bDd8FiaRHbUbg
+	 fOZLtCqjoHvvyfBxL+jnuWWajpnZ3KAlHIHngqixl1mHJ0zR4AvJwS7LQZV93+qvFsb8S
+	 I3ZSkC53SbDa5JYWlVDrRPhqM8iBCuZRzUJPcWaDweXzYcexi7slcMTL+m7y8DnYAtR95
+	 svuQaFlM/YEr3BP6eUky6AelvUIfJjPFhN+iUFaaJrHKxQUKnz5sJXcPNA1J3ND5sZejf
+	 WyaM8k5wsMpqirrC5xM5pYxQLllgdAZilQXvctZAZnkCNke3lFM5BNYmyKWGkkH0dag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="FxZ/2C9P";
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ynnk.dev;
+	spf=pass smtp.mailfrom=ynnk.dev;
+	dkim=pass header.d=ynnk.dev header.i=@ynnk.dev header.a=rsa-sha256 header.s=sig1 header.b=ix8vEVHF;
+	arc=none smtp.remote-ip=57.103.65.245
+Received: from outbound.pv.icloud.com (pv-2004f-snip4-4.eps.apple.com [57.103.65.245])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99165606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 10:12:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99165606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543BC606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 10:14:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 543BC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ynnk.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ynnk.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FxZ/2C9P
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso7102025a91.2
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 02:12:19 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119939; x=1796724739;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aiPCldzlebrTnFvrjfBslE6kRKyDBnrASTaAocyYVa8=;
-        b=hmAP5EdyZPqHEn9/IesU/tjo9e0PC3vxx5m0kCl2g7mwYm5Nt3SfoVOjmPUuKa2/AJ
-         8rewYIxK2iJr/oBiLYQu55LxOeLLYGdNJ5pq8klroGXwXI/yqcjd/5gVXPPpvU5TlJrZ
-         y22wtVgDC9CRY3Vfvkl921rChnnjX0gGoKt0S4RDMx3JrXcZhHNDXdkg3diiGTwSsBlj
-         5fIGtBKQlSvw6JayW63KUbXAH8ps7imEwjbsD04zi9p018AZxmg7DEg5zIYVlfz30zpR
-         xBSrEOUjO5wVg0FaoMjoR2/Z3BRJ6+EGBNi1jiojYp/Ms/mgFgC4t1zldrXScyU/GHhP
-         y2lQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfaR676cunNHK9vi/wr/uzlwcFCwF6XntoPWec7ORdGZrdmwIKrGiPjaV6ISQwPsjw1+RklUE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8IC5I4SS5FZs/y3Hy/EpmKcvFQTyrVOlf5OqGChglWurTIYcMa
-	N7RFErNAjKEA+ckacP8K5cBukPqeIP9F3xksV+odz8lZuLQrgvZR8Pct1ppxz3LNWI4937asjhz
-	+4tShGGGLoYjYVvnPYzmK8KCbo+R56JL3J9jWdTG+rHwYdqVjw/akrNZTJES0KoXuyCK8Ahd+FV
-	UXWpplCetQMErgDbBFOE+P3rWdP/aElP66NYUB3mGmylyz75y1lUEm4+JExSMNrsb+8o1+wS/ti
-	uz7vZXuSg==
-X-Gm-Gg: AZFdTZfA7BeiIG5/BOdIPJFrkxWsy4SAjUmnqd4PGcKd2zmDjYSYD+FtLVd7Aj5nlUh
-	DPmHZh+RKkg1RM4jP9EtC5j8b9N5tXY33Wxom+meleDjOOXklkeyS9XOVcRRIb8VUYQZYygzK45
-	pMSO8DG66YmItpagH8vaZWoVPjgCy8BgB6DXS3QPAX9gxUZvRfzhptCFXMjGvAdVpoh4oI7HPL9
-	zJd1ozX57r1PiG8yHnifZ3Vd3jnmfSEziF5mfbFl7GAqKfuaXpHGA/rxbGdconi0lbbJl4lczvP
-	qhlU+ZNiKTzBdH0TS8HrLNX9EiXgyelyf0GVu4kkygaJkY0DnybJEjeX/p73wrXP1ukDgKAoFfQ
-	/JAkK67FtuexXQRAwkb3+W155QmLmLH0CAL4JrIQQaH0uSl1PdJrJ+Fik5PHS8LljjGVIUGaj6r
-	mPTjmXmt0oBa/Khq2p8I2doDXSTcOjwHo9QgCy
-X-Received: by 2002:a17:90a:d2c7:b0:3b4:a90:7f3a with SMTP id 98e67ed59e1d1-3b41c95da5bmr34841689a91.55.1796119938559;
-        Tue, 01 Dec 2026 02:12:18 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b420058a4csm11714039a91.4.2026.12.01.02.12.18
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 02:12:18 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5ecd4f564d3so3682250e0c.0
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 02:12:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796119937; x=1796724737; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aiPCldzlebrTnFvrjfBslE6kRKyDBnrASTaAocyYVa8=;
-        b=FxZ/2C9PdIgtCVfn3cc9e/nIKmENPPVK3VOPLH/YQUGPzkBhNCbKtr9cukDrrTQQ7p
-         t7oevhyew9YXbDAMij8OcLG2o6/UDLO3legs1T4//UqF52pR5pTDGm1KW7V1iZa0UFDA
-         cprBrYuw4oA2TRyDPRV7Y6dCwr0h5lBr05FLs=
-X-Forwarded-Encrypted: i=1; AL+hErGBqkWNXhtVq1bTyWCVvM4PHG2cryKvPZPNBGRSDhmdIs+8a82fBiRebaekKtCQekXYjkej1So=@vger.kernel.org
-X-Received: by 2002:a05:6122:d91:b0:5ea:b1f5:a657 with SMTP id 71dfb90a1353d-5ee8aeb4a46mr23816486e0c.7.1796119937412;
-        Tue, 01 Dec 2026 02:12:17 -0800 (PST)
-X-Received: by 2002:a05:6122:d91:b0:5ea:b1f5:a657 with SMTP id
- 71dfb90a1353d-5ee8aeb4a46mr23816470e0c.7.1796119936922; Tue, 01 Dec 2026
- 02:12:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ynnk.dev header.i=@ynnk.dev header.a=rsa-sha256 header.s=sig1 header.b=ix8vEVHF
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-10-percent-0 (Postfix) with ESMTPS id 62F901801495;
+	Tue, 01 Dec 2026 10:14:33 +0000 (UTC)
+X-ICL-RepId: 01a23119-543b-7f96-b37c-0c210c62fd16
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ynnk.dev; s=sig1; t=1796120074; x=1827656074; bh=EMoYitAXNjXuyH3RU0RN4qKiMRGiasCLYRdROVCCEDk=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=ix8vEVHFxnAGbazo0OTc5aCilfgE3RvrmhAhhBZHZjCk0cmb8fJqyTIRX/VzgjYWgQe+2bExU4PVKh0s6DQKcYnOEWLyic5BUOEDWS4BNlx7tFGDFNAtrED/GvxrcUgGMV2/fOFJ8UINOZoSt5A8uckEnHusnc9vMhQywGjENNgdt3ZewMRGIO81yNu5hEO4xdJogUUw+TSEDWNcU94CvMA8ReWUoZSdrPmwRNG+Z+l0oOhk42ep+sDPHnHW7cTK7EYxNQaAnLb7m5NcuKEpwLZsYxIHss+MqBIoNEAd8pE0pHjQEjoQDNoKa0/GO/k73UY7XJa6DCZY7uTKR6L4Mw==
+mail-alias-created-date: 1686161252489
+Received: from notyourlaptop.clients.bit.guest.onway.cloud (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-10-percent-0 (Postfix) with ESMTPSA id 96F6B18014A4;
+	Tue, 01 Dec 2026 10:14:30 +0000 (UTC)
+From: =?UTF-8?q?Yannick=20M=C3=BCller?= <mail@ynnk.dev>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Johan Hovold <johan@kernel.org>,
+	linux-usb@vger.kernel.org,
+	netdev@vger.kernel.org,
+	=?UTF-8?q?Yannick=20M=C3=BCller?= <mail@ynnk.dev>
+Subject: [PATCH net] net: hso: fix use-after-free after failed tty open
+Date: Tue,  1 Dec 2026 11:13:36 +0100
+Message-ID: <20261201101336.164922-1-mail@ynnk.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,349 +68,100 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130055736.2306367-11-vikas.gupta@broadcom.com> <179610718694.3146.14417433453170301894@kernel.org>
-In-Reply-To: <179610718694.3146.14417433453170301894@kernel.org>
-From: Vikas Gupta <vikas.gupta@broadcom.com>
-Date: Tue, 1 Dec 2026 15:42:03 +0530
-X-Gm-Features: Aa3M54oDViElDfP9_2tCKxVwuT0p_VP_sodREjtRwLvUvN3kJ55pNLkdM0kEF4Q
-Message-ID: <CAHLZf_vX7bKfgxv-LeLS6ab9sM7nUMyjR5OgtHDoNjvTMpe4TQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v11 10/10] bnge: add cpu_rmap support for IRQ affinity
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
-	pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com, 
-	vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com, 
-	dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000ded82f06618fc204"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: XZwM0zdP5Nu6lwcFE0lCUXsozrX5WVJO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfX7UvKLhRsZyGH
+ MclH6Rl+dUPQR4sRmvkmXRh/SBxk/HwuviUCOMpO7ENtAuh7XGLu2HTa6PrXOnHJpBpEWEFIlac
+ UUu1YtMTYMitE0x4XzwhNwSVshmcmag=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MCBTYWx0ZWRfX7mORV4jZJR4R
+ CqNPOhfKQ0SY8DpAC/CCgPQ5DoceYY3byfc3RayxOzQ1DtcpjHpUTTRmGfQSPT8mn/e56qkygD9
+ lK0A0qoIntxzKnMXN9sBncgZbMfTIkFSogtgfzCMnUVyPYj8EmHNmyNSKVP5KmTeJ/CMQinHcPd
+ 3+XvqkDkwOVyCS0OB8XjYwqKNRYM3GYA3iPPvVUcO8l3ajiyZ/sac4ovqw6yGr3ogpALNttd06j
+ 8iv5itXQ8RKjWjF8abRCFwX9quqOrbgSEltnzTb+DSIhrduAGa4Ab+Q77i2MzP+XpYHcbkz2UKw
+ 9EOiOSeV2iwYbzvFvdnbzauDk2AzWFT5cwPo2QE5uoEh8xGfw+95gyXWNDlFw0=
+X-Proofpoint-GUID: XZwM0zdP5Nu6lwcFE0lCUXsozrX5WVJO
+X-Authority-Info-Out: v=2.4 cv=J/s/fwnS c=1 sm=1 tr=0 ts=6b0e9e0a
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=M51BFTxLslgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22
+ a=hnSFvG8eRDSKuwTuik2m:22 a=VwQbUJbxAAAA:8 a=CV_PG_Tdo3cl8AbMPRsA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-JNJ: AAAAAAABqIpz+EE7JZ7WahRrNo0HmacqdKqMAPypVLOU6FI41GWiPHijCUofW9WxpPWzl9
+ c9q5BT2ZHG9VDDXDpnwchPsgyK8zK1w2R/5cEZ+l+Nh3V0/QRqNcy2kSol+8yFekk/IQh9
+ s3ybjL3FjpgsfX+Hz8NR7B4MoanS+avB2vQDDcux5yV7ULYscRy19gZ4MzDcgnzRZMVlt/
+ tUA/6dNvEaZ3d8lMIGEiFBJ8E+syELH9u1GV1X7tAsAqaQKm1OcOk30nAmHzBWU7sP3pVw
+ 5H5eOlXjpCCh6BQfct41ci7wif7eF+vLUkwqLj9DAs08PinNGfx5DYLtx4gk7ioIezxvw6
+ GQ8Z0G/WnLsG8BhKIBFewqBbLsgctPW5FcojUwUazgFrAY7CD6H6SPxNza8gHA+p1UFkTN
+ y883lWA4OMo+PaENs2uB2WfI39JgZRd0Mq8VCJyRjYvzKNkoSQDJeONtoVsS3bHb2shX4d
+ fhe9iCBHtIBeAtqy5kxvQiYok5rly0GopqDpxAYgo/NMwVuk/RkNDU9K2zDDBErRAoTZZ4
+ Hp3vpxHP14qZZiAQ7Hv8epoXjM5VjEFmFHZdCDMnQU93cynZgdmsJk5B125y8QjdNv7sIn
+ jnG4g0mkoHIJuJ2CxI/TI1j2cf0bONt5ciLkpQO3YMd/T9FFgaNwbwa3qXc+l+V1dGhCMG
+ nPHOcHstuOb5Y11d0JrQTsfiyxu3wL6QM4dnJvlMpKS9kT2cOd2wilWahB7IcuCGp2ho9l
+ ZO2Fl1JvtSfNYrx2rjQRLw2IKIZWUhz15ZpoOcEwzumLjIcOdKas7VMC7jmDvB+qmcXcNP
+ IsS/Md3+GycBzHIggKfLC3c+0pEgWBGBfeM1lgFJFA43y6Ccgm5kVzMJvzd9Yeq2rrGGhf
+ 1NcLjmvq5wNnN6rLY+F9YoNHvVSqXLn2RNVmPfFKomMy3n33ekTuf9nVA7UZCTMOMqjrXi
+ wh/YwB+JM/wulsbDHe3M2pCgsRyJLJVFGpDuVcYiwX+xM9MYpCoOjHHNkQLXAUCIVGyNzW
+ 5SnJnORtdSDErUgCmMSV+4UPpyAOxXWCqHIdjFCskDWSbb9qBQoCkNyGg7NV4s2jpJ7hDg
+ 38wzfBiyr97fvEL+4ZJNTfEJejeM6aSwDpEW289CWDC7gloUO+HIJkOyU09v/VGjFN20uT
+ WqI7PC4ZWt+qRdQigOU0SDGlHUjpus3x1EDHP7bTGV5kxeZwvjxDk86K/s2/L+z1nJErNo
+ UeWr3Azfc+39bbcoQt+0R/yhTgxeAh4SHOQmeieAQVfgDpchiCjwJtN18jVpo6c9RYG9+l
+ 6nq+nVCWILS57rADKrZa+qgoxtX8OxKyIfM0e7uwgk
 
---000000000000ded82f06618fc204
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+hso_serial_open() takes a reference to the serial device only if the
+first open succeeds. The tty core, however, calls the cleanup()
+operation after a failed open as well, and hso_serial_cleanup() drops a
+reference whenever the driver data of the tty is set, which
+hso_serial_open() does before it tries to start the device.
 
-Hi,
-  I see a valid comment in patch-10 and will send out v12.
+A first open that fails to start the device therefore drops the
+reference taken at probe. The serial device is freed while its tty
+device and its serial_table[] entry are still registered, and the next
+open or the disconnect uses the freed memory.
 
-Thanks,
-Vikas
+Take the reference when the tty is bound to the serial device instead,
+so that cleanup() always drops a reference that the tty holds.
 
-On Tue, Dec 1, 2026 at 12:09=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] The commit message describes an irq_cpu_rmap_add() design that
->   the patch does not implement.
-> - [Low] If one ring's rmap entry cannot be filled in, the driver only
->   warns and keeps aRFS on with that entry left at its default.
-> - [Low] bnge_nq0_seed_cpu_rmap() (bnge_netdev.c:2658-2677) takes NQ0's
->   mask from irq_get_affinity_mask(vector), which is=E2=80=A6
->
-> --
->
-> bnge: add cpu_rmap support for IRQ affinity
->
-> When CONFIG_RFS_ACCEL is enabled and ntuple is on, this patch allocates
-> a cpu_rmap sized to the RX rings and publishes it in dev->rx_cpu_rmap,
-> which turns aRFS on. Per-ring IRQ affinity notifiers update the rmap
-> entries, and entry 0 is seeded from the affinity of the persistent NQ0
-> vector at open.
->
-> > If adding an IRQ to the rmap fails for one ring, aRFS is turned off
-> > for all rings, because a later ring would otherwise take the free slot
-> > and map to the wrong RX queue.
-> >
-> > NQ0 is requested at probe, before the rmap exists, and is not one of
-> > the open NQs that bnge_request_irq() loops over. Add its vector to the
-> > rmap first, so that the index of every vector in the rmap is its RX
-> > ring index. Otherwise each vector lands one slot too low, and aRFS
-> > steers a flow to the wrong RX queue.
->
-> [Severity: Medium]
->
-> Do these two paragraphs describe what the patch does?
->
-> The driver never calls irq_cpu_rmap_add() or cpu_rmap_add(), so no code
-> hands out rmap slots in sequence. Every update passes an explicit index:
->
-> bnge_irq_affinity_notify():
->     rc =3D cpu_rmap_update(rmap, irq->ring_nr, mask);
->
-> bnge_nq0_seed_cpu_rmap():
->     rc =3D cpu_rmap_update(bn->netdev->rx_cpu_rmap, 0, mask);
->
-> With explicit indices, a later ring cannot take a free slot, and no vecto=
-r
-> can land one slot too low. The NQ0 step only copies NQ0's current affinit=
-y
-> into entry 0.
->
-> The failure behaviour also differs from the description. On failure,
-> bnge_register_irq_notifier(), bnge_irq_affinity_notify() and
-> bnge_nq0_seed_cpu_rmap() only call netdev_warn(). dev->rx_cpu_rmap stays
-> published and BNGE_NET_EN_NTUPLE is not cleared, so aRFS stays on rather
-> than being turned off for all rings.
->
-> Is this text left over from an earlier version based on irq_cpu_rmap_add(=
-)?
-> Could the commit message be updated to describe the explicit-index scheme
-> and the warn-only failure handling?
->
-> > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers=
-/net/ethernet/broadcom/bnge/bnge_netdev.c
-> > index de7320521a3e0..d336c0f580b6a 100644
-> > --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
-> > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
->
-> [ ... ]
->
-> > +static void bnge_nq0_seed_cpu_rmap(struct bnge_net *bn)
-> > +{
-> > +     const struct cpumask *mask;
-> > +     unsigned int vector;
-> > +     u16 map_idx;
-> > +     int rc;
-> > +
-> > +     map_idx =3D bn->nq0->nq_ring.ring_struct.map_idx;
-> > +     vector =3D bn->bd->irq_tbl[map_idx].vector;
-> > +     mask =3D irq_get_affinity_mask(vector);
-> > +
-> > +     mutex_lock(&bn->rmap_lock);
-> > +     if (bn->netdev->rx_cpu_rmap && mask) {
-> > +             rc =3D cpu_rmap_update(bn->netdev->rx_cpu_rmap, 0, mask);
->
-> [Severity: Low]
->
-> Can this seed write a stale mask into entry 0?
->
-> irq_get_affinity_mask() returns desc->irq_common_data.affinity. It is rea=
-d
-> here without desc->lock, and any pending affinity move is ignored. The co=
-re
-> notifier that drives bnge_irq_affinity_notify() for NQ0 uses the pending
-> mask instead:
->
-> kernel/irq/manage.c:irq_affinity_notify() {
->     ...
->                 if (irq_move_pending(&desc->irq_data))
->                         irq_get_pending(cpumask, desc);
->                 else
->                         cpumask_copy(cpumask, desc->irq_common_data.affin=
-ity);
->     ...
-> }
->
-> On a chip with IRQCHIP_MOVE_DEFERRED, such as x86 PCI MSI without
-> interrupt remapping, the following sequence looks possible:
->
->   - NQ0's smp_affinity is changed. irq_set_affinity_locked() only records
->     the new mask as pending and schedules the notify work.
->
->   - bnge_open_core() calls disable_irq(vector0) before bnge_request_irq()=
-,
->     so the pending move cannot complete in this window.
->
->   - The NQ0 notify work runs after bnge_setup_interrupts() has published
->     the rmap and writes the new mask into entry 0. Alternatively it ran
->     while the interface was down, when the rmap was NULL, and did nothing=
-.
->
->   - bnge_nq0_seed_cpu_rmap() then reads the old live mask and writes it
->     into entry 0.
->
->   - When the move later completes, irq_move_masked_irq() does not
->     schedule the notifier again.
->
-> Entry 0 would then stay stale until the next NQ0 affinity change. aRFS
-> would steer flows from the old CPUs to RX ring 0 while NQ0 runs on the ne=
-w
-> CPUs.
->
-> > +             if (rc)
-> > +                     netdev_warn(bn->netdev,
-> > +                                 "aRFS rmap seed failed: %d\n", rc);
-> > +     }
-> > +     mutex_unlock(&bn->rmap_lock);
-> > +}
->
-> [ ... ]
->
-> > @@ -2590,9 +2746,12 @@ static int bnge_nq_request_irq(struct bnge_net *=
-bn, struct bnge_napi *bnapi)
-> >               irq->have_cpumask =3D 1;
-> >               cpumask_set_cpu(cpumask_local_spread(bnapi->index, numa_n=
-ode),
-> >                               irq->cpu_mask);
-> > -             if (irq_set_affinity_hint(irq->vector, irq->cpu_mask))
-> > +             if (irq_set_affinity_and_hint(irq->vector, irq->cpu_mask)=
-)
-> >                       bnge_warn(bd, "Set affinity failed, IRQ =3D %d\n"=
-,
-> >                                 irq->vector);
-> > +     } else {
-> > +             bnge_warn(bd, "No affinity hint mask, IRQ =3D %d\n",
-> > +                       irq->vector);
-> >       }
->
-> [Severity: Low]
->
-> What happens to this ring's rmap entry when zalloc_cpumask_var() fails?
->
-> In that case irq_set_affinity_and_hint() is never called and the notify
-> work never runs for this ring, so its rmap entry is never written. But
-> bnge_setup_interrupts() has already published dev->rx_cpu_rmap, and
-> alloc_cpu_rmap() only sets placeholder values:
->
-> lib/cpu_rmap.c:alloc_cpu_rmap() {
->     ...
->         for_each_possible_cpu(cpu) {
->                 rmap->near[cpu].index =3D cpu % size;
->                 rmap->near[cpu].dist =3D CPU_RMAP_DIST_INF;
->         }
->     ...
-> }
->
-> The same applies when cpu_rmap_update() returns -ENOMEM in
-> bnge_irq_affinity_notify() or bnge_nq0_seed_cpu_rmap(), since both only
-> warn. A failed irq_set_affinity_notifier() in bnge_register_irq_notifier(=
-)
-> is handled the same way, although it can only fail for a missing desc or
-> an NMI.
->
-> Would set_rps_cpu() then keep steering flows by the cpu % size placeholde=
-r
-> while aRFS stays on? Those RX queues' IRQs may not be near the consuming
-> CPU.
->
-> This needs CONFIG_CPUMASK_OFFSTACK=3Dy and an allocation failure, and it =
-only
-> affects steering quality. It does differ from the commit message's
-> description that a per-ring failure turns aRFS off.
->
-> >       return 0;
-> >  }
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261130055736.2306367-1-vikas.gupta%40broadcom.com
+The failed open has dropped one reference too many since the driver was
+added. Commit 29bd3bc1194c ("hso: fix crash when device disappears
+while serial port is open") only moved the final drop from close() to
+cleanup().
 
-pw-bot: cr
+Fixes: 72dc1c096c70 ("HSO: add option hso driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yannick Müller <mail@ynnk.dev>
+---
+ drivers/net/usb/hso.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---000000000000ded82f06618fc204
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+diff --git a/drivers/net/usb/hso.c b/drivers/net/usb/hso.c
+index 71caa3764b23..9d43e573d347 100644
+--- a/drivers/net/usb/hso.c
++++ b/drivers/net/usb/hso.c
+@@ -1250,7 +1250,11 @@ static int hso_serial_open(struct tty_struct *tty, struct file *filp)
+ 	hso_dbg(0x1, "Opening %d\n", serial->minor);
+ 
+ 	/* setup */
+-	tty->driver_data = serial;
++	if (tty->driver_data != serial) {
++		/* The tty holds a reference until hso_serial_cleanup(). */
++		kref_get(&serial->parent->ref);
++		tty->driver_data = serial;
++	}
+ 	tty_port_tty_set(&serial->port, tty);
+ 
+ 	/* check for port already opened, if not set the termios */
+@@ -1265,8 +1269,6 @@ static int hso_serial_open(struct tty_struct *tty, struct file *filp)
+ 		if (result) {
+ 			hso_stop_serial_device(serial->parent);
+ 			serial->port.count--;
+-		} else {
+-			kref_get(&serial->parent->ref);
+ 		}
+ 	} else {
+ 		hso_dbg(0x1, "Port was already open\n");
 
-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
-ZKzsTDzWEhPsCM5DcbMg/B7eD9n+rBWHxsk+yKJKdkLpkpTKdxxTd1Y5Ln+k5KCTjxlCUQQ7Q2Zz
-qYU8bfRq5ZMwUVJD3NZCqEKbEIgSX2vXFS61zdPwnLyHyaC/erAWmgHLu4kzpk/V10NcnUjX9FYK
-f/Ggi9MeMNG20gEIUbCg3RgYf89YLXUJDOuoz/Yajw/VuiVlwS81wF44DmJhAVcGzrI00uydpksG
-oQY2qVlhYsvNTqU2V/uaBrKQnyM0PkU140cCAwEAAaOCAdwwggHYMA4GA1UdDwEB/wQEAwIFoDAM
-BgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3Vy
-ZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcw
-AYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIARe
-MFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZo
-dHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBo
-dHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIwYDVR0RBBww
-GoEYdmlrYXMuZ3VwdGFAYnJvYWRjb20uY29tMBMGA1UdJQQMMAoGCCsGAQUFBwMEMB8GA1UdIwQY
-MBaAFAApNp5ceroPry1QLdugI4UYsKCSMB0GA1UdDgQWBBQI6pBWVwIN47wGrC1m7lYfqN94QjAN
-BgkqhkiG9w0BAQsFAAOCAgEAOdSnSEyuTvTtsnmEilB0JfgRKx1MM7kNdv0pfWcINJhssfHD8Fc5
-wm+JzenYR9yJAkntX0Lr9yv+OG0Jqhvy7u9gKljfI4jXO4qxZ2jf1YvI+fDK29/NV3JAQuipT3Vs
-IxBI73CQO11VwMePOTsUNM1s+9cWT5zLuqOEEu+95jRo5KEtH1/4nahrToLU1Y+flylsBaAUhB72
-KoBBzdewa+psa32lY8X23AWDoczIlUBmPt0hmApBvHOUCYszSiBu4/VhVDuq2iMBtnYAj2j9Q7Ct
-pZHPj6fQv247S9dTDDym05r8arHAsUw7B29KvPfxeaqexL4gwQQjIsfdZeh88XYLXA+mvEej6OlO
-YO3546G7bczFxIjO6V9RrvYEeAb+n7udXYymuIm02XtxIkr/Uk0gRuFoOpG2Dw1OH8xsOUER1+16
-qGb2QKMgaKL/IIM3gXAuCxNVBOT+Fj/wh5hw7MFvTTXPFA8IKusoHZYpxdrr9xjoJ/wt6j4/E6K4
-IO/WuSc4nM6kshiwIu5c6r97213ZtJFOrjoITiBIYFP0WQsTsEbWvaBX/7daT5IVr9rvCOCk2JA8
-bOWwP4OYXCKJY5nZOntb0ECSI7RM0kGelGY4MAD42+OBWHxKU1Qvt5WK4kIXdKpdFp9Drv17PyCU
-dR4AvAJyWnkqZyi5QuRg/hMxggJXMIICUwIBATBiMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQKExBH
-bG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAyMDIz
-Agxt8eaxmNwH4eu5pUowDQYJYIZIAWUDBAIBBQCggccwLwYJKoZIhvcNAQkEMSIEIBaLo14946IK
-Kf51gKUNOGdutyfb0ImvEbZB+3il2S8GMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZI
-hvcNAQkFMQ8XDTI2MTIwMTEwMTIxN1owXAYJKoZIhvcNAQkPMU8wTTALBglghkgBZQMEASowCwYJ
-YIZIAWUDBAEWMAsGCWCGSAFlAwQBAjAKBggqhkiG9w0DBzALBgkqhkiG9w0BAQcwCwYJYIZIAWUD
-BAIBMA0GCSqGSIb3DQEBAQUABIIBAFSzcOThPnYrt8aWfjvBUY4QZG5LA9FF2m4dsRossjKKGhhC
-hiKTe6ikBfze2skK8M5YVSDMoxQY3O6JgmbcUV0ddixAdA1Tuels9smyiOCSaSWXbNhNwc9oKrRZ
-A2GpR+TD9rtYnGvSqynAXaWIHqarvyXzodS+gGmH8HY9OIkhIjftBeY8erTRGxN/F9IyGFVpTIT3
-FU4J2SXrs0W3zoiDY/S0FYy756zKh9Gb3sQjwEyAMFjI31GThUYlyn/YMoJu0wL+LHDQAG+R/bYu
-fn7sHX8IBzxgqNPjj/yGKqlfvQSn4i99c0HSiZwcpdxBT6l0szmegI7M6LY3d+kT6V8=
---000000000000ded82f06618fc204--
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+-- 
+2.47.3
+
