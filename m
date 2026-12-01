@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108095;
-	b=UugmQzQQRhU6wO8X1FCiwNX2QF4PlVrWd3X0wOf3+sTSRcaztyVUyZEpHWbyZkTbXMAD
-	 JkitrmXJtuqRy/UxPrp21pbc/yuvRxzeq9lSHwIiWhZ9gIYqmbPd5g7xi/FLMua+CAeRa
-	 NTYuTeq+yqeaXtwXa8Gfmuv/VvzI2WK6E0lhHmTt/BBB/TS8FGvuR10O50fsGELynsafu
-	 qzVg+hSsf1ZSzk6HIxrzG31739U8Ot/H+Z9TIJgFDe58tZMp/Go7Y6fWJQVLCvFXs378x
-	 Cmb25H0b/bWo3Iks8A2AOZZWDzUEXr6AWcUGN4Tdr0zHLd9vixKEcoDX+TRq3c4re8Q==
+	t=1796108233;
+	b=kKacx8g7tHtlkZjAbHw6gz5Js2rSdTl2JyqRfwUthdZY1RR9wYsHRq2qBgifYvz/MS34
+	 6L5zRtNRgqDwtiVvWWImQk+K7N6OnDJBdwJjc5UXLcP08ePI+brRyCrMAp6Pf7j/3ciPN
+	 NMmqYQRDZXrJydc418snq8WuR6+uWzI+PP4pg1jnnQE/9TM+g+IDaykRC2PHEUKQeNkYm
+	 q5rP6R3KEl4oMNGdfecUb7e+DpMAezvMYtkjLr4A+LZKMrNFpIFvD21ejZpHUUT+tCiOn
+	 wrjm5E0j04n9DJ5q++twpGP4fREvJP9h+lebOzOwVScIASCJlIwXQJ3sW4SMSf15Cuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108095;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=SDccGfkJ+grBP8tHlOjJkyKl/VnylDwtDm942Z+uQcFyZdE3+H5VK9GSY1iar2NQlrW/
-	 TcZhEPEey/JECsdTioe5HzkencqMHAfB0X+vzpvEwXB1T39/lxyJ2YRmSoIcPwc3LaZIj
-	 giFjLyL6Ye611uvJwwgF/vTWWEWhsHBDPQnSM15r3s7nr/5jRu2Yii1HCoe3RUxqJJUqd
-	 msPxVs+NMj8rYtScqk0FoSU99XScFGMhp07Ht4aIKF+xGL5UdNy1/37FScWM+ZoaF1gx0
-	 h84MqaL96nI6JeapLW8Ih3RNs4QP7LOCmZQL4MCQDVLkbuBfT8eJeT1+kU9PBnZZAAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108233;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=imiTvhuoVtWKn7D98gByH6KaKJLKK3Vo/Dl7x26y9Kw=;
+	b=2saHxCebhAGqJkwPcC0kF5RuueEoFwDc2sr2fPAfWUhAznLEz5fjD7mk8T0nKLa+MJHP
+	 tq/vRJQPl/GlCH/t3BTuuk8chsB9uLAi87yNVDFNZYxohCrl1VmhFqGmY+7mKMO2YbrOJ
+	 engd1u+S14e0OkvQqo0zMCjZwV9r0pR8I1biOhTZRShm7Y6IENKUhyfnCeeG27M6BwlN4
+	 50qwsJxaeVcdDdfZPn0cSnNvzXB2MRnBrGfgbL+FrhQXHdOXL/0slIL8Bo7HcHI/Il586
+	 AhF0Js4798EptCG0FnfBkwWrq0YpWGGkkibwD9D1Wh8tQWPQEw3FjKMRAnfhODdTywQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JNS/E66z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaB7icLL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88173606A68A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 06:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2216606A31A;
+	Tue,  1 Dec 2026 06:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNS/E66z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149D61F00897;
-	Tue,  1 Dec 2026 06:54:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaB7icLL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 038681F00893;
+	Tue,  1 Dec 2026 06:57:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796108094;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JNS/E66zDR1tnYY852coSGaY4qrbAmidHObeDaFsyMRQL/2e4qYJbrKk1BH9E6jnv
-	 uOdUixWtUKP2OnRUZHHdMJ1/oH/htghLWsq/mdYYBOY1zoJhu3jbzLcQ3OEyhgwOkJ
-	 YDLJBHuQsJcrVO52+b6vPHk7+zV/luN8WGYoAt9KY+nO1y2v3jtnewf9hzy/uXJz5k
-	 M/hep0AOGil2yDrTAlHP6R+Y/XA6ROnz1sFz/yeiUIcN4XXoG5QyGHXs8Kj1YMMjXh
-	 f0SGW/ss0ZqG9GM8/iBdl3EV09CkYwCwMqKNbmxZuzamVM944tEmVG92UYkEpAbfeC
-	 4QSSOAplh9d7g==
-From: netdev-bot+sinfo@kernel.org
-To: Eric Joyner <eric.joyner@amd.com>
-Cc: netdev@vger.kernel.org, Brett Creeley <brett.creeley@amd.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Vadim Fedorenko <vadim.fedorenko@linux.dev>,
- "Nikhil P. Rao" <nikhil.rao@amd.com>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH net-next v7 0/6] ionic: FEC reporting fixes and
- .get_fec_stats handler
-Date: Tue, 01 Dec 2026 06:54:53 +0000
-Message-ID: <179610809356.3305.8085223191172261704@kernel.org>
-In-Reply-To: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
-References: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796108233;
+	bh=imiTvhuoVtWKn7D98gByH6KaKJLKK3Vo/Dl7x26y9Kw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AaB7icLLILjpffAFV9f20woO7Gonpzn/ut4lv1DRfeZnqHKqenFtmFVSCSDyu2pwu
+	 mPFgJlV6GFBdE2ABKsIlNRb9E+SvmDStnI1Eqd2wk4HN2J+rhyY0jzGW/dMcgskhi9
+	 /wbx9BtvvR8y1RMTt7GHydRkEIrHTb+H9toh7rVNWm9aJjG/I1kHJRS2nAfv0l++R8
+	 iBmc5rOiuUIL9ASmpV+QowZtnhuj1uNgW1km1LwrKWaA5kJfafvpdnvVfP0/aZBwqc
+	 lClCRrrAVhH+ri5niN73TQGY6nfgIBkiyHSdhAVw9jfj44gH2IR4T7trcQgKbBYKZm
+	 uEvy9y1r+Xpsw==
+Date: Mon, 30 Nov 2026 22:57:11 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Hong In-su <his1415@pribit.com>
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, horms@kernel.org, sd@queasysnail.net,
+	andrew+netdev@lunn.ch, csh0052@gmail.com, oss-drivers@corigine.com,
+	linux-crypto@vger.kernel.org, netdev@vger.kernel.org,
+	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
+Message-ID: <20261201065711.GC7060@sol>
+References: <20261130062722.7504-1-his1415@pribit.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,22 +60,15 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130062722.7504-1-his1415@pribit.com>
 
-Hi!
+On Mon, Nov 30, 2026 at 06:27:18AM +0000, Hong In-su wrote:
+> This series adds ARIA CBC, CTR and GCM support to XFRM, allowing
+> the existing crypto API implementations to be used for IPsec ESP.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Does this provide any technical benefit?  AES-CBC, AES-CTR, AES-GCM are
+already available and are much better supported.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+- Eric
