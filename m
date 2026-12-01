@@ -1,53 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117645;
-	b=NPWDplJ4cZZqS8mTaNlHxTa+Dpns8ybvTToMBg6vRaAQ72LBdU3riMqqC2MXaryk9M6i
-	 IxBzdfUItSYixEvgkDgElqsdbDzPVgZgI31SsXaVjJs31TINv3ibJ5l6PE8pgHnQUYpRQ
-	 MUvf9PoKNUncsyS48Kj4TnwiOTMOPFDFD/MxKyGR19I8yg4FCjYyWO5nJB7j992Fxv4ti
-	 Ak0rMqASe6aJGcFYzpLv6YJaLGv/a74/1K01PBelCP10aQCtiaC34UW7thHdrVGDy1ImI
-	 S/n7JFqzQPqhTC8OB/fI72B6r/2lZti40GkrrhO/epUYoz/0IF/Qb47MLXNkE6347fg==
+	t=1796118086;
+	b=fHEDm7EGHDj7JkXK2GMDBPq1K9yA8Dxe+HZvS61DMZZcwTKV5H5fWQ7dIi9aNdox8TZE
+	 1Ef7Tw1bgSyyYsMuXyBESJyl9dpEoPDG6q33iPo7kDpZmCXKBDnUOVwydTeMO+LGrIyS+
+	 G8AkNFnvSabFKTCeSyf2u9SSc++7fzjzc3hoZGQS0jF9XAWV05z0mlbpME4nx7ZY6LyH8
+	 3ydxg+clADI6WF/WwMXwpHTaTJPeOvkfU/Hx3UgYuqOjM0f4VrF/PoxTsy69nJm/Zszop
+	 v5YMDdIxKeh15qsJGPOhPqF2+8YZ3mFWcC2FEliPZb1e0sGvYeVdyYnNJniwD2y3XVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117645;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=yrPx73X4pKonL3IHgiJJa/HZIBKbfFW3LnJnWNei74s=;
-	b=bC8RhcG5SnozhnKnBax/tF9f6011RWd+49sj0J38/TkxMZh0QL9D5xRf1f/a4sLLzrG/
-	 64mm6Bi/XOxdqHoQaW9W7M8hya9fuNho0QMbXmbRurYBqZP+nBMrVbDI4LnhD6kkSDWLe
-	 t0R9qCDyhjWTE4LVZWgyaV2RS8RtsyAbqbCjmlDnxRIsWlY0CjebfbFcfbeamCon8Bd/N
-	 3Gy8wvxr7w5wqcvxUKmnUItn1vGggcfdhhFc37Zmqe70u9FfWB5fsMInyovI6TCAC3NTh
-	 bcgP6ef4iNsieuD+lDtNAYCwoKd2B0OMJL9izt7lP2FTUwcGvF0QvV+Q2HE5TFfsdLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118086;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
+	b=VeEZt4ORTUKVqkeKLpBqYtv9RXzoPjixLNss5Yj+gvZlC/9VsG0n/M2TaerwrP8ExqNC
+	 xAWrPtF3kd+QFkPCWF2i/YqSrxp77xhHW3YXQ+6IkRh8gPDRvFA+iXOQLf4yT9j+iLDvp
+	 pRLOkRcz/OtST8/63hGu0KeKJqYVkRPDnGpB4hbtbnyd/M4EhBTFcig7Hsband3lRgwGO
+	 6elrctl8nPMbGhntCbfRGAtry8z1DWtHkVCgmpPWy/YRBZ7XMN4I27tFZrskkiGu/6Uzl
+	 /xeIwhCK8P/3/7Xrc/5IJVnrowpNlA/1U6rlfTSWRSXRIJI5OBkqlekDGV0gzIsqw+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=strlen.de;
-	spf=pass smtp.mailfrom=strlen.de;
-	arc=none smtp.remote-ip=91.216.245.30
-Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE298606A31A;
-	Tue,  1 Dec 2026 09:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE298606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
-Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id C21C060442; Tue, 01 Dec 2026 10:33:55 +0100 (CET)
-Date: Tue, 1 Dec 2026 10:33:54 +0100
-From: Florian Westphal <fw@strlen.de>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: willemb@google.com, netdev-bot+sashiko@kernel.org,
-	theodorlarionov@gmail.com, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, horms@kernel.org, pablo@netfilter.org, phil@nwl.cc,
-	netdev@vger.kernel.org, netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org
-Subject: Re: [PATCH net v3 1/2] netfilter: nf_dup: do not duplicate packets
- from br_netfilter
-Message-ID: <aw6UgidD7wqW8cVU@strlen.de>
-References: <20261124163358.755345-2-theodorlarionov@gmail.com>
- <179567851468.3135.1445286719198754408@kernel.org>
- <awfkH91UCnwcR2xO@strlen.de>
- <willemb.2881d880b8add@google.com>
- <f62f354b-7b85-40b0-90dc-19154968d77d@redhat.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC71606A31A;
+	Tue,  1 Dec 2026 09:41:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC71606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796118076; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
+	b=PG6JiJjyHBwIVUASVTD3daLZsCbNLK9qZiDhP8LO1C5MfuGQJye//bCB6evIjEnN2NnWLxLkkyHjOGQpD2x3KOfQjRxqCa6I4M0rUu4Fpda+QZC90Yoz9cRdefeHBuch+815yCe2kvzEsOkMwp5mYy98/BfhWOf4ejp7yRmEXik=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09639896|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.065667-0.00351377-0.930819;FP=7617729374879889147|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kE3YeJS_1796118074;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3YeJS_1796118074 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 17:41:15 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	"Jason Wang" <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Xie Yongji" <xieyongji@bytedance.com>,
+	xiongweimin <xiongweimin@kylinos.cn>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vhost-vdpa: skip unmapped gap in vhost_vdpa_va_map()
+Date: Tue,  1 Dec 2026 17:41:14 +0800
+Message-ID: <20261201094114.70256-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+References: <20261126072414.97199-1-fangxy@xiaopeng.com> <OS3PR01MB102513620123817B5CC67D58CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com> <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -57,40 +68,37 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <f62f354b-7b85-40b0-90dc-19154968d77d@redhat.com>
 
-Paolo Abeni <pabeni@redhat.com> wrote:
-> On 12/1/26 03:25, willemb@google.com wrote:
-> > Florian Westphal wrote:
-> >> netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org> wrote:
-> >> > [Severity: Medium]
-> >> > Does this turn off TEE and nft dup completely for any packet that has
-> >> > passed through br_netfilter?
-> >> >
-> >> > The check runs on the original skb before pskb_copy(). With
-> >> > bridge-nf-call-iptables or bridge-nf-call-ip6tables enabled, a rule like
-> >> > this one no longer sends any copy:
-> >> >
-> >> >   iptables -t mangle -A PREROUTING -m physdev --physdev-in X \
-> >> >            -j TEE --gateway G
-> > 
-> >> AI is right BUT I think this 'breakage' is good.
-> >> We should absolutely start to break these use cases, little by little.
-> > 
-> > But should we do this in patches with Cc: stable?
-> > 
-> >> I intend to remove nfqueue support for br_netfilter, for instance.
-> >> I hope we can remove the entire br_netfilter module by summer 2027.
-> 
-> I agree WRT the stable concern. Also patch 2/2 looks 'delicate'/potentially
-> dangerous.
-> What about targeting 'net-next' (no stable)?
+Hi Jiaming,
 
-Thats one option, the other one is to make nf_bridge_info_free() a
-small inline helper and use that on the cloned ('sent') skb so it
-doesn't retain the bridge information.
+> Weimin already sent the rollback fix in July [1]. I've asked him for a
+> rebased v2, vma_lookup() can go on top of that.
 
-Given the number of LPEs I think net-next is fine in any case.
+Done, in that order: patch 1 is Weimin's July change rebased onto
+v7.4-rc5 with his authorship and Eugenio's Acked-by kept, patch 2 is
+your line, with Suggested-by on it.  The gap-skipping is gone.
+
+> vma_lookup() just makes it easier to hit.
+
+Right, and that is what puts patch 1 in front: with patch 2 alone, the
+request that fails on a gap takes every mapping of the address space
+with it.  The four-state numbers are in the notes of patch 1.
+
+> Are you planning a v3? If not I'm happy to pick it up and keep you
+> credited.
+
+Posted just before this reply, as its own thread so that the cover
+carries the defect:
+
+https://lore.kernel.org/all/20261201091722.46805-1-fangxy@xiaopeng.com/
+
+Nothing to pick up, thanks - Weimin has the choice to resend patch 1
+himself, which I offered him in the cover.  Patch 1 deliberately
+carries no Cc stable, for the reason in its notes; patch 2 does.
+
+Thanks again for the pointer and the repro.
+
+Fang Xieyan
+
+[1] https://lore.kernel.org/all/20260716030238.124368-1-xiongwm2026@163.com/
