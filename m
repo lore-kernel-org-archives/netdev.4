@@ -1,91 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094861;
-	b=obsDVY3TdXmvKMOOyBFGmcwtYbwvN1kYUbpRG3EwCzsuBNt1tA+6R0wR+J4MSUr1Sxx7
-	 3reUBJhnFb3s/3yc9HhjPS7wTXn16xeIaA1qWr2klmDVTENhDn+IhRlWSgVLgsaebOQYK
-	 /Lc4cWEOkt8iWeRYt1jnQQ4XwFE480cK0P5HSqxhsu4EWTqiRKe4gyIcAJ2Miyg6+3ZIZ
-	 2r9dsK9l3OUV4hMvuxDLDnK40WEbUDeZAqUiVIROxkzcWuxrbUeOHNVm9M+a3+LxxuUnk
-	 pIoiesWj/ISEh2BaoDXiH1F6FocnKGUUvP0EClPDGfVES4W6H1UJNQzrQ/Tf005Hv1w==
+	t=1796094909;
+	b=kcBcZNKi7BitG6l4zLEQU+1WmKRkUwsVJdc8cdcZ7pQhpMPAah6QTQKmg8qYt4E6hwc4
+	 GmSq82gQBZdgn0ocYwepkZ3cqsQ6ddXzro6pSn3mblqqFlWRRpPF1AXvQfVC5Arfz9HuA
+	 1huAPWAKEnHLCpHMatN1x1Xy3NT7E3Y9qgGnnVhcCHvnZtTSl4Xobs/2GAICmMoieocnf
+	 bzKO6x/NFRXtunorWZAKzSy9CHILs8vIGZYVzDHYHOjb7172p6Qfl3qz4M9AN98fcnGoO
+	 B5ZPSaA1kP6Jk6yQRxzek1Ssy9l3Z4Ohp02RJY6jYPOBNISsPrMWvmYreVYZnJRB/NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094909;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jDjeRx/tS9HUJ3rgUrN4lgIQCx5uvXc77+rQF4wsEFw=;
-	b=Julhwj/p78Qy+buTyiBi7guxvXmZ7exXZOvfBiOadYwTsvO7SYWSh8etcKgsJcz0T9ro
-	 q1jhp2qyEUPWAwyi7gyKKWbVqyz5cHCfdbpMJKUponTZU0eS/YyLwSB5zYX3wLnSUmkCa
-	 WRN5o7zQbZpt/JKSNzbs8gFdFeTqYlxXYOrqPmJkPTPr6AEZMMj6mCobFrwjBwnG8KR78
-	 QAR+OLknvjcLhwhVdtfyokSDHAqdK67e+c4qKXoHS7nK/yzW/MOmTXvhkY8CtTJuAnhEH
-	 B4527o4/vGzgukCEyjCSY2DmW4RT2g2GurljBDP8u+psu1Hnsq9yCESRVE0cNiApE7g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=dwclfH48U1oNVyndud9H5sGKFqZqeODBaJskrQRohUU=;
+	b=dT0aE4izqJLx1Q9oMl6+uBVlfUhlc4WiFAigYZAEZxAj4T0KJBRH0w+opxNSQZH+at0Z
+	 LXFS4goQXFEcwVSPuOKb/95esoNb+m/05ZQJsyfOoM5YUGVxc0r8V7I+GoUvy2/NrUYP+
+	 8FZwfp+m4X5oZ6wkmdGlHHcnPYPywhqTmzdACLdAgLEwTAHwa5oT7w7wvPmfIFgQP8i+y
+	 OxZ7SltT4Y3aev36+8t81RjhA6XX/nEsB0jg/MTieobIK5WyT5PIsJwfB8kxoF4R7h4+A
+	 jvpUKnt5SOwSTocCYvlVi8KbiIevItBfbPB6Gkw0fwdvdPDX2H4k4uAPIccwrobLhzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7TWx0KG;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SSxKZKAj;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B65606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:14:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B65606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EC8606A325
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:15:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91EC8606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r7TWx0KG
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f09190e85fso11504025ad.3
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:14:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SSxKZKAj
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso4898183a12.3
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:15:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796094860; x=1796699660; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jDjeRx/tS9HUJ3rgUrN4lgIQCx5uvXc77+rQF4wsEFw=;
-        b=r7TWx0KGykuWBibs5zvC7KmTFZngxSV8cQ1XGByj4/8L//4k/qtPKA48gdnZSco7vx
-         bHg2vC2hn3U4hoq1lWdqGdwq+lDseEvNqQPv6zemOeqy6+VTuSy0dG0jzq67/f1fgEST
-         yi4XpGs4qH31f6d/mV1/Guqh/DRMH4RBbIN/+bGf6bOrVvZi9x509p0o8DXApu8f27+W
-         rNfvM354Tf9Oqfk2wZaIgL7CdUcwju9ADcSdRLkWJzZJzBZqNsDEAdAWDfv2dK4vS5ac
-         FvnyxgmCQn5Y3GbwqodLGnr9P0jKb0pC/RUMQh66nWvfvO70Q7NT4w8L2D//Hv7Vwvzp
-         X9Qw==
+        d=gmail.com; s=20260707; t=1796094908; x=1796699708; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dwclfH48U1oNVyndud9H5sGKFqZqeODBaJskrQRohUU=;
+        b=SSxKZKAjofnPrajbNm0musGhKfe29qIv1Xrt/7zDQMUe+SrKjaZnHDmh/T/XxDKxWC
+         WsrxlrlTw5+pySfAMJgMiVVeMtgANhYHaGiExppkflqJlfxOoZcvzXzHL1ONWBqQe5w5
+         SSBa5lumkj9fLveaUD6FFCJbHBXjcox55gWHGdNOI0XpeWwsJN9Am8CD1vgzkmZKHaY/
+         pBNjz1+7moPKi2Z3edhvNraKKsEbmLUykPLZUE5jhEZhQOpZTtrsu18BnApidPRHWf/X
+         3X+z/M9mE/MrC87OWZUXowxmkDzbJ0q5leWj72wDgUtyUdQdMHqMrMl6py2cn7lU8oK1
+         hcFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796094860; x=1796699660;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jDjeRx/tS9HUJ3rgUrN4lgIQCx5uvXc77+rQF4wsEFw=;
-        b=F68JGULXeLk9iHMVypKPsJ/zAJYokylo9QcsVxrmOCtSfVnlIQYbomjJF8dtEEqBDR
-         IdR73eGXT04Tz36uzBjxTMhIxSEd6b9OZv9PeW/EGqVbhbbrrzdn7qrotY5KgJw0omPx
-         qCYlNxupH+xpK14QC9MFA8Hko2WXS1bJuZej+z+mlDVJBVIuvkk9DUzdhw5GAyMh/VGa
-         Jh90CeA1wyuWBq8Gy1Syr624LFFaxAiZhDloacGJ7IDGTmdGaSOYPBYwulCQRJrM+771
-         Zk9JCf9I7yijyrpTNetpfiYRZKGHETm89VqH9ipMUJHqdy2cq6SMujl/x3xUxsbHhfhK
-         VDgg==
-X-Gm-Message-State: APuU4Z8ETDq3xplAY1yowCZXsurmarPluMZhR2oklbQbGiWNC7P1vsHw
-	pFBwAdYEDLuq3wiQcc+Ms1Lma9yv9bApmREvlOEkTa1BpfOnrXUI0VI8
-X-Gm-Gg: AZFdTZdFBmPVDfQnXFXwIDA7BWuGe8k9Wb9qSx2hBuQIWt9imbkpWa84s7vS3MqEUur
-	7NfoKhRirWzZVBj6Ukj7n6lnegO04w+lxLYPAl35ShjOJo2nFMh/YiwQ6abfqz8P1n0uCOS+zhE
-	sYp2xZf1r4wM33k66C1caEvvcDOkZxhPe2BY1YV8zf1d7dAKUKWIo2RVpyHiT5sFi9UHqVqzsyE
-	7o3tAIfmyoHATmHLMUilV8rHBB1l61mIA24ke3gdCxnAuhduGk5u19vMhrE6qE0/rDlRyV0iH3n
-	vtGhCqxBKaNSNHOKZoDL0WrWwbthPbQv67WpcMppOXvb6EFocN4/coMWPz9PZicUjujuys3TkJf
-	EKVZYkHXfRod334O7ADU0yOtRMZPxztmOLNY3IKfMaQxRa9BF2wh36zsgaYy42o56sm0xqcmr9x
-	IHmrpAwThdUc5Ec6GgO8paR+PiEPUvc79MIbJut4RsHogqe1W6zg2Y27jBtLVeIrcPi2mOEbX/g
-	Xr0Vd2HwESFmfjQrlbuqlGOJE/jZGGQIHhfBV6yiplj+jnIxxzYAprKc8bVRrTDmTwqDZ8IjUjg
-	BMJ0pK0Pfsquk7OxgM0ni+Z0Q5j9QzMdvpOtO581QE1cszkImA==
-X-Received: by 2002:a17:902:f70f:b0:2f0:3956:3a67 with SMTP id d9443c01a7336-2f03f113631mr587044435ad.1.1796094859977;
-        Mon, 30 Nov 2026 19:14:19 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1a74sm177594405ad.12.2026.11.30.19.14.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 19:14:19 -0800 (PST)
-From: Yu Junzhe <junzheyu1@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] espintcp: slab UAF in espintcp_tx_work after espintcp_close
-Date: Tue,  1 Dec 2026 03:14:15 +0000
-Message-ID: <20261201031415.194-1-junzheyu1@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796094908; x=1796699708;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dwclfH48U1oNVyndud9H5sGKFqZqeODBaJskrQRohUU=;
+        b=Szc4Hn+eMG0//AewwVl/RuDGnsaYYIHlkJVChS4xbRuJCWaWpjfYKj6f3s6o0LYHHl
+         Q6B28GxogwJZpbbdAwp6sYbJH5gurax/1Tnlir7+5ydfzDHohXPKwCji0Rak8tD+vBwJ
+         LW636xXB7/WgtT3d2PckmtKDFRF9ZLmGXYCXdUKfQRV4GLovfDCxC6C5gco9RQurlYKL
+         TGGjykfSt24xl7npPGNNYgsccYVhEPqWUoMK0VwI6ZZ5urJwxs9xRs1x58IhaYcVww6k
+         UMqsH96H5xvm0oWue58xehYOBbw/ndDI91GxEkYsrRdf2c1UUHYiiomrqTGdL/CNgq4l
+         8Hcw==
+X-Forwarded-Encrypted: i=1; AL+hErED6HTS5MPgBZUgsKYUy7EWyKkx1YmRZNawxEEJxSxbnYMeIL1s8A2uDuKHAltOqzpOtGW5gW8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9LrJ278MGb+PvqUV/lHllP3virHAKXv/gjsxRd9VjOHPs/DBRA
+	iukA4IMuF6+5oHjHlTRRtsc7abSCHS8hRLx1u7zKwXu/5hJb8umH2Z5C
+X-Gm-Gg: AZFdTZdO41x7sITC4iM9fihW60K8givyhYITFKHX7N6LLS1LxbHXHKyqOnAoYWtl3Yb
+	mf64aKPN8T8b+5QZmQv7PO917zUoJlSzXz3HrY9f100Pkf6BAC47WuNVXRoik9kF8BS/PhZt0l9
+	8zCpMYIyxJebR/v0d6ELcSYvDnqqFu2+CWR3UGHjigffV3OCp8RreodAuWYF+DGFyZrqQ8Rl1ay
+	40xui4lrG6jWxFppyp6/GEpzFbJO4cVMG3JDql35oFXfTN+1K9JU2zEopQpKjKyuh3o8EmFVZf5
+	maXxOuW6UGey07nbnEKfIjPCM/kF5aknBDTM1oQr1051obnWhWxmPqW33uvOk32rZzAxVWpgJeh
+	HNlRuWt6ewsfOa/r68wwQQ9cVlvhfHjdS3A+JERZVJryScMr7Ie2DmGwh8Vnkt6jcl1zojO19zm
+	sSuSaW+pV0UcEWxLm+1qMB6466hAcGw+igUZW/alyeVwJNoAkgcg+i/s6z2UOpWd2T20KzaWowV
+	eOZ68NOm1m453PwwBFatd+noRfAkLfNtKPXZzOBuX/tCPA5+znPzpqCzZ9Xdchyf41XFCMIoUTU
+	jKeBhQ0BH/MWG8frxCKO5t64zUGKxwMdCIXy7quVpiCt0JnHq/qjvtrHfBBYjO2eN3IrkTvSYYo
+	OnIS8o9ScgRaevFlr2OTMX0NTTM7oTC7hjw==
+X-Received: by 2002:a17:90b:57c4:b0:3b0:9cc6:62ba with SMTP id 98e67ed59e1d1-3b41caead33mr35817456a91.38.1796094907723;
+        Mon, 30 Nov 2026 19:15:07 -0800 (PST)
+Received: from localhost ([153.61.198.248])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b828ab9sm21558065a91.2.2026.11.30.19.15.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 19:15:07 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 03:15:06 +0000
+Message-Id: <DN92I9DOA37V.E50EY1A57O2O@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, "Eric Dumazet"
+ <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo Abeni"
+ <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>, "Martin KaFai Lau"
+ <kafai@fb.com>, "Daniel Borkmann" <daniel@iogearbox.net>, "Joe Stringer"
+ <joe@wand.net.nz>, "Kuniyuki Iwashima" <kuniyu@google.com>,
+ <netdev@vger.kernel.org>
+Subject: Re: [PATCH bpf] bpf: orphan unsafe prefetched sockets in
+ skb_do_redirect
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Nikolay Aleksandrov" <razor@blackwall.org>, <bpf@vger.kernel.org>
+In-Reply-To: <20261130182424.2879469-1-razor@blackwall.org>
+References: <20261130182424.2879469-1-razor@blackwall.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,55 +105,32 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hello,
+On Mon, Nov 30, 2026 at 10:24 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
+> +	sk = skb->sk;
+> +	if (!skb_at_tc_ingress(skb) || flags != BPF_F_INGRESS ||
+> +	    !net_eq(sock_net(sk), dev_net(dev)) || !sk_fullsock(sk) ||
+> +	    !sk_is_refcounted(sk))
+> +		skb_orphan(skb);
 
-I am reporting a slab use-after-free in espintcp_tx_work(). A TCP socket
-with the "espintcp" ULP can be closed while an ACK still schedules
-ctx->work after cancel_work_sync() in espintcp_close(), and
-espintcp_destruct() frees the context before the worker runs.
+Can we orphan every prefetched socket instead?
+tcf_bpf_act() does that for every verdict but TC_ACT_OK.
 
-Summary
-=======
+diff --git a/net/core/filter.c b/net/core/filter.c
+index ea20fd2..1f4641e 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2565,6 +2565,9 @@ int skb_do_redirect(struct sk_buff *skb)
+ 	ri->flags = 0;
+ 	if (unlikely(!dev))
+ 		goto out_drop;
++	/* sk_assign is for local delivery, same as in tcf_bpf_act() */
++	if (skb_sk_is_prefetched(skb))
++		skb_orphan(skb);
+ 	if (flags & BPF_F_PEER) {
+ 		dev = skb_get_peer_dev(dev);
+ 		if (unlikely(!dev ||
 
-espintcp_write_space() calls schedule_work(&ctx->work). espintcp_close()
-waits with cancel_work_sync() and then tcp_close() frees the context from
-espintcp_destruct(). cancel_work_sync() does not block later schedule_work()
-calls.
+Also imo bpf-next is fine for this bug.
 
-On 6.6, a write-space callback from tcp_check_space() (for example while
-ksoftirqd processes an inbound segment right after cancel_work_sync()
-returns) can queue espintcp_tx_work() again. The worker then reads
-ctx->tx_running at espintcp.c:415 on freed kmalloc memory.
-
-Affected
-========
-
-- Originally observed: Linux 6.6.158 KASAN
-- Still vulnerable in source: 6.6.163, 6.1.193, 5.15.226
-  (cancel_work_sync in espintcp_close; no disable_work_sync)
-- Fixed in mainline: e1512c1db9e8 "espintcp: Fix race condition in
-  espintcp_close()" (disable_work_sync); present on 7.4-rc5, 6.18.65,
-  6.12.119
-- Config: CONFIG_INET_ESPINTCP=y, CONFIG_KASAN=y
-- Files: net/xfrm/espintcp.c
-
-Crash excerpt (campaign, Linux 6.6.158)
-=======================================
-
-BUG: KASAN: slab-use-after-free in espintcp_tx_work+0x9f/0xb0
-Read of size 1 by task kworker/1:1
-Workqueue: events espintcp_tx_work
-Allocated: espintcp_init_sk via tcp_set_ulp
-Freed: espintcp_destruct during tcp_close / do_exit
-Last work creation: espintcp_write_space from tcp_check_space in
-tcp_rcv_established on ksoftirqd
-
-A self-contained Docker/QEMU PoC attaches TCP_ULP "espintcp" on loopback,
-keeps the peer sending while the client closes, and stresses the race. I can
-send the package or test a backport of e1512c1db9e8.
-
-Thanks,
-Yu Junzhe
-FuzzAnything <fuzzanything@gmail.com>
+pw-bot: cr
