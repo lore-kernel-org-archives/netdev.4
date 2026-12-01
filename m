@@ -1,97 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112967;
-	b=N0wkLiQ2Ed29xj6a2OAvdGFp1iTVull1gduM5pcqe4ruyAqI28RYWZiWMOufUBdnhKj0
-	 YV1W8ru5mkAuKKKlCWvkrLY/MCgRPFWFrxcBLMWAoddxBJGyBt6DxnzopvGP8ZUmzNVrW
-	 EtIIPa06Woij209u/x1FEP/HABZbWA2DT6yx/Y6methmvFf/uTqympYmJcKQPiwD87zUi
-	 coc7/ZdtcwfnjwCmd026BGPjNf9NNvyxD4ZzBmBPi/XV4woIDhFPwtIQCZsRnFeKhUJJe
-	 CsM1jwD/TOWJVWrrbKGYd6tCGz9+5F0IUuAhDrHKQsADJRKv2/S5Y10YTMfSh/Zk9jA==
+	t=1796113136;
+	b=Y1vl9lp5Wy9xa52ZfGw9wzZaRy55njJCOEjhqxkOxuVtRI+FXUAtwbtpnSE1xVeLAdAw
+	 sn+ZeldaCPnWedKHUA+tU0kwxYa0WIWpHdSg3K13HhfzkQi43bjuWWERp8rKXFWkLI2HP
+	 oPPAyMSUXAJAgm93wjnARegCVe9N2qs4ZhYOt7HNuulJdQXLgVORoT2ASNz2bUCFtWhr8
+	 FNLUQRnwYzGmxRkdfmawrUC54PUudpy7GHNXgwDWdaWBs+1M8MUvheaWOvSBX56dtpU28
+	 XHa8lXVFqpgDh93p3O4JYUwOGW1KJXNjFfrCGRQV3eE/ZsMqdYq5mAwwQpDaWZ/nQ3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112967;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zwNU/pjGJ9ORUJMuON3IaEttazkipIFKhaPjeYkrGD0=;
-	b=k8ouQ552XD025znUXLOY5aw28V9hqLxZPh3C2FNQZyEV6CWk8Oyjgv0OgrJ1OIT+AQaE
-	 mkenlUHdDk2IgRpVI3HvBl9QmGHNNjDRwYsTjJ1qtIktim9kKN43azoxOem363vfkTlFv
-	 NU/BThbfSY+wwTmZsng0a7bvnAEe1rxcvLfKl11YSn8Vi7f7gqOpE+UlAEpVQYyCZv+AF
-	 zmsrQ+VBJug4H8w5WLBWRgPoV95VFcgxKuDR/mDj/tFRueIf1lIzDl3+0ViTHHllbayS5
-	 RXvjmPT4h5rZdDOPaZ+wzci0ez4MIyEDP40wky6gPdep/MYm3Z8YQOXbp3oTfHuvP8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113136;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=MuXLuCYGB2QGqIaN/SZqLHz8UL4n8h4wG0eXt8zx1iE=;
+	b=ekl/2z8iKtaEzBZ8NdIhyMLMTx06QsWkhfrFRw8sshYUhpzK4kQs8GYkwBWFOFopjTRB
+	 5ZG9GBcOcojAKtYgEswCNDz5EJiptqOLRvHSCO1AZ6Ji6iGMWv8dBP8MGesbuqrHNnvna
+	 UpaxgBBJfdkMMlAMrCVmDWGWC/OYbkNbqQGRgBr3l1rQOsKoCoaNUlo9qoiZJmXOT5SLK
+	 IqeVuuim6jEzFF1JjcjT75vF3d3RsC7b3MNYQJErOgZJmTr7FzRXisQ5Nw0xm1bimmIaI
+	 gj3M7hrNqpo7w7T1sAHefJDfclN/ZWNLjU7FK/BjMQYBF+5ayhh5ooQi1o43g785keQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZV9sSGda;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=aQO2UOg5;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8CF606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8CF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B01B606A332;
+	Tue,  1 Dec 2026 08:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B01B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZV9sSGda
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so474555a91.0
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 00:16:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796112965; x=1796717765; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zwNU/pjGJ9ORUJMuON3IaEttazkipIFKhaPjeYkrGD0=;
-        b=ZV9sSGdauRYnOZjd1reAJCwy7ws1GdlMKXQ13EaFzmikg+/4MZMSS5AO1exUketqV1
-         R2M6ANcsYL6v4w7A8d9gRZJr8TnAZmrvZVk7eLDvXnr/DYYsF8bfCCUICwZ2Asa1ap7c
-         pfsZqnjfPx1ZzaU0JXo2NNUrlfnzY2AXm41hOsX+DB2ApJkM1CIcItPKfH24FTYREXMn
-         DErj/xdQzY8kGlysXAZ/7mZcVnrVRtfql9atzrjDQmnwIOjjwELajAdKjN6eD1K7cNCS
-         UM+tQxKTe1RtFuaj0AsufeS6srIQrmd7v9XuFZZFu/NsB9UDhlYst5YvXAOWtDM6kiXI
-         3YOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796112965; x=1796717765;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zwNU/pjGJ9ORUJMuON3IaEttazkipIFKhaPjeYkrGD0=;
-        b=lYm83cL2GSbxwVcrZLZv17dLcdb3DpMSIqlElUmladEnIwSascuU1c+e0bZpNMK7ll
-         nOtYxkinCqaKPp50G6PpjaRAhX+WIUOzqllIocTFkSop7PpilIY/JyWexpLGx2Mw44Qj
-         /dQFZMyIjfCIDQnkssmNNt8Q/fStJnY3OIf2jT57MUDvfcEMo837h5z4HQYHXV8G8cjL
-         ZpbewtbhNzwYo6B2moZbekX7Wd0kknHjBP4i94pVMJkgWkEdYmXchNSB1G+JvA3FoPD4
-         4it6IJHhscpqy8yavtmUgiT9Vt/jjB9T9206522L/gqmgm+46m/tpDuJYRAdpxsPJKnV
-         nwcQ==
-X-Gm-Message-State: APuU4Z9ifo6CEphnbu2QLPOjf7gBruBOSf34LpvVAJXEL+HpBKvskPz7
-	htB5YHWdN1RhFblMBUsBVigy5tsBkuqkMcw4jcdfPMaXz4nmBc3QCH+ATpJx0t50
-X-Gm-Gg: AZFdTZe+S7c8yEczocSas8oq540kG2BnBoTy6/okgufjgcsYPHqxHROrXB6nI6mFmQh
-	qmqI+M2TeEtPIZdEhHLcCJSHILhcscAwejAcxPqR9mMiiaPfGzIfS6tGD+24AysLkEcHuC/jzrK
-	vRT+kle3YN6rysPfylyhONBXkErTIom/obO64bbcSt6iIACXavUtIYpfhNAUNzKHy2NPIS3ZFe1
-	irebJjbybfOLjXYTzWwVglBBCIuhevgjxuoM9YvVdiU2e72y/9mCmlXSeqjWHzcbcxMcTD3KZdF
-	/BcGaKia4d9ABPI6/srGSxeozmAMoiMTBbQ39f6zQ4f5Dms0g8xM5izZpPYcUPJiGKY4yhn0nie
-	J/hXi4tKKO52ZIBiPbgOHh7A0zV31nLAbEQNTPW6CoXC3F75PhVooam07z8Ikpxkyu4UB3DKCaO
-	IsDbLdmGypL8aJ08LIzSmmw1DQR0ij976c94AWNhEHy1OcqfYwnVf5e8RIfTuZlBfwajIyn4QZp
-	+RajbIq7Lt13cFOQnBL/EH08YAyXxzl+//kAIH0g+vQU6TqbeIhIcCjymaYEwNaLn4xIxuNZwMn
-	akXnm4t4/wzs1iPgvRbkAz8kJu+7zXb5EVPjdBHRclr7IZcsLOCf30c=
-X-Received: by 2002:a17:90b:5887:b0:3ae:3e9b:5265 with SMTP id 98e67ed59e1d1-3b41c93c24emr23559930a91.26.1796112965262;
-        Tue, 01 Dec 2026 00:16:05 -0800 (PST)
-Received: from d.home.yangfl.dn42 ([2a09:bac1:7680:d30::4d0:13])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm58456434a91.3.2026.12.01.00.16.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:16:05 -0800 (PST)
-From: David Yang <mmyangfl@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Yang <mmyangfl@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net-next v3 5/5] net: dsa: motorcomm: Recompute redirect rules on bridge changes
-Date: Tue,  1 Dec 2026 16:14:56 +0800
-Message-ID: <20261201081459.2104904-6-mmyangfl@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201081459.2104904-1-mmyangfl@gmail.com>
-References: <20261201081459.2104904-1-mmyangfl@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=aQO2UOg5
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B14xVsD920164;
+	Tue, 1 Dec 2026 08:18:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=MuXLuC
+	YGB2QGqIaN/SZqLHz8UL4n8h4wG0eXt8zx1iE=; b=aQO2UOg5QzCl5R6/Ig0fqq
+	mkqSLBU+LtNSYwtiEdZIqSQqOrrpBZrkmIzjB2tmqcUVBsrxbnBNhuecUGm9IVwY
+	Vi/tsKdNDDjBFru0hrMQLOBwp7JACBUvlG6KvrqSNJSHfIuJPGBzUd5Ijo7RGKtb
+	vyVcCZJNkPOcJB/aj1t3HhlleFXwx5BHrwNedL8nxTeG1zsVCglsTicn6apbkTDv
+	L2/wP5sa8f9yex5MDSFyw2uiB7SSLIw0ZE5MJAJKa7urh7RtgA8JDFZ43k03xvXI
+	mCtiGcHLTUKoKb+lbU/TSyt9XmnuJbLNFFnVN8jdpDT3GjEQV0YkSyeO+q5hz6AA
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5uqja-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 08:18:43 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17d9672305769;
+	Tue, 1 Dec 2026 08:18:42 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8a9k0c70-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 08:18:41 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B18Ia7r49217818
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 08:18:36 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0884C2004E;
+	Tue,  1 Dec 2026 08:18:36 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9862920043;
+	Tue,  1 Dec 2026 08:18:32 +0000 (GMT)
+Received: from [9.123.13.84] (unknown [9.123.13.84])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  1 Dec 2026 08:18:32 +0000 (GMT)
+Message-ID: <9de0921d-d01c-4cae-8ec2-7d86a3c3f438@linux.ibm.com>
+Date: Tue, 1 Dec 2026 13:48:31 +0530
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,201 +86,172 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 5/6] net/smc: order the urgent mark across the
+ cursor wrap rollover
+To: hexlabsecurity@proton.me, Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        "D. Wythe" <alibuda@linux.alibaba.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        "David S. Miller" <davem@davemloft.net>,
+        Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
+        Dust Li <dust.li@linux.alibaba.com>
+Cc: Stefan Raspl <raspl@linux.ibm.com>, Simon Horman <horms@kernel.org>,
+        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
+        Wen Gu <guwen@linux.alibaba.com>, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>,
+        Ursula Braun <ubraun@linux.ibm.com>,
+        Hidayath Khan <hidayath@linux.ibm.com>,
+        Wenjia Zhang <wenjia@linux.ibm.com>
+References: <20261128-b4-disp-360e65c5-v2-0-d9c05004d430@proton.me>
+ <20261128-b4-disp-360e65c5-v2-5-d9c05004d430@proton.me>
+Content-Language: en-US
+From: Sidraya Jayagond <sidraya@linux.ibm.com>
+In-Reply-To: <20261128-b4-disp-360e65c5-v2-5-d9c05004d430@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: 2SLamcgz04LLIDuXy4d2APo0EZwVCKm0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzMiBTYWx0ZWRfX1l+TRXCAi0oq
+ EOGyJrh4MErUOjIZdBsVsiDEStUoEogwocO6Hnzm7DGpOGwp3d2YfNUbk/fwny8pEYyImw+6FbG
+ 66andkPnOtrNulYqdBA3UeCqR8pnVkE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzMiBTYWx0ZWRfX47zXCrpZfmJh
+ jP9o5Am9Dfdo5b8CF7VfxFnR5wHVatAwHbHHBuaSHtnHnM4ts9LazaVVfGfskwlZPX3mJe3NYr6
+ y4sVtjdoLL3vxFj7BBDEY7y7wBDRsi9oCPKef3PYytDQ78whhDv9sNN8aC2Sie5LkSQplxJx6Yf
+ +mfk4M/ftWKy0Epgmajs6bFcXTMRcUmyb3a8IYQFY/mGKLyo8GzQ4wperG1Ho7pzinTfY0zZSUM
+ /56FK7/8UYxrjAZHQ3Ef4ZBxHRj8Zbm5GD83ar0vA/tt3yiM6h3vHHKqODzXLQcKDT3K8o7lnfJ
+ pH/oZZLBa2uBCJkUaqxNOzoNx3oFquNiE2pcqZjzNUwJ0CMCJ+CC7y+LtYTwT5pf/GbOIiVuHU9
+ H3mwbonIv7bd5BjWLm1d83qrL8R5lPaoPE5Og3pQMVvKBkxwxnDp6CN/GSUpn1F4AyZWgdSTNut
+ sDRvAZJABvkdm1HuBrw==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0e82e3 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=KuwVEPTVRAhAxFHL_OUA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: W5qaTZ3qaVdXqoswsJTmqF2scTmO6LIJ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010032
 
-Bridge join, leave and flag changes rewrite the isolation masks, so a
-redirect rule that was trapped because of isolation may become
-reachable again, and a reachable one may become trapped.
 
-Reload such non-skip_sw redirect rules accordingly. skip_sw rules are
-not touched at all: they cannot be degraded, port_bridge_leave() cannot
-be rejected (return value is void), nor can tc be told which rule got
-invalidated.
 
-Fixes: 8eb9e7520b17 ("net: dsa: yt921x: Add ACL support")
-Signed-off-by: David Yang <mmyangfl@gmail.com>
----
- drivers/net/dsa/motorcomm/chip.c | 33 +++++++++++++
- drivers/net/dsa/motorcomm/tc.c   | 79 ++++++++++++++++++++++++++++++++
- drivers/net/dsa/motorcomm/tc.h   |  2 +
- 3 files changed, 114 insertions(+)
+On 28/11/26 7:53 pm, Bryam Vargas via B4 Relay wrote:
+> From: Bryam Vargas <hexlabsecurity@proton.me>
+> 
+> smc_rx_update_consumer() orders the consumer cursor against urg_curs
+> with smc_curs_comp(), which misorders them across the 65535 -> 0
+> rollover of the RMB wrap. Without SO_OOBINLINE, with the reader on wrap
+> 65535 and the urgent byte on wrap 0, the mark reads as already passed:
+> urg_state becomes SMC_URG_READ before the byte is reached and
+> recv(MSG_OOB) fails with -EINVAL. The urgent byte, which bytes_to_rcv
+> leaves out, is then never skipped. The sender waits for its urgent data
+> to be consumed before it sends more, so the connection stalls.
+> smc_rx_recv_urg() compares the same two cursors with smc_curs_diff(). A
+> consumer cursor that is past the mark on the RMB's next wrap reads as
+> far behind it, and urg_rx_skip_pend is set with nothing left to skip.
+> 
+> Use smc_curs_sdiff() in both, which orders the two cursors whatever
+> their wraps. smc_curs_comp() has no other user; remove it.
 
-diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-index 0bc5da2b80d7..a5e673a69355 100644
---- a/drivers/net/dsa/motorcomm/chip.c
-+++ b/drivers/net/dsa/motorcomm/chip.c
-@@ -1398,6 +1398,7 @@ static int
- yt921x_bridge_flags(struct yt921x_priv *priv, int port,
- 		    struct switchdev_brport_flags flags)
- {
-+	struct device *dev = yt921x_priv_to_device(priv);
- 	u32 mask;
- 	int res;
- 
-@@ -1431,6 +1432,14 @@ yt921x_bridge_flags(struct yt921x_priv *priv, int port,
- 			if (res)
- 				return res;
- 		}
-+
-+		res = yt921x_acl_recompute(priv, port);
-+		if (res) {
-+			dev_err(dev,
-+				"Failed to refresh ACL rules for port %d: %i\n",
-+				port, res);
-+			res = 0;
-+		}
- 	}
- 
- 	return 0;
-@@ -1531,7 +1540,19 @@ yt921x_dsa_port_bridge_leave(struct dsa_switch *ds, int port,
- 		return;
- 
- 	mutex_lock(&priv->reg_lock);
-+
- 	res = yt921x_bridge_leave(priv, port);
-+	if (res)
-+		goto end;
-+
-+	res = yt921x_acl_recompute(priv, port);
-+	if (res) {
-+		dev_err(dev, "Failed to refresh ACL rules for port %d: %i\n",
-+			port, res);
-+		res = 0;
-+	}
-+
-+end:
- 	mutex_unlock(&priv->reg_lock);
- 
- 	if (res)
-@@ -1545,6 +1566,7 @@ yt921x_dsa_port_bridge_join(struct dsa_switch *ds, int port,
- 			    struct netlink_ext_ack *extack)
- {
- 	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-+	struct device *dev = yt921x_priv_to_device(priv);
- 	struct yt921x_port *pp = &priv->ports[port];
- 	struct net_device *brport_dev;
- 	struct dsa_port *dp;
-@@ -1564,6 +1586,17 @@ yt921x_dsa_port_bridge_join(struct dsa_switch *ds, int port,
- 	pp->isolated = br_port_flag_is_set(brport_dev, BR_ISOLATED);
- 	pp->hairpin = br_port_flag_is_set(brport_dev, BR_HAIRPIN_MODE);
- 	res = yt921x_bridge_join(priv, port, ports_mask);
-+	if (res)
-+		goto end;
-+
-+	res = yt921x_acl_recompute(priv, port);
-+	if (res) {
-+		dev_err(dev, "Failed to refresh ACL rules for port %d: %i\n",
-+			port, res);
-+		res = 0;
-+	}
-+
-+end:
- 	mutex_unlock(&priv->reg_lock);
- 
- 	return res;
-diff --git a/drivers/net/dsa/motorcomm/tc.c b/drivers/net/dsa/motorcomm/tc.c
-index 9a19ee7d4358..210f7af3a206 100644
---- a/drivers/net/dsa/motorcomm/tc.c
-+++ b/drivers/net/dsa/motorcomm/tc.c
-@@ -1393,6 +1393,85 @@ yt921x_acl_commit(struct yt921x_priv *priv, unsigned int entid, u8 entsmask)
- 	return 0;
- }
- 
-+static int
-+yt921x_acl_recompute_rule(struct yt921x_priv *priv, int port,
-+			  unsigned int entid)
-+{
-+	const struct yt921x_acl_blk *aclblk;
-+	struct yt921x_acl_rule *aclrule;
-+	unsigned int blkid;
-+	unsigned int binid;
-+	unsigned long dsts;
-+	unsigned long srcs;
-+	unsigned int o;
-+	bool assisting;
-+	int res;
-+
-+	blkid = entid / YT921X_ACL_ENT_PER_BLK;
-+	binid = entid % YT921X_ACL_ENT_PER_BLK;
-+	aclblk = priv->acl_blks[blkid];
-+	aclrule = aclblk->rules[binid];
-+
-+	if (!(aclrule->action[2] & YT921X_ACL_ACTc_FWD_EN) ||
-+	    (aclrule->action[2] & YT921X_ACL_ACTc_FWD_M) !=
-+	    YT921X_ACL_ACTc_FWD_REDIR)
-+		return 0;
-+
-+	srcs = FIELD_GET(YT921X_ACL_KEYb_SPORTS_M, aclrule->entries[0].key[1]);
-+	dsts = FIELD_GET(YT921X_ACL_ACTc_FWD_REDIR_DPORTS_M,
-+			 aclrule->action[2]);
-+	if (!((srcs | dsts) & BIT(port)))
-+		return 0;
-+
-+	assisting = false;
-+	for_each_set_bit(o, &srcs, YT921X_PORT_NUM)
-+		if (dsts & priv->ports[o].isolation_mask) {
-+			assisting = true;
-+			break;
-+		}
-+
-+	if (aclrule->sw_assisting != assisting) {
-+		aclrule->sw_assisting = assisting;
-+		res = yt921x_acl_commit(priv, entid, aclrule->mask);
-+		if (res)
-+			return res;
-+	}
-+
-+	return 0;
-+}
-+
-+/* Only non-skip_sw rules are refreshes; skip_sw rules cannot be degraded,
-+ * port_bridge_leave() cannot be rejected (return value is void), nor can tc be
-+ * told which rule got invalidated.
-+ */
-+int yt921x_acl_recompute(struct yt921x_priv *priv, int port)
-+{
-+	int res;
-+
-+	for (unsigned int blkid = 0; blkid < YT921X_ACL_BLK_NUM; blkid++) {
-+		const struct yt921x_acl_blk *aclblk = priv->acl_blks[blkid];
-+
-+		if (!aclblk)
-+			continue;
-+
-+		for (unsigned int i = 0; i < YT921X_ACL_ENT_PER_BLK; i++) {
-+			struct yt921x_acl_rule *aclrule;
-+			unsigned int entid;
-+
-+			aclrule = aclblk->rules[i];
-+			if (!aclrule || !aclrule->sw_assisted)
-+				continue;
-+
-+			entid = YT921X_ACL_ENT_PER_BLK * blkid + i;
-+			res = yt921x_acl_recompute_rule(priv, port, entid);
-+			if (res)
-+				return res;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- static int
- yt921x_acl_del(struct yt921x_priv *priv, enum tc_setup_type type,
- 	       unsigned long tag, u16 ports_mask)
-diff --git a/drivers/net/dsa/motorcomm/tc.h b/drivers/net/dsa/motorcomm/tc.h
-index 81c29a8eec5a..be4c258873b8 100644
---- a/drivers/net/dsa/motorcomm/tc.h
-+++ b/drivers/net/dsa/motorcomm/tc.h
-@@ -371,6 +371,8 @@ yt921x_dsa_port_policer_add(struct dsa_switch *ds, int port,
- int
- yt921x_dsa_port_setup_tc(struct dsa_switch *ds, int port,
- 			 enum tc_setup_type type, void *type_data);
-+
-+int yt921x_acl_recompute(struct yt921x_priv *priv, int port);
- int
- yt921x_dsa_cls_flower_del(struct dsa_switch *ds, int port,
- 			  struct flow_cls_offload *cls, bool ingress);
--- 
-2.53.0
+SIOCATMARK in smc_ioctl() compares the same two cursors and still uses
+smc_curs_diff():
+	answ = smc_curs_diff(conn->rmb_desc->len, &cons, &urg) == 1;
+
+With a 16 KiB RMB, urg = {0, 0} and cons = {1, 16383}, this returns 1
+although the reader is 32767 bytes past the mark. It also ignores
+urg_state, so a connection that never got urgent data (urg_curs is
+zeroed) or has a stale mark can report at-mark. Something like:
+
+-	answ = smc_curs_diff(conn->rmb_desc->len,
+-			     &cons, &urg) == 1;
++	answ = (conn->urg_state == SMC_URG_VALID ||
++		conn->urg_rx_skip_pend) &&
++	       smc_curs_sdiff(conn->rmb_desc->len,
++			      &cons, &urg) == 1;
+
+Could you fold this into v3?
+
+Also, smc_curs_sdiff() comes from 2/6 and the smc_curs_comp() caller
+is removed in 4/6, both with a different Fixes tag, so this patch
+does not build on its own in stable. Please add a dependency note:
+
+Cc: stable@vger.kernel.org # depends on 2/6 and 4/6
+
+Thanks,
+Sidraya
+> 
+> Fixes: de8474eb9d50 ("net/smc: urgent data support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+> ---
+>  net/smc/smc_cdc.h | 13 -------------
+>  net/smc/smc_rx.c  | 11 ++++++-----
+>  2 files changed, 6 insertions(+), 18 deletions(-)
+> 
+> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
+> index 4b586a20dfc2..eecd0cc5bb79 100644
+> --- a/net/smc/smc_cdc.h
+> +++ b/net/smc/smc_cdc.h
+> @@ -167,19 +167,6 @@ static inline int smc_curs_diff(unsigned int size,
+>  	return max_t(int, 0, (new->count - old->count));
+>  }
+>  
+> -/* calculate cursor difference between old and new - returns negative
+> - * value in case old > new
+> - */
+> -static inline int smc_curs_comp(unsigned int size,
+> -				union smc_host_cursor *old,
+> -				union smc_host_cursor *new)
+> -{
+> -	if (old->wrap > new->wrap ||
+> -	    (old->wrap == new->wrap && old->count > new->count))
+> -		return -smc_curs_diff(size, new, old);
+> -	return smc_curs_diff(size, old, new);
+> -}
+> -
+>  /* signed distance from old to new; the wrap difference is taken as s16,
+>   * so it holds across the u16 wrap rollover, for cursors less than 32768
+>   * rings apart
+> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+> index 63c178c10bf1..564b976426ca 100644
+> --- a/net/smc/smc_rx.c
+> +++ b/net/smc/smc_rx.c
+> @@ -62,14 +62,15 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
+>  	struct smc_connection *conn = &smc->conn;
+>  	struct sock *sk = &smc->sk;
+>  	bool force = false;
+> -	int diff, rc = 0;
+> +	int rc = 0;
+> +	s64 diff;
+>  
+>  	smc_curs_add(conn->rmb_desc->len, &cons, len);
+>  
+>  	/* did we process urgent data? */
+>  	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
+> -		diff = smc_curs_comp(conn->rmb_desc->len, &cons,
+> -				     &conn->urg_curs);
+> +		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> +				      &conn->urg_curs);
+>  		if (sock_flag(sk, SOCK_URGINLINE)) {
+>  			if (diff == 0) {
+>  				force = true;
+> @@ -330,8 +331,8 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
+>  				rc = memcpy_to_msg(msg, &conn->urg_rx_byte, 1);
+>  			len = 1;
+>  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
+> -			if (smc_curs_diff(conn->rmb_desc->len, &cons,
+> -					  &conn->urg_curs) > 1)
+> +			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
+> +					   &conn->urg_curs) > 1)
+>  				conn->urg_rx_skip_pend = true;
+>  			/* Urgent Byte was already accounted for, but trigger
+>  			 * skipping the urgent byte in non-inline case
+> 
 
