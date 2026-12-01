@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107569;
-	b=c3VS+lwPiQCqMZXrhIHbKZgXiUufkTgthe5etNefME32/bTlBy7Xv86dwST7Cd1ehu6T
-	 NrhpZh1daMdx9pFT8raXPD7hBYJeC5EyxhHR4e7/Amx29KuCOJNXR0x2ybgbe0BUumpdE
-	 E3J9q4SODiAnB/dTET3kpHmGJAxaVu6UetN+fJDAJVoHH//F0Ug8HZQ/+phjB7yaVRPm5
-	 5JVKpx6JD7ifDw/0SlIGpYA9KbfAiZBthP6jHWo0eygK8f4zuJijwV2lvX6wsNnygfFXj
-	 VtJnwQrBVxJRUobbKs2ubmLqgL+Wclrc/X75n7txM2JH61lEyXEQcs+evI8SsoGFF8Q==
+	t=1796107578;
+	b=vHY2Vx9nHfIn6hoG0ESQSmXacXnqUB3+dVnOgTOBLqhSqOWp2W2Ncf1i8HblUtnSeK3g
+	 zo4SAi3op+6Uz9ZSWWwuG8qj8mmZNJ4DJzzUN+mdTA/b34/Ftz8i9ZuiKmfO99sjEVLV2
+	 WsJphzl5aT/Fwr8y3LVjAozPVpWiGcQ7oBzgSxlvFXtfvKTyu+Bcalk4YXtKORpMURFgu
+	 407b71vrFZS/9GskmhaJmdvZjgtGOvCAqSx4QnMvLrrrer3ti17lb4QJ9Tzi2zMFL7WcR
+	 ReRan6MxKLsS6G0Eei3o0FB/2M1xSYwA+1Q/Zn4nZDy+WdrPgUwZ9B2+qM8VuVa48aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107578;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=gqIEafF3ahem4e5D/4YwnUIRhD0srHFUqqQBZ4oqn0I=;
-	b=pRq3FH7J6MeUxPr27L2GFAubd6bo38aTP+jCzf31UCgG+/NrEW7JPPq5vkOQSEvsLKjI
-	 F8jCLLTJes6Cj6N4WzjJ6TXWuOqJxUUXqqaT29xv7+Ufu8vmKL8LMBvie/L8sME7FvKDC
-	 59pXALCBpO+C6/NMZoafLv3+K06XkibWPkh4l8I6m8/j8Lsjt9V1en2weOzKGJ1odt6eP
-	 G8VhUUmTBDFYhrtIVSM6hDB10JXdG3+Ikym5WPVUkjjP+KcaR5wzFqWxtmWDHb53a2G/n
-	 TUW/YIKgbcFwtHeDXfSfanICQZAYbWA25BFGeAXBg3EPaX5AbRmOQ1TciTTsyOhW+8g==
+	bh=eM8a2EoLPJaUP6pWhsbfxKY7SuPgnmQ7KslHf85iHA8=;
+	b=ja9GqxT3FknxQD1Coum84KenbExWUsR6Eh1mIT/ttCnzeNHLC3ds7+ZDklzc1pJKyVxN
+	 u2dtpnn+B0eCiV1GSNbjcFZDSCRX0CIJv6L/ZeHuN7d89YAQpdjodSnlTGoKoi1U7pmGu
+	 +ebeIEXbQ96g3zmMWOtrbjzD/tnrHdyoQl7pojnZMJ8dZB+vUsElqRRcsgvQOPiBiwkqh
+	 v9KyQIykkL617fCK6KTavi6FNuylZZgXF3L8Z24GRARCXT1e0HowYP95QD0jSI3zEIE7G
+	 cPWf1D2j1+tBauZn1w8jFiCGH2HiK4N2R0SaIMQZbDGazGXCSOvQiUtRoh6eoOG+1SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GrZWZW/g";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AaE110/5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4623606A325;
-	Tue,  1 Dec 2026 06:46:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43240606A339;
+	Tue,  1 Dec 2026 06:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrZWZW/g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1DC21F0089F;
-	Tue,  1 Dec 2026 06:46:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaE110/5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21D2F1F0089F;
+	Tue,  1 Dec 2026 06:46:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107569;
-	bh=gqIEafF3ahem4e5D/4YwnUIRhD0srHFUqqQBZ4oqn0I=;
+	s=k20260515; t=1796107577;
+	bh=eM8a2EoLPJaUP6pWhsbfxKY7SuPgnmQ7KslHf85iHA8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GrZWZW/gpag3fNQpXr0Jhj9MkxSpybDqLCaqzBxPQeGnwaRYQzLliZc0UWLrdPsuR
-	 GyM627zKOpIYt4KgsegeIHtR6NkHjjfdnRmIAhCMj5Lit87y0v2PP07OoNJvUs6QWz
-	 /Kq4aQ0IS49KJ02NH4saoJwVVxOWyBlmRMf09e0KWGqdNUaE+3AgBLm/U3PJZOFRXF
-	 ceVE4L13vTXUYUMXpWonRXoxbtiRkpwMIYaWOQl6ExXMjjGw1YQbR+kgCjOlLb6PV/
-	 eLEqZS5w9T/QxDXKtuVWlI68GQCM8OaBf6HleCkitlhii/5G/nTjqFAkU373NWsx5U
-	 8XSj8v78/WHQg==
-Subject: Re: [PATCH net-next v10 10/12] r8152: split r8157_hw_phy_cfg into
- RTL8157 and RTL8159 variants
+	b=AaE110/5S8Jt5j6lOsZmQwy+V4ktYfiw4h8zAcEpQQmeCz5cyNJWIEPuW92BWfWiq
+	 ZFYvCb70cH62VrVrpe6nfNaP1EMxCCTl+wOq6OEAawP+iLVQ1IswEbIM6TWoj+uBc7
+	 Ttq4L3H8xxAuGq8w8bfmTYDBq2ipBoIPsC/eov+N6Twdrg34iLx1H3Ch67ESoDEGqw
+	 PApU9wx7ymuJGzA2kDKv1qaSa3d9XMNtqJ5WSUKnpF7hQ+uGWIeADfkCg84wKSTzJq
+	 0nESEzO82DahyfsO9cLomIOufsDWvB21olmfCzPaHAEXJQpHRELKqCezdYguj2uZZB
+	 8O5YpJjWMQVrQ==
+Subject:
+ Re: [PATCH net-next v5 02/12] amt: send the Relay Advertisement over IPv6
 From: netdev-bot+sashiko@kernel.org
-To: hsu.chih.kai@realtek.com
-Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
- nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
- edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
- mail@birger-koblitz.de
-Date: Tue, 01 Dec 2026 06:46:08 +0000
-Message-ID: <179610756830.3146.6173554703500982932@kernel.org>
-In-Reply-To: <20261130063123.2408-11-nic_swsd@realtek.com>
-References: <20261130063123.2408-11-nic_swsd@realtek.com>
+To: omar@blockcast.net
+Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, willemb@google.com
+Date: Tue, 01 Dec 2026 06:46:16 +0000
+Message-ID: <179610757665.3146.10077245653924427699@kernel.org>
+In-Reply-To: <20261130064249.1874523-3-omar@blockcast.net>
+References: <20261130064249.1874523-3-omar@blockcast.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,80 +71,75 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] r8159_hw_phy_cfg() (drivers/net/usb/r8152.c,
-  RTL_VER_17_QFN68/QFN100 case) adds two PHY register writes that have…
+- [Low] Both the commit message and the new comment above struct
+  amt_header_advertisement_v6 in include/net/amt.h ("s5.2 selects the…
 
 --
 
-r8152: split r8157_hw_phy_cfg into RTL8157 and RTL8159 variants
+amt: send the Relay Advertisement over IPv6
 
-This commit splits r8157_hw_phy_cfg() into r8157_hw_phy_cfg() for
-RTL_VER_16 and a new r8159_hw_phy_cfg() for RTL_VER_17_QFN68/QFN100.
-Each function gets its own copy of the shared prologue and epilogue. It
-also changes the EEE handling for RTL8159, adds new RTL8159 PHY tuning
-parameters, and adds sram2_set_bits()/sram2_clr_bits() helpers.
+This adds struct amt_header_advertisement_v6 and
+amt_send_advertisement_v6(), which send the 24-byte IPv6 form of the
+Relay Advertisement. They use a new amt_send_ctrl_v6()/amt_route6() pair
+built on udp_tunnel6_xmit_skb(). On an IPv6 device, amt_discovery_handler()
+answers a Discovery with this form, sent from the address the Discovery
+was sent to; amt_v6() is still false for every device, so there is no
+functional change yet.
 
-> diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index a16e7d0257f2a..392b7015f4925 100644
-> --- a/drivers/net/usb/r8152.c
-> +++ b/drivers/net/usb/r8152.c
-
-[ ... ]
-
-> @@ -8372,22 +8459,35 @@ static void r8157_hw_phy_cfg(struct r8152 *tp)
->  		sram_write_w0w1(tp, 0x81ae, 0xff00, 0x0f00);
->  		sram_write_w0w1(tp, 0x81b9, 0xff00, 0xb900);
->  		/* normal link TX filter */
-> -		sram2_write_w0w1(tp, 0x83b0, 0x0e00, 0);
-> -		sram2_write_w0w1(tp, 0x83c5, 0x0e00, 0);
-> -		sram2_write_w0w1(tp, 0x83da, 0x0e00, 0);
-> -		sram2_write_w0w1(tp, 0x83ef, 0x0e00, 0);
-> +		sram2_clr_bits(tp, 0x83b0, 0x0e00);
-> +		sram2_clr_bits(tp, 0x83c5, 0x0e00);
-> +		sram2_clr_bits(tp, 0x83da, 0x0e00);
-> +		sram2_clr_bits(tp, 0x83ef, 0x0e00);
-> +
-> +		ocp_reg_w0w1(tp, 0xbf38, 0x01f0, 0x0160);
-> +		ocp_reg_w0w1(tp, 0xbf3a, 0x001f, 0x0014);
+> diff --git a/include/net/amt.h b/include/net/amt.h
+> index ca35782f8d3a2..52d77bc6b4193 100644
+> --- a/include/net/amt.h
+> +++ b/include/net/amt.h
+> @@ -133,6 +133,27 @@ struct amt_header_advertisement {
+>  	__be32	ip4;
+>  } __packed;
+>  
+> +/* The IPv6 form of the Relay Advertisement (RFC 7450 s5.1.2): the same
+> + * header and nonce, followed by a 16-byte relay address. s5.2 selects the
+> + * form from the IP version of the outer header, not from a field in the
+> + * message, so it is a type of its own.
+> + */
 
 [Severity: Low]
-What are these two writes to 0xbf38 and 0xbf3a in r8159_hw_phy_cfg()
-for? They have no comment, and the driver doesn't touch either register
-before this patch, so this isn't code moved from somewhere else.
+Is this an accurate reading of RFC 7450?
 
-The commit message lists the new RTL8159 parameters as:
+As far as I can tell, section 5.1.2.1 says the Relay Address field holds
+either an IPv4 or an IPv6 address, and the length of the Advertisement
+tells you which. Section 5.2 is about gateway operation. It doesn't seem
+to tie the Advertisement family to the outer header version.
 
-    Newly added PHY tuning parameters for RTL8159:
-    - shorten CLKS latency
-    - CMP_Timer on MP_Timer=333
-    - spdchg_pga1_lpf_cap
-    - ENET PLL jitter improvement
+The commit message makes the same claim:
 
-Neither write fits any item on that list. Because they follow the
-"normal link TX filter" sram2 block with no comment of their own, it is
-hard to tell which feature they belong to.
+    ... and s5.2 selects the form from the IP
+    version of the outer header rather than from a field in the message.
+    An amt relay on an IPv6 outer transport therefore has to answer with
+    the 24-byte IPv6 form.
 
-Could a comment be added here, and could the commit message mention
-them?
+So does the new comment in amt_discovery_handler():
 
-> +		/* shorten CLKS latency */
-> +		ocp_reg_clr_bits(tp, 0xbf28, BIT(14) | BIT(13));
-> +		ocp_reg_clr_bits(tp, 0xbf2c, BIT(15) | BIT(14));
-> +		/* CMP_Timer on MP_Timer=333
-> +		 * GPHY OCP 0xbf28 bit[0] = 0x1
-> +		 * GPHY OCP 0xbf28 bit[6:1] = 0x3
-> +		 * GPHY OCP 0xbf28 bit[12:7] = 0x3
-> +		 */
-> +		ocp_reg_w0w1(tp, 0xbf28, 0x1fff, 0x0187);
-> +		ocp_reg_w0w1(tp, 0xbf2a, 0x3f, 0x03);
+    /* The Advertisement takes the form of the outer IP version, and
+     * RFC 7450 s5.1.2 sources it from the address the Discovery was
+     ...
 
-[Severity: Low]
-A related question about the 0xbf2a write: the "CMP_Timer on
-MP_Timer=333" comment above it only describes the bitfields of 0xbf28.
-Is the 0xbf2a write part of the CMP_Timer setting, or something else?
-If it is part of it, could the comment also describe 0xbf2a bit[5:0]?
+A later patch in this series, "amt: receive the AMT gateway control plane
+over IPv6", describes it differently in amt_advertisement_handler():
+
+    /* The two forms differ only in their length. An IPv6 device's family
+     * picks one, so a message of the other form is not accepted; an IPv4
+     * device keeps the minimum-length check it always had.
+     */
+
+That comment reads as though length is what tells the two forms apart,
+and matching the Advertisement family to the device's outer family is a
+choice this driver makes.
+
+The code looks fine. Could this header comment, the comment in
+amt_discovery_handler() and the commit message describe this as driver
+policy rather than something RFC 7450 s5.2 requires?
+
+> +struct amt_header_advertisement_v6 {
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130063123.2408-1-nic_swsd%40realtek.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130064249.1874523-1-omar%40blockcast.net
