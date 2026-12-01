@@ -1,86 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112271;
-	b=tf9yaN34hBS8kCvTDzA10aIgvdZVQRLwOuJKjHq/fZ8PKD3X2nfrEmLZdilxCcYBW8F3
-	 nq0lbpH3GB3jUr+KGI74MrPcyYmuKsp1gqOjnBhjeZTdotF+sP0V07PcnppnXzPmhuSxJ
-	 r3zNsR8wwyJjsXpZ5KP0N66ByLiRZ4BmX8UIAytOupGAL8Mw1cqOGFAJez1+XH46gsGNg
-	 59YODCoMV9bbAKEPhFoZdtIfTrjkhrr6GTacMK11PckZVf/Q+hR/ajOAMSJUsN9kczVVV
-	 eSMvqj7DaQyrqf4eeSPeZtcLI0Rya2+sFepKTNy4sncJ+7aWSr48p1k8yz9CehwqNGQ==
+	t=1796112308;
+	b=Lm4iLjUpOSWPvLtQgQmLp3tPU5yTWfIx5l3MJxppJlx6Svr7Ty+iP8cTxLfpwXXs8dLa
+	 5OgZB2QN3d+ecVweNzhEgsFdC41jhhS7GWj9JmrFP5bvnBj4+PjOJAoPoftcXaRrlkW3Z
+	 dFy5m3x2/gEvRrqyfplaVVGEQ4BKXciIQ8RNOMoNL5Nb7G1uiWRBu4h7yvFQ4TOiQ8oNd
+	 cE5RVx86GFX4qK6F2SK/YDmtUABADInIkDWAsyYdfgRHlQ6o/iIUqC5mHjaMRCTf8HxWi
+	 cbxU3gL79/6/IjJ0Oe9I2rkFDEvgaJBvbM0c/U/RaaBNFpayvTYAvS9hn8mLWEhhvcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112271;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Vvl+fny3qMht94458Xtwsgfc7KwZ0sOt/ZdAbj6vdFQ=;
-	b=STojEvMm1jJHqcamt8RM5vgv+vfpOEWsnS9TbaLd+hmtWmrXTcDTCkChj6TtneDu45bT
-	 ymBE7ZFvl7jK7wk8ZdQnJUbWUpn/Oi0QP21QsYySctvDSYHf+W+Rw/Ua5voFcN1rMs07m
-	 OB0LCIGAllLVKwBK2GN44oFWcRsYji60FPH4IwV0noCGl9dnTCz2VGQcj8FMft4ZFzdJZ
-	 nWam4ac+cYXLC/g/7QhJ+JHNSZFs3JkLcQfAdVCkCXu0EBZXqBALdyIetg9QcqBXdvtam
-	 BpFCSJztoZxBDSLE/lKbs1IqM7alpnFndQpqJSMpY8+c37vfUp2FSp4KOkHUBwyuftQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112308;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=uFXA3Faph7vxeJQ30j+Ymr3FtUp+7QBHJrxA42pk5XUKp35BKMxky8/NLyFkEPy3bVZ3
+	 F647scYvnQ+P9nKRR34N6DsMObMd8nl3AZ3geODnhCCFQHcUvqLhqAwuxOG4aIseQ4hMt
+	 39XGXnPTFKNILxfK1fmajMv88eQ2JUS1mlHez3P+iQMHqBG8u2XjeApmYgJDvyXqvj3HN
+	 OYRsylKAr6uVmvGWXIPeQ5TWcYdE2nm6RcT/D5K6UA9R8ljGt2o2qO8sV9JokSuBDoZFB
+	 WOfJ0JIFGXQJ8kTkp6Xneys3U5zqbu1GbHptl/pcurX65DyOAFXgXf4XtY0Y/+JZkPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="B/5EiQI9";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=aMMND6gf;
-	arc=none smtp.remote-ip=125.209.209.74
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.74])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oB9cDti1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202C4606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202C4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA845606A327;
+	Tue,  1 Dec 2026 08:05:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=B/5EiQI9;
-	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=aMMND6gf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796112261;
-	bh=MKnSvcPAEmexckSVd1fqZ0TMKDDyjBU2JJTFvcIZTvg=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=B/5EiQI9Urni4NCXY2XH9RCJ1Oy+s1Cy5fh9eXeexvY45R+MVnUoo0CXuDT0AURa/
-	 zLTMqu5Qxkywrb+B6G+H3abEJwEOwUnkwH/XNdl6sKtFQw1LEBpRAoo440IWtYgQR6
-	 QcIvqLPPU9/YqHRHjvr0PlZarah60CTjqKcTolPJO3gn+tnfT+w+jyTwQzbZ9Yly3h
-	 I9pv+YH+pc1JLVfjqqk7RU3fVFuhKJQqEMDS0giFiMweCsG9qFjM0VvxBsPqG/fpQz
-	 5+OCtCEIgu9AV3+MLIRXYdHE33YfA5GJFi4F1whRko0Cc6cH66Q1NUvN/bteJF7TG5
-	 ZjCsvTLDdg8sA==
-Received: from kr1-hmac-real-5 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id 7JLlrSqXTZKI7F6i0S5n1A
-  for <netdev@vger.kernel.org>;
-  Tue, 01 Dec 2026 08:04:21 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796112261; bh=MKnSvcPAEmexckSVd1fqZ0TMKDDyjBU2JJTFvcIZTvg=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=aMMND6gf3GMpUMB8gzMJoE26UP+TV0Ae5OvcX/04GMqyjmC/T/IcgBhpUu1al/Ie/
-	 ODPXBE5iMrPSeyf4nkxvHQKOcetwiILDjN79ms94Zba6I5i5taDgKbyMjRchhdYK97
-	 iP3XZ0RydFC+ZFNWf9+E4GQNy05bFpb1m+/xj5oOs711Ph7qAMsyiP6DgaCU+wFU7o
-	 ll2XeUoopQO2HRCZXfi1mpYC4MAQjB7B4fZuHWNBI8JYRA/bZ2tdP9YOKCxH7gHjba
-	 1bx2fKImHEh9A9dcAhulUcLIMtrE3xOTJ9CQLKket2O0BJO76mb3pthJstYVITn5oT
-	 B1uxazmuipmqA==
-X-Session-ID: cvlxZ4huRMCA0BYXaU-DQA
-X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: Q9KXKAMlFqJZ+HmwFo2l+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id cvlxZ4huRMCA0BYXaU-DQA
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Tue, 01 Dec 2026 08:04:21 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	netdev@vger.kernel.org
-Subject: [PATCH net] macvlan: drop the conntrack entry of broadcast clones
-Date: Tue,  1 Dec 2026 17:04:20 +0900
-Message-ID: <179607207068.562302.5326868635249894085@skku.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oB9cDti1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87AB91F00893;
+	Tue,  1 Dec 2026 08:05:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796112308;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oB9cDti1hEs5KmGXJepTNR1tvICbFwrH3g81Cw16zr1TuThtPyfm1gFqqpZWbnWqc
+	 dTGTD9ntoRzkJulgnIOV3rZv9D/PJGYQJDS3aB07lDMYXgrg/C/z6v9l+MmFnPhNu0
+	 0fAFpSOgQ6AMQBwdMXr8q1P5r31VRUbnQyM8Kt+UnA+aO5BcgnGQp4Yz+spaSJzqMh
+	 ZmoFsTDntW/X0I3lXy13AxWBegto37wujTUyvZEzip7NW832w9BRKtd/YYoNN7GGAI
+	 D5z6wd3VBt+CIBjGhZF1naFNDZ0AqfUPnTs3V4WxF39WMQAGoNxlqTEuXgmvGalyAq
+	 F+YHziDHPTaGg==
+From: netdev-bot+sinfo@kernel.org
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
+ dust.li@linux.alibaba.com, sidraya@linux.ibm.com, hidayath@linux.ibm.com,
+ pasic@linux.ibm.com, horms@kernel.org, tonylu@linux.alibaba.com,
+ guwen@linux.alibaba.com, netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+Subject: Re: [PATCH net-next v3 0/3] net/smc: fix clcsock lifetime vs
+ asynchronous paths
+Date: Tue, 01 Dec 2026 08:05:07 +0000
+Message-ID: <179611230702.3305.15475764568238710454@kernel.org>
+In-Reply-To: <20261201075815.2159547-1-mjambigi@linux.ibm.com>
+References: <20261201075815.2159547-1-mjambigi@linux.ibm.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,76 +66,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-macvlan_broadcast_one() hands a clone of a broadcast or multicast frame
-to each macvlan device. In bridge mode the clone goes through
-__dev_forward_skb(), which drops its conntrack entry, but in the other
-modes it keeps the entry of the original skb. If tc act_ct attached an
-unconfirmed conntrack entry at the ingress of the lower device, the
-original skb and the clones then share one unconfirmed entry, while
-netfilter treats an unconfirmed entry as owned by a single skb. When
-one of them adds a conntrack extension, e.g. the helper extension that
-an nft ct expectation object adds, krealloc() frees the extension area
-that the others still read:
+Hi!
 
-  BUG: KASAN: slab-use-after-free in nft_ct_get_eval (include/net/netfilter/nf_conntrack_extend.h:46 include/net/netfilter/nf_conntrack_labels.h:28 net/netfilter/nft_ct.c:117)
-  Read of size 1 at addr ff11000013ec5507 by task kworker/u8:0/13
-  Call Trace:
-   nft_ct_get_eval (net/netfilter/nft_ct.c:117)
-   nft_do_chain (net/netfilter/nf_tables_core.c:237 net/netfilter/nf_tables_core.c:285)
-   nft_do_chain_ipv4 (net/netfilter/nft_chain_filter.c:24)
-   nf_hook_slow (net/netfilter/core.c:633)
-   ip_rcv (net/ipv4/ip_input.c:618)
-   __netif_receive_skb_one_core (net/core/dev.c:6451)
-   process_backlog (net/core/dev.c:6917)
-  Freed by task 114:
-   krealloc_node_align_noprof (mm/slub.c:7098)
-   nf_ct_ext_add (net/netfilter/nf_conntrack_extend.c:115)
-   nf_ct_helper_ext_add (net/netfilter/nf_conntrack_helper.c:187)
-   nft_ct_expect_obj_eval (net/netfilter/nft_ct.c:1432)
-   nft_do_chain (net/netfilter/nf_tables_core.c:232 net/netfilter/nf_tables_core.c:285)
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Two such adds free the area twice (KASAN double-free in
-krealloc_node_align_noprof()).
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Drop the conntrack entry of the clone, as __dev_forward_skb() does and
-as act_mirred does since commit d09c548dbf3b ("net: sched: act_mirred:
-Reset ct info when mirror/redirect skb").
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Fixes: b57dc7c13ea9 ("net/sched: Introduce action ct")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype. Any user reaches it from its own
-user and network namespace. Our reproducer puts tc act_ct (and a mirred
-mirror) on the ingress of a veth peer with two private-mode macvlan
-devices on top, adds an nft ct expectation object and a ct labels read
-in prerouting, and sends a burst of broadcast UDP frames. Both
-use-after-free reads and double frees (KASAN double-free in
-krealloc_node_align_noprof()) show up. With the patch the frames go
-through and nothing is reported. The reproducer is available on
-request.
-
-Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN);
-the patch is against net (76fca30e8d34).
-
- drivers/net/macvlan.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
-index 4f8416bb5169..237744d6bfc2 100644
---- a/drivers/net/macvlan.c
-+++ b/drivers/net/macvlan.c
-@@ -237,6 +237,7 @@ static int macvlan_broadcast_one(struct sk_buff *skb,
- 	if (local)
- 		return __dev_forward_skb(dev, skb);
- 
-+	nf_reset_ct(skb);
- 	skb->dev = dev;
- 	if (ether_addr_equal_64bits(eth->h_dest, dev->broadcast))
- 		skb->pkt_type = PACKET_BROADCAST;
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
