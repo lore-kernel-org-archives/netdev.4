@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102866;
-	b=hPhpyLiAvHFnfHWGvK+qxnkvgJCejJ4R8YrXLdu5+Xt9rLn3p2xkzaKgAlckmByzaFuZ
-	 uzVdnhT8GEVgTHms9wrN2MPy/HlAHz7KwHN1Aglb26g9fjyYp7pPv7lFCrgSV03o0uk7q
-	 0G1HFNDLLPgnvuHZdbbEoL4AbObfl3f0IqojN9E5ClcKlx5gqe9zOpYzw/DU5MC2US0E2
-	 oGvczGUDjUCsYSt/H+8VH0XF3J8xSFJIsKXAGHlpUbEzQ/fnv4FqUTltAOICxUrmoYZVF
-	 Wywng7AgcsjUwjiNajIwESrj2uUy2Nwodp9dAqZ8Hk4kwWQKs10tWELntHGCH4of99g==
+	t=1796102953;
+	b=pQl8FWUZoMjvNIVeIm9pWWS44ZJZ4p89KJtnb2awXKB8+J6Lx+/eu1P7asd04LOZr7y+
+	 BHx5JuW+fQAt9NvbKS5PpnTQWtBWrGapsSXFYug3/ciR/3eZ69YOzMkX+M4+lFqcr0ZZB
+	 Ph/kaOkLnPGhaddpWkfjrNiInJ8hmfSvt6E7ai17BF4a0ZAaNA+K90EK7srXWiOdjTM8v
+	 oNSjk7GH/q86lh2eKCx5ZLc9FEMUhWQ+X5Qvr5mxNB6+EMRqy0V6gJ6q65REGokVf7T2b
+	 4oiHuk67H1Tkj43uFVxMO+CWo6txKZASA1dfocv92ZMdDHU7EUIIbqrJ8zAWi0xnEGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102866;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kt8JP2MwBVq6MvcVtYkrKrMY+yMisaswanPKV/OYsPc=;
-	b=Ytpw5BUsS3S9Lc0Gi4LBbsMTc0jtZzYti6R2ciU/ADDhZqqZBPBc2I2hcbMpn5RY1Tsf
-	 imBndvc9ZoqB0uRgVHFKd8eF2BbETTRxfhWEri1H02B5jDmIY9M+FU5DzYENqUASBUXZC
-	 Muv6AsuwWwrMCeMg2YW+j+H93E0sHlTcTJ0wUh6oslEQ/rZ4Q4BQ7gNnWtuj20zKgIw2w
-	 lVM3kTEVs6oYmE2VhmEO1jbISZO8GJLQsx1lKusu77lzIsxuVyZD7f9PQSSfGh1Ml7bSa
-	 PWWIIGGmIvD4sMevHxSQbJn5zG4FFWOUn1s+qdZ9p4K+Np/8uOUwNuDqDab/5uhFAQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102953;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=UGPWjX0eahGWZLeMm4obHfq1np54U7NT+ssva8nGEO4=;
+	b=5AFH3oKnHQLkoZjZCkfDR3r9CowNNRo2YGE04ASUlgxS4JvwthY4+Kkmg76xwAZDlQ6z
+	 CKQH9b1u2FQXd1k2bAH4k9NR7PlEbbadtmitlAzv3lAj30mAM7LLaymVDjun7Aqx0Vzg2
+	 RRfEj4IKqCM4ksHwUxWza3Q7+ha5fr7/htTk/2bi33p2Tcp0xh9b1hiIFcryUykKxOT/+
+	 sffjf/q3rCrMYNFMmrO1JHjZfSieYzNaf7zlvzApCe6cgC49zud+KSPf0wpBKZXzRg5Xm
+	 Ch8XDp3uHxNFjMwbh+DzhiiWHj36diXCgP5z9i1EQV3HwMnU8DqSwGMgnZLxeCTSIRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oZ5Keb6d;
-	arc=none smtp.remote-ip=91.218.175.141
-Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bYUr0sV0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06358606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 05:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06358606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B504606A31A;
+	Tue,  1 Dec 2026 05:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oZ5Keb6d
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hYClrZhiv6bhLBaADGISdJoeUVIw/zcO0Ffng58XE2I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796102864; v=1; x=1796707664;
- b=oZ5Keb6dXQ0rXBznn1fcyURqBAKwL55fXqyJlW1r4/JQhTEai7+/1FcqLdkdqXgEpGUpxa2g
- A2HGLHTLCMy8VnhFHSIDKwak5wi8WQd6gtR7YLwjTmKsWLo/r/PGqfPt9VbTfNQDierPt+BwuL4
- N3SBjsTIQj363vQi9PK4rq5Q=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 11eae3e08de9d8e0;
-	Tue, 01 Dec 2026 05:27:43 +0000
-X-Mizu-Trace-ID: 11eae3e08de9d8e0
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 1 Dec 2026 13:27:29 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Cc: Andrea Mayer <andrea.mayer@uniroma2.it>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
-	Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>,
-	Julien Massonneau <julien.massonneau@6wind.com>
-Subject: Re: [PATCH net] seg6: check segments_left in the pulled SRH to fix
- an out-of-bounds read
-Message-ID: <aw5awTuHzLyY-XES@fedora>
-References: <20261130031647.45247-1-juanagusnicco@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bYUr0sV0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEFF21F00893;
+	Tue,  1 Dec 2026 05:29:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796102953;
+	bh=UGPWjX0eahGWZLeMm4obHfq1np54U7NT+ssva8nGEO4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bYUr0sV0yo+Ny3z16jU+viNXDRpjsbHytSSylBykBSCaILMYffGz5FkkEXoXA4BaK
+	 ePrwC0580JEQCyP7cHwtg43Zg+PaHRwoV5t6W686juoJk7WyiZEHKmqmPD4/fayOdl
+	 8jJJC6vNPpo+oyBsGramuAHn+UQuluAxcxpXL/Q5Fx4Kc4RQEMRmPhxasUXF223iIj
+	 MKVADA/no6TMOwvDKBiTfp9MY+W2WrlqP2BIpG6Fc3IuCILuahqQ5Dw6C5ObXBAjot
+	 O31vHDUlA+FLRvQbTRyz0IpTwqNLuoedGaBCkclY/pLmcOZ0mkcOALmGKpV1bEysdw
+	 18oeWjzH2GRvw==
+Subject: Re: [PATCH net v2 1/3] udp: Keep the bound device on disconnect
+ unless connect() set it
+From: netdev-bot+sashiko@kernel.org
+To: juanagusnicco@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, kuniyu@google.com, willemb@google.com,
+ willemdebruijn.kernel@gmail.com, dsahern@kernel.org, idosch@nvidia.com,
+ shuah@kernel.org, tpluszz77@gmail.com, brauner@kernel.org,
+ alice.kernel@fastmail.im, kylebot@openai.com, joe@dama.to, leitao@debian.org,
+ xudu@redhat.com, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 05:29:11 +0000
+Message-ID: <179610295120.3146.5772948202560480809@kernel.org>
+In-Reply-To: <20261130050729.893-2-juanagusnicco@gmail.com>
+References: <20261130050729.893-2-juanagusnicco@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,77 +67,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130031647.45247-1-juanagusnicco@gmail.com>
 
-Hi Juan,
-On Sun, Nov 29, 2026 at 10:16:47PM -0500, Juan Agustin Niccolini wrote:
-> get_and_validate_srh() relies on ipv6_find_hdr() and IP6_FH_F_SKIP_RH
-> to ignore a routing header whose segments_left is 0. ipv6_find_hdr()
-> reads the field where the packet data is, which can be a page
-> fragment. seg6_get_srh() then pulls the header into the linear area,
-> and nothing checks the field in that copy.
-> 
-> A sender that can still write to the fragment, as with an AF_PACKET TX
-> ring, can change the field from 1 to 0 between the two reads.
-> advance_nextseg() then decrements it to 255 and copies
-> srh->segments[255] into the IPv6 destination address, an out-of-bounds
-> read 4088 bytes past the start of the SRH:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-If the user can write the segments_left field, can it write to other fields?
-And we put the check in get_and_validate_srh, what if it changed later
-and before or after advance_nextseg()?
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Thanks
-Hangbin
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> 
->   BUG: KASAN: slab-out-of-bounds in advance_nextseg+0x2a7/0x2b0
->   Read of size 16 at addr ff110000128e9030 by task seg6_sl_race/289
-> 
-> An unprivileged user can trigger this from a user and network
-> namespace, with a seg6local End route and a TX ring on loopback. The
-> 16 bytes are returned in the ICMPv6 error sent for the new destination
-> address: a kernel heap memory disclosure.
-> 
-> get_and_validate_srh() used to check the pulled header. Commit
-> fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to
-> 0") replaced that check with the lookup flag.
-> 
-> Fix this by checking segments_left in the pulled header again. A
-> header that the lookup skips is still skipped, so a packet with a
-> second SRH is handled as before.
-> 
-> Fixes: fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to 0")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-> ---
-> Reproducer: github.com/AgusNicco/seg6local-oob-read/blob/main/seg6_sl_race.c
-> 
-> The patch was tested on mainline f4585067150b (same seg6_local.c as
-> net) with KASAN: the reproducer gets the report above on 100 of 100
-> runs as an unprivileged user, and on none of 20 with this patch, with
-> about 300,000 frames sent in each of those runs. The repository above
-> also has the full KASAN report.
-> 
->  net/ipv6/seg6_local.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index 82207da08dfd..ce1d6f09e8f4 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-> @@ -235,6 +235,9 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
->  	if (!srh)
->  		return NULL;
+- [High] After the whole series, disconnect can still widen a
+  connect()-narrowed device back to 'all devices' with no conflict…
+
+--
+
+udp: Keep the bound device on disconnect unless connect() set it
+
+When __ip6_datagram_connect() sets the device of a socket that had none,
+this commit records that in sk_userlocks as SOCK_CONNECT_DEV.
+__udp_disconnect() then clears sk_bound_dev_if only when that flag is set.
+IPv6 ping, raw and L2TP sockets now use a new ip6_datagram_disconnect(),
+which takes the socket lock around __udp_disconnect().
+
+> diff --git a/net/l2tp/l2tp_ip6.c b/net/l2tp/l2tp_ip6.c
+> index bdaae1b64d25a..36f79b098113b 100644
+> --- a/net/l2tp/l2tp_ip6.c
+> +++ b/net/l2tp/l2tp_ip6.c
+> @@ -441,7 +441,7 @@ static int l2tp_ip6_disconnect(struct sock *sk, int flags)
+>  	if (sock_flag(sk, SOCK_ZAPPED))
+>  		return 0;
 >  
-> +	if (srh->segments_left == 0)
-> +		return NULL;
-> +
->  #ifdef CONFIG_IPV6_SEG6_HMAC
->  	if (!seg6_hmac_validate_skb(skb, srh))
->  		return NULL;
-> -- 
-> 2.53.0
-> 
+> -	return __udp_disconnect(sk, flags);
+> +	return ip6_datagram_disconnect(sk, flags);
+>  }
+
+[Severity: High]
+Can L2TP/IPv6 sockets still be used for the takeover that the commit
+message describes?
+
+This path clears a device set by connect() without a conflict check. That
+is only safe if every bind conflict check ignores devices set by connect().
+__l2tp_ip6_bind_lookup() still compares against the live device:
+
+net/l2tp/l2tp_ip6.c:__l2tp_ip6_bind_lookup() {
+    ...
+		bound_dev_if = READ_ONCE(sk->sk_bound_dev_if);
+		if (bound_dev_if && dif && bound_dev_if != dif)
+			continue;
+    ...
+}
+
+IPPROTO_L2TP sockets are SOCK_DGRAM, so CAP_NET_RAW is not needed. Could
+an unprivileged user run this sequence?
+
+1) Attacker A binds L2TP/IPv6 conn_id C with no device.
+
+2) A connects to fe80::x with scope_id=eth0. The call chain
+   l2tp_ip6_connect()->__ip6_datagram_connect()->ip6_datagram_connect_dev()
+   sets sk_bound_dev_if=eth0 and SOCK_CONNECT_DEV.
+
+3) While A is connected, victim V calls SO_BINDTODEVICE(eth1) and binds
+   conn_id C. l2tp_ip6_bind() calls __l2tp_ip6_bind_lookup() with
+   dif=eth1. A is skipped because its live device is eth0, so V's bind
+   succeeds.
+
+4) A calls connect(AF_UNSPEC). The call chain
+   l2tp_ip6_disconnect()->ip6_datagram_disconnect()->__udp_disconnect()
+   sees SOCK_CONNECT_DEV and sets sk_bound_dev_if=0.
+
+   l2tp_ip6_unhash() only touches sk_node, so A stays in
+   l2tp_ip6_bind_table. Without SOCK_BINDADDR_LOCK, inet_reset_saddr()
+   also turns A's local address into a wildcard.
+
+5) A connects to a non-scoped peer P. No device is set, and A moves to the
+   head of the bind list. On receive, __l2tp_ip6_bind_lookup() then returns
+   A ahead of V for conn_id C traffic from P, on any device.
+
+A later commit in this series, "udp: Ignore a connect()-set device in the
+bind conflict check", fixes the UDP side. It changes udp_lib_lport_inuse()
+and udp_lib_lport_inuse2() to use udp_bound_dev_if(), which returns 0 for
+a SOCK_CONNECT_DEV socket.
+
+I couldn't find a matching change to __l2tp_ip6_bind_lookup() anywhere in
+the series. Should L2TP/IPv6 get the same treatment, given that this patch
+moves it to the new disconnect behaviour?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130050729.893-1-juanagusnicco%40gmail.com
