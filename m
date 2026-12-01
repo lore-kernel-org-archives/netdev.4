@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796157521;
-	b=a0ppDO6c9lMI8MLkGHzUTCLz1IarYZXQZ3Io3zu7igEtgXX1U87UFfGEzG0KLwmnGytJ
-	 gXws1pL0X+yxi1V1TmpP0GuLQlbyB7IrYKtrZ2A+hJshvqtUDhVj3zBv+ebK55jjzH/+J
-	 vVpXW9689FlNQzJnfJ7kE4yJ+785sipC2UW/MITjy+Zo+3qKcoetHUf99zIf98xzNcu8b
-	 kyNAUqoqoIydg/PNnvwwUbucLIopsLk34TaWHYPIo/ZeLOoOUc3b6VQCTdnqb/euXpCy0
-	 2dW/Jtjfta4SaXnliAZMXfbSa4jMWpZ5e+E+ByivF1zWhlTvjos4gjqkvLL1w4hc7Ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157521;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=WbUX8/3ymy+wlIonT7WMHD2feMczOzS7IuhGzVq99qY=;
-	b=OQ6i7Tfvwky2OHWpJ8Y4vdG+jFNFcgW+/WwjEdpeGPAPnrJh4qJYAYyRoagjDllY+Glo
-	 6VHr0JOj/ddfhXW1KVqzKilpAvGOmrId0KudsZ0iym4YUpvJypZK2DJ7G/0Pf2YSG3m+0
-	 +gKnnLdPQSiKC0+b86WIlxvSNrMhf1FozcN6zzhM5Vclv0R+Mkv1guEKR37F7TXJkPE4P
-	 4H1Y/MgWwi5eigTuwEdUXGbdeSEwfkOFYIkmdW/fOppYeycRTfj8ZNvN3HfxQSAAi7ySR
-	 0hM7lXEqB65Ai50XgJly9j4Ljd5BI+kgB58X6A/vOm2bXJMnPlpu7p4BUlBZ2BzKByg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=ZeOlfQHf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796157924;
+	b=M4E52rC/rwqJnL5NZK8wehegYDx6g8FIHrQrsP8YVz9kYcWHwZXggckNwLvQLQjA2KIy
+	 cZJgPnBbfRBn76ksVs1A/yO17IKsrosr+DxePkjDyn6lAXfoBVdsjKRwZ75s5TyJwGxp8
+	 5acvbkshBZvyl+zngeHWfEB49HzTqzFrdDuLXlhquHnCfdKthm9iu0lFPMz1ftqyHl6FL
+	 ZBZkCTPb7O3S3Q05wow31ZVsV+ROCRPwWckaXDJ3+p9Bi4g1L7ggZZI3e+SpZfiyQKyQ4
+	 pujzF6uUG3HgCYtesSWItBHhPy1nCMSTxId0lhZ2V4fEYNNHdQNNVUKehj7nJ/uMgGQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157924;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=0AaJduEZ7wfJaY5Vq7wb6cI/XnyhI/Ovesz8EZooNYA=;
+	b=oTE1bWWrMMKjYHytkubMQDUUgdd0h86tG4uZ+HG71xeHWcrVX1ckTrkWrMwMNsmZx7Xx
+	 Am8L/UUX0IcOCxM9lfP8diJAbPz5fqWytDe8xuE8srO/r8rv5LedJp2dVPAdQ0aSS1LhR
+	 3UVHku3yGlNBgaUIpERwIEi7PksUH3I5BdP4jcZtNq2uss1oEnggoXkPfz2eRg59twrNx
+	 5JK/70TPl/GNyuW0pjGOoQgDftmRn+gaI6BWoUB5GiOfL4QFeo98hLNVHtVunvDXOdmSq
+	 CyNbypeY/G+aBYBAYoCKuv/qQqMjUWLUCWfNUaZrLdLQyx43Z3eLITzF/82fi2CaT0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzzOt8hL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC15606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAC15606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466DF606A320;
+	Tue,  1 Dec 2026 20:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=ZeOlfQHf
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4e04eda5aso91855077b3.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 12:38:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796157520; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eCS7gQaKJcWmQETXvWmitQ4gZ+pPF8DwRMl3WiixhOT9ixH19UxHj/QjayFa+gn+5v
-         AidjDYUW522UdeLN1CniRIXXYmL4IQNoF3VHHTXdngp/Saz2wYs39REI6kFWHekHCHXm
-         kcuqLT+YrRXuo8OJ3/yZfqS79bQT5VYyD39PaLOEWtRt+XKiTDNLBSuw1LcufTlWNB+D
-         vShKq8TXwBZtVC3G6Y2d+8R56Gk7AJcJBNUXZbOXjWBy0TBXvt2Hfl6v4U9cSYOxg5WL
-         pwRDmvIHCdYNQemZNP7Eb6gkJghx+6J+veUxINwpxozPHbx3A74N7TdTJbqszmBnutgw
-         lC6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=WbUX8/3ymy+wlIonT7WMHD2feMczOzS7IuhGzVq99qY=;
-        fh=iItBB4lZBy7FFCtkWc3RLorAa4gszHOfO/+/bJNI4rI=;
-        b=BWIb+Y3nuwZyiO/LRrrrLlHEWaZljVm6CcBHOmzxx5kq+Dbo+iMEJBaX2sUqbik8zn
-         ACEbeDDmbfCOkN31E2vnbFfj/uifARfIS99jdmGZ1DBspUiURAzSGtrDvctm+EELVoKS
-         3EAwaYGdx2GHU5pJ2S599zyw4ig6GBVjqvY4/fDtVcD1N6vmgWt4WfEEdIrvsBiBvZo8
-         zJ5TP0g1hFN0f+pDbJKjSsUR1uiaymv975KQhbQzqLnOF4qHL53I6ROyhkmCixJYpU1+
-         2ccn4Kqg4POsxi5a6HdiYRh5HZSETXTJBbBt+8KNyL1IZ1qf1iDDkFJADok+teU3w1V0
-         vK5w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1796157520; x=1796762320; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=WbUX8/3ymy+wlIonT7WMHD2feMczOzS7IuhGzVq99qY=;
-        b=ZeOlfQHfVx/HleHrIow+t4CckQ9QgTgnv8MkMiiAyPSrf//tQjIfZIHqu/7Z5+Az0b
-         mEnPYiUl1pzcE2Ell8dmC7bIL3AOHtsMRkcDYS7qoJczsmxiAbuAlfAMaR+mqIRhAAgv
-         D33M2w0fPNUBSRrUbDALIQhjfBDCeidSoaqPY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796157520; x=1796762320;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WbUX8/3ymy+wlIonT7WMHD2feMczOzS7IuhGzVq99qY=;
-        b=tJ/dXM4trJzBp8dg+N05/Y3TpImMNBE1ibv2G2rLtPVtmivuRrkZFDT7t9dtQ3g7Jz
-         bEtYnLuYjN/GuT1RyK1BLa9HMoBdRx1pJHV29fYgVg87BfvSQoe7JFqxZNzAzoitn/CL
-         olMzrN7s5lt8yUcjOlfG7dwMyhk7DAWyAANGZV664mZ8xjcfrQTLjPyGLuaucfhPFF50
-         VFeP2LV2KVl6qFhUjltjepsA6p40j4sw4HyecrnSN9o8+QakGgTnHxtCN1RJiPSmpCJA
-         zkXb+0dzUzUm209VRf1vouCyjmuhUQlKxrQCNT2mA73MCEkpeE7xQkORYuwaUpIPKT/z
-         CA5g==
-X-Gm-Message-State: APuU4Z/b1rI9ITp+cmpLXjgLnjFGHg3IUOk0gfTqFXa2RhtvHd6f3a4e
-	/M+mRctNTgFQscGvtmgLCXPy5hk3sk5vNaZsKNwUApxYafdIVgtNn4L/1KG2YbuJq2SsLUHqngd
-	qcqgLMg8uZw3gC6Q4lx0LzCgrdbY6mPEj7BkvKa0LsA==
-X-Gm-Gg: AZFdTZcVX1ePL7x77X3AD01uq4meP210uxFWSaa2wQm+TCjSEuW8if3pAbAWg2Yls/C
-	a6NXYq80w4sLVYpoYct6m+fnpBhMSqLVIDbAvGEhk0Q0kpdxPMHwiMt98gHATHrTBhOF0q2FimW
-	5efndpqdlM8A1CaCXw67ELECBJfwu9f+FABQM9TnftpL53/JLvD5lihJMEmdy9YACu36Bl7lTqk
-	UnnqoD71ZSCxlw/tuf17HMDwKzxEfKKZWtq0+i9kYX1/Y1M3+IkBi4LkZsybFbiEb6xXPdafc7I
-	ac2/EnHXRd8Jt1xTwYoA2doE+OKIggWXPoF7RqCmlEFvKwl/g2YJ/2ZdZormwP0HRJyhavAwX3Q
-	JyI0GqUgqvotn1QjgGjDx15elEeUqiGOvbNYZH8TdJEMH8HAwNK9O7ItCCzQnU37o4E93f0bdZy
-	EgtArMid10o2OoP/v+FM3RV38KGflDhmIV4XAl7GrpbXbp2BTx4MaBmnQE6AfLcQBn9/GZaW7e6
-	t9ZNMKQCFwTjMLOdqQCavyT6sdlFBJjVmAoILw=
-X-Received: by 2002:a05:690e:4845:b0:67d:b8a9:2574 with SMTP id
- 956f58d0204a3-67df43f5f55mr12849557d50.20.1796157519819; Tue, 01 Dec 2026
- 12:38:39 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 20:38:39 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzzOt8hL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6B211F0089A;
+	Tue,  1 Dec 2026 20:45:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796157923;
+	bh=0AaJduEZ7wfJaY5Vq7wb6cI/XnyhI/Ovesz8EZooNYA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YzzOt8hLv5/7r+SIVL6HtgRe/x+Ofxh0P3RlxjrKIEDxxsm+PRJ1HLOJd6PuatEuj
+	 wM1ONXw2i7BSuGmavo9Ifwjknq31K8YX3VT4uTWcQzrN5Mr92uvYhXf54IaccZdezd
+	 EtU23R/CZ/deN7B+cYTkSIKUDEVkQLRcsIBeHllztpbTsMYVE6Jh6H93WFaZ2Jvl71
+	 FxDh+171rmOOmQejfKwvj1sCTSCGsK9zzCVYw0joMKLlhW86QPoHgm2snKH02BGcsy
+	 eizxpq2tS6GBDwIorrBo6NoGvY7Pz3XRNOcU4Ugi29FBA+ZvR+0bZrdtP4m4Ib/KL1
+	 2q6HhRgeko+pA==
+Subject: Re: [PATCH net v2] vrf: pull the full IPv4 header on xmit
+From: netdev-bot+sashiko@kernel.org
+To: xmei5@asu.edu
+Cc: dsahern@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ co+bfd69dd4e073f1e9@bugs.sh
+Date: Tue, 01 Dec 2026 20:45:22 +0000
+Message-ID: <179615792219.3146.18277936289940113941@kernel.org>
+In-Reply-To: <20261130204412.632027-1-xmei5@asu.edu>
+References: <20261130204412.632027-1-xmei5@asu.edu>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,88 +63,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <aw1icK1OSpeezog9@krikkit>
-References: <20261127-ktls-recwait-v1-1-81155599e61e@certik.com> <aw1icK1OSpeezog9@krikkit>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Tue, 1 Dec 2026 20:38:39 +0000
-X-Gm-Features: Aa3M54pTiDUOpaYh9pK5HChfyT3QpmQkrnnudlsiK7NJb-CuE3PU9jEKxTE8GLI
-Message-ID: <CAFaZ9eqqODf-9zyB7wkUGyp7_dhPUMX6G-Z7mR=oUOdcfWzD8g@mail.gmail.com>
-Subject: Re: [PATCH net] tls: avoid recursion in tls_rx_rec_wait()
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: netdev@vger.kernel.org, John Fastabend <john.fastabend@gmail.com>, 
-	Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 30 Nov 2026 11:48:00 +0000, Sabrina Dubroca wrote:
-> I don't think you need to bother security@kernel.org since you sent
-> this publicly. Dropped the cc.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Sorry, v2 still had security@kernel.org on Cc. My mistake, I'll leave
-it off from here on.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-v2 reorders the declarations and reworks the compiler explanation:
-https://lore.kernel.org/netdev/20261201-ktls-recwait-v2-1-12d374acc0ae@certik.com/
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks,
-Dickson
+- [High] The fix is incomplete because the new IHL length check assumes
+  the IPv4 header always starts ETH_HLEN bytes into the frame.
 
+--
 
-On Mon, 30 Nov 2026 12:48:00 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
-> I don't think you need to bother security@kernel.org since you sent
-> this publicly. Dropped the cc.
->
-> 2026-11-27, 14:01:16 +0000, Dickson Wu via B4 Relay wrote:
-> > From: Dickson Wu <dickson.wu@certik.com>
-> >
-> > When a ready record disappears from the TCP receive queue while the
-> > socket lock is released, tls_strp_msg_load() returns false and
-> > tls_rx_rec_wait() retries by calling itself.
-> >
-> > The self-call was expected to become a loop, but the wait entry is
-> > address-taken and live across the call, so the compiler keeps a real
->
-> I'm not clear on what "address-taken" means and why it makes a
-> difference to the compiler in deciding tail call vs real call.
-> (not sure yet if it's worth adding to the commit message)
->
-> > call. GCC 13.3 and Clang 18.1 both do this on x86_64 defconfig and on a
->
-> In https://lore.kernel.org/netdev/20250812062825.391c030c@kernel.org/
-> Jakub said "both clang and gcc get it right", I wonder what
-> changed. Or is it just old versions being a bit dumb?
->
-> > distro config, with and without KASAN, costing 128 to 288 bytes of
-> > stack per retry. A local user can keep draining the queue with
-> > TCP_ZEROCOPY_RECEIVE while a reader waits and overflow the kernel
->
-> Or we should disallow this for all ULPs? I think they're all going to
-> get confused by their data being stolen.
->
->
-> [...]
-> > diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-> > index 226e0f176fdc..363aae36ac69 100644
-> > --- a/net/tls/tls_sw.c
-> > +++ b/net/tls/tls_sw.c
-> > @@ -1104,9 +1104,11 @@ tls_rx_rec_wait(struct sock *sk, bool nonblock, bool released, bool has_copied)
-> >  	struct tls_context *tls_ctx = tls_get_ctx(sk);
-> >  	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);
-> >  	DEFINE_WAIT_FUNC(wait, woken_wake_function);
-> > -	int ret = 0;
-> > +	int ret;
-> >  	long timeo;
->
-> nit: reverse xmas tree
-> https://docs.kernel.org/process/maintainer-netdev.html
->
-> >
-> > +retry:
-> > +	ret = 0;
-> >  	/* a rekey is pending, let userspace deal with it */
-> >  	if (unlikely(ctx->key_update_pending))
-> >  		return -EKEYEXPIRED;
->
-> --
-> Sabrina
+vrf: pull the full IPv4 header on xmit
+
+This patch adds a check to vrf_process_v4_outbound(). The check drops IPv4
+frames sent on a VRF device if ihl < 5, or if fewer than ihl * 4 header
+bytes are present. The goal is to stop an skb->len underflow in
+xfrm4_transport_output() that makes ESP walk off the end of the
+scatterlist.
+
+> diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
+> index 79d433f49f803..d90b7e8fb158f 100644
+> --- a/drivers/net/vrf.c
+> +++ b/drivers/net/vrf.c
+> @@ -499,6 +499,10 @@ static netdev_tx_t vrf_process_v4_outbound(struct sk_buff *skb,
+>  	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)))
+>  		goto err;
+>  
+> +	if (ip_hdr(skb)->ihl < 5 ||
+> +	    !pskb_may_pull(skb, ETH_HLEN + ip_hdr(skb)->ihl * 4))
+> +		goto err;
+> +
+
+[Severity: High]
+
+Is ETH_HLEN the right starting point for this length? ip_hdr() is read at
+skb->network_header, but the pull length here is counted from skb->data
+with a fixed ETH_HLEN. Later in the same function, the actual network
+offset is stripped:
+
+	/* strip the ethernet header added for pass through VRF device */
+	__skb_pull(skb, skb_network_offset(skb));
+
+Can vrf_xmit() get frames where skb_network_offset() is larger than
+ETH_HLEN? This path looks like it can produce one:
+
+1. An NBMA ipgre device (no remote, so header_ops is &ipgre_header_ops)
+   has hard_header_len = tunnel->hlen + sizeof(*iph), which is at least
+   24 bytes.
+
+2. packet_snd() on a SOCK_RAW socket bound to that device sets
+   reserve = hard_header_len. The network header therefore starts 24 or
+   more bytes into the frame.
+
+3. A tc clsact egress "mirred egress redirect dev vrf0" on the GRE device
+   goes through tcf_mirred_to_dev(). The VRF device uses ether_setup(), so
+   expects_nh is false. at_nh is also false, so the skb is passed on
+   unchanged:
+
+	expects_nh = want_ingress || !m_mac_header_xmit;
+	at_nh = skb->data == skb_network_header(skb);
+	if (at_nh != expects_nh) {
+
+The GRE ingress side looks similar. __ipgre_rcv() calls
+skb_pop_mac_header(), and mirred then pushes the outer IP + GRE mac_len
+before the skb reaches the VRF device.
+
+Take a network offset of 24, ihl = 15 and a frame length of 74 to 83:
+
+  ETH_HLEN + ihl * 4 = 14 + 60 = 74, so the new check passes
+  __skb_pull(skb, 24) leaves skb->len at 50..59, which is less than 60
+
+If the route lookup returns a transport-mode ESP xfrm dst,
+xfrm4_transport_output() runs this without checking the length itself:
+
+	__skb_pull(skb, ihl);
+
+Wouldn't skb->len then wrap the same way as in the oops in the commit
+message?
+
+If the skb is non-linear, could that __skb_pull() hit the
+skb->len < skb->data_len BUG() instead?
+
+The existing 20-byte check just above makes the same ETH_HLEN assumption.
+Would checks relative to the network header be more robust, for example:
+
+	if (!pskb_network_may_pull(skb, sizeof(struct iphdr)))
+		goto err;
+
+	if (ip_hdr(skb)->ihl < 5 ||
+	    !pskb_network_may_pull(skb, ip_hdr(skb)->ihl * 4))
+		goto err;
+
+Every step above (GRE link, tc clsact/mirred, VRF, xfrm SA and policy,
+AF_PACKET) can be set up inside an unprivileged user + net namespace. That
+is the same privilege the reproducer in the commit message needs.
+
+>  	ip4h = ip_hdr(skb);
+>  
+>  	memset(&fl4, 0, sizeof(fl4));
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130204412.632027-1-xmei5%40asu.edu
