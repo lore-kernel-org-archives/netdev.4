@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146867;
-	b=wU+t99WefiNYUqgsbejZtKEXesIlm9zqo3aFsVt8RCkIyiEuBlxuArFOq6b4G/PZQM5f
-	 KYiSos9DGjF3HcMqOoDjgaPV6lvT4cUYkTP24L0e/jauTce9V7VRnlItXkCmnxMYD/ryj
-	 Bek8wsUvN8Q91muw4z/XDGST1gFd217gMjEjXmomRYpevdp1wjRzq7GO26PXCyZtzbICy
-	 xX7mAUQcVzC/YuUA5Kme2s5jzczDXpD60O+Ug3aBxwbLqXZ2IoH70zM4cI2WvjWwZJt7H
-	 61clBgy3uRXTfgxHyaMKRdgVI8yb+JjSef58g7wDMAWNokIW2SHCUl/gsQkB3JO9c5g==
+	t=1796146868;
+	b=E+jsYwZIdtHubmphU3M+Bmheo50Dx0sPD+z7SFzA8SPE0VlWbjDn0YB6ZR3lg3En6SK2
+	 6YVq2mK+weOIEIm0iRl3gDtD6i2nhK+HGbRZYX538JdxsgH8ntmGhVnatQSzu7r6x/Yvr
+	 Ctc+VEfMYZk8VPGaJ0kIN5ju/i0d39s3ntDvH8p0E2tXUw1An6/bX82+B6mFrZrItFMwi
+	 KUZHPt5/MGJID7aLyYXvHOnqAwzaYZeNfG6NcCMxWzbyHd5h0q2JPozGHNACWf7Tio8lI
+	 Pa1MOBGYJPjJJuR3ZXLsdBYZcpVrkTP3+Dm3jsVVverLXWGpXhqOv1hyqhnnFARQEgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146868;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VQYnJLnWH7S2BjMZDCUYIDIybgaJuYkxv1LZSLJO9LI=;
-	b=LfW/0YgvM5kDKRGP092jt/fhIutGas+c2ihj4rc+1Zse9kY5l8gi0YalcGYGUWH9elae
-	 Ec6OOpvwOp20ESpxB7/yp6TiatS3bleEZCEJrvNrLvA2o6WV8Ab0oWX/kCBz1N13jG+mg
-	 rtkMLzqnqmMz7C8bxJtXE5N7w/YJ1mGzYay6Wmm/VHXpJ6+ms08YQzqqXQWvQNGal43n8
-	 wX07TNryOPajZNea4T6oeQmQKmjIbGng22WFoR3U6ZFvG0I8lEiXUAiyn9/h5mZnL+LP4
-	 /3/g5JO/PiJyBk65gn7XuzGWsPQh8DOFc73fqS0DGb/4nCZo54UfZO8cOMPXhiCFstA==
+	bh=Ggltb7RoF9HsjuZzJaLHwGvo3eh4NABtovn8kGjeIQ8=;
+	b=IBMYyDIy+7y7BUnp6WF2O8ywCt2PxnxwhsixrciOwW83Q+oBEoXCsnW+MJoEUf/KcM3K
+	 o5RhCWGEbgnJ2m6bYLSJPcJYg+anUwGRPNZZuvSsWKAtNJ6e6cqQOnXy9bjBl39PCOt5o
+	 zIAZPf+ea5JbvecjbCPK8KUxSXdMf8wcgZp0uWuGoDsnSkglS/yhgM149YzV1GCDK0fsU
+	 24Qn7jzMc+JoNQlXB5r41BqzykqMwmH3QZ/SkD5nhnSILdmIrSGwe2VALy5WLcJfT28Lx
+	 laFolU66qjpl2GTOpjq4doj/+dP9qLekoO8V5jEs/07iipcOn2VhUqOljAIyrur2JKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8TYPsow;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmdGLM0k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BBF8606A6B9
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B15C9606A322
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:41:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8TYPsow
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B18F1F0089A;
-	Tue,  1 Dec 2026 17:41:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmdGLM0k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9D8D1F00939;
+	Tue,  1 Dec 2026 17:41:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796146866;
-	bh=VQYnJLnWH7S2BjMZDCUYIDIybgaJuYkxv1LZSLJO9LI=;
+	s=k20260515; t=1796146868;
+	bh=Ggltb7RoF9HsjuZzJaLHwGvo3eh4NABtovn8kGjeIQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z8TYPsowL3sKScc/I1RvnvgsNhnnYMNtsudIdgryX9yVyOrTD+Sakvl8c+Zke1uuy
-	 oRioG2Xv2KPFRpPYIQgNGdWRXytXnSBp589UtDtageokE/VDbaxHsrGZa7rNhTWUwX
-	 8AqBzPscoFst6YpfZ1arKa0KNWkqdBu42O2wnQWWmiLubaqNwalrU9ghMqustKaRdQ
-	 w8cOdjpN8kl2qY8w7/3lX/SeUqf6crGHeiJnUgMqATA7pWcYORfFP4eQdC7BIcAyHa
-	 xz1jhSZ2HhKiVVBorOA5RDVXTjysqlpebEa993RTUXAgsRMKFQ3dQUPw5ESV8KKfO+
-	 oVgZfYmPmhZZA==
+	b=UmdGLM0kOz5v2r+EXE4ndJEZBfQa0Lpwh7XRhTrdAaNMWkSWProoxSDXJHf3mdYv1
+	 dXyLfGiY/VuFtK666/CMenz9VKWkjn/k/4zE8oQ3z1d1pGd04Q4RJcZr00i6WTkdOE
+	 5Sehvm/b9soZzLdBrjQOLf1vTZwgPzfCy5uvo9ZGwqudZOJYIZikBdwmG9m7WTdFpC
+	 pgEWuOQ1SYx2M4Rg0pOOpodf5GqiDXPY1Xxj8OE4GJWhRnbtWjylE15lP5t6tFujaC
+	 Efxw4m2ZOCTDqhPTLcrpYKCHjdYtLkdoYMR7M3bSWHgI9iM7yfMkrSbBE/75Zu4sbk
+	 anFas1Bnho2Sw==
 From: David Ahern <dsahern@kernel.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
@@ -51,9 +51,9 @@ Cc: dsahern@kernel.org,
 	ralf@mandelbit.com,
 	ja@ssi.bg,
 	David Ahern <dahern@nvidia.com>
-Subject: [PATCH net-next v3 11/13] selftests: net: pmtu: check that a deleted cached exception stays deleted
-Date: Tue,  1 Dec 2026 10:40:12 -0700
-Message-ID: <20261201174021.7211-12-dsahern@kernel.org>
+Subject: [PATCH net-next v3 12/13] selftests: net: fib_tests: Add stale pcpu test
+Date: Tue,  1 Dec 2026 10:40:13 -0700
+Message-ID: <20261201174021.7211-13-dsahern@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261201174021.7211-1-dsahern@kernel.org>
 References: <20261201174021.7211-1-dsahern@kernel.org>
@@ -70,142 +70,93 @@ Content-Transfer-Encoding: 8bit
 
 From: David Ahern <dahern@nvidia.com>
 
-Add a test that learns a PMTU from a packet too big message, changes
-the FIB with a route that has nothing to do with the destination, and
-deletes the cached exception without looking the destination up in
-between. After a FIB change the exception's dst is stale, and a lookup
-that handed it out would replace it with a current copy: deleting it
-must work on a stale exception too, and nothing may then bring it back.
-
-Check that neither a route lookup nor a packet that fits, which looks
-the route up as well, creates the exception again, and that a packet
-that exceeds the PMTU does, through a new packet too big message. The
-cache is dumped to see the exception, as that does not look the
-destination up and so does not refresh it.
-
-The test is run again with nexthop objects like the other exception
-tests, which takes the deletion through the nexthop path.
+Avoid regression with stale pcpu route entries and add a selftest
+that covers the regression fixed by
+    8f34e53b60b3 ("ipv6: Use global sernum for dst validation with nexthop objects")
 
 Signed-off-by: David Ahern <dahern@nvidia.com>
 ---
- tools/testing/selftests/net/pmtu.sh | 90 +++++++++++++++++++++++++++++
- 1 file changed, 90 insertions(+)
+ tools/testing/selftests/net/fib_tests.sh | 53 +++++++++++++++++++++++-
+ 1 file changed, 52 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/net/pmtu.sh b/tools/testing/selftests/net/pmtu.sh
-index c7cd271714ef..5e44ff3a6515 100755
---- a/tools/testing/selftests/net/pmtu.sh
-+++ b/tools/testing/selftests/net/pmtu.sh
-@@ -198,6 +198,14 @@
- # - pmtu_ipv6_route_change
- #	Same as above but with IPv6
- #
-+# - pmtu_ipv6_cached_del
-+#	Use the same topology as in pmtu_ipv6. Learn a PMTU from a packet too big
-+#	message, change the FIB with an unrelated route add and, without looking
-+#	the destination up in between, delete the cached exception. Check that
-+#	neither a route lookup nor a packet that does not exceed the PMTU
-+#	brings the exception back, and that a packet that does exceed it
-+#	creates a new one
-+#
- # - pmtu_ipv4_mp_exceptions
- #	Use the same topology as in pmtu_ipv4, but add routeable addresses
- #	on host A and B on lo reachable via both routers. Host A and B
-@@ -272,6 +280,7 @@ tests="
- 	list_flush_ipv6_exception	ipv6: list and flush cached exceptions	1
- 	pmtu_ipv4_route_change		ipv4: PMTU exception w/route replace	1
- 	pmtu_ipv6_route_change		ipv6: PMTU exception w/route replace	1
-+	pmtu_ipv6_cached_del		ipv6: delete a cached PMTU exception after a FIB change	1
- 	pmtu_ipv4_mp_exceptions		ipv4: PMTU multipath nh exceptions	1"
+diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
+index d7ac3c727f70..dc2ac5d7f29b 100755
+--- a/tools/testing/selftests/net/fib_tests.sh
++++ b/tools/testing/selftests/net/fib_tests.sh
+@@ -14,7 +14,7 @@ TESTS="unregister down carrier nexthop suppress ipv6_notify ipv4_notify \
+        ipv4_mpath_list ipv6_mpath_list ipv4_mpath_balance ipv6_mpath_balance \
+        ipv4_mpath_balance_preferred ipv4_mpath_oif ipv4_mpath_oif_nh \
+        ipv4_mpath_oif_vrf ipv6_mpath_oif ipv6_mpath_oif_nh ipv6_mpath_oif_vrf \
+-       fib6_ra_to_static fib6_temp_addr_renewal"
++       fib6_ra_to_static fib6_temp_addr_renewal ipv6_nh_pcpu_stale"
  
- # Addressing and routing for tests with routers: four network segments, with
-@@ -2377,6 +2386,87 @@ test_pmtu_ipv6_route_change() {
- 	test_pmtu_ipvX_route_change 6
+ VERBOSE=0
+ PAUSE_ON_FAIL=no
+@@ -3228,6 +3228,56 @@ ipv6_mpath_oif_vrf_test()
+ 	cleanup
  }
  
-+# Is there a cached exception for ${2} in the namespace ${1}? Dumping the cache
-+# does not look the destination up, so it does not touch the exception
-+cached_exception_exists() {
-+	ns_cmd="${1}"
-+	dst="${2}"
++ipv6_nh_pcpu_stale_test()
++{
++	local cpu
 +
-+	${ns_cmd} ip -oneline -6 route list cache | grep -qw -- "${dst}"
++	echo
++	echo "IPv6 nexthop object stale pcpu dst test"
++
++	if [ ! -x "$(command -v taskset)" ]; then
++		echo "SKIP: taskset not installed"
++		return $ksft_skip
++	fi
++
++	if [ $(nproc) -lt 2 ]; then
++		echo "SKIP: pcpu test requires multiple cpus"
++		return $ksft_skip
++	fi
++
++	setup
++
++	set -e
++	setup_ns ns2
++	$IP link add veth1 type veth peer name veth2 netns $ns2
++	$IP link set veth1 up
++	$IP -6 address add 2001:db8:10::1/64 dev veth1 nodad
++	ip -netns $ns2 link set lo up
++	ip -netns $ns2 address add 2001:db8:11::1/128 dev lo
++	ip netns exec $ns2 sysctl -qw net.ipv6.conf.all.forwarding=1
++	ip -netns $ns2 link set veth2 up
++	ip -netns $ns2 -6 address add 2001:db8:10::2/64 dev veth2 nodad
++
++	$IP -6 nexthop add id 100 via 2001:db8:10::2 dev veth1
++	$IP -6 route add 2001:db8:11::1/128 nhid 100
++	set +e
++
++	# create a pcpu dst entry on cpu 0
++	taskset -a -c 0 $IP -6 route get 2001:db8:11::1 &> /dev/null
++
++	# re-add the route entry
++	$IP -6 route del 2001:db8:11::1
++	$IP -6 route add 2001:db8:11::1/128 nhid 100
++
++	# cached dst on cpu 0 must have been invalidated
++	for cpu in 0 1; do
++		taskset -a -c $cpu $IP -6 route get 2001:db8:11::1 &> /dev/null
++		log_test $? 0 "Route get on cpu $cpu after route re-add"
++	done
++
++	cleanup
 +}
 +
-+test_pmtu_ipv6_cached_del() {
-+	setup namespaces routing || return $ksft_skip
-+	trace "${ns_a}"  veth_A-R1    "${ns_r1}" veth_R1-A \
-+	      "${ns_r1}" veth_R1-B    "${ns_b}"  veth_B-R1 \
-+	      "${ns_a}"  veth_A-R2    "${ns_r2}" veth_R2-A \
-+	      "${ns_r2}" veth_R2-B    "${ns_b}"  veth_B-R2
-+
-+	dst="${prefix6}:${b_r1}::1"
-+
-+	# Set up initial MTU values
-+	mtu "${ns_a}"  veth_A-R1 2000
-+	mtu "${ns_r1}" veth_R1-A 2000
-+	mtu "${ns_r1}" veth_R1-B 1400
-+	mtu "${ns_b}"  veth_B-R1 1400
-+
-+	mtu "${ns_a}"  veth_A-R2 2000
-+	mtu "${ns_r2}" veth_R2-A 2000
-+	mtu "${ns_r2}" veth_R2-B 1500
-+	mtu "${ns_b}"  veth_B-R2 1500
-+
-+	# Learn a PMTU from a packet too big message
-+	run_cmd ${ns_a} ${ping6} -q -M want -i 0.1 -w 1 -s 1800 ${dst}
-+
-+	pmtu="$(route_get_dst_pmtu_from_exception "${ns_a}" ${dst})"
-+	check_pmtu_value "1400" "${pmtu}" "exceeding MTU" || return 1
-+
-+	# Change the FIB with a route that has nothing to do with ${dst}. Any
-+	# FIB change makes the cached dsts of the namespace stale. Do not look
-+	# ${dst} up from here to the deletion: that would refresh the
-+	# exception
-+	run_cmd ${ns_a} ip -6 route add unreachable "${prefix6}:ff::/64"
-+
-+	if ! cached_exception_exists "${ns_a}" ${dst}; then
-+		err "  PMTU exception disappeared after an unrelated route add"
-+		return 1
-+	fi
-+
-+	# Delete the cached exception
-+	run_cmd ${ns_a} ip -6 route flush cached ${dst}
-+
-+	if cached_exception_exists "${ns_a}" ${dst}; then
-+		err "  PMTU exception still there after deleting it"
-+		return 1
-+	fi
-+
-+	# A lookup must not bring it back
-+	run_cmd ${ns_a} ip -6 route get ${dst}
-+
-+	if cached_exception_exists "${ns_a}" ${dst}; then
-+		err "  PMTU exception came back after a route lookup"
-+		return 1
-+	fi
-+
-+	# Neither must a packet that fits, which looks the route up as well
-+	run_cmd ${ns_a} ${ping6} -q -c 1 -w 1 -s 1000 ${dst}
-+
-+	pmtu="$(route_get_dst_pmtu_from_exception "${ns_a}" ${dst})"
-+	check_pmtu_value "" "${pmtu}" "deleting the exception and a lookup" || return 1
-+
-+	if cached_exception_exists "${ns_a}" ${dst}; then
-+		err "  PMTU exception came back after a packet that fits"
-+		return 1
-+	fi
-+
-+	# A packet that exceeds the PMTU does, through a new packet too big
-+	# message. This is what learning it again looks like
-+	run_cmd ${ns_a} ${ping6} -q -M want -i 0.1 -w 1 -s 1800 ${dst}
-+
-+	pmtu="$(route_get_dst_pmtu_from_exception "${ns_a}" ${dst})"
-+	check_pmtu_value "1400" "${pmtu}" "exceeding MTU after the deletion" || return 1
-+}
-+
- test_pmtu_ipv4_mp_exceptions() {
- 	setup namespaces routing multipath || return $ksft_skip
+ ################################################################################
+ # usage
  
+@@ -3322,6 +3372,7 @@ do
+ 	ipv6_mpath_oif_vrf)		ipv6_mpath_oif_vrf_test;;
+ 	fib6_ra_to_static)		fib6_ra_to_static;;
+ 	fib6_temp_addr_renewal)		fib6_temp_addr_renewal;;
++	ipv6_nh_pcpu_stale)		ipv6_nh_pcpu_stale_test;;
+ 
+ 	help) echo "Test names: $TESTS"; exit 0;;
+ 	esac
 -- 
 2.54.0 (Apple Git-157)
 
