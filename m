@@ -1,110 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149379;
-	b=flTOPhVT6PtZcwG63G0CfKvrGu37HpwAXLF4cKV02HXlPovyprIJ6ETpm5KZoEzGaw1X
-	 pKBHmOXfii3iPD5iFjO9Z7/eEJB7x//WQf6FTv3gnVrTXJQTC39QxwtKiz1SVQmPLmvth
-	 Jwb+er7V2o9JoZ+hBoHXxQaz6emYjt7KP4QXp5b060DbpmYgjCLm/pXUTflEWSwSxocd1
-	 g+aV+oi0BuxIqnr/x8G6ZGBiT/9qfiuRC19NTX9QGubKG6M1M9GDFPTIHbVV0QcQWJjlc
-	 BmfHiOm8DMkT9CSdbOL2C+2DQWpwzREfZtm4m2x4prxfclxZMvc/TzO/a6EVufntFUg==
+	t=1796149380;
+	b=hscafd6oOwXvcoIjI9aZISungCH6fUgvIYxMIQ3iZ5wVP39YrjdbP6fQW7vBDc3eOYee
+	 aStyAxBUBCZRWE7TFJridgZcD8MeeI76BtER3iPJhqJUmIu5q/lEVDabzCGsbDcMjNbis
+	 GoQtE1BMwU46dOZQj7UI64ETYoImrZJb0N+Nx0bWOiV0ldVtu8dz7o2QBQ8V2MVUvV+mO
+	 da9+HDnfFxouCPqNIBfQ06/1BCKHaxn7tQXED9e62dZeZ9/eF4aiR9bkbxeJO/ltGFGbk
+	 nYkjctSH5+URhcphg4TiLDa59vIR/MrmcYIkgTJjm57m41+DwXdzjORHj5B3HE7KFJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149380;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=DYk9LMsqRDhuMg6w6GyaZnX2ESHMwR9tQ8a7yHA4ghI=;
-	b=WtoRE66s9U6TmOoCybCberJbY4xowCp8eqAha1xrHeLUr4z++8MInJc4bS70cUCOYq1k
-	 vHeu8C8V2DIlE76eP1xl7MvIFxf5eseKkM29n+TBIZmvtNwTUZjnC9vgoa1zOgt2L0iu1
-	 oq2JJPI4UA7u4oKQvAMdD9ahsQiHF8eXoVbljrAcDK3L+XYKm8dD81yW8v2jiI9urYgwV
-	 /pwFQ+XncYAc1rAH9Ymme5xoVpWa2lhxT1wGZXXLb3k8afSDgEa4hHC70fnEFYq04kSbC
-	 8qgCZVOXZ5F+qZs124zDpOJ1MvWa/EqTCChreUqgP2aZ27L+WuCcSHRLtXcYY53aeDg==
+	bh=uwTXfxY7dGX2+uwzqcZ9UcoCso7TsjxM2l19bs7jhdc=;
+	b=tH8bFUbLDEQnv85GaNmdlRHQnHFBN8lFOWUkKL1GfPP5drShKt5KUKb0vqkhMH0r/ALk
+	 Mt3V4uoRohdV4qKS8+Gd6ro4nNTEhn4vJoRxkZdWqAGNO1tMqId5ZA8glC0Ki0cPN0zQb
+	 i20BrEusncF/4EcAMPgjdOOCEdDhbXpslLsIwWzn9jWLktkE6p7CQQX2HVVfpMo6Rad7w
+	 XdJFnvRv5eTG/SjFplCFrKAR7GTSZm0ZcVzOtWOO9R+VKPL/czsq09rdKmQePoqE5tVTg
+	 ragmtrwA5PZiM6punlAcC9jgL8GMLHhXBbOhMFc3vUfn6+T9tKqtDSmbQTnPmwA1nuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=S2NFGzRX;
-	arc=none smtp.remote-ip=209.85.160.225
-Received: from mail-qt1-f225.google.com (mail-qt1-f225.google.com [209.85.160.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dWGsyu84;
+	arc=none smtp.remote-ip=74.125.82.228
+Received: from mail-dy1-f228.google.com (mail-dy1-f228.google.com [74.125.82.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1D4606A32D
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 18:22:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E1D4606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AECE606A322
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 18:22:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AECE606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=S2NFGzRX
-Received: by mail-qt1-f225.google.com with SMTP id d75a77b69052e-53664b4860bso130405491cf.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 10:22:58 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=dWGsyu84
+Received: by mail-dy1-f228.google.com with SMTP id 5a478bee46e88-38190551625so22674545eec.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 10:22:59 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796149377; x=1796754177;
+        d=1e100.net; s=20260707; t=1796149379; x=1796754179;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DYk9LMsqRDhuMg6w6GyaZnX2ESHMwR9tQ8a7yHA4ghI=;
-        b=CTWI+hGmAJmYyvMrgfVSHN0QOMq9VO8XdxWvjB9jdp8qmYA+u+uUdoJvwCG6wNjLFm
-         BMI9+GZL8EGNU1DeWn6+tF80OXoV5Wpnkvne323GUv6RH99J8m9eLR9/4hIs6MG5KkDl
-         xJoyNKPzJXr5qtP8X12nLeu2GcEdGkobRkBaP8Hc6gxZaf+w28IcdeAreGUkZwVxOs54
-         qRHdtwI/ZEanv0fvjKsyDYpZs4Uyq09OORGFdRTUZbyr1IaGbX5jl0y/T58m3hJDn+Ys
-         CyaWblnoJ4dLV3qNuBtMJr/sgoasbHqA9hF7jKU6FzI6F8uCOnSYQOZIYgWiNE3cfujI
-         vUpw==
-X-Gm-Message-State: APuU4Z95TJArzZxAbwQXQPsWZJQHkPb6x76JAMHW04mJi+JB/XSwxGBp
-	ErEjn1FaBEVYaPha+g08ecOPCHljgK0sSwAfvPBu5dYF5S+V3tVKBkVwZREbz78J4W33LBEWd7o
-	JvLj9JZ6l+gpdtOmBp2I7dfrDRMEGUBBQ8pLXxmfXuueGZ/x21gN2Aw4nltMOZW8RSBUWwKmcWL
-	RBWekabO32wQDi1J0O2sqMoFTyGRtOtv688MpATkRRpexM7G3Fwxl2S15CPZtZGhDY0evokvNZY
-	QOhQJck7nwtTePK
-X-Gm-Gg: AZFdTZd5XXmVqzldUWzAXBmbwPOogHo1Kg6dDYS2z5o0M4Uc15i58nQ4fITORStuDhd
-	YJZZ31gEpeshuUbZBP4UBPUs0PWkiePA0W870TgWqzx/pVFaIQLDRHHxexcaGBkj5MxjBEC6+F1
-	Jb1LMixzdP09mlUXZfeq3rZ85K5iMeZtKr5d/j886VzE6OAqUkr0h9qq/y9uyhdV02Re0vOG9n3
-	aTCfEcILfA1l0PcM1GAgOVhPozj40JR2YLRoG774K+4ssk7u6ke391yx6V30EeuLk9deQKm+KhY
-	zJa3u+fnLJXEHRaeccp0E2OIxSs3eKxH9KhfylJg6cKDXnCJTxk9mylIlH2Eb6a0/vTIVE/U2Sc
-	+R2BJ0DUBD7CFiUNFDg8KR/oY7dXrYyjKM2NLPu2xBxsfkt6rndWkp0qvxOkarAjZI0yJJiWr9A
-	DX8J8GIwvmTN2uqp29Wr2I4S+UTYYRhpRBlAFPu821/dg=
-X-Received: by 2002:a05:622a:98d:b0:55b:ba5b:c60f with SMTP id d75a77b69052e-55d76ac73e9mr653261881cf.64.1796149377202;
-        Tue, 01 Dec 2026 10:22:57 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-94a50937efcsm51799685a.3.2026.12.01.10.22.56
+        bh=uwTXfxY7dGX2+uwzqcZ9UcoCso7TsjxM2l19bs7jhdc=;
+        b=dNhCjj3cjS3jy/oEhbEcD3ErOsFaNqutNHlr9EzDpD3DDIyqMQtPTqGE9GD9Q+mUGt
+         bWOVShbNaqrVxzVvuBGHOiBUA1JuIkffzw5GaLOil66w5Xya2npOrsQUkda6ybUuCa6D
+         HqgfIv0Sc4h2Y8CLOnOFYAyRnuGtG1FqLyIx2p5n+2z7q75grrdr0+bfh5+fSeoG1jbO
+         QTWlkNQtNVmvih0G3QvKmme4H6eTGkZGl0OwIeZC6CNxdVwwmmT0yUrlRscCvJNTWro1
+         xWEjNibVLkISP5dns3uPR5OcHbuNE+45Fy34XtPNLkPiTO/1EzhrO4ybIaTPmEmm4itu
+         hEDA==
+X-Gm-Message-State: APuU4Z8eXumfi8mREMavyoXTQ7URjjHbQVBhUlY7MJ86o3EHNJntAzdp
+	enCgz1QBLg/57h2TYD5JWteeNgX4lJchTkqK74v9ewckOmygvbAZ7p5+dre7+SSfOfdfZxq2GM9
+	JydIFJM8LRrsJqRWIEdYOu1lTP3/IupBgc4pKtofRmzwMcq+v080LukgUjSDWqg9I8emoiHkaZ7
+	YdqOm3br4WXaHlAU/zyRgd7VIURbuTqmHVgwQQu3isZRIdmjfLX0PSkIHLl6AiQ2LvrhBze7U4J
+	TcrpRkhzBiEIqUB
+X-Gm-Gg: AZFdTZcWsk88nRwwFwaF+beP+V6oNM9eXlClaqx4Igq/36Xd6IIdohI7os/QkVl284b
+	PMRcycRRlkxR76+JAireZJ8YfG6qI8WunImYvJVqT9pqH45IIk82L4yGB89Rav0CilsLu55ZilJ
+	FEunrY1X3SWPp08MpUtPsnFcD64MIH2qsDOFOw/QAM5coen5kk5c58jrxErKX6Dr7iKriDSDV46
+	ul86VzcvDCmtip0W1vYyvUfy+GZ0cz7ppt4CuAEuzA44+Aes7bqUCwYj0laaKWxt73hVVzBHhxm
+	adQlaxXIxHsQ6YRJuXkSg1rQlHxFgDeuTlO8HfL9XVTVfVOi8aRlBEvKnyy4J2Tb3EsqHyuZPu3
+	XM6s+Md2l7ihMoWDSRIks4NdT9iBrhZ3WRBOHqbzVKbsZGeeGIXrL9W1p/mO80k2ACulTVK39C3
+	Hjli/ZdXQL5ZTLXGeKS9kDcWudDCxpwD+5OsCzhiVi
+X-Received: by 2002:a05:7301:6188:10b0:386:9ba8:2864 with SMTP id 5a478bee46e88-3869ba82acfmr30339347eec.0.1796149378217;
+        Tue, 01 Dec 2026 10:22:58 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-385667decddsm6373345eec.9.2026.12.01.10.22.57
         for <netdev@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 10:22:57 -0800 (PST)
+        Tue, 01 Dec 2026 10:22:58 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8b7cc3f8a4aso8618831b3a.3
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 10:22:55 -0800 (PST)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b691cf0eeaso14151791b3a.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 10:22:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796149375; x=1796754175; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796149376; x=1796754176; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DYk9LMsqRDhuMg6w6GyaZnX2ESHMwR9tQ8a7yHA4ghI=;
-        b=S2NFGzRX62eafnjohUqDGlAMR5V0XJxRAACGeKk7TTN+DEmJxHxY6nEzLeCYtFkOb8
-         X0cyVb8CDtigjGS1oQzXpJCxN0gjnxDSyZy7pmW1ysg00WoDIWJn1f4YywyCJnO9QDaH
-         drrEHNvUThPPo44J9wFsJEKkFf5HZnoGdD0BY=
-X-Received: by 2002:a05:6a00:4405:b0:880:e4a7:b1aa with SMTP id d2e1a72fcca58-8c87daf2130mr37685002b3a.55.1796149374385;
-        Tue, 01 Dec 2026 10:22:54 -0800 (PST)
-X-Received: by 2002:a05:6a00:4405:b0:880:e4a7:b1aa with SMTP id d2e1a72fcca58-8c87daf2130mr37684955b3a.55.1796149373266;
-        Tue, 01 Dec 2026 10:22:53 -0800 (PST)
+        bh=uwTXfxY7dGX2+uwzqcZ9UcoCso7TsjxM2l19bs7jhdc=;
+        b=dWGsyu84jd+IdXcWNVEMfhSoB10yjCiAOnPEvrzv/fMLvOihAslP02PAI5obY9Strw
+         OUZxVYTIxWmE0zS4+AoW85tfTYo6XW9u83THrRotHg/pAe8Vk5ZVddbONN7BnHdu64zs
+         cjt4ezkYpAW+9Br1wjWSD7TyHONe+thhhi14A=
+X-Received: by 2002:a05:6a00:3d10:b0:880:78ca:8400 with SMTP id d2e1a72fcca58-8c87bdb46c0mr39524033b3a.12.1796149376083;
+        Tue, 01 Dec 2026 10:22:56 -0800 (PST)
+X-Received: by 2002:a05:6a00:3d10:b0:880:78ca:8400 with SMTP id d2e1a72fcca58-8c87bdb46c0mr39523985b3a.12.1796149375299;
+        Tue, 01 Dec 2026 10:22:55 -0800 (PST)
 Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87392d408sm20225242b3a.44.2026.12.01.10.22.51
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87392d408sm20225242b3a.44.2026.12.01.10.22.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 10:22:51 -0800 (PST)
+        Tue, 01 Dec 2026 10:22:54 -0800 (PST)
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	andrew@lunn.ch,
+	bridge@lists.linux.dev,
+	coreteam@netfilter.org,
 	davem@davemloft.net,
 	edumazet@kernel.org,
+	fw@strlen.de,
 	horms@kernel.org,
-	jonas.gorski@gmail.com,
+	idosch@nvidia.com,
 	kuba@kernel.org,
-	olteanv@gmail.com,
+	netfilter-devel@vger.kernel.org,
 	pabeni@redhat.com,
+	pablo@netfilter.org,
+	phil@nwl.cc,
+	razor@blackwall.org,
 	willemb@google.com
-Subject: [PATCH net-next v2 2/6] net: dsa: add Broadcom FA metadata and IPv4 exception paths
-Date: Tue,  1 Dec 2026 10:22:23 -0800
-Message-ID: <20261201182227.3990791-3-florian.fainelli@broadcom.com>
+Subject: [PATCH net-next v2 3/6] net: flow_offload: allow drivers to validate and invalidate cached paths
+Date: Tue,  1 Dec 2026 10:22:24 -0800
+Message-ID: <20261201182227.3990791-4-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201182227.3990791-1-florian.fainelli@broadcom.com>
 References: <20261201182227.3990791-1-florian.fainelli@broadcom.com>
@@ -120,1144 +125,689 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-The original Northstar FA prepends miss metadata which is incompatible
-with the ordinary Broadcom switch tag. Add a distinct tag protocol and
-receive callback registry for hash learning and exception handling.
+A classifier can lack the mark, DSCP and output-interface context used
+to select its forwarding path. Provide optional owner validation and
+invalidation callbacks so an accelerator can validate the actual cached
+routes and Ethernet peers instead of treating a partial FIB lookup as
+proof that a software path is stale.
 
-Use B53 CFP to redirect TCP control, low-TTL, oversized and wrong-
-router- MAC traffic through the auxiliary GMAC0 connection, outside
-inline FA. Require complete guards on all user ports and mirror data-CPU
-VLAN membership to the auxiliary CPU port. Preserve its flooding policy.
+Retain direct-path dst references for validating hardware consumers.
+Mark references held only for that purpose so packet lookup and GC keep
+their existing route-validation policy. Validate without creating a
+neighbour, and report missing or unsupported context as unavailable. For
+untagged bridge paths, resolve the bridge neighbour through the FDB and
+compare the physical transmit port. Return the reverse cached peer MAC
+when requested, so ingress guards use the owner's authoritative peer.
+Allow the bridge STP accessor under either RTNL or RCU for flow workers.
 
-Support a LAN bridge with shared router-MAC and refcounted source-MAC
-guards. Trap a continued tuple arriving on another port before FA can
-forward it, while preserving ordinary LAN switching. Clear the forwarded
-mark on auxiliary redirects so Linux can bridge packets back to wired
-members. Publish client guards before NAT entries and release them only
-after the last owner has retired; reject uncertain classifier state.
+Notify forwarding caches before FDB movement or deletion and after
+publication, including administrative dynamic entries hidden from
+switchdev. Track a generation per network namespace for flows traversing
+a bridge, sampled before path construction. Reject stale construction,
+packet lookup, GC and hardware admission. This also retires software-
+only and hardware-capacity fallback owners after a client moves, without
+walking flowtables while bridge learning holds its locks. Non-bridge
+flows keep their existing semantics.
 
-Resynchronize guards after successful and vetoed MAC changes, retire
-entries before changing guards, and stop notifiers and deferred work
-before switch teardown. Other Broadcom tag protocols retain their opcode
-validation and forwarding semantics.
+Invalidation marks the owning connection for teardown. Owners retain the
+cookie through an RCU grace period after DESTROY; drivers stop calling
+back when their rules are destroyed. Conntrack ownership remains held
+until asynchronous deletion has completed.
 
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
 Changes in v2:
-  - Support an untagged LAN bridge with software members opposite a
-    standalone WAN. Use router-domain guards on all user ports and shared
-    source-MAC guards for wired clients, preserving ordinary LAN switching
-    and trapping continued tuples after client movement.
-  - Clear the forwarded mark on auxiliary classifier redirects. Mirror CPU
-    VLAN membership, retain the auxiliary flooding policy, and handle MAC-
-    change failure and notifier teardown.
-  - Keep the prepended-tag link-local correction in the independent
-    prerequisites.
+  - Validate the owner's cached route and neighbour without allocating
+    entries; missing context is unavailable validation rather than proof of
+    a stale software path.
+  - Resolve untagged bridge neighbours through the FDB and return the
+    authoritative reverse peer MAC for ingress guards. Permit the bridge
+    STP accessor under RCU as well as RTNL.
+  - Notify forwarding caches around FDB mutation and publication. Track a
+    per-network-namespace generation for bridge paths so software-only and
+    capacity-fallback owners also retire on moves, deletion and aging.
+    Preserve non-bridge cache semantics.
 
- drivers/net/dsa/b53/Kconfig      |   1 +
- drivers/net/dsa/b53/b53_common.c | 516 ++++++++++++++++++++++++++++++-
- drivers/net/dsa/b53/b53_priv.h   |  16 +
- drivers/net/dsa/b53/b53_regs.h   |  39 +++
- include/linux/dsa/brcm.h         |  34 ++
- include/net/dsa.h                |   2 +
- net/dsa/Kconfig                  |  12 +
- net/dsa/tag_brcm.c               | 162 +++++++++-
- 8 files changed, 769 insertions(+), 13 deletions(-)
+ include/net/flow_offload.h            |  14 +++
+ include/net/netevent.h                |   1 +
+ include/net/netfilter/nf_flow_table.h |  13 ++-
+ include/net/netns/flow_table.h        |   3 +
+ net/bridge/br_fdb.c                   |  26 ++++-
+ net/bridge/br_stp.c                   |   7 +-
+ net/netfilter/nf_flow_table_core.c    |  57 ++++++++++-
+ net/netfilter/nf_flow_table_offload.c | 139 ++++++++++++++++++++++++++
+ net/netfilter/nf_flow_table_path.c    |   8 ++
+ net/netfilter/nft_flow_offload.c      |   6 +-
+ 10 files changed, 257 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/net/dsa/b53/Kconfig b/drivers/net/dsa/b53/Kconfig
-index 915008e8eff53..8e2a8c20bc4ac 100644
---- a/drivers/net/dsa/b53/Kconfig
-+++ b/drivers/net/dsa/b53/Kconfig
-@@ -7,6 +7,7 @@ menuconfig B53
- 	select NET_DSA_TAG_BRCM_LEGACY
- 	select NET_DSA_TAG_BRCM_LEGACY_FCS
- 	select NET_DSA_TAG_BRCM_PREPEND
-+	select NET_DSA_TAG_BRCM_FA
- 	help
- 	  This driver adds support for Broadcom managed switch chips. It supports
- 	  BCM5325E, BCM5365, BCM539x, BCM53115 and BCM53125 as well as BCM63XX
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index b7aff5e238e85..234c6a2905e26 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -17,19 +17,25 @@
-  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-  */
+diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
+index 70a02ee143080..ab5c0677debb4 100644
+--- a/include/net/flow_offload.h
++++ b/include/net/flow_offload.h
+@@ -697,6 +697,20 @@ struct flow_cls_offload {
+ 	bool use_act_stats;
+ 	unsigned long cookie;
+ 	struct flow_rule *rule;
++	/* Optional owner notification when a rule no longer represents the path.
++	 * Call under RCU; the owner retains the cookie and callback until a
++	 * grace period after DESTROY. Drivers must stop new calls at DESTROY.
++	 * The callback must not sleep or call back into the offload driver.
++	 */
++	void (*invalidate)(unsigned long cookie);
++	/* Optional cached-path validation, called under RCU during REPLACE.
++	 * Return 0 for a valid path, -ESTALE for a demonstrably stale path,
++	 * or -EOPNOTSUPP when validation is unavailable. Do not sleep or
++	 * call back into the driver. The callback does not invalidate its owner.
++	 * If ingress_mac is non-NULL, also return the peer MAC from the cached
++	 * reverse Ethernet path, or -EOPNOTSUPP if it is unavailable.
++	 */
++	int (*validate)(unsigned long cookie, u8 *ingress_mac);
+ 	struct flow_stats stats;
+ 	u32 classid;
+ };
+diff --git a/include/net/netevent.h b/include/net/netevent.h
+index 1be3757a8b7f0..68258accc9eab 100644
+--- a/include/net/netevent.h
++++ b/include/net/netevent.h
+@@ -30,6 +30,7 @@ enum netevent_notif_type {
+ 	NETEVENT_IPV4_MPATH_HASH_UPDATE, /* arg is struct net ptr */
+ 	NETEVENT_IPV6_MPATH_HASH_UPDATE, /* arg is struct net ptr */
+ 	NETEVENT_IPV4_FWD_UPDATE_PRIORITY_UPDATE, /* arg is struct net ptr */
++	NETEVENT_BRIDGE_FDB_UPDATE, /* arg is the bridge net_device ptr */
+ };
  
-+#include <linux/bitfield.h>
- #include <linux/delay.h>
-+#include <linux/dsa/brcm.h>
- #include <linux/export.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/in.h>
-+#include <linux/iopoll.h>
- #include <linux/kernel.h>
- #include <linux/math.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
-+#include <linux/of.h>
- #include <linux/platform_data/b53.h>
- #include <linux/phy.h>
- #include <linux/phylink.h>
- #include <linux/etherdevice.h>
- #include <linux/if_bridge.h>
- #include <linux/if_vlan.h>
-+#include <linux/unaligned.h>
- #include <net/dsa.h>
+ int register_netevent_notifier(struct notifier_block *nb);
+diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
+index 5b22d31cb1407..c9dcd9bc8d3d3 100644
+--- a/include/net/netfilter/nf_flow_table.h
++++ b/include/net/netfilter/nf_flow_table.h
+@@ -154,7 +154,8 @@ struct flow_offload_tuple {
+ 					encap_num:2,
+ 					needs_gso_segment:1,
+ 					tun_num:2,
+-					in_vlan_ingress:2;
++					in_vlan_ingress:2,
++					dst_validation_only:1;
+ 	u16				mtu;
+ 	u32				dst_cookie;
+ 	struct dst_entry		*dst_cache;
+@@ -190,6 +191,7 @@ enum nf_flow_flags {
+ 	NF_FLOW_HW_DEAD,
+ 	NF_FLOW_HW_BIDIRECTIONAL,
+ 	NF_FLOW_HW_ESTABLISHED,
++	NF_FLOW_BRIDGE,
+ };
  
- #include "b53_regs.h"
-@@ -667,9 +673,10 @@ static void b53_eee_enable_set(struct dsa_switch *ds, int port, bool enable)
- int b53_setup_port(struct dsa_switch *ds, int port)
+ enum flow_offload_type {
+@@ -203,6 +205,7 @@ struct flow_offload {
+ 	unsigned long				flags;
+ 	u16					type;
+ 	u32					timeout;
++	u32					bridge_genid;
+ 	struct rcu_head				rcu_head;
+ };
+ 
+@@ -210,6 +213,7 @@ struct flow_offload {
+ #define nf_flowtable_time_stamp	(u32)jiffies
+ 
+ unsigned long flow_offload_get_timeout(struct flow_offload *flow);
++bool nf_flow_bridge_stale(const struct flow_offload *flow);
+ 
+ static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
  {
- 	struct b53_device *dev = ds->priv;
-+	bool auxiliary = dev->fa_cfp_enabled && port == 5;
- 
--	b53_port_set_ucast_flood(dev, port, true);
--	b53_port_set_mcast_flood(dev, port, true);
-+	b53_port_set_ucast_flood(dev, port, !auxiliary);
-+	b53_port_set_mcast_flood(dev, port, !auxiliary);
- 	b53_port_set_learning(dev, port, false);
- 	b53_port_set_isolated(dev, port, false);
- 
-@@ -678,7 +685,8 @@ int b53_setup_port(struct dsa_switch *ds, int port)
- 	 * dropping frames because it isn't allowed to forward there.
- 	 */
- 	if (dsa_is_user_port(ds, port))
--		b53_set_eap_mode(dev, port, EAP_MODE_SIMPLIFIED);
-+		b53_set_eap_mode(dev, port, dev->fa_cfp_enabled ? EAP_MODE_BASIC :
-+			 EAP_MODE_SIMPLIFIED);
- 
- 	if (is5325(dev) &&
- 	    in_range(port, 1, 4)) {
-@@ -728,6 +736,8 @@ int b53_enable_port(struct dsa_switch *ds, int port, struct phy_device *phy)
- 	pvlan &= ~0x1ff;
- 	pvlan |= BIT(port);
- 	pvlan |= dev->ports[port].vlan_ctl_mask;
-+	if (dev->fa_cfp_enabled && (dev->fa_cfp_ports & BIT(port)))
-+		pvlan |= BIT(5);
- 	b53_write16(dev, B53_PVLAN_PAGE, B53_PVLAN_PORT_MASK(port), pvlan);
- 
- 	b53_imp_vlan_setup(ds, cpu_port);
-@@ -1326,6 +1336,391 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
+@@ -217,6 +221,8 @@ static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
  }
- EXPORT_SYMBOL(b53_setup_devlink_resources);
  
-+static int b53_fa_cfp_wait(struct b53_device *dev, u32 mask)
-+{
-+	u32 val;
-+	int ret, err;
+ struct nf_flow_route {
++	u32 bridge_genid;
++	bool uses_bridge;
+ 	struct {
+ 		struct dst_entry		*dst;
+ 		struct {
+@@ -305,7 +311,7 @@ nf_flow_table_offload_del_cb(struct nf_flowtable *flow_table,
+ }
+ 
+ void flow_offload_route_init(struct flow_offload *flow,
+-			     struct nf_flow_route *route);
++			     struct nf_flow_route *route, bool keep_dst);
+ 
+ int flow_offload_add(struct nf_flowtable *flow_table, struct flow_offload *flow);
+ void flow_offload_refresh(struct nf_flowtable *flow_table,
+@@ -313,7 +319,8 @@ void flow_offload_refresh(struct nf_flowtable *flow_table,
+ 
+ static inline bool nf_flow_dst_check(struct flow_offload_tuple *tuple)
+ {
+-	if (!tuple->dst_cache)
++	/* A driver-only reference must not change direct-path/GC semantics. */
++	if (!tuple->dst_cache || tuple->dst_validation_only)
+ 		return true;
+ 
+ 	return dst_check(tuple->dst_cache, tuple->dst_cookie);
+diff --git a/include/net/netns/flow_table.h b/include/net/netns/flow_table.h
+index 1c5fc657e2675..b286b23116ac1 100644
+--- a/include/net/netns/flow_table.h
++++ b/include/net/netns/flow_table.h
+@@ -2,6 +2,8 @@
+ #ifndef __NETNS_FLOW_TABLE_H
+ #define __NETNS_FLOW_TABLE_H
+ 
++#include <linux/atomic.h>
 +
-+	ret = read_poll_timeout(b53_read32, err, err || !(val & mask),
-+				10, 10000, false, dev, B53_CFP_TCAM_PAGE,
-+				B53_CFP_ACC, &val);
-+	return ret ?: err;
-+}
-+
-+static int b53_fa_cfp_write(struct b53_device *dev, unsigned int index, u32 ram)
-+{
-+	int err;
-+
-+	err = b53_write32(dev, B53_CFP_TCAM_PAGE, B53_CFP_ACC,
-+			  CFP_ACC_INDEX(index) | ram | CFP_ACC_WRITE | CFP_ACC_START);
-+	return err ?: b53_fa_cfp_wait(dev, CFP_ACC_START);
-+}
-+
-+#define B53_FA_GUARD_BASE 16
-+#define B53_FA_CLIENT_BASE 64
-+
-+static void b53_fa_udf(u32 data[8], u32 mask[8], unsigned int udf,
-+		       u16 value, u16 bits)
-+{
-+	unsigned int bit = CFP_TCAM_UDF_OFFSET + 16 * udf;
-+	unsigned int word = bit / 32;
-+	unsigned int shift = bit % 32;
-+
-+	data[word] |= (u32)value << shift;
-+	mask[word] |= (u32)bits << shift;
-+	if (shift > 16) {
-+		data[word + 1] |= value >> (32 - shift);
-+		mask[word + 1] |= bits >> (32 - shift);
-+	}
-+	bit = 5 * 32 + 24 + udf;
-+	data[bit / 32] |= BIT(bit % 32);
-+	mask[bit / 32] |= BIT(bit % 32);
-+}
-+
-+static int b53_fa_rule(struct b53_device *dev, unsigned int index,
-+		       const u32 data[8], const u32 mask[8], bool trap)
-+{
-+	unsigned int i;
-+	int err;
-+
-+	for (i = 0; i < 8; i++) {
-+		err = b53_write32(dev, B53_CFP_TCAM_PAGE, B53_CFP_DATA(i), data[i]);
-+		if (!err)
-+			err = b53_write32(dev, B53_CFP_TCAM_PAGE, B53_CFP_MASK(i), mask[i]);
-+		if (err)
-+			return err;
-+	}
-+	err = b53_write32(dev, B53_CFP_TCAM_PAGE, B53_CFP_ACTION(0),
-+			  trap ? CFP_ACT0_FWD_MAP_REPLACE | CFP_ACT0_DST_PORT5 |
-+				CFP_ACT0_REASON_TERMINATION : 0);
-+	if (!err)
-+		err = b53_write32(dev, B53_CFP_TCAM_PAGE, B53_CFP_ACTION(1),
-+				  trap ? CFP_ACT1_CLASS_ID(1) | CFP_ACT1_FWD_MAP_REPLACE |
-+				  CFP_ACT1_DST_PORT5 : 0);
-+	if (!err)
-+		err = b53_fa_cfp_write(dev, index, CFP_ACC_ACTION);
-+	if (!err)
-+		err = b53_write32(dev, B53_CFP_TCAM_PAGE, B53_CFP_METER, 0);
-+	if (!err)
-+		err = b53_write32(dev, B53_CFP_TCAM_PAGE, B53_CFP_METER + 4, 0);
-+	if (!err)
-+		err = b53_fa_cfp_write(dev, index, CFP_ACC_METER);
-+	return err ?: b53_fa_cfp_write(dev, index, CFP_ACC_TCAM);
-+}
-+
-+static const u16 b53_fa_lengths[][2] = {
-+	{ 1501, 0xffff }, { 1502, 0xfffe }, { 1504, 0xffe0 },
-+	{ 1536, 0xfe00 }, { 2048, 0xf800 }, { 4096, 0xf000 },
-+	{ 8192, 0xe000 }, { 16384, 0xc000 }, { 32768, 0x8000 },
-+};
-+
-+static int b53_fa_guards(struct b53_device *dev)
-+{
-+	u32 data[8] = {}, mask[8] = {};
-+	unsigned int i;
-+	int err;
-+
-+	/* UDF A1: IPv4 TTL/protocol; A2: IPv4 total length. */
-+	err = b53_write8(dev, B53_CFP_PAGE, B53_CFP_UDF1_A0 + 1,
-+			 CFP_UDF_BASE_END_L2 | CFP_UDF_OFFSET(4));
-+	if (!err)
-+		err = b53_write8(dev, B53_CFP_PAGE, B53_CFP_UDF1_A0 + 2,
-+				 CFP_UDF_BASE_END_L2 | CFP_UDF_OFFSET(1));
-+	for (i = 0; !err && i < 3; i++)
-+		err = b53_write8(dev, B53_CFP_PAGE, B53_CFP_UDF1_A0 + 3 + i, i);
-+	if (err)
-+		return err;
-+	data[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE1;
-+	mask[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE_MASK;
-+	mask[6] = CFP_TCAM6_L3_FRAMING; /* IPv4, including options and fragments. */
-+	b53_fa_udf(data, mask, 1, 0, 0xfe00); /* TTL 0 or 1. */
-+	err = b53_fa_rule(dev, 3, data, mask, true);
-+	for (i = 0; !err && i < ARRAY_SIZE(b53_fa_lengths); i++) {
-+		memset(data, 0, sizeof(data));
-+		memset(mask, 0, sizeof(mask));
-+		data[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE1;
-+		mask[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE_MASK;
-+		mask[6] = CFP_TCAM6_L3_FRAMING;
-+		b53_fa_udf(data, mask, 2, b53_fa_lengths[i][0], b53_fa_lengths[i][1]);
-+		err = b53_fa_rule(dev, 4 + i, data, mask, true);
-+	}
-+	if (err)
-+		return err;
-+	/* UDF A6..A8: source MAC for active bridge-client move guards. */
-+	for (i = 0; !err && i < 3; i++)
-+		err = b53_write8(dev, B53_CFP_PAGE, B53_CFP_UDF1_A0 + 6 + i, 3 + i);
-+	return err;
-+}
-+
-+/* Original FA ignores switch exceptions on its inline port. Redirect IPv4
-+ * exceptions through GMAC0/IMP1, outside FA, while GMAC2/IMP0 carries data.
-+ * Reserve classifier rules only when the board describes both CPU paths.
+ struct nf_flow_table_stat {
+ 	unsigned int count_wq_add;
+ 	unsigned int count_wq_del;
+@@ -10,5 +12,6 @@ struct nf_flow_table_stat {
+ 
+ struct netns_ft {
+ 	struct nf_flow_table_stat __percpu *stat;
++	atomic_t bridge_genid;
+ };
+ #endif
+diff --git a/net/bridge/br_fdb.c b/net/bridge/br_fdb.c
+index b601245ad9239..922c34fdfecd4 100644
+--- a/net/bridge/br_fdb.c
++++ b/net/bridge/br_fdb.c
+@@ -20,6 +20,7 @@
+ #include <linux/atomic.h>
+ #include <linux/unaligned.h>
+ #include <linux/if_vlan.h>
++#include <net/netevent.h>
+ #include <net/switchdev.h>
+ #include <trace/events/bridge.h>
+ #include "br_private.h"
+@@ -174,6 +175,15 @@ static inline size_t fdb_nlmsg_size(void)
+ 		+ nla_total_size(sizeof(u8)); /* NFEA_ACTIVITY_NOTIFY */
+ }
+ 
++/* Forwarding caches must also observe FDB changes which are intentionally
++ * hidden from switchdev, such as software-only administrative entries.
++ * Notify before changing an existing destination and after publication.
 + */
-+static int b53_fa_setup(struct b53_device *dev)
++static void fdb_notify_cache(struct net_bridge *br)
 +{
-+	struct dsa_port *dp;
-+	unsigned int rule;
-+	u32 data[8], mask[8];
-+	int err;
++	call_netevent_notifiers(NETEVENT_BRIDGE_FDB_UPDATE, br->dev);
++}
 +
-+	if (!is5301x(dev) || dev->tag_protocol != DSA_TAG_PROTO_BRCM_FA ||
-+	    !dsa_is_cpu_port(dev->ds, 5) || !dsa_is_cpu_port(dev->ds, 8))
-+		return 0;
+ static void fdb_notify(struct net_bridge *br,
+ 		       const struct net_bridge_fdb_entry *fdb, int type,
+ 		       bool swdev_notify)
+@@ -182,6 +192,7 @@ static void fdb_notify(struct net_bridge *br,
+ 	struct sk_buff *skb;
+ 	int err = -ENOBUFS;
+ 
++	fdb_notify_cache(br);
+ 	if (swdev_notify)
+ 		br_switchdev_fdb_notify(br, fdb, type);
+ 
+@@ -315,6 +326,7 @@ static void fdb_del_hw_addr(struct net_bridge *br, const unsigned char *addr)
+ static void fdb_delete(struct net_bridge *br, struct net_bridge_fdb_entry *f,
+ 		       bool swdev_notify)
+ {
++	fdb_notify_cache(br);
+ 	trace_fdb_delete(br, f, br_fdb_dst_port(f));
+ 
+ 	if (test_bit(BR_FDB_STATIC, &f->flags))
+@@ -350,8 +362,10 @@ static void fdb_delete_local(struct net_bridge *br,
+ 		vg = nbp_vlan_group(op);
+ 		if (op != p && ether_addr_equal(op->dev->dev_addr, addr) &&
+ 		    (!vid || br_vlan_find(vg, vid))) {
++			fdb_notify_cache(br);
+ 			br_fdb_dst_write(f, br_port_to_dst(op));
+ 			clear_bit(BR_FDB_ADDED_BY_USER, &f->flags);
++			fdb_notify_cache(br);
+ 			return;
+ 		}
+ 	}
+@@ -361,8 +375,10 @@ static void fdb_delete_local(struct net_bridge *br,
+ 	/* Maybe bridge device has same hw addr? */
+ 	if (p && ether_addr_equal(br->dev->dev_addr, addr) &&
+ 	    (!vid || (v && br_vlan_should_use(v)))) {
++		fdb_notify_cache(br);
+ 		br_fdb_dst_write(f, br_port_to_dst(NULL));
+ 		clear_bit(BR_FDB_ADDED_BY_USER, &f->flags);
++		fdb_notify_cache(br);
+ 		return;
+ 	}
+ 
+@@ -409,6 +425,7 @@ static struct net_bridge_fdb_entry *fdb_create(struct net_bridge *br,
+ 		return NULL;
+ 
+ 	memcpy(fdb->key.addr.addr, addr, ETH_ALEN);
++	fdb_notify_cache(br);
+ 	br_fdb_dst_write(fdb, dst);
+ 	fdb->key.vlan_id = vid;
+ 	fdb->flags = flags;
+@@ -1030,6 +1047,7 @@ static void __fdb_update(struct net_bridge *br,
+ 		      !test_bit(BR_FDB_STICKY, &fdb->flags)))) {
+ 		if (source != old_port) {
+ 			br_switchdev_fdb_notify(br, fdb, RTM_DELNEIGH);
++			fdb_notify_cache(br);
+ 			br_fdb_dst_write(fdb, dst);
+ 			fdb_modified = true;
+ 			/* take over HW learned entry */
+@@ -1194,7 +1212,7 @@ static bool fdb_handle_notify(struct net_bridge_fdb_entry *fdb, u8 notify)
+ 	return modified;
+ }
+ 
+-static bool fdb_update_dst(struct net_bridge_fdb_entry *fdb,
++static bool fdb_update_dst(struct net_bridge *br, struct net_bridge_fdb_entry *fdb,
+ 			   struct net_bridge_dst old_dst,
+ 			   struct net_bridge_dst dst)
+ {
+@@ -1205,7 +1223,7 @@ static bool fdb_update_dst(struct net_bridge_fdb_entry *fdb,
+ 		br_fdb_dst_replace(fdb, old_dst, dst);
+ 		return false;
+ 	}
+-
++	fdb_notify_cache(br);
+ 	br_fdb_dst_write(fdb, dst);
+ 	return true;
+ }
+@@ -1263,7 +1281,7 @@ static int fdb_add_entry(struct net_bridge *br, struct net_bridge_dst dst,
+ 			return -EEXIST;
+ 
+ 		old_dst = br_fdb_dst_read(fdb);
+-		modified = fdb_update_dst(fdb, old_dst, dst);
++		modified = fdb_update_dst(br, fdb, old_dst, dst);
+ 
+ 		set_bit(BR_FDB_ADDED_BY_USER, &fdb->flags);
+ 		if (test_and_clear_bit(BR_FDB_DYNAMIC_LEARNED, &fdb->flags))
+@@ -1644,7 +1662,7 @@ int br_fdb_external_learn_add(struct net_bridge *br, struct net_bridge_port *p,
+ 
+ 		WRITE_ONCE(fdb->updated, jiffies);
+ 
+-		modified = fdb_update_dst(fdb, old_dst, dst);
++		modified = fdb_update_dst(br, fdb, old_dst, dst);
+ 
+ 		if (test_and_set_bit(BR_FDB_ADDED_BY_EXT_LEARN, &fdb->flags)) {
+ 			/* Refresh entry */
+diff --git a/net/bridge/br_stp.c b/net/bridge/br_stp.c
+index c7e7e924f1557..5717bf33c2667 100644
+--- a/net/bridge/br_stp.c
++++ b/net/bridge/br_stp.c
+@@ -70,17 +70,16 @@ void br_set_state(struct net_bridge_port *p, unsigned int state)
+ 	}
+ }
+ 
++/* Caller holds RTNL or RCU. */
+ u8 br_port_get_stp_state(const struct net_device *dev)
+ {
+ 	struct net_bridge_port *p;
+ 
+-	ASSERT_RTNL();
+-
+-	p = br_port_get_rtnl(dev);
++	p = br_port_get_rtnl_rcu(dev);
+ 	if (!p)
+ 		return BR_STATE_DISABLED;
+ 
+-	return p->state;
++	return READ_ONCE(p->state);
+ }
+ EXPORT_SYMBOL_GPL(br_port_get_stp_state);
+ 
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index 0efa55de878ee..b5cb465542831 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -7,6 +7,7 @@
+ #include <linux/netdevice.h>
+ #include <net/ip.h>
+ #include <net/ip6_route.h>
++#include <net/netevent.h>
+ #include <net/netfilter/nf_tables.h>
+ #include <net/netfilter/nf_flow_table.h>
+ #include <net/netfilter/nf_conntrack.h>
+@@ -96,7 +97,7 @@ static struct dst_entry *nft_route_dst_fetch(struct nf_flow_route *route,
+ 
+ static int flow_offload_fill_route(struct flow_offload *flow,
+ 				   struct nf_flow_route *route,
+-				   enum flow_offload_tuple_dir dir)
++				   enum flow_offload_tuple_dir dir, bool keep_dst)
+ {
+ 	struct flow_offload_tuple *flow_tuple = &flow->tuplehash[dir].tuple;
+ 	struct dst_entry *dst = nft_route_dst_fetch(route, dir);
+@@ -127,7 +128,9 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ 
+ 	switch (route->tuple[dir].xmit_type) {
+ 	case FLOW_OFFLOAD_XMIT_DIRECT:
+-		if (route->tuple[!dir].in.num_tuns) {
++		flow_tuple->dst_validation_only = keep_dst &&
++			!route->tuple[!dir].in.num_tuns;
++		if (keep_dst || route->tuple[!dir].in.num_tuns) {
+ 			flow_tuple->dst_cache = dst;
+ 			flow_tuple->dst_cookie =
+ 				flow_offload_dst_cookie(flow_tuple);
+@@ -162,14 +165,27 @@ static void nft_flow_dst_release(struct flow_offload *flow,
+ }
+ 
+ void flow_offload_route_init(struct flow_offload *flow,
+-			     struct nf_flow_route *route)
++			     struct nf_flow_route *route, bool keep_dst)
+ {
+-	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_ORIGINAL);
+-	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_REPLY);
++	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_ORIGINAL, keep_dst);
++	flow_offload_fill_route(flow, route, FLOW_OFFLOAD_DIR_REPLY, keep_dst);
+ 	flow->type = NF_FLOW_OFFLOAD_ROUTE;
++	if (route->uses_bridge) {
++		flow->bridge_genid = route->bridge_genid;
++		__set_bit(NF_FLOW_BRIDGE, &flow->flags);
++	}
+ }
+ EXPORT_SYMBOL_GPL(flow_offload_route_init);
+ 
++bool nf_flow_bridge_stale(const struct flow_offload *flow)
++{
++	if (!test_bit(NF_FLOW_BRIDGE, &flow->flags))
++		return false;
 +
-+	err = b53_write16(dev, B53_CFP_PAGE, B53_CFP_CTRL, 0);
-+	if (err)
-+		return err;
-+	err = b53_write32(dev, B53_CFP_TCAM_PAGE, B53_CFP_ACC, CFP_ACC_RESET);
-+	if (!err)
-+		err = b53_fa_cfp_wait(dev, CFP_ACC_RESET);
-+	if (err)
-+		return err;
-+	/* Slice 1 UDF A0 extracts TCP bytes 12..13, relative to the parsed end of L3.
-+	 * This also works with IP options. Match the individual
-+	 * FIN/SYN/RST bits, never payload bytes in UDP packets. Slice 0
-+	 * with a nonzero class ID would request a chained search instead.
-+	 */
-+	err = b53_write8(dev, B53_CFP_PAGE, B53_CFP_UDF1_A0,
-+			 CFP_UDF_BASE_END_L3 | CFP_UDF_OFFSET(6));
-+	if (err)
-+		return err;
-+	for (rule = 0; rule < 3; rule++) {
-+		memset(data, 0, sizeof(data));
-+		memset(mask, 0, sizeof(mask));
-+		data[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE1 | CFP_TCAM0_UDF0_FLAG(rule);
-+		/* Slice 1; FIN, SYN or RST. */
-+		mask[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE_MASK | CFP_TCAM0_UDF0_FLAG(rule);
-+		data[5] = CFP_TCAM5_UDF_VALID(0); /* UDF A0 valid. */
-+		mask[5] = CFP_TCAM5_UDF_VALID(0);
-+		data[6] = FIELD_PREP(CFP_TCAM6_IP_PROTOCOL, IPPROTO_TCP);
-+		mask[6] = CFP_TCAM6_L3_FRAMING | CFP_TCAM6_IP_PROTOCOL | CFP_TCAM6_IP_FRAGMENT;
-+		/* Both meter outcomes redirect to IMP1, with class 1 and a
-+		 * termination reason. Preserve VLAN, EAP and STP filtering.
++	return flow->bridge_genid !=
++	       (u32)atomic_read(&nf_ct_net(flow->ct)->ft.bridge_genid);
++}
++
+ static inline bool nf_flow_has_expired(const struct flow_offload *flow)
+ {
+ 	return nf_flow_timeout_delta(flow->timeout) <= 0;
+@@ -336,6 +352,9 @@ int flow_offload_add(struct nf_flowtable *flow_table, struct flow_offload *flow)
+ {
+ 	int err;
+ 
++	if (nf_flow_bridge_stale(flow))
++		return -ESTALE;
++
+ 	flow->timeout = nf_flowtable_time_stamp + flow_offload_get_timeout(flow);
+ 
+ 	err = rhashtable_insert_fast(&flow_table->rhashtable,
+@@ -425,6 +444,11 @@ flow_offload_lookup(struct nf_flowtable *flow_table,
+ 	if (test_bit(NF_FLOW_TEARDOWN, &flow->flags))
+ 		return NULL;
+ 
++	if (unlikely(nf_flow_bridge_stale(flow))) {
++		flow_offload_teardown(flow);
++		return NULL;
++	}
++
+ 	if (unlikely(nf_ct_is_dying(flow->ct)))
+ 		return NULL;
+ 
+@@ -595,6 +619,7 @@ static void nf_flow_offload_gc_step(struct nf_flowtable *flow_table,
+ 
+ 	if (nf_flow_has_expired(flow) ||
+ 	    nf_ct_is_dying(flow->ct) ||
++	    nf_flow_bridge_stale(flow) ||
+ 	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_ORIGINAL].tuple) ||
+ 	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_REPLY].tuple) ||
+ 	    nf_flow_custom_gc(flow_table, flow)) {
+@@ -798,6 +823,7 @@ EXPORT_SYMBOL_GPL(nf_flow_table_free);
+ 
+ static int nf_flow_table_init_net(struct net *net)
+ {
++	atomic_set(&net->ft.bridge_genid, 0);
+ 	net->ft.stat = alloc_percpu(struct nf_flow_table_stat);
+ 	return net->ft.stat ? 0 : -ENOMEM;
+ }
+@@ -841,6 +867,24 @@ static struct pernet_operations nf_flow_table_net_ops = {
+ 	.exit_batch = nf_flow_table_pernet_exit,
+ };
+ 
++static int nf_flow_table_netevent(struct notifier_block *nb,
++				  unsigned long event, void *ptr)
++{
++	struct net_device *dev = ptr;
++
++	if (event == NETEVENT_BRIDGE_FDB_UPDATE) {
++		/* Order the notification against the FDB mutation on either side.
++		 * Do not walk flowtables here: learning can hold the bridge lock.
 +		 */
-+		err = b53_fa_rule(dev, rule, data, mask, true);
-+		if (err)
-+			return err;
++		atomic_inc_return(&dev_net(dev)->ft.bridge_genid);
 +	}
-+	err = b53_fa_guards(dev);
-+	if (err)
-+		return err;
-+	/* Unicast and multicast flooding must reach only the data CPU. The
-+	 * RX_xCST_EN bits only exist in the port 8 IMP control register.
-+	 */
-+	b53_port_set_ucast_flood(dev, 5, false);
-+	b53_port_set_mcast_flood(dev, 5, false);
-+	dev->fa_cfp_ports = 0;
-+	dsa_switch_for_each_user_port(dp, dev->ds)
-+		dev->fa_cfp_ports |= BIT(dp->index);
-+	dev->fa_user_ports = dev->fa_cfp_ports;
-+	/* The conduit state callback enables these rules after GMAC0 is up. */
-+	err = b53_write16(dev, B53_CFP_PAGE, B53_CFP_CTRL, 0);
-+	if (!err)
-+		dev->fa_cfp_enabled = true;
-+	return err;
-+}
-+
-+static bool b53_fa_ready(struct b53_device *dev, bool operational)
-+{
-+	/* Every user port must have its exception rules: the FA key has no input
-+	 * port, so a port without them could inject into a live tuple.
-+	 */
-+	return operational && READ_ONCE(dev->fa_guards_ready) &&
-+	       !READ_ONCE(dev->fa_guards_failed) &&
-+	       dev->fa_cfp_ports == dev->fa_user_ports;
-+}
-+
-+static void b53_fa_retire(struct b53_device *dev)
-+{
-+	struct dsa_port *data = dsa_to_port(dev->ds, B53_CPU_PORT);
-+
-+	/* Retire offloads before removing any of the exception paths. */
-+	if (data && data->conduit)
-+		brcm_fa_control_set_ready(data->conduit, false);
-+}
-+
-+/* Apply the readiness of the exception paths: retire first, then enable the
-+ * rules and only then allow new entries. Failing to update the hardware keeps
-+ * FA retired.
-+ */
-+static int b53_fa_update(struct b53_device *dev, bool operational)
-+{
-+	bool ready = b53_fa_ready(dev, operational);
-+	struct dsa_port *data;
-+	int err;
-+
-+	b53_fa_retire(dev);
-+	err = b53_write16(dev, B53_CFP_PAGE, B53_CFP_CTRL,
-+			  ready ? dev->fa_cfp_ports : 0);
-+	if (err) {
-+		WRITE_ONCE(dev->fa_guards_failed, true);
-+		dev_err(dev->dev, "failed to update FA exception path: %d\n", err);
-+		return err;
-+	}
-+	data = dsa_to_port(dev->ds, B53_CPU_PORT);
-+	if (ready && data && data->conduit)
-+		brcm_fa_control_set_ready(data->conduit, true);
-+	return 0;
-+}
-+
-+static int b53_fa_port(struct b53_device *dev)
-+{
-+	int err;
-+
-+	if (!dev->fa_cfp_enabled)
-+		return 0;
-+	WRITE_ONCE(dev->fa_guards_ready, false);
-+	err = b53_fa_update(dev, false);
-+	/* Membership changes finish after the switch callback, under RTNL. */
-+	if (READ_ONCE(dev->fa_notifier_registered) && !READ_ONCE(dev->fa_stopping))
-+		schedule_work(&dev->fa_resync_work);
-+	return err;
-+}
-+
-+static void b53_fa_conduit_state_change(struct dsa_switch *ds,
-+					const struct net_device *conduit, bool operational)
-+{
-+	struct b53_device *dev = ds->priv;
-+	struct dsa_port *control;
-+
-+	if (!dev->fa_cfp_enabled)
-+		return;
-+	control = dsa_to_port(ds, 5);
-+	if (conduit != control->conduit)
-+		return;
-+	b53_fa_update(dev, operational);
-+}
-+
-+/* Called under RTNL, after the bridge membership/MAC transaction. */
-+static const u8 *b53_fa_router_mac(struct dsa_port *dp)
-+{
-+	struct net_device *upper = netdev_master_upper_dev_get(dp->user);
-+
-+	return upper && netif_is_bridge_master(upper) ? upper->dev_addr : dp->user->dev_addr;
-+}
-+
-+static int b53_fa_update_guard(struct b53_device *dev, struct dsa_port *dp)
-+{
-+	const u8 *addr = b53_fa_router_mac(dp);
-+	u32 data[8] = {}, mask[8] = {};
-+	struct dsa_port *other;
-+	unsigned int i;
-+
-+	data[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE1;
-+	mask[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE_MASK;
-+	mask[6] = CFP_TCAM6_L3_FRAMING;
-+	/* Source ports are one-hot. Match this router MAC outside its own
-+	 * L3 domain, allowing all ports of the same LAN bridge to share it.
-+	 * Other destination MACs cannot hit FA's router-MAC pool and retain
-+	 * ordinary bridge switching, including copies to software ports.
-+	 */
-+	dsa_switch_for_each_user_port(other, dev->ds)
-+		if (other->user && ether_addr_equal(addr, b53_fa_router_mac(other)))
-+			mask[7] |= BIT(other->index);
-+	for (i = 0; i < 3; i++)
-+		b53_fa_udf(data, mask, 3 + i, get_unaligned_be16(addr + 2 * i), 0xffff);
-+	return b53_fa_rule(dev, B53_FA_GUARD_BASE + dp->index, data, mask, true);
-+}
-+
-+static int b53_fa_client_guard(void *priv, unsigned int slot, const u8 *addr,
-+			       unsigned int port)
-+{
-+	struct b53_device *dev = priv;
-+	u32 data[8] = {}, mask[8] = {};
-+	unsigned int i;
-+	int err;
-+
-+	if (addr) {
-+		if (port >= 8 || !dsa_is_user_port(dev->ds, port))
-+			return -EINVAL;
-+		data[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE1;
-+		mask[0] = CFP_TCAM0_VALID | CFP_TCAM0_SLICE_MASK;
-+		mask[6] = CFP_TCAM6_L3_FRAMING;
-+		/* A client appearing on any other input must reach bridge
-+		 * learning before it can hit an entry with the old egress port.
-+		 */
-+		mask[7] = BIT(port);
-+		for (i = 0; i < 3; i++)
-+			b53_fa_udf(data, mask, 6 + i, get_unaligned_be16(addr + 2 * i), 0xffff);
-+	}
-+	err = b53_fa_rule(dev, B53_FA_CLIENT_BASE + slot, data, mask, true);
-+	if (err)
-+		WRITE_ONCE(dev->fa_guards_failed, true);
-+	return err;
-+}
-+
-+/* Rewrite all router-domain guards from the current MAC addresses. This also restores
-+ * the rules after a MAC address change which did not complete.
-+ */
-+static void b53_fa_resync_work(struct work_struct *work)
-+{
-+	struct b53_device *dev = container_of(work, struct b53_device, fa_resync_work);
-+	struct dsa_port *control, *dp;
-+
-+	rtnl_lock();
-+	if (!READ_ONCE(dev->fa_stopping)) {
-+		b53_fa_retire(dev);
-+		control = dsa_to_port(dev->ds, 5);
-+		dsa_switch_for_each_user_port(dp, dev->ds) {
-+			if (dp->index >= 8 || !dp->user)
-+				continue;
-+			if (b53_fa_update_guard(dev, dp)) {
-+				WRITE_ONCE(dev->fa_guards_failed, true);
-+				dev_err(dev->dev, "failed to update FA ingress guard\n");
-+			}
-+		}
-+		WRITE_ONCE(dev->fa_guards_ready, true);
-+		b53_fa_update(dev, dsa_port_conduit_is_operational(control));
-+	}
-+	rtnl_unlock();
-+}
-+
-+static int b53_fa_netdev_event(struct notifier_block *nb, unsigned long event, void *ptr)
-+{
-+	struct b53_device *dev = container_of(nb, struct b53_device, fa_netdev_nb);
-+	struct net_device *netdev = netdev_notifier_info_to_dev(ptr);
-+	struct dsa_port *dp;
-+
-+	if (READ_ONCE(dev->fa_stopping) ||
-+	    (event != NETDEV_REGISTER && event != NETDEV_UP &&
-+	     event != NETDEV_PRE_CHANGEADDR && event != NETDEV_CHANGEADDR &&
-+	     event != NETDEV_PRECHANGEUPPER && event != NETDEV_CHANGEUPPER))
-+		return NOTIFY_DONE;
-+	if (!netif_is_bridge_master(netdev)) {
-+		if (!dsa_user_dev_check(netdev))
-+			return NOTIFY_DONE;
-+		dp = dsa_port_from_netdev(netdev);
-+		if (dp->ds != dev->ds || dp->index >= 8)
-+			return NOTIFY_DONE;
-+	}
-+	/* A vetoed MAC change may have no completion event. Resynchronize
-+	 * after RTNL is released, using whichever addresses actually remain.
-+	 */
-+	b53_fa_port(dev);
 +	return NOTIFY_DONE;
 +}
 +
-+/* Stop tracking user devices and disable the exception paths. Must not be
-+ * called with RTNL held.
-+ */
-+void b53_fa_stop(struct b53_device *dev)
-+{
-+	if (!dev->fa_notifier_registered && !dev->fa_switch_registered)
-+		return;
-+	WRITE_ONCE(dev->fa_stopping, true);
-+	if (dev->fa_notifier_registered)
-+		unregister_netdevice_notifier(&dev->fa_netdev_nb);
-+	cancel_work_sync(&dev->fa_resync_work);
-+	dev->fa_notifier_registered = false;
-+	b53_fa_retire(dev);
-+	if (dev->fa_switch_registered) {
-+		brcm_fa_switch_unregister(&dev->fa_switch);
-+		dev->fa_switch_registered = false;
-+	}
-+	b53_write16(dev, B53_CFP_PAGE, B53_CFP_CTRL, 0);
-+}
-+EXPORT_SYMBOL(b53_fa_stop);
++static struct notifier_block nf_flow_table_netevent_notifier = {
++	.notifier_call = nf_flow_table_netevent,
++};
 +
- static int b53_setup(struct dsa_switch *ds)
+ static int __init nf_flow_table_module_init(void)
  {
- 	struct b53_device *dev = ds->priv;
-@@ -1391,11 +1786,20 @@ static int b53_setup(struct dsa_switch *ds)
+ 	int ret;
+@@ -861,6 +905,8 @@ static int __init nf_flow_table_module_init(void)
  	if (ret)
- 		return ret;
+ 		goto out_bpf;
  
-+	ret = b53_fa_setup(dev);
-+	if (ret)
-+		return ret;
++	register_netevent_notifier(&nf_flow_table_netevent_notifier);
 +
- 	return b53_setup_devlink_resources(ds);
- }
+ 	return 0;
  
- static void b53_teardown(struct dsa_switch *ds)
+ out_bpf:
+@@ -874,6 +920,7 @@ static int __init nf_flow_table_module_init(void)
+ 
+ static void __exit nf_flow_table_module_exit(void)
  {
-+	struct b53_device *dev = ds->priv;
-+
-+	WRITE_ONCE(dev->fa_stopping, true);
-+	if (dev->fa_cfp_enabled)
-+		b53_write16(dev, B53_CFP_PAGE, B53_CFP_CTRL, 0);
- 	dsa_devlink_resources_unregister(ds);
++	unregister_netevent_notifier(&nf_flow_table_netevent_notifier);
+ 	rcu_barrier();
+ 	nf_flow_table_offload_exit();
+ 	unregister_pernet_subsys(&nf_flow_table_net_ops);
+diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
+index 4365859220e6a..daf42db2b31cf 100644
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -7,7 +7,10 @@
+ #include <linux/netdevice.h>
+ #include <linux/tc_act/tc_csum.h>
+ #include <net/flow_offload.h>
++#include <kunit/static_stub.h>
++#include <net/arp.h>
+ #include <net/ip_tunnels.h>
++#include <net/route.h>
+ #include <net/netfilter/nf_flow_table.h>
+ #include <net/netfilter/nf_tables.h>
+ #include <net/netfilter/nf_conntrack.h>
+@@ -885,6 +888,140 @@ static int nf_flow_offload_alloc(const struct flow_offload_work *offload,
+ 	return 0;
  }
  
-@@ -1745,8 +2149,12 @@ int b53_vlan_filtering(struct dsa_switch *ds, int port, bool vlan_filtering,
- 		       struct netlink_ext_ack *extack)
- {
- 	struct b53_device *dev = ds->priv;
-+	int err;
- 
- 	if (dev->vlan_filtering != vlan_filtering) {
-+		err = b53_fa_port(dev);
-+		if (err)
-+			return err;
- 		dev->vlan_filtering = vlan_filtering;
- 		b53_apply_config(dev);
- 	}
-@@ -1813,6 +2221,13 @@ int b53_vlan_add(struct dsa_switch *ds, int port,
- 		vl->untag |= BIT(port);
- 	else
- 		vl->untag &= ~BIT(port);
-+	/* CFP redirects to the auxiliary CPU port, which VLAN filtering still
-+	 * applies to: keep it a tagged member wherever the data CPU port is.
-+	 */
-+	if (dev->fa_cfp_enabled && port == B53_CPU_PORT) {
-+		vl->members |= BIT(5);
-+		vl->untag &= ~BIT(5);
-+	}
- 
- 	if (!dev->vlan_filtering)
- 		return 0;
-@@ -1846,6 +2261,8 @@ int b53_vlan_del(struct dsa_switch *ds, int port,
- 	vl = &dev->vlans[vlan->vid];
- 
- 	vl->members &= ~BIT(port);
-+	if (dev->fa_cfp_enabled && port == B53_CPU_PORT)
-+		vl->members &= ~BIT(5);
- 
- 	if (pvid == vlan->vid)
- 		pvid = b53_default_pvid(dev);
-@@ -2332,6 +2749,7 @@ int b53_br_join(struct dsa_switch *ds, int port, struct dsa_bridge bridge,
- 	s8 cpu_port = dsa_to_port(ds, port)->cpu_dp->index;
- 	u16 pvlan, reg, pvid;
- 	unsigned int i;
-+	int err;
- 
- 	/* On 7278, port 7 which connects to the ASP should only receive
- 	 * traffic from matching CFP rules.
-@@ -2339,6 +2757,10 @@ int b53_br_join(struct dsa_switch *ds, int port, struct dsa_bridge bridge,
- 	if (dev->chip_id == BCM7278_DEVICE_ID && port == 7)
- 		return -EINVAL;
- 
-+	err = b53_fa_port(dev);
-+	if (err)
-+		return err;
-+
- 	pvid = b53_default_pvid(dev);
- 	vl = &dev->vlans[pvid];
- 
-@@ -2416,9 +2838,14 @@ void b53_br_leave(struct dsa_switch *ds, int port, struct dsa_bridge bridge)
- 			pvlan &= ~BIT(i);
- 	}
- 
--	/* Enable redirection of unknown SA to the CPU port */
--	b53_set_eap_mode(dev, port, EAP_MODE_SIMPLIFIED);
-+	/* Enable redirection of unknown SA to the CPU port, except with FA
-+	 * where CFP classifies standalone traffic instead.
-+	 */
-+	b53_set_eap_mode(dev, port, dev->fa_cfp_enabled ? EAP_MODE_BASIC :
-+			 EAP_MODE_SIMPLIFIED);
- 
-+	if (dev->fa_cfp_enabled)
-+		pvlan |= BIT(5);
- 	b53_write16(dev, B53_PVLAN_PAGE, B53_PVLAN_PORT_MASK(port), pvlan);
- 	dev->ports[port].vlan_ctl_mask = pvlan;
- 
-@@ -2439,6 +2866,11 @@ void b53_br_leave(struct dsa_switch *ds, int port, struct dsa_bridge bridge)
- 		vl->members |= BIT(port);
- 		b53_set_vlan_entry(dev, pvid, vl);
- 	}
-+	if (b53_fa_port(dev)) {
-+		/* fa_cfp_ports records the port, and FA stays disabled. */
-+		dev_err(ds->dev, "failed to restore FA classification on port %d\n", port);
-+		b53_disable_port(ds, port);
-+	}
- }
- EXPORT_SYMBOL(b53_br_leave);
- 
-@@ -2552,6 +2984,7 @@ static bool b53_can_enable_brcm_tags(struct dsa_switch *ds, int port,
- 	switch (tag_protocol) {
- 	case DSA_TAG_PROTO_BRCM:
- 	case DSA_TAG_PROTO_BRCM_PREPEND:
-+	case DSA_TAG_PROTO_BRCM_FA:
- 		dev_warn(ds->dev,
- 			 "Port %d is stacked to Broadcom tag switch\n", port);
- 		ret = false;
-@@ -2564,6 +2997,47 @@ static bool b53_can_enable_brcm_tags(struct dsa_switch *ds, int port,
- 	return ret;
- }
- 
-+static bool b53_uses_fa_tag(struct dsa_switch *ds, int port)
++static struct flow_offload *nf_flow_offload_cookie_flow(unsigned long cookie)
 +{
-+	struct device_node *ports, *node, *ethernet = NULL, *fa = NULL;
-+	struct b53_device *dev = ds->priv;
-+	bool enabled = false;
-+	u32 index;
++	struct flow_offload_tuple *tuple = (struct flow_offload_tuple *)cookie;
++	struct flow_offload_tuple_rhash *tuplehash;
++	struct flow_offload *flow;
 +
-+	if (port != B53_CPU_PORT)
-+		return false;
-+	/* CPU5 may be parsed before CPU8 has a dsa_port firmware node. */
-+	ports = of_get_child_by_name(ds->dev->of_node, "ports");
-+	if (!ports)
-+		ports = of_get_child_by_name(ds->dev->of_node, "ethernet-ports");
-+	for_each_available_child_of_node(ports, node) {
-+		if (of_property_read_u32(node, "reg", &index) || index != B53_CPU_PORT)
-+			continue;
-+		ethernet = of_parse_phandle(node, "ethernet", 0);
-+		fa = of_parse_phandle(ethernet, "brcm,flow-accelerator", 0);
-+		enabled = IS_ENABLED(CONFIG_BCM_NS_FA) && is5301x(dev) &&
-+			  of_device_is_available(fa) &&
-+			  (of_device_is_compatible(fa, "brcm,bcm4708-fa") ||
-+			   of_device_is_compatible(fa, "brcm,bcm53011-fa") ||
-+			   of_device_is_compatible(fa, "brcm,bcm53012-fa"));
-+		of_node_put(node);
-+		break;
-+	}
-+	of_node_put(ports);
-+	of_node_put(fa);
-+	of_node_put(ethernet);
-+	return enabled;
++	tuplehash = container_of(tuple, struct flow_offload_tuple_rhash, tuple);
++	flow = container_of(tuplehash, struct flow_offload, tuplehash[tuple->dir]);
++	return flow;
 +}
 +
-+static struct dsa_port *b53_preferred_cpu_port(struct dsa_switch *ds)
++static void nf_flow_offload_invalidate(unsigned long cookie)
 +{
-+	struct b53_device *dev = ds->priv;
-+
-+	if (is5301x(dev) && dsa_is_cpu_port(ds, B53_CPU_PORT) && b53_uses_fa_tag(ds, B53_CPU_PORT))
-+		return dsa_to_port(ds, B53_CPU_PORT);
-+	return NULL;
++	flow_offload_teardown(nf_flow_offload_cookie_flow(cookie));
 +}
 +
- enum dsa_tag_protocol b53_get_tag_protocol(struct dsa_switch *ds, int port,
- 					   enum dsa_tag_protocol mprot)
- {
-@@ -2583,6 +3057,11 @@ enum dsa_tag_protocol b53_get_tag_protocol(struct dsa_switch *ds, int port,
- 		goto out;
- 	}
- 
-+	if (b53_uses_fa_tag(ds, B53_CPU_PORT)) {
-+		dev->tag_protocol = DSA_TAG_PROTO_BRCM_FA;
++/* Look up the next hop of a cached IPv4 route without creating an entry:
++ * a neighbour which was garbage collected does not make the path stale.
++ * Must be called under RCU.
++ */
++static struct neighbour *nf_flow_offload_neigh(const struct dst_entry *dst,
++					       struct net_device *dev,
++					       const struct flow_offload_tuple *other)
++{
++	KUNIT_STATIC_STUB_REDIRECT(nf_flow_offload_neigh, dst, dev, other);
++	return __ipv4_neigh_lookup_noref(dev,
++					 (__force u32)rt_nexthop(dst_rtable(dst),
++								 other->src_v4.s_addr));
++}
++
++/* A bridge route retains its L3 neighbour on the bridge, while the direct
++ * transmit cache names a bridge port. Resolve that same neighbour through the
++ * current FDB instead of treating the different devices as unavailable context.
++ */
++static int nf_flow_offload_bridge_path(const struct flow_offload_tuple *tuple,
++				       struct net_device *dev, const u8 *mac)
++{
++	struct net_device_path_ctx ctx = {
++		.dev = dev,
++		.ether_type = htons(ETH_P_IP),
++	};
++	struct net_device_path_stack stack;
++	const struct net_device_path *path;
++	int err;
++
++	if (!netif_is_bridge_master(dev))
++		return -EOPNOTSUPP;
++	ether_addr_copy(ctx.daddr, mac);
++	if (dev_fill_forward_path(&ctx, &stack) < 0)
++		return -ESTALE;
++	err = -EOPNOTSUPP;
++	path = &stack.path[0];
++	if (stack.num_paths != 2 || path->type != DEV_PATH_BRIDGE ||
++	    path->bridge.vlan_mode != DEV_PATH_BR_VLAN_KEEP || path->bridge.vlan_id)
 +		goto out;
-+	}
-+
- 	/* Broadcom BCM58xx chips have a flow accelerator on Port 8
- 	 * which requires us to use the prepended Broadcom tag type
- 	 */
-@@ -2763,6 +3242,8 @@ static const struct phylink_mac_ops b53_phylink_mac_ops = {
- 
- static const struct dsa_switch_ops b53_switch_ops = {
- 	.get_tag_protocol	= b53_get_tag_protocol,
-+	.preferred_default_local_cpu_port = b53_preferred_cpu_port,
-+	.conduit_state_change = b53_fa_conduit_state_change,
- 	.setup			= b53_setup,
- 	.teardown		= b53_teardown,
- 	.get_strings		= b53_get_strings,
-@@ -3385,7 +3866,30 @@ int b53_switch_register(struct b53_device *dev)
- 	dev_info(dev->dev, "found switch: %s, rev %i\n",
- 		 dev->name, dev->core_rev);
- 
--	return dsa_register_switch(dev->ds);
-+	ret = dsa_register_switch(dev->ds);
-+	if (ret || !dev->fa_cfp_enabled)
-+		return ret;
-+	/* Registration replays existing user devices, after their MACs and
-+	 * DSA private data are initialized. Keep lookup gated until it finishes.
-+	 */
-+	dev->fa_netdev_nb.notifier_call = b53_fa_netdev_event;
-+	INIT_WORK(&dev->fa_resync_work, b53_fa_resync_work);
-+	dev->fa_switch.conduit = dsa_to_port(dev->ds, 8)->conduit;
-+	dev->fa_switch.set_guard = b53_fa_client_guard;
-+	dev->fa_switch.priv = dev;
-+	brcm_fa_switch_register(&dev->fa_switch);
-+	dev->fa_switch_registered = true;
-+	ret = register_netdevice_notifier(&dev->fa_netdev_nb);
-+	if (ret)
-+		goto unregister_switch;
-+	dev->fa_notifier_registered = true;
-+	/* The worker takes RTNL, so all replayed devices are fully visible. */
-+	schedule_work(&dev->fa_resync_work);
-+	return 0;
-+unregister_switch:
-+	b53_fa_stop(dev);
-+	dsa_unregister_switch(dev->ds);
-+	return ret;
- }
- EXPORT_SYMBOL(b53_switch_register);
- 
-diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index c4d2a41c714f6..2a2769b15d1b0 100644
---- a/drivers/net/dsa/b53/b53_priv.h
-+++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -19,6 +19,7 @@
- #ifndef __B53_PRIV_H
- #define __B53_PRIV_H
- 
-+#include <linux/dsa/brcm.h>
- #include <linux/kernel.h>
- #include <linux/mutex.h>
- #include <linux/phylink.h>
-@@ -153,6 +154,17 @@ struct b53_device {
- 	u8 num_arl_bins;
- 	u16 num_arl_buckets;
- 	enum dsa_tag_protocol tag_protocol;
-+	u16 fa_cfp_ports;
-+	u16 fa_user_ports;
-+	bool fa_cfp_enabled;
-+	bool fa_guards_ready;
-+	bool fa_guards_failed;
-+	bool fa_stopping;
-+	bool fa_notifier_registered;
-+	bool fa_switch_registered;
-+	struct work_struct fa_resync_work;
-+	struct notifier_block fa_netdev_nb;
-+	struct brcm_fa_switch fa_switch;
- 
- 	/* used ports mask */
- 	u16 enabled_ports;
-@@ -285,13 +297,17 @@ int b53_switch_detect(struct b53_device *dev);
- 
- int b53_switch_register(struct b53_device *dev);
- 
-+void b53_fa_stop(struct b53_device *dev);
-+
- static inline void b53_switch_remove(struct b53_device *dev)
- {
-+	b53_fa_stop(dev);
- 	dsa_unregister_switch(dev->ds);
- }
- 
- static inline void b53_switch_shutdown(struct b53_device *dev)
- {
-+	b53_fa_stop(dev);
- 	dsa_switch_shutdown(dev->ds);
- }
- 
-diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
-index cfdb5ed383260..4ca7ea64efc6c 100644
---- a/drivers/net/dsa/b53/b53_regs.h
-+++ b/drivers/net/dsa/b53/b53_regs.h
-@@ -614,4 +614,43 @@
- /* CFP Control Register with ports map (8 bit) */
- #define B53_CFP_CTRL			0x00
- 
-+/* Northstar CFP indirect table port. */
-+#define B53_CFP_TCAM_PAGE		0xa0
-+#define B53_CFP_ACC			0x00
-+#define  CFP_ACC_START			BIT(0)
-+#define  CFP_ACC_WRITE			(2 << 1)
-+#define  CFP_ACC_TCAM			BIT(10)
-+#define  CFP_ACC_ACTION			(2 << 10)
-+#define  CFP_ACC_METER			(4 << 10)
-+#define  CFP_ACC_RESET			BIT(15)
-+#define  CFP_ACC_INDEX(n)		((n) << 16)
-+#define B53_CFP_DATA(n)			(0x10 + (n) * 4)
-+#define B53_CFP_MASK(n)			(0x30 + (n) * 4)
-+#define B53_CFP_ACTION(n)		(0x50 + (n) * 4)
-+#define B53_CFP_METER			0x60
-+#define B53_CFP_UDF1_A0			0x20
-+#define  CFP_UDF_BASE_END_L2		(2 << 5)
-+#define  CFP_UDF_BASE_END_L3		(3 << 5)
-+#define  CFP_UDF_OFFSET(n)		(n)
-+
-+/* Slice 1 IPv4 key fields, indexed by DATA/MASK word. */
-+#define CFP_TCAM0_VALID			GENMASK(1, 0)
-+#define CFP_TCAM0_SLICE1			BIT(2)
-+#define CFP_TCAM0_SLICE_MASK		GENMASK(3, 2)
-+#define CFP_TCAM0_UDF0_FLAG(n)		BIT(8 + (n))
-+#define CFP_TCAM_UDF_OFFSET		8
-+#define CFP_TCAM5_UDF_VALID(n)		BIT(24 + (n))
-+#define CFP_TCAM6_L3_FRAMING		GENMASK(25, 24)
-+#define CFP_TCAM6_IP_PROTOCOL		GENMASK(15, 8)
-+#define CFP_TCAM6_IP_FRAGMENT		BIT(7)
-+#define CFP_TCAM7_SOURCE_PORTS		GENMASK(7, 0)
-+
-+/* Both meter outcomes replace the destination map with CPU port 5. */
-+#define CFP_ACT0_FWD_MAP_REPLACE		(2 << 24)
-+#define CFP_ACT0_DST_PORT5		BIT(19)
-+#define CFP_ACT0_REASON_TERMINATION	BIT(6)
-+#define CFP_ACT1_CLASS_ID(n)		((n) << 20)
-+#define CFP_ACT1_FWD_MAP_REPLACE		(2 << 11)
-+#define CFP_ACT1_DST_PORT5		BIT(6)
-+
- #endif /* !__B53_REGS_H */
-diff --git a/include/linux/dsa/brcm.h b/include/linux/dsa/brcm.h
-index 47545a9487840..3a99d0a80920f 100644
---- a/include/linux/dsa/brcm.h
-+++ b/include/linux/dsa/brcm.h
-@@ -8,6 +8,40 @@
- #ifndef _NET_DSA_BRCM_H
- #define _NET_DSA_BRCM_H
- 
-+#include <linux/list.h>
-+#include <linux/types.h>
-+
-+struct net_device;
-+struct sk_buff;
-+
-+#define BRCM_FA_BRIDGE_GUARDS 128
-+
-+/* Guard callbacks run in process context. Unregister waits for callers. */
-+struct brcm_fa_switch {
-+	struct list_head list;
-+	struct net_device *conduit;
-+	int (*set_guard)(void *priv, unsigned int slot, const u8 *addr, unsigned int port);
-+	void *priv;
-+};
-+
-+void brcm_fa_switch_register(struct brcm_fa_switch *sw);
-+void brcm_fa_switch_unregister(struct brcm_fa_switch *sw);
-+int brcm_fa_bridge_guard(struct net_device *conduit, unsigned int slot,
-+			 const u8 *addr, unsigned int port);
-+
-+/* Original FA control packets arrive through the auxiliary CPU port. */
-+struct brcm_fa_control {
-+	struct list_head list;
-+	struct net_device *conduit;
-+	void (*receive)(void *priv, struct sk_buff *skb, unsigned int port);
-+	void (*state_change)(void *priv, bool ready);
-+	void *priv;
-+};
-+
-+void brcm_fa_control_register(struct brcm_fa_control *control);
-+void brcm_fa_control_unregister(struct brcm_fa_control *control);
-+void brcm_fa_control_set_ready(struct net_device *conduit, bool ready);
-+
- /* Broadcom tag specific helpers to insert and extract queue/port number */
- #define BRCM_TAG_SET_PORT_QUEUE(p, q)	((p) << 8 | q)
- #define BRCM_TAG_GET_PORT(v)		((v) >> 8)
-diff --git a/include/net/dsa.h b/include/net/dsa.h
-index 5d12191b6f6f5..5f926b7fde5bb 100644
---- a/include/net/dsa.h
-+++ b/include/net/dsa.h
-@@ -62,6 +62,7 @@ struct tc_action;
- #define DSA_TAG_PROTO_KSZ8463_VALUE		34
- #define DSA_TAG_PROTO_MT7628_VALUE		35
- #define DSA_TAG_PROTO_KS8995_VALUE		36
-+#define DSA_TAG_PROTO_BRCM_FA_VALUE		37
- 
- enum dsa_tag_protocol {
- 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
-@@ -69,6 +70,7 @@ enum dsa_tag_protocol {
- 	DSA_TAG_PROTO_BRCM_LEGACY	= DSA_TAG_PROTO_BRCM_LEGACY_VALUE,
- 	DSA_TAG_PROTO_BRCM_LEGACY_FCS	= DSA_TAG_PROTO_BRCM_LEGACY_FCS_VALUE,
- 	DSA_TAG_PROTO_BRCM_PREPEND	= DSA_TAG_PROTO_BRCM_PREPEND_VALUE,
-+	DSA_TAG_PROTO_BRCM_FA		= DSA_TAG_PROTO_BRCM_FA_VALUE,
- 	DSA_TAG_PROTO_DSA		= DSA_TAG_PROTO_DSA_VALUE,
- 	DSA_TAG_PROTO_EDSA		= DSA_TAG_PROTO_EDSA_VALUE,
- 	DSA_TAG_PROTO_GSWIP		= DSA_TAG_PROTO_GSWIP_VALUE,
-diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
-index 4f44bf3ede238..d62de6f716cd9 100644
---- a/net/dsa/Kconfig
-+++ b/net/dsa/Kconfig
-@@ -69,6 +69,18 @@ config NET_DSA_TAG_BRCM_PREPEND
- 	  Broadcom switches which places the tag before the Ethernet header
- 	  (prepended).
- 
-+config NET_DSA_TAG_BRCM_FA
-+	tristate "Tag driver for the Broadcom Northstar flow accelerator"
-+	select NET_DSA_TAG_BRCM_COMMON
-+	help
-+	  Support the prepended four-byte FA metadata tag on Northstar GMAC2,
-+	  which carries the data of switch port 8. The receive format includes
-+	  a hash, bucket, parser status, and input switch port. The auxiliary
-+	  GMAC0 connection to switch port 5 uses the ordinary Broadcom tag,
-+	  embedded after the source address, in both directions.
-+	  The B53 driver selects this tagger and uses it only for a switch
-+	  explicitly connected to an accelerator.
-+
- config NET_DSA_TAG_HELLCREEK
- 	tristate "Tag driver for Hirschmann Hellcreek TSN switches"
- 	help
-diff --git a/net/dsa/tag_brcm.c b/net/dsa/tag_brcm.c
-index b58669c921474..df1e43f8b11a9 100644
---- a/net/dsa/tag_brcm.c
-+++ b/net/dsa/tag_brcm.c
-@@ -9,6 +9,7 @@
- #include <linux/etherdevice.h>
- #include <linux/if_vlan.h>
- #include <linux/list.h>
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- 
- #include "tag.h"
-@@ -17,6 +18,8 @@
- #define BRCM_LEGACY_NAME	"brcm-legacy"
- #define BRCM_LEGACY_FCS_NAME	"brcm-legacy-fcs"
- #define BRCM_PREPEND_NAME	"brcm-prepend"
-+#define BRCM_FA_NAME		"brcm-fa"
-+#define BRCM_FA_OPCODE_MISS	2
- 
- /* Legacy Broadcom tag (6 bytes) */
- #define BRCM_LEG_TAG_LEN	6
-@@ -84,7 +87,8 @@
- #define BRCM_EG_PID_MASK	0x1f
- 
- #if IS_ENABLED(CONFIG_NET_DSA_TAG_BRCM) || \
--	IS_ENABLED(CONFIG_NET_DSA_TAG_BRCM_PREPEND)
-+	IS_ENABLED(CONFIG_NET_DSA_TAG_BRCM_PREPEND) || \
-+	IS_ENABLED(CONFIG_NET_DSA_TAG_BRCM_FA)
- 
- static struct sk_buff *brcm_tag_xmit_ll(struct sk_buff *skb,
- 					struct net_device *dev,
-@@ -146,10 +150,11 @@ static struct sk_buff *brcm_tag_xmit_ll(struct sk_buff *skb,
-  */
- static struct sk_buff *brcm_tag_rcv_ll(struct sk_buff *skb,
- 				       struct net_device *dev,
--				       unsigned int offset)
-+				       unsigned int offset, bool fa)
- {
- 	int source_port;
- 	const u8 *dest;
-+	u8 opcode;
- 	u8 *brcm_tag;
- 
- 	if (unlikely(!pskb_may_pull(skb, BRCM_TAG_LEN))) {
-@@ -159,8 +164,12 @@ static struct sk_buff *brcm_tag_rcv_ll(struct sk_buff *skb,
- 
- 	brcm_tag = skb->data - offset;
- 
--	/* The opcode should never be different than 0b000 */
--	if (unlikely((brcm_tag[0] >> BRCM_OPCODE_SHIFT) & BRCM_OPCODE_MASK)) {
-+	/* Opcode 2 is a four-byte FA miss descriptor. Its middle bytes
-+	 * contain the flow hash and parser status, not classification/reason.
-+	 * Timestamp descriptors (opcode 1, eight bytes) are not supported.
-+	 */
-+	opcode = (brcm_tag[0] >> BRCM_OPCODE_SHIFT) & BRCM_OPCODE_MASK;
-+	if (unlikely(opcode && !(fa && opcode == BRCM_FA_OPCODE_MISS))) {
- 		kfree_skb(skb);
- 		return NULL;
- 	}
-@@ -168,7 +177,7 @@ static struct sk_buff *brcm_tag_rcv_ll(struct sk_buff *skb,
- 	/* We should never see a reserved reason code without knowing how to
- 	 * handle it
- 	 */
--	if (unlikely(brcm_tag[2] & BRCM_EG_RC_RSVD)) {
-+	if (unlikely(!opcode && (brcm_tag[2] & BRCM_EG_RC_RSVD))) {
- 		kfree_skb(skb);
- 		return NULL;
- 	}
-@@ -210,7 +219,7 @@ static struct sk_buff *brcm_tag_rcv(struct sk_buff *skb, struct net_device *dev)
- 	struct sk_buff *nskb;
- 
- 	/* skb->data points to the EtherType, the tag is right before it */
--	nskb = brcm_tag_rcv_ll(skb, dev, 2);
-+	nskb = brcm_tag_rcv_ll(skb, dev, 2, false);
- 	if (!nskb)
- 		return nskb;
- 
-@@ -397,7 +406,7 @@ static struct sk_buff *brcm_tag_rcv_prepend(struct sk_buff *skb,
- 					    struct net_device *dev)
- {
- 	/* tag is prepended to the packet */
--	return brcm_tag_rcv_ll(skb, dev, ETH_HLEN);
-+	return brcm_tag_rcv_ll(skb, dev, ETH_HLEN, false);
- }
- 
- static const struct dsa_device_ops brcm_prepend_netdev_ops = {
-@@ -412,7 +421,146 @@ DSA_TAG_DRIVER(brcm_prepend_netdev_ops);
- MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_BRCM_PREPEND, BRCM_PREPEND_NAME);
- #endif
- 
-+#if IS_ENABLED(CONFIG_NET_DSA_TAG_BRCM_FA)
-+static LIST_HEAD(brcm_fa_controls);
-+static DEFINE_MUTEX(brcm_fa_control_lock);
-+
-+static LIST_HEAD(brcm_fa_switches);
-+static DEFINE_MUTEX(brcm_fa_switch_lock);
-+
-+void brcm_fa_switch_register(struct brcm_fa_switch *sw)
-+{
-+	mutex_lock(&brcm_fa_switch_lock);
-+	list_add(&sw->list, &brcm_fa_switches);
-+	mutex_unlock(&brcm_fa_switch_lock);
-+}
-+EXPORT_SYMBOL_GPL(brcm_fa_switch_register);
-+
-+void brcm_fa_switch_unregister(struct brcm_fa_switch *sw)
-+{
-+	mutex_lock(&brcm_fa_switch_lock);
-+	list_del(&sw->list);
-+	mutex_unlock(&brcm_fa_switch_lock);
-+}
-+EXPORT_SYMBOL_GPL(brcm_fa_switch_unregister);
-+
-+int brcm_fa_bridge_guard(struct net_device *conduit, unsigned int slot,
-+			 const u8 *addr, unsigned int port)
-+{
-+	struct brcm_fa_switch *sw;
-+	int err = -ENODEV;
-+
-+	if (slot >= BRCM_FA_BRIDGE_GUARDS)
-+		return -EINVAL;
-+	/* Separate from the control lock: retiring the data path can release
-+	 * guards while a control-state callback holds that lock.
-+	 */
-+	mutex_lock(&brcm_fa_switch_lock);
-+	list_for_each_entry(sw, &brcm_fa_switches, list) {
-+		if (sw->conduit != conduit)
-+			continue;
-+		err = sw->set_guard(sw->priv, slot, addr, port);
-+		break;
-+	}
-+	mutex_unlock(&brcm_fa_switch_lock);
++	path = &stack.path[1];
++	if (path->type != DEV_PATH_ETHERNET && path->type != DEV_PATH_DSA)
++		goto out;
++	err = path->dev->ifindex == tuple->out.ifidx &&
++	      ether_addr_equal(dev->dev_addr, tuple->out.h_source) ? 0 : -ESTALE;
++out:
++	dev_fill_forward_path_release(&stack);
 +	return err;
 +}
-+EXPORT_SYMBOL_GPL(brcm_fa_bridge_guard);
 +
-+void brcm_fa_control_register(struct brcm_fa_control *control)
++static int __nf_flow_offload_validate(unsigned long cookie)
 +{
-+	mutex_lock(&brcm_fa_control_lock);
-+	list_add_rcu(&control->list, &brcm_fa_controls);
-+	mutex_unlock(&brcm_fa_control_lock);
++	struct flow_offload *flow = nf_flow_offload_cookie_flow(cookie);
++	unsigned int dir;
++
++	if (nf_flow_bridge_stale(flow))
++		return -ESTALE;
++
++	for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
++		struct flow_offload_tuple *tuple = &flow->tuplehash[dir].tuple;
++		struct flow_offload_tuple *other = &flow->tuplehash[!dir].tuple;
++		struct dst_entry *dst = tuple->dst_cache;
++		struct net_device *dev;
++		struct neighbour *neigh;
++		u8 mac[ETH_ALEN];
++
++		if (!dst)
++			return -EOPNOTSUPP;
++		/* This is the actual route selected with the packet's policy
++		 * context, including mark, DSCP and the reverse lookup's oif.
++		 */
++		if (!dst_check(dst, tuple->dst_cookie))
++			return -ESTALE;
++		if (tuple->xmit_type != FLOW_OFFLOAD_XMIT_DIRECT)
++			continue;
++		/* A stacked path may have a different final Ethernet neighbour.
++		 * Do not mistake that unsupported context for a stale owner.
++		 */
++		dev = dst_dev_rcu(dst);
++		if (tuple->l3proto != NFPROTO_IPV4)
++			return -EOPNOTSUPP;
++		/* Without an entry the path is not proven stale. */
++		neigh = nf_flow_offload_neigh(dst, dev, other);
++		if (!neigh)
++			return -EOPNOTSUPP;
++		neigh_ha_snapshot(mac, neigh, dev);
++		if (!(READ_ONCE(neigh->nud_state) & NUD_VALID) ||
++		    !ether_addr_equal(mac, tuple->out.h_dest))
++			return -ESTALE;
++		if (dev->ifindex != tuple->out.ifidx) {
++			int err = nf_flow_offload_bridge_path(tuple, dev, mac);
++
++			if (err)
++				return err;
++		}
++	}
++	return 0;
 +}
-+EXPORT_SYMBOL_GPL(brcm_fa_control_register);
 +
-+void brcm_fa_control_unregister(struct brcm_fa_control *control)
++static int nf_flow_offload_validate(unsigned long cookie, u8 *ingress_mac)
 +{
-+	mutex_lock(&brcm_fa_control_lock);
-+	list_del_rcu(&control->list);
-+	mutex_unlock(&brcm_fa_control_lock);
-+	synchronize_net();
-+}
-+EXPORT_SYMBOL_GPL(brcm_fa_control_unregister);
++	int err;
 +
-+void brcm_fa_control_set_ready(struct net_device *conduit, bool ready)
-+{
-+	struct brcm_fa_control *control;
-+
-+	/* State callbacks can sleep while retiring hardware entries. */
-+	mutex_lock(&brcm_fa_control_lock);
-+	list_for_each_entry(control, &brcm_fa_controls, list)
-+		if (control->conduit == conduit && control->state_change)
-+			control->state_change(control->priv, ready);
-+	mutex_unlock(&brcm_fa_control_lock);
-+}
-+EXPORT_SYMBOL_GPL(brcm_fa_control_set_ready);
-+
-+static struct sk_buff *brcm_fa_tag_xmit(struct sk_buff *skb,
-+					struct net_device *dev)
-+{
-+	struct dsa_port *dp = dsa_user_to_port(dev);
-+
-+	return brcm_tag_xmit_ll(skb, dev, dp->cpu_dp->index == 5 ? 2 * ETH_ALEN : 0);
-+}
-+
-+static struct sk_buff *brcm_fa_tag_rcv(struct sk_buff *skb, struct net_device *dev)
-+{
-+	struct dsa_port *cpu = dev->dsa_ptr;
-+	struct brcm_fa_control *control;
-+	struct dsa_port *data_cpu;
-+	unsigned int port;
-+	u8 reason;
-+
-+	if (cpu->index != 5)
-+		return brcm_tag_rcv_ll(skb, dev, ETH_HLEN, true);
-+	if (!pskb_may_pull(skb, BRCM_TAG_LEN))
-+		goto drop;
-+	reason = skb->data[0]; /* Embedded tag byte 2 after eth_type_trans(). */
-+	port = skb->data[1] & BRCM_EG_PID_MASK;
-+	skb = brcm_tag_rcv_ll(skb, dev, 2, false);
-+	if (!skb)
-+		return NULL;
-+	dsa_strip_etype_header(skb, BRCM_TAG_LEN);
-+	skb_set_mac_header(skb, -ETH_HLEN);
-+	if (!(reason & BRCM_EG_RC_PROT_TERM))
-+		return skb;
-+	/* CFP replaced the complete forwarding map with the auxiliary CPU.
-+	 * Linux must forward a bridged exception to wired ports as well.
-+	 */
-+	skb->offload_fwd_mark = 0;
-+	data_cpu = dsa_to_port(cpu->ds, 8);
-+	if (!data_cpu || !dsa_port_is_cpu(data_cpu))
-+		return skb;
 +	rcu_read_lock();
-+	list_for_each_entry_rcu(control, &brcm_fa_controls, list)
-+		if (control->conduit == data_cpu->conduit)
-+			control->receive(control->priv, skb, port);
++	err = __nf_flow_offload_validate(cookie);
++	if (!err && ingress_mac) {
++		const struct flow_offload_tuple *tuple = (void *)cookie;
++		struct flow_offload *flow = nf_flow_offload_cookie_flow(cookie);
++		const struct flow_offload_tuple *other = &flow->tuplehash[!tuple->dir].tuple;
++
++		if (other->xmit_type != FLOW_OFFLOAD_XMIT_DIRECT)
++			err = -EOPNOTSUPP;
++		else
++			ether_addr_copy(ingress_mac, other->out.h_dest);
++	}
 +	rcu_read_unlock();
-+	return skb;
-+drop:
-+	kfree_skb(skb);
-+	return NULL;
++	return err;
 +}
 +
-+static const struct dsa_device_ops brcm_fa_netdev_ops = {
-+	.name = BRCM_FA_NAME,
-+	.proto = DSA_TAG_PROTO_BRCM_FA,
-+	.xmit = brcm_fa_tag_xmit,
-+	.rcv = brcm_fa_tag_rcv,
-+	.needed_headroom = BRCM_TAG_LEN,
-+	.promisc_on_conduit = true,
-+};
+ static void nf_flow_offload_init(struct flow_cls_offload *cls_flow,
+ 				 __be16 proto, int priority,
+ 				 enum flow_cls_command cmd,
+@@ -896,6 +1033,8 @@ static void nf_flow_offload_init(struct flow_cls_offload *cls_flow,
+ 	cls_flow->common.extack = extack;
+ 	cls_flow->command = cmd;
+ 	cls_flow->cookie = (unsigned long)tuple;
++	cls_flow->invalidate = nf_flow_offload_invalidate;
++	cls_flow->validate = nf_flow_offload_validate;
+ }
+ 
+ static int nf_flow_offload_tuple(struct nf_flowtable *flowtable,
+diff --git a/net/netfilter/nf_flow_table_path.c b/net/netfilter/nf_flow_table_path.c
+index 841f099434d98..de862e3e7770d 100644
+--- a/net/netfilter/nf_flow_table_path.c
++++ b/net/netfilter/nf_flow_table_path.c
+@@ -96,6 +96,7 @@ struct nft_forward_info {
+ 	u8 h_source[ETH_ALEN];
+ 	u8 h_dest[ETH_ALEN];
+ 	bool needs_gso_segment;
++	bool uses_bridge;
+ 	enum flow_offload_xmit_type xmit_type;
+ };
+ 
+@@ -157,6 +158,7 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 			}
+ 			break;
+ 		case DEV_PATH_BRIDGE:
++			info->uses_bridge = true;
+ 			if (is_zero_ether_addr(info->h_source))
+ 				memcpy(info->h_source, path->dev->dev_addr, ETH_ALEN);
+ 
+@@ -265,6 +267,7 @@ static int nft_dev_forward_path(const struct nft_pktinfo *pkt,
+ 		route->tuple[dir].xmit_type = info.xmit_type;
+ 	}
+ 	route->tuple[dir].out.needs_gso_segment = info.needs_gso_segment;
++	route->uses_bridge |= info.uses_bridge;
+ 
+ 	return 0;
+ }
+@@ -277,6 +280,11 @@ int nft_flow_route(const struct nft_pktinfo *pkt, const struct nf_conn *ct,
+ 	struct dst_entry *other_dst = NULL;
+ 	struct flowi fl;
+ 
++	/* Snapshot before either FDB lookup. An update during path resolution
++	 * must invalidate the resulting cache, including software-only owners.
++	 */
++	route->bridge_genid = atomic_read_acquire(&nft_net(pkt)->ft.bridge_genid);
 +
-+DSA_TAG_DRIVER(brcm_fa_netdev_ops);
-+MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_BRCM_FA, BRCM_FA_NAME);
-+#endif
-+
- static struct dsa_tag_driver *dsa_tag_driver_array[] =	{
-+#if IS_ENABLED(CONFIG_NET_DSA_TAG_BRCM_FA)
-+	&DSA_TAG_DRIVER_NAME(brcm_fa_netdev_ops),
-+#endif
- #if IS_ENABLED(CONFIG_NET_DSA_TAG_BRCM)
- 	&DSA_TAG_DRIVER_NAME(brcm_netdev_ops),
- #endif
+ 	memset(&fl, 0, sizeof(fl));
+ 	switch (nft_pf(pkt)) {
+ 	case NFPROTO_IPV4:
+diff --git a/net/netfilter/nft_flow_offload.c b/net/netfilter/nft_flow_offload.c
+index d3c5651dd6997..05207ca808ee7 100644
+--- a/net/netfilter/nft_flow_offload.c
++++ b/net/netfilter/nft_flow_offload.c
+@@ -113,7 +113,11 @@ static void nft_flow_offload_eval(const struct nft_expr *expr,
+ 	if (!flow)
+ 		goto err_flow_alloc;
+ 
+-	flow_offload_route_init(flow, &route);
++	/* Hardware admission may validate the route used to build a direct path.
++	 * Keep its reference and cookie instead of reconstructing a lookup with
++	 * incomplete policy-routing inputs in the driver.
++	 */
++	flow_offload_route_init(flow, &route, nf_flowtable_hw_offload(flowtable));
+ 	if (tcph)
+ 		flow_offload_ct_tcp(ct);
+ 
