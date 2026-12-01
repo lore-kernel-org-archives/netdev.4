@@ -1,60 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107587;
-	b=lkx/Mcc7EzYtXKLRCcNRlcE8T3lS4R2E6Nux+VPulxRoVouZAfAyT4KnJqaixjLr7Sl+
-	 tpAXPtdF2LY2YNU6U0rGfYeRjtqqL5Km927N1Wpjse19hdYm+Y0+NjrfTdZNeZ6eutL2l
-	 X8coBLHnJh8Z5LqyfQbJ3bz40cJwulHHR12VivNjRbDbRlqyp9R2otAmO/aFOofkY+u4a
-	 60wB3dBZkRCKooZfq9o4qXyLXiNh92JNZuaMcQ8Jq/Bw2i8sxRfoem8YPfHRXJgABvDf3
-	 LDp/crOmUvDobvFI1GAY3oKs4rl2aDxY7W6HT+6Z4R/wE7YdkkFuWZeqvw10gh/wRcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107587;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=JRW/hi6pFxgu4cGwEU4hlIi2CVmr9JlGubzQMoZ1WcI=;
-	b=pBagmhR51VCG74pMgCm2TV+iqJ72EiPrVjIYo/Xaf0qUcDF4PUzymvaYPC5rewwl3/jP
-	 QAibfy21MNQLVNKUuPEAVf8E6gNrNQEIEk7Co6H/rjA5ObIRHBpkfGMb/6pPe173TAWfB
-	 giUhPckWXc/WLfWbMJ548Sbz9roEQ0x3jLqY4DKDzf1zSE4iR+4V3XlRvDOcInEpcPQeP
-	 +CJyJGNnsc1NS1wgITHpe91MpTXu9L+uqBTadb27DVeaowsZfr66vBTnXksAjGEYRUK71
-	 1mpzK94RE87WjuT3ByYzvJqXPm6vShmEaQ34RWR0JRva+MpoOVcm9/UW3Tb86DGrjPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFt21PIp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796107669;
+	b=O4KQ056sis5SOAIiIEENIa/Dz65H4SDfIjfpONPu5rqq93t5miu969jlin9Yn81v8zo7
+	 fAcRd0paN71Q4vxszj4PG8cYhsgFmI0F14zaY4dGq+LiYGWxvStXaeShYUTYPJ/I+0kxu
+	 +kQyoQfAn8NRv0/53XQgRmqko9b1x4lZKHmXXRBqLmskgGUDZYu6Fqrcb5jZwaB4ZLKIC
+	 RAutlfI8GO45FqtF0X4cMOpYgYjTIyY1/0ZzCPsWk4HT2KmrKA50hdHACzWUeYtaFErLi
+	 8U1fkWMJ5LX8btZKB1WhUfVBhpte32C4M0aIuZFDe0nU2KZ2lB0DO1wszKlc5G8bNPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107669;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QbOihSOpRXNOXdzZ9ElcgUh/xEqppGUy8vUrOjSWCeg=;
+	b=GmboHV/9OiwhKRuECLYoPAHjmY1DGzR4asNIg3me0GpdXlR8qxzKmYGz7wIpXc/e9Guo
+	 eLg1CzRw4LgoIRQL7zlDkK33z1C2G8idIlwonyYU6K6wnQI4I/obdkDXfokuksViZyRew
+	 9WNRT6DklWAi7GVgYdzJkR47Mi3uhAPII0WVB2I/9cSXuorDY5rZjoAfMC4NMCyh5vyhc
+	 YDm6a+aw7dy5Tr5DHEWOQU9Mj164YJgbDxfyNiHdwUVFjUr7+Vriz8qJRGeKzwZoLg0+Q
+	 Q/5yBMBIAlwSW5qRLG88dTCvifobx+5SlEcctzAdkm2zic8canLm08xt8j/XoKkOQUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ykKxuu+0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.54
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011054.outbound.protection.outlook.com [52.101.52.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8BA606A69D;
-	Tue,  1 Dec 2026 06:46:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C60606A335
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 06:47:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88C60606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFt21PIp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3241F00A21;
-	Tue,  1 Dec 2026 06:46:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107587;
-	bh=JRW/hi6pFxgu4cGwEU4hlIi2CVmr9JlGubzQMoZ1WcI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GFt21PIpUsSr39AB0LS67f3ztGvdb9tRex5b2fv6ZlK/aWhdER3wNm+9DxnpCO0/P
-	 SmXdCDXkEwBxL1gq8sahMiSGYAcVFFpUtSjFCaVkfmpX7XY3Gid93BLtz8xB+sbARn
-	 30wVmHNqLc3bTyrgZHZxrNt54FkL8ygmfIwu5T39QbARFVFPGPRKf5J7KU/kkwmhCP
-	 4H3HGN6oGAp5vQTwftPdITPo0pvbZmevh4Sf1CzwHbxYoBYaqCTx5Qs0X4qyXCo9Vo
-	 i+jZVqqU99cym5YpmA0XyKxpxIF0S3SAKw8qT7+YLo87Ba7jGSRWR2ofl0o/nM8oWY
-	 nCK2avsnh5m5g==
-Subject: Re: [PATCH net-next v5 12/12] selftests: net: add amt_gw_v6.sh for
- the IPv6 netlink attributes
-From: netdev-bot+sashiko@kernel.org
-To: omar@blockcast.net
-Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, willemb@google.com
-Date: Tue, 01 Dec 2026 06:46:25 +0000
-Message-ID: <179610758587.3146.15824857978778400410@kernel.org>
-In-Reply-To: <20261130064249.1874523-13-omar@blockcast.net>
-References: <20261130064249.1874523-13-omar@blockcast.net>
-X-sashiko-severity: Medium
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ykKxuu+0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dDd0/pfSB701BDgzAQczICNPrdFOdZFJEhUM5CDWnaDguguyWdBYv/jjefJCW4qdZlLnhzApD5si+vSeozEJQ449pQPY7qFfmagAqBmwQjBwtpEv6QvBKq4bME6VtOA91g3pQ97boIKi9G0psxOYHfh8fdCG+DhwjkAFAfaOG+63nULeyejfUdxg5an3t0Z9xdquD2ngbX49v6hvzCSkhQAaptgw+7jfVI4E11PlvKyXQL7Wk48zt4vMDdD3AKaXkvQCrz88IqAokMTMS+SXx9FVbsgOgrW7GqNAAOmr+c0Iw6cYtwEGBQOhFyj7TDgsTyoPF5HCAdgDFNSpuCQbpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QbOihSOpRXNOXdzZ9ElcgUh/xEqppGUy8vUrOjSWCeg=;
+ b=EYmPGqyA2boCC/hvMTYNSPjp1PTgjhOSoKWc8lfL6F/T8j8XzCpWyLC6tsbNW6iTnAlSHLkBDxI+36HRrZPnbf4iGgI4uH26KlSSvoXKvkVW+mS6mQNMVjyQ2Zpdk3j+yExijtcu9ObNw636Fdfn5nH0mTj+xKNii/4T3khf+LuQhqBY9WbLoCKKD5pLqyZI2oouatcIXU9TPmknyGH/JS4qkZIOSPgVBjHflVZX7sBDpEj9WDv/ZJOl8dJE6RwNl0sJSuLZjW2oAdE0seBAGV3agXh8L4iatCLVuJWX7xWvXbCIg6XdZTQAw0A1m+SxGKk/ct0A+QlXu22Ttxl5fA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux.dev smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QbOihSOpRXNOXdzZ9ElcgUh/xEqppGUy8vUrOjSWCeg=;
+ b=ykKxuu+00NqJzdzLmu9L/mkJ/seR55GjOIQrHgjkDx3YF21dpB1ekYyo2au9LgPD/fogwQif3r1qGMKIPfBv2/z6DkUvtXY310TL1zmDCxuE0Zfh6NMyBiJuqlDPtU5o3MuamOSbsnLdiINr8aBMxMAU9wwX5X3GL8hb39AC9i8=
+Received: from CH0PR03CA0430.namprd03.prod.outlook.com (2603:10b6:610:10e::15)
+ by DS0PR12MB9399.namprd12.prod.outlook.com (2603:10b6:8:1b8::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 06:47:42 +0000
+Received: from CH2PEPF00016D49.namprd02.prod.outlook.com
+ (2603:10b6:610:10e:cafe::5b) by CH0PR03CA0430.outlook.office365.com
+ (2603:10b6:610:10e::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 06:47:42 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CH2PEPF00016D49.mail.protection.outlook.com (10.167.244.118) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Tue, 1 Dec 2026 06:47:41 +0000
+Received: from SCSEJOYNER01.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 00:47:39 -0600
+From: Eric Joyner <eric.joyner@amd.com>
+To: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+CC: Eric Joyner <eric.joyner@amd.com>, Brett Creeley <brett.creeley@amd.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, Shannon Nelson <sln@onemain.com>,
+	<netdev@vger.kernel.org>, Simon Horman <horms@kernel.org>, "Nikhil P. Rao"
+	<nikhil.rao@amd.com>, Breno Leitao <leitao@debian.org>, Arun Kumar Prakash
+	<ArunKumar.Prakash@amd.com>
+Subject: Re: [PATCH net-next v6 4/6] ionic: map the FEC type through a helper in ionic_get_fecparam()
+Date: Mon, 30 Nov 2026 22:47:20 -0800
+Message-ID: <20261201064727.77323-1-eric.joyner@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <6c1ae0e9-f03b-47d6-b8c7-0e4b2ba225f9@linux.dev>
+References: <20261125-ionic-get-fec-stats-v6-0-1ab49c729c00@amd.com> <20261125-ionic-get-fec-stats-v6-4-1ab49c729c00@amd.com> <6c1ae0e9-f03b-47d6-b8c7-0e4b2ba225f9@linux.dev>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,180 +112,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D49:EE_|DS0PR12MB9399:EE_
+X-MS-Office365-Filtering-Correlation-Id: 97c793fc-809f-47e6-fe17-08df4f76ff6c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|36860700016|82310400026|1800799024|23010399003|11063799006|4143699003|261009223027099003|22082099003|18002099003|10067099003|261026140227099003|56012099006|261026121527099003|261028144727099003|261021135927099003|261022105027099003|261022113327099003;
+X-Microsoft-Antispam-Message-Info:
+	CeNR4aIaz7XcyWCwJ51DwHgbT8oThv03Iw3KCow0YVYyMF6O7Ymgyqyrj443p8pKXd2q2022DuBbJuGXShoosDX/uZimyC7qggqZL7lqLO4Pst8udF0jyXpVS1TJVEZ2iJww+UsfInrNV0hdZE3SCG+2Gw9fETRyi6p1x7FWENIeRKiQ7DDwwCtyu5sbXJrWYhlOe+EE6xnFEDfdDVO1WU3YzHIeBNGMLaNE6KtWEZg5Bf4B3jfSokiBJkWQKB0LbePnpXjYa45F2HstLDQTyzO+2ihOtEuVVokNhkvE7iT4ubxtCxIP9H66NNZ6kaJPzN1vNKsqTOw19naBggqkYHrB2bimtsF0wBLrmM0k2DSO8VN4qKcFsduMWT1+u6U9/7d8VE+LfyqZ3MwZsPVbFbhb7F9IpT0kRUgppcPeHg3WFmgMsk1IXem98ByeO1A/hkg0HMR38n1O+VH6WTXBLNFvDhz6mGPA5/qENv3w2/CtOkvJ4oOl0LaIDi1uybm+3TplW+EL8RrPfWh3X2AScqVIy+D2y8g+aouLiPispLsjY3Me9wI68P0D21UQbmYXB+uwPz0+W9YqwxIK524ycvmJ/Hqw0Dp5HRI0r99MlCvD+mED4iLkTM/5IoT3iVz93BZwzV4TpTgddOWaum3LXVDLC62o29/c6mafqHwc8CCnHjUDcv9IGHnpreglukL1LpawmWydZODIGaUbkrUTzA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(36860700016)(82310400026)(1800799024)(23010399003)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(261026140227099003)(56012099006)(261026121527099003)(261028144727099003)(261021135927099003)(261022105027099003)(261022113327099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	K1hSx3jjA2RWQVZH9Qo7H6Ygi2AIhGxbYapx3qql4QILSxfmExicQBIWsvfISYhXtW0+MbmCUsSTpvvpzby9BPPMMruq8sn19M4lk4cv5+Dw9BE0/vmpC7v5W3lrlAdI4+cA4CSMHl6e1gOuREHydT5q43HohGIvPAToBbtdH9aJXsnPvCG2dpMsq0Ipd7ScpjVH8YoZPJUQVlSH+wrk7vmUOsSG/OO75g2lGu1gW37DtZpz0b0njsdVBmpBdV9K/U+DK3aMH4DcomI4M6heaU3EOxqwvtqfKaBvD8D05cb/Adx91Pkcuf1bP4Y0MivY2oLdjbhg0Szm03KnPsrqFNYtv49wS/vedVTsefQBJ0Bj9dxqOwZ7ADogGTLbP9dtHs/caK/ndUr+xkY7pwkwm2GTHiUzDv4keRnoNYfBatXfuvc8HimYwbqomS7bIASh
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:47:41.9641
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 97c793fc-809f-47e6-fe17-08df4f76ff6c
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF00016D49.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9399
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 28/11/2026 13:26, Vadim Fedorenko wrote:
+> On 25/11/2026 23:22, Brett Creeley wrote:
+>> +static u32 ionic_fec_type_to_ethtool(u8 fec_type)
+[...]
+> this added helper can also be used in ionic_get_link_ksettings().
+> no need to respin for this change, but just a possible follow-up
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Hi Vadim,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks for the review. I looked at using ionic_fec_type_to_ethtool() in
+ionic_get_link_ksettings() but I couldn't tell where.
 
-- [Medium] Four rejection cases in amt_gw_v6.sh only test the kernel rule
-  they are named after if iproute2 sends an unspecified or multicast…
-- [Low] probe_v6_gateway() in amt_gw_v6.sh also skips on any probe-
-  creation error containing "Operation not supported" (line 70).
+If it was to replace the three-way if/else for advertised FEC modes, it
+won't fit there: the helper returns ETHTOOL_FEC_* values, while
+ethtool_link_ksettings_add_link_mode() uses the last mode argument as a
+token that is used to construct another identifier name (maybe it would
+be nicer if it would map the ETHTOOL_FEC_* values instead, I'm not sure).
 
---
+v7 changes patches 3-6 to address the AI review of patch 3, so it drops
+your Reviewed-by from those four and keeps it on patches 1 and 2.
 
-selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
-
-This adds a netlink-only selftest for the AMT IPv6 attributes
-IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6. It checks that IPv6 and
-IPv4 gateways and relays read back correctly through amt_fill_info(). It
-also checks that each new link-creation rule rejects bad input with the
-expected extack message, and a probe skips the test when iproute2 or the
-kernel lacks IPv6 AMT support.
-
-> diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
-> new file mode 100755
-> index 0000000000000..f44e95051b74f
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/amt_gw_v6.sh
-> @@ -0,0 +1,221 @@
-
-[ ... ]
-
-> +	if ! add_amt amtprobe mode gateway local "$V6_LOCAL" \
-> +	     discovery "$V6_DISC"; then
-> +		case "$ADD_ERR" in
-
-[ ... ]
-
-> +		*"Local attribute is required"*|*"expected rather than"*|\
-> +		*"IPv6 support is disabled"*|*"Unknown device type"*|\
-> +		*"Operation not supported"*)
-> +			echo "SKIP: no IPv6 AMT support: $ADD_ERR"
-> +			exit "$ksft_skip"
-> +			;;
-> +		esac
-> +		echo "FAIL: cannot create an IPv6 gateway: $ADD_ERR"
-> +		exit "$ksft_fail"
-
-[Severity: Low]
-
-Is the "Operation not supported" pattern in probe_v6_gateway() intended?
-The commit message lists the probe's skip conditions one by one and then
-says:
-
-  "Any other failure to create the probe link is a FAIL."
-
-"Operation not supported" is not in that list.
-
-When amt is missing, __rtnl_newlink() already sets an extack, and the
-script matches that message separately:
-
-net/core/rtnetlink.c:__rtnl_newlink() {
-    ...
-	if (!ops) {
-		NL_SET_ERR_MSG(extack, "Unknown device type");
-		return -EOPNOTSUPP;
-	}
-    ...
-}
-
-With an iproute2 that supports extended ACK, the strerror match mostly
-catches an EOPNOTSUPP that has no extack message. One example is a netdev
-notifier failing during register_netdevice() or netdev_upper_dev_link()
-in amt_newlink().
-
-This is unlikely on a dummy device in a fresh netns. Still, wouldn't such
-a create failure become a SKIP instead of a FAIL? You could either drop
-the pattern or list it in the commit message.
-
-[ ... ]
-
-> +expect_reject()
-> +{
-> +	local desc=$1 want=$2; shift 2
-> +
-> +	RET=0
-> +	add_amt amtbad "$@"
-> +	check_fail $? "link was created but should have been rejected"
-> +	ip -n "$GW" link del amtbad 2>/dev/null
-> +	grep -qi -- "$want" <<< "$ADD_ERR"
-> +	check_err $? "rejected for the wrong reason: $ADD_ERR"
-> +	log_test "$desc"
-> +}
-
-[ ... ]
-
-> +expect_reject "unspecified v6 local is rejected" \
-> +	"Invalid Local IPv6" \
-> +	mode relay local ::
-
-[ ... ]
-
-> +expect_reject "multicast v6 local is rejected" \
-> +	"Invalid Local IPv6" \
-> +	mode relay local ff02::1
-> +expect_reject "multicast v6 discovery is rejected" \
-> +	"must be unicast" \
-> +	mode gateway local "$V6_LOCAL" discovery ff02::1
-
-[ ... ]
-
-> +expect_reject "unspecified v6 discovery is rejected" \
-> +	"must be unicast" \
-> +	mode gateway local "$V6_LOCAL" discovery ::
-
-[Severity: Medium]
-
-Do these four cases only work if iproute2 passes :: or a multicast
-address to the kernel unchanged?
-
-expect_reject() passes only if ADD_ERR contains the kernel's extack text.
-amt_newlink() is the only source of "Invalid Local IPv6 address" and
-"discovery must be unicast". It emits them only when IFLA_AMT_LOCAL_IP6
-or IFLA_AMT_DISCOVERY_IP6 actually reaches the kernel.
-
-The existing iproute2 amt parser follows the vxlan pattern and filters
-these addresses itself:
-
-  - It rejects multicast addresses through is_addrtype_inet_not_multi(),
-    with invarg("invalid local address") or
-    invarg("invalid discovery address").
-  - It adds the attribute only when is_addrtype_inet_not_unspec() holds,
-    so :: is quietly left out.
-
-Suppose the IPv6-capable iproute2 keeps that filtering. Then:
-
-  local ff02::1, discovery ff02::1
-    fail with iproute2's own message
-
-  local ::
-    the attribute is left out and amt_validate() reports:
-
-drivers/net/amt.c:amt_validate() {
-    ...
-	if (!data[IFLA_AMT_LOCAL_IP] && !data[IFLA_AMT_LOCAL_IP6]) {
-		NL_SET_ERR_MSG_MOD(extack, "Local attribute is required");
-    ...
-}
-
-  discovery ::
-    amt_validate() reports "Discovery attribute of the local family is
-    required"
-
-None of these messages match the grep in expect_reject(). Each case
-would report "rejected for the wrong reason" and fail on a correct
-kernel. The kernel's unspecified and multicast checks would never run.
-
-The IPv6 iproute2 changes are not in this tree, so I could not confirm
-whether they keep the filtering.
-
-The commit message says the test checks:
-
-  "an unspecified, loopback, multicast or IPv4-mapped IPv6 local or
-  discovery address."
-
-It names only three cases that iproute2 "cannot express". Could the
-commit message or the script say which iproute2 behaviour these cases
-need? Another option is to skip them when the error comes from iproute2
-or from the missing-attribute path.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130064249.1874523-1-omar%40blockcast.net
+Thanks,
+Eric
