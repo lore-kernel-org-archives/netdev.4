@@ -1,67 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109099;
-	b=GrmX5uJAxXgS3L19XKXyv1xT+TcBMv2R8ptt4z2qODwIq/Dec6XRnm2qRrKi8xGOSMxV
-	 NbOezZE/ZG9J0f5x2AlrmZwYjvgVm6wtb3tTOLKYo1cWXDrPozRiaGcw613j31GVKr7OD
-	 aVD0FhAGhM3V3y2yS68TYDeGHVDNqBZWirnpZUC0y9CB1w2cLI6JmjZHt/RXPY7M/7wsY
-	 Qe1vIlJWc6fWzytlPbImHaCRXdL9V2o6WlBSEA4kRfLtMO0mYMBzYIaE2z2PxiSHET9q0
-	 HOLZfPspbJ9JgfOYS8URY2pRpsPJaw22T6LXHOWfdgSIJn7euWSqDIY43Q5WroJLRlg==
+	t=1796109129;
+	b=TIj6ljoQGRi8750cVdP59UOzwy/PqTB9kmrhbiRQwfn3I/amyVSi+ibnjvRV+E+wIpFv
+	 Eym7WMIHFwFQLQSl41n/x8Z9yB8uYziPemMq6RVe0Oe1GvpU7puJ3reNruG+LZSWlJb3k
+	 KLkeFl0jtVaPlxUjSXbyxDx7GKI2kG4LOS2lYXJ8RvQJ8DAspenDqOlA0QKhqOIjVQUDO
+	 K/Rc3Geo+awY8GnfSaPPIPXPb+Pp+mS6sxCjkMnWdLtJHOyDpNgTuWOjcvg42bHFmLsSK
+	 7qGfXrnitOG18zyZEy2OA9TbdAaPaudM0Q+ivwLCjcvtFq2h4Fcs7bXdJ7MpjYjMHwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109099;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tQjRaINE6zZTk1raLRAdMeC70skKwZO0SkqtqJF9318=;
-	b=tR7JBkKT7o5Nk8BJ9XwJYxQcBHjleVXo8kzzpbYXQCKuKNYdtG74dpC/sjcGPIUcpKz7
-	 VmNhben7FHwtFcW/kLAav+4MHGB9e9yIgxWKjGZL5oA/pcS74+viVbPrSc4jfwkiL6GJQ
-	 xcoQQ7Olwzr54Oan+7xbYjC/rC1AA2UxI6yXyndDXpUDTLMX+j61sDb6Il6zTCytMjPaH
-	 VaHAu1ZoFnLAPymLZHdl8W8bjieLuYOpmwoIVBquhlaIrTIBmzU2z4NXTIiT4XeICguvg
-	 pd3mT22+2chPPjw/o9l/6PoHTnaRzxjqHCbZdK6s/yoPyVXHyN7nUr1c0lP9S/q39vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109129;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Z3M3ljZ/epHwVmcyPj4jXphHCTQSBEHbofYsMdEZmCc=;
+	b=bjb3ipgPoh40eRIc1lKPZwsP+LNxGtSKetlYOAplicQhmiJnXsGQOVRv6wLcJhRb2rgv
+	 g8b7x/EksusWb5rAZyXfJfzCzCQCTq8unMgAx1kIwB45sI1IN/6E7AxXSeu9zKawYP+uG
+	 TgFRsT0ljsZ53aYWsrIHuuyz9dOSuEDar2bPbID1B+lz6jCD8ZJs/D9q1xfd4GKnCF8Qn
+	 apC4edn0WzuuQJgqn1AvJk1b6zCuXgIJFUdcdw/mQlrltKscOfvKP/YXFjsavodezjc1D
+	 atdKmdZ7Sa5IzneLsbmsExA9BOjRntbggYEkU1HndC6UB4Y3/aQFLw64N+cpRH8OCbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iENYmqQ5;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EAB73606A33C;
-	Tue,  1 Dec 2026 07:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAB73606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8xZf2zt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96845606A332;
+	Tue,  1 Dec 2026 07:12:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iENYmqQ5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=iENYmqQ5R4d1fjtt1NMgNWZ6HcLFRqN9pmXVG/cP9JbplpE+uy9ChTFLeUenKd5LdVktoODyZXZoj
-	 7qeyytLzLZKDtXYk4TDyXIDakLzARbbNBY7zKiMnxOdGUUhHbEqnvkvzYMTvIJhvJubrSGyHd6DA6E
-	 uTSmQ2DfPlbcuw+Y=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b0e731bebc-88ef2;
-	Tue, 01 Dec 2026 15:11:23 +0800 (CST)
-X-RM-TRANSID:2ee96b0e731bebc-88ef2
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from Z04181456177947 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b0e73190aa-149af;
-	Tue, 01 Dec 2026 15:11:23 +0800 (CST)
-X-RM-TRANSID:2ee46b0e73190aa-149af
-From: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
-	Wells Lu <wells.lu@sunplus.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] net: ethernet: sunplus: spl2sw: fix OF node leak in spl2sw_probe()
-Date: Tue,  1 Dec 2026 15:11:20 +0800
-Message-ID: <20261201071121.258-1-zhaofeng2@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <179610001649.3146.6303117369174207988@kernel.org>
-References: <179610001649.3146.6303117369174207988@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8xZf2zt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC841F000C1;
+	Tue,  1 Dec 2026 07:12:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796109129;
+	bh=Z3M3ljZ/epHwVmcyPj4jXphHCTQSBEHbofYsMdEZmCc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=l8xZf2zts/Kv7Z1s4VaSBs5WfZvxWveeOROlXqTIVw9q5QpDehyi2rSPTiMSqxbNE
+	 HF2W0oTUb7StCvpJgnWm0Fh0/9nvja9iqITKN1FsyrHvHLcFoL2et8Czm9i8cOLwTX
+	 hFsUtqt15eIkft3SWZ9z4KKxNWBjL/kCITKLAvE/Zr6nARhfRPtWRorEN/ftxgccxB
+	 uKjQwuhGZ50acC3FtjfA3Ii5IqnqXrFEDmS5dnczihrzrU9bJjqzssu2eQ9SPD0fOz
+	 Q+Z/x8a/zFLRrsY8i3HLQBXVe2FFHeqJi5FNSfyjR8stKAG+vDyFpmLRxZfi90QLME
+	 LLsB/LFEEnwaw==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Alexander Lobakin <aleksander.lobakin@intel.com>
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel
+ Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Tony
+ Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, intel-wired-lan@lists.osuosl.org,
+ =?utf-8?Q?Cl=C3=A9ment?=
+ Lecigne <clecigne@google.com>
+Subject: Re: [PATCH net v2 2/4] xdp: Size zero-copy skbs from the data, not
+ the frame size
+In-Reply-To: <d260c8da-e0b4-438a-b77c-d3f2c0e01e3c@intel.com>
+References: <20261130123737.125432-1-bjorn@kernel.org>
+ <20261130123737.125432-3-bjorn@kernel.org>
+ <d260c8da-e0b4-438a-b77c-d3f2c0e01e3c@intel.com>
+Date: Tue, 01 Dec 2026 08:12:05 +0100
+Message-ID: <87mrqpzd8a.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,39 +76,63 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+Alexander Lobakin <aleksander.lobakin@intel.com> writes:
 
-Hi,
+> From: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> Date: Mon, 30 Nov 2026 13:37:33 +0100
+>> diff --git a/net/core/xdp.c b/net/core/xdp.c
+>> index 1d679e8fd649..33a6740b411f 100644
+>> --- a/net/core/xdp.c
+>> +++ b/net/core/xdp.c
+>> @@ -738,33 +760,27 @@ static noinline bool xdp_copy_frags_from_zc(struct=
+ sk_buff *skb,
+>>   */
+>>  struct sk_buff *xdp_build_skb_from_zc(struct xdp_buff *xdp)
+>>  {
+>> +	u32 size =3D xdp->data_end - xdp->data_hard_start;
+>>  	const struct xdp_rxq_info *rxq =3D xdp->rxq;
+>>  	u32 len =3D xdp->data_end - xdp->data_meta;
+>> -	u32 truesize =3D xdp->frame_sz;
+>>  	struct sk_buff *skb =3D NULL;
+>>  	struct page_pool *pp;
+>>  	int metalen;
+>> -	void *data;
+>>=20=20
+>>  	if (!IS_ENABLED(CONFIG_PAGE_POOL))
+>>  		return NULL;
+>>=20=20
+>>  	local_lock_nested_bh(&system_page_pool.bh_lock);
+>>  	pp =3D this_cpu_read(system_page_pool.pool);
+>> -	data =3D page_pool_dev_alloc_va(pp, &truesize);
+>> -	if (unlikely(!data))
+>> -		goto out;
+>>=20=20
+>> -	skb =3D napi_build_skb(data, truesize);
+>> -	if (unlikely(!skb)) {
+>> -		page_pool_free_va(pp, data, true);
+>> +	skb =3D xdp_zc_alloc_head(pp, rxq->dev, size);
+>> +	if (unlikely(!skb))
+>>  		goto out;
+>> -	}
+>>=20=20
+>>  	skb_mark_for_recycle(skb);
+>
+> I'd move this call to the bottom of xdp_zc_alloc_head() -- kmalloc'd
+> skbs shouldn't be marked for PP recycling.
 
-Thanks for the second look.  Both in-scope High issues were already
-addressed by a follow-up patch sent later the same day:
+Thanks for the acks, Olek!
 
-  "net: ethernet: sunplus: spl2sw: fix further OF node leaks in
-   probe and remove"
-  Message-ID: <20261130071505.1232-1-zhaofeng2@cmss.chinamobile.com>
+I think we need to keep the mark here. A head from kmalloc can still
+carry pp frags from xdp_copy_frags_from_zc(). pp_recycle applies to
+those frags too, so marking only the pp head would make the kmalloc case
+bypass the pp release path.
 
-It drops port_np on every exit from the loop body (the two continue
-paths, the three goto out_unregister_dev paths, and after each
-successful iteration), drops phy_np on the -EPROBE_DEFER and
-init_netdev error exits, and drops mac->phy_node both in the
-out_unregister_dev unwind and in spl2sw_remove().  It applies on top
-of this v2.
-
-You are also right that the v2 commit message line about the
-post-loop error paths being "covered" only referred to the
-eth_ports_np reference; the follow-up patch covers the phy-handle
-references on those paths as described above.
-
-The remaining pre-existing issue (net_device registered before the
-driver-private fields, phydev and NAPI instances are set up) is a
-probe-ordering problem unrelated to the OF leaks; fixing it means
-deferring register_netdev() until after the NAPI/phy setup, which is
-beyond this series.  I can look into it separately if the maintainers
-want it addressed.
-
-Thanks,
-Zhao Feng
+The mark does not change how the head is freed. __alloc_skb() leaves
+head_frag clear, so skb_free_head() calls kfree() without checking
+pp_recycle.
 
 
+Bj=C3=B6rn
