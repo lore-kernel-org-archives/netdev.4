@@ -1,64 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796099045;
-	b=K5reRDN7+TgXhxwKCZmYYDzAnML05kp+SvDtmwewETCDbM6GgblFlZg1TQRxhWCxcK+B
-	 lPQ13Ka5pg9+pxc3hKnStvc6K41uKZwwr57FKH52VJe6mlh7QiFsKcb4YAshZV1zOrZj4
-	 dIkVhXDtIKEr2rFJ5pCKCFVRbJfqJY75glpfZtnzWov+8aF/2xgQb7i/v96mR0LUtiYJZ
-	 8P1QAJWD/NgVYSFeRzSwWWJTb0z+18h30x+ul1MmsUeQ/DfBR21wEUSuQTLMi26A4WMw5
-	 mFMPxkwfNHDXRtwpdWDZOHTPUKoSUWw7/uHRUA1dmcfwCOLaljTNIkAxjwUO13iGBNQ==
+	t=1796099829;
+	b=hZN5U1VpBoOOwkp1mLFILTRwUJeQHCpcP9xCWYbf+fkUizAqJixzecllM8o7ZHUVOtvO
+	 gh9jtj2SndUI1xezcURIlZQRgA7Ea0tLDn4PQ6eOo3/JOQaJSg5yM4rRWsUcSmnJbP49i
+	 NoH3GvDT4P5R1WI2zeUFpjJIJQwJmZxGheJhE/egD50KgwuMsXyNRIt4fJhUkE2ZW+6Qi
+	 xn6qcptEJ1VnHnIk+/yDihZGIFGhZHCh9UGucXNhF/rPPt/9IRA67AJFT4O4NzjW9XlqG
+	 ccy+8LSh6R1RDyAMxhZQ+8ZbKi5rqO2H2zVjQOVfq3UjFWQ09VKgHUSoJG5Z3e6ajSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796099045;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=vlcQpqAdNW9upQlarXFi1HxpSqD1aoYSnhoqp87fmOQ=;
-	b=dKMSTei0EauT2W0hvaUI3w5+wvqk6dWFkI+IMZg9fQqtcZR3/yHNjRqvrDVoHT4XpK2c
-	 pSXxAMFU6iA6iwYdjuM+yhHIVi74KlMbM75g6bizHYP6yqFeOsANt7KaJpalOZU9KEDaM
-	 kg+y1IMN/Pi27bPw21yl0RrAuoVeXdoX/0N74bGR5cOcOwti9j2c+4yMYkT2g+5k3GFUP
-	 YCCvvzsb8G7gKQ2YxIbxcBxUlP7jzFya3itQKRIs5Q8RxTcl/WGQRCmcmXH4RQuU/VRKH
-	 W5lu/EgseBoqi5r59spl4jwpbMvGYqz45sAEEnQ1MSidGvuQ///PXHHPCgWT/30fTFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099829;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xRNFrqvGnz/l8X4U3VNaq2y3kjRE03UdEtIOqk/0tgg=;
+	b=SYfsmg9Ynpdlwkjcd+xxEPMfIFbz3u9Du8FDjMRyr817I2FuyCq3de3JPUptNAtoPenR
+	 PnQ1Yfqj1ckCZikhlFqIwpvNVJUULJbpKPWiwjd9IQGgbhuu4R9TvRDMBeluWm8Q5HPMC
+	 iKkJ9i/q2K2wF3NkBRcqeA5yhtuW7sBRHUiqvod9v0PT4306YgL1+ZwgQdXP/hKHK9coW
+	 Tx5cT+IAOhmwmCSqOTOg05U8xkKU5fNsfPKKe1hxXTWlWIXdhoH5Ao05oV59mhA9s+e2Q
+	 X4H2m52mIR0LyXPgKk+cbNa+jFhA2qX7c3/CyKO04TjwOytmif8X25DIKU7Gmr9lMKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jC8N+Pz2;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F04MA/cb";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFC5606A325
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 04:24:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BFC5606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAEF606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 04:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jC8N+Pz2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=vl
-	cQpqAdNW9upQlarXFi1HxpSqD1aoYSnhoqp87fmOQ=; b=jC8N+Pz2lQtZZoonSb
-	DWPkOjJHkAD/H0uN2/E2lSmmkE/u83C/ZflglJAfM+3W9RZwMRLkKAWUBspGaAcM
-	adOrCY6z8HzJIu/H8zcFwo8EV6E4V6KIWwityKPzArdgOyZO6C/BITOxWKarS9Ar
-	STMadyP960VoULs/O+emlsr/Q=
-Received: from Precision-7960.. (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3_yStSw5rwvW2Lg--.24528S4;
-	Tue, 01 Dec 2026 12:23:17 +0800 (CST)
-From: Hans Zhang <18255117159@163.com>
-To: andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com
-Cc: linux@armlinux.org.uk,
-	netdev@vger.kernel.org,
-	Hans Zhang <18255117159@163.com>
-Subject: [PATCH v2 2/3] net: ethernet: smsc911x: propagate mdiobus_register() errors
-Date: Tue,  1 Dec 2026 12:23:01 +0800
-Message-ID: <20261201042302.846523-3-18255117159@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201042302.846523-1-18255117159@163.com>
-References: <20261201042302.846523-1-18255117159@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F04MA/cb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9384D1F00893;
+	Tue,  1 Dec 2026 04:37:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796099829;
+	bh=xRNFrqvGnz/l8X4U3VNaq2y3kjRE03UdEtIOqk/0tgg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=F04MA/cbwauZjo90f3rGrzD81ZNdoAlwRBH3t2gLAOipR1DfcpNf1FvDL8ZyJmupZ
+	 P4W47X3vxjPZevOiVbj+Cvz/Xwkyy2OdOeJCCfx+sWp8WyKel9r/7EnwIWRoeN8P3u
+	 YcuJWgcafqt9jUDlJIslmegJAWB0sYNUgxJ2XvjgDDbxobhU2ctShUlbQ+xAlfSQZ2
+	 KiXt9jj2+iyetvmbBK0IaJGU82pSP1hhGxcy+KSgOg8q3VCXl+Wtx6SqmcLoosziDC
+	 qWVibZovkK+4o2hNM04WnTwO3KY/SCs0amgXNbBZAAgz7kwYVW9s0Ab0F35Ge2D93y
+	 z4jJCz5vEvAQw==
+Subject:
+ Re: [PATCH net 1/2] net: airoha: fix NPU mailbox notification ordering
+From: netdev-bot+sashiko@kernel.org
+To: faliang.wang@airoha.com
+Cc: netdev@vger.kernel.org, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Date: Tue, 01 Dec 2026 04:37:08 +0000
+Message-ID: <179609982804.3146.10880112368695516095@kernel.org>
+In-Reply-To: <20261130034106.869059-2-faliang.wang@airoha.com>
+References: <20261130034106.869059-2-faliang.wang@airoha.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -68,38 +63,112 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_yStSw5rwvW2Lg--.24528S4
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKFykXry5Ar45WF13KryDZFb_yoWDGFXE9F
-	15uryfGFWUWFyakw48tr4ayr9FkF1DWrs5WrnYq3yft347ur45Xw1DZFyrJ3WkGr48AFWD
-	A3sIgFyxA347KjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_co2UUUUUU==
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BVeAmsOS7XvwgAA3T
 
-mdiobus_register() returns the actual error code.  Return it instead of
-converting every failure to the initial -ENXIO so the caller sees the
-real error and can handle -EPROBE_DEFER in board-file or out-of-tree
-setups that provide a reset GPIO lookup.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Signed-off-by: Hans Zhang <18255117159@163.com>
----
- drivers/net/ethernet/smsc/smsc911x.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Low priority / nit picks for your consideration:
 
-diff --git a/drivers/net/ethernet/smsc/smsc911x.c b/drivers/net/ethernet/smsc/smsc911x.c
-index 3ebd0664c697f..0d6d64b7c5010 100644
---- a/drivers/net/ethernet/smsc/smsc911x.c
-+++ b/drivers/net/ethernet/smsc/smsc911x.c
-@@ -1101,7 +1101,8 @@ static int smsc911x_mii_init(struct platform_device *pdev,
- 		pdata->mii_bus->phy_mask = ~(1 << 1);
- 	}
- 
--	if (mdiobus_register(pdata->mii_bus)) {
-+	err = mdiobus_register(pdata->mii_bus);
-+	if (err) {
- 		SMSC_WARN(pdata, probe, "Error registering mii bus");
- 		goto err_out_free_bus_2;
- 	}
+- [Low] net: airoha: malformed placeholder Fixes trailer in commit
+  message
+
+Pre-existing issues:
+- [Medium] airoha_npu_send_msg() maps the caller's buffer with
+  dma_map_single(..., DMA_BIDIRECTIONAL) and writes its bus address to…
+
+--
+
+net: airoha: fix NPU mailbox notification ordering
+
+This patch changes the write order in airoha_npu_send_msg(). The function
+information is now written to CTRL(3) before the CTRL(2) message counter
+is incremented. Incrementing that counter is what tells the NPU a new
+message is ready, so the NPU now sees the function information before the
+notification.
+
+> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
+> index edec6b1118956..7f7cdc2553ad4 100644
+> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+> @@ -178,10 +178,10 @@ static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+>
+>  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, dma_addr);
+>  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, size);
+> -	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
+> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
+>  	val = FIELD_PREP(MBOX_MSG_FUNC_ID, func_id) | MBOX_MSG_WAIT_RSP;
+>  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(3) + offset, val);
+> +	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
+> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
+>
+>  	ret = regmap_read_poll_timeout_atomic(npu->regmap,
+>  					      REG_CR_MBQ0_CTRL(3) + offset,
+
+[Severity: Low]
+The Fixes tag in the commit message still contains the template
+placeholder:
+
+  Fixes: REAL_LINUX_SHA ("EXACT_ORIGINAL_COMMIT_SUBJECT")
+
+That is not a valid trailer. checkpatch will flag it. The stable
+tooling also has no commit to match against, so this fix may not be
+picked up for the kernels that carry the original ordering.
+
+The history suggests that airoha_npu_send_msg() and the original
+CTRL(2)-then-CTRL(3) write sequence came in with the initial NPU
+support. If so, the tag should read:
+
+  Fixes: 23290c7bc190 ("net: airoha: Introduce Airoha NPU support")
+
+Could you confirm that this is the commit that introduced the problem
+and update the trailer in v2?
+
+[Severity: Medium]
+This is a pre-existing issue, not one introduced by this patch. What
+happens to the DMA buffer when this poll times out?
+
+After the CTRL(2) increment, the poll waits for MBOX_MSG_DONE with a
+timeout of 100 * MSEC_PER_SEC us, which is 100 ms. On -ETIMEDOUT the rest
+of airoha_npu_send_msg() runs as normal:
+
+	spin_unlock_bh(&npu->cores[core].lock);
+
+	dma_unmap_single(npu->dev, dma_addr, size, DMA_BIDIRECTIONAL);
+
+	return ret;
+
+On this path nothing tells the NPU to drop the message. CTRL(0) and
+CTRL(1) still hold the buffer address and size, and the counter is not
+rolled back.
+
+Every caller then frees the buffer, whatever the return value. For
+example, in airoha_npu_wlan_msg_send():
+
+	err = airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
+	kfree(wlan_data);
+
+The same holds for airoha_npu_wlan_msg_get(), airoha_npu_ppe_init(),
+airoha_npu_ppe_deinit(), airoha_npu_ppe_flush_sram_entries(),
+airoha_npu_foe_commit_entry() and airoha_npu_ppe_stats_setup().
+
+The NPU writes responses back into this buffer. Could it then DMA into
+memory that is already unmapped and freed, if the firmware finishes a
+timed-out request late?
+
+A later airoha_npu_send_msg() call would also overwrite CTRL(0), CTRL(1)
+and CTRL(3) while the earlier request might still be in progress.
+
+Whether the firmware actually completes a request after the host gives up
+cannot be confirmed from the kernel source alone.
+
+The follow-up patch in this series, "net: airoha: retry WLAN initialization
+commands", resends WLAN init commands after a failure, including
+-ETIMEDOUT, without any abort step. Does that make the timeout-then-reuse
+sequence more likely?
+
+Would it help to have an abort or ownership handshake with the NPU before
+unmapping and freeing the buffer on timeout?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130034106.869059-1-faliang.wang%40airoha.com
