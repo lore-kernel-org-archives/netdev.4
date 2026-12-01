@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129164;
-	b=TWYB2/vcS1ZHtxiULZDmZdfd5gto3i+Z4+lng7sWpzDzyBDfO12BjbCfiRYzNyWUAjqH
-	 4w3tik7pUGPDLTG451mMQU3wJ/uhQLHbZZhcIccJ98owInF7viGFdWaHL2d6nZp2koXMo
-	 xqakNkPapYcDcdBo6l7J/HJVIg0rxM0vBiZgyQS2lgsLH1+Ti3zoh3JYKsGD0msn1Jw32
-	 io28U9GMUzWNhgUe3s0Ch+UB13QlgeDeW9DJaL7Ilfmq3AxOrVmBJ4Ol/doLRp1/dPVAN
-	 Av1j5ANtru+nd5hZwEdbt/6kDQjYqaWhfYC3rq4GcC8D0w92Tbk8AyQvwMjvRMYxvQg==
+	t=1796129165;
+	b=WOSlnMgsyF+hTe82mOMO1ytIWXivFOlXmGjf1eIJMuAdhydZrfGXzGwJwUQ0NMJT+Vmc
+	 qFzKMmmm2t35Gqhta8oTSb6dtoGDoQSrsGXo76TIOVLrBhNlajkaqJA1U/tp3Q770akDc
+	 IkixzV0eWFpR8+h412Waq/bDmEsuj1DEaU8g1+T7+ZdnuHbdSPa2T0rEvdbmGV3vTWFHV
+	 lPU+NEznoOX7dfFeDwMnSQY3NoQf+6XA6nIrEZWqqHvgPD/mf+jQyOUNM+l3DlPhdYPX2
+	 agHm0xk+NuG8BIV9k442MicIaV5OgOV6X1QuBvaunElZ1iW7mogysYtNgwS0k/lV95A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129165;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=F96fICapvxRG4akSXVM1/wJFss/rrBO+xKBkMJecDGg=;
-	b=WyyqhlAeCFq2/g4uzboBcNuLBqSpobaaZs/ixRyFCHcQPfPqcnnXoC+5l5+qF3KfBkNH
-	 IBt71WZ6qvaoLI3cQjVzyajvy7cEeFDjQlrCb5sQs6GQp2wQ0FAaQ4KIiVJ1lYN9L/L0m
-	 Yp43XCmoUhZa4EaazY/jUvlI6RaFi/ODJ6s/xnmULNoGYVE3R2YaVc1NkZZE3QLi3KkZc
-	 E4jame0dBwH/T8HrhUSEoyeJcyyYdEsvFQj9kWMvCBHbxneIC3lQsEbQrZrbNJ/mC7EXn
-	 UbZDiBgh8rjkjynJEVoabE8utEFen5k8hUV4iRZ7Ae4s9VLBG7YsvYoheYpm9wcYWVQ==
+	bh=7uO5RpOziAPx3vd8tij9etAs9JmnZLFFQ5WK2I43uYo=;
+	b=BFEYm7azeOHqVdHA/raI2z+09/MLWBBPLlmhiJxF3w3R2zRxhswJVwIS61o7Oz58H+Sh
+	 OGxsJhjLVediTLiog356bLJWMNQxZjbeEH30wmfCfCZJQkh2I6kWGzIoIwyeoFLHNCqW8
+	 SBQmCqZHvd2KGUtiBjK7cfiAe6SoMDNUg5SomNnetwIPeUkmyJSayzhA9LEsyPesM43Le
+	 Tqd/dZcez8smKb1trymlelUZlEZlGX872qthdrCAv/eZxSp503wwks3Vc/AqKrFDTpqin
+	 +nAo+ka7Y/ZMAM8NaKrWD0p7k4YGC86G2imLgvysrShcYveiqGhfeHTGk+XctDICa/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chelsio.com;
 	spf=pass smtp.mailfrom=chelsio.com;
@@ -23,22 +23,22 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from stargate.chelsio.com (unknown [12.32.117.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5404460A2628
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5404460A2628
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC5F3606A693
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:45:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC5F3606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
 Received: from mehrangarh-blr-asicdesigners-com.asicdesigners.com (mehrangarh.blr.asicdesigners.com [10.193.185.169])
-	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6B1Ci7oW026690;
-	Tue, 1 Dec 2026 04:45:32 -0800
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6B1Ci7oU026690;
+	Tue, 1 Dec 2026 04:45:13 -0800
 From: Potnuri Bharat Teja <bharat@chelsio.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net, kuba@kernel.org, edumazet@google.com,
         pabeni@redhat.com, andrew+netdev@lunn.ch, bharat@chelsio.com,
         harshitha.vr@chelsio.com
-Subject: [PATCH net-next v6 08/12] cxgb4: Add T7 support to the filter infrastructure
-Date: Tue,  1 Dec 2026 17:15:52 -0500
-Message-Id: <20261201221556.251018-9-bharat@chelsio.com>
+Subject: [PATCH net-next v6 06/12] cxgb4: update PTP register access for T7
+Date: Tue,  1 Dec 2026 17:15:50 -0500
+Message-Id: <20261201221556.251018-7-bharat@chelsio.com>
 X-Mailer: git-send-email 2.39.1
 In-Reply-To: <20261201221556.251018-1-bharat@chelsio.com>
 References: <20261201221556.251018-1-bharat@chelsio.com>
@@ -53,367 +53,269 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-T7 changes a number of filter related register fields, firmware work
-request formats and CPL definitions.  Update the filter code to use
-the T7 encodings while preserving the existing behaviour on earlier
-adapters.
+The MAC_PORT_TX_TS_VAL_LO/HI registers moved within the port register
+block on T7, and the PTP clock sum is now read from the chip global
+MAC_PTP_SUM_LO/HI instead of a per port register.  Select the right
+registers by chip version.  The clock sum is read with
+t4_read_reg64(); the Tx timestamp is read as two 32-bit registers,
+as T7 MAC_PORT_TX_TS_VAL_LO is not 8-byte aligned.
 
-  - Use the T7 reply channel and queue number encodings in the
-    CPL_SET_TCB_FIELD requests sent for filters.
-  - Validate filter specifications against the T7 TP filter field
-    bits, which moved by one position in TP_VLAN_PRI_MAP.
-  - Build hash filter CPL_ACT_OPEN_REQ/CPL_ACT_OPEN_REQ6 requests with
-    the T7 CPL layout and T7 filter tuple encoding.  On T7 the Tx and
-    Rx channel are a single channel carried in opt0, so the legacy
-    opt2 RX_CHANNEL field is left 0.  The requests are zeroed before
-    they are filled in.
-  - Treat CLIP handling for IPv6 filters and the hash filter
-    configuration checks as T6 and later rather than T6 only.
-  - cxgb4_create_server_filter() decides whether to match on the
-    ingress port and protocol from the per chip tuple shifts computed
-    in t4_init_tp_params() instead of the T4-T6 TP_VLAN_PRI_MAP bits.
+PTP port register accesses and the port ID of the PTP firmware
+commands (Rx redirect, Rx timestamping mode and Tx type) now use the
+logical port number (pi->lport), as does the channel of the Rx
+redirect command.
+
+On transmit, ptp_classify_raw() replaces the open coded IPv4/UDP
+test.  Only untagged IPv4/UDP event messages are timestamped, as
+those are the only ones whose looped back copy cxgb4_ptp_is_ptp_rx()
+recognises.  A PTP packet is sent on the PTP Tx queue and timestamped
+only if it fits in an immediate work request (is_eth_imm()); the
+timestamp is read back through adap->ptp_tx_skb, which the SGL path
+would orphan and leave DMA mapped.  The PTP Tx slot is claimed only
+after the queue credit and DMA mapping checks, so a failed transmit no
+longer leaves adap->ptp_tx_skb set and blocks later PTP packets.
+
+On receive, cxgb4_ptp_is_ptp_rx() checks the IPv4 header length and
+the packet length before reading the looped back packet, and
+t4_systim_to_hwstamp() checks that a received PTP event packet holds a
+MAC header and finds the PTP header of an IEEE 802.3 (ETH_P_1588)
+packet right after it.
 
 Signed-off-by: Potnuri Bharat Teja <bharat@chelsio.com>
 ---
- .../net/ethernet/chelsio/cxgb4/cxgb4_filter.c | 221 ++++++++++++------
- .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |   8 +-
- 2 files changed, 155 insertions(+), 74 deletions(-)
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  6 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_ptp.c    | 65 ++++++++++++-------
+ drivers/net/ethernet/chelsio/cxgb4/sge.c      | 32 +++++++--
+ drivers/net/ethernet/chelsio/cxgb4/t4_regs.h  |  1 +
+ 4 files changed, 71 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c
-index 657d96b9e2f6..839cd1ffde10 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c
-@@ -66,9 +66,14 @@ static int set_tcb_field(struct adapter *adap, struct filter_entry *f,
- 
- 	req = (struct cpl_set_tcb_field *)__skb_put_zero(skb, sizeof(*req));
- 	INIT_TP_WR_CPL(req, CPL_SET_TCB_FIELD, ftid);
--	req->reply_ctrl = htons(REPLY_CHAN_V(0) |
--				QUEUENO_V(adap->sge.fw_evtq.abs_id) |
--				NO_REPLY_V(no_reply));
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		req->reply_ctrl = htons(T7_REPLY_CHAN_V(0) |
-+					T7_QUEUENO_V(adap->sge.fw_evtq.abs_id) |
-+					NO_REPLY_V(no_reply));
-+	else
-+		req->reply_ctrl = htons(REPLY_CHAN_V(0) |
-+					QUEUENO_V(adap->sge.fw_evtq.abs_id) |
-+					NO_REPLY_V(no_reply));
- 	req->word_cookie = htons(TCB_WORD_V(word) | TCB_COOKIE_V(ftid));
- 	req->mask = cpu_to_be64(mask);
- 	req->val = cpu_to_be64(val);
-@@ -249,32 +254,53 @@ static int validate_filter(struct net_device *dev,
- 			   struct ch_filter_specification *fs)
- {
- 	struct adapter *adapter = netdev2adap(dev);
--	u32 fconf, iconf;
-+	u32 fconf, iconf, chip_ver;
- 
-+	chip_ver = CHELSIO_CHIP_VERSION(adapter->params.chip);
- 	/* Check for unconfigured fields being used. */
- 	iconf = adapter->params.tp.ingress_config;
- 	fconf = fs->hash ? adapter->params.tp.filter_mask :
- 			   adapter->params.tp.vlan_pri_map;
- 
--	if (unsupported(fconf, FCOE_F, fs->val.fcoe, fs->mask.fcoe) ||
--	    unsupported(fconf, PORT_F, fs->val.iport, fs->mask.iport) ||
--	    unsupported(fconf, TOS_F, fs->val.tos, fs->mask.tos) ||
--	    unsupported(fconf, ETHERTYPE_F, fs->val.ethtype,
--			fs->mask.ethtype) ||
--	    unsupported(fconf, MACMATCH_F, fs->val.macidx, fs->mask.macidx) ||
--	    unsupported(fconf, MPSHITTYPE_F, fs->val.matchtype,
--			fs->mask.matchtype) ||
--	    unsupported(fconf, FRAGMENTATION_F, fs->val.frag, fs->mask.frag) ||
--	    unsupported(fconf, PROTOCOL_F, fs->val.proto, fs->mask.proto) ||
--	    unsupported(fconf, VNIC_ID_F, fs->val.pfvf_vld,
--			fs->mask.pfvf_vld) ||
--	    unsupported(fconf, VNIC_ID_F, fs->val.ovlan_vld,
--			fs->mask.ovlan_vld) ||
--	    unsupported(fconf, VNIC_ID_F, fs->val.encap_vld,
--			fs->mask.encap_vld) ||
--	    unsupported(fconf, VLAN_F, fs->val.ivlan_vld, fs->mask.ivlan_vld))
--		return -EOPNOTSUPP;
--
-+	if (chip_ver >= CHELSIO_T7) {
-+		if (unsupported(fconf, T7_FCOE_F, fs->val.fcoe, fs->mask.fcoe) ||
-+		    unsupported(fconf, T7_PORT_F, fs->val.iport, fs->mask.iport) ||
-+		    unsupported(fconf, T7_TOS_F, fs->val.tos, fs->mask.tos) ||
-+		    unsupported(fconf, T7_ETHERTYPE_F, fs->val.ethtype,
-+				fs->mask.ethtype) ||
-+		    unsupported(fconf, T7_MACMATCH_F, fs->val.macidx, fs->mask.macidx) ||
-+		    unsupported(fconf, T7_MPSHITTYPE_F, fs->val.matchtype,
-+				fs->mask.matchtype) ||
-+		    unsupported(fconf, T7_FRAGMENTATION_F, fs->val.frag, fs->mask.frag) ||
-+		    unsupported(fconf, T7_PROTOCOL_F, fs->val.proto, fs->mask.proto) ||
-+		    unsupported(fconf, T7_VNIC_ID_F, fs->val.pfvf_vld,
-+				fs->mask.pfvf_vld) ||
-+		    unsupported(fconf, T7_VNIC_ID_F, fs->val.ovlan_vld,
-+				fs->mask.ovlan_vld) ||
-+		    unsupported(fconf, T7_VNIC_ID_F, fs->val.encap_vld,
-+				fs->mask.encap_vld) ||
-+		    unsupported(fconf, T7_VLAN_F, fs->val.ivlan_vld, fs->mask.ivlan_vld))
-+			return -EOPNOTSUPP;
-+	} else {
-+		if (unsupported(fconf, FCOE_F, fs->val.fcoe, fs->mask.fcoe) ||
-+		    unsupported(fconf, PORT_F, fs->val.iport, fs->mask.iport) ||
-+		    unsupported(fconf, TOS_F, fs->val.tos, fs->mask.tos) ||
-+		    unsupported(fconf, ETHERTYPE_F, fs->val.ethtype,
-+				fs->mask.ethtype) ||
-+		    unsupported(fconf, MACMATCH_F, fs->val.macidx, fs->mask.macidx) ||
-+		    unsupported(fconf, MPSHITTYPE_F, fs->val.matchtype,
-+				fs->mask.matchtype) ||
-+		    unsupported(fconf, FRAGMENTATION_F, fs->val.frag, fs->mask.frag) ||
-+		    unsupported(fconf, PROTOCOL_F, fs->val.proto, fs->mask.proto) ||
-+		    unsupported(fconf, VNIC_ID_F, fs->val.pfvf_vld,
-+				fs->mask.pfvf_vld) ||
-+		    unsupported(fconf, VNIC_ID_F, fs->val.ovlan_vld,
-+				fs->mask.ovlan_vld) ||
-+		    unsupported(fconf, VNIC_ID_F, fs->val.encap_vld,
-+				fs->mask.encap_vld) ||
-+		    unsupported(fconf, VLAN_F, fs->val.ivlan_vld, fs->mask.ivlan_vld))
-+			return -EOPNOTSUPP;
-+	}
- 	/* T4 inconveniently uses the same FT_VNIC_ID_W bits for both the Outer
- 	 * VLAN Tag and PF/VF/VFvld fields based on VNIC_F being set
- 	 * in TP_INGRESS_CONFIG.  Hense the somewhat crazy checks
-@@ -993,7 +1019,9 @@ void clear_filter(struct adapter *adap, struct filter_entry *f)
- 		t4_free_encap_mac_filt(adap, pi->viid,
- 				       f->fs.val.ovlan & 0x1ff, 0);
- 
--	if ((f->fs.hash || is_t6(adap->params.chip)) && f->fs.type)
-+	if ((f->fs.hash ||
-+	     (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T6)) &&
-+	     f->fs.type)
- 		cxgb4_clip_release(f->dev, (const u32 *)&f->fs.val.lip, 1);
- 
- 	/* The zeroing of the filter rule below clears the filter valid,
-@@ -1292,24 +1320,33 @@ static u64 hash_filter_ntuple(struct ch_filter_specification *fs,
- 	return ntuple;
- }
- 
-+/* RX channel for the CPL_ACT_OPEN_REQ opt2 RX_CHANNEL field. On T7 the
-+ * Tx and Rx channel are a single "Channel" carried in opt0, and the 1 bit
-+ * legacy RX_CHANNEL field is deprecated and must be 0. T7 has up to 4
-+ * channels, which would also overflow into CCTRL_ECN.
-+ */
-+static u32 cxgb4_hash_filter_rx_chan(struct adapter *adap, struct filter_entry *f)
-+{
-+	if (CHELSIO_CHIP_VERSION(adap->params.chip) >= CHELSIO_T7)
-+		return 0;
-+
-+	return cxgb4_port_e2cchan(f->dev);
-+}
-+
- static void mk_act_open_req6(struct filter_entry *f, struct sk_buff *skb,
- 			     unsigned int qid_filterid, struct adapter *adap)
- {
- 	struct cpl_t6_act_open_req6 *t6req = NULL;
-+	struct cpl_t7_act_open_req6 *t7req = NULL;
- 	struct cpl_act_open_req6 *req = NULL;
-+	u32 chip_ver;
-+	__be32 opt2;
-+	__be64 opt0;
- 
--	t6req = (struct cpl_t6_act_open_req6 *)__skb_put(skb, sizeof(*t6req));
--	INIT_TP_WR(t6req, 0);
--	req = (struct cpl_act_open_req6 *)t6req;
--	OPCODE_TID(req) = htonl(MK_OPCODE_TID(CPL_ACT_OPEN_REQ6, qid_filterid));
--	req->local_port = cpu_to_be16(f->fs.val.lport);
--	req->peer_port = cpu_to_be16(f->fs.val.fport);
--	req->local_ip_hi = *(__be64 *)(&f->fs.val.lip);
--	req->local_ip_lo = *(((__be64 *)&f->fs.val.lip) + 1);
--	req->peer_ip_hi = *(__be64 *)(&f->fs.val.fip);
--	req->peer_ip_lo = *(((__be64 *)&f->fs.val.fip) + 1);
--	req->opt0 = cpu_to_be64(NAGLE_V(f->fs.newvlan == VLAN_REMOVE ||
--					f->fs.newvlan == VLAN_REWRITE) |
-+	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
-+
-+	opt0 = cpu_to_be64(NAGLE_V(f->fs.newvlan == VLAN_REMOVE ||
-+				   f->fs.newvlan == VLAN_REWRITE) |
- 				DELACK_V(f->fs.hitcnts) |
- 				L2T_IDX_V(f->l2t ? f->l2t->idx : 0) |
- 				SMAC_SEL_V((cxgb4_port_viid(f->dev) &
-@@ -1319,52 +1356,90 @@ static void mk_act_open_req6(struct filter_entry *f, struct sk_buff *skb,
- 				ULP_MODE_V(f->fs.nat_mode ?
- 					   ULP_MODE_TCPDDP : ULP_MODE_NONE) |
- 				TCAM_BYPASS_F | NON_OFFLOAD_F);
--	t6req->params = cpu_to_be64(FILTER_TUPLE_V(hash_filter_ntuple(&f->fs,
--								      f->dev)));
--	t6req->opt2 = htonl(RSS_QUEUE_VALID_F |
--			    RSS_QUEUE_V(f->fs.iq) |
--			    TX_QUEUE_V(f->fs.nat_mode) |
--			    T5_OPT_2_VALID_F |
--			    RX_CHANNEL_V(cxgb4_port_e2cchan(f->dev)) |
--			    PACE_V((f->fs.maskhash) |
-+	opt2 = cpu_to_be32(RSS_QUEUE_VALID_F |
-+			   RSS_QUEUE_V(f->fs.iq) |
-+			   TX_QUEUE_V(f->fs.nat_mode) |
-+			   T5_OPT_2_VALID_F |
-+			   RX_CHANNEL_V(cxgb4_hash_filter_rx_chan(adap, f)) |
-+			   PACE_V((f->fs.maskhash) |
- 				   ((f->fs.dirsteerhash) << 1)));
-+
-+	if (chip_ver >= CHELSIO_T7) {
-+		t7req = (struct cpl_t7_act_open_req6 *)__skb_put_zero(skb, sizeof(*t7req));
-+		INIT_TP_WR(t7req, 0);
-+		req = (struct cpl_act_open_req6 *)t7req;
-+		t7req->opt0 = opt0;
-+		t7req->opt2 = opt2;
-+		t7req->params = cpu_to_be64(T7_FILTER_TUPLE_V(hash_filter_ntuple(&f->fs, f->dev)));
-+	} else {
-+		t6req = (struct cpl_t6_act_open_req6 *)__skb_put_zero(skb, sizeof(*t6req));
-+		INIT_TP_WR(t6req, 0);
-+		req = (struct cpl_act_open_req6 *)t6req;
-+		t6req->opt0 = opt0;
-+		t6req->opt2 = opt2;
-+		t6req->params = cpu_to_be64(FILTER_TUPLE_V(hash_filter_ntuple(&f->fs, f->dev)));
-+	}
-+
-+	OPCODE_TID(req) = htonl(MK_OPCODE_TID(CPL_ACT_OPEN_REQ6, qid_filterid));
-+	req->local_port = cpu_to_be16(f->fs.val.lport);
-+	req->peer_port = cpu_to_be16(f->fs.val.fport);
-+	req->local_ip_hi = *(__be64 *)(&f->fs.val.lip);
-+	req->local_ip_lo = *(((__be64 *)&f->fs.val.lip) + 1);
-+	req->peer_ip_hi = *(__be64 *)(&f->fs.val.fip);
-+	req->peer_ip_lo = *(((__be64 *)&f->fs.val.fip) + 1);
- }
- 
- static void mk_act_open_req(struct filter_entry *f, struct sk_buff *skb,
- 			    unsigned int qid_filterid, struct adapter *adap)
- {
- 	struct cpl_t6_act_open_req *t6req = NULL;
-+	struct cpl_t7_act_open_req *t7req = NULL;
- 	struct cpl_act_open_req *req = NULL;
-+	u32 chip_ver;
-+	__be32 opt2;
-+	__be64 opt0;
-+
-+	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
-+
-+	opt0 = cpu_to_be64(NAGLE_V(f->fs.newvlan == VLAN_REMOVE ||
-+				   f->fs.newvlan == VLAN_REWRITE) |
-+			   DELACK_V(f->fs.hitcnts) |
-+			   L2T_IDX_V(f->l2t ? f->l2t->idx : 0) |
-+			   SMAC_SEL_V((cxgb4_port_viid(f->dev) &
-+				       0x7F) << 1) |
-+			   TX_CHAN_V(f->fs.eport) |
-+			   NO_CONG_V(f->fs.rpttid) |
-+			   ULP_MODE_V(f->fs.nat_mode ?
-+				      ULP_MODE_TCPDDP : ULP_MODE_NONE) |
-+			   TCAM_BYPASS_F | NON_OFFLOAD_F);
-+	opt2 = cpu_to_be32(RSS_QUEUE_VALID_F |
-+			   RSS_QUEUE_V(f->fs.iq) |
-+			   TX_QUEUE_V(f->fs.nat_mode) |
-+			   T5_OPT_2_VALID_F |
-+			   RX_CHANNEL_V(cxgb4_hash_filter_rx_chan(adap, f)) |
-+			   PACE_V((f->fs.maskhash) |
-+				  ((f->fs.dirsteerhash) << 1)));
-+	if (chip_ver >= CHELSIO_T7) {
-+		t7req = (struct cpl_t7_act_open_req *)__skb_put_zero(skb, sizeof(*t7req));
-+		INIT_TP_WR(t7req, 0);
-+		req = (struct cpl_act_open_req *)t7req;
-+		t7req->opt0 = opt0;
-+		t7req->opt2 = opt2;
-+		t7req->params = cpu_to_be64(T7_FILTER_TUPLE_V(hash_filter_ntuple(&f->fs, f->dev)));
-+	} else {
-+		t6req = (struct cpl_t6_act_open_req *)__skb_put_zero(skb, sizeof(*t6req));
-+		INIT_TP_WR(t6req, 0);
-+		req = (struct cpl_act_open_req *)t6req;
-+		t6req->opt0 = opt0;
-+		t6req->opt2 = opt2;
-+		t6req->params = cpu_to_be64(FILTER_TUPLE_V(hash_filter_ntuple(&f->fs, f->dev)));
-+	}
- 
--	t6req = (struct cpl_t6_act_open_req *)__skb_put(skb, sizeof(*t6req));
--	INIT_TP_WR(t6req, 0);
--	req = (struct cpl_act_open_req *)t6req;
- 	OPCODE_TID(req) = htonl(MK_OPCODE_TID(CPL_ACT_OPEN_REQ, qid_filterid));
- 	req->local_port = cpu_to_be16(f->fs.val.lport);
- 	req->peer_port = cpu_to_be16(f->fs.val.fport);
- 	memcpy(&req->local_ip, f->fs.val.lip, 4);
- 	memcpy(&req->peer_ip, f->fs.val.fip, 4);
--	req->opt0 = cpu_to_be64(NAGLE_V(f->fs.newvlan == VLAN_REMOVE ||
--					f->fs.newvlan == VLAN_REWRITE) |
--				DELACK_V(f->fs.hitcnts) |
--				L2T_IDX_V(f->l2t ? f->l2t->idx : 0) |
--				SMAC_SEL_V((cxgb4_port_viid(f->dev) &
--					    0x7F) << 1) |
--				TX_CHAN_V(f->fs.eport) |
--				NO_CONG_V(f->fs.rpttid) |
--				ULP_MODE_V(f->fs.nat_mode ?
--					   ULP_MODE_TCPDDP : ULP_MODE_NONE) |
--				TCAM_BYPASS_F | NON_OFFLOAD_F);
--
--	t6req->params = cpu_to_be64(FILTER_TUPLE_V(hash_filter_ntuple(&f->fs,
--								      f->dev)));
--	t6req->opt2 = htonl(RSS_QUEUE_VALID_F |
--			    RSS_QUEUE_V(f->fs.iq) |
--			    TX_QUEUE_V(f->fs.nat_mode) |
--			    T5_OPT_2_VALID_F |
--			    RX_CHANNEL_V(cxgb4_port_e2cchan(f->dev)) |
--			    PACE_V((f->fs.maskhash) |
--				   ((f->fs.dirsteerhash) << 1)));
- }
- 
- static int cxgb4_set_hash_filter(struct net_device *dev,
-@@ -1461,7 +1536,8 @@ static int cxgb4_set_hash_filter(struct net_device *dev,
- 		}
- 	}
- 
--	size = sizeof(struct cpl_t6_act_open_req);
-+	/* Large enough for every CPL_ACT_OPEN_REQ variant built below */
-+	size = sizeof(struct cpl_t7_act_open_req6);
- 	if (f->fs.type) {
- 		ret = cxgb4_clip_get(f->dev, (const u32 *)&f->fs.val.lip, 1);
- 		if (ret)
-@@ -1663,7 +1739,7 @@ int __cxgb4_set_filter(struct net_device *dev, int ftid,
- 	if (ret)
- 		goto free_tid;
- 
--	if (is_t6(adapter->params.chip) && fs->type &&
-+	if (chip_ver >= CHELSIO_T6 && fs->type &&
- 	    ipv6_addr_type((const struct in6_addr *)fs->val.lip) !=
- 	    IPV6_ADDR_ANY) {
- 		ret = cxgb4_clip_get(dev, (const u32 *)&fs->val.lip, 1);
-@@ -2140,12 +2216,13 @@ void filter_rpl(struct adapter *adap, const struct cpl_set_tcb_rpl *rpl)
- 
- void init_hash_filter(struct adapter *adap)
- {
--	u32 reg;
-+	u32 reg, chip_ver;
- 
-+	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
- 	/* On T6, verify the necessary register configs and warn the user in
- 	 * case of improper config
- 	 */
--	if (is_t6(adap->params.chip)) {
-+	if (chip_ver >= CHELSIO_T6) {
- 		if (is_offload(adap)) {
- 			if (!(t4_read_reg(adap, TP_GLOBAL_CONFIG_A)
- 			   & ACTIVEFILTERCOUNTS_F)) {
 diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-index db018947d021..33ae94a975c9 100644
+index 11e0479db7b4..db018947d021 100644
 --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
 +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-@@ -2925,13 +2925,17 @@ int cxgb4_create_server_filter(const struct net_device *dev, unsigned int stid,
- 			f->fs.val.lip[i] = val[i];
- 			f->fs.mask.lip[i] = ~0;
- 		}
--		if (adap->params.tp.vlan_pri_map & PORT_F) {
-+		/* The *_shift values are computed per chip in
-+		 * t4_init_tp_params() and are < 0 when the field is not part
-+		 * of the filter tuple.
-+		 */
-+		if (adap->params.tp.port_shift >= 0) {
- 			f->fs.val.iport = port;
- 			f->fs.mask.iport = mask;
- 		}
+@@ -3071,10 +3071,10 @@ static int cxgb_hwtstamp_set(struct net_device *dev,
+ 		break;
+ 	case HWTSTAMP_FILTER_PTP_V1_L4_EVENT:
+ 	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
+-		cxgb4_ptprx_timestamping(pi, pi->port_id, PTP_TS_L4);
++		cxgb4_ptprx_timestamping(pi, pi->lport, PTP_TS_L4);
+ 		break;
+ 	case HWTSTAMP_FILTER_PTP_V2_EVENT:
+-		cxgb4_ptprx_timestamping(pi, pi->port_id, PTP_TS_L2_L4);
++		cxgb4_ptprx_timestamping(pi, pi->lport, PTP_TS_L2_L4);
+ 		break;
+ 	case HWTSTAMP_FILTER_ALL:
+ 	case HWTSTAMP_FILTER_PTP_V1_L4_SYNC:
+@@ -3089,7 +3089,7 @@ static int cxgb_hwtstamp_set(struct net_device *dev,
+ 
+ 	if (config->tx_type == HWTSTAMP_TX_OFF &&
+ 	    config->rx_filter == HWTSTAMP_FILTER_NONE) {
+-		if (cxgb4_ptp_txtype(adapter, pi->port_id) >= 0)
++		if (cxgb4_ptp_txtype(adapter, pi->lport) >= 0)
+ 			pi->ptp_enable = false;
  	}
  
--	if (adap->params.tp.vlan_pri_map & PROTOCOL_F) {
-+	if (adap->params.tp.protocol_shift >= 0) {
- 		f->fs.val.proto = IPPROTO_TCP;
- 		f->fs.mask.proto = ~0;
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
+index cbd06d9b95d4..abc817525f0c 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ptp.c
+@@ -54,17 +54,15 @@
+  * cxgb4_ptp_is_ptp_tx - determine whether TX packet is PTP or not
+  * @skb: skb of outgoing ptp request
+  *
++ * Return: true if @skb is an untagged IPv4/UDP PTP event message, the only
++ * kind whose looped back copy cxgb4_ptp_is_ptp_rx() recognises.
+  */
+ bool cxgb4_ptp_is_ptp_tx(struct sk_buff *skb)
+ {
+-	struct udphdr *uh;
++	unsigned int ptp_class = ptp_classify_raw(skb);
+ 
+-	uh = udp_hdr(skb);
+-	return skb->len >= PTP_MIN_LENGTH &&
+-		skb->len <= PTP_IN_TRANSMIT_PACKET_MAXNUM &&
+-		likely(skb->protocol == htons(ETH_P_IP)) &&
+-		ip_hdr(skb)->protocol == IPPROTO_UDP &&
+-		uh->dest == htons(PTP_EVENT_PORT);
++	return (ptp_class & (PTP_CLASS_PMASK | PTP_CLASS_VLAN)) ==
++	       PTP_CLASS_IPV4;
+ }
+ 
+ bool is_ptp_enabled(struct sk_buff *skb, struct net_device *dev)
+@@ -83,11 +81,24 @@ bool is_ptp_enabled(struct sk_buff *skb, struct net_device *dev)
+  */
+ bool cxgb4_ptp_is_ptp_rx(struct sk_buff *skb)
+ {
+-	struct udphdr *uh = (struct udphdr *)(skb->data + ETH_HLEN +
+-					      IPV4_HLEN(skb->data));
+-
+-	return  uh->dest == htons(PTP_EVENT_PORT) &&
+-		uh->source == htons(PTP_EVENT_PORT);
++	struct ethhdr *eth = (struct ethhdr *)skb->data;
++	struct udphdr *uh;
++	struct iphdr *iph;
++	unsigned int ihl;
++
++	if (skb_headlen(skb) < ETH_HLEN + sizeof(*iph) ||
++	    eth->h_proto != htons(ETH_P_IP))
++		return false;
++
++	iph = (struct iphdr *)(skb->data + ETH_HLEN);
++	ihl = iph->ihl * 4;
++	if (ihl < sizeof(*iph) || iph->protocol != IPPROTO_UDP ||
++	    skb_headlen(skb) < ETH_HLEN + ihl + sizeof(*uh))
++		return false;
++
++	uh = (struct udphdr *)(skb->data + ETH_HLEN + ihl);
++	return uh->dest == htons(PTP_EVENT_PORT) &&
++	       uh->source == htons(PTP_EVENT_PORT);
+ }
+ 
+ /**
+@@ -99,16 +110,23 @@ bool cxgb4_ptp_is_ptp_rx(struct sk_buff *skb)
+ void cxgb4_ptp_read_hwstamp(struct adapter *adapter, struct port_info *pi)
+ {
+ 	struct skb_shared_hwtstamps *skb_ts = NULL;
++	u32 lo_reg, hi_reg;
+ 	u64 tx_ts;
+ 
+ 	skb_ts = skb_hwtstamps(adapter->ptp_tx_skb);
+ 
+-	tx_ts = t4_read_reg(adapter,
+-			    T5_PORT_REG(pi->port_id, MAC_PORT_TX_TS_VAL_LO));
++	if (CHELSIO_CHIP_VERSION(adapter->params.chip) >= CHELSIO_T7) {
++		lo_reg = T7_PORT_REG(pi->lport, T7_MAC_PORT_TX_TS_VAL_LO);
++		hi_reg = T7_PORT_REG(pi->lport, T7_MAC_PORT_TX_TS_VAL_HI);
++	} else {
++		lo_reg = T5_PORT_REG(pi->lport, MAC_PORT_TX_TS_VAL_LO);
++		hi_reg = T5_PORT_REG(pi->lport, MAC_PORT_TX_TS_VAL_HI);
++	}
++
++	/* T7 TX_TS_VAL_LO is not 8-byte aligned, use two 32-bit reads */
++	tx_ts = t4_read_reg(adapter, lo_reg);
++	tx_ts |= (u64)t4_read_reg(adapter, hi_reg) << 32;
+ 
+-	tx_ts |= (u64)t4_read_reg(adapter,
+-				  T5_PORT_REG(pi->port_id,
+-					      MAC_PORT_TX_TS_VAL_HI)) << 32;
+ 	skb_ts->hwtstamp = ns_to_ktime(tx_ts);
+ 	skb_tstamp_tx(adapter->ptp_tx_skb, skb_ts);
+ 	dev_kfree_skb_any(adapter->ptp_tx_skb);
+@@ -179,11 +197,11 @@ int cxgb4_ptp_redirect_rx_packet(struct adapter *adapter, struct port_info *pi)
+ 	c.op_to_portid = cpu_to_be32(FW_CMD_OP_V(FW_PTP_CMD) |
+ 				     FW_CMD_REQUEST_F |
+ 				     FW_CMD_WRITE_F |
+-				     FW_PTP_CMD_PORTID_V(pi->port_id));
++				     FW_PTP_CMD_PORTID_V(pi->lport));
+ 
+ 	c.retval_len16 = cpu_to_be32(FW_CMD_LEN16_V(sizeof(c) / 16));
+ 	c.u.init.sc = FW_PTP_SC_RDRX_TYPE;
+-	c.u.init.txchan = pi->tx_chan;
++	c.u.init.txchan = pi->lport;
+ 	c.u.init.absid = cpu_to_be16(receive_q->rspq.abs_id);
+ 
+ 	err = t4_wr_mbox(adapter, adapter->mbox, &c, sizeof(c), NULL);
+@@ -319,9 +337,10 @@ static int cxgb4_ptp_gettime(struct ptp_clock_info *ptp, struct timespec64 *ts)
+ 					       ptp_clock_info);
+ 	u64 ns;
+ 
+-	ns = t4_read_reg(adapter, T5_PORT_REG(0, MAC_PORT_PTP_SUM_LO_A));
+-	ns |= (u64)t4_read_reg(adapter,
+-			       T5_PORT_REG(0, MAC_PORT_PTP_SUM_HI_A)) << 32;
++	if (CHELSIO_CHIP_VERSION(adapter->params.chip) >= CHELSIO_T7)
++		ns = t4_read_reg64(adapter, MAC_PTP_SUM_LO_A);
++	else
++		ns = t4_read_reg64(adapter, T5_PORT_REG(0, MAC_PORT_PTP_SUM_LO_A));
+ 
+ 	/* convert to timespec*/
+ 	*ts = ns_to_timespec64(ns);
+@@ -432,7 +451,7 @@ void cxgb4_ptp_init(struct adapter *adapter)
+ 	spin_lock_init(&adapter->ptp_lock);
+ 
+ 	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_clock_info,
+-						&adapter->pdev->dev);
++						adapter->pdev_dev);
+ 	if (IS_ERR_OR_NULL(adapter->ptp_clock)) {
+ 		adapter->ptp_clock = NULL;
+ 		dev_err(adapter->pdev_dev,
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/sge.c b/drivers/net/ethernet/chelsio/cxgb4/sge.c
+index 71d936810696..b33ded33a9f2 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/sge.c
++++ b/drivers/net/ethernet/chelsio/cxgb4/sge.c
+@@ -1529,13 +1529,18 @@ static netdev_tx_t cxgb4_eth_xmit(struct sk_buff *skb, struct net_device *dev)
+ #endif /* CHELSIO_TLS_DEVICE */
+ 
+ 	qidx = skb_get_queue_mapping(skb);
++	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
++
++	/* A PTP packet is timestamped only if it fits in an immediate work
++	 * request: the timestamp is read back through adap->ptp_tx_skb, which
++	 * the SGL path would orphan and keep mapped.
++	 */
++	if (ptp_enabled && (skb_is_gso(skb) || !is_eth_imm(skb, chip_ver)))
++		ptp_enabled = false;
++
+ 	if (ptp_enabled) {
+-		if (!(adap->ptp_tx_skb)) {
+-			skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
+-			adap->ptp_tx_skb = skb_get(skb);
+-		} else {
++		if (adap->ptp_tx_skb)
+ 			goto out_free;
+-		}
+ 		q = &adap->sge.ptptxq;
+ 	} else {
+ 		q = &adap->sge.ethtxq[qidx + pi->first_qset];
+@@ -1550,7 +1555,6 @@ static netdev_tx_t cxgb4_eth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		goto out_free;
+ #endif /* CONFIG_CHELSIO_T4_FCOE */
+ 
+-	chip_ver = CHELSIO_CHIP_VERSION(adap->params.chip);
+ 	flits = calc_tx_flits(skb, chip_ver);
+ 	ndesc = flits_to_desc(flits);
+ 	credits = txq_avail(&q->q) - ndesc;
+@@ -1581,6 +1585,12 @@ static netdev_tx_t cxgb4_eth_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		goto out_free;
  	}
+ 
++	/* Claim the PTP Tx slot only once nothing can fail any more */
++	if (ptp_enabled) {
++		skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
++		adap->ptp_tx_skb = skb_get(skb);
++	}
++
+ 	wr_mid = FW_WR_LEN16_V(DIV_ROUND_UP(flits, 2));
+ 	if (unlikely(credits < ETHTXQ_STOP_THRES)) {
+ 		/* After we're done injecting the Work Request for this
+@@ -3509,7 +3519,15 @@ static noinline int t4_systim_to_hwstamp(struct adapter *adapter,
+ 
+ 	data = skb->data + sizeof(*cpl);
+ 	skb_pull(skb, 2 * sizeof(u64) + sizeof(struct cpl_rx_mps_pkt));
+-	offset = ETH_HLEN + IPV4_HLEN(skb->data) + UDP_HLEN;
++
++	if (skb->len < ETH_HLEN)
++		return RX_PTP_PKT_ERR;
++
++	/* IEEE 802.3 PTP carries the PTP message right after the MAC header */
++	if (((struct ethhdr *)skb->data)->h_proto == htons(ETH_P_1588))
++		offset = ETH_HLEN;
++	else
++		offset = ETH_HLEN + IPV4_HLEN(skb->data) + UDP_HLEN;
+ 	if (skb->len < offset + OFF_PTP_SEQUENCE_ID + sizeof(short))
+ 		return RX_PTP_PKT_ERR;
+ 
+diff --git a/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h b/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
+index 4957045b6afe..83fde22afe17 100644
+--- a/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
++++ b/drivers/net/ethernet/chelsio/cxgb4/t4_regs.h
+@@ -4574,6 +4574,7 @@
+ #define MAC_PORT_EPIO_OP_A 0x8d0
+ 
+ #define MAC_PORT_CFG2_A 0x818
++#define MAC_PTP_SUM_LO_A 0x38108
+ 
+ #define MAC_PORT_PTP_SUM_LO_A 0x990
+ #define MAC_PORT_PTP_SUM_HI_A 0x994
 -- 
 2.39.1
 
