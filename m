@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116624;
-	b=Nb3ZjPrppWioA66BgmJctpHDjgnpEADRrh/CQ7cA6PeDesrbCdMB5SqEce12NWyeTw2G
-	 XVihRfODZnsFh9/oSyIfmnzIxJXxxOEeNDfpjjfHgatlQXhLHqJBgKST/yNp4r6+sXtJn
-	 qmlGKjLDlD+fHZtsVwgSISq8kVQ0y5VsXbYrDTi9EHlzWzYULnMlts2mBEgHGnen14qw6
-	 1feU/r0uK0fKHk2EjA9m+gF9Cb2SvLrRCTk+hrawKBEnvEV1vfCOXb7CJ6iUuE79RncAF
-	 rp6wlpuoqoIw6A6ZZOXwO/KOf5XpYifKWzISJJmSNSerk2eGmGqprDPR+KUDElC0tWA==
+	t=1796116655;
+	b=RwVAuc4+qqdPxm614MElQdSrRWdtAw2L/O3OCb6tByC006GCcOap+KUsfpUPTLdhBYmI
+	 nBJ+sTDU+Of+LEMy4pkXefsf/szVdsZTE1U8uY7EKCgookGq+l46mKEV7CE60x4zyfjc0
+	 bileb0EmYF/w2mi4X164pgCN2u0cm96ATvitiCq9z55JpOs5pdBfR+OxK8ROkFIc8Ly+l
+	 fyKxuYiRl+4JWNx1Lhh4o6S/LUqy/Nrti3OnNGxUgYNrt+8exEgOspxyK9ruOEDAcw+MF
+	 DVaJRVD21BTIv+UQ937g+7gEXP3lUcg10Lg7/tQ6VHleMcVFNANMMAp4sn0Vwe1Gpeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116624;
-	h=DMARC-Filter:DKIM-Signature:References:User-Agent:X-Lms-Return-Path:
-	 Content-Transfer-Encoding:From:In-Reply-To:X-Original-From:To:Cc:
-	 Subject:Message-Id:Mime-Version:Content-Type:Date:Received;
-	bh=T6TMGiBbS+xAEHA/qo1QmpN6ttZN/eHVH8pWWzWUt4U=;
-	b=U9m5LEpuNwAhdUo/FyaOmz8tf4cayFnLLsVdhOf7C/N3XXHWGTVqlcylyoPfEC0Hc5iF
-	 QplL5yAIvkP6Qxs9G0LRing7aOamaKkDy9ZLv4lnVjXcw/evKz+nZ0C+93BbXy1blrbjp
-	 09rZOrFh1h5QHDShkyIuuVj6B+5NKmVvk0JOfIEbmZaQL/3LLq5IF6ZRTeRQHt+DlLm7N
-	 guh1qhl5RGKHxJcql9XIUshzPLgKzNNdw9DVISfNhJpa687Zv9ZIyUUE1sOqyWGj59JEZ
-	 Cig54db9Is02VH93e+j6j0aD2k8e7W+weHHxZ54WzgzTO9KcwYX/4l1YHEeNK5VMmLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116655;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VOHg4f1HdWpjl4kqDIEpPLPk5MFZEdqlz0P6SvWbDhs=;
+	b=0bTgA+uQMk8Uxnr67DIX3RA3Wr4BqFZ40vZyPCLK7lurEbSBiuHHd+Tl2NXSSWm1VqQ8
+	 D5x5W0v37ejKry5LMJ0aG3imZhlRTpETU/E8ib4ripOkqIiEOzcidoO+0YwwEuAjleBGr
+	 FHfQGZNZIWXua3JpTjGMqsnRQsq6iP564zQoPlctT36xCMc1+bnkCYGpH3IfqSFgNm9As
+	 u66q1FegUtQYbk2kE4gaQWuJg7ZkewA/2ZalqE41ARuV2J3deFVnHYiXInDT2pFZrJla9
+	 l/eFAcDN8ZwHyURd1yDo7dL3V4GVdu7Ds6bG/F/bfYkYPh03M+42NXDQmQ/cBIp5sjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yunsilicon.com;
-	spf=pass smtp.mailfrom=yunsilicon.com;
-	dkim=pass header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=EZhC2MC+;
-	arc=none smtp.remote-ip=209.127.231.30
-Received: from va-2-30.ptr.blmpb.com (va-2-30.ptr.blmpb.com [209.127.231.30])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GPm+dk7H;
+	arc=none smtp.remote-ip=115.124.28.148
+Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C93606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 09:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C93606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yunsilicon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yunsilicon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFD2606A320;
+	Tue,  1 Dec 2026 09:17:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFD2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yunsilicon.com header.i=@yunsilicon.com header.a=rsa-sha256 header.s=feishu2403070942 header.b=EZhC2MC+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2403070942; d=yunsilicon.com; t=1796116614; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=T6TMGiBbS+xAEHA/qo1QmpN6ttZN/eHVH8pWWzWUt4U=;
- b=EZhC2MC+6+8mGYzW5/8vOJM2RVapqrx6h7mgkl7orP2u+p0gpvamewAGQeFeVOBYhRPsDL
- NqlirlG7s2d0txrfZAMt7rBXnluB+tZEpLfq6ukVFGw9b2PR0tK8F07jvxoUmjBuTzo3gd
- y110OQ+CRqyKZMlO6iN1mMvou5vC+WIsrzRON4DW7B0e/rPRjbv/3FBELOm94oneXHX0/f
- jEZiti2uk1Lo4tzKDXPF2Sfzu4ZbLd+H0cVCKcus+7Xyu5TntuBUfUVS2Er73zG1Tvz01R
- SOLfcnShHi6Wfh7OzOjPr2cYU1luBwkvmT1KSnozrC47et5FB2b4gHJPjHQ0SQ==
-References: <20261126145711.70868-1-tianx@yunsilicon.com> <20261126145715.70868-3-tianx@yunsilicon.com> <CAL+tcoC+ggpjnOfSDrDVGhWwvMU4uGum8S2cM1YTgSC=uNYzig@mail.gmail.com>
-User-Agent: Mozilla Thunderbird
-X-Lms-Return-Path: <lba+26b0e9084+b22fa0+vger.kernel.org+tianx@yunsilicon.com>
-Content-Transfer-Encoding: quoted-printable
-From: "Xin Tian" <tianx@yunsilicon.com>
-In-Reply-To: <CAL+tcoC+ggpjnOfSDrDVGhWwvMU4uGum8S2cM1YTgSC=uNYzig@mail.gmail.com>
-X-Original-From: Xin Tian <tianx@yunsilicon.com>
-To: "Jason Xing" <kerneljasonxing@gmail.com>
-Cc: "Andrew Lunn" <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@google.com>, "Jakub Kicinski" <kuba@kernel.org>, 
-	"Paolo Abeni" <pabeni@redhat.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, 
-	"Leon Romanovsky" <leon@kernel.org>, 
-	"Junxian Huang" <huangjunxian6@hisilicon.com>, <weihg@yunsilicon.com>, 
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, 
-	<linux-rdma@vger.kernel.org>
-Subject: Re: [PATCH v2 02/11] net/xsc: add doorbell and cmdq MMIO accessors
-Message-Id: <7eafad4d-0ef9-4d2b-a934-8df3d3c1fe1e@yunsilicon.com>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GPm+dk7H
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796116644; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=VOHg4f1HdWpjl4kqDIEpPLPk5MFZEdqlz0P6SvWbDhs=;
+	b=GPm+dk7HSH5xdXR0eOlGDUVUqoPclP/IIOwJe2qErjQ+hREzIlVNLnt7oV7VeSLr87ErDcS0v1/+RGgh5yGZb5HxuW91hQWRdqsWUwu52hn8HGuWmPl9ws7XySuBh9dKPT+p3csPTq7aDZa3jG1y2v49NggfZDDhxYOg6qwlReE=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.05600889|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0261335-0.00126391-0.972603;FP=10657372862706624451|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kE3zIk-_1796116642;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3zIk-_1796116642 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 17:17:24 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	jasowangio@gmail.com,
+	eperezma@redhat.com
+Cc: fan.jiaming@hotmail.com,
+	xiongweimin@kylinos.cn,
+	xieyongji@bytedance.com,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] vhost-vdpa: reject mappings over unmapped VA gaps
+Date: Tue,  1 Dec 2026 17:17:20 +0800
+Message-ID: <20261201091722.46805-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,148 +65,69 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 1 Dec 2026 17:16:49 +0800
-Received: from [127.0.0.1] ([183.193.56.176]) by smtp.feishu.cn with ESMTPS; Tue, 01 Dec 2026 17:16:51 +0800
+Content-Transfer-Encoding: 8bit
 
-On 11/29/2026 1:47 PM, Jason Xing wrote:
-> On Thu, Nov 26, 2026 at 10:57=E2=80=AFPM Xin Tian <tianx@yunsilicon.com> =
-wrote:
->> Provide doorbell writers and cmdq register accessors operating at
->> fixed offsets in the compressed-BAR register window.
->>
->> Signed-off-by: Xin Tian <tianx@yunsilicon.com>
->> ---
->>   .../ethernet/yunsilicon/xsc/common/xsc_core.h |  15 ++
->>   .../net/ethernet/yunsilicon/xsc/pci/Makefile  |   2 +-
->>   .../ethernet/yunsilicon/xsc/pci/doorbell.c    | 148 ++++++++++++++++++
->>   3 files changed, 164 insertions(+), 1 deletion(-)
->>   create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c
->>
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h b/dri=
-vers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
->> index 2d0eda8a2..9580d89a1 100644
->> --- a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
->> @@ -32,4 +32,19 @@ struct xsc_core_device {
->>          int                     bar_num;
->>   };
->>
->> +void xsc_update_tx_db(struct xsc_core_device *xdev, u32 sqn, u32 next_p=
-id);
->> +void xsc_update_rx_db(struct xsc_core_device *xdev, u32 rqn, u32 next_p=
-id);
->> +void xsc_arm_cq(struct xsc_core_device *xdev, u32 cqn, u32 next_cid, u8=
- solicited);
->> +void xsc_update_cq_ci(struct xsc_core_device *xdev, u32 cqn, u32 next_c=
-id);
->> +void xsc_update_eq_ci(struct xsc_core_device *xdev, u32 eqn, u32 next_c=
-id, u8 arm);
->> +void xsc_update_cmdq_req_pid(struct xsc_core_device *xdev, u32 req_pid)=
-;
->> +void xsc_update_cmdq_rsp_cid(struct xsc_core_device *xdev, u32 rsp_cid)=
-;
->> +u32 xsc_get_cmdq_req_pid(struct xsc_core_device *xdev);
->> +u32 xsc_get_cmdq_rsp_pid(struct xsc_core_device *xdev);
->> +u32 xsc_get_cmdq_rsp_cid(struct xsc_core_device *xdev);
->> +void xsc_set_cmdq_req_buf_addr(struct xsc_core_device *xdev, u32 haddr,=
- u32 laddr);
->> +void xsc_set_cmdq_rsp_buf_addr(struct xsc_core_device *xdev, u32 haddr,=
- u32 laddr);
->> +u32 xsc_read_cmdq_err_status(struct xsc_core_device *xdev);
->> +void xsc_clear_cmdq_err_status(struct xsc_core_device *xdev, u32 status=
-);
->> +
->>   #endif
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/Makefile b/drivers/=
-net/ethernet/yunsilicon/xsc/pci/Makefile
->> index c163aa950..4a08b92cd 100644
->> --- a/drivers/net/ethernet/yunsilicon/xsc/pci/Makefile
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/Makefile
->> @@ -6,4 +6,4 @@ ccflags-y +=3D -I$(srctree)/drivers/net/ethernet/yunsili=
-con/xsc
->>
->>   obj-$(CONFIG_YUNSILICON_XSC_PCI) +=3D xsc_pci.o
->>
->> -xsc_pci-y :=3D main.o
->> +xsc_pci-y :=3D main.o doorbell.o
->> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c b/driver=
-s/net/ethernet/yunsilicon/xsc/pci/doorbell.c
->> new file mode 100644
->> index 000000000..5bd64be67
->> --- /dev/null
->> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/doorbell.c
->> @@ -0,0 +1,148 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +/* Copyright (C) 2024 - 2026, Shanghai Yunsilicon Technology Co., Ltd.
->> + * All rights reserved.
->> + */
->> +
->> +#include <linux/kernel.h>
->> +#include <linux/pci.h>
->> +
->> +#include "common/xsc_core.h"
->> +#include "common/xsc_reg.h"
->> +
->> +/* doorbell words */
->> +#define XSC_TX_DB_DATA0_NEXT_PID_MASK  GENMASK(15, 0)
->> +#define XSC_TX_DB_DATA0_QP_ID_MASK     GENMASK(30, 16)
->> +#define XSC_RX_DB_DATA0_NEXT_PID_MASK  GENMASK(12, 0)
->> +#define XSC_RX_DB_DATA0_QP_ID_MASK     GENMASK(27, 13)
->> +#define XSC_CQ_DB_DATA0_NEXT_CID_MASK  GENMASK(15, 0)
->> +#define XSC_CQ_DB_DATA0_CQ_ID_MASK     GENMASK(30, 16)
->> +#define XSC_CQ_DB_DATA0_ARM            BIT(31)
->> +#define XSC_EQ_DB_DATA0_NEXT_CID_MASK  GENMASK(10, 0)
->> +#define XSC_EQ_DB_DATA0_EQ_ID_MASK     GENMASK(21, 11)
->> +#define XSC_EQ_DB_DATA0_ARM            BIT(22)
->> +
->> +static u32 xsc_read32(void __iomem *bar, u32 off)
->> +{
->> +       return readl(bar + off);
->> +}
->> +
->> +static void xsc_write32(void __iomem *bar, u32 off, u32 val)
->> +{
->> +       writel(val, bar + off);
->> +}
->> +
->> +void xsc_update_tx_db(struct xsc_core_device *xdev, u32 sqn, u32 next_p=
-id)
->> +{
->> +       u32 db =3D FIELD_PREP(XSC_TX_DB_DATA0_NEXT_PID_MASK, next_pid) |
->> +                FIELD_PREP(XSC_TX_DB_DATA0_QP_ID_MASK, sqn);
->> +
->> +       /* Make sure that descriptors are written before
->> +        * updating doorbell record and ringing the doorbell
->> +        */
->> +       wmb();
->> +
->> +       writel(db, xdev->bar + TX_DB_FUNC_MEM_ADDR);
-> writel() already guarantees that prior memory writes are complete
-> before the MMIO store. Please see Documentation/memory-barriers.txt,
-> "readX(), writeX()" rule 3:
->
->          3. A writeX() by a CPU thread to the peripheral will first wait =
-for the
->             completion of all prior writes to memory either issued by, or
->             propagated to, the same thread. This ensures that writes by t=
-he CPU
->             to an outbound DMA buffer allocated by dma_alloc_coherent() w=
-ill be
->             visible to a DMA engine when the CPU writes to its MMIO contr=
-ol
->             register to trigger the transfer.
->
-> So I don't see the reason for keeping wmb() when using writel()?
-> idpf_rx_buf_hw_update() is a good example.
->
-> Thanks,
-> Jason
+vhost_vdpa_va_map() walks a request with find_vma(), which returns the
+first VMA whose vm_end is past the address and says nothing about
+vm_start.  When uaddr lies in an unmapped gap that VMA is used anyway:
+uaddr - vma->vm_start wraps in u64 arithmetic, so the segment is filed
+under a file offset that belongs to no VMA.
 
-Correct. Will drop all five wmb() calls before writel(), not just tx.
+Two patches, to be applied in this order:
 
+  1/2 vhost-vdpa: reject zero-size unmap
+      Weimin Xiong's 2026-07-16 patch, rebased onto v7.4-rc5, his
+      authorship and Eugenio's Acked-by kept.
 
-Thanks,
+  2/2 vhost-vdpa: use vma_lookup() in vhost_vdpa_va_map()
+      The one-line change Jiaming Fan suggested while reviewing v2,
+      with Cc stable.
 
-Xin
+Patch 2 has to come after patch 1 because vma_lookup() makes a request
+that reaches a gap fail on the first iteration, and the rollback in
+vhost_vdpa_va_map() then runs with size 0, which is the case patch 1
+closes.  Measured on v7.4-rc5 with two probe vdpa parents, one with
+dma_map() and one with set_map() only, and the four states built from
+the files of this series.  For a one page request whose uaddr lies in
+a hole below a shared file-backed VMA:
+
+  pristine    mapped, offset=0xfffffffffffff000 reaches the parent
+  patch 2     -EINVAL, and the rollback removes every mapping of the
+              address space, two of them not named by the request
+  patch 1 + 2 -EINVAL, and those mappings survive
+
+Removing the whole table is not new with patch 2: it is already
+reachable today with a uaddr above every VMA, and that is the route on
+which the set_map-only parent was seen to be reprogrammed with an
+empty table (set_map, nmaps 0).  Patch 1 stops both cases.
+
+Changes in v3:
+ - vma_lookup() instead of skipping the unmapped gap, following
+   Jiaming Fan: skipping leaves a request with a hole in the middle
+   partly mapped, and userspace cannot tell that from one mapped in
+   full
+ - patch 1 added, so that the guard and the lookup change land
+   together
+
+Weimin: your authorship and Eugenio's Acked-by are intact on patch 1
+and you are cc'd on the series; if you would rather resend it
+yourself, say so and I will drop it from mine.
+
+Link: https://lore.kernel.org/all/20261126072414.97199-1-fangxy@xiaopeng.com/
+Link: https://lore.kernel.org/all/20260716030238.124368-1-xiongwm2026@163.com/
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+
+Fang Xieyan (1):
+  vhost-vdpa: use vma_lookup() in vhost_vdpa_va_map()
+
+xiongweimin (1):
+  vhost-vdpa: reject zero-size unmap
+
+ drivers/vhost/vdpa.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+-- 
+2.50.1
+
