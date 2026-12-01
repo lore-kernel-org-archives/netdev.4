@@ -1,87 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134310;
-	b=eyxKiJ/0wjUi0x024dYc/OGjjgX6FZ6oQ/hOZgFre6Q5ATXM+h7sZlYpR9lGhAgum97k
-	 zVhKGAbX0IlMtSYMyveVj9rjSHJwXU7NRvOO+Pp+4Xi9U/MS+PQZ8/f5R6P4PdeTwzTMG
-	 qc5Z1YwePSfpWXapuvGgxXxCsfCgDozp6jZjCfH4tyxn38b2VpfEngmm6h8S7VJUEgmxc
-	 CDnPtREucQUeSfnFJhvxR5JvCFUSDeoLFG6kBMibMg9sbQaEKOS+mMNXQAoZtIWulvRsC
-	 PFiHHpdGdMPQq4VQ1WrfH5vVlSFlHu188yB9ipm6XX/lJ1xS4/d/CxQbBZcHnbVEugQ==
+	t=1796134391;
+	b=t7cCJvw1+eld2grs/uBdk4WQxeabMYbtF7xjc6qF/ZekW1GcXZWoEJFTfsaOPgbF8JNJ
+	 qZCZl7GM+E058jsnS/jXEPyIPrpPKstjLZbBuwNL25nTxlj1Vi10gvdswADJr+cUAWUae
+	 ZKdq2iqktHj3NbStoXUdrPbg2mZSCNKaL35cyP9tsjykVln56/kwg4cn9nxpC7omcbDw8
+	 jtLJnIIXKvPT/xumyZ6tl7P+gQsU1tt7jaZ0SoPSf6uaeAdqxNi/o+Mvhhzdmvr3YblNH
+	 SuRFNq6dWZnIe597qf5Dcqi/v42X7OcDLE56P1YCrHCx/9782oJQp0mw5wpoB3o1VPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134310;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=brN6pWJbFGk3v0+ipTn+APpw/DdPmoBg2OJaY1t3e00=;
-	b=LOW6JVY7A1vmxuwXW/RrbKQEo0olUxKBFjBHbzaK9aHaK4GqdVAuArHMMDNVurritkTo
-	 stYDWupaQyvYYE4YlUoPqWNUmPimXiFMIlESjoj4qRXKyiZtMHgPpR8N/HylwfwLoNS4V
-	 Xfd+sO75aFPdF868yY0F2/sfPj0A14wnk2CewkhIRITyMxC/eSlAwMmESA8T+6yIZHKRw
-	 4JhoLI6xajt95zADFON5+DoZV/N02nNqYIlkANSVnsdVdx9Klia7yIudNuuK5GHu1QLW2
-	 1fJvc6uvQRqV4PqXFEiVG/EEaN4OEfi6//F56c00gdpTtMXi+YZprHkAl/PlN/Uqx0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134391;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=N+N5yHSEocCaY2hupqIPBoXALXqwxlgueXIOBY3bLE4=;
+	b=mRHd2HUB71bmIJ7t0ny7euNcpjoX0Oi2JMmLbxRzTkDrELZQMb6qHt04dxs1/N8v7P4T
+	 q79HyrACWxI2RyfyOEfDdujY43I21qRoOiePiLityqWE8B01W3MrUTVF4LcwmFCzyq+1g
+	 fz5eUS4oUhCURZuzOM69RuFTUAxc0dZ1ddttBKfNJ7/1otf4ygu6218DlkYuto4RdaqMX
+	 714JktyoZQEK2u1g76/rwFtK/iDIrWly/AImzciLKVAWdXN2R7wfpKhYt0fD3yZ975bgg
+	 b1fGhRL3HADHdJ4ngm7hJSvtP2bVzyM5VHTV6fvrXHdXz66q7o4e0nWHdywnhMPW+KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="z/AJLfiI";
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=AIUgFx2t;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD885606A339;
-	Tue,  1 Dec 2026 14:11:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD885606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6570B606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6570B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=z/AJLfiI
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jf2rK2xVhzZy;
-	Tue, 01 Dec 2026 15:11:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796134305;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=brN6pWJbFGk3v0+ipTn+APpw/DdPmoBg2OJaY1t3e00=;
-	b=z/AJLfiIfNLkYbSJCTo6rqaYJ7Ujvihsh4V8NMYHjrPfpEp1701sInwJgelKNXibZ6VSCe
-	Pf2kT8m7Uq4hILlW1LwzLjVKlfwJU5EMUjSpSFcZ1bGu8QpOi/x4ut/2M+tXocP2lDaHBv
-	ksFioWCBocaOH2LGwaQgNyaFIxyRnq1B68kLH4PxWOi0aDjRCdNz11BJq5s/YweXW0Wscp
-	dghTVWC15sLvJjFMV/8L4dZf/n+XxsorucpLZ7OjdZ28eh0U57nqvv4Pz5G0x2XIz3HOOR
-	BncBCWunSB4UXkWcGUdrrevwERrZ/Zr9pQ2fsptYlKarzlA3U/3oNm+muyPP9Q==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: Dragos Tatulea <dtatulea@nvidia.com>
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	netdev@vger.kernel.org,
-	saeedm@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	leon@kernel.org,
-	cratiu@nvidia.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	linux-rdma@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides ahead in the linear MPWQE path
-Date: Tue,  1 Dec 2026 15:11:31 +0100
-Message-ID: <20261201141133.1747734-1-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201112031.2657332-1-dtatulea@nvidia.com>
-References: <20261104195241.1883539-1-antonio@mandelbit.com> <a31e1e60-7e31-4a14-a087-428d1e3627f2@nvidia.com> <674eb8ef-c93f-4926-a760-62df154ed3eb@mandelbit.com> <20261125215233.3422038-1-dtatulea@nvidia.com> <b201287c-002e-421b-880e-be1da8419e37@mandelbit.com> <20261201112031.2657332-1-dtatulea@nvidia.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=AIUgFx2t
+Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:ed67:392c:ba26:6aa6])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56b0c9eab;
+	Tue, 1 Dec 2026 22:13:05 +0800 (GMT+08:00)
+From: Guanxin Li <202635561@mail.sdu.edu.cn>
+To: Sunil Goutham <sgoutham@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	George Cherian <george.cherian@marvell.com>,
+	Jerin Jacob <jerinj@marvell.com>,
+	netdev@vger.kernel.org
+Cc: Guanxin Li <202635561@mail.sdu.edu.cn>
+Subject: [PATCH] octeontx2-af: Fix partial NPA health reporter cleanup
+Date: Tue,  1 Dec 2026 22:12:59 +0800
+Message-ID: <20261201141259.2945040-1-202635561@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,85 +64,204 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jf2rK2xVhzZy
+X-HM-Tid: 0aa231f3b31703a1kunm99989a46536a9c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUgaVkwZSUJDHktPShgaSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQR4fTUxBSEJJGEEZGklNQU0aGk
+	1ZV1kWGg8SFR0UWUFZT0tIVUpLSUhOQ0NVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=AIUgFx2tO54ufIdgO3zDksTck0hwmELGmLaBCljDc6zwCXiFGjgMLkvXrL3uHptxmew95RkBcg3elbKmU817pUbhn0LriY0y+fPfOffD954MPnnd42gcL0Kfb5em/LJqRLuoFTFY9xgtCQa+OrIJdbV02VhtyjddZkz5CozxkY4=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=N+N5yHSEocCaY2hupqIPBoXALXqwxlgueXIOBY3bLE4=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Dragos,
+NPA health reporter setup allocates a container and an event context
+before creating the individual reporters. If setup fails before the
+RAS reporter is created, teardown skips the container and leaks the
+allocations and any reporters already created.
 
-On 01/12/2026 12:20, Dragos Tatulea wrote:
-> I was trying to reproduce this and am not able to see such a large diff.
-> Any steps on how to reproduce this?
->
-> I ran 3 ovpn tunnels over a single queue, one TCP stream per queue and
-> was a very small diff.
+Unwind failed setup before registering NPA interrupts. Destroy the
+reporters that were created, free the event context and container,
+and clear the container pointer so the outer teardown can skip it.
+Return the original setup error.
 
-Thanks a lot for trying ovpn out :-)
-I re-measured today and found why: my numbers were taken with the ovpn
-code we are working on, not with the ovpn in net-next, and the two
-behave very differently herei (we are testing GRO/GSO and other
-techniques to squeeze every single Bps out of it!).
+Check the NIX container before dereferencing it in the shared teardown,
+since NIX setup may not have started when NPA setup fails.
 
-Same setup as before (Ryzen 9 9950X, ConnectX-5, MTU 1500, stock ring
-and coalescing, one RX queue with its IRQ on a dedicated CPU, AES-GCM,
-mean of 3 rounds), Gb/s:
+Fixes: f1168d1e207c ("octeontx2-af: Add devlink health reporters for NPA")
+Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
+---
+ .../marvell/octeontx2/af/rvu_devlink.c        | 90 ++++++++++++-------
+ 1 file changed, 56 insertions(+), 34 deletions(-)
 
-                                   off     v2   v2 w/o shinfo
-  net-next ovpn, 1 tunnel         17.8   17.9      17.9
-  net-next ovpn, 3 tunnels        18.0   20.5      19.7
-  ovpn perf branch, 1 tunnel      33.0   44.9      37.5
-  ovpn perf branch, 3 tunnels     30.8   41.3      38.1
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+index c7c7230dc588..0268cfa443ff 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
+@@ -581,7 +581,7 @@ static void rvu_nix_health_reporters_destroy(struct rvu_devlink *rvu_dl)
+ 
+ 	nix_reporters = rvu_dl->rvu_nix_health_reporter;
+ 
+-	if (!nix_reporters->rvu_hw_nix_ras_reporter)
++	if (!nix_reporters || !nix_reporters->rvu_hw_nix_ras_reporter)
+ 		return;
+ 
+ 	rvu_nix_unregister_interrupts(rvu);
+@@ -1048,13 +1048,35 @@ RVU_REPORTERS(hw_npa_gen);
+ RVU_REPORTERS(hw_npa_err);
+ RVU_REPORTERS(hw_npa_ras);
+ 
+-static void rvu_npa_health_reporters_destroy(struct rvu_devlink *rvu_dl);
++static void rvu_npa_health_reporters_free(struct rvu_devlink *rvu_dl)
++{
++	struct rvu_npa_health_reporters *npa_reporters;
++
++	npa_reporters = rvu_dl->rvu_npa_health_reporter;
++
++	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_intr_reporter))
++		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_intr_reporter);
++
++	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_gen_reporter))
++		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_gen_reporter);
++
++	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_err_reporter))
++		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_err_reporter);
++
++	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_ras_reporter))
++		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_ras_reporter);
++
++	kfree(npa_reporters->npa_event_ctx);
++	kfree(npa_reporters);
++	rvu_dl->rvu_npa_health_reporter = NULL;
++}
+ 
+ static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
+ {
+ 	struct rvu_npa_health_reporters *rvu_reporters;
+ 	struct rvu_npa_event_ctx *npa_event_context;
+ 	struct rvu *rvu = rvu_dl->rvu;
++	int err;
+ 
+ 	rvu_reporters = kzalloc_obj(*rvu_reporters);
+ 	if (!rvu_reporters)
+@@ -1062,8 +1084,10 @@ static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
+ 
+ 	rvu_dl->rvu_npa_health_reporter = rvu_reporters;
+ 	npa_event_context = kzalloc_obj(*npa_event_context);
+-	if (!npa_event_context)
+-		return -ENOMEM;
++	if (!npa_event_context) {
++		err = -ENOMEM;
++		goto err_free_reporters;
++	}
+ 
+ 	rvu_reporters->npa_event_ctx = npa_event_context;
+ 	INIT_WORK(&rvu_reporters->intr_work, rvu_npa_intr_work);
+@@ -1076,19 +1100,21 @@ static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
+ 					       &rvu_hw_npa_intr_reporter_ops,
+ 					       rvu);
+ 	if (IS_ERR(rvu_reporters->rvu_hw_npa_intr_reporter)) {
+-		dev_warn(rvu->dev, "Failed to create hw_npa_intr reporter, err=%ld\n",
+-			 PTR_ERR(rvu_reporters->rvu_hw_npa_intr_reporter));
+-		return PTR_ERR(rvu_reporters->rvu_hw_npa_intr_reporter);
++		err = PTR_ERR(rvu_reporters->rvu_hw_npa_intr_reporter);
++		dev_warn(rvu->dev, "Failed to create hw_npa_intr reporter, err=%d\n",
++			err);
++		goto err_free_reporters;
+ 	}
+ 
+ 	rvu_reporters->rvu_hw_npa_gen_reporter =
+ 		devlink_health_reporter_create(rvu_dl->dl,
+ 					       &rvu_hw_npa_gen_reporter_ops,
+-					       rvu);
++							rvu);
+ 	if (IS_ERR(rvu_reporters->rvu_hw_npa_gen_reporter)) {
+-		dev_warn(rvu->dev, "Failed to create hw_npa_gen reporter, err=%ld\n",
+-			 PTR_ERR(rvu_reporters->rvu_hw_npa_gen_reporter));
+-		return PTR_ERR(rvu_reporters->rvu_hw_npa_gen_reporter);
++		err = PTR_ERR(rvu_reporters->rvu_hw_npa_gen_reporter);
++		dev_warn(rvu->dev, "Failed to create hw_npa_gen reporter, err=%d\n",
++			err);
++		goto err_free_reporters;
+ 	}
+ 
+ 	rvu_reporters->rvu_hw_npa_err_reporter =
+@@ -1096,9 +1122,10 @@ static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
+ 					       &rvu_hw_npa_err_reporter_ops,
+ 					       rvu);
+ 	if (IS_ERR(rvu_reporters->rvu_hw_npa_err_reporter)) {
+-		dev_warn(rvu->dev, "Failed to create hw_npa_err reporter, err=%ld\n",
+-			 PTR_ERR(rvu_reporters->rvu_hw_npa_err_reporter));
+-		return PTR_ERR(rvu_reporters->rvu_hw_npa_err_reporter);
++		err = PTR_ERR(rvu_reporters->rvu_hw_npa_err_reporter);
++		dev_warn(rvu->dev, "Failed to create hw_npa_err reporter, err=%d\n",
++			 err);
++		goto err_free_reporters;
+ 	}
+ 
+ 	rvu_reporters->rvu_hw_npa_ras_reporter =
+@@ -1106,17 +1133,25 @@ static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
+ 					       &rvu_hw_npa_ras_reporter_ops,
+ 					       rvu);
+ 	if (IS_ERR(rvu_reporters->rvu_hw_npa_ras_reporter)) {
+-		dev_warn(rvu->dev, "Failed to create hw_npa_ras reporter, err=%ld\n",
+-			 PTR_ERR(rvu_reporters->rvu_hw_npa_ras_reporter));
+-		return PTR_ERR(rvu_reporters->rvu_hw_npa_ras_reporter);
++		err = PTR_ERR(rvu_reporters->rvu_hw_npa_ras_reporter);
++		dev_warn(rvu->dev, "Failed to create hw_npa_ras reporter, err=%d\n",
++			 err);
++		goto err_free_reporters;
+ 	}
+ 
+ 	if (!rvu_dl->devlink_wq)
+ 		rvu_dl->devlink_wq = create_workqueue("rvu_devlink_wq");
+-	if (!rvu_dl->devlink_wq)
+-		return -ENOMEM;
++	if (!rvu_dl->devlink_wq) {
++		err = -ENOMEM;
++		goto err_free_reporters;
++	}
+ 
+ 	return 0;
++
++err_free_reporters:
++	/* NPA interrupts are registered only after this function succeeds. */
++	rvu_npa_health_reporters_free(rvu_dl);
++	return err;
+ }
+ 
+ static int rvu_npa_health_reporters_create(struct rvu_devlink *rvu_dl)
+@@ -1142,7 +1177,7 @@ static void rvu_npa_health_reporters_destroy(struct rvu_devlink *rvu_dl)
+ 
+ 	npa_reporters = rvu_dl->rvu_npa_health_reporter;
+ 
+-	if (!npa_reporters->rvu_hw_npa_ras_reporter)
++	if (!npa_reporters)
+ 		return;
+ 
+ 	rvu_npa_unregister_interrupts(rvu);
+@@ -1151,20 +1186,7 @@ static void rvu_npa_health_reporters_destroy(struct rvu_devlink *rvu_dl)
+ 	cancel_work_sync(&npa_reporters->err_work);
+ 	cancel_work_sync(&npa_reporters->ras_work);
+ 
+-	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_intr_reporter))
+-		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_intr_reporter);
+-
+-	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_gen_reporter))
+-		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_gen_reporter);
+-
+-	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_err_reporter))
+-		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_err_reporter);
+-
+-	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_ras_reporter))
+-		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_ras_reporter);
+-
+-	kfree(rvu_dl->rvu_npa_health_reporter->npa_event_ctx);
+-	kfree(rvu_dl->rvu_npa_health_reporter);
++	rvu_npa_health_reporters_free(rvu_dl);
+ }
+ 
+ static int rvu_health_reporters_create(struct rvu *rvu)
+-- 
+2.43.0
 
-("3 tunnels" is your layout: 3 tunnels over a single queue, one TCP
-stream each.)
-
-With the net-next ovpn the sender is the bottleneck: without GSO, every
-packet is encrypted in the sending application's context, which caps a
-tunnel at about 18 Gb/s. The receiver gets cheaper with v2, but that
-doesn't show as throughput. That's the small difference you saw.
-
-Our perf branch adds UDP GSO/GRO batching to ovpn (Ralf Lici's series on
-openvpn-devel) and other RX/TX work, which makes the receiving CPU the
-bottleneck. There v2 gives +34-36%, also with your layout. The
-skb_shared_info line is worth +20% of that with one tunnel and +8% with
-three; my earlier "+4-5% without it" came from an older version of our
-GRO code and is outdated.
-
-If you want to try it: the branch is antonio/ovpn-perf-next at
-https://github.com/mandelbitdev/ovpn-net-next (4a8182fa1798). It needs
-its own kernel (it changes UDP GRO too); the tunnels can be set up with
-the ovpn-cli of its selftests.
-
-The quickest way to see the throughput effect without ovpn is plain TCP
-with several flows on one RX queue, the application on another CPU:
-
-  receiver:  ethtool -L <if> combined 1
-             echo <cpuA> > /proc/irq/<mlx5_comp0 IRQ>/smp_affinity_list
-             taskset -c <cpuB> iperf3 -s
-  sender:    iperf3 -c <receiver> -P 4 -t 20
-
-That gives here, mean of 3 rounds:
-
-                                   off     v2
-  TCP, 4 streams, Gb/s            56.1   89.8   +60%
-  RX CPU cycles/packet            1172    664   -43%
-  TCP, 1 stream, Gb/s             50.4   49.5
-  RX CPU cycles/packet            1176    663   -44%
-
-With 4 streams and no prefetch the RX CPU is saturated and drops (about
-10 million TCP retransmits per 20 s run, 130 thousand with v2). A single
-stream stays at about 50 Gb/s either way, so there the gain shows only
-as RX CPU time.
-
-I can share the scripts I used for both if they help.
-
-Ah, one last note: for convenience I run my tests on a single host, with
-the two ports of the CX5 connected to each other and two netns that set
-them apart (but as long as you have enough cores, this shouldn't make a
-difference for us).
-
-Cheers,
-
---
-Antonio Quartulli
-
-Mandelbit Srl
-https://www.mandelbit.com
