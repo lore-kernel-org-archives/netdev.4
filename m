@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136910;
-	b=p3cs2hWN0PKSYqMw5v8hITM5ttGXBezAkmsVZlkZHGi8Fu8sFSUr6UbvORX+ZOWRW57X
-	 kbuA6sOczGToNm1hvmtJN9rS8NJHQ4baEokjadR4ne95hP2k3/2WNoEY4bQZJWZRJmILe
-	 6KZNtNM3uvzfLTGXEARLGHJuzRIhIXAQJp7/E1+oNrl1M5EdA1SADqEDXm5KLryCvZCK3
-	 gAMJxiuqhnRYYxjYdGnQfJVv/yth/j1UkBdIaYm+CstH/yttZZg8d1hKIllZUnw9djjvm
-	 wsVF8BR+stNQbLxumZzXDj6/FsHv79p8+bhvRzb0NHmpmI8JCvK5Un13Is1AvWZ6CWA==
+	t=1796136965;
+	b=vo8EsVhRATlBvI9zKXY+QGsxWSAcs7qPHVdT/MXWVge5jsQc9tUWBPHN48toAv1HHb70
+	 Eq2C2G5eE9s7jcT7AxVAsOXYZrQ+TycwKqFJijrZ8LfZmbyun83pMW3h82l6QovWDFwVA
+	 avNcFCDy+CWIA5aiJFYgb7HLnnIr4vnhFduslhOTG6+VUSJUnBrz7c0kWaXf9cOF5uEqZ
+	 LGjDwIPdP9jAiOatBJXA7R7vKRv7u5RCaY9M+VJyrnynF+dZXJa4IAwMaWExjQGVY4diH
+	 BJC3VfPO38VpNNobETAOBXgEnFmIFCgCGXBS+rVyZLIgQHowBhIjEr38nekimhbV4lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136910;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bVNhIadRKRpJhrXUTcB1VFVxifaQXygKbLrlzd3X/B0=;
-	b=oq5zbVID5esjKXvLBoRWw+b91KAOWoyDihA0sWbTbxcD+rP2Ymjwf3XjszLqkxxbQFi3
-	 INXCg0MdqxdMFHFeMcngswUArt20jPPmhcGcJV2hXT1FCeEkhY/cgbgtXGlDz1sJKyila
-	 NA/KOWFkw1clFHiHicvkhH8dS+I4840/tTat/n7c9ZIPl6i7cTakBQhthrl3+LRj9MTk+
-	 zdhoLjH6c+gcrAp8A52xxFW4R+NM9uiDPu957tXwBd+6Y86Lhsxk9nzZkLlxC98RwBgKF
-	 cupImvgJcokVoiVwwroLj2P/VmdG3Xboz2czomKGfjGxnRRFcH1w/x3+OMzVbe9agyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136965;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/gDJQuiWd/zmjwfXFqZvdgwZBOM2qIaZjlLR5UWCQzI=;
+	b=a5b1c0l+r0Qsa+0nsOoywQe3Q6VLtCA2xdT9DtY0AHtCtcKJ7P/SaHuJG1o9yUfSRcI5
+	 KHVoVYHcHIVPDpjftca3DnhqhiP4KZ+Ci7zAF3txhxDNAp6KgPyjmTgzpaPkbmDes6b5q
+	 2AFIHE/5ld1NeW/4WJ/gFwfKyEXNgNAfngfaOGuGqEOM9IZMiwLwPfXU4yI/cxP5SEZn3
+	 gZV+KY9MLdf941nWChSJAgDz9Kt81cdM4Grz/i01esTI1XHdm8UpmKcquLg0XtZdBd12S
+	 QJSWbIW1pu0eL94Gc+M3FSEBuaYZ16nQr6FKrRv5OskrPsSzeU90qGxouDgW2SuQYkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOKBA4Os;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PAyDPCZa;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00036606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 464AC606A322
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:56:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 464AC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOKBA4Os
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230641F000C1;
-	Tue,  1 Dec 2026 14:55:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796136909;
-	bh=bVNhIadRKRpJhrXUTcB1VFVxifaQXygKbLrlzd3X/B0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hOKBA4Osc+dAksGEvP7tgpfT1qcGvncpptFbPVjMCMXqI30Xppf3Uw0C2A/FLyMvb
-	 O05+U3htylPZpqn/lx/PF0oMv9P81f+Lk6M1qAH3Q46v2LxFzOQgDXJJNmR6n6E4Tl
-	 TU9Wt2+K1DSIiInjmzQ1LVIu+vKHutIgE61WfprhTEmhHDvb20glozD3RvNJqnIs1I
-	 QWlEmDvlribwPj/0sSBbBco5nIwn6k+zEz/ntqHGbGsU+7qGqgH0Y4Y/nNMHHHlYsB
-	 2WyRV6TX87rrNLjaobLxgBbKW91tmbs/q54MIA2Crr+QcGit11n8xTGZjAHSYqP4pI
-	 cXBGGtcleTDlg==
-Date: Tue, 1 Dec 2026 16:55:03 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Amir Hosseini <me@amir.fyi>
-Cc: akpm@linux-foundation.org, edumazet@kernel.org, davem@davemloft.net,
-	brauner@kernel.org, muchun.song@linux.dev, linux-mm@kvack.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH] mm/mm_init: don't shrink large system hash tables below
- low_limit
-Message-ID: <aw7fxwCeHX5jFYW1@kernel.org>
-References: <awgtymEawotNXV8f@kernel.org>
- <20261129231312.1442788-1-me@amir.fyi>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PAyDPCZa
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cded697ba49so1931627a12.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 06:56:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796136964; x=1796741764; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/gDJQuiWd/zmjwfXFqZvdgwZBOM2qIaZjlLR5UWCQzI=;
+        b=PAyDPCZawqfyNK2y3LkJo8aJnvbRjrHRwF1zYNz2a9bGwG8aTwUII5CX/21NIpcivP
+         D1MvE7hy2wXPHbVYwPw55x5sRWmPzhu8Wt+3F3APJRF2sGO2gaWuceEDx297ldqLnncP
+         oEeFHKLNy81K2lq29gbyVhubK0fhLHQ8au+t0BQvz0qgtTeJDXMhhHwCEoSEi93miZip
+         pRZqQleMo/8jBJx7VdyxtkhXpKXwVMVwtcj5zSkaeo14BwpNPxr27Vd2HFFvLF9n7v5P
+         oAKNPIJZjm+z7c47S4hNzpHa6M/CIXZZR4zAcBQF+aPzvCjvNHiIdgBkIedUIH4mKBuP
+         xrZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796136964; x=1796741764;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/gDJQuiWd/zmjwfXFqZvdgwZBOM2qIaZjlLR5UWCQzI=;
+        b=Hpd6g6qbssL13vfQR9jcU7X7AFKN1MgQ/zU64p3i943SwSMt6h3qoTQjOKJxKe3V23
+         moTZsbj67BOT5Akq0UVHfjYw0B1ifB+YBXLfkEiRkBuUdmbI1TbzUVKcnohk9rRddITb
+         rdxgr9MzxHGU90tneDe+f/bARdAIj7u/c5NAzsrk21meF5rb3+LL/rn2V0depZ5RjBgB
+         9xHh6aTuZUr9g+WlnoU/2wAeTpJSgYoeG8UrMsRrOCBIl8KrG5CUPxys3KkOMcDG98eh
+         Q0Be5LRY0GU9G0QIB4M4P/dRc6DqhrsokZQNYBT6OhaBK4vAPoi+UtX+9rWNLX3IcWKi
+         Hv2w==
+X-Gm-Message-State: APuU4Z8E0xtuLH/wGSiIRJ+bqZhQkfAKOC4898NIa6+hxUH8AbaNq9ZT
+	BeG2vZglD74EHAjJXw2hbxIf6WLtM6zIJ7mA1gqnOXJ4ELOtJn5fS/WX1J07N9N+Gx8=
+X-Gm-Gg: AZFdTZeyVaMwpzk/AXneuFGL6bBPr/FBpTKo60KAj2qEpDOUCX6d27VS8f0nucRCvO7
+	VCWlSPxbD5UWCMNlY2pTteC+OLLkeg4PtVBU8HYC4XWm69/WQJRYfgyVL9DuYofK/uhJo7vbVgy
+	CPGhdmsgAPMaw7bQoxiPBXNv/renopureEAbmXHmgaac8Ui0bmYUnKKhhNC0pHPP2nnmj9nIAHo
+	x9tExjcAHE+14BUluM6F95ax8Qr3r4zQN6WQkUHWyUknbZavTCZ/WR998QvtpVojg+7KKpLgiKJ
+	TYwrZ6oFsxXZ4ZaOxKN6kZeZ+SvJPKCiInf+b6+tJnRRmkvIl0gfbrledKvwLU+W24tDWAmudEv
+	2aDcQ5edeYF0X78w6UjYKrOhCAPv17qXRsskDaCpDl+kkJ7GZ+OZOz2Q/H4NYGD5eEouLY8bhxX
+	XKyqeL5SSd/Ld2JR9zFcsXpL6jLD5Opng/FnwsFr81kLniapiIT4SVYxDOaNLHqP2twDvvlOu6g
+	71IRlijE55ZbyNQpUrQpKcBXsTjXieDyK+5Vfftf/pwtw/gTnh/vr19/FKSAxeQLTISwfGlfwqz
+	FrZf0tJTzysp73xMgMrnj74JBnKmEFOqnXNncYH6qRdIT5Xdh8D6
+X-Received: by 2002:a17:90b:4ec5:b0:3b3:a6b0:8991 with SMTP id 98e67ed59e1d1-3b41c96180amr35116146a91.60.1796136964328;
+        Tue, 01 Dec 2026 06:56:04 -0800 (PST)
+Received: from x1.home ([172.56.108.68])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7a8c64sm27144744a91.3.2026.12.01.06.56.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:56:03 -0800 (PST)
+From: David Westen <davidlwesten@gmail.com>
+To: netdev@vger.kernel.org
+Cc: loic.poulain@oss.qualcomm.com,
+	ryazanov.s.a@gmail.com,
+	johannes@sipsolutions.net,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	m.chetan.kumar@intel.com,
+	mail@maciej.szmigiero.name
+Subject: [PATCH net] net: wwan: iosm: clear the MUX pointer after freeing the MUX
+Date: Tue,  1 Dec 2026 06:55:53 -0800
+Message-ID: <20261201145553.14624-1-davidlwesten@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,68 +100,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129231312.1442788-1-me@amir.fyi>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 11:13:12PM +0000, Amir Hosseini wrote:
-> On Thu, Nov 26, 2026 at 03:02:02PM +0200, Mike Rapoport wrote:
-> > This is hard to read :/
-> 
-> Sorry about that, I will rewrite it in v2.
-> 
-> > So, AFAIU the gist is here is that page allocator fails, let's fallback to
-> > vmalloc_huge().
-> 
-> The main problem is what happens after the failure. The loop keeps
-> halving the table below low_limit, but table_perturb passes no shift or
-> mask, so TCP still uses all 65536 entries. The first connect() then
-> writes random data past the end of the table. In my test it hit the TCP
-> established hash and the kernel crashed.
+ipc_imem_cleanup() frees the MUX but leaves ipc_imem->mux pointing at
+it, so closing a netdev that is still up uses the freed MUX:
 
-I looked more closely at the table_perturb case, and it seems it is really
-set on using 65536 entries.
+  BUG: KASAN: slab-use-after-free in ipc_mux_close_session
+  Call Trace:
+   ipc_mux_close_session
+   ipc_wwan_link_stop
+   __dev_close_many
+   wwan_unregister_ops
+   ipc_wwan_deinit
+   ipc_imem_cleanup
+   ipc_pcie_remove
 
-Since that table is allocated in an initcall why not simply replace it with
-kvmalloc_array()?
+Clear the pointer after the free; ipc_imem_sys_wwan_close() already
+skips the session close when it is NULL. Do the same in the error path
+of the run state worker.
 
-If there is enough free contiguous memory, the kmalloc() branch will
-allocate it. If not, vmalloc_huge() for 265k buffer anyway falls back to
-small pages.
+Reproduced with KASAN on an XMM7360 by unbinding the driver while
+wwan0 is up. With this change, two such unbinds show no report.
 
-> > The large hashes are normally allocated at boot time when memory is not yet
-> > fragmented, so it's very unlikely that page allocator would fail.
-> 
-> It is rare, but it does happen. hugetlb_init() takes the boot time 2M
-> pages from the buddy allocator before inet_init() runs, so with a large
-> hugepages= there may be no order-6 block left. Muchun hit this failure
-> on a real server, which is why e67b72b90b7e moved table_perturb to
-> alloc_large_system_hash(). That works on NUMA because hashdist uses
-> vmalloc, but on a single node system the table is halved instead. On
-> mainline I could only trigger it with fail_page_alloc. I first saw it
-> with the out-of-tree ASI patches, where it happened in 3 of 4 boots
-> with 2 vCPUs.
-> 
-> > AFAIU, we can just drop the alloc_pages_exact() case and keep memblock for
-> > HASH_EARLY and vmalloc_huge() for the rest.
-> 
-> That would fix this case too, and 64-bit NUMA machines already work this
-> way. My only concerns are that on x86 tables smaller than 2M would be
-> mapped with 4K pages instead of the direct map's large pages, and that
-> 32-bit has little vmalloc space, as the comment above HASHDIST_DEFAULT
-> says.
-> 
-> Either way, I think the loop should not go below low_limit, so that a
-> failure panics instead of corrupting memory. I can send v2 with that and
-> whichever vmalloc_huge() change you and Eric prefer.
+Fixes: 3670970dd8c6 ("net: iosm: shared memory IPC interface")
+Fixes: 60829145f1e2 ("net: wwan: iosm: fix NULL pointer dereference when removing device")
+Signed-off-by: David Westen <davidlwesten@gmail.com>
+---
+Previously sent as patch 1/2 of a series:
+https://lore.kernel.org/netdev/20261126194143.32283-1-davidlwesten@gmail.com/
 
-You are right that the loop should respect the low_limit, but the entire
-alloc_large_system_hash() is quite convoluted and I believe it requires
-more drastic refactoring.
+ drivers/net/wwan/iosm/iosm_ipc_imem.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_imem.c b/drivers/net/wwan/iosm/iosm_ipc_imem.c
+index 4405c8531888..998493b730b0 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_imem.c
++++ b/drivers/net/wwan/iosm/iosm_ipc_imem.c
+@@ -635,6 +635,7 @@ static void ipc_imem_run_state_worker(struct work_struct *instance)
  
-> Thanks,
-> Amir
-
+ err_ipc_mux_deinit:
+ 	ipc_mux_deinit(ipc_imem->mux);
++	ipc_imem->mux = NULL;
+ err_out:
+ 	ipc_uevent_send(ipc_imem->dev, UEVENT_CD_READY_LINK_DOWN);
+ }
+@@ -1245,6 +1246,7 @@ void ipc_imem_cleanup(struct iosm_imem *ipc_imem)
+ 
+ 	if (test_and_clear_bit(FULLY_FUNCTIONAL, &ipc_imem->flag)) {
+ 		ipc_mux_deinit(ipc_imem->mux);
++		ipc_imem->mux = NULL;
+ 		ipc_debugfs_deinit(ipc_imem);
+ 		ipc_wwan_deinit(ipc_imem->wwan);
+ 		ipc_port_deinit(ipc_imem->ipc_port);
 -- 
-Sincerely yours,
-Mike.
+2.56.0
+
