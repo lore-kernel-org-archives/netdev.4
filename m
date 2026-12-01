@@ -1,58 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100017;
-	b=qJd7MHYCQ9tSKzF8dFA1xT3rscPHh3keG2s5vKU5ouiIhNRWJahMVbuVh3pF8j223Hxu
-	 Yu5Sw0hFEl5E911/Mq+1f5OnndA2Isb4hbGbPG9d5w6X9kl6fZJs4zOKP0MgTarVoYrD7
-	 I2wwH110fS1HovoQsrI+14N+U/koo6yMmTK67Qqd3BcT2ZKA43NvJeOkptircL8166uYn
-	 HyxOVp+mw+xRh775ks/K7lLN88fIJ40IsjFEdaF/W7tCocQNzrFu9sMoYLXnxxzz0NUo4
-	 oND+C6d0VZYtmXp4A/lLAvyqWmTNvhTtW4L0nMvg1UADkByjFW2uFIweijmjBlHpvWw==
+	t=1796100224;
+	b=FO6PQYcM9XwmrdSRC42irwIutR1KnLN4xuGqqBH2/QJBxKKTES18sIkJAAfVRO7rQkZc
+	 6eB4QCIRPgt59irKE5NQpINfH9R4ZW7j9NiWI9anSE7P/ydKxz0VmSy77tV11s57RzdQS
+	 VLEz2pIUzOW7EKlvDV15ee/az9nf8b8T59fZCX9sN//oPisczbBrtiQsd9heO2gTpyn9C
+	 t+zvSHh0oJ3+Fu609a99zXAuprzy6hfbTi9/1G958l4+hRZvV4p2hnaaKWCUtoOdhHTHn
+	 VMWvWPfpaqGXKHbjF70JoC6ugUVMALWHuihPlWDGPjnaRW4fcK+I9q5a9YHYN8DMdwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100017;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gRAA6O4CVE89XGs12IKZrAo26qv6Q7tMyduX9uhpHB8=;
-	b=r/krOG0vDZq481NZy3OOxfbENGGCdUNXX8sWnZx6XkaxRw4rU54NnyALj8QP/09WerF8
-	 Q7OQJJAfHHbO0hHe4JcN9NOnwpcTIBJfj+totEKJycTX/12MLfD8UwNDdbSB1XQ/26OAL
-	 7IzZR+koAgXK/wGlwN+4pnCksytQM0oyVP05PUlDhwQeKQqmGYZ+AlL7dWcmgQsO83Z08
-	 RsfYn/1kcaISVmgqohsliq7ISPmvW6hRhR1YUBdmrGrd4wXsKgyzPo/uV0mQXdRqeaMS7
-	 lqv0aD6WoIu5AB5viRenWs9WlnZE+/cYM/DLifbTeisHJTwcd5Bnn0f9YkKStxoi4Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100224;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nYJgaWxfUif8x2/gl861aeOMLa3r6gq9Xoj99O3mmyY=;
+	b=3hM3kUj1Sey2oygdeh4p3FYUu7fsgC8FsAYiXM+QAcDL2eFXTJD0gnEWxeKxVE9scT30
+	 OwwnO0MHW2p3Nev4rZAhkkCKTXbROoK6a2nqsYDClYeQtuI8bGTTJlBIqKe8XFtC3D0Ye
+	 3lCz0eMnbC8+xIesDsxU7spqtA7biwuVAksHVcHe16FmHS27tHsgJP463xN9GhovFTKJC
+	 /5wmR7t/H4Q7BlM2r785TmNT6aRu/axAJgs4aewRQKEHhoZ+31YAbHOtw4cTxbjD4OWCy
+	 ploZOYZYJ8oVGV+ly8C8zvLQPgXMRsW0WCdqsFP/T0mvN+3L06nsU20Dn0dL8tHPK0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFEfEThl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yPo27khX;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39FD606A320;
-	Tue,  1 Dec 2026 04:40:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA76606A32C
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 04:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AA76606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFEfEThl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBB2D1F008A0;
-	Tue,  1 Dec 2026 04:40:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796100017;
-	bh=gRAA6O4CVE89XGs12IKZrAo26qv6Q7tMyduX9uhpHB8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jFEfEThlytoo6PTD9jn1UIcW1JF3qq9dKaqFKTGsYhw9aU7T4Fo8/SgdawU7KEJb6
-	 RERSuFGlQ33hzS2WstOhbTk+4t7ujzkLlCfvP6J524UAX21WKjXvoCkZrIhwY0gVEg
-	 8ByvWAxz6F6CGdPnwLknxpVukStwN8qEMUuXJvzMzskakLZCu2gtaJh4tIDzGBctJJ
-	 lRmQXpIl4TgHRbzpg9qtXxNyfJXOAkkbQUAjF4EXjnfJxSWMUPsPIpT9yiiTlKS7cu
-	 KnWKRgNX/PUlAtgerp5z59JY16lD25GJPuRTqVQrqIjiqj1JAuP7oHW7CnUHXQ7NK3
-	 OnxfP851uqoEQ==
-Subject: Re: [PATCH v2] net: ethernet: sunplus: spl2sw: fix OF node leak in
- spl2sw_probe()
-From: netdev-bot+sashiko@kernel.org
-To: zhaofeng2@cmss.chinamobile.com
-Cc: wells.lu@sunplus.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- kuba@kernel.org
-Date: Tue, 01 Dec 2026 04:40:16 +0000
-Message-ID: <179610001649.3146.6303117369174207988@kernel.org>
-In-Reply-To: <20261130043859.1883-1-zhaofeng2@cmss.chinamobile.com>
-References: <20261130043859.1883-1-zhaofeng2@cmss.chinamobile.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yPo27khX
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1aefd1bf74aso7059866c88.1
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 20:43:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796100223; x=1796705023; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nYJgaWxfUif8x2/gl861aeOMLa3r6gq9Xoj99O3mmyY=;
+        b=yPo27khXaCxPnVbnWcFvvukYCE2Za9OM9AI4LxeKhCXs/SWrxfTermRm71XwlHTJAw
+         fOQjj5/3LwDQIzAAjNEhG4VCWUzLfL25ZqlWID9e7vacplEiJDZV6hko2IuHyk/kmvSq
+         Sxbt6PuftU3gbFrLTl3+ywRwY9kEgGbR1mqg/ukagNMDQV8xSGRrorOxvyP8mvUxoDXM
+         Q+OvwQqdjSOUYA16Mh07Sqj6bvonrjXsh/eRRrrZ5DUFE1Nep7kqmEx3TDgyu2vYBzKQ
+         kgS3rd5ENpwbuQZsvx0rAThyo8HlBKBQ45xXJeyd1KvYKEQnS6wNVPMrl8iRSs0aI/Ji
+         jsfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796100223; x=1796705023;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nYJgaWxfUif8x2/gl861aeOMLa3r6gq9Xoj99O3mmyY=;
+        b=WynNRlS62uiKFcIEnlnLnk42lXdgj15vsanil4GdBvx7awcppSWRfL7g8YvhpGFefM
+         o54tDpSEDptzGrWev9w23SG2CCYWCwTbktC4Wa4ltH/I+AR6hwBp8VhNrnsTvFLoRJNM
+         FQyahhLVSno1Tnx01BPTC7DmdCjh66aAHFS/yMQ52bA+DgGkwb2whvNIS9y7N7iK+iPB
+         O/53k/EOnNfUD2W8ocQkGx4m6Q6E7RpByyRvqIBwm7ztP0f0n/Ex1ZPEISG0dq2eAhXa
+         dxuJPq6MQTyYndpf0Tl37WyV/gqrbTALelitwiMl6FB6pgOVbGweoNdA8CU4o4L93Jv/
+         bC9w==
+X-Forwarded-Encrypted: i=1; AL+hErG3Ge9UrT/46x41Ca314FD1sC7azOhPTjR9b1PfaAYi5aKQ+m7nSubi7GYD1yRn8FGR9wRQpXI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8k6s2dhSKESLyoemZGv13Ki0Yx5vbP+lqTFJSGeRURu0grei/F
+	OZSxmlmkQ9EL342Fg+3MUyAlH1Rrq+zmpWKQ4WeUwXsJV79wHsNXfc9V
+X-Gm-Gg: AZFdTZfr/NeUZqQFQxxrbsZO7KLKR52w3CMIO4Q6ciaYK68JRO5zgmXEoX+HWVfPu3n
+	Iw4lo73wjela6S/kbqwr9X0YBYzxGyKYksHRr4GaBk9dK9gOwybi3RSN5n8sMaClLM2CL59vjsp
+	6CrZOuqm/jP7m/GijO0E91gPm2+NesPnwvFq3VhVHG/pVsOm6LvRjA+E3rhSp3mfCVRTqtpofIE
+	FsRaQ7djNUvp5YgorlV0PpTCdxReCpqIt8Xrtkl57m2StTbp9/hOIiN0Ogq8XFsPfVJkLCBjHvn
+	eXDDekolxyTszoz7MEnqEk2hLDH+Ko2py4WQjJLY0QyLZ3ujsNrEmwlXHXgdbPSpuIaQwLOAh4e
+	hgN/35IfHDOXxdd8V/rZQA/JqPDx9nSMFGt9M0aNNOELYI419na6+tUTdv13VW2s2SIH+KsAVo8
+	kOZYhxMGhQsGf67l8ZYdlNKdb2NuvElEeu78E3XSVG4EG7TP3OP+nPSM/IIrtUevtz32UuQb/XK
+	Z6XQFAkaEHwk6BoagxRUeMqofd3NuLca2q04zMACgxwHOYCkOhmdg0u61RFI+qwaJmvrzCr7PNA
+	SMOvZ9jvZCwq0cVgsAD54L7Den0I7lpD+HLhOisTisg+1TPqdIDZmxHt3LdGzVJ+GebeVFlNHKJ
+	oWMsdo6LTW0cPiEYVdGcMz/yFfLiFboF4
+X-Received: by 2002:a05:7023:a41:b0:1a7:77ae:11f6 with SMTP id a92af1059eb24-1b55691518fmr32707267c88.17.1796100222972;
+        Mon, 30 Nov 2026 20:43:42 -0800 (PST)
+Received: from jmaxwell-thinkpadp1gen4i.redhat.corp (14-203-60-241.tpgi.com.au. [14.203.60.241])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm82311299c88.8.2026.11.30.20.43.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 20:43:42 -0800 (PST)
+From: Jon Maxwell <jmaxwell37@gmail.com>
+To: haiyangz@microsoft.com
+Cc: wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	dipayanroy@linux.microsoft.com,
+	ernis@linux.microsoft.com,
+	longli@microsoft.com,
+	gargaditya@linux.microsoft.com,
+	hamzamahfooz@linux.microsoft.com,
+	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	jmaxwell37@gmail.com
+Subject: [PATCH net-next] net: mana: Clamp the recorded RX queue in mana_select_queue()
+Date: Tue,  1 Dec 2026 15:43:30 +1100
+Message-ID: <20261201044330.3046262-1-jmaxwell37@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,161 +110,95 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+mana_select_queue() falls back to the RX queue recorded in the skb when
+the socket-cached TX queue is unusable:
 
-Critical: 0 · High: 2 (1) · Medium: 0 · Low: 0
+	txq = sk_tx_queue_get(skb->sk);
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch is titled "fix OF node leak in spl2sw_probe()" and
-  describes itself as the result of an OF reference-counting audit of…
-- [High] On the in-loop error paths this patch edits, the phy_np
-  reference from of_parse_phandle(port_np, "phy-handle", 0)…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but spl2sw_probe()
-  publishes each net_device to userspace before it is fully initialized.
-
---
-
-net: ethernet: sunplus: spl2sw: fix OF node leak in spl2sw_probe()
-
-This patch drops the reference on the "ethernet-ports" node that
-of_get_child_by_name() returns in spl2sw_probe(). The reference is now
-dropped after the port setup loop completes and on each of the three
-in-loop error exits that jump to out_unregister_dev.
-
-> diff --git a/drivers/net/ethernet/sunplus/spl2sw_driver.c b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-> index b5ae950f6d5b0..1aeff3bf550dc 100644
-> --- a/drivers/net/ethernet/sunplus/spl2sw_driver.c
-> +++ b/drivers/net/ethernet/sunplus/spl2sw_driver.c
-> @@ -446,6 +446,7 @@ static int spl2sw_probe(struct platform_device *pdev)
->  		/* Get mac-address from nvmem. */
->  		ret = spl2sw_nvmem_get_mac_address(&pdev->dev, port_np, mac_addr);
->  		if (ret == -EPROBE_DEFER) {
-> +			of_node_put(eth_ports_np);
->  			goto out_unregister_dev;
-
-[Severity: High]
-This patch is about OF node leaks in spl2sw_probe(). Does it also need to
-drop the port_np reference?
-
-spl2sw_get_eth_child_node() returns from inside for_each_child_of_node(),
-so the caller gets port_np with a reference still held:
-
-drivers/net/ethernet/sunplus/spl2sw_driver.c:spl2sw_get_eth_child_node() {
-    ...
-	for_each_child_of_node(ether_np, port_np) {
-		...
-		if (port_id == id)
-			return port_np;
+	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
+		if (skb_rx_queue_recorded(skb))
+			txq = skb_get_rx_queue(skb);
+		else
+			txq = mana_get_tx_queue(ndev, skb, txq);
 	}
-    ...
-}
 
-In spl2sw_probe(), port_np is used only for of_get_phy_mode(),
-of_parse_phandle() and of_nvmem_cell_get(). Nothing calls
-of_node_put(port_np) on any of these paths:
+	return txq;
 
-  - the normal end of each iteration
-  - the two continue paths (missing phy-mode, missing phy-handle)
-  - the three goto out_unregister_dev paths touched by this patch
+The bounds check only decides whether the socket-cached value has to be
+recomputed; it does not validate the value that is returned.  The
+recorded RX queue belongs to whichever device the skb was received on,
+so when a packet is forwarded from an interface with more queues than
+the MANA port has, an out of range index is returned and
+netdev_core_pick_tx() complains:
 
-Doesn't that leak one reference per configured port on every successful
-probe? It also looks like each -EPROBE_DEFER retry leaks one more while
-the nvmem provider is not ready yet.
+  enPX selects TX queue 43, but real number of TX queues is 32
+  enPX selects TX queue 42, but real number of TX queues is 32
+  enPX selects TX queue 33, but real number of TX queues is 32
 
-Would an of_node_put(port_np) after its last use and on each exit cover
-these paths? Scoped cleanup with __free(device_node) would also work.
+netdev_cap_txqueue() then forces every one of those packets onto TX
+queue 0, so besides the log spam all affected flows collapse onto a
+single queue.
 
-[ ... ]
+This is easy to hit on Azure when container traffic is forwarded out of
+a MANA VF: veth sizes its queues with num_possible_cpus(), while mana
+sizes them with num_online_cpus().  On a guest with more possible than
+online CPUs the veth devices end up with more queues than the VF, and
+the index chosen on the veth survives into the VF transmit path.
 
-> @@ -454,8 +455,10 @@ static int spl2sw_probe(struct platform_device *pdev)
->  
->  		/* Initialize the net device. */
->  		ret = spl2sw_init_netdev(pdev, mac_addr, &ndev);
-> -		if (ret)
-> +		if (ret) {
-> +			of_node_put(eth_ports_np);
->  			goto out_unregister_dev;
-> +		}
+Wrap the recorded queue into range, the same thing the generic path does
+in skb_tx_hash() and that mlx5e_txq_to_ch_ix() does for mlx5e.  A single
+subtraction is not enough: the recorded index can be an arbitrary
+multiple of real_num_tx_queues, so use a modulo and keep it off the fast
+path with an unlikely() check.  Read real_num_tx_queues once while at
+it, so that all three tests agree on one value even if the queue count
+is changed concurrently.  The other two sources are already bounded: the
+socket-cached index is range checked above, and mana_get_tx_queue()
+returns an indirection table entry, which is always below
+apc->num_queues.
 
-[Severity: High]
-What happens to phy_np on this path and on the -EPROBE_DEFER path above?
+Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
+Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
+---
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-phy_np is taken earlier in the same iteration:
-
-	phy_np = of_parse_phandle(port_np, "phy-handle", 0);
-
-It is stored in mac->phy_node only after spl2sw_init_netdev() succeeds.
-On these two exits, nothing releases it.
-
-The spl2sw_mac_addr_add() failure path and the post-loop
-spl2sw_phy_connect() failure path have a related problem. The phy_node
-references already stored for earlier ports are never dropped, because
-the unwind only does this:
-
-out_unregister_dev:
-	for (i = 0; i < MAX_NETDEV_NUM; i++)
-		if (comm->ndev[i])
-			unregister_netdev(comm->ndev[i]);
-
-The only of_node_put(mac->phy_node) is in spl2sw_phy_remove(). That is
-reached only from spl2sw_remove(), after a successful probe.
-
-The commit message says:
-
-    The post-loop error paths (no valid port, phy
-    connect failure) are covered by the post-loop put.
-
-Is that accurate for the phy-handle references?
-
-For example, if port 1 returns -EPROBE_DEFER, both port 1's phy_np and
-port 0's mac->phy_node seem to leak. That would repeat on every probe
-retry.
-
->  
->  		ndev->irq = irq;
->  		comm->ndev[i] = ndev;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Is the
-net_device visible to userspace before it is fully initialized here?
-
-spl2sw_init_netdev() calls register_netdev(ndev) and returns. Only after
-that does spl2sw_probe() set these fields:
-
-  - comm->ndev[i]
-  - mac->phy_node
-  - mac->phy_mode
-  - mac->comm
-  - mac->lan_port
-
-ndev->phydev is set even later, in spl2sw_phy_connect(). NAPI is added
-after that, with netif_napi_add() and netif_napi_add_tx().
-
-If userspace brings the interface up in that window,
-spl2sw_ethernet_open() runs:
-
-	struct spl2sw_common *comm = mac->comm;
-	...
-	comm->enable |= mac->lan_port;
-	...
-	phy_start(ndev->phydev);
-
-Could that dereference a NULL mac->comm, or pass a NULL phydev to
-phy_start()?
-
-Open also unmasks MAC_INT_TX and MAC_INT_RX, and the IRQ is already
-requested at that point. Could spl2sw_ethernet_interrupt() then call
-napi_schedule() on comm->rx_napi or comm->tx_napi before those NAPI
-instances have been added?
-
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3e1a..eafba38488e8 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -684,18 +684,26 @@ static int mana_get_tx_queue(struct net_device *ndev, struct sk_buff *skb,
+ static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *skb,
+ 			     struct net_device *sb_dev)
+ {
++	int num_txq = READ_ONCE(ndev->real_num_tx_queues);
+ 	int txq;
+ 
+-	if (ndev->real_num_tx_queues == 1)
++	if (num_txq == 1)
+ 		return 0;
+ 
+ 	txq = sk_tx_queue_get(skb->sk);
+ 
+-	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
+-		if (skb_rx_queue_recorded(skb))
++	if (txq < 0 || skb->ooo_okay || txq >= num_txq) {
++		if (skb_rx_queue_recorded(skb)) {
++			/* The queue was recorded by another device, which may
++			 * have many more queues than this port, so wrap it
++			 * into range like skb_tx_hash() does.
++			 */
+ 			txq = skb_get_rx_queue(skb);
+-		else
++			if (unlikely(txq >= num_txq))
++				txq %= num_txq;
++		} else {
+ 			txq = mana_get_tx_queue(ndev, skb, txq);
++		}
+ 	}
+ 
+ 	return txq;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130043859.1883-1-zhaofeng2%40cmss.chinamobile.com
+2.55.0
+
