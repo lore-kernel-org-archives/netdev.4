@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151596;
-	b=l533DULFg5VAdATO9454VgIIkrXq/COyJ2bA7mBapB2LF4V+RhLSTVpxXyiMt8aIDVo7
-	 cd4TQtRix92XYKeionK2LWAT3Vf57DCYucu2+oYBTmQ21/JAxmiGGq4fCTC03qbJmLp2/
-	 jyDIShZZ2USANv3PhJMCgpsQKYlqd4clDiibL6Rx2tj1HsBXiKRSbvZOYsW2Hm7+Ua65C
-	 Icehcz6co9ch+kCUmiB9cqZQumnPKQNac9TX/wFmmpTMUaF6BVb6n8A1GDq2ULhnpsNCR
-	 Gbj6LJvr3eOqQnB+Zcw8abmRl5H++pRsOkaWhRl5yco2O+riTtaC3/fIblQof+JuqeQ==
+	t=1796151781;
+	b=bTANm9MYMC58i9oztMdQlSYvWDnKw3sQx+VB2BeHmkVJK1yUgtYCgRGDUzD1AQSa3QDf
+	 x97JL9SH5oH2UuiN7cQKu5nRiRqKM3PpfcRyy48ZuYmQJO09Sv7Wc7nSfVpTUME75RW/M
+	 OaQi2lHyrvpIuyN/IxUXF5o3CcQioVZGuacUQu5ESgO15Cr6QQzxXNjgSaNU6IVR/HL4U
+	 laCazar8/NATr5/BLaQMGvcRApupUs+NBHIEYak+oc7NDdhd1ArHE3y5AF17o09jjoP06
+	 QbW5GN5d80JlzD5Teqr6otAj2aDKCwyaMzlgoPS4MSH5kFwi8jhP93jLFqi9C9Cphlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TUxchgELXthLXJctY8U3axVOcX6Z6EjuptOmSePPwKY=;
-	b=EUwLmEyaJCoUqWuaSSzljL+QyzFaXGqtVFLlFIIjhJT6zGYTvTck+MAWg/P/Wlzmf+zu
-	 hJi2RpKgGz59j7KZSS/s5+MGuXsNHUOIEU+IHstaDAyXvQgjGKGbMdRxf8r/1agLY2cGI
-	 4JNQ/iv5SLt+s1B0iwU7GEJGISd/25gOMHZPP1ivZlUYTn0QR3Db2Nf2RnlJ4uJ7ZiQP+
-	 GJksgqwOho8COOy4VJfIr7v8dUwpDs9i+DLqEg7Uy1A9Nelun9ZiWISFTVHFMPYH8kJmf
-	 20xxHepzd7zcXtzDNq0RDfIu3H8nh2/gPMqsuYf+iFkS4zskL727l8rM9DUXVLbq6+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151781;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=WnABuVLsBaQ/iO/EC1KcJZ84ml9ySewgpY+WQ1uBXXQ=;
+	b=48VhMJoyDBEn09TALATKb4KGDEVKyWjyG3Nm9s21w9aRMpzlv0Nqi/vxMbsncAU0Qj7M
+	 cPOvHDkNe3+7SeYV5/Cgvc9Oqx8ujMsvHCTT22t3XkyLIyc0DIdxyw/IIQzhGIZ4SmcyC
+	 q/mcMAOqR0FyVZw5oS/I6QzldJf1FzjhiY4JmxRh6A7cC4Vuj1TIefq73E0nwX+YhzVXR
+	 yR0eTtf/WnMK1KTyPvJbW7Nmrr9kB+1AycrHZ1ztcig7wC12UhhchbrZ4yo5NTUTwGIYZ
+	 2CXkI/NN0RdPdXc5YmzvCmP9BXcEOuCOwk456Jc4AlEAGm9rej4eWuV1KtkvvXoSpSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b="EU8FIfO/";
-	arc=none smtp.remote-ip=209.85.222.99
-Received: from mail-ua1-f99.google.com (mail-ua1-f99.google.com [209.85.222.99])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AEy7PQ0z;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765E2606A322
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 18:59:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 765E2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E29606A329
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 19:03:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E29606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=EU8FIfO/
-Received: by mail-ua1-f99.google.com with SMTP id a1e0cc1a2514c-99071945aa7so6401298241.3
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 10:59:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1796151594; x=1796756394; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TUxchgELXthLXJctY8U3axVOcX6Z6EjuptOmSePPwKY=;
-        b=EU8FIfO/u7civXBxf/C4YDtIAdZSFRFV4nOcomnxFzKuwIxpQ0VIAQ6bKZJOP3LpXZ
-         AARBYbjmlnQkYe79hiU/ZdSWehEd6lVb/1MIO3XTvEge7WUnWCYzOimaXElzE2nKpxeQ
-         HSx8tj2Ugl+2/dJ7GluF5vC95dU5htI6+lw2yYtjKV9ry98pBsd1lQYvt+2BFwHBFSUF
-         RmsiLPcrHEbP4VnAIAoz9ANuqYsSpEuQ725NRQzgZfcIu+2C+8Kt6VEFyTBSKfaCtj0y
-         1mcjfTztU/+/yC8R0mIksliPh5Wrm3a4vJz4mSBjoBt/LXuVBMv/HyzfczljQKhZAw1/
-         mA0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796151594; x=1796756394;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TUxchgELXthLXJctY8U3axVOcX6Z6EjuptOmSePPwKY=;
-        b=heM1h4/rOsfkL+YzjkWKQjH/bwGIDpP5YVx1nkseXn0IBLJNVXbgkqHPW/LFsuoN88
-         R+ZoLptHY7xiZN43NXW5UYV2Rvzf9XoS/dSW94eOVTLdX2RXs/Eg7vpvw9NfbSCzOHYX
-         XQWBQ4S6cj96eqOzDKHcPeq5UbAlulDhx51ttJsam0chHU4rQTdr4EzEoIibR/mz/ti5
-         BWfg3GZI9pyUfJ0aeLQRwlKGYrff765eotrgJti3gk3JtnGuRhIgABy4xVztxMH3KpvG
-         /UWkWrhrbDs4FYGPZOXS6R5qW4wKrfG26wFuoI596R6kBQNJ2wHh03h33opHT044A2Ht
-         /B2Q==
-X-Forwarded-Encrypted: i=1; AL+hErE3arCsS5/HOI6OrtYiJdzvsMTI03swRfYUxLmp+9sX2E+ec6V1YiM2tM5r8sgDXGJHDmrFp6M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+a+nzZeOEMuV49voi2hLzjrVvB2rd0cQuFZV/zIaL94F0xKsrp
-	7qXdV+mWpSypbIsuXL/UzmoD6EvpmiAmeZbfOzUVP+JBVYGCKMKJhysDLWBwWkWo7LqiOmZugCg
-	hGuFjKD8aHZE6ojkq2zzUAcZu1zhCtunreRDMRLbUBjR8OwZebEgW
-X-Gm-Gg: AZFdTZeAmj5zf2JGM2i2hsoB7wsW+ZV9+aT20BoCmIvcmZ+g/DY1IWBhij7JS3nO1DL
-	wAZjfpkGtFHyw+ocXGDgR6dpA1IVwDfS8jWZRMw90OzkeG3Fw9SZt7OJqLFbp9go2JCME6eTXEH
-	Z3EH6Fk0vl/kpnWQ7S6AIQO0Nz9hjxGBGThFgxO+WeDBZxNIR4nPdSquD7SL5EthAjty7IDwfLM
-	DgYzVBH3tD4/3lUjEwJD787ldhRkJ7ziQo9qcxX/2y3q3PmsGRHqatq0n2StEPFCM8AyWr8ndvC
-	KxPS+nVoNlZba+UFF2R22vvqFWAjnMhlusdt1P3B+Oz0sSpVZDi/aUinxrRUxIhc0abt2UoMh92
-	Ok6VoiQrKlrV+zfjq6N9dhGoFMcQ=
-X-Received: by 2002:a05:6102:3f13:b0:7d6:49a9:fa61 with SMTP id ada2fe7eead31-7d73941cb49mr25925216137.15.1796151594257;
-        Tue, 01 Dec 2026 10:59:54 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-99e6e0faa1fsm2751437241.5.2026.12.01.10.59.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 10:59:54 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: Stephen Hemminger <stephen@networkplumber.org>
-Cc: David Ahern <dsahern@kernel.org>,
-	netdev@vger.kernel.org
-Subject: [PATCH iproute2] lib, ip, tc, arpd: refuse out-of-range parsed values
-Date: Tue,  1 Dec 2026 10:59:50 -0800
-Message-ID: <690d7a60-d4d8-473e-84a2-31bfbd74ec01@mid.andrii.net>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AEy7PQ0z
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F69OU2083503;
+	Tue, 1 Dec 2026 19:02:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=WnABuVLsBaQ/iO/EC1KcJZ84ml9ySewgpY+WQ1uBX
+	XQ=; b=AEy7PQ0zqnd8cY71T+a1upWKADZupLdplrtpTGA8E2/VBSgKZvwTA8JwO
+	hB/WYFIyKjw8LuFGRpfUOPSBwOBFowP6EA67fchaZVYX0w3TEZjEa19Dvc2Qjbul
+	fw1oOkGclJH3n1Tdli3QR3sW5ZLxhPZCbdj+Ydgbl37TO8Lh7h8oTQxIr0QQCves
+	Q4aQLBIx40K/JrGousYYJ7bCeGfCY6Q/xGc//4wtB3dp8JhlehYRP3AucWd3TnXR
+	fCkzZcUYACDqOG7/cMCSaZ4VnlRQS4TjUtihxTXY0mn7lVdEZ0NrNTyg3c+R/bKu
+	IE7rRysX/t7yeFyVh8UzeVWaZLECQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mcke1mf-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 19:02:29 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1Hf7JG3003749;
+	Tue, 1 Dec 2026 19:02:28 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv0bs2-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 19:02:28 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1J1Ycx27853552
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 19:01:34 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2E38A58063;
+	Tue,  1 Dec 2026 19:02:26 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DFF1058067;
+	Tue,  1 Dec 2026 19:02:22 +0000 (GMT)
+Received: from localhost.localdomain (unknown [9.67.162.22])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  1 Dec 2026 19:02:22 +0000 (GMT)
+From: Mingming Cao <mmc@linux.ibm.com>
+To: netdev@vger.kernel.org
+Cc: Mingming Cao <mmc@linux.ibm.com>, maddy@linux.ibm.com, mpe@ellerman.id.au,
+        npiggin@gmail.com, chleroy@kernel.org, ritesh.list@gmail.com,
+        sshegde@linux.ibm.com, nnac123@linux.ibm.com, andrew+netdev@lunn.ch,
+        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, linuxppc-dev@lists.ozlabs.org, horms@kernel.org,
+        davemarq@linux.ibm.com, haren@linux.ibm.com, ricklind@linux.ibm.com,
+        bjking1@linux.ibm.com, shaik.abdulla1@ibm.com, willemb@google.com
+Subject: [PATCH net-next v9 00/13] ibmveth: Add multi-queue RX support
+Date: Tue,  1 Dec 2026 11:02:03 -0800
+Message-Id: <20261201190216.62407-1-mmc@linux.ibm.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,485 +95,155 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3NCBTYWx0ZWRfX7hzDtcA50uFZ
+ kozZfu+eFwguyLmNHo+ucXbGcBb+HREU6GedeyttW4xSiWLiBKgBGEkGBY1gBnzC46zdcjatuvO
+ /Brn5A7iGLuMkvGFx3TPx8hUItBbxyo=
+X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0f19c5 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=IcRoxNPJwKQxnIn-OgQA:9 a=O8hF6Hzn-FEA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3NCBTYWx0ZWRfX1ugo89uClTu4
+ +zMt5NuWzPIMvj3P0pGrcTykSGMpP+x00V+b4cV1dPBp8u6rYvaPdbiihLStCCzC6lFDT9v4Yqt
+ bHYGgLHHN3iN0VUNHt5CS/yOH5ca2Ti2MTdTpgIBwl0YUnGmo1nXixFq3aRr9CbETJy2iDHXz5D
+ 2rGodUfsBKi5wFfKW94EWl6lVGsRAcYtUMwYGZbSZJXkwJA9TB+nkMq0jeBk82evlVw6W6oGLr4
+ d3KS53H/7aPznEpAqsAyl1VZVhjDunvflI1kC12mDNtpXhZtcXAEaO8O96aYRQT60RRC4+ljHRq
+ fByCjZxWT0YCcPC+I/HdSRcl/W9CvmWFydUQyWU6kmJW3NDup2ewiSWD6VVEjHuM7BTlACkvYJ6
+ Vhz8TGB2vzAJ7/rHXcHftQqvp1Fhb/lnfQ7enml9Xif9q+EtXW3SUhUGJMPNsTtlpi7C+smwDNJ
+ aZQrQBDOaCmVl2pNVCA==
+X-Proofpoint-GUID: H4c8pPreXq31FEGlhlBu13CXOtZbVIys
+X-Proofpoint-ORIG-GUID: UKpYDe3qNkZf6XBctaKqVrJn_YWQyKeC
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010074
 
-Several parsers check a value before its unit is applied, or not at
-all, so one that does not fit wraps: tc turns "4295s" into 32704us and
-accepts "nan". ip route's rtt and rttvar scaling and tbf's limit from
-"latency" wrap too, and hfsc gets d wrong for umax above 4294 bytes.
-ip's encaplimit check (get_u8() < -1) never fires, so "encaplimit 300"
-sends an uninitialised byte.
+ibmveth receives on a single RX queue with one interrupt, so all of a
+virtual ethernet adapter's receive processing runs on one CPU. On
+Power11, PHYP (the PowerVM hypervisor) can give the adapter several RX
+queues, each with its own interrupt and buffers. TX is already
+multi-queue; this series is about RX.
 
-Check once the unit is applied. The lib parsers return -1 for
-malformed input and NaN, -ERANGE for negative or too-large values.
-Refuse an overflowing rtt, rttvar or tbf limit, "%" without digits and
-trailing characters in an sfb probability. Fix the encaplimit test and
-hfsc's 32-bit multiply, and check arpd -p before storing it.
+This is v9 of "ibmveth: Add multi-queue RX support" [3]. v8 patches
+2-9 became "ibmveth: prepare the RX path for multi-queue" [1], now in
+net-next, which made open/close, buffer pools, interrupts, replenish
+and poll take a queue index, with IBMVETH_MAX_RX_QUEUES still 1. This
+series is the rest of v8, reworked after Jakub's review [4], and turns
+on multi-queue (MQ) RX on top of [1].
 
-Fixes: aba5acdfdb34 ("(Logical change 1.3)")
-Fixes: 9447a0d344bf ("TUNNEL: Import ip6tunnel.c.")
-Fixes: f0bda7e5a52d ("Introduce TIME_UNITS_PER_SEC to represent internal clock resolution")
-Fixes: 54e0b2e71d72 ("rto support for ip command")
-Fixes: d7f3299d591e ("tc : SFB flow scheduler")
-Fixes: 3c7950af598b ("netem: add support for 4 state and GE loss model")
-Fixes: 0df7db3cf431 ("arpd: allow configuring polling interval")
-Fixes: 9d0efc10487b ("ip: add support of 'ip link type ip6tnl'")
-Fixes: 8334bb325d51 ("htb: support 64bit rates")
-Fixes: abf70ef494fd ("tc: support conversions to or from 64 bit nanosecond-based time")
-Fixes: 8798ab4c4c02 ("tc: Add get_size64 and get_size64_and_cell")
-Suggested-by: Stephen Hemminger <stephen@networkplumber.org>
-Link: https://lore.kernel.org/netdev/20261130090749.593496fd@phoenix.local/
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
----
-An AI coding assistant was used; I reviewed and tested the result.
+When firmware advertises MQ, ibmveth supports up to 16 RX queues. It
+comes up with netif_get_num_default_rss_queues() of them, at most 8,
+and ethtool -L can set 1 to 16. Older firmware stays single-queue.
+PHYP picks the queue for each frame with a hash, so there is no RSS
+configuration.
 
-Stephen Hemminger asked for the get_time() fix in the review linked
-above; the rest came from reading the other parsers with the
-assistant. This replaces the pre-unit checks of c99a85a7c8eb.
+Patches 1-2 fix existing behavior and do not depend on the rest: 1
+keeps a buffer pool enabled after its allocation fails, and 2 gives
+each TX queue its own counters (today's TX queues race on shared
+ones). One only matters after an allocation failure and the other
+only loses statistics, so both go to net-next. The MQ patches build
+on both, so they lead this series rather than go alone.
 
-Parsers tested before and after on fixed inputs, also under UBSan,
-get_time_rtt() and get_size() also in 32-bit builds: valid values
-parse as before. iproute2's testsuite, tc-testing and the kernel's net
-selftests show no change. tc and ip were not built with UBSan.
+Patches 3-8 add MQ with it still off. 3-7 are the hypervisor calls
+(hcalls): the hcall numbers (tools/perf names follow separately),
+queue handles, subordinate queue registration, their interrupt
+control, and the MQ buffer hcall. 8 starts every queue on open and
+resume.
 
-Unmodified (was) and patched (now) tc and ip, sends and ioctls blocked:
+Patches 9-11 are RX statistics: per-queue RX counters, rx_no_buffer
+kept across ifdown/up and reported as rx_missed_errors in ip -s link,
+and per-queue qstats through netdev_stat_ops. ethtool -S keeps its
+keys.
 
-  $ tc qdisc add dev lo root codel interval 4295s
-    was: sends interval 32704us
-    now: Illegal "interval"
-  $ tc qdisc add dev lo root netem delay 9223372037s
-    was: sends latency64 -9223372036854775808ns
-    now: Illegal "latency"
-  $ tc qdisc add dev lo root tbf rate 2e20bit burst 10k latency 1ms
-    was: tbf: the "rate" parameter is mandatory.
-    now: tbf: illegal value for "rate": "2e20bit"
-  $ tc qdisc add dev lo root tbf rate 1gbit burst 10k latency 35s
-    was: sends limit 80042944
-    now: tbf: limit out of range
-  $ tc class add dev lo parent 1: classid 1:1 hfsc sc umax 9000b dmax 100ms rate 1mbit
-    was: sends d 96720us
-    now: sends d 28000us
-  $ tc qdisc add dev lo root sfb increment nan
-    was: sends increment 0
-    now: Illegal "increment"
-  $ ip route add 192.0.2.0/24 dev lo rtt 4294968s
-    was: sends rtt 705ms
-    now: Error: argument "4294968s" is wrong: "rtt" value is invalid
-  $ ip route add 192.0.2.0/24 dev lo rtt 536870912ms
-    was: sends rtt 0 (536870912 * 8 wrapped)
-    now: Error: argument "536870912ms" is wrong: "rtt" value is invalid
-  $ ip link add t0 type ip6tnl remote 2001:db8::1 encaplimit 300
-    was: sends an uninitialised byte (255 in one run)
-    now: Error: argument "300" is wrong: invalid ELIM
+Patch 12 turns MQ on and raises IBMVETH_MAX_RX_QUEUES to 16. Patch 13
+lets ethtool -L change the RX count (1-16) by closing and reopening
+the device, as an MTU change does.
 
- ip/ip6tunnel.c   |  2 +-
- ip/iproute.c     |  7 +++++--
- ip/link_ip6tnl.c |  2 +-
- lib/utils.c      | 39 +++++++++++++++------------------------
- lib/utils_math.c | 46 ++++++++++++++++++----------------------------
- misc/arpd.c      | 10 ++++++++--
- tc/q_hfsc.c      |  2 +-
- tc/q_sfb.c       |  6 +++++-
- tc/q_tbf.c       |  5 +++++
- tc/tc_util.c     | 10 +++++++---
- 10 files changed, 66 insertions(+), 63 deletions(-)
+Each queue's buffers are refilled only from its own NAPI poll, and the
+queue count only changes with the device closed, so the RX path takes
+no locks.
 
-diff --git a/ip/ip6tunnel.c b/ip/ip6tunnel.c
-index 347bd46a..68517b40 100644
---- a/ip/ip6tunnel.c
-+++ b/ip/ip6tunnel.c
-@@ -181,7 +181,7 @@ static int parse_args(int argc, char **argv, int cmd, struct ip6_tnl_parm2 *p)
- 			} else {
- 				__u8 uval;
- 
--				if (get_u8(&uval, *argv, 0) < -1)
-+				if (get_u8(&uval, *argv, 0))
- 					invarg("invalid ELIM", *argv);
- 				p->encap_limit = uval;
- 				p->flags &= ~IP6_TNL_F_IGN_ENCAP_LIMIT;
-diff --git a/ip/iproute.c b/ip/iproute.c
-index 067569c2..06449a16 100644
---- a/ip/iproute.c
-+++ b/ip/iproute.c
-@@ -19,6 +19,7 @@
- #include <linux/in_route.h>
- #include <linux/icmpv6.h>
- #include <errno.h>
-+#include <limits.h>
- 
- #include "rt_names.h"
- #include "utils.h"
-@@ -1332,7 +1333,8 @@ static int iproute_modify(int cmd, unsigned int flags, int argc, char **argv)
- 				mxlock |= (1<<RTAX_RTT);
- 				NEXT_ARG();
- 			}
--			if (get_time_rtt(&rtt, *argv, &raw))
-+			if (get_time_rtt(&rtt, *argv, &raw) ||
-+			    (!raw && rtt > UINT_MAX / 8))
- 				invarg("\"rtt\" value is invalid\n", *argv);
- 			rta_addattr32(mxrta, sizeof(mxbuf), RTAX_RTT,
- 				(raw) ? rtt : rtt * 8);
-@@ -1432,7 +1434,8 @@ static int iproute_modify(int cmd, unsigned int flags, int argc, char **argv)
- 				mxlock |= (1<<RTAX_RTTVAR);
- 				NEXT_ARG();
- 			}
--			if (get_time_rtt(&win, *argv, &raw))
-+			if (get_time_rtt(&win, *argv, &raw) ||
-+			    (!raw && win > UINT_MAX / 4))
- 				invarg("\"rttvar\" value is invalid\n", *argv);
- 			rta_addattr32(mxrta, sizeof(mxbuf), RTAX_RTTVAR,
- 				(raw) ? win : win * 4);
-diff --git a/ip/link_ip6tnl.c b/ip/link_ip6tnl.c
-index c2a05cee..1809c8c1 100644
---- a/ip/link_ip6tnl.c
-+++ b/ip/link_ip6tnl.c
-@@ -195,7 +195,7 @@ static int ip6tunnel_parse_opt(struct link_util *lu, int argc, char **argv,
- 			} else {
- 				__u8 uval;
- 
--				if (get_u8(&uval, *argv, 0) < -1)
-+				if (get_u8(&uval, *argv, 0))
- 					invarg("invalid ELIM", *argv);
- 				encap_limit = uval;
- 				flags &= ~IP6_TNL_F_IGN_ENCAP_LIMIT;
-diff --git a/lib/utils.c b/lib/utils.c
-index f4bd53ff..62e4887e 100644
---- a/lib/utils.c
-+++ b/lib/utils.c
-@@ -260,32 +260,22 @@ int get_float_min_max(float *val, const char *arg, float min, float max)
- int get_time_rtt(unsigned int *val, const char *arg, int *raw)
- {
- 	double t;
--	unsigned long res;
-+	long long res;
- 	char *p;
- 
- 	if (strchr(arg, '.') != NULL) {
- 		t = strtod(arg, &p);
--		if (t < 0.0)
--			return -1;
- 
- 		/* no digits? */
- 		if (!p || p == arg)
- 			return -1;
--
--		/* over/underflow */
--		if ((t == HUGE_VALF || t == HUGE_VALL) && errno == ERANGE)
--			return -1;
- 	} else {
--		res = strtoul(arg, &p, 0);
-+		res = strtoll(arg, &p, 0);
- 
- 		/* empty string? */
- 		if (!p || p == arg)
- 			return -1;
- 
--		/* overflow */
--		if (res == ULONG_MAX && errno == ERANGE)
--			return -1;
--
- 		t = (double)res;
- 	}
- 
-@@ -307,6 +297,9 @@ int get_time_rtt(unsigned int *val, const char *arg, int *raw)
- 			return -1;
- 	}
- 
-+	if (t < 0 || t > UINT_MAX)
-+		return -ERANGE;
-+
- 	/* emulate ceil() without having to bring-in -lm and always be >= 1 */
- 	*val = t;
- 	if (*val < t)
-@@ -1702,12 +1695,6 @@ int get_time(unsigned int *time, const char *str)
- 	if (p == str)
- 		return -1;	/* empty string */
- 
--	if (t < 0)
--		return -1;	/* negative value */
--
--	if (t == HUGE_VAL && errno == ERANGE)
--		return -1;	/* out of range */
--
- 	if (*p) {
- 		if (strcasecmp(p, "s") == 0 || strcasecmp(p, "sec") == 0 ||
- 		    strcasecmp(p, "secs") == 0)
-@@ -1722,6 +1709,11 @@ int get_time(unsigned int *time, const char *str)
- 			return -1;
- 	}
- 
-+	if (isnan(t))
-+		return -1;
-+	if (t < 0 || t >= (double)UINT_MAX + 1)
-+		return -ERANGE;
-+
- 	*time = t;
- 	return 0;
- }
-@@ -1754,12 +1746,6 @@ int get_time64(__s64 *time, const char *str)
- 	if (p == str)
- 		return -1;	/* empty string */
- 
--	if (nsec < 0)
--		return -1;	/* negative value */
--
--	if (nsec == HUGE_VAL && errno == ERANGE)
--		return -1;	/* out of range */
--
- 	if (*p) {
- 		if (strcasecmp(p, "s") == 0 ||
- 		    strcasecmp(p, "sec") == 0 ||
-@@ -1781,6 +1767,11 @@ int get_time64(__s64 *time, const char *str)
- 			return -1;
- 	}
- 
-+	if (isnan(nsec))
-+		return -1;
-+	if (nsec < 0 || nsec >= (double)INT64_MAX + 1)
-+		return -ERANGE;
-+
- 	*time = nsec;
- 	return 0;
- }
-diff --git a/lib/utils_math.c b/lib/utils_math.c
-index 4b0ac266..2b823e12 100644
---- a/lib/utils_math.c
-+++ b/lib/utils_math.c
-@@ -45,12 +45,6 @@ int get_rate(unsigned int *rate, const char *str)
- 	if (p == str)
- 		return -1;	/* empty string */
- 
--	if (bps < 0)
--		return -1;	/* negative */
--
--	if (bps == HUGE_VAL && errno == ERANGE)
--		return -1;	/* out of range */
--
- 	for (s = suffixes; s->name; ++s) {
- 		if (strcasecmp(s->name, p) == 0) {
- 			bps *= s->scale;
-@@ -63,10 +57,12 @@ int get_rate(unsigned int *rate, const char *str)
- 		return -1; /* unknown suffix */
- 
- 	bps /= 8; /* -> bytes per second */
--	*rate = bps;
--	/* detect if an overflow happened */
--	if (*rate != floor(bps))
-+	if (isnan(bps))
- 		return -1;
-+	if (bps < 0 || bps >= (double)UINT_MAX + 1)
-+		return -ERANGE;
-+
-+	*rate = bps;
- 	return 0;
- }
- 
-@@ -79,12 +75,6 @@ int get_rate64(__u64 *rate, const char *str)
- 	if (p == str)
- 		return -1;	/* empty string */
- 
--	if (bps < 0)
--		return -1;	/* negative */
--
--	if (bps == HUGE_VAL && errno == ERANGE)
--		return -1;	/* out of range */
--
- 	for (s = suffixes; s->name; ++s) {
- 		if (strcasecmp(s->name, p) == 0) {
- 			bps *= s->scale;
-@@ -97,6 +87,11 @@ int get_rate64(__u64 *rate, const char *str)
- 		return -1; /* unknown suffix */
- 
- 	bps /= 8; /* -> bytes per second */
-+	if (isnan(bps))
-+		return -1;
-+	if (bps < 0 || bps >= (double)UINT64_MAX + 1)
-+		return -ERANGE;
-+
- 	*rate = bps;
- 	return 0;
- }
-@@ -110,12 +105,6 @@ int get_size64(__u64 *size, const char *str)
- 	if (p == str)
- 		return -1;	/* empty string */
- 
--	if (sz < 0)
--		return -1;	/* negative */
--
--	if (sz == HUGE_VAL && errno == ERANGE)
--		return -1;	/* out of range */
--
- 	if (*p) {
- 		if (strcasecmp(p, "kb") == 0 || strcasecmp(p, "k") == 0)
- 			sz *= 1024;
-@@ -133,11 +122,12 @@ int get_size64(__u64 *size, const char *str)
- 			return -1;
- 	}
- 
--	*size = sz;
--
--	/* detect if an overflow happened */
--	if (*size != floor(sz))
-+	if (isnan(sz))
- 		return -1;
-+	if (sz < 0 || sz >= (double)UINT64_MAX + 1)
-+		return -ERANGE;
-+
-+	*size = sz;
- 
- 	return 0;
- }
-@@ -148,13 +138,13 @@ int get_size(unsigned int *size, const char *str)
- 	int rv;
- 
- 	rv = get_size64(&sz64, str);
--	*size = sz64;
--
- 	if (rv)
- 		return rv;
- 
- 	if (sz64 > UINT_MAX)
--		return -1;
-+		return -ERANGE;
-+
-+	*size = sz64;
- 
- 	return 0;
- }
-diff --git a/misc/arpd.c b/misc/arpd.c
-index a42603f6..96dc7edc 100644
---- a/misc/arpd.c
-+++ b/misc/arpd.c
-@@ -16,6 +16,8 @@
- #include <sys/ioctl.h>
- #include <poll.h>
- #include <errno.h>
-+#include <limits.h>
-+#include <math.h>
- #include <fcntl.h>
- #include <sys/uio.h>
- #include <sys/socket.h>
-@@ -610,12 +612,16 @@ int main(int argc, char **argv)
- 		case 'k':
- 			no_kernel_broadcasts = 1;
- 			break;
--		case 'p':
--			if ((poll_timeout = 1000 * strtod(optarg, NULL)) < 100) {
-+		case 'p': {
-+			double timeout = 1000 * strtod(optarg, NULL);
-+
-+			if (isnan(timeout) || timeout < 100 || timeout > INT_MAX) {
- 				fprintf(stderr, "Invalid poll timeout\n");
- 				exit(-1);
- 			}
-+			poll_timeout = timeout;
- 			break;
-+		}
- 		case 'R':
- 			if ((broadcast_rate = atoi(optarg)) <= 0 ||
- 			    (broadcast_rate = 1000/broadcast_rate) <= 0) {
-diff --git a/tc/q_hfsc.c b/tc/q_hfsc.c
-index f68e8351..ff80c1fe 100644
---- a/tc/q_hfsc.c
-+++ b/tc/q_hfsc.c
-@@ -393,7 +393,7 @@ hfsc_get_sc2(int *argcp, char ***argvp, struct tc_service_curve *sc, const char
- 		 * is at dmax - umax / rate
- 		 */
- 		sc->m1 = 0;
--		sc->d  = tc_core_time2ktime(ceil(dmax - umax * TIME_UNITS_PER_SEC / rate));
-+		sc->d  = tc_core_time2ktime(ceil(dmax - (__u64)umax * TIME_UNITS_PER_SEC / rate));
- 		sc->m2 = rate;
- 	}
- 
-diff --git a/tc/q_sfb.c b/tc/q_sfb.c
-index 6a26b71a..9ea7cc28 100644
---- a/tc/q_sfb.c
-+++ b/tc/q_sfb.c
-@@ -13,6 +13,8 @@
- #include <netinet/in.h>
- #include <arpa/inet.h>
- #include <string.h>
-+#include <math.h>
-+#include <errno.h>
- 
- #include "utils.h"
- #include "tc_util.h"
-@@ -34,8 +36,10 @@ static int get_prob(__u32 *val, const char *arg)
- 	if (!arg || !*arg)
- 		return -1;
- 	d = strtod(arg, &ptr);
--	if (!ptr || ptr == arg || d < 0.0 || d > 1.0)
-+	if (!ptr || ptr == arg || *ptr || isnan(d))
- 		return -1;
-+	if (d < 0.0 || d > 1.0)
-+		return -ERANGE;
- 	*val = (__u32)(d * SFB_MAX_PROB + 0.5);
- 	return 0;
- }
-diff --git a/tc/q_tbf.c b/tc/q_tbf.c
-index cbe11025..60c0b6d5 100644
---- a/tc/q_tbf.c
-+++ b/tc/q_tbf.c
-@@ -13,6 +13,7 @@
- #include <netinet/in.h>
- #include <arpa/inet.h>
- #include <string.h>
-+#include <errno.h>
- 
- #include "utils.h"
- #include "tc_util.h"
-@@ -208,6 +209,10 @@ static int tbf_parse_opt(const struct qdisc_util *qu, int argc, char **argv,
- 			if (lim2 < lim)
- 				lim = lim2;
- 		}
-+		if (lim >= (double)UINT_MAX + 1) {
-+			fprintf(stderr, "tbf: limit out of range\n");
-+			return -ERANGE;
-+		}
- 		opt.limit = lim;
- 	}
- 
-diff --git a/tc/tc_util.c b/tc/tc_util.c
-index 45d76e75..27e64d0e 100644
---- a/tc/tc_util.c
-+++ b/tc/tc_util.c
-@@ -175,6 +175,8 @@ int parse_percent(double *val, const char *str)
- 	char *p;
- 
- 	*val = strtod(str, &p) / 100.;
-+	if (p == str || isnan(*val))
-+		return -1;
- 	if (*val > 1.0 || *val < 0.0)
- 		return 1;
- 	if (*p && strcmp(p, "%"))
-@@ -260,12 +262,14 @@ tc_print_rate(enum output_type t, const char *key, const char *fmt,
- int get_size64_and_cell(__u64 *size, int *cell_log, char *str)
- {
- 	char *slash = strchr(str, '/');
-+	int rv;
- 
- 	if (slash)
- 		*slash = 0;
- 
--	if (get_size64(size, str))
--		return -1;
-+	rv = get_size64(size, str);
-+	if (rv)
-+		return rv;
- 
- 	if (slash) {
- 		int cell;
-@@ -296,7 +300,7 @@ int get_size_and_cell(unsigned int *size, int *cell_log, char *str)
- 		return rv;
- 
- 	if (size64 > UINT32_MAX)
--		return -1;
-+		return -ERANGE;
- 
- 	*size = size64;
- 
+Two error paths rely on PHYP behavior. An unexpected H_FUNCTION (hcall
+not supported) from the MQ buffer hcall schedules a reset, and the
+device is left down if it comes back after the reopen (patch 7). PHYP
+fails H_FREE_LOGICAL_LAN only with H_PARAMETER, when no LAN is
+registered. Any other failure in MQ mode leaks the RX memory, still
+mapped, because PHYP may still write to it (patch 5).
 
-base-commit: 3f4b36e5b10a2e83fbddd9471c10d2260a1532ed
+Testing:
+
+ppc64le W=1 build of ibmveth.o at every commit, no warnings.
+
+ppc64le PowerVM LPAR (Power11, FW1130), MQ firmware (max RX 16),
+iperf3 inbound traffic from a peer LPAR:
+* ifdown/up churn, module reload, jumbo MTU, ethtool -L rx 1->8->16->1
+  live and in down-state; 0 invalid buffers, 0 replenish failures
+* ethtool -L cycling under iperf3 and 20 close/open rounds under load
+* 300s parallel resize+churn stress; rx counters coherent across
+  sysfs, ip -s link and /proc/net/dev throughout
+* small-packet: about 1.6x the packet rate with 8 RX queues over one
+  queue; this LPAR's VIOS (Virtual I/O Server) was on one socket
+
+Changes in v9:
+
+v8 was too large to review as one, and Jakub [4] suggested about
+three smaller series. v8 patches 2-9 became [1], which addresses his
+comments on them. This series is the rest of v8, cut down; together
+with [1] it adds about 2100 lines, where v8 added 4300:
+* ethtool -L closes and reopens the device instead of resizing live.
+  That removes replenish_lock, H_FREE_LOGICAL_LAN_QUEUE, debugfs
+  buffer_pools and the per-queue ethtool -S keys; qstats is the
+  per-queue view. It also leaves ethtool -L as one small patch (13),
+  so it ends this series instead of forming a third.
+* v8 fell back to one queue when an MQ hcall returned H_FUNCTION.
+  That is gone: PowerVM blocks Live Partition Migration to a host
+  without MQ support, so the MQ hcalls cannot disappear under a
+  running adapter.
+* No defensive WARN_ON checks, and shorter commit messages, as [4]
+  asked of the earlier patches.
+* The two fixes come first: patch 1 is new (raised in review of [1]),
+  and patch 2, the per-queue TX counters, was part of v8's statistics
+  patch.
+* The hcall numbers are a separate powerpc patch.
+
+Based on net-next, which has the two ibmveth fixes [2] (eeb2b4377350,
+60838e936e1c) and [1] (09a20f1c4a7d..ea25991402e7).
+
+[1] https://lore.kernel.org/netdev/20261123075136.3278-1-mmc@linux.ibm.com/
+[2] https://lore.kernel.org/netdev/20261123075102.2962-1-mmc@linux.ibm.com/
+[3] https://lore.kernel.org/netdev/20261109235556.60604-1-mmc@linux.ibm.com/
+[4] https://lore.kernel.org/netdev/20261116174225.7d9e9611@kernel.org/
+
+Mingming Cao (13):
+  ibmveth: Keep a buffer pool enabled after its allocation fails
+  ibmveth: Keep TX statistics per queue
+  powerpc/pseries: Add hcall numbers for multi-queue virtual ethernet
+  ibmveth: Add RX queue handles
+  ibmveth: Register subordinate RX queues
+  ibmveth: Add subordinate RX queue interrupt control
+  ibmveth: Add the MQ RX buffer submit hypercall
+  ibmveth: Start every RX queue on open and resume
+  ibmveth: Keep RX statistics per queue
+  ibmveth: Keep rx_no_buffer across ifdown/up
+  ibmveth: Report per-queue statistics through netdev_stat_ops
+  ibmveth: Enable multi-queue RX
+  ibmveth: Allow changing the RX queue count
+
+ arch/powerpc/include/asm/hvcall.h  |    5 +-
+ drivers/net/ethernet/ibm/ibmveth.c | 1022 +++++++++++++++++++++++++---
+ drivers/net/ethernet/ibm/ibmveth.h |  170 ++++-
+ 3 files changed, 1075 insertions(+), 122 deletions(-)
+
+
+base-commit: d7f7fac1c3220a430559c6d43904e27917ae1eb0
 -- 
-2.53.0
+2.50.1 (Apple Git-155)
 
