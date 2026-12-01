@@ -1,77 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129052;
-	b=CgLjlWAespV/PMk/1uGuY8rZOOF4bkDV4bIv/7FkItNPA9UmsNN2FGCJR/02owGEVgZP
-	 FuBFvyUppH5J0t8YHASLJm6MwxVd4Mz/r6rwNJLJPKM82acn+g7QoMh49zf9Rd568xtZn
-	 Omro0+rwz86RSUJ8vybMcw+ocp9tjUrvCh7VIxEjPpv1WDKJKyG9iz1EhvIylEBoBseaA
-	 yCpyTF+yBJzvP96w4apzBlJ6sqGPV9IBHhWN6dSe0ujqy/91INLA27jf8H3a1ExZy1pyf
-	 qPheoZmiNlsUugcpgmWpI7SE3fRPUSaAupA/J73CbJSivT3LY/5IEEE5bQ3F0KBmi3g==
+	t=1796129042;
+	b=CpT308vOjI+TyRfzzySFECXDiLhAwyvrI9awooA9bvqXIv26kTV/OoT81isoLvMtNFkw
+	 lLfiaGmiLwJ4PlG+627OACpDqFYWgkhu3FGAc5xtbvBMGpF59rSEfGQ5tXgs6czRbfwBw
+	 /aaKBJ7FxkCDeCeOXtM4IIDwPWolFs+yux1B5K0giRCQri8RpE2CaU6esVNK9mBerAayw
+	 OlG9CGFBHctol9ryWQCQLB6VcE4iEb5UVYraUaChObMTpFZ37nHTj1LVk50GIWvKEPUBL
+	 nrPfWs4B+aKnn9QhvAXmIlEVDHlbShwwict/cZ3JUgc6doLjR2n4FnxRKnrnClIZoCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129042;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy;
-	bh=awEbFTWBAQcw4BIpGXjOvWDwBLeBGY57PKA8dB0hjJo=;
-	b=wb2BvyauBUo3rRnO6PsRqx0c1SA18inTIG1yvE7N4CpEO3kjX9mvy/CNEVmfWZiw0ZZ+
-	 jFp1/5dNFBWSkZb2L6zbq3cCL3chgzgp1UGkntphxRi6L6TkcyNhd/SADqPQSPPJS+JOs
-	 5pEXh+pnOYOImKQpNAqPfM5XbaExx+G7gPULnxBZNinZ3sMXgCnLd2IVecC9yZ9mb2X2B
-	 pLcuSsaVesj5Xzhs4PgFfCfz4kGwMazkfnO1qsWSWWPeKc3ZQKupuxQXBFulr9D4WZog9
-	 VlH4TH4MKaiHkih7jF4LDpJKCweC6zg9461EQHjlAPvjwDwvaPFmDMAxx/g+7L03U5g==
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy;
+	bh=YzuLRA3JEIdnrwo2KH3MAQCPb9KT0rV+0HFq5+ocBSw=;
+	b=F9QMSUr8sa68DgjJp8+/o9VI/N1Z6RoVAJxIL//leOlvMsJqxxf/s3vDeWcDadQ8OQxB
+	 diMt6rYeqcmB+mq+6RW7nRnw08KA+m4iWkxJwTe8qwq1YXHdFXO0AWi32oHIzXif63yKP
+	 y9utjXfuRFKT2LOYRrpe1L2eUjkQAd081wpQUEOs2VzDPE7RCF+3XJuYFjKg18VTL+yOI
+	 UHQBdpRUaZGzTyTo8xK/3JpKrgj8pzPwAWGha1lDH7czMtiy6HOqLb+sxd5B3hvpLbbN4
+	 9nTT+G+c3D+d3RZiqc7Pss4z7rvzk/thDfTSZTGNIlMeK51x3QiWYB+paTTrE/i0WaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=secunet.com;
 	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=OH81PGwz;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=DMcgDQxz;
 	arc=none smtp.remote-ip=62.96.220.36
 Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA47606A68D
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:44:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA47606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B5E606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B5E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=OH81PGwz
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=DMcgDQxz
 Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 02258207E3;
-	Tue,  1 Dec 2026 13:44:10 +0100 (CET)
+	by mx1.secunet.com (Postfix) with ESMTP id 34E1A207A4;
+	Tue,  1 Dec 2026 13:43:58 +0100 (CET)
 X-Virus-Scanned: by secunet
 Received: from mx1.secunet.com ([127.0.0.1])
  by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id dqGSvkZGFZWR; Tue,  1 Dec 2026 13:44:09 +0100 (CET)
+ with ESMTP id D0d1aiO_BNkN; Tue,  1 Dec 2026 13:43:57 +0100 (CET)
 Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 15691207A4;
-	Tue,  1 Dec 2026 13:44:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 15691207A4
+	by mx1.secunet.com (Postfix) with ESMTPS id 509C5204D9;
+	Tue,  1 Dec 2026 13:43:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 509C5204D9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796129049;
-	bh=awEbFTWBAQcw4BIpGXjOvWDwBLeBGY57PKA8dB0hjJo=;
-	h=From:To:CC:Subject:Date:In-Reply-To:References:From;
-	b=OH81PGwzJ41QXmGB33TwsoRddgFbMVl5j/QLqa7gcBoV7ae9UA909F1opAJV6EN+H
-	 qxWR0CdO+PihayAzH5GKYlrd71AXuW5ul1zBKqYymrwJQfYdbhWzUUSwPhpykNGAgP
-	 xUaOXhQbYORzXi1LMHPzaI8SBLBY7gZfk9JUGXnd95LIga6nBcxvk0YkVL2s+40zQW
-	 cEfJqsVq0AYcYHhhInuVe4mVD2pe/SBKmxPQ6y1Thi7+GyvtaA0mNJFP6KYHC+5GiU
-	 mNOO61R6D+EQ+J3v5iotKRwMGG1y67zx6HKA3OsSvRon+RC8avy6NkmrI3iOez/5CT
-	 sBD89kQKkNjow==
+	s=202301; t=1796129037;
+	bh=YzuLRA3JEIdnrwo2KH3MAQCPb9KT0rV+0HFq5+ocBSw=;
+	h=From:To:CC:Subject:Date:From;
+	b=DMcgDQxzK6vmyYsCg84M4Ec2ugYhNhekO/YBX4o9ZOu+jo0GGv4Kdf4MIc1N7zbr1
+	 o1TWely3yooJBkJRiFiaDnM858KpxrwqdC8Qg9cA8lSMV9Lgb6MKgGUGquD4VzhJbY
+	 yVsVrTtzeMnHAUhlwq8ONsaKr56d930Ksf449zGjC4FuZzMwBAranIdREOzv+myzG/
+	 6esGFJpNQLCuYQ7+SASZe6MeSLxcfFfopyvLcTp6eHLcd00BlpUHnssjfvg77ctTZy
+	 OBJrDy+gkvImxqXeXB0LsyMJBJlJ/mn8jHQhJ9SCX6g3ESEmy431jWFDaDBVwQJjXB
+	 D8mMHqTZ8Ghqg==
 Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Tue, 1 Dec
- 2026 13:44:08 +0100
-Received: (nullmailer pid 1165757 invoked by uid 1000);
+ 2026 13:43:56 +0100
+Received: (nullmailer pid 1165750 invoked by uid 1000);
 	Tue, 01 Dec 2026 12:43:55 -0000
 From: Steffen Klassert <steffen.klassert@secunet.com>
 To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>
 CC: Herbert Xu <herbert@gondor.apana.org.au>, Steffen Klassert
 	<steffen.klassert@secunet.com>, <netdev@vger.kernel.org>
-Subject: [PATCH 02/22] xfrm: esp: reset outer TCP GSO metadata on espintcp input
-Date: Tue, 1 Dec 2026 13:41:28 +0100
-Message-ID: <20261201124252.1163254-3-steffen.klassert@secunet.com>
+Subject: [PATCH 0/22] pull request (net): ipsec 2026-12-01
+Date: Tue, 1 Dec 2026 13:41:26 +0100
+Message-ID: <20261201124252.1163254-1-steffen.klassert@secunet.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201124252.1163254-1-steffen.klassert@secunet.com>
-References: <20261201124252.1163254-1-steffen.klassert@secunet.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,222 +79,199 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
  (10.32.0.171)
 
-From: Guoshuai Yang <yangguoshuai@gmail.com>
+1) xfrm: ipcomp: account full fragment pages in truesize
+   Charge the decompressed IPComp skb a page-rounded truesize, so
+   the socket memory accounting matches the pages actually attached.
 
-When ESP packets are received over TCP (RFC 8229 espintcp), strparser
-slices individual length-prefixed ESP records from the outer TCP stream by
-cloning the incoming TCP skb(s) in __strp_recv().
+2) xfrm: esp: reset outer TCP GSO metadata on espintcp input
+   Reset the GSO state inherited from the outer TCP stream on
+   ESP-in-TCP input, so a decrypted packet isn't segmented with
+   stale metadata and multi-segment records no longer crash.
 
-If the outer TCP skb was GRO-coalesced before reaching strparser, its
-skb_shinfo carries the outer TCP stream's GSO metadata (gso_size, gso_segs,
-and gso_type). When an ESP record spans two outer TCP segments, strparser
-chains the spillover clone onto skb_shinfo(head)->frag_list.
+3) xfrm: keep the mode module pinned until destroy_state returns
+   Hold an extra module reference across the state destroy callback,
+   so an rmmod racing the state GC can't free the module text while
+   the callback is still running.
 
-Subsequently in esp_input() and esp6_input(), skb_cow_data() unshares the
-head skb via pskb_expand_head() (preserving the outer TCP gso_size and
-gso_type in the new private skb_shinfo) and calls skb_copy() on each cloned
-frag_list member, which copies the outer TCP GSO fields via
-skb_copy_header() onto a linear frag_list child skb allocated from slab
-with head_frag == 0.
+4) xfrm: serialize SA activation with state deletion
+   Take the state lock for the final VOID-to-VALID transition, so a
+   hard expiry can't delete the state in between and leave it in
+   the per-CPU cache.
 
-Furthermore, on kernels with TCP fraglist GRO support, if an outer TCP GRO
-aggregate carrying SKB_GSO_FRAGLIST reaches the espintcp socket unsegmented
-(for example, when rx-gro-list is enabled on a device in an outer netns
-where tcp4/6_check_fraglist_gro() finds no local socket and the aggregate
-is forwarded across a NETIF_F_GSO_FRAGLIST-capable veth device into the
-netns hosting the espintcp socket) and is chained onto
-skb_shinfo(head)->frag_list by __strp_recv(), skb_cow_data() invokes
-skb_copy() / skb_copy_expand() on that frag_list member and hits
-WARN_ON_ONCE(skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST), failing with
--ENOMEM before decryption even begins. (On older stable trees without TCP
-fraglist GRO, the pre-pass is a no-op.)
+5) xfrm: keep old state references until migration deletion completes
+   Delete the old states before dropping their lookup references, so
+   a concurrent expiry can't free a state the migration still uses.
 
-After ESP decryption and header removal, the resulting single inner packet
-still has skb_is_gso(skb) == true with the stale outer TCP gso_size, while
-skb_headlen(head_skb) is now smaller than that gso_size due to stripping
-the outer framing and ESP header. When this packet passes through
-gro_cells_receive() (which flushes frag_list packets via GRO_NORMAL
-without resetting gso_size) and is forwarded, validate_xmit_skb() invokes
-tcp_gso_segment() -> skb_segment(). Because head_skb is shorter than the
-stale gso_size and SKB_GSO_DODGY is not set, skb_segment() attempts to map
-the slab-backed frag_list member as a scatter-gather page fragment where
-list_skb->head_frag == 0. On current mainline kernels, skb_segment()
-triggers DEBUG_NET_WARN_ON_ONCE(1) and fails with -EINVAL, causing
-validate_xmit_skb() to drop all multi-segment espintcp packets. On stable
-kernels prior to the removal of BUG_ON(!list_skb->head_frag) in
-skb_segment() (such as 6.12.94 where this trace was captured), it crashes
-the kernel:
+6) xfrm: hold migrated states through rollback
+   Keep a caller reference on the successor states and delete them
+   before releasing it, so a failed migration can't touch a state
+   that has already been reclaimed.
 
-  Internal error: Oops - undefined instruction: 0 [#1] SMP ARM
-  PC is at skb_segment+0x574/0xd20
-  LR is at skb_segment+0x884/0xd20
-  Call trace:
-   skb_segment from tcp_gso_segment
-   tcp_gso_segment from inet_gso_segment
-   inet_gso_segment from skb_mac_gso_segment
-   skb_mac_gso_segment from __skb_gso_segment
-   __skb_gso_segment from validate_xmit_skb
-   validate_xmit_skb from __dev_queue_xmit
-   __dev_queue_xmit from ip_finish_output2
-   ip_finish_output2 from ip_output
-   ip_output from ip_sublist_rcv_finish
-   ip_sublist_rcv_finish from ip_sublist_rcv
-   ip_list_rcv from __netif_receive_skb_list_core
-   __netif_receive_skb_list_core from __netif_receive_skb_list
-   __netif_receive_skb_list from gro_normal_list
-   gro_normal_list from gro_cell_poll
+7) xfrm: check inner family via skb_dst for small_ipv6 DF clearing
+   Take the inner address family from the dst instead of skb->protocol,
+   so the outer DF bit is cleared for small IPv6 packets and the
+   tunnel doesn't drop them.
 
-Similarly, if a decrypted inner packet with a frag_list later takes the
-ip_do_fragment() frag_list fast path, each detached frag_list member is
-transmitted as a standalone IP fragment and would still carry the stale
-outer TCP GSO state when reaching validate_xmit_skb(). And even when an
-ESP record does not have a frag_list, leaving the stale outer TCP gso_size
-on the decrypted inner skb prevents dev_gro_receive() from initializing
-gso_size to the inner packet's skb_gro_len().
+8) xfrm: account XFRMA_MARK in xfrm_sa_len()
+   Count the mark attribute in the SA message length, so the netlink
+   SA notifications are sized correctly.
 
-We cannot reset GSO state earlier in espintcp_rcv() / handle_esp() because
-the skb may still be a clone sharing skb_shinfo with the outer TCP skb held
-by strparser. Instead, in esp_input() and esp6_input():
-1. Prior to skb_cow_data(), unshare/unclone and reset GSO metadata on any
-   frag_list member carrying SKB_GSO_FRAGLIST (unsharing any shared
-   predecessor frag_list members along the walk) so skb_copy() /
-   skb_copy_expand() inside skb_cow_data() does not hit WARN_ON_ONCE() and
-   drop the packet.
-2. At skip_cow, where the head skb and all frag_list members are guaranteed
-   to be uncloned with private skb_shinfo, call skb_gso_reset() on both the
-   head skb and each skb_walk_frags() member.
+9) xfrm: replay: Fix late packet handling with ESN crypto offload
+   Drop packets far ahead of the replay window when the ICV check
+   runs in hardware, so a late packet can't corrupt the offloaded
+   ESN state.
 
-Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guoshuai Yang <yangguoshuai@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
----
- include/net/esp.h | 51 +++++++++++++++++++++++++++++++++++++++++++++++
- net/ipv4/esp4.c   |  9 +++++++++
- net/ipv6/esp6.c   |  9 +++++++++
- 3 files changed, 69 insertions(+)
+10) xfrm: fix IPv6 first-fragment protocol decode
+    Let the flow dissector walk past an IPv6 fragment header, so the
+    inbound policy lookup sees the real upper-layer protocol.
 
-diff --git a/include/net/esp.h b/include/net/esp.h
-index 322950727dd0..83c75ef59482 100644
---- a/include/net/esp.h
-+++ b/include/net/esp.h
-@@ -28,6 +28,57 @@ static inline void esp_output_fill_trailer(u8 *tail, int tfclen, int plen, __u8
- 	tail[plen - 1] = proto;
- }
- 
-+static inline int esp_reset_espintcp_fraglist_gso(struct sk_buff *skb)
-+{
-+	struct sk_buff **fragp;
-+	struct sk_buff *frag;
-+
-+	skb_walk_frags(skb, frag) {
-+		if (skb_shinfo(frag)->gso_type & SKB_GSO_FRAGLIST)
-+			break;
-+	}
-+	if (!frag)
-+		return 0;
-+
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		return -ENOMEM;
-+
-+	for (fragp = &skb_shinfo(skb)->frag_list; (frag = *fragp);
-+	     fragp = &frag->next) {
-+		if (skb_shared(frag)) {
-+			struct sk_buff *nfrag;
-+
-+			nfrag = skb_clone(frag, GFP_ATOMIC);
-+			if (!nfrag)
-+				return -ENOMEM;
-+
-+			nfrag->next = frag->next;
-+			consume_skb(frag);
-+			frag = nfrag;
-+			*fragp = frag;
-+		}
-+
-+		if (!(skb_shinfo(frag)->gso_type & SKB_GSO_FRAGLIST))
-+			continue;
-+
-+		if (skb_unclone(frag, GFP_ATOMIC))
-+			return -ENOMEM;
-+
-+		skb_gso_reset(frag);
-+	}
-+
-+	return 0;
-+}
-+
-+static inline void esp_reset_espintcp_gso(struct sk_buff *skb)
-+{
-+	struct sk_buff *iter;
-+
-+	skb_gso_reset(skb);
-+	skb_walk_frags(skb, iter)
-+		skb_gso_reset(iter);
-+}
-+
- struct esp_info {
- 	struct	ip_esp_hdr *esph;
- 	__be64	seqno;
-diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-index ae701561d9f1..111bea0bd260 100644
---- a/net/ipv4/esp4.c
-+++ b/net/ipv4/esp4.c
-@@ -893,6 +893,12 @@ static int esp_input(struct xfrm_state *x, struct sk_buff *skb)
- 		}
- 	}
- 
-+	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
-+		err = esp_reset_espintcp_fraglist_gso(skb);
-+		if (err)
-+			goto out;
-+	}
-+
- 	err = skb_cow_data(skb, 0, &trailer);
- 	if (err < 0)
- 		goto out;
-@@ -900,6 +906,9 @@ static int esp_input(struct xfrm_state *x, struct sk_buff *skb)
- 	nfrags = err;
- 
- skip_cow:
-+	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP)
-+		esp_reset_espintcp_gso(skb);
-+
- 	err = -ENOMEM;
- 	tmp = esp_alloc_tmp(aead, nfrags, seqhilen);
- 	if (!tmp)
-diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
-index d654f0f44238..b287c807b018 100644
---- a/net/ipv6/esp6.c
-+++ b/net/ipv6/esp6.c
-@@ -936,6 +936,12 @@ static int esp6_input(struct xfrm_state *x, struct sk_buff *skb)
- 		}
- 	}
- 
-+	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
-+		ret = esp_reset_espintcp_fraglist_gso(skb);
-+		if (ret)
-+			goto out;
-+	}
-+
- 	nfrags = skb_cow_data(skb, 0, &trailer);
- 	if (nfrags < 0) {
- 		ret = -EINVAL;
-@@ -943,6 +949,9 @@ static int esp6_input(struct xfrm_state *x, struct sk_buff *skb)
- 	}
- 
- skip_cow:
-+	if (x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP)
-+		esp_reset_espintcp_gso(skb);
-+
- 	ret = -ENOMEM;
- 	tmp = esp_alloc_tmp(aead, nfrags, seqhilen);
- 	if (!tmp)
--- 
-2.53.0
+11) xfrm: fix selector matching for IPv6 atomic fragments
+    Restore the port and protocol selector fields for atomic IPv6
+    fragments, so such packets can match a policy.
 
+12) xfrm: espintcp: read the socket error queue for MSG_ERRQUEUE
+    Read the error queue through the socket error path, so a queued
+    timestamp is reported instead of being consumed as an IKE message.
+
+13) xfrm: iptfs: force a dst reference before queueing an skb
+    Take a dst reference while the packet is still under RCU, so the
+    deferred IPTFS output doesn't use a dst that may already be gone.
+
+14) xfrm: espintcp: select receive path by skb protocol
+    Pick the receive path from the packet protocol instead of the
+    socket family, so an IPv4 packet on a v4-mapped socket isn't
+    parsed by the IPv6 path.
+
+15) net: xfrm: interface: restore dst_orig on every xfrm interface
+    Restore the original route in both arms of the interface xmit
+    path, so a steered packet finds a policy and the metadata dst is
+    left untouched.
+
+16) xfrm: iptfs: make room before copying a continuation in reassembly
+    Grow the skb head before copying a reassembly continuation, so a
+    larger continuation doesn't overrun the buffer and panic.
+
+17) xfrm/compat: pass on the translated length of a socket policy
+    Pass the translated policy length to the 32-bit compat layer, so
+    the last template isn't dropped and an ESP-required policy doesn't
+    fall back to clear text.
+
+18) xfrm: Give GC list nodes their own storage
+    Give the GC and hash list nodes separate storage, so adding a
+    state to the GC list can't corrupt the hash linkage that RCU
+    readers still follow.
+
+19) xfrm: Serialize device state teardown
+    Let only one caller free the device state and hold a reference in
+    the flush, so the state GC and a device flush can't free the same
+    state.
+
+20) xfrm: Wait for an RCU grace period before freeing device state
+    Wait for an RCU grace period after collecting the device states,
+    so the driver state isn't freed while readers are still using it.
+
+21) Revert "xfrm: serialize state GC with device state flush"
+    Revert the GC and flush mutex, since the reference handling and
+    the single-free rule make it unnecessary and it can't cover the
+    lookup path.
+
+22) xfrm: Serialize offload stats updates with x->lock
+    Serialize the offload stats refresh with the state lock, so the
+    counters aren't updated twice and a dump doesn't copy them while
+    they change.
+
+Please pull or let me know if there are problems.
+
+Thanks!
+
+The following changes since commit 787268686c64be60023743b527645a907e38ccca:
+
+  ipmr, ip6mr: queue netlink route queries out of band (2026-11-03 22:30:55 +0100)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/klassert/ipsec.git tags/ipsec-2026-12-01
+
+for you to fetch changes up to bb65a0da99bf4861dce01149ba64e875e47ae5a3:
+
+  xfrm: Serialize offload stats updates with x->lock (2026-11-30 11:36:34 +0100)
+
+----------------------------------------------------------------
+ipsec-2026-12-01
+
+----------------------------------------------------------------
+Andrii Tereshchenko (2):
+      xfrm: iptfs: make room before copying a continuation in reassembly
+      xfrm/compat: pass on the translated length of a socket policy
+
+Baek Kyu, Kim (1):
+      xfrm: espintcp: read the socket error queue for MSG_ERRQUEUE
+
+Cen Zhang (3):
+      xfrm: keep the mode module pinned until destroy_state returns
+      xfrm: keep old state references until migration deletion completes
+      xfrm: hold migrated states through rollback
+
+Cosmin Ratiu (1):
+      xfrm: replay: Fix late packet handling with ESN crypto offload
+
+Guoshuai Yang (1):
+      xfrm: esp: reset outer TCP GSO metadata on espintcp input
+
+Jamal Hadi Salim (1):
+      net: xfrm: interface: restore dst_orig on every xfrm interface
+
+Jianbo Liu (5):
+      xfrm: Give GC list nodes their own storage
+      xfrm: Serialize device state teardown
+      xfrm: Wait for an RCU grace period before freeing device state
+      Revert "xfrm: serialize state GC with device state flush"
+      xfrm: Serialize offload stats updates with x->lock
+
+Jérémy Jean (2):
+      xfrm: fix IPv6 first-fragment protocol decode
+      xfrm: fix selector matching for IPv6 atomic fragments
+
+Kyle Zeng (1):
+      xfrm: serialize SA activation with state deletion
+
+Nguyen Ngoc Thang (1):
+      xfrm: iptfs: force a dst reference before queueing an skb
+
+Sewook Seo (1):
+      xfrm: check inner family via skb_dst for small_ipv6 DF clearing
+
+Yasuaki Torimaru (1):
+      xfrm: account XFRMA_MARK in xfrm_sa_len()
+
+Zhiling Zou (1):
+      xfrm: ipcomp: account full fragment pages in truesize
+
+Zihan Xi (1):
+      xfrm: espintcp: select receive path by skb protocol
+
+ include/net/esp.h              |  51 +++++++++++++
+ include/net/ipv6.h             |   1 +
+ include/net/xfrm.h             |  26 ++++---
+ net/core/filter.c              |   8 --
+ net/ipv4/esp4.c                |   9 +++
+ net/ipv6/esp6.c                |   9 +++
+ net/ipv6/exthdrs_core.c        |  25 ++++---
+ net/xfrm/espintcp.c            |   5 +-
+ net/xfrm/xfrm_compat.c         |  18 ++++-
+ net/xfrm/xfrm_device.c         |   4 +-
+ net/xfrm/xfrm_interface_bpf.c  |  19 ++---
+ net/xfrm/xfrm_interface_core.c |  22 +++---
+ net/xfrm/xfrm_ipcomp.c         |   2 +-
+ net/xfrm/xfrm_iptfs.c          |  17 ++++-
+ net/xfrm/xfrm_output.c         |   5 +-
+ net/xfrm/xfrm_policy.c         |  61 +++++++++++----
+ net/xfrm/xfrm_replay.c         |  14 +++-
+ net/xfrm/xfrm_state.c          | 164 ++++++++++++++++++++++++++++++++---------
+ net/xfrm/xfrm_user.c           |  50 +++++++++++--
+ 19 files changed, 395 insertions(+), 115 deletions(-)
