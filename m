@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115326;
-	b=fBQTw+iIWdKcCrr3KdFYhPYMp57sO2NlHs8gqCl/pgCpmfnmD5KSDWy9Dzu0gHXwitGd
-	 iD4qQspkCM2NAIGy1PH0rPalne62ku9lq6hYQdrY0927vbQSIUOvKYLXpbCjRMKzj3jaI
-	 rZTBJj/3M7zNzSUN0jHYfyhvmKUmHTgm/T4DN0inhq5IoiZTId1dhyxi8g2Rm9dH7+F1p
-	 FyfSMvMqxo01skDQyLJ1B71tJ25fxF6ObisftuhMVjzL3Ca9Efvn9TixD54rC2CFny1um
-	 gaH3T7lQHZI3v2hbNb00sz5eKhNpv7xKS1YhSuDn8hEAf0GOPY+3Bz5W6c+ACkOuIfg==
+	t=1796115328;
+	b=yTmTzA+zhvsMd/vD4JsoZnDGEW21TqPOvPr3xtyf5JF08e6Lvtziy4Auxyv9BIyGpu+m
+	 /JRUx6n60XYUl+cAg7qzc3NpqlbmV7IlQtCe2DHFoidseyT6M6W974eDRiM++Wy0G2UHj
+	 J12unUg+eOUDBexE/cAfHAdnyK8YhaXjAz9l5uB/SUeFrEYZ6b67b3toku5mLTzMYBVoj
+	 RHuwjHkD7KxrWMf1tVF2dGmqlx+JcKB3g83nNrLnBht37E3VixLOhFrAKodsazGSDYy02
+	 Tn9bL6Tq2LJcaMpnu40O8TtKG8KkxZaYbixR5QO38rQR8EMs4hNeS5Dg6tGeGoo8l/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115328;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=G7ASlyDfIHGvVkWDD2ISMdHRzD6+soixJQ0jjhSDYKw=;
-	b=5AtlUL4ykqkBF3HGbT0y6KzKiCuvC7t57ei83ibQUL7BZB3UaN+wlmo/Pz2teNerYU2Z
-	 rT6KuPPkaehs0H0WehTVwK+cPBZkc3nYvp4XYD8x3AssHNQJLC5ifbyWYu43Lj+T5Q0W4
-	 ySpM3HDJQQjMA8o042N508ObquUm1QbJ5ykw2A78xv0bZ0gPegG/gLnW9dOOD/KAIyMTg
-	 Nc4tsvA0lh4w4+JvKQLyGJC8sF6Sw0/XGBuZt2nOL2m5OQFagZRXKjOyQ8BiLId7iDySI
-	 zcWILymKMZavW5utAk9DHKqw6i0OFDJkUC2WvrI35359ywzzt6pu3PFT6IsbgWbF1AQ==
+	bh=7RNKuUiQRvEjWKWHjaaoMbQONm0wEEDwc8jHHLVmqic=;
+	b=y6s4OwYy1puIAy26TFNHHCHvr4DMHfudk5na9HzDjXURt3Lje7M4UonE5JD1ZOYxI4Tv
+	 m9qemHJ/4b7LQWYDnAxLZcBnF+XbzIw7hxwtLfAX0vLSRni3WZndJ22BrJh1wWCkn86gF
+	 8+9E+Wu7gMdmcqpdHQxVEEOgjxBdJqGa1GMKyJK4xPFrZZwNv4zI7mLtI4exgJlWEREFA
+	 K7X5zzaT//Z62zz/6m2+7kzlIGm82D+7jmh3gr1k47TyaRDroz7XsxNcnZKBRFc80VQ5u
+	 zCwm2eJfkP23TYl0zCV5osfEklqxpNY7Dw5CdPQ6S4/atG5LvtmLIkTHusKOsw50A2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+8ZAo+W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXATGULS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF40606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:55:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57414606A332
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:55:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+8ZAo+W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4845D1F000C1;
-	Tue,  1 Dec 2026 08:55:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXATGULS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3CBE1F000C1;
+	Tue,  1 Dec 2026 08:55:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796115326;
-	bh=G7ASlyDfIHGvVkWDD2ISMdHRzD6+soixJQ0jjhSDYKw=;
+	s=k20260515; t=1796115328;
+	bh=7RNKuUiQRvEjWKWHjaaoMbQONm0wEEDwc8jHHLVmqic=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P+8ZAo+W7mqJHai4c02+dWOW2iShtx7G22eBGKfgfKzlX0oUUBHzaOdS44XTIa+0r
-	 bx+zSrpkaax5nyEO4UxTMXeXsTr4p0jTLA/M7YkruukYXTQ94hljYIBmFPqTNlL4F8
-	 Hg2u8wD0/5+RYcTAvpsUCSViPr1FkxiR7IcrfFoT0TlR3L/A93OrFQzfR+BQ1+Haz7
-	 WgEQSS7IKo14/GiSzK3rlwbnTxEUaVnNq6QiQYK828WAa/tawbzXWZI+OM6Y1+q82u
-	 VbXg+fpmSuN4lp75ncbgsWM+fxadnAL0v0ZElyBB+FYbtxiTjE1fg9mPM/gR64xJIz
-	 ucgkTkR3KwCLw==
+	b=oXATGULSFmqRpOaUV3hX9Vr+LBQJoeQ0/ffqqOk8aflh0i4UjEtHvRUjom2UYmxFw
+	 d9KkaO3inh+9AUEp7ron+gEwVFUZA5XRzXmKjbrXqmet+Hp6ZaAsQue4aZpp3wwYWd
+	 14p/Gqn9Kpa21qsToNlziYc5aP9rL50/ZF5T7ei/57S7WRs55DsrkwEqzkO7U7NW7b
+	 zH1paLR6V6sZREnfCSVQtYmwf2itWZwDmLfs/TvkhIquPW+N2+FAF40puRd4VenFl0
+	 mTwB7wIePL9+uEfB5mK4ywZO+9n1Q/l0xIVSt72uGcMXUWWelo2LbhhIuI8NMeBzA3
+	 tYdNZbitEX6nw==
 Subject:
- Re: [PATCH net-next v13 2/8] hsr: Use skb_clone() while adding the HSR header
+ Re: [PATCH net-next v13 3/8] hsr: Add a magic header for sending PTP packets
 From: netdev-bot+sashiko@kernel.org
 To: bigeasy@linutronix.de
 Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
  pratheesh@ti.com, richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
  willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
  edumazet@kernel.org
-Date: Tue, 01 Dec 2026 08:55:24 +0000
-Message-ID: <179611532484.3146.5556869122774544940@kernel.org>
-In-Reply-To: <20261130-hsr_ptp-v13-2-598326208fc5@linutronix.de>
-References: <20261130-hsr_ptp-v13-2-598326208fc5@linutronix.de>
+Date: Tue, 01 Dec 2026 08:55:26 +0000
+Message-ID: <179611532644.3146.17870747976027282649@kernel.org>
+In-Reply-To: <20261130-hsr_ptp-v13-3-598326208fc5@linutronix.de>
+References: <20261130-hsr_ptp-v13-3-598326208fc5@linutronix.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,115 +78,208 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] After this patch, hsr_create_tagged_frame()
-  (net/hsr/hsr_forward.c) passes the sender's timestamp request bits on…
+- [Medium] The new UAPI `struct hsr_inline_header`
+  (include/uapi/linux/hsr_ptp.h) is undocumented and only partly…
+- [Low] `hsr_dev_xmit()` in net/hsr/hsr_device.c now drops every skb with
+  `skb->protocol == ETH_P_1588` unless `hsr_ptp_parse_header()` finds a…
+- [Low] The changelog says the inline header is "mandatory if the ether
+  type is ETH_P_1588" and that "PTP packets missing this information…
 
 --
 
-hsr: Use skb_clone() while adding the HSR header
+hsr: Add a magic header for sending PTP packets
 
-This patch changes hsr_create_tagged_frame() to build the tagged frame
-with skb_clone() and skb_cow_head() instead of __pskb_copy(). The goal
-is to keep the original skb's timestamp request in the frame. It also
-moves the offloaded HSR tag insertion case after the clone and uses
-skb_postpush_data_move() to move the header and metadata.
+This adds a UAPI struct hsr_inline_header that userspace must prepend to
+ETH_P_1588 frames sent through the hsr device. The header carries the
+requested TX port and whether the frame already has an HSR header.
+hsr_dev_xmit() parses and strips it, drops PTP frames that lack it, and
+passes the parsed values to hsr_forward_skb().
 
-> diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-> index 44f6d9c83180a..b183358207506 100644
-> --- a/net/hsr/hsr_forward.c
-> +++ b/net/hsr/hsr_forward.c
+> diff --git a/include/uapi/linux/hsr_ptp.h b/include/uapi/linux/hsr_ptp.h
+> new file mode 100644
+> index 0000000000000..95e905441ebdc
+> --- /dev/null
+> +++ b/include/uapi/linux/hsr_ptp.h
+> @@ -0,0 +1,20 @@
 
 [ ... ]
 
-> @@ -342,33 +341,40 @@ struct sk_buff *hsr_create_tagged_frame(struct hsr_frame_info *frame,
->  		/* set the lane id properly */
->  		hsr_set_path_id(frame, hsr_ethhdr, port);
->  		return skb_clone(frame->skb_hsr, GFP_ATOMIC);
-> -	} else if (port->dev->features & NETIF_F_HW_HSR_TAG_INS) {
-> -		return skb_clone(frame->skb_std, GFP_ATOMIC);
->  	}
->
-> -	/* Create the new skb with enough headroom to fit the HSR tag */
-> -	skb = __pskb_copy(frame->skb_std,
-> -			  skb_headroom(frame->skb_std) + HSR_HLEN, GFP_ATOMIC);
-> +	skb = skb_clone(frame->skb_std, GFP_ATOMIC);
->  	if (!skb)
->  		return NULL;
-> -	skb_reset_mac_header(skb);
->
-> -	if (skb->ip_summed == CHECKSUM_PARTIAL)
-> -		skb->csum_start += HSR_HLEN;
-> +	if (port->dev->features & NETIF_F_HW_HSR_TAG_INS)
-> +		return skb;
+> +#define HSR_INLINE_HDR  0xaf485352
+> +#define HSR_INLINE_HDR_PORT_A	1
+> +#define HSR_INLINE_HDR_PORT_B	2
 > +
-> +	/* Ensure the cloned skb has enough headroom to fit the HSR tag */
-> +	if (skb_cow_head(skb, skb_metadata_len(skb) + HSR_HLEN))
-> +		goto err;
+> +struct hsr_inline_header {
+> +	__u8 req_tx_port;
+> +	__u8 has_hsr_header;
+> +	__be32 __pad0;
+> +	__be32 magic;
+> +	__be16 __pad1;
+> +	__be16 eth_type;
+> +} __attribute__ ((packed));
+> +
+> +#endif
+> diff --git a/net/hsr/hsr_device.c b/net/hsr/hsr_device.c
+> index 59df647d2fd45..7e79d5b34e8bb 100644
+> --- a/net/hsr/hsr_device.c
+> +++ b/net/hsr/hsr_device.c
+> @@ -12,6 +12,8 @@
+>  #include <linux/etherdevice.h>
+>  #include <linux/rtnetlink.h>
+>  #include <linux/pkt_sched.h>
+> +#include <uapi/linux/hsr_ptp.h>
+> +
+>  #include "hsr_device.h"
+>  #include "hsr_slave.h"
+>  #include "hsr_framereg.h"
+> @@ -221,26 +223,81 @@ static netdev_features_t hsr_fix_features(struct net_device *dev,
+>  	return hsr_features_recompute(hsr, features);
+>  }
+>  
+> +static int hsr_ptp_parse_header(struct sk_buff *skb, bool *has_hsr_header,
+> +				enum hsr_port_type *req_tx_port)
+> +{
+
+[ ... ]
+
+> +	skb_reset_mac_header(skb);
+> +	if (!skb->sk)
+> +		return -EINVAL;
+
+[Severity: Low]
+The commit message says PTP packets without the inline header will be
+dropped. This check also drops any ETH_P_1588 frame that has no skb->sk.
+Could the changelog mention this socket requirement too?
+
+The commit message justifies the drop by saying that sending PTP via hsr is
+pointless because the requested timestamp is not routed back. That is true
+for event messages. General messages such as Announce, Signaling or
+Management (for example pmc -2 over hsr0) don't need a TX timestamp. Is it
+intended that those get dropped as well?
+
+Existing ETH_P_ALL packet socket senders are also affected. In
+net/packet/af_packet.c, skb->protocol is set from the socket protocol only
+when it isn't ETH_P_ALL:
+
+    if (proto != htons(ETH_P_ALL))
+        skb->protocol = proto;
+
+Otherwise packet_parse_headers() falls back to the device header_ops:
+
+    if (!skb->protocol && sock->type == SOCK_RAW)
+        skb->protocol = dev_parse_header_protocol(skb);
+
+Before the earlier "hsr: Add header_ops::parse_protocol" change, these
+senders had skb->protocol == 0 and their frames were forwarded. Now they
+reach the new ETH_P_1588 check in hsr_dev_xmit() and are dropped. The only
+trace is the tx_dropped counter. PRP devices use the same path.
+
+Should the changelog list every condition under which frames are now
+dropped, and explain why breaking these senders is acceptable?
+
+> +
+> +	/* need to access the magic header */
+> +	if (!pskb_may_pull(skb, sizeof(struct hsr_inline_header)))
+> +		return -EINVAL;
+> +
+> +	hsr_inline_hdr = (struct hsr_inline_header *)skb_mac_header(skb);
+> +	if (hsr_inline_hdr->magic != htonl(HSR_INLINE_HDR))
+> +		return -EINVAL;
+> +
+> +	*has_hsr_header = hsr_inline_hdr->has_hsr_header;
+> +	*req_tx_port = hsr_inline_hdr->req_tx_port;
+> +	if (*req_tx_port != HSR_PT_SLAVE_A && *req_tx_port != HSR_PT_SLAVE_B)
+> +		return -EINVAL;
+> +
+> +	if (hsr_inline_hdr->__pad0 != 0 || hsr_inline_hdr->__pad1 != 0)
+> +		return -EINVAL;
+> +
+> +	hdr_len = ETH_HLEN;
+> +	if (*has_hsr_header)
+> +		hdr_len += HSR_HLEN;
 
 [Severity: Medium]
-Can the HW timestamp requested for these tagged frames ever be delivered?
+struct hsr_inline_header becomes permanent ABI once merged. Is it validated
+and specified tightly enough?
 
-The old path was __pskb_copy() -> skb_copy_header(). It copied only
-gso_size, gso_segs and gso_type from skb_shinfo, so tx_flags and tskey
-were cleared on the frames sent to SLAVE_A and SLAVE_B.
+has_hsr_header is copied straight into a bool, so any value from 1 to 255
+counts as true. The pad fields must be zero, but this byte is not limited
+to 0 or 1. If userspace ships with arbitrary non-zero values, can this byte
+ever be used for flags later?
 
-A fresh clone always has a cloned header. So skb_cow_head() ends up in
-pskb_expand_head(), which copies the whole shared info into the new head:
+eth_type is never checked. It sits at offset 12, which is where
+eth_header_parse_protocol() reads. For ETH_P_ALL raw sockets it therefore
+has to be 0x88F7. Otherwise the ETH_P_1588 check in hsr_dev_xmit() never
+fires, and the 14-byte inline header goes onto the wire as an Ethernet
+header. Should the UAPI header or the changelog document this?
 
-net/core/skbuff.c:pskb_expand_head() {
-    ...
-	memcpy((struct skb_shared_info *)(data + size),
-	       skb_shinfo(skb),
-	       offsetof(struct skb_shared_info, frags[skb_shinfo(skb)->nr_frags]));
-    ...
-}
+req_tx_port is compared against HSR_PT_SLAVE_A and HSR_PT_SLAVE_B, which
+come from the internal enum hsr_port_type. The exported
+HSR_INLINE_HDR_PORT_A and HSR_INLINE_HDR_PORT_B are never used, and no
+BUILD_BUG_ON ties the two sets of values together. Reordering the internal
+enum would silently change the ABI. Would it be better to validate against
+the UAPI constants and map them to the internal values?
 
-As a result, each tagged frame now reaches the slave driver with
-SKBTX_HW_TSTAMP set. However, __skb_clone() does:
+What does has_hsr_header mean on a PRP device? PRP has no HSR tag, but
+HSR_HLEN is added here regardless of hsr->prot_version. That pulls 6 extra
+bytes and puts the network header at offset 20.
 
-	n->sk = NULL;
+Later in the series, prp_fill_frame_info() ignores the flag and the frame
+is sent without an RCT. The "hsr: Assign a socket for cloned skbs" commit
+also says PRP is not considered.
 
-This commit does not assign an owner. When the slave driver calls
-skb_tstamp_tx(), __skb_tstamp_tx() returns early:
+Two smaller points: hsr_device.c includes <uapi/linux/hsr_ptp.h> instead of
+<linux/hsr_ptp.h>, and there is no Documentation/ text for the new ABI.
 
-	if (!sk)
-		return;
+[ ... ]
 
-The timestamp is then dropped.
+>  static netdev_tx_t hsr_dev_xmit(struct sk_buff *skb, struct net_device *dev)
+>  {
+> +	enum hsr_port_type req_tx_port = HSR_PT_NONE;
+>  	struct hsr_priv *hsr = netdev_priv(dev);
+> +	bool has_hsr_header = false;
+>  	struct hsr_port *master;
+>  
+>  	rcu_read_lock();
+>  	master = hsr_port_get_hsr(hsr, HSR_PT_MASTER);
 
-The path is hsr_dev_xmit() -> hsr_forward_skb() -> hsr_forward_do() ->
-hsr_create_tagged_frame() -> hsr_xmit() -> dev_queue_xmit(). If HW TX
-timestamping is enabled on the slave NICs, could every timestamp-requesting
-frame sent through hsr0 use the TX timestamp resource on both ports for
-nothing? On drivers with a single outstanding TX timestamp slot, could
-this cause real PTP frames on that port to lose their timestamps?
+[ ... ]
 
-The later commit "hsr: Assign a socket for cloned skbs" covers only part
-of this. It sets the owner only under this condition:
+> +	if (!master)
+> +		goto drop;
+> +
+> +	skb->dev = master->dev;
+> +	if (skb->protocol == htons(ETH_P_1588) &&
+> +	    hsr_ptp_parse_header(skb, &has_hsr_header, &req_tx_port))
+> +		goto drop;
 
-	if (frame->req_tx_port != HSR_PT_NONE && frame->skb_std->sk)
-		skb_set_owner_w(skb, frame->skb_std->sk);
+[Severity: Low]
+The changelog says the inline header is "mandatory if the ether type is
+ETH_P_1588" and that "PTP packets missing this information will be
+dropped". Does this check catch VLAN-tagged PTP frames?
 
-That only covers ETH_P_1588 frames carrying the new inline header.
-Other traffic on hsr0 that requests timestamps would still reach the
-slave drivers with SKBTX_HW_TSTAMP set and sk == NULL. One example is a
-UDP socket using SO_TIMESTAMPING with SOF_TIMESTAMPING_TX_HARDWARE, which
-an unprivileged user can set up.
+The check only looks at skb->protocol. For an ETH_P_ALL SOCK_RAW sender
+that value comes from eth_header_parse_protocol(), which returns only the
+outer h_proto. A VLAN-tagged or priority-tagged PTP frame therefore reports
+0x8100 and skips the check.
 
-The commit message also says:
+The same applies to sockets bound to, or sending with, an sll_protocol
+other than ETH_P_1588. In that case skb->protocol is whatever userspace
+chose.
 
-    An alternative is to use skb_clone() where the skb_shared_info part is
-    shared and then skb_cow_head() to make the header part writeable.
+These frames take the old path and are forwarded on both slave ports
+without TX timestamp routing. VLAN and priority tagging is standard in the
+substation PTP profiles (IEC 61850-9-3, C37.238) used with HSR/PRP.
 
-Is "shared" accurate for this path? Since pskb_expand_head() runs, each
-tagged clone gets its own copy of skb_shared_info. The commit message
-also doesn't mention that the timestamp flags now reach the slave
-drivers before any socket owner is set.
+Should the changelog be reworded, or should the check also look at the
+encapsulated ethertype?
 
->
->  	movelen = ETH_HLEN;
->  	if (frame->is_vlan)
->  		movelen += VLAN_HLEN;
+> +
+> +	skb_reset_mac_header(skb);
+> +	skb_reset_mac_len(skb);
+> +	spin_lock_bh(&hsr->seqnr_lock);
+> +	hsr_forward_skb(skb, master, req_tx_port, has_hsr_header);
+> +	spin_unlock_bh(&hsr->seqnr_lock);
+>  	rcu_read_unlock();
 
 [ ... ]
 
