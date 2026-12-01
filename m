@@ -1,82 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796126399;
-	b=brCh5jSPD64KnuoQdmBmX8Ho+lAdzGJF88ivY5WaEG+oCjpodascNg7bt94H/9AlcdYt
-	 QMbJxtEgy7pJRkFoeXWvdGzbhPszTkKKIAQuDf0kSUafBe9MnvtRZ1rjaPYFr+MmgtZJe
-	 1gsQIP0sDfNcwEZ5T2q0dJWsfig97Wv1+tyrvQAZ7YhYyQQG3HWhonnzgpYwzkq2oqe3E
-	 crV866jZx3stiJ3/Rhf8S4mNm7y+VluotudUoiBcrV0Y78u2Jlg+kcravJV9kM3bbJqyK
-	 48JhhZMK7qCNCb34sh5X6GR/zsWomcyegeU0KLhVPT1ojP2RjIR08KBKWeUAQM/k5BA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126399;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=X1/5784bp9h87c47vq4ofmB/BcUC+SsbUPhu3qSDb/k=;
-	b=dpz3nOEkBj2T6YiyPePCEUAAS13sBar+FsPM7NMlyAqsIWb0rU+O4myBq52bpDJc4l3n
-	 avFqprT5xMGrEs7Y2WatRR2Bg9+7DED9ffwwKyoysqrjzwRvqV91h+Hs4uGJaIhoHCuD7
-	 bdy/S/7/Fc4gLDc87tARi+wTjM0BZ5oiJ/Gc41FNS4RjAM6oo9qhn3szsGNwidY/cSRIQ
-	 zJwmSvIZ0+iQu2Qx1rEd6YvUmF5lTpWLPUu4aaw/RVH/r0lhgsvjwSe1ro0LTK3uVG6fc
-	 BNN9sB7Aq/0OblvkGs/fOURouhGHYZLzCi9kXg0H9XuNYjImEd+3UpOSoArTkNq/iyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Lxh0k7cH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796126406;
+	b=LPLhgzjVHb5lCkz7r4h1MkXjUo9nSGfM0668q+EU0D4K41CaKCu6W7J5JaMa6tV7BnKl
+	 4Rr1n2toyI1D73m47Wz62kX6oOIYuYkw0zEn62eq2hYWQ53XJwVmlsjVEc0qt6muEs6Kc
+	 U7O2nn33rEp88cMfw9KLpOlZCsCVrNCoDh8VMdBxfzooU+B8ywfqY/KlLFAc1VP2FoihD
+	 Y0GNorLVfgrm7XuSlxRnAbFclvZcBUBje3jepF6PEbwKHdA6J4ngpnqk1gdQYi9zzgL0h
+	 XQ/XH2QjWIiF8hKoQaKiv1MXh0B0BqUJ3xuI0HQFuCWuQzJd8BwnBhHH8yZe3gB7gpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=dfYLUWVUSHTRuL4w47jUIkImlP8AvdUZvRB9usejKe4=;
+	b=fbPLMT7u4BAX88CTRVj/6WydlQK0GgaOY5wNAgkmZdGYUU8aYO+LQgjx+djfECBPjwts
+	 0zyVCJp550sKCtj5iDx4W//fadp0siGmKzwa17oVj6SDNoFWzR404XtK8W/vFOpIIEa7R
+	 gNEBmphmVyUxK4NjHj3KZAm9gPH0GeeXm//DH7EfbECcE01C68md6VULsG1qvlC1jAbJr
+	 VfebkAbPsQjefhR+S3anNtm5ZPeqHgGog2trknvl8NSH2tMKLSFlPmvJHJaJtEYAibzw2
+	 s1Ztd19yKyY+Nt6xtXqf6u/Dhw8JuWoIM3sSPr3ruKgu9QRD9L9pRKhDp4G4GpkvEtg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYe4hoAZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F489606A33A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 11:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F489606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9DD606A32F;
+	Tue,  1 Dec 2026 12:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Lxh0k7cH
-Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
-	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8BF6920284F;
-	Tue, 01 Dec 2026 12:59:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796126392;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=X1/5784bp9h87c47vq4ofmB/BcUC+SsbUPhu3qSDb/k=;
-	b=Lxh0k7cHpX9L9D0TFsyjPAlFdj20PwvvN8pci1bAHYEeVew9O6lj+Wf/7C7iDNH3QUIw5m
-	VvT3aowqm71SLwjuKT3NTYIXc22F1FAc3z2bj42f0wK1Rk3BkNSUHPkijA8PgNwWB3iFE/
-	3WiiViUf15MI/HSYtRDrQmfZedwDgtzUkhDleIXvTOo6xXNsL/bgMTKq50mUB51f1wGej3
-	qwrSXbQimxNX2Ox56zGWxnGaOOKyijAw+EJ3TrsnkQtnTRtgpFsAjQUyN41e8ng9mUqGLu
-	BDcrtBydNY/5mAY8hkZJsPmydVK48N0e2uFHNR1LTttJqsxiAKkb3f7oPzX8fg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796126392;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=X1/5784bp9h87c47vq4ofmB/BcUC+SsbUPhu3qSDb/k=;
-	b=KkW5AzIBTj2bySjXTO+26AWEBqZJY2pMY1YOx31ln18BR7lfmAYliviWTJOpqLb8axbAde
-	P1/mnzzzQPkNtHX1ioLLUDcda0I9ypfwm0xNjLo08xNGA7uH0I/T6idlwuvcPwQ6tmCxR8
-	QhE1PlL5rMMNCoSEomTYS0EqtFL9/81KZJbMyaiMZF+Z/jECihiyrLBqiFU0VxKbrekQEY
-	STo43Me5FHO/yaQWJrnTEHROrfILD+qmqxT94Nr3jCbc1RfAFWnOmPijGKHYsm0mdBJwe7
-	nF5PwOf27tah1sMoIc19ZoOfUAHlKdYsW08f0FRwvVRqi0pBsnNSDfYdJO1Iuw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796126392; a=rsa-sha256;
-	cv=none;
-	b=eaTWzEEnvwJ2RjanU0Q3ZRrIfgYph17VcJTeRnFX0nWxOUKZPOQPXUPt576grDecmrYGBw
-	yoWhbOw2EEKoWcRbRxgWmfbZhK2TZPrZaa27EGwvioh9aiGTzDhypFpPgAIfN4tH+beiQv
-	xZCQzNYDFFmg6GZyQw+0f7SouZ7BaOzKuG5DLvqu9f2oTQHEP1kAXXAP+V7+AKAqsmmCNR
-	eh+5JFNbZXaDjfX4qdTOxwuwqPpDXZ276kpgdjGOfAbLoRQVc1bnJx0JZjvOj2QOIikfF8
-	CizF04uxwzKrYKB6mIsK9VA10PEXgIJ4VPoWUF/Jl/KDN4KAo+gTCwTfbrWIrw==
-Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id 40E23381F0F; Tue, 01 Dec 2026 12:59:48 +0100 (CET)
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 01 Dec 2026 12:59:50 +0100
-Subject: [PATCH net-next v2 7/7] net: dsa: microchip: ksz9477: report the
- trapped link-local groups
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYe4hoAZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4BB1F00A20;
+	Tue,  1 Dec 2026 12:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796126406;
+	bh=dfYLUWVUSHTRuL4w47jUIkImlP8AvdUZvRB9usejKe4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=MYe4hoAZ7OehAhAD1gwD9S30fwsTvWDL/MQHkNfbh5dY9AtXmUKJOwjWBJJNJfnON
+	 SDTQ3uIhHMxWdVlp002KRIgpLmjepJlgi99PqgCYZkt1rcgzTuT45VD6/9qXEfM4hs
+	 VD7ACD2KCdI0T9XGC/KO1FHdFg56CINB4FfJvOyr/3RJxWZ1m+8FcDdQ3KqIhVWIAV
+	 X3FqdNWUqjSFYehswBVf9JV9+EgtEryE8ycAzu03Tr+JjUxYK+kzQEyn0t54dCJ7Tr
+	 NYf8DnTRg/iY4kF1Duzl3KFwI1Rz/tlF/758Cgz0neMesU7HAEBuUFFSEeFt+Zqx1p
+	 3SpWmAbwfxgEw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EBA7538068C0;
+	Tue,  1 Dec 2026 12:00:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,97 +53,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-ksz-stp-link-local-v2-7-5dd1201d67c6@pengutronix.de>
-References: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
-In-Reply-To: <20261201-ksz-stp-link-local-v2-0-5dd1201d67c6@pengutronix.de>
-To: Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com, 
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Daniel Golle <daniel@makrotopia.org>
-Cc: Simon Horman <horms@kernel.org>, 
- Florian Fainelli <f.fainelli@gmail.com>, 
- Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
- netdev@vger.kernel.org, bridge@lists.linux.dev, kernel@pengutronix.de, 
- Oleksij Rempel <o.rempel@pengutronix.de>
-X-Mailer: b4 0.14.2
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net/mlx5: HWS,
+ fix action STE double free on rule update
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179612640450.224468.3763718243456860729.git-patchwork-notify@kernel.org>
+Date: Tue, 01 Dec 2026 12:00:04 +0000
+References: <20261123221310.4045513-1-acassen@corp.free.fr>
+In-Reply-To: <20261123221310.4045513-1-acassen@corp.free.fr>
+To: Alexandre Cassen <acassen@corp.free.fr>
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, moshe@nvidia.com,
+ kliteyn@nvidia.com, vdogaru@nvidia.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
 
-Tell the tagger which link-local groups the KSZ9477 family and LAN937x
-trap to the CPU. The tagger then no longer marks these frames as
-forwarded, and the bridge can forward them to the other ports of the
-switch, as group_fwd_mask and the STP state allow. With STP off, the
-bridge now also relays STP BPDUs (01:80:C2:00:00:00) between the switch
-ports, as a software bridge does.
+Hello:
 
-Tested on a KSZ9893: with the group_fwd_mask bit for 01:80:C2:00:00:0E
-set, the bridge relayed 20 of 20 frames to that group from lan1 to lan2
-with this change, and 0 of 20 without it.
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
----
-Changes in v2:
-- Commit message: say that the bridge relays BPDUs with STP off
-  (sashiko).
-- Drop the helper comment; the field comment covers it.
----
- drivers/net/dsa/microchip/ksz9477.c      | 1 +
- drivers/net/dsa/microchip/ksz_common.h   | 8 ++++++++
- drivers/net/dsa/microchip/lan937x_main.c | 1 +
- 3 files changed, 10 insertions(+)
+On Mon, 23 Nov 2026 23:13:08 +0100 you wrote:
+> An HWS rule keeps the chunk of its action STEs in rule->action_ste. An
+> update saves it in rule->old_action_ste and frees it once the new match
+> STE is written. When the new actions need no action STEs, the rule still
+> points to that chunk. Its next update or its deletion free it again.
+> 
+> Two rules can then end up with the same action STEs. A packet of one can
+> get the header rewrite or the meter of the other. The second free can
+> also dereference an action STE table that the cleanup work has freed.
+> Neither was observed.
+> 
+> [...]
 
-diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microchip/ksz9477.c
-index 095830fb5273ed4164af7955a5485290bf1e9c6e..17c55e4311eadcfb7974219c351aa7d88ea2819a 100644
---- a/drivers/net/dsa/microchip/ksz9477.c
-+++ b/drivers/net/dsa/microchip/ksz9477.c
-@@ -2127,6 +2127,7 @@ static int ksz9477_connect_tag_protocol(struct dsa_switch *ds,
- 
- 	tagger_data = ksz_tagger_data(ds);
- 	tagger_data->xmit_work_fn = ksz_port_deferred_xmit;
-+	ksz_tagger_set_link_local_to_cpu(ds);
- 
- 	return 0;
- }
-diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
-index 7b96d110b1f64f4226ee7a371da38cd7e5b3767a..76f08e4dd9235912b9515b6431284745f68c4341 100644
---- a/drivers/net/dsa/microchip/ksz_common.h
-+++ b/drivers/net/dsa/microchip/ksz_common.h
-@@ -7,6 +7,7 @@
- #ifndef __KSZ_COMMON_H
- #define __KSZ_COMMON_H
- 
-+#include <linux/dsa/ksz_common.h>
- #include <linux/etherdevice.h>
- #include <linux/irqdomain.h>
- #include <linux/kernel.h>
-@@ -836,6 +837,13 @@ static inline bool is_lan937x_tx_phy(struct ksz_device *dev, int port)
- 		dev->chip_id == LAN9372_CHIP_ID) && port == KSZ_PORT_4;
- }
- 
-+static inline void ksz_tagger_set_link_local_to_cpu(struct dsa_switch *ds)
-+{
-+	struct ksz_device *dev = ds->priv;
-+
-+	ksz_tagger_data(ds)->link_local_to_cpu = dev->link_local_to_cpu;
-+}
-+
- static inline int ksz_get_sgmii_port(struct ksz_device *dev)
- {
- 	return dev->info->sgmii_port - 1;
-diff --git a/drivers/net/dsa/microchip/lan937x_main.c b/drivers/net/dsa/microchip/lan937x_main.c
-index 6e95630f99008ea2c02fc4998a004a34d732b2dd..ddb495a0082a237199fc3c6aa35faea85bd4cb4a 100644
---- a/drivers/net/dsa/microchip/lan937x_main.c
-+++ b/drivers/net/dsa/microchip/lan937x_main.c
-@@ -916,6 +916,7 @@ static int lan937x_connect_tag_protocol(struct dsa_switch *ds,
- 
- 	tagger_data = ksz_tagger_data(ds);
- 	tagger_data->xmit_work_fn = ksz_port_deferred_xmit;
-+	ksz_tagger_set_link_local_to_cpu(ds);
- 
- 	return 0;
- }
+Here is the summary with links:
+  - [net] net/mlx5: HWS, fix action STE double free on rule update
+    https://git.kernel.org/netdev/net/c/7903980261cb
 
+You are awesome, thank you!
 -- 
-2.47.3
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
