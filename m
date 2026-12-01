@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796124787;
-	b=xAZdsIJMzI2VcpryJzMaVylPFV45Z6YSMjhN7AwIzRnNtQfCPuUHTSKGPmuHmX5Z3r5r
-	 DzylIg2AJAE+wjVEbxq3iR4YGA/TgaenW8fmjeXSFtd1xUAzrQgy88Y3hCa851LP2SuB5
-	 wz/JjRQXkV0QGl+E5jRJIv51nFDPKwSjvJWQVk9WcNH/fVt/cR6x2EkMJlmLQycLOyd+N
-	 9rzefpXNlFg2aOth0V3Zryqk0wX2MCilrh4TMQo12PykLZizMQBGDYnO5qs/cZBvBCsqM
-	 ZJbWn5EpV3bX4ABSsmo+EzCiVN2S+v8TDrXdOOxPB/zizlQ7dZ0dNoP2GnXCUJZt2Tg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124787;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ix+9t/+mlx/4U0cvJJRWfwXt1OenGK8qO1Jem4kA0tk=;
-	b=G56yp/xoXYXxlwQNAI+Z/m+q04rFjtzlBzcjtQfG2L9zhggv6o14fbFPftCgF6xgDEN0
-	 hnG6ZWxoFo2hPuSS9BRko30cnh7S8i402RK0dT78d2MkyNlgTKGhE0u9Z+DTUMM7LPr1Y
-	 tegYae+TNxEpmpMRnKDjYviPy4Gbd3W3eWq+ZnNLxM0iURa2mcsqHmw04y3QmIxqYm7Ky
-	 c5TFJLsjRDfDFog0TFzEl97NHN/bG2qMo1uTmzDbmbI40IOOj+SNww6xd4CZwCg9tQ3Ct
-	 6JuGRUcXgRlZ13GMg+F+g08tBgCSMkw3CPYCifZ2a7uGsaJyDkG3VRhl7992YApcMGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0CbXw8W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.75
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796124980;
+	b=1nMxG7lz9wf4RBEox3EExl9MgkFQvSjLgFr/RYsB5/w1IaBmFT583K51XJvUjKV5ECT4
+	 u9naIW+DolttQzgNKIGqZ+mExuJV6Iv8cl88wRKM9RqqUDZWcro1aL5+V6AjZFbMeX4Dw
+	 z45NfGhJ80HUWWP0ZLtGCwufWl+xU3Ukq+nnvkKac3b4S1ZpMDfPjRtB3uaiV7AxF+MEk
+	 VyHli5EC1SMNV7qL62k+zvQ4PXTkoG34Fuw27YgsD69RoCCKylcorqmpttUCZvcRBgvF7
+	 yHBM+x3WuTST1vPRNcX6San49O+IaByzZn73TNazzQ8f2lVbjmfnhdV0450+ESCj8BA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124980;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=9OH9AqBdQTmAw+oafs2Q8MTAjkEpGg8GdjK/wwEKatc=;
+	b=pZEF3XWuIwnw4IqJZlSdrUHDeXL8rfctLYUv7/QUFdGobrlkGo0qLCf39MTTviMm81s+
+	 5dI0Nawdg/sSfmQhEKzs3k7ywom9l6UY6N7J+DI/LUyc8L43C/YeJ1OflIi1c7BOc5uzT
+	 S7MaU3tETU91XibndcqbUGVsUGnyr9VmC+F7DlEFT+vhmEiRuKv2HwdCQxRQad2IArRSU
+	 Hh34DdMZC1aeF5xLwTM0s/NdgnLNyDXk+2wd9QyPR+J9JOS8a/cLFgsqW2MDI3iuGTuEL
+	 1d5i+pmwytkAfMzW6ikk3z7gFXR3eUlCwYJSvKUQ8ubItliRiZCAdcCWvIR+twuOuiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=jonasjelonek.de;
+	spf=pass smtp.mailfrom=jonasjelonek.de;
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=R1IU4PsK;
+	arc=none smtp.remote-ip=217.72.192.75
+Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.75])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7624606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 11:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7624606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6076A606A33C
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 11:36:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6076A606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A0CbXw8W
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f03920c4a0so70948075ad.3
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 03:33:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796124786; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E8gu69tlfGDoECatm5g1Ezq/bHNFLPgNrP/HwjMudTnelpTOlt+LsYquUfPGUWoYSL
-         27A+1eGhvuhs+e1lBFI9nLZNxEbpRuCxTWlIlMuoFsf6vX3HfxtkoghE2dPw9mDXiKE2
-         MmY7XsBQls8vmlDOoAaGGW5UfCqEFlmh7DeSErqy9weqwt/T22225EPZfxTGKygCp8Yc
-         RRcu5HhXTIJrR3J5iBnL9fJ3CIsYEqIg7KwA4fo/kIg6elg+5cRk5g/hSrWAi34YU0zf
-         BTVeLmgAP4hQwNc1vJ60vmloPZi7Jk1n6x1cMv8wVK0vapgmrFA+S9EchMExwRl1cijK
-         vG6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ix+9t/+mlx/4U0cvJJRWfwXt1OenGK8qO1Jem4kA0tk=;
-        fh=lrbTQ8Hcmmcku+31HUjmIOMs7IgbdYc/xnGcvIT0aJs=;
-        b=KGHKgdDZ9fpeoUkJgauBoQNGwNGxnGFjR2Lte3yqo2jsTXe5NTXy2gbnbhU3QqkRlp
-         i/a8FdM4ftzv5jV5+pyXw70O1Om75/15Z1mRLJwoiWKOb3s1hO7Jl/RydJXWNvTaakbm
-         zXXe6yz2G2owSI/8ds4Nhk0+x8zBGjOxR1ToBnqBOkbTtB+H1KWOt2dV/CaDtGlCwyWi
-         jsL/J4vfr+tjYjvK1Vk3Uh+5u2AEr4W5M8U4UQ0vLcLOZ3j8FrYJpK0j0/2yHdPnUTWo
-         9Aaz8rsqZmxp6zEX/NhY9tTEiaBeBkh78BX1L4xHxat91GjSpHsA+wB0k1ioI6YbztZY
-         00OQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796124786; x=1796729586; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ix+9t/+mlx/4U0cvJJRWfwXt1OenGK8qO1Jem4kA0tk=;
-        b=A0CbXw8Wrdx+jxPNh2gn+IWowOeHJKIE1E0828XgAVk4OkP7MtA4NokAGRZIBszoIv
-         013Zvhemk275Vf6v967j8/Z/os/qQV2rMPSC7yo/AGhHcPxHAy4VDBhiP//uAcM+U5nq
-         p/SNGsSGbCjYsdgmCujx66RE3wEyuiyPp7bIXz/tYCk1RhBT6k9zVkRSeZOLRQn+tWb5
-         UHCBtzDgy6BmTo4lBrHutNIQjUX+XJ/Stb1CowBJQi27At/Uid9BS4hPe27yVs7YB8H3
-         40I7Uw9H5ZEoHGHcg9ZDOvMdWi7UpI2JNV/+K3GbT00ymCbAKyzcdrhNt1XZ1/Bp8u6x
-         W3Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124786; x=1796729586;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ix+9t/+mlx/4U0cvJJRWfwXt1OenGK8qO1Jem4kA0tk=;
-        b=2TND+A2RBgUPzoi33xQQ+ka1UPcfcIRufogarhOk2dEHN1F8Wbxrj6J6RfHc7DsZCn
-         6ybnaGN9CucmN8ovLunP0D7ln63ZYwDIaVrW8PY/Cwo+r8mo8un7PS9SWIvtsHz2YoUM
-         BghUdhkVkKeqST7ix1CFa4rcOoAGqsqLAgPrBFHjtoPEWa3pex0geMdnjz+/TJcZp0hK
-         oVRvpO0zg/mrXHXcHvV/DIIhyaMGCjF3hsxM65TQJ0mVgt7mZrNT81JaanEyH0RsjCkb
-         urd9EVAr8d/YqR6eKZjJJjUC5b55sBPlPRySlt5vH+hX+KYtKOnadvkjyIpDmN1RgjIV
-         MTUA==
-X-Forwarded-Encrypted: i=1; AL+hErHzcPdfgmZ9FuWzmEdNeRCvtOHk9mPVt3wrDb0NMQjRI+7ktzc+8VSiWj/A+eBcNHy4osSUbtk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+E4rNfkGHoU0XVfs/TMApuhdYbMroic2Qf1M0LVPcGrRoVTEvB
-	x8HTU368Inrpu7U1652C3BIKWNBj4Vym1LTzXfc/AU8lGW8sQQ82/MTKZBaD7zioa/bh8owdObK
-	g8CHKhi5/DWP1IZvcJ8SmxHxApe40hFU=
-X-Gm-Gg: AZFdTZe63zfsenS50lsB320Uhb1bRtzD9o9w1wt6kFhq04fdJmnUFoOzplxUMdkyNJ3
-	OUJi7PnoUW9DpT6nAf5OKc0NCLQH0yijv/CfH+9Z1IEOIiSyeMz/WIr8j24oZ74a0v0BxvC+tO/
-	xeRDWDVkUs+rzUIa+COq00LOHl53rvO7ptdTpMETpU7txIQVxmV10409kTZiEFaVFxAClO/L1Bc
-	0yM68I51d88xY8n/l1wBMMnE2woO6pyLIb5/UMzo3oR455Jq0Zgt7fRJ6Pmdi6hJaznP1r5NMNU
-	4TeLb+w2VCMVqglfGhLcz167KClXTaE8exugnSLi2kCWlKjgeoCd9iUjslq69jnenwurOzAcyLI
-	+JfRpWMXMOo3z96CcuIGH9kPhMK4WiUhUy27N4x0=
-X-Received: by 2002:a17:90b:2cce:b0:3b0:a7b5:c046 with SMTP id
- 98e67ed59e1d1-3b41c9759cbmr37614380a91.54.1796124785900; Tue, 01 Dec 2026
- 03:33:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=R1IU4PsK
+DKIM2-Signature:  i=1; m=1; t=1796124977;
+ mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
+ rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+ d=jonasjelonek.de;
+ s=s1-ionos:rsa-sha256:bCzvJx3fsVZ3t3L21QIwWUiNO81/
+   TPnlPz/wiJ0fxRKLpzYnd/SbtvrcxksTbBWxXEFu+mivdsIw98cTsHoDjJN/GitiVxzuvbsxLFE
+   uYs64XNd1KpxUzXjZnyGzAelIiAjPI8aQ1S8KHpGkd4cqBuT24JUhZ1KMXtc3eCWBq3S14eDI71
+   lgVdmlyoSa4cQCfGbDeo19mFeay4XrwoRJzOBO2IABYB3dc6TYR6rB5rXSqhDL6rqPZR5PyjmQ7
+   yN5xSDyO3lgWB4KHK61uznHUR7sLzXAzdY7J1jR5am+RHgaIMjL2pbNn9K49qlL+/yrOCmBnIae
+   exVEva7iFAVoDw==;
+Message-Instance:  m=1;
+ h=sha256:
+   KVGNq2YyjBdzQvlCrHJm9d4lWc3GpDkXlvDyfcMWPug=:
+   OozWmCeVVrZJQoxzmxcBoaEAecDD0B08nI98qDf9EpQ=,
+  sha512:
+   9m0EvD6QJTUJJ6LeA7kLvautFheDYcq0Y9FG8PHo4RHaNVI8OqtIoiey1CqBxFXO1hd5txGw/uGyeNHjDB8KyA==:
+   JNZVZ49W4EkvRudZ1i3rHucF7V7QSV31NE9M4OxJntzaBELP4oIWJAN00zCLcSQeaX2MzvMg0E3kLcc/Rf/opg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
+	s=s1-ionos; t=1796124931; x=1796729731; i=jonas@jonasjelonek.de;
+	bh=9OH9AqBdQTmAw+oafs2Q8MTAjkEpGg8GdjK/wwEKatc=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=R1IU4PsKPE3ytGCfG8hdGshi0+bu7ZJp4Bnbg6lDmN06M+zADB9n8/Y5NYNgQ6A2
+	 aDJcc/dYQQagWILtCD0N9sC7+NeN76inIHlUlX3xxWNtddhAGWKnuCLTidKf1r7tD
+	 n+I/gRdpfvOXO88etuOq0yc6rRQXuY+B/m2rYlwGOHoDIE9tTUdrNwvGwn5VpVwWg
+	 PflnXIoA37qqDS34tcOfZW5YzC48x11chbpjTMOWX+md+iSX1sB7Oupc4wC/fhWc9
+	 ggNqGJzmX+1TGGLB9j2VqcTdiCS6SlssEusCsGPFw0ds+XTHSHFNfsENW0X4Js9Yh
+	 s/XYrSdfFhzLO5QiWg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
+ [213.165.67.113]) with ESMTPSA (Nemesis) id 1Mcp7M-1y6rwn0mRu-00edkh; Tue, 01
+ Dec 2026 12:35:31 +0100
+Message-ID: <502140fa-a266-432d-ab32-56c8ce898f49@jonasjelonek.de>
+Date: Tue, 1 Dec 2026 12:35:28 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,53 +81,186 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201112759.1235165-1-bjorn@kernel.org> <aw6wIaE0pDQdmhL7@boxer>
-In-Reply-To: <aw6wIaE0pDQdmhL7@boxer>
-From: Magnus Karlsson <magnus.karlsson@gmail.com>
-Date: Tue, 1 Dec 2026 12:32:52 +0100
-X-Gm-Features: Aa3M54pN_1-C_pNw_sR6QYr7201tdKKK1hDo1FWfy7S8FcufhGz3qHU2ihQONck
-Message-ID: <CAJ8uoz0bziJZ+9GXDNMspzXDEFypWFgCL2CMsqaCzOE4YAhH+Q@mail.gmail.com>
-Subject: =?UTF-8?Q?Re=3A_=5BPATCH_net=2Dnext=5D_MAINTAINERS=3A_Add_Bj=C3=B6rn_T=C3=B6pel_?=
-	=?UTF-8?Q?as_an_AF=5FXDP_reviewer?=
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
-	Magnus Karlsson <magnus.karlsson@intel.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	Stanislav Fomichev <sdf@fomichev.me>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic
+ power management
+Content-Language: en-US
+To: netdev-bot+sashiko@kernel.org
+Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, russell@personaltelco.net
+References: <20261129234635.3357243-1-jonas@jonasjelonek.de>
+ <179608244650.3146.5191319119181327382@kernel.org>
+From: Jonas Jelonek <jonas@jonasjelonek.de>
+In-Reply-To: <179608244650.3146.5191319119181327382@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:M5i3a9bgfdAZu6OZ2jXxcUVziz1ZLzYvm64ehboCOQf/QvJfgka
+ 8YXTH7V2qJR7F9/cXzBPhiDw0tpwSDJni3JZmsjyE/LptmFXcHbIE1L+SsK2kVNA2UVAtyk
+ u+i2rs3Iew3Za4l5BkiTCAE5tQ+pOJaFcYqDgbBOBaCGbkTVXg4MX83jSZlUytv9FgZHPRl
+ UAeesSNogTJAuD8TcIqwQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:IG2TuvXYr7A=;wLsTc3PvvczNWeagqffNLBVuaiQ
+ EeIZAHBauJRz1dOM+a/0d5iHBm1GoFQ5Mj8binsg1gtkHK4gL38XkM807d4KBt2RqcmrHjQ8H
+ YXY8HB6Z1f64oIKgxJKJPYZrQTkrkXwxxszTujkyxLDU82gz2LZfkarLTt9++RQHCFExSsTXI
+ DTe+DFpuxGms72thM0EP2T1ZrpbNNpAOvtFUpUfLIXdXCEPfPz2N1JJpY2fubsmaCvq1Insnt
+ FSAku2IAQcfW1toQJgxpc94Ph85oGfJhqtrxyXUJDngcKX3lNqcvNYpCZHiiAXm8XOloJIxJo
+ Zl1Pj7Qi/I211m0ENGEVbu2H3+kwgz24YPVYYi14qy0tiOO4Zdipn0w0jht/j3N67Jey8s4XB
+ QfA3pO7R1XDeG7aIbi3/aQjFgC8208GTAlDObWPuN2iSpVKfVKqOm6oi9m6KJxlwR3bU4+WCn
+ cPEdm01RIbJoRn6p9YXoYZaVv8hpdS7qg8mb5zJNfy7CgOozf0NM9Ip2+x8vRkJGAZP/BSLOC
+ 1JrsFIvjqaLSg+rabkLx8ECBMXv6sYb+EnBTvoZ6JHfE/W6ydmz4bJU+j7zCPAROrknrvsao8
+ fkgLlxe2tBFxqeHjjqJ3XlZxt1NV4HqgdO6UWbCgCrAmwXJY/0QrZc0PlZavZ4tFTxjdi5XyL
+ O29F57hPKkRC66Xmmr+tp8FQtqKXgvR3MQTy/zGpjCEfwJdv4xMuqbIAHOoG1agqSbB/UVXQr
+ 6nyoOD9QSjv5aV125hojgukEG4SBjDA8Vqbxoh3yd3KVIEx6ZkY9TmI7I+SeZOG9K6W+GzA5z
+ 9F7CbzB7o2dppzmDclCeys4fPkaOK+yytWimw/ejcUi4RjzpQins2cJJAaRjfRdpjJOyL8QRH
+ 7fZ6RSXBPuhxCOJKB+LEtTJ6/EfxsasbQ+eScF2WXd8qSrpimuvJjICCvk3gOEUkGK2daAN3k
+ x/hKnjO49Ihfe1FgTznU3YoO8yNLxd4aHnqzTCb8UXVtfSOU0dMoHmoUMqxNcBSA9gdvdH0w/
+ 8s5L/Dgk65FGHIG+vsDGDGUJii36p5GTzsOHXhAS8QqMQUktzkJi0zMG2elZGmCP0Lasfg0IU
+ XkWFTSVvhArRaigoi1a/rX8cL+YjpP4qSa4wDy8bU2oF2a/a/FGUJww3j58Mc1ZAKZut5mtko
+ 7yD0dMAlJhpqS2aPZNAQcgKrQikWrGRQxw2Z1E1GfLOHsNb4Ly5RdKltpu/6yk/xo2GrI+23s
+ +1zcS8/ybGIfgJI1I3qxstSRBC7ivE3Z6dn4XZcmbscbC7Px6cw8IHQmnRYoQzVPLmX/qEpqL
+ yb7JvbQHDMd/20j29qbYlqi5Slz42aVeFCulj7/tZ0zn6NkqWZZ2yCGpnqAJ+CXqCAuh6CQa4
+ WU5wPBkO2QalKhoT/2oQoToYhegSrgP9+Im77+S4HsmEKAogeBKMWUSgsWOXiyJiyYIQpwXmL
+ bRQ7ppCt7kPf7Bkl6Uhf++bkzkM5waYqaA/IcMHjLgZZd2kDGAoI3o0iQswYYxO0l58vY6PmX
+ eoQ3kCTHjpZZ5RThwVqwMuB1BtJmcW8GNpl5ETlyzn3zEjGVJMxYaF8NVMPW/x9qsutkyQJ/T
+ F56IUQOvRQ+sEhuGbRW/vS4EyHkGpOZoMH2alXreC3tPdISZwPgvLC6q7Ll/Lav8QtpPyMnUW
+ Yhbj1NTPYqiNyFrsWUTCATLTNE4U218Sz3BjalONtdoJgqRTrfp4izSr9RQc5fFTsNP7AHwH1
+ A8R3ZgrB6ZjBkh04fBslJXLMDukGQFLne5QtrODX5AwdXWs2R5i4eNpHxHwhwtZAFblrVzVe4
+ oLi1qeOqxB4LOUlWxROBDFIkZUXnQ9d042sCiMmaQx/rVv3bs7U9C8Ci0LInJ8ftQ7Tbk3g9h
+ dbSq4XO3CBaDrJUNJbkZRZJbEochGNrchYb2JCbd89L3b1F0gKmss2qv0Ha5N0J6M6rHBVlnO
+ q3lQWb73iOUwOK54JE+g6DgvY9iv3TbfR+CRygICHYm/Yois9C8z4EUXOXMiZrg0dR604CXXJ
+ PtG9W6vkb9Hpu8Q2AkAOeiGX0o/nsDotVAW+82PcVgGpWCdM6e0+deP/tzHzQqV0DgbLd4atn
+ SZ/iyhUgQiQ/Xpm9QGEMNCfY0IDMd9CGEBTJQz7UoSQeB6avZnRZlIQs+6S7AE0rTusiPfeiU
+ qeg3a+1SnuUFp+xYTHtycw4vTvewdV6LMDCIrWB4f+wgIKA5kRsvC37ww5Mk1feRfD9rtbBQ0
+ AT32wbJedTSNN76c9n8EjToxyt36DDb9gOCTZAucMEdU7SK67GXPcwGdBvIKN6kdpxOjW4Pwn
+ RoBlLHY0MylZAZb1Vvb4OXNSnP8Y3DURD/yyigYZ2FSIsfQG7HGgzMieT8fZnkYHn/uziJBsh
+ B7jAjd0sgR7ujm7J5JDaxuBRB97z0CXAr9ocWXpywCrSsOptTMct1K8nl2u2n/YqQwAH1StBv
+ N/M7PjcW/KjInbH7S0BtH90ZQ34E9sMcfu0/11Zdn94AE6UcinnnXAf4cWr+mSO0r++f1htVU
+ eQxfYHQJ2RaOrEwSW7A5WZmenYKO3+6yfZMZNpS7J2mBNFq5aVbbP9vKYILy1ZJjZOKcdlALI
+ Hsvy2X9bnxiN5JfKLs29VvMurvcP4CtfIybpJ6rJoYem3wsju/fPe/aSq4Iexouam6c+JK/JR
+ P2Iji5sQIHTKrTIZY8gu+1Ud9yRjceGun1rkaU9bQpI83lSbNiGawJ+GML9iN4siTyWeqlrpy
+ vHqEp6JbG6KYdHtmXenaUCx6cBdFcpxzQtcHBwtas+KLcd+bKS7Ava1hveYjiurFPmXrdQVdk
+ cpzTu7
 
-On Tue, 1 Dec 2026 at 12:32, Maciej Fijalkowski
-<maciej.fijalkowski@intel.com> wrote:
+
+
+On 01.12.26 00:47, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
 >
-> On Tue, Dec 01, 2026 at 12:27:58PM +0100, Bj=C3=B6rn T=C3=B6pel wrote:
-> > I'm working on AF_XDP again and can help with patch review.
-> > List me as a reviewer so I get copied on changes.
-> >
-> > Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
 >
-> Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-
-And also:
-
-Acked-by: Magnus Karlsson <magnus.karlsson@intel.com>
-
-> > ---
-> >  MAINTAINERS | 1 +
-> >  1 file changed, 1 insertion(+)
-> >
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 9336fa93ce38..bf56122fd3e1 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -30570,6 +30570,7 @@ XDP SOCKETS (AF_XDP)
-> >  M:   Magnus Karlsson <magnus.karlsson@intel.com>
-> >  M:   Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-> >  R:   Stanislav Fomichev <sdf@fomichev.me>
-> > +R:   Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> >  L:   netdev@vger.kernel.org
-> >  L:   bpf@vger.kernel.org
-> >  S:   Maintained
-> >
-> > base-commit: 02e8a63b4685a4321c60d562edabecc097f4a0d9
-> >
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwo=
+rk
+> know by including "pw-bot: cr" as a separate line at the end of your rep=
+ly
+> (one such reply per series is enough).
 >
+> - [Medium] In drivers/net/pse-pd/realtek-pse-mcu-core.c,
+>   rtpse_mcu_register() now forces the MCU into mode 0x02, "dynamic, with=
+=E2=80=A6
+>
+> --
+>
+> net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic power management
+>
+> This commit adds a SET_POWER_MGMT_MODE command to both dialects: 0x17
+> for Gen1 and 0x10 for Gen2. rtpse_mcu_register() issues it to put the
+> MCU into dynamic power management with port priority (mode 0x02). Probe
+> fails if the command fails, and the mode is selected before the
+> disable-ports GPIO is deasserted.
+>
+>> diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/ps=
+e-pd/realtek-pse-mcu-core.c
+>> index c70b09ca20122..e382045932e9e 100644
+>> --- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
+>> +++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
+> [ ... ]
+>
+>> @@ -369,6 +373,26 @@ static int rtpse_mcu_set_global_state(struct rtpse=
+_mcu_ctrl *pse, bool enable)
+>>  	return (resp.payload[0] =3D=3D 0x0) ? 0 : -EIO;
+>>  }
+>> =20
+>> +static int rtpse_mcu_set_power_mgmt_mode(struct rtpse_mcu_ctrl *pse)
+>> +{
+>> +	struct rtpse_mcu_msg req, resp;
+>> +	const struct rtpse_mcu_opcode *opc;
+>> +	int ret;
+>> +
+>> +	opc =3D &pse->dialect->opcode[RTPSE_MCU_CMD_SET_POWER_MGMT_MODE];
+>> +	if (!opc->valid)
+>> +		return -EOPNOTSUPP;
+>> +
+>> +	rtpse_mcu_msg_init(&req, opc->op);
+>> +	req.payload[0] =3D RTPSE_MCU_POWER_MGMT_DYNAMIC_PRIO;
+> [Severity: Medium]
+> Is the global power budget that this mode checks against ever set?
+>
+> This function writes only the mode byte. enum rtpse_mcu_cmd has no
+> budget command, and neither the Gen1 nor the Gen2 opcode table maps
+> one. In the Gen1 command family, 0x18 (next to 0x17) is the set global
+> power budget command.
+>
+> The only budget reference in the driver is in rtpse_mcu_register():
+>
+>     pse->pcdev.supp_budget_eval_strategies =3D PSE_BUDGET_EVAL_STRAT_DYN=
+AMIC;
+>
+> pse.h says PSE_BUDGET_EVAL_STRAT_DYNAMIC compares "the current
+> consumption per ports compared to the total power budget". It also
+> says this mode "is managed by the PSE controller". pse_core does not do
+> its own budget accounting for this strategy.
+>
+> If a board's firmware defaults to a non-managed mode, the MCU used to
+> ignore its stored budget. With this patch, every probe makes the MCU
+> enforce whatever budget the firmware holds.
+>
+> If that budget is below the real supply, or zero, could PDs be refused
+> or shed? If it is above what the PSU can deliver, could the PSU be
+> over-committed?
+>
+> The commit message says the driver should "ensure that the MCU performs
+> dynamic power management with priorities as advertised". Should the
+> budget also be programmed here, or at least read back and logged, so
+> that the policy is actually established?
+
+The concern is correct but I would reduce its importance.
+The majority of switches already come with a good default configuration.
+This change targets a few devices which for whatever reason ship with
+IIRC mode 'None', preventing any power delivery. Still, they have a power
+budget configured. So when this is set as the patch intends, the MCU will
+do the dynamic budgeting with the configured budget.
+
+I cannot exclude that there are devices which both have a power management
+mode of 'None' by default and also a bad/zero budget defined. Probably it
+exists but no-one has seen it so far, only either isolated case.
+
+This was sent as a separate fix from [1] following the Sashiko suggestion.
+It also seems to affect more devices than having to provide a global budge=
+t.
+I plan to update the global budget on net-next too, this appears to me rat=
+her
+as a new feature than a fix worth to backport.
+
+If anyone favor having those patches together on either net or net-next,
+please say so.
+
+>> +
+>> +	ret =3D rtpse_mcu_do_xfer(pse, &req, &resp);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return (resp.payload[0] =3D=3D 0x0) ? 0 : -EIO;
+>> +}
+> [ ... ]
+>
+
+[1] https://lore.kernel.org/all/20261116115224.1454885-1-jonas@jonasjelone=
+k.de/
+
+Best,
+Jonas
