@@ -1,60 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144209;
-	b=IOAwi1CAwLNFj/Y65lQNLYmdLMLbO7mNI3ObmbJ1DiYZIO+Gd8zl1naARvSIZ8SESSno
-	 uFUQh/4M+Y+YR5QFFQSjG2kbj5I2RaKgn81QUc2sqw80IhcIGM0lzj7JPL1h6cZkVGeNn
-	 u45p/yrtSx8QxaFpKW2IV0snvynamw5sHBuEyOcAAd+E7rLhD9JGWb0aIns8yBs+/3yL4
-	 vsu4c2supSIFpkfjEdYNO173znNqih65zw5NcWcfCG6b2U0ihB+ScgWz4s5ZCRSIVc42f
-	 faRbh4N8mOHwV69o5yQ6h+GwahbPV/8VbgiG5qdEQ1C5LbKx4g72oUM6HbYaFqfMN+A==
+	t=1796144333;
+	b=IAiGkE6PuZL0xxL7Z0u/9sxz8KIZSlPhOse25Y3IXDRKa2y4O9WNKtIGTxMVm4cvtjBe
+	 s2Xp2UzBOCUwJGLpM9TkOHFOCY03lSKb4LCmz81CkXuyz+bdO7GBlVT3Rj0Yu/yGfixty
+	 SQ3wOB6pmrxzEaaa6rQo/uKkUZl2lk+58xIXGYAA5kcIFbqAw3u7oZk+M1/iP9keNiD6t
+	 1tOWyBqMt62LI/Oih75kOq63444cn4h2fnS3oa1LqDOSRdWTcrTd/3sNxzbLarCU682aL
+	 kva1UovEGRLGU9tmU+WnBzZ/ci84/awGEh9LGrPUJXaZQfxJe7YIPFZUExZExDfAKmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144209;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=s8sbgk7BNdbe2+Lj78dDZh+0CeSsGS8DdS+lI/QVkxA=;
-	b=yeUKlOSKIjd3Vz75E5DFbJjbQ2x9+bF9X9i0OAvVmKJ/BP4c+EJMQuM9adJHv1suKS2c
-	 vw10v3HiU4xJPhaNiRz6SXh5QH+8PwSGlnwVfgTD2m9ZauWA6i8hpsjDDxfYkvJuuXpYo
-	 QkcOPtJbDAcVK+JrbHHzxTTZRItWtL8Zq7lOEKFmAgV4PGRhhWYvsaoXxlNEFGiYzoq8t
-	 4CNA2vLzh7yMyYphIbEg0j18WZSwe2SG+bK71mTdHyfJO6Wc+N99oBNfmlJX/LXsOhqs3
-	 8H2pkjKMByC7lzeG02N/T5ikuEyLQ5SUr07oDRRQuqa2vRrvbj45UYOALbCWnrtnGtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144333;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4+0eNwziAEFrpY1C06WPxtp+rK/4xdBpSDPXugSrDbM=;
+	b=NBiNJa3qPvwsk7uCy6zfdKZ/G/0oQOeegBC+VuHEJ0k8fZxaD5k42x+iTxldA+2scLV1
+	 EX/6whPwBjxb8Ob0ldlfPjRQxytoNDRhwIMu0lVKAtk+NUzV5MtO22MRgcfnC9Tboo3+M
+	 ieDZYm5h8VE6mbEFaZf0EjuxYSDCq4iG5kgpsOF8ZUP/+GxIvZtOBFxXcEK1Jib9P2+4H
+	 vtRlnrg9XoeKBzg/KrtYgDB3Dt/70uM6rSjVdsud9Wf7rsMzf6zimsTzU4lSTP16e8rMK
+	 LDE8R1PF1sM149/UFjiKRsIOaM+lqOqAEQbVx3Q7rFk+5PUXpEJ4KMHltuw5aDMoDCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+ARv7Nr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NKIGxHdD;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Dby+db6P;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C929606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 16:56:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE01606A32A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 16:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE01606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+ARv7Nr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1901F00899;
-	Tue,  1 Dec 2026 16:56:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796144209;
-	bh=s8sbgk7BNdbe2+Lj78dDZh+0CeSsGS8DdS+lI/QVkxA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=R+ARv7Nr2MMcPlVldtLR6Db7CLO+TPcitRsCkP/zvyXbhXdrkqXNndWyQkLhetYhv
-	 NAMIjFfV+fAjo5bNkhoo+XhL11tppTxXPLUSTO921533pKCovFfh8mrk57BOOvFDYE
-	 wG3R3h4eYJVZQgYsyQmLMgV/Enf7a9OoyB65Q8TuG/+hlXST5O7d+D9LeQKNtJbeCB
-	 swKTGWscp8W+il0Zwy9mAJyHLTo9rnKaQEMFV9k75CPCplQ/niYz7MswnDxVKNA852
-	 YF2VgOZtECywSMHr8oFYMKmSAvtIaQaA0V3Yi19e4V1EsQYs707DKhpHjm53tCv8qJ
-	 X7S/DQQtYplHg==
-Subject: Re: [PATCH net v3] udp: preserve explicit sk_bound_dev_if across
- __udp_disconnect()
-From: netdev-bot+sashiko@kernel.org
-To: dmnk@google.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, dsahern@kernel.org, horms@kernel.org,
- willemdebruijn.kernel@gmail.com, kuniyu@google.com, netdev@vger.kernel.org,
- dmnk+artist@google.com
-Date: Tue, 01 Dec 2026 16:56:48 +0000
-Message-ID: <179614420812.3146.6814639156432707669@kernel.org>
-In-Reply-To: <20261130160430.2657088-1-dmnk@google.com>
-References: <20261130160430.2657088-1-dmnk@google.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NKIGxHdD;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Dby+db6P
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796144332;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4+0eNwziAEFrpY1C06WPxtp+rK/4xdBpSDPXugSrDbM=;
+	b=NKIGxHdDHy0SCu8RtwxmjcQ4gJ7KkokrVh9S8wixEWUbIzDzJhd0OPxVUB0J4OaN8LsNSP
+	o62qij4ysNw1O3GcBQjYo0soEeosVJ9wKka1CdVXoosvw6j1eRfGrKE5YWxgzqrSU+aUA4
+	EzWp/dydGpAX+RKAS7bu2AHXZEG33OM=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-81-gmAne3oyPPGgaAr1l2lPig-1; Tue, 1 Dec 2026 16:58:47 +0000
+X-MC-Unique: gmAne3oyPPGgaAr1l2lPig-1
+X-Mimecast-MFC-AGG-ID: gmAne3oyPPGgaAr1l2lPig_1796144326
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb64c99bb8so104974425e9.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 08:58:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796144326; x=1796749126; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4+0eNwziAEFrpY1C06WPxtp+rK/4xdBpSDPXugSrDbM=;
+        b=Dby+db6Po3CJ7Y01uljlJuShxfzHUwspPaorB1WVEo4Sc4gyHeB+6wKKoO51qHwGMG
+         J1iAdQ1nzwV3XbfvA05zx7kaHhp8ja6y7sO3mPUIjAodl/YsNMSNCptYd3pVD+2x2kuS
+         PNz2OhVMUJiZt6NWF7vNU7kks5nxNQeIrlEiQRWdjvalI3oOvOP2x6IVosezTCxMDCz1
+         DEFv8uya1x/BcuTZG6j0QkV4TPZoxBgtXoWTQgrtJ2kcVrO3tBNAljsAArzfjkv2QMk7
+         6fbosgbkGYOyvmHBdmhDaEuE9ALPx30IyeGDky0GJa/7u2UoDQnAi1cBsZKWyujgNBj1
+         6l2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796144326; x=1796749126;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4+0eNwziAEFrpY1C06WPxtp+rK/4xdBpSDPXugSrDbM=;
+        b=tSpC+8qw+FojyWQbn2j/Xrz2wPGwQXzTC5aYWbKwES2SvSsEuZ+5JMzZ0JowoNdERI
+         UBsF8CqTH3Fb/d2b53creFGRop+B/eO+hSqtCzRpHgVC+dAukJ7/SnNGBwq0fVObhPzm
+         /lckcNDN6iSkJTlbqOEeSnl3r1ogkuU1RNIWYmWT5Txcp/0988SbcgP7ERsEZZ+00nJl
+         UsV8gsyQ1I7kgWoWRUN/k17/Hl5r9I0MWq2kBJkMEVanVk6PllQJ4w4VNycHu2PWAqxe
+         uMEaYEe39fG332jHFlmJM2RU1U3rCUQaVs9+lAhE0X7d0+OG991gh9fyjFaMIhH6j0qf
+         EZNQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwBPB+QnK2qcMpzzpfY2rHs0xzLtWJNcZP9rXRUOtKB8eV/IZsV+oJuXvaHcN7sr03H7LrQAg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HcWB3YtQ+jJxV/gUf9GfWHUUQez0S1D+a27vCwEzsVxBr4nQ1
+	Zcy539zmfq6esqPPElqT30eVmfsnb8K+Cih/IpuTp7FO0FNph5Yd+ZooeIPdHRZ2P4V50Zy3oin
+	J3t+0H1r7yaM7XmDyqxOWBTZDr+ULBxQke+ECC2ZJRETMf1ON2ROA6bKCZA==
+X-Gm-Gg: AZFdTZeASBZ94nU8G2EuyU5yuO4I4Zq+EOrVTPJGOjJfN7tqdm/wWwXAGn4D6vZ7/yR
+	uGKBl2VelElpK6nG1QzNTWOlaC7x4yoVTVp0yRnFMgpIBJEC0/gPd6BqgrSoskcOv+Kgf0nIr56
+	BOeS8SZQMrPZIU7el+ZGNl/PfINFqu47fKXDqltxUUpJJtMB1Iea2zb6Y/T7WArtl71O/scij4s
+	6D3VGMpQVJmK0tsVmNCb/VJKsj7Pzcz9zqJR4/LGDHkWzd5mofxs8EEylaCd53xZe4/9gvTMsBv
+	M+ku0cHenAtJx1Gt+PCpYozRt9lgrW/bqX1rqGd/BxMocOii7wFrgVo2JqvBn8gX4cMbzdR1gLO
+	JBnkLKcgYnxBcDVRHb0vHabV4Kj9Sopa30nsLOvplpQ==
+X-Received: by 2002:a05:600c:1548:b0:4a3:5aea:21e5 with SMTP id 5b1f17b1804b1-4bb887fe7e0mr771655115e9.9.1796144326237;
+        Tue, 01 Dec 2026 08:58:46 -0800 (PST)
+X-Received: by 2002:a05:600c:1548:b0:4a3:5aea:21e5 with SMTP id 5b1f17b1804b1-4bb887fe7e0mr771654405e9.9.1796144325622;
+        Tue, 01 Dec 2026 08:58:45 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1384986405e9.13.2026.12.01.08.58.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:58:44 -0800 (PST)
+Date: Tue, 1 Dec 2026 11:58:42 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Bilal Hashim <AeeSec@126.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Eugenio Perez <eperezma@redhat.com>, phind.uet@gmail.com,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vhost/vsock: wait for RCU grace period before
+ rehashing CID
+Message-ID: <20261201115614-mutt-send-email-mst@kernel.org>
+References: <179602872770.13688.17108715679213800277@126.com>
+ <aw7fDHS1lUMOlvb2@sgarzare-redhat>
+ <179614298864.2872.3567081270371906851@126.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,238 +121,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179614298864.2872.3567081270371906851@126.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Wed, Dec 02, 2026 at 12:36:28AM +0800, Bilal Hashim wrote:
+> In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
+> assigned, hash_del_rcu(&vsock->hash) is immediately followed by
+> hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
+> waiting for an RCU grace period.
+> 
+> Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
+> its next pointer while concurrent RCU readers in vhost_vsock_get()
+> (called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
+> vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
+> This can cause RCU readers to:
+> - jump to another hash bucket or terminate early, missing unrelated active
+>   vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
+>   to reset healthy connections or vhost_transport_send_pkt() to return
+>   -ENODEV); or
+> - loop indefinitely inside an RCU read-side critical section (RCU stall /
+>   soft lockup) when two instances in the same bucket are repeatedly
+>   rehashed via VHOST_VSOCK_SET_GUEST_CID.
+> 
+> Fix this by returning early when the CID is unchanged and calling
+> synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
+> and re-inserting into vhost_vsock_hash.
+> 
+> Found by manual code inspection.
+> 
+> Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 2
+Some process comments:
+- pls include net/net-next [PATCH ...] to indicate the tree this is
+  against
+- send new versions as a new thread not as reply to the old one
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
 
-- [High] On IPv6 datagram sockets, an unprivileged user can still change
-  an explicit device binding without CAP_NET_RAW.
-- [Medium] ping: ping_bind() fails to clear connect ifindex when
-  scoped_ifindex == dif
-- [Low] The ping_bind() rework in net/ipv4/ping.c also fixes a second,
-  independent CAP_NET_RAW bypass and changes a user-visible error, and…
-- [Low] The patch adds two CONFIG_IPV6-only fields to struct inet_sock in
-  include/net/inet_sock.h: `bool bound_dev_if_connect` after…
-
---
-
-udp: preserve explicit sk_bound_dev_if across __udp_disconnect()
-
-With this commit, __udp_disconnect() no longer always zeroes
-sk_bound_dev_if. When an IPv6 connect() sets an implicit scoped interface,
-the previous ifindex is recorded and then restored on disconnect. That
-state is cleared on SO_BINDTODEVICE and scoped binds, and the socket lock
-is now taken in the rawv6, pingv6 and l2tp_ip6 disconnect and bind paths.
-
-> diff --git a/include/net/inet_sock.h b/include/net/inet_sock.h
-> index 24cbabc245823..069b1586a10ad 100644
-> --- a/include/net/inet_sock.h
-> +++ b/include/net/inet_sock.h
-> @@ -241,10 +241,16 @@ struct inet_sock {
->  	__u8			pmtudisc;
->  	__u8			rcv_tos;
->  	__u8			convert_csum;
-> +#if IS_ENABLED(CONFIG_IPV6)
-> +	bool			bound_dev_if_connect;
-> +#endif
->  	int			uc_index;
->  	int			mc_index;
->  	__be32			mc_addr;
->  	u32			local_port_range;	/* high << 16 | low */
-> +#if IS_ENABLED(CONFIG_IPV6)
-> +	int			bound_dev_if_orig;
-> +#endif
-
-[Severity: Low]
-This isn't a bug, but Documentation/networking/net_cachelines/inet_sock.rst
-lists the inet_sock fields and wasn't updated for bound_dev_if_connect and
-bound_dev_if_orig. It still goes from convert_csum straight to uc_index and
-ends at local_port_range.
-
-Should entries for the two new fields be added there? The commit message
-also makes a padding/layout claim that this file tracks.
-
-[ ... ]
-
-> diff --git a/net/ipv4/ping.c b/net/ipv4/ping.c
-> index 223a0108b74cc..75416ab449ac2 100644
-> --- a/net/ipv4/ping.c
-> +++ b/net/ipv4/ping.c
-
-[ ... ]
-
-> @@ -378,7 +379,7 @@ static int ping_check_bind_addr(struct sock *sk, struct inet_sock *isk,
->  			return -EADDRNOTAVAIL;
+> ---
+> Changes in v2:
+> - Drop READ_ONCE()/WRITE_ONCE() changes on vsock->guest_cid, which are
+>   already addressed separately by Nguyen's patch (thanks to Stefano
+>   Garzarella for pointing this out).
+> - Update Fixes: tag to 834e772c8db0 ("vhost/vsock: fix use-after-free in
+>   network stack callers"), which introduced vhost_vsock_hash.
+> ---
+>  drivers/vhost/vsock.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+> index 88a3103..622b9cc 100644
+> --- a/drivers/vhost/vsock.c
+> +++ b/drivers/vhost/vsock.c
+> @@ -856,8 +856,15 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+>  		return -EADDRINUSE;
+>  	}
 >  
->  		if (scoped)
-> -			sk->sk_bound_dev_if = addr->sin6_scope_id;
-> +			*scoped_ifindex = addr->sin6_scope_id;
->  #endif
->  	} else {
->  		return -EAFNOSUPPORT;
-> @@ -411,13 +412,10 @@ static void ping_set_saddr(struct sock *sk, struct sockaddr_unsized *saddr)
->  int ping_bind(struct sock *sk, struct sockaddr_unsized *uaddr, int addr_len)
->  {
->  	struct inet_sock *isk = inet_sk(sk);
-> +	int scoped_ifindex = 0;
->  	unsigned short snum;
-> +	int dif;
->  	int err;
-> -	int dif = sk->sk_bound_dev_if;
-> -
-> -	err = ping_check_bind_addr(sk, isk, uaddr, addr_len);
-> -	if (err)
-> -		return err;
->  
->  	lock_sock(sk);
->  
-> @@ -425,11 +423,19 @@ int ping_bind(struct sock *sk, struct sockaddr_unsized *uaddr, int addr_len)
->  	if (isk->inet_num != 0)
->  		goto out;
->  
-> +	dif = sk->sk_bound_dev_if;
-> +	err = ping_check_bind_addr(sk, isk, uaddr, addr_len, &scoped_ifindex);
-> +	if (err)
-> +		goto out;
+> -	if (vsock->guest_cid)
+> +	if (vsock->guest_cid == guest_cid) {
+> +		mutex_unlock(&vhost_vsock_mutex);
+> +		return 0;
+> +	}
 > +
-
-[Severity: Medium]
-Why is the clear here gated on scoped_ifindex != dif? Both
-__inet6_bind() and rawv6_bind() call inet6_clear_connect_ifindex()
-whenever the user supplies a scope id. ping_bind() skips it when the
-scope id matches the current sk_bound_dev_if.
-
-That matters when sk_bound_dev_if already equals the scope id because
-of an earlier scoped connect(), so bound_dev_if_connect is still true.
-This state is reachable:
-
-- ping_bind() only rejects inet_num != 0 and never checks sk_state.
-- inet_dgram_connect() drops the socket lock between inet_autobind()
-  and prot->connect().
-- A concurrent connect(AF_UNSPEC) in that window goes through
-  udp_locked_disconnect() -> __udp_disconnect() -> ping_unhash(),
-  which resets inet_num to 0.
-
-The original connect then carries on:
-
-    connect(fe80::y%X)
-      inet_autobind()            inet_num = N, lock dropped
-                                 connect(AF_UNSPEC): inet_num = 0
-      __ip6_datagram_connect()   sk_bound_dev_if = X,
-                                 bound_dev_if_orig = 0,
-                                 bound_dev_if_connect = true
-    bind(fe80::z%X)
-      inet_num == 0, scoped_ifindex == dif == X
-      inet6_clear_connect_ifindex() skipped
-    connect(AF_UNSPEC)
-      __udp_disconnect(): sk_bound_dev_if = bound_dev_if_orig (0)
-
-After the last step the socket still has its link-local source address
-under SOCK_BINDADDR_LOCK, but it has no interface binding. The user
-explicitly bound it to X. This is the same silent loss of a binding
-that this patch sets out to fix, and a ping_group_range user can
-reach it without CAP_NET_RAW.
-
-Should the condition simply be if (scoped_ifindex), matching
-__inet6_bind() and rawv6_bind()? Or should ping_bind() also refuse a
-socket that isn't in TCP_CLOSE, the way __inet6_bind() does?
-
-[Severity: Low]
-On this part of ping_bind(), the commit message body only says "hold the
-socket lock across rawv6, pingv6, and l2tp_ip6 updates". The reordering
-also changes behaviour in two ways that the body doesn't describe.
-
-First, it closes a separate leak. Before this patch,
-ping_check_bind_addr() wrote sk->sk_bound_dev_if = addr->sin6_scope_id
-before lock_sock() and before the inet_num double-bind check. The -EINVAL
-double-bind path never restored dif. So bind(fe80::x%B) on an
-already-bound pingv6 socket left sk_bound_dev_if set to B and then
-returned -EINVAL. That overrode an explicit SO_BINDTODEVICE without a
-disconnect.
-
-Second, it changes which error comes first. A second bind() on a bound
-ping socket now returns -EINVAL before any address validation. Before, it
-could return -EAFNOSUPPORT, -EINVAL, -ENODEV or -EADDRNOTAVAIL.
-
-Could the commit message describe both of these? Right now the reasoning
-is only in the v3 changelog below the --- line, which is dropped when the
-patch is applied.
-
-[ ... ]
-
-> diff --git a/net/ipv6/af_inet6.c b/net/ipv6/af_inet6.c
-> index b85125c3f14bd..7e05ec0b12075 100644
-> --- a/net/ipv6/af_inet6.c
-> +++ b/net/ipv6/af_inet6.c
-> @@ -341,6 +341,7 @@ int __inet6_bind(struct sock *sk, struct sockaddr_unsized *uaddr, int addr_len,
->  					 * is supplied by user.
->  					 */
->  					sk->sk_bound_dev_if = addr->sin6_scope_id;
-> +					inet6_clear_connect_ifindex(sk);
->  				}
+> +	if (vsock->guest_cid) {
+>  		hash_del_rcu(&vsock->hash);
+> +		synchronize_rcu();
+> +	}
 >  
->  				/* Binding to link-local address requires an interface */
-
-[Severity: High]
-The commit message assumes that once a socket has an explicit device
-binding, only CAP_NET_RAW can clear it. Does that hold for IPv6 datagram
-sockets?
-
-Here __inet6_bind() replaces sk_bound_dev_if with the user's
-sin6_scope_id. There is no ns_capable(CAP_NET_RAW) or
-sk_dev_equal_l3scope() check. The new value also stays in place if bind()
-later fails with -ENODEV, -EADDRNOTAVAIL or -EADDRINUSE.
-
-The same unchecked override is in rawv6_bind(), in ping_bind() through
-scoped_ifindex, and in l2tp_ip6_bind(). At each of these assignments the
-patch adds inet6_clear_connect_ifindex() but leaves the override itself
-ungated.
-
-__ip6_datagram_connect(), by contrast, rejects a scope id outside the
-socket's L3 scope:
-
-    if (!sk_dev_equal_l3scope(sk, usin->sin6_scope_id)) {
-        err = -EINVAL;
-        goto out;
-    }
-
-This works directly on a fresh device-bound socket (TCP_CLOSE,
-inet_num == 0). For an autobound socket that is already in use, the
-disconnect path changed here reopens bind(). SOCK_BINDPORT_LOCK is clear
-in that case, so:
-
-    __udp_disconnect()
-      sk->sk_prot->unhash(sk)
-        udp_lib_unhash()
-          inet_sk(sk)->inet_num = 0;
-
-So for a socket bound to device A through SO_BINDTODEVICE or ip vrf exec:
-
-    bind(fe80::<addr on B>%B, 0)   /* or any fe80:: with IPV6_FREEBIND */
-      sk_bound_dev_if: A -> B
-    connect(AF_UNSPEC)
-      unhash, inet_num = 0
-    bind(::, 0)
-      socket now bound to B with a wildcard address
-
-Doesn't this still let an unprivileged user leave the device or VRF
-binding that c427bfec18f2 restricts to CAP_NET_RAW? pingv6 (for
-ping_group_range users) and l2tp_ip6 sockets behave the same way.
-
-Should these scoped bind overrides get the same CAP_NET_RAW or l3scope
-check? If not, should the commit message state the limitation? At the
-moment only the v3 notes below the --- line say scoped bind behaviour is
-unchanged.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130160430.2657088-1-dmnk%40google.com
+>  	vsock->guest_cid = guest_cid;
+>  	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
