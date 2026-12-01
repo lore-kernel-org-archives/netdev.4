@@ -1,54 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127853;
-	b=KK0Ld2Sns/LpcJ0aU37+9QxElIX4W5srI5rCqKxPTI+1HoZUo20UT2jF/7p+b4Sfg35o
-	 Jlt0/Bdz80VDNDchz27ymA8eoAB84pYznxrUpq9vyRWzT7RZNIgXQS54M0pZRG1UZF6oy
-	 S+wtO5Z1tzRvCc/S/D6jN4CKZEeRjTXtBBtIkOJ620QCH30StjHnTz+q9XdoOdtATfIPo
-	 wKYQP7roi8CV+jorKDmezgUGdUC47nXjT87wSHl/WcWYVPjUI3fpfr9FeSbcougt7qb08
-	 yruH1K5HJDLKnyY1oZiwag6ZrYi+1OgTuUfxAE/gFH+ZneJeDNgo1aeB6z6Qg3WxP4Q==
+	t=1796127859;
+	b=c7d2GHd77EJXvLbourVY+NCnney6bbhpmFfsc6irJ8bQSftD6hylOO1LlXRnvq2g9zVc
+	 D1jsJJKdpjldhW8xHxrjF9yGAGx/BdbFgZ4lskAwBFCtuIq8blgBl0omUHN+xC+XsrW5m
+	 uJBSXT9IDnCrIA3CPJsTOlaO75pdvGhBZ8aII6JBVJ8z7QTcMtgrZoTBnDBAKDWK0JDky
+	 bzByBgP41c6aN8OvctPpx2sPog18EPmhe4cAv565NAIt6fb9/jESulDUt6pqxaq9YZ5Ww
+	 02JNd+E4NRLbz3ep6G7j4AgPRc+HYgTPCLr+b6E5Ka7oT3+XJnk/+VIYOXFnLr2d/2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127859;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yMiLcDTWvfXyTV0vrH5ixqZ2InGDIyJSlPFnv0P0QUU=;
-	b=JpJjvdTF0rjg/tWBvCrk9EPVBcvzu/javlj8V7rHwVQghbr1PwkYiCoBHeeD006MTvk+
-	 iS2PMB3YIj5CgtXykKZ9gwBqsRGO/T1hUhSq8aNzBM7b7Ybr5HSKjL0Ff8tUSbsQuNHgs
-	 njtiLRAHH1grdat5YAiyihqqKizDhsb4SDJoPnlwwejjNAPAvHhjq2bqP/IMaSkThUTsi
-	 hPCJ+ZT/KM7PaGt+KBWbzS8hNLS2Jn114EMWW9kRXB4SkIYP179HDoR4di7me4IxcBcFc
-	 P9t4vItToQmvhKX78xOttVuKd86eYOR2RXsaaR4LR1xDEiDHdHwgvrY+NwOJ4I5tHVw==
+	bh=KHj92t/+Y+NQ4r+CwcdTMWVsehSiD+u0ML9tZEUBszc=;
+	b=CK8tBIgC80WM7I1Bv8yDtIs/xN1ftJsB64uwMT7ukxExpihilMik7+gbyaN8RxlnWmbk
+	 0rHG2X/3cm7R1fC9ZoJAvPn7UgOWJl06gaWmOb8ZRyjHdfkO+vB7S/K42h+7rd8cCLRvH
+	 0jGSEgHVR+770+4R1bgR8zmKC5sDJKqWekEiJAR4628Geq0q3m/zab1S95qnQRKOfqxL3
+	 GGob85MbIzF21mW0joW7NmCoU9dV0nq3EjaDPTYetkuRurowOder20YnTSn/pEPaMfiYf
+	 bCb8QJqKlsGdRU4Q/ig6aQZJZdM4Fm5oqDNclnZ71zlnS8okF8NhmtOd+DwfrbIkiSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bbSHSljA;
-	arc=none smtp.remote-ip=95.215.58.242
-Received: from mta1.migadu.com (out-242.mta1.migadu.com [95.215.58.242])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m3TR07eu;
+	arc=none smtp.remote-ip=91.218.175.145
+Received: from mta0.migadu.com (out-145.mta0.migadu.com [91.218.175.145])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B24606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:24:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B24606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9C7606A329
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:24:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C9C7606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bbSHSljA
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=m3TR07eu
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=uRku7SdLQ5fJsV9EsdU/dAwS3ZLyltpP1avU+uSlJPY=;
+DKIM-Signature: a=rsa-sha256; bh=53wvk6rhXTK5It2FXNhaZiz27y23v2Qn0CZcMBFgZWU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796127851; v=1; x=1796732651;
- b=bbSHSljAJIFmp8f/NJaRonG4r7ULbrRHgac1JMNzMdQCKcObbnnE0Mf0ISeoMY1HXAHRQLNM
- qm7JzeIzVaSX3FkRRFWd6V08kofKXwbN+WemxJAuiEBStpL1Qj1hefMIueCE1YF7c9EIyGlPFOV
- q+zUJN9Mb1Gwg1fxcD91nf58=
+ t=1796127857; v=1; x=1796732657;
+ b=m3TR07euVqfnbuRb+ZOVTWOxDXKIIITkMbMlltDtvPSW2xO5mCK1ZTvhTS0RetsDqhzl4cfj
+ YQIsTlH2W721yNiWeUvgLDCgUYKUHlvzZWEFM13QMCA/CPVQF12geyRf9Hml10dKGEe4d881O4A
+ vWxzJ69rjDshE0ZK3sDRm0R8=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 35b3a9647d027736;
-	Tue, 01 Dec 2026 12:24:10 +0000
-X-Mizu-Trace-ID: 35b3a9647d027736
+Received: by smtp.migadu.com with ESMTPS id a62d7961c5c8f1a8;
+	Tue, 01 Dec 2026 12:24:16 +0000
+X-Mizu-Trace-ID: a62d7961c5c8f1a8
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <3ead136c-b984-4558-8ee0-4ad6143fca8a@linux.dev>
-Date: Tue, 1 Dec 2026 20:24:06 +0800
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sechang Lim <rhkrqnwk98@gmail.com>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
+	Michal Luczaj <mhal@rbox.co>,
+	Zijian Zhang <zijianzhang@bytedance.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v2 07/10] bpf, sockmap: Fix socket lock taken on a child before accept()
+Date: Tue,  1 Dec 2026 20:18:55 +0800
+Message-ID: <20261201122055.269577-8-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201122055.269577-1-jiayuan.chen@linux.dev>
+References: <20261201122055.269577-1-jiayuan.chen@linux.dev>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,102 +94,190 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 net] tcp: Skip active TFO blackhole detection for
- passive sockets.
-To: Kuniyuki Iwashima <kuniyu@google.com>, Eric Dumazet
- <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, Yuchung Cheng <ycheng@google.com>,
- Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
-References: <20261201104011.2286047-1-kuniyu@google.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261201104011.2286047-1-kuniyu@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+A sockops prog can add a child that is not accepted yet to a sockmap at
+BPF_SOCK_OPS_PASSIVE_ESTABLISHED_CB. An sk_msg redirect to this child,
+ingress or egress, takes lock_sock() on it. If the listener is closed at
+that time, inet_csk_listen_stop() hits:
 
+	WARN_ON(sock_owned_by_user(child));
 
-On 12/1/26 6:40 PM, Kuniyuki Iwashima wrote:
-> tcp_fastopen_active_detect_blackhole() checks tp->syn_fastopen,
-> tp->syn_data, and tp->syn_data_acked to pause active Fast Open
-> globally when an outbound TFO connection hits consecutive timeouts.
->
-> However, tcp_fastopen_add_skb() also sets tp->syn_data_acked
-> to 1 on passive child sockets when accepting data in SYN.
->
-> When such a passive socket later hits consecutive RTOs,
-> tcp_fastopen_active_detect_blackhole() misidentifies it as an
-> active client socket and calls tcp_fastopen_active_disable(),
-> disabling active TFO for the entire netns.
->
-> This can be reproduced with the script below:
->
->     0 `sysctl -q net.ipv4.tcp_fastopen=0x203 \
->        net.ipv4.tcp_fastopen_blackhole_timeout_sec=3600 \
->        net.ipv4.tcp_early_retrans=0`
->    +0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
->    +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
->    +0 bind(3, ..., ...) = 0
->    +0 listen(3, 1) = 0
->    +0 setsockopt(3, SOL_TCP, TCP_FASTOPEN, [1], 4) = 0
->    +0 < S 0:1000(1000) win 32792 <mss 1460,sackOK,nop,nop>
->    +0 > S. 0:0(0) ack 1001 <...>
->    +0 accept(3, ..., ...) = 4
->    +0 %{ assert (tcpi_options & TCPI_OPT_SYN_DATA) != 0, tcpi_options }%
->    +0 read(4, ..., 1024) = 1000
->    +0 < . 1001:1001(0) ack 1 win 5840
->    +0 write(4, ..., 1000) = 1000
->    +0 > P. 1:1001(1000) ack 1001
->   +.2 > P. 1:1001(1000) ack 1001
->   +.4 > P. 1:1001(1000) ack 1001
->   +.8 > P. 1:1001(1000) ack 1001
->    +0 `nstat -z -a TcpExtTCPFastOpenBlackhole TcpExtTCPFastOpenActiveFail \
->        | grep -E "TcpExtTCPFastOpen(Blackhole|ActiveFail)\s+1"`
->
-> Without the fix, the last nstat shows these incremented by
-> a passive TFO sk:
->
->   TcpExtTCPFastOpenActiveFail     1                  0.0
->   TcpExtTCPFastOpenBlackhole      1                  0.0
->
-> Let's skip passive TFO sk in tcp_fastopen_active_detect_blackhole().
->
-> Note that tcp_rcv_fastopen_synack() sets tp->syn_data_acked to
-> tp->syn_data so there is no path where only tp->syn_data_acked
-> is set to 1 on the active side.
->
-> We could check tp->syn_fastopen_child and return early but removing
-> tp->syn_data_acked check is stable-friendly.
->
-> Fixes: 7268586baa53 ("tcp: pause Fast Open globally after third consecutive timeout")
+WARNING: net/ipv4/inet_connection_sock.c:1492 at inet_csk_listen_stop+0x7ba/0xc40
+Call Trace:
+ <TASK>
+ __tcp_close+0xb64/0xee0
+ tcp_close+0x24/0xf0
+ inet_release+0x10a/0x240
+ __sock_release+0xaf/0x270
+ sock_close+0x18/0x30
+ __fput+0x360/0xa90
+ fput_close_sync+0xe6/0x1d0
+ __x64_sys_close+0x80/0xe0
+ x64_sys_call+0x2680/0x27e0
+ do_syscall_64+0xe5/0x610
+ entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ </TASK>
 
-tp->syn_data_acked was already used in tcp_write_timeout before this commit.
-But I think it's ok for backport. We do not backport 4.x anymore.
+Commit 4aeaad1c536e ("bpf, sockmap: Check the target of an egress
+redirect before each send") already refuses an egress redirect to such a
+child, but only after lock_sock(). Do it before taking the lock: a child
+has no sk_socket until accept() has taken it off the queue.
 
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+An ingress redirect to such a child works today and the data is read
+after accept(), so it can't be refused. It only queues the data and
+never sleeps, so take the lock of a child with lock_sock_fast() instead.
+The child is not owned then and inet_csk_listen_stop() waits on
+bh_lock_sock(). An accepted socket keeps lock_sock(). Under
+lock_sock_fast() its memcg charge would be atomic and forced at the
+limit. A child has no memcg until accept().
 
+sock_map_free() and sock_hash_free() also lock the sockets in the map.
+They can't refuse, so unlink such a child without the lock, as a delete
+from the map already does.
 
+A child with a strparser is still locked by strp_done() and the
+strparser work. That is in the strparser code and is left for later.
 
-> Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-> ---
-> Found by LLM with packetdrill
-> ---
->  net/ipv4/tcp_fastopen.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
-> index 7f7eb3cc1c04..61e57f21e4e4 100644
-> --- a/net/ipv4/tcp_fastopen.c
-> +++ b/net/ipv4/tcp_fastopen.c
-> @@ -685,7 +685,7 @@ void tcp_fastopen_active_detect_blackhole(struct sock *sk, bool expired)
->  	 * Fast Open globally after hitting the third consecutive timeout or
->  	 * exceeding the configured timeout limit.
->  	 */
-> -	if ((tp->syn_fastopen || tp->syn_data || tp->syn_data_acked) &&
-> +	if ((tp->syn_fastopen || tp->syn_data) &&
->  	    (timeouts == 2 || (timeouts < 2 && expired))) {
->  		tcp_fastopen_active_disable(sk);
->  		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPFASTOPENACTIVEFAIL);
+Fixes: 604326b41a6f ("bpf, sockmap: convert to generic sk_msg interface")
+Fixes: 7e81a3530206 ("bpf: Sockmap, ensure sock lock held during tear down")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+ net/core/sock_map.c | 27 +++++++++++++++++++++++----
+ net/ipv4/tcp_bpf.c  | 30 +++++++++++++++++++++++++++---
+ 2 files changed, 50 insertions(+), 7 deletions(-)
+
+diff --git a/net/core/sock_map.c b/net/core/sock_map.c
+index 282c6a4b2b05f..b86b37dd26e9b 100644
+--- a/net/core/sock_map.c
++++ b/net/core/sock_map.c
+@@ -350,6 +350,19 @@ static int sock_map_link(struct bpf_map *map, struct sock *sk)
+ 	return ret;
+ }
+ 
++/*
++ * The listener frees a child that nobody has accepted yet without waiting
++ * for the owner of its socket lock. Unlink such a child without the lock,
++ * as a delete does.
++ */
++static bool sock_map_free_lock_sk(struct sock *sk)
++{
++	if (!READ_ONCE(sk->sk_socket))
++		return false;
++	lock_sock(sk);
++	return true;
++}
++
+ static void sock_map_free(struct bpf_map *map)
+ {
+ 	struct bpf_stab *stab = container_of(map, struct bpf_stab, map);
+@@ -366,12 +379,15 @@ static void sock_map_free(struct bpf_map *map)
+ 
+ 		sk = xchg(psk, NULL);
+ 		if (sk) {
++			bool locked;
++
+ 			sock_hold(sk);
+-			lock_sock(sk);
++			locked = sock_map_free_lock_sk(sk);
+ 			rcu_read_lock();
+ 			sock_map_unref(sk, psk);
+ 			rcu_read_unlock();
+-			release_sock(sk);
++			if (locked)
++				release_sock(sk);
+ 			sock_put(sk);
+ 		}
+ 	}
+@@ -1191,12 +1207,15 @@ static void sock_hash_free(struct bpf_map *map)
+ 		 * link to sockhash.
+ 		 */
+ 		hlist_for_each_entry_safe(elem, node, &unlink_list, node) {
++			bool locked;
++
+ 			hlist_del(&elem->node);
+-			lock_sock(elem->sk);
++			locked = sock_map_free_lock_sk(elem->sk);
+ 			rcu_read_lock();
+ 			sock_map_unref(elem->sk, elem);
+ 			rcu_read_unlock();
+-			release_sock(elem->sk);
++			if (locked)
++				release_sock(elem->sk);
+ 			sock_put(elem->sk);
+ 			sock_hash_free_elem(htab, elem);
+ 		}
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 37d90ed5d8298..5b4444ee6d881 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -30,6 +30,21 @@ void tcp_eat_skb(struct sock *sk, struct sk_buff *skb)
+ 	__tcp_cleanup_rbuf(sk, skb->len);
+ }
+ 
++/*
++ * A child that nobody has accepted yet is freed by the listener under
++ * bh_lock_sock(), which doesn't expect an owner.
++ */
++static bool bpf_tcp_ingress_lock(struct sock *sk)
++	__acquires(&sk->sk_lock.slock)
++{
++	if (!READ_ONCE(sk->sk_socket))
++		return lock_sock_fast(sk);
++
++	lock_sock(sk);
++	__acquire(&sk->sk_lock.slock);
++	return true;
++}
++
+ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
+ 			   struct sk_msg *msg, u32 apply_bytes)
+ {
+@@ -38,6 +53,7 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
+ 	u32 size, copied = 0;
+ 	struct sk_msg *tmp;
+ 	int i, ret = 0;
++	bool slow;
+ 
+ 	if (!msg->sg.size)
+ 		return 0;
+@@ -46,7 +62,7 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
+ 	if (unlikely(!tmp))
+ 		return -ENOMEM;
+ 
+-	lock_sock(sk);
++	slow = bpf_tcp_ingress_lock(sk);
+ 	tmp->sg.start = msg->sg.start;
+ 	i = msg->sg.start;
+ 	do {
+@@ -87,7 +103,7 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
+ 		kfree(tmp);
+ 	}
+ 
+-	release_sock(sk);
++	unlock_sock_fast(sk, slow);
+ 	return ret;
+ }
+ 
+@@ -188,9 +204,17 @@ static int tcp_bpf_push_locked(struct sock *sk, struct sk_msg *msg,
+ int tcp_bpf_sendmsg_redir(struct sock *sk, bool ingress,
+ 			  struct sk_msg *msg, u32 bytes, int flags)
+ {
+-	struct sk_psock *psock = sk_psock_get(sk);
++	struct sk_psock *psock;
+ 	int ret;
+ 
++	/*
++	 * The listener frees a child that nobody has accepted yet without
++	 * waiting for the owner of its socket lock. Ingress doesn't own it.
++	 */
++	if (!ingress && !READ_ONCE(sk->sk_socket))
++		return sock_flag(sk, SOCK_DEAD) ? -EPIPE : -EINVAL;
++
++	psock = sk_psock_get(sk);
+ 	if (unlikely(!psock))
+ 		return -EPIPE;
+ 
+-- 
+2.43.0
 
