@@ -1,59 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143656;
-	b=5ATgQeNK8bTPCkKuT3TjVFVywAESvVeeS58XoG/X4tydLHoMNdEjJhqhHTcGFTiO9SEc
-	 xVCpzuKCPUj7q2vokFLIwKPDUZEOHslL4QNLl+kU9il0wgUlcmXYz7/FoOp0jinWUHCzf
-	 kox11atHmDu9nmoz6vEl/dQ/Zuzgz9BSW5za1wD29XMTooczOCaKXSOsq/NsiC2GKIiYK
-	 f4cMckXc39R64wsnTXGWhVY3acfYdAPnLHVQygHeBvhW6Uo2vk2KhU0iHfznHFp3ztk5W
-	 hjaWU0zGzgimUjd5joi5PCzKpL8FdpOxLvoym/w1s47Rv24FMMq7hSpt6E6T62b99ig==
+	t=1796143790;
+	b=j2Dva0WBg9C8NNecyWdOkeSsDfKWcj3nwFAtPm4HpbvkrO9B2o3USogMTNUssOffRTnl
+	 xj0PHTJ4XGcVVt5GxKihmWarny30MfdviL4A/bhqUTRhg0PEXFruAXuME59WwvDdfDHDp
+	 Q4AJ+pCAhHIgT+8e00dEe4QgsEXXFyLnXFWp9MT+/TnxPfRNXuGvrQRZbEW9bAlgcM2kQ
+	 7c2SdWRyOvvw4L3YIZajVjbnmjvwqZEbG8GKrUDrEv/xMrsrYdwRdswM8LKXwkZ8/qey8
+	 No8SV6iubwrKV1ppXixqBILYCtPTBaAFkxijhP4+ExLB1E0id3GjgcQG7pLAi/mC65w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143656;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ays4P/hq9NIntNHcraKBqPRun0KHEPUnDfIvbVVrWpo=;
-	b=oIHz+oIvT0Mgsh7DtRlLZURWREOZW1wNI2DzkI7Tc1D5nLN5tZ1iMCvcopzDw+LWrCID
-	 UOnd2j9AseJH5XSl46j5NmQsXpvRqlRRvGfrWCBC9u1CTT7/mavC9EHtlAYtjz8RSfr4J
-	 7aoUKhhNR7GwZDcFQCeUPUR6KUdI2qIx3423tMCjSzQwXOJk1XKbXX2hs1YMEFqTpsxr+
-	 RoWcbkYQlvxvRPglbTqSH8W3QHwuj/CRXOGwzkR6LZdZOiyXjgsz/NzMplqaPHCT85Hdd
-	 f9xSKYzTCEMAfBAWe97CDKmaCHvKrHSQovr4rzF2UnFvh7bYx4n7pHpcdFqmnYRgHxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143790;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=sJxxovxZGm/3of4/g49ooOTn/hlBYb6xNrJjhzhoG3k=;
+	b=3je44feI9dVHVzMcV6otSwX82U3CjVDTO6R2Rs433Tfg25ONkP0F2bJRq2UcrmKSnPuo
+	 eSjMlIjHdukfsHCfp6bqXz7z4O6/p81zywH4NQ3+2qnssDl6uQAzqIqsQtGxCHMKKEl7p
+	 O+G8Aw9wsNgaePx6JgVuXKUAwwYrJSFl01ZF/KKb4LHOnRWYc5grwXtnLF5oz5CKS/UVW
+	 KAm2LX/e9fP5inIJOTS+cWFcVZbwdtgoBAprG3WNgIYMVM0MDL3d+ut2FEl3ea4BrqPH9
+	 CN/iuM9EA5bL9lDMfWuNP/QjklePLiLMvJbSKcSqsfsMTD3AThlHQZWb2zF1sNYd9qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbyHWXNq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AUujUTu9;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=vA+Ttn4t;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8634B606A31A;
-	Tue,  1 Dec 2026 16:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9686D606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 16:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9686D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbyHWXNq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 773621F000C1;
-	Tue,  1 Dec 2026 16:47:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796143656;
-	bh=Ays4P/hq9NIntNHcraKBqPRun0KHEPUnDfIvbVVrWpo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LbyHWXNqP/RPlipkBJo7zRlmwcTpf67415tPY0O3JwjkgCQJdg6KgbHFvtg1FJBdY
-	 VNjfrikIzpJiW+KsLrgnzqWkjkM9w2S2l2rHW7tidqTzOs9eLTntRkLQMVD00Y5JRM
-	 cEYXvB6lJQjaAcf2NpjFv6cxbmbKENI5chVrzSREXWoJ3CLMjBCF+gOYp8LBXCDOaR
-	 GLThlGtpfm/yN25pn/cMVcqOGgJ1oOjmAjyGnRfLUYemT2mEU2vtfr1sc+M6i80LZq
-	 YZ7neFVKXekXkq4rVCuzOqdg/9aED+m44yfkrC/0k/KSzusqHTqNZmYkU1UYISUzNg
-	 QnBv9wPHfOLlQ==
-Subject:
- Re: [PATCH net] net/rds: use wq_has_sleeper() in rds_transition_frwr_state()
-From: netdev-bot+sashiko@kernel.org
-To: zhenwenliang@google.com
-Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
-Date: Tue, 01 Dec 2026 16:47:34 +0000
-Message-ID: <179614365498.3146.898864177949613339@kernel.org>
-In-Reply-To: <20261130164729.981519-1-zhenwenliang@google.com>
-References: <20261130164729.981519-1-zhenwenliang@google.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=AUujUTu9;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=vA+Ttn4t
+Date: Tue, 1 Dec 2026 17:49:43 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796143784;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sJxxovxZGm/3of4/g49ooOTn/hlBYb6xNrJjhzhoG3k=;
+	b=AUujUTu9cduHWGBscN823peaO7ChkvqocgZITqBVtksF71hlsZj6HC6bbsZxuZd7nlyRyx
+	MtdcDdcz/VoVDpn7FVWD47utOLb6AlYxsLhDj08eZuY2eqYvdAmLdEGX/FKFbR/eWRe185
+	m3qGOlKQIPuPXfc+buSQtP0PenaCWxK3bfP/MJxfBLjXYgZgakeV9FcQTheWKVP6oicnr+
+	V582YalUe+pR4SBUfQwO/qFJzpnNfzkqY4PjFLv5gmyu4dMVlNJAumvcD++3mdoB9qV4aq
+	xO6sZEG+hjCecQ/kklF59NMol0RBJl0Mik57B29ognNk9dey4JZ5lxP5HCMmXA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796143784;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sJxxovxZGm/3of4/g49ooOTn/hlBYb6xNrJjhzhoG3k=;
+	b=vA+Ttn4tTeSj59ayRLF2PxzrEwPOoQpXrUItR1NYZbdupGCi2AEAWD6Y4sQDgKcDvb8qCE
+	MGimkJUhoSBc6sBQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
+	danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net,
+	fmaurer@redhat.com, kuba@kernel.org, neelima@ti.com,
+	pabeni@redhat.com, praneeth@ti.com, pratheesh@ti.com,
+	richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
+	willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
+	edumazet@kernel.org
+Subject: Re: [PATCH net-next v13 8/8] selftests: hsr: Add test for the inline
+ PTP header on HSR
+Message-ID: <20261201164943.L_HEOx0N@linutronix.de>
+References: <20261130-hsr_ptp-v13-8-598326208fc5@linutronix.de>
+ <179611533353.3146.6294208363158546982@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,135 +80,78 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <179611533353.3146.6294208363158546982@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 2026-12-01 08:55:33 [+0000], netdev-bot+sashiko@kernel.org wrote:
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+=E2=80=A6
+> [ ... ]
+>=20
+> > +	ip -net "$ns3" link set ns3eth1 up
+> > +	ip -net "$ns3" link set ns3eth2 up
+> > +	ip -net "$ns3" link set hsr3 up
+> > +}
+> > +
+> > +run_ptp_hdr_tests()
+> > +{
+> > +	echo "INFO: Running PTP-header tests."
+> > +
+> > +	ip netns exec "$ns1" ./hsr_ptp_test -H hsr1 -A ns1eth1 -B ns1eth2
+> > +	ret=3D$?
+> > +	stop_if_error "PTP header test failed (ns1)."
+>=20
+> [ ... ]
+>=20
+> > +check_prerequisites
+> > +trap cleanup_all_ns EXIT
+> > +
+> > +setup_ns ns1 ns2 ns3
+> > +setup_hsr_interfaces 1
+> > +run_ptp_hdr_tests
+>=20
+> [Severity: Medium]
+> Can the first hsr_ptp_test run send its frame before the links are fully
+> active?
+>=20
+> run_ptp_hdr_tests() starts right after the last "ip link set ... up" in
+> setup_hsr_interfaces(), and nothing waits in between. hsr_ping.sh,
+> hsr_redbox.sh, hsr_prp_redbox.sh and link_faults.sh all sleep or wait aft=
+er
+> setup.
+>=20
+> When a veth peer comes up, the other side gets carrier through the
+> asynchronous linkwatch work. Until linkwatch calls dev_activate(), that
+> device's TX queue is still on noop_qdisc:
+>=20
+> net/sched/sch_generic.c:dev_activate() {
+>     ...
+> 	if (!netif_carrier_ok(dev))
+> 		/* Delay activation until next carrier-on event */
+> 		return;
+>     ...
+> }
+>=20
+> The hsr master's carrier also only follows the slave operstate, which
+> linkwatch sets.
+>=20
+> If pkt_send() runs inside that window, noop_enqueue drops the frame on
+> either hsrN or the slave. send() still succeeds, because NET_XMIT_CN maps
+> to 0 and hsr_dev_xmit() returns NETDEV_TX_OK. raw_recv() then times out
+> after 100ms, and recv_verify() reports "Missing packet on portA" or
+> "Missing packet on portB".
+>=20
+> Would it make sense to wait for carrier/operstate on the hsr and slave
+> devices before running the test, as the other scripts here do?
 
-Critical: 0 · High: 2 · Medium: 0 · Low: 0
+The other scripts do wait but not for the link to get up but for "HSR
+supervision" frames to get exchanged and the nodes on both sides are
+known/ "merged". This avoids duplicate frames.
+In the PTP case, the duplication is skipped and sending is done a
+specific interface.
+On the other hand this can only happen once the link is up. I'm unsure
+if this wait/ sleep is really needed.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch fixes only one of the two unordered wakers of
-  rds_ib_ring_empty_wait.
-- [High] The wakeup that the patch makes reliable fires before the
-  shutdown wait condition can be true, and nothing wakes the waiter once…
-
---
-
-net/rds: use wq_has_sleeper() in rds_transition_frwr_state()
-
-This patch replaces waitqueue_active() with wq_has_sleeper() in
-rds_transition_frwr_state(). The full barrier then orders the
-i_fastreg_inuse_count decrement before the wait queue check. The aim is to
-stop rds_ib_conn_path_shutdown() from missing the wakeup and sleeping until
-its 1 s timeout on weakly ordered architectures.
-
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index 8397aa4a17ac8..9a9424a499a37 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-> @@ -45,7 +45,7 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
->  		 */
->  		smp_mb__before_atomic();
->  		atomic_dec(&ibmr->ic->i_fastreg_inuse_count);
-> -		if (waitqueue_active(&rds_ib_ring_empty_wait))
-> +		if (wq_has_sleeper(&rds_ib_ring_empty_wait))
->  			wake_up(&rds_ib_ring_empty_wait);
-
-[Severity: High]
-Is there a second waker of rds_ib_ring_empty_wait with the same missing
-barrier? rds_ib_ring_free() in net/rds/ib_ring.c does a void atomic RMW
-and then calls waitqueue_active() with no barrier in between:
-
-net/rds/ib_ring.c:rds_ib_ring_free() {
-	ring->w_free_ptr = (ring->w_free_ptr + val) % ring->w_nr;
-	atomic_add(val, &ring->w_free_ctr);
-
-	if (__rds_ib_ring_empty(ring) &&
-	    waitqueue_active(&rds_ib_ring_empty_wait))
-		wake_up(&rds_ib_ring_empty_wait);
-}
-
-It wakes the same waiter, because rds_ib_conn_path_shutdown_check_wait()
-requires rds_ib_ring_empty(&ic->i_recv_ring).
-
-During shutdown, flushed receive WRs go through
-rds_ib_recv_cqe_handler()->rds_ib_ring_free(). If that is the last event
-that satisfies the wait condition, the store buffering problem described
-in the commit message applies here too.
-
-The similar fix mentioned in the commit message (commit 6d0c8b707391)
-changed release_in_xmit() in net/rds/send.c. It did not touch ib_ring.c.
-
-rds_ib_sub_signaled() uses atomic_sub_return(), which is fully ordered. That
-makes rds_ib_ring_free() the only unordered waker left on this wait queue.
-
-Should rds_ib_ring_free() also be converted to wq_has_sleeper() in this
-patch?
-
-[Severity: High]
-Can this wakeup fire before the shutdown condition is able to become true?
-
-rds_ib_conn_path_shutdown_check_wait() needs both counters to have settled:
-
-	(atomic_read(&ic->i_fastreg_inuse_count)) == 0 &&
-	(atomic_read(&ic->i_fastreg_wrs) == RDS_IB_DEFAULT_FR_WR)
-
-Every FRWR post first takes an i_fastreg_wrs slot with atomic_dec_return().
-While the last WR is in flight, i_fastreg_wrs is therefore one below
-RDS_IB_DEFAULT_FR_WR.
-
-On completion, rds_ib_mr_cqe_handler() wakes the waiter through
-rds_transition_frwr_state(). It only gives the slot back at the end:
-
-net/rds/ib_frmr.c:rds_ib_mr_cqe_handler() {
-	...
-	if (frmr->fr_inv) {
-		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_FREE);
-		frmr->fr_inv = false;
-		wake_up(&frmr->fr_inv_done);
-	}
-	...
-	smp_mb__before_atomic();
-	atomic_inc(&ic->i_fastreg_wrs);
-}
-
-Suppose the shutdown thread re-checks between the wake and the
-atomic_inc(). It sees inuse_count == 0 with i_fastreg_wrs still one short,
-and goes back to sleep.
-
-Nothing wakes rds_ib_ring_empty_wait after the increment, and poll_scq()
-does not add a wakeup either. The waiter would then sleep until the
-1000 ms timeout, on any architecture.
-
-The error paths do things in the same order, with wider windows. In
-rds_ib_post_reg_frmr(), the wake happens when ib_post_send() fails. Then
-printk_ratelimit()/pr_warn() runs, and i_fastreg_wrs is only restored at
-out_inc:
-
-	rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-
-	if (printk_ratelimit())
-		pr_warn("RDS/IB: %s returned error(%d)\n",
-			__func__, ret);
-	goto out_inc;
-	...
-out_inc:
-	atomic_inc(&ibmr->ic->i_fastreg_wrs);
-
-Two other paths have the same order:
-
-  - the ib_post_send() error path in rds_ib_post_inv()
-  - the wc->status != IB_WC_SUCCESS branch of rds_ib_mr_cqe_handler(),
-    which flushed WRs take during disconnect
-
-Would it work better to do the wq_has_sleeper()/wake_up() after each
-atomic_inc(&i_fastreg_wrs), instead of only adding a barrier at this wake
-site?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130164729.981519-1-zhenwenliang%40google.com
+Sebastian
