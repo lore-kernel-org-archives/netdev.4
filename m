@@ -1,116 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113263;
-	b=0NCg57MIX/+vU95gcGckGqAujKgd8R4oXorpkCDfT/SJDHCmOeuPQi6dDGp4bMvCF86c
-	 h6aKNOwFcPIXANlIWlaTTGwE2e58vN/btmE1nnVvuaiJ1ONyVXKOJDOFaLGTuGt4jbZ7e
-	 dknz4oNYbA7bPZ2gtSJKv6/uEalKkv5ajjHwvwDoc6PsIisbRSAY2WFHcFAYitWdZ0gdH
-	 Cm3lunDIRZ2XStY0mi79zjmJtPFHTaIknkZ+O4swpJ2ojAB3PBzjhbyk27Kx869VxrBF3
-	 EsyMzdIf6RnJzBO10yxzvycysTdxq88SzhYg2UHhrcq6/lGRM/mfYd0T3N5lhXNmAtg==
+	t=1796113462;
+	b=ltRjIKnTzLJdhgGuiBz73OmpbZveLcqxcoiCyzi28lLrC+Y3IE8r0/Jt0deTKxKoeylX
+	 C5B1P6BChp8RmWFXZ273pYZSi6ueJS0LPhM1VmiMQEoaVZToTq8VGbjz4PPzdHw9kd5JT
+	 LHm4thw+QwmbZWEfR4uFxIfcqV8YT3o24wvlbXl9hMQqTBY4aPBBUOkhNxSvHhSmWwqEa
+	 aMqlFfwRhmxNC38HBZuO32f9JETolrjo9NMg5YlqowOlW+KFsfd0WS6ez+OLXueJ8sH9+
+	 N9LL3DgtZ4y3D3wJ5AGeJPjM1KEhIaZfLeLWNg+tSBuTk5Ps0V2T0CuYlO4ZLG932Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113263;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1rF5i7MX2zJZsVlGsFKQRq/BdvhdYJAcuhGic1kbOWQ=;
-	b=zoCXOE+FBgIph3uFUTyDv/IxT6m/pR85ABFg+HJCNKNrCmvnVnzvoBEQMsp9oIxrSdjK
-	 0PogrOeX5tx9ItcBxL9JHWaaiWPQ58HAkQnXYZyxXU5+ZU7qMTKhbsN9ND5hot5Qo5DXF
-	 gmhq4GXrLSDh5bY16O2Le4eMfVM5+yysEEOn0XjKE2tLZAHktC7BXBlDHSek/yJ0dbimP
-	 vYlLDk9opOYtI8tqwsN6dUZzbXyR2fEEfmY18MInG/i50Ms6ii8FI9rF57yfT0dCgtF/z
-	 gmv5cvVSOxbI0WqTrD5irx3/E04MGSRzaSZcgyC2g6eWqMnTvZ1aO/Wo64+BeKiAy6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113462;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=yTk4KOMuumKUZCifuj2EEgMyq2skBi3kcYT855l5HQ0=;
+	b=grtpAeIT68mPlHtb1MARWLi4YuD4QCFDGWv17VY6DyRkNT0QHwcyDyF67hT0UitVvqaa
+	 5BlBItLaWnv4OnsWpqA/2jb7ZVccVTcz6KOvOADGr8MnIpFxmoM5/9IW9N0C3IZf46Gp7
+	 z+Xu14pKA+wq07Wn5Fa+99FJY/CVjisUSWncS5bHDoUe9FI9x8IWe+tRZ2GlX04XUB6Tx
+	 6NixpfVIqzdZMcCr+B0hwzA2Lrcyk+vZ7JFUg/gJa4OJC6HqqGtUGRwfc+hBjETpfBkxr
+	 p15XQ8KlTSwtZU3s8L5IbMOSKg6JjC7i7/oYPxD4YOnDUG4lKgB/9YUKGe6BXrue03A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CpAraBt1;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HrNlQCqI;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xNahRigG;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC05606A335
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBC05606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA292606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA292606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CpAraBt1;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HrNlQCqI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796113261;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1rF5i7MX2zJZsVlGsFKQRq/BdvhdYJAcuhGic1kbOWQ=;
-	b=CpAraBt1uHzBz4Wn2rgDZBMAgNWv9kp/DLOrZi8mYS4tTYYs7duiTxMo37jcWLp62nHTIb
-	K/idkYFaew7E8ZItkxXP7TygCvueM4uZObi7aQSxFCZL49tAt9S7cCl9sIgAgmlVUHOY+4
-	5ieViFJqps+B90cYJgs3+gZBUU/smy8=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-68-84wpjYG0PsuN58SFnMAkuA-1; Tue, 1 Dec 2026 08:21:00 +0000
-X-MC-Unique: 84wpjYG0PsuN58SFnMAkuA-1
-X-Mimecast-MFC-AGG-ID: 84wpjYG0PsuN58SFnMAkuA_1796113259
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-492b5408dedso2652618f8f.3
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 00:21:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796113259; x=1796718059; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1rF5i7MX2zJZsVlGsFKQRq/BdvhdYJAcuhGic1kbOWQ=;
-        b=HrNlQCqIlUGw//0dA8EVwpp/jbqVNdvegvSMQuJ0m52s8ZtmOCKLzTCkgS3CN7SSwf
-         u9Ewh5AeGMY4+vKpFwqmHVqyd1N5efkNc6M5QxbCi55IXcqPwdsPzjCVOyk1h1XoqkTX
-         LSOLF44BjlNuLxItnsbVGoTaIN73akLm6pI8QDOo71rSgMLUpFqo7XW8SOU/14+vADqX
-         WS3HiP38jJs9bnyF1/0l6NdvdG5sfVAl/FXsqfcInMPtvDyx32A9ASz5XOdhoFDd74cu
-         fMNpjNKLde3e/h8WoWlMv3iGbs/uYFUGQz92xAMZrspOw1W1xjrTDIBs123qI5HTUwBU
-         Zlog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796113259; x=1796718059;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1rF5i7MX2zJZsVlGsFKQRq/BdvhdYJAcuhGic1kbOWQ=;
-        b=HuuOdWoq/0g39AlE0qFu8rAx9NdTPvOOWK2RqGKHXdCiB/KiKwX/cZd9Br9DXrZAB4
-         UEDTZ9mOxUVFb6Gw/k06yPFF2j6VcMsvWzG7w785qss5rrANGe4uJHRUvJKd+8328xcU
-         Cy403LE4Uy4krxBbEFdxWX8Lhnf2oR0h/HgQQRZktW6H+eAkIwzTrwx02KJKsoNk32n1
-         dEEWQa6osR2dkeFPh4OhdagRH9wcTohFErUlkubw+DEqE5AuwuYd2BYBsUwd+YA66Vdp
-         WlzOwxxOo9meQ3NcUWGDI+kEgDtnUsCoMI+brFTiBUvgmNn9BiENW869cc3mfM+GxhUg
-         i0dw==
-X-Forwarded-Encrypted: i=1; AL+hErEDE0ZbWhZFITYyDh/adKHHzCuvtc4LM4Q8fWpSK33U66RDpjBTV+pTejU8EjInWJqmwG4npeE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+AMgCG1Vh+XNusiAadsPN8xkSXjQ9KLKnBO+c9Cr7IuOXOPSux
-	hkquEE9Sj2NDN+56bPDaq7nQBOULC40t5qKr12nlZIdUX+6NFy593skbeoSwX6v+cTAz7vPJLCV
-	32bqqt8/c/QxX/an48g8gfQPWbDt61cLHSFeMIovu2FD+Iar1TYcnXIEBtQ==
-X-Gm-Gg: AZFdTZfRd8AQ2cHbxIFT2YkyjsTCsvacCAEeQ5z10sJZXrzg+tRYYS0QDZq9adPcijH
-	gN1S3bF6Ri9Qv6yEcev1AsJPQdKhbC53Q20CjCqad5rhQibN0JbiPxZ0QInqd+Y4gODjjlJ6iwS
-	lJlklM3xw8I2F2+5UBqBZoWLBPX+nAMTftn2wqS4zkLaLfQdN7oRv6W+bxtgg+AcFdA+xTclbzj
-	fIHA5R8ntgcvk26EyxbXd/rERk0fORCGZh3W1vZpp7K+XD0ydmqcA5vHOC3FjxuTISfM0R6mO1I
-	wnrjFFBWxPvYFVh6xqOPaiXQ19Y0E6njVygorXp2yzMKgLghMJS0vzhovAS10NwUAcgN6aVWjT1
-	4Hp71QMqaklvOSpPOJLHLz3MDVXLp1MMx2HsvgibA6FpLzOmMNjr3AvmJRA/NQKmKqQU+cSYrFR
-	L91x7BiW4Jhkqt+w==
-X-Received: by 2002:a05:600c:4f0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bb8881941bmr778950135e9.24.1796113259170;
-        Tue, 01 Dec 2026 00:20:59 -0800 (PST)
-X-Received: by 2002:a05:600c:4f0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bb8881941bmr778949575e9.24.1796113258707;
-        Tue, 01 Dec 2026 00:20:58 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a1e8bsm810153615e9.9.2026.12.01.00.20.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:20:57 -0800 (PST)
-Date: Tue, 1 Dec 2026 09:20:54 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>, 
-	Willem de Bruijn <willemb@google.com>, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Kyle Zeng <kylebot@openai.com>, Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net v3] vsock: only undo SS_CONNECTING when connect()
- fails
-Message-ID: <aw6DWvasV41sBXC_@sgarzare-redhat>
-References: <20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xNahRigG
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 35AE74E41750;
+	Tue,  1 Dec 2026 08:24:20 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 097F2603CB;
+	Tue,  1 Dec 2026 08:24:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B4D6511EA03C3;
+	Tue, 01 Dec 2026 09:24:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796113459; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=yTk4KOMuumKUZCifuj2EEgMyq2skBi3kcYT855l5HQ0=;
+	b=xNahRigG8I3rRBg9o/16vW0vOdE+eFSzC7XmmodRWcHRERp13KVxSxfelMpdG8vHR2iWR1
+	wWL4VpCiSWPt0MyBoMf49Gd/OQYPfE1IqcxRI3OD0Feic5KaSUwSdbC1dlF4r7KM+EOBMe
+	8uvXH1sw2Y2Jqo/qWpnZaMlg+O6icWRvSke+zA2pLElNKI21a2btiBuSJ7/Sjv8FOfkYNW
+	LQOlk9r0vD6z6sk0DiMKHI9ei/EAldZbhTyiqVZMCz8rr7VPDy4i0biq8OyFF1a7ejMGfS
+	se7Q3bflAmAEamQ288pBl9Qb2ZH6dsYD13lWfq0DilQidqU923hSU6eVtgykWQ==
+Message-ID: <96d79cf6-6451-4c36-942b-f1c424724fa2@bootlin.com>
+Date: Tue, 1 Dec 2026 09:24:12 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -120,52 +62,179 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net: phy: dp83822: add EDPD support for DP83826
+To: Jie Gu <jie.gu@leica-geosystems.com>, Andrew Lunn <andrew@lunn.ch>,
+ Heiner Kallweit <hkallweit1@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
+ Jie Gu <jie.gu@leica-geosystems.com.cn>
+References: <20261201064909.2698827-1-jie.gu@leica-geosystems.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261201064909.2698827-1-jie.gu@leica-geosystems.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Nov 30, 2026 at 04:52:53PM -0800, Bobby Eshleman wrote:
-> vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
-> can complete the handshake, setting sock->state to SS_CONNECTED, and then
-> reset the connection, e.g. in vhost_vsock_reset_orphans(),
-> virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
-> connect() gets the lock back, it finds sk_err set and moves the socket
-> back to SS_UNCONNECTED. Userspace can then connect() the socket again,
-> and a connect() to a CID on another transport makes
-> vsock_assign_transport() release the transport the socket was connected
-> on.
-> 
-> Only move the socket back to SS_UNCONNECTED if it is still
-> SS_CONNECTING. A socket that got connected stays SS_CONNECTED, and
-> another connect() fails with -EISCONN.
-> 
-> Likewise, only move sk_state to TCP_CLOSE if it is still TCP_SYN_SENT.
-> Otherwise a second thread blocked in connect() on the same socket can
-> time out after the first one failed and called listen(), and overwrite
-> TCP_LISTEN.
-> 
-> Fixes: d021c344051a ("VSOCK: Introduce VM Sockets")
-> Reported-by: Kyle Zeng <kylebot@openai.com>
-> Link: https://lore.kernel.org/netdev/20260909-vsock-connect-reset-closing-v1-1-50298b9ccfbf@rbox.co/
-> Suggested-by: Michal Luczaj <mhal@rbox.co>
-> Reviewed-by: Michal Luczaj <mhal@rbox.co>
-> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> ---
-> Changes in v3:
-> - Explain why vsock_connect_close() undoes only the state that connect()
->   set (Stefano)
-> - Pick up Michal's RoB
-> - Link to v2: https://lore.kernel.org/r/20261117-vsock-connect-close-v2-1-db5388323770@meta.com
-> 
-> Changes in v2:
-> - Only reset sk_state if it is still TCP_SYN_SENT, so a concurrent
->   connect() caller that times out late doesn't overwrite TCP_LISTEN
->   (Sashiko).
-> - Drop Michal's Reviewed-by since the code changed.
-> - Link to v1: https://lore.kernel.org/r/20261116-vsock-connect-close-v1-1-43fb125973dd@meta.com
-> ---
->  net/vmw_vsock/af_vsock.c | 24 ++++++++++++++++++------
->  1 file changed, 18 insertions(+), 6 deletions(-)
+Hi,
 
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+On 12/1/26 07:49, Jie Gu wrote:
+> From: Jie Gu <jie.gu@leica-geosystems.com.cn>
+> 
+
+I have a few questions about the technology itself, to see if this is
+the right API for that.
+
+> The DP83826 supports Active Sleep, a link-down power-saving mode that
+> periodically transmits normal link pulses to detect a link partner.
+> Expose this mode through the ethtool energy-detect power-down tunable.
+
+Is this something standard that other PHYs could potentially implement
+too ? What does this do exactly and what's the use-case for that ?
+
+What happens if this is enabled and the link-partner doesn't support it ?
+
+Maxime
+
+> 
+> Program PHYSCR bits [14:12] to select Active Sleep while preserving
+> unrelated register fields. The transmit interval is fixed at 1400 ms,
+> so accept either that value or the default interval when enabling
+> EDPD. Reject other intervals and requests to disable pulse transmission.
+> 
+> Read the configured mode from hardware when querying the tunable.
+> Cache successful setting changes and restore them during PHY
+> initialization so they survive PHY resets and interface down/up cycles.
+> 
+> Leave EDPD disabled by default and register the tunable callbacks only
+> for DP83826 variants, leaving DP83822 and DP83825 unchanged.
+> 
+> Signed-off-by: Jie Gu <jie.gu@leica-geosystems.com.cn>
+> ---
+> Tested with a TI DP83826 PHY on a downstream Linux 6.16-based kernel.
+> 
+> With the cable disconnected, measured board input power decreased by
+> approximately 0.11 W. With Active Sleep enabled on both endpoints,
+> link establishment and ping succeeded after cable insertion. The
+> observed link-up time was approximately 0.8 s.
+> 
+> Link recovery was also verified with a router with EEE enabled and
+> a switch with Green Ethernet or EEE enabled.
+> 
+>  drivers/net/phy/dp83822.c | 71 +++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 71 insertions(+)
+> 
+> diff --git a/drivers/net/phy/dp83822.c b/drivers/net/phy/dp83822.c
+> index d67ca7e4a7e7..d01221e74b0b 100644
+> --- a/drivers/net/phy/dp83822.c
+> +++ b/drivers/net/phy/dp83822.c
+> @@ -62,6 +62,9 @@
+>  /* PHYSCR Register Fields */
+>  #define DP83822_PHYSCR_INT_OE		BIT(0) /* Interrupt Output Enable */
+>  #define DP83822_PHYSCR_INTEN		BIT(1) /* Interrupt Enable */
+> +#define DP83826_PHYSCR_POWER_SAVE_MASK	GENMASK(14, 12)
+> +#define DP83826_PHYSCR_ACTIVE_SLEEP	(BIT(14) | BIT(13))
+> +#define DP83826_EDPD_TX_MSECS		1400
+>  
+>  /* MISR1 bits */
+>  #define DP83822_RX_ERR_HF_INT_EN	BIT(0)
+> @@ -203,6 +206,7 @@ struct dp83822_private {
+>  	u16 fx_sd_enable;
+>  	u8 cfg_dac_minus;
+>  	u8 cfg_dac_plus;
+> +	bool edpd_enabled;
+>  	struct ethtool_wolinfo wol;
+>  	bool set_gpio2_clk_out;
+>  	u32 gpio2_clk_out;
+> @@ -664,6 +668,67 @@ static int dp8382x_config_rmii_mode(struct phy_device *phydev)
+>  	return 0;
+>  }
+>  
+> +static int dp83826_config_edpd(struct phy_device *phydev, bool enable)
+> +{
+> +	return phy_modify(phydev, MII_DP83822_PHYSCR,
+> +			  DP83826_PHYSCR_POWER_SAVE_MASK,
+> +			  enable ? DP83826_PHYSCR_ACTIVE_SLEEP : 0);
+> +}
+> +
+> +static int dp83826_get_tunable(struct phy_device *phydev,
+> +			       struct ethtool_tunable *tuna, void *data)
+> +{
+> +	int val;
+> +
+> +	switch (tuna->id) {
+> +	case ETHTOOL_PHY_EDPD:
+> +		val = phy_read(phydev, MII_DP83822_PHYSCR);
+> +		if (val < 0)
+> +			return val;
+> +
+> +		if ((val & DP83826_PHYSCR_POWER_SAVE_MASK) ==
+> +		    DP83826_PHYSCR_ACTIVE_SLEEP)
+> +			*(u16 *)data = DP83826_EDPD_TX_MSECS;
+> +		else
+> +			*(u16 *)data = ETHTOOL_PHY_EDPD_DISABLE;
+> +		return 0;
+> +	default:
+> +		return -EOPNOTSUPP;
+> +	}
+> +}
+> +
+> +static int dp83826_set_tunable(struct phy_device *phydev,
+> +			       struct ethtool_tunable *tuna, const void *data)
+> +{
+> +	struct dp83822_private *dp83822 = phydev->priv;
+> +	bool enable;
+> +	int ret;
+> +
+> +	switch (tuna->id) {
+> +	case ETHTOOL_PHY_EDPD:
+> +		switch (*(const u16 *)data) {
+> +		case ETHTOOL_PHY_EDPD_DISABLE:
+> +			enable = false;
+> +			break;
+> +		case ETHTOOL_PHY_EDPD_DFLT_TX_MSECS:
+> +		case DP83826_EDPD_TX_MSECS:
+> +			enable = true;
+> +			break;
+> +		default:
+> +			return -EINVAL;
+> +		}
+> +
+> +		ret = dp83826_config_edpd(phydev, enable);
+> +		if (ret)
+> +			return ret;
+> +
+> +		dp83822->edpd_enabled = enable;
+> +		return 0;
+> +	default:
+> +		return -EOPNOTSUPP;
+> +	}
+> +}
+> +
+>  static int dp83826_config_init(struct phy_device *phydev)
+>  {
+>  	struct dp83822_private *dp83822 = phydev->priv;
+> @@ -714,6 +779,10 @@ static int dp83826_config_init(struct phy_device *phydev)
+>  			return ret;
+>  	}
+>  
+> +	ret = dp83826_config_edpd(phydev, dp83822->edpd_enabled);
+> +	if (ret)
+> +		return ret;
+> +
+>  	return dp83822_config_wol(phydev, &dp83822->wol);
+>  }
+>  
+> @@ -1225,6 +1294,8 @@ static int dp83822_led_hw_control_get(struct phy_device *phydev, u8 index,
+>  		.probe          = dp83826_probe,		\
+>  		.soft_reset	= dp83822_phy_reset,		\
+>  		.config_init	= dp83826_config_init,		\
+> +		.get_tunable = dp83826_get_tunable,		\
+> +		.set_tunable = dp83826_set_tunable,		\
+>  		.get_wol = dp83822_get_wol,			\
+>  		.set_wol = dp83822_set_wol,			\
+>  		.config_intr = dp83822_config_intr,		\
 
