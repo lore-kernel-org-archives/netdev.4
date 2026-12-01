@@ -1,72 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107751;
-	b=Na8/ksnaMwZDA/56NAWZbhMMVFzcai473SX10NpWcak+4eQ/SgDm+PjQiJyedH4XEJNG
-	 xns2bqhQb+WsaGkKZtXNKVLPocOAzZCf/U1zF897k9/zaTNohAK7WeaWZCyOCyXHLUtNK
-	 ru5bJZz0Z/aCce/EI+h4F/h7bDqPeJrLPjXE8qquZjhKMhrHrktP1aZhXeblA5sPSBkZa
-	 jOp0e8RY1F605bf9M3U2Fv+hUs8fK3FRrjSQieSEeo5aqGum8nwm5ts818c8lbtPcKV0r
-	 eA5fLLHd4DVOiqOR4lTujd+hQvYe0SpVcjvq1ezQ2DQMRU0DWkKurSYBs/V8YTOOAbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107751;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=9Yd88PiiEglTPtwvggwkVimh1lcCLAaGtqGTXnoHyiw=;
-	b=L+edGySu6tOVJYyqyUDQno/KoEUelLo/HPTuIcS+hRIHqmaW5DLbjd3jDJJTy1SMUDZi
-	 O0v9/muWMtLm0qDEAnm90OGPmaU/iwjbO9KQBR49mLEjJf7FtnBpmW7AqLhEu79oG8/98
-	 OGEJ9vKJNfQYmPDVPxgel0ba3Hlht28D86pYLT94Wv2R6PQG2TplcC4jOC2ZxNWmK9uYA
-	 3MF6K5SjZTGdAFB8cGuPDVXLSaQzNnoKn1p7Df2Rt+uI0eqzADqoTmDiB/H4SOfs4uwDY
-	 0va2NEmQBgxq+YF1YcTVODkzbkmognO+I4T8h65zYFfm/yS4bQ5SN5CLxVCt3Olqzqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Endmfnaq;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796107756;
+	b=E+sRm2bg/6L6PbGGwfB3GAfv1snEb3yymHGZeYS25CSifOO6WPnfBrbPaHN9IXcC83Cd
+	 nj5JM5s40iqSOjIur8kkJK96NpATLVV9ZgtK5AruABHni1SARejVbiFHk1KPHpK9dpgPL
+	 K3/fenK/FOoM4p2ME1xwTOCt61VmHhSX8kbEk9vCKrB2/pgkaz7iA5SHL4vwCfEWa2z/+
+	 Epl+1HdblVsfMrB86PHNG/ppB2bKyY086dCe2vHqSW9LyNuA1gP5Q9F5eclqYwDJt+ggD
+	 fVaFCBG260DFfyE6Svo46zsOePgGVDCwGr77mitSqBHzEerpc0KZ+uBmyEeH2Z2PXbQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107756;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ghJEN4id3r36LeahSHuLVTFbGiTurzqrsxckCd9sDX0=;
+	b=gAJiqiT5yXLDMFKCfiGvdoBAal2W70t1gAaIub7gRulw9BmT12dJ5ZhvtHI+BSEE7mEl
+	 ZZX0XvrWWkpW8KbtBl9T0UazifFmOgLdOTM7HuE6ZFzg9ib6bQSXyOp4Omg0KpjF1RNCh
+	 kWJi3l2ZYt5o/qg+JngePK1uOhfJZZQSd28ZoSjiUOiWNKsGSmSdAKx/Fy43nUtBDvT+E
+	 uCfF5TisQQiCOg7rgeQPw3DhXRXX0aNwSbJWy0PzCoV7o2B/2sISVmxztJL6hACVtqtSP
+	 /X4fdk9MAonqQigVgs/X25SOkp6JXOGkeJ0PCTLaDtyfNueXLz0iNmnqiWDpob53tQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=U++fttz9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.67
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011067.outbound.protection.outlook.com [40.107.208.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF990606A68B
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 06:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF990606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542B1606A33E
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 06:49:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 542B1606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Endmfnaq
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb869327e7so8902034a12.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 22:49:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796107750; x=1796712550; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9Yd88PiiEglTPtwvggwkVimh1lcCLAaGtqGTXnoHyiw=;
-        b=Endmfnaqwv6nOvouO1yZhAE84UFWO4UBMW+wwiWDh2zJGWLzd1JRYOLRFam+grPzYV
-         6A/jQ9UJPnp0KUDH2vzpWWy4N48oLNm6i4jxO+0QPaMOlDKE6wwaZi7E+0vMaIme7DtK
-         n9dt2thF6A7gJKxfrsqjUKV5IXlmWXt4wRDOidytb9y6tCxsl5BvLGo9uJRf+jbKfAxC
-         XfV0IKP9k+aUgVdkuGL+5ZjCx97Jzs2o0xWlwT+eBYrdOmX08XCksslZviLbwX4rs06q
-         lNceMaU38LDfds9lq0twXt4U0sgTyhK2gAtgneJQF4tOB0ucCN8So8CPLEULVMI5YRRT
-         GLLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796107750; x=1796712550;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9Yd88PiiEglTPtwvggwkVimh1lcCLAaGtqGTXnoHyiw=;
-        b=Jm/qjpHAuLQhDSsyjXAYpTp8nIgjzG70RsCIZDIMpKSe76I6n2sAxX9DrQW3cdYv//
-         TetoMhZcACTFywB326p6LoaIHADGKVV4kvyQAqS7Vrg71HPM6QmIOOqq3r53BejGNJix
-         4PGMuqNREk7R9kQiEgvKmhRxxdxaPA3D8QHiHz39Cqk7zyCK6jocBJACa79FUFGRI+Hb
-         AXfFcfvk6WtYUhZP4+DIAw7xeTGi1nZf+G1pTcGIMi+Nc43G+m75GkGDTeso4SFPkvzz
-         H/OGA5gB3Nu9054HnDh2+VaXwMgGiBbkGtc/Y/jeY14hRHPbt3W+Ji/6umQ9sGu/R20c
-         4xHw==
-X-Forwarded-Encrypted: i=1; AL+hErEc/kWV3xkh3g14r6imgP02zQR5al1k8FqYp21CbqhzegK/aLnvM2bYCLCLBq7lQzWplTz8hnM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gIFr29ppfcmwJLvoU6e7X9HrDHJWQP2yyQyPMRhx3FIZ4E75c
-	gGxk0Cr0KAiFBTrMDHMu3LwEdY2JVc098Kvoz7XPUgSUQmtS47hD9hIJN7f6pe2edaLeYv5+wLw
-	M1qoY4g==
-X-Received: from pglk14-n1.prod.google.com ([2002:a05:6a02:6b8e:10b0:cdd:ce89:40e5])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:5f96:b0:410:142:dde3
- with SMTP id adf61e73a8af0-4100142e405mr5283238637.65.1796107749813; Mon, 30
- Nov 2026 22:49:09 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:48:54 +0900
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=U++fttz9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gtskep/e2W75vQs/YKA9X8sXDOL3HNfu6J/pUhInessptg7M47ouMei/2+PnUKjAwt0wz2TjO+UYPH2D1qEMT5QlFFllc9KgJ674WYO/46qjJju3ZOOlBThmNbj/y/oQYBFp1XO33d5HMNAXYz2kpW/f8gUFmZG4bunegbZQeyC4SwLgtJ1ConV/4oKTTdwy7Wu15L1qsjSOTqNc6XlV+y9yFr9F0K5TWUY91zgsKm4bc+t+oKxDGLhM54gZY8sfmHVRLT3AsiGbACDzcEXsuvQf5aYc1gsowVY7zKloGqgz4cNR7YBoqA3eww3fFLqUBe8nMDK20AHPNWHf/ug4zQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ghJEN4id3r36LeahSHuLVTFbGiTurzqrsxckCd9sDX0=;
+ b=vRG3fYBiy8dj0laNIZ13+5S3QgcF3YJ/N93zN69+zK3NggvgoaqpsoQ9GwjC3juVGT6HNgSHPXC+FCgnSnHG69jXhjYMoY0gjTG+qLRvDgFlLAMsTGLXw4jsG0wtWE2xV49O1GWt6N3c7CZYuN9TgDyKHL60TuGc/wBd4Hk+gl+D851WXU7uv5OOZDnBPMJFMXOcY1/sa1kDYIr7/R+dOnIPV8grMtxgvqjIcY2pwnAJywxPA/fvJT9Z53lmuEqb4CA6VmyYORHdvCuLlSMMvTwxR6Uus59eVxAqG8LJ9fcYSt3/eqfu37JdtsYQPQ8mUeaaRAGr2vNr1vsb/wX/6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ghJEN4id3r36LeahSHuLVTFbGiTurzqrsxckCd9sDX0=;
+ b=U++fttz9XjQs1UN0pK2e5RgH1e7kBo89o2FywaDGQDRodMnTY330tikyj/jRU3HSn1K/6MVu/IPde+9E/+RWzQ8BG/a2SQ5SfNQfgmWXlNdhoQO3AmgP2dPKJ599HgESKi7xX+S2kMAfrXgwawuFpM51Farl+holpahcZbFkwGw=
+Received: from CH0P220CA0011.NAMP220.PROD.OUTLOOK.COM (2603:10b6:610:ef::13)
+ by IA1PR12MB7496.namprd12.prod.outlook.com (2603:10b6:208:418::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 06:49:11 +0000
+Received: from CH2PEPF00016D4C.namprd02.prod.outlook.com
+ (2603:10b6:610:ef:cafe::6a) by CH0P220CA0011.outlook.office365.com
+ (2603:10b6:610:ef::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Tue, 1
+ Dec 2026 06:49:11 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CH2PEPF00016D4C.mail.protection.outlook.com (10.167.244.121) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 06:49:10 +0000
+Received: from SCSEJOYNER01.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 00:49:07 -0600
+From: Eric Joyner <eric.joyner@amd.com>
+Subject: [PATCH net-next v7 0/6] ionic: FEC reporting fixes and
+ .get_fec_stats handler
+Date: Mon, 30 Nov 2026 22:48:52 -0800
+Message-ID: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,112 +100,190 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201064908.1904467-1-kuniyu@google.com>
-Subject: [PATCH v1 net] tcp: Fix MTU probe with zerocopy or devmem skb.
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, Mina Almasry <almasrymina@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Kuniyuki Iwashima <kuni1840@gmail.com>, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XOz2rDMAwG8FcpPs/Bkv/FO+09xg6uLbceNBlJC
+ C0l7z6Rw5qM9ig+fT/pLkYaKo3i/XAXA811rH3Hg387iHSO3YlkzTwLVOhUC0ZyXpM80SQLJTl
+ OcRplCMprF5wJqhXc/Bmo1OuqfoqOVzu6TuKLk3Mdp364redmWPNV9hoQjEJowKIPEiS/lZrv/
+ tbR8BEvuUn9ZRVmfLRe/TMjA6CLIp+RvMK9oP8EAPVC0FLJIy+UbHVW0e8FsxHAPRcMCxltihQ
+ KUPtPsFuhfS5YFlJIisjpXEzaC24joH0uOBYgHk1IHhlSD2FZll8usymX/AEAAA==
+X-Change-ID: 20260814-ionic-get-fec-stats-990736964908
+To: <netdev@vger.kernel.org>
+CC: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>, Vadim Fedorenko <vadim.fedorenko@linux.dev>, "Nikhil P.
+ Rao" <nikhil.rao@amd.com>, Eric Joyner <eric.joyner@amd.com>, Eric Dumazet
+	<edumazet@kernel.org>
+X-Mailer: b4 0.14.3
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D4C:EE_|IA1PR12MB7496:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8518cac5-c8ab-4b26-7622-08df4f77347d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|36860700016|82310400026|1800799024|23010399003|11063799006|6133799003|261009223027099003|18002099003|13003099007|10067099003|261026140227099003|56012099006|261102123227099003|261026121527099003|261028144727099003|261021135927099003|261021123027099003|261022105027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	0IT+fvZslMvGwqzsrUu1qOzt7jPpLedKv9tPo+iwb75vT0Fn6Rs/FQjXgN16lLpYmTD8EAZzwR5hqa/g5S6cZNQFzUSMGtCMyJiYmp9h4NUVvzZnfSosC9b64Cv2YnVwc89u5/BUPuR8aGbzQj2Sr5P+ontgvOYCBPNRyJYD+ZjMEyDPur8N/H15VRTvt5tRE99K5stqOCu76mz7jPEz3oWHcKo0fTk8dNivgBHVGakYWMW4DIxKEluOjvzswpnodezZw/kox5kOGc08qxgvi7QWywqGkSbFWWxRdUhFlxYdXmrL3oMj3bnEQZA57SoJ4RFYr3ag7S0gJsYYyEKPF0GkjRJtu33kR0tzyBVzx3Bf0FY1xKck+Egj3hjwZHCUUHtmmifvq7x/tJ4JvG9Wdq5tsLdUidkgysVQlGZ/EemJKm3Pv7te0mLYYonwPNrCVFnq1pciJOtoSFkiLCQ/b1Dy3lmbBOpO9AustIhL/LKbn4zcvYt1jAzniYQzpehKbDp9Oabvr1wUUG07yenyBNhOA+WRPRam2ZbWilqLWoKPR/3rmUH0PvQ0SoKya+J51budbeVf6OjFfn8xqkSeGmz6T+JUjzGCcxU+8yxUsy6C5nxan/D+AnlC86xJq+AyrOkf0ntqy/m0NXHWHKGNhQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(82310400026)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(13003099007)(10067099003)(261026140227099003)(56012099006)(261102123227099003)(261026121527099003)(261028144727099003)(261021135927099003)(261021123027099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	sajVrFJF2CkRiE4Kt//RavDGDfCYgKKfnUS2VMHXdaH+e/8KB6HsLinfzBdZcdyGDCbSuJO0eNiWpHA/zcJJLIjFp/7mxLvBkc4mWJtp31ASY2AvXtlJec75f5ROGLIxr8REBdPFtixHWnnVjbGGJjr5dgMswD88Ii316iELd2WWhuQ44plp9jOAWcd9CEaPdxNCMP7u4Wr/HW4x/KRnzl7e5vxTvDadeoCYBcMf/onPvZQO4gOn+NbiDplCcF3s0Opm1qZt0NamSSD30JmzcOc5Vr/kjjYd6iB42VvE00G8Qxh/P0msiGFaLHSTZ5kxZL6J1V4zQ42UU9vrit6ZX9a1suMEsWxqetnGcLvngL5XFTkb4op4KoNnldvafbl8OEyfmcxQXKx6bYdBOdo7H4mg4J4bFbIE2HdVFhUm2+KRWyXm0YJaifYmaF2P1gko
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:49:10.9680
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8518cac5-c8ab-4b26-7622-08df4f77347d
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF00016D4C.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7496
 
-When tcp_mtu_probe() creates a new MTU probe, it allocates a
-new skb with tcp_stream_alloc_skb() and clones payload to it
-with tcp_clone_payload().
+Add a .get_fec_stats ethtool handler, and fix the FEC reporting it
+depends on.
 
-However, it does not clone uarg nor propagate skb->unreadable.
+Patch 1 makes the driver write the IONIC_STAT_INVALID markers in
+extra_stats, and take the ethtool -S snapshot of that block, one
+counter at a time, so a reader that tests a single counter cannot see a
+torn value.
 
-As a result, SO_EE_ORIGIN_ZEROCOPY notification could be sent
-too early while the new skb references the data, or devmem
-skb could be read wrongly (e.g. tcpdump), triggering the splat
-below. [0]
+Patch 2 adds FEC off to the supported and advertised link modes.
+Firmware does not report which FEC modes a port supports, so the
+supported list holds every mode an ionic device can use, and firmware
+rejects a request for a mode the port cannot run.
 
-Let's propagate uarg and skb->unreadable to MTU probe skb.
+Patches 3-5 fix ionic_get_fecparam(). fec->fec reported the constant
+set of supported modes instead of the configured mode, which is Auto
+while autoneg is enabled, and fec->active_fec reported the requested
+mode instead of the operational one. Patches 2, 3 and 5 have Fixes:
+tags, but the later patches build on the lines they change, so they are
+sent to net-next with them rather than to net. The bugs only affect
+what ethtool reports.
 
-[0]:
-Oops: general protection fault, maybe for address 0xff414336b9cc4098: 0000 [#1] SMP NOPTI
-CPU: 214 UID: 0 PID: 16013 Comm: repro_devmem_ud Tainted: G      7.4.0-smp
-RIP: 0010:memcpy (arch/x86/lib/memcpy_64.S:37)
-Code: cc cc cc cc cc cc cc cc cc cc cc cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 66 90 48 89 f8 48 89 d1 <f3> a4 c3 cc cc cc cc 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
-RSP: 0018:ff65efe9e57b74f8 EFLAGS: 00010206
-RAX: ff414336b9cc4098 RBX: 0000000000000520 RCX: 00000000000004ca
-RDX: 00000000000004ca RSI: 17fbf35600000000 RDI: ff414336b9cc4098
-RBP: 000000000000003c R08: 00000000000004ca R09: ff414336b9cc4098
-R10: 0000000000000562 R11: ffffffffac579060 R12: 00000000000004ca
-R13: ff414336b9cc4098 R14: 0000000000000000 R15: 00000000000004ca
-FS:  000000001aca7400(0000) GS:ff414375c8af2000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000000001acab000 CR3: 0000004106058001 CR4: 0000000000f71ef0
-PKRU: 55555554
-Call Trace:
- <TASK>
- skb_copy_bits (net/core/skbuff.c:3084)
- tpacket_rcv (net/packet/af_packet.c:2442)
- dev_queue_xmit_nit (net/core/dev.c:2680)
- dev_hard_start_xmit (net/core/dev.c:4066)
- sch_direct_xmit (net/sched/sch_generic.c:411)
- __dev_queue_xmit (net/core/dev.c:4421)
- ip6_finish_output2 (include/linux/netdevice.h:3485 include/net/neighbour.h:538 include/net/neighbour.h:552 net/ipv6/ip6_output.c:138)
- ip6_finish_output (net/ipv6/ip6_output.c:?)
- ip6_output (include/linux/netfilter.h:314)
- ip6_xmit (include/net/dst.h:472)
- inet6_csk_xmit (net/ipv6/inet6_connection_sock.c:121)
- __tcp_transmit_skb (net/ipv4/tcp_output.c:1773)
- tcp_write_xmit (net/ipv4/tcp_output.c:1790 net/ipv4/tcp_output.c:2863 net/ipv4/tcp_output.c:3048)
- __tcp_push_pending_frames (net/ipv4/tcp_output.c:3309)
- tcp_sendmsg_locked (net/ipv4/tcp.c:1430)
- tcp_sendmsg (net/ipv4/tcp.c:1467)
- __sock_sendmsg (net/socket.c:800)
- ____sys_sendmsg (net/socket.c:2713)
- ___sys_sendmsg (net/socket.c:2770)
- __x64_sys_sendmsg (net/socket.c:2802)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-RIP: 0033:0x44ce22
-Code: 18 41 8b 93 08 03 00 00 59 5e 48 83 f8 fc 75 1a 83 e2 39 83 fa 08 75 12 e8 1b ff ff ff 0f 1f 00 49 89 ca 48 8b 44 24 20 0f 05 <48> 83 c4 18 c3 66 0f 1f 84 00 00 00 00 00 48 83 ec 10 ff 74 24 18
-RSP: 002b:00007ffc4bc96850 EFLAGS: 00000202 ORIG_RAX: 000000000000002e
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 000000000044ce22
-RDX: 0000000004000000 RSI: 00007ffc4bc96990 RDI: 0000000000000008
-RBP: 00007ffc4bc96908 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000008
-R13: 0000000000000005 R14: 0000000000003908 R15: 0000000000000004
- </TASK>
+Patch 6 adds the handler. It reports statistics only while the active
+FEC mode is RS.
 
-Fixes: bd61848900bf ("net: devmem: Implement TX path")
-Fixes: 736013292e3c ("tcp: let tcp_mtu_probe() build headless packets")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+The port_info lifetime problem that the AI review raised on v1 and v2
+is fixed in net-next by commit d90d1a768b3b ("ionic: fix port_info
+use-after-free on firmware recovery").
+
+Claude was used while developing this series, to investigate the
+review questions and to help write the code changes and commit
+messages. The series was tested on AMD Pensando NICs: ethtool --show-fec
+with and without statistics, the FEC link modes, and ethtool -S, before
+and after PCI resets run while those queries were looping.
+
+Signed-off-by: Eric Joyner <eric.joyner@amd.com>
 ---
-Found by LLM w/ packetdrill.
----
- net/ipv4/tcp_output.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ionic_get_link_ksettings() still advertises the configured FEC mode
+while autoneg is enabled, as it has since the driver was added;
+firmware does not report the FEC modes it advertises, and changing that
+report is left out of this series.
 
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index cf3ddc055d48..c45cccad5ef7 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -2660,7 +2660,8 @@ static bool tcp_can_coalesce_send_queue_head(struct sock *sk, int len)
- 		if (len <= skb->len)
- 			break;
- 
--		if (tcp_has_tx_tstamp(skb) || !tcp_skb_can_collapse(skb, next))
-+		if (tcp_has_tx_tstamp(skb) || !tcp_skb_can_collapse(skb, next) ||
-+		    skb_zcopy(skb) != skb_zcopy(next))
- 			return false;
- 
- 		len -= skb->len;
-@@ -2826,6 +2827,8 @@ static int tcp_mtu_probe(struct sock *sk)
- 	sk_mem_charge(sk, nskb->truesize);
- 
- 	skb = tcp_send_head(sk);
-+	nskb->unreadable = skb->unreadable;
-+	skb_zcopy_set(nskb, skb_zcopy(skb), NULL);
- 	skb_copy_decrypted(nskb, skb);
- 	mptcp_skb_ext_copy(nskb, skb);
- 
+Changes in v7:
+- rebase on net-next
+- patch 1:
+  - add a Fixes: tag (netdev AI review of v6)
+  - wrap a line over 80 columns
+- patches 3-6:
+  - report ETHTOOL_FEC_AUTO as the configured FEC mode while autoneg is
+    enabled (netdev AI review of v6)
+  - fill fec and active_fec in ionic_get_fec_modes(), which reads
+    config.an_enable once, and gate the statistics in patch 6 on its
+    active mode; this replaces ionic_active_fec_type()
+  - drop Vadim's Reviewed-by, since these patches changed
+- patch 6:
+  - rename a parameter to keep lines within 80 columns
+- v6 was sent by Brett; if patchwork still lists it as New, it is
+  superseded by this version
+- Link to v6: https://lore.kernel.org/r/20261125-ionic-get-fec-stats-v6-0-1ab49c729c00@amd.com
+
+Changes in v6:
+- rebase on net-next
+- patch 1:
+  - take the ethtool -S snapshot of extra_stats one counter at a time
+    with READ_ONCE() too, and retitle the patch (netdev AI review of v5)
+- patch 2:
+  - read config.fec_type once in ionic_get_link_ksettings()
+  - drop the comment that repeated the commit message
+  - describe the devices generically in the commit message
+- patch 4:
+  - read config.fec_type once in ionic_get_fecparam() (netdev AI review
+    of v5)
+- patch 5:
+  - drop the comment that repeated the commit message
+- patches 5 and 6:
+  - pass the configured FEC type to ionic_active_fec_type() so that it
+    is read once (netdev AI review of v5)
+- Link to v5: https://patch.msgid.link/20261118-ionic-get-fec-stats-v5-0-c9c0ee63df4c@amd.com
+
+Changes in v5:
+- Patch 2: say that firmware leaves the supported FEC types in the port
+  identity unset (netdev AI review of v4).
+- Link to v4: https://lore.kernel.org/r/20261116-ionic-get-fec-stats-v4-0-d25cae9f1e87@amd.com
+
+Changes in v4:
+- Add patch 2, which reports FEC off as a supported link mode (netdev
+  AI review of v3).
+- Patch 5: with autoneg off, report the configured FEC mode as active,
+  so firmware that predates status.fec_type no longer reports forced-FEC
+  links as FEC off, and add a Fixes: tag (netdev AI review of v3).
+- Patch 6: gate the statistics on the same active FEC mode as patch 5.
+- Patch 6: explain why an RS check is enough for the histogram (netdev
+  AI review of v3).
+- Rebase onto current net-next.
+- Link to v3: https://lore.kernel.org/r/20261104-ionic-get-fec-stats-v3-0-b261fd53d0a7@amd.com
+
+Changes in v3:
+- Read each counter with READ_ONCE() and drop the struct copy of
+  extra_stats (netdev AI review of v2).
+- Report statistics based on status.fec_type, the operational FEC mode,
+  instead of config.fec_type, matching the active FEC mode that patch 4
+  reports.
+- Add patches 1-4, which fix the FEC reporting the handler depends on.
+  Patches 1-4 are by Nikhil, who is also a Co-developed-by on patch 5.
+- Drop Vadim's Reviewed-by from v1, since the code has changed.
+- Rebase onto current net-next.
+- Link to v2: https://lore.kernel.org/r/20260814-ionic-get-fec-stats-v2-1-13f0e7d2e702@amd.com
+
+Changes in v2:
+- Latch each histogram bin into a local before testing it against
+  IONIC_STAT_INVALID, so the sentinel check and the store cannot be
+  folded into two separate reads of the firmware-updated DMA buffer.
+- Explain in the commit message why the RS FEC check gates every
+  reported counter rather than just the histogram: they all come from
+  the RS decoder, including fec_corrected_bits_total despite its name.
+- Rebased onto current net-next.
+- Link to v1: https://lore.kernel.org/r/20260731214021.15279-1-eric.joyner@amd.com
+
+---
+Eric Joyner (2):
+      ionic: report FEC off as a supported link mode
+      ionic: Add .get_fec_stats ethtool handler
+
+Nikhil P. Rao (4):
+      ionic: access the extra_stats counters one at a time
+      ionic: report the configured FEC mode in ethtool_fecparam.fec
+      ionic: map the FEC type through a helper in ionic_get_fecparam()
+      ionic: report the operational FEC mode from ethtool --show-fec
+
+ .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 138 ++++++++++++++++++---
+ drivers/net/ethernet/pensando/ionic/ionic_main.c   |  10 +-
+ drivers/net/ethernet/pensando/ionic/ionic_stats.c  |   8 +-
+ drivers/net/ethernet/pensando/ionic/ionic_stats.h  |   2 +
+ 4 files changed, 141 insertions(+), 17 deletions(-)
+---
+base-commit: d35a725a7c96504f7deece4dfaa83bee6a98fe0e
+change-id: 20260814-ionic-get-fec-stats-990736964908
+
+Best regards,
 -- 
-2.56.1.839.g22a8290db9-goog
+Eric Joyner <eric.joyner@amd.com>
 
