@@ -1,97 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136066;
-	b=xEN/RVoNxtIP1pMsZOHjAkgtK4z55olI0rAU/BaFAyvrHySZr77oaQzBC73Vt4ZRDiul
-	 vlo+b8RLuBnY1f+lkQgLI3vqZIN23S6i7vuoEcwi5NL0U2vA0d7zu6TZgSoZrdjURi3CW
-	 eTmzKHifp44D8m/I2mQhhMrkoB+BjEH+8QUTnRotRnurqGklTc8/L4x1KCY+WFaZlvjid
-	 3hVdqQpwVBnJillNa5QFXYQDeZEq8CNZb8ocaL5MuUTdL2tSO+jJIwaF8iGyaknAGj22m
-	 nuocMxWNH6D/BWJqcfKuTNRqkH+894fXor/wlGFOxNBwdhiCRK36RuePTCF2qVjDG5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136066;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6AgWP71GVC0FO01dNAYBt2jbY+7VRwHtvThbYXACT3s=;
-	b=xW5IeAjZw4LxV+gEIyIjl1mRUM5DqXSIaiNIZ2SrX++lIDq43YZ1lNib0U+hAoB6VRYb
-	 B2duwweknGSoX2va/YRChb37aSJBxsIhXvXzY4JdRevOxEi7NXb5wXmw7mOfBWk78mXpY
-	 IzkFqzocrA5HAlSdO2tyXjsB6RX6hpdVwNplwLwdd8hFXBtLaVO3dwiC3pk+yzCDc3zAw
-	 0SjqrwyEjlgRMQ0JXM5Lc4Xuza0Y0dxT5HP3oEaqzj+wgRVoTn398dPE/BhFsUHhtVXjr
-	 2mRbPw+2iCIw6ROYG6u2XKEgTrEQjHqv1wDwD+wIwUfuv9U+MUoVz6I9SBx+tOZuuWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=M3m2G8Ij;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.33
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010033.outbound.protection.outlook.com [52.101.201.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796136346;
+	b=wiKnBNC/46UhcV8yWoYOsLXIgtWREGyGapr9qge7lj1O2Pn8tKa1R3lXAx+/0CuTmr/a
+	 jLiTozw3dJivj5ANTAxXiTGfPptwIwAGxyMyFAMnPX6+9ajPsZqsCBMNGCVbIq2UzURy8
+	 MUED37RjpAuROmJkWTNUl/2etlxfdwbuoSKrSxXo1eUygKRS9WzcPaHvV5wJqU3Vqv67p
+	 SpaUw18TuGWFzV9UKLD5fu2w/g5pqZHAM3UTxiHZ32m1BNiWP7I+4Z1oysKxchFc/m/rc
+	 M0S0PYyy32PgFjVo/mDhcQpXyTMcVhLJaKpVjoKMQDNkjKmuqdFynqi6aa90DuQaIUg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136346;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=vMGZM3IXca8njoRUnK4jnT7mGR61ITv04X5+V0+N7a0=;
+	b=QdxE0OH8HITQsBsbc3jD7jBZEbspz5Jnoa7zY2pOrRehqkJnQYEqhkBdF+HbwQyqiMhb
+	 4BqvFDVzUwvK+SOaURHGPwcKq81Z2heu6tUQvks/aidRxyU74AV3f5YNwE+36MIGEqI+d
+	 YZppIWiKKeuO7VWVG6+JZVnh+tumd4Qn2qjsGX+fIXH92nGDI3MJFrHKYZFzxaEk6QFa7
+	 PfClpwTQanHMqWg/cJIxQzlNJ1dGxDzBvtKhDK5NVDDH+P8rtbU+gnlEX58tv+a451Dfs
+	 lZZLC/IqfLIignw+R0JMZGLQ0DTo6Dp41YTTBjw6YLpwVWs9co8/mfBFLaqe637sVcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DXCVZSBo;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6720C606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:41:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6720C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64C1606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:45:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A64C1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=M3m2G8Ij
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CXini+ShdFzZWRVBdclthEqmXmXJvVb9XayGTcQu7XbXpaq5TWr3jahmsLgr9TgTYg/6vhKOscx+W/fgFS6MRDJqvK1asaKHUZi6lN6G+AQPlIpIs8fo+i6FGDJvXnmbWwu5A41oTyYS1coh1LQwNj3uECISv/KXqygALVMiNx6nmsJwkRodihkly8Mq54ya7Sdmk4P5L+XYyzXy2zCabzSG6GCvzq4Hs4/SJ5anzj5BvqIk5/I7e/mXdDBASsvkelvoDiWrpA6ixZptfbny/mGzHCzjG1YH+WEgvUEn97WikqNqiauawQB4SnU10Bui3yL13TWzRtkxVHmbnzy/oA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6AgWP71GVC0FO01dNAYBt2jbY+7VRwHtvThbYXACT3s=;
- b=G0tITFjzF+KrBCzZiopoEY9ARKCYwvZ8lh2H/COpUV0AW1xqvalxG+FEIBPIw8kpBrQ7teL6CMD0xNk+JtKSAeA58G22GiU63Ljd3t/M0yd3ZSSfAzu771rLsXDLywrqS3xUr3rblK6Jd+s80CHK8Bekxnl48JobTEBn0JqUXjU93UtJpWeo3BhYONglGVAQQjSV14rCDcbg7WNzF+AwkoIOkuVTb/PGlCUhtLFo5VjTm6/XPiH2VqdJBwOlXS6/1E6XCIaDK+rop27mL+zxfR5zsIuq4p9vy7OTlf/CnPoPDTir1iai3/LLj9XKwO3ZBXubCcnjRMch/Ey8hS0Qhg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6AgWP71GVC0FO01dNAYBt2jbY+7VRwHtvThbYXACT3s=;
- b=M3m2G8IjTFRgsB/ZPzszTqvJ2+tGwKb6NmALCiFGOz6dCBDEcFKgc6LcP/HGDeUYcHY3HheGwsC1Z5J862M6JRGtwC4QznVZ349uIkxq63amqTATDb91Ry2KQbWpkiwV8zJQRWbEt9Il3pAySZuOmswn7t8ISeU268GSQkQfIGNCqBwCmD9GzEaFl6Kx2/hyX8NmqnjJXITIBHUNdJX/IATiUAM2DZMyYh/z8DNz10hzNiXgJ5AObVSueae7KgUoM+K3c2/m9smpm9fe5QL9bzlY0UlzO4wV4j+cejVRdfU11E3bQdNWEySXWPcuOvYR/I2/VjHjY9WbGxaT1ybCEQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
- by CY3PR12MB9704.namprd12.prod.outlook.com (2603:10b6:930:102::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 14:40:56 +0000
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 14:40:56 +0000
-Message-ID: <cf2bf097-363d-40a3-b29a-1bab252258da@nvidia.com>
-Date: Tue, 1 Dec 2026 16:40:51 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [net-next,v23,07/14] virtio_net: Create a FF group for ethtool
- steering
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
- pabeni@redhat.com, virtualization@lists.linux.dev, parav@nvidia.com,
- yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
- jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- edumazet@google.com, danielj@nvidia.com
-References: <20260831161109.2999926-8-shshitrit@nvidia.com>
- <178835474446.3394541.12292421422984466705@kernel.org>
-Content-Language: en-US
-From: Shahar Shitrit <shshitrit@nvidia.com>
-In-Reply-To: <178835474446.3394541.12292421422984466705@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TLZP290CA0007.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:9::7)
- To BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DXCVZSBo
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38699cf08dfso16388299eec.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 06:45:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796136345; x=1796741145; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vMGZM3IXca8njoRUnK4jnT7mGR61ITv04X5+V0+N7a0=;
+        b=DXCVZSBoAPAXNNuNyO7+gdvwpujVGaPqkRIaFov5Sj0Yb/LuRLk3utvJ9S78HnKTyY
+         OeuysplYbc9BFL22pzz5smZobqlvLDiEyf85aFoX1m6hg4uWWJpY+DZcY60ftL9F2NVe
+         9+10JiWuOdGGf6mOG4bxCUtamQso7EpysJNVw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796136345; x=1796741145;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=vMGZM3IXca8njoRUnK4jnT7mGR61ITv04X5+V0+N7a0=;
+        b=grX2BopsgyPlrNdMtH/J2xGIq7aluhGwvj33Jbv37r1qbRwFPlfq3iz7g2bus3IeGa
+         4yJrOqRxfdK5UmKTMqii7XGTWHJMbwxrCFCYpWdI+eYVI0WCTBf4PCuZ5tJntDLTtvL6
+         D46EQpxA3QKTWF1RLNbC1NYNKBwuaw0nxMop2zsxCv/teSQe6qtQuhijCWH5/X1l1Rfi
+         mClq9EMJohO6l2/f/NR7FYMj0asG4QQglGLYBfatSZMq5eEXXFZQR7AnjgK30ziopoy7
+         flXjCH4BJv3URzRYh5EnIN5td3pZ1/Dy82arnnldOrQzZBpV89EpnoG3KaTwf/ivv6Av
+         uUOg==
+X-Forwarded-Encrypted: i=1; AL+hErHxs0AiZL5JPsztUH22LL/x+XjxTiXfWZqeIPGl0GPsIaPLjwKYaqZNBV5KxCblqibZygBOoFY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kqDyAoAZ+hyp2AFY0aCKVwUk0noxWUvvkSn+E0nfqM9wygtsN
+	Wp3VqVVuonMg5VIj32SVgIiUtas5p/3oo01lSVwF5Pp/Xa+BK7aPAhmujYMVdKeYXA==
+X-Gm-Gg: AZFdTZfpTJCpzKynD2V5aVuG5IG8+p6ACEPh0JbXyNdDklh44Zs1fLc1VvY+6qi9Kfb
+	urjBCO59fWpDsjfbKxJycOWhbYZKSH/95RAVHLsuPE4U3XQ4yRxatxA6vhFKsoYsMYGmW+51xHD
+	/7rmXv/XOaHl3mMjSxkQU2Ss7uxuqWHLyJzuPV8h4Qpe//pFTvpskstgKUSstahaGnzlA5gSfYl
+	Qn9KOGTinpJPVFV4SEIROS1jdqedwKbakj+krDhowYBv/8fWqj+o6erHZA0K6mKUXWAR1H18k/e
+	A7NCuUMIfutauNEOEDz0XkLrTQl9bNk3TFE9j+NUXtj5VTZm9EDYWwDb1DCG6CuW/r2yTEqN9fZ
+	VrJxGPYsiBSNCIpi6K9RY7Bsp0ScIomPAeOYXkbg43WUePfQqjFWW/fNYHwCkSbyE8A8FE3VrTn
+	UMOwb+cer9bY8w5vbvR49YAKoyIR+wFVKuAXcGwS4iIEqkiIGOiiQegcXlZlHB+B99QyJQ482Gr
+	/PGoOB0uRfxOjYSun7KvLbsBXZxfHYDASNITYJp2R6FHGVXvTNLW+Zh+RGcr6YZhETnJVxamNK5
+	i1OLJvEluD0B2J13FVVSxesYrHPy/yFEXD7sn6QmMpEb5Za/UlV4wQRs2LOlbXJxrrqzUCzPihl
+	9q/jo2NOa3V0pO3I=
+X-Received: by 2002:a05:693c:87d1:20b0:386:a816:ca16 with SMTP id 5a478bee46e88-386a816ce29mr25508960eec.15.1796136344698;
+        Tue, 01 Dec 2026 06:45:44 -0800 (PST)
+Received: from yuanhsinte.c.googlers.com (55.239.81.34.bc.googleusercontent.com. [34.81.239.55])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71009234eec.17.2026.12.01.06.45.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:45:44 -0800 (PST)
+From: Hsin-Te Yuan <yuanhsinte@chromium.org>
+Date: Tue, 01 Dec 2026 14:45:10 +0000
+Subject: [PATCH net v2] r8152: do not (un)register the PM notifier under
+ RTNL
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,194 +89,228 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|CY3PR12MB9704:EE_
-X-MS-Office365-Filtering-Correlation-Id: f2121900-19de-4c7f-709c-08df4fb91bc9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|1800799024|23010399003|4143699003|11063799006|261009223027099003|22082099003|18002099003|3023799007|56012099006|261028144727099003|261021135927099003|261021121427099003|10067099003|261022105027099003|261026140227099003|261102123227099003|261026121527099003|261022113327099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	P+en0fVcU4t1ScTDT6+HzCxbGOl+YYpdilYRKOWnS4lrqzwYqqf83jUAKPERFiExaBWVDVRjmqHyuQbtBWgw2WqzujzuxDb3UvaA32cEXl7OVUrX2ZJ5l+2RSUGw1cw7B2pW5BYoXTz/Y7men4Gog5eW4xjmKiIPyX8IAXREZu1BoX8yXYYaaV/d7avtW8xRzuZ1LXk6WkyH6VYqKdS483OKNWnUiAekBZ+XJhoqRZDPLDf4psNNRXaWFW+FoWDje9GA2aHG4nIi16tLoQBh2kLrhBnLcqj/EKjTbBcaEN0LQVrH30eej37OS5KgqMSIYqFxo8/saDOCKU1q6HrF/8045btFqrUYS5XcYV3mOMjuk3DeTF4EMJbKNlUXKOzPtE3Jr05h40zNL0Oaz6gAAQwTaru7s5uZ5qlUpTwOWYYSpLZ3+lSIFjRAF6wRO1LDKhnBDIPKYCA97t8pcbx5NvcItoklkZorSRkLH4VE5hTS/N8wzu9T5Z/rYGo8nu2Sy4Su0Jpr0HZA9xkZxF+QdSq928ueAMtFgX5Klud8win9QQA8sjlIvjmJAveVYGCoJeHJksn0Kq9n05jYLVykOWvSvDF6FVg9NuXrK7rBtIhgNwEF1XIIb/vgPES/NV6g18kE5/YIEhOevG+Ck1i/u2S7ulXlu4pFIO4aW5tW600=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(1800799024)(23010399003)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(261028144727099003)(261021135927099003)(261021121427099003)(10067099003)(261022105027099003)(261026140227099003)(261102123227099003)(261026121527099003)(261022113327099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZCs3OGEvTkFLTXpIdUVYTEMrZzNLbUl4YmM1WURMdE1KQmd6ZEd2QndHSVZZ?=
- =?utf-8?B?dUMwc1lBQmt4cTA0M1VndFdpVGYrdDB5dXRiM0E3T1JweTc3c0dWRElFMWpw?=
- =?utf-8?B?aUdyZEhvL3VWZmNZVFlBVThZcGY2b3dUR0tmM0l3eWc1dWFSd1dDVm1BekE4?=
- =?utf-8?B?K3JWZXJTS3VRVUcveWpYS0VKYTM1MllQank4aVczSldCaU5kaU5ISU5NRWpJ?=
- =?utf-8?B?N0ptOWFvcFhzL3BQVHRnNXBFQkk5NEV4alM5aFozMWxLWFozZWpLTnBUeUFR?=
- =?utf-8?B?aVpkZGVyVWtJUzNjSFFiZ0diSFo2TGkreFVXV2pOblIwMUozT0dGMFpSc0dS?=
- =?utf-8?B?bG4zQzRpUi95MlExS3ByUnJ2Rk56bnZqeVJzTjVGVzBqTlA0VzBGNHFMREp4?=
- =?utf-8?B?QzJHeEpCWTFMbUgwMEw2MmVSU0IwbGtyOGczaEhpR2tLYkd3V3pKZ1ZFT0NB?=
- =?utf-8?B?bG5KbmxNQkQvb0VXRTk4UzdoTDcyMnM1NnR6MFZEN3puN2kyekcwblJOTERM?=
- =?utf-8?B?ZTFJVlMrSDFheG1zcEYwbDkzZGhpT0FpdWdRWHU1OFQvSk96VStlemViQW45?=
- =?utf-8?B?N25hY1V5NnJmQk1CZ0pHdFI1ak1DZlhBV1QyN1dKc3JLRGd2Wk9mc2VmQ1d5?=
- =?utf-8?B?TzQzWi91NmlnTkVJQ1Mycit2aVgwVExTWldRa3FXZVcxN3NiUjZycXFXVFAx?=
- =?utf-8?B?YVp3NGRzdEw5YUZOdmNwMjd6QkNPUm1uOGFSS29mSTZsb1FURW0wSkIvN1V3?=
- =?utf-8?B?K0tobXAxYVhvWGlTaUFqTWdWVlJteWFLb0I0RzNBZDZPajUyOG0zbWFkUlRT?=
- =?utf-8?B?RlhDM25jYVowWko5Q0dZbXJ3OFU1T3ZrbjdzdmxRNmF4RzQ0Q3VyV2twWUJI?=
- =?utf-8?B?bE1QSlZrZWNvMnhHajU0TngzMk5sTzMxMWlTb09CNGo2Wlo0ZDc0T2U5eGE2?=
- =?utf-8?B?WUtQUjh6N001SVFjYU1DeG1zcXRTNHo2TTZlVjlhcWlRWmVWUjZsZjVsTEhB?=
- =?utf-8?B?SHhwQmdsS3BDN0hyWGhFcWlud1NyM00wN2dxRDAxTUZXWEpjRG11SWZ1VkJP?=
- =?utf-8?B?WGxyS2tlMjdTNDR2WlBta05NMCtzdmVkelNQVXoxT0NucEg3L2pmTC9OSHlZ?=
- =?utf-8?B?YzVxdW1DSE00cW5sb1FucWtDbmxRQ0IyME1XeklYcFRiaVhjd3JiS1k1RUJV?=
- =?utf-8?B?ejRrTDhXL3RtZ3pzV0E5ZGZSNHkxMEVEQ1V5L2ppb1dMSXRHNkVQbkI5c2FM?=
- =?utf-8?B?RVhIdHA1bEdRd2xPZk81djl0K2JHeXBjZEpZRERtUkNDY1pDS0RhVVl0T1Fr?=
- =?utf-8?B?RHBLaUk2dWIvckxwRzdCWHRaUlVoWEkxUElMUm5QZHhhanV6d2VHcHlqTFhy?=
- =?utf-8?B?R0NuRjM4SXhwaHhVRzVBd1pTdUhwbXlKN1llMFYxY0FrNFg2MHZuVEZQOHk0?=
- =?utf-8?B?ay9HMnE2bGh1QWN5Q3ROdmh5Sm0zV2l6VlVvcC8rVE1aOWRpRExKMWQ2RnRN?=
- =?utf-8?B?NGliRHZXVUhzSExaMGxWbE44UkVTZWIxbVAwZ2daTjNlQlhHUXROUnVMMWx5?=
- =?utf-8?B?YWMzKzB2K3psY0JkdlNRQW5FQ1doc0RFNktlUlpHd1pSU1o3Y0c4MllPVnNC?=
- =?utf-8?B?VWVxUW1ZR2R4QlFKS2FkcUNXc2c4SlUwMVBXam53L1BzRnIvWVh5RzRXTEpB?=
- =?utf-8?B?alRDZTA2OVVjcXVxS3kzNGFhUkNSMEFPRzlCbVhRZ3oxSGNQMHVuNWZ6K1Z4?=
- =?utf-8?B?cU9XMDFiOVhrbFNrUHY1RUc2VDJjN3B1WmVWM1E0MlpyeERVOUpzUmhrWEhp?=
- =?utf-8?B?Nm5jL3ZUanNVejE4OTdONGY3SHVsRm8wMTFkejZ2Y0RQNkxmVzZuWVV1ajBN?=
- =?utf-8?B?eWRKWVFEUEVvY0FIRnRjMGszRnU1NGFJT1NkRW9jc1E3dWZVMTVkV1h4YUE0?=
- =?utf-8?B?SWt2UWVLSUtrR1JtMnlDUk1IN0h0bnZmMHZOSEJGaWt5blFxZlNhc2xMYitE?=
- =?utf-8?B?LzAySTlmS3FaZEw1WHpjN21vTFhKRklObE9YN25tRWJGUUE1WGd3SXk5SkNF?=
- =?utf-8?B?bG0wWXI4cnp4VElrMXFpcGpiZWZMYUVmaGo3UWh5bHJVemM4SGdmRkxaeTlV?=
- =?utf-8?B?NXVIaG5YMHhLTC95L05oSlBLWGZWSFdTMGhVNGk2bUdSSzdkbXU0WWhCS2lu?=
- =?utf-8?B?KzY1clNYd201UXR0RzQyU1JPOFZNN2VBUWlBdktlajkvYXBXRWl0eWFqU0dh?=
- =?utf-8?B?WFAzcnNCa2pEWU8xTjU1RUpnaUtKNDlBSzcxcDh2Y0NaTGZueDhoRDhESGJk?=
- =?utf-8?B?cm9sK1RhRFp6UmVaU0pKbUhqVVF0eFc2NUVIdzFId2xqUXplN2YrZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f2121900-19de-4c7f-709c-08df4fb91bc9
-X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:40:56.6199
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vpI/TK3fpArbePFyQ9wL94HufHw7jwLjwaLS3Ad0AWvY0Xx9Jz4CEocuWfGidjp7GRrSbieqikDrWq9pGlNZrg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9704
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-r8152-pm-notifier-rtnl-v2-1-38bae73975dc@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAHXdDmsC/4WNQQqDMBBFryKz7hQnomm78h7FheioA5rIJIQW8
+ e4NXqDL9z///QMCq3CAV3GAcpIg3mUwtwKGpXczo4yZwZSmITIV6oNqg/uGzkeZhBU1uhVt87R
+ 1z7aZ7Ah5vCtP8rnEb3AcocvhIiF6/V5nia7qnzcRElbEJVFvmGtqZ+/nle+D36A7z/MHEA0Z1
+ MIAAAA=
+X-Change-ID: 20261123-r8152-pm-notifier-rtnl-76975ae76f7d
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ hayeswang <hayeswang@realtek.com>
+Cc: linux-usb@vger.kernel.org, netdev@vger.kernel.org, 
+ Hsin-Te Yuan <yuanhsinte@chromium.org>
+X-Mailer: b4 0.14.3
 
+If an r8152 Ethernet adapter is plugged or unplugged as a device goes to
+sleep, the suspend attempt and every task waiting on RTNL can deadlock,
+leaving the device unable to wake up.
 
+In commit 5ee3c60c8d3b ("r8152: fix the wake event"),
+register_pm_notifier() and unregister_pm_notifier() were added to
+rtl8152_open() and rtl8152_close(), the .ndo_open and .ndo_stop handlers,
+which run under RTNL and take the PM notifier chain rwsem
+(pm_chain_head.rwsem) for writing. During suspend or hibernation, the PM
+core holds that rwsem for reading while calling wg_pm_notification()
+(registered in wg_device_init()), which takes rtnl_lock() unless
+CONFIG_PM_AUTOSLEEP or CONFIG_PM_USERSPACE_AUTOSLEEP is enabled:
 
-On 02/09/2026 16:12, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider:
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> - [Medium] virtnet_ff_cleanup() (drivers/net/virtio_net.c:5945-5962)
->   issues the new…
-> 
-> --
-> 
-> virtio_net: Create a FF group for ethtool steering
-> 
-> This adds a single flow filter group object, created during
-> virtnet_ff_init() with a hard-coded object ID, and destroyed in
-> virtnet_ff_cleanup().  A new uapi struct and object type define the
-> group payload.
-> 
->> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
->> index 4f78b881e493b..294cfd70662d3 100644
->> --- a/drivers/net/virtio_net.c
->> +++ b/drivers/net/virtio_net.c
-> 
-> [ ... ]
-> 
->> @@ -5897,6 +5907,19 @@ static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
->>  	if (err)
->>  		goto err_ff_action;
->>  
->> +	ethtool_group.group_priority = cpu_to_le16(VIRTNET_FF_ETHTOOL_GROUP_PRIORITY);
->> +
->> +	/* Use priority for the object ID. */
->> +	err = virtio_admin_obj_create(vdev,
->> +				      VIRTIO_NET_RESOURCE_OBJ_FF_GROUP,
->> +				      VIRTNET_FF_ETHTOOL_GROUP_PRIORITY,
->> +				      VIRTIO_ADMIN_GROUP_TYPE_SELF,
->> +				      0,
->> +				      &ethtool_group,
->> +				      sizeof(ethtool_group));
->> +	if (err)
->> +		goto err_ff_action;
->> +
->>  	ff->vdev = vdev;
->>  	ff->ff_supported = true;
->>  
->> @@ -5921,9 +5944,18 @@ static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
->>  
->>  static void virtnet_ff_cleanup(struct virtnet_ff *ff)
->>  {
->> +	int err;
->> +
->>  	if (!ff->ff_supported)
->>  		return;
->>  
->> +	err = virtio_admin_obj_destroy(ff->vdev,
->> +				       VIRTIO_NET_RESOURCE_OBJ_FF_GROUP,
->> +				       VIRTNET_FF_ETHTOOL_GROUP_PRIORITY,
->> +				       VIRTIO_ADMIN_GROUP_TYPE_SELF,
->> +				       0);
->> +	WARN_ON_ONCE(err);
->> +
->>  	kfree(ff->ff_actions);
->>  	kfree(ff->ff_mask);
->>  	kfree(ff->ff_caps);
-> 
-> [Severity: Medium]
-> 
-> Is WARN_ON_ONCE() the right reporting mechanism for this error, given that
-> err here is not a kernel invariant?  Looking at virtio_admin_obj_destroy()
-> in drivers/virtio/virtio_admin_commands.c, err comes from either an
-> allocation failure or the device-supplied admin command status:
-> 
-> 	data = kzalloc_obj(*data);
-> 	if (!data)
-> 		return -ENOMEM;
-> 	...
-> 	err = vdev->config->admin_cmd_exec(vdev, &cmd);
-> 	kfree(data);
-> 
-> 	return err;
-> 
-> virtnet_ff_cleanup() runs from virtnet_remove(), from the virtnet_probe()
-> error path, and from virtnet_freeze_down() on suspend.  An already reset or
-> NEEDS_RESET device, a surprise removal, or a misbehaving backend would then
-> produce a warning splat on an ordinary teardown path, and a guest panic when
-> panic_on_warn is set.  Would a rate-limited netdev_warn() or dev_warn()
-> convey the same information here?
-> 
-> The second part of the question is what happens to the device-side object
-> when the destroy does fail.  The error is discarded and the driver then
-> unconditionally does:
-> 
-> 	kfree(ff->ff_actions);
-> 	kfree(ff->ff_mask);
-> 	kfree(ff->ff_caps);
-> 	ff->ff_supported = false;
-> 
-> so no record of the group object is kept, while the device may still hold
-> it.  Since virtnet_ff_init() always re-creates the same hard-coded ID:
-> 
-> 	err = virtio_admin_obj_create(vdev,
-> 				      VIRTIO_NET_RESOURCE_OBJ_FF_GROUP,
-> 				      VIRTNET_FF_ETHTOOL_GROUP_PRIORITY,
-> 				      ...);
-> 	if (err)
-> 		goto err_ff_action;
-> 
-> can a group object left behind by a failed destroy make the next create of
-> that same ID fail, and thereby turn an ignorable teardown error into a
-> probe or resume failure on re-bind?  There is no retry, no alternate ID, and
-> no state retained that would allow either.
-> 
-> Note that this depends on whether a device reset already releases admin
-> resource objects, which is not something that can be determined from the
-> tree.  Would it be worth documenting that expectation alongside the destroy
-> call?
-> 
-> This code is unchanged at the end of the series.
+  Task A (open or close)            Task B (suspend or hibernate)
+  rtnl_lock()                       down_read(&pm_chain_head.rwsem)
+  rtl8152_open() / rtl8152_close()  wg_pm_notification()
+    (un)register_pm_notifier()        rtnl_lock()
+      down_write(&pm_chain_head.rwsem)
 
-WARN_ON_ONCE() was requested by MST during review. A failed destroy
-means the driver and device disagree about the object's state, which is
-what we want to flag. A reset follows teardown, which discards
-device-side state, so a leftover object shouldn't affect the next probe.
-> 
+Register the notifier in rtl8152_probe_once(), and unregister it in
+rtl8152_disconnect() and in the probe error path, outside RTNL.
+
+rtl8152_close() previously relied on unregister_pm_notifier() to wait
+for a runtime resume started by rtl_notifier(). Without that barrier, a
+concurrent runtime resume can race with the teardown in rtl8152_close()
+once it passes the netif_running() check in rtl8152_runtime_resume():
+
+  Task A (close)                   Task B (runtime resume)
+  __dev_close_many()               rtl8152_runtime_resume()
+                                     netif_running() == true
+    clear __LINK_STATE_START
+    rtl8152_close()                  autosuspend_en(tp, false)
+      clear WORK_ENABLE / kill URB
+      napi_disable(&tp->napi)
+                                     napi_disable(&tp->napi) /* spins */
+      usb_autopm_get_interface()   /* waits for Task B */
+
+If Task A disables NAPI first, Task B spins forever in napi_disable()
+while Task A blocks in usb_autopm_get_interface() waiting for the resume
+to finish under RTNL. Conversely, if Task B runs set_bit(WORK_ENABLE)
+and usb_submit_urb(tp->intr_urb) after Task A's usb_kill_urb(), Task A
+later frees tp->intr_buff in free_all_mem() while the interrupt URB is
+still active.
+
+Call usb_autopm_get_interface() at the start of rtl8152_close() instead
+of in the middle of it, as usbnet_stop() does, so that any runtime
+resume or suspend in progress completes before teardown begins and none
+starts until the reference is dropped.
+
+Count the runtime PM references that rtl_notifier() takes, drop one at
+a post event only if one is held, and drop what is left right after
+unregister_pm_notifier(). Otherwise an adapter probed or removed between
+the prepare and post events would drop a reference it never took or
+never drop one it took. It is a counter rather than a flag because
+PM_SUSPEND_PREPARE can arrive between PM_HIBERNATION_PREPARE and
+PM_POST_HIBERNATION while /dev/snapshot is open. System suspend now
+also resumes an autosuspended adapter whose interface is down, which
+rtl8152_runtime_resume() handles.
+
+Fixes: 5ee3c60c8d3b ("r8152: fix the wake event")
+Signed-off-by: Hsin-Te Yuan <yuanhsinte@chromium.org>
+---
+The deadlock was hit during suspend-to-idle testing on arm64 devices
+running a 6.12-based kernel, when unplugging a USB-C monitor whose hub
+carries an r8152 Ethernet adapter (RTL8153) left the device unable to
+wake up.
+
+v2 was tested on the same 6.12-based arm64 hardware with an RTL8153
+without the patch and passed with v2, along with driver unbind/bind,
+closing an autosuspended interface during suspend, nested suspend with
+/dev/snapshot open, and suspend-to-idle with USB hub disconnect.
+
+adapter: racing pm_test=freezer suspend against eth0 down/up deadlocked
+---
+Changes in v2:
+- Call usb_autopm_get_interface() before the teardown in
+  rtl8152_close(), so that the runtime resume started by rtl_notifier()
+  cannot race with it (Sashiko).
+- Count the references held by rtl_notifier() instead of using a flag,
+  which lost one if a suspend started while /dev/snapshot was open.
+- Say how the issue was found and tested (netdev-bot).
+- Use the chromium.org address for both the author and the Signed-off-by
+  so that they match.
+- Rebase on net/main.
+- Link to v1: https://lore.kernel.org/r/20261123-r8152-pm-notifier-rtnl-v1-1-31e011a2ee51@google.com
+---
+ drivers/net/usb/r8152.c | 46 +++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 35 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
+index d3bb7ee9c9bf..d34afb5a85ce 100644
+--- a/drivers/net/usb/r8152.c
++++ b/drivers/net/usb/r8152.c
+@@ -932,6 +932,7 @@ struct r8152 {
+ 	struct mutex control;	/* use for hw setting */
+ #ifdef CONFIG_PM_SLEEP
+ 	struct notifier_block pm_notifier;
++	atomic_t pm_notifier_refs;
+ #endif
+ 	struct tasklet_struct tx_tl;
+ 
+@@ -7077,12 +7078,19 @@ static int rtl_notifier(struct notifier_block *nb, unsigned long action,
+ 	switch (action) {
+ 	case PM_HIBERNATION_PREPARE:
+ 	case PM_SUSPEND_PREPARE:
+-		usb_autopm_get_interface(tp->intf);
++		/*
++		 * Count the references taken. The device may be probed or
++		 * removed before the matching PM_POST_* event, and a suspend
++		 * may start while /dev/snapshot is open for hibernation.
++		 */
++		if (!usb_autopm_get_interface(tp->intf))
++			atomic_inc(&tp->pm_notifier_refs);
+ 		break;
+ 
+ 	case PM_POST_HIBERNATION:
+ 	case PM_POST_SUSPEND:
+-		usb_autopm_put_interface(tp->intf);
++		if (atomic_add_unless(&tp->pm_notifier_refs, -1, 0))
++			usb_autopm_put_interface(tp->intf);
+ 		break;
+ 
+ 	case PM_POST_RESTORE:
+@@ -7135,10 +7143,6 @@ static int rtl8152_open(struct net_device *netdev)
+ 	mutex_unlock(&tp->control);
+ 
+ 	usb_autopm_put_interface(tp->intf);
+-#ifdef CONFIG_PM_SLEEP
+-	tp->pm_notifier.notifier_call = rtl_notifier;
+-	register_pm_notifier(&tp->pm_notifier);
+-#endif
+ 	return 0;
+ 
+ out_unlock:
+@@ -7153,11 +7157,11 @@ static int rtl8152_open(struct net_device *netdev)
+ static int rtl8152_close(struct net_device *netdev)
+ {
+ 	struct r8152 *tp = netdev_priv(netdev);
+-	int res = 0;
++	int res;
++
++	/* Keep a runtime resume or suspend from racing with the teardown */
++	res = usb_autopm_get_interface(tp->intf);
+ 
+-#ifdef CONFIG_PM_SLEEP
+-	unregister_pm_notifier(&tp->pm_notifier);
+-#endif
+ 	tasklet_disable(&tp->tx_tl);
+ 	clear_bit(WORK_ENABLE, &tp->flags);
+ 	usb_kill_urb(tp->intr_urb);
+@@ -7165,7 +7169,6 @@ static int rtl8152_close(struct net_device *netdev)
+ 	napi_disable(&tp->napi);
+ 	netif_stop_queue(netdev);
+ 
+-	res = usb_autopm_get_interface(tp->intf);
+ 	if (res < 0 || test_bit(RTL8152_INACCESSIBLE, &tp->flags)) {
+ 		rtl_drop_queued_tx(tp);
+ 		rtl_stop_rx(tp);
+@@ -10283,6 +10286,15 @@ static int rtl8152_probe_once(struct usb_interface *intf,
+ 
+ 	netif_napi_add(netdev, &tp->napi, r8152_poll);
+ 
++#ifdef CONFIG_PM_SLEEP
++	/*
++	 * Not in ndo_open(): this takes the PM notifier chain lock, which
++	 * must not be taken under RTNL.
++	 */
++	tp->pm_notifier.notifier_call = rtl_notifier;
++	register_pm_notifier(&tp->pm_notifier);
++#endif
++
+ 	ret = register_netdev(netdev);
+ 	if (ret != 0) {
+ 		dev_err(&intf->dev, "couldn't register the device\n");
+@@ -10308,6 +10320,12 @@ static int rtl8152_probe_once(struct usb_interface *intf,
+ 	unregister_netdev(netdev);
+ 
+ out1:
++#ifdef CONFIG_PM_SLEEP
++	unregister_pm_notifier(&tp->pm_notifier);
++	/* No PM_POST_* event is going to be delivered anymore. */
++	while (atomic_add_unless(&tp->pm_notifier_refs, -1, 0))
++		usb_autopm_put_interface(tp->intf);
++#endif
+ 	tasklet_kill(&tp->tx_tl);
+ 	cancel_delayed_work_sync(&tp->hw_phy_work);
+ 	if (tp->rtl_ops.unload)
+@@ -10364,6 +10382,12 @@ static void rtl8152_disconnect(struct usb_interface *intf)
+ 		rtl_set_unplug(tp);
+ 
+ 		unregister_netdev(tp->netdev);
++#ifdef CONFIG_PM_SLEEP
++		unregister_pm_notifier(&tp->pm_notifier);
++		/* No PM_POST_* event is going to be delivered anymore. */
++		while (atomic_add_unless(&tp->pm_notifier_refs, -1, 0))
++			usb_autopm_put_interface(tp->intf);
++#endif
+ 		tasklet_kill(&tp->tx_tl);
+ 		cancel_delayed_work_sync(&tp->hw_phy_work);
+ 		if (tp->rtl_ops.unload)
+
+---
+base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+change-id: 20261123-r8152-pm-notifier-rtnl-76975ae76f7d
+
+Best regards,
+-- 
+Hsin-Te Yuan <yuanhsinte@chromium.org>
 
