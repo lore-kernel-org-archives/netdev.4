@@ -1,98 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796127005;
-	b=X2XWRBfZFNzNWsRsDIjZrX/jHPgBMQISsRjzIGvoWNGT2uK1QHVUwVaUSeILfN1Ofonw
-	 wB3v8pgWcyrs0AfXlDEAHplz20vg3Wpu+J/41CBGGEE9GfQWQFwPJUXeMIz3gO13ufBA0
-	 9jpKUhHUBZKhQp/PlDsPU6IgfhGBpTyEUIgQjGSO+BDFHq+vkclThVMT2vg09KwYJ7+kY
-	 ZirdFXWUHjsfb9GLGeM7WoX8mzHVxdwlg5nVTxemggxgxZ64Kfa0mog5mx9jM7FwZMx+u
-	 uZ+HLE3U4AeFan2IzMKy0Nr2Qu5ff8AoWclt9ybZnDWGxze+cuPXkTb1UpEV5HKrHZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127005;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8QrcofJT17GwKV9EJUyWgioXAyT281raE8Z444hD3Z4=;
-	b=39+WZuEq1ASPe3ys9IAmSTP00EvNHAL3eMVwIZlgNBppIRUiWCd8BuCWGLTMAhHgtq5Z
-	 uAJq7qt6H3WWl2PEkDeWWbrEuO9ULqmF1fXn1x+JZeK0kzPrq4l/JaCgBjmQY/bRUeCne
-	 cSEvj6Rvnb6UAR/t4+I34muh1dWhMy64x5Os6JazkWrFenuWuTn6CLydJYhL2nG/9gLxq
-	 3WsZMMCKsV4KnOnAtIhyNAIyYFQu64Iu4QvbNl4XX6Mw+q0VYhGQowUizlkFCtaQDuL9A
-	 HusevpFr2tfw+pyqtYlG1jWTZRDUIrg05imSsSHUKtLYwXvYpnIixGb9DAjNEKOW7Tw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=HDk2SkOs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796127350;
+	b=vnSEb8J5xATIyu8HHfN04EyrnZgobAGIXgCdxG/gWxE8ZbeXmIEQkpY3BNWsES3EsHL5
+	 W5DXQb2KLPV1LqEoPlyz0kK+RAegM1UajMhtAY4HT5YCJmE7xrNSUjw3NRSsCLOuXfAH6
+	 UbsrgjnG8W4WdHvOQbWX0Q59kWogb6x4HsAvSdqxHtr4IlF3nN49kV5zHtKBLW7F1U4ux
+	 fy2jPAA81fbY8aox7d53GMOfsREd1W+lRwRrBqZ+VV7ubb2Y72gZZ5sHtxKuNVCrqmuoM
+	 upLtN157n+JlcU2nF/Dw9BJglalr+wOOI2Etixw9S1b3X4ZfuoEc8E1/0bL6y+hrlJA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127350;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=+Ywgh09XDY+weyIlcZzZWwfgdlUIhQeIr+NYnJFLvJg=;
+	b=nzV0d3WBMnysufP/zXOWQhoEBzYN9u/U4/8tbIyVDiS/c548Nf8Df/Yk8KRsAeZFPoVM
+	 wovTYj+SO8USwjnUMNYoNwQpF6PDtflnIe1VpgqvyW01AJI4Wju64+KzEUdgYQSe4RilZ
+	 uKEhY7aZ4U1+HWeb5LilD6V5/ErHOw1GD6Jl1PJ3kOxTQvckJuIfc28jfrchC19Jc5K4R
+	 PymAJOXi2Q4U8tPSTAengb8kJ1iCgxhpvmhGgfC9bTQCPuT8ZWafzm+A4ZY/rflYzduK0
+	 WvbrvbrivPrEDhCe2Iq8umAiB5i4IsTUkt+QXCgPFr7MWZIT4SshUcPVvfwE8aZZAnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=RcUaqZoT;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FF8606A325
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18FF8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6421606A320;
+	Tue,  1 Dec 2026 12:15:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6421606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=HDk2SkOs
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so17566350a12.2
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 04:10:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796127003; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kcoTwu3nKl+AXQIAH2jB7RpRnNpuC4eSBXnSTK8rPQ8UwDwp10+p+Tx9/K0a5GsJC7
-         AHzjhXRwXi6QX/cc432OYwgZMBIyJPpruWNCKwH37CRLm3lJR4523ijVPuoYUe0V/7/z
-         mD4zd4bp/Og6n5yZ3ROwwHSgf3yvlh7tf3cezxm+g8lo16zlI52ubgcvFSPLofhf8bMz
-         ggCPBaIlF4t0N2JOvGFoocfQLYfjcEx6oK6aT16j0QfG8DK/1Y5Sy348M8i5ysE0EMa4
-         4C3Ab2bl/YGK8LNENgILq7TAS7fHD1Av0VynZStbtXcjpJsvkFellKqZMDQmgPcaE0dZ
-         7Nsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8QrcofJT17GwKV9EJUyWgioXAyT281raE8Z444hD3Z4=;
-        fh=hGmsNn35tA/6XZMxZ5Y3NOfYK2o/9cRWA6lYA8bu8oQ=;
-        b=rqTQh2F4lyt7T2cMXqcYe79Q2p05L5LNy+CrrPgIP++SM2QPS/9H2aWLcd6ogzKxhC
-         xzxJhPENKQjEmggsois5NnZzz97ZG3YOSJgqm+uaClfKIM/CThvU+j/vGTErnXvSSNsa
-         oGC7/+vVm2FT7ZZwhBT61P1teiNM2H2KxX5pJ5nssjjlyPDEcwi5CxoI0qfDj/3ij9hp
-         xCRjkLMx51NXwJ6E9iQV3Tes3WEHwhnUHWfOAj+I5tyg3s409OZXWjdjHGfiHIx5YATo
-         Z0vdX78g/kV49XV+dgGc0PihXpjg4gdTAoZzdUJUCPIdjHnDkx3KOcFVyvRT/RLx1run
-         YekQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796127003; x=1796731803; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8QrcofJT17GwKV9EJUyWgioXAyT281raE8Z444hD3Z4=;
-        b=HDk2SkOsT4Fi2/6AWxoXrfTN7G6H9b4Q4fpUJkbWm5LMH47T/wjtWkdbd1whdBt00B
-         7MfG2EqhRH2d50Z3nOIUsckzhLz6iXypuF/LW6TBsfUIjfX31z+ObTukAtKjCTHcHzL0
-         92FFD3Xf60TJsQFTAvDuCdPIjzBLxVcX0D+MU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796127003; x=1796731803;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8QrcofJT17GwKV9EJUyWgioXAyT281raE8Z444hD3Z4=;
-        b=21hEQaTjeWSYqjVajS2PbtYZgvFMO54Ht1uWoWGwTH6Q7Fgu9iw5RfBdoD6fqWYDFD
-         HbAS7YkIC43+tju7qgSUvI37TR32uTUtsPgaIYrY247avINCnbisdUOoNHLL9DFQvkWC
-         WVeLxfC0+bYhgfFzzi9Z+eo8Xuibw37bS3T5nPyHaRkbLBFnOgh0M4YV8X41+okz2MbR
-         yYHh+MUHPwJX3cWI8KrjJ6cvAZq3aRF8kKgyYctt94Czlpf/MsFAEvf9tYi2sIjQFDGS
-         XHv1fnPGGmSCU8LdahQhiMZn7/8vpkRDi34j6oBSyYovVUSgf5rCTG9YkqLXHbcfcPxN
-         D/Xw==
-X-Gm-Message-State: APuU4Z8Ip6JfijY9r9k8Z1rXQzOHlOZGFLb6I4KlbdllAhl74Q/X6xsW
-	4/tEv1jJ8dhpmrB3lq66wg4/KjWat5QhNWEXTbLJjJJjOQzU9H/82Sykb4/jlmGW7YcSnfHW4Ws
-	ghRLZw9Y4sigFlcnG5wjrhP/CBh9nCuz9I7D8HcNXtQ==
-X-Gm-Gg: AZFdTZcOKG7gdMB4eOblU1ZOPS+g7MZG9RaoKlDXAwNRhtH7t4Wqx7HmCQ7ONFJqGI5
-	GCWhJTgxVyML9WlNDwzH4tPzcGk7EKz0eiu0Ds8Vm1En3Q0cT9IjrRiRN6noP+I/v8vmzj7oAQ/
-	qxgxe/P/mwE+FvwG6BWGgWlO9WBVgZCGrLPN/UVg8uzN0XOMMUGdOQe+/gOu3SfgZFjNhLP0E9v
-	MQ9pF6AJNxtdZ7vS5rUBj+Xeanwd/xC7qP8mBBMmN9WcFos7RftIZEVMCxOxMiR4FcWjvz5IqQS
-	yRRAQX83PNb5oaiz+BF52l+/odJ6nuass0cC2w+ewXxTMj5uPeVEKjghp6Eh2mp27BH4FgsOsBq
-	7yhNSaTdqKhGf/SCn3nEr7IYHmIwa3VTaJhUOe6h24mzAqYISYis8DU4Xzm58jhv2jUhi07Y4Sw
-	mIuNvB43wOCD9gG7by7VAygPebznkvUg0d7RkxGNCqeLwl1AgeIL+IsYQH/1ENup5MBuVcO7tvs
-	e9C
-X-Received: by 2002:a05:6402:4585:b0:6b7:63b7:4e7c with SMTP id
- 4fb4d7f45d1cf-6ba37e8f6cbmr27178037a12.17.1796127003349; Tue, 01 Dec 2026
- 04:10:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=RcUaqZoT
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B1CEvYV2031887, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796127297; bh=+Ywgh09XDY+weyIlcZzZWwfgdlUIhQeIr+NYnJFLvJg=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=RcUaqZoT1UMCB2UKV8MupZYxXiZu70oDxZ0zGQF8fZ3iGT9ZtfK5ieyG5KCM4CNdM
+	 /WbEbLNT7m0fFyA/m73U+abMtqNMHBbx6hVOuL4CYwuUh6X6Fr0oJT4zWs+rk9s8K9
+	 Nf+3l4SEbxGKDoHpKqzoNBArAegydGHJDXyroWJ73IqhS7hwjjtDSzYeIM7aEdhBBe
+	 jJsHT+Iovi8OCSBCDaLjcLpReBcaq/CiYJlFuQwem+S/WbRJvwXgGHhOi0xgqaWq3a
+	 F6JKt/5OhL2ngTTagNwHLf1U4RZluv+AFQGuC/zGVdERThi5hUW5dF8O3FMPoAXf1r
+	 Be184yny5fbNA==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B1CEvYV2031887
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 1 Dec 2026 20:14:57 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 1 Dec 2026 20:14:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Tue, 1 Dec 2026 20:14:56 +0800
+From: Chih Kai Hsu <hsu.chih.kai@realtek.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "davem@davemloft.net" <davem@davemloft.net>, "kuba@kernel.org"
+	<kuba@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	nic_swsd <nic_swsd@realtek.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-usb@vger.kernel.org"
+	<linux-usb@vger.kernel.org>, "edumazet@google.com" <edumazet@google.com>,
+	"bjorn@mork.no" <bjorn@mork.no>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "mail@birger-koblitz.de"
+	<mail@birger-koblitz.de>
+Subject: RE: [PATCH net-next v10 08/12] r8152: split RTL_VER_17 into QFN68 and
+ QFN100 package variants
+Thread-Topic: [PATCH net-next v10 08/12] r8152: split RTL_VER_17 into QFN68
+ and QFN100 package variants
+Thread-Index: AQHdgJRv2l31rPsGPE2GuqrSFtBDmLdHOAIAgADgMcA=
+Date: Tue, 1 Dec 2026 12:14:56 +0000
+Message-ID: <f3359c643cb245acadae6af46af3ac7b@realtek.com>
+References: <20261130063123.2408-9-nic_swsd@realtek.com>
+ <179610756648.3146.1576349652810734708@kernel.org>
+In-Reply-To: <179610756648.3146.1576349652810734708@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,240 +89,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128033737.467966-1-piyus@iiitd.ac.in> <044db48c2f9bcea1d814e72ed1a771ad86b28cb1.camel@kernel.org>
-In-Reply-To: <044db48c2f9bcea1d814e72ed1a771ad86b28cb1.camel@kernel.org>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Tue, 1 Dec 2026 17:39:50 +0530
-X-Gm-Features: Aa3M54o4xENfTii2VGw90u_6a85ByQoR_KD06bYYj-WL6zf1wWpLKCQZs0-RfhY
-Message-ID: <CADq=QSxU5z03R4Ej-TMyFDQkdrb=1Coy3Vf63WOhB2O1x4yK-A@mail.gmail.com>
-Subject: Re: [PATCH net] net/rds: do not leave ic->i_cm_id pointing at a freed cm_id
-To: Allison Henderson <achender@kernel.org>
-Cc: netdev@vger.kernel.org, linux-rdma@vger.kernel.org, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Allison,
-
-Thanks for the review! We have submitted a new patch that addresses
-the issues mentioned in your review. Kindly check.
-
-https://lore.kernel.org/all/20261201120335.3527546-1-piyus@iiitd.ac.in/
-
-Best regards,
-Piyus Kedia
-Kapil Vaswani
-
-On Mon, Nov 30, 2026 at 11:49=E2=80=AFAM Allison Henderson <achender@kernel=
-.org> wrote:
->
-> Hi Piyus,
->
-> Thanks for the patch. The Sashiko review for this one didn't get mailed o=
-ut, so you may not have seen it:
-> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128033737.467966=
--1-piyus%40iiitd.ac.in
->
-> Comments below:
->
->
-> On Sat, 2026-11-28 at 09:07 +0530, Piyus Kedia wrote:
-> > rds_ib_conn_path_shutdown() frees the connection's rdma_cm_id and only
-> > clears ic->i_cm_id afterwards:
-> >
-> >       rdma_destroy_id(ic->i_cm_id);
-> >       if (ic->rds_ibdev)
-> >               rds_ib_remove_conn(ic->rds_ibdev, conn);
-> >       ic->i_cm_id =3D NULL;
-> >
-> > rds_ib_remove_conn() takes locks and can sleep, so the pointer is left
-> > pointing at freed memory for a while.  Both FRMR paths read it with
-> > nothing that excludes this teardown - rds_ib_get_mr() from sendmsg()'s
-> > RDS_CMSG_RDMA_MAP handling, and rds_ib_unreg_frmr() from the MR pool
-> > flush - and the NULL test in rds_ib_unreg_frmr() does not help, because
-> > the pointer is not NULL, it is dangling:
-> >
-> >   BUG: KASAN: slab-use-after-free in rds_ib_unreg_frmr+0x119/0x860
-> >   Read of size 8 at addr ffff888022d67010
-> >    rds_ib_unreg_frmr+0x119/0x860
-> >    rds_ib_flush_mr_pool+0x685/0x9f0
-> >    rds_ib_flush_mrs+0x57/0xc0
-> >    rds_release+0xc9/0x220
-> >    __sock_release+0x65/0x160
-> >
-> >   Allocated by task 37:
-> >    __rdma_create_id+0x48/0x4f0
-> >    __rdma_create_kernel_id+0x3c/0x80
-> >    rds_ib_conn_path_connect+0xfa/0x320
-> >
-> >   Freed by task 9508:
-> >    kfree+0x1c7/0x660
-> >    rds_ib_conn_path_shutdown+0xc2b/0xd30
-> >    rds_conn_shutdown+0x3ca/0x940
-> >
-> > The same dangling pointer reaches the registration side, where a fuzzer
-> > found it posting a work request to the QP of a cm_id already destroyed =
--
-> > rxe reports that as "qp has been destroyed" from its own
-> > WARN_ON_ONCE(!qp->valid) and then faults on qp->state_lock.
->
-> The rxe "qp has been destroyed" crash doesn't look like it comes from the
-> freed cm_id. rdma_destroy_qp() frees the QP and clears id->qp well before
-> rdma_destroy_id(), so that post went through a live cm_id. The new check =
-in
-> rds_ib_post_reg_frmr() doesn't close that. So please either drop that cla=
-im
-> from the commit message or fix it separately.
->
-> >
-> > Clear ic->i_cm_id before destroying it, so a racing reader sees NULL
-> > rather than freed memory, and check the pointer in rds_ib_post_reg_frmr=
-()
-> > the way rds_ib_unreg_frmr() already does - it is the one FRMR site that
-> > dereferenced it without a test.
-> >
-> > This does not serialise the two sides: a reader that has already loaded=
- a
-> > non-NULL pointer can still be preempted before using it.  Closing that
-> > would mean giving the registration path the exclusion the other users o=
-f
-> > ic->i_cm_id have, which is a larger change than this one.
-> >
-> > We found this with a syzkaller-based fuzzing harness driven by an AI to=
-ol.
-> >
-> > Fixes: 1659185fb4d0 ("RDS: IB: Support Fastreg MR (FRMR) memory registr=
-ation mode")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
->
-> Nit: as written, the sob chain says Kapil handled the patch before its au=
-thor did. If
-> Kapil co-developed this, his Signed-off-by needs a Co-developed-by ahead =
-of it.
->
-> > ---
-> >  net/rds/ib_cm.c   | 12 ++++++++++--
-> >  net/rds/ib_frmr.c | 12 +++++++++++-
-> >  2 files changed, 21 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> > index 16bfeaaf3b97..17d748f08607 100644
-> > --- a/net/rds/ib_cm.c
-> > +++ b/net/rds/ib_cm.c
-> > @@ -1077,6 +1077,7 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pa=
-th *cp)
-> >  {
-> >       struct rds_connection *conn =3D cp->cp_conn;
-> >       struct rds_ib_connection *ic =3D conn->c_transport_data;
-> > +     struct rdma_cm_id *cm_id;
-> >       int err =3D 0;
-> >
-> >       rdsdebug("cm %p pd %p cq %p %p qp %p\n", ic->i_cm_id,
-> > @@ -1178,7 +1179,15 @@ void rds_ib_conn_path_shutdown(struct rds_conn_p=
-ath *cp)
-> >               if (ic->i_recvs)
-> >                       rds_ib_recv_clear_ring(ic);
-> >
-> > -             rdma_destroy_id(ic->i_cm_id);
-> > +             /* Clear the pointer before freeing what it points at.
-> > +              * rds_ib_unreg_frmr() and rds_ib_get_mr() read ic->i_cm_=
-id
-> > +              * without holding anything that excludes this teardown, =
-and
-> > +              * rds_ib_remove_conn() below can sleep, so a pointer lef=
-t
-> > +              * behind here is one they dereference after the free.
->
-> rds_ib_remove_conn() doesn't sleep, it only takes spinlocks, so the "can =
-sleep"
-> part should be reworded here and in the commit message. Also, the load an=
-d NULL
-> check are in rds_ib_post_inv(), not rds_ib_unreg_frmr(), so this comment,=
- the one
-> in rds_ib_post_reg_frmr() and the commit message should refer to that ins=
-tead.
->
->
-> > +              */
-> > +             cm_id =3D ic->i_cm_id;
-> > +             ic->i_cm_id =3D NULL;
->
-> Since the readers are lockless, please use WRITE_ONCE() for the store and=
- a
-> single READ_ONCE() snapshot in the readers (rds_ib_get_mr() currently loa=
-ds
-> ic->i_cm_id twice). Also, the same free-then-clear ordering appears on bo=
-th
-> error paths in rds_ib_conn_path_connect(), so please apply the same chang=
-e
-> there.
->
->
-> > +             rdma_destroy_id(cm_id);
->
-> >
-> >               /*
-> >                * Move connection back to the nodev list.
-> > @@ -1186,7 +1195,6 @@ void rds_ib_conn_path_shutdown(struct rds_conn_pa=
-th *cp)
-> >               if (ic->rds_ibdev)
-> >                       rds_ib_remove_conn(ic->rds_ibdev, conn);
-> >
-> > -             ic->i_cm_id =3D NULL;
-> >               ic->i_pd =3D NULL;
-> >               ic->i_send_cq =3D NULL;
-> >               ic->i_recv_cq =3D NULL;
-> > diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> > index 8397aa4a17ac..09e732ac2324 100644
-> > --- a/net/rds/ib_frmr.c
-> > +++ b/net/rds/ib_frmr.c
-> > @@ -124,6 +124,7 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *i=
-bmr)
-> >  {
-> >       struct rds_ib_frmr *frmr =3D &ibmr->u.frmr;
-> >       struct ib_reg_wr reg_wr;
-> > +     struct rdma_cm_id *i_cm_id;
-> >       int ret, off =3D 0;
-> >
-> >       while (atomic_dec_return(&ibmr->ic->i_fastreg_wrs) <=3D 0) {
-> > @@ -164,7 +165,16 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *=
-ibmr)
-> >                       IB_ACCESS_REMOTE_WRITE;
-> >       reg_wr.wr.send_flags =3D IB_SEND_SIGNALED;
-> >
-> > -     ret =3D ib_post_send(ibmr->ic->i_cm_id->qp, &reg_wr.wr, NULL);
-> > +     /* Check it the way rds_ib_unreg_frmr() does: the teardown clears
-> > +      * ic->i_cm_id, and nothing here excludes it.
-> > +      */
-> > +     i_cm_id =3D ibmr->ic->i_cm_id;
-> > +     if (!i_cm_id || !i_cm_id->qp) {
-> > +             rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_ST=
-ALE);
-> > +             ret =3D -ECONNABORTED;
->
-> This should return -ENODEV like rds_ib_get_mr() does, so that sendmsg() g=
-ets
-> -EAGAIN and a reconnect is started.
->
-> > +             goto out_inc;
-> > +     }
-> > +     ret =3D ib_post_send(i_cm_id->qp, &reg_wr.wr, NULL);
-> >       if (unlikely(ret)) {
-> >               /* Failure here can be because of -ENOMEM as well */
-> >               rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_ST=
-ALE);
->
-> Lastly, the CI shows a conflict with commit 5b61d9aed8f6 ("net/rds: give
-> cm_id->context a reference on its  connection") in net-next. This patch t=
-argets
-> net, but we should mention the conflict below the --- in v2 so the mainta=
-iners
-> know to expect it.
->
-> Thanks for working on this!
-> Allison
->
+PiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBmb3Vu
+ZCAxIHBvdGVudGlhbA0KPiBpc3N1ZShzKSB0byBjb25zaWRlci4NCj4gDQo+IENyaXRpY2FsOiAw
+IMK3IEhpZ2g6IDAgwrcgTWVkaXVtOiAxIMK3IExvdzogMA0KPiANCj4gSWYgeW91IGJlbGlldmUg
+bm9uZSBvZiB0aGUgaXNzdWVzIGFyZSBsZWdpdGltYXRlLCBwbGVhc2UgcmVwbHkgdG8gZWFjaCBp
+c3N1ZSBvZg0KPiBNZWRpdW0gc2V2ZXJpdHkgb3IgaGlnaGVyIGFuZCBleHBsYWluIHdoeSB0aGUg
+QUkgaXMgd3JvbmcuDQo+IElmIGFueSBvZiB0aGVtIGFyZSBsZWdpdGltYXRlIGFuZCB5b3UgcGxh
+biB0byByZXNwaW4sIHBsZWFzZSBsZXQgcGF0Y2h3b3JrIGtub3cNCj4gYnkgaW5jbHVkaW5nICJw
+dy1ib3Q6IGNyIiBhcyBhIHNlcGFyYXRlIGxpbmUgYXQgdGhlIGVuZCBvZiB5b3VyIHJlcGx5IChv
+bmUgc3VjaA0KPiByZXBseSBwZXIgc2VyaWVzIGlzIGVub3VnaCkuDQo+IA0KPiAtIFtNZWRpdW1d
+IFRoaXMgcGF0Y2ggc2lsZW50bHkgY2hhbmdlcyB3aGljaCBmaXJtd2FyZSBldmVyeSBleGlzdGlu
+Zw0KPiAgIFFGTjEwMCBSVEw4MTU5IHVzZXIgbG9hZHMsIGFuZCB0aGUgY29tbWl0IG1lc3NhZ2Ug
+ZG9lcyBub3QgZXhwbGFpbiB0aGXigKYNCj4gDQo+IC0tDQo+IA0KPiByODE1Mjogc3BsaXQgUlRM
+X1ZFUl8xNyBpbnRvIFFGTjY4IGFuZCBRRk4xMDAgcGFja2FnZSB2YXJpYW50cw0KPiANCj4gVGhp
+cyBzcGxpdHMgUlRMX1ZFUl8xNyBpbnRvIFJUTF9WRVJfMTdfUUZONjggYW5kIFJUTF9WRVJfMTdf
+UUZOMTAwLg0KPiBUaGUgcGFja2FnZSBpcyBkZXRlY3RlZCBieSByZWFkaW5nIFBMQV9QS0dfREVU
+IGluIF9fcnRsX2dldF9od192ZXIoKSwgYW5kDQo+IHBhcnRzIHRoYXQgY2Fubm90IGJlIGlkZW50
+aWZpZWQgYXJlIHJlamVjdGVkLiBJdCBhbHNvIHNlbGVjdHMgYSBuZXcgcnRsODE1OS0yLmZ3DQo+
+IGltYWdlIGZvciBRRk4xMDAgYW5kIGFkZHMgYSBRRk42OC1vbmx5IHUycGh5IGJhY2t1cC1yZXN0
+b3JlIHdyaXRlIGluDQo+IHI4MTU3X2luaXQoKS4NCj4gDQo+ID4gZGlmZiAtLWdpdCBhL2RyaXZl
+cnMvbmV0L3VzYi9yODE1Mi5jIGIvZHJpdmVycy9uZXQvdXNiL3I4MTUyLmMgaW5kZXgNCj4gPiAz
+ZTE2ZDBmODMyYmMzLi4xMDNkODQzMGRhNDI0IDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvbmV0
+L3VzYi9yODE1Mi5jDQo+ID4gKysrIGIvZHJpdmVycy9uZXQvdXNiL3I4MTUyLmMNCj4gDQo+IFsg
+Li4uIF0NCj4gDQo+ID4gQEAgLTEwMjIzLDkgKzEwMjUzLDEyIEBAIHN0YXRpYyBpbnQgcnRsX2Z3
+X2luaXQoc3RydWN0IHI4MTUyICp0cCkNCj4gPiAgICAgICBjYXNlIFJUTF9WRVJfMTY6DQo+ID4g
+ICAgICAgICAgICAgICBydGxfZnctPmZ3X25hbWUgICAgICAgICA9IEZJUk1XQVJFXzgxNTdfMTsN
+Cj4gPiAgICAgICAgICAgICAgIGJyZWFrOw0KPiA+IC0gICAgIGNhc2UgUlRMX1ZFUl8xNzoNCj4g
+PiArICAgICBjYXNlIFJUTF9WRVJfMTdfUUZONjg6DQo+ID4gICAgICAgICAgICAgICBydGxfZnct
+PmZ3X25hbWUgICAgICAgICA9IEZJUk1XQVJFXzgxNTlfMTsNCj4gPiAgICAgICAgICAgICAgIGJy
+ZWFrOw0KPiA+ICsgICAgIGNhc2UgUlRMX1ZFUl8xN19RRk4xMDA6DQo+ID4gKyAgICAgICAgICAg
+ICBydGxfZnctPmZ3X25hbWUgICAgICAgICA9IEZJUk1XQVJFXzgxNTlfMjsNCj4gPiArICAgICAg
+ICAgICAgIGJyZWFrOw0KPiA+ICAgICAgIGRlZmF1bHQ6DQo+ID4gICAgICAgICAgICAgICBicmVh
+azsNCj4gPiAgICAgICB9DQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gVGhpcyBjaGFuZ2Vz
+IHRoZSBmaXJtd2FyZSB0aGF0IGV4aXN0aW5nIFFGTjEwMCBSVEw4MTU5IHVzZXJzIGxvYWQuIEJl
+Zm9yZSB0aGlzDQo+IHBhdGNoIGV2ZXJ5IDB4MjAyMCBjaGlwIGJlY2FtZSBSVExfVkVSXzE3LCBz
+byBRRk4xMDAgcGFydHMgbG9hZGVkDQo+IHJ0bDgxNTktMS5mdy4gQWZ0ZXIgaXQsIFFGTjEwMCBy
+ZXF1ZXN0cyBydGw4MTU5LTIuZncsIGFuZCBub3RoaW5nIGZhbGxzIGJhY2sgdG8NCj4gcnRsODE1
+OS0xLmZ3Lg0KPiANCj4gVGhlIGNvbW1pdCBtZXNzYWdlIG9ubHkgc2F5czoNCj4gDQo+ICAgICBR
+Rk4xMDAgdXNlcyBhIGRpZmZlcmVudCBmaXJtd2FyZSBpbWFnZSBmcm9tIFFGTjY4LCBzbyBydGxf
+ZndfaW5pdCgpDQo+ICAgICBzZWxlY3RzIHJ0bDgxNTktMi5mdyBmb3IgaXQgYW5kIGtlZXBzIHJ0
+bDgxNTktMS5mdyBmb3IgUUZONjguDQo+IA0KPiBSVEw4MTU5IGZpcm13YXJlIGxvYWRpbmcgaGFz
+IGJlZW4gaW4gdGhlIHRyZWUgc2luY2UgY29tbWl0IGE1MWUxNzFlMTc2Yw0KPiAoInI4MTUyOiBB
+ZGQgZmlybXdhcmUgdXBsb2FkIGNhcGFiaWxpdHkgZm9yIFJUTDgxNTcvUlRMODE1OSIpLiBSZWxl
+YXNlZA0KPiBrZXJuZWxzIGhhdmUgdGhlcmVmb3JlIGJlZW4gYXBwbHlpbmcgcnRsODE1OS0xLmZ3
+IHRvIFFGTjEwMCBwYXJ0cy4NCj4gDQo+IFdhcyB0aGF0IGhhcm1mdWwgb24gUUZOMTAwPyBJZiBz
+bywgdGhpcyBwYXRjaCBmaXhlcyBhIHVzZXItdmlzaWJsZSBidWcuDQo+IFNob3VsZCB0aGUgY29t
+bWl0IG1lc3NhZ2UgdGhlbiBkZXNjcmliZSB0aGUgc3ltcHRvbSBhbmQgY2FycnkgYSBGaXhlczoN
+Cj4gdGFnPw0KPiANCj4gVGhpcyBhbHNvIGFkZHMgYSBkZXBlbmRlbmN5IG9uIGEgbmV3IGxpbnV4
+LWZpcm13YXJlIGJsb2IuIElmIHRoZSBibG9iIGlzIG1pc3NpbmcsDQo+IHJ0bDgxNTJfcmVxdWVz
+dF9maXJtd2FyZSgpIG9ubHkgd2FybnM6DQo+IA0KPiAgICAgICAgIGlmIChyYykgew0KPiAgICAg
+ICAgICAgICAgICAgcnRsX2Z3LT5mdyA9IEVSUl9QVFIocmMpOw0KPiANCj4gICAgICAgICAgICAg
+ICAgIGRldl93YXJuKCZ0cC0+aW50Zi0+ZGV2LA0KPiAgICAgICAgICAgICAgICAgICAgICAgICAg
+InVuYWJsZSB0byBsb2FkIGZpcm13YXJlIHBhdGNoICVzICglbGQpXG4iLA0KPiAgICAgICAgICAg
+ICAgICAgICAgICAgICAgcnRsX2Z3LT5md19uYW1lLCByYyk7DQo+ICAgICAgICAgfQ0KPiANCj4g
+Q29tbWl0IGE1MWUxNzFlMTc2YyBzYXlzIHRoZSBSVEw4MTU5IG5lZWRzIGl0cyBQSFkgZmlybXdh
+cmUgdG8gd29yayBhdA0KPiBzcGVlZHMgYWJvdmUgNUdCaXQuIEEgUUZOMTAwIHVzZXIgd2hvIHVw
+Z3JhZGVzIHRoZSBrZXJuZWwgd2l0aG91dA0KPiBydGw4MTU5LTIuZncgaW5zdGFsbGVkIGdvZXMg
+ZnJvbSBoYXZpbmcgYSBQSFkgZmlybXdhcmUgcGF0Y2ggdG8gaGF2aW5nIG5vbmUsDQo+IGFuZCBv
+bmx5IHNlZXMgYSB3YXJuaW5nIGluIHRoZSBsb2cuIENhbiB0aGF0IGRyb3AgbGlua3MgYWJvdmUg
+NUcgb24gUUZOMTAwPw0KPiANCj4gQ291bGQgdGhlIGNvbW1pdCBtZXNzYWdlIG1lbnRpb24gdGhl
+IG5ldyBydGw4MTU5LTIuZncgcmVxdWlyZW1lbnQgYW5kDQo+IHdoZXRoZXIgaXQgaXMgYWxyZWFk
+eSBpbiBsaW51eC1maXJtd2FyZT8gSWYgcnRsODE1OS0xLmZ3IHdhcyBub3QgaGFybWZ1bCBvbg0K
+PiBRRk4xMDAsIHdvdWxkIGEgZmFsbGJhY2sgdG8gaXQgYmUgd29ydGggYWRkaW5nIHdoZW4gcnRs
+ODE1OS0yLmZ3IGNhbm5vdCBiZQ0KPiBsb2FkZWQ/DQoNClRoZSBRRk42OCBpbWFnZSBoYXMgbm90
+IGJlZW4gdmFsaWRhdGVkIG9uIFFGTjEwMC4gVGhlcmUgaXMgbm8gZmFsbGJhY2sNCnRvIGl0LiBJ
+ZiBydGw4MTU5LTIuZncgY2Fubm90IGJlIGxvYWRlZCwgdGhlIGRyaXZlciB3YXJucyBhbmQgY29u
+dGludWVzDQp3aXRob3V0IFBIWSBmaXJtd2FyZSwgYXMgZm9yIGFueSBvdGhlciBtaXNzaW5nIGlt
+YWdlLg0KDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtw0K
+PiBodHRwczovL25ldGRldi1haS5ib3RzLmxpbnV4LmRldi9zYXNoaWtvLyMvcGF0Y2hzZXQvMjAy
+NjExMzAwNjMxMjMuMjQwOC0xLQ0KPiBuaWNfc3dzZCU0MHJlYWx0ZWsuY29tDQoNCkJlc3QgUmVn
+YXJkcywNCkNoaWgtS2FpDQo=
