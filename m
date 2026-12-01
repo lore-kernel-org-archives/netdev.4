@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120313;
-	b=OY6fW9wyX6djlobnOojnve7YhV28iwn0OgVzHQo6mwKz/GdTVmgzyXWVynbQ22DN5Zk4
-	 61axzlEUm/A1/z9LI1FDFmE4TAfeiz/S4CMbcYyElenbDVk5Az7+2+QpoF72eeyRIJFV+
-	 9VDR57MBr0EU30rTaPMnurTmBqizc8flCOBZirrCpO1yaxqecgl+tBHlENeq6+tfaJVEK
-	 6WMg1oLP3YG2cyi34veVvfQrA4ZMXfgkbp6fOi7a1M2sI+DPmY8Hh9HmlyQ+N8mklDSED
-	 NTZ+dBzo2IXm48I9tBVv8mL5YAvmEKwmOp62+y1/LzjZ5AuuLYHNPQsSq/0QgyRRFXQ==
+	t=1796120335;
+	b=HaDBiYGa85bKBIxWodCBGhjPOUO+/QnMpayAif8gX3VhQvqj0GjMoGCZVpnSy1DhicrA
+	 5UW4voxrBWoqjoX6ydRN84R3iUeWPS4G9A3RJHufowiYgnOtesqRksD9zLf8intBojWfY
+	 V5Nqkwm2VPnkQj9r9aqCU7X8TUHY6k7Et8nULqJsT3lY53lhX6LTDd10Q3CVGZ3EaxQRG
+	 fkGcVIg2x7t3Yx4pJdgn06knvHf1QN7tY30JFpJfRT2lZcm9B7G8hoRq+zCZpfOAC/3ub
+	 15wVF1KitMYZnZIPUC3opiVOn1fspmT8aMM37QR5Zd1Scs/1jGx+BkHifZjvp6QXv1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120313;
-	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=RULBfnQtXdzwAwcZVuuWy6OnTMHmmER/WX5Ety2jELc=;
-	b=qTOm2xFFUobvQL26SUDtBkArudwSabi78WZYWoRB1gdLdd0XT9u0nungBJeCi/0VgHl1
-	 d33eqE2X2zskEQdhaTE1yaal/uay7JxXm4SO4cNhucJOFzBvnZoQ4COEOV8MZGT0rVUCD
-	 WtQ9eYUUHSDszptYrBF5vfNO2Md5U8fbPz3Ajac9Rew73aIpOZ/FqJI+DbC7bPYCmyLls
-	 L6jnSenyHfTt217S59ySSFE/q/LT3K2ehj4oAYDTpbxkbOyZvbxEO4IqtFy4jm9t8cF/Y
-	 QRIpQ5mPQynjBCTw2gtXiH82JiJC5uLMr/aqT9Oi8m7UfjntyVJ6oZp/rjYSqZrZa3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120335;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=XlS1iS3xUk5ppXVXebpeVFunXemGPI5HL6Hk6ZC3q9u04xquB4vulN1hHF5g2X6Uf1iw
+	 ihvm2nMXOXfEaGBVExCJRNrCOVfZbTjHLFIDd/El/FeFyynroYMzm7twkd37Pf9exPq8t
+	 tfCpZuiwCUOjJLh6eaynKWhxgWoGWQlkcSpPJgQit927d5tj4xB0gx/AXH4TKR6xmHb2H
+	 yEFWQn/Y5P7wHLPwOpogNeyfaRXWmtwzvM+6joWAg5+iWtwg4K2C0mlRvllAZWKWRBNcn
+	 DibbpCqB8SMNKFRaXYPfUeU0oMB32BsRdzP+/0NeChlKcuw1qM65uBe/VyfvzeEpPQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tipi-net.de;
-	spf=pass smtp.mailfrom=tipi-net.de;
-	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=Jq2qdpC1;
-	arc=none smtp.remote-ip=194.13.80.246
-Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAhLtHUi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DF4606A333;
-	Tue,  1 Dec 2026 10:18:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74DF4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DE8606A31A;
+	Tue,  1 Dec 2026 10:18:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=Jq2qdpC1
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6D8BBA166D;
-	Tue, 01 Dec 2026 11:18:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796120309; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=RULBfnQtXdzwAwcZVuuWy6OnTMHmmER/WX5Ety2jELc=;
-	b=Jq2qdpC1x6sM9LGOD9UymfwHu+O64/isRFz08JMTW1SqIrrQ97lFaGeOaC1ep8ln/ADsrp
-	fTLY5EF3Mi6PeQTpWOrX8wBuY4WXJtdbJcUks6Esao/pDYiGNx8CJT9He9AXTlJPrP2dk7
-	Qed5dV3Eg445Vb775nDMfMIVpwIb5lQqOZANA3/OCt8z0aR+xX3Jn0waQqPMPNRtMa0uwn
-	Z1tGUK0lYOPQIhtDcWtmEcc0+7svmCTR7DdPHVMSXOD3xjF0R7uGlvzP3HXKwWaGP0VX6L
-	IMcaJInGGZbvye6L8n69x6qwsOpifQtvDxg1YWxK31OVQfa9jli6fRdD9+fMzg==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAhLtHUi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2C1F00897;
+	Tue,  1 Dec 2026 10:18:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796120335;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lAhLtHUis7HGUUPfEWaGPRcPsq3/fDMOL1dGXuFdBDGrX4y0z4GJL2Mb97Qy+anDl
+	 fKDugtLZcGmm5CyfBfnORYud6JBh5f3ppD7CHK6zonI4RD9bC8PqVbFwR8JjBCx1lc
+	 15MGWH8XbM9fJVWEUXKzONcCLTc3yHC1TTeAuCsdDtyZt1bGNfYGK1jIzcRccUAyWW
+	 7VPt2FN2esnJ4Ug88hWgeJnQ4hw5zcYRDdi8/Mg53cGViolYr4s26C3Ln75dkZqExS
+	 ubxbq6lfvg1FKxENhwNb2ftrb0SJFoIZq+dJBmdcYmntpo9j2lRGi2YK8MIeRzNNRY
+	 Tty5LceLGzXhg==
+From: netdev-bot+sinfo@kernel.org
+To: Yannick =?utf-8?q?M=C3=BCller?= <mail@ynnk.dev>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Johan Hovold <johan@kernel.org>, linux-usb@vger.kernel.org,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: hso: fix use-after-free after failed tty open
+Date: Tue, 01 Dec 2026 10:18:54 +0000
+Message-ID: <179612033434.3305.13685457274572639061@kernel.org>
+In-Reply-To: <20261201101336.164922-1-mail@ynnk.dev>
+References: <20261201101336.164922-1-mail@ynnk.dev>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,49 +64,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 01 Dec 2026 11:18:28 +0100
-From: Nicolai Buchwitz <nb@tipi-net.de>
-To: javen <javen_xu@realsil.com.cn>
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, daniel@makrotopia.org, vladimir.oltean@nxp.com
-Subject: Re: [PATCH net-next v5 2/4] r8169: hold MDIO bus lock while loading
- firmware
-In-Reply-To: <20261201094454.1150-3-javen_xu@realsil.com.cn>
-References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
- <20261201094454.1150-3-javen_xu@realsil.com.cn>
-Message-ID: <3851f40a836175a37edf704005bf7472@tipi-net.de>
-X-Sender: nb@tipi-net.de
-Content-Type: text/plain; charset=US-ASCII;
- format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Javen
+Hi!
 
-On 1.12.2026 10:44, javen wrote:
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-> [...]
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-> diff --git a/drivers/net/ethernet/realtek/r8169_main.c 
-> b/drivers/net/ethernet/realtek/r8169_main.c
-> index f151ab681393..b289ff6c3064 100644
-> --- a/drivers/net/ethernet/realtek/r8169_main.c
-> +++ b/drivers/net/ethernet/realtek/r8169_main.c
-> @@ -2686,9 +2686,14 @@ void r8169_apply_firmware(struct rtl8169_private 
-> *tp)
-> 
->  	/* TODO: release firmware if rtl_fw_write_firmware signals failure. 
-> */
->  	if (tp->rtl_fw) {
-> +		/* Keep phylib users (hwmon, PTP) off the bus meanwhile. */
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-nit: PTP doesn't exist yet at this point, maybe just drop it.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-> [...]
-
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-
-Thanks,
-Nicolai
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
