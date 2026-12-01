@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107184;
-	b=wtPSifPb43qxIkL/m0gV6I7Vafz8aiTXRYBVGha7OFA4pcCX3OSEtOtwjxh/0C6+DErd
-	 rCdKR6JKH/cpwy4D5HVv+OS4bkpuW3+kilhgLMa4PNKokVJr6jwLUCxgaGjiqdpX5SHYN
-	 D//rJo3PKwe6V73VfyX8iUR3ACbhIkHHwRD0zdIgOJXPWfEauz/K9S2gmkS9908pPcgWq
-	 75TgwdPm4lU6VGi0VFDPsVEaNS+pN2jTd7tfvVqzACfpBOtnd1xCkTO/CShcDo7OVGfvu
-	 s4wqQm2aIW+3MEs1PD2DHRXNjdbMs6ws5pAdH3/4fhISbfGBWHb+TFaM/mTfh5GQfgg==
+	t=1796107185;
+	b=uHFKqBC9qHiOOdIwrfPlrim1qnmjB1vexRYVS+5KtlPjOhTafPO+ty0PNgbtvSHdSBte
+	 Avbk4LyuGXzDKihTxuTWIu3dRvDSaEGsogdRiYGFi/g4qyN0fwqL63PrUxG3U8EatLSEn
+	 Td4DnDaNielCgY/81MJWcB1DulZYY+7b8G+ctlz3QFZJwDD9x4GGILQ+rdF+hEnarUU/G
+	 1X/UFbCDlnmFqyDtwudRorPEo+mRIVxjk7IElHL++JQOMcaRX2yX0JDhNCy6cC8H03nKa
+	 XaebD1+vxUyeqqUJAY9LNTrXyL0N44p2IYNn1FxTDK3lxa2wcgytm5GsQVFwKQYz2FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107185;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=IA1o/vdxaXsKgXvtKt1MfaUYZ++taQUEqpdMf8NX5as=;
-	b=fR/ATdo3etPRHdcIl4fr01GWHYNaE5kkExmpZ/URPpMzTglkQS9ddEyHUlKhxO/4PyF6
-	 y0MLNgsXxh7/ABXOpStwtxOU45k18UtX3y41GNzowRnDxxMw/10Tcl0hZ8LkAadyfWxkS
-	 CclOgIEBSBS/GpVUdjlkuER5ANhmWi1iVyCpb3qLZKmPXKrGZluo2Ua3lPbfZQszuMKl4
-	 hrW01lkiIhH88xyxah6C04pWdjblpbDKaM8EF33RRtn5VU6fi1ya4VD1dEALY4zRbFjPf
-	 F410DoF7qp626vyspwDuQvUqg7wq0PkE5tEs9uw51xIMphyxvUwcnHXOgUvqtCVOD1g==
+	bh=4XpmUKvCbielDbnyP5RPqsjjtjhHn3djelFC/TW9jjE=;
+	b=Oq9Kh0Be6NYqUs9p1B4uB8589Gc5OY8kmx5o06Up0pL1bFNaiwEcheGHdhcATr1bwBdZ
+	 DHKaCR2EIJSBwkT5DQf5fmolq+ryrbdXbnBNe9uMhZnD+QMOySF5FNwy0avzYxGi/7pnb
+	 0GIivOteZoUUl1LiK5NT5dLKrTV1rb/pi6NqZMiayXn1yZzJNiCMqh48yMjeaJpDfmb4N
+	 Zs+cADRWJPIzA2G1gpPMJdIFD1xUbwBUZmEhbt/19W0mJCDwPki3GFyd7KCdxLtcZaVVP
+	 T7l2rgwAGmOhqMbnw9aDi0FpegqgnlIVuiIxwQMEwJtLCCYBZOQZbsCqE5utw/+LX0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lty5SOya;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+vP8Q29;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263D1606A33D;
-	Tue,  1 Dec 2026 06:39:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88232606A682;
+	Tue,  1 Dec 2026 06:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lty5SOya
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52551F00924;
-	Tue,  1 Dec 2026 06:39:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+vP8Q29
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61BCE1F00899;
+	Tue,  1 Dec 2026 06:39:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107183;
-	bh=IA1o/vdxaXsKgXvtKt1MfaUYZ++taQUEqpdMf8NX5as=;
+	s=k20260515; t=1796107185;
+	bh=4XpmUKvCbielDbnyP5RPqsjjtjhHn3djelFC/TW9jjE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Lty5SOya5YalNyR1JzuXC0r74aPJfpQYnXmEFoQ35mAws/MpC/YQcCpFrAvyq0NnS
-	 ewESA+wpwAVOE+Calzi+5202C0OG2HjMcOhyMZgJSS+uiNx1tJJk7Bh3KyByfISDH4
-	 a2t27L7qduGgsayHGiH6dJvlB4Tt4LqUYV5Aq2wqbd8AnmMyUOdsk8Z2MNv619KqSu
-	 9Tm0kDshRf/5NR7lfVlgxwM48bkFjYp0HHUUrB5FqPt6o7vxwJJjC9SnKZ7ISfGRwK
-	 FUeAGuTP+DodDRdE3N9zCe4L+5WOMyMart6tU7lRl1c/zG11WN4k870XJ3nLw66xT7
-	 hs+fS+pP+JLrQ==
-Subject: Re: [PATCH net-next v11 07/10] bnge: add NTUPLE filter infrastructure
+	b=k+vP8Q29cvzyUKBKhglowQKQ7qZsN12fH0Qh58AwXRztQ0O8wCiEpW/rApGdLiKho
+	 oXxhj8j2BP95byGcgGiQ075xxEp8f6QNjnQKGWjmDELkatewVBOEMywVS/wcsXPi4N
+	 //O3wFMUO2bU6D4V2IKPxtUTKY5be9EMlVm8cmIpQ+WwTXDiRzTtF43y9QW/aUZPsU
+	 H14iBTWfJLjYOo6z0M1SWZMVxG8yKqox1o4KsNvaKavyosxqanc86xth2KeVcVW8m7
+	 Q964dBFQzJM0G1oVEwq3DN4xuIM1+GzoZiqhBF4HS2NYk3XlNa77jJ31v2x8atm1vZ
+	 AqSsDzIiW3pjg==
+Subject:
+ Re: [PATCH net-next v11 08/10] bnge: add NTUPLE filter support in ethtool
 From: netdev-bot+sashiko@kernel.org
 To: vikas.gupta@broadcom.com
 Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
@@ -49,10 +50,10 @@ Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
  bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
  vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
  dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Tue, 01 Dec 2026 06:39:42 +0000
-Message-ID: <179610718246.3146.9365528325903277066@kernel.org>
-In-Reply-To: <20261130055736.2306367-8-vikas.gupta@broadcom.com>
-References: <20261130055736.2306367-8-vikas.gupta@broadcom.com>
+Date: Tue, 01 Dec 2026 06:39:43 +0000
+Message-ID: <179610718394.3146.6986934605932201051@kernel.org>
+In-Reply-To: <20261130055736.2306367-9-vikas.gupta@broadcom.com>
+References: <20261130055736.2306367-9-vikas.gupta@broadcom.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,380 +73,240 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] bnge: duplicate L2 filter allocation in
-  bnge_alloc_user_l2_filter()
+- [Low] A user rule that cannot be restored on open is deleted for good,
+  and the commit message does not say so.
+- [Low] After this patch, the comment and the L2 branch of the loop in
+  bnge_close_core() (drivers/net/ethernet/broadcom/bnge/bnge_netdev.c)…
+- [Low] bnge_srxclsrldel()
+  (drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c) ignores the return…
 
 --
 
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
-> @@ -72,10 +227,339 @@ static struct bnge_l2_filter *bnge_alloc_l2_filter(struct bnge_net *bn,
->  	if (!fltr)
->  		return ERR_PTR(-ENOMEM);
->  
-> -	bnge_init_l2_filter(bn, fltr, key, idx);
-> +	rc = bnge_init_l2_filter(bn, fltr, key, idx);
-> +	if (rc) {
-> +		kfree(fltr);
-> +		fltr = ERR_PTR(rc);
-> +	}
-> +
->  	return fltr;
->  }
->  
-> +struct bnge_l2_filter *bnge_alloc_user_l2_filter(struct bnge_net *bn,
-> +						 struct bnge_l2_key *key,
-> +						 u8 flags)
+bnge: add NTUPLE filter support in ethtool
+
+This adds ethtool rxnfc get/set operations to the bnge driver for
+managing ntuple and ETHER_FLOW filters. User filters are kept in
+software across close/open, and bnge_cfg_usr_fltrs() programs them again
+on open. NETIF_F_NTUPLE is enabled by default, and the unicast L2 filter
+limit is raised to BNGE_MAX_L2_FLTRS.
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
+> index 99a69f16a0a62..77edcd564b619 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_ethtool.c
+
+[ ... ]
+
+> @@ -1242,6 +1256,611 @@ static int bnge_remove_rxfh_context(struct net_device *dev,
+
+[ ... ]
+
+> +static int bnge_srxclsrldel(struct bnge_net *bn, struct ethtool_rxnfc *cmd)
 > +{
-> +	struct bnge_l2_filter *fltr;
-> +	u32 idx;
-> +	int rc;
+> +	struct ethtool_rx_flow_spec *fs = &cmd->fs;
+> +	struct bnge_filter_base *fltr_base;
+> +	struct bnge_ntuple_filter *fltr;
+> +	u32 id = fs->location;
 > +
-> +	idx = jhash2(&key->filter_key, BNGE_L2_KEY_SIZE, bn->hash_seed) &
-> +	      BNGE_L2_FLTR_HASH_MASK;
-> +	fltr = bnge_lookup_l2_filter(bn, key, idx);
-> +	if (fltr) {
-> +		fltr = ERR_PTR(-EEXIST);
-> +		goto l2_filter_exit;
-> +	}
-> +	fltr = kzalloc_obj(*fltr, GFP_KERNEL);
-> +	if (!fltr) {
-> +		fltr = ERR_PTR(-ENOMEM);
-> +		goto l2_filter_exit;
-> +	}
-> +	fltr->base.flags = flags;
-> +	rc = bnge_init_l2_filter(bn, fltr, key, idx);
-> +	if (rc) {
-> +		kfree(fltr);
-> +		return ERR_PTR(rc);
-> +	}
+> +	rcu_read_lock();
+> +	fltr_base = bnge_get_one_fltr_rcu(bn, bn->l2_fltr_hash_tbl,
+> +					  BNGE_L2_FLTR_HASH_SIZE, id, 0);
+> +	if (fltr_base) {
+> +		struct bnge_l2_filter *l2_fltr;
 > +
-> +l2_filter_exit:
-> +	return fltr;
-> +}
-> +
-> +void bnge_free_l2_filters(struct bnge_net *bn)
-> +{
-> +	int i;
-> +
-> +	netdev_assert_locked_or_invisible(bn->netdev);
-> +
-> +	for (i = 0; i < BNGE_L2_FLTR_HASH_SIZE; i++) {
-> +		struct bnge_l2_filter *fltr;
-> +		struct hlist_head *head;
-> +		struct hlist_node *tmp;
-> +
-> +		head = &bn->l2_fltr_hash_tbl[i];
-> +		hlist_for_each_entry_safe(fltr, tmp, head, base.hlist)
-> +			bnge_del_l2_filter(bn, fltr);
-> +	}
-> +
-> +	bitmap_free(bn->l2_fltr_bmap);
-> +	bn->l2_fltr_bmap = NULL;
-> +	bn->l2_fltr_count = 0;
-> +}
-> +
-> +void bnge_free_ntp_fltrs(struct bnge_net *bn, bool skip_user)
-> +{
-> +	int i;
-> +
-> +	netdev_assert_locked_or_invisible(bn->netdev);
-> +
-> +	/* Under netdev instance lock and all our NAPIs have been disabled.
-> +	 * It's safe to delete the hash table.
-> +	 */
-> +	for (i = 0; i < BNGE_NTP_FLTR_HASH_SIZE; i++) {
-> +		struct bnge_ntuple_filter *fltr;
-> +		struct hlist_head *head;
-> +		struct hlist_node *tmp;
-> +
-> +		head = &bn->ntp_fltr_hash_tbl[i];
-> +		hlist_for_each_entry_safe(fltr, tmp, head, base.hlist) {
-> +			if (skip_user && bnge_is_usr_fltr(&fltr->base))
-> +				continue;
-> +			bnge_del_ntp_filter(bn, fltr);
-> +		}
-> +	}
-> +
-> +	if (skip_user)
-> +		return;
-> +
-> +	bitmap_free(bn->ntp_fltr_bmap);
-> +	bn->ntp_fltr_bmap = NULL;
-> +	bn->ntp_fltr_count = 0;
-> +}
-> +
-> +static int bnge_alloc_l2_fltrs_mem(struct bnge_net *bn)
-> +{
-> +	int i, rc = 0;
-> +
-> +	if (bn->l2_fltr_bmap)
+> +		l2_fltr = container_of(fltr_base, struct bnge_l2_filter, base);
+> +		rcu_read_unlock();
+> +		/* The firmware filter is gone once the interface is closed. */
+> +		if (test_bit(BNGE_FLTR_VALID, &l2_fltr->base.state))
+> +			bnge_hwrm_l2_filter_free(bn->bd, l2_fltr);
+> +		bnge_del_usr_l2_filter(bn, l2_fltr);
 > +		return 0;
-> +
-> +	for (i = 0; i < BNGE_L2_FLTR_HASH_SIZE; i++)
-> +		INIT_HLIST_HEAD(&bn->l2_fltr_hash_tbl[i]);
-> +
-> +	bn->l2_fltr_count = 0;
-> +	bn->l2_fltr_bmap = bitmap_zalloc(BNGE_MAX_L2_FLTRS, GFP_KERNEL);
-> +
-> +	if (!bn->l2_fltr_bmap)
-> +		rc = -ENOMEM;
-> +
-> +	return rc;
-> +}
-> +
-> +static int bnge_alloc_ntp_fltrs_mem(struct bnge_net *bn)
-> +{
-> +	struct bnge_dev *bd = bn->bd;
-> +	int i, rc = 0;
-> +
-> +	if (!(bn->priv_flags & BNGE_NET_EN_NTUPLE) || bn->ntp_fltr_bmap)
-> +		return 0;
-> +
-> +	for (i = 0; i < BNGE_NTP_FLTR_HASH_SIZE; i++)
-> +		INIT_HLIST_HEAD(&bn->ntp_fltr_hash_tbl[i]);
-> +
-> +	bn->ntp_fltr_count = 0;
-> +	bn->ntp_fltr_bmap = bitmap_zalloc(bd->max_fltr, GFP_KERNEL);
-> +
-> +	if (!bn->ntp_fltr_bmap)
-> +		rc = -ENOMEM;
-> +
-> +	return rc;
-> +}
-> +
-> +int bnge_fltrs_mem(struct bnge_net *bn)
-> +{
-> +	bool ntp_alloced = !bn->ntp_fltr_bmap;
-> +	int rc;
-> +
-> +	rc = bnge_alloc_ntp_fltrs_mem(bn);
-> +	if (rc)
-> +		return rc;
-> +
-> +	rc = bnge_alloc_l2_fltrs_mem(bn);
-> +	if (rc)
-> +		goto err_free_ntp_mem;
-> +
-> +	return 0;
-> +
-> +err_free_ntp_mem:
-> +	if (ntp_alloced) {
-> +		bitmap_free(bn->ntp_fltr_bmap);
-> +		bn->ntp_fltr_bmap = NULL;
 > +	}
-> +	return rc;
-> +}
-> +
-> +#define BNGE_IPV4_4TUPLE(bd, fkeys)					\
-> +	(((fkeys)->basic.ip_proto == IPPROTO_TCP &&			\
-> +	  (bd)->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_TCP_IPV4) ||	\
-> +	 ((fkeys)->basic.ip_proto == IPPROTO_UDP &&			\
-> +	  (bd)->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_UDP_IPV4))
-> +
-> +#define BNGE_IPV6_4TUPLE(bd, fkeys)					\
-> +	(((fkeys)->basic.ip_proto == IPPROTO_TCP &&			\
-> +	  (bd)->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_TCP_IPV6) ||	\
-> +	 ((fkeys)->basic.ip_proto == IPPROTO_UDP &&			\
-> +	  (bd)->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_UDP_IPV6))
-> +
-> +static u32 bnge_get_rss_flow_tuple_len(struct bnge_dev *bd,
-> +				       struct flow_keys *fkeys)
-> +{
-> +	if (fkeys->basic.n_proto == htons(ETH_P_IP)) {
-> +		if (BNGE_IPV4_4TUPLE(bd, fkeys))
-> +			return sizeof(fkeys->addrs.v4addrs) +
-> +			       sizeof(fkeys->ports);
-> +
-> +		if (bd->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_IPV4)
-> +			return sizeof(fkeys->addrs.v4addrs);
-> +	}
-> +
-> +	if (fkeys->basic.n_proto == htons(ETH_P_IPV6)) {
-> +		if (BNGE_IPV6_4TUPLE(bd, fkeys))
-> +			return sizeof(fkeys->addrs.v6addrs) +
-> +			       sizeof(fkeys->ports);
-> +
-> +		if (bd->rss_hash_cfg & VNIC_RSS_CFG_REQ_HASH_TYPE_IPV6)
-> +			return sizeof(fkeys->addrs.v6addrs);
-> +	}
-> +
+
+[ ... ]
+
+> +	rcu_read_unlock();
+> +	bnge_hwrm_cfa_ntuple_filter_free(bn->bd, fltr);
+> +	bnge_del_ntp_filter_rcu(bn, fltr);
 > +	return 0;
 > +}
-> +
-> +static u32 bnge_toeplitz(struct bnge_net *bn, struct flow_keys *fkeys,
-> +			 const unsigned char *key)
-> +{
-> +	u64 prefix = bn->toeplitz_prefix, hash = 0;
-> +	struct bnge_ipv4_tuple tuple4;
-> +	struct bnge_ipv6_tuple tuple6;
-> +	struct bnge_dev *bd = bn->bd;
-> +	u8 *four_tuple;
-> +	int i, j, len;
-> +
-> +	len = bnge_get_rss_flow_tuple_len(bd, fkeys);
-> +	if (!len)
-> +		return 0;
-> +
-> +	if (fkeys->basic.n_proto == htons(ETH_P_IP)) {
-> +		tuple4.v4addrs = fkeys->addrs.v4addrs;
-> +		tuple4.ports = fkeys->ports;
-> +		four_tuple = (u8 *)&tuple4;
-> +	} else {
-> +		tuple6.v6addrs = fkeys->addrs.v6addrs;
-> +		tuple6.ports = fkeys->ports;
-> +		four_tuple = (u8 *)&tuple6;
-> +	}
-> +
-> +	for (i = 0, j = 8; i < len; i++, j++) {
-> +		u8 byte = four_tuple[i];
-> +		int bit;
-> +
-> +		for (bit = 0; bit < 8; bit++, prefix <<= 1, byte <<= 1) {
-> +			if (byte & 0x80)
-> +				hash ^= prefix;
-> +		}
-> +		prefix |= (j < HW_HASH_KEY_SIZE) ? key[j] : 0;
-> +	}
-> +
-> +	/* The valid part of the hash is in the upper 32 bits. */
-> +	return (hash >> 32) & BNGE_NTP_FLTR_HASH_MASK;
-> +}
-> +
-> +u32 bnge_get_ntp_filter_idx(struct bnge_net *bn, struct flow_keys *fkeys,
-> +			    const struct sk_buff *skb)
-> +{
-> +	struct bnge_vnic_info *vnic;
-> +
-> +	if (skb)
-> +		return skb_get_hash_raw(skb) & BNGE_NTP_FLTR_HASH_MASK;
-> +
-> +	vnic = &bn->vnic_info[BNGE_VNIC_DEFAULT];
-> +	return bnge_toeplitz(bn, fkeys, (void *)vnic->rss_hash_key);
-> +}
-> +
-> +static bool bnge_fltr_match(struct bnge_ntuple_filter *f1,
-> +			    struct bnge_ntuple_filter *f2)
-> +{
-> +	struct bnge_flow_masks *masks1 = &f1->fmasks;
-> +	struct bnge_flow_masks *masks2 = &f2->fmasks;
-> +	struct flow_keys *keys1 = &f1->fkeys;
-> +	struct flow_keys *keys2 = &f2->fkeys;
-> +
-> +	if (keys1->basic.n_proto != keys2->basic.n_proto ||
-> +	    keys1->basic.ip_proto != keys2->basic.ip_proto)
-> +		return false;
-> +
-> +	if (keys1->basic.n_proto == htons(ETH_P_IP)) {
-> +		if (keys1->addrs.v4addrs.src != keys2->addrs.v4addrs.src ||
-> +		    masks1->addrs.v4addrs.src != masks2->addrs.v4addrs.src ||
-> +		    keys1->addrs.v4addrs.dst != keys2->addrs.v4addrs.dst ||
-> +		    masks1->addrs.v4addrs.dst != masks2->addrs.v4addrs.dst)
-> +			return false;
-> +	} else {
-> +		if (!ipv6_addr_equal(&keys1->addrs.v6addrs.src,
-> +				     &keys2->addrs.v6addrs.src) ||
-> +		    !ipv6_addr_equal(&masks1->addrs.v6addrs.src,
-> +				     &masks2->addrs.v6addrs.src) ||
-> +		    !ipv6_addr_equal(&keys1->addrs.v6addrs.dst,
-> +				     &keys2->addrs.v6addrs.dst) ||
-> +		    !ipv6_addr_equal(&masks1->addrs.v6addrs.dst,
-> +				     &masks2->addrs.v6addrs.dst))
-> +			return false;
-> +	}
-> +
-> +	return keys1->ports.src == keys2->ports.src &&
-> +	       masks1->ports.src == masks2->ports.src &&
-> +	       keys1->ports.dst == keys2->ports.dst &&
-> +	       masks1->ports.dst == masks2->ports.dst &&
-> +	       keys1->control.flags == keys2->control.flags &&
-> +	       f1->l2_filter_id == f2->l2_filter_id;
-> +}
-> +
-> +int bnge_insert_ntp_filter(struct bnge_net *bn, struct bnge_ntuple_filter *fltr,
-> +			   u32 idx)
-> +{
-> +	struct bnge_ntuple_filter *f;
-> +	struct hlist_head *head;
-> +	int bit_id;
-> +
-> +	spin_lock_bh(&bn->ntp_fltr_lock);
-> +
-> +	head = &bn->ntp_fltr_hash_tbl[idx];
-> +	hlist_for_each_entry(f, head, base.hlist) {
-> +		if (bnge_fltr_match(f, fltr)) {
-> +			spin_unlock_bh(&bn->ntp_fltr_lock);
-> +			return -EEXIST;
-> +		}
-> +	}
-> +
-> +	bit_id = bitmap_find_free_region(bn->ntp_fltr_bmap,
-> +					 bn->bd->max_fltr, 0);
-> +	if (bit_id < 0) {
-> +		spin_unlock_bh(&bn->ntp_fltr_lock);
-> +		return -ENOMEM;
-> +	}
-> +
-> +	fltr->base.sw_id = (u16)bit_id;
-> +	fltr->base.filter_id = BNGE_FLTR_ID_INVALID;
-> +	fltr->base.type = BNGE_FLTR_TYPE_NTUPLE;
-> +	fltr->base.flags |= BNGE_ACT_RING_DST;
-> +
-> +	head = &bn->ntp_fltr_hash_tbl[idx];
-> +	hlist_add_head_rcu(&fltr->base.hlist, head);
-> +
-> +	bnge_insert_usr_fltr(bn, &fltr->base);
-> +	bn->ntp_fltr_count++;
-> +
-> +	spin_unlock_bh(&bn->ntp_fltr_lock);
-> +
-> +	return 0;
-> +}
-> +
-> +struct bnge_ntuple_filter *
-> +bnge_lookup_ntp_filter_from_idx(struct bnge_net *bn,
-> +				struct bnge_ntuple_filter *fltr, u32 idx)
-> +{
-> +	struct bnge_ntuple_filter *f;
-> +	struct hlist_head *head;
-> +
-> +	head = &bn->ntp_fltr_hash_tbl[idx];
-> +	hlist_for_each_entry_rcu(f, head, base.hlist) {
-> +		if (bnge_fltr_match(f, fltr))
-> +			return f;
-> +	}
-> +	return NULL;
-> +}
-> +
->  int bnge_hwrm_set_vnic_filter(struct bnge_net *bn, u16 vnic_id, u16 idx,
->  			      const u8 *mac_addr)
->  {
 
 [Severity: Low]
-bnge_alloc_user_l2_filter() is almost a line-for-line copy of
-bnge_alloc_l2_filter() just above it. Both do the same jhash2()
-bucket computation, the same bnge_lookup_l2_filter() check returning
--EEXIST, the same kzalloc_obj(), and the same bnge_init_l2_filter()
-call with kfree() on failure.
+What happens here if the firmware free fails?
 
-The only difference is that the user variant sets fltr->base.flags
-before the init. bnge_init_l2_filter() already handles user and
-non-user filters through bnge_insert_usr_fltr(), so it needs nothing
-else from the caller.
+bnge_hwrm_l2_filter_free() returns the HWRM send result.
+bnge_hwrm_cfa_ntuple_filter_free() resets filter_id only on success.
+bnge_srxclsrldel() ignores both return values, always deletes the
+software entry and returns 0.
 
-The gfp argument of bnge_alloc_l2_filter() doesn't help either. Its
-only caller, bnge_hwrm_set_vnic_filter(), always passes GFP_KERNEL.
+Suppose HWRM rejects or times out the free, for example with -EAGAIN
+while the firmware is busy. Wouldn't the CFA filter stay programmed in
+the NIC while the driver loses its filter_id through kfree_rcu()?
 
-Could you fold these into a single helper that takes the flags, with
-0 for the default and unicast filters? If you want to keep the
-bnge_alloc_user_l2_filter() name, it can be a thin wrapper around
-that helper.
+Until the next close, the NIC would still steer or drop matching traffic
+for a rule that ethtool -n no longer lists and that the user cannot
+delete. The sw_id is also released, so a new rule can reuse the same
+location.
 
-That keeps the lookup, the sw_id allocation and the error unwinding
-in one place, so a later fix to one path can't silently miss the
-other. It would also get rid of the mix of goto l2_filter_exit and a
-direct return in the new function.
+In the L2 case, bnge_del_usr_l2_filter() then calls
+bnge_hwrm_set_vnic_filter(). That programs the same MAC towards the
+default VNIC while the stale NTUPLE VNIC filter for that MAC may still
+exist in firmware. The l2_free count in bnge_cfg_rx_mode() is based on
+l2_fltr_bmap, so it would also undercount what the firmware holds.
+
+Would it make sense to return the error and keep the software entry
+when the firmware free fails?
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+> index 3ebb3cae4829b..639c36d571f24 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_filter.c
+> @@ -584,3 +584,135 @@ int bnge_hwrm_set_vnic_filter(struct bnge_net *bn, u16 vnic_id, u16 idx,
+
+[ ... ]
+
+> +static bool bnge_usr_fltr_ring_lost(struct bnge_net *bn,
+> +				    struct bnge_filter_base *fltr)
+> +{
+> +	if (fltr->flags & (BNGE_ACT_DROP | BNGE_ACT_RSS_CTX) ||
+> +	    fltr->rxq < bn->bd->rx_nr_rings)
+> +		return false;
+> +
+> +	netdev_warn(bn->netdev, "filter id %d: rx ring %u no longer exists\n",
+> +		    fltr->type == BNGE_FLTR_TYPE_NTUPLE ?
+> +		    BNGE_MAX_L2_FLTRS + fltr->sw_id : fltr->sw_id, fltr->rxq);
+> +	return true;
+> +}
+> +
+> +static void bnge_cfg_one_usr_fltr(struct bnge_net *bn,
+> +				  struct bnge_filter_base *fltr)
+> +{
+> +	struct bnge_ntuple_filter *ntp_fltr;
+> +	struct bnge_l2_filter *l2_fltr;
+> +
+> +	if (list_empty(&fltr->list_node))
+> +		return;
+> +
+> +	if (fltr->type == BNGE_FLTR_TYPE_NTUPLE) {
+> +		ntp_fltr = container_of(fltr, struct bnge_ntuple_filter, base);
+> +		l2_fltr = bn->vnic_info[BNGE_VNIC_DEFAULT].l2_filters[0];
+> +		ntp_fltr->l2_filter_id = l2_fltr->base.filter_id;
+> +		if (bnge_usr_fltr_ring_lost(bn, fltr) ||
+> +		    bnge_hwrm_cfa_ntuple_filter_alloc(bn->bd, ntp_fltr)) {
+> +			netdev_err(bn->netdev,
+> +				   "restoring previously configured ntuple filter id %d failed\n",
+> +				   BNGE_MAX_L2_FLTRS + fltr->sw_id);
+> +			bnge_del_ntp_filter_rcu(bn, ntp_fltr);
+> +		}
+> +	} else if (fltr->type == BNGE_FLTR_TYPE_L2) {
+> +		l2_fltr = container_of(fltr, struct bnge_l2_filter, base);
+> +		fltr->fw_vnic_id = bn->vnic_info[BNGE_VNIC_NTUPLE].fw_vnic_id;
+> +		if (bnge_usr_fltr_ring_lost(bn, fltr) ||
+> +		    bnge_hwrm_l2_filter_alloc(bn->bd, l2_fltr)) {
+> +			netdev_err(bn->netdev,
+> +				   "restoring previously configured l2 filter id %d failed\n",
+> +				   fltr->sw_id);
+> +			bnge_del_usr_l2_filter(bn, l2_fltr);
+> +		}
+> +	}
+> +}
+
+[Severity: Low]
+This isn't a bug, but the commit message says:
+
+  User filters stay in software while the interface is down.
+  bnge_cfg_usr_fltrs() programs them in firmware again on open, ...
+
+bnge_cfg_one_usr_fltr() deletes a rule permanently in two cases:
+
+- bnge_usr_fltr_ring_lost() finds fltr->rxq >= rx_nr_rings for a rule
+  that is neither a drop rule nor an RSS context rule.
+- bnge_hwrm_cfa_ntuple_filter_alloc() or bnge_hwrm_l2_filter_alloc()
+  fails.
+
+The rule is then removed with bnge_del_ntp_filter_rcu() or
+bnge_del_usr_l2_filter(). After a down/up cycle it no longer shows up in
+ethtool -n, and the only trace is a netdev_warn() or netdev_err() in
+dmesg.
+
+bnxt_cfg_one_usr_fltr() behaves the same way, so this is only about the
+commit message. Could it say that the restore is best effort, and that
+rules which cannot be restored are dropped, including those caught by
+the new ring-lost check?
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+> index 58039e6d610ed..44637152b075c 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_netdev.c
+
+[ ... ]
+
+> @@ -2344,8 +2364,29 @@ static void bnge_hwrm_clear_vnic_filter(struct bnge_net *bn)
+>  	vnic->uc_filter_count = 0;
+>  }
+>  
+> +/* User ETHER_FLOW rules are L2 filters whose destination is the NTUPLE VNIC.
+> + * Free them in firmware before that VNIC goes away, as is done for the
+> + * default VNIC filters. The rules stay in usr_fltr_list and are programmed
+> + * again by bnge_cfg_usr_fltrs() on the next open.
+> + */
+> +static void bnge_hwrm_clear_usr_l2_fltrs(struct bnge_net *bn)
+> +{
+> +	struct bnge_filter_base *fltr;
+> +
+> +	list_for_each_entry(fltr, &bn->usr_fltr_list, list_node) {
+> +		if (fltr->type != BNGE_FLTR_TYPE_L2 ||
+> +		    !test_and_clear_bit(BNGE_FLTR_VALID, &fltr->state))
+> +			continue;
+> +		bnge_hwrm_l2_filter_free(bn->bd,
+> +					 container_of(fltr,
+> +						      struct bnge_l2_filter,
+> +						      base));
+> +	}
+> +}
+> +
+>  static void bnge_clear_vnic(struct bnge_net *bn)
+>  {
+> +	bnge_hwrm_clear_usr_l2_fltrs(bn);
+>  	bnge_hwrm_clear_vnic_filter(bn);
+>  	bnge_hwrm_vnic_free(bn);
+>  	bnge_hwrm_vnic_ctx_free(bn);
+
+[Severity: Low]
+With this change, does the L2 branch of the loop in bnge_close_core()
+still do anything, and is its comment still accurate?
+
+bnge_close_core() {
+    ...
+	bnge_shutdown_nic(bn);
+
+	bnge_nq0_napi_to_wq(bn);
+
+	/* Invalidate user L2 filters now that NAPI is disabled so that
+	 * subsequent re-enabling during open cannot read a stale or torn
+	 * filter_id before bnge_cfg_usr_fltrs() completes reallocation.
+	 */
+	/* Only the driver's tracking is reset here. The user filters are
+	 * programmed again by bnge_cfg_usr_fltrs() on the next open.
+	 */
+	list_for_each_entry(fltr, &bn->usr_fltr_list, list_node) {
+		if (fltr->type == BNGE_FLTR_TYPE_L2)
+			clear_bit(BNGE_FLTR_VALID, &fltr->state);
+    ...
+}
+
+The new bnge_hwrm_clear_usr_l2_fltrs() already calls
+test_and_clear_bit(BNGE_FLTR_VALID) and frees the firmware filter for
+every user L2 filter. It does this earlier in the same close sequence:
+
+bnge_close_core()->bnge_shutdown_nic()->bnge_hwrm_resource_free()->
+  bnge_clear_vnic()->bnge_hwrm_clear_usr_l2_fltrs()
+
+That runs before bnge_nq0_napi_to_wq(). So the later clear_bit() for
+L2 entries is always a no-op, and the comment points to the wrong place
+for the invalidation.
+
+Could the comment and the L2 branch be updated to match?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130055736.2306367-1-vikas.gupta%40broadcom.com
