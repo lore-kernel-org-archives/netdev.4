@@ -1,112 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155717;
-	b=4IMkWUte5CWvSKPAob8SINvLj9mZgh4coWR6bvg77HvhTJ9m1X9wATOwXp3VDtynmwku
-	 uqW5LM5zow1N1e8MioN4HCRAbMLNkkdKdoYAr1Kc+OQmWMVaPVmO7f7hGlXAp4XQWBOFq
-	 4ARLV0HuCu33NZANVcRJGmUOhUAKBPdhnCCJ6WpVcxj7prljDY76hBKJxKLZGkaLolUMJ
-	 j6dgFibvAwYurwk+Ce0t/Uc47B+B8tjEVRQsgDhG1RbMEcojeqKhisjhCTAmAzO+uPS5B
-	 zNLq5QI9a4iOtX73WOOsDQEjae2d6BWhcoq/xn1R4uqNVxRYcFGyis+ENjAjl3I6UpQ==
+	t=1796156455;
+	b=lHXngvXiBGEQD9yt+hGowQYmygRtE4ZHs8uvfdoWnJ6/ju8izrsUKGodrCof/Bohk9R3
+	 vft5IFyst8nZbxxmbYSymxeHVyOlilF0nbfGNON0QssRSnxTCaZ1NrfPWQl0SNPBQD7e6
+	 P4hNhV8kROgyfOSnVV0mST6P8a6W4TK8ckAXzdcnKb7Hw/UKrKSYiOXrn8Vc6u7/UW4Ca
+	 RVcPi+h0gJf8J3RWLeCInuyEd8n1hd1Qqxm8LpgOUr4UXCLLYu2e6zFDnOnFzdP5Rb++K
+	 p3rBskixSJg9sk/aEfY0ak1L/ZEqFndcaYCeV5x4XDgbIZ0hYQeh8qDZ/sQPuVcWU+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155717;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=nk3nCvwCPyrVVwuFQprZVUjWcr9JqzFiBEUth8gA6Sc=;
-	b=GtHvJHlJaxmqyQ89XmOqbQ5KgqnB+oqEah2kHdZxCnW+4RaEk5uBwb/zbSX+YZYtaxWn
-	 zDdDF+/q6neY6T/9rdAMW0e8UkUpWJhBy6tn/JHiixfxMwoIplwcMJZe0Zdi9KsKi6+R4
-	 /nUsWHGpycGgnr1nZUrH7ri7kZwNVG7gKcqDtF9TLyPvdsNydTaPGagfS6qIzGeL9KiJW
-	 X+pg0ZrqJggQWddc1KGEhNdJ3E8hw5grLc05Jtr7nRaXBDzrE/Qso8sxNZNng6MT3ooU4
-	 PEPYKN9Ihc3UWC3I+mYlTtNNdy5vrowCaVbAmHK1ComoZwIQNbNAzUfnQr9+Y+SCMdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156455;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iySETMU2FKuD3HAcsKCe2U6C6pVWm8c39fWhTH2e04M=;
+	b=f0awzGpNUq/A89/iEaBM3TCjoUri/AJaAo1WCTuyW/Rx+zOK7xTvllmmNm4zbBhAJszc
+	 YhJOYEr5UjCArpDAvu3yKygYcIBvqStZuxLztK+jOSjE9dnsqyNHr/+TJ3qWOQQU4Qxks
+	 fTieluEE05X7Omtwqe9eRZR5Zj5L1VJwTavtO5CX7aeDT3x9rDfGoAAJA8CcS76Sj1wU1
+	 GQPJJSb6PlWt/8/VmmSaz9G6FtFnG4Vn+W+Y+5NzwMPbfkaFH9xsrOZgjT/DOehbglhYM
+	 nVcw/k+nYGYKlCa1isTeSBJrBot+7dHO3Yx+JPzZ8mhdkBCXqMZ6uj87YjBJj5AYCbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pgjcyJnr;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T3azGXxw;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JtzdSk01;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C3C606A322
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:08:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C3C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11F7606A322;
+	Tue,  1 Dec 2026 20:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F11F7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pgjcyJnr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T3azGXxw
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1JfUeE2351795
-	for <netdev@vger.kernel.org>; Tue, 1 Dec 2026 20:08:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	nk3nCvwCPyrVVwuFQprZVUjWcr9JqzFiBEUth8gA6Sc=; b=pgjcyJnr6acQqt8l
-	wCQFa9EWNVGgVm/Fvy4Koea0T44rEvZU/rC/0jS4caKhhLTC2SMo0Ct3ydJpQrfa
-	0Pn33nII6stLXyCk7xYTZAWfWAgBUhXKfmi0FyvS+95os6oDDQ8ZpCpmRW018BvG
-	dYrxp73eVx20NRWZQCjolYAwrAE+Ftl6Aw9OVykuewtewjksHRPIO4ECWuGMVlPJ
-	Bwi7ftjkROOFH9R0oB/d45HzsuZZq4I6JerEgp66Xccu82hOv4gDZeAihhnTO9IA
-	C44SNkg+uL3QrqE7AVgSlGWeraXoBz5MHsGP+mbpSXZQOEH6tyX3a/cIw1TBj18Y
-	kXjDbA==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9g396-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 20:08:35 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-139b62317d0so16978152c88.0
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 12:08:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JtzdSk01
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796155715; x=1796760515; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nk3nCvwCPyrVVwuFQprZVUjWcr9JqzFiBEUth8gA6Sc=;
-        b=T3azGXxwJTYXARVlZHv8Jf2F30x1fgnpJxWGlTJbAI48h5Pv6oVtax1dsohfl7RlgD
-         WsEP1qi3mSji4tCW+zY8E7aI44iE6vZJerk/BmnGiV/Z+n4ShDsf4n/7PvgxpgpHSOPB
-         nam8WONOjnuM6/aXkOpc9W9hQY9UXBHNV+MSV9Lmgmh0cOX4sLZWoxOck54FgU9vIcQg
-         EFQb1aHK+7WVl0n9mxnRQ9Ee0mc+Nrp7KbHvBU6RM7RJcUsujjEVLdRGhu1UTZzEWzkU
-         omYG0a6KU1Mave+3Sm/xViDRzJKrE01vc44/zox4UANNormGSiLXdbkO+fknELEVwMR6
-         fqEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155715; x=1796760515;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nk3nCvwCPyrVVwuFQprZVUjWcr9JqzFiBEUth8gA6Sc=;
-        b=rz4pbEvYpcwVvupnd6Jua9cmVEHS3+dPzRgPZtGBJ1CdtwH/NyuqX4A0WRsAM9J1bZ
-         xPg4mlAJyFKfx+7Z62thOdJ+MKFR4TnIN1NASo3uM7ROOAXM1M7O+HEj/K8eMRP/z29g
-         IDI4SKvE4fZdoET/r8q9PnqASdYrdXex07NSd9quLwoEQFrC4+n0Da5NX8ANWRvLw1xP
-         oIJmaXRPMC16QFWlMHBcM/FQFRPcD46Vep/ihcS/pxw7aEtxARdej3w0VF6sQ3Txc0ez
-         OtYxNANEwOuxLga1ENwbfEInT7E5StOO0BhSJSbVowkO1UurqhE5eykPf50nYCHhAkub
-         /Cdw==
-X-Forwarded-Encrypted: i=1; AL+hErHMDgUxQlZyxJfu8dWFoOzntiKo0l8D7POz/rVwNRFGqueKwv82fR65dkw/anj1ecrCUGtBfkY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+G4dnnJMBfo1kMAjtKs5exoO3ISY4eVjeEBnNAaOJv3AefNzVU
-	W/k9F0fFtF5GDjs4jTYeY1RWsPmJ123KAf69bDszcjWylkqa9oQEqZzNqurR9L2lcBB+ACfaZT9
-	qh3i4eWIuyFa788xXchTa/vfy9AgfkJUUJY8pXVuuSpdpNHmVvKKy7aFnya0=
-X-Gm-Gg: AZFdTZd7T4y2ESpdd02WFn0XCGNuiF7gfMGAgkcDGTDScldhfuzLJ2Vinj9gzLVyQfP
-	wyASsFAyYld8ZiQ73PBjIG3SB4j/p7J69b1LuakpmHCEb6flb+7fdV1ZflomyOIXynn72UhoPi4
-	XeAECjRRJ7t7PI1DRN7mWeG5muU7DcOGPAfwDvFmnWYSPLMh42HHw5OyX/ct1BMUkqfhV4uwEb6
-	8y5Ue5UJ99dgrIzJvkqcM+gwqQiKJoorcLS1vkBAQDhhpqSuZ1MmJ7DIDTVWxUJkMPA2hzbC0P1
-	6khFEvBxK01+H/PLfWmkpOndJjybL5hQuxOWv0GwNRYoi6FANkdup1P7hn//KfYAPezSUDn19iR
-	4R5mMdZNuDEAPWjxSKpXPyRX01qbgmC/DSsUlRd/viFLhbRt0dAEn4qWgahSxgLhML7ZOcDYaQS
-	0MKH4HKnnU66J5jCq0Nl5qUZjhv8R6f4GBOxWN
-X-Received: by 2002:a05:701b:2504:b0:1b5:b252:cd68 with SMTP id a92af1059eb24-1b5b252cfe1mr7522273c88.15.1796155714360;
-        Tue, 01 Dec 2026 12:08:34 -0800 (PST)
-X-Received: by 2002:a05:701b:2504:b0:1b5:b252:cd68 with SMTP id a92af1059eb24-1b5b252cfe1mr7522251c88.15.1796155713803;
-        Tue, 01 Dec 2026 12:08:33 -0800 (PST)
-Received: from [10.71.45.247] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm79555087c88.11.2026.12.01.12.08.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 12:08:33 -0800 (PST)
-Message-ID: <298724c9-749a-46b7-94ae-4896d1df4609@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 12:08:31 -0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796156455; x=1827692455;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iySETMU2FKuD3HAcsKCe2U6C6pVWm8c39fWhTH2e04M=;
+  b=JtzdSk01xlUxcXxQG8P7GuvKBqWbhQcTt7QHlkm4mj0MHu0Mc+XplpRW
+   qxd8uB3NApqOvN3eAqmnfwPOVYyhIk4/euBH16el6oocj0oX5NTTW+KJV
+   pIgIu3LXX3gfdfGJbVUgl/A+4iuCO47Sb9IfzgoOP4bN9OjdgGnTc2llL
+   qqXoArkmwuOiOVbYghoMrGT+/wIVE9g3AZk3iRpymNYENOCFmehsOWIlX
+   vaGIfZ62Xno9zST8+M7RiOMJJny7qfIAQ4yyW4nY602PkekXPtlA0v7Zj
+   7kBxek5ckWrYBt7jmmmBAEP1SCy/oM4j3rREvKRea6F01f7ZRFDFw2sap
+   Q==;
+X-CSE-ConnectionGUID: 4LY26dN0QfuvyoZ1jjpezQ==
+X-CSE-MsgGUID: ZcCEa1DTRjGmzl8oe/3xNA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4898597"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4898597"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 12:20:48 -0800
+X-CSE-ConnectionGUID: YzyTF1dgSf25NpyGkWZpsw==
+X-CSE-MsgGUID: lAg2M2KqQECGedEhdu9gNQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="15070530"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 01 Dec 2026 12:20:42 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYUL8-00000001don-1MYf;
+	Tue, 01 Dec 2026 20:20:38 +0000
+Date: Wed, 2 Dec 2026 04:20:03 +0800
+From: kernel test robot <lkp@intel.com>
+To: Christian Marangi <ansuelsmth@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Ahmed Naseef <naseefkm@gmail.com>,
+	Joris Vaisvila <joey@tinyisr.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration
+ logic for AN7581
+Message-ID: <20261202041619.Ya62giqM-lkp@intel.com>
+References: <20261201134415.137116-6-ansuelsmth@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,114 +98,250 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 1/3] net: stmmac: separate the TC count from
- the queue count on XGMAC
-To: netdev-bot+sashiko@kernel.org
-Cc: j.raczynski@samsung.com, maxime.chevallier@bootlin.com,
-        andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
-        alexandre.torgue@foss.st.com, netdev@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, cs0617.lee@samsung.com,
-        k.domagalski@samsung.com, k.tegowski@samsung.com,
-        abhishek.chauhan@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-        sarosh.hasan@oss.qualcomm.com, hongmei.xu@oss.qualcomm.com
-References: <20261124000415.4067701-2-sagar.cheluvegowda@oss.qualcomm.com>
- <179556536060.3135.11757028491068273686@kernel.org>
-Content-Language: en-US
-From: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
-In-Reply-To: <179556536060.3135.11757028491068273686@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: uaXBteDePEPRZGKhn839000CVZVT_ghH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4MCBTYWx0ZWRfX9LZ4HJkL9xpV
- CYN//plg83Z42kh/qGlfz1gMIw66/JvWTj5RjUoGSLt1G+ZrWdYkCtyKfEn1/meT4str4DOHx4u
- Me8YnyLnaOknU8bwYc3WJhtV2+kL2m0=
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0f2943 cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=Q-fNiiVtAAAA:8 a=4RCeGqM3aLfek5yyp6AA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=vr4QvYf-bLy2KjpDp97w:22
-X-Proofpoint-ORIG-GUID: uaXBteDePEPRZGKhn839000CVZVT_ghH
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4MCBTYWx0ZWRfX+nkYN253rNMZ
- 60Z7Vm8cB055ijjKwcz0s/UdhXIWdDwqCFaRhH1JdMtmXCdqq9x4245mr+lbIXjJFBGZG0VmgET
- S/XHj4ShB5ovElfRRI4sx05bzNJpVp9ELzVEURRpGrnlbtNgkP4sHBZjtyp/BJM84lP1AP7V6xo
- 3dFD1K08iF2ADKv51D2jGVpfwwegeILbvz38j9yfKKMZvxkoNxGc91AUm0GznjbqpwjY9D0kocs
- CdkiLUm0teZ6TK8asjNEvlCVYhzW3XYfTD+SCk9BfLZSGs3sXKa3TR0ZGhPfaIcfUVD12WraEuQ
- 3ZwV2sy+XIVQor3BWZcJwQjb+HkOO1AvelyAG5M80otYWNVzV/RwDXIsHGslrl93sUYa3ozAPZN
- M4jcZGOhdqypTrJLa+M4q0bVLoC5d+LbYlfGoF8Qbf4is2ROn2TKp52GbUWqAFiaLCMmUQOf8T0
- kR3pnNX++HRJyQocteQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
- malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010080
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201134415.137116-6-ansuelsmth@gmail.com>
+
+Hi Christian,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on net-next/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Christian-Marangi/net-phy-mediatek-move-MTK-GE-SoC-registers-define-to-dedicated-header/20261201-144202
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261201134415.137116-6-ansuelsmth%40gmail.com
+patch subject: [PATCH net-next v6 5/6] net: phy: mediatek: add calibration logic for AN7581
+config: arm64-randconfig-1000-20261202 (https://download.01.org/0day-ci/archive/20261202/20261202041619.Ya62giqM-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202041619.Ya62giqM-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202041619.Ya62giqM-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/net/phy/mediatek/airoha-ge-soc.c:1533:2: error: call to undeclared function '__mtk_tr_write'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    1533 |         __mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
+         |         ^
+   1 error generated.
 
 
-On 11/24/2026 4:09 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 · High: 2 · Medium: 1 · Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [High] The patch limits the CBS replay in stmmac_configure_cbs()
->   (stmmac_main.c:3560) to stmmac_num_tc().
-> - [High] The patch limits stmmac_mac_config_tx_queues_prio()
->   (stmmac_main.c:3622) to stmmac_num_tc() because TC_PRTY (PSTC) is per…
-> - [Medium] The patch is meant to stop the driver assuming one TC per
->   queue on XGMAC, but the register that actually assigns a queue to a TC…
->
-Hi,
+vim +/__mtk_tr_write +1533 drivers/net/phy/mediatek/airoha-ge-soc.c
 
-Thanks for the reviews of all three patches. I went through the Medium
-and High findings against the code and agree with them. This one reply
-covers the reviews of 1/3, 2/3 and 3/3.
-They share a single root cause: on this hardware there can be more
-queues than traffic classes (for example 12 queues and 8 TCs), while the
-driver assumes that queue N is TC N. Raising the queue macros in 3/3
-exposes that assumption in the CBS, mqprio, TC priority and queue to TC
-map code.
+  1424	
+  1425	static int an7581_phy_config_init(struct phy_device *phydev)
+  1426	{
+  1427		struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
+  1428		u8 phy_offset;
+  1429		int oldpage;
+  1430		int ret;
+  1431	
+  1432		phy_offset = phy_package_offset(phydev);
+  1433	
+  1434		if (phy_package_init_once(phydev)) {
+  1435			ret = an7581_phy_package_config_init_once(phydev);
+  1436			if (ret)
+  1437				return ret;
+  1438		}
+  1439	
+  1440		ret = airoha_phy_calib(phydev);
+  1441		if (ret)
+  1442			return ret;
+  1443	
+  1444		ret = airoha_phy_auto_select_transformer(phydev);
+  1445		if (ret)
+  1446			return ret;
+  1447	
+  1448		ret = airoha_phy_tx_amp_compensation(phydev);
+  1449		if (ret)
+  1450			return ret;
+  1451	
+  1452		/* RX setting for 5R_TXMR before AN setting */
+  1453		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
+  1454		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x5555);
+  1455		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0001);
+  1456		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0000);
+  1457	
+  1458		/* Long Loop Reach setting */
+  1459		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x11, 0xff00);
+  1460		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x202, 0x2310);
+  1461		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x203, 0x0025);
+  1462		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x204, 0x2310);
+  1463		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x205, 0x0025);
+  1464		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x206, 0x2310);
+  1465		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x207, 0x0025);
+  1466		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x208, 0x2310);
+  1467		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x209, 0x0025);
+  1468		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20a, 0x2310);
+  1469		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20b, 0x0025);
+  1470		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20e, 0x2310);
+  1471		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x20f, 0x0025);
+  1472		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x210, 0x2310);
+  1473		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x211, 0x0025);
+  1474		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x212, 0x2310);
+  1475		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x213, 0x0025);
+  1476		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x214, 0x2310);
+  1477		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x215, 0x0025);
+  1478		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x216, 0x2310);
+  1479		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x217, 0x0025);
+  1480		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21a, 0x2310);
+  1481		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21b, 0x0025);
+  1482		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21c, 0x2310);
+  1483		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21d, 0x0025);
+  1484		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21e, 0x2310);
+  1485		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x21f, 0x0025);
+  1486		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x220, 0x2310);
+  1487		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x221, 0x0025);
+  1488		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x222, 0x2310);
+  1489		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x223, 0x0025);
+  1490		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x226, 0x2310);
+  1491		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x227, 0x0025);
+  1492		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x228, 0x2310);
+  1493		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x229, 0x0025);
+  1494		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22a, 0x2310);
+  1495		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22b, 0x0025);
+  1496		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22c, 0x2310);
+  1497		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22d, 0x0025);
+  1498		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22e, 0x2310);
+  1499		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x22f, 0x0025);
+  1500	
+  1501		/* RX Setting */
+  1502		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3c, 0xc000);
+  1503		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3d, 0x0000);
+  1504		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
+  1505	
+  1506		/* EEE setting */
+  1507		phy_write_mmd(phydev, MDIO_MMD_AN, 0x3c, 0x0000);
+  1508	
+  1509		/* RX */
+  1510		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x41, 0x3333);
+  1511		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x44, 0x00c0);
+  1512	
+  1513		/* 10M settings */
+  1514		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a3, 0x00d2);
+  1515		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a4, 0x010e);
+  1516		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27b, 0x1177);
+  1517		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27c, 0x0808);
+  1518	
+  1519		oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_1);
+  1520		__phy_write(phydev, 0x14, 0x3a18);
+  1521		phy_restore_page(phydev, oldpage, 0);
+  1522	
+  1523		phy_write(phydev, 0x9, 0x1e00);
+  1524	
+  1525		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x2114);
+  1526		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
+  1527		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x0000);
+  1528		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x2c63);
+  1529		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
+  1530	
+  1531		/* EEE set because power down can't set tokenring */
+  1532		oldpage = phy_select_page(phydev, MTK_PHY_PAGE_EXTENDED_52B5);
+> 1533		__mtk_tr_write(phydev, 0x0, 0x7, 0x15, 0x0055a0);
+  1534		__mtk_tr_write(phydev, 0x0, 0x7, 0x17, 0x07ff3f);
+  1535		__mtk_tr_write(phydev, 0x1, 0xf, 0x0, 0x00001e);
+  1536		__mtk_tr_write(phydev, 0x1, 0xf, 0x1, 0x6fb90a);
+  1537		__mtk_tr_write(phydev, 0x1, 0xf, 0x18, 0x0e2f00);
+  1538		__mtk_tr_write(phydev, 0x1, 0xd, 0x26, 0x444444);
+  1539		__mtk_tr_write(phydev, 0x2, 0xd, 0x3, 0x000004);
+  1540		__mtk_tr_write(phydev, 0x2, 0xd, 0x6, 0x2ebaef);
+  1541		__mtk_tr_write(phydev, 0x2, 0xd, 0x8, 0x00000b);
+  1542		__mtk_tr_write(phydev, 0x2, 0xd, 0xc, 0x00504d);
+  1543		__mtk_tr_write(phydev, 0x2, 0xd, 0xd, 0x02314f);
+  1544		__mtk_tr_write(phydev, 0x2, 0xd, 0xf, 0x003028);
+  1545		__mtk_tr_write(phydev, 0x2, 0xd, 0x10, 0x00000a);
+  1546		__mtk_tr_write(phydev, 0x2, 0xd, 0x11, 0x040001);
+  1547		__mtk_tr_write(phydev, 0x2, 0xd, 0x14, 0x00024a);
+  1548		__mtk_tr_write(phydev, 0x2, 0xd, 0x1c, 0x003210);
+  1549		phy_restore_page(phydev, oldpage, 0);
+  1550	
+  1551		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x120, 0x8014);
+  1552		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x122, 0xffff);
+  1553		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x144, 0x0200);
+  1554		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x14a, 0xee20);
+  1555		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x19b, 0x0111);
+  1556		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x234, 0x1181);
+  1557		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x238, 0x0120);
+  1558		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x239, 0x0117);
+  1559		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x2d1, 0x0733);
+  1560		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x323, 0x0011);
+  1561		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x324, 0x013f);
+  1562		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x326, 0x0037);
+  1563		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x268, 0x07f4);
+  1564	
+  1565		if (shared->transformer_type[phy_offset] == TXMR) {
+  1566			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0187);
+  1567			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cc);
+  1568			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
+  1569			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0109);
+  1570			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020b);
+  1571			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0202);
+  1572			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
+  1573			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c5);
+  1574			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c2);
+  1575			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0309);
+  1576			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000e);
+  1577			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0002);
+  1578	
+  1579			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0880);
+  1580			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0880);
+  1581			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0880);
+  1582			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0880);
+  1583		} else {
+  1584			if (shared->soc_pdidr == 2) {
+  1585				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x269, 0x1114);
+  1586				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26a, 0x1113);
+  1587				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x26f, 0x2000);
+  1588				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x4c88);
+  1589				phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x272, 0x0c2b);
+  1590	
+  1591				/* 100M sharp */
+  1592				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
+  1593				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01c8);
+  1594				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
+  1595				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
+  1596				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0208);
+  1597				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
+  1598				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
+  1599				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03c8);
+  1600				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
+  1601				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
+  1602				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x0008);
+  1603				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
+  1604	
+  1605				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0885);
+  1606				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0885);
+  1607				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0885);
+  1608				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0885);
+  1609			} else {
+  1610				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0190);
+  1611				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cf);
+  1612				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c0);
+  1613				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0030);
+  1614				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x020f);
+  1615				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0000);
+  1616				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0318);
+  1617				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03cf);
+  1618				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c0);
+  1619				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x09, 0x0230);
+  1620				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x000f);
+  1621				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0200);
+  1622	
+  1623				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0003);
+  1624				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0003);
+  1625				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0003);
+  1626				phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0003);
+  1627			}
+  1628		}
+  1629	
+  1630		return 0;
+  1631	}
+  1632	
 
-CBS shows it most clearly. The shaper parameters (send and idle slope,
-high and low credit) are written to per-TC registers, while the queue
-mode (AVB or DCB) is a per-queue setting. With more queues than TCs,
-several queues can end up on the same TC. The user names a queue in the
-cbs qdisc, so the driver has to work out from that which TC owns the
-shaper registers to program, and which of the queues that share the TC
-have to be switched to AVB mode. Today the driver only has the
-identity mapping (queue N is TC N), so it can program a queue's TC
-correctly only when the queue number is below the TC count. Beyond that
-it would write TC registers that do not exist.
-
-Fixing this properly needs a defined mapping from queues to TCs. On
-Hyper-DMA (DW25GMAC) parts, virtual DMA channels, physical DMA channels
-and traffic classes are separate objects that are mapped by the
-platform, and several channels can share one TC. The Hyper-DMA support
-in the BCM8958x series from Broadcom (v9) uses a 1:1 mapping, so it does
-not cover that case:
-
-  https://lore.kernel.org/netdev/20260402213629.1996133-1-jitendra.vegiraju@broadcom.com/
-
-Rejecting only what does not fit would add checks that get replaced once
-a mapping exists, and the series would stay half done. So I am not
-going to respin it as it stands. I will rework the series with the
-queue to TC mapping designed in, fold in the smaller items from the
-reviews and repost.
-
-pw-bot: cr
-
-Regards,
-Sagar
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
