@@ -1,153 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.61
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796090439;
-	b=KxbBBDjjx02WSUaDAlYxV4a1svTIMNqA7oycrhZSqRsoyvK0YYtsx29geDiypK6657MP
-	 NjpAic7NZiFLfE59sej6PBBpiYRbOuLJJaL1UZASnT3Dzd0kLIMZ4R3hix42Duy5btUa3
-	 eLKfQvYbTK524IgNdEqGMTbKYh043wag85jQVoQ+mWHXuvWIHQzOCWlez6+THIQ9axa0U
-	 JYbWTKS1KLTniUbsiOG7CMYTxGx4+agcsN3aGc+OMoGCnpRzW2TbJ788Ak2FktgtNKjfB
-	 btmrfJHHf/ncutApsNe4K/Zix95wZCkdqM1wZNtjcxrFQIo9Lx6A+VfWzSgGjOM5kDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796090439;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=E0gs+RVNohT1k+eBRjI/YgUUbPyUKOe3HftC+dLsD+E=;
-	b=um7vSLuAoia08eSFP3FaOc+rztZ1ZxylGP3shIE8rQMc/gC60zui8tCFcj/vKdSlZt8o
-	 sZNru3h/IaXOu6Kn7TW4aVMD6iHOx43VqjETQzChgRFUohvD4B+EBTuZ8eyuqqa1gy7q+
-	 jXu7XODfrXreLUxTC+PU4yox41jJmwXdtKssltH4MQzFycHOEDy+QoOUV8GRA1AS3ayDg
-	 oLdmFwImMD6zb1xTQCKbjfhwigCxhDmr72OWJMWD6dzQnDjysH5ZuUnKEQ1Db677MRtJi
-	 2jKcxbeBKsuzfA0KXSGXJBWLu5hUct+QtFFeCkUZW9yAMaOo24VJuximUfl8Nw3BI/w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=BON6EgJz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.61
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013061.outbound.protection.outlook.com [52.101.72.61])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796091341;
+	b=QYkGwqgonz5QV2+3bD2VrHCKOf9DI5NNN675FRRfDbqD6nDKDKQX6hrw3LxGDRBnsi0m
+	 uiLQsZsdhig0Q4OEsWM/4qpSDz/Bt/qNd903cLnKuXNcGdNKMJV4julQ19wmfE4NgXk7Z
+	 TMrgYbGere4/qJE6QCHg03z4T77THPBpni3jOrviQNZPbW7DqHh0atOHwgDMP5fWsH1XY
+	 qDcjXBWxuwIkLiPtk2xvS92ryqBMNVzWesx31Mw+j5PhMdGuS1+hE91VhaLFDfjCDjPMG
+	 YEcNT8kLIVvpYValbSl4PHqz1seUPLZ1dmZ7BoT/iBHVd9oRxkEtoCQ4GiuSDjuoxMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796091341;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=0BUWca6QX1QZx7cl6wFi1n5aikvrUB/6tkuTqI3zwhA=;
+	b=fxvMNbcldILMwG2Izq5bcQBxTqFZq7rK7OEkkjkqSVMPBgOJK/TYgMUv6+BZiVFPLh61
+	 kiVubzBwSX4q0fGvzMYLYssCs4h/lH68pj3305QL8NEWDhwYtlTu+0yfPNyM9FyVwik+e
+	 Nupwg+NSOHdBBCD0B/b60uAzkmp+d4jR8dOu0wg+mpnAi/jyT3rfxRmAQyecws90ndnvt
+	 9jgeK+aFuZJMwvZhb+3P+je+xasDWRpRd0RHTqPtS3P/uOonc05eFmj/0CKiyczE8im6/
+	 pBrfn0j1VylAsykUPOzrgs8eSnkXRxXip70uwXLBGllX+1MLRwsu5CzupHJyE6ZwH/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNnPUZhT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BA0606A31A;
-	Tue,  1 Dec 2026 02:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58BA0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6B8606A325;
+	Tue,  1 Dec 2026 02:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=BON6EgJz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=zHdDz4q8WKmNt1yFdxVF7ru+ArENMeUgdRbnUe+3x+M+AKBt9sUPG8Bw074yIgWEWo4fHxcmiHg0uVPCmNYb/O4RGOGnPueMVTPuQpDAV4riZldqvrNBQVTISRW5Q8YJM7m1VqPhNXrwzvLtidmLBikAq1yffzii443QqddDQN1h6F9prcFgFZFtgBUaY2zqR/vhdLhLxSVHc1qpx1ruBCDYRRf5tHLtO1MnDinQ2jPpiQCG0XD/aAuoZNX3Y2bI2EbaifIhW+G+1k3y/gHPwFK0b8H1U/6adEZb9CWSdvjUG5zzuXkXsuCAd0RyggL4w7srX1rmxxkPovYcq6S56A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=E0gs+RVNohT1k+eBRjI/YgUUbPyUKOe3HftC+dLsD+E=;
- b=N57LJphqqUlYJM/4/EyIB0hKMaUlw3I1siCbv7SCki91zS8rO1sFj71sKtEtw7XL+KzYGk3f9+C5ZZRjeuqxzaSmiP9i+2Y9a9ANkGVr/CpOlNtjEnt6QGeDBw2zFhoqaLVBNS5dHGYjJQzBIMCB4Hxu6V1+dToQBwWri6v5UAF6ivUMDUvVKR4cY5X5ijm/moTJRIRLnQWEZd0yowxyqOXc73vhvkR4PD/qiD/rruFGhqDu5FRr6OlEoj99QTKcRm8ieOONliQ+9ynX598udlIi64dQfQpRADfZVcySRdtsIpToXduz2Md6R9q1sfxob4dr04M5esAUUAzqBM/umw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=E0gs+RVNohT1k+eBRjI/YgUUbPyUKOe3HftC+dLsD+E=;
- b=BON6EgJzMk0qMLqs2P6VkjkzYX8+nQYIzDn6XvjXDoksBkexXg89PgPFeUFoJg3t5nC1OssoBEsrgAU01BUB+UwDGX184TdSgw4JjfoiUskilw/cJDzk5w/SVB/Fc4A8HjyoA1AAh0x+iioWwv36LR8oL51pG/VkQ9agIJh8Ab4H3RlJZeA6Pq0AFVOW4PaI78ZhVKRVK1Cqb1iHTCiT5ThaMsaHFxWN0BSxued2qyRx5z7Xk+9NAhpaMSfKIthVs1ca/icZCQqibMqAovsorgMHYvPd1vGXkwOKLO9cZ3xxqTCPWIiTsSwaxty1wEaiSe0BVNtILuWsZL5lJ9nfSA==
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
- by MMZPR04MB12604.eurprd04.prod.outlook.com (2603:10a6:190:10f::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 02:00:36 +0000
-Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
- ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 02:00:36 +0000
-From: Wei Fang <wei.fang@nxp.com>
-To: "Clark Wang (OSS)" <xiaoning.wang@oss.nxp.com>
-CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Vladimir Oltean
-	<vladimir.oltean@nxp.com>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Richard Cochran
-	<richardcochran@gmail.com>, "imx@lists.linux.dev" <imx@lists.linux.dev>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Clark Wang
-	<xiaoning.wang@nxp.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>, "Daniel Baluta (OSS)"
-	<daniel.baluta@oss.nxp.com>, "frieder.schrempf@kontron.de"
-	<frieder.schrempf@kontron.de>
-Subject: RE: [PATCH net-next V2 4/7] net: enetc: add i.MX952 NETC blocks
- control support
-Thread-Topic: [PATCH net-next V2 4/7] net: enetc: add i.MX952 NETC blocks
- control support
-Thread-Index: AQHdflSt6oeSF3XxMEqvuESzMa96GLdHcVRg
-Date: Tue, 1 Dec 2026 02:00:36 +0000
-Message-ID:
- <AS4PR04MB93386AAFEF068C4FFB63B727884D2@AS4PR04MB9338.eurprd04.prod.outlook.com>
-References: <20261127094729.1061755-1-xiaoning.wang@oss.nxp.com>
- <20261127094729.1061755-5-xiaoning.wang@oss.nxp.com>
-In-Reply-To: <20261127094729.1061755-5-xiaoning.wang@oss.nxp.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Enabled=True;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SetDate=2026-12-01T01:55:09.0000000Z;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Name=NXP
- Confidential;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_ContentBits=3;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Method=Standard
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|MMZPR04MB12604:EE_
-x-ms-office365-filtering-correlation-id: 16b35193-8a7e-4622-3f9d-08df4f4ee427
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|19092799006|38070700021|10067099003|11063799006|56012099006|18002099003|22082099003|4143699003;
-x-microsoft-antispam-message-info:
- n+Qp+dV+J4Z6YrbRzV4MdorwyY9rpvDaceDq+wALgvI+X+6OjDDOLFLarKqEx2bFEpXtg0cJTBeG8pQxoL77WNmOupubUpSBvlW+xRCsuBMJ8SSX7loLvPpCWTquOubKywcT6zfD9VoJ3s98LmRdeTrj1iZGM5ohkDVH7Y9iQDlKh8prKwwvHMA7k79Q4PSRrOLh/KgEtOKR8LAQpKWUtqWYrBowguMO4kQSckdURzfBD614QfCZ68o3UtuntOmOlr5dVqVpaxgbcWF5q6as4xt6fgy9VyDh3cTM/PkVHJy1wTeAjc7NHvcTexzeKcuCy6uVUIQLBjhxs0AnmsXRYVkNtn7g9UZK8Uoa5Zear+qn6qiXjwynFnWV2U1OK7+ShCc4QImvDX9tiF0Dv9DWuF36CE6avErqdjI/IJe7NJGHO89XmGdR0yTsoX2WJKk/wNC+AngJnNDQ1WOaSDZYnd0PjRPOaUEjpxi41oWdsQzkeS2EgyZDbud5p65zy5bmqR3vGFUuKlQZJKIhvsyQA8DwYi0e+hFuKHb1+6BRopli1uNjnBnTZv8nOlGvTuqFTRSE9JX5FMhyGzI9iPCpLdU2rZoXc0ZnT+CJ+MXzNWw3eILFCHN51VIxcCJhF2pQdPPQkot1ZTFCOlKWFMCyjD6l080rT/we9kTd+8NGYad2FyipRB9Zgap9nFWoOKEQzqfmEAjV2IqoEJQWJdMOmQSj1jyJt/sobu/ubajTrFY=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS4PR04MB9338.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(19092799006)(38070700021)(10067099003)(11063799006)(56012099006)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?A6XgGKS83e0cUWkipDL6GT8/6mBdXjSCA1aEg+xteK3RKlQPljv2wG9BMUll?=
- =?us-ascii?Q?855ZfX0Uq+JF2DfBYWXQ/Bokevyqub7ytUBwFE5kC0dA1xhbudUJcs7mjnK8?=
- =?us-ascii?Q?0XdeXllX0JKkDiPwtTrdLzDwy9iz35aFvi6G4fSbEkmzkTieGQk8IabL8e63?=
- =?us-ascii?Q?8//n8IcV1DM1bPcBUxt2ZPIfFK1DvCtOlSsGBwpw1PZPf00Q9xAiNKH8juf8?=
- =?us-ascii?Q?APzCUsdI6SJNYLl7gt9WMhkcC7YtfHckffJjvjbfF4Kt8njLY4wJm+h6nb9j?=
- =?us-ascii?Q?bjhHeJ0tQhqNCjuM4J4ECHNP6N8BCe9r5avJyc7M/kmgSTURrBYDhQrY8NHy?=
- =?us-ascii?Q?epcQ2HwLA9vMOv8RgXo1yCu0r0RqeBNWMHEO+J8ApWWQc+ujmQTU7rd7cL+B?=
- =?us-ascii?Q?uapwkM/EBqKjxe2834cP1lIyq8mYwBl2aIXZ052GbKlkTbX1BF3mZEBUnwKs?=
- =?us-ascii?Q?VfmJp/j6+vZkI0TcUl5ApqE0tRrYCqbtsyt63Xg+4ZlZGspNtv7EfmSNKIDy?=
- =?us-ascii?Q?HPBwcB7HuNqErNZDwaQjWsyV875G5YPJHbA+sMhNSUhoI8Wt98jrHN2bKLwj?=
- =?us-ascii?Q?6hHiAJaUwzYld2b9cRlvjNrbP35DfomMubwV306ecFE6RQ0rlmKx2NK55atv?=
- =?us-ascii?Q?BZghu2XpBaR+aKb8QiSlPNO8TI9g7gJ/zL0NmT0R0SUKrSsKSnKtQNHGKN0K?=
- =?us-ascii?Q?wDk0gfdhxqG0iKp6h+zD1XYyEFl3jZVKrwYxo6LqTvrhI/blPG66pBNdLEhZ?=
- =?us-ascii?Q?lQcEzY4jn6mr5PYAgPgLxTR4ambyqm9bwJwxKv2COV5hhlUDPmN2Kas+GJZI?=
- =?us-ascii?Q?jo9ep9GIe3bRERz8x5FxB5fc94fX+rDqZUuXzUOTSF831XPk23Zm/jWSYP5X?=
- =?us-ascii?Q?IcOd9vpyAtBAGhl7mdV4fVV2Aiogc9QAz5FkJTtGsR9C0rJ1Ymlac7p3jRc5?=
- =?us-ascii?Q?i7onqK9IvkE766NDNwCs+w2BG0bm0Gp1M2PmR46CNl3/6zd3H40Q82uPTqbu?=
- =?us-ascii?Q?Y4cmZxwG7WpbbP2CLetQqsp1D3CQPT2EDW7a8VnoP9qz7UqEOwBcgMHOFD1i?=
- =?us-ascii?Q?Otmxpx1GHVR1kf+SluDX8FS5ZX49pAHvv5xOLFZg78QScAbdHltiyC79kTO3?=
- =?us-ascii?Q?3+AFZWUi2GaYBDOWI+Q91r1UdGTfntqmtWT3SyehDP3OpYjp3029NhitKNkC?=
- =?us-ascii?Q?7vbruWdAfgomksolM/T3gEK8GfLdQh8s2Rv9+3sekknRi/CgJnaXK/ixrl7G?=
- =?us-ascii?Q?I8ZnkVTdDKXKZz2IxKrYmpGBKxMkSGxsJ/BFdAjYY8v45zcvlK+Dxw1/RbwY?=
- =?us-ascii?Q?UDJIwW77FioCp4VxHAnXuuHHICk4wHVGj+Cf8OeXp6yimAlKc6KYeGVa8cif?=
- =?us-ascii?Q?JCOEBgIx9T+SMBny06NEiDTp7bZkpU8E3zG88tOFaCH0cCprSyxXJcdWQDPZ?=
- =?us-ascii?Q?GHRVNZdyjp1y6gXjzlp7mVCOqX4+bK8w8HyW4ytESnMXYNBxQU9gwt8SqyUW?=
- =?us-ascii?Q?SOXT0ld0SepKYXkoF2Kfo3Z7gEYGaDgHpl/i4XSXeTNB+a8aM9xoifxb7cIu?=
- =?us-ascii?Q?W3KxMMFhi6D6QDHlQuGzFfgI/fEFYZr05kRSi75N9mLaKBKXQXyWSrWjUGTx?=
- =?us-ascii?Q?/2KLt9YWi9rbR+8wJ6qyHw0Dn5he+MWmrz9Ho8xwsaH1KlwdHVn6t+K2kjdd?=
- =?us-ascii?Q?etATGPcTUaIFsxXFHnlDyxsmcdFAFjs+lqDEmdp1jxAiek9H?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNnPUZhT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17F181F000C1;
+	Tue,  1 Dec 2026 02:15:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796091340;
+	bh=0BUWca6QX1QZx7cl6wFi1n5aikvrUB/6tkuTqI3zwhA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iNnPUZhTlRf8g3UzYQXZcDFZh4HtfHv2bNKgzTXOY2RjSy+NAX6BOssFar6LRYz7r
+	 8mJVuFytZ9qou7TM1Mj9jD+VSVZyKcP6LLuIQR2sqwFCncEQE5Ga+YQFV63xvtXFt9
+	 4Y7AHrai4I0fkL8hQ+OCUm71C/gRJk2v9I5QYTZps4Oc/dpD336mEODHClHGaeTy7K
+	 eg2Kl2damebgeMtKIM14MFKdwMYcLwa6peLXTqbZ5xPvf9EP35jUwwMjraBS3U5nJq
+	 JCwWyEQ47tg7rqf9HAhPh3UaAHtzIUrMGEFuNIHOlOufaEXcvGd/7AnK9EaSvstIqS
+	 cxrzTZE4IBGpQ==
+Subject: Re: [PATCH net v2 1/3] net/nfc: llcp: fix the 16-bit truncation that
+ overruns the SNL response skb
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kapil@presceralabs.ai
+Date: Tue, 01 Dec 2026 02:15:39 +0000
+Message-ID: <179609133959.3146.7683414965988508365@kernel.org>
+In-Reply-To: <20261130012208.1962491-2-piyus@iiitd.ac.in>
+References: <20261130012208.1962491-2-piyus@iiitd.ac.in>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -157,26 +64,121 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 16b35193-8a7e-4622-3f9d-08df4f4ee427
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 02:00:36.3370
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: cJIzlhObG+g3zHxy3c8pIt1/kjEE2FSSzFj6e7AaS3DT8HcStMhDEFs05ozRw8corezqDmN0jHuMsaWYPL3/0w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZPR04MB12604
 
-> +#define IMX952_ENETC0_BUS_DEVFN              0x0
-> +#define IMX952_ENETC1_BUS_DEVFN              0x100
-> +#define IMX952_ENETC0_LINK           0
-> +#define IMX952_ENETC1_LINK           1
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Combined with patch 2, for NETC without a switch, the enetc link ID
-and ENETC ID are the same, so we only need to define a common
-macro and try to avoid defining similar macros for different platforms.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-NXP Confidential
+- [High] The patch leaves a remotely triggerable leak on the path it now
+  relies on.
+- [Low] The Signed-off-by chain does not match the recorded authorship.
+
+--
+
+net/nfc: llcp: fix the 16-bit truncation that overruns the SNL response skb
+
+This commit changes the size accumulator in nfc_llcp_allocate_snl() from
+u16 to size_t. The SDRES length that nfc_llcp_recv_snl() computes is then
+no longer truncated before it reaches alloc_skb(). This prevents the
+skb_over_panic() in nfc_llcp_send_snl_sdres() when a peer sends an SNL PDU
+with enough SDREQ TLVs to push the total past 65535.
+
+Link: https://lore.kernel.org/netdev/20261123023548.3351531-1-piyus@iiitd.ac.in/
+
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+
+[Severity: Low]
+This isn't a bug, but the Signed-off-by chain doesn't match the recorded
+authorship. The author is Piyus Kedia, but Kapil Vaswani's Signed-off-by
+comes first and there is no Co-developed-by tag.
+
+Documentation/process/submitting-patches.rst says the order of the
+Signed-off-by tags should reflect the chronological history of the patch.
+It also says every Co-developed-by must be immediately followed by the
+co-author's Signed-off-by.
+
+If Kapil Vaswani co-developed this, should there be a Co-developed-by tag
+for him immediately before his Signed-off-by? If not, should the tags be
+reordered, or that one dropped?
+
+> diff --git a/net/nfc/llcp_commands.c b/net/nfc/llcp_commands.c
+> index 80a00938c8696..0a3d66e6cd59f 100644
+> --- a/net/nfc/llcp_commands.c
+> +++ b/net/nfc/llcp_commands.c
+> @@ -542,7 +542,7 @@ static struct sk_buff *nfc_llcp_allocate_snl(struct nfc_llcp_local *local,
+>  {
+>  	struct sk_buff *skb;
+>  	struct nfc_dev *dev;
+> -	u16 size = 0;
+> +	size_t size = 0;
+
+[Severity: High]
+With size held in a size_t, the full peer-controlled tlv_length now
+reaches alloc_skb(size, GFP_KERNEL). The commit message says:
+
+  A request that large may now fail the allocation instead, which the
+  existing IS_ERR() path in both callers already handles.
+
+Is that true for the SDRES caller? If the allocation fails, does
+nfc_llcp_send_snl_sdres() leak every entry on tlv_list?
+
+net/nfc/llcp_commands.c:nfc_llcp_send_snl_sdres() {
+	...
+	skb = nfc_llcp_allocate_snl(local, tlvs_len);
+	if (IS_ERR(skb))
+		return PTR_ERR(skb);
+
+	hlist_for_each_entry_safe(sdp, n, tlv_list, node) {
+		skb_put_data(skb, sdp->tlv, sdp->tlv_len);
+
+		hlist_del(&sdp->node);
+
+		nfc_llcp_free_sdp_tlv(sdp);
+	}
+	...
+}
+
+That loop is the only place the entries are freed, and it only runs when
+the allocation succeeds.
+
+The caller ignores the return value. llc_sdres_list is a stack-local
+HLIST_HEAD, so it goes out of scope with the entries still linked:
+
+net/nfc/llcp_core.c:nfc_llcp_recv_snl() {
+	...
+exit:
+	...
+	if (!hlist_empty(&llc_sdres_list))
+		nfc_llcp_send_snl_sdres(local, &llc_sdres_list, sdres_tlvs_len);
+}
+
+nfc_llcp_build_sdres_tlv() builds each entry. It allocates the
+nfc_llcp_sdp_tlv struct with kzalloc_obj() and the TLV buffer with
+nfc_llcp_build_tlv().
+
+For the commit message's 16400-SDREQ example, that is two slab objects per
+SDREQ, or roughly 1 MB per failed response. The 65600-byte skb head is a
+costly-order allocation that can fail when memory is fragmented. A remote
+peer can also send such SNL PDUs repeatedly.
+
+The SDREQ caller does clean up. nfc_genl_llc_sdreq() in net/nfc/netlink.c
+calls nfc_llcp_free_sdp_tlv_list() unconditionally at its free_list label,
+after nfc_llcp_send_snl_sdreq() returns.
+
+None of the later patches in this series change this path.
+
+Could the IS_ERR() path in nfc_llcp_send_snl_sdres() free tlv_list?
+Alternatively, nfc_llcp_recv_snl() could call
+nfc_llcp_free_sdp_tlv_list(&llc_sdres_list) after the send. Either way, the
+commit message would need updating to match.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130012208.1962491-1-piyus%40iiitd.ac.in
