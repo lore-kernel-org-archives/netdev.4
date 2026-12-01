@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130376;
-	b=KmvZ9GiepfZq5iBSg1ckPQIY9pezwsQ56lGmuJa1vBza7ipQeP7dXSVqlcVBMc2bBTlo
-	 dNkBhAiCG9cjz6hsqSZsNTIhYVSD5Q+ZEVmutbx0hUVNOT1UPSHUXaHR/pnnSar3oSWTF
-	 GX5VcZADg+9ZgUBTIhrAPVZn0iKaaDNYaJ/HIUecPYhm2sq/K0XtJmXFubUJ7ritufaZD
-	 A2qHxHuIfxKNBiIrxR1QARU9PhhJvZ4JHXzQr4I3+TBK/AkKgLik+31kCDCOB8UVGDrH+
-	 7R9KTLCGHO/ea23W7V1VJynJFyxTNSYvcTBkf9N+6J/WP5YOnjPymY1ZTdSik07DTpw==
+	t=1796130548;
+	b=pY3ckGcesVaG97B3gsvYd6fGgxeM27iHgEy7NJkovaDxUcI57sE8mycccmSc+e8d8zgh
+	 +TA5IXGwjgijLfv4qgzOLHPT1/SABA7LBq9jjQ/U5zWkTO5fnVnyQ4REHUmmlfhR14vfX
+	 XFJBIzo2MQtHBRSQtowy5jJhjq4Gg+n1ce+/X0GPgFkdeLy/JKVKQ9rpqU3zjyDoKaBii
+	 NHXdEVFsmWh7N9O1mECo4fgV6Q7zR+YaqerM8NIW0wQ5ukB1XU9ZXIpL54Ul8gz+ILmju
+	 casdCp5xJOr8Mj0bQqEcy5WPMC8NnJCnifT8NCPfs/ATghRUEchBjaJUungJgb/xylw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130376;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jFVqKk0yZS0Sf2rZ3fi2bBnTnI57X3lEyvpjV6thPS8=;
-	b=JlurwCWlULdJ0nh8fOZ7s0lU2uS6KWVmWBiCw81AfrdNgJz68CgglKhV9EihlN5zkSwO
-	 5kn1P3mMfhlHd4SoV43dm/MZ50vDvXlp+a9z/0dmfI/5baDDZ5JHeutqhQUuAgPGzV95E
-	 cW8T2dFKWePfA2tSi43XFJ7ssxorLmvKqbMUl9MUeztpEPGBHXaXcUOIkoHXZUjFgv8fJ
-	 2vBYY7qmSOMKStY4mM93NkPpad2HL1ZGtXYS54VX38ZRhQ4JuOBmf1wT7A++TnsMFef9M
-	 VPH0HuSPMPgHpxdOFSqdq7Jpj8N0nlI2N71JXq8/6UIeumQQm/dl/jjGXSGmAcCB/kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130548;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=GvsyyPeKRZk713ukKMaZm6jZqCkwfT214cyc3UHVUAwkk6aoVw3xfgpdyVZVcarIobYK
+	 h7jmQI0hbkND1N2W3+3nT5G0of1mx0n3p0DXN7aChjEV6kmbH2h/U7fhKalP2Qnls739E
+	 vYvBJTQ0mHHIqiWl15BnUP5s4Gl+vGy+b9o574DCOzkT41gId/rdXkdv09a5XTcJopKsH
+	 nF/buSvO2DQDY7AnpGKN/wKlpm820hf8mcoFTVPELcD3ksCKFWqFNJiVS2mWKS+mWMBB+
+	 8jakzIp1Wl4S+RxbyckoGcweVY9uN8AasgpZP7z0iKgElQlw5IHp8GLAAfR7mpOpbXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=heJmK4he;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWT6VgvD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57568606A31A;
-	Tue,  1 Dec 2026 13:06:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57568606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649F7606A32F;
+	Tue,  1 Dec 2026 13:09:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=heJmK4he
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
-	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
-	In-Reply-To:References; bh=jFVqKk0yZS0Sf2rZ3fi2bBnTnI57X3lEyvpjV6thPS8=; b=he
-	JmK4heK+m0O29sp5cNfiT6MVrU3D9OgL0D6PL7lwM3hWPuih4cStpgEaUa7E1u2nEBQ53njauMmJI
-	pszUNQE88Ax5UWh7mBfNq696EN2RH4K8vtCNBcNrCAgox9LPaBLSy56NdXEgiKqKcwJQObeLRISpY
-	olA3MMfs84ktTsk=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xYNYL-002cO2-1J; Tue, 01 Dec 2026 14:05:49 +0100
-Date: Tue, 1 Dec 2026 14:05:48 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Ryan Leung <untilscour@protonmail.com>,
-	Ricardo Pardini <ricardo@pardini.net>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
- device ID
-Message-ID: <d856501d-501b-4618-9f8b-0b59538086bd@lunn.ch>
-References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
- <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
- <0a48577d-32e1-4f59-8b3d-4274174bfaf1@lunn.ch>
- <CAKTNdwFHOTjzBaFJkKpcwTsxVQUc=FG3u4o9urO6noWFCJzfcQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWT6VgvD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DBDF1F000C1;
+	Tue,  1 Dec 2026 13:09:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796130547;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oWT6VgvDY8/C5yFcLLMmwKn5pzZg1t3Lfi9AjVeNXwVYS2eHme10a/rYpzGKDaSMg
+	 ks28z2c6ba69MHALzPOMFcrlF37Qm8pEx7q7GOfebNZsljC8SflL8iQK8CWhGzzQpD
+	 Fw0yKUT8i5vL+9l8vUoMbyseuNqLk07gqzO1evo7303zos2euqcOUi8SLwa90YVvz/
+	 FaQ23GMVMEPDsWFXiWD/tMr5Wmhvym5BeJW+s02C24jEiliwrF9n5BMUQoma7MNYMe
+	 KCECCC7hTIe4AiPDr07DSPcloUQSpbV+8piYCnAUKwBA1T+sSLbYuePCAoaEZu8yDw
+	 zJ1nLHXoJPImw==
+From: netdev-bot+sinfo@kernel.org
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, kernel@pengutronix.de,
+ Vincent Mailhol <mailhol@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
+ completely before register_candev()
+Date: Tue, 01 Dec 2026 13:09:06 +0000
+Message-ID: <179613054668.3305.7948648498139485724@kernel.org>
+In-Reply-To: <20261201130450.2195418-2-mkl@pengutronix.de>
+References: <20261201130450.2195418-1-mkl@pengutronix.de>
+ <20261201130450.2195418-2-mkl@pengutronix.de>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,50 +64,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKTNdwFHOTjzBaFJkKpcwTsxVQUc=FG3u4o9urO6noWFCJzfcQ@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 08:17:03AM +0400, Alexey Charkov wrote:
-> On Tue, Dec 1, 2026 at 5:30 AM Andrew Lunn <andrew@lunn.ch> wrote:
-> >
-> > > @@ -142,7 +239,11 @@ int of_get_mac_address(struct device_node *np, u8 *addr)
-> > >       if (!ret)
-> > >               return 0;
-> > >
-> > > -     return of_get_mac_address_nvmem(np, addr);
-> > > +     ret = of_get_mac_address_nvmem(np, addr);
-> > > +     if (!ret || ret == -EPROBE_DEFER)
-> > > +             return ret;
-> >
-> > You need to be careful here. There might be devices which currently
-> > work because they return EPROBE_DEFER here and try again later.
-> 
-> But that's exactly why I'm catching EPROBE_DEFER and returning it
-> immediately, so that the driver core can retry once the NVMEM cell
-> appears, instead of falling through to the next case. Am I missing
-> anything?
-> 
-> > Also, none of the other sources of the MAC address in this function
-> > special case it.
-> 
-> I don't think any of the others can defer, because they don't rely on
-> an external provider. While NVMEM relies on the nvmem driver, which
-> might be a module.
+Hi!
 
-Ah, this function is not great. Generally we consider real errors as
-fatal and return them. EIO, ETIMEDOUT, EINVAL etc indicate something
-has gone wrong. EPROBE_DEFER would also fall into that class. Errors
-like ENODEV would indicate the property does not exist, and we should
-try the next.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-However, this code does not do that. All errors are ignored, and the
-next source is tried.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-So your change is correct, in this context. And it is probably too
-late to add proper error handling.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-
-    Andrew
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
