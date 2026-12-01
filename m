@@ -1,60 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157354;
-	b=GwgmSWlLTuK66LpzOaF4vBpKIbov4YzKfGu/8OE1NVV8e4ZypxrXJkGRoYcl8azMmgyd
-	 LqoXoEOKvbqatBJYjdqEtsiPuSQPmbv6TRM/QNTrcIvrIBMkLfvOsi4yP53V0crN/1fC/
-	 KZuYD9qEuxGkuZty+I6raZCWTARis5vHqR3EKyUuA2nl1B3nCvrOKB57ua+vbtOMyDe7S
-	 m9kQGQTUtxBtyoeoulx1DoMRW1tArIEprBpkr01tAru74KtHYQ2fx1/zGLJHHrHDnk79y
-	 ENPl3oqw7w1rH48gi2hRGGsqVjLIDic5eK9RodJ9Y6iOhviY9HeRqKgM2H7lNfxGR7Q==
+	t=1796157370;
+	b=M2S7P4SwX5qP3TaVkANk6+0RmtoBX4AS/kprFGGb8p2oZmGlCBgg7kEaIova7zJ5eRWO
+	 UBkMm3arZk679J0GmVGcwiGM8PoVz2vnfg5VH5zAYVOYYV/VrsMNbyWBdba7Hr8gyxU8t
+	 Kc9y1w2WqgRWvtFyMtKBZ3wqp0Blp++EX7LAW+SRvomoZdO7dvC5fuinOf+y6w05zARsD
+	 tXAeJHPnX/AnwWd9wqadacrtzaRVV7mbhRsOqPpe+WxFKxEPFO0tUYTQxSofmWOBCtS6X
+	 36Ag9cOBgOxwltSivHmiw1E+hgdAu5q833Hn0/Ioa0gTIoMOHZ8HsGweFuFuu4N9AZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157354;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=pB5o9z4rMCxOyz+mWP7w9fU4YVlM7A1ZdAWOcwWXxMo=;
-	b=IIOKsC/c5K1Ii7g9ECbk8knP5adq0QzBrrRCzTp9Vux543dvpConAJzQwfzH5svhzrp2
-	 RoXiJFT7Xl6+HWNsUhIW1+7HhYtwNjkTNcTZgz5V+AjTrW5fQK27V0MH5dZk3kTqMaFGr
-	 YlzzwVLBFKNtJxm8m/ovuyKuQPe37V/OHbQKmZZkSiCqeAz84KIqo686Dzlxb3jdl+dgF
-	 gUBOAr5tL7lXQuOJ5qjoSVkQox4d+ErtL81OZXYWOZTZ1tCvFwNhf7rLHYuv5sr6BIifB
-	 KRwsNFF3+gC1efknDj6oUCkpYkF0dZoe7rYM5pIEJZTWAwcjQtSQJCMQeh8sGGGI1vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157370;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=JMj85r73AvAFFzdQpMaiwVxoNvOi4Qr9u2cWuwXhzT4=;
+	b=vYlq4Sto+z3y4r1X6ZB2LfhM4+5uckM20WaZ3K12jH7qmjyoEw5Sb/BWGEJx2viiYEV+
+	 OFtkZC4wbhsLXUfGSPZF+VGALO15olwoHg4cE5mwn94/+60NON3LW1yyVsl21hty5hLco
+	 KxkDAWpWWxQgYKzqTDWXXXcyVdG159vbMw+4MCSIDx44/QdleqSnXKKSGXYNRRSaaG9+m
+	 do/YW5hEiPOlF3bWn1am1TySnyxGt1eFISlARJuuCaK0/rU+WXT3Zi/D7L47xaivjdUIu
+	 h6rL0EwiW5a5FOrzILPgXLmmL5W9ctQG1lsZCY9AZB10fGec4rCvWekdcPGc9XElZtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl4q6JqL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oB4nA1Kc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88143606A31A;
-	Tue,  1 Dec 2026 20:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00138606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:36:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl4q6JqL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DD311F000C1;
-	Tue,  1 Dec 2026 20:35:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oB4nA1Kc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DF401F00897;
+	Tue,  1 Dec 2026 20:36:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157354;
-	bh=pB5o9z4rMCxOyz+mWP7w9fU4YVlM7A1ZdAWOcwWXxMo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Jl4q6JqLxS0Ffvnr1jIY7HGTfVAA8ZTxYxsRyfO/IUj6R8yz+ux3ad149r9Da1ayl
-	 KJLUulOH1PXYHOrDz7hzrSuAHGLzOSeJZU8n6S+NcrLTshVWLqo0w3Y0Lj/zRGkeex
-	 3nTowgohao035l/OfV1ojUeaPSbcia4YIM/GBuUcrHHLe2eDYqSnGKAE4kN98nhiIh
-	 OMQ7wPD9WZ9q6B/2V0upVcZzsxMrKSS3Ivf6qrSYd6XxCOOpJXJ7HWG63UCDwY4w4R
-	 /dXoGXXpf+OdlfQH0QK79BHvru5CsnPPJAHgPfv869vIR6Dl/vrAIM9iYrzmR+Im9Z
-	 MxNJz6TyboqUA==
-Subject: Re: [PATCH net v2 1/2] net: ethernet: ti: cpsw_ale: serialize ALE
- table accesses
-From: netdev-bot+sashiko@kernel.org
-To: manuel.janocha@amperfied.com
-Cc: s-vadapalli@ti.com, rogerq@kernel.org, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-omap@vger.kernel.org, netdev@vger.kernel.org, kuniyu@google.com,
- stable@vger.kernel.org
-Date: Tue, 01 Dec 2026 20:35:53 +0000
-Message-ID: <179615735313.3146.5568019864174331553@kernel.org>
-In-Reply-To: <20261130-cpsw-ale-lock-v2-1-c7a59d2178bb@amperfied.com>
-References: <20261130-cpsw-ale-lock-v2-1-c7a59d2178bb@amperfied.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796157369;
+	bh=JMj85r73AvAFFzdQpMaiwVxoNvOi4Qr9u2cWuwXhzT4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=oB4nA1KchgRo5wUGiMaRJkITKiVzVsvqicGKpBnFSDuNncRjfiAVSn3cST6uhBt89
+	 3WhRT9604AbZgHCeAhkOxESADVjVraWWudg+KVDeGkpVxOzskH5gYcaSpMx3HG8Za9
+	 7GQ0A0CuMjOcZNgozYg+YrKCJ4KnsWhG9ZoZgfwYcRFWIvYYtZpI431R7Dy85GBpRd
+	 1MJvmigiaDS7Awif5CAS6B/goF+lsh0p0ZPa3vh3BzSvKtKKurkzbdOrATwIKzVHKS
+	 3OePDUpWt3JjNB1IGQv1Bc/6J08/aPYSe+vQrc7WCbXPV0wlpg8kgEyyakoVP5vvYt
+	 Q1IuJFcMWnvKg==
+Date: Tue, 1 Dec 2026 14:36:08 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: "pstanner@redhat.com" <pstanner@redhat.com>
+Cc: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
+	Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
+	Liu Haijun <haijun.liu@mediatek.com>,
+	Ricardo Martinez <ricardo.martinez@linux.intel.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH net] net: wwan: t7xx: Do not call pcim_enable_device() on
+ every reinit
+Message-ID: <20261201203608.GA477233@bhelgaas>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,176 +68,47 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <97494bf10c949bc3a6845f79aef02ca52afe945f.camel@redhat.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Tue, Dec 01, 2026 at 10:45:31AM +0100, pstanner@redhat.com wrote:
+> On Mon, 2026-11-30 at 18:02 -0600, Bjorn Helgaas wrote:
+> > On Tue, Dec 01, 2026 at 02:56:31AM +0400, Arina Kharlamova wrote:
+> > > t7xx_pcie_reinit() runs on resume from L2 or L3 and on every reprobe
+> > > after a modem reset. It calls pcim_enable_device(), which did nothing
+> > > for an already enabled managed device until commit 77f79ac8de0f
+> > > ("PCI: Remove struct pci_devres.enabled status bit"). Since then each
+> > > call raises the enable count. Since commit f748a07a0b64 ("PCI: Remove
+> > > legacy pcim_release()") each call also registers a new
+> > > pcim_disable_device() devres action, and the actions pile up until the
+> > > device is unbound.
+> > > 
+> > > The device is enabled once in t7xx_pci_probe() and the driver never
+> > > disables it, so drop the call from the reinit path.
+> > 
+> > This and the loongson/lsdc issue
+> > (https://lore.kernel.org/all/20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae)
+> > seem like basically the same issue, so I wonder if the pcim API could
+> > be improved to avoid it.  It seems a bit subtle and like something
+> > driver authors are likely to trip over.
+> 
+> I don't think that the APIs behavior should be guarded with more checks
+> (like "already enabled" checks). In the past, first the managed API was
+> added, and then (for unknown reasons) counter APIs were added to revoke
+> the managed actions. Look at pcim_pin_device(). IMO that makes the API
+> more convoluted, inconsistent and even harder to understand.
+> 
+> But it's true that drivers often don't seem to understand what a
+> managed interface is, proven by the fact that many of them also called
+> pcim_disable_device() in their remove(), which leads the entire design
+> ad absurdum.
+> 
+> I think what we can is to document more explicitly what functions you
+> could use when and for what purpose. Especially, we should deprecate
+> pcim_disable_device(), pcim_iounmap() et al.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new spinlock is always taken with spin_lock_irqsave() and
-  held across one or more full scans of the ALE table.
-- [Low] The patch fixes two races but the Fixes: tag covers only one.
-- [Low] The new field comment in struct cpsw_ale (cpsw_ale.h:99, '/*
-  serializes access to the ALE table registers */') describes less than…
-
---
-
-net: ethernet: ti: cpsw_ale: serialize ALE table accesses
-
-This patch adds a spinlock to struct cpsw_ale. The lock is taken with
-spin_lock_irqsave() in every exported function that touches the ALE
-table, and around the read-modify-write in cpsw_ale_control_set(). The
-locked body of cpsw_ale_add_vlan() moves into a new
-__cpsw_ale_add_vlan() helper, so that cpsw_ale_vlan_add_modify() can
-call it with the lock already held.
-
-> diff --git a/drivers/net/ethernet/ti/cpsw_ale.c b/drivers/net/ethernet/ti/cpsw_ale.c
-> index 9304405c9581a..8434803335d5b 100644
-> --- a/drivers/net/ethernet/ti/cpsw_ale.c
-> +++ b/drivers/net/ethernet/ti/cpsw_ale.c
-> @@ -462,8 +462,10 @@ static void cpsw_ale_flush_mcast(struct cpsw_ale *ale, u32 *ale_entry,
->  int cpsw_ale_flush_multicast(struct cpsw_ale *ale, int port_mask, int vid)
->  {
->  	u32 ale_entry[ALE_ENTRY_WORDS];
-> +	unsigned long irq_flags;
->  	int ret, idx;
->  
-> +	spin_lock_irqsave(&ale->lock, irq_flags);
->  	for (idx = 0; idx < ale->params.ale_entries; idx++) {
->  		cpsw_ale_read(ale, idx, ale_entry);
->  		ret = cpsw_ale_get_entry_type(ale_entry);
-
-[Severity: Medium]
-On non-PREEMPT_RT kernels, does taking ale->lock with spin_lock_irqsave()
-here keep local hard interrupts disabled for a whole ALE table walk?
-
-Before this patch the am65-cpsw rx_mode path ran only under
-netif_addr_lock_bh(), so hard IRQs stayed enabled. With this patch each
-call of am65_cpsw_nuss_ndo_slave_set_rx_mode() does:
-
-  cpsw_ale_set_allmulti()     full table scan, IRQs off
-  cpsw_ale_flush_multicast()  full table read and write-back, IRQs off
-  cpsw_ale_add_mcast()        once per mc address, up to three scans
-                              (match_addr, match_free, find_ageable)
-                              in one IRQ-off section
-
-An unprivileged user can reach this path, and it does not take RTNL:
-
-  setsockopt(IPV6_ADD_MEMBERSHIP)
-    igmp6_group_added()
-      dev_mc_add()
-        am65_cpsw_nuss_ndo_slave_set_rx_mode()
-
-cpsw_ale_vlan_add_modify() first calls cpsw_ale_match_vlan(). It then
-calls __cpsw_ale_add_vlan(), which runs match_vlan, match_free and
-find_ageable again, all in the same IRQ-off section. The changelog
-measured up to 1.1 ms there on the 512-entry AM625 table.
-
-cpsw_ale_dump() and cpsw_ale_restore() also walk the whole table with
-IRQs off. They are called from ethtool get_regs and from
-suspend/resume.
-
-NetCP NU ALEs read their table size from ALE_STATUS in multiples of
-1024 entries, so the scans there can take longer still.
-
-The later commit "net: ethernet: ti: cpsw_ale: verify ALE table reads"
-makes each cpsw_ale_read() at least two index writes and six data
-reads. By the end of the series each of these IRQ-off windows is at
-least twice as long.
-
-The irqsave variant seems to be needed only for netcp_rx_add_vid() and
-netcp_rx_kill_vid(), which already hold netcp->lock with IRQs off.
-
-The changelog says:
-
-  "That is VLAN configuration, not the data path"
-
-and:
-
-  "just not preemptible by the other port"
-
-It does not say that hard IRQs are now off for the whole scan. Is this
-interrupt latency intended? If so, could the changelog say so? If not,
-could the lock be taken so that the am65-cpsw paths avoid long hard
-IRQ-off windows?
-
-[ ... ]
-
-> @@ -1160,9 +1217,11 @@ int cpsw_ale_control_set(struct cpsw_ale *ale, int port, int control,
->  	offset = info->offset + (port * info->port_offset);
->  	shift  = info->shift  + (port * info->port_shift);
->  
-> +	spin_lock_irqsave(&ale->lock, irq_flags);
->  	tmp = readl_relaxed(ale->params.ale_regs + offset);
->  	tmp = (tmp & ~(mask << shift)) | (value << shift);
->  	writel_relaxed(tmp, ale->params.ale_regs + offset);
-> +	spin_unlock_irqrestore(&ale->lock, irq_flags);
->  
->  	return 0;
->  }
-
-[Severity: Low]
-The Fixes: tag points to 1767bb2d47b7 ("ipv6: mcast: Don't hold RTNL
-for IPV6_ADD_MEMBERSHIP and MCAST_JOIN_GROUP."). That commit explains
-the ALE table race. Does the lost-update race in cpsw_ale_control_set()
-depend on it?
-
-cpsw_ale_timer() runs in timer softirq and calls:
-
-    cpsw_ale_control_set(ale, 0, ALE_AGEOUT, 1);
-
-RTNL does not exclude this timer. cpsw_ale_aging_start() arms it for
-every ALE without CPSW_ALE_F_HW_AUTOAGING, including legacy cpsw and
-cpsw_new. The changelog says those two drivers "are not affected in
-practice".
-
-The phylink resolve work also does not run under RTNL. It calls
-am65_cpsw_nuss_mac_link_up() and am65_cpsw_nuss_mac_link_down(), which
-set ALE_PORT_STATE with a read-modify-write of the same ALE_PORTCTL word
-that am65_cpsw_slave_set_promisc() changes for ALE_PORT_MACONLY_CAF.
-
-Stable trees without 1767bb2d47b7 (6.12, 6.6, 6.1 and so on) would not
-get this part of the fix. Could the cpsw_ale_control_set() change go
-into a separate patch with its own Fixes: tag? Alternatively, the
-changelog could say that this part fixes an older bug.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/ti/cpsw_ale.h b/drivers/net/ethernet/ti/cpsw_ale.h
-> index 87b7d1b3a34a9..8e47261161fea 100644
-> --- a/drivers/net/ethernet/ti/cpsw_ale.h
-> +++ b/drivers/net/ethernet/ti/cpsw_ale.h
-> @@ -96,6 +96,8 @@ struct cpsw_ale {
->  	u32			vlan_field_bits;
->  	unsigned long		*p0_untag_vid_mask;
->  	const struct ale_entry_fld *vlan_entry_tbl;
-> +	/* serializes access to the ALE table registers */
-> +	spinlock_t		lock;
->  };
-
-[Severity: Low]
-This isn't a bug, but the comment describes less than the lock actually
-protects. Besides the table registers, the code also relies on
-ale->lock for:
-
-  - the read-modify-write of non-table registers in
-    cpsw_ale_control_set() (ALE_CONTROL, ALE_UNKNOWNVLAN*,
-    ALE_PORTCTL(n), AM65_CPSW_ALE_THREAD_DEF_REG)
-  - the read-modify-write of ALE_VLAN_MASK_MUX(idx) in
-    cpsw_ale_vlan_set_unreg_mcast_idx(), and the writes in
-    cpsw_ale_set_vlan_mcast()
-  - the non-atomic bitmap_set() and bitmap_clear() on
-    ale->p0_untag_vid_mask in cpsw_ale_set_vlan_untag()
-
-The later commit "net: ethernet: ti: cpsw_ale: verify ALE table reads"
-leaves the comment unchanged. Could the comment be extended to cover
-these as well?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-cpsw-ale-lock-v2-0-c7a59d2178bb%40amperfied.com
+I wonder if sashiko could be taught to look for this issue, e.g.,
+maybe something in
+https://github.com/sashiko-dev/sashiko/blob/main/projects/linux/prompts/maintainers/pci.md?
