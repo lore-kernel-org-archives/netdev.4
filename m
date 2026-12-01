@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160137;
-	b=NNwYLzTbewgOMSROf2vIwe0pJ/cAUMhkx6s0r3zWaPscQWMkIlX3UqdY6cQgUU2hF8i6
-	 9fO02Ina+2SnBtBZs2Xk6RM7HXuQ61R7oGirnh63LlTZusM933n3ZVUFJqLAsyLAVzA0+
-	 RWlgPLhU9RJC9msC0qEMtQSAJq8DWpnYCJDpZpsKVEMAq0C47OsyrmBTEcXTnkArha3ke
-	 KisCvc48KCeqaaa7TrTPAObF1u451UK+1DvsHRDav32fsX/BRaxdCmI3gcu2T1/Jhs88J
-	 4qrfqu2GnZ2qGJC6ATo/sbxrZacIMdQKmoVnFMDEPer7BIWSPVC9BP3+lOy96ofecpw==
+	t=1796160136;
+	b=29/vx579Ml3mmATG8S/+XpERKnQ+awZl+l40Z5i1xe5x4goh5/nH+smP0Kr95sZRnR2m
+	 s5GrABPSbI1gSjgCuaDV0Yud1uaZ/F5hz5SwO1sV9DGXESR2Vh7TnuAzATvo2H4WUQ34d
+	 2DxLnEPrrKMtzzVGV5i3jOoEZmb+2P0se39v0ZROX0fZJ0C7JYRz9jV0xR8ZglY1HVr5g
+	 +vVKY+7prh3mZG9eUtrE6UORfEQPXtApqW6GyuRACehvmsQnRETgzX7BdTGKK/Vl0Y9kh
+	 zUVgn/mN/ZvQPlNgkY07F0f6qlzXhy3F3HgYzqK3E/8LFRR5Mr084q5NierU7Ems2/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160136;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=RHHaAdXFcsgOFTNfI95Bbwe3D8kXffAh42QJbZzmCsk=;
-	b=bav6cdA9uApv2T1C29Ww4TYuXDQrVL6s1vpMJ0mHisAiCdqMpSqfc2E8F9Ww2IDfN365
-	 LeWzThXmMj2IbSnezWC7OtxoM+DIb/7v1H5IEDMctmmqgWMCUcuoGpWwnu1NIrlaTtySh
-	 J/Df+VRflgt/HCoMCHWqYtJmG5fN/w2KGfxrcYaUj99aAf5Hw4hpuxcAe8dQSQzI4T4rn
-	 GX7QPiBXlfI8Im6FBfBsa9V3ypbNZsfQzEkMTxMb5CwSJuEsaibgqSTJxb2D4/7tqkI5h
-	 +BOYO+3rKLXs+BzgLvtjDOf0dMoS4QWM7RbFrGOi8EgbpjLWDIpmIxNNZ2Acp2JjBIg==
+	bh=jd9R26ZJBTd7FiFV51nXoblh20kLbW/iZD0wWOObXwA=;
+	b=ByUdmEdII7k6kAiYw+nZpVqzTPwDWVzykHlRQCZj6Tql0s+DbNff0jNgGpdUnwLyv8mR
+	 7ZOlvWJ/qiSKSns9jLpflIrdrX+5/GVWhbiF7TGG+J1FqvixyoKP7J+tqnWjKs2VVMvvQ
+	 HStjlps7hzYcxhqFOJFx0G1F6PA3S81fP0ixHZuZNg2vPOkPVhNJGYpRbovbCdOw/ue3w
+	 rrH4vbCFKiDeOMYh6w497ZyUckW1lJOBUpE2lP7APrhHDuvOYM7eqNKtGdNfL9ThAf4b7
+	 z41LpiRONDeHtSkFFgXmxorPZFx2FPpba2lQTgioeq7BG4srJwvqbQrxV9pd2k8sZxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ch80z4v4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2udp+Dj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E59E606A331;
-	Tue,  1 Dec 2026 21:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7D8606A31A;
+	Tue,  1 Dec 2026 21:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ch80z4v4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34D601F000C1;
-	Tue,  1 Dec 2026 21:22:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2udp+Dj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A6471F00893;
+	Tue,  1 Dec 2026 21:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796160137;
-	bh=RHHaAdXFcsgOFTNfI95Bbwe3D8kXffAh42QJbZzmCsk=;
+	s=k20260515; t=1796160135;
+	bh=jd9R26ZJBTd7FiFV51nXoblh20kLbW/iZD0wWOObXwA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ch80z4v4aH96g4/fgmiySv3KWxLSILfnndkf/OL/WbnjSdW9w1ThzLEDoFdVdSldF
-	 HTy+bEgeX7df0AoNbRophsmp+I8DIBPBedt/EU7W4FE4NYlp9mkwY7FZY3rtOWg8A7
-	 RsswpMhmwBhTzXVhJVusGCb0C/bo/wlWlrhte6J1wEoRww/D/aVkYek3mWOlw89yc5
-	 qPe6isrX/pwncikWKMHFks7Ni4JKGwf0P9NGlWAnEKMu2zIQVJkASr90onQkR3/fnR
-	 D0+m8ck0MSh67mLfLWmoLyxmlaCmEaobLtt8FayerAkGe5Jb0O6yOnGG/RjVtHwG8y
-	 6OuONdrlyROlg==
-Subject: Re: [PATCH net-next v17 09/15] net: dsa: realtek: rtl8365mb: use raw
- VID for PVID on family D
+	b=b2udp+Dju6/VtkU0Llyp3P4fs1gAWhe8nlBM5UGMu3wvoWsPmsI5dq7Lnmf2MaKqi
+	 xoRW1BHOrNjV0IX0yJv+fR/pVGCg14yF8LdgN4UGCMiKTYXhvScuw6Lca3VZDHTchq
+	 rPU0H5DBBEBQz7HxM3+SmvLiOnSeQW1wJDflA2gIUDz5hfjLzOjVCf56nYNYA6nmuB
+	 zB9hQAvU0tMsNC/NvuWcJxAtMjmFWj4/o/sFyKYY3rpe7GmqO/Sqpx3CcpRcy64bpi
+	 Fo4AVdmGqGmsDaZ0yaBreQIuPQik0Jq3rfU6sl3Ct8A2dKJqdJwpEV3N/8MW86VL5D
+	 ELpjnxTpZVuCw==
+Subject: Re: [PATCH net-next v17 07/15] net: dsa: realtek: rtl8365mb: set and
+ get VLAN 4k for family D
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,10 +51,10 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Tue, 01 Dec 2026 21:22:15 +0000
-Message-ID: <179616013577.3146.15822768854048249694@kernel.org>
-In-Reply-To: <db0092bb-ceba-4f1d-941f-b830c909699d@yahoo.com>
-References: <db0092bb-ceba-4f1d-941f-b830c909699d@yahoo.com>
+Date: Tue, 01 Dec 2026 21:22:14 +0000
+Message-ID: <179616013416.3146.14488688243211558866@kernel.org>
+In-Reply-To: <68d036aa-7c5c-4fe2-9fd8-048cb96d471d@yahoo.com>
+References: <68d036aa-7c5c-4fe2-9fd8-048cb96d471d@yahoo.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,56 +74,60 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message of "net: dsa: realtek: rtl8365mb: use raw VID
-  for PVID on family D" gives the wrong reason for the linkage of the…
+- [Low] The commit message does not match the code it adds.
 
 --
 
-net: dsa: realtek: rtl8365mb: use raw VID for PVID on family D
+net: dsa: realtek: rtl8365mb: set and get VLAN 4k for family D
 
-This commit adds family D versions of the PVID helpers. On family D the
-PVID is a raw 12-bit VID in a per-port register, so these helpers do not
-use the VLAN MC table. It also clears the family D PVID registers in
-rtl8365mb_vlan_setup() through a new vlan_port_reset_pvid hook.
+This patch adds two-word CVLAN pack/unpack helpers for rtl8365mb family D.
+It also adds a switch-wide SVL/IVL policy that follows VLAN filtering. A
+vlan_4k_used bitmap in struct realtek_priv tracks the 4K entries in use,
+so that a policy flip rewrites only those entries and then flushes
+dynamic L2 entries on every user port.
 
-> Nothing points to the new functions until the family D info is added
-> together with the chip table entry in the last patch. Until then they are
-> not static and are declared in rtl8365mb_vlan.h, so that the build does
-> not warn about unused functions.
+> drops out of the bitmap. The rewrite itself is a separate function,
+> rtl8365mb_d_vlan_4k_set_ivl(), so that an error path can do a best-effort
+> restore of the previous IVL_EN values (without flushing L2 entries).
 
 [Severity: Low]
+Is the "(without flushing L2 entries)" part accurate?
 
-This isn't a bug, but is the reason given here accurate?
+In this patch, no error path outside rtl8365mb_d_vlan_4k_set_ivl() calls
+it. The only restore is the function's own rollback loop. Whenever
+rtl8365mb_d_vlan_4k_set_ivl() succeeds, it always flushes:
 
-The helpers are defined in rtl8365mb_vlan.c:
+drivers/net/dsa/realtek/rtl8365mb_vlan.c:rtl8365mb_d_vlan_4k_set_ivl() {
+    ...
+	dsa_switch_for_each_user_port(dp, ds)
+		rtl83xx_port_fast_age(ds, dp->index);
 
-  rtl8365mb_d_vlan_port_get_pvid()
-  rtl8365mb_d_vlan_port_reset_pvid()
-  rtl8365mb_d_vlan_pvid_port_set()
-  rtl8365mb_d_vlan_pvid_port_clear()
+	return 0;
+    ...
+}
 
-The struct rtl8365mb_family_info tables that point to them are in
-rtl8365mb_main.c. Those references cross files, so the helpers must be
-non-static and declared in rtl8365mb_vlan.h for the driver to link. That
-holds whether or not anything uses them yet.
+The error-path caller is added later in the series, in "net: dsa:
+realtek: rtl8365mb: make L2/LUT access work on family D". There, the
+undo_refresh_ivl label in rtl8365mb_port_vlan_filtering() does:
 
-The family C helpers already work this way:
+	(void)rtl8365mb_d_vlan_4k_set_ivl(ds, old_ivl);
 
-drivers/net/dsa/realtek/rtl8365mb_main.c:rtl8365mb_family_c
-	.vlan_port_get_pvid = rtl8365mb_c_vlan_port_get_pvid,
-	.vlan_port_reset_pvid = rtl8365mb_c_vlan_port_reset_pvid,
-	.vlan_pvid_port_set = rtl8365mb_c_vlan_pvid_port_set,
-	.vlan_pvid_port_clear = rtl8365mb_c_vlan_pvid_port_clear,
+When that restore succeeds, dynamic L2 entries are flushed on every user
+port. This is still the case at the end of the series.
 
-The series ends with "net: dsa: realtek: rtl8365mb: add support for
-RTL8367S-VB". After that patch, rtl8365mb_family_d in rtl8365mb_main.c
-points to the rtl8365mb_d_* helpers in the same way. The helpers are
-still non-static and still declared in rtl8365mb_vlan.h.
+Could the commit message be reworded to match the code? For example, it
+could say that only the internal rollback loop skips the flush.
 
-The "Until then" wording suggests the arrangement is temporary and that
-the helpers will become static later. Could the commit message say
-instead that the helpers are declared in rtl8365mb_vlan.h because the
-family info tables in rtl8365mb_main.c reference them?
+Separately, this isn't a bug, but the subject only mentions the set/get
+pack and unpack helpers. The patch also adds:
+
+- the switch-wide SVL/IVL policy
+- the vlan_4k_used bitmap (VLAN_N_VID bits) in the shared struct
+  realtek_priv
+- the fast-age of all user ports when the policy flips
+- the new undo_egress_mode error path in rtl8365mb_port_vlan_filtering()
+
+Would a subject that also covers the IVL policy change be clearer?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/236d002f-5ca5-4f12-bf5b-0ed6442e5c9a%40yahoo.com
