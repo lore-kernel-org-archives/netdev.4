@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133483;
-	b=1nRE4buYbJPClurmDk96k1UiYhVtyYWyjokECzXAwvGh/VMM9RA//1ByUiy8TlEo2TMu
-	 KDsx2w8qndpGx/0YjvCfMb31tu897LSv3svG8FlUwM+tPkwXV9+hsR0adNC7lyqtyYBrg
-	 I5Qtr1PMMNWWLvFTyauDa3+o619NN2t2LaIsL1b6pI2pQ6ClO7re93er2QYkKREXnAZML
-	 vC5AX5MfKooo53VxLCs5rVn7JC7NWX3LHn24KtTmnPkkD0ustW9jWdymVL8L8JFV8OlrU
-	 cSt3E7Oksjwz3/6oJ4+o0jWtYAl/bh9QEyQMm0SQQ6sESXrv9WK9hyupNw9/yalc5PQ==
+	t=1796133840;
+	b=A1T1+zFTcRqPWeotKwkuX4hQj4uxC6ZwCAVJd3TkuoE1A7bAqLHNsgIll9Am6vC2B0Pe
+	 1ixfxaGa+ZSTVjIjNZJIv3JfP8rpG5IToXRonjvw+FjhDTnGUSeIw6mV1LRljuobcT9mT
+	 JoJG+nbqhHASJuqMmWbLWmABcE0c8vsBNp+96nPgLM9X0ATxy9IDfO3rJMmHH0TbtSCmh
+	 BqbkwI8Wa/H6s7qDJ6cnT8uvANOrH48C1vdJgFZJdG/VqY7X5jpXHtxgUZfgzQ9qXYUkt
+	 DY6klrL8Hdh/naBZY/hbz2YFh66iC7hLq7YwQ2efzyv1A08+xZs42BkDEWsAStwC81Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133483;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
-	b=lvy8JBbHpb944Koq/rHnl6YgIMFVz3FNXZmQEkcdXojVW/JdLFif94xDYRq/r6mbEERe
-	 TlkP4UpH3+skI0Zk+l+9H/23P8PxT/eNwuTJZZ64Xtw699diUuUDs8ZGOIv9HC/ZmXwEk
-	 jZuNfnb6/GB5zL8khOuAP8ont0hVTf7CDDoNpGHoEuu3mmaAPy6cqND4Rvnnpipkxzo7X
-	 jyP4T7GWqb6joGqNXRAFPCJHkS1Yn+5/APe3bvggDuOG5q+WxHeJ2EPRAKEbyC8IEzFXr
-	 Ou9fl+PAdw+uiTyMizFG6ZpuSlNMehsWICHBxlLr8R9iItDLoAKBz8fiP5arwI9cw/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133840;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jg5KBRZ2NvBMABaCNL7qKv3HyvEufpXlVZUQgYchd5s=;
+	b=pfz9usRhw90hJ1b8EyltEmDIBA+fz2DcA+lSemJaf4jwe31rabFD1YV3ctgQ8QpCV4M7
+	 zCzI3DD4Zgwu0kx0VmounRrd04LAB+MyQleaWVkr6BmTJhwoHh5Wdp+YS+yRoVLB+6PoT
+	 yLynICuHKMI8/l5oW73MUpAiygKcPCnR6Ls+qmIQqvuJ2iZa/yeeg/t3+qfvVN6lT0Pal
+	 2T5vlEYrcz24ck64C5TqTWHNKaMz0Lxjo6esHjC43i0KqT5wrPRvDeEgEOghGc8o/dMBH
+	 x1zCdSDMgXHOjcyPmIYct1TxbtuOUFOzYDHwjZrZr7yW1J+M0wQfwNsdtA6lyM2RGWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbbPcetp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4351606A31A;
-	Tue,  1 Dec 2026 13:58:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA21606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpsucTkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCD31F008A0;
-	Tue,  1 Dec 2026 13:57:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbbPcetp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66C2A1F00893;
+	Tue,  1 Dec 2026 14:03:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133482;
-	bh=b6BcLorqh6FnBWb/McwVoCB6fyYHx4Px5fdpq17GoKw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mpsucTktj6mO8MvWP6aSCL9FAuQu1cZnYAIIGlHR5BYv/+xtP9Y6SEBbCkyGpoIlr
-	 WGEFjaMu9WJT7F8VhdchPxb8PrbBCYEcXQ0kxpfFqMwpv1t2DnvWGaaeAotzCFT+0c
-	 +JTBvfD7Cx5AKTlaN2o6kQRRWjiXMPhANc9BlQpnjkRATPUHBvHUIqkQULhSUbjwMO
-	 CBYPGZqH3tfjGrTLfiMi9wkfXKvn2VQNza6Yc0Ri5frS0SQNqHLih2RlTzqQ5IPhfX
-	 OLx3iHQzwo/CeSD2b5IbjzmwlPpkR3yjPazJWEpH1Lwnl3KDmXOuZkRIQi9ZVzHrz8
-	 EFxamiOnrZ58g==
-Message-ID: <d58cc9d7-e07f-4fef-aaa4-4faa9f5f6531@kernel.org>
-Date: Tue, 1 Dec 2026 14:57:51 +0100
+	s=k20260515; t=1796133840;
+	bh=jg5KBRZ2NvBMABaCNL7qKv3HyvEufpXlVZUQgYchd5s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MbbPcetpKQphE3XPtsw0EDYYlQ/0u8jFcm+6k/C4c+z3jAJ+vbXu5XpYOGSd4sBr3
+	 R8DTlHVzbngaV6gpzbbvhd5I1Hsb0BirGj0u2MAQBrQbb39Uqh7X+TdeVk87kFTx49
+	 VRxE2VeJq3cawG4q/xiS+QyFtKkJ+7onwM8Rnm2SwSG9077dXcWJPJiQOpJiM0WaWB
+	 X3kbPyDoESJIbcAj0ZEpWZzolntdXSlJFZc85O4OVaFouGLU0rCUfHYrWax12sDHZA
+	 C5UKzRsxEMtU0bMbJVxDEdbU8+KeyFccv1Xfa0CJd/tPW1UYjlyG5u90YD5icrkQaU
+	 PfaUi9chq6HDw==
+Date: Tue, 1 Dec 2026 14:03:55 +0000
+From: Simon Horman <horms@kernel.org>
+To: willemb@google.com
+Cc: netdev-bot+sashiko@kernel.org, donald.hunter@gmail.com, kuba@kernel.org,
+	davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+	ast@fiberby.net, cel@kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v2] tools: ynl-gen: avoid shadow local variable
+ declarations
+Message-ID: <20261201140355.GB804035@horms.kernel.org>
+References: <20261123-ynl-scope-v2-1-f5b8c6bb31c1@kernel.org>
+ <179553560643.3135.4325165389540156144@kernel.org>
+ <willemb.1bc16eae1189b@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,108 +61,161 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 00/15] xdp: add SKB core extensions to keep RX
- metadata until skb creation
-To: Tianyi Gao <tianyi@cloudflare.com>,
- Stanislav Fomichev <sdf.kernel@gmail.com>, Jakub Kicinski <kuba@kernel.org>
-Cc: bpf@vger.kernel.org, netdev@vger.kernel.org,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau
- <martin.lau@linux.dev>, John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Vladimir Vdovin <deliran@verdict.gg>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Donald Hunter
- <donald.hunter@gmail.com>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Alexander Lobakin <aleksander.lobakin@intel.com>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Tushar Vyavahare <tushar.vyavahare@intel.com>,
- Jason Xing <kerneljasonxing@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Madalin Bucur <madalin.bucur@nxp.com>, Ioana Ciornei
- <ioana.ciornei@nxp.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Nathan Chancellor <nathan@kernel.org>,
- Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
- <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
- Chris J Arges <carges@cloudflare.com>, Jakub Sitnicki
- <jakub@cloudflare.com>, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- llvm@lists.linux.dev, kernel-team@cloudflare.com
-References: <cover.1794281983.git.tianyi@cloudflare.com>
- <avOvI8xrHI0dwyHj@devvm16445.scu0.facebook.com>
- <CAG4wq-egD55NZDw+OKVKTKN2tQJ9oKEC504wFv=xoMXyJ-0z4g@mail.gmail.com>
- <avTqb--WfUNBcEyN@devvm16445.scu0.facebook.com>
- <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <CAG4wq-dw8VqiVTbi-fSJTnwj+amkfE_56ndKCYk4v31z2ppcTA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <willemb.1bc16eae1189b@google.com>
 
-
-On 11/12/26 00:46, Tianyi Gao wrote:
+On Mon, Nov 30, 2026 at 09:52:21PM -0500, willemb@google.com wrote:
+> netdev-bot+sashiko@ wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issue(s) to consider.
 > 
-> On 11/11, Stanislav Fomichev wrote:
-[...]
+> > Critical: 0 · High: 0 · Medium: 1 · Low: 1
 > 
->> and slowly creeping more features into xdp making it
->> more and more like skb.
+> > If you believe none of the issues are legitimate, please reply to each
+> > issue of Medium severity or higher and explain why the AI is wrong.
+> > If any of them are legitimate and you plan to respin, please let patchwork
+> > know by including "pw-bot: cr" as a separate line at the end of your reply
+> > (one such reply per series is enough).
 > 
-> I will leave this to Jesper.
+> > - [Medium] In `_multi_parse()` (tools/net/ynl/pyynl/ynl_gen_c.py), the
+> >    patch moves the per-attribute counter declarations `unsigned int…
+> > - [Low] In `_multi_parse()`, the patch removes the block-local
+> >    `ri.cw.p('unsigned int len;')` from the multi-attr string branch but…
 > 
-Stanislav, you made the key point yourself: an XDP prog that changes
-the packet needs a way to correct the HW offload info [3]. After a
-decap, the outer csum status no longer holds, and today BPF cannot
-flip it to NONE. The prog also cannot change a stripped VLAN tag.
+> > --
+> 
+> > tools: ynl-gen: avoid shadow local variable declarations
+> 
+> > This commit moves the block-scoped len declarations in _multi_parse() to
+> > function scope, using the set-based mechanism from commit 099902fc66f8. It
+> > also renames the size_t variant of len to size, so two variables with
+> > different types don't share a name in the same scope.
+> 
+> > > diff --git a/tools/net/ynl/pyynl/ynl_gen_c.py
+> > b/tools/net/ynl/pyynl/ynl_gen_c.py
+> > > index 4aca51396a9e2..80b541619df49 100755
+> > > --- a/tools/net/ynl/pyynl/ynl_gen_c.py
+> > > +++ b/tools/net/ynl/pyynl/ynl_gen_c.py
+> 
+> > [ ... ]
+> 
+> > > @@ -2218,7 +2218,14 @@ def _multi_parse(ri, struct, init_lines,
+> > local_vars):
+> > >      all_multi = indexed_arrays | multi_attrs
+> > >
+> > >      for arg in sorted(all_multi):
+> > > -        local_vars.append(f"unsigned int n_{struct[arg].c_name} = 0;")
+> > > +        aspec = struct[arg]
+> > > +        var_set.add(f'unsigned int n_{struct[arg].c_name} = 0;')
+> > > +        if aspec.type == 'binary' and 'struct' in aspec:
+> > > +            var_set.add('size_t size;')
+> > > +        elif aspec.type == 'string':
+> > > +            var_set.add('unsigned int len;')
+> > > +
+> > > +    local_vars += list(var_set)
+> 
+> > [Severity: Medium]
+> 
+> > Can this make the generator output differ from run to run?
+> 
+> > The n_ counter declarations used to be appended in sorted(all_multi)
+> > order. Now they go into var_set. The order of list(var_set) follows
+> > Python's set iteration order, which depends on the randomized str hash
+> > (PYTHONHASHSEED).
+> 
+> > After that, CodeWriter.write_func_lvar() only does:
+> 
+> >          local_vars.sort(key=len, reverse=True)
+> 
+> > That sort is stable and uses only the length. Declarations of equal length
+> > keep whatever order the set gave them.
+> 
+> > This looks reachable in-tree today. In
+> > Documentation/netlink/specs/nfsd.yaml,
+> > the server-stats-get dump reply has the multi-attr members proc2-ops,
+> > proc3-ops and proc4-ops. They generate:
+> 
+> >      unsigned int n_proc2_ops = 0;
+> >      unsigned int n_proc3_ops = 0;
+> >      unsigned int n_proc4_ops = 0;
+> 
+> > All three have the same length. Their order in the generated nfsd-user.c
+> > parse function can change between runs on the same spec. That hurts
+> > reproducible builds of the YNL user library. It also defeats the
+> > filecmp.cmp() check in CodeWriter that skips rewriting unchanged output.
+> 
+> > The n_ names are already unique per attribute, so they don't need
+> > deduplication; only len and size do. Would it work to keep
+> > local_vars.append() for the n_ counters, or to use
+> > local_vars += sorted(var_set) instead?
+> 
+> > The commit message also doesn't mention that the n_ declarations now go
+> > into the set.
+> 
+> PTAL at this sashiko comment
 
-So this is not a new feature. It fixes what Jakub called "a known bug"
-[6]: after XDP changes the packet, the HW offload info is stale, and
-XDP has no way to tell the kernel which part it changed.
+Thanks,
 
-And it is not another metadata area. It is part of the xdp_frame. In
-Alexei's sketch, struct xdp_rx_meta sits right after struct xdp_frame,
-in the same cache line, and flag bits in xdp->flags say which fields
-are valid. It also has the same life as the xdp_frame. The prog writes
-only the values it changed. In my proposal [7], the driver fills the
-rest after the prog has run, and only for a frame that survives XDP.
-So XDP_DROP does not touch it, and XDP_DROP performance stays the same.
+Sorry for entirely missing that this is a problem when writing the patch,
+and that these comments are here on the ML.
 
-data_meta and this area have different owners and different readers:
-  - data_meta belongs to the BPF progs. They define the format, and
-    BPF progs (XDP, TC) or AF_XDP read it.
-  - This area belongs to the kernel. The kernel defines the format, and
-    the kernel reads it when it builds the skb.
-So they do not overlap. The kernel cannot use data_meta, because it
-does not know the format.
+I think a good solution is to leave the local_vars.append(f"unsigned int...")
+logic as is. And for good measure to sort var_set, just in case there
+are members of the same length in future.
 
-A driver-local setter would also work, but only while the driver
-builds the skb itself, on XDP_PASS. It does not work after
-XDP_REDIRECT: the descriptor is recycled, and cpumap or veth builds
-the skb on another CPU. And it cannot support the mini-SKB direction
-[7], where the driver hands the xdp_frame to core code, and core code
-builds the skb. Core code cannot read driver-local state. A
-kernel-known area works in all three cases.
+This yields the following revised first-two hunks for the patch.
 
-On feature creep: yes, the xdp_frame grows towards a mini-SKB. But it
-only gets the fields that the skb needs from the HW offloads: hash,
-VLAN and csum, and later maybe RX timestamp and RX queue index. These
-are core skb fields, and they rarely change. So the list is short, and
-it stays short.
+@@ -2208,7 +2208,7 @@ def _multi_parse(ri, struct, init_lines, local_vars):
+             var_set |= set(l_vars) if l_vars else set()
+         except Exception:
+             pass  # _attr_get() not implemented by simple types, ignore
+-    local_vars += list(var_set)
++
+     if indexed_arrays or multi_attrs:
+         local_vars.append('int i;')
+     if needs_parg:
+@@ -2219,6 +2219,13 @@ def _multi_parse(ri, struct, init_lines, local_vars):
+ 
+     for arg in sorted(all_multi):
+         local_vars.append(f"unsigned int n_{struct[arg].c_name} = 0;")
++        aspec = struct[arg]
++        if aspec.type == 'binary' and 'struct' in aspec:
++            var_set.add('size_t size;')
++        elif aspec.type == 'string':
++            var_set.add('unsigned int len;')
++
++    local_vars += sorted(var_set)
+ 
+     ri.cw.block_start()
+     ri.cw.write_func_lvar(local_vars)
 
---Jesper
 
-[3] 
-https://lore.kernel.org/all/amEojEGsIGkUjIWn@devvm7509.cco0.facebook.com/
-[6] https://lore.kernel.org/all/20260722113525.34092660@kernel.org/
-[7] 
-https://lore.kernel.org/all/b3e67ffc-5610-4598-9291-ee0264983a4a@kernel.org/
+> 
+> > >
+> > >      ri.cw.block_start()
+> > >      ri.cw.write_func_lvar(local_vars)
+> > > @@ -2304,13 +2311,12 @@ def _multi_parse(ri, struct, init_lines,
+> > local_vars):
+> 
+> > [ ... ]
+> 
+> > >          elif aspec.type == 'string':
+> > > -            ri.cw.p('unsigned int len;')
+> > >              ri.cw.nl()
+> > >              ri.cw.p('len = strnlen(ynl_attr_get_str(attr),
+> > ynl_attr_data_len(attr));')
+> 
+> > [Severity: Low]
+> 
+> > This isn't a bug, but should the ri.cw.nl() be removed along with the
+> > declaration?
+> 
+> > This branch is emitted right after block_start() opens the
+> > if (ynl_attr_type(attr) == ...) block. CodeWriter.p() writes the pending
+> > newline before the next line, so the generated C now has a blank line
+> > right after the opening brace. checkpatch flags that ("Blank lines aren't
+> > necessary after an open brace").
+
+Yes, that is so. I'll drop the ri.qw.nl() in the next revision.
