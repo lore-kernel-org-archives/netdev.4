@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123089;
-	b=2htww1IkgfdeIHIdp6zBxaqZprLCsozY+M1ENz+kTUAG/Le7D7I+9LWze8ncIilP4mAA
-	 KYQRtKN5PLfSZT2kfQjoRomBbz1s8oX3Ttq0qxZrpG2PIr3rvKDxlNyaiyjIE//KeQ5RG
-	 LpjYxmAQRogIeGzauD4VslLp/MxGRJmKALiEsJFmUDB9F/OyvLU7uO0bz1LDxpjS3x/kz
-	 YRtiaPxa40SQItpxttjDXFqEj20OMHquUHN/zkc9llJJPmfHFQZ1hxwgY9xjrdqHiiOB3
-	 D+3ZR+bHYJUPR5So7VNoZ2ld9rLhbEASrK/+rrcPRgfSR4j2j06Ti0wuNMSlIJuZWRA==
+	t=1796123126;
+	b=4mCayB29CfqgV5SCdnC+6s4uX+VWNzdjQNtKUdX4IdWFaOKmDxBoynBPe2xeg5KPGBYv
+	 KOnMbZNG1R8fNkcRwRdgOWQZXLSHWOb2fc4bo65f/1/2bDIJWCvWPJQPEB3Li6T94is13
+	 gdku8DgJLR2nMjbJXR2PHAdPbmJ1tWg3C1g6dXrQPXnFQY9R7ZF1gMQxf4LXABKP+D01W
+	 a4aDeBcXQUjnygFeGmvWPZFpWWrwWaKYKyCGcrYSfXpF8EDMCv3SVW4pqkLa7zmSCJyx1
+	 fy6UpmRibwlSfYwpz/f+J08Mbgo4230w4QArM6BHf+qr4o1Z6xGg/J/VadMOBCnpe1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123089;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lCgIXPtaFzng5/WgzhE02+j+MDsqx/LFS9y2Oa8YR2c=;
-	b=uOf1oewAjleSqR72TTEXzx1KeB9iMeqc7SnkWc3qV+vJM5kYm7bZLxwNRx6QOfUhkPdz
-	 jk8x1vBBtXQMrK/Ehw9KtGMXpdqQ8+KAdVSaQ9EI6M1gp9yV5lsX2yolrdS3W/bPIHRUu
-	 T9JVtNWqEeqWKFVmxXlQM5naGySoKg7BbmJO79pGUWGFLFS3FRRu9W41fE1tXu1DAIL3h
-	 TqqaYPd4YRUsiXXD8+hUq25xzECyf4k5wfLWMb8g0wIC5iB2vO0MJ7GxBhNbsLkIXoC0E
-	 bx9eTb4Hemph4xrEPyyemGklp/QiKcQGjpaSBedUljH3om0q3Lk7SFhFuEDMZzHS2pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123126;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MBlrnzGq1MMTWxnnq/7lY8yf1KLqphiyTxQFvM0kWYA=;
+	b=vD/P7cGLfhfiCwziELKSINUKfhj9Qu9PixH3YSiTsK88NNWZNK1fl2gyQmms4ogp19bI
+	 jXmCgImg2hfHiQbu0l5YfJa3F/XvBClS3tiOkaAEUCp0ErSetZpIUcMaFz5doJ/PwaqJh
+	 1nOGNe4yJvOaLveaa7jjlT58cRrQy9p/6FczsOpac4vJshyC+UiyAqB4MYpKcJSrPdT//
+	 IO4apEyW2+vtuDAywOLUtZmteCcyW7T694MtrNpOrOrfGfDT74M+dimuJWu8ih73G2s4u
+	 5mrfSYyQUneMhZi49d6AY3/i0EnSLDVdIt5O22FHWqm2yalZ7QNSojLko6foVohREGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wObgR6Nz;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=roq04QLs;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB9D1606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 11:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB9D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFB8606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 11:05:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BFB8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wObgR6Nz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796123089; x=1827659089;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1HRFKWjvNgb2gPYzS+i4GjDLpq2LTgwLUCOAWDFm/Ag=;
-  b=wObgR6NzP5WPunqDWUBUsdnKd4AImPGGpvSF9GLsh1SY6hoG2o1ngWs5
-   75llzz+Mbf/ECPiWrSm7ZOcprI2xOxknTjTESeUubhbOOOOHiik4VDS3o
-   jEABRTMI4xxB6ZYEZD2CEX25zY/UvG2tnhlopCk46/v3ITUKFF5XyHVUL
-   a6MBaPCMWuXCJRShSCY3GLUwQ1DTogTwXpb7GKofFQJHIlIpo3N7JW10f
-   XTW82qtXIm5uu38jpTyB7YhNQt7q9mlX+N/SkCq9JFK+KfPuq9V72kdAj
-   b4zvu/xaxVVph6zIBNvkvPIIjHxAShGju5qkoUSGvef0Llg9eViNIcWl9
-   A==;
-X-CSE-ConnectionGUID: 2MrySl2sSjuim635i2O1wQ==
-X-CSE-MsgGUID: YaXXyBzUSX6hzaEB00FvEA==
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="234311246"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:04:47 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Tue, 1 Dec 2026 04:04:46 -0700
-Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex03.mchp-main.com
- (10.10.85.151) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Tue, 1 Dec 2026 04:04:45 -0700
-Date: Tue, 1 Dec 2026 12:04:44 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Alexander Duyck <alexander.duyck@gmail.com>
-CC: <netdev-bot+sashiko@kernel.org>, <netdev@vger.kernel.org>,
-	<andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>,
-	<horms@kernel.org>, <kernel-team@meta.com>, <kuba@kernel.org>,
-	<pabeni@redhat.com>
-Subject: Re: [net PATCH 2/3] fbnic: Do not report a FW coredump info error as
- a parse failure
-Message-ID: <20261201110444.hi4ubazannscl7kd@DEN-DL-M70577>
-References: <179555667294.7867.14016739586914876839.stgit@ahduyck-xeon-server.home.arpa>
- <179577269832.3135.7443187068447815834@kernel.org>
- <CAKgT0UfBW_XL_8cBJ5txwmD5Hv4Ubs=-qwwyxKwKwWPzuT-5XQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=roq04QLs
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0621eec70so83827625ad.2
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 03:05:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796123125; x=1796727925; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MBlrnzGq1MMTWxnnq/7lY8yf1KLqphiyTxQFvM0kWYA=;
+        b=roq04QLsqOIlrGD230T9FyKFGyjHMRueOKDE8Gfbq05wVy90tJakoipmGpi2AiEJ5w
+         5CsZJp29OwDwHOSKKv9LMyEQiUNCxgyF4L2wov9MwTgMRN3ozOIh3esr3Ta5+2mt3aH7
+         IFCAw8k+qiZFXtMO7kuaiDCVJ91Sp2oJUgDXty95ERj3sLsS1pF72xoXLjboxfB69se9
+         8u8NYTOLLfhTWaanjYguepJvA8YpEM2tDT7hSuFZnrqM1YDU83/M3mT5LhfLvFMxbuec
+         M5jQxWcC8YX81fNVC95b1Zi3W32Mm4/Gmd20uZ2tbdtsQOJ1Q3eFcxcb6In/hRARW5nc
+         AHQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796123125; x=1796727925;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MBlrnzGq1MMTWxnnq/7lY8yf1KLqphiyTxQFvM0kWYA=;
+        b=ENhRJ4gNtmXDht8iQGlNiRJJTEYgGC14PUb4eSvt1/YPjJ8MTu42tBBUiQmb/Tm2qV
+         J/1SKAa3tgSenVkw06AWnUgRprQFVCB51vK9o0joyJKaUX/SstewqPn/B59dU8tm/E/m
+         EIPVxy8hMhlLrpOjU6Ay+wcWmdCZIZfeNUKH/6nv9Z3ZUHlXiIIQwh4T33y6EQGlnHb7
+         8tttYlH8D+FosfYmwgzzkdSQqNwXa+sl3ZsBedZYeE7KKfIpRHwO1TFsS0Q0I1I6foow
+         7TMEoxgCR2Rgc6QaLtdRTZJ/0Wief+Pr5k2RGTG8v2/fxHOe7k8PCxr3mtYPlLEuylpK
+         efTA==
+X-Gm-Message-State: APuU4Z/LXYDVe1baU52O2JYEeGLGkR1yHX/d7j2WJySiG7K5p5l7XH2/
+	HCsDPNeCvfSfal9gZ6u+PpH8cc28c/fGXoNdRqXZF9PrCK++iLnpU0eC
+X-Gm-Gg: AZFdTZcvB8k6T5pHRNmsxB/YgYX0DJPTFOuUSdSfV2W3uRDV7XfpTN8mse8C9tBFJ7m
+	plmR+nlQoSXsmsDKRcjv4U6Q3STpQAx3ZoO3/UUkcYu8BusIeFrUipBMWnFbNY/KsRLv+I4l+Sa
+	nQrhc6AMhD3JsOJiA1JttUW+voszvEH2NTTYh9DII1vn813XhqK8EqIVgks1Ty/Xx/GnrWfKQt0
+	B2e45a3lNnexnEy5Gpo8V6jXnSfuTKGBBDYIoaQf8ywtqNorKmLGhqwuWPrXPcTzj4xlQPp/XqH
+	MbE+7d1NtVKdrLfcw1bh2VkMzm5hfVROFo1xdgnumJPf7ZP6uUZfrvj6WWrr8/lWSgI613+rxtm
+	N1dgXPTHc1UsR6+yb/jqBXcKsulA5C9wP7WQy7p2yWE33eOgNEZyPTbNHLUJkNZL2jIq3JEFq8r
+	qLuRY5Nd9kjoDUm3oq2BvB3vqaNRkeVVzqndSU+PCQnCieNJOYAUthjhwH45fkI3CQwrZfFYhsi
+	2JeZX3HBu/nYQqjUBj/HbiQZ5TyCEssRPZJ2Jvg9aiQ3Qu6XF6dVn3HGpHAo0mwWIwDY7g6jI5k
+	XD30Yae2oeX7zgIs3dbLHfvcNKQaopCoRiVS5pkwjjrRLEhU7sOwBlPPHlUY7hj0pAZkKDoxBg=
+	=
+X-Received: by 2002:a17:902:cccc:b0:2f0:d976:651d with SMTP id d9443c01a7336-2f0d9767d6amr210757785ad.14.1796123124311;
+        Tue, 01 Dec 2026 03:05:24 -0800 (PST)
+Received: from [127.0.0.1] ([43.132.141.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f16e685d36sm2925465ad.48.2026.12.01.03.05.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 03:05:23 -0800 (PST)
+From: zhuorao yang <alex000young@gmail.com>
+To: Simon Horman <horms@verge.net.au>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org,
+	lvs-devel@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org
+Subject: [PATCH net] ipvs: adjust non-SYNC hashing after late destination binding
+Date: Tue,  1 Dec 2026 19:00:12 +0800
+Message-ID: <20261201110012.77694-1-alex000young@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,86 +103,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <CAKgT0UfBW_XL_8cBJ5txwmD5Hv4Ubs=-qwwyxKwKwWPzuT-5XQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-> > [Severity: Medium]
-> >
-> > This fixes the coredump info handler. Is the same problem still present in
-> > fbnic_fw_parse_coredump_resp()? That handler came in with the same Fixes:
-> > commit and runs in the same devlink health dump flow,
-> > fbnic_fw_reporter_dump():
-> >
-> > fbnic_fw_parse_coredump_resp() {
-> >     ...
-> >         err = fta_get_sint(results, FBNIC_FW_COREDUMP_READ_ERROR);
-> >         if (err)
-> >                 goto msg_err;
-> >     ...
-> > msg_err:
-> >         cmpl_data->result = err;
-> >         complete(&cmpl_data->done);
-> >         fbnic_fw_put_cmpl(cmpl_data);
-> >
-> >         return err;
-> > }
-> >
-> > fbnic_fw_parse_qsfp_read_resp() does the same thing with
-> > FBNIC_FW_QSFP_ERROR. It stores the error in cmpl_data->result, completes
-> > the request, and then returns err.
-> >
-> > fbnic_tlv_msg_parse() returns the handler's value unchanged, and
-> > fbnic_mbx_process_rx_msgs() then does this:
-> >
-> >                 err = fbnic_tlv_msg_parse(fbd, msg, fbnic_fw_tlv_parser);
-> >                 if (err) {
-> >                         dev_warn(fbd->dev, "Unable to process message: %d\n",
-> >                                  err);
-> >                         print_hex_dump(KERN_WARNING, "fbnic:",
-> >                                        DUMP_PREFIX_OFFSET, 16, 2,
-> >                                        msg, length, true);
-> >                 }
-> >
-> > So when the firmware reports an error on a coredump read chunk or a QSFP
-> > EEPROM read, the driver still logs the parse-failure warning and hex dump.
-> > The callers already get the error through the completion. The later
-> > patches in the series do not touch fbnic_fw.c, so both handlers are
-> > unchanged at the end of the series.
-> >
-> > Both handlers also have real malformed-message paths: -EINVAL for an
-> > offset, length, bank or page mismatch, and -ENODATA for missing data. A
-> > blanket return 0 would hide useful warnings in those cases.
-> >
-> > Could these handlers follow the fbnic_fw_parse_tsene_read_resp() pattern
-> > the commit message mentions? That handler keeps the firmware error in a
-> > separate err_resp that only goes into the completion, and still returns
-> > local validation errors:
-> >
-> >         err_resp = fta_get_sint(results, FBNIC_FW_TSENE_ERROR);
-> >         if (err_resp)
-> >                 goto msg_err;
-> >     ...
-> > msg_err:
-> >         cmpl_data->result = err_resp ? : err;
-> >         complete(&cmpl_data->done);
-> >         fbnic_fw_put_cmpl(cmpl_data);
-> >
-> >         return err;
-> >
-> > >
-> > >  /**
-> 
-> This is similar but isn't exactly the same issue. The problem with the
-> coredump_info_resp was that if there wasn't a coredump present it was
-> also being treated as an error which is the bigger issue being fixed.
-> 
-> I agree that an error response should be treated as not a parsing
-> error, but that would likely be a better candidate for net-next rather
-> than net since this is a much less common error so the priority is
-> much lower, and the fix itself is more complex since there are parsing
-> errors that are handled after the error response handling.
+ip_vs_try_bind_dest() can bind a destination to an already hashed
+connection without IP_VS_CONN_F_SYNC. The non-SYNC branch of
+ip_vs_bind_dest() changes the forwarding method directly instead of
+calling ip_vs_conn_change_fwd_mask().
 
-Seems reasonable.
+A change between MASQ and non-MASQ changes whether hn1 is linked.
+The resulting stale or missing hash node can be accessed by connection
+lookup, resizing, or expiration after ip_vs_conn has been freed.
 
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Move the hashed-connection update outside the SYNC-only branch so both
+late-binding paths use the existing helper.
+
+Fixes: f20c73b0460d ("ipvs: use more keys for connection hashing")
+Signed-off-by: zhuorao yang <alex000young@gmail.com>
+---
+
+Vulnerability report
+
+Affected versions: Linux 7.4-rc5 and 7.4-rc4; vulnerable generations are
+  kernels with IPVS double hashing introduced by f20c73b0460d
+  (v7.1-rc1).
+Trigger conditions: IPVS backup synchronization must be enabled,
+  ip_vs_ftp must be loaded, and a TCP:21 service must have a DR/TUN real
+  server. An unauthenticated sync datagram and FTP PASV flow can create
+  and then late-bind a hashed non-SYNC connection with dest == NULL.
+  Configuring IPVS and the service requires CAP_NET_ADMIN; injecting the
+  remote sync datagram itself does not. Related work: 712d2993bea5 added
+  ip_vs_conn_change_fwd_mask() for the SYNC late-binding branch; this
+  patch covers the remaining non-SYNC branch.
+Reproducer status: Same-version Linux 7.4-rc5 KASAN QEMU: unpatched
+  kernel produced 15 slab-use-after-free reports (13 reads and 2 writes)
+  in conn_resize_work_handler/ip_vs_conn_hashkey_conn. With this patch,
+  bind removed hn1, expiration and forced resize completed without
+  KASAN, and the kernel powered down normally. The test harness drives
+  real IPVS connection and destination-binding code; the final network-
+  only FTP/sync injection chain has not yet been demonstrated end to
+  end.
+Reproducer material is intentionally withheld from this public message.
+
+AI assistance: DeepSeek identified the issue and drafted the patch.
+The submitter reviewed the code and certified the Developer Certificate
+of Origin.
+
+ net/netfilter/ipvs/ip_vs_conn.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
+index 83d8a9153a34..ad3671288b3b 100644
+--- a/net/netfilter/ipvs/ip_vs_conn.c
++++ b/net/netfilter/ipvs/ip_vs_conn.c
+@@ -1134,17 +1134,16 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
+ 		/* connections inherit forwarding method from dest */
+ 		flags &= ~(IP_VS_CONN_F_FWD_MASK | IP_VS_CONN_F_NOOUTPUT);
+ 		flags |= conn_flags;
+-		/* Changing forwarding method for hashed conn can
+-		 * happen only under locks
+-		 */
+-		if (cp->flags & IP_VS_CONN_F_HASHED)
+-			ip_vs_conn_change_fwd_mask(cp, flags);
+-		else
+-			cp->flags = flags;
+ 	} else {
+ 		flags |= conn_flags;
+-		cp->flags = flags;
+ 	}
++	/* Changing forwarding method for hashed conn can
++	 * happen only under locks.
++	 */
++	if (cp->flags & IP_VS_CONN_F_HASHED)
++		ip_vs_conn_change_fwd_mask(cp, flags);
++	else
++		cp->flags = flags;
+ 	cp->dest = dest;
+ 
+ 	IP_VS_DBG_BUF(7, "Bind-dest %s c:%s:%d v:%s:%d "
+-- 
+2.56.0
+
