@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089862;
-	b=kZ1tQ2cbsz8LMjc59zu9yn/G4sTT1sz9GOzy96CX3v3hS7SPKsPDODttS/4/KR2B/SqD
-	 Vtam2qO2tzMCsn6wYwpXAU17nqlelfMD7KoGzExKC+kp+6j+6NrhcJprpWHFNtg9ISIcm
-	 dBF8VGdbj9bITjXEU8yAtVjkbmqvz3xSxxSQfO5ngXUFFgqi2Ic+Ei+1HMo/m6gtZJiSP
-	 lCuOXgleoif6a9oPbKpl/071VTwfTLKz3ayqcKp/IdFT8o9aR9VeO3zQUNqk3q8/FhhPR
-	 +4slCM2q2S3o1H2hZTMNTAQAV4DKPlFieaRNt0TryqHqAKIVZnLI6m5B5YYjvYo2elw==
+	t=1796089863;
+	b=HPCmNtSLhl2PZt/x4qxIguEXsVDun9N49x3hinXPf/zi5C6xMrmw5MCffEfOt5rpyEcC
+	 STGnHhCe2eUEfaMty/yfRmh6NsBVlCJayTcOr1EGEjdjKZnw+2iXjCVvmMbnd7pdnO+EL
+	 iv7hpVdd2rAZQT0w8oAy9Vhem+Q6mc65XtOHI5zERhf2+7Ucm3DQBGj4Fz4CLjhFHWe6k
+	 j9wNGA0juKFEELFcWYKHplfVt/DrsvoNKFhc02ZR+eQI4SHb/udCiu6iVcUwbBjUxs927
+	 zo1EWm9G7jEo9Hatam7GM8olFch94T7icLwDTGOshzNcBRpw262BohYcBhZEi1+UPSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089863;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=bT9wq9QMZ+EqB0P1sTQppDKdy0KUpswyHCmR0GlJQyM=;
-	b=zOgphXznkxb5J9vifIxAcgiPozqZ25vF7RyDoCVT7dD4uUJzXFeAFVYHOC6fGUu5Tr76
-	 nzvmB27NpKG7tWbzCMWPLoVC31TIO1a4IsA+HK3iP1KSG1Z1Q3hnJlcTWTV4nrcsTLteg
-	 Qm0jj4qis8xPsrsg1s2eUvm8AuB37ZjrUGuOKrKEsfCKAkzZLb9eyosWiGxtY1E0UpFkZ
-	 VemmIJZyWTvukaMUTiaHS/PjBLyKgOK8THJqTr0DBrnV07PZslms4ZwHNAhFa8xHJkW0G
-	 9qpninxzqpEoN9iyTZNAsF+eBPpin9FTHR/SYim+jBJ7Uf9XEs6jQaYilW7vmLKon7Q==
+	bh=4DlgHX0Hq1L5rg5PSWLZgIcJWEapKTP7QV3PayIaBxA=;
+	b=CCmaLbKU209y5VkNGZDEPmtfaHDNRLnxHl2GGEL+UKnsa7T5LgMQTsr9mIiLpxc5zpTe
+	 iYw7SYGypeNEWwDSp7PyU77328ZFImaFhmxhVleXlha8J6ZjBjXlE9lKQobi02rqp6OPZ
+	 4pkhZgeUDPLlNPJMj6SO+2the0k/iTkg5bXU1iegUVuvNthjw5K/dX6jMb1IyCudJuquo
+	 wqEn6iTfJQt8Q7VE46cwVVmfkVIgebbLIZGKFu8B6unDsEMDi39wyZFyJ/vgrxgUh5pBu
+	 mvScefsrb/khU7xB5cf/Zx9zqW6HsxuH1CyTsQc6oB8qi4OJFwTK4x+bSMnbHMrNT9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDB4uJ3u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjbHkHUX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D843606A681
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 01:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B054D606A32F
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 01:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDB4uJ3u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B291F000C1;
-	Tue,  1 Dec 2026 01:51:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjbHkHUX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7331F00897;
+	Tue,  1 Dec 2026 01:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796089861;
-	bh=bT9wq9QMZ+EqB0P1sTQppDKdy0KUpswyHCmR0GlJQyM=;
+	s=k20260515; t=1796089863;
+	bh=4DlgHX0Hq1L5rg5PSWLZgIcJWEapKTP7QV3PayIaBxA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iDB4uJ3ucXciNZ6E03Ss+GhHE6y8eLnYjGjhnhjsWQvUaoi4Z+wxjcF0uCiukiRA6
-	 OuNK36IGZfAobZHo8aJiWXz+kgW3KdCbuV7QMCa5Z1TcVdfh27PkNpOtXV9SZ9HZda
-	 4NgTWPxUhP1VoYRhqbsPySCrFeoLq77lbLAhJ1qvz3ZzcEq7fHMSmMXLsSLaoZCSxj
-	 kw5akOsSbmtf8LtZbN/1T0wb4usBxyzXvs3dEKu3LEkUgwBBjw6Fbo1S9d/IWQ3wYx
-	 rvmX5omcQlbeL9Yq/jtPlzyJc/EpNCtE0pDEboSWuf1QZypWXAqO6G4ONRIWT5eDZ8
-	 DiGNm2PAnoDkQ==
-Subject:
- Re: [PATCH net 13/14] net: phy: as21xxx: Fix speed and duplex reporting
+	b=IjbHkHUXx7sTFVOndz7LWb0NEzc30QebwmWZMwYAPdB7m3WI00jhqT9uktmjDvzyS
+	 DrXhSmpbhcZ2mME95IyOstl/AxABC+rTCytEw93h+F2Td7cOJAfrR2Q02G20Acdiaw
+	 YO1eTS63wPZRjq0G1CBgxPZPCC6KOnczmJWrFLJWtAE1OpeeLCdOqNX+Zt729gEG5J
+	 1En/ZZ+dXQPnM/gWKRgKFFIhdT5YBdSahWXN7F/WJn+igtlf3iboydxEthgB+dGmES
+	 wtZjFc1rgvGBriyRDpNB2nOmeV3TDm6e8Y7L6zj2UMH1orRMSturo/92oi2b8TMpB0
+	 SLkjGyHv3917w==
+Subject: Re: [PATCH net 14/14] net: phy: as21xxx: Release reset before reading
+ ID in match
 From: netdev-bot+sashiko@kernel.org
 To: cristian.ciocaltea@collabora.com
 Cc: ansuelsmth@gmail.com, andrew@lunn.ch, hkallweit1@gmail.com,
  linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, kernel@collabora.com,
  netdev@vger.kernel.org
-Date: Tue, 01 Dec 2026 01:51:00 +0000
-Message-ID: <179608986082.3146.5210575164778107241@kernel.org>
-In-Reply-To: <20261130-as21xxx-fixes-v1-13-1bd2eae6ccbc@collabora.com>
-References: <20261130-as21xxx-fixes-v1-13-1bd2eae6ccbc@collabora.com>
-X-sashiko-severity: High
+Date: Tue, 01 Dec 2026 01:51:02 +0000
+Message-ID: <179608986208.3146.3404338359227024241@kernel.org>
+In-Reply-To: <20261130-as21xxx-fixes-v1-14-1bd2eae6ccbc@collabora.com>
+References: <20261130-as21xxx-fixes-v1-14-1bd2eae6ccbc@collabora.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,196 +76,145 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] Forced mode: as21xxx_read_status() can still leave phydev->speed
-  = SPEED_UNKNOWN, which is the failure this patch says it removes.
-- [Low] The LPA_1000MSFAIL check in as21xxx_read_lpa() now only runs once
-  the link is up: as21xxx_read_status() returns early at 'if…
-- [Low] The commit message justifies the duplex resolution with 'Since
-  aeon_config_aneg() makes phydev->advertising reflect what the firmware…
+- [Medium] The new phy_device_reset(phydev, 0) call in
+  as21xxx_match_phy_device() (as21xxx.c:1203) writes the reset line and…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is a
+  serious one.
 
 --
 
-net: phy: as21xxx: Fix speed and duplex reporting
+net: phy: as21xxx: Release reset before reading ID in match
 
-With autoneg enabled, this patch takes the speed from VEND1_SPEED_STATUS
-instead of resolving the advertisements. Duplex and pause are then
-resolved from the link partner abilities, which are read from the mapped
-C22 registers and the 10GBASE-T status register. With autoneg disabled,
-it reports the PMA-programmed settings via genphy_c45_read_pma(), and
-overrides the speed from VEND1_SPEED_STATUS once the link is up.
-
-> Use VEND1_SPEED_STATUS, the authoritative source, on the autoneg path
-> too.  Since aeon_config_aneg() makes phydev->advertising reflect what
-> the firmware puts on the wire, it is still reliable for picking the
-> duplex mode at that speed: resolve duplex from the link partner
-
-[Severity: Low]
-There is no aeon_config_aneg() in drivers/net/phy/as21xxx.c. Should this
-be as21xxx_config_aneg()?
-
-That function and its advertising expansion ("Let the advertisement
-reflect the slower speeds which go on the wire along with the highest
-one") come from the preceding patch, "net: phy: as21xxx: Configure
-autoneg advertisement via IPC". The baseline driver has no config_aneg
-callback at all.
-
-Both patches carry only the Fixes: 830877d89edc tag, with no dependency
-note. If this patch is backported alone, as21xxx_resolve_duplex() would
-run this line without the implicitly advertised slower modes in
-phydev->advertising:
-
-	linkmode_and(common, phydev->lp_advertising, phydev->advertising);
-
-Could a partner that negotiated full duplex below the advertised maximum
-speed then fall into the parallel detection fallback and be reported as
-half duplex?
-
-Would it be worth stating the dependency for stable?
+This patch deasserts the PHY reset in as21xxx_match_phy_device() before
+the PHY ID is read from the hardware. Without it, a PHY that phy_remove()
+left in reset reports an invalid ID on rebind and never matches. Once out
+of reset, the PHY reports the generic ID again and the existing firmware
+loading path runs.
 
 > diff --git a/drivers/net/phy/as21xxx.c b/drivers/net/phy/as21xxx.c
-> index 967ff3020814e..5eea6baa75bfc 100644
+> index 5eea6baa75bfc..761458c606a26 100644
 > --- a/drivers/net/phy/as21xxx.c
 > +++ b/drivers/net/phy/as21xxx.c
-
-[ ... ]
-
-> @@ -781,15 +781,107 @@ static int as21xxx_read_c22_lpa(struct phy_device *phydev)
-
-[ ... ]
-
-> +static int as21xxx_read_speed(struct phy_device *phydev)
-> +{
-> +	int val;
-> +
-> +	val = phy_read_mmd(phydev, MDIO_MMD_VEND1, VEND1_SPEED_STATUS);
-> +	if (val < 0)
-> +		return val;
-> +
-> +	switch (val & VEND1_SPEED_MASK) {
-
-[ ... ]
-
-> +	default:
-> +		dev_warn_once(&phydev->mdio.dev,
-> +			      "Unknown speed status 0x%04x\n", val);
-> +		phydev->speed = SPEED_UNKNOWN;
-> +		break;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[ ... ]
-
-> @@ -797,64 +889,54 @@ static int as21xxx_read_status(struct phy_device *phydev)
->  	if (phydev->autoneg == AUTONEG_ENABLE && old_link && phydev->link)
->  		return 0;
+> @@ -1196,6 +1196,12 @@ static int as21xxx_match_phy_device(struct phy_device *phydev,
+>  				   PHY_VENDOR_AEONSEMI))
+>  		return genphy_match_phy_device(phydev, phydrv);
 >  
-> -	phydev->speed = SPEED_UNKNOWN;
-> -	phydev->duplex = DUPLEX_UNKNOWN;
->  	phydev->pause = 0;
->  	phydev->asym_pause = 0;
->  
-> -	if (phydev->autoneg == AUTONEG_ENABLE) {
-> -		ret = genphy_c45_read_lpa(phydev);
-> +	if (phydev->autoneg == AUTONEG_DISABLE) {
-> +		ret = genphy_c45_read_pma(phydev);
->  		if (ret)
->  			return ret;
->  
-> -		ret = as21xxx_read_c22_lpa(phydev);
-> -		if (ret)
-> -			return ret;
-> +		if (phydev->link) {
-> +			ret = as21xxx_read_speed(phydev);
->  
-> -		phy_resolve_aneg_linkmode(phydev);
-> -	} else {
-> -		int speed;
-> +			/* Hold the link down until the speed status settles */
-> +			if (!ret && phydev->speed == SPEED_UNKNOWN)
-> +				phydev->link = 0;
-> +		}
+> +	/* phy_remove() leaves the PHY in reset and only phy_probe() releases
+> +	 * it, so release it here to be able to read the ID on rebind. No-op
+> +	 * if there is no reset or it is already released.
+> +	 */
+> +	phy_device_reset(phydev, 0);
 
 [Severity: High]
-Can this branch still leave phydev->speed set to SPEED_UNKNOWN in forced
-mode?
+This is a pre-existing issue and was not introduced by this patch. The
+comment above says "only phy_probe() releases it". Doesn't phy_init_hw()
+also release the reset on a PHY that is still bound to the as21xxx driver?
 
-genphy_c45_read_pma() sets phydev->speed from PMA CTRL1, which holds the
-forced speed the user configured. If the link bit is up while
-VEND1_SPEED_STATUS reads an unrecognised code, the default case in
-as21xxx_read_speed() overwrites phydev->speed with SPEED_UNKNOWN. Only the
-link is held down, and the PMA speed is not restored.
+phy_detach() always asserts the reset, but it only releases the driver
+when genphy is in use:
 
-In forced mode, phydev->speed is also the configuration. PHY_HALTED does
-not reset speed when autoneg is disabled, so if phy_stop() lands in this
-window, the next phy_start() goes through:
+drivers/net/phy/phy_device.c:phy_detach() {
+    ...
+	if (phydev->is_genphy_driven) {
+		...
+		device_release_driver(&phydev->mdio.dev);
+		phydev->is_genphy_driven = 0;
+	}
 
-phy_start()
-  _phy_start_aneg()
-    phy_sanitize_settings()
-      phy_caps_lookup(SPEED_UNKNOWN, DUPLEX_FULL, supported, false)
-    as21xxx_config_aneg()
-      genphy_c45_pma_setup_forced()
+	/* Assert the reset signal */
+	phy_device_reset(phydev, 1);
+    ...
+}
 
-When speed is -1, phy_caps_lookup() finds no entry with
-lcap->speed <= speed and returns the slowest supported capability.
+On the next phy_attach_direct(), the as21xxx driver is still bound, so
+neither match nor probe runs. phy_init_hw() then deasserts the reset:
 
-If 10baseT_Half is in phydev->supported, the result is 10/HALF.
-genphy_c45_pma_setup_forced() returns -EINVAL for anything other than full
-duplex, so the PHY goes to PHY_ERROR, and every later restart retries the
-same sanitized setting. If 10baseT_Half is not supported, the slowest full
-duplex speed is written into PMA CTRL1 instead, and the forced speed is
-lost.
+drivers/net/phy/phy_device.c:phy_init_hw() {
+    ...
+	/* Deassert the reset signal */
+	phy_device_reset(phydev, 0);
+    ...
+}
 
-Isn't this the same problem the commit message says is being fixed?
+The commit message says the PHY comes out of reset with its firmware
+unloaded. aeon_firmware_load() is only called from
+as21xxx_match_phy_device(), and the driver has no .soft_reset.
+as21xxx_config_init() only clears priv->top_spd:
 
-    "Otherwise phy_sanitize_settings() sees unknown values on the next
-    autoneg restart with the link down and falls back to the slowest
-    mode."
+drivers/net/phy/as21xxx.c:as21xxx_config_init() {
+    ...
+	priv->top_spd = 0;
 
-Could as21xxx_read_speed() return the speed in a local variable, or leave
-phydev->speed untouched in its default case, so that the PMA-derived
-speed is kept?
+	return 0;
+}
 
-> -		linkmode_zero(phydev->lp_advertising);
-> +		return ret;
-> +	}
+Would the bound driver then send IPC commands (config_aneg, LEDs and so
+on) to a PHY with no firmware running?
 
-[ ... ]
+In that case aeon_ipc_wait_cmd() would time out, and priv->parity_status
+would no longer match the hardware. The IPC parity sync, PTP clock enable
+and DPC RA setup done in as21xxx_probe() would also be lost and never set
+up again.
 
-> +	phydev->speed = SPEED_UNKNOWN;
-> +	phydev->duplex = DUPLEX_UNKNOWN;
-> +	linkmode_zero(phydev->lp_advertising);
+A plain ifdown/ifup looks enough to reach this on MACs that connect the
+PHY in ndo_open and disconnect it in ndo_stop. stmmac is one example: it
+calls stmmac_init_phy() at open and phylink_disconnect_phy() at release.
+It needs a board that describes a reset GPIO or reset controller for the
+PHY. The match-time deassert added here does not cover that path.
 
-[ ... ]
+[Severity: Medium]
+Can this new call race with other reset writers on the same PHY?
 
-> +	/* as21xxx_read_link() reports link up only once autoneg completed */
-> +	if (!phydev->link)
-> +		return 0;
+as21xxx_match_phy_device() is called through
+__driver_attach()->driver_match_device()->phy_bus_match() before
+device_lock is taken.
 
-[Severity: Low]
-Because of this early return, as21xxx_read_lpa() is only reached once the
-link is up. Before this patch, as21xxx_read_c22_lpa() ran on every
-autoneg read_status where the link was not already up, including while
-the link was down.
+phy_attach_direct() probes genphy through phy_probe()->phy_device_reset(0),
+and phy_detach() asserts the reset. Both run under RTNL only, so nothing
+seems to serialize them against the match path.
 
-A 1000BASE-T master/slave configuration fault keeps the link down. Does
-that mean the LPA_1000MSFAIL check in as21xxx_read_lpa(), and its
-"Master/Slave resolution failed" message, are no longer reached in the
-case they exist for?
+mdio_device_reset() does an unlocked check-then-act. It only stores
+reset_state after it has driven the line and slept:
 
-If the check is reached with the link up, for example through a latched
-fault bit, it still returns -ENOLINK. That moves the PHY to PHY_ERROR
-while the link is actually up.
+drivers/net/phy/mdio_device.c:mdio_device_reset() {
+    ...
+	if (mdiodev->reset_state == value)
+		return;
 
-Should this follow the hold-the-link-down approach used here for an
-unrecognised speed status instead?
+	if (mdiodev->reset_gpio)
+		gpiod_set_value_cansleep(mdiodev->reset_gpio, value);
+    ...
+	d = value ? mdiodev->reset_assert_delay : mdiodev->reset_deassert_delay;
+	if (d)
+		fsleep(d);
 
-The commit message says partner abilities are now read only once the
-link is up, but it does not mention the lost diagnostic.
+	mdiodev->reset_state = value;
+}
 
-[ ... ]
+Take an unbound PHY held in reset (reset_state == 1). Could this sequence
+happen?
+
+  match path (modprobe)          ifup / ifdown path
+  mdio_device_reset(0)
+    GPIO = 0
+    fsleep()
+                                 phy_probe()->mdio_device_reset(0)
+                                   GPIO = 0, reset_state = 0
+                                 phy_detach()->mdio_device_reset(1)
+                                   GPIO = 1, reset_state = 1
+    reset_state = 0
+
+The line would then be asserted while reset_state says it is released.
+Every later phy_device_reset(phydev, 0) from phy_probe(), phy_init_hw() or
+this match call would return early.
+
+Wouldn't that leave the PHY stuck in reset, which is the state this patch
+is meant to fix?
+
+Before this patch, the match path only did MDIO reads under the bus lock
+and never touched reset_state.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc%40collabora.com
