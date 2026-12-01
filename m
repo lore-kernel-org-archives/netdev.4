@@ -1,96 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796155400;
-	b=p5S7p/t9ELet6g5K5XfWth1398AZOOK96/LYUZMUnTkczoMB7I2tMC8wP343C8/nzUHV
-	 k3+K9UGclQX0I6FHoIkkGuztvV8hvtMJNpPaFJyJjQ7YzT76I/at3oxZ1QYx3A1rFXbeC
-	 A7q+2BjjvHbQipyM97J4v1a1E1cfbpiU1X2jOJjQ34oPjgCcFkxno49NCiXfSj6ZrJ5Fi
-	 IWGIYbTTtLBw2VvElhK8DaAwGBUtZy8UMKdfAp+eGXeGuFxd1PIAn+uST7r378ryMOd0l
-	 odsp8YQIATVvlQ0MF3u1Dfp3HB0jy5tkqrK33xAdF41LAyRSP2tYF+mUguT2Gs1LKog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155400;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=tAAD9pAWiPe29obmNPBE2PjW6SgmmR9Z2esvaqlh6+w=;
-	b=2Lqhc9+1+2DGtTEQHFXGv9gY3IukpB09iNDH+ztIOMaDdhI0MRsHNhDLd7fqQZSqvTsy
-	 OdSmNq+EeF6MpOBUJAI2HwFuJLCmYW3AcPQdBg5Xo0ge4LV2NbyRhL89WgUmkEOmxZNLF
-	 42wlxwveCXDcTHhH+TbbTy9SlisYBvnC9bai63YU3d5YqsbOc3vZ2lZfqr8hrIhfrdmfG
-	 bHnI0A83Mdxo8u4rg3cWAFkpjx2oUvHJfOqwtyYRllaLFiOa7przwuKgiynmn7noRHtNa
-	 xZUyoBiOf4TDJrdrxz9zso4dYQe9Bj44NZp+t/QFwSDDdKhwQz/R2wqFxB9E6YTlj/w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=berkeley.edu;
-	spf=pass smtp.mailfrom=berkeley.edu;
-	dkim=pass header.d=berkeley.edu header.i=@berkeley.edu header.a=rsa-sha256 header.s=google header.b="qlmN//z3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796155717;
+	b=4IMkWUte5CWvSKPAob8SINvLj9mZgh4coWR6bvg77HvhTJ9m1X9wATOwXp3VDtynmwku
+	 uqW5LM5zow1N1e8MioN4HCRAbMLNkkdKdoYAr1Kc+OQmWMVaPVmO7f7hGlXAp4XQWBOFq
+	 4ARLV0HuCu33NZANVcRJGmUOhUAKBPdhnCCJ6WpVcxj7prljDY76hBKJxKLZGkaLolUMJ
+	 j6dgFibvAwYurwk+Ce0t/Uc47B+B8tjEVRQsgDhG1RbMEcojeqKhisjhCTAmAzO+uPS5B
+	 zNLq5QI9a4iOtX73WOOsDQEjae2d6BWhcoq/xn1R4uqNVxRYcFGyis+ENjAjl3I6UpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155717;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=nk3nCvwCPyrVVwuFQprZVUjWcr9JqzFiBEUth8gA6Sc=;
+	b=GtHvJHlJaxmqyQ89XmOqbQ5KgqnB+oqEah2kHdZxCnW+4RaEk5uBwb/zbSX+YZYtaxWn
+	 zDdDF+/q6neY6T/9rdAMW0e8UkUpWJhBy6tn/JHiixfxMwoIplwcMJZe0Zdi9KsKi6+R4
+	 /nUsWHGpycGgnr1nZUrH7ri7kZwNVG7gKcqDtF9TLyPvdsNydTaPGagfS6qIzGeL9KiJW
+	 X+pg0ZrqJggQWddc1KGEhNdJ3E8hw5grLc05Jtr7nRaXBDzrE/Qso8sxNZNng6MT3ooU4
+	 PEPYKN9Ihc3UWC3I+mYlTtNNdy5vrowCaVbAmHK1ComoZwIQNbNAzUfnQr9+Y+SCMdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pgjcyJnr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T3azGXxw;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657B8606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:03:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 657B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=berkeley.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=berkeley.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C3C606A322
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3C3C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=berkeley.edu header.i=@berkeley.edu header.a=rsa-sha256 header.s=google header.b=qlmN//z3
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8d1aec63541so2245850b3a.3
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 12:03:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796155398; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pzS6xopTzfHpS23WZNOv/X2k4tIPDOIdX58MjYAjhqgJ6Ia/XC2rSNa9eQ1YrO+20L
-         BzhYCpy++x4kjdZiTVbKxBgsQ6zYNENoNw2lKbA6Y1nnufVLBBTEQdmmrph0zUnEmtud
-         Z6bMrmlwKs49vCJxFjgqwVeMZZ7uxUPNQ43oCmhypDHJ99NyDRFc/WLRsgTYwKSbWCBG
-         2mNvGS554rl9OxGkz12e4LvJ1Hh6edmTM3g7+HN9ihvvD4ndm8YpWN1BE4jC105G4u5K
-         C1al/TqThv4er8fF4UJkKgAQXZifoQKGA+58vtGeUmHZln6cjiu6Ll+Zku9vSSAM7z7z
-         e0VQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=tAAD9pAWiPe29obmNPBE2PjW6SgmmR9Z2esvaqlh6+w=;
-        fh=YVihpZVHcm7MS6JRIdVK2quCc2i9IjQLSnSb2G3G4tM=;
-        b=DMtgP1WUAd51haoUIoO+3HIEtbsfQ7AnOAUKwoSLUewK8a/gJtpnb1x4vALtdRJDEH
-         D+Av8HzvStiNdM9cqlJzWiQDbwS+p2fQUPApRe1TgYhg9+OXrmR40tmHRmEeVZGab159
-         /1ybXlS0PoYcXm8b9fVftRP4ij3vF+jaRsv8oSceE+mGT01tPpQeaXnVFbiN79lOT5lw
-         lwOpZUhT8iit2RoFy3ydVN47XMZ0xjM8IpRHHJgPfnzmc2i+lvkvAbJjEvfcwCYTF1gZ
-         sRNu8N1OGm/6r+Hn4IF9sClGfPgSbCp/CntBRxdGEoVk9J40pTHxnsXYp70OEmCFE3fe
-         pzDw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pgjcyJnr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T3azGXxw
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1JfUeE2351795
+	for <netdev@vger.kernel.org>; Tue, 1 Dec 2026 20:08:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	nk3nCvwCPyrVVwuFQprZVUjWcr9JqzFiBEUth8gA6Sc=; b=pgjcyJnr6acQqt8l
+	wCQFa9EWNVGgVm/Fvy4Koea0T44rEvZU/rC/0jS4caKhhLTC2SMo0Ct3ydJpQrfa
+	0Pn33nII6stLXyCk7xYTZAWfWAgBUhXKfmi0FyvS+95os6oDDQ8ZpCpmRW018BvG
+	dYrxp73eVx20NRWZQCjolYAwrAE+Ftl6Aw9OVykuewtewjksHRPIO4ECWuGMVlPJ
+	Bwi7ftjkROOFH9R0oB/d45HzsuZZq4I6JerEgp66Xccu82hOv4gDZeAihhnTO9IA
+	C44SNkg+uL3QrqE7AVgSlGWeraXoBz5MHsGP+mbpSXZQOEH6tyX3a/cIw1TBj18Y
+	kXjDbA==
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9g396-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 20:08:35 +0000 (GMT)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-139b62317d0so16978152c88.0
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 12:08:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=berkeley.edu; s=google; t=1796155398; x=1796760198; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tAAD9pAWiPe29obmNPBE2PjW6SgmmR9Z2esvaqlh6+w=;
-        b=qlmN//z3lRqTf7lIGRHdQCvLgpWVc4rmmNRY4loGDg01r9Z7V0PJYFz4pjgc/BgNoM
-         qu5fRO6tBsVFUHW+eqv/dl8TG3Z1ba0M4H3AN8bOKLw31xrb8rd84gaDkTumDYGBeg/l
-         u0UxUVBVsIJlI4sGJK7uybdOsw23R9odxGdKK4djsrfLDcH9+nzWj0lsU5wJ3ItaAj+O
-         7kutkIT4zG/cJv0B++niv/ZxIqFeTqhkLI8bvQo4TjvqqyVv3ngtiMuRIYp1GTQ2yeu7
-         uUaAmCj32cLIsYZUMvNuJFUNFoRkcmimR1DLJ1NaMj+dElqZJ7zs93YBTK5Bh8cLfa2v
-         tFpQ==
+        d=oss.qualcomm.com; s=google; t=1796155715; x=1796760515; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nk3nCvwCPyrVVwuFQprZVUjWcr9JqzFiBEUth8gA6Sc=;
+        b=T3azGXxwJTYXARVlZHv8Jf2F30x1fgnpJxWGlTJbAI48h5Pv6oVtax1dsohfl7RlgD
+         WsEP1qi3mSji4tCW+zY8E7aI44iE6vZJerk/BmnGiV/Z+n4ShDsf4n/7PvgxpgpHSOPB
+         nam8WONOjnuM6/aXkOpc9W9hQY9UXBHNV+MSV9Lmgmh0cOX4sLZWoxOck54FgU9vIcQg
+         EFQb1aHK+7WVl0n9mxnRQ9Ee0mc+Nrp7KbHvBU6RM7RJcUsujjEVLdRGhu1UTZzEWzkU
+         omYG0a6KU1Mave+3Sm/xViDRzJKrE01vc44/zox4UANNormGSiLXdbkO+fknELEVwMR6
+         fqEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155398; x=1796760198;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tAAD9pAWiPe29obmNPBE2PjW6SgmmR9Z2esvaqlh6+w=;
-        b=Zx+62NPclX5R5Z1P72UMj0TPzdpI8jNm+zhH+F1ISkt7iY0KR+pEju9Xx/PLb7rsi6
-         qVvC+CMV09iSvqBNluehStkz6pPQ/fqjeUoMR+Qz5qlsqEJSVhiQTkZfzU/h6JhEubQ2
-         Dm1LonhlGePShMiVH3TH2iNLiEZlwhyyDIzhRRdltNf9ugIPI8UgctP+XF4oUQ6L6cxB
-         Gnr8i6rA5NtCgfdr3hPLs1+uUcXWkknvbyzNQLjcyP6h43aGh85G3uxIwoVeYjIIiCWM
-         H36jzUXawsXcY6oM6JNhLr9xgYzbQc6EB9JnjBecl72UeOdF+1Nnlr57laF1q/sJLsac
-         qaZA==
-X-Gm-Message-State: APuU4Z/8ftem1Do5Efz5r3D8x0Jl5fsVCBT0FEZF06agiqhfZTtgiONm
-	4MwS1xWLp7g+tsBvV+F1zfkixjmoJEczKYBHqTiQD310+ysVYum2QOyLu8dUCrEgGs6IPpYGtV1
-	d6eLdQFsfBQAB+/pCKPlm1fKhsIhd6lVImOnDbtxv
-X-Gm-Gg: AZFdTZd1HdsiXnHyIY/wv9m5HH9my8WkrWpY7s/kvve7h9ux1X/ncsGZw7Mio1mmrtx
-	fwrSl/zVTZYffsJ41Le4AHTa1Kaom7RM5CXOgKC8ke+0+kdONs40XS/dC+G2dYBkLxHSj6LzPr3
-	IdNFIoGOW0woD7W5K8Cxjoy+rkhKsrPkZNv4GnKk93DBH66p2BfaBSdiprSXXiIBzmKEZ4ifmNO
-	xY2BtLol3/P8KSFJxJ8Wn1Ap3o0Fo6uje5ZvNdeQL+nzuvzqdTHvIqNCYF+OUxpKlsDnBrtUtKm
-	qs2eGKaM0uIfQbaSHdUhVW4y3f6Tr6qdi1LIniD5b9ZmUFr4TJkcULyK2Z5T7xP8AUwhUpOBP8R
-	OmrMmZ+MsMH3zOWDP4kB5U5zyCjhuGMF9pdqgzbGNMHivNcXDNOxib5c4I24tkDs8W/ZdpUeDy4
-	Jwd6sji7DarYg/oYFI8mM=
-X-Received: by 2002:a05:6a20:3219:b0:407:957:5e2 with SMTP id
- adf61e73a8af0-407095706a9mr23082680637.9.1796155397358; Tue, 01 Dec 2026
- 12:03:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796155715; x=1796760515;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nk3nCvwCPyrVVwuFQprZVUjWcr9JqzFiBEUth8gA6Sc=;
+        b=rz4pbEvYpcwVvupnd6Jua9cmVEHS3+dPzRgPZtGBJ1CdtwH/NyuqX4A0WRsAM9J1bZ
+         xPg4mlAJyFKfx+7Z62thOdJ+MKFR4TnIN1NASo3uM7ROOAXM1M7O+HEj/K8eMRP/z29g
+         IDI4SKvE4fZdoET/r8q9PnqASdYrdXex07NSd9quLwoEQFrC4+n0Da5NX8ANWRvLw1xP
+         oIJmaXRPMC16QFWlMHBcM/FQFRPcD46Vep/ihcS/pxw7aEtxARdej3w0VF6sQ3Txc0ez
+         OtYxNANEwOuxLga1ENwbfEInT7E5StOO0BhSJSbVowkO1UurqhE5eykPf50nYCHhAkub
+         /Cdw==
+X-Forwarded-Encrypted: i=1; AL+hErHMDgUxQlZyxJfu8dWFoOzntiKo0l8D7POz/rVwNRFGqueKwv82fR65dkw/anj1ecrCUGtBfkY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+G4dnnJMBfo1kMAjtKs5exoO3ISY4eVjeEBnNAaOJv3AefNzVU
+	W/k9F0fFtF5GDjs4jTYeY1RWsPmJ123KAf69bDszcjWylkqa9oQEqZzNqurR9L2lcBB+ACfaZT9
+	qh3i4eWIuyFa788xXchTa/vfy9AgfkJUUJY8pXVuuSpdpNHmVvKKy7aFnya0=
+X-Gm-Gg: AZFdTZd7T4y2ESpdd02WFn0XCGNuiF7gfMGAgkcDGTDScldhfuzLJ2Vinj9gzLVyQfP
+	wyASsFAyYld8ZiQ73PBjIG3SB4j/p7J69b1LuakpmHCEb6flb+7fdV1ZflomyOIXynn72UhoPi4
+	XeAECjRRJ7t7PI1DRN7mWeG5muU7DcOGPAfwDvFmnWYSPLMh42HHw5OyX/ct1BMUkqfhV4uwEb6
+	8y5Ue5UJ99dgrIzJvkqcM+gwqQiKJoorcLS1vkBAQDhhpqSuZ1MmJ7DIDTVWxUJkMPA2hzbC0P1
+	6khFEvBxK01+H/PLfWmkpOndJjybL5hQuxOWv0GwNRYoi6FANkdup1P7hn//KfYAPezSUDn19iR
+	4R5mMdZNuDEAPWjxSKpXPyRX01qbgmC/DSsUlRd/viFLhbRt0dAEn4qWgahSxgLhML7ZOcDYaQS
+	0MKH4HKnnU66J5jCq0Nl5qUZjhv8R6f4GBOxWN
+X-Received: by 2002:a05:701b:2504:b0:1b5:b252:cd68 with SMTP id a92af1059eb24-1b5b252cfe1mr7522273c88.15.1796155714360;
+        Tue, 01 Dec 2026 12:08:34 -0800 (PST)
+X-Received: by 2002:a05:701b:2504:b0:1b5:b252:cd68 with SMTP id a92af1059eb24-1b5b252cfe1mr7522251c88.15.1796155713803;
+        Tue, 01 Dec 2026 12:08:33 -0800 (PST)
+Received: from [10.71.45.247] (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm79555087c88.11.2026.12.01.12.08.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 12:08:33 -0800 (PST)
+Message-ID: <298724c9-749a-46b7-94ae-4896d1df4609@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 12:08:31 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,189 +116,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Farhad Alemi <farhad.alemi@berkeley.edu>
-Date: Tue, 1 Dec 2026 13:03:06 -0700
-X-Gm-Features: Aa3M54rGUBXjVuTpiRlmwD-52ZGCk-HZ8cKzcc_ncI0ckW8_afFZsXhX7SRb2eM
-Message-ID: <CA+0ovCgSDKiVasjoHRqR00+qSWp+9E1+aH8D3XEgO6L7GtpjPA@mail.gmail.com>
-Subject: [BUG] BUG: unable to handle kernel paging request in asix_resume
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@google.com>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: multipart/mixed; boundary="0000000000006ce10f06619804ee"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2 1/3] net: stmmac: separate the TC count from
+ the queue count on XGMAC
+To: netdev-bot+sashiko@kernel.org
+Cc: j.raczynski@samsung.com, maxime.chevallier@bootlin.com,
+        andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+        alexandre.torgue@foss.st.com, netdev@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, cs0617.lee@samsung.com,
+        k.domagalski@samsung.com, k.tegowski@samsung.com,
+        abhishek.chauhan@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+        sarosh.hasan@oss.qualcomm.com, hongmei.xu@oss.qualcomm.com
+References: <20261124000415.4067701-2-sagar.cheluvegowda@oss.qualcomm.com>
+ <179556536060.3135.11757028491068273686@kernel.org>
+Content-Language: en-US
+From: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
+In-Reply-To: <179556536060.3135.11757028491068273686@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: uaXBteDePEPRZGKhn839000CVZVT_ghH
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4MCBTYWx0ZWRfX9LZ4HJkL9xpV
+ CYN//plg83Z42kh/qGlfz1gMIw66/JvWTj5RjUoGSLt1G+ZrWdYkCtyKfEn1/meT4str4DOHx4u
+ Me8YnyLnaOknU8bwYc3WJhtV2+kL2m0=
+X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0f2943 cx=c_pps
+ a=kVLUcbK0zfr7ocalXnG1qA==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=Q-fNiiVtAAAA:8 a=4RCeGqM3aLfek5yyp6AA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=vr4QvYf-bLy2KjpDp97w:22
+X-Proofpoint-ORIG-GUID: uaXBteDePEPRZGKhn839000CVZVT_ghH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4MCBTYWx0ZWRfX+nkYN253rNMZ
+ 60Z7Vm8cB055ijjKwcz0s/UdhXIWdDwqCFaRhH1JdMtmXCdqq9x4245mr+lbIXjJFBGZG0VmgET
+ S/XHj4ShB5ovElfRRI4sx05bzNJpVp9ELzVEURRpGrnlbtNgkP4sHBZjtyp/BJM84lP1AP7V6xo
+ 3dFD1K08iF2ADKv51D2jGVpfwwegeILbvz38j9yfKKMZvxkoNxGc91AUm0GznjbqpwjY9D0kocs
+ CdkiLUm0teZ6TK8asjNEvlCVYhzW3XYfTD+SCk9BfLZSGs3sXKa3TR0ZGhPfaIcfUVD12WraEuQ
+ 3ZwV2sy+XIVQor3BWZcJwQjb+HkOO1AvelyAG5M80otYWNVzV/RwDXIsHGslrl93sUYa3ozAPZN
+ M4jcZGOhdqypTrJLa+M4q0bVLoC5d+LbYlfGoF8Qbf4is2ROn2TKp52GbUWqAFiaLCMmUQOf8T0
+ kR3pnNX++HRJyQocteQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
+ malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010080
 
---0000000000006ce10f06619804ee
-Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+On 11/24/2026 4:09 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 · High: 2 · Medium: 1 · Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [High] The patch limits the CBS replay in stmmac_configure_cbs()
+>   (stmmac_main.c:3560) to stmmac_num_tc().
+> - [High] The patch limits stmmac_mac_config_tx_queues_prio()
+>   (stmmac_main.c:3622) to stmmac_num_tc() because TC_PRTY (PSTC) is per…
+> - [Medium] The patch is meant to stop the driver assuming one TC per
+>   queue on XGMAC, but the register that actually assigns a queue to a TC…
+>
+Hi,
 
-We are reporting the following crash (reproducer attached):
-Linux version 7.4.0-rc5-00048-g693c2e04e3f1
-Build Config: UpstreamAppArmorKASAN (KASAN + UBSAN, panic_on_warn=1)
+Thanks for the reviews of all three patches. I went through the Medium
+and High findings against the code and agree with them. This one reply
+covers the reviews of 1/3, 2/3 and 3/3.
+They share a single root cause: on this hardware there can be more
+queues than traffic classes (for example 12 queues and 8 TCs), while the
+driver assumes that queue N is TC N. Raising the queue macros in 3/3
+exposes that assumption in the CBS, mqprio, TC priority and queue to TC
+map code.
 
-[   29.649311][ T7316] usb 1-1: new high-speed USB device number 2
-using dummy_hcd
-[   29.799942][ T7316] usb 1-1: New USB device found: idVendor=0b95,
-idProduct=172a, bcdDevice=0.00
-[   29.801165][ T7316] usb 1-1: New USB device strings: Mfr=0,
-Product=0, SerialNumber=0
-[   29.812101][ T7316] hub 1-1:1.0: bad descriptor, ignoring hub
-[   29.812118][ T7316] hub 1-1:1.0: probe with driver hub failed with error -5
-[   30.643961][ T7316] asix 1-1:1.0 (unnamed net_device)
-(uninitialized): registered mdio bus usb-001:002
-[   30.650737][ T7316] asix 1-1:1.0 eth1: register 'asix' at
-usb-dummy_hcd.0-1, ASIX AX88172A USB 2.0 Ethernet, 56:fb:67:74:00:cf
-[   30.739956][ T9489] kernel tried to execute NX-protected page -
-exploit attempt? (uid: 0)
-[   30.743866][ T9489] BUG: unable to handle page fault for address:
-ffff888020eb4000
-[   30.747392][ T9489] #PF: supervisor instruction fetch in kernel mode
-[   30.750369][ T9489] #PF: error_code(0x0011) - permissions violation
-[   30.751799][ T9489] PGD 1325a067 P4D 1325a067 PUD 1325b067 PMD
-8000000020e001e3
-[   30.753321][ T9489] Oops: Oops: 0011 [#1] SMP KASAN NOPTI
-[   30.754423][ T9489] CPU: 0 UID: 0 PID: 9489 Comm: (udev-worker) Not
-tainted 7.4.0-rc5-00048-g693c2e04e3f1 #1 PREEMPT(full)
-[   30.756548][ T9489] Hardware name: QEMU Standard PC (Q35 + ICH9,
-2009), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
-[   30.758571][ T9489] RIP: 0010:0xffff888020eb4000
-[   30.759514][ T9489] Code: 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 <00> 00 00 00 00 00 00 00 00 4e 74 8c ff ff ff ff 75 73
-62 2d 30 30
-[   30.762013][ T9489] RSP: 0018:ffffc9000615f5f8 EFLAGS: 00010293
-[   30.762601][ T9489] RAX: ffffffff872ab162 RBX: ffff888024f4b000
-RCX: ffff888020521b80
-[   30.763416][ T9489] RDX: 0000000000000000 RSI: 0000000000000000
-RDI: ffff88810d77eb80
-[   30.764176][ T9489] RBP: ffff888024f4b000 R08: ffff888020521b80
-R09: 0000000000000002
-[   30.764938][ T9489] R10: 0000000000000003 R11: ffff888020eb4000
-R12: dffffc0000000000
-[   30.765673][ T9489] R13: 0000000000000000 R14: ffff88810d77eb80
-R15: ffff888020eb4000
-[   30.766398][ T9489] FS:  00007fb1f94509c0(0000)
-GS:ffff8880d898d000(0000) knlGS:0000000000000000
-[   30.767216][ T9489] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   30.767814][ T9489] CR2: ffff888020eb4000 CR3: 000000001a35b000
-CR4: 0000000000752ef0
-[   30.768591][ T9489] PKRU: 55555554
-[   30.768942][ T9489] Call Trace:
-[   30.769302][ T9489]  <TASK>
-[   30.769612][ T9489]  ? asix_resume+0x8e/0xb0
-[   30.770062][ T9489]  ? usb_resume_both+0x5bc/0xaf0
-[   30.770548][ T9489]  ? __pfx_usb_runtime_resume+0x10/0x10
-[   30.771098][ T9489]  ? __rpm_callback+0x316/0xa90
-[   30.771577][ T9489]  ? ktime_get_mono_fast_ns+0x2d2/0x2f0
-[   30.772138][ T9489]  ? __update_runtime_status+0x11e/0x2b0
-[   30.772749][ T9489]  ? dev_pm_disable_wake_irq_check+0xb5/0x160
-[   30.773340][ T9489]  ? rpm_resume+0xfb1/0x16d0
-[   30.773792][ T9489]  ? __pfx_usb_runtime_resume+0x10/0x10
-[   30.774336][ T9489]  ? __pfx_rpm_resume+0x10/0x10
-[   30.774813][ T9489]  ? __pfx_autoremove_wake_function+0x10/0x10
-[   30.775404][ T9489]  ? __pfx__raw_spin_lock+0x10/0x10
-[   30.775914][ T9489]  ? _raw_spin_lock_irqsave+0x9c/0x100
-[   30.776449][ T9489]  ? __pfx__raw_spin_lock_irqsave+0x10/0x10
-[   30.777028][ T9489]  ? stack_depot_save_flags+0x33/0x6e0
-[   30.777561][ T9489]  ? rpm_resume+0x876/0x16d0
-[   30.778019][ T9489]  ? __pfx_rpm_resume+0x10/0x10
-[   30.778495][ T9489]  ? _raw_spin_lock_irqsave+0x9c/0x100
-[   30.779028][ T9489]  ? __pfx__raw_spin_lock_irqsave+0x10/0x10
-[   30.779601][ T9489]  ? mutex_lock+0x95/0xf0
-[   30.780032][ T9489]  ? __pfx_mutex_lock+0x10/0x10
-[   30.780548][ T9489]  ? __pm_runtime_resume+0x69/0x90
-[   30.781049][ T9489]  ? dev_ethtool+0xcf5/0x2940
-[   30.781536][ T9489]  ? __pfx_dev_ethtool+0x10/0x10
-[   30.782037][ T9489]  ? inet_ioctl+0x491/0x570
-[   30.782506][ T9489]  ? __pfx_inet_ioctl+0x10/0x10
-[   30.783047][ T9489]  ? kasan_quarantine_put+0x26/0x180
-[   30.783582][ T9489]  ? tomoyo_path_number_perm+0x4c5/0x5d0
-[   30.784155][ T9489]  ? dev_ioctl+0x393/0xfc0
-[   30.784592][ T9489]  ? sock_do_ioctl+0x23e/0x320
-[   30.785061][ T9489]  ? __pfx_sock_do_ioctl+0x10/0x10
-[   30.785558][ T9489]  ? sock_ioctl+0x59a/0x7c0
-[   30.786010][ T9489]  ? __pfx_sock_ioctl+0x10/0x10
-[   30.786491][ T9489]  ? bpf_lsm_file_ioctl+0x9/0x20
-[   30.786976][ T9489]  ? __pfx_sock_ioctl+0x10/0x10
-[   30.787458][ T9489]  ? __se_sys_ioctl+0xfc/0x170
-[   30.787930][ T9489]  ? do_syscall_64+0x128/0x420
-[   30.788404][ T9489]  ? clear_bhb_loop+0x40/0x90
-[   30.788863][ T9489]  ? entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[   30.789452][ T9489]  </TASK>
-[   30.789757][ T9489] Modules linked in:
-[   30.790150][ T9489] CR2: ffff888020eb4000
-[   30.790562][ T9489] ---[ end trace 0000000000000000 ]---
-[   30.791066][ T9489] RIP: 0010:0xffff888020eb4000
-[   30.791072][ T9489] Code: 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-00 00 00 00 00 <00> 00 00 00 00 00 00 00 00 4e 74 8c ff ff ff ff 75 73
-62 2d 30 30
-[   30.791078][ T9489] RSP: 0018:ffffc9000615f5f8 EFLAGS: 00010293
-[   30.791083][ T9489] RAX: ffffffff872ab162 RBX: ffff888024f4b000
-RCX: ffff888020521b80
-[   30.791088][ T9489] RDX: 0000000000000000 RSI: 0000000000000000
-RDI: ffff88810d77eb80
-[   30.791092][ T9489] RBP: ffff888024f4b000 R08: ffff888020521b80
-R09: 0000000000000002
-[   30.791097][ T9489] R10: 0000000000000003 R11: ffff888020eb4000
-R12: dffffc0000000000
-[   30.791101][ T9489] R13: 0000000000000000 R14: ffff88810d77eb80
-R15: ffff888020eb4000
-[   30.791106][ T9489] FS:  00007fb1f94509c0(0000)
-GS:ffff8880d898d000(0000) knlGS:0000000000000000
-[   30.791111][ T9489] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   30.791115][ T9489] CR2: ffff888020eb4000 CR3: 000000001a35b000
-CR4: 0000000000752ef0
-[   30.791121][ T9489] PKRU: 55555554
-[   30.791127][ T9489] Kernel panic - not syncing: Fatal exception
-[   30.801395][ T9489] Kernel Offset: disabled
-[   30.801945][ T9489] Rebooting in 86400 seconds..
+CBS shows it most clearly. The shaper parameters (send and idle slope,
+high and low credit) are written to per-TC registers, while the queue
+mode (AVB or DCB) is a per-queue setting. With more queues than TCs,
+several queues can end up on the same TC. The user names a queue in the
+cbs qdisc, so the driver has to work out from that which TC owns the
+shaper registers to program, and which of the queues that share the TC
+have to be switched to AVB mode. Today the driver only has the
+identity mapping (queue N is TC N), so it can program a queue's TC
+correctly only when the queue number is below the TC count. Beyond that
+it would write TC registers that do not exist.
 
+Fixing this properly needs a defined mapping from queues to TCs. On
+Hyper-DMA (DW25GMAC) parts, virtual DMA channels, physical DMA channels
+and traffic classes are separate objects that are mapped by the
+platform, and several channels can share one TC. The Hyper-DMA support
+in the BCM8958x series from Broadcom (v9) uses a 1:1 mapping, so it does
+not cover that case:
+
+  https://lore.kernel.org/netdev/20260402213629.1996133-1-jitendra.vegiraju@broadcom.com/
+
+Rejecting only what does not fit would add checks that get replaced once
+a mapping exists, and the series would stay half done. So I am not
+going to respin it as it stands. I will rework the series with the
+queue to TC mapping designed in, fold in the smaller items from the
+reviews and repost.
+
+pw-bot: cr
 
 Regards,
+Sagar
 
---0000000000006ce10f06619804ee
-Content-Type: application/octet-stream; name="reproducer.c"
-Content-Disposition: attachment; filename="reproducer.c"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mx54j6qt0>
-X-Attachment-Id: f_mx54j6qt0
-
-I2luY2x1ZGUgPGZjbnRsLmg+CiNpbmNsdWRlIDxzdHJpbmcuaD4KI2luY2x1ZGUgPHN5cy9pb2N0
-bC5oPgojaW5jbHVkZSA8bGludXgvdXNiL2NoOS5oPgojaW5jbHVkZSA8bGludXgvdXNiL3Jhd19n
-YWRnZXQuaD4KCiNkZWZpbmUgRVAwX01BWF9UUkFOU0ZFUiAyNTYKCnN0YXRpYyBjb25zdCBzdHJ1
-Y3QgdXNiX2RldmljZV9kZXNjcmlwdG9yIGRldmljZV9kZXNjcmlwdG9yID0gewoJLmJMZW5ndGgg
-PSBVU0JfRFRfREVWSUNFX1NJWkUsCgkuYkRlc2NyaXB0b3JUeXBlID0gVVNCX0RUX0RFVklDRSwK
-CS5iRGV2aWNlQ2xhc3MgPSBVU0JfQ0xBU1NfSFVCLAoJLmJNYXhQYWNrZXRTaXplMCA9IDY0LAoJ
-LmlkVmVuZG9yID0gMHgwYjk1LAoJLmlkUHJvZHVjdCA9IDB4MTcyYSwKCS5iTnVtQ29uZmlndXJh
-dGlvbnMgPSAxLAp9OwoKc3RhdGljIGNvbnN0IHVuc2lnbmVkIGNoYXIgY29uZmlndXJhdGlvbl9k
-ZXNjcmlwdG9yW10gPSB7Cgk5LCBVU0JfRFRfQ09ORklHLCA5ICsgOSArIDcgKyA3LCAwLCAxLCAx
-LCAwLCAwLCAwLAoJOSwgVVNCX0RUX0lOVEVSRkFDRSwgMCwgMCwgMiwgMCwgMCwgMCwgMCwKCTcs
-IFVTQl9EVF9FTkRQT0lOVCwgVVNCX0RJUl9JTiB8IDEsIFVTQl9FTkRQT0lOVF9YRkVSX0JVTEss
-IDB4MDAsIDB4MDIsIDAsCgk3LCBVU0JfRFRfRU5EUE9JTlQsIFVTQl9ESVJfT1VUIHwgMiwgVVNC
-X0VORFBPSU5UX1hGRVJfQlVMSywgMHgwMCwgMHgwMiwgMCwKfTsKCnN0YXRpYyBzdHJ1Y3QgewoJ
-c3RydWN0IHVzYl9yYXdfZXZlbnQgaGVhZGVyOwoJc3RydWN0IHVzYl9jdHJscmVxdWVzdCBjdHJs
-Owp9IGV2ZW50OwoKc3RhdGljIHN0cnVjdCB7CglzdHJ1Y3QgdXNiX3Jhd19lcF9pbyBoZWFkZXI7
-Cgl1bnNpZ25lZCBjaGFyIGRhdGFbRVAwX01BWF9UUkFOU0ZFUl07Cn0gcmVwbHk7CgppbnQgbWFp
-bih2b2lkKQp7CglzdHJ1Y3QgdXNiX3Jhd19pbml0IGluaXQgPSB7ICJkdW1teV91ZGMiLCAiZHVt
-bXlfdWRjLjAiLCBVU0JfU1BFRURfSElHSCB9OwoJaW50IHJhd19nYWRnZXRfZmQgPSBvcGVuKCIv
-ZGV2L3Jhdy1nYWRnZXQiLCBPX1JEV1IpOwoKCWlvY3RsKHJhd19nYWRnZXRfZmQsIFVTQl9SQVdf
-SU9DVExfSU5JVCwgJmluaXQpOwoJaW9jdGwocmF3X2dhZGdldF9mZCwgVVNCX1JBV19JT0NUTF9S
-VU4sIDApOwoKCWZvciAoOzspIHsKCQlzdHJ1Y3QgdXNiX2N0cmxyZXF1ZXN0ICpjdHJsID0gJmV2
-ZW50LmN0cmw7CgkJaW50IGdldF9kZXNjcmlwdG9yOwoKCQlldmVudC5oZWFkZXIubGVuZ3RoID0g
-c2l6ZW9mKGV2ZW50LmN0cmwpOwoJCWlmIChpb2N0bChyYXdfZ2FkZ2V0X2ZkLCBVU0JfUkFXX0lP
-Q1RMX0VWRU5UX0ZFVENILCAmZXZlbnQpIDwgMCkKCQkJcmV0dXJuIDE7CgkJaWYgKGV2ZW50Lmhl
-YWRlci50eXBlICE9IFVTQl9SQVdfRVZFTlRfQ09OVFJPTCkKCQkJY29udGludWU7CgkJcmVwbHku
-aGVhZGVyLmxlbmd0aCA9IGN0cmwtPndMZW5ndGggPCBFUDBfTUFYX1RSQU5TRkVSID8gY3RybC0+
-d0xlbmd0aCA6IEVQMF9NQVhfVFJBTlNGRVI7CgkJbWVtc2V0KHJlcGx5LmRhdGEsIDB4MDEsIHJl
-cGx5LmhlYWRlci5sZW5ndGgpOwoJCWdldF9kZXNjcmlwdG9yID0gKGN0cmwtPmJSZXF1ZXN0VHlw
-ZSAmIFVTQl9UWVBFX01BU0spID09IFVTQl9UWVBFX1NUQU5EQVJEICYmCgkJCQkgY3RybC0+YlJl
-cXVlc3QgPT0gVVNCX1JFUV9HRVRfREVTQ1JJUFRPUjsKCQlpZiAoZ2V0X2Rlc2NyaXB0b3IgJiYg
-KGN0cmwtPndWYWx1ZSA+PiA4KSA9PSBVU0JfRFRfREVWSUNFKQoJCQltZW1jcHkocmVwbHkuZGF0
-YSwgJmRldmljZV9kZXNjcmlwdG9yLCBzaXplb2YoZGV2aWNlX2Rlc2NyaXB0b3IpKTsKCQllbHNl
-IGlmIChnZXRfZGVzY3JpcHRvcikKCQkJbWVtY3B5KHJlcGx5LmRhdGEsIGNvbmZpZ3VyYXRpb25f
-ZGVzY3JpcHRvciwgc2l6ZW9mKGNvbmZpZ3VyYXRpb25fZGVzY3JpcHRvcikpOwoJCWlmIChjdHJs
-LT5iUmVxdWVzdFR5cGUgJiBVU0JfRElSX0lOKQoJCQlpb2N0bChyYXdfZ2FkZ2V0X2ZkLCBVU0Jf
-UkFXX0lPQ1RMX0VQMF9XUklURSwgJnJlcGx5KTsKCQllbHNlCgkJCWlvY3RsKHJhd19nYWRnZXRf
-ZmQsIFVTQl9SQVdfSU9DVExfRVAwX1JFQUQsICZyZXBseSk7Cgl9Cn0K
---0000000000006ce10f06619804ee--
