@@ -1,153 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.75.118
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796165531;
-	b=uCRM5V7ZSJxL9+I3VjueT+fnkeGEScU8jt/LBugaXBHIH1ol8eAZomauiJeXt7Cwt0V8
-	 5979ssnkRCshfPJ2syTNgiNyxs9c2o208zmu8TLYVSQkGXKvUjEqlwdFQcf5trfszfhtN
-	 Xf2sFmnf1OAok0c/o+XDmQGGtGLQbgG0wVYKx58x/Lc4T2SXPW5cuGYXD8g7Nrs84ZPvT
-	 m0z/FJ67bV7ZthmmJobB+MDZJddUu1P6Sc0SFmrT10MnreZuGX6UdDmiegbuNLkwuXTu2
-	 oDkahf52UX6wI59jyaV8WS69ZEPZdEL3SO6dtbslCWXRHcBtVNf5kr5ISLr+bD49xtA==
+	t=1796165613;
+	b=A/Vr/FFD3ju+e4sync63LJv9rqdWiLdUdAigkyOq+TGsi1fH0GokuL+jfDXzHxZKXyLH
+	 zer0V/CFQObIwo3l8vBTvyXSaSC8Tf0AxyNj8dYkB/ad6MOcMtuYrNZMXunO5y4mcrFhX
+	 hVMGOjI6JZjWWRt5J3GCobs6DMq8fYs+Fc3HIFe2hz0xbhKozprUjhUvSK18Gi9hINmBt
+	 lK+hgL00JR1ymfNg09sUxLvuaH8eUMWHcVYZJHOn6TVcEl0OXUmZ/9b1HsRio4lvOF0Mb
+	 6GtZkJLFhPynjuRKLHtCo0dYMAsdqdCxStnyVktEA6oXvQBMp8JBYD81/bOieOMBVhQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796165531;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=46kF82bf3fYYTInfl5HJlez4l5bgEqOz8/rPrBJNW94=;
-	b=h3BZvylS7feDKbrCX0VuNP2JvATxttrT9Jj0Eyzk3BJcH6xApLHmD+UmVs4qm1zKFpeG
-	 +hUin2wFEPchUUSBn6BjXXC2qa2J3y7wu2xwM5nQq67oCdKraASM1A2OpgLmf8W5PKUl+
-	 523R5FDHf7mylBf2WE5N9R3F1mz4p2L7dYK9Twd0kOiuZfMcGw/mKJuovBC2jgQcy9VmR
-	 hfJdXJaYiI7ld8YsMyK7evwgPRqcga3Z2JrW222c6Nu2oHAehVomSZowXHSzyQ2z2PH09
-	 3++v90O4Wu1hmOg+Ed4KIBflBs1x0p+wCkjIEk4Bjp9LnmS3PmbTMhEkyhPLCRFWMQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165613;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rsHsq2Uw2UijjqKpeZghR32kLvXB0/gLtS66juNDMIc=;
+	b=GRHiq1E/onWCcgI2cTGnQ/uMeTcKssJhdFxUjgs5YY/AtrDlTLRH87eA78RrRCYZy6Ic
+	 jeZDvwxde3W9zZT2CgM13rKXG5OpQvUjiRVgIt2kogZOyPr3/5pIjUlhbKFd1tJmm6Wfj
+	 pWQnnnMhHRbFLIVJaZ73ju6FP0HhkkEwgDEx4Ec6C6mLReG52hz3IpL66VIWAgRbNS5pj
+	 iKfek0PJoW2C7NX8k+BEhYJtUgoslRnysZ/tgBdQNW4O3KHcfakU5SPEy4/HbeVVb4u1b
+	 /QiMfi9aFfd6jUuE4bV5sq87D3FmD+nOA6reeOBhjmp9Hqi/sFOJV/MURD8qsay2h6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tritechsolutions.se;
-	spf=pass smtp.mailfrom=tritechsolutions.se;
-	dkim=pass header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=YBacNka3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.75.118
-Received: from GV3P280CU013.outbound.protection.outlook.com (mail-swedencentralazon11020118.outbound.protection.outlook.com [52.101.75.118])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGai9Wiv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4942E606A31A;
-	Tue,  1 Dec 2026 22:52:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4942E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tritechsolutions.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tritechsolutions.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18EF606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 22:53:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B18EF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=YBacNka3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PruanA5bdDSscBBskGc+iwen7RuGLhQJwdzi/BS3ewQwox41pSrjWqQIpgVSQAdVDz4AOO33y4mo3x0xVc5fQxkVQ9qwF/m4efOXno5eCq9GXmpw48eZbhory0W6V9waKH3e32MwhDnc2KTx4Zf1B8cXuM139GnD9SNndnilk/bblakNEUn8r1nHcGe1rWXq+evWHvjlM0W0Dqi1On+uvseFVSPnTwC4wW95qCfrj4e37AXBwBbNzWKCObn2lL8Yq+kMCqQq86qLSc7H8zsdvSnYhUIvHlKAmrpUrWrd+dxAbq2MMVA8oGEIf4OocmOdZcdizlzlTnCjOifhjY8Nkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=46kF82bf3fYYTInfl5HJlez4l5bgEqOz8/rPrBJNW94=;
- b=sZqm3OvKNn0hAwAlMKkG5m0CjG4KFiiiQoz3dm0LKIJAxWEP8XQB6MwutJsWwF6YxeiZzp6LMs+69NodTtK/ytMOiFHiyNBGCAOOyrtukE2y9xkW4hCpgXCsghZMDibBx/zPg1ZqdqElfBPejcOtTbslK/knSP0xpmF/O5Po+V3YoOJBq+zqCGizPTGLUls70KheA6NZVBCGFdWKTuSwDxiOrSq3fescloR8tVODmzjilT9xpgEjlMVJOZQcm2akmelAHcz2Qo4eQaXMvembCIg98nX1kAu2AZtpkAVUiPujcdZW26yRT67QPvq7V49FpfrO7T+bEXJSW6fPJWrIPg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=tritechsolutions.se; dmarc=pass action=none
- header.from=tritechsolutions.se; dkim=pass header.d=tritechsolutions.se;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tritechsolutions.se;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=46kF82bf3fYYTInfl5HJlez4l5bgEqOz8/rPrBJNW94=;
- b=YBacNka3aY96gijkr7MZYpYu2lYzkGvcA0jGdcxLtHO5WHnrBUoX+oNuQ/8azI5bTqt2LoUFIEXjZ2eTHjyPPnEq5YQX4DK7yF9Z0Ywir2v0H7uWEd9awXMpEjsyPgS3cc9ezP9rZBZ8LtqdpuFvkbDx6Cjb5wYLdmPxQWxxIGYEIgtsHl2EXYaX70R/c/FxRKw71fpnK7fTY8Cw+q32h7IXf854PaBLFmPelQ8y3LXJUiZGQNytsrs0GqAF5pmaaDV6owVTsPctlo4akbIgWOHO+4uawqrk4jf/VqXbyDeYJ1gyxi5PFqzzoUugOgb1lleONeNuYbg4Ll57YNbiSw==
-Received: from MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM (2603:10a6:190:100::9)
- by GV3P280MB0179.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:e::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.14; Tue, 1 Dec
- 2026 22:52:03 +0000
-Received: from MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM
- ([fe80::5d03:b37f:107f:8f3e]) by MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM
- ([fe80::5d03:b37f:107f:8f3e%3]) with mapi id 15.21.0639.011; Tue, 1 Dec 2026
- 22:52:03 +0000
-From: "Wiholm Willie, Tritech Solutions AB"
-	<willie.wiholm@tritechsolutions.se>
-To: Andrew Lunn <andrew@lunn.ch>
-CC: Heiner Kallweit <hkallweit1@gmail.com>, Russell King
-	<linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
- Wake-on-LAN
-Thread-Topic: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
- Wake-on-LAN
-Thread-Index: AQHdfp9v1NYBF7P0JkGnB0vbhGeXcLdCROCAgANT5muAAAlwgIADLK/V
-Date: Tue, 1 Dec 2026 22:52:03 +0000
-Message-ID:
- <MM0SPR01MB627881224EA83DA8251516DA7F94D2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
-References: <20261127-wol-net-v1-0-769a2aff91df@tritechsolutions.se>
- <20261127-wol-net-v1-1-769a2aff91df@tritechsolutions.se>
- <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
- <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
- <fc0234cd-f01b-4e9d-b25e-e496b95ced55@lunn.ch>
-In-Reply-To: <fc0234cd-f01b-4e9d-b25e-e496b95ced55@lunn.ch>
-Accept-Language: sv-SE, en-US
-Content-Language: sv-SE
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=tritechsolutions.se;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MM0SPR01MB62788:EE_|GV3P280MB0179:EE_
-x-ms-office365-filtering-correlation-id: d1d4e7df-b5f5-4cbd-dd6d-08df4ffdb775
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|18002099003|22082099003|6133799003|56012099006|261026140227099003|11063799006|4143699003|261026121527099003|261009223027099003|261022075727099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- qd4Jsneuu2UfvLYVCOv0fnnzWS7Y2Kha8owEqKwvcK6NqJ6hC7ibvv/IFO8LoM7NVqyx2YaY7Hr+eG8OshSg3rCRnF5IPX3kFVqSCU0YbltOA7P0pfRJ65bRcTm7I654Nugg1hMh8faFZfAUe4Mwwdm9O2L0sBtcS+GWMQ7hCYtF8SdOXDH2D76/EmqbAk0WV58cens3nRQJB5KuiRxzGqfI/eEWz1lMlJzRpSjd59XLxJhefvo0c09zqYHTHYrPlg1rXKVrndanZwlYeRnX4XRyumcLofgPFBQt0togCOULBtM1Eoi6os6rjecGLE0pc/u1/aTdQVIYlQQiIMFgXT5VMSpxzE0Sidix/GWZuFpqPzCBb6VbH2VhlgzLpFjSDyzH+k+8GluptgYeMxlz43oL0YeDs2d3RM/UZ/UudlvNPlsCEmkCUfSKmv7LkLQ0EHtxrfvkl/UceqdI8wLZCqJ5LL7tRLZfCvDQgxdBxMGT6jumNvCgbDtOXIDu8B0WDLm/UHeDuPV5AISG8tCAYFiNt+K/IWN8+N9zlO7Zo5I6nkZ2mf5Onzh6dgZWEwHcaGrLKhE00wfIRbigFW2vx8yHDkKZo/Vj/UpWyK0latdRgGM1fVYBIZGT4ZY4H74FrhsiYA+WggvM4wkiPBBPWLd2vtveOhxz8EGLcxvwTFU39DXuMwshuAEBI2lS3erzLKTI0oZdmK/aq3xPZSp897umAsRA7BGm0DTkRBmynxY=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(18002099003)(22082099003)(6133799003)(56012099006)(261026140227099003)(11063799006)(4143699003)(261026121527099003)(261009223027099003)(261022075727099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(10067099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?biiTnGA6d251rvMPa7Mo291gW9FK+EzUbLl2ZCjXIs2S+hHhhamCtYGo6k?=
- =?iso-8859-1?Q?pI+xUy6xYSupxTz4IqwumjiBAPQN40sRqtvSGPVQHIdgCr6oj9Vv2JvO2j?=
- =?iso-8859-1?Q?Xi/VGVKAAKOAHEwBdY9YLq2u+R3Pa0j7p5MlGJBZJrKkF+3bmSJkJEMkpn?=
- =?iso-8859-1?Q?fK9ZsHPixBgxOsrBd8yDi3Ds67jZ3LWkDqYupRy++0wrUhwTZvoToC7Lfs?=
- =?iso-8859-1?Q?SRIuIYmx+5ZImaWQtb/4jsmRzmN1quR+fDsUWzYjvB1SDNaqQIXY50g0iT?=
- =?iso-8859-1?Q?OycgOqyy0WfagKcgJXH/2oDlC3snxcep2unwdD89WDgka8zrlqGA6sCC8m?=
- =?iso-8859-1?Q?SGke2auGvG6SXp0twtC0ZFCoNw+HHQSPVPUT7FoqDwiMT0ab21mHrzqUv8?=
- =?iso-8859-1?Q?ot+HGF6tvVXE2eUGMOCGNOp9U1njuVn8DrPKAjna1tMzrhhA2BEGF2A56u?=
- =?iso-8859-1?Q?81fyvn7pwHzooASSQrGVwXhdeweS+Y/kzxeZ3/rvyya8zSPj/TjhUtHvg4?=
- =?iso-8859-1?Q?iEquLRlUGlLnYw8BMnwPkGZloivuhc1etH67o7UqMoG4588nB31qSvr0TA?=
- =?iso-8859-1?Q?Bn3uiU4JgVCGVydT4yxiRPdNf3FGWKki1AfAJi/GYSmL9BdE2wZauYlmYk?=
- =?iso-8859-1?Q?tYpGUuykpOO/gNQGmNz/Pwv8gRYAXGjSFoTinrxa1wu4x9J13I2GcAPEYx?=
- =?iso-8859-1?Q?gZMOYExE2stnSfx55JZSgJTXiUnCiuPAcZGXz+YfdI0BJuc+7DAnCMZPLj?=
- =?iso-8859-1?Q?4j+HHe0sBnckI+4D4nZIP6qMD2hjKy/hHB1adVwk+R6dL6j+1mvwkM4ca7?=
- =?iso-8859-1?Q?XYLVgkVHbzZzovpWh9sePDPZyCNuu4990EmUeF1E+zWSR0gOiYgfHuqQo1?=
- =?iso-8859-1?Q?lo7BWymjAhNCU2MJlDr1d5dpI5oN/9pA4y+Cx2zW/338WxkM1Mz7MathE8?=
- =?iso-8859-1?Q?9N7Kj+JCMi19frH3EfYlaVS4BsEI72AITI3urqgz0Sp6EATFjnNCobXRJM?=
- =?iso-8859-1?Q?07TYbTNBN6aIHb4wGQobbMBBEYbJnnGbA84w7D93N2YmRvTM0VB63Z5ZSj?=
- =?iso-8859-1?Q?LM8Pa9Q9Hx3pRTkd1CvrFC3H1q19kLeOEbeqiueIwgbRyvICBWVpGh9c/T?=
- =?iso-8859-1?Q?3Gxq+T5IH1p+BNo4bFd9BzH9lFw+yPgxBxO66g5O2s2bUE/uLXpTU6wP4O?=
- =?iso-8859-1?Q?5DZmPbJjTqASdutur3uALhTUaV3JOn0KaKKhs6FNPcgtaqGUw3ZBMndMcv?=
- =?iso-8859-1?Q?Sm3hg3c86/emJndDnS2yaJMATJ15pIMbewz/dLUcelX5q6Eqet3YmRj0cB?=
- =?iso-8859-1?Q?07PmnvSyl84PVtua2BDelv7GXifR9WzM5MlloKdDWWitqJ17HdW/RVEEhN?=
- =?iso-8859-1?Q?vA5Ki8ov/FAH2TqmT6JsX9GO6bjwQZr3uTz4EmIycYUx1ci03Izcr/mtWA?=
- =?iso-8859-1?Q?3VZKMkq2R4rzEgVImSXRy4I/5a3JRoldMdxe1gRhStkhph6bK+V+2umB+v?=
- =?iso-8859-1?Q?h0a+K+A5Z4GPl2TihpgzgcK/Xe2qJ3k4Ux5KK4GIBTGW9MIy0PuSe7no79?=
- =?iso-8859-1?Q?KbblBFwaD81sjNFCis/BiE8+rk9+y+64cyNAilIDYzB5x+8EIA005XYtR2?=
- =?iso-8859-1?Q?ilBzLBP0LcN9NnasEfNojmmwdlg6wQah6UVhY4hE2mn979SmDgdvqdbyzx?=
- =?iso-8859-1?Q?OnzXjAgzjcYl0Bf4ho1TSC12QhWHA860JuNV5QOp1ItKD1yNXTYi7Y6ym9?=
- =?iso-8859-1?Q?LiJvTmLulcliJxn9Ihr0V775CQU+xeX4PZd6fymaH7MB5lUqrY9afnjmVZ?=
- =?iso-8859-1?Q?lNvjQD2dE9PoWi3pZoFw1cf73nNk5I4=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sGai9Wiv
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so5581928b3a.3
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 14:53:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796165612; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WZ4/vfPMolYFOAT9+BSPbE8XtCJ6ebHqoE8+voMwCaQT5Gt9vwzPC3VBueWSbWV+kk
+         DKXZLq3mPMdb1Cr7i93j1OGM8ANDMmZ1dwhOmwCs+Gbm8n2c3F5JdYKJ2vqneAbd4DF6
+         YfsTxgGoXhtpbn5K+Lqtqh0cLSrbFIr/WEfwfhzZhkRkyL+6J/h7YITjSAa+jJjgX6/e
+         N/CZW47/nvZxPw29eZiasqwroAPdbOAncDeAjoIyZ1MB6N4b0KVDKGAok6uGxmy0udhE
+         yZsndGGkX+Axo3hjiObdqwTkDQLqipmARJcZze+/PTsQMOKAkWbbwmyHAYNybsRxbyoM
+         tBpw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rsHsq2Uw2UijjqKpeZghR32kLvXB0/gLtS66juNDMIc=;
+        fh=Xcq/IK/iOhT21smLzgI1zz5/lD0UcbUochr+RGT1tyc=;
+        b=gQmZg7QVbUHImz/kHHf86Mu0fWyPTiBkK+E/0jwDQLT/Hvi5AyLAnYKIoKJx0OtTXc
+         F0SzwhfGCCRwVt4w8dB099Pq4zoINIC6/Ko/2xdaBfQVgcLyNvsOaRtIEGBRHNjxZHVI
+         YPMaNk/6MuQKmFygX9supyQutTywHWLekz7oPwJU97Yv/rKrBl1GQo9SJYn+MPlmXCJb
+         Lu+EYXagRKHQ1fQQDjQJXYr3FGkIZofHPeOwg+NThJQ/c0x19gHkZ+xTiVasSsLULOlO
+         OyOSGA/BjyalIrIcfckz5HkYPqDQklnLLGMX0tpa7kh47fRnTeXmyj7ycaV/+shmbF5G
+         zpUg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796165612; x=1796770412; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rsHsq2Uw2UijjqKpeZghR32kLvXB0/gLtS66juNDMIc=;
+        b=sGai9WivFa9rTPPANwIJDCRoPj+6eLa1/MQmc7R/ePU69HdQwjhIaU62XiygW8nWcK
+         zl6Fle8561C+mVRR4ctvaCLmk/bRpCLytroDT69Hx5xutBaHl831SzI4C9Mk259dt4ht
+         yb7JFAe1X1hLUHruLDr7LSetbD3EygrZiwHyGNIdf3BP3I0phVwBHTBkWbJ+CIhFUTiy
+         eu7bHP0V1aNsa/Jd9jiXgihnQHl5JUhOtz3bzi2L2yF7YGVgxyYwb1ZuMqu3l6HydNvI
+         KeN1sROPUfy0ekJUBxlV0OZEVkXV6j35BM9K2bSTmZ4JbeawettzL6ksu56oab+DtGpA
+         VBcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796165612; x=1796770412;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rsHsq2Uw2UijjqKpeZghR32kLvXB0/gLtS66juNDMIc=;
+        b=nzC3QLOlR/by4eYGxjSosHA+CtMcSG2AhOjabj7Vywst78QWVuPKI4hKe43AGbMmmz
+         6YvPnOrkkJkLISjvg6oL0cwJm51KHd3Y3BuYgabPvkSKciGXTSOgln6uahBuFRuWf0sy
+         fL/XAl3w7ij9ivCb6fPD2rl6t5gcpMNyaioEa9Cvo8bSUoXYolxWuY/zza8HGa2EFYub
+         uXCqeHsQ1X6NwX27cTKJ37qZMH6KKQOcAoaTboYlFedbAv70carNf8DcWVv6Yc5oAdwq
+         DhOwaiyS84A9O+zpc6sXE56S8qj9Rq6BTCFV47eod3+W9qPOC3iz1L77JZMEIS55JVfU
+         hY4A==
+X-Forwarded-Encrypted: i=1; AL+hErFbXxfUitrsv8FZxNnTAxsgiviF3OqXv0CvHotXrhG+ZEMRZ+fQgcJOoZtJnSsLK2k0EjrhMk8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0nxHmMaPcNRFTGB7eCMuIZmfYuYsiC4gjY3rowMk7pcukaXEY
+	/QW6H3XFzc+84Jn7W7u46Iv6A0Ws6hW0AXkXLtlzFdINLp5pMx/ABAViB5gsGd2Liot8s3pAApx
+	nf/xTh/7ZLTgAWaobJvX2LDgBUS2xSgY=
+X-Gm-Gg: AZFdTZe5vOCQdW8NsdoTyD9Hk22WJwbcnynEUplx4GKiRvJdXrKlvDqYOc0moFz2Mx6
+	C6lLICr6oF1hT1h7EWNgV+8S2QjCGkz1+x7vvoB9cXTjgh4JkoukVEhdG71UYHUOxsrj15/A76U
+	aFhmy3UoxrRGTMSFZ0TNJ/Um11oKc835ueC2df3Bm+5obHkLoCGafrQllxNY0TRG2zO6CBwAlMk
+	1gSr36ZFpmQ4nhPchbfyRtjpLLMZ7JEgj+PxYrjtNZ2h+1OUp8GFdWEQ3Wh9LsF5z+yfIIdYdiV
+	5WYtUmvFrchZSOaRGFbkF686HRaxxoq+DDQdekIwizMskJHNMkBvMIdVfIPHtlMESx+/kTSfvY+
+	xCIzoZzlfnH6d8QNZrV8GrZaKs3Uc0a5shTAj7M0DXz26Pi3WvBFS85nWyo2sUdm3n68b8LilNY
+	NIdPBDk98xdG2ZDZcogvHvEUEuOmKioLRJi1Y=
+X-Received: by 2002:a05:6a20:da12:b0:3fa:db87:fc3f with SMTP id
+ adf61e73a8af0-4014e35c579mr35439901637.84.1796165611808; Tue, 01 Dec 2026
+ 14:53:31 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -157,51 +105,215 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: tritechsolutions.se
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: d1d4e7df-b5f5-4cbd-dd6d-08df4ffdb775
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 22:52:03.2267
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 150427fe-46aa-4d8a-8b27-19fb6f0a7670
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Z8fuslIuQ3ZCWH//hMYhoCUhrqMjPPvMhOdV+cVAUee0WPrphyISVbTprr4c2u4qjWCNaPfTsY+1MSkT3IHwD3/NTVm3P/sbIPoCdWlQNA8KUH69MzAQ/SbW0IVNkgPq
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV3P280MB0179
+References: <179606760834.392646.8338794156534192538@gmail.com> <179615438903.3146.1656176944205841909@kernel.org>
+In-Reply-To: <179615438903.3146.1656176944205841909@kernel.org>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Tue, 1 Dec 2026 17:53:20 -0500
+X-Gm-Features: Aa3M54rk6OtST7A5B9DKjm2qH6h_L1hot0_ZosK23MNBtSxawLqco8dZ3394k5M
+Message-ID: <CADvbK_cQse-H8XYW6kbb2h1cuG4rbJFbuaZLRsPohzPp5bvhrw@mail.gmail.com>
+Subject: Re: [PATCH net v5] sctp: fail the association when the INIT-ACK
+ cannot be processed
+To: netdev-bot+sashiko@kernel.org
+Cc: kyuwoncho18@gmail.com, marcelo.leitner@gmail.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	willemb@google.com, junvyyang@tencent.com, linux-sctp@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 29 Nov 2026 23:19:41 +0100, Andrew Lunn wrote:=0A=
-> Great. So you need a Linux interrupt controller, so you can then=0A=
-> ideally reference it in DT, in the PHY node, in the normal way.=0A=
-=0A=
-Since EHL is using ACPI the PHY gets the interrupt through stmmac's=0A=
-existing probed_phy_irq path. The domain is created on the device=0A=
-fwnode so a DT platform could reference it, but I have not tested=0A=
-this.=0A=
-=0A=
-> There are a couple of DSA drivers which embed an interrupt controller=0A=
-> in them, which you can use as an example. They support more than one=0A=
-> interrupt, so are a bit more complex than what you need.=0A=
-=0A=
-I have tested this by adding a single interrupt irq_domain to the=0A=
-stmmac driver for PHYIS, and the PHY then gets an IRQ instead of=0A=
-POLL. Link handling and WoL wake work, but it has introduced a new=0A=
-issue: all the interrupts enabled in MICR will wake the system when=0A=
-WoL is activated during suspend. This is because the single shared=0A=
-INT pin triggers a PME event which wakes the system up, for instance=0A=
-when removing the network cable or when putting the system in=0A=
-suspend before autoneg has completed.=0A=
-=0A=
-Other drivers solve this by keeping only the WoL interrupt enabled in=0A=
-suspend:=0A=
-=0A=
-rtl8211f_suspend() in drivers/net/phy/realtek/realtek_main.c, see=0A=
-commit b826bf795564 ("net: phy: realtek: fix RTL8211F wake-on-lan support")=
-=0A=
-=0A=
-an8801r_suspend() in drivers/net/phy/air_an8801.c=0A=
-=0A=
-One last question: the PSE GbE INT input is active-high and the PHY=0A=
-is active-low, so the PHY2MAC_INTR_POL bit in GCR must be set. On my=0A=
-board the firmware does not set it. Should that be handled by the=0A=
-firmware, or can it be set in dwmac-intel for EHL?=0A=
-Willie=
+On Tue, Dec 1, 2026 at 2:46=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
+e:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] The fix is incomplete.
+> - [Medium] Every sctp_process_init() failure in sctp_sf_do_5_1C_ack()
+>   (net/sctp/sm_statefuns.c, around lines 606-613) is now reported as an=
+=E2=80=A6
+>
+> --
+>
+> sctp: fail the association when the INIT-ACK cannot be processed
+>
+> This patch calls sctp_process_init() and sctp_auth_asoc_init_active_key()
+> directly from sctp_sf_do_5_1C_ack() instead of queueing them as side-effe=
+ct
+> commands. If either step fails, the association is aborted with
+> sctp_stop_t1_and_abort(). The now unused SCTP_CMD_PEER_INIT and
+> SCTP_CMD_ASSOC_SHKEY commands are removed.
+>
+> > diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> > index 6a4205de0aa69..206fa0b6cd4b8 100644
+> > --- a/net/sctp/sm_statefuns.c
+> > +++ b/net/sctp/sm_statefuns.c
+> > @@ -603,13 +603,26 @@ enum sctp_disposition sctp_sf_do_5_1C_ack(struct =
+net *net,
+> >
+> >       initchunk =3D (struct sctp_init_chunk *)chunk->chunk_hdr;
+> >
+> > -     sctp_add_cmd_sf(commands, SCTP_CMD_PEER_INIT,
+> > -                     SCTP_PEER_INIT(initchunk));
+> > +     if (!sctp_process_init((struct sctp_association *)asoc, chunk,
+> > +                            sctp_source(chunk), initchunk, GFP_ATOMIC)=
+) {
+> > +             if (err_chunk)
+> > +                     sctp_chunk_free(err_chunk);
+> > +             return sctp_stop_t1_and_abort(net, commands,
+> > +                                           SCTP_ERROR_NO_RESOURCE, ENO=
+MEM,
+> > +                                           asoc, chunk->transport);
+> > +     }
+>
+> [Severity: Medium]
+> sctp_process_init() returns 0 for allocation failures and also for peer
+> or policy rejections. Does this report ENOMEM for failures that have
+> nothing to do with memory?
+>
+Since sctp_verify_init() failure already refused the invalid params,
+using ENOMEM for sctp_process_init() failure is acceptable.
+
+> The non-memory cases are the !src_match check, sctp_process_param()
+> rejections, and the ASCONF-without-AUTH check. That last check is active
+> by default because addip_noauth is 0:
+>
+> net/sctp/sm_make_chunk.c:sctp_process_init() {
+>     ...
+>         if (!asoc->base.net->sctp.addip_noauth &&
+>             (asoc->peer.asconf_capable && !asoc->peer.auth_capable)) {
+>                 ...
+>                 goto clean_up;
+>         }
+>     ...
+> }
+>
+> In those cases sctp_cmd_set_sk_err() sets sk->sk_err =3D ENOMEM on
+> non-UDP-style sockets. That value is what SO_ERROR returns after a
+> non-blocking connect(), and later sock_error() callers see it too. The
+> SCTP_ASSOC_CHANGE / SCTP_CANT_STR_ASSOC notification also carries
+> SCTP_ERROR_NO_RESOURCE.
+>
+> A blocking connect() still returns ECONNREFUSED or ETIMEDOUT from
+> sctp_wait_for_connect(), because that path ignores sk_err.
+>
+> The verification failure path just above reports a similar peer-caused
+> rejection as ECONNREFUSED with SCTP_ERROR_INV_PARAM. Before this patch th=
+e
+> -ENOMEM from the interpreter was dropped, T1-init kept retransmitting, an=
+d
+> the application eventually saw ETIMEDOUT.
+>
+> The commit message says the ASCONF-without-AUTH case now aborts at once,
+> but it doesn't say that userspace will see ENOMEM / NO_RESOURCE for it.
+> Could the non-memory rejections report a different error here?
+>
+> The comment in sctp_process_init() also still says:
+>
+>          * also give us an option to silently ignore the packet, which
+>          * is what we'll do here.
+>
+> The INIT-ACK path is the only caller with a non-temporary association,
+> and it now tears the association down instead. Should this comment be
+> updated?
+>
+> >
+> >       /* SCTP-AUTH: generate the association shared keys so that
+> >        * we can potentially sign the COOKIE-ECHO.
+> >        */
+> > -     sctp_add_cmd_sf(commands, SCTP_CMD_ASSOC_SHKEY, SCTP_NULL());
+> > +     if (sctp_auth_asoc_init_active_key((struct sctp_association *)aso=
+c,
+> > +                                        GFP_ATOMIC)) {
+> > +             if (err_chunk)
+> > +                     sctp_chunk_free(err_chunk);
+> > +             return sctp_stop_t1_and_abort(net, commands,
+> > +                                           SCTP_ERROR_NO_RESOURCE, ENO=
+MEM,
+> > +                                           asoc, chunk->transport);
+> > +     }
+>
+> [Severity: High]
+> The commit message describes the bug as:
+>
+>   with the peer marked AUTH capable and asoc->shkey still NULL, a
+>   chunk that the peer wants authenticated ... takes a reference on the
+>   NULL key
+>
+> Can the COOKIE-ECHO restart and collision handlers still reach this state=
+?
+> sctp_sf_do_dupcook_a() and sctp_sf_do_dupcook_b() both call
+> sctp_sf_do_assoc_update()->sctp_assoc_update(). That function commits the
+> peer's AUTH state before it installs the key:
+>
+> net/sctp/associola.c:sctp_assoc_update() {
+>     ...
+>         asoc->peer.auth_capable =3D new->peer.auth_capable;
+>     ...
+>         kfree(asoc->peer.peer_chunks);
+>         asoc->peer.peer_chunks =3D new->peer.peer_chunks;
+>         new->peer.peer_chunks =3D NULL;
+>     ...
+>         return sctp_auth_asoc_init_active_key(asoc, GFP_ATOMIC);
+> }
+>
+> sctp_auth_asoc_init_active_key() can fail with -ENOMEM when
+> sctp_auth_asoc_create_secret() fails, and then asoc->shkey is never set.
+> Suppose the existing association had a non-AUTH peer, or was still in
+> COOKIE_WAIT (the dupcook_b collision case). Then shkey stays NULL while
+> auth_capable is now 1 and peer_chunks can list ABORT.
+>
+> sctp_sf_do_assoc_update() then builds an ABORT on that association right
+> away:
+>
+> net/sctp/sm_statefuns.c:sctp_sf_do_assoc_update() {
+>         if (!sctp_assoc_update(asoc, new))
+>                 return 0;
+>
+>         abort =3D sctp_make_abort(asoc, NULL, sizeof(struct sctp_errhdr))=
+;
+>     ...
+> }
+>
+> This looks like it ends at the same crash site as the KASAN report:
+>
+> sctp_make_abort()
+>   sctp_make_control()
+>     _sctp_make_chunk()
+>       sctp_auth_send_cid(SCTP_CID_ABORT, asoc) -> retval->auth =3D 1
+>     sctp_control_set_owner_w()
+>       chunk->shkey =3D asoc->shkey;  /* NULL */
+>       sctp_auth_shkey_hold(chunk->shkey);
+>
+> A remote peer can trigger this if ep->auth_enable is set locally and the
+> same GFP_ATOMIC failure that the reproducer relies on happens. The peer
+> restarts or collides with an INIT that advertises AUTH (RANDOM, HMAC-ALGO=
+,
+> and CHUNKS including ABORT), then echoes the cookie.
+>
+> Should sctp_assoc_update() commit auth_capable and peer_chunks only after
+> the key is installed? Alternatively, should the ABORT built in
+> sctp_sf_do_assoc_update() not be authenticated?
+>
+As commented in v3, this is an pre-existing issue and should be addressed
+in a separate patch.
+
+Thanks.
+
+> >
+> >       /* Reset init error count upon receipt of INIT-ACK.  */
+> >       sctp_add_cmd_sf(commands, SCTP_CMD_INIT_COUNTER_RESET, SCTP_NULL(=
+));
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/179606760834.392646.8338794156534192538%40gmail.com
