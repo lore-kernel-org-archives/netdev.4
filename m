@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089857;
-	b=jiAsMiCQNkyILJUicVy2SFSiVYpxFcAiDswnwJVcwZgGu+jzYY0KDG0AdwGbEQ+g7Mnw
-	 M3IgW+Txes3mEm8Vg3+hTbE3Vc74xwkf1Paq8OAFLiDcHb0wwRsn+4Bxrz4V7AR/cUYmW
-	 M0GMPgDa13PcAm9veRaxy0KjfbPrhGHqxpIk2hKsrYJYtext4apRn3m54GwiR85TZTNmM
-	 Ir/EuKAlYHOogTg/MEcWfoExw15nOxDS019FJKjRVO+lgS4B/Le+zo41kCN+C8NbxTNqx
-	 BH14Kd7lWfTKcZBCm+mAgvoG2v1QaIbgPLc0w8Rwe3TzQKUKTB+umZbu0Hna4WtFGOQ==
+	t=1796089858;
+	b=HVbdLflZI0TF+nyWQc5iIDw920ersBKLyidL0Hb7ns28xt0lEZ0s4T873NIamT+phfB8
+	 xZ1j0bIVGuOmuwc6nsFpGnevwLb/4ZW9MFNTCvWkzdPqJjo8W53nQUH0uxKfbfhGpa1JI
+	 VqoSCCKCJWCQCfgYNlmrKMrxv97qyWT6JcRfPjS6xiW19CZmfVSQpq7eXPuAAdBv1ydWq
+	 dztoqp0MnLx5A7VdSvyiYxobk3mSwxcFYBDX8OBM3Dkj3lJgoLWvCcMGgPaX9es0ZPc8f
+	 pKJglaDszvdoio4A+VszTgTFFgiylYZW326vNZR3yx7PlBGL1botGwXnkUstS8uYxVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089858;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=y1r9v9ejm/K8Ow8P01Z6/m2/nb7jDdBm79mi61sUH4A=;
-	b=Zi5JBkvCNf7o5SpO1tBzBgesZVOIQHJvCzrySqcO1aX2QEbi2iWR4Eo54uGWtpPftZ88
-	 94UXrjn+0LiD5uWS0Vf9QsR2/hcN/B3S5qXA8348JhO1buACiaMopZ3uWTZe6dOp/INkn
-	 dPj7ELnUN/SHSsFEpzTTPM1IwEbDftK7htp7H46G+9PqjHIOJ90m3wvDoebpHlvkwRioO
-	 sqUxD3f18P2WMH1fu+Y984bNOrQdAjKj2otYidvA/BnuGmvpr4I5hF7UHXl3EQlVriI4G
-	 O73CZHXhC6Ldcn33WLQB4xs3eTo54ODWYd6/M1q76/UsuHlNz1AB6WsvTvlqGUuFlXw==
+	bh=dVwx70nrP09hKdCLftOKYZmPd1shB1KXePoygrQi6Jc=;
+	b=W+ETbL64ynwfZ09Y6CXjzykN9+rklWqFscLaOMjrhdMYb2ObR1KWeIGCTI7XLmlKyGNn
+	 pvtl3W9jl8u8cDuY8GzfwC34jF3r4Kqhvrp0mEAPKWMk2VM1z7UWwkLxZbXeZey7PexCh
+	 wWjbx9fyzeJPA8OodI4tPe5L89vTUV+sKLfXsjJ3tF5dVapGoGSsB5VOATNvctjn95KIg
+	 tTlJWIDR9cs71G2GEXtk0FrJh437mCeZB6vav9edcVkgY87fR7ttinJxgkRkaWyfhUuOl
+	 d/7dv9CJnADThBvelHH8d9KT1x1thQMhGWUVD6GPfmOQhgkJUqzTzswRxEznaGVYIVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+r7TGrH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gh8frU/F";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DF5606A32D
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 01:50:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5111D606A336
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 01:50:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+r7TGrH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A6BC1F00897;
-	Tue,  1 Dec 2026 01:50:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gh8frU/F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79CF71F00893;
+	Tue,  1 Dec 2026 01:50:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796089856;
-	bh=y1r9v9ejm/K8Ow8P01Z6/m2/nb7jDdBm79mi61sUH4A=;
+	s=k20260515; t=1796089858;
+	bh=dVwx70nrP09hKdCLftOKYZmPd1shB1KXePoygrQi6Jc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=F+r7TGrHzAMFKVpG91BtBVbfRNSENQ45S9PnZZSSW0tM6w9A3xG/AgtcmkbNXGVc1
-	 dcxmqVconMqLF7k5MdF3zYCqwL8kMM6xwyzKQ6RNJ8N8cECVHfcIfaP6Wygi/ipagZ
-	 hyRl7shRcAyc954iQkYeJyfq1qeX10JsjloNpmaqth6r3LBplAl7AX3kT+UAwpLWia
-	 eVZ+PgoCdKQ9QyjM8KKhU25mjEkNFbCieagG5x0iVQWrxEJqy4fQYPDTlL0/P372LQ
-	 hzXu/GcvjaBAkWxAveiwGZRz1i4uD60bX+L+0UQe/Wd4SNhyKfiVM3i7FqCadFWpkC
-	 70aERiVas/gxg==
-Subject:
- Re: [PATCH net 09/14] net: phy: as21xxx: Reject odd IPC payload lengths
+	b=gh8frU/FqZxqGUUp8Wo9IVTEXjAH07FXeBrHBTUVVyQkVdnwCbCY/iX+kHZ09xQpK
+	 4l+ZYkKV73trSKcs+h+IvYqY8sBHpRYfGWfSFUsE80cXX9Ik5lwibcRcXKFnOJMpSm
+	 3t1NNS6nhJKnehXnxuV5uB7qowJpsrpWy/UhazaRe1w2dyFS9mbQFbmrA0nvPDoXmu
+	 KlnCmo19LbEQK5S5ZYt7MamrUU88P4PhYtipEnGqGddWVOiXtIcm/eCENL8u6Zb9bs
+	 JP7C2inPLWVr2300UOIahtxTgoJC2ilvVmIGUhS9fnrhEHw2RE2dPWn4as95qba114
+	 6kDpxws98gPjg==
+Subject: Re: [PATCH net 10/14] net: phy: as21xxx: Fix LED hw control set for
+ unsupported rules
 From: netdev-bot+sashiko@kernel.org
 To: cristian.ciocaltea@collabora.com
 Cc: ansuelsmth@gmail.com, andrew@lunn.ch, hkallweit1@gmail.com,
  linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, kernel@collabora.com,
  netdev@vger.kernel.org
-Date: Tue, 01 Dec 2026 01:50:55 +0000
-Message-ID: <179608985578.3146.12784918968376120755@kernel.org>
-In-Reply-To: <20261130-as21xxx-fixes-v1-9-1bd2eae6ccbc@collabora.com>
-References: <20261130-as21xxx-fixes-v1-9-1bd2eae6ccbc@collabora.com>
+Date: Tue, 01 Dec 2026 01:50:57 +0000
+Message-ID: <179608985700.3146.11686332387528441969@kernel.org>
+In-Reply-To: <20261130-as21xxx-fixes-v1-10-1bd2eae6ccbc@collabora.com>
+References: <20261130-as21xxx-fixes-v1-10-1bd2eae6ccbc@collabora.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,70 +71,79 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message and its `Fixes: 830877d89edc` tag present this
-  patch as a fix for a live defect: an odd `data_len` drops the last…
+- [Low] The code fix in as21xxx_led_hw_control_set()
+  (drivers/net/phy/as21xxx.c) is correct.
 
 --
 
-net: phy: as21xxx: Reject odd IPC payload lengths
+net: phy: as21xxx: Fix LED hw control set for unsupported rules
 
-This patch adds a check to aeon_ipc_send_msg() that rejects payload
-lengths that are not a multiple of the 16-bit IPC data register width.
-The commit message says an odd length drops the last byte and that the
-firmware then reads stale register contents. The patch carries a Fixes:
-tag for the original driver commit.
+With this patch, as21xxx_led_hw_control_set() returns -EOPNOTSUPP when
+the requested rules match no entry in as21xxx_led_supported_pattern.
+Before, it wrote event 0 to the LED register and returned success. The
+patch also drops the zero initialization of val, which is no longer
+needed.
 
-> The IPC payload is transferred through 16-bit data registers, but
-> aeon_ipc_send_msg() advertises data_len bytes to the firmware while
-> writing only data_len / 2 registers.  For an odd length the last byte is
-> silently dropped, and the firmware reads whatever was left in the next
-> register.
->
-> Reject payload lengths that are not a multiple of the register width.
->
-> Fixes: 830877d89edc ("net: phy: Add support for Aeonsemi AS21xxx PHYs")
+> as21xxx_led_hw_control_set() looks up the requested rules in
+> as21xxx_led_supported_pattern, but does not check whether a match was
+> found.  If the rules are not in the table, val keeps its initial value
+> of 0, so phy_modify_mmd() still gets called, overwriting the current LED
+> configuration with event 0, and the function returns success.
 
 [Severity: Low]
-Can any in-tree caller actually pass an odd data_len to
-aeon_ipc_send_msg()?
+The code change looks correct. Could the commit message also say how an
+unsupported rule set reaches this callback, and what the user sees?
 
-The function is static in drivers/net/phy/as21xxx.c. Every caller passes
-sizeof() of a local u16 array, so data_len is always even:
+The only in-tree caller of hw_control_set() is set_baseline_state() in
+drivers/leds/trigger/ledtrig-netdev.c. The usual ways into it are
+netdev_led_attr_store() and NETDEV_UP. Both go through can_hw_control(),
+which calls hw_control_is_supported() first. as21xxx_led_hw_is_supported()
+checks the same as21xxx_led_supported_pattern table, so from the message
+alone the bug can look unreachable.
 
-drivers/net/phy/as21xxx.c:aeon_ipc_get_fw_version() {
-    u16 ret_data[AEON_IPC_DATA_NUM_REGISTERS], data[1];
+It can be reached through netdev_trig_activate():
+
+drivers/leds/trigger/ledtrig-netdev.c:netdev_trig_activate() {
     ...
-    ret = aeon_ipc_send_msg(phydev, IPC_CMD_INFO, data,
-                            sizeof(data), ret_data);
+			trigger_data->hw_control = true;
+			set_device_name(trigger_data, name, strlen(name));
+
+			rc = led_cdev->hw_control_get(led_cdev, &mode);
+			if (!rc)
+				trigger_data->mode = mode;
     ...
 }
 
-drivers/net/phy/as21xxx.c:aeon_dpc_ra_enable() {
-    u16 data[2];
+as21xxx_led_hw_control_get() returns -EINVAL when the A_EVENT field holds
+a value that is not in the table. as21xxx_led_brightness_set() writes two
+such values: VEND1_LED_REG_A_EVENT_ON and VEND1_LED_REG_A_EVENT_OFF.
+
+One way to trigger this is to set the trigger to none, which turns the
+LED off and writes OFF, and then set it back to netdev. After that,
+hw_control is true but trigger_data->mode is still 0.
+
+Any later NETDEV_CHANGE, NETDEV_DOWN or NETDEV_CHANGENAME event, or a
+write to device_name, then calls hw_control_set() with rules == 0:
+
+drivers/leds/trigger/ledtrig-netdev.c:set_baseline_state() {
     ...
-    return aeon_ipc_send_msg(phydev, IPC_CMD_CFG_PARAM, data,
-                             sizeof(data), NULL);
+	if (trigger_data->hw_control) {
+		led_cdev->hw_control_set(led_cdev, trigger_data->mode);
+
+		return;
+	}
+    ...
 }
 
-The callers added later in the series also pass even lengths.
-aeon_restart_aneg() uses u16 data[3], which is 6 bytes, and
-aeon_set_top_speed() uses u16 data[4], which is 8 bytes.
+Before this patch that wrote event 0, which is VEND1_LED_REG_A_EVENT_ON_10.
+The LED was silently reprogrammed to "on at 10M link".
 
-So the new check never fires on any current path. It looks like
-hardening against future misuse rather than a fix for a reachable bug.
+set_baseline_state() also ignores the return value, so the caller never
+sees the new -EOPNOTSUPP. In practice, the fix just stops the register
+from being overwritten.
 
-Could the commit message say that no existing caller is affected? Should
-the Fixes: tag be dropped so this isn't picked up for stable as a bug
-fix?
-
-The commit message also doesn't say why odd lengths are rejected instead
-of rounded up. The receive path in the same function accepts an odd byte
-count and rounds up:
-
-    for (i = 0; i < DIV_ROUND_UP(ret_size, sizeof(u16)); i++) {
-
-Could the commit message explain why the send side rejects odd lengths
-instead?
+Would it help reviewers and stable backporters if the commit message
+described this path and the "on at 10M link" symptom?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-as21xxx-fixes-v1-0-1bd2eae6ccbc%40collabora.com
