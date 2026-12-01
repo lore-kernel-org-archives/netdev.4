@@ -1,122 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796112675;
-	b=DOGzFYfgHHcfTAbzDdmwTOayVjIvrvg4P0ukgKx4VljfqwHciIFHa25xh3UxpPOyhm8B
-	 k4nogpBBXph47qgJxqumQBo9hcCJLqANU0ORm3UcnSU5D94wva+fvS4FUO471eRSbsD4O
-	 mHw4cCdEGHHz+RD19VFn1N78sIzArx7i6R6hVTZgIGdDQzoTWMduAaFxkQzfGx3Tp2+5h
-	 IExc12bGT9y5FwHNJdmTaDZW4VOvLlivUv2+6JqrOV6ANg6aosc6QXYxpith0BQh8Am8P
-	 DzPY653DM+ch8xCGw2RzSXWW6pxNUq6Nw7MuVCmXwtRuzslRgyTxeI1kOx3g3WUrHHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112675;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1z8qM3kt/sjjXLy5UyyvSSmgEIFR2K6OEcf2RqbDyRg=;
-	b=QtO2LmoOlL6xpQUZFbp4P3kCbqWuRPnfl1td1KzM9+O8cGtmWnX78YUQVl3AvbVgw5LC
-	 O9lsm9dTgs75GWrqD3m8TZaP9M/shW4GxXlfqCTAFrdV1AQPkNUI/EpLvM8OaMiJqB3+k
-	 wa+sTi/cgd7/ZCeqmaj1u9VbsvudQzCvC2b9ui20tBmExkNUEIJcgVKTKueRxfWI0VATE
-	 NocuAzXwyN3LOygCnE5ZYlJBdDZPIcIXY4a+5QSucQOvNU9ReE6RwHEzbcTh7zYneUrOL
-	 +yIOMG4j9uOa5fzLQFnOZ1XX4W4XOoWf8ofu2Et2///g6MNfQxMeOZ5Zq9bkxq+aEoQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rhlOFyS2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.31
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011031.outbound.protection.outlook.com [40.93.194.31])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796112876;
+	b=5Xocp3yEUMC2+FXyVy15WsIZiW/IoP+//EeE3O0JgEyWev0cvCLrASEL4f1CiO8CMCsT
+	 tvTcByS6/zPkWFAbzCdiGXk3V4sZ8PvhLn3M31GyuAGb1NFNZXktbSbG7pfMPqBbfOFYK
+	 KeaERSXcp/IloCPY4WyHet2ITL7xw5tId5T12PBlr0SOfkfLGHKIn7mcbgQnooPELdp69
+	 Av+tFalR5xXXl3AhcwhsYKvqm1iMZXPeNqF4/Fu+/y7XG1ED+8Pr45wOAnalNtZ1JlBpK
+	 2F2mFNXgYh+y88IlUTdECCreJg+Mqma2f4QCm8Tyw1WEk9lsaLAxp9QGj3EOOs8GaqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112876;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6ayRkie+WlyXZG0d1t7Y14dTAe097YbuHOonOWh7Lzg=;
+	b=ap3HLqTMUPL4nCQtllrAIzIdAeNhYRyj/tN/VQuKd5I943P5XubAJ6prFcAIIgEcC5u9
+	 SRJTMQwGXL7kjNthyfiTRAxc2W0ropQ2oAuroSmYmoRYopYnrZHvlpjzMfytMXsc5t1KJ
+	 etUuUnAdCyAKXAiR8HVbISf285emjoxuT/2c/NPjesWx2ld6LBT3OX1OkFFQbBGwZRfFI
+	 Fs/TI6gltS3SSuY4XnyvFoE0OjWz/MGeAZNuBeNJWIOxFXcwXDBJUvFAIcUl/cwFNJGkP
+	 DJ0dYOA0dRrto6cqbQNWmmThcmovi1CQh8AvaaQ5FWocWJMWWwl6I7/mHYnk2R5BNnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vzr2i1Pl;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aHxwc7Rj;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BCE606A325;
-	Tue,  1 Dec 2026 08:11:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1BCE606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F84F606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F84F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rhlOFyS2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tRIOCuA7P0fj0nul8M2NufX6c/vCBevbv5lFWr+y9iPQgQM0lV7UaqO1eyUcpU+Q8BoIgLAUbOxc+w+JmiotTq0QEfMwcQwpIeNzF23MIYCnZCYTf2P3B+4qwC4BlUMNf+8ZkBn65SB+5//Ys4K61bQpr+VMYg0k1STwzlOG3KIjvII/dy/ri1awG025rROjjS/sWzc65aWNHDll/31iFMzLiCkTP6JSenovZJBh6m816DuMTRBwKZqgRgURafGFM42IBm8OzGd4yIC6mlXyQDCLayYqj4kPjMB5RVpnGuw35OCP8D29ZpidBcRF/d/NLwIdjYDcG/oiQHr5H2gZbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1z8qM3kt/sjjXLy5UyyvSSmgEIFR2K6OEcf2RqbDyRg=;
- b=Y4BepZ5Ex7ctvaxMKfb8QLYyS8fJCUQiLAk0vXKimL8TawvEnhuJv/qdZGI53T749rtLq9c2GKknfB0VFA97CvVks0zxN3OtKQ/ReJVvdtd2PGFm5Soz0LBbwPZjuBGlYBBR/xnb9txE8jyl9QYFoSVLgtDnV9EcDN361DgIRwG5NALlEwUJPtEsqfwnGqRipTLyxY3Zq7EMK60+Omwwo+iwiqjLOFvBEDcwXLe0WTFe67x8AfmeD9W1rrhlDMO1YE9iDVlmmO+ARDuS26r/j8tVAeP324FqQRN5/0Cdvj7wc2DPv2LoUQKTsgwfubzbBaFxDviYwuEvD9ctg+PyiA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1z8qM3kt/sjjXLy5UyyvSSmgEIFR2K6OEcf2RqbDyRg=;
- b=rhlOFyS2SrxZ+d7+466JmDFthAfwr8Beih4wJC0Zp8KpiX0n+IwHwC9ePSeFBWTu+HvnsWlMz9nSK0LAfKWHSqQBqOlCSyIRkv8JYkGE+KroHB5ke0StpQ/5FfUgvw7GyuUesoUz2A7BY+xZh46hq97uLdYEez9o/a2tCEB+BCw=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by MN0PR12MB5929.namprd12.prod.outlook.com (2603:10b6:208:37c::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 08:11:10 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 08:11:10 +0000
-Message-ID: <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
-Date: Tue, 1 Dec 2026 09:11:01 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-To: Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Simona Vetter <simona.vetter@ffwll.ch>,
- Matthew Brost <matthew.brost@intel.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling
- <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
- jhubbard@nvidia.com, chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
-References: <20261123165716.GM179082@ziepe.ca>
- <7ac7edd0-5c38-440a-b26a-21bcbb6f4702@amd.com>
- <awT8prWsj11TBdmP@nvdebian.thelocal>
- <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
- <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
- <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
- <20261127125753.GS246011@ziepe.ca>
- <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
- <aw1S9_aGYflXPzjU@nvdebian.thelocal>
- <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
- <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR2P281CA0043.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:92::16) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Vzr2i1Pl;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aHxwc7Rj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796112873;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6ayRkie+WlyXZG0d1t7Y14dTAe097YbuHOonOWh7Lzg=;
+	b=Vzr2i1Pl73M3/fqLaag8QiGOgrB6wjw5Ev6UQcB2BjtBCEUvd6qN3Pecd7Y0spZzTSXhxP
+	WiPxWDy8IwQi5XxNVQjrC0865hmBkSLg2VfefoIfgy6m6WWuapP+kQVlbiEDplemxPs+Uv
+	n6MBH8OJtr4Wdz/SOS1V5aBSQLZZoT8=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-332-PJu4h32ZOWGBxIUo4Fth-w-1; Tue, 1 Dec 2026 08:14:31 +0000
+X-MC-Unique: PJu4h32ZOWGBxIUo4Fth-w-1
+X-Mimecast-MFC-AGG-ID: PJu4h32ZOWGBxIUo4Fth-w_1796112870
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a204f135ffso59104215e9.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 00:14:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796112870; x=1796717670; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6ayRkie+WlyXZG0d1t7Y14dTAe097YbuHOonOWh7Lzg=;
+        b=aHxwc7RjvobPYem8+oXhREHFxsDkq5zlF5T1IGeto7P0XcrDAaZ+D15DH2Q7i/h0r/
+         8vhRA7Oli2ykFTDi1d5ZZI1PY4n2vc2q5uK7IJtKqaFBRj8F5FcLgb0aKu3SkM04OzNm
+         VzRkhaLuPabSTSc515eblqY1eVUtrAvb5T+mZRqtkJDxot7ssXpkjYwiI5ccLum/4/r0
+         irKDQTQZAYCEtfPR2783prhkI26Y7ID1IToAJTHh5PCBFp7fTBBvQ1WxuZRxDW4BLwc0
+         Z+zs3CTmzC171Nk4rQDCzQIr9I/YyL+P3yh/+KbF4LMlRHcCZJBi7rMa0GK+sxidJH9o
+         PNtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796112870; x=1796717670;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6ayRkie+WlyXZG0d1t7Y14dTAe097YbuHOonOWh7Lzg=;
+        b=guj6PuGtkKERr55JFRza6YBxsf3gNQ06Jktz0LkzsUA2pnNOLQikJUcn9msA44gJOO
+         nVkXPBBp3S4vwI6TVYZXPEJNf3OeHPWWGVmpH52MzGtD18YbqDyiuJJjN1qUJcu338Pd
+         4gNNHn1iiSvBB/GkwEyUzDU7jltUCbY6dH3TrMdA5PgxNw6MTce35dPNMGx2tCXtItR+
+         of8t1SqPh10ARobcQcJBaXXkzRL8pP782smydpfwvI1JI4o4/PY5Yhiyn8A09b0xarEc
+         TmZYwJJta7ri4M+VuXYOhxGWyA649qqfKDYOrAZ/A/Fr+ExVZj+lOxuoJGDbHAx2v/yG
+         XHMQ==
+X-Forwarded-Encrypted: i=1; AL+hErEN+sLsmKzHBPCk0bcg9pYVUYMTA3RYUYGS9dJbGVFnFZJWsk5q/rEG67LadS2fugSzeDtiPag=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rmCgNvsM1dqMSGVwjbO6GPqwLGCEtlMrm75po6f+2w1ymhidy
+	Qnkb4lsD5LcJM6gPOD/vwoZPxiDrVkHBBUh637CSyCRbWU6d27VeowLnX76/XkJSzz3KirR/kL7
+	jNBU6rHSuliCEWXdFYvvQuKzJ7/fEDY8TS8tC0mhiWCtdLauG7iP/L6o7Ow==
+X-Gm-Gg: AZFdTZf0ompNpwlBKkwyNjQqqIQ3UsQ7VTZ3nDAk0QzFd3OZcl3693+JVjCL38s330T
+	k/fOTCXrnxmkFBF8XcVj3ZpyX9G51RBfURSDsTEr7yhT3H0ryrAAT6GDF7JuRN7tlD32iRup1V0
+	dAy5LyCy+UFMerGFr5MuxFxlgEjRGUQDbTc5JNJhZyQhsZDPjw4wT/Zh+2ea99VmZ+CVPFHRGyb
+	UAI80DDZucqcgCSNM67Qyjx5zSUwqL8zbM8OmQ5h1y7ENJ0xqqZ15T0v7C7l7ALfd9lKJg+WsBY
+	mllAAQ0vN1mmMclFB9muq7hvF4IXaw0Kwrmc318n5SzagnOaUO6mZYReCsRNT+qTJsab68nznF3
+	SrimqhtoE0ARKFpjntSAE1Fyqfe4qVH6//2CKgnaV9ZpVjw==
+X-Received: by 2002:a05:600c:4f16:b0:4a2:47:b79c with SMTP id 5b1f17b1804b1-4bb8882a66emr792015775e9.32.1796112870167;
+        Tue, 01 Dec 2026 00:14:30 -0800 (PST)
+X-Received: by 2002:a05:600c:4f16:b0:4a2:47:b79c with SMTP id 5b1f17b1804b1-4bb8882a66emr792015445e9.32.1796112869798;
+        Tue, 01 Dec 2026 00:14:29 -0800 (PST)
+Received: from [192.168.2.75] ([46.175.183.46])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c340df4sm78968187f8f.55.2026.12.01.00.14.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 00:14:28 -0800 (PST)
+Message-ID: <dd939f44-181f-4e68-abb9-271c88bb1b47@redhat.com>
+Date: Tue, 1 Dec 2026 09:14:26 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -126,165 +111,66 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|MN0PR12MB5929:EE_
-X-MS-Office365-Filtering-Correlation-Id: bffe57a8-1a0c-48ad-eea4-08df4f82a88e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|22082099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102130727099003|261102123227099003|261009223027099003|11063799006|4143699003|18002099003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	vTvKa572cHTLQtQoWxuZ4S73CsSIetJoIIjTaXw1cL8lsXnxF10ZlLywqDcVGWXSF2OzFEhoT4aoARXHbMgim1F1Hdm+o7oRIp2idn9HgBCmeSgxUBZLVw/gEvbEjlC1IEGqyQ4juWYO1ovDA4GYodgV4QEkiD/55bIuuJey5YhmvEm1gJfbnVOzq6H5+I255k/iwYrQtRn+6pfll9wAs4VtB1TP4ynXXAarS1T3JVV7xpig0nEjy4UrOTfvyu60i2qLDoGu+kgumeXfyTKJ/yKuvnNDIuT0MekFK4vg4wLcoK0OJ46PoKD0UhlzGrv0X10qYakpt7DJFSi425KPVma3h/xPK92JR87qEpTQ3TzyrBgsa5OzwKkdqDCEPnXGU/Wc2hVBQ9kVZhRKAlETtpFvUxg62cQkwG3O6co890DSLOmIHRO8IJBvZxPdw8zV6Yup2c/wk9y9AjB8bcTRv81YuLd2umtQMFkGkSdmR1k5cqTre7kIMpipBDLDOzu6wqaHlZ9E8x9/q6L6rQNGkOl8h2ROzbLEtYDG7cAUmONpXKJ6uhr4p+gzLF8sLWs8XkNgcrOQDKeDbAeXbWGmQiLNuvDtj1CSvTlQCEblhUJNiT6kWI4ltQjI0joMZ8qe
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102130727099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003)(18002099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dHhRNWlYcURlb1l3Z3pyemx6WFBIdGRGWVc4NXFIM3diTy8rd2ZvcWxGOW9p?=
- =?utf-8?B?NVlxd1EwU1NjckFIT3hSRmhIOUhYcnI5Qi9EYlYzbDlzMUZXTjI4cEV4MmJj?=
- =?utf-8?B?aDNpdkdmR3dYYmF6TEh2T1U1b2d4UXRmMy9GRFJGUHNDNUV6R3Z6aTd3VGtK?=
- =?utf-8?B?TmxaYzZ6L01vWENrczBXYlZ1UkFvNFA3bHlpVTRUaTBJN0FlZDFuSEQ1WXBt?=
- =?utf-8?B?T0ZwR1lackcyOVo0TVZKajE4b1lSVFRPZk4xMTEyTTE2aVE3S0VGbHN3dENL?=
- =?utf-8?B?cVpJWElXcldabi9KOHZBM2YyaEpLWTVWRUZjQWFINlVzOFpZeWxWdHdzUS85?=
- =?utf-8?B?VlV5c0pXMXQyUk45U2k1ZzlZV0YvdXFNVyt1Q1V0YmhzTFRjMHkyNjBPV25X?=
- =?utf-8?B?d2F0eCtJOUNmd2FIRm02WDVYZzhJUUxJYThvTWRHbUFTLys0Q3VEbndnbVky?=
- =?utf-8?B?TXVJTVd1TElWQVBZaVRxRVJuRUtneFFGd2tocnBzNExoNk53VDNvL1hzRUFI?=
- =?utf-8?B?d3hFM1FOcWRvd1hNbEpJQWo5czU0WldnZTdtdmlNMVlrdUFsV2RseGVuNGt6?=
- =?utf-8?B?bzF1N3Mvd01UNFNsTGFNejNHcWFTUVQ4VU9meWprbHpnb3ZGNXQvb0g2alV0?=
- =?utf-8?B?Mk91SW56TE5IMHIybm96cUJIZkE0aTJjeStuSTVpVWkvRHoyenFvNWk5bm9r?=
- =?utf-8?B?TExuNStRelAvdE1DOUcwc0YxbWNobjNCalhkTitxS1hGdnpkL2UxRG1WdjVu?=
- =?utf-8?B?Rnc0NW5PMnYwN2hIeEkwL2lYamQ3aWl2bUgyYlZBcGFqZmUzb1JEN3RGeS9m?=
- =?utf-8?B?bXdRd1FISHFIN0VqbVRpVXNOZVR2bjYreEFUSHRUanlUV0x2UjdCeGJ3MDRU?=
- =?utf-8?B?YXJaYlBUM3NMZCs3RnhQaG1hTjdobEpZd0RrS2VFckZFMTJCRHNwMVJtK3Nu?=
- =?utf-8?B?Zkt6S004QkkvRzlRV3FEVWpVTnZUSmV4ZEZBWEdrRlBoRUxBY3BIM0hhMmsz?=
- =?utf-8?B?b0Z6K2R1QzFqQXNBNnNCTzVUNTE3WnZ5MWw1UnNKb3VQU1RMS0ZMWXZEK3pL?=
- =?utf-8?B?WEhYL3NGWmh0eTlwa3NqbU0wb0llckxVU3M4aUFwY05LcVBTL3MvRURWV2VO?=
- =?utf-8?B?MlFkYXNqYU1Xd2ZqZUtkTk5pZithdlBpaElsK1J2SjBwNTgvMTQzbVBPQTZm?=
- =?utf-8?B?M2ZOMDRVVksrRWp2bk83Mys5UWl0Y29pUGRabGdIRHRqb3BNYVVUeG9mbVlp?=
- =?utf-8?B?ZFpORDltSkhJL3g0NEtsc1BIcW4wT2U4RGh0UmNrSVl3SEdDNjJieTQzcjhU?=
- =?utf-8?B?bDhENG1mMGwwUFpUQjlBQmovZXZEWmZIaVNqeTkyMXFITUxSYkhJekJlbU9G?=
- =?utf-8?B?bnpMVGk1TG51QUw5MlpmVzBMMXJ6TEY3VzlGK0dScHhORzdJclcxTS81eVBL?=
- =?utf-8?B?S1NlY1dSTWtpWTdvL0Q0TWoyci9hc0luRWZYM1pOdm5maW1mWm1zOU9MZ3lL?=
- =?utf-8?B?T0daT0ZyVUhwdjJFZEVCWDk0VU1tM1UvTTllVlpFU1MxK0wvSkN0QStleWxH?=
- =?utf-8?B?ZER0VkwxKzdIcDdWeGhhZmsxQWozd052eTZtZ1lkcXpZUGIwZVphbFpnc0dy?=
- =?utf-8?B?ck9JVTdSR204ZWw5S3M3YjNzQTRFVkFWaE8zazl0TW1uNmgvSnlzUnhXWjVQ?=
- =?utf-8?B?QllXQ2pjM3ZPOGcxK09xWTVEeUNVdGx4M1lQQmNoWS8vZitrczVMcDFKaU5N?=
- =?utf-8?B?d1FMSHZvTWtlcVNGVHpZeW16OWIvQk8zZHRITEx3cmJSTzR1ODRla2R3OXBz?=
- =?utf-8?B?T3h6d0pqQWFpOXpPVkNxcjVzNFJWVDdNSkZseVpCeC9KWkNubTdNMTRDclJo?=
- =?utf-8?B?dVR5OWFPVW4wekhmckJGRXpLcGtBMkQ0b2tXa0JKc1c0VHNNMDZaaHVqb3l4?=
- =?utf-8?B?M0ZrYTV3MGxTN1QzQStPNXdCZy9ncWYwNFFTZFZMbnFPejh2U1JTQlBnUHNq?=
- =?utf-8?B?VEZSTmVKOWk5VDdOTmp3c0RIN2dTMGRMR3VFU09veXJaVFV5Q082SXRzZ2NI?=
- =?utf-8?B?TFVvdFpyMGZYMFNxWWs1bFZZYk1MQnlDRjR6Vmh3ZTB1ZVhGMTdWNzFVYzNq?=
- =?utf-8?B?QklHNS9kWFBBcHg4NFl6QUNjWlZ4VFVqdWFiU1dLbGxIcXVCaytHTnM0L1FV?=
- =?utf-8?B?VGx2T3NTY3hGRHU4WXJiNDNwRXpDbWlzdWJyQXkrMWJEUU96VmdtMkdsdkU0?=
- =?utf-8?B?WHhMUVdlYWxJRWhhVGZRbFdLbjRXN0RUR0Z2Y0JpYi94V09DRi9OQmkzNWg1?=
- =?utf-8?Q?Z7ilkPtlZSvZhEFyRq?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bffe57a8-1a0c-48ad-eea4-08df4f82a88e
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:11:10.5566
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: KB9i2LGfp+UYJLJZR8B6pLCwPfNbxijykreZRGmBA6zh6949V7O9pwiNw1i2UxSO
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5929
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] dpll: send the device delete notification on the last
+ unregistration
+To: Ivan Vecera <ivecera@redhat.com>, netdev@vger.kernel.org
+Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+ Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+ Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
+ Milena Olech <milena.olech@intel.com>,
+ Michal Michalik <michal.michalik@intel.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>
+References: <20261125170234.294969-1-ivecera@redhat.com>
+Content-Language: en-US
+From: Petr Oros <poros@redhat.com>
+In-Reply-To: <20261125170234.294969-1-ivecera@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi guys,
 
-On 12/1/26 08:13, Alistair Popple wrote:
-> On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote...
->>> The problem is I can't figure out how to build that low level API.
 
-Seconded.
-
-I can give you quite a bunch of requirements based on what the high level DMA-buf API and uAPI has on functionality and based on what I have seen on use cases in the wild.
-
-But I can't say either what the low level API needs to look like and one of the major reasons I want DMA-buf separated from that low level API is that it seems like this needs a different field of expertise and responsibilities.
-
->>>
->>> The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
->>> the KVM/confidential compute use-cases (I'm less familiar with those). It can
->>> only handle creating a DMA mapping for system memory for a specific importing
->>> device.
->>>
->>> So I assume you are talking about some new API. Following Dave's lead lets call
->>> that shared_buf_map(). That would need to take some importing device context
->>> so that it could dispatch to the correct mapping code and a list of physical
->>> locations the exporter needs mapped.
->>>
->>> At a high level something like:
->>>
->>> struct dma_addr_list *shared_buf_map(import_context, location_list);
->>>
->>> Where the import_context is some importer specific struct opaque to the exporter
->>> and the location list is a list of either PCIe MMIO or system RAM physical
->>> addresses.
->>>
->>> Every exporter ->map_dma_buf() should call shared_buf_map() instead of
->>> open-coding their own mapping code, as I think we all agree we don't want that
->>> open-coded.
->>>
->>> Placement selection can be dealt with as a separate topic, so setting that
->>> aside means passing in the same location list regardless of importing device.
->>> shared_buf_map() then has to dispatch to the correct mapping generation code -
->>> either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
->>> importing device/driver specific API.
-
-That sounds totally sane to me, yes.
-
->>>
->>> I could see how that could be made to work, but it seems more complex than
->>> a dma_buf exporter op that returns a list of physical locations and a helper
->>> library that importers call to do the mapping into whatever importer specific
->>> context is needed. Instead you would have to add importer specific callbacks
->>> that the shared_buf_map code could call along with plumbing the importer context
->>> through.
-
-I've thought about that as well for a while but came to the conclusion that we most likely want some more differentiation here.
-
-On the one hand we have the vendor agnostic things like PCI P2P, IOMMU, IOVAs, bus addresses, CPU physical addresses etc... which a vendor agnostic API should be dealing with.
-
-On the other hand we have vendor specific things like XGMI, GDS/GWS/OA, I2C, I2S, doorbells, <just name the strange thing people stuffed into a DMA-buf> which only specific drivers understand.
-
-The problem is now that those things at least partially overlap, for example a doorbell which is ringed by a PCI P2P write.
-
->>
->> This is where I got to thinking it might end up, not that we have an
->> export function that actually exports anything, but merely advertises
->> this provider has an object with this fd and it can export it in these
->> ways.
->>
->> Then on import we'd have to go into the exporter and setup the object
->> that gets shared between that specific importer/exporter combination
->> and not always have a singular export, but one per import, that I
->> suppose could be refcounted per export if lots of importers wanted the
->> same thing.
-
-Yes that is a requirement of ROCm as well and we have hacked around such things massively with the KFD and all the rat tail of consequences seen by it.
-
-> That sounds reasonably complex. Do you have a vague plan, ideally in the form
-> of data-structures/API definitions, that would help explain what it would look
-> like?
+On 11/25/26 6:02 PM, Ivan Vecera wrote:
+> A DPLL device can be registered more than once. mlx5 does this when
+> several functions of one NIC share a device. dpll_device_register()
+> sends the create notification only on the first registration, but
+> dpll_device_unregister() sends the delete notification on every
+> unregistration. Removing one function then tells userspace that the
+> device is gone while it is still registered and still listed by
+> device-get.
 > 
-> For now I have sent a simplified RFC series -
-> https://lore.kernel.org/dri-devel/20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com/T/#t - that drops the placement
-> bits and implements the rough plan I outlined in
-> https://lore.kernel.org/dri-devel/awZ_Os1pXelOGaFP@nvdebian.thelocal/ . I'm not
-> sure it addresses everything, but I'd be interested in getting feedback on what
-> it gets right and what specifically needs fixing/changing, and how, to satisfy
-> the design constraints.
+> Send the delete notification only when the last registration goes
+> away. Send it before that registration is removed, so the message can
+> still be filled.
 > 
-> Thanks.
+> Fixes: 9d71b54b65b1 ("dpll: netlink: Add DPLL framework base functions")
+> Signed-off-by: Ivan Vecera <ivecera@redhat.com>
+> ---
+>   drivers/dpll/dpll_core.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
 > 
->  - Alistair
+> diff --git a/drivers/dpll/dpll_core.c b/drivers/dpll/dpll_core.c
+> index 277692d12d3d1e..c32e59f3e25afa 100644
+> --- a/drivers/dpll/dpll_core.c
+> +++ b/drivers/dpll/dpll_core.c
+> @@ -534,12 +534,14 @@ void dpll_device_unregister(struct dpll_device *dpll,
+>   
+>   	mutex_lock(&dpll_lock);
+>   	ASSERT_DPLL_REGISTERED(dpll);
+> -	dpll_device_delete_ntf(dpll);
+>   	reg = dpll_device_registration_find(dpll, ops, priv);
+>   	if (WARN_ON(!reg)) {
+>   		mutex_unlock(&dpll_lock);
+>   		return;
+>   	}
+> +	/* The device goes away with its last registration */
+> +	if (list_is_singular(&dpll->registration_list))
+> +		dpll_device_delete_ntf(dpll);
+>   	list_del(&reg->list);
+>   	__dpll_device_put(dpll, &reg->tracker);
+>   	kfree(reg);
 > 
->> Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
+> base-commit: 7ed616970b652ae76d99a01b468588e491021648
 
-I would say that DMA-buf is the high level API which allows importers and exporters to exchange the data structures of the low level API.
 
-Christian.
-
->>
->> Dave.
-
+Reviewed-by: Petr Oros <poros@redhat.com>
