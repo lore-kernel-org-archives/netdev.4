@@ -1,89 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085186;
-	b=PD9vQR9RwEFx6IKI53G9laq9xQIoUoY0HuLFdlizy4B4OveCWP/Qj80KtSmK9YOhuK0E
-	 llIZaYsLLM6fZj+Ty4L1Qs2ZV3dY8iWO+ku8Zo48oRt9vMweGJOrPsBQaOE7nIsssntSg
-	 sswIp+kIjdPzZrtH0TzX3clGXvhx1LC7eFj0x9vP5eonoPre0ZeyfGw7ygdKAavooWiki
-	 rpGtxVbwPHCSIrC2iFHOuFjoADG61yj31Cr2El7to70ffpi9K/zpMRs0gTG9zKIfWPaG+
-	 7UNgTWLmSnSHVSp37/qinsxGehSivc2dKEGCVOC/cSjDEfAaKoVGUqimuPabKQNRrbA==
+	t=1796085311;
+	b=pQZQstnRavJVhRhTEIKd75+Em59gvvCr5IPIEc8w89+pvsyX1XPHhgKZDt8JaLjrMvWZ
+	 MtVvmM/SQVgWXOJ5oMYphJhXcmAMmBCMDtR+tMqjiitcxWvCaQHIpNU9K8diOws48PXhz
+	 N11Ay3TgLNlamhs/OHaZHYyV/6TPGeA9AnZYjA1sKjKSx8qoPLvPIfiiSrx+Gbo+jMwJa
+	 JRmzNTC2R7tcDz7LrcUvAouUglUtX+fXXHLoDgOnW+1MYvEStOTzuJ9dWKffECTrdEAP+
+	 CsMU0Y/TTbrr2pfl2LHKlQP3Itpb4MISX4lW0FWi70odQ38zQnw0uHmcLi9q4nOX1oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085186;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=47tPX4jZXAc0bZEei4sRbSZh57S1FezxylWhmwoBZR8=;
-	b=YjBhct8BJDxXo0ndSWjCUVf6KKNLOvoOcnZF6u/wtP824ZCqvC8XgCR9k9fSU80wV2jJ
-	 cEcOWd8cVFsKP9fa87uF9q+7QUcoqfoY0Wxu/0GUghhy+PBTBEFxBhpqRwZi14bJLV1LU
-	 LuAGY1RsFcSoMrpfGlGYUvivxqK5dMNgcW/tEQxYjIDYX9NJit5TutDkfThCBH33PAiij
-	 Xx0+/3vO6JhHRhOI0W4mXf7gTUoydwOANb8lIRDD0DMF3mrvetOb22YFP0cUNFOOkgQKW
-	 jxFNjWNa4fzVTT9c49J1Wv1OwQFaOUZAxQpasDXWrw9oB/VJtkeLVCrnNyZEALM/Muw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085311;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=bxMItI+pnc+Qx9pUzWVIooOD4FdCdL85Yydk279dOqc=;
+	b=cpknX2OXka0LbML3UAcU6QRFSgAve2hqLyZidJywD0H/uL0WVXf5p4J2m9HWMPaftEyx
+	 sv7a6X7FWAuN2tLzYtE2bbDOONJkL4DerSeCiC9lQUUR5Yv+dzGZX8n9OH0oifOq12yD4
+	 zRcBtUcgk9hZ7QH4tk+WNaAcsLOa641GBwXdBxMlvUm/AcAajPlJdPFd0tnaREYhvztvH
+	 kIY8zJ2YRoTJooudKVOeB5ip2sILkMj17s8n8s/9dyFt3oy9Ytna2TaZPEaIoBIv4MiQU
+	 rJzxuUBnOUSI5vwMPR1vx1PB9bGBz217VcVUyiegWdphW1zCLQbms8JPR9q9zEDG6kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SUqzokW9;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="RvebpbA/";
+	arc=none smtp.remote-ip=195.10.208.40
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE96606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 00:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CE96606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB33606A325;
+	Tue,  1 Dec 2026 00:35:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB33606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SUqzokW9
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5b93bdc2dso1573183c88.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:33:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796085185; x=1796689985; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=47tPX4jZXAc0bZEei4sRbSZh57S1FezxylWhmwoBZR8=;
-        b=SUqzokW9c7uQQaMim298jiz9LL/iHK4Sl0XKlksJ2C9eg60q6kIFvPTmf799KdDgxJ
-         8v2Xn5K8SechFlCv37KD/F2QntBJh+ESVp6oRTWgz0Q4Y5D+Qw32vu+wqnZvuVGjZueC
-         9ti7uo2KYxJBq9Ht1DRwJXmmss7TzNYevw6vkFwanDR3kMA2vZe/OlncTipJKfGysJRt
-         KMU/AWvyL0/0CjGmbVHEWo+cmbJfXpFfwGHGp9fskKgi6Upi78bIXd47xEpTYxbnPAam
-         frQcPPrU7TuVdyW0QqOcEPQELMVZc203zk4YiMZUBzFluoG9McLnoVo2gZltDl3RVkXy
-         d/Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796085185; x=1796689985;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=47tPX4jZXAc0bZEei4sRbSZh57S1FezxylWhmwoBZR8=;
-        b=YxUQ6n1iLeaILljS93jEMLEaM5TWgRKXJQL0GTesR1ZwNchHg5X8y5jpxp8hn2L14V
-         CWN3+iFOxJHAhtWabWPG5QUkGWjL8mfzqF+JNk1AfUvVNJxhHUlrI4heO1oU2MVUc1Ri
-         k1QcUqjSjn1BaL/V3O7VNoh7pZDSeHCWIq63kU9tDghm4i+f+M0bTfJZ12n6Ts46k/zz
-         XrwgzixmR6ewuYiEJS7uQLtA9MNd4KlirQ49/wQVda1LaJ3TgbPU+FtdmxoTBCG6weyn
-         nIQiTxzh3SGhyAHtwRIayLPlSQ8sMmS3zD0OBvjcxKPZjsSwntYfQNLHJGr5M/gXzqDk
-         z8Fg==
-X-Forwarded-Encrypted: i=1; AL+hErGFvezJmbNqM3NCNWlqvhltU3lzSWFvg29+5ujFt9WVVQNFNwB4eTDLag+lVvfPh9fuB3GK4FU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/vc6qT14Umf4aj8YsQB1/o5ycMxWTTsexIa5QO2SuIIU5panu+
-	4JRTKxJO6hVQb/1g5/ZCC1QhY94jfWMzzWQ5vnTgRIcLsXzccKoOuYUw
-X-Gm-Gg: AZFdTZefyAiG311DYhtlrkWP5YDNQc1va5LCDUDShCLzeMsfjhgkyY+EJi+v1xqYc5s
-	nBfp0eGkfHmMSvwQFciBhrXkr7bopV+OoI5hK54hTFKRrFZ6pQvjVpXTswNYK/RYRjeFfH03g83
-	C9NXQosVMQz7d/jrLaVSoRRXV3Z+Pf7KLQeFmc+WKAMQDkg5Q3l+GXAvvZerhSD1nVWnhRxXzIw
-	ce3N71j0Us6cwmuy5cSh0jwqgUhomzgK2s3nR8GmFYga9w1kwQWSmb72wBMEBMEEoVqfYS7gj+n
-	aIUuHaAxImhtKh1fdEeFm8rpo47NHRRTzhRj44iGOKNrHOSNLoqJK0ChNjmpO4CAms9aS6/AYJj
-	lMLZKI4w+OQSKbhFibqHCKCMJ6noCjfcdQ2MjkfbY3lOGqag+vYrKmwLReyOKhslnGwWXZoAtKD
-	uyUHqjlVf5nsCdZAnbiE+ghwMR3YatMaHvqYMIwby03KQznaar2AM8mai5F18eo1GAdZdcEvnvC
-	U3GvGhBN+SsOC/x249Em1Ww+ANu/r062ZJTDw8wx4WNZk81F7wx1uYcwZKr9rzEZ8DZTpFmkaQu
-	/JjK9+ptOh9MPTU6PI/xLddLohSg/rNTdtzMuooXNHgzbgSNBvSsGvDZkQDeGx7wmJqAo0rgSJU
-	kwKhRveYeyHml
-X-Received: by 2002:a05:7022:7f18:b0:1b3:9b4d:85f3 with SMTP id a92af1059eb24-1b5568a28a5mr40073371c88.19.1796085184561;
-        Mon, 30 Nov 2026 16:33:04 -0800 (PST)
-Received: from ?IPV6:2605:59ca:805a:8f88:9e74:fb48:60ac:3999? ([2605:59ca:805a:8f88:9e74:fb48:60ac:3999])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm81200505c88.8.2026.11.30.16.33.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 16:33:04 -0800 (PST)
-Message-ID: <1f34507a-bca5-4c7a-83ad-19b9dd5b03ce@gmail.com>
-Date: Tue, 1 Dec 2026 00:33:01 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=RvebpbA/
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jdhk12jMDzFqXl;
+	Tue, 01 Dec 2026 01:35:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796085305;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bxMItI+pnc+Qx9pUzWVIooOD4FdCdL85Yydk279dOqc=;
+	b=RvebpbA/Vs1AewWdK0NYTCqSr+219PqgEeciHaujqxShXeGsi5MS27DWUDUx97z0TAb3gY
+	4GV3Yo8M2my2fIj/seLWDTzhzEzxIBKk96hdCRFXIMk/ufraE+qPSI3gxndOvoWBVuPGOB
+	QIDZMPWDDLcB6IIyW3v2LCWFN7YZ6Z+BVgRvoY1FQNVqOzdosPPvXOowGZfbkq2eLXU6R4
+	XKD/4zhUegHuG+jXNmvNYPXid0omWT+1pT0/nq1yhOHKS1/j4bBxSfsp2+JlM/phiXQx1d
+	iz5/gigS+F9eWpD9fseWgj7pFlQ+xcnWLSttppIVwtNBl3M3qJrvYntinQaQgQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: Omar Ramadan <omar@blockcast.net>
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Taehee Yoo <ap420073@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	michael.chan@broadcom.com,
+	pavan.chebbi@broadcom.com,
+	saeedm@nvidia.com,
+	leon@kernel.org,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	brett.creeley@amd.com,
+	sgoutham@marvell.com,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	intel-wired-lan@lists.osuosl.org,
+	Ido Schimmel <idosch@nvidia.com>,
+	Satish Kharat <satishkh@cisco.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [RFC PATCH net-next 0/9] amt: relay replication offload provider contract (RFC, not for merge, seeking a provider)
+Date: Tue,  1 Dec 2026 01:34:47 +0100
+Message-ID: <20261201003458.3731956-1-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261107184437.2783174-1-omar@blockcast.net>
+References: <20261107184437.2783174-1-omar@blockcast.net>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,246 +99,104 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 00/13] bpf: Embed local storage values in the
- storage object
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org,
- andrii@kernel.org, daniel@iogearbox.net, kernel-team@meta.com,
- eddyz87@gmail.com
-Cc: Mykyta Yatsenko <yatsenko@meta.com>, edumazet@kernel.org,
- ncardwell@google.com, kuniyu@google.com, martin.lau@linux.dev,
- netdev@vger.kernel.org
-References: <20261123-sls_f1-v2-0-76474de9b052@meta.com>
- <DN84Y298SZZL.3GHOLS9WYETHQ@gmail.com> <DN8A36W906WG.1BTUYRC2FIIR@gmail.com>
-Content-Language: en-US
-From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-In-Reply-To: <DN8A36W906WG.1BTUYRC2FIIR@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 4jdhk12jMDzFqXl
 
-
-
-On 11/30/26 4:58 AM, Alexei Starovoitov wrote:
-> On Sun, Nov 29, 2026 at 04:57 PM Alexei Starovoitov <alexei.starovoitov@gmail.com> wrote:
->> 1. Move sk_bpf_storage to a tx-hot line. It's a one-line change that may remove the first miss.
->> 2. Prefetch early. Under a static key, prefetch sk->sk_bpf_storage in the TCP transmit path, well before tc egress runs. That hides the second miss.
->> 3. Prefetch the sibling. Once cache[] is loaded, the other map's pointer is already there, so the first lookup can do prefetch(cache[B]).
-> 
-> Numbers are back...
-> 1 gives nothing.
-> 2 and 3 together are on par with this series.
-> It's better to do 3 early too. The diff below hides both misses:
-> 
->   tcp_sendmsg(), __tcp_transmit_skb()   prefetch storage->cache[]
->   right before ->queue_xmit()           prefetch cache[i] of hot maps
->   tc, cgroup, fentry, ...               lookup hits
-> 
-> A map is hot when it was looked up for the socket that has just sent a
-> packet. It's learned per cpu and ages out after 256 packets, so it
-> doesn't depend on the prog type or the hook.
-> No uapi, no new limits, no change to the layout.
-> 
-> A copy of your workload: 131k loopback connections, 9 maps per socket,
-> 2 progs, Zen 5 KVM guest. ns per request against bpf-next, +- 60:
-> 
->                         this series   selem in the tail   diff below
->   --------------------  -----------   -----------------   ----------
->   tcx egress                   -540                -550         -840
->   tcx egress, quickack         -570                -380         -860
->   cgroup egress                -300                   -         -700
->   fentry/ip_output             -340                   -         -530
->   cold, no progs               +100                   -          +60
->   hot, 8 connections            -20                   -          +15
-> 
-> The two lookups in tcx go from 190 and 85 ns to 10 and 1 ns.
-> Prefetch of all entries of cache[] is simpler, but it's ~200 ns worse
-> with 9 maps.
-> 
-> The static key is on while an sk storage map exists. Then the hooks cost
-> ~10 ns per packet.
-> Only TCP transmit and sk storage are covered. IPv6 is not measured.
-> 
-> Could you pls run it on your setup?
-> 
-
-On my setup prefetch works faster as well. The only case where my series
-worked better was when value is absent, prefetch does not optimise that.
-Either way, I'm happy to move forward with the prefetch approach.
-Thanks for looking into this!
-> diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
-> index 2926f1f00d65..b7e78c4739cc 100644
-> --- a/include/net/bpf_sk_storage.h
-> +++ b/include/net/bpf_sk_storage.h
-> @@ -13,6 +13,8 @@
->  #include <uapi/linux/sock_diag.h>
->  #include <uapi/linux/btf.h>
->  #include <linux/bpf_local_storage.h>
-> +#include <linux/jump_label_ratelimit.h>
-> +#include <linux/prefetch.h>
->  
->  struct sock;
->  
-> @@ -29,6 +31,27 @@ struct sk_buff;
->  struct nlattr;
->  
->  #ifdef CONFIG_BPF_SYSCALL
-> +extern struct static_key_false_deferred bpf_sk_storage_needed;
-> +void __bpf_sk_storage_prefetch_values(const struct sock *sk);
-> +
-> +static inline void bpf_sk_storage_prefetch_cache(const struct sock *sk)
-> +{
-> +	if (static_branch_unlikely(&bpf_sk_storage_needed.key)) {
-> +		void *storage = rcu_access_pointer(sk->sk_bpf_storage);
-> +
-> +		if (storage) {
-> +			prefetch(storage);
-> +			prefetch(storage + SMP_CACHE_BYTES);
-> +		}
-> +	}
-> +}
-> +
-> +static inline void bpf_sk_storage_prefetch_values(const struct sock *sk)
-> +{
-> +	if (static_branch_unlikely(&bpf_sk_storage_needed.key))
-> +		__bpf_sk_storage_prefetch_values(sk);
-> +}
-> +
->  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
->  struct bpf_sk_storage_diag *
->  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
-> @@ -38,6 +61,8 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag *diag,
->  			    int stg_array_type,
->  			    unsigned int *res_diag_size);
->  #else
-> +static inline void bpf_sk_storage_prefetch_cache(const struct sock *sk) {}
-> +static inline void bpf_sk_storage_prefetch_values(const struct sock *sk) {}
->  static inline int bpf_sk_storage_clone(const struct sock *sk,
->  				       struct sock *newsk)
->  {
-> diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
-> index 67288177492a..b1fedc161bde 100644
-> --- a/net/core/bpf_sk_storage.c
-> +++ b/net/core/bpf_sk_storage.c
-> @@ -17,6 +17,46 @@
->  
->  DEFINE_BPF_STORAGE_CACHE(sk_cache);
->  
-> +DEFINE_STATIC_KEY_DEFERRED_FALSE(bpf_sk_storage_needed, HZ);
-> +
-> +/* A hint. A race costs a cache miss. */
-> +struct sk_storage_xmit {
-> +	const struct sock *sk;	/* The last socket that has sent a packet */
-> +	u16 seen;		/* Entries of cache[] looked up for such sockets */
-> +	u16 mask;		/* "seen" of the previous round */
-> +	u8 round;
-> +};
-> +
-> +static DEFINE_PER_CPU(struct sk_storage_xmit, sk_storage_xmit);
-> +
-> +void __bpf_sk_storage_prefetch_values(const struct sock *sk)
-> +{
-> +	struct sk_storage_xmit *xmit = raw_cpu_ptr(&sk_storage_xmit);
-> +	struct bpf_local_storage *storage;
-> +	unsigned long mask;
-> +	void *sdata;
-> +	int i;
-> +
-> +	xmit->sk = sk;
-> +	if (!++xmit->round) {
-> +		xmit->mask = xmit->seen;
-> +		xmit->seen = 0;
-> +	}
-> +	mask = xmit->mask;
-> +	if (!mask)
-> +		return;
-> +
-> +	guard(rcu)();
-> +	storage = rcu_dereference(sk->sk_bpf_storage);
-> +	if (!storage)
-> +		return;
-> +	for_each_set_bit(i, &mask, BPF_LOCAL_STORAGE_CACHE_SIZE) {
-> +		sdata = rcu_access_pointer(storage->cache[i]);
-> +		if (sdata)
-> +			prefetch(sdata);
-> +	}
-> +}
-> +
->  static struct bpf_local_storage_data *
->  bpf_sk_storage_lookup(struct sock *sk, struct bpf_map *map, bool cacheit_lockit)
->  {
-> @@ -29,6 +69,8 @@ bpf_sk_storage_lookup(struct sock *sk, struct bpf_map *map, bool cacheit_lockit)
->  		return NULL;
->  
->  	smap = (struct bpf_local_storage_map *)map;
-> +	if (raw_cpu_read(sk_storage_xmit.sk) == sk)
-> +		raw_cpu_or(sk_storage_xmit.seen, BIT(smap->cache_idx));
->  	return bpf_local_storage_lookup(sk_storage, smap, cacheit_lockit);
->  }
->  
-> @@ -64,11 +106,16 @@ void bpf_sk_storage_free(struct sock *sk)
->  static void bpf_sk_storage_map_free(struct bpf_map *map)
->  {
->  	bpf_local_storage_map_free(map, &sk_cache);
-> +	static_branch_slow_dec_deferred(&bpf_sk_storage_needed);
->  }
->  
->  static struct bpf_map *bpf_sk_storage_map_alloc(union bpf_attr *attr)
->  {
-> -	return bpf_local_storage_map_alloc(attr, &sk_cache);
-> +	struct bpf_map *map = bpf_local_storage_map_alloc(attr, &sk_cache);
-> +
-> +	if (!IS_ERR(map))
-> +		static_branch_deferred_inc(&bpf_sk_storage_needed);
-> +	return map;
->  }
->  
->  static int notsupp_get_next_key(struct bpf_map *map, void *key,
-> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-> index 80de376a9d2e..f8c03b6d4fb0 100644
-> --- a/net/ipv4/tcp.c
-> +++ b/net/ipv4/tcp.c
-> @@ -273,6 +273,7 @@
->  #include <net/inet_common.h>
->  #include <net/inet_ecn.h>
->  #include <net/tcp.h>
-> +#include <net/bpf_sk_storage.h>
->  #include <net/tcp_ecn.h>
->  #include <net/mptcp.h>
->  #include <net/proto_memory.h>
-> @@ -1463,6 +1464,7 @@ int tcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
->  {
->  	int ret;
->  
-> +	bpf_sk_storage_prefetch_cache(sk);
->  	lock_sock(sk);
->  	ret = tcp_sendmsg_locked(sk, msg, size);
->  	release_sock(sk);
-> diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-> index cf3ddc055d48..53dcbe563568 100644
-> --- a/net/ipv4/tcp_output.c
-> +++ b/net/ipv4/tcp_output.c
-> @@ -38,6 +38,7 @@
->  #define pr_fmt(fmt) "TCP: " fmt
->  
->  #include <net/tcp.h>
-> +#include <net/bpf_sk_storage.h>
->  #include <net/tcp_ecn.h>
->  #include <net/mptcp.h>
->  #include <net/smc.h>
-> @@ -1605,6 +1606,7 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
->  	int err;
->  
->  	BUG_ON(!skb || !tcp_skb_pcount(skb));
-> +	bpf_sk_storage_prefetch_cache(sk);
->  	tp = tcp_sk(sk);
->  	prior_wstamp = tp->tcp_wstamp_ns;
->  	tp->tcp_wstamp_ns = max(tp->tcp_wstamp_ns, tp->tcp_clock_cache);
-> @@ -1769,6 +1771,7 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
->  
->  	tcp_add_tx_delay(skb, tp);
->  
-> +	bpf_sk_storage_prefetch_values(sk);
->  	err = INDIRECT_CALL_INET(icsk->icsk_af_ops->queue_xmit,
->  				 inet6_csk_xmit, ip_queue_xmit,
->  				 sk, skb, &inet->cork.fl);
-
+Hi Omar,=0D
+=0D
+On Sat, Nov 07, 2026 at 06:44:28PM +0000, Omar Ramadan wrote:=0D
+> This is an RFC and is NOT for merge. We are posting it to find a=0D
+> provider: a Linux-attached device (DPU, SmartNIC, switch ASIC or P4=0D
+> target) whose driver would implement the contract below. We will not=0D
+> post a for-merge version until one in-tree driver with a named=0D
+> maintainer implements it, [...]=0D
+=0D
+Per-patch comments are in the replies to each patch. Summary here.=0D
+=0D
+I built your amt-offload-rfc-v1 branch: W=3D1 is clean, and the amt KUnit=0D
+suite passes 29/29 under KASAN and lockdep, with IPV6=3Dy and =3Dn.=0D
+amt_offload.sh was not run, because it needs your unreleased iproute2 (?)=0D
+patch.=0D
+=0D
+Series-level points:=0D
+=0D
+- The series does not apply to net-next, so it got no automated review:=0D
+  Sashiko skipped it [1], and NIPA can't build or test it. Reviewers=0D
+  have to rebuild your base by hand. Could you please post the prerequisite=
+s=0D
+  first, or rebase onto net-next?=0D
+=0D
+- The contract fixes a lot of policy in the core for an interface with=0D
+  no users: per-packet generations, epochs, an op budget, ENOSPC=0D
+  hysteresis, timeout/flush/replay, and an unimplemented ingress path.=0D
+  Most of the bugs below live in that policy. I'd shrink it to=0D
+  "member added/removed" notifications plus an offloaded state, and=0D
+  leave retry and capacity decisions to the driver...if that makes=0D
+  sense.=0D
+=0D
+- The performance section measures an unposted change on a 6.18=0D
+  out-of-tree driver...Technically it tells us nothing about this series,=0D
+  so it can probably go.=0D
+=0D
+> 1. This RFC registers providers in a registry keyed by the lower=0D
+>    netdev and adds nothing to struct net_device or net_device_ops.=0D
+>    Once a real driver exists, would you rather see a struct net_device=0D
+>    field or an ndo instead?=0D
+=0D
+I think an ops pointer in struct net_device under IS_ENABLED(CONFIG_AMT),=0D
+like macsec_ops, xfrmdev_ops and tlsdev_ops, would do.=0D
+That removes the registry, the -EEXIST case, the registration lost on a=0D
+netns move (see 1/9 and 2/9), and the provider's link dependency on amt.ko.=
+=0D
+=0D
+> 2. Is netdevsim the right home for the reference provider, given it=0D
+>    has no ingress classifier to simulate and so can only exercise the=0D
+>    TX path?=0D
+=0D
+As a test vehicle next to a real driver, yes - it makes ense, and opt-in=0D
+per device (see 7/9). On its own it only validates a contract shaped around=
+ it.=0D
+=0D
+> 3. Is an in-kernel provider contract for a single tunnel driver=0D
+>    acceptable at all, or would you want it expressed through an=0D
+>    existing offload framework? We did not find one that models=0D
+>    one-to-N unicast replication with per-destination encapsulation.=0D
+=0D
+TC flower with N tunnel_key + mirred actions is one-to-N replication=0D
+with per-destination encap, and it is offloaded through flow_offload=0D
+today.=0D
+VXLAN head-end replication with MDB offload via switchdev is=0D
+another "close" model.=0D
+=0D
+Please explain in the cover letter why neither fits.=0D
+=0D
+The possible gap I see is that AMT tunnels aren't netdevs and AMT isn't=0D
+a known encap type, but that should be argued, not assumed?=0D
+=0D
+> 4. The per-relay offload state and counters are exposed in a sysfs=0D
+>    offload/ group on the amt device for this RFC. We expect to move=0D
+>    them to netlink (link xstats) for a for-merge version, and would=0D
+>    like guidance on that.=0D
+=0D
+As per your statement, I agree you should go netlink only:=0D
+- the mode as an attribute with a policy range;=0D
+- bound state and path as read-only attributes in fill_info;=0D
+- counters through IFLA_STATS_LINK_XSTATS;=0D
+- hardware counters through IFLA_STATS_LINK_OFFLOAD_XSTATS;=0D
+- provider health and capacity through the driver's own devlink.=0D
+=0D
+No sysfs group and no module parameters should be required at that=0D
+point.=0D
+=0D
+Please also describe the attributes in=0D
+Documentation/netlink/specs/rt-link.yaml: a linkinfo-amt-attrs set and=0D
+an "amt" entry in linkinfo-data-msg, as ovpn and the other link kinds=0D
+have. amt has no entry there today, while with one, YNL can create and=0D
+inspect relays, and the selftest doesn't have to wait for iproute2=0D
+(see 5/9 and 8/9).=0D
+=0D
+[1] https://sashiko.dev/#/patchset/20261107184437.2783174-1-omar%40blockcas=
+t.net=0D
+=0D
+Best Regards,=0D
+Antonio=0D
