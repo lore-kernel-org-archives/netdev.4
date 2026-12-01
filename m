@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155277;
-	b=G25XyZBZIvI4wkugNsOQUC+30Wcz5k4ChRuyUxC+yd3srGOZh8kqi6T1vomH3UOvwOnX
-	 u+ahmeWitQQtTT15z/7SMNcV83FIOyz9DA1VBIyjCZiAnqp01EcrGqTAzj4IgkbkfR1hG
-	 6mK823f+6w6bOJL0FUyO7iQjQE9WZtUNpaxWyz3VYokty/s4KHfyoeyBYwjLnRXws0YS3
-	 8/P0y8CGXZXA5SZ9R4LkE4pb70xXmgi18uDsfb4dyJ2uvZAiGSvdCQyC4bCkNm4zfEnjz
-	 f96qaW/lNqTfjwxCOUD2NcBk/KwsKtCAw19/RQ3l3/clJbWfoO0hkaA6RtGT9IPl+nw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155277;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LCNLsOuj5h4zOEftaLdOJ1jqlpQRamqoV304DMtD/wE=;
-	b=lhorD7HfLoMNttNvJrdrIShQ1o4XU8zED0YpJILm5WbGeBIZF7fl92DMM7MOmk+fpzLg
-	 X9PE6LpFu1YF9cNMtWJ4w/EIyd5A6x9VLLnpcHl2BJ1IgLnLfXql0DRewG3vtZNP8Ln86
-	 pA2zpqIioUf4rRalESRmrbU3IqktpFbY9kR81v3FTVirrKFGH3AvWKjRlVzCVaY40EUmo
-	 qm1ktv889YcM9Mi0cgoNt/IHRI1HEYqjmknMvl17kz1CQUCa49n/rCrW6ANWs2N/Ydwt8
-	 DEWAw1nGniYj/PfSg9XpzGA2nKpmxAEJxLzV5Ms7K8UXhMmUhoGYJIalPp67nyK2t/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WX545tei;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796155395;
+	b=I94+5VrTuk+8enfnBz/IdllOJQTZuH8JZBbzUeXVJop6+0VL5F/0/YZAZekGEr69wkOn
+	 B2nHlFkASSk8VvFe4M9KKt7fcsHjjkAclXmyNfXU3mfbVggobcbc7mMNUQJ0XCsO39Mln
+	 +J/txpwoQ1ybEvXIldqHLu22A9zX1caugJw6aevO7MgzCk7vz/tr3qGB3WH4tBB5O5Ygf
+	 6P+tCPWSIRDgzUBCn7mOpcm7g44fF5DubiNAm0zXqLPMLCwDhMwFKOglWVUo4RfUqmhsG
+	 llkQ6JO4/ai7zu+te95VLItLX5KtX3Up1liivMR6xOuxvJsLYJxcy4OFdXG9G3Y7dvg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155395;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=opHWN/wILAJeG8s1NPm1oBTpA9deK9sTBlRVFwAwXlM=;
+	b=XzUpYumAQE/jCC+ghH52QMOvtg0DLIZdeNQshMo+QuNbk66SwprZwdTVWcFHUfINRN53
+	 8W+WaO1O+MHcu6/SNbFcWMPf2NbB/VHpHK24w1bb+V64CDkBEQ4J80ocQgj9nA4XDsch9
+	 g08V1jNslChvYgRZn8tk64FW9W2jRuxLpVZrjiwfrjUUZn6JN1N7XNtU65T3h4pTWxK5f
+	 5yrMvHruPzqJNnbfN2rIKPQPyoaJRq6YB8ro10zSL0Ceiz/fp1JINbkJhFTRlJU6aRq70
+	 Hy1NvzDtn89OHCpkCTnrV1nfdUyHp2LpX8ydVcm7oULnct72FAQN8dc2zxrYGDB/1QQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OWkZOK6L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.53
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012053.outbound.protection.outlook.com [52.101.48.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B9C606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:01:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B9C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5D0606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:03:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA5D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WX545tei
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b546061d58so3627985c88.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 12:01:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796155276; x=1796760076; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LCNLsOuj5h4zOEftaLdOJ1jqlpQRamqoV304DMtD/wE=;
-        b=WX545tei4AbAdA2NJoX6tnYZSWJw4Krs+bQjnIuc3lEQPFwbdEXqu9HoUjIHNKxoRD
-         v/EWHROmykHgKaM7v+1Y9v1xDlWuKG3AeUL22PzkJyDdugO2JKhYwaV6fEeSUmrmjqX/
-         iTR2HnkCHpHtw5v/LgCesXUK4FEDwBwYHl2ag=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796155276; x=1796760076;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LCNLsOuj5h4zOEftaLdOJ1jqlpQRamqoV304DMtD/wE=;
-        b=KLjk1ps1Ex4cW4arFYIVGq5n0Hax3lm8fjEVR+gItS8c5vhzjbGfEJz0h6RODnVxw0
-         zf7Korc0zfmX0YhXdNhsc6YHq6g827gW2Fhn3RwmjxM9dkud9cQUqU84eiocdZwL/Zj+
-         A6JhimvmxlnVnlnQjoun18AA4EF34hQKfLqyRwaOCz2pcsBLHN7mvcDYXV0yw6BuEDQ4
-         3ZFzmYCfDcqgOb6JszZW8olNhYtcsVhhjl4sosHbeT5rAN9FwbCJJxRQ29ChhICDUmog
-         rTWOn1DucypRBwbXFTeOAOcZmvTORnREM9MN5X4WblFByJtnKSKwsFuFgaQIjEDWOXBm
-         yBCg==
-X-Forwarded-Encrypted: i=1; AL+hErGoCzSTT7E3csMy22kMoKHcPjNmf8mpom+w/gukXIi4kVdD0LAkK02gY5Jpg8LojLBgIl4qwRw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+p/3rpBgcytgU5VdLoubGhoyzLurNUf0XvXCDATj/OdJvbACKD
-	rosMjrcrUjQeVLRqsSAQsYXbiMhzBBM5fjuljk7RXysmZTIqdL6re76yV6INETwSrA==
-X-Gm-Gg: AZFdTZdVqFfa6HTp9xRI1QR2zmdmuSiI3kguiVbfrWFnIbRQimSwUie/xsmeBa4jC7v
-	K393kgI0Bb6yOrjQqZEVKHaRJfSMA728+EZDj7QpLYm5Y9mhP7P0mgKGnheNxRQbJmbtmjHo+3H
-	4WsKoeXQgYFXOX1xqBdejWyYDywbTmccCAAH94GvyyYiJII9P50b/u329A4IzFVLPdd/KhE0A3E
-	rrbQd9PxNrbWF9dORdFQoE20+PI2jOYvBQWn++JAk6nkb3+b8KItXScbH4VE0204GrYEobzDfdQ
-	jrsKJvQvPS/M0JYmpnPCTbti6emaEzaiVqyd6vPp80+XpuxXKui151PC3503KkeWzLnSq3oXsDF
-	WqFKZcifgll6hYWiryjAHmEPnbJCxa1X6g2X6GWIlqEqA1k02P4WTa0q5RICbiDWEKC9B8FW3UD
-	khAoMNJ9vYf1emsaGABpK+8+UXh91Y4iTf0Z7lLt/A/UIYqx/BGf+ci1HgVP5QXKnIgg4LhORVC
-	kibkjYR2ZOZ1DOQ/L5AMl1e8pk6e8Nf1Rke7Ji2D/e1ukBtGMzZGAANHRg7hTXgyOs81/T0pk1+
-	U98UapYQfPSG2hHXrnCgxBsd3iz9dkY67PUMFqtx+kZLLpNS6SoZPwNTeGHRXoNeCXI=
-X-Received: by 2002:a05:7300:5994:b0:386:a915:8b97 with SMTP id 5a478bee46e88-386a9158dcamr36674553eec.27.1796155275826;
-        Tue, 01 Dec 2026 12:01:15 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:4a1f:3e7:2ac1:9562])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-386ffc4ab65sm25714540eec.22.2026.12.01.12.01.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 12:01:14 -0800 (PST)
-From: Brian Norris <briannorris@chromium.org>
-To: Heiner Kallweit <hkallweit1@gmail.com>,
-	nic_swsd@realtek.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	netdev@vger.kernel.org,
-	Paolo Abeni <pabeni@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Eric Dumazet <edumazet@kernel.org>,
-	linux-pm@vger.kernel.org,
-	Javen Xu <javen_xu@realsil.com.cn>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Brian Norris <briannorris@chromium.org>
-Subject: [PATCH net-next 2/2] r8169: convert to runtime PM autosuspend and drop runtime_idle
-Date: Tue,  1 Dec 2026 11:59:20 -0800
-Message-ID: <20261201115920.net-next.2.I545ce58606cd838e64ebecc272cf6fe982729d69@changeid>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid>
-References: <20261201115920.net-next.1.Idb20d02896f15f4a79b68a9fee4f3bed1ea49543@changeid>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OWkZOK6L
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bImzck6ijUYRRzhniL4fkTRWaQengn/4aRjS7XJTEJbBwVcAy6LNzRmJF2f5A3LXI7pC9I7YOJR+Pn3CtinzTzkdrgVOrbqBiJr/GEofXHe9wyTyrr2ZCV892iCv0wkbpZP3XPnfL1NDdeFFuFT+ZKZXRPfaCWmitA692xm5GT25qBxWg//IeLsDdcvFdG6qHHXJCB8BhSvL5/vzKe8pKdNfHsI9PK1fPIsn+60FwTJCFCob5bx/qCYP+5ZgM1GpyfC9BN4fBoZmDMIPExwCf43vlLdLZAhnUdGc2EEnVsJUJ3L+EeAJARShKq9ZgHgieEVleCGJlp1bXyhhteLvOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=opHWN/wILAJeG8s1NPm1oBTpA9deK9sTBlRVFwAwXlM=;
+ b=gU08Hx7P9t+C/Jpgq0dM9oO4jtVvxdXwHpnrE8+ULANYgRdc9Cl6tqqC1uRAwP5cjWoykplhMUJthD6XJbWHGdLqQPIh2RVFAMQpPba8+z2Hxxpsz9WHzZh7o/BaHfoh22pj12BUWKPU42R/lTJHsnHwvRiXBxTEZyZYup4gSVBgMI3aL5ApeHyR9Y76Sh/EUOHOn357Jo/2z84MuBRGl1+oz4gm4qWQv1sYIKYzbfUhzAahdeykNugEePsSLM9Qqu1BJpH8h5i6/NotjgGjP2EXIttt3+DihI7U2w/6dNqHN8W7yMNmjNzJHcjYQwVjdQX/dnpVs6A3fSDo3Uf14g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=opHWN/wILAJeG8s1NPm1oBTpA9deK9sTBlRVFwAwXlM=;
+ b=OWkZOK6LSSvrWW/PVZ1jMuWZZaZHBv0eJJgt/UslKq80Xr8qjpVVX4hZBBLj5ZQXULe40QcNrLhHSHt/pUH3CQOY/u2hbDNcxjq1Wb7Yk+nALyVeOczVQqqXa6mlsPs9AZMGij2PSC6A07hYPCVl5EgvnOh7Ob0ue8l4FbvY6XAH+bR3OwJ4h4TQgKMVQD/JKFWl7I4SuZSSuFQiKTEDDdfogGdzDwBjU8zGWb/IGsI25BdUwOQ4amvT2HYNDk6sgv0GYkSBUY0jayKaOtpC6yX4kC7+xJcHMUG7C7gPN8ZB95/uK3C2AyulxjnU8vE8pu/7n6og1P8nKR5IirvmRQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by LV2PR12MB332773.namprd12.prod.outlook.com (2603:10b6:408:3b4::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 20:03:11 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 20:03:11 +0000
+Date: Tue, 1 Dec 2026 22:03:02 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+	dsahern@kernel.org, willemb@google.com,
+	willemdebruijn.kernel@gmail.com, kuniyu@google.com,
+	steffen.klassert@secunet.com
+Subject: Re: [PATCH net v7 0/2] ipmr: forward GSO multicast packets
+Message-ID: <20261201200302.GA2365323@shredder>
+References: <cover.1795882892.git.julius@bairaktaris.de>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1795882892.git.julius@bairaktaris.de>
+X-ClientProxiedBy: TL2P290CA0022.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::6)
+ To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,170 +97,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|LV2PR12MB332773:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7c1755f3-ded3-42cb-63fb-08df4fe6201d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|10067099003|56012099006|261026121527099003|261026135527099003|261026140227099003|261102123227099003|261021121427099003|261022075727099003|261022105027099003|261028144727099003|261009223027099003|18002099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	sCyAX00HK7yRb6MA+hOFm9Roca3tzVk4WCEhpdiFRgQaxe3zK9WA7785zDs2D4Ootrz9PZxn9QtK6HgjbqZhQ50iasXXgtOwrlrz0QOQn2E6XqJ49bNuHFUuE8x5jvgLq/kM3foPmm+G6gOfOeoCa534JJ6AQ7fVwm/tKZUw73NjpqsJF9E3l9u0N3/pOJ8r4Qb3OaI6qoKPgby53Y+wZ/DJ2usMzh1DbAV5EMYzP/KudCOpTzJpxK3E/7A/O64fmYDsb0Qz6pgMCcP0a1Kh3CBkJj5rjdotvRGwu+NFizmMON+6VTU8pWRRDRjkH8NwX3H5v8jIuwf/BGjEj+hUBulslacbk0de2QwCnvPUBZrAs5D2060swsIPx6UmnooFQyGaPJJyu6cD1G93/LaqxkdDKwTAqkAJQQ1gq9GEBkUXsXgPC4qoDMBrcSedxyEbM1BHxnn3WT4KRN9Lqc3l9wvWenDCvxMpd07wjjeWNifrsW6u07Hualx+j8ttYwQzAlO858Hs7Mpc0nENMkE//2r4KnId544xxACDMJzQHNqoxKQzayfnG5OasxsBHjFc3Sb8jvsAwwqtXuBWN3aORtscJYr8FFnlRKh+TWdqYs0hVD2/H6w79neaeR/4LYirzlfgkLqGuhMPheaVlyPQN1PbIoJ/ec/ofETgeq0BXAs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(10067099003)(56012099006)(261026121527099003)(261026135527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261028144727099003)(261009223027099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?dov6kZspfGHP4cWE0BnFL49jTCRn0M2wrqnY1TS3TELcUVy0qxMkzMJkKt6c?=
+ =?us-ascii?Q?NsCpfkepdt4EvTvbJgLtOqkXqJltCeQWB/T6O71I4hbjHe3vYVi2O1LQ6r+0?=
+ =?us-ascii?Q?ZdzRgZLBbeCgd51jkOL7xz4WSxPiYI9nJn3YdBB7WCQq+qEjEKsTxjvmxQ/P?=
+ =?us-ascii?Q?/+aONxDU7yrRaMkAYnlIaT+XYRHupLnc89MtHehU7lqyU3eOCbKRRlZQ85Lf?=
+ =?us-ascii?Q?/zb+zlPZmn2z2Q3CNueVCFoaE6B3GFADhM1jttYKIvM8W0gGUNn+qdEoSzs7?=
+ =?us-ascii?Q?CC8jmi9jfOQF+2oHgJXU9tCHcN9ph2NPlI2jT1jiqgqv+k7SPIVKsEMlvP7n?=
+ =?us-ascii?Q?VyTyugkytuf2NMNDUT6KutAoIXbMlQtIQlpGfsmqQ50zvn+JyI5bR8qRQRXD?=
+ =?us-ascii?Q?hYOjoBf+XL1U4St6ZE0UCk8oZNIXRa1isO9I5rPueGUoPS0NmDLQgrg3anq+?=
+ =?us-ascii?Q?siFe1i78vcNIEgp7Ufin3my4YuKsLpyN2eobVeoD8fxqjom7COp0MT8EMFNx?=
+ =?us-ascii?Q?L1mfsP9yowB8AUYJHDgpKmzmBtatEYnXgKTEt6ERI1UwkYBzIEzBakelyHZE?=
+ =?us-ascii?Q?6s7ajV9vTxuEJjjUOe/3fIw+7W9WRzaadIDR3DdWFeKF3Qt/nhg0pDDMhD/I?=
+ =?us-ascii?Q?zlih1I9uyh7k419fth3mJA1nwAqAR3hKtX3lzLOikdLUqg42B2Fl9naZxRRY?=
+ =?us-ascii?Q?g1fw42xYbScUbBZ17TQU9aWrikQXC7NLWFxi8eh8UdZELrBzF0gMp7/EozVd?=
+ =?us-ascii?Q?TJQNhe/G6KRIIvL7zhhOcjFoFQH1wzRZki+3lUAiQ9JKoZlZ8kIcpPT6T8Bu?=
+ =?us-ascii?Q?tZiPNPLJ1cuGk7+UBo/hgNImFPT1Gof5bDTwimkBJorTmD+pxLRmGagIas7f?=
+ =?us-ascii?Q?xV1SPZTO83ASt8dB0oKdjvCl13BgLUmcYHgWrla80Uy3hlfJgQSaOeOLgkhs?=
+ =?us-ascii?Q?Y1d0XY2rJsDYjYp2anLQdSK4df8O9ppPxVMhfExe/hHkI5EoAWuD/f5aXXbE?=
+ =?us-ascii?Q?p8BeOOBUweP4TkryXXuwdyS9aC+5KW2Xw8DNqeagtsNoJFLnQUQHLUNByzRV?=
+ =?us-ascii?Q?FDIPB5oVafWDhYUaNaiSnIKQGw1eV8g6l7781nUjOqidOo8TBQkPAk1ZPCp4?=
+ =?us-ascii?Q?hSo21xKQ7ix8LNgVCDgDaOuQEt2b9NmKa5zswSGLZpJ06B8ocaVogkbIZ1B3?=
+ =?us-ascii?Q?w4I6+GtjKNyKdAGTiACJKuiJHgGnQwyhLm+tOtgyZK0LnE9Av8Wu2b88UjrF?=
+ =?us-ascii?Q?5xo8gzwE1t+a/BnbR3WUL6NV5PJCbgfuVO7/xTlpPwmFlNPJIPMYyc01Lmo+?=
+ =?us-ascii?Q?dwopz+RG8wDSSCHCfEXehsQ0X05Qg3oPs9sqYpMAEiI1ZtrF+v3Leu13TnzK?=
+ =?us-ascii?Q?qDpVmbe2UObiqlvO4YVosf+6oIBfSNlZkSbfVV//DZ0DShEMhZ/vGbnjDyQz?=
+ =?us-ascii?Q?Ue9Ok1Q8xYcExtFlE4mUsXNo3tJ1Xr7AujLlXLalbokPuvMQNctlG25aVTS0?=
+ =?us-ascii?Q?NCdTwSYto5QEliyjFb4B4Wa9eHWlJ84Dpd2CLfFkJnAkjO6uli65j0+lnth4?=
+ =?us-ascii?Q?pXnTYG6tW6ALkgkv4syqdsVaGPeq8LvMOhhK55gCJ6VFvoUyz/iUnI3pZe54?=
+ =?us-ascii?Q?ItO8Yotm6SgnmCiVptUmeUh3o9xKuNir3ty3/tup5a+4j0f/eMJbiL3Dy7tD?=
+ =?us-ascii?Q?pcNQH79vcDoKHhlvfF2y6ME5uJvI1R0Ue6oWUzF2xxS+IV3U?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7c1755f3-ded3-42cb-63fb-08df4fe6201d
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:03:11.1234
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4mbosP4bHba3A6tNHkADmsV9/H9NmoqZPp51PXiF9bd+Uzapre6yxcyWl8cQqFtB1TQRGXe2gbBOz3mzojM/kw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB332773
 
-With rtl_mac_link_up() and rtl_mac_link_down() holding a runtime PM
-reference while the link is up, rtl8169_runtime_idle() no longer needs
-to inspect netif_running() or netif_carrier_ok() to decide whether to
-suspend.
+On Sat, Nov 28, 2026 at 05:47:54PM +0100, Julius Bairaktaris wrote:
+> With fraglist GRO or UDP GRO forwarding on, a routed IPv4 multicast
+> stream arrives as GSO packets. ipmr_prepare_xmit() drops every DF
+> aggregate larger than the MTU, and ip_encap() sets no tunnel GSO state,
+> so a GSO packet sent to a VIFF_TUNNEL vif is dropped during
+> segmentation.
+> 
+> Patch 1 sets up IPXIP4 GSO state, outer IP IDs and length in
+> ip_encap(), segments an already encapsulated GSO packet in software
+> before it, as an ipip device does, and completes the pending checksum
+> of an encapsulated packet that is not GSO.
+> Patch 2 lets DF GSO packets pass when their segments fit the MTU.
 
-The remaining job of rtl8169_runtime_idle() is to prevent runtime
-suspend when DASH is enabled (which is determined once during probe) and
-to enforce a 10-second suspend delay (i.e., reimplementing autosuspend).
+Two comments:
 
-Thus, we can replace rtl8169_runtime_idle() with:
+1. This doesn't look like net material. The patches don't fix a
+regression: ipmr never handled DF GSO packets larger than the MTU, or
+GSO packets sent to tunnel vifs. The blamed commit gated the feature
+behind "rx-gro-list" which is off by default. It's not like the same
+user space got different results before and after this commit. Please
+target net-next and remove the Fixes: tag.
 
-1) holding a persistent refcount for tp->dash_enabled and
+2. AFAIU, VIFF_TUNNEL vifs are only used by DVMRP (mrouted), which is
+obsolete, and I'm not aware of anyone using them. Therefore, patch 1 is
+most likely going to be dead code and not worth the complexity. Better
+to just adjust patch 2 to keep the current behavior for tunnel vifs by
+not applying the GSO exception to them, and explain why in the commit
+message to suppress comments from the review bot:
 
-2) configuring 10-second autosuspend
-
-Note about some subtlety: pm_runtime_put_sync() appears "synchronous",
-yet in practice, rtl8169_runtime_idle() would always kick a timer
-instead of suspending immediately. This is important, because we want to
-avoid rtl8169_runtime_suspend() -> rtnl_lock() in the wrong context. So
-we avoid "sync" helpers, and use (async) pm_runtime_put_autosuspend()
-instead, in case autosuspend delay is ever configured to 0.
-
-Note that after work present in the linux-pm tree ("PM: runtime: Update
-last_busy before calling rpm_suspend() in rpm_idle()" and friends),
-there is very little difference between pm_runtime_put() and
-pm_runtime_put_autosuspend() for drivers without .runtime_idle(). I
-stick with *_autosuspend() for now, as there is still more cleanup to do
-before any *_autosuspend() variants can be dropped.
-
-This is a step toward removing .runtime_idle() support from the PM core,
-as discussed in a few places, including:
-https://lore.kernel.org/all/avXs826ikSctpUnA@google.com/
-
-This conversion was only compile-tested and not tested on hardware.
-
-Signed-off-by: Brian Norris <briannorris@chromium.org>
----
-Patch 1 is a 'net' candidate (the regression is in v7.4-rc). Patch 2 may
-not be, but it is highly related. I'm not sure how that should be
-handled, so I've kept the whole thing as 'net-next'.
-
- drivers/net/ethernet/realtek/r8169_main.c | 41 +++++++++--------------
- 1 file changed, 16 insertions(+), 25 deletions(-)
-
-diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-index 79da7b72dfd2..cacb24bd743c 100644
---- a/drivers/net/ethernet/realtek/r8169_main.c
-+++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -1075,7 +1075,7 @@ int rtl8168_led_mod_ctrl(struct rtl8169_private *tp, u16 mask, u16 val)
- 	RTL_W16(tp, LED_CTRL, (RTL_R16(tp, LED_CTRL) & ~mask) | val);
- 	mutex_unlock(&tp->led_lock);
+diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
+index 836f3f95b20c..4e6bdac403f0 100644
+--- a/net/ipv4/ipmr.c
++++ b/net/ipv4/ipmr.c
+@@ -1936,6 +1936,7 @@ static int ipmr_prepare_xmit(struct net *net, struct mr_table *mrt,
+ 	struct rtable *rt;
+ 	struct flowi4 fl4;
+ 	int    encap = 0;
++	unsigned int mtu;
  
--	pm_runtime_put_sync(dev);
-+	pm_runtime_put_autosuspend(dev);
+ 	vif_dev = vif_dev_read(vif);
+ 	if (!vif_dev)
+@@ -1968,7 +1969,10 @@ static int ipmr_prepare_xmit(struct net *net, struct mr_table *mrt,
+ 			return -1;
+ 	}
  
- 	return 0;
- }
-@@ -1091,7 +1091,7 @@ int rtl8168_get_led_mode(struct rtl8169_private *tp)
- 
- 	ret = RTL_R16(tp, LED_CTRL);
- 
--	pm_runtime_put_sync(dev);
-+	pm_runtime_put_autosuspend(dev);
- 
- 	return ret;
- }
-@@ -1119,7 +1119,7 @@ int rtl8125_set_led_mode(struct rtl8169_private *tp, int index, u16 mode)
- 	RTL_W16(tp, reg, val | mode);
- 	mutex_unlock(&tp->led_lock);
- 
--	pm_runtime_put_sync(dev);
-+	pm_runtime_put_autosuspend(dev);
- 
- 	return 0;
- }
-@@ -1136,7 +1136,7 @@ int rtl8125_get_led_mode(struct rtl8169_private *tp, int index)
- 
- 	ret = RTL_R16(tp, reg);
- 
--	pm_runtime_put_sync(dev);
-+	pm_runtime_put_autosuspend(dev);
- 
- 	return ret;
- }
-@@ -5780,7 +5780,7 @@ static int rtl8169_close(struct net_device *dev)
- 	tp->TxDescArray = NULL;
- 	rtl8169_free_rx_desc(tp);
- 
--	pm_runtime_put_sync(&pdev->dev);
-+	pm_runtime_put_autosuspend(&pdev->dev);
- 
- 	return 0;
- }
-@@ -5840,7 +5840,7 @@ static int rtl_open(struct net_device *dev)
- 	rtl8169_init_counter_offsets(tp);
- 	netif_start_queue(dev);
- out:
--	pm_runtime_put_sync(&pdev->dev);
-+	pm_runtime_put_autosuspend(&pdev->dev);
- 
- 	return retval;
- 
-@@ -5983,23 +5983,9 @@ static int rtl8169_runtime_suspend(struct device *device)
- 	return 0;
- }
- 
--static int rtl8169_runtime_idle(struct device *device)
--{
--	struct rtl8169_private *tp = dev_get_drvdata(device);
--
--	if (tp->dash_enabled)
--		return -EBUSY;
--
--	if (!netif_running(tp->dev) || !netif_carrier_ok(tp->dev))
--		pm_schedule_suspend(device, 10000);
--
--	return -EBUSY;
--}
--
- static const struct dev_pm_ops rtl8169_pm_ops = {
- 	SYSTEM_SLEEP_PM_OPS(rtl8169_suspend, rtl8169_resume)
--	RUNTIME_PM_OPS(rtl8169_runtime_suspend, rtl8169_runtime_resume,
--		       rtl8169_runtime_idle)
-+	RUNTIME_PM_OPS(rtl8169_runtime_suspend, rtl8169_runtime_resume, NULL)
- };
- 
- static void rtl_shutdown(struct pci_dev *pdev)
-@@ -6034,8 +6020,10 @@ static void rtl_remove_one(struct pci_dev *pdev)
- {
- 	struct rtl8169_private *tp = pci_get_drvdata(pdev);
- 
--	if (pci_dev_run_wake(pdev))
-+	if (pci_dev_run_wake(pdev) && !tp->dash_enabled) {
- 		pm_runtime_get_noresume(&pdev->dev);
-+		pm_runtime_dont_use_autosuspend(&pdev->dev);
-+	}
- 
- 	disable_work_sync(&tp->wk.work);
- 
-@@ -6411,7 +6399,7 @@ static void rtl_mac_link_down(struct phylink_config *config, unsigned int mode,
- 						  phylink_config);
- 
- 	tp->speed = SPEED_UNKNOWN;
--	pm_runtime_put(tp_to_dev(tp));
-+	pm_runtime_put_autosuspend(tp_to_dev(tp));
- }
- 
- static void rtl_mac_link_up(struct phylink_config *config,
-@@ -7054,8 +7042,11 @@ static int rtl_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	if (rtl_is_8116af(tp))
- 		rtl_lowpower_hidden_functions(tp->pci_dev);
- 
--	if (pci_dev_run_wake(pdev))
--		pm_runtime_put_sync(&pdev->dev);
-+	if (pci_dev_run_wake(pdev) && !tp->dash_enabled) {
-+		pm_runtime_set_autosuspend_delay(&pdev->dev, 10000);
-+		pm_runtime_use_autosuspend(&pdev->dev);
-+		pm_runtime_put_autosuspend(&pdev->dev);
-+	}
- 
- 	return 0;
- 
--- 
-2.56.1.911.g883d8bcb20-goog
+-	if (skb->len+encap > dst4_mtu(&rt->dst) && (ntohs(iph->frag_off) & IP_DF)) {
++	mtu = dst4_mtu(&rt->dst);
++	if (skb->len + encap > mtu && (ntohs(iph->frag_off) & IP_DF) &&
++	    (encap || !skb_is_gso(skb) ||
++	     !skb_gso_validate_network_len(skb, mtu))) {
+ 		/* Do not fragment multicasts. Alas, IPv4 does not
+ 		 * allow to send ICMP, so that packets will disappear
+ 		 * to blackhole.
 
