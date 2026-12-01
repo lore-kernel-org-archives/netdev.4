@@ -1,47 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098851;
-	b=e07bqSqYjFdDcII+lF7DjxMuRW1gIJta+ielV62QpUw3DgbJm696sXb+SKx/yDf9vuuy
-	 qndrnZkTIXBKahpwO4Lk/u3ckb+pcS2Y98C7nUevPfPiIkLidY553vw7bc4OUkXZXQInB
-	 1SasnwL3/sV/RF4+rMYeAko7kaAgRihAQh+XeF4ZRn+BQHMXGkGpvmHDgoQ/B5rDMen/+
-	 M58akXOLEZ53alSVGflnkPKE8Go4Kcm+lKfXhrSKimTSNC60KXYXJGg4rIbLmk3eqBN2H
-	 O+hw7dwzDhRbVNZbuaK8I6eQtfvGukOoclGOiWKxP1amBBwNBGHFFxuqM0MFDS1Gfqw==
+	t=1796099016;
+	b=wMNh6STIVG6tCLncHO9fSkIiP58an+XORYCfvr84FIsB6UK7vc9+szRQgesmyqRvisUb
+	 R448F43jg78nptUppr7TBk4ni855OQL+UnJpeIxyVL1kaMQfntJqLdGCS0URYLRFcIwh6
+	 nRxiAs3C0lJOua/Ko9qoD95uoyFcOkdqECxyspSOS3ctv+uzczSlchBCGJNXqN0yG05II
+	 1278tbB73rQf0ByB4yad1whjgIbH5pWao5XaTAE2dYHAZIOp44xlAVpY+LlhSJ9Kltkk2
+	 SlqN2oO4hUbUdcYCe4etQ6l8bkPPuGotsp7TIRnrBuOaffQ1v5NfIibLUkYjjt1ZrrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098851;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qTZSaC+4YuDywNTBTkPXLA3aqSGHPAGOD3/dHYXENTQ=;
-	b=PaFWkf3XQ5pNSZMbQWzahMhcsKSLIbe3aNfYuVPiPfdBTicgdosLPuG/uc0zqXuIhy3+
-	 OFh5dURaaH4SZYgTe5GdyiNY1LroGSFR+T69IRN8h4WWV2qh+eugqnTeLXfY8ObXTzfcP
-	 aRwB3HlSFyWMiukf2FUhcFbwHeOVPQi1kWno/y3h4LrRmkaU+uG+Z3LJLdqkjNs28YecJ
-	 jOxM7Q82vvTYWLzxj7DSELLyqn9TsgIZXpvsgFlrpIXxBJBkt71Ha9c1KWqQweBCbL32K
-	 YbyIgPqlIaRtHB98Fh9ELGEzF3AwwIDrsiuu0g4VcBsu5r9f+Ha7EVCvfiJUOd0F3Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099016;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
+	b=L+aa8RyXaR4huQNQbpftwbunBsuy06Bh2jOPuipArlnzERDXBuI9GgTsbP4TTICaE8Hd
+	 Jg/hw2M80f/KaGj93pC3uDbY0ShcsXihbG3a6MNPmG7Is2MldyHKgJf56Shl3NXAqYE5p
+	 OSZ1jbzLrhpnAx7hxmw8hH9fGQRmK3YH3SlTxH1cYbRTzB6r//zOkYZsfKDbf6YIKn5GW
+	 kTcOK9FJvVrXZX75bqEqoFKO2wPmSSyglGj9OotpLEsfisMy5w7j+KRLBoOafrPYD353E
+	 xxE2d8r0yXNk37vv8PRCXUty7ZzN6PZMCPPSEe47BZzg/DzhKL7nNzFam/RTm+pNnhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="IXn9m/QO";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nbZdCQAD;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FPy83lwb;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1160D606A325
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 04:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1160D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 858E6606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 04:23:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 858E6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IXn9m/QO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=qTZSaC+4YuDywNTBTkPXLA3aqSGHPAGOD3/dHYXENTQ=;
-	b=IXn9m/QOyfG3GlOaxRtApWzEIxBzFXaul7iIy+p03LD46KlXDnPR5Hrv24wiIv
-	YyALpM2V4VnaHSY8g45DHgSa1jZKr1iH/Kp98fzoPYGm0V132z/H8gURt7hEn3PA
-	AJ2IjwW6N4fCIEcQfApqqK2OEVGJMFK7kA2UzXVSc8csU=
-Message-ID: <8e19948b-2376-4913-82cc-281bd924c668@163.com>
-Date: Tue, 1 Dec 2026 12:19:54 +0800
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nbZdCQAD;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FPy83lwb
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Koiw305521
+	for <netdev@vger.kernel.org>; Tue, 1 Dec 2026 04:23:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=; b=nbZdCQADtC4mmkRC
+	3ccF0B5/PO6KuBZwee7RQiPkJGkgoKD51FyQvDGcLk3XqkAbbVAOsqlx/y/zFpyt
+	nJUdJlBLtPd1Xee0bWWhOS3UoUl9cZt4uer3DIaP6E19oDRe1OAhMdaKcB5gRwJq
+	qrxNZLWkctEdOeu4/FcHOv3X/qW+jbd4YelN097BlNlKZPSxkzDY/taoEpmuGVSk
+	M1HmTQnaBr7pVVTBXfmrxAvePEGYXeQSPrMs5k/TAhbP7Gr4qaai3xr2QWjvx2g4
+	pxHV9t0H9ZKfsfqkGMd+2QbQCI99Agc9AN4z2Hx0LdgBgSQyZvz+pK1xIEOp46ln
+	J7FDSQ==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9gnbhc93-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 04:23:34 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b421417c3cso9759296a91.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 20:23:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796099014; x=1796703814; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
+        b=FPy83lwb6BdgloBpfXx790Op8Tu82gzm2d4PTLafessQNxHhXwgBaMmeIaWZPwir+b
+         ufdSkU2OvK/OZeGeqdpihxPBh9WFg0k14yBiY6p0KDhzahMc6afP/oKH/I//oRrbtJwc
+         +qj8WQC1tRYoChCgYE5FgZ+ecy4xzdeJWhkoZHFduhOmyck8RfmvzqDfM8olVVLr2sme
+         1wgJLnc7YEI9W8y/Os2CYAoME6NM4ptCdYsLlOjK/S3cjFzLGEFds90zl9eVXAeSwcJj
+         79JjTVGuscax5+shyqdMKN+Q2YGA+4knyGto/W1zAjJV1Te4RhM+6LdGGa6d/i5SRDwo
+         Iieg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796099014; x=1796703814;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
+        b=pk+LQZLMW4vKxHBVeP6Ft9RTBHx74kr89QSMS+mFN88prdVEiiWruDtuKfPjOmwdet
+         cxcVs5eep3fYlJ/xqwj7V54CH814IF8R0GL17JoxQm1PmAURQHkDShD7QGuOj+cku8i1
+         yVacnpgvgYpJ+K+MMh40oiAfrCbeyH4BBJKm6HOgGb7O2sGkNkMYFsV0NBPUzlvO4UgC
+         kZf77mPtw4ueQ+XjVKaZs12Bce9KteKXCS0891F06honybH2vV74WVf3ItjKRZFRnPfS
+         osOaMEIBNl09VS+sG6pM+nchGHSy7VoFfQrQ7dOdevTv0+xqV8sYXm0MmbM4GdyPA/zt
+         Y8bA==
+X-Forwarded-Encrypted: i=1; AL+hErEUTMsq1ESNAgcAi7zxo0JEq+mXCe2E7sWfay3Te7yulkxBocppsqJ4h1iWe30ahm50Ru8XT98=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yfbAcyIdREG8CrkAbw7FmV4FHpBAZsnXCPHr1btLGO2d7ntGq
+	h0uuFUz96aZN6pU15Dt0uijolbiJf3fmYTc8fgtNqzQS+LjVFuvcJgHz89o8UIETK17RfgDT0ms
+	svqaWL/5u0gIHzo+rxw6eA4egrFVHQcEBbZM6U06/suCNLV3kbIYaXszLv8I=
+X-Gm-Gg: AZFdTZfEue0qqFalOupfEL2N7FdxKu6hmt7lhJA+xA+4GgDlMaIf0/Xvtjt5NrGMs0l
+	prNw0bkxgQ4umQGB2qdacaJZO/2sbqkBttXslFyo85B0QuRyO9hLsfhz/B7FcnFCxNSxH+Y4lZK
+	YMKCrpBydoWDjmL0DTh/d4m9pJmDB/RZK0TjYaOch6R9I4r4mEokdY6DgHyvyezO9+fRNxv4E0g
+	LK25PREabrUeYBdm5xZrW8bjdsQFhjxiaY4G+RcwB0mGCE85FtbgRrLcMbewlIg05HXAzJ0gvgE
+	+4KJJedG3o4rVnshfK43o8u5NP6qEwTJKS64KWvM8DVYseXpp3fsO93Nd1XloUwqcKFDTS2ez+D
+	Ag7X9X5T9GHwePhdwLwKcsptByPK0xomBODrgjUA8u258TwwSFcELjmAfP4MFd4HJcMYkJWr6KD
+	oCAM8G8sKc0Shsyxur8srmdxwm59k//LiQnZWVlo2FK6Hj
+X-Received: by 2002:a17:90b:4ec4:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b41c8ff5b6mr34207580a91.35.1796099013946;
+        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
+X-Received: by 2002:a17:90b:4ec4:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b41c8ff5b6mr34207543a91.35.1796099013462;
+        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
+Received: from ?IPV6:2403:6200:8872:d30d:4166:bb69:f86a:b5e8? ([2403:6200:8872:d30d:4166:bb69:f86a:b5e8])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b457a58d04sm24510906a91.0.2026.11.30.20.23.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
+Message-ID: <4dca2612-b841-49d8-929e-1c76aa46ad15@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 05:23:24 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -52,131 +115,116 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] prepare MDIO callers for -EPROBE_DEFER from
- __mdiobus_register()
-To: andrew@lunn.ch, hkallweit1@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Cc: linux@armlinux.org.uk, netdev@vger.kernel.org,
- netdev-bot+sashiko@kernel.org
-References: <20261130023745.820141-1-18255117159@163.com>
+Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
+ ethernet ports
+To: netdev-bot+sashiko@kernel.org
+Cc: hauke@hauke-m.de, andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+        matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+        woojung.huh@microchip.com, UNGLinuxDriver@microchip.com,
+        jensemil.schulzostergaard@microchip.com, ansuelsmth@gmail.com,
+        arinc.unal@arinc9.com, Landen.Chao@mediatek.com, dqfext@gmail.com,
+        sean.wang@mediatek.com, daniel@makrotopia.org, marex@denx.de,
+        john@phrozen.org, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com>
+ <179545031306.3135.11482802242328622537@kernel.org>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Content-Language: en-US
-From: Hans Zhang <18255117159@163.com>
-In-Reply-To: <20261130023745.820141-1-18255117159@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:PygvCgCnJI3rSg5rc8zkJA--.60071S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAF4xWw4rGw1fXr4fArW3GFg_yoW7Jr45pa
-	yUJryfZryktr45Zan7Ja10yF98X3ZxK3y5Kry5Z393XryDZFy7Gr1DGFW7uFnrXrW5GF1a
-	qF4UAw13CFn8J3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR5rchUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7Awsz2sOSuzJPwAA32
+X-Authority-Analysis: v=2.4 cv=Y9BtIReN c=1 sm=1 tr=0 ts=6b0e4bc6 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=VwQbUJbxAAAA:8
+ a=yC-0_ovQAAAA:8 a=Pnk15Aihtki_9u04L6cA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAxNyBTYWx0ZWRfXwhKjqiFjBxfB
+ Sjqo6WbbS7/pWApHSK+7aiJk+e2VEUoSX/SFwIYtbEYv9O7jS1Ki8mTYd4KR51q/GhgGMjLarh4
+ ZhX11OFZPHhIw8mpVYmIcvAe315i144=
+X-Proofpoint-GUID: sOtBv4NQuL5OrNGTh_fwI9PLc7avIjH5
+X-Proofpoint-ORIG-GUID: sOtBv4NQuL5OrNGTh_fwI9PLc7avIjH5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAxNyBTYWx0ZWRfX8Xq2YYGSJjaC
+ 76qUmkuEIedKVzO7zGquc7DI9I4FJy+hCcxOZLDwlMFLgiBbwulaYfS3/l8fzmLQlYfU2/L7906
+ a0zFwtismWSxfm0L1jf5PciFdNsO6gKFkWWOforkPysMBYevLrxDU8bvG2RpJwkkSsEPb9ql6fE
+ oFu7PTQ60R9hNZAO9E/XANmPO31xCVzz+Pupip/Nha94ccM40PwhybVQJbFkTtFaWTKa6BIDQKw
+ JsNmURUBbcErosmh/38RizWIyC/8gIJgvQJWPiemo5LcTM7HldFNc+xLIfcQDmrOj/TIXUQkpIT
+ 4Am2zw/ofkYkF77u3FqOd+o3+XVgzEV7+sopXvi+OBR6FKCSf1DSHtaNFjt8vDZAU1XHZVkrL32
+ d8UQkeG3JuPOKe+99cDAdcwMUxZCSu6+9L4j/4lIn++p2fKYBiqaDllUUkW5LOl2dzvbFxYysqF
+ XsuNmzmST/a0Ow/YUAA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 phishscore=0 adultscore=0 malwarescore=0
+ clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010017
 
-Hi sashiko,
+On 23/11/2026 17:11, netdev-bot+sashiko@kernel.org wrote:
+>>  
+>>          $ref: dsa-port.yaml#
+>>  
+>>          properties:
+>> +          reg:
+>> +            maximum: 6
+> 
+> [Severity: High]
+> Was renesas,rzn1-a5psw.yaml left out of this conversion on purpose? It
+> looks like it has the same problem the commit message describes. It
+> references dsa.yaml ports, its ethernet-ports node uses
+> additionalProperties: true, and its port pattern still limits the unit
+> address:
+> 
+> Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml:
 
+This is fixed by Lad's patch:
+https://lore.kernel.org/all/20261120002549.1908299-7-prabhakar.mahadev-lad.rj@bp.renesas.com/
 
-Thank you for the review. The High issues are valid.
+> 
+> allOf:
+>   - $ref: dsa.yaml#/$defs/ethernet-ports
+> ...
+>   ethernet-ports:
+>     type: object
+>     additionalProperties: true
+>     patternProperties:
+>       "^(ethernet-)?port@[0-4]$":
+> 
+> Under a renesas,rzn1-a5psw switch, a node such as port@5 or port@7 does
+> not match this pattern. It does match the generic
+> "^(ethernet-)?port@[0-9a-f]+$" pattern in dsa.yaml, so only the generic
+> dsa-port.yaml checks apply and it passes validation. This hardware only
+> has ports 0-4 (4 ports plus 1 CPU port).
+> 
+> Would the same change used here for qca8k.yaml work for that file too,
+> i.e. "^(ethernet-)?port@" plus reg: maximum: 4?
+> 
+> nxp,netc-switch.yaml has a weaker form of the same gap:
+> 
+>   ethernet-ports:
+>     type: object
+>     patternProperties:
+>       "^ethernet-port@[0-9a-f]$":
+>         type: object
+>         $ref: dsa-port.yaml#
+> 
+> A node named port@1 (no ethernet- prefix) or ethernet-port@10 does not
+> match this pattern. Instead it matches the
+> '^(ethernet-)?port@[0-9a-f]+$' pattern in ethernet-switch.yaml, which is
+> reached through $ref: dsa.yaml# and only applies type: object.
+> 
+> Such a node skips the NETC port schema, including dsa-port.yaml and its
+> unevaluatedProperties: false, and passes without a warning.
+> 
+> Should this patch cover nxp,netc-switch.yaml as well?
 
-v2 will:
-- drop the smsc9420 change, since its mdiobus_register() call is in
-   ndo_open rather than a probe path, and the v1 version could return
-   success after a PHY probe failure;
-- reword the lantiq_etop and smsc911x commit messages so they no longer
-   overclaim deferral from async context;
-- fix the dev_err_probe() cleanup to keep netdev_err()/dev_err() at
-   call sites that run before register_netdev() or discard the error,
-   and fix the line-length warnings.
+As Rob explained, that requires a bit more effort than this simple cleanup.
 
 
 Best regards,
-Hans
-
-On 11/30/26 10:37, Hans Zhang wrote:
-> This series prepares the networking side for a follow-up phylib change
-> that will make __mdiobus_register() return -EPROBE_DEFER when called
-> from async probe context.
-> 
-> Patches 1-3 fix three callers that currently convert any
-> mdiobus_register() error into a hard -ENXIO error.  Those callers would
-> otherwise break the deferred-probe path.
-> 
-> Patch 4 converts the networking callers of mdiobus_register(),
-> of_mdiobus_register() and devm_mdiobus_register() to dev_err_probe() so
-> that a deferred probe does not print a misleading error message.
-> 
-> The actual phylib core change will be sent separately once these
-> prerequisite fixes are accepted.  The powerpc/pasemi caller is also sent
-> separately to the powerpc maintainers.
-> 
-> ---
-> For context, the earlier discussion is here:
-> https://patchwork.kernel.org/project/netdevbpf/patch/20261124070753.25972-1-18255117159@163.com/
-> 
-> and Andrew's guidance for this series is here:
-> https://lore.kernel.org/all/fbb18cc8-9ea1-49f3-a550-98d7801baf75@lunn.ch/
-> ---
-> 
-> Hans Zhang (4):
->    net: ethernet: lantiq_etop: propagate mdiobus_register() errors
->    net: ethernet: smsc911x: propagate mdiobus_register() errors
->    net: ethernet: smsc9420: propagate mdiobus_register() errors
->    net: use dev_err_probe() for MDIO bus registration errors
-> 
->   drivers/net/dsa/microchip/ksz_common.c                     | 4 ++--
->   drivers/net/dsa/microchip/lan937x_main.c                   | 4 ++--
->   drivers/net/dsa/mt7530.c                                   | 2 +-
->   drivers/net/dsa/mv88e6xxx/chip.c                           | 2 +-
->   drivers/net/dsa/ocelot/felix_vsc9959.c                     | 2 +-
->   drivers/net/dsa/ocelot/seville_vsc9953.c                   | 2 +-
->   drivers/net/dsa/realtek/rtl83xx.c                          | 4 ++--
->   drivers/net/ethernet/agere/et131x.c                        | 2 +-
->   drivers/net/ethernet/altera/altera_tse_main.c              | 4 ++--
->   drivers/net/ethernet/amd/au1000_eth.c                      | 2 +-
->   drivers/net/ethernet/amd/xgbe/xgbe-phy-v2.c                | 2 +-
->   drivers/net/ethernet/asix/ax88796c_main.c                  | 2 +-
->   drivers/net/ethernet/broadcom/b44.c                        | 2 +-
->   drivers/net/ethernet/broadcom/bcm63xx_enet.c               | 2 +-
->   drivers/net/ethernet/broadcom/bgmac-bcma-mdio.c            | 2 +-
->   drivers/net/ethernet/broadcom/tg3.c                        | 2 +-
->   drivers/net/ethernet/davicom/dm9051.c                      | 2 +-
->   drivers/net/ethernet/ethoc.c                               | 2 +-
->   drivers/net/ethernet/faraday/ftgmac100.c                   | 2 +-
->   drivers/net/ethernet/freescale/enetc/enetc_pf_common.c     | 2 +-
->   drivers/net/ethernet/freescale/xgmac_mdio.c                | 2 +-
->   drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_mdio.c    | 4 ++--
->   drivers/net/ethernet/hisilicon/hns_mdio.c                  | 2 +-
->   drivers/net/ethernet/ibm/emac/core.c                       | 4 ++--
->   drivers/net/ethernet/lantiq_etop.c                         | 5 ++---
->   drivers/net/ethernet/marvell/mvmdio.c                      | 2 +-
->   drivers/net/ethernet/mellanox/mlxbf_gige/mlxbf_gige_mdio.c | 2 +-
->   drivers/net/ethernet/meta/fbnic/fbnic_mdio.c               | 2 +-
->   drivers/net/ethernet/oa_tc6.c                              | 2 +-
->   drivers/net/ethernet/qualcomm/emac/emac-phy.c              | 4 ++--
->   drivers/net/ethernet/rdc/r6040.c                           | 2 +-
->   drivers/net/ethernet/samsung/sxgbe/sxgbe_mdio.c            | 2 +-
->   drivers/net/ethernet/smsc/smsc911x.c                       | 3 ++-
->   drivers/net/ethernet/smsc/smsc9420.c                       | 3 ++-
->   drivers/net/ethernet/socionext/netsec.c                    | 4 ++--
->   drivers/net/ethernet/socionext/sni_ave.c                   | 2 +-
->   drivers/net/ethernet/sunplus/spl2sw_mdio.c                 | 2 +-
->   drivers/net/ethernet/tehuti/tn40_mdio.c                    | 4 ++--
->   drivers/net/ethernet/xilinx/xilinx_emaclite.c              | 2 +-
->   drivers/net/mdio/mdio-aspeed.c                             | 2 +-
->   drivers/net/mdio/mdio-bcm-iproc.c                          | 2 +-
->   drivers/net/mdio/mdio-bcm-unimac.c                         | 2 +-
->   drivers/net/mdio/mdio-ipq4019.c                            | 2 +-
->   drivers/net/mdio/mdio-mux-bcm-iproc.c                      | 2 +-
->   drivers/net/mdio/mdio-mux-bcm6368.c                        | 2 +-
->   drivers/net/mdio/mdio-pic64hpsc.c                          | 2 +-
->   drivers/net/mdio/mdio-regmap.c                             | 2 +-
->   drivers/net/mdio/mdio-thunder.c                            | 2 +-
->   drivers/net/pcs/pcs-xpcs-plat.c                            | 2 +-
->   drivers/net/pcs/pcs-xpcs-rk.c                              | 2 +-
->   drivers/net/usb/asix_devices.c                             | 2 +-
->   drivers/net/usb/ax88172a.c                                 | 2 +-
->   drivers/net/usb/lan78xx.c                                  | 2 +-
->   drivers/net/usb/smsc95xx.c                                 | 2 +-
->   54 files changed, 66 insertions(+), 65 deletions(-)
-> 
-> 
-> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-
+Krzysztof
