@@ -1,62 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142019;
-	b=eIOcOOpa/9aC6CZ8I9BryPwm0FIxVeF90EchUKr7nibnWZta0SMOiIf+LdFpMZ9EpOt7
-	 prxo0lcQRKB54m7xc3m5V4gB/E2Xyb3FaAWBu22lKNgr0yUaWhNW8ue/GwJftWmZVoPYC
-	 pHp91KvqNuF4xCuNwxcElikdh+KZTt3IWT4A09q8XVk2g4tIT6SK8dIJrUFJw5gHoFHDL
-	 9M+X07P/C3GRowpIfTGvT6AfugDymtx95WmvWoP3rFwn1PSRaCsHLidx0oHq2WoXiiuLR
-	 cqLAE8Q4sL+scdi8Fj8VgdVqFLjZcj11+PIn/39dIjrGtcEQ21gImMGfbq4lLgF/KsQ==
+	t=1796142161;
+	b=ULo1eaVQu2K/8IwcSLK0YLEJ/xrPy9AiAV/LZc4rFC1m1mTmPtFl/14+q6gt0JNt6xIW
+	 ncyeVyiAg/LKgVklhz2HvssAcThZl8HGHphG0xYkzIDk/XZk5wPLIzkWsJC/wGCmInHPQ
+	 Uej9wFCMo9i0Q8cEkQIqbAA8SIbjJq/rFNTSWvXAyZg78H+TN7JlOWFB8FiPSXaGnNCkk
+	 sllkf36VF1iP7meJEd8uBPUrLOlwn541O3em3mKNKLD7udqVsuSmbOf1iN9tMiwx3NcED
+	 cDcJKS1RqyE9AHLcwdlipXu8R+EtP8YEklUOeBYe/TvhIsmFpe4ndAhS7Gdp7HEpY/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142019;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=;
-	b=ICSp6GqqVsHDe/oBmxA7iVYFdkId2N47kCGF6Wu0IF/iSz9e0llKCLO+Rd5YLs08f/wq
-	 LmiKeqV82IdRifWOcAAwMJOB2rkZ/vFOtlO3dtec+dET0z+8bz1Pn+aaMrdkqIhMsMTFg
-	 av6ksT0sfpObbe2Z9+iiG1NFFr0u7Kly67EgfCRh1n/iD8lRdal+5gSOxLMEOPMvan6Yw
-	 nml2Mglf0ZEUcs6HcZL50jq8+dRYvORasfmPOvcntQC7PfhhcImLQjzdfHNiREokzN1K/
-	 EClm9rBLzrFU8vq+DlS0nqu5NtI+U9OxUODyETggOjEVYLmYb2uCL5CA2Q5IPeaLm4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142161;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
+	b=g3cQrx+6KFodyxoMfvPr+TOi1wC3sZIj60nt87fQWcSJNcfdfupv4o2yjHfNg/iSZSgp
+	 vx2ZI02BD/vpsnwbEbnXnfo0VNJPiKGxcWg0L7zBvh4/evqPdlViS9Q62t8sw3MFkuyF9
+	 BxeqN5otLirMbQ+ikeWb/GBCtJJDYDE3ed+V19YOHY3n60aX1JtmwIpXkoyjhC1X6cIu2
+	 ntuNH8KtHSMdmLQcF2vLLMs6fH+LnjzFjGUUU8VrJ8cUIHWnA/6HU2v47T0wSyx+ojMAm
+	 v/wsWmDxe4gaXqkuvr/gA0k41LG1xatwVKVRFXpDXqmJCvIq+K1RniYZJjcePL0KF0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BPvyJ6Tg;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272F9606A6B7;
-	Tue,  1 Dec 2026 16:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 272F9606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C834E606A691
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 16:22:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C834E606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYQaN-00DLib-El; Tue, 01 Dec 2026 17:20:07 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=; b=wjDs2XKXcUit3dOCGccp1945Rr
-	Qwu2L59r+PmZ9GGqAHYbjfabQ94zajQMj3Blnpxn5QtEEayZZWd2IA8OcJUIJl4YAczGO3o1S1/G4
-	EPv8z6fYE6nkTodXDn1rlmWzZTq5mFAU27DX8NoGZxCOQW2dmMVB2CmsPuI3fo0bZiBa0Tbbmrpua
-	qShEGfc5D+wCRAcKvOhduqBef7UGd6GIQRlMW4lt3vOpqlWe+BvG/avVGgnUfpKkWxjBQdfwQHbXy
-	Ij33ZkxzDMoS7W93PQ29ZktfMdSIs3+IRfTcHb6wYjRpDdTZvWVNL8z/hKiztE6oopBSZMxvaMAp/
-	GUAmVU4w==;
-Received: from [10.9.9.74] (helo=submission03.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYQa0-00069G-L5; Tue, 01 Dec 2026 17:19:44 +0100
-Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xYQZo-00DPam-SA;
-	Tue, 01 Dec 2026 17:19:33 +0100
-Message-ID: <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
-Date: Tue, 1 Dec 2026 17:19:31 +0100
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BPvyJ6Tg
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-536717a4d83so99835041cf.2
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 08:22:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796142160; x=1796746960; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
+        b=BPvyJ6TgS0isuxdgR8xQSSW3wZgCDA+5Khoe6am8U6M/GEfVHJpNWOBEum3t3gMdLK
+         sLQJUeRfbR362UIez0eMNZ0OuPepLyQmsGRbG7MmTa8cL6qoIBk5I7T09tr4ywP376Su
+         Bwn/Y+AyZh1DEmEKQtm6+Z1xIBeYEHdhs2BURNfwKmzjkynrBK8Dc0qMV2mVfrp1K2hK
+         KtCt2DENipg5VdBlib30boxSswYCH7jJYwtXTbv7MZkX8Rf+nQZEtHhy2lx8nXi0xGKL
+         GbvS5AUGs3if7jEv01z/IkirQQuXXrFZf1XFpWjJKdrsHAy/eldRz7gIktZE/QB168UI
+         Pa2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796142160; x=1796746960;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9inSyKrwlSVKzVmiPk2E7Zi2MK7JJbJKuOG2iZnuFwc=;
+        b=Zema0vk7pfqsOqifdtkluntAnOWvfDACxj0bmIeVT6F/ANdvkjBuIuoFR/LPL9Gkfs
+         KmOdSA31F9ZMagL2s26MPYInzQogg+CZM06SlgSW/Zu8lWsieMUW+7UX5zA3WfEsPhX1
+         QnuP9qZTViXscwPjcdMmtNK3zqGgeK7HxjHKIa5jiKZrBMOi5Q80DmkQcRMq+N6WRhX1
+         /o1SlPzLdhjHLZVdsLbRNy7l+FA45643P2ftqZ37XSEYzRjQP6MCAbXZA/6mEym7e23a
+         kmlV7j//Q7Nms8KD5pYFTx4m//Eq0ntAQAh7gQFujkbYfIVJAc5Rs4MGcNenkVqMv4pU
+         HnXg==
+X-Forwarded-Encrypted: i=1; AL+hErFYt6D96Vmhzzki43lJM2yjb/JtwGWTbwRFHYrqeWiFBgy0A7L2PFtd8Mlisn5G01qaUaczSc0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9kJUIzgoZyt4dC3c4Br4Z/vnEZOBI2j/QgPyI0Ha3UCzUZmvw
+	BqYGEJv6N6Ocaijlt4m/vvql5x+qcAhjI5WbjnLOTqj2SEkL6WYrmWiQMGlce8InhKQ=
+X-Gm-Gg: AZFdTZcevWAp3zvD7U/21Nn3K4LJX0fb5a5qEHg8bOBdxxlydRkserpodasbRdf17OF
+	FXn6NgYfy1XLLda5Tx6M/xdPETHYj6qhphBw7xUhMvuK7+jM6EZJ6Rlb2Os0jSHbIuTj6xeZWsu
+	ihfb/iE79TZ2q44c7fFAyFMHiz5Jxa4rWaWl7/sMRLihUyxvSWi01ttA/Hny7ITyRqQ8FGVRTL2
+	ZqzVyHOahM/fFUSwIfzBoTQII/h1n5zBZEXBRM+54A3tT1tcQPwi93K2M8hPpUm0VZysEFJLLYf
+	wWBB9RUBnUA8jZ5EbFAKxMSWaup1b5Oyy7FmUQiJGQRhAxNTmRUni18kWj6gXPoPkqHzUWMrUKF
+	zRbGqFPlhI/Nt85BZ5iltlIfw9Y6RLwuKxhjO6vwtNnjb59HtEo4Eja0WEPksWey8bLYBbh5XlS
+	nZSwQLVokLMcpV+AtIjG3IZMlLrVJwqe2IhbH+qiwQptYLW9HJZFdNj9q4vAYDvTo40vln45sgO
+	YiPbZ/hGW9QxQ0SrHD84iqRZsZ7cdF471aU3Abvs6/LUnMeu3WiCtKlLT1Bro15LDotRngZ4YNz
+	n9+h9ppyn5YZ6RxR65Zfqsc3JA==
+X-Received: by 2002:ac8:5a46:0:b0:533:2ef6:d98a with SMTP id d75a77b69052e-55d76a518c8mr735735561cf.29.1796142159801;
+        Tue, 01 Dec 2026 08:22:39 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7884c35dsm309236071cf.16.2026.12.01.08.22.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:22:39 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYQco-000000019hR-2jDf;
+	Tue, 01 Dec 2026 12:22:38 -0400
+Date: Tue, 1 Dec 2026 12:22:38 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Cc: Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dongwon Kim <dongwon.kim@intel.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
+	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
+	Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <20261201162238.GJ1856591@ziepe.ca>
+References: <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+ <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+ <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,115 +136,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
 
-On 12/1/26 02:06, Bobby Eshleman wrote:
-> +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
-> + * device does (see virtio_vsock_reset_sock()).
-> + */
-> +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
-> +{
-> +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
-> +		return;
-> +
-> +	sk->sk_state = TCP_CLOSE;
-> +	sk->sk_err = ECONNRESET;
-> +	sk_error_report(sk);
-> +}
+On Tue, Dec 01, 2026 at 02:24:49PM +0100, Christian König wrote:
 
-...
+> First of all a physical address is only what the CPU can see, but
+> there are a lot of use cases where you need to access resources the
+> CPU can't reach. For example hidden device memory or even system
+> memory where the CPU intentionally has no address for because of
+> digital rights management reasons etc... Taking a look at all the
+> use cases I have seen I would say that DMA-buf actually contains
+> more non CPU accessible resources than CPU accessible ones.
 
-> +/* Move the g2h device to @net, which keeps @net alive until the device leaves
-> + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
-> + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
-> + * the device's CID.
-> + */
-> +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
-> +				struct genl_info *info)
-> +{
-> +	struct netlink_ext_ack *extack = info->extack;
-> +	netns_tracker old_tracker;
-> +	struct net *old;
-> +	int ret;
-> +
-> +	mutex_lock(&vsock_register_mutex);
-> +
-> +	ret = -ENODEV;
-> +	if (!transport_g2h) {
-> +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = -EOPNOTSUPP;
-> +	if (!vsock_net_assignable(transport_g2h)) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "the loaded guest-to-host transport does not support namespace assignment");
-> +		goto unlock;
-> +	}
-> +
-> +	if (transport_h2g && !transport_h2g->has_remote_cid) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "the loaded host-to-guest transport cannot check the device's CID");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = -EADDRINUSE;
-> +	if (transport_h2g &&
-> +	    transport_h2g->has_remote_cid(net,
-> +					  transport_g2h->get_local_cid())) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "a guest in the target namespace already uses the device's CID");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = vsock_nl_dev_netns_fill(msg, info, net);
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	ret = genlmsg_reply(msg, info);
-> +	msg = NULL;
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	old = vsock_g2h_net_swap(net, &old_tracker);
-> +
-> +	/* See vsock_maybe_set_connected() comment about synchronizing with
-> +	 * connecting sockets.
-> +	 */
-> +	vsock_for_each_connected_socket(transport_g2h,
-> +					vsock_g2h_reset_unreachable_sk);
-> +
+I think these cases are the private interconnect like "XGMI,
+GDS/GWS/OA, I2C, I2S" you mentioned.
 
-Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
-hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
-fix all those lockless transport resets. With this version, instead, we're
-introducing more lockless socket state writes.
+It is really clear any solution needs something for DMA API users that
+must be phys_addr_t based, and something to negotiate the universe of
+botique interconnects that cannot use the DMA API.
 
-thanks,
-Michal
+Jason
