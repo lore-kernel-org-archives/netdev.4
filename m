@@ -1,77 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129060;
-	b=PFrtjLX8cMosV7sphxRbkwYSjVWR6M7FgvWhVUstV/xKRyKG39UYPYeuaUjW4wHIis5X
-	 9Y7xtZNq1XKfhw4ND13prvfogK/5j/Ar8tzKONVtQ7NzSXtqWIv+xTsgKp3BQPcyfXfoW
-	 NsKOGhyfNJlpTWLQtA31W8kSEGUCF58qg1fU5gmEJ4h5fHmsXcxGgRfT68vvSNnsww5zs
-	 6sMPuVItZl9nR2OnxRE4PK47YutLDW2oU/KhOsb98kgKnUrdvbsyAg9lsnvkhK1INVJOV
-	 Y/h3pljueIPZFaz6R0fo+qKPROnKL0pxEPMAqqB1+zz+mT6HE5nK3AdTfVzaj3tP2eA==
+	t=1796129087;
+	b=v7lFaa7FQLt4MntIEYQM3mMvy63VFwOGkJqjR1TCo9qMF+Gsfw4uQxg0pjHVVggt3ZTJ
+	 9Z1lZ2cb1eGQ/eF5LeXdNnhks14rVNM6bHUfXmiVvwJDceZHGkIz7F9gBrvTFOb+V58IR
+	 KuRhU8cTO1Bdy9/84EBiZiTL8ne+nslOSFSMGhP4YBsUubXFEoXRcPbXBpC8jdyf2qMpz
+	 b8m/Ay36wC1ZmU1Bo+8eG7f6Da3hR0hwWrTLEUrNpKDZdpX9wwjZrM2f19gxcMoX6EbsO
+	 B/mZCwBTc2h9NIqIMFUnnOAPkt3pizKeXTikMs7LEtayy51tquOjWbjsK+lswUUX85A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129060;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy;
-	bh=wizKlGFUZfxn0/zITkTvGwjNcNXXYs6uD0FmIdnaqa8=;
-	b=yG4OC9Avs98e/AyRUGZ5rt19s2laf9/60y2wy6YErbM8fUlr7Hpdm30Dt/NLattnPSoG
-	 8HJHJCbWum1U/DUFxhJSYP8kmvnfKWJK/dpVHAO9Wfp67z/I6Nx0TW+E6fWQFmVIHkCEH
-	 iB6NiLsha/l48FPr6wMTiigZZGpxs3Hb9sjMuKwyp08LJt7bUoSWcrcRnu5kZ8v5VnvFP
-	 q8WsWwRIrsFnnQIwrdNZ6loE8wL2poGTBGBOL6DwD8ozPYyYOhtUc08a/bMpZVdn9hJsf
-	 x5b+SdVFwO6RWMIVw+efMTqT4jkwlv1PIAZBr73N9ED1X/0pNgGGJHLFropLSB7pkyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129087;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1pgCjC5QLxYkXhfWhWNan93WRgwWQnTJzc6jR97xLuI=;
+	b=Wt/+6TokF65ORy3wh3dSUne847g5QvFG14aVEhCmVvykn+7IDZnI9IMe+Y3aa0Xx85Jz
+	 QQPLFueN4vlUGhvDrTehTE/p1zvGIC9MVBrhYWAHtBDWRHU8iVfoyZrcUP+1EvYKSCIIL
+	 jF+w6e3k5snnx2PAwlW43MNWO2eOWCSykn5dCwngJ2C5JFCMDrjrDiQY9HRxIC1hSK9TX
+	 HgiekeRIRUCeKWFAzHkZvJc1xDg5YG2z0ONTDz9Cju7BqPGMPGO9YsXNf+5nhpmaTDy5j
+	 ekZwY2ePNhpwjVcVw0ow8aBwMs6wT2vEaxjp3brybTSB0j/JvDsHa7o9acjCMCdDfSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=yjaLx+xW;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	dmarc=pass header.from=chelsio.com;
+	spf=pass smtp.mailfrom=chelsio.com;
+	arc=none smtp.remote-ip=12.32.117.8
+Received: from stargate.chelsio.com (unknown [12.32.117.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B99D606A334
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:44:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B99D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=yjaLx+xW
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id B1E40205E3;
-	Tue,  1 Dec 2026 13:44:18 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id t6Tz-dAoaMkk; Tue,  1 Dec 2026 13:44:18 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id E146320684;
-	Tue,  1 Dec 2026 13:44:17 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com E146320684
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796129057;
-	bh=wizKlGFUZfxn0/zITkTvGwjNcNXXYs6uD0FmIdnaqa8=;
-	h=From:To:CC:Subject:Date:In-Reply-To:References:From;
-	b=yjaLx+xWuRkS/cdkYqbPa9lGnkVkzHBqcGm6hhauje+cc+5mc5buaRsz+g8oHqPlq
-	 7BWb+eDifWOAV5FOO9Q4eDVCEGpKb9DmbZjn2A0aZ4AU3ustVtqhTqo/hHM3wH6N+h
-	 dXKUrlrXrjMC88vXFxd2B4kX1AHR9uCt3vnpwz66Rhgd/mEsCX3+iGTWSn9KRKe2TN
-	 Tjjlq3nzmmgs+SlIbuMIsZ+ndvxkFQBnLntGnj6uG2Xuy3DxH0WcMfIVtoFilCKjf/
-	 83mHmpMwSEW1nBU1kmVdj867slGrdnpeBH3WW6199thO9xyNvB3Se8jPMwChv4IJsf
-	 uN+KgK+pUtDkw==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Tue, 1 Dec
- 2026 13:44:17 +0100
-Received: (nullmailer pid 1165760 invoked by uid 1000);
-	Tue, 01 Dec 2026 12:43:55 -0000
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, Steffen Klassert
-	<steffen.klassert@secunet.com>, <netdev@vger.kernel.org>
-Subject: [PATCH 03/22] xfrm: keep the mode module pinned until destroy_state returns
-Date: Tue, 1 Dec 2026 13:41:29 +0100
-Message-ID: <20261201124252.1163254-4-steffen.klassert@secunet.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201124252.1163254-1-steffen.klassert@secunet.com>
-References: <20261201124252.1163254-1-steffen.klassert@secunet.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3B7606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A3B7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
+Received: from mehrangarh-blr-asicdesigners-com.asicdesigners.com (mehrangarh.blr.asicdesigners.com [10.193.185.169])
+	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6B1Ci7oO026690;
+	Tue, 1 Dec 2026 04:44:08 -0800
+From: Potnuri Bharat Teja <bharat@chelsio.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@google.com,
+        pabeni@redhat.com, andrew+netdev@lunn.ch, bharat@chelsio.com,
+        harshitha.vr@chelsio.com
+Subject: [PATCH net-next v6 00/12] cxgb4: Add T7 adapter support
+Date: Tue,  1 Dec 2026 17:15:44 -0500
+Message-Id: <20261201221556.251018-1-bharat@chelsio.com>
+X-Mailer: git-send-email 2.39.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -82,147 +50,123 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
- (10.32.0.171)
 
-From: Cen Zhang <zzzccc427@gmail.com>
+This series adds support for Chelsio T7 adapters to the cxgb4 driver.
 
-An IPTFS state keeps its mode module referenced while mode_data exists.
-However, iptfs_destroy_state() drops that reference before returning to
-xfrm_state_gc_destroy(), which has no reference covering the callback's
-return path.
+The series extends the driver core to recognize and initialize T7
+devices, adds support for T7-specific hardware resources and firmware
+interfaces, updates PCI initialization and resource management, and
+enables adapter operation through the existing networking stack.
 
-With CONFIG_XFRM_IPTFS=m and module unloading enabled, deleting the last
-IPTFS SA can overlap with ordinary module removal in this order:
+In addition, the series updates several auxiliary components to support
+the T7 architecture, including PTP, ethtool, filter management, CUDBG,
+and debugfs. Support is also added for T7 multicore debugging and
+diagnostic infrastructure.
 
-  XFRM GC worker                      rmmod xfrm_iptfs
-  iptfs_destroy_state()
-    free mode_data
-    module_put(owner)
-    <preempted>
-                                      delete_module()
-                                        xfrm_iptfs_fini()
-                                          unregister mode callbacks
-                                        free_module()
-    resume in freed module text
+Testing:
+  1. Each patch compiled individually
+  2. Driver probe and initialization on T7 adapters
+  3. Link bring-up
+  4. ping
+  5. NIC tx and rx traffic (using neperf and iperf)
+  6. Reload the driver multiple times
 
-An unload started after the put can finish before the callback resumes.
-GC invokes the callback outside an RCU read-side critical section, after
-its grace period. The RCU waits in mode unregistration and module
-freeing therefore do not protect the callback. The GC mutex only
-serializes GC with device state flushes. Resuming the callback can cause
-an instruction-fetch fault in the freed module text.
+checkpatch.pl:
+- Patch 4: "missing sentinel in ID array" and "Macros with complex
+  values should be enclosed in parentheses" warnings are reported for
+  the macro-generated PCI device ID table. The generated table includes
+  the required terminating entry. This error is a false-positive.
+- Patch 7: Several "Avoid CamelCase" warnings are reported for standard
+  ethtool link mode identifiers (e.g. 1000baseKX_Full,
+  100000baseCR4_Full), which are kernel-defined names and cannot be
+  renamed.
 
-The Oops below was observed on an earlier kernel with scheduling probes
-holding the worker in module_put() after the decrement until ordinary
-rmmod completed. The fixture created and deleted the SA over
-NETLINK_XFRM.
+Potnuri Bharat Teja (12):
+  cxgb4: add T7 hardware definitions and firmware interfaces
+  cxgb4: rework the interrupt handling framework
+  cxgb4: add T7 hardware management support
+  cxgb4: move PCI device management into cxgb4_pci.c and rework driver
+    helpers
+  cxgb4: add T7 support to the main driver
+  cxgb4: update PTP register access for T7
+  cxgb4: extend ethtool support for T7 adapters
+  cxgb4: Add T7 support to the filter infrastructure
+  cxgb4: Add indirect register definitions for T7
+  cxgb4: extend CUDBG support for T7 adapters
+  cxgb4: extend debugfs support for T7 adapters
+  cxgb4: select ULD Tx and control queues by TID on T7
 
-Take an additional reference to the already pinned owner before calling
-destroy_state(), and release it in XFRM core after the callback returns.
-Cache the owner before the call so releasing the extra reference does
-not need to access the callback table after the callback has finished.
-
-Oops report as below:
-    BUG: unable to handle page fault for address: ffffffffc0407455
-    #PF: supervisor instruction fetch in kernel mode
-    #PF: error_code(0x0010) - not-present page
-    PGD 80a9067 P4D 80a9067 PUD 80ab067 PMD 0
-    Oops: Oops: 0010 [#1] SMP KASAN NOPTI
-    CPU: 3 UID: 0 PID: 53 Comm: kworker/3:1 Not tainted 7.2.0-rc5-pmb-xfrm-functional-v1+ #11 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Workqueue: events xfrm_state_gc_task
-    RIP: 0010:0xffffffffc0407455
-    Code: Unable to access opcode bytes at 0xffffffffc040742b.
-    RSP: 0018:ffff8881013e7aa0 EFLAGS: 00010282
-    RAX: 0000000000000000 RBX: ffffffffc02199c0 RCX: ffffffff816fc84e
-    RDX: ffff8881013c0000 RSI: 0000000000000000 RDI: ffffffff86338344
-    RBP: ffff8881013e7ba8 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff893e0257 R11: ffff8881013c0000 R12: ffff888107e9ec00
-    R13: ffff888102b07980 R14: ffff888107412ec0 R15: ffff8881013e7ae0
-    FS:  0000000000000000(0000) GS:ffff8881fd929000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: ffffffffc040742b CR3: 00000000080a6006 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Call Trace:
-     <TASK>
-     ? pmbd_gate_maybe+0x47/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     xfrm_state_gc_task+0x17e/0x790
-     ? lock_acquire+0x17b/0x2f0
-     ? __pfx_xfrm_state_gc_task+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __kthread_parkme+0x175/0x220
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
-    Modules linked in: [last unloaded: xfrm_iptfs]
-    CR2: ffffffffc0407455
-    ---[ end trace 0000000000000000 ]---
-    RIP: 0010:0xffffffffc0407455
-    Code: Unable to access opcode bytes at 0xffffffffc040742b.
-    RSP: 0018:ffff8881013e7aa0 EFLAGS: 00010282
-    RAX: 0000000000000000 RBX: ffffffffc02199c0 RCX: ffffffff816fc84e
-    RDX: ffff8881013c0000 RSI: 0000000000000000 RDI: ffffffff86338344
-    RBP: ffff8881013e7ba8 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff893e0257 R11: ffff8881013c0000 R12: ffff888107e9ec00
-    R13: ffff888102b07980 R14: ffff888107412ec0 R15: ffff8881013e7ae0
-    FS:  0000000000000000(0000) GS:ffff8881fd929000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: ffffffffc040742b CR3: 00000000080a6006 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Kernel panic - not syncing: Fatal exception
-    Kernel Offset: disabled
-
-Fixes: 4b3faf610cc6 ("xfrm: iptfs: add new iptfs xfrm mode impl")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Assisted-by: LLM
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 ---
- net/xfrm/xfrm_state.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+v5 -> v6
+- addressed all Sashiko AI review comments on v5
+- fixed kdoc warnings
+- kept the huge patches intact as these add HW specific definitions and 
+the patches may remain relatively huge even after splitting as responded to Simon.
+---
+v4 -> v5
+- fixed the build error reported by the Kernel Test Robot.
+---
+v3 -> v4
+- fixed buildbot errors
+---
+v2 -> v3:
+- rebase the patches to tot
+- add ULD multicore support changes
+v1 -> v2:
+- split the v1 hardware management patch in two; the interrupt
+  handling rework is not T7 specific and now lands first
+- merged the PCI management patch into the one that wires it up, so
+  each commit builds what it adds, then split off the T7 changes
+- fixed per patch build failures reported by the kernel test robot
+- fixed: shared static intr_info structures mutated per adapter;
+  t4_handle_intr() clearing only enabled cause bits; IPv4 address
+  byte order in mk_act_open_req(); cxgb4_read_tpte() sleeping under
+  xa_lock_irq(); missing CAP_NET_ADMIN on the cudbg ioctl read
+  commands; CXGB4_DEV_ENABLED set too late in probe
+- dropped the SYN-only filter field and the unused cxgb4_pci helpers
+---
 
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index 0555e5d796ed..45a52771796b 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -596,8 +596,14 @@ EXPORT_SYMBOL(xfrm_state_free);
- static void xfrm_state_delete_tunnel(struct xfrm_state *x);
- static void xfrm_state_gc_destroy(struct xfrm_state *x)
- {
--	if (x->mode_cbs && x->mode_cbs->destroy_state)
-+	if (x->mode_cbs && x->mode_cbs->destroy_state) {
-+		struct module *owner = x->mode_cbs->owner;
-+
-+		/* The callback may drop the last module reference. */
-+		__module_get(owner);
- 		x->mode_cbs->destroy_state(x);
-+		module_put(owner);
-+	}
- 	hrtimer_cancel(&x->mtimer);
- 	timer_delete_sync(&x->rtimer);
- 	kfree_sensitive(x->aead);
+ drivers/net/ethernet/chelsio/cxgb4/Makefile   |    2 +-
+ drivers/net/ethernet/chelsio/cxgb4/clip_tbl.c |   10 +-
+ .../net/ethernet/chelsio/cxgb4/cudbg_entity.h |  110 +-
+ drivers/net/ethernet/chelsio/cxgb4/cudbg_if.h |   56 +-
+ .../ethernet/chelsio/cxgb4/cudbg_indir_reg.h  |   43 +
+ .../chelsio/cxgb4/cudbg_indir_reg_t7.h        | 1113 +++
+ .../net/ethernet/chelsio/cxgb4/cudbg_lib.c    | 1228 ++-
+ .../net/ethernet/chelsio/cxgb4/cudbg_lib.h    |   60 +-
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |  154 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_cudbg.c  |   20 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_dcb.c    |   19 +-
+ .../ethernet/chelsio/cxgb4/cxgb4_debugfs.c    | 1081 ++-
+ .../ethernet/chelsio/cxgb4/cxgb4_debugfs.h    |   24 +-
+ .../ethernet/chelsio/cxgb4/cxgb4_ethtool.c    |  520 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_filter.c |  234 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   | 1252 +--
+ .../net/ethernet/chelsio/cxgb4/cxgb4_pci.c    |  346 +
+ .../net/ethernet/chelsio/cxgb4/cxgb4_pci.h    |   23 +
+ .../net/ethernet/chelsio/cxgb4/cxgb4_ptp.c    |   65 +-
+ .../chelsio/cxgb4/cxgb4_tc_matchall.c         |    2 +-
+ .../ethernet/chelsio/cxgb4/cxgb4_tc_mqprio.c  |    2 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_uld.c    |  167 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_uld.h    |    5 +
+ drivers/net/ethernet/chelsio/cxgb4/l2t.c      |    7 +-
+ drivers/net/ethernet/chelsio/cxgb4/sge.c      |  207 +-
+ .../net/ethernet/chelsio/cxgb4/t4_chip_type.h |   10 +
+ drivers/net/ethernet/chelsio/cxgb4/t4_hw.c    | 6855 ++++++++++++---
+ drivers/net/ethernet/chelsio/cxgb4/t4_hw.h    |  140 +-
+ drivers/net/ethernet/chelsio/cxgb4/t4_msg.h   |  109 +-
+ .../ethernet/chelsio/cxgb4/t4_pci_id_tbl.h    |   27 +
+ drivers/net/ethernet/chelsio/cxgb4/t4_regs.h  | 7443 ++++++++++++++---
+ drivers/net/ethernet/chelsio/cxgb4/t4_tcb.h   |   16 +
+ .../net/ethernet/chelsio/cxgb4/t4_values.h    |   11 +
+ drivers/net/ethernet/chelsio/cxgb4/t4fw_api.h |   89 +-
+ .../net/ethernet/chelsio/cxgb4/t4fw_version.h |    9 +
+ 35 files changed, 17878 insertions(+), 3581 deletions(-)
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg.h
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cudbg_indir_reg_t7.h
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.c
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cxgb4_pci.h
+
 -- 
-2.53.0
+2.39.1
 
