@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.216.20.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116206;
-	b=UbGOe8hxITV1l3piDYAYDwBXFHkM/av9t1LGvdToXIUc4Q3ejE9MkBLsz3zfCSrPa3G6
-	 ypC1w66Rx7vVeba86HwCjST+RjPoN1x0vJA5BGVp9Zr1t7fYbzubiQTQjuMIZ3kIHi43G
-	 DMmxZLV0Saz6/7M1Pbx8MuMRqhRspFSTu+rMDenTSDNwLhRB7iclnPkXs9WXytvKo0Onf
-	 SqTv8acd1EN9ObHJkW7xt9xZyxOYaf8kqqIoHszzgs8/ShUPFEIS5r102rN3OZe4m9SKy
-	 sBN4zcwPtN8qg7C9fCHhiZVpl7oRinUcb3XzD4HyhjYFPKHHqHyMJntXG5h6DYp1BoA==
+	t=1796116244;
+	b=Qa92l8kynhbFxPRozqVsqi1askwNEXH1GzW155BdGRCQuvU5Tmsv+tRG5LJUOXY0p2+d
+	 saFI4F7mPkGIrzxf2/nDk9sNki+dLqKxxnBa9yzu46tbOqNGae0BSxLRBHEyAnQzyE46o
+	 tJi7Q2/4XB6Y+AOhadIN62cBBwvBRzCNCecH2S0SWcpiyUuXJ1dGcHoy80t5emWQ+TMGX
+	 IarfZaKrGcGumMmlyPgiEj9jMrZ/kvtpevAH6RLHGwjiZyeMOVr1SP6pvMo7H1YyJWme4
+	 Wer2JgDCpD5zs5UZXRLECVzy0YU82R6dYmzDDBKLM5n3peZiqMGMIoRnxelaiVXocAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116206;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=LrYnkFkKhmyJQ+asJG2el+BwgquRze5wGPo4pOIG8wE=;
-	b=4gQYnfKQkNVfVOK4Y+/oKIoMss1JOcGH0Uw3BYEZ4CKjaJ1Ao6f3gHfmP2ftilbTpsFJ
-	 NUfBTcExb06QjwUGCuSPn7qjoNykj3LdFZQMCiDDpXsd3DIdFLYhJbTgAcVhrGmykrBfU
-	 qH9Gzp7ciY0CIWynpaETHqsbjRuQQTQCHUVKeWPCdxRXQtXEbG/Bn4CsfWM5yqs+hHsR3
-	 V4bCChE+u20XIFp/UmGh7X/3SMYWGoYhdYWJH63fDQQKHrWi8jambcVVg6Eq67bYsqpMA
-	 FquXhPdXaW3nW0YGXJJfMLdWQHJcCAT7zkr2hrMs1QA1a44kej14085TBt+zC9u8GzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116244;
+	h=DMARC-Filter:Received-SPF:Received:From:To:Cc:Subject:
+	 X-TERRACE-DUMMYSUBJECT:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
+	 X-TERRACE-SUPERWHITEIP:X-TERRACE-SID:X-TERRACE-CLASSID;
+	bh=XmFje8/Z8TmkrFcOjZrch7JAqlE7+Lt3hhRMcjFYRG0=;
+	b=LCH5D5D4d6/vSKEZ1JiCKmSlQ8vpeLAOTKRizOEF3+391w+k1eAdzC6DJxZvhk9Bpvyi
+	 U3u9JcSXS2WuAwxVPBKlSJaY7s2628z9KKIoKOsR55lL6VC8iG9Va2A1y1WuUIbUVSnYh
+	 ndrVP6Tmgo6y0s0YPE3Bg+tqYsv9A3rwbBTfhYgVZOkVx9Mw0D7A7kvaLJE5Gh3RsDfp7
+	 OsBqD2JqoGzZjXTSHFcw2HP9F4vij33y+nMPjFrtBhLgkvpOl2Z7O3q9PtLkTOyiB86wU
+	 i0irbhOCUJGWeA5EbjLBZzFKgCeEniokaRNY6RUPvgJ8JzxYiIck6GG63qSVt3D7SEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3T+pm0U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=pribit.com;
+	spf=pass smtp.mailfrom=pribit.com;
+	arc=none smtp.remote-ip=35.216.20.220
+Received: from prod-dose-smtp-3.daouoffice.com (prod-dose-smtp-3.daouoffice.com [35.216.20.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFAD606A31A;
-	Tue,  1 Dec 2026 09:10:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3T+pm0U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 033DC1F00893;
-	Tue,  1 Dec 2026 09:10:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116206;
-	bh=LrYnkFkKhmyJQ+asJG2el+BwgquRze5wGPo4pOIG8wE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=b3T+pm0U85rg6zbCB7IfnQwib77dbDDSsmd2LzUcuHNmZrodsQzsVVKkU/nrvcBod
-	 ZXx8oZvJwmwSH51nzFgcUMURdp0R3prqAibY2IAQZEUskYQlJVeSEPTbQystQUHd6z
-	 QvYBt19BTrqNbsNVNyI8MFjFqmO/RYzw5wu9gg1LnivpAINLZO5OxVDTkbflELPDer
-	 VjUW5vCs0BLg42JW4BRx36ZXVQYQ9Tk4G/sYROtPOPHl971X00h/ceOoaFB6+R6+DI
-	 sBwtDVVawkIv6f9sx40tFoemlrPoFdYjIjB6qnolLLj1eJDcu0iYrdV13i+0BAxsRc
-	 kR2SjER5sRWXw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB97338068C0;
-	Tue,  1 Dec 2026 09:10:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205E3606A33B;
+	Tue,  1 Dec 2026 09:10:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205E3606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pribit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pribit.com
+Received-SPF: SoftFail 
+	client-ip="106.245.249.210" envelope-from="his1415@pribit.com" 
+Received: from [106.245.249.210] ([106.245.249.210]) 
+          by prod-dose-smtp-3.daouoffice.com ([10.37.10.10]) 
+          with ESMTP id 1796116156.514813.139989417338432.prod-dose-smtp-3
+          for <>; 
+          Tue, 01 Dec 2026 18:09:16 +0900 (KST) 
+From: Hong In-su <his1415@pribit.com>
+To: ebiggers@kernel.org
+Cc: steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	sd@queasysnail.net,
+	andrew+netdev@lunn.ch,
+	csh0052@gmail.com,
+	oss-drivers@corigine.com,
+	linux-crypto@vger.kernel.org,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	his1415@pribit.com
+Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
+X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
+Date: Tue,  1 Dec 2026 09:09:16 +0000
+Message-ID: <20261201090916.52414-1-his1415@pribit.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201065711.GC7060@sol>
+References: <20261201065711.GC7060@sol>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,51 +73,33 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 1/2] dt-bindings: net: dsa: nxp,sja1105: Properly
- apply ports up to 11th port
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179611620475.128433.13077092628742204551.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 09:10:04 +0000
-References: <20261122160907.200727-3-krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <20261122160907.200727-3-krzysztof.kozlowski@oss.qualcomm.com>
-To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: hauke@hauke-m.de, andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, woojung.huh@microchip.com,
- UNGLinuxDriver@microchip.com, jensemil.schulzostergaard@microchip.com,
- ansuelsmth@gmail.com, arinc.unal@arinc9.com, Landen.Chao@mediatek.com,
- dqfext@gmail.com, sean.wang@mediatek.com, daniel@makrotopia.org,
- marex@denx.de, john@phrozen.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+X-TERRACE-SPAMMARK: NO       (SR:9.56)                     
+  (by Terrace)                                                   
+X-TERRACE-SUPERWHITEIP: pribit_com_packetgoOS
+X-TERRACE-SID: 1796116156.514813.139989417338432.prod-dose-smtp-3
+X-TERRACE-CLASSID: Terrace Spam system                                      
 
-Hello:
+Hi Eric,
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+I agree that AES has much broader support. I am not claiming
+any performance or cryptographic advantage of ARIA over AES.
 
-On Sun, 22 Nov 2026 17:09:08 +0100 you wrote:
-> nxp,sja1110 devices have up to 11 ports in DTS (highest port@a), so the
-> pattern was missing applying schema to the last one.  Fix this by
-> dropping the unit address from the pattern completely and adding proper
-> constrain on the 'reg' property, so child nodes beyond port@a will be
-> properly flagged as incorrect.
-> 
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
-> [...]
+The motivation is to support cryptographic algorithm
+requirements in VPN products developed for the Korean market.
 
-Here is the summary with links:
-  - [net-next,1/2] dt-bindings: net: dsa: nxp,sja1105: Properly apply ports up to 11th port
-    https://git.kernel.org/netdev/net-next/c/82ad65aa0a66
-  - [net-next,2/2] dt-bindings: net: dsa: Flag unexpected ethernet ports
-    https://git.kernel.org/netdev/net-next/c/2164c096a98e
+Similar to Camellia and SM4, which are already supported by
+XFRM, ARIA is a nationally standardized block cipher with
+existing implementations in the Linux crypto API.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+The benefit is not to replace AES, but to allow users with
+specific algorithm requirements to use the existing ARIA
+implementations through XFRM without maintaining local
+kernel patches for each kernel version.
+
+I believe this is a useful addition for environments where
+ARIA support is needed.
+
+Thanks,
+Hong In-su
 
 
