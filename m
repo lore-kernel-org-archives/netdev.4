@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106597;
-	b=CZtcyvO89vgc0iwpzBUfyzJ6ySn5LZE3Zj/TGCVfp/Wkgr0S1wfXhAZ5FFE0QrTOIvIF
-	 KZeFK1J4NHW2cdCKIAmft5Jl73b71ai0U66x4C/+PcUFmYgpnVta7Zs0IOp/SYZs7p24J
-	 ogDMdQwPekFZfVc6KowhGyku9sQvtK1iErHFYtUqxCVpddCrL9bD0dPyK1WHuwiZexg3v
-	 2g5NTut5HoyL64x2ATrpcgExJGWaJSUDnb18BAQehUD9VGlMBgkaTZiFMndBmeSu3boF2
-	 4Wg+O/zyuC9F0+cUqzlzYRXBN4LW+hrarHniO9rqXZESds0e2oFzVQv43LRQdBs4SJw==
+	t=1796106622;
+	b=TfQELmWTZ1yhK4NyjNYV/+n36Rl47uS3JtltL0UzdFCDcxKsEWV/UMcqNh2UTXoO9FzR
+	 J5F5rjSI0fpF5qNOWbLVjbaamXDb1AzZTraXURh8R8sj1RaikH5EcTQwY4wna9l7BnpRM
+	 mRBKuT9Y2pOqU1UuHBeSHQrmi8p3OdL4kKCOEteSqUff10UYg0Y5RxE9KQfluAdKcW+fH
+	 82QVdEYclMjK2NWdCUarUCC364yLXwAMoRK165rYTkZjL3xlrqpjbQ6WXlsp5eIOrghIH
+	 c/ih8+B+FOexsybuoM7iqQlwZ/SNCWk62NyBidOLGyn7r0D7rzO7CdrVpjIlbO64mDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106597;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=XoNUqoMOUR4pNg64kYKOFS5cc8mxi4fzlWjxyaA/0Jk=;
-	b=XOYBxKyktqKiaA8Ee18uAWK+1lC6hp5okZ4axQAvrweYSwdoQpUyM52p/Tm1IeKiwAO/
-	 SzqMmDbJeUIaE7ZhQNmxD7OV0p6xsV+4qYs9YNfz70ciBw0NzxBhxkjyKQmmPK4g6p48K
-	 BPZqRLWRjelOBdfZtpRJwdaOiISj0MMaSoL4AYESMY1n7/NQrhe7XAf0+Z+VZ7aFaDBep
-	 1MKzjQ0UghhHbPjIZx/Du9IXWwDxuZbaNgroAeMiUM5a9ppmXZIheppCuROWFdnCg/uXK
-	 /tjmkzgpr3KMjwCvU/W/qrDgEjfVD4QSvvAK+aWiWcqRwfrbVEapCSMnsNBgve7x63Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106622;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HO1JkQbxu5WNe2acbeX6InA+svbK/ujvJB4WP3PzBis=;
+	b=giK3hb9b3XoJvauPW0M/tX2Ic8JhPPxgzFKRjknYjw6QHWhDpXeqWfE9lSok2r/lXgeT
+	 rCaqFiS2bLqFnyIAGTqy3qzE2wmkAzfZfqhIe6+kAulAcDNOUwGEZEGyB+gd6sp11LiMK
+	 /UW8P/nsYz92/5a37i/tkft8v2ePrMdzTVgjDpsLYZP97pSAxZruObbBma6b0JCOUZISp
+	 MQ9Il7VYK+LCCMKycckD+3ngYUSTr83fiXkGkiVCNl0eWVu+CGYWF3Qev6xFO5eCu1vym
+	 w6ED20vLY5UOnXMiG+hOz/F6vPQhtCuG22NRKe2PwnUNDle5LmcGE+EkaE8wa2bO0BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d1XFEnLN;
-	arc=none smtp.remote-ip=91.218.175.33
-Received: from mta0.migadu.com (out-33.mta0.migadu.com [91.218.175.33])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIZggVmu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18050606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 06:29:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18050606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FDA606A325;
+	Tue,  1 Dec 2026 06:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d1XFEnLN
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9ytP9VIUcsucr3RFXON7iMevk/B43pe2qF9qb3+uaGc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796106595; v=1; x=1796711395;
- b=d1XFEnLNmf0SMPWjM4uLaSgvnxCDPT9Vjd1nbzW8OsMkL8ZttoE8VR/UWTkykb9gIBJN3g6X
- 25AZsCbGM2sW0JDMjfxtSOQCENLs0pXc2HAUHWYMoWRaoAfPljSYjOHBca135Sk5Ei2FAgO6HJv
- r6C1ykh519VyNZto5/2DnRaY=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 0191e9bd04e6125a;
-	Tue, 01 Dec 2026 06:29:55 +0000
-X-Mizu-Trace-ID: 0191e9bd04e6125a
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Tue, 01 Dec 2026 14:29:18 +0800
-Subject: [PATCH net v2 3/3] selftests: bonding: add recovery updelay test
- for broadcast mode
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIZggVmu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BBDE1F000C1;
+	Tue,  1 Dec 2026 06:30:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796106621;
+	bh=HO1JkQbxu5WNe2acbeX6InA+svbK/ujvJB4WP3PzBis=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FIZggVmut9VklagkKWuGKEJVyN7zCqrKGAxr08F2DqLPZDoX6sTnkDTZH24X8k/3v
+	 ZI1IXuR1VrSE/qRkiChSDNrDFo43zE5gPMKAsGZzfGmd9uqJljW/seA770P34eLDHG
+	 8bw89w5d9jaTQ0j+dJ8m97d5lVQy/hpmb7/nkVZ/b6hgqmemqYY+4glzaNjU8im7I7
+	 JMuIJTm9OiJ89fgMDGho+mJJGAkhwanYwLPP5Ji2Ga8GGJgiRaWGv7yQ0/dUBwQRBQ
+	 ub47HTTekF5MMsNdtsYyMKQ5l/YFu6/dgfg7iUypKpeCGJcy6OUjqkAiHaUYmOR36w
+	 XCXZPYmgAc4GQ==
+Subject: Re: [PATCH ipsec-next v4 1/4] nfp: reject unsupported IPsec
+ encryption algorithms
+From: netdev-bot+sashiko@kernel.org
+To: his1415@pribit.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, sd@queasysnail.net, andrew+netdev@lunn.ch,
+ csh0052@gmail.com, oss-drivers@corigine.com, linux-crypto@vger.kernel.org,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 06:30:20 +0000
+Message-ID: <179610662054.3146.46804203861944222@kernel.org>
+In-Reply-To: <20261130062722.7504-2-his1415@pribit.com>
+References: <20261130062722.7504-2-his1415@pribit.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,127 +65,94 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-bond_broadcast_updelay-v2-3-969e1844f2c4@kylinos.cn>
-References: <20261201-bond_broadcast_updelay-v2-0-969e1844f2c4@kylinos.cn>
-In-Reply-To: <20261201-bond_broadcast_updelay-v2-0-969e1844f2c4@kylinos.cn>
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Tonghao Zhang <tonghao@bamaicloud.com>, 
- Nikolay Aleksandrov <razor@blackwall.org>, Shuah Khan <shuah@kernel.org>
-Cc: "jiangjiehua (A)" <jiangjiehua1@huawei.com>, 
- Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Add a recovery updelay test for bonding mode 3. Merge all related tests
-into a single test file.
+Low priority / nit picks for your consideration:
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
- .../testing/selftests/drivers/net/bonding/Makefile |  3 +-
- .../drivers/net/bonding/mode-2-recovery-updelay.sh | 45 ----------------------
- ...e-1-recovery-updelay.sh => recovery-updelay.sh} | 13 +++----
- 3 files changed, 7 insertions(+), 54 deletions(-)
+- [Low] The patch makes nfp_net_xfrm_add_state()
+  (drivers/net/ethernet/netronome/nfp/crypto/ipsec.c) handle…
 
-diff --git a/tools/testing/selftests/drivers/net/bonding/Makefile b/tools/testing/selftests/drivers/net/bonding/Makefile
-index e337c099fb40..c186310c2d6e 100644
---- a/tools/testing/selftests/drivers/net/bonding/Makefile
-+++ b/tools/testing/selftests/drivers/net/bonding/Makefile
-@@ -15,9 +15,8 @@ TEST_PROGS := \
- 	bond_stacked_header_parse.sh \
- 	bond_vlan_real_dev.sh \
- 	dev_addr_lists.sh \
--	mode-1-recovery-updelay.sh \
--	mode-2-recovery-updelay.sh \
- 	netcons_over_bonding.sh \
-+	recovery-updelay.sh \
- # end of TEST_PROGS
- 
- TEST_FILES := \
-diff --git a/tools/testing/selftests/drivers/net/bonding/mode-2-recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/mode-2-recovery-updelay.sh
-deleted file mode 100755
-index 2d275b3e47dd..000000000000
---- a/tools/testing/selftests/drivers/net/bonding/mode-2-recovery-updelay.sh
-+++ /dev/null
-@@ -1,45 +0,0 @@
--#!/bin/bash
--# SPDX-License-Identifier: GPL-2.0
--
--# Regression Test:
--#  When the bond is configured with down/updelay and the link state of
--#  slave members flaps if there are no remaining members up the bond
--#  should immediately select a member to bring up. (from bonding.txt
--#  section 13.1 paragraph 4)
--#
--#  +-------------+       +-----------+
--#  | client      |       | switch    |
--#  |             |       |           |
--#  |    +--------| link1 |-----+     |
--#  |    |        +-------+     |     |
--#  |    |        |       |     |     |
--#  |    |        +-------+     |     |
--#  |    | bond   | link2 | Br0 |     |
--#  +-------------+       +-----------+
--#     172.20.2.1           172.20.2.2
--
--
--REQUIRE_MZ=no
--REQUIRE_JQ=no
--NUM_NETIFS=0
--lib_dir=$(dirname "$0")
--source "$lib_dir"/../../../net/forwarding/lib.sh
--source "$lib_dir"/lag_lib.sh
--
--cleanup()
--{
--	lag_cleanup
--}
--
--trap cleanup 0 1 2
--
--lag_setup_network
--test_bond_recovery mode 2 miimon 100 updelay 0
--test_bond_recovery mode 2 miimon 100 updelay 200
--test_bond_recovery mode 2 miimon 100 updelay 500
--test_bond_recovery mode 2 miimon 100 updelay 1000
--test_bond_recovery mode 2 miimon 100 updelay 2000
--test_bond_recovery mode 2 miimon 100 updelay 5000
--test_bond_recovery mode 2 miimon 100 updelay 10000
--
--exit "$EXIT_STATUS"
-diff --git a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-similarity index 72%
-rename from tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
-rename to tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-index 9d26ab4cad0b..05edf9915cc0 100755
---- a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
-+++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-@@ -34,12 +34,11 @@ cleanup()
- trap cleanup 0 1 2
- 
- lag_setup_network
--test_bond_recovery mode 1 miimon 100 updelay 0
--test_bond_recovery mode 1 miimon 100 updelay 200
--test_bond_recovery mode 1 miimon 100 updelay 500
--test_bond_recovery mode 1 miimon 100 updelay 1000
--test_bond_recovery mode 1 miimon 100 updelay 2000
--test_bond_recovery mode 1 miimon 100 updelay 5000
--test_bond_recovery mode 1 miimon 100 updelay 10000
-+
-+for mode in 1 2 3; do
-+	for delay in 0 200 500 1000 2000 5000 10000; do
-+		test_bond_recovery mode "${mode}" miimon 100 updelay "${delay}"
-+	done
-+done
- 
- exit "$EXIT_STATUS"
+--
+
+nfp: reject unsupported IPsec encryption algorithms
+
+This patch makes nfp_net_xfrm_add_state() reject an SA whose
+props.ealgo is SADB_EALG_NONE when an aead or ealg other than
+ChaCha20-Poly1305 is attached. Before, such an SA fell through to the
+NULL cipher case. The new branch returns -EOPNOTSUPP so the xfrm core
+can fall back to software crypto.
+
+> diff --git a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
+> index 960d7513aa8dd..5d861e5c46659 100644
+> --- a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
+> +++ b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
+> @@ -405,6 +405,11 @@ static int nfp_net_xfrm_add_state(struct net_device *dev,
+>  			cfg->ctrl_word.cipher = NFP_IPSEC_CIPHER_CHACHA20;
+>  			break;
+>  		}
+> +		if (x->aead || x->ealg) {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Unsupported encryption algorithm for offload");
+> +			return -EOPNOTSUPP;
+> +		}
+
+[Severity: Low]
+Should the other sites in nfp_net_xfrm_add_state() that set this same
+extack message also return -EOPNOTSUPP?
+
+Three older sites in the function use the same message but return
+-EINVAL. The first is ChaCha20-Poly1305 on a device that is not
+NFP3800:
+
+    if (nn->pdev->device != PCI_DEVICE_ID_NFP3800) {
+        NL_SET_ERR_MSG_MOD(extack,
+                           "Unsupported encryption algorithm for offload");
+        return -EINVAL;
+    }
+
+The second is 3DES on NFP3800, under case SADB_EALG_3DESCBC:
+
+    if (nn->pdev->device == PCI_DEVICE_ID_NFP3800) {
+        NL_SET_ERR_MSG_MOD(extack, "Unsupported encryption algorithm for offload");
+        return -EINVAL;
+    }
+
+The third is the switch default:
+
+    default:
+        NL_SET_ERR_MSG_MOD(extack, "Unsupported encryption algorithm for offload");
+        return -EINVAL;
+
+For crypto offload, xfrm_dev_state_add() in net/xfrm/xfrm_device.c
+treats these two errnos differently:
+
+    if ((err != -EOPNOTSUPP && !is_packet_offload) || is_packet_offload) {
+        NL_SET_ERR_MSG_WEAK(extack, "Device failed to offload this state");
+        return err;
+    }
+
+On -EOPNOTSUPP the core clears the offload state and the SA is
+installed with software crypto. Any other errno fails the whole
+XFRM_MSG_NEWSA. nfp rejects every offload type except
+XFRM_DEV_OFFLOAD_CRYPTO, so this split always applies.
+
+As a result, algorithms with no SADB ID (such as the ARIA modes, once
+the rest of the series lands) now fall back to software. Other
+unsupported algorithms that do have a SADB ID still fail the SA add with
+the same message. Examples are rfc4309(ccm(aes)), rfc3686(ctr(aes)),
+cbc(camellia), cbc(serpent), cbc(twofish) and cbc(sm4).
+
+Before this patch, all of these sites returned -EINVAL. The commit
+message says "Return -EOPNOTSUPP to allow fallback to software crypto",
+so should the peer sites be changed to -EOPNOTSUPP as well? The other
+option is for the new site to match them.
+
+>  		fallthrough;
+>  	case SADB_EALG_NULL:
+>  		cfg->ctrl_word.cimode = NFP_IPSEC_CIMODE_CBC;
 
 -- 
-2.56.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130062722.7504-1-his1415%40pribit.com
