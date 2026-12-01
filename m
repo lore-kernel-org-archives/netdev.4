@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114184;
-	b=3/TAJFX6tXr7keBZWjcZMiHBf+1cF2xwYtFstn7YvM7eUl+GHiK5CRje9ZVVgsTK54ed
-	 UsCgnImOaYIG9mtGOYyKHHiz8M6pyc4cUjq0OTuv3yfAP8hOU06D+5UStkWZCTs8/gtGQ
-	 SKZ14VfGOfnxcS62+z89Pi4w9lHGfrH/d4UJSDokoKMHiKsCKbMGTiiCSGBhyhzJXqvN0
-	 hOFf3ffUfrv5n9ADW2bjNTUyz+g/GqIsO9UKWSseFCj3XlNewiD1pGkOcxfV5/GD6KAyM
-	 MiT8ABh3mYtTofTW5003mz1Fig1dTSBVRnNgr2Jjt0euwvvWrliREMIzNDSG1UGEmwA==
+	t=1796114186;
+	b=C4rOuxKXljrADHsA35Mq3EQBKqCsyq/HyezB2i/J/x/Gyb3t0efeYwkgORDEWeWA72iC
+	 G3SEchdyKKAYwYpzh6STBVnikjnGbDTRxw/rF99Hal8KnYhwzFyJVWQdGFIA6ZxeBTnrP
+	 T2EGmxVCFUJRRqRTOaJPDDl3IXUIoxBI1sLkzf6bWfJJy3gtlpT0kej8/6rkU9/qHrd9Z
+	 WUxAd+uYpQ5B9lIfZd4Mj7kn3nJqVYuc4Rl4SvA7OwcQg8wXajuuO5+cvvtZZMXE1eahz
+	 DqAz5IGfyw0NvtoynfQu5uNJ9effkR18FzvDsnuGqRnWT9grVEk8EdvVqALia0WZ+TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114186;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=rjaz9jv7zKw7NwZsOb03boUNoD7hAlufdPhpVO0NzF0=;
-	b=SRs60z1l3n703siWKZ5g/eL0zJBrR4G4KcCn/5hfHE+xJKwJEztx5lNqsDvHUEGzlCnK
-	 FOEbv6C1WodDnUHbgQ0wNuOzkBk6Z0tX4X3/psfUlLPbgO16mwZWWWIJ18P7HNReCjvgO
-	 Ty4g0GkeQluItx2qcOVc64fH/9/hmBNdjw0HTWF4sZPd0Jz4ntu7xoqZfEfto4zn9Smak
-	 CKo7bUNUP8tRnt5fYjYrpNemiJHLMzP0IK3mg3Z12PUqlfUCGCyQB9TEoVrZGXoaJGb5x
-	 k3fuhcPJ6k4VbtrVZsmyYF3pCPxeP69MURu+wNdGPsZpOOW0TsyAyI4C78SovQ17JqA==
+	bh=u0xonTSjM8NEaOUJ6q3Xp0BgrTa2jE/xFcwXeLe47kY=;
+	b=3Bfynsj1dAPYPfv4Ynxw+zNBLTF8XtVQsihL6hRYjT24pwodoxRLcfjPaHCPs6HNZZQU
+	 DbdPHFEJOZ8Dqo7xWxibfQSKm/N1hUFvWtBd9IvxV2SW1xr4dVjvEBWYcS1lv58XKQTIX
+	 48Gpse+w/32AyJyZzZhuntooM//2vnrg44YCVKQ5PYB6l/8xZJHo3HmDWrRJyUS4AW4ZC
+	 nTTMdgvWRW/Wq1KxS9/dOf3wdq9uxnjZaN6KOACWKGjKHaLlzlsn82AFF/15mrlHcCtl4
+	 HClLsHtOJyN3EE941tLr+iYExSp/nVuCObL2WKzqYm2xCBsb5paEH5gaB5riWEX7/oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KUVgPgKy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6jQ1MIJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D63CB606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:36:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF61606A32F
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KUVgPgKy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8141F00893;
-	Tue,  1 Dec 2026 08:36:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6jQ1MIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 605C61F0089C;
+	Tue,  1 Dec 2026 08:36:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796114184;
-	bh=rjaz9jv7zKw7NwZsOb03boUNoD7hAlufdPhpVO0NzF0=;
+	s=k20260515; t=1796114186;
+	bh=u0xonTSjM8NEaOUJ6q3Xp0BgrTa2jE/xFcwXeLe47kY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KUVgPgKy6NIBGXdMa0SfXh3MxCWGZdREYN6KWfPlLeVm4fSCbeD9we9nUHccvp/6E
-	 eVIE9hjYO1mGakojiIA6DwesMyi35J9aGWqFIxvwngP72+OYHZhvFc+ZwEIDnhLgn5
-	 EIRp4jB7j7B6Ll3ZBbYv5hpVIfmV4S8ByhAmZhPdb0t7B90Fjkp7lgyZGFitPGZ0Zt
-	 3TaHRLbIvBZhWBtB13/O6H+Q/7t4URq++srToRe8xciPf0hA6iLhCRu2/1bBhu6Rfc
-	 8sgoWIlxMk+wabxRFceSGKXsecEPthTBoDwW9gd0vGbtqhpxLOzIJ7xNBes0L4X3Qo
-	 mFDR6Wpl+8V/g==
-Subject: Re: [PATCH net-next v2 1/3] net: libwx: preserve queue stats across
- reconfiguration
+	b=P6jQ1MIJCJBq4ZuMPubm1T5Wa31fbgLZgxWHp/wlMWBO9u0xDHrA7VqlnKHidZtRL
+	 QN95mgeslm1un3gL1VPmgbk6bJUSy69XvXMZQMqsPVCI+xQ2GtYPRgnUjOkgSENjqf
+	 A/R+91J8lrGy5vTwP+fDR31SimMEKFH3iqKsAVhfDaNlsyJeE9xkgOYKeFIovBSYbC
+	 yf7Q/vd2ngTp/fdjFTS+JiOryo/GOUIHazMHxxQuxZa3IIKaDTbIthYikyX9vksM4E
+	 VeM8ypxc2lxHLLyMadwB4FwqWxVphy5Apne7CaLZUF7oVjhjjou0iwuU2jNsvo+CPL
+	 5w5yGw/5KjZMw==
+Subject:
+ Re: [PATCH net-next v2 2/3] net: wangxun: expose queue stats via netdev-genl
 From: netdev-bot+sashiko@kernel.org
 To: mengyuanlou@net-swift.com
 Cc: netdev@vger.kernel.org, jiawenwu@trustnetic.com,
  duanqiangwen@net-swift.com, linglingzhang@net-swift.com,
  andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
  kuba@kernel.org, pabeni@redhat.com
-Date: Tue, 01 Dec 2026 08:36:23 +0000
-Message-ID: <179611418308.3146.8210544015669457449@kernel.org>
-In-Reply-To: <20261130083407.78429-2-mengyuanlou@net-swift.com>
-References: <20261130083407.78429-2-mengyuanlou@net-swift.com>
+Date: Tue, 01 Dec 2026 08:36:24 +0000
+Message-ID: <179611418489.3146.4243252111245579894@kernel.org>
+In-Reply-To: <20261130083407.78429-3-mengyuanlou@net-swift.com>
+References: <20261130083407.78429-3-mengyuanlou@net-swift.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,171 +76,207 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] wx_get_stats64()
-  (drivers/net/ethernet/wangxun/libwx/wx_lib.c:3147-3148) reads…
-- [Low] The new TX stop counter and the existing wake counter do not
-  count the same events, so wake can be larger than stop.
-- [Low] This feature patch also carries an unannounced fix for an
-  existing bug.
+- [Medium] wx_get_queue_stats_tx() and wx_get_base_stats() export TX
+  stop/wake counters through netdev-genl, but the two counters are not…
+- [Low] The commit message says the PF-only hardware counters left in
+  ethtool -S "have no netdev-genl attribute" and names rdmdrop…
+- [Low] wx_get_queue_stats_rx() and wx_get_base_stats() fill the netdev-
+  genl rx-alloc-fail attribute from rx_stats.alloc_rx_buff_failed.
 
 --
 
-net: libwx: preserve queue stats across reconfiguration
+net: wangxun: expose queue stats via netdev-genl
 
-When queue vectors are freed, this patch keeps the per-ring packet, byte
-and error counters in new qstats_base_* accumulators, protected by
-hw_stats_lock. It also splits the ring u64_stats_sync into napi_syncp and
-xmit_syncp, initializes both, and moves the rx/tx error counters under the
-seqcounts. A new stop_queue counter is added next to restart_queue, and
-the pair is reported as retained stop/wake counters.
+This patch implements netdev_stat_ops in libwx and registers them for the
+ngbe, ngbevf, txgbe and txgbevf netdevs. Per-queue packet, byte, RX
+allocation failure, checksum and TX stop/wake counters become available
+through netdev-genl. get_base_stats() reports the counters kept when a
+queue vector is torn down.
 
 > diff --git a/drivers/net/ethernet/wangxun/libwx/wx_lib.c b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
-> index 10f095fb7085c..2868232792588 100644
+> index 2868232792588..0502b5d8e96e8 100644
 > --- a/drivers/net/ethernet/wangxun/libwx/wx_lib.c
 > +++ b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
 
 [ ... ]
 
-> @@ -1021,12 +1039,18 @@ static int wx_maybe_stop_tx(struct wx_ring *tx_ring, u16 size)
->  	/* We need to check again in a case another CPU has just
->  	 * made room available.
->  	 */
-> -	if (likely(wx_desc_unused(tx_ring) < size))
-> +	if (likely(wx_desc_unused(tx_ring) < size)) {
-> +		u64_stats_update_begin(&tx_ring->xmit_syncp);
-> +		++tx_ring->tx_stats.stop_queue;
-> +		u64_stats_update_end(&tx_ring->xmit_syncp);
->  		return -EBUSY;
-> +	}
->  
->  	/* A reprieve! - use start_queue because it doesn't call schedule */
->  	netif_start_subqueue(tx_ring->netdev, tx_ring->queue_index);
-> +	u64_stats_update_begin(&tx_ring->xmit_syncp);
->  	++tx_ring->tx_stats.restart_queue;
-> +	u64_stats_update_end(&tx_ring->xmit_syncp);
->  
->  	return 0;
+> @@ -3193,6 +3194,95 @@ void wx_get_stats64(struct net_device *netdev,
 >  }
+>  EXPORT_SYMBOL(wx_get_stats64);
+>  
+> +static void wx_get_queue_stats_rx(struct net_device *dev, int idx,
+> +				  struct netdev_queue_stats_rx *stats)
+> +{
+
+[ ... ]
+
+> +	wx_ring_get_rx_stats(ring, &ring_stats);
+> +	stats->packets = ring_stats.queue.packets;
+> +	stats->bytes = ring_stats.queue.bytes;
+> +	stats->alloc_fail = ring_stats.rx.alloc_rx_buff_failed;
 
 [Severity: Low]
-Can tx wake end up larger than tx stop here?
+Does rx_stats.alloc_rx_buff_failed cover everything rx-alloc-fail is
+defined to count?
 
-On the reprieve path, netif_stop_subqueue() has already stopped the queue
-because the ring was full, and netif_start_subqueue() restarts it. That
-increments restart_queue but not stop_queue. wx_ring_get_tx_stats() then
-reports:
+netdev.yaml describes rx-alloc-fail as "Number of times skb or buffer
+allocation failed on the Rx datapath". The only place that increments
+alloc_rx_buff_failed is wx_clean_rx_irq(), when wx_build_skb() fails to
+allocate an skb:
+
+    skb = wx_build_skb(rx_ring, rx_buffer, rx_desc);
+
+    /* exit if we failed to retrieve a buffer */
+    if (!skb) {
+        rx_stats.alloc_rx_buff_failed++;
+        break;
+    }
+
+When a page pool refill fails in wx_alloc_mapped_page(), the function
+returns without updating any counter:
+
+    page = page_pool_dev_alloc_pages(rx_ring->page_pool);
+    if (unlikely(!page))
+        return false;
+
+wx_alloc_rx_buffers() then just stops refilling.
+
+Under memory pressure, could rx-alloc-fail read 0 while ring refills are
+failing? wx_get_base_stats() exports the same counter through
+qstats_base_rx_stats.alloc_rx_buff_failed. The rest of the series does
+not change this.
+
+> +	stats->csum_unnecessary = ring_stats.rx.csum_unnecessary_cnt;
+> +	stats->csum_bad = ring_stats.rx.csum_err;
+> +
+> +out:
+> +	rcu_read_unlock();
+> +}
+> +
+> +static void wx_get_queue_stats_tx(struct net_device *dev, int idx,
+> +				  struct netdev_queue_stats_tx *stats)
+> +{
+
+[ ... ]
+
+> +	wx_ring_get_tx_stats(ring, &ring_stats);
+> +	stats->packets = ring_stats.queue.packets;
+> +	stats->bytes = ring_stats.queue.bytes;
+> +	stats->stop = ring_stats.tx.stop;
+> +	stats->wake = ring_stats.tx.wake;
+
+[Severity: Medium]
+Can tx-wake end up larger than tx-stop here?
+
+wx_maybe_stop_tx() always stops the queue with netif_stop_subqueue().
+However, it only increments stop_queue when the re-check still finds too
+few descriptors. On the reprieve path it counts a restart but not the
+stop that came just before it:
+
+    netif_stop_subqueue(tx_ring->netdev, tx_ring->queue_index);
+    ...
+    if (likely(wx_desc_unused(tx_ring) < size)) {
+        ...
+        ++tx_ring->tx_stats.stop_queue;
+        ...
+        return -EBUSY;
+    }
+
+    /* A reprieve! - use start_queue because it doesn't call schedule */
+    netif_start_subqueue(tx_ring->netdev, tx_ring->queue_index);
+    ...
+    ++tx_ring->tx_stats.restart_queue;
+
+wx_ring_get_tx_stats() then reports:
 
     stats->tx.stop = ring->tx_stats.stop_queue;
     stats->tx.wake = ring->tx_stats.restart_queue +
                      restart_queue_napi;
 
-wx_free_q_vector() folds both values into qstats_base_tx_stats, so each
-reprieve adds a wake with no matching stop.
+A race with TX completion can make the gap larger:
 
-The comment on struct wx_tx_retained_stats says these counters are "named
-after what netdev-genl reports". The later patch "net: wangxun: expose
-queue stats via netdev-genl" reports them as tx-stop and tx-wake through
-wx_get_queue_stats_tx() and wx_get_base_stats(). netdev.yaml defines
-tx-stop as the number of times the driver paused accepting new tx packets
-because the queue was full, and the reprieve path does pause the queue.
+CPU1 (xmit)                         CPU2 (NAPI)
+wx_maybe_stop_tx()
+  netif_stop_subqueue()
+                                    wx_clean_tx_irq()
+                                      __netif_subqueue_stopped()
+                                      netif_wake_subqueue()
+                                      ++restart_queue_napi
+  wx_desc_unused() >= size
+  netif_start_subqueue()
+  ++restart_queue
 
-Other drivers that use netif_subqueue_maybe_stop(), such as fbnic, count
-neither a stop nor a wake for the reprieve result, so the two counters
-stay paired.
+That is one real pause, zero counted stops and two counted wakes.
 
-The commit message states "the reprieve path only adds a wake". Should the
-reprieve either count a stop as well, or not be counted as a wake?
+netdev.yaml defines tx-stop as the number of times the driver paused
+accepting packets and tx-wake as the number of times it restarted, so
+consumers would expect wake <= stop. For comparison, gve_tx_dqo.c counts a
+stop before the reprieve check and a wake on the reprieve.
 
-[ ... ]
+The earlier "net: libwx: preserve queue stats across reconfiguration"
+commit chose this deliberately ("the reprieve path only adds a wake").
+Once the counters are mapped to the tx-stop/tx-wake uAPI, though, the
+pair no longer balances.
 
-> @@ -2182,6 +2208,8 @@ static int wx_alloc_q_vector(struct wx *wx,
->  
->  		/* apply Tx specific ring traits */
->  		ring->count = wx->tx_ring_count;
-> +		u64_stats_init(&ring->napi_syncp);
-> +		u64_stats_init(&ring->xmit_syncp);
->  
->  		ring->queue_index = txr_idx;
->  		ring->reg_idx = wx_get_reg_idx(wx, txr_idx, false);
+Would it make sense to count the stop unconditionally after
+netif_stop_subqueue() in wx_maybe_stop_tx()?
 
-[Severity: Low]
-This isn't a regression, but these u64_stats_init() calls, and the one
-added for RX rings, seem to also fix an existing bug.
+The retained totals that wx_get_base_stats() reports in tx->stop and
+tx->wake have the same asymmetry. The later "net: wangxun: expose VF
+stats through ndo_get_stats64" commit in the series does not touch
+wx_maybe_stop_tx() or the stat_ops.
 
-Before this patch, ring->syncp was never initialized. The rings come from
-kzalloc_flex() in wx_alloc_q_vector(), and there is no u64_stats_init()
-anywhere under drivers/net/ethernet/wangxun at the baseline.
-
-On 32-bit SMP kernels with CONFIG_DEBUG_LOCK_ALLOC, the first
-u64_stats_update_begin(&ring->syncp) in wx_clean_rx_irq() or
-wx_clean_tx_irq() runs seqcount_acquire() on a zeroed lockdep_map. That
-prints "INFO: trying to register non-static key" and turns lockdep off.
-
-The baseline also updated the 64-bit rx_stats/tx_stats counters
-(non_eop_descs, csum_err, csum_good_cnt, alloc_rx_buff_failed, rsc_*,
-restart_queue, tx_busy) outside any syncp section. wx_update_stats() read
-them without fetch_begin/retry, so 32-bit readers could see torn values.
-
-Could the initialization and the move under the seqcount go into a
-separate patch with a Fixes: tag? That would let them go to net and
-stable instead of riding along with this feature change.
-
-[ ... ]
-
-> @@ -3087,39 +3146,42 @@ void wx_get_stats64(struct net_device *netdev,
->  
->  	num_rx_queues = READ_ONCE(wx->num_rx_queues);
->  	num_tx_queues = READ_ONCE(wx->num_tx_queues);
-> +	/* Pair with kfree_rcu() in wx_free_q_vector(). */
->  	rcu_read_lock();
-> +	/* wx_free_q_vector() folds a ring into the base values under the same
-> +	 * lock, so the snapshot cannot mix a ring with its retained value.
-> +	 * The lock has to span the ring walk: the base values are read after
-> +	 * it, and a ring folded in between would be counted twice.
+> +
+> +out:
+> +	rcu_read_unlock();
+> +}
+> +
+> +static void wx_get_base_stats(struct net_device *dev,
+> +			      struct netdev_queue_stats_rx *rx,
+> +			      struct netdev_queue_stats_tx *tx)
+> +{
+> +	struct wx *wx = netdev_priv(dev);
+> +
+> +	/* Read the retained values the same way as wx_get_stats64(), so that
+> +	 * they cannot be updated while they are being gathered.
 > +	 */
 > +	spin_lock(&wx->hw_stats_lock);
+> +	rx->bytes = wx->qstats_base_rx.bytes;
+> +	rx->packets = wx->qstats_base_rx.packets;
+> +	rx->alloc_fail = wx->qstats_base_rx_stats.alloc_rx_buff_failed;
+> +	rx->csum_unnecessary =
+> +		wx->qstats_base_rx_stats.csum_unnecessary_cnt;
+> +	rx->csum_bad = wx->qstats_base_rx_stats.csum_err;
 
-[Severity: Medium]
-Can the queue counts read here be stale by the time hw_stats_lock is
-taken?
+[Severity: Low]
+The commit message says:
 
-num_rx_queues and num_tx_queues are read before the lock. The ring walk
-and the qstats_base_* values are only consistent under the lock. The new
-counts and ring pointers are also published without hw_stats_lock:
-wx_set_num_queues() sets the counts, then wx_alloc_q_vector() calls
-rcu_assign_pointer().
+    The PF-only hardware counters that have no netdev-genl attribute stay
+    available through ethtool -S, among them rdmdrop, which the driver
+    reports as rx_no_dma_resources;
 
-Consider a /proc/net/dev reader, which holds only RCU and not RTNL:
+Is that accurate for rdmdrop? wx_update_stats() adds in the
+clear-on-read WX_RDM_DRP_PKT register:
 
-CPU1
-wx_get_stats64()
-    num_tx_queues = READ_ONCE(wx->num_tx_queues);   /* 4 */
-    <preempted>
+    hwstats->rdmdrop += rd32(wx, WX_RDM_DRP_PKT);
 
-CPU2 (ethtool -L 8 under RTNL)
-wx_clear_interrupt_scheme()
-    wx_free_q_vectors()      /* folds rings 0..3 into qstats_base_* */
-wx_init_interrupt_scheme()
-    wx_set_num_queues()      /* 8 */
-    wx_alloc_q_vectors()     /* publishes rings 0..7 */
-open, traffic flows on rings 4..7
+ethtool -S labels this counter rx_no_dma_resources.
 
-CPU1 resumes
-    spin_lock(&wx->hw_stats_lock);
-    walks only i < 4, then adds the full qstats_base_*
+netdev.yaml defines rx-hw-drop-overruns as "Number of packets dropped
+due to transient lack of resources, such as buffer space, host
+descriptors etc.". rx-hw-drops also covers packets that entered the
+device but never left it.
 
-The reader leaves out the live counters of rings 4..7. Its rx/tx packets
-and bytes can then be lower than an earlier snapshot. The same happens if
-CPU1 reads 0 just after wx_free_q_vectors().
+include/net/netdev_queues.h allows get_base_stats() to report
+device-level counters that belong to no queue. sfc and bnge already
+report similar counters as hw_drop_overruns.
 
-The commit message says the ordering "keeps base plus live rings
-invariant at every instant" and that "a reader which pairs the counts
-with the base values cannot skip a ring". wx_get_stats64() is unchanged
-later in the series.
+Could wx_get_base_stats() fill rx->hw_drop_overruns from rdmdrop on the
+PF (!wx->is_vf)?
 
-wx_update_stats() already reads the counts after spin_lock(). Would moving
-these two READ_ONCE() calls after spin_lock(&wx->hw_stats_lock) be enough
-to make wx_get_stats64() match that claim?
+WX_RDM_DRP_PKT may also count drops on VF pools when SR-IOV is enabled.
+If that is the reason to leave it out, could the commit message say so
+instead? The rest of the series does not change this.
 
 [ ... ]
 
