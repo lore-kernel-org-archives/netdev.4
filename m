@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.86.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=173.37.86.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796086683;
-	b=AUJKsct6VJbhLnTJqsPmfjMWIp5+aYOmgYS7ipzWPIGqybp1CH/M8XPObmW4zR4j6lOA
-	 RpKXlorHZojW4s2ZZj5fppyKIeNGyc3sWjYj2+jlfkNcjmvwzVOsejiuVXI2gZZbU1bcd
-	 LBlh0rmeddnHrHzJJ2vwvX1m7QPLoSmZjGJ+M3yg9gII0iWjjKLBWqNavQD8viVvJLq4o
-	 lKjXCZZjKvVg4FNBcJGw1xjFfrFXxZ+UtG1onDiw0YcosaV9OddZp2dzx33+3bs0SjXa+
-	 BhcQXX/xo9Prx5Ijl03YFfaDTI2Uk7tHAnHfnFCVzoh7fGezWS8Zvqbb2z6G92bm3KA==
+	t=1796086678;
+	b=qLFwK8ei4lkUtYxe+H8z2NcpHe8/w+1xLdaefIFn4u+7OJCkTnDltX3CF5sUEe387Ob6
+	 /rdWwJV23UD1eunCBQQKLXbQtQX6FT9uwKLrGyfIuIJuoYsgdInmuygzDt67HvMpgiDr6
+	 7VTdmQp+TGTD3V3Yj9m/WIx5k0beblAWwwVaC2Ud2JAz2jkoSo/CJYqyCOKivXzxU/LT3
+	 +fS2m4r0mY3QWu5FA+HoYK/kA32vmJXdsYUXB4lHlWwyMC77+Ew0oz8jxVIhRLS3Jr3oE
+	 y2uAvhO3eBYCbqf6LaljYQz28LYzKvLJdRQ5Am3y6omYqyGLEikzYSDzVfrNunYLv7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796086678;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IPAS-Result:IronPort-Data:IronPort-HdrOrdr:X-Talos-CUID:
 	 X-Talos-MUID:X-IronPort-Anti-Spam-Filtered:X-IronPort-AV:Received:
@@ -15,86 +15,86 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Outbound-Client-TLS:X-Outbound-SMTP-Client:
 	 X-Outbound-Node;
-	bh=9ss0edCIKnU9zgS4Wbak/rgJrnTFVTwvAREDRMKwQQ0=;
-	b=4fOP+5M5qGhVKuFDdgnFPb1CiF3vtynTGsA9kerfRdiDLNqphOv7BSLwd8g5zEh2ZkG7
-	 mv4t4ooTFegcet5/7fIguzbfvjAj18SqvxNexLF75L6+yv5I0PvjG2pd9JEOUTzMDzIT2
-	 J0PWeu/KMQGmBKbR/QmpayyAmxExpqWS5ITLtID1Jgb7iCkCetLN3/9gsYd7XkL1ptaST
-	 U5C0lXzKsdLUt2pg66PF/WJPz49YIGWiHhKmO5u0+fSUcIek2COoiqtuWT5fq5E4RvvYd
-	 7+h/quD8yT3+eanf6ME4nngJ9Pym20VTU4Cxqds1yY2kWu+PM+uXCEfYGliqyzn2CwQ==
+	bh=9w2pZKTchcJIygtwpNMncfyeDceRgvb7LmvuPn/3B0Y=;
+	b=AnTS/fg9IerDHkNxhsLSVgkveofgwXQoReZGciJIJ77OOyBHnaLmNUjeFaJDjzFIaqIO
+	 EQLxkIKE5pzGizggDHyRp3236VY89bchsasCwCPew4UIqg+VFJZSYUccYShOO6IkrQoNY
+	 0PJYo/oYrFsgJnkp4pb+c+0M3fzUXpXiUDCM/ZA5a6rwwudWL8G7Dwpz0LHOmnetJiu7l
+	 YmFnMJph1SjG5ZN6SIu602ZXgqBG+7ewRsSUWTFRCCssxIjaSNNlvBgCDa59oayqJhQaF
+	 6rP0M74yoeCSI9dItzTnNMIiNPb5Teq9cFjt6VfDVaFgNxt1lL8Nwa/5j89CZI1tFKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cisco.com;
 	spf=pass smtp.mailfrom=cisco.com;
-	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=YP3x8OJ8;
-	arc=none smtp.remote-ip=173.37.86.73
-Received: from rcdn-iport-2.cisco.com (rcdn-iport-2.cisco.com [173.37.86.73])
+	dkim=pass header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=h7YBIwVP;
+	arc=none smtp.remote-ip=173.37.86.78
+Received: from rcdn-iport-7.cisco.com (rcdn-iport-7.cisco.com [173.37.86.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FA5606A33F;
-	Tue,  1 Dec 2026 00:58:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99FA5606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E46606A332;
+	Tue,  1 Dec 2026 00:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E46606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cisco.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cisco.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=YP3x8OJ8
+	dkim=pass (2048-bit key) header.d=cisco.com header.i=@cisco.com header.a=rsa-sha256 header.s=iport01 header.b=h7YBIwVP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=2729; q=dns/txt;
-  s=iport01; t=1796086682; x=1797296282;
+  d=cisco.com; i=@cisco.com; l=4861; q=dns/txt;
+  s=iport01; t=1796086677; x=1797296277;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=9ss0edCIKnU9zgS4Wbak/rgJrnTFVTwvAREDRMKwQQ0=;
-  b=YP3x8OJ8J5A3L6G5L6bbZcNm0PmfbZDJOCr48yFK6kFYisgsjsnp+6td
-   jA4hijxNjax3O6qDqX6RYSKBr1aSCzExG0K1aykJ3lUqbpj/fkWnieQvP
-   NE3nlt3brAXTAar4+weE5bBVImwwhP1AXnQviVwr7XQBuyaSz/vjaNXlI
-   Xr1X7izkGqnGugJWH5yPZl33vD5wf6/P+wST56qiaHhwOtTrZW2zf7VYN
-   Sz5tTI9+sR2YhmNgCBw021YrOIBb0nfU87Tm+XsAIOwU1QEG4+fTfM8CI
-   ePfpgB/YSVnFaD+DSTz46/NnsT/tUO5RMdVkjZGuhPoG70evChJydDULl
-   g==;
-X-CSE-ConnectionGUID: dvZfDOu+TmmBYHM2ClgEWw==
-X-CSE-MsgGUID: e2NgDRhNTdy1n3ziwmqf3Q==
-X-IPAS-Result: =?us-ascii?q?A0BGAgD2GQ5r/4//Ja1aHgEBCxIMggULghg/gVVDSYRXj?=
- =?us-ascii?q?1OCIZhKhWIUgWoPAQEBD1EEAQGFBQKOIwImNAkOAQIEAwIDAQEBAQEBAQEBA?=
- =?us-ascii?q?QEBCgEBBQEBAQIBBwWBDhOGXJATAgEDI1YQJQImAgJGEAYBEoMCgnUDuiF6g?=
- =?us-ascii?q?TKBAYR+2UuBaAELFAGBCi6FdIJuAYFxhAk7hEMnG4FJRIEVg2qEKoN1gmoEg?=
- =?us-ascii?q?xwSglaWUAk/gQIcA1ksAVUTDQoLBwVjUjMDIAoLEhIYFQIUHRIPBBYyHXAMJ?=
- =?us-ascii?q?xIpFy9YGwYFgRxzFAQTgRKBA1uBKyZdASGBBoF2AoJRggACAUZBDgdFUwklQ?=
- =?us-ascii?q?xJHJCIIEgkBExosCoEaNTwJJj8VDGcIAxoFQAIfCAINDHI5EDAcJC8FFyY8G?=
- =?us-ascii?q?weBDCcdGxcOAigGFSELbhgNSBEsNwYPGQQ9AW4HlDSCLGACEIEPJVqBFFWTQ?=
- =?us-ascii?q?oMRSY1da6ERhCuBaKAQM4QEk2aTCS6HZpB0I4I2oSpZhGqBaDyBWTMaCBsVO?=
- =?us-ascii?q?4JnUxkPji4WgRQBAZIHAb8dJjI+AQcCBw8CgXORfgEB?=
-IronPort-Data: A9a23:+cG3taDJG6anNBVW//viw5YqxClBgxIJ4kV8jS/XYbTApG9w02YCx
- 2BMXmrQb6qDYWDxeotza4ni9ksCuceAyNZgOVdlrnsFo1CmBibm6XV1Cm+qYkt+++WaFBoPA
- /02M4eGcYZsCC+G+39BC5C5xVFkz6aEW7HgP+DNPyF1VGdMRTwo4f5Zs7ZRbrVA357jXGthh
- fuo+5eBYQb+g2YuWo4pw/vrRC1H7ayaVAww5jTSVdgT1HfCmn8cCo4oJK3ZBxPQXolOE+emc
- P3Ixbe/83mx109F5gSNy+uTnuUiG9Y+DCDW4pZkc/HKbitq+kTe5p0G2M80Mi+7vdkmc+dZk
- 72hvbToIesg0zaldO41C3G0GAkmVUFKFSOuzXWX6aSuI0P6n3TEz+tcAm0RIM4k/+NdMEFrr
- 9ccJx0ycUXW7w626OrTpuhEnM8vKozveYgYoHwllW+fBvc9SpeFSKLPjTNa9G5v3YYVQrCEO
- pdfMGY0BPjDS0Un1lM/E5sinfyohXnXeDxDo1XTrq0yi4TW5FEqj+G9bYCLJrRmQ+1YxGCXi
- ljG2Vj1E0gcb86e1j+c/CmV07qncSTTHdh6+KeD3vJjnlCW7mAaFhATUVy1vb+/h1LWc99TN
- kkd6Ccyhas/7kqmSp/6RRLQiH6DpBsHc9ldCes37EeK0KW8ywWEDGEsTTNbbtEi8sgsSlQC3
- 1mFhd72RjpirLGYV1qZ67GS6ziyUQANJGUPYy4sVwYJ49D/5oo0i3rnStdlDb7wjdDvHzz06
- y6FoTJ4hLgJi8MPkaKh8jjvhT+wqpXXZhA66x+RXW+/6A59Iom/aOSVBUPz9/1MKsOdC1KGp
- nVBw5bY5+EVBpbLnyuIKAkQIIyUCz++GGW0qTZS81MJrlxBJ1bLkVhs3QxD
-IronPort-HdrOrdr: A9a23:xHCnLq08LNuvHLa5AEROYQqjBJQkLtp133Aq2lEZdPWaSL39qy
- nIppUmPH7P5gr5N0tMpTntAsO9qDbnhPxICOoqUotKIjOHhILAFugLhrcKgQeQeBEWndQw6U
- 4PSdkaNDSJNykcse/KpC+lDt0n3N6LtIqshevY0jNRaDsCUdAH0++8YTzranGfg2J9dOMEKK
- Y=
-X-Talos-CUID: 9a23:xanPem9Rbn8GeHX1eaaVv0IKKM4JVWCe8HLVCX6YLDxCTLK4dkDFrQ==
-X-Talos-MUID: 9a23:09obMgWl3y3Kkynq/DK2oj5ODsdO36i/UUZWg5QZvtCKbhUlbg==
+  bh=9w2pZKTchcJIygtwpNMncfyeDceRgvb7LmvuPn/3B0Y=;
+  b=h7YBIwVP8abBOMsA7m91VUQ2464VJw5ZrPgmy4dzEZ1rlB/MBCOAXSGs
+   K7zAkq4A33Aio6a8NBHcvzLI0Oj5r46F5X5bsIqa7RdaxIXA+Z+525/Y2
+   XKHsN45HCwSJgFRmMZoRee03g4GH62wtI/Jys8XmQBocbh2kpO6kAngQF
+   G+4dluEIfz6rR2fjSG1kLoN5AvhHPPj80u5CVX6ApjdA0F5kTk7KlD5EP
+   RgTUsC4GhgHIPeX+zZgrZooFlNfjTQMshrykJ4iwFhTDMSRY3nEk1uC4X
+   sdJ+0v8L65wcIoFvYs1yeLtDZRjWhUGxPtbID0rnNAf0PTP8LCVE+3JiD
+   w==;
+X-CSE-ConnectionGUID: lF0/WKARQEec1EJZFhjbHw==
+X-CSE-MsgGUID: m2xz701jT2yIrOFlulzRVQ==
+X-IPAS-Result: =?us-ascii?q?A0AaAAAHGw5r/4//Ja1aHAEBAQEBAQcBARIBAQQEAQGBf?=
+ =?us-ascii?q?AcBAQsBglaBVUNJhFeIG4c4giGeLIF+DwEBAQ9RBAEBhQUCjiMCJjQJDgECB?=
+ =?us-ascii?q?AMCAwEBAQEBAQEBAQEBAQoBAQUBAQECAQcFgQ4ThlyQEwIBAyMEUhAlAiYCA?=
+ =?us-ascii?q?kUBEAYBEoMCgnUDuiR6fzOBAYR+2UuBaAELFAGBCi4BhXOCbgGBcYQJO4RDJ?=
+ =?us-ascii?q?xuBSUSBFYNqgQUBgxmEAIJqBIMcEpkmCT+BAhwDWSwBVRMNCgsHBWNSMwMgC?=
+ =?us-ascii?q?gsSEhgVAhQdEg8EFjIdcAwnEikXL1gbBgWBHHMUBBOBEoEDW4ErJl0BIYEGg?=
+ =?us-ascii?q?XYCglGCAAIBRkEOB0VTCSVDEkckIggSCQETGiwKgRo1PAkmPxUMZwgDGgVAA?=
+ =?us-ascii?q?h8IAg0McjkQMBwkLwUXJjwbB4EMJx0bFw4CKAYVIQtuGA1IESwUIwYPGQQ9A?=
+ =?us-ascii?q?W4HlDSDHoEECyUmYQGBADCWXkmNXWuhEYQrgWigEDOXapMJmQgjo2lQhGqBa?=
+ =?us-ascii?q?DyBWTMaCBsVgyJTGQ+OLgsLkx0Bvx0mMj0BAQcCBw4DC4FokBGBbQEB?=
+IronPort-Data: A9a23:r/GoNKy9Ql3FhjqhDgd6t+flxyrEfRIJ4+MujC+fZmUNrF6WrkUOx
+ jEYDT2COKmLZ2Okctl/YIm+9kwE65SHy4dnHAtlr1hgHilAwSbn6Xt1DatR0we6dJCroJdPt
+ p1GAjX4BJlqCCKa/lH9aOWJQUBUjcmgXqD7BPPPJhd/TAplTDZJoR94kobVuKYw6TSCK13L4
+ 4yaT/H3Ygf/hWctaTpMscpvlTs21BjMkGJA1rABTagjUG/2zxE9EJ8ZLKetGHr0KqE8NvK6X
+ evK0Iai9Wrf+Ro3Yvv9+losWhRXKlJ6FVHmZkt+A8BOsDAbzsAB+vpT2M4nVKtio27hc+adZ
+ zl6ncfYpQ8BZsUgkQmGOvVSO3kW0aZuoNcrLZUj2CCe5xWuTpfi/xlhJEUYZcon2c9NOExD/
+ qU1CgIjbhKJp/3jldpXSsE07igiBNPgMIVavjRryivUSK54B5vCWK7No9Rf2V/chOgXQq2YP
+ JVfM2cyKk2cOHWjOX9PYH46tPyhmnjkcz5YgFmUvqEwpWPUyWSd1ZCwbYKKJI3aGZo9ckCwo
+ zjW7TuhWxMmbs2+0x2r9m+olNXxpHauMG4VPPjinhJwu3Wfz3IeDTUaXEW2pP2+hFL4Xd9DQ
+ 2QZ9jcrpLo/6GSoQ8P7Uhn+p2SL1jYcXMBVCMU55RuLx66S5ByWbkAHUzRIQN8rrsk7QXotz
+ FDht9rvCSZir/6TRG6R+6m8qS60P24eLQcqfSYOQA0Ey8PurIE6klTESdMLOKq0iMDlXDL92
+ TaHqAAgiLgJy80GzaO2+RbAmT3Ejp7EUgI4+C3JUW+/qAB0foioY8qv81ez0BpbBJySQl/Eu
+ D0PnNKTqbhQS5qMjyeKBu4KGdlF+sq4DdEVunY3d7FJythn0yfLkVx4iN2mGHpUDw==
+IronPort-HdrOrdr: A9a23:iaXe56iK+bK56gNhKNbKhgKTDnBQXvwji2hC6mlwRA09TyVXrb
+ HLoB19737JYVcqNk3I9ursBEDtexnhHNtOkOss1NSZMzUOxlHJEGgK1+KLqAEIWReOldK1vp
+ 0NT0ERMqyUMbEDt7ec3CCIV/A93dKA7Kekwc3az3trUEVWTpsI1XYeNu5eeXcGPDWvwvECZe
+ Oh2vY=
+X-Talos-CUID: 9a23:zqXDdGB9j/ouohX6Ey1JrAkrOekfS1DQxy79AX2WCWRjaKLAHA==
+X-Talos-MUID: 9a23:dZLdiwRfuMuFgOirRXTp3iFwa58x4Zj0GWEXtrsCps2WDxJJbmI=
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.27,243,1787011200"; 
-   d="scan'208";a="537185264"
+   d="scan'208";a="550769847"
 Received: from rcdn-l-core-06.cisco.com ([173.37.255.143])
-  by rcdn-iport-2.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 01 Dec 2026 00:57:55 +0000
+  by rcdn-iport-7.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 01 Dec 2026 00:57:56 +0000
 Received: from [127.0.0.1] (unknown [10.25.129.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by rcdn-l-core-06.cisco.com (Postfix) with ESMTPS id D33D0180004BB;
-	Tue,  1 Dec 2026 00:57:54 +0000 (GMT)
+	by rcdn-l-core-06.cisco.com (Postfix) with ESMTPS id C508F180004B4;
+	Tue,  1 Dec 2026 00:57:55 +0000 (GMT)
 From: Satish Kharat <satishkh@cisco.com>
-Date: Mon, 30 Nov 2026 16:57:31 -0800
-Subject: [PATCH net-next v5 1/6] net: add netif_rx_mode_schedule_update()
+Date: Mon, 30 Nov 2026 16:57:32 -0800
+Subject: [PATCH net-next v5 2/6] enic: serialize V2 VF mailbox requests
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -106,7 +106,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-b4-enic-sriov-v2-vf-receive-control-v5-1-323229a0fd0b@cisco.com>
+Message-Id: <20261130-b4-enic-sriov-v2-vf-receive-control-v5-2-323229a0fd0b@cisco.com>
 References: <20261130-b4-enic-sriov-v2-vf-receive-control-v5-0-323229a0fd0b@cisco.com>
 In-Reply-To: <20261130-b4-enic-sriov-v2-vf-receive-control-v5-0-323229a0fd0b@cisco.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -123,69 +123,152 @@ X-Outbound-Client-TLS: ANONYMOUS;unknown [10.25.129.52];TLSv1.3;TLS_AES_256_GCM_
 X-Outbound-SMTP-Client: 10.25.129.52, [10.25.129.52]
 X-Outbound-Node: rcdn-l-core-06.cisco.com
 
-Add a receive-mode scheduling helper for callers which start a new update
-after a state transition. Cancel a pending retry and reset its backoff
-before queueing the immediate update so the preceding operation's retry
-state cannot shorten the new operation's bounded retry sequence.
+The VF stores one expected reply and uses one completion for mailbox
+requests. If two VF control paths issue requests at the same time, the
+second request can replace the reply state for the first.
 
-The helper preserves address-list synchronization state. Callers which
-need to replay configuration lost by the device must unsynchronize the
-affected address lists before scheduling the update.
+Add a request mutex used only by the VF. Hold it from before a request is
+armed until its reply or timeout has been consumed. Recheck registration
+in the unregister path after taking the mutex. Clear pending state on
+send failure so a later request cannot inherit it.
 
-The first callers are added by the enic V2 VF patches later in this
-series: the administrative-MAC notification, the V2 VF set-MAC path, and
-the _enic_change_mtu(), soft-reset and hang-reset reopen paths.
+PF-side request processing is unchanged. Unsolicited PF notifications
+and their acknowledgments bypass the VF request mutex.
 
 Signed-off-by: Satish Kharat <satishkh@cisco.com>
 ---
- include/linux/netdevice.h |  1 +
- net/core/dev_addr_lists.c | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
+ drivers/net/ethernet/cisco/enic/enic.h      |  1 +
+ drivers/net/ethernet/cisco/enic/enic_mbox.c | 49 +++++++++++++++++++++++++++--
+ 2 files changed, 47 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 0325c6f2a7d1..4ff3523f9474 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -5232,6 +5232,7 @@ static inline void __dev_mc_unsync(struct net_device *dev,
- 
- /* Functions used for secondary unicast and multicast support */
- void dev_set_rx_mode(struct net_device *dev);
-+void netif_rx_mode_schedule_update(struct net_device *dev);
- void netif_rx_mode_schedule_retry(struct net_device *dev);
- int netif_set_promiscuity(struct net_device *dev, int inc);
- int dev_set_promiscuity(struct net_device *dev, int inc);
-diff --git a/net/core/dev_addr_lists.c b/net/core/dev_addr_lists.c
-index b6f25e487984..89ae77360a0b 100644
---- a/net/core/dev_addr_lists.c
-+++ b/net/core/dev_addr_lists.c
-@@ -1568,6 +1568,27 @@ static void netif_rx_mode_queue(struct net_device *dev)
- 	__netdev_work_core_sched(dev, NETDEV_WORK_RX_MODE);
+diff --git a/drivers/net/ethernet/cisco/enic/enic.h b/drivers/net/ethernet/cisco/enic/enic.h
+index a4f9f58c1adf..15f17019c076 100644
+--- a/drivers/net/ethernet/cisco/enic/enic.h
++++ b/drivers/net/ethernet/cisco/enic/enic.h
+@@ -344,6 +344,7 @@ struct enic {
+ 	 * the requester.
+ 	 */
+ 	struct completion mbox_comp;
++	struct mutex vf_mbox_request_lock; /* serializes VF request lifetimes */
+ 	spinlock_t mbox_state_lock;	/* protects expected reply state */
+ 	u64 mbox_expected_msg_num;
+ 	u8 mbox_expected_reply;
+diff --git a/drivers/net/ethernet/cisco/enic/enic_mbox.c b/drivers/net/ethernet/cisco/enic/enic_mbox.c
+index a1f8138d0bbd..d1b6f13c8002 100644
+--- a/drivers/net/ethernet/cisco/enic/enic_mbox.c
++++ b/drivers/net/ethernet/cisco/enic/enic_mbox.c
+@@ -226,6 +226,32 @@ static int enic_mbox_wait_reply(struct enic *enic, unsigned long timeout_ms)
+ 	return err;
  }
  
-+/**
-+ * netif_rx_mode_schedule_update() - schedule a new receive-mode update
-+ * @dev: network device
-+ *
-+ * Cancel any pending retry and reset its backoff before scheduling an
-+ * immediate receive-mode update. This does not reset address-list
-+ * synchronization state. Callers which need to replay lost device state must
-+ * unsynchronize the affected address lists before scheduling the update.
-+ *
-+ * Context: sleepable. The caller must hold the device operations lock, or
-+ * RTNL for a device which still uses RTNL-compatible operations.
-+ */
-+void netif_rx_mode_schedule_update(struct net_device *dev)
++static void enic_mbox_vf_request_start(struct enic *enic)
 +{
-+	might_sleep();
-+	netdev_assert_locked_ops_compat(dev);
-+	netif_rx_mode_cancel_retry(dev);
-+	netif_rx_mode_queue(dev);
++	mutex_lock(&enic->vf_mbox_request_lock);
++	reinit_completion(&enic->mbox_comp);
++	spin_lock_bh(&enic->mbox_state_lock);
++	enic->mbox_expected_msg_num = 0;
++	enic->mbox_expected_reply = 0;
++	spin_unlock_bh(&enic->mbox_state_lock);
 +}
-+EXPORT_SYMBOL_GPL(netif_rx_mode_schedule_update);
 +
- static void netif_rx_mode_retry(struct timer_list *t)
++static void enic_mbox_vf_request_abort(struct enic *enic)
++{
++	lockdep_assert_held(&enic->vf_mbox_request_lock);
++	spin_lock_bh(&enic->mbox_state_lock);
++	enic->mbox_expected_reply = 0;
++	enic->mbox_expected_msg_num = 0;
++	spin_unlock_bh(&enic->mbox_state_lock);
++	mutex_unlock(&enic->vf_mbox_request_lock);
++}
++
++static void enic_mbox_vf_request_finish(struct enic *enic)
++{
++	lockdep_assert_held(&enic->vf_mbox_request_lock);
++	mutex_unlock(&enic->vf_mbox_request_lock);
++}
++
+ int enic_mbox_send_link_state(struct enic *enic, u16 vf_id, u32 link_state)
  {
- 	struct net_device *dev =
+ 	struct enic_mbox_pf_link_state_notif_msg notif = {};
+@@ -631,6 +657,7 @@ int enic_mbox_vf_capability_check(struct enic *enic)
+ 	u32 version;
+ 	int err;
+ 
++	enic_mbox_vf_request_start(enic);
+ 	WRITE_ONCE(enic->pf_cap_version, 0);
+ 	req.version = cpu_to_le32(ENIC_MBOX_CAP_VERSION_1);
+ 
+@@ -638,11 +665,14 @@ int enic_mbox_vf_capability_check(struct enic *enic)
+ 					ENIC_MBOX_VF_CAPABILITY_REQUEST,
+ 					ENIC_MBOX_VF_CAPABILITY_REPLY,
+ 					&req, sizeof(req));
+-	if (err)
++	if (err) {
++		enic_mbox_vf_request_abort(enic);
+ 		return err;
++	}
+ 
+ 	err = enic_mbox_wait_reply(enic, 3000);
+ 	version = READ_ONCE(enic->pf_cap_version);
++	enic_mbox_vf_request_finish(enic);
+ 	if (err) {
+ 		netdev_warn(enic->netdev,
+ 			    "MBOX: no capability reply from PF\n");
+@@ -664,15 +694,19 @@ int enic_mbox_vf_register(struct enic *enic)
+ 	bool registered;
+ 	int err;
+ 
++	enic_mbox_vf_request_start(enic);
+ 	WRITE_ONCE(enic->vf_registered, false);
+ 
+ 	err = enic_mbox_vf_send_request(enic, ENIC_MBOX_VF_REGISTER_REQUEST,
+ 					ENIC_MBOX_VF_REGISTER_REPLY, NULL, 0);
+-	if (err)
++	if (err) {
++		enic_mbox_vf_request_abort(enic);
+ 		return err;
++	}
+ 
+ 	err = enic_mbox_wait_reply(enic, 3000);
+ 	registered = READ_ONCE(enic->vf_registered);
++	enic_mbox_vf_request_finish(enic);
+ 	if (err) {
+ 		netdev_warn(enic->netdev,
+ 			    "MBOX: VF registration with PF timed out\n");
+@@ -692,16 +726,24 @@ int enic_mbox_vf_unregister(struct enic *enic)
+ 
+ 	if (!READ_ONCE(enic->vf_registered))
+ 		return 0;
++	enic_mbox_vf_request_start(enic);
++	if (!READ_ONCE(enic->vf_registered)) {
++		enic_mbox_vf_request_finish(enic);
++		return 0;
++	}
+ 
+ 	err = enic_mbox_vf_send_request(enic,
+ 					ENIC_MBOX_VF_UNREGISTER_REQUEST,
+ 					ENIC_MBOX_VF_UNREGISTER_REPLY,
+ 					NULL, 0);
+-	if (err)
++	if (err) {
++		enic_mbox_vf_request_abort(enic);
+ 		return err;
++	}
+ 
+ 	err = enic_mbox_wait_reply(enic, 3000);
+ 	registered = READ_ONCE(enic->vf_registered);
++	enic_mbox_vf_request_finish(enic);
+ 	if (err)
+ 		return err;
+ 	if (registered)
+@@ -719,6 +761,7 @@ void enic_mbox_init(struct enic *enic)
+ 	 */
+ 	if (!reinit) {
+ 		mutex_init(&enic->mbox_lock);
++		mutex_init(&enic->vf_mbox_request_lock);
+ 		init_completion(&enic->mbox_comp);
+ 		spin_lock_init(&enic->mbox_state_lock);
+ 		enic->mbox_msg_num = 0;
 
 -- 
 2.43.0
