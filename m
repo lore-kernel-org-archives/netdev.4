@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129048;
-	b=b7N4bDSyqjH4g2hM4hLGsP06aFP7eDTs7DxgDPQWp9WjYv1dPleGvmcJwawf6tU4mdh0
-	 DK2DjDdE3thmRuQ9m9ZBe8Ih1/I9x5qykfRfmeALmpcZ3sFhP/by1vJbJrp61SAjtBT0r
-	 MXScdgg7vRMM/UvcIbN/sBFH7X9M5fPXQS2yLqtpWfElx0vr0ZyoTARHZJQBMDdOyn7LZ
-	 8SgkDmL4A+vwhdCrJ2fqZ+rCA2e1YR1aLUQKv9hzx42oWZ7naOL4yVJ37ejsin7WIu0cQ
-	 lZyST1gA39qGHKlOqwrBae/K50dtatIPmmgsy5hSKEO+B25O/ms+wztdCJ5CIjFLvDQ==
+	t=1796129049;
+	b=tgrAmcrOAMM4dRbZyquWSPUw/12ARJmQyROmhiDTOektb9LZa7NxBLCCXbylq+R0cVaZ
+	 t1bEavzPmmecqCUUeaZI66/YKO0/KsYeS4tDQcpVpeSZ+4dpJfyezwcIiKIuCV/RXmk3k
+	 muxOuGuwlTA61tG6i9ESqU9FQNdgy5InuSIHEkvugiZOSw3oMUa8PI6To9SVWmU3J4LXS
+	 O3pSJMtCcmFb4PbjnkOlpjIZNZNrF7cOFnhWF2dmHk8i8VVeZ4BUxenwYu9/2pYINhL8r
+	 yH6r9/+LJMdfLqXEKvwP1cU08CysrR2Pjl6Y/BRu0QCLZ6QxOtbc2MaDwFsOV0v1xPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129049;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:Received:From:To:CC:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy;
-	bh=ghTBPr6KAR++h8XkmhxStVjzFmJ8e6YTFMBn4ML3CEs=;
-	b=qmKIZ37Rl8ZNSXkZsNx0gdnDZ101w0OtJifZWUlms9iB3SL4wTTghh3h/muM0tMZdM3k
-	 byL5JAryf6WDyfShlpOHM1n6fxucF4BcSpLKtuzlZmbagD3KyJlrH+9RoBNtJfcUx2Zvz
-	 5xcgnhTsL8v7707z1t8wDuJRKPXWdDUaNC6qSyFnKIin+Bauh8rrruSblkARHVURendKD
-	 5WpXjWRMmzrVLkz/Ku3ju/TsiHtGc7A++njlWP9XaCBFrwnGLdB0vWhKd3qj9jbCrRYar
-	 tf8PGIXd/jj7o68VKkAqLi9awOHvqfwtbnKElSslF2WzzoK9ZfxyrvefX15eQEW3EAw==
+	bh=DCCIXdYM4ZtYykyaMpkjMVXxISfrFcojSpEg7vcw/iU=;
+	b=l0a2qmpK1ImcmzC0Z82cJLoPKEaMU+cKWLdRVeiBvEjGq40Oo3H8/ahwF0nv2vy8MN8s
+	 cGe33u0AvP+6yE4lKVnhWHgKMwGbUgowQkcfoWwSsoCknQ7B3mKJ5hzmx3sdopcPLj5Oa
+	 p0zL4IMTRDoV0IjIkAE6nXVPS+Xeu7MOVRd2k+NQQ4CMjADmN+y7HdGMI/P18hA7Wzes0
+	 YYMr92khnsh8mUZ7pnljG8SJy0H2gVuKe/buldrsurSkIq5D7T678LC3KNNGaxapDOn2k
+	 c9lAnlvgaJ0p183COGG+ZsYF1xGtSEQ8AsyBzXAHENQep2DY8BI5R4UPg2JceES2l4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=secunet.com;
 	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="j//wziOP";
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=WU1yzWza;
 	arc=none smtp.remote-ip=62.96.220.36
 Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA9A606A696
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CA9A606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B084E606A332
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B084E606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=j//wziOP
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=WU1yzWza
 Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id BC8B8207FC;
-	Tue,  1 Dec 2026 13:44:06 +0100 (CET)
+	by mx1.secunet.com (Postfix) with ESMTP id 73ECB204D9;
+	Tue,  1 Dec 2026 13:44:07 +0100 (CET)
 X-Virus-Scanned: by secunet
 Received: from mx1.secunet.com ([127.0.0.1])
  by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id st1IO7tMblH8; Tue,  1 Dec 2026 13:44:05 +0100 (CET)
+ with ESMTP id 4Ole5VWIc6oQ; Tue,  1 Dec 2026 13:44:06 +0100 (CET)
 Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id D6601204D9;
-	Tue,  1 Dec 2026 13:44:05 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com D6601204D9
+	by mx1.secunet.com (Postfix) with ESMTPS id B4F342080B;
+	Tue,  1 Dec 2026 13:44:06 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com B4F342080B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796129045;
-	bh=ghTBPr6KAR++h8XkmhxStVjzFmJ8e6YTFMBn4ML3CEs=;
+	s=202301; t=1796129046;
+	bh=DCCIXdYM4ZtYykyaMpkjMVXxISfrFcojSpEg7vcw/iU=;
 	h=From:To:CC:Subject:Date:In-Reply-To:References:From;
-	b=j//wziOPsR61uIEfd62gyq210HKu1caprGWA57PGxbxJTQUeDWUpHUywywjuCXmnf
-	 UTSTFcCstkVmX1m+IvFe71ghxfV4omkQkyjOClp/wL2iJuZizeDRGbez/AGr6Dejq6
-	 rY/LIc35bWAXYfFKcZUkA6/Y/FyNX3fWi5pbGxqM2In+eZ0YfXFwVtzoA8ab1uoxZG
-	 fe84QDQx4ErwWjtaW6CXWn++Q1GVQwzHSAnAUmQlX8URxMvlO2DDFh4yon826iYrl9
-	 iJlggIfYQJDGd4YZD2pyGZIHDcEPULM965gfvpQ3ejwuW0J2CkHed2VsTN4eylQ8Mu
-	 ovJfRg9mLWa0A==
+	b=WU1yzWzarjEOgdJTfq2hreGXJCgAvPav6P+CErCJg8BhWOihCLtgdkI4M9IaP7xwr
+	 HPw1UGDG1SgULS7fGTiLOcmGmTuSNH6nlr3MhZjuN/p7h5Bo9PDBcmdP+BOoIwEE+w
+	 BhKCutNltOtRrJ/QD0o5e6b85/h34q1BPbXmzgrswYmF44LPsGG5XijFJJVohmufYy
+	 HycOrM7dYP4t6B0oETXOa6tQpeK0/NsW3dQ0sQvyjjy3Udz41mAnOCfL4ySZUAySXB
+	 DuCRUwUyHlPuP+jQsAQxipSEhwCztpPfZs1CSlAJi7PytPHfWuGTbrQamcc/Jl46nl
+	 ouOBrfDRmuJrw==
 Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Tue, 1 Dec
- 2026 13:44:05 +0100
-Received: (nullmailer pid 1165806 invoked by uid 1000);
+ 2026 13:44:06 +0100
+Received: (nullmailer pid 1165822 invoked by uid 1000);
 	Tue, 01 Dec 2026 12:43:56 -0000
 From: Steffen Klassert <steffen.klassert@secunet.com>
 To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>
 CC: Herbert Xu <herbert@gondor.apana.org.au>, Steffen Klassert
 	<steffen.klassert@secunet.com>, <netdev@vger.kernel.org>
-Subject: [PATCH 13/22] xfrm: iptfs: force a dst reference before queueing an skb
-Date: Tue, 1 Dec 2026 13:41:39 +0100
-Message-ID: <20261201124252.1163254-14-steffen.klassert@secunet.com>
+Subject: [PATCH 17/22] xfrm/compat: pass on the translated length of a socket policy
+Date: Tue, 1 Dec 2026 13:41:43 +0100
+Message-ID: <20261201124252.1163254-18-steffen.klassert@secunet.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201124252.1163254-1-steffen.klassert@secunet.com>
 References: <20261201124252.1163254-1-steffen.klassert@secunet.com>
@@ -86,61 +86,97 @@ Content-Type: text/plain
 X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
  (10.32.0.171)
 
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+From: Andrii Tereshchenko <opensource@andrii.net>
 
-iptfs_output_collect() is the dst->output hook and runs under the
-caller's RCU read lock. It queues the skb and sends it later from the
-iptfs hrtimer. The skb may still carry a noref dst, e.g. one set by
-__ip_queue_xmit() via skb_dst_set_noref(). Once the RCU section ends,
-nothing keeps that dst alive.
+xfrm_user_policy() compiles a 32-bit task's translated socket policy
+with the untranslated length, 4 bytes short, so the policy loses its
+last template: an ESP-required socket policy then sends in clear
+text. Have the translator return the translated length.
 
-When the timer fires, xfrm_output_one() calls skb_dst_force() outside
-any RCU section:
+Made with an AI coding assistant, reviewed by the submitter.
 
-  WARNING: include/net/dst.h:326 at xfrm_output_resume+0x41d9/0x64e0
-  Call Trace:
-   xfrm_output_one net/xfrm/xfrm_output.c:549 [inline]
-   xfrm_output_resume+0x41d9/0x64e0 net/xfrm/xfrm_output.c:597
-   iptfs_output_queued net/xfrm/xfrm_iptfs.c:2325 [inline]
-   iptfs_delay_timer+0x3803/0x4310 net/xfrm/xfrm_iptfs.c:2362
-   __run_hrtimer kernel/time/hrtimer.c [inline]
-   __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c
-   hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2153
-   handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
-
-The warning also means the queued skb may point to a dst that has
-already been freed.
-
-Take a reference with skb_dst_force() while still under RCU, as other
-deferred xmit paths do, and drop the skb if its dst is already gone.
-
-Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-Reported-by: syzbot+622de7e1f18a30fc404a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=622de7e1f18a30fc404a
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Fixes: 96392ee5a13b ("xfrm/compat: Translate 32-bit user_policy from sockptr")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 ---
- net/xfrm/xfrm_iptfs.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ include/net/xfrm.h     |  2 +-
+ net/xfrm/xfrm_compat.c | 18 ++++++++++++++----
+ net/xfrm/xfrm_state.c  |  2 +-
+ 3 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 0313a43aa8a9..3fff835497b9 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -1914,6 +1914,13 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
- 			continue;
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 1866e5a3b911..5fbb73474e32 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2331,7 +2331,7 @@ struct xfrm_translator {
+ 			struct netlink_ext_ack *extack);
+ 
+ 	/* Translate 32-bit user_policy from sockptr */
+-	int (*xlate_user_policy_sockptr)(u8 **pdata32, int optlen);
++	int (*xlate_user_policy_sockptr)(u8 **pdata32, int *optlen);
+ 
+ 	struct module *owner;
+ };
+diff --git a/net/xfrm/xfrm_compat.c b/net/xfrm/xfrm_compat.c
+index 670e3512fc09..af5cb36d691e 100644
+--- a/net/xfrm/xfrm_compat.c
++++ b/net/xfrm/xfrm_compat.c
+@@ -642,16 +642,25 @@ static struct nlmsghdr *xfrm_user_rcv_msg_compat(const struct nlmsghdr *h32,
+ 	return h64;
+ }
+ 
+-static int xfrm_user_policy_compat(u8 **pdata32, int optlen)
++static int xfrm_user_policy_compat(u8 **pdata32, int *optlen)
+ {
+ 	struct compat_xfrm_userpolicy_info *p = (void *)*pdata32;
+ 	u8 *src_templates, *dst_templates;
+ 	u8 *data64;
+ 
+-	if (optlen < sizeof(*p))
++	/* The 64-bit layout only adds tail padding, and the templates
++	 * after it are the same in both layouts.
++	 */
++	BUILD_BUG_ON(sizeof(struct xfrm_userpolicy_info) -
++		     sizeof(struct compat_xfrm_userpolicy_info) != 4);
++	BUILD_BUG_ON(offsetof(struct xfrm_userpolicy_info, share) !=
++		     offsetof(struct compat_xfrm_userpolicy_info, share));
++	BUILD_BUG_ON(__alignof__(struct xfrm_user_tmpl) > 4);
++
++	if (*optlen < sizeof(*p))
+ 		return -EINVAL;
+ 
+-	data64 = kmalloc_track_caller(optlen + 4, GFP_USER | __GFP_NOWARN);
++	data64 = kmalloc_track_caller(*optlen + 4, GFP_USER | __GFP_NOWARN);
+ 	if (!data64)
+ 		return -ENOMEM;
+ 
+@@ -660,10 +669,11 @@ static int xfrm_user_policy_compat(u8 **pdata32, int optlen)
+ 
+ 	src_templates = *pdata32 + sizeof(*p);
+ 	dst_templates = data64 + sizeof(*p) + 4;
+-	memcpy(dst_templates, src_templates, optlen - sizeof(*p));
++	memcpy(dst_templates, src_templates, *optlen - sizeof(*p));
+ 
+ 	kfree(*pdata32);
+ 	*pdata32 = data64;
++	*optlen += 4;
+ 	return 0;
+ }
+ 
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index f4a4ddaeb9b3..eb984ed11888 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -3115,7 +3115,7 @@ int xfrm_user_policy(struct sock *sk, int optname, sockptr_t optval, int optlen)
+ 			return -EOPNOTSUPP;
  		}
  
-+		/* The queued skb outlives our RCU section, so pin its dst. */
-+		if (!skb_dst_force(skb)) {
-+			XFRM_INC_STATS(net, LINUX_MIB_XFRMOUTERROR);
-+			kfree_skb(skb);
-+			continue;
-+		}
-+
- 		/* Enqueue to send in tunnel */
- 		ok = iptfs_enqueue(xtfs, skb);
- 		if (!ok)
+-		err = xtr->xlate_user_policy_sockptr(&data, optlen);
++		err = xtr->xlate_user_policy_sockptr(&data, &optlen);
+ 		xfrm_put_translator(xtr);
+ 		if (err) {
+ 			kfree(data);
 -- 
 2.53.0
 
