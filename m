@@ -1,85 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136346;
-	b=wiKnBNC/46UhcV8yWoYOsLXIgtWREGyGapr9qge7lj1O2Pn8tKa1R3lXAx+/0CuTmr/a
-	 jLiTozw3dJivj5ANTAxXiTGfPptwIwAGxyMyFAMnPX6+9ajPsZqsCBMNGCVbIq2UzURy8
-	 MUED37RjpAuROmJkWTNUl/2etlxfdwbuoSKrSxXo1eUygKRS9WzcPaHvV5wJqU3Vqv67p
-	 SpaUw18TuGWFzV9UKLD5fu2w/g5pqZHAM3UTxiHZ32m1BNiWP7I+4Z1oysKxchFc/m/rc
-	 M0S0PYyy32PgFjVo/mDhcQpXyTMcVhLJaKpVjoKMQDNkjKmuqdFynqi6aa90DuQaIUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136346;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=vMGZM3IXca8njoRUnK4jnT7mGR61ITv04X5+V0+N7a0=;
-	b=QdxE0OH8HITQsBsbc3jD7jBZEbspz5Jnoa7zY2pOrRehqkJnQYEqhkBdF+HbwQyqiMhb
-	 4BqvFDVzUwvK+SOaURHGPwcKq81Z2heu6tUQvks/aidRxyU74AV3f5YNwE+36MIGEqI+d
-	 YZppIWiKKeuO7VWVG6+JZVnh+tumd4Qn2qjsGX+fIXH92nGDI3MJFrHKYZFzxaEk6QFa7
-	 PfClpwTQanHMqWg/cJIxQzlNJ1dGxDzBvtKhDK5NVDDH+P8rtbU+gnlEX58tv+a451Dfs
-	 lZZLC/IqfLIignw+R0JMZGLQ0DTo6Dp41YTTBjw6YLpwVWs9co8/mfBFLaqe637sVcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DXCVZSBo;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796136634;
+	b=NaYDact9Z88P/71Bl7GgJfYBUKru/qpe4rf8Qdr3JjWdP13grIBjJ8kmPg6hltvumS54
+	 YMniX3YqViKknM/CAMWRWJ/WDyf6+v94ZtzOK3YNONy+A+H63KwYlP6Hmj7sUPtIWjQgR
+	 I+MlzEhdpOn7nvclsFRfFueOCitPslNEoOqEKxGmuijEobW8bMn3TrYJg4VcaapX8UNuW
+	 5FCLDPVq20OT3RqybKFbN4knxhDNSDembRCVNfMvJq0KSrc5R0pQD49J4Z6KhQMLqyBoI
+	 cjPn3gUGSGBX68XEuSv+MX8/OhVjHh/gjfd1OIfBr9PaX6FVeyJtlYtVQ/SdYhjT7yg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136634;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=npKqXSPkaIBwAcVDnozTmY/h16yGYp5Q+mHZA3ek+lA=;
+	b=wQd0rnKXV1J2mgBphLRkgwi9xuDofIcb/Ariwjun1s3bSpGIF95a0K5cepaIRmHOqan+
+	 1rkpajqM6O+CkWBLsrwb/DvtkNwHWhFjlr1l4/i9yWOS5O9/D+J5t64uq3tBNEWNrCODn
+	 L/c3fifBt3V2/Y2IWShsS8N6YZi2e7GrGknwKLnm51A8CsyV9AkDJ7Nei3TPuzfMqb1lj
+	 Ak7QzF2D3+YmRedgJ4V7hpHdNiqea2rrhDcuugOVyxzqfcCpuqd4uqIyOpPFD2QxwDE6M
+	 3cVXiOu1wm4drIZUWHONHXaq12JzlJ5Fq9AGgzVrPJvG3W4SRnlmC4C+Mn5M422VsNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="FSia/Xv8";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64C1606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:45:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A64C1606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394FB606A325;
+	Tue,  1 Dec 2026 14:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 394FB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DXCVZSBo
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38699cf08dfso16388299eec.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 06:45:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796136345; x=1796741145; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vMGZM3IXca8njoRUnK4jnT7mGR61ITv04X5+V0+N7a0=;
-        b=DXCVZSBoAPAXNNuNyO7+gdvwpujVGaPqkRIaFov5Sj0Yb/LuRLk3utvJ9S78HnKTyY
-         OeuysplYbc9BFL22pzz5smZobqlvLDiEyf85aFoX1m6hg4uWWJpY+DZcY60ftL9F2NVe
-         9+10JiWuOdGGf6mOG4bxCUtamQso7EpysJNVw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796136345; x=1796741145;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=vMGZM3IXca8njoRUnK4jnT7mGR61ITv04X5+V0+N7a0=;
-        b=grX2BopsgyPlrNdMtH/J2xGIq7aluhGwvj33Jbv37r1qbRwFPlfq3iz7g2bus3IeGa
-         4yJrOqRxfdK5UmKTMqii7XGTWHJMbwxrCFCYpWdI+eYVI0WCTBf4PCuZ5tJntDLTtvL6
-         D46EQpxA3QKTWF1RLNbC1NYNKBwuaw0nxMop2zsxCv/teSQe6qtQuhijCWH5/X1l1Rfi
-         mClq9EMJohO6l2/f/NR7FYMj0asG4QQglGLYBfatSZMq5eEXXFZQR7AnjgK30ziopoy7
-         flXjCH4BJv3URzRYh5EnIN5td3pZ1/Dy82arnnldOrQzZBpV89EpnoG3KaTwf/ivv6Av
-         uUOg==
-X-Forwarded-Encrypted: i=1; AL+hErHxs0AiZL5JPsztUH22LL/x+XjxTiXfWZqeIPGl0GPsIaPLjwKYaqZNBV5KxCblqibZygBOoFY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kqDyAoAZ+hyp2AFY0aCKVwUk0noxWUvvkSn+E0nfqM9wygtsN
-	Wp3VqVVuonMg5VIj32SVgIiUtas5p/3oo01lSVwF5Pp/Xa+BK7aPAhmujYMVdKeYXA==
-X-Gm-Gg: AZFdTZfpTJCpzKynD2V5aVuG5IG8+p6ACEPh0JbXyNdDklh44Zs1fLc1VvY+6qi9Kfb
-	urjBCO59fWpDsjfbKxJycOWhbYZKSH/95RAVHLsuPE4U3XQ4yRxatxA6vhFKsoYsMYGmW+51xHD
-	/7rmXv/XOaHl3mMjSxkQU2Ss7uxuqWHLyJzuPV8h4Qpe//pFTvpskstgKUSstahaGnzlA5gSfYl
-	Qn9KOGTinpJPVFV4SEIROS1jdqedwKbakj+krDhowYBv/8fWqj+o6erHZA0K6mKUXWAR1H18k/e
-	A7NCuUMIfutauNEOEDz0XkLrTQl9bNk3TFE9j+NUXtj5VTZm9EDYWwDb1DCG6CuW/r2yTEqN9fZ
-	VrJxGPYsiBSNCIpi6K9RY7Bsp0ScIomPAeOYXkbg43WUePfQqjFWW/fNYHwCkSbyE8A8FE3VrTn
-	UMOwb+cer9bY8w5vbvR49YAKoyIR+wFVKuAXcGwS4iIEqkiIGOiiQegcXlZlHB+B99QyJQ482Gr
-	/PGoOB0uRfxOjYSun7KvLbsBXZxfHYDASNITYJp2R6FHGVXvTNLW+Zh+RGcr6YZhETnJVxamNK5
-	i1OLJvEluD0B2J13FVVSxesYrHPy/yFEXD7sn6QmMpEb5Za/UlV4wQRs2LOlbXJxrrqzUCzPihl
-	9q/jo2NOa3V0pO3I=
-X-Received: by 2002:a05:693c:87d1:20b0:386:a816:ca16 with SMTP id 5a478bee46e88-386a816ce29mr25508960eec.15.1796136344698;
-        Tue, 01 Dec 2026 06:45:44 -0800 (PST)
-Received: from yuanhsinte.c.googlers.com (55.239.81.34.bc.googleusercontent.com. [34.81.239.55])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm71009234eec.17.2026.12.01.06.45.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:45:44 -0800 (PST)
-From: Hsin-Te Yuan <yuanhsinte@chromium.org>
-Date: Tue, 01 Dec 2026 14:45:10 +0000
-Subject: [PATCH net v2] r8152: do not (un)register the PM notifier under
- RTNL
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FSia/Xv8
+Received: from pengutronix.de (p20030102af17cb00c4330b233ae7cbb8.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:c433:b23:3ae7:cbb8])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0D48C200883;
+	Tue, 01 Dec 2026 15:50:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796136627;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=npKqXSPkaIBwAcVDnozTmY/h16yGYp5Q+mHZA3ek+lA=;
+	b=FSia/Xv8tiuDMEGoA1/fhq7o0dSW7d26bDqM7/S3f3ydumhyA/neKklhj8OXMsFqOKQYZ5
+	MhLnnt4fH8ZMuErMJUEGV77iCQ5+0hoyILuCMSite6jDFKgordECUEz7ThA3Wwz2aRtLU8
+	JlVuqAyaRU6IJPtFBm55URXxwkVgapf6QuOKtSj+tBWXrth+x6h7z0RI4lcaK8nYHS8T6w
+	I2GRUyRrlICairpP7CZv3DB9VJ2e6in0YGITTMr9WCosfh+HRFbMNvSKau0VjcAzZtStg9
+	5RDXQMxnrqnC3Yj7ZL30HzAqOaAJAB2/ldSu0VjgfgiS+Y4lq7696k//ERp4PQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796136627;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=npKqXSPkaIBwAcVDnozTmY/h16yGYp5Q+mHZA3ek+lA=;
+	b=Qd+s02GcVBDWXk2bTILjH8aOpF0LQ5k92uGYUNjnv64Uw/bW6AHntoZTcTXFQsDZaAHy6d
+	i3x6QFQqcl7nNlGnCrlJzXpjdQpVdNvawWiF2sdbE1gBoFNJRom8yCKTgMH3ak0x6jH3Of
+	bxCia2CMV/BO83CdimK0NnUktCITE2wy3S3kH4ZOOzaWKR96hXQ3PYXstCTNOzGUZlkCkn
+	MI7miMT2RN2fDMRDR47T8mrakWQUJp/cp3b4KzAwBhNzsuGpJuBJlNC9gt682vYgLn0VA2
+	py9knKSsRRrlnNqRkOsaStwsvrYRjZ9D9euRya7bimEpWR+x+ie621s+AVys8w==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796136627; a=rsa-sha256;
+	cv=none;
+	b=H8dkDmsHBuvhCThpc8BnVNR4/l7o/gTfRco/jIfUmOpokXA34oFebCLWImbDHBHrf7afEF
+	OvoLCtI814FBTLvlhmxtArARFnAqgbD7ewb8RxlBuhOgW1FuvmitQ9+oZeQHnIgnKW5Iph
+	WpNhg9KrWHc9AWC3MMbSp6C3XmWcyc3bkw4YVXxsvkbJg3zrbZ2N1zm8ZijEkvHLsJW5FP
+	zULD7zUyk//1SKNAqSM7vgBOkWQhNU8llCsXebjbElKRHpvpAtZBmqIJX6N/aGrem63EK3
+	8esmm01XuaaKQwQiDBGPfUzYZU1lhu8A6o3Vz0Iupt+YwJZ1N22j62urFljfuA==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	linux-can@vger.kernel.org,
+	kernel@pengutronix.de
+Subject: [PATCH net 0/3] pull-request: can 2026-12-01
+Date: Tue,  1 Dec 2026 15:46:09 +0100
+Message-ID: <20261201145025.2264811-1-mkl@pengutronix.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,228 +87,56 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-r8152-pm-notifier-rtnl-v2-1-38bae73975dc@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAHXdDmsC/4WNQQqDMBBFryKz7hQnomm78h7FheioA5rIJIQW8
- e4NXqDL9z///QMCq3CAV3GAcpIg3mUwtwKGpXczo4yZwZSmITIV6oNqg/uGzkeZhBU1uhVt87R
- 1z7aZ7Ah5vCtP8rnEb3AcocvhIiF6/V5nia7qnzcRElbEJVFvmGtqZ+/nle+D36A7z/MHEA0Z1
- MIAAAA=
-X-Change-ID: 20261123-r8152-pm-notifier-rtnl-76975ae76f7d
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- hayeswang <hayeswang@realtek.com>
-Cc: linux-usb@vger.kernel.org, netdev@vger.kernel.org, 
- Hsin-Te Yuan <yuanhsinte@chromium.org>
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 8bit
 
-If an r8152 Ethernet adapter is plugged or unplugged as a device goes to
-sleep, the suspend attempt and every task waiting on RTNL can deadlock,
-leaving the device unable to wake up.
+Hello netdev-team,
 
-In commit 5ee3c60c8d3b ("r8152: fix the wake event"),
-register_pm_notifier() and unregister_pm_notifier() were added to
-rtl8152_open() and rtl8152_close(), the .ndo_open and .ndo_stop handlers,
-which run under RTNL and take the PM notifier chain rwsem
-(pm_chain_head.rwsem) for writing. During suspend or hibernation, the PM
-core holds that rwsem for reading while calling wg_pm_notification()
-(registered in wg_device_init()), which takes rtnl_lock() unless
-CONFIG_PM_AUTOSLEEP or CONFIG_PM_USERSPACE_AUTOSLEEP is enabled:
+this is a pull request of 3 patches for net/main.
 
-  Task A (open or close)            Task B (suspend or hibernate)
-  rtnl_lock()                       down_read(&pm_chain_head.rwsem)
-  rtl8152_open() / rtl8152_close()  wg_pm_notification()
-    (un)register_pm_notifier()        rtnl_lock()
-      down_write(&pm_chain_head.rwsem)
+All patches target the J1939 CAN protocol.
 
-Register the notifier in rtl8152_probe_once(), and unregister it in
-rtl8152_disconnect() and in the probe error path, outside RTNL.
+Felix Hoffmann's patch avoids address-claim timer deadlock.
 
-rtl8152_close() previously relied on unregister_pm_notifier() to wait
-for a runtime resume started by rtl_notifier(). Without that barrier, a
-concurrent runtime resume can race with the teardown in rtl8152_close()
-once it passes the netif_running() check in rtl8152_runtime_resume():
+A patch by Piyus Kedia fixes a potential NULL pointer deref.
 
-  Task A (close)                   Task B (runtime resume)
-  __dev_close_many()               rtl8152_runtime_resume()
-                                     netif_running() == true
-    clear __LINK_STATE_START
-    rtl8152_close()                  autosuspend_en(tp, false)
-      clear WORK_ENABLE / kill URB
-      napi_disable(&tp->napi)
-                                     napi_disable(&tp->napi) /* spins */
-      usb_autopm_get_interface()   /* waits for Task B */
+The last patch is by Hui Peng and fixes the return value of the
+setsockopt() callback.
 
-If Task A disables NAPI first, Task B spins forever in napi_disable()
-while Task A blocks in usb_autopm_get_interface() waiting for the resume
-to finish under RTNL. Conversely, if Task B runs set_bit(WORK_ENABLE)
-and usb_submit_urb(tp->intr_urb) after Task A's usb_kill_urb(), Task A
-later frees tp->intr_buff in free_all_mem() while the interrupt URB is
-still active.
+regards,
+Marc
 
-Call usb_autopm_get_interface() at the start of rtl8152_close() instead
-of in the middle of it, as usbnet_stop() does, so that any runtime
-resume or suspend in progress completes before teardown begins and none
-starts until the reference is dropped.
+===
 
-Count the runtime PM references that rtl_notifier() takes, drop one at
-a post event only if one is held, and drop what is left right after
-unregister_pm_notifier(). Otherwise an adapter probed or removed between
-the prepare and post events would drop a reference it never took or
-never drop one it took. It is a counter rather than a flag because
-PM_SUSPEND_PREPARE can arrive between PM_HIBERNATION_PREPARE and
-PM_POST_HIBERNATION while /dev/snapshot is open. System suspend now
-also resumes an autosuspended adapter whose interface is down, which
-rtl8152_runtime_resume() handles.
+The following changes since commit 656683f2e292a8ab28b1863a9a8aa0f9417b58a5:
 
-Fixes: 5ee3c60c8d3b ("r8152: fix the wake event")
-Signed-off-by: Hsin-Te Yuan <yuanhsinte@chromium.org>
----
-The deadlock was hit during suspend-to-idle testing on arm64 devices
-running a 6.12-based kernel, when unplugging a USB-C monitor whose hub
-carries an r8152 Ethernet adapter (RTL8153) left the device unable to
-wake up.
+  Merge branch 'net-skbuff-limit-pagecache-folio-refcount' (2026-11-30 22:26:30 -0500)
 
-v2 was tested on the same 6.12-based arm64 hardware with an RTL8153
-without the patch and passed with v2, along with driver unbind/bind,
-closing an autosuspended interface during suspend, nested suspend with
-/dev/snapshot open, and suspend-to-idle with USB hub disconnect.
+are available in the Git repository at:
 
-adapter: racing pm_test=freezer suspend against eth0 down/up deadlocked
----
-Changes in v2:
-- Call usb_autopm_get_interface() before the teardown in
-  rtl8152_close(), so that the runtime resume started by rtl_notifier()
-  cannot race with it (Sashiko).
-- Count the references held by rtl_notifier() instead of using a flag,
-  which lost one if a suspend started while /dev/snapshot was open.
-- Say how the issue was found and tested (netdev-bot).
-- Use the chromium.org address for both the author and the Signed-off-by
-  so that they match.
-- Rebase on net/main.
-- Link to v1: https://lore.kernel.org/r/20261123-r8152-pm-notifier-rtnl-v1-1-31e011a2ee51@google.com
----
- drivers/net/usb/r8152.c | 46 +++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 35 insertions(+), 11 deletions(-)
+  git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can.git tags/linux-can-fixes-for-7.4-20261201
 
-diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-index d3bb7ee9c9bf..d34afb5a85ce 100644
---- a/drivers/net/usb/r8152.c
-+++ b/drivers/net/usb/r8152.c
-@@ -932,6 +932,7 @@ struct r8152 {
- 	struct mutex control;	/* use for hw setting */
- #ifdef CONFIG_PM_SLEEP
- 	struct notifier_block pm_notifier;
-+	atomic_t pm_notifier_refs;
- #endif
- 	struct tasklet_struct tx_tl;
- 
-@@ -7077,12 +7078,19 @@ static int rtl_notifier(struct notifier_block *nb, unsigned long action,
- 	switch (action) {
- 	case PM_HIBERNATION_PREPARE:
- 	case PM_SUSPEND_PREPARE:
--		usb_autopm_get_interface(tp->intf);
-+		/*
-+		 * Count the references taken. The device may be probed or
-+		 * removed before the matching PM_POST_* event, and a suspend
-+		 * may start while /dev/snapshot is open for hibernation.
-+		 */
-+		if (!usb_autopm_get_interface(tp->intf))
-+			atomic_inc(&tp->pm_notifier_refs);
- 		break;
- 
- 	case PM_POST_HIBERNATION:
- 	case PM_POST_SUSPEND:
--		usb_autopm_put_interface(tp->intf);
-+		if (atomic_add_unless(&tp->pm_notifier_refs, -1, 0))
-+			usb_autopm_put_interface(tp->intf);
- 		break;
- 
- 	case PM_POST_RESTORE:
-@@ -7135,10 +7143,6 @@ static int rtl8152_open(struct net_device *netdev)
- 	mutex_unlock(&tp->control);
- 
- 	usb_autopm_put_interface(tp->intf);
--#ifdef CONFIG_PM_SLEEP
--	tp->pm_notifier.notifier_call = rtl_notifier;
--	register_pm_notifier(&tp->pm_notifier);
--#endif
- 	return 0;
- 
- out_unlock:
-@@ -7153,11 +7157,11 @@ static int rtl8152_open(struct net_device *netdev)
- static int rtl8152_close(struct net_device *netdev)
- {
- 	struct r8152 *tp = netdev_priv(netdev);
--	int res = 0;
-+	int res;
-+
-+	/* Keep a runtime resume or suspend from racing with the teardown */
-+	res = usb_autopm_get_interface(tp->intf);
- 
--#ifdef CONFIG_PM_SLEEP
--	unregister_pm_notifier(&tp->pm_notifier);
--#endif
- 	tasklet_disable(&tp->tx_tl);
- 	clear_bit(WORK_ENABLE, &tp->flags);
- 	usb_kill_urb(tp->intr_urb);
-@@ -7165,7 +7169,6 @@ static int rtl8152_close(struct net_device *netdev)
- 	napi_disable(&tp->napi);
- 	netif_stop_queue(netdev);
- 
--	res = usb_autopm_get_interface(tp->intf);
- 	if (res < 0 || test_bit(RTL8152_INACCESSIBLE, &tp->flags)) {
- 		rtl_drop_queued_tx(tp);
- 		rtl_stop_rx(tp);
-@@ -10283,6 +10286,15 @@ static int rtl8152_probe_once(struct usb_interface *intf,
- 
- 	netif_napi_add(netdev, &tp->napi, r8152_poll);
- 
-+#ifdef CONFIG_PM_SLEEP
-+	/*
-+	 * Not in ndo_open(): this takes the PM notifier chain lock, which
-+	 * must not be taken under RTNL.
-+	 */
-+	tp->pm_notifier.notifier_call = rtl_notifier;
-+	register_pm_notifier(&tp->pm_notifier);
-+#endif
-+
- 	ret = register_netdev(netdev);
- 	if (ret != 0) {
- 		dev_err(&intf->dev, "couldn't register the device\n");
-@@ -10308,6 +10320,12 @@ static int rtl8152_probe_once(struct usb_interface *intf,
- 	unregister_netdev(netdev);
- 
- out1:
-+#ifdef CONFIG_PM_SLEEP
-+	unregister_pm_notifier(&tp->pm_notifier);
-+	/* No PM_POST_* event is going to be delivered anymore. */
-+	while (atomic_add_unless(&tp->pm_notifier_refs, -1, 0))
-+		usb_autopm_put_interface(tp->intf);
-+#endif
- 	tasklet_kill(&tp->tx_tl);
- 	cancel_delayed_work_sync(&tp->hw_phy_work);
- 	if (tp->rtl_ops.unload)
-@@ -10364,6 +10382,12 @@ static void rtl8152_disconnect(struct usb_interface *intf)
- 		rtl_set_unplug(tp);
- 
- 		unregister_netdev(tp->netdev);
-+#ifdef CONFIG_PM_SLEEP
-+		unregister_pm_notifier(&tp->pm_notifier);
-+		/* No PM_POST_* event is going to be delivered anymore. */
-+		while (atomic_add_unless(&tp->pm_notifier_refs, -1, 0))
-+			usb_autopm_put_interface(tp->intf);
-+#endif
- 		tasklet_kill(&tp->tx_tl);
- 		cancel_delayed_work_sync(&tp->hw_phy_work);
- 		if (tp->rtl_ops.unload)
+for you to fetch changes up to 4840da2019ad262ce30a050f7679cfbc48d5039d:
 
----
-base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
-change-id: 20261123-r8152-pm-notifier-rtnl-76975ae76f7d
+  Merge patch series "can: j1939: fixes for net" (2026-12-01 09:33:45 +0100)
 
-Best regards,
--- 
-Hsin-Te Yuan <yuanhsinte@chromium.org>
+----------------------------------------------------------------
+linux-can-fixes-for-7.4-20261201
 
+----------------------------------------------------------------
+Felix Hoffmann (1):
+      can: j1939: avoid address-claim timer deadlock
+
+Hui Peng (1):
+      can: j1939: return 0 instead of user value in j1939_sk_setsockopt_flag()
+
+Marc Kleine-Budde (1):
+      Merge patch series "can: j1939: fixes for net"
+
+Piyus Kedia (1):
+      can: j1939: do not pass a NULL skb to the socket layer
+
+ net/can/j1939/bus.c        | 34 ++++++++++++++++++++++++++++++++--
+ net/can/j1939/j1939-priv.h |  1 +
+ net/can/j1939/socket.c     |  2 +-
+ net/can/j1939/transport.c  | 14 +++++++++++---
+ 4 files changed, 45 insertions(+), 6 deletions(-)
