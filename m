@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118994;
-	b=ejtXmtGpQ/O9mNH3p6/plbxoMYqW0X+KaxKAsa+MbjYu5IZwjeV/P1PYm4EVN5YQNzeL
-	 Uk/QZulAabdSX0iuUbzcfGyFnmcWenh1bdXRRXDgsCUL3tpmy2SirglIME5lCef4wVqQl
-	 WgRvvfEaRzgqhRQS9jRI6a14EZ/ofpfmRGsMtlYeey3DsguOHRxBnsT4Sif0MXCfxCpNr
-	 /0hDtcMPSZZANNp7yHl7AIarYtE9My7QFZoCa3wAEjskdb9R5s/v8wOK8GXZlvl6QLvap
-	 LefDn0EnbDhXuq/ufs64o0EQQh0bAAEP9lSTS0beD7K3oY3V8t7zo3nBVM5Vj5pTeTQ==
+	t=1796119026;
+	b=InOrAjcy41ewjw0BY41zrJLm9TD1Ax3r0KxcAvxbzxwN9/h8xYqsNpZLtUOh2GGEd52A
+	 eGmLsuzN63U/Q45AFXh6dnfOg9KO+VDbayCFPo5rjtVvKLlUsV1YRYR6ED2Q/FpnxTMsi
+	 YZfUP54AaFRe4NmHa3S0YIaUANn/ssHmvACdcafAUDW+E03ROkp9mLqTwPrnlOZqJEIeo
+	 dskAaf07O5LqaymTPUMnWBQsf/HzoUFjjFT2NKq5iN4RvZLOzAGcWMqx/IFPnctIEXSes
+	 f1d6aOYynHEZxEXmtQerzqj1lI7shFa3hhuVEnlvRPf5C0qQnD2mj0dVtucdXTTpIsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118994;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=xGp9QdeAUfiukXlkONUY4GQVw2pWPXF7K0OQ0fJp+Qo=;
-	b=PU6hVuLbjUWeZDEjRRMFUu/Ic0vJfpDfgCSmGkN9U+f4sy9woGRUJyyPom8i/0FLRIxH
-	 qBpOVLbLBwVVT7I1mhaIwNp7SbA9mJ/WYqjWjMpetGVpHUcttEeXUJa/fZ7KAi2LojcjB
-	 0bsHs8qhD7lifx4whMmEId6e9WCIPrQwBBYgVV8Tivs3jVdMRsSjjEnqydh8le8ZYSQiT
-	 zRRJV6ATtpjpcoDknCre3rKwJilRbwFm3HI4b96MLTDWcf8wWjK8dI0R91kmfNtY4gTZ3
-	 7SI7ovY7c4uE23+mtpRqcJ+FAXy78cUYllliemUCFrtlUR22xaQCj/+A9Kq74pdFFLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119026;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 DKIM-Signature;
+	bh=79YKUq2R+s+z+VHjkvxOABtj7HL9/Wnb+JjYBTxpNJg=;
+	b=s9uLP/3EHqOSF/ArrAAHcjUC9oNa8dZpljIz9PiZvcHFs+mOIUAb83oFsxmzjIhs1xUf
+	 +KM3nusGgzIXT5iH0YjZibLA7/BbMEuLd5GNHOnNXnxKUw32qgnZ5Url+21rG4xqv9TYe
+	 fYCwP4a5H/+bGOxs6jntjpU3d/eS4btem5sJK4t4YvLbUVLvLJx+xdc76nsiv70Ij4GBP
+	 ogMORg4Q7os6hE7jEqSE8y++i9HfyVLP7+s9kXs+JThTWszP2EAwtbt077XKs9T/FQdRX
+	 1sa125bmkI3bqHFAS3KEy+3XozofGnuOlolLE2XMoH1GV2eYjIxFmiD5J9Db0yk+TqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TbJYf2u0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E76E606A680
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 09:56:34 +0000 (UTC)
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=d2+n9ZPB;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 65232606A337
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 09:57:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65232606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TbJYf2u0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0165C1F00893;
-	Tue,  1 Dec 2026 09:56:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118993;
-	bh=xGp9QdeAUfiukXlkONUY4GQVw2pWPXF7K0OQ0fJp+Qo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TbJYf2u0opnRR8rI8EnhZlWIHosCE1w6vN5mwzjJQKBwbE/Ht0lBDamKiOtJYXx6Z
-	 w7OlywJj1AEzS5vpNLMMp3e4zYByxjfreaRkdECktf3cHJSL1aWff6QO38igegmVM7
-	 X2QeUtCwFGg9mAcYBgPsXmdU17UnoilRQp0oCtCwDHqTIKyk3lqkIoEOboacLYbmPp
-	 mT78BFWqwjWfuhRBP818Ye7AatRxLTeFeubhfVkFdu4Zi++KdJEloh0puuHJbeXaTN
-	 hdSqJGBD6ajwFkLotHkwZiBA8k/Axy50dMboKPIy4NSlkgt5lQ3oozrf8bqFxhqm/n
-	 SMDPjO2/M5NkQ==
-Date: Tue, 1 Dec 2026 09:56:28 +0000
-From: Simon Horman <horms@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: anthony.l.nguyen@intel.com, davem@davemloft.net, kuba@kernel.org,
-	pabeni@redhat.com, edumazet@kernel.org, andrew+netdev@lunn.ch,
-	netdev@vger.kernel.org, tomasz.lichwala@linux.intel.com,
-	ripatel@wii.dev, xiaolinkui@kylinos.cn, xiaolinkui@126.com,
-	runyu.xiao@seu.edu.cn, marcin.szycik@linux.intel.com,
-	przemyslaw.kitszel@intel.com, rafal.romanowski@intel.com
-Subject: Re: [PATCH net 2/4] ixgbe: fix incomplete ACI command buffer backup
- on retry
-Message-ID: <20261201095628.GM804035@horms.kernel.org>
-References: <20261120220022.3133664-3-anthony.l.nguyen@intel.com>
- <179555765776.3135.11697122330674580418@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=d2+n9ZPB
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.3.13
+From: "Li,Rongqing" <lirongqing@baidu.com>
+To: "netdev-bot+sinfo@kernel.org" <netdev-bot+sinfo@kernel.org>
+CC: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
+	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S
+ . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Dave Ertman
+	<david.m.ertman@intel.com>, Daniel Machon <daniel.machon@microchip.com>,
+	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Subject: =?utf-8?B?562U5aSNOiBb5aSW6YOo6YKu5Lu2XSBSZTogW1BBVENIIG5ldF0gaWNlOiBG?=
+ =?utf-8?B?aXggdW5pbml0aWFsaXplZCBuZGxpc3QgaW4gaWNlX2xhZ19yZWJ1aWxkKCk=?=
+Thread-Topic: =?utf-8?B?W+WklumDqOmCruS7tl0gUmU6IFtQQVRDSCBuZXRdIGljZTogRml4IHVuaW5p?=
+ =?utf-8?B?dGlhbGl6ZWQgbmRsaXN0IGluIGljZV9sYWdfcmVidWlsZCgp?=
+Thread-Index: AQHdgW1WATHCckZFOUia6J8DK2GhSLdHUwGAgACb7UA=
+Date: Tue, 1 Dec 2026 09:56:50 +0000
+Message-ID: <7f5d51bda17c493fae4c1d59a778ecbe@baidu.com>
+References: <20261201082402.2986-1-lirongqing@baidu.com>
+ <179611372777.3305.14460916534844535223@kernel.org>
+In-Reply-To: <179611372777.3305.14460916534844535223@kernel.org>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,73 +68,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179555765776.3135.11697122330674580418@kernel.org>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1796119022;
+	bh=79YKUq2R+s+z+VHjkvxOABtj7HL9/Wnb+JjYBTxpNJg=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=d2+n9ZPBDR4ZnqveA+65xRi4HbX5qQBEZeCskQA4/1IZcnCl4xHGCsbAyI4fnrwaS
+	 SIiuxciJrLWcwkPGN3mxw/HeSpDMwHvE1AHb15zO/tt3zGWizXvFaeDonGGQBrMCE5
+	 xOtwhhDlLjAzH3cDR8heTkQE02ryIJL+Sn80ybZ2yssT48DF/tcGkj4av1L1PRxzO+
+	 1RjM81Nrcu3G8hC5c33iT/n1IdMcB2OAdwkwWsb7INr/ZrmHb83NB6gmv3rYdsqKYA
+	 A0Coc4wdNd88k0Em0u99WVrk0TDHi1c6OSpY+ye1HofPn7z9DLQ36aLl6Lrb4rgBwW
+	 JZ+2NHSZr+tng==
 
-On Tue, Nov 24, 2026 at 10:00:57PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch "ixgbe: fix incomplete ACI command buffer backup on
->   retry" has the wrong Fixes: tag.
-> 
-> --
-> 
-> ixgbe: fix incomplete ACI command buffer backup on retry
-> 
-> This commit changes the EBUSY retry backup in ixgbe_aci_send_cmd(). It
-> now copies the whole indirect command buffer with kmemdup() instead of
-> saving only the first byte. It also skips the backup when buf_size is 0
-> and keys the restore off buf_cpy, to match ice_sq_send_cmd_retry().
-> 
-> > Fixes: c9e563cae19e ("ixgbe: add support for devlink reload")
-> 
-> [Severity: Medium]
-> Is this the right commit for the Fixes: tag?
-> 
-> In c9e563cae19e, the only change to ixgbe_e610.c is the new
-> ixgbe_aci_nvm_update_empr(). That function sends a direct command:
-> 
->     return ixgbe_aci_send_cmd(hw, &desc, NULL, 0);
-> 
-> Its opcode, ixgbe_aci_opc_nvm_update_empr, is not listed in
-> ixgbe_should_retry_aci_send_cmd_execute(). With buf == NULL it also never
-> reaches the buf_cpy path.
-> 
-> The code this patch fixes in ixgbe_aci_send_cmd() looks like it came in
-> with the original ACI support. Running git blame on the baseline points the
-> backup:
-> 
->     if (buf) {
->         buf_cpy = kmalloc(buf_size, GFP_KERNEL);
->         if (!buf_cpy)
->             return -ENOMEM;
->         *buf_cpy = *(u8 *)buf;
->     }
-> 
-> and the restore:
-> 
->     if (buf)
->         memcpy(buf, buf_cpy, buf_size);
-> 
-> to 46761fd52a88 ("ixgbe: Add support for E610 FW Admin Command Interface").
-> 
-> Kernels that have 46761fd52a88 but not c9e563cae19e still have this bug.
-> Stable and CVE tooling would treat them as unaffected with the current tag.
-> 
-> Should the tag be the following instead?
-> 
->     Fixes: 46761fd52a88 ("ixgbe: Add support for E610 FW Admin Command Interface")
-
-This does seem to be a valid point.
-It does seem that the buggy code both exists and is wired-up as of 46761fd52a88.
+DQo+IA0KPiBUaGlzIGlzIGFuIGF1dG9tYXRlZCBtZXNzYWdlLiBUaGlzIHNlcmllcyBsb29rcyBs
+aWtlIGEgZml4LCBidXQgaXRzIGNvbW1pdCBtZXNzYWdlcw0KPiBzZWVtIHRvIGJlIG1pc3Npbmcg
+c29tZSBpbmZvcm1hdGlvbjoNCj4gDQo+ICAtIEhvdyB0aGUgaXNzdWUgd2FzIGRpc2NvdmVyZWQs
+IGUuZy4gaGl0IGluIHByb2R1Y3Rpb24sIGhpdCBkdXJpbmcNCj4gICAgZGV2ZWxvcG1lbnQsIHN5
+emJvdCByZXBvcnQsIG1hbnVhbCBjb2RlIGluc3BlY3Rpb24sIExMTSBvciBzdGF0aWMNCj4gICAg
+YW5hbHlzaXMgdG9vbCBzY2FuLg0KPiANCj4gIC0gV2hldGhlciB0aGUgaXNzdWUgd2FzIGFjdHVh
+bGx5IHRyaWdnZXJlZCwgb3IgaXMgb25seSB0aGVvcmV0aWNhbA0KPiAgICAoZS5nLiBmb3VuZCBi
+eSBMTE0gYW5kIG5vdCBwcm92ZW4gYXQgcnVudGltZSkuIElmIGl0IHdhcyB0cmlnZ2VyZWQNCj4g
+ICAgcGxlYXNlIGluY2x1ZGUgdGhlIHN5bXB0b21zLCBsaWtlIHRoZSBzdGFjayB0cmFjZSBvciBr
+ZXJuZWwgbWVzc2FnZXMuDQo+IA0KPiAgLSBXaGF0IGhhcmR3YXJlIHRoZSBjaGFuZ2Ugd2FzIHRl
+c3RlZCBvbi4gRm9yIGRyaXZlciBmaXhlcyBwbGVhc2UNCj4gICAgbWVudGlvbiB0aGUgZGV2aWNl
+IChhbmQgaWYgcmVsZXZhbnQgZmlybXdhcmUgdmVyc2lvbikgdXNlZCBmb3INCj4gICAgdGVzdGlu
+Zywgb3Igc2F5IHRoYXQgdGhlIGNoYW5nZSB3YXMgbm90IHRlc3RlZCBvbiByZWFsIGhhcmR3YXJl
+Lg0KPiANCg0KMS4gRGlzY292ZXJ5OiBGb3VuZCBkdXJpbmcgYW4gTExNLWFzc2lzdGVkIHN0YXRp
+YyBjb2RlIGF1ZGl0DQogICBvZiBkcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9pY2UvaWNlX2xh
+Zy5jLCBhbmQgdmVyaWZpZWQNCiAgIG1hbnVhbGx5IGFnYWluc3QgdjcuNC1yYzUgYW5kIGN1cnJl
+bnQgbWFpbmxpbmUuIEJvdGggc3RpbGwgY29udGFpbg0KICAgdGhlIHVuaW5pdGlhbGl6ZWQgbmRs
+aXN0Lg0KDQoyLiBUcmlnZ2VyOiBOb3QgdHJpZ2dlcmVkIGF0IHJ1bnRpbWU7IHRoaXMgaXMgYSBz
+dGF0aWMtYW5hbHlzaXMNCiAgIGZpbmRpbmcgY29uZmlybWVkIGJ5IG1hbnVhbCBjb2RlIGluc3Bl
+Y3Rpb24sIG5vdCBhIHJ1bnRpbWUgcmVwb3J0Lg0KDQp0aGFua3MNCg0KW0xpLFJvbmdxaW5nXSAN
+Cg0K
