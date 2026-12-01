@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107561;
-	b=SaQJAj+40tlAVgAsqCvvCtjEN84etWazFY/2c2W0LR5BX0WPZJG2uUUxtdw8N/KrTeYG
-	 sSPDyGKvC1xqJw1IiZ/hiGta4yc1mxrOfxBT5Q/VZuPu0ihk/041QFrGI08sPHOom8vBC
-	 bt+T1XpcQ2XCTAEeSjA9T7Ax6tRCT67ixvxKRWTaopXjyasL8SuxcX/2egtyZTgEWbOzI
-	 0s8r4n2PrXKO/tUWLvees7t2SDTUB2NuLTNYv96/P3dR76OkknCpoxO7/aEOhDdtKJ/bA
-	 B2r1iH12dnviTZQu3mT/ws6xjC5hIICtAMruD6SfrLf5LvevCz+oAHn59gIg7X6KK7A==
+	t=1796107566;
+	b=T9YdJBf6diqjb3sBHpRqSSJXHg5bGaPsHb+xP5o7PSFGTSDQH/44RCjMH7C6DuXrllpF
+	 4iGmm7MPYULkO1LN70iqg2hQLSlhQrbJqmj7AW7U1w8XvDWNs6HFNoVR9bGDqthD6NU+O
+	 8JZ31Ux/zFuaEeiVRLBBNiGXjlkRJIaJ+UMh35IAckZQWPJpeMkwgLSDILMRhTUZGu1In
+	 P20Xi8jHmKCBBl8KqzmX1PfH4UNtPN4tkdADvB/8mCOviTQit98LL/Rr5/2NObTo6sQ9P
+	 CsLSuim3CrUyPsJqhkt5zL6yaeYsCbtiJ+1imwY7Ym6G+yAQ93GM2xSXNMjyWEEvP0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107566;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=LksaI8OQABOXQu0EvX/MT1N4REPXHQTmDjvsG5lTpL0=;
-	b=SLCD4FzHJ52OaGyQv/g8WXWACVYRrnzH+GoOyT4uiRLJQV+zeUAgKWk3aPxGg0LJXCIR
-	 P/CdDcTFAY/caCg8WPmPjKtiKqBNibuIuRiPrMoy4uAqIzchpznZfjvrxjGmMtPlJ/boZ
-	 5SADFq7Ucq5+aywutX3CWvWpJPnYb0fUes+6kG5m+2gDlxd/uijhL+cnh4R0koOsbBcy6
-	 WScjWWTKUurjgJw3LTX8z7kI0RcVi3qGRTYhYDY+EszOUW7p5POWrkYTGF94ac9TwPHZ/
-	 KzJHUWnXfeaBex5NEitVhUHtD9lgXXpRfVuBdc6x/332kl7eheyy6eMlB13yarourGA==
+	bh=0dAHOq0BbEqcdV9kKOcJqmmnvb6eN6S1VW8mZgS4C+k=;
+	b=JL7Bs08NoQmp7+G1yLfoCWgbgXXmlqHlhCr/z4kJa/YWAES/f1V/Jg7gPQKvkrpLFap8
+	 1ETvdO5+MSjrO1J+dx1OPu7d5GnNYCsX9qZjqKuqsARD+cmCvlfHwl02a3ri6ZcMa6jjv
+	 lDFXn77i/hEyxpCjZ7H75sOqcWpIem02RYGt9x4GLreoqkpOqpgJ8bE1R0i19ckEOK8C/
+	 JRdUCvo5dP3KJ5wxY3ChDbxjsLTsqbaa9iDqvbCXFmI/IWZIokeesFZIFA+7RR08YELS5
+	 9xFycrsLXr+uXFr7HksFYVgtzPWiDSfU4uvQLGRzg7CzmRQPAH6ZLQq2knqaoW+PCzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZFjzv/ui";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8KK6EFx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490F7606A31A;
-	Tue,  1 Dec 2026 06:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A0EF606A33B;
+	Tue,  1 Dec 2026 06:46:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFjzv/ui
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 981F01F00893;
-	Tue,  1 Dec 2026 06:45:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8KK6EFx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1413E1F0089C;
+	Tue,  1 Dec 2026 06:46:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796107560;
-	bh=LksaI8OQABOXQu0EvX/MT1N4REPXHQTmDjvsG5lTpL0=;
+	s=k20260515; t=1796107565;
+	bh=0dAHOq0BbEqcdV9kKOcJqmmnvb6eN6S1VW8mZgS4C+k=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZFjzv/uii6LhgrJBvu0we2kNS5XYlGeErqDBaFlNM2OhmBbEdZcMSrE2DvQTHYjFl
-	 RBl6fM3q6w9nejMC1X7SoChbmbFkGPUKSSiLkZZETOjyWdCrKzQkxRVKvhupZSwjg6
-	 /sphgcOdT/l0GA997E8XP8FFg9A3ys6wFL5vi+q1+wW/tlq9xr37eTt63JZhXHTMKV
-	 DAL8i/XoFdgjWmaMh40vooXiLBnktEX8SISJfPhsP/lkwHrGhkmRZF6WgYrnhupODo
-	 JzvyO0PtSz+8Z/a6w7mS0QWHudAw/lH9yA1hdQuxmZAZeIuIpZSRoqx0pr6Jw/eyvl
-	 vSDTctu6TajLA==
-Subject: Re: [PATCH net-next v10 01/12] r8152: fix
- RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
+	b=g8KK6EFxgK6M92gxwY9faJa83iG2R4eLMbaRZXZy6VZTwK2VCDM7xfqrn6+N+DIDP
+	 kvbfSdMtrlXbR4RCYPZq7fOJjlpuDPR5sS3levETukdClMj1dUHfZ8L9sUC6qrtThI
+	 ESIxANFbwaPhrYX3rUAVecentqPANF46DARwLB4hxRnktdJCBc+U67HBALBBxm4mEz
+	 SPf+Wi3D9pBwZA2/0KD6NTRChOP/fXHACl0KBs/L9VE35RJevGjo7bnhXZFLOjk1vV
+	 WZiXhTTnrqxWzNpSXn9E/6D4Ag60/lhZUfrMKalL8Mq8WrUQCZyDXzvRypcpqT6ewi
+	 /6tot4HEtV5QQ==
+Subject: Re: [PATCH net-next v10 04/12] r8152: fix flow control for
+ RTL8156/RTL8156B/RTL8157/RTL8159
 From: netdev-bot+sashiko@kernel.org
 To: hsu.chih.kai@realtek.com
 Cc: davem@davemloft.net, kuba@kernel.org, netdev@vger.kernel.org,
  nic_swsd@realtek.com, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
  edumazet@google.com, bjorn@mork.no, pabeni@redhat.com, andrew+netdev@lunn.ch,
  mail@birger-koblitz.de
-Date: Tue, 01 Dec 2026 06:45:59 +0000
-Message-ID: <179610755909.3146.3939644612327951020@kernel.org>
-In-Reply-To: <20261130063123.2408-2-nic_swsd@realtek.com>
-References: <20261130063123.2408-2-nic_swsd@realtek.com>
+Date: Tue, 01 Dec 2026 06:46:04 +0000
+Message-ID: <179610756459.3146.11487341417182303879@kernel.org>
+In-Reply-To: <20261130063123.2408-5-nic_swsd@realtek.com>
+References: <20261130063123.2408-5-nic_swsd@realtek.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,132 +71,124 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message of "r8152: fix
-  RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings" lists register…
-- [Low] One patch bundles independent register fixes for different chip
-  generations, tied to three Fixes: commits years apart, plus a cleanup.
+- [Low] Three fixes with different stable targets are packed into one
+  patch and one helper, rtl_fc_pause_pkt_en() in drivers/net/usb/r8152.c.
 
 --
 
-r8152: fix RTL8156/RTL8156B/RTL8157/RTL8159 up and down settings
+r8152: fix flow control for RTL8156/RTL8156B/RTL8157/RTL8159
 
-This patch changes the shared rtl8156_up() and rtl8156_down() paths to
-apply several register settings from the datasheet to RTL8156, RTL8156B,
-RTL8157 and RTL8159. It changes the version gating for PLA_RCR1,
-USB_SPEED_OPTION and PLA_MCU_SPDWN_EN, and adds Clear_SDR setup. It also
-sets ALDPS_PROXY_MODE and DIS_MCU_CLROOB on OOB entry and uses different
-PLA_RMS/PLA_MTPS values for RTL8157/RTL8159.
-
-> Several settings the datasheet requires for these chips were either
-> missing or gated on the wrong version range in the shared
-> rtl8156_up()/rtl8156_down():
->
-> - PLA_RCR1 BIT(3) must be cleared on up for all of them. It was
->   cleared only for RTL_VER_16 and later, so RTL8156/RTL8156B never
->   reached it.
-
-[ ... ]
-
-> - Entering OOB needs PLA_BDC_CR's ALDPS_PROXY_MODE and PLA_OOB_CTRL's
->   DIS_MCU_CLROOB. Only r8152b_enter_oob() and r8153_enter_oob() set
->   them; the RTL8156 family down path set NOW_IS_OOB alone.
-
-[ ... ]
-
-> Fixes: 195aae321c82 ("r8152: support new chips")
-> Fixes: fd3c7d080df5 ("r8152: Add support for the RTL8157 hardware")
-> Fixes: ad2a55b63b41 ("r8152: Add support for the RTL8159 chip")
-
-[Severity: Low]
-This isn't a bug, but could the commit message say what users see when
-these settings are missing?
-
-Each bullet names a register bit or value that the datasheet requires.
-None of them describes a failure, for example:
-
-  - RX not working
-  - WoL or OOB wake failing
-  - the wrong link or USB speed after ifdown/ifup or suspend
-  - a power-state problem
-
-Because of the Fixes: 195aae321c82 tag, this patch will go to stable trees
-back to 2021. It also changes behaviour on RTL8156/RTL8156B, which have
-shipped for years:
-
-  rtl8156_up() now clears PLA_RCR1 BIT(3) for RTL_VER_10 through
-  RTL_VER_15.
-
-  rtl8156_down() now sets ALDPS_PROXY_MODE and DIS_MCU_CLROOB on close
-  and on system suspend, for every chip that uses this path.
-
-Without a description of the symptom, how can maintainers and stable
-backporters judge how urgent this is, or check that the fix works?
+This patch moves the flow-control setup for RTL8156, RTL8156B, RTL8157
+and RTL8159 into a new helper, rtl_fc_pause_pkt_en(). It adds the
+missing FC timer and FLOW_CTRL_PATCH_OPT setup for RTL8156A. It also
+programs a new PLA_PAUSE_LIMIT register on RTL8157/RTL8159 from
+rtl8156_enable(), based on the link speed.
 
 > diff --git a/drivers/net/usb/r8152.c b/drivers/net/usb/r8152.c
-> index 4815235e8e730..d00cc911ae135 100644
+> index 1517753f843ef..e58b010c734ad 100644
 > --- a/drivers/net/usb/r8152.c
 > +++ b/drivers/net/usb/r8152.c
 
 [ ... ]
 
-> @@ -6860,6 +6860,23 @@ static void rtl8156_up(struct r8152 *tp)
->  	if (tp->version < RTL_VER_16)
->  		r8153_u2p3en(tp, true);
+> @@ -5961,6 +5966,105 @@ static void r8152b_enter_oob(struct r8152 *tp)
+>  			   RCR_APM | RCR_AM | RCR_AB);
+>  }
 >  
+> +static void rtl_fc_pause_pkt_en(struct r8152 *tp, u16 speed)
+> +{
+> +	int log2_ratio, ratio;
+> +	u16 num_pause_pkts;
+> +	u32 ocp_data;
+> +
 > +	switch (tp->version) {
+> +	case RTL_VER_10:
+> +	case RTL_VER_11:
+> +		ocp_write_word(tp, MCU_TYPE_USB, USB_FC_TIMER,
+> +			       CTRL_TIMER_EN | (1000 / 8));
+> +
+> +		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_CTRL,
+> +				  FLOW_CTRL_PATCH_OPT);
+> +
+> +		ocp_word_set_bits(tp, MCU_TYPE_USB, USB_FW_TASK, FC_PATCH_TASK);
+> +		break;
+> +	case RTL_VER_12:
 > +	case RTL_VER_13:
 > +	case RTL_VER_15:
-> +		/* Enable Clear_SDR */
-> +		ocp_word_set_bits(tp, MCU_TYPE_USB, 0xd3ca, BIT(15));
-> +		break;
+> +		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR, SLOT_EN);
+
+[ ... ]
+
 > +	case RTL_VER_16:
 > +	case RTL_VER_17:
-> +		/* Enable Clear_SDR */
-> +		ocp_byte_set_bits(tp, MCU_TYPE_USB, 0xd378, BIT(7));
-> +		/* Clear SDR bit */
-> +		ocp_word_clr_bits(tp, MCU_TYPE_USB, 0xcd06, BIT(15));
-> +		break;
-> +	default:
-> +		break;
-> +	}
+> +		ocp_word_clr_bits(tp, MCU_TYPE_PLA, PLA_RCR, SLOT_EN);
+
+[ ... ]
+
+> @@ -6404,6 +6508,10 @@ static int rtl8156_enable(struct r8152 *tp)
+>  	r8153_set_rx_early_size(tp);
+>  
+>  	speed = rtl8152_get_speed(tp);
+> +
+> +	if (tp->version >= RTL_VER_16)
+> +		rtl_fc_pause_pkt_en(tp, speed);
+> +
+>  	rtl_set_ifg(tp, speed);
+>  
+>  	if (tp->version >= RTL_VER_16)
+
+[ ... ]
+
+> @@ -8490,22 +8598,12 @@ static void r8156_init(struct r8152 *tp)
+>  
+>  	usb_enable_lpm(tp->udev);
+>  
+> -	if (tp->version >= RTL_VER_12 && tp->version <= RTL_VER_15) {
+
+[ ... ]
+
+> +	if (tp->version < RTL_VER_16)
+> +		rtl_fc_pause_pkt_en(tp, 0);
 
 [Severity: Low]
-Would it make sense to split this into one patch per chip generation?
 
-This switch puts two fixes side by side:
+This isn't a runtime bug, but would stable have an easier time if this
+patch were split up?
 
-  - the RTL8156B Clear_SDR setting (RTL_VER_13/RTL_VER_15), which goes
-    back to 195aae321c82 from 2021
-  - the RTL8157/RTL8159 setting (RTL_VER_16/RTL_VER_17), which goes back
-    to fd3c7d080df5 and ad2a55b63b41 from 2026
+rtl_fc_pause_pkt_en() combines three separate changes:
 
-RTL_VER_16 and RTL_VER_17 do not exist at 195aae321c82. The Fixes:
-195aae321c82 tag sends this patch to exactly those older stable trees,
-where it would not apply or build as is.
+  - the RTL8156A (RTL_VER_10/11) FC timer and FLOW_CTRL_PATCH_OPT setup.
+    r8156_init() has lacked it since 195aae321c82 ("r8152: support new
+    chips").
 
-rtl8156_down() has the same mix. There, the new PLA_RMS 1526 and PLA_MTPS
-10K values apply only to RTL_VER_16/RTL_VER_17.
+  - the new PLA_PAUSE_LIMIT and SLOT_EN setup for RTL8157/RTL8159
+    (RTL_VER_16/17). These chips only exist after fd3c7d080df5 and
+    ad2a55b63b41.
 
-The PLA_MCU_SPDWN_EN change in rtl8156_up() and rtl8156_down() has only
-this justification:
+  - an unchanged move of the RTL8156B (RTL_VER_12/13/15) sequence.
 
-  "PLA_MCU_SPDWN_EN is not used by RTL8157/RTL8159, so stop managing
-  it on up/down for them."
+Stable trees picked by Fixes: 195aae321c82 don't have RTL_VER_16/17,
+PLA_PAUSE_LIMIT, or the RTL_VER_16 handling in rtl8156_enable() that the
+new call sits next to. The patch would not apply there. Someone would
+have to split out the RTL8156A part by hand.
 
-No harm is stated, so it reads as a cleanup inside a fix tagged for
-stable.
+The RTL8156A fix is just the VER_10/11 case plus the new
+rtl_fc_pause_pkt_en(tp, 0) call in r8156_init(). Could that go in its
+own patch with Fixes: 195aae321c82? The VER_16/17 pause limit would then
+be a separate patch with Fixes: fd3c7d080df5 / ad2a55b63b41. The
+refactor into a common helper could come first, or be dropped.
 
-With one RTL8156/RTL8156B fix (Fixes: 195aae321c82) and one
-RTL8157/RTL8159 fix (Fixes: fd3c7d080df5 and ad2a55b63b41), each could go
-to the right trees and be bisected or reverted on its own.
+Later patches in this series, such as "r8152: split r8156_init by
+generation and factor out wait_autoload_done", keep the combined helper.
+So this doesn't seem to be resolved later in the series.
 
-A split would not remove all backport work. The baseline also uses the
-ocp_word_set_bits()/ocp_word_clr_bits() style helpers from d16133f177fea6,
-so an RTL8156-only fix would still need some manual backporting. The
-conflicts would be smaller, though.
+Also, the subject says:
 
-These Fixes-tagged changes also sit in a series with net-next feature work
-such as UPS enablement and function splits.
+  r8152: fix flow control for RTL8156/RTL8156B/RTL8157/RTL8159
+
+The commit message says the VER_12/13/15 sequence is "moved here
+unchanged", so no RTL8156B behavior seems to change. Should RTL8156B be
+removed from the subject?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130063123.2408-1-nic_swsd%40realtek.com
