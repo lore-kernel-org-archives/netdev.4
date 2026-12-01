@@ -1,49 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116814;
-	b=Cl1EKZ3TcQAzKJboGBMV7KO2q35eEsUf4nIlecV+vesz9YjLK/duDOBA38FkgGgf7I9m
-	 MV2jRZDgDMLELVaS1pnTD1odFbvPK46XdV+QSdtf15lj6GVMavSpFI8MUhsV3bJSiJxNM
-	 IzsqXuTKn+8fTaUUStzYOb8o16+nN6Ilj1K2QWB+xxxAMW8hJX9MeqnXxr8lCOGb2hhTw
-	 OviFCM61T12O8Dfr4VJeANJOloogWEdb6LfD748dzZrtrAaTfWWZ9ilPVEX4glPlF1uKp
-	 HHCrdYIzUhPi6PjcCf7i8sMBLl4fIcuVeZhZNFTijvl3lrXwx6amp52Lw2fMYvYcLkA==
+	t=1796116856;
+	b=vU7Te+ZvIQtTb8FZf7br5Cniun2SFsGZBfGbofqC5w5H2uKKrrEl3D7J+Cz4VHU/iqLt
+	 hXcOM6TVKS3T0Tvpo4xcCp1AMwb9d05vmC9tzQ/ZJ8zcVsxnB5ywkYNGH1k/PKM2v1yfj
+	 Hi8YgPOTmTCU9Teb9j/O23s1lHKdOcM/SIoYneNMYb/yHOuyuRvsAvKVErm9Z3iYeG2F8
+	 3rU6bydK2WbUQ59gHNtiHlFSgOUo8nyL7G9gLww/N5646j7kf/aZSQHolrpDvLlqgV8g5
+	 v6sjlD0U7Ihb/soeMiktYLNKz8rygvcZEG+04c5CEpKuzsg3ldHKaktdPwUXaGEQ8Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116814;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=8N6tV+SbHvrGMKfiJt9nssEfs+m91ZwxKIbi7CWo6wE=;
-	b=hmhowGisFFoO6rvwxJdtfMhpW1kyp5IJiqhFI6tnLTsKhDhKeUxI4pz/YK4fbtx3gFdQ
-	 DP/y2p5Mqp8KTvzS7uqq5WxYXRS6h1oTsjEWazgcv2KWMJ8rQh0fctTtIneb3OqO0IzUA
-	 sPZSLoPUe7oRMuQaS/+Q1ffVilIf7f87MAXQIKY1RgXmLGDAqcEg9O9gQCpZ9KvrHAJVW
-	 duAM1H1RwPd2UaePJFjobpN+wOWiV3Z2I7+OqVyXqYwwDJYzwuLa2C8+3jfU38tYxw2+z
-	 QznUDFn2210u5Fs7D4vjGWBTDet6rFxQrdm2wFnhcvBsNzZjCMjOPTR25jJaLnGcUQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116856;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=sfNja75eTdu3PJ4LZRc2ZvHmslYnviHo2++TMUJxWpM=;
+	b=HCJKmzvB6AUcENVNEj09amOJaNVKWpkUNM3zk4B8Rdx8QKjisPJGszcD+euEJ3zGPo4r
+	 aOUb3W3m6kQltAvjgrrexlEvvx3xUdL9GWh/pnenWsmexUqMVlFrNQRwdCNvBxwy6BJVh
+	 wDFUHaisnXyjNAhwikfmN7Z3IjNwzWAsH8/zq4n/Z9lK5daS2goMWafO2/rTYFaU69lTQ
+	 FhjLrmFl94oBbdichY0NXOOtA8YMLwZWhbno3L5XbrWFe0PVkv4C0SyVKTRFMcEXJDwYp
+	 hizAUFWnv642cra4l9ncyZTFYj1//bEE2yvmB4IdpZ4AewlYal7P32HzWIQL8liw4iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxc5oqSU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745CF606A32D;
-	Tue,  1 Dec 2026 09:20:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxc5oqSU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F41FB1F00898;
-	Tue,  1 Dec 2026 09:20:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116814;
-	bh=8N6tV+SbHvrGMKfiJt9nssEfs+m91ZwxKIbi7CWo6wE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kxc5oqSUqt6PZdY8rwn89qZb1jhntTan5u9R8vbWTrkg9+7oalQ/Ch5P5SPyLRjvo
-	 zZ7GrbxtjxpXehrm00QJyroz6CliDcKlZS/uiJyJQGv0RE7YLV1oqmTbYsBakKIq9k
-	 z0ewXxX5BqPVAIX0LC0vzKbdwt3xowiCbF84PgnBrkwORMzjHzG486950ThCMypbW1
-	 /2LuJX5aDbx3wvTBLU31ULxw3wwBdri3M4SMVTEpwQwC47LeQAtN0fzL3act810W1+
-	 dHO1kHBRC0WyrCJo1e0707lWw4GegcWMfLZ1nvj3YdwRKIJ1+APbtyk0pfV8GIaUlp
-	 x57lcUiM3CblQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB86D38068C0;
-	Tue,  1 Dec 2026 09:20:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B1E606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 09:20:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B1E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdab938dc83so4563648a12.3
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 01:20:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796116855; x=1796721655;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=sfNja75eTdu3PJ4LZRc2ZvHmslYnviHo2++TMUJxWpM=;
+        b=CLQkpjhnJrZRVv+R1FZkdSM78llBYTPEEk/7GW01CNT8Ofbn5Z8/ky1fg34w5CX8NW
+         lWkPAC1sw7H8FhIjsxivE79U5tUPJAbylcuj27uWvN9PGdkLjQSMhcXxF7q35Y/UGaix
+         YMa3bfRXVDxhzzx2DFCk/pWS3/uFj6zDPyuYrbFMI24Vl1QM3fzGpSvUjEfzvbpLVS8H
+         g8coOVRgEyOFQ2CGZs1rZPgpMH3VaFNBgxf/FJ58gEQyqLudDxUaWrqLn1UR6vJQ3gf3
+         JKWqeYCeYBQJc4y0M5mKQUo7+XmCRZ/dAoAsk+MOHq7v4evTdNDFfU9g6lTrfOUUN17U
+         zfOg==
+X-Forwarded-Encrypted: i=1; AL+hErEI7T/1kvOJN3ZsJ4nzJSYCnJ3SGFQqIWU8t6vDRu+M0vvXbfjbHqxuZCF4OJSInvWLjLAb8D8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rKsmLvcWolOP+ngF7zwTZ0orrPPAioQOOlPuJ/9i8zFf79WXz
+	QDMW6sRIXM/6DzcI/hReg5umIfqin4JhmCGpgqze8BrI3PZOeS13P6fXHfxTTLsQ
+X-Gm-Gg: AZFdTZfsRQWI+rnnqQZZ77dECQaxkzZ7efxJY3KyxW+U4lC3EyNNWle3EyXo+y1dh89
+	6RQ7DppESJWkmx1bPN41uUPoEoXmI0obUFa2JYX/nBuOJYBvq1OetVjfq0wyfDz6p32JXwqrPRz
+	9+JoTpLEvYnr73y3tnydCM2/OTGB1bg+6IUsWHhPf5oTv16uBYrINVLYHgz5IVoWGzCewtwZV0n
+	6QYUna/DN32geFQqS5H5Hd+JIhPD09ZBP0qN8nx6KiBzLjMrG0zxB3AmtompEP+oCQo7Q5X1ZMG
+	xcfFCXxgJPD31nCixTnqVp2Wl5NgfljY1eeBIwAHoOvMSkHl15N+zPcr0znpBPOK6959fWiSWeR
+	4rLrAQOFRRUFWvOk4FPTb2FaySffCoLCQtUmB4/lJ3abLJLhMAuqI8NtBXqah5/7gBrNwjZyupB
+	6SQfdZWJeG4LfJ9QMRFTHvNvh8f+yH3rcRSK7tIhHYVHVKpBQ8YGo+SVMdExmPG5puXCRLhbnSJ
+	efJDq0ystSTpayM4FcDNfgighBOvIlTvXlW1ST+vROG7AGL2Ntwzr1PQzzQ/OezvR+3CeL/OxTI
+	MQIpqk116++F/h/K92zd4B9QLU0/EerXYWcYFBu18pNMhIM+sOB/IBJD4zwAKZRIn/MoXr1/AbW
+	WHd2Lw3IqGdbI1YGCoCjDspd/+OEDix9TJ3nYyuE=
+X-Received: by 2002:a17:90b:288e:b0:3b3:ab75:c94f with SMTP id 98e67ed59e1d1-3b41c92a098mr36349935a91.31.1796116855198;
+        Tue, 01 Dec 2026 01:20:55 -0800 (PST)
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com. [74.125.82.53])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4dfbe54a2sm37905178a91.17.2026.12.01.01.20.53
+        for <netdev@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 01:20:54 -0800 (PST)
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b546061d58so2033442c88.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 01:20:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF+C5ZjeiM5PMK5IytBNGb0PADG85ZTlIJe04onpyg5m9R03yQd4QmdifUO7nd01R5ahJ606qs=@vger.kernel.org
+X-Received: by 2002:a05:7301:418a:b0:381:3b6:6c3d with SMTP id
+ 5a478bee46e88-38571417ca8mr54535492eec.35.1796116853434; Tue, 01 Dec 2026
+ 01:20:53 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,46 +81,53 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/smc: fix sock reference leak on abort_work cancel
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179611681249.134962.9942220690257547009.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 09:20:12 +0000
-References: <20261124073602.2341904-1-mjambigi@linux.ibm.com>
-In-Reply-To: <20261124073602.2341904-1-mjambigi@linux.ibm.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
- dust.li@linux.alibaba.com, sidraya@linux.ibm.com, hidayath@linux.ibm.com,
- pasic@linux.ibm.com, horms@kernel.org, tonylu@linux.alibaba.com,
- guwen@linux.alibaba.com, netdev@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org
+References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
+ <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev> <4f29e730-b8e0-447f-8418-fd11907ced81@bootlin.com>
+In-Reply-To: <4f29e730-b8e0-447f-8418-fd11907ced81@bootlin.com>
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Tue, 1 Dec 2026 04:20:41 -0500
+X-Gmail-Original-Message-ID: <CAPY4CJ6xFU0bDbdgFsKcRSujYVRoGQKXoMccRe-hqtxn63NmiA@mail.gmail.com>
+X-Gm-Features: Aa3M54pYHVXqXY0DePgiMduU5CCDJuAgq9E2SRVflXfgN-U9kZrNrFPO7L7CFGQ
+Message-ID: <CAPY4CJ6xFU0bDbdgFsKcRSujYVRoGQKXoMccRe-hqtxn63NmiA@mail.gmail.com>
+Subject: Re: [PATCH iwl-next 2/4] e1000: use phylink for a CE4100 fixed link
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Russell King <linux@armlinux.org.uk>, intel-wired-lan@lists.osuosl.org, 
+	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hello:
+Hi Maxime,
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+Thanks for the review.
 
-On Tue, 24 Nov 2026 08:36:02 +0100 you wrote:
-> smc_cdc_msg_validate() takes a reference on the socket before queueing
-> conn->abort_work, and smc_conn_abort_work() drops it when it runs. When
-> smc_conn_free() cancels the work while it is still pending, for example
-> because a close races with a failed CDC validation, the handler never
-> runs and the reference is leaked, so the SMC socket is never freed.
-> 
-> Drop the reference when cancel_work_sync() reports that it cancelled a
-> pending work.
-> 
-> [...]
+On 12/1/26 09:58, Maxime Chevallier wrote:
+> Nice to see some steps to use phylink in these drivers. I wonder what's
+> the amount of work to port "the rest" of the PHY logoc to phylink too here,
+> likely quite a bit with the NIC handling the PHY in most cases...
 
-Here is the summary with links:
-  - [net] net/smc: fix sock reference leak on abort_work cancel
-    https://git.kernel.org/netdev/net-next/c/34d30f9e1f2d
+Quite a bit, I think. The 8254x parts drive their PHYs through MDIC and
+also have fiber and SerDes modes, and I only have CE4100 boards to test
+on. So I limited this to the CE4100, where a fixed link to a switch
+currently fails to probe. Without a fixed-link or phy-handle the old
+path runs unchanged.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> Not extremely familiar with that driver, but can't we just
+> check if the struct phylink *phylink pointer is set in the
+> e1000_adapter struct instead of maintaining a bool here ?
 
+Yes. I added the bool because e1000_hw.c only gets struct e1000_hw, but
+it can reach the adapter through hw->back, as e1000_get_hw_dev() already
+does. I will drop the bool in v2 and check adapter->phylink everywhere.
 
+> phylink is an internal framework, mentionning it in an error log
+> is only going to bring confusion :)
+
+Good point, I will change it to "phy-mode must be an rgmii mode".
+
+Thanks,
+Joseph
