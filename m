@@ -1,63 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083355;
-	b=ZTaj7gW5U29bEmkMxsqIvXYlsXbu9zwnslGe0vPD0HPfV9eZqRqVXRJdicIVS2GNG9N4
-	 dILJVMzoYCAntIOE0q6MvEcV9ECjxM1k6pvaf5ApkRCyM+REn+LS2NEae6vpZQvhyXgd5
-	 ZVfAlNPAt+CNTd2O0wjn+YkSG+g0G4uMSdXvjfUPWsJ8vEeiHZ2DTIDQP3NV9UXHJX8ME
-	 Mbum7oVhXowDlMiTWRnOW//V4S5okrYopvLlx6KdKNiEL5uqEnZmxL+BYc/sO1nC/w3nG
-	 SeOGA12ZfVE6q42MNg3OrNMVOwo+W9lHV80vaCVX6aD5UUBbo0yWYIT+zYgeDRqX/rA==
+	t=1796083714;
+	b=PvNR974Za7CeZVcJKUXUvEYVg8S7vgOVM0wwMWsDkTJBewN284LmqejYAYQm7SIs80YX
+	 nBGM+X1dWPerJEGUvaOznXNUtAvr2rbQx8wAM6D3fyApv8nIsBeTwo20Zfh0zR/hXDR9m
+	 j5f1tlaGa3388IPXl2ShrRj0DsRHsS8/a2p9M3VsVTMzX+TuP6WQVdz2T6/5JsbMSDauy
+	 woilqMBWyl3viPAKteds6POM9voJSg7HsXWIcwoYxDP0+gA0lFVK/j32+JRPJb2PY5W15
+	 n38Ep8QuA+s0djAgH447rmayOoaZDwFJIgeAR0pHcp2pkrPZpqZ+OG8afhNEA7Kj7Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083355;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CGpN1Kuo1/wRSIre3T/QvHy07qfurxmtBPGr9Xd3JBg=;
-	b=5jFaaU2X3D553f4SzpQZrhfInE2CCKzDstp9UkYifTKx2/lzr2LWr4whCDNEnj/mOn53
-	 wsaptWI5yR/43Zl/x4P23WSr76+vC2pjDde6t4N6FiGuPrQL3yFjO0cIb/Z5IGXP+Yp/B
-	 9mcUS8grpbzkIx/YnfqUUBZ+TQdFxcnBn/iapk1KH5SPwNHfkxxSyLZB8EOMp7hVgXrOR
-	 zN9BwaZwmP3Grb+NU20TXlHjMLK7dFXBKynOGmByzudBxf21RwSa2mA5nEFSmx7yrl2uh
-	 7w+zu99b8Py2d40Tlm5g3Ft1N6XB5E+lUmjnkQkK3IOPWAue+TUJZRGEY6igQHyiBUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083714;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=TpfV3XGxVaZaOE0hQUsACdbFdAVaGyDGAqd3ApIW89o=;
+	b=qQV624MX77ZeQ+J7yD+/3Orj+6WR1cOlJXMzs/GPf7WaKqzWN+J+Fhu6pjwsYdowF5VK
+	 P0vyIo0kO/NB+7xbS3QMxf+PnmuEqJ9SeXQqxDvaHf6Cu6m/bnkaJCI5w3uq/sFIjXQSL
+	 WvNwtT+ddNa1O9rWyj0FRMdtICyibJvx4edrkyFzX5QKOgf9Q/RyE0AqIfqvISf86UGi8
+	 1WhevvuVLLe/EVRz8GAl1qRTm72j3ntyZXsINUPIEOh6kW72WIJ8T3M3DnQBYZzAS3d9V
+	 ThurFqGTcn9CWhGWaX927OKCr6djwmegAf7eyMD3von9WC7zRfsbHl4TSZ5uDtrf5nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaHl6mxD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S13+hdGC;
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F485606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 00:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B0ED606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 00:08:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B0ED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaHl6mxD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 668371F00919;
-	Tue,  1 Dec 2026 00:02:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796083354;
-	bh=CGpN1Kuo1/wRSIre3T/QvHy07qfurxmtBPGr9Xd3JBg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=XaHl6mxD/LwnXNEMxTxp3AI8/H5KAibnxQMCjCUIOUijS0Geo6lZs25UkkJVuNkpU
-	 8skMTdvHBJgjok1W/lf4NfBSwnnGJL/+BP3GAJdd52m8OcExTnKQgsAjmwFPIab4BU
-	 6EgADGphdshlo6du44SCeP2G9BEkCo9cmDroycSRPoH7FXgpa8+oHRLTX9PcDa1CQs
-	 NMXZ1htSy+OyRvragzetUUdC4H5epdHGYR0pltuCoq38UDcwbpF7q4FE+cbgdUOJqa
-	 QrUN+YNIWj5HBKdUYuogcWsAVNiQ7mrU+kKYZKZ93DosPxYBSqaHPCtCy4S3lVOnqv
-	 qo5uW55MiN7kA==
-Date: Mon, 30 Nov 2026 18:02:33 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
-	Liu Haijun <haijun.liu@mediatek.com>,
-	Ricardo Martinez <ricardo.martinez@linux.intel.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Philipp Stanner <pstanner@redhat.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: wwan: t7xx: Do not call pcim_enable_device() on
- every reinit
-Message-ID: <20261201000233.GA399004@bhelgaas>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S13+hdGC
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdd9fa2a558so8831798a12.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:08:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796083714; x=1796688514; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TpfV3XGxVaZaOE0hQUsACdbFdAVaGyDGAqd3ApIW89o=;
+        b=S13+hdGCNjS+WNeMO4ZLVPE0Und3nyP79Ej4LXRCY5OLAhzAgxZIvDRrFgQMZH35Hy
+         1HoV8fAXlVa7kF+iiFwB6AWcCCzrBM2AkjIaO/SoMap6kSYYWVjNAILRtkgns/okUyPa
+         iV6RbjF20ZE2lPwQf00JBrxd5uCzoUP9DFkYOfHjy5MZCvEuk/gsPlyU8Q+DGQp/3AIg
+         0M7DohZdd2+1iQ7Eit2JAwAea6LX4PyrsFUABIiXB7CxVPjfU61fGySCcoKAige4U3XA
+         Fx79xn6iyHgc3biM6lBpbwPN16WhzPD5OxytdqNu7qIRr5TBp3xnaeF92OdNMki05cKw
+         8kaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796083714; x=1796688514;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TpfV3XGxVaZaOE0hQUsACdbFdAVaGyDGAqd3ApIW89o=;
+        b=JxhPrK97zvmkh8NIEmk6NLnIyxnv3bCC0tpbZaca8DN9RQf5C43iU6gqpc3wbfjbwl
+         g2onRYdadmNX7EWORdbFXff/XZynTS02WKS0JLSoAWUMGh7TCL5gHsdWz6n3dX+/7QPk
+         rPWVKIQZMZnQY4C30X0cSkv5KzyEQ4HvAPNIYZtTbuMSS79+has4ZgX6u6CGkCAB77rW
+         96l+V0IrAPFYjkjjPN0a4JD2T2zC+ZjdiyEhFCqglIzQ+m1ynoyqm9ygsOI4XlkEsvVT
+         PUpDGOKsmu/Ys7Q30OY4mnpvfjNlxYug3takcRHTl/hSftqYq6bUsejT/LPnJklhbke6
+         Bz1g==
+X-Forwarded-Encrypted: i=1; AL+hErFH1d/CsH6cp45k+YZHK1mNStQETPt3sZpyS4xUUGdYsXfgg1O16pDw/9oAvJcSvJLDdM+jV24=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96kJWF33uTPD4LVUQbQpCQtzNMfHf0VS5Qf2G1LFVEQkvWodAs
+	0cVRylHw+3MNBeTuB3xc+8kNghz7MiIpfqyFV7z2sFSryvSY0+wVizsLLNNOHBgAE52iJ1odVKK
+	VfYRmLg==
+X-Received: from pfak2.prod.google.com ([2002:aa7:92c2:0:b0:88c:e369:e5a4])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:ef0e:b0:3f9:7db7:735d
+ with SMTP id adf61e73a8af0-4014bc55759mr31274960637.36.1796083713336; Mon, 30
+ Nov 2026 16:08:33 -0800 (PST)
+Date: Tue, 1 Dec 2026 09:08:32 +0900
+In-Reply-To: <e0925dd9-6c13-41e4-a2dd-9c7aa7dc25cc@redhat.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,64 +77,69 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae>
+Mime-Version: 1.0
+References: <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-0-278042217e8d@kernel.org>
+ <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org> <e0925dd9-6c13-41e4-a2dd-9c7aa7dc25cc@redhat.com>
+Message-ID: <aw4P1be0lK_ZJCZ-@google.com>
+Subject: Re: [PATCH net 01/10] tcp: drain the queues of a listen() that fails
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: Neal Cardwell <ncardwell@google.com>, netdev@vger.kernel.org, mptcp@lists.linux.dev, 
+	Davide Caratti <dcaratti@redhat.com>, Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, Christoph Paasch <cpaasch@openai.com>, 
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
+	Eric Dumazet <edumazet@kernel.org>, Geliang Tang <geliang@kernel.org>, 
+	Florian Westphal <fw@strlen.de>
+Content-Type: text/plain; charset="us-ascii"
 
-On Tue, Dec 01, 2026 at 02:56:31AM +0400, Arina Kharlamova wrote:
-> t7xx_pcie_reinit() runs on resume from L2 or L3 and on every reprobe
-> after a modem reset. It calls pcim_enable_device(), which did nothing
-> for an already enabled managed device until commit 77f79ac8de0f
-> ("PCI: Remove struct pci_devres.enabled status bit"). Since then each
-> call raises the enable count. Since commit f748a07a0b64 ("PCI: Remove
-> legacy pcim_release()") each call also registers a new
-> pcim_disable_device() devres action, and the actions pile up until the
-> device is unbound.
-> 
-> The device is enabled once in t7xx_pci_probe() and the driver never
-> disables it, so drop the call from the reinit path.
+On Mon, 30 Nov 2026 19:15:49 +0100, Paolo Abeni wrote:
+> On 11/23/26 14:24, Matthieu Baerts (NGI0) wrote:
+> > From: Chris Mason <mason@kernel.org>
+> > 
+> > If listen() fails on a TCP socket that has listened before, the sockets
+> > of connections from the earlier listen() can leak, together with their
+> > network namespace.
+> > 
+> > inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
+> > hash(), and its error path sets TCP_CLOSE again, then purges the Fast
+> > Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
+> > queue when listen() fails"), but not the accept queue. Pending request
+> > socks outlive an earlier listen() and still point to the socket, so in
+> > TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
+> > with their new child. These entries, and the sockets that they hold,
+> > are never freed, since close() drains this queue only in TCP_LISTEN and
+> > the next listen() stores NULL in rskq_accept_head.
+> > 
+> > The fix used here is to call inet_csk_listen_stop() after the error path
+> > sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
+> > subflow, which needs mptcp_subflow_queue_clean() first: only its RST
+> > queue is purged here, and mptcp_listen() has to drain its accept queue,
+> > which is done in the next patch, "mptcp: drain the queues of a listen()
+> > that fails".
+> > 
+> > This issue has been found with the help of an LLM, and reproduced in a
+> > VM, with the reproducer shared with the original version of this patch,
+> > run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
+> > while the connections of an earlier listen() complete. Without this
+> > patch, sockets were leaked, and network namespaces too when each round
+> > was in its own one, without any message from the kernel:
+> > 
+> >    result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
+> >    [...]
+> >    result: namespaces: 1000 made, 694 taken down, 306 left
+> > 
+> > Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Chris Mason <mason@kernel.org>
+> > [ Shorter comments. Commit message: how the issue was found, and its
+> >    symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
+> >    accept queue. ]
+> > Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+> @Kuniyuki, @Neal: an explicit ack would be appreciated here.
 
-This and the loongson/lsdc issue
-(https://lore.kernel.org/all/20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae)
-seem like basically the same issue, so I wonder if the pcim API could
-be improved to avoid it.  It seems a bit subtle and like something
-driver authors are likely to trip over.
+Sorry I missed this.
 
-> Fixes: 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled status bit")
-> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
-> Found by checks derived from the spec2patch kernel API specifications,
-> with the help of an AI coding assistant (Claude); I reviewed the
-> analysis and the fix.
-> ---
->  drivers/net/wwan/t7xx/t7xx_pci.c | 6 ------
->  1 file changed, 6 deletions(-)
-> 
-> diff --git a/drivers/net/wwan/t7xx/t7xx_pci.c b/drivers/net/wwan/t7xx/t7xx_pci.c
-> index c51c3b267186..47593e759238 100644
-> --- a/drivers/net/wwan/t7xx/t7xx_pci.c
-> +++ b/drivers/net/wwan/t7xx/t7xx_pci.c
-> @@ -496,12 +496,6 @@ static void t7xx_pcie_interrupt_reinit(struct t7xx_pci_dev *t7xx_dev)
->  
->  static int t7xx_pcie_reinit(struct t7xx_pci_dev *t7xx_dev, bool is_d3)
->  {
-> -	int ret;
-> -
-> -	ret = pcim_enable_device(t7xx_dev->pdev);
-> -	if (ret)
-> -		return ret;
-> -
->  	t7xx_pcie_mac_atr_init(t7xx_dev);
->  	t7xx_pcie_interrupt_reinit(t7xx_dev);
->  
-> 
-> ---
-> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-> change-id: 20261129-s2p-d64-e315656e3f12
-> 
-> Best regards,
-> --  
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
+Looks good, thanks !
+
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
