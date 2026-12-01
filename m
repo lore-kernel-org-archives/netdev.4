@@ -1,100 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094406;
-	b=WJzsi9wM8h/vJDwjrx0s+1E8MDz08e75EvNydRWqu43p9le4HQmw4TL8vZH6DElJ8Mv/
-	 bAk1wZdBazNISn1LN/TwfW2VqnDq3FEb7YTCeoT3qcIfcvEQFlOb/s/JIoyILkXNHukgf
-	 4bBu0/iXrnmz0xip9bXbmlBnaOMN8hkzoVd09dGfK0f5zHY1USpiK9lQiqvjRYvCyz2Rg
-	 s03SMGFppceb6biia7JJz6QohPx3oo03A9Q8Dl/KYXJlPOvih02a8J69c+GBwDr1D/zJg
-	 AQu8X8qqpD+x8O2Mc0HhzSTk0jbwn9huqdgAJciW4iQ8RVjdC/kb+Tl7KrubxUd49bg==
+	t=1796094420;
+	b=gS6RQbRo5WGxbhL6PlZnYX5cdjKXDe5KktlxrFhedS7NoH1uhmkD4I0Mt9vatuuNslOd
+	 HNlK9G2xJ29j06opyZYasekrb9athTmlkBKxynT+E0AbHs6MoS/z8gOKxdbdBZLrSDaW+
+	 mMkoLkhjDzfWZjYMdfly/qGtAEY+VACduXygMRLkuhNAXBBVG7ro7N4Nq8wsSHP7LxiCe
+	 2W7bz4zDKQVvATazRznnwoMnnYXbxkF8DqSWp4BIMQbJ+GbHnHCDQ++BmVhyJV+54fxfb
+	 +bpS4S+Si8cVh91IXjiZ32ee3f8iLgUMX0a1WgG6pH3nk38aOr+Rb4jD8LKDhyMGSeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094406;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=vNkA+9n9a8TbTHdBwKSSfsyNYeAknIo90DPGZmdIwcE=;
-	b=tR2U5ALYJrRsyta2qGhFEkQQ0hrl8yvLPdxiMs2Kj/RPtDycQQM1zrXhnN30vUjkLOWv
-	 zzV97dmsCg4lkqgiOc1nvg5cif2kAzITTDFd1xLgss8rNaM/AtnlSzEdig6QLt2N4XZii
-	 SU9dbt0XTZjZCq2yS8Nau8DHhdPf7+ci1fQ6h2Ksr7Mp9hHpcEaaFDCfTbgZm/dJaJcD6
-	 cTUfj6hCupXRWtol7OTXxOSlryI6LPNYCTovidkmCH8tGCzHmE4A+N2/udXbztaa9YEGb
-	 78m47/SOJ/Cf6/4E9Jlm5LSNIAOr/Kshj+V+wCKKKxEC/UwcwA9SZDOCdx8aneydcGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094420;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
+	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
+	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
+	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
+	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
+	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=arcIQaXUJfyuJrnv0bCMi9KEnOMJH9irg9hvCGvigxs=;
+	b=lXDct5ean5ACGUGml3k9cfM+BtX4uirEYy6rEGyl5xFc2jCgTGCwRDkIaRNC4bUy2QeS
+	 qJzNkFUGHp4vm9LW8EBnycmFBIy7WFQnZQmZbbxYwzx1LfbyDaQRULWHlqss6yQhxF/Ki
+	 iX6BDvoeT31qmOnreIFdxppCoywfwliV/9roeCR2RVUw/Fv1aK3IE8kNR5MEo+aq6M9B8
+	 DEbrA1OXQG7DPW29lRsgGJhk6vGEa4VPwfxnKvbsuvkcfcGbBRuSA3I8d3XNTFuDImg1v
+	 +By+9EAdN6/SX2OfG2CWv0pd+u0ogkzNYsIk9I83pYoIJHQ82ge0q1fXArfhW8bmG8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GitD5Yeu;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=compal.com;
+	spf=pass smtp.mailfrom=compal.com;
+	arc=none smtp.remote-ip=59.120.207.196
+Received: from tpecef21.compal.com (exmail3.compal.com [59.120.207.196])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4090606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:06:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4090606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GitD5Yeu
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cded697ba49so1578250a12.1
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:06:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796094405; x=1796699205; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vNkA+9n9a8TbTHdBwKSSfsyNYeAknIo90DPGZmdIwcE=;
-        b=GitD5Yeu2hYAmY+mOOYq0z+RbOKylRMnV1wPLpoH0tXyb+oqGO5BX+S1trIW0eaREh
-         qGTMo6HikDIaFeMs8FIEGr8ssq4+W/kN8i9AIRq18EG/bOmFMVIg8mpRuwpSUUYXy1Ad
-         X5gpY+wUpVoB8RXixtyplZbZHVJTaajn0wMt0QrlWMD0DNdB33mDpXzF1OsT8Phord3P
-         PIPzsA/xcpIW3oxdGlPJeidk/c5IGCmargmPX+ANiTBELTZaujqOU2eDfPZJWDoAnNCF
-         NKAdbzxed8QQxAp7VlSfjF6b3ktvQh1/UGyiUQcAtR/SFtzrLQPWhI5wW3E1/SKw1Qgc
-         2qww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796094405; x=1796699205;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vNkA+9n9a8TbTHdBwKSSfsyNYeAknIo90DPGZmdIwcE=;
-        b=z4dGNgB25dTmCRsesOF8ytFnCjEme/n1Iir4Y3kHpvx78BD6M4gPu3rgDAITxkmsdu
-         m1+2AS5nrUv0X9a5NBjIOuGX1+O8tiWxBp4J+LD8jY6YW3W+MsYjW5QxJy6apjYprZBT
-         nJ+hkD2LxXUYfLSSv27Q8CvfQJIKmfpXYpJjOW3GE016OPhXNXsW8efg+lnkP/VMBare
-         fe0bEsSaI/p/r+UGrM6s0b+5RaF0cuiecfpXn7zc44tnYPOWfZORfCR98uIefjVSiXvF
-         YqA5KtbbLrUZl5zUR9po0iVJwHi/WT1BhrNOiQv6bovikikVgePGqP6Q01+vd8PuQ62h
-         re9g==
-X-Forwarded-Encrypted: i=1; AL+hErF4aHiYfX6J9K2RyXa5EBfdOOBkvVTXGkSNwwfSvBip3aSNhpQJvhy1LevP0zC7WLnAguQyjck=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/G0P6xzjXBef9787NAwglGRnEHj/98hzTWEvptHj1y6ckizUkr
-	X73S/1YOuBypxXoeUDfHvJHoWyCTS1rK2msKPrTXmvBuWx110fAl/wGq
-X-Gm-Gg: AZFdTZfOTHL6wqLZycmsuEs254j5yqo00UJvuw3xIenH6Qw3sp0KTwZ47prgBf5ahPZ
-	GPsjgah4K5Hy+jbIp/q4sWtUpGgA6utiBIlZ5NN8Z0yUyKUREPrxEckXc35rjEtC3WsdiVKEm80
-	/P9E8t3TSPMaTtoqcH/fZvHLyJanq+/4OKmHZFG5+0NcAmzvM6UNxRZFehVPo6HYL2NE2rPLS74
-	ZlF5MutLjLozoEiZ3UgFLXVThBhem/WizX1jA6WmpPIFndUXUo3kwj5VOf1q2bv1ODiVe82lAoa
-	58KKwwFvVuPGpnjAac8eIi/iVNWdhyuLagJzZIORkMwWkH6E1zLHW6/32lSKIjhwE/3f9UFfFU8
-	zbUl0+SHc6I9X1c9NFHJQnz2diQ4qHxR+Ua68NilNWZ87LvvGveAhgyKbjbVKdT4qcD4G0XJxra
-	MEXV5tOi/FHaD9R0ry6MFrJeGZbkEHaRJjIWEwZu/6fKebf4F4x0feyOht4ECW8mdUQRoaKi8g8
-	0lST5CWsvTqAAJFhPS/8D7kXwXEUPnNnYOQwNzLvTvmA9yzLoIHks2LEs9mDThQop30AAWwHEjI
-	NRtdb3EdqL5O+RHz8Kb81v94+KlYvmb5nOynTUmI12hajw9zoGcsFTIFOWyh1XYXTTymKFjJom4
-	TI+jbfuOZXVjENIc1mqxr1Wz1Mbm8MWEiGL0q6r/tgbXjWA6fNOEnej0=
-X-Received: by 2002:a17:90a:e7d0:b0:3b0:aaa3:ce8c with SMTP id 98e67ed59e1d1-3b41c8debe8mr34326863a91.14.1796094404888;
-        Mon, 30 Nov 2026 19:06:44 -0800 (PST)
-Received: from localhost ([153.61.198.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d97356sm57000078a91.13.2026.11.30.19.06.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:06:44 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 03:06:43 +0000
-Message-Id: <DN92BUAQMX7H.3NKLFY0FRORT7@gmail.com>
-Subject: Re: [PATCH bpf-next v2 00/13] bpf: Embed local storage values in
- the storage object
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Mykyta Yatsenko" <mykyta.yatsenko5@gmail.com>, <bpf@vger.kernel.org>,
- <andrii@kernel.org>, <daniel@iogearbox.net>, <kernel-team@meta.com>,
- <eddyz87@gmail.com>
-Cc: "Mykyta Yatsenko" <yatsenko@meta.com>, <edumazet@kernel.org>,
- <ncardwell@google.com>, <kuniyu@google.com>, <martin.lau@linux.dev>,
- <netdev@vger.kernel.org>
-In-Reply-To: <1f34507a-bca5-4c7a-83ad-19b9dd5b03ce@gmail.com>
-References: <20261123-sls_f1-v2-0-76474de9b052@meta.com> <DN84Y298SZZL.3GHOLS9WYETHQ@gmail.com> <DN8A36W906WG.1BTUYRC2FIIR@gmail.com> <1f34507a-bca5-4c7a-83ad-19b9dd5b03ce@gmail.com>
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DD7606A32F;
+	Tue,  1 Dec 2026 03:06:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2DD7606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
+X-UUID: 422fffa6ed3411f1b2470fb4f881575f-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:55877162-442e-48f6-b418-a21e40d40348,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:291e20b,CLOUDID:e2995762-129d-4e3d-b0cf-ba60bc7c323f,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
+	Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:n
+	il,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 422fffa6ed3411f1b2470fb4f881575f-20261201
+Received: from sdmg12.sdbg.compal.com [(10.113.168.10)] by tpecef21.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1109687596; Tue, 01 Dec 2026 11:06:52 +0800
+X-UUID: 3f8a7bc8ed3411f1ac5ad32317dbfffb-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:0012b2d0-7fa6-4f3b-b068-9624ee8df945,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:e276073,CLOUDID:2c019331-f289-4656-bb36-27baf4489f11,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|836|865|888|
+	898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS
+	:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,A
+	RC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 3f8a7bc8ed3411f1ac5ad32317dbfffb-20261201
+Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg12.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
+	with ESMTP id 203202462; Tue, 01 Dec 2026 11:06:48 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.43;
+ Tue, 1 Dec 2026 11:06:47 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28%11]) with mapi id
+ 15.02.2562.056; Tue, 1 Dec 2026 11:06:47 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
+	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Topic: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Index: AQHdgUEA/rIdbP6yrEmv5wFs+0kV6Q==
+Date: Tue, 1 Dec 2026 03:06:46 +0000
+Message-ID: <2f4312fe48c147b088be88da7c0b0e4d@compal.com>
+References: <20261125-t9xx_driver_v1-v13-0-92d9be5fb51e@compal.com>
+ <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>,<CAFEp6-3grkJ2t=h2TaxvFMgN0OBs0fXUckiH_Yo95G+nAM2XvA@mail.gmail.com>
+In-Reply-To: <CAFEp6-3grkJ2t=h2TaxvFMgN0OBs0fXUckiH_Yo95G+nAM2XvA@mail.gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30354.004
+x-tm-as-result: No-10--10.715700-8.000000
+x-tmase-matchedrid: y9IfzGOMTk8uv++HU7VXryRFbfQbCufdN0X64jGy2dZJTOxleK2tZuZd
+	NI5cmL7EjKwI1G5RpVvvFUN+/8IPd9+JF1WYq48KlSaCdwgsOnDSg2Pk7znFqV3WG5Zj0johoEZ
+	DpkkfnHHvojL6DRb5eqJKocXY/5Yw0NWOsICMlp870BtMXRaQwgT5cJzFpV6ACw80CQ95LdD99w
+	lHCt9e+QLoL4NpmWggSWwMBzoWTZ/wKwep2yrWF9D6xLvX4M4Ixh1DwFpXoyS/2tJ3foSBQtCgc
+	FayVUiIB73xunbyKrpX3c1VEV2BJ+aOLqeqLSisbH3XqaINLj94auEaUyptbAHJ8dNVAFXDKQDx
+	FiS+hVWt5zyOWIcSXw==
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--10.715700-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30354.004
+x-tm-snts-smtp: C23870F733B25F3BE6A2239A5C318414B2A6797B4237AF7B417C4CA1DAB5FBA32000:8
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,97 +138,28 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Mon, Nov 30, 2026 at 04:33 PM Mykyta Yatsenko <mykyta.yatsenko5@gmail.com> wrote:
-> On my setup prefetch works faster as well. The only case where my series
-> worked better was when value is absent, prefetch does not optimise that.
-> Either way, I'm happy to move forward with the prefetch approach.
+Hi Loic,
 
-Interesting.
-I explored couple ideas and the following looks the best to me...
+Thanks for taking the time to review this patch.
 
-Lets fill the slot at link time and refill it at unlink time.
-Then a NULL slot means no value, and the lookup stops at the first load.
-More than 16 maps share slots. These still walk the list.
-Delete and map_free() do one walk under the lock instead.
+On Mon, Nov 30, 2026 at 6:51 PM Loic Poulain <loic.poulain@oss.qualcomm.com=
+> wrote:
+> > +=A0 =A0 =A0 =A0atomic_t req_budget;
+> > +=A0 =A0 =A0 =A0/* ring_lock: serializes the producer (TRB service thre=
+ad) against the
+> > +=A0 =A0 =A0 =A0 * consumer (tx_done_work) over req_budget, wr_idx, fre=
+e_idx and the
+> > +=A0 =A0 =A0 =A0 * tx_req/GPD slots they index.
+> > +=A0 =A0 =A0 =A0 */
+> > +=A0 =A0 =A0 =A0spinlock_t ring_lock;
+>
+> So, If serialized via this lock, is there a reason for having
+> req_budget as an atomic_t rather than a regular integer?
 
-Could you pls try it on top of the prefetch and send both if it helps?
+No, there is none.=A0 Will fix in v14: req_budget becomes a u32, and
+mtk_cldma_get_tx_budget(), its only reader outside the lock, reads it
+under ring_lock.
 
-It goes on bpf-next b7a509bd4470, with or without the prefetch diff.
-I haven't built this one yet.
+Thanks,
+Jack
 
-diff --git a/include/linux/bpf_local_storage.h b/include/linux/bpf_local_storage.h
-index 6c643ac..4eaa76f 100644
---- a/include/linux/bpf_local_storage.h
-+++ b/include/linux/bpf_local_storage.h
-@@ -85,7 +85,8 @@ struct bpf_local_storage_elem {
- 						 */
- 	};
- 	atomic_t state;
--	/* 4 bytes hole */
-+	u16 cache_idx;		/* Copy of smap->cache_idx. smap can be NULL */
-+	/* 2 bytes hole */
- 	/* The data is stored in another cacheline to minimize
- 	 * the number of cachelines access during a cache hit.
- 	 */
-@@ -164,10 +165,13 @@ bpf_local_storage_lookup(struct bpf_local_storage *local_storage,
- 	/* Fast path (cache hit) */
- 	sdata = rcu_dereference_check(local_storage->cache[smap->cache_idx],
- 				      bpf_rcu_lock_held());
--	if (sdata && rcu_access_pointer(sdata->smap) == smap)
-+	/* The slot is NULL only if no selem on the list has this cache_idx */
-+	if (!sdata)
-+		return NULL;
-+	if (rcu_access_pointer(sdata->smap) == smap)
- 		return sdata;
- 
--	/* Slow path (cache miss) */
-+	/* Slow path (another map has the slot) */
- 	hlist_for_each_entry_rcu(selem, &local_storage->list, snode,
- 				  rcu_read_lock_trace_held())
- 		if (rcu_access_pointer(SDATA(selem)->smap) == smap)
-diff --git a/kernel/bpf/bpf_local_storage.c b/kernel/bpf/bpf_local_storage.c
-index b12fcec..6cff8ff 100644
---- a/kernel/bpf/bpf_local_storage.c
-+++ b/kernel/bpf/bpf_local_storage.c
-@@ -172,6 +172,20 @@ static void bpf_selem_free_list(struct hlist_head *list, bool reuse_now)
- 		bpf_selem_free(selem, reuse_now);
- }
- 
-+/* Another sdata for the cache[] slot of @selem. local_storage->lock is held. */
-+static struct bpf_local_storage_data *
-+selem_cache_sibling(struct bpf_local_storage *local_storage,
-+		    struct bpf_local_storage_elem *selem)
-+{
-+	struct bpf_local_storage_elem *pos;
-+
-+	hlist_for_each_entry(pos, &local_storage->list, snode)
-+		if (pos != selem && pos->cache_idx == selem->cache_idx)
-+			return SDATA(pos);
-+
-+	return NULL;
-+}
-+
- static void bpf_selem_unlink_storage_nolock_misc(struct bpf_local_storage_elem *selem,
- 						 struct bpf_local_storage_map *smap,
- 						 struct bpf_local_storage *local_storage,
-@@ -182,7 +196,8 @@ static void bpf_selem_unlink_storage_nolock_misc(struct bpf_local_storage_elem *
- 
- 	if (rcu_access_pointer(local_storage->cache[smap->cache_idx]) ==
- 	    SDATA(selem))
--		RCU_INIT_POINTER(local_storage->cache[smap->cache_idx], NULL);
-+		rcu_assign_pointer(local_storage->cache[smap->cache_idx],
-+				   selem_cache_sibling(local_storage, selem));
- 
- 	if (pin_owner && !refcount_inc_not_zero(&local_storage->owner_refcnt))
- 		return;
-@@ -236,8 +251,10 @@ void bpf_selem_link_storage_nolock(struct bpf_local_storage *local_storage,
- 	smap = rcu_dereference_check(SDATA(selem)->smap, bpf_rcu_lock_held());
- 	local_storage->mem_charge += smap->elem_size;
- 
-+	selem->cache_idx = smap->cache_idx;
- 	RCU_INIT_POINTER(selem->local_storage, local_storage);
- 	hlist_add_head_rcu(&selem->snode, &local_storage->list);
-+	rcu_assign_pointer(local_storage->cache[smap->cache_idx], SDATA(selem));
- }
- 
- /* Must be called with the owning local_storage->lock held. */
