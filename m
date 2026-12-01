@@ -1,90 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796130345;
-	b=1CaCJV1pgt1MTMZEfeUd6Y9ZvHVqkyTDXAIVjpIKFNMRJm90FMPKe9+7dytQS3cmfAqR
-	 iZhqqV/ROGiDoiQM45U8D/f20bwnWXYFuWP0spTR1qCJlGuCR6HSjAMb1+KRnQB28RpTX
-	 MjDbslMe93mT7h5dvXlJQa/0HhfbedI8HwpBBCWldlM1BR6ExXYy9RIzCdfSsHd1XyUPH
-	 yN7Hyg7gOxihwRrWmQEQ0xE2yvu+wGwhbo3W6KY5Hzxtu3CZPjx0gbc+1m3/poSfhIDGx
-	 VRy0nIKf/tvcNi3huYguPq3NuiRU3jNmTKE01APNZa13yaB7YKzrGgI0AbqvNAFjECA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130345;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=06P3j1ij9sn1n4JeTNG0BxLQ9HHn5eKmiznEt+LC3+8=;
-	b=1oFcJqBiaxU1ho4OocmtFi8AXdxOWqu46eG47GEgCGJ/C+SBJ8Jku+oDTxqx5Nu6fwOT
-	 +uILmhQJI+NGfqBdQAaU621/1GPaazMVvfLG8zZEradmQTjdwiYfGK7kMnYghDCG+T49r
-	 eaG/DqT9loY6mwfVx5wVcB0CjsRbow02Kf0yhg3aC0MgfDhqnc9nDXIRlwTEEb/me+Jyn
-	 hE9MOhFRciRYj/86wvJMwvdQyYfV/6YaMzgF3TlVTIRbhgByrsvsMm4V4HRzMPUmoyNwc
-	 zpYB1fl+viQNE1Ew6AALCIF7NhZIYSwpLgYXtSyXqEYlINptNbuhXnNC82OTEi8N9TQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=HoaMnJ+K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796130376;
+	b=KmvZ9GiepfZq5iBSg1ckPQIY9pezwsQ56lGmuJa1vBza7ipQeP7dXSVqlcVBMc2bBTlo
+	 dNkBhAiCG9cjz6hsqSZsNTIhYVSD5Q+ZEVmutbx0hUVNOT1UPSHUXaHR/pnnSar3oSWTF
+	 GX5VcZADg+9ZgUBTIhrAPVZn0iKaaDNYaJ/HIUecPYhm2sq/K0XtJmXFubUJ7ritufaZD
+	 A2qHxHuIfxKNBiIrxR1QARU9PhhJvZ4JHXzQr4I3+TBK/AkKgLik+31kCDCOB8UVGDrH+
+	 7R9KTLCGHO/ea23W7V1VJynJFyxTNSYvcTBkf9N+6J/WP5YOnjPymY1ZTdSik07DTpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130376;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jFVqKk0yZS0Sf2rZ3fi2bBnTnI57X3lEyvpjV6thPS8=;
+	b=JlurwCWlULdJ0nh8fOZ7s0lU2uS6KWVmWBiCw81AfrdNgJz68CgglKhV9EihlN5zkSwO
+	 5kn1P3mMfhlHd4SoV43dm/MZ50vDvXlp+a9z/0dmfI/5baDDZ5JHeutqhQUuAgPGzV95E
+	 cW8T2dFKWePfA2tSi43XFJ7ssxorLmvKqbMUl9MUeztpEPGBHXaXcUOIkoHXZUjFgv8fJ
+	 2vBYY7qmSOMKStY4mM93NkPpad2HL1ZGtXYS54VX38ZRhQ4JuOBmf1wT7A++TnsMFef9M
+	 VPH0HuSPMPgHpxdOFSqdq7Jpj8N0nlI2N71JXq8/6UIeumQQm/dl/jjGXSGmAcCB/kw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=heJmK4he;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CDC606A31A;
-	Tue,  1 Dec 2026 13:05:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46CDC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57568606A31A;
+	Tue,  1 Dec 2026 13:06:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57568606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=HoaMnJ+K
-Received: from pengutronix.de (p20030102af17cb00c4330b233ae7cbb8.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:c433:b23:3ae7:cbb8])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 72AA720582F;
-	Tue, 01 Dec 2026 14:05:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796130339;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=06P3j1ij9sn1n4JeTNG0BxLQ9HHn5eKmiznEt+LC3+8=;
-	b=HoaMnJ+KNJmg5Hd3rIgqwrMLot99TAroG99A+GEait2O8yvZ1x95UIrO9ZzUAk5QDyrCEt
-	/0D/FUxVxvFlGEBTG7heqk0twJK36NyIfMFoLyVEzjTqY4XLXoKQj2Pl5/TU5Jccm5eST0
-	gR3ylYEVi81N9NJpl7wQiqIWuP+Q4oaxiy4AIViygA/FO7AfZtcx4Li0qJgCaxfcqeK6j6
-	HiAFhwlYD79RpRt3ecRuceziXSOPoszqoMsz/17OXRvODSvqsHyjqtQ7lF8itQtZGM/op5
-	d605M1WqruuFP/7gi9hjzhQVyfsCqkl/7z2dCNg7NwttzT+2T+t3+5r0AQe3bQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796130339;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=06P3j1ij9sn1n4JeTNG0BxLQ9HHn5eKmiznEt+LC3+8=;
-	b=M5jBwLVLi7D3Aqg8dMgq3K5kZ4qcU1qNUL5je0rWvgjNa9wRTF4oqhAAHF50bu3V1jxY2s
-	O+cgQWoi0hM2hk/WmmgQX3s6STHPzR0fhOpuWmIQPvDoaEZitdk2kOX5UQMWQtrCgkoofK
-	x/KbZx9Yu+8QLNw2srm+XBNrJen3IPqnqujQyv90qRMA7mRJKA9pWYKzQMvKCEU6/YyI/p
-	PokJCil7i2VgBJha8PBcP+JaEZH5ppY0bbHdKRv3BcpdEVPN3zgWj7jfWzxgsDsxlCW7+b
-	2Z1VEQGPS8Byww9PwwNDPbGLWuPO11pNm8d/ritJQ9L40GhDiloLiQEHaNhDFQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796130339; a=rsa-sha256;
-	cv=none;
-	b=RGf7tpinD941CWlebyRrFfB9FfV9H38b02tS7Ou3cGqVs133g9I+C5LuUD4N8yhewlkuCX
-	MCnhvS9UaoJFTbxXcALUi178kW2K0KKqx3ITi7R4PNLvpxFIMB2eK5XIz/j9+rnx89wWay
-	nOBh7AX8D2Shk/5IM4J25fP3Hk/BVgUhyZKsbRyu3ghcKkD2mtbKb1z1UXAAOBxHAym2sK
-	edQFx+D5jFfgCPh2X2LRHMM3ggdR/sCmQ4qbeG2232xzNNQVg3pEMobRcW5Rat8WyI/wDJ
-	8P4ZI/HNPthzvKSuhUhRjE8Ya6+0TuOH2B5IsAX/ZAlclVo4aXML1GoqoomLpg==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	kernel@pengutronix.de,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 9/9] can: gs_usb: gs_usb_receive_bulk_callback(): emit error message on invalid channel instead of disconnecting interfaces
-Date: Tue,  1 Dec 2026 14:03:03 +0100
-Message-ID: <20261201130450.2195418-10-mkl@pengutronix.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201130450.2195418-1-mkl@pengutronix.de>
-References: <20261201130450.2195418-1-mkl@pengutronix.de>
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=heJmK4he
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=jFVqKk0yZS0Sf2rZ3fi2bBnTnI57X3lEyvpjV6thPS8=; b=he
+	JmK4heK+m0O29sp5cNfiT6MVrU3D9OgL0D6PL7lwM3hWPuih4cStpgEaUa7E1u2nEBQ53njauMmJI
+	pszUNQE88Ax5UWh7mBfNq696EN2RH4K8vtCNBcNrCAgox9LPaBLSy56NdXEgiKqKcwJQObeLRISpY
+	olA3MMfs84ktTsk=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYNYL-002cO2-1J; Tue, 01 Dec 2026 14:05:49 +0100
+Date: Tue, 1 Dec 2026 14:05:48 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Ryan Leung <untilscour@protonmail.com>,
+	Ricardo Pardini <ricardo@pardini.net>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
+ device ID
+Message-ID: <d856501d-501b-4618-9f8b-0b59538086bd@lunn.ch>
+References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
+ <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
+ <0a48577d-32e1-4f59-8b3d-4274174bfaf1@lunn.ch>
+ <CAKTNdwFHOTjzBaFJkKpcwTsxVQUc=FG3u4o9urO6noWFCJzfcQ@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,46 +82,50 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKTNdwFHOTjzBaFJkKpcwTsxVQUc=FG3u4o9urO6noWFCJzfcQ@mail.gmail.com>
 
-If the USB device sends an invalid channel, consider this a firmware glitch
-and don't detach all network interfaces of the USB device silently.
-Instead, display an error message and resubmit the URB.
+On Tue, Dec 01, 2026 at 08:17:03AM +0400, Alexey Charkov wrote:
+> On Tue, Dec 1, 2026 at 5:30 AM Andrew Lunn <andrew@lunn.ch> wrote:
+> >
+> > > @@ -142,7 +239,11 @@ int of_get_mac_address(struct device_node *np, u8 *addr)
+> > >       if (!ret)
+> > >               return 0;
+> > >
+> > > -     return of_get_mac_address_nvmem(np, addr);
+> > > +     ret = of_get_mac_address_nvmem(np, addr);
+> > > +     if (!ret || ret == -EPROBE_DEFER)
+> > > +             return ret;
+> >
+> > You need to be careful here. There might be devices which currently
+> > work because they return EPROBE_DEFER here and try again later.
+> 
+> But that's exactly why I'm catching EPROBE_DEFER and returning it
+> immediately, so that the driver core can retry once the NVMEM cell
+> appears, instead of falling through to the next case. Am I missing
+> anything?
+> 
+> > Also, none of the other sources of the MAC address in this function
+> > special case it.
+> 
+> I don't think any of the others can defer, because they don't rely on
+> an external provider. While NVMEM relies on the nvmem driver, which
+> might be a module.
 
-Link: https://patch.msgid.link/20261201-gs_usb-fixes-v13-9-f28c5cf468da@pengutronix.de
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
----
- drivers/net/can/usb/gs_usb.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Ah, this function is not great. Generally we consider real errors as
+fatal and return them. EIO, ETIMEDOUT, EINVAL etc indicate something
+has gone wrong. EPROBE_DEFER would also fall into that class. Errors
+like ENODEV would indicate the property does not exist, and we should
+try the next.
 
-diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 40d867b830cf..a09cef3491bc 100644
---- a/drivers/net/can/usb/gs_usb.c
-+++ b/drivers/net/can/usb/gs_usb.c
-@@ -666,8 +666,13 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
- 	}
- 
- 	/* device reports out of range channel id */
--	if (hf->channel >= parent->channel_cnt)
--		goto device_detach;
-+	if (hf->channel >= parent->channel_cnt) {
-+		dev_err_ratelimited(&parent->udev->dev,
-+				    "channel number out of range (channel=%u, channel_cnt=%u)\n",
-+				    hf->channel, parent->channel_cnt);
-+
-+		goto resubmit_urb;
-+	}
- 
- 	dev = parent->canch[hf->channel];
- 
-@@ -792,7 +797,6 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
- 
- 	/* USB failure take down all interfaces */
- 	if (rc == -ENODEV) {
--device_detach:
- 		for (rc = 0; rc < parent->channel_cnt; rc++) {
- 			if (parent->canch[rc])
- 				netif_device_detach(parent->canch[rc]->netdev);
--- 
-2.53.0
+However, this code does not do that. All errors are ignored, and the
+next source is tried.
 
+So your change is correct, in this context. And it is probably too
+late to add proper error handling.
+
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+
+    Andrew
