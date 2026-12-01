@@ -1,44 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=12.32.117.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129598;
-	b=ea+kjso6hQE/XQ1+pPd1SY3bD4Xmwmee0N4FJ64zZkMiUlRbap3s6sX6eIHKjKh93sF+
-	 3+Wlgcl+232xyyby0KXygqP5G/KAAGYtXAR5F20D5lXOK7JO1e9r/SZ4fcV0q9tMarUWl
-	 +QeeD96V6iSkRBYD+jP23R2OLL05XHo0dgr7diNzESDsjPa0LTL00T00O9+zHfK7gW1gt
-	 Ao9HmFOQml2G7Z2pIIsgG86PvipSJez9m8LNQ3F/wzG2Eapgnn16a+4E3TbatlBaAyGuz
-	 FyaQ0mrNtY/yAJ6FjFzwEZ3Ke1lws1NJzWUb36uwUKcPb1QTTy42Cro2WCNHVgfUHNg==
+	t=1796129688;
+	b=e2/Xiz/SeeYNJ9jo8/Wo93vHvhEkgwDPCtE0+i+xic5fkoQ4MV2m8bay/Cq+AMIHi/no
+	 eqqb+Yznuxv4Ei+y57ilir4Xtu8xRF3OOcQGqOO64rZ67fbtNH8CZLep5wNzlzyxuPPH5
+	 CVvx1HZYZXioQAmEQxJkvhVSdUbB6Ghkvh3a62Jkn5gmmNomEnXDbRMmHP/qE/g37uszv
+	 +jkU5H5AN3WMJKJlNJbOKiLdttImGICfY0fUYEI+bmvOCAnmj8S7nFM4CCGPqZ7mOoOnU
+	 Y3ttnCcHylQnKBNSYkrKrJgEJmUKrC/+PfFyFZxRWrlsYQzc/DateX7D1GPiCOoGIaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129598;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mCkOrJH10HRWOzEUbu2v+sRk8pVhW0Iy8GlVdAp80cU=;
-	b=MXne3TBAHdsW6UEVK90rCfnkceYaFnnqigItTDSn7KUPuaF+Ix2vEggyYJVt0hDle5os
-	 Gy1hg81ZUVOVHeBVhylyl3e2y6bra7JPR1kLSEX/ytApwC5GSgBm3Ak47JQwcrdNEPrnl
-	 UvVNkhfiJS8Qe2C40pghJPjr0/5o16VkjhCZNZnLe1QyDup27ScTWJaevyuFCZ2iEXxvU
-	 dyiiKYdh/rkjYS0/LkNo5DaN0lf5zSorku7VqJ5xWQocYklEvXTlaxTCMMFvREau8Y7eA
-	 Bj0MYjNYMGsSiBBBrJdun+HzNgsFD3eNhaEngULPhx/oTUPlDae0loIkRG5YAE6nrog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129688;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sfw5YYiS/QmcZ4dfmIEl8J+iGgI86wpEkWkivmzNQxI=;
+	b=bRbEB0lAuCQReKruY6aIramqd02eWzgcGtwcUkle8nm3tVmzuiNQBzDMJ4/qFKQCTE9i
+	 L1aI6mYrzyjPObZggbiW8y9j4N+RNc3cEqC6nwmpF8fkJpe5B8FUELYCrpynkpe/n9vRa
+	 l0ZevRDQG6AU/GIRPoTxgjP/QtCSHUOJQ/BrEWSiYlvoZ4Ophm/skODdrR7NsToRn7qRF
+	 /gLa75kvI3e1YL1FoA6k4HrNEjSLrYUzFBH6Q2WYS+LCiE+vipX/NHHNocXWp3diqA+EM
+	 56EZXryeM/GssTH1A+8dCYH2yLFS2ZYa8307kiFokDfywu9uLoQi/2HQwsHO6qOFMiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chelsio.com;
-	spf=pass smtp.mailfrom=chelsio.com;
-	arc=none smtp.remote-ip=12.32.117.8
-Received: from stargate.chelsio.com (unknown [12.32.117.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMQmNSrW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BCEB606A325
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 12:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BCEB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=chelsio.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chelsio.com
-Received: from localhost ([10.193.191.22])
-	by stargate.chelsio.com (8.14.7/8.14.7) with ESMTP id 6B1CrDJG026723;
-	Tue, 1 Dec 2026 04:53:13 -0800
-Date: Tue, 1 Dec 2026 18:22:45 +0530
-From: Potnuri Bharat Teja <bharat@chelsio.com>
-To: Dmitry Antipov <dmantipov@yandex.ru>
-Cc: Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH] cxgb4: use kstrtou16_from_user() in tp_la_write()
-Message-ID: <aw7DHYjaU3ntb8lU@chelsio.com>
-References: <20261120104907.831328-1-dmantipov@yandex.ru>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AC1606A330;
+	Tue,  1 Dec 2026 12:54:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMQmNSrW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EACE01F000C1;
+	Tue,  1 Dec 2026 12:54:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796129688;
+	bh=sfw5YYiS/QmcZ4dfmIEl8J+iGgI86wpEkWkivmzNQxI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZMQmNSrWvsbJicgNE9+tqkaA54Rqy4a8lHEs6Seto+Rifq0QhtELQG5l1XF3t4PoP
+	 JLmmdvgXP5QivNVQCfvWLvXH18IbnATYx0uKCclthlCrxQoYAmEbLHkik1iQNVVvLm
+	 dsYhxTuKGyCJzOewTeQ5rUkHRgdxTTrIHuTRlio269bLzQK2jcpJChTGiJ4hoInkzE
+	 oL/lF/SQ/tKNdV8CoPipMgiyeyDe/NoFSd6tcxYJVVlyya3HmIFsey9lYVLVM+hVJB
+	 nnkbRblyMjT9fEvMg0mWOUmYnoywVP3xVsGwx6TME63UAjFfmnYSurThfVPFDXNk03
+	 SsL1PyCQ6d34g==
+Subject: Re: [PATCH net v3 4/5] net/sched: cls_u32: feed
+ u32_replace_hw_knode() with correct set of flags
+From: netdev-bot+sashiko@kernel.org
+To: jedrzej.jagielski@intel.com
+Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com, kuba@kernel.org,
+ jhs@mojatatu.com, jiri@resnulli.us, edumazet@google.com,
+ stable@vger.kernel.org, sashiko-bot@kernel.org
+Date: Tue, 01 Dec 2026 12:54:47 +0000
+Message-ID: <179612968754.3146.9944840736432058737@kernel.org>
+In-Reply-To: <20261130123028.516696-5-jedrzej.jagielski@intel.com>
+References: <20261130123028.516696-5-jedrzej.jagielski@intel.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -48,59 +63,127 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120104907.831328-1-dmantipov@yandex.ru>
 
-On Friday, November 11/20/26, 2026 at 13:49:07 +0300, Dmitry Antipov wrote:
-> Simplify tp_la_write() by using kstrtou16_from_user().
-> 
-> Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
-> ---
-Hi Dmitry,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-This looks like a resend of your 14 Aug posting, which Jakub marked as changes requested. 
-The code is fine according to me, but the commit message still doesn't cover what that review 
-asked for:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- kstrtou16_from_user() reads at most 18 bytes (the old code read 31), so longer input is silently truncated
-- values above 0xffff now fail with -ERANGE instead of -EINVAL
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Please send it as [PATCH net-next v2] with both points in the commit message and a changelog that links the v1 thread.
+- [Medium] This patch passes `userflags` into u32_replace_hw_knode(), so
+  a `skip_sw` knode now reaches tc_setup_cb_add() with err_stop=true.
 
-Thanks,
-Bharat
->  drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c | 13 +++----------
->  1 file changed, 3 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
-> index f521737d1275..ae9ab0d51e27 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_debugfs.c
-> @@ -664,20 +664,13 @@ static ssize_t tp_la_write(struct file *file, const char __user *buf,
->  			   size_t count, loff_t *pos)
->  {
->  	int err;
-> -	char s[32];
-> -	unsigned long val;
-> -	size_t size = min(sizeof(s) - 1, count);
-> +	u16 val;
->  	struct adapter *adap = file_inode(file)->i_private;
+--
+
+net/sched: cls_u32: feed u32_replace_hw_knode() with correct set of flags
+
+This commit passes the parsed TCA_U32_FLAGS value (userflags) to
+u32_replace_hw_knode() instead of the TCA_ACT_FLAGS_* flags argument of
+u32_change(). With this change, tc_skip_sw() sees skip_sw and the offload
+path honours it.
+
+> diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+> index bf4dc4244b84a..48c581d6830c9 100644
+> --- a/net/sched/cls_u32.c
+> +++ b/net/sched/cls_u32.c
+
+[ ... ]
+
+> @@ -1194,7 +1194,7 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+>  		struct tc_u_knode __rcu **ins;
+>  		struct tc_u_knode *pins;
 >  
-> -	if (copy_from_user(s, buf, size))
-> -		return -EFAULT;
-> -	s[size] = '\0';
-> -	err = kstrtoul(s, 0, &val);
-> +	err = kstrtou16_from_user(buf, count, 0, &val);
->  	if (err)
->  		return err;
-> -	if (val > 0xffff)
-> -		return -EINVAL;
-> -	adap->params.tp.la_mask = val << 16;
-> +	adap->params.tp.la_mask = (u32)val << 16;
->  	t4_set_reg_field(adap, TP_DBG_LA_CONFIG_A, 0xffff0000U,
->  			 adap->params.tp.la_mask);
->  	return count;
-> -- 
-> 2.56.1
-> 
+> -		err = u32_replace_hw_knode(tp, n, flags, true, extack);
+> +		err = u32_replace_hw_knode(tp, n, userflags, true, extack);
+
+[Severity: Medium]
+With skip_sw now reaching tc_setup_cb_add() as err_stop=true, the error
+branch in u32_replace_hw_knode() can run for the first time since
+695176bfe5de. Can that rollback remove an unrelated filter from hardware?
+
+net/sched/cls_u32.c:u32_replace_hw_knode() {
+    ...
+	err = tc_setup_cb_add(block, tp, TC_SETUP_CLSU32, &cls_u32, skip_sw,
+			      &n->flags, &n->in_hw_count, true);
+	if (err) {
+		if (new_handle)
+			u32_remove_hw_knode(tp, n, NULL);
+    ...
+}
+
+u32_remove_hw_knode() sends TC_CLSU32_DELETE_KNODE through
+tc_setup_cb_destroy() to every block callback. That includes the driver
+that has just rejected the add and never programmed the knode.
+
+In ixgbe, the driver named in the commit message, root table knodes
+(uhtid 0x800) are deleted by slot alone. The child_loc_map ownership check
+is skipped:
+
+drivers/net/ethernet/intel/ixgbe/ixgbe_main.c:ixgbe_delete_clsu32() {
+    ...
+	u32 loc = cls->knode.handle & 0xfffff;
+    ...
+	if (uhtid != 0x800) {
+		...
+		if (!test_bit(loc - 1, jump->child_loc_map))
+			return -EINVAL;
+    ...
+	spin_lock(&adapter->fdir_perfect_lock);
+	err = ixgbe_update_ethtool_fdir_entry(adapter, NULL, loc);
+	spin_unlock(&adapter->fdir_perfect_lock);
+    ...
+}
+
+ixgbe_update_ethtool_fdir_entry() then erases the FDIR perfect filter at
+sw_idx == loc, whatever it is, and frees its fdir_filter_list entry.
+Ethtool ntuple rules and u32 knodes in child hash tables use the same
+sw_idx space.
+
+As an example, an admin could first add an existing rule in slot 5 with
+"ethtool -N ethX ... loc 5" or a u32 filter 1:0:5 in a linked table. Then
+they could run something like:
+
+  tc filter add dev ethX ingress protocol ipv6 u32 handle 800::5 ... skip_sw
+
+The call chain would be:
+
+u32_change()
+  u32_replace_hw_knode(tp, n, userflags, true, ...)
+    tc_setup_cb_add(..., err_stop = true, ...)
+      ixgbe_configure_clsu32() returns -EINVAL (protocol != ETH_P_IP)
+    u32_remove_hw_knode(tp, n, NULL)
+      tc_setup_cb_destroy()
+        ixgbe_delete_clsu32()
+          ixgbe_update_ethtool_fdir_entry(adapter, NULL, 5)
+
+A mask that differs from adapter->fdir_mask, or an action rejected by
+parse_tc_actions(), would hit the same path. In each case
+ixgbe_configure_clsu32() fails before it touches the hardware.
+
+The tc command fails, as the commit message expects. However, the filter
+that was already live in slot 5 also seems to be gone from the device.
+
+If slot 5 belonged to another u32 knode, the software side would still
+report it as offloaded (TCA_CLS_FLAGS_IN_HW, in_hw_count, child_loc_map
+bit). If that knode is also skip_sw, its traffic would no longer match in
+either software or hardware.
+
+Before this patch, err_stop was always false. tc_setup_cb_add() returned
+0 and this rollback never ran. Since the patch is Cc: stable, would stable
+trees pick up this behaviour as well?
+
+Should the rollback only notify callbacks that accepted the add? Or should
+ixgbe_delete_clsu32() check ownership for uhtid 0x800 before it erases
+the slot?
+
+>  		if (err)
+>  			goto errunbind;
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130123028.516696-1-jedrzej.jagielski%40intel.com
