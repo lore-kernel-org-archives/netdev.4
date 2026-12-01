@@ -1,56 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134987;
-	b=oQvJbvo8bzawFSLwlCWgSPPEE9kj3Rx3YaGbsBCVfrbHJ4joJXc5YNnyhuFWCZH6/5M3
-	 kO9bV4REWX9jKA3bbIHIhpcUWkHPLBV6KmwEI4/W99tsTtcyRKjTjk2JN88wJVZSoifoD
-	 DcB+rcP+cS13PG+Ro6+zdwH9KggSp3HN/koKC6J/aExTzBufD5la7n207TJRPktt/FIyO
-	 nx29JiFqoyOaxKJNgOK1LprsKqBq8AFti+L4TUD3/hwSGCuvNhNp4XxCErwpnAFGPqyG7
-	 TSr5tntrGIFf3f11FLCUVjpx040LoMTWzIiBr/zs+RaJE68EpNiPQY9ylBIXZopOdng==
+	t=1796135111;
+	b=CrchgMlIDgASgRcfr52PyraEXeet+gG2RIOArDLIFefS7YwYfP5GScXjKXREy8ZhLqE3
+	 wOYZnQv7MLbmfEU5y6BIoI7AB71ONRp1ZR5JKBtFmG8sBzI6LvBW14PZhPMQA98F2ERUb
+	 kwU0+yx7GkBu9XV0pnjanQ6svuSjZiCTRs3WYqsxwEBKZyccThAFcXzQkpHgtXJ4OcN+n
+	 9YIcJ6sfTH9b+XaU/qek8bnFb+dtZElTST1HkZxKsusAxuaoxVeLov8o/SfO9ZxJPj3+x
+	 JTB81dtNVo1M2DMH0xCRT3Vp6W9uMuxtLarrdI5QZ8Bpj+HatR6PPkwM6oYsA+bMYkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134987;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=PPgCAfYGbcdeOx6wy6QnFlaydD2YYBsRGBhTZUURwBw=;
-	b=QBOQki9sfteE6qa9/3nOv19ESwvWFpacWmhFXhQOyosarJz2p27mZQICEqAnhlB1nxqO
-	 Vq649KQIbMilGcQ9gevaNNHJ+Amk+svUV+DRnuu3mXYV+TFj/85L1RzDzYWoy7+CQ/gKr
-	 N4hrB57xHL9HHne4yf7x+nYQSHODdi6WHprr7f75m+ugI6mI7PM6kxZY+0yDZGbo3zIJo
-	 df0tP6BIEjAgKfcnhujzuyNW8l8NvGJ+kKRvmDG4CCNtnqSvh358AWImUzAcPAh07X2V+
-	 0yklpBrq69M0YcbmYRR1JVvuI8L02PHwHWw1rDlLYzpqcjunHkH/4xlahVbFxLh4E6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135111;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=Fqdoflui0YSpcvB3FtmK6kUT3X23FnMbstR6Se1lDXTYZEXx7AwzkaGy65UxjHxiexYm
+	 Xi9EjRjq2knx9bda+pJiJxuQAu69zATvU9vjpOYMzj8QLW+hq184l7ljwBPsSyQUHVWOW
+	 j+D2bTkUYEkHEHL06+5pyy2ki49HWXWjzGgEVr6bpg6Oe94qQlHzkFApuW7aJErmizvHG
+	 oMyLeAsCLboiHUG8BNKTc/i4OTtwxvY/Qxxf42/pyyl3YCDI2AGeXeXHPbMP1KS+eF5tC
+	 ELz1oKw5ZQ7Mv4Ej7702uK6GBxgmN69kA/EFaHlkDSuQrC5mzZm0AMve5ANhQAQwzXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl7hsjrU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+c5XfDV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99AB6606A322;
-	Tue,  1 Dec 2026 14:23:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCDF606A31A;
+	Tue,  1 Dec 2026 14:25:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl7hsjrU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 862A01F00898;
-	Tue,  1 Dec 2026 14:23:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+c5XfDV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489641F000C1;
+	Tue,  1 Dec 2026 14:25:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134987;
-	bh=PPgCAfYGbcdeOx6wy6QnFlaydD2YYBsRGBhTZUURwBw=;
-	h=Date:From:To:Cc:Subject;
-	b=kl7hsjrUKyUr1hTgvfQ57rR9mg3eb2vkVG8dZyMlYUaXA70tCcqEeIw98UXTd07nE
-	 XpZN94Ocz4tbX/cBC/7WDaDRk+eP+/dCNcl2dOy4FWQZ9jcFTkKpyI4n6gdOiUrjbW
-	 BR909TLyJ2FWpzGVL0qxHbirNCDAWe7avMzD01pTLcZt1aIRwQsMSdr+uodfMWdwyL
-	 k/Cf5XGPi3d4PYjH+LcjeEk+0CmY8jgUDG+kx8pwDt8n9+QardhrYx0gLY6ChaCvJo
-	 jjcNz98KJ7xw+ehf+i9fHLPwTCUjBeYfYOHQYVqR2QRiYFu8ejdd34jnVqPU0+j2uI
-	 L3oFIFgCIh3lw==
-Date: Tue, 1 Dec 2026 14:23:02 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Networking <netdev@vger.kernel.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: linux-next: manual merge of the net-next tree with the net tree
-Message-ID: <aw7YRjd4dTVSQlih@sirena.org.uk>
+	s=k20260515; t=1796135110;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=E+c5XfDVc4gN3uspw5m+uXzM2WDelr9vgsUFT2Fls9OdmxZ+7ddhdKSdbqMhyY3kS
+	 3Vvtd5piNpZRBhsyUa/kidQTR4g6r+KWB4fsq4oE2E5TGxrDySH/7slfPKlQwtyAqb
+	 T9jOZD9/wdm5sJURoGuHI5UTzlo+wTquoOel48FP9hWkuidpwVC92XfMVivkDncM+y
+	 S5050L7gC2bHGuBxWqPK3Vc7JNmzFLSPxbETe9iyDQhkbSFmVL3qlhrPIOFvLbrahE
+	 MA4pKT3qbuQJv5Jh1Ke2iXfiIV/pSPuSFzQ2B//kzE7BvFDt7OEx3JF3GMWih4rhrR
+	 m93BqMHB/xEAQ==
+From: netdev-bot+sinfo@kernel.org
+To: Shawn Shao <shawnq1@163.com>
+Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+ Xin Long <lucien.xin@gmail.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, linux-sctp@vger.kernel.org,
+ netdev@vger.kernel.org
+Subject: Re: [PATCH net] sctp: validate SACK gap-ack block ranges
+Date: Tue, 01 Dec 2026 14:25:09 +0000
+Message-ID: <179613510982.3305.15224011946233314108@kernel.org>
+In-Reply-To:
+ <179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1@163.com>
+References:
+ <179613469562.187341.14965162957276514602.1796134695.3-1-shawnq1@163.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,123 +67,22 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="YXDlHgnfK38Qb6hC"
-Content-Disposition: inline
 
+Hi!
 
---YXDlHgnfK38Qb6hC
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Hi all,
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Today's linux-next merge of the net-next tree got a conflict in:
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-  net/core/skbuff.c
-
-between commits:
-
-  c4c0e59c6b75b ("net: skbuff: limit folio refcount when rearranging skb fr=
-ags")
-  ee5c8fcd02634 ("net: skbuff: limit folio refcount when copying skb frag r=
-eferences")
-
-=66rom the net tree and commits:
-
-  b242a00c2bc3b ("net: skbuff: make skb_try_coalesce()'s len unsigned")
-  86cc1a8a942b1 ("net: skbuff: let skb_zerocopy() copy a short skb without =
-head_frag")
-
-=66rom the net-next tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --cc net/core/skbuff.c
-index 6c496e881b3df,4a47ee762cd0e..0000000000000
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@@ -3919,10 -4173,11 +4184,12 @@@ EXPORT_SYMBOL_GPL(skb_zerocopy_headlen)
-   *
-   *	Return value:
-   *	0: everything is OK
- - *	-ENOMEM: couldn't orphan frags of @from due to lack of memory
- + *	-ENOMEM: couldn't orphan frags of @from due to lack of memory, or
- + *	couldn't take additional references to the frags of @from
--  *	-EFAULT: skb_copy_bits() found some problem with skb geometry, or read=
-able head
--  *      payload would be mixed with unreadable frags.
-+  *	-EFAULT: skb_copy_bits() found some problem with skb geometry, @from h=
-as
-+  *	no head_frag and @hlen is 0 while @len doesn't fit in @to's tailroom,
-+  *	or readable head payload would be mixed with unreadable frags.
-+  *	-EINVAL: @len or @hlen is negative
-   */
-  int
-  skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
-@@@ -6324,8 -6612,8 +6639,9 @@@ bool skb_try_coalesce(struct sk_buff *t
-  		      bool *fragstolen, int *delta_truesize)
-  {
-  	struct skb_shared_info *to_shinfo, *from_shinfo;
-- 	int delta, len =3D from->len;
-+ 	unsigned int len =3D from->len;
- -	int i, delta;
- +	bool cloned;
-++	int delta;
- =20
-  	*fragstolen =3D false;
- =20
-@@@ -6396,17 -6674,20 +6702,29 @@@
-  		delta =3D from->truesize - SKB_TRUESIZE(skb_end_offset(from));
-  	}
- =20
-- 	WARN_ON_ONCE(delta < len);
-+ 	/* @from claims more data than it has memory for.  Leave @to alone. */
-+ 	if (WARN_ON_ONCE(delta < 0 || delta < len))
-+ 		return false;
-+=20
-+ 	if (skb_headlen(from) !=3D 0) {
-+ 		struct page *page =3D virt_to_head_page(from->head);
-+ 		unsigned int offset;
-+=20
-+ 		offset =3D from->data - (unsigned char *)page_address(page);
-+ 		skb_fill_page_desc(to, to_shinfo->nr_frags,
-+ 				   page, offset, skb_headlen(from));
-+ 		*fragstolen =3D true;
-+ 	}
- =20
- +	/*
- +	 * A clone keeps referencing its frags, so we need our own references.
- +	 * Nothing was added to @to yet: we only steal the head of @from above
- +	 * if it is not locked, and the head of a clone is always locked.
- +	 */
- +	cloned =3D skb_cloned(from);
- +	if (cloned && !skb_frags_try_ref(from))
- +		return false;
- +
-  	memcpy(to_shinfo->frags + to_shinfo->nr_frags,
-  	       from_shinfo->frags,
-  	       from_shinfo->nr_frags * sizeof(skb_frag_t));
-
---YXDlHgnfK38Qb6hC
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsO2EYACgkQJNaLcl1U
-h9CWFgf9G/aBoDxRvwF4aaoKQIHOFeazAwgi2tq7BrYZo/brUywRRCWcWJQtPOql
-i2wppTLfr5/gJPKrrOwOUzw8aGUkzCfMVSRvCKdaoU8OrUfU4dKFUO82fKFgvoU/
-tq8ocUBKA414t+NCiH3bERKxLgMpJD1gBpRh+Et1eXlazvDDZ132Q3piPXUG3egH
-3GdRvfqVxRJkJXpZ+5/PrDjLQnlzeiLgw85cPQZxqyEniIqOQP3suQHo0pUrPjSE
-vQ4M9JUpaczOp9/fmeT3c6rD4Eftejl4M5QSJses5AGKn2TOlkQ7q+Ln6BzIe0MF
-rtzxvH0IEQCM+K44hKJHqg3ggvRHdw==
-=QGmw
------END PGP SIGNATURE-----
-
---YXDlHgnfK38Qb6hC--
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
