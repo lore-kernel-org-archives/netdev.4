@@ -1,105 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160898;
-	b=AlNLToytyjL+9rpqLQF4IDbAzRJLUyqF8PL3+lLf8BSdPDkbSIxsqILdhBDEYCEmX6hl
-	 kbW0ukHmLqsMOMFsmZmYfCguqid5zrR3lGWSYSbXUjF7YJlqb25P0dLXxWEahRlRuIIAm
-	 m1Jl1/nW4aG3IqHkeiq4qf1pi6dR7YydcPAE8ErUuZFNVy7UMCHTyfZPmC90T9/zmBJyc
-	 ho/S7lU6X9IidpZK2mhP8u3sf9wTG0j/a+7lqBFB3xxUnc0LbwoSCHUQ9HDWumTkVv5aT
-	 EOXYK/PQ5anYdGqDXdBTKS1B2rqf94J+XtnSgHHf8LfeX2sVokW+Ffar4JzfqLJ9Xvg==
+	t=1796162156;
+	b=DsacrULlQQv+DeUiNKd33JROS7hRZfcoFVVPSoKCIa8gAU/fscDxbf/2D4jI+1LDF0P9
+	 fdVaDrFrCtVEGwA9RMh5Hn+CnUPdeCvByevA3SUulbdK+Gw+/JiwuFbTU5rscimT3KlTe
+	 hTE6Gj982tvHZe2gl9f7JEY9BroNU47LQ91LkXqSyhE1Ns82FQBIeJm+IAt1VsCqehcjE
+	 FKC96//JnKr4ED8pM6dbCVHR7hC7Gw/kb2DdcatOQ7BcORUVJuLP2kqmCw7XyD/AePWDX
+	 wr2a1khHrL1tM/YzpIq2kfbc6qmNtDFF74jGU5Ly4XBnwGP2dnBbsE84JBEMgAyxOEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160898;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=x8r2+Rq4QyoRaVDmt9hWy1Bzgesn2bFxEy9D7/Ax6KM=;
-	b=FbsIFERJlkXvIcGjG06cCTFzCXmp87puoumZYP5/TgANRZyDickK4TrGbGDzSJbK/kOz
-	 cwEJU3BX7SKOs/TtXBXi9WA9j4VDCi5bi1NLP7k+wkyhLn+qwEMerNlvsaNZhW9ZLN9Bb
-	 C2zG7yCx7kn0IHej8Tk62sh0+BDkD6BLZmlYMN5UPOcoY0Y5Z/B3FEYyon4IIBgSyroLp
-	 gdbv08vhj4LIC+PMtzg9grYEsWm/xEvjiTSUZ9fFU7fMnK9jpkcJSaFTm8KrQFH/WkxZU
-	 aBn1MR9bQObEUU7F0mnIPxgKGTE2y3M3zIthawizM++x+qiZNn9Uj8qfSerMh6xiMRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162156;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=ophzPsb90DmnSdrZ9P3otwMm69UGgGiAa/YPJHrRgtU=;
+	b=xw5QcnD6i4dPrNh8mGcRyqa0/zG50Nslet8tETdB7zOuf/XHbcrpyQG9W3tC6AxWBLG0
+	 0QTPFzZruoX5Rw6KWVrGfMwceib5azM81tawR3FzGstlZgvPBHChENe/jEgPvipdw8p6F
+	 wFL9E+OUwmloocOkpBAD/F3TqI+GHDhQpBcT89pvNXvKziwbGFECYaQ9AqkgbVXK2mHcW
+	 yn2n0sZyLjnxLjYCjTxgJlcsQHUIYoDXfVs0Z+rfhLQDwDpfUP1LV6vc9OgjmUknGtE3E
+	 5e41pBJ/xVhSolqaDNqK08nZf6+2SG2wfQ+9bP/KZXtDZqzkOcOL0+7cP31D7UiICXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QffrmDOR;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbLyOYPk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1097606A322
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 21:34:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1097606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BF8606A31A;
+	Tue,  1 Dec 2026 21:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QffrmDOR
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso7955965e9.2
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 13:34:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796160896; x=1796765696; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x8r2+Rq4QyoRaVDmt9hWy1Bzgesn2bFxEy9D7/Ax6KM=;
-        b=QffrmDORzD7xg/oQ5XLCu08ro5vDu6e3JdXNj2MY2jMlIF4w+IebZWcAf4KSfmu592
-         wJbZMV2zKRmpukuC9/RdQk3UapxWiaeK072y4xuDOBOwuWR/n4nEKdqnj1k221Nvymgd
-         2GYkOwwP73yBpLRbvb5w/BdrZcARoI1L2nz42YCscfJzEp3KpLA45sIN3+F1hRqonVoL
-         MXIX8uVuJLBM4KlfUEPgFuj5kEjPYhkVfFY4N+Ycq2g18hSWrQ/pYr9IpojA8CuLMM2O
-         b+CFmeRaucBCeLXdUHoF6XCbmmuj3erFv/ue8OHKPBSfPKz+Q6zUM1FM1aDo5vpIsiyM
-         RVHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160896; x=1796765696;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x8r2+Rq4QyoRaVDmt9hWy1Bzgesn2bFxEy9D7/Ax6KM=;
-        b=bO+OMUiHl03HOaA6FAyhsCPkK0tztLzGRZbF9NohvmSGOauhvRgdKj6lcTdRROEC4F
-         /QXc1VERTrecwUUWNtsAXRWfbkcwBUkgTB789TKtvPtHg/rHD0sFfbFMOg+0s41Xrj1m
-         ZtfgdZDQOhJ3/VC1J4/1b+hPSvtuOHcdfx/lRqmPZJw2zXptvF4WSByboZKyvk4A7HPf
-         KCHZ/xmOsw5SNGfpuWHnPkw6yThKVrYnilrSlP7svCK8rmwfbWjKaVKeLzAa3iOk9feD
-         eAIX535/NUwWnPFxJ1fr7yru92zg1mr5ib4ltLVhO7z2/71Le3jTQubhsNkf02br3ytE
-         1P8Q==
-X-Forwarded-Encrypted: i=1; AL+hErEQiPdPABsU9psDzsCyQwL+6I91bCtan8CNtECH0pi5XzsSSOTieZprEW0rGFqBOeMqVo9bY7k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gkAVzVfhbpyM4xk2r4l02/sT/NCClomw9oCwk0IV8FZUOZRB/
-	do5BYlWvHm8VuPDNXroCDxFy1RKJFWwQQ2Xd9TosPUtGx8KjxiV2RrnY
-X-Gm-Gg: AZFdTZcq3lmpSB14EgT3o+1Pu01Ic79HmicJxR/acs84a1SHtPWROuCgL4GMx7jFDDw
-	DEuCPVR2Wsik5DgXBkjszKYpt5NnKAsT1XQnbtPLt3oicSCE35fG9Qs9HczLgZaZoG9f6kpcGmD
-	uU3puBNtHZgkr+sUFcKtn3sK4OP2vwdCWExYE/zpC/PfxPAsjggkcbOAC89TdWo8fsFuWhdvtP1
-	K8vJKDDik2H+l/glc8wvYevF0FNrta4H4Dbr/mhU+T2tbwNdsm8V2F5C9fnWT/RvZ/5frWSwHYZ
-	l2bys6YOmX0LMP4CR4WF6FjUl5XbHZhSypWFZenLdjxkde3YBVjkki92/t2IZeKiXI/qWRv/1iX
-	8mBKEvJHG/5OyEhs+BX8CmZezA8HI/a2ON3IOYxQJuQuSOAlnvQrADG/V+O3U3au4dmQWrxICC0
-	ImeyidogRXTzNFuE8GvMWx27/I4+RZUeXs2mfzbVx80AaMTwj/g1RQNvHCETWldzyTD0c4cle8l
-	BaHQY/zMrA9ZKHlv5OYiVpryg6Db+VXA/dq6CcxdOqNnWGJ+uioh4eJkrjQZVJ/xro6RC9mNYsx
-	YqDCA58HfgDd24reALaU3CCKZuEfX0cFe2Gj
-X-Received: by 2002:a05:600c:a086:b0:4af:c210:5b3f with SMTP id 5b1f17b1804b1-4bb88817ef1mr793059795e9.24.1796160896232;
-        Tue, 01 Dec 2026 13:34:56 -0800 (PST)
-Received: from localhost ([2a02:1210:8229:bc00:9511:142f:efae:66ff])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a1e8bsm847120295e9.9.2026.12.01.13.34.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 13:34:55 -0800 (PST)
-From: =?UTF-8?q?Bj=C3=B6rn=20B=C3=A4rtschi?= <linuxsatellite@gmail.com>
-To: syzbot+e1a88d8b7e4cf6b51d85@syzkaller.appspotmail.com
-Cc: coreteam@netfilter.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	fw@strlen.de,
-	horms@kernel.org,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	pabeni@redhat.com,
-	pablo@netfilter.org,
-	phil@nwl.cc,
-	syzkaller-bugs@googlegroups.com
-Subject: Re: [syzbot] [netfilter?] WARNING in nf_flow_offload_gc_step
-Date: Tue,  1 Dec 2026 22:34:44 +0100
-Message-ID: <20261201213446.1073301-1-linuxsatellite@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <auYpS96ihQOAR_UP@chamomile>
-References: <6ae61c88.6552420f.2a0efc.0003.GAE@google.com> <auYpS96ihQOAR_UP@chamomile>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QbLyOYPk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A261A1F00897;
+	Tue,  1 Dec 2026 21:55:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796162156;
+	bh=ophzPsb90DmnSdrZ9P3otwMm69UGgGiAa/YPJHrRgtU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QbLyOYPklPSRVPMwK4XgZyerPmgEZcy3jNV0a6tthkPqwNCi64Px9wS6V9jn63RN7
+	 kzw88AdLREwQktYullhJyN1TuRva1E/5OlVUWDowSG/A3P338D7+Jsb7FVD7Bb50gC
+	 oP7LBZXLPVf9y31guJKSacTiSN+6DWUNj7zgfd0oP/2vF8R4B6lLCAj5AgfZ7RKYvR
+	 cQO+C5jvfAnzuRI1xL6wOTpM+9HK3ZTUc32YKyupxL9DFGrUGeY3b9DGYIOu9QRDlQ
+	 yfBuhiRq/mQAWRlRvE6JcaK4LJDGWZ+OktBd0OCJKTWXyGpcOrLwsS3imerjzICAQX
+	 oR5t5Ro51T+jg==
+Message-ID: <5b08f3401e844c184fdf3fba5ff403b716862d55.camel@kernel.org>
+Subject: Re: [PATCH net] rds: free zerocopy cookies when the socket is
+ destroyed
+From: Allison Henderson <achender@kernel.org>
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, Santosh Shilimkar <santosh.shilimkar@oracle.com>,
+ Sowmini Varadhan <sowmini.varadhan@oracle.com>,  netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com, 
+ linux-kernel@vger.kernel.org, 
+ syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+Date: Tue, 01 Dec 2026 14:55:54 -0700
+In-Reply-To: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
+References: <20261130145025.123903-1-ngocthang2710.1999@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,25 +68,96 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-#syz fix: netfilter: flowtable: extend ct timeout of offloaded GRE flows
+On Mon, 2026-11-30 at 21:50 +0700, Nguyen Ngoc Thang wrote:
+> rds_release() frees the zerocopy completion cookies still queued on the
+> socket, but more can be queued after that. A cookie is only queued when
+> the last reference to its message is dropped, and rds_send_drop_to()
+> does not wait for references held elsewhere:
+>=20
+>  - over loopback, the receiver's queue holds the message itself, so it
+>    outlives the sender if the sender closes first;
+>=20
+>  - rds_send_xmit() holds a reference to the message it is sending, and
+>    may be running in a worker or in another socket's sendmsg().
+>=20
+> rds_message_purge() then adds the cookie to the closed socket and drops
+> the message's socket reference. Nothing empties the queue again before
+> the socket is freed, so the cookie is leaked:
+>=20
+>   unreferenced object 0xffff88812a3e1880 (size 64):
+>     backtrace:
+>       __kmalloc_cache_noprof
+>       rds_message_copy_from_user
+>       rds_sendmsg
+>=20
+> Free the cookies in rds_sock_destruct() instead. Each queued message
+> holds a socket reference until its cookie has been queued, so none can
+> be added after that. The purge doesn't sleep, so it is safe in the RCU
+> callback that destroys bound sockets.
+>=20
+> Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with =
+data")
+> Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Db3f058b8e3b0d80d5bfb
+> Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-This is the WARN_ON_ONCE() in the default case of
-nf_flow_table_extend_ct_timeout(), inlined into nf_flow_offload_gc_step()
-here. It is the same issue as "WARNING in nf_flow_table_extend_ct_timeout"
-(extid 521f7e7e2b974abde99a), which commit 46ecda278f6e closed; that is
-presumably the patch Pablo mentioned above. syzbot has not seen this
-crash since the fix was merged.
+Hi Nguyen,
 
-The reproducer offloads GRE flows via act_ct (flow_offload_add() sees
-l4proto 47), which is exactly the case 46ecda278f6e adds. I could not
-trigger the warning locally, though, not even with 46ecda278f6e
-reverted: in my QEMU setup the conntrack timeout never drops below the
-5-minute threshold, so this relies on the analysis above.
+This looks correct to me.  Thanks!
+Reviewed-by: Allison Henderson <achender@kernel.org>
 
-The analysis was done with the help of an AI assistant (Claude); I
-reviewed the results.
+Allison
 
-Björn
+> ---
+> Testing (QEMU, 4 vCPUs, kmemleak and PROVE_LOCKING, on net e2fb9368a416):
+>=20
+> I used my own test program rather than the syzbot reproducer. It sends to
+> a local, non-127/8 address, so the sockets use TCP but the connection
+> uses the loopback transport.
+>=20
+>  - Sender closes before the receiver reads, 51 messages. This needs no
+>    race. Leaked cookies: 51 before, 0 after.
+>  - 8 threads that each open a socket, send to it and close it: one run
+>    of 400 sends, then three of 40000. Total leaked cookies, including
+>    the 51 above: 2243 before, 0 after, in each of three boots.
+>  - Cookies are still delivered to an open sender: 100 of 100, both
+>    before and after the 40000-send runs.
+>=20
+> Lockdep reported nothing up to and including the 400-send run. The
+> 40000-send runs then hit "MAX_LOCKDEP_KEYS too low!", with and without
+> this patch, which turns lockdep off. The trace points at workqueues that
+> __rds_conn_create() allocates and destroys, so it is a separate issue.
+>=20
+> This does not apply directly to linux-next, where net-next adds code next
+> to the line removed from rds_release(), but a 3-way merge is clean.
+>=20
+>  net/rds/af_rds.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
+> index fb6b8ddb2d111..2e4d7888c9851 100644
+> --- a/net/rds/af_rds.c
+> +++ b/net/rds/af_rds.c
+> @@ -78,7 +78,6 @@ static int rds_release(struct socket *sock)
+>  	rds_send_drop_to(rs, NULL);
+>  	rds_rdma_drop_keys(rs);
+>  	rds_notify_queue_get(rs, NULL);
+> -	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+> =20
+>  	spin_lock_bh(&rds_sock_lock);
+>  	list_del_init(&rs->rs_item);
+> @@ -672,6 +671,9 @@ static void rds_sock_destruct(struct sock *sk)
+> =20
+>  	WARN_ON((&rs->rs_item !=3D rs->rs_item.next ||
+>  		 &rs->rs_item !=3D rs->rs_item.prev));
+> +
+> +	/* Messages hold a sock ref until they have queued their cookie. */
+> +	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+>  }
+> =20
+>  static int __rds_create(struct socket *sock, struct sock *sk, int protoc=
+ol)
+>=20
+> base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+
