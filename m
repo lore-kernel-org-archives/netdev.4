@@ -1,61 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134007;
-	b=HL4UPmhPM4u1Xu51nxVPt2/Om0pSQjli0+EuG4aVPbPWcB600vr0A6arN6Mv5gfC4CmS
-	 tqSrKA5oNV7XsxiznS0glntuPLbTWecbwds8w+w4Ysj+oH/iJEXtJZ0HotyH7bSxvzCnt
-	 l285/l+gnJXzxiU12vSWgcRTnGn0YfE3xD/qPLBWC4V2sSLLsCs8gRghDEvLiS/ui35ax
-	 vRwn+zqzBGkH4w/HXxjMEKtfFqIue3mZw1dw2KR3FXYKIxh00VHl4lIPePBhjsNph+MLg
-	 M+Yd+BkKgyHyPCksaLmNRrFlUZ4bJeqDeaBQnx+YpcfzShrcnxQRwU5Iadw/uhf2epg==
+	t=1796134029;
+	b=LVoLQ0/aiWpmTbkAEh1QabKxMd8L9Edb3jKH1HTRUifpNU7ZRJj1rmSHLyHjA9/6YVXb
+	 TNYCXnIwKuAyGJ5tWMlr0vvtNlL0so50twkFnLyJyHYVLajrAbZW/uz/nFhenHg8AbcGH
+	 uo+Bs9PEy72vOZCe777xLmywwjKxei4rTiinNWIZ1qAoB4t3HIse1SHSdBGgCTttjO4hf
+	 tPT0upFjzZZ7EtE0gigovJSHLekNRpuxryWMzg+pVSjB+CuTTUCAgItFbcJcykJOuYFLp
+	 XsEy7lD2loX4QTd+OL0PWJdHnglR6/2biBdlIm50DzvDY/8ERpEAVUeyKsJ2z+cf8Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134007;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=jnt0HChhjdQyj+XrMY4tSojWiZC2miDR3xbiL7+5GgE=;
-	b=NrkAVLIg23Xw0uWy0Jb5evoDIAH7pbikrSTcfuS3kYmeRXpl2WhS7tZx+PJohVX/HUY8
-	 A3j+FCBJu4wS/Gj8NsGg9fLzj2kVYHbLGLxdoQ6cOU3iZI4xGO65ywrwv5tL5GKVTQOsL
-	 Kya/6gvdcaYF/tTh6XDUyC/9ku9sJ5te3njP3gOFQEC9G3RP1ivU69mh9sXlOgg+CeRv5
-	 meDzj+szhHFKnoJaUBvErV54ulq1R0gCIJfaBUqKtv+nDpwcOw4VgYpzyizrk6ZHgfHjX
-	 iSpg9oU5ZB/xEhPoVyE9VOM1Sx+UBmdeJSkQuemmOLocoIi3BY0TYf5ZossUg1ydwlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134029;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Y2NacEGCr5cUU5pJ/UiR5w6AlzeeVaQwJ4z7BrjqmCY=;
+	b=hxM+kY6tVBrlt72EIWrSdGIqldomOibME2P4QGUdzGoaL745OpVDcAMPhzUtUqOHs+gU
+	 1MQom5RVgOvJeME4P6gxliQjYCYFBd99OHpxfCEzuBAeqyymQZV9QP0TYdZbtxc+kE4hE
+	 OC4Kdr35SqaxAdnnjCkHTbhxzPnZhDlNyDq8Hcim4WnRw2qmpLsZuk9QUXe91SMNAIacT
+	 /4S5EPQoz2OiSHvTBS5HV8bsJlNUcThwSZXpD09lRLRanCC9g6St+4V2LKviDGITyld6U
+	 5DetDnruDleFeJb4yuWL6YEwuRFgmTUhG1DuadYf9QK+jx8cBg4IH9rhzLtVGYDdgUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="bLkXRF/G";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=fastmail.im;
+	spf=pass smtp.mailfrom=fastmail.im;
+	dkim=pass header.d=fastmail.im header.i=@fastmail.im header.a=rsa-sha256 header.s=fm3 header.b=FxHFicbA;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=uHy6GxaO;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68043606A31A;
-	Tue,  1 Dec 2026 14:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68043606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9960606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:07:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9960606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.im
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.im
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bLkXRF/G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=jn
-	t0HChhjdQyj+XrMY4tSojWiZC2miDR3xbiL7+5GgE=; b=bLkXRF/GXxMuu7EvfM
-	Np5jH/pxAfuFjEHuux0BvEKAk7AN6LDMDCTU+g9JCeQjINzcTZ6Ki+Vz+j1XgCJe
-	UCSb6k/appQAJ5Pz+ORmAlQOv8Vq36GF5a0AmEESO3Nl7xDS5dJyWZeyCxzZjFHw
-	27mtXzKSWtmqtHvHXM9SNCxxM=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDXfyg81A5rNJQtLw--.29758S2;
-	Tue, 01 Dec 2026 22:05:49 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Ido Schimmel <idosch@nvidia.com>,
-	Petr Machata <petrm@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2] mlxsw: spectrum_switchdev: fix wrong list member in flood rollback
-Date: Tue,  1 Dec 2026 22:05:45 +0800
-Message-ID: <20261201140545.1572541-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.im header.i=@fastmail.im header.a=rsa-sha256 header.s=fm3 header.b=FxHFicbA;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=uHy6GxaO
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 1E51E7A057D
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 09:07:08 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Tue, 01 Dec 2026 09:07:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.im; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796134010;
+	 x=1796220410; bh=Y2NacEGCr5cUU5pJ/UiR5w6AlzeeVaQwJ4z7BrjqmCY=; b=
+	FxHFicbAa7GC7qvJU8eHgqNym0WtghQPxeG5pcCmyOttK/EI+yg7ntuclIcHSeEW
+	8U4ZC9JoqtvAHFb3RuIPuhzIOTaQ45rIZdkPTxNCE6jOTwGGNJaXyrF9n5rNGr0I
+	WemROklpH5BrH+Mjrkd0PQl70rOYIeaZiyBQUVn5XI2D9Lz7W0mbUelEGnE+GApO
+	p4DE5YthXzq2BXdkG0eicZyWl7o0r3GB1WOiHKK7Tv3wnaxHB2ZfM1d0nVwl+7uD
+	tys1Dffilcun2vtEV4hMbFzAGRu67EqwnjodaS86Sz4eEwyPCQIBL7+OvY84jlZs
+	VVZWz0oHCPyQqiW0wtrtCQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796134010; x=
+	1796220410; bh=Y2NacEGCr5cUU5pJ/UiR5w6AlzeeVaQwJ4z7BrjqmCY=; b=u
+	Hy6GxaOAynh1I40608DjfQXkF1FYze57JI91fs1wkkcOohtL50Lu8kyoPS0g2ggz
+	cel9Cp864un8Lw1fbAGQq9GoOqh+6G1/cZufNUY40a5GJ8PE6e/uYMnKTaGWXlc6
+	Jwp6cCa2yj0vNfGJsq9f4v8VXHopbJJwE/BDRHS+j46+TBthekEJLTVVBNK3MVt2
+	Dg50mVLaKXoo0QIt4f3ON8F4LCJAuuWNqOOSKx1zAu2ydyUo/cGmX2DEe4oU82If
+	QL2ValI8uKJL7yJSzFOnGVA2y4AxI+jnAV6qIvSKZkRE1ySrmBE89eyIJp3IOcIv
+	mNLiytomIbuq9PvnSTRkQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.im a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796134010; d=fastmail.im;
+	mf=PGFsaWNlLmtlcm5lbEBmYXN0bWFpbC5pbT4=;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:ug5RlCgna8bOVetbohKczcLeSJ6TK4r9m7Unml6r8y9/fj1
+	DKSi5j299G2egvXNfSfT0zKQkIOSi2wxJvuSyREJtblrDs7yJDUmKdHQIDHCGO9v
+	rghZaLopQCA4xPGilVHBby/ke8wOHnKWEHvwH4IfSGCNz6PGKH2BUmA6VSr3hsra
+	jVe+nbczgrPeczNXgBFl/fRLXEGP0EKp52kL/ZlXR4QQ0KVIPvDAd/QKbrIYwwA0
+	DxEkjFMS39lJ7pa89gZ5mJGa0CbWIvwfEt3volfMtbl0Pn9GIRmQKdHrbainsKIj
+	vKj1OQfDjHOmBaHLxEod+mPwkgaBZS8HwRN8Wtg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:/SDDh+WslnKbIqEaJyNB3wg2BV9s1dJb6/rNc9jTIqo=:G7oGpQK/eiHomJ/sXn6EJ2PJ2CjFx1XMO/VpVaPYEhg=;
+X-ME-Sender: <xms:ctQOaw-DHJZc66RCNenIGygqNUDQ598RtbyTiR1SMKD6CmBf8WJMsw>
+    <xme:ctQOazgbRjfDs82TS-U0yfU9d3GYpWIhk-EL8yUpEw6Z1r-DDpwc9XGmmGltfxEGH
+    1kEATrgJWkVYmUpxsv96OfsU-RCqPj6r0-lDZIJmXrNSe3_Aajqjfum>
+X-ME-Proxy-Cause: dmFkZTFzFwqURzZj1hnTQOc+tXmK8uOu+feYxP00GyNFiMtjQ/8ARIjYJspiUh8ciUEyDP
+    PqLCSxU4VGGFXI4P6HMn865wN/yAw66VD19kwdPXKdZfOBviyFGWqCvNcHNthuuTQoSvkX
+    41iNQ04Boh3QW43APmBm6D3LA2RUqt1JqmdtlcF473AsMV8YFJ4UpfrXKVovnhXJZ0uc3d
+    BvnEOX/lTYYeH6Z4zvo3RSOLcezelUXIcXTkOJuGh6VG5IZRSL0cGmv8hweMOv9pg6V/DQ
+    HnSTEMpz6XHNtFqGWYC7o25Lh+zqvmMbfiwymv5Sbcr4g2IXOqw82p2sT8meNFlnL7laj9
+    lsrmWlXtinV6VVBT3+copmy9kUi/Ol2oGu5ryjLkJT6SFAy5Q/2HatN8lp4EgMjAZ9xvLo
+    nRE9q6IzK5sGJhAdYNqm6K/W4WBfUwTxuCrDeEiUT4kebn6OwFSysyCnrV3c7wfbASKb9/
+    eSbNsJIpkBkATogvTrumbLlGwzgC0osjpRRPpr+VtqRAJpvp3Fk16u+zciyhIRaWofOzzR
+    vfbamW31v5mxlSW9zKGLp3nQZZmJt1aMcX2j331SC+aM4unBt2uftCLDquzT+HFLIbyoNd
+    9AapLBbtpgmlULB8nAPEIuMta7avfSzjN7lgvTU+SrWfsi+j+Bw0yg+m3PMA
+X-ME-Proxy: <xmx:dtQOa_BtowmompvDub4bDTLxvyNVfXgJknvjGLqBzelLRjICFQmw7g>
+    <xmx:dtQOa3LOqqxV2Pc045Fb2V0pJdYsKxS5_aZsrtnkK9uLJsLuv14fDQ>
+    <xmx:dtQOa5T8Pcs5lzmdSer79HdcXsySrGaJmwqrmFnkx4YxJ4GvN9TZRQ>
+    <xmx:dtQOa6TauCIXQY3NYgeGNHEi_BTDnLgMk7rHY3xJ0-La7dVMhXd-Uw>
+    <xmx:etQOa_RbzMU8lDvu9A_1IqNRvjUxn_YRenV12tMBdCOkN9tBc9sfcgcV>
+Feedback-ID: i559e4809:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id B6D822F8005B; Tue,  1 Dec 2026 09:06:42 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,49 +115,247 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXfyg81A5rNJQtLw--.29758S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4UAw1fWFy3uFykKFyDZFb_yoW8AF18pa
-	yUu347urZ7tF1fXa1UuFWfurZ8Z34DX3yDuF12yryfu3W0yF429r9IywnFyrWjkF47G3Wr
-	tw17ZrykZas5AFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXHUkUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h6i8msO1D7RJQAA3b
+Date: Tue, 01 Dec 2026 16:06:22 +0200
+From: "Alice Mikityanska" <alice.kernel@fastmail.im>
+To: =?UTF-8?Q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>
+Cc: "Kuniyuki Iwashima" <kuniyu@google.com>,
+ "Simon Horman" <horms@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>,
+ "John Fastabend" <john.fastabend@gmail.com>,
+ "Stanislav Fomichev" <sdf@fomichev.me>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>,
+ "Lorenz Bauer" <lmb@cloudflare.com>, "Petar Penkov" <ppenkov@google.com>,
+ "Tariq Toukan" <tariqt@nvidia.com>, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Neal Cardwell" <ncardwell@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
+ "Jesper Dangaard Brouer" <hawk@kernel.org>, bpf@vger.kernel.org,
+ netdev@vger.kernel.org
+Message-Id: <2dba3fd8-a599-456e-9c47-66fcfc73341d@app.fastmail.com>
+In-Reply-To: <20261201091755.1130605-1-bjorn@kernel.org>
+References: <20261201091755.1130605-1-bjorn@kernel.org>
+Subject: Re: [PATCH bpf] bpf: Use the checked TCP header length in the syncookie
+ helpers
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-mlxsw_sp_bridge_vlans_flood_set() inserts and walks entries on
-bridge_vlan->port_vlan_list via mlxsw_sp_port_vlan->bridge_vlan_node,
-but its err_fid_flood_set rollback path instead uses the list member in
-list_for_each_entry_continue_reverse().
+On Tue, Dec 1, 2026, at 11:17, Bj=C3=B6rn T=C3=B6pel wrote:
+> Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
+> or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
+> first checks that th->doff matches th_len, the header length that the
+> verifier allowed. tcp_parse_mss_option(), called directly or through
+> tcp_get_syncookie_mss(), then reads th->doff again to find the end of
+> the options.
+>
+> The header can change between the two reads when userspace can write
+> the memory it lives in. That is the case for packets in the UMEM of an
+> AF_XDP zero-copy socket,
 
-Use bridge_vlan_node so rollback computes the proper container address
-and walks the same list as the forward loop.
+Good catch, thanks for the fix!
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64 with
-CONFIG_MLXSW_SPECTRUM=m; no hardware test.
+Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
 
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
-Reviewed-by: Petr Machata <petrm@nvidia.com>
----
-v1 -> v2:
-- Retarget from net to net-next, drop non-regression Fixes tag, and add
-  Petr Machata's Reviewed-by.
-- v1: https://lore.kernel.org/r/20261130103229.1383713-1-zihengw03@163.com
+Luckily, packets XDP_PASSed from UMEM are copied, otherwise such
+corruptions would be inevitable.
 
- drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c b/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c
-index de60b698bea9..e54a4ec75ff1 100644
---- a/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c
-+++ b/drivers/net/ethernet/mellanox/mlxsw/spectrum_switchdev.c
-@@ -787,7 +787,7 @@ mlxsw_sp_bridge_vlans_flood_set(struct mlxsw_sp_bridge_vlan *bridge_vlan,
- err_fid_flood_set:
- 	list_for_each_entry_continue_reverse(mlxsw_sp_port_vlan,
- 					     &bridge_vlan->port_vlan_list,
--					     list) {
-+					     bridge_vlan_node) {
- 		u16 local_port = mlxsw_sp_port_vlan->mlxsw_sp_port->local_port;
- 
- 		mlxsw_sp_fid_flood_set(mlxsw_sp_port_vlan->fid, packet_type,
-
-base-commit: 34d30f9e1f2d8cb25c12ae48572143411a6d278b
-
+> and for values of a BPF_F_MMAPABLE array map.
+> If th->doff grows from 5 to 15 in between, the option walk reads 40
+> bytes past the header that the verifier allowed, and faults when the
+> header ends a mapping.
+>
+> Pass the checked length to tcp_parse_mss_option(), so that each call
+> reads th->doff once.
+>
+> A header that changes during the call can still give another MSS or
+> cookie, as any rewritten packet would, but the walk stays within
+> th_len. The helpers that check cookies read no length from the header
+> and stay as they are. The functions that take the new argument have no
+> other callers.
+>
+> Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
+> calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
+> ns per run with and without this patch.
+>
+> Found by an AI code review agent, and reproduced in QEMU without
+> kernel changes. An XDP program on an igb zero-copy queue calls the raw
+> IPv4 helper on a header in the last 20 bytes of the UMEM, while a
+> userspace thread flips th->doff between 5 and 15. The kernel oopses in
+> tcp_parse_mss_option() on the guard page after the UMEM within
+> seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
+> mmap()ed array map value oopses the same way. With this patch, neither
+> oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
+> tcp_custom_syncookie and cls_redirect pass.
+>
+> Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
+> Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies =
+in XDP")
+> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> ---
+>  include/net/tcp.h    | 8 ++++----
+>  net/core/filter.c    | 8 ++++----
+>  net/ipv4/tcp_input.c | 8 ++++----
+>  net/ipv4/tcp_ipv4.c  | 4 ++--
+>  net/ipv6/tcp_ipv6.c  | 4 ++--
+>  5 files changed, 16 insertions(+), 16 deletions(-)
+>
+> diff --git a/include/net/tcp.h b/include/net/tcp.h
+> index 869e780fcb48..c5348b358290 100644
+> --- a/include/net/tcp.h
+> +++ b/include/net/tcp.h
+> @@ -547,13 +547,13 @@ void tcp_parse_options(const struct net *net,=20
+> const struct sk_buff *skb,
+>   *	BPF SKB-less helpers
+>   */
+>  u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
+> -			 struct tcphdr *th, u32 *cookie);
+> +			 struct tcphdr *th, u32 th_len, u32 *cookie);
+>  u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
+> -			 struct tcphdr *th, u32 *cookie);
+> -u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss);
+> +			 struct tcphdr *th, u32 th_len, u32 *cookie);
+> +u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16=20
+> user_mss);
+>  u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+>  			  const struct tcp_request_sock_ops *af_ops,
+> -			  struct sock *sk, struct tcphdr *th);
+> +			  struct sock *sk, struct tcphdr *th, u32 th_len);
+>  /*
+>   *	TCP v4 functions exported for the inet6 API
+>   */
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index ea20fd2be65c..7f90099ae99c 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -8073,7 +8073,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *,=20
+> sk, void *, iph, u32, iph_len,
+>  		if (sk->sk_family =3D=3D AF_INET6 && ipv6_only_sock(sk))
+>  			return -EINVAL;
+>=20
+> -		mss =3D tcp_v4_get_syncookie(sk, iph, th, &cookie);
+> +		mss =3D tcp_v4_get_syncookie(sk, iph, th, th_len, &cookie);
+>  		break;
+>=20
+>  #if IS_ENABLED(CONFIG_IPV6)
+> @@ -8084,7 +8084,7 @@ BPF_CALL_5(bpf_tcp_gen_syncookie, struct sock *,=20
+> sk, void *, iph, u32, iph_len,
+>  		if (sk->sk_family !=3D AF_INET6)
+>  			return -EINVAL;
+>=20
+> -		mss =3D tcp_v6_get_syncookie(sk, iph, th, &cookie);
+> +		mss =3D tcp_v6_get_syncookie(sk, iph, th, th_len, &cookie);
+>  		break;
+>  #endif /* CONFIG_IPV6 */
+>=20
+> @@ -8434,7 +8434,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv4, struc=
+t=20
+> iphdr *, iph,
+>  	if (unlikely(th_len < sizeof(*th) || th_len !=3D th->doff * 4))
+>  		return -EINVAL;
+>=20
+> -	mss =3D tcp_parse_mss_option(th, 0) ?: TCP_MSS_DEFAULT;
+> +	mss =3D tcp_parse_mss_option(th, th_len, 0) ?: TCP_MSS_DEFAULT;
+>  	cookie =3D __cookie_v4_init_sequence(iph, th, &mss);
+>=20
+>  	return cookie | ((u64)mss << 32);
+> @@ -8463,7 +8463,7 @@ BPF_CALL_3(bpf_tcp_raw_gen_syncookie_ipv6, struc=
+t=20
+> ipv6hdr *, iph,
+>  	if (unlikely(th_len < sizeof(*th) || th_len !=3D th->doff * 4))
+>  		return -EINVAL;
+>=20
+> -	mss =3D tcp_parse_mss_option(th, 0) ?: mss_clamp;
+> +	mss =3D tcp_parse_mss_option(th, th_len, 0) ?: mss_clamp;
+>  	cookie =3D __cookie_v6_init_sequence(iph, th, &mss);
+>=20
+>  	return cookie | ((u64)mss << 32);
+> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+> index d9a66a1342ef..0b14b92a37e5 100644
+> --- a/net/ipv4/tcp_input.c
+> +++ b/net/ipv4/tcp_input.c
+> @@ -4560,10 +4560,10 @@ static bool smc_parse_options(const struct=20
+> tcphdr *th,
+>  /* Try to parse the MSS option from the TCP header. Return 0 on=20
+> failure, clamped
+>   * value on success.
+>   */
+> -u16 tcp_parse_mss_option(const struct tcphdr *th, u16 user_mss)
+> +u16 tcp_parse_mss_option(const struct tcphdr *th, u32 th_len, u16=20
+> user_mss)
+>  {
+>  	const unsigned char *ptr =3D (const unsigned char *)(th + 1);
+> -	int length =3D (th->doff * 4) - sizeof(struct tcphdr);
+> +	int length =3D th_len - sizeof(struct tcphdr);
+>  	u16 mss =3D 0;
+>=20
+>  	while (length > 0) {
+> @@ -7703,7 +7703,7 @@ static void tcp_reqsk_record_syn(const struct=20
+> sock *sk,
+>   */
+>  u16 tcp_get_syncookie_mss(struct request_sock_ops *rsk_ops,
+>  			  const struct tcp_request_sock_ops *af_ops,
+> -			  struct sock *sk, struct tcphdr *th)
+> +			  struct sock *sk, struct tcphdr *th, u32 th_len)
+>  {
+>  	struct tcp_sock *tp =3D tcp_sk(sk);
+>  	u16 mss;
+> @@ -7720,7 +7720,7 @@ u16 tcp_get_syncookie_mss(struct request_sock_op=
+s=20
+> *rsk_ops,
+>  		return 0;
+>  	}
+>=20
+> -	mss =3D tcp_parse_mss_option(th, READ_ONCE(tp->rx_opt.user_mss));
+> +	mss =3D tcp_parse_mss_option(th, th_len, READ_ONCE(tp->rx_opt.user_m=
+ss));
+>  	if (!mss)
+>  		mss =3D af_ops->mss_clamp;
+>=20
+> diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+> index 2fc92a7884fc..6c004f42f3b4 100644
+> --- a/net/ipv4/tcp_ipv4.c
+> +++ b/net/ipv4/tcp_ipv4.c
+> @@ -1808,12 +1808,12 @@ static struct sock *tcp_v4_cookie_check(struct=20
+> sock *sk, struct sk_buff *skb)
+>  }
+>=20
+>  u16 tcp_v4_get_syncookie(struct sock *sk, struct iphdr *iph,
+> -			 struct tcphdr *th, u32 *cookie)
+> +			 struct tcphdr *th, u32 th_len, u32 *cookie)
+>  {
+>  	u16 mss =3D 0;
+>  #ifdef CONFIG_SYN_COOKIES
+>  	mss =3D tcp_get_syncookie_mss(&tcp_request_sock_ops,
+> -				    &tcp_request_sock_ipv4_ops, sk, th);
+> +				    &tcp_request_sock_ipv4_ops, sk, th, th_len);
+>  	if (mss) {
+>  		*cookie =3D __cookie_v4_init_sequence(iph, th, &mss);
+>  		tcp_synq_overflow(sk);
+> diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+> index 5c7ed38f1f56..82849d80faaa 100644
+> --- a/net/ipv6/tcp_ipv6.c
+> +++ b/net/ipv6/tcp_ipv6.c
+> @@ -1303,12 +1303,12 @@ static struct sock *tcp_v6_cookie_check(struct=20
+> sock *sk, struct sk_buff *skb)
+>  }
+>=20
+>  u16 tcp_v6_get_syncookie(struct sock *sk, struct ipv6hdr *iph,
+> -			 struct tcphdr *th, u32 *cookie)
+> +			 struct tcphdr *th, u32 th_len, u32 *cookie)
+>  {
+>  	u16 mss =3D 0;
+>  #ifdef CONFIG_SYN_COOKIES
+>  	mss =3D tcp_get_syncookie_mss(&tcp6_request_sock_ops,
+> -				    &tcp_request_sock_ipv6_ops, sk, th);
+> +				    &tcp_request_sock_ipv6_ops, sk, th, th_len);
+>  	if (mss) {
+>  		*cookie =3D __cookie_v6_init_sequence(iph, th, &mss);
+>  		tcp_synq_overflow(sk);
+>
+> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+> --=20
+> 2.56.1
