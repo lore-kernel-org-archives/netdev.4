@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.164
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796169124;
-	b=sfgvB8vRoedClhaCb+Aj1s8EXLuVuGCPrHaaL0Gzy3BMggv1B6wgknDZEyHwLsBC0zMv
-	 FWfrDJcsjR2vl51g4VGzDsmDDBjxSGWz7gSpSweiLgAgTuPEtQveE1aePAe7VhVbATe+K
-	 i255dqD/zuhNcOOe4qc9VIymU/184WdTac8T6n3zXvRk75bTClXzvbgMHWbNJq+JUNjeV
-	 SNEHdbM+4akHLaol7KSwxjbgCQMgQiW6UR36pNR2isBr923uQXy0iBeriPf7sdFoQkZkS
-	 V1tfZxOOg9ImY+zrIpLvwq0UA2kq0LfqGAduHGCTzqfIwL5pB2skntoEgwkxRN/c0Jw==
+	t=1796169125;
+	b=WHO1HhNAHBpYGg7BFHUEfinJWS1DXkyEoP3arSIzIRDgK06O/+UtW3a9w8y17FdFuFQm
+	 262mR85LcSd9gTP4wi//aJLf9sT047aXYXqcbX/1XKA5VdHoWVz+hPMVyPlHYqsTvPOiA
+	 wplSDO07AY7s9TtUzzwOXFw1gIX2E2IB5Pq2gpEbZO05qHXiuefoWki8KohtZI20Q1HTy
+	 VZIJ2WZmsULd/c06qOy8GK2/gKq27sxFTAQWYfM6tO5IvS0aDfC4gOgv+JvEevBUM1XPn
+	 v6fZsjkbqTBplKjOUh5mv8uLOB94/6rnIGs/QKAl0YcwC5WWfBg9wRP7p6jwDjkiuzQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796169124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169125;
 	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:DKIM-Signature:
 	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
 	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
@@ -28,61 +28,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MDID:X-PPE-STACK:
 	 X-MDID-O:X-PPE-TRUSTED;
-	bh=iLMz08QxO/pP4n18XW/Q6HJ0if1hXcmMPU2ywl+Yhl8=;
-	b=Jz8TsHHUic4DOv93sT7J8bKVicLTAZU+9E2gTnzPue6XDD/1a6r1TI5UlqVTYk8ef/AB
-	 31jMQqEqFMgnwPvXe1UCXwRbQoy3ojN5sE1M0PjsLSdcgar5q+m8qKqmKgNug23uWgYCt
-	 svmZZgOEwsk6Wd0eT0tCnCy+ivhwhMm3mYMqO3u5hCQHKNAla/sclwTZ31PCJkZwyzhXn
-	 Q5Y6ETXhgCgovbN33UyTpAUw+erJZlQKNdcvVSwSvr/d56Dq1yfSI87gP3+207PhmIrPO
-	 yDKqcXvOfNK/Pqc0w/2TArUeIm43LKSZmEVHMtQjcbdvtCbBv864GEl8i3CbskdNlTw==
+	bh=VYgAOUw5FW0caOx71MxbyFvlbD7srRaf74CL0s34VIU=;
+	b=MbvHkCdOhyDdJ3p6iyCL6kOFsxCNQ0/ewHFgQUCQASAZR/Fa6hAr4RXKlQXV7TOJ0lVy
+	 M7Atcck5L8Lw7kCXJb37PYN89RkSjhqEcT5S2003p+YE1RRYIRsEjBBwhiVk3CCJ2aoTa
+	 iqJGRZ/XBTe+Z21amPp7NIf8lzLt4LzoU54S8JHoLMTbV//PtaFzjQrGLs99MfjH8/woi
+	 eVMfi6kDMyohzsTuP922tYwgT+HiW2WD2+b5cdWPgJlLcLCFdsb08zFDQ28XL1xMGrXsH
+	 rBUkc9YS2WBroeF1mWJYX9YojMXCRlgdQ7XLQOATxjDRL/xLtBi7ZD3GXB2R+1I1J3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sitime.com;
 	spf=pass smtp.mailfrom=sitime.com;
-	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=aXqeYDdm;
-	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=YXRVzWZx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.49
-Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [148.163.129.49])
+	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=Cgb4X0dj;
+	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=kCbYn4Su;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.154.164
+Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [67.231.154.164])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E06606B49C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91FBF606B49F;
 	Tue,  1 Dec 2026 23:52:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53E06606B49C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91FBF606B49F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sitime.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sitime.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=aXqeYDdm;
-	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=YXRVzWZx
+	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=Cgb4X0dj;
+	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=kCbYn4Su
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sitime.com;
  h=cc:cc:content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
- s=mail; bh=iLMz08QxO/pP4n18XW/Q6HJ0if1hXcmMPU2ywl+Yhl8=;
- b=aXqeYDdm4YtTzdZHHJAxsyj+uC4BLYAvbO3IQuXa0X0JYH5tFaSgUmxnctaGr17ZZXhMjZjUuv8Fx4r2MHGlMPUj1tq8IAR/3gZglIly3QWSIs/bOd/gkfVieGZc2clYEcHDN+ll2lMhtxdDsXcDK+K204tCaz9pIbt0RI6ulNwTlZFjNAWzRCsx4cpusI50WWv1nMz9fqEbSz1gFecCeADlsoBfjxd4a2H/Ohnh0V7cvTt4DvD5D1sj67GrzJu+qxJyE4PnpaZDdm1uV/oFAk6bDTVQ4k9OvHITPAjyVievD0s02HmO6avLQXnEEVakITAznapZZWyfG7Th8Ohpkg==
+ s=mail; bh=VYgAOUw5FW0caOx71MxbyFvlbD7srRaf74CL0s34VIU=;
+ b=Cgb4X0djuR7celLw72amOQPf2Ww+Mtq5Y5U+86kvfNSuAoKL+4cRyRSXX6/06rZ9C8LeITMoRuceftxYdUEo7jJm0LZxnfi9ojMclYb9vlufOgaSYRiQqS6UHQm8Z0+DHHriqYWl3q9qdLiZwdqosIvtBSG/IyHrNSo9CYMBoLRM8j376nB8dQc8kp4gNn8jHaK1t9tf8gug8RgqVUHGJlVlrmLDTnFb+hZHcsglKTwrfvXDFVaCKUr6cq30kIZWrOr0ZYgYfbpgdbnL8xLRi2uJ+SBio1agHTde1IOwBeL0TgfnBgzbo/KtTBk6GwkGAD4tLQKDmNlXUrQPCYjWPg==
 X-Virus-Scanned: Proofpoint Essentials engine
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11020117.outbound.protection.outlook.com [52.101.46.117])
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11022089.outbound.protection.outlook.com [40.107.200.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 4319CC008D;
-	Tue,  1 Dec 2026 23:51:57 +0000 (UTC)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id C33C4300072;
+	Tue,  1 Dec 2026 23:51:56 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XPiOmP5xL1LO6QUrz2Fl6jjMJx9h3/2dgujwbo/nylYCeurUOSLliU4gPfMXRSRwohJ9FEiY3mf7rvEZh4t9q3Gumh4bXttbGBuqFBwOAqkwN36v0MzMqc89YyrMFRj6ekWShx5g4PlxOOa4KFVzMsZOmFKgp/zEhLeFaXh1ZQXRylFrKXMVyvrrpYrXitIvNxi4u3SW83m5Xwj6OXDDREw5hgaOAQqmOUitn7ZhgF8I578ZKCRRD+ZaV0TXrMOW9+rpznzFcY8+ya9ftRZBfkHxFa0jbFuX5Y1MkEFykuPuuz4fJpbEVfo0huttGAFxXRDS4zFtlwzmky/1qlhDlw==
+ b=jprf/HZlsULLIM48YW+fi/fm6EK+SaU+wjWmihk1ogjhp7VGTwKuPgFzEhyVlQs4tU4OgzJe0fEGRNZm1zqo7hvfvAEMkHmdCoEnf63EFzJX7oYkEO9gIq82FDzFfa8nhOEwDo4XwoSM7RjcS0O1HUZvroTSp/rnvfOgzCeBX/v5qzBor1Xbhj9E8+okMZkhtv7k1ptHC3P1Go0qhQrj0YiyBnpXwaunau8ZO2P1bHpVLDhDDMP4YdXOGa8VpJoDzf0Ok7P3V0Dqao70Kc/d56SOYbm3gmspsiiuQLi3enrrCKdTDRmLI7pKSk2XYRqPfB7QZDd3nh6phqAFbKT+oQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iLMz08QxO/pP4n18XW/Q6HJ0if1hXcmMPU2ywl+Yhl8=;
- b=wPRowHLP+iuT9y9VrIa/uAxMDVA/UpEisP54dyMg3YQ+NJv1wkLavrzTpzhdfWikp/M8EU9Q5fLLgVckUHWS6QV87AcY/Vs/vr4jWQTdjvJYbkTJYB7FK6eUoFIV0wX/8G8UR0VhdT9+wMiOjBFVsjxTv6YR64cR0MHo60KC/hahP8vrJSeQR5t4QlKqekaLC/L7RZVsyaOQZA8PyCDM+mFZd6AIGd3tkEaN+/8PFZ6udMcHd589VmOil40d/PB7LnIMUIXWIKf4Z+Ufq6UvPua0PWE/FYGtFaqsm8t0oTX6cb+Kbrma6lc0OTff5IK072h9vEV5d16poarSJWodfg==
+ bh=VYgAOUw5FW0caOx71MxbyFvlbD7srRaf74CL0s34VIU=;
+ b=JNyrvuelzHAJuUig8BD57onanwLqBsCZxIh3LIjTWQ39hxUBLdrWJ3mlDc8RsjgkXaQUub+KTq3zChN+DoYJClExawMBaz5jPGxc5weNPJErX0ymjNs2flThJ7njmfDPr09u4b41LuD9rAAyTnM39UuHPTHolD66+ShZyoA+geEgc0eubtnD68B3pHMeb0XUG2Q4p7FiPpetC3IkGnlGG7i7RunDZ+L9dFdl9HdOjf24Ob+LUnnrJYkGzcxAM7rAGTLOJyZRcVH0oNDyYBwBBOI3S+QnxSwapQeJ5NRABB5qzZG380Mmg765XS6hZBUd9UBbSvxKASG6xwTlZWdcow==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=sitime.com; dmarc=pass action=none header.from=sitime.com;
  dkim=pass header.d=sitime.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=Sitime.onmicrosoft.com; s=selector1-Sitime-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iLMz08QxO/pP4n18XW/Q6HJ0if1hXcmMPU2ywl+Yhl8=;
- b=YXRVzWZxT9ZDUOOaBCbdAEKryq48nT+UYikRaVlgcHi34dQQbhBicAzJmiHxr8uL7RtzmjJ5BXAnvEFjnpHOMut+UUBYG00hq4lOHXYybcYSIBcMncisEyRGMssQnDI9RCyoFRa9HGqUDg5GmSTapKaTJR+VRf7l0yKHa01BtXN26xcA88pknK3CAToBsQJsKjfYgHlsplp3xgIyNO6rRHfSIP5958wPyLQ68aBQiW5IOD+0xa85an3Iu58/iZgjsXsFBI3vyqo434zfkGI6bm2xRpqCsk+sTRXeC9gT+jhlLoTyoA6nIwJ0xsFFPtfYFz52G5/ujaD0/UY6Fkt0qA==
+ bh=VYgAOUw5FW0caOx71MxbyFvlbD7srRaf74CL0s34VIU=;
+ b=kCbYn4Su6HTfvtve715NYl+/C3GZQF0XsnnM+UyUdhtwaRDQyMAuNSuxghz+8I6OKgWSCgNnE5+1cd7Vxy4N383BwY5vUzrTRndVCV4ayEN9gN3r3hC/OXYJ4w/gLJsE17/G8zRQcJRcKnhk652+jV/U5PVMDdmDbSKXPblFevmQ4G+IdMuZbQKXCkHVbcKjdDjMREHWweNkgeh2giRp6EBEo204PcLOsr8hSFUmV64tlZxo8ts142S+bNPYhdeB6VnYN0w+FHMiK4h6csSH7G9y+oBkJalmmxH+4xPJLBBdO5LWkIjnmh7H4Iv/KcY9ctJge1lzX5ix6Ofu0VqrZQ==
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
  (2603:10b6:408:3bf::16) by PH0PR20MB5775.namprd20.prod.outlook.com
  (2603:10b6:510:28c::9) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 23:51:45 +0000
+ 2026 23:51:44 +0000
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01]) by LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
@@ -102,17 +102,17 @@ CC: "jiri@resnulli.us" <jiri@resnulli.us>, "vadim.fedorenko@linux.dev"
 	<devicetree@vger.kernel.org>, "netdev@vger.kernel.org"
 	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
 	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net-next v16 12/13] dpll: sit9531x: add support to get
- phase offset on the connected input
-Thread-Topic: [PATCH net-next v16 12/13] dpll: sit9531x: add support to get
- phase offset on the connected input
-Thread-Index: AQHdeHltTTnyNCyqLEueoCssDMpygrc8Z/kAgAyE34A=
-Date: Tue, 1 Dec 2026 23:51:43 +0000
-Message-ID: <20261201235136.95422-11-arouhi@sitime.com>
+Subject: Re: [PATCH net-next v16 10/13] dpll: sit9531x: implement output pin
+ state on a DPLL
+Thread-Topic: [PATCH net-next v16 10/13] dpll: sit9531x: implement output pin
+ state on a DPLL
+Thread-Index: AQHdeHlsk+8cHjhV8Eym2wBv1ATEFrc8Z/IAgAyE5IA=
+Date: Tue, 1 Dec 2026 23:51:42 +0000
+Message-ID: <20261201235136.95422-9-arouhi@sitime.com>
 References: <20261119225752.41846-1-arouhi@sitime.com>
- <20261119225752.41846-13-arouhi@sitime.com>
- <179548085403.3135.8775847073019311030@kernel.org>
-In-Reply-To: <179548085403.3135.8775847073019311030@kernel.org>
+ <20261119225752.41846-11-arouhi@sitime.com>
+ <179548084817.3135.17016387216869997566@kernel.org>
+In-Reply-To: <179548084817.3135.17016387216869997566@kernel.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -121,47 +121,47 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=sitime.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|PH0PR20MB5775:EE_
-x-ms-office365-filtering-correlation-id: 6bbfc085-a3fb-4d0b-7e2b-08df50060e43
+x-ms-office365-filtering-correlation-id: ab60404d-948b-467a-c136-08df50060db4
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|38070700021|10067099003|56012099006|261021123027099003|261021121427099003|261009223027099003|261022115727099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|18002099003|22082099003|4143699003|3023799007;
+ BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|38070700021|10067099003|56012099006|5023799004|261022075727099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|18002099003|22082099003|4143699003|6133799003|3023799007;
 x-microsoft-antispam-message-info:
- uqLdiQKwlTSl2JHxwkIicjl24FESepttVio34TkRFtdCIdjT5LYD5mUricAkA/tvZBsrMqAZOOZS0CJajRiOW0H9VUvrhYSkK36iUGGN1zrBeEsEv5Q893GRO4gloX1lszLA5mIU8NqVEFi0enfzDfvqid22eX+DVc8mtg3YmfoseRd+97MJHEdil2j/bqGu1yR5LlyqVZ/bnuH/HO9bGCwdXfpI/LnaNz3gfHUTvjQK0hIwFtt8p4g83c7wc/9JMNnqER6gU1tCI9mbr1DBhxQ08jhg3FveBi+Q1MJYIr7Nt1dqfoz/P46m6OUcJBofmzfldTxYl65CT40VG8JLEKkvPS48MPTyAlZBG7odp9lrmHGqwYP61HkR6U5CwUtba5Sl1qajtf3z+0MC38BCCkymKEtTU/lViYT5xlsoiPfW1uRszvI1xSljHKq6sUOjWWRuqboQhu/75MK67azi47//R0iTZWS+8KjGKKK+hO2oIlkPgRNk0FHHYRhyWPfIB5MmGrPcWYqjVUdhMLt2AxnqxH5oYzhuelM0gQmwltX9RoNNOfXsaFhpNavCCtoXYBsxr3oJJns0T3A0jufJBTiArrLGfjkUFI005f7KM/Yvumgff5mP+oBePY/4JzmYwPoDUbZ3XeIx2Ui7TcDJvoymu5SAMtenucdDv0oYFUrbwHAoZxScPUdMbZE7H2V3hV+rkSS3+hmFFZleGdEAzvBzXRisRtlclzkRjJkomKw=
+ ZtS7WBvsPF1wumQgsP39cywPYAeBKA/G3CuBWWSo7keSUK0cCuL4hc547zq0AUJ9v5z/DexQhdepuExy3ixD0w3bQivqjluIoZOAnRnmiSMlQpxiHDcIBEyHGqAvC+JkF9JqHvzFqV5fJPA99WnCgnxKaru6gW8qyDc8IkBOn9g4KgcOEfNXYoPt3HQReLVmGnYdcJkQcATz+072ZR//XTf1w6E1xsDxa0SvTw4alHhVuwMVqYoRMWcqkVoaSPY0roxN1FIcJNTcgHXVa/Tp/dJaw2eQE5Wi5VUNSwvucBL2oyoeCVXaQtrHHb+c03kCAN/E911vt7sSYCBloyVJ7T+IgZGP6I/Cm8+IcboNo4nL2sj1EWbDDacc9/GVbx93oFCNLNIErRP54SMEJ8EMj7RbU8Q84vCcm2rA2dOgbDstByG3sw9yd2KrzKTzdRe3AFN6GIasX+PamRpk3IAd2B8OsI20886Wk2tyA8kDJasklAtmvlLFqqAgBomNA0EkAG9FM/PXsmo3KGHpKkWm9V7krouQgZ/hC2mDKF8mlPAZb6pOaYkWCPpgKIqbCE7AnQbwA79ZkRWSy3AEzfEeC2PGi1KqOZ/heTXR7r+5l48wGs/x0ujrO+lhmXVWTm2046AurdTBIHPyivXzYjx0vM0rH+h9xKUY9dzvx5YnGAONg2ogKE6glhWMfPbWpQUEJ9JyXWs4+kyGP7kaRoKD+x7Cq7zOzZx8FjUvHrjmYdQ=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(38070700021)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261009223027099003)(261022115727099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(38070700021)(10067099003)(56012099006)(5023799004)(261022075727099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?m8YkKSjNLwf0XtgPuMb1jQzkNgbt+Uyds9sIRVIdV8jTa478Jk8dTy9FAh?=
- =?iso-8859-1?Q?ZB4QjaKBxm2t+tH517kwhQQ1koPI7KqvoBmTawrG7x3UhOn5aCg5QK0J2L?=
- =?iso-8859-1?Q?CuDmUwGYmWb+0QqyB7ZWCfPdR8RVW1yPc2BPUV2lGJrV2ebJsl6iwG1rXa?=
- =?iso-8859-1?Q?PKXn1EXi6fgrhU0WCxoVdJaSDiC9u49lfoU8n33LeBNS/ZMsKd9ZFp9kA5?=
- =?iso-8859-1?Q?qwOoeBRile2MOykhvkbsMLtZ5GwtxQnQubieXQePvlwi2Kj4qVF+JHBq5v?=
- =?iso-8859-1?Q?8aXlWLP/rK9GWuRmjAbNOsSxT8tBp+K4SMq+F05QNyO8OIiT1Nnx77B06s?=
- =?iso-8859-1?Q?RmtTDwIwKRcz3wapQX1zvPyDvKgQIF5l5otpYJzvDB96G7RAalE5UZ/Ptt?=
- =?iso-8859-1?Q?WVSlKR5QvWfQXbVLP35Jmv+QEPf3f89I3KODlc74NPyAH51CBDexhNvPwm?=
- =?iso-8859-1?Q?Pqq9fREoy4ABibGzctZYhSejAdDZ9UyfAf2Eq9fFr1GCXJP+UtL2f+F4ib?=
- =?iso-8859-1?Q?GfkIIBAv+yDFJ/0GS5AbHaUC+Hgfbi1wyUM2+m2KvABdvVhr2barPHU6I3?=
- =?iso-8859-1?Q?oT8435jXj+BJB2/g+20tz6S2dkQH2iVR3ilIm/mPSjN2dhKNVjBN6neyq5?=
- =?iso-8859-1?Q?cox/6hniqy90N463gahDiKvqyPtOYUk56OcRQLE8+yt8qpwUeT9voUgirL?=
- =?iso-8859-1?Q?Kz715p/ZIa+9F/BPMzrSozXKiAaVoYoMumxumnAZtFoQ1SuSAEnC+NgOGH?=
- =?iso-8859-1?Q?meWUoOBpAOn0jtHUNbYzhExPeLxho9VGrm6pHtEwl5qVa9gVM3YBOc9INx?=
- =?iso-8859-1?Q?+iy167YhZGwzxgExZUpgRdGjvYeBD4A7dkqCD5ug34duOZl5klJnusqwhg?=
- =?iso-8859-1?Q?GKGtJIJ+lfxWAIxMQTO/s8INzvcQ9tqCxq8oylfAqqjOiREzG1Oy8zobqy?=
- =?iso-8859-1?Q?GJu/IUrz0bb2lcu3s6vFmhmWWSmlOTDtCB6F4fbjx4Nob41LPDFjAEQ8eV?=
- =?iso-8859-1?Q?DbdncgDHZK0pdxouSr1Tj5hsYIJZ+wg6nZHpSZ/6n+etVfpxV5Vqa9C8Sy?=
- =?iso-8859-1?Q?puIp7JgbgH2lqi84ahnthvax05RFfQYa3OEICfGY8k934l78LR7Aw5oyiY?=
- =?iso-8859-1?Q?DQ6qxwKcyS99xpsaEYHArLLDi6GuAw8CODPdAGGgIQJ8ExbHX7Vuzt86kb?=
- =?iso-8859-1?Q?bsFZC5O4ULkGK8Pd3XuGS9O8i9qXn+pRKIsJc7V72gH51oC47tavVjp0Mv?=
- =?iso-8859-1?Q?l+SUvgrpsZVU4HXD3Uy7C87coSqwHb2EdGthXNWQU8Eku3g/8hvZudPiim?=
- =?iso-8859-1?Q?PVOwWzRIP74SFE9fDNsyuXQtJ6iDKZaeTj404CpfU+wPm4yt+YZ9fzLJJw?=
- =?iso-8859-1?Q?0Vad8xTNUv0mQaGTw7MRGMSIZZppBd2Oz2r4XDIuVZPtrkklkCO+/ggJ5R?=
- =?iso-8859-1?Q?lyShgU937cMIkPmBiFJCW/M2KE6lWtNYQ7QcQQgeco0qOnCfBAf4PzrWVj?=
- =?iso-8859-1?Q?3pYaVnKK1c+EcMTPrC1YcwpduGtHyvEorVsWlYm5DHFdLfePecG5bny6Kk?=
- =?iso-8859-1?Q?UgG6bt0bbD5tMRKsUaPfXqqY4s/kXFN+FJ3mB/70YZdXk6pqqkAQHNYnXS?=
- =?iso-8859-1?Q?zV6gqnvSQ0AgaHAx3FJL0R0uoWjjlS8bJr4v1TFn2noph5PAemQ8UqoN0y?=
- =?iso-8859-1?Q?vBDnb+tZ57B1ofSedBJp14aK0pIT0SFRTQLh8ETtVJapfE7G7HlL3Ne+d9?=
- =?iso-8859-1?Q?CPRvpRXhPQsptqFCCSCNJcOBQJeCrnq78LhcCegoQvlQeX?=
+ =?iso-8859-1?Q?Q/Z9aCrj+M2i+rhKZl1A3yN0GbfGumLwQO9qhhxyeCd1LQ7H+CxoeQ2QQh?=
+ =?iso-8859-1?Q?DDgtJwipovniK1whNUJ50jvxht8lAxeYkwcwhp+uNv1MIyRLkgnd0D2mPZ?=
+ =?iso-8859-1?Q?adnn0q7MtmGOHOkttF2VzBGuOtx7uyGwSTW8N3GTnoLQ6nWvrix4EGG2XQ?=
+ =?iso-8859-1?Q?7E1AXskD9Qi/znL+3I43DxTHUUjP2jNAggTGE2xIiPcHmuk6WzY3ZV8C9S?=
+ =?iso-8859-1?Q?R7G1Yj5aY3HdiTmj89towMYyvIOc6fjYwVJYRnt9qa979jnMxKq0V4eEso?=
+ =?iso-8859-1?Q?aMCU2S8e0MeE7JduM72CSTDt8yaR9l24lItvtM+S+zOs8IZd91LJlpIJ3/?=
+ =?iso-8859-1?Q?oUMziYn9tAse6OBPLcaychzHZqkrEWUfee3+hRmfyDSrKypBS3H/7Dr7fz?=
+ =?iso-8859-1?Q?+X84PvbM4lKEzmfifyoWV72i0ImJYqJM65xw6JMIu4s7uaRreShrHH6kgR?=
+ =?iso-8859-1?Q?FndZsuenBVI+DBBwwC6GrLeIgRIvy5UmZ2WEBIsnGPipsuVq/j8bbd7ykw?=
+ =?iso-8859-1?Q?r+gZamtL1jQN9tgo2F00n3XAN/iJUHueScc47Hy3D/xvztAmjBRuTp45Vu?=
+ =?iso-8859-1?Q?i920SsvrY7BAtxYk0wQGi+XSSxAMOEMEqGTHwZdyuO3I0ZHPVByIjLRN94?=
+ =?iso-8859-1?Q?VLgRgOFED8sHu/qrRCE7+c9km1Mfn4bWMg4r7MGk9aQBWmSIHp28+iUnw/?=
+ =?iso-8859-1?Q?tWnTTv7jl9w7dH7azFy+IHDSYlI6Xbk5uOH9YYxrKKJY3sbFrbJKmg85Z0?=
+ =?iso-8859-1?Q?Ok9jbtaRPjyPRghZYDZsXMEv1jNO5MMMD9Lqpxp3mSq14jXIdmVrIBSs0i?=
+ =?iso-8859-1?Q?T8LPAPpbzGLlngFwhKpq6Ih6kHHfiIC1BTzNaMS5vOaEuVcfIXU7QgAln9?=
+ =?iso-8859-1?Q?A+MJvd7OnytZAU4Zju1slRBvjtB1gbKOVNFxLE7sy9EUeRLJri37s/FvER?=
+ =?iso-8859-1?Q?Gf/xNoNWIcNcucs+Ezkp1IJgQmoGt8GMP0wD9nAMQmmmcdGrUNJgR2fPV/?=
+ =?iso-8859-1?Q?az3gDe24x/0tVIEvEB6uDfpWCX7BaKZDju1UdAFwKxMYMzkdDcOd6Nk8Lb?=
+ =?iso-8859-1?Q?uAo7PTi0bI3WzteMn+1mAXXTqKkWXfLNghAuEMNAqWqQHPf9+/RhgvZzBx?=
+ =?iso-8859-1?Q?82KSPhwRtQfpku7CQGXB2dWjq4/0OiwVKmak9zxNpAdpsUkdJ/kX1a/mic?=
+ =?iso-8859-1?Q?7GKiit1IvR6axANh/q8VVL99G7IsnS4AA5GjHPRpRzuUoJ3Vs4Kq2og+2j?=
+ =?iso-8859-1?Q?wI/wgpDscqUXFdffIzl61wBgfQ/6vFZWVXqxvObUDaV+a9Cqx2b3HNWD/o?=
+ =?iso-8859-1?Q?bhKYI9hu4eVahDRABAFSXODNr7G0UN+AW3b2xpGflsO5oF9jGjCQ0hIz2w?=
+ =?iso-8859-1?Q?PtiAO48cDwA8aXXAekz+qTaxEXFgYhUE1s/Z6sLB0qlupw0ypDixeLwU9G?=
+ =?iso-8859-1?Q?39KrHvmhMjsIKLKlZW9mDtJ4UEycP1kdc+DLREFGlXO7TKTsbvNY2f54Rk?=
+ =?iso-8859-1?Q?H5n5xK7/l/4aFwhZsOHYSNvoGGKpWXJB95cnP1+3T9JKvclUa6ly+WnA/C?=
+ =?iso-8859-1?Q?WA9oQASZ4zjQ6/6H4mVz6OeEZHNFnuV6/NPUznVowmD7oopxiYK7zjOV+2?=
+ =?iso-8859-1?Q?Yb40e3Gwf6dZvg3ZgZHANrBN10y7zzmLF5VCxP+baYIlUpLzzCNLrl7Kt+?=
+ =?iso-8859-1?Q?McI63/xKlWKrPrPySk8wA6VBbGwzmy1JS7537w6AkkxJbQznR+ck/7ERU3?=
+ =?iso-8859-1?Q?uI70w1pC7gtOTMtMW0RqwU+ABEpuet0dp66GToXjIar5a3?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
@@ -174,151 +174,306 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Exchange-RoutingPolicyChecked:
-	TpAJ1b+gduw8aUloldqAGLsZ2LRUvnbSouUjlB9uCGEFX4Lf8plYW9+L4Z4OAl+M4mUL4vUDY0rbfpVNcS9Tv8/AGeRCJ+X5CCEF4zU5RpZevc+lzeHneZpRaHYn0XM47vDK42NcxTMFQzXC6F+cihrr7BDetHFSGI93XJtPIa8E1OEsF7dqi8ESwLAxadnUxU7oEopi/qBdTQdFkRXzfMpC84sRNVxTDAUHbS+hZBglFbogv25mJuV1Wo+804uMwJZe8YvwN8S4T8OamGBTr3uQxZZR3jdnNWvatccXOxa3IJIj7uXRtzvfzAGJbYBx8y49+M919Y06yz6NKAhjSQ==
+	PYy6qn+6RFcX6Jt0jp66ZjeiXLUC+UffBrbqYiZtJfivAo0G/D8NgkGwBb5JSg1GIzRk+bVI1JHctkOrrCreoyd70MRtF7RZKN9EwGch/4JoJNDQRBA1pMWUCc+ewMDJGAwEUHTusvK2vqdkyS9Hpvt9GL4FNvILGCrOVJxGvBrmACYjB3HmgeaSdHteRCtQuOHP5oucFfVxs83oZsUmsGQxuN+FrEysTChnk87lFvXOTus6UyzFhBkOQXBBtSeBRjkPkZ9lrov5O8ikssTiNgi85DJPLKX9u1pY3Xrjni7TOoZ6x8jnTilx8qgfn/3ybDhbEZk2OBUHjAmF3wsAAw==
 X-OriginatorOrg: sitime.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: LVWPR20MB994915.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6bbfc085-a3fb-4d0b-7e2b-08df50060e43
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:51:43.2287
+X-MS-Exchange-CrossTenant-Network-Message-Id: ab60404d-948b-467a-c136-08df50060db4
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:51:42.3102
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 8fb55916-cf10-4b0d-96f4-cf3952657263
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: j9SZxA1jOqc7DrZLWTZb8V7pJnpBMwjlyzhv4Sne1T02oEXoc9xKWSrJSxUVsO2hzjaY+jzcuf9plrNjF8++vg==
+X-MS-Exchange-CrossTenant-userprincipalname: DQpK7vCQcEYfc5hBGM/O6iyBcizSOuPo1z7VBGTzJFef8a0fs+kgBEZjANurygR3Ykjl/arjOYo1n8Fqeh/muQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR20MB5775
-X-MDID: 1796169117-CEOvCiPOtxWx
+X-MDID: 1796169117-WcZaVDPnK6FX
 X-PPE-STACK: {"stack":"us1"}
 X-MDID-O:
- us1;ut7;1796169117;CEOvCiPOtxWx;<arouhi@sitime.com>;5de2396b9b83917d02f0372d9ae54394
+ us1;at1;1796169117;WcZaVDPnK6FX;<arouhi@sitime.com>;5de2396b9b83917d02f0372d9ae54394
 X-PPE-TRUSTED: V=1;DIR=OUT;
 
-On Tue, 24 Nov 2026 00:40:54 +0000, netdev-bot+sashiko@kernel.org wrote:=0A=
+On Tue, 24 Nov 2026 00:40:48 +0000, netdev-bot+sashiko@kernel.org wrote:=0A=
 =0A=
-> > The offset is sampled when asked for, not by the poll: a sample is=0A=
-> > several dozen transfers per PLL.=0A=
+> > +	if (rc)=0A=
+> > +		sit9531x_write_close(sitdev, SIT9531X_REG_OUTSYS_DEBUG,=0A=
+> > +				     SIT9531X_DEBUG_LOCK_VAL);=0A=
+> > +=0A=
+> > +	return rc;=0A=
+> > +}=0A=
 >=0A=
 > [Severity: Low]=0A=
-> Is this accurate for notifications?=0A=
+> When the unlock write fails here, the result of sit9531x_write_close() is=
+=0A=
+> dropped and outsys_key_pending is never set. Is that intended?=0A=
 >=0A=
-> The poll worker calls sit9531x_dpll_changes_check(). That function calls=
-=0A=
-> dpll_pin_change_ntf() for every selection pin whose state, operstate or=
-=0A=
-> prio changed. The core then builds the full pin message for that=0A=
-> notification:=0A=
+> The only place that updates the flag is sit9531x_outsys_debug_close():=0A=
 >=0A=
-> sit9531x_dpll_changes_check()=0A=
->   dpll_pin_change_ntf()=0A=
->     dpll_pin_event_send()=0A=
->       dpll_cmd_pin_get_one()=0A=
->         dpll_msg_add_phase_offset()=0A=
->           sit9531x_dpll_input_pin_phase_offset_get()=0A=
+>     sitdev->outsys_key_pending =3D !!rc;=0A=
 >=0A=
-> So when the poll notifies the active input of a PLL (for example, the new=
+> sit9531x_dev_chan_states_update() and sit9531x_dev_stop() retry the close=
 =0A=
-> reference after a switch), the poll worker does two input monitor=0A=
-> fetches, two routed reference reads and a full TDC sample. A failure ther=
-e=0A=
-> can also set tap_pending or key_pending from the poll.=0A=
+> only when that flag is set.=0A=
 >=0A=
-> This only happens on change notifications, not on every poll tick. The=0A=
-> callback also maps errors to -ENODATA, so the notification still goes=0A=
-> out. Could the commit message be reworded to say this?=0A=
+> A failed I2C write can still latch the unlock byte, for example when the=
 =0A=
-Intended: the offset is sampled whenever the core builds a pin message,=0A=
-the poll's notifications included, and a sample that fails leaves the=0A=
-attribute out. The v17 message says so.=0A=
+> error comes after the data phase. If all SIT9531X_CLOSE_TRIES lock attemp=
+ts=0A=
+> then fail as well, could the Page 3 debug window stay unlocked with nothi=
+ng=0A=
+> ever retrying the close?=0A=
+>=0A=
+> sit9531x_output_disable(), sit9531x_output_enable() and=0A=
+> sit9531x_prg_enter() all reach this path. Would it work to call=0A=
+> sit9531x_outsys_debug_close() in the failure branch, or to set=0A=
+> outsys_key_pending from the sit9531x_write_close() result?=0A=
 =0A=
-> > +		if (rc =3D=3D -ENODATA)=0A=
-> > +			dev_dbg(sitdev->dev,=0A=
-> > +				"PLL%c: Fvco unknown, skip TDC\n",=0A=
-> > +				'A' + pll_idx);=0A=
-> > +		return rc;=0A=
+v17 records the result of the lock write on that path, and the poll and=0A=
+removal close the key again if it failed.=0A=
+=0A=
+> > +	msleep(100);=0A=
+> > +=0A=
+> > +	sit9531x_outsys_debug_close(sitdev);=0A=
+> > +=0A=
+> > +	return rc;=0A=
+> >  }=0A=
+>=0A=
+> [Severity: Medium]=0A=
+> sit9531x_prg_relock() always closes the debug key, even when every=0A=
+> LOOP_LOCK attempt failed and loops_open was set. The later retries call=
+=0A=
+> sit9531x_prg_relock() directly. In sit9531x_dev_chan_states_update() and=
+=0A=
+> sit9531x_dev_stop():=0A=
+>=0A=
+>     if (sitdev->loops_open)=0A=
+>         sit9531x_prg_relock(sitdev);=0A=
+>=0A=
+> These retries write LOOP_LOCK to SIT9531X_REG_PRG_DIR_GEN while the key a=
+t=0A=
+> 0x03:0xBD is locked, and nothing reopens it first.=0A=
+>=0A=
+> Everywhere else, the driver opens the debug key before it writes=0A=
+> PRG_DIR_GEN. Suppose the device ignores PRG_DIR_GEN writes while the key =
+is=0A=
+> locked. The retry would still be ACKed, loops_open would be cleared, and=
+=0A=
+> the output loops would stay in PRG_CMD. Can that happen?=0A=
+>=0A=
+> loops_open =3D !!rc reflects only the I2C status, and nothing reads the l=
+oop=0A=
+> state back. Later in the series, the phase offset code also gates on=0A=
+> loops_open.=0A=
+>=0A=
+> This patch also adds a new way into this state. A failed PRG_CMD_STATE=0A=
+> write in sit9531x_prg_enter() now goes through sit9531x_prg_relock() and=
+=0A=
+> can set loops_open. The removed sit9531x_prg_abort() never queued a retry=
+.=0A=
+>=0A=
+> The out-of-window retry first appeared earlier in this series, in "dpll:=
+=0A=
+> sit9531x: add support to get and set frequency on pins" (through=0A=
+> sit9531x_prg_commit()). This patch rewrites it into sit9531x_prg_relock()=
+.=0A=
+> Whether the debug key gates 0x03:0x0F depends on the datasheet.=0A=
+>=0A=
+> Should the retry path reopen the debug window before it writes LOOP_LOCK?=
+=0A=
+=0A=
+In v17 the poll and removal retry the re-lock through=0A=
+sit9531x_prg_relock_retry(), which opens the output-system debug key=0A=
+before the loop lock, as the first attempt does. The change comes with=0A=
+patch 9.=0A=
+=0A=
+> >  			       SIT9531X_PRG_CMD_STATE);=0A=
+> >  	if (rc) {=0A=
+> > -		sit9531x_prg_abort(sitdev);=0A=
+> > +		sit9531x_prg_relock(sitdev);=0A=
+> >  		return rc;=0A=
+> >  	}=0A=
+>=0A=
+> [Severity: Low]=0A=
+> This isn't a bug, but the commit message only describes the output mute=
+=0A=
+> through the Hi-Z force registers. The patch also reworks the PRG_CMD=0A=
+> helpers that "dpll: sit9531x: add support to get and set frequency on=0A=
+> pins" added for the output divider write.=0A=
+>=0A=
+> sit9531x_prg_abort() is removed. A failed PRG_CMD_STATE write here now go=
+es=0A=
+> through sit9531x_prg_relock(), which sets loops_open, sleeps for 100 ms a=
+nd=0A=
+> records the result of the key close in outsys_key_pending. Before this=0A=
+> patch, a failed loop lock on this path was never retried.=0A=
+>=0A=
+> The poll retry in sit9531x_dev_chan_states_update() and the removal path =
+in=0A=
+> sit9531x_dev_stop() now call sit9531x_prg_relock() instead of=0A=
+> sit9531x_prg_commit(). A retry therefore no longer re-issues=0A=
+> SIT9531X_UPDATE_NVM, and only a code comment explains that.=0A=
+>=0A=
+> There is also a new background retry that closes the output-system debug=
+=0A=
+> key after a failed close:=0A=
+>=0A=
+>     else if (sitdev->outsys_key_pending)=0A=
+>         sit9531x_outsys_debug_close(sitdev);=0A=
+>=0A=
+> Together these change how sit9531x_output_freq_set() behaves on failure.=
+=0A=
+> Could these changes go into the frequency-set patch, or at least be=0A=
+> described in this commit message?=0A=
+=0A=
+Agreed. The v17 message describes the single exit of the programming=0A=
+state and its retries.=0A=
+=0A=
+> > +			if (keep & BIT(i))=0A=
+> > +				continue;=0A=
+> > +			rc =3D sit9531x_hiz_set_bit(sitdev, p[i].mask, p[i].bit,=0A=
+> > +						  false);=0A=
+> > +			if (rc)=0A=
+> > +				return rc;=0A=
+>=0A=
+> [Severity: Low]=0A=
+> If a read-modify-write fails partway through this loop, the pairs already=
+=0A=
+> released stay released. Is that intended?=0A=
+>=0A=
+> Take a CMOS output where CMOS_P was released and the CMOS_N pair then=0A=
+> fails. OutP is left driving and OutN is still forced to Hi-Z. Neither the=
+=0A=
+> user nor the loaded configuration asked for that state.=0A=
+> sit9531x_output_enable() then reads back part_muted =3D true and=0A=
+> enabled =3D true and returns the error. The pin reports CONNECTED while t=
+he=0A=
+> request fails.=0A=
+>=0A=
+> The mute branch below takes a snapshot of mask[] and state[] and rolls=0A=
+> back on failure. Should the unmute branch do the same?=0A=
+=0A=
+v17 uses one write loop for mute and unmute; a failure in either=0A=
+restores both bits of every pair already written.=0A=
+=0A=
+> > +		}=0A=
+> > +		return 0;=0A=
+> >  	}=0A=
+>=0A=
+> [Severity: Medium]=0A=
+> The commit message says:=0A=
+>=0A=
+>   An un-mute releases the force and the pads return to the loaded=0A=
+>   configuration.=0A=
+>=0A=
+> Does this branch restore the loaded configuration? It only clears the MAS=
+K=0A=
+> bit of each pair not in keep, and STATE stays at the 0 the mute wrote.=0A=
+>=0A=
+> The mask[] and state[] snapshot in the mute branch is used only to roll=
+=0A=
+> back a failed mute. sit9531x_out_state_fetch() fills hiz_keep only for=0A=
+> outputs found part-muted at probe, and only for pairs forced to Hi-Z (MAS=
+K=0A=
+> set, STATE clear).=0A=
+>=0A=
+> Consider a pair the profile had under a drive override (MASK=3D1, STATE=
+=3D1),=0A=
+> or any override on a differential or fully driven output. After a=0A=
+> DISCONNECTED then CONNECTED cycle it comes back as MASK=3D0, STATE=3D0. I=
+s=0A=
+> losing that override expected?=0A=
+>=0A=
+> sit9531x_dpll_output_pin_state_on_dpll_set() never skips a CONNECTED=0A=
+> request while part_muted is set. So on an output that was part-muted at=
+=0A=
+> probe, every CONNECTED request clears MASK on non-keep pairs the driver=
+=0A=
+> never touched. The readback only checks mask && !state, so nothing report=
+s=0A=
+> the lost override.=0A=
+>=0A=
+> Whether MASK=3D0 behaves differently from MASK=3D1/STATE=3D1 depends on t=
+he=0A=
+> device's non-override output control. Could the unmute put back the saved=
+=0A=
+> MASK/STATE values instead?=0A=
+=0A=
+Agreed. In v17 probe records the force and state bits the loaded=0A=
+configuration sets on each pair, and an unmute writes that record back.=0A=
+=0A=
+> > +			if (rc)=0A=
+> > +				return rc;=0A=
+> > +			if (forced)=0A=
+> > +				out->hiz_keep |=3D BIT(i);=0A=
+> > +		}=0A=
 > > +	}=0A=
 >=0A=
 > [Severity: Medium]=0A=
-> Is an out-of-band Fvco safe to use here?=0A=
+> Does hiz_keep survive an unbind/rebind or a module reload?=0A=
 >=0A=
-> sit9531x_get_fvco() returns 0 even when Fref * DIVN falls outside the=0A=
-> PLL's VCO band. It only warns once:=0A=
->=0A=
-> drivers/dpll/sit9531x/core.c:sit9531x_get_fvco() {=0A=
->     ...=0A=
-> 	/*=0A=
-> 	 * Outside the PLL's VCO band, Fref * DIVN is usually not the rate the=
+> It is rebuilt only for outputs found part-muted. The driver's own mute,=
 =0A=
-> 	 * PLL runs at, as for a PLL fed from another PLL.=0A=
-> 	 */=0A=
-> 	if (!sit9531x_fvco_in_band(pll_idx, *fvco) &&=0A=
-> 	    !(sitdev->fvco_band_warned & BIT(pll_idx))) {=0A=
->     ...=0A=
-> 	return 0;=0A=
-> }=0A=
->=0A=
-> This value has two other users, sit9531x_output_divo_calc() and=0A=
-> sit9531x_output_phase_adjust_set(). Both return -EINVAL when=0A=
-> sit9531x_fvco_in_band() fails ("rate not settable" and "delay not=0A=
-> settable").=0A=
->=0A=
-> This function only checks rc, and then divides the TDC code by that Fvco:=
-=0A=
->=0A=
-> 	mag =3D mul_u64_u64_div_u64(tdc_signed < 0 ? -tdc_signed : tdc_signed,=
-=0A=
-> 				  1000000000000ULL * DPLL_PHASE_OFFSET_DIVIDER,=0A=
-> 				  fvco);=0A=
->=0A=
-> The "one code is 203.45 ps at 4.9152 GHz" comment suggests one TDC code i=
+> sit9531x_output_disable()->sit9531x_output_hiz_write(..., true, 0), force=
 s=0A=
-> one period of the real VCO. If so, wouldn't the reported phase offset be=
+> all three pairs. sit9531x_dev_stop() does not undo those forces, and the=
 =0A=
-> off by the ratio of the computed VCO rate to the real one?=0A=
-> sit9531x_dpll_input_pin_phase_offset_get() would then return 0, and user=
+> force registers are outside the NVM, so they stay set while the part has=
 =0A=
-> space would receive the wrong value as a valid attribute.=0A=
+> power.=0A=
 >=0A=
-> Should this return -ENODATA when sit9531x_fvco_in_band() fails, so the=0A=
-> attribute is left out?=0A=
+> After a rebind without a power cycle, this function sees muted =3D true a=
+nd=0A=
+> part =3D false, and sets hiz_keep =3D 0. A later CONNECTED request then c=
+alls=0A=
+> sit9531x_output_hiz_write(slot, false, 0). That clears MASK on all three=
 =0A=
-No. From patch 9 in v17, sit9531x_get_fvco() returns -ENODATA outside=0A=
-the band, and the phase offset read passes it on, so the attribute is=0A=
-left out.=0A=
+> pairs, including the pad the loaded configuration had forced to Hi-Z.=0A=
+>=0A=
+> For example, a CMOS output whose profile drives only OutP would end up=0A=
+> with both OutP and OutN driving. Wouldn't that contradict "the pads retur=
+n=0A=
+> to the loaded configuration"?=0A=
+>=0A=
+> Resume, added later in the series, re-reads the mute state but does not=
 =0A=
-> >  					   SIT9531X_PLL_REG_DEBUG,=0A=
-> >  					   SIT9531X_PLL_DEBUG_LOCK);=0A=
-> > +	sitdev->chan[pll_idx].key_pending =3D !!lock_rc;=0A=
-> >  =0A=
-> >  	return rc ? rc : lock_rc;=0A=
-> >  }=0A=
+> recompute hiz_keep. The gap is still there at the end of the series.=0A=
+=0A=
+No. After a rebind the driver has only the force registers and can't=0A=
+tell a pair an earlier binding forced from one the configuration forced;=0A=
+on an output found muted it takes the pair as the mute, and an unmute=0A=
+drives every pad. The v17 kernel-doc and message say so. Resume reads=0A=
+the record again unless the output was muted before and after suspend.=0A=
+=0A=
+> > +	if (!sit9531x_output_state_refresh(sitdev, dpin->id) &&=0A=
+> > +	    sitdev->out[dpin->id].enabled =3D=3D enable &&=0A=
+> > +	    !sitdev->out[dpin->id].part_muted) {=0A=
+> > +		mutex_unlock(&sitdev->multiop_lock);=0A=
+> > +		return 0;=0A=
+> > +	}=0A=
 >=0A=
 > [Severity: Low]=0A=
-> This line also changes the existing poll path.=0A=
-> sit9531x_chan_routed_ref_read() runs from sit9531x_chan_state_fetch() on=
-=0A=
-> every poll and at probe, so a failed relock there now sets key_pending.=
-=0A=
+> This comment seems to disagree with the get side. The @part_muted=0A=
+> kernel-doc in core.h says such an output is "reported as driven", and=0A=
+> sit9531x_dpll_output_pin_state_on_dpll_get() reports it as CONNECTED.=0A=
 >=0A=
-> The next poll's sit9531x_tap_back_retry() then retries it. At removal,=0A=
-> sit9531x_tap_pending_retry() warns "left with its debug taps moved or=0A=
-> window open". Before this patch, that relock failure was never retried.=
+> The skip test requires !part_muted, so a CONNECTED request on a pin that=
 =0A=
+> already reports CONNECTED always runs sit9531x_output_enable(). On an=0A=
+> output part-muted at probe, the hiz_keep pads stay forced, the readback i=
+s=0A=
+> part-muted and enabled again, and the reported state does not change.=0A=
 >=0A=
-> The retry itself looks reasonable, but the documentation only describes=
+> Each such request still does a read-modify-write of every non-keep Hi-Z=
 =0A=
-> the phase-offset path. The kernel-doc in core.h says:=0A=
->=0A=
->  * @key_pending: debug key not locked again after a phase-offset read or =
-tap=0A=
->  *   retry=0A=
->=0A=
-> The comment above sit9531x_tap_back_retry() says "after a failed=0A=
-> phase-offset read", and the commit message only mentions the taps moved=
+> MASK bit. That can clear profile-set mask bits the driver never changed,=
 =0A=
-> for a sample.=0A=
+> such as the DIFF pair of a CMOS output.=0A=
 >=0A=
-> Could the kernel-doc, the sit9531x_tap_back_retry() comment and the=0A=
-> commit message also mention the routed reference read?=0A=
+> The exclusion also lets a retry finish an unmute that failed partway when=
 =0A=
-In v17 the retry of a failed relock on the poll comes with patch 7, so=0A=
-this patch no longer changes the poll, and the @key_pending kernel-doc=0A=
-covers any PLL-page debug key left open.=0A=
+> hiz_keep is 0. Could the skip treat the hiz_keep-only case as already=0A=
+> satisfied for CONNECTED, or could the comment match the @part_muted=0A=
+> documentation?=0A=
+=0A=
+Agreed. In v17 a pad the configuration forces is not counted as a mute,=0A=
+so the getter and the setter agree, and an unmute writes only the bits=0A=
+that differ from the record.=0A=
