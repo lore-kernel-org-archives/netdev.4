@@ -1,93 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095215;
-	b=QAvNIIqOcVZO5Ot9+U0RkXuTdW23BTC03CE1+z88MMSBPFa39ctng/pDhxGllvPy0zbM
-	 iNRtdBwXRS+KjJVdDpA6RAjiJ2fuxryNsLcOHDZ/458HNqAZ6LjlGJ0EcBE9iuuDQF4ak
-	 LXaTckkha1h1VDT1S5FLYc+kkHoe6QR/UHCEmGVL3HLObiHTktUQ5c+FtQPfzHK02kmYC
-	 2kJawgz3g/cAND+gZv6vNu/EHxiySGQUgEsLOeUXBzyXqGtLZszmKx5LYpYvXXxNNOARl
-	 Yfrh0KRyB5eQ714RNacC/HCoEMxELRsLUdaxFfn4Ri0XM+S/sFjvcvtboPQSVMu9xbg==
+	t=1796095217;
+	b=CcJhGE+n5dn4l3/iK4l7YQlOtHFn5R1FVaRtFhtLPsA6DDP2CHqGnhcMpwj+6Asdb4hL
+	 aWC0wdj593fNCMh3dNMoNasbGUNAGFVdvdWdVQ8dL+B63Dwy/woUSmKMlhMXe21ubd0xr
+	 5KK3qyx6kHRyI5vrqj0LspJ+geEltMY5H0NFbEKgugDdzesPVs7b8nOE8ZE7lH1CjTtos
+	 5dCWPD+8gNw9tbZZku/4cuntlIzErNMEg3ua/hE0Tnj8OHT3RgwOTQlqrB49HxbPlbYbS
+	 ASO/TQmVzmw8kdQ0cxmkPc7EX3tnF0PjZAbTrHiBKdShuoDlqamiwkN4uYy3NrClXOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095217;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=AITwFM9pDuGij4mthrp+NuAkR9A/iOd+VCwlQvEs8cY=;
-	b=5o/z30OWwZs7wXz9A+2z07szllF4muFVm6dAKUvueQ4vCeVgZlvZ0VJaO1+R5K0Mdn1B
-	 K1Ja0sXlO8ESHG2o91C9DR2PW5/2MKdNBRhuCT3zzSwHSG9dlGMZvDUYcJLC+w/fBQuFE
-	 Ng70/tSBm4tn1WZd3TWxmcWFXU75OUsOEw4WoxC6ChBCABEqp+GVZ+5uvx5gK2Z+Yv4v6
-	 hhIt/++V+40rFe3EEmLHsCKuGrqO3F/2Tk1d6+eSXnHwcAJc86dl/QJTCAoWdYson+1au
-	 bPZiI77b1QFzdI1PSN8j/EE7Cw2djoP0NLR6SmjwwlXFcNxBJUEQdFsPmUG7UMPVEIg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
+	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HTlXHhkby36jEU33KPpRfKYNQdM/jW2GmvSxL9k7esU=;
+	b=Xy81cgdURPj7CJuCNCUBacLEu+a1QVsUOx5Vl2BCfIb95D2rpgym+wvU7De0G0y9iPkZ
+	 Lxk6wqQm8gZ4sWTfdGGT/TP9P4PLJ43mduNnWTb75hXaFlwuaAkxqutQp1BiAKJJk7EbL
+	 hMJ8DGAK57b0E/cD9QerFvh7IKD/kJzJw3/BpSikx2ZSxo52VuOn8s0KJu21m5KrrKl+/
+	 QHcjTu3GFIDXmUARU3SdINTZyChtFfn4lBGK75YAaTjJyzeD5TLSrOIffvEhxGp+dF8t+
+	 a88YekyA7CTMgOIdpXbFk/dP4AszxKEneenWI3NNxCsZ6VqBsTznHqCwb+KzFrrR/BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCwQ48di;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5RMYuAY;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CA6606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95CA6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D503A606A32E
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:20:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D503A606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCwQ48di
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso1369894a91.0
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:20:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W5RMYuAY
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so7353187a91.0
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:20:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796095214; x=1796700014; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AITwFM9pDuGij4mthrp+NuAkR9A/iOd+VCwlQvEs8cY=;
-        b=uCwQ48dikzp2LaVcCj16YjNvRZ9wWCrRZtyEYTpqZxXHPDEVdF0FN7Tcab7IJ6qYpv
-         UbcRIm8PrtCItdYpEO1TfYisbGPFx4ZeqYLB23lth0ahdZIgEK+YmpehxRCdP7zzxy1N
-         eYfBDBNu5IV2tVFa2JsGzZPv1i7gwPvnpNx3CQRhaA0/xp8xnVJ1nJ7jbDtiIgGeFw5E
-         qwqAwVYRTcJuLBHuIWx1XJZPmPpwIG6Ljb3GiBTNK+gJVX5BGNyzYGHY3rT5VoqwEBR1
-         ALghv4N4k66JqDoD0ag7hc89XeUc64HmJGQhxRxrfFgwlWFRjwwcNIzy8455cGrNIYIw
-         tmAw==
+        d=gmail.com; s=20260707; t=1796095215; x=1796700015; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HTlXHhkby36jEU33KPpRfKYNQdM/jW2GmvSxL9k7esU=;
+        b=W5RMYuAY+jGgJjNdUqxAXf/9X6HOj3dOyQ3TdInamH9BhqZRWiQjI4g9LxJTjwBbxE
+         QqCU9zjJrgp+5j9SsMOY7Jvrmh8bw0NnDdLLZCfNZzHJTIlHkWn6VeW6RYiFtOsYORb+
+         kGjoAJABtvTDbD1hM0WFutv5imkku+h5+sUCjaU+CnPcbMpilrgJwE0A5SLVI2Oh6HHM
+         ZFxBz0NLEHjWgiM513FK3U4Lhkec4DaKE5iCyKpW6WxmniCm8v5VLcWfmK84HVDlStVg
+         DRL1Zs0zybxeYf+Pr99cSjfd1wkwIFqXivWmRzhRsEXSHQmmuujDyeT3QIpJ9gaxy51I
+         xwmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796095214; x=1796700014;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AITwFM9pDuGij4mthrp+NuAkR9A/iOd+VCwlQvEs8cY=;
-        b=NPy0NrWsticb27RYOWeWP6++FOiRl5B04mSt+VW/C1ivn5/rMGMLXMoYI3QLXl/MOG
-         mm7XpIrGrFkAc34ivh2sZppHM4dQMlYR+Xcd5+/0VCROTscIq6q3+7ny3oceBqdyOcwZ
-         UQVU10OnkfCgUIHX0RYnPmtxroOldOh34klhNnfwnhvfM8WIzvrQCGX4uOVfKhPH9A4C
-         qnntrA9jg4RQDaHplPbSiTMIBxDFtfi2X8Rzcg8h2jwpMitBMk0rd6SuVZHqRib5BouZ
-         kEd0CieGh52x/voLQ8TA85oXJG0ZTf/794j4/xgw2SqxAph0EKTe2dPp6IJnkJ5Vpk/l
-         UkPA==
-X-Gm-Message-State: APuU4Z/KGMltjbEEH4wHvgsXieFVrJuGR0E1m5zVWde6cheLhVURJ2DX
-	30bGcmRJ5Cihf/mqmfHcDk86cEUnCmH3GO5ATuZVWRF1LDD/JMHgUOrO
-X-Gm-Gg: AZFdTZdLofogcoOPQZS+NpMZGZPnyAwQU5MfQJpMIFHUurHMQRjtfQTDTqzlrGNpgyt
-	WVtZGcbWTXwQutMrDfCBup3LTP/TRkdmkipURvhKIt35HlJ/43CJ5yEhHWQiecJvB4IZxNa0TDQ
-	C6jOwp9O+y3+9SujhMbHTK5Dr1PkgMtWGop++WxDS8/6xABq8V355Iz8MUFNTk3gEoY3+tFtps8
-	6EmPksdQbG6XPvpDRa9/xTKjnwR6AZs1CIMg+URT8FXnWBdOVK9ZU0y5ZNhZkS3FTHXPwpwrmip
-	AdUiq9WrxFaysZnAHAHS9wZWWqlzS4pYyB2soT4dybtjR3gEUo/NPxehy3+QEB17P0WOQCUnTLS
-	Y6GDXKjAwA+Qe/G7tcbbukVwkcu2QZo7xrX6z+3/IjlW1vHXcSavmEjGGBIySF1Vkxz0anDsm29
-	wREnlXe6k7WwbRYv40wsgjMqKTn+++92P7jXP29E3oCZyXXsrY54woCNlYqMNyuwlyTbHSsB/Oq
-	lFqXN+08PBdiljhiMwccdb6KBTjOcar0bpn3tLQihlrMKxo+sQ4fRx7RulHFG2rCkXB0xIuq174
-	A3NXPIj+DHBD6t/5siw/aIiQnWJBFvLu5/uw3255B7O6+gdLv03B
-X-Received: by 2002:a17:90b:2d8a:b0:3ab:189b:6981 with SMTP id 98e67ed59e1d1-3b41c953639mr35292955a91.48.1796095213661;
-        Mon, 30 Nov 2026 19:20:13 -0800 (PST)
-Received: from [127.0.0.1] ([43.132.141.20])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4dfbe54a2sm36033786a91.17.2026.11.30.19.20.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 19:20:13 -0800 (PST)
-From: zhuorao yang <alex000young@gmail.com>
-To: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org
-Subject: [PATCH net] net: ipv4: reject invalid fragment ranges
-Date: Tue,  1 Dec 2026 11:11:46 +0800
-Message-ID: <20261201031146.56825-1-alex000young@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        d=1e100.net; s=20260707; t=1796095215; x=1796700015;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HTlXHhkby36jEU33KPpRfKYNQdM/jW2GmvSxL9k7esU=;
+        b=hjG8qsAalKQ/YyrblWpAUNbOx2C4/29pSajYpTNOXF2FDxBtM2uOexi4W2XhAUQDO9
+         d+2GKeI0FM7aTr5YlBTtUXk95T8Od9IkvhWrOSWKROOu6ctAHk3o33bFMzb91jAJMe3k
+         THraX4hON12Rb8aRMJtasR+I6hhpPtNdrwUb9Aa/fztk/K4z5THzfBCsxjn7fEzxKP9l
+         /oMmRIRpkpZZSzEskrgSeGg1Z1h+FE/hXkkoodaATV3FNyyVbAmg2+UranpGPtvgJQaC
+         ldrPqSl/0C2AKgi4BpD1eQjDCA1+GBM7m32fRDBPFZhmq21GJGUXvqOGKz/OKt+UWVuN
+         lJIQ==
+X-Gm-Message-State: APuU4Z9jbdVm16dZimUh+4eP96V2AV3xo+7Qagov8ZC8tMcx5m9DXZ5f
+	b8r92wlNd0L4If4SCuDTBe4Yc1tA+51baZ6IUfI/7n4QfVnLfZlHUze4u2/Rzw==
+X-Gm-Gg: AZFdTZf2qX0DAYdKPj1IZUiN1/EgrCSq4COGY3eEa/GJjNIAbXBXB/1vWXIwLCkJNOu
+	DD1rz3Xae13AxcpvodoImvQjvITEBtSmyl+PdRS+hSpKdqrv6R9yDhmrnrT9dGptDUlK0HGnLaq
+	tNSEv7/2ScZMzbZguITI1pQLK3ekn6AOUQmqpZzDljrruJJuSgV8eso+Qq4XSOeJRHMn+9lVsQJ
+	bRhQmLtU8N33+38dIsKfC5cYtWMv/gUywZEGHkugZacC1bl5ii4v0vQ62zo6KuU2oSsUDHRy1Po
+	BLuBFlAj2n597hKngbkB9LqpwmS5R6X40fQl9j/nh/ksfgEZAkl5GOQ82ubLiAogLSB8UwltCSY
+	n9kvJvQvcFe94fvlDGU5A7SyCT3kOW4ALfjDW4S81QdBJ1lJ+F0Bt67c7WGTs5UZNMhqm/4+ClD
+	PhRKtkS1RY1ZjbUTZAOmctXok3iroqDK2K1MT1ZomIPYyqSjW7ig0coqmXfk50gDPw7eU+hhI9q
+	96OdEnNfWhQ7Rjzosoud2ntFl9STkG9sEBXLOomk5Y5/vwoM21FMFdLJeUvdXBuOUNvXcls8rbd
+	MdbnV1Rv5RwSEXqdtBkOGpeRmYkkcGtkNRynEBYQYgMIsDfxyt771WIvphBvdljZ401wfhMV3tC
+	mLQlwokgzf5eNVLqSe/vVk4GjFJ1dmvsCXNs=
+X-Received: by 2002:a17:90b:380e:b0:3a6:e99b:bbdb with SMTP id 98e67ed59e1d1-3b41c9493ccmr35917807a91.50.1796095214877;
+        Mon, 30 Nov 2026 19:20:14 -0800 (PST)
+Received: from localhost ([153.61.198.247])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdec1168866sm9207255a12.25.2026.11.30.19.20.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 19:20:14 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 03:20:14 +0000
+Message-Id: <DN92M6I4LTVS.G22ON77JZ6KQ@gmail.com>
+Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Martin KaFai
+ Lau" <martin.lau@linux.dev>, "Yonghong Song" <yonghong.song@linux.dev>,
+ "Jiri Olsa" <jolsa@kernel.org>, "Song Liu" <song@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
+ "Stanislav Fomichev" <sdf@fomichev.me>
+Subject: Re: [BUG] KASAN: slab-use-after-free in bpf_skc_to_* via fexit on
+ sk_common_release
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "MahnurA" <s.mahnur.a@gmail.com>, <bpf@vger.kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>
+In-Reply-To: <20261130151212.504961-1-s.mahnur.a@gmail.com>
+References: <20261130151212.504961-1-s.mahnur.a@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,66 +107,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-inet_frag_queue_insert() assumes offset is smaller than end when it
-inserts a fragment into the interval tree. nf_ct_frag6_queue() can
-violate that assumption for an unclipped IPv6 skb: payload_len minus
-the extension header length underflows, leaving end smaller than
-offset.
+Not a new issue. I guess it's time to close it.
+How about something like this:
 
-The invalid range then enters the left subtree and breaks the rbtree
-ordering. Reassembly can select a non-first fragment as the head,
-triggering inet_frag_reasm_prepare()'s WARN_ON(). On current mainline,
-the misplaced head also reaches the conditional one-byte out-of-bounds
-write in nf_ct_frag6_reasm().
-
-Reject end <= offset in the shared insertion helper before inserting
-the range.
-
-Fixes: c23f35d19db3 ("net: IP defrag: encapsulate rbtree defrag code into callable functions")
-Signed-off-by: zhuorao yang <alex000young@gmail.com>
----
-
-Vulnerability report
-
-Affected versions: Linux 7.4.0-rc5 at
-  fe6ff8d5d675c01793b9f051d16055dd4aa75244; the rbtree form dates to
-  v5.1.
-Trigger conditions: CONFIG_USER_NS and CONFIG_NET_ACT_CT. A local user
-  can create a user and network namespace, configure tc ingress ct
-  processing, and send the malformed IPv6 fragments. The same path is
-  reachable from network traffic when such pre-L3 conntrack
-  defragmentation is deployed.
-Reproducer status: A QEMU/KASAN reproduction on 7.4.0-rc5 reaches
-  inet_frag_queue_insert(offset=8, end=0), triggers the
-  inet_frag_reasm_prepare() WARN_ON(), and reports a one-byte KASAN
-  write in nf_ct_frag6_gather(). The fixed kernel completes the same
-  test without the warning or KASAN report. Reproducer material is
-  available to maintainers on request.
-Reproducer material is intentionally withheld from this public message.
-
-AI assistance: DeepSeek identified the issue and drafted the patch.
-The submitter reviewed the code and certified the Developer Certificate
-of Origin.
-
- net/ipv4/inet_fragment.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index f330d0a39823..9f3b632f5753 100644
---- a/net/ipv4/inet_fragment.c
-+++ b/net/ipv4/inet_fragment.c
-@@ -444,6 +444,9 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
- {
- 	struct sk_buff *last = q->fragments_tail;
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index 50b3f8ab9720..5562e5d746e7 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -1739,6 +1739,7 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
+ 			    const struct bpf_prog *tgt_prog,
+ 			    u32 btf_id,
+ 			    struct bpf_attach_target_info *tgt_info);
++bool bpf_prog_args_freed(const struct bpf_prog *prog);
+ int bpf_check_ext_prologue(struct bpf_verifier_log *log,
+ 			   const struct bpf_prog *tgt_prog, u32 btf_id);
+ void bpf_free_kfunc_btf_tab(struct bpf_kfunc_btf_tab *tab);
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index f2d2f4fdeca5..0e400d63a994 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -7285,6 +7285,40 @@ static bool prog_args_trusted(const struct bpf_prog *prog)
+ 	}
+ }
  
-+	if (end <= offset)
-+		return IPFRAG_OVERLAP;
++/* Functions that can free the socket that they take as an argument */
++static const char * const sk_free_funcs[] = {
++	"__sk_free",
++	"__vsock_release",
++	"dgram_close",
++	"l2tp_ip6_close",
++	"l2tp_ip_close",
++	"mctp_sk_close",
++	"pep_sock_close",
++	"ping_close",
++	"pn_sock_close",
++	"raw_close",
++	"rawv6_close",
++	"sctp_close",
++	"sk_common_release",
++	"sk_destruct",
++	"sk_free",
++	"sk_prot_free",
++	"sock_gen_put",
++	"udp_lib_close",
++	"unix_release_sock",
++};
 +
- 	/* The reassembled skb keeps the first fragment's secpath. */
- 	if (last && !secpath_equal(last, skb))
- 		return IPFRAG_MIXED_SECPATH;
--- 
-2.56.0
++bool bpf_prog_args_freed(const struct bpf_prog *prog)
++{
++	enum bpf_attach_type atype = prog->expected_attach_type;
++
++	if (prog->type != BPF_PROG_TYPE_TRACING || prog->aux->saved_dst_prog_type ||
++	    (atype != BPF_TRACE_FEXIT && atype != BPF_TRACE_FSESSION))
++		return false;
++	return match_string(sk_free_funcs, ARRAY_SIZE(sk_free_funcs),
++			    prog->aux->attach_func_name) >= 0;
++}
++
+ int btf_ctx_arg_offset(const struct btf *btf, const struct btf_type *func_proto,
+ 		       u32 arg_no)
+ {
+@@ -7680,6 +7714,8 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
+ 	info->reg_type = PTR_TO_BTF_ID;
+ 	if (prog_args_trusted(prog))
+ 		info->reg_type |= PTR_TRUSTED;
++	else if (bpf_prog_args_freed(prog))
++		info->reg_type |= PTR_UNTRUSTED;
+ 
+ 	if (btf_param_match_suffix(btf, &args[arg], "__nullable"))
+ 		info->reg_type |= PTR_MAYBE_NULL;
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index facb0d6d2e8d..ec4dd50d2f1a 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -2881,6 +2881,8 @@ static u64 bpf_prog_hook_key(const struct bpf_prog *fp)
+ {
+ 	if (IS_ENABLED(CONFIG_BPF_SYSCALL) && fp->aux->attach_btf_trace)
+ 		return btf_raw_tp_null_mask(fp);
++	if (IS_ENABLED(CONFIG_BPF_SYSCALL) && bpf_prog_args_freed(fp))
++		return U64_MAX;
+ 	if (fp->type == BPF_PROG_TYPE_TRACING && fp->expected_attach_type != BPF_TRACE_ITER)
+ 		return fp->aux->saved_dst_ctx_type;
+ 	if (fp->type == BPF_PROG_TYPE_TRACING || fp->type == BPF_PROG_TYPE_LSM)
 
