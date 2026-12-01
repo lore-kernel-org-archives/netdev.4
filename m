@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146868;
-	b=E+jsYwZIdtHubmphU3M+Bmheo50Dx0sPD+z7SFzA8SPE0VlWbjDn0YB6ZR3lg3En6SK2
-	 6YVq2mK+weOIEIm0iRl3gDtD6i2nhK+HGbRZYX538JdxsgH8ntmGhVnatQSzu7r6x/Yvr
-	 Ctc+VEfMYZk8VPGaJ0kIN5ju/i0d39s3ntDvH8p0E2tXUw1An6/bX82+B6mFrZrItFMwi
-	 KUZHPt5/MGJID7aLyYXvHOnqAwzaYZeNfG6NcCMxWzbyHd5h0q2JPozGHNACWf7Tio8lI
-	 Pa1MOBGYJPjJJuR3ZXLsdBYZcpVrkTP3+Dm3jsVVverLXWGpXhqOv1hyqhnnFARQEgA==
+	t=1796146869;
+	b=Lg62O/TaJcvD4MVdf1EcI3jtmYzPkNJziIcq/FVLHQIZcuxAhaIuAWAcBVhwDQaRUUO1
+	 gdg6Rgclkwy4GEX8Pmaz2D3bemt5oL770qnYvWbO5CZ/9ovRRIRVRxG7do4k+wMi/I8Gf
+	 NcMt6sVAAIBNQofK7eS4bPcYeR6WkRf9MfCUq1ijILfObhqs2oxKyXFAGSWWS3OQDqcgO
+	 7I/LG/Vjg5IeL21XdAm+YuqLw7IuMsktE1LPKU2q6nRECWSsK199vU/pG1uxPQm156eZ0
+	 eBiJxxiBSbmppyBZuiOxAK1NcC9aNqJnNVeiwLE+2A/84hCCoLF2Q3pPM0/dzWDAduA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146869;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ggltb7RoF9HsjuZzJaLHwGvo3eh4NABtovn8kGjeIQ8=;
-	b=IBMYyDIy+7y7BUnp6WF2O8ywCt2PxnxwhsixrciOwW83Q+oBEoXCsnW+MJoEUf/KcM3K
-	 o5RhCWGEbgnJ2m6bYLSJPcJYg+anUwGRPNZZuvSsWKAtNJ6e6cqQOnXy9bjBl39PCOt5o
-	 zIAZPf+ea5JbvecjbCPK8KUxSXdMf8wcgZp0uWuGoDsnSkglS/yhgM149YzV1GCDK0fsU
-	 24Qn7jzMc+JoNQlXB5r41BqzykqMwmH3QZ/SkD5nhnSILdmIrSGwe2VALy5WLcJfT28Lx
-	 laFolU66qjpl2GTOpjq4doj/+dP9qLekoO8V5jEs/07iipcOn2VhUqOljAIyrur2JKQ==
+	bh=zivqMP76TTlRSyIe8lascsZfO5V55wHfOf1lIazg/CA=;
+	b=vAYaiq/tmDLmyBKNgukK/YE2JFauKN8L0qdb7/KpKyPYTnFtQP/lJYDRkRD4JWirdJEi
+	 P0HF9l60MQjzjTkFhXBwlL0cgci5tDCl5BOfKW0FL/GFWUa32XFgdY6a9pnl1PM109og6
+	 z47ftVHJj08HsrLfp1blCa3T2pE0a2vprdm9lT1lXAyPOUHh8g3Jid2q5GRxdAdG8jBl0
+	 xrpkLo3Sb9pNVD88Z3+Guz3eNeyAX5AXK0c7XL4xIFPVPlrVNE88DciKoYwgeQ2x+ONmd
+	 0WNHoIDMiZ+OFyAG+lTmMDHwuObbvBot8vkWjlfydz/WB6OHTYHNu2fCbBnHtetfB8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmdGLM0k;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyyxojz0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B15C9606A322
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59ED3606A680
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:41:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmdGLM0k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9D8D1F00939;
-	Tue,  1 Dec 2026 17:41:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyyxojz0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C761F00A1A;
+	Tue,  1 Dec 2026 17:41:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796146868;
-	bh=Ggltb7RoF9HsjuZzJaLHwGvo3eh4NABtovn8kGjeIQ8=;
+	bh=zivqMP76TTlRSyIe8lascsZfO5V55wHfOf1lIazg/CA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UmdGLM0kOz5v2r+EXE4ndJEZBfQa0Lpwh7XRhTrdAaNMWkSWProoxSDXJHf3mdYv1
-	 dXyLfGiY/VuFtK666/CMenz9VKWkjn/k/4zE8oQ3z1d1pGd04Q4RJcZr00i6WTkdOE
-	 5Sehvm/b9soZzLdBrjQOLf1vTZwgPzfCy5uvo9ZGwqudZOJYIZikBdwmG9m7WTdFpC
-	 pgEWuOQ1SYx2M4Rg0pOOpodf5GqiDXPY1Xxj8OE4GJWhRnbtWjylE15lP5t6tFujaC
-	 Efxw4m2ZOCTDqhPTLcrpYKCHjdYtLkdoYMR7M3bSWHgI9iM7yfMkrSbBE/75Zu4sbk
-	 anFas1Bnho2Sw==
+	b=nyyxojz0kupL4ywQDdvmGHPZWrMxhaEPzCuwoIhcgCmRjlN1kMT4d+7+AeWBPMW8o
+	 EzzVJHA5q1EZn4gn9DQhzNoDeXogdFg0Au3c2bauhQPLJImY9r6zMZUwHY57uKHfom
+	 VhHBHgH3DxS8DhTqDl5K0YbjNdXZd8MibIzBk+OJqL/cHEq+r0gjC2h3/rYjeDpLUJ
+	 WhLZKdiBm5BazzijiBVFvoBX+JUaqieGyHYDubY8Q9nPTQMX5pviY0bUwpddCE8KE4
+	 xxvX0G8+uww4T7UZo7XniE3gyva/l7PgpDc1NIV6fzY8fdCUVkzZ/+Iq8FIdoLVcWS
+	 +H7dsFn09KycA==
 From: David Ahern <dsahern@kernel.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
@@ -50,10 +50,11 @@ Cc: dsahern@kernel.org,
 	horms@kernel.org,
 	ralf@mandelbit.com,
 	ja@ssi.bg,
-	David Ahern <dahern@nvidia.com>
-Subject: [PATCH net-next v3 12/13] selftests: net: fib_tests: Add stale pcpu test
-Date: Tue,  1 Dec 2026 10:40:13 -0700
-Message-ID: <20261201174021.7211-13-dsahern@kernel.org>
+	David Ahern <dahern@nvidia.com>,
+	"Claude Sonnet 5.5" <noreply@anthropic.com>
+Subject: [PATCH net-next v3 13/13] selftests: net: ipvs: check a PMTU learned after the DR route was cached
+Date: Tue,  1 Dec 2026 10:40:14 -0700
+Message-ID: <20261201174021.7211-14-dsahern@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261201174021.7211-1-dsahern@kernel.org>
 References: <20261201174021.7211-1-dsahern@kernel.org>
@@ -70,93 +71,153 @@ Content-Transfer-Encoding: 8bit
 
 From: David Ahern <dahern@nvidia.com>
 
-Avoid regression with stale pcpu route entries and add a selftest
-that covers the regression fixed by
-    8f34e53b60b3 ("ipv6: Use global sernum for dst validation with nexthop objects")
+In IPv6 DR mode the director keeps its route to the real server in
+dest->dst_cache and revalidates it with ip6_dst_check(). The route is a
+FLOWI_FLAG_KNOWN_NH clone that is not cached on the nexthop, so a PMTU
+learned for the real server afterwards is not applied to it unless
+ip6_dst_check() notices the new exception.
 
+Cache the route with a small datagram, give the director a PMTU for the
+real server with a forged packet too big message, then send a datagram
+that exceeds it. The director must answer with a packet too big message,
+which the client learns as a PMTU for the service.
+
+Add the IPv6 and UDP ipvs options the test needs to the config.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 Signed-off-by: David Ahern <dahern@nvidia.com>
 ---
- tools/testing/selftests/net/fib_tests.sh | 53 +++++++++++++++++++++++-
- 1 file changed, 52 insertions(+), 1 deletion(-)
+ tools/testing/selftests/net/netfilter/config  |  2 +
+ tools/testing/selftests/net/netfilter/ipvs.sh | 81 +++++++++++++++++++
+ 2 files changed, 83 insertions(+)
 
-diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-index d7ac3c727f70..dc2ac5d7f29b 100755
---- a/tools/testing/selftests/net/fib_tests.sh
-+++ b/tools/testing/selftests/net/fib_tests.sh
-@@ -14,7 +14,7 @@ TESTS="unregister down carrier nexthop suppress ipv6_notify ipv4_notify \
-        ipv4_mpath_list ipv6_mpath_list ipv4_mpath_balance ipv6_mpath_balance \
-        ipv4_mpath_balance_preferred ipv4_mpath_oif ipv4_mpath_oif_nh \
-        ipv4_mpath_oif_vrf ipv6_mpath_oif ipv6_mpath_oif_nh ipv6_mpath_oif_vrf \
--       fib6_ra_to_static fib6_temp_addr_renewal"
-+       fib6_ra_to_static fib6_temp_addr_renewal ipv6_nh_pcpu_stale"
+diff --git a/tools/testing/selftests/net/netfilter/config b/tools/testing/selftests/net/netfilter/config
+index 629b2b29ed1a..d237f8651111 100644
+--- a/tools/testing/selftests/net/netfilter/config
++++ b/tools/testing/selftests/net/netfilter/config
+@@ -36,7 +36,9 @@ CONFIG_IPV6=y
+ CONFIG_IPV6_MULTIPLE_TABLES=y
+ CONFIG_IPV6_TUNNEL=m
+ CONFIG_IP_VS=m
++CONFIG_IP_VS_IPV6=y
+ CONFIG_IP_VS_PROTO_TCP=y
++CONFIG_IP_VS_PROTO_UDP=y
+ CONFIG_IP_VS_RR=m
+ CONFIG_MACVLAN=m
+ CONFIG_NAMESPACES=y
+diff --git a/tools/testing/selftests/net/netfilter/ipvs.sh b/tools/testing/selftests/net/netfilter/ipvs.sh
+index 9c9d5b38ab71..556ce071035e 100755
+--- a/tools/testing/selftests/net/netfilter/ipvs.sh
++++ b/tools/testing/selftests/net/netfilter/ipvs.sh
+@@ -40,6 +40,12 @@ readonly dip_v4=172.16.0.1
+ readonly rip_v4=172.16.0.2
+ readonly sip_v4=10.0.0.3
  
- VERBOSE=0
- PAUSE_ON_FAIL=no
-@@ -3228,6 +3228,56 @@ ipv6_mpath_oif_vrf_test()
- 	cleanup
++readonly vip_v6=fd00:3::1
++readonly cip_v6=fd00:1::2
++readonly gip_v6=fd00:1::1
++readonly dip_v6=fd00:2::1
++readonly rip_v6=fd00:2::2
++
+ readonly infile="$(mktemp)"
+ readonly outfile="$(mktemp)"
+ readonly datalen=32
+@@ -54,6 +60,7 @@ fi
+ 
+ checktool "ipvsadm -v" "run test without ipvsadm"
+ checktool "socat -h" "run test without socat"
++checktool "python3 -c pass" "run test without python3"
+ 
+ setup() {
+ 	setup_ns ns0 ns1 ns2
+@@ -169,6 +176,74 @@ test_tun() {
+ 	test_service
  }
  
-+ipv6_nh_pcpu_stale_test()
-+{
-+	local cpu
-+
-+	echo
-+	echo "IPv6 nexthop object stale pcpu dst test"
-+
-+	if [ ! -x "$(command -v taskset)" ]; then
-+		echo "SKIP: taskset not installed"
-+		return $ksft_skip
-+	fi
-+
-+	if [ $(nproc) -lt 2 ]; then
-+		echo "SKIP: pcpu test requires multiple cpus"
-+		return $ksft_skip
-+	fi
-+
-+	setup
-+
-+	set -e
-+	setup_ns ns2
-+	$IP link add veth1 type veth peer name veth2 netns $ns2
-+	$IP link set veth1 up
-+	$IP -6 address add 2001:db8:10::1/64 dev veth1 nodad
-+	ip -netns $ns2 link set lo up
-+	ip -netns $ns2 address add 2001:db8:11::1/128 dev lo
-+	ip netns exec $ns2 sysctl -qw net.ipv6.conf.all.forwarding=1
-+	ip -netns $ns2 link set veth2 up
-+	ip -netns $ns2 -6 address add 2001:db8:10::2/64 dev veth2 nodad
-+
-+	$IP -6 nexthop add id 100 via 2001:db8:10::2 dev veth1
-+	$IP -6 route add 2001:db8:11::1/128 nhid 100
-+	set +e
-+
-+	# create a pcpu dst entry on cpu 0
-+	taskset -a -c 0 $IP -6 route get 2001:db8:11::1 &> /dev/null
-+
-+	# re-add the route entry
-+	$IP -6 route del 2001:db8:11::1
-+	$IP -6 route add 2001:db8:11::1/128 nhid 100
-+
-+	# cached dst on cpu 0 must have been invalidated
-+	for cpu in 0 1; do
-+		taskset -a -c $cpu $IP -6 route get 2001:db8:11::1 &> /dev/null
-+		log_test $? 0 "Route get on cpu $cpu after route re-add"
-+	done
-+
-+	cleanup
++# Send one UDP datagram of ${2} bytes from the client to the IPv6 service and
++# keep the socket open for a moment, so that a packet too big message for it
++# is accepted.
++udp_send_v6() {
++	ip netns exec "${ns0}" python3 -c '
++import socket, sys, time
++s = socket.socket(socket.AF_INET6, socket.SOCK_DGRAM)
++s.bind((sys.argv[1], 0))
++s.sendto(b"x" * int(sys.argv[3]), (sys.argv[2], int(sys.argv[4])))
++time.sleep(0.5)
++' "${cip_v6}" "${vip_v6}" "${1}" "${port}"
 +}
 +
- ################################################################################
- # usage
++# Send a packet too big message with MTU ${1} for ${dip_v6} -> ${rip_v6} from
++# the real server to the director. The director sees what a router on the path
++# to the real server would tell it, and learns a PMTU exception for ${rip_v6}.
++send_ptb_v6() {
++	ip netns exec "${ns2}" python3 -c '
++import socket, struct, sys
++src, dst, mtu = sys.argv[1], sys.argv[2], int(sys.argv[3])
++inner = struct.pack("!IHBB", 6 << 28, 8, 58, 64)
++inner += socket.inet_pton(socket.AF_INET6, src)
++inner += socket.inet_pton(socket.AF_INET6, dst)
++inner += struct.pack("!BBHHH", 128, 0, 0, 0, 0)
++msg = struct.pack("!BBHI", 2, 0, 0, mtu) + inner
++s = socket.socket(socket.AF_INET6, socket.SOCK_RAW, socket.IPPROTO_ICMPV6)
++s.sendto(msg, (src, 0))
++' "${dip_v6}" "${rip_v6}" "${1}"
++}
++
++# The director keeps the route to a real server for as long as it passes
++# ip6_dst_check(). In DR mode that is a FLOWI_FLAG_KNOWN_NH clone, which is not
++# cached on the nexthop. A PMTU learned for the real server after the route was
++# cached must still reach it: packets that exceed the PMTU must get a packet
++# too big message back to the client.
++test_dr_v6_pmtu() {
++	ip netns exec "${ns0}" ip addr add "${cip_v6}/64" dev br0 nodad
++	ip netns exec "${ns0}" ip route add "${vip_v6}/128" via "${gip_v6}" dev br0
++
++	ip netns exec "${ns1}" ip addr add "${gip_v6}/64" dev veth10 nodad
++	ip netns exec "${ns1}" ip addr add "${dip_v6}/64" dev veth12 nodad
++	ip netns exec "${ns1}" ip addr add "${vip_v6}/128" dev lo nodad
++	ip netns exec "${ns1}" ipvsadm -A -u "[${vip_v6}]:${port}" -s rr
++	ip netns exec "${ns1}" ipvsadm -a -u "[${vip_v6}]:${port}" \
++		-r "[${rip_v6}]:${port}" -g
++
++	ip netns exec "${ns2}" ip addr add "${rip_v6}/64" dev veth21 nodad
++	ip netns exec "${ns2}" ip addr add "${vip_v6}/128" dev lo nodad
++
++	# Let the director cache its route to the real server
++	udp_send_v6 100
++
++	send_ptb_v6 1280
++	sleep 0.2
++	if ! ip netns exec "${ns1}" ip -6 route get "${rip_v6}" | grep -q "mtu 1280"; then
++		echo "FAIL: director did not learn the PMTU of the real server"
++		return 1
++	fi
++
++	# A datagram that exceeds the PMTU must be answered with a packet too
++	# big message, which gives the client a PMTU for the service
++	udp_send_v6 1400
++	if ! ip netns exec "${ns0}" ip -6 route get "${vip_v6}" | grep -q "mtu 1280"; then
++		echo "FAIL: director kept using a route that bypasses the learned PMTU"
++		return 1
++	fi
++}
++
+ run_tests() {
+ 	local errors=
  
-@@ -3322,6 +3372,7 @@ do
- 	ipv6_mpath_oif_vrf)		ipv6_mpath_oif_vrf_test;;
- 	fib6_ra_to_static)		fib6_ra_to_static;;
- 	fib6_temp_addr_renewal)		fib6_temp_addr_renewal;;
-+	ipv6_nh_pcpu_stale)		ipv6_nh_pcpu_stale_test;;
+@@ -190,6 +265,12 @@ run_tests() {
+ 	test_tun
+ 	errors=$(( $errors + $? ))
  
- 	help) echo "Test names: $TESTS"; exit 0;;
- 	esac
++	echo "Testing IPv6 DR mode PMTU..."
++	cleanup
++	setup
++	test_dr_v6_pmtu
++	errors=$(( $errors + $? ))
++
+ 	return $errors
+ }
+ 
 -- 
 2.54.0 (Apple Git-157)
 
