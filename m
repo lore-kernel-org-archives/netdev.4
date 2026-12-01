@@ -1,101 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796093072;
-	b=sV1tF9GgquAS0NxVvJOOhGj67PQgx+hVSUFVbB1OHwQPjDvsIRc4cHku1RTDAnRjP9Dh
-	 AE0RIvbBrK13+jR08OFeiVHlHDnzwgcTysvuBeDN9TRxgYFG+FhWFcfSFOehakyQ4kM+F
-	 1EJOz9WaXgXp7ek2skePnxsvmAiDF4kA2kaJR+QxUvJLktjFNeJijvlAh2pUMprgBnXmw
-	 yhLtnU0DIbLxd6hc5vYSGCNFcojLnAzNkU7hgmmVAqlGlLY+56D2migo4/wsvtCTkv568
-	 ZkCoHBT1CttrRX/4rn/njjn36K3n909p4TN95B7g2IZrxaPbO04Ltz1M/N5emZwlb9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796093072;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=a0JpcHIEfOFbXRpRSjKllhV8mPUYk38xoen/bmJCX6Q=;
-	b=2aaEWc/z/H4qWVE7iWSpi5GDHkR/rIi7AYmDUKgo9gUVzF6hXO/DsH1a/gldkMC2qurN
-	 /6TQO24ADdewCY2xprUpOVppWY+7GElQQl8n9TvFdc75bf/gA3M4MoLgLAKf8NzEFXWqm
-	 HmRoq7Ga3LlIM87lt/thqS61Xa8tT3/3zb74Bq3LCc8VrsRv0zUwvZqGIXHQBhJttmisc
-	 Ww6WHXADtXzBKO7vUufDANKyxRYd75C5u1JSEF6zSvqr1sm5QPsEZL+8ZYZ6Mv9xxDoGK
-	 Zeiyjrc7BtO2FKUMJ0KmBr7mskTCqLI8yab/H7jS75Itky4HPhVXbv8lWODMnNmanaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHUZKKv8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796093068;
+	b=NBZOb7VsJhzRj3CeXX1z682EaAe04mj0C7IokFUcLSupAYDWSgIAwnDPdu40iQqOygpR
+	 WKtLX7FuUDn48ihUx6l1lhCJsvEMxsIcYgfv+ZJrvFdrwH2UCnA3uqlQ2X3iEXnvH/BKR
+	 yiEjRfMpZdn/n8QoZTn/m7TaHtgMiOQjUhdEpivOdukKiP4XYy8rgpF2cBb9OeWKJI78Q
+	 Xp3OcxIr1LsJY09rHb95LEzqZfN5ELWXsWtcgSm5dlcfUuEgRMZzSu0c2nUPl45ybv/eT
+	 BVo8nJQNT9ady7aAmS1tTqjqt9uzcBK6Y87rbXiVcRh6Ly1h4MkD5HL9S6dAbXcMxeg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093068;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DzrItx6NoSF/1LoIiVNbWf1qXSzbXRN3Elf0jBwBTN8=;
+	b=D765+tCZK20BCdlQPCTXVZi/cMUMGIO15S3gfYpxL3LyCCexBD0w9VO7N0vZUKnuR6eM
+	 /ycjd16/KTLASTiliHDHGdSsHwIFUaa7h6XsK7nO6k8qLqC1fjm4rVG9VIDHAyDAo1TcJ
+	 T84KKrkf7ekJ6N4nzHvfuPXRw8M6DY9H23dOsz9txl1Zjamv9RHNrgbREaRa47XtVb/mA
+	 Jdm17lR9LSN+R9kN8e4zvVSDtK8ww2ysfikT8VAbiRBq/t5yY5O5LTyfFxhYGVQQbq97t
+	 b8Pn+0c+/LPtvEziVrBlGtsyc94YBWFaUbOefC+jJvL2eI482SptjlLfzzheRgu3UHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PkVmzPc2;
+	arc=none smtp.remote-ip=115.124.28.76
+Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BF7606A688
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 02:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BF7606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4ECB606A320;
+	Tue,  1 Dec 2026 02:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4ECB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZHUZKKv8
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso295212b3a.2
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 18:44:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796093071; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XoiRoDr/h1h+lEH9jFbLlvya7wKFnTzgoI5/FMSbeVLBU4oDyKz9TizfLKdhsVdE+5
-         2beolCGXbN0Tt5GuBTVDnxc2sUH63LR3PaeWHZmzONx1Q/HFJ2QZTC6IAKCoLDe1DSTZ
-         6jLzyqr4PCzI2XaxuJQta1y2m5a90dS8CQWou5pfrBRayJMsW7njWDRGqq1grDfbhhyS
-         Hiq6ty3lWpH4zaR1/kxUMtj2AWqKmuZFeqwXP4R0krL2qhsCB+sH4SNV0noJo+czeGtr
-         rsO/X4x3JjxhJvVHY6XK6O9jtn5cAWszqayEvLLSU1dY1vlAW4rpDqOnulTAno7uQvgp
-         Pm7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=a0JpcHIEfOFbXRpRSjKllhV8mPUYk38xoen/bmJCX6Q=;
-        fh=w7qgHygMHYgyQS6LVZnzi7iaANK8xiLEF4qCvNG6AbY=;
-        b=pl7hsI1auVdFw8R9q2Dlx+74hNFwxCd8Qs16dIUtRYontq/ATxGzDSxckw3KsUVu2K
-         UgoANgildtNxpmEhQXdyx4lyeADwe7Y+JJzlEvGnKnPD/H/0DjKcGOKpCdIlqub9p2l6
-         F3AIKLIgOk72zEpC/WCr6U0o8UUxw8TpIwum2eh/j1O92Jfi2HCkfyYHrAdCbwK/3Zb1
-         krJKV2DGqrdNYrtiu1WOkA9oBsAHcRSvcB+WIBL2bj9KSYLbFwpRkHi9VbCfKiHlBnkk
-         8oenLipXCCucqfODRjTKq24F+5RuFuFQ07pCN3lQ96TbQ9BgTpnWeOZfHrGwyeWHAAV0
-         WDDw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796093071; x=1796697871; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=a0JpcHIEfOFbXRpRSjKllhV8mPUYk38xoen/bmJCX6Q=;
-        b=ZHUZKKv848f3JLk4R5CWcJSKKqV3X17NJ8pkxUxuoKjYk7+I0/VEYDuA1A4qs4W3EG
-         VwcKqELMnwFQ8YOxADdBt1eI0Bsht8oGp75y5c2pmmpFRj7htefc8N5Z4OrSaDiVBna8
-         W4e+vlL0YniJ5rqoafzFex4ZxERGYiI/VhP/6BxNqvC/78yRsyuWdkrsh+Zjg2M4vuCN
-         5pKoyQMfNl38kAyD4KDIqM8r0KQMcAvl/Jbv2fW7uN1ap2Kpr6fdLgzX6tsUS6e6c5Jm
-         3EhYVmuqJi43/u6/nuRUH2Hr/ZNfNgC7d8YeuhKhF+mWuMNJ1M+UMrgmIRzRG8yJzqq+
-         p8bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796093071; x=1796697871;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a0JpcHIEfOFbXRpRSjKllhV8mPUYk38xoen/bmJCX6Q=;
-        b=FnjAaSnjBNuulAD6lzLiMsrRsa7oiRN/bHg6jdA+1femrUQuS+1vgU4BeGglCYnEMf
-         wcgY14/UvZnDqy8leGTh9yyl9D31aEGeqikhjLpQEON4CEL24oJzQ5VrLW6Hg/0kQG+2
-         Fapk00ENGet7H6QLYSzn70oaUN6c7aZw+jo2nsLAGdH6mXEHUdG9IQfRahDBAkevfi3D
-         OqV71qJl8Dnyqw0xLxh8h46FP6t0Xrdr6wvFi3VQezVtrUJSpBEi4HeQNaesi6V92i6A
-         RwF62hZ4p67viQypAEn96l2F9asZV1GTzGJzr380vy1QZMWHRwQ6d6+dm2SnCVlqXx81
-         f1Cg==
-X-Forwarded-Encrypted: i=1; AL+hErFHhVpsc+PIIL5yRHAOeXsHeKFEW98mB1FB/ufyqKau+tTUANF4qRv+3UUhSjFOYn19oWQa5QA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z94sEoZt6GO5+m02q+VxqqwSIMUZEOAkF2gf6cPwFE9WUnpXx3J
-	odgkDSAE7z3N5wZ5ct0JvnvfQc1dA+mFaRWV1Do1J1CfYFx0RpdLPj0bIvR4DXkXYD2XQMskoDu
-	VHcrp8NpFh4/X3gQo9EToWDLStJn9XBg=
-X-Gm-Gg: AZFdTZeqgEDDiKGETM9HRXOIgiwetOZFVi3rIEuJwAgXyxmcndInDOfgE8XzZTD09w/
-	8yTKjgyJ2qUO+OuC7pNJbJl28bZqK683iBJEzIhQV6mtSJmst3RilJqwDgisqOgZzmRgEEtvCr9
-	68qLkECusxVdJImxZTbcSQGk0OF+E485EIKcGlOjnAYMJXR66XSlRuF6OeQveX2qPmcwojHnh0r
-	bP5nidC9sVpbF5c5JHJCBRByN4+ehqr1vq34xIZ96dmRx63mnr4qYVfqWMoWuMKuNbF7n3vdv0e
-	xVdHbJi06X5u812OXSt7JkJAeIx7cpZ1TFd7lQMsck4GQ1hvP9W2vqmFtpV+weeEOphsieCVp+1
-	ZRnieu5RczGgEKDXhQU+gSi03iKOyIgkVfCVppYh3NPXNftjRnkjzKedgga7c3P5kN4KB3oQQoJ
-	TylsfBJ23xoaXiDpyBUhPg/Ytts3R1M7e2tXgBzZDjgs1gwfCO1Ltqs3M=
-X-Received: by 2002:a05:6a00:4207:b0:88d:8074:1a7f with SMTP id
- d2e1a72fcca58-8c87bac53d5mr29443553b3a.12.1796093071562; Mon, 30 Nov 2026
- 18:44:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PkVmzPc2
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796093058; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=DzrItx6NoSF/1LoIiVNbWf1qXSzbXRN3Elf0jBwBTN8=;
+	b=PkVmzPc29mZeRewOHIl7dsAvlUY6KlchofbXRN3DnbbbiD5p2yt63gyDK4ybHA9GJTkCQjp4Hs65KXobuokNfBFO92YirVnNb6sO6lIrW4S75ox95rJXFMrYCiuzRexymWgI24O5AxKzLtUz4FzS5NerMKlJVLHts/j+8wZ4hdQ=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07562523|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0202665-0.000761907-0.978972;FP=14699035143787875824|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=15;RT=15;SR=0;TI=SMTPD_---.kDtpeY0_1796093055;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kDtpeY0_1796093055 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 10:44:17 +0800
+From: Liu Chao <liuc63@xiaopeng.com>
+To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+	"Andrew Morton" <akpm@linux-foundation.org>
+Cc: "Andy Shevchenko" <andriy.shevchenko@intel.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	"Eric Dumazet" <edumazet@kernel.org>,
+	"Jakub Kicinski" <kuba@kernel.org>,
+	"Paolo Abeni" <pabeni@redhat.com>,
+	"Simon Horman" <horms@kernel.org>,
+	khtsai@google.com,
+	fangxy@xiaopeng.com,
+	"Randy Dunlap" <rdunlap@infradead.org>,
+	dbrownell@users.sourceforge.net,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH v7 0/2] usb: gadget: u_ether: fix out-of-bounds read in get_ether_addr
+Date: Tue,  1 Dec 2026 10:44:13 +0800
+Message-ID: <20261201024415.3340593-1-liuc63@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,158 +71,84 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130022102.31794-1-zhaoxinyuan24@mails.ucas.ac.cn>
-In-Reply-To: <20261130022102.31794-1-zhaoxinyuan24@mails.ucas.ac.cn>
-From: Xin Long <lucien.xin@gmail.com>
-Date: Mon, 30 Nov 2026 21:44:19 -0500
-X-Gm-Features: Aa3M54oDVfHCiBHAdVLquq9gYDjernPv5hSSIHz1VJ8kAku29NRbY1YJ-4a7Jnk
-Message-ID: <CADvbK_cvH4Jn1B2G6HG1Eur5po75j2Y9dG9D65BYwpOfZE6VZQ@mail.gmail.com>
-Subject: Re: [BUG] sctp: WARNING in skb_trim() on partially pulled SCTP GSO skb
-To: Xinyuan Zhao <zhaoxinyuan24@mails.ucas.ac.cn>
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 9:21=E2=80=AFPM Xinyuan Zhao
-<zhaoxinyuan24@mails.ucas.ac.cn> wrote:
->
-> Hi Marcelo, Xin, and netdev maintainers,
->
-> While fuzzing Linux 7.4.0-rc3 (upstream commit 4405c18) on x86_64 with
-> syzkaller, we hit a reproducible WARNING in skb_trim()
-> (include/linux/skbuff.h:3346, WARN_ON(skb_is_nonlinear(skb))) called from
-> sctp_ulpevent_make_rcvmsg() (net/sctp/ulpevent.c:728). We verified both
-> torvalds/linux master (7.4.0-rc4) and linux-next, and the affected code
-> paths remain unchanged.
->
-> Summary / Root Cause Analysis
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
->
-> An SCTP GSO skb whose "cover letter" head_skb has been partially pulled
-> (e.g., by a TC/TCX ingress eBPF program calling bpf_skb_pull_data())
-> bypasses both skb_linearize() in sctp_rcv() and the frag_list switch in
-> sctp_inq_pop(), resulting in a nonlinear skb reaching skb_trim():
->
-> 1. In sctp_rcv() (net/sctp/input.c:101, 120):
->
->      bool is_gso =3D skb_is_gso(skb) && skb_is_gso_sctp(skb);
->      ...
->      if (((!is_gso || skb_cloned(skb)) && skb_linearize(skb)) ||
->          !pskb_may_pull(skb, sizeof(struct sctphdr)))
->              goto discard_it;
->
->    When is_gso is true and the skb is not cloned, sctp_rcv() skips
->    skb_linearize(skb), leaving skb_shinfo(skb)->frag_list attached.
->
-> 2. In sctp_inq_pop() (net/sctp/inqueue.c:167-184):
->
->      if (skb_is_gso(chunk->skb) && skb_is_gso_sctp(chunk->skb)) {
->              if (skb_shinfo(chunk->skb)->frag_list)
->                      chunk->head_skb =3D chunk->skb;
->
->              /* skbs with "cover letter" */
->              if (chunk->head_skb && chunk->skb->data_len =3D=3D chunk->sk=
-b->len) {
->                      ...
->                      chunk->skb =3D skb_shinfo(chunk->skb)->frag_list;
->              }
->      }
->
->    This assumes a GSO head_skb ("cover letter") always has zero linear
->    payload bytes remaining (data_len =3D=3D len) after pulling IP and SCT=
-P
->    headers. However, if an ingress hook (such as a TC/TCX BPF program
->    calling bpf_skb_pull_data(skb, 2048)) pulls bytes from frag_list[0]
->    into head_skb's linear area beforehand, head_skb ends up with
->    0 < data_len < len. Consequently, data_len =3D=3D len is false, and
->    chunk->skb remains the nonlinear head_skb.
->
-> 3. sctp_inq_pop() parses the first DATA chunk from head_skb and passes
->    this nonlinear chunk->skb to sctp_ulpevent_make_rcvmsg()
->    (net/sctp/ulpevent.c:728):
->
->      skb_trim(skb, chunk->chunk_end - padding - skb->data);
->
->    Because skb_is_nonlinear(skb) is true, __skb_set_length()
->    (include/linux/skbuff.h:3346) triggers WARN_ON(skb_is_nonlinear(skb))
->    and returns early without trimming skb->len, leaving the cloned skb
->    untrimmed when queued to the socket receive queue (and crashing
->    systems running with panic_on_warn=3D1).
->
-> Possible Fix
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> In sctp_rcv(), if an SCTP GSO skb has linear payload data alongside
-> frag_list (or cannot be treated as a clean "cover letter" skb where
-> skb->data_len =3D=3D skb->len after pulling the SCTP header), linearize o=
-r
-> segment it before queuing; alternatively, handle nonlinear skbs safely
-> before calling skb_trim() in sctp_ulpevent_make_rcvmsg() (e.g., via
-> pskb_trim() or ensuring chunk->skb is linear).
->
-> Reproducer
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> A standalone ~100-line C reproducer (attaching a 4-insn SCHED_CLS program
-> calling bpf_skb_pull_data(skb, 2048) to lo via BPF_TCX_INGRESS and
-> sending an SCTP GSO message over loopback) deterministically triggers the
-> WARNING immediately on a clean, untainted kernel:
->
->   https://gist.github.com/ilidanZtormrage/3ac261e41d217e2ce1d3880a7ac22ba=
-d
->
-> Crash Report (from clean standalone reproducer on 7.4.0-rc3)
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> ------------[ cut here ]------------
-> skb_is_nonlinear(skb)
-> WARNING: include/linux/skbuff.h:3346 at skb_trim+0x153/0x170, CPU#1: tcx_=
-tmp/9402
-> Modules linked in:
-> CPU: 1 UID: 0 PID: 9402 Comm: tcx_tmp Not tainted 7.4.0-rc3 #1 PREEMPT(fu=
-ll)
-> Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS rel-1.16.3-0-=
-ga6ed6b701f0a-prebuilt.qemu.org 04/01/2014
-> RIP: 0010:skb_trim+0x153/0x170
-> Code: 5b 5d 41 5c e9 fe 77 15 f8 e8 99 1f 8f f8 e9 fb fe ff ff e8 8f 1f 8=
-f f8 e9 40 ff ff ff e8 75 20 8f f8 eb d6 e8 de 77 15 f8 90 <0f> 0b 90 e9 ef=
- fe ff ff e8 a0 1f 8f f8 e9 62 ff ff ff e8 96 1f 8f
-> RSP: 0018:ffffc90010bbf2b0 EFLAGS: 00010293
-> RAX: 0000000000000000 RBX: ffff888023baa8c0 RCX: 0000000000000000
-> RDX: ffff8880262f2640 RSI: ffffffff89b0c4f2 RDI: 0000000000000005
-> RBP: 00000000000003b4 R08: 0000000000000000 R09: 000000000000038e
-> R10: ffff888028ec2ee3 R11: 0000001801060478 R12: 000000000000038e
-> R13: ffff888028ec24a8 R14: ffff88804d8de550 R15: 00000000000003c4
-> FS:  000000002c490380(0000) GS:ffff8880e9262000(0000) knlGS:0000000000000=
-000
-> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-> CR2: 000000002c49e000 CR3: 000000004d768000 CR4: 0000000000752ef0
-> PKRU: 55555554
-> Call Trace:
->  <TASK>
->  sctp_ulpevent_make_rcvmsg+0x417/0xab0
->  sctp_ulpq_tail_data+0xc2/0xf70
->  sctp_do_sm+0x3b50/0x5e50
->  sctp_assoc_bh_rcv+0x392/0x740
->  sctp_inq_push+0x25c/0x310
->  sctp_backlog_rcv+0x169/0x590
->  __release_sock+0x3a4/0x440
->  release_sock+0x1e5/0x280
->  sctp_wait_for_connect+0x1f3/0x750
->  </TASK>
->
-> Best regards,
-> Xinyuan Zhao
->
-Hi, Xinyuan, Thanks for the report.
+Rework of
 
-I will also address this issue when posting the next version of this patch:
+  [PATCH v6] usb: gadget: u_ether: fix out-of-bounds read in get_ether_addr
+  https://lore.kernel.org/all/20261128080722.1469508-1-liuc63@xiaopeng.com/
 
-https://lore.kernel.org/netdev/112afb6053d880d08bc768ecc72853357240ce29.179=
-5789564.git.lucien.xin@gmail.com/#r
+following Andy's reply on the v6 2/2 thread: 1/2 prepares a parse_mac_pton()
+helper in lib/net_utils.c, 2/2 uses it in get_ether_addr().
 
-Thanks.
+The two patches belong to different trees: 1/2 touches lib/ and should go via
+netdev or -mm, 2/2 is for the USB tree.  2/2 depends on 1/2, so it can only be
+applied once 1/2 has reached Linus' tree.
+
+Changes since v6:
+  - 2/2: as Andy suggested, consolidate the "rejected address, using random"
+    warning into a single pr_warn inside get_ether_addr(), at the tail of
+    the if (str) block; the two setters go back to their plain pre-v6 form
+    (no warn at their call sites, no per-caller string, and the enclosing
+    if (str) makes the NULL default path silent by construction)
+  - 2/2: drop the unreferenced Link: trailer from the commit message
+  - 1/2: unchanged
+
+Changes since v5:
+  - 2/2: correct the commit message so that the legacy module parameters
+    are described via their real call path (gether_set_dev_addr() and
+    gether_set_host_addr()); add a warning on a rejected caller-supplied
+    address; amend the five configfs ABI notes to say the raw notation
+    matches at the beginning of the input, trailing characters are ignored,
+    and the address must be unicast and not all-zero
+
+Changes since v4:
+  - no driver code change; only documentation and the commit messages
+  - 1/2: reword the parse_mac_pton() kernel-doc to say at least
+    MAC_ADDR_STR_LEN characters, only the first MAC_ADDR_STR_LEN checked
+  - 2/2: describe the configfs behaviour, name all five functions, restore
+    a Fixes: tag for 1da177e4c3f4 ("Linux-2.6.12-rc2") keeping the real
+    introducing commit in prose, and say "minimum length"
+
+Changes since v3:
+  - no code change, only the log of 2/2 changed; name 331a2d82bcaf from
+    v2.6.7 as the commit that introduced the loop; pick up the Reviewed-by
+
+Changes since v2:
+  - 1/2: pick up Andy's Reviewed-by, no code change
+  - 2/2: keep the separator-less notation "aabbccddeeff" working by
+    falling back to hex2bin() when parse_mac_pton() does not match
+  - 2/2: spell out in the log which notations stop being accepted
+
+Changes since v1:
+  - rework the fix on top of parse_mac_pton() as suggested by Andy instead
+    of open coding the bounds checks in get_ether_addr()
+  - add the KASAN report and the malformed address example
+  - select GENERIC_NET_UTILS for USB_U_ETHER
+
+One user visible effect remains: the Cisco notation "aabb.ccdd.eeff" and
+irregular groupings such as "123456:789abc" are no longer parsed.  A
+configfs store then fails with -EINVAL and keeps the previous value, while
+the legacy module parameters keep the random address set up earlier and,
+with this version, log a single warning naming the rejected address.
+
+Liu Chao (2):
+  lib/net_utils: allow mac_pton() to take a custom delimiter
+  usb: gadget: u_ether: fix out-of-bounds read in get_ether_addr
+
+ .../ABI/testing/configfs-usb-gadget-ecm       |  9 ++++++++-
+ .../ABI/testing/configfs-usb-gadget-eem       |  9 +++++++++
+ .../ABI/testing/configfs-usb-gadget-ncm       |  8 ++++++++
+ .../ABI/testing/configfs-usb-gadget-rndis     |  9 +++++++++
+ .../ABI/testing/configfs-usb-gadget-subset    |  9 +++++++++
+ drivers/usb/gadget/Kconfig                    |  1 +
+ drivers/usb/gadget/function/u_ether.c         | 20 +++++++++----------
+ include/linux/hex.h                           |  7 ++++++-
+ lib/net_utils.c                               | 19 +++++++++++++++---
+ 9 files changed, 76 insertions(+), 15 deletions(-)
+
+
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+-- 
+2.50.1
+
