@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.65
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796107763;
-	b=N+3NHN/GKB6UoLxpC4flodV4WKBxZvI9XbnQc8zE3Aj2oDzEBrAZBhrvgRfLzEtdMPAx
-	 Nw+66VdOxJpKoBoneRvRUm6JGAF3VsPakF3Ha4rW9KDVhR3WtOTtCs9f/vNfykMb4A2Pl
-	 OsBVp4to2tMhUMkvsUwl3vu6g4w+oH3rhj++ueAmDa11VCMv+RuvfMKV7oto0z7w7NqVq
-	 7bww7yrQJRsqL+dYSj8BsJG4h/rEHkfbXkTNhHUduzh6HU4Lcr5/0rAR9np+mQQrf0Gpi
-	 MpZ68dSO8DokLklSvHSYGySD8FDhWyOMdbbOG2vqhYyEmWU0f6C88aVFkRzf1mZw3Vw==
+	t=1796107765;
+	b=5m8wHkgSZg405k69tCujXZi3oOGp4CWZCkpsd1xH+5Plp1OBL1p9/eiRZS7kJbXC3VZx
+	 pbtdnkOnU2pUr4l4C0do+VfV4im1u4zDfUvB5czTv4MGbkfc6HF4jzHk8E4IsPOQEo4OL
+	 VUuyZJLZmFPbrL3msEBlbxqCJGH0YnoGoDMEjxwN3xkH1smF/o5s1iLw2vGRo69RbgpDa
+	 pQQAkLT4eQKPG1emVxwIXZ1T+QD3be2Tiq2x4AhvQVu4dLlVUeTgb8ToffcWPt5/S0Lgh
+	 i9VEMuW7nznEGktWGT1t46s/Xx9/wtLH6P2LUiwB1cWgVy4dhGkTezJMySfMFRhmP5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107765;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xT1qmOYymN1GrbVp0dqp4OeSAtf11CWr8S5OyDm0rDY=;
-	b=MDeWJaYdZT32kxmmGusF9PQXxGqxxmRrP3Z0RsX+YAeYRDMbKNuR7aXsy7vm0FokBveq
-	 4bCV6KQheKu3HQuwWiRtiSpsvhFvxhailbWwVH8hr0No0FtbB9XIJmgRIFFhAALz9v73L
-	 Zf0EXJyTfgwLwaIPEqh9tCWmr8yrDbFL7Deh99zx+8QphDzdnDglQdNeyn5L8k/2jFSeh
-	 YDg42BpvabFcHXHkYMNMgt6PEHbIzg4d7TBgQ1Pwiivvg4VhDAAS1WeXZ0fCyn26MgzSo
-	 BtqlZvFo+H8QWVS4PdppNv4ic23weM6RAuzpnWCYdUMwLqVA/d0d6brcjzcfxzlFRGA==
+	bh=Ae+FSrLiFTmVOLjisgV5Hsu2Gfl3WkiX10F2FE22B3Q=;
+	b=u61QCm4JxqMQ7ZIQodSKJCdvr40D03mxojWZjOrvGehEFarEu1M4yBsy13RrcqUz6YWi
+	 A3Qhv10qiAu/z+MOzD007/tobTARgXkypuG+3KryBDegdltPcCtGulD/CwewLKEk4xYx5
+	 GKs9PK3tfhJkg8m4jEKVzOR6MOQR4paIiNuGVe84GvgEXUUtdevJujahbaPMBcAoOwPr0
+	 zFHRcewUvqov0TfxzLG2N15EP5zfSZLCZbWCs3M7+7FLDrMb1uqcG+xj/Zkw26kFRj9io
+	 cvcWWvs9RDYO0W3K5vYBhwS0LqxJPgtNiUS1ZEkXjF+WVSR8XQqs71Nma+ALtAuTowg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sgsPGYQX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.53
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011053.outbound.protection.outlook.com [52.101.57.53])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2FvwmmXI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.65
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012065.outbound.protection.outlook.com [52.101.43.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842BF606A69C
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 06:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842BF606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E2B606A6A8
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 06:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12E2B606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sgsPGYQX
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2FvwmmXI
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uvvNBOdziYsJ8zFAq/tfJP2CeaDppjsEh5rMaRWEL31eV6QVhcBg/yaQsv6DrykWKEa8BMB9+JdDE1ap/NLTpsPOFdoDmOWBcxBgjuhlnI3Ne9ul48DYnSoL5EFar51xvgW6Klkg4egHALp/zImpncXnN7CECe3ozkAuY41uL4ZVPlr+HWQaH8CTHeNhpwixdVbK2m93U7J/aRQBNjWCMFIaM3Fa1sJbaa3JzdnkDItYu4caB1nSOU+y1Zd6VGbHKb6OGZPobd+LEmQKlMh47QN/84eRzv0NB+PDSBcQgtjnZwUibhans8lB1AYm2fRcyMdFuQGcDfgoussu5mVibA==
+ b=jPNp/ds5g1AESanVZMdnCdiAdbbpQIEy1XJcxNcPO224WrRqbXiOoYSIBwfmEv745tqbglQNUvX9E7YSiCam1B/8CK1FFyZRhrm69zJvioqHvVua8HJpozsUTQOidJw5yA/+7gEi1hJzPp7S0SKRHDTM10ZWKAJZmg/rz7F0fo7bmLb3ZQnuxomokPqIpgPgveSoUpLocO+k52suGaziUQK9+LGLBk7OQyC2rAW3JUlnLDjSfMrFw3T1ZYFTuNMzIloM1Ps0TQJnYLMuex7rIcKXt5lBAiSasxj2uBpxpYT/w8PAUIR2W0KYDwmf48tuEjhdh3ua3N9V5o59YzO+Kw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xT1qmOYymN1GrbVp0dqp4OeSAtf11CWr8S5OyDm0rDY=;
- b=H7PPYDKDfgwJmwmccI/FiVsB7flwH+BJLY83HoYRXZL8yPDZcaxyqA6xifnY0EX1sPdRaoMcYZzJdztaIfb/AvqY9ge9Vkx55+tYCjvg/bL9GA+tcBeeAbg6Rj6+1yJNnDk1yAceSCGhAV+wRoFDoOhKa3gMn3ZtJ8WuCwWA3yNvM6Izv32iYRmi1Op0vnyLIwNt6WFbqoNzCaSGuftIaHMJqRdD2xzG3aESwcZKKEuy8H4juKTExJApme7GHVyRx8whYqMYnkCMzUstWsGf4Pa6s/8QKpyxfCHBN4BM0dxZfHmILfUJ4GbfTI3vqsxqnCBLzA/hiZ7J5308fn2BaQ==
+ bh=Ae+FSrLiFTmVOLjisgV5Hsu2Gfl3WkiX10F2FE22B3Q=;
+ b=A3m2+YCF597aImbSq0qGlNys5qKX3+G/bOldmE2Uj0JahjmnvNDoEJR2KTxE9YWpu5uo/qkXWl7wjQuxiZciJh+iZ1gDpMXsdg36MDhvndHgrZS0/p8PSyvixPHz2r+HtAN41st6gHKSzhGe0GKqxylts8jGlwoa0+c90XOBxq5TM+2K77Dp2uRMeVyCtHwKemr4qj8g0HySidAxJXb7PCbeXoh5r2P5F2aj1qv8Pof752pGLIp7DqLEnaV++qCl1DCtaY1rjK023AsEVPCERCmT6C7IgwLpp6h8yzrK910V7Gam8fsIeBX5BR1JhqdOLWm/RFZXCMSigU2YGLBFTQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xT1qmOYymN1GrbVp0dqp4OeSAtf11CWr8S5OyDm0rDY=;
- b=sgsPGYQX0wMwWW1crbz+yXG8xM4rrjdMWmVsav3WSR0dKNEAU3knzo1t3N4zim3GTgbAODrHIlQOg4abSuCtlz7UdQ8CdA496vrnxcfWkkHvecpRmCo63N3hOlZ3hioaku3U5CfbEER7emXKCHTgKmbj9kNdxLosOfnpLGQJSVM=
-Received: from CH2PR02CA0004.namprd02.prod.outlook.com (2603:10b6:610:4e::14)
- by SN7PR12MB7834.namprd12.prod.outlook.com (2603:10b6:806:34d::13) with
+ bh=Ae+FSrLiFTmVOLjisgV5Hsu2Gfl3WkiX10F2FE22B3Q=;
+ b=2FvwmmXId3NZ3npywv5r5ChzZt4YuYeAvuF4ThWf2MXcofbforL5OQAKqHkVZAN/BuUyOc25cxCueWxV2MijM418uCQIq+DSqW/mcXLV0yntePCykasbSg3d/RMl/sc9WsOeEl7tDAAk1qWsC5rc63EFgihLtq7RVtJJ5KwjT+Y=
+Received: from CH2PR02CA0016.namprd02.prod.outlook.com (2603:10b6:610:4e::26)
+ by IA0PPF12042BF6F.namprd12.prod.outlook.com (2603:10b6:20f:fc04::bc8) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 06:49:15 +0000
+ 2026 06:49:18 +0000
 Received: from CH2PEPF00016D4B.namprd02.prod.outlook.com
- (2603:10b6:610:4e:cafe::2a) by CH2PR02CA0004.outlook.office365.com
- (2603:10b6:610:4e::14) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:610:4e:cafe::b) by CH2PR02CA0016.outlook.office365.com
+ (2603:10b6:610:4e::26) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Tue, 1
- Dec 2026 06:49:15 +0000
+ Dec 2026 06:49:17 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -82,15 +82,14 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  CH2PEPF00016D4B.mail.protection.outlook.com (10.167.244.120) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 06:49:15 +0000
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 06:49:17 +0000
 Received: from SCSEJOYNER01.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 00:49:13 -0600
+ 2026 00:49:16 -0600
 From: Eric Joyner <eric.joyner@amd.com>
-Date: Mon, 30 Nov 2026 22:48:56 -0800
-Subject: [PATCH net-next v7 4/6] ionic: map the FEC type through a helper
- in ionic_get_fecparam()
+Date: Mon, 30 Nov 2026 22:48:58 -0800
+Subject: [PATCH net-next v7 6/6] ionic: Add .get_fec_stats ethtool handler
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,7 +101,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261130-ionic-get-fec-stats-v7-4-730c1672f561@amd.com>
+Message-ID: <20261130-ionic-get-fec-stats-v7-6-730c1672f561@amd.com>
 References: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
 In-Reply-To: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
 To: <netdev@vger.kernel.org>
@@ -117,108 +116,166 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF00016D4B:EE_|SN7PR12MB7834:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6703ede0-4227-4be3-b6ad-08df4f7736f3
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D4B:EE_|IA0PPF12042BF6F:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8845ea1e-ed2d-4f29-66e7-08df4f773888
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|261009223027099003|22082099003|18002099003|10067099003|11063799006|56012099006|261102123227099003|261026121527099003|261021135927099003|261022075727099003|261021121427099003|261021123027099003;
+	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|11063799006|5023799004|6133799003|261009223027099003|22082099003|18002099003|3023799007|56012099006|10067099003|261102123227099003|261022075727099003|261026121527099003|261021121427099003|261021135927099003;
 X-Microsoft-Antispam-Message-Info:
-	rIivl8UKSsPYi+VSvtB+tZLkbUZEqbyndn2RGzj4iMtUpCWumWb5JyT7hQboSP8JIsjGNBiyZ11q2UjdLbBgFFA0e6xtYmwF/DZNuPkdvALTnnxh14nxHz1KLmLsZss+rUd7DABHUIhDQOrEXy+a6adv5mjfBEqWXe2OjSF4oQL/TFjDpO7Fhd3rVoONm/cqu2P/MIt2EEcK7/WOTMekEX1J+ssuhXBPemGMlXLQ0KWBXUGXIdjU00LoZybctSNzoa9VKjjJyU46Ke3pqvLIjfDeG+WTTS//KP9p7ZvaEpzMhAZE/85NCydxw4hjabIcbhdShb3Au60rmFYvmbaSpewrE7cJ0dyV1uHMnrA2E1fcg2mB6jBR3TV1lneSBdZlc/caiho7lywVXE3PyM/kMMYix5+mkiq5JiCAGnHPfEZipWrfg1SP94NaxUdRRs7O7w7vyf7vIovy8iNveLdR5/sixcOSUPnoJL78BbTiqHXkTiRC2wovibq1+BVs1eFi95GsqxSVz+uag+G6TjJloGRakisMzbt0HwYj7ZR33ZB3HJ/821fiYlDZez1kv8+p00nxOgDXoLsxTZRmSHykofagenJ6hJ4myxL0btWxtqrVtrp+Ut+MKulPH1KpMdCFO2BpIc1LmsoSOTyIaYOMEv/SH1Sr7A1g0J/O2eYaLyT7uCIyVdus01Oso28rVG+uHfQ1Md5zehh+AQfnYkWngQ==
+	g4+G2sMLXroszP4gGxZpTBHzxQeZzNrboZR81yEdafN/S2cZFL4V6nEUOUaWmQ/XzO6X3M8ncB2J24F2+FMO8n3MG9rZEoQqQZ2LeULuAwWzraCB8WKLQwgEGXEn0AYXvskYfCJLhHxvXLUZAL/Ck84yhmgsaIK2H+TsTl/UfKOrcQSwpv0MC5tGtSqXwcOjbBAGC7pP8WdK9Vea/2FTzgMDVV7D8kRFTm9cyBgVEpTdVHZBVbv5P3xHNAS7bUvghN9f66Dx0FNwRy1hAKLaxOogqjRiGvduOhmbOYdMUwOBYXKaPdwZBtsNAPCDz0FmHVeX6dka6lB1qxX/bE0Q5pxRgtaNgGjsZ/OoMEj/XdCtkcp8Ny5a9bZT8sy8LpqkV/YutXOwGIYyGfIdlXDcopiGIukEYBcXAD43lwzBc7p1NRm+pFG54KuwCEv+0hdO3wYO8ZetiS8RRZO55UM03ETdXmpXAAJ2e4zsvEUy5EMJvNed8NjN6s3ixPar05BMkX/nXvFqtHhYDyznRriC2vo/CME2QMhqZVUAbEQ2M2O1KngtAjvL6IYEJTRy11z5xKYPx3veEJ3LF/UrXBYMKJydkowUiE8RZf4jxRgNcu1AZMBRvn/OjWUJQlbwrWYI5NUnD4VhhIWzWIT10sPRkUrTYC5JnTJRgyjJtoSH1RRwan0ezAq+6dA0FD6MuzLmKvcWdIBA5VtCdUy29l8BGw==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(261009223027099003)(22082099003)(18002099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261026121527099003)(261021135927099003)(261022075727099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(11063799006)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(10067099003)(261102123227099003)(261022075727099003)(261026121527099003)(261021121427099003)(261021135927099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	8PC4afcBMoNQv31tS+44quEHnxWZVGTvJc+8FlpfANgDTxhgI8o31b5ejozZwdKytjHDxWFl2+ijl88vKRgNWiXCs/YIcc5yf+MuvB/KOXv2KR6uDnXOFEWGezmriPgquX+AuiWcaRTdk3hjwlPiM0yAC50HyHBqS90Bfat9qqhjUS1utR859IPH0OB34sbRCeJKErWrCayqo8t81Ds+Rzzy0ZeE5AmxfrhXD9muafhQmCuFUqH8B1SL2GSN/JNXudZdwCxUUqedq1wvtsfckPtl7RtUM4zkcTp9OCV7BicZ4O7ZyDn9pmKKWhan0F+qrPXzwBpr2YyEMSKyiOriHrHQf0SSLcY7Gg9RRQ63Xh2WWd3aubzb+AyAjwCkKz3l0NmMfwrlN3KXI0fm7cH5nYtj1h88X+xrnsX0I0yn2XbBbpUKAg1e0MVpHtk+zmgY
+	NMSodGPqhf9J+aGa3D9Bg9+fdq9N+hY6zodCGH7EzclUR+bWhzGDZ9mCzW2R9U2pvbZHSmIVhAOCdxActHVLUPHjYbIzWcRjJqJYn5mgLdGnqff0Sxx5ApllHW8gjC29TKBKeNOo2eL4R+vn5xp4MP2fd3mXjgMZReJ8/r7rKO+cWLPdHZM/oGrEVNs6KNr14bTHzD1LtzmrHaSZypSgzNAYqG3swM4lOCxDy4dEnyNlibYWn2Lq57PyapjPov3qZpBNT9g8gf1RzzTCsSTddVk1skyZDOPSwx6FrERuOdSiBekJN1dUlbzHDJsZ57KZKRC7+4VfAldSFdKXfv/vGCHLsC8nTHPOW0EZGqDRp7J4HyNPXrNWL9DVwqMUlM14ITSiSSibxBWSS4YgRCnuns4J6zmsI7aJkJ14d8ufq4/UJ9+K3sMVAaf49Usynjw+
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:49:15.0996
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:49:17.7500
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6703ede0-4227-4be3-b6ad-08df4f7736f3
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8845ea1e-ed2d-4f29-66e7-08df4f773888
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	CH2PEPF00016D4B.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7834
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPF12042BF6F
 
-From: "Nikhil P. Rao" <nikhil.rao@amd.com>
+Reports FEC statistics totals and an 802.3ck FEC histogram. Per-lane
+counts currently aren't supported. Every counter reported here comes
+from the RS decoder, including fec_corrected_bits_total despite its
+name, and the only histogram format firmware produces is the 16-bin one
+from RS(544,514), so nothing is reported unless RS is the active FEC
+mode. The only devices whose firmware reports the histogram do not
+support RS(528,514), so RS on those devices is always RS(544,514).
 
-ionic_get_fecparam() maps config.fec_type onto the ethtool FEC values
-with a switch that assigns both fec->active_fec and fec->fec in each
-arm.  A later patch gives the two fields distinct sources, which would
-mean duplicating the switch.
+These are physical port counters, so virtual functions are skipped the
+same way ionic_get_link_ext_stats() skips them, rather than reporting the
+port's counters as if they belonged to the VF.
 
-Move the mapping into ionic_fec_type_to_ethtool() and call it once per
-field.  Read config.fec_type once, as the switch did, so the two fields
-cannot be filled from different values while firmware rewrites
-port_info.
+The reporting of these statistics is gated by DEV_CAP_EXTRA_STATS and
+checks for IONIC_STAT_INVALID, since only the newest devices support
+reporting all of these stats. Older devices can only report some of the
+statistics or not at all, and so the output will properly exclude those
+unsupported statistics.
 
-No functional change.
+The firmware writes these counters by DMA while they are being read.
+Use READ_ONCE() to ensure that the IONIC_STAT_INVALID test and the store
+see the same value. Counters are still read one at a time, so the set
+reported can span more than one firmware update.
 
+Co-developed-by: Nikhil P. Rao <nikhil.rao@amd.com>
 Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
 Signed-off-by: Eric Joyner <eric.joyner@amd.com>
 Signed-off-by: Brett Creeley <brett.creeley@amd.com>
 ---
- .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 38 +++++++++++++---------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+ .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 86 ++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
 
 diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-index 0627e4e171a8..9f0af298c8db 100644
+index c25483134b93..8f316d1ed9f2 100644
 --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
 +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-@@ -424,28 +424,36 @@ static int ionic_set_pauseparam(struct net_device *netdev,
+@@ -465,6 +465,91 @@ static int ionic_get_fecparam(struct net_device *netdev,
  	return 0;
  }
  
--static int ionic_get_fecparam(struct net_device *netdev,
--			      struct ethtool_fecparam *fec)
-+static u32 ionic_fec_type_to_ethtool(u8 fec_type)
- {
--	struct ionic_lif *lif = netdev_priv(netdev);
--
--	switch (lif->ionic->idev.port_info->config.fec_type) {
-+	switch (fec_type) {
- 	case IONIC_PORT_FEC_TYPE_NONE:
--		fec->active_fec = ETHTOOL_FEC_OFF;
--		fec->fec = ETHTOOL_FEC_OFF;
--		break;
-+		return ETHTOOL_FEC_OFF;
- 	case IONIC_PORT_FEC_TYPE_RS:
--		fec->active_fec = ETHTOOL_FEC_RS;
--		fec->fec = ETHTOOL_FEC_RS;
--		break;
-+		return ETHTOOL_FEC_RS;
- 	case IONIC_PORT_FEC_TYPE_FC:
--		fec->active_fec = ETHTOOL_FEC_BASER;
--		fec->fec = ETHTOOL_FEC_BASER;
--		break;
-+		return ETHTOOL_FEC_BASER;
-+	default:
-+		return 0;
- 	}
++#define IONIC_FEC_STAT(dst, src)			\
++	do {						\
++		__le64 __val = READ_ONCE(src);		\
++							\
++		if (__val != IONIC_STAT_INVALID)	\
++			(dst) = le64_to_cpu(__val);	\
++	} while (0)
++
++static const struct ethtool_fec_hist_range ionic_fec_hist_ranges[] = {
++	{ 0, 0},
++	{ 1, 1},
++	{ 2, 2},
++	{ 3, 3},
++	{ 4, 4},
++	{ 5, 5},
++	{ 6, 6},
++	{ 7, 7},
++	{ 8, 8},
++	{ 9, 9},
++	{ 10, 10},
++	{ 11, 11},
++	{ 12, 12},
++	{ 13, 13},
++	{ 14, 14},
++	{ 15, 15},
++	{ 0, 0},
++};
++
++static void
++ionic_fill_fec_hist(const struct ionic_port_extra_stats *extra_stats,
++		    struct ethtool_fec_hist *hist)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(extra_stats->fec_codeword_error_bin); i++) {
++		__le64 val = READ_ONCE(extra_stats->fec_codeword_error_bin[i]);
++
++		if (val == IONIC_STAT_INVALID)
++			return;
++
++		hist->values[i].sum = le64_to_cpu(val);
++	}
++
++	hist->ranges = ionic_fec_hist_ranges;
 +}
 +
-+static int ionic_get_fecparam(struct net_device *netdev,
-+			      struct ethtool_fecparam *fec)
++static void ionic_get_fec_stats(struct net_device *netdev,
++				struct ethtool_fec_stats *fec_stats,
++				struct ethtool_fec_hist *hist)
 +{
++	struct ionic_lif *lif = netdev_priv(netdev);
 +	struct ionic_port_info *port_info;
-+	struct ionic_lif *lif;
-+	u8 config_fec_type;
- 
--	if (lif->ionic->idev.port_info->config.an_enable)
-+	lif = netdev_priv(netdev);
-+	port_info = lif->ionic->idev.port_info;
-+	config_fec_type = port_info->config.fec_type;
++	u32 active_fec;
++	u32 fec;
 +
-+	fec->active_fec = ionic_fec_type_to_ethtool(config_fec_type);
-+	if (port_info->config.an_enable)
- 		fec->fec = ETHTOOL_FEC_AUTO;
-+	else
-+		fec->fec = ionic_fec_type_to_ethtool(config_fec_type);
- 
- 	return 0;
- }
++	if (lif->ionic->pdev->is_virtfn)
++		return;
++
++	if (test_bit(IONIC_LIF_F_FW_RESET, lif->state))
++		return;
++
++	if (!(lif->ionic->ident.dev.capabilities &
++	      cpu_to_le64(IONIC_DEV_CAP_EXTRA_STATS)))
++		return;
++
++	port_info = lif->ionic->idev.port_info;
++	if (!port_info) {
++		netdev_err_once(netdev, "port_info not initialized\n");
++		return;
++	}
++
++	ionic_get_fec_modes(port_info, &fec, &active_fec);
++	if (active_fec != ETHTOOL_FEC_RS)
++		return;
++
++	IONIC_FEC_STAT(fec_stats->corrected_blocks.total,
++		       port_info->extra_stats.rsfec_correctable_blocks);
++	IONIC_FEC_STAT(fec_stats->uncorrectable_blocks.total,
++		       port_info->extra_stats.rsfec_uncorrectable_blocks);
++	IONIC_FEC_STAT(fec_stats->corrected_bits.total,
++		       port_info->extra_stats.fec_corrected_bits_total);
++
++	ionic_fill_fec_hist(&port_info->extra_stats, hist);
++}
++
+ static int ionic_set_fecparam(struct net_device *netdev,
+ 			      struct ethtool_fecparam *fec)
+ {
+@@ -1206,6 +1291,7 @@ static const struct ethtool_ops ionic_ethtool_ops = {
+ 	.get_module_eeprom_by_page	= ionic_get_module_eeprom_by_page,
+ 	.get_pauseparam		= ionic_get_pauseparam,
+ 	.set_pauseparam		= ionic_set_pauseparam,
++	.get_fec_stats		= ionic_get_fec_stats,
+ 	.get_fecparam		= ionic_get_fecparam,
+ 	.set_fecparam		= ionic_set_fecparam,
+ 	.get_ts_info		= ionic_get_ts_info,
 
 -- 
 2.53.0
