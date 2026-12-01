@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157383;
-	b=Sapd6qGbgki1IFSNHOKUXS8UYm97hyDbb3XNFAitey8Wix2HHUSYpvrHXXT/Bzxk443M
-	 4ntMQTmkcWXIEj89a2Sl+YdVJg8xWqS2Xfuv/892lAjsWSJWZgct9qCz5Ytxmj2B41i0u
-	 DD9wl3+vTCHchBuJBMV5JCC7PGGpxFNIGVCWCqdNXYHN59h0X35x+inax8Q7v/ra/vSTM
-	 N0dOWIgEs/f5xzA6X0xxkQ0UpoOE/GdFWeOQUYag9SlR5MU68cfFaRi2C/9lrd0QlNzuC
-	 dtTHDpiEyTcP91FF5mOn79BAmP5WPa6KeGRTDnxrOl8KzJKOT+lHeuEQsVD4v9YM8Lw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157383;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796157480;
+	b=MM0EsEfDF1BGnBG7+pqo42aV+GtJIUz+9Ct7+NNQ4LCWStQf3ZScr/FHXUBGwAfV+t2W
+	 Fw9gTHN7TMcQVRa8xmuV+WbFB6SZww8fyxvrMo+Gl89xaKuVQuKxGYrBI5RHmfXhzHPfN
+	 gZFWE3AVgp49EUF7izlwZcd8akCI3j/SA1g/VPOIIEDtUjLE9jzDUsoDRUfd9GJncHhaF
+	 92wNadSz+J0mXhfCk/opzs9TpfkUO+3bl2G6ogR/EVta1VVlW+thEFuAeRu7+a4rYdlID
+	 HZPWqkH7Nttz+LpOyojD39WUDExoI91H0vzTu9mIAQDcL+NePeWbsdBqdCdixn1/FVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157480;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:From:Date:Subject:In-Reply-To:
+	 References:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=cgsDYilHEeioRNERz4vFwdvAjY5RLOOqOhDdy0nXptk=;
-	b=xjEk47jms9h6MgY5teAJ5puSfECgs1aKirVlFAyuC8xtwoxTM18uoFWS88zgBsfG3rl7
-	 HFW2InP3+0WrFNAtsQcBOzpMR6pUh5hI+SbrnvYnJ3BGFBIr7OILSVjlsz3sy+IcKW2iy
-	 dNMb5ljWXQBhaZ7SzrUF0fpnIl2SwJpPaM5Hz4cYwz4zCe/o3nqnuNuIgPkLdiL8/f5MA
-	 kNDZU6ecll5Z6V//3WO9w0uumU5q9kuO00kyiyOLqziPG5fw4wguKCeJ2zBmFFD4cLuy4
-	 mCbpjveBo8Ek76Xk+Hv43Ee0AN5ZxUVMI1wAcWWiOvrCtRiWNxEtuPg5GUEr8vmJGzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=bE4CJs23;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=+uzDH4CkD65Gi9BBa0OJoDf138ZoGLrXyYPr041HsBM=;
+	b=ZOQKt/Kse2YFfm/N/sW9W33UhBY7knHg/w7mXrZ03oghoh/DV/+Sjd9r9IHevUaO+fQR
+	 6ga3zfRHokHX6KSataLz9g8a7hwcZeCrYpJKJRR2dPTxcBmHjjBQoNdfFcjOjNe/dLetN
+	 jQ4776dF3hUAjHXd1pq7Gcv/qabHxJWGqnnQAx7iGfOS9yPUljaVhH0xnuC/41jt4cVy/
+	 2iEAKOEo082A9NiA+EJmFVg7T1cg7kx/MLRueAJ/tIPEicUm+Feb0htkLPmXHyLEnel4i
+	 61D6yl3n7DWQitzrWKbWutPH28SBKTm45LELTlDr6i83xOxGscSF6E3Br0wI/1zWPVg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gd3FYnkr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2713D606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:38:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gd3FYnkr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796157480;
+	b=RulC0WvOR3TebB3lUHN1vKBUbpGSaZ99VBWTQbdEP0vneNYVMg5agugNYCyEFbtGYMVn
+	 9x7Oj6C8Vt4+vc81BTOwIbB4De0qucZqmtzpS/28SwmoQHQX9lNhl8rSI9/wD851JNrDj
+	 v3DFJADS626waApN+KCqVnRmNE5fk2iVN3Geaqkm6CPlGw3AlERVDdcg9WatX974fw64g
+	 LgvTOP524osBMosjaOd6nWaBPyjMRHYFZL3Vot8g/tsqrO6jhqc2Li9pIUYE/HWFBeo3z
+	 8JdyUzVklCC85ouagJWb1p9Fa5R1/kSEEvj0elcUTkTzojSCEr/aHtOR/W/3sumNe7w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796157480;
+	h=DKIM-Signature:Received:MIME-Version:Content-Type:Message-Id:
+	 X-B4-Tracking:X-Change-ID:From:Date:Subject:In-Reply-To:References:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+uzDH4CkD65Gi9BBa0OJoDf138ZoGLrXyYPr041HsBM=;
+	b=KmR+j+b9/yYpJ2SLvzPzu+AcKGpLC9GX44bNj3MjXGyxKOTYEEUs2Z62FhL0/Mbw5AaM
+	 UBwY7/iD1h7QyZSd7ksl50UTh/a2xwyZHLHnSyZe6yCYjdf4Ov1BI32jjCxcO2YUP5Gl4
+	 ZhyoYfK7uF9V+K5IW3lAtlBnUvNTRDSspsPT7WdIk8CPaLVhq6jfKANx7ID5DCoLJ10gT
+	 BtEhnMdyV7QB4FmkFuMw0pk5m1UPv9QKR5yIJX5bgTeahHxE8B6v8gLBbOET80zg9yz7d
+	 xWmakihnqJJNZ8ufG4utElyD7eBzyx37o+dcOoAUPOLsUO7h5uOLMrxHe5QvLn5/QNQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5F8606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 20:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E5F8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=bE4CJs23
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e3b22e971so6319200f8f.0
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 12:36:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796157381; x=1796762181; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cgsDYilHEeioRNERz4vFwdvAjY5RLOOqOhDdy0nXptk=;
-        b=bE4CJs23ptqpmPADmmtwaAJnBzINTfFRtenOPfRQHyu/tHeJcJGuLEPlRCEQs/oJHx
-         9Ng56FRqGoLL3uF3qC2IlxWJW8pW6nZAz5tr5pfTR/HGHzWqtEylNU+1xTSWlUNSbx6B
-         +vD9G4dA1f4WTdtNUWMNIvgRCNowpgEVS6mRafB9b1qQdyETS3/JtM6l0Mn5D2T05ogA
-         ZoWFwI4WrG2pqEYawEAM6AgmKpNmr95n8ve4lYHgUeOdtDn+JkyiTALr8CQJ9KAvlpXv
-         QyQ2o/f5CBKO2gJMeC1LKPkdzdlY+I4WzmXsrDbS4+GWe5bie2P/1VhCWraT0x4PvoDh
-         TklA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796157381; x=1796762181;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cgsDYilHEeioRNERz4vFwdvAjY5RLOOqOhDdy0nXptk=;
-        b=oMLHvE7yNZwZBfXqNgzBrQ/NLZGpOWp/ZAHkODBeBRPCvuEacOcew/DYdohm6jXRr8
-         fybr7zRvVwidYFoVHE5eJPpPSYOuI+RUzmhE29b9WFICv6WX1Ef4EMvYWutfNgFrGU9P
-         oYThbZPjTVc8dG0gX0xRaQ5iauB46C52OZgSz00k44mI1rub5KEhOnn4GfUWxWqqVOyc
-         PCm+K3ST4c20EUVym6cjgjopclXm9T6YF2tJVjYDN0pORzCwswVxVqzag8rVYLgFwFhN
-         KaORIItDFfkcgEFhoZmnmbyfq2TOOLIDW1VtlqY3VJ1UyHgElAIZxiNg1+jtX5pISpnL
-         WCXg==
-X-Forwarded-Encrypted: i=1; AL+hErHYJ26GPfTW3dW7KAZKj8mHC9KqNGBi5nQyMKG29cUDGlsdUHmX0VhqgLy/+eH0CG5okrwHu/E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/T+evLGYpVdyYcq0262WmmxZzocpiVWA8noMiaBTgnCbROyfB3
-	AVH+fq3yxjJyYOXk8EG9GKB2pNZ3bC4weRFFMz+V2cxLtElcxD3m+sY8bmhcaN5xz3s=
-X-Gm-Gg: AZFdTZfY+ew3BZocGn7Lk9XMqmxvR6cKiaBJVJKm7YKHFF4Lh6QNcBqhRkyEJiuyJmP
-	FsyFR1UOBG8v4D1Ushb54AJdWKwSdLMGV1I8ZoPZND9tcdJBP4uvAB4top7PdlMGwwizRs7bBvv
-	BM488EysDkzM+ANkxgtBcL2Eac1pTL7OcCtjSp4D/Wq4L7hc8endOYxZCGWaV2kH46Syc8BwuQ5
-	BqSjUC6Eu9J245g7HOwVKNnXO/4jE+0VuIWcGO2YnFjP31XMK+xsCGmCfgFuOofgFSnqmLL0xOy
-	DCN8XqD6QhVbKyoZW96/iWEvhQX3ZV4We2Sv1KXgjrtsV0/QOC23ExWLkN65LIdjhFjsZCBhGkP
-	l3Dtes7o1/sm7HfKFQnOTr/Svmqd8hAt66uspWzuZdsLqWLmThAl723a7LgCyZI3GMmAmdvsM7y
-	OJrCLjBH8fC6zwSf71rN7YUCC5sfcGgJv8xSbPTrlO64DEF+yU2mWl8BFsclXoRcKzBY9EU1EVa
-	+m84xLUfFije5lC+8PgQ2f0NOqKSIWC041OK+aaDUPv9cH+xJlhWpDylGbnBh3IpJ33NC+jR+RS
-	hIpLAU0TdKSfpsTnuFEfEYCiwEqX2jomszjKVM7bG3hLKYp5DPI=
-X-Received: by 2002:a05:6000:2902:b0:4a4:f208:6a46 with SMTP id ffacd0b85a97d-4b58a524c2fmr63538275f8f.13.1796157380327;
-        Tue, 01 Dec 2026 12:36:20 -0800 (PST)
-Received: from localhost (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4ab6a67f1b2sm67605501f8f.25.2026.12.01.12.36.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:36:19 -0800 (PST)
-From: Nikolay Aleksandrov <razor@blackwall.org>
-To: bpf@vger.kernel.org
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Martin KaFai Lau <kafai@fb.com>,
-	Joe Stringer <joe@wand.net.nz>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH bpf-next v2] bpf: orphan prefetched sk on skb_do_redirect
-Date: Tue,  1 Dec 2026 22:36:18 +0200
-Message-ID: <20261201203618.3146031-1-razor@blackwall.org>
-X-Mailer: git-send-email 2.47.3
+	by smtp.kernel.org (Postfix) with ESMTPS id 7EF011F00893;
+	Tue,  1 Dec 2026 20:37:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796157479;
+	bh=+uzDH4CkD65Gi9BBa0OJoDf138ZoGLrXyYPr041HsBM=;
+	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
+	b=Gd3FYnkrBsv7/ywabgGMzLRt462UEyHMmKXYr/oprPjOpRixICdL0Yb1Eb7SohEqC
+	 dh6g1XMefoh5HuuS1lKxpKipTMgDp+93+gQ1ucqQlXBZ12KX6BehN+Q2gKGwlSQPK0
+	 SW8W5wJCoHsVMXsBinWcFCgd6vx7vqdOo5D7nPizI6cDw1xnPzgu1rMJFNA/lfGl1S
+	 2x8BYNdLcMMEcBvvsLRd5B27nrqd7bemGnXm6hJ5HZ/5bhhgj2S1cj8Lunz/pLNbMp
+	 WPxGpr5xMq+tXuQhR7l1t5rbijk0lEMLgMHwMWyD58SL0qGP/UfUUgEcYEchfJZyHV
+	 8M9sHX3vVFmnQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0D4D74F0A7;
+	Tue,  1 Dec 2026 20:37:59 +0000 (UTC)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,95 +80,130 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-ktls-recwait-v2-1-12d374acc0ae@certik.com>
+X-B4-Tracking: v=1; b=H4sIAAVyDmsC/yWMSw7CMAwFr1J5jSUSBFG5CmLhJIYaqgTF4SNVv
+ TsJLGf03iygXIQVjsMChV+iklMDuxkgTJSujBIbg93agzHW4b3OioXDm6QiOed24z6YSCO0y6P
+ wRT6/3AkSVzj/pT79jUPtoT7zpIy+UApTV8op1pxn7B7W9Qth0mYylQAAAA==
+X-Change-ID: 20261127-ktls-recwait-a777395c1da9
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Tue, 01 Dec 2026 20:37:45 +0000
+Subject: [PATCH net v2] tls: avoid recursion in tls_rx_rec_wait()
+In-Reply-To: <20261127-ktls-recwait-v1-1-81155599e61e@certik.com>
+References: <20261127-ktls-recwait-v1-1-81155599e61e@certik.com>
+To: netdev@vger.kernel.org
+Cc: John Fastabend <john.fastabend@gmail.com>, 
+ Jakub Kicinski <kuba@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, security@kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796108805; l=3681;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=W1dw1HRURDLpJqoyRghdOrlHgY23pLvFQfccEvB6uJY=;
+ b=1rOYFjuaKj9AK8iAE3cFWpKXr0NL0Uzz7m+I61I2KDpTFzaWeGivZALqVUIN8H0GsHXPD1fxP
+ /kv6Qvo1y1LDLsnnnIn9ZxG2h/fRHpYKOIbd/q88bgBCWNRfYf/vpB0
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
+Content-Transfer-Encoding: 7bit
 
-From: Daniel Borkmann <daniel@iogearbox.net>
+From: Dickson Wu <dickson.wu@certik.com>
 
-A prefetched skb socket can be an RCU-borrowed listener or a SYN-cookie
-request carrying a borrowed listener. Redirects can retain the skb past
-the RCU section or carry it into another netns. Orphan prefetched skbs
-before redirect so later processing can't use a stale socket.
+When a ready record disappears from the TCP receive queue while the
+socket lock is released, tls_strp_msg_load() returns false and
+tls_rx_rec_wait() retries by calling itself.
 
-A socket assigned with bpf_sk_assign is no longer kept across
-bpf_redirect, including BPF_F_INGRESS redirects, so the receiving
-stack performs a regular socket lookup as with tcf_bpf_act.
-Programs that need the assignment can make it from tc ingress on the
-redirect target which runs after the skb is queued.
+The wait-queue helpers receive a pointer to a wait entry on this
+function's stack. The compiler cannot tell whether they still have
+that pointer after the entry is removed, so it keeps the stack frame
+when the function calls itself again. GCC 14.2.0 and 15.3.0 and Clang
+19.1.7 and 20.1.8 all emit a call on x86_64 defconfig with CONFIG_TLS=y,
+both with and without KASAN. Each retry adds 128 to 288 bytes to the
+kernel stack.
 
-The problem was found during reviews of patches that add bpf_sk_assign
-egress support and is very easy to hit, here's one way:
- - TCP SYN arrives at tc ingress
- - bpf_sk_assign attaches the listening tcp socket
- - bpf_redirect sends the packet via iface egress
- - The listener closes while the packet is still queued
- - Releasing the packet accesses the freed socket
+A local user can keep draining the queue with TCP_ZEROCOPY_RECEIVE while
+a reader waits and overflow the kernel stack. With CONFIG_VMAP_STACK
+that hits the guard page and panics.
 
-A resolved trace looks like:
- [   24.345648] BUG: KASAN: slab-use-after-free in sock_pfree (include/net/sock.h:2295 include/net/sock.h:3047 net/core/sock.c:2865)
- [   24.345657] Read of size 1 at addr ffff88810cdf1a12 by task swapper/2/0
+Go back to the top of the function instead, as suggested when the
+retry was added, resetting released and ret to what the recursive call
+used.
 
- [   24.345663] CPU: 2 UID: 0 PID: 0 Comm: swapper/2 Not tainted 7.4.0-rc4-g7cd8495c0f16 #1 PREEMPT(full)
- [   24.345666] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
- [   24.345669] Call Trace:
- [   24.345672]  <IRQ>
- [   24.345676]  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
- [   24.345681]  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
- [   24.345684]  ? sock_pfree (include/net/sock.h:2295 include/net/sock.h:3047 net/core/sock.c:2865)
- [   24.345693]  kasan_report (mm/kasan/report.c:595)
- [   24.345697]  ? sock_pfree (include/net/sock.h:2295 include/net/sock.h:3047 net/core/sock.c:2865)
- [   24.345701]  ? ip_rcv_core (include/linux/skbuff.h:1330 net/ipv4/ip_input.c:601)
- [   24.345704]  sock_pfree (include/net/sock.h:2295 include/net/sock.h:3047 net/core/sock.c:2865)
- [   24.345707]  skb_release_head_state (net/core/skbuff.c:1167 (discriminator 8))
- [   24.345711]  sk_skb_reason_drop (net/core/skbuff.c:1187 net/core/skbuff.c:1203 net/core/skbuff.c:1242)
- [   24.345715]  ip_rcv_core (include/linux/skbuff.h:1330 net/ipv4/ip_input.c:601)
-
-Fixes: 7ae215d23c12 ("bpf: Don't refcount LISTEN sockets in sk_assign()")
-Fixes: 9aa1206e8f48 ("bpf: Add redirect_peer helper")
-Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
-Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
-Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
+Suggested-by: Paolo Abeni <pabeni@redhat.com>
+Link: https://lore.kernel.org/netdev/b3a83032-8ed4-4d5d-9df9-6dbd02acac1c@redhat.com/
+Fixes: 6db015fc4b5d ("tls: handle data disappearing from under the TLS ULP")
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
-v2: - target bpf-next (Alexei)
-    - use Daniel's original patch that orphans all prefetched sockets but
-      orphan before peer redirect and adjust the commit message,
-      similar change was also suggested by Alexei in v1's review
+Changes in v2:
+- Order the local declarations from longest to shortest.
+- Explain why the compiler keeps the wait entry's stack frame.
+- Report GCC 14/15 and Clang 19/20 results with and without KASAN.
 
-v1: https://lore.kernel.org/bpf/20261130182424.2879469-1-razor@blackwall.org/
+Tested under x86_64 UML (VMAP_STACK, 16 KiB stack, PANIC_ON_OOPS) with a
+small UML-only change so the guard page hit gets reported, networking
+code otherwise stock:
 
-For Sashiko and the other bots since they will complain:
-- Classic mirred redirects, bridge and OVS forwarding and tunnel
-  decapsulation can also queue borrowed assignments or carry a prefetched
-  socket across namespaces. Those paths need separate handling.
+- Stock and with the patch reverted: an unprivileged process (uid
+  1000, also tried as uid 65534 in its own user and net namespace)
+  draining a waiting kTLS reader with TCP_ZEROCOPY_RECEIVE hit the
+  stack guard page within 50 retry cycles under KASAN, and within 100
+  cycles on a non-KASAN GCC build.
+- Patched: the same driver completed 5000 drains, up to 743 in a row
+  inside a single recvmsg() call, with no panic.
+- Blocking, non-blocking, MSG_WAITALL, MSG_PEEK, a 4 MiB transfer and
+  EOF on close behave the same on stock and patched.
+- W=1 build of net/tls/ is clean.
 
-CC: David S. Miller <davem@davemloft.net>
-CC: Eric Dumazet <edumazet@kernel.org>
-CC: Jakub Kicinski <kuba@kernel.org>
-CC: Paolo Abeni <pabeni@redhat.com>
-CC: Simon Horman <horms@kernel.org>
-CC: Alexei Starovoitov <ast@kernel.org>
-CC: Martin KaFai Lau <kafai@fb.com>
-CC: Daniel Borkmann <daniel@iogearbox.net>
-CC: Joe Stringer <joe@wand.net.nz>
-CC: Kuniyuki Iwashima <kuniyu@google.com>
-CC: netdev@vger.kernel.org
+The tls module has to be built in or already loaded, since an
+unprivileged TCP_ULP setsockopt won't autoload it. A reproducer is
+available if it helps.
 
- net/core/filter.c | 3 +++
- 1 file changed, 3 insertions(+)
+This was found and the fix prepared with AI coding tools (OpenAI Codex
+agents, with review by Claude). I went over the analysis and the patch
+before signing off.
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index ea20fd2be65c..b87e99ec7441 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -2565,6 +2565,9 @@ int skb_do_redirect(struct sk_buff *skb)
- 	ri->flags = 0;
- 	if (unlikely(!dev))
- 		goto out_drop;
-+	/* redirect may outlive rcu protection for a prefetched socket */
-+	if (skb_sk_is_prefetched(skb))
-+		skb_orphan(skb);
- 	if (flags & BPF_F_PEER) {
- 		dev = skb_get_peer_dev(dev);
- 		if (unlikely(!dev ||
+ net/tls/tls_sw.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+index 226e0f1..17d39d5 100644
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -1101,12 +1101,13 @@ unlock:
+ static int
+ tls_rx_rec_wait(struct sock *sk, bool nonblock, bool released, bool has_copied)
+ {
+-	struct tls_context *tls_ctx = tls_get_ctx(sk);
+-	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);
++	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_get_ctx(sk));
+ 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+-	int ret = 0;
+ 	long timeo;
++	int ret;
+ 
++retry:
++	ret = 0;
+ 	/* a rekey is pending, let userspace deal with it */
+ 	if (unlikely(ctx->key_update_pending))
+ 		return -EKEYEXPIRED;
+@@ -1167,8 +1168,10 @@ tls_rx_rec_wait(struct sock *sk, bool nonblock, bool released, bool has_copied)
+ 			return sock_intr_errno(timeo);
+ 	}
+ 
+-	if (unlikely(!tls_strp_msg_load(&ctx->strp, released)))
+-		return tls_rx_rec_wait(sk, nonblock, false, has_copied);
++	if (unlikely(!tls_strp_msg_load(&ctx->strp, released))) {
++		released = false;
++		goto retry;
++	}
+ 
+ 	return 1;
+ }
 -- 
-2.47.3
+2.43.0
+
 
