@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131581;
-	b=MNx3LAGwtQTfAbVQvApNa+v5tHlPayIn0dC9ZjyaMRtXVEntkPrjbTt0J60Pgav4Snpd
-	 dk8De5MPquJBHtLdHJTIgg9g1VWfBEdotDEhSkQRepR1DnphX/Guv2Gw0uTDYfFu22zUv
-	 8O7X2ZGHzFChxMVxYOCl+u207TxspKDb5zTtoqiHNvZjhT4NFoSMv7hGfua/CxIpf+ZrR
-	 KUYw1kGvqcOh1kbytk+GvTR/z9x1ObDIat4wpAu+edQmoqklso7n3yD87RbwY68hHmxbP
-	 pOMQsQ79QV1FwA6Kq+/VqSOttcS1ElGyDaoWfnwpxRCQ8RkHeygR0shPFB/5yGTDhNA==
+	t=1796131653;
+	b=5SvuFpfMcVjr3UWexqaglnJlyfO6NlccL9DI8yVrvFfo6kPPvqbTPDW/caxxwYicGB8d
+	 c5axLpzEydvgSvZ0ZTNjdjGo+Ue9dCkZO++E/2XFTyJFBnLzyCSbzc2Gd7rN8QFPf5tNd
+	 DjvqKflegYDj1jpadFys9ygHagK0PDlPE4r8fL1k0aBEOLSa7bZ6rrqSfVJ8sz9528GUe
+	 zUKBjh4QtaIw1Fa8eSFM9uYqGSsuVzkgvW+fv2z141YvRXRlCWV4Nfs5A5STSbw0X1pzS
+	 xWCqLmSNL7qUkHpVG4FPbHaNVAGOGSmvi6snkMH66KvFcXvW/sswOav4CgyolMNkJfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131581;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=KS96HcN0cp6Ak3rpHZGQ2zHtHCULt+6KccFteCRwYAs=;
-	b=OrRrUT2X7pFOBouO4ncVpV22k7tbntnXnEAwRWoO8C+byVNf9nVEPFZCK/UYV5Bd7kHJ
-	 EztdgsrldM/PIAUF2uzMok1aPezLe8zdJnaQJtTyCzeWgIBUm6vCKqh9gNGxnZP7u+L1F
-	 CjEFDqTU+RdtmBVD3OS/tnOEZ5RU+kRatzfzEG9Ay9VbMYWj1/osteCLuY43W4fROo0+K
-	 0RycQACjzdjnWkDjVGBg4IHtxsbAOfhV2zKXRMvCybrUJkFdUDCBu0+ru6Thd/L6IW1d8
-	 vA4KJm/Ew4GyYXxuYLzR2u0fMcquGDsD0ZS1Tke38pCWsZrQ6K9w7YC/JsIhY3i3I5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131653;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:
+	 X-Spamd-Result:X-Spam-Score;
+	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
+	b=vn54gjzKoGnC+ydOM3Ov3OFciwgtvOj+qrZnALq13/3TpPAItEHCmrBYGajGbHiUyPvU
+	 HXTQIS1wdvxF9eZjHPyx40doh/bDsjqwDcLhRNp0RCvHC6Lviwn818mFb9bE8Tc732NMH
+	 u2YSoWm1jGvjPnEPh9gsfL3f9Sa5yrgqi9dLF+qQVzppgSgiw6g4IaTXfVaz8ytuQMdeM
+	 mgk13ubU1YoAPriX5RRnVmR9UWeV3wBAsCgaX3j8oH0y096Qf7b/3wm4XAHgq50yKu1Jd
+	 wG9DIxoxsm322wzDqodjvEaS5kB6KNiRGx0VqzIzUGmTzYZtoyBWorEZqaTERmLKIXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYzCQwN7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ynyDDNtG;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/UtRF3v6";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ym5UI58c;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5qjpEdi4;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DD5606A31A;
-	Tue,  1 Dec 2026 13:26:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0017606A31A;
+	Tue,  1 Dec 2026 13:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0017606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYzCQwN7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4F771F0089A;
-	Tue,  1 Dec 2026 13:26:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131580;
-	bh=KS96HcN0cp6Ak3rpHZGQ2zHtHCULt+6KccFteCRwYAs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NYzCQwN7HDhqg22CyfogoQgtpvFi4djiiBy4ApdxD+tZNTklzveMVwnecpoiKbFU4
-	 3SnSUvrFHon/Jevo2gtKMACrstd6QicK//v9XQPxAHeO2g5bDcuN+AAVhviuQUEPgJ
-	 ujybgYSi/JcvHrrGMDWBgUvF4YMbi+CW4hYDxu/Jz03kWBRLIeh852jAPkY0X4WQIS
-	 dGHKiPo17lZ1/Z8l5ZQeAG9jjzWezV7BOFqahS9aGDKkqbIirUZulIIMa0S/kgjAB7
-	 WDhTawCSafd7TBinrIGl6RlU8Q45dpl/q8wpi3+jCeSZarsT8W4mLIARn6vMLpADUF
-	 +mCNQv0MsAKOQ==
-Subject: Re: [PATCH net-next v2 2/2] net: dsa: realtek: rtl8365mb: offload ETS
- strict priority scheduling
-From: netdev-bot+sashiko@kernel.org
-To: o.rempel@pengutronix.de
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, linusw@kernel.org, luizluca@gmail.com, andrew@lunn.ch,
- olteanv@gmail.com, alvin.sipraga@analog.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kernel@pengutronix.de
-Date: Tue, 01 Dec 2026 13:26:19 +0000
-Message-ID: <179613157942.3146.15452909686182465491@kernel.org>
-In-Reply-To: <20261130-rtl8365mb-ets-strict-v2-2-9639f6f40499@pengutronix.de>
-References: <20261130-rtl8365mb-ets-strict-v2-2-9639f6f40499@pengutronix.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ynyDDNtG;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/UtRF3v6;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ym5UI58c;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5qjpEdi4
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2C67E22201;
+	Tue,  1 Dec 2026 13:27:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796131643; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
+	b=ynyDDNtGHYwKmUNSxIb/z3TwqX1APo0tjH7yTnGiybohci5qJIAUNDjU3oNbqCYl/HtlNK
+	c+CVNe2N+FJ9YgWC9vkI8ZIU+EjKnIV+xWYO2YSM4ga9xY6FiIUJy9+5FyQlkFqHEkZisN
+	L/xDf98U7iXsrbsyuHn+satbe9TcFFI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796131643;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
+	b=/UtRF3v6zi1GtjpNhLP1lZ7S7sCi0Qfr2eJWUV/9gVhiq9ngkHlemTMSkm65nXYUJDDBro
+	5AwqOecKGdpZK7DQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796131642; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
+	b=ym5UI58cFn8zfHS8G5qnjAHztntCcJTX5HljmNUYUy3twc6JHJVObyhtPzDtQeEfv6X78Z
+	OVAo6ssabHgSjs+Up3Se/SiUUuQoB+eXIWRp/OBFUzyPyqPSgv+GvD5m6MozYFpB2SQgj7
+	uQJMy91lxtc2Yt5xfv2T7XjxBTf5lhU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796131642;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ULio8gjqpLFnwQ4gNDfhfIrxS57ohOurSyiJ/BOGM0M=;
+	b=5qjpEdi4HDLbI7JdO+CTQ+lyAsZ4b7bTyflqEcXRWlG34N/nWcUhfkNVotFweNAmYC+wiX
+	msx3HdVitdrFFSCQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BFE8E133F6;
+	Tue,  1 Dec 2026 13:27:21 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id loMnJTnLDmuhDQAAD6G6ig
+	(envelope-from <hare@suse.de>); Tue, 01 Dec 2026 13:27:21 +0000
+Message-ID: <cedc9575-8f31-4bfc-8274-c02cbefb131d@suse.de>
+Date: Tue, 1 Dec 2026 14:27:21 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,194 +106,282 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+To: Sabrina Dubroca <sd@queasysnail.net>,
+ Martin Belanger <martin.nvme.dev@gmail.com>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Martin Belanger <martin.belanger@dell.com>,
+ Daniel Pereira <danielmaraboo@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <aw6-EhjhIh5TuHIt@krikkit>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[23];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[queasysnail.net,gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[gmail.com,kernel.org,davemloft.net,redhat.com,lwn.net,linuxfoundation.org,infradead.org,vger.kernel.org,lists.linux.dev,lists.infradead.org,wdc.com,dell.com];
+	MID_RHS_MATCH_FROM(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Score: -11.79
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hey Sabrina,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+(hope you've recovered now; good to hear that you are back)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 12/1/26 1:31 PM, Sabrina Dubroca wrote:
+> 2026-11-09, 07:14:01 -0500, Martin Belanger wrote:
+>> Hi Sabrina,
+>>
+>> On 11/6/26 16:40, Sabrina Dubroca wrote:
+>>> I'm on a medical break so I won't be able to give this a proper review
+>>> for another week or two, but since it keeps landing in my inbox, I
+>>> want to make a comment.
+>> [...]
+>>> So this is kind of a "can we slow down until we agree that we
+>>> really want that?"
+>>
+>> I am sorry to hear that. I hope you feel better soon. There is no
+>> hurry. I will not send a new version before we agree on the
+>> direction.
+> 
+> Thanks. I'm back now, I'm not fully caught up on everything but
+> getting there.
+> 
+> 
+>>>> kTLS does not currently handle TLS 1.3 KeyUpdate. It never sends a
+>>>> KeyUpdate.
+>>>
+>>> Because it isn't meant to handle any part of the handshake at all,
+>>> just the record layer.
+>> [...]
+>>> So what you're proposing is a very fundamental change to how kTLS
+>>> works, I'm not convinced we want to go this way.
+>>
+>> KeyUpdate is a handshake message, but it changes only record layer
+>> state: the traffic key and the record sequence number. The new
+>> secret is one HKDF-Expand-Label of the current one. Nothing else from
+>> the handshake is needed.
+> 
+> "nothing else but change the keys" is already significant IMO, even if
+> recomputing them is quite simple.
+> 
+This 'nothing else' probably refers to the fact that one does _not_ have
+to do the full TLS handshake, but can derive the new traffic keys directly.
 
-- [Medium] In drivers/net/dsa/realtek/rtl83xx-qos.c,
-  rtl83xx_port_setup_tc() keeps only one ETS handle per port…
-- [Low] rtl83xx_setup_tc_ets_replace() in
-  drivers/net/dsa/realtek/rtl83xx-qos.c accepts TC_ETS_REPLACE and…
-- [Low] The commit body, which is the part that stays in git history
-  (everything after the first '---' is dropped by git am), describes the…
+>>> If userspace libraries don't do the right thing, we can fix the
+>>> libraries.
+>>
+>> I agree. The main users of this series are kernel consumers:
+>> NVMe/TCP (host and target) and sunrpc (client and nfsd). They have
+>> no user-space process above the socket. tlshd does the handshake,
+>> hands the keys to the kernel and exits.
+> 
+> Not a TLS expert (beyond what's in the kernel), but that feels wrong.
+> 
+Ah, how so? This is basically the core design of tls handshake, so if
+someone has objections we'd be most interested in having them ...
 
---
+>>> And that can't be handled with the existing handshake subsystem?
+>>
+>> Not without new problems:
+>>
+>> - A handshake daemon cannot write the KeyUpdate record to a kernel
+>>    socket. It has no file descriptor for it.
+> 
+> That sounds like something is missing in net/handshake.
+> 
+We could, but it doesn't change the issue.
 
-net: dsa: realtek: rtl8365mb: offload ETS strict priority scheduling
+>> - NVMe/TCP sets sk_set_memalloc() on its sockets so that it can
+>>    write out pages under memory pressure. A daemon has no such
+>>    guarantee. With root or swap on NVMe/TCP, the daemon can wait for
+>>    a page-in from the queue that waits for the daemon. An upcall or a
+>>    reconnect every few minutes makes this deadlock possible every few
+>>    minutes.
+> 
+> Is swap on NVMe/TCP really a thing? This whole paragraph sounds
+> bonkers to me.
+> 
+Swap is not the problem. root on NVMe/TCP is the problem.
+If we get the KeyUpdate message the root fs is not directly accessible
+(we cannot load the daemon from disk if it's swapped out, as this would
+require I/O on the connection which we need to reset). So we would need
+to mlock() the daemon to avoid that from happening.
+And mlock() all libraries. And hope like hell none of these are using
+pthreads, as the linux pthreads implementation _cannot_ be mlocked.
+(Which we learned the hard way from years of debugging multipathd.)
 
-This commit adds ETS qdisc offload for rtl8365mb user ports. Installing
-a root ETS qdisc with one strict band per queue switches the port from
-the default equal-weight WFQ scheduler to strict priority. Deleting the
-qdisc, or a refused offload, puts the port back on WFQ, and the priomap
-is not offloaded.
+>> - The traffic secrets must reach the kernel in any design. If each
+>>    consumer does the KeyUpdate itself, NVMe/TCP, nvmet-tcp, sunrpc,
+>>    nfsd and every future kTLS consumer need the same state machine.
+>>    In kTLS it is one implementation, which user-space applications
+>>    can use too.
+> 
+> I think almost all of it could be in net/handshake.
+> 
+Yep. Hence the patchset :-)
 
-> Offload the ETS qdisc so a user port can be switched from the WFQ
-> default to strict priority. With WFQ (weighted fair queuing) the
-> switch serves all queues of a port in turn, by their weights. By
-> default the driver sets equal weights, so no queue is served before
-> another. With strict priority a higher queue is always sent first.
-> Deleting the qdisc puts the port back on WFQ.
+>>>> the 2^24 limit can be reached in less than 10 minutes in many cases.
+>>>
+>>> My math says that's 28k records/second, it's a lot.
+>>
+>> Storage traffic is different from HTTPS. The NVMe/TCP host sends one
+>> TLS record per command, and a 4 KiB read is a 72-byte record. The
+>> record count follows I/O operations, not bytes. 28k operations per
+>> second on one queue is normal for NVMe. I measured one queue reaching
+>> 2^24 records in about 80 seconds. Connections stay up as long as the
+> 
+> I know rekeys in 1.3 are pretty lightweight, but this feels kind of
+> silly.
+> 
+Not with 100GigE. You're reaching the limit pretty fast there.
+And storage arrays (or fast NVMe SSDs) can easily do 100k IOPs nowadays.
 
-[Severity: Low]
-Is the last sentence accurate in all cases? With hw-tc-offload off,
-ets_offload_destroy() returns early on !tc_can_offload(dev), so deleting
-the qdisc leaves the port strict. The comment in the TC_ETS_DESTROY case
-says so, but the commit body does not.
+>> host does, so even at 1000 records per second the limit comes after
+>> about 4.7 hours.
+>>
+>> Without KeyUpdate, the consumer must reconnect at the limit. For
+>> NVMe/TCP this tears down all queues of the controller, stops the I/O
+>> in flight and repeats every handshake. NVMe/TCP is storage for
+>> critical systems: databases for banking and stock trading, AI
+>> training data, and systems that hold personal data. These systems
+>> cannot reset their storage every few minutes.
+>>
+>>> I'm not yet convinced this is a strong enough argument to justify
+>>> changing the model under which ktls operates
+>>
+>> RFC 9846 4.7.3: after a KeyUpdate with update_requested, the receiver
+>> MUST send its own KeyUpdate "prior to sending its next Application
+>> Data record". If a sendmsg() or sendfile() is in progress on another
+>> thread, nothing above kTLS can stop it before its next record. kTLS
+>> checks before each record.
+> 
+> And the next paragraph says "oh well there may be some messages in
+> flight", so I don't understand what difference it makes to stop a few
+> records earlier.
+> "rekey ASAP" sure, anything else makes no sense to me.
+> 
+Because stopping would be a hard stop, ie we have to stop RX/TX while
+doing the upcall.
 
-A few other user-visible details appear only in the Q&A below the ---
-line, which git am drops:
+> 
+> [answering your new message here, since it arrived as I was finishing this:]
+>> The series is not only for kernel consumers. User-space libraries
+>> benefit as well.
+> 
+> Not much, since they can't rely on the new feature being present. So
+> they will still have to implement everything needed to handle rekeys
+> in userspace.
+> 
+But that's the thing; we can't.
+Rekey is transparent by virtue of being asynchronous; you get a rekey
+message on the RX side, recompute traffic secret for the TX side, update
+keys, and RX is flowing again. _Then_ you send a rekey message on the RX 
+side, recompute the traffic secret, and encrypt the following messages
+with the new traffic secret.
+This has to be _strictly_ timed, ie there is zero leeway once you 
+receive an rekey or send a rekey; the very next record is using the
+new traffic secret.
+If you are using upcalls to recompute traffic secrets you _have_ to
+stop RX once you receive the rekey message, wait for the upcall to
+complete, and start the RX side again. That is inserting stalls in
+the RX flow (in a regular basis, mind ...) and is kinda defeating
+the purpose of rekeying.
+The same goes for the TX side, obviously.
+(And my suspicion is that most of the latency is the upcall itself,
+not in the TLS handshake, so we'll be better off by just dropping
+the connection entirely and let it reconnect. Which, incidentally,
+is what we're doing now...)
 
-rtl83xx_port_setup_tc() returns -EOPNOTSUPP for TC_ETS_STATS on purpose.
-So qdisc_offload_dump_helper() never sets TCQ_F_OFFLOADED, even while
-the QTYPE register is set to strict. Nothing reports whether the port
-runs strict or WFQ.
+But most annoyingly we would have to do the upcall from the ULP
+(as that is where we're doing the upcall nowadays).
+So if we were going with that model we either
+- do the upcall from the in-kernel TLS code, resulting in two
+   independent instances (TLS and ULP code) doing upcalls.
+   With all the race conditions that entails. Bah.
+- do the upcall from the ULP code. But that would require the
+   ULP code to suddenly have to be aware of protocol-specific
+   corner case (are we using TLS? Does the upcall support Rekey?).
+   Equally, bah.
 
-If a replacement root qdisc fails after its REPLACE was accepted, the
-port goes back to WFQ while the old strict qdisc stays root.
+>> A library above kTLS cannot count records
+>> precisely, because the kernel splits and merges the bytes it writes.
+> 
+> Yeah, you're not meant to do that, but you get getsockopt() and get
+> the recseq back.
+> 
+>> It also cannot place a KeyUpdate at an exact point in the record
+>> stream.
+> 
+> Why not?
+> 
+See above. Timing is the key. In order to do that you'll have
+to stop RX/TX.
 
-Could these details go into the commit message itself?
+>> With the series, GnuTLS or OpenSSL can register the traffic
+>> secrets when they install the kTLS keys. The kernel then handles
+>> KeyUpdate in both directions, also for sendfile() and splice().
+>> Without the secrets, nothing changes.
+> 
+> Stealing handshake messages under a full TLS implementation's feet
+> doesn't seem right.
+> 
+>> If the direction is acceptable, I would like to post v7 before
+>> net-next closes for the 7.5 merge window. v7 drops TLS_TX_KEY_UPDATE
+>> and addresses the Sashiko findings on v6. If you still have doubts,
+>> I will wait for your review and not post v7.
+> 
+> I'm not convinced right now.
+> 
+I do agree it's putting quite some protocol bits into the TLS code.
+But at the same time TLS KeyUpdate is _meant_ to be handled in-line;
+unfortunately it's at odds with the current kernel TLS concept of
+moving the TLS handshake to userspace.
 
-> diff --git a/drivers/net/dsa/realtek/rtl83xx-qos.c b/drivers/net/dsa/realtek/rtl83xx-qos.c
-> index f294222987eff..d2b21521b6de4 100644
-> --- a/drivers/net/dsa/realtek/rtl83xx-qos.c
-> +++ b/drivers/net/dsa/realtek/rtl83xx-qos.c
+But thanks for your comments.
 
-[ ... ]
+Cheers,
 
-> @@ -208,3 +209,110 @@ int rtl83xx_port_set_apptrust(struct dsa_switch *ds, int port, const u8 *sel,
->  					   ARRAY_SIZE(trust));
->  }
->  EXPORT_SYMBOL_NS_GPL(rtl83xx_port_set_apptrust, "REALTEK_DSA");
-> +
-> +static int
-> +rtl83xx_setup_tc_ets_replace(struct dsa_switch *ds, int port,
-> +			     struct tc_ets_qopt_offload_replace_params *p)
-> +{
-> +	struct realtek_priv *priv = ds->priv;
-> +	unsigned int nq = ds->num_tx_queues;
-> +	int i;
-> +
-> +	/* The qdisc must have one band per queue. */
-> +	if (p->bands != nq) {
-
-[ ... ]
-
-> +	/* The switch does not use the priomap. */
-> +	return priv->ops->qos_set_port_sched(priv, port, nq, true);
-> +}
-
-[Severity: Low]
-Should a non-default priomap be refused here, or programmed into the
-switch?
-
-rtl83xx_setup_tc_ets_replace() checks only p->bands and p->quanta[]. A
-priomap that sends every skb->priority to a single band is accepted,
-and the port still switches to strict priority based on the switch's
-own traffic-type-to-queue map.
-
-ksz_tc_ets_add() in drivers/net/dsa/microchip/ksz_common.c programs the
-priomap into the switch's priority-to-queue map
-(KSZ9477_PORT_MRI_TC_MAP__4). This chip has a per-port qmap
-(rtl8365mb_qos_set_qmap_qid() and rtl8365mb_qos_set_port_qmap()) that
-might do the same job.
-
-The commit message documents this limitation, and the qdisc is never
-reported as offloaded. The hardware scheduler still changes, though.
-
-> +
-> +/* Forget the offloaded ETS qdisc of @port and put the port back on WFQ */
-> +static int rtl83xx_setup_tc_ets_restore_wfq(struct dsa_switch *ds, int port)
-> +{
-> +	struct realtek_priv *priv = ds->priv;
-> +	int ret;
-> +
-> +	priv->ets_handle[port] = 0;
-
-[ ... ]
-
-> +	switch (ets->command) {
-> +	case TC_ETS_REPLACE:
-> +		/* sch_ets keeps the qdisc when the offload fails. Put the
-> +		 * port back on WFQ so an earlier strict setup does not stay
-> +		 * active.
-> +		 */
-> +		ret = rtl83xx_setup_tc_ets_replace(ds, port,
-> +						   &ets->replace_params);
-> +		if (ret) {
-> +			rtl83xx_setup_tc_ets_restore_wfq(ds, port);
-> +			return ret;
-> +		}
-> +
-> +		priv->ets_handle[port] = ets->handle;
-> +
-> +		return 0;
-> +
-> +	case TC_ETS_DESTROY:
-> +		/* sch_ets offloads a new root qdisc before it destroys the
-> +		 * old one. Put the port back on WFQ only when DESTROY carries
-> +		 * the handle that was offloaded last. The new qdisc can fail
-> +		 * after the driver has offloaded it, for example in its rate
-> +		 * estimator. In that case qdisc_create() destroys the new
-> +		 * qdisc. Its DESTROY carries the handle offloaded last, so the
-> +		 * port goes back to WFQ. The old qdisc keeps running in
-> +		 * software.
-> +		 *
-> +		 * With hw-tc-offload off, sch_ets sends no DESTROY, so the
-> +		 * port stays strict.
-> +		 */
-> +		if (ets->handle != priv->ets_handle[port])
-> +			return 0;
-> +
-> +		return rtl83xx_setup_tc_ets_restore_wfq(ds, port);
-
-[Severity: Medium]
-Can this leave the port on WFQ while an accepted all-strict root qdisc
-is still installed?
-
-Only one handle is tracked per port. So a DESTROY for a new qdisc that
-failed after its REPLACE looks the same as a delete of the active
-qdisc.
-
-Consider this sequence:
-
-  1. Root ETS qdisc 1: with nq strict bands is offloaded. The port is
-     strict and ets_handle[port] = 1:.
-
-  2. tc qdisc replace dev lanX root handle 2: ets bands N strict N ...
-
-  3. qdisc_create()->ets_qdisc_init()->ets_qdisc_change()->
-     ets_offload_change() sends TC_ETS_REPLACE for 2:, which is
-     accepted, and ets_handle[port] = 2:.
-
-  4. qdisc_create() then fails in gen_new_estimator() for TCA_RATE, or
-     qdisc_graft() fails in tc_modify_qdisc() and calls qdisc_put(q).
-
-  5. ets_qdisc_destroy()->ets_offload_destroy() sends TC_ETS_DESTROY
-     for 2:. That matches ets_handle[port], so
-     rtl83xx_setup_tc_ets_restore_wfq() clears the handle and writes
-     WFQ.
-
-The tc command fails and qdisc 1: stays root, but the port now runs
-WFQ. Nothing sends the REPLACE for 1: again. A later DESTROY for 1: no
-longer matches the cleared handle, so it is ignored.
-
-The comment above describes this outcome. Could the driver remember
-the previously offloaded handle and put the port back to strict here?
-
-The two cases look different from the driver's side. On a successful
-replace, the old qdisc's DESTROY arrives after the new REPLACE. On a
-failed replace, the new qdisc's DESTROY arrives and the old qdisc is
-never destroyed.
-
-[ ... ]
-
+Hannes
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499%40pengutronix.de
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
