@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132425;
-	b=O6OGGhA6ApxlO4B+S3x9A9QJgihug0RSWzg8cOC3bgQvBwMEaUveW0c6x4dXqbCj1xSo
-	 m4shWUJS+chUYfzSlftRxPqWpQys8tWDZfi7+neCPhXGjXH/qBsWMAFbE48uRxFEHPPnw
-	 SYzgZtBDpW8+XadgXqRROvKj4RgUlj6CKDEskhWShOAsM0gyjjV1DsnumXUqDv3lZEbHm
-	 emJkvxadrhLZQjk23k9KMsSANJCJfXVDZnv48+ZtRaDUcQF4+DRxONQNT2tz9QhBetE5Z
-	 3Ew7ED6iW/eilRS1gKs1ryn3EmKxrRd39dzMToOoSOjmc1iedU/gyPxlQMS0gpXhm4g==
+	t=1796132432;
+	b=Y8uAguJ1GO+pjcDreOV7MljYtWzdbIcsmAmkeHKF1VQ87JtCwImWI4xJGW3hKBrJm1w2
+	 VZyZQlWNr4obQQawnYIA6bg5tf/0apVxyvrTAMOxvTE0/iNn/patNYSP6axvRQ2c00mBW
+	 mqPIBi0nla/CELKqf4d63dSJZpDKYih4a4w8IZ1EWJBR4SdPIpS/1AymFAgcm3ilwYUnT
+	 lbSXfS0TyLmN0rBGFnQSjiKs8r4vlLGQeAx5bX9Xkw/MJ8vB6XBX75fphwQfutpsd619m
+	 E/wPoqI9+i/bAOuMGcyZ5oCDYaou9MCAlA3JV8dvzZyaKOHiiW/RUe8EdfS7q7hdwgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132425;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
-	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
-	 X-purgate-ID:X-purgate-type;
-	bh=xpAx3h2mwU2j4GW9dIxz7pSCRRBdLRl9X46ZL4Vfgkg=;
-	b=mD4uRYuhKdfbaeCjS37cwEcDNxgjBeT3No8EphyvKzbEXUbhMEnN8CQ1xgnw+owhPQXc
-	 1Mqso9GBGUEUSic4m8Myc0qvvOKasJ2smCi8BNcUxD5iOukwfEigSc0pQPLFufSD9jklk
-	 HGgk5KDE8B2RE42Vsl43gijy6j2g83L5QROGeK46qOBJDAtBr1HikHqRGXQ2ys0o356kV
-	 Y+rYTwl32zvswZc8nWVYwmkcUN6ZO5ScjcR3eJTY6ooMCISW8USjj4fm+4m6d5pL0ref7
-	 WMl5kQZVAlQNPo+IbcetX6gj9o7judbL0dw6n3LG6iKANHRuDgLMrV6Q/2iygUrJZ1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132432;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=VzvXOdvVJEjfJpAdiYDKt4qqElojaBZoTDdBh4rKbEE=;
+	b=uElwOujGGx830AA3gQ+L1vhhAS3aI6RPS8Oq2K1gg/jdsQK4m43JySyCRnTlwB0XlPBR
+	 yK7qwQeSDViutvwQ7qxoUNev68R/HasnxvCVej1YmUpSfEWa4sGfIdW8yaXwkkeCA9mi3
+	 SnHPCwsOe97+WyUIlxgrKA1dVY3wAMdDQimBfrW4bh5Rj9kKRKxCh8Gjt/gTJr+BEv1o2
+	 PoLTVS2H+/4Q68ETDJa+oQ9F3Rb9dJf7svYvXsH3HVK7fRJtxV+dlUgT5pwenetQM25oP
+	 dmfqSTgLpFZ85uDpaHFb56iUFZ0E9QLytGqSxMcaXQNQUuEJLQtBakOqvGUfLbjiuUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=resw9CDc;
-	arc=none smtp.remote-ip=91.198.224.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ARg0Oj9U;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8318606A33C;
-	Tue,  1 Dec 2026 13:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8318606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50076606A325
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 13:40:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50076606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=resw9CDc
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=6809d4f748=ms@dev.tdt.de>)
-	id 1xYO5l-004WBE-2l; Tue, 01 Dec 2026 14:40:21 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xYO5k-002lbQ-Ac; Tue, 01 Dec 2026 14:40:20 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796132419;
-	bh=xpAx3h2mwU2j4GW9dIxz7pSCRRBdLRl9X46ZL4Vfgkg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=resw9CDc+y10HXDVQM69yNh9Q/mGHYAfTBNBrdjdCuqrDKOPQ+ATLxNzJAIf2Fjyw
-	 8K0c0JlFxjDy6TawcIkSAW9jJ9BFncBK2omgq10X6C43J0tUofI89CmNAlhLXwK3mN
-	 hOeqFKxe3PcCh0672u2Oq2eUxzwy55JxFbPsZYc6MidgM/czD0vRemCCz6j8Tp+goE
-	 KcsryiwVpc5Gdfm6oz6z0TEqj4nHjrdVNdrZM6be4NB5U9iE4KRtFDmGVQBs5eJc62
-	 3vW+PS1LtLHVyB2cPb6QwiHO+cvR/eILw3eXSLgmGRSjZbGcQuGADGasFTKn+rqzea
-	 ZwUzDm/SK04Zw==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id B6ABE240042;
-	Tue,  1 Dec 2026 14:40:19 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id A5593240040;
-	Tue,  1 Dec 2026 14:40:19 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 72C3A2B3A5;
-	Tue,  1 Dec 2026 14:40:19 +0100 (CET)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ARg0Oj9U
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=VzvXOdvVJEjfJpAdiYDKt4qqElojaBZoTDdBh4rKbEE=; b=ARg0Oj9Ue/FSLf1giCD79Hcx9l
+	mEQySU6UT8FBvNiNFIo8CKgrUISWlz1lMz7jNJHlm4iqjZNLYLaDwlsvr9WhmAO1PjcpowNlJdy86
+	yOz3XJvRFDDdnkjOXbut5N/Plixai7J5MhtOdgKVWShaRvAIUn6IizUKEx49bYkEguE0=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYO5k-002coK-Dv; Tue, 01 Dec 2026 14:40:20 +0100
+Date: Tue, 1 Dec 2026 14:40:20 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Hans Zhang <18255117159@163.com>
+Cc: hkallweit1@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, linux@armlinux.org.uk,
+	netdev@vger.kernel.org, netdev-bot+sashiko@kernel.org
+Subject: Re: [PATCH 0/4] prepare MDIO callers for -EPROBE_DEFER from
+ __mdiobus_register()
+Message-ID: <8541a0f4-8f25-47ab-89ec-4e37a48358e8@lunn.ch>
+References: <20261130023745.820141-1-18255117159@163.com>
+ <8e19948b-2376-4913-82cc-281bd924c668@163.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,49 +64,34 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Date: Tue, 1 Dec 2026 14:40:19 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-To: SuperSkidder@qq.com
-Cc: netdev@vger.kernel.org,
-	syzbot+8328573e4d0514392471@syzkaller.appspotmail.com,
-	edumazet@kernel.org, horms@kernel.org, linux-x25@vger.kernel.org,
-	pabeni@redhat.com, davem@davemloft.net, kuba@kernel.org,
-	andrew+netdev@lunn.ch, hdanton@sina.com, willemb@google.com,
-	xie.he.0141@gmail.com,
-	syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com,
-	netdev-bot+sashiko@kernel.org
-Subject: Re: [PATCH net v2 2/2] net: lapb: transmit frames outside the
- protocol lock
-Organization: TDT AG
-In-Reply-To: <179612987367.3146.17593233623166891863@kernel.org>
-References: <tencent_13BADC934C9BDBCE7D204DEAA2DC1D403705@qq.com>
- <179612987367.3146.17593233623166891863@kernel.org>
-Message-ID: <f410efd2445c8073998972436082f102@dev.tdt.de>
-X-Sender: ms@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-X-purgate: clean
-X-purgate-ID: 151534::1796132420-CCF6CE18-EF0415C6/0/0
-X-purgate-type: clean
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8e19948b-2376-4913-82cc-281bd924c668@163.com>
 
-On Tue, 01 Dec 2026 13:57:53 +0100, netdev-bot wrote:
-> - [Medium] The patch adds lapb->tx_queue, a transmit FIFO with no length
->   limit, and drains it in a loop with no quota.
+On Tue, Dec 01, 2026 at 12:19:54PM +0800, Hans Zhang wrote:
+> Hi sashiko,
+> 
+> 
+> Thank you for the review. The High issues are valid.
+> 
+> v2 will:
+> - drop the smsc9420 change, since its mdiobus_register() call is in
+>   ndo_open rather than a probe path, and the v1 version could return
+>   success after a PHY probe failure;
 
-I agree, and I'd like to see this one addressed in a v3: the drain
-should stop after a budget and reschedule itself, and tx_queue should
-get a limit. Before this patch, each producer paid for its own
-dev_queue_xmit(), and the lower device's qdisc bounded the backlog.
-The three Low points look valid to me as well.
+You need to be careful here. What context is open called in? Can you
+return EPROBE_DEFER here? Generally no.
 
-Apart from that, the direction looks right, and with the series on top
-of the pending x25_kill_by_neigh() fix, an X.25 end-to-end test over two
-lapbether devices on a veth pair passes with lockdep and without
-warnings, including "ip link set lapb0 down".
+What makes this interesting is things like NFS root. You pass on the
+kernel command line all the parameters needed to connect to the NFS
+server. Deep within netdev_register(), generally called from probe, it
+can open the device, and start sending packets in order to connect to
+the NFS server. So the device is alive and running before
+netdev_register() even returns.
 
-For v3: the cover letter and the patches were again not threaded
-together, as the mail server replaces the Message-IDs. Sending through
-b4's web submission endpoint avoids that.
+If probe was called in async mode, can open be called in async mode,
+resulting in an EPROBE_DEFER from mdiobus_register? What happens then?
+Does it all correctly unwind and the probe is tried again later in
+sync mode?
 
-pw-bot: changes-requested
+	Andrew
