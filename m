@@ -1,75 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146690;
-	b=MN9gpsKizeHpuIlXwnOOWwhRZ7W4bjOHWuHcoUN725WSjsR4hJ1NcsV0GAnVIBTSxKX/
-	 dILfJy0Z3dkwYtvV71OM0007OXenQgfFDt2wVbG0HgNgpi2P14+KBYNUiIVeatT7Zgm/Q
-	 QTERERd3csCFHvildY+bTmg7EvBlLoBWxZxyEklLiJ5jcfTZ/gCWATUf9QQXISkWaqrxr
-	 AFQSS16PXBglxmBTFCSwrh2cpFVtqgoEhwqnx+6uilGao5Wksq8/i5a8VbsevIXyPoXLO
-	 GIaA0JCnJxGZOGBNgyVoz4GLxv4EGoGROskN/9f6K6SjaVAJH70I8HI8iHqNT9XhJ4g==
+	t=1796146857;
+	b=2ryQrYR1vtMRQ4qFA/4VO01A0Jf6YB7hCR0mu3UzIAv7x3q+7Yuqa/8VfWoa0mRRiDAF
+	 IeJ1cDCdYA4FrTi39fkA+6f4a2IVq+0QY/pGl+z6EnLbNIkR0E1oZnnBYaX8kXeY/tEyv
+	 CjqtTa0jkwfgolz6HCHb/q55xd7SW321D1bZy7FqceoirmqkTFoRFptJ/TAnCpqBoKd96
+	 sy0K7Gy0A9tVA92PE6MuADDAj07G7NbEGzRMR9FP/v7ChdokafBb5U7FlUNLaVSGk5iGd
+	 5svtMMkxNpZjgoLDEMGOyVHeQQWEOKTGzI3OEPzBoY9wGjTXz3CQ09yYZfKffEdtVtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146690;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=0AL6ZQCUH/L2jkVoV52AoYh+4rhxJBENMyCAlZbVPBs=;
-	b=nJXvzV0ONMQm8d7wUvpgZbEsZDmuJHQcYgbK6Mq2JprMFtbeyaZ93cmwjpHqDX5YYF1A
-	 ctAlfsxAK3tlp4c8GzUu4uR6HiLZUZlCyDB85O2jl0A+xoc4EqHIBRQmGDL1fMkbWbMmP
-	 ajZmivka9iaABZFNrntarwjyewaYKtG9I261ZyKVsZ2ebigeJzkujZO6gIuuxkqlDrcAA
-	 aMh46NJcHmW3vglFMlGkmL8Qs0CFrStAcUQP8zpnLJQFV1qdXhDRLqqfsYPGFJKSGF5rj
-	 YNTkO6ke4V0eJ7gwiG57Q3mWLkSdttIC/1+kRg65a+XSDc0LHDEOFWKrGkd39gS5TDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146857;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=n0/Hme+86ny0UlIb0pU3JppdK3vddHdaXeGsUXaiarc=;
+	b=uS8rWp8jWuz5ya6pDr99uUU22PUQXNLHCWNLES3iOx3DKKVGQd1lTj1OiX5bNqOI1ZAM
+	 8sgp0Xtlj6HlP39La32vJW4IB3bhMBViwg8tmg9HnDsmPaanN4FrNlBcmg29pNRARQaDJ
+	 GoJnjjBT2cVrW0wMJLen6BkWskYC4Q5Gi1dfQa6ST33JTGQAKFTeuv/GhPCUsKhbocKUj
+	 5epui15zHGxQ/tksENMzBcE3rdSRP+CL5wfz/cBWTPxYhRC3JmfNNofb5j8BvUSJLXbbu
+	 S9lH5D5UCTumFaK/9kGQIzntab0RPjofPY7LLEUB1wWqQk2L7RhxG954PZI5upzE9ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="oKRV/YhK";
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzqX1JMt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FF0606A335
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:38:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96FF0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE1F1606A31A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:40:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oKRV/YhK
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3846d5f54c1so13076874eec.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 09:38:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796146690; x=1796751490; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0AL6ZQCUH/L2jkVoV52AoYh+4rhxJBENMyCAlZbVPBs=;
-        b=oKRV/YhKQuWlf5eTa9MK40ysosqnwvKOWEPcjMUGKqgEgROctoBigmeUUPDtRsJPWl
-         COwSlZAzea6kmMPWlTTa3CQ8fX76KQA5DeQkKfwz95SNsD4Wghl0e+kB+Pz5TPj2cOFx
-         oaWPtqHEz5KUKkVHSyh+al5QoJvgJiLKY9PkRmNA+qdPSBNZrQ8ZqvjNb2CUU7W8n0ZU
-         iNy1AOmz+QNgBbsBwrPRYZbp5+ZUz+M/GOgrP8DyTU0XoP7TVLtCqcYtz89+w3c4/RzU
-         b40W/vN8TuAwycnwaIySc8XsESl89Q2DOly4q9ANngbJh1EZeA8PBmWn2qrd7gKheDo9
-         uXVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146690; x=1796751490;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0AL6ZQCUH/L2jkVoV52AoYh+4rhxJBENMyCAlZbVPBs=;
-        b=DVMVuGq0LhFTVpmHv+8RpAZObuPmH+RV4gBZ40OSHFO/IZKzDGZ7HIh0Mjn6iY69Cl
-         my19KKn+CE7vBzc3FWFzsbECbqPILSu/n6ibK5mhaigafjjUDPS1cVfPCpaD2l8wIji7
-         27WyeXyx3ArU+J3bIhN5ga1PRpUd1y9uZaXzn0i3iXceZ2cb/6X3uj+yR2MZY2psz9Ce
-         aowZVfVeLECYXdyeps9PjlekR9fOPZP9t6N5+4zopNCBBAfMUwD4mFKlIPeDA8A+gb/p
-         tkNUHdzsI4ycJUptgl8iY1RoSHoXLhNraDP5ROYnydGlmQm5H1fJn4CsslM1lMnUeBdN
-         MEbQ==
-X-Forwarded-Encrypted: i=1; AL+hErHSQx9uI8YVJGB84iJAkXA0/XLMttZ/gnM9p67ac7p1vCtugXyGmdYegHYNd3PZk/zKvQMsIcw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Mfr96z4jTFYmeMF5qDR1YyMthSsICFaBS0tSVuu/PJyHJJKfU
-	la4AjjjFepXiMw++mbKPplm+GqLLgS/scMcvneSGZoCnKatoAqILbIj9k/O57eXTG6BAD5SPdd3
-	otKemNf+7Cg==
-X-Received: from dyjk39.prod.google.com ([2002:a05:7300:2727:b0:386:f19c:18bb])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:69d4:b0:386:5adb:ac25
- with SMTP id 5a478bee46e88-3865adbb1d2mr29745323eec.22.1796146689394; Tue, 01
- Dec 2026 09:38:09 -0800 (PST)
-Date: Tue,  1 Dec 2026 09:38:07 -0800
-In-Reply-To: <CADvbK_dWxgqXMjEpAO420-E=d=0HH=jGpef0XL3GHSq0By5dmg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzqX1JMt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29DF1F00893;
+	Tue,  1 Dec 2026 17:40:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796146857;
+	bh=n0/Hme+86ny0UlIb0pU3JppdK3vddHdaXeGsUXaiarc=;
+	h=From:To:Cc:Subject:Date;
+	b=RzqX1JMtt7px0p+RC1rDCiArJlgpNPKU1vw198lXo5XWGzfF8PBGOoEPZVbnPz1GU
+	 mIMoBGxG1hXoK25pxoMzujA+rzs8E621jSTYGmNxD8UVksB/1aWEIcxIf3m5Rg4jsd
+	 iBKYr8Exerj83vuuJP2M8x91XBtjjwHX/2aywmkP7CU4qhenaAdSVqilNs8Scqq8jQ
+	 5bmMSjY3WYaE6ZsTCsFb/54bayyAl2gOteRP8K5EbWbR47B6rNNlgMTLpBQXE6VuLB
+	 Mxu06vGHnOcIGwp3/ByNSFvTOH7EA6Ek13KQVbNu0Q4Re1hb7wiqAtyDKPykJqFYZO
+	 sWM8zpVX454Aw==
+From: David Ahern <dsahern@kernel.org>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	ralf@mandelbit.com,
+	ja@ssi.bg
+Subject: [PATCH net-next v3 00/13] ipv6: validate cached dsts against the netns route generation
+Date: Tue,  1 Dec 2026 10:40:01 -0700
+Message-ID: <20261201174021.7211-1-dsahern@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,57 +62,105 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261119170342.1508789-1-irogers@google.com> <CADvbK_fM=xmwthLnz=j7YqRghc6ncDo8ESVYgWYeR0t_Byubhg@mail.gmail.com>
- <willemb.10dbd5ae83053@google.com> <CADvbK_dWxgqXMjEpAO420-E=d=0HH=jGpef0XL3GHSq0By5dmg@mail.gmail.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201173807.1423448-1-irogers@google.com>
-Subject: Re: [PATCH net] sctp: initialize new_value in custom proc_dointvec
- sysctl handlers
-From: Ian Rogers <irogers@google.com>
-To: Xin Long <lucien.xin@gmail.com>
-Cc: willemb@google.com, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 2:17 PM Xin Long <lucien.xin@gmail.com> wrote:
->
-> On Wed, Nov 25, 2026 at 8:43 PM <willemb@google.com> wrote:
-> >
-> > Returning early on reads (`if (!write) return proc_dointvec(ctl, write,
-> > buffer, lenp, ppos);`), initializing `old_value = READ_ONCE(...)` /
-> > `new_value = old_value` unconditionally on the write path (keeping Clang's
-> > -Wconditional-uninitialized happy), and gating the commit block on
-> > `new_value != old_value` with WRITE_ONCE() avoids both the data race and
-> > stale writebacks on ignored writes.
-> Right.
->
-> I think you can replace proc_sctp_do_rto_min() and proc_sctp_do_rto_max()
-> with proc_dointvec_minmax().
->
-> Then apply Willem's suggestion only to proc_sctp_do_auth() and
-> proc_sctp_do_probe_interval().
-[...]
-> With sctp_sysctl_mutex, we don't need the extra old_value variable, unlike
-> in proc_sctp_do_auth() and proc_sctp_do_probe_interval() above.
+IPv6 dsts are validated through a cookie that a holder (socket, dst_cache,
+xfrm bundle, IPVS, ...) captures from the fn_sernum of the route's node at
+the time it stores the dst. A route change that lands between the route
+lookup and that capture is folded into the cookie, and the stale dst then
+looks valid. Only nexthop object pcpu routes carried a generation of
+their own, and a pcpu dst that failed its check could be re-stamped and
+made valid again for every holder (Fixes: 8f34e53b60b3). The reported
+result is a dst that keeps bypassing a route change, or a learned PMTU,
+for as long as it is held.
 
-Thanks both for the thorough review! I've updated the patch to replace
-proc_sctp_do_rto_min() and proc_sctp_do_rto_max() with
-proc_dointvec_minmax(), apply the early !write return + READ_ONCE() /
-WRITE_ONCE() + new_value != old_value check to proc_sctp_do_auth() and
-proc_sctp_do_probe_interval(), and hold sctp_sysctl_mutex across
-new_value initialization and proc_dointvec() in proc_sctp_do_udp_port().
+This series stamps every dst with the netns route generation when it is
+built and validates it with a plain comparison in ip6_dst_check(), the way
+IPv4 does with rt_genid. A dst is never re-stamped: holders keep seeing a
+stale dst as stale, and a new one is built for the next lookup. Learned
+PMTUs and redirects survive a generation change, because a stale exception
+is replaced by a current copy, not dropped.
 
-I also reproduced the unpatched stack corruption/-EINVAL in QEMU with
-CONFIG_INIT_STACK_NONE=y and verified the fix under
-CONFIG_KCSAN_STRICT=y, CONFIG_PROVE_LOCKING=y, and
-tools/testing/selftests/net/sctp_vrf.sh. I'll send v2 shortly.
+ 1-3: exception insert fixes needed before the exception table is
+      touched more often: allocate the new entry before the old one is
+      removed, keep a superseded pcpu dst working until its holders
+      notice it is stale (it is put on the uncached list, so device
+      unregister still detaches it), and do not insert an exception
+      whose MTU could not be stored.
+ 4:   ip6_link_failure() invalidates the failing dst only, with a stale
+      mark in its sernum, instead of the whole node.
+ 5:   route dumps notice exception inserts on the root through a table
+      sequence, tb6_excp_seq, rather than through fn_sernum.
+ 6:   the core change: stamp and validate dsts against the netns
+      generation, and refresh stale exceptions. An exception insert
+      invalidates only the pcpu dsts of its own nexthop, tracked with a
+      per-nexthop cpumask, and ip6_dst_check() also fails an uncached
+      RTF_CACHE dst (the FLOWI_FLAG_KNOWN_NH clone, which IPVS keeps in
+      dest->dst_cache) once an exception exists for its destination on
+      any nexthop group member it can have come from.
+ 7:   rt_genid_bump_ipv6() becomes a plain counter increment instead of
+      a walk over every node of every table.
+ 8-9: nexthop object changes that did not bump the generation now do.
+ 10:  stamp a dst with the generation sampled before the FIB lookup, not
+      the one current when it is allocated, so a change that lands
+      during the lookup cannot be folded in.
+ 11-13: selftests: a deleted exception stays deleted after a FIB
+      change (pmtu.sh), a stale pcpu dst after a nexthop change
+      (fib_tests.sh), and a PMTU learned after IPVS cached its DR route
+      (ipvs.sh).
 
-Thanks,
-Ian
+Known costs and limits:
+ - Every FIB change bumps the generation of the netns, so every exception
+   becomes stale and is replaced by a copy the next time traffic uses it.
+   That is an allocation per exception revisited, and the replacement takes
+   rt6_exception_lock, which is global. The entry and the writable
+   metrics are allocated before taking it.
 
-pw-bot: cr
+ - An exception insert still scans the nexthop's whole dirty cpumask,
+   nr_cpu_ids bits, though it only touches the dsts of CPUs that built one.
+
+Changes since v2
+- deferred release in patch 6 (Ralf)
+
+Changes since non RFC v1
+ - rebased to top of tree
+ - added Ralf's reported-by to a few patches
+ - Patch 6: the stale-clone check for uncached RTF_CACHE dsts, the
+   allocations done before taking rt6_exception_lock, and corrected wording
+   about the cpumask scan.
+ - New selftest for IPVS DR mode.
+
+
+David Ahern (13):
+  ipv6: allocate the exception entry before removing the one it replaces
+  ipv6: keep a superseded pcpu dst working until its holders notice
+  ipv6: don't insert a PMTU exception whose MTU could not be stored
+  ipv6: invalidate the failing dst in ip6_link_failure()
+  ipv6: tell route dumps about exception inserts with a table sequence
+  ipv6: validate dsts against the netns route generation
+  ipv6: make rt_genid_bump_ipv6() a plain counter increment
+  nexthop: factor out nh_has_f6i()
+  nexthop: bump the IPv6 route generation on group changes
+  ipv6: stamp dsts with the generation sampled before the FIB lookup
+  selftests: net: pmtu: check that a deleted cached exception stays
+    deleted
+  selftests: net: fib_tests: Add stale pcpu test
+  selftests: net: ipvs: check a PMTU learned after the DR route was
+    cached
+
+ include/net/ip6_fib.h                         |  70 +-
+ include/net/net_namespace.h                   |  36 +-
+ net/ipv4/nexthop.c                            |  42 +-
+ net/ipv6/addrconf_core.c                      |   7 -
+ net/ipv6/fib6_rules.c                         |  33 +-
+ net/ipv6/ip6_fib.c                            |  76 +-
+ net/ipv6/route.c                              | 747 ++++++++++++++++--
+ tools/testing/selftests/net/fib_tests.sh      |  53 +-
+ tools/testing/selftests/net/netfilter/config  |   2 +
+ tools/testing/selftests/net/netfilter/ipvs.sh |  81 ++
+ tools/testing/selftests/net/pmtu.sh           |  90 +++
+ 11 files changed, 1060 insertions(+), 177 deletions(-)
+
+-- 
+2.54.0 (Apple Git-157)
