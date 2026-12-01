@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094909;
-	b=kcBcZNKi7BitG6l4zLEQU+1WmKRkUwsVJdc8cdcZ7pQhpMPAah6QTQKmg8qYt4E6hwc4
-	 GmSq82gQBZdgn0ocYwepkZ3cqsQ6ddXzro6pSn3mblqqFlWRRpPF1AXvQfVC5Arfz9HuA
-	 1huAPWAKEnHLCpHMatN1x1Xy3NT7E3Y9qgGnnVhcCHvnZtTSl4Xobs/2GAICmMoieocnf
-	 bzKO6x/NFRXtunorWZAKzSy9CHILs8vIGZYVzDHYHOjb7172p6Qfl3qz4M9AN98fcnGoO
-	 B5ZPSaA1kP6Jk6yQRxzek1Ssy9l3Z4Ohp02RJY6jYPOBNISsPrMWvmYreVYZnJRB/NA==
+	t=1796095040;
+	b=I1GEuJzJzGoC2OocO+uvyGMiJgb9xSe3J2TNCj0vN3ohVl1NPSPwZMZDbC+g82a+z4Dn
+	 lLYh8qBKUhDp+ucnuyeCDkzWsTy54PMptt7vwmhfeQoDZwHBFSHJC+rE0fOoywwNpMBA1
+	 AVWPdH1EP/VixpGuEcxdY7vhW0e77cjdyprCS08X/7lUBWqlOFiFP2zsvc/f19ruPKSZK
+	 7AspurC1Sjo41JuO37G9BdNdQE8IBHg3cMfqybhuNGB1cNxLL8YnO5YyD5dDd0Eu/ftpw
+	 am45hxRM7D0o9l+ul6fjbsHOmUuAiNJHZ3oJ1yRKdIr6+2AKEWNFAFwvFknu2cKRx0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=dwclfH48U1oNVyndud9H5sGKFqZqeODBaJskrQRohUU=;
-	b=dT0aE4izqJLx1Q9oMl6+uBVlfUhlc4WiFAigYZAEZxAj4T0KJBRH0w+opxNSQZH+at0Z
-	 LXFS4goQXFEcwVSPuOKb/95esoNb+m/05ZQJsyfOoM5YUGVxc0r8V7I+GoUvy2/NrUYP+
-	 8FZwfp+m4X5oZ6wkmdGlHHcnPYPywhqTmzdACLdAgLEwTAHwa5oT7w7wvPmfIFgQP8i+y
-	 OxZ7SltT4Y3aev36+8t81RjhA6XX/nEsB0jg/MTieobIK5WyT5PIsJwfB8kxoF4R7h4+A
-	 jvpUKnt5SOwSTocCYvlVi8KbiIevItBfbPB6Gkw0fwdvdPDX2H4k4uAPIccwrobLhzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095040;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xo6+wY6b1YORP79UahtxHT0GFN/uCT1mFYMzMfWOYPc=;
+	b=Hn9YkPViGqvmTLDKrLcqZjXQoZILBG61BBjR4mM7k2DD06ogF/uKUof8Xf/mC3fAMmLr
+	 PVLg6K8b/NyzoRf6gZPg6NrFNclBslZDCtkf6zQXTWBv3NaHjTX4TDF+v0eaOzTLdynaS
+	 33hjkWqtQsbiJZXddC4XDMdkrlyj3fQ910WGcN3QvEUAkx3Un5ouAcH3cPTFCMZdujMBz
+	 /7pMCeC6Wu5YkYErgByhdNLCL+kqQul2pID89HKGoBxWnO5Okg0wTAv3RI2S95ZbPNNwW
+	 qXqXfabdyZjgswrY4gYyenhESaL8miPJTn2WybFZHW6ER6WbjMK2Fv6NHthp9ypItWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SSxKZKAj;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhRmfq0n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EC8606A325
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:15:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91EC8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6B5606A31A;
+	Tue,  1 Dec 2026 03:17:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SSxKZKAj
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso4898183a12.3
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 19:15:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796094908; x=1796699708; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dwclfH48U1oNVyndud9H5sGKFqZqeODBaJskrQRohUU=;
-        b=SSxKZKAjofnPrajbNm0musGhKfe29qIv1Xrt/7zDQMUe+SrKjaZnHDmh/T/XxDKxWC
-         WsrxlrlTw5+pySfAMJgMiVVeMtgANhYHaGiExppkflqJlfxOoZcvzXzHL1ONWBqQe5w5
-         SSBa5lumkj9fLveaUD6FFCJbHBXjcox55gWHGdNOI0XpeWwsJN9Am8CD1vgzkmZKHaY/
-         pBNjz1+7moPKi2Z3edhvNraKKsEbmLUykPLZUE5jhEZhQOpZTtrsu18BnApidPRHWf/X
-         3X+z/M9mE/MrC87OWZUXowxmkDzbJ0q5leWj72wDgUtyUdQdMHqMrMl6py2cn7lU8oK1
-         hcFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796094908; x=1796699708;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dwclfH48U1oNVyndud9H5sGKFqZqeODBaJskrQRohUU=;
-        b=Szc4Hn+eMG0//AewwVl/RuDGnsaYYIHlkJVChS4xbRuJCWaWpjfYKj6f3s6o0LYHHl
-         Q6B28GxogwJZpbbdAwp6sYbJH5gurax/1Tnlir7+5ydfzDHohXPKwCji0Rak8tD+vBwJ
-         LW636xXB7/WgtT3d2PckmtKDFRF9ZLmGXYCXdUKfQRV4GLovfDCxC6C5gco9RQurlYKL
-         TGGjykfSt24xl7npPGNNYgsccYVhEPqWUoMK0VwI6ZZ5urJwxs9xRs1x58IhaYcVww6k
-         UMqsH96H5xvm0oWue58xehYOBbw/ndDI91GxEkYsrRdf2c1UUHYiiomrqTGdL/CNgq4l
-         8Hcw==
-X-Forwarded-Encrypted: i=1; AL+hErED6HTS5MPgBZUgsKYUy7EWyKkx1YmRZNawxEEJxSxbnYMeIL1s8A2uDuKHAltOqzpOtGW5gW8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9LrJ278MGb+PvqUV/lHllP3virHAKXv/gjsxRd9VjOHPs/DBRA
-	iukA4IMuF6+5oHjHlTRRtsc7abSCHS8hRLx1u7zKwXu/5hJb8umH2Z5C
-X-Gm-Gg: AZFdTZdO41x7sITC4iM9fihW60K8givyhYITFKHX7N6LLS1LxbHXHKyqOnAoYWtl3Yb
-	mf64aKPN8T8b+5QZmQv7PO917zUoJlSzXz3HrY9f100Pkf6BAC47WuNVXRoik9kF8BS/PhZt0l9
-	8zCpMYIyxJebR/v0d6ELcSYvDnqqFu2+CWR3UGHjigffV3OCp8RreodAuWYF+DGFyZrqQ8Rl1ay
-	40xui4lrG6jWxFppyp6/GEpzFbJO4cVMG3JDql35oFXfTN+1K9JU2zEopQpKjKyuh3o8EmFVZf5
-	maXxOuW6UGey07nbnEKfIjPCM/kF5aknBDTM1oQr1051obnWhWxmPqW33uvOk32rZzAxVWpgJeh
-	HNlRuWt6ewsfOa/r68wwQQ9cVlvhfHjdS3A+JERZVJryScMr7Ie2DmGwh8Vnkt6jcl1zojO19zm
-	sSuSaW+pV0UcEWxLm+1qMB6466hAcGw+igUZW/alyeVwJNoAkgcg+i/s6z2UOpWd2T20KzaWowV
-	eOZ68NOm1m453PwwBFatd+noRfAkLfNtKPXZzOBuX/tCPA5+znPzpqCzZ9Xdchyf41XFCMIoUTU
-	jKeBhQ0BH/MWG8frxCKO5t64zUGKxwMdCIXy7quVpiCt0JnHq/qjvtrHfBBYjO2eN3IrkTvSYYo
-	OnIS8o9ScgRaevFlr2OTMX0NTTM7oTC7hjw==
-X-Received: by 2002:a17:90b:57c4:b0:3b0:9cc6:62ba with SMTP id 98e67ed59e1d1-3b41caead33mr35817456a91.38.1796094907723;
-        Mon, 30 Nov 2026 19:15:07 -0800 (PST)
-Received: from localhost ([153.61.198.248])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b828ab9sm21558065a91.2.2026.11.30.19.15.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 19:15:07 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 03:15:06 +0000
-Message-Id: <DN92I9DOA37V.E50EY1A57O2O@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>, "Eric Dumazet"
- <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo Abeni"
- <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>, "Martin KaFai Lau"
- <kafai@fb.com>, "Daniel Borkmann" <daniel@iogearbox.net>, "Joe Stringer"
- <joe@wand.net.nz>, "Kuniyuki Iwashima" <kuniyu@google.com>,
- <netdev@vger.kernel.org>
-Subject: Re: [PATCH bpf] bpf: orphan unsafe prefetched sockets in
- skb_do_redirect
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Nikolay Aleksandrov" <razor@blackwall.org>, <bpf@vger.kernel.org>
-In-Reply-To: <20261130182424.2879469-1-razor@blackwall.org>
-References: <20261130182424.2879469-1-razor@blackwall.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QhRmfq0n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 260051F00893;
+	Tue,  1 Dec 2026 03:17:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796095039;
+	bh=xo6+wY6b1YORP79UahtxHT0GFN/uCT1mFYMzMfWOYPc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QhRmfq0n2u+igDX1Pm97CUt3oMILcyEWLDakPPEKlhZ+XeV9X4ICHzo7exfjB9Fwa
+	 vVeya1uMfpd7TVV+PO6+gyGRoqq+H2MnuyZdWy9KJBRtfNVBuXZYNct+gTYg1Lgu/A
+	 Faejjd6+sVFb+Cp1ZgCTwRpJvKL2aLnqLKlqb3IowdsoBGoZfZTHCGUF+fvhHlp7Lu
+	 Yhc1y4eidcMH8IqSoMeHL5e2GDaOEPi91F9rTlPJT52K5rGt04Iq/nSNPW/WrOIa27
+	 V8ZBKsvignpAA7vZso6EsXIhIbYZ558CgFMQq1pc6GsfuuL7xshKPeVGoTfQZev37a
+	 TCRp4sPs5kGAA==
+Subject: Re: [PATCH net] net/mlx4: fix missing error code in SR-IOV validation
+From: netdev-bot+sashiko@kernel.org
+To: mdshahid03@gmail.com
+Cc: tariqt@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, matanb@mellanox.com,
+ ogerlitz@mellanox.com, jackm@dev.mellanox.co.il, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+Date: Tue, 01 Dec 2026 03:17:18 +0000
+Message-ID: <179609503866.3146.730672463716113079@kernel.org>
+In-Reply-To: <20261130031453.15554-1-mdshahid03@gmail.com>
+References: <20261130031453.15554-1-mdshahid03@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -106,31 +64,153 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Mon, Nov 30, 2026 at 10:24 AM Nikolay Aleksandrov <razor@blackwall.org> wrote:
-> +	sk = skb->sk;
-> +	if (!skb_at_tc_ingress(skb) || flags != BPF_F_INGRESS ||
-> +	    !net_eq(sock_net(sk), dev_net(dev)) || !sk_fullsock(sk) ||
-> +	    !sk_is_refcounted(sk))
-> +		skb_orphan(skb);
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Can we orphan every prefetched socket instead?
-tcf_bpf_act() does that for every verdict but TC_ACT_OK.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index ea20fd2..1f4641e 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -2565,6 +2565,9 @@ int skb_do_redirect(struct sk_buff *skb)
- 	ri->flags = 0;
- 	if (unlikely(!dev))
- 		goto out_drop;
-+	/* sk_assign is for local delivery, same as in tcf_bpf_act() */
-+	if (skb_sk_is_prefetched(skb))
-+		skb_orphan(skb);
- 	if (flags & BPF_F_PEER) {
- 		dev = skb_get_peer_dev(dev);
- 		if (unlikely(!dev ||
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Also imo bpf-next is fine for this bug.
+- [High] The fix is incomplete.
+- [Low] The commit message understates the impact and leaves out when the
+  bug triggers.
 
-pw-bot: cr
+--
+
+net/mlx4: fix missing error code in SR-IOV validation
+
+The patch sets err to -EINVAL when SRIOV_VALID_STATE() fails in the
+non-SYS_EQS branch of mlx4_load_one(). Before this, the function jumped
+to err_sriov with err still 0 and reported success.
+
+> Otherwise, mlx4_load_one() may return success even though
+> SR-IOV initialization failed.
+
+[Severity: Low]
+This isn't a bug, but could the commit message describe the impact more
+precisely?
+
+When mlx4_load_one() returns 0 here, the err_sriov->err_adev unwind has
+already done all of this:
+
+  - disabled SR-IOV
+  - decremented pf_loading
+  - freed dev_vfs
+  - released HCA ownership
+  - freed dev_cap
+  - cleaned up the adev state
+
+Probe or a reload then reports success for a device that has already
+been torn down.
+
+It could also say when SRIOV_VALID_STATE() can fail. As far as I can
+tell, the only way is through the failure exits of mlx4_enable_sriov(),
+when dev->flags already has MLX4_FLAG_SRIOV set (existing_vfs != 0):
+
+drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_enable_sriov() {
+    ...
+disable_sriov:
+	atomic_dec(&pf_loading);
+free_mem:
+	dev->persist->num_vfs = 0;
+	kfree(dev->dev_vfs);
+	dev->dev_vfs = NULL;
+	return dev_flags & ~MLX4_FLAG_MASTER;
+}
+
+If the dev_vfs allocation fails, for example, this leaves MLX4_FLAG_SRIOV
+set without MLX4_FLAG_MASTER.
+
+The Fixes: target 7ae0e400cd93 goes back to 2014. Should this also carry
+Cc: stable@vger.kernel.org? Documentation/process/maintainer-netdev.rst
+now asks netdev patches to follow the standard stable rules.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx4/main.c b/drivers/net/ethernet/mellanox/mlx4/main.c
+> index 036135df23bf1..c3661a346c19e 100644
+> --- a/drivers/net/ethernet/mellanox/mlx4/main.c
+> +++ b/drivers/net/ethernet/mellanox/mlx4/main.c
+> @@ -3519,6 +3519,7 @@ static int mlx4_load_one(struct pci_dev *pdev, int pci_dev_data,
+>  				dev->flags = dev_flags;
+>  				if (!SRIOV_VALID_STATE(dev->flags)) {
+>  					mlx4_err(dev, "Invalid SRIOV state\n");
+> +					err = -EINVAL;
+>  					goto err_sriov;
+>  				}
+>  				err = mlx4_reset(dev);
+
+[Severity: High]
+Are there two more SR-IOV validation sites in mlx4_load_one() with the
+same problem? Both jump to err_fw while err is still 0 from the
+successful mlx4_QUERY_DEV_CAP() just before:
+
+drivers/net/ethernet/mellanox/mlx4/main.c:mlx4_load_one() {
+    ...
+			err = mlx4_QUERY_DEV_CAP(dev, dev_cap);
+			if (err) {
+				mlx4_err(dev, "QUERY_DEV_CAP command failed, aborting.\n");
+				goto err_fw;
+			}
+
+			if (mlx4_check_dev_cap(dev, dev_cap, nvfs))
+				goto err_fw;
+    ...
+}
+
+The second one is in the legacy-mode else branch, which runs on the
+second pass after goto slave_start.
+
+mlx4_check_dev_cap() returns MLX4_DEV_CAP_CHECK_NUM_VFS_ABOVE_64 (-1)
+when 64 or more VFs are requested and the firmware lacks
+MLX4_DEV_CAP_FLAG2_80_VFS. Both callers drop that value.
+
+The err_fw->err_mfunc->err_cmd->err_sriov->err_adev unwind closes the
+firmware and cleans up the command interface. It then frees dev_vfs,
+releases ownership, frees dev_cap and calls mlx4_adev_cleanup(). After
+that it returns err, which is still 0:
+
+err_sriov:
+	...
+	kfree(priv->dev.dev_vfs);
+
+	if (!mlx4_is_slave(dev))
+		mlx4_free_ownership(dev);
+
+	kfree(dev_cap);
+
+err_adev:
+	mlx4_adev_cleanup(dev);
+	return err;
+
+__mlx4_init_one() takes the 0 as success, so probe completes and devlink
+is registered. mlx4_restart_one_up() also continues into
+restore_current_port_types() on the torn-down device.
+
+A later devlink reload then runs
+mlx4_devlink_reload_down()->mlx4_restart_one_down()->mlx4_unload_one().
+That issues firmware commands through the cleaned-up command interface
+and calls mlx4_adev_cleanup() a second time:
+
+drivers/net/ethernet/mellanox/mlx4/intf.c:mlx4_adev_cleanup() {
+	struct mlx4_priv *priv = mlx4_priv(dev);
+
+	kfree(priv->adev);
+	ida_free(&mlx4_adev_ida, priv->adev_idx);
+}
+
+Can this free priv->adev twice and call ida_free() twice on the same id?
+If the failure is at the second-pass legacy site, mlx4_unload_one() would
+also call kfree(dev->dev_vfs) a second time.
+
+This looks reachable by loading mlx4_core with num_vfs=64 on a ConnectX-2
+class device whose firmware lacks MLX4_DEV_CAP_FLAG2_80_VFS.
+__mlx4_init_one() accepts that value.
+
+Should both mlx4_check_dev_cap() failure paths also set err, for example
+to -EINVAL? Passing the raw -1 through would show up as -EPERM.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130031453.15554-1-mdshahid03%40gmail.com
