@@ -1,59 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134391;
-	b=t7cCJvw1+eld2grs/uBdk4WQxeabMYbtF7xjc6qF/ZekW1GcXZWoEJFTfsaOPgbF8JNJ
-	 qZCZl7GM+E058jsnS/jXEPyIPrpPKstjLZbBuwNL25nTxlj1Vi10gvdswADJr+cUAWUae
-	 ZKdq2iqktHj3NbStoXUdrPbg2mZSCNKaL35cyP9tsjykVln56/kwg4cn9nxpC7omcbDw8
-	 jtLJnIIXKvPT/xumyZ6tl7P+gQsU1tt7jaZ0SoPSf6uaeAdqxNi/o+Mvhhzdmvr3YblNH
-	 SuRFNq6dWZnIe597qf5Dcqi/v42X7OcDLE56P1YCrHCx/9782oJQp0mw5wpoB3o1VPQ==
+	t=1796134533;
+	b=C7O7B6ysfuPDx95n4EN/4Fmh5Pmn3Njqy42vO/ix3KcCHnrT64GFV8E85lqMgbCpMBZS
+	 UPtyMyHfntNGeXCXzpe/MpG21e4GatS8QtCV1ML/oCPuRZiBkCNTfx+A9xlwCGzMSOtef
+	 BFlWECr9aXmqkUVfbqrkQvr2QeVt8T9Q5p8ORfgKmhuJQkDPmeCL42AoRexqZfoGvA1Yi
+	 uzGjhdBjCkpl/2qxyzQG2nop0wT24eOwtdWC4gir1x+pDsnQK7Dg7ZJqWwgvFnXyZHXOZ
+	 di9IhcOZHp0p40caivy0fumX8lN10KBoUS4k3F8Rg8XAdEpDbUKzv9CtGTbC86UmCuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134391;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=N+N5yHSEocCaY2hupqIPBoXALXqwxlgueXIOBY3bLE4=;
-	b=mRHd2HUB71bmIJ7t0ny7euNcpjoX0Oi2JMmLbxRzTkDrELZQMb6qHt04dxs1/N8v7P4T
-	 q79HyrACWxI2RyfyOEfDdujY43I21qRoOiePiLityqWE8B01W3MrUTVF4LcwmFCzyq+1g
-	 fz5eUS4oUhCURZuzOM69RuFTUAxc0dZ1ddttBKfNJ7/1otf4ygu6218DlkYuto4RdaqMX
-	 714JktyoZQEK2u1g76/rwFtK/iDIrWly/AImzciLKVAWdXN2R7wfpKhYt0fD3yZ975bgg
-	 b1fGhRL3HADHdJ4ngm7hJSvtP2bVzyM5VHTV6fvrXHdXz66q7o4e0nWHdywnhMPW+KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134533;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=R2m/l0wB/x3r/0qytKAvpR2uJId+jOQ0gzg/T62XDGE=;
+	b=ziYmiREavZstYRRP0t/oQxQ9jQ9Sbrh2oyU2QfKuHzuebUAOVCRMeBCkXKBJDkuVOTvd
+	 tENIP8XqiIGtekKe99Ay3u5T1fGzAEM0wMWlnYUxremby412+cMesblY7qkQvgbx6fftT
+	 bnO5BtCjNG5t7n7I9vD61k0JDJ57s64pM2Ilzi4JTujm7UA4WcLtT2SRTtbFxEdrErq6D
+	 6nARL2bM3S7/sGAGjDZKbyrnE8QnoV9kFxglXkJX0VOw26y5l6Ppkv6nOKBaVUfz8aorh
+	 jGGGsgu7dYJHyouxNkmO3uJcQFzypzVXHS9Dzm72hyulRM55ePnWeSyxd+RU4ERMk2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=AIUgFx2t;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n36XXsJe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6570B606A320
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6570B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E27A606A320
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:15:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=AIUgFx2t
-Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:ed67:392c:ba26:6aa6])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56b0c9eab;
-	Tue, 1 Dec 2026 22:13:05 +0800 (GMT+08:00)
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
-To: Sunil Goutham <sgoutham@marvell.com>,
-	Ratheesh Kannoth <rkannoth@marvell.com>,
-	Geetha sowjanya <gakula@marvell.com>,
-	Subbaraya Sundeep <sbhatta@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	George Cherian <george.cherian@marvell.com>,
-	Jerin Jacob <jerinj@marvell.com>,
-	netdev@vger.kernel.org
-Cc: Guanxin Li <202635561@mail.sdu.edu.cn>
-Subject: [PATCH] octeontx2-af: Fix partial NPA health reporter cleanup
-Date: Tue,  1 Dec 2026 22:12:59 +0800
-Message-ID: <20261201141259.2945040-1-202635561@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n36XXsJe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9B431F000C1;
+	Tue,  1 Dec 2026 14:15:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796134532;
+	bh=R2m/l0wB/x3r/0qytKAvpR2uJId+jOQ0gzg/T62XDGE=;
+	h=From:Date:Subject:To:Cc;
+	b=n36XXsJe3zlWZa5kLxzU2lzP8bUoPWdgUGQcd3IllfKGUZ2aA2kSXD/wTBdZfnRKG
+	 qR6RZzTqfSVINyFNH0VPx6249Ds4MuX0envempveVoEHgy2PF4arPVvMohtyoVOeOE
+	 jSPZIsLbjWEMDPbvvH/ikvRU4lEQFZZ6O8EGBXWW+MnUOaKdqpjkAjLAYL9z0EPbSt
+	 9EIHjAQt7IyTcFnkHIKzQgP5sd9PM9KBxnhJleApYzADeUVxvUGtL2/EUiFikUZQx0
+	 4T7QPGeOguAmtNMIF650LHwAZUjZxfAzMm66SinMDX92VJuf3oYFxj+Y97rh4raRkx
+	 r8wU93AVSpDtQ==
+From: Simon Horman <horms@kernel.org>
+Date: Tue, 01 Dec 2026 14:14:48 +0000
+Subject: [PATCH net-next v3] tools: ynl-gen: avoid shadow local variable
+ declarations
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,205 +53,114 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa231f3b31703a1kunm99989a46536a9c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUgaVkwZSUJDHktPShgaSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQR4fTUxBSEJJGEEZGklNQU0aGk
-	1ZV1kWGg8SFR0UWUFZT0tIVUpLSUhOQ0NVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=AIUgFx2tO54ufIdgO3zDksTck0hwmELGmLaBCljDc6zwCXiFGjgMLkvXrL3uHptxmew95RkBcg3elbKmU817pUbhn0LriY0y+fPfOffD954MPnnd42gcL0Kfb5em/LJqRLuoFTFY9xgtCQa+OrIJdbV02VhtyjddZkz5CozxkY4=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=N+N5yHSEocCaY2hupqIPBoXALXqwxlgueXIOBY3bLE4=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-ynl-scope-v3-1-7a5588f05e8b@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQqDMBREryJ/3RR/kobaVe9RujDxq6GSSCJBE
+ e/ekJWFLoeZ92aHSMFShEe1Q6Bko/UuB3GpwIytG4jZLmfgNVeI2LDNTSwaPxNTElvBJRe17CH
+ v50C9XYvrBY4W5mhd4J2b0cbFh62cJCz9H19ChqwTujaNkp00+vmh4Gi6+jAUTeInlIszyjPa3
+ /TdKK0FGvxBj+P4ApTBenroAAAA
+X-Change-ID: 20261119-ynl-scope-641a3242304f
+To: Donald Hunter <donald.hunter@gmail.com>, 
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Chuck Lever <cel@kernel.org>, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, Simon Horman <horms@kernel.org>
+X-Mailer: b4 0.14.3
 
-NPA health reporter setup allocates a container and an event context
-before creating the individual reporters. If setup fails before the
-RAS reporter is created, teardown skips the container and leaks the
-allocations and any reporters already created.
+Commit 099902fc66f8 ("tools: ynl-gen: avoid repetitive variables
+definitions") moved away from block-scoped to function-scoped local
+variables. However, it appears to have missed updating _multi_parse().
+And with the following patch set applied, a shadow declaration of len
+occurred for a string attribute.
 
-Unwind failed setup before registering NPA interrupts. Destroy the
-reporters that were created, free the event context and container,
-and clear the container pointer so the outer teardown can skip it.
-Return the original setup error.
+- [PATCH net-next v3 00/10] Deliver TLS session tags to upper-layer consumers (NFSD)
+  https://lore.kernel.org/all/20261113-tls-session-tags-v3-0-91271964cdb0@kernel.org/
 
-Check the NIX container before dereferencing it in the shared teardown,
-since NIX setup may not have started when NPA setup fails.
+Address this by using the same set-based mechanism used in the cited
+commit to marshal local variables to be declared at the function-level.
 
-Fixes: f1168d1e207c ("octeontx2-af: Add devlink health reporters for NPA")
-Signed-off-by: Guanxin Li <202635561@mail.sdu.edu.cn>
+The size_t variant of len is renamed as size to avoid the case where a
+variable of the same name has two different types in the same scope.
+This has not been observed in the wild AFAIK.
+
+During review the topic of consistent code generation was raised.
+Accordingly, unlike earlier revisions of this patch, minimal use of
+var_set is made, leaving other variable handling as-is. And, for good
+measure, var_set is sorted when appended to local_vars.
+
+I am not marking this as a fix, as I do not believe the problem
+described here manifests in-tree at this time.
+
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261123-ynl-scope-v2-1-f5b8c6bb31c1@kernel.org
+Acked-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Simon Horman <horms@kernel.org>
 ---
- .../marvell/octeontx2/af/rvu_devlink.c        | 90 ++++++++++++-------
- 1 file changed, 56 insertions(+), 34 deletions(-)
+Changes in v3:
+- Preserve deterministic code creation (Sashiko)
+- Also remove now unnecessary ri.cw.nl() from 'string' case (Sashiko)
+- See: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261123-ynl-scope-v2-1-f5b8c6bb31c1@kernel.org
+- Link to v2: https://lore.kernel.org/r/20261123-ynl-scope-v2-1-f5b8c6bb31c1@kernel.org
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
-index c7c7230dc588..0268cfa443ff 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
-@@ -581,7 +581,7 @@ static void rvu_nix_health_reporters_destroy(struct rvu_devlink *rvu_dl)
- 
- 	nix_reporters = rvu_dl->rvu_nix_health_reporter;
- 
--	if (!nix_reporters->rvu_hw_nix_ras_reporter)
-+	if (!nix_reporters || !nix_reporters->rvu_hw_nix_ras_reporter)
- 		return;
- 
- 	rvu_nix_unregister_interrupts(rvu);
-@@ -1048,13 +1048,35 @@ RVU_REPORTERS(hw_npa_gen);
- RVU_REPORTERS(hw_npa_err);
- RVU_REPORTERS(hw_npa_ras);
- 
--static void rvu_npa_health_reporters_destroy(struct rvu_devlink *rvu_dl);
-+static void rvu_npa_health_reporters_free(struct rvu_devlink *rvu_dl)
-+{
-+	struct rvu_npa_health_reporters *npa_reporters;
+Changes in v2:
+- Use var.add(string) rather than var | set([string]) to add string
+  elements to set.
+  See: https://docs.astral.sh/ruff/rules/unnecessary-literal-set/
+- Edited commit message
+- Dropped Fixes tag
+- Included Ack from Jakub
+- Link to v1: https://lore.kernel.org/r/20261119-ynl-scope-v1-1-d3b0c964d4cb@kernel.org
+---
+ tools/net/ynl/pyynl/ynl_gen_c.py | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/tools/net/ynl/pyynl/ynl_gen_c.py b/tools/net/ynl/pyynl/ynl_gen_c.py
+index 4aca51396a9e..a609dfd24421 100755
+--- a/tools/net/ynl/pyynl/ynl_gen_c.py
++++ b/tools/net/ynl/pyynl/ynl_gen_c.py
+@@ -2208,7 +2208,7 @@ def _multi_parse(ri, struct, init_lines, local_vars):
+             var_set |= set(l_vars) if l_vars else set()
+         except Exception:
+             pass  # _attr_get() not implemented by simple types, ignore
+-    local_vars += list(var_set)
 +
-+	npa_reporters = rvu_dl->rvu_npa_health_reporter;
+     if indexed_arrays or multi_attrs:
+         local_vars.append('int i;')
+     if needs_parg:
+@@ -2219,6 +2219,13 @@ def _multi_parse(ri, struct, init_lines, local_vars):
+ 
+     for arg in sorted(all_multi):
+         local_vars.append(f"unsigned int n_{struct[arg].c_name} = 0;")
++        aspec = struct[arg]
++        if aspec.type == 'binary' and 'struct' in aspec:
++            var_set.add('size_t size;')
++        elif aspec.type == 'string':
++            var_set.add('unsigned int len;')
 +
-+	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_intr_reporter))
-+		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_intr_reporter);
-+
-+	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_gen_reporter))
-+		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_gen_reporter);
-+
-+	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_err_reporter))
-+		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_err_reporter);
-+
-+	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_ras_reporter))
-+		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_ras_reporter);
-+
-+	kfree(npa_reporters->npa_event_ctx);
-+	kfree(npa_reporters);
-+	rvu_dl->rvu_npa_health_reporter = NULL;
-+}
++    local_vars += sorted(var_set)
  
- static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
- {
- 	struct rvu_npa_health_reporters *rvu_reporters;
- 	struct rvu_npa_event_ctx *npa_event_context;
- 	struct rvu *rvu = rvu_dl->rvu;
-+	int err;
- 
- 	rvu_reporters = kzalloc_obj(*rvu_reporters);
- 	if (!rvu_reporters)
-@@ -1062,8 +1084,10 @@ static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
- 
- 	rvu_dl->rvu_npa_health_reporter = rvu_reporters;
- 	npa_event_context = kzalloc_obj(*npa_event_context);
--	if (!npa_event_context)
--		return -ENOMEM;
-+	if (!npa_event_context) {
-+		err = -ENOMEM;
-+		goto err_free_reporters;
-+	}
- 
- 	rvu_reporters->npa_event_ctx = npa_event_context;
- 	INIT_WORK(&rvu_reporters->intr_work, rvu_npa_intr_work);
-@@ -1076,19 +1100,21 @@ static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
- 					       &rvu_hw_npa_intr_reporter_ops,
- 					       rvu);
- 	if (IS_ERR(rvu_reporters->rvu_hw_npa_intr_reporter)) {
--		dev_warn(rvu->dev, "Failed to create hw_npa_intr reporter, err=%ld\n",
--			 PTR_ERR(rvu_reporters->rvu_hw_npa_intr_reporter));
--		return PTR_ERR(rvu_reporters->rvu_hw_npa_intr_reporter);
-+		err = PTR_ERR(rvu_reporters->rvu_hw_npa_intr_reporter);
-+		dev_warn(rvu->dev, "Failed to create hw_npa_intr reporter, err=%d\n",
-+			err);
-+		goto err_free_reporters;
- 	}
- 
- 	rvu_reporters->rvu_hw_npa_gen_reporter =
- 		devlink_health_reporter_create(rvu_dl->dl,
- 					       &rvu_hw_npa_gen_reporter_ops,
--					       rvu);
-+							rvu);
- 	if (IS_ERR(rvu_reporters->rvu_hw_npa_gen_reporter)) {
--		dev_warn(rvu->dev, "Failed to create hw_npa_gen reporter, err=%ld\n",
--			 PTR_ERR(rvu_reporters->rvu_hw_npa_gen_reporter));
--		return PTR_ERR(rvu_reporters->rvu_hw_npa_gen_reporter);
-+		err = PTR_ERR(rvu_reporters->rvu_hw_npa_gen_reporter);
-+		dev_warn(rvu->dev, "Failed to create hw_npa_gen reporter, err=%d\n",
-+			err);
-+		goto err_free_reporters;
- 	}
- 
- 	rvu_reporters->rvu_hw_npa_err_reporter =
-@@ -1096,9 +1122,10 @@ static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
- 					       &rvu_hw_npa_err_reporter_ops,
- 					       rvu);
- 	if (IS_ERR(rvu_reporters->rvu_hw_npa_err_reporter)) {
--		dev_warn(rvu->dev, "Failed to create hw_npa_err reporter, err=%ld\n",
--			 PTR_ERR(rvu_reporters->rvu_hw_npa_err_reporter));
--		return PTR_ERR(rvu_reporters->rvu_hw_npa_err_reporter);
-+		err = PTR_ERR(rvu_reporters->rvu_hw_npa_err_reporter);
-+		dev_warn(rvu->dev, "Failed to create hw_npa_err reporter, err=%d\n",
-+			 err);
-+		goto err_free_reporters;
- 	}
- 
- 	rvu_reporters->rvu_hw_npa_ras_reporter =
-@@ -1106,17 +1133,25 @@ static int rvu_npa_register_reporters(struct rvu_devlink *rvu_dl)
- 					       &rvu_hw_npa_ras_reporter_ops,
- 					       rvu);
- 	if (IS_ERR(rvu_reporters->rvu_hw_npa_ras_reporter)) {
--		dev_warn(rvu->dev, "Failed to create hw_npa_ras reporter, err=%ld\n",
--			 PTR_ERR(rvu_reporters->rvu_hw_npa_ras_reporter));
--		return PTR_ERR(rvu_reporters->rvu_hw_npa_ras_reporter);
-+		err = PTR_ERR(rvu_reporters->rvu_hw_npa_ras_reporter);
-+		dev_warn(rvu->dev, "Failed to create hw_npa_ras reporter, err=%d\n",
-+			 err);
-+		goto err_free_reporters;
- 	}
- 
- 	if (!rvu_dl->devlink_wq)
- 		rvu_dl->devlink_wq = create_workqueue("rvu_devlink_wq");
--	if (!rvu_dl->devlink_wq)
--		return -ENOMEM;
-+	if (!rvu_dl->devlink_wq) {
-+		err = -ENOMEM;
-+		goto err_free_reporters;
-+	}
- 
- 	return 0;
-+
-+err_free_reporters:
-+	/* NPA interrupts are registered only after this function succeeds. */
-+	rvu_npa_health_reporters_free(rvu_dl);
-+	return err;
- }
- 
- static int rvu_npa_health_reporters_create(struct rvu_devlink *rvu_dl)
-@@ -1142,7 +1177,7 @@ static void rvu_npa_health_reporters_destroy(struct rvu_devlink *rvu_dl)
- 
- 	npa_reporters = rvu_dl->rvu_npa_health_reporter;
- 
--	if (!npa_reporters->rvu_hw_npa_ras_reporter)
-+	if (!npa_reporters)
- 		return;
- 
- 	rvu_npa_unregister_interrupts(rvu);
-@@ -1151,20 +1186,7 @@ static void rvu_npa_health_reporters_destroy(struct rvu_devlink *rvu_dl)
- 	cancel_work_sync(&npa_reporters->err_work);
- 	cancel_work_sync(&npa_reporters->ras_work);
- 
--	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_intr_reporter))
--		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_intr_reporter);
--
--	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_gen_reporter))
--		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_gen_reporter);
--
--	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_err_reporter))
--		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_err_reporter);
--
--	if (!IS_ERR_OR_NULL(npa_reporters->rvu_hw_npa_ras_reporter))
--		devlink_health_reporter_destroy(npa_reporters->rvu_hw_npa_ras_reporter);
--
--	kfree(rvu_dl->rvu_npa_health_reporter->npa_event_ctx);
--	kfree(rvu_dl->rvu_npa_health_reporter);
-+	rvu_npa_health_reporters_free(rvu_dl);
- }
- 
- static int rvu_health_reporters_create(struct rvu *rvu)
--- 
-2.43.0
+     ri.cw.block_start()
+     ri.cw.write_func_lvar(local_vars)
+@@ -2304,14 +2311,12 @@ def _multi_parse(ri, struct, init_lines, local_vars):
+         elif aspec.type in scalars:
+             ri.cw.p(f"dst->{aspec.c_name}[i] = ynl_attr_get_{aspec.type}(attr);")
+         elif aspec.type == 'binary' and 'struct' in aspec:
+-            ri.cw.p('size_t len = ynl_attr_data_len(attr);')
++            ri.cw.p('size = ynl_attr_data_len(attr);')
+             ri.cw.nl()
+-            ri.cw.p(f'if (len > sizeof(dst->{aspec.c_name}[0]))')
+-            ri.cw.p(f'len = sizeof(dst->{aspec.c_name}[0]);')
+-            ri.cw.p(f"memcpy(&dst->{aspec.c_name}[i], ynl_attr_data(attr), len);")
++            ri.cw.p(f'if (size > sizeof(dst->{aspec.c_name}[0]))')
++            ri.cw.p(f'size = sizeof(dst->{aspec.c_name}[0]);')
++            ri.cw.p(f"memcpy(&dst->{aspec.c_name}[i], ynl_attr_data(attr), size);")
+         elif aspec.type == 'string':
+-            ri.cw.p('unsigned int len;')
+-            ri.cw.nl()
+             ri.cw.p('len = strnlen(ynl_attr_get_str(attr), ynl_attr_data_len(attr));')
+             ri.cw.p(f'dst->{aspec.c_name}[i] = malloc(sizeof(struct ynl_string) + len + 1);')
+             ri.cw.p(f"if (!dst->{aspec.c_name}[i])")
+
+
 
