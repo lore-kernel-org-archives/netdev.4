@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796086787;
-	b=ESESYE4Lj/ZxfPHj4rzFYSbDzBF0HWXOinTtO/hFh6S9vPC4nvoUHrQAuS2hGwvm59pI
-	 CzoQKRm2I666tYE2y6aGnoLmBmp5CnVDrYwykkk4Az1AQJKAtvo/UMVbXrePu0441/1c0
-	 ckDGQ0xMaCPcBaiGYCDqb7QyFPTPH7FAGuqf1R90KNzSvQ5/elPnqXHuWAVD0QWpiNfc8
-	 uthtofRU/KyhuzJIZtl2xmIs258mhuEHVXmOMQtxX5MnE0Y4aX1w/gBMnyuO8oHbY4BPU
-	 MDW8hGF7cv4zniT5OVSwymKlyEGHdxtdR9PtR61klUYrdjX+QyWWLrTKwHKzPVc7Pgw==
+	t=1796086789;
+	b=itXhhykthQvhZMLKROOoao7HXjauEvyHoJYEpkc4s8WPSIvSlslcSZ8H4ngVlOQmr9LJ
+	 EAvtQXlZD8CcfqMmOyKNP0DlAKewwLxkkcY6kIEiUCuwpTBIMGE6sgGG7VSWMXKa+ejQA
+	 kpWYHSKE2ZhjuVZG2SxDwfGLXrfllbRL1P3w6mGbfvaUFsoxaTH0gN90XUw9SO5paaclq
+	 VPhrnTFmulGEDhg3bb4UndE0zbqCyQpqr0fjOGRklRKCFMdC/XNlUD0ROzovWtJRVbeYj
+	 bq/Wd6MYfa1v3nb57g8l7yVein9HxOpGc+t/86I1yd9SHRI076RtQpsZ0mK34i5zzjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796086789;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tAaoCixZy5GRXccPe1zkKorN4wQ5BUMlw71Tsl4uIXk=;
-	b=TP6Nyq3X7WWmyXRxpGJbJnb7xXVwMlXKClu2l6WOQSy5Vgi4ug/ltX/J3pV1A1U3mKpv
-	 hDPZG6BZPEBmyr4IwAGq1vZ3gtRWSEohESZIKwHHUUvUfGpXxsoRJEaQimKrsLGvAJxlU
-	 DJbiOLJP6BSFwbluR7aiagu5ntT1O60YT3+KnwZjSnosph59UpVY0a2eCImyGpzt/O25I
-	 bgX8xlVnkwNlOGqooTVqdqdc0UJCRn9cILHPU+lFcw5yCeq2nN2qvqe+jEevf+ZviY1Lo
-	 dhqekK47RpN7gRxO6/LJMvkXWmbQJUSzyBbHdsJ5XwmRZIXF5QsGKj7cLORYpV6lVwg==
+	bh=J3U2GgjnWlSvu3gZKRiFKoz99hBK38YPJbQ3bAZKGAk=;
+	b=pVln37nTZTPV5JiQGinGyT8UK17Idzr9nPBDj94jsxkLsR4uURG3/3CWefK/nQyL3DSN
+	 rE/daS7RBGQ9t6Neke+hKlkAh2Li3Jf2j+f+3DuXu07JNNeHuj0vO8d4SwxtCZLUtGcex
+	 GmMIQkUZQWFORexSUsY32ApFSBuhOsAWtANfQBC0VP0zd25zV+xZpcI/8rT+475szNkfk
+	 W6MYORxXjv3anXatohQEHUZN0RbsWN/zHFqAATtmUDEjHGlI5PML3LIIhtPlFJ8b6FZ3K
+	 /beoP5gIHNQmcpR3c3pM9sE+s4QGRihjcH2XxloNpIyLPAOxYjoVAcOfh2o/0K1Jt/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eu9zcm4P;
-	arc=none smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Sti2Ug/d";
+	arc=none smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A835606A332
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 00:59:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A835606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8820E606A686
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 00:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8820E606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eu9zcm4P
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c126fa1e3aso381706e87.2
-        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:59:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sti2Ug/d
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c1465bbbdaso9222931e87.3
+        for <netdev@vger.kernel.org>; Mon, 30 Nov 2026 16:59:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796086785; x=1796691585; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796086787; x=1796691587; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tAaoCixZy5GRXccPe1zkKorN4wQ5BUMlw71Tsl4uIXk=;
-        b=eu9zcm4PrPwKrzr3y9Epl5SYl0k421wxly1HNhP8PYhxoBTz2kU8bWty4wDUK6FgGt
-         IAD6HPcxr9+bT6w8LTAXSM7/h3FrfzfBEKJQfu1ON55qjL51rA1NzCSs99bivCyuoNpo
-         tY8XCP9po88y4vDt4GovzOdxuEfD+iAmXcdYWHP2I4Na7hkN+W2kUPbLvW3h+P8K8JQ+
-         KDaf/J/+rG5FQik5pbQJ6yOvJPIsrVVmTBqit8KLEYNfFWerhxdgg1fJ6j/u2t+CAblc
-         DQZlnRjLcDBbaEaZub2ldV7BBcBFkVEQ8exN0t3AEKv2azvdOdhJ2s/1KvGxevETMCq9
-         Rf8w==
+        bh=J3U2GgjnWlSvu3gZKRiFKoz99hBK38YPJbQ3bAZKGAk=;
+        b=Sti2Ug/doeFj0hjYA19A+vJrmF9iIjRMVSqY7+NCquvHSpYB5Jzthu23rCKUUjdb4K
+         meqHKL6kxG97ZnqfPMOINn1IGhaiaDgv5tdaWzK5yIXiGqkSTc6s8GUkmLaQcai/GmQb
+         WKGIktuNDp2Fu35zK28StDbTFq7oFSdGhxu4kFEbxYorHGJKlHZIrfWUNXHiriqr+awP
+         pMrJ/jTu+OaRY/r0LCzRZOFxQDHDYSpgw0iF49O8uQo6Qr87UPc/Zq4UmIE45YoTx+HL
+         6vIhdPtXno3Rarcq7oIXufg6dGxAwBybXxGELtGE8S3BVo/cr8f0rdZZWF4wtbzpvVMt
+         HrqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796086785; x=1796691585;
+        d=1e100.net; s=20260707; t=1796086787; x=1796691587;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tAaoCixZy5GRXccPe1zkKorN4wQ5BUMlw71Tsl4uIXk=;
-        b=i7srUa031w359PsYjnG8jnOR2dFjpPkx1LP9ZV7xqlJ88uuRVFi9uBSL76hmlsVLR2
-         ziaICeh7TfZWdL/VgHD0BO5A3zukurbgMC+rlQpA3T2nOOQovsfLzWG5brY+7Owu0m6o
-         RipHMHNejAnCwkt1udhflIpJMrjOfM3HTEaJDAqW4HhFsr5ABXfxfqwq7GqPRHnem/3n
-         dBJCevSq+cxOu58mc/UvFabtl/mmAr+g0i7Grs2Srp6qWrPdZwOpOpYSrAEEt4Lb3Ixw
-         cM8G1BmmgZ3leNL7S14HKcSK35leBvn/E4b5E0cCY6wkWlhdQl7RjCpSPR88aoDAB7zR
-         fRTw==
-X-Gm-Message-State: APuU4Z90ESPHMu6A47blbWY2RZkT2yajM/CXfqCTPJY3GtrUfCWXD3rk
-	wFam/aWrv3oNb4XWiVOpj7GcctSZ3DgYfAKM8uw3TNGUz1Q+sWBig1st46+vsuro
-X-Gm-Gg: AZFdTZfVRJF2wytTxUP6bom+3earnKZFoG8vJlcUhu68Y2vvXSo7QW1d5ail5LtKkDC
-	UWLXQH5V8CVunl3ALM3xjwZNcjecvWCpQUtXAUtZtikrAZF6oxOTNQRo0dq3EBshzWJaoSyMOqj
-	nCJ75F4d66X8kT9DzFaaxVs3C9Dw/wybRHl25vlae0yfaRrV51GeJDze1OYUBoIoXcw1IlYok2L
-	0eaTefOxjcBwY6dtJfzkPOVqkfWRM/jlpofHKPVnbdoalfzHz1R5cgSaMdEdhRbKVPVt/6hvR/d
-	6ncz3L1lBqHWNjn+4dFYp+GkzgxRGM3SPQfy9EHmZWY6/h7FhTM+8t0MIll/I5tjAJufdR1Zo3t
-	zRMPLdXGcADs+aMZ7/C4Qva3NlCD7zxLXtzYR8hJffIU0rz1hGVzctlWg+2Nck/ej4y1ZSpjtw/
-	g3ekeEsfFxqeL1jijgUAZ+5zLKjNXiLqiAwDFsCq0Q6wMclbAbHPoAM/4iWnOn70YxN70gARN9f
-	ttO1QVJifSplBA405qYoahNviqIw7Djwh+feWRq6F1B/M2Qz1xDKIRCLsV8jZ77HKFk9vSuRAbE
-	VTbijt3E6hKAQu+KSzqkAHLpOGb1uiFFa58L1e64QQ1X/C2dz9wDkrKdjjhN0W0XZ4li5NktOcT
-	JwWHHdFXpVlimWf4c54XZhvaXLnzkFSlq4nb9AQ==
-X-Received: by 2002:a05:6512:39d4:b0:5bf:b994:65ab with SMTP id 2adb3069b0e04-5c1bc844788mr10124629e87.40.1796086785173;
-        Mon, 30 Nov 2026 16:59:45 -0800 (PST)
+        bh=J3U2GgjnWlSvu3gZKRiFKoz99hBK38YPJbQ3bAZKGAk=;
+        b=QQCmucsQG1MWuOu2bvr99RarWB4RlsI/tvxxh18uEJ0tGFxJ9djOHdznQH6hBtfpQC
+         4pj8W3ucIOm2cLO8hAlWnNecI644GEjCqG8gPbXTfHQ+cH6GJVCftyRprUnCHyg4uLNf
+         o5Kdxe8fHGZCtTJDrhO8PfAct8snpZUMnR7VhEgievB1OI9UVJ/+WeOwoF4GKTe43NNE
+         yBduIzY4NOvw2lQy/JdFkrMoZ47ZxfCp4jeMDrNLYiBa1DVJ9/FTKQ+m/0OxuvWAS8u+
+         US6MOQwNDoMULB0WE+u4t7qLAgAk6ewt0vHF61SM86Qi6w8XiJYE8AY6ah8bgvqV5TWH
+         kyRw==
+X-Gm-Message-State: APuU4Z/p/7CUA/RbKAK8afTnfngHY5LywXFKSg5uguOsinqzQfBfttiM
+	9V6e89TCjL4W701hjwZvLxS/aJhlFb2eYY/K0FPxO7BMTzPy1VBdnNpUlrXyYn3z
+X-Gm-Gg: AZFdTZcz5MPB7MG5N3JMLggiy7j/l4NHn3QixN+h7oToUcXg8xbfnAemM8QF3q3PMjn
+	J9F5HEOB/j5wvrQ9drIoHUAMLAHgFJxWbuK55y/K4q8LxGaN0YEc/hQCEvTN4Kv/nzBx3BWkYJI
+	jGFVb346nL1EUs7LU+42hOdumJ9Fmv2brOYODxSG+DkdCjgT9iZxFWxRq4kwGbiUm7aEzPC/Hy6
+	LigJZAQNGcZlyUCd8pyDrswfgM49mBAYZWGvs2aWEaw5rsnblK2iLHpjgGBqE5rIcVnlYojPJaQ
+	qp0eRP8hpU6Fwpxj5+4W0GWZhIUW/nXzGKBs9ME73hhEcZXOoJhQaImiBZ8USXG0UYTzgU3+Rsc
+	t+Ob4K62DclBFo5sNPDVNG6QffoDMhzrnbxckSsJPzR8t4l+HeECjMmgdf7SwM2lsgMHm42d9Py
+	DIj6UxvCPqHj18d4MQ3J0EOsoO+Z6hWBbJfZHwT+x8yQSPCKOXPIEIl3/YqOeCb2e6i/+AFBEh8
+	8r0AtNfO/4q/3uWuTA7KpCDuLr+FbGfLaUZ0WfoIvWkVwYs+oLx36MsI0nXiNL5k7uyYlww4RCD
+	ZtHo/8xQg97MeZn9nkNIYeYpyOCn/Z+qVhPJMDC3hZuT9I6tqnXSVAZkGU9yDbgagggDDUoHcaN
+	ZSlmHkx6u6yAhW5Y=
+X-Received: by 2002:a05:6512:ba0:b0:5c1:4cad:c31a with SMTP id 2adb3069b0e04-5c1bc8f4219mr11311164e87.63.1796086786665;
+        Mon, 30 Nov 2026 16:59:46 -0800 (PST)
 Received: from dau-home-pc.megasoftware.org ([94.28.149.75])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd040a9bsm8895709e87.48.2026.11.30.16.59.43
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd040a9bsm8895709e87.48.2026.11.30.16.59.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 16:59:44 -0800 (PST)
+        Mon, 30 Nov 2026 16:59:46 -0800 (PST)
 From: Anton Danilov <littlesmilingcloud@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Eric Dumazet <edumazet@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v7 1/5] erspan: bound the VLAN tag read in erspan_build_header{,_v2}()
-Date: Tue,  1 Dec 2026 03:59:37 +0300
-Message-ID: <20261201005941.1536429-2-littlesmilingcloud@gmail.com>
+Subject: [PATCH net-next v7 2/5] erspan: take the COS from the mirrored frame, not from the tunnel family
+Date: Tue,  1 Dec 2026 03:59:38 +0300
+Message-ID: <20261201005941.1536429-3-littlesmilingcloud@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201005941.1536429-1-littlesmilingcloud@gmail.com>
 References: <20261201005941.1536429-1-littlesmilingcloud@gmail.com>
@@ -113,101 +113,254 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-erspan_build_header() and erspan_build_header_v2() decide whether the
-mirrored frame is VLAN tagged by reading the EtherType at offset 12
-and, for ETH_P_8021Q, the TCI at offset 14, without checking that the
-frame is that long. Shorter frames do reach them: the transmit paths
-check the length with pskb_inet_may_pull_reason() on IPv4 and
-pskb_inet_may_pull() on IPv6. These only make sure that the IPv4 or
-IPv6 header announced by skb->protocol is there. A frame
-that announces anything else gets through, whatever its length.
+erspan_build_header() and erspan_build_header_v2() take the TOS for
+the COS field from ip_hdr(skb)->tos when the tunnel is IPv4 and from
+the IPv6 traffic class when the tunnel is IPv6. But is_ipv4 describes
+the tunnel, not the mirrored frame, so
 
-syzbot reported the EtherType read for a short frame redirected into
-an erspan device by bpf. It does not take bpf: a 10 byte frame
-redirected into erspan or ip6erspan by tc mirred from a tun device
-gives "KMSAN: uninit-value in erspan_build_header".
+ - an IPv4 frame mirrored to ip6erspan gets its COS from the IPv4
+   version/IHL byte and the high TOS nibble: always 2, whatever the
+   DSCP;
+ - an IPv6 frame mirrored to erspan gets its COS from the low nibble
+   of the traffic class: 4 instead of 5 for EF;
+ - a frame that is neither gets its COS from whatever lies at the
+   network header offset, which for a short frame is past its end.
 
-The TCI read has the same problem two bytes further on. A 14 byte
-frame that ends right after the 0x8100 EtherType gets two bytes from
-past its end copied into the VLAN field of the ERSPAN header, and KMSAN
-reports them when the packet is received on the other side.
+Pick the IP version by the frame instead: by skb->protocol or, when
+that is a VLAN type, by the version field at the network header. Read
+the two bytes that hold the TOS or traffic class with
+skb_header_pointer(). Return COS 0 if those bytes are unavailable or
+the protocol is not recognized as IPv4 or IPv6 by this rule.
 
-Read both fields with skb_header_pointer(), so that a frame too short
-to carry a tag is treated as untagged.
+Keep the existing DSCP-to-COS mapping. This change bounds the reads
+and removes the tunnel family from the interpretation of the inner
+IP header; it does not introduce a new QoS policy based on VLAN PCP, MPLS
+TC or skb->priority. The latter is a queueing priority, not necessarily
+a three-bit class of service, and would need an explicit mapping.
 
-The TCI read was found by an AI code review agent, in a review of
-another series that touches these functions. Both reads were confirmed
-in a VM on an unmodified kernel built with KMSAN, with the two frames
-above. With this patch and the next one, which bounds the remaining
-read of this kind, the same frames give no report on erspan.
+For skb->protocol carrying a VLAN type, the version field is only a
+heuristic, not validation of the encapsulated protocol. A non-IP
+payload such as an MPLS label can begin with the same nibble as IPv4
+or IPv6 and still produce a nonzero COS. Its COS can also differ from
+the old tunnel-family-based result. Classifying arbitrary non-IP
+VLAN payloads is outside this change; no COS 0 guarantee is made for
+them. The two-byte read is bounded regardless of that classification.
 
-Fixes: 84e54fe0a5ea ("gre: introduce native tunnel support for ERSPAN")
-Fixes: f551c91de262 ("net: erspan: introduce erspan v2 for ip_gre")
-Reported-by: syzbot+9e27778c0edc62cb97d8@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9e27778c0edc62cb97d8
+The TOS is still read at the network header. That is where the stack,
+tc mirred and packet sockets leave the IP header, also for frames that
+do not start with an Ethernet header and its tags, such as a packet
+mirrored from an L3 device or a frame behind a switch tag mirrored
+from a DSA conduit. Where the network header is not on the IP header
+the COS stays wrong, as do the other fields read there; one such case
+is a tagged frame written by a packet socket under an IP sll_protocol,
+whose network header is on the tag.
+
+Drop the is_ipv4 argument, and with it the stale forward declaration
+of erspan_build_header() in ip_gre.c, which would have had to follow.
+
+The wrong COS and the read past the end were found by an AI code
+review agent, in a review of another series that touches these
+functions, and confirmed in a VM on an unmodified kernel:
+
+ - EF (DSCP 46) frames mirrored with tc from a veth give COS 2 for
+   IPv4 over ip6erspan v1 and v2, COS 4 for IPv6 over erspan v1 and
+   v2, and COS 5 in the other four combinations. With the patch all
+   eight give COS 5. So do the same frames with the EtherType at
+   offset 12 overwritten by tc pedit as a switch tag would, sent
+   through a VLAN device, and IP packets mirrored from a tun device:
+   48 cases in all;
+ - a 14 byte non-IP frame gives a KMSAN report when the packet is
+   received on the other side; with the patch it does not.
+
 Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
 ---
- include/net/erspan.h | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ include/net/erspan.h | 53 ++++++++++++++++++++++++++++++++++++--------
+ net/ipv4/ip_gre.c    | 13 ++++-------
+ net/ipv6/ip6_gre.c   | 10 ++++-----
+ 3 files changed, 52 insertions(+), 24 deletions(-)
 
 diff --git a/include/net/erspan.h b/include/net/erspan.h
-index c6209e7b6c96..6bda757b6da2 100644
+index 6bda757b6da2..c272b3fb9bfd 100644
 --- a/include/net/erspan.h
 +++ b/include/net/erspan.h
-@@ -174,13 +174,12 @@ static inline void erspan_build_header(struct sk_buff *skb,
- 				u32 id, u32 index,
- 				bool truncate, bool is_ipv4)
+@@ -58,9 +58,11 @@
+  * GRE proto ERSPAN type I/II = 0x88BE, type III = 0x22EB
+  */
+ 
++#include <linux/if_vlan.h>
+ #include <linux/ip.h>
+ #include <linux/ipv6.h>
+ #include <linux/skbuff.h>
++#include <net/dsfield.h>
+ #include <uapi/linux/erspan.h>
+ 
+ #define ERSPAN_VERSION	0x1	/* ERSPAN type II */
+@@ -170,9 +172,46 @@ static inline u8 tos_to_cos(u8 tos)
+ 	return cos;
+ }
+ 
++/* TOS of the mirrored frame, for the COS field, read at the network
++ * header.  The IP version comes from skb->protocol or, for a VLAN type,
++ * from the version field there, and not from the tunnel family.  The
++ * bytes are read with skb_header_pointer(), so a frame that does not
++ * have them gets 0.
++ */
++static inline u8 erspan_frame_tos(const struct sk_buff *skb)
++{
++	/* Align the two-byte buffer as struct iphdr, since
++	 * skb_header_pointer() may return its address as iph.
++	 */
++	__be16 _prefix __aligned(__alignof__(struct iphdr));
++	int offset = skb_network_offset(skb);
++	__be16 type = skb->protocol;
++	const struct iphdr *iph;
++
++	if (offset < 0)
++		return 0;
++
++	/* Version and DS field fit in the first 16 bits of either IP header. */
++	iph = skb_header_pointer(skb, offset, sizeof(_prefix), &_prefix);
++	if (!iph)
++		return 0;
++
++	if (eth_type_vlan(type)) {
++		if (iph->version == 4)
++			type = htons(ETH_P_IP);
++		else if (iph->version == 6)
++			type = htons(ETH_P_IPV6);
++	}
++
++	if (type == htons(ETH_P_IP))
++		return iph->tos;
++	if (type == htons(ETH_P_IPV6))
++		return ipv6_get_dsfield((const struct ipv6hdr *)iph);
++	return 0;
++}
++
+ static inline void erspan_build_header(struct sk_buff *skb,
+-				u32 id, u32 index,
+-				bool truncate, bool is_ipv4)
++				u32 id, u32 index, bool truncate)
  {
--	struct ethhdr *eth = (struct ethhdr *)skb->data;
  	enum erspan_encap_type enc_type;
  	struct erspan_base_hdr *ershdr;
- 	struct qtag_prefix {
- 		__be16 eth_type;
- 		__be16 tci;
--	} *qp;
-+	} *qp, _qp;
- 	u16 vlan_tci = 0;
+@@ -184,9 +223,7 @@ static inline void erspan_build_header(struct sk_buff *skb,
  	u8 tos;
  	__be32 *idx;
-@@ -194,8 +193,8 @@ static inline void erspan_build_header(struct sk_buff *skb,
- 	/* If mirrored packet has vlan tag, extract tci and
- 	 * preserve vlan header in the mirrored frame.
- 	 */
--	if (eth->h_proto == htons(ETH_P_8021Q)) {
--		qp = (struct qtag_prefix *)(skb->data + 2 * ETH_ALEN);
-+	qp = skb_header_pointer(skb, 2 * ETH_ALEN, sizeof(_qp), &_qp);
-+	if (qp && qp->eth_type == htons(ETH_P_8021Q)) {
- 		vlan_tci = ntohs(qp->tci);
- 		enc_type = ERSPAN_ENCAP_INFRAME;
- 	}
-@@ -268,13 +267,12 @@ static inline void erspan_build_header_v2(struct sk_buff *skb,
+ 
+-	tos = is_ipv4 ? ip_hdr(skb)->tos :
+-			(ipv6_hdr(skb)->priority << 4) +
+-			(ipv6_hdr(skb)->flow_lbl[0] >> 4);
++	tos = erspan_frame_tos(skb);
+ 
+ 	enc_type = ERSPAN_ENCAP_NOVLAN;
+ 
+@@ -265,7 +302,7 @@ static inline u8 erspan_detect_bso(struct sk_buff *skb)
+ 
+ static inline void erspan_build_header_v2(struct sk_buff *skb,
  					  u32 id, u8 direction, u16 hwid,
- 					  bool truncate, bool is_ipv4)
+-					  bool truncate, bool is_ipv4)
++					  bool truncate)
  {
--	struct ethhdr *eth = (struct ethhdr *)skb->data;
  	struct erspan_base_hdr *ershdr;
  	struct erspan_md2 *md2;
- 	struct qtag_prefix {
- 		__be16 eth_type;
- 		__be16 tci;
--	} *qp;
-+	} *qp, _qp;
- 	u16 vlan_tci = 0;
- 	u8 gra = 0; /* 100 usec */
- 	u8 bso = 0; /* Bad/Short/Oversized */
-@@ -288,10 +286,9 @@ static inline void erspan_build_header_v2(struct sk_buff *skb,
+@@ -279,9 +316,7 @@ static inline void erspan_build_header_v2(struct sk_buff *skb,
+ 	u8 sgt = 0;
+ 	u8 tos;
+ 
+-	tos = is_ipv4 ? ip_hdr(skb)->tos :
+-			(ipv6_hdr(skb)->priority << 4) +
+-			(ipv6_hdr(skb)->flow_lbl[0] >> 4);
++	tos = erspan_frame_tos(skb);
+ 
  	/* Unlike v1, v2 does not have En field,
  	 * so only extract vlan tci field.
- 	 */
--	if (eth->h_proto == htons(ETH_P_8021Q)) {
--		qp = (struct qtag_prefix *)(skb->data + 2 * ETH_ALEN);
-+	qp = skb_header_pointer(skb, 2 * ETH_ALEN, sizeof(_qp), &_qp);
-+	if (qp && qp->eth_type == htons(ETH_P_8021Q))
- 		vlan_tci = ntohs(qp->tci);
--	}
+diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
+index b9754272b1c9..d31252090d87 100644
+--- a/net/ipv4/ip_gre.c
++++ b/net/ipv4/ip_gre.c
+@@ -111,9 +111,6 @@ static struct rtnl_link_ops ipgre_link_ops __read_mostly;
+ static const struct header_ops ipgre_header_ops;
  
- 	bso = erspan_detect_bso(skb);
- 	skb_push(skb, sizeof(*ershdr) + ERSPAN_V2_MDSIZE);
+ static int ipgre_tunnel_init(struct net_device *dev);
+-static void erspan_build_header(struct sk_buff *skb,
+-				u32 id, u32 index,
+-				bool truncate, bool is_ipv4);
+ 
+ static unsigned int ipgre_net_id __read_mostly;
+ static unsigned int gre_tap_net_id __read_mostly;
+@@ -630,14 +627,14 @@ static void erspan_fb_xmit(struct sk_buff *skb, struct net_device *dev)
+ 
+ 	if (version == 1) {
+ 		erspan_build_header(skb, ntohl(tunnel_id_to_key32(key->tun_id)),
+-				    ntohl(md->u.index), truncate, true);
++				    ntohl(md->u.index), truncate);
+ 		proto = htons(ETH_P_ERSPAN);
+ 	} else if (version == 2) {
+ 		erspan_build_header_v2(skb,
+ 				       ntohl(tunnel_id_to_key32(key->tun_id)),
+ 				       md->u.md2.dir,
+ 				       get_hwid(&md->u.md2),
+-				       truncate, true);
++				       truncate);
+ 		proto = htons(ETH_P_ERSPAN2);
+ 	} else {
+ 		reason = SKB_DROP_REASON_UNHANDLED_PROTO;
+@@ -790,13 +787,11 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
+ 		__clear_bit(IP_TUNNEL_SEQ_BIT, flags);
+ 	} else if (tunnel->erspan_ver == 1) {
+ 		erspan_build_header(skb, ntohl(tunnel->parms.o_key),
+-				    tunnel->index,
+-				    truncate, true);
++				    tunnel->index, truncate);
+ 		proto = htons(ETH_P_ERSPAN);
+ 	} else if (tunnel->erspan_ver == 2) {
+ 		erspan_build_header_v2(skb, ntohl(tunnel->parms.o_key),
+-				       tunnel->dir, tunnel->hwid,
+-				       truncate, true);
++				       tunnel->dir, tunnel->hwid, truncate);
+ 		proto = htons(ETH_P_ERSPAN2);
+ 	} else {
+ 		reason = SKB_DROP_REASON_UNHANDLED_PROTO;
+diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
+index 726636d7815b..d8e239a96841 100644
+--- a/net/ipv6/ip6_gre.c
++++ b/net/ipv6/ip6_gre.c
+@@ -1019,15 +1019,14 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+ 		if (md->version == 1) {
+ 			erspan_build_header(skb,
+ 					    ntohl(tun_id),
+-					    ntohl(md->u.index), truncate,
+-					    false);
++					    ntohl(md->u.index), truncate);
+ 			proto = htons(ETH_P_ERSPAN);
+ 		} else if (md->version == 2) {
+ 			erspan_build_header_v2(skb,
+ 					       ntohl(tun_id),
+ 					       md->u.md2.dir,
+ 					       get_hwid(&md->u.md2),
+-					       truncate, false);
++					       truncate);
+ 			proto = htons(ETH_P_ERSPAN2);
+ 		} else {
+ 			goto tx_err;
+@@ -1053,14 +1052,13 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
+ 
+ 		if (t->parms.erspan_ver == 1) {
+ 			erspan_build_header(skb, ntohl(t->parms.o_key),
+-					    t->parms.index,
+-					    truncate, false);
++					    t->parms.index, truncate);
+ 			proto = htons(ETH_P_ERSPAN);
+ 		} else if (t->parms.erspan_ver == 2) {
+ 			erspan_build_header_v2(skb, ntohl(t->parms.o_key),
+ 					       t->parms.dir,
+ 					       t->parms.hwid,
+-					       truncate, false);
++					       truncate);
+ 			proto = htons(ETH_P_ERSPAN2);
+ 		} else {
+ 			goto tx_err;
 -- 
 2.47.3
 
