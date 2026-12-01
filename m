@@ -1,85 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115156;
-	b=hD1ZINo+EIvYUZOZ04xlnekWogSYFImKSeo2/JfqI6DGg0ZhpBv1RSP6L8Vzxt8oZy3T
-	 JogFLX7L9U7E30Lff7JNNSPh/pWsD+0WIp7ZFcur3NdLO1cbimOlmUiueXK5BG5jFUNmf
-	 NRIXoI7f6ia0LuZA3VejOdX8ilnm5UwWHAtE8PiVBThtkKLyq3JGIbuoCX6Hi9CiY3ok3
-	 nVjiCKa83HUAHaIlKtDsAHeajAByCI488qtcwKS8/AwBQX0xoxFNKQDElX7UMd3Ib+BNv
-	 gB4BUDPLRksfe5NFiN7cD8P+yNEJQX3YskbEeRkh2chtX6bYpW2oyg82J0VYtxcP82g==
+	t=1796115272;
+	b=lKM7eoFDCbTR52uSUfJeaqmZVBoVNNOozWuwPt0co9F+Ex0wjyUplL93h/CWPkEVIW48
+	 XF7vuPRTRmds8u0BfU+CeevOUm0PLFBKeyPKfZUC4HDGry1SYx4hWE6gr6lrNGj7kF47o
+	 P85iy9jP7ngEMY4IFc9sTKKVB+F14n+z85qDcLEP6Tz/IvGWiGj3WvQk6fALo+T4euayp
+	 WNYFvluET+1PSrM7oZyU95s5fchEc8oqpYh8bipfpif74FOyAbKRf/ABp/cYCsMJI3Xvz
+	 hlQRAWZ7a0RQJ1VmMsepU0bzjVKLacuk4G9OkZ8hgapJVF/x5pdABf/oRfUbHlUSnew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115156;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=59uiB6+/nORCQmNDo43rB99fTP8Wgk154TrSMB6eOWc=;
-	b=IwOYIUeKaN7tzpXAG24qgsf6Gum3FYQqAcyKEDyowFQ4TuZWNagmDFiCe1nL5ZjFi9zs
-	 N9G1/1qZVwxg41Em9t5KcV2iH2AuKRXvmMxMrsQ/zYZ2XB8iuyKfp/HbgXvlAh2wO8LMK
-	 cptAR0M06QBqf4IjhY//frFHbnc6ZSBIQUX71FW2KK9HXpDTlafaSWvTY+i8aKgRnulg0
-	 EA81s2SoTKhpGykwKBRul51dlNwWG08bhu29ZzWmWzvMNwNPmcDElXjqu4G4JdARSx0Dv
-	 nRHrYpkT90rdQIwXYnNTXI9ViS1Pumb3DZw1v+zHu+FmlhimCXh19T46r+yzT3U6hQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p44jz7gSrp2GhUT2ivP6rJlG8PDZyATSp5FtDY2n6pQ=;
+	b=Gp7KhrYWFTj2JEc6P5lEVmlHsiWFWluFCyQ552HPB/ez3OkUuA8ufVViQ2s8m1BePK8g
+	 TREwkCGNVPmRY/Abe3KNKF+XvmnttwtSuYB1oPBl1zomkVe8SDwVNeL+Gwd8jT2RPb74I
+	 6KDDB42Y6PicceNPBzDroOeFyqr8cihwYY/uS6Cf5A00GpbwiwyQJ/VovjGCYES0z/xtK
+	 4KUW/eripnahtdnIGZ1f2A2XXA3T5K7bVEdGzkUUAnQ6Tjz1qJ0s0SSciZZuzrHuL/SIa
+	 Nfx7JJ71D6UP30dn6u9cIiRGbtKYoT/36vMf+XSfpCnZ6W1MLLiSZ1zbTqzJa6F4Lxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Z7zDfO21;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBdtH1IJ;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA011606A31A;
-	Tue,  1 Dec 2026 08:52:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA011606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF073606A329
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 08:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF073606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Z7zDfO21
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=59uiB6+/nORCQmNDo43rB99fTP8Wgk154TrSMB6eOWc=; 
-	b=Z7zDfO21dtlvkeZGvKf5C+1xxW/p59EDi1VwOBaz6TNsNwTr+VrJBlRc1CzYnj8qVlze4oQ70Tq
-	UtpVcVGluwOXXCQaicGmH0tClDb0sTjC61I4UbOnszJkIZT00CRo0Q/7fdLOL5hnORF2V3nYgtYTz
-	DLdJdlIWVG4g53zuq0D+6o/nsnFOTiz+cEnuTyOXe8HpFX6SUTn7zQ4v0xUxzC5E1tP8KxQFKeLlz
-	9wj3+icVxoi6/UoYMsucrQtwef5wBeRdQZLnpFKm7itTR71mvVw5zksQ9bPjm1iLgAEwrz0z+rGf5
-	LzDI5fiHzaJeJMge1Ai8kBOwnhMQLsmxmhcw==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xYJaz-00000003stP-2nHD;
-	Tue, 01 Dec 2026 16:52:18 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Tue, 01 Dec 2026 16:52:17 +0800
-Date: Tue, 1 Dec 2026 16:52:17 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Uladzislau Rezki <urezki@gmail.com>, netdev@vger.kernel.org,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Michal Hocko <mhocko@suse.com>,
-	Baoquan He <bhe@redhat.com>,
-	Alexander Potapenko <glider@google.com>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	Marco Elver <elver@google.com>, Michal Hocko <mhocko@kernel.org>,
-	Linux Crypto Mailing List <linux-crypto@vger.kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Thomas Graf <tgraf@suug.ch>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, maple-tree@lists.infradead.org,
-	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>, stable@vger.kernel.org,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Jordan Rife <jordan@jrife.io>,
-	Martin KaFai Lau <martin.lau@kernel.org>
-Subject: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
-Message-ID: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
-References: <auaFhOa5EBz4gJwK@gondor.apana.org.au>
- <xdzcyoou73blpfdlgy47i2ktrcsffnclerzojpgrxphid54gjc@nicdcvzqx447>
- <auqtTjXhD8is-y9f@gondor.apana.org.au>
- <CAHk-=wiE0KG+jkhmJWifXuAVivtB63WCWtdEpGAex7-T0SHd2g@mail.gmail.com>
- <aurAxRpCwzeyXeVj@gondor.apana.org.au>
- <CAHk-=wgPvbYRcKpQ8WTH-EYZRgMG0KSH+cZxY5-Hyf+X7JjWsw@mail.gmail.com>
- <aurJZ81qnbiHH_P1@gondor.apana.org.au>
- <ausS3LQNkdc6lBy3@milan>
- <auxDm_YO4oACA_d2@gondor.apana.org.au>
- <auzOjphJ8DWpXwUy@milan>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GBdtH1IJ
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cdb628232d2so6316567a12.0
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 00:54:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796115271; x=1796720071; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p44jz7gSrp2GhUT2ivP6rJlG8PDZyATSp5FtDY2n6pQ=;
+        b=GBdtH1IJL398eMvce1mtbSHm1fnSzrU+rrqVvJ0xoRAiSDzRH4aUqWGXnGu0yRo7mQ
+         ZRQ7+2JbTr0LU6j0LKnmcDs2QIs9iSIXr3yYkLHDXxyc4gvSWpJLvh7T8zSLNNt+ztCc
+         UbrDdaLZJ3lkZsF2mUYwcWDFcV+rIzIiCpGWVvZjD3X+8HdzP/qSCpIapDR03ODMl+ix
+         BFfVcbCgegsLoptclpaEXnrNTjyRu1kxbLHsPMHEzxSTHV2dyfq0Z//dBfO5nSCc2xcc
+         05R7je467Xf3cEOVA0kIMovhTnvI7tbsDQ5xBZ1gotiP4mp77u3ixe+zbS6Wys40TdtX
+         ef2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796115271; x=1796720071;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p44jz7gSrp2GhUT2ivP6rJlG8PDZyATSp5FtDY2n6pQ=;
+        b=vcAkBewe8mHW9vZexXCd+ZNDxAnsIp0gz8kvQCyCfbLT5Ualc0UbIunoKvE90tMy9E
+         zQIqvCIKTKTWxrXa7XjSra3QQYQPvFLtL6GTiYtvFTDxroz6LYXk7dWf8Hhqo5O9bX/0
+         wXsDOqhabRQec/j5NAcEZKQOf3JPUrQy1uHJTI0UMdluYmyP43hHpVWa1rxbjqJTSplL
+         Aw6+GA7Q0HuHJe8ZLCF3oQfi2w/o1Q86H/F7S25QMc5Agbj1qUP7i6Vou1eiRCIWj/OD
+         cefwzhgX+wC6r268ur4Hosb2T+tzzSSV5Sdm6TcRrmkJN/sUKvxrWXpxLaBV5LNHZII8
+         7nCw==
+X-Forwarded-Encrypted: i=1; AL+hErGz2M9/BA+e6Ki+kiL6Gx2ZTtRS2EeWtQdx+BT0cYmbElHQJoZr4+4YIBDwxlWhiz1CSILG5EE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+9SojObzCQHKFzjZZyU4HGd8vhCdP9NAUaksacuEgth0PENgV2
+	hlvari0ew7xpJW6UOng2hMButAqzyYEYfkruswVSB207yWQR/LrH6ZUNCSS05Z+JdIYIbg==
+X-Gm-Gg: AZFdTZfGvxetNxocCS2bGGjgRLCOhVDfLaVY6mAw01uvlYxinkK3SMP1Rd4cm9gQNDV
+	kuBZDXqKB4VUfQ4bQJnUQ4Iy/TyPf9knu1Y8ahNrL38GZux5qxInJ9b9PaBez2xnO4PDAa/+xsY
+	FelCBXHwV+hP7pzTggKtZ4B0aU5ysmbNlzAzyp2PmGt81RtiwF8ONgCW4y3HjFleJpHAzbKEDbs
+	8HIVfhkab9JEyLBeDs4jgOeKZKBdXCakaCCS4m6IGex6pBxL84x8Hk/Y5ZRlcZbyAwPc2UJx09A
+	y7iyVapFEdrWErFpWGg0h0orNrbLeJyP7yEtuk+V8S+GDoIjlP7wWh89VQUN5cIZ8VGRJ+qgvgq
+	6c/ybP3K9gASM6MEGwHrXle/etomOMMR/T93/EqPRtV1BdvhoL5F9HyKh9toSgQyxpCVS9juIL6
+	Oc4hnRIt1I1PtEgzovTDcnQpb/ae83/ZKccJxtthtarCLxkHwEV3a8ZptaBYA9Lcc4VOtTdL4Bp
+	73+UeQALeZcrW5WszrNwC9UCdWIONbhuIQTlQXeilo+w5GAcs0CL55tYJKUqPOMkPJMjcmyW4Ie
+	GJI8OxLY1FPpsdUmxN/hVZkbXuWRL4+CERVqZz74XsUmWhJIJWM4mJXtuBym
+X-Received: by 2002:a17:90b:3b52:b0:3b3:b9e4:e3f5 with SMTP id 98e67ed59e1d1-3b41c92a524mr35707626a91.30.1796115270924;
+        Tue, 01 Dec 2026 00:54:30 -0800 (PST)
+Received: from localhost.localdomain ([106.88.210.34])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4dfbe54a2sm37773973a91.17.2026.12.01.00.54.22
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 00:54:30 -0800 (PST)
+From: Jack Wang <163wangjack@gmail.com>
+To: vinicius.gomes@intel.com,
+	jhs@mojatatu.com,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: horms@kernel.org,
+	victor@mojatatu.com,
+	mhm.dawod@gmail.com,
+	esalomatkina@ispras.ru,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v4] net/sched: cbs: perform rate conversions in signed 64-bit arithmetic
+Date: Tue,  1 Dec 2026 16:54:06 +0800
+Message-ID: <20261201085406.228-1-163wangjack@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,57 +105,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <auzOjphJ8DWpXwUy@milan>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 05, 2026 at 07:44:30PM +0100, Uladzislau Rezki wrote:
-> On Thu, Nov 05, 2026 at 04:51:39PM +0800, Herbert Xu wrote:
-> > On Wed, Nov 04, 2026 at 12:11:24PM +0100, Uladzislau Rezki wrote:
->
-> > > net/ipv4/udp.c:
-> > >     err = bpf_iter_udp_realloc_batch(iter, batch_sks, GFP_NOWAIT);
-> > 
-> > This looks buggy in exactly the same way as rhashtable.  It's
-> > called under spin_lock_bh, and the same lock can be taken on
-> > the softirq path on another CPU.
+Cast BYTES_PER_KBIT to s64 so conversions use signed 64-bit arithmetic
+on all architecture. Convert q->idleslope and q->sendslope to atomic64_t
+to avoid 64-bit tearing on 32-bit kernels.
 
-Since we're not making any progress on resolving this within kvmalloc,
-let's fix UDP to not call kvmalloc with GFP_NOWAIT.
+Fixes: 000db9e9ad42 ("net/sched: cbs: Use units.h instead of the copy of a definition")
+Fixes: 397006ba5d91 ("net/sched: cbs: Fix integer overflow in cbs_set_port_rate()")
+Signed-off-by: Jack Wang <163wangjack@gmail.com>
+---
+v4:
+- Drop the partial idleslope < 0 check (watchdog busy-loop will be
+  fixed separately).
+- Cast BYTES_PER_KBIT to s64 for signed 64-bit math on ILP32 and LP64.
+- Convert idleslope/sendslope to atomic64_t to prevent 32-bit tearing.
+- Update Fixes: tags, remove the blank line in the tag block, and drop
+  v1 Acked-by due to the atomic64_t change.
 
----8<---
-Even though kvmalloc was modified to support being called with
-non-blocking flags such as GFP_NOWAIT and GFP_ATOMIC, it cannot
-do so safely when used inside spin locks that may be taken from
-soft or hard IRQs.  Doing so can lead to dead-lock because the
-kvmalloc code takes naked spin locks without disabling soft or
-hard IRQs.
+v3: https://lore.kernel.org/netdev/20260813060256.28748-1-163wangjack@gmail.com/
+- Reject only negative idleslope (keep 0 for tdc test 1820).
+- Defer timediff_to_credits() overflow to a separate follow-up.
 
-Fix the UDP path to not call kvmalloc when BH spin locks are held.
+v2:
+- Reject non-positive idleslope values.
 
-Fixes: c6307674ed82 ("mm: kvmalloc: add non-blocking support for vmalloc")
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+v1: https://lore.kernel.org/netdev/20260806155253.50252-1-163wangjack@gmail.com/
 
-diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-index d784faf939c3..613ea92e95b1 100644
---- a/net/ipv4/udp.c
-+++ b/net/ipv4/udp.c
-@@ -3886,8 +3886,12 @@ static int bpf_iter_udp_realloc_batch(struct bpf_udp_iter_state *iter,
- {
- 	union bpf_udp_iter_batch_item *new_batch;
+ net/sched/sch_cbs.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
+index 1c93469c56e3..27d08ce07ecf 100644
+--- a/net/sched/sch_cbs.c
++++ b/net/sched/sch_cbs.c
+@@ -75,8 +75,8 @@ struct cbs_sched_data {
+ 	s64 credits; /* in bytes */
+ 	s32 locredit; /* in bytes */
+ 	s32 hicredit; /* in bytes */
+-	s64 sendslope; /* in bytes/s */
+-	s64 idleslope; /* in bytes/s */
++	atomic64_t sendslope; /* in bytes/s */
++	atomic64_t idleslope; /* in bytes/s */
+ 	struct qdisc_watchdog watchdog;
+ 	int (*enqueue)(struct sk_buff *skb, struct Qdisc *sch,
+ 		       struct sk_buff **to_free);
+@@ -188,7 +188,9 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
+ 		return NULL;
+ 	}
+ 	if (q->credits < 0) {
+-		credits = timediff_to_credits(now - q->last, q->idleslope);
++		s64 idleslope = atomic64_read(&q->idleslope);
++
++		credits = timediff_to_credits(now - q->last, idleslope);
  
--	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
--				  flags | __GFP_NOWARN);
-+	if (flags != GFP_NOWAIT)
-+		new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-+					  flags | __GFP_NOWARN);
-+	else
-+		new_batch = kmalloc_objs(*new_batch, new_batch_sz,
-+					 flags | __GFP_NOWARN);
- 	if (!new_batch)
- 		return -ENOMEM;
+ 		credits = q->credits + credits;
+ 		q->credits = min_t(s64, credits, q->hicredit);
+@@ -196,7 +198,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
+ 		if (q->credits < 0) {
+ 			s64 delay;
  
+-			delay = delay_from_credits(q->credits, q->idleslope);
++			delay = delay_from_credits(q->credits, idleslope);
+ 			qdisc_watchdog_schedule_ns(&q->watchdog, now + delay);
+ 
+ 			q->last = now;
+@@ -213,7 +215,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
+ 	/* As sendslope is a negative number, this will decrease the
+ 	 * amount of q->credits.
+ 	 */
+-	credits = credits_from_len(len, q->sendslope,
++	credits = credits_from_len(len, atomic64_read(&q->sendslope),
+ 				   atomic64_read(&q->port_rate));
+ 	credits += q->credits;
+ 
+@@ -335,7 +337,7 @@ static void cbs_set_port_rate(struct net_device *dev, struct cbs_sched_data *q)
+ 		speed = ecmd.base.speed;
+ 
+ skip:
+-	port_rate = speed * 1000 * BYTES_PER_KBIT;
++	port_rate = (s64)speed * 1000 * (s64)BYTES_PER_KBIT;
+ 
+ 	atomic64_set(&q->port_rate, port_rate);
+ 	netdev_dbg(dev, "cbs: set %s's port_rate to: %lld, linkspeed: %d\n",
+@@ -405,8 +407,8 @@ static int cbs_change(struct Qdisc *sch, struct nlattr *opt,
+ 	/* Everything went OK, save the parameters used. */
+ 	WRITE_ONCE(q->hicredit, qopt->hicredit);
+ 	WRITE_ONCE(q->locredit, qopt->locredit);
+-	WRITE_ONCE(q->idleslope, qopt->idleslope * BYTES_PER_KBIT);
+-	WRITE_ONCE(q->sendslope, qopt->sendslope * BYTES_PER_KBIT);
++	atomic64_set(&q->idleslope, qopt->idleslope * (s64)BYTES_PER_KBIT);
++	atomic64_set(&q->sendslope, qopt->sendslope * (s64)BYTES_PER_KBIT);
+ 	WRITE_ONCE(q->offload, qopt->offload);
+ 
+ 	return 0;
+@@ -475,8 +477,8 @@ static int cbs_dump(struct Qdisc *sch, struct sk_buff *skb)
+ 
+ 	opt.hicredit = READ_ONCE(q->hicredit);
+ 	opt.locredit = READ_ONCE(q->locredit);
+-	opt.sendslope = div64_s64(READ_ONCE(q->sendslope), BYTES_PER_KBIT);
+-	opt.idleslope = div64_s64(READ_ONCE(q->idleslope), BYTES_PER_KBIT);
++	opt.sendslope = div64_s64(atomic64_read(&q->sendslope), (s64)BYTES_PER_KBIT);
++	opt.idleslope = div64_s64(atomic64_read(&q->idleslope), (s64)BYTES_PER_KBIT);
+ 	opt.offload = READ_ONCE(q->offload);
+ 
+ 	if (nla_put(skb, TCA_CBS_PARMS, sizeof(opt), &opt))
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.53.0
+
