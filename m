@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094017;
-	b=S+2bVItm4xSoOJArwg6KsL8IQVNvlVy/iH/TU6ofLQ5i9ZsRZoqFJxvOgYv17QrzaxLB
-	 07bQ4LlImTW5c5aj4tgt/aCgzGtgUZYSPDuMKIVLBvJLb2Wrsngh1HScwGV8GfMpugpGx
-	 IHHYLF9irBdIrVuqwXzzkZNaDfw5XoYHBGm4ONhhStDKopbrp9AdjndGurJ7iPZPmLlV/
-	 IPz3fB7YHIBNDIcPijxzGxNQqk0PjMG6z54DEE0+kXD/8NposE5qn/m/lT9MhyMCDO2qU
-	 IeU4+hQXC+PatMaq7OJsFzTv/5K6rmWk3pE6zgc+cgvtkKECfbfCMw3inLfHpqO+ibA==
+	t=1796094023;
+	b=1ena1tmEMnquRXc/vf/KGe5VvyJq+buBP8dghnQ2BWQgUnwzWFszZXTAOISip6cwupSB
+	 i7Wakt9uHiUJhUMtttWJnani16JmH9Obv+IFADTom4Qz6UmuEWjx/xDQ317xSqIkVbrEU
+	 mqpQyqOgpxPRkhwdoKjTILZ6u3RWAmDHh26RSrO5BKQEYCbxxm8iRzq9RFBafAD+elsz1
+	 sd2gqPwxOIDVJ1WoIZP8H7cWbS1qTjTdVTZaHvwweAhn5onk1FI/ZbunD/BcMKeKePXMn
+	 9pdm4We1AgqWCmiaAtz9TtmNr9XW5EReUxY821hysA74yM5CCD9fze1cgJMV/UjYK3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094023;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=KaSLIcBKEoftCwzLROheVbgx7T3Uv/wpT8FOCm7UE8E=;
-	b=zs4UDrBdEepuVkifeJdW1kxbbi+uuSpE9S5z0ynKDfB50LKciLqJ8SFRTImE7AzzY3jk
-	 GY01xFlY0UqY+wrhEEka3W9zbojf/8FvfA79OoYXLNDEKBwg+XgE/o//4MVs2gBNpoqrr
-	 w5pt3TtMj/SoGuAW0W9y76j/26alF3nT0BoCFbgw+MECHRY/o3tpOR4Npi6vGQslae/Md
-	 XvyvAhNFzeHHtVupwaLPGmqJbfnzX9BHyzfKDCDAteFQJiqWjEoxn/WleE5KHSssb3nCD
-	 xNLdMK/eClPVxtBIoFEz3/mz7mcnZwDrxG9uIe1qEXPBVoiYKIZeHJMxLh4WGOzasNA==
+	bh=aMBSsDq8dnqjvBQSTTFjNCI58DONEuJHavZ8AY6nX7s=;
+	b=EdbZqbpnGETcCYOhkuEQSuz5N8L49p0eJqDN5tLUTrvmsYXKa7yzMwIznhs/Y5jBSLYz
+	 EVztIkKMhSO0YGf3+GBcP9WSi7QM9zyODJneCzrRuRVcUG/N06v2+uRORDE3R/sCb3r7Z
+	 bwuR8uiR8QF3MQ251dMTTmg1IObUDfDrLtqLFwb2De2FlH1f6LpcFqsFLZukE9S9Cdjuo
+	 egkEJSwwbW+Aj170mDgnzDyYgHsKRSezINkC5w+73jRUtQGkUWOKvvmt3QcEplPqH8ojf
+	 1DIhH6ZyuFqVwPUebtCj10rsby/g1oG7GLU58X3A9DFXK35K6wNQ8dS2/UVdFXNFdIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pkg+/cDi";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ma8ys9SZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67209606A32D;
-	Tue,  1 Dec 2026 03:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6A6606A68A
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 03:00:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pkg+/cDi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F1D81F00899;
-	Tue,  1 Dec 2026 03:00:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ma8ys9SZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2C71F00923;
+	Tue,  1 Dec 2026 03:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094017;
-	bh=KaSLIcBKEoftCwzLROheVbgx7T3Uv/wpT8FOCm7UE8E=;
+	s=k20260515; t=1796094023;
+	bh=aMBSsDq8dnqjvBQSTTFjNCI58DONEuJHavZ8AY6nX7s=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Pkg+/cDi5Nj7jXDB9ZdPSL0iZvNjG+kWAKF3gSQsmggYNN6ZlWJGLWI1j+hTaRYbz
-	 n6FNM4kzuhSzR0OsATIY+0V8qDHcKyq4b2ycVZ3cPRC4dMAtlMsjHvz3BJ9bAoHKCv
-	 IHIZBllThxsQI4VQbIk6FA3zch/U9+fU877UXaN5Hmerytv+MVQdjGp2yC9Wz6j1s6
-	 D7+DQFdDu56cb5p3vkP1R1I9PHGE9P2UYzklCb7X5AG8rV0LZ26USegKxYSG46lZBK
-	 4ZXJqVfn2DvNBwXWn1OHDZkGlmBIEiHYxo9Wo/j0BrpK2LW6UylVnUNXzuxFIZyybh
-	 0V0o2B4ZFlJtw==
+	b=ma8ys9SZIJ7k0FtAZTekxjZoM2Yuq4XHJN6hEfY4kFlS1UNtygH78sx3UWnJka3GN
+	 VdbFypFqlHRhibGpSQmuSfXDD2lrpTfFClGsC9ch6YN2XT8r3c7BWoL4qjmUcVUePm
+	 swvYfVHizbJKVl9tvsQYUnUwvhmNWPudhiNmGtDxo0Uvi5Kq0jz1azKa8VxdseIJlj
+	 rd89s9WyDxaMU8tM2dGJu6Z7xkkRQCyhUuCg41bi99p5IBWDz0YLZnvg0a8HhFr4gG
+	 1sYhCHj4T/ZMzxi+DdGlpAK8a7ClvRrVcRRi2mOD9LoHdZoDClbD7kKrobXrestL09
+	 ouVOgv/AEUeIA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 348D338068C0;
-	Tue,  1 Dec 2026 03:00:17 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3478D38068C0;
+	Tue,  1 Dec 2026 03:00:23 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,38 +54,39 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] selftests: net: py: preserve existing namespaces
- on
- creation failure
+Subject: Re: [PATCH net-next] net: dsa: qca8k: select two-byte headers during
+ setup
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179609401574.4152033.3621586004100834773.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 03:00:15 +0000
-References: <20261122154845.1272203-1-xujingjing@cmss.chinamobile.com>
-In-Reply-To: <20261122154845.1272203-1-xujingjing@cmss.chinamobile.com>
-To: Jingjing Xu <xujingjing@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, kuba@kernel.org,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org,
- willemb@google.com
+ <179609402174.4152033.16041427865618651968.git-patchwork-notify@kernel.org>
+Date: Tue, 01 Dec 2026 03:00:21 +0000
+References: 
+ <20261124-b4-qca8k-two-byte-header-init-v1-1-c644025b69fa@gmail.com>
+In-Reply-To: 
+ <20261124-b4-qca8k-two-byte-header-init-v1-1-c644025b69fa@gmail.com>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: ansuelsmth@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 22 Nov 2026 15:48:44 +0000 you wrote:
-> NetNS records its name before running ip netns add. If creation fails
-> because that name already exists, destruction of the partially built
-> object deletes the pre-existing handle that it never acquired.
+On Tue, 24 Nov 2026 04:43:29 +0300 you wrote:
+> From: Fil Dunsky <filipp.dunsky@gmail.com>
 > 
-> Initialize the owned name to None and record it only after creation
-> succeeds. Successful creation and context cleanup keep their behavior.
+> The QCA tagger handles two-byte switch headers, but setup only programs
+> per-port header enable modes. The global HEADER_CTRL length selector can
+> remain in four-byte mode when firmware configured it and no reset GPIO
+> is supplied. Software tagger selection then disagrees with the switch.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] selftests: net: py: preserve existing namespaces on creation failure
-    https://git.kernel.org/netdev/net-next/c/4d93feebb538
+  - [net-next] net: dsa: qca8k: select two-byte headers during setup
+    https://git.kernel.org/netdev/net-next/c/5f85cc591e85
 
 You are awesome, thank you!
 -- 
