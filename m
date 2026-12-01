@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146857;
-	b=2ryQrYR1vtMRQ4qFA/4VO01A0Jf6YB7hCR0mu3UzIAv7x3q+7Yuqa/8VfWoa0mRRiDAF
-	 IeJ1cDCdYA4FrTi39fkA+6f4a2IVq+0QY/pGl+z6EnLbNIkR0E1oZnnBYaX8kXeY/tEyv
-	 CjqtTa0jkwfgolz6HCHb/q55xd7SW321D1bZy7FqceoirmqkTFoRFptJ/TAnCpqBoKd96
-	 sy0K7Gy0A9tVA92PE6MuADDAj07G7NbEGzRMR9FP/v7ChdokafBb5U7FlUNLaVSGk5iGd
-	 5svtMMkxNpZjgoLDEMGOyVHeQQWEOKTGzI3OEPzBoY9wGjTXz3CQ09yYZfKffEdtVtA==
+	t=1796146858;
+	b=l9GuAmBMzEzpmgL/Ojk55RHbMDgzKj9WQVRlWTJ8BzGbej+W+B/Ed7D1NNp5xB7tbzkd
+	 wo8Exo9+iUY8thQ4VvQcEsNBwM/ni5NS3VKgMkCortDC2zwi5GC26Gd27ErffziH1alMi
+	 xfz8db4WMKxQF8BAiJQL0jOyirhOUeR5Jd6nGAZkCDceVyhFRiQLosEAqVu7H65ZCAk/1
+	 XAYmXUeygyFvoUFrB7tPrMstLfTGkRoCrwed3FwS9TdLZtOtUW6Ic4XRKVQv1Ylx4XuQD
+	 omL90h2n4Ko3AU/2IALRHNzCMhcZgSb58XjMaLKt1bBQU9x/LJfFUSaoPz+M8162lZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146858;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=n0/Hme+86ny0UlIb0pU3JppdK3vddHdaXeGsUXaiarc=;
-	b=uS8rWp8jWuz5ya6pDr99uUU22PUQXNLHCWNLES3iOx3DKKVGQd1lTj1OiX5bNqOI1ZAM
-	 8sgp0Xtlj6HlP39La32vJW4IB3bhMBViwg8tmg9HnDsmPaanN4FrNlBcmg29pNRARQaDJ
-	 GoJnjjBT2cVrW0wMJLen6BkWskYC4Q5Gi1dfQa6ST33JTGQAKFTeuv/GhPCUsKhbocKUj
-	 5epui15zHGxQ/tksENMzBcE3rdSRP+CL5wfz/cBWTPxYhRC3JmfNNofb5j8BvUSJLXbbu
-	 S9lH5D5UCTumFaK/9kGQIzntab0RPjofPY7LLEUB1wWqQk2L7RhxG954PZI5upzE9ig==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tmgJbiib1733cChyg+mnRX5/0bst+si1D86Nhl6hA/Q=;
+	b=TopiO8xYDlKJS3ff1KNhBa0LXvD4YTuV/nxYiyg+lQ5XnO0ghTVFqMwvF7+QB/uIpks5
+	 Pmp8XvhAfZ/Th6B30zuIT8zmeDmwnxpC5xeDcg5aywtm1UQVX+IPnlTDuMNnodDz0vTuI
+	 Y9hMRDAUqyfHFTkIAtTCh/5FHzryvkjDvsrH5GNEFGM7x4Jis4xCHrkJ19j55r9U4R6rZ
+	 RnQCdEkd1r2u/SdW5VQglxUEuLOr30u92oMqfbwsgoHxvInLapIThDyGClawpN7lVD0u0
+	 H16r/FF3hiARJS0vhZQqbLMMZYWpSCgyVxAhL6pKU/6pvxGam9kUkM94FVIXDFhHe3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzqX1JMt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bR6U3KAL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE1F1606A31A
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:40:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6E7606A329
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzqX1JMt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29DF1F00893;
-	Tue,  1 Dec 2026 17:40:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bR6U3KAL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7171F0089A;
+	Tue,  1 Dec 2026 17:40:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796146857;
-	bh=n0/Hme+86ny0UlIb0pU3JppdK3vddHdaXeGsUXaiarc=;
-	h=From:To:Cc:Subject:Date;
-	b=RzqX1JMtt7px0p+RC1rDCiArJlgpNPKU1vw198lXo5XWGzfF8PBGOoEPZVbnPz1GU
-	 mIMoBGxG1hXoK25pxoMzujA+rzs8E621jSTYGmNxD8UVksB/1aWEIcxIf3m5Rg4jsd
-	 iBKYr8Exerj83vuuJP2M8x91XBtjjwHX/2aywmkP7CU4qhenaAdSVqilNs8Scqq8jQ
-	 5bmMSjY3WYaE6ZsTCsFb/54bayyAl2gOteRP8K5EbWbR47B6rNNlgMTLpBQXE6VuLB
-	 Mxu06vGHnOcIGwp3/ByNSFvTOH7EA6Ek13KQVbNu0Q4Re1hb7wiqAtyDKPykJqFYZO
-	 sWM8zpVX454Aw==
+	s=k20260515; t=1796146858;
+	bh=tmgJbiib1733cChyg+mnRX5/0bst+si1D86Nhl6hA/Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bR6U3KALNxyzb9IMbL0d6Jg1yKVymrtd4S31jHzy+2wMuAa119fUmaw7Mrff5aeuU
+	 JN2NuWKDlpLbzmOoHgY2fNOu33pH8YeiIwFsmv1v8cEiZEJUesIFWcE9J/0s0JVYbN
+	 N6b6q/A2XMweds6aXIJMFrIBfagMLnl/A7/GIvz+T5PcZd0RFquKYf7TC0x8Dws6Y1
+	 LlpbfkzE0jEoMnF+7Sah/njGuqq0hO/+KT7gpfzn5gdDhF4nMKHEVMPfqpsYU4rX40
+	 VajgmTCsX7NVyXhbbG9XZ71M1/lCDdZngv7lUaAWN6JjycFueu/FqaJz8jS/OzaGN3
+	 HHFYNLF/SUx/g==
 From: David Ahern <dsahern@kernel.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
@@ -49,11 +49,14 @@ Cc: dsahern@kernel.org,
 	pabeni@redhat.com,
 	horms@kernel.org,
 	ralf@mandelbit.com,
-	ja@ssi.bg
-Subject: [PATCH net-next v3 00/13] ipv6: validate cached dsts against the netns route generation
-Date: Tue,  1 Dec 2026 10:40:01 -0700
-Message-ID: <20261201174021.7211-1-dsahern@kernel.org>
+	ja@ssi.bg,
+	David Ahern <dahern@nvidia.com>
+Subject: [PATCH net-next v3 01/13] ipv6: allocate the exception entry before removing the one it replaces
+Date: Tue,  1 Dec 2026 10:40:02 -0700
+Message-ID: <20261201174021.7211-2-dsahern@kernel.org>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261201174021.7211-1-dsahern@kernel.org>
+References: <20261201174021.7211-1-dsahern@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,102 +68,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-IPv6 dsts are validated through a cookie that a holder (socket, dst_cache,
-xfrm bundle, IPVS, ...) captures from the fn_sernum of the route's node at
-the time it stores the dst. A route change that lands between the route
-lookup and that capture is folded into the cookie, and the stale dst then
-looks valid. Only nexthop object pcpu routes carried a generation of
-their own, and a pcpu dst that failed its check could be re-stamped and
-made valid again for every holder (Fixes: 8f34e53b60b3). The reported
-result is a dst that keeps bypassing a route change, or a learned PMTU,
-for as long as it is held.
+From: David Ahern <dahern@nvidia.com>
 
-This series stamps every dst with the netns route generation when it is
-built and validates it with a plain comparison in ip6_dst_check(), the way
-IPv4 does with rt_genid. A dst is never re-stamped: holders keep seeing a
-stale dst as stale, and a new one is built for the next lookup. Learned
-PMTUs and redirects survive a generation change, because a stale exception
-is replaced by a current copy, not dropped.
+rt6_insert_exception() unlinks the existing exception for a
+destination before it allocates, with GFP_ATOMIC, the table entry for
+its replacement. If that allocation fails, what was learned (a
+reduced PMTU or a redirect gateway) is already gone and the caller gets
+-ENOMEM, so traffic falls back to the route's own MTU and gateway.
 
- 1-3: exception insert fixes needed before the exception table is
-      touched more often: allocate the new entry before the old one is
-      removed, keep a superseded pcpu dst working until its holders
-      notice it is stale (it is put on the uncached list, so device
-      unregister still detaches it), and do not insert an exception
-      whose MTU could not be stored.
- 4:   ip6_link_failure() invalidates the failing dst only, with a stale
-      mark in its sernum, instead of the whole node.
- 5:   route dumps notice exception inserts on the root through a table
-      sequence, tb6_excp_seq, rather than through fn_sernum.
- 6:   the core change: stamp and validate dsts against the netns
-      generation, and refresh stale exceptions. An exception insert
-      invalidates only the pcpu dsts of its own nexthop, tracked with a
-      per-nexthop cpumask, and ip6_dst_check() also fails an uncached
-      RTF_CACHE dst (the FLOWI_FLAG_KNOWN_NH clone, which IPVS keeps in
-      dest->dst_cache) once an exception exists for its destination on
-      any nexthop group member it can have come from.
- 7:   rt_genid_bump_ipv6() becomes a plain counter increment instead of
-      a walk over every node of every table.
- 8-9: nexthop object changes that did not bump the generation now do.
- 10:  stamp a dst with the generation sampled before the FIB lookup, not
-      the one current when it is allocated, so a change that lands
-      during the lookup cannot be folded in.
- 11-13: selftests: a deleted exception stays deleted after a FIB
-      change (pmtu.sh), a stale pcpu dst after a nexthop change
-      (fib_tests.sh), and a PMTU learned after IPVS cached its DR route
-      (ipvs.sh).
+Allocate the entry first. If that fails nothing has been touched and
+the exception stays as it was.
 
-Known costs and limits:
- - Every FIB change bumps the generation of the netns, so every exception
-   becomes stale and is replaced by a copy the next time traffic uses it.
-   That is an allocation per exception revisited, and the replacement takes
-   rt6_exception_lock, which is global. The entry and the writable
-   metrics are allocated before taking it.
+Fixes: 35732d01fe31 ("ipv6: introduce a hash table to store dst cache")
+Signed-off-by: David Ahern <dahern@nvidia.com>
+---
+ net/ipv6/route.c | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
- - An exception insert still scans the nexthop's whole dirty cpumask,
-   nr_cpu_ids bits, though it only touches the dsts of CPUs that built one.
-
-Changes since v2
-- deferred release in patch 6 (Ralf)
-
-Changes since non RFC v1
- - rebased to top of tree
- - added Ralf's reported-by to a few patches
- - Patch 6: the stale-clone check for uncached RTF_CACHE dsts, the
-   allocations done before taking rt6_exception_lock, and corrected wording
-   about the cpumask scan.
- - New selftest for IPVS DR mode.
-
-
-David Ahern (13):
-  ipv6: allocate the exception entry before removing the one it replaces
-  ipv6: keep a superseded pcpu dst working until its holders notice
-  ipv6: don't insert a PMTU exception whose MTU could not be stored
-  ipv6: invalidate the failing dst in ip6_link_failure()
-  ipv6: tell route dumps about exception inserts with a table sequence
-  ipv6: validate dsts against the netns route generation
-  ipv6: make rt_genid_bump_ipv6() a plain counter increment
-  nexthop: factor out nh_has_f6i()
-  nexthop: bump the IPv6 route generation on group changes
-  ipv6: stamp dsts with the generation sampled before the FIB lookup
-  selftests: net: pmtu: check that a deleted cached exception stays
-    deleted
-  selftests: net: fib_tests: Add stale pcpu test
-  selftests: net: ipvs: check a PMTU learned after the DR route was
-    cached
-
- include/net/ip6_fib.h                         |  70 +-
- include/net/net_namespace.h                   |  36 +-
- net/ipv4/nexthop.c                            |  42 +-
- net/ipv6/addrconf_core.c                      |   7 -
- net/ipv6/fib6_rules.c                         |  33 +-
- net/ipv6/ip6_fib.c                            |  76 +-
- net/ipv6/route.c                              | 747 ++++++++++++++++--
- tools/testing/selftests/net/fib_tests.sh      |  53 +-
- tools/testing/selftests/net/netfilter/config  |   2 +
- tools/testing/selftests/net/netfilter/ipvs.sh |  81 ++
- tools/testing/selftests/net/pmtu.sh           |  90 +++
- 11 files changed, 1060 insertions(+), 177 deletions(-)
-
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index df843178e5ec..c41c5ca23fe1 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -1721,8 +1721,8 @@ static int rt6_insert_exception(struct rt6_info *nrt,
+ 	struct net *net = dev_net(nrt->dst.dev);
+ 	struct rt6_exception_bucket *bucket;
+ 	struct fib6_info *f6i = res->f6i;
++	struct rt6_exception *rt6_ex, *new_ex;
+ 	struct in6_addr *src_key = NULL;
+-	struct rt6_exception *rt6_ex;
+ 	struct fib6_nh *nh = res->nh;
+ 	int max_depth;
+ 	int err = 0;
+@@ -1765,19 +1765,24 @@ static int rt6_insert_exception(struct rt6_info *nrt,
+ 		goto out;
+ 	}
+ 
++	/* Allocate the new entry before the one it replaces is touched, so
++	 * that running out of memory leaves what was learned in place.
++	 */
++	new_ex = kzalloc_obj(*new_ex, GFP_ATOMIC);
++	if (!new_ex) {
++		err = -ENOMEM;
++		goto out;
++	}
++
++	new_ex->rt6i = nrt;
++	new_ex->stamp = jiffies;
++
+ 	rt6_ex = __rt6_find_exception_spinlock(&bucket, &nrt->rt6i_dst.addr,
+ 					       src_key);
+ 	if (rt6_ex)
+ 		rt6_remove_exception(bucket, rt6_ex);
+ 
+-	rt6_ex = kzalloc_obj(*rt6_ex, GFP_ATOMIC);
+-	if (!rt6_ex) {
+-		err = -ENOMEM;
+-		goto out;
+-	}
+-	rt6_ex->rt6i = nrt;
+-	rt6_ex->stamp = jiffies;
+-	hlist_add_head_rcu(&rt6_ex->hlist, &bucket->chain);
++	hlist_add_head_rcu(&new_ex->hlist, &bucket->chain);
+ 	bucket->depth++;
+ 	rt6_exception_net(nrt)->ipv6.rt6_stats->fib_rt_cache++;
+ 
 -- 
 2.54.0 (Apple Git-157)
+
