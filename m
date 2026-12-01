@@ -1,73 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132266;
-	b=HgNZdffhJ71GhB5sbabCAUFX1rG2VTBJ92xxplJVBxEXCAQ89OyfZQelKO//vQLO9rNQ
-	 yxnWMQeX/YcUq3jeBQ8yKA7ylbjhaUbIuWl6Q6l5lX8vJuFjA+Hb3NTjChzAt6hzbivGo
-	 0PKg6OIBEzmEpyjYY2swSK+4y7IfhJ02jRyw6JofyVqdpUaL/x9G/Vb1saBOO0JV9AiSn
-	 B77GaVnrWbhNhY10GEOiF9E7F+7jYPLOTlRCwNcHsXgUQbigRMy3rG6fn8KS12FcHVpDs
-	 Epq4to4VrsvWvLvh4yV1gw3mMJGm4pfaYGPhxetRlb14cn9uyHKniUOSxXFc49W/z8w==
+	t=1796132425;
+	b=O6OGGhA6ApxlO4B+S3x9A9QJgihug0RSWzg8cOC3bgQvBwMEaUveW0c6x4dXqbCj1xSo
+	 m4shWUJS+chUYfzSlftRxPqWpQys8tWDZfi7+neCPhXGjXH/qBsWMAFbE48uRxFEHPPnw
+	 SYzgZtBDpW8+XadgXqRROvKj4RgUlj6CKDEskhWShOAsM0gyjjV1DsnumXUqDv3lZEbHm
+	 emJkvxadrhLZQjk23k9KMsSANJCJfXVDZnv48+ZtRaDUcQF4+DRxONQNT2tz9QhBetE5Z
+	 3Ew7ED6iW/eilRS1gKs1ryn3EmKxrRd39dzMToOoSOjmc1iedU/gyPxlQMS0gpXhm4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132266;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dwRCQRnjelRtS+0oiZ4uzhOPX51OAqhT2W5bE1352RU=;
-	b=Ili3vL+h0JXrT4pTIaekOsHjtCV3G52ihF3CmvXy15phsytW/TQyOns2OwOi/5t0VQjI
-	 mWAKYtRrIm5XlzpINExBBHhQiWGvq1HIo1TwrVtWkA1dg/a8XT5yUkTQdlHNVdv88Fd38
-	 FsDSPjSeJFmlSJs7hXXUua6N4AcH0s6yjJnt0xUNyy78Db1iuXM3m8ivN9EGgNr+p+EPM
-	 FoAYXz+ZVnEFqBIsBzTu73lAtO8mSmUyD1PA8J8NRafR/rYoJX9StLC1k+2jxX5g3bknW
-	 dxHqv5LnQOqAz+SmKC64Zjq3kTHG0hlHir2tm+PGYd6jx+7QErObPLMI7voHquGQlmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132425;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
+	 X-purgate-ID:X-purgate-type;
+	bh=xpAx3h2mwU2j4GW9dIxz7pSCRRBdLRl9X46ZL4Vfgkg=;
+	b=mD4uRYuhKdfbaeCjS37cwEcDNxgjBeT3No8EphyvKzbEXUbhMEnN8CQ1xgnw+owhPQXc
+	 1Mqso9GBGUEUSic4m8Myc0qvvOKasJ2smCi8BNcUxD5iOukwfEigSc0pQPLFufSD9jklk
+	 HGgk5KDE8B2RE42Vsl43gijy6j2g83L5QROGeK46qOBJDAtBr1HikHqRGXQ2ys0o356kV
+	 Y+rYTwl32zvswZc8nWVYwmkcUN6ZO5ScjcR3eJTY6ooMCISW8USjj4fm+4m6d5pL0ref7
+	 WMl5kQZVAlQNPo+IbcetX6gj9o7judbL0dw6n3LG6iKANHRuDgLMrV6Q/2iygUrJZ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=resw9CDc;
+	arc=none smtp.remote-ip=91.198.224.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48B6606A339;
-	Tue,  1 Dec 2026 13:37:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E48B6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 5d906fe4ed8c11f19a56ed5b684f684d-20261201
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:ecdc531b-7712-40e8-bee1-3b3a0d63dbdc,IP:10,
-	URL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
-	ION:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:ecdc531b-7712-40e8-bee1-3b3a0d63dbdc,IP:10,UR
-	L:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:e2b7241f35969b0137f43eedbde4ada7,BulkI
-	D:2612012137389F37JDZ5,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|865|89
-	8,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:99|1,File:nil,RT:nil,Bulk:nil,
-	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
-	,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 5d906fe4ed8c11f19a56ed5b684f684d-20261201
-X-User: zhangminghui01@kylinos.cn
-Received: from zmh-y9000p [(123.118.210.172)] by mailgw.kylinos.cn
-	(envelope-from <zhangminghui01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1862822701; Tue, 01 Dec 2026 21:37:34 +0800
-From: Minghui Zhang <zhangminghui01@kylinos.cn>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>
-Subject: [PATCH net v2] selftests: nettest: reject negative and out-of-range values
-Date: Tue,  1 Dec 2026 21:37:29 +0800
-Message-ID: <20261201133729.21727-1-zhangminghui01@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8318606A33C;
+	Tue,  1 Dec 2026 13:40:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8318606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=resw9CDc
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.92)
+	(envelope-from <prvs=6809d4f748=ms@dev.tdt.de>)
+	id 1xYO5l-004WBE-2l; Tue, 01 Dec 2026 14:40:21 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.92)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xYO5k-002lbQ-Ac; Tue, 01 Dec 2026 14:40:20 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1796132419;
+	bh=xpAx3h2mwU2j4GW9dIxz7pSCRRBdLRl9X46ZL4Vfgkg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=resw9CDc+y10HXDVQM69yNh9Q/mGHYAfTBNBrdjdCuqrDKOPQ+ATLxNzJAIf2Fjyw
+	 8K0c0JlFxjDy6TawcIkSAW9jJ9BFncBK2omgq10X6C43J0tUofI89CmNAlhLXwK3mN
+	 hOeqFKxe3PcCh0672u2Oq2eUxzwy55JxFbPsZYc6MidgM/czD0vRemCCz6j8Tp+goE
+	 KcsryiwVpc5Gdfm6oz6z0TEqj4nHjrdVNdrZM6be4NB5U9iE4KRtFDmGVQBs5eJc62
+	 3vW+PS1LtLHVyB2cPb6QwiHO+cvR/eILw3eXSLgmGRSjZbGcQuGADGasFTKn+rqzea
+	 ZwUzDm/SK04Zw==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id B6ABE240042;
+	Tue,  1 Dec 2026 14:40:19 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id A5593240040;
+	Tue,  1 Dec 2026 14:40:19 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 72C3A2B3A5;
+	Tue,  1 Dec 2026 14:40:19 +0100 (CET)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,113 +71,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Date: Tue, 1 Dec 2026 14:40:19 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: SuperSkidder@qq.com
+Cc: netdev@vger.kernel.org,
+	syzbot+8328573e4d0514392471@syzkaller.appspotmail.com,
+	edumazet@kernel.org, horms@kernel.org, linux-x25@vger.kernel.org,
+	pabeni@redhat.com, davem@davemloft.net, kuba@kernel.org,
+	andrew+netdev@lunn.ch, hdanton@sina.com, willemb@google.com,
+	xie.he.0141@gmail.com,
+	syzbot+059a2795ad4cff2a2695@syzkaller.appspotmail.com,
+	netdev-bot+sashiko@kernel.org
+Subject: Re: [PATCH net v2 2/2] net: lapb: transmit frames outside the
+ protocol lock
+Organization: TDT AG
+In-Reply-To: <179612987367.3146.17593233623166891863@kernel.org>
+References: <tencent_13BADC934C9BDBCE7D204DEAA2DC1D403705@qq.com>
+ <179612987367.3146.17593233623166891863@kernel.org>
+Message-ID: <f410efd2445c8073998972436082f102@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-purgate: clean
+X-purgate-ID: 151534::1796132420-CCF6CE18-EF0415C6/0/0
+X-purgate-type: clean
 
-str_to_uint() narrows the unsigned long returned by strtoul() to int
-before checking the requested range. That conversion is
-implementation-defined for out-of-range values; on 64-bit systems, for
-example, 4294967296 wraps to 0. A malformed or incorrectly generated
-numeric argument can therefore make nettest run with a different DSCP
-field, protocol, port, or timeout instead of failing, potentially
-invalidating a test while it appears successful.
+On Tue, 01 Dec 2026 13:57:53 +0100, netdev-bot wrote:
+> - [Medium] The patch adds lapb->tx_queue, a transmit FIFO with no length
+>   limit, and drains it in a loop with no quota.
 
-Keep the conversion result in unsigned long and perform error and range
-checks before narrowing to unsigned int. Reject a leading '-', including
-after leading whitespace, because strtoul() otherwise negates the parsed
-magnitude in unsigned arithmetic. This prevents negative magnitudes from
-wrapping into the accepted range. Also require a trailing newline, if
-present, to be the final character so the entire argument is consumed as
-intended.
+I agree, and I'd like to see this one addressed in a v3: the drain
+should stop after a budget and reschedule itself, and tx_queue should
+get a limit. Before this patch, each producer paid for its own
+dev_queue_xmit(), and the lower device's qdisc bounded the backlog.
+The three Low points look valid to me as well.
 
-Found while building and auditing the network selftests. On x86_64,
-without the fix, -Q 4294967296 and -Q -18446744073709551361 proceed to
-the missing remote address check. On i386, -Q -4294967295 wraps to 1 and
-does the same. With the fix these inputs report "Invalid DS Field". Valid
-values such as 0, 255, 0xff, and a newline-terminated value still proceed
-to the following validation.
+Apart from that, the direction looks right, and with the series on top
+of the pending x25_kill_by_neigh() fix, an X.25 end-to-end test over two
+lapbether devices on a veth pair passes with lockdep and without
+warnings, including "ip link set lapb0 down".
 
-Testing:
-- Built nettest with USERCFLAGS="-Wextra -Werror" and with Clang.
-- Checked decimal, hexadecimal, negative, whitespace-prefixed, overflow,
-  empty, trailing-data, and newline-terminated inputs.
-- Exercised the rewritten parser through -Q, -p, -P, -t, and MD5 prefix
-  parsing.
-- Runtime-tested the parser and loopback transfers with both x86_64 and
-  ELF32 i386 userspace binaries.
-- Negative and wrapped inputs also passed under ASan and UBSan on both
-  word sizes.
+For v3: the cover letter and the patches were again not threaded
+together, as the mail server replaces the Message-IDs. Sending through
+b4's web submission endpoint avoids that.
 
-Reported-by: Sashiko AI review <netdev-bot+sashiko@kernel.org>
-Closes: https://lore.kernel.org/netdev/179612783154.3146.2116613211232217894@kernel.org/
-Fixes: acda655fefae ("selftests: Add nettest")
-Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
----
-v1: https://lore.kernel.org/netdev/20261130115512.57185-1-zhangminghui01@kylinos.cn/
-
-Changes in v2:
-- Reject negative inputs after optional leading whitespace before the
-  strtoul() conversion.
-- Test negative values, whitespace-prefixed values, and wrapped
-  magnitudes that could otherwise map into the requested range.
----
- tools/testing/selftests/net/nettest.c | 28 ++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 9 deletions(-)
-
-diff --git a/tools/testing/selftests/net/nettest.c b/tools/testing/selftests/net/nettest.c
-index 1f5227f3d64d..238e52ac32b9 100644
---- a/tools/testing/selftests/net/nettest.c
-+++ b/tools/testing/selftests/net/nettest.c
-@@ -17,6 +17,7 @@
- #include <netinet/in.h>
- #include <netinet/ip.h>
- #include <netdb.h>
-+#include <ctype.h>
- #include <fcntl.h>
- #include <libgen.h>
- #include <limits.h>
-@@ -625,24 +626,33 @@ static int set_dontroute(int sd)
- 	return 0;
- }
- 
--static int str_to_uint(const char *str, int min, int max, unsigned int *value)
-+static int str_to_uint(const char *str, unsigned int min, unsigned int max,
-+		       unsigned int *value)
- {
--	int number;
-+	const char *p = str;
-+	unsigned long number;
- 	char *end;
- 
-+	while (isspace((unsigned char)*p))
-+		p++;
-+	if (*p == '-')
-+		return -1;
-+
- 	errno = 0;
--	number = (unsigned int) strtoul(str, &end, 0);
-+	number = strtoul(str, &end, 0);
- 
- 	/* entire string should be consumed by conversion
- 	 * and value should be between min and max
- 	 */
--	if (((*end == '\0') || (*end == '\n')) && (end != str) &&
--	    (errno != ERANGE) && (min <= number) && (number <= max)) {
--		*value = number;
--		return 0;
--	}
-+	if (end == str || errno)
-+		return -1;
-+	if (*end != '\0' && (*end != '\n' || end[1]))
-+		return -1;
-+	if (number < min || number > max)
-+		return -1;
- 
--	return -1;
-+	*value = (unsigned int)number;
-+	return 0;
- }
- 
- static int resolve_devices(struct sock_args *args)
--- 
-2.53.0
-
+pw-bot: changes-requested
