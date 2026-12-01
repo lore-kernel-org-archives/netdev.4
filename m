@@ -1,85 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170479;
-	b=0P22Ns0m6ZCk/aHSX2c2RUp15FY65Fs3IzbGrqj/qEI8gFMyOD+Y/mF/UbBByCfzoJMq
-	 1E3xKb9cPkiTwyV4jrQepeQ/agv673b7914Vo73TJSeF8jAm+iy8jZNqb8dnScD+NOapZ
-	 XKr2sSkk/ylOStyLP2ZKB8BH4l33125Lue4wVjl5B0/mSuitkOCFf860Y4Z9RG76ogmvI
-	 5gScfJdtB9TCsYt+EzA3WumoTj1XnX94BFrFA5b4MmXlckZT6ajr8VTHleP2u/5jztUPT
-	 rdWShrhtsA0X9E0w1e0vVLzACAwxYNKbBAKOCbuWK0d1acRyZlqgGko2dUXaxJbGk5g==
+	t=1796170893;
+	b=q+fwRkjT9juxbm8zWovTipunuyQHzs3/I5toNPurS+Qi75roqXz03siFNmPVYD/vlxXU
+	 BIYxbeC9ws3/3LxNSrq/bi0fyGVB9cqQDkcRZ4giPZcIzbA7XT70jgv8TDgetf7CVo78D
+	 jrlSI5/nZyU/d9nQioZWv1Oh1bckDpdCjRMQntcrmhr3/aijGEMZbkEuqvdd9dxa/f72k
+	 HE9afT5BvGqLXo66hGbRuCh6RozHWr2k4oIUUjQ24kK7doSGukxPvrja9RCJC0+iERpRK
+	 fMtUUpl5+14MdmPZET0wvlh9Zs+Tn/VnmU3GeB0vJ5bUBNuuJIuYtqJrt0gzJR3O5ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170479;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
-	b=24advSUxi2/4rpShTnOROjBOr5htplVlzuLgG8r8SCnsMWUM3Z8Tf8dAEiVrSdlDRqQL
-	 E+57fCwsjIUrkwLvEy6tq6LKZbNyx6JrU+O7dYql75YZ5utT4hXUFd+0sFPzE7JwD3dfs
-	 omjRnrdcKwb7Bto/D2+VSrwy5bNM16NDzOsQNhQtn+8Shmbrws5ewQgBBZ1HREhQNKZJt
-	 Vw/CPTXkbN+kLAhxzxc7k5SNn9yUPBDbLnjcCus8/bKF7gYHkVZVPz8xDrpsFug+ka9x3
-	 xchLW1JYULTyb8oJMs/JpAldqsfzjDxik4nIsqfPWkY1Hqc23q9rD+iDw+YscvKXvPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170893;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=ksOStUUdbV/G5ZSNR6dKtOS4eZkegIiKfNTx2RA6Zmw=;
+	b=PIhjIub/GAsR7kCzN80qxh0qmP6mddI7K0Ky5Yo2el89deN+s9LMVWTBlST5v+j4iXTp
+	 IDOoDOxihDPUzQED0afga/6xSwfGdxg/8DzMDmSCRGs4oY/SQhzW0lFVMzorvdkT3xuES
+	 YIunbM8pLpwkoNIuY4GwZ5tlTC2IrZLC0N3kmu6v/5yaRjUC0iu5HbLgK5Gmq/SHY4/g3
+	 FP8xo9RukEEGha8PvuXCEZ+mkPzlHiy/6+B+bFqpr1I+SnDexyjiAnb0NHyaigf0y4XpG
+	 R/2CFYw77+KmACKqT5VuJGvQ4dH2z9TfaYx+gD/psxKo8RD07NnooA0mvork0IMKUBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTNDzG7y;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=kVvEADd2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=aQhfXLrw;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A289606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 00:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A289606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E48D606A320
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 00:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E48D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTNDzG7y
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f066274caeso62683705ad.2
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 16:14:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796170478; x=1796775278; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
-        b=eTNDzG7yWXRWIKm1oMga8hpZAcrfE6VNJeGPd8ll0NCqk6RPxr+Vne78iphrZUVz2s
-         hF9Sfg88wTkUOkRstte2zBU+TVzTaoPFiRcu8jk+Fa9ptQPCzmHzlkIvx/dNwsdNQ1cT
-         FEAIKc935kaSlTeQDXiunGRzFjNe7n8He0tqUbzJ2bp2ceY9139e1OHnymWLslnHoQ1V
-         mijaoQ52ukdkEtB7fe4t0dZALQSZDPt1JHR/vie3ppMWUIlSj61heWuHY5Ga0jv5qmmL
-         W6haq35bYB4u+L6iv09LOEzVl1IeAfR5p6DHhGyV/wTLdhBoWmubmfwnhH/YsWtRrTEz
-         wl+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170478; x=1796775278;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
-        b=vv5RuAooXwC05G2p3dc65q3IdLDcw3Sb1Uo0eanQl2m+fDydtrqo/LBqgY0/1Ab9Hh
-         HV7XEl7iEa3JxXKw0XWCIIBicWg9bIxJD97GM1gyNVpK8Pzbj2fAWnDtCnwSYTAjD0DJ
-         flTMrs0IcevTf/zYEGW6pOjeLwid6xPLDEIKuzL7xSGMvhGofctGa2B4XdXU7N5+q1Ei
-         0icj+M8vRpVJxy/+wFxM4i9izjHoglhmbaYs7IjDPLG1aUKN3oYrCEpx88lz64lMv6dD
-         jDR7az1qTfEyjKcg3nmluzUL0Idm//YiHF+fSHvyfMJIiq5PlqiTjWLuK9LFu0h9QNBA
-         wbaw==
-X-Forwarded-Encrypted: i=1; AL+hErEkImQ+xn/2r12hfkOX1sAfJvw9FWY7YycZcZuxO7UiMpd9zr69P8TZspmYGwRkulu2/9irrwY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bGQ0AZWPwUGAt1Je8G5ecCKJkzGrQDNo+Ak8dytUvewulDu+D
-	fsxjA49FR1UVurqt+I3n9fCf7eQj8Y2fPRU8VCnctmUelNjtIZyMsV87
-X-Gm-Gg: AZFdTZd2B0oss9GkE+quPfpK77lmRXHnLxmTFfIpL8AiMpL3Pwsc8cXasePsIJTca1/
-	VWsRsHTOL2DMZm3xlK4s+Vom7sPa4npp97NqdGA5TTMaKhrtHDC6lv1FDq/Jf8G5Kn85epC4pzu
-	mi9I0NqgZhokpvCitv3jrMnd2n2/ynrtAKgYttM1mmPrXWp4S6V9SK7Wa+75lzqBrHA7VjlND0k
-	00rRyCOyNQruB/3zoomNbN1P+bpRovpr8V5udsHSD2uEcjcy088IxcKW0qzh4PhfTfwAG6+TO9k
-	jC16HJYv38NrsC8OflaHpQoXvhNND8Gk7BwyTOLjWY3GvjIVUy87j6wpAQoKMyDlmYTnRMmx0ty
-	jX6tngsMK1WoVljCxcKg74HZYdVLanVazTmRQs6Emv0Pha1AE4UECj5XE95kJFJmwc4JfT+gnjH
-	h6D6GmnETnnN5FlcGscPVlP2rL0tnCFqgzM6mM9hrckdsa8/Yf5KD2iRrMvAXiGmAMiM/CDdllm
-	F5ztJaZelTLWA9u1+IoxWXZX/VNWkwQpucYlIPo+nnVZSogAT8HTsJ50MMLIcBHt+DOv2rjn174
-	uqUfRSejPyWUBURLN4qnse/U/Mxwu96QFZ9UZuZWxvtaEoKoYuuDJ1RNvuaVcLQ8exYnlrD0Lxu
-	Sq3Xny4KnP3DgzcFo09c1CPei8V7nS3nofuTsgsazZH5TeLZxwgajnM0=
-X-Received: by 2002:a17:902:e741:b0:2e9:d0fd:639c with SMTP id d9443c01a7336-2f03f1ea747mr422988445ad.55.1796170478099;
-        Tue, 01 Dec 2026 16:14:38 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm33647275ad.36.2026.12.01.16.14.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 16:14:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=kVvEADd2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=aQhfXLrw
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id C0665EC1178
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 14:34:19 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Tue, 01 Dec 2026 14:34:19 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796153659;
+	 x=1797017659; bh=ksOStUUdbV/G5ZSNR6dKtOS4eZkegIiKfNTx2RA6Zmw=; b=
+	kVvEADd2RdQn9jSMZuS3w3/sHc9mic7NgQuHBY/HdVKovcgCn3L3wVL5mjbKLZ3L
+	a3oRYlZYDkalvUltyFVoSaSm9zU7v6eTpkoBN3Y1aRXsBVCxpLRcEZGdCaoeKJjv
+	dtMcB7ijh82HYZkDCIIUONGHs73l+0uX9aLijdOOxyjVpBxZLyoa0VFw0U9IaepN
+	/XDhJRNwVFUcU0Ap+jvlaM1XUdLNVuqzPZs1F4cWA316gLAeW5dNAERfcqqI2U0h
+	m25xBO4Fhk/5a4cAxHwIUtw9q9dvI9FL/UOlP/inT7UyGDQh96zhsAn0LU4UxcXQ
+	81crCJZsxmt/jo+594sUZg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796153659; x=
+	1797017659; bh=ksOStUUdbV/G5ZSNR6dKtOS4eZkegIiKfNTx2RA6Zmw=; b=a
+	QhfXLrwY4Wn/CqE6tNL0zHqud5Z4tZu6vhCNGe7stlKvFtU94tt9ANa8dZJ8dTHE
+	epG65nbmH+/1RvSbzZ+FYCB16mXilag1147Zug1h1mAZ4a7l8KIqg41VfDdMC17/
+	gAxckZMXFDdDsPk5C3JRl/EoWN+ih683tySYx5aTmKlHthbGgT6nStHWxv6LWj5R
+	qltImnM4E9VReKWVOxHmiAzriMCFFQTQwnkHzeNQaUC5bwdQ9IhjqqrL4FZvHJfw
+	YLZM/YGVnL7UlxC3bR0os05s22Fv6pa0hRhoy+RoHtVkLm0eAc9Rw45ux7xpi4p/
+	uPYn5GhADrlQ+BCz/Sz6g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796153659; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:Or3EuZiuBkvGUhV3Dn7fNTHDtDKOh4ceKj2Jq//udfM6VPE
+	iuk/fDpK5fxVVW6ofb29F/h5Wv1Wbb00/mGAy4bZvbzOl4Duj1AQ7/jt07z2w/ZB
+	Tfuxawd9LsUSynPIVPtewC6Yx+sj31+TLhsl3ngfqg1HgsMyDkBFim45aNM65MED
+	B+Ur545dwXb3W+M77IM9Vu+E3dEo1kBB5655sQWMB8vslW+IFk7OZIALMOOzZ066
+	aa/eKaTrMoSNGi0FjWd/Ye7gaXuIeHzskjdEAhPCzuk8DQif5d9GBrCexV6tLr0n
+	H317KcEMV3mOAvzbfN5YHeaBPjMWfi4vgvG+fJQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:rp5MaBiDQk+PaWlTWSvXlQQdtQAwO3Pi9Hi1ciIpW3o=:FjqZd4HEFBv7xqmUkFLYH4K/OpRWRNWJP9Ugidr/Y+0=;
+X-ME-Sender: <xms:OyEPa9NCj9JHcfqSoCk-ohoiLPui1LXTQs6MDrLMEyMAbRsWfKm3nA>
+    <xme:OyEPa6zZG83-UIhW2UuG0yUHv4QRvuLlMn6E-uq7ygD9FHkI54p5jZ6Kjt1OvSi_H
+    2HQ_5DqMcZAzaEisR76-dheo-A4aYRbiZQxoBpV9LnTXvkGWlLnPoc>
+X-ME-Proxy-Cause: dmFkZTEOeyzPRO5FsUzr6n8yeY9oKz2Se6b7TLoojc6u+WBmi3ZGTB8W3RN1LitJO7+1cs
+    vlwFuACckQGsBY9DLlrMxZvfpmJ6eANOhwd68/pG9Ik+B+sTGbZVjX+IUDHaLdcW0YbXLv
+    uf8eVM7wSrr0PoQ/QovDmBcXQBp7NFLWDIroOo6ycjRZKLbwvPl/zTux1/4TpUrTH9K+V3
+    /QaIbu7Yu/siFiWs+IvzEOkjUIbBQmgxVhVhrpolJZHv1Mh2PzFa37Bcqda2LGewYFwK9n
+    Liybrh3BPbW+f8V4kNKZ63yaF+ruZtz9UV5IhVPGTAStNqoPJXkXYMyrUmHDYLB7UmIZkb
+    K3V5Srtp8xLjjkLgJ0gShE2AcipfS6kfjh8MrSQFAT8B3roNpdEmfEIabcvR0ICWIY7Pda
+    k5clMZJQK7cmULdh3S+A/akUGmqvIOe9RJTSvvijphEOhG4/ovsEsvvTKAFEJ9WnsMCrGu
+    6BQPkwqt/jxQpj0Boc3DBt8JWScL+0t29Wa0ZiBOyKPq8sCe7J3iaUc8fjLWnoH1YCHwpn
+    mfNB232pmLtbAE+bOENJmqqQphhfDrabe1Zt0a56u/j/w5ZxhIY6CtiJv6IMccO7StahTC
+    q0BLnnb+OBvUCTBlreK1cTHoQthQWUIOsgBlxDFDSpqBJ7XCJOkDz0aO1bAA
+X-ME-Proxy: <xmx:OyEPa45lX_FOWnAZW17UeerAfslIKzFF82MrQdMXBOQr7OCf3Lra7Q>
+    <xmx:OyEPa4JXPKByk9a521ISdwxN3j_4tuz_Db2HnXof51Rt8J-y8Up92w>
+    <xmx:OyEPawxSds9zg--2dLw50tEWMnytm6Y3Tk8NcqgFCDPO6aUUCcnv3Q>
+    <xmx:OyEPawKKDKXzIO5VjgRhjBsjBsuOR0Fc5Vc0dXhqEIVcTj4PZvl32Q>
+    <xmx:OyEPa65SuEsONY9mcgvF5oVjlf-wmPmcwf7EuNiDfBQWEd_OFpJ69r5_>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 412AAB6006E; Tue,  1 Dec 2026 14:34:19 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -88,86 +114,44 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 00:14:37 +0000
-Message-Id: <DN9TALTRFHMA.1SEQ9R930YVX@gmail.com>
-Cc: "Kuniyuki Iwashima" <kuniyu@google.com>, "Simon Horman"
- <horms@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "John
- Fastabend" <john.fastabend@gmail.com>, "Stanislav Fomichev"
- <sdf@fomichev.me>, "Song Liu" <song@kernel.org>, "Yonghong Song"
- <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
- Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "Lorenz Bauer" <lmb@cloudflare.com>, "Petar
- Penkov" <ppenkov@google.com>, "Tariq Toukan" <tariqt@nvidia.com>, "Alice
- Mikityanska" <alice.kernel@fastmail.im>
-Subject: Re: [PATCH bpf] bpf: Use the checked TCP header length in the
- syncookie helpers
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, "Alexei
- Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
- <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Eric
- Dumazet" <edumazet@kernel.org>, "Neal Cardwell" <ncardwell@google.com>,
- "David S . Miller" <davem@davemloft.net>, "Jakub Kicinski"
- <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn"
- <willemb@google.com>, "Jesper Dangaard Brouer" <hawk@kernel.org>,
- <bpf@vger.kernel.org>, <netdev@vger.kernel.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261201091755.1130605-1-bjorn@kernel.org>
-In-Reply-To: <20261201091755.1130605-1-bjorn@kernel.org>
+MIME-Version: 1.0
+X-ThreadId: AT1pJNiQiwg-
+Date: Tue, 01 Dec 2026 14:33:58 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Paolo Abeni" <pabeni@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+ "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>,
+ "Fernando Fernandez Mancera" <fmancera@suse.de>,
+ "Mina Almasry" <almasrymina@google.com>,
+ "David Laight" <david.laight.linux@gmail.com>, netdev@vger.kernel.org
+Message-Id: <179615213775.2.1422504045964811119@bacik.io>
+In-Reply-To: <e57353ef-9994-4ec4-b831-05a4fa41537c@redhat.com>
+References: 
+ <20261113-b4-skb-segment-clone-fixes-v1-0-f777fb06f3e7@toxicpanda.com>
+ <20261113-b4-skb-segment-clone-fixes-v1-2-f777fb06f3e7@toxicpanda.com>
+ <e57353ef-9994-4ec4-b831-05a4fa41537c@redhat.com>
+Subject: Re: [PATCH net-next 2/4] net: skbuff: don't clone a stale frag_list member
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Tue Dec 1, 2026 at 9:17 AM UTC, Bj=C3=B6rn T=C3=B6pel wrote:
-> Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
-> or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
-> first checks that th->doff matches th_len, the header length that the
-> verifier allowed. tcp_parse_mss_option(), called directly or through
-> tcp_get_syncookie_mss(), then reads th->doff again to find the end of
-> the options.
+> I must admit the problematic layout is not clear to me, nor if there is
+> anything build such skbs in the kernel.
 >
-> The header can change between the two reads when userspace can write
-> the memory it lives in. That is the case for packets in the UMEM of an
-> AF_XDP zero-copy socket, and for values of a BPF_F_MMAPABLE array map.
-> If th->doff grows from 5 to 15 in between, the option walk reads 40
-> bytes past the header that the verifier allowed, and faults when the
-> header ends a mapping.
->
-> Pass the checked length to tcp_parse_mss_option(), so that each call
-> reads th->doff once.
->
-> A header that changes during the call can still give another MSS or
-> cookie, as any rewritten packet would, but the walk stays within
-> th_len. The helpers that check cookies read no length from the header
-> and stay as they are. The functions that take the new argument have no
-> other callers.
->
-> Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
-> calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
-> ns per run with and without this patch.
->
-> Found by an AI code review agent, and reproduced in QEMU without
-> kernel changes. An XDP program on an igb zero-copy queue calls the raw
-> IPv4 helper on a header in the last 20 bytes of the UMEM, while a
-> userspace thread flips th->doff between 5 and 15. The kernel oopses in
-> tcp_parse_mss_option() on the guard page after the UMEM within
-> seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
-> mmap()ed array map value oopses the same way. With this patch, neither
-> oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
-> tcp_custom_syncookie and cls_redirect pass.
->
-> Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
-> Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies in =
-XDP")
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
->  include/net/tcp.h    | 8 ++++----
->  net/core/filter.c    | 8 ++++----
->  net/ipv4/tcp_input.c | 8 ++++----
->  net/ipv4/tcp_ipv4.c  | 4 ++--
->  net/ipv6/tcp_ipv6.c  | 4 ++--
->  5 files changed, 16 insertions(+), 16 deletions(-)
+> Could you please clarify? Note that in the latter case I think we should
+> drop even this patch.
 
-This is more net tree material. If so Ack.
-Or we can wait for netdev folks to ack it.
+Say gso_size is 1000, the head has 500 bytes, and one member has 1000
+linear bytes and a 700 byte frag.  Without SG the first segment is the
+head plus the member's first 500 bytes, copied by offset.  The copy
+doesn't move list_skb along, so for the second segment the member's
+linear part still matches the segment length and it gets cloned from its
+first byte.  Those first 500 bytes go out twice.
 
+Nothing I know of builds that though.  GRO's heads are always a whole
+number of segments, and with one of those the clone starts at the right
+byte.  So I agree, I'll drop this one too, and its cases in patch 4.
+
+Thanks,
+Josef
