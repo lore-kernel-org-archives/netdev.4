@@ -1,45 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146864;
-	b=eddlQCDGq2dy5b5eaLOWuAGs0mEG8HQheQ4NiR8pjeFrixl8fXwg2d+kkQbJAGWr2Kau
-	 79swPFmxzWtzv2ikf/p+FYM80wzGVDLvJ4co7gSVue3yez/QraFRQ+Q/1Xu7TNQ2Sj88v
-	 MSFPTXycp6D8ZswdJY1cfHzI2SB1S2C05E5yPXU2ISTTXsRvhccFEU5lEMWmnPUrdL/5x
-	 sR7gQjPO5Uy5ACdUM+4gnCrrDbC6y/akN67J2cKHODS7uQnxNeZb4pg6GcL2qX5f+gDTR
-	 KomWBIGZk8k2uXpVSVrcmmviH8JT9+viFLufaEQ1IMmXjIPXLBTaEqHkcIX4/8Rpjjg==
+	t=1796146866;
+	b=hH3u5oM1fVBvE0xSAut53qbKnopwy+8Wl8mV3CPCdx/GUODfxLE/1Hemigu+pYGDwyVd
+	 GKJ4D4oRtIEwNaSUYmps8MA/CBF9ZC+a7YidDnL8OdT3u6SE2UWDQ5PpVtMFWlGpMv1Kv
+	 fexyDmvEq/FuS129racCzRqAA5Ksso5Et3AQGrozjdTuLU6EzKfvk9ERMYuS5k6bAHN6Z
+	 gCUsO7MFpRjkRBf3KpE5EqaHJQUjB1G+VsBHZA2BWaEc8DW8ipNbnyFM9SeN00Zc4bxp0
+	 Vq0UnWSozql743POUljC02guwmOVmu27Q22dZuBqNb6K+MEtR6MAxjjIyfda0h5t9Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9VyDZEv23BvcX7vVp78Vi/R/LVAtah78Cem9kFMvUnA=;
-	b=49rKa6qOEwzJBeO+IrIoA4pm2njSfCUMlYlVq+43bUWUCdq38YnAOG/ZCXx7a4rUBcrG
-	 f6mRVJrs5CPgsXBRWPfXs5YzJA6V+s/Vjq1uDzMa/8+1ytkskePLV8ddLiXUM/DvnZP+u
-	 C03aNfBmqsStqnWnIXFbgkR/MEZZcysIXgbHWGZhMlpeG/gXyYcbR+8ebSvg3WapuYjRu
-	 WkEpIR55xGznlZOCVEvJVRTpee7IUbYthlMrIGismzIzJF/ljEUeVFhkgQOZW4GJ4CyKr
-	 8A4fjFw8tL6Ije2AREIzuB9lrDK3zepdRpFW07JDKOy9DG6u90DQkYGVnQ/LQHuicgg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=cumlvw5DF0MW97tmcAug5EZVl/K3PzBzDKxPeCvLjBw=;
+	b=niMONa28ofbIKe0J7jZAKXy3kA/+MY7lX5+vqmp3qPt6kKU+YQFIM+A7Gx5mUgLD+on2
+	 I3Z3t8iZMV7jpCJTH+BTZWnn0j4AX36AjCU2ASBqihMhLUolG/n0YWCO9ySvHiu9wEhvu
+	 OjqfhP/AFwzZd4nek0JTEpSdxqReMhLtert+L0UD0nOMXnsLxrP9lcjVICpxrkhx38V8j
+	 pCFjBMO9K0+chQ3XAIxbywTge9cIrKAEHTAh1XJyzsJZIp2GvhR1yzGIgvOZSXNsJgjg+
+	 Ea2FL8KXNcCNjwgq2o43uHIw4IUhjj1ykBVMpuD14eD+Ytl1gj2w4CPhNq6V4jmSG1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIckeiAX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDS3k4UA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA64606A6AE
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402CB606A686
+	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 17:41:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIckeiAX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255031F0093B;
-	Tue,  1 Dec 2026 17:41:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDS3k4UA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4244C1F00930;
+	Tue,  1 Dec 2026 17:41:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796146864;
-	bh=9VyDZEv23BvcX7vVp78Vi/R/LVAtah78Cem9kFMvUnA=;
+	s=k20260515; t=1796146865;
+	bh=cumlvw5DF0MW97tmcAug5EZVl/K3PzBzDKxPeCvLjBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mIckeiAXPPybMQpMLonjWEAuEYY+sMZCc+BhDDQD1sdqhhfc5c3CnHkV92icLrBCr
-	 fYhun7pfJbYY41ROEOPdDF4/HcGDHKaj9FOXigYxAae23U+Ls9F5tbExnvNa1d2Hgo
-	 +3An5DYm+ASwhl4gQ8h7MAEE42v7Qj1ZQPmNUT1tpoVX1btHTotJ+f3dbKp5nZVSlu
-	 cdhmuo4qyDgDv46iDuWCvCRFvWkijkVRRJVB4d3u0AJDe7D44kvuw3TMvsg2u2EbZV
-	 gUEJ2ORT55zswCrA+NzOsljqWQuFTNxqDjyfeGXCH0kPa93w3AJmB9TbC3nuxHuz5T
-	 990ouU2+Jk3Uw==
+	b=DDS3k4UAZuWfkMoMiRqO/E4DrBzNT5fPHgRkwGmaqa5l92+Y1NQsB+SgFUnTpKTL7
+	 c5IzZsLDV16k7XSzk9K//3PxVKr7I/R/I1CgrCfZI+4gTPk/kUtRcxXgeYQXcipQ+i
+	 wmcwoBCOiG8fEShpcQDnZYY4+gMnwQ2wt6xtkq88/9amXsMl1x/y7eKcy4sRXB0GMK
+	 qTo5UKpriTqxmvD1EUghVOqOZFpgNzumEPiPQxLIKf83go4uHFJAm4SMOX1xH3vKMo
+	 P0oRB+srnHN39pFXFEugmDs2lwNLEHTwyJk0bsvLFGM3TgfHZaxJYZNPUbq4qNPyic
+	 BF+lP53Hy1GaQ==
 From: David Ahern <dsahern@kernel.org>
 To: netdev@vger.kernel.org
 Cc: dsahern@kernel.org,
@@ -52,9 +51,9 @@ Cc: dsahern@kernel.org,
 	ralf@mandelbit.com,
 	ja@ssi.bg,
 	David Ahern <dahern@nvidia.com>
-Subject: [PATCH net-next v3 09/13] nexthop: bump the IPv6 route generation on group changes
-Date: Tue,  1 Dec 2026 10:40:10 -0700
-Message-ID: <20261201174021.7211-10-dsahern@kernel.org>
+Subject: [PATCH net-next v3 10/13] ipv6: stamp dsts with the generation sampled before the FIB lookup
+Date: Tue,  1 Dec 2026 10:40:11 -0700
+Message-ID: <20261201174021.7211-11-dsahern@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261201174021.7211-1-dsahern@kernel.org>
 References: <20261201174021.7211-1-dsahern@kernel.org>
@@ -67,93 +66,280 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: David Ahern <dahern@nvidia.com>
 
-IPv6 dsts are invalidated by bumping the netns route generation, but
-two nexthop object changes did not do so:
+A dst is stamped with the netns route generation in ip6_dst_alloc(),
+which runs after the FIB has been read. A route change that lands
+between the lookup and the allocation is folded into the stamp: the
+dst was built from the old tree but carries the new generation, so
+ip6_dst_check() accepts it and it can keep bypassing the new route
+indefinitely.
 
- - Replacing a nexthop that is a member of a group only bumped if the
-   member itself had IPv6 routes, not when routes used a group
-   containing it.
- - Removing a member from a group republishes the group array without
-   any bump, so dsts built from the old group stayed valid.
+Sample the generation before the FIB is walked, carry it in
+struct fib6_result and stamp every dst built from that result with it.
+Writers bump the generation after the route change is visible, so a
+lookup that read the old tree cannot have sampled the new generation;
+the resulting dst fails ip6_dst_check() as soon as the change is
+published. Use an acquire read for the sample so the FIB reads are not
+reordered before it.
 
-Bump in both cases when IPv6 routes use the nexthop, directly or
-through a group.
+The sample is taken in fib6_table_lookup(), ip6_pol_route_lookup() and
+__ip6_route_redirect(). Exceptions created from an existing dst in
+__ip6_rt_update_pmtu() and rt6_do_redirect() inherit that dst's stamp
+instead of the current generation, taken with rt6_dst_sernum() so that
+a dst already marked stale still passes on the generation it was built
+under. The copy that replaces a stale exception in
+rt6_refresh_exception() is stamped from the lookup result too; every
+caller samples, and a debug warning catches one that does not. Dsts
+allocated without a lookup result keep the stamp taken in
+ip6_dst_alloc().
 
+A lookup can also return a cached dst that a later lookup built:
+between the sample and reading the pcpu slot, a lookup on the same CPU
+(softirq, preemption, migration) can run after a FIB change and
+install a pcpu dst stamped with the newer generation for the route
+this lookup selected, and an exception can be refreshed by another CPU
+in the same way. Such a dst passes the validity checks, but the
+decision it is returned for predates the change. ip6_pol_route() makes
+a dst whose stamp differs from its sample fail ip6_dst_check(), so its
+users look the route up again. This also covers callers that use
+ip6_pol_route() directly, such as seg6, which caches the result in a
+dst_cache.
+
+The sample is taken for one table. A lookup that reads several, the
+local table and then the main one, or those the rules select, decides
+from all of them: a route that is added to a table that was already
+read, and missed, while a later one is read is not part of the
+decision, but the dst of the later table is stamped after the change
+and would look current. fib6_rule_lookup() therefore samples before
+the first table, and if the dst it returns carries a newer stamp, a
+change landed in between and the dst is made to fail ip6_dst_check()
+so that its users look the route up again. That only happens when the
+generation moved during the lookup.
+
+Reported-by: Ralf Lici <ralf@mandelbit.com>
 Signed-off-by: David Ahern <dahern@nvidia.com>
 ---
- net/ipv4/nexthop.c | 27 +++++++++++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
+ include/net/ip6_fib.h       | 11 +++++++++++
+ include/net/net_namespace.h | 10 ++++++++++
+ net/ipv6/fib6_rules.c       | 33 ++++++++++++++++++++++++++++++---
+ net/ipv6/route.c            | 30 +++++++++++++++++++++++++++++-
+ 4 files changed, 80 insertions(+), 4 deletions(-)
 
-diff --git a/net/ipv4/nexthop.c b/net/ipv4/nexthop.c
-index 53431fe7d328..7cf496589f4f 100644
---- a/net/ipv4/nexthop.c
-+++ b/net/ipv4/nexthop.c
-@@ -2120,6 +2120,21 @@ static bool nh_has_f6i(struct nexthop *nh)
- 	return have_f6i;
+diff --git a/include/net/ip6_fib.h b/include/net/ip6_fib.h
+index ef5138ae7075..1c70176751d5 100644
+--- a/include/net/ip6_fib.h
++++ b/include/net/ip6_fib.h
+@@ -231,6 +231,11 @@ struct fib6_result {
+ 	u32			fib6_flags;
+ 	u8			fib6_type;
+ 	struct rt6_info		*rt6;
++	/* Route generation sampled before the FIB was read. Dsts built
++	 * from this result are stamped with it, not with the generation
++	 * at allocation time. 0 means not sampled.
++	 */
++	int			sernum;
+ };
+ 
+ #define for_each_fib6_node_rt_rcu(fn)					\
+@@ -305,6 +310,12 @@ static inline void rt6_dst_invalidate(struct rt6_info *rt)
+ 		WRITE_ONCE(rt->sernum, sernum | RT6_SERNUM_STALE);
  }
  
-+/* true if IPv6 routes use @nh directly or through a group containing it */
-+static bool nh_used_by_f6i(struct nexthop *nh)
++/* The generation @rt was built under, whether or not it is still valid */
++static inline int rt6_dst_sernum(const struct rt6_info *rt)
 +{
-+	struct nh_grp_entry *nhge;
-+
-+	if (nh_has_f6i(nh))
-+		return true;
-+
-+	list_for_each_entry(nhge, &nh->grp_list, nh_list)
-+		if (nh_has_f6i(nhge->nh_parent))
-+			return true;
-+
-+	return false;
++	return READ_ONCE(rt->sernum) & ~RT6_SERNUM_STALE;
 +}
 +
- static bool __must_check
- remove_nexthop_from_groups(struct net *net, struct nexthop *nh,
- 			   struct nl_info *nlinfo)
-@@ -2127,6 +2142,7 @@ remove_nexthop_from_groups(struct net *net, struct nexthop *nh,
- 	struct nh_grp_entry *nhge, *tmp;
- 	LIST_HEAD(deferred_free);
- 	bool need_flush = false;
-+	bool have_f6i = false;
+ static inline void ip6_rt_put(struct rt6_info *rt)
+ {
+ 	/* dst_release() accepts a NULL parameter.
+diff --git a/include/net/net_namespace.h b/include/net/net_namespace.h
+index f39baf51bcc5..31ffac7baf73 100644
+--- a/include/net/net_namespace.h
++++ b/include/net/net_namespace.h
+@@ -557,6 +557,16 @@ static inline int rt_genid_ipv6(const struct net *net)
+ 	return atomic_read(&net->ipv6.fib6_sernum);
+ }
  
- 	/* If there is nothing to do, let's avoid the costly call to
- 	 * synchronize_net()
-@@ -2134,13 +2150,19 @@ remove_nexthop_from_groups(struct net *net, struct nexthop *nh,
- 	if (list_empty(&nh->grp_list))
- 		return false;
- 
--	list_for_each_entry_safe(nhge, tmp, &nh->grp_list, nh_list)
-+	list_for_each_entry_safe(nhge, tmp, &nh->grp_list, nh_list) {
-+		have_f6i |= nh_has_f6i(nhge->nh_parent);
- 		need_flush |= remove_nh_grp_entry(net, nhge, nlinfo,
- 						  &deferred_free);
-+	}
- 
- 	/* make sure all see the newly published array before releasing rtnl */
- 	synchronize_net();
- 
-+	/* a group lost a member: dsts built from the old group are stale */
-+	if (have_f6i)
-+		rt_genid_bump_ipv6(net);
++/* Sample the generation before walking the FIB. Writers bump it after the
++ * route change is visible, so a lookup that sees the old tree cannot sample
++ * the new generation: whatever dst it builds carries a generation that
++ * fails ip6_dst_check() once the change lands.
++ */
++static inline int rt_genid_ipv6_sample(const struct net *net)
++{
++	return atomic_read_acquire(&net->ipv6.fib6_sernum);
++}
 +
- 	/* Now safe to free percpu stats — all RCU readers have finished */
- 	list_for_each_entry_safe(nhge, tmp, &deferred_free, nh_list) {
- 		list_del(&nhge->nh_list);
-@@ -2264,7 +2286,8 @@ static void nh_rt_cache_flush(struct net *net, struct nexthop *nh,
- 	if (!list_empty(&nh->fi_list))
- 		rt_cache_flush(net);
+ /* Invalidate every cached IPv6 dst in @net. Returns the new generation,
+  * which is never 0.
+  */
+diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
+index 7efb0515b5c8..8b64b5d44e18 100644
+--- a/net/ipv6/fib6_rules.c
++++ b/net/ipv6/fib6_rules.c
+@@ -96,10 +96,37 @@ int fib6_lookup(struct net *net, int oif, struct flowi6 *fl6,
+ EXPORT_SYMBOL_GPL(fib6_lookup);
+ #endif
  
--	if (nh_has_f6i(nh))
-+	/* dsts are validated against the netns route generation */
-+	if (nh_used_by_f6i(nh))
- 		rt_genid_bump_ipv6(net);
++/* A dst that a table lookup returns is stamped with the generation sampled
++ * before that table was read, so a change that lands after the read cannot
++ * be folded into the stamp. A lookup that reads several tables, the local
++ * one and then the main one, or those the rules select, makes its decision
++ * from all of them. A route that is added to a table that was already read,
++ * and missed, while a later one is being read is not part of that decision,
++ * but the dst of the later table is stamped after the change and would look
++ * current. Sample before the first table, and if the dst carries a newer
++ * stamp a change landed in between: make it fail ip6_dst_check(), so that
++ * its users look the route up again.
++ */
++static struct dst_entry *fib6_rule_lookup_done(struct dst_entry *dst,
++					       int sernum)
++{
++	struct rt6_info *rt = dst_rt6_info(dst);
++
++	/* The static null, prohibit and blackhole entries are not made from a
++	 * route and not stamped
++	 */
++	if (rcu_access_pointer(rt->from) && rt6_dst_sernum(rt) != sernum)
++		rt6_dst_invalidate(rt);
++
++	return dst;
++}
++
+ struct dst_entry *fib6_rule_lookup(struct net *net, struct flowi6 *fl6,
+ 				   const struct sk_buff *skb,
+ 				   int flags, pol_lookup_t lookup)
+ {
++	int sernum = rt_genid_ipv6_sample(net);
++
+ 	if (net->ipv6.fib6_has_custom_rules) {
+ 		struct fib6_result res = {};
+ 		struct fib_lookup_arg arg = {
+@@ -116,19 +143,19 @@ struct dst_entry *fib6_rule_lookup(struct net *net, struct flowi6 *fl6,
+ 				 flowi6_to_flowi(fl6), flags, &arg);
  
- 	/* if an IPv6 group was replaced, we have to release all old
+ 		if (res.rt6)
+-			return &res.rt6->dst;
++			return fib6_rule_lookup_done(&res.rt6->dst, sernum);
+ 	} else {
+ 		struct rt6_info *rt;
+ 
+ 		rt = pol_lookup_func(lookup,
+ 			     net, net->ipv6.fib6_local_tbl, fl6, skb, flags);
+ 		if (rt != net->ipv6.ip6_null_entry && rt->dst.error != -EAGAIN)
+-			return &rt->dst;
++			return fib6_rule_lookup_done(&rt->dst, sernum);
+ 		ip6_rt_put_flags(rt, flags);
+ 		rt = pol_lookup_func(lookup,
+ 			     net, net->ipv6.fib6_main_tbl, fl6, skb, flags);
+ 		if (rt->dst.error != -EAGAIN)
+-			return &rt->dst;
++			return fib6_rule_lookup_done(&rt->dst, sernum);
+ 		ip6_rt_put_flags(rt, flags);
+ 	}
+ 
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 959157896f98..8df141363e12 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -1214,6 +1214,12 @@ static void ip6_rt_copy_init(struct rt6_info *rt, const struct fib6_result *res)
+ 	rt->rt6i_idev = dev ? in6_dev_get(dev) : NULL;
+ 	ip6_rt_init_dst(rt, res);
+ 
++	/* Pair the dst with the generation the FIB was read under, so a
++	 * change between the lookup and this allocation is not folded in.
++	 */
++	if (res->sernum)
++		rt->sernum = res->sernum;
++
+ 	rt->rt6i_dst = f6i->fib6_dst;
+ 	rt->rt6i_flags = res->fib6_flags;
+ 	if (nh->fib_nh_gw_family) {
+@@ -1299,6 +1305,7 @@ INDIRECT_CALLABLE_SCOPE struct rt6_info *ip6_pol_route_lookup(struct net *net,
+ 	bool retry = false;
+ 
+ 	rcu_read_lock();
++	res.sernum = rt_genid_ipv6_sample(net);
+ 	fn = fib6_node_lookup(&table->tb6_root, &fl6->daddr, &fl6->saddr);
+ restart:
+ 	res.f6i = rcu_dereference(fn->leaf);
+@@ -2230,7 +2237,10 @@ static struct rt6_info *rt6_find_cached_rt(const struct fib6_result *res,
+  * Dropping it instead would make every FIB change in the netns discard all
+  * learned PMTUs and redirects.
+  *
+- * The copy is stamped like any dst built from this result. Caller holds
++ * The copy is stamped with the generation sampled before the FIB was read,
++ * like any dst built from this result, so @res must carry that sample:
++ * without it the copy would be stamped when it is allocated and could look
++ * current although the FIB changed after the lookup. Caller holds
+  * rcu_read_lock().
+  */
+ static struct rt6_info *rt6_refresh_exception(const struct fib6_result *res,
+@@ -2241,6 +2251,8 @@ static struct rt6_info *rt6_refresh_exception(const struct fib6_result *res,
+ 	struct rt6_info *nrt;
+ 	int err;
+ 
++	DEBUG_NET_WARN_ON_ONCE(!res->sernum);
++
+ #ifdef CONFIG_IPV6_SUBTREES
+ 	if (old->rt6i_src.plen)
+ 		saddr = &old->rt6i_src.addr;
+@@ -2685,6 +2697,7 @@ int fib6_table_lookup(struct net *net, struct fib6_table *table, int oif,
+ {
+ 	struct fib6_node *fn, *saved_fn;
+ 
++	res->sernum = rt_genid_ipv6_sample(net);
+ 	fn = fib6_node_lookup(&table->tb6_root, &fl6->daddr, &fl6->saddr);
+ 	saved_fn = fn;
+ 
+@@ -2800,6 +2813,17 @@ struct rt6_info *ip6_pol_route(struct net *net, struct fib6_table *table,
+ 		local_bh_enable();
+ 	}
+ out:
++	/* A cached dst, pcpu or exception, can have been built or refreshed
++	 * by a lookup that ran after a FIB change landed behind our sample:
++	 * it is stamped with the newer generation and passes
++	 * rt6_get_pcpu_route() and the exception lookup, but our decision
++	 * predates that change. Make it fail ip6_dst_check() so that its
++	 * users look the route up again, as fib6_rule_lookup_done() does
++	 * across tables; this also covers callers that bypass that wrapper.
++	 */
++	if (rt && rt6_dst_sernum(rt) != res.sernum)
++		rt6_dst_invalidate(rt);
++
+ 	if (!rt)
+ 		rt = net->ipv6.ip6_null_entry;
+ 	if (!(flags & RT6_LOOKUP_F_DST_NOREF))
+@@ -3521,6 +3545,8 @@ static void __ip6_rt_update_pmtu(struct dst_entry *dst, const struct sock *sk,
+ 
+ 		res.fib6_flags = res.f6i->fib6_flags;
+ 		res.fib6_type = res.f6i->fib6_type;
++		/* derived from @rt6: it is only as current as that dst */
++		res.sernum = rt6_dst_sernum(rt6);
+ 
+ 		if (res.f6i->nh) {
+ 			struct fib6_nh_match_arg arg = {
+@@ -3700,6 +3726,7 @@ INDIRECT_CALLABLE_SCOPE struct rt6_info *__ip6_route_redirect(struct net *net,
+ 	 */
+ 
+ 	rcu_read_lock();
++	res.sernum = rt_genid_ipv6_sample(net);
+ 	fn = fib6_node_lookup(&table->tb6_root, &fl6->daddr, &fl6->saddr);
+ restart:
+ 	for_each_fib6_node_rt_rcu(fn) {
+@@ -4925,6 +4952,7 @@ static void rt6_do_redirect(struct dst_entry *dst, struct sock *sk, struct sk_bu
+ 
+ 	res.fib6_flags = res.f6i->fib6_flags;
+ 	res.fib6_type = res.f6i->fib6_type;
++	res.sernum = rt6_dst_sernum(rt);
+ 	nrt = ip6_rt_cache_alloc(&res, &msg->dest, NULL);
+ 	if (!nrt)
+ 		goto out;
 -- 
 2.54.0 (Apple Git-157)
 
