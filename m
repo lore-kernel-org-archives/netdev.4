@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182577;
-	b=s4xTvrJ2qrOsrpupxpe89lUi2ZjgHYOkbMwA6Di0nT5K96FHV0sPyjm9XGV415FLnbK8
-	 W+I1zJr5RaH9SP99R3vnhiDN2sesH9cjFQD/dL8XBn4RRws5pJ6IcVm3FqHAhS3ITWhEY
-	 gZZrU7+MLJlJXLKB+mbfMj4fbfDUzQxvsShpScSmxsIKou7UneLZVB/Qe7zllhHyYZO/K
-	 pSl5XS3MeoMksfM1XR/S3ZHbqCSb01JatLH6ACFp1zQ9v7Ukw8FJosGQIUXT9ZFtX/u4q
-	 kv4Xkq5wcifwtmvXzcrTwBH70jHpJdkJ1IZJHWW+gkJPXnDWqBK/4ljRLRHyJycYqVQ==
+	t=1796182580;
+	b=ew9FOKPbtJP1ponyo6+NISE2ziki5wsxI1wNE6cifztLRGR8gbM8KmDJBFJ47ajNj3aR
+	 HW9dwy1oI4IsZSBZnRDIFwHjR2r2pzI2S1uTyQ1lwyc57nb/HFquMT1cRC2DJRFg49/th
+	 nMCFwE+JVQWAsEGV3MA+zaTMkpfCiVObWeZd7KQ53pH8QJIRNE1O94Mna0xrZFSaGV1dz
+	 P0yT31PQyUZhDsIeEao1mJJdiHnPqfEdmkwmWhMLW9Nk//4wQW6My/mKbzttmUIzB9Yu8
+	 9+tbIf2uUFZhMs12TFU2EG3N9sttRjmHdy3+m2LhI8q4UUKRmR/y1sKHkEZSWthQNfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182580;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=RyQe8rB71aPJOBGe27vi/IoFyn9nxQqHKuP5lUt+ti0=;
-	b=xelz1jJ/2I46fJahLYBF0YkmcLDdnr9upHwJxv90L+D64sw+c81gNGlDCL2JIX2eEmCS
-	 Xci9EvWi/YyjNdEgO4AjNEVfK5NQ34uFVznCsCrh4jq7z4WFvRfRVaaxag7lmXhZIopJz
-	 dzWAj6IcbuqyuLntj5qJsGm72rb5kbLcRO4/Erh9ebCD37p/T9cOpVgqtQVP/DMMAYkRm
-	 TLH9kT1CQxHsghn94dBxGqf8PMnwZwp4WI20QnsP9WSI92ZxU/Bz+fkANGE/32juJRHC3
-	 WB+Vm//0H+xQjfZkbM8Sbcyh3G+gF6c6Ea0npnBByP3mxRbvHd178/hCHTl61zUQg9Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=mgPwpcwRxWBj6ZLN+ACPvJfOLqknNTYqwYZY/H2ELkg=;
+	b=SBtHd1lBOak44P3sQXU4Iwasr9WJMaXwIKCMdS7JRvu6HyBn1PUnzjtPlK77LHscObMq
+	 y6cd8MNJpJNY8IfJJ+0v/Sii/zJ/3Z5xU9rpt96YO/4ThxXeyZVRRaWntDD6ejGzgNafD
+	 aRqaDu8B+zd+BOvL3Lrxcrp8oU8Gh2Sw4lkgyKHhQS+nn5N8dgrs8IhtNRkzsCsdPpQlY
+	 z4Z5Dl2Mq7Ku4vDjcHAX+LoCHmgskQ+25x5CE02ZkcZBb7lB7y/fZ0Thw6b/Geo58jXVJ
+	 3Q1mmShbkTrvq/UqOktkc3RstGRzts69KC4XnkwNPYsQ9K2Q5mXJtEm+1i4b6egUiPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--yuxiaozhang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CV0iGv+N;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zq6A9qYC;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6378C606A680
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 03:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6378C606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F16F606A690
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 03:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F16F606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yuxiaozhang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CV0iGv+N
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b59be340dbso3947449c88.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 19:36:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zq6A9qYC
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-375bac6bd21so11946991eec.0
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 19:36:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796182572; x=1796787372; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RyQe8rB71aPJOBGe27vi/IoFyn9nxQqHKuP5lUt+ti0=;
-        b=CV0iGv+NvU8s1jaZ0Oow/7KT6Ge2ZQvXo9eHjr2GAQxVJ+4oC9zu4PRh6pqeqiUGEd
-         K2IGvw6IFL5mTeIY380PGyCuTxRFBC9UZFPgKCKm9cIuSXHvT+cCm76uvIikOjd4QrsW
-         lYVAYkxSiVbZRVkbvTEcsGBtQ/Ltdb15HPStmIj0mF+MNrl21gEhAN9GqZRmRgqNsh+E
-         LQnbCiLyU4kwdr+kqpbdxU2YID1ZUeH7T1QNpVBpNxenlmc8WVi6tzonnwGTjPGOAtSZ
-         0RgcmdGPxzmVsiOzbKtncFLDJvagEIMguujCncXly4h0p9/YngxTnbhDsfiuEkbLXJYP
-         cHNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796182572; x=1796787372;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796182576; x=1796787376; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RyQe8rB71aPJOBGe27vi/IoFyn9nxQqHKuP5lUt+ti0=;
-        b=1z6qzzAAWfx5jGdpjw1jRqEKAVtVkX5Op0u+pAS1mZZjBQSz6tcIFIgipZS8ExeAwy
-         AePmYpfj84mwKb873BNqB4Qb9ZWOr/3TtXs8m3dtD/T7PmtVqluDIspxv8aporvSs5bD
-         vTdzcjh2ZkL2EP33LKInN1Ix7csdoSQy7qZi22fClc2wjtUpBv1kX53GDNC+6fgau3Pf
-         spMUDG34+fs/x6wX5wtLoaP/ufMfZkZP174hA8xqySXb/1co/x6vHnnC5xWhjCK33IuV
-         f+DWT6G/BJnf9CoXcbg0iMGdU0AMiAY2+PFNVnRda3/IpKhT5dx7dDLjkTSIaBIWhz/s
-         mBAw==
-X-Forwarded-Encrypted: i=1; AL+hErFJsnaOcfOF21pMeo7KG2CZgSH+hYntCJVUKfXu27Y/fow/rCTQFERYv8u0IuexvyRoyuwJIjw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Sgd698rqXuqKZzSdkS0xUL3Hs6U1gjWFRC7LEP2DLrzWIdUSR
-	8FSyAfjieqSMF+Czt3Ju9BBd2HrjefMwnS3+rOfe0QoNUbVhosrOYGWlHxuCMFkt2d+uYEOlvf0
-	lOkWXWmYDBBkpepTfPR9Z9TWJyg==
-X-Received: from dlfz25-n2.prod.google.com ([2002:a05:701a:8459:20b0:1b5:897d:6e5a])
+        bh=mgPwpcwRxWBj6ZLN+ACPvJfOLqknNTYqwYZY/H2ELkg=;
+        b=Zq6A9qYC8ojFadeuaD7Gr7McRw8yutjzGaFBfwiiUGX9+cUJuvbLU4LhMAS0ceXBgV
+         cf/+ej0IoLRI0yBunFMg0WJWbFddyT5XkKZuiWD7ABxOLQ3gZg5W3UTQlxjuQX7zR++F
+         FgyOYgZ1vIv5tH4jYPUsHMLYgmWA78TlSN/P75/4I3247wMSg8PQc7JqXp7jgO5GFXCQ
+         fldV1tkOvw132hENyflW1ExSN3o1XJsjfwbUO1r515iWSBNqND5O25/t7k8ineD8NuAx
+         e76XMPE+erqLCpH8u5RgwIseFGvvDAZzx+F+S1YKrsFTazmYdC5/gn7jQQ6iyFx82QEv
+         gyCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796182576; x=1796787376;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mgPwpcwRxWBj6ZLN+ACPvJfOLqknNTYqwYZY/H2ELkg=;
+        b=dV5+hNpu3H0NOhItRtWugfBeh16nssShgvpSxX0AERFAePm21uqOgCfLV3ysgqUee1
+         ojTKgZjZpGYoi5cU1aXSgrQGXc0akooaWFwTvgl+dFfWJhGg5KvtDj3rdwyJc31ciMkD
+         z3NTNxH/4HmnJLKTuGB5JBuh86zTAuF3IWEU2bYKcxCNHaq4axR/mmL6QEcCyBSuORCB
+         mtPKkjOR9fLg66aR5o9fSgIHolkz/Eh0jousdRhwrT+iQS8AVOh1f+Nx9xndojVAwbcw
+         gBdgprk3sIP7567VCjMGjiNPjx+2nByek/aZiDHsdyXkQW7G4vF+lWBBV2llwzzwJmbT
+         uz3Q==
+X-Forwarded-Encrypted: i=1; AL+hErFP2uTn7fapQEMeTklNVKzlwUOROWWbYwFbkgoucWs9IbTvvZY3PmAeVkh2GoIwE8Gz5K2dx4w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9gXI+1PiYw84QPFeuDNUcPChfzoHvDK7yJ0Om8ozO+AZFP7nti
+	FrNwybcyFcKjbBgY6dp4/CBf7dO26/8JqzcqD9GsVDwHHPQJiseQuD9vqKwugY9jq0Y5gwy2rzN
+	hvRh9c8VjJB5dl4kPmg9FOmy/VQ==
+X-Received: from dybsl9.prod.google.com ([2002:a05:7301:7309:b0:383:aab7:cc58])
  (user=yuxiaozhang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701b:2815:b0:1b5:2746:8cee with SMTP id a92af1059eb24-1b5568c342dmr35596206c88.18.1796182571664;
- Tue, 01 Dec 2026 19:36:11 -0800 (PST)
-Date: Tue,  1 Dec 2026 19:36:07 -0800
+ 2002:a05:7300:6b0a:b0:382:75b5:e77 with SMTP id 5a478bee46e88-384b4a80eeemr41016398eec.25.1796182576141;
+ Tue, 01 Dec 2026 19:36:16 -0800 (PST)
+Date: Tue,  1 Dec 2026 19:36:09 -0800
+In-Reply-To: <20261202033609.1934503-1-yuxiaozhang@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,9 +79,11 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261202033609.1934503-1-yuxiaozhang@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202033609.1934503-1-yuxiaozhang@google.com>
-Subject: [PATCH net v2 0/2] net/ncsi: validate response packet and GMCMA lengths
+Message-ID: <20261202033609.1934503-3-yuxiaozhang@google.com>
+Subject: [PATCH net v2 2/2] net/ncsi: validate GMCMA address_count against
+ packet length
 From: Yuxiao Zhang <yuxiaozhang@google.com>
 To: Samuel Mendoza-Jonas <sam@mendozajonas.com>, "David S. Miller" <davem@davemloft.net>, 
 	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -88,52 +93,68 @@ Cc: Paul Fertser <fercerpav@gmail.com>, Simon Horman <horms@kernel.org>, Joel St
 	Yuxiao Zhang <yuxiaozhang@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This 2-patch series fixes out-of-bounds reads in the NC-SI response RX
-path:
+ncsi_rsp_handler_gmcma() iterates up to rsp->address_count (a u8 field
+from the network packet, up to 255) over rsp->addresses[] and logs each
+6-byte entry without verifying that the validated NC-SI payload actually
+holds the fixed GMCMA response header and all advertised MAC addresses.
 
-1. Validate minimum response payload length and pull the common header,
-   4-byte-aligned payload, and trailing checksum in ncsi_rcv_rsp() /
-   ncsi_validate_rsp_pkt() (using size_t for ALIGN() to avoid 16-bit
-   wraparound on 65533..65535), after unsharing the skb with
-   skb_share_check() and replacing post-validation hdr->type uses with
-   nrh->type.
-2. Validate that the NC-SI payload length covers the fixed GMCMA header
-   and all address_count * ETH_ALEN entries in ncsi_rsp_handler_gmcma().
+A malformed or malicious NC-SI Get MC MAC Address response with a small
+payload (e.g. length = 8 in a 46-byte Ethernet-padded frame) and a large
+address_count (up to 0xff, indexing up to 1530 bytes past addresses[])
+triggers a slab out-of-bounds read and leaks adjacent kernel heap memory
+into dmesg via netdev_info(), or reads trailing Ethernet padding as
+provisioned MAC addresses.
 
-Discovery & testing:
-- Originally found via automated LLM-assisted code scanning and verified
-  by manual code inspection. Not observed in production, but both
-  out-of-bounds reads were reproduced at runtime on netdev/net with
-  ARCH=um KUnit + KASAN (length=1538 in ncsi_validate_rsp_pkt() and
-  length=8 / address_count=0xff in ncsi_rsp_handler_gmcma()).
-- With both patches applied, all 9 KUnit + KASAN test cases pass (0
-  KASAN reports), covering <16B headers, payload < 4, length=1538,
-  length=65533..65535, GMCMA address_count=0xff, Ethernet-padded
-  length=8 / address_count=3, GMCMA payload=4, odd-length checksums, and
-  shared non-linear skbs. Also compile-tested on arm64 with W=1.
+Now that ncsi_validate_rsp_pkt() guarantees the skb linear head covers
+the common header, 4-byte-aligned payload, and checksum, validate that
+the NC-SI payload length covers both the fixed GMCMA header fields and
+all address_count * ETH_ALEN bytes before indexing rsp->addresses[].
 
-Changes in v2:
-- Split into 2 patches in response to Sashiko AI review: move skb length
-  validation and pskb_may_pull() up into ncsi_rcv_rsp() and
-  ncsi_validate_rsp_pkt() (Patch 1/2) so short skbs with large
-  hdr->length (e.g. 1538 or 0xffff) are rejected before *pchecksum and
-  ncsi_calculate_checksum() read out of bounds.
-- Simplify ncsi_rsp_handler_gmcma() (Patch 2/2) to check min_payload and
-  address_count * ETH_ALEN against the already-validated payload length.
-- Include discovery method and runtime ARCH=um KASAN reproduction
-  details in the cover letter and commit messages per pw-bot feedback.
-- Note: the pre-existing ncsi_rsp_handler_gp() bounds issue noted by
-  Sashiko is separate and left for a follow-up patch.
+Discovered via automated LLM-assisted code scanning and verified by
+manual code inspection. Not observed in production, but reproduced at
+runtime on netdev/net with ARCH=um + KASAN by delivering a 46-byte
+NCSI_PKT_RSP_GMCMA skb (length=8, checksum=0, address_count=0xff) to
+ncsi_rcv_rsp():
 
-Yuxiao Zhang (2):
-  net/ncsi: validate response packet lengths against skb
-  net/ncsi: validate GMCMA address_count against packet length
+  BUG: KASAN: slab-out-of-bounds in ncsi_rsp_handler_gmcma+0x212/0x573
+  Read of size 1 at addr 00000000624d6683 by task kunit_try_catch/30
+  The buggy address belongs to the object at 00000000624d63c0
+   which belongs to the cache skbuff_small_head of size 704
+  The buggy address is located 3 bytes to the right of
+   allocated 704-byte region [00000000624d63c0, 00000000624d6680)
 
- net/ncsi/ncsi-rsp.c | 43 ++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 38 insertions(+), 5 deletions(-)
+With this series applied, the same KUnit + KASAN run rejects malformed
+GMCMA frames with -EINVAL without triggering KASAN and continues to
+parse valid linear and shared non-linear GMCMA responses.
 
+Fixes: b8291cf3d118 ("net/ncsi: Add NC-SI 1.2 Get MC MAC Address command")
+Signed-off-by: Yuxiao Zhang <yuxiaozhang@google.com>
+---
+ net/ncsi/ncsi-rsp.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-base-commit: 76fca30e8d34eb151fcf4f363b51c21b7e8c4709
+diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
+index e917cefd408b..23f2715baa8e 100644
+--- a/net/ncsi/ncsi-rsp.c
++++ b/net/ncsi/ncsi-rsp.c
+@@ -1111,9 +1111,17 @@ static int ncsi_rsp_handler_gmcma(struct ncsi_request *nr)
+ 	struct sockaddr_storage *saddr = &ndp->pending_mac;
+ 	struct net_device *ndev = ndp->ndev.dev;
+ 	struct ncsi_rsp_gmcma_pkt *rsp;
++	size_t min_payload, payload;
+ 	int i;
+ 
++	min_payload = offsetof(struct ncsi_rsp_gmcma_pkt, addresses) -
++		      sizeof(struct ncsi_pkt_hdr);
+ 	rsp = (struct ncsi_rsp_gmcma_pkt *)skb_network_header(nr->rsp);
++	payload = ntohs(rsp->rsp.common.length);
++	if (payload < min_payload ||
++	    payload - min_payload < (size_t)rsp->address_count * ETH_ALEN)
++		return -EINVAL;
++
+ 	ndev->priv_flags |= IFF_LIVE_ADDR_CHANGE;
+ 
+ 	netdev_info(ndev, "NCSI: Received %d provisioned MAC addresses\n",
 -- 
 2.56.1.839.g22a8290db9-goog
 
