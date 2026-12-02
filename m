@@ -1,143 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796220950;
-	b=gEH4eXK/qkFZ9QvbyWW867NkW68KEnODwVsM+k9E7Wrh7AliahpjZUJ/GuYL++6armGC
-	 Sxk4PpQoapC/XJnZZx6k5oHE3hABz9iRziSobTknx3XCz3f64ag0VxdjmEaiKkJaLJepN
-	 ke+ASULfcUq2s4H9xMI4UcYLE1XcZQ2sSv4DelEC2mCBNxsW0/JU8YCZYpi/Re2va1iZe
-	 dlc2//B+lIRoo2xHI+OLQgcmwl/tww0bMnY/ALfAb/FGqvKJHppSwtYQuSjoHIqsV9pGW
-	 oDjfpDixLZ/09xmzoa5z4TRBBSH0zRzd6i6pmE/BXes5p3zp3ip5/8cEQIHcFY3eWdQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796221009;
+	b=sHoM1dGFZOL/FokZHrf86UySgYxamYa8RMEMsFoAnhYLoKDsg0U3nK5PSh5oiAvHbFbi
+	 zYgpQSAJ2n82dNIjPn2cd6xI7GGjv2TEzFpk6gWQornUBaddYVvkPziHd22pYqD7oK1PD
+	 V7r6cp/tCqBzps4n/xgWxruux2zeiXZHW8GKN0VWMSDHrxGCgY2rNu9NxaXk5c5SrLJ7h
+	 cF802nWvDhelgP5iLpq8UDJ37HyJFyyg2bLb/biiUezcoJznGPf6AXrUBAf567MyZL5cw
+	 neAZmtg4ijVs4XWtg4IIH6ipEgAlMy1jzg1p0GZLb8jq7KKSY6VvIdKzsrDsyjACuOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220950;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=W1Dd9GnviPuVadxVKonQ9bqLvI+xKgg5DNvYz3NOpPA=;
-	b=QblhLVT5Rom0kP7IzqiSWHi+knBv6ZfLdeRKvdW8rVtIjcbiBkts7Q8HzOHk0XEzya4E
-	 l3C7Y2cX11kWqjh8x92u72OA9ZmYWQ1W+lwHOQQk5gG6/fkgp4UPWAXZZUzi0mbcZRXQT
-	 ATsMu4Dlqr66kXtIjUM63R6qLmXUBqoH6gKVOW/TNKVsLBepMSeAtoFl0MNSPfrfgoI1Y
-	 jSy3FDt7QHk2PSY16oh1P59r0UxNrhveGrElOIIO/e7uJ3bW7rlY/jsq6BTlA5VlYrCvX
-	 yW0NoSij0e+Hbk0noCHoVw2x7ltBz3XInFJ4aYNSfnrT28re5e5aVuqNBGEh4S0EwHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221009;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nLV8OtFwTBydr5khp5cinM3WgNW8mXQ3MV/22m2ZKwk=;
+	b=fleTVw1AOFcwqIczIEY8qR+OBfKzubclq9iQQ89TlVww9CffYnf5T9LrkCW6ukx/E9q4
+	 URza3QWHJUn9be2Zdal4ekR/RCtTzOcU9H3fjPxBTLVzXYoeMSjuP6hPajDfBzouXm7p4
+	 cl2sjXp1JJD6Yy/rk2Sfgm9zOorbrOUh76ilqEXD1sCWJ+mc1ChwGrA1KEP/KZYXkgOkl
+	 GuDGH2dpqdyzzfPacDwEYLKvf/8djzIDsClBsU01E0SIdp4DqSfqfHouA+TghfK83YySJ
+	 xsUJlYEBtPpmoTKbZ/eW/7IDeiDq6OV/r/sqguIfTQSZUGFpvoXbCB6jwtOPCVGJGOg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="glY/6qGa";
-	arc=fail smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YupAdriZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BC3606A32C;
-	Wed,  2 Dec 2026 14:15:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BC3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACA3606A335;
+	Wed,  2 Dec 2026 14:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=glY/6qGa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796220950; x=1827756950;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=W1Dd9GnviPuVadxVKonQ9bqLvI+xKgg5DNvYz3NOpPA=;
-  b=glY/6qGa5xM99CQgz+cbph8Ei//qVIPvQch8queJXXSAzlvzOoXwW5ZR
-   K0Fr115T/gKXrUuplEUJDy7CxXaKHUwbhW+1JmuO593jHTVgmW9S5A2ir
-   U7cPNBsMDWx42cbm7wSjm0bJMbBDUd97LV0eKhZFIKADzMEhMFvmndQ01
-   jxzQVeYjEvMQdXSZRFgeIku+Fdmi4r65Hlov8wTNqk6Q8G8rw1LaFxwRw
-   +mSR8i1C+KvF25e+osmcn6g2Za5OojRMQPz5fEM9MbfKuhVt9+TNLbwdN
-   OyaFHFAVduqZfFR7MNPIoxnDP3HyvaifhEkZq4+XD4U567lEtB6mgBanY
-   Q==;
-X-CSE-ConnectionGUID: tyJdlVjfRXaSwomM4+QIqg==
-X-CSE-MsgGUID: sb1R2fILT2qybYjjPWmNPw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5187787"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5187787"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 06:15:49 -0800
-X-CSE-ConnectionGUID: ZKItrVs9SpufouRrC2fUYA==
-X-CSE-MsgGUID: spf29wJyTbK+t3pWDt4ULA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13756925"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 06:15:48 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 06:15:48 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 06:15:48 -0800
-Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.23) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 06:15:47 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GmLlyD66uT6BNKdzc6EuX86R9AohcRxYhbFTGqBv/OD4bvEEZmloxL+JUYpmsUdj2gO5jZQb/J/LnkT9C6QZjp2AsRKwMCx0PqcZnX8TrCit1vJSupPpZFgFqKzY1sz48tfdvzr+16UFP+v0eBFQ518QrIr0h+6YW+mwImOELfyRi1ede8mtFrelcAKHP6cRahu+szTmj4aZZBBgwisgrdD16ssHxBB7ibmF6cESAwMvI7byQQQ9A9ulrNAiYis+ei0sLGJvvGEZHfchnY7H/56xL5/7830/boVwiklwbdT1bejKBr+RD5/Vaa+Ez9jU1S7h6RgyeLCcRc90Hlihjw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZJffBpbBJdpeSpvT+TNqW2zw1T8gS6g4rRHiDpdC/k0=;
- b=lqpE1lP5SyPwhp06qbAnpbRBJ90Jg4jGyD9lfBSTIST9kMRB0nvqZy/NHR3Ky/Hdo8N/fGUtkZp+IgrFjaUi2hSOrbAX+oHGLTGJGmF6kzAKtA5jKl2GyxKc91SnycqYjlRnCSxGYqnaRjNkHP2LKpNPqXSidv8QXCL9omYDg/bwfmie1w6KRI88HKPOtnMYKH1eAMku5EnDDrxNwO4Gcjt0wwHvnSlZo6UHs0hhuLzaeUbmEwof+aqQj3KaeKi6uok8Rk5tAQF8jXpKMCOVMx2QKH/8508KUZC99pnRb0frSbgYF/We9syBuLwnsfx7g9Il3sqLCokPR/I8UaJQlQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- (2603:10b6:408:422::13) by DSWPR11MB9713.namprd11.prod.outlook.com
- (2603:10b6:8:356::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 14:15:45 +0000
-Received: from LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de]) by LV2PR11MB868673.namprd11.prod.outlook.com
- ([fe80::5bfd:6afe:a9db:b7de%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 14:15:45 +0000
-Date: Wed, 2 Dec 2026 15:15:31 +0100
-From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-To: =?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@kernel.org>
-CC: Magnus Karlsson <magnus.karlsson@intel.com>, Alexander Lobakin
-	<aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
-	<andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, "Kumar Kartikeya
- Dwivedi" <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-	<netdev@vger.kernel.org>, <bpf@vger.kernel.org>, Simon Horman
-	<horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
-	<martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
-	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
-	<emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Tony Nguyen
-	<anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	<intel-wired-lan@lists.osuosl.org>, =?iso-8859-1?Q?Cl=E9ment?= Lecigne
-	<clecigne@google.com>
-Subject: Re: [PATCH net v2 0/4] xsk: Keep the shared info of zero-copy
- buffers in kernel memory
-Message-ID: <axAoA02RawPI4rRb@boxer>
-References: <20261130123737.125432-1-bjorn@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130123737.125432-1-bjorn@kernel.org>
-X-ClientProxiedBy: DU2P250CA0002.EURP250.PROD.OUTLOOK.COM
- (2603:10a6:10:231::7) To LV2PR11MB868673.namprd11.prod.outlook.com
- (2603:10b6:408:422::13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YupAdriZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796221008;
+	b=cd6pUr8BMTWt1yMzG0p7qXH9r8V2r08AEct/hCRN5yvG5wwenZN4Dph8sQxePhFh68K5
+	 NGrvoNdRfvQqudSu/7/vCHKDTAOKuJkVExutC+TcuAPmkG+ZaMjWdYqmLK/tV3oa2Y9B2
+	 /aGdYHW4Dvox6ZBuynPUN8WLQQDPE6DZYJkLaB1Pc7zkmQJr2bsV+FBuNi3jg/HQRO1d/
+	 nsYiCBTHmsSmoabkrq+A5lrxEmISuOqmQJx2t4nK0cm5R7GdlXFQYvvu4lmMUNfbejZQk
+	 QLfyL4nT/D5MQo+EF2TEs/8qMtvT9llnTUGDZN/U3gPfXoZcptoaUUYLv5NAoBXB+5w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796221008;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nLV8OtFwTBydr5khp5cinM3WgNW8mXQ3MV/22m2ZKwk=;
+	b=SI0pnSMUwr9/umpMup8brzAkuOAB72KLx0KM76L08442h5bqiq9wkTxQUeDgwAjIm310
+	 Rfg3YZwbjJJ18bCIMQ0YFegs6C1Kj5u3Fj57+lix/4A+QDMa1qA2HdGKhRIEMSwThCD1L
+	 jMH/G5WkLhIef2Gj5EhKW4wpxhsAFS93s8Y11JzFej7WguH/MlyEFN5gLWssx8hrjngrZ
+	 MCd+0UVow4vvrcWJ0+HnR0Yd9XtHzBjbGOwy6a1rpLElUDemrnSQosOrHeUU/Ql+ABgNT
+	 /+8tL+AnoA5/p8u6AfGu8eGFsLrHBcwjEgNhMOVhI17QHGp/WIAGAwL3eTsWdwCeB1Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 85CEA1F0089A;
+	Wed,  2 Dec 2026 14:16:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221008;
+	bh=nLV8OtFwTBydr5khp5cinM3WgNW8mXQ3MV/22m2ZKwk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=YupAdriZfq6eDZoalPQzHgGaYpwIKiJ4OASMsNK7vLDzBAiWZJUTNhISYQotlz8p9
+	 yr+P5mWLdhq44aM2A8LD7JdzKfsNJoXy5peZ2mRgnZgjiw7jHxo/fecpihTZvBmTYX
+	 nVi2ZpQ2I8Ks5DDjE8JkBHgfzftyr5OCe6MRLBaob2n1c3Bzi1dnRI3TsFxHa3m54l
+	 ozbNJxZdlStHEkpnie09u6mw3htHXuwwYbMkzHb4uINrf8UNsc9O7od7quvd7+2JlK
+	 7mXwSNi/byedcr0RmdeCXVsW5GyAfHodAj+V75IYHDKYWDebVbQfwxB9I437RDjpw7
+	 6LsOEYSwX5z6g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1055A4F44A;
+	Wed,  2 Dec 2026 14:16:38 +0000 (UTC)
+From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Date: Wed, 02 Dec 2026 15:16:32 +0100
+Subject: [PATCH net-next v3 1/5] lisp: add LISP (Locator/ID Separation
+ Protocol)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -147,160 +83,1214 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB868673:EE_|DSWPR11MB9713:EE_
-X-MS-Office365-Filtering-Correlation-Id: ccdc575e-d063-4c6d-83da-08df507ec137
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|366016|1800799024|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261021123027099003|261022105027099003|261021121427099003|261028144727099003|261022075727099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: NyiyKV5/r73mSrm7z1v719VANu6G1FQaQrK17bzMvyTGiSLPlYKziblEpe+0ZVsXAh3iwUOVFGI0/uvJ3W8JoCMEqqhXvE/UOESOpgm1nyU6p49+sqyqIHfPGZO+QP6BXaxE0Y4uXLipHxv8uOEI3TW3Y//R9t5vSDRDZqc8fw6m4NUWXbC+aMkOdfdZsS8e7Fo4nQItnxvT4j0k1Pf2ukP0/uRswbPVfrc8CLcXkIP69UgMFtfoOfO3KvBF1orBoFYhqBZmMNObyHsUw3DL0MIYy8otU7pRZBNLTAkkQTh9FgY3DikOUO8wDNi6sy2IANtNHJQJEtHkBB/FigBa0NlA/L9j3/rmEGqoz0/7wA3tz3cz1xYgIo4A4HYIetodQ6bK688NJdEYCCDN5e2gbQON5oWY3fXsvtHvANZHrut/LdAgpO7FlN57TZo+AsIJvgmCWhUUj7DUZkWmVdz+UnxaugKahkdeAWdjk4xbA510MlhwG3RgBrDZfcICVOu+0e2RreyFB/S7FbTS7BzOeYS7ILHWNnpTrTxiAtQIkXg0E4U5hw+3d5/0IWRtq1gnic10+8r6EZiEm3/mQop5qQud2eXXT6Fhkw/H1SQ8cmo=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB868673.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261028144727099003)(261022075727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?zVuUWA/4g93gSHRbt5rWgBiQPTHzVqiEYtujp5b0i4ZOyGbneJpTuLczs2?=
- =?iso-8859-1?Q?4Whfc3jzmsR3RlmggE8Cmo0kS610awSNFvZVgT1jMXbHg8KJzfGBg5kzaI?=
- =?iso-8859-1?Q?nWjZlq+4GAPOYNFMaoYXua9v0Yve/xsI+vhaJYWFZ3VSs0W4EL5LjjpPal?=
- =?iso-8859-1?Q?1MC3Whui0MVJtBM+2QQkByR/ku6xU11vY7z4fkKMQha339QPlHQf5cFnMu?=
- =?iso-8859-1?Q?4S46xtle9PptGAHXzZvExpdCo08STdDZmOCwuavI1/0PLQDFvihZsHO7lO?=
- =?iso-8859-1?Q?hJWv59KWne6Nt352ifRuA0bFiKrtHtgY1JyqUxvMdcXn8ZOwiRNsx9yJ3l?=
- =?iso-8859-1?Q?HYgQ70ppWCuEiGjZ27g7gIML1G9/5HIV8f6HYd3BmuPAdSb9lQIaBEfJfc?=
- =?iso-8859-1?Q?dhK49Ocef1QZwIYNSGfDOFKZ1/6eGRv8HGRQGUvYeSovwx5HXm4z0T8K9H?=
- =?iso-8859-1?Q?/PpvJrCn/Z0dPrj30cyRkCVglSrWUGkF016xrc8gGCqbhECIrdlPvbiX8g?=
- =?iso-8859-1?Q?ZtjbYSZRJDQBzpP1vID1o3Khjz432HgJ6hiVPDo7hdtcBIG/Z2EMFHXNqH?=
- =?iso-8859-1?Q?0SVCm7PMtZitDnA9mJYXmJEg9d68mvHDoGp2h8UxXx3SIInCnvtkaip65S?=
- =?iso-8859-1?Q?lLA/t6J68rA3pojTIx80uxHPi6NkSoqX4PtR/fF1u+Ju1aBgU6dzgtqSVw?=
- =?iso-8859-1?Q?5/Qy/zbsORGPB7JGGihTElKvOSgNgmWUUX1X63iVXEX5MLR0+ZJi8X/a2a?=
- =?iso-8859-1?Q?DZr6OzCapmPW4G3HW5lKsLu+6GxhKYwvgWFWHRQviT+Otmwf1NdVYULdsU?=
- =?iso-8859-1?Q?ooCAtf1r+dGn8i7fs0sLbdoqEIWDwf7LrQZyM9BNt39eVwuOyGlZHmLoHZ?=
- =?iso-8859-1?Q?6FAgDUR/MOHsib6qIiuRAUElY2ecu/BHKcba/VMjjGmcbVMonWOKSmI8gc?=
- =?iso-8859-1?Q?hnJnfQSXHIP+EtkTsYH+tlcDiNYsLy31Cr1IR07zErbo908quFuyBHB9KL?=
- =?iso-8859-1?Q?kmw0AF1s3VqhS1Dnq2W2KVZBCuVxgmnc+SHMVyKYJ+45o2/BHHSYN4zK+t?=
- =?iso-8859-1?Q?ikwo5xs9reXSrio2oj0C6eoNjM+VTYqSTTaiywLQDd4YHWvftnRqU+GmGJ?=
- =?iso-8859-1?Q?K37o0nOMKUDfOzA58dSTLAUDOcA/Yv5g9GJD3P0JYXOulAXGgAVzTHMMDr?=
- =?iso-8859-1?Q?ydsQ24Fw7E7XJg4+czGpypUli1GgSqCkbzQpGaiBw2qnQ1j6wCGy6hjiJt?=
- =?iso-8859-1?Q?3EPvSsW6CKp57WWw26ciwhhJq05a4hGdyd9YAhlbKTXO4ULFItf7mFANew?=
- =?iso-8859-1?Q?QVsz5Bot9T/9+Vu2nGadaSl/2714iAFh6w75PCK4pGPnCatIXk19Yi6L7w?=
- =?iso-8859-1?Q?ZN82H1Xg24/KQPnPKyG4fuCNa3VSthTT1Lr2bI3xPfyf6A98/OwJYMLlO9?=
- =?iso-8859-1?Q?GjkyLtn1CZb2vt5agxwxQJbJPc1s4jjNzRd16zwnANMPGnrSGF+hzQeP8I?=
- =?iso-8859-1?Q?JHTqJWzkF/WqQBzXyks5be4nZUnLZwCb6+M/uE5jgZdH934QFsg+msY52C?=
- =?iso-8859-1?Q?EGMPReQewsO7TMN8aQb5bbBQA5QXsG2ox/LsVIEAn7Xw62MMW6pmUkoB4C?=
- =?iso-8859-1?Q?4n4UvygMG0x0f4cQxF54UVOrA6k+syy4CFcaWsuKj8leYtmbhP/xYPxY3H?=
- =?iso-8859-1?Q?a1jpEa0X1+k9NYeYJj33jh+cMBimxmKd6SKQzWxpPrcebtwi7m8OueE4n6?=
- =?iso-8859-1?Q?QqObYUPuWPhdls5PZ1r8jkBaqP+NBsSJX38KKN+cc5Mqw3Tsc+v0rhH5rZ?=
- =?iso-8859-1?Q?QKYYLZzA5OZlrfCqg4gpxbTGqyQKI2U=3D?=
-X-Exchange-RoutingPolicyChecked: OpVfrHPZCpHcU1CrpDt0RfKKCp5WP4IvuAx2GSWsS4yQK2uFn0WmsvWcCyYGDGan1f78QTmCP5EeS888D8/tS541o5NZ5k0OX9PxHshCGs5p2junI1mTFQlvoGLMQw8mE01ETyQ33LDTiAmst3oC8iWoExFOLxg1ehyVJeYgqIPDYpvegdXVFPv2h0gJnCORAEcIyRGQ8GngnRWQMgAYfLqwN3+H0zdITO6BpeM9DgW0MN+Te30j9SejP1YC4fPzy3jZLe6CCvshjwab35i1p1YeZR/fA0XnJ1vnGcuNiO/KSF2x31nJHZve1VifVDwPGnBgNfA0QRm01dJqbv1Jjg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: ccdc575e-d063-4c6d-83da-08df507ec137
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB868673.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:15:44.9445
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zAZULwS/5vNW2mUn0S8xO1OzIyrqDoIKN1d0LQixvQuPPXml9fBoouS420QiDFV9jkb1AYqM6F8AZYBnd7B2leDzY79zXdbb0utYg07DMWo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR11MB9713
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-for-upstream-lisp-v1-v3-1-5106ead913fd@free.fr>
+References: <20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr>
+In-Reply-To: <20261202-for-upstream-lisp-v1-v3-0-5106ead913fd@free.fr>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Vincent Jardin <vjardin@free.fr>, Donald Hunter <donald.hunter@gmail.com>, 
+ Nicolas Dichtel <nicolas.dichtel@6wind.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Danielle Ratson <danieller@nvidia.com>, 
+ Willem de Bruijn <willemb@google.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796220996; l=32283;
+ i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
+ bh=RIbu3QdjoDQU9ek9TTFmoG3WiN/trC2TJBAP8TXAvM0=;
+ b=08MLCAnsFdCmA6876yElVNHD32s72fjmGaYGln1xjCb3kPXAbAOpblt2PtT3YJg6FV1YM7mea
+ mRWF8nEqxFEBqupxD3TxUISQVMJtHYfqIgQ0MKISQzcSz+Hdi7r350P
+X-Developer-Key: i=vjardin@free.fr; a=ed25519;
+ pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
+X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
+ auth_id=871
+X-Original-From: Vincent Jardin <vjardin@free.fr>
+Reply-To: vjardin@free.fr
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 01:37:31PM +0100, Björn Töpel wrote:
-> A packet that AF_XDP receives in zero-copy mode over several buffers
-> keeps its shared info, the fragment list and its count, in the UMEM,
-> which userspace can write while the kernel uses it. A rewritten list
-> or count makes the kernel read and write out of bounds.
-> 
-> Patch 4 moves the shared info into the buffer pool and lets the device
-> write up to the end of each chunk. Patch 1 makes libeth count XSk
-> XDP_TX buffers one by one, as it read the shared info at a later bulk
-> flush. Patches 2 and 3 fix skb builders that relied on the old
-> tailroom: the generic one sized the skb head from the frame size, and
-> i40e, igb, igc and ixgbe read past the data.
+From: Vincent Jardin <vjardin@free.fr>
 
-The pool size doubles, 320 -> 640 bytes on x86_64 (1088 with
-MAX_SKB_FRAGS=45), but fq is ____cacheline_aligned_in_smp, so the data
-path members keep their layout. Nit: sinfo lands under "Members only
-used in the control path first", though ZC multi-buffer Rx writes it
-for every packet.
+LISP (RFC 9300) carries the packets sent to an endpoint identifier
+(EID) over UDP, to a routing locator (RLOC) of the site of that EID.
+An EID prefix and its RLOCs are a mapping, which the LISP control
+plane (RFC 9301) provides.
 
-> 
-> Sashiko found the shared info issue in its review of the AF_XDP device
-> buffer layout series [1], and the issues fixed by patches 2 and 3 in
-> its review of v1. Clément reported the issue of patch 2 earlier [2].
-> Patch 3 was reproduced on igb in QEMU; the others were not triggered
-> at runtime.
-> 
-> I tested this on mlx5 hardware, and on igb, virtio-net and veth in
-> QEMU. None of them receives multi-buffer packets in zero copy or uses
-> the generic skb builder, so i40e, ice, idpf and gve are only
-> build-tested. Intel folks, could you run your multi-buffer zero-copy
-> tests on them?
-> 
-> Also for Intel, found while auditing the drivers and not touched here:
-> ice no longer sizes its zero-copy RX buffers from the XSK pool. Commit
-> 3a4f419f7509 ("ice: drop page splitting and recycling") programmed a
-> fixed 3072 bytes, and 93f53db9f9dc ("ice: switch to Page Pool")
-> changed ice_setup_rx_ctx() to use ring->rx_buf_len, which only the
-> page pool path sets. An XSK ring gets the length of its last page pool
-> setup, 3456 bytes on 4K pages, or 0 if it never had one. With 2K
-> chunks the device can write past the chunk into the next one. I found
-> this by reading the code and did not test it.
+The data plane of a LISP router (xTR) is a tunnel device. It sends
+IPv4 and IPv6 packets with a LISP header over UDP (port 4341).
 
-Thanks for the heads-up, I noticed it too when I ran v1. I'll send an
-ice fix.
+A mapping is a route. The kernel takes the RLOC of a packet from its
+tunnel metadata, which the lightweight tunnel encapsulation of the
+route or of its nexthop provides:
+  "encap ip" for an IPv4 RLOC
+  "encap ip6" for an IPv6 one
+whatever the family of the EID prefix.
 
-> 
-> Changes in v2:
-> - Patch 1: fix the kernel-doc of struct libeth_sqe (Sashiko)
-> - New patch 2: size zero-copy skbs from the data, and copy the exact
->   length (Sashiko, Clément)
-> - New patch 3: copy the exact length in i40e, igb, igc and ixgbe
->   (Sashiko)
-> - Patch 4: set the flag on every buffer when the pool is created, and
->   again in xp_alloc() and xsk_buff_set_size(), as virtio_net clears
->   the flags of some buffers (Sashiko)
+Example:
+  ip link add lisp101 type lisp id 101 local 192.0.2.1
+  ip link set lisp101 master site up
+  ip -6 nexthop add id 1 encap ip dst 198.51.100.1 dev lisp101
+  ip route add 10.2.0.0/24 vrf site nhid 1
+  ip -6 route add 2001:db8:2::/48 vrf site nhid 1
 
-Hmm, a bit of a bummer. Now that I think about it, could we piggyback
-on the rxq mem type being MEM_TYPE_XSK_BUFF_POOL instead? The core
-already relies on it in xdp_convert_buff_to_frame(), xdp_return_buff(),
-xsk_rcv() and bpf_xdp_adjust_tail(), so the flag juggling and
-rxq->ext_sinfo would go away. ice_xmit_xdp_ring() would first have to
-take the shared info from the frame, as the buffer it builds has no
-rxq. Or would this not carry over to your provider work?
+The kernel has no map-cache and it does not resolve anything: it holds
+no state that the packets of a host create. The routes and the nexthops
+come from a control plane, in user space, as those of any other routing
+protocol. A packet without RLOC ends up dropped.
 
-> - Patch 4: publish the shared info before the buffers point to the
->   queue (Sashiko)
-> - Patch 4: update the comment in bpf_xdp_adjust_tail() (Sashiko)
-> - Drop the selftest patch, it goes to net-next once net is merged
->   (Maciej)
-> - The libeth XDP_TX completion count that Sashiko found going the
->   wrong way is older and unrelated to the shared info; Separate fix
-> 
-> v1: https://lore.kernel.org/netdev/20261127142131.3527737-1-bjorn@kernel.org/
-> 
-> [1] https://lore.kernel.org/netdev/179561567996.3135.9952128421877275714@kernel.org/
-> [2] https://lore.kernel.org/bpf/20260629072300.1664622-1-clecigne@google.com/
-> 
-> Björn Töpel (4):
->   libeth: xsk: Count each XDP_TX buffer on its own
->   xdp: Size zero-copy skbs from the data, not the frame size
->   intel: Copy the exact length of XSk packets to skbs
->   xsk: Keep the shared info of zero-copy buffers in kernel memory
-> 
->  drivers/net/ethernet/intel/i40e/i40e_xsk.c   |  3 +-
->  drivers/net/ethernet/intel/igb/igb_xsk.c     |  3 +-
->  drivers/net/ethernet/intel/igc/igc_main.c    |  3 +-
->  drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c |  3 +-
->  include/net/libeth/tx.h                      |  8 ++--
->  include/net/libeth/xdp.h                     |  9 ++++-
->  include/net/libeth/xsk.h                     |  6 ++-
->  include/net/xdp.h                            | 32 +++++++++++++---
->  include/net/xdp_sock_drv.h                   | 26 +++----------
->  include/net/xsk_buff_pool.h                  |  1 +
->  net/core/filter.c                            |  2 +-
->  net/core/xdp.c                               | 40 ++++++++++++++------
->  net/xdp/xdp_umem.c                           |  3 +-
->  net/xdp/xsk_buff_pool.c                      | 20 ++++++----
->  14 files changed, 96 insertions(+), 63 deletions(-)
-> 
-> 
-> base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
-> -- 
-> 2.56.1
-> 
+A remote site is a nexthop, shared by its EID prefixes.
+
+Signed-off-by: Vincent Jardin <vjardin@free.fr>
+---
+ MAINTAINERS                  |    6 +
+ drivers/net/Kconfig          |   19 +
+ drivers/net/Makefile         |    1 +
+ drivers/net/lisp.c           | 1047 ++++++++++++++++++++++++++++++++++++++++++
+ include/uapi/linux/if_link.h |   12 +
+ 5 files changed, 1085 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 97308edec53d..6b62bc1f45ba 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15506,6 +15506,12 @@ F:	Documentation/misc-devices/lis3lv02d.rst
+ F:	drivers/misc/lis3lv02d/
+ F:	drivers/platform/x86/hp/hp_accel.c
+ 
++LISP DATA PLANE DRIVER
++M:	Vincent Jardin <vjardin@free.fr>
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	drivers/net/lisp.c
++
+ LIST KUNIT TEST
+ M:	David Gow <david@davidgow.net>
+ L:	linux-kselftest@vger.kernel.org
+diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+index ff79c466712d..aa78fd48e77a 100644
+--- a/drivers/net/Kconfig
++++ b/drivers/net/Kconfig
+@@ -269,6 +269,25 @@ config BAREUDP
+ 	  To compile this driver as a module, choose M here: the module
+ 	  will be called bareudp.
+ 
++config LISP
++	tristate "Locator/ID Separation Protocol (LISP) data plane"
++	depends on INET
++	select NET_UDP_TUNNEL
++	select GRO_CELLS
++	select LWTUNNEL
++	help
++	  This adds the data plane of the Locator/ID Separation Protocol
++	  (LISP, RFC 9300): a tunnel device that carries the IPv4 and IPv6
++	  packets of an instance ID over UDP, to the routing locator (RLOC)
++	  that the route or the nexthop of their destination gives as a
++	  lightweight tunnel encapsulation.
++
++	  The mappings of the destinations to the RLOCs come from user space,
++	  from a LISP control plane or from the configuration.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called lisp.
++
+ config GTP
+ 	tristate "GPRS Tunneling Protocol datapath (GTP-U)"
+ 	depends on INET
+diff --git a/drivers/net/Makefile b/drivers/net/Makefile
+index 88e4c485d6b2..e7a521ac8b97 100644
+--- a/drivers/net/Makefile
++++ b/drivers/net/Makefile
+@@ -36,6 +36,7 @@ obj-$(CONFIG_VIRTIO_NET) += virtio_net.o
+ obj-$(CONFIG_VXLAN) += vxlan/
+ obj-$(CONFIG_GENEVE) += geneve.o
+ obj-$(CONFIG_BAREUDP) += bareudp.o
++obj-$(CONFIG_LISP) += lisp.o
+ obj-$(CONFIG_GTP) += gtp.o
+ obj-$(CONFIG_NLMON) += nlmon.o
+ obj-$(CONFIG_PFCP) += pfcp.o
+diff --git a/drivers/net/lisp.c b/drivers/net/lisp.c
+new file mode 100644
+index 000000000000..42c34f25f9ac
+--- /dev/null
++++ b/drivers/net/lisp.c
+@@ -0,0 +1,1047 @@
++// SPDX-License-Identifier: GPL-2.0
++/* LISP: data plane of the Locator/ID Separation Protocol, RFC 9300.
++ *
++ * Copyright (c) 2026 Vincent Jardin <vjardin@free.fr>, Free Mobile
++ */
++
++#include <linux/hash.h>
++#include <linux/icmp.h>
++#include <linux/icmpv6.h>
++#include <linux/if_arp.h>
++#include <linux/ipv6.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/netdevice.h>
++#include <linux/rculist.h>
++#include <net/dsfield.h>
++#include <net/dst_metadata.h>
++#include <net/gro_cells.h>
++#include <net/gso.h>
++#include <net/icmp.h>
++#include <net/inet_ecn.h>
++#include <net/ip6_route.h>
++#include <net/ip_tunnels.h>
++#include <net/ipv6.h>
++#include <net/l3mdev.h>
++#include <net/netns/generic.h>
++#include <net/rtnetlink.h>
++#include <net/udp_tunnel.h>
++
++/* RFC 9300, section 5.1 */
++#define LISP_UDP_PORT		4341
++
++/* RFC 9300, section 5.3 */
++struct lisphdr {
++	u8	flags;
++	u8	nonce[3];
++	__be32	iid_lsb;
++};
++
++#define LISP_F_I		0x08	/* an instance ID is present */
++#define LISP_F_KK		0x03	/* the payload is encrypted, RFC 8061 */
++#define LISP_IID_SHIFT		8
++#define LISP_IID_MAX		0xffffff
++
++#define LISP_BASE_HLEN		(sizeof(struct udphdr) + sizeof(struct lisphdr))
++#define LISP_IPV4_HLEN		(sizeof(struct iphdr) + LISP_BASE_HLEN)
++#define LISP_IPV6_HLEN		(sizeof(struct ipv6hdr) + LISP_BASE_HLEN)
++
++#define LISP_IID_HASH_BITS	10
++#define LISP_IID_HASH_SIZE	BIT(LISP_IID_HASH_BITS)
++
++static unsigned int lisp_net_id;
++
++struct lisp_net {
++	struct list_head	dev_list;
++	struct list_head	sock_list;
++	/* protects the two lists, and the devices of the sockets */
++	struct mutex		lock;
++};
++
++struct lisp_dev;
++
++/* The UDP sockets of an l3mdev, shared by the devices that use it. */
++struct lisp_sock {
++	struct sock		*sk4;
++	struct sock		*sk6;
++	struct lisp_dev __rcu	*md_dev;
++	struct list_head	list;
++	struct rcu_head		rcu;
++	int			refcnt;
++	struct hlist_head	iid_list[LISP_IID_HASH_SIZE];
++};
++
++struct lisp_dev {
++	struct hlist_node	hlist;
++	struct list_head	next;
++	struct net		*net;	/* netns of the RLOCs */
++	struct net_device	*dev;
++	struct lisp_sock __rcu	*sock;
++	struct gro_cells	gro_cells;
++	struct in6_addr		local6;
++	__be32			local;
++	u32			iid;
++	int			link;
++	bool			collect_md;
++	unsigned long		rcu_state;	/* when hlist left its chain */
++};
++
++static struct hlist_head *lisp_iid_head(struct lisp_sock *ls, u32 iid)
++{
++	return &ls->iid_list[hash_32(iid, LISP_IID_HASH_BITS)];
++}
++
++static struct lisp_dev *lisp_lookup(struct lisp_sock *ls, u32 iid)
++{
++	struct lisp_dev *lisp;
++
++	/* A device that is going down may still be walked here. */
++	hlist_for_each_entry_rcu(lisp, lisp_iid_head(ls, iid), hlist)
++		if (lisp->iid == iid && rcu_access_pointer(lisp->sock) == ls)
++			return lisp;
++
++	return rcu_dereference(ls->md_dev);
++}
++
++/* RFC 9300, section 5.3: the inner header gets the congestion indication and
++ * the DSCP of the outer header, and its TTL when that one is lower.
++ */
++static int lisp_decap_fields(struct sk_buff *skb, u8 tos, u8 ttl)
++{
++	u8 dscp = tos & ~INET_ECN_MASK;
++	struct ipv6hdr *ip6h;
++	struct iphdr *iph;
++
++	if (skb->protocol == htons(ETH_P_IP)) {
++		if (skb_ensure_writable(skb, sizeof(*iph)))
++			return -ENOMEM;
++
++		iph = ip_hdr(skb);
++		if (INET_ECN_decapsulate(skb, tos, iph->tos) > 1)
++			return -EINVAL;
++
++		ipv4_change_dsfield(iph, INET_ECN_MASK, dscp);
++		if (ttl < iph->ttl) {
++			csum_replace2(&iph->check, htons(iph->ttl << 8),
++				      htons(ttl << 8));
++			iph->ttl = ttl;
++		}
++		return 0;
++	}
++
++	if (skb_ensure_writable(skb, sizeof(*ip6h)))
++		return -ENOMEM;
++
++	ip6h = ipv6_hdr(skb);
++	if (INET_ECN_decapsulate(skb, tos, ipv6_get_dsfield(ip6h)) > 1)
++		return -EINVAL;
++
++	if (ttl >= ip6h->hop_limit &&
++	    dscp == (ipv6_get_dsfield(ip6h) & ~INET_ECN_MASK))
++		return 0;
++
++	skb_postpull_rcsum(skb, ip6h, sizeof(*ip6h));
++	ipv6_change_dsfield(ip6h, INET_ECN_MASK, dscp);
++	if (ttl < ip6h->hop_limit)
++		ip6h->hop_limit = ttl;
++	skb_postpush_rcsum(skb, ip6h, sizeof(*ip6h));
++
++	return 0;
++}
++
++static int lisp_udp_encap_recv(struct sock *sk, struct sk_buff *skb)
++{
++	unsigned short family = AF_INET6;
++	struct metadata_dst *tun_dst;
++	const struct lisphdr *lh;
++	struct lisp_sock *ls;
++	struct lisp_dev *lisp;
++	unsigned int len;
++	__be16 proto;
++	u32 iid = 0;
++	u8 tos, ttl;
++	int err;
++
++	ls = rcu_dereference_sk_user_data(sk);
++	if (!ls)
++		goto drop;
++
++	if (!pskb_may_pull(skb, LISP_BASE_HLEN + 1))
++		goto drop;
++
++	lh = (const struct lisphdr *)(udp_hdr(skb) + 1);
++	if (lh->flags & LISP_F_KK)
++		goto drop;
++
++	if (lh->flags & LISP_F_I)
++		iid = be32_to_cpu(lh->iid_lsb) >> LISP_IID_SHIFT;
++
++	lisp = lisp_lookup(ls, iid);
++	if (!lisp)
++		goto drop;
++
++	switch (*(const u8 *)(lh + 1) >> 4) {
++	case 4:
++		proto = htons(ETH_P_IP);
++		break;
++	case 6:
++		if (!ipv6_mod_enabled())
++			goto rx_dropped;
++		proto = htons(ETH_P_IPV6);
++		break;
++	default:
++		goto rx_frame_error;
++	}
++
++	if (skb->protocol == htons(ETH_P_IP)) {
++		family = AF_INET;
++		tos = ip_hdr(skb)->tos;
++		ttl = ip_hdr(skb)->ttl;
++	} else {
++		tos = ipv6_get_dsfield(ipv6_hdr(skb));
++		ttl = ipv6_hdr(skb)->hop_limit;
++	}
++
++	if (iptunnel_pull_header(skb, LISP_BASE_HLEN, proto,
++				 !net_eq(lisp->net, dev_net(lisp->dev))))
++		goto rx_dropped;
++
++	if (lisp->collect_md) {
++		IP_TUNNEL_DECLARE_FLAGS(flags) = { };
++
++		__set_bit(IP_TUNNEL_KEY_BIT, flags);
++		tun_dst = udp_tun_rx_dst(skb, family, flags,
++					 key32_to_tunnel_id(cpu_to_be32(iid)),
++					 0);
++		if (!tun_dst)
++			goto rx_dropped;
++
++		skb_dst_set(skb, &tun_dst->dst);
++	}
++
++	skb->dev = lisp->dev;
++	skb_reset_mac_header(skb);
++	skb_reset_network_header(skb);
++
++	if (!pskb_inet_may_pull(skb)) {
++		DEV_STATS_INC(lisp->dev, rx_length_errors);
++		DEV_STATS_INC(lisp->dev, rx_errors);
++		goto drop;
++	}
++
++	err = lisp_decap_fields(skb, tos, ttl);
++	if (err == -ENOMEM)
++		goto rx_dropped;
++	if (err)
++		goto rx_frame_error;
++
++	len = skb->len;
++	if (gro_cells_receive(&lisp->gro_cells, skb) == NET_RX_SUCCESS)
++		dev_dstats_rx_add(lisp->dev, len);
++
++	return 0;
++
++rx_frame_error:
++	DEV_STATS_INC(lisp->dev, rx_frame_errors);
++	DEV_STATS_INC(lisp->dev, rx_errors);
++	goto drop;
++rx_dropped:
++	dev_dstats_rx_dropped(lisp->dev);
++drop:
++	kfree_skb(skb);
++	return 0;
++}
++
++static int lisp_udp_encap_err_lookup(struct sock *sk, struct sk_buff *skb)
++{
++	return 0;
++}
++
++static struct sock *lisp_udp_sock(struct net *net, int ifindex,
++				  unsigned short family, struct lisp_sock *ls)
++{
++	struct udp_tunnel_sock_cfg tunnel_cfg = { };
++	struct udp_port_cfg udp_conf = { };
++	struct socket *sock;
++	int err;
++
++	udp_conf.family = family;
++	udp_conf.ipv6_v6only = family == AF_INET6;
++	udp_conf.local_udp_port = htons(LISP_UDP_PORT);
++	udp_conf.bind_ifindex = ifindex;
++
++	err = udp_sock_create(net, &udp_conf, &sock);
++	if (err < 0)
++		return ERR_PTR(err);
++
++	udp_allow_gso(sock->sk);
++
++	tunnel_cfg.sk_user_data = ls;
++	tunnel_cfg.encap_type = 1;
++	tunnel_cfg.encap_rcv = lisp_udp_encap_recv;
++	tunnel_cfg.encap_err_lookup = lisp_udp_encap_err_lookup;
++	setup_udp_tunnel_sock(net, sock->sk, &tunnel_cfg);
++
++	return sock->sk;
++}
++
++static void lisp_sock_release(struct lisp_sock *ls)
++{
++	udp_tunnel_sock_release(ls->sk4);
++	if (ls->sk6)
++		udp_tunnel_sock_release(ls->sk6);
++	kfree_rcu(ls, rcu);
++}
++
++/* A socket per family, as vxlan and geneve have: an IPv6 socket only takes
++ * the IPv4 packets too when net.ipv6.bindv6only allows it.
++ */
++static struct lisp_sock *lisp_sock_create(struct net *net, int ifindex)
++{
++	struct lisp_sock *ls;
++	struct sock *sk;
++
++	ls = kzalloc_obj(*ls);
++	if (!ls)
++		return ERR_PTR(-ENOMEM);
++
++	ls->refcnt = 1;
++
++	sk = lisp_udp_sock(net, ifindex, AF_INET, ls);
++	if (IS_ERR(sk)) {
++		kfree(ls);
++		return ERR_CAST(sk);
++	}
++	ls->sk4 = sk;
++
++	if (!ipv6_mod_enabled())
++		return ls;
++
++	sk = lisp_udp_sock(net, ifindex, AF_INET6, ls);
++	if (IS_ERR(sk)) {
++		lisp_sock_release(ls);
++		return ERR_CAST(sk);
++	}
++	ls->sk6 = sk;
++
++	return ls;
++}
++
++static bool lisp_sock_busy(struct lisp_sock *ls, const struct lisp_dev *lisp)
++{
++	const struct lisp_dev *tmp;
++
++	if (lisp->collect_md)
++		return rcu_access_pointer(ls->md_dev);
++
++	hlist_for_each_entry(tmp, lisp_iid_head(ls, lisp->iid), hlist)
++		if (tmp->iid == lisp->iid)
++			return true;
++
++	return false;
++}
++
++/* The l3mdev of the RLOCs: the link, or the one that the link is in. */
++static int lisp_l3mdev(const struct lisp_dev *lisp)
++{
++	if (!lisp->link)
++		return 0;
++
++	return l3mdev_master_upper_ifindex_by_index(lisp->net, lisp->link);
++}
++
++static int lisp_open(struct net_device *dev)
++{
++	struct lisp_dev *lisp = netdev_priv(dev);
++	struct lisp_sock *ls, *found = NULL;
++	struct lisp_net *ln;
++	int ifindex;
++	int err = 0;
++
++	ifindex = lisp_l3mdev(lisp);
++
++	if (!lisp->collect_md && !poll_state_synchronize_rcu(lisp->rcu_state))
++		synchronize_net();
++
++	ln = net_generic(lisp->net, lisp_net_id);
++	mutex_lock(&ln->lock);
++
++	list_for_each_entry(ls, &ln->sock_list, list) {
++		if (ls->sk4->sk_bound_dev_if == ifindex) {
++			found = ls;
++			break;
++		}
++	}
++
++	if (found) {
++		if (lisp_sock_busy(found, lisp)) {
++			err = -EBUSY;
++			goto unlock;
++		}
++		found->refcnt++;
++	} else {
++		found = lisp_sock_create(lisp->net, ifindex);
++		if (IS_ERR(found)) {
++			err = PTR_ERR(found);
++			goto unlock;
++		}
++		list_add(&found->list, &ln->sock_list);
++	}
++
++	rcu_assign_pointer(lisp->sock, found);
++	if (lisp->collect_md)
++		rcu_assign_pointer(found->md_dev, lisp);
++	else
++		hlist_add_head_rcu(&lisp->hlist,
++				   lisp_iid_head(found, lisp->iid));
++
++unlock:
++	mutex_unlock(&ln->lock);
++	return err;
++}
++
++static int lisp_stop(struct net_device *dev)
++{
++	struct lisp_dev *lisp = netdev_priv(dev);
++	struct lisp_sock *ls;
++	struct lisp_net *ln;
++
++	ln = net_generic(lisp->net, lisp_net_id);
++	mutex_lock(&ln->lock);
++
++	ls = rcu_dereference_protected(lisp->sock, lockdep_is_held(&ln->lock));
++	RCU_INIT_POINTER(lisp->sock, NULL);
++	if (lisp->collect_md) {
++		RCU_INIT_POINTER(ls->md_dev, NULL);
++	} else {
++		hlist_del_init_rcu(&lisp->hlist);
++		lisp->rcu_state = start_poll_synchronize_rcu();
++	}
++
++	if (--ls->refcnt) {
++		mutex_unlock(&ln->lock);
++		return 0;
++	}
++
++	list_del(&ls->list);
++	mutex_unlock(&ln->lock);
++
++	lisp_sock_release(ls);
++
++	return 0;
++}
++
++/* RFC 9300, section 7.2: the sender of a packet that does not fit the path to
++ * the RLOC is told what fits, whatever its DF bit. It cannot be told less
++ * than the minimum MTU of its protocol: what is not larger is then sent in
++ * an outer packet that may be fragmented.
++ */
++static int lisp_check_pmtu(struct sk_buff *skb, const struct dst_entry *dst,
++			   unsigned int hlen, bool *frag)
++{
++	int min_mtu = skb->protocol == htons(ETH_P_IPV6) ? IPV6_MIN_MTU :
++							   IPV4_MIN_MTU;
++	int room = dst_mtu(dst) - hlen;
++	u32 mtu = max(room, min_mtu);
++
++	*frag = room < min_mtu;
++
++	if (skb_is_gso(skb) ? skb_gso_validate_network_len(skb, mtu) :
++			      skb->len <= mtu)
++		return 0;
++
++	skb_dst_update_pmtu_no_confirm(skb, mtu);
++
++	if (skb->protocol == htons(ETH_P_IP))
++		icmp_ndo_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED,
++			      htonl(mtu));
++	else
++		icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
++
++	return -EMSGSIZE;
++}
++
++/* RFC 9300, section 5.3: the outer header gets the DSCP and the TTL of the
++ * inner header, unless the tunnel metadata sets them.
++ */
++static u8 lisp_encap_dsfield(const struct sk_buff *skb,
++			     const struct ip_tunnel_key *key)
++{
++	return key->tos ? : ip_tunnel_get_dsfield(ip_hdr(skb), skb);
++}
++
++static void lisp_encap_fields(const struct sk_buff *skb,
++			      const struct ip_tunnel_key *key, u8 dsfield,
++			      u8 *tos, u8 *ttl)
++{
++	const struct iphdr *iph = ip_hdr(skb);
++
++	*tos = ip_tunnel_ecn_encap(dsfield, iph, skb);
++	*ttl = key->ttl ? : ip_tunnel_get_ttl(iph, skb);
++}
++
++/* The route to the RLOC is the one of the DSCP of the outer header. The one
++ * that the encapsulation caches was looked up with its own DSCP.
++ */
++static struct dst_cache *lisp_dst_cache(const struct sk_buff *skb,
++					const struct ip_tunnel_info *info,
++					u8 dsfield)
++{
++	if (((dsfield ^ info->key.tos) & ~INET_ECN_MASK) ||
++	    !ip_tunnel_dst_cache_usable(skb, info))
++		return NULL;
++
++	return (struct dst_cache *)&info->dst_cache;
++}
++
++static int lisp_build_skb(struct sk_buff *skb, const struct dst_entry *dst,
++			  unsigned int hlen, u32 iid, bool udp_sum)
++{
++	struct lisphdr *lh;
++	int err;
++
++	err = skb_cow_head(skb, LL_RESERVED_SPACE(dst_dev(dst)) +
++			   dst->header_len + hlen);
++	if (unlikely(err))
++		return err;
++
++	err = udp_tunnel_handle_offloads(skb, udp_sum);
++	if (err)
++		return err;
++
++	lh = __skb_push(skb, sizeof(*lh));
++	memset(lh, 0, sizeof(*lh));
++	if (iid) {
++		lh->flags = LISP_F_I;
++		lh->iid_lsb = cpu_to_be32(iid << LISP_IID_SHIFT);
++	}
++	skb_set_inner_protocol(skb, skb->protocol);
++
++	return 0;
++}
++
++static int lisp_xmit_skb(struct sk_buff *skb, struct net_device *dev,
++			 struct sock *sk, const struct ip_tunnel_info *info,
++			 u32 iid)
++{
++	bool udp_sum = test_bit(IP_TUNNEL_CSUM_BIT, info->key.tun_flags);
++	const struct lisp_dev *lisp = netdev_priv(dev);
++	bool xnet = !net_eq(lisp->net, dev_net(dev));
++	const struct ip_tunnel_key *key = &info->key;
++	u8 dsfield = lisp_encap_dsfield(skb, key);
++	struct ip_tunnel_key local_key;
++	struct rtable *rt;
++	__be16 sport;
++	__be32 saddr;
++	u8 tos, ttl;
++	bool frag;
++	int err;
++
++	if (!key->u.ipv4.src && lisp->local) {
++		local_key = *key;
++		local_key.u.ipv4.src = lisp->local;
++		key = &local_key;
++	}
++
++	sport = udp_flow_src_port(lisp->net, skb, 0, 0, false);
++	rt = udp_tunnel_dst_lookup(skb, dev, lisp->net, lisp->link, &saddr,
++				   key, sport, htons(LISP_UDP_PORT), dsfield,
++				   lisp_dst_cache(skb, info, dsfield));
++	if (IS_ERR(rt))
++		return PTR_ERR(rt);
++
++	err = lisp_check_pmtu(skb, &rt->dst, LISP_IPV4_HLEN, &frag);
++	if (err)
++		goto free_dst;
++
++	lisp_encap_fields(skb, key, dsfield, &tos, &ttl);
++	skb_scrub_packet(skb, xnet);
++
++	err = lisp_build_skb(skb, &rt->dst, LISP_IPV4_HLEN, iid, udp_sum);
++	if (err)
++		goto free_dst;
++
++	udp_tunnel_xmit_skb(rt, sk, skb, saddr, key->u.ipv4.dst, tos, ttl,
++			    frag ? 0 : htons(IP_DF), sport,
++			    htons(LISP_UDP_PORT), xnet, !udp_sum, 0);
++	return 0;
++
++free_dst:
++	dst_release(&rt->dst);
++	return err;
++}
++
++static int lisp6_xmit_skb(struct sk_buff *skb, struct net_device *dev,
++			  struct sock *sk, const struct ip_tunnel_info *info,
++			  u32 iid)
++{
++	bool udp_sum = test_bit(IP_TUNNEL_CSUM_BIT, info->key.tun_flags);
++	const struct lisp_dev *lisp = netdev_priv(dev);
++	bool xnet = !net_eq(lisp->net, dev_net(dev));
++	const struct ip_tunnel_key *key = &info->key;
++	u8 dsfield = lisp_encap_dsfield(skb, key);
++	struct ip_tunnel_key local_key;
++	struct dst_entry *dst;
++	struct in6_addr saddr;
++	__be16 sport;
++	u8 tos, ttl;
++	bool frag;
++	int err;
++
++	if (ipv6_addr_any(&key->u.ipv6.src) && !ipv6_addr_any(&lisp->local6)) {
++		local_key = *key;
++		local_key.u.ipv6.src = lisp->local6;
++		key = &local_key;
++	}
++
++	sport = udp_flow_src_port(lisp->net, skb, 0, 0, false);
++	dst = udp_tunnel6_dst_lookup(skb, dev, lisp->net, sk, lisp->link,
++				     &saddr, key, sport, htons(LISP_UDP_PORT),
++				     dsfield,
++				     lisp_dst_cache(skb, info, dsfield));
++	if (IS_ERR(dst))
++		return PTR_ERR(dst);
++
++	err = lisp_check_pmtu(skb, dst, LISP_IPV6_HLEN, &frag);
++	if (err)
++		goto free_dst;
++
++	lisp_encap_fields(skb, key, dsfield, &tos, &ttl);
++	skb_scrub_packet(skb, xnet);
++
++	err = lisp_build_skb(skb, dst, LISP_IPV6_HLEN, iid, udp_sum);
++	if (err)
++		goto free_dst;
++
++	skb->ignore_df = frag;
++	udp_tunnel6_xmit_skb(dst, sk, skb, dev, &saddr, &key->u.ipv6.dst, tos,
++			     ttl, key->label, sport, htons(LISP_UDP_PORT),
++			     !udp_sum, 0);
++	return 0;
++
++free_dst:
++	dst_release(dst);
++	return err;
++}
++
++static netdev_tx_t lisp_xmit(struct sk_buff *skb, struct net_device *dev)
++{
++	const struct ip_tunnel_info *info = skb_tunnel_info(skb);
++	const struct lisp_dev *lisp = netdev_priv(dev);
++	const struct lisp_sock *ls;
++	u32 iid = lisp->iid;
++	int err = -EINVAL;
++
++	if (skb->protocol != htons(ETH_P_IP) &&
++	    (skb->protocol != htons(ETH_P_IPV6) || !ipv6_mod_enabled()))
++		goto tx_error;
++
++	if (!pskb_inet_may_pull(skb))
++		goto tx_error;
++
++	if (unlikely(!info || !(info->mode & IP_TUNNEL_INFO_TX)))
++		goto tx_error;
++
++	if (lisp->collect_md) {
++		u64 tun_id = be64_to_cpu(info->key.tun_id);
++
++		if (tun_id > LISP_IID_MAX)
++			goto tx_error;
++		iid = tun_id;
++	}
++
++	rcu_read_lock();
++	ls = rcu_dereference(lisp->sock);
++	if (!ls)
++		err = -ESHUTDOWN;
++	else if (ip_tunnel_info_af(info) == AF_INET)
++		err = lisp_xmit_skb(skb, dev, ls->sk4, info, iid);
++	else if (IS_ENABLED(CONFIG_IPV6) && ls->sk6)
++		err = lisp6_xmit_skb(skb, dev, ls->sk6, info, iid);
++	else
++		err = -EAFNOSUPPORT;
++	rcu_read_unlock();
++
++	if (likely(!err))
++		return NETDEV_TX_OK;
++
++tx_error:
++	dev_kfree_skb(skb);
++
++	if (err == -ELOOP)
++		DEV_STATS_INC(dev, collisions);
++	else if (err == -ENETUNREACH)
++		DEV_STATS_INC(dev, tx_carrier_errors);
++
++	DEV_STATS_INC(dev, tx_errors);
++	return NETDEV_TX_OK;
++}
++
++static int lisp_init(struct net_device *dev)
++{
++	struct lisp_dev *lisp = netdev_priv(dev);
++	int err;
++
++	err = gro_cells_init(&lisp->gro_cells, dev);
++	if (err)
++		return err;
++
++	netdev_lockdep_set_classes(dev);
++	return 0;
++}
++
++static void lisp_uninit(struct net_device *dev)
++{
++	struct lisp_dev *lisp = netdev_priv(dev);
++
++	gro_cells_destroy(&lisp->gro_cells);
++}
++
++static int lisp_get_iflink(const struct net_device *dev)
++{
++	const struct lisp_dev *lisp = netdev_priv(dev);
++
++	return lisp->link ? : READ_ONCE(dev->ifindex);
++}
++
++static const struct net_device_ops lisp_netdev_ops = {
++	.ndo_init		= lisp_init,
++	.ndo_uninit		= lisp_uninit,
++	.ndo_open		= lisp_open,
++	.ndo_stop		= lisp_stop,
++	.ndo_start_xmit		= lisp_xmit,
++	.ndo_get_iflink		= lisp_get_iflink,
++};
++
++static const struct device_type lisp_type = {
++	.name = "lisp",
++};
++
++static void lisp_setup(struct net_device *dev)
++{
++	dev->netdev_ops = &lisp_netdev_ops;
++	dev->needs_free_netdev = true;
++	SET_NETDEV_DEVTYPE(dev, &lisp_type);
++
++	dev->features |= NETIF_F_SG | NETIF_F_HW_CSUM | NETIF_F_FRAGLIST;
++	dev->features |= NETIF_F_RXCSUM;
++	dev->features |= NETIF_F_GSO_SOFTWARE;
++	dev->hw_features |= NETIF_F_SG | NETIF_F_HW_CSUM | NETIF_F_FRAGLIST;
++	dev->hw_features |= NETIF_F_RXCSUM;
++	dev->hw_features |= NETIF_F_GSO_SOFTWARE;
++
++	dev->type = ARPHRD_NONE;
++	dev->hard_header_len = 0;
++	dev->addr_len = 0;
++	dev->needed_headroom = LL_MAX_HEADER + LISP_IPV6_HLEN;
++	dev->mtu = ETH_DATA_LEN - LISP_IPV6_HLEN;
++	dev->min_mtu = IPV4_MIN_MTU;
++	dev->max_mtu = IP_MAX_MTU - LISP_IPV4_HLEN;
++	dev->flags = IFF_POINTOPOINT | IFF_NOARP;
++	dev->priv_flags |= IFF_NO_QUEUE;
++	dev->lltx = true;
++	dev->pcpu_stat_type = NETDEV_PCPU_STAT_DSTATS;
++
++	netif_keep_dst(dev);
++	netif_set_tso_max_size(dev, GSO_MAX_SIZE);
++}
++
++static const struct netlink_range_validation lisp_iid_range = {
++	.max = LISP_IID_MAX,
++};
++
++static const struct nla_policy lisp_policy[IFLA_LISP_MAX + 1] = {
++	[IFLA_LISP_UNSPEC]		= { .strict_start_type = IFLA_LISP_ID },
++	[IFLA_LISP_ID]			=
++		NLA_POLICY_FULL_RANGE(NLA_U32, &lisp_iid_range),
++	[IFLA_LISP_COLLECT_METADATA]	= { .type = NLA_FLAG },
++	[IFLA_LISP_LOCAL]		= { .type = NLA_BE32 },
++	[IFLA_LISP_LOCAL6]		=
++		NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr)),
++};
++
++static int lisp_validate(struct nlattr *tb[], struct nlattr *data[],
++			 struct netlink_ext_ack *extack)
++{
++	if (!data)
++		return 0;
++
++	if (data[IFLA_LISP_LOCAL]) {
++		__be32 addr = nla_get_in_addr(data[IFLA_LISP_LOCAL]);
++
++		if (ipv4_is_zeronet(addr) || ipv4_is_multicast(addr) ||
++		    ipv4_is_lbcast(addr)) {
++			NL_SET_ERR_MSG_ATTR(extack, data[IFLA_LISP_LOCAL],
++					    "The local RLOC is not a unicast address");
++			return -EINVAL;
++		}
++	}
++
++	if (data[IFLA_LISP_LOCAL6]) {
++		struct in6_addr addr;
++
++		if (!ipv6_mod_enabled()) {
++			NL_SET_ERR_MSG_ATTR(extack, data[IFLA_LISP_LOCAL6],
++					    "IPv6 support not enabled in the kernel");
++			return -EPFNOSUPPORT;
++		}
++
++		addr = nla_get_in6_addr(data[IFLA_LISP_LOCAL6]);
++		if (ipv6_addr_type(&addr) != IPV6_ADDR_UNICAST) {
++			NL_SET_ERR_MSG_ATTR(extack, data[IFLA_LISP_LOCAL6],
++					    "The local RLOC is not a global unicast address");
++			return -EINVAL;
++		}
++	}
++
++	return 0;
++}
++
++static int lisp_newlink(struct net_device *dev,
++			struct rtnl_newlink_params *params,
++			struct netlink_ext_ack *extack)
++{
++	struct net *link_net = rtnl_newlink_link_net(params);
++	struct lisp_net *ln = net_generic(link_net, lisp_net_id);
++	struct lisp_dev *lisp = netdev_priv(dev);
++	struct nlattr **data = params->data;
++	struct nlattr **tb = params->tb;
++	const struct lisp_dev *tmp;
++	int ifindex;
++	int err;
++
++	if (!data ||
++	    !data[IFLA_LISP_ID] == !data[IFLA_LISP_COLLECT_METADATA]) {
++		NL_SET_ERR_MSG(extack,
++			       "Either an instance ID or the collection of metadata is required");
++		return -EINVAL;
++	}
++
++	lisp->net = link_net;
++	lisp->dev = dev;
++	INIT_LIST_HEAD(&lisp->next);
++	lisp->rcu_state = get_completed_synchronize_rcu();
++
++	lisp->collect_md = nla_get_flag(data[IFLA_LISP_COLLECT_METADATA]);
++	lisp->iid = nla_get_u32_default(data[IFLA_LISP_ID], 0);
++	lisp->local = nla_get_in_addr_default(data[IFLA_LISP_LOCAL], 0);
++	if (data[IFLA_LISP_LOCAL6])
++		lisp->local6 = nla_get_in6_addr(data[IFLA_LISP_LOCAL6]);
++
++	if (tb[IFLA_LINK]) {
++		lisp->link = nla_get_u32(tb[IFLA_LINK]);
++		if (!__dev_get_by_index(link_net, lisp->link)) {
++			NL_SET_BAD_ATTR(extack, tb[IFLA_LINK]);
++			return -ENODEV;
++		}
++	}
++
++	ifindex = lisp_l3mdev(lisp);
++	mutex_lock(&ln->lock);
++	list_for_each_entry(tmp, &ln->dev_list, next) {
++		if (lisp_l3mdev(tmp) != ifindex ||
++		    tmp->collect_md != lisp->collect_md)
++			continue;
++
++		if (lisp->collect_md) {
++			mutex_unlock(&ln->lock);
++			NL_SET_ERR_MSG(extack,
++				       "A LISP device already collects the metadata of these RLOCs");
++			return -EEXIST;
++		}
++		if (tmp->iid == lisp->iid) {
++			mutex_unlock(&ln->lock);
++			NL_SET_ERR_MSG(extack,
++				       "A LISP device already has this instance ID for these RLOCs");
++			return -EEXIST;
++		}
++	}
++	mutex_unlock(&ln->lock);
++
++	err = register_netdevice(dev);
++	if (err)
++		return err;
++
++	mutex_lock(&ln->lock);
++	list_add(&lisp->next, &ln->dev_list);
++	mutex_unlock(&ln->lock);
++
++	return 0;
++}
++
++static void lisp_dellink(struct net_device *dev, struct list_head *head)
++{
++	struct lisp_dev *lisp = netdev_priv(dev);
++	struct lisp_net *ln = net_generic(lisp->net, lisp_net_id);
++
++	mutex_lock(&ln->lock);
++	if (!list_empty(&lisp->next)) {
++		list_del_init(&lisp->next);
++		unregister_netdevice_queue_net(dev_net(dev), dev, head);
++	}
++	mutex_unlock(&ln->lock);
++}
++
++static size_t lisp_get_size(const struct net_device *dev)
++{
++	return nla_total_size(sizeof(u32)) +		/* IFLA_LISP_ID */
++	       nla_total_size(0) +	/* IFLA_LISP_COLLECT_METADATA */
++	       nla_total_size(sizeof(struct in_addr)) +	/* IFLA_LISP_LOCAL */
++	       nla_total_size(sizeof(struct in6_addr));	/* IFLA_LISP_LOCAL6 */
++}
++
++static int lisp_fill_info(struct sk_buff *skb, const struct net_device *dev)
++{
++	const struct lisp_dev *lisp = netdev_priv(dev);
++
++	if (lisp->collect_md) {
++		if (nla_put_flag(skb, IFLA_LISP_COLLECT_METADATA))
++			return -EMSGSIZE;
++	} else if (nla_put_u32(skb, IFLA_LISP_ID, lisp->iid)) {
++		return -EMSGSIZE;
++	}
++
++	if (lisp->local &&
++	    nla_put_in_addr(skb, IFLA_LISP_LOCAL, lisp->local))
++		return -EMSGSIZE;
++
++	if (!ipv6_addr_any(&lisp->local6) &&
++	    nla_put_in6_addr(skb, IFLA_LISP_LOCAL6, &lisp->local6))
++		return -EMSGSIZE;
++
++	return 0;
++}
++
++static struct net *lisp_get_link_net(const struct net_device *dev)
++{
++	const struct lisp_dev *lisp = netdev_priv(dev);
++
++	return lisp->net;
++}
++
++static struct rtnl_link_ops lisp_link_ops __read_mostly = {
++	.kind		= "lisp",
++	.maxtype	= IFLA_LISP_MAX,
++	.policy		= lisp_policy,
++	.priv_size	= sizeof(struct lisp_dev),
++	.setup		= lisp_setup,
++	.validate	= lisp_validate,
++	.newlink	= lisp_newlink,
++	.dellink	= lisp_dellink,
++	.get_size	= lisp_get_size,
++	.fill_info	= lisp_fill_info,
++	.get_link_net	= lisp_get_link_net,
++};
++
++static __net_init int lisp_init_net(struct net *net)
++{
++	struct lisp_net *ln = net_generic(net, lisp_net_id);
++
++	INIT_LIST_HEAD(&ln->dev_list);
++	INIT_LIST_HEAD(&ln->sock_list);
++	mutex_init(&ln->lock);
++
++	return 0;
++}
++
++static void __net_exit lisp_exit_rtnl_net(struct net *net,
++					  struct list_head *dev_kill_list)
++{
++	struct lisp_net *ln = net_generic(net, lisp_net_id);
++	struct lisp_dev *lisp, *next;
++
++	mutex_lock(&ln->lock);
++	list_for_each_entry_safe(lisp, next, &ln->dev_list, next) {
++		list_del_init(&lisp->next);
++		unregister_netdevice_queue_net(net, lisp->dev, dev_kill_list);
++	}
++	mutex_unlock(&ln->lock);
++}
++
++static void __net_exit lisp_exit_net(struct net *net)
++{
++	struct lisp_net *ln = net_generic(net, lisp_net_id);
++
++	WARN_ON_ONCE(!list_empty(&ln->dev_list));
++	WARN_ON_ONCE(!list_empty(&ln->sock_list));
++}
++
++static int lisp_netdevice_event(struct notifier_block *nb, unsigned long event,
++				void *ptr)
++{
++	struct net_device *link = netdev_notifier_info_to_dev(ptr);
++	struct net *net = dev_net(link);
++	struct lisp_dev *lisp, *next;
++	struct lisp_net *ln;
++	LIST_HEAD(kill);
++
++	if (event != NETDEV_UNREGISTER)
++		return NOTIFY_DONE;
++
++	ln = net_generic(net, lisp_net_id);
++	mutex_lock(&ln->lock);
++	list_for_each_entry_safe(lisp, next, &ln->dev_list, next) {
++		if (lisp->link != link->ifindex)
++			continue;
++
++		list_del_init(&lisp->next);
++		unregister_netdevice_queue_net(net, lisp->dev, &kill);
++	}
++	mutex_unlock(&ln->lock);
++
++	unregister_netdevice_many(&kill);
++
++	return NOTIFY_DONE;
++}
++
++static struct notifier_block lisp_notifier_block __read_mostly = {
++	.notifier_call = lisp_netdevice_event,
++};
++
++static struct pernet_operations lisp_net_ops = {
++	.init		= lisp_init_net,
++	.exit_rtnl	= lisp_exit_rtnl_net,
++	.exit		= lisp_exit_net,
++	.id		= &lisp_net_id,
++	.size		= sizeof(struct lisp_net),
++};
++
++static int __init lisp_init_module(void)
++{
++	int err;
++
++	err = register_pernet_subsys(&lisp_net_ops);
++	if (err)
++		return err;
++
++	err = register_netdevice_notifier(&lisp_notifier_block);
++	if (err)
++		goto unregister_pernet;
++
++	err = rtnl_link_register(&lisp_link_ops);
++	if (err)
++		goto unregister_notifier;
++
++	return 0;
++
++unregister_notifier:
++	unregister_netdevice_notifier(&lisp_notifier_block);
++unregister_pernet:
++	unregister_pernet_subsys(&lisp_net_ops);
++	return err;
++}
++late_initcall(lisp_init_module);
++
++static void __exit lisp_cleanup_module(void)
++{
++	rtnl_link_unregister(&lisp_link_ops);
++	unregister_netdevice_notifier(&lisp_notifier_block);
++	unregister_pernet_subsys(&lisp_net_ops);
++}
++module_exit(lisp_cleanup_module);
++
++MODULE_ALIAS_RTNL_LINK("lisp");
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Vincent Jardin <vjardin@free.fr>");
++MODULE_DESCRIPTION("Data plane of the Locator/ID Separation Protocol (LISP)");
+diff --git a/include/uapi/linux/if_link.h b/include/uapi/linux/if_link.h
+index 245b36204525..f64399ea9d54 100644
+--- a/include/uapi/linux/if_link.h
++++ b/include/uapi/linux/if_link.h
+@@ -1538,6 +1538,18 @@ enum {
+ 
+ #define IFLA_BAREUDP_MAX (__IFLA_BAREUDP_MAX - 1)
+ 
++/* LISP section */
++enum {
++	IFLA_LISP_UNSPEC,
++	IFLA_LISP_ID,
++	IFLA_LISP_COLLECT_METADATA,
++	IFLA_LISP_LOCAL,
++	IFLA_LISP_LOCAL6,
++	__IFLA_LISP_MAX
++};
++
++#define IFLA_LISP_MAX (__IFLA_LISP_MAX - 1)
++
+ /* PPP section */
+ enum {
+ 	IFLA_PPP_UNSPEC,
+
+-- 
+2.43.0
+
+
