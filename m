@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.247
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201231;
-	b=CsKljmVvr4TJrm8ppmG3ZYJAiPDQItK69F1Q8exJyudrg1ZuPX3sargPfplLz7V4CUrO
-	 ccf3xPxzLTRZYfUEcYf604aAHh9sluziaGJJPRPZCaOgtv3tUDG9UWfQnDJDW5YM/J0eV
-	 N8geBxvLWihtVcG1iqG2dhW7aj6HyTzPQ9VxbacfIswthzFnINLgaQl6qCajf9GQxjYp1
-	 ouFucaZEpy24iRBgGqbaomv4KwR5ZqeoVmyjSurHdATDEBVuj113hGxisNseK++xyOCWZ
-	 FJn5e/EcaU2aUYTuUMXX+EYKBk5/SFhPegh8BWPkgf1ZUAG+4x/Kzakob7KC1CcHfnQ==
+	t=1796201237;
+	b=UCiyECvbuqrMG/wQysuPCmgbaePsWluLoquN4WUUIuE+pNMxZjb7IhlRja4bEZJSxNMi
+	 /gJts0/LuH52NS4Hy5sKv2eKJ9NBq/rC1o74/jy1w7AbztOLeKR8tWboWi5JB9OQpd7zj
+	 NqrUZkrFhXnQ5XJkw1N6Slw3CRysCoFevPxopd9mTZMVQsMxZpurTvztimgvWvI+xwi55
+	 GhQSG0Eygwrup8KrH/HxwFQTN4fol4f0Cmmk+7TdpRSsDLe7frmjVqybWFQ/Nk+EFji86
+	 RzWxLcfwAku0e44jR9phARnobJpSNJ0M1OcBo9Lw7tBxGjEsSeC1UrAouogj1EYB/qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201231;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=avR2rJ/bR9/YXe3hCNiXDDixQMOEO4SR/eaFDUyKjvs=;
-	b=Okrf984zcvuLzaHpxbfTqijENZ9VmHEm+JX96lVdo5Du+oNwo3iXcHbX8jOYVMri6MVF
-	 3zb9Pdfbd2+h5SZC+qb20aq9AWrW4w1zACs6KJMyiodQrfRywaB3ZCHaIAPgu0xkFmdp9
-	 40qBJmEJOJl5D6tWKAH8du2WQQCtaOyRTcUU68CW4y0tl0gJjdI5ZLJ7gVtPgbtprRA/x
-	 ID+PUd7Txbvx6NZcDnzDd1kPhyZ1N9qib5rIBsIz7MMZ3COAkEh6KLMObLLiWKi3lXmTN
-	 zX6uPvaMIGjRyJJSxq1mWqaVoXQUIz/SCt3C7W93vIP5iKS0tDhb00+YW7prKano+uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201237;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=A6xkkr5+t/7+ZOpY+ZbKysnRRJFCDEx9LylGKWPpUso=;
+	b=30urz9Xx3s3rgzJ/kSGmcFtcqDXhV1qmPBqg6DoEysPi3SQOzkd4kvjBaC3AzbXd/ecx
+	 DCeepHBzxKtu/7uvQKCdrBZ+vdzIPfvDVDgkNf/FGQlTRYzr0+szcT7TmEwe3EixWT3k/
+	 1GeglmTd4vPunGbUjfV8sBgxqu3gOb4XdjKP4Hts+Bx9RDxkcaoIzr636T94X7vpPSsQ4
+	 4Qf7fScMODw7bNAAY0CIXYrsJfpcA5PtT6JSgGXW+n77LqMQrWrHh7D3lF55MLhKz+fnq
+	 v87CS/eHw2LtO0nRi/WG1UcPD1HWG55dpyZQTechI8bIgmVUqgvk29iTyl9lORn3ceA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIGzXEu9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eb8hspya;
+	arc=none smtp.remote-ip=91.218.175.247
+Received: from mta0.migadu.com (out-247.mta0.migadu.com [91.218.175.247])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A908B606A331
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:47:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72EC0606A331
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:47:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72EC0606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIGzXEu9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 236351F0089C;
-	Wed,  2 Dec 2026 08:47:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201230;
-	bh=avR2rJ/bR9/YXe3hCNiXDDixQMOEO4SR/eaFDUyKjvs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AIGzXEu9awc+wC8kel5x9d3nqmEJsgHO3i0zQCzirJyjRvGvqtD9tP+5c8q7aOvpf
-	 bQu3dkgi62lqhUrRjS+QSBDzb025XvGA203d0GTXB3QVLkpORtQnah3bjrxGDvOH9H
-	 FgPhBAOtS0ptSENdLbwqgpehSUXe1mOHy5bdk8VdrGVTGJOSRwlM2U5el99yFyBuJr
-	 gYps5pbszs/m3RfaQUT5ykw7EArE263Co10+eXrgJGc2CyC96uWceZskqs018Coi1e
-	 3z7Va6SFcsVAfrF0BQnLFspEbieyl4lsWDa5k890ExSPHuJ/MmKzo4WlD5CGp20gTA
-	 k5QIkmJqQu+mg==
-Date: Wed, 2 Dec 2026 10:47:04 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Amir Hosseini <me@amir.fyi>
-Cc: akpm@linux-foundation.org, edumazet@kernel.org, davem@davemloft.net,
-	brauner@kernel.org, muchun.song@linux.dev, linux-mm@kvack.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH] mm/mm_init: don't shrink large system hash tables below
- low_limit
-Message-ID: <aw_bCJZhudF59_HQ@kernel.org>
-References: <aw7fxwCeHX5jFYW1@kernel.org>
- <20261201182438.2672909-1-me@amir.fyi>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eb8hspya
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=NUMWxTALBins7pjr+sPhTYOlZg1C16/F6RrPMKS10Qg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796201231; v=1; x=1796806031;
+ b=eb8hspyaRVtio88qDwJjvPwjX+naPbPCzCzzUZzDfDEIJSZT9Nov5ky71a3vWkMfDNitnnm5
+ ULCAzTT9+Kp9w5N3EJ/lFLexn7r05oeOdTYGLPdOIC2C0KLKBHvsd6imZAbOske6ih/z52bkcqE
+ 5Cmga9zjr5S8zcyfTRVT4kDE=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id daf0edd17db9e885;
+	Wed, 02 Dec 2026 08:47:11 +0000
+X-Mizu-Trace-ID: daf0edd17db9e885
+X-Migadu-Flow: FLOW_OUT
+From: Hangbin Liu <hangbin.liu@linux.dev>
+Date: Wed, 02 Dec 2026 16:46:29 +0800
+Subject: [PATCH net-next v6 3/6] selftests: seg6: move SRv6 End PSP setup
+ into its own helper
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,35 +60,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201182438.2672909-1-me@amir.fyi>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-srv6_flavors_endx-v6-3-4e50b828e702@kylinos.cn>
+References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
+In-Reply-To: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
+To: Andrea Mayer <andrea.mayer@uniroma2.it>, 
+ Andrea Mayer <andrea@common-net.org>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Hangbin Liu <hangbin.liu@linux.dev>
+X-Mailer: b4 0.16.0
 
-On Tue, Dec 01, 2026 at 06:24:38PM +0000, Amir Hosseini wrote:
-> On Tue, Dec 01, 2026 at 04:55:03PM +0200, Mike Rapoport wrote:
-> > Since that table is allocated in an initcall why not simply replace it with
-> > kvmalloc_array()?
-> 
-> Good idea, that's much simpler. I tested it with the same fail_page_alloc
-> setup and the crash is gone. I'll send a patch.
-> 
-> > You are right that the loop should respect the low_limit, but the entire
-> > alloc_large_system_hash() is quite convoluted and I believe it requires
-> > more drastic refactoring.
-> 
-> TCP is where I hit this, but UDP depends on low_limit too.
-> udp_lib_get_port() keeps a bitmap on the stack that assumes at least 128
-> slots, so if the table shrinks to 64 it writes past the end. KASAN catches
-> it on a bind to port 0. This is very unlikely in practice. I can send a
-> small patch that just stops the loop at low_limit, unless you prefer to
-> fold it into your cleanup.
+From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-Yes, please.
-A small patch can be backported, a larger cleanup can't :)
+setup() installs both the base topology and the End PSP policies. That
+couples general test setup with one specific flavor scenario and makes
+it hard to add further flavor cases cleanly.
+
+Extract the End PSP policy setup into setup_end_flv_psp() so flavor
+tests can set up and later tear down independently (the matching
+cleanup arrives in a following patch).
+
+Run the block under set -e so a setup failure is treated as an error
+instead of falling through into the connectivity checks. When deciding
+to report the run as skipped, keep any failure already recorded by a
+test, so a real failure is not converted into a skip.
+
+Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+---
+ .../testing/selftests/net/srv6_end_flavors_test.sh | 33 ++++++++++++++++------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
+
+diff --git a/tools/testing/selftests/net/srv6_end_flavors_test.sh b/tools/testing/selftests/net/srv6_end_flavors_test.sh
+index 157baa8ecb0b..35ac88a1e6cb 100755
+--- a/tools/testing/selftests/net/srv6_end_flavors_test.sh
++++ b/tools/testing/selftests/net/srv6_end_flavors_test.sh
+@@ -488,10 +488,15 @@ cleanup()
  
-> Thanks,
-> Amir
+ 	# check whether the setup phase was completed successfully or not. In
+ 	# case of an error during the setup phase of the testing environment,
+-	# the selftest is considered as "skipped".
++	# the selftest is considered as "skipped", unless a test has already
++	# recorded a failure.
+ 	if [ "${SETUP_ERR}" -ne 0 ]; then
+-		echo "SKIP: Setting up the testing environment failed"
+-		exit "${ksft_skip}"
++		if [ "${ret}" -ne "${ksft_fail}" ]; then
++			echo "SKIP: Setting up the testing environment failed"
++			exit "${ksft_skip}"
++		fi
++
++		echo "FAIL: Setting up the testing environment failed"
+ 	fi
+ 
+ 	exit "${ret}"
+@@ -962,17 +967,25 @@ setup()
+ 	setup_hs 1 1
+ 	setup_hs 2 2
+ 
+-	# set up the loopback addresses of the hosts used by the Policies (i.c)
+-	# and (i.d).
+-	setup_hs_lo_addr 1 1 "${END_CSID_PSP_FUNC}"
+-	setup_hs_lo_addr 2 2 "${END_CSID_PSP_FUNC}"
+-
+ 	# set up default SRv6 Endpoints (i.e. SRv6 End behavior)
+ 	setup_rt_local_sids 1 "2 3 4"
+ 	setup_rt_local_sids 2 "1 3 4"
+ 	setup_rt_local_sids 3 "1 2 4"
+ 	setup_rt_local_sids 4 "1 2 3"
+ 
++	# testing environment was set up successfully
++	SETUP_ERR=0
++}
++
++setup_end_flv_psp()
++{
++	SETUP_ERR=1
++
++	# set up the loopback addresses of the hosts used by the Policies (i.c)
++	# and (i.d).
++	setup_hs_lo_addr 1 1 "${END_CSID_PSP_FUNC}"
++	setup_hs_lo_addr 2 2 "${END_CSID_PSP_FUNC}"
++
+ 	# set up SRv6 policies
+ 	# create a connection between hosts hs-1 and hs-2.
+ 	# The path between hs-1 and hs-2 traverses SRv6 aware routers.
+@@ -1429,6 +1442,10 @@ set +e
+ 
+ router_tests
+ host2gateway_tests
++
++set -e
++setup_end_flv_psp
++set +e
+ host_srv6_end_flv_psp_tests
+ host_srv6_end_flv_next_csid_psp_tests
+ host_srv6_end_flv_consumed_srh_tests
 
 -- 
-Sincerely yours,
-Mike.
+2.56.0
+
