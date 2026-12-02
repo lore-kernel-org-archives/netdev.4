@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.99
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222660;
-	b=gXCXFhAyDFSbhzgcVRmRL3oVZzR/cgXVkgBEGbktzWsdB7jARiABZ+OyMC6A1jaTODM4
-	 PhIf9GZa2OxR00T2eMvIzYNH0qKg7BXQH3PCMDr1niU5b3JAsIFP/cPRh9wPRCIiPD8oA
-	 LAx4NeufkWio7dhuEiyF4E6uurJyFWF0GN3+sOHNfCAb0C7akwQlcBhYcGJPheyDWnvx7
-	 /Mvr+/bDtumR0MgkYRFfuO/oBvWj5CpjJthyCOemHr7YighgbHAFswkLVDjG29COpMRiN
-	 EuHMW8Wfo7SRFDHF36PCQ0qN9P20wUYQL1jFJDSzsoCvW4PpoFLV4ophPiNAPGYDH6Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222660;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796222724;
+	b=OpGVwVm/A+zIkNvS1PRNZp6e52i6hw6wDmHBcSSz7lvclNeUPp6SEXDmKaXm2Gj6drWs
+	 JP3+rIz1C9M2OwxZ5hgOjsyRQofcZjJSfDcFEaYLJx/O5uqEFW60D4T3a4m1SU7bBERv6
+	 26I8Y1SekgANCQkK6czxcVEX8Ui14OxP9hu6+d1ko4HGjfuOm0nxYM6jjTF9JW+Rc/4oq
+	 6yKmxuDlhrboIJI1LRRtH9yzb1uag2+ZDh3KvLeiPo2Upt2+IlFIK2EpFkWgfSqJPU+ic
+	 B8N4EaIT2UiJfdZr4+h9JFCpvS96OZbpKAUcj3yxijqSxzO7782RF3Cw8eFAEehH6pQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222724;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RUr8BQis8BoylNwZK+edVFOFZlfz3CnolPJek01ojaI=;
-	b=kAox0X1R+kwrn0c7RWgTkO3XO5lFfgc1/QKrwYxreQ2j6hi9ORzYRAB3WmfXFtTJPNV7
-	 6OgqI4gVBCGL16GM9xprDazEef0ar8gy4hU3XNvdVIjs/a4n+WXRNa/f6oV2BYRqt6nz3
-	 CWjvyuovo3Vb9iZYG4M876IX2FGKOuaCPc/pVXoCc5Os5B+wZ2kmrynZPKBqxf6BGqE1I
-	 JqOSwVZ/0g1yRnL2VHiTemZ3a+4wmAsmmHBI4eZ4/iImAMZ0OkTpeDgJcW9njMDqZWCD7
-	 48sJmbt9JV7ct8SNHub8gXkxK22Ka6/RcOFRTiguIidIlcibHFxXq69Rv4MbRzWxEbQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=everpuredata.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=egcftyXL;
-	arc=none smtp.remote-ip=209.85.217.99
-Received: from mail-vs1-f99.google.com (mail-vs1-f99.google.com [209.85.217.99])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4LDXwa01e2wQfeX+qvgn8R/Tx1KLVCcR/ajOGQtNfyo=;
+	b=fp1tg34uQ9gh464pj+r1J3vdKFjN/1zh+J/j8ktnHIJfVehFWnVCkcN4arSc+vARZRQi
+	 Qixd/ylJyYDK93vq6iLsJcyc5/gDgKu80X3QfruvDSsEIZi2VQwzPyl8mRgez7I2oHUQx
+	 e/pc6dJMBMNtums57Lj9J4EuvtQsXFmQBzZoAVFYwRz9RKdMrkMLzP6NnWojBRqHrPP+H
+	 uJqBOHGVjpeyMLErwBZP590ADqu26BQiSJGZ1Lry3rbPCMv/WzFI89E63GTu2PZ+OwmnR
+	 IF1QqfmO5l5mCHYcdolWfojKzmF7gMlK6YWol0G7QyxgAT8X7eRyyvavZn82VIY0T0w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qd2Sttb+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 498BA606A32D
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 14:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 498BA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AA5606A323
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 14:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02AA5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=egcftyXL
-Received: by mail-vs1-f99.google.com with SMTP id ada2fe7eead31-7cc013095d4so5337518137.2
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 06:44:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qd2Sttb+
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5118deebcfso1980586866b.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 06:45:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796222722; cv=none;
+        d=google.com; s=arc-20260327;
+        b=O71DS2T02y5SRHbf9x9BZBwEttejLV6yBTg97isnnLmAe4+JlObIpzVbBc1S6KvqQ0
+         s8bTsD40n1Nf5DJ1uY1M5tQrGIonBPWwRnwurtlC6TLauSJn7TvsnsuQS0RPo5XOKAvM
+         Mi3fAKaZS38qkMp+dXwFR5JrJNr9Rlv7X+ZFkjD3VcF4CGQ5LvBiRm4rktffqtDs8rx/
+         bNBnMFJxmFG0ZyHbfpwweVIyUnzrokdua6KCEpOWu1Qvz5cJ91sv6KNRVA1Ibf53I/16
+         LM0nNeSPgaE3UVFc7NnwQ8C9eucppjjN4TKM4U3Atl/pHkwR/8zcYp+YvPL0Tbb4w45K
+         YU/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4LDXwa01e2wQfeX+qvgn8R/Tx1KLVCcR/ajOGQtNfyo=;
+        fh=oeZI2lEIMJuSSM/0ZYNy2E1HMbRmtm9X3QbMN7DKfqM=;
+        b=kWr4FJTXnDpoUpVSxLdPHvr1FXxYnedua/h0EWjASqMP5VjoNtMa+r1Lzf9nj0wdsX
+         8g0vLn9fBLquxM8hNVpfQymvSgJOV6ON/Cd7pMKnEZz/oZGEu5K7XPpwOCp1PKwfJMEV
+         TdnxnS2j4ELodXGGxGMZk0GS+eifunEKCyvXKl/vw0S7sqnooSRDM6GaEmdrXKgZvK8C
+         OaVn7KZycpelr0TN8+FH5jjEJsiT/7p38KTKfW6cVySRzXXhhfQMMg8+yWHbBO/eghAv
+         YmKyQWeiNK9kPgz63FnxUClypStCiexTD+6YsJPTzfRPfsa050fTVkuYUoPtCQHZXAN0
+         Yn2w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1796222654; x=1796827454; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796222722; x=1796827522; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=RUr8BQis8BoylNwZK+edVFOFZlfz3CnolPJek01ojaI=;
-        b=egcftyXLt6xKo0WdaijF7W2ycTZWnxKAI4h/F2JNs27UlR67w+eoNSKSmeKKXmbg74
-         w6PTBVe6FP6fFrpw/TJ01KWDz+qNkon7Kj5olmV7so6lYXe/g9dETE2UmFiYSoZeLi3d
-         4g/2Zcm/IrkTdnj4h/C/CkyL3+8ZThBrWZDvtSE7aevU7Ec2boFLyH8XyyHbMZFhQrut
-         NgrDDPZP/0igIVaFG7rwOvHH714S9DiQ8N0N92Rt44pXbZx+4wLboY7JlGKbkaIrCVlb
-         7uaIm+QMqxK9Raq1JTISER0rnb5YweRXhNVf6MAu0vk6s1FfHfcm2ZzyYLfhWWSBc8Pd
-         86jA==
+        bh=4LDXwa01e2wQfeX+qvgn8R/Tx1KLVCcR/ajOGQtNfyo=;
+        b=qd2Sttb+IiA0eT8Vo+YfXE0tDYlAKhpzysBlhRsP+HLS83dftvX3J163UJLdZ6Vx5q
+         gvuR65xK7Y7HQA0kPk/oiqLVk2oVOMGQRXk6JWolrq1SmqHU5Hwdu1oogK/gDuUWbxV5
+         XSUaRoqbDphpAAkGxJC3INUW9TcRlXDyTkOr3ItAkE2qDTdgoGDniR5MS0BUJS7WuWv2
+         Luc0IUiGVtkgHCSYtJZean0czybK51nH3nGJbI9eNZPPrbDR8OJOSvPyA83LCJB0wfMB
+         gamRuV5auf114ioaCGbC5ZVQpjXaG6f+Qs18WBwTT6moFpWd2fh6XUZgysFV/CU76Ge6
+         028A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796222654; x=1796827454;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796222722; x=1796827522;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RUr8BQis8BoylNwZK+edVFOFZlfz3CnolPJek01ojaI=;
-        b=jJpTTYgptZ2nqpBnD/vXdg5JJ6cWv6V5zKpwJ+eqEP5L3e5OhTPXaIinHGtWvK+wAa
-         EbyfQRx2iqo58OxNaDmltW0N3WHvXtw5WSY7rKyHjgTsALCCJVGNWrd+Vdm0wmIlBxWB
-         wV0BKZxgGqrAXAKfcjbaVDiK2aEGggu08KPT38cvha+oOCaaryF2dK4L2XpEH5UUTs/Q
-         a9O0FnYoaEH+6lnhszhezmh8InhA873+DzSpze6Aol2D7tb1ebRxkBeWedZG/xRm3wjj
-         oty9rCQZd++M16PhZQrPuGSRtSeeGLx54poFLA1k9gK1OQC3O+Y8OyjzBAUEb138Cx+W
-         ZStw==
-X-Forwarded-Encrypted: i=1; AL+hErHrr7keD5z5IjITxQ7anedshFTrGukP9fm/DZJFed+C/Jqtpld7HcMP/rGVCE9nAk9x6TFQB2s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/B/h5c6VAk4jPs8x9hewWsxz95+r+m54K6tfjYzb7pAfM33Wq
-	kPcDvi8tDyj+YUEXPRE6WXk8sYr5vhmvgOVVDaBksG6RqmflQ5cn0hVLe7qBs51VP0PgZIG0lyc
-	6itUpSlJvvWy4LwL4aN8pB/kXiNpODRm9tesr
-X-Gm-Gg: AZFdTZenqXkeW3I/TSQ9QyQa4TdbybyExHBI01qVoP+zkZn7Squ0KhyX/WiuiCNjorg
-	YkStOf+EIT23X3Fiuno+8V/c6V2jptxXLpbqHlEpbF/dKCu4yr2z1JlAXrxSF08YY53egx2//89
-	IGKv6pOlJoTOJx0Bs7B1DWNqCt117A0Mu6V662+inl/UeGWjA8hgkfF4hkDeFMwSLQh7JhqPHum
-	T9r1Ehkub/PKupSfLyAT71EcJBbQZeeMRMZMf4FSP2QFMLq1kj3q1sxN4tNs95k0WVkbWFdEZ1F
-	q36W8APSrBPtcbzXgby6NESctN8XyJw5L5X4MAyN8ZRb6jhZzHi1tCl6EGftC627ejffL2g/1Wp
-	sFgwo/AVBtA6UEACtoCMk8iwwC9lOa5xbHMSlWyk=
-X-Received: by 2002:a05:6102:580b:b0:7b2:7490:fd75 with SMTP id ada2fe7eead31-7d7393c670emr26694677137.7.1796222654068;
-        Wed, 02 Dec 2026 06:44:14 -0800 (PST)
-Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.129])
-        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-99e6e0fe353sm2952176241.6.2026.12.02.06.44.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:44:14 -0800 (PST)
-X-Relaying-Domain: everpuredata.com
-Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
-	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 1C9783405E8;
-	Wed,  2 Dec 2026 06:43:43 -0800 (PST)
-From: tmenninger@everpuredata.com
-To: leon@kernel.org
-Cc: dsahern@kernel.org,
-	idosch@nvidia.com,
-	jgg@ziepe.ca,
-	linux-rdma@vger.kernel.org,
-	netdev@vger.kernel.org,
-	rpatil@everpuredata.com,
-	slingappa@everpuredata.com,
-	tmenninger@everpuredata.com
-Subject: Re: [PATCH] RDMA/core: Use the CM source port in IP route lookups
-Date: Wed,  2 Dec 2026 14:43:42 +0000
-Message-ID: <20261202144342.840594-1-tmenninger@everpuredata.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202111828.GL31440@unreal>
-References: <20261202111828.GL31440@unreal>
+        bh=4LDXwa01e2wQfeX+qvgn8R/Tx1KLVCcR/ajOGQtNfyo=;
+        b=2BPRXqf2o/+0yIJweWvg//Sgdv7NKv/d3cv+FhnpOnWwSWQ3bIflBIRFpMYL9eZ/0E
+         VD49vtB+DmrjbaDrENOwceHL5Qxp8Z6HUF9XWJ0QCy+qJRBlk2BWDho33z0w43tQpu2p
+         T1zkTEDTG0ju5b0BCTyuKlSvvp3WGtbsiKmVAhyKqaoVshHPAEUGBx3mYC/PR+f9ZzQf
+         wXexIMmee9nlSfm/ndaDiDr4Z6xG3PS5aYcdvWksGJ0ug90VGT3gGnWflfwLd6YbQdSd
+         wbJGYcvmMiH/4vXk0RrtPQoOtHnltZlPjyUyErVJkw7YYXZBK28NesxJCrqIjgK/8T+S
+         KOGQ==
+X-Forwarded-Encrypted: i=1; AL+hErHZ6JKnjmpUEXIIXYFfElF3Tp6NiQNB+AT23RDUqZ66QQdyQ8dmcYFk6viy1dlvI64wXhNdq2Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yJf3yEvRuDCawgVX4FKyAjuP+k9CZrPKOGbHsVMY2RUsZtrKt
+	TF6/nLuEsISQ+5R2WP8ntGmGZ2WLWpst78HF5kByP5ewaHN06J6zz8Yhg2oQ5KMCMlGq9mfgKhE
+	nYOmQguycHq3fnJSETUHx5FNSxtbqjN8=
+X-Gm-Gg: AZFdTZdpM6dKVdNwN6LWsFLeiTrLgDRLpGKDyKhNwP3CL2Zz1cyqnv5ji9HJFoVHD4T
+	ZhoNnrSiRvsb3IGam3KGY+SR80ul3nAsouJm/0WhFqjFqiZGKvykazn8xX3sz0IGTDHUW35AsbL
+	ciNCD90wbapyCf4dxygBHQl5LF5malrOHDvZ6osmbzkxvqljUGCsUinWfEtyN2ZlDM4etsoa1o6
+	TDKvkCcpwT6wI3pWVPFNNAYm4XnSFM+qNGA0PP/k0gIQaERqwQ9oFcfSdCnOenGv+uuzOpQBQBu
+	vdKnq2X5LS1UWRb4Vke556jGrnWny0sjmpEVMPtlNbVDZbymtZMDV4bYavN0c1kL0PDILyAcf/5
+	ti/MWyc13GcxdM6fIN1OApihtROW+/F0qXS1ctQ==
+X-Received: by 2002:a17:906:81da:b0:c51:1d9a:323c with SMTP id
+ a640c23a62f3a-c513a88b0d1mr2627973266b.15.1796222722017; Wed, 02 Dec 2026
+ 06:45:22 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,34 +104,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261127063708.3074433-1-a.shimko.dev@gmail.com>
+ <20261127063708.3074433-3-a.shimko.dev@gmail.com> <20261202-vagabond-metal-hyena-8a2bfd@quoll>
+In-Reply-To: <20261202-vagabond-metal-hyena-8a2bfd@quoll>
+From: Artem Shimko <a.shimko.dev@gmail.com>
+Date: Wed, 2 Dec 2026 17:45:09 +0300
+X-Gm-Features: Aa3M54o_ewgoC_avJGMnXc_ErQELb3oFJxxkc4XCGMte6lecyKQB0BzC0lkbrWw
+Message-ID: <CAOPX747Csn-J_pBnDVQCNfxymw0_6DRMC+9-e4QrQuqmCJWgQA@mail.gmail.com>
+Subject: Re: [PATCH net-next v7 2/3] dt-bindings: net: dptel,dap8211r: add LED nodes
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, 
+	netdev@vger.kernel.org, andrew+netdev@lunn.ch
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> I asked AI to see if it breaks something and it claims that the commit broke
-> IPv6 RoCE address resolution on ECMP nexthop groups by selecting an outgoing
-> interface while using another interface’s source address. Chelsio is also 
-> broken with this change.
-> 
-> Thanks
+Hi Krzysztof,
 
-Hi Leon,
+On Wed, Dec 2, 2026 at 5:12=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.org=
+> wrote:
+>
+> On Fri, Nov 27, 2026 at 09:37:04AM +0300, Artem Shimko wrote:
+> > Document the optional "leds" node supported by the DAP8211R PHY.
+> >
+> > The PHY exposes three configurable LED outputs, each of which can be
+> > assigned a color, a function and a default trigger.
+> >
+> > Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
+> > ---
+> >  .../bindings/net/dptel,dap8211r.yaml          | 41 +++++++++++++++++++
+> >  1 file changed, 41 insertions(+)
+> >
+> > diff --git a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml =
+b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> > index 4cd0f9730d95..84efee27400e 100644
+> > --- a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> > +++ b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> > @@ -20,6 +20,7 @@ description: |
+> >      - IEEE 802.3az-2010 Energy Efficient Ethernet
+> >      - IEEE 1588 SyncE support
+> >      - Internal packet generator and checker for link diagnostics
+> > +    - Three configurable LEDs (link, speed, duplex, TX/RX activity)
+> >
+> >  allOf:
+> >    - $ref: ethernet-phy.yaml#
+> > @@ -45,10 +46,31 @@ properties:
+> >      maximum: 2250
+> >      default: 1950
+> >
+> > +  leds:
+> > +    type: object
+> > +
+> > +    properties:
+> > +      '#address-cells':
+> > +        const: 1
+> > +      '#size-cells':
+> > +        const: 0
+> > +
+> > +    patternProperties:
+> > +      '^led@[0-2]$':
+> > +        type: object
+>
+> missing additionalProperties/unevaluatedProperties false
+>
+> missing $ref to led common schema
+>
+>
+> > +        properties:
+> > +          reg:
+> > +            items:
+>
+> Drop items.
 
-Thanks, I reproduced the IPv6 case. For a nexthop group, the source address
-comes from the group's first member, not the selected path. That already
-fails on v7.4-rc3 when the port-0 hash picks another member, and this patch
-exposes it per connection. Would it be acceptable to fix that first in
-addr6_resolve()? For a wildcard source only, when the chosen address isn't
-on the egress device, it would pick one there with ipv6_dev_get_saddr().
-That made every ID resolve in my testing.
+Thank you for your review, i'll fix all the above in v8.
 
-I can also drop the fl6_sport change in v2, keeping this patch IPv4-only, and
-send the IPv6 fix separately. IPv4 picks the source after the nexthop, so it
-isn't affected.
-
-For Chelsio, could you share a reproducer, including the address family
-and whether the source address was bound? c4iw_connect() does its own
-route lookup on the TCP 4-tuple, but rdma_cm's lookup still picks the
-device, so I may be missing a case. I don't have Chelsio hardware to test.
-
-Thanks,
-Tim
+--
+Best regards,
+artem
