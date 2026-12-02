@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201255;
-	b=hxuJqcUve9IO8Ts7Ws1VP1UiygmIxr3E7pI+19xlSMcqPOBrSCSSag7C7LtfgElCdTt8
-	 b1SElgscyrRGPogZiRdbW33FU7t5AYmZlAa76jsSBqDIj3BvUbL0JHe6bc5OePp6y4TAc
-	 LFRZ8AFShXFSLHE10NRxpl749z6DdjVe7XeCD7f1wK9o+yi+vu/uXbbPgnyYC7rMrfKnA
-	 Ks/hnpbu3bAYOZ1DHkBLixXkuPmCesNip5WWgxwy9b5WdAP3ClWywTJTI6jsYBuOvbMMt
-	 V5GGub86F7jp2wjjxEWicVIlP+AbNRpM3RhOAi2phBYFDbs2LzAo0pN7W/Vm8txdO3A==
+	t=1796201541;
+	b=M4Jhx2pdUj9L765bqO8Zl1o4WsMe6QWeHv42dH0RZQzG/JuUkNmtW0cgfckb82jwpgmj
+	 1aQJHB04XDHh8VP5A2h0CgAHleqXMIHjzUVmdJq1Zuf7LtQ/kmaUH81yBkEzR+2jhB2Uf
+	 tYNnXnFMoH2+e4GZKZzYqizbiQbXU7WXUT1byuvFsPvcTMerwckL1+xK01CoTL6nGq1t/
+	 vKABn+qRIP8yQc0mxdV2cOinGKQXmt22K6e/5GTjgtPGNplkOwoxN7RrpA3ifs6jdXIzr
+	 dG868QRr4T9SoRS3kyDDLHvdqNJ7jOhzGVH6nmr+y3y7DCJIry7orNsGIzSsRiKbGfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201255;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=CuKQBIhL+wt257BmfnKScCQxdA71zKvhLEcJiUvSXiU=;
-	b=QwBiAJF+RJpk9HCcKXKK0FtGHNdW/4o1TUmFIOCarpLMZKz0a3l++y21b8OQeHLtIaFG
-	 FV63xPIoY4o1Z3e//zqRuTHfdkiwknl5yJhxfI3oEnfe8l+d8QgVRNnTc6QDy7ZYgMqwU
-	 1gLIW59jHj4n7VuBKgbJLErwAtGz6GgdMIPMEcJ4fGfGHkKlIHlXLvMJgCGgx0ldlcVhs
-	 ag7cSYs+6Nit4SkcUeNeRFj71cwu3fzA/RHBLjstwfbfcrVtUH4jRBTT1uRtnzvZIA9QM
-	 3VrSePrIG+L/2HRhAlGldIG/UMG95O3/L+tX/nsis5/dzhlsHaOoXzRIITEyDNHsVoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201541;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=gjup5IPQKN8F4JEXISZ1q+p9kOZuWQ0fhyIE9nJ2p28=;
+	b=jCshQHQKgVpptWlJPt5JnXUKdShc95euiI6gBPmS5rPR/ayyJN000YjURHV7RiXDa7Zk
+	 Z2bzJlOU7clVAM6Cji29fGM6lf2qtQ06/7jGyb7Spz3UKVTd2kRzH8HFuDKRXdkOCuY8N
+	 A1vOKfacBi+tetClrPIKY3jRGsdDdDQBCJSf5wplc8rn1oRNqoh0hEvtg5pnUw4ZsGfdJ
+	 dgunTzzywca1S/X9+cmPpMKiVYC6gkLYQkBoOYokzg/IsCjiRL8iU1F9HHqPXWz8L6+Fw
+	 kiNS5DT5xwUu1Fb71HVxaoo3MoxkYYWED/v2W1nzjz3cHsKS6bFytuUsYnOi3tx2R6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IuwQFKIm;
-	arc=none smtp.remote-ip=95.215.58.146
-Received: from mta1.migadu.com (out-146.mta1.migadu.com [95.215.58.146])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=F5ttr0ba;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A142606A6AA
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A142606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6089606A689;
+	Wed,  2 Dec 2026 08:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6089606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IuwQFKIm
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Ro1/1R4n5c2wrbHWttKeohH3EKYoUCPhFlliYCqERQs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796201243; v=1; x=1796806043;
- b=IuwQFKImfp5RMBfWEP3XH/8tuL9UVbTYLjvB9NmphTlNS0f1+P62evApev3DW+lOU1h3/ae+
- PQa1IIGRgZ7u6lwRJIEkUK3fWs+TeuTn47TOIRyyDzfrUz5qcWcEDzKqm6qwhFnrBUjLK88BzAe
- E2q7KJUfxLWwZrgCRPA6Laxk=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id aae77d6ae507bfee;
-	Wed, 02 Dec 2026 08:47:23 +0000
-X-Mizu-Trace-ID: aae77d6ae507bfee
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Wed, 02 Dec 2026 16:46:31 +0800
-Subject: [PATCH net-next v6 5/6] selftests: seg6: verify PSP flavor on the
- installed probe route
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=F5ttr0ba
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jfWjC3hCRz3yDs;
+	Wed, 02 Dec 2026 09:52:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796201535;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=gjup5IPQKN8F4JEXISZ1q+p9kOZuWQ0fhyIE9nJ2p28=;
+	b=F5ttr0batjkfTDFLr5aDyzksdpvgs0mg/iP4DrYVas4IY26EXn16UF+rN2su0mjOe/zh8x
+	W6Uat7uxiQeDuQhOTd6vffhbug4PkGoIEsq3EbI8tPGLNRRwDUlLWSC4i0FjW+vi1n3FOu
+	iSOi7aAMwBIbIaEBPPnvt5oIbTGbUE359/BUJrsXL5CBE0WbjVbHE0b57vq2gRFKBvmlL4
+	Lh0dRwGSVo03Yjva8cb3xSJcOT1k1YDv47VZp4kUGqa6P0Qu32AwRUJaPJW7WJi+TIy2/F
+	yl4rhdHp+7I0IPgX62/vQEL+UBKroTqaGXrg26BQaeoDCBdRRgP9CDs/+JRZiQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH ipsec v3 0/2] xfrm: advance the route generation when policies are removed
+Date: Wed,  2 Dec 2026 09:52:01 +0100
+Message-ID: <cover.1796200887.git.ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,129 +82,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-srv6_flavors_endx-v6-5-4e50b828e702@kylinos.cn>
-References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
-In-Reply-To: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>, 
- Andrea Mayer <andrea@common-net.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jfWjC3hCRz3yDs
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+Hi,
 
-Older kernels (v6.0) can accept an End PSP route while ignoring the
-flavor attribute. A successful route add then lets the selftest proceed,
-and the PSP tests fail instead of being skipped.
+Deleting, flushing or expiring an xfrm policy does not advance the IPv4
+and IPv6 route generations, so a socket that cached a plain route while
+an allow policy matched its flow keeps sending in plaintext after that
+policy is removed, although a policy requiring IPsec now matches.
 
-Read back the probe route and check that it reports the requested
-flavor before running the tests.
+This was triggered at runtime in a VM test setup (not observed in
+production): a connected UDP socket keeps sending unencrypted datagrams
+after the allow policy that exempted its flow is deleted, deleted by
+index or expires, and keeps sending after a flush with the output
+default set to block. Patch 2 adds that reproducer as a selftest, which
+fails in all these cases without patch 1, for both IPv4 and IPv6.
 
-Split the probe into check_kernel_support() so the follow-up End.X
-tests can handle probe failure independently. Keep the existing
-kselftest skip behavior for End.
+Thanks,
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Ralf Lici
+Mandelbit Srl
+
 ---
- .../testing/selftests/net/srv6_end_flavors_test.sh | 42 ++++++++++++++++------
- 1 file changed, 32 insertions(+), 10 deletions(-)
+Changes since v2 https://lore.kernel.org/netdev/cover.1795797791.git.ralf@mandelbit.com/
+- Leave the IPv6 route generation bump in xfrm_policy_delete, which also
+  runs from the policy timer in softirq context, to a work item, which
+  coalesces the expiries into one FIB walk. (Sashiko, Nicolas)
+- Order the policy unlink before the IPv4 bump. (Sashiko)
+- Drop Nicolas's Reviewed-by on 1/2, since the delete path changed.
+- selftest: pass nodad for IPv6 only and give the expiring policy a
+  longer lifetime. (Nicolas)
+- selftest: fail rather than skip when a policy is rejected or the first
+  datagram fails, and wait for the deferred invalidation after an
+  expiry. (Sashiko)
 
-diff --git a/tools/testing/selftests/net/srv6_end_flavors_test.sh b/tools/testing/selftests/net/srv6_end_flavors_test.sh
-index 03c11a825c32..c544a5e45816 100755
---- a/tools/testing/selftests/net/srv6_end_flavors_test.sh
-+++ b/tools/testing/selftests/net/srv6_end_flavors_test.sh
-@@ -1336,16 +1336,19 @@ test_iproute2_supp_or_ksft_skip()
- 	fi
- }
- 
--test_kernel_supp_or_ksft_skip()
-+check_kernel_support()
- {
--	local flavor="$1"
-+	local action="$1"
-+	local flavor="$2"
- 	local test_netns
-+	local policy=()
- 
- 	test_netns="kflv-$(mktemp -u XXXXXXXX)"
-+	policy=(action "${action}" flavors "${flavor}")
- 
- 	if ! ip netns add "${test_netns}"; then
- 		echo "SKIP: Cannot set up netns to test kernel support for flavors"
--		exit "${ksft_skip}"
-+		return 1
- 	fi
- 
- 	if ! ip -netns "${test_netns}" link \
-@@ -1353,7 +1356,7 @@ test_kernel_supp_or_ksft_skip()
- 		echo "SKIP: Cannot set up dummy dev to test kernel support for flavors"
- 
- 		ip netns del "${test_netns}"
--		exit "${ksft_skip}"
-+		return 1
- 	fi
- 
- 	if ! ip -netns "${test_netns}" link \
-@@ -1361,19 +1364,38 @@ test_kernel_supp_or_ksft_skip()
- 		echo "SKIP: Cannot activate dummy dev to test kernel support for flavors"
- 
- 		ip netns del "${test_netns}"
--		exit "${ksft_skip}"
-+		return 1
- 	fi
- 
- 	if ! ip -netns "${test_netns}" -6 route \
- 		add "${IPv6_TESTS_ADDR}" encap seg6local \
--		action End flavors "${flavor}" dev "${DUMMY_DEVNAME}"; then
--		echo "SKIP: ${flavor} flavor not supported in kernel"
-+		"${policy[@]}" dev "${DUMMY_DEVNAME}"; then
-+		echo "SKIP: ${action} flavor ${flavor} not supported in kernel"
- 
- 		ip netns del "${test_netns}"
--		exit "${ksft_skip}"
-+		return 1
- 	fi
- 
--	ip netns del "${test_netns}"
-+	if ! ip -netns "${test_netns}" -6 route show | grep -q "${flavor}"; then
-+		echo "SKIP: ${action} flavor ${flavor} not supported in kernel"
-+
-+		ip netns del "${test_netns}"
-+		return 1
-+	fi
-+
-+	ip netns del "${test_netns}" || true
-+}
-+
-+# Exit with ksft_skip when check_kernel_support() fails, e.g. when
-+# the action with the flavor is not supported.
-+test_kernel_supp_or_ksft_skip()
-+{
-+	local action="$1"
-+	local flavor="$2"
-+
-+	if ! check_kernel_support "${action}" "${flavor}"; then
-+		exit "${ksft_skip}"
-+	fi
- }
- 
- # Before enabling the tests with a consumed SRH, make sure that the rules they
-@@ -1452,7 +1474,7 @@ test_dummy_dev_or_ksft_skip
- # NEXT-C-SID is not checked: every kernel and iproute2 version that
- # supports PSP also supports NEXT-C-SID.
- test_iproute2_supp_or_ksft_skip psp
--test_kernel_supp_or_ksft_skip psp
-+test_kernel_supp_or_ksft_skip End psp
- check_srh_match_support
- 
- set -e
+Changes since v1 https://lore.kernel.org/netdev/20261126111516.317545-1-ralf@mandelbit.com/
+- Add a selftest. (Nicolas)
+- Cc ipsec@lists.linux.dev.
 
+Ralf Lici (2):
+  xfrm: advance the route generation when policies are removed
+  selftests: net: add a test for xfrm policy removal
+
+ include/net/netns/xfrm.h                      |   1 +
+ net/xfrm/xfrm_policy.c                        |  58 ++++-
+ tools/testing/selftests/net/Makefile          |   1 +
+ tools/testing/selftests/net/config            |   1 +
+ .../selftests/net/xfrm_policy_removal.sh      | 236 ++++++++++++++++++
+ 5 files changed, 287 insertions(+), 10 deletions(-)
+ create mode 100755 tools/testing/selftests/net/xfrm_policy_removal.sh
+
+
+base-commit: bb65a0da99bf4861dce01149ba64e875e47ae5a3
 -- 
-2.56.0
+2.56.1
 
