@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204051;
-	b=SGK27nkjUJ/0v6H1AEaSTq0T2WJzzTQ7v9wSJpMZPT7rGLC8UrOi33KqIpHggO81kXpB
-	 kx3mdEqzge2LOwUEKH3+SKglKmW8ob/Jtve42Nbm0F6tV2a5twnghhzUusv3ByGAQ8+4D
-	 hJxnitOORdgI2/Z/JqsorOZYb8f327Z9ziJW+o3uWu9yX4WnrnSyr84cziDlT20XAWcPG
-	 7JM4kYfVf2WQOIGjeNFgmD4470yRqLZABYJSTd7hnCWbXp9kP++yA9mL+yZMI7GiqWJzg
-	 e29Lx7AfZZg+Jxaf5wJT2SuPFK48y3ne0WrkMv6U71dhJq1rfTJfAgIqCd0KysvGIJA==
+	t=1796204052;
+	b=dPOXqrQRUP+U+r3OTKY9Z/wUKFgJ6QN6XtmfHISXnCy9f9yLl45he08/SFLgIX22w+UP
+	 n7SPB4kXTa1yqbsV/5WJlre0HCoX88AeqtL4ia3+PGCKkai2/o8oy8D8L25xlHdwLCcWA
+	 mubJ2cnZxvK3s8e1QxVCzcVhCgg7T/uj7pqOOA9EAxJZKwnLMOg8TP5i//rJG0093Asrt
+	 VDazBnnGylWRNStSNEOrEe+B2YLt3+5XgDIO7ieWpBhnk40kd00OwbsSY2tGVP6o/Kskm
+	 As+8alCTwfSszhStcw+vZ4LrU1FTbbUCSRWU/40N15GwD/sROm0DivAuRpDG+ZOEhBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204052;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FGHniW8WgJfITzEbsi3PlZFIUvh/Hg+sI6Rk66Xoqfc=;
-	b=rlESNc/hUIWiFox9r1LxHA1kbBhByXx/eQSZCV9qgUTZChBEKHCutDpW8PLk6k1ezm2c
-	 OiUFB6TkAGU48Fg4k2CWrLXLcbTChjgMMNV5w0ZDz8lHp5XCfA/SDNhPIaGajUgnOdHFW
-	 07O9iOt3snBfwmXLGEI4qG2qTubsgNo/JmyFa7mZMRDJ0kPY+4CpBXPO5RvktCvbUYGse
-	 3yRVNXC4bU/dPCUJARsm4ogLjRHcT7IWuz2IeP+xKX8cMoNiAEtbDDUE/2QmwImk5PKwz
-	 +sYZRb7B07G06eAraXuTepu2lNhNf7X8BzPR+1WHbnp5UnqYPwAA6fl0YLGsap8bohA==
+	bh=StDRLk6yZoOaSdGBYLq3HEjwI0p5Rz1axHM1SbowfVw=;
+	b=m1CzNNw//sWrKLWoTJeIlZlviaxCB2S8s9WSY2P1vqwYKHTbHgnRfO2n2gsZvjzqLbcl
+	 iYMzx0rmwObl2opkrdnESbcOGM6dRtqtZizTTemI6BHN9iVoWbyORgsRJp26Ht810r2r1
+	 z/uD/XTM6RqspEMr+JJSQypIrwuVE17pRYcMiWLyB3u1Y5VJWbG8fxcxNTRrS1SeuQzq4
+	 8kRCCKgy5aAI3E8lUKPDBLwpdYt2NNwiX8J/pn08quHXcynfbngmEaY6eCij645WcsmA2
+	 kAMefedZza586nclLOWZyed519keJZE+eYvrPg7m5+4s0Hvu4vPyQtnrTVeM6/CZUGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KqsKmXa3;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGfGQS6d;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3150606A32D
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:34:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3150606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE0B606A33E
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:34:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE0B606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KqsKmXa3
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so107293065e9.0
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:34:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UGfGQS6d
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so10827031f8f.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:34:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796204049; x=1796808849; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796204050; x=1796808850; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FGHniW8WgJfITzEbsi3PlZFIUvh/Hg+sI6Rk66Xoqfc=;
-        b=KqsKmXa3OMhwLRreVkQ32hP21BwmtrAibSNcRGhimiQ4qsTCBFxjB6YxdwhyACXXGL
-         CB0TXgmgr/VHS4oXV/Y1wvTbivQKPwpCreyitEjk9dIJ2p8EemaGhngEBnz7KXMwu1YX
-         LBrvRs5epEmxfGgUjSQ49Mi6oNPxceBkILQYesKnyfwL+7x5eT5G9/rVOyur6DIfHDm9
-         Udy7BGHN3AyFAme9hxuGAZqKJtiHCA0c7xgq6YG+uOSJnGtlUi5DEctn+uppf1MoER19
-         J6JAE+WE06995yIIKfEQ/Zaz2hPfq7D4QWRywxzkd7oepsxW627je3IrfEfR0eLwJaeJ
-         3WCw==
+        bh=StDRLk6yZoOaSdGBYLq3HEjwI0p5Rz1axHM1SbowfVw=;
+        b=UGfGQS6dXqa/kTrHBuwMGTaENGImfnxx8HA/T/xJfF7aG6fTTKBJWNms8zmdAI7MHh
+         33uxvC6FU3jAqYfwlNJ0VWWfcsFanKcHlTqeM93in0J9kCtXzg5fpOZJk1HChlgPONtt
+         B8Kq3aB+9BRF8iUuddHM3HTQ7kXbQa9Hf54Zi/ZH9By9YhVRpB5Bt7m9S9HujsvGso+3
+         h52nJjyAynoXHAcy8OAkiJ5MmYcL6bckWpVARf9Pfft1K014R+I+j2PROjD7+b7LUI64
+         7OMEEjCD9MfGpF40WIlp7ArkMAC+0f5iaJcj3FDkf3h4Izb46cTWnDs53nl9rEH+/MqF
+         9zYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204049; x=1796808849;
+        d=1e100.net; s=20260707; t=1796204050; x=1796808850;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FGHniW8WgJfITzEbsi3PlZFIUvh/Hg+sI6Rk66Xoqfc=;
-        b=Almw1w4DuX7txC8cFhMin3kSKnHoMg9LCK24o7kniAHZYIdP0euLooG/VjadM7lJTQ
-         F5CTMG07bu7isuE0ss8l2BP+68R/Nk1misoscgj1q2RFMVzj+SJF4rv4CruLZEx2HSeU
-         mKnh86FuQ7goUp9uGHXA0v/BQ/rmQftCwL9WktPm1CtshRZetGr2paA6ne4c97w9qTK4
-         iokn6wI+Jhe4n1zlJXwox5iBnyhPTsqe1qMXi4W0nqleMK89xpGXkxTz/NB8Ozd2A2dB
-         vgjF9v1ezGHJbe+MWdc+JfttenitP1/kl1NFhnNcGMX2ue7V0xPDg2dWipM2NkeGHNZj
-         IGuA==
-X-Forwarded-Encrypted: i=1; AL+hErFtbUuDvfSWVMdGf9H/sZkGx9IzRYGJK8ai1NVhmjMwlfSCz+X1nLpWd5JO1yyRs3I+c6/0VyM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iosuyE7j+rp0QA4Q+EdQweDb8M20HlHCrYIj5wBSFyw1xD4mN
-	yN90uhVbaONLtKlN/FSHzeoPbwk9JKj3qsAe07ay9kxOS6z35cZk9+iB
-X-Gm-Gg: AZFdTZeNLg2DtkrhRLh9tEizqE0iTwJlTlixlWzPF1DhWTFsrMYOtr5FkmqAUMJcPNz
-	ISk0GfOkzHqmKDvkKOO7/0HfldbTS68IildF4rHj+/2AXcahRAQmy8PGmSsB4cqcL+xht9+A7qu
-	J7blMrPRmqDPkSEmMJla4d5L7aT0aAcQs40Npqd6BF+hfZZGr0PgXrvL2JRvAYsm3sZJOxNfEjf
-	7XgOdJBoCJyhmmFnasrl0/tRR1S5LeIq5bab/s9ZHT5KFFlRftPrUfHtvq4rr3J+bXOj+cAfUst
-	vtHFGRN/98rt4KnZ1eL5DArQEq8K/33EFsiGfYbBssZmb8TYCBC0OjWmg5p3vpoabmZ46p0Zn1T
-	tX24XyicOGYPtzkp4MI5tuVMO+Xfaowf00wpUkSIxPjfu1yWeQSalBlGbJO2ePAOtjMywch/3Cx
-	DSBUlVQ8Wj6rdoLXCWRt9iDy06vQiW8s/TcRIq6cf+HhtW5egXD2ZAWMG/2ga5QNfeOfJfQFgqG
-	0FwhYyoxEn5GZ2ydEzaIgjpVI/LrfGNU8PLp4mnffiWcCRzfPNw1FiKuf9Rt+vcRuce4IggxD6Y
-	sVICjG1DazwtksPDGtJRjZR6CD/t5TP3sECNP5cYNiDxqj1sfYZn8wyjhDfeHD0PuuedyXfCv4G
-	tKMhtP8/5quQA0KiYQDrkGZaP+mU5xgxuBC60CpzEddcvb1lmHf/ErMBZC2SM8P/xQbNUG8S1iW
-	Q=
-X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr782400355e9.31.1796204049312;
-        Wed, 02 Dec 2026 01:34:09 -0800 (PST)
+        bh=StDRLk6yZoOaSdGBYLq3HEjwI0p5Rz1axHM1SbowfVw=;
+        b=GubKSuM7xZbFtmaKP/erTEwfGxJc0o++ii3R/pHCjvc8PYs0hMds2UyRbvP9FhWZwr
+         vO1lTNh4BIC+a+3REocMnjL4s8WBIgx7/oWCiobk9n0F46WMjzk6lwYIiv08WYNM8MbU
+         qgshDqoBpK7gx+pLb6FT4BwcKLz2itkrkMWTyPl20vtOfuAUjRoxpryMON+cU7FEiQWU
+         T6gnZMeyt7jfM2uoYlOLQ1DhVVtKD5rH1noXvgxEfN6WK/1N81HdDsvVH6GlU4r3aEB5
+         QPBnYakkRrfa0wJk7N+lk8iS79xT7CVb37xAgRVKGik7K/r3NZdMSd1ymsg67XHDYXCX
+         oCpg==
+X-Forwarded-Encrypted: i=1; AL+hErH+DXIDbs9SKQT9YUU52TVxK+3FsKA+SD4BIRdO4/jnDJoEUyir2SMULgDxs7NG5jnUoy2OW1c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z83lU3vQDiqvi2gnMu2b51i6ypw2tPZ5EErVrtuJkVp6KMwgoHv
+	AHE/r+47efWNoI54eXP4ebYvevuoQbcvEsiVR/U1nS1q5vLzoVI9hwzM
+X-Gm-Gg: AZFdTZf8iKPdl34X5pbhIltQ1akYBFRd5+gQveTn/Yw1MO1wW+gHfWZjXVt2EtRmn0A
+	f0zwcLHM9vmZzQVq5nQVhmuEirH4iSXAUM/+GjbC1R5znCADBGlQTrveXWAWwV2VuauVA5gke8I
+	vChxMmXEGHLnzwvQkAYtnUzDkQ+fjJSQFAyp7rfchacIHe54gbKFuVPgenmmAXn9iHiLM1YOFQ7
+	EmJFOHnzELI4q7pBPjJQC+4STk86R5OlQXL2vnLPY+OM2t0wGze4Os5Vw1vtNxBA72uWsIZsS2S
+	P/1Z41zyRDnqAO68PUrcSKDx8rgwLi6EpJVVLlHHihd3eKbwtewFMhrdCv70EDSQlSxdJtQCWy6
+	72og2LkSRp267ZqPExfJbxs77TYze/I0VwHCnE+HmZXTl37BmjOoj+T5UAUp/bM8kaghAvUa8ff
+	RTLHw3lrvFkZFWXCa87M1mRr+6ptuBffX+8+khzpoDsGHraNcDXnppdCJ1HAYl+Q1yHigRy5o/3
+	PxBXSR8o3N55QxWeLjW1MF0zNYD7q+CcguGOhqlGhNLiWKVw1X2EWH//DvoOHKdOVV44vT8t0Xv
+	B4nWVK6KlRc6nXzrxpAIfk3VYpufTH2fiE+7vJQyTT1HA4VwGsxE61Yt9Z1dAh+kAB097xrcvtO
+	Lu//m8Q2biNN3XzJkg9XeZd4kzOdEVwAgVND41GYYU+y5TWh+BmseRj3wfLy9Z4mKVX1gxhL9rT
+	U=
+X-Received: by 2002:a5d:64c8:0:b0:4a6:c5f4:cdf7 with SMTP id ffacd0b85a97d-4abaa976b7fmr71744853f8f.5.1796204050235;
+        Wed, 02 Dec 2026 01:34:10 -0800 (PST)
 Received: from iku.lan ([2a00:23c8:254f:fd01:46f2:a7e1:88ba:8a31])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 02 Dec 2026 01:34:09 -0800 (PST)
 From: Prabhakar <prabhakar.csengg@gmail.com>
@@ -106,9 +106,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	Biju Das <biju.das.jz@bp.renesas.com>,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH net-next v6 01/15] net: dsa: tag_rzn1_a5psw: Drop redundant ETH_P_DSA_A5PSW definition
-Date: Wed,  2 Dec 2026 09:33:42 +0000
-Message-ID: <20261202093357.15693-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH net-next v6 02/15] net: dsa: tag_rzn1_a5psw: Fix RZ/N1 tagger module alias
+Date: Wed,  2 Dec 2026 09:33:43 +0000
+Message-ID: <20261202093357.15693-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
@@ -125,40 +125,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-Remove the locally defined ETH_P_DSA_A5PSW protocol value from
-tag_rzn1_a5psw.c. The macro is already provided by <linux/if_ether.h>,
-which is included by this file, making the local definition redundant.
+The tagger uses DSA_TAG_PROTO_RZN1_A5PSW, but its module alias
+references DSA_TAG_PROTO_A5PSW, which is not the correct protocol
+identifier. Consequently, the generated alias does not match the
+RZ/N1 tag protocol, preventing automatic module loading.
 
+Use DSA_TAG_PROTO_RZN1_A5PSW when generating the module alias.
+
+Fixes: a08d6a6dc820 ("net: dsa: add Renesas RZ/N1 switch tag driver")
 Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
 ---
+Note, Ive not considered this as a fix to net and instead posting it to
+net-next as this issue has been since day one. Other fixes which have
+been lingering from the first revision were also applied to net-next
+see [0].
+[0] https://lore.kernel.org/all/20261123130852.3420491-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+
 v6:
-  - No change
-v5: https://lore.kernel.org/all/20261120002549.1908299-2-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - No change
-v4: https://lore.kernel.org/all/20261104182105.1102555-2-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - No change
-v3: https://lore.kernel.org/all/20261014131906.990077-2-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - No change
-v2: https://lore.kernel.org/all/20261001154326.754314-2-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - Added reviewed-by tag
-v1: https://lore.kernel.org/all/20251121113553.2955854-2-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - New patch
 ---
- net/dsa/tag_rzn1_a5psw.c | 1 -
- 1 file changed, 1 deletion(-)
+ net/dsa/tag_rzn1_a5psw.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/dsa/tag_rzn1_a5psw.c b/net/dsa/tag_rzn1_a5psw.c
-index 734910156dc3..aab0ec143c77 100644
+index aab0ec143c77..957663c7c101 100644
 --- a/net/dsa/tag_rzn1_a5psw.c
 +++ b/net/dsa/tag_rzn1_a5psw.c
-@@ -24,7 +24,6 @@
+@@ -114,5 +114,5 @@ static const struct dsa_device_ops a5psw_netdev_ops = {
  
- #define A5PSW_NAME			"a5psw"
- 
--#define ETH_P_DSA_A5PSW			0xE001
- #define A5PSW_TAG_LEN			8
- #define A5PSW_CTRL_DATA_FORCE_FORWARD	BIT(0)
- /* This is both used for xmit tag and rcv tagging */
+ MODULE_DESCRIPTION("DSA tag driver for Renesas RZ/N1 A5PSW switch");
+ MODULE_LICENSE("GPL v2");
+-MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_A5PSW, A5PSW_NAME);
++MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_RZN1_A5PSW, A5PSW_NAME);
+ module_dsa_tag_driver(a5psw_netdev_ops);
 -- 
 2.56.1
 
