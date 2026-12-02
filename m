@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214985;
-	b=G4PLKriqmgv6IobDyMf3NB2hXJy7ZV8FwTpNwAdyN7FTrvpSCyzkLdAeSpZr4MxgQLO+
-	 YRP6c67JgiZgEx4L67WCQ0s3JxqbuO3uC1SlC1j2s671cQ+1RhDa+nx/6fEGfbTs1iwwB
-	 MfRj2uQzbn0PCL1xEGwNstXr7fXEc4XDkGUOPLf4rCFnC+2X29F9dzjztI/6P/ap36pV0
-	 rexzCT5EiPGxVplzSBTK4qpTk+V2cnz3fmETaQFVs5Gce4u7rMfqB+zX/kwQwH/Tg/91U
-	 zvPetmXy/D/pzGbuWLPUaMUz6MOPG8RUeS/jFUoXh40YjMsfvzRwFEmNn8xcK0ox0fQ==
+	t=1796214986;
+	b=dFdhzZAq5QBgAr6FGrYiM6seeAtF/An8KbPt239aY4iY+D+otb4KhhuuNoTM9fKmuafw
+	 zs3Q8GqbjSYYRClZth5s+bM39FvyXOXRgBYRrKPV9fhExE7VAAoGpX2NLk3i/PJA8EuhD
+	 rcfTTASIZrpGW5za+VSOz4+2/1ag8Epp9bL1+DYyaomtghhoRBNlBLr7kfF97kSGQtMqa
+	 2e4GDR5vnBT1pwHSqhZPUHOffuajsGuAMVIHBzxVpGXaUt/0PzTF0DXYoiC1m5mLE61hp
+	 rRBilAJvBSwNdjVsZJbNOeS/T7ddTiZ8BkcyycImMsKMPXQLZzYlDfSSz/jhgmQvN+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214986;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2Ls9zHQ/SVff8H3sLo/TFA45hZultTjaEws8Var6Vu8=;
-	b=CtUu6mfxkSufFB5+Ts5aydxdHKZ7c15oSw69KUd50ZR7eLHJL1Lw4yfKPWP8CB43nxi8
-	 6FqHbepTgcR0OfKoLDchh6hU37+bB6pPshHy5a/H+nSpWSCGmqURtuNrjz9LCtv85R9ab
-	 6TkMxa/FRtxjx5x1YvxHgVLGSOaNOaB4KBS3SYjpDZZ197Ng1fJ6y/WcpEys+QiqZlmIn
-	 PJjXo3fQNtXvoKsrtSCQcUOheokEeIGE2J8bPQpEIvTiktuHYwDbZGycjn0hvmkEtFcZw
-	 EdVpM06CFjeK2CwufXTzteEI6nnHfpZjIQIlHGDD2NzaecPHHM5YPvz+gLfW7HqAESw==
+	bh=ihW3EOW+qIGtLZNfp4gyCUx5u69gsfAZSUCykCDofH0=;
+	b=U99YEADkQCrCxWS8PO2ov1Hxff45FvkGf9eF/sOkn8MBh9j9kuMF6aMeRzs/RBK10nV8
+	 XOTBtDC3g04bPnaUypLAaupgpyw3YfiBQNvfQruS9ze3L2xVMqkuswbMqpb4KfZiukopF
+	 tr2kPTooJkqbxnUmwZ4eBmkp7ipuccNU4wGdoEaPwjy5p3nuClI6IJyRQrXMaziaXC/7J
+	 9tIdwMzhhLz/WtbGpE6lEHCOEwPfUqw40DwF9+D+kOoPko9sIPEr4BagUIpCWI4C5gPAe
+	 T340+B/BEp7CVaM1/B9x7lU+r1loFPZM/0LIjUKdijUNA8clgjUhKuPYsLX/L60jvow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dd7OYADa;
-	arc=none smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSNUslLi;
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36BB606A692
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 12:36:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D36BB606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7795C606A6BB
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 12:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7795C606A6BB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dd7OYADa
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ae0a5c1715so121948861fa.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 04:36:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DSNUslLi
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3369bdbd4so3166617e87.3
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 04:36:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796214983; x=1796819783; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796214985; x=1796819785; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2Ls9zHQ/SVff8H3sLo/TFA45hZultTjaEws8Var6Vu8=;
-        b=Dd7OYADa1SNOFHmAaQ5I65SB4IzB6EcWIM5xLMMnAWhavTmqbLFvaQZmMF6dN/NtnX
-         V6+nzt/mJFKMryhwp5WvxkZtcShRT7h8qLA4GU/Itzs0PZnhIqKT45hjB+LZstQTK9t6
-         PekC0mXYdXenVfrmiyVutKpomhnECJgDTJH2mAoVpJ7HGQUfl7lpHmo9mZBkg2FJRfpO
-         1jmRi6nEkOjcYnJ/7sHv0iYmEeF37T9BCa5ciqXUqt/X7SxYNM8P4ym3hki4Sp2XiSRX
-         fRfsokkNCwTMmLCy4Yewfhvj3a3q8S+z1Mfs7LvnKbRhdVL4qYi/e/vbN/3IrYBSWRDC
-         oYfQ==
+        bh=ihW3EOW+qIGtLZNfp4gyCUx5u69gsfAZSUCykCDofH0=;
+        b=DSNUslLiHCogZPLEV4UzTUwOly2K4KOClYLIcR7cHkrFVtee+LiEZC0cpLPhOqsdzy
+         Pjal7ZfTlsvXCqZdtSA46WYqinjaAM3fGIIk1MsBNcBOcOeDT4CnGsDpXA/Z+4uatcZO
+         z+nFGYDnkxdHZWVHQJc5C0WOyylMVlJziOLA1wtb0ktWJruSzMfEOOWdhOj2qYY/1wY6
+         LjdShtGxPv/sAH7TskTsdGsfg6rQpniV0kbqERnDoxTQStUTGFVfaRyVyetQwkvY5OIS
+         nAIZ37VmeL24r9rqTAEE45aSJi0kth883CSURaqKJh0Rz/xL+JPIrwbSGhXH7OaRr0ya
+         MEcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214983; x=1796819783;
+        d=1e100.net; s=20260707; t=1796214985; x=1796819785;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Ls9zHQ/SVff8H3sLo/TFA45hZultTjaEws8Var6Vu8=;
-        b=wQFWtiGDKQ0nZcw8VnsBjETKv95RbsSem9ObjQyUynEhxs77Zx9h3zBl5sMzuMQe56
-         xgaMHiXAFY0VIQAsBk2kjFlGSbvVvwPj7HfKrs55Tmz6htEWNI4KuiHVsNOeYISRQ0cB
-         922xbtkzAjtmksUHf791iu2WF34p9X0mgWU4iXSW7l1+r/ZYYz3FC9MnIJmLGH7mf3zR
-         vctKN7f8om1exNAqpfoFXvi6Q19cl4Ym6+aQ9mpJWMK5qixHM2/SkEw/hMZrz+chwJ8r
-         KnsrSpF3XCkRg8BdIJI/Ek+UtNfCMm7/ELLocVTYjZMClZJdKCKsfLcD/doidvrYLhWg
-         Zfog==
-X-Gm-Message-State: APuU4Z+bpsl7BwL9FTIYM1YYmFAFnyGVRkj0mgKYu9EKxCZaVumkgYSH
-	Q+sTn6P67BjynkZyiAgnQD16XVcQPFP9n/3pe2x7r38q8WRMsHpoduQbucjWHffvzxeSjg==
-X-Gm-Gg: AZFdTZdCF2we6L+VQ4urGf3+cMsfS+GiosD5VjmOIvFfkLdCZfh7Nsl/6qrsrGC+Smu
-	rQNJuavU8GKEn2YayQfgLPAsViA8BGWHYtSKLdY+dPU1nbom2p5k3BajY/wgMufIDBrAAiQmpNA
-	6kEoFZZYo7x1q3NGkRRamjmVl+mVXQPTS1msChLGKRvRRcT4OFmaM25f1ZTL2R1UPHRP/zacn9x
-	z1WYgiZ0mLMyqOX/rjybFG0K5PIzguCWidj+Ug61J7ur+8FYH1tyIr22ybPjRtOSK2xrDUyU2Ql
-	nApVlQDhMlEkD6lff/OFHbXm2UesoaeTZnvsOcdRVTTolYCmHiaTP83RCJ5mBg2u8ch6S79Pa6b
-	Kx6SecZjQAfWUa8Pn2OmELpxt3HsW9PvuL6xQzhIQOx2sT9DqmPRacc+YCONjITTS/7bJL+CdHu
-	G3D5enCAZgcSpSXWiXBfcZIFxUpPR2YWBVEW9u0QVlXeq+OoH3oWmWafn7+HQ1+KA593RA0AfLl
-	BPfvuArJBU/UF3iN2cjUz9/js4Eg4AwIOyVEzQ8mz8HK14HChBvdkgDNTazKAY4g/ZpbAxJlYLP
-	fpLkPrkrLUfDQTKt916tJ9EQ+68zzA7k9/G999Nd/gwrA3Q+PtIMMd+wlqa81ErIs0ULe4dbqRk
-	nHS/Qu5bLJ4apiQE=
-X-Received: by 2002:a05:6512:3a8b:b0:5bf:b96b:89f4 with SMTP id 2adb3069b0e04-5c1b7c00ae6mr11249985e87.19.1796214983101;
-        Wed, 02 Dec 2026 04:36:23 -0800 (PST)
+        bh=ihW3EOW+qIGtLZNfp4gyCUx5u69gsfAZSUCykCDofH0=;
+        b=L8G48F2WqrUVulxHKGGfq8QFOrgoTdkn8dHIX0lvZEDZ82b4iZpILCcD9451gLDK2W
+         nOofaMNuGIysJu6clQ7vcp0FJFXXsESqSe6E7+xMv33/TEsiuHii/qIZhMUFuMA/jGc7
+         dj7LCdJei3R2lkIaw2v16g9JwS8pWasnWVJfFbsmKqlQc94thATgPNE9Z/SA1sECuwUt
+         sWyuUtMcCL6GhkqsULo9AlSbJm93TpC3iaL5+pHCi1kZJyhM8U5iJuTRy2Vfz8ONxrtX
+         1yQiC5nw/UwA8WJ93NOAYS69x0DrADjbUUuDA64ARlYHYfSsMVoMbxw1Qy90Mj2ZmhZ+
+         sCbg==
+X-Gm-Message-State: APuU4Z9wLTor/EUX1bHxPuHWnMYY2XOnQsxw3H2QUTMHzh5tlQu1TddI
+	EItb+CsdDu4Zp4ts+Ko248mSBcVfroiwFwItviFRkujFs8URL7HY3MXNTY7NcgWV8SOTmg==
+X-Gm-Gg: AZFdTZfmzxrBccOqJdWdGVvNgFssOMZAOUXlQh7VjQe0T4EC8A3AoG8LFsqv1huw5VW
+	Dpbo1dpYA0lTZcmcf0sSviyqiHqS3AQhNrX9vr6HzeKMZOu8+mE1usjG/acKezrJzvAXqkBGe1j
+	eceNi1ZFJkxLIX1KNbGlzEfi2UsjYLMZVYpJkKIeOCBIrSUmdicp9eLOlB5SScGV846udl0qhJY
+	vetxZQTqYZOpnqaaByYV/jI331aYesd1m/dpP9vjUZEP+81+eZZ9JFY3FD/FmEVPD5S6SUx1Z78
+	QL1cmccevaFfF+qVr8JGwlXWJxRHHWC6RXI3Zu6r+9b8OazS1dJ2I6ogCuPcLGKAoYUYTNzOxFs
+	UghOxkNw3dIzbGyhI+8ZWZzeKfalTlgH1eUv9vqzLGuS6pZzxu+YCqgUl7vaZJc9dULooUY6UL6
+	yGbBpnQtOH9j24FZ+duEdhcEXP9XXUBFVNZ98biWHcfiFgxQmQhSyl+v4lSeoI3IHdBlk+AkTab
+	URg4okxQ1erqlRl1+ruCvBJBOdJdbnc3rEH/cp1jt8F6CvM8OVCqBRZa0PQ9QNLSKw8/crR/PwN
+	a5L8HrV8pR+G9zy2stHQY2SDyo8N5KICuTZd6CYlaCzWQClWhWT3+SzBzZUfE75v7qbdUGiRq/a
+	u1tKjCFpZvCV9Ezc=
+X-Received: by 2002:a05:6512:110e:b0:5c1:4c0a:49d9 with SMTP id 2adb3069b0e04-5c33b809099mr7035445e87.16.1796214984642;
+        Wed, 02 Dec 2026 04:36:24 -0800 (PST)
 Received: from dau-home-pc.megasoftware.org ([94.28.149.75])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0171c7sm9529553e87.31.2026.12.02.04.36.21
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0171c7sm9529553e87.31.2026.12.02.04.36.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:36:22 -0800 (PST)
+        Wed, 02 Dec 2026 04:36:24 -0800 (PST)
 From: Anton Danilov <littlesmilingcloud@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Eric Dumazet <edumazet@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v8 4/5] ip6_gre: go by the inner protocol behind VLAN tags in ip6erspan
-Date: Wed,  2 Dec 2026 15:36:12 +0300
-Message-ID: <20261202123613.1708463-5-littlesmilingcloud@gmail.com>
+Subject: [PATCH net-next v8 5/5] selftests: net: add a test for ip6gretap and ip6erspan with VLAN tags
+Date: Wed,  2 Dec 2026 15:36:13 +0300
+Message-ID: <20261202123613.1708463-6-littlesmilingcloud@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202123613.1708463-1-littlesmilingcloud@gmail.com>
 References: <20261202123613.1708463-1-littlesmilingcloud@gmail.com>
@@ -113,89 +113,221 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ip6erspan_tunnel_xmit() uses skb->protocol to select the inner header
-for traffic class and flow label inheritance, length checks and ICMP
-errors. ip6_tnl_xmit() uses it to select the minimum MTU. When the
-protocol is a VLAN EtherType, a tagged IPv4 packet can lose its traffic
-class and take the ICMPv6 error path on -EMSGSIZE.
+Add ip6_gre_vlan_inherit.sh. It sends IPv4 and IPv6 packets with a
+given TTL and TOS through ip6gretap, with and without a key, and
+through ip6erspan v1 and v2, directly and through a VLAN device on top
+of the tunnel, and checks on the receiving side that
 
-Use the payload protocol classified on entry to the tunnel. For IPv4
-and IPv6 the classifier has pulled the header and set or preserved the
-network header offset. On -EMSGSIZE, send Fragmentation Needed for
-IPv4 and Packet Too Big for IPv6. Other payloads have no inner IP
-source to notify, so let them take the usual transmit error path.
+ - the outer hop limit and traffic class are those of the inner
+   packet, with a VLAN tag in front of it or without;
+ - on ip6erspan, the COS field of the ERSPAN header is the one that the
+   inner TOS asks for, for IPv4 and for IPv6.
 
-An AI review of an earlier version identified the traffic class issue.
-In VM tests with tclass inherit, a tagged IPv4 packet with TOS 0xb8
-had outer traffic class 0 on ip6erspan v1 and v2. With this change it
-has traffic class 0xb8, as it does without a tag.
+The outer header is matched with tc flower and the COS field with tc
+u32, and the packets are counted.
 
-On native ip6erspan v1, an oversized ARP frame took the ICMPv6 error
-path with the old unconditional else, both with and without an 802.1Q
-tag. With the IPv6 check both frames were dropped without calling
-either ICMP handler. For both tag layouts the IPv4 sender received
-Fragmentation Needed and the IPv6 sender received Packet Too Big.
-Each error quoted the original Echo Request and advertised MTU 1338.
+Without the previous patches of this series 10 of the 24 checks fail:
+the hop limit behind a tag on ip6gretap with a key, the hop limit and
+traffic class behind a tag on ip6erspan, and the COS of IPv4 packets on
+ip6erspan.
 
 Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
 ---
- net/ipv6/ip6_gre.c    | 10 +++++-----
- net/ipv6/ip6_tunnel.c |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/ip6_gre_vlan_inherit.sh     | 172 ++++++++++++++++++
+ 2 files changed, 173 insertions(+)
+ create mode 100755 tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index c413e47c6ceb..0ecee2271bbd 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -1021,11 +1021,11 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
- 	}
- 
- 	nhoff = skb_network_offset(skb);
--	if (skb->protocol == htons(ETH_P_IP) &&
-+	if (payload_protocol == htons(ETH_P_IP) &&
- 	    (ntohs(ip_hdr(skb)->tot_len) > skb->len - nhoff))
- 		truncate = true;
- 
--	if (skb->protocol == htons(ETH_P_IPV6)) {
-+	if (payload_protocol == htons(ETH_P_IPV6)) {
- 		int thoff;
- 
- 		if (skb_transport_header_was_set(skb))
-@@ -1087,7 +1087,7 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
- 			goto tx_err;
- 		}
- 	} else {
--		switch (skb->protocol) {
-+		switch (payload_protocol) {
- 		case htons(ETH_P_IP):
- 			memset(&(IPCB(skb)->opt), 0, sizeof(IPCB(skb)->opt));
- 			prepare_ip6gre_xmit_ipv4(skb, dev, &fl6,
-@@ -1132,10 +1132,10 @@ static netdev_tx_t ip6erspan_tunnel_xmit(struct sk_buff *skb,
- 	if (err != 0) {
- 		/* XXX: send ICMP error even if DF is not set. */
- 		if (err == -EMSGSIZE) {
--			if (skb->protocol == htons(ETH_P_IP))
-+			if (payload_protocol == htons(ETH_P_IP))
- 				icmp_ndo_send(skb, ICMP_DEST_UNREACH,
- 					      ICMP_FRAG_NEEDED, htonl(mtu));
--			else
-+			else if (payload_protocol == htons(ETH_P_IPV6))
- 				icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
- 		}
- 
-diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
-index 931911b5e8a8..3d8b2d5851ef 100644
---- a/net/ipv6/ip6_tunnel.c
-+++ b/net/ipv6/ip6_tunnel.c
-@@ -1227,7 +1227,7 @@ int ip6_tnl_xmit(struct sk_buff *skb, struct net_device *dev, __u8 dsfield,
- 		max_headroom += 8;
- 		mtu -= 8;
- 	}
--	mtu = max(mtu, skb->protocol == htons(ETH_P_IPV6) ?
-+	mtu = max(mtu, payload_protocol == htons(ETH_P_IPV6) ?
- 		       IPV6_MIN_MTU : IPV4_MIN_MTU);
- 
- 	skb_dst_update_pmtu_no_confirm(skb, mtu);
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index fb0a64662053..0d8a5ff31b17 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -53,6 +53,7 @@ TEST_PROGS := \
+ 	io_uring_zerocopy_tx.sh \
+ 	ioam6.sh \
+ 	ip6_gre_headroom.sh \
++	ip6_gre_vlan_inherit.sh \
+ 	ip6_tunnel.sh \
+ 	ip_defrag.sh \
+ 	ip_local_port_range.sh \
+diff --git a/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh b/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
+new file mode 100755
+index 000000000000..94aed82e9441
+--- /dev/null
++++ b/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
+@@ -0,0 +1,172 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# ip6gretap and ip6erspan can take the outer hop limit and traffic class from
++# the packet they carry. Check that they do so for a packet behind a VLAN tag
++# as they do for one without a tag, and that ip6erspan derives the COS field
++# of the ERSPAN header from the carried packet, whether it is IPv4 or IPv6.
++#
++# +-------------------------------+          +---------------------------+
++# | ns1                           |          | ns2                       |
++# |                               |          |                           |
++# |  tun.10 (VLAN 10)             |          |                           |
++# |     |                         |          |                           |
++# |    tun (ip6gretap/ip6erspan)  |          |                           |
++# |     :                         |          |                           |
++# |   veth1 ------------------------------------ veth2                   |
++# |   2001:db8:1::1/64            |          |   2001:db8:1::2/64        |
++# |                               |          |   ingress: tc counters    |
++# +-------------------------------+          +---------------------------+
++#
++# The packets are sent to neighbours that only exist as static neighbour
++# entries, and are counted in ns2 as they arrive, by their outer header.
++
++# shellcheck disable=SC2154 # ns1 and ns2 are set by setup_ns
++source lib.sh
++
++readonly TTL=33
++readonly TOS=0xb8		# DSCP EF, which makes COS 5
++readonly COS_MATCH="0xa0 0xe0"	# COS 5 in the top bits of its byte
++readonly COUNT=5
++readonly LLADDR=00:00:5e:00:53:01
++
++# Offset of the COS byte from the outer IPv6 header: IPv6 (40), GRE with a
++# sequence number (8), then the third byte of the ERSPAN header. The tunnels
++# are created with "encaplimit none", so that no extension header moves it.
++readonly COS_OFF=50
++
++setup()
++{
++	setup_ns ns1 ns2 || exit "$ksft_skip"
++
++	ip -n "$ns1" link add veth1 type veth peer name veth2 netns "$ns2"
++	ip -n "$ns1" address add 2001:db8:1::1/64 dev veth1 nodad
++	ip -n "$ns2" address add 2001:db8:1::2/64 dev veth2 nodad
++	ip -n "$ns1" link set dev veth1 up
++	ip -n "$ns2" link set dev veth2 up
++
++	tc -n "$ns2" qdisc add dev veth2 clsact
++	# Encapsulated packets with the inherited hop limit and traffic class.
++	# flower reads a numeric ip_proto as hexadecimal: 0x2f is GRE.
++	tc -n "$ns2" filter add dev veth2 ingress pref 1 handle 101 \
++		protocol ipv6 flower ip_proto 0x2f \
++		ip_ttl "$TTL" ip_tos "$TOS" \
++		action continue
++	# ERSPAN packets with the expected COS.
++	# shellcheck disable=SC2086 # COS_MATCH is a value and a mask
++	tc -n "$ns2" filter add dev veth2 ingress pref 2 \
++		protocol ipv6 u32 \
++		match u8 47 0xff at 6 \
++		match u8 $COS_MATCH at "$COS_OFF" \
++		action pass
++}
++
++tunnel_create()
++{
++	local kind=$1; shift
++	local -a args
++
++	case "$kind" in
++	ip6gretap)
++		args=(type ip6gretap);;
++	ip6gretap_key)
++		args=(type ip6gretap key 1);;
++	ip6erspan_v1)
++		args=(type ip6erspan seq key 1 erspan_ver 1 erspan 1);;
++	ip6erspan_v2)
++		args=(type ip6erspan seq key 1 erspan_ver 2
++		      erspan_dir ingress erspan_hwid 1);;
++	esac
++
++	ip -n "$ns1" link add tun "${args[@]}" \
++		local 2001:db8:1::1 remote 2001:db8:1::2 \
++		tclass inherit hoplimit inherit encaplimit none
++	ip -n "$ns1" link add link tun name tun.10 type vlan id 10
++	ip -n "$ns1" link set dev tun up
++	ip -n "$ns1" link set dev tun.10 up
++
++	ip -n "$ns1" address add 192.0.2.1/28 dev tun
++	ip -n "$ns1" address add 2001:db8:2::1/64 dev tun nodad
++	ip -n "$ns1" address add 192.0.2.17/28 dev tun.10
++	ip -n "$ns1" address add 2001:db8:3::1/64 dev tun.10 nodad
++
++	ip -n "$ns1" neigh add 192.0.2.2 lladdr "$LLADDR" dev tun
++	ip -n "$ns1" neigh add 2001:db8:2::2 lladdr "$LLADDR" dev tun
++	ip -n "$ns1" neigh add 192.0.2.18 lladdr "$LLADDR" dev tun.10
++	ip -n "$ns1" neigh add 2001:db8:3::2 lladdr "$LLADDR" dev tun.10
++}
++
++tunnel_destroy()
++{
++	ip -n "$ns1" link del dev tun
++}
++
++inherit_count()
++{
++	tc_rule_handle_stats_get "dev veth2 ingress" 101 ".packets" "-n $ns2"
++}
++
++cos_count()
++{
++	tc -n "$ns2" -j -s filter show dev veth2 ingress pref 2 |
++		jq '[.[] | select(.options.actions) |
++		     .options.actions[0].stats.packets] | add'
++}
++
++# Send COUNT packets and check that as many arrive with the outer header
++# fields that the inner header asks for.
++send_and_check()
++{
++	local kind=$1; shift
++	local what=$1; shift
++	local dst=$1; shift
++	local inherit cos
++
++	inherit=$(inherit_count)
++	cos=$(cos_count)
++
++	# Nobody answers: ping sends COUNT packets and gives up.
++	ip netns exec "$ns1" ping -q -c "$COUNT" -i 0.01 -W 1 \
++		-t "$TTL" -Q "$TOS" "$dst" &> /dev/null
++
++	RET=0
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
++		">= $((inherit + COUNT))" inherit_count > /dev/null
++	check_err $? "outer hop limit and traffic class not inherited"
++	log_test "$kind: $what, hop limit and traffic class"
++
++	[[ "$kind" == ip6erspan* ]] || return 0
++
++	RET=0
++	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
++		">= $((cos + COUNT))" cos_count > /dev/null
++	check_err $? "COS not taken from the inner header"
++	log_test "$kind: $what, ERSPAN COS"
++}
++
++test_kind()
++{
++	local kind=$1; shift
++
++	tunnel_create "$kind"
++
++	send_and_check "$kind" "IPv4" 192.0.2.2
++	send_and_check "$kind" "IPv6" 2001:db8:2::2
++	send_and_check "$kind" "IPv4 in VLAN" 192.0.2.18
++	send_and_check "$kind" "IPv6 in VLAN" 2001:db8:3::2
++
++	tunnel_destroy
++}
++
++require_command jq
++
++trap cleanup_all_ns EXIT
++
++setup
++
++test_kind ip6gretap
++test_kind ip6gretap_key
++test_kind ip6erspan_v1
++test_kind ip6erspan_v2
++
++exit "$EXIT_STATUS"
 -- 
 2.47.3
 
