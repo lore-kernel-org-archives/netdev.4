@@ -1,83 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199151;
-	b=1ewj7HgfXyfBOiHoFvvuvMrQXnY5W+V6aNMxjLbf/j4GgKzbDaQWXAPjJC7cDMobGpaN
-	 y/MRBOC/7sv88T8RYLc0KsaP2oSVWY0x4RffjyHMoU5/La0KGM2VnJ3+gmhTpmym8PmCU
-	 5GjQoipB/GQmsupMFRAYqPf1LJulI9LKT7fkWBsjjHllP/0ENnPbcZI35cPVbNSskBbgR
-	 5TxE9G2yDcTjJis8b5hOsvFQ68fXRvItWZKpXXKm9D7BN8zTR71Td0bpajjrC32hc1QUH
-	 Icos10U0ziuw9R9w7dYYkfrSDYBIPjCLvz1cBwyXgp0LhVdPrkv04OYCNdo/oGMhDFg==
+	t=1796199153;
+	b=fxDDNZqFUZptwvnYi3Pwr4Y+eqyJYfUd4M21ORtFN0PRNC4dY0pBVxl3RQClC6UGevYJ
+	 GRYJxFe/hd8l8EdWrAAJ0x3CYVeSA7XAH3tj7YI3V+HKXvj1COYYL53eApeA1Z8AW2eL7
+	 NoIMfdfPb1rhd8FfAsjhpNuKQ+sW7i9la2ooflEhGSJdMY4skirRMjKlb/ZWdyFeEMLC6
+	 QM7iqmnrckxbMgseabonRIKysWET0wPJ0GWk0ZWAEFGuy0B8KxUPPWSLPTPaAtT4acr/V
+	 34yTPl7Dk8HcRTLtM2fv8N3lUL6VmvRB4+gO2zEHCRVZ2lO6pwij6CKigRBB3FSznFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199153;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0HIo4rz8axlN13jY68i+vELhbg/704KN0U7GSSgJ3SI=;
-	b=b9XQXaBsU0zkK3qRK0A1tRe5JEbCV7nvsTpvjrVPKDgJPAnXr4SYnibgObQwqiOndJm1
-	 8daZqsm7mozTJO/xr755or8kTRvAePqZFeqgj7zTI3HxmRUjaI/HkQpl6hu9QbWarDO2X
-	 C/VyavfhOBTaKc1my3WrLKG72P+HifpKP8EBBCW9s0Av5gkwpqrQ0NAt6b7QnOM2Yy7vA
-	 s3DZi2moAtBUtYHygyVlY+OwycIAZa0yI8YePSP/GtnkBVo3JUbJOEkI5EeNOylYp0rir
-	 0KiWyXnfo9EtAui2CN3llyT4jFR3j4klp7PcOTSKp4daAJiYLL83Yvt/Xx/l9byylqQ==
+	bh=As3DIjt2hUUmeowpYvYCKEf2gS+wntq/heT232Gkf1E=;
+	b=DR5kzyLG524adYJI2YQ7LPTI7IPHTxuSQ8YKypEPWfqVxi9r0VFSnwq0IG5HRV3bve2u
+	 jRroYVjYlEy7hW55z8KhH55bZeg5U6Gp+TyZB+6x0Srlde0WvjmgWXinq/Zm77NEqH8yB
+	 4qJoUv4fYBW8HngHSbd6xJIAWkGCfzfAnnHqNQX0ODBlMQ21U9uVSSzkLiFk5FZwNAyHj
+	 G032X7LMsqqIW5Tvg4VLkQqcVTZRbXvzuFaoaGFII7F/B0AWCyoYsjZyL9kslDP6rZ17g
+	 LBJQW7mDOMm0MzD0KKoC2mq276Uejd9sAjO+0vvDXyMoU7Vtk1HzXkm2jxKZZQaiHkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	arc=none smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4916E606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:12:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4916E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78828606A32E
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:12:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78828606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4fb5d96b3so196598807b3.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 00:12:31 -0800 (PST)
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-679aeeddc6bso12680999d50.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 00:12:33 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199150; x=1796803950;
+        d=1e100.net; s=20260707; t=1796199152; x=1796803952;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0HIo4rz8axlN13jY68i+vELhbg/704KN0U7GSSgJ3SI=;
-        b=hpYBPhqsYrzHdIISVSITIymfkMYvivaczZneU/XY2Tanz+JILcjlALpZxdcg4FQ+CA
-         Sz/4T6rDfAHRerOfDIU+d9VYhlhSBUzaAGpsOXEni576uVVmyB5cxRG1UVKebnjX+tIj
-         St2WqtoTMe3qf4oSU81njC3s8Pjd3OyLiK+iZwwq7Jp4n8c82iGMlXWSFZXdj4U6FMNC
-         1SOGP3Gc3NLeCnvMMUZKDh+QK140gemjiiwfn2DagIJz3JMOd/lwfxLwMBDrN7fkRwCz
-         +XOo+oJAU/zXReej6nB9+uUqYOeB8S1XIyIePdZA/EBSK0J39wWpU1dgdR80P9rqhD6l
-         oA4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGZsE95/A8kGpNEH04XQjqL4eZQlgpCuxRZL+0+6ZVJv4L78i+UUsia+aepDGjtzBk67t3zszE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bJlDKQCpYuZ/W6X325mTC0DEiUojt+GqD1Jl5mPjzRtAqAgq8
-	xF14OBJdJstBahtKWY2mMAAK7s3Smn3fRGxQDqelRW595fT3sQYv2Zja
-X-Gm-Gg: AZFdTZfYlH808WZd0FUzrzyJFIthPxHT971eJKJOJkHy7UBne7wPdev6J67djfeA6lR
-	gY92we6ThqiyWoa7KEVsjkZgcx3EyT5Jr9hwJWiheN9S1Tah3qUQZ+fHh1aKC7uB/0DfJC/eO52
-	zwk/gtFX29in1IxXLCUESUC2FpbGO22xmzHuddN0Byx62Re4gtRTXIMqwy8m79GQ/VqCgmM+azr
-	BPUfQQtSWAIByw9IGQHUF6P5tudMHPteZFokyynfR7srqcLxR8wrQRK1irvr+8gmOIHt5B9BRu6
-	MwZQ7Aj25PWlxDmaecDXYqzgwriFCXYy/8v/BVII2at+XG3cnWp+kWXOjavjcK+Sth1Qb3QtOI0
-	wn9Vk9lewyAhXPeTmAQqkSIPcADa5JBxehpid42+8sN3+T6OBlfLHa+ujzUkNXX+1bZeFywzx8U
-	Rkx6Htdkliv5DeqpBtsqQOAOJpPE/hf+bONeLwKU5dNFQmsydTtPl3sljxRqQSHA2TSxZKpLX4D
-	otnGg8P6usmGEgUl6PiH4E8ePambndzm6wd247Fj10IGGoKWJ6mxC1/fUEzNIMN8WAtrvnwFjcV
-	qhkHY/TKy6pSohXxXOdwiG4Y1adBOsKdjHVBggOSvxjxPt64tUBJ4/Vt3BluavPIJkFzc2qNY2g
-	jY+hh4ulOlQvyxhyl5RPqUKkbwbRlU2A=
-X-Received: by 2002:a05:690c:6e8b:b0:8b4:c69d:17e3 with SMTP id 00721157ae682-8b520501322mr164572607b3.32.1796199150350;
-        Wed, 02 Dec 2026 00:12:30 -0800 (PST)
+        bh=As3DIjt2hUUmeowpYvYCKEf2gS+wntq/heT232Gkf1E=;
+        b=qRXOZ2BbUKEuH+g+eo4Gh+Fm1V+tVAGGEu7AQgu34knG/U1hl/1T/EzHi6fEw6TtoJ
+         Jn4Aus0kqm4QiVZMOK6Dg2D5RbZFvh3yj70UZBPqsrmAPqRzpdLGowYGPRtRCj8HIf65
+         il+Fo/qBzJWIOqnZ2Y8tLZvLqdAAEINLnuUa1Ghw/H+8q9oaz3TN7nCUXJ9UAKdUnEek
+         bC0r7I0UmhGyMPMg++w03JXxmz2N1v9Vx68HaQftsyGT6FOtVp2GxpAunl9hbMb8w2iY
+         l5vkaBz080W6yyOWAlsGiV7sKT6teZRE988JXMZTZeHk/5CWwgqVVf7X3gSWAW27v/nP
+         2LkA==
+X-Forwarded-Encrypted: i=1; AL+hErEnVU91E953TOjXt/1ur3OWB19V1wkS87cL46dmcwXCqmSljfHYWNshCWXqAA0+vRxmjRIGU+Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zMay7V7Q389ZUCnjQsIHHG6l5TZ587F7D3ULI/dpuX9M2wjvq
+	TpMFNEkQv2x4H46sMYpfUufsBGzw9k1y7nUF+t4u6mDy6+zu+bgTz+lr
+X-Gm-Gg: AZFdTZc+2Bi7uaEEBCi23GH7zKfBDLmvT0mh4C+tyVPVuxKnJ92ETLNKYHJh7lGchDU
+	arHjveCW+Fe+IHPjqHn1hIhAEz7+J93LFJjsunvj9k4QOYtNba/sWbrU7kFbYQiqzzbY10xmC9E
+	FXXtClvhr1He67JVvoL9RbWtHN+uq88WWEdyZa+utZ148xsSNmVR1uf5zG+M98ImmyOxUuwcird
+	UYeFa+Hf3M2renOqeB55cUoB0RnTeWyJRGY1apmXs4jmKPja6+AzIt6t2DmbYGadgifNXyl1jBv
+	ZArNsY4RC5QGUlRrM7v7RYsVUgq861CVRdIX5VjcQInIWxSUJPm+po7Yo8+bXs9gakMzuyN70hL
+	obv+UvIDIJK/vrmwfvRrrFdrVrQwLW1W309NTnVap22WacORUIS3YDFSBnESJNOob5S+ocKzZSG
+	Pv/J0x3D6YrHxMvFNAlWS59UUWzkWrweTcOcKRZnUdk3sMXugi8TaXvKcJd5Vwmn/+YqHME1Ckj
+	tyzSG2McTCaMdI9DxTvmE9BG3ySPO5qCMvE3yCP1RV9MmACY3NaW+i3sDGLxElwdyvz1KQREVEW
+	om/PNHuNIADPO002xUg12Ur7fy6+CCfj+FgKDk5JrJ01PInDMU/DMgcQrF/TlHiRPk+b2pr9IRg
+	5B/f069uyvDgji5vj5qbAuBkB9eG9Nq4=
+X-Received: by 2002:a53:ac90:0:b0:679:a4a5:10c1 with SMTP id 956f58d0204a3-67df44234a8mr13446570d50.22.1796199152532;
+        Wed, 02 Dec 2026 00:12:32 -0800 (PST)
 Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52034f7absm154405927b3.41.2026.12.02.00.12.28
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df330d552sm17711429d50.5.2026.12.02.00.12.31
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 00:12:29 -0800 (PST)
+        Wed, 02 Dec 2026 00:12:31 -0800 (PST)
 From: Joseph Telaak <joseph@telaak.dev>
 To: sashiko-reviews@lists.linux.dev
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: ethernet-controller: Allow a device-specific nvmem cell
-Date: Wed,  2 Dec 2026 03:12:27 -0500
-Message-ID: <20261202081227.6384-1-joseph@telaak.dev>
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v2 3/3] net: stmmac: Add Siflower SF19A2890 glue
+Date: Wed,  2 Dec 2026 03:12:30 -0500
+Message-ID: <20261202081230.6455-1-joseph@telaak.dev>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <sashiko-outbox-245013@kernel.org>
-References: <sashiko-outbox-245013@kernel.org>
+In-Reply-To: <sashiko-outbox-245015@kernel.org>
+References: <sashiko-outbox-245015@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,25 +86,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> For a fixed two-entry nvmem-cells property corresponding to the
-> nvmem-cell-names items list below, DT binding conventions prefer an items
-> list carrying a per-entry description rather than maxItems with a free-form
-> description that enumerates the entries and restates their optionality.
+> Is MACH_SIFLOWER_MIPS defined in the tree?  Because that Kconfig symbol
+> does not exist, it evaluates to n and prevents DWMAC_SF19A2890 from being
+> enabled unless COMPILE_TEST is set.
 
-v3 will list the two cells under items, each with its description.
+It comes with the MIPS series [1]; until that lands, the glue builds
+only with COMPILE_TEST, as the cover letter says.
 
-> Does defining nvmem-cell-names as a positional items tuple require index 0
-> to always be mac-address while leaving index 1 unconstrained across every
-> binding that inherits ethernet-controller.yaml?
+> Does sf19a2890_gmac_set_delays() fail probe when CONFIG_NVMEM is disabled?
 
-Yes to both. A fixed order of names is how bindings usually list them,
-and on the SF19A2890 the MAC address and the delay calibration are in
-the same factory partition, so a board with only the calibration cell
-is not expected. A binding that needs that can allow it.
+It does. v3 will treat -EOPNOTSUPP like a missing cell and keep the
+bootloader's delays.
 
-ethernet-controller.yaml cannot name the second cell, since the cell
-belongs to the device, so a binding that does not narrow
-nvmem-cell-names accepts any name there. The SF19A2890 binding narrows
-it to rgmii-delay. I don't see a way for a device binding to add a cell
-without loosening the common schema, but I'm happy to follow another
-approach if the DT maintainers prefer one.
+> Should plat_dat->has_internal_tx_delay and plat_dat->has_internal_rx_delay
+> also be set when falling back to the bootloader's delay settings on an
+> uncalibrated unit?
+
+Yes. The TX delay line has no bypass, so v3 will always set
+has_internal_tx_delay, and will set has_internal_rx_delay from
+RX_DELAY_EN as the bootloader left it.
+
+[1] https://patch.msgid.link/20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev
