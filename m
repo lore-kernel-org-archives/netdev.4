@@ -1,58 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.3.11.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797038113;
-	b=LyKcxLND+r06M2YF3A6GYDPU2uPlafLUMsY46z7xpiI6G14YuOf055aO/FDLpyJiSmyK
-	 p9hvi/vVmca/MZHlk8QkNM1lwYhaTyZeeJWPqQHJRO2cUZ9Q7JjCkbjvFj/vwbumbFjFS
-	 P8oHp0j+Dy45581V/UMyCvq03QNZTrDnen1h5xCyWcy5+8Q/fsb0SjoxiJx6SJziWv4RX
-	 brn/RrmebABG1PmYb3r05tHuKP3czfI5gDMGbxnbmVDham6/7gEgS+BOQGFr1NS0qXXqd
-	 NXMSPjGYenV/5Dytf2kKcbmplR0wc96+T9OpSAObwHPgh1k1uynSi8/3aNfosMzl1dg==
+	t=1797038438;
+	b=efQeLj0cUlHO+ZM3w5Fo/GlZzQfiogi+CvfZwCUGBTmoS6g6hjxCxX7DD4KA7ZgqATqN
+	 p02UYp+37N2D+zhSbVSsZV1a+CpoJL5H7Ag3X3vgOnm+RdzKpDzXmQCw5qHE1tabI28QB
+	 2/FPNtkTkOcZO1CB5sKRm2XWGiG4rlyI1VF5PxLEaOUAHSCG5f1C/AWcB0sJ++wJGT1+8
+	 37R7Bwaw/ThrB5KY12SvX7Q9mwV28oNcnRv8FjBLTOagoNmOKZZemo7kFBRLzIMTc2KH6
+	 Xwghg5ST88c8EqTBvgL28lzszniYYk+r+G+Wro6Qskp/mY2ITqqj0A5EQU8+gbtAANw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797038113;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=P2M/IGnLBJIiGX6Fdp3XXwkQJeI3f8hrykDT8++XGkY=;
-	b=laugLC2YR4aAj+dd21TEHFb88E82GThlZigM4V84wAxVKtXMqzWw0A8zAm/UFXbH6i0q
-	 RAA6i36tYpTSUmlJZCYtY+wuO+WB0JGktgyL6NCOjZUQLFW/+hULQTBOrKOQroHLvrDkJ
-	 QR6DFpBKU9ELy0yglJmFR2R0nffmX/AoXl0nGERxjsqYAQbx/1XTQYP1k8QVwMWT6Tm9n
-	 lqFd7uzj1lgolFBVFpMwq/YHRI86peJCjjFF19quj+GczqH5IKVivmfPVIKurihP9JbU0
-	 Dmz2DPYbwnnLM9oOZ9rVRBWSVsgEpWaQPf03KSORgn2EiTD0crSiGOzVYT9v0zHoMLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797038438;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:
+	 X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:
+	 X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:Message-ID:Date:
+	 MIME-Version:Content-Language:To:Cc:From:Subject:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MPRyRGGwDQ95kTFjv2uPNw0SiQMXx2AGT53pgRSIoqs=;
+	b=XH8KTS3Z4QyTMKSa9Od7QgOSoAINC/Uj+H1UQrwiyYZP4hLi3TTaViaNXGWa5WIBaCnG
+	 TTbQlRNMixF7L3aB+fFSEPLMjcz3L2J0YAXXh7At1kHA1WuYGOZbm7Y03538fABG2Nv+0
+	 ImyWx6o0iGg/Sr561uy7csKPLrGFR4nHj3ZGoySKmhljiEvu0GUgLu8AovqyZd7Taiopb
+	 FvLkRRkuBJ0sTk4ZvpAldMp0ROxBHB+CIV4PSr0lLn5QrSj+xgZrXgYbZhXinZiUs5SVn
+	 DYqZxqByi2pxonF1MG9eAWu4IQcHSIvbqCYP5ILd9art0XzuLrhgJZiHoEnWewS+nGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7WrsPzV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4733606A325;
-	Sat, 12 Dec 2026 01:15:13 +0000 (UTC)
+	dmarc=pass header.from=dashjr.org;
+	spf=pass smtp.mailfrom=dashjr.org;
+	dkim=pass header.d=dashjr.org header.i=@dashjr.org header.a=rsa-sha256 header.s=zinan header.b=Ex8gETK+;
+	dkim=fail reason="signature verification failed" header.d=dashjr.org header.i=@dashjr.org header.a=rsa-sha256 header.s=zinan header.b=PzLZdAdU;
+	arc=none smtp.remote-ip=192.3.11.21
+Received: from zinan.dashjr.org (zinan.dashjr.org [192.3.11.21])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 84926606A31A;
+	Sat, 12 Dec 2026 01:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84926606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dashjr.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dashjr.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7WrsPzV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B274C1F00936;
-	Sat, 12 Dec 2026 01:15:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797038113;
-	bh=P2M/IGnLBJIiGX6Fdp3XXwkQJeI3f8hrykDT8++XGkY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=R7WrsPzVprbJLkOyDxVCSn9wvwVDCUdTqzVhSXuhYnAwsu2lp4adnG5TmPzX+TEaA
-	 3BBLNTAS0oWiybNyqIH5vEXwjMLDAnTYvYt6pPLtFtF7LgoTWDXfygVcY+1TvtC1CT
-	 HoNjYhc2UigCBVlryskesLyjtUu7pFUtYILPIxpCBS8GjMODIZVA4xznsODZj105x/
-	 DB55wLPgfgGPjxVDkJ16sqAGxJpfq9Wq6Oq7VHCRmkoQK4+dJi/B7GztZrVrcWQARn
-	 e4V09vLF2RHmTUiR+eQ8Wc4ZwLKl8wQvIH3r8q/oOMLae5WaIRB96z+8116Yhx6sYi
-	 TZXyNO7/xlncw==
-Subject: Re: [PATCH net v2] sctp: validate SACK gap-ack block ranges
-From: netdev-bot+sashiko@kernel.org
-To: shawnq1@163.com
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org
-Date: Sat, 12 Dec 2026 01:15:12 +0000
-Message-ID: <179703811223.3148.5590217191670744045@kernel.org>
-In-Reply-To: <20261209122748.3833098-1-shawnq1@163.com>
-References: <20261209122748.3833098-1-shawnq1@163.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=dashjr.org header.i=@dashjr.org header.a=rsa-sha256 header.s=zinan header.b=Ex8gETK+;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=dashjr.org header.i=@dashjr.org header.a=rsa-sha256 header.s=zinan header.b=PzLZdAdU
+Received: from me (localhost.localdomain [127.0.0.1])
+	by zinan.dashjr.org (Postfix) with SMTP id 8F4B538AF8C0;
+	Sat, 12 Dec 2026 01:18:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dashjr.org; s=zinan;
+	t=1797038430; bh=6iCVVG9ciwqafUvw3i5OoDlD0kwDAX6BlPhlMFmOn54=;
+	h=Date:To:Cc:From:Subject;
+	b=Ex8gETK+NVEhNZ86mXCzJlMZxZFtfJc+SEBCT3RdUmVQqAV4QXEqs+DsrEB8AnwwB
+	 yHzNn6TicoF78tqEFVQDZ2IlMmM1H0OV/mPMZojOeMtBnqVZFBORaiRwbkGTbYcgOl
+	 7TUTNKFNSOxwcsrexq1rtVxVaDFehSAxGiCQB1nU=
+Received: from [1.2.3.4] (redacted.redacted [1.2.3.4])
+	(Authenticated sender: mailrelay)
+	by zinan.dashjr.org (Postfix) with ESMTPSA id 4E49238B022B;
+	Wed,  2 Dec 2026 23:56:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dashjr.org; s=zinan;
+	t=1796255829; bh=Vd05YqKLgyr+pJN5GO62tUrm6XfPA6TRpxuzy5Ajxz8=;
+	h=Date:To:Cc:From:Subject;
+	b=PzLZdAdU8EuMKjIJF5b3L7Bkh4EDXq5JRtB2CTBwugoYpdLALYfyDYXyThviRoGm3
+	 iWwRVtdRccqepIxXEuejtGJFF9DqbXK7XWFrGwfBYB0pG9UgOCHpIPgpdWH/HostKE
+	 GNxRBfnsaxp+Zg+9AzyQvf4c4w5qB4z9S8aoQda8=
+X-Hashcash: 1:23:261202:maxime.chevallier@bootlin.com::9ta8hMAOlERtLYoF:PJ3C
+X-Hashcash: 1:23:261202:netdev@vger.kernel.org::1pAOzolZw9qSIi4j:ehMS
+X-Hashcash: 1:23:261202:andrew+netdev@lunn.ch::kxMgAZe9dlAE5p/P:CpCU
+X-Hashcash: 1:23:261202:davem@davemloft.net::nADrVWN2KXCkkZ0V:krzt
+X-Hashcash: 1:23:261202:edumazet@kernel.org::exmDMVdjqcCAoUb7:kZC0
+X-Hashcash: 1:23:261202:kuba@kernel.org::M0cdRO/4KybsEa8r:/Fq
+X-Hashcash: 1:23:261202:pabeni@redhat.com::Ca7TPbuKDfJ6SGKT:KbSW
+X-Hashcash: 1:23:261202:willemb@google.com::pSByxX+LBfz2q4Lb:m+tc
+X-Hashcash: 1:23:261202:horms@kernel.org::RZgKNh6xLeRt09aT:dwfH
+X-Hashcash: 1:23:261202:leitao@debian.org::3R80CdTL26vyVaWv:BLsI
+X-Hashcash: 1:23:261202:gustavold@gmail.com::SwnCCioch2ND8srw:e5XN
+X-Hashcash: 1:23:261202:mcoquelin.stm32@gmail.com::oIrdrGCtoeaQyl2Q:VsDE
+X-Hashcash: 1:23:261202:alexandre.torgue@foss.st.com::MYsa31yf4=VTrEnp:JWuP
+X-Hashcash: 1:23:261202:linux-stm32@st-md-mailman.stormreply.com::u2nPbJGZsUh2nvz4:lDAi
+X-Hashcash: 1:23:261202:linux-arm-kernel@lists.infradead.org::JjOM+yFGuF=nWHzv:ijQc
+X-Hashcash: 1:23:261202:stable@vger.kernel.org::K17UM/Ihj2Dnz699:+Df
+Message-ID: <4083b9a1-a447-4dde-a377-4aafd41bd182@dashjr.org>
+Date: Wed, 2 Dec 2026 18:56:15 -0500
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,243 +81,254 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Language: en-US, en-GB
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Breno Leitao <leitao@debian.org>, Gustavo Luiz Duarte <gustavold@gmail.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
+From: Luke Dashjr <luke@dashjr.org>
+Subject: [PATCH net 0/1] net: stmmac: use plain TX queue lock in the NAPI poll
+ path
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+netconsole over an stmmac interface can self-deadlock the CPU during early
+boot. The patch is confined to
+drivers/net/ethernet/stmicro/stmmac/stmmac_main.c.
 
-Critical: 1 · High: 0 · Medium: 1 · Low: 2
+netpoll may run a device NAPI ->poll() callback with hard IRQs disabled 
+while
+it holds that NAPI's poll owner. netconsole takes this path when a transmit
+does not complete immediately: __netpoll_send_skb() retries through
+netpoll_poll_dev(), which claims napi->poll_owner and runs the driver TX 
+poll
+with a zero budget. stmmac_tx_clean() then releases its TX queue lock 
+with the
+BH-enabling __netif_tx_unlock_bh(), whose local_bh_enable() runs a pending
+NET_RX_SOFTIRQ inline. That softirq reaches netpoll_poll_lock() on the same
+NAPI and the same CPU that still owns it, and spins forever. On a box whose
+only recovery channel is early netconsole, this is unrecoverable.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The path, verified from source:
 
-- [Critical] A peer can make the kernel read past a stack variable by
-  sending one packet with a SACK followed by a SHUTDOWN.
-- [Medium] sctp: sack_gap_ack_blocks placement inflates struct sctp_chunk
-  slab size
-- [Low] The patch adds a validated `gap_ack_blocks` parameter to
-  sctp_check_transmitted(), but the SFR-CACC 'SACK contains gap acks'…
-- [Low] sctp: commit message omits discovery method, RFC citation, and
-  repeats subject
+     netpoll_send_skb()                        local_irq_save()
+       __netpoll_send_skb() lockdep_assert_irqs_disabled()
+         netpoll_poll_dev()
+           poll_napi()  cmpxchg(napi->poll_owner, -1, cpu)
+             poll_one_napi()                   napi->poll(napi, 0)
+               stmmac_napi_poll_tx(budget=0)
+                 stmmac_tx_clean(budget=0)
+                   __netif_tx_lock_bh() ... __netif_tx_unlock_bh()
+                                              -> local_bh_enable()
+                                                 -> __local_bh_enable_ip()
+                                                    do_softirq()   [IRQs 
+still off]
+  net_rx_action()
+                                                        napi_poll()
+  netpoll_poll_lock()  <-- spins
 
---
+netpoll_poll_lock() (include/linux/netpoll.h) is an unbounded same-CPU
+busy-wait:
 
-sctp: validate SACK gap-ack block ranges
+     while (cmpxchg(&napi->poll_owner, -1, owner) != -1)
+             cpu_relax();
 
-This commit checks the Gap Ack Blocks of an incoming SACK in
-sctp_sf_eat_sack_6_2(). If any block is malformed, the whole gap list is
-ignored, but the cumulative TSN Ack and a_rwnd are still processed. The
-validated count is stored in a new chunk->sack_gap_ack_blocks field and
-passed to the outqueue consumers instead of num_gap_ack_blocks from the
-SACK header.
+__local_bh_enable_ip() only requires !in_interrupt() (it does not 
+require IRQs
+enabled), so do_softirq() runs while poll_owner == cpu; irqs_disabled() does
+not imply in_interrupt().
 
-> diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
-> index 3dafa6e6cab3b..20acd7cdfc8c2 100644
-> --- a/net/sctp/outqueue.c
-> +++ b/net/sctp/outqueue.c
+The bug reproduces on vanilla mainline (7.4-rc5, arm64, nr_cpus=1,
+preempt=none) with no kernel harness. The only non-mainline piece is a 
+local,
+test-only tweak to QEMU's npcm_gmac device model that defers the 
+TX-completion
+interrupt by NPCM_TX_DELAY_NS nanoseconds, emulating real DMA/interrupt
+latency; 0 restores stock behaviour, and no QEMU code is part of this
+submission. The instrument is a few lines in npcm_gmac.c:
 
-[ ... ]
+     /* LOCAL TEST INSTRUMENT -- NOT FOR UPSTREAM */
+     if (!gmac->tx_delay_ns) {
+             gmac->regs[R_NPCM_DMA_STATUS] |= NPCM_DMA_STATUS_TI;
+             gmac_update_irq(gmac);
+             return;
+     }
+     if (!gmac->tx_done_pending) {
+             gmac->tx_done_pending = true;
+             timer_mod(gmac->tx_done_timer,
+                       qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) + 
+gmac->tx_delay_ns);
+     }
 
-> @@ -1275,8 +1278,8 @@ int sctp_outq_sack(struct sctp_outq *q, struct sctp_chunk *chunk)
->  	}
->  
->  	sack_ctsn = ntohl(sack->cum_tsn_ack);
-> -	gap_ack_blocks = ntohs(sack->num_gap_ack_blocks);
-> -	asoc->stats.gapcnt += gap_ack_blocks;
-> +	gap_ack_blocks = chunk->sack_gap_ack_blocks;
-> +	asoc->stats.gapcnt += ntohs(sack->num_gap_ack_blocks);
+Booting mainline with the console on the extended netconsole,
 
-[Severity: Critical]
-Can gap_ack_blocks be stale here when sctp_outq_sack() is reached from
-SCTP_CMD_PROCESS_CTSN instead of from a real SACK?
+     NPCM_TX_DELAY_NS=200000 qemu-system-aarch64 -M npcm845-evb -m 1G \
+       -nographic -no-reboot -smp 4 -kernel arch/arm64/boot/Image \
+       -initrd initramfs.cpio.gz \
+       -dtb arch/arm64/boot/dts/nuvoton/nuvoton-npcm845-evb.dtb \
+       -nic user,model=npcm-gmac \
+       -append "console=ttyS0,115200 earlycon=uart,mmio32,0xf0000000 \
+                nr_cpus=1 maxcpus=1 loglevel=8 ignore_loglevel \
+                netconsole=+r6665@10.0.2.15/eth0,6666@10.0.2.2/"
 
-Only sctp_sf_eat_sack_6_2() writes chunk->sack_gap_ack_blocks.
-sctp_inq_pop() reuses the same struct sctp_chunk for every chunk in a
-packet and for frag_list skbs. It resets some per-chunk fields, but not
-the new one:
+stalls right after "netconsole: network logging started" in 17 of 20 boots,
+with the CPU spinning in netpoll_poll_lock(). With this fix, 20 of 20 boots
+reach /init. A 10 us deferral is already enough to hang 8 of 12 unpatched
+boots, well within real hardware's completion/coalescing latency. GDB shows
+the outer context (the netconsole console thread, hard IRQs off, 
+transmit not
+complete):
 
-net/sctp/inqueue.c:sctp_inq_pop() {
-    ...
-		chunk->data_accepted = 0;
-		chunk->pdiscard = 0;
-		chunk->auth = 0;
-		chunk->has_asconf = 0;
-		chunk->end_of_packet = 0;
-    ...
-	chunk->subh.v = NULL; /* Subheader is no longer valid.  */
-    ...
-}
+     netpoll_send_udp() -> netpoll_send_skb() -> __netpoll_send_skb()
+       -> netpoll_poll_dev() -> poll_napi() -> poll_one_napi()
+       -> stmmac_napi_poll_tx(budget=0) -> stmmac_tx_clean(budget=0)
 
-Suppose a peer sends one packet with a SACK carrying N valid gap blocks,
-followed by a SHUTDOWN. sctp_sf_do_9_2_shutdown() queues
-SCTP_CMD_PROCESS_CTSN (sctp_sf_do_9_2_shut_ctsn() does the same in
-SHUTDOWN_RECEIVED). sctp_cmd_interpreter() then builds a header-only SACK
-on the stack:
+and the nested softirq that cannot make progress, spinning on a
+napi->poll_owner equal to this CPU (poll_owner == 0):
 
-net/sctp/sm_sideeffect.c:sctp_cmd_interpreter() {
-    ...
-		case SCTP_CMD_PROCESS_CTSN:
-			/* Dummy up a SACK for processing. */
-			sackh.cum_tsn_ack = cmd->obj.be32;
-			...
-			sackh.num_gap_ack_blocks = 0;
-			sackh.num_dup_tsns = 0;
-			chunk->subh.sack_hdr = &sackh;
-			sctp_add_cmd_sf(commands, SCTP_CMD_PROCESS_SACK,
-					SCTP_CHUNK(chunk));
-    ...
-}
+     netpoll_poll_lock   include/linux/netpoll.h:76   (spinning)
+     napi_poll           net/core/dev.c:8064
+     net_rx_action       net/core/dev.c:8223
+     __do_softirq        kernel/softirq.c:703
+     ____do_softirq      arch/arm64/kernel/irq.c:78
 
-In that case sctp_outq_sack() gets gap_ack_blocks = N from the chunk,
-while sack points at the 12-byte sackh on the stack.
+A deterministic test object drives the identical path on demand: it 
+stops the
+TX queue, schedules the TX NAPI, disables hard IRQs and calls the exported
+netpoll_poll_dev() -- exactly what __netpoll_send_skb() does after a failed
+transmit. 20/20 unpatched boots hung; 20/20 with the fix survived and 
+reached
+/init.
 
-Wouldn't every frags = (union sctp_sack_variable *)(sack + 1) access then
-read past the end of sackh? That covers frags[gap_ack_blocks - 1].gab.end
-for highest_tsn, sctp_acked() via sctp_check_transmitted(), the
-sctp_mark_missing() pass and sctp_sack_update_unack_data().
+The bug was first noticed on a downstream, forked kernel: a 
+6.12.112-based tree
+carrying out-of-tree iMAPx910 support (CONFIG_PREEMPT_NONE, HZ=100, single
+CPU), booted under a custom QEMU model of that SoC
+(hw/arm/imapx910-hs5.c + hw/net/imapx910-dwmac.c, which emulates deferred TX
+completion via TX coalescing). Neither the SoC nor that machine model 
+exists in
+mainline; that deployment simply hit the race first, and the bug is not
+fork-specific -- it reproduces on mainline as described above. An unpatched
+image stalled in 2/12 and 3/12 ordinary boots, immediately after the 
+built-in
+extended netconsole console registered and replayed the printk backlog. The
+discoverer's GDB sample decoded the interrupted task stack to
+netpoll_poll_dev() -> stmmac_napi_poll_tx() -> stmmac_tx_clean() ->
+__local_bh_enable_ip(), with napi->poll_owner == 0. No physical iMAPx910
+hardware was involved, and no physical-hardware reproduction of this bug is
+known.
 
-The stack bytes read this way would be treated as gap ranges. They could
-mark outstanding TSNs as tsn_gap_acked, lower outstanding_bytes and
-flight_size, move highest_sacked, and trigger fast retransmit. With a
-large N the read could also run past the end of the stack.
+All boots use QEMU npcm845-evb (-smp 4, guest constrained to one CPU via
+nr_cpus=1 maxcpus=1), a mainline 7.4-rc5 arm64 build 
+(CONFIG_PREEMPT_DYNAMIC,
+HZ=250, STMMAC_ETH=y, NETCONSOLE=y, NETPOLL=y, FRAME_POINTER=y), extended
+netconsole enabled on the cmdline. "defer" is the local QEMU TX-completion
+delay (NPCM_TX_DELAY_NS, ns):
 
-Before this patch, the PROCESS_CTSN path read num_gap_ack_blocks = 0 from
-the dummy header. Could chunk->sack_gap_ack_blocks be cleared in the
-PROCESS_CTSN case or in sctp_inq_pop()? Or could the count be tied to the
-header that is actually being processed?
+     Kernel                                 defer      boots  result
+     mainline, unpatched                    0 (stock)  12 12/12 booted 
+to /init
+     mainline, unpatched                    10 us      12      8/12 hung 
+in netpoll_poll_lock
+     mainline, unpatched                    50 us      12 10/12 hung
+     mainline, unpatched                    100 us     12 11/12 hung
+     mainline, unpatched                    200 us     20 17/20 hung
+     mainline + this fix                    200 us     20 20/20 reached 
+/init
+     mainline + this fix                    1 ms       12 12/12 reached 
+/init
+     deterministic trigger, unpatched       0          20 20/20 hung
+     deterministic trigger, with this fix   0          20 20/20 reached 
+/init
 
-[ ... ]
+The fix drops the BH disable/enable from stmmac_tx_clean(), which is 
+only ever
+called from the two NAPI poll callbacks. Those always run with BHs already
+disabled -- softirq, the threaded-NAPI kthread (local_bh_disable() around
+->poll()), or netpoll with hard IRQs off -- so the plain lock neither 
+allows a
+softirq inside the callback nor changes any other path, and it is the same
+plain lock that HARD_TX_LOCK and other poll callbacks already use. The fix
+belongs in the driver rather than netpoll: netpoll legitimately runs a 
+driver
+poll with the NAPI owned and IRQs off, and it is the driver's unlock helper
+that re-enables BHs from inside that poll. No functional TX/RX change.
 
-> @@ -1481,7 +1487,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
->  		}
->  
->  		tsn = ntohl(tchunk->subh.data_hdr->tsn);
-> -		if (sctp_acked(sack, tsn)) {
-> +		if (sctp_acked(sack, gap_ack_blocks, tsn)) {
+The same class of bug was fixed the same way in the USB CDC drivers, cdc_ncm
+(commit 108ca34cf4b4, "net: usb: cdc_ncm: don't enable BHs in tx_fixup under
+netpoll") and cdc_mbim: there a _bh unlock reached by netpoll with IRQs 
+off ran
+softirqs inside the netpoll-held section, and the fix was to use the 
+plain lock
+because every caller already has BHs or IRQs off.
 
-[Severity: Low]
-This isn't a bug, but later in this same branch of
-sctp_check_transmitted() the SFR-CACC check still uses the raw count from
-the wire:
+Neither test aid is part of the submission: the QEMU npcm_gmac TX 
+deferral is
+a local test-only change (not intended for upstream), and hs5_trigger.c is a
+test harness only. The submitted patch touches only stmmac_main.c.
 
-	if (sack->num_gap_ack_blocks &&
-	    q->asoc->peer.primary_path->cacc.
-	    changeover_active)
-		transport->cacc.cacc_saw_newack
-			= 1;
-
-The matching reset in sctp_outq_sack() now uses the validated count:
-
-	if (gap_ack_blocks)
-		transport->cacc.cacc_saw_newack = 0;
-
-When a malformed gap list is ignored, the reset is skipped, but
-cacc_saw_newack can still be set to 1. I could not find a visible effect,
-because sctp_mark_missing() is not called when gap_ack_blocks is 0.
-
-Should this test also use the new gap_ack_blocks parameter, so that all
-outqueue consumers see the validated count as the changelog describes?
-
-[ ... ]
-
-> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-> --- a/net/sctp/sm_statefuns.c
-> +++ b/net/sctp/sm_statefuns.c
-> @@ -3498,4 +3501,24 @@ enum sctp_disposition sctp_sf_eat_sack_6_2(struct net *net,
->  	}
->  
-> +	/*
-> +	 * The outqueue expects Gap Ack Blocks in ascending, non-overlapping
-> +	 * order.  If the list cannot be used safely, ignore its gap information
-> +	 * while still processing the cumulative TSN Ack and a_rwnd.
-> +	 */
-> +	frags = (union sctp_sack_variable *)(sackh + 1);
-> +	num_blocks = ntohs(sackh->num_gap_ack_blocks);
-> +	max_offset = asoc->next_tsn - ctsn - 1;
-> +	for (i = 0; i < num_blocks; i++) {
-> +		start = ntohs(frags[i].gab.start);
-> +		end = ntohs(frags[i].gab.end);
-> +		if (!start || start > end || end > max_offset ||
-> +		    (i && start <= last_end))
-> +			bad_gap_ack_blocks = true;
-> +		last_end = end;
-> +	}
-> +	if (bad_gap_ack_blocks)
-> +		num_blocks = 0;
-> +	chunk->sack_gap_ack_blocks = num_blocks;
-> +
->  	/* Return this SACK for further processing.  */
->  	sctp_add_cmd_sf(commands, SCTP_CMD_PROCESS_SACK, SCTP_CHUNK(chunk));
->
->
-
-[Severity: Low]
-The changelog still does not say how this problem was found.
-Documentation/process/maintainer-netdev.rst asks that every netdev bug
-fix state in plain English how the issue was discovered. There is no
-Reported-by: or similar trailer here that would imply it. Was this
-found by code inspection, by a fuzzer, or from a report against a
-running system?
-
-The commit body also still begins with a second copy of the subject
-line. That looks like a leftover from turning the email into a
+The Fixes: tag names the commit that introduced the offending lock 
+choice, in
+line with the recent cdc_ncm/cdc_mbim fix, whose Fixes: likewise points 
+at the
+driver commit that added the _bh lock to the affected function (for cdc_ncm,
+c84ff1d6dff3). 8fce33317023 ("net: stmmac: Rework coalesce timer and fix
+multi-queue races") did two things in one commit: it moved stmmac_tx_clean()
+from the coalesce timer into the NAPI poll (__napi_schedule()), and 
+changed the
+plain netif_tx_lock() to the BH-enabling __netif_tx_lock_bh(...). Before 
+it the
+TX cleanup never ran in a netpoll-owned poll and used a non-BH lock, so the
+self-deadlock was unreachable; after it the driver's poll re-enabled BHs 
+under
+netpoll. That change is what this patch reverts the lock choice of. The 
+netpoll
+side of the hazard is older than the current poll_owner implementation --
+89c4b442b78b ("netpoll: more efficient locking") only replaced a 
+non-recursive
+spin_lock with the cmpxchg() loop, and the same-CPU re-entry hangs 
+either way
+-- so the driver-side commit is the sensible anchor rather than a netpoll
 commit.
 
-Neither the changelog nor the new comment in sctp_sf_eat_sack_6_2()
-references the specification. The validation rejects blocks with a
-zero Start, Start greater than End, overlapping or out-of-order
-blocks, and blocks beyond the highest TSN sent. Could you cite the
-relevant part of RFC 9260 Section 3.3.4 so it is clear which of these
-rules come from the protocol and which only reflect assumptions made
-in outqueue.c? As far as I can tell, both the discovery information
-and an RFC reference were already requested during v1 review.
+The change is two lines with byte-identical hunk context on every active
+stable tree, so it applies as-is from 6.1.y up. Verified with git am, git
+apply and GNU patch against v7.3.7, v6.18.66, v6.12.120, v6.6.163 and
+v6.1.193 (each yields the tag plus exactly the two-line change; only the 
+line
+offsets shift). The stmmac_tx_clean() signature on 6.1.y/6.6.y lacks the 
+newer
+bool *pending_packets argument, but that signature appears only in the hunk
+header, which patch tools ignore. Cc: stable@vger.kernel.org is set so the
+stable team can pick it up.
 
-[ ... ]
+This bug was found by an AI code review assistant (GPT-6.2-Sol, high
+reasoning effort); its guardrails refused a follow-up request to help
+prepare the report, so a second AI assistant, DeepSeek V4.1 Flash (high
+reasoning), produced the source analysis, the reproducer, the arm64 build,
+boot and GDB testing, and this write-up. I reviewed the change and its
+evidence and certify it with the Signed-off-by in the patch.
 
-> diff --git a/include/net/sctp/structs.h b/include/net/sctp/structs.h
-> --- a/include/net/sctp/structs.h
-> +++ b/include/net/sctp/structs.h
-> @@ -599,4 +599,6 @@ struct sctp_chunk {
->  	struct sctp_chunkhdr *chunk_hdr;
->  	struct sctphdr *sctp_hdr;
-> +	/* Gap Ack Blocks accepted for SACK processing. */
-> +	__u16 sack_gap_ack_blocks;
->  
->  	/* This needs to be recoverable for SCTP_SEND_FAILED events. */
+The patch is the only artifact sent to the list. Supporting notes (a
+deterministic reproducer and a source/policy audit), plus the out-of-tree
+iMAPx910 Linux port and the QEMU machine and NIC models behind the original
+observation, are available on request.
 
-[Severity: Medium]
-Placing the new __u16 between sctp_hdr and sinfo seems to cost more
-than two bytes. On 64-bit, struct sctp_sndrcvinfo is 4-byte aligned
-and currently starts at offset 112, right after the sctp_hdr pointer.
-With sack_gap_ack_blocks in front of it, sinfo moves to offset 116,
-and the following struct sctp_association *asoc pointer then needs
-another 4 bytes of padding.
+Signed-off-by: Luke Dashjr <luke-jr+git@utopios.org>
 
-Unless I miscounted, sizeof(struct sctp_chunk) grows from 256 to 264
-bytes. The trailing __u16 bitfield word (rtt_in_progress,
-tsn_gap_acked, fast_retransmit, tsn_missing_report and the rest) is
-also pushed from the fourth cacheline into a fifth one.
+Luke Dashjr (1):
+   net: stmmac: use plain TX queue lock in the NAPI poll path
 
-sctp_chunk_cachep is created in sctp_init() with SLAB_HWCACHE_ALIGN.
-On machines with 64-byte cachelines every chunk object would therefore
-be rounded up from 256 to 320 bytes. That cost applies to every DATA
-and control chunk on both the transmit and receive paths.
-
-In addition, sctp_set_owner_w() charges sizeof(struct sctp_chunk) to
-sk_wmem_alloc, sk_wmem_queued and asoc->sndbuf_used for every
-outbound DATA chunk, so the usable send buffer shrinks too.
-
-There is already a 6-byte hole at the end of the structure after the
-__u16 bitfields. Could the field go there instead, and could you
-confirm the layout with pahole?
-
-Alternatively, the count is only needed while one SACK is being
-processed. Is it possible to avoid storing it in struct sctp_chunk at
-all, for example by validating the gap list in sctp_outq_sack()
-against the header it is handed? That would also tie the count to the
-SACK header actually being processed.
+  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 4 ++--
+  1 file changed, 2 insertions(+), 2 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209122748.3833098-1-shawnq1%40163.com
+2.43.0
+
+
