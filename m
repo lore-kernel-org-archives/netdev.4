@@ -1,88 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204034;
-	b=gou6H7TCmQdeauO5/A85hWwdYqQ/gtaPgSqyWxS7jPTu/gg5i/v4gH1LXDYhpBc5eDD6
-	 gn6vkBxcaifWF7/M2M/Bxa9hp21gTw7+gey9Du3e/OrAXQL5Zegns/ruWlgRZvxUXoaPQ
-	 IrY+Vmu04WkGwZ5/uyETxwaVCefJ5uloZU7KQp2p+C5XkUf8RzcYHpHypsjQBJBkGN/lk
-	 nAGygCliEYXMej120X1IH9UdTnibBP4HogAtTKZ5zNX4wqUt0d61rfLiotDU0HwoRpioX
-	 rcdOCh0xhCpxgy7PIsSGTQguafVTG6nTBDWSrTVLdTym6wDFOoIxZad4LdbOnzPW+lA==
+	t=1796204050;
+	b=eQLdVT1p1YTpq5HfjgUxhadZKK89Ksu1vrzcaejuX9QPlWyKFk5HMV2TMwjPPN1lQW81
+	 OLcuFYLSPd4lFp7ZwBKzhke2E6w23CZKvD8kpgnWqP7Y53oyS10W9pXOvdVuOsr/bHcmI
+	 1r3ba57tP6kbG9ygh1jQpTOgvp3XOjnuT5OytU4gUAek0cfIew5io/FxDIutCXE+eLtKz
+	 rh5pW+Sdpmt3Hn0MH4wqgbGtwZnWndo5c1MsoFEW7i/nm2895wC+9LbYLJpQud1ZrFa1H
+	 XshfDXS+YzvVSlwYMQTt3074suDEK+s+B46IdZkpqmeRHnXO8Di1cXVVgj5u2JhNSjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204050;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=v9UJkOHuWVJImWYhWuhrTNX9bu088L3TKOMzqRnZ23g=;
-	b=5ZretZlcJuzgs0HGfNkVEl2LEJ7Stq2Gkw2BvSWTmwI3NbTPfTCdd3a0tQ8s3ctu+0OC
-	 v+DDaB+9PgeBawp3sZV1fvr4qaeJAsyBalAvFSGvhnhumjpIDiRtML+C5gYrpf2XP7Lma
-	 sVbv7HyWbmZsAXb9lK4CM+UfQreFjNIVP/VDCXIKoAHqFgmR814MemILFsVuNDFq4puGa
-	 FOvNotcX0ZUBhMM+vb+mqjQYnmkKuGTocudb2sKCbm8mJ4wDFxfARVsLLokf0ju/7YIsT
-	 72LKnhxkW7B2ZtzMP5pIx+l5wCMLw5GSYtBaSl5YZsuzmxbcleHDhV/riuJ4AwZOQsA==
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=457jysOGGXymIXAxCwuB2C84bZYhQVXd7rpG/34iWsM=;
+	b=MryYAGdBpbYiBbDVr3frIrhMvIaxriLS5JhdPsN8FTPh42HUe0du81zq6GJpX1sSVKf2
+	 AHAHN2/mh1D5Ntzp8iSVeVqB0iQgUxxmIPAvdxKIqlZ77WuBU0fC/+wzO7uK5HK1y2x/u
+	 UbF4ybd/W0fUMNPBu3jHr7em0xaj4meh2L7B3XhksZVuf52UJ+gUpENkDo+h3WDuiGPf0
+	 uXeCiP9cT8pX7LPGkSw1Tsv/SBJHS0s3wXYwarHHw+FSWSqcbzszCdwCX8OIj5rjNWm+Q
+	 2kDjcc24PY/End+3ZrjSuqrNR1b0Pxen3J2ClJTfxVR04DCI3ausxLqxL8wQknZ1x6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=OPYv9WQI;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fhfYOtdY;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCDA606A696
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:33:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCCDA606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6828E606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:34:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6828E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=OPYv9WQI
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-49412eb1474so8607545f8f.3
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:33:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fhfYOtdY
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492f0a1b685so9228517f8f.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:34:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796204032; x=1796808832; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v9UJkOHuWVJImWYhWuhrTNX9bu088L3TKOMzqRnZ23g=;
-        b=OPYv9WQIPGoVYn+wU5D2hI3L+RZURMG4usdQ5YvII5Njg9kBtN/l/0aiNBlZZ5BeRZ
-         ds6lB5eatUJkddWF7JiKlji+vlgm2J+lQxnX6X4O3H5DfWsbdugr/JIaoUX9s9WRQC0o
-         232WWytCbOQYzxsHxFuvuEQqWzW55s1nQ46gXq4qDZPtr/r6MM2SIL/y7wymZUPlVFCJ
-         WzoNKriRIjFln5DCFG08Q184T3Nn66z7+r7gJZq1AqC6A+cOxRGdbMY6WJ+wA3/xTRV4
-         yRd5aZAgu/FcoCPfPzbmvUHri4rCRFhmvAS1TSrH/iajc+UhHxWEbNY3/tcE1cm2pitE
-         oLYA==
+        d=gmail.com; s=20260707; t=1796204049; x=1796808849; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=457jysOGGXymIXAxCwuB2C84bZYhQVXd7rpG/34iWsM=;
+        b=fhfYOtdYKApVgcNKpI9TaMnfXLc8ApvhCBCgZBSgQ8D8baiXnpN7eOe/0/r0vl3dnE
+         t0N9lJqiN1A57NauWjUaIbdoDObsMJsJsodKuQnUtHdV/hCxyTv45+JEW5I7Y9W1DK4J
+         tmhDodHGuyMN1dldZXxOMpbA8lDS5vs+PBSXw7nzV+psj8SS9lshUmEjkSPe57PYMELS
+         W4YICmZlTer2dEx6fzuuB6FrAaW3xLFCLqUtv/UU2zvvjIkWHaccDQi8aGVZ2/X1zNYy
+         0/7KozAuqQqWDam2ueZODPSC/6EFnuK1a6U2zVvv8QCq70wVeHSyWMckmUJXFrhPaJiU
+         Ct+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204032; x=1796808832;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=v9UJkOHuWVJImWYhWuhrTNX9bu088L3TKOMzqRnZ23g=;
-        b=H9aGb8wzHYLwIhgThj2M3g95guMTdvdBryEiJrg0hpiPdcGmSZ8cV/bg+uUwhLGJu/
-         FLJUWnqvubGjHDccy6dit8a8cgl8Wgw4iA0DZcDtro19wZm6jCCWwoY3s7VKiXITJGT/
-         4J3qGe8YIW46Ja+5Ile667AJkh9kNNUnx+xyvBKKPHl8yVhCS3ZPNCINSdL5l5mosbEG
-         3XY1r463wKjn080QLLkrKG+n1PLe6L8aHiGtyf134OiqxZcofiWgtHKrycZJBgxJNZCa
-         thD3FgEG0MY1Ckso0vaoLrFRVQV3SpSSw9tjcg0vs26S2YXuUKy8hzr7dhiaY6IZo8x4
-         FlzQ==
-X-Forwarded-Encrypted: i=1; AL+hErEhsCoiCrffVCWNVFQ9uQkNK73y6nsAipr+3ust2UCtLlZKjXgB8vvPn9cbEY7cjByMgL1nwX8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z96fZrtB5Nw+MsQ/JApILPg+a45VRtmYujo8wRW5ajxtna1rBlw
-	2AoTYbVcRIsOtHuELz+ETTCOrhk3YxKW03Qc5GwjVC6m51p73BfjR1FSJGkER8N5fpk+qHGTypu
-	pVz4AaaAd9Q==
-X-Gm-Gg: AZFdTZcbZQiedJYshtK0DFIfKqO5eKHUtwDXLCYi2E4PDKw/3zsVhJ6q6TjBnC7EfLl
-	4f0zUMzHZvPTD0OiWuFKaBHpkdmcV9QXd+nh/WE0bFBpClP0wd8azqGXURow7FJ6iasNf7REghu
-	j4NCNtVHz24T3jF5+iSJbDJcJy2PtlqC/+oERQ4/6xEIZ7HInDXBtxAV8CW6XIRWkWaK2vm+fCP
-	RAIVqUrf9BXMtrf6bxd50k1WCYf4+q66fQgT0wIKpQS052hny2k5hgk/+9R111tVHNFvxVgXx1Q
-	cHePflx1X57x4KKWlpYXpX2dDmS8e2mgLQBWXOazQGwGCpmk5sAyK/7u1FXmgISehm6B/tKryw2
-	qBfR6FIniPuKB/T4fHxCW9W92mlbvaG/y6F0itixuEHpMooyVXsoIfQbcMKR5hmZcmOB3jZPPbC
-	edAS1cS9kAms46KGzAiO1gZ2x9iGe3H5CYlBCvXaKj0susAGrdSYrJ4O1VcI07RzG6F0OKP26Yk
-	GfpeH74GmH315/swC5JDwJ+ziFTHjQnkhsX6KgRZqq1qWB1x61cxlpCkIyZm8raiIYzWBgGy4sZ
-	eaxpRZrP2S5hcQqAQ2u8qIclvVny0mCeYewZKVctY/mQorDp8Z+Zg2aaSA==
-X-Received: by 2002:a05:600c:840d:b0:4bb:6814:738c with SMTP id 5b1f17b1804b1-4bb88820cedmr824688675e9.22.1796204031948;
-        Wed, 02 Dec 2026 01:33:51 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm2001386595e9.4.2026.12.02.01.33.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:33:51 -0800 (PST)
-Message-ID: <5419219c-f8f0-47b6-86ef-403691400eec@blackwall.org>
-Date: Wed, 2 Dec 2026 11:33:50 +0200
+        d=1e100.net; s=20260707; t=1796204049; x=1796808849;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=457jysOGGXymIXAxCwuB2C84bZYhQVXd7rpG/34iWsM=;
+        b=a5OfWdoX8Or/+nUVLaxq8ZiS5oSh0B0EcT32+Y5Lbz+kOLjdkiMM7G2S+tk0f8tZEy
+         g2a4ZRDingyckQFipJWv8599sr098BM8g0o3w2qi7z7eF8hYuPtduGjfQsnc275kkECP
+         Dbda02GDagSvkQs614SDFiM0Xx0Q1BeJu21fcSTseeN+LAy+mFKnMTyYvXjqa6zVhV2O
+         +Wkps96fAR/SjzYTWHW+xihT0nPSxYp0CQ+QWo11tyxB11EfvrEL7kVy0DR9w4shwkA6
+         064EM4Pb0Yvrb6+plNRl9H+TGxnepZR0S5L3soljP3QqFQ8GGMUgotxcDw4+9BUnBdN0
+         RzmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGrQ28COoSluB54OGJH36fRHk2XV2gse6DPlJXwbbOyKvHzptHQnFa2Yxg39C7n/lKVuyzPknQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8W+wlq24xUL0fpBgzTz+DAom+IFT01VL0hvovaePuOn5NT7yiN
+	Mt8oE84ejkJWC7Sf/MxiuDMRz8fBkC4QAT5RN+Czg4uM80Ey+eGcxUEO
+X-Gm-Gg: AZFdTZcdxvueOFvJGmxIoww1nQ2PXlMR8zDFcf/Ohjr/tPStZbyb24N6RY8zTMhW3Mi
+	VWt9WrztVf3kKQlLMu37Ic3UtOOACwGMu37X+zN7++VlT1YukF0onq6HKpZiqV3rZ60MXsZFN7p
+	1fXaspHOthVVunMWfZuEf4eL0CvE/xtZjFqC/lY078b/BKylzr8yXLdMlGLBQggBiZ+OsTp4dAv
+	EhPCyn3IZgNse9yqzU5ztj53mqrgcaM0ZUmz4vT9E9LxQRUqFEJfvqCyrp3F2GM7dGqP13jRHBs
+	Wyujn9LNUlKgGir/9fZ3SBVzgO4rx1ZkM5h5qKhX61pepDcZZuI2qRmd9W2S0UBwEPLCubSHreX
+	Teh0QzVHk2Ay5TR0dt4TSPNcCELcskRfz1ofqOVCx8CUI8aX2ACPj9vZfKfRuDi0VoFgnP844PF
+	vhYgIlkKBBOrhfPaQhHziJ+dgjocKjKP019tVxs7xhuEx3woYY3bnSd/RmPPiXEx43dsNKnJZrB
+	YxyIBc0g1EIFFfzFregN2ZFS1LLoFIUW8trUGga3Hwi99jKcvFC8v8Xa9QI2wgUxbFRYwilUIrR
+	ARP5V0LUmsvFNBuxhoQzRiuLLp9tPq0WLEf2QAkeY1Nyt/uTWOyc7zsROGt+//m8l2u0W2ytc4m
+	5Mo/NpVQ6EMI8BM5IPNw8eEZHVjXZryBqF6JDBYnyjcktg8nSLMZ4oCvZuC1ifJXMUXMesAIX3G
+	s=
+X-Received: by 2002:a5d:584f:0:b0:4b9:8ac3:f5fa with SMTP id ffacd0b85a97d-4b98ac3f6d5mr45971998f8f.48.1796204048525;
+        Wed, 02 Dec 2026 01:34:08 -0800 (PST)
+Received: from iku.lan ([2a00:23c8:254f:fd01:46f2:a7e1:88ba:8a31])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:34:08 -0800 (PST)
+From: Prabhakar <prabhakar.csengg@gmail.com>
+X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+To: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H and RZ/N2H SoCs
+Date: Wed,  2 Dec 2026 09:33:41 +0000
+Message-ID: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,400 +119,125 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 3/6] net: flow_offload: allow drivers to
- validate and invalidate cached paths
-Content-Language: en-US, bg
-To: Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org
-Cc: bridge@lists.linux.dev, coreteam@netfilter.org, davem@davemloft.net,
- edumazet@kernel.org, fw@strlen.de, horms@kernel.org, idosch@nvidia.com,
- kuba@kernel.org, netfilter-devel@vger.kernel.org, pabeni@redhat.com,
- pablo@netfilter.org, phil@nwl.cc, willemb@google.com
-References: <20261201182227.3990791-1-florian.fainelli@broadcom.com>
- <20261201182227.3990791-4-florian.fainelli@broadcom.com>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <20261201182227.3990791-4-florian.fainelli@broadcom.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 01/12/2026 20:22, Florian Fainelli wrote:
-> A classifier can lack the mark, DSCP and output-interface context used
-> to select its forwarding path. Provide optional owner validation and
-> invalidation callbacks so an accelerator can validate the actual cached
-> routes and Ethernet peers instead of treating a partial FIB lookup as
-> proof that a software path is stale.
-> 
-> Retain direct-path dst references for validating hardware consumers.
-> Mark references held only for that purpose so packet lookup and GC keep
-> their existing route-validation policy. Validate without creating a
-> neighbour, and report missing or unsupported context as unavailable. For
-> untagged bridge paths, resolve the bridge neighbour through the FDB and
-> compare the physical transmit port. Return the reverse cached peer MAC
-> when requested, so ingress guards use the owner's authoritative peer.
-> Allow the bridge STP accessor under either RTNL or RCU for flow workers.
-> 
-> Notify forwarding caches before FDB movement or deletion and after
-> publication, including administrative dynamic entries hidden from
-> switchdev. Track a generation per network namespace for flows traversing
-> a bridge, sampled before path construction. Reject stale construction,
-> packet lookup, GC and hardware admission. This also retires software-
-> only and hardware-capacity fallback owners after a client moves, without
-> walking flowtables while bridge learning holds its locks. Non-bridge
-> flows keep their existing semantics.
-> 
-> Invalidation marks the owning connection for teardown. Owners retain the
-> cookie through an RCU grace period after DESTROY; drivers stop calling
-> back when their rules are destroyed. Conntrack ownership remains held
-> until asynchronous deletion has completed.
-> 
-> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-> ---
-> Changes in v2:
->    - Validate the owner's cached route and neighbour without allocating
->      entries; missing context is unavailable validation rather than proof of
->      a stale software path.
->    - Resolve untagged bridge neighbours through the FDB and return the
->      authoritative reverse peer MAC for ingress guards. Permit the bridge
->      STP accessor under RCU as well as RTNL.
->    - Notify forwarding caches around FDB mutation and publication. Track a
->      per-network-namespace generation for bridge paths so software-only and
->      capacity-fallback owners also retire on moves, deletion and aging.
->      Preserve non-bridge cache semantics.
-> 
->   include/net/flow_offload.h            |  14 +++
->   include/net/netevent.h                |   1 +
->   include/net/netfilter/nf_flow_table.h |  13 ++-
->   include/net/netns/flow_table.h        |   3 +
->   net/bridge/br_fdb.c                   |  26 ++++-
->   net/bridge/br_stp.c                   |   7 +-
->   net/netfilter/nf_flow_table_core.c    |  57 ++++++++++-
->   net/netfilter/nf_flow_table_offload.c | 139 ++++++++++++++++++++++++++
->   net/netfilter/nf_flow_table_path.c    |   8 ++
->   net/netfilter/nft_flow_offload.c      |   6 +-
->   10 files changed, 257 insertions(+), 17 deletions(-)
-> 
+From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
+Hi all,
 
-In general I'm not a fan of sprinkling a new notification around the bridge,
-I've left a few comments and a potential alternative that is more contained, but
-at the very least if a new notification mechanism is at all needed (which I'm yet
-not convinced of) I think the scope should be per-bridge instead of netns-global.
-As it stands any FDB change in the netns (learning, aging) invalidates
-all bridged flows, including software only flowtables.
+The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from the
+RZ/N1 A5PSW, but with a different port topology, additional clock and
+reset resources, and different tag control-data semantics.
 
-More below.
+This series extends the existing A5PSW DSA driver to support the ETHSW
+variant while preserving RZ/N1 behavior. It adds a distinct DSA tag
+protocol for ETHSW, selects switch topology and tag protocol through
+SoC match data, handles the ETHSW clock and reset resources, and applies
+a management-port frame-length workaround for an ETHSW hardware issue.
+The binding and Kconfig entries are updated to describe and enable the
+new variants.
 
-> diff --git a/include/net/flow_offload.h b/include/net/flow_offload.h
-> index 70a02ee143080..ab5c0677debb4 100644
-> --- a/include/net/flow_offload.h
-> +++ b/include/net/flow_offload.h
-> @@ -697,6 +697,20 @@ struct flow_cls_offload {
->   	bool use_act_stats;
->   	unsigned long cookie;
->   	struct flow_rule *rule;
-> +	/* Optional owner notification when a rule no longer represents the path.
-> +	 * Call under RCU; the owner retains the cookie and callback until a
-> +	 * grace period after DESTROY. Drivers must stop new calls at DESTROY.
-> +	 * The callback must not sleep or call back into the offload driver.
-> +	 */
-> +	void (*invalidate)(unsigned long cookie);
-> +	/* Optional cached-path validation, called under RCU during REPLACE.
-> +	 * Return 0 for a valid path, -ESTALE for a demonstrably stale path,
-> +	 * or -EOPNOTSUPP when validation is unavailable. Do not sleep or
-> +	 * call back into the driver. The callback does not invalidate its owner.
-> +	 * If ingress_mac is non-NULL, also return the peer MAC from the cached
-> +	 * reverse Ethernet path, or -EOPNOTSUPP if it is unavailable.
-> +	 */
-> +	int (*validate)(unsigned long cookie, u8 *ingress_mac);
->   	struct flow_stats stats;
->   	u32 classid;
->   };
-> diff --git a/include/net/netevent.h b/include/net/netevent.h
-> index 1be3757a8b7f0..68258accc9eab 100644
-> --- a/include/net/netevent.h
-> +++ b/include/net/netevent.h
-> @@ -30,6 +30,7 @@ enum netevent_notif_type {
->   	NETEVENT_IPV4_MPATH_HASH_UPDATE, /* arg is struct net ptr */
->   	NETEVENT_IPV6_MPATH_HASH_UPDATE, /* arg is struct net ptr */
->   	NETEVENT_IPV4_FWD_UPDATE_PRIORITY_UPDATE, /* arg is struct net ptr */
-> +	NETEVENT_BRIDGE_FDB_UPDATE, /* arg is the bridge net_device ptr */
->   };
+v5->v6:
+- Dropped the fixes patches which were part of v5 as they were posted
+  separately (and now are merged)
+- Patch #2 is newely added to fix module alias.
+- In patch #3
+  - Squashed the kconfig changes into this patch
+  - Updated commit message to reflect the Kconfig changes
+- In patch #4
+  - Updated the comment to clarify the SWCTRL port speed selection
+    mechanism
+-In patch #6
+  - Added reviewed-by tag
+- In patch #11
+  - Squashed patch #15 and #16 from v5 to limit the number of patches
+  - Updated the commit message
+  - Added reviewed-by tag
+- In patch #13
+  - Squashed patches #18, #19 and #20 from v5 to limit the number
+    of patches
+  - Updated the commit message
+  - Dropped reviewed-by tag as patches were squashed and patch #20 wasn't
+    reviewed
+- In patch #14
+  - Added comment about TX_ENA being kept set on RZ/T2H
+    of patches
+  - In a5psw_setup, explicitly set TX_ENA while disabling RX_ENA
+- In patch #15
+  - Squashed patches #21 and #24 to limit the number of patches in
+    the series
+  - Updated commit message
 
-The netevent chain is global and shared by all event types so each fdb
-change now walks every registered netevent listener (mlx5 representors,
-mlxsw, cxgb4, rdma cm and so on) from the learning path in softirq and
-under br->hash_lock. The event carries no information about the entry,
-so it is only usable as a gen bump for this one consumer.
+v4->v5: https://lore.kernel.org/all/20261120002549.1908299-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+- Rebased on next so DSA_TAG_PROTO_RZT2H_ETHSW_VALUE is updated
+- patch #4. #8, #9, #10, #11, #18, #19, #20, #21 and #22 are new
+- Added RB tag from Rob for patch #5
+- Updated patch #6
+  - Replaced the patternProperties expression
+  - Added maximum constraint for reg values
+  - Updated commit subject and description
+- Updated patch #7
+  - Rebased the patch due to previous changes in the binding
+  - Replaced the patternProperties expression for ethernet-ports
+  - Set the maximum constraint for reg values on ethernet-ports
+  - Restored the RB tag from Rob
+- Updated rzt2h_of_data to match the RZ/T2H hardware configuration
 
-Could the bridge keep the generation itself or could the flowtable
-revalidate the bridge hop per flow instead of adding a global event?
+v3->v4: https://lore.kernel.org/all/20261104182105.1102555-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+- Added new patch to DT binding to restrict to use only ethernet ports
+- Added restriction to validate the reg property in ethernet ports
+- Restricted the reg property for ethernet-ports to maximum 3 for RZ/T2H
+- Added RB tag from Rob for the DT binding changes
+- Added return value check for of_device_get_match_data()
 
-nf_flow_offload_bridge_path added later in this patch already resolves
-the current FDB port through dev_fill_forward_path under RCU and
-compares it with tuple->out.ifidx. Could that same per flow check be run
-from nf_flow_offload_gc_step for NF_FLOW_BRIDGE flows? That would only
-retire the flows whose entry actually moved or disappeared, needs no
-bridge changes and the staleness window would be the GC interval which
-hardware flows already have with this patch.
+v2->v3: https://lore.kernel.org/all/20261014131906.990077-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+- Added new patch to restrict ports beyond port@4
+- Added a restriction to disallow port@4 on T2H SoC
+- Updated commit message for patch #5
+- Fixed typo in commit message: swicth -> switch
+- Marked of_data as const pointer to avoid build warning
 
+v1->v2: https://lore.kernel.org/all/20261001154326.754314-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+- Added RB tag
+- Fixed review comments from Vladimir.
+- Added info about the IP issue and the workaround
 
-In case the event stays could it at least be gated by a static key that the
-flowtable enables only while a flowtable exists so systems without
-flowtables do not pay for it?
-
->   
->   int register_netevent_notifier(struct notifier_block *nb);
-> diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-> index 5b22d31cb1407..c9dcd9bc8d3d3 100644
-> --- a/include/net/netfilter/nf_flow_table.h
-> +++ b/include/net/netfilter/nf_flow_table.h
-> @@ -154,7 +154,8 @@ struct flow_offload_tuple {
->   					encap_num:2,
->   					needs_gso_segment:1,
->   					tun_num:2,
-> -					in_vlan_ingress:2;
-> +					in_vlan_ingress:2,
-> +					dst_validation_only:1;
->   	u16				mtu;
->   	u32				dst_cookie;
->   	struct dst_entry		*dst_cache;
-> @@ -190,6 +191,7 @@ enum nf_flow_flags {
->   	NF_FLOW_HW_DEAD,
->   	NF_FLOW_HW_BIDIRECTIONAL,
->   	NF_FLOW_HW_ESTABLISHED,
-> +	NF_FLOW_BRIDGE,
->   };
->   
->   enum flow_offload_type {
-> @@ -203,6 +205,7 @@ struct flow_offload {
->   	unsigned long				flags;
->   	u16					type;
->   	u32					timeout;
-> +	u32					bridge_genid;
->   	struct rcu_head				rcu_head;
->   };
->   
-> @@ -210,6 +213,7 @@ struct flow_offload {
->   #define nf_flowtable_time_stamp	(u32)jiffies
->   
->   unsigned long flow_offload_get_timeout(struct flow_offload *flow);
-> +bool nf_flow_bridge_stale(const struct flow_offload *flow);
->   
->   static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
->   {
-> @@ -217,6 +221,8 @@ static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
->   }
->   
->   struct nf_flow_route {
-> +	u32 bridge_genid;
-> +	bool uses_bridge;
->   	struct {
->   		struct dst_entry		*dst;
->   		struct {
-> @@ -305,7 +311,7 @@ nf_flow_table_offload_del_cb(struct nf_flowtable *flow_table,
->   }
->   
->   void flow_offload_route_init(struct flow_offload *flow,
-> -			     struct nf_flow_route *route);
-> +			     struct nf_flow_route *route, bool keep_dst);
->   
->   int flow_offload_add(struct nf_flowtable *flow_table, struct flow_offload *flow);
->   void flow_offload_refresh(struct nf_flowtable *flow_table,
-> @@ -313,7 +319,8 @@ void flow_offload_refresh(struct nf_flowtable *flow_table,
->   
->   static inline bool nf_flow_dst_check(struct flow_offload_tuple *tuple)
->   {
-> -	if (!tuple->dst_cache)
-> +	/* A driver-only reference must not change direct-path/GC semantics. */
-> +	if (!tuple->dst_cache || tuple->dst_validation_only)
->   		return true;
->   
->   	return dst_check(tuple->dst_cache, tuple->dst_cookie);
-> diff --git a/include/net/netns/flow_table.h b/include/net/netns/flow_table.h
-> index 1c5fc657e2675..b286b23116ac1 100644
-> --- a/include/net/netns/flow_table.h
-> +++ b/include/net/netns/flow_table.h
-> @@ -2,6 +2,8 @@
->   #ifndef __NETNS_FLOW_TABLE_H
->   #define __NETNS_FLOW_TABLE_H
->   
-> +#include <linux/atomic.h>
-> +
->   struct nf_flow_table_stat {
->   	unsigned int count_wq_add;
->   	unsigned int count_wq_del;
-> @@ -10,5 +12,6 @@ struct nf_flow_table_stat {
->   
->   struct netns_ft {
->   	struct nf_flow_table_stat __percpu *stat;
-> +	atomic_t bridge_genid;
->   };
->   #endif
-> diff --git a/net/bridge/br_fdb.c b/net/bridge/br_fdb.c
-> index b601245ad9239..922c34fdfecd4 100644
-> --- a/net/bridge/br_fdb.c
-> +++ b/net/bridge/br_fdb.c
-> @@ -20,6 +20,7 @@
->   #include <linux/atomic.h>
->   #include <linux/unaligned.h>
->   #include <linux/if_vlan.h>
-> +#include <net/netevent.h>
->   #include <net/switchdev.h>
->   #include <trace/events/bridge.h>
->   #include "br_private.h"
-> @@ -174,6 +175,15 @@ static inline size_t fdb_nlmsg_size(void)
->   		+ nla_total_size(sizeof(u8)); /* NFEA_ACTIVITY_NOTIFY */
->   }
->   
-> +/* Forwarding caches must also observe FDB changes which are intentionally
-> + * hidden from switchdev, such as software-only administrative entries.
-> + * Notify before changing an existing destination and after publication.
-> + */
-> +static void fdb_notify_cache(struct net_bridge *br)
-> +{
-> +	call_netevent_notifiers(NETEVENT_BRIDGE_FDB_UPDATE, br->dev);
-> +}
-> +
->   static void fdb_notify(struct net_bridge *br,
->   		       const struct net_bridge_fdb_entry *fdb, int type,
->   		       bool swdev_notify)
-> @@ -182,6 +192,7 @@ static void fdb_notify(struct net_bridge *br,
->   	struct sk_buff *skb;
->   	int err = -ENOBUFS;
->   
-> +	fdb_notify_cache(br);
->   	if (swdev_notify)
->   		br_switchdev_fdb_notify(br, fdb, type);
->   
-> @@ -315,6 +326,7 @@ static void fdb_del_hw_addr(struct net_bridge *br, const unsigned char *addr)
->   static void fdb_delete(struct net_bridge *br, struct net_bridge_fdb_entry *f,
->   		       bool swdev_notify)
->   {
-> +	fdb_notify_cache(br);
->   	trace_fdb_delete(br, f, br_fdb_dst_port(f));
-
-fdb_delete already ends with fdb_notify(br, f, RTM_DELNEIGH),
-which now also calls fdb_notify_cache so each deletion bumps the
-generation twice.
-
->   
->   	if (test_bit(BR_FDB_STATIC, &f->flags))
-> @@ -350,8 +362,10 @@ static void fdb_delete_local(struct net_bridge *br,
->   		vg = nbp_vlan_group(op);
->   		if (op != p && ether_addr_equal(op->dev->dev_addr, addr) &&
->   		    (!vid || br_vlan_find(vg, vid))) {
-> +			fdb_notify_cache(br);
->   			br_fdb_dst_write(f, br_port_to_dst(op));
->   			clear_bit(BR_FDB_ADDED_BY_USER, &f->flags);
-> +			fdb_notify_cache(br);
->   			return;
->   		}
->   	}
-> @@ -361,8 +375,10 @@ static void fdb_delete_local(struct net_bridge *br,
->   	/* Maybe bridge device has same hw addr? */
->   	if (p && ether_addr_equal(br->dev->dev_addr, addr) &&
->   	    (!vid || (v && br_vlan_should_use(v)))) {
-> +		fdb_notify_cache(br);
->   		br_fdb_dst_write(f, br_port_to_dst(NULL));
->   		clear_bit(BR_FDB_ADDED_BY_USER, &f->flags);
-> +		fdb_notify_cache(br);
->   		return;
->   	}
->   
-> @@ -409,6 +425,7 @@ static struct net_bridge_fdb_entry *fdb_create(struct net_bridge *br,
->   		return NULL;
->   
->   	memcpy(fdb->key.addr.addr, addr, ETH_ALEN);
-> +	fdb_notify_cache(br);
->   	br_fdb_dst_write(fdb, dst);
-
-The entry isn't published yet at this point so nothing can have
-resolved a path through it. Is this notification needed at all?
-All callers of fdb_create follow it with fdb_notify which bumps
-the generation again.
-
->   	fdb->key.vlan_id = vid;
->   	fdb->flags = flags;
-> @@ -1030,6 +1047,7 @@ static void __fdb_update(struct net_bridge *br,
->   		      !test_bit(BR_FDB_STICKY, &fdb->flags)))) {
->   		if (source != old_port) {
->   			br_switchdev_fdb_notify(br, fdb, RTM_DELNEIGH);
-> +			fdb_notify_cache(br);
->   			br_fdb_dst_write(fdb, dst);
->   			fdb_modified = true;
->   			/* take over HW learned entry */
-> @@ -1194,7 +1212,7 @@ static bool fdb_handle_notify(struct net_bridge_fdb_entry *fdb, u8 notify)
->   	return modified;
->   }
->   
-> -static bool fdb_update_dst(struct net_bridge_fdb_entry *fdb,
-> +static bool fdb_update_dst(struct net_bridge *br, struct net_bridge_fdb_entry *fdb,
->   			   struct net_bridge_dst old_dst,
->   			   struct net_bridge_dst dst)
->   {
-> @@ -1205,7 +1223,7 @@ static bool fdb_update_dst(struct net_bridge_fdb_entry *fdb,
->   		br_fdb_dst_replace(fdb, old_dst, dst);
->   		return false;
->   	}
-> -
-> +	fdb_notify_cache(br);
->   	br_fdb_dst_write(fdb, dst);
->   	return true;
->   }
-> @@ -1263,7 +1281,7 @@ static int fdb_add_entry(struct net_bridge *br, struct net_bridge_dst dst,
->   			return -EEXIST;
->   
->   		old_dst = br_fdb_dst_read(fdb);
-> -		modified = fdb_update_dst(fdb, old_dst, dst);
-> +		modified = fdb_update_dst(br, fdb, old_dst, dst);
->   
->   		set_bit(BR_FDB_ADDED_BY_USER, &fdb->flags);
->   		if (test_and_clear_bit(BR_FDB_DYNAMIC_LEARNED, &fdb->flags))
-> @@ -1644,7 +1662,7 @@ int br_fdb_external_learn_add(struct net_bridge *br, struct net_bridge_port *p,
->   
->   		WRITE_ONCE(fdb->updated, jiffies);
->   
-> -		modified = fdb_update_dst(fdb, old_dst, dst);
-> +		modified = fdb_update_dst(br, fdb, old_dst, dst);
->   
->   		if (test_and_set_bit(BR_FDB_ADDED_BY_EXT_LEARN, &fdb->flags)) {
->   			/* Refresh entry */
-> diff --git a/net/bridge/br_stp.c b/net/bridge/br_stp.c
-> index c7e7e924f1557..5717bf33c2667 100644
-> --- a/net/bridge/br_stp.c
-> +++ b/net/bridge/br_stp.c
-> @@ -70,17 +70,16 @@ void br_set_state(struct net_bridge_port *p, unsigned int state)
->   	}
->   }
->   
-> +/* Caller holds RTNL or RCU. */
->   u8 br_port_get_stp_state(const struct net_device *dev)
->   {
->   	struct net_bridge_port *p;
->   
-> -	ASSERT_RTNL();
-> -
-> -	p = br_port_get_rtnl(dev);
-> +	p = br_port_get_rtnl_rcu(dev);
->   	if (!p)
->   		return BR_STATE_DISABLED;
->   
-> -	return p->state;
-> +	return READ_ONCE(p->state);
->   }
-
-Nothing in this patch calls br_port_get_stp_state under rcu. Could
-this go into the patch that adds the RCU user, or a separate bridge
-patch?
-
-Also br_set_state still writes the state with a plain store instead of
-WRITE_ONCE.
-
-
-The patch changes the bridge, netevent, the flow_offload API and the netfilter
-flowtable at once. Could it be split so the bridge and netevent parts can be
-reviewed on their own?
+v1: https://lore.kernel.org/all/20251121113553.2955854-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
 
 Cheers,
-  Nik
+Prabhakar
+
+Lad Prabhakar (15):
+  net: dsa: tag_rzn1_a5psw: Drop redundant ETH_P_DSA_A5PSW definition
+  net: dsa: tag_rzn1_a5psw: Fix RZ/N1 tagger module alias
+  net: dsa: tag_rzn1_a5psw: Add RZ/T2H ETHSW tag protocol support
+  net: pcs: rzn1-miic: Select ETHSW port speed through SWCTRL
+  dt-bindings: net: dsa: renesas,rzn1-a5psw: Reject the "ports" node
+  dt-bindings: net: dsa: renesas,rzn1-a5psw: Limit port reg values
+  dt-bindings: net: dsa: renesas,rzn1-a5psw: Add RZ/T2H and RZ/N2H ETHSW
+    support
+  net: dsa: rzn1-a5psw: Add support for optional reset control
+  net: dsa: rzn1-a5psw: Add support for optional timestamp clock
+  net: dsa: rzn1-a5psw: Make use dev_err_probe()
+  net: dsa: rzn1-a5psw: Get switch configuration from OF data
+  net: dsa: rzn1-a5psw: Add fixed frame length workaround for management
+    port
+  net: dsa: rzn1-a5psw: Get register layout from OF data
+  net: dsa: rzn1-a5psw: Keep MAC TX enabled on RZ/T2H
+  net: dsa: rzn1-a5psw: Add support for RZ/T2H Ethernet switch
+
+ .../bindings/net/dsa/renesas,rzn1-a5psw.yaml  | 165 ++++++++++++--
+ drivers/net/dsa/Kconfig                       |   9 +-
+ drivers/net/dsa/rzn1_a5psw.c                  | 209 +++++++++++++++---
+ drivers/net/dsa/rzn1_a5psw.h                  |  51 ++++-
+ drivers/net/pcs/pcs-rzn1-miic.c               |  46 +++-
+ include/net/dsa.h                             |   2 +
+ include/uapi/linux/if_ether.h                 |   2 +-
+ net/dsa/Kconfig                               |   9 +-
+ net/dsa/tag_rzn1_a5psw.c                      |  24 +-
+ 9 files changed, 432 insertions(+), 85 deletions(-)
+
+-- 
+2.56.1
 
