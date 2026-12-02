@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204896;
-	b=0sub4fI3YLxhGFvmU+hccruQvRxyMNUaMv0DcOQHCdf8qZMWf8O0FP1dGG2ut26Ee3ak
-	 pM3FxWnJhQUjxe0oTJrNY0RNOBOIKbeDkCmlSKffNCOVcveUXtqyJsy9Jqf+48DsfJFsP
-	 +oQXWRfkjezCWmEvcUSmhtnypKNaKiX8cWTxpgWW40Qxbalxq3bWz+MRaauOjqtz418M7
-	 QQgpzVRiAQhiVzu7BmGm7ldSBhK3zx25k5+Owg67DgWsMpm77JxKJ8XPP20L3wbjFtDD2
-	 Dyk5HH/l8Z/7lgUl/y8RPerEEnLv08Webwapv283ntWh8adwhpC73GMpPRReFyXzn/Q==
+	t=1796204906;
+	b=f4aHavvbAT5pcDu/GCeY0c8hDLj3nQfKbPjrsrBc69VX0R7LS9d6me8/KO5H0k4Q19/I
+	 BGt9y2aUFnytsdv/N26y/eeKQM4Tu5HT/Sl3vza2ckjEw7zV1pah/vMUkmzju00EgWSum
+	 rbzFlgPLY3/ltau7yY41t0wqBd2a/XLAjg3LZIBL9ikrQCT/ZHcx2lHYMD5jjgMn1hs9K
+	 K1/Lgz1CBwUZHmGNPfn8RZS06KVGh16NriEdGXzeEYxRQVje2ITcHO7ia4lU/2/LfVnh+
+	 ezpLNfziddmmP6evnvY+46hw9/T7dY4Sw/AGot5lzP+pwndwfJKd0i1y/vKIBRdGIPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204906;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
-	b=H+iSwMU1ey0ZxA+YBqimO8kJr3ZUpM5P+UXTIQAfuGTFQeTD+1LGVFD3Nfvhd28joXaS
-	 5PHgbzMeL3GMtR4kZgR26Rbd8ptW050z5AUjKQL5XHsupZMDfoPqLlzakZt2MHwgjNKFl
-	 B+VLgFG5MThOwC20+XUQI38CUrd6k1rJKPdsgm57VIsCUEhsUVypXoJgBin7ki01ykS/w
-	 bJoTWiReLuqUn0efxeFpCVR2+0mSn9ux/84XicBCc8+wo9i1yFPfkkRqCOOcOExHx1zsh
-	 gMMMZGZRlYOVhSElPIP03JLSyG/SoRqlUN1KxuKmtQ6OlsaUFw6a7EWk7/PQ8YRc8nw==
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=TEqTBSmsDQMc6pjwQ0ow54QTKz1QiPXFC9Va1+C5GxHOXm0/SNJZdJwuNDfnjMmuOvKZ
+	 Hu2mpPb1d/LHRGGIf2+9mslxM+RcxC97hv2HtaTyxxMz0VsQwEGVMixBs4gxLPUJbvgEF
+	 M7EU5Mq2lcxwYB4QKe0ia+CuxoM2MtvXul7/paqUYMdzzV0NeJHMwdAe7+L97cZDyqreq
+	 gfQ/lU+Nx3jc7KPJJkDLlWJ82ASIz3pGAg3RtX/mx7+w7I5F7EQjVE8Ty01cKBr7VvCkQ
+	 o+9KqRtheFSLL8yB0z2s1VzzjbvNUQNL3D3kORgRkUWEyphycFkV24byRhsLoqk3XVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoNsbBrq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP8IaHlF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B6D606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:48:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC710606A323
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:48:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZoNsbBrq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64EEE1F00927;
-	Wed,  2 Dec 2026 09:48:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP8IaHlF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A54981F00934;
+	Wed,  2 Dec 2026 09:48:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204895;
-	bh=95k2Iy13yoDS+kywNlvIjNWyQBsXVtjAHDEMSkqvDoU=;
+	s=k20260515; t=1796204906;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZoNsbBrqUIYPMvmQpNrWeo/QH08C2Cc6hjPnZY8vWQG+iIgRcRseQ84Yeo//WRoHc
-	 PrV0AKMGax0SFiJw374K5ZDAtAIDy0OEnf8Ey05XyaeIeGkRdYLDlj5SV/o7iRlT/J
-	 K7d3fYVLj2ePDaxVl/08IXQXC3zZHk2cX0aKJjnnEtnJcIcw+GGB6CukBQyEHP4EL1
-	 JGVt5PlrDsoakFeHohStLE9F+GI06u0ow2xfVsR3kgFeDauU7YLlUMilxUbd638nPX
-	 bi8npYOmSuVl73G2xJWoKfXC+n/S1HSG+8aev8xpFF57ez9kmPzb+YFpFRmx1TkVbU
-	 5N1qvYrrGrX9A==
+	b=NP8IaHlFPWC+3CoXoQ524mtNomclodjOhnvnQc1vKflgWxC/DvrW95sMcDJekDRb2
+	 xTVnpsbakM/DQxwh5D+v5Vrd0IF/BvIaaFromhASz0bi4p6oP0Djqgvk/vPcXtkkd3
+	 wlfafWhkFyZiKCv8tmSTS+BOhjguToQfOGfc6Tpm8bcOCoT700GiNMQE/zAryY1fpa
+	 Tz1HIgMz5AU5iq+w32Uhsc4b6COd/B3kGO6rYwppIT9vibit70DUW8xmlXPGJJvvsV
+	 JcuDaWax7jPfaFFmcvgru5tF969PrD7kNCYBs1jBjzSJeuakDr0BafKPFlOildOy3x
+	 9OGW+NiSNnZwg==
 From: netdev-bot+sinfo@kernel.org
-To: Mengyuan Lou <mengyuanlou@net-swift.com>
-Cc: netdev@vger.kernel.org, jiawenwu@trustnetic.com,
- duanqiangwen@net-swift.com, linglingzhang@net-swift.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com
-Subject: Re: [PATCH net] net: libwx: determine the device role without
- pci_dev::is_virtfn
-Date: Wed, 02 Dec 2026 09:48:14 +0000
-Message-ID: <179620489491.3305.260604929573076953@kernel.org>
-In-Reply-To: <20261202094451.68743-1-mengyuanlou@net-swift.com>
-References: <20261202094451.68743-1-mengyuanlou@net-swift.com>
+To: Tung Nguyen <tung.quang.nguyen@est.tech>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ edumazet@kernel.org, pabeni@redhat.com, jmaloy@redhat.com, horms@kernel.org,
+ tipc-discussion@lists.sourceforge.net, willemb@google.com,
+ Andrew Stellman <astellman@stellman-greene.com>
+Subject: Re: [PATCH net] tipc: reject service-range connection messages sent
+ to a datagram server
+Date: Wed, 02 Dec 2026 09:48:25 +0000
+Message-ID: <179620490521.3305.11059138041447203327@kernel.org>
+In-Reply-To: <20261202094607.219027-1-tung.quang.nguyen@est.tech>
+References: <20261202094607.219027-1-tung.quang.nguyen@est.tech>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -70,13 +70,13 @@ Hi!
 This is an automated message. This series looks like a fix, but its
 commit messages seem to be missing some information:
 
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
  - Whether the issue was actually triggered, or is only theoretical
    (e.g. found by LLM and not proven at runtime). If it was triggered
    please include the symptoms, like the stack trace or kernel messages.
-
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
 
 Please do not repost the series just to address the above. Instead,
 reply to this email with the missing information, so that reviewers
