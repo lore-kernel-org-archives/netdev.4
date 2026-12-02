@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217151;
-	b=kiIztvkCAIpi2/ZIRlYKclBiVI0HVLp/jIB0Duiz4ED5G1rZS3KI7bnCU5qSBk3daHkX
-	 WrKHaVqZ+UAC2xyySLnhPH+VSJhXZWKuVYhrq2dVxUDHFN6xnjiDGtw6PsHFrkvi5tPY1
-	 klIZlhleaCQTnbogiuFtXRfCsj7jorwuWJQns3jRVzUy3Ln5aGNrAz6sk8UejddKfZNA4
-	 yTUv7Qx10MKR1iupb/wLdYVcc87zEFd3VMZxEYZLeuiOBQH8nGviyQNbVDj8GPM59jIFO
-	 yGBqjsjcUD6zOLoIDImSGp4ddHf30FpwjDA8lCWrC+J9TuC/pNDPQNg+cEhNXe5MU0Q==
+	t=1796217152;
+	b=xAFjrKGWFiiW03mXT1SSPFTQrB2aKaBkBXQrj8aMN480+8aLjk74/jwQ6nM/0JvjFjRT
+	 8RclM8YgSBTL1yyNzG0RQzynMeIJUBNgu5PiMn8lszpuhtqXDj9hnd5DyVMCm5QQw7z2+
+	 Udx8F45516H4Y+NJJmA46ViBhP3cUsI6up2uiWV6Bg4i+C0Q0iwuehPIfjzf8/GoKBM79
+	 K2uW8/u6PhjbdeWpoJHhjAxhg1Bi+ybpmdJPmuYguLUgYjEiL4Puct+FNVeJgTtmZGMzK
+	 jAOSayVt2SRH4xWhBRiqtTiIdUTvu4B0odKDMwYqSVgK/P3w4Fzfe58pyWRgubMdpKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217152;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=cM43TUjLgHvFUZ4Y1b07pQ0kbmXf17FVZu4yPdjTW5o=;
-	b=2ZyxnL6RROqXbEwCOVew2sjqGGCNPQSVAAZF6PfaPChiRD4lLehlBZaqF5wGaWG+Yxik
-	 Q5iI8lgR9moNYOf4Q1Ht9dXqxZtGGjwkwQMPBS1KUN2BFqxcx+V/jMauyWCeyStORNF08
-	 c+/rAa1dNiHoFcMuvkW2+MQAiOPrlvrGTXr3Q5NNEsUtka8gMQ78rJdn59XufZKbwQya8
-	 in3g7f22qaRPETwHJDvlAFncSEeIqsUYyvvhlKOrsNkhFFfDngl3Mp0wz/oIct8TM48c/
-	 3hM7el2KROea+lFHb6GSp2WQ9jMi72YGAyGUbtmYU9yBncrbVBALuD21e6oZcH4h6fA==
+	bh=S+pNwhZiHRnigxWHceEKRHFiAXj98yowtQ66Dc9vnL0=;
+	b=lkb6VUMEt2pcDOqLHllCSM0upcu0Wnpt0/IhtaA8zGN0VgMPxTb9qdpxsj0Ta8mIylu3
+	 FWOk1C/mJOBrHTYqAYJNLX0Cm0P0307iqZVBcwRHXQnsOElkrGEnadAzgllOTgeSoNxd7
+	 EDB3w8FtYHC33pnUcgvyOoO8LKP6nqtRafFNsDLU6dspvcRQznIOFFJRVuW0nACu7w0t7
+	 Mwy2+BFBwxK/sLPaLduKID32GnraP/EkuGEPjZl9vIkAOlEPPedN4kSjRsgDtw5rnjZvD
+	 Dq5rLF9YI9DeSRvZ+0CooM9RLpDARCmmYaxZDO7x9AT5YDXUfDpKlnmc8EvrskYvLkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDQW50AB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPqY9O4a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5198C606A327
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDFF606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:12:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDQW50AB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5CC71F000C1;
-	Wed,  2 Dec 2026 13:12:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPqY9O4a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFE4B1F0089B;
+	Wed,  2 Dec 2026 13:12:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217151;
-	bh=cM43TUjLgHvFUZ4Y1b07pQ0kbmXf17FVZu4yPdjTW5o=;
+	s=k20260515; t=1796217152;
+	bh=S+pNwhZiHRnigxWHceEKRHFiAXj98yowtQ66Dc9vnL0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VDQW50ABeJyKl5SSbTH1Wcom/yVypaOdKQnuXCoVd6qwnuDrbNLE+Y88IKydIGEmB
-	 vgARRxLPTQGgw8De5VUVkItqXZwirseuMbV/XsDMgEjYwHzi8Crh+gle3HjtcSor2P
-	 I5nwMiHCFrmECxOW0oZ2QrSccAfHTA62hISAapV3d1sJUTmIeazVGicqjKegYhGs+4
-	 Vs1tCnwLTl9ubWm63d3e8/HG22HBxKy20EYdliCEVl+93boU+sGCVHbLV+JIiUnUAr
-	 PtLGWxphQn4OoR3eu1ZmaxCJv/NKvHG1bGYDoej86muqwYlsSOCoBxmlN/saR8lNWK
-	 Ow6G5UkLRaguw==
-Subject: Re: [PATCH 15/22] net: xfrm: interface: restore dst_orig on every
- xfrm interface
+	b=gPqY9O4afqSq6NgyfgPrz9dMtfFZPhpV/M/rIpS0rRng8PaIct7NZgA2y4oB1uBc1
+	 h2pGnoe+cOrm11ypLq8IqjvSZ6kd/qace9wL6bnW9Kw0aegsmVDppNSgjZzj1Zq1r+
+	 E3BSh6dMBYwJiprA1macZAzyRIEbXOxWMaagtN7AGcK18uc2l0bDceZqA599LiavWE
+	 TdMhxxL2i73GD3lZCIgyuogznFVywTTDmdczdln480dBhfZ0eHN0pkTmv8msoFdVn2
+	 w9CfRJpLHQQBL0vw/FyL5ocTKstYzVYAR6dptvJTLdKchJpPu0Xr6kZiEBDgwj9myH
+	 uJp0tzoh6Tulw==
+Subject: Re: [PATCH 18/22] xfrm: Give GC list nodes their own storage
 From: netdev-bot+sashiko@kernel.org
 To: steffen.klassert@secunet.com
 Cc: davem@davemloft.net, kuba@kernel.org, herbert@gondor.apana.org.au,
  netdev@vger.kernel.org
-Date: Wed, 02 Dec 2026 13:12:30 +0000
-Message-ID: <179621715052.3146.1140038363639422089@kernel.org>
-In-Reply-To: <20261201124252.1163254-16-steffen.klassert@secunet.com>
-References: <20261201124252.1163254-16-steffen.klassert@secunet.com>
+Date: Wed, 02 Dec 2026 13:12:31 +0000
+Message-ID: <179621715135.3146.4147128045971415279@kernel.org>
+In-Reply-To: <20261201124252.1163254-19-steffen.klassert@secunet.com>
+References: <20261201124252.1163254-19-steffen.klassert@secunet.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,116 +68,76 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message leaves out the most serious production impact
-  of the per-cpu design that this patch removes.
-- [Low] The patch carries 'Cc: stable@vger.kernel.org' and 'Fixes:
-  94151f5aa966' (Dec 2022, v6.2 cycle), but it depends on helpers that…
+- [Low] The Fixes: tag is incomplete, and the description of the bysrc
+  half is imprecise.
 
 --
 
-net: xfrm: interface: restore dst_orig on every xfrm interface
+xfrm: Give GC list nodes their own storage
 
-This patch makes xfrmi_xmit2() restore md_info->dst_orig for both
-collect_md interfaces and interfaces with a configured if_id. It takes its
-own reference with dst_clone() and drops the metadata dst from the skb
-before installing the route. It also changes bpf_skb_set_xfrm_info() to
-allocate a metadata dst per skb instead of using the shared per-cpu
-xfrm_bpf_md_dst, which is removed.
+This patch takes gclist out of its union with bydst. It also moves
+dev_gclist out of its union with bysrc and into a union with byseq. This
+keeps the bydst and bysrc hash linkage intact for RCU readers that are
+still walking a state after it has been unlinked.
 
-Link: https://lore.kernel.org/netdev/DMZJS8O5A4YX.9T2P4DT0DAB7@gmail.com/
+The code change appears to fix both overlays. The questions below are
+only about the commit message.
 
-> The same slot overwrite is in the unstable helper a tc-bpf program uses to
-> attach that metadata: bpf_skb_set_xfrm_info() records the route as dst_orig
-> and installs a per-cpu metadata dst over it. The per-cpu dst is shared by
-> every invocation of the program, so the restore cannot keep anything in it.
+> The same issue applies to dev_gclist and bysrc.
 
 [Severity: Low]
+Is the bysrc case really the same issue as the gclist case?
 
-This isn't a bug in the code. But does this paragraph understate what the
-per-cpu design did on production kernels built without CONFIG_DEBUG_NET?
+The gclist overwrite only happens when the last reference is dropped in
+__xfrm_state_destroy(). xfrm_state_gc_task() then runs synchronize_rcu()
+before freeing.
 
-In the old bpf_skb_set_xfrm_info(), the skb's counted reference on its
-route was moved into the shared per-cpu metadata dst and never dropped:
+For offloaded states, dev_gclist is written right after bysrc is
+unlinked. It does not wait for the last reference:
 
-	skb_dst_force(skb);
-	info->dst_orig = skb_dst(skb);
+__xfrm_state_delete()
+    hlist_del_init_rcu(&x->bysrc);
+    ...
+    spin_unlock(&net->xfrm.xfrm_state_lock);
+    xfrm_dev_state_delete(x)
+        hlist_add_head(&x->dev_gclist, &xfrm_state_dev_gc_list);
 
-	dst_hold((struct dst_entry *)md_dst);
-	skb_dst_set(skb, (struct dst_entry *)md_dst);
+That overwrites bysrc.next while a reader in
+__xfrm_state_lookup_byaddr() may still be sitting on x:
 
-Only one path gave that reference back: the collect_md arm of
-xfrmi_xmit2(), which cleared md_info->dst_orig and kept the route on the
-skb.
+    hlist_for_each_entry_rcu(x, state_ptrs->bysrc + h, bysrc) {
 
-Any other packet left its route reference in
-this_cpu_ptr(xfrm_bpf_md_dst). That covers a packet dropped after the
-helper, a packet redirected to a non-xfrm device, and a packet sent
-through an xfrm interface with a configured if_id.
+After that, xfrm_dev_state_flush() can call xfrm_dev_state_free(). That
+function does hlist_del(&x->dev_gclist), which sets next to LIST_POISON1
+without a grace period. A concurrent bysrc reader could then dereference
+the poison pointer.
 
-The next call to the helper on that CPU overwrote info->dst_orig. The
-per-cpu object is never freed, so metadata_dst_free() never got to run
-this:
+Could the commit message describe the bysrc case separately?
 
-	if (md_dst->type == METADATA_XFRM)
-		dst_release(md_dst->u.xfrm_info.dst_orig);
+> Fixes: d737a5805581 ("xfrm: state: don't use lock anymore unless acquire operation is needed")
 
-So it looks like one dst reference leaked for every such packet.
+Does this tag cover the bysrc half of the fix? d737a5805581 only made
+xfrm_state_find() walk bydst under rcu_read_lock(), so it matches the
+gclist/bydst overlay.
 
-Also, if_id, link and dst_orig lived in a per-cpu object rather than in
-each packet. A packet held in a qdisc between the helper and xfrmi_xmit2()
-could then pick up another packet's if_id and route, or find dst_orig
-already cleared. Is that right?
+The dev_gclist/bysrc union came from 07b87f9eea0c ("xfrm: Fix unregister
+netdevice hang on hardware offload."). When that commit landed, every
+bysrc reader held xfrm_state_lock, so the overlay was safe.
 
-The fix description only says the route "belongs to that skb and is
-released with it". Could the message also name the dst reference leak and
-the mixing of metadata between packets, next to the DEBUG_NET warning and
-the dropped packet?
+The overlay became unsafe with 2e460eefbd4469 ("xfrm: state: make
+xfrm_state_lookup_byaddr lockless"). That commit replaced
+spin_lock_bh(&net->xfrm.xfrm_state_lock) with rcu_read_lock() in
+xfrm_state_lookup_byaddr(). This turned __xfrm_state_lookup_byaddr() into
+a lockless reader of bysrc while dev_gclist still shared its storage.
 
-> diff --git a/net/xfrm/xfrm_interface_bpf.c b/net/xfrm/xfrm_interface_bpf.c
-> index 5ea15037ebd10..7afbdbd111454 100644
-> --- a/net/xfrm/xfrm_interface_bpf.c
-> +++ b/net/xfrm/xfrm_interface_bpf.c
+Should the patch also carry the following tag, possibly together with
+07b87f9eea0c?
 
-[ ... ]
+Fixes: 2e460eefbd4469 ("xfrm: state: make xfrm_state_lookup_byaddr lockless")
 
-> @@ -86,7 +79,11 @@ __bpf_kfunc int bpf_skb_set_xfrm_info(struct __sk_buff *skb_ctx, const struct bp
->  	skb_dst_force(skb);
->  	info->dst_orig = skb_dst(skb);
->  
-> -	dst_hold((struct dst_entry *)md_dst);
-> +	/* The metadata dst releases dst_orig when it is freed, so the
-> +	 * reference the skb held is stolen rather than dropped. The dst
-> +	 * allocated above is handed to the skb with its single reference.
-> +	 */
-> +	skb_dstref_steal(skb);
-
-[Severity: Low]
-
-The patch carries Cc: stable and Fixes: 94151f5aa966, which dates from
-the v6.2 cycle. skb_dstref_steal() was only added in August 2025, by
-commit c3f0c02997c7f8.
-
-Will this build on stable branches that contain the Fixes target but not
-that commit, such as 6.6.y or 6.12.y?
-
-The reproducer in the commit message also looks specific to newer
-kernels:
-
-  so the first packet that calls it panics inside bpf_skb_set_xfrm_info() on
-  a CONFIG_DEBUG_NET=y build with panic_on_warn=1.
-
-That warning is the DEBUG_NET_WARN_ON_ONCE() in skb_dst_check_unset(),
-which skb_dst_set() calls. It was added by commit a890348adcc993, also in
-August 2025. On older stable kernels skb_dst_set() overwrites the slot
-without warning, so the stated reproducer would not trigger there.
-
-Should the commit message name these dependencies, or point to an adapted
-backport for older trees, for example one that clears skb->_skb_refdst
-directly?
-
->  	skb_dst_set(skb, (struct dst_entry *)md_dst);
->  	return 0;
->  }
+Backporting to trees without 07b87f9eea0c will hit a conflict in the
+xfrm.h hunk. The current message doesn't say that only the gclist/bydst
+split applies to those trees.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201124252.1163254-2-steffen.klassert%40secunet.com
