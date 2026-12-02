@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220546;
-	b=lgAD36XOKffDuwvBMrJORjs858bhjtxU0E629ExjGbpM9Ts5sC8Z/VTGHnBMyPB5x0eO
-	 hz0MjFeJyOWdxPMgDigI9Mgz6T3ZkqPQNEi/d79rz/O4UZtyUHR5+aAMJK7RkZp4Hhdb9
-	 UAjuGTQMJz58+cw2M9pOxjNiPxbR1zm+2gnCCP7syB91/Xb+14TfzAw8B9P4LRklBoTey
-	 MGkq19zE038sksHBU1ddnc8I2nllQSQCDrRguKRg4K1ue01VFLov31SQ6MZg78cFwsAOW
-	 4+l37YfMmYQvz+aBKQlfUJtlXtSDVPHaOedggUSwPDdMqiYZlZ30iP8NJLbQCp1sPBg==
+	t=1796220741;
+	b=YWJEwmNNGKdf5wIEXkpo4yzvhJydg5XmXhrLoDpA+5BOWtdwSMs6fnPbAdNBw6ROcvZU
+	 NDHsxyZmO3yNTzUdV9pSbea9x6IDuZU7aINF6gmk8AFDsi62igr9t4WXoiydbIdM6ZI4o
+	 9b+G9Eq+bYEacgZX1RVqz6gQBXxeXzdzJ2/hiWmGN2V9pVmK97RfsnFsUT5gvS9uUSABx
+	 GnU+jCEjK6CAC4QuY7V23lquhUv1uec9qrsVvnkP71Za8Zr7Kaf/oR3lp1yjZUSP8B6Eb
+	 V6N27pr4EtqAQdJgp0iAk5OlDEvcY6lu/eQeht9BijWdM9zrSSi0PilHQSoj0C9xggg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220546;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=1kfUBQK6yqI2chTASwcXQ87j1/Le+2INsEmE76XRf80=;
-	b=GlonFciEkhEOYMwjGmpEcR3HmQtQs0WxX41fCutLaqYSOANbAmMeFl9sLxXK5jn6WfD0
-	 pY9nIGO/mNyxTItW2AV9Xc8QD+N32O90pFTA1zyuI3Wxiz0cAg9CoaCkgXEVp7mQrhznW
-	 3ZKrqE4gACypdW3NRsrZo8yB/S5hcn2jdNSBso3XboPQIlOsMdEfU/cnviIsvYqn/BmN/
-	 JdOx1RvoYmINIzJVq7JlsaZo4ghGkGpb7DTQzED7BxxPIEinBMXX07r4h9IammxR1RKo/
-	 FoPYvAGglnRNZ7s9cB1zW04TVqdVSZoPNJTiwbIQUYT6nJqqXWIemZI3MuSfUQE08pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220741;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9HsXQItqD1DEUcZhuwV0JOqZtMOBczrrUbCkW5DPri4=;
+	b=ALV9HjDVhoFtNqkSh3LuYkK+SEvqFwLNWp3P7CVtwVmWID3PuqEl3HXa3lZWvIwz+7dn
+	 ZOd8D30e8QV/jGMMJccGW3h1/myZZ6hdzfP6WBa6cRwECJ2VktX5taJqkcEe0QwT3oq/I
+	 1HZ9/EmWX3iQ66o++rGA1XWAmydPmXXXE1d3cwjuWKjtAYRclO6c2oT9TO+lo8OsZJIHM
+	 ycFpwLl47j4UEptIo7oYU9kfOkNZO2urmx0t6yObEzhd2fhjaCS+LQVA1gHQuDv14f1b9
+	 UmgdfR8MCqCvlMp1I93A+nftAknCwI+2gt1qwmlHnKnev1ZX9mNJUIk0Jnj4aTGs7Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xaDhyghd;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="e/XltaLx";
+	arc=none smtp.remote-ip=95.215.58.130
+Received: from mta1.migadu.com (out-130.mta1.migadu.com [95.215.58.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E67606A31A;
-	Wed,  2 Dec 2026 14:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85E67606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96607606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 14:12:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96607606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xaDhyghd
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2CD6AC0133B;
-	Wed,  2 Dec 2026 14:09:15 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2B3206075F;
-	Wed,  2 Dec 2026 14:09:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9CBEA11EA19F6;
-	Wed, 02 Dec 2026 15:08:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796220539; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=1kfUBQK6yqI2chTASwcXQ87j1/Le+2INsEmE76XRf80=;
-	b=xaDhyghdKEi2vZPAs63SkH+RCwhUwxi4rcDSPDb1rX8fZdlUhoJ73cCna6Zc0UDuH3grty
-	RfPmVIt7Jgza6/VvNfcqxmQRWZ5KiiwOG2sbJ6pWWaURYpU6uz8VYfrBQg27k4H7/JOFAG
-	SosOBubhefDgI50+q27hC6WoDnqgAjBdEkiKdYOMcHVE7P+hyMPsYy/8eMyRb6LgMMh/jv
-	6Wgp0hFr7I1pTF7XuRT+GCL86peY6XGN1fdhWdh71hMitDOJakGZ6egE7xCKe9lRh6VFVG
-	DkEnd3sC3N6aa70ti9bTIytg+t+jlBiQzRiFW3t6iy8WE13iTMWSxBr7O4vH1g==
-From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Wed, 02 Dec 2026 15:08:15 +0100
-Subject: [PATCH net-next 8/8] net: pse-pd: tps23881: Add support for Vdd
- and Vpwr power supply
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e/XltaLx
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=StdXRnPX0JiWwX7Qx23M9NndGTcKpqKIgYxFHm9paqY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796220738; v=1; x=1796825538;
+ b=e/XltaLxryDaHMJpYxwNb7sUtUeoXfW9rbLQ9txoPBE7N476QKRk4aBxb7fRGt5aKUe/DJZa
+ mdy7QdMSDH8ibfO3BvDRYNB9a3cNthYd1Kdc+GxKeZe/91Aa7DhA2EX3CMnAs8OETWhzicfzryL
+ sG25tTcjzV6sHWWrj4dxv2uE=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9e16793a73b5c2ff;
+	Wed, 02 Dec 2026 14:12:18 +0000
+X-Mizu-Trace-ID: 9e16793a73b5c2ff
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <38a22bbf-3494-4d2c-be35-fa45a48e6a69@linux.dev>
+Date: Wed, 2 Dec 2026 14:12:13 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,59 +58,98 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 5/6] ionic: report the operational FEC mode
+ from ethtool --show-fec
+To: Eric Joyner <eric.joyner@amd.com>, netdev@vger.kernel.org
+Cc: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, "Nikhil P. Rao" <nikhil.rao@amd.com>,
+ Eric Dumazet <edumazet@kernel.org>
+References: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
+ <20261130-ionic-get-fec-stats-v7-5-730c1672f561@amd.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261130-ionic-get-fec-stats-v7-5-730c1672f561@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-feat_tps23861-v1-8-7d8320369817@bootlin.com>
-References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
-In-Reply-To: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
-To: Oleksij Rempel <o.rempel@pengutronix.de>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
- devicetree@vger.kernel.org, 
- "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-X-Mailer: b4 0.16.1-dev-17221
-X-Last-TLS-Session-Version: TLSv1.3
 
-Add support for the Vdd and the Vpwr power supply, and enable them at
-probe time.
+On 01/12/2026 06:48, Eric Joyner wrote:
+> From: "Nikhil P. Rao" <nikhil.rao@amd.com>
+> 
+> ionic_get_fecparam() fills fec->active_fec from config.fec_type, the mode
+> the host requested, which on an autoneg link is whatever was last
+> programmed while the link negotiates something else.  On an autoneg
+> link, read it from status.fec_type, where firmware reports the
+> operational mode.
+> 
+> status.fec_type was carved out of the reserved area by commit
+> c4e7a75a096c ("ionic: updates to ionic FW api description"), and
+> firmware older than that leaves the byte zero, which reads as FEC off.
+> With autoneg disabled the port runs the configured mode, so keep
+> reporting config.fec_type there; only autoneg links on such old
+> firmware report FEC off.
+> 
+> Fill both fields in a new ionic_get_fec_modes(), which reads
+> config.an_enable once so that fec and active_fec always describe the
+> same autoneg state.
+> 
+> Fixes: e95f922f4c2f ("ionic: implement ethtool set-fec")
+> Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
+> Signed-off-by: Eric Joyner <eric.joyner@amd.com>
+> Signed-off-by: Brett Creeley <brett.creeley@amd.com>
+> ---
+>   .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 31 +++++++++++++---------
+>   1 file changed, 19 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> index 9f0af298c8db..c25483134b93 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> @@ -438,22 +438,29 @@ static u32 ionic_fec_type_to_ethtool(u8 fec_type)
+>   	}
+>   }
+>   
+> +static void ionic_get_fec_modes(const struct ionic_port_info *port_info,
+> +				u32 *fec, u32 *active_fec)
+> +{
+> +	u8 fec_type;
+> +
+> +	if (READ_ONCE(port_info->config.an_enable)) {
+> +		*fec = ETHTOOL_FEC_AUTO;
+> +		fec_type = READ_ONCE(port_info->status.fec_type);
+> +		*active_fec = ionic_fec_type_to_ethtool(fec_type);
+> +	} else {
+> +		fec_type = READ_ONCE(port_info->config.fec_type);
+> +		*fec = ionic_fec_type_to_ethtool(fec_type);
+> +		*active_fec = *fec;
+> +	}
+> +}
+> +
+>   static int ionic_get_fecparam(struct net_device *netdev,
+>   			      struct ethtool_fecparam *fec)
+>   {
+> -	struct ionic_port_info *port_info;
+> -	struct ionic_lif *lif;
+> -	u8 config_fec_type;
+> -
+> -	lif = netdev_priv(netdev);
+> -	port_info = lif->ionic->idev.port_info;
+> -	config_fec_type = port_info->config.fec_type;
+> +	struct ionic_lif *lif = netdev_priv(netdev);
+>   
+> -	fec->active_fec = ionic_fec_type_to_ethtool(config_fec_type);
+> -	if (port_info->config.an_enable)
+> -		fec->fec = ETHTOOL_FEC_AUTO;
+> -	else
+> -		fec->fec = ionic_fec_type_to_ethtool(config_fec_type);
+> +	ionic_get_fec_modes(lif->ionic->idev.port_info, &fec->fec,
+> +			    &fec->active_fec);
+>   
+>   	return 0;
+>   }
+> 
 
-Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
----
- drivers/net/pse-pd/tps23881.c | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index 5736f052732a2..759b3039ce21c 100644
---- a/drivers/net/pse-pd/tps23881.c
-+++ b/drivers/net/pse-pd/tps23881.c
-@@ -1419,6 +1419,7 @@ static int tps23881_setup_irq(struct tps23881_priv *priv, int irq)
- 
- static int tps23881_i2c_probe(struct i2c_client *client)
- {
-+	static const char * const regulators[] = { "vdd", "vpwr" };
- 	struct device *dev = &client->dev;
- 	const struct tps23881_info *info;
- 	struct tps23881_priv *priv;
-@@ -1439,6 +1440,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
- 	if (!priv)
- 		return -ENOMEM;
- 
-+	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-+					     regulators);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to enable regulators\n");
-+
- 	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(reset))
- 		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
-
--- 
-2.43.0
-
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
