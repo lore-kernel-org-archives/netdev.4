@@ -1,70 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237683;
-	b=YjfZggHZ0HHcNC7T72UIeYMV4Egt8EHWUjlvXERdql6mpXVodXIFUrcTew3jRzKP+kGD
-	 Wi6TfVpXKw0y1j9C//DphSRU3Tge6CE20SYRBAlpEast9ap9GsZSFc4HiLKILvruMdEYE
-	 ZgKT/qSxmO+Wn6xMqbHti9LQvYhNrkRJupwpjprXQ7iJlO836/OMBSzCdZKEJkxzQjlJD
-	 usTdL4Fpo7sUms5qfLcVuZEsnSyolJz5xb3yr/ftUO+jgJZ3xCFmg14Ex47O1ElkPG2KB
-	 m9Njs2M4pDGimeZLdlPt7N2xf1sGcOJL/wHFwLPU5GT/3smSNPNMH/L3fSwLLxLloVQ==
+	t=1796237798;
+	b=3/6kRoREMPTLtESjrkHY9gOXKN8VChqIa7gdlwtojZniWT0RRaRpY8K9FQHMw9NiPvBd
+	 u/lJ6p5Pzbu/p1ydYByk4iS6v7/un8BW3GwvkXJziOvXYy1CiPFenH40LbDA41bmvsbEw
+	 dZqDupdB7Yo2asz+dlqWYuWkAksfE6El2Gc8m4tppdgnAKeZfWU9QjwWwZN8Af+rXpC71
+	 rU0iMzAB4ML5fmJO1bMLQA/0/E8omGahhh5Be+Ru7LNmFuW+/Qxrrpo3vXlYZvsghl9Jy
+	 ldc1uFTP+RjtrHxJ+Xc/7Aih/GDE1Aaxfv0Xx672Am0kbG4qj/1DNTk5BfzisM4/Faw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237683;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iYkVNlUi3PA64/Y8a7T7V4vDWwuwWBKvFqoAMgQ1ZKs=;
-	b=mcMkiENNHqByR2YkansRsJfhzmBwkOmOq2hPQsBDriMSQDevZ/rh/1WXB+Fa1C/T6dbv
-	 1QyJ5BU2mrdt8CWY8CjWvF5Ih+n/a99g2X0uKyAfQApypSX9I/3mRc/eorcvqRFuMRujy
-	 IfhYdXc9UZoWiqtdnDlQpOHo6IG3KyFnON1rrmuADa3ZrDmtD0XkjH0ydZwCHfmB3vIPK
-	 2g/vkHw+FFq9fUw8tyanhRna8J1vzUvQpZYnZ3m/Wzf9JWu0jF2zakBrep3zUVKEDdbmA
-	 l/szw5jIpXhTvhqkQTbqCPnwGdrThijKpT7rzmKEkKKetJ/AsBOCsqyE3/xOWmfZnMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237798;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=7nFi4UpQARg7EDR+zoF8ssuBn4GgQXDmhLMOjfwazBI=;
+	b=fT3AvG5xarstqtkcp1sZ9yvxSvEf7x3aWmgU04UOD4/WEZkczB8mF3KUaLfExT+KWNbI
+	 ho+8FHtMaECVT6z3rhM6j/FnshUx303XwGGrQtWE4JeiWPoNM/CGu/NQtp2ulGjIir1L7
+	 suXgo1bw4sVyZpoUEeICPi6cx98mX1rwy+d2gwf3QbmeQujcbXEJgLNRGNjbj4kxHSscO
+	 ctJNc2Uk2TCP1NDudS0LEz5pvV1dVUKm2533nWbZcvvPac07TUH+yu2zYzPGQazKyHzOK
+	 XS7nz0ZgjR15RxDVfgg/zgH8SZyM5Xvk3nhCmALlNIawHPlLv/Gi1iBX98e1qV0nRCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxGM6uOK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=O0JN+IIW;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52E6606A322;
-	Wed,  2 Dec 2026 18:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BB2606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 18:56:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6BB2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxGM6uOK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B914C1F000C1;
-	Wed,  2 Dec 2026 18:54:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796237683;
-	bh=iYkVNlUi3PA64/Y8a7T7V4vDWwuwWBKvFqoAMgQ1ZKs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=jxGM6uOKa8F4CBKpUHalG0P917zMIzD0nuawbNIBDhaBz62kW9y1AM+avAIjaFZye
-	 oLcyryd24gPX9Rkeoqelekr3ybs/5RtsxJ+8pvJhh7wxvr2Fp2RcIGHLcrj6Ue9BDC
-	 qSN0MwAVlJUHVOaLOq5CC9gUMXgTGi7Dbrq871xx6V1Y7qeWzDf1XohE9OzxZQZxRS
-	 l69sDCMTrvdDbbXp98rtgTr41j76WIb/Fi8Xoa12FeII7/VVIly6LYwhH+UqiSlUY5
-	 nSVHNBsXi7mKrqvocNkKSt1U6j9/KgxOA823V+RzOUYJk5Pb3xcgupZDA6GlIrz+Bw
-	 Ymk6YtSRuke4A==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: Magnus Karlsson <magnus.karlsson@intel.com>, Alexander Lobakin
- <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel
- Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
- <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
- Dwivedi <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
- <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
- <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
- <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
- <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Tony
- Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, intel-wired-lan@lists.osuosl.org,
- =?utf-8?Q?Cl=C3=A9ment?=
- Lecigne <clecigne@google.com>
-Subject: Re: [PATCH net v2 0/4] xsk: Keep the shared info of zero-copy
- buffers in kernel memory
-In-Reply-To: <axAoA02RawPI4rRb@boxer>
-References: <20261130123737.125432-1-bjorn@kernel.org> <axAoA02RawPI4rRb@boxer>
-Date: Wed, 02 Dec 2026 19:54:40 +0100
-Message-ID: <87jylro6mn.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=O0JN+IIW
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 9ADA5C01338;
+	Wed,  2 Dec 2026 18:56:46 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 848B86075F;
+	Wed,  2 Dec 2026 18:56:35 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E0FBC11EA1D65;
+	Wed, 02 Dec 2026 19:56:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796237790; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=7nFi4UpQARg7EDR+zoF8ssuBn4GgQXDmhLMOjfwazBI=;
+	b=O0JN+IIW/YaomHn8cn3lut74WILm95hSOGrj4CijMNKKndV4qUcBD+rMIPB4ljqXKApPdK
+	IDplleWg+06C31fXHR+6oUbmlRS8CrXkdtwGcYcEwZYJNK9SzHUmBV9oP6oeRkBN6Z52M+
+	UAsB0J80KPpT6QpIDQluXtcRp5HYUHOFYwl1Kjp7FSJPEsEFJDSEInUMOsokWZm40LB79T
+	DSvuTqm7uh994HWGkxzNDn6kiee4H3JQiXzLU1CZ2+LZmli+LqsOvbh+1cEzSADbRAcJmf
+	4/1MuCYj3R6YDT5i/3MSgrctjziAZENN8utO/jr+PHU8upJKfB3DyQsm8Sxf8A==
+Message-ID: <51b51d0f-ecc2-4364-b071-99d61f4ece97@bootlin.com>
+Date: Wed, 2 Dec 2026 19:56:22 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,93 +62,79 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: rk: Fix clock reference leak on probe
+ failure
+To: Wanhui Fu <fuwh1120@163.com>, heiko@sntech.de, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ david.wu@rock-chips.com
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
+References: <20261201082932.3199297-1-fuwh1120@163.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261201082932.3199297-1-fuwh1120@163.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Maciej Fijalkowski <maciej.fijalkowski@intel.com> writes:
+Hi,
 
-> On Mon, Nov 30, 2026 at 01:37:31PM +0100, Bj=C3=B6rn T=C3=B6pel wrote:
->> A packet that AF_XDP receives in zero-copy mode over several buffers
->> keeps its shared info, the fragment list and its count, in the UMEM,
->> which userspace can write while the kernel uses it. A rewritten list
->> or count makes the kernel read and write out of bounds.
->>=20
->> Patch 4 moves the shared info into the buffer pool and lets the device
->> write up to the end of each chunk. Patch 1 makes libeth count XSk
->> XDP_TX buffers one by one, as it read the shared info at a later bulk
->> flush. Patches 2 and 3 fix skb builders that relied on the old
->> tailroom: the generic one sized the skb head from the frame size, and
->> i40e, igb, igc and ixgbe read past the data.
->
-> The pool size doubles, 320 -> 640 bytes on x86_64 (1088 with
-> MAX_SKB_FRAGS=3D45), but fq is ____cacheline_aligned_in_smp, so the data
-> path members keep their layout. Nit: sinfo lands under "Members only
-> used in the control path first", though ZC multi-buffer Rx writes it
-> for every packet.
+On 12/1/26 09:29, Wanhui Fu wrote:
+> rk_gmac_clk_init() acquires a clock reference using of_clk_get().
+> If the subsequent platform init callback fails, stmmac_dvr_probe()
+> returns without calling rk_gmac_exit(), leaking the clock reference.
+> 
+> Fix this by using devm_get_clk_from_child() and removing the
+> explicit clk_put() from rk_gmac_exit().
+> 
+> Found it by self-developed static analysis tool and compile-test
+> passed.
+> 
+> Fixes: fecd4d7eef8b ("net: stmmac: dwmac-rk: Add integrated PHY support")
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 
-Ok, I'll spin a v3, that moves it to the data path part of the pool!
+This should go to net-next, it's not a regression and only happens in
+the failure path, likely not easy to hit in real life.
 
->>=20
->> Sashiko found the shared info issue in its review of the AF_XDP device
->> buffer layout series [1], and the issues fixed by patches 2 and 3 in
->> its review of v1. Cl=C3=A9ment reported the issue of patch 2 earlier [2].
->> Patch 3 was reproduced on igb in QEMU; the others were not triggered
->> at runtime.
->>=20
->> I tested this on mlx5 hardware, and on igb, virtio-net and veth in
->> QEMU. None of them receives multi-buffer packets in zero copy or uses
->> the generic skb builder, so i40e, ice, idpf and gve are only
->> build-tested. Intel folks, could you run your multi-buffer zero-copy
->> tests on them?
->>=20
->> Also for Intel, found while auditing the drivers and not touched here:
->> ice no longer sizes its zero-copy RX buffers from the XSK pool. Commit
->> 3a4f419f7509 ("ice: drop page splitting and recycling") programmed a
->> fixed 3072 bytes, and 93f53db9f9dc ("ice: switch to Page Pool")
->> changed ice_setup_rx_ctx() to use ring->rx_buf_len, which only the
->> page pool path sets. An XSK ring gets the length of its last page pool
->> setup, 3456 bytes on 4K pages, or 0 if it never had one. With 2K
->> chunks the device can write past the chunk into the next one. I found
->> this by reading the code and did not test it.
->
-> Thanks for the heads-up, I noticed it too when I ran v1. I'll send an
-> ice fix.
+Please repost,
 
-TY!
-
->>=20
->> Changes in v2:
->> - Patch 1: fix the kernel-doc of struct libeth_sqe (Sashiko)
->> - New patch 2: size zero-copy skbs from the data, and copy the exact
->>   length (Sashiko, Cl=C3=A9ment)
->> - New patch 3: copy the exact length in i40e, igb, igc and ixgbe
->>   (Sashiko)
->> - Patch 4: set the flag on every buffer when the pool is created, and
->>   again in xp_alloc() and xsk_buff_set_size(), as virtio_net clears
->>   the flags of some buffers (Sashiko)
->
-> Hmm, a bit of a bummer. Now that I think about it, could we piggyback
-> on the rxq mem type being MEM_TYPE_XSK_BUFF_POOL instead? The core
-> already relies on it in xdp_convert_buff_to_frame(), xdp_return_buff(),
-> xsk_rcv() and bpf_xdp_adjust_tail(), so the flag juggling and
-> rxq->ext_sinfo would go away. ice_xmit_xdp_ring() would first have to
-> take the shared info from the frame, as the buffer it builds has no
-> rxq. Or would this not carry over to your provider work?
-
-It would not. The provider backs regular page pools with UMEM, so its
-rxqs are MEM_TYPE_PAGE_POOL like any other page pool queue, and it needs
-the flag and ext_sinfo anyway. With the mem type, net would get one
-scheme and net-next would add the other.
-
-It would also add a load through xdp->rxq to
-xdp_get_shared_info_from_buff() for every driver, and buffers without an
-rxq, like the one ice_xmit_xdp_ring() builds, would need driver changes
-in a net fix.
-
-The flag stays inside the pool code, which sets it again whenever it
-hands out a buffer, so drivers need no change. I'd like to keep it.
+Maxime
 
 pw-bot: cr
 
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 7 ++-----
+>  1 file changed, 2 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> index a37df5767d84..82aed5df1eb5 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> @@ -1168,7 +1168,8 @@ static int rk_gmac_clk_init(struct plat_stmmacenet_data *plat)
+>  	}
+>  
+>  	if (plat->phy_node && bsp_priv->integrated_phy) {
+> -		bsp_priv->clk_phy = of_clk_get(plat->phy_node, 0);
+> +		bsp_priv->clk_phy = devm_get_clk_from_child(dev,
+> +							    plat->phy_node, NULL);
+>  		ret = PTR_ERR_OR_ZERO(bsp_priv->clk_phy);
+>  		if (ret)
+>  			return dev_err_probe(dev, ret, "Cannot get PHY clock\n");
+> @@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
+>  
+>  static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
+>  {
+> -	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
+>  	struct rk_priv_data *bsp_priv = bsp_priv_;
+>  
+>  	rk_gmac_powerdown(bsp_priv);
+>  
+> -	if (priv->plat->phy_node && bsp_priv->integrated_phy)
+> -		clk_put(bsp_priv->clk_phy);
+> -
+>  	reset_control_put(bsp_priv->phy_reset);
+>  }
+>  
 
-Bj=C3=B6rn
