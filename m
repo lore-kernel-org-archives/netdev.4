@@ -1,103 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212673;
-	b=ydpGSfDKrIIohLdtupG7JFGeWQU3uyI10xSXW05OTrWinoQ9XzfrDRn0TElskeUILcbP
-	 d9fNi78sBitSOXjexK2Kg39+sK6Lnaet8zIk7tmByzlSW1veiyEgiidUBh6xnoSPcBj7b
-	 cL7Z0qnA8DssVHoiVm0pQ6atANtySEAltJvFceZdJjfJG0/ytQTKjhLRZGPWYhS/ZjhMt
-	 AzdeOGZyULz4NlcWb+3FMzYszQuUTUR9sRI6NMfp//P9zdtwfV0+QNqpnq1+DG8QYCrDM
-	 y2s1FCofNtwi6KorCtckY75UX+l9r7bB4O0yLhyWxWfjVOdEBX0hMXuOl/N30OtppkA==
+	t=1796212807;
+	b=4N6KPUoYLl2AjNF/C1noLS+Nz0c+C3lTh7peoh1PbQZzwR5atJqMEbDhxJ9yK2WPWqdl
+	 5MDhX2jzqlYr9QZisrErjr5xN7grtjcgdmDpc9ZRcGDYxpWVFFn/Jr0ChzWH4fms4iHsM
+	 miclh2N1ohzcJZESF3JYBxfn4KsKoda7VMDPjcBdn4FDr7KigAUbjBSbeax5avME83Fv7
+	 3g/v3wsxONKvgPeEpGIhw1BnPs1JoTqsj93yjdu8BPNxoCKMrrHdoi24WJau9poVkRSaS
+	 OiqLDMDR6XhfQEM2Sf9pclPJVasMYag1Xau9CSQyO+o9GrDlgKBXK8onxGkomSIbZUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212673;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/6piv6mywrUQ13x1dEpRZyAs5gQLB1OZ7R/glDh7Zzs=;
-	b=rHSWUyyNUgepbRoO6m2H+u9anFWgCpU9eaE7qfDhj5ULdySfPWnrWgSjiJMonvDuW7d2
-	 2tF2Bf46X+WzHX0PZu0bUgcrit8gIfFGX+6G/J6VjmJO/ITEtUgNdh8Xa4dE9qdxuc0z0
-	 rLFtRn1m/ps35PQn5m2lkcI/irBMASUdKOrwDq+zDSjG7pXNZgMEh3G0VfQlQcPcZL9su
-	 /iTAzvpt64fYo1/FLwrJNI72O1ycZGJNyW9oMy/ZbwIAfEV2WYU4h5oU37P6rjWQk+Dfi
-	 +8/pfhkhkaz4S4q/4iZObY1m5EiftioNcu7AWYcJHuXdPEPGHVGtDxx3rbEb4i/WkgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212807;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=TJEe0WHEDlWCMIEiOKCL1NqsJyN8hQ4nxqfETlZMDe8=;
+	b=uX4AMzOBRmC2E/gD1BCa+cPTAqUxNwjPhYp6ICSyYAg/v0jW1gLLuO5kA20NR9iUXA+A
+	 kBiH24aKTBr2Rj3N0s8o+skl9Exh22NRvmPVw7qY2UFtfKlF31VIB5fZTNOBdMXkm5bTJ
+	 IbV9uWwAkQPLQzI71ZpVlvK/iJ/6aNgMaOklTeSidnuntBQmrERbDPEgQHbwb/VhbOwdS
+	 NAZjCBMwWlQQWxd+SkQ4x5Ds1tngciUepq8DNE49vOZthoxhcXisxgY/bEmexdUC+ZcNd
+	 TKvgXvl8gqKDMaxxQytur49zPljslLShxujmD1uNPKrgYtcYWpnYvS/860Czi2FSBng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uIcIJwEd;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n+I48/a5";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D716B606A323
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 11:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D716B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF4F606A325;
+	Wed,  2 Dec 2026 12:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uIcIJwEd
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-36a6ce64b95so4438784eec.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 03:57:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796212672; x=1796817472; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/6piv6mywrUQ13x1dEpRZyAs5gQLB1OZ7R/glDh7Zzs=;
-        b=uIcIJwEdZEFGkLUpTOazpE5yjAXIhX899kmGmo1jYjld+BVA6CxT/1GTKeti2W0o3R
-         h+z1gBBXUlvRqT/H7IcaLLgw56avXGNOLzKhlrKeI+nL+kagD2J5pRbF7Zy8GAb/wpkW
-         hFMnXlccu+aI79nC46TEMSVogpXPFaaNrg7Hq6u3gtw91hsP2bPWHIq/vLciggJvaZWI
-         w92XqDu2XquiCsk47/IlBXfacOL8DvdhUoXZCn6Pj3SLob84bJ36dIGNU8/KSB4SIjTp
-         elrm2xSAdPLHIU/mHBFjN6XqTAk6nIkWBs2Gaw1Z5LTkK88pul8Q2210FiRuk//1DyEg
-         khNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796212672; x=1796817472;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/6piv6mywrUQ13x1dEpRZyAs5gQLB1OZ7R/glDh7Zzs=;
-        b=J80wDAsL1fWJFjOLye9rhr0EjnOed1XAuNjLhaAgdoq6/owYCCh1j27ojfJWUt7+rL
-         cTWSW+ddzFAjXcOlG0P8LJa6/79hx5i+x+T4gs20qNvckD+R4+dJnhrxRRZcccvBruQ0
-         L0jk7/0bi73p7ayarAeP1vqj56Mb97r1KIkWJjTFN2Kfzz3Cuu1K5EsDXZBvajmCrOjU
-         09UwtzbeFxzAApKMMF+cXjUB8R/LxM5x873dzSVbsx5AgFTFt2Doc9zq+AjQiOgsg0WT
-         P11WDusp4v7R262r3MFQ+mL3i4L9ToNj7LAOcp9ZNR4RFSlY0E9sZxayD7MT6BwLigzY
-         vKcQ==
-X-Forwarded-Encrypted: i=1; AL+hErG1TMbxp+URh98OWYVyFbDAzNfUVhLxxdlvD+7T4fKltifNPtpcZX53pBho5I0EB7RKjHY6hpQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bTvuAtXg5m+14YHOG88fohiybDKGUskwPEOcqKWuqMCqYgpBW
-	f3d460EGqJ9xlGUtY2x7BGbtshHPEUB9Khc14ixbZOO5QLHaEBzhcBsy49aSq1SSSQ==
-X-Gm-Gg: AZFdTZcA6FwbtMq+ykEA5ChYmYr4vXZMCyI/npCH2j3unHfu6YA2qudbEA2qoOip/mG
-	els7mcY1KIBCjdHWx5gu7qKsGg32zFiu1xUz7GxWxGwdskKAVZevNe8j40e7mVyOXpZQ3UXn6Jl
-	Ft6U93LtwQZurn8fBfwIf0E3A7bz2nnChlA2+B4wDsAwRPj21YxvDQWWNCtypfHT9KXTJ+8gZlz
-	y3up3apwn8sIOtDnehLmnA+IE4TOht8GVTl5giknEHseDa/tEFgEzLSiQ27CrS1z/70fMkPtHci
-	Zfd8ryUd+wNr8RiXMSpYQZdDsM8S1WiD46FKvlN58Kojm0PRVpNSGPKI381UdeczK+kdJD3XvQl
-	ldIi2uLWtr4TWPprYqDfinq4LdsJ0r01vPqUEB4DkwXKi6XN148VQjR8CzfqX0V7wRW51O3AbTe
-	j0l5oIRdkc9SCbHGKK0UJOWJMOWyM95vlLKtDOmn8PinpBTjbjEprvRBeNl0h6o2bcgdZ9B5NyW
-	utqEzHGAmj7JzCls9kpR7iAY4LymuFwGCnMF6rHN6RhupL6Pft8IWP3yUUdFPbPPT9+g44PRRX5
-	fIt7GENmj6M5Zbpv1nbU72MMPrLRHe/Yv0nrbZVGZGRp
-X-Received: by 2002:a05:7300:c696:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-386c4bd8670mr25375087eec.13.1796212671892;
-        Wed, 02 Dec 2026 03:57:51 -0800 (PST)
-Received: from localhost ([2a09:bac5:3fb2:1a46::29e:b2])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm105317822eec.8.2026.12.02.03.57.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:57:51 -0800 (PST)
-From: Murali Krishna <muralikrishna2444b@gmail.com>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2] selftests: net: add tests for the QRTR socket family
-Date: Wed,  2 Dec 2026 17:26:28 +0530
-Message-ID: <20261202115642.255726-1-muralikrishna2444b@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <aw_iRO0E7odGeg2I@fedora>
-References: <20261201104515.45339-1-muralikrishna2444b@gmail.com> <aw_iRO0E7odGeg2I@fedora>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+I48/a5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97321F0089B;
+	Wed,  2 Dec 2026 12:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796212806;
+	bh=TJEe0WHEDlWCMIEiOKCL1NqsJyN8hQ4nxqfETlZMDe8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=n+I48/a56RDcIGLYKBTQt40hFNrK8n4zvhQ7RUq2SOaoG5IM34Mnl+5nIivtlnEur
+	 eBqr0NDzxilR4QY9y07aJQLdb2mRJWDyK/0JrvC1pkT6bV6YB4H7QjXs6YNF1xvdVq
+	 ND4KOCAqyAnm29Qsa8vNkGb/6s5ODm7b+6BNMOCRAIhlnSEJe3FSiNqrn4u0KIn7V3
+	 ytWBgwsAwod7x4vFT8+n7EU2D7NepseU5pEdbFtwKzlCbRhoiaRxsMQuP5bJZ/hW2K
+	 gDpP9EIlx7WfJLmHru1h6XiCIuwWOdG5Q9Nmt3eebbKYR1vTgA6C35luIBgTjyT0QH
+	 51Ie+m+7BrUNA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8EE3808235;
+	Wed,  2 Dec 2026 12:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -108,29 +54,46 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next 0/2] ipv4: Don't cache a pmtu above the device
+ mtu of
+ a path
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179621280524.1410351.15854711120384258405.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 12:00:05 +0000
+References: <20261124153730.56549-1-deliran@verdict.gg>
+In-Reply-To: <20261124153730.56549-1-deliran@verdict.gg>
+To: Vladimir Vdovin <deliran@verdict.gg>
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ shuah@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
 
-On Wed, Dec 02, 2026 at 05:17:56PM +0800, Hangbin Liu wrote:
-> The commit description is too long, maybe shorter it?
+Hello:
 
-Sure, I have shortened it in v3.
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-> We build qrtr-tun as a module. If the user hasn't loaded it, the test skips with:
->
-> 	no /dev/qrtr-tun: modprobe qrtr-tun, or CONFIG_QRTR_TUN=n
->
-> Should we try loading it inside the test script?
+On Tue, 24 Nov 2026 18:37:28 +0300 you wrote:
+> The mtu of a Fragmentation Needed is cached on every path of a multipath
+> route, but checked against the looked-up path only. A path whose device
+> mtu is lower gets a pmtu above what it can carry, and its flows
+> blackhole until the exception expires. Patch 1 skips such a path, patch
+> 2 adds a test for it.
+> 
+> Split out of [1] with Ido's suggestion; the IPv6 part follows once this
+> is in.
+> 
+> [...]
 
-Yes, thanks for catching this. With the module present but not
-loaded, qrtr_endpoint skips all 13 tests and still prints
-"PASSED: 13 / 13", which hides the problem.
+Here is the summary with links:
+  - [net-next,1/2] ipv4: Don't cache a pmtu above the device mtu of a path
+    https://git.kernel.org/netdev/net-next/c/c9a1d4867a38
+  - [net-next,2/2] selftests: net: pmtu: Add a multipath test with paths of different MTU
+    https://git.kernel.org/netdev/net-next/c/a91bfe99ddbd
 
-v3 adds a qrtr.sh that loads qrtr and qrtr-tun and then runs both
-programs. Run as root on the same machine, everything runs:
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-  # Totals: pass:12 fail:0 xfail:0 xpass:0 skip:0 error:0
-  # Totals: pass:13 fail:0 xfail:0 xpass:0 skip:0 error:0
 
-I will send v3 shortly.
-
-Thanks,
-Murali
