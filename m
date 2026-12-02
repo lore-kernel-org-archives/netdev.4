@@ -1,67 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213948;
-	b=cdPiThgf93Sf/BWAHszkIaN8ilbkaxX1QQssrc29Fm2k7BQQhASffLaOyYGh2VqnEAje
-	 PFNID+EzMfIvbVkU1pedJfU66mhcF/1cA7HYYzHlX1KjIYuP5BuTfDNmz49cbRC/xD9fa
-	 rxUX7Q45nxECeitCATDqBmahw/lu0MloM6L6P3Ua2xIeb50/JNF1i9fExs2OxXQrcjb69
-	 zlloNgUGnNHcHVGn1oB0SYPq0xSNk6t424fXPYSB92mB3U+y6r7G2BqQ3Vk9ZsXMlbnUT
-	 dJWznW7M8VgddvLAPy9Em9L/GDA6UoMgiA5rFe/XT/Krh9hcJ2Hq0srUDYPCBHT7PJw==
+	t=1796214007;
+	b=uiwZDWGqtN4Qi+dKz2k6u1m5vpGSUa/QOnOtl5+5LJUklph8ffQsjcNBogjW1uBsW7GU
+	 4xeHo9iMyo5TMs1ViQnWXlg7iiJw5NnPoI3PHVdu45JSWDRH4DUwhdKUz+tASeLgKIxFD
+	 plaTYJyOdbYsV+3M8Z0Ny7tzOdEZffxwOCGLSl2JmI1jVg/p6KQyJggBa1DWPxkZN4Y6B
+	 VDcLY8vJH4ne8BPKbgm2KrByneipeky5ZeQ5x1cnRwmmHfvI0cAeISlKDBETulkuZs2Yg
+	 paLHSzoeYQYaVTD+cE7iOSqNCHw+5wmGyZ2CDXvEIhFD+ZQsXysgkdpL5L6zv+e+vKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213948;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
-	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
-	 X-purgate-ID:X-purgate-type;
-	bh=5uLCSylQmi4vxh6ysl+DQRfXuWy/BhKSLniRWesafsg=;
-	b=sz7XMkqudGvRtDqZ5LgGcwMUFj8Jt2S3lxPQh/n7jEv6G1dKfblpbK6MeI302I77DtmF
-	 h3X3OQbeNizyKFriY7bSMFxhHCq5TXjsTM0rh8BeZrtMOG9ghpD/9Rn8wl4jjrJJ9hTSB
-	 oqYXlx1j/jhNsph49l2brcOrXnj/N9c5P2RUmPFo1KqqkH9ihVTz9jmZHNIx9WIXCS0DP
-	 WMQHu7TbyFODm1UZV4aEVPPXBheM6wHl739Nz/wW3Qo6Rqt1GUSpk8e9nxIeFddJQ6NUi
-	 wnTpVTDdgodWUKEQM1UHLZi/y7y2ImY2Vvl1vssRA6MV3cwWxs/Lzt5qOGYr0nPgr5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214007;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=nn9UBwf+9KvZ7EoxuEI2tjmCZKB/rxZWTOHIB6Z7i4I=;
+	b=qGsqEeHUP2v9GDQWtYlKJGNnzzTGskdh7f4QdWrgMsJIrutiia+yy2YDpCTlG2tRbOkv
+	 GMS0TXoPWWJogap2eEkwERbgwym9dd/ISUHKjeaHJ+YFrBHVz0tzhspxm/lLTlNmpBy1c
+	 cCcBVb3PoWfiLgKRi2OPdu5zfucDT7R2Cc4iGTVabyhhjoOEhZ7zXzZ65DGbTljqjDVBv
+	 U9ifAWrXWjMV7Yd0Mvz/kCT88D6a/Gd7A0Y+HwWJG+howjKZdsMrgH0rGRWxJmWAQBo58
+	 coUWks+ODJiz9x4dWKIQuPW/5E67erC0TvVYbygomHFU4qKzvBe6WxxKJbdeQ97U4gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=cpuD33yX;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXADEiuh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DD7606A31A;
-	Wed,  2 Dec 2026 12:19:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36DD7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A3F5606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 12:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=cpuD33yX
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.92)
-	(envelope-from <prvs=681027888b=ms@dev.tdt.de>)
-	id 1xYjIZ-003dT7-Mh; Wed, 02 Dec 2026 13:18:59 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.92)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xYjIY-00EyaT-Hz; Wed, 02 Dec 2026 13:18:58 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1796213938;
-	bh=5uLCSylQmi4vxh6ysl+DQRfXuWy/BhKSLniRWesafsg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=cpuD33yXpPxo+rZg3c/moowBfq8KP+FT2YRNeh04X8yVg+LrO6Zdc3Hz4r/uX/nWP
-	 nN3z/P1GLhXRwbZ+Bo/+NmgGaHCjR39ANta7fHcpXEIRflTksTdjJHs0lWQi7CzjrO
-	 9QoiKpRuLM9kL4GddZyGPurVtzZeTOqSZahd52/XqTtN1lfUgDvELGDms0rjRP8NAV
-	 l9UjQybS+P0jL5fMSam0oA4OYe+7N3zJ57FKDa8Pu3ffL2lGD5dFPu4k7pKaTpTelU
-	 p5QVpfjpf3OCqqqRhyodkOFmpjFdlHN2qSIn+7IDv3Bgsw4eU77yebNaQZSWh/jrO3
-	 Ftl+0KWtb28MA==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id F4178240040;
-	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id EE2C2240036;
-	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 882502A88C;
-	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXADEiuh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8D111F00899;
+	Wed,  2 Dec 2026 12:20:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796214006;
+	bh=nn9UBwf+9KvZ7EoxuEI2tjmCZKB/rxZWTOHIB6Z7i4I=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=OXADEiuhnuLnQaDqZzd/oDrDZaB9V7qnoFlkSKaJEp7ZtFKeevmYjqYQ8Y+brBDhg
+	 bXQUztiGmTVDsngmv3mGVdy1AUIMZRYawerEwWF04mo+qk6GN20WT//exy1802v+sn
+	 SgiAHnR4Xof31yY1Mp7LYbTTQayHkOqccEG49hwOPJpHHxLVqA3NtprN3gZMI5Tc7E
+	 /Zk+KPQNhs8Bad2fAI+0nwUihTfUgTLXrpo7TUbnsTGD1Yp5OB53xhTAm8apnS0kOv
+	 szmW4RWA4EGgUDt5E8OPovV1TkuVO0yzd7Bfm6cC7J7f2KF0voS/E57WKMyoqMYSDU
+	 iYY9qUCU021hQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE7C53808235;
+	Wed,  2 Dec 2026 12:20:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,45 +53,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Date: Wed, 2 Dec 2026 13:18:57 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org, linux-x25@vger.kernel.org
-Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
- in x25_kill_by_neigh()
-Organization: TDT AG
-In-Reply-To: <sashiko-outbox-245652@kernel.org>
-References: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
- <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
- <sashiko-outbox-245652@kernel.org>
-Message-ID: <ab6bf3bd801fbd620494a454e7bc28a5@dev.tdt.de>
-X-Sender: ms@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-X-purgate: clean
-X-purgate-ID: 151534::1796213939-514B612C-0E4BB0C2/0/0
-X-purgate-type: clean
+Content-Transfer-Encoding: 8bit
+Subject: Re: [net PATCH 0/3] fbnic: FW coredump fixes    
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179621400550.1421685.9159471504259258237.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 12:20:05 +0000
+References: 
+ <179555657536.7867.497419917946087787.stgit@ahduyck-xeon-server.home.arpa>
+In-Reply-To: 
+ <179555657536.7867.497419917946087787.stgit@ahduyck-xeon-server.home.arpa>
+To: Alexander Duyck <alexander.duyck@gmail.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, horms@kernel.org, kernel-team@meta.com, kuba@kernel.org,
+ pabeni@redhat.com
 
-On Wed, 02 Dec 2026 13:02:09 +0100, sashiko-bot@kernel.org wrote:
-> Should x25_process_rx_frame() also bail out when X25_KILL_FLAG is set?
+Hello:
 
-No. Frames on the backlog arrived before the link event and belong to
-the call, so they are still handled: data is delivered to the user, and
-a CLEAR REQUEST from the peer clears the call. Anything they would make
-the socket send is suppressed by X25_KILL_FLAG.
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-> For example, a backlogged
-> X25_CLEAR_REQUEST or X25_CLEAR_CONFIRMATION frame calls
-> x25_disconnect(sk, 0, ...), clearing x25->neighbour and setting
-> sk->sk_err = 0, so x25_release_cb() then skips
-> x25_disconnect(sk, ENETUNREACH, 0, 0) and clears X25_KILL_FLAG, losing
-> ENETUNREACH
+On Tue, 24 Nov 2026 13:44:18 -0800 you wrote:
+> Fixes for reading and reporting the FW coredump.
+> 
+> Patch 1 limits TLV_MAX_DATA to the 4K page the firmware uses. On hosts
+> with 64K pages it was derived from PAGE_SIZE, so coredump reads asked
+> for more data than the firmware can return and failed.
+> 
+> Patch 2 stops the coredump info response handler from returning the
+> error the FW reports. The mailbox Rx path logged that as a message it
+> could not process, with a hex dump. The error still reaches the request
+> through the completion.
+> 
+> [...]
 
-That matches the current behaviour: x25_kill_by_neigh() takes
-lock_sock(), so release_sock() runs the backlog first, and it then
-only disconnects the socket if x25->neighbour is still the neighbour.
-If the peer cleared the call before the link went away, the socket
-reports that clear, with its cause and diagnostic, in both cases. The
-NULL pointer dereference in x25_recvmsg() is what patch 2 fixes.
+Here is the summary with links:
+  - [net,1/3] fbnic: Limit TLV_MAX_DATA to the firmware's 4K page
+    https://git.kernel.org/netdev/net-next/c/ab9272e5d91c
+  - [net,2/3] fbnic: Do not report a FW coredump info error as a parse failure
+    https://git.kernel.org/netdev/net-next/c/741a04d02cd4
+  - [net,3/3] fbnic: Only create a FW coredump when the user asks for one
+    https://git.kernel.org/netdev/net-next/c/bd939731dc23
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
