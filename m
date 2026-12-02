@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796183420;
-	b=yz6/1u+Twbf1a0+XF3XjU2/9q4oVlQVNWdPgQ7tNgzdh3iiG465IFK9H42Fz0g11nNcF
-	 q3BUaAPRVSWPyPm69ObPE/h0nNcPwgBftbJFRj/wXl34sKBC1fuLhqSft5UxUfkaNX0HM
-	 DNddJ7W00avGIrfnUMx5Yzdh1KeLzSVrXRBXWBvyujFPu45SAnDtxXFkpa0goejKHDXG1
-	 4Ne2I3raV2HXPhLt8VGg8lKDZuruZiGBrDtcTLGLXGYAwreoBET8I9HGmfETIH+ANhDfQ
-	 Epphjk+rA7M1zkA+1GaiSiiiftuE1aUMwMHz5Ffflap+TmqGLPRkiVYh4vC4tl2yzbw==
+	b=juwS3jgOOnL/fVFocFkAoOMjEizAOkY2RdaeKL7ndLyvpELA/OZ6hSqLNrU7bawJWwJi
+	 zST81HwZwiQYogDJgGEcQoT3VmJsi/NnROcroAzIwsiEFeiZ+NPUnROqTPeI3YmxwVxYK
+	 lIf2OIHMVLvc4M//uII7P4Y203/fLY8S1y+f7MS2Zr4xZIDS+X1NkEPHzly5jbX7VtfN7
+	 aZ3w033vaOylaRXlFLGypxcOyNIaDErOFUELfrVLQGQBeVyXbF31gK1WCGmKJLD6GG4qa
+	 BiUcM/HPnx5/gxgzSdQRvN/YfX25E8pFxy+pAgFWzU2/rclI05NjNy5triHnHS61DxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796183420;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Z0ezdayaNaf+krwCNdMa5gtNv+iaKeyLdTGEp5wBJGI=;
-	b=r3W0ec7O7d/41DXKxIIU9Mg2LiX0n41I1v9gkDz2GUJIg2ECAp79dzx/tnrS6DuJl506
-	 HT0iwzJzWOYMcifrHoMocUGoVz3kvrSKs2ka9bATWw5EZDQnqox3heQmiEFhct91z2Oz4
-	 sCVfqSHybenu8BBXs7UdxtJIJtHgNKe3RcnxziayjxQOxvFPNn/sYV/fcfBUGv3gDD1n6
-	 zQCNTNdFNoNvjLTvwRPa3WUrcMsO0qF+3QPgWhFjTL61WTsrqjI4Lyxla/6Z5YQHUQfRT
-	 hAQPqj2ZOGrFUlQ8m/L9WawCK4tO4WIyCq/mTh+mQRLZs4rzmyfduyXpcYaMotdKRKw==
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=N7QpULzlKo1vu8ya1iAeQN+xjp0mZ8HYYI5dkVLxCNA=;
+	b=d1XyhJYMHh1KOomvG2VWUK7uZrRW6fTDSjz8H6yjhTrty7t9m1dSpURKXJEnhw6A6bxC
+	 oPQmp/ybwJ5cXLLN8H4wBgJ6E/MRfuaBSf5d9aXzaTQ8K/s/TmdenNAf9vXYbb/XI0D0H
+	 8er7QuFhjwuvo0zu9+LGd/qoxVq71v88ZHUiQdkBRs8Sp8lx0hOBLGsX6ewSEetyFFv4m
+	 fTvJQwN+ro5XFF05awmuZX7rRVvlfo+/bEehyfg4iaSFUAX+CufSZq4qTGJWi1XXWcVW/
+	 JHn+T9qm1JmugpvNWSrittNhNPnikY+OcXpTF5RaIyqG7nxgnFzmnFFt96jhUgxbD6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DC0F606A33D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA11D606A681;
 	Wed,  2 Dec 2026 03:50:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC0F606A33D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA11D606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 76E05C92FA; Wed,  2 Dec 2026 12:50:18 +0900 (JST)
+	id 89C41C9308; Wed,  2 Dec 2026 12:50:18 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S. Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -54,9 +54,12 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v9 0/6] more virtio-net csum hardening
+Subject: [PATCH RFC net v9 3/6] virtio_net: parse tunnel csum_start
+ little-endian
 Date: Wed, 02 Dec 2026 13:00:00 +0900
-Message-ID: <20261202.rfcv9.41657.0.zakinko@snowrabbit.org>
+Message-ID: <20261202.rfcv9.41657.3.zakinko@snowrabbit.org>
+In-Reply-To: <20261202.rfcv9.41657.0.zakinko@snowrabbit.org>
+References: <20261202.rfcv9.41657.0.zakinko@snowrabbit.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,67 +72,47 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Michael's series again, now v9. Patches 1-4 and 6 are his; patch 5 is
-mine. The only change since v8 is in patch 4, addressing the two points
-the Sashiko AI review raised on it; what I changed is noted above my
-sign-off there.
+From: "Michael S. Tsirkin" <mst@redhat.com>
 
-Changes since v8:
-- Patch 4: has_eth is now derived from dev_has_header() as well as
-  dev->type. TUNSETLINK can set an IFF_TUN device to ARPHRD_ETHER while
-  its frames still start with the L3 header and it has no header-create
-  op, so dev->type alone had packet_vnet_hdr_to_skb() validate csum_start
-  against a phantom layout 14 bytes in.
-- Patch 4: virtio_net_l3_start() records skb->protocol when it resolves
-  it from the frame, so a later virtio_net_hdr_set_proto() cannot relabel
-  an IPv6 frame as IPv4 for GSO_UDP_L4.
+All tunnel related virtio features are > 32, so none of this
+functionality can be enabled on legacy mixed-endian device.
 
-The two issues Michael listed as open in v7 are still open, hence the
-RFC: the inner packet of a tunnel can have a valid header at
-inner_nh_offset that overlaps the real transport header, and completing
-the checksum at input breaks nf/BPF programs that edit the payload and
-rely on CHECKSUM_PARTIAL.
+Accordingly, all tunnel header fields, csum_start included, are
+little-endian.
 
-For the has_eth change I put a kprobe on __dev_queue_xmit and sent, over
-a TUNSETLINK'd tun via AF_PACKET with csum_start=34, a frame that is a
-genuine IPv4/UDP datagram at offset 0 but whose source-address bytes also
-read as an inner header (src 8.0.69.1 so bytes 12-13 are 0x0800 and the
-bytes at offset 14 parse as an unfragmented IPv4/UDP header). Without the
-change __dev_queue_xmit sees it with CHECKSUM_PARTIAL kept and csum_start
-at offset 34, into the payload; with the change it is resolved, and a
-plain partial checksum at the real offset is kept either way.
+The nested virtio net header import parses csum_start that way, but the
+inner transport offset is parsed with the endianness specified by the
+interface.
 
-Patches 1-3, 5 and 6 are unchanged from v8 and were tested as described
-there. Based on net e6474ead54b8, the same base as v8 and where the tests
-ran; it also applies to current net (250b42eb17b7).
+If tun is misconfigured to legacy big-endian mode while the tunnel
+features are enabled, the two parses of this field disagree, and the
+value stored in skb->inner_transport_header - which is only
+bounds-checked from below - can point past the end of the packet, where
+GSO segmentation later dereferences it.
 
-Michael S. Tsirkin (5):
-  net: account for ingress-resolved virtio net hdr state
-  um: vector: trim skbs before verifying the header
-  virtio_net: parse tunnel csum_start little-endian
-  net: resolve uncommon partial checksums at ingress
-  net: add a sysctl to opt out of virtio net hdr checksum validation
+To fix, parse the field little-endian in both places.
 
-Showta Ishizaki (1):
-  net: virtio: compute the outer checksum of non-GSO tunnel packets
+Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
+Cc: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ include/linux/virtio_net.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- Documentation/admin-guide/sysctl/net.rst |  19 ++
- arch/um/drivers/vector_kern.c            |   6 +-
- arch/um/drivers/vector_transports.c      |   4 +-
- drivers/net/tap.c                        |   4 +-
- drivers/net/tun.c                        |  44 +++-
- drivers/net/tun_vnet.h                   |   4 +-
- drivers/net/virtio_net.c                 |   2 +-
- include/linux/virtio_net.h               | 255 ++++++++++++++++++++++-
- include/net/netns/core.h                 |   1 +
- net/core/dev.c                           |   7 +
- net/core/net_namespace.c                 |   1 +
- net/core/sysctl_net_core.c               |  50 +++++
- net/packet/af_packet.c                   |  21 +-
- 13 files changed, 394 insertions(+), 24 deletions(-)
-
-
-base-commit: e6474ead54b8acecb8b0462dde2d77f46d2b7dc1
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index fc9667176f23..3135dae031a4 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 	inner_l3min = virtio_l3min(inner_isv6);
+ 	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
+ 
+-	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
++	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
+ 	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
+ 	outer_th = le16_to_cpu(vhdr->outer_th_offset);
+ 	if (outer_th < outer_l3min ||
 -- 
 2.54.0 (Apple Git-157)
 
