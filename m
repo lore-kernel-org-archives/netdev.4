@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217152;
-	b=xAFjrKGWFiiW03mXT1SSPFTQrB2aKaBkBXQrj8aMN480+8aLjk74/jwQ6nM/0JvjFjRT
-	 8RclM8YgSBTL1yyNzG0RQzynMeIJUBNgu5PiMn8lszpuhtqXDj9hnd5DyVMCm5QQw7z2+
-	 Udx8F45516H4Y+NJJmA46ViBhP3cUsI6up2uiWV6Bg4i+C0Q0iwuehPIfjzf8/GoKBM79
-	 K2uW8/u6PhjbdeWpoJHhjAxhg1Bi+ybpmdJPmuYguLUgYjEiL4Puct+FNVeJgTtmZGMzK
-	 jAOSayVt2SRH4xWhBRiqtTiIdUTvu4B0odKDMwYqSVgK/P3w4Fzfe58pyWRgubMdpKA==
+	t=1796217153;
+	b=REi1VJ6df4I8pjRgdF1TrnQT6dcHOpLaIix6BqX7TRUlNJvQjpJLTBgCpO3wANbJZzC+
+	 pAeWkkybxB9h3FamGqMq/6cm7L6o1GCIyL48zvhnWLPpPHbB7RyHadRy+bFVdHP6tUKDg
+	 065l3a/qNBwsLc0P0jKtqysUESgbOa8Survp9vhueWVYza8YBb2qXpi+nxXjbC5l9Pw0J
+	 u8ki4uyc5dQUD0IXWuObCN0kms2pq9xMD/JPQbnfQDcf1MpPkR9qeGhFJfn9stpnQ7hwp
+	 k08hDGB2enckNMytp/aXTySPQJslbdEjNYj6KX2YcRjErS4YRAzwxckPQLjkEQuW1BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217153;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=S+pNwhZiHRnigxWHceEKRHFiAXj98yowtQ66Dc9vnL0=;
-	b=lkb6VUMEt2pcDOqLHllCSM0upcu0Wnpt0/IhtaA8zGN0VgMPxTb9qdpxsj0Ta8mIylu3
-	 FWOk1C/mJOBrHTYqAYJNLX0Cm0P0307iqZVBcwRHXQnsOElkrGEnadAzgllOTgeSoNxd7
-	 EDB3w8FtYHC33pnUcgvyOoO8LKP6nqtRafFNsDLU6dspvcRQznIOFFJRVuW0nACu7w0t7
-	 Mwy2+BFBwxK/sLPaLduKID32GnraP/EkuGEPjZl9vIkAOlEPPedN4kSjRsgDtw5rnjZvD
-	 Dq5rLF9YI9DeSRvZ+0CooM9RLpDARCmmYaxZDO7x9AT5YDXUfDpKlnmc8EvrskYvLkQ==
+	bh=8TiZNd+hp2YFcenxijELIb9umIORyPO9+j4RFGq+6to=;
+	b=qjoirpnRDNlpZqCcHdQZX6hHud/gVyZksaieyixnN0UDqyHQtn4Z2EBqDucuJzKWbK2r
+	 q2ydJ2wgi8rZfjgajYpwNp9FkGtYOAzauwUbQEnhC9SW8rf7VV3cOtVEKsjoESu3axOi/
+	 pgpRvlnKlT3fFbpqBdwkvM8+eQl2WR3DBDXzZNJJvhmHreLPqgGIqMmr3RMHF14UFsQ4V
+	 tH+O+4+QZwG/Beyyt7m3df00OqByt5d61FfU0Mscn6OuMyp0F3dOQ0maGTVr3c3f4TjUx
+	 TVLTcGDNSW1ODQd9NadxlK+hXa5HHbMgFkBUmBWL/R4mL+YzQCGdHsmCv+9ABO4UHkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPqY9O4a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb9JjDN4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BDFF606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:12:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FCF606A329
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPqY9O4a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFE4B1F0089B;
-	Wed,  2 Dec 2026 13:12:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tb9JjDN4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4C1E1F00896;
+	Wed,  2 Dec 2026 13:12:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217152;
-	bh=S+pNwhZiHRnigxWHceEKRHFiAXj98yowtQ66Dc9vnL0=;
+	s=k20260515; t=1796217153;
+	bh=8TiZNd+hp2YFcenxijELIb9umIORyPO9+j4RFGq+6to=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gPqY9O4afqSq6NgyfgPrz9dMtfFZPhpV/M/rIpS0rRng8PaIct7NZgA2y4oB1uBc1
-	 h2pGnoe+cOrm11ypLq8IqjvSZ6kd/qace9wL6bnW9Kw0aegsmVDppNSgjZzj1Zq1r+
-	 E3BSh6dMBYwJiprA1macZAzyRIEbXOxWMaagtN7AGcK18uc2l0bDceZqA599LiavWE
-	 TdMhxxL2i73GD3lZCIgyuogznFVywTTDmdczdln480dBhfZ0eHN0pkTmv8msoFdVn2
-	 w9CfRJpLHQQBL0vw/FyL5ocTKstYzVYAR6dptvJTLdKchJpPu0Xr6kZiEBDgwj9myH
-	 uJp0tzoh6Tulw==
-Subject: Re: [PATCH 18/22] xfrm: Give GC list nodes their own storage
+	b=Tb9JjDN4roi5J0nzhhJpqtPBxWvjeIe+KLLiJQc7AR9wv/SWwKIHOibmcUXUDsjbH
+	 XDplp7hznwJliM1lfs9BdTf/CQhfY01JWYLBqF4CT1nzwIyQZXVNTfD44HTkVQ5Fgh
+	 rLXfQwtP5ExN1odG3ae0bgmAQmUnobfNzfuwyAhjDiV0ewlR6imBz/L1nT4544i194
+	 n3IvM5Nr/cKR6LtxLRUL3DLwUQoJUhpOeEB8/6qamVSdFx0szRlmtrtRUk94Za98MQ
+	 /+goW33PVjV2kz6M0zj/USkt5h9fPMs4BQ4i/RsGoEOBSJosLovPiwLEdColUT406L
+	 ATMqShfc9n89w==
+Subject: Re: [PATCH 19/22] xfrm: Serialize device state teardown
 From: netdev-bot+sashiko@kernel.org
 To: steffen.klassert@secunet.com
 Cc: davem@davemloft.net, kuba@kernel.org, herbert@gondor.apana.org.au,
  netdev@vger.kernel.org
-Date: Wed, 02 Dec 2026 13:12:31 +0000
-Message-ID: <179621715135.3146.4147128045971415279@kernel.org>
-In-Reply-To: <20261201124252.1163254-19-steffen.klassert@secunet.com>
-References: <20261201124252.1163254-19-steffen.klassert@secunet.com>
-X-sashiko-severity: Low
+Date: Wed, 02 Dec 2026 13:12:32 +0000
+Message-ID: <179621715233.3146.12822374373454454587@kernel.org>
+In-Reply-To: <20261201124252.1163254-20-steffen.klassert@secunet.com>
+References: <20261201124252.1163254-20-steffen.klassert@secunet.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -62,82 +62,184 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-- [Low] The Fixes: tag is incomplete, and the description of the bysrc
-  half is imprecise.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix for a NULL device in xfrm_dev_direct_output() only
+  checks a local snapshot, so the NULL dereference is still reachable.
+- [Medium] xfrm_dev_state_flush() can return while a state on
+  xfrm_state_dev_gc_list still has xso->dev == dev, its driver SA and…
 
 --
 
-xfrm: Give GC list nodes their own storage
+xfrm: Serialize device state teardown
 
-This patch takes gclist out of its union with bydst. It also moves
-dev_gclist out of its union with bysrc and into a union with byseq. This
-keeps the bydst and bysrc hash linkage intact for RCU readers that are
-still walking a state after it has been unlinked.
+This commit makes xfrm_dev_state_free() claim the device by clearing
+xso->dev under x->lock and xfrm_state_dev_gc_lock. With that, only one
+caller unlinks the state and drops the netdev reference. The device flush
+now takes a state reference before collecting states from the device GC
+list, and xfrm_dev_offload_ok() rejects offloaded states that have no
+device.
 
-The code change appears to fix both overlays. The questions below are
-only about the commit message.
+Link: https://lore.kernel.org/netdev/20260908224854.1591115-1-kuba@kernel.org/
 
-> The same issue applies to dev_gclist and bysrc.
+> diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
+> index f153bf695b9dd..3bbb970cd337f 100644
+> --- a/net/xfrm/xfrm_device.c
+> +++ b/net/xfrm/xfrm_device.c
+> @@ -422,11 +422,11 @@ bool xfrm_dev_offload_ok(struct sk_buff *skb, struct xfrm_state *x)
+>  	int mtu;
+>  	struct dst_entry *dst = skb_dst(skb);
+>  	struct xfrm_dst *xdst = (struct xfrm_dst *)dst;
+> -	struct net_device *dev = x->xso.dev;
+> +	struct net_device *dev = READ_ONCE(x->xso.dev);
+>  	bool check_tunnel_size;
+>  
+>  	if (!x->type_offload ||
+> -	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED && x->encap))
+> +	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED ? !!x->encap : !dev))
+>  		return false;
+>  
+>  	if ((!dev || dev == xfrm_dst_path(dst)->dev) &&
 
-[Severity: Low]
-Is the bysrc case really the same issue as the gclist case?
+[Severity: High]
+The commit message says this check stops xfrm_output() from using "the
+NULL device in xfrm_dev_direct_output()". Only the local snapshot of
+x->xso.dev is checked here, so is that window really closed?
 
-The gclist overwrite only happens when the last reference is dropped in
-__xfrm_state_destroy(). xfrm_state_gc_task() then runs synchronize_rcu()
-before freeing.
+Nothing that runs after this check receives the snapshot. Take a tunnel
+mode packet offload state with !skb->sk. xfrm_output() calls
+xfrm_dev_direct_output(), which runs the LOCAL_OUT hooks and then loads
+the pointer again:
 
-For offloaded states, dev_gclist is written right after bysrc is
-unlinked. It does not wait for the last reference:
-
-__xfrm_state_delete()
-    hlist_del_init_rcu(&x->bysrc);
+net/xfrm/xfrm_output.c:xfrm_dev_direct_output() {
     ...
-    spin_unlock(&net->xfrm.xfrm_state_lock);
-    xfrm_dev_state_delete(x)
-        hlist_add_head(&x->dev_gclist, &xfrm_state_dev_gc_list);
+	err = skb_dst(skb)->ops->local_out(net, sk, skb);
+	if (unlikely(err != 1))
+		return err;
+    ...
+	skb->dev = x->xso.dev;
+	__skb_push(skb, skb->dev->hard_header_len);
+	return dev_queue_xmit(skb);
+}
 
-That overwrites bysrc.next while a reader in
-__xfrm_state_lookup_byaddr() may still be sitting on x:
+The driver callback at the end of xfrm_dev_offload_ok() is also passed x
+rather than dev. For bonding, bond_ipsec_offload_ok()->bond_ipsec_dev()
+loads the pointer again and dereferences it without a NULL check. This
+happens for crypto offload as well:
 
-    hlist_for_each_entry_rcu(x, state_ptrs->bysrc + h, bysrc) {
+drivers/net/bonding/bond_main.c:bond_ipsec_dev() {
+	struct net_device *bond_dev = xs->xso.dev;
+    ...
+	bond = netdev_priv(bond_dev);
+	if (BOND_MODE(bond) != BOND_MODE_ACTIVEBACKUP)
+		return NULL;
+    ...
+}
 
-After that, xfrm_dev_state_flush() can call xfrm_dev_state_free(). That
-function does hlist_del(&x->dev_gclist), which sets next to LIST_POISON1
-without a grace period. A concurrent bysrc reader could then dereference
-the poison pointer.
+The bond_ipsec_dev() re-read predates this patch. It is the same NULL
+device use that the commit message says is handled.
 
-Could the commit message describe the bysrc case separately?
+Now that xso->type stays set after detach, can this sequence oops?
 
-> Fixes: d737a5805581 ("xfrm: state: don't use lock anymore unless acquire operation is needed")
+CPU1 (TX)                           CPU2 (NETDEV_DOWN/UNREGISTER)
+xfrm_dev_offload_ok()
+  dev = READ_ONCE(x->xso.dev)
+  /* non-NULL, check passes */
+                                    xfrm_dev_state_flush()
+                                      xfrm_dev_state_free()
+                                        WRITE_ONCE(xso->dev, NULL);
+xfrm_output()
+  xfrm_dev_direct_output()
+    skb->dev = x->xso.dev;   /* NULL */
+    skb->dev->hard_header_len
 
-Does this tag cover the bysrc half of the fix? d737a5805581 only made
-xfrm_state_find() walk bydst under rcu_read_lock(), so it matches the
-gclist/bydst overlay.
+xfrm_dev_state_free() clears the pointer under x->lock and
+xfrm_state_dev_gc_lock. The TX path takes neither lock.
 
-The dev_gclist/bysrc union came from 07b87f9eea0c ("xfrm: Fix unregister
-netdevice hang on hardware offload."). When that commit landed, every
-bysrc reader held xfrm_state_lock, so the overlay was safe.
+A later patch in this series, "xfrm: Wait for an RCU grace period before
+freeing device state", adds synchronize_rcu() before
+xfrm_dev_state_free() in the flush. That makes the window smaller but
+does not close it. xso->dev is cleared after the grace period rather than
+unpublished before it.
 
-The overlay became unsafe with 2e460eefbd4469 ("xfrm: state: make
-xfrm_state_lookup_byaddr lockless"). That commit replaced
-spin_lock_bh(&net->xfrm.xfrm_state_lock) with rcu_read_lock() in
-xfrm_state_lookup_byaddr(). This turned __xfrm_state_lookup_byaddr() into
-a lockless reader of bysrc while dev_gclist still shared its storage.
+A TX user that holds a counted bundle dst taken before the delete can
+still enter xfrm_output() in a new RCU section after the grace period.
+Two examples:
 
-Should the patch also carry the following tag, possibly together with
-07b87f9eea0c?
+- a forwarded packet that is NF_QUEUE'd and reinjected later
+- a UDP sender that sleeps while copying user data after its route
+  lookup
 
-Fixes: 2e460eefbd4469 ("xfrm: state: make xfrm_state_lookup_byaddr lockless")
+Could dev be read once and passed down to xfrm_dev_direct_output() and
+the driver callbacks? Alternatively, it could be checked again at each
+use, or TX users could be kept from reaching x before xso->dev is
+cleared.
 
-Backporting to trees without 07b87f9eea0c will hit a conflict in the
-xfrm.h hunk. The current message doesn't say that only the gclist/bydst
-split applies to those trees.
+> diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+> index 9c101be250ee8..6f98c5c1a823a 100644
+> --- a/net/xfrm/xfrm_state.c
+> +++ b/net/xfrm/xfrm_state.c
+
+[ ... ]
+
+> @@ -1012,21 +1021,29 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
+>  
+>  	mutex_lock(&xfrm_state_gc_mutex);
+>  	spin_lock_bh(&xfrm_state_dev_gc_lock);
+> -restart_gc:
+>  	hlist_for_each_entry_safe(x, tmp, &xfrm_state_dev_gc_list, dev_gclist) {
+>  		xso = &x->xso;
+>  
+>  		if (xso->dev == dev) {
+> -			spin_unlock_bh(&xfrm_state_dev_gc_lock);
+> -			xfrm_dev_state_free(x);
+> -			spin_lock_bh(&xfrm_state_dev_gc_lock);
+> -			goto restart_gc;
+> +			if (!refcount_inc_not_zero(&x->refcnt))
+> +				continue;
+
+[Severity: Medium]
+Can xfrm_dev_state_flush() return while a state on
+xfrm_state_dev_gc_list still has xso->dev == dev, along with its driver
+SA and its netdev reference?
+
+This skip assumes the state GC already owns any state whose refcount is
+zero, and that xfrm_flush_gc() at the end will wait for it. However,
+xfrm_state_put() drops the refcount to zero before __xfrm_state_destroy()
+queues the state and schedules the work:
+
+xfrm_state_put()
+  refcount_dec_and_test(&x->refcnt)   /* refcnt is now 0 */
+  __xfrm_state_destroy()
+    spin_lock_bh(&xfrm_state_gc_lock);
+    hlist_add_head(&x->gclist, &xfrm_state_gc_list);
+    spin_unlock_bh(&xfrm_state_gc_lock);
+    schedule_work(&xfrm_state_gc_work);
+
+If the flush walks the dev GC list between those two points, it skips
+the state. xfrm_flush_gc() then calls flush_work() on a work item that is
+neither pending nor running, so it returns at once.
+
+Before this patch, the flush freed the device state of every matching
+entry regardless of its refcount. Here the GC later calls
+xdo_dev_state_free() on a device the flush has already reported as
+clean. For unregister, netdev_wait_allrefs_any() has to wait for the
+reference.
+
+The later patch "xfrm: Wait for an RCU grace period before freeing device
+state" only handles the case where the flush itself drops the last
+reference. This skip is still there at the end of the series.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201124252.1163254-2-steffen.klassert%40secunet.com
