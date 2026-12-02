@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796184008;
-	b=B82vMamQ8+PfuL4WFQ2O5O7LS87LMa8UXc3NsK0dBa1MHTzwLfuq+nJroNygD6w+vcO6
-	 jPSV1OAj3ngiN9FzW3cijvu1ATL8KUoyId2pQSjZ4otRcGQWewFg6WszdiQdie6RyfQBq
-	 ttkkk3FTlasyE1adxgaVvGl4C3SIVqd+uOJ83MOV7pyn4EO0GaF/SfS93MPFfy5Aq6ku/
-	 oV9i6pWXnuf3FvG57CbJ0cEqtPtnSIWZ8I2irQRJXTOBhisowe9X/cVOyHHOtAY6VZy/j
-	 JryhG5IH2PeOfHkmn1dgs0B1NsSyyCNhxWnlMTESQ6DOkVaQx17kM8CEqyAHu7+gSsQ==
+	t=1796184009;
+	b=hMEGEpNLTztiCQxoJsHHelZFwwM/1XuCiAwv+KoVRPK1/GL8+d5vYA/5U+JaONowsbEg
+	 +plxVMM/BwXJfrjf88VjPq/hLCWW68gI8/VBfoPsbXOvRh9StbuL5yY4bTDSckATvAIUV
+	 72YEfQaHfGe1FOBsVJzo3isOWC1+c8+vo2bT7VEEqoEbJD2gRWOku4LVUW3JQM942oUyk
+	 DhIrAhmVUwoSST3tjHwCh8QW2K0UIK6FYQ3lwVBhdWHMLke7cKDWbrg1l1FxXM++hvw8v
+	 MuNjCGAUL6jKH5h8B5r25I3Z3AnfngGqxP65gbgeX2egTxtxF8YuIwouAp3FGHUiTeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796184008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796184009;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=LUIVC8ZYoZZoCGlWletsFqq2r93u/Z6qcpY3w/VVqcQ=;
-	b=va76NMUcC9uGpdrMyZ5lWUd1sFmfSrMDTc7CU/0GhC7HpSuHdBpIfb6ZWYkZyjQCGSaV
-	 ISXRPJ/KyUskbyXnMUX8I2EdfApgCohisn7UzwdAD7+Ou9L1FtCMw60t3F0xePxLVQ7j1
-	 MO5r7Nn6fkX7azc/NjTBI3CDT+QYz/Hq5nSvnF7BAAvPnNhJrD1KK5fcn9B5lbU9QJqIn
-	 gRDu6CfcmP0ZY9Blzxe0hDDfr00QJikvSBBAxrWKKa8VNXHD4p9/hIUzqntOlzBWq3D34
-	 jEtTOSawrL3fC47LDFJwgZexNdeKTzM037XpbCSneB4hB033LHioQuRWeRFtfR0jrOg==
+	bh=RoubOOEOFwffaOJe3wiTAl/jvz2DwMKF9Tgb4cOHFPo=;
+	b=vceZpW2XfFTfAce0HRWVLT3fN7uYoOsT4gaKNe1rkoYjiiQZgDStlQQFzGkAo3l+Ho0J
+	 9HCmG2VzEbQYaqdArhpp5rSZN344igsa1BWRsEnB2E4LXIYTCzuMz+tge4Dkri+VKWz6D
+	 gkK9TslYpFzTVwjEJ0VfX8dj/wimfJnwly/duuALxPErVD0fHNg7s7KFC1Z/scbbfgEVW
+	 bZ/0d5G9Uqgo03h7n1JSIgiZexq/MJajIR1WY+VSv0W8CiKlhUiqp1tW4pTDCElLKJ0Gq
+	 iRZCYuDKVcnlh22nGyLh1N5G8Db4hPbYXCYGXti07KfJCzi2+MgCNM8qv2wnT9FmTwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmuCD0h1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ku/ZLh8t";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06975606A327;
-	Wed,  2 Dec 2026 04:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA04606A333
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 04:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmuCD0h1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AA861F00893;
-	Wed,  2 Dec 2026 04:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku/ZLh8t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047941F00893;
+	Wed,  2 Dec 2026 04:00:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796184007;
-	bh=LUIVC8ZYoZZoCGlWletsFqq2r93u/Z6qcpY3w/VVqcQ=;
+	s=k20260515; t=1796184009;
+	bh=RoubOOEOFwffaOJe3wiTAl/jvz2DwMKF9Tgb4cOHFPo=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=fmuCD0h1msYNKfbuIO28zGChrQ/4PimkI0KDQTDPSGr7YwxuJ8IFuX5nPy/KL6mSC
-	 VHrCFWyVPaa9qAZwF74SZAGZOq2kC6IZez547ymok8cMljkLrplnUjJQIyrfAnLviZ
-	 zc++DuMtGlFJTLFjQpjZiS0gWrUrTSKmM1LllS3I2O9GimN3dfxQDcQJWmK0fgkz1l
-	 xGvrB2G3MJqOqRe7UCcLRmK0su3bTv8G8t3OWo4mC5ggQpFDxjTEPgeK1N96/fJb06
-	 Nxm/FfQeBuK+zoACmjS/wIcCwiqwFK/l6Mj81A89CbBUGwkVQBJD3zjZONQkKuewUo
-	 jTsTVuzwWQdtg==
+	b=Ku/ZLh8tsPaZQL664XZog8+JjEHWUk9SZJ5uRxgpvobADVj7tn0NoN+wVw7sEpfiG
+	 6aHVg8pHtrQj+NPPifgqqeqE8CAvymLzFEvaYvzazhn6n34ueAqHm8kZ1/wbh+3/y3
+	 C6UBWY1uqHZ401TO0K4xotcJRnFLkP3tb6cuLD4I3mpSk3+mB8Q4/+9Cix9wa2V51V
+	 12VRNwpi9vGw8xKtk2CnrruU+1tZGqaofOTXB1r/1DkpWhZ+EQAlRGBcH84sjGhBGS
+	 HivbZGMJAbyGlorshyuuV4r5vXkM6opAlFzIQ63z85acqRPR1UTHlGD23UOdCd+zLt
+	 DNbT9j40X2U9w==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6B0FA380821E;
-	Wed,  2 Dec 2026 04:00:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB8D6380821E;
+	Wed,  2 Dec 2026 04:00:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,51 +54,38 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 0/3] veth: earlier txq wake and stop under
- backpressure
+Subject: Re: [PATCH] net: marvell: prestera: Add fini function under label
+ err_fdb_init
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179618400599.1171047.6158557625570551593.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 04:00:05 +0000
-References: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
-In-Reply-To: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
-To: Simon Schippers <simon.schippers@tu-dortmund.de>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, hawk@kernel.org,
- tim.gebauer@tu-dortmund.de, j.koeppeler@tu-berlin.de, mst@redhat.com,
- jasowangio@gmail.com, ast@kernel.org, daniel@iogearbox.net,
- john.fastabend@gmail.com, sdf@fomichev.me, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179618400747.1171047.14754865936806884184.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 04:00:07 +0000
+References: <20261126112825.3957800-1-fuwh1120@163.com>
+In-Reply-To: <20261126112825.3957800-1-fuwh1120@163.com>
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: enachman@marvell.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, serhiy.pshyk@plvision.eu,
+ taras.chornyi@plvision.eu, serhiy.boiko@plvision.eu,
+ vadym.kochan@plvision.eu, netdev@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 25 Nov 2026 16:23:08 +0100 you wrote:
-> While working on the veth BQL series [1], I noticed that veth was
-> sometimes faster with BQL enabled than without it. Debugging this showed
-> two reasons, both in how veth handles a full ptr_ring since commit
-> dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to reduce
-> TX drops"):
+On Thu, 26 Nov 2026 19:28:25 +0800 you wrote:
+> prestera_switchdev_handler_fini() is missed under label
+> err_fdb_init. Add it to complete the error handling.
 > 
-> - With BQL, the completions inside the NAPI loop wake the txq in the
->   middle of the poll. Without BQL, veth_poll() wakes the stopped peer
->   txq only at the end of the poll. The wake raises NET_TX_SOFTIRQ on the
->   consumer CPU, which then refills the ring from the qdisc itself
->   instead of consuming. Patch 2 wakes the txq in the middle of the poll,
->   so that the producer refills the ring on its own CPU. Patch 1 adds
->   PTR_RING_BATCH, which sets the wake point.
-> 
-> [...]
+> Fixes: e1189d9a5fbe ("net: marvell: prestera: Add Switchdev driver implementation")
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+> ---
+>  drivers/net/ethernet/marvell/prestera/prestera_switchdev.c | 1 +
+>  1 file changed, 1 insertion(+)
 
 Here is the summary with links:
-  - [net-next,1/3] ptr_ring: add PTR_RING_BATCH
-    https://git.kernel.org/netdev/net-next/c/48f93560e2f3
-  - [net-next,2/3] veth: wake the peer txq in the middle of the NAPI poll
-    https://git.kernel.org/netdev/net-next/c/5c959d1a51fd
-  - [net-next,3/3] veth: stop the txq as soon as the ptr_ring is full
-    https://git.kernel.org/netdev/net-next/c/241e0324d7c1
+  - net: marvell: prestera: Add fini function under label err_fdb_init
+    https://git.kernel.org/netdev/net-next/c/0a837a30e55b
 
 You are awesome, thank you!
 -- 
