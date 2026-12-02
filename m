@@ -1,49 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235009;
-	b=oCDwpAz4C7bxODcaBjpBZrN2x7oHpVMIhKoDpTBCn1iNC2QYfsXltB4MCzrSbN+TK6d9
-	 43Vq9Gahf3aEBFCnvbIzUY8SHNwe5Tj3jIN3I/zWFwPa0xkBrb2DggkUca0RMA34HQWmh
-	 4b9U7d4ik44VisEB7Ivg1GrD7E8ZMtxK7CLNgWAvhkoEH5uD3aeoa5YWtrAizpTaP7Gsm
-	 acyQnA7FIep8XdapanuqaBMhhKnuWS7Vfwngm5iSHUua6EI4fSyIOnCkgwHVvoh1HcMUl
-	 OjkSei6nOu2tzdpTykaBnZWci8Cisd2hqtTbdXWMVjTQHEUCTxnkYecx7b/qMKF9GkA==
+	t=1796235190;
+	b=dXO1ojtbuK+3a59denqBVj7mMFH85sH8jWejvpTWaMlwDZKA6kP37uIEN95ulWxPNY7P
+	 4e6diIOFQ3a2Vm6yA9TV3D2a+NBby7h9VNuDB5sCI2GKXzyzNIoGCtMkDrNz4Xr7YErGH
+	 vIzk/V+x3GVO9Sg35roDxnrLMOYF8zpNI1nlOQ/w9sXkTptO5gmqNjcjDwt9FunhDLzRo
+	 lvBBg6UznqR8KJ8a3Uw36Zr8vrF05KMs5NSv5K3+JpV6vAu9zHO0WfcTYCcItPL1V70qg
+	 W53B8Ax3HZFNc7wtIiVi6Y4YuzFCu4tFUk8C/8odhxQQ8T6hKyJdLx00jaPj9DRxQJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235009;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=5gozpypB6hx8aEGJq5yI/YY7iaCV7fiAD27MNAdgF6g=;
-	b=bwqoGofyTNoijZctVbuL4wVGN0DvdkiHAC4KbgE+hx5t6+KdliICt4RT0bCDwxVj6yEO
-	 j5ENtUNri4hkZEBY28zSPAkUm0WfCzUqCiy4xQ7BArqDwKQNltVPaSiTDBlI0f+o2HfpL
-	 qPKqwf3eadasxPJkIn0HlXOpF+PDgt6ISYnlnH3L248CpgxCNFaYw5iBkJrc2Y7W1Z5KW
-	 fKSDrpSCg6d9TMaedqiHGlhPCcHiNsbAOhUyOgMfB1tOBprTRLf8KerTyIKWs9ymnc8tV
-	 /t3uilPG90gxcTN+76cbzg+RrIYmlf591mait6LybctaXXecmgNybu3p/HSu+Fzc1qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235190;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LMQD2by3qgj3yixivGbA8nBMIKT5HMr9KbRK/PpPOG8=;
+	b=3QInnYvyryyCj/0uCq4rUJXPd65WNnLBzKPMsFspimCBQ0dCSikFOCgOrjYVfiiM5GPv
+	 P0eNTCAUWho1gkeP3/6y6q4zxNelHDPZ7yV8sVoCN3RI9NXrvV4RceXtsRavDGFcAHrc/
+	 ZfRlh1RcUNLo3QnzJVG/S2maVjpBBOiGa9+zLe7yFAC3oe99cg8Z4txpWwgqguSPd7xVT
+	 q2TL2kaCuseNuey7jXEcVf4LiNkHuGQf8O5jjVJW4D3y49Z6X84sd5sZkz4i9h4XIgPWM
+	 HVD+XZep4vG02GPb03IYwHc5VSYJ/b6+o9eArx5NpMeDYw2Fcs4q0A2OX7df/t4sYXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQtuWOd2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iuQIMA7E;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FB0606A686;
-	Wed,  2 Dec 2026 18:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD38606A330
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 18:13:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CD38606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQtuWOd2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4A21F00896;
-	Wed,  2 Dec 2026 18:10:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796235009;
-	bh=5gozpypB6hx8aEGJq5yI/YY7iaCV7fiAD27MNAdgF6g=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kQtuWOd2YqB8w+Y1gvM5drztd5KPFYSRbn3juBqub6I7uI7k7i6YlIchkEKygMUm8
-	 HZgCWEhiLwr4q8jsAXKysPzviYvMlcS384jUp4f3ZRPNrD7agfZKLG6SNoJa6JkTTF
-	 D2mei1C3wBwVfMnDm+JRErtFKO9K4cfLsVuPFpUCFVkRAsTj7S4HV3gHzGhuTNqhPY
-	 cMutwK6vBWqQQblRFh1MtRT7lUnirFhgTX7vh1Zeh2emeo6L+g+Q5lHaZz1Fu40Wjx
-	 SV0VQl5i3lDUphnubWKoloCkqsxRZAb4QkULZsK1WGthdR15HewO0yANuDnJGGEn70
-	 955ANPpogt6GQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346733808236;
-	Wed,  2 Dec 2026 18:10:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iuQIMA7E
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55db674106fso1016331cf.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 10:13:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796235189; x=1796839989; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LMQD2by3qgj3yixivGbA8nBMIKT5HMr9KbRK/PpPOG8=;
+        b=iuQIMA7ESz9Egu6FOxdyGpqj+QWkBLWelm3oTEAB28HlLAjOFkcmPkJg5hniPe66gk
+         uttTkrvKCBf1xMfk90DK5+Ul+MG6i3tlQqCZ+rXN+IgNGJ/E3UiTSkz8kZail90Wl0np
+         iMiY/y/Qod1IneFDuPkWE4bDAcG5bPDOhhxWCxXK4nwSS8YLGyE+aM0c8YSdU1wm3qUA
+         bPE+6ETBxTRe2kxFKY3cjXBvq+rXURFD17PVs8cROLT2B0gJQRS2z9ZqVInkya+rWvr0
+         XXFCzXcl8KPxqGpRvrU9DGNKvsDw+BrgCS8v9g52c2dFfxE2+lrN9sGmQc5CDThPnQiN
+         46DQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796235189; x=1796839989;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LMQD2by3qgj3yixivGbA8nBMIKT5HMr9KbRK/PpPOG8=;
+        b=jWZWWrDWpkjaW+ayIeCSed2YzxHBu6qgdUVhjsG0J2YVSaTR3ywPE8Ez2lNzojSfeg
+         +Q7LOxQE0jny5E7BrnDwIG2+hycG33TlmBxr3z16gO7HD68pYj6nlnl3MLmek/CcZhhz
+         2U+OMaDAcUG/V7O/K9da84tgzO/xU35BBS9y+VVhgtqrBDjdNNg2RfZNKKfPRv9c9DrI
+         W8RKLOBGDAXHq99bv2V2ljcta2Kf5gpeIupEXgZqBNSEkXPD94bulT6xGZS47kcXcgbM
+         N1EgXZAss+Lae/s0Z+QPOD/3p0ChD9Di2M2eLAjk9YAqYazDMZYAYZX5V8H86csWuh/x
+         J8mg==
+X-Forwarded-Encrypted: i=1; AL+hErGjSJBFXm2P4maTILSnttElEa4qs2xxqzo7mdxAMGiv1so9/S1TiSLm9zq+AgI8ikdYT3NdS0o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AT7dk91avxzMu/jU6bK+IYAHh6VU0VBGqVwhs1otMfEpOvX8Q
+	G8DtT+Mh8wAwZsIagOuFjdCA647lVVaCXOr3uDkYUOZ5pA2K9YzockyhHRXPrJKNIns=
+X-Gm-Gg: AZFdTZeEm/hLm+DzZzfe5OSW/5NAk0YxTNZUjsGJApxM8ko0WDUaB0gNj64FZcpUetD
+	PSkCmMfWLdbhOPosvDX/3DydRU84qZw6BLvaOaNN7RbS8PSjMsMNkq4sacrdvS4x4BhY/vNcNG0
+	PtAMVCCLVya5xGHj6ghIOCqtnamhQhaeLOD9E5Up6kAHtknnCdBi8/TseyBsFpnUTptwjppSV2u
+	4ywkJWRZy/XoxF4yYr43pF3QWQzZXQTwgvgtNH2CUUbdSuduM9Ly2/PeLtN6PMtXaimJkqhvQFq
+	R2IKXWgQmFBLX+wsqh6OPgmUz6KTX1c8Rb3cBGjNvCQRkomeANvUFRO6YcUi+xB8c0d7dXu89Zk
+	6xrJwffoDC4DOqE/fzHBj6624lTaOdGx5GQafM0pJvtDOOq1iF/uvKjwUsZrCG7i5Bwtfdmm/Qd
+	SfU8ahhfL3UcSb77HCoYZXwHKvfKwOAEvk8o/rA3HwSQWoWuGUgBfWBBryxgSiJE61gi9kRes9W
+	Dih8i0w8pZCRHzbvPY3UFYewPoSrgkmxu+OJJUmlL0AZAfuN0dvgm1TiYblcRmO7S2NSnVUw1Rn
+	xd7jknyawUwi8LpstHOheTvJZFqN9pl0wCjFFLa3QSk6Lf3BEthH0khmoTBpKfvbtuAxB1cu17l
+	g
+X-Received: by 2002:a05:622a:e413:10b0:55c:4ffd:df8b with SMTP id d75a77b69052e-55d6fcabd6bmr530108341cf.8.1796235188990;
+        Wed, 02 Dec 2026 10:13:08 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a16754sm354817226d6.39.2026.12.02.10.13.08
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 10:13:08 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] vsock/virtio: wait for EOM before reporting SEQPACKET readable
+Date: Wed,  2 Dec 2026 13:13:07 -0500
+Message-ID: <20261202181307.73934-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,63 +109,53 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
- completely before register_candev()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179623500800.2109052.9930280527279321877.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 18:10:08 +0000
-References: <20261201130450.2195418-2-mkl@pengutronix.de>
-In-Reply-To: <20261201130450.2195418-2-mkl@pengutronix.de>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, kernel@pengutronix.de, mailhol@kernel.org,
- stable@vger.kernel.org
 
-Hello:
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-This series was applied to netdev/net-next.git (main)
-by Marc Kleine-Budde <mkl@pengutronix.de>:
+virtio_transport_notify_poll_in() compares queued bytes with the
+receive low-water mark for every socket type, but SEQPACKET recv() only
+returns a message once its EOM packet has arrived. When only the first
+packet of a message larger than 64 KiB is queued, poll() and epoll
+report the socket readable and a nonblocking recv() returns EAGAIN.
 
-On Tue,  1 Dec 2026 14:02:55 +0100 you wrote:
-> In gs_usb_probe(), gs_make_candev() is called to allocate and set up the
-> CAN channel, as well as to call register_candev(). However, gs_usb_probe()
-> defers the assignment of dev->parent and parent->hf_size_rx until after
-> gs_make_candev() returns. This opens a race window for the user space to
-> bring up the CAN interface, while it's not completely setup.
-> 
-> To close the race window, initialize all CAN interfaces in a first loop and
-> then register them in a second loop: Don't call register_candev() from
-> gs_make_candev() but explicitly from gs_usb_probe(). Adjust
-> gs_destroy_candev() likewise, move unregister_candev() to
-> gs_usb_disconnect() and the error paths in gs_usb_probe(), to keep it
-> inverse to symmetric to gs_make_candev().
-> 
-> [...]
+Use the completed-message count for SEQPACKET, as recv() does. An
+incomplete message is no longer reported readable, and SO_RCVLOWAT no
+longer affects SEQPACKET poll.
 
-Here is the summary with links:
-  - [net-next,1/9] can: gs_usb: gs_usb_probe(): init netdev completely before register_candev()
-    https://git.kernel.org/netdev/net-next/c/875041d10f35
-  - [net-next,2/9] can: gs_usb: gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
-    https://git.kernel.org/netdev/net-next/c/047b4a90e688
-  - [net-next,3/9] can: gs_usb: gs_usb_receive_bulk_callback(): check for overflow flag if SKB allocation fails
-    https://git.kernel.org/netdev/net-next/c/4c7232b4d791
-  - [net-next,4/9] can: gs_usb: gs_usb_receive_bulk_callback(): add missing call to can_rx_offload_irq_finish
-    https://git.kernel.org/netdev/net-next/c/95467fe0aec2
-  - [net-next,5/9] can: gs_usb: fix hardware timestamp state for mixed channels
-    https://git.kernel.org/netdev/net-next/c/fbbbea41593a
-  - [net-next,6/9] can: gs_usb: add support for context analysis
-    https://git.kernel.org/netdev/net-next/c/b75689de01ef
-  - [net-next,7/9] can: gs_usb: gs_make_candev(): check can_rx_offload_add_manual() return value
-    https://git.kernel.org/netdev/net-next/c/c607f8879178
-  - [net-next,8/9] can: gs_usb: gs_usb_receive_bulk_callback(): use dev_info_ratelimited() to print re-submit info messages
-    https://git.kernel.org/netdev/net-next/c/046a25b3ebc8
-  - [net-next,9/9] can: gs_usb: gs_usb_receive_bulk_callback(): emit error message on invalid channel instead of disconnecting interfaces
-    https://git.kernel.org/netdev/net-next/c/d899445f970f
+Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+Tested on mainline 693c2e04e3f1 (7.4.0-rc5) in arm64 QEMU with KASAN
+over vsock loopback, with a test-only three-second delay after the
+first packet: before the fix poll() and epoll reported the socket
+readable while recv() returned EAGAIN, and with the fix they didn't.
 
-You are awesome, thank you!
+Found with Quality Playbook
+(https://github.com/andrewstellman/quality-playbook) running Claude
+Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
+
+A reproducer is available on request.
+
+ net/vmw_vsock/virtio_transport_common.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index 1e762a480df4..d659986bb48b 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -1107,7 +1107,11 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+ 				size_t target,
+ 				bool *data_ready_now)
+ {
+-	*data_ready_now = vsock_stream_has_data(vsk) >= target;
++	/* A SEQPACKET message is readable only after its EOM packet arrives. */
++	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
++		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
++	else
++		*data_ready_now = vsock_stream_has_data(vsk) >= target;
+ 
+ 	return 0;
+ }
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.53.0
 
