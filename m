@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796254482;
-	b=4cagAQrpI3Cn3Gkztc8pkSBXGaCszjFp90WbGHaJBkVS4g3Php0ccFehsGP9ppQipQfc
-	 jEiobHFHhpU/gjAOHrNv/qmKoJF5vwG3emFquDLgJEPoug/eTLLNVLzy08PdP25ps4Lpo
-	 +XCR11aICC02YMgwADMOQ8xexAB3Pwg0hyA2SGpUSuFUCQGxCCp4aw4hCxsJ8TL6LzVgX
-	 yv4GsBgtLTTuBqerSCDb2nkN4wGcXjHamRGfvU70lzLRPoWNt7WZPfkZsmOT/8OudbX2F
-	 r3JbN1zKtuzr22S8ivg3o4OSaVj2xl2twQWe9NN8EQ9ZMRHmegb47Z2/EqekrJSC7sA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HcskB0Qd4FBRV/nkYO/d/s51ZfQFfZpwxcdgjyT7G8U=;
-	b=u+xNICKy3FOoRe6b63CXzHhNb7HaVQ90j6FmgWCVLwpJ4IZp1ooG8eDG2gGIejr2T3bd
-	 9PtWIthQjppiNd7IHlfHF55THo7cPY6M4nPht47YI3HNzbZXWGevbHpbt1mgzg0IY0BWe
-	 LhNb4PIVt1doCbcBi9EXRMmluUzSWe414cs4eMCgdzItiuyCD2x5X+FYZ7LYZSjTJv+oI
-	 UikIHksynNTvz7XrR7ENv5zwQq6ybmhQzJkog8KdLVKVTw1XF5c1PU+Ry3N9FhEcq0POH
-	 g+axyh7G3no1wQ5b9zDqT0Lo0dCo/OWGngSg2Q8pOf6P/alwPsnNuMnPy/rZUz4f0xQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZXiXwHXa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796254648;
+	b=x4UHQFmOPyPZ8s92GfeF9LV5gAtPM09WhUVpJfa1cVN8xEkv5sIwqswY7+11aC2ZojEX
+	 PuCr5WX/G/6I7c8cQsQryYS7XyVQg9mo6y3AEZW2nG7TxvLj9gKkTsExwMv9IOc4zbheZ
+	 CZUDLPvT7iYUChl+MEbo7sjft6xyhyrzmQrELTv1G/24GRnRVw6k5sMqFG/dZnBn7lKax
+	 XIoQ1eqFKZzY0ulv7CcGj1EDcwl7iSq36hhUfYyr2r4YX72koryaKbQt621thckSifTKB
+	 kLQRxLqbbygpLrG6yxuKvw2ysdAiqA5sMxIVaF3eHNNTm8wyOeD/bNhn3dV07UkHdEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254648;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=jkj84597nOoEKgVNqqI0GkweMB8GmTc1LwEoFRdJPns=;
+	b=nNH7ayJUcKWbfuLvgmTeUleHH4WXtKcQ4SiMfk4O1yo7Ukhk74gu7VEqeB/wc5w6SqPD
+	 u8v0mipchQlDDc4QswrkNDMgKIMn9JJVqu6LpwBuITGRDnI2MULUtxsWP+mfbuz3KC+oH
+	 4cd2HGxgdTs5maikhEZK3qCDp+Zti0jk0/b+y+S3JMhwo0x/0D2x1GN+f1BkL/L31HQwG
+	 7tFlqfAcr/NKCIn6ytkf/AeqgMbk2HDHfyBiKzYrgn7NGkob+1Ehud9yMhFwTleg1QbT7
+	 EHhbXmmOA3TN1x8DFR4++MT9/6JvKSIw+4IJR/xh6Ac2hfOWc7Gfbs5a2SmS7Arz+tQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XVd5zNAy;
+	arc=none smtp.remote-ip=209.85.215.226
+Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039CF606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 23:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 039CF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810F8606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 23:37:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 810F8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZXiXwHXa
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so9271238c88.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 15:34:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796254481; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TO8/WAhT2qTwQxbPvfz0pmZK1OWjEUD8KFShKJiPzJLRRcqQYPs7VYc7r3W3pTUpwL
-         XkEMj1h9Mw0h7pY9R+Qc51en22xfTgl2fARwgyQhRbhOBpwVlzrBwHBENtQCidxTrAUk
-         YgMzHvXj4bwab2YbgN1LewKx+1Bh0tAR7pS2WEFr027TrjakK6li/rjhq0r0MBHWArRd
-         Xl2RTNlLqK4wZg9neeiV6M3Gjns8PsTjKFEED9+wXYk058fuZ6AY8q1eBVVmiyIS71gu
-         MADj7OzbpDpgBaAqntfwWmMwBUMpH03Pm779iO+pmDahzUG96otXqUWqvlGfcxbLOzfM
-         IZ4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HcskB0Qd4FBRV/nkYO/d/s51ZfQFfZpwxcdgjyT7G8U=;
-        fh=t8m66eExmoAeAJIGPzC76mYNdagzFAUrX/yQUbKOpno=;
-        b=DHWPsKo3NrykThTOQPSouWdaWr/G8e2pw5Y5ibDBSgzo+ZVgLKrKkUuFdQfoMt9F66
-         OjX1Pc+s1iLFuIjwzmB0snqrqxq4HtNz3X/rOkU0St9toKODTIJxqmk2U5rZs0ek1632
-         qXdd0YmWpG/G9+frIakO3gOMbx4fNFQjEC0nmOu4y+hJDQiyfc8WRWs6vgrkwF9xb3/5
-         h9gBnJEG5Mmubm8efOZVFHN0SHVTt0ezvDfdJ3JKI6ImKg9qb1cFGWsZ9xE3fjgtXIR8
-         OYFNT4h9RujOeRa/NUCruHorgtGiAaIw0gSXq+ItLb9wHpb2L2I20mcOh+cccWtaJrpO
-         yDJQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796254481; x=1796859281; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HcskB0Qd4FBRV/nkYO/d/s51ZfQFfZpwxcdgjyT7G8U=;
-        b=ZXiXwHXagaDVt7fQVePElcJUJK269D1zeW+QPHjDD2/Z/HdAr5wWTMiVfxYJv4lXa1
-         4FvXkxXz9E8gWA1IJ/WTLj71vOvh9f6oi2it5E2wctqklZ0O+1VFEpaTQnKSw6eX/WLd
-         iPkdgE+wBOIYa12sVS61hU3b38s/uuvxQW+nkywy5ZeqH9myyRllc7KqhBgn070tbAeb
-         oSfx5dyiNQibzp4Ipx5vzawoX9hVCef8djkXItUcHRXiU4/Y3uxjRtjAmEo6Kh7arFkF
-         OhXj7ji4BzjXREQpfGl/fTVU31eZ4xJf1pOCrjARjDbiUfGf/S9fdQkIThG8kGluzzGq
-         /Mgg==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XVd5zNAy
+Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-cded697ba49so2816498a12.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 15:37:27 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796254481; x=1796859281;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=1e100.net; s=20260707; t=1796254647; x=1796859447;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=jkj84597nOoEKgVNqqI0GkweMB8GmTc1LwEoFRdJPns=;
+        b=GzdcjNvYlKENn+q7M5bccuK684mFJH2G1aWJ3KttmWUku2M9lrFfbac18l9uyYvbh0
+         SDb1GNXiRcdpA851hyC9HNNIlj7IuU7KYU67DWcG523+UhUqNVTpHYnvGY7Fk8bvpkev
+         njM9qSsy8INphRVqnCymbjJXIBpL+fXvWfVUbU2rSYynQDLAAMWA5ErUpeCCqAdOLQzf
+         9uboQTV7gtnAljgiZru9CbBsBdyfYxg6VqvE8J3wu7+qeBozOUfWnoMbd/DkUjvaJ21Q
+         g/gsILFwtQjyhJ9C3mYRiukbd6lwoi/9/rm+aaYIZC0j2lVur9rZmaQiXCiO62/dNSyt
+         K0yg==
+X-Gm-Message-State: APuU4Z9Ek6gbsWgnehUj+FEGq3y+U4aD8B6oRMaGvx/joO2FwS83Mx/e
+	q68BA0v8T0nc1nz//vK/CyErf679WvmGkh/J3amCtad31z2WltqeGhMAmhi7xr/PGdmehwhXp25
+	U4ZcjfL6mfIvlJsyy/pOFtfmwJmcbf7meKPsBxYt3CKHFtHasd6vWzFJZjXrVtoJvmvXeyobHZn
+	nknnUgeAJRnU/qPE4N5wFhXfr/AbJFuvqeb4zdPPD3vtL39UP/gWg1lw2DPeUlijRSa8W0KBeIq
+	W1R3ceIn/GXFGjJ
+X-Gm-Gg: AZFdTZcw8sgSDMKfKBQKBuP1fafHNyhy3Pl/ND1q5lBUVZuV5C0DDIMRuJ/HtWP3ZF9
+	VRECSQOuYpoa/nACRYSYj31FLIL3Dn7dnClv4LLoAWL5fQNd/3XtskwB0zlFFeQp7yQVS8Lk7y1
+	qYPb1Xb1442kd84I0Oym56+BTUEVrCJo4q4Htdy3PUO+nDwOqIkaSybkj2Mipwnum+GsJzUqecf
+	PH7HtCCP1R4bCTtESApLwLEG9iWnPyr7Cvf3uCEwgnHMHhVTW9VIf8SFgdJlGrOvlEONuENxUsb
+	tLA1/ITM/VJk9ae5A18Nr8Fb+OlUOn5tuzrs89DFaHR+bf8jrZEFwrJ385qeCaKkRquX3hXeHU7
+	POHCFvl1lx3jPBr6RcG0SL1N4h2DViKrs1yf2t8LrCOs4lECg+peH3f0TXEIFI2UfIsp+xQBZX+
+	LNW1B7NUZHZs99MiN+/RG6jzxN1o5qkIWVq6Fh+StC
+X-Received: by 2002:a17:90b:390b:b0:3ad:eb38:9778 with SMTP id 98e67ed59e1d1-3b41c93e5dfmr39072606a91.48.1796254646536;
+        Wed, 02 Dec 2026 15:37:26 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7615a1asm598579a91.1.2026.12.02.15.37.26
+        for <netdev@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 02 Dec 2026 15:37:26 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f05b674e3eso112158805ad.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 15:37:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796254645; x=1796859445; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HcskB0Qd4FBRV/nkYO/d/s51ZfQFfZpwxcdgjyT7G8U=;
-        b=YrBgZukypU+6DSW2OCpg89Ol0xSzo1yyQgTgHbH/8PPcEzTTaWbxT1CKGkwWxcCQTN
-         ezskr7biu/XD+A+w9pARgWfbnW1p1Lh7JxrZX2t4jysbThfxkH8pkKear2gKSK0q+k+E
-         ICx5hzqJMH55dbq1gQhZqezgzFKyPlpeQR9ASw9ANh3vuXTfL08QUbfGut2tatofpbpY
-         zAeiBFTdMBNxkgSlFGQjIsCx5Acpw268Sr4AWSJfNCt/Ag4L33hiSqe59DO2IOe4E8Q+
-         hVPhXWTzKWu05TtblIRM09ItLrY44S1UN9Sc/LMcYcq8s97S9iRBN8TO9IzTjLuswqna
-         DMkg==
-X-Forwarded-Encrypted: i=1; AL+hErGwsOzolWNnZCJufy19aybOxPaA1EGyZar5qZ3s18oaSnAFCF+rWFrBG43Ti6ri0wa1tT+Gnpw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ngZIWoywklgHakF50R9LFf74VZW5LKkiYgslKKldiskJmQ/qj
-	bm1qpf4Lqox1ruSVD75Yz4QN+lvy0Vz/xTk6x8qslVe9+klmZ06oMpFxlpxc3Fb3ofyOjnbvlKV
-	fTBzJbFVcPji4BTUULJTlAbizs0JLxiLjMFQXk5cn
-X-Gm-Gg: AZFdTZcG3RRbFH3nTKRS3muHN7znntAjywWRpYhUzMFsrQw8ih32hZYxHG6sitKQdhy
-	0Tgx3+L0Ux8VtQ4tuNjOjtY8UEKvZflYx3thHDLE8pwglnh3K1M4jTy/8zP9SkJUqW5esD5x2qd
-	b6pyM61CNI88+fYgIqU4mCaIgM2OnOpELb4Wx2GKIW/zJr+/4Q2A/2tu4oUhMwVTJyuSQy96vwY
-	P0UftiNVP+W4RzsVBdbw2T9Whm91BlHFcKVajFdRLB2UGep9IEpAufW6VQCuMQZH7SYoQYPlmOr
-	geRNhzG83fJh3byICw4yubEVPc5WAhLZH56EkcPY4HUb94ieUvJIZR+ssL1VSHC80DOFHhFv+MI
-	8sgOM+UjKnUZaUbqT9LR16su+ynimdXhyTPT7gRSEk50F0uiPjvSA2F6TtiYvt0z5TptIVt1AN6
-	akWNyzYEA8BYcv2xpawolSv57Ho+MCGYeV54kZesHAPLJvdBez
-X-Received: by 2002:a05:7022:45a7:b0:1b5:4eec:14e5 with SMTP id
- a92af1059eb24-1b55687f18fmr58446963c88.6.1796254479655; Wed, 02 Dec 2026
- 15:34:39 -0800 (PST)
+        bh=jkj84597nOoEKgVNqqI0GkweMB8GmTc1LwEoFRdJPns=;
+        b=XVd5zNAy5jCtgyAeb+TB1itnz6Od0MmRLmrsljBLvAGG8/d4uuuNLqzY7jSELp0+pZ
+         3iPUErF7OIoiZ6xSDQdebDg1eWBhv4plRRE3jZzGaeACXHpvmYpz6LVf4chFQq0p1UZx
+         2wWzE623wHZCAeMA8GCHT2YxNjecwT200tx50=
+X-Received: by 2002:a17:903:41cd:b0:2ed:1b26:2bf2 with SMTP id d9443c01a7336-2f03ef5a3ebmr435849365ad.3.1796254644912;
+        Wed, 02 Dec 2026 15:37:24 -0800 (PST)
+X-Received: by 2002:a17:903:41cd:b0:2ed:1b26:2bf2 with SMTP id d9443c01a7336-2f03ef5a3ebmr435849145ad.3.1796254644417;
+        Wed, 02 Dec 2026 15:37:24 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f16e685d36sm30145625ad.48.2026.12.02.15.37.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 15:37:23 -0800 (PST)
+Message-ID: <55909218-9209-46f7-a7d8-8c988702bd72@broadcom.com>
+Date: Wed, 2 Dec 2026 15:37:22 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,136 +103,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201104011.2286047-1-kuniyu@google.com> <179625133368.3146.16470207858099388766@kernel.org>
-In-Reply-To: <179625133368.3146.16470207858099388766@kernel.org>
-From: Kuniyuki Iwashima <kuniyu@google.com>
-Date: Wed, 2 Dec 2026 15:34:26 -0800
-X-Gm-Features: Aa3M54rH3WrOI17oNVQBuzBjO4c4rDMBb0NyMt__R6qvV9VAdLpYILC5DpdGWnY
-Message-ID: <CAAVpQUALtqop4xYv_mMP+k28nraNmbzvn23A8wg4tf+eeWFvxw@mail.gmail.com>
-Subject: Re: [PATCH v1 net] tcp: Skip active TFO blackhole detection for
- passive sockets.
-To: netdev-bot+sashiko@kernel.org
-Cc: edumazet@kernel.org, ncardwell@google.com, davem@davemloft.net, 
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	ycheng@google.com, kuni1840@gmail.com, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/2] net: ipv6: add strict RFC 4861 6.3.6 default
+ router selection
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Hideaki YOSHIFUJI
+ <yoshfuji@linux-ipv6.org>, David Ahern <dsahern@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>,
+ Jiayuan Chen <jiayuan.chen@linux.dev>, Angus Peng <angus.peng@broadcom.com>,
+ Maoyi Xie <maoyi.xie@ntu.edu.sg>, open list <linux-kernel@vger.kernel.org>,
+ "open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>,
+ bcm-kernel-feedback-list@broadcom.com
+References: <20261130222631.1786545-1-florian.fainelli@broadcom.com>
+ <20261202082914.GA2477721@shredder>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261202082914.GA2477721@shredder>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Wed, Dec 2, 2026 at 2:42=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] The patch only partly achieves what its subject says, "Skip
->   active TFO blackhole detection for passive sockets".
->
-> --
->
-> tcp: Skip active TFO blackhole detection for passive sockets.
->
-> This patch removes the tp->syn_data_acked term from the check in
-> tcp_fastopen_active_detect_blackhole(). tcp_fastopen_add_skb() sets that
-> bit on passive TFO children, so consecutive RTOs on a passive socket
-> could pause active TFO for the whole netns.
->
-> > diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
-> > index 7f7eb3cc1c04c..61e57f21e4e41 100644
-> > --- a/net/ipv4/tcp_fastopen.c
-> > +++ b/net/ipv4/tcp_fastopen.c
-> > @@ -685,7 +685,7 @@ void tcp_fastopen_active_detect_blackhole(struct so=
-ck *sk, bool expired)
-> >        * Fast Open globally after hitting the third consecutive timeout=
- or
-> >        * exceeding the configured timeout limit.
-> >        */
-> > -     if ((tp->syn_fastopen || tp->syn_data || tp->syn_data_acked) &&
-> > +     if ((tp->syn_fastopen || tp->syn_data) &&
-> >           (timeouts =3D=3D 2 || (timeouts < 2 && expired))) {
-> >               tcp_fastopen_active_disable(sk);
-> >               NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPFASTOPENACTIVEFA=
-IL);
->
-> [Severity: Medium]
-> Can tp->syn_fastopen or tp->syn_data still be set on a passive socket
-> here?
->
-> The active side sets these bits in tcp_syn_options() and
-> tcp_send_syn_data(). The only place either one gets cleared is the
-> transmit error path in tcp_send_syn_data():
->
-> net/ipv4/tcp_output.c:tcp_send_syn_data() {
->     ...
->         if (!err) {
->                 tp->syn_data =3D (fo->copied > 0);
->     ...
->         if (err)
->                 tp->syn_fastopen =3D 0;
->     ...
-> }
->
-> tcp_disconnect() only resets the other two bits:
->
-> net/ipv4/tcp.c:tcp_disconnect() {
->     ...
->         tp->syn_data_acked =3D 0;
->         tp->syn_fastopen_child =3D 0;
->     ...
-> }
->
-> Consider a socket that does an active TFO connect (MSG_FASTOPEN or
-> TCP_FASTOPEN_CONNECT), then connect(AF_UNSPEC), then listen().
+On 12/2/26 00:29, Ido Schimmel wrote:
+> On Mon, Nov 30, 2026 at 02:26:29PM -0800, Florian Fainelli wrote:
+>> This patch series adds support for strict RFC 4861 section 6.3.6 default
+>> router selection along with a self test to exercise the newly added
+>> sysctl knob.
+> 
+> FYI, I don't see this in the review queue:
+> 
+> https://netdev.bots.linux.dev/suie.html?delegate=netdev
+> 
+> Most likely because the selftest was skipped:
+> 
+> https://netdev-ctrl.bots.linux.dev/logs/vmksft/net/results/934728/176-ipv6-strict-router-select-sh/stdout
+> 
+> Reproduce using:
+> 
+> https://github.com/linux-netdev/nipa/wiki/How-to-run-netdev-selftests-CI-style
+> 
+> Please resolve this and wait for the AI review before posting v2.
 
-The plan was to backport 8cc3aef0cb19, so we don't care about
-these scenarios in stable as well.
-
-I have a patch to clear syn_data in tcp_disconnect() but it's
-net-next material.
-
-
-> __inet_stream_connect() calls tcp_disconnect() and moves the socket back
-> to SS_UNCONNECTED / TCP_CLOSE, so listen() is allowed. The new listener
-> still has syn_fastopen and syn_data set.
->
-> Every child of that listener gets a copy of those bits, because the
-> whole tcp_sock is copied:
->
-> tcp_create_openreq_child()
->   inet_csk_clone_lock()
->     sk_clone_lock()
->       sock_copy()
->
-> tcp_create_openreq_child() does not clear syn_fastopen or syn_data.
-> Suppose one of these children, TFO or not, hits its third consecutive
-> RTO:
->
-> tcp_write_timeout()
->   tcp_fastopen_active_detect_blackhole()
->     tcp_fastopen_active_disable()
->
-> In that case the check above still passes. Active TFO is then paused for
-> the whole netns when tcp_fastopen_blackhole_timeout_sec is non-zero, and
-> TCPFastOpenActiveFail is incremented either way. This is the symptom the
-> commit message describes.
->
-> A reused active socket that later reconnects without TFO keeps the same
-> stale bits, so it would be treated as a TFO connection in the same way.
->
-> The syn_fastopen_child early return mentioned in the commit message would
-> only cover the TFO children of such a listener. Would it make sense to
-> also clear syn_fastopen and syn_data in tcp_disconnect(), or on the child
-> in tcp_create_openreq_child()?
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261201104011.2286047-1-kuniyu%40google.com
+Thank you Ido, is the AI review going to happen if it is not in the 
+review queue?
+-- 
+Florian
