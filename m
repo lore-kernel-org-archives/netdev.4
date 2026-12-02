@@ -1,65 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202702;
-	b=Zb9N1aPgJDm812jrK8gux5xwxxE3K9i4eNt5xKfj1H1rft/l8y19GlSVqpMkUysyBCfL
-	 iAa0whMwHaazLS1KRTvrCWtbfdLPnzjcD0+cX7cd8nY+gfeLAowqspQQFrh+9Di7QW6Ho
-	 6vumBUKbf/hhp6baluDYKVJNvZhQMtAqFQmE8uMcnCSjp9RdOH75+/ZoScQFOZ4al70if
-	 wHBjepuvhE08TFwi+/DtYCxkWQsPy/2LMlbebt+QkuJTKlbvzLpohrVN/hJoNK6DkFTLt
-	 OOdr/83mSJLnSe+7Gb90FCrD5PvmFGAIqE8w/9tYMOYBAJ2G744TFS3RflUTtL4HBKg==
+	t=1796202875;
+	b=IQfyuZzVZZPS3Xj6YMVU6W5B9x8OZX/xCLzT22bN8iQw+WrSEsOpmMpjh/o6/MOmytf4
+	 DIO5BqLophfk5X6WnGAt0/840J0n/7QoluDxDzhHypWumEYrbiqH2da3uBD0q2hpUaohO
+	 LjtQxT7xVjTztgt86/zzMXhIHbnttUgqVJ7WDIaZ6LRMmyQ/zdEe+8rKyNDSRgASSOg2a
+	 kGl2rLoy27tz3fCfy0viEcuRbU1ILiY/Jlu6TuTxNX7Cv0ibR9jE+7f53i8y5dKmtLStG
+	 xWgNviUP9YWc9ecDtnrvBe6Nqi81lUpX493/Y3E7oiSfcQrWLPbAhXyElnZVjB6+NGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202702;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tweWR2jU82KSiWw8aGXWo+wu6d6S53j7gVQLsy5NVSo=;
-	b=H4md6XauHG02eZb2fN9MHkb1Uxtl8a2cSK2JxGZyk99FGlLEGE7R+YphcSBQTfeuqH3P
-	 Q+LGcSYjfB/sjsgSkxkDsUqDtmDxp+fNXFVqyE0nL8QZeR05wm3hAx6VEmcI8GgOFfbhk
-	 RmabHyWZg26aIZ4XeR8tiYmUgMf+PlF3H5hK/yRESyetL56UMeChE5PD9ztfe+dvB0IZP
-	 CgoUqzdGjg3K2jMWB1M1WdEROqyRix6SRZtAs3SM6BHo5J7kx5lOMex45lJKmed+kNztd
-	 DnQIVJ1t4OweSPpCd7hd8TW2H/2W5ls5JjxRZ5xq89isrlBb78yj60xDVjbEUNevcRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202875;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=MegnQdgRjedNFEPD81wR6urSqCZtoQO2n3JVxpr0Qq4=;
+	b=r/qKRGGXOqGa5P/HZ1R1YNnEeLbJpGqdggOLIzQpKt04XpVpXOvBmt5nYsiXc+tWb8r6
+	 EXp1HoNMq+2OJ1OYIxLOImZavN5bXhzVSHdJk+uzOZ7kZScW7Ed4ASx+T2p1aknFs+Zxw
+	 /nIvdRPK950MvDnXlEeC9MOrw2jpRLk6T7dGwBaE1S/0NwwpjbRaiVi2zfRTum66MyknI
+	 35fWGgZZo36uiQzxtoB66PglZEnIiOHFc4cksO7o5/7dOUnfJPjSUM9gfuGYqEZRNR8pD
+	 40BmzeyB7/iaL9NITiQMu7QCyoFqpoWOT2tMvdFnt0IVJwL806kRb7D9JqU2sQtq6dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VkkgiopX;
-	arc=none smtp.remote-ip=91.218.175.41
-Received: from mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IAT+zUKB;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB52F606A330
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB52F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF05606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF05606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VkkgiopX
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hQYb7Are9MpOPtwKaLHqll33YwlX6qME/8c++vE1LaI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796202699; v=1; x=1796807499;
- b=VkkgiopXHGwR3rgjiRNDT7aB5uQqVwahObanr9VUK4hqCAfgSQAh1JTVGAAFFb3TIb3drQDz
- OvnbygOx3OSaON5ZUry2BOlhFsnc/RzfNK2ShngG/h9vY/fqbUWUxthZN392DUEXl3Y8cf3IIDN
- nOffwknOdgbV6HuhMCVGh9cY=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 79d3e35ac2c642b0;
-	Wed, 02 Dec 2026 09:11:39 +0000
-X-Mizu-Trace-ID: 79d3e35ac2c642b0
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 17:11:24 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Minghui Zhang <zhangminghui01@kylinos.cn>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>
-Subject: Re: [PATCH net v2] selftests: nettest: reject negative and
- out-of-range values
-Message-ID: <aw_gvBjp0d_4zErt@fedora>
-References: <20261201133729.21727-1-zhangminghui01@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IAT+zUKB
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4aa5833c263so12212045f8f.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:14:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796202873; x=1796807673; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MegnQdgRjedNFEPD81wR6urSqCZtoQO2n3JVxpr0Qq4=;
+        b=IAT+zUKBgxahSVpFSVzzJzfjOnw5+sNDzlij41mDQn43mYSs1Qoyu2AQv1Xo2Qtow5
+         5EUGCnmSpis9X77hseTNJYATIcMIGFF27WLJHzfLPYRmhTFYkOjKBFzmXlp1yz088cLU
+         rApRC6xNNf2drmB5gOKAzelnjkLfHPuNlK5pD8KPUr4H5ThTr8cq4AU4BKhSwJppGVRW
+         U68rwUcYRPA3cJqxgAqDiy4uIoY65SzGiMsdkE0jvXAm1rFIxbFTErLu3WDuz/FKJ2R7
+         x9PEoYPIBcLUoe7KDE431bPQm98HF3NZCBqqXphl1jZ7z43isxasKUDHuJ1ZzbLglpeN
+         uZZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796202873; x=1796807673;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MegnQdgRjedNFEPD81wR6urSqCZtoQO2n3JVxpr0Qq4=;
+        b=YXzs9TLQrWFpTyIsFD/YwClT+qHsRWKEEwZI9MlqwVk2wJPtIBb0kEsZBQfDrAMYOt
+         mtqPkpNVqv5c70DvxkknAI0QKhn9NHSvvwKh6JuiTxUPsI3vQIhRHwoLz9rCyeQphvSd
+         SFDdByqAo3m3ZCDjXLZwsWsVsWoIihs6vSIn17AXjwQViC4+7f4bcTJ9PAHApHw9SC/T
+         xCdRybjIxZlQlIT5XuDJekJ3JCZ9u57y8x0g7YTswPwgmNcrEo0GP/UQuZRfZocKnolJ
+         wvEH/bjPuzetjJ9txGVFD5pp0CRtKIDmJJVaTPw6bnYjxrtXxmc7no29LDeohwkh21Dv
+         gv9w==
+X-Gm-Message-State: APuU4Z/sT9NeVrh09sFZJwuX0hBrBLok9KILooe+yQOCY2gCoh2S5ESr
+	r/LXMjCg7IGbmyKePxyHM+r+gt9P3xMR7RTYpiSYbkTK8M6v3mkzGmrkvgnp1iFUbzg=
+X-Gm-Gg: AZFdTZfZYqtWNg6YdFAylxlSBi27d3g5XGUN2y6G/CeXBczU+9rc/CF2soDS0jYn4QN
+	c8WZNeSA2eU6iWwK+uNdzH/6TebXo8QcTCGFogmIJqFedup6NfjidE/BvTCDg5j2lJzw5lSr4oR
+	b3f3aI3HEtaoYxFLaLx84ffhbncvL5OtrCgyXANqDax5Xz4LsqOT5g/ADQc/7iiPbC26TXjNTWL
+	fZt2lH4tz7BF7e7J9pOooTNBapzXtxtiUfQfHYLHxNAWTWAFhhYjzxzaU3kE7Xt+kNuOvKMRN5L
+	5A8muHstYeQF6RCF0XIrUxLlzBS+a5VEP6hRuxGFVwqmCMVLbvjouuhaX08Lw+ooZqvNeYTvKda
+	KIqOwdVpvA2qtVpNGA+YHaab6smSQOuj9zNYN2VIM8+Uji9LxKe9++BXvhGzQSSsNTM99cvE1N7
+	xVoSGJprj82j9HXQnxu5RAPbUFsmgHsmwt11gYwgdltizfutqaGGtkC4pJo22T6Vdntr7QZPkaT
+	QrtgKkjsa15LrXikwmKuBFe3HtVWwRim2uPzMXZrqk7Zp4uS9fGOtS4zc2PftwthVBhM1Vj2qq0
+	8gt7QcpA4AKj0oiYpj4W+RPR9n0Bj1r2zjUSC2mO1djCanzI4jQSANoNhh0sf4zVsSbJsHnyYpO
+	uZD+GBXI7oHlF4xKl
+X-Received: by 2002:a05:600d:82c5:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bb88822642mr902654015e9.31.1796202873192;
+        Wed, 02 Dec 2026 01:14:33 -0800 (PST)
+Received: from ?IPV6:2a02:3033:27e:6449:f0e2:6233:74e1:8263? ([2a02:3033:27e:6449:f0e2:6233:74e1:8263])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbbaeb1e4csm361589785e9.13.2026.12.02.01.14.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 01:14:32 -0800 (PST)
+Message-ID: <ef625d7b-2cd8-44d1-84cb-bbe5545b6ec6@suse.com>
+Date: Wed, 2 Dec 2026 10:14:30 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,121 +91,64 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201133729.21727-1-zhangminghui01@kylinos.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] usbnet: don't lose rx mode updates that arrive during
+ set_rx_mode()
+To: Mahdi Yari <m.yary16@gmail.com>, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261202060513.660741-1-m.yary16@gmail.com>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <20261202060513.660741-1-m.yary16@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 09:37:29PM +0800, Minghui Zhang wrote:
-> str_to_uint() narrows the unsigned long returned by strtoul() to int
-> before checking the requested range. That conversion is
-> implementation-defined for out-of-range values; on 64-bit systems, for
-> example, 4294967296 wraps to 0. A malformed or incorrectly generated
-> numeric argument can therefore make nettest run with a different DSCP
-> field, protocol, port, or timeout instead of failing, potentially
-> invalidating a test while it appears successful.
-> 
-> Keep the conversion result in unsigned long and perform error and range
-> checks before narrowing to unsigned int. Reject a leading '-', including
-> after leading whitespace, because strtoul() otherwise negates the parsed
-> magnitude in unsigned arithmetic. This prevents negative magnitudes from
-> wrapping into the accepted range. Also require a trailing newline, if
-> present, to be the final character so the entire argument is consumed as
-> intended.
-> 
-> Found while building and auditing the network selftests. On x86_64,
-> without the fix, -Q 4294967296 and -Q -18446744073709551361 proceed to
-> the missing remote address check. On i386, -Q -4294967295 wraps to 1 and
-> does the same. With the fix these inputs report "Invalid DS Field". Valid
-> values such as 0, 255, 0xff, and a newline-terminated value still proceed
-> to the following validation.
-> 
-> Testing:
-> - Built nettest with USERCFLAGS="-Wextra -Werror" and with Clang.
-> - Checked decimal, hexadecimal, negative, whitespace-prefixed, overflow,
->   empty, trailing-data, and newline-terminated inputs.
-> - Exercised the rewritten parser through -Q, -p, -P, -t, and MD5 prefix
->   parsing.
-> - Runtime-tested the parser and loopback transfers with both x86_64 and
->   ELF32 i386 userspace binaries.
-> - Negative and wrapped inputs also passed under ASan and UBSan on both
->   word sizes.
-> 
-> Reported-by: Sashiko AI review <netdev-bot+sashiko@kernel.org>
-> Closes: https://lore.kernel.org/netdev/179612783154.3146.2116613211232217894@kernel.org/
-> Fixes: acda655fefae ("selftests: Add nettest")
-> Signed-off-by: Minghui Zhang <zhangminghui01@kylinos.cn>
-> ---
-> v1: https://lore.kernel.org/netdev/20261130115512.57185-1-zhangminghui01@kylinos.cn/
-> 
-> Changes in v2:
-> - Reject negative inputs after optional leading whitespace before the
->   strtoul() conversion.
-> - Test negative values, whitespace-prefixed values, and wrapped
->   magnitudes that could otherwise map into the requested range.
-> ---
->  tools/testing/selftests/net/nettest.c | 28 ++++++++++++++++++---------
->  1 file changed, 19 insertions(+), 9 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/net/nettest.c b/tools/testing/selftests/net/nettest.c
-> index 1f5227f3d64d..238e52ac32b9 100644
-> --- a/tools/testing/selftests/net/nettest.c
-> +++ b/tools/testing/selftests/net/nettest.c
-> @@ -17,6 +17,7 @@
->  #include <netinet/in.h>
->  #include <netinet/ip.h>
->  #include <netdb.h>
-> +#include <ctype.h>
->  #include <fcntl.h>
->  #include <libgen.h>
->  #include <limits.h>
-> @@ -625,24 +626,33 @@ static int set_dontroute(int sd)
->  	return 0;
->  }
->  
-> -static int str_to_uint(const char *str, int min, int max, unsigned int *value)
-> +static int str_to_uint(const char *str, unsigned int min, unsigned int max,
-> +		       unsigned int *value)
->  {
-> -	int number;
-> +	const char *p = str;
-> +	unsigned long number;
->  	char *end;
->  
-> +	while (isspace((unsigned char)*p))
-> +		p++;
-> +	if (*p == '-')
-> +		return -1;
-> +
->  	errno = 0;
-> -	number = (unsigned int) strtoul(str, &end, 0);
-> +	number = strtoul(str, &end, 0);
->  
->  	/* entire string should be consumed by conversion
->  	 * and value should be between min and max
->  	 */
-> -	if (((*end == '\0') || (*end == '\n')) && (end != str) &&
-> -	    (errno != ERANGE) && (min <= number) && (number <= max)) {
-> -		*value = number;
-> -		return 0;
-> -	}
-> +	if (end == str || errno)
-> +		return -1;
-> +	if (*end != '\0' && (*end != '\n' || end[1]))
-> +		return -1;
-> +	if (number < min || number > max)
-> +		return -1;
->  
-> -	return -1;
-> +	*value = (unsigned int)number;
-> +	return 0;
->  }
->  
->  static int resolve_devices(struct sock_args *args)
-> -- 
-> 2.53.0
-> 
 
-FYI, If the issue does not affect the currently running tests, you can target
-it to net-next.
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+On 02.12.26 07:05, Mahdi Yari wrote:
+> usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
+> minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
+> may sleep in a control transfer. If the rx mode changes meanwhile,
+> usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
+> trailing clear_bit() wipes that request, so the rerun finds the bit
+> clear and the new filter is never sent.
+> 
+> This was observed on a machine in real use: an OpenWrt router whose LAN
+> port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
+> AP. After boot or a USB replug, WiFi clients could not reach hosts
+> behind the USB port. The bridge enables allmulti and promisc while the
+> first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
+> request as the only one, without promisc:
+> 
+>    S Co:1:009:0 s 21 43 000e 0000 0000 0
+> 
+> so the adapter keeps dropping unicast for other MACs. Setting promisc
+> by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
+> it. The cause was found by reading usbmon traces and the code, with
+> the help of an AI coding assistant (Claude), which also helped write
+> and test this patch.
+> 
+> Reproducing it needs no kernel changes: add the cdc_ncm port to a
+> bridge, replug the adapter (or reload the usbnet modules) and watch
+> usbmon for "s 21 43" requests. The race does not hit every time.
+> 
+> Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
+> so a request made while it runs is handled by the requeued kevent.
+> test_and_clear_bit() is fully ordered, so set_rx_mode() reads the
+> netdev flags only after the bit is cleared. No retry is lost: the bit
+> was already cleared whether or not set_rx_mode() succeeded.
+> 
+> Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
+> AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
+> this change backported. In runs where the race hit, the unpatched
+> kernel never sent promisc (4 of 4 module reloads) and bridged traffic
+> failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
+> 2 replugs) and bridged traffic worked. Not run-tested on net and not
+> tested with kernel selftests. On net, usbnet.o builds with W=1 for
+> allmodconfig and allyesconfig without new warnings.
+> 
+> Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mahdi Yari <m.yary16@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
