@@ -1,63 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219350;
-	b=r2SZ4E0QQDPR8JPPRTdPc0P6Rhs8+/vdoEQRY4owoucLQw9m2nS2wBXn5oEMojt0kXlC
-	 F8fZpM9Po/puhJyXRaUaQLInSrTxitQPe0/j4QTqmkseO6KxbM4QvltW2y+ySzPO3/jbR
-	 HS60Ar/3q9t+1k1unQHARCGILDliZV+nhuCvNixfMyE5rrVYKNV7nWlU0D6ChCG1ZNjGX
-	 ZmAa7w65eYNnoih1pCBgXYGSeF+76JwWz06EC6tXY1ZbULg82HGTXMcWrhpeCCeATBSjD
-	 T5bZzlxi/hQT3bKSO4tJTTHIHBh28dj8K6ZP/QSkETaGsftGvQYpCupTNcjS3PcFDtQ==
+	t=1796219376;
+	b=D/Q7IsSrx+93okUfUcdKG3vFclCCEHaaWHnXfMam3+uE88uETntCFiqoLXW0Gn8XTKT3
+	 NLbx+F2+HbYnZoCci2RfqCFnJm6JYjJ5W0rWYsInKdFqKDcVuqihlss6y6RNxZxbtscwj
+	 Y2RY4HumCruKxhNXs2qkKaAWH7zK83QV8Ly9jPQhGg92pNOoMFfkeHiRORHI0gZoe6ond
+	 AEofgHMGVLCXeWdSAZsJFMpuWXyoKTTBxSNlQe6NUw5wY3/6x4ZtosxSu3BRqzyp68q0c
+	 S2PfiDs4PA+QP/ETtLmQdMQzRTvKi8VrikiRO8lGoKha6n+m+FBeD5VSRQvTK5UgsHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219350;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4IR0NqVwWaLhv+eLMfsAdJEDWUt9ieldr7TahBVP/Hg=;
-	b=GjEWoEpRnr9ppFnBGnvAyvgRyUVaw3iXs6x1D+/vfUJgoPcT3Ya/kxTrbs+AxaOxy5zo
-	 qqTEckPqWtj4dhTj5ApUde6BDIw7jA4oH22+fYr/Lv0wA569mL9NDkirxXC+cMlqDcxuq
-	 llkNcIGawXutOrEbF7fZnywvvcQKNcRZc6nVQLX3oDd/SBX51QiTN1M8aIibUmrEIrinb
-	 G0gqmUEB5tlVk+LHYEQIq1zEh0XP3jiCy3p13yxr7lJCldqsfY7wSnZ+oVDZ2WmUGcogx
-	 0eaEb8RDbWiJePD3lpXpv+lzo6sjclf/aGYoMT3BNLsfzKFom9BMb18rLiCvJpR/xXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219376;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=x6BNKWz3Ai2zn96P0sOT8dDnI2i3XiNvYDMsKWKt/rM=;
+	b=zVyMPa+ckmsxEGWc0lTEoP3x8B9Zy18ry7C6fxlFhX5cAUc2SWDFhl9Mj7o6Ul9n5nkd
+	 XPEPWEOUMJYNIKEHxKPRtt6zy0zd6l4MIUO95vn0u+zfg5j3PqT1eTVuNTPNxwB+WvQVu
+	 xetn5/GnWX4CT/iso0eDLGdmxPX4R0KkJ1CVtTZlqKmwcECmq0dpzrLmO2uf2/BsWbefr
+	 A31Su61CKEEoWYl5fStCZB5zWa91RUdnhDo8L6DzTWLbXA5H/kMzADQRfBJerw9JJY0PC
+	 tFUIVCx1DlU4ZlXSWn1Qt8riaTCpucGFdUqW+ew0Bed27gRv4sDnF4Sbh0XXwNSrGXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLhnP3Jf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CM1LVYjX;
+	arc=none smtp.remote-ip=91.218.175.74
+Received: from mta0.migadu.com (out-74.mta0.migadu.com [91.218.175.74])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C56A1606A322;
-	Wed,  2 Dec 2026 13:49:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC2E60A2607
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:49:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC2E60A2607
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLhnP3Jf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8EF01F0089B;
-	Wed,  2 Dec 2026 13:49:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219350;
-	bh=4IR0NqVwWaLhv+eLMfsAdJEDWUt9ieldr7TahBVP/Hg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BLhnP3JfddNwo1JIuTnflw6n3FT2LBEzzyFoo4IrrFBKBi6nhGAhPrlaZYpX7RCp1
-	 eWnyyrUCy2SUg8L3QdGgMR7VgkshW+CkCnYtjs+veABcNKUEUwNIpc+6ZCrMqnAYt6
-	 23U0u40cnVvs+HKCmz44a8YYHg/bmdHN/EB172dqqi1x46L88jFrGrCU3QRjO9u2F9
-	 VoYy1DLJWSezAvZuGlryR7LZkAr3vLRIePgpxDs1TiQqQRalqJ/h30CkH9+rWtje+f
-	 qUCl4dszyZ3y5BmiQ0cGzi154bP8gumMxyXR30Rbqx7DpLt80N3Tdhx4+/8h6wEv5t
-	 Wb4wCJk0wORbg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	horms@kernel.org,
-	jhs@mojatatu.com,
-	kuba@kernel.org,
-	netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	toke@toke.dk,
-	victor@mojatatu.com,
-	Artem Dinaburg <artem@trailofbits.com>
-Subject: Re: [PATCH 6.12.y] net/sched: codel: bound the dropping loop per dequeue call
-Date: Wed,  2 Dec 2026 08:48:27 -0500
-Message-ID: <2026-12-01-1-daily-reply-0014@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130182220.37645-1-artem@trailofbits.com>
-References: <20261130182220.37645-1-artem@trailofbits.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CM1LVYjX
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pfQnytwNAXg3j3T09iJuI6XVt2etyPn462fhJ4/Y3x8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796219374; v=1; x=1796824174;
+ b=CM1LVYjXkx1C2G2e8dAFPtcyWbnH+qG1eYGXBuOQwDWIbPD1OI9+ORii8PylOssze73eQXln
+ tyhyXxTUUVKoFhFFt1rK9RJAAiv99BNJt3LnamFxSMjehkxXdRsRpeL+q5mgZOFAyyXkZCDcgQx
+ 0wH+pefi5/1nEe7Orw2Wjdmg=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3f0dc8a8609e9286;
+	Wed, 02 Dec 2026 13:49:34 +0000
+X-Mizu-Trace-ID: 3f0dc8a8609e9286
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <507a89c7-7976-4bd2-90ce-80970ad7fca6@linux.dev>
+Date: Wed, 2 Dec 2026 13:49:33 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,14 +58,101 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 4/6] ionic: map the FEC type through a helper
+ in ionic_get_fecparam()
+To: Eric Joyner <eric.joyner@amd.com>, netdev@vger.kernel.org
+Cc: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, "Nikhil P. Rao" <nikhil.rao@amd.com>,
+ Eric Dumazet <edumazet@kernel.org>
+References: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
+ <20261130-ionic-get-fec-stats-v7-4-730c1672f561@amd.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261130-ionic-get-fec-stats-v7-4-730c1672f561@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> [ Backport to 6.12.y: context adjusted in codel_dequeue(); 6.12.y lacks
->   the upstream WRITE_ONCE() annotations of the codel state. The added
->   code is unchanged. ]
+On 01/12/2026 06:48, Eric Joyner wrote:
+> From: "Nikhil P. Rao" <nikhil.rao@amd.com>
+> 
+> ionic_get_fecparam() maps config.fec_type onto the ethtool FEC values
+> with a switch that assigns both fec->active_fec and fec->fec in each
+> arm.  A later patch gives the two fields distinct sources, which would
+> mean duplicating the switch.
+> 
+> Move the mapping into ionic_fec_type_to_ethtool() and call it once per
+> field.  Read config.fec_type once, as the switch did, so the two fields
+> cannot be filled from different values while firmware rewrites
+> port_info.
+> 
+> No functional change.
+> 
+> Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
+> Signed-off-by: Eric Joyner <eric.joyner@amd.com>
+> Signed-off-by: Brett Creeley <brett.creeley@amd.com>
+> ---
+>   .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 38 +++++++++++++---------
+>   1 file changed, 23 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> index 0627e4e171a8..9f0af298c8db 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
+> @@ -424,28 +424,36 @@ static int ionic_set_pauseparam(struct net_device *netdev,
+>   	return 0;
+>   }
+>   
+> -static int ionic_get_fecparam(struct net_device *netdev,
+> -			      struct ethtool_fecparam *fec)
+> +static u32 ionic_fec_type_to_ethtool(u8 fec_type)
+>   {
+> -	struct ionic_lif *lif = netdev_priv(netdev);
+> -
+> -	switch (lif->ionic->idev.port_info->config.fec_type) {
+> +	switch (fec_type) {
+>   	case IONIC_PORT_FEC_TYPE_NONE:
+> -		fec->active_fec = ETHTOOL_FEC_OFF;
+> -		fec->fec = ETHTOOL_FEC_OFF;
+> -		break;
+> +		return ETHTOOL_FEC_OFF;
+>   	case IONIC_PORT_FEC_TYPE_RS:
+> -		fec->active_fec = ETHTOOL_FEC_RS;
+> -		fec->fec = ETHTOOL_FEC_RS;
+> -		break;
+> +		return ETHTOOL_FEC_RS;
+>   	case IONIC_PORT_FEC_TYPE_FC:
+> -		fec->active_fec = ETHTOOL_FEC_BASER;
+> -		fec->fec = ETHTOOL_FEC_BASER;
+> -		break;
+> +		return ETHTOOL_FEC_BASER;
+> +	default:
+> +		return 0;
+>   	}
+> +}
+> +
+> +static int ionic_get_fecparam(struct net_device *netdev,
+> +			      struct ethtool_fecparam *fec)
+> +{
+> +	struct ionic_port_info *port_info;
+> +	struct ionic_lif *lif;
+> +	u8 config_fec_type;
+>   
+> -	if (lif->ionic->idev.port_info->config.an_enable)
+> +	lif = netdev_priv(netdev);
+> +	port_info = lif->ionic->idev.port_info;
+> +	config_fec_type = port_info->config.fec_type;
+> +
+> +	fec->active_fec = ionic_fec_type_to_ethtool(config_fec_type);
+> +	if (port_info->config.an_enable)
+>   		fec->fec = ETHTOOL_FEC_AUTO;
+> +	else
+> +		fec->fec = ionic_fec_type_to_ethtool(config_fec_type);
+>   
+>   	return 0;
+>   }
+> 
 
-Queued this for 6.12, and the 6.6 and 6.1 versions as well, thanks.
-
--- 
-Thanks,
-Sasha
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
