@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255940;
-	b=Z+F3maP/Niou4yvIIdtYPsd5NIZj/fQMEIhtzvUdAecIb6q14EFyUxduDrm/xzQwYSll
-	 L4+ZzOWs0+9L1LkBGhBkwV4+lE3fneJ59f8kzCg4Z1PCCvTQ4lkaRXnYVnByaUwuKV23B
-	 zudrIxPMduKUY9VgixjZEaAAv0PdZVKMGQwvGGZLWYt3fGv2HF3QS88uvYbk1foguiwJv
-	 KyUpjl6ySpkmpUfjbvuXN9GULzbZ+f9aJOta3SheEpcfqa0c1d1d4dr4skExP3BLff/kE
-	 2bX72EVjail5Vt2966O1kEpLUsIV1ju5hJMAp9JscLto99SglpWMdRmVIho+0cVBmBQ==
+	t=1796255936;
+	b=OFD+lUemJxk28AmsutJmdFlAUGVO4120JfdUOu5G5f/dk83jtkfDH6/bxMHJD/1+Tq8x
+	 R8hbjQOh+CRtREx8Nh8GmXEDmFHu0df5CCkpHusw/wumg+9wQ4h+MB2PSiqPNzxu/z75D
+	 3XM94VyiC1myzDY9q1q7gvzB5e70uluLtpO+Uv1T3Enm/VEMIX0IEVEv4fX+14bW9eT8N
+	 qaaLNn7EUCEepmQztM4HYiqp2FL7kTzw8T+3nyzvOaOxlijlpAbD+u5Kf7DiYE8EaG31x
+	 U79POvPwTr+vRsHLeQlyd/i+L8hIM+4K1stSpyW7wvlsjgVy8TeWuGiEisiavY2J1IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255936;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pgNKE6hxkar7nwXnDJP/BYJ98NCn+qBXMtQYkx2veew=;
-	b=t5yqm5R7rs5dBsCPIK+yD8/LSb0MyhkqPDhq/t6p0RqtdA9uFuGBB16Kq+QQ/l9wUJ1B
-	 Cyg9dw8UatfPm4v2t/Uo55kEI8ryY2BLhP8+svMyRZqUkTvs9g8VcOAEY97+rPEmzO+94
-	 GgkEC3SsF5EG6KPbNqDxq3mQuTam5KAImdtID0Va0OhcdjQZltvRvvxx9YmNTicqQ1R7j
-	 iGiGRzaSEIWOL2JQzs4Yk+pbqEEef5phTtacuPwQT3lghabRhZEoAHfQybsBOqBLnRx9N
-	 11SBHxChn5mlQ46GaFkMEDnBTB5tFATtCO0Qxq7d0MLLxLEKBc4RNfXiCjh3XvSn3ng==
+	bh=v6SXYmiLS8YfpZnU4cjPE7W9aVB0a10oBbR2MrvMm3Y=;
+	b=IkNepi/bKH9/NYjIgAmD9+y5z0fouLox5QlAw8pD8gkRXS76+bTYLxFb+IqlrCZzMHng
+	 VuDTT9KfT76Dn7lCwIkXuiNoi+A4vVOvSZ1Xq2BAnReg7tLqibzzPbArmdgxnSqfp1i0g
+	 z2XJk7yQR7p2glwrWZ/2ulFrnwVQeTdcZq1HbaMxAuWsmP73+Q+SYCm8aATk3BiDIkK7m
+	 s1lputWoscsLODeOpZxgrrJKHYRijE2ZS6OYm+qkKfUTkHAqW/Xm9i43zRl08bFzmia9r
+	 wT+v/hyieND7lHhbC6jtUApq0B+6JWyQku0pLmI2xK/s4Yap5gk33ve0CHzA9EC/V4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=msBMzWTx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhWNeBJW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 252D3606A337;
-	Wed,  2 Dec 2026 23:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D53B7606A338;
+	Wed,  2 Dec 2026 23:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=msBMzWTx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42891F00924;
-	Wed,  2 Dec 2026 23:58:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhWNeBJW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6073E1F00893;
+	Wed,  2 Dec 2026 23:58:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796255939;
-	bh=pgNKE6hxkar7nwXnDJP/BYJ98NCn+qBXMtQYkx2veew=;
+	s=k20260515; t=1796255936;
+	bh=v6SXYmiLS8YfpZnU4cjPE7W9aVB0a10oBbR2MrvMm3Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=msBMzWTxDhqpVbfFCkRPwmx56ZJAtp5Ju4feBnjHwH2MHO8cvWU0KMSyjl8mMx0CF
-	 dAnSxAFdvMMLL9gIc0CITFlg/FyxEqcMABPG2EJU2MUUeX61gebLS8CFVD/ugpak03
-	 Q72aERO1nU6/CZNaXUAHyxFS4HuAjiezRMyl4UQGWJRSQgDssdU/pDHd60y0hMDmhR
-	 +/xy+sWi00qUljEUzCgb4xq1YbRIcQ9+GmdyM3qY90cCtwHDrdV06C4jEOIAKlmbSv
-	 V2iXyYdtYn8CJFYjpDbz6xurMfHphz6ZOzZHIQLFIvcymyMWIjCeqGAsmA6hqm4fIt
-	 +l1j60k+2sQzw==
-Subject: Re: [PATCH net-next v18 15/15] net: dsa: realtek: rtl8365mb: add
- support for RTL8367S-VB
+	b=nhWNeBJWejaZBjSM4ME9avKSBd6vQ+h12DydYCBBYHKGkQFv+lnh78cOypZcSk93o
+	 ngBAMGLK+vqa1LGpgNiLbrgU5quYI34C0OLXeRTynrTHZieYvfau5CtzGCL27iEbB/
+	 VJJzz55VITItlR1Au4aBpSDR4VaLK1shCDMHQsUPct+0cjEqLpCnAbIQaByU2mUulh
+	 pgIC/Kg29UXweMT5GVBA1o95z/2HaiO/flPntlzFdXmbIqCgCMURIgTbUW7L+kXCxC
+	 Ex7zfuDKjswO3BrBFVl/pTnP3pqvV9+Pp+/QmVC3027m1V/+NaIYDdfGrACHzqdzxO
+	 wINwem+bFoNnA==
+Subject: Re: [PATCH net-next v18 10/15] net: dsa: realtek: rtl8365mb: add
+ family D SDS13 PCS support
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,11 +51,11 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Wed, 02 Dec 2026 23:58:58 +0000
-Message-ID: <179625593840.3146.575037186266569071@kernel.org>
-In-Reply-To: <925fb208-e8fa-410c-84ed-1b8e2a2b0757@yahoo.com>
-References: <925fb208-e8fa-410c-84ed-1b8e2a2b0757@yahoo.com>
-X-sashiko-severity: Low
+Date: Wed, 02 Dec 2026 23:58:54 +0000
+Message-ID: <179625593492.3146.17769311237884164405@kernel.org>
+In-Reply-To: <61c88068-ea97-4fd2-99d1-cb5abccd0694@yahoo.com>
+References: <61c88068-ea97-4fd2-99d1-cb5abccd0694@yahoo.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -68,65 +68,130 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] Claim: the kernel-doc for struct rtl8365mb_family_info in
-  rtl8365mb.h says '@jam_table: family-specific initialization jam…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] On family D, rtl8365mb_pcs_config()
+  (drivers/net/dsa/realtek/rtl8365mb_main.c) skips the…
 
 --
 
-net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB
+net: dsa: realtek: rtl8365mb: add family D SDS13 PCS support
 
-This patch adds the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the
-rtl8365mb chip table. It also adds rtl8365mb_family_d, which wires up the
-family D callbacks from the earlier patches in the series. Family D leaves
-jam_table unset, so switch setup runs no init jam sequence for it.
+This commit adds family D support to the existing RTL8367S SGMII/HSGMII
+PCS code. The family D CPU SerDes is reached through the indexed SDS13
+window, and SDS_MISC uses a different layout. The family D paths get
+separate tuning tables and their own SDS_MISC setup, and the family D
+SerDes port no longer writes DIGITAL_INTERFACE_SELECT or advertises
+10/100 Mbit/s.
 
 > diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> index 207f59a30d175..4ef1a5b0f1d57 100644
+> index 7500ea9b3a627..da0c5f254560f 100644
 > --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
 > +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
 
 [ ... ]
 
-> @@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
->  	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
->  };
->  
-> +static const struct rtl8365mb_family_info rtl8365mb_family_d = {
-> +	.family = RTL8365MB_FAMILY_D,
-> +	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
-
-[Severity: Low]
-This isn't a bug, but rtl8365mb_family_d is the first initializer that
-leaves jam_table NULL and jam_size 0. The kernel-doc for struct
-rtl8365mb_family_info in rtl8365mb.h still describes both fields as
-always present:
-
- * @jam_table: family-specific initialization jam table
- * @jam_size: number of entries in @jam_table
-
-There is no runtime problem. The only user, rtl8365mb_switch_init(),
-already checks for NULL and is bounded by jam_size:
-
-	if (fi->jam_table) {
-		for (i = 0; i < fi->jam_size; i++) {
-
-Should the kernel-doc say that jam_table is optional and may be NULL, the
-same way qos_set_untag_pcp is marked optional in that struct?
-
-> +	.vlan_4k_read = rtl8365mb_d_vlan_4k_read,
-> +	.vlan_4k_write = rtl8365mb_d_vlan_4k_write,
+> @@ -1575,34 +1663,63 @@ static int rtl8365mb_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
 
 [ ... ]
 
-> +	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
-> +	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
-> +};
+>  	ret = regmap_update_bits(priv->map, RTL8365MB_SDS_MISC_REG,
+> -				 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK |
+> -					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK,
+> -				 mode == RTL8365MB_EXT_PORT_MODE_SGMII ?
+> -					 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK :
+> -					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK);
+> +				 misc_mask, misc_val);
+>  	if (ret)
+>  		return ret;
+>  
+> -	val = mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
+> -	ret = regmap_update_bits(priv->map,
+> -				 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
+> -				 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
+> -				 val);
+> -	if (ret)
+> -		return ret;
+> +	/* On family D, SDS_MISC configures the SerDes mode directly; id (1)
+> +	 * refers to RGMII port 7 on RTL8367S-VB and must not be overwritten.
+> +	 */
+> +	if (!is_d) {
+> +		val = sds_mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
+> +		ret = regmap_update_bits(priv->map,
+> +					 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
+> +					 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
+> +					 val);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+On family D, rtl8365mb_pcs_config() now skips the whole
+DIGITAL_INTERFACE_SELECT update. Should it write the EXT0 field instead?
+
+The RTL8367S-VB chip entry describes the SerDes as extint id 0:
+
+    { 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
+
+That is the EXT0 field, bits 3:0 of RTL8365MB_DIGITAL_INTERFACE_SELECT_REG0
+(0x1305). Nothing on the family D path writes that field in SGMII or
+2500base-x mode.
+
+The reason given for skipping is that id 1 is the RGMII port 7. That
+argues for writing id 0 rather than skipping the write altogether.
+
+Family C sets up this register in two places: the init jam writes
+{ 0x1305, 0xC000 }, and pcs_config() writes the SerDes mode into EXT1.
+Family D has no init jam table. The register is still used on family D,
+because rtl8365mb_ext_config_rgmii() writes the EXT1 field for RGMII on
+port 7.
+
+Suppose the EXT0 power-on or strap default on some board is not a SerDes
+mode. Could MAC6 then fail to connect to the SerDes and the CPU link stay
+down, even though SDS_MISC has MAC6_SEL_SDS0 and the mode field set?
+
+The commit message says:
+
+    The EXT0 field of that
+    register keeps its reset or bootloader value.
+
+Can a bootloader value survive here? rtl8365mb_setup() calls
+rtl8365mb_reset_chip() before any PCS configuration:
+
+    priv->write_reg_noack(priv, RTL8365MB_CHIP_RESET_REG,
+                          FIELD_PREP(RTL8365MB_CHIP_RESET_HW_MASK, 1));
+    ...
+    return regmap_read_poll_timeout(priv->map, RTL8365MB_CHIP_RESET_REG, val,
+                                    !(val & RTL8365MB_CHIP_RESET_HW_MASK),
+                                    20000, 1e6);
+
+That is a full hardware reset, so it looks like EXT0 will always hold its
+power-on or strap default when rtl8365mb_pcs_config() runs.
+
+The commit message also says it was not verified whether the vendor
+RTL8367D sequence programs this field. The new source comment, however,
+says that SDS_MISC configures the SerDes mode directly, as if that were
+established. It also does not mention that EXT0 is left unprogrammed.
+Could the comment say both of those things, so it matches the commit
+message?
+
+This code is unchanged at the end of the series. The RTL8367S-VB chip
+entry makes this path reachable, and no later patch in the series
+programs EXT0.
+
+>  
+>  	/* Take the SerDes out of reset. The vendor driver does this only
+>  	 * after the SerDes mux and the interface mode are configured.
+>  	 */
 
 [ ... ]
 
