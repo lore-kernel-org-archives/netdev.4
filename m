@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204238;
-	b=YpB/9CPeNVJK/r9SFbNqsPKeQMpk4pImUSQlRJr3CPevcx/LPNxENZjj8WXPaN8hli0w
-	 OCGl/BUjLaCLb/gS6TlW6nKLDhnpzt6jivzP4I+HXM0xdBeJlug/VOX7YdxwwaGr40g+L
-	 dEVxvgqm2UKb0BYIITNFFF7g91c3QZrhxSC7pGwP/2/NfX8MlFssUoDEbW/PaeDbin9kl
-	 9f3jHVWRhIQHq4WBidDsksr7JOjTQrgQn+9BBTms9QcW2etYLv/+yA0ceJS2Rfyrfi87x
-	 lWMofWvSryCQbDfPABoYc+0xYioVya6vnaQy1R+E01Gzeesb2gbvaP414CqWMo5gRcA==
+	t=1796204248;
+	b=vBPPYQkyfKUyAwchVGkntwd49rit9RDgitiANiFGtwmKxCXq1JoVPNy7K10o9xtw2hrf
+	 NqUOC82CZM+yZQI8ZJGL9ORSiHC8TJt+TR/aLrYUrQZmBCUrQHbZ0ZCxKEr0Ii6LwPZ/b
+	 3Jq89zi4wMbAS5u9aae/8RqymqPBB1jH4FnoN3uFO3GDXmy4h3ufMcm12FMUvLGvgojhL
+	 lxsr+LssBn/XaaIkacUk5DC40AokkKu7bwbC4fQZoVjp5bk3/nrmUkvjpY3T1oGanvYdw
+	 kS7AFBp3Hu9q6YyOl0eCSKc5vg9IYzX1HtlFGVPNI7kvKX6fec3DA+zKqExP1bJAANQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204238;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=O1oQ9z0ve4lOK44OF6qE0saBAxoCzMfRpVZ68wE0CxQ=;
-	b=YeoubYPnKZr7XDNa2JSpE0DaFdOL4/j1Ww3oZUEHYhCSDWLlvAocssYDo5A6H7YxvuGy
-	 yCm9DPZMcCuaMHoKl9A3bPmru4WwnrVSbatiNJh+ZKnjyOmXB2TQyZfO6POJHF8g1HZMk
-	 /gTxCPWDZjv/O+/1y5ceD9KvTFyl1qMkQEJZhYkTf2Fw7Ob3ehvY2vh7g3sf8bZOC6Bux
-	 nO0+Gp2zoyGAQ8ppc39ENvnoKLmZE5+6ihO2p5SQN3I08NhdDHjZxtL4KJCLPo2GEje2I
-	 eDhgRGL7QvN6aoOyEhfl5oMSVL8O5TM1zc/GXtPN1Ey3vhGi5gh9EKDPHrwQtIPu/eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204248;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zD7HRHmFDRR0eCef9A3a14Jf6qExzTTX4Xappx3Ox90=;
+	b=5JTxUNG8JKTXVcOVsJON8Omb0kKGmXgJvx26MFUf0KjP1AsJdLo7A8JZFZ/cnyJaOUxk
+	 hsdoZuNudESY4I9T49tqeDb2Uo42o2380KdE6JlnOpFQ0+tibjqX2/Zm6rgWDKLtKep2O
+	 OG6A7WHlyGN14MLJ0lu3yXVZTDOZdL6FxSnidEPpjljm+JLxP8wbvtW+wWrrCREuRVJiA
+	 /O54lVsUq52MU+qAC5UvGaWocNcaQJQkixOLYJQd6WAlbNy+85TLRwvdb5U2VXVCyQC4O
+	 YD1PabqRBn+9CrLn8YkjD0FObuC3U4YeZRkNVIH7NshbDsIEUJHFEdRkbM/lkQFt1lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHVceB+w;
-	arc=none smtp.remote-ip=95.215.58.111
-Received: from mta1.migadu.com (out-111.mta1.migadu.com [95.215.58.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wss1+Bfy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDF3606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:37:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDF3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE90606A325;
+	Wed,  2 Dec 2026 09:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHVceB+w
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=s7d0OR3QyKR5Hc4LhyYZreQyDOjiEzQZrK8GQX5cWMM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796204235; v=1; x=1796809035;
- b=oHVceB+wxOTHUfv+Ie8hDzQ9pHgWuvUtd1+gRZ9qpm5UlioMXoVKCabxD4OM6fnaI3qxJVZH
- 9b3ehzjHq5Al2dixPWJXSAYIV5cK4p/HYGqlKXhCCmynVblOsxPWYBc9r5ltYDWvKx6zOQmzCKZ
- 0lUTTs7o40qyfVlCi/imXGkQ=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dfed160ce2106957;
-	Wed, 02 Dec 2026 09:37:15 +0000
-X-Mizu-Trace-ID: dfed160ce2106957
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f206c851-c17f-44ea-93cf-71d3a618c6ff@linux.dev>
-Date: Wed, 2 Dec 2026 10:37:13 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wss1+Bfy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 426DB1F008A0;
+	Wed,  2 Dec 2026 09:37:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796204247;
+	bh=zD7HRHmFDRR0eCef9A3a14Jf6qExzTTX4Xappx3Ox90=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Wss1+BfyzaqlV0BlcyLW/johNgphjwUcvE0+k4ZArlqNWO7vaAj6xQUJ875dmn6bc
+	 b8ezJfpll8sMlfd0UvVstzno+oFd3OZUfnH3mJ6myYgquxGu4x9Jz3bImghEeMs2RE
+	 i4wQRALIBEEEg8PRtd92DOn3+n+MpZGxk2OdiK7HtsMFOYDubENwvtaoPDkUaNOMgj
+	 k5hcg7jyWlAqrtes8cPwFYNnwTMv59LvvmKtNhY1AbB/j2NiIwiRtiM58c+6zReysn
+	 BRXZeiLUrwOnK9FJYdLmqaKTWzrlhPzl8NXSHNrqlf9oTGRptcCsJ7Wj2G0WhDXfRZ
+	 2KluWmExoeMYA==
+Date: Wed, 2 Dec 2026 10:36:39 +0100
+From: Joel Granados <joel.granados@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Kees Cook <kees@kernel.org>, Alexey Gladkov <legion@kernel.org>, 
+	David Laight <david.laight.linux@gmail.com>, Wen Yang <wen.yang@linux.dev>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH RFC 1/9] sysctl: Add struct ctl_table_tmpl as a distinct
+ template type
+Message-ID: <aw_Z0mTMuhQb7W2w@hobbes>
+References: <20261126-lklm-sysctl-ctx-flatarray-v1-0-d7fc9cc9b03e@kernel.org>
+ <20261126-lklm-sysctl-ctx-flatarray-v1-1-d7fc9cc9b03e@kernel.org>
+ <CAHk-=wir6u-wFF8+V6DZTqJUsgvRrSpkZ_FV9QcK58G-b1N7bA@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,225 +62,105 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 13/15] net: dsa: rzn1-a5psw: Get register
- layout from OF data
-To: Prabhakar <prabhakar.csengg@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
- Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>,
- Biju Das <biju.das.jz@bp.renesas.com>,
- Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261202093357.15693-14-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Language: en-US
-From: Clement Leger <clement.leger@linux.dev>
-In-Reply-To: <20261202093357.15693-14-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="shzvw6gp52lynawk"
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wir6u-wFF8+V6DZTqJUsgvRrSpkZ_FV9QcK58G-b1N7bA@mail.gmail.com>
 
 
+--shzvw6gp52lynawk
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH RFC 1/9] sysctl: Add struct ctl_table_tmpl as a distinct
+ template type
+MIME-Version: 1.0
 
-On 12/2/26 10:33, Prabhakar wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> 
-> RZ/T2H and RZ/N2H differ from RZ/N1 in the RX pattern matcher register
-> offsets, VLAN_RES field layout and lookup table size. Move these
-> properties into per-SoC OF match data and use them when accessing the
-> pattern matcher, VLAN entries and lookup table.
-> 
-> Keep the existing RZ/N1 values in its match data.
-> 
-> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> ---
-> v6:
->    - Squashed patches #18, #19 and #20 from v5 to limit the number
->      of patches
->    - Updated the commit message
->    - Dropped reviewed-by tag as patches were squashed and patch #20 wasnt
->      reviewed
-> v5: https://lore.kernel.org/all/20261120002549.1908299-16-prabhakar.mahadev-lad.rj@bp.renesas.com/
->      https://lore.kernel.org/all/20261120002549.1908299-20-prabhakar.mahadev-lad.rj@bp.renesas.com/
->      https://lore.kernel.org/all/20261120002549.1908299-21-prabhakar.mahadev-lad.rj@bp.renesas.com/
->    - New patch
-> ---
->   drivers/net/dsa/rzn1_a5psw.c | 29 ++++++++++++++++++++---------
->   drivers/net/dsa/rzn1_a5psw.h | 18 ++++++++++++------
->   2 files changed, 32 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/net/dsa/rzn1_a5psw.c b/drivers/net/dsa/rzn1_a5psw.c
-> index 05753538c5ed..03d7f928e3e6 100644
-> --- a/drivers/net/dsa/rzn1_a5psw.c
-> +++ b/drivers/net/dsa/rzn1_a5psw.c
-> @@ -112,7 +112,9 @@ static void a5psw_port_pattern_set(struct a5psw *a5psw, int port, int pattern,
->   	if (enable)
->   		rx_match |= A5PSW_RXMATCH_CONFIG_PATTERN(pattern);
->   
-> -	a5psw_reg_rmw(a5psw, A5PSW_RXMATCH_CONFIG(port),
-> +	a5psw_reg_rmw(a5psw,
-> +		      A5PSW_RXMATCH_CONFIG(a5psw->of_data->rxmatch_config_base,
-> +					   port),
->   		      A5PSW_RXMATCH_CONFIG_PATTERN(pattern), rx_match);
->   }
->   
-> @@ -315,18 +317,19 @@ static void a5psw_phylink_mac_link_up(struct phylink_config *config,
->   static int a5psw_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
->   {
->   	struct a5psw *a5psw = ds->priv;
-> +	unsigned int entries = a5psw->of_data->lk_table_entries;
->   	unsigned long rate;
->   	u64 max, tmp;
->   	u32 agetime;
->   
->   	rate = clk_get_rate(a5psw->clk);
-> -	max = div64_ul(((u64)A5PSW_LK_AGETIME_MASK * A5PSW_TABLE_ENTRIES * 1024),
-> +	max = div64_ul(((u64)A5PSW_LK_AGETIME_MASK * entries * 1024),
->   		       rate) * 1000;
->   	if (msecs > max)
->   		return -EINVAL;
->   
->   	tmp = div_u64(rate, MSEC_PER_SEC);
-> -	agetime = div_u64(msecs * tmp, 1024 * A5PSW_TABLE_ENTRIES);
-> +	agetime = div_u64(msecs * tmp, 1024 * entries);
->   
->   	a5psw_reg_writel(a5psw, A5PSW_LK_AGETIME, agetime);
->   
-> @@ -515,7 +518,7 @@ static int a5psw_lk_execute_lookup(struct a5psw *a5psw, union lk_data *lk_data,
->   	if (ret)
->   		return ret;
->   
-> -	*entry = ctrl & A5PSW_LK_ADDR_CTRL_ADDRESS;
-> +	*entry = ctrl & (a5psw->of_data->lk_table_entries - 1);
->   
->   	return 0;
->   }
-> @@ -636,7 +639,7 @@ static int a5psw_port_fdb_dump(struct dsa_switch *ds, int port,
->   
->   	mutex_lock(&a5psw->lk_lock);
->   
-> -	for (i = 0; i < A5PSW_TABLE_ENTRIES; i++) {
-> +	for (i = 0; i < a5psw->of_data->lk_table_entries; i++) {
->   		reg = A5PSW_LK_ADDR_CTRL_READ | A5PSW_LK_ADDR_CTRL_WAIT | i;
->   
->   		ret = a5psw_lk_execute_ctrl(a5psw, &reg);
-> @@ -689,7 +692,7 @@ static int a5psw_find_vlan_entry(struct a5psw *a5psw, u16 vid)
->   	/* Find vlan for this port */
->   	for (i = 0; i < A5PSW_VLAN_COUNT; i++) {
->   		vlan_res = a5psw_reg_readl(a5psw, A5PSW_VLAN_RES(i));
-> -		if (FIELD_GET(A5PSW_VLAN_RES_VLANID, vlan_res) == vid)
-> +		if (field_get(a5psw->of_data->vlan_res_vlanid, vlan_res) == vid)
->   			return i;
->   	}
->   
-> @@ -704,8 +707,9 @@ static int a5psw_new_vlan_res_entry(struct a5psw *a5psw, u16 newvid)
->   	/* Find a free VLAN entry */
->   	for (i = 0; i < A5PSW_VLAN_COUNT; i++) {
->   		vlan_res = a5psw_reg_readl(a5psw, A5PSW_VLAN_RES(i));
-> -		if (!(FIELD_GET(A5PSW_VLAN_RES_PORTMASK, vlan_res))) {
-> -			vlan_res = FIELD_PREP(A5PSW_VLAN_RES_VLANID, newvid);
-> +		if (!field_get(a5psw->of_data->vlan_res_portmask, vlan_res)) {
-> +			vlan_res = field_prep(a5psw->of_data->vlan_res_vlanid,
-> +					      newvid);
->   			a5psw_reg_writel(a5psw, A5PSW_VLAN_RES(i), vlan_res);
->   			return i;
->   		}
-> @@ -953,7 +957,9 @@ static int a5psw_setup(struct dsa_switch *ds)
->   	a5psw_reg_writel(a5psw, A5PSW_MGMT_CFG, reg);
->   
->   	/* Set pattern 0 to forward all frame to mgmt port */
-> -	a5psw_reg_writel(a5psw, A5PSW_PATTERN_CTRL(A5PSW_PATTERN_MGMTFWD),
-> +	a5psw_reg_writel(a5psw,
-> +			 A5PSW_PATTERN_CTRL(a5psw->of_data->pattern_ctrl_base,
-> +					    A5PSW_PATTERN_MGMTFWD),
->   			 A5PSW_PATTERN_CTRL_MGMTFWD);
->   
->   	/* Enable port tagging */
-> @@ -1346,6 +1352,11 @@ static const struct a5psw_of_data rzn1_of_data = {
->   	.npcs = 4,
->   	.cpu_port = 4,
->   	.tag_proto = DSA_TAG_PROTO_RZN1_A5PSW,
-> +	.rxmatch_config_base = 0x3e80,
-> +	.pattern_ctrl_base = 0x3eb0,
-> +	.vlan_res_vlanid = GENMASK(16, 5),
-> +	.vlan_res_portmask = GENMASK(4, 0),
-> +	.lk_table_entries = 8192,
->   };
->   
->   static const struct of_device_id a5psw_of_mtable[] = {
-> diff --git a/drivers/net/dsa/rzn1_a5psw.h b/drivers/net/dsa/rzn1_a5psw.h
-> index 942931cbc402..fd523fe7bf47 100644
-> --- a/drivers/net/dsa/rzn1_a5psw.h
-> +++ b/drivers/net/dsa/rzn1_a5psw.h
-> @@ -71,13 +71,11 @@
->   #define A5PSW_VLAN_RES_WR_PORTMASK	BIT(30)
->   #define A5PSW_VLAN_RES_WR_TAGMASK	BIT(29)
->   #define A5PSW_VLAN_RES_RD_TAGMASK	BIT(28)
-> -#define A5PSW_VLAN_RES_VLANID		GENMASK(16, 5)
-> -#define A5PSW_VLAN_RES_PORTMASK		GENMASK(4, 0)
->   
-> -#define A5PSW_RXMATCH_CONFIG(port)	(0x3e80 + 4 * (port))
-> +#define A5PSW_RXMATCH_CONFIG(base, port)	((base) + 4 * (port))
->   #define A5PSW_RXMATCH_CONFIG_PATTERN(p)	BIT(p)
->   
-> -#define A5PSW_PATTERN_CTRL(p)		(0x3eb0 + 4  * (p))
-> +#define A5PSW_PATTERN_CTRL(base, p)	((base) + 4 * (p))
->   #define A5PSW_PATTERN_CTRL_MGMTFWD	BIT(1)
->   
->   #define A5PSW_LK_CTRL		0x400
-> @@ -95,7 +93,6 @@
->   #define A5PSW_LK_ADDR_CTRL_WAIT		BIT(27)
->   #define A5PSW_LK_ADDR_CTRL_READ		BIT(26)
->   #define A5PSW_LK_ADDR_CTRL_WRITE	BIT(25)
-> -#define A5PSW_LK_ADDR_CTRL_ADDRESS	GENMASK(12, 0)
->   
->   #define A5PSW_LK_DATA_LO		0x40C
->   #define A5PSW_LK_DATA_HI		0x410
-> @@ -212,7 +209,6 @@
->   
->   #define A5PSW_LK_BUSY_USEC_POLL		10
->   #define A5PSW_CTRL_TIMEOUT		1000
-> -#define A5PSW_TABLE_ENTRIES		8192
->   
->   struct fdb_entry {
->   	u8 mac[ETH_ALEN];
-> @@ -239,6 +235,11 @@ union lk_data {
->    * @tag_proto: DSA tag protocol used by the switch
->    * @management_port_fixed_frame_len: Fixed frame length for the management
->    *   port to account for the HW issue.
-> + * @rxmatch_config_base: Offset of the RXMATCH_CONFIG register of port 0
-> + * @pattern_ctrl_base: Offset of the PATTERN_CTRL register of pattern 0
-> + * @vlan_res_vlanid: VLANID field mask of the VLAN_RES registers
-> + * @vlan_res_portmask: PORTMASK field mask of the VLAN_RES registers
-> + * @lk_table_entries: Number of entries in the lookup table (power of 2)
->    */
->   struct a5psw_of_data {
->   	unsigned int nports;
-> @@ -246,6 +247,11 @@ struct a5psw_of_data {
->   	unsigned int cpu_port;
->   	enum dsa_tag_protocol tag_proto;
->   	unsigned int management_port_fixed_frame_len;
-> +	u16 rxmatch_config_base;
-> +	u16 pattern_ctrl_base;
-> +	u32 vlan_res_vlanid;
-> +	u32 vlan_res_portmask;
-> +	unsigned int lk_table_entries;
->   };
->   
->   /**
+On Thu, Nov 26, 2026 at 09:04:40AM -0800, Linus Torvalds wrote:
+> On Thu, 26 Nov 2026 at 03:47, Joel Granados <joel.granados@kernel.org> wr=
+ote:
+> >
+> > +/* Template version of struct ctl_table. Used for registering ctl_tabl=
+e templates */
+> > +struct ctl_table_tmpl {
+> > +       struct ctl_table t;
+> > +};
+>=20
+> So I really don't like members named 't'.
+>=20
+> I see why you are doing it, but maybe you aren't aware that we already
+> enabled ms-extensions, and you can actually use *unnamed* structs in
+> templates.
+>=20
+> So you can do
+>=20
+>     struct ctl_table_tmpl { struct ctl_table; }
+>=20
+> and that gives you a new type that you can use without any "t." kind
+> of thing, but is still distinct from 'struct ctl_table".
 
-LGTM,
+That looks cleaner; I'll try to use it for the V1.
 
-Reviewed-by: Clément Léger <clement.leger@linux.dev>
+>=20
+> Note: being unnamed is very convenient in some situations, less so in
+> others. If you actually then want to access not the individual fields
+> (which is very easy), but get from the template to an actual "struct
+> ctl_table", you'd have to use some explicit helper wrapper, something
+> like
+>=20
+>    static inline struct ctl_table *template_to_inner(struct ctl_table_tmp=
+l *a)
+>    { return container_of(&a->procname, struct ctl_table, procname); }
+>=20
+> or whatever.
+>=20
+> Honestly, right now you seem to do something really ugly: you have
+> that 'template', but then you hardly ever *use* it as anything but a
+> top-level interface, and you turn it into a 'struct ctl_table *' very
+> early. And that looks like it's done exactly to avoid the whole
+> messiness with the 't' member - but it also measn that internally that
+> "template" has lost almost all meaning, and it looks like a regular
+> ctl_table.
 
-Thanks,
+I used the ctl_table_tmpl type as a way for the caller to signal the
+type of registration. I agree, it is superficial. And the caller already
+signals it buy using the template registration function.
 
-Clément
+>=20
+> Maybe that's fine. But it feels like the template is less of a real
+> template than just a wrapper that is only used at the top-level
+> wrapper and then never again. That does *not* work well if you were to
+> add a few extra fields to the template (that is then *not* in the
+> struct ctl_table. because they are only used to set it up). Hmm?
+>=20
+>               Linus
+
+Thx for the review.
+
+I'll either remove the template altogether and just have a ""context"
+registration function that accepts two ctl_table and inits the context
+or I'll make more use of the template in sysctl core as I might have
+missed an advantage to having the template within the sysctl core.
+
+Best
+
+
+--shzvw6gp52lynawk
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAABCgAdFiEErkcJVyXmMSXOyyeQupfNUreWQU8FAmsP5pMACgkQupfNUreW
+QU+3ewv/ZF8UXw+ghOokDd4QECIvblmO2MzsVAUWRrEYPSoc9PhjL3EAggfdHfaV
++Lo7TAY3mStJ22HvZaSIpeuLxhguTXVx1V8CacDHIXxDYY5QdvItOK2bQRKu/khD
+NwqEsjFcUM9BwtcCha552EC2YRqPlMSr+uFTnLH8uf2gsdu0gkg96gfYIgof+9Lb
+N6xJza0KHtGIyt5+50worlLqwhjm3ZJxXlzGKM87b13GkMdGWwP7Qtly+M112ArK
+Ww8gil0peJpZ5W11AWd6SZOrztvdAgMKwAXyWcDnmYzQJLX+aqHUFPf+lDTnHS/A
+1RkFkAxLBHKilZvCuwvJIPY/oF4tJdpIeAt77gauM38W26E/8ewko2SEzQ0B2dMn
+GGHW3q1JkNfM9DMt5XPTyYTEMJstIIYdt+6DJqAEu8XjkGwD99yAsqvJl+7M6y7w
+JBEMmmYVYiHaY3tB5bjFXg+5l8Hrqmt1j1VXLu8XEAsxG4348mcM0XzeSG585z96
+QVZrg5+X
+=c/KX
+-----END PGP SIGNATURE-----
+
+--shzvw6gp52lynawk--
