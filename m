@@ -1,82 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796190288;
-	b=tRTo9qokz31cLau9vSoBPxWzwsTHcjk+nzbsrfhuhUQHPyzzZ3jij5RnuzPtRj/Zozhq
-	 pFB6yWhyTTO14qKPelUXxnzTytEHgPXXjIIYRF4zIUKyZwAmplEVF45C7eKpdJog9rADo
-	 F0HgAFJIAMXXp/Pl4SebTJu2/6fw6pO4SQZ0g+euDUxeN37sN4exypR7DNKX44aQGIujm
-	 o3mrBj657ReOzdAczvYJ76Wz107n2SgBi6D1fjZLUtx1eh4i3RvEvG8TsJSSihJOMmS/O
-	 HDMCFGysbg70vanP1Ut0suxuo8h8pGRR/+BM5TtD35Xo8OwJTFZZtHccjnwjwzpyTtg==
+	t=1796190417;
+	b=SI4ATtjuOQYbUrMqyXv7KhShrpp9eSulPxfYAw++KDLjoD6v44l4dXxjq7yCUqdorc/v
+	 H2ck4dlFIfgv4BG/WmtUfCMJgdspUM93zD27ae4e2dr2XPhLRGeRjXLaz3drzfgThisFV
+	 eU9XPJJcrgih6F+B2MoKIj0S5PVTRazqtmo6sOkx3V9giitF2HhohzWBtgNw2256uCvxI
+	 X2xD1Xf0OztiXpcK9uUoCP5bHZkritkJsF6lhdQCj0gt6nOZEEAZwu+iE2BWeSYgRXUEN
+	 gTh92srWxcb42na07qbGfx8VS+4QAJqEoC+IddAk/j85zNEgv5e3lJ0MY/aWWJSj2aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190288;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/SlKX7sAXA5oEdPfxdjNh8tzx0g4f1BwQm4LfWhEJxI=;
-	b=rwva+3Vvb1qnnAzYDimWSnwfIATbB/9TKTvOK91j7e8mHagELx5xyqydWQszXogyEb7a
-	 DErZuJXn8r3E8kwkHi2rth5kDVnym55LhECSs4tlMGuKNs3hflS5X2fCrzezfMlG5i+Ti
-	 GNkqhUOsKKvLC3J32S/Ipw78rFg50zCtFEXk7vSYO8AmE1e9JfugdolmK5vnfWUKfJ+ga
-	 JPmGXmJ+JbSdU1aH9vNQHkYiq+i9LPgtmDcW41Rb8zbAHfQaGey1oMA2LJ42NQlPPVehj
-	 bHH+2lvsHT0OKIXtZqwaTnRmfGMA22y24sPYJXNxz3KlPHaYMI6ZQQvtt5xC9XoPuEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190417;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WzMzgZkwgtUOKvXsrcpN8QvmuMwdydZt3907Ku1m9+M=;
+	b=dCquLUj1Xax32B63OsiKhrDokJF08oSRwopo7Ah3yZKguvYH8/igGIgBrz03chTpQJm8
+	 7c/NOhe7uYG6c4tE3avZbBQFAmulaJYULeJEpYjYNczgaVfP3Vhywikt+HuFC3RX4NzDe
+	 WlvwF04RurKXW/Y5Wgs94SvOQZhgyasXzuC/DdrKxlWc4ELsjHn2f3UJvVGk7b9asjeMo
+	 a3iyUzq9IbbfosSBP19PW6w4s51FAJS0wkEifN7Z/93BnN1KKx+6zMu16hYzoUkXhuIB0
+	 jwBxHwhZrICWBZ866lC5P23Xsgo2XkY/Yatc282vTeALyN7feoeFMlUG2EzV2W0nRdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="pJ+TFI/x";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CV6BgFQl;
+	arc=none smtp.remote-ip=91.218.175.105
+Received: from mta0.migadu.com (out-105.mta0.migadu.com [91.218.175.105])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D4A606A680;
-	Wed,  2 Dec 2026 05:44:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D4A606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFABB606A68A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 05:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFABB606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pJ+TFI/x
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B234aDV1933330;
-	Wed, 2 Dec 2026 05:44:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=/SlKX7
-	sAXA5oEdPfxdjNh8tzx0g4f1BwQm4LfWhEJxI=; b=pJ+TFI/xnUfh7TvB0+3+s/
-	9hSnAjowdM+lAtt4guWMaIazlGAyo63TohiQMKCv/UGVIHiXlJaOFByqIpcyWVBp
-	sE4Dy9E9gMtwOCZUcnCXQCzJuy8qMk3ukawnJf53ranLAmrZ5vbhK5FuirwdmkC1
-	yVArpu2225xNPep+45CKeoRqOYVn/N9prT11JmhI1K0BnZhw/Ax5UwRhGDwy9eJu
-	qnombEBfVJfu7DT187PIlVPAN2k+X3fRjS9x4VbFLCBhEiihmJ18fHf3X9++/JIj
-	CQlz+nQ2adPSZEbUOEmPfqiq4ryN+MlCNG3OLUh32XqCX/LtYIdiJqoblNTwm6tA
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt88tx-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 05:44:42 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2348fF2443159;
-	Wed, 2 Dec 2026 05:44:41 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9ujnkudd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 05:44:41 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B25iehi9699984
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 05:44:40 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7CA8158056;
-	Wed,  2 Dec 2026 05:44:40 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 339EC58052;
-	Wed,  2 Dec 2026 05:44:35 +0000 (GMT)
-Received: from [9.123.8.233] (unknown [9.123.8.233])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 05:44:34 +0000 (GMT)
-Message-ID: <bc163edd-c8e2-4fb9-97c6-1a903b47089f@linux.ibm.com>
-Date: Wed, 2 Dec 2026 11:14:33 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CV6BgFQl
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7RljXyjtzQG6xuR0lSXk2b6Ue52rT/dlC7Vy/gUjVPM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796190412; v=1; x=1796795212;
+ b=CV6BgFQld0cpT1mmeYJZVT3pQ1XCaytBNWLovxRe2kQzNS/DQSj76Q/hsPa7EMSr68KtQH4d
+ bcaWzTw94O8RTZpjiPvXFC/j4RoSC/hRBCEUcsNGwpWB034+78qLGBXcjXmHKkQe7ZmrLW8McqY
+ BKd+Fua8TafVorNRrxaUlUxs=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id ce7d225b4d4545f3;
+	Wed, 02 Dec 2026 05:46:52 +0000
+X-Mizu-Trace-ID: ce7d225b4d4545f3
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 13:46:34 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Andrea Mayer <andrea.mayer@uniroma2.it>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Justin Iurman <justin.iurman@gmail.com>,
+	Stefano Salsano <stefano.salsano@uniroma2.it>,
+	Andrea Mayer <andrea@common-net.org>
+Subject: Re: [PATCH net-next v5 5/5] selftests: seg6: add PSP flavor testing
+ for SRv6 End.X
+Message-ID: <aw-wNnf6Bz0AbFF6@fedora>
+References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
+ <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
+ <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
+ <aw42oTMEOCMvC22o@fedora>
+ <20261202043855.92f9711185e07636c42a669f@uniroma2.it>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,73 +76,145 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/smc: abort old connection when peer reuses RMB
- element
-To: Andrew Stellman <bugs@stellman-greene.com>,
-        "D. Wythe" <alibuda@linux.alibaba.com>,
-        Dust Li <dust.li@linux.alibaba.com>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>
-Cc: Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        Willem de Bruijn <willemb@google.com>, linux-rdma@vger.kernel.org,
-        linux-s390@vger.kernel.org, netdev@vger.kernel.org
-References: <20261129001734.78551-1-bugs@stellman-greene.com>
- <de75d515-59fb-4be4-b523-3ac3d44ce62c@linux.ibm.com>
- <20261201133314.21489-1-bugs@stellman-greene.com>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <20261201133314.21489-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: 11BSa7w6M1V22uG9tEj2nVDnm-sGxRHs
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyMSBTYWx0ZWRfX28HhmSDxeUCY
- fXhD9cgqCFgRSHN83gn8xKwLz7icToja02qRP/3dzelNEeDDp7S5sPhqbeGHojcYjJhnhenvaJr
- 8ArnRJbsJPXg2Cq6P8jAf0WJnsyaQwvAxxm5jnWX1tbZ3HKVSMYLTy+kKxNjjBck+94JsqDcVQ9
- EbQkjkxshTxoP0UWb8CWiCWoekOXYgTV7ntSpnvoOopTT0dWHMJrdPChTlWojbozH0KVIbJ7OC1
- T8fBoinAyvnBuDDNLXFDYNX3Mmu/5QlRlPm+qOnsMofMfBQZLVrhvbHxWePSlBQHruB7Ux/tP4G
- OUqdVeGhsFvD2XU2QAxk5SC24uyWWKbJOpfiRA26wTr+0P3Yz2WhWMaYYReEMHXBGp8e+UjFpx6
- qzY0tEiqQnH1naT8UjkexdX++30BZ2ZoZ1uK60aUfenT0LiVhxFZP7TKH4Mu3hq5jkD9+UqqDLu
- iYU9uzqOGaBB+FGkX/Q==
-X-Proofpoint-GUID: T65XTZfPr_eFONYGYJTz-e9k0H3rFNfl
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyMSBTYWx0ZWRfX+jSyre4l2/F7
- JRTfWriPRLlDDKKWk/DB7vwrCB6X82eqFDtI/7oludkmZLZegcP0oXvaUmrHSul9b8cQvy0Hdel
- kltU1e4Dtsy43vq8Do1SNSkliAoVItk=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0fb04a cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=Ri3cWVyAqSr1hsBQof8A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_01,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020021
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202043855.92f9711185e07636c42a669f@uniroma2.it>
 
-
-
-On 01/12/26 7:03 pm, Andrew Stellman wrote:
-> On Tue, Dec 01, 2026 at 02:09:51PM +0530, Mahanta Jambigi wrote:
->> Can two handshakes deadlock here?
+On Wed, Dec 02, 2026 at 04:38:55AM +0100, Andrea Mayer wrote:
+> > [snip]
+> > > > Hi Andrea, The changelog line is getting extremely long. Please let me
+> > > > know if you'd like me to split this into smaller pieces. Thanks a lot
+> > > > for your kind review.
+> > > 
+> > > To me most of the changes look tied together. The new helpers are
+> > > added for the End.X elements, and without the End.X scenario their
+> > > End.X parts would have no user.
+> > > 
+> > > One part that could be split out is the read back of the route in
+> > > the probe. It also applies to the End probe, which is already in the
+> > > tree, so it could be its own patch, before this one.
+> >
+> > Sorry, which probe do you mean? I didn't get.
 > 
-> Thanks for the careful review. I agree with all of it, and I'd like to
-> withdraw this version.
-> 
-> A follow-up test on my side also found that a connection killed this
-> way keeps its send buffer and RMB marked as in use on the link group,
-> the leak Sashiko flagged. Together with the deadlock you describe and
-> the stall behind smc_client_lgr_pending, I don't have a safe small fix
-> for this version.
-> 
-> I'll wait for "net/smc: fix sock reference leak on abort_work cancel"
-> to land and then look at the asynchronous approach. When I send that,
+> I mean the read back in __test_kernel_supp_or_ksft_skip(), the
+> "route show | grep" after the route is added. It also runs for End,
+> while the End probe in the tree, test_kernel_supp_or_ksft_skip(), adds
+> the route and does not read it back. This was about your question on
+> splitting it into smaller pieces.
 
-This patch is merged into net-next tree.
-https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git/commit/?id=34d30f9e1f2d8cb25c12ae48572143411a6d278b
+Got it, I will split the test_kernel_supp_or_ksft_skip change out, with
+rename the sub-function to check_kernel_support. This could make the new
+patch smaller.
+
+> 
+> > [snip]
+> > > > +	case "${op_type}" in
+> > > > +	"psp")
+> > > > +		sid="${LOCATOR_SERVICE}:${adj}::/32"
+> > > > +		devname="veth-rt-${rt}-${adj}"
+> > > > +		net_prefix="$(get_network_prefix "${rt}" "${adj}")"
+> > > > +		ip -netns "${nsname}" -6 route \
+> > > > +			change unreachable "${sid}" \
+> > > > +			table "${LOCALSID_TABLE_ID}"
+> > > > +		defer ip -netns "${nsname}" -6 route \
+> > > > +			change "${sid}" \
+> > > > +			table "${LOCALSID_TABLE_ID}" \
+> > > > +			via "${net_prefix}::${adj}" dev "${devname}"
+> > > > +		;;
+> > > 
+> > > This case changes the underlay /32 into an unreachable route and
+> > > restores it in the defer. As in the next-csid,psp case below, an
+> > > unreachable route for the exact address, e.g. fcff:4::2af1, would
+> > > leave the underlay /32 as it is. Or am I missing something?
+> >
+> > The psp and next-csid,psp use different unreach route
+> >
+> > psp use fcff:4::/32 or fcff:2::/32
+> > next-csid,,psp use exact route like fcbb:0:42a9:20a9:: or fcbb:0:20a9::
+> >
+> > The previous routing on rt3 for End is
+> > fcff:4::/32 table 90 via fcf0:0:3:4::4 dev veth-rt-3-4
+> >
+> > I changed it to unreachable so End.X doesn't read the nh via it.
+> 
+> I asked if I was missing something on the psp case because the two
+> cases of the same function do it in two different ways, and I was
+> wondering about the reason behind it. In the current setup the /32
+> and the exact route give the same test results, the difference is in
+> the effect: while the End.X tests run, the /32 makes every address under
+> fcff:4::/32 unreachable on rt-3, e.g. fcff:4::e, the End SID of rt-4.
+> The exact route makes only fcff:4::2af1 unreachable, and the underlay
+> /32 stays. For the reasons above, I would have used the exact SID in
+> the psp case too, as you rightly did in the next-csid,psp case.
+
+I see. I will use the exact route.
+
+> 
+> > [snip]
+> > > > +test_kernel_supp_or_ksft_skip End psp
+> > > > +test_kernel_supp_or_ksft_skip End.X psp && HAS_ENDX_PSP=true
+> > > 
+> > > Here the helper exits for End and returns for End.X when the action
+> > > is not supported, but its name says that it skips. In v4 the probe
+> > > was inside this helper, while in v5 it is on its own, in
+> > > __test_kernel_supp_or_ksft_skip(), and returns on every path. Could
+> > > the probe be renamed, for example to check_kernel_support(), and called
+> > > directly by the End.X line, as check_srh_match_support() is? Then the
+> > > helper could always exit when the probe fails, and the test results
+> > > stay the same:
+> > > 
+> > > 	# Exit with ksft_skip when check_kernel_support() fails, e.g. when
+> > > 	# the action with the flavor is not supported.
+> > > 	test_kernel_supp_or_ksft_skip()
+> > > 	{
+> > > 		local action="$1"
+> > > 		local flavor="$2"
+> > > 
+> > > 		if ! check_kernel_support "${action}" "${flavor}"; then
+> > > 			exit "${ksft_skip}"
+> > > 		fi
+> > > 	}
+> > > 	...
+> > > 	test_kernel_supp_or_ksft_skip End psp
+> > > 	if check_kernel_support End.X psp; then
+> > > 		HAS_ENDX_PSP=true
+> > > 	fi
+> >
+> > OK, with this, the End is the only caller of test_kernel_supp_or_ksft_skip().
+> > Maybe let End also calls check_kernel_support and exit directly? e.g.
+> >
+> >  	if ! check_kernel_support End psp; then
+> > 		exit "${ksft_skip}"
+> > 	fi
+> >  	if check_kernel_support End.X psp; then
+> >  		HAS_ENDX_PSP=true
+> >  	fi
+> >
+> > If make it shorter
+> >
+> > ! check_kernel_support End psp && exit "${ksft_skip}"
+> > check_kernel_support End.X psp && HAS_ENDX_PSP=true
+> 
+> In general, I prefer to keep the logic in functions. Here,
+> test_kernel_supp_or_ksft_skip() would stay for End, and the End.X if
+> would go in a small function that sets HAS_ENDX_PSP, as
+> check_srh_match_support() sets HAS_SRH_MATCH:
+> 
+> 	# Set HAS_ENDX_PSP when the kernel supports End.X with the PSP flavor.
+> 	check_endx_psp_support()
+> 	{
+> 		if check_kernel_support End.X psp; then
+> 			HAS_ENDX_PSP=true
+> 		fi
+> 	}
+> 	...
+> 	test_kernel_supp_or_ksft_skip End psp
+> 	check_endx_psp_support
+> 
+> Your if blocks are shorter, and it is a matter of taste. If you prefer
+> them with check_kernel_support() alone, that is fine with me too.
+
+I will keep it with your style.
+
+Thanks
+Hangbin
