@@ -1,80 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215119;
-	b=mOqB5CVyZcvX2HJszvhESKIx/8DrInbvVO+NMDBLnVaex4vQJT4dUhLqyLrrfNv0smK3
-	 1JVIRgcpMGmN1uNISfVgAYwqcMMBNGYlR0OLUtKKfxgKw2ig4tnXMKKtss4xZSIx4ziRk
-	 G/Dl+ofeBDiziRv1vJGx/ViC7Z6+cK/hG9940jS61ZV1BfmMOXvSJCp+OEqwqn9RgfsZk
-	 xkQJVfm+FwDLf9yxPFwTKjSflPMqZ0B0YpfhfpxZv968e4eyXALGtDNJlnL79aOWyqVg+
-	 eng6K/OpO1ZVNUb/+1ZU2cVyKMnwC00VSWe1QiY7YD2KohPgASYDFrY0anyvpngIrNg==
+	t=1796215205;
+	b=wKNOBkQOXmvlPOUqDBGusb4dWhIfdRdDW0ULPMnnmPAiovjfBoyIyHMjXSx34mAeLfrx
+	 pTBBir0MLznnNX4/sO/dM03Yu4vsmmOmHCOSLBAwlaxMeRi2lXbnhijaL/Hu+EbrqTe4B
+	 c5h7VKVgWmACOJmVPa5o9lMDaoeriZwDc7rXZo7f0D8b7YD+rLSaivMtFkzdU2/2t0m32
+	 BEbQx1yolsgk5dhDztzCabKs4AIHlwbPrhFXeByjRy25GiP/B5D44MjY/dYrbT0fty9C3
+	 sUY2r+otQzCo+AWB2sDv36/dEFZtgHBY/FHq1uSxHuPjdWRLx5NuORrX5yZTLfkKypw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215119;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BoA1NPSxzEzvWbaxZOJfuxjSg+1fvOq11oOHqnIBahE=;
-	b=3Zw6RrVSMUM+zs0XK/uuAqAvz41xl9LApJe8H4hd7cfZbrI5tYs37pZKVqL1dQ0yg41W
-	 d8r5+loOnV1OU7dpeb/rjbysWIdN1a0bLpH8oE7hUzswBQ8Tx3QGXczUb9k6aGJ7zsimS
-	 fRa65P8LUxxNFNA8pDrR5tfLljuynV1jUxJrZM70PuzrWJ/Dz3qjUds7DIKMjEqlWQvz9
-	 vUMYRhw5RZX89gJPsXPMDdtSYaZTuA+WhTrn+Zy3LsT1p+5X2h6W3WIIQJp2Ii2RAbpWA
-	 /+PikJI+eefiIBBHZYNo9iJ2MHPLYH95MhxKa2QEWIX76kRk4QIqx0Sj+2Dh0lm4T4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215205;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=9TfxOg/nqP4ZG9Iy+Ppgawyfdbf7fGpKN9Nv8cI8tvI=;
+	b=DnXhntrRoqELUKaUbX2vLCVf8S1dAIeRgAMVO4WsPnSvESNCCciNP9mGT/lCn7jwOSPQ
+	 0bjcv0Ap42boQNFHLSbbFtol+XmXS4UrrLPDPi9+iwOnlpVPdZxuMUEJlr1yiZl3bM0qF
+	 S/k1yrCNi27PUq/PgReDYrvDS/9XEsqqalUo8psB+Z4Z2MdvmeQp1JDoL4a8/8L8uwISM
+	 tUQoTOGtJZ5YSxOZGBG6uLqh/B+8BRh387QKrAvTtJlHexKhCUlYFKm/gbtSJBH1KO88z
+	 yYtpvEwKOBSSOHWhyt2YC0Y01Ue2YW0hNWV/wo+csgaPhDNj+hK9lBPtifl3UlabFtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yHNTmNRj;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yw63Jsbr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8897B606A33D
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 12:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8897B606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBACF606A323;
+	Wed,  2 Dec 2026 12:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yHNTmNRj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796215118; x=1827751118;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=nm6XFW0o1F+F2RL+blbMm0lZzDU/+FENlOatk161uKU=;
-  b=yHNTmNRjEHO66dzCvgPBb/Tm0tCQ8vivwRWZXmmSao9fV7j8xSm+q7gf
-   SSix2kz9fwcneetcnGVt9/YYYxDOG3t0p5yeD4qfJEY5/kzUuq7tIVeIU
-   afA0VQREOjCm4BQ9/+Nj79WSKmBVKka1reysbuBXuiRjAIb6+HXFCfwZE
-   PH201WQnYKP/UiByrjk/NpEbEAGnaemrmTlC294cCDsqnD0xwdoPoTK07
-   LcYNVTNgi6+mFxt5vNotIaHus5N6lzDNpUDZVZm/RYpXKtMk9dyDGRrPG
-   hvyuC08Pi2WrUcLrSlgw9oru/l6xGUIrJdWo+mGY7eeipnCjSxCA4Utwx
-   g==;
-X-CSE-ConnectionGUID: t5Aj7KsgS8aqt1qF0ApZoQ==
-X-CSE-MsgGUID: JpG1EVZjRmi8a28iO65/Ng==
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="66363257"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 05:38:31 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Wed, 2 Dec 2026 05:38:31 -0700
-Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 05:38:28 -0700
-Date: Wed, 2 Dec 2026 13:38:28 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Koral Ilgun <koralilgun@gmail.com>
-CC: Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel
-	<idosch@nvidia.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
-	<horms@kernel.org>, Vladimir Oltean <vladimir.oltean@nxp.com>, Ioana Ciornei
-	<ioana.ciornei@nxp.com>, Andrew Lunn <andrew@lunn.ch>,
-	<bridge@lists.linux.dev>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH net] net: bridge: switchdev: clear the hwdom of a port
- that stops the offload
-Message-ID: <20261202123828.3dcba7xv7hah56yz@DEN-DL-M70577.microsemi.net>
-References: <20261124011639.990261-1-koralilgun@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yw63Jsbr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C3AA1F0089A;
+	Wed,  2 Dec 2026 12:40:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796215205;
+	bh=9TfxOg/nqP4ZG9Iy+Ppgawyfdbf7fGpKN9Nv8cI8tvI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Yw63JsbraO0xX6OQif70h2/Kv/gW7aDWLAt2ORnRrzYhYIA530zoEbTrxzQPc6cqj
+	 lQYwdFuLCZOnOA4LXVs1y4Fka448nE6wsE8Gwvt/qenm1ntxdBcSBYz5qrRAmswjOh
+	 9ouePdcoct7v8YYtvga9SlrhYwv22r0SWPUlrAtNrdatLOaxJDGdWxO0KJCnmazrrU
+	 GYteLOeMV2YNqRDdTbPDICdDsQsG1r+PNf4SROkQ+J1WJ+m48qmYVt9YU56ciQ6zwt
+	 VwM1vIQ2tfK/fr+z/1ObwlMRiR76hM9EYqrE1SiwlP9e4yMT5+myNI/K3AQTuaGHro
+	 T0neJYPRgiDcw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346843808235;
+	Wed,  2 Dec 2026 12:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,243 +53,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261124011639.990261-1-koralilgun@gmail.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] net: fix xfrm_state refcount underflow and leak in
+ skb_ext COW
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179621520400.1432519.15947767262810728462.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 12:40:04 +0000
+References: <20261125020718.261041-1-bsdhenrymartin@gmail.com>
+In-Reply-To: <20261125020718.261041-1-bsdhenrymartin@gmail.com>
+To: Henry Martin <bsdhenrymartin@gmail.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, fw@strlen.de, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, horms@kernel.org, netdev@vger.kernel.org,
+ security@kernel.org, stable@vger.kernel.org
 
-Hi Koral,
+Hello:
 
-> From: Koral Ilgun <koral.ilgun@adtran.com>
-> 
-> A switchdev driver can stop the offload of a bridge port while the port
-> stays in the bridge. DSA does this when the last switch port leaves a
-> LAG that stays a bridge port. nbp_switchdev_del() then keeps the hwdom
-> of the port, and nbp_switchdev_hwdom_put() finds the port itself in the
-> port list, so the hwdom also stays busy. If the other ports with that
-> hwdom leave the bridge before the port, nothing releases the hwdom.
-> dsa_port_change_conduit() leaves a port in the same state when its new
-> offload fails.
-> 
-> After BR_HWDOM_MAX - 1 such leaks, nbp_switchdev_hwdom_set() returns
-> -EBUSY for a port that needs a new hwdom, so the first port of a switch
-> cannot join the bridge. While the stale hwdom stays,
-> nbp_switchdev_allowed_egress() also refuses the port for each frame that
-> another port of the switch forwarded in hardware, although the switch no
-> longer forwards to the port.
-> 
-> Clear the hwdom when the last offload of the port stops. Make
-> nbp_switchdev_hwdom_set() skip a port without a hwdom, so that a port
-> does not take hwdom 0 from itself or from another port that stopped the
-> offload. The skip also fixes a LAG that is already a bridge port when
-> its first switch port joins: nbp_switchdev_hwdom_set() can find the LAG
-> itself in the list and give it hwdom 0. The bridge then refuses each port
-> without a hwdom for a frame from the LAG with offload_fwd_mark, and a
-> later port of the same switch copies hwdom 0.
-> 
-> During a LAG leave, the LAG now has no hwdom from
-> dsa_port_pre_lag_leave() until dsa_port_lag_leave(), while the switch
-> still forwards to the leaving port. A frame that the switch already
-> forwarded can then also go out through the LAG. The window lasts for
-> one RTNL operation.
-> 
-> The forwarding path reads the hwdom under RCU only, and
-> nbp_switchdev_del() clears the hwdom before BR_TX_FWD_OFFLOAD. A reader
-> can now see the flag with hwdom 0, and would then mark the frame for TX
-> forwarding offload to a port that stopped the offload, or set bit 0 of
-> fwd_hwdoms. Replace nbp_switchdev_can_offload_tx_fwd() with
-> nbp_switchdev_tx_fwd_hwdom(), which reads the hwdom once and returns 0
-> for a port without one, so that each caller uses the value of one read.
-> 
-> The fault was first seen on a downstream kernel. An out-of-tree DSA
-> feature there stops the offload of an isolated bridge port while the
-> port stays in the bridge, and frames to that port were lost. Mainline
-> has no such feature. An AI code review agent then read the mainline
-> source and found that the LAG case above reaches the same state.
-> 
-> Only the hwdom leak was reproduced on mainline. The egress refusal, the
-> self match in nbp_switchdev_hwdom_set() and the reader race come from a
-> read of the source.
-> 
-> The leak was reproduced in a VM on dsa_loop, with a local change that
-> adds empty port_lag_join and port_lag_leave ops to dsa_loop:
-> 
->   ip link add br0 type bridge
->   for i in $(seq 70); do
->     ip link add bond1 type bond mode balance-xor
->     ip link set bond1 master br0
->     ip link set lan2 master br0 || break
->     ip link set lan1 down; ip link set lan1 master bond1
->     ip link set lan2 nomaster; ip link set lan1 nomaster
->     ip link del bond1
->   done
-> 
-> Without the fix, the join of lan2 fails with EBUSY in round 64. With
-> the fix, all 70 rounds pass. No kernel selftest ran, and no frame
-> went through the bridge in the test.
-> 
-> This patch was prepared with Claude Code (Anthropic). It wrote the
-> code change, this changelog and the reproducer, and ran the tests in
-> the VM, under my direction; a separate model instance reviewed the
-> patch. I reviewed the result and checked the test output.
-> 
-> Fixes: 2f5dc00f7a3e ("net: bridge: switchdev: let drivers inform which bridge ports are offloaded")
-> Signed-off-by: Koral Ilgun <koral.ilgun@adtran.com>
-> ---
-> Test: net/main 5677cf0e039b plus the dsa_loop change named above,
-> x86_64 in QEMU (TCG), dsa_loop with tag protocol none. Without the fix
-> the join fails in round 64; with the fix all 70 rounds pass, with no
-> WARNING or BUG in the log. W=1 builds of net/bridge/ with
-> allmodconfig, allyesconfig and an x86_64_defconfig-based config, and
-> sparse (C=2), show no new warnings. net/bridge and net/dsa did not
-> change between the tested base and 639a75a3539f.
-> 
-> Not tested: a frame through the bridge, so also the egress refusal,
-> the TX forwarding offload path (mv88e6xxx, tag_8021q) and the LAG
-> leave window; dsa_port_change_conduit(); other drivers that call
-> switchdev_bridge_port_unoffload() (mlxsw, ocelot, lan966x, prestera,
-> dpaa2-switch, sparx5, rocker, am65-cpsw-nuss, cpsw_new); team; the
-> kernel selftests; lockdep, KASAN and KCSAN.
-> 
-> nbp_switchdev_frame_mark() and nbp_switchdev_allowed_egress() keep
-> plain reads of p->hwdom: each mix of the old and the new hwdom gives
-> the result of one of the two states.
-> 
-> Stable: the patch does not apply before v7.2, because of f76ae12b6ba3
-> ("net: bridge: use atomic ops to read/change p->flags (III)"). Older
-> trees need a backport of the first hunk.
-> 
->  net/bridge/br_switchdev.c | 56 ++++++++++++++++++++++++++++-----------
->  1 file changed, 40 insertions(+), 16 deletions(-)
-> 
-> diff --git a/net/bridge/br_switchdev.c b/net/bridge/br_switchdev.c
-> index 10f3aea6a1f8..7b368fa82f76 100644
-> --- a/net/bridge/br_switchdev.c
-> +++ b/net/bridge/br_switchdev.c
-> @@ -11,17 +11,33 @@
->  
->  static struct static_key_false br_switchdev_tx_fwd_offload;
->  
-> -static bool nbp_switchdev_can_offload_tx_fwd(const struct net_bridge_port *p,
-> -					     const struct sk_buff *skb)
-> +/*
-> + * Returns the hwdom of the egress port if the frame can use TX forwarding
-> + * offload to it, or 0.
-> + */
-> +static int nbp_switchdev_tx_fwd_hwdom(const struct net_bridge_port *p,
-> +				      const struct sk_buff *skb)
->  {
-> +	int hwdom;
-> +
->  	if (!static_branch_unlikely(&br_switchdev_tx_fwd_offload))
-> -		return false;
-> +		return 0;
->  
->  	if (br_multicast_igmp_type(skb))
-> -		return false;
-> +		return 0;
-> +
-> +	if (!test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags))
-> +		return 0;
-> +
-> +	/*
-> +	 * nbp_switchdev_del() clears the hwdom before the flag, while the
-> +	 * port can stay in the bridge.
-> +	 */
-> +	hwdom = READ_ONCE(p->hwdom);
-> +	if (hwdom == BR_INPUT_SKB_CB(skb)->src_hwdom)
-> +		return 0;
->  
-> -	return test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags) &&
-> -	       (p->hwdom != BR_INPUT_SKB_CB(skb)->src_hwdom);
-> +	return hwdom;
->  }
->  
->  bool br_switchdev_frame_uses_tx_fwd_offload(struct sk_buff *skb)
-> @@ -41,7 +57,7 @@ void br_switchdev_frame_set_offload_fwd_mark(struct sk_buff *skb)
->  void nbp_switchdev_frame_mark_tx_fwd_offload(const struct net_bridge_port *p,
->  					     struct sk_buff *skb)
->  {
-> -	if (nbp_switchdev_can_offload_tx_fwd(p, skb))
-> +	if (nbp_switchdev_tx_fwd_hwdom(p, skb))
->  		BR_INPUT_SKB_CB(skb)->tx_fwd_offload = true;
->  }
->  
-> @@ -53,8 +69,10 @@ void nbp_switchdev_frame_mark_tx_fwd_offload(const struct net_bridge_port *p,
->  void nbp_switchdev_frame_mark_tx_fwd_to_hwdom(const struct net_bridge_port *p,
->  					      struct sk_buff *skb)
->  {
-> -	if (nbp_switchdev_can_offload_tx_fwd(p, skb))
-> -		set_bit(p->hwdom, &BR_INPUT_SKB_CB(skb)->fwd_hwdoms);
-> +	int hwdom = nbp_switchdev_tx_fwd_hwdom(p, skb);
-> +
-> +	if (hwdom)
-> +		set_bit(hwdom, &BR_INPUT_SKB_CB(skb)->fwd_hwdoms);
->  }
->  
->  void nbp_switchdev_frame_mark(const struct net_bridge_port *p,
-> @@ -221,10 +239,14 @@ static int nbp_switchdev_hwdom_set(struct net_bridge_port *joining)
->  	struct net_bridge_port *p;
->  	int hwdom;
->  
-> -	/* joining is yet to be added to the port list. */
-> +	/*
-> +	 * joining can already be in the port list, and so can another port
-> +	 * that stopped the offload but stays a member. Both have no hwdom.
-> +	 */
->  	list_for_each_entry(p, &br->port_list, list) {
-> -		if (netdev_phys_item_id_same(&joining->ppid, &p->ppid)) {
-> -			joining->hwdom = p->hwdom;
-> +		if (p->hwdom &&
-> +		    netdev_phys_item_id_same(&joining->ppid, &p->ppid)) {
-> +			WRITE_ONCE(joining->hwdom, p->hwdom);
->  			return 0;
->  		}
->  	}
-> @@ -234,7 +256,7 @@ static int nbp_switchdev_hwdom_set(struct net_bridge_port *joining)
->  		return -EBUSY;
->  
->  	set_bit(hwdom, &br->busy_hwdoms);
-> -	joining->hwdom = hwdom;
-> +	WRITE_ONCE(joining->hwdom, hwdom);
->  	return 0;
->  }
->  
-> @@ -243,9 +265,9 @@ static void nbp_switchdev_hwdom_put(struct net_bridge_port *leaving)
->  	struct net_bridge *br = leaving->br;
->  	struct net_bridge_port *p;
->  
-> -	/* leaving is no longer in the port list. */
-> +	/* leaving is still in the port list if it stays a member. */
->  	list_for_each_entry(p, &br->port_list, list) {
-> -		if (p->hwdom == leaving->hwdom)
-> +		if (p != leaving && p->hwdom == leaving->hwdom)
->  			return;
->  	}
->  
-> @@ -304,8 +326,10 @@ static void nbp_switchdev_del(struct net_bridge_port *p)
->  	if (p->offload_count)
->  		return;
->  
-> -	if (p->hwdom)
-> +	if (p->hwdom) {
->  		nbp_switchdev_hwdom_put(p);
-> +		WRITE_ONCE(p->hwdom, 0);
-> +	}
->  
->  	if (test_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags)) {
->  		clear_bit(BR_TX_FWD_OFFLOAD_BIT, &p->flags);
-> 
-> base-commit: 639a75a3539f621e4437ffeec7ab51bf8a1fb170
-> -- 
-> 2.43.0
->
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-This fix caught my attention as I am preparing a LAG series for
-sparx5/lan969x. The issue reproduces on lan969x and is gone with the
-fix.
+On Wed, 25 Nov 2026 10:07:17 +0800 you wrote:
+> skb_ext_maybe_cow() re-acquires the SEC_PATH xfrm_state references for a
+> copied extension chunk, gated on the source skb's active bit, while the
+> release side (__skb_ext_put()) is gated on the chunk's
+> offset[SEC_PATH].
+> 
+> __skb_ext_del(SKB_EXT_SEC_PATH) on a shared chunk (refcnt > 1) only
+> clears the skb's active bit: the chunk keeps offset[SEC_PATH] and
+> sp->len, because the remaining sharers still use them.  A later
+> skb_ext_add() COWs such a chunk; the copy carries the SEC_PATH data, but
+> with the active bit clear no references are taken for it.  When the copy
+> is freed, __skb_ext_put() puts sp->len references that were never
+> acquired, underflowing the refcount of every xfrm_state in the sec_path.
+> The state is destroyed while still hashed in the SAD and is dereferenced
+> by later packet input.  On v7.4-rc4, as an unprivileged user:
+> 
+> [...]
 
-Sashiko flagged a few issues. One of them is a new bug that lan966x can
-hit, but it would take real effort to trigger. Still, it looks like a
-cheap fix.
+Here is the summary with links:
+  - [net,v3] net: fix xfrm_state refcount underflow and leak in skb_ext COW
+    https://git.kernel.org/netdev/net/c/0f48b1d42710
 
-/Daniel
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
