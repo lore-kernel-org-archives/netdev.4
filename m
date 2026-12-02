@@ -1,87 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233850;
-	b=yDWFNGEFo2eddvJ4djB/7dW4yaahBDjlU0dI1M6j5QnjJt9mGZ52MDyPvL/ScfKRhChh
-	 K4UqUbRs/ZtlhrJyXxnIK5ea+p3xUpmslc0Lx4LYGT9sYDutRuvLnXsfJlGJoGhv3pq9t
-	 bgpOw/ZFAKn+xEUCI9xKp4VzfnowrpG8zpWF6ic1rd75hmWbyZgtP0Q5klbKUN+WJOimE
-	 EmRYIv/4Bv2AwZyegNVt6HLhuQm9eOp0f2nghCmBY6990v4ZjNny9I/OBm1VKt32+kvJf
-	 GP6izez2O5+rUGYKftjJMfUkQVty68aQrjBlD8Mo9tj5egQrbycGYtJ0KR+8x/XDKCA==
+	t=1796234084;
+	b=V1Z0eUCAJ1PeI3ukEbToiwlBYLeP80GujrW2rgHlhduLIQQB2YAlfA7ZjS0S+yjvAy/a
+	 ylFw4f4nLefvgm2OGpWx5TX5V/YouzYBW1jizSI7NO46ElUjXEo5JiKmEo4kE6o2tIn2R
+	 dHffD0YRVZAjT+A4kVzCFYjG5A++yjcKyR08v5VCR6jHKsChrlYyHl+VDeXTtOA21l0KI
+	 FAtL5jDeQmmvE7dz52oVfLhBO57JzwhxCRAQa63DNI6BPe7QkFQWC7HBHUXZAwIHdJw7/
+	 hORQuPJlA24h3FWnpNbyk4vsZIFN/e9mcZWQDN9x7Xy0yhNhsSQxExT4+4nq9JA7f4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233850;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BwKNt6NbjQCGcD/b2mI1N8YOv8fi8CprdHVWTa/CDko=;
-	b=fnolWLL28gndKW2/c2dxCE0HM5/AB7EB6AJCeEIlGORILHPuUg9SNN0dk/P/lKucNMr4
-	 jSY+VbBLU64ss5MjmNv6DzUAA/wLEFHSd3aNORs3gLFqWH+sojbzoORHJwdjM92gZXpQX
-	 /xwRO65RMIn7/6lFHjCEZ6YDMSR1CebdMYvtUYKcsdod8nvfnoLx92SsHuSYGRQdiiyWG
-	 +u1N9DGiAxADbv+xiwKzjJEwvqWsMXBnvOoNfwW46zy8hMjtNHmwT/jSQYPgGc+7fme/M
-	 YUoiMGb8FssBrQt3gc7LVaRcjBAAUhdab8qYPLGNhYTMDoW17q7L7twjAtvUFkHgKfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234084;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uddVSSRcUYfpg5rBx8PmYMsyRinOnDtgs2k2L7s6sxU=;
+	b=IUWgv8tws51pQ4tf2lz9LSNX6zKFAN1UUKu0nEx3RDUOy0voSNke94npQfdL/OZ5BG0C
+	 yMT/ju0Aonpgp3uzUK2PkGeMfpIyzW8AYeLCeVCJfMFd40+ve09XZ7DK+LoztSGu/Iajx
+	 J+6HlEVm31uPZ33lwyeLaR06EyAkOdxrNowmOL13mkQ88ZP5jaYA/54KQy50DND0jsg3C
+	 kliRJHlrsmZfhUdhk6j096rglDLI0+v/Eyhmb4sXN+q45q3DTfXqFbknh+I33YyRSCOXO
+	 R98R+zCkSXr9z8k9vHcsTy8/oaM/c6cTyAxjXns45Tzs0xw/v0K9w85C8l8wRa4u6Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPa9dOpB;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A1FJ3FBL;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rQEmhLdT;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0478D606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 17:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0478D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 370D7606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 17:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 370D7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPa9dOpB
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c4395d31228so2346823666b.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 09:50:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A1FJ3FBL;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rQEmhLdT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796234083;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uddVSSRcUYfpg5rBx8PmYMsyRinOnDtgs2k2L7s6sxU=;
+	b=A1FJ3FBLAhU2DWR/cleAjw23MPDE88oA4UaY5W+z6QYidzoD3xBiSkQoazULire4Bbdz0l
+	t1z+xen77PmkUnbNjXJ2MJfTQfdSRblxcnh9urqTWXzq/LqDI7+W21ZWfXwLb/fJUbmEQC
+	s5Skw8XIRFmNahjNgrTmfxSNPITUBrk=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-634-VJyHx0RnN0GERzTSw6zOAA-1; Wed, 2 Dec 2026 17:54:40 +0000
+X-MC-Unique: VJyHx0RnN0GERzTSw6zOAA-1
+X-Mimecast-MFC-AGG-ID: VJyHx0RnN0GERzTSw6zOAA_1796234079
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb67b2c00cso404265e9.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 09:54:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796233848; x=1796838648; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796234079; x=1796838879; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BwKNt6NbjQCGcD/b2mI1N8YOv8fi8CprdHVWTa/CDko=;
-        b=hPa9dOpBcOs+wybj5dSvVCX3wmIEvJTB6ey63XA1MlPJinYVPLZ//AvXZovTmCMtKe
-         gDXEuJYxaPsRnqoPdA9aD6/gmAXhnlzhmOEV+atCndYbCsHKAAVNPBY+T/0yckc1h94B
-         c4Ij07ywvXwa35m8c6k07DYxTiUkBUUGoCNc4CfmXp+DvsBo8pmGeSrKrvvvSNnJSBF6
-         xJNp0OAcsR+o1Nc3n4NuEk0fJd8u5ShmlN6/ixDN/TwkYBZGV7pfLxaEelh6Ss4470hK
-         eTqO9axQtu9JwYXEFfGEbAYzi2L3DQBp+amHC+pMa8Vb6xI751ccJPWaOfPdcjkexTAU
-         R9iA==
+        bh=uddVSSRcUYfpg5rBx8PmYMsyRinOnDtgs2k2L7s6sxU=;
+        b=rQEmhLdTs9jVrbCvBujTakkZC3lrtejyM8Rgultd7BrODueSpqiyeGe1yTPZtEQhF3
+         73D7oNTKrlTVkbSXOMRm7sVtxxgzhAgQkjs6e429nRVZtIyfWL0MYS4b1EV+/V+XU/x6
+         Pqk3JgY92Q7qxnKu7wqJX5WwB1WPQI30xNvHgNqYQXi0Qiv4RJIC0jcUXuBQPJH83fd1
+         QCWMo24zyoSfu7oFORihAsfwm1eJnew/87k3erkE237n36HlafORn5hldrmDnnq+rrGi
+         jPQfMiuBhsLd3ZGFm4QZWaUnVxy5/WL3MgbJPr5HIFG0xB24zArElnI2oht7NW77rSUR
+         YcQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233848; x=1796838648;
+        d=1e100.net; s=20260707; t=1796234079; x=1796838879;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BwKNt6NbjQCGcD/b2mI1N8YOv8fi8CprdHVWTa/CDko=;
-        b=qXdzB+MVGM0DNmoeVcSm28vSMT9uuX4eshJPFDLT22zcPkFSHcSVfTq1Y5XFKfO7F+
-         pVnlX9eUi6czVQqUJgdvzFICG4evshfgohizdGUSpWbY2uDM1dOqhmwufUxApHORztey
-         QpMzHv+VubU8ejwDjGYEAHXuw7X9FlVvrBDVLsx4JcmIzss+7ExOLrJnaSf6SeDoYWNs
-         I9X7XkbdyZaePlb4PO5nFQVRnGfUl6ny7HfFxfgQP/qzVuoqSXlgy1AJ9eNlOA7z6cPG
-         Zh6HjCWGTLAKe3c62o97cb+2fq/YKKCHmWnEux5Lqa+3raH8F8JnmCkPGko8YYag2DNS
-         a0xQ==
-X-Gm-Message-State: APuU4Z/iiybxZ2IKoXAjKDrF1x9Op6DuSmfCVQk6Kv7cMgRYgxnD6GTj
-	v4wxcaabcBXEk4WpjEBaOQPM73UE8ew3Bz59/qHXZsMW/1y9BaEkKFO6
-X-Gm-Gg: AZFdTZfSE1+leKMW6DRJ75EZxiTaVPVX9OsNfrh9gy45nVwrIAoD3TGndMdw854Osz2
-	rEO6w+J/RPrf9AHfmO7wRShelPN8dPQ2nZclN4DkkQWuo1i8ihqNSBIW735DJ6s2tuJkByrH2fN
-	FiiUQNXSSXlxKAu2eVOLTErIt6dQjbR6z9UivZd7KLlwgwMH/8tmF9m/GUqLTH90MJhPDZkEU9S
-	J4gXznoXCpkSKySBs87LP5IvC6Ljf4Pffv4ICUKrJnNqBjMxob3/6dxJOXZE9NU188h0XxqCEOS
-	VlrlbEP03iggvx/yHDQNjN0+XUZOCRxyeoOcdc5H2A22VIGOOzKH7AmOp+T9q7X8thhInRK74OY
-	DjGpPOXj7jeP7qLV3hhl7XLXPGV+mDnB7Hyf2JzIzw3f2YJyiAyOgSpx6Do0nxqXNaF9KKcKI1o
-	5XccypqKgMKyf2YfvY7aoSH1SytDv4NilbHAl9xE2RmznvIKo9gftBAZx4jy7PL8HYrOAB60VBU
-	XcOUn9unibsnB83SCkjHF/Ranmrs/MbK5DLjkjtqzy3y9loByW01aajtQni0tucMD7rAyk0aJh6
-	MO4ihayT9WWKNV2hjFeuUrkeQSarUITQ9CX+EPKU7u04VsCAIlr+sQbNdPa72qSjveE14ScfocY
-	TOJ0=
-X-Received: by 2002:a17:907:d02:b0:c51:558c:7654 with SMTP id a640c23a62f3a-c51558cefc9mr3450301666b.7.1796233848127;
-        Wed, 02 Dec 2026 09:50:48 -0800 (PST)
-Received: from ?IPV6:2a02:a03f:a75e:9a00:3ec:6081:8381:79fc? ([2a02:a03f:a75e:9a00:3ec:6081:8381:79fc])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea3537sm1330196866b.36.2026.12.02.09.50.47
+        bh=uddVSSRcUYfpg5rBx8PmYMsyRinOnDtgs2k2L7s6sxU=;
+        b=lmDtR+u3t1/oV5vtoJDSDj/2eiPcTCSqWr9TUYAiiWvAN8P6e/LENWOcfHWfUhBXDl
+         nABncWRgYJr/hy+8+hh8fiyO/DIqi3ypeZ1aXI0pzk6ueXNT7eJZq2LX+hojZlBtOpmz
+         i5i2w+xk9OK394vg05z9H2V4gHKJ+3k8uG3Gv7Eivr1IN2DidD1HtXJEfVDdULY2OXXh
+         vOP1ouvUbDECsSN+iodqMqb2cUkbO8eZrozVLzSkhvxuf4zdLOPhaWzwaLb0HNKnRd8F
+         vaKLiB+cjLyFIOW9px2Giq+ZKE0KITlBPVthcg7nf7OSDkdQq4EsgOXswlh1ciL9H+Fg
+         S1Sw==
+X-Forwarded-Encrypted: i=1; AL+hErHaXO/8TxeA+vERXzz3Pzk+4ZPxxTOviW9qMK/mPMxMXDrMLihY3j6hXdINEe+SxdfcPXpfJOM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8btlLxc5SEw6xC1aGuLC94SU2RfXsylCQOYf9BRjMOjioJay7q
+	SSrJedvz/GcwWo7V6dg9zUtbhehdu3CKybfVJzIZzHxgz8XCkVYYzA2Cg5MUhlfovPRg0lfGjuJ
+	dAQQzzmVCpQpdJ6ZPTUAoVcEWvAg7yLbp1JugTBmSKVPhsrUtpeuQY+XObw==
+X-Gm-Gg: AZFdTZfFhoSSdV/MxjRrZX+dQA/vKvyMI7bDGcuWhNNksea08LGnuiH7iJLPdqjs6ln
+	+0la8oGvusR3tzf8uImmXppSYaMk1/iyXKdbz837+UaT3gP81shEfXwSKkGVipbWs8TO/XSH9TB
+	rIHs5L/rta9lJ2CgjBTO63bJVbLcwEPkoT7kBkk78MQOyk40HyiwZK948AnQJguT7v83OTkFToW
+	yMHPL2hw5qQ7W4pW8YzWS8sPhxHCHb+I4BM2qsWAcp92tiEO1+7paRxtAOUm+/y/jjnPE65SWmw
+	A4Mrv6ZnEE35nYQvwDQvqGU2VgR270/cRRoCQEbzYdG6FH7z6VP9P7u6UrlfLtKrSygw1GykTju
+	4QWKd0FjMy7X1scT1psnb29Yf8/ZSAkjXd5fJESvR1HUI0bV6yOBFrlbC/6wbB0qHrL56csatDM
+	rLCFhZPpWrOdsInE1vlay9fzyWhIxCUGO0p4qOTwC7lRo=
+X-Received: by 2002:a05:600c:4504:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bb887fc396mr822970965e9.3.1796234079351;
+        Wed, 02 Dec 2026 09:54:39 -0800 (PST)
+X-Received: by 2002:a05:600c:4504:b0:4b4:a551:681a with SMTP id 5b1f17b1804b1-4bb887fc396mr822970595e9.3.1796234078865;
+        Wed, 02 Dec 2026 09:54:38 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm408017655e9.0.2026.12.02.09.54.37
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 09:50:47 -0800 (PST)
-Message-ID: <0315fe49-6ba9-4d85-8719-5ae49b982e3b@gmail.com>
-Date: Wed, 2 Dec 2026 18:50:47 +0100
+        Wed, 02 Dec 2026 09:54:38 -0800 (PST)
+Message-ID: <677b5e17-01e1-4321-9c24-ad222ebe48bb@redhat.com>
+Date: Wed, 2 Dec 2026 18:54:37 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,96 +113,76 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] seg6: check segments_left in the pulled SRH to fix
- an out-of-bounds read
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>,
- Andrea Mayer <andrea.mayer@uniroma2.it>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
- Hangbin Liu <hangbin.liu@linux.dev>, Gabriel Goller <g.goller@proxmox.com>,
- David Ahern <dsahern@kernel.org>,
- Julien Massonneau <julien.massonneau@6wind.com>
-References: <20261202063404.6809-1-juanagusnicco@gmail.com>
+Subject: Re: [PATCH net] tcp: fix spurious RST when SYN_RECV race is lost
+To: Jiayuan Chen <jiayuan.chen@linux.dev>, xxx@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261125124653.289409-1-jiayuan.chen@linux.dev>
 Content-Language: en-US
-From: Justin Iurman <justin.iurman@gmail.com>
-In-Reply-To: <20261202063404.6809-1-juanagusnicco@gmail.com>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261125124653.289409-1-jiayuan.chen@linux.dev>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-
-On 12/2/26 07:34, Juan Agustin Niccolini wrote:
-> get_and_validate_srh() relies on ipv6_find_hdr() and IP6_FH_F_SKIP_RH
-> to ignore a routing header whose segments_left is 0. ipv6_find_hdr()
-> reads the field where the packet data is, which can be a page
-> fragment. seg6_get_srh() then pulls the header into the linear area,
-> and nothing checks the field in that copy.
+On 11/25/26 13:46, Jiayuan Chen wrote:
+> When the last ACK of 3WHS and the first data packet are processed on
+> different cpus, both can find the same req. The winner creates the
+> child and adds it to the accept queue. If this makes the accept queue
+> full, syn_recv_sock() fails for the loser and tcp_check_req() sends a
+> RST when tcp_abort_on_overflow is set. Only after that it finds the
+> req was stolen, and the packet is fed to the child.
 > 
-> A sender that can still write to the fragment, as with an AF_PACKET TX
-> ring, can change the field from 1 to 0 between the two reads.
-> advance_nextseg() then decrements it to 255 and copies
-> srh->segments[255] into the IPv6 destination address, an out-of-bounds
-> read 4088 bytes past the start of the SRH:
+> The client gets a RST for a connection the server has accepted, and
+> the server application can even read the data.
 > 
->    BUG: KASAN: slab-out-of-bounds in advance_nextseg+0x2a7/0x2b0
->    Read of size 16 at addr ff110000128e9030 by task seg6_sl_race/289
+> Drop the req first, and do not send the RST if another cpu already
+> took it.
 > 
-> An unprivileged user can trigger this from a user and network
-> namespace, with a seg6local End route and a TX ring on loopback. The
-> 16 bytes are returned in the ICMPv6 error sent for the new destination
-> address: a kernel heap memory disclosure.
-> 
-> get_and_validate_srh() used to check the pulled header. Commit
-> fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to
-> 0") replaced that check with the lookup flag.
-> 
-> Fix this by checking segments_left in the pulled header again. The
-> other SRH fields are already validated there, by seg6_validate_srh().
-> A header that the lookup skips is still skipped, so a packet with a
-> second SRH is handled as before.
-> 
-> Fixes: fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to 0")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-> Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 > ---
-> v2:
-> - add a comment above the check (Gabriel Goller)
-> - say that the other SRH fields are validated in the pulled header
->    (question from Hangbin Liu)
-> - add Gabriel's Reviewed-by tag
-> v1: https://lore.kernel.org/netdev/20261130031647.45247-1-juanagusnicco@gmail.com/
+>   net/ipv4/tcp_minisocks.c | 14 +++++++-------
+>   1 file changed, 7 insertions(+), 7 deletions(-)
 > 
-> Reproducer: github.com/AgusNicco/seg6local-oob-read/blob/main/seg6_sl_race.c
-> 
-> The code is unchanged since v1, which was tested on mainline
-> f4585067150b (same seg6_local.c as net) with KASAN: the reproducer gets
-> the report above on 100 of 100 runs as an unprivileged user, and on
-> none of 20 with the patch, with about 300,000 frames sent in each of
-> those runs. The repository above also has the full KASAN report.
-> 
->   net/ipv6/seg6_local.c | 7 +++++++
->   1 file changed, 7 insertions(+)
-> 
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index 82207da08dfd..27157a4456b5 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-> @@ -235,6 +235,13 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
->   	if (!srh)
->   		return NULL;
+> diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
+> index a05bb02e204c..934012cdac27 100644
+> --- a/net/ipv4/tcp_minisocks.c
+> +++ b/net/ipv4/tcp_minisocks.c
+> @@ -962,6 +962,13 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+>   	}
 >   
-> +	/* IP6_FH_F_SKIP_RH makes ipv6_find_hdr() check segments_left in place,
-> +	 * possibly in a page fragment that the sender can still write to.
-> +	 * Check it again now that the SRH is in the linear area.
-> +	 */
-> +	if (srh->segments_left == 0)
-> +		return NULL;
-> +
->   #ifdef CONFIG_IPV6_SEG6_HMAC
->   	if (!seg6_hmac_validate_skb(skb, srh))
->   		return NULL;
+>   embryonic_reset:
+> +	if (!fastopen) {
+> +		if (!inet_csk_reqsk_queue_drop(req->rsk_listener, req)) {
+> +			*req_stolen = true;
+> +			return NULL;
+> +		}
+> +		__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
+> +	}
+>   	if (!(flg & TCP_FLAG_RST)) {
+>   		/* Received a bad SYN pkt - for TFO We try not to reset
+>   		 * the local connection unless it's really necessary to
+> @@ -973,13 +980,6 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+>   		reqsk_fastopen_remove(sk, req, true);
+>   		tcp_reset(sk, skb);
+>   	}
+> -	if (!fastopen) {
+> -		bool unlinked = inet_csk_reqsk_queue_drop(req->rsk_listener, req);
+> -
+> -		if (unlinked)
+> -			__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
+> -		*req_stolen = !unlinked;
+> -	}
+>   	return NULL;
+>   }
 
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+@Kuniyuki, @Neal: could you please have a look here?
+
+Thanks!
+
+Paolo
+
+
