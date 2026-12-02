@@ -1,103 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212403;
-	b=tkRB+e/jVM20g7z6JHCzWDWRp7DOI4FBrEi5BLVhT/QVhLHimbzIZWwgUkIbTA226Prb
-	 MErW3Xsg8dTySQ9ur4bmAZqBMmomT4F1K5AXabQnTJ4rY8StoGVTj0D7wkg4WgJV0wa5B
-	 8P7sG9kqm9cHZaPJvI3x6uVoUYxHyBFi3S65/SwX184QNizijGTHaoSAR2VjcyutPLoKM
-	 7T6D76MMYvDH0vLJ7iV7IueIh9C3zkZ0wgqxX2jnO2ats8DwJgJQXFVVT1OfLYU2f8ggk
-	 b2tJGRB04OhN7wXrFAkcwJSlxQY2oEHQmq+32V1dPnit+ONIeDdwHoTW91chdg7vkHw==
+	t=1796212553;
+	b=LrbP4z2Xu+gjBt2jZ/ahU9TuUeW7A+EwvkyoA0FN1RYF10gGW0R8tkgDbWWi3d/z5JDl
+	 97Z2kz7sleevCgNTOaKjQD8czGgNrzeLSMtPI5hq2+WpoujbvxDjbqVcUjMSeTOARaWuw
+	 q9Xjr/XbGiYXGFOW55F0f0yOZ3Rh+eig5iZkK7y9IGX0j2DdzB/ZekzhzNWSW3oYO8BA9
+	 ztFuIuIEbLQgbyV2awm7Fx7kI+/Tdoit3ILTDaVw8SLzjt3H56cnozY/8SVUgGM37n/+2
+	 27/Ccb6PSnI5PBiihWdS9G+DFlO96HTnqbPxwf6D88E05/QvDSdyf42rT+zAfZpsCHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bFGKTfyta+B1pPpyYjqL5ibAn0E5cw19X7nDrYeJDek=;
-	b=aOfGDqgTIzPJ+zUBH3lALSgcXBxRl/dCPl88l9LS8FNGYUo6gYFc8dMhmUC9xF299ab8
-	 FnSJSbqzq0C0+ccE5NnuAHoHSlEtT4M5j4RkVLG7gdMOlNPjbOe40Y5BEuzTvx+BTFN3K
-	 js/H+Ib7PL0c8xAfzkHwWiEgdbOibONe4w9QGlzKlxFcgOmxcb+NrJ2v/Li9g3mVxP9ZO
-	 G3dXuhtGGnFXSVsBNq82f+0q85uoLMZbVHHEoXG1W1nkn9inFhuJKhA4iYuRecDqSWi08
-	 6Hdy/MzOy036Eex+mi1fbTiCc6dx4dPUCI64qIVZlegoKYvPJKtCX3x1/DfH2eo4V2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212553;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=MLZRFqzB+bxwuPHje2UdABdFwiE0/tWgxvKhMLwDIRo=;
+	b=CBO5B/aj2J2sP4VIcV6/92nBmOajuCy9TXXLa+YiRjyEPUhJEYK9iYBNCe0Y+Znp0igl
+	 C/Kg8b6OEO8cJVIwHshb5+xG6VR1ySji5PIkHcuKZugDhZjhUac4rwimdCacFAD9dDAPx
+	 jGAO0ECpsi7bX3EkTDS1Oej2R9Aa8ZiRBYO7VW6A9Uc9rAWDfAclKLDmf3wAAKpeFJdF+
+	 DfmW8gEM0v2vcKOrVjuqEVX+CdpAtTv/cFZagoB18AIh694u6ESVMhV2o85pev+VRoLaj
+	 4SHO1CIQdImesgV9lg43Wcnr/ycmAtndnr3W6CkKRxFt23VIi0yk8ObDzomjJViXdmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JbP62cFU;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ehamqi92;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="ISblst/l";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1521A606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 11:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1521A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1B9606A323
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 11:55:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD1B9606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JbP62cFU
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b66d1a08ccso8983370b3a.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 03:53:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ehamqi92;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ISblst/l
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AmmBf459726
+	for <netdev@vger.kernel.org>; Wed, 2 Dec 2026 11:55:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	MLZRFqzB+bxwuPHje2UdABdFwiE0/tWgxvKhMLwDIRo=; b=ehamqi923tWcv/jt
+	NixJcD2o0Bu2SwI0WtfbRBvH32QGyz7LDTrxyY1LlUSXVjvc7PEXeGMvuzpynPOg
+	LK8xnneGH79dV6CFT8ApVjrbqmcEQc7G4iMUd2783pWJ8jZ/aXf41jhlfqSPPBlD
+	FXbx/t0OvOFODgriN9tu195WdmNyG5k5sZdvUpdy8x9ViBs744EPcjudrPl1Dmmc
+	FPzHdENQWd79XNchz2ZXZU5AqvKCcBCdJbmYCvJ/Vh5lI9a9yg0tGqzWCi/UfvPo
+	YrjNy9vomqO7kPOvoCgGenRcDsIY5NEontc7lgCzUeG5W5+U03UCu5w1xWE7KKIQ
+	CHL5aw==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jahwjr82d-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 11:55:47 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-536540909e5so29338731cf.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 03:55:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796212402; x=1796817202; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bFGKTfyta+B1pPpyYjqL5ibAn0E5cw19X7nDrYeJDek=;
-        b=JbP62cFUw4x0Ie30sPMHtSC9N7TvMUfKSLY85vHdvKxmGnoEmR1PYOuY+YtggP0/el
-         pTu1V8nEp2dmGzjmXcJxtAWrwhSBOHa6Bw+ap0b3gmwD92MDwHSE1DcVpZxcQtQuaw5I
-         FH/uaqQ/id4kMcTwXIV+C0PvWXTGUBVyqPAhIsuOPfRcN7t/lLxSHMclF6U5Tay6XzCS
-         HfrkvE4caGmmmd/UrR6Mfc/LGOdOQT3SS/npsSkhIRYFWeQsAUuwNAwd667yx4PLe+pK
-         owUe5+3sGis921hyvbtSNFfCpCFXcvKlD+F/Rx7zscqXTBanBVqjXSsfaQ7dkR1lu5nH
-         rdgQ==
+        d=oss.qualcomm.com; s=google; t=1796212546; x=1796817346; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MLZRFqzB+bxwuPHje2UdABdFwiE0/tWgxvKhMLwDIRo=;
+        b=ISblst/lIDhbPUaieKxGK8GzBD9b60u1vSVbVW5AF5WEzmSiqVZH3meAbTT5Mif0Z6
+         yzPIRG66to6MxqypjrBjFtlXucd9M2fAsfEeA3R7LZLn4BXz8ifJwft4nW5KNSl+AxiB
+         EwKEQtIRS48XHk7jMRTIGtLnszXQ8p/kMEcy1946FiH8I/+jqmbkY/ZLVuBGJWWsxZke
+         7RzlwXN9FQoGCnIksj14RVyVN4bQytrv6JZEXi584DH+Ku927I1n+VUObkjZ/Jxxf+Pt
+         GmBVbOTKSPKuUzNCsiv2Nhvs1kQQWzyIuvmWwGpOOSXW7s3P9JlLbY3pn4IDSPzIuw8L
+         H2Rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796212402; x=1796817202;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796212546; x=1796817346;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bFGKTfyta+B1pPpyYjqL5ibAn0E5cw19X7nDrYeJDek=;
-        b=npkCP3Knalm9EA0fOuxLoTbY7b4LIvOdhJdXsxKdbUSKoREm73NJkrSOV9D5m3LEvL
-         Zfp4V/5cDJe63EYsfODl9ihMRmicbITToUmxSMHsRKJdo9+EvffzoMALYOoNFOF10zaP
-         oZE/kmzQrAvpv7d4XM1ROEckssvNYiVAdTJs1Ue7UrlM7+XXfBT7ZjIp1wFO4PA2TXme
-         jPjlhrkazga5tH6XiaIPd7jwiHBrJ0UKiFKhbgmobT2QOrsPjA3+0i5424AbG8mTYtn7
-         oLmkWUROitrvROYBhTRNB3r7jt8jNuY4Pl+zKnoKqCW0NWvXsbKtuAam/zPS0ert7dcV
-         u/0g==
-X-Forwarded-Encrypted: i=1; AL+hErGNiqas1bC7qo1Tfcfk1koKXrukW5NzcnwtyAIcdMfMfx995EoDvwmCrZrCOAhkuQiRw+hngmo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RpepQd8IPp6WnNhFhp701LpEs4H6doDfpY6OjuhGnomg2P47U
-	e+XixEmKhBCAyjfIbP1tqqlTIVqUc+HgtIsCaNCdopudj2by2AwWImGk
-X-Gm-Gg: AZFdTZe0MBWj7hiMXUNaL8fWFpsnl0bRNeTLyKsir+Cmoma/3x8xEb4AgJ7NAVLxgqv
-	ExkhmKT810IkQNRsWtS06uXvP5zqieF8X1G6amPk3mbSQR9+aKxxZgL3P11ViT8nYqx/pdr+U6s
-	wlT+431PaF/wpn8zm60GBmsHjv2pABJQMGfbcrIIDxl2gyPV+pbZgqOdLyIuYxRAkRcfZdzT0Bk
-	U6o0VT8pGE2DhNO/NegMRahrdkemx/ABpyQhb95pV49c/JsK5E5ih67W1YiUZn4jjmX/Fa5V50e
-	gaE7ktr64MgPmTrkrufCE5z8iYeJQh1XDUjrEiCCXKqvlL3hLr/iwRvwHBpg4Xv6ZNvvETgsRFV
-	xMHHH3W3ssR7Mur5j5AKc2jIIg5tb0Q/7PyTNmr32Aha+gm9O/QSJxGrNW+GTENjuX78m2RDBJi
-	0GvDOAr/ZsH6n+KtYNNLI59mXGq3QTx+ZrQl7DubhojkPT66+aAlHKaYyXVh8wpoTAK7ZpC/LxK
-	YPs74ikL6yTZ3m8G6Yrj+8E7KOpy2NhrVykyWr/PLqfXvG8bGjtQjC0O8W4lFPiXC+hJxKKbZtE
-	7zVjLwnnxvJHCu0jmteOAwlz1OqR/6YjKFXU999dvpMlO1YCwEz4Npb4ERovvRyX9GXYVW3XDng
-	=
-X-Received: by 2002:a05:6a00:410f:b0:89e:71df:d6da with SMTP id d2e1a72fcca58-8c8796a7bbcmr35794628b3a.5.1796212402091;
-        Wed, 02 Dec 2026 03:53:22 -0800 (PST)
-Received: from JIAPENGLIN-MC0.tencent.com ([43.132.141.24])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343fe6csm22092546b3a.37.2026.12.02.03.53.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 03:53:21 -0800 (PST)
-From: Lin Jiapeng <ljp1205831794@gmail.com>
-To: dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	aconole@redhat.com,
-	echaudro@redhat.com,
-	i.maximets@ovn.org,
-	netdev@vger.kernel.org
-Cc: Lin Jiapeng <jiapenglin@tencent.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	TencentOS Corvus AI <corvus@tencent.com>
-Subject: [PATCH net v2] ipv4: validate header geometry before fragmentation
-Date: Wed,  2 Dec 2026 19:51:32 +0800
-Message-ID: <20261202115307.47810-1-ljp1205831794@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        bh=MLZRFqzB+bxwuPHje2UdABdFwiE0/tWgxvKhMLwDIRo=;
+        b=wrqTJlC306iMx6l3jTliTSQ0Xe9VDVx+AfLc/i3yjBgyZyl1egkIKBbKLvomlCTg+j
+         GRIMYy4aQd/0CgRBSsLDUgJPFpj/+zY9/0DxhlSVTS3BvA96gzGuMexZvOZGh9cNidc3
+         DJitfwH9sVoDLPn7GZwGfSKDdhIc499sEhYBWEihuVuQugW9Y+KZAlK+mzgN0Vfta60j
+         yQKOtNVlZ0e/RCqCercDzdI5pYjcOiP9sWXoEoDm0QmBJFuYPszxcCdBb+iUTieKmt/X
+         6wcQQO1Z4pE32hkFgyWl/ooiMXnzpknOyGrefBSI/lpYQu9y5MBy9Kekv+Aql/PHHnL3
+         p4fQ==
+X-Forwarded-Encrypted: i=1; AL+hErHZsGKFhzb70uwsUD2+2qCoMrk061Bkq/muORBNaje93OjQzLo1YwamrnTdieqksNum5n93lP8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/E19I6GYJw550T6OV3DB8x1im5wn3lJ9mBq40TGrxKdvtntoic
+	RIeAzJYCk9MueGR2VGB9a8Kt+rX9j2mbHxZXH9/Emlz6R3I0yOyOMqiuEzUkkRzkruddS1WRMgh
+	DcbWPKPOJbQeM6Xhruk3tHuiHNiIJUBlU+nCo1coke5Brxag5Y+mcWlxHKFs=
+X-Gm-Gg: AZFdTZeeuJQCuFXMSHztP0U7Pe4LlPxsTwq8j2HgZADsyLfbi3avAHTDnshDZ+EpEY2
+	3E3zZrOzjAVK6O6SLsAkbYCjM4Q89faJbX8h0ihcb12thfnkV672V4A6ks+Nags7uySCSokLxL3
+	7Ybjx2dvQQXlX8HhrxZpnflQXjcyRjHU4957qlMULaIO4bq91T63jRpOVQ3PxrK7AuuhA84OfkT
+	68GsVfqXeva4v6pGhbHnjwWVQ/B7evcnqsmnNzzCuim08SEHvWusoU0cBcO1HJtEojOCudsTxx7
+	Ou2WObqDn2ohidoUgkVFrNCksz5jrYEP+gNhfR/REk4pBE45h4FPudXntOY9jR/laZMrejLPoLj
+	s4VqnVcb4Cc2JItD864C1/x/4aAQgQ5F4qoIA7o79b6eoY9F2h962aau0OeczC+EeP6Oz0g==
+X-Received: by 2002:a05:622a:ab01:10b0:55c:ce7f:400d with SMTP id d75a77b69052e-55d769e9f70mr681366821cf.3.1796212545901;
+        Wed, 02 Dec 2026 03:55:45 -0800 (PST)
+X-Received: by 2002:a05:622a:ab01:10b0:55c:ce7f:400d with SMTP id d75a77b69052e-55d769e9f70mr681366311cf.3.1796212545334;
+        Wed, 02 Dec 2026 03:55:45 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afe01a0sm1345671166b.68.2026.12.02.03.55.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 03:55:44 -0800 (PST)
+Message-ID: <640bd0cd-5a44-40fc-bd22-4d0e9ff153ec@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 12:55:40 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,139 +115,165 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 03/10] clk: qcom: Add a driver for PDM GP_MN fractional
+ clock divider
+To: Taniya Das <taniya.das@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Linus Walleij <linusw@kernel.org>,
+        Richard Cochran
+ <richardcochran@gmail.com>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-gpio@vger.kernel.org, netdev@vger.kernel.org
+References: <20261124-b4-pdm_clk_gp_mnd_v2-v3-0-98db26a87500@oss.qualcomm.com>
+ <20261124-b4-pdm_clk_gp_mnd_v2-v3-3-98db26a87500@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261124-b4-pdm_clk_gp_mnd_v2-v3-3-98db26a87500@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: R2pl4ewlQkjl-Wwyh6bvu1qB_x0InryR
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfX1lhE/aOlMYxx
+ pNgl5uhVa64TUsZ8ce9gwuUv1ZtXTOD2zHVeQNte4eatgripSDQfGGgJ/soXgWkg+4YJdTi3w/H
+ 86z6GrntkhYutgqn9An8HaVwQHIYoSA=
+X-Proofpoint-GUID: R2pl4ewlQkjl-Wwyh6bvu1qB_x0InryR
+X-Authority-Analysis: v=2.4 cv=JLuuIMKb c=1 sm=1 tr=0 ts=6b100743 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=7PGPYNrE4DesBUSPXOsA:9 a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfXwaIO7s2pyI+n
+ rjBIc2EZbwL8mjAIeSVd7tZPu3CuE/OV67gUMKcCZ4QK9hgCfbNi8Xd2tr4Mdxfceh4EREEyea6
+ NgWXZRUNM4Tr5Za9Hu7/FyJWXW2pCo5Xo5upLCwRZcFyNfJ5Q8HAjCRrIaNsgcTGKGDBNLCy0Y5
+ tlK25jlYDdq/Llm0/LX+LzM8ATyv7Vz1+t1O4RdvRv7I4izArDelpLQQcISOMaPkEwoJ2jbQJVb
+ pLSmC/Z6lkUC6ZxKnWpp2ZpnJtpgxGFOh3RgU+cKeeJ3AL/f3aWBxvGzRPq57t0iwu6+C2S8slR
+ Vj6LVcmNL0015htwctTb7Ot+a4lurw6jeeOSkJ5UgUpJABVpTTzF89vc++zsJr4DExCl4jzLLaa
+ VjcNHuM28rBJqR3FC6lqS3yG0vi4+k0qDZL0ueSTAF8cjT0+ztabezR2bweVpApFB27g1TDQDWx
+ CAdCTEQoUMN12cTGFlg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 bulkscore=0 phishscore=0 clxscore=1015
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020047
 
-From: Lin Jiapeng <jiapenglin@tencent.com>
+On 11/23/26 8:51 PM, Taniya Das wrote:
+> The PDM (Pulse Density Modulation) hardware block on Qualcomm SoCs
+> contains a GP_MN clock divider that produces a fractional output
+> frequency from a fixed input clock (typically TCXO4):
 
-Commit 6785011f8b16 ("ipv4: validate checksum_start before completing
-checksum") added a checksum-start check before skb_checksum_help(), but
-did not validate the IPv4 header it reads. TencentOS Corvus AI found an
-OVS fragmentation BUG with a PUSH_MPLS/TRUNC reproducer, and review of
-the first fix identified related checksum-order and network-offset cases.
+[...]
 
-That fix was incomplete. ip_do_fragment() completes CHECKSUM_PARTIAL
-before validating the fixed header or IHL, while its fragment helpers
-require skb->data to point to a complete linear IPv4 header. OVS
-prepare_frag() can also copy and pull more L2 bytes than remain after
-TRUNC. The resulting state->left underflow makes ip_frag_next() copy
-beyond the logical linear header and then hit BUG(). The enabled 
-detector configuration records the failing path:
-  kernel BUG at net/ipv4/ip_output.c:725
-  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:ip_frag_next+0xa70/0xb10
-  Call Trace:
-   ip_do_fragment+0xdf0/0x1a30
-   do_output+0x33c/0x5c0
-   do_execute_actions+0x5d8e/0x76d0
-   ovs_packet_cmd_execute+0xd57/0x14b0
-  Kernel panic - not syncing: Fatal exception in interrupt
+> +static int gp_mnd_clk_runtime_resume(struct clk_gp_mnd *gp)
+> +{
+> +	return pm_runtime_resume_and_get(gp->dev);
+> +}
+> +
+> +static void gp_mnd_clk_runtime_put(struct clk_gp_mnd *gp)
+> +{
+> +	pm_runtime_put(gp->dev);
+> +}
 
-Validate the network offset, fixed header and IHL before checksum
-completion, retain the validated header length, and reload iph after the
-checksum helper. In OVS, reject negative or unpullable L2 offsets before
-prepare_frag() copies or pulls them. Valid packets continue through the
-existing checksum and fragmentation paths.
+These wrappers are totally unnecessary and confusing, just call
+pm_runtime_... directly
 
-Reproduce with CONFIG_USER_NS, CONFIG_NET_NS, CONFIG_OPENVSWITCH and
-CONFIG_MPLS enabled. An unprivileged process creates a user+network
-namespace, gains CAP_NET_ADMIN only there, creates an OVS datapath, and
-executes a 60-byte IPv4 frame with PUSH_MPLS x4, TRUNC(45), OUTPUT and
-MRU=28. Boot with oops=panic panic=1 panic_on_warn=1; no race is
-required. The unfixed kernel panics in ip_frag_next(), while the fixed
-kernel drops the malformed packet and still fragments plain IPv4 with
-TRUNC(45) and MRU=28.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Suggested-by: Paulos Yibelo <habte.yibelo@gmail.com>
-Reported-by: TencentOS Corvus AI <corvus@tencent.com>
-Signed-off-by: Lin Jiapeng <jiapenglin@tencent.com>
----
+> +static int gp_mnd_clk_set_rate(struct clk_hw *hw, unsigned long rate,
+> +			       unsigned long parent_rate)
+> +{
+> +	struct clk_gp_mnd *gp = to_clk_gp_mnd(hw);
+> +	unsigned long m = 0, n = 0;
+> +	unsigned int d_val, n_val;
+> +	int ret;
+> +
+> +	rational_best_approximation(rate, parent_rate,
+> +				    (unsigned long)GP_MND_MAX_M,
+> +				    (unsigned long)GP_MND_MAX_N,
+> +				    &m, &n);
+> +	if (!m || !n)
+> +		return -EINVAL;
+> +
+> +	if (n <= 2 * m + 1)
+> +		return -EINVAL;
+> +
+> +	ret = gp_mnd_clk_runtime_resume(gp);
+> +	if (ret)
+> +		return ret;
 
-v1 -> v2:
-- validate the fixed IPv4 header and IHL before CHECKSUM_PARTIAL
-- require skb->data == skb_network_header() for the fragment helpers
-- reload iph after skb_checksum_help()
-- reject invalid OVS L2 geometry before prepare_frag()
-- describe the pre-BUG read and remove the incorrect KASAN dependency
-- include the panic/oops call trace for localization
-- credit Paulos Yibelo with Suggested-by
+Use PM_RUNTIME_ACQUIRE_IF_ENABLED() to shed all the gotos
 
-v1: https://lore.kernel.org/netdev/20261126064445.57665-1-ljp1205831794@gmail.com/
+> +
+> +	ret = regmap_write(gp->regmap, GP_MND_MDIV_REG, m);
+> +	if (ret)
+> +		goto err_runtime_put;
+> +
+> +	/* N divider holds the 1's complement of (N - M), N_WIDTH bits wide */
+> +	n_val = ~(n - m) & GP_MND_MAX_N;
 
-base-commit: 0d39bf81267861742b80d5f1c52e8a63e9ca0ca1
+FIELD_PREP, please
 
- net/ipv4/ip_output.c      | 27 +++++++++++++++++++--------
- net/openvswitch/actions.c |  7 +++++++
- 2 files changed, 26 insertions(+), 8 deletions(-)
+[...]
 
-diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
-index d42d776af273..365b9c8b9c9b 100644
---- a/net/ipv4/ip_output.c
-+++ b/net/ipv4/ip_output.c
-@@ -770,21 +770,33 @@ int ip_do_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
- 	struct ip_frag_state state;
- 	int err = 0;
- 
--	/* for offloaded checksums cleanup checksum before fragmentation */
-+	/*
-+	 * Point into the IP datagram header. The fragmentation helpers use
-+	 * skb->data as the header base, so reject any other network offset.
-+	 */
-+	if (unlikely(skb_network_offset(skb) != 0 ||
-+		     skb_headlen(skb) < sizeof(struct iphdr))) {
-+		err = -EINVAL;
-+		goto fail;
-+	}
-+
-+	iph = ip_hdr(skb);
-+	hlen = iph->ihl * 4;
-+	if (unlikely(hlen < sizeof(*iph) || hlen > skb_headlen(skb))) {
-+		err = -EINVAL;
-+		goto fail;
-+	}
-+
-+	/* Complete offloaded checksums only after validating the IP header. */
- 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
- 		err = ip_check_csum_start(skb);
- 		if (!err)
- 			err = skb_checksum_help(skb);
- 		if (err)
- 			goto fail;
-+		iph = ip_hdr(skb);
- 	}
- 
--	/*
--	 *	Point into the IP datagram header.
--	 */
--
--	iph = ip_hdr(skb);
--
- 	mtu = ip_skb_dst_mtu(sk, skb);
- 	if (IPCB(skb)->frag_max_size && IPCB(skb)->frag_max_size < mtu)
- 		mtu = IPCB(skb)->frag_max_size;
-@@ -793,7 +805,6 @@ int ip_do_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
- 	 *	Setup starting values.
- 	 */
- 
--	hlen = iph->ihl * 4;
- 	if (mtu < hlen + 8) {
- 		err = -EMSGSIZE;
- 		goto fail;
-diff --git a/net/openvswitch/actions.c b/net/openvswitch/actions.c
-index 7691f262294d..b65304bb5ab8 100644
---- a/net/openvswitch/actions.c
-+++ b/net/openvswitch/actions.c
-@@ -818,6 +818,13 @@ static void ovs_fragment(struct net *net, struct vport *vport,
- 		goto err;
- 	}
- 
-+	if (skb_network_offset(skb) < 0 ||
-+	    skb_network_offset(skb) > skb_headlen(skb)) {
-+		OVS_NLERR(1, "Invalid L2 header length for fragmentation");
-+		kfree_skb_reason(skb, SKB_DROP_REASON_PKT_TOO_SMALL);
-+		return;
-+	}
-+
- 	if (key->eth.type == htons(ETH_P_IP)) {
- 		struct rtable ovs_rt = { 0 };
- 		unsigned long orig_dst;
+> +static unsigned long gp_mnd_clk_recalc_rate(struct clk_hw *hw,
+> +					    unsigned long parent_rate)
+> +{
+> +	struct clk_gp_mnd *gp = to_clk_gp_mnd(hw);
+> +	unsigned int m_val, n_val;
+> +	int ret;
+> +
+> +	ret = gp_mnd_clk_runtime_resume(gp);
+> +	if (ret)
+> +		return 0;
+> +
+> +	ret = regmap_read(gp->regmap, GP_MND_MDIV_REG, &m_val);
+> +	if (ret)
+> +		goto out_runtime_put;
+> +
+> +	m_val &= GP_MND_MAX_M;
+
+Likewise, FIELD_GET and ACQUIRE
+
+[...]
+
+> +static int clk_gp_mnd_probe(struct platform_device *pdev)
+> +{
+> +	struct clk_parent_data parent_data = { .index = 0 };
+> +	struct clk_init_data init = {
+> +		.name		= "gp_mn_clk",
+
+Is there always at most one instance?
+
+> +		.ops		= &clk_gp_mnd_ops,
+> +		.parent_data	= &parent_data,
+> +		.num_parents	= 1,
+> +		.flags		= CLK_GET_RATE_NOCACHE,
+
+Is this really necessary? i.e. do we expect the rate to change
+without Linux knowing?
+
+> +	};
+> +	struct device *dev = &pdev->dev;
+> +	struct clk_gp_mnd *gp;
+> +	struct clk *clk;
+> +	void __iomem *base;
+> +	int ret;
+
+nit: please keep a reverse-Christmas-tree sorting
+
+Konrad
