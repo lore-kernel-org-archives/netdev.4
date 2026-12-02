@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218523;
-	b=FtRjucCpU46gYVBTajtR9qUv85QzLv0L6CMgwnn9LLSfAEglVDTE4GP60BBrD9ykzi5Z
-	 R9WLUKg8gKG7LMlSXjko5cLP0cA3/7H4PTvVVX/zAj6doSeC5Mum4u4yDG9Ol4xk1UW7T
-	 tmdS1FUyVj71tmzaUoN7dTiNUzaZkSEz65DDgassUHF7gxOZWmLQHDkLm/CIHCMD6Rbga
-	 WKHzXqgUaIqWwdM5JgXeB3X48xa6AYdy4D4TxhiSfTmS5f7XOpS4k1UeQGK6PxdbjUSzI
-	 79Xf/mDm3T6TfUHd8hPyMfmcpO6t9pNMwIvho2ufn5QTIiEphlpRniMzfMAi5W6hRzg==
+	t=1796218600;
+	b=DUZZhKIjyZhLVlv7APud6LGT1U1Gp/KHY1zR+WqCv69wnes9A7P10YxSDxiP2FHPZmN4
+	 Ri72XPD56AvN7j+CLqZgnQD49buTCeFozvJJ/7K9j2tEaK7YVOHj18RvdTmjPVKUysRh0
+	 MmbdghRJZEs/PWW4fk+Wvky/kbBndQ9/GBscsmz80pdcJ6PQ/NCcUXp9JV8IGhSHcXCXz
+	 yiZw0XqulOxn+X9k3yRK7SiekyrAeRl45bObksQR4GnQpQ2b5PM/b1H/d+vmzIVeQolMH
+	 InGzp4gY8Lo9pB5WMgQb++porAzU9rdXOBr2DAXcM0IB2wzgrX+0BDHzPl3/uOgMr/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218523;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-AI-Review-Draft;
-	bh=0EZ9GlQDsrAV6BagzIiZvYQSFnTPxThw6c9OJxceQTw=;
-	b=jSMdSRR27XxBj4oyVcponbNF0EmmFu9XKHLYThL3NHBSORNfIqP1M76/6jNlgWNRW7uj
-	 e5QfRyFSIuiZ8Yi0xZjLAza1bXPzY90Ei7scA5kf2q0b6hX8LVFBk1pF8o8pt1WGlSl2v
-	 cazL7KRwgTPctIn33H9qaKUUUEBNy05cRrTFRWIOk5CSunaA1bsiPM40LA09GGm6hBDbZ
-	 cdtieqEibAkq7a1PsdLE17EjJIADX1qe9FEi76ug2LV3jpNA7fFPbGwFpa9OgRFaBBUZw
-	 GeEVP1f8P5uu5IwrfdMRhzjJnEL78JAdJ/Gf0m5w6lNqSpmwAuMa1A9ufZPZviTuh2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218600;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=cDrY9RrD7l+aoZCUYJRwDoviHR8zfgBTJfRp4mKnrwo=;
+	b=Zor8a9JGTF/T4AGu9uIqc8YYVgDcN1V9wjHcDWTnFJWSoP0cRYicgOq8/cKs0GEI52S/
+	 Yg3eQDRhIbyZd8hDOtGZErwGmBWnRdOiE5DJp23VwGPIT7GCwZoOzU0WoN/2QGDyNEHVk
+	 eKGs4n7eVXsFUGGBr5wSTZXVzeIpvS8V9k5C08JXFjGCb0g7zVQ47LUdmduf8xnX/M849
+	 Il5ZS2BIO/CHj8UiO0MJCIcTfSATIv+kikRa4yCvpg9ecWsxcwi26/7X+RAZ/AdyCByXk
+	 ZbOe/gtPcR8qkR0ClFJCJ7mFTZpvzFxbytwDQeauZGXlULt2LoKLcNajKnNniCMofIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb+5A15w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=readmodwrite.com;
+	spf=none smtp.mailfrom=readmodwrite.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=d65WfUaw;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16B7606A31A;
-	Wed,  2 Dec 2026 13:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C2A6606A32A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C2A6606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb+5A15w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00CDD1F00893;
-	Wed,  2 Dec 2026 13:35:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218522;
-	bh=0EZ9GlQDsrAV6BagzIiZvYQSFnTPxThw6c9OJxceQTw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xb+5A15w7FsUiWD4j+vHcmzeFsg8Fb2SIn6tNhd1GqFewddXWmtTepkFlxG+tF55C
-	 fKFVe/pXrJNeboaEaqzDRLEuAIav5urC5DqWKc7FvklaECWHYNdqFUxeT1zSEM8E+a
-	 EQ7ve3LYp+O0o6nphV3D6rJJV5at+VyVUEypFrYOd1JH7Ky8cEIBF3DuPM/iDUv9gL
-	 M9Nf6X0WlyKTZfK7q79uKoAwb2MwdiMWHRSspejWcUPfXHRFdKZbm9357qcjmNdrpB
-	 t+fq8fMZvaGZ1xFKaSnYIHUgUPyhsaAsZQgqL+K4uJEOMzGM9bW1FbPuuIZCgEKT/3
-	 d3P41pyP6XvrA==
-Date: Wed, 2 Dec 2026 13:35:17 +0000
-From: Lee Jones <lee@kernel.org>
-To: Jens Emil Schulz =?iso-8859-1?Q?=D8stergaard?= <jensemil.schulzostergaard@microchip.com>
-Cc: Colin Foster <colin.foster@in-advantage.com>,
-	UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 4/4] mfd: ocelot: Read LAN9645x registers in a single SPI
-  transfer
-Message-ID: <179568544891.32537.5068972183702816273@kernel.org>
-References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com>
- <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com>
+	dkim=pass (2048-bit key, unprotected) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=d65WfUaw
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4395d31228so2283795166b.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 05:36:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796218599; x=1796823399; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cDrY9RrD7l+aoZCUYJRwDoviHR8zfgBTJfRp4mKnrwo=;
+        b=d65WfUaw5SZTqPSHgCA0B9qAszv1ZLMCbxy82GVouKyF+hebXfhCPdzvM+GmTnSRrG
+         9Noke1Y5m2SA1LUMaFeWcCuFnWPuDOKZ8HojaKXWiLteWuNDe+n5Yvkb+XtgB3ORMqIB
+         qb5kV03RypPfyBXlz2ZTDcVymjLsVkJnfZlbzXg9reJL5Ld98fwRmnMmLeIFMywsNSmT
+         STmPthIAfIXd2WY0E7PKNKM8jiZIVFXl8BFgJ7M886JP2NzInqqZP/Gz7hrfc+b8E7G+
+         3UOCqgrYyjpLfjmqUD4HZFUiNg/IKRiCeXQAAGnl1bgjQM5znUAWrnIIvmc/Hm8K2Wdx
+         28NQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796218599; x=1796823399;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cDrY9RrD7l+aoZCUYJRwDoviHR8zfgBTJfRp4mKnrwo=;
+        b=u0gJHETgQKXsOgNRWem6/d/4fhp1Fn+PZ1aXorlYPLMLpC5htmKu9cyhiUuweew/RI
+         hBGVNB+jXIMBS8nju5HsoZK8y3xdJ+Zl7uoXjRLzv6sFOZwCdO0YCtDkcYnEm2g2Ou9Y
+         CnLn6T4pPA+tYbE14nLm5+eX48JROWn2/3Nq9K9RQbGWMEgIdM2ttjW2wnAsFaGJUL7C
+         kPz+UfDeQMRTfjCrrqTk3enfrlQDFpX42RfLUd/MY4OYA5hJ9qWsMbdnzApNDKaiHQ+9
+         laiKCnhQLq4f/0opLw7byFmA6Q71uUHmkFNJ/DKIqhpvRqnfKseT9qeyoJIBikVReE80
+         Nzdw==
+X-Forwarded-Encrypted: i=1; AL+hErEf+MHYAtqIqozSaumP9TTLwrLtluyGHFbB7W1PPiBaKFgqnCCkijT6sVkqgxW/9a/8E1HbNBU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RgGAhz2XtU/HEHsQLdFvVRL7yl3DDxP5eAZqY3dJGVr+UihUH
+	+t0NAc6WS97f32gUS/jxP/DrPu4qAe0iYM4oL0cD0O0GUp/5ock8CdJ9T5BuCRfa/GU=
+X-Gm-Gg: AZFdTZcxSPebGvzgEZ5ak9Nd0F1K1wxkTLS8Z4uFsJdXoAc/PuJbaTHXjHZPeo4djl4
+	0GJgZICDYbtGCBFfsgK/XDLXWU6JpB5jCFBMTyA7nqK/C9YTol4ZP/5lC6oEuJdSLDSFGBY8cx/
+	OAMN8YP2DWoiNVih/u8NpL0k8yVmKQ8noVEC0/aqhBW7txAoi6JkzkXXxuh7leUUD29f/uIK5/A
+	GjwCx9cYuyVQyncZJvFTbM9CoRf+VPAPd1ebljPzRO9MZre47O1+b1VuWZliGfmKco6bPH4MwsP
+	XRYm7WWFjazoiA5kaLbZtEv2XfFNa7eLfhjnCUDyVggkuXquw9MqgqKW7x/3rgMyLgOp7Ouk6MO
+	SSLBPTj/5GXx1U5RbPQ3NOn0yuNb4u3VXz1mdETyETf6m0cJfYiphyaOkmMjJVjjCOVGvwSMhRT
+	+bEP7r+H8v9wwz47BgT6RT6Pl5NBQtnZ6vGMygipkflAbHxvoa0dPpSiQmlJEt02BpvrZFfz3fO
+	FrkOM/u2PV1UJIjSCi+3i8qwFlOqdEwpazg4TQ5JSWh9z+WYMc5OxNccf4uwTQCC/Kn9PH+aLOn
+	OUnbSQe0G0I9RQ==
+X-Received: by 2002:a17:906:29db:b0:c4c:eb16:4014 with SMTP id a640c23a62f3a-c513a3a0107mr2978018066b.1.1796218598521;
+        Wed, 02 Dec 2026 05:36:38 -0800 (PST)
+Received: from localhost ([2a09:bac6:37a8:3a1e::5ca:24])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8d0dbsm1357033266b.31.2026.12.02.05.36.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:36:37 -0800 (PST)
+Date: Wed, 2 Dec 2026 13:36:36 +0000
+From: Matt Fleming <matt@readmodwrite.com>
+To: choiniere.vincent@hydroquebec.com
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, intel-wired-lan@lists.osuosl.org, 
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Michal Kubiak <michal.kubiak@intel.com>, 
+	Wojciech Drewek <wojciech.drewek@intel.com>, Mateusz Polchlopek <mateusz.polchlopek@intel.com>, 
+	Paul Menzel <pmenzel@molgen.mpg.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, kernel-team@cloudflare.com
+Subject: Re: [PATCH net v4] ice: fix Tx hang dump using stale tx_buf[0].skb
+Message-ID: <awg6SPDYG8JmfzHT@matt-Precision-5490>
+References: <20261112-ice-tx-hang-dump-v4-1-9125f687669b@hydroquebec.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,222 +102,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com>
-X-AI-Review-Draft: <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com>
+In-Reply-To: <20261112-ice-tx-hang-dump-v4-1-9125f687669b@hydroquebec.com>
 
-On Mon, 23 Nov 2026, Jens Emil Schulz Østergaard wrote:
+On Thu, Nov 12, 2026 at 01:45:56PM -0500, Vincent Choiniere via B4 Relay wrote:
+> From: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+> 
+> ice_tx_hang_reporter_dump() always reads tx_ring->tx_buf[0].skb,
+> regardless of next_to_clean. The Tx cleanup path frees the skb and
+> marks the buffer empty without clearing the skb pointer, so slot 0 can
+> hold a stale pointer. A NULL check alone does not cover this, and
+> devlink_fmsg_dump_skb() can fault on the freed skb.
+> 
+> Using tx_buf[next_to_clean] alone does not fix the lifetime issues.
+> The dump runs from the service task without synchronization with Tx
+> cleanup or ring replacement:
+> 
+> - ice_clean_tx_irq() can free the skb at next_to_clean while the
+>   report is being prepared. It calls napi_consume_skb() before
+>   marking the buffer empty.
+> - The ring saved by ice_tx_timeout() can be replaced or freed before
+>   the service task runs. ethtool -G replaces the ring contents and
+>   frees tx_buf and desc, while ethtool -L can free whole rings.
+> 
+> Record the queue index, next_to_clean and next_to_use at timeout time.
+> Before reporting, take RTNL and check that the timeout was on the PF
+> VSI, that the VSI is up and that the timed-out queue still maps to the
+> saved ring. A freed ring can be reused for another queue, so a pointer
+> match alone is not enough. Copy the descriptors and IRQ name while the
+> ring storage is protected against replacement. If the check fails or
+> the copy cannot be made, report only the values recorded at timeout
+> time.
+> 
+> As before this patch, a successful snapshot shows the ring when the
+> report is generated. A reset of the same queue after the timeout, for
+> example by ethtool -G or an MTU change, is not detected.
+> 
+> Tx cleanup can still run while the ring state is copied, so do not
+> dereference the skb. Retain only its pointer value in the dump and
+> remove the skb contents.
+> 
+> Release RTNL before calling devlink_health_report(), which takes the
+> devlink instance lock. Build the dump from the copied data and free
+> the descriptor copy after reporting.
+> 
+> This leaves devlink_fmsg_dump_skb() without users; its removal is left
+> to a net-next follow-up.
+> 
+> Observed on an E810 PF passed through to a KVM guest with Ubuntu
+> kernel 7.0.0-14 (PREEMPT_RT and a local scheduler patch): a delayed
+> queue IRQ led to a Tx timeout and a page fault in
+> devlink_fmsg_dump_skb():
+> 
+>  BUG: unable to handle page fault for address: 0000000004cd0c11
+>  Workqueue: ice ice_service_task [ice]
+>  RIP: devlink_fmsg_dump_skb+0x2d8/0x5d0
+>  Call Trace:
+>   ice_tx_hang_reporter_dump+0x1ce/0x210 [ice]
+>   devlink_health_do_dump+0xcc/0x190
+>   devlink_health_report+0x1d7/0x260
+>   ice_report_tx_hang+0x7d/0xa0 [ice]
+> 
+> Fixes: 2a82874a3b7b ("ice: add Tx hang devlink health reporter")
+> Link: https://lore.kernel.org/all/20260327072332.130320-1-aleksandr.loktionov@intel.com/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+> Signed-off-by: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
 
-> A register read is three SPI transfers: the address, the padding bytes
-> and the value. The SPI controller handles each transfer separately, with
-> its own setup and interrupt.
->
-> Read the address, the padding bytes and the value of a LAN9645x register
-> in one full duplex transfer instead, which removes the handling of two
-> transfers from every read. The three transfer read works on the
-> LAN9645x as well, this only reduces the cost of a read. The transfer
-> buffer is allocated per regmap, so the regmap lock serializes its use.
->
-> With the interrupt driven Atmel SPI controller of a LAN966x host at
-> 25 MHz and a GPIO chip select, a register read takes 35.8 us instead of
-> 62.2 us, with a standard deviation below 0.1 us over seven runs of
-> 13800 reads.
->
-> Half duplex controllers and devices in 3-wire mode cannot transmit and
-> receive in one transfer, so fall back to the three transfer read for
-> them.
->
-> Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
-> ---
->  drivers/mfd/ocelot-spi.c | 92 ++++++++++++++++++++++++++++++++++++++++++++++--
->  drivers/mfd/ocelot.h     |  3 +-
->  2 files changed, 92 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/mfd/ocelot-spi.c b/drivers/mfd/ocelot-spi.c
-> index 6d405627136d..4f2ef847c909 100644
-> --- a/drivers/mfd/ocelot-spi.c
-> +++ b/drivers/mfd/ocelot-spi.c
-> @@ -13,6 +13,7 @@
->   * Author: Colin Foster <colin.foster@in-advantage.com>
->   */
->
-> +#include <linux/cache.h>
->  #include <linux/device.h>
->  #include <linux/err.h>
->  #include <linux/errno.h>
-> @@ -45,7 +46,12 @@
->  #define LAN9645X_RESET_PADDING_BYTES	15
->  #define LAN9645X_REG_ACCESS_TIME_US	2
->
-> +#define OCELOT_SPI_ADDR_SIZE		3
->  #define OCELOT_SPI_MAX_PADDING_BYTES	15
-> +#define OCELOT_SPI_VAL_SIZE		4
-> +#define OCELOT_SPI_XFER_BUF_SIZE	(OCELOT_SPI_ADDR_SIZE + \
-> +					 OCELOT_SPI_MAX_PADDING_BYTES + \
-> +					 OCELOT_SPI_VAL_SIZE)
->
->  static const struct resource vsc7512_dev_cpuorg_resource =
->  	DEFINE_RES_REG_NAMED(VSC7512_DEVCPU_ORG_RES_START,
-> @@ -70,6 +76,12 @@ struct ocelot_spi_data {
->  	const struct resource *gcb_res;
->  	int reset_padding_bytes;
->  	int (*padding_bytes)(u32 max_speed_hz);
-> +	bool single_xfer_read;
-> +};
-> +
-> +struct ocelot_spi_regmap_ctx {
-> +	struct device *dev;
-> +	u8 buf[OCELOT_SPI_XFER_BUF_SIZE] __aligned(ARCH_DMA_MINALIGN);
->  };
->
->  static int vsc7512_spi_padding_bytes(u32 max_speed_hz)
-> @@ -105,6 +117,7 @@ static const struct ocelot_spi_data lan9645x_spi_data = {
->  	.gcb_res = &lan9645x_gcb_resource,
->  	.reset_padding_bytes = LAN9645X_RESET_PADDING_BYTES,
->  	.padding_bytes = lan9645x_spi_padding_bytes,
-> +	.single_xfer_read = true,
->  };
->
->  static const struct ocelot_spi_data vsc7512_spi_data = {
-> @@ -249,12 +262,78 @@ static const struct regmap_bus ocelot_spi_regmap_bus = {
->  	.read = ocelot_spi_regmap_bus_read,
->  };
->
-> +static int ocelot_spi_regmap_xfer_read(void *context, const void *reg,
-> +				       size_t reg_size, void *val,
-> +				       size_t val_size)
-> +{
-> +	struct ocelot_spi_regmap_ctx *ctx = context;
-> +	struct spi_transfer xfer = {};
-> +	struct ocelot_ddata *ddata;
-> +	const u8 *regu8 = reg;
-> +	u8 *buf = ctx->buf;
-> +	u8 *valu8 = val;
-> +	size_t off;
-> +	int err;
-> +
-> +	ddata = dev_get_drvdata(ctx->dev);
+FYI we've been running this patch at Cloudflare for nearly 3 weeks and
+it seems to resolve the crashes we've been seeing during tx timeout.
 
-Define and initialise this at the top.
-
-> +
-> +	if (reg_size != OCELOT_SPI_ADDR_SIZE || val_size != OCELOT_SPI_VAL_SIZE ||
-> +	    ddata->spi_padding_bytes > OCELOT_SPI_MAX_PADDING_BYTES)
-> +		return -EINVAL;
-> +
-> +	off = OCELOT_SPI_ADDR_SIZE + ddata->spi_padding_bytes;
-> +
-> +	buf[0] = regu8[0];
-> +	buf[1] = regu8[1];
-> +	buf[2] = regu8[2];
-> +	memset(&buf[OCELOT_SPI_ADDR_SIZE], 0,
-> +	       ddata->spi_padding_bytes + OCELOT_SPI_VAL_SIZE);
-
-Why not use memcpy()?  Or start from a pre-initialised space?
-
-> +	xfer.tx_buf = buf;
-> +	xfer.rx_buf = buf;
-> +	xfer.len = off + OCELOT_SPI_VAL_SIZE;
-> +
-> +	err = spi_sync_transfer(to_spi_device(ctx->dev), &xfer, 1);
-> +	if (err)
-> +		return err;
-> +
-> +	valu8[0] = buf[off + 0];
-> +	valu8[1] = buf[off + 1];
-> +	valu8[2] = buf[off + 2];
-> +	valu8[3] = buf[off + 3];
-
-memcpy()?
-
-> +
-> +	return 0;
-> +}
-> +
-> +static int ocelot_spi_regmap_xfer_write(void *context, const void *data,
-> +					size_t count)
-> +{
-> +	struct ocelot_spi_regmap_ctx *ctx = context;
-> +
-> +	return spi_write(to_spi_device(ctx->dev), data, count);
-> +}
-> +
-> +static const struct regmap_bus ocelot_spi_regmap_xfer_bus = {
-> +	.write = ocelot_spi_regmap_xfer_write,
-> +	.read = ocelot_spi_regmap_xfer_read,
-> +};
-> +
-> +static bool ocelot_spi_single_xfer_read(struct spi_device *spi,
-> +					const struct ocelot_spi_data *data)
-> +{
-> +	return data->single_xfer_read &&
-> +	       !(spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX) &&
-> +	       !(spi->mode & SPI_3WIRE);
-> +}
-> +
->  struct regmap *ocelot_spi_init_regmap(struct device *dev,
->  				      const struct resource *res,
->  				      const struct regmap_access_table *rd_table,
->  				      const struct regmap_access_table *wr_table)
->  {
-> +	struct spi_device *spi = to_spi_device(dev);
->  	struct regmap_config regmap_config;
-> +	struct ocelot_spi_regmap_ctx *ctx;
->
->  	memcpy(&regmap_config, &ocelot_spi_regmap_config, sizeof(regmap_config));
->
-> @@ -264,7 +343,16 @@ struct regmap *ocelot_spi_init_regmap(struct device *dev,
->  	regmap_config.rd_table = rd_table;
->  	regmap_config.wr_table = wr_table;
->
-> -	return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
-> +	if (!ocelot_spi_single_xfer_read(spi, spi_get_device_match_data(spi)))
-> +		return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
-
-Needs a comment.
-
-> +	ctx = devm_kzalloc_obj(dev, *ctx);
-> +	if (!ctx)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	ctx->dev = dev;
-> +
-> +	return devm_regmap_init(dev, &ocelot_spi_regmap_xfer_bus, ctx, &regmap_config);
->  }
->  EXPORT_SYMBOL_NS(ocelot_spi_init_regmap, "MFD_OCELOT_SPI");
->
-> @@ -296,7 +384,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
->  				     spi->max_speed_hz, OCELOT_SPI_MAX_PADDING_BYTES);
->
->  	dummy_len = max(padding, data->reset_padding_bytes);
-> -	if (dummy_len) {
-> +	if (!ocelot_spi_single_xfer_read(spi, data) && dummy_len) {
-
-Comment.
-
->  		ddata->dummy_buf = devm_kzalloc(dev, dummy_len, GFP_KERNEL);
->  		if (!ddata->dummy_buf)
->  			return -ENOMEM;
-> diff --git a/drivers/mfd/ocelot.h b/drivers/mfd/ocelot.h
-> index fa02590a5026..5d0301f0b194 100644
-> --- a/drivers/mfd/ocelot.h
-> +++ b/drivers/mfd/ocelot.h
-> @@ -32,7 +32,8 @@ enum ocelot_chip {
->   *			reset default of the chip around a chip reset.
->   * @dummy_buf:		Zero-filled buffer of at least spi_padding_bytes size.
->   *			The dummy bytes that will be sent out between the
-> - *			address and data of a SPI read operation.
-> + *			address and data of a SPI read operation. Not
-> + *			allocated when reads are done in a single transfer.
->   */
->  struct ocelot_ddata {
->  	enum ocelot_chip chip;
->
-> -- 
-> 2.52.0
->
-
--- 
-Lee Jones
+Tested-by: Matt Fleming <mfleming@cloudflare.com>
