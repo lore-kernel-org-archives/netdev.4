@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179224;
-	b=gMUSLY0qsht5yma5CunO+tH5BwvYDLW4kCGgZpRmLrnCMqTKISMQTiir5lB7ONeEhISw
-	 8ir98q43bv8vDjM+cK1jU7c+W6B1k80vUSD8/iKBqg74ApTwpurIa1hb8YAWmEOaj/H0O
-	 O7lQVf/n9gm0mzuCMdVJNq2EkK9Gs62Cn7JuCXl/5yaKuNzbMnRe5SsVmJVaCyht8bRUC
-	 hVjjVyLDZbdhb2m8DzGSGjUiq0vYLdlMj/xE5qIgiw40FO5+JhGdLbagnOw/tEYgJGyT9
-	 SFT6qrWzq5+TGyJz53hJxnaWBnGyw+OwivtRtuKoa30+NBky2wpFOaC48iO3SC3xFJA==
+	t=1796179262;
+	b=f7eGcK4eMufGwbfr3QMEVptcGBqwDJ1ForPpHFL75Tjqer9s0fWKWd2+z78Lpj5eccAj
+	 AtkoHWSyNGZa+gwpgfq8oZ7DZJ5xsw6shPVJsjyKH6CnzfyRXKvRVzBJshK1ebWeRyt14
+	 kHqbDZYYI7JLYpcSCXOVuDnX7KwYxP47NnY76oqbhBCC19CBDcNtlbkZSh8yjEMfCPb/2
+	 lLbXfPxpW9o++DlfUD4b1w3ew1ybe+lSDc9iYAgm3yEv21cjY+VpXZ6aAHEvu4cftHUtI
+	 eGXRKTEhv9Lq+HrX8R73sb+b701sJQDOBNMX4JF2Ya2ueU6/5uSs0VZz9YJ1aMEs8dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179224;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=QrPM+brB0fOSEp3qdKyR0O4i3AZiohpJ9esY9MGc4yc=;
-	b=SY7vSNRfwM6TgXBCv/t6BbdKGGGE9EVgRNJTEk2+hHQODk0DWNkHnEcIGtOp4sRRbJ0s
-	 YjVWG50XNasYasSm9uLLe0Q9tUDeg1WXl7YB+WmLl/jSt8JT6Zv0X6DsILC7tbeIaJkDp
-	 Szp0QCJPKFC8oMXTvq7Fange7BngaYEuODj9EUaqy7BYxhgYklwofi1Jbbocf8A4Olo0U
-	 hRpeJTVKHCp9tV+mXTP8pnlpWUoYVEHss4ERhJYqQ9yyIrWHHvGfy7iWI6YJCpJE7w5M3
-	 Bn9gumnUftNM8Qzha5doa69zRc1AeR57urZHqBrn/jsVWnhqxjrYrA9R1hMPMK0ipew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179262;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jPuDGRsCFqZmfoZFIxabDqZReCaHQgf17psndGIaB/E=;
+	b=mtDFfscotG5G5zk/jhNetg54p9XOhbZ3malx3u9+OFXHkK+m/w94f1d/dGdzn3XNnE8W
+	 9z3JHQ74Tyy4yyuDDt/JMBtWEyXil+8RIurCrnQqHgQ2TPrmS3Tg/UZQUNlDG9Cqw3f3Z
+	 Sq6d0UwFNhvzTuL/nJf7PyMJJlmR6Yw1PSMVzDymAyUdEa5x8uUriS6xxeFC2R9ZuzHL7
+	 iax8pvzQf/bz/sJqNdp897f3h94ypvJpzolQdxbGs1I2gk1Lt6RiH9nIa5k5JZJrHxDkJ
+	 Nv1xDXAPnBzfmXEysQHuc68ed6so9QMS2oG5HrFxNGbc53rTTf8jqVQb7f4ug5BUYPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSPxzftD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B8E606C3F8;
-	Wed,  2 Dec 2026 02:40:24 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Bf2sdZ92;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09AED606A339;
+	Wed,  2 Dec 2026 02:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09AED606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSPxzftD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B891A1F0089F;
-	Wed,  2 Dec 2026 02:40:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796179223;
-	bh=QrPM+brB0fOSEp3qdKyR0O4i3AZiohpJ9esY9MGc4yc=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NSPxzftDaIlEby5FFed6QDA5ailbOb3iGvoFdGPniq7LOxZmYvgttHof954KGkuaR
-	 4CG6bqZsmSwlMWbhwxOyZT4PJwJI29acXW7XP5ehYtobi2ZJu1jx7CplVNswO2VBkI
-	 igdqX0CApYotJA5B5g2adwwYUbOh95bOK8jI/07CSRSM7ZQbu8Qxr94SgoFjezqdmI
-	 bXMB7b8eV3OkxBZJ/mqj/H5Mi8ijZS7+a0BAFSeF94q34rfL8GWZsGoDGDETCjmWom
-	 3tAgwnCx59mQNQVs6sXfsPt1O6+3S3odehJkgJ3KCyZdBk1kyD0tyfnFmNJoRQrjva
-	 /LBFLfV66URMg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE77A380821E;
-	Wed,  2 Dec 2026 02:40:23 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Bf2sdZ92
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=Bf2sdZ923JdNCwL6ieIdCfQAPN3Jamvw+8Ft5CSNMxxtlBAJkbTbOg0u3r32vuz5/2AvfNq9eD5MJ
+	 g6tGgx923MkQz2zHvlYh3nTtQCT5J34DyplGw6cNIC7FHfA+j2yWGLoVf1jkcIvDrcYcapKlVjKv72
+	 wir5AwjBo0S8zYjA=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b0f8539b60-2b779;
+	Wed, 02 Dec 2026 10:40:57 +0800 (CST)
+X-RM-TRANSID:2ee46b0f8539b60-2b779
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b0f853742e-33f80;
+	Wed, 02 Dec 2026 10:40:57 +0800 (CST)
+X-RM-TRANSID:2ee86b0f853742e-33f80
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: Allison Henderson <achender@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v6 0/2] net/rds: fix the probe cm_id lock ordering
+Date: Wed,  2 Dec 2026 10:40:52 +0800
+Message-ID: <20261202024054.1945-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,45 +68,84 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] dpll: zl3073x: do not block DPLL callbacks while
- PTP
- ops wait
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179617922225.1132066.13737716462255582317.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 02:40:22 +0000
-References: <20261125154245.205758-1-ivecera@redhat.com>
-In-Reply-To: <20261125154245.205758-1-ivecera@redhat.com>
-To: Ivan Vecera <ivecera@redhat.com>
-Cc: netdev@vger.kernel.org, min.li@microchip.com, vadim.fedorenko@linux.dev,
- arkadiusz.kubalewski@intel.com, jiri@resnulli.us, richardcochran@gmail.com,
- poros@redhat.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org
 
-Hello:
+syzbot reported a circular locking dependency between rds_trans_sem and
+rdma_cm's handler_mutex:
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+  CPU0 (passive connection)          CPU1 (bind)
+  ----                               ----
+  mutex_lock(&handler_mutex)         down_read(&rds_trans_sem)
+  rds_ib_cm_handle_connect()         rds_ib_laddr_check()
+    rds_conn_create()                  rdma_destroy_id()
+      rds_trans_get_preferred()          mutex_lock(&handler_mutex)
+        down_read(&rds_trans_sem)
 
-On Wed, 25 Nov 2026 16:42:45 +0100 you wrote:
-> The PTP clock operations hold the channel lock while they wait for the
-> device: up to 1 s for a pending ToD write to be applied on the next
-> 1 Hz edge, up to 1 s for a previous TIE write and up to 3 s for a
-> previous output phase step. The DPLL callbacks and the periodic state
-> check of the channel take the same lock, so they wait as well. The DPLL
-> callbacks wait under the global dpll_lock, which stalls the requests
-> for all DPLL devices in the system.
-> 
-> [...]
+Patch 1 fixes the cycle the way the review asked for: take the module
+reference for the candidate transport under rds_trans_sem, drop the
+semaphore, and only then call ->laddr_check().
 
-Here is the summary with links:
-  - [net,v2] dpll: zl3073x: do not block DPLL callbacks while PTP ops wait
-    https://git.kernel.org/netdev/net/c/096aa013a275
+Running that on a two-node rxe setup showed one more problem on the same
+path, which patch 2 fixes: when ->laddr_check() runs from the passive
+connection path, cma_ib_req_handler() already holds the listener's
+handler_mutex, and rds_ib_laddr_check() creates and destroys a probe
+cm_id whose rdma_destroy_id() takes the handler mutex of the probe id.
+Both are instances of the same lock class, so lockdep reports a
+recursive locking dependency.  Destroy the probe id from rds_wq, where
+neither lock is held.
 
-You are awesome, thank you!
+Evidence, both nodes on a PROVE_LOCKING kernel, rxe0 on each node, an RDS
+connection established and then a bind() to an address that is not on an
+RDMA device (which is what reaches rds_ib_laddr_check_cm()):
+
+  mainline:  WARNING: possible circular locking dependency detected
+             rds_trans_sem --> &id_priv->handler_mutex
+                           --> &id_priv->handler_mutex/1
+             ... rdma_destroy_id <- rds_ib_laddr_check
+                 <- rds_trans_get_preferred <- rds_bind
+                 and down_read(rds_trans_sem) <- rds_trans_get_preferred
+                 <- __rds_conn_create
+
+  this series: no lockdep report at all in the same run.
+
+I could not run syzbot's reproducer; the setup above is a hand-made
+equivalent.  No runtime testing on real RDMA hardware was done, so the
+patches are compile tested (W=1) and tested on rxe only.
+
+v6:
+- add patch 2: the ordering fix alone still leaves the probe cm_id
+  destroy nested under the CM handler's mutex, which lockdep reports as
+  recursive locking once the semaphore cycle is gone.
+- patch 2 fails the address check with -ENOMEM above the bound instead
+  of returning -EAGAIN, so rds_trans_get_preferred() cannot fall back to
+  another transport.
+
+v5:
+- implement the ordering fix in rds_trans_get_preferred() as requested
+  in the review (dropping the net/rds/ib.c workqueue, the global cap and
+  the rds_wq flush of v4) and describe the report as a lock class
+  conflict rather than a deadlock.
+
+v4 and earlier:
+- deferred rdma_destroy_id() to a workqueue and bounded the backlog.
+
+Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+Suggested-by: Allison Henderson <achender@kernel.org>
+Link: https://lore.kernel.org/all/d83709308a038467b3a4849d814978b84328d2bc.camel@kernel.org/
+Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+Cc: stable@vger.kernel.org
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+
+Aibing Chen (2):
+  net/rds: drop rds_trans_sem around laddr_check()
+  net/rds: defer the probe cm_id destroy to rds_wq
+
+ net/rds/ib.c        | 50 +++++++++++++++++++++++++++++++++++++++++++++++--
+ net/rds/transport.c | 24 +++++++++++++++-------
+ 2 files changed, 67 insertions(+), 7 deletions(-)
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+2.50.1.windows.1
+
 
 
