@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201229;
-	b=hfxxf/q1f+k4F1f5vHkqaFsWjhUIVsVdZqVey+ZGqLnLmPLinLsspi1MV0tFFFcxhjgM
-	 +NblC78ymT+KssRRin3Mpt5cBkhhofP3fg5ehVEkS/J1a/jU71IT5SexiKX7hAvBl9uA3
-	 j4zQ8Q8+YDTUxUgV2KrmSbpekMyZzVohCx2xcejulxywlb2dbSB9g4bh2mRu/ms7uBqnC
-	 OngHUMo0i5+X0jZeKbK2ZAqEHdDy2PAScapKY0hNq725vFA8c8rVfBWyu12r73YZJwBeb
-	 t7arV5ry3bjZJj1LwO7bFpvYsDCp1my9KbwcPOqVUzW8B7M5b41tbMs8Hj5FpNHdOuQ==
+	t=1796201231;
+	b=CsKljmVvr4TJrm8ppmG3ZYJAiPDQItK69F1Q8exJyudrg1ZuPX3sargPfplLz7V4CUrO
+	 ccf3xPxzLTRZYfUEcYf604aAHh9sluziaGJJPRPZCaOgtv3tUDG9UWfQnDJDW5YM/J0eV
+	 N8geBxvLWihtVcG1iqG2dhW7aj6HyTzPQ9VxbacfIswthzFnINLgaQl6qCajf9GQxjYp1
+	 ouFucaZEpy24iRBgGqbaomv4KwR5ZqeoVmyjSurHdATDEBVuj113hGxisNseK++xyOCWZ
+	 FJn5e/EcaU2aUYTuUMXX+EYKBk5/SFhPegh8BWPkgf1ZUAG+4x/Kzakob7KC1CcHfnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201229;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=rh3e0KtP3H9unXzhtwNtdQKV9Qlf/WU4/9Hdcf+h+T0=;
-	b=2ycqEpGe/ULqNvNQAkmMhEqz/DjiPZi34GRkUxN9rjRus8Dr/uQrK7ClJBUZ0ZaEHFVG
-	 mJYOMJSfp9+KN9Bok1JxEKYoAF75dskFr6m0gv3v2qLVS9G5/6yKMW5XEdQVQPS0ORXC9
-	 axehUa3SyLscoty9LOnytEquKeLg25Enrk8KV8pqKDWD+hStBritJDZzFE1bdijrSRcCd
-	 6aL7GpK8pRjNKs1C2D0QmvC7k3YjXS436oXAjgzTMaxkcc4RIUX6jBJWJJuZbSHurl56N
-	 jIx2sq1/HZvI+5ypsMdfh6FfPprA4bMq1rSie9NXWU1e3zPTHJ0yHNX2ohzu7yWpOhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201231;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=avR2rJ/bR9/YXe3hCNiXDDixQMOEO4SR/eaFDUyKjvs=;
+	b=Okrf984zcvuLzaHpxbfTqijENZ9VmHEm+JX96lVdo5Du+oNwo3iXcHbX8jOYVMri6MVF
+	 3zb9Pdfbd2+h5SZC+qb20aq9AWrW4w1zACs6KJMyiodQrfRywaB3ZCHaIAPgu0xkFmdp9
+	 40qBJmEJOJl5D6tWKAH8du2WQQCtaOyRTcUU68CW4y0tl0gJjdI5ZLJ7gVtPgbtprRA/x
+	 ID+PUd7Txbvx6NZcDnzDd1kPhyZ1N9qib5rIBsIz7MMZ3COAkEh6KLMObLLiWKi3lXmTN
+	 zX6uPvaMIGjRyJJSxq1mWqaVoXQUIz/SCt3C7W93vIP5iKS0tDhb00+YW7prKano+uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ScscEzJp;
-	arc=none smtp.remote-ip=91.218.175.242
-Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIGzXEu9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4EBE606A691
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4EBE606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A908B606A331
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ScscEzJp
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Juc6Kp9ev7GsCm3OYrCyIwuMUBzsmNDOuxJudQuAGh4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796201224; v=1; x=1796806024;
- b=ScscEzJppbryMvzeO77SfIat8iQL2xPaJyD18L4Zv+xgj7hgzr89tmTvD6A667YW4YVVQEB3
- TiP5REWZSTp3FVy7CULq/DuX7rAjyilohzyZ+wNCNgfzre7AMFul1FLWqdh62BS41IAtX6QlqNs
- wA+zcNDnIN3U+IuRN+Qj1ZD4=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id eee71944fdbf0e15;
-	Wed, 02 Dec 2026 08:47:04 +0000
-X-Mizu-Trace-ID: eee71944fdbf0e15
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Wed, 02 Dec 2026 16:46:28 +0800
-Subject: [PATCH net-next v6 2/6] seg6: add RFC8986 flavor support for End.X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIGzXEu9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 236351F0089C;
+	Wed,  2 Dec 2026 08:47:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796201230;
+	bh=avR2rJ/bR9/YXe3hCNiXDDixQMOEO4SR/eaFDUyKjvs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AIGzXEu9awc+wC8kel5x9d3nqmEJsgHO3i0zQCzirJyjRvGvqtD9tP+5c8q7aOvpf
+	 bQu3dkgi62lqhUrRjS+QSBDzb025XvGA203d0GTXB3QVLkpORtQnah3bjrxGDvOH9H
+	 FgPhBAOtS0ptSENdLbwqgpehSUXe1mOHy5bdk8VdrGVTGJOSRwlM2U5el99yFyBuJr
+	 gYps5pbszs/m3RfaQUT5ykw7EArE263Co10+eXrgJGc2CyC96uWceZskqs018Coi1e
+	 3z7Va6SFcsVAfrF0BQnLFspEbieyl4lsWDa5k890ExSPHuJ/MmKzo4WlD5CGp20gTA
+	 k5QIkmJqQu+mg==
+Date: Wed, 2 Dec 2026 10:47:04 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Amir Hosseini <me@amir.fyi>
+Cc: akpm@linux-foundation.org, edumazet@kernel.org, davem@davemloft.net,
+	brauner@kernel.org, muchun.song@linux.dev, linux-mm@kvack.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH] mm/mm_init: don't shrink large system hash tables below
+ low_limit
+Message-ID: <aw_bCJZhudF59_HQ@kernel.org>
+References: <aw7fxwCeHX5jFYW1@kernel.org>
+ <20261201182438.2672909-1-me@amir.fyi>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,86 +59,35 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-srv6_flavors_endx-v6-2-4e50b828e702@kylinos.cn>
-References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
-In-Reply-To: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>, 
- Andrea Mayer <andrea@common-net.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201182438.2672909-1-me@amir.fyi>
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+On Tue, Dec 01, 2026 at 06:24:38PM +0000, Amir Hosseini wrote:
+> On Tue, Dec 01, 2026 at 04:55:03PM +0200, Mike Rapoport wrote:
+> > Since that table is allocated in an initcall why not simply replace it with
+> > kvmalloc_array()?
+> 
+> Good idea, that's much simpler. I tested it with the same fail_page_alloc
+> setup and the crash is gone. I'll send a patch.
+> 
+> > You are right that the loop should respect the low_limit, but the entire
+> > alloc_large_system_hash() is quite convoluted and I believe it requires
+> > more drastic refactoring.
+> 
+> TCP is where I hit this, but UDP depends on low_limit too.
+> udp_lib_get_port() keeps a bitmap on the stack that assumes at least 128
+> slots, so if the table shrinks to 64 it writes past the end. KASAN catches
+> it on a bind to port 0. This is very unlikely in practice. I can send a
+> small patch that just stops the loop at low_limit, unless you prefer to
+> fold it into your cleanup.
 
-The End.X behavior only advertises NEXT-C-SID and falls back to plain
-input_action_end_x_core() for anything else, so "End.X flavors psp" is
-rejected at present. RFC 8986 defines PSP for End.X as well, and
-end_flv8986_core() already implements the flavor dispatch used by End.
-
-Add SEG6_LOCAL_FLV8986_SUPP_OPS to SEG6_LOCAL_END_X_FLV_SUPP_OPS and
-process flavors in input_action_end_x() the same way input_action_end()
-does. With no flavor configured the behavior is unchanged.
-
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
- net/ipv6/seg6_local.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
-
-diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index fc651a83e4b7..6830f7d5e066 100644
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -122,7 +122,8 @@ struct bpf_lwt_prog {
+Yes, please.
+A small patch can be backported, a larger cleanup can't :)
  
- #define SEG6_LOCAL_END_FLV_SUPP_OPS	(SEG6_F_LOCAL_FLV_NEXT_CSID | \
- 					 SEG6_LOCAL_FLV8986_SUPP_OPS)
--#define SEG6_LOCAL_END_X_FLV_SUPP_OPS	SEG6_F_LOCAL_FLV_NEXT_CSID
-+#define SEG6_LOCAL_END_X_FLV_SUPP_OPS	(SEG6_F_LOCAL_FLV_NEXT_CSID | \
-+					 SEG6_LOCAL_FLV8986_SUPP_OPS)
- 
- struct seg6_flavors_info {
- 	/* Flavor operations */
-@@ -939,7 +940,7 @@ static struct ipv6_sr_hdr *seg6_flv8986_get_srh(struct sk_buff *skb)
- }
- 
- /* process the packet on the basis of the RFC8986 flavors set for the given
-- * SRv6 End behavior instance.
-+ * SRv6 End, End.X behavior instance.
-  *
-  * Returns with skb freed on failure. On success, the caller must complete
-  * final processing and forward the packet.
-@@ -1041,12 +1042,20 @@ static int input_action_end_x(struct sk_buff *skb, struct seg6_local_lwt *slwt)
- {
- 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
- 	__u32 fops = finfo->flv_ops;
-+	int ret;
-+
-+	if (!fops)
-+		return input_action_end_x_core(skb, slwt);
- 
--	/* check for the presence of NEXT-C-SID since it applies first */
--	if (seg6_next_csid_enabled(fops))
-+	/* NEXT-C-SID is evaluated first, when configured */
-+	if (seg6_use_next_csid(skb, finfo))
- 		return end_x_next_csid_core(skb, slwt);
- 
--	return input_action_end_x_core(skb, slwt);
-+	ret = end_flv8986_core(skb, slwt);
-+	if (ret)
-+		return ret;
-+
-+	return input_action_end_x_finish(skb, slwt);
- }
- 
- static int input_action_end_t(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+> Thanks,
+> Amir
 
 -- 
-2.56.0
-
+Sincerely yours,
+Mike.
