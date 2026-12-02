@@ -1,73 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227883;
-	b=rt3hbUs1EtdwmHVD2ZJusWEfVFMWGTAMoYI0V+0J5OUg5RESGda0XALnJSWayE5/t0jq
-	 4V+epNKABPKVhuGVfgsWpcFNh+J6T5tOOXgRhLhz9aYGZkRrg4voDbB9GeSbTlmwMiUS3
-	 RQvj1VQbSQaKFDeNlJyk3+Iv/2YAtNvB88/AWKEZZDkEX/uuwBm61OKtJdQ4LeM/GMCyL
-	 zTXl+ZQz0tJXW+K9Sxopjvj2wFf+vSdtUl9kxBZ88jFZfvJ14OjR6HpUX12IOQEk1nuIl
-	 Jb5fzWdXJAlOLTBY4DscJUspFD8DaNmyRo/FoPzxoHM17eDIT2PrihZMEVqrvkvQjkw==
+	t=1796227895;
+	b=4wq/el/picVnqgmoOFDQQcpdqwQ4/b93Yin8BBfYMxMl67ydiuC2WV5cY2OKVQbNisto
+	 CvBfF+bdLJcAhGkslUE1twxiDC9NPl0WJllVwdaarMrhevfbUmo0ToA1lmtBEiHIFMGKl
+	 Yp4ihNKNdSdcsqq/pGA27mMEy6QGp+okcm5VwKOtiAA03jz1nIbdibOdRIppdJyUjyywn
+	 F3jXbzZfSvwyQL/sac7/TERPG4+CINkG0dC0Fwkrvfz78HdgCsyLB5YHZU690+6a+Vs0W
+	 DyDaGEeTRo6nGNzfnHQAaSHn8uIMCzFDHgGBBg3ayC2fMvkgjyhop9GrShGxpijPKsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227883;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=69IMlxd1yyzCik/ilOvlhVjJOKvIow1TWfSAjqdXKAs=;
-	b=AyYxNqsQCRC7GRAlai/RIPpw5sfoSra2w/vU7F6f6e6fCLa8yqSiId8T8GAXIGHk7NmY
-	 s7FAPXVMjTG27iGY/6a741Hl97RXzmoJ9ZUxbri9+UvF2x2xAhXC+DoW+LUol65Cx9fjZ
-	 6dXSObII9mRxmvGMGFFhbi27T9yCPbvmBdv6aKzpdWJGAjU/Gt+WyTsQpl56YCX4+Xugj
-	 cNM0rJu2IVsohE2YbUqX1aKN+8teBh2yvJNqQNkzmcWVx4PBWIUu4eE1iSYf3cZdzLLQP
-	 Hzizf9zRtw4pjXzI3+mTU0fTQXiR5HCE/bkOAlUoBGl3WY/5DUbgq/4bVnVcl8YpQ8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dYY1MSd2+iXsm/bpEw5HHXkONNSu56PNu3p2ZpwWRho=;
+	b=Jl9VUYvwIOzsvEskOaCDFteQ3bkzJp46Wk4Kz82hJbtR9bWMOPDDYUEpe97hAfThMN66
+	 J/429Rh9rVKireNU9PHfvqYAzjwC/w040a2+0iqlweylPqAkMLDBeA09x+aDdBP26CTGe
+	 fJPeRlIzG7eNIPGkvQt3rCu48H4a/gUrWBX1UGZsV80cNoCTdxXBi6v6UDWb4pK7y7Ufm
+	 aFVdh40V+gPHedBbgVKi852r5hNsnwXkpO4jJjNIonebs8HLHquHqLSqhnr/XFf7Qdrxw
+	 R5YvOzw6jgR6kKJm1Gm/zymlNnYTW/v4yf8aK3cuYyasLly2z3Uf5Kbvq+SSq5JP92w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=SXsGccrT;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ieee.org;
+	spf=pass smtp.mailfrom=ieee.org;
+	dkim=pass header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=R51aChhY;
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A604606A31A;
-	Wed,  2 Dec 2026 16:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A604606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A82606A330
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 16:11:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6A82606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ieee.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ieee.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=SXsGccrT
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
-	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
-	In-Reply-To:References; bh=69IMlxd1yyzCik/ilOvlhVjJOKvIow1TWfSAjqdXKAs=; b=SX
-	sGccrT/tAM4bT7hazSsgIyqonMWogirMhVJ4XrZfnIeVHm8NeYzJaEDZq4dizwuuh+p9Ml0S8FGQn
-	vOYbTvLcq8txyb4IVoHfX54gpgeWsM7UdCm0fsp4o/XUuiZ9PgOQ1wMShBMKdzPiQVHOSNojkmFGQ
-	DGM/Wu4nePYJ3k4=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xYmvF-002rHk-20; Wed, 02 Dec 2026 17:11:09 +0100
-Date: Wed, 2 Dec 2026 17:11:09 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Hans Ulli Kroll <ulli.kroll@googlemail.com>,
-	Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v6 2/3] net: cortina: Add CS7542 CPU network
- datapath
-Message-ID: <cd91771e-9117-45c8-8923-039f8af7e6ea@lunn.ch>
-References: <20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com>
- <20261202-b4-cs7542-ethernet-v6-2-a8c1905efa9f@gmail.com>
- <8fc46e0b-0b85-4bad-9c78-58cb5f2dd2d3@lunn.ch>
- <179617937855.5.11721813140107507027@gmail.com>
+	dkim=pass (1024-bit key) header.d=ieee.org header.i=@ieee.org header.a=rsa-sha256 header.s=google header.b=R51aChhY
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-71b30ed75a1so7593002eaf.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 08:11:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ieee.org; s=google; t=1796227893; x=1796832693; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dYY1MSd2+iXsm/bpEw5HHXkONNSu56PNu3p2ZpwWRho=;
+        b=R51aChhYgKwnAKHd5/Pr6KplyLUuE8xFFOyqap0sdt+E+mWEZ6vWi1gUaG9NOMuBsy
+         Mbk0KHKC8EbZjPI3keOiIUA36lheB+TprqWF0IGpSTkEZjtajUPZH6HiikyLbhcLmFU8
+         JRaHnaySt1dqolbeYZTJfYDGahq84hZAZthxc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796227893; x=1796832693;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dYY1MSd2+iXsm/bpEw5HHXkONNSu56PNu3p2ZpwWRho=;
+        b=IVANM494RJrH9IOdy/rfHzVIQA+qUWwIdrH16rYa7gC7+RbHVzzChLlwbMrJvEe3Rm
+         y4/Qav0xba5+TQy7ODRL6LCULm2m/FKp1Yg4mK2zpnglLfGnxOiawVYQa5UpkY9FZE7E
+         6gfsVs+wj5qLYxtiHZZ2MDj/RrKTMTlOTVPYk9/nF4k8GBzWZ7zhbpbIniPnLFOl9BKJ
+         QpC9c+Mx9rWqRC98yOjEqSEmlcCWsr1eWpLx0A4UmPbZ3tISsylkW5ZuPoNLX9yQYqbi
+         KwlwCFu7v42dxo+Xx4wRahzI52c4RLGXztStsTfm7pskKm7YQUkMRF0W3TndFLpaXLJd
+         tJEA==
+X-Forwarded-Encrypted: i=1; AL+hErE0qdKTZ3obM1w1dhc5WOR4e+rjK0rfXT0vKdmzSuZnzjWl4hGquMoK+exoLPM6lbQJ0XKBNck=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PQgdejR7dfFJGAmy2n9W4/JjNyohYFemnb+Eb5WRqghVYJ5Ms
+	X0Dhbj9XxTlAvuRJAtv6y+Qt6XqDfivqCmG3ggJ37hDFG2cuguuFdx48jlMrPXC8YQ==
+X-Gm-Gg: AZFdTZdWfA4fM1jo9f8PERjKrvv4jlcD6YqiiOuxrOIZlM53Dnm/5YNOhteHxetF6IK
+	S/eMr4tI4gH4lpGaVQm4Mg3LHaLrgEF83aFVR20/e5YeORvdbJz4jWViRcIgaV/F/hZi/yIEHza
+	ilOA5Y5dQ/NKGoEwExMVp0v72Aol4rrd1ahcEVEF5yAoAd2jqo8FFXoHi9s5v4maII3fMqnJ7r8
+	LKXzSA0UghPm8hgnBw7eGAPQwr1m+GzN4dc6RXpmGe4Cp4nHdq6N0pafD1f4GG6ebcaolyIX5VJ
+	LsFm6lOd5COrwZQsACFTQ3rfQHaaEEbHVEDVJ+njr2/pqgADXkDeHRq9b9CDhtLpVJqKa1vHqgv
+	fPI6ashb26DNqudHMYDUu4kjpA2vZmpaghombeHusquujOibJB3aue/zCILZl54iYgZNSQ8eLEb
+	ffxSL6/t6Gu91dyPVIWFYAoQ8pNcngiqxPWcEeWBSMIltGht4ZoG5PCzitIls6xQiPVoYXE1igA
+	t7E8qTmyo9/d/vx3nf4uiOmDqQvrj6ysSTxocRUMbxwmI5cMlvr363MpFV9WgEIzGtdMxHc+rwv
+	pVCSLh/3tjK4F64Dh1HZ+FZ37A==
+X-Received: by 2002:a05:6820:829:b0:71b:845a:3340 with SMTP id 006d021491bc7-71b845a3cacmr20089558eaf.67.1796227892615;
+        Wed, 02 Dec 2026 08:11:32 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.googlemail.com with ESMTPSA id 46e09a7af769-86322db2d1asm27998290a34.4.2026.12.02.08.11.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 08:11:31 -0800 (PST)
+Message-ID: <0cb3acfc-7968-49d5-bfc0-41f523f00452@ieee.org>
+Date: Wed, 2 Dec 2026 10:11:30 -0600
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,30 +89,886 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179617937855.5.11721813140107507027@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] treewide: Centralize Qualcomm PAS IDs
+To: Konrad Dybcio <konradybcio@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Bryan O'Donoghue <bod@kernel.org>, Mauro Carvalho Chehab
+ <mchehab@kernel.org>, Alex Elder <elder@kernel.org>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ Sumit Garg <sumit.garg@oss.qualcomm.com>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
+ netdev@vger.kernel.org, linux-remoteproc@vger.kernel.org,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+References: <20261202-topic-pas_id-v1-1-23fc20faa6dc@oss.qualcomm.com>
+Content-Language: en-US
+From: Alex Elder <elder@ieee.org>
+In-Reply-To: <20261202-topic-pas_id-v1-1-23fc20faa6dc@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 05:42:58AM +0300, Fil Dunsky wrote:
-> Hi Andrew,
+On 12/2/26 4:26 AM, Konrad Dybcio wrote:
+> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 > 
-> Thanks for the review. The Cortina NI has one MAC_ADDR0 register for
-> octets 0–3 and one MAC_ADDR1 field for octet 4. Each GE port has its own
-> CONFIG2.mac_addr6 field at 0x18 + 12 * port. The vendor driver describes
-> the resulting address as the source for generated pause frames
+> The PAS functions take a unique ID, assigned to a concrete firmware
+> binary type. Centralize them in the PAS header to better reflect that
+> and make reasoning about the missing ones easier.
+> 
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Pause frames don't really matter what address they use, they never get
-passed the MAC into the network stack. They also use a link local
-distination, the source address is ignored by the receiver. So pause
-will probably work with any random source address.
+Yay!  I wanted to do this years ago!
 
-> and
-> the address for WoL detection.
+Reviewed-by: Alex Elder <elder@riscstar.com>
 
-WoL is going to be messy. Basically, if the user has changed the MAC
-address, you cannot report the MAC supporting magic packet. Or you
-need to somehow give the user a way to know what address it is
-listening for. Maybe just rely on the PHY doing WoL?
+> ---
+> Unless anyone has objections, I think we should just take this through
+> the qcom tree.
+> ---
+>   drivers/gpu/drm/msm/adreno/a5xx_gpu.c            |   6 +-
+>   drivers/gpu/drm/msm/adreno/a6xx_gpu.c            |   5 +-
+>   drivers/gpu/drm/msm/adreno/a8xx_gpu.c            |   2 -
+>   drivers/media/platform/qcom/iris/iris_firmware.c |  10 +-
+>   drivers/media/platform/qcom/venus/firmware.c     |   9 +-
+>   drivers/net/ipa/ipa_main.c                       |   5 +-
+>   drivers/remoteproc/qcom_q6v5_mss.c               |   4 +-
+>   drivers/remoteproc/qcom_q6v5_pas.c               | 144 +++++++++++------------
+>   drivers/remoteproc/qcom_wcnss.c                  |  11 +-
+>   include/linux/firmware/qcom/qcom_pas.h           |  27 +++++
+>   10 files changed, 119 insertions(+), 104 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+> index bec8219356df..0bc9aa3ead31 100644
+> --- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+> +++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+> @@ -16,8 +16,6 @@
+>   extern bool hang_debug;
+>   static void a5xx_dump(struct msm_gpu *gpu);
+>   
+> -#define GPU_PAS_ID 13
+> -
+>   static void update_shadow_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+>   {
+>   	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
+> @@ -679,7 +677,7 @@ static int a5xx_zap_shader_resume(struct msm_gpu *gpu)
+>   	if (adreno_is_a506(adreno_gpu))
+>   		return 0;
+>   
+> -	ret = qcom_pas_set_remote_state(SCM_GPU_ZAP_SHADER_RESUME, GPU_PAS_ID);
+> +	ret = qcom_pas_set_remote_state(SCM_GPU_ZAP_SHADER_RESUME, QCOM_PAS_ID_GPU);
+>   	if (ret)
+>   		DRM_ERROR("%s: zap-shader resume failed: %d\n",
+>   			gpu->name, ret);
+> @@ -699,7 +697,7 @@ static int a5xx_zap_shader_init(struct msm_gpu *gpu)
+>   	if (loaded)
+>   		return a5xx_zap_shader_resume(gpu);
+>   
+> -	ret = adreno_zap_shader_load(gpu, GPU_PAS_ID);
+> +	ret = adreno_zap_shader_load(gpu, QCOM_PAS_ID_GPU);
+>   
+>   	loaded = !ret;
+>   	return ret;
+> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+> index 54b2acb56bf1..96ac622d0548 100644
+> --- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+> +++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+> @@ -11,11 +11,10 @@
+>   
+>   #include <linux/bitfield.h>
+>   #include <linux/devfreq.h>
+> +#include <linux/firmware/qcom/qcom_pas.h>
+>   #include <linux/pm_domain.h>
+>   #include <linux/soc/qcom/llcc-qcom.h>
+>   
+> -#define GPU_PAS_ID 13
+> -
+>   static u64 a6xx_gmu_get_timestamp(struct msm_gpu *gpu)
+>   {
+>   	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
+> @@ -1134,7 +1133,7 @@ int a6xx_zap_shader_init(struct msm_gpu *gpu)
+>   	if (loaded)
+>   		return 0;
+>   
+> -	ret = adreno_zap_shader_load(gpu, GPU_PAS_ID);
+> +	ret = adreno_zap_shader_load(gpu, QCOM_PAS_ID_GPU);
+>   
+>   	loaded = !ret;
+>   	return ret;
+> diff --git a/drivers/gpu/drm/msm/adreno/a8xx_gpu.c b/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
+> index a1747990e10e..2c23e7efe716 100644
+> --- a/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
+> +++ b/drivers/gpu/drm/msm/adreno/a8xx_gpu.c
+> @@ -14,8 +14,6 @@
+>   #include <linux/pm_domain.h>
+>   #include <linux/soc/qcom/llcc-qcom.h>
+>   
+> -#define GPU_PAS_ID 13
+> -
+>   static void a8xx_aperture_slice_set(struct msm_gpu *gpu, u32 val)
+>   {
+>   	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
+> diff --git a/drivers/media/platform/qcom/iris/iris_firmware.c b/drivers/media/platform/qcom/iris/iris_firmware.c
+> index 21f57d37da18..a029938eeae2 100644
+> --- a/drivers/media/platform/qcom/iris/iris_firmware.c
+> +++ b/drivers/media/platform/qcom/iris/iris_firmware.c
+> @@ -13,8 +13,6 @@
+>   #include "iris_core.h"
+>   #include "iris_firmware.h"
+>   
+> -#define IRIS_PAS_ID				9
+> -
+>   /* Detect Gen2 firmware by scanning the blob for:
+>    *   QC_IMAGE_VERSION_STRING=<version>
+>    * and then checking:
+> @@ -210,7 +208,7 @@ static int iris_load_fw_to_memory(struct iris_core *core)
+>   	memset(mem_virt, 0, res_size);
+>   
+>   	ret = qcom_mdt_load(dev, firmware, fw_name,
+> -			    IRIS_PAS_ID, mem_virt, mem_phys, res_size, NULL);
+> +			    QCOM_PAS_ID_VIDEO, mem_virt, mem_phys, res_size, NULL);
+>   
+>   	if (!ret)
+>   		iris_detect_firmware(core, fw_name, mem_virt, res_size, desc);
+> @@ -233,7 +231,7 @@ int iris_fw_load(struct iris_core *core)
+>   		return ret;
+>   	}
+>   
+> -	ret = qcom_pas_auth_and_reset(IRIS_PAS_ID);
+> +	ret = qcom_pas_auth_and_reset(QCOM_PAS_ID_VIDEO);
+>   	if (ret)  {
+>   		dev_err(core->dev, "auth and reset failed: %d\n", ret);
+>   		return ret;
+> @@ -247,7 +245,7 @@ int iris_fw_load(struct iris_core *core)
+>   						     cp_config->cp_nonpixel_size);
+>   		if (ret) {
+>   			dev_err(core->dev, "qcom_scm_mem_protect_video_var failed: %d\n", ret);
+> -			qcom_pas_shutdown(IRIS_PAS_ID);
+> +			qcom_pas_shutdown(QCOM_PAS_ID_VIDEO);
+>   			return ret;
+>   		}
+>   	}
+> @@ -257,7 +255,7 @@ int iris_fw_load(struct iris_core *core)
+>   
+>   int iris_fw_unload(struct iris_core *core)
+>   {
+> -	return qcom_pas_shutdown(IRIS_PAS_ID);
+> +	return qcom_pas_shutdown(QCOM_PAS_ID_VIDEO);
+>   }
+>   
+>   int iris_set_hw_state(struct iris_core *core, bool resume)
+> diff --git a/drivers/media/platform/qcom/venus/firmware.c b/drivers/media/platform/qcom/venus/firmware.c
+> index 3a38ff985822..393d38df6a87 100644
+> --- a/drivers/media/platform/qcom/venus/firmware.c
+> +++ b/drivers/media/platform/qcom/venus/firmware.c
+> @@ -21,7 +21,6 @@
+>   #include "firmware.h"
+>   #include "hfi_venus_io.h"
+>   
+> -#define VENUS_PAS_ID			9
+>   #define VENUS_FW_MEM_SIZE		(6 * SZ_1M)
+>   #define VENUS_FW_START_ADDR		0x0
+>   
+> @@ -125,7 +124,7 @@ static int venus_load_fw(struct venus_core *core, const char *fwname,
+>   	}
+>   
+>   	if (core->use_tz)
+> -		ret = qcom_mdt_load(dev, mdt, fwname, VENUS_PAS_ID,
+> +		ret = qcom_mdt_load(dev, mdt, fwname, QCOM_PAS_ID_VIDEO,
+>   				    mem_va, *mem_phys, *mem_size, NULL);
+>   	else
+>   		ret = qcom_mdt_load_no_init(dev, mdt, fwname, mem_va,
+> @@ -237,7 +236,7 @@ int venus_boot(struct venus_core *core)
+>   	core->fw.mem_phys = mem_phys;
+>   
+>   	if (core->use_tz)
+> -		ret = qcom_pas_auth_and_reset(VENUS_PAS_ID);
+> +		ret = qcom_pas_auth_and_reset(QCOM_PAS_ID_VIDEO);
+>   	else
+>   		ret = venus_boot_no_tz(core, mem_phys, mem_size);
+>   
+> @@ -260,7 +259,7 @@ int venus_boot(struct venus_core *core)
+>   						     res->cp_nonpixel_start,
+>   						     res->cp_nonpixel_size);
+>   		if (ret) {
+> -			qcom_pas_shutdown(VENUS_PAS_ID);
+> +			qcom_pas_shutdown(QCOM_PAS_ID_VIDEO);
+>   			dev_err(dev, "set virtual address ranges fail (%d)\n",
+>   				ret);
+>   			return ret;
+> @@ -275,7 +274,7 @@ int venus_shutdown(struct venus_core *core)
+>   	int ret;
+>   
+>   	if (core->use_tz)
+> -		ret = qcom_pas_shutdown(VENUS_PAS_ID);
+> +		ret = qcom_pas_shutdown(QCOM_PAS_ID_VIDEO);
+>   	else
+>   		ret = venus_shutdown_no_tz(core);
+>   
+> diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
+> index 14ac2d2faf7c..a947af6f024b 100644
+> --- a/drivers/net/ipa/ipa_main.c
+> +++ b/drivers/net/ipa/ipa_main.c
+> @@ -69,7 +69,6 @@
+>   
+>   /* The name of the GSI firmware file relative to /lib/firmware */
+>   #define IPA_FW_PATH_DEFAULT	"ipa_fws.mdt"
+> -#define IPA_PAS_ID		15
+>   
+>   /* Shift of 19.2 MHz timestamp to achieve lower resolution timestamps */
+>   /* IPA v5.5+ does not specify Qtime timestamp config for DPL */
+> @@ -623,11 +622,11 @@ static int ipa_firmware_load(struct device *dev)
+>   		goto out_release_firmware;
+>   	}
+>   
+> -	ret = qcom_mdt_load(dev, fw, path, IPA_PAS_ID, virt, phys, size, NULL);
+> +	ret = qcom_mdt_load(dev, fw, path, QCOM_PAS_ID_IPA, virt, phys, size, NULL);
+>   	if (ret) {
+>   		dev_err(dev, "error %d loading \"%s\"\n", ret, path);
+>   	} else {
+> -		ret = qcom_pas_auth_and_reset(IPA_PAS_ID);
+> +		ret = qcom_pas_auth_and_reset(QCOM_PAS_ID_IPA);
+>   		if (ret)
+>   			dev_err(dev, "error %d authenticating \"%s\"\n", ret, path);
+>   	}
+> diff --git a/drivers/remoteproc/qcom_q6v5_mss.c b/drivers/remoteproc/qcom_q6v5_mss.c
+> index dd052a62b858..c1165a93072d 100644
+> --- a/drivers/remoteproc/qcom_q6v5_mss.c
+> +++ b/drivers/remoteproc/qcom_q6v5_mss.c
+> @@ -41,8 +41,6 @@
+>   
+>   #define MBA_LOG_SIZE			SZ_4K
+>   
+> -#define MPSS_PAS_ID			5
+> -
+>   /* RMB Status Register Values */
+>   #define RMB_PBL_SUCCESS			0x1
+>   
+> @@ -1485,7 +1483,7 @@ static int q6v5_mpss_load(struct q6v5 *qproc)
+>   	}
+>   
+>   	if (qproc->need_pas_mem_setup) {
+> -		ret = qcom_pas_mem_setup(MPSS_PAS_ID, qproc->mpss_phys, qproc->mpss_size);
+> +		ret = qcom_pas_mem_setup(QCOM_PAS_ID_MSS, qproc->mpss_phys, qproc->mpss_size);
+>   		if (ret) {
+>   			dev_err(qproc->dev,
+>   				"setting up mpss memory failed: %d\n", ret);
+> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+> index ff2483529d73..2c6cf7538b41 100644
+> --- a/drivers/remoteproc/qcom_q6v5_pas.c
+> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
+> @@ -1100,7 +1100,7 @@ static const struct tmd_name modem_tmd_name[] = {
+>   static const struct qcom_pas_data adsp_resource_init = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+> -	.pas_id = 1,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+>   	.auto_boot = true,
+>   	.ssr_name = "lpass",
+>   	.sysmon_name = "adsp",
+> @@ -1110,7 +1110,7 @@ static const struct qcom_pas_data adsp_resource_init = {
+>   static const struct qcom_pas_data sa8775p_adsp_resource = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mbn",
+> -	.pas_id = 1,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+>   	.minidump_id = 5,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1127,7 +1127,7 @@ static const struct qcom_pas_data sa8775p_adsp_resource = {
+>   static const struct qcom_pas_data sdm670_adsp_resource_init = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+> -	.pas_id = 1,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"lcx",
+> @@ -1142,7 +1142,7 @@ static const struct qcom_pas_data sdm670_adsp_resource_init = {
+>   static const struct qcom_pas_data sdm845_adsp_resource_init = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+> -	.pas_id = 1,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+>   	.auto_boot = true,
+>   	.load_state = "adsp",
+>   	.ssr_name = "lpass",
+> @@ -1153,7 +1153,7 @@ static const struct qcom_pas_data sdm845_adsp_resource_init = {
+>   static const struct qcom_pas_data sm6350_adsp_resource = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+> -	.pas_id = 1,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"lcx",
+> @@ -1169,7 +1169,7 @@ static const struct qcom_pas_data sm6350_adsp_resource = {
+>   static const struct qcom_pas_data sm6375_mpss_resource = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "modem.mdt",
+> -	.pas_id = 4,
+> +	.pas_id = QCOM_PAS_ID_MPSS,
+>   	.minidump_id = 3,
+>   	.auto_boot = false,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1184,7 +1184,7 @@ static const struct qcom_pas_data sm6375_mpss_resource = {
+>   static const struct qcom_pas_data sm8150_adsp_resource = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+> -	.pas_id = 1,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"cx",
+> @@ -1199,7 +1199,7 @@ static const struct qcom_pas_data sm8150_adsp_resource = {
+>   static const struct qcom_pas_data sm8250_adsp_resource = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+> -	.pas_id = 1,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+>   	.minidump_id = 5,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1216,7 +1216,7 @@ static const struct qcom_pas_data sm8250_adsp_resource = {
+>   static const struct qcom_pas_data sm8350_adsp_resource = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+> -	.pas_id = 1,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"lcx",
+> @@ -1232,7 +1232,7 @@ static const struct qcom_pas_data sm8350_adsp_resource = {
+>   static const struct qcom_pas_data msm8996_adsp_resource = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+> -	.pas_id = 1,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"cx",
+> @@ -1246,7 +1246,7 @@ static const struct qcom_pas_data msm8996_adsp_resource = {
+>   static const struct qcom_pas_data cdsp_resource_init = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+> -	.pas_id = 18,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+>   	.auto_boot = true,
+>   	.ssr_name = "cdsp",
+>   	.sysmon_name = "cdsp",
+> @@ -1256,7 +1256,7 @@ static const struct qcom_pas_data cdsp_resource_init = {
+>   static const struct qcom_pas_data sa8775p_cdsp0_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp0.mbn",
+> -	.pas_id = 18,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1277,7 +1277,7 @@ static const struct qcom_pas_data sa8775p_cdsp0_resource = {
+>   static const struct qcom_pas_data sa8775p_cdsp1_resource = {
+>   	.crash_reason_smem = 633,
+>   	.firmware_name = "cdsp1.mbn",
+> -	.pas_id = 30,
+> +	.pas_id = QCOM_PAS_ID_CDSP1,
+>   	.minidump_id = 20,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1298,7 +1298,7 @@ static const struct qcom_pas_data sa8775p_cdsp1_resource = {
+>   static const struct qcom_pas_data sdm845_cdsp_resource_init = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+> -	.pas_id = 18,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+>   	.auto_boot = true,
+>   	.load_state = "cdsp",
+>   	.ssr_name = "cdsp",
+> @@ -1309,7 +1309,7 @@ static const struct qcom_pas_data sdm845_cdsp_resource_init = {
+>   static const struct qcom_pas_data sm6350_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+> -	.pas_id = 18,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"cx",
+> @@ -1328,7 +1328,7 @@ static const struct qcom_pas_data sm6350_cdsp_resource = {
+>   static const struct qcom_pas_data sm8150_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+> -	.pas_id = 18,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"cx",
+> @@ -1346,7 +1346,7 @@ static const struct qcom_pas_data sm8150_cdsp_resource = {
+>   static const struct qcom_pas_data sm8250_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+> -	.pas_id = 18,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"cx",
+> @@ -1361,7 +1361,7 @@ static const struct qcom_pas_data sm8250_cdsp_resource = {
+>   static const struct qcom_pas_data sc8280xp_nsp0_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+> -	.pas_id = 18,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"nsp",
+> @@ -1375,7 +1375,7 @@ static const struct qcom_pas_data sc8280xp_nsp0_resource = {
+>   static const struct qcom_pas_data sc8280xp_nsp1_resource = {
+>   	.crash_reason_smem = 633,
+>   	.firmware_name = "cdsp.mdt",
+> -	.pas_id = 30,
+> +	.pas_id = QCOM_PAS_ID_CDSP1,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"nsp",
+> @@ -1390,10 +1390,10 @@ static const struct qcom_pas_data x1e80100_adsp_resource = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+>   	.dtb_firmware_name = "adsp_dtb.mdt",
+> -	.pas_id = 1,
+> -	.dtb_pas_id = 0x24,
+> -	.lite_pas_id = 0x1f,
+> -	.lite_dtb_pas_id = 0x29,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_ADSP_DTB,
+> +	.lite_pas_id = QCOM_PAS_ID_ADSP_LITE,
+> +	.lite_dtb_pas_id = QCOM_PAS_ID_ADSP_LITE_DTB,
+>   	.minidump_id = 5,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1411,8 +1411,8 @@ static const struct qcom_pas_data x1e80100_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+>   	.dtb_firmware_name = "cdsp_dtb.mdt",
+> -	.pas_id = 18,
+> -	.dtb_pas_id = 0x25,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP_DTB,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1433,7 +1433,7 @@ static const struct qcom_pas_data x1e80100_cdsp_resource = {
+>   static const struct qcom_pas_data sm8350_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+> -	.pas_id = 18,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1450,7 +1450,7 @@ static const struct qcom_pas_data sm8350_cdsp_resource = {
+>   static const struct qcom_pas_data sa8775p_gpdsp0_resource = {
+>   	.crash_reason_smem = 640,
+>   	.firmware_name = "gpdsp0.mbn",
+> -	.pas_id = 39,
+> +	.pas_id = QCOM_PAS_ID_GPDSP0,
+>   	.minidump_id = 21,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1467,7 +1467,7 @@ static const struct qcom_pas_data sa8775p_gpdsp0_resource = {
+>   static const struct qcom_pas_data sa8775p_gpdsp1_resource = {
+>   	.crash_reason_smem = 641,
+>   	.firmware_name = "gpdsp1.mbn",
+> -	.pas_id = 40,
+> +	.pas_id = QCOM_PAS_ID_GPDSP1,
+>   	.minidump_id = 22,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1484,7 +1484,7 @@ static const struct qcom_pas_data sa8775p_gpdsp1_resource = {
+>   static const struct qcom_pas_data mpss_resource_init = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "modem.mdt",
+> -	.pas_id = 4,
+> +	.pas_id = QCOM_PAS_ID_MPSS,
+>   	.minidump_id = 3,
+>   	.auto_boot = false,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1504,7 +1504,7 @@ static const struct qcom_pas_data mpss_resource_init = {
+>   static const struct qcom_pas_data sc8180x_mpss_resource = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "modem.mdt",
+> -	.pas_id = 4,
+> +	.pas_id = QCOM_PAS_ID_MPSS,
+>   	.auto_boot = false,
+>   	.proxy_pd_names = (char*[]){
+>   		"cx",
+> @@ -1519,7 +1519,7 @@ static const struct qcom_pas_data sc8180x_mpss_resource = {
+>   static const struct qcom_pas_data msm8996_slpi_resource_init = {
+>   	.crash_reason_smem = 424,
+>   	.firmware_name = "slpi.mdt",
+> -	.pas_id = 12,
+> +	.pas_id = QCOM_PAS_ID_SLPI,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"ssc_cx",
+> @@ -1533,7 +1533,7 @@ static const struct qcom_pas_data msm8996_slpi_resource_init = {
+>   static const struct qcom_pas_data sdm845_slpi_resource_init = {
+>   	.crash_reason_smem = 424,
+>   	.firmware_name = "slpi.mdt",
+> -	.pas_id = 12,
+> +	.pas_id = QCOM_PAS_ID_SLPI,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"lcx",
+> @@ -1549,7 +1549,7 @@ static const struct qcom_pas_data sdm845_slpi_resource_init = {
+>   static const struct qcom_pas_data wcss_resource_init = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "wcnss.mdt",
+> -	.pas_id = 6,
+> +	.pas_id = QCOM_PAS_ID_WCSS,
+>   	.auto_boot = true,
+>   	.ssr_name = "mpss",
+>   	.sysmon_name = "wcnss",
+> @@ -1559,7 +1559,7 @@ static const struct qcom_pas_data wcss_resource_init = {
+>   static const struct qcom_pas_data sdx55_mpss_resource = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "modem.mdt",
+> -	.pas_id = 4,
+> +	.pas_id = QCOM_PAS_ID_MPSS,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+>   		"cx",
+> @@ -1575,8 +1575,8 @@ static const struct qcom_pas_data milos_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mbn",
+>   	.dtb_firmware_name = "cdsp_dtb.mbn",
+> -	.pas_id = 18,
+> -	.dtb_pas_id = 0x25,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP_DTB,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1595,8 +1595,8 @@ static const struct qcom_pas_data nord_adsp_resource = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mbn",
+>   	.dtb_firmware_name = "adsp_dtb.mbn",
+> -	.pas_id = 1,
+> -	.dtb_pas_id = 36,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_ADSP_DTB,
+>   	.minidump_id = 5,
+>   	.auto_boot = true,
+>   	.early_boot = true,
+> @@ -1616,8 +1616,8 @@ static const struct qcom_pas_data nord_cdsp0_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mbn",
+>   	.dtb_firmware_name = "cdsp_dtb.mbn",
+> -	.pas_id = 18,
+> -	.dtb_pas_id = 37,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP_DTB,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1637,8 +1637,8 @@ static const struct qcom_pas_data nord_cdsp1_resource = {
+>   	.crash_reason_smem = 633,
+>   	.firmware_name = "cdsp1.mbn",
+>   	.dtb_firmware_name = "cdsp1_dtb.mbn",
+> -	.pas_id = 30,
+> -	.dtb_pas_id = 59,
+> +	.pas_id = QCOM_PAS_ID_CDSP1,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP1_DTB,
+>   	.minidump_id = 20,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1658,8 +1658,8 @@ static const struct qcom_pas_data nord_cdsp2_resource = {
+>   	.crash_reason_smem = 665,
+>   	.firmware_name = "cdsp2.mbn",
+>   	.dtb_firmware_name = "cdsp2_dtb.mbn",
+> -	.pas_id = 57,
+> -	.dtb_pas_id = 60,
+> +	.pas_id = QCOM_PAS_ID_CDSP2,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP2_DTB,
+>   	.minidump_id = 29,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1679,8 +1679,8 @@ static const struct qcom_pas_data nord_cdsp3_resource = {
+>   	.crash_reason_smem = 666,
+>   	.firmware_name = "cdsp3.mbn",
+>   	.dtb_firmware_name = "cdsp3_dtb.mbn",
+> -	.pas_id = 58,
+> -	.dtb_pas_id = 61,
+> +	.pas_id = QCOM_PAS_ID_CDSP3,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP3_DTB,
+>   	.minidump_id = 30,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1699,7 +1699,7 @@ static const struct qcom_pas_data nord_cdsp3_resource = {
+>   static const struct qcom_pas_data sm8450_mpss_resource = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "modem.mdt",
+> -	.pas_id = 4,
+> +	.pas_id = QCOM_PAS_ID_MPSS,
+>   	.minidump_id = 3,
+>   	.auto_boot = false,
+>   	.decrypt_shutdown = true,
+> @@ -1718,8 +1718,8 @@ static const struct qcom_pas_data sm8550_adsp_resource = {
+>   	.crash_reason_smem = 423,
+>   	.firmware_name = "adsp.mdt",
+>   	.dtb_firmware_name = "adsp_dtb.mdt",
+> -	.pas_id = 1,
+> -	.dtb_pas_id = 0x24,
+> +	.pas_id = QCOM_PAS_ID_ADSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_ADSP_DTB,
+>   	.minidump_id = 5,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1738,8 +1738,8 @@ static const struct qcom_pas_data sm8550_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+>   	.dtb_firmware_name = "cdsp_dtb.mdt",
+> -	.pas_id = 18,
+> -	.dtb_pas_id = 0x25,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP_DTB,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1759,8 +1759,8 @@ static const struct qcom_pas_data sm8550_mpss_resource = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "modem.mdt",
+>   	.dtb_firmware_name = "modem_dtb.mdt",
+> -	.pas_id = 4,
+> -	.dtb_pas_id = 0x26,
+> +	.pas_id = QCOM_PAS_ID_MPSS,
+> +	.dtb_pas_id = QCOM_PAS_ID_MPSS_DTB,
+>   	.minidump_id = 3,
+>   	.auto_boot = false,
+>   	.decrypt_shutdown = true,
+> @@ -1782,7 +1782,7 @@ static const struct qcom_pas_data sm8550_mpss_resource = {
+>   static const struct qcom_pas_data sc7280_wpss_resource = {
+>   	.crash_reason_smem = 626,
+>   	.firmware_name = "wpss.mdt",
+> -	.pas_id = 6,
+> +	.pas_id = QCOM_PAS_ID_WCSS,
+>   	.minidump_id = 4,
+>   	.auto_boot = false,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1799,7 +1799,7 @@ static const struct qcom_pas_data sc7280_wpss_resource = {
+>   static const struct qcom_pas_data shikra_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mbn",
+> -	.pas_id = 18,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char *[]){
+> @@ -1820,8 +1820,8 @@ static const struct qcom_pas_data shikra_lpaicp_resource = {
+>   	.crash_reason_smem = 682,
+>   	.firmware_name = "lpaicp.mbn",
+>   	.dtb_firmware_name = "lpaicp_dtb.mbn",
+> -	.pas_id = 0x56,
+> -	.dtb_pas_id = 0x57,
+> +	.pas_id = QCOM_PAS_ID_LPAICP,
+> +	.dtb_pas_id = QCOM_PAS_ID_LPAICP_DTB,
+>   	.minidump_id = 0,
+>   	.auto_boot = true,
+>   	.ssr_name = "lpaicp",
+> @@ -1831,7 +1831,7 @@ static const struct qcom_pas_data shikra_lpaicp_resource = {
+>   static const struct qcom_pas_data shikra_mpss_resource = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "qdsp6sw.mbn",
+> -	.pas_id = 4,
+> +	.pas_id = QCOM_PAS_ID_MPSS,
+>   	.minidump_id = 3,
+>   	.auto_boot = false,
+>   	.proxy_pd_names = (char *[]){
+> @@ -1851,8 +1851,8 @@ static const struct qcom_pas_data sm8650_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+>   	.dtb_firmware_name = "cdsp_dtb.mdt",
+> -	.pas_id = 18,
+> -	.dtb_pas_id = 0x25,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP_DTB,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1876,8 +1876,8 @@ static const struct qcom_pas_data sm8650_mpss_resource = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "modem.mdt",
+>   	.dtb_firmware_name = "modem_dtb.mdt",
+> -	.pas_id = 4,
+> -	.dtb_pas_id = 0x26,
+> +	.pas_id = QCOM_PAS_ID_MPSS,
+> +	.dtb_pas_id = QCOM_PAS_ID_MPSS_DTB,
+>   	.minidump_id = 3,
+>   	.auto_boot = false,
+>   	.decrypt_shutdown = true,
+> @@ -1900,8 +1900,8 @@ static const struct qcom_pas_data sm8750_mpss_resource = {
+>   	.crash_reason_smem = 421,
+>   	.firmware_name = "modem.mdt",
+>   	.dtb_firmware_name = "modem_dtb.mdt",
+> -	.pas_id = 4,
+> -	.dtb_pas_id = 0x26,
+> +	.pas_id = QCOM_PAS_ID_MPSS,
+> +	.dtb_pas_id = QCOM_PAS_ID_MPSS_DTB,
+>   	.minidump_id = 3,
+>   	.auto_boot = false,
+>   	.decrypt_shutdown = true,
+> @@ -1924,8 +1924,8 @@ static const struct qcom_pas_data kaanapali_soccp_resource = {
+>   	.crash_reason_smem = 656,
+>   	.firmware_name = "soccp.mbn",
+>   	.dtb_firmware_name = "soccp_dtb.mbn",
+> -	.pas_id = 51,
+> -	.dtb_pas_id = 0x41,
+> +	.pas_id = QCOM_PAS_ID_SOCCP,
+> +	.dtb_pas_id = QCOM_PAS_ID_SOCCP_DTB,
+>   	.proxy_pd_names = (char*[]){
+>   		"cx",
+>   		"mx",
+> @@ -1941,8 +1941,8 @@ static const struct qcom_pas_data glymur_soccp_resource = {
+>   	.crash_reason_smem = 656,
+>   	.firmware_name = "soccp.mbn",
+>   	.dtb_firmware_name = "soccp_dtb.mbn",
+> -	.pas_id = 51,
+> -	.dtb_pas_id = 0x41,
+> +	.pas_id = QCOM_PAS_ID_SOCCP,
+> +	.dtb_pas_id = QCOM_PAS_ID_SOCCP_DTB,
+>   	.proxy_pd_names = (char*[]){
+>   		"cx",
+>   		"mx",
+> @@ -1959,8 +1959,8 @@ static const struct qcom_pas_data hawi_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mdt",
+>   	.dtb_firmware_name = "cdsp_dtb.mdt",
+> -	.pas_id = 18,
+> -	.dtb_pas_id = 0x25,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP_DTB,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> @@ -1986,8 +1986,8 @@ static const struct qcom_pas_data eliza_cdsp_resource = {
+>   	.crash_reason_smem = 601,
+>   	.firmware_name = "cdsp.mbn",
+>   	.dtb_firmware_name = "cdsp_dtb.mbn",
+> -	.pas_id = 18,
+> -	.dtb_pas_id = 0x25,
+> +	.pas_id = QCOM_PAS_ID_CDSP,
+> +	.dtb_pas_id = QCOM_PAS_ID_CDSP_DTB,
+>   	.minidump_id = 7,
+>   	.auto_boot = true,
+>   	.proxy_pd_names = (char*[]){
+> diff --git a/drivers/remoteproc/qcom_wcnss.c b/drivers/remoteproc/qcom_wcnss.c
+> index 02f38fe29f20..b712faf93830 100644
+> --- a/drivers/remoteproc/qcom_wcnss.c
+> +++ b/drivers/remoteproc/qcom_wcnss.c
+> @@ -33,7 +33,6 @@
+>   
+>   #define WCNSS_CRASH_REASON_SMEM		422
+>   #define WCNSS_FIRMWARE_NAME		"wcnss.mdt"
+> -#define WCNSS_PAS_ID			6
+>   #define WCNSS_SSCTL_ID			0x13
+>   
+>   #define WCNSS_SPARE_NVBIN_DLND		BIT(25)
+> @@ -157,7 +156,7 @@ static int wcnss_load(struct rproc *rproc, const struct firmware *fw)
+>   	struct qcom_wcnss *wcnss = rproc->priv;
+>   	int ret;
+>   
+> -	ret = qcom_mdt_load(wcnss->dev, fw, rproc->firmware, WCNSS_PAS_ID,
+> +	ret = qcom_mdt_load(wcnss->dev, fw, rproc->firmware, QCOM_PAS_ID_WCSS,
+>   			    (__force void *)wcnss->mem_region, wcnss->mem_phys,
+>   			    wcnss->mem_size, &wcnss->mem_reloc);
+>   	if (ret)
+> @@ -257,7 +256,7 @@ static int wcnss_start(struct rproc *rproc)
+>   	wcnss_indicate_nv_download(wcnss);
+>   	wcnss_configure_iris(wcnss);
+>   
+> -	ret = qcom_pas_auth_and_reset(WCNSS_PAS_ID);
+> +	ret = qcom_pas_auth_and_reset(QCOM_PAS_ID_WCSS);
+>   	if (ret) {
+>   		dev_err(wcnss->dev,
+>   			"failed to authenticate image and release reset\n");
+> @@ -269,7 +268,7 @@ static int wcnss_start(struct rproc *rproc)
+>   	if (wcnss->ready_irq > 0 && ret == 0) {
+>   		/* We have a ready_irq, but it didn't fire in time. */
+>   		dev_err(wcnss->dev, "start timed out\n");
+> -		qcom_pas_shutdown(WCNSS_PAS_ID);
+> +		qcom_pas_shutdown(QCOM_PAS_ID_WCSS);
+>   		ret = -ETIMEDOUT;
+>   		goto disable_iris;
+>   	}
+> @@ -311,7 +310,7 @@ static int wcnss_stop(struct rproc *rproc)
+>   					    0);
+>   	}
+>   
+> -	ret = qcom_pas_shutdown(WCNSS_PAS_ID);
+> +	ret = qcom_pas_shutdown(QCOM_PAS_ID_WCSS);
+>   	if (ret)
+>   		dev_err(wcnss->dev, "failed to shutdown: %d\n", ret);
+>   
+> @@ -563,7 +562,7 @@ static int wcnss_probe(struct platform_device *pdev)
+>   	if (!qcom_pas_is_available())
+>   		return -EPROBE_DEFER;
+>   
+> -	if (!qcom_pas_supported(WCNSS_PAS_ID)) {
+> +	if (!qcom_pas_supported(QCOM_PAS_ID_WCSS)) {
+>   		dev_err(&pdev->dev, "PAS is not available for WCNSS\n");
+>   		return -ENXIO;
+>   	}
+> diff --git a/include/linux/firmware/qcom/qcom_pas.h b/include/linux/firmware/qcom/qcom_pas.h
+> index 1d132e89536e..3329e362835a 100644
+> --- a/include/linux/firmware/qcom/qcom_pas.h
+> +++ b/include/linux/firmware/qcom/qcom_pas.h
+> @@ -13,6 +13,33 @@
+>   #include <linux/io.h>
+>   #include <linux/types.h>
+>   
+> +#define QCOM_PAS_ID_ADSP		1
+> +#define QCOM_PAS_ID_MPSS		4
+> +#define QCOM_PAS_ID_MSS			5
+> +#define QCOM_PAS_ID_WCSS		6
+> +#define QCOM_PAS_ID_VIDEO		9
+> +#define QCOM_PAS_ID_SLPI		12
+> +#define QCOM_PAS_ID_GPU			13
+> +#define QCOM_PAS_ID_IPA			15
+> +#define QCOM_PAS_ID_CDSP		18
+> +#define QCOM_PAS_ID_CDSP1		30
+> +#define QCOM_PAS_ID_ADSP_LITE		31
+> +#define QCOM_PAS_ID_ADSP_DTB		36
+> +#define QCOM_PAS_ID_CDSP_DTB		37
+> +#define QCOM_PAS_ID_MPSS_DTB		38
+> +#define QCOM_PAS_ID_GPDSP0		39
+> +#define QCOM_PAS_ID_GPDSP1		40
+> +#define QCOM_PAS_ID_ADSP_LITE_DTB	41
+> +#define QCOM_PAS_ID_SOCCP		51
+> +#define QCOM_PAS_ID_CDSP2		57
+> +#define QCOM_PAS_ID_CDSP3		58
+> +#define QCOM_PAS_ID_CDSP1_DTB		59
+> +#define QCOM_PAS_ID_CDSP2_DTB		60
+> +#define QCOM_PAS_ID_CDSP3_DTB		61
+> +#define QCOM_PAS_ID_SOCCP_DTB		65
+> +#define QCOM_PAS_ID_LPAICP		86
+> +#define QCOM_PAS_ID_LPAICP_DTB		87
+> +
+>   struct qcom_pas_context {
+>   	struct device *dev;
+>   	u32 pas_id;
+> 
+> ---
+> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+> change-id: 20261202-topic-pas_id-71fa3c61df68
+> 
+> Best regards,
+> --
+> Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-	  Andrew
