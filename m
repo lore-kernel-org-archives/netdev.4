@@ -1,78 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796183006;
-	b=N9OCdaYfi5+u6xr+S9es7EETgNRP8voc17xHnVR2y8NdjEiI5lee6ZOS8Z+KiWQZ1boB
-	 Rop4f5xcztIgf31edx4ewJol5jrHqbXien0q44Zk+ZghNiiwVPH6RdjpjniFOVmD7cWm7
-	 MUyYYbePNwfx5+sEAVGo0QYUEDnx4wHCOkEDVzxCP11GAXc4tWrznQkvyL3KewxGf9nXf
-	 iim7jEMO7/S0KGaTojH3oppcIvojVFaFI8dsrpmp8IavIXqmaVq16bwZs+gmwBLoXomYP
-	 QOQy+Ii73+ZL0BTOYsUAQECu8dJJADUGvEFnHChIswdyTU90o/GmXIEa1Gnu0gSukiA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183006;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+PgY5XeRMiNcxqUNhqwVcqh3EvCzpGENnF4ujh/QegY=;
-	b=wr6eMKLEqVtMceonfDGdf9ud2N0nFWYdzBa4kmz8VpP9YfsTkLmRXJYKFvx2a7UUFTPT
-	 vWJX0D0djV/94JuqkmbxnZYa/x3MwJI05M+k6k0Uwb2ELF9pW2jAqNeNA5Kfr2DgT2E1i
-	 WRdUtknLT8bqSCC6g9GlgEv5KaFp1hgq1wFcwjAOnY+MGYtuHNjSh0iEOdgban5p1ZlI9
-	 D7YGbpn7g7A3JG6HrVcVIeBC/qqDpRtVN2G+Av0sSkBPTfM/+alqm2sBw/nTMtQewZzH0
-	 zteIeHZo45e9b6RcBHcOn7jY56WJGiHy1RxLJRLRuMNLpKhuDH0ZJD2X48Oe+laFHgg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aPJ/J4vp";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB27606A31A;
-	Wed,  2 Dec 2026 03:43:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPJ/J4vp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796183005;
-	b=i3lt5N1oLQCzoh5hRK7DGLEv38HY2IrXF1Y08v5ifelTZC/oyUvv5/aeqZeToeKJs7W5
-	 Rf+MfPkMpGkyg7jNDnzUmWCHm3wUVpx7RVKQ2Lf3boHLszUMi4J7fHYgshbiDDeah2/cv
-	 TKgc44p6DrkY9Wv3g4rC7IPNR1GmAQTGcuMOSZcXCDRm9kbCgCTWA5RRTyj9vpcsLKdm+
-	 xGKWimyOas6Cy16ODweYdk7mLGT/7PFI25o3RFuhdmtu6MsZi7ap1eWlWoSTtusz26QwW
-	 aimC5HVnv7QsT3FYYt6kQMsXUibpHaKFa8TAKm3/ifSN3zMqR7TopjXryhgdi2MJbjA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796183005;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+PgY5XeRMiNcxqUNhqwVcqh3EvCzpGENnF4ujh/QegY=;
-	b=JzGPCI8Iy5fbykwarc7B1CkYKMSFzSpatH/5RiiMjfnPz2z+k6zjZPo4HIWlovl1kk1U
-	 jk8VQA3yg2wf9UCbkhTph6lUM7JWkJBq65AGAxFVnHzh/ziTcS1Xu8c6uac9dbl1owBZC
-	 rNiI6aXl67R+Ie/yXd9fv/K2D65nIC9X9vhP6jXLT9v4j3tyn+6p96g4Zbei65axV2u6z
-	 PjTFo9G+2Cb5Gijy6JDvF4+0DDt+IUpniPXclsE66RWLeaYsycVQcD153p+dvouSnhlWO
-	 3xEXYYUGyFhc3fjSO7+ECiOP0M/jeOu8ODsYX4WcdR34Huk9dsTio08VSZO+TAWaBRQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796183227;
+	b=WV0AtUpe461QGL1MTTu4ZCdWDE2XfJqFfkPKhcp3hzWaz3fB1aVPfCb3CP0bZ9J535vC
+	 1eO5ppUKmq9kyDlDNFQEN+J4BQGlymnHe0RoJIq0EAV5RJjED2MvB5DSh5eDyepMces2U
+	 5wZ9MG1DbnqFCJykr7SbhoqEuOAk4Cskeyiu76wS/dCK/DmdiEHzFIeHYc0rQU8G2GkY7
+	 V8+XXnJMwMV1tjI2ymHxO3p26wV6hehyf/wXxrSGYg6CDF1omFRRZxPfGOQqFhATVyh+8
+	 Nh20QfilLMmoXRXu11cJ6sEdddQP/u7wqtAVNzoC14FzhiYq8lLBAlPcwgXeeSaG/1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183227;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Nhj1WuxYJJIl0At927W9H7Q7aAxopPD+OXU1CrTMaQE=;
+	b=QUy6smnMlMZjaZS312dCq4tO6BSqN4mkVFSJ+Z6mNySzEBFhTeyFOs8oDSIXEFVzX2J6
+	 XrF9+Y+qZXJe6KCm2qqV5ZSBMhOUtElRO0j6hebQ/A+qND3fNrMqgpKvQeBL418tYUaxK
+	 1ddMbW49gMdH8Vp4UzcDlY2mPQ9OILrH+cAOz6IAzPNe5Zpqk6Fzjo2dCEO0I5wt1w91k
+	 renmnSyuolI4LK4O8JaE30gXmMdfEt9grXU+KF9w3iCuQjbSRtNVRnK+3TJMEqnKP88xf
+	 sEAzZkpxr23ExU3LizssGAtBQ9G4txc8cKXGXCF7FrfI/52I+BOyKhYsfxTi1HcVwsg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iykhECV4;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 30EFE1F00893;
-	Wed,  2 Dec 2026 03:43:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183005;
-	bh=+PgY5XeRMiNcxqUNhqwVcqh3EvCzpGENnF4ujh/QegY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aPJ/J4vpyUkTdjGkMLQcWPaRO6IGP8l88Hnw2D5TLqLxdnlrWvFvhWtsAkvKN/+Ju
-	 vSR0D0X/8ozjIgbenv9VQTJY19vChZmfobnSK5a2Nx9ASxukHVAP0uu5TLJRuM3eVE
-	 n6HqB9wDf+paU++Ks26OEqWMwnMiOt83ky9MdZ6n/FseLn5YkfdKIwa6H9eGORB14k
-	 oFL+/YzyLFnItyfDKHdGC5+VuK++JpmVRl61NKua4a2DWhG+vIINJUWw6pojitRhnO
-	 XGmm2B7Ev3UAw/Es32BECaTp46J3H5N5OTBVfGXNilHBXw5wE2AcB1WGqE2/2/zJz+
-	 vTXKVSJasv0Mg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AFFDA4F22B;
-	Wed,  2 Dec 2026 03:43:24 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 21:43:25 -0600
-Subject: [PATCH net] devlink: fix bus name copy size in notify filter set
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9671F606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 03:47:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9671F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iykhECV4
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495dd0f07eso2155219285a.0
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 19:47:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796183226; x=1796788026; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nhj1WuxYJJIl0At927W9H7Q7aAxopPD+OXU1CrTMaQE=;
+        b=iykhECV4gIeNus7isEM2tpbzYEd7+GQXUxHYzmcGpY5+qY5K017XDtN/nktfceGfr5
+         DXp/BHgZXPKhcE11zsi0LTZd+sjVBdR/uJaPZLIdERisDcJ3sou6myxPYXJUpSBejJ74
+         bsMVCnUCg6slYnXRsTFewYop/CmJf6VC+wjeBK/FbLDudueM6P+X2JCV/fBjmhzfxfyq
+         znEROQ2s/xK+Ca9ZXp63t4Y6OUmoqg7iALZ+sKE7fww+YbOao3PTxyf4g8moQuYI5RTo
+         L+cY4ickMwi1ehMkP0E6JB6IHQ6Rkcme0FbcyPORwnC3l7nGa92vEL3zDhGmlxq1kEg2
+         N6UA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796183226; x=1796788026;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nhj1WuxYJJIl0At927W9H7Q7aAxopPD+OXU1CrTMaQE=;
+        b=BEh7Xs0To6nQIEsPnNPhgUasTb0bmOfpUONbH/rE/fVz19GGVdNz0udFYN/K14FgaT
+         L3q7ddZ3ei7YLAxBgoteg2JW5YqSO8yRXzCRZ6hF2FY5VNs8/YpqL1rVyLaBqd7SX0yj
+         pqZfz9CnL55HNjJHfuAVEwD/5DJKnmygiWP/x2BGbAACY+SW0ACnr1vls2/AOo1V4vtZ
+         htcimVI3Ma1vIoqYwWDIgvyHA3PJQ82L9iuhjHqZLtbR+/du0Zy5xyqzQN79mh1tp2Pg
+         nQFJNQgWFuRMHNiLxM6JjSu/f6lB9nRaAR+ww0buAreSYrJS9/yHkuiM1uQoEGqs2GJ+
+         /nHw==
+X-Gm-Message-State: APuU4Z8x+kW02mvE1eTGweegAGrvPfQXage515MjsTMWvN815gjKFi31
+	uFNVuyMvQ1c2q6ztREYafA2gCZa9oor50mrRBfM/ZAqcBHqwRPi66D+OIVsmTCxwy84T4MjW8Wj
+	qH5oZTYJuaQ==
+X-Received: from qkak6-n2.prod.google.com ([2002:a05:620a:a0c6:20b0:949:a156:1b57])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:439e:b0:949:6982:3f07
+ with SMTP id af79cd13be357-949ba9ca6b7mr7372055585a.32.1796183226330; Tue, 01
+ Dec 2026 19:47:06 -0800 (PST)
+Date: Tue, 01 Dec 2026 22:47:05 -0500
+In-Reply-To: <20261125-stmmac-rx-mb-v13-0-0f6bac53e8d5@oss.qualcomm.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,109 +76,152 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-kbug-l1233-v1-1-e42766f6d4d9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIANyTD2sC/yWMwQqDMBAFf0XeuQE3i6X0V6SHJK52W4kl0VIQ/
- 91YjzMwsyJLUsm4VyuSfDXrFAvQpUJ4ujiI0a4wbG2vZGsyb78MZiTLbJrAHZNj7+iGEnyS9Pr
- 7z1pEmfE4ZV78S8J8bLBtO2xLbvdzAAAA
-X-Change-ID: 20261201-kbug-l1233-5c3d31a3ba18
-To: Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796183004; l=3303;
- i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
- bh=CEDQTCGFq+jCAuN4Rv5CMp3K+MBb6mT2C7XFl1dbhIM=;
- b=Yn6D02lh0VdxxCYX7hQTEByzJOFM0carsyoEGVw5yr5PLfJGy+683NSaaelOmK9Nvdl/0EiIB
- ahbvzug92teCNMAywS9Kyi2tvfRT+Yg7acQhRHCvcOCTImM9o6OtuYc
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
- auth_id=1662
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261125-stmmac-rx-mb-v13-0-0f6bac53e8d5@oss.qualcomm.com>
+Message-ID: <willemb.2ea9a208843db@google.com>
+Subject: Re: [PATCH net-next v13 0/5] net: stmmac: introduce XDP rx multi-buff support
+From: willemb@google.com
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, 
+	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Jose Abreu <Jose.Abreu@synopsys.com>, 
+	Ong Boon Leong <boon.leong.ong@intel.com>, Simon Horman <horms@kernel.org>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Matthew Gerlach <matthew.gerlach@altera.com>, Boon Khai Ng <boon.khai.ng@altera.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	bpf@vger.kernel.org, Peilin He <he.peilin@zte.com.cn>, 
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, Nicolai Buchwitz <nb@tipi-net.de>
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Lorenzo Bianconi wrote:
+> Rework stmmac_rx() to build the xdp_buff from all the descriptors that  
+> make
+> up a frame, so the XDP program runs on the whole (possibly fragmented)
+> packet instead of the first buffer only. Fix possible rx_q state leaks
+> when closing/opening the interface.
 
-devlink_nl_notify_filter_set_doit() stores the bus name and the device
-name in one buffer of data_size bytes, the sum of both attribute lengths
-plus their terminators. The bus name is copied with nla_strscpy() using
-the whole data_size as the destination size, and the return value plus
-one is added to data_offset without checking it.
+> ---
+> Changes in v13:
+> - Drop __xdp_build_skb_from_buff() utility routine.
+> - Cherry-pick patch 1/5 and 2/5 to remove sw vlan stripping.
+> - Drop NETDEV_XDP_ACT_RX_SG XDP feature.
+> - Link to v12:  
+> https://lore.kernel.org/r/20261121-stmmac-rx-mb-v12-0-3ae2f3bce174@oss.qualcomm.com
 
-The policy does not limit the length of either string, so the sum can
-exceed U16_MAX. nla_strscpy() then triggers WARN_ON_ONCE() and returns
--E2BIG without copying. Adding -E2BIG + 1 to data_offset, a size_t,
-makes pos point 6 bytes before flt->data, inside the filter header. The
-device name copy fails the same way and flt->dev_name is set to the bad
-pos. The command still returns 0 and attaches the broken filter. It
-does not require any capability, so an unprivileged user can trigger:
+> Changes in v12:
+> - Rebase on top of net-next main branch.
+> - Link to v11:  
+> https://lore.kernel.org/r/20261117-stmmac-rx-mb-v11-0-9fa5c34ef245@oss.qualcomm.com
 
-  WARNING: lib/nlattr.c:779 at nla_strscpy
-  Call Trace:
-  devlink_nl_notify_filter_set_doit
+> Changes in v11:
+> - Fix kernel-doc for __xdp_build_skb_from_buff().
+> - Add sanity checks for xdp_buff_shrink_tail().
+> - Link to v10:  
+> https://lore.kernel.org/r/20261112-stmmac-rx-mb-v10-0-d3d04b65c6bc@oss.qualcomm.com
 
-Pass the size of the bus name's own part of the buffer to nla_strscpy()
-and advance by that size. Each copy is now bounded by one attribute
-length plus one, which never exceeds U16_MAX, so nla_strscpy() cannot
-fail.
+> Changes in v10:
+> - Introduce __xdp_return_buff(), xdp_buff_shrink_tail() and
+>    __xdp_build_skb_from_buff() helpers.
+> - Link to v9:  
+> https://lore.kernel.org/r/20261106-stmmac-rx-mb-v9-1-c099c923664b@oss.qualcomm.com
 
-Found by an automated code-checking tool. The warning was reproduced
-in QEMU with an unmodified kernel by sending the command with two 40000
-byte names as an unprivileged user. With the fix the same request
-returns 0 without a warning or KASAN report, and filtering of netdevsim
-notifications by bus and device name works as before.
+> Changes in v9:
+> - Rebase on top of net-next main branch.
+> - Link to v8:  
+> https://lore.kernel.org/r/20261018-stmmac-rx-mb-v8-0-5f58c0b25849@oss.qualcomm.com
 
-Fixes: 13b127d25784 ("devlink: add a command to set notification filter and use it for multicasts")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-An alternative is to limit DEVLINK_ATTR_BUS_NAME and DEVLINK_ATTR_DEV_NAME
-in the notify-filter-set policy. That changes the netlink spec and starts
-rejecting requests accepted today, so the copy is fixed locally instead.
+> Changes in v8:
+> - Add patch 'net: stmmac: fix VLAN tag stripping on non-linear RX
+>    frames' to fix sw rx vlan parsing.
+> - Rebase on top of net-next main branch.
+> - Link to v7:  
+> https://lore.kernel.org/r/20261014-stmmac-rx-mb-v7-0-5d2d70f052cd@oss.qualcomm.com
 
-Tested on net 250b42eb17b7, x86_64 defconfig + NETDEVSIM + KASAN, in QEMU:
-as uid 1000, two 40000 byte names gave the nla_strscpy warning before the
-patch and none after. Sockets filtered to netdevsim10 and netdevsim99 got
-2 and 0 notifications for netdevsim10 add/del, before and after the patch.
+> Changes in v7:
+> - Take into account the case where buf2_len is not 0 for the single
+>    descriptor case if the interface is running in xdp mode.
+> - Report rx_not_ls bit if the packet is splitted over multiple
+>    descriptors for dwmac100 and dwmac1000 cores.
+> - Link to v6:  
+> https://lore.kernel.org/r/20261012-stmmac-rx-mb-v6-0-2225050915c1@oss.qualcomm.com
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): net/devlink/netlink.o;
-  no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
+> Changes in v6:
+> - Drop patch 'net: stmmac: allow non-linear xdp_buff in XDP mode' since
+>    it requires some XDP fixes.
+> - Introduce patch 'net: stmmac: drop split frames on AF_XDP zero-copy
+>    RX' to always drop XDP multi-buff frames for AF_XDP mode since it not
+>    yet supported there.
+> - Introduce patch 'net: stmmac: drop multi-buffer frames in XDP mode' to
+>    fix pending bugs due to missing XDP multi-buffer support before patch
+>    'net: stmmac: rework stmmac_rx to support XDP rx multi-buff'
+> - Link to v5:  
+> https://lore.kernel.org/r/20261009-stmmac-rx-mb-v5-0-c38fa4eaa138@oss.qualcomm.com
 
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
----
- net/devlink/netlink.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> Changes in v5:
+> - Fix possible read after bound issue in patch 1/3.
+> - Do not allow parsing non-linear XDP buffers if the program loaded does
+>    not support frags.
+> - Add patch 3/3 to remove MTU constraint for XDP prog.
+> - Link to v4:  
+> https://lore.kernel.org/r/20261006-stmmac-rx-mb-v4-0-efa4ca974e3d@oss.qualcomm.com
 
-diff --git a/net/devlink/netlink.c b/net/devlink/netlink.c
-index a8eda727bff1..75fe1074609c 100644
---- a/net/devlink/netlink.c
-+++ b/net/devlink/netlink.c
-@@ -62,9 +62,8 @@ int devlink_nl_notify_filter_set_doit(struct sk_buff *skb,
- 
- 	pos = (char *) flt->data;
- 	if (attrs[DEVLINK_ATTR_BUS_NAME]) {
--		data_offset += nla_strscpy(pos,
--					   attrs[DEVLINK_ATTR_BUS_NAME],
--					   data_size) + 1;
-+		data_offset = nla_len(attrs[DEVLINK_ATTR_BUS_NAME]) + 1;
-+		nla_strscpy(pos, attrs[DEVLINK_ATTR_BUS_NAME], data_offset);
- 		flt->bus_name = pos;
- 		pos += data_offset;
- 	}
+> Changes in v4:
+> - Reset in_progress flag when the packet is fully consumed.
+> - Advetise NETDEV_XDP_ACT_RX_SG capability.
+> - Link to v3:  
+> https://lore.kernel.org/r/20261004-stmmac-rx-mb-v3-0-50fa171af9ec@oss.qualcomm.com
 
----
-base-commit: 250b42eb17b7986e9a2cf7f1de6142aced72b64f
-change-id: 20261201-kbug-l1233-5c3d31a3ba18
+> Changes in v3:
+> - Return secondary page in case of error.
+> - Introduce stmmac_xdp_shrink_tail() to remove the ethernet FCS.
+> - Add patch 'net: stmmac: take ownership of saved RX state at poll
+>    entry' from James.
+> - Link to v2:  
+> https://lore.kernel.org/r/20260921-stmmac-rx-mb-v2-1-6e826e1ff306@oss.qualcomm.com
 
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
+> Changes in v2:
+> - Rely on xdp_buff_add_frag() to create xdp fragments
+> - Fix bugs in rx_q state recording
+> - Fix the corner case where we receive more than MAX_SKB_FRAGS fragments
+> - Cosmetics
+> - Link to v1:  
+> https://lore.kernel.org/r/20260918-stmmac-rx-mb-v1-1-0b4517d404af@oss.qualcomm.com
+
+> ---
+> Lorenzo Bianconi (4):
+>        net: stmmac: remove software VLAN tag stripping
+>        net: xdp: add xdp_buff_shrink_tail() helper
+>        net: xdp: add __xdp_return_buff() helper
+>        net: stmmac: rework stmmac_rx to support XDP rx multi-buff
+
+> Maxime Chevallier (1):
+>        net: stmmac: selftests: Prevent RXC from being disabled in LPI
+
+>   drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  15 +-
+>   drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 319  
+> +++++++++------------
+>   .../net/ethernet/stmicro/stmmac/stmmac_selftests.c |   2 +
+>   include/net/xdp.h                                  |  10 +-
+>   net/core/filter.c                                  |  80 +-----
+>   net/core/xdp.c                                     |  98 ++++++-
+>   6 files changed, 261 insertions(+), 263 deletions(-)
+> ---
+> base-commit: 4cd558c2f1de7f1800f7d9065303ca5833cbad56
+> change-id: 20260918-stmmac-rx-mb-16469a2714ea
+
+> Best regards,
+> --
+> Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
 
+Please rebase v13 on current net-next (conflicts in  
+drivers/net/ethernet/stmicro/stmmac/stmmac_main.c)
+
+pw-bot: cr
