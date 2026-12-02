@@ -1,106 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239968;
-	b=00cdWz6pfh6UcTRGwsr+Y2yunSQqxyoextLi79xQpvdJn4P/1TmAiYlQ/JZTxS5BvKH8
-	 tKc/Uw9SPHUeyIJFctV5wZV9ESrySt6T9/WDdDUJ4KAMLG17WjZJEQc4/U4rJLIZLdjmL
-	 Xrwnl/l4mSD9/WEuilQyROwAw993lYgaN2WY2UJl1JRg4hGrbqyRHLCTCXR/++SuLZu7A
-	 lj7jxxLU2+8OPN5X3QNvIE05YwbSzuCpLXjsQZAbxUUIa6XHlsy9+Y/kWeygobTXFfv7o
-	 bjCL+LRARNojI5lWQaqdP0t4aiIq3n5h2KCjBbzMaMAC7jp/RCF8ENYPG9qmrR1BeQA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239968;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=o2lRt5mmts3OZZR4IFJyMbRs5czxlXd+yQRHV4OlKt8=;
-	b=EHRgsM4yK/afhcn23zBXxU8Sf3igONxMXhoND1F/+i5a41VdaLkSWbTGupw1ll/MmRae
-	 MnVMp9ytAVLI1AtkTgoQHbqMAwTapcvb1zIjKoY0f/JADDZut8lsodimx23QPMTuHujaP
-	 dQ10btqPTGIiuuQ3VE3ZmuI7qi+p6YapuW2jZgMXtW45uPrv4mnim0aAS9XM9D8l0MV93
-	 ises8ITDz0I/G4XcxF039j7ALtpIJCO8nMFAMf6/O7HG+FwwRb8cDKq2/ZMdZvOz/dm/i
-	 1w4kdphHvoJeDQwEZLtFXBzjyTr2e0T1/Euni8y/k4WSNKLXskCwQiHGP1eoJWZOhlA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LeVCyfr1;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796240104;
+	b=MP8rm8IQdgXMB8v5fTHewCSLrq4skTgKs54mU6SfIqRt96T4U9yOqms/d4E/6WnAOTy7
+	 uW4o7FpmTcX3d7knV6qzKcjEvxuo35zn/rtMk7cnNSP3r/g1TbQYrIGjqLuKq7W17Ydno
+	 e9oJr0E56AEhrMs80OFnNhUzRKFHcSXEBCxy0cjGhA0LN0Qd5crSTMMKVUdIMGgyQEJtd
+	 kQZN4FuE05YiVJKPYJjJG/88r2/S3AHgKoBvATFSOQekIW8zi58slAbDoFXnNw9eTViZv
+	 zD+pv0j3B3ju0y4SVFfm9gBDknc9W2uZV91zl0Kq0iCuDiMAST0gXis8gVkA/wm2S0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240104;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1ExXS1UxhIPH0wCjHRjFtaUwEdgpBT7awKaBmmDXSe0=;
+	b=hAGgzuZF38rcH2mfE62QPvgWVgn+M7ofX0Jxf0HTYjhx2vlKfqPEQvptkaNJDsa6SwY9
+	 gfmwz/7dgNNfgKddR8iq09DteLqMm03+SVT49FQh3voCMrqRekgGEMxtsjttRE87Z96DR
+	 5zmLJUdNyF8cv2lerOL8jq20bJjAuIawtxZBLfFKydE7ult0tqU9x/UmdnH6wa0xpoO6L
+	 lJbZqQG1S9zFiL6l92L8Li+HGzw9um2sc4/97MSjk/kcAKgt+FIpUSCKUswhhsHlqUuFF
+	 y6AvUuDHNlflu1VIRdZHALK7a9dSpx1Q+6m5jNwINY7LCBmUZMrGQGw3vnxrwh1S0oA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2aGWiHf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FA4606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 19:35:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2aGWiHf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796240104;
+	b=tD6XutyM2Ui+rXgJJy7T/kNFDiU3IiDrMRWCwyZC+tQ8ImeuF7wvbmYQi2ovtP8A6kRv
+	 MlbqVC1YLh+IfFGvOXJo2pLPRRENck+go+fub94x5RbvG+ROlkC/ef5LXgn8kKrI3gtd/
+	 6zDZ1mqQzZykOFTqIYbUSUoGsWoVLsKysBq4CLC/9yn5Lxi3cziFB53dY0JFtWVvPtjLt
+	 kLdabxoVWimnRrwIz285LHtRjjIT9IXH+BnpBaLNCacAaKzS+lBqPB8Amhnkpt+FAHPA2
+	 GSLTHIo3kuaERbVHv3XzOMQ1o2SlyuhjI/87NBH0QwZ3YmIM4o+3xAU7syXqXvStumA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796240104;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1ExXS1UxhIPH0wCjHRjFtaUwEdgpBT7awKaBmmDXSe0=;
+	b=dkh2skR2QqObHo+qkZW5FR3Ltwg4wjPiJMUF+wdRBaHweLC87uq9onK4/AEEZjRU+6gd
+	 onp7+y2BC7YwNhtJeeTvk9ci+xzrmjq6VNRR79ar34sCW4/Lz80zdjkZfbfpazWgqQxCE
+	 7A6GRf/iPcTevXe6F8YrIyPkejiqo1avcggVeKq0Ph+F6zS5ngKhYyUiLjTfA9Qeq4APc
+	 mF6khVZ7aIq2lSuRk5ZfV8MAVURXFWqYP2gJA9IUKu5DK97G2szjHEdcfksbHNxtHxjKS
+	 M+zIiJ4HBwvDiOQDdUSHbrRQ5N+VEPMz20b9GYMJr4Uo1OGvi/D+igC+GD/1oRCfTNg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE7C606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 19:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CE7C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=LeVCyfr1
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93f22a8515eso1129751885a.2
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 11:32:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796239967; x=1796844767; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o2lRt5mmts3OZZR4IFJyMbRs5czxlXd+yQRHV4OlKt8=;
-        b=LeVCyfr1JlGW9RqfYj5Ktb1yH6oERvaVSAGTsgDep+4XvqYAsOL8xppqbeThcJXifN
-         LuMVFRjmeipCRvT1wtD8SJL79EZFs1EL+ssH4+jGqFo55+7gT7RhZO55d4yvaov/3NFq
-         5kAr7dRxLsOjTv/eUfYaOhOGk/KjHVXPTxc/V6rImVhLzwX8gAC1yfelYxYskW/ORAJ4
-         O/QAI/XCc/WiDkXPNS7BSizX/YlAJHqhCFOHg95sdsGR5heS6yasAT7nLjyn/nG8CWYU
-         mMa8O59i25h/dXuiEwPx+F+jRZbSxEk9pSVhd8YBI+IbnO66W8q/J1tZouMO+JVBQuqN
-         taJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796239967; x=1796844767;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o2lRt5mmts3OZZR4IFJyMbRs5czxlXd+yQRHV4OlKt8=;
-        b=PZuR+balmXUmBueqL17Pqo6MrqnO8wEb0sg2Hhs6wp1nr/6tFrG1FHRMflmHvHaYqK
-         0/cb8eoVfKOsoFaZfpQTtRyS3VDXlWcGUl5QkPcu/kfyJIH780oNA/7GUD1knHSEb6G/
-         CpHRdUridWfl8mSL0XbnXtSTx9jX+W/5U+T1J9SynhoYJSkGVn3DU5c8+1/OpHX8fzm5
-         s1YoQ8CT4y0dRhSEF3F9d45UH4/vNOoJ97wWhZJJ29wVMN1UPzBuMZ6+N2qtzbLevw4z
-         Y8H2b2vyVEKvaMVs1ZTOgMm+dBD/r08fa0upgP/JvkJEz8r4BuvVyAmOBouSgfjOQ3PA
-         pang==
-X-Forwarded-Encrypted: i=1; AL+hErGlNtA5sYRLwQG2XLGPNeseszB4wZcX2AEavDIugkGjf6TOB1zCYwWiuOWWVs1A4j0WqljjlWo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cBfFqjZ4/MpJ25KlJNijs/WhR0Ex2rCv9uOfAagd4i+4KWSj7
-	sqUZFD1fF4XXn4xbCgrR7i9MLHK5hUtycHZAXLw31Sg2g9pIWgNK71YDPiXCFezZEMg=
-X-Gm-Gg: AZFdTZdnUdXBPksxhcqt4X5GXYIAqMKB/AOst8Z7eHe+igPJ1uHk1f2WUOICVi06Too
-	lOgYcEkzxBTkPQSsK6mauhjVCHfSL6577kB47hnty00TTADjB4gvf4LT2FJby2giiyVA/DJkO7T
-	vlrVkW0IDO1lUGxPE3MLrbBZZ0ysAT14fqe0p90+tH3gKlAAi4LhpCWsblluXYBja/Eaa1ZW2Il
-	W82bKwks5hfS0MMVp3AwLQUXzdb+CMSL1LKKHH4snFZUa4Ll21oVOHxrKM7nE1KG1dhs5rm9zFQ
-	PzpLj1u9/IPWyu7Kx/TbFdDQp8lV/AsoWiNpqubv5Z2MTTwlFmcMXf6t068y7y/sAzOeTiwS/Dx
-	yMLvMGK1+bmT2feAsFW0lHx5t6Pv7uKzW1uYIxjV9hPMzu4RuURIK+WeSISc3EPTz0ryzb62YcZ
-	wRa1cGVbCoewEzkkZw4kAXn1TkoT+ad9r/TMvtqsiOSqSvZ/xKp3Q7vxBbJaFsSAs3QFpjlbQxc
-	fUpMvohIuIOOIUh1vJ/b5CoZDP0Bnnz3gwXBDEGNuoNdEBYZo6G3esCEKenVrVQc+Fqlw8VHvWy
-	FN2nQ4IbIvsCPUhZ/Za3601vRdGyll8r3Fv1Qa8rutwAFJGPzfG0Ir3lBN26tthu01EbKRGstAR
-	M
-X-Received: by 2002:a05:620a:700e:b0:949:735c:90c4 with SMTP id af79cd13be357-949bab1df97mr7322622785a.70.1796239967520;
-        Wed, 02 Dec 2026 11:32:47 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb35005dsm3164978685a.11.2026.12.02.11.32.46
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 11:32:47 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: "D. Wythe" <alibuda@linux.alibaba.com>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-rdma@vger.kernel.org,
-	linux-s390@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net/smc: abort old connection when peer reuses RMB element
-Date: Wed,  2 Dec 2026 14:32:46 -0500
-Message-ID: <20261202193246.88423-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <bc163edd-c8e2-4fb9-97c6-1a903b47089f@linux.ibm.com>
-References: <bc163edd-c8e2-4fb9-97c6-1a903b47089f@linux.ibm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 98C701F00893;
+	Wed,  2 Dec 2026 19:35:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796240104;
+	bh=1ExXS1UxhIPH0wCjHRjFtaUwEdgpBT7awKaBmmDXSe0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=i2aGWiHfkX+B2LrpaqxoFm2QWxtSIs2cpZagK7Y8LUX9dSg+LJDwrYF2H4BrdDJ/i
+	 DLHHWc+f2yqOtz/fgQC8d76oiP7gXBwMeDP3nvseTk/+qOgcxU49SlWPNFSSGBiqxN
+	 k8+f+atlrA8inDieW2BcpYr5LpP/5nrh2KAzgwQZQMlfWRF3R3mYQM6fn7W3XtDV4D
+	 EmrSssU3C3WUrTJHsSqO7xs+ZqwGujpbo5b+NZwW0o6hyWcxrsrhed7alpiSbnFjMa
+	 my3mdQqVLPhwRE6KwACS8ldI+QijZL7VuCXklO28+VgVJz4QApYGrFKiQckMkihax6
+	 5FxEX0AsqnAYA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E76D34F5FE;
+	Wed,  2 Dec 2026 19:35:02 +0000 (UTC)
+From: Amir Hosseini via B4 Relay <devnull+me.amir.fyi@kernel.org>
+Date: Wed, 02 Dec 2026 19:35:03 +0000
+Subject: [PATCH net v2] tcp: avoid table_perturb overflow on single node
+ hosts
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -110,16 +83,117 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX4Xs2RpaQIIn3sNwaMsiq/xlWxoJ4
+ d0FvHucyTffrOCQCR3coxUYAzkahz2oSwS21cMTBdV7BhWrm1SxFN5OYkL2MxvxDr3uutEKhUm
+ NWWqKQhnYpxNjQ59T+4ABPVS/0s3mhdYfwgNryfmRl/M8yBP+/xOkkKJGxNzmadbopNQ98bVZC
+ Kpt275iSodwzgAAAA==
+X-Change-ID: 20261201-tcp-perturb-kvmalloc-2e3de54b992b
+To: Eric Dumazet <edumazet@kernel.org>, 
+ Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+ Simon Horman <horms@kernel.org>, Muchun Song <muchun.song@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>, netdev@vger.kernel.org, 
+ linux-mm@kvack.org, Amir Hosseini <me@amir.fyi>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796240102; l=3685;
+ i=me@amir.fyi; s=archbox; h=from:subject:message-id;
+ bh=GKbDYa4hZsbcCtmXQRRjMD47MzoBLPoozfRqzXsCNHU=;
+ b=XQAGh0uO4RQeC8eH5d/r+OJvRxMvNR5xu1ky9zRVKI/M4CnJs70Y6/XC+zeJJrPoEb7hrY7QG
+ VCElL+nuosjDgcex7k0S8tJjh1TBkKHP0TMQ4CdnxB1Df7EO3p55GTT
+X-Developer-Key: i=me@amir.fyi; a=ed25519;
+ pk=YmuzvXl0k+J8pTqIG0kjwtCeJ1ggyIgBHm2jFmzNbeU=
+X-Endpoint-Received: by B4 Relay for me@amir.fyi/archbox with auth_id=1620
+X-Original-From: Amir Hosseini <me@amir.fyi>
+Reply-To: me@amir.fyi
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 11:14:33AM +0530, Mahanta Jambigi wrote:
-> This patch is merged into net-next tree.
+From: Amir Hosseini <me@amir.fyi>
 
-Thanks. I took another look now that 34d30f9e1f2d is in net-next. The
-reuse still reproduces there: with a peer that repeats the first RMB in
-a second ACCEPT and CONFIRM, both old sockets still sent data. From
-reading the code, I didn't find a safe small async version, since
-abort_work takes the old socket's lock while close can hold it and wait
-for the work, so I'm going to leave this one with you.
+Since commit e67b72b90b7e ("tcp: use alloc_large_system_hash() to
+allocate table_perturb"), table_perturb comes from
+alloc_large_system_hash(). On 64-bit hosts with more than one node with
+memory, hashdist is set and the table comes from vmalloc_huge().
+Everywhere else it needs one contiguous 256KB block.
 
-Andrew
+When that block isn't there, for example after many HugeTLB pages were
+reserved at boot, alloc_large_system_hash() retries with smaller sizes
+and ignores low_limit. The caller is never told. __inet_hash_connect()
+still uses all INET_TABLE_PERTURB_SIZE entries, so the first connect()
+writes past the end of the table.
+
+I hit this on a single node QEMU guest with KASAN, using fail_page_alloc
+to fail just this allocation. The table was halved to 32768 entries and
+the kernel crashed on the first connect().
+
+Switch to kvmalloc_array(). If a contiguous block is free, the table
+comes from the linear map. If not, kvmalloc_array() falls back to
+vmalloc(). Either way the table keeps its full size.
+
+kvmalloc_array() was also proposed in 2022, but
+alloc_large_system_hash() was picked because it spread the table across
+NUMA nodes. That changed with commit a06157804399 ("mm/vmalloc: request
+large order pages from buddy allocator"). Now vmalloc() takes the whole
+table as one block from one node when it can, and only spreads the
+pages when there is no such block. That is the same case where
+kvmalloc_array() falls back to vmalloc(), so NUMA hosts lose nothing.
+
+Fixes: e67b72b90b7e ("tcp: use alloc_large_system_hash() to allocate table_perturb")
+Cc: stable@vger.kernel.org
+Suggested-by: Mike Rapoport <rppt@kernel.org>
+Link: https://lore.kernel.org/all/aw7fxwCeHX5jFYW1@kernel.org/
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Amir Hosseini <me@amir.fyi>
+---
+I also tried a 2 node guest. When I forced vmalloc() to use smaller
+blocks, the table was split evenly across both nodes.
+
+The low_limit loop itself is fixed in a separate mm patch [1]. The 2022
+discussion where alloc_large_system_hash() was picked is in [2].
+
+[1] https://lore.kernel.org/all/20261202-mm-hash-low-limit-v2-1-44a8d2426acd@amir.fyi/
+[2] https://lore.kernel.org/all/CANn89iKeOfDNmy0zPWHctuUQMb4UTiGxza9j3QVMsjuXFmeuhQ@mail.gmail.com/
+---
+Changes in v2:
+- Drop the NUMA branch, use kvmalloc_array() everywhere (Mike)
+- Explain why NUMA hosts keep the same spreading
+- Say that alloc_large_system_hash() ignores low_limit, and fix the
+  hashdist wording (Mike)
+- Link to v1: https://patch.msgid.link/20261201-tcp-perturb-kvmalloc-v1-1-deee7c745fa3@amir.fyi
+---
+ net/ipv4/inet_hashtables.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
+index 860145d810ed..59507d78b42f 100644
+--- a/net/ipv4/inet_hashtables.c
++++ b/net/ipv4/inet_hashtables.c
+@@ -1310,12 +1310,10 @@ void __init inet_hashinfo2_init(struct inet_hashinfo *h, const char *name,
+ 	}
+ 
+ 	/* this one is used for source ports of outgoing connections */
+-	table_perturb = alloc_large_system_hash("Table-perturb",
+-						sizeof(*table_perturb),
+-						INET_TABLE_PERTURB_SIZE,
+-						0, 0, NULL, NULL,
+-						INET_TABLE_PERTURB_SIZE,
+-						INET_TABLE_PERTURB_SIZE);
++	table_perturb = kvmalloc_array(INET_TABLE_PERTURB_SIZE,
++				       sizeof(*table_perturb), GFP_KERNEL);
++	if (!table_perturb)
++		panic("TCP: failed to alloc table_perturb");
+ }
+ 
+ int inet_ehash_locks_alloc(struct inet_hashinfo *hashinfo)
+
+---
+base-commit: b6c8f45ed340f00bf2004d407cf7316fe3e24c48
+change-id: 20261201-tcp-perturb-kvmalloc-2e3de54b992b
+
+Best regards,
+--  
+Amir Hosseini <me@amir.fyi>
+
+
