@@ -1,61 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196161;
-	b=jFfaa92BBTkIHmIL351O4NaLpWXNzDrxrpdQ/jUdhR6FXVM4sPOGUuqaXS3tUSk3hVtM
-	 hP6bMjv0sqZHjuaipiIjb1dQ4iiU6rOM/74Ov+f++ufPkRCU/LHN5nUY+Td6y1+BlyEcO
-	 gXsJ0zy0Tf7pp3i+LH1wzJKr8kB74rw/W9EvBSW7/1/H7qhSTmk0ElIcKfjIPw4DGzviM
-	 IlDk6k2smY5MWI5ZCPdLQ41PyBxNR4Ja+pM5H+XtRaad9FXdwJHE3Iq0lp9chB0bZx1nX
-	 s4UpeQ3Hc3VP7Z4CCVCPC25q7YPme87GA6TiyKPaC4tax1qiQb6Jkq+4P4ALD/7eIZQ==
+	t=1796197115;
+	b=bbwPvUlrxMhP70ZbnEqZDZ7RaigUw+AR3xlp2aZRf2ifsUhBnSp6d3oGznhZj3ir8nhd
+	 tmAWMwgINY4EyFx4jCUzb99ri1IfhMoyDTG4MPG2zyYe8ju8tb+gOkJwRimatIa14wPFv
+	 LBx7ZGJxfxFOuhDR0sTE4x1wzja2+HUI6sdXuMurTqKz4ENWzyCkaq1e2utUxyGDotMgE
+	 z//xZz1LRvECuh+aYKtihhqjd16uLHACaljODG4/N4qn/LGSAVXcbdhP9Ocd4N0NtmPTR
+	 AepMa8+/VEi2bxZvsOM3c3IQ7I1Uxozr44MEl6trH2Xhz0av3+MVh5AYgZVVW6jv9pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196161;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=X8eaOWOviSxEzPGtwgWGlA/1YgNHdS5SpBHH+V935FM=;
-	b=CHPla5az0M0eld3zKYifhtxDa/muiT9aZzzz5geDC197zYr2K7cEMX644eulUf/9Vc2Y
-	 19NO4xHHyZL9/6iKkfWnrzyAHTqXxM7okQyoKQzBebYLpB2YqiASfCdEdH9o8nQTagskW
-	 sYrjwbhdXlWUgT7meX6Qbs6YpXM0d3Nk+v9O09dn7/LqNThMLaNVtPjp+72AKpJMPbFvE
-	 dnj6SyEPOGheGbYxjn99Ho2oZ1+lV8uNfzQx9lbd+RRAAB8LI9Yl6qvQM123hiaNcqgJI
-	 NXnXvXr3ANxvjx/7koQGzJQKP/tO/ih4dIKvds6mFI67TID6iA6gXR6dHjpVb1arfLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pfuBG6t/fMavWnUztJyM46wEon0ik38DjrJ4IX2gXJE=;
+	b=ctkZJL/BDfYJWFTVk01Z6+YJg5aFD7F+GlC46jdUb2FVYQ7C/ZIrIcd+D9uwhvSQ3cC7
+	 yjf+pQGHzRIDNxKgyEHRypki2VMnhH6eAiZdm8ffi+Z6K7ugbcsoSMfSg7KWEm3llB77A
+	 HhS8pFT+4RJQ0T8HtxtE3dyi5/ODUyP6PiHq83AmvGJoO8BlmZV8oq/kFoptwDBTlldeJ
+	 fz4bLM6vEMEQY9dvzGALIBKmcJotCNzQDLl5x6c9fxlJzopYr+lRdjfX8BsXaQoXrelqd
+	 nMZTwyhleaC2oHNAUyluyEpIvuGEZPI67jWhyhrLEql6hvvSMMY7SyFFRIxdDuRBBew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="R/6kNKC3";
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gP5p/xwX";
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01BD606A32F
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 07:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E01BD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B690D606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 07:38:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B690D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R/6kNKC3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=X8
-	eaOWOviSxEzPGtwgWGlA/1YgNHdS5SpBHH+V935FM=; b=R/6kNKC3xmSRbPJm1O
-	lAWwrJfNRBecDFLADt9LPa2Uk+/s11OralZLbkbjhH28DjGcHeqM6wnSFukmtBND
-	iFySmIb8JmPqTc3opxlRmWj4azkO2Ui1Rh6ivDpyatrBEAoqf1QLv9LXzGtxBT0e
-	wNG9zIYV4dXozumgv+V+PQySQ=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDn73YYxw9rOkFaLQ--.35022S2;
-	Wed, 02 Dec 2026 15:22:01 +0800 (CST)
-From: Rongguang Wei <clementwei90@163.com>
-To: netdev@vger.kernel.org
-Cc: willemb@google.com,
-	willemdebruijn.kernel@gmail.com,
-	jasowangio@gmail.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gP5p/xwX
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso7505831a12.0
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 23:38:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796197114; x=1796801914; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pfuBG6t/fMavWnUztJyM46wEon0ik38DjrJ4IX2gXJE=;
+        b=gP5p/xwXAafowaUNu+mn6vmlYnvM2+/tFZOfkd5f8GlL8SWO+aXhIus4ZTH3Erl+pv
+         Q73G1XEqKHMKf4/8E+/dq4rRt+tsA/9hdIw6BDmUCe2qFucaK4QTsJOuDNVzzQ8fwlO0
+         4PSPJftAbNH1dPeQaajudYUOUscy/jAbTx2ryoN8AplNjRHrpfxRZi+N/w1r7dzKaDBH
+         stf+JgO0o6t0jx04EVYhx0DT+w/57mAY80pntOlGIy2AmusyN5+FVhJf5gHY8uCCnrBk
+         42s1+H8fVbXpfmmBAYSL/VmRhZxgy8d9NV01yDzq7VLkak2FIl15+UtTniF/3oMnIRIX
+         TX7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796197114; x=1796801914;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pfuBG6t/fMavWnUztJyM46wEon0ik38DjrJ4IX2gXJE=;
+        b=N9ztP7lNNxIMBfyM9MscQ5b/mUbNQbPO9pbZPofOMm/zBsRGFFTy+wTXCVIZaZO1Eu
+         D5ACdqKAE1GcdRNC3H/y6Pat5/BZpzRI2HsfzW6apU3j3Jfa/B4x+XTf7QSj2r97774l
+         QuiWRlgbIJ+E9Sxla0Wd/X5l/W1BGE2dNGY54UAW2XExPhSRq6bvIBLghVzneWvPWxwj
+         mwM2AS8KsMzMGovtLqtcc/aeotSlix9Kt8wW4aTqgE6I4sNyuhl6enWYc/P41SSjuQQP
+         aJS6ouNLmt/C7ZPGSZFs/BraNA4ftNykApnD/vjfDvhjyBvdM/6wCm2f8B0xrGrdmVW0
+         5hlg==
+X-Forwarded-Encrypted: i=1; AL+hErHyyDPlc6xA5H6ZKgN36/5Rq82nT6HjeOvG8g5IcmN/3t7v+PCOp+ddfLR4pnUGxaIYhpcZfWM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+/N6wAR1qUGDiu5DH0hOJb2uCaMcDeK9Evwqat5Amq5wtv/JV4
+	qxcpvs5ZODuLIaYvZcg+o1XkJhekSKyQESEtpWOkURI24pSZXj1jpEcD
+X-Gm-Gg: AZFdTZeMwHegj8v71wrQZ8oBfUVcynBRuWWV737O3u6JeN064hThJgA6ZISSZisYhMM
+	1rL8m6nuPUOuWcyG3PZAxsmhvtdAoM0PUEpoFlE6DAi1kCgzF/TDJLK4FGVelhcVYRvDo8dG7LS
+	LvhFc1kN7ArZOlR97emI3rzGqhXdqZzVYM9IW6Z8El0DyCmE3FIjVTustsElTCpOJYPAGD/1Jib
+	Uv50UqVZiQD2m+oLINDVXp7jM13zs/PT/xyVXtwECOjVr01ORA3KPtz35UwnV0Nqop6lEjFa/pC
+	cNVAipOPqMN7+LKFKGE1csFZKrUpJnNZuU/C5HnsB4FecQCSxe64Bn7nZazY9aqo4cU8/bnCfoI
+	M/OmMJ6TZgee9v+2heHrhlE43nVxNzuMegHOXLaAUh9tDXeKU8RhTKtHlD0uNNOCL2XpQUmksS6
+	m02TPYudQxZo9K7Ucp3Hw7b9su8amoYvHjtUbqVtc5U9h0v/IjJ0TaaRCHNx17gNunuGMBb3g0N
+	cseXnzMp5i94f67+rlA88OgYm7YlMadeg87+E6KwKlXInk9vAoOkVRJmTlIMjF+npbBkq/NjU+D
+	aTjMRdYy3nbvl4S3VeduMfrH+TGmkpiASErOE8PTac6VbNge7joaccV39+YDPuZT4MCiDtSJYUM
+	J9lQYZ6S8AGDHp1DFu/SlzrQuX+KRz9qI3MwPWpuUKxMDV/lDAZiu54bQUu2VFUc1MpvA6xS57p
+	j6xB3GOKr2VPGcAfY4tM5/Kw==
+X-Received: by 2002:a05:6300:670e:b0:3e0:f07d:a73 with SMTP id adf61e73a8af0-4014bc5576fmr44363127637.33.1796197113771;
+        Tue, 01 Dec 2026 23:38:33 -0800 (PST)
+Received: from LAPTOP-3B99V33A ([240c:c983:10:3f3:204f:902a:c2ed:bb15])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c272sm21655566b3a.19.2026.12.01.23.38.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 23:38:33 -0800 (PST)
+From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+To: antonio@openvpn.net,
+	ralf@mandelbit.com,
+	sd@queasysnail.net
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
 	kuba@kernel.org,
-	alexei.starovoitov@gmail.com,
-	Rongguang Wei <weirongguang@kylinos.cn>
-Subject: [PATCH net v13 0/2] tun: fix re-attaching the socket filter
-Date: Wed,  2 Dec 2026 15:21:56 +0800
-Message-Id: <20261202072158.115822-1-clementwei90@163.com>
-X-Mailer: git-send-email 2.25.1
+	pabeni@redhat.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] ovpn: fix use-after-free in ovpn_peer_release()
+Date: Wed,  2 Dec 2026 15:38:22 +0800
+Message-ID: <20261202073822.702-1-luob87709@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,109 +104,73 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDn73YYxw9rOkFaLQ--.35022S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWFWkGr1xWw43ur1UJry3twb_yoWrurWUpF
-	WFgw15Gr1kW34xWw4xuw1xZw15Xw1kGF13uwn7G34rZFWYgry8u3yI93yYv3ZIyrykWr43
-	JFnIvFnIg3WDXFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjtC7UUUUU=
-X-CM-SenderInfo: 5fohzv5qwzvxizq6il2tof0z/xtbC4RqWAmsPxxri0QAA3l
 
-From: Rongguang Wei <weirongguang@kylinos.cn>
+ovpn_peer_release() schedules ovpn_peer_release_rcu() via call_rcu() and
+then immediately calls netdev_put(peer->ovpn->dev, &peer->dev_tracker).
+Because ovpn_peer_release() can run in preemptible process context (for
+example from ovpn_nl_peer_del_doit()), the caller can be preempted between
+call_rcu() and netdev_put().  If an RCU grace period elapses and
+ovpn_peer_release_rcu() frees peer in the meantime, netdev_put() reads
+freed peer->ovpn and accesses freed peer->dev_tracker:
 
-This series fixes attaching a queue to a TAP device, which re-installs the
-socket filter saved by TUNATTACHFILTER.
+  BUG: KASAN: slab-use-after-free in ovpn_peer_release+0xc6/0xe0
+  Read of size 8 at addr ffff8881047a5000 by task ovpn_repro/104
+  Call Trace:
+   ovpn_peer_release+0xc6/0xe0
+   ovpn_nl_peer_del_doit+0x299/0x600
+  Allocated by task 104:
+   ovpn_peer_new+0x52/0x690
+   ovpn_nl_peer_new_doit+0x3d6/0xe50
+  Freed by task 98:
+   kfree+0x2e7/0x510
+   rcu_core+0x68c/0x1de0
+  Last potentially related work creation:
+   __call_rcu_common.constprop.0+0x7b/0x270
+   ovpn_peer_release+0x45/0xe0
 
-TUNATTACHFILTER keeps only the sock_fprog header, so the instructions are
-read from user space again for every queue that is attached later. With
-the inverted check in tun_attach(), a failure there attaches the queue
-without a filter, while a success returns early and leaves the queue
-unpublished. Keep the program on the device instead, run it from
-tun_net_xmit(), and record IFF_NOFILTER per queue.
+Move netdev_put(peer->ovpn->dev, &peer->dev_tracker) into
+ovpn_peer_release_rcu() before kfree(peer).  This keeps the netdev
+reference held until all RCU readers have finished, avoids accessing peer
+after call_rcu(), and remains synchronized with ovpn_cleanup()'s
+rcu_barrier().
 
-Patch 1 does that, patch 2 adds selftests for the re-attach, for bad
-programs with and without queues, and for the IFF_NOFILTER paths.
-
-The removal of the sk_attach_filter() and sk_detach_filter() exports is not
-part of this series: it is a net-next cleanup and will be sent separately
-once this fix is in.
-
-Thanks to Willem de Bruijn and Alexei Starovoitov for the reviews.
-
+Fixes: 80747caef33d ("ovpn: introduce the ovpn_peer object")
+Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
 ---
-v13:
-  - drop the net/core/filter.c hunk: removing the two exports is a
-    net-next cleanup and will be sent separately once this fix is in
-  - describe the full scope of the inverted check and the runtime
-    differences from sk_filter_trim_cap()
-  - selftests: check that the re-attached queue is not left disabled, and
-    fix a comment about the active queues
-v12:
-  - drop the EXPORT_SYMBOL_GPL() of sk_attach_filter() and sk_detach_filter()
-  - https://lore.kernel.org/netdev/20261123054209.89946-1-clementwei90@163.com/
-v11:
-  - keep one program on the device instead of a copy per queue, as Alexei
-    suggested; sk_attach_filter_kern() and bpf_prog_validate_classic() are
-    gone with it
-  - TUNDETACHFILTER now applies to queues detached with IFF_DETACH_QUEUE too
-  - selftests: cover the zero-queue and detached-queue paths
-  - https://lore.kernel.org/netdev/20261109023848.59575-1-clementwei90@163.com/
-v10:
-  - add bpf@vger.kernel.org and the BPF maintainers to Cc
-  - selftests: fix the queue numbering and add a zero-queue case
-  - https://lore.kernel.org/netdev/20261030060043.94719-1-clementwei90@163.com/
-v9:
-  - zero the whole sock_fprog header, so that the padding TUNGETFILTER
-    copies is not uninitialized stack
-  - https://lore.kernel.org/netdev/20261030060043.94719-1-clementwei90@163.com/
-v8:
-  - narrow the bpf_prog_validate_classic() contract to the classic
-    verifier and note that it can also return -ENOMEM
-  - commit the new program only after every queue took it
-  - https://lore.kernel.org/netdev/20261028093235.148649-1-clementwei90@163.com/
-v7:
-  - verify the instructions before anything is replaced
-  - fix the kernel-doc of sk_attach_filter_kern()
-  - reject a program whose length is out of range before allocating memory
-  - selftests: add a case for a rejected program with valid length and bad
-    instructions
-  - https://lore.kernel.org/netdev/20261023092239.186665-1-clementwei90@163.com/
-v6:
-  - add description for return value of sk_attach_filter_kern()
-  - https://lore.kernel.org/netdev/20261016070654.170932-1-clementwei90@163.com/
-v5:
-  - add kernel-doc for sk_attach_filter_kern()
-  - fix the wording of the mprotect() comment
-  - https://lore.kernel.org/netdev/20261012021113.45939-1-clementwei90@163.com/
-v4:
-  - merge the kernel copy and the error check into one patch
-  - charge the kernel copy to the caller's memory cgroup
-  - https://lore.kernel.org/netdev/20261003063859.136895-1-clementwei90@163.com/
-v3:
-  - reorder: the kernel copy of the program comes before the corrected
-    error check
-  - add sk_attach_filter_kern() in the patch that first uses it
-  - https://lore.kernel.org/netdev/20260930080746.135017-1-clementwei90@163.com/
-v2:
-  - roll back the filter attach when a later step of tun_attach() fails
-  - keep a copy of the program in the kernel
-  - add selftests for the re-attach and for a rejected TUNATTACHFILTER
-  - https://lore.kernel.org/netdev/20260929093712.131096-1-clementwei90@163.com/
-v1:
-  - https://lore.kernel.org/netdev/20260923025653.59348-1-clementwei90@163.com/
+Found by static call-chain audit and reproduced on v7.4-rc4 (same code in
+v7.4-rc5 / current master) in QEMU x86_64 with CONFIG_KASAN=y,
+CONFIG_NET_DEV_REFCNT_TRACKER=y, and preempt=full using a kretprobe
+scheduling-delay helper on call_rcu().
 
-Rongguang Wei (2):
-  tun: keep the socket filter on the device
-  selftests: net: add TAP socket filter attach tests
+Validation:
+- scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks
+- W=1 KASAN build of drivers/net/ovpn/peer.o: 0 warnings, 0 errors
+- Patched QEMU regression: 100 peer delete iterations (224 call_rcu()
+  preemptions), 0 KASAN reports.
 
- drivers/net/tun.c                 |  93 ++++----
- tools/testing/selftests/net/tun.c | 362 ++++++++++++++++++++++++++++++
- 2 files changed, 405 insertions(+), 50 deletions(-)
+ drivers/net/ovpn/peer.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/net/ovpn/peer.c b/drivers/net/ovpn/peer.c
+index 2067825..366e618 100644
+--- a/drivers/net/ovpn/peer.c
++++ b/drivers/net/ovpn/peer.c
+@@ -352,6 +352,7 @@ static void ovpn_peer_release_rcu(struct rcu_head *head)
+ 	 * perform it in the RCU callback, when all contexts are done
+ 	 */
+ 	dst_cache_destroy(&peer->dst_cache);
++	netdev_put(peer->ovpn->dev, &peer->dev_tracker);
+ 	kfree(peer);
+ }
+ 
+@@ -366,7 +367,6 @@ static void ovpn_peer_release(struct ovpn_peer *peer)
+ 	ovpn_bind_reset(peer, NULL);
+ 	spin_unlock_bh(&peer->lock);
+ 	call_rcu(&peer->rcu, ovpn_peer_release_rcu);
+-	netdev_put(peer->ovpn->dev, &peer->dev_tracker);
+ }
+ 
+ /**
 -- 
-2.25.1
-
-
-No virus found
-		Checked by Hillstone Network AntiVirus
+2.43.0
 
