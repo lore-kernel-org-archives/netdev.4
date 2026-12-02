@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.186.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796169423;
-	b=sC6z2fdA69eQISy6cF0arQupi+3Wdbp5+9kcCMrWtOyDxtWIbTXbd9HbQ0teLbgU03be
-	 sVotxGaLmipqDGkei5d6HwiBuZ71xP+dDxUt33MxJjcU7ihY6uR7YlFtKW8bQw12zIvfH
-	 8mrx5zb0JDkwQTRuH7BTdnfX7r3QwrQEAg4eejsLjewXfouoYkZNTxH/NaS2xNtxIBW6I
-	 3GnMidYSxLPiTDJOXq8bIkSCUbZZZ4ITZdZSSgB6kjndvBABPQ7lr5nCLY0qCnLtWFAfL
-	 aOSG6MFyC5h2u9lIc+5xzzh7w1+v6k1zOboxyviOqy5e2bvhaz83h23x1sye2Hf6Owg==
+	t=1796170479;
+	b=0P22Ns0m6ZCk/aHSX2c2RUp15FY65Fs3IzbGrqj/qEI8gFMyOD+Y/mF/UbBByCfzoJMq
+	 1E3xKb9cPkiTwyV4jrQepeQ/agv673b7914Vo73TJSeF8jAm+iy8jZNqb8dnScD+NOapZ
+	 XKr2sSkk/ylOStyLP2ZKB8BH4l33125Lue4wVjl5B0/mSuitkOCFf860Y4Z9RG76ogmvI
+	 5gScfJdtB9TCsYt+EzA3WumoTj1XnX94BFrFA5b4MmXlckZT6ajr8VTHleP2u/5jztUPT
+	 rdWShrhtsA0X9E0w1e0vVLzACAwxYNKbBAKOCbuWK0d1acRyZlqgGko2dUXaxJbGk5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796169423;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=g+Yq2K4PvU6ZIIL/1DQjhhb+b2IbbqKbXJX2YR4cPIU=;
-	b=n+1yrzcIvsy7MPDvK53oSpxS+CWEJefdKkzDNnTWQzOOCJQ/r02EEv+1KVdoxFIOWo6S
-	 LruFtITIREDlOrnn4lRskEiyBmR5mprQWxXaOVVhWsZitFPpJmDoV37p7C3Hais+DUMjH
-	 xrUz/tE++DXCXljc2ehverymuSMhGoz8MYmLnj0eZozdFNkebZgcyk2num+qG+iZricdS
-	 VLyoE0XjBNZA9wp/PgK9H9gfmyGg4UtAsMuqeeXcL7zfF09Mjqmbw+TzqkPfrWXjl2Uth
-	 /7JQRUnbYZbWaeoyto6MAtn3zdSpN5w0JRQXGM7uumN8ZGs334duoyFR5guNJdYKGNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170479;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
+	b=24advSUxi2/4rpShTnOROjBOr5htplVlzuLgG8r8SCnsMWUM3Z8Tf8dAEiVrSdlDRqQL
+	 E+57fCwsjIUrkwLvEy6tq6LKZbNyx6JrU+O7dYql75YZ5utT4hXUFd+0sFPzE7JwD3dfs
+	 omjRnrdcKwb7Bto/D2+VSrwy5bNM16NDzOsQNhQtn+8Shmbrws5ewQgBBZ1HREhQNKZJt
+	 Vw/CPTXkbN+kLAhxzxc7k5SNn9yUPBDbLnjcCus8/bKF7gYHkVZVPz8xDrpsFug+ka9x3
+	 xchLW1JYULTyb8oJMs/JpAldqsfzjDxik4nIsqfPWkY1Hqc23q9rD+iDw+YscvKXvPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=OrZvleKq;
-	arc=none smtp.remote-ip=66.163.186.206
-Received: from sonic310-25.consmr.mail.ne1.yahoo.com (sonic310-25.consmr.mail.ne1.yahoo.com [66.163.186.206])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTNDzG7y;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F1C606A339
-	for <netdev@vger.kernel.org>; Tue,  1 Dec 2026 23:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12F1C606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A289606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 00:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A289606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=OrZvleKq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169422; bh=g+Yq2K4PvU6ZIIL/1DQjhhb+b2IbbqKbXJX2YR4cPIU=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=OrZvleKqA2d2I1b4TpBYVn77Bh7GcupDjqD8F8BH/PfhmqxyyJ+cYrcMpzHuDGMPDsiFtk8LKaExZKRHkk+z78LMAhWfeyzkKA7xGaamvV9Yp6F0gM3s5QSJ0kl/tvqrT4H39oPHwekXnHdE+PGvCMZVOKq2vJFBLC+PrWDcWo7MhsvJNIS7cHj2xDVpZy9EjhvJzR8mJ0CtHW4krPp0LaQqpGbq4I1Upz3NObMbOWx34r7qazdt9X/odNAU2dIJ7fmQBHcL9WPd+iJ9nN9qqQz2jlh5QRLE1VlGf1km0KcckwqNoT3/my1KzXRGtE2+6Dvi/2ezkClA7bBdRdwvNw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796169422; bh=NSHP3TivdknTe9Not3Aci/IvrVTMDZGfng5+lcS9Qpe=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=U2egpCzfERHsOudawk9logZKAWe6bX2Qs84yKfj8h2jF3dZZYqzwp9dLheU4qZR6TUImWmqIvjSC5/JoYuchueNyfue3BG+F7/8A17FTMAbMqo+xv0TNa6GnkaH1WF37LyyPkakF9MYJcvXivbZY0i90EfLOsuLulkSw+38OXK6XxleH2welK3LKx4iZu9LsXi0AS//vXVCKuSlBIFjPR1XTy6YWdiS24j21J5HQBpmdeNPLuK0qLjt8KFSUGSAs55nPFiH8XZ8gxNB4LFbR0lqpT/hoAuYdIJSEMIHYq2nAmm0ZQYlSpU1mrZnA1k2MCVc6J8I3tNCVu5ZYBenGvw==
-X-YMail-OSG: Nhh0SIMVM1nBn6ytVsxwaTf7TJBfu8yfGSaczfXF4QkLPCVjc1QR6FNWIH0Qn30
- A2kVgML5Ovr6CNGtVWFR9u.INOrVulJWpgA31nmrnTTVfi8yDS40uxDmvha2t8Ojo1CzvC3p_jUM
- MV0hMR84GWwId8.Tj1aJ7JW18n2xLbWeRq32z9J2w1aV3wtwP3LBwNJ6joYzdDff7KOv2emmhxJV
- 5ykTguvCylkfXB1X_cY9v1vxw_tXgrdGPGQJBL6T_EzOTaCpHUnu.omOleoSQHMRbs1OoAnzGG0i
- 1Ei1otfE3ZmhAuq.wnDE9Tb2E4q5cRqrYO7_KaitsHB0bOlxLoLyPpxIpvTOAdrMvSPF7G0ci3Hk
- Yr2PncIU2SLY09Zqtt9vHhf6Loj32CpgjL7lfYAevMFrG3XzQVdn68GssLJoj6c6jBIR__dWM2nH
- tV9VIzEXzJLRlU.X9GZqv5taD7YH7_qf7Fz1hLOPQkdSFbfwTRHxrxCs1oIekQOljtIfva75Zmtu
- PNtspQ_V8EtrRKF8gjBD5c80SIbMguO8QF8VTNI7hly8NJl.kwX5dHb1aPfuk9.mKsz2BJbLwCKJ
- JeiLdRcbCv2vntqn4xD7.v4XqFnqLKXr1ExilYnhvW.5L2nh04N9GeCeq9Nzr6elZ3ioVpWqmnFT
- K6YNJVbbYPcx4EotSOqNaR2VURcBK0ZzEzYibPqCbD5iqus5mm.RRxD_mSpkVR2dIC2I0iqJpAu.
- SgYtscCWGzxOXSGYh_uAdJnvVoUcH_eLRBdtyuAyPQpDJSwKnLHYGVR69oCOMR_hssORpkNh_QR8
- zK4LhKm4IOOhaMiDnkXVNd4g8Awvv2oQ4BdbFfEK8HLtB7kS71rIDtcGJdkExle_IlGSq6BlIdpi
- mue.KkL28HB69zPgCT0J8IlJgexVzbzFhh43w63QbPJWMAew2OWWlg5altRXhL28JaH.K7oOfPRX
- iINGe0JKj1AMguTaqkgNF0hchuvbok9f45YZzD0mbrmJSjxGv86PLgw9WLpbUJTl_kvJW7iVEPBm
- qyga00239kyewGD9RkzD3vIUc_XrB6iSMA88Vru5PHZ2DFBq7XsPk.dx2SjJnJOj5hxwSrD_2Wok
- .ICjmhsIhRPoXdDNPE.Dg2_eq04MjpsjgPew5KwdudAfTat329GCiTm7rZRJJkKXgVKrpc8JvG6Z
- .FHC_9IX1D3nQkl2zMNs5wP45Ekov6fvhpR7gEv8nTjJYZlpAkbS3PqogJNUqJHZdiGlBpbBVJDn
- bIpthzXlEYk2hy9HPYHYM8GU_gIEFq8rhvz1DnRwTYL5esKwFjRHGGRF4eC152mqA5SZt9jYWmdU
- 2vB_h9RQelVSzMExLh8U0EVhdTCDIhea5Zvfv2hjmYkQGQsSAXjWLbBpCHAXxKuhq40WRTcOL7vj
- oUVhCIMjECUEue5gnV1kuAHe9D.60QASddUkSoQ8Ez8YEVi9jFaLA2ga1s.GzwgvckBJLDQlsrGx
- PDZUOqCoKLVpXQ_owWsf1rYc0pkvco1zrBmLRZSovyj1ihLF.txTLgHfiotzh7x8Q_94fN4.OjFN
- gMytyoAGTwpea0xJc.iImCvobHtl2aFgbBwaTZEC.wLHxfmSfE5A9ZAZBOH.819y16nud_FDUt8v
- 9MjrVKg7.nz5wopn.O_f8.PcalTaMYhwYDBUG9MBgqh7fsuXZL24SJfvb9p.EPzzPbVB7RAvwR6Z
- 8R7S7DZvt2jlpuQ_GZrdgGoftVkKQ.c.PJKFBOLcOpBy0qjZKOZx2QneFCNFkcxIvkYO82IdYwlP
- xU.u70XOyvzh5cKAU6jrr_w6DFcWF92Kv0SyPi.uSbBWTB83ho5e8ek.kzdD8XI.4kfo5OwWf0NF
- 4xdCyxNOuH1epcdnRt0uKCCMeXs6IXg54VedrLdVtYmOgiP0u95Y3qL0.yL9loljQjZc6mEViemk
- NjEjRFxG_M17IdkzhpxLjp9mtipVUsqLoPnuqIRrC9EiCCVdrzy4JVYewHR9W6mFRW5KVQueEPQH
- KQvGEAM0kvlgVCOemO6afFT1ScTFBFkTJFclX04Ydk6C39e1FEZybtLuPOriUuxqNBbufjd_oUMg
- 4CDVR3Timt3IfTCQJf6EkzWsU4pFxXD_2vu6bkMSpLBAsZp3CjlTlt.NZUomvQrmIQ33HbswxuRM
- I7jBfe5gZtKFEyT147XA.l6qkBB6t147nz4oJUhc_6hi.5K2JKPvp50hl.Q3AX015zoEpl8VPIGM
- YOEIWLac1qROP4ba7fCtQIkvJBPAwqS1WOlDJmiQTBC_3xdHyJfJO2kTtL8pjHXAEIGiPuwz9zWY
- D.sCIuSLuixxrqKFJ4q7cwI5Z74wkv7q..VVlJ5Lh1QMWVMRLkec-
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: c371a427-89c4-4d23-92bc-7a9d02f5cdbd
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic310.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 23:57:02 +0000
-Received: by hermes--production-ir2-7c4859dc89-lptdq (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 1ad331625d65122736d771b2a29cec49;
-          Tue, 01 Dec 2026 23:56:59 +0000 (UTC)
-Message-ID: <925fb208-e8fa-410c-84ed-1b8e2a2b0757@yahoo.com>
-Date: Wed, 2 Dec 2026 00:56:56 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eTNDzG7y
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f066274caeso62683705ad.2
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 16:14:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796170478; x=1796775278; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
+        b=eTNDzG7yWXRWIKm1oMga8hpZAcrfE6VNJeGPd8ll0NCqk6RPxr+Vne78iphrZUVz2s
+         hF9Sfg88wTkUOkRstte2zBU+TVzTaoPFiRcu8jk+Fa9ptQPCzmHzlkIvx/dNwsdNQ1cT
+         FEAIKc935kaSlTeQDXiunGRzFjNe7n8He0tqUbzJ2bp2ceY9139e1OHnymWLslnHoQ1V
+         mijaoQ52ukdkEtB7fe4t0dZALQSZDPt1JHR/vie3ppMWUIlSj61heWuHY5Ga0jv5qmmL
+         W6haq35bYB4u+L6iv09LOEzVl1IeAfR5p6DHhGyV/wTLdhBoWmubmfwnhH/YsWtRrTEz
+         wl+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796170478; x=1796775278;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KC6EWtHW5rfQhhtG4jBZ0fTinMBaaZvz9472z9mO8sk=;
+        b=vv5RuAooXwC05G2p3dc65q3IdLDcw3Sb1Uo0eanQl2m+fDydtrqo/LBqgY0/1Ab9Hh
+         HV7XEl7iEa3JxXKw0XWCIIBicWg9bIxJD97GM1gyNVpK8Pzbj2fAWnDtCnwSYTAjD0DJ
+         flTMrs0IcevTf/zYEGW6pOjeLwid6xPLDEIKuzL7xSGMvhGofctGa2B4XdXU7N5+q1Ei
+         0icj+M8vRpVJxy/+wFxM4i9izjHoglhmbaYs7IjDPLG1aUKN3oYrCEpx88lz64lMv6dD
+         jDR7az1qTfEyjKcg3nmluzUL0Idm//YiHF+fSHvyfMJIiq5PlqiTjWLuK9LFu0h9QNBA
+         wbaw==
+X-Forwarded-Encrypted: i=1; AL+hErEkImQ+xn/2r12hfkOX1sAfJvw9FWY7YycZcZuxO7UiMpd9zr69P8TZspmYGwRkulu2/9irrwY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bGQ0AZWPwUGAt1Je8G5ecCKJkzGrQDNo+Ak8dytUvewulDu+D
+	fsxjA49FR1UVurqt+I3n9fCf7eQj8Y2fPRU8VCnctmUelNjtIZyMsV87
+X-Gm-Gg: AZFdTZd2B0oss9GkE+quPfpK77lmRXHnLxmTFfIpL8AiMpL3Pwsc8cXasePsIJTca1/
+	VWsRsHTOL2DMZm3xlK4s+Vom7sPa4npp97NqdGA5TTMaKhrtHDC6lv1FDq/Jf8G5Kn85epC4pzu
+	mi9I0NqgZhokpvCitv3jrMnd2n2/ynrtAKgYttM1mmPrXWp4S6V9SK7Wa+75lzqBrHA7VjlND0k
+	00rRyCOyNQruB/3zoomNbN1P+bpRovpr8V5udsHSD2uEcjcy088IxcKW0qzh4PhfTfwAG6+TO9k
+	jC16HJYv38NrsC8OflaHpQoXvhNND8Gk7BwyTOLjWY3GvjIVUy87j6wpAQoKMyDlmYTnRMmx0ty
+	jX6tngsMK1WoVljCxcKg74HZYdVLanVazTmRQs6Emv0Pha1AE4UECj5XE95kJFJmwc4JfT+gnjH
+	h6D6GmnETnnN5FlcGscPVlP2rL0tnCFqgzM6mM9hrckdsa8/Yf5KD2iRrMvAXiGmAMiM/CDdllm
+	F5ztJaZelTLWA9u1+IoxWXZX/VNWkwQpucYlIPo+nnVZSogAT8HTsJ50MMLIcBHt+DOv2rjn174
+	uqUfRSejPyWUBURLN4qnse/U/Mxwu96QFZ9UZuZWxvtaEoKoYuuDJ1RNvuaVcLQ8exYnlrD0Lxu
+	Sq3Xny4KnP3DgzcFo09c1CPei8V7nS3nofuTsgsazZH5TeLZxwgajnM0=
+X-Received: by 2002:a17:902:e741:b0:2e9:d0fd:639c with SMTP id d9443c01a7336-2f03f1ea747mr422988445ad.55.1796170478099;
+        Tue, 01 Dec 2026 16:14:38 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm33647275ad.36.2026.12.01.16.14.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 16:14:37 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,209 +88,86 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v18 15/15] net: dsa: realtek: rtl8365mb: add support
- for RTL8367S-VB
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <1383a67b-15e4-4c76-8bbf-65d3cbfa1fc1@yahoo.com>
-Content-Language: pl
-In-Reply-To: <1383a67b-15e4-4c76-8bbf-65d3cbfa1fc1@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Date: Wed, 02 Dec 2026 00:14:37 +0000
+Message-Id: <DN9TALTRFHMA.1SEQ9R930YVX@gmail.com>
+Cc: "Kuniyuki Iwashima" <kuniyu@google.com>, "Simon Horman"
+ <horms@kernel.org>, "Martin KaFai Lau" <martin.lau@linux.dev>, "John
+ Fastabend" <john.fastabend@gmail.com>, "Stanislav Fomichev"
+ <sdf@fomichev.me>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Lorenz Bauer" <lmb@cloudflare.com>, "Petar
+ Penkov" <ppenkov@google.com>, "Tariq Toukan" <tariqt@nvidia.com>, "Alice
+ Mikityanska" <alice.kernel@fastmail.im>
+Subject: Re: [PATCH bpf] bpf: Use the checked TCP header length in the
+ syncookie helpers
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>, "Alexei
+ Starovoitov" <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Neal Cardwell" <ncardwell@google.com>,
+ "David S . Miller" <davem@davemloft.net>, "Jakub Kicinski"
+ <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn"
+ <willemb@google.com>, "Jesper Dangaard Brouer" <hawk@kernel.org>,
+ <bpf@vger.kernel.org>, <netdev@vger.kernel.org>
+X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
+References: <20261201091755.1130605-1-bjorn@kernel.org>
+In-Reply-To: <20261201091755.1130605-1-bjorn@kernel.org>
 
-Add the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the chip table.
-It is the first chip of family D, whose handling was added in the
-preceding patches, so this is the patch that makes it reachable.
+On Tue Dec 1, 2026 at 9:17 AM UTC, Bj=C3=B6rn T=C3=B6pel wrote:
+> Each call to bpf_tcp_gen_syncookie(), bpf_tcp_raw_gen_syncookie_ipv4()
+> or bpf_tcp_raw_gen_syncookie_ipv6() reads th->doff twice. The helper
+> first checks that th->doff matches th_len, the header length that the
+> verifier allowed. tcp_parse_mss_option(), called directly or through
+> tcp_get_syncookie_mss(), then reads th->doff again to find the end of
+> the options.
+>
+> The header can change between the two reads when userspace can write
+> the memory it lives in. That is the case for packets in the UMEM of an
+> AF_XDP zero-copy socket, and for values of a BPF_F_MMAPABLE array map.
+> If th->doff grows from 5 to 15 in between, the option walk reads 40
+> bytes past the header that the verifier allowed, and faults when the
+> header ends a mapping.
+>
+> Pass the checked length to tcp_parse_mss_option(), so that each call
+> reads th->doff once.
+>
+> A header that changes during the call can still give another MSS or
+> cookie, as any rewritten packet would, but the walk stays within
+> th_len. The helpers that check cookies read no length from the header
+> and stay as they are. The functions that take the new argument have no
+> other callers.
+>
+> Overhead; This costs nothing measurable. A BPF_PROG_TEST_RUN loop that
+> calls bpf_tcp_raw_gen_syncookie_ipv4() on a 40-byte header takes 136
+> ns per run with and without this patch.
+>
+> Found by an AI code review agent, and reproduced in QEMU without
+> kernel changes. An XDP program on an igb zero-copy queue calls the raw
+> IPv4 helper on a header in the last 20 bytes of the UMEM, while a
+> userspace thread flips th->doff between 5 and 15. The kernel oopses in
+> tcp_parse_mss_option() on the guard page after the UMEM within
+> seconds. A BPF_PROG_TEST_RUN program with the header at the end of an
+> mmap()ed array map value oopses the same way. With this patch, neither
+> oopses, and the test_progs tests xdp_synproxy, btf_skc_cls_ingress,
+> tcp_custom_syncookie and cls_redirect pass.
+>
+> Fixes: 70d66244317e ("bpf: add bpf_tcp_gen_syncookie helper")
+> Fixes: 33bf9885040c ("bpf: Add helpers to issue and check SYN cookies in =
+XDP")
+> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
+> ---
+>  include/net/tcp.h    | 8 ++++----
+>  net/core/filter.c    | 8 ++++----
+>  net/ipv4/tcp_input.c | 8 ++++----
+>  net/ipv4/tcp_ipv4.c  | 4 ++--
+>  net/ipv6/tcp_ipv6.c  | 4 ++--
+>  5 files changed, 16 insertions(+), 16 deletions(-)
 
-The chip exposes seven ports, numbered 0-4, 6 and 7, which port_mask in
-its chip info describes, as for the other chips. The SGMII/HSGMII
-SerDes sits on port 6 and the MII/TMII/RMII/RGMII interface on port 7,
-as on family C, but the external interface indices are one lower (EXT0
-and EXT1 instead of EXT1 and EXT2). rtl8365mb_family_d selects the
-family D implementations added in the preceding patches: the force-mode
-configuration, the VLAN 4k accessors, the PVID handling, the L2 entry
-(de)serializers and the QoS priority numbering.
-
-Unlike family C, rtl8365mb_family_d leaves jam_table unset (NULL), so no
-family C initialization jam sequence is run during switch setup; the
-subsystems touched by family D program their required registers
-explicitly. This matches the vendor RTL8367D API, where
-dal_rtl8367d_switch_init() returns without writing anything. Several
-addresses of the family C jam table are other registers on family D
-(0x1303-0x1305 and 0x13F9 port_macForceLinkExt, 0x13EB combo port
-media, 0x09DA mirror leaky/keep, 0x18E0 RLDP). Tests on an EX511 v2
-pass the same without the jam, although 20 of the 26 jam registers then
-read differently than on an image that still writes it.
-
-0x1200 and 0x0884, which the family C jam table sets, do not control
-the maximum frame length on family D (0x1200 is the egress threshold
-and IPG register there; 0x0884 does not exist in the vendor RTL8367D
-register map). The frame length limit is taken from 0x088C.
-
-The L2 learning limit is the same as on family C (2112 entries), as
-given by the Realtek rtl8367 common API (rtl8367_common V1.4.2), so
-RTL8365MB_LEARN_LIMIT_MAX needs no per-family handling; only its
-comment is updated.
-
-Tested on a TP-Link Archer AX55 v1 (RTL8367S-VB, CPU port over HSGMII
-(2500base-x) to an IPQ5018) with bridge VLAN filtering and per-port
-PVIDs, and on a TP-Link EX511 v2 (RTL8367S-VB, CPU port over 1G SGMII
-to an IPQ5018). On the EX511 v2, jumbo frames up to MTU 8992 pass at 1G
-with only 0x088C written (0x0883 = 0, 0x03FA = 0x0007 after reset). RGMII
-mode and throughput above 1 Gbps on the SerDes port have not been tested.
-See the cover letter for details.
-
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
----
- drivers/net/dsa/realtek/Kconfig          |  3 +-
- drivers/net/dsa/realtek/rtl8365mb.h      |  4 --
- drivers/net/dsa/realtek/rtl8365mb_main.c | 59 +++++++++++++++++++++---
- 3 files changed, 55 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/dsa/realtek/Kconfig b/drivers/net/dsa/realtek/Kconfig
-index f1530ba..e366632 100644
---- a/drivers/net/dsa/realtek/Kconfig
-+++ b/drivers/net/dsa/realtek/Kconfig
-@@ -35,7 +35,8 @@ config NET_DSA_REALTEK_RTL8365MB
- 	depends on NET_DSA_REALTEK_SMI || NET_DSA_REALTEK_MDIO
- 	select NET_DSA_TAG_RTL8_4
- 	help
--	  Select to enable support for Realtek RTL8365MB-VC and RTL8367S.
-+	  Select to enable support for Realtek RTL8365MB-VC, RTL8367S and
-+	  RTL8367S-VB.
- 
- config NET_DSA_REALTEK_RTL8366RB
- 	tristate "Realtek RTL8366RB switch driver"
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 4ebc46d..e3d5b07 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -71,10 +71,6 @@ struct rtl8365mb_family_info {
- const struct rtl8365mb_family_info *
- rtl8365mb_get_family_info(struct realtek_priv *priv);
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause);
--
- static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
- {
- 	return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 207f59a..4ef1a5b 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -89,6 +89,18 @@
-  * things will work out-of-the-box for other chips, and a careful review of the
-  * vendor driver may be needed to expand support. The RTL8365MB-VC seems to be
-  * one of the simpler chips.
-+ *
-+ * The RTL8367S-VB (chip ID 0x6642) is not part of the family listed above. It
-+ * belongs to a newer generation, which this driver calls family D. Its
-+ * registers differ in the VLAN table, the external interface speed and RGMII
-+ * configuration, the SerDes, the L2 lookup table (FDB/MDB entry layout, no
-+ * EFID, LUT configuration registers) and the table access control register,
-+ * so the code paths specific to it are selected with rtl8365mb_is_d() or
-+ * through struct rtl8365mb_family_info. Unlike family C, it does not use an
-+ * initialization jam table: the vendor RTL8367D driver leaves switch_init()
-+ * empty, the max packet length is taken from 0x088C (selected by default
-+ * through 0x0883; the alternate config at 0x088D is not used), and 0x03FA
-+ * is left at its reset default.
-  */
- 
- #include <linux/bitfield.h>
-@@ -119,9 +131,9 @@
- #define RTL8365MB_NUM_PHYREGS		32
- #define RTL8365MB_PHYREGMAX		(RTL8365MB_NUM_PHYREGS - 1)
- #define RTL8365MB_MAX_NUM_PORTS		11
--/* Valid for the whole family except RTL8370B, which has 4160 entries.
-- * RTL8370B is mentioned in vendor code but it might not even belong
-- * to the same RTL8367C family.
-+/* Valid for the whole RTL8367C family (and for family D, RTL8367S-VB)
-+ * except RTL8370B, which has 4160 entries. RTL8370B is mentioned in
-+ * vendor code but it might not even belong to the same RTL8367C family.
-  */
- #define RTL8365MB_LEARN_LIMIT_MAX	2112
- #define RTL8365MB_MAX_NUM_EXTINTS	3
-@@ -824,6 +836,10 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 					    bool link, int speed, int duplex,
- 					    bool tx_pause, bool rx_pause);
- 
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause);
-+
- static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.family = RTL8365MB_FAMILY_C,
- 	.jam_table = rtl8365mb_c_init_jam,
-@@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
- 	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
- };
- 
-+static const struct rtl8365mb_family_info rtl8365mb_family_d = {
-+	.family = RTL8365MB_FAMILY_D,
-+	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
-+	.vlan_4k_read = rtl8365mb_d_vlan_4k_read,
-+	.vlan_4k_write = rtl8365mb_d_vlan_4k_write,
-+	.vlan_port_get_pvid = rtl8365mb_d_vlan_port_get_pvid,
-+	.vlan_port_reset_pvid = rtl8365mb_d_vlan_port_reset_pvid,
-+	.vlan_pvid_port_set = rtl8365mb_d_vlan_pvid_port_set,
-+	.vlan_pvid_port_clear = rtl8365mb_d_vlan_pvid_port_clear,
-+	.l2_entry_size = RTL8365MB_D_L2_ENTRY_SIZE,
-+	.l2_data_to_uc = rtl8365mb_d_l2_data_to_uc,
-+	.l2_uc_to_data = rtl8365mb_d_l2_uc_to_data,
-+	.l2_data_to_mc = rtl8365mb_d_l2_data_to_mc,
-+	.l2_mc_to_data = rtl8365mb_d_l2_mc_to_data,
-+	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
-+	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
-+};
-+
- /**
-  * struct rtl8365mb_chip_info - static chip-specific info
-  * @name: human-readable chip name
-@@ -935,6 +969,19 @@ static const struct rtl8365mb_chip_info rtl8365mb_chip_infos[] = {
- 		},
- 		.num_tx_queues = 8,
- 	},
-+	{
-+		.name = "RTL8367S-VB",
-+		.chip_id = 0x6642,
-+		.chip_ver = 0x0010,
-+		.family_info = &rtl8365mb_family_d,
-+		.port_mask = PORT_MASK(GENMASK(4, 0) | BIT(6) | BIT(7)),
-+		.extints = {
-+			{ 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
-+			{ 7, 1, PHY_INTF(MII) | PHY_INTF(TMII) |
-+				PHY_INTF(RMII) | PHY_INTF(RGMII) },
-+		},
-+		.num_tx_queues = 8,
-+	},
- };
- 
- enum rtl8365mb_stp_state {
-@@ -2025,9 +2072,9 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 	return 0;
- }
- 
--int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
--				     bool link, int speed, int duplex,
--				     bool tx_pause, bool rx_pause)
-+static int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+					    bool link, int speed, int duplex,
-+					    bool tx_pause, bool rx_pause)
- {
- 	u32 r_tx_pause;
- 	u32 r_rx_pause;
---
-2.53.0
+This is more net tree material. If so Ack.
+Or we can wait for netdev folks to ack it.
 
