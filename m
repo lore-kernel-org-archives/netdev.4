@@ -1,88 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198537;
-	b=0O0Itpc3YrKm+fHJ5/rNMyz2lodj6PWv12wBmOaFTsjTIoR93vPdJqS2yQxstzX3r7sR
-	 dL8m3OTcYBYW9wLSSrsNaCpimMZDgYWIafTCFS+N3HD0FJFRJOc7JRmVruA2nWa99cozn
-	 fDX1n6t7sH2y5RxqEkZ0DwZOZpBQT/nTXu6ULN7EGlGhOQ3hQC9wkzEL6rNoW/8EI8nRO
-	 wlJ4zn1vhKFKEfdKAnE+PBtyLW/Qk6xiQZ9tgnfJd0g5KAmPLFskule4YXJCSgQ9+I9Nx
-	 VSIk6h3bJsiE3gz79Mb6XCUjq38EpoLIJcaRmh/UYPof/SypDFbAdeIFS64PrwRDS0A==
+	t=1796198616;
+	b=Xlh4+qxNnTnDd2laxb8lDJYEmp0CWO6SG7qIhkKoLtPFSTkINmQz9GiW/D2db3U1s/iH
+	 rLN4XjYoRfJZ6RbaY4fgwHloputlc/gtKeN1D4rvE0jDI0aZ/vb6fja8AT9WK6NPLJYA/
+	 uHgWsz/J95dviN0wzsb5ho+Jk/1G63xxakFPPKejEYk/wALgZA6Ai2zRxuv2dT+I/dPhM
+	 5KFVpngEkT/okIT5+xKcOdLBQQN4vwCjeVXiKrXqY9JIC2GVjUxDx/fse/NXWX2rYtruD
+	 AD2LbiTI61wLlPrN1HgmdM/xcR/ef5x7a1dfpw/ykFiRRosGVG2tHV7TdH03xeZZjsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198537;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Ser7kFUjYBhJmXDIMFe6/zJCoLo/Us+AvmWb9ELohvA=;
-	b=JYVeL/Dfc7HksI82BWGiGVKMumpxq+8VtX4aCIMk+F0Q4qkmT7b3jof+Ql1jf2NyiU6Y
-	 A5+HLrjRbGFNZxBaoWZJJNhBXGdA8gDggLBjkXAxyIINZEwaoGKK3i3yVeWrlVifv4Pu0
-	 7V9IUZQ+OWLbqu6XKePwxb3gsWfyde93pMpqN0WUDCk1BJC5Hr13jCJXjKOf6eK5nshAp
-	 pM7VF2pq5qvWJRVAEZkot4naWP1V7j2wXEMazlo+Iwy71+qPgbDUfTG4BEkCFuAiMzysZ
-	 6HePgC3epvm06FdoaOHwkttFqsjMa2AirCGbIjlcz7KryJw6jvhK4Sq44UHcdGshxPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198616;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0rQPW3/Imx7ukwv47ZXjt1M4I9hwOoEOyv8Xz03SFdw=;
+	b=OJzFnyAQ/Z/MLYSYnQLHJNRB6urWb/LWhwpDU92pLxyX6W5MEsJJAOy0NyqYLCpYqn75
+	 sdJw7Yh5lltFWkNg8lmmcnFKIYhdkshfoFIo/Szl1wcXW7j3hMKIbdBRGOOH5N4tbFVMr
+	 R60xLLXBTGr1vmo6TmlQvng+SHYms85GX/zun9MoHXBYMyyY9mAsNjHTqqEibuncLS+qT
+	 rd/rkvmm4qM4ru5MdWSxtIJX8hxqlNVaDE8z3mv91J1qVkMyYjhFtZpSnVGtju1Ldu4sI
+	 rH/Z+3ObQ9JGOU/gDUCYvSNk/3X3dtCW+h/hE9w4nDUqbZYz6LM1WgjkvqfhGONDTUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=b6mbS5ta;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kHwTXQOX;
+	arc=none smtp.remote-ip=95.215.58.170
+Received: from mta1.migadu.com (out-170.mta1.migadu.com [95.215.58.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6FFC606A327
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6FFC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B930606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:03:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B930606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=b6mbS5ta
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=Ser7
-	kFUjYBhJmXDIMFe6/zJCoLo/Us+AvmWb9ELohvA=; b=b6mbS5tacHs+4MtrnyTy
-	pndzFegMAJW6mLlyVSH5InE9lbQbR+1M7CpQ1ROXeTa820nWoBsDdIwhmN9xfOTz
-	SimjtJvbAXwQ3VFR5D/48SqRes3zEuP1bealDYzFQyeMLt1vWd9L+42cTcZ3iBVy
-	j7xkzJHKRHm3K6HyOgtJdknusVlZOjjyesvdajU9d9cx86sTjMy56YeoSk/cyrRf
-	kwW3HlMYpTHDjLwjWGn0ghnLG4LpQDlYGhCG0fQVTUrgV9GZ6fHKxaaLI9hefU1t
-	YikJzUFpkz0FEYxRBcqsCzKAUQxqRo927jbQto5oQ+YMenr/lGjgvJ3/pytgPWts
-	Dw==
-Received: (qmail 643810 invoked from network); 2 Dec 2026 09:02:11 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 09:02:11 +0100
-X-UD-Smtp-Session: l3s3148p1@bc9nD6Jh6rQujnvT
-Date: Wed, 2 Dec 2026 09:02:11 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Doug Berger <opendmb@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kHwTXQOX
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=w5UDwtL+LnsdWLEayK9kc/6U7Um6Z3jEVyEd7jkTfxg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796198613; v=1; x=1796803413;
+ b=kHwTXQOXLkOyYIKk7q6Xz4FdQMVlsS5mj7PFJ3jSbP4OOoQOR9Z3EHFa0kAgR3Ux8wv5BOFq
+ Smdy3Ou7Byp3HhYUP4v/zgpnCqHmDD9Is1h51d0WTetbNYXodo6YBcseaAUAfhcraiLcTnw2wDw
+ NJB7rakh2KI4bFZONBNsIDXo=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 853c0bdd45a4402e;
+	Wed, 02 Dec 2026 08:03:32 +0000
+X-Mizu-Trace-ID: 853c0bdd45a4402e
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 16:03:23 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Cc: Gabriel Goller <g.goller@proxmox.com>,
+	Andrea Mayer <andrea.mayer@uniroma2.it>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Lee Jones <lee@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>, brgl@kernel.org,
-	driver-core@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
-	iommu@lists.linux.dev, netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
-Subject: Re: [PATCH 2/8] i2c: pxa-pci: use platform_device_set_fwnode()
-Message-ID: <aw_Qg_UBqjKAygvE@ninjato>
-References: <20260720-pdev-set-fwnode-instead-of-of-node-v1-0-2dee93f42c54@oss.qualcomm.com>
- <20260720-pdev-set-fwnode-instead-of-of-node-v1-2-2dee93f42c54@oss.qualcomm.com>
+	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
+	Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>,
+	Julien Massonneau <julien.massonneau@6wind.com>
+Subject: Re: [PATCH net] seg6: check segments_left in the pulled SRH to fix
+ an out-of-bounds read
+Message-ID: <aw_Qy2_PQiznfu1v@fedora>
+References: <20261130031647.45247-1-juanagusnicco@gmail.com>
+ <aw5awTuHzLyY-XES@fedora>
+ <aw6j7lz9lxN0t4Er@luna.proxmox.com>
+ <CACQ4AchSLwD_k+uHp27kT9bsqkUchkoJhfctDHBsQM9pYQT1tQ@mail.gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,14 +75,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20260720-pdev-set-fwnode-instead-of-of-node-v1-2-2dee93f42c54@oss.qualcomm.com>
+In-Reply-To: <CACQ4AchSLwD_k+uHp27kT9bsqkUchkoJhfctDHBsQM9pYQT1tQ@mail.gmail.com>
 
-On Mon, Jul 20, 2026 at 11:24:49AM +0200, Bartosz Golaszewski wrote:
-> Prefer the higher-level platform_device_set_fwnode() over the
-> OF-specific platform_device_set_of_node() for dynamically allocated
-> platform devices.
+Hi Juan and Gabriel,
+On Wed, Dec 02, 2026 at 01:30:54AM -0500, Juan Agustin Niccolini wrote:
+> On Tue, Dec 01, 2026 at 11:43:23AM +0100, Gabriel Goller wrote:
+> > On 01.12.2026 13:27, Hangbin Liu wrote:
+> > > If the user can write the segments_left field, can it write to other fields?
+> >
+> > Yes, but from a quick glance, no other field can make advance_nextseg() read
+> > past the segment list.
 > 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> Right. The sender can write to any byte that is still in the fragment,
+> but the other fields are only trusted after the pull: seg6_get_srh()
+> pulls the whole SRH into the linear area and then calls
+> seg6_validate_srh() on that copy. That checks type, hdrlen,
+> first_segment and the TLVs, and that segments_left <= first_segment + 1.
+> 
+> The only value that passes this validation and that advance_nextseg()
+> cannot handle is segments_left == 0, and that one was checked only by
+> ipv6_find_hdr(), before the pull.
+> 
+> > > And we put the check in get_and_validate_srh, what if it changed later
+> > > and before or after advance_nextseg()?
+> >
+> > I don't think it can be changed, because at that point we use the linearized
+> > copy.
+> 
+> Yes. After seg6_get_srh() returns, srh points into the linear area of
+> the skb, which is kernel memory that the sender has no mapping of. The
+> new check and advance_nextseg() both read that copy.
+> 
+> > I'd add a code comment here, otherwise this will be removed again :)
+> 
+> Will do in v2, so that the check does not look redundant with
+> IP6_FH_F_SKIP_RH. Thanks for the review.
 
-Applied to my for-andi branch, thanks!
+Thanks for the explanations. I will review the v2 patch.
 
+Hangbin
