@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185213;
-	b=LQxUKHs+W0BnrhkDcHayBtaWVTI1M/pMInp9y+I592mpvssDjIaae1uLK8p+bKMcKDPJ
-	 w63MxWKfXD0QmQdW7LmeIa9RUZrlyAUQf8tGAz9Xdgant9t1W9X+3+zMOIUII1znjVHOn
-	 sCcSxvoOEArbKS5FdPYSsrC4kdyzPvYWJdA/DyUGG+Adv13gag0zBn/teC1OUxNACvHYc
-	 hhmX18qoXnHqs6AsVGkg4UJT4xGaxzp+qq6udQqe1Az2EZBVB+3NKFEH327CqumaVazvr
-	 vIrzBXdLSELwxe3iFL4IIFDBAxJ9LMFXHNKTm7D0oYsmFy2Gu/k1IQV3UqwJoDRHObw==
+	t=1796185208;
+	b=xJkh/tODSe5Hp/KyongQNhtGikBBOe7Y1W6I4JOmWP55Rg5d9Da7Ds1ne2veNd+bAbzh
+	 9cHUm/IJ+svjvVI5lHvaCyiLzaf71c7mQYrrH+nDYox7abG7u6cvEwRbD03LyopQtlOYh
+	 JbPiTVWDmcTZ8OfVGxSmm2nDIteTwPvd+YozyYukI3wTyqyHBsp+ff1DVf2RN5WLeNFk5
+	 5BuJOdGYfE6jhB7SGk14T8SAzvVD/X5LOV04o6UUTxW9k6MJQb2xL4k9uaQPrPXZ5CsPp
+	 7p57Z1RvL1M6+5Rtuv/kpw0frv36s/1xS9RnTcoqyaOaP2KLlv/76p0EbsCRa0FobqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185208;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=8EzHpbUa6z4TjCc5i6lQ3A7xSOK9QEydSc8CTgn6WaQ=;
-	b=EyLDes41BDEDJWZhKq6Lju3TdoSwZd0oK1UtmBza7TyDILQx97e1gVDtueT1m1GLZlyc
-	 nHIoCBXXK1BauLxMMbeOAPFHeDdartTvoH6AFIDQ+N2iGg/KRRQs3099R0pId/qFrUmon
-	 yniP+GgFmmpLEjqOKZLidfHYCvXEZSmMWDq+fyhno64Zk41O0cm/c/zc0RoDP+pJYl1qz
-	 tPMcoLCWqv4FYUVBFXeArI2PMkE7BPdyNYJre3pVsrIkO5JwdQme7lZMql0q8kuzfN7xa
-	 ALvcsIa3apINUkIQkb6uBofFtk+gn9rdsGs/WVjDLcL0Q9ysdGy3vZt4eSFKaanItyA==
+	bh=QemmhweHtuc5VpxTaoUiKjb4c/Gf8v1F0G3lgnOyd3Y=;
+	b=KhEThhvmjMdcKymUkZpopzaZPI7fUQASuR7KaaJb2uo6FMNw18Ko19+QlO0ZlU1ffEiK
+	 oBZidxd3X7H1L4w0nAHX5+UjANuV4v/tEOBK6Tlq/FFgCK3h6UL5+OqfkIhZfkX6ePg34
+	 lwDNSxAtUHJXCoxeHwV7XnQUA/MEmo3LcnKJtCq1ObA5ZgBZy9Tl6dyW0klGL/iRYoRDm
+	 7IQ1U4n6zK+0lG1sp9hJZMK08nm59wlFagLq77U9iH5O+GGfOkM2HGCdJg5Z/NePQGUP5
+	 0VORyse5krpcEbUxlX59QjEhsIK12qqXXCjWQjsmQ5/8Z3tXOvImb7VVO5jqVeNihEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXyKchA+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1nDvtbr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29000606A335;
-	Wed,  2 Dec 2026 04:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCD7606A322;
+	Wed,  2 Dec 2026 04:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXyKchA+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0841F0089C;
-	Wed,  2 Dec 2026 04:20:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1nDvtbr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E19E1F00893;
+	Wed,  2 Dec 2026 04:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796185212;
-	bh=8EzHpbUa6z4TjCc5i6lQ3A7xSOK9QEydSc8CTgn6WaQ=;
+	s=k20260515; t=1796185208;
+	bh=QemmhweHtuc5VpxTaoUiKjb4c/Gf8v1F0G3lgnOyd3Y=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=JXyKchA+3hpZujV01SX+GcZnS9kF8a7ZtzQwJ66EKBbdJEp7pDMx7Jg5EC7sU33zN
-	 yNGFQO8eTBZaOuP74OXSb0ehSc+CjLBPxVaOl/GW38qLm0XlqTS3jGLnsd9T0SireB
-	 OMA2AZAU0du17HtU3piMlFsh4+cz+HHC/STkqgKHayXXq3rgtKuKtkr0hoeYNakODC
-	 EpCLXRyZdgifoifGHIrr6+BKr7Umr2DjgGsZ22V2qLzMro9YyQV2BIX8frHBSPEPbi
-	 zCJePHgydIdUIfZuXGllkQ1EtoMr7tyAZ/t3IycGhJxusbOp70oMUeIn6hDnxvRDuo
-	 Cg+iFDCPQHVTg==
+	b=X1nDvtbrRJco7JcFS3KFtY2CnwN5A5a1kuECQDaPAPK7UsDWxEq6wpVMVCoISkk4k
+	 oPMnuzj8hbFDdxx5UnZMxBXKZRXyap3YEmrbEkYrn0D7XbuNGeT3GRtrFG9CmSOKRr
+	 ObKIKye/dE0gHptJ6OhZeH/9PkoqyaaGDLfwl528ggF1QwYvH/2clADf8fxY8G96+k
+	 pe6QooryV3SfLqcZAicbUCQF409ITM3Lfg5gblEbld4fYlDGfwBjGDKGjXFSGL8Mft
+	 UlAP3T6cIQY0bmkteoRIKGPQI79ukbbotHa2RsKIATY5nugJ+b94IP/NeuKBcbvCW0
+	 OIkwblEwW5OXA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE769380821E;
-	Wed,  2 Dec 2026 04:20:12 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346F1380821E;
+	Wed,  2 Dec 2026 04:20:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,63 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/sched: dualpi2: refresh head timestamps after
- trimming
+Subject: Re: [PATCH net] net/mlx5: Fix left shift overflow calculating
+ sf_bar_length
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179618521124.1177297.5839472737520817866.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 04:20:11 +0000
-References: 
- <d6273ba14831fb2e63413a0c532ccc716512de78.1795573222.git.zhiqizhangg@gmail.com>
-In-Reply-To: 
- <d6273ba14831fb2e63413a0c532ccc716512de78.1795573222.git.zhiqizhangg@gmail.com>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: netdev@vger.kernel.org, willemb@google.com, jhs@mojatatu.com,
- jiri@resnulli.us, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, koen0607@gmail.com,
- chia-yu.chang@nokia-bell-labs.com, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
+ <179618520700.1177297.12241661834034360879.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 04:20:07 +0000
+References: <20261126210849.766754-1-tariqt@nvidia.com>
+In-Reply-To: <20261126210849.766754-1-tariqt@nvidia.com>
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, amirtz@nvidia.com, gal@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, mbloch@nvidia.com, parav@nvidia.com,
+ saeedm@nvidia.com, shayd@nvidia.com, vuhuong@nvidia.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 25 Nov 2026 10:27:55 +0800 you wrote:
-> Reducing limit or memory_limit in dualpi2_change() removes packets with
-> qdisc_dequeue_internal(), bypassing the timestamp refresh performed by
-> dequeue_packet(). The cached c_head_ts and l_head_ts can therefore refer
-> to a packet that has already been removed. A drained queue keeps a
-> nonzero timestamp and reports an increasing delay; a partially trimmed
-> queue reports the delay of its old head. These stale delays are also
-> used by the PI2 controller.
+On Thu, 26 Nov 2026 23:08:49 +0200 you wrote:
+> From: Amir Tzin <amirtz@nvidia.com>
+> 
+> If the log_min_sf_size firmware capability is >= 20, the calculation of
+> sf_bar_length overflows [1]. Use BIT_ULL which cast the calculation to
+> unsigned long long.
+> 
+> [1]
+> [] ------------[ cut here ]------------
+> [] UBSAN: shift-out-of-bounds in
+>    drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c:346:27
+> [] shift exponent 34 is too large for 32-bit type 'int'
+> [] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+> [] Hardware name: Nvidia BlueField-4/BlueField-4, BIOS 26.07.3 20260708
+> [] Workqueue: events work_for_cpu_fn
+> [] Call trace:
+> [] show_stack+0x24/0x50 (C)
+> []  dump_stack_lvl+0x80/0x140
+> []  dump_stack+0x1c/0x38
+> []  __ubsan_handle_shift_out_of_bounds+0x154/0x260
+> []  mlx5_sf_dev_table_create+0x4e0/0x4f0 [mlx5_core]
+> []  mlx5_load+0x108/0x3e0 [mlx5_core]
+> []  mlx5_init_one_devl_locked+0x3d0/0x820 [mlx5_core]
+> []  probe_one+0x444/0x618 [mlx5_core]
+> []  local_pci_probe+0x4c/0xe0
+> []  work_for_cpu_fn+0x28/0x58
+> []  process_one_work+0x178/0x430
+> []  worker_thread+0x310/0x430
+> []  kthread+0x114/0x130
+> []  ret_from_fork+0x10/0x20
+> [] ---[ end trace ]---
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net/sched: dualpi2: refresh head timestamps after trimming
-    https://git.kernel.org/netdev/net/c/ba7511b9196f
+  - [net] net/mlx5: Fix left shift overflow calculating sf_bar_length
+    https://git.kernel.org/netdev/net/c/0f8829325889
 
 You are awesome, thank you!
 -- 
