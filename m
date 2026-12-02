@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227806;
-	b=gpmULWQQ5hfW6RtiNt/9Dwd7jXq1iWRRYOkaeoRXFYuWmgmZp4H19FtoOYy+aDBcHn/D
-	 KVXuqidZINW4H8yOX0ljx8nAIAZxk5hyeZm1Z8WIjQRYuSuellLwaFxzJ5+Z4eCoKz5UI
-	 MJVkS0K61SIKEHkvdNyltEFKIiPt7L+GUNegXuP+v4Rhd37xyy7evX+2X+2F9dh7b+Fue
-	 6UVL27JYM6ubToDW6Ge7kVe6+Ur98WSX693w+E9ebyJL/YWxehcGnqRW4J5J/e4hOtpqC
-	 rc59GVLGCOljP+/scDhtQw72ONw3PDt6AT/I2plrkn8Lc54PBWbpRYq95OkZhT5D+vQ==
+	t=1796227883;
+	b=rt3hbUs1EtdwmHVD2ZJusWEfVFMWGTAMoYI0V+0J5OUg5RESGda0XALnJSWayE5/t0jq
+	 4V+epNKABPKVhuGVfgsWpcFNh+J6T5tOOXgRhLhz9aYGZkRrg4voDbB9GeSbTlmwMiUS3
+	 RQvj1VQbSQaKFDeNlJyk3+Iv/2YAtNvB88/AWKEZZDkEX/uuwBm61OKtJdQ4LeM/GMCyL
+	 zTXl+ZQz0tJXW+K9Sxopjvj2wFf+vSdtUl9kxBZ88jFZfvJ14OjR6HpUX12IOQEk1nuIl
+	 Jb5fzWdXJAlOLTBY4DscJUspFD8DaNmyRo/FoPzxoHM17eDIT2PrihZMEVqrvkvQjkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227806;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=WONrNfUK8kvygi24uB9yOfI1lPEOfZbyETQsxk7smwE=;
-	b=zB7pwh2fAgsLLSQhC8i+IVAQEUql0WvHvOQVQV25YqKjPLB7x6GhwgJQeJJDyQ1F0nn1
-	 Cytad2VyFWeN4+VRDc9zrGHqhpc7sGDFJDOmIGcqFBwRUygu/xB4YeRPM+goC9hq2PcCZ
-	 WwCIPTN0JlfEMboNPzpDfEQzC2yLt5p6SE0KEs6aPIQUmnyylbB+F4YpLFijpqjCEZbF0
-	 eqhiuXFcCZb4hG0B7i1MP3OQ/eJ/Xl0LQ0A7WW1bo7J4bylbEoVfjpmm+O7o8gRBbzK0R
-	 YgQMs14cD+FviipPc5AajeK6No45sl3+DPU38xCxqHvHp9mYjqmpxhGBeleqQj8Z4ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227883;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=69IMlxd1yyzCik/ilOvlhVjJOKvIow1TWfSAjqdXKAs=;
+	b=AyYxNqsQCRC7GRAlai/RIPpw5sfoSra2w/vU7F6f6e6fCLa8yqSiId8T8GAXIGHk7NmY
+	 s7FAPXVMjTG27iGY/6a741Hl97RXzmoJ9ZUxbri9+UvF2x2xAhXC+DoW+LUol65Cx9fjZ
+	 6dXSObII9mRxmvGMGFFhbi27T9yCPbvmBdv6aKzpdWJGAjU/Gt+WyTsQpl56YCX4+Xugj
+	 cNM0rJu2IVsohE2YbUqX1aKN+8teBh2yvJNqQNkzmcWVx4PBWIUu4eE1iSYf3cZdzLLQP
+	 Hzizf9zRtw4pjXzI3+mTU0fTQXiR5HCE/bkOAlUoBGl3WY/5DUbgq/4bVnVcl8YpQ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gHfESMZ/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=SXsGccrT;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25769606A322;
-	Wed,  2 Dec 2026 16:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A604606A31A;
+	Wed,  2 Dec 2026 16:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A604606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHfESMZ/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6F961F0089B;
-	Wed,  2 Dec 2026 16:10:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227805;
-	bh=WONrNfUK8kvygi24uB9yOfI1lPEOfZbyETQsxk7smwE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gHfESMZ/n3C2oZSu+YudnI0eoHTQTlV+atzE5QVgU2VH/GAFfwaczRNw88lLNBrP2
-	 N+p9tXAl30TcpXHNlBlDqzL3GfHn3XBEzrdYG27WH9ORcFmQVzAK3BPnvkg+8QdU9i
-	 t33vd/yDHKdof8EghKXB7x7pRxn/OCsRkUG3pPKUxEfZV0uvBVU4ibgLfAX1DLR7X8
-	 ehlQkn2jzrqI5Xcjd8TYepF/7Sx9CWgcaRYW00zqPBNPDGzJfUI87GtUK0JQQsgCdb
-	 /O5w74qeSDwvMiojQAenjehoKqAI/d4+1vWtd6ogHfkwQvGNPiOEJiz9D0oATrfd8k
-	 CnblFlNivIfgQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE92C3808235;
-	Wed,  2 Dec 2026 16:10:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=SXsGccrT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=69IMlxd1yyzCik/ilOvlhVjJOKvIow1TWfSAjqdXKAs=; b=SX
+	sGccrT/tAM4bT7hazSsgIyqonMWogirMhVJ4XrZfnIeVHm8NeYzJaEDZq4dizwuuh+p9Ml0S8FGQn
+	vOYbTvLcq8txyb4IVoHfX54gpgeWsM7UdCm0fsp4o/XUuiZ9PgOQ1wMShBMKdzPiQVHOSNojkmFGQ
+	DGM/Wu4nePYJ3k4=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYmvF-002rHk-20; Wed, 02 Dec 2026 17:11:09 +0100
+Date: Wed, 2 Dec 2026 17:11:09 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Hans Ulli Kroll <ulli.kroll@googlemail.com>,
+	Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v6 2/3] net: cortina: Add CS7542 CPU network
+ datapath
+Message-ID: <cd91771e-9117-45c8-8923-039f8af7e6ea@lunn.ch>
+References: <20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com>
+ <20261202-b4-cs7542-ethernet-v6-2-a8c1905efa9f@gmail.com>
+ <8fc46e0b-0b85-4bad-9c78-58cb5f2dd2d3@lunn.ch>
+ <179617937855.5.11721813140107507027@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,46 +77,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] selftests: net: sk_connect_zero_addr: fix
- mislabeled connect diagnostic
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179622780450.2029559.2633663809608397416.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 16:10:04 +0000
-References: <20261124214736.13398-1-emmaonana18@gmail.com>
-In-Reply-To: <20261124214736.13398-1-emmaonana18@gmail.com>
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, shuah@kernel.org, linux-kernel@vger.kernel.org,
- skhan@linuxfoundation.org
+In-Reply-To: <179617937855.5.11721813140107507027@gmail.com>
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Tue, 24 Nov 2026 22:47:36 +0100 you wrote:
-> The connect() failure branch reports "bind fd2", copy-pasted from the
-> bind() block above. Name the failing call.
+On Wed, Dec 02, 2026 at 05:42:58AM +0300, Fil Dunsky wrote:
+> Hi Andrew,
 > 
-> Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-> ---
-> v2:
->   - Drop a stray line that crept into v1's diff hunk.
-> v1: https://lore.kernel.org/all/20261120063011.21557-1-emmaonana18@gmail.com/
->   - Initial posting.
->  tools/testing/selftests/net/sk_connect_zero_addr.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Thanks for the review. The Cortina NI has one MAC_ADDR0 register for
+> octets 0–3 and one MAC_ADDR1 field for octet 4. Each GE port has its own
+> CONFIG2.mac_addr6 field at 0x18 + 12 * port. The vendor driver describes
+> the resulting address as the source for generated pause frames
 
-Here is the summary with links:
-  - [net-next,v2] selftests: net: sk_connect_zero_addr: fix mislabeled connect diagnostic
-    https://git.kernel.org/netdev/net-next/c/020b1fd8f186
+Pause frames don't really matter what address they use, they never get
+passed the MAC into the network stack. They also use a link local
+distination, the source address is ignored by the receiver. So pause
+will probably work with any random source address.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> and
+> the address for WoL detection.
 
+WoL is going to be messy. Basically, if the user has changed the MAC
+address, you cannot report the MAC supporting magic packet. Or you
+need to somehow give the user a way to know what address it is
+listening for. Maybe just rely on the PHY doing WoL?
 
+	  Andrew
