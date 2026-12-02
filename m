@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796233092;
-	b=GYOC9D7dU0njCRusBTPNDlZjuZ0SLWhlHNy81CjqsfORfi/U4xKsGAmY72Thj9BQokM8
-	 N2yC3uoi72uN5if5udmlSqllim7H6emYraS113Q1fjQrCJuYYiEyITOoxWtTKK8Y9C2kH
-	 qKDlqvk1o34tT2zC+HFZysMzgl1PGtSHshhSe243n1XbdEr6OA55b/jJOWm4tuHoZF2w1
-	 rduTxZ5LcRAOaFEoqpqKlYReTReSPPij2BOuESO/7k3a73KmLyYZaKc5H615RhCAJHKpH
-	 PZTfVurGPZpzHzIuFV49HcbPylmhfvIHX0B9hhhgfWSH6gnyoXP3LRtNTGz4tf8JGwg==
+	t=1796233106;
+	b=vPswBIWpjIE3iuBty6nTY/3ITrRSORjnnCugkuXWlnrSVrXQ/vKEkiAOVdnLLkv2ad0Y
+	 +qARUcDPlemHdWi3F9XLUxImKhx+DmKMz8p0LLS+OkQQDgxZnQlj25tQ0ynLTyRKLIwJ0
+	 sanbICORpkW1oGWz29pYKw0vBbEW5fCdidJbwI0cLoLAbMZnexSV5sm8FcU1ZO/nT4XUl
+	 hmiHVsdDWuykcdTrcNf8mZcpL+srsaOB0Yq8t2jaPGf/g1KI66d5aUpVPrmkp/XxFTxN1
+	 I2qRHSV9xDR6LVPEXPZEEMETCkthTFMxwfqoKvh+tTppslz2X/9VUClMma/OiS8WJIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233106;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OUww4n3CaQCI1H75z7bQkuP8DhXRHnbGjSd2cXlw6SA=;
-	b=t4MWk8OFFVG8vUO4bn2IWycL0mkNZuq71p9I+Ls+k6h8bIksSdDhycFB/91EwtP9w69m
-	 itfFlOPhm68LUqcTDURlluvnn1FY6nBrH7xfV7GNmpfktb0SzoARUzhW9xOv5jLrIaYpl
-	 y1qoGqj8LMzwx72pY2L2z9PUTTYyl2/F1ixj3hNOyDLfVIkVfLKjhmBRFkX06uTX6HxqP
-	 iIsu1O/9fyGKJ8gBupLtdjguZrL5G/Q1Q8aBLisOomilQW4ElC83J176wuDyYZmWsDQt8
-	 KK7R8tdoqm8zByfVhEPBDc5dYesef2V25vaSsKEJk84S4ws9bsytCPYV6kP2Hv0X7og==
+	bh=xpH/p5y8g+jRVNDHItZbf8OEy4pShtxLkHtugKwqE54=;
+	b=nxkGepl0+HK+baF2fD1yjIXvtgZL92M/BjQ2cQuJoLspVKecJgCHUUrp5kfZuhNBjzQg
+	 Gs+nX+WQIAl6/OnGdhHGDl3oPCrK0Ns/l0CfaPx/TP7O8BmO4I4Bd/GAywbQ2ZfUoAtQX
+	 XbJaRXqicDsqD8iUZsJxQJSW8EMRBnQQ76CTGC+WjzNIe0r6WzsA1lHqk9vCakGZgDm6e
+	 n4AUfUKluZ39fac937Kku7b/3xM4zFZNgG2ucX5INtTK0xhk+Iqv1nt5PLnSDWj/JTgNP
+	 T6HJu/TS4KctmSTFFYUPmByh9zGaWhyv97zwK7qNH/ie/XaRl0NK9qb3rfje6Dkahag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l73zrAKF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPbwgkeO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAF6606A330;
-	Wed,  2 Dec 2026 17:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12560606A6BC;
+	Wed,  2 Dec 2026 17:38:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l73zrAKF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPbwgkeO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796233092;
-	b=rUDVUbT1ayxAkLfhiR3aEGMDqaeH35+khjd8pvJm5pdHd48Zlg0VZi+AgYvjPA+n77ta
-	 SiWQCEFc2s6WjnECC51GGLydlBZYre8XDhdGYz10530SNN05bqYFBTohOtxlkN5gMCQAn
-	 T0ultBNuZB9Qt75/PU51Zphc7emFPJWoXfxmIsMi3PEnHth3YlKTz7blKIVz8V2n87Vsn
-	 rWs3u+c1jKFFarIClgwqQq/eemb8T/HJEgq9NLgt5+w2CTzZNJbuyiLbzPkrWRIXtrlEx
-	 KSVidEgmT6BZXbGbsrio8IT/Lxsi2Lch2IA0r3JW7ZocJO2RKa51+iOzr4+fOdw0Dmw==
+	t=1796233105;
+	b=pPWb59I+4d4FgJ2CfGwrDgfvl3PwJgep9wlQYRGG/pksP3TyvUgqPrSFsg3g6r/XYSFI
+	 m5yQ84wnzhon+VfSYAZqWPIgGk62msVpW/jbdXVmXiZ275wAfBoWX0vZrZSdSrLdg3riv
+	 QnpjNUWtbyJhJEBxI2r9MZsCFzzSGLSHnaVSm3DyNESqCFtbPV+gEezcDkaoVtGv7GH0c
+	 Lt4u88he9zDZnW2KTXlB6sGYvFyY3mn7U/LiZGwBsDba8e7WAHeFCIGu2b3PBotAQUh5Y
+	 UmmOcff/D8HHMfC0xu7GWYoMfvfUnvFccosAPUR6AmSQPH1fqf2TMucC5ElLQy8vx7w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796233092;
+	c=relaxed/relaxed; t=1796233105;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OUww4n3CaQCI1H75z7bQkuP8DhXRHnbGjSd2cXlw6SA=;
-	b=fgtzpKjQgWs66ROlSGaEXeXPhldIwTLR8T3y/E5j7igdpzxSGmH7vTVMC0bbm4J+KDOP
-	 mLcjtRAEpcTb26+z/jB+oUjzRjNLPikmrlNlxqKLYYXuP+JSVKG6/ox0JUI0XzZF0WYmn
-	 B9LkIXuO1e2VD7a9Ju1v5eLjqSlpUp1WEPh68ITyNPT6Vvse3PxO3iKpup6j6UtnnL5yu
-	 +2uSyOzFpwRhy/O5wE0sABVEo3QPvEjucG8QZhjrIZhKtO4yKtoiNXknxtCf/Yil7HGG1
-	 nmBaOb2uKul+fMqp+Lm7HLOzBGgQLe8uyWPrCckLEdsuhBEXqt6efpPvUHhUKmsT6bg==
+	bh=xpH/p5y8g+jRVNDHItZbf8OEy4pShtxLkHtugKwqE54=;
+	b=OFuoQuubuaHLC7w6GmgwBIvCrPQ5PStN6wYoalfeiUDGg/K+5tJ/ER8cThKAhP1/kCZc
+	 h+zuMDJT0h3b+oRC/J0frTuc8KtIuNHMBB62SpYO8GSzJhJdMUpDNMv5bKAqvGxdWWf5D
+	 UXKelKKefRx6q0kJEXhUWUU5IWH636zNSfrnNTrivG2+kggVS3HDgAAlZjJqghZ0rP4fC
+	 SBX5841t2WqqwTiJzgCD1cSumTDxgHdmIZjFZI/8Ya3Sc79GyxNTBt9yY5mzkRQ5aU+Gt
+	 sw8zOw0YCKkjmrCisiZzFvqgkWa9d9DXhO8i+E3dtadn8QpUitiv0A/JMZh4FZ+V8Dw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 13E7D1F0089F;
-	Wed,  2 Dec 2026 17:37:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1DC541F00929;
+	Wed,  2 Dec 2026 17:38:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233092;
-	bh=OUww4n3CaQCI1H75z7bQkuP8DhXRHnbGjSd2cXlw6SA=;
+	s=k20260515; t=1796233105;
+	bh=xpH/p5y8g+jRVNDHItZbf8OEy4pShtxLkHtugKwqE54=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l73zrAKFh3p4q6bNjqjQiqy5XFgu8Uaxu7O+H8C7LmoetT7/YNQcCJJ5BN+SDW7We
-	 boB+oyy2gK1o1e1uT5hMnLhOy82L5rstV3tzTV54VZb1fwvfY7lFKgh9hJ5VggZKgq
-	 LdjXPQ1ULPoOj28M908yxA/hLWpa3fwjCsPHxDIrLD5yhHUk1fMtQ2N9XCYJ/IHpy7
-	 ebbXGPj6tqsX6GR88NXvODmxID5OtxTdqaIIU0ACW1GvXVVZaBPlx4cIgXu4qYreTP
-	 guo41fO9oBUT+4QaUscReHlL1jwXp19X1JoHYdfEsaNJYR4d3irw/1oYLXRNDmGftu
-	 VtZxlsP2zXGYw==
+	b=FPbwgkeOQ2aNiToJYLD4eSYsh4zXLhyrtBL806MWpRC7vJtks8cyYoIdDzjx/W4Xb
+	 SjxdzskZjAY1M5MkIhns/oqjubhc0xnctrROzgVgl/uSk7BxA+FoOAVZePBCeVvU28
+	 O5qWw1CudZneXAbScypOsz3i35V0DWwt8IfzgPwLQLem9uUoAyWGva0A7wBAUFsNw8
+	 k/fikpnQdVsqb6hR/tsccg8GyKil4IGRIfd5ydfgSGzAh50VPtAmXWOymAqGR3RdoH
+	 lk0fY1KRIXs+eSWg4z+Vw+EXVufdJW8PhqxHAg/URwWDhCC/Ecpg096s9NRqdqwbuh
+	 ChLYCqG52+6ug==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 93FD14F58D;
-	Wed,  2 Dec 2026 17:37:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9F7504F5BC;
+	Wed,  2 Dec 2026 17:37:53 +0000 (UTC)
 From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
-Date: Wed, 02 Dec 2026 09:37:45 -0800
-Subject: [PATCH net-next v13 02/15] Documentation: networking: Add
- timestamp related APIs to OA TC6 framework
+Date: Wed, 02 Dec 2026 09:37:57 -0800
+Subject: [PATCH net-next v13 14/15] net: phy: dp83867: Use
+ genphy_loopback_no_speed()
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-s2500-mac-phy-support-v13-2-a2908fad2693@onsemi.com>
+Message-Id: <20261202-s2500-mac-phy-support-v13-14-a2908fad2693@onsemi.com>
 References: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
 In-Reply-To: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
 To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
@@ -108,11 +108,11 @@ Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>,
  Jerry Ray <jerry.ray@microchip.com>, 
  Ciprian Regus <ciprian.regus@analog.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233065; l=5864;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233066; l=1434;
  i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
- bh=wgNuPqoy3APXvdJ8OId7dtxDsRCWnTSbtvuU9uaAdsU=;
- b=8OVEb5L2Gz8W7H90Ikv+LFOEpX9fUCCoUG8EvVSk4x6smKZVQpwEAsUy9PCt7gVfopaXv2aCk
- cWDnGUqoOOdAO2NbOUzKHIBI1MDjYN1fUK1Q//PDVnKaFvqwJSmqb/d
+ bh=6WrC+2Z9ZXcehynbUzNcp2gavOcG7S3SKpgerJ0nHRk=;
+ b=p7CbWboh3Z3aW0P/NxM7vb4GPWXZ/y8DBFxt0MUR6N10R2dxZM5w1R+2pmnh3clnxEkSKz0nU
+ ATdSU3HOOy1AIJctHeOQ3rtSLiQ88mEd1nmCLvESukCxqon4iNt7XyL
 X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
  pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
 X-Endpoint-Received: by B4 Relay for
@@ -123,142 +123,52 @@ Content-Transfer-Encoding: 7bit
 
 From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-Add new APIs to support hardware timestamp feature as defined in
-OPEN Alliance 10BASE-T1x MAC-PHY serial interface specification.
+Replace dp83867_loopback() with genphy_loopback_no_speed(), which
+does the same. No functional change.
 
-Add the newer read/write APIs that take MMS as one of its parameters
-as these were not documented so far.
-
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
 ---
 changes in v13
   - No change
 changes in v12
-  - Updated rx_filter behavior and return codes for oa_tc6_hwtstamp_set()
+  - No change
 changes in v11
-  - Changed the wording of timestamp support to make it more clear
-changes in v10
-  - Added new API oa_tc6_tx_credit_threshold_set
-  - Vendor introduced APIs to vendor support patch
-changes in v9
-  - Added Reviewed tag
-changes in v8
-  - Updated the order of the parameters in oa_tc6_read_register_mms
-    and oa_tc6_write_register_mms apis.
-  - Removed the reference to ioctl
-changes in v7
-  - No change
-changes in v6
-  - No change
-changes in v5
-  - Fixed "no blank line" issues in four places
-changes in v4
-  - Added information for new APIs in OA TC6 framework
-changes in v3
-  - Added more information for documentation
-changes in v2
-  - Removed the changes to the existing API
-  - Updated information about newly added APIs
-changes in v1
-  - Added changes to an existing API
-  - Added documentation to new hardware timestamp related APIs
+  - Moved the vendor changes into its own patch.
+  - New patch in v11.
 ---
- Documentation/networking/oa-tc6-framework.rst | 76 +++++++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
+ drivers/net/phy/dp83867.c | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/Documentation/networking/oa-tc6-framework.rst b/Documentation/networking/oa-tc6-framework.rst
-index 2545ef694016..2df8455bf3ba 100644
---- a/Documentation/networking/oa-tc6-framework.rst
-+++ b/Documentation/networking/oa-tc6-framework.rst
-@@ -153,6 +153,13 @@ OPEN Alliance TC6 Framework
- - Forwards the received Ethernet frame from 10Base-T1x MAC-PHY to n/w
-   subsystem.
+diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
+index b4b4931c6f8c..dc00484c6c7a 100644
+--- a/drivers/net/phy/dp83867.c
++++ b/drivers/net/phy/dp83867.c
+@@ -1057,15 +1057,6 @@ static void dp83867_link_change_notify(struct phy_device *phydev)
+ 	}
+ }
  
-+- If supported and enabled, timestamps are stored in the skb. Transmit
-+  timestamps are requested via the TSC header field and read from
-+  timestamp capture register A, B or C. If the next capture register is busy,
-+  the frame is transmitted without requesting a timestamp and the TX
-+  timestamp error counter is incremented. Receive timestamps are
-+  prepended to the frame when the RTSA footer bit is set.
-+
- Data Transaction
- ~~~~~~~~~~~~~~~~
+-static int dp83867_loopback(struct phy_device *phydev, bool enable, int speed)
+-{
+-	if (enable && speed)
+-		return -EOPNOTSUPP;
+-
+-	return phy_modify(phydev, MII_BMCR, BMCR_LOOPBACK,
+-			  enable ? BMCR_LOOPBACK : 0);
+-}
+-
+ static int
+ dp83867_led_brightness_set(struct phy_device *phydev,
+ 			   u8 index, enum led_brightness brightness)
+@@ -1291,7 +1282,7 @@ static struct phy_driver dp83867_driver[] = {
+ 		.resume		= dp83867_resume,
  
-@@ -496,3 +503,72 @@ the MAC-PHY.
- Zero align receive frame feature can be enabled to align all receive ethernet
- frames data to start at the beginning of any receive data chunk payload with a
- start word offset (SWO) of zero.
-+
-+.. c:function:: int oa_tc6_ptp_register(struct oa_tc6 *tc6, \
-+                                        struct ptp_clock_info *info)
-+
-+Registers the PTP hardware clock (PHC) with the kernel. Returns 0 immediately
-+when the MAC-PHY does not support hardware timestamp. Otherwise it sets the
-+name field of ptp_clock_info and registers the clock. Initialization of the
-+other fields in the ptp_clock_info structure is left to the vendor as the
-+PHC registers and their programming are vendor specific. The fields max_adj,
-+owner, and all the functions for the clock operations, like adjfine,
-+gettimex64, settime64, adjtime are expected to be initialized in the
-+structure before registering the hardware clock.
-+
-+.. c:function:: void oa_tc6_ptp_unregister(struct oa_tc6 *tc6)
-+
-+Unregisters the PTP hardware clock.
-+
-+.. c:function:: int oa_tc6_get_ts_info(struct oa_tc6 *tc6, \
-+                                       struct kernel_ethtool_ts_info *info)
-+
-+Reports the hardware timestamping capabilities and PHC index in info when
-+a PTP hardware clock is registered. Otherwise, info is left unchanged.
-+Returns 0 (success) in both cases.
-+
-+.. c:function:: void oa_tc6_hwtstamp_get(struct oa_tc6 *tc6, \
-+                                         struct kernel_hwtstamp_config *cfg)
-+
-+Returns hardware timestamp configuration. Part of net_device_ops callbacks.
-+
-+.. c:function:: void oa_tc6_get_ts_stats(struct oa_tc6 *tc6, \
-+                                         struct ethtool_ts_stats *stats)
-+
-+Provides hardware timestamp related traffic statistics for ethtool.
-+An unexpected TX capture for a frame still being transferred counts as a
-+timestamp error, not a lost timestamp. A request abandoned after its frame
-+was transmitted, without a capture, counts as lost; a late TTSC event for
-+that request does not count as an error.
-+
-+.. c:function:: int oa_tc6_hwtstamp_set(struct oa_tc6 *tc6, \
-+                                        struct kernel_hwtstamp_config *cfg)
-+
-+Helper to set hardware timestamp configuration. Part of net_device_ops
-+callbacks.
-+
-+The MAC-PHY timestamps all received frames, so any rx_filter other than
-+HWTSTAMP_FILTER_NONE, or tx_type HWTSTAMP_TX_ON, results in
-+HWTSTAMP_FILTER_ALL. The rx_filter field of cfg is updated with the
-+filter that was programmed.
-+
-+Returns 0 on success, otherwise:
-+
-+- -EOPNOTSUPP: no PTP hardware clock is registered.
-+- -EIO: the interface is down, or the framework has stopped handling
-+  traffic after an error.
-+- -ERANGE: tx_type or rx_filter is not supported.
-+- -ETIMEDOUT: the request was not picked up within 100 ms.
-+- A negative error code from the register access.
-+
-+.. c:function:: int oa_tc6_write_register_mms(struct oa_tc6 *tc6, \
-+                                              u8 mms, u16 address, \
-+                                              u32 value)
-+
-+Write a single register addressed by @mms and @address in the MAC-PHY.
-+
-+.. c:function:: int oa_tc6_read_register_mms(struct oa_tc6 *tc6, \
-+                                             u8 mms, u16 address, \
-+                                             u32 *value)
-+
-+Read a single register addressed by @mms and @address in the MAC-PHY.
+ 		.link_change_notify = dp83867_link_change_notify,
+-		.set_loopback	= dp83867_loopback,
++		.set_loopback	= genphy_loopback_no_speed,
+ 
+ 		.led_brightness_set = dp83867_led_brightness_set,
+ 		.led_hw_is_supported = dp83867_led_hw_is_supported,
 
 -- 
 2.43.0
