@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225200;
-	b=4jDQkbGY4xmRqPVp6h72OFN3xi4D1F36ApXeEHWxpfNOLSLO3jnvngXnbDyRCFRE3Han
-	 oKx1PWANzCym/TmElFVveRRsEO8fZ43/UyLqRUR+TF7WNQNECDazgNiIsd/vAsP3B1Yqc
-	 OgoDkOFxu+q3xFAO7KhB6CyIIR6yfUy/u/6VYN0gTi0W8BBP3ExbMkPrEYUVqvSScuXDX
-	 47J6ktOTHomQ4sRRYnzGyx/e4yu4zTrdtK3EWV7Qe9HH6BNLPhx4DRPhLFwJsZTj3+9Uc
-	 YF70IN7KW8uIFjXGkZXSO/Ds2KRcArRWsobXcTRVsLY8ywK7G57ydwpkZPJLcf9PURw==
+	t=1796225379;
+	b=YFAgjXly6CRJlfSAZ2qA65P5xyI8yqs5Hau4xRcB706mHwKnl4/BlwBF+5lnSe4mYvcY
+	 shTnyp+TiuWQMpWjR0kS+21Vd9XH6pvyDajMVnUwOJ7luGUp1xJR1fOrxrtLcYKVubw6n
+	 MkzZXKKuNrknSdI1H+EHTox1ZjJ9IiSQQXbQhQ41WF2PpliUPlNFdjjnZuMYQBaODXClL
+	 f0LktvPebzX3pJadd+qzzf7VnB5jthnPk4IZS2Gh2p3hJZutiLNJJKSGLsh3vcwP81GoA
+	 HiWHBD7xwqjgQ3hcW2beR8p06JWjmfDKq7q67K10YpRseAez1BFgOquXMfw1jLM0jyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225379;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
 	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
 	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
 	 X-Fangmail-MID-QID;
-	bh=Wa+3TiRve5Q/FKrCXaXAsJT+T/c6hfR0MH6V5SjaDas=;
-	b=SZx8yM7Z77DvLfa3IzkUTCFFQy3WpDjPZIDLjGDsACpIHtdMHjgdtvcIjHR8gHmrckST
-	 Y8cmgOgobuo3K+vmsojmeYkqxQc6b/rFLeiiPb/egTjCWd7ZZjmWlflc2+tH+gPVo7Ewn
-	 aOv2rp6DtCn9IdY7DAmnB5G2ygyqhi8poM7gMb6bhAqNV3No+t9zDaM2MerNOUTKN7d0U
-	 t0tBGCTybXdC8YQHiTQ+YI+N3YNcPJjHga5x2lCcIbbnXlkGKN2g9UpMhWuGEzg4lCzKp
-	 y8IFzUJb1pUAWPNDwCnKyM0I6E0Qs8WT6E5Labi2/e0jRm63rfsFGraLBSPgJUKaotw==
+	bh=t84FYZRLVzNNTWwqJ316YJzIl7T5J/81IkEl9TC5FCI=;
+	b=EDrM6hXoDw44oPg2uezoVUed/JXb7DweDSCs0eHdJ0qCr/lcSB4jWIcTGRqqAg3MFv+W
+	 7VVb7UYygGlAqO4XL/Yhwz6g8Y5xWL8OII4vnG9W4EXzN6mZhzc8Kj2V8aT+AZTqyaV0e
+	 JaIXuCLlP9S/q0rdkZAO23jgO0W9MdZ4uP3GkLXfRwPLXAtbmj3Tqzu7+rmeJ5ehngDle
+	 PSgNNFGNxxkGB0nJbczGVxzEkftSSL9bKcPLp3B8hjBOhFx1/BlpAy1KM07h3zbmyvD+r
+	 Us3nFoi2bPm5Z4MF0Iz/BIOdomgd2FbMU5kxgJZlz4EActqSBm5Wh1lWGJ9lX4TiQUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=zte.com.cn;
 	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=B5SniZ1i;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=wwfNDNVK;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1FC606A31A;
-	Wed,  2 Dec 2026 15:26:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D1FC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24802606A31A;
+	Wed,  2 Dec 2026 15:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24802606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=B5SniZ1i
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=wwfNDNVK
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jfhSF1NKrz8Xrrb;
-	Wed, 02 Dec 2026 23:26:37 +0800 (CST)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jfhWh1zrLz4yjjC;
+	Wed, 02 Dec 2026 23:29:36 +0800 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796225197;
-	bh=SkSKuT45TqmgDfydVfM1gqdhgnFeptUtXo1oNuOqed0=;
+	s=z202610; t=1796225376;
+	bh=hvcViuSAaXleZeMrI+Rfsm7e12aQqqTUcR8gf/S7/+c=;
 	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=B5SniZ1i9qB9IT9xXbgrJSw0vAPK0UpmJ7k8JNE4k6+CUSazcosEI45qdtja8y0k2
-	 xUeappNbwzlf0iZQitRXm1T7KGCtZQ0L805D6u4pgOlxYp/9oWPVZCpCZYWMEqjZsf
-	 DnK36PiW4Vo80oVoIJqq35LllnE6z3Yjdj9Tb6alj20/M3lSsOxhDryxg9gHQHKUfE
-	 01hf9ByHaqOsfvkicZwfbEda3hOk4kfYKLKQBqGmPVb9n0zJz0pTPhhKoRFpla0OHi
-	 cjYWbD4g/xQgFLLHGRhG/bkxcHOCw6EEHyrn567/0yqFliOLAp9034a/TdJxlEZsHz
-	 Zc7bJHKSUtEOA==
-Received: from njb2app05.zte.com.cn ([10.55.22.121])
-	by mse-fl1.zte.com.cn with SMTP id 6B2FQPh3097747;
-	Wed, 2 Dec 2026 23:26:25 +0800 (+08)
+	b=wwfNDNVKVwfLHBQJigvrepFCU0Q1Ra9I0MWsBflkK9rdlNKaGzpvRK2W0VQvfv5H7
+	 ur1GOOicAg4mFn8O/OV07DY2KoD1wlOXAS5dKCKWCsunzpRiZpzHKyTSSRSQYNQqml
+	 8RA0H4mODT4AVNN8x8FcIWIavQGy3m4yhpG6eg2rtKtC9j5vHutlHb/n06kYf9eGkx
+	 3KhqGes+D0D6qzE/Pp6b5+/MS0Kd7I2K1xP6vAKegNzWwxjeE3ybPetTs7A1lAbXUu
+	 ry9iGPCG5FcpJlUQ3Xg3dc267tjT5Tf+uAZKedYpcADbDmAZiKpILARjreDRPVme5b
+	 yClLMteayvW2Q==
+Received: from njy2app03.zte.com.cn ([10.40.13.14])
+	by mse-fl2.zte.com.cn with SMTP id 6B2FTRw4004936;
+	Wed, 2 Dec 2026 23:29:27 +0800 (+08)
 	(envelope-from han.junyang@zte.com.cn)
-Received: from mapi (njy2app02[null])
+Received: from mapi (njy2app04[null])
 	by mapi (Zmail) with MAPI id mid204;
-	Wed, 2 Dec 2026 23:26:29 +0800 (CST)
-X-Zmail-TransId: 2afa6b1038a5c0c-8abcd
+	Wed, 2 Dec 2026 23:29:30 +0800 (CST)
+X-Zmail-TransId: 2afc6b10395aa84-8ca43
 X-Mailer: Zmail v1.0
-Message-ID: <20261202232629423IClgIi_V1HMg3FsUgAUla@zte.com.cn>
+Message-ID: <202612022329309814WmFpLPY9GoyrNLipyCEV@zte.com.cn>
 In-Reply-To: <20261202232355597yBiJHMO2VzCQQD_sJdWdV@zte.com.cn>
 References: 20261202232355597yBiJHMO2VzCQQD_sJdWdV@zte.com.cn
-Date: Wed, 2 Dec 2026 23:26:29 +0800 (CST)
+Date: Wed, 2 Dec 2026 23:29:30 +0800 (CST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,712 +79,257 @@ To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>,
 Cc: <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
         <han.junyang@zte.com.cn>, <ran.ming@zte.com.cn>,
         <han.chengfei@zte.com.cn>, <zhang.yanze@zte.com.cn>
-Subject: =?UTF-8?B?W1BBVENIIG5ldC1uZXh0IHY3IDEvMl0gZGluZ2hhaTogYWRkIE1TSS1YIGludGVycnVwdCBwb29scw==?=
+Subject: =?UTF-8?B?W1BBVENIIG5ldC1uZXh0IHY3IDIvMl0gZGluZ2hhaTogYWRkIGFzeW5jIGV2ZW50IHF1ZXVlIGZvciBmaXJtd2FyZQogbm90aWZpY2F0aW9ucw==?=
 Content-Type: text/plain;
 	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6B2FQPh3097747
+X-MAIL:mse-fl2.zte.com.cn 6B2FTRw4004936
 X-TLS: YES
 X-ENVELOPE-SENDER: han.junyang@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Wed, 02 Dec 2026 23:26:37 +0800
+X-SOURCE-IP: 10.5.228.133 unknown Wed, 02 Dec 2026 23:29:36 +0800
 X-CLEAN: YES
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1038AD.001/4jfhSF1NKrz8Xrrb
+X-Fangmail-MID-QID: 6B103960.000/4jfhWh1zrLz4yjjC
 
 From: Junyang Han <han.junyang@zte.com.cn>
 
-Allocate the MSI-X vector layout of the device and manage the vectors in
-per-purpose pools: the async event queues first, a range reserved for
-RDMA in between and the vq queue pairs last. This series wires up the
-async pool; the vq pool comes with the netdev series.
+This adds an event queue table and one async event queue that receives
+firmware notifications from the RISC-V management core. The queue takes
+one MSI-X vector from the async pool, and the PF probe/remove paths
+create and tear it down.
 
-The pool hands out the least loaded matching IRQ while it is below the
-pool minimum threshold and creates a new one otherwise; an existing IRQ
-is shared again only once the pool is exhausted. With a minimum
-threshold of zero the async pool gives every event queue its own vector
-until all of them are in use. New IRQs are bound to the least loaded CPU
-of the requested affinity mask, and interrupt delivery fans out through
-an atomic notifier chain attached to the IRQ.
+The interrupt handler reads the message header from the PF receive
+sub-channel of the BAR message area and dispatches the event_id over the
+per-event-type notifier chains. A header without the valid bit set does
+not carry a new message and is ignored; after a message has been
+dispatched the valid bit is cleared so that the firmware can post the
+next one.
 
-The layout is 78 vectors for a PF and 20 for a VF.
-
-The pool and CPU spreading code is derived from mlx5's
-drivers/net/ethernet/mellanox/mlx5/core/irq_affinity.c.
+The BAR message channel handshake that tells the firmware which vectors
+to signal comes with the BAR message subsystem in a later series.
 
 Signed-off-by: Junyang Han <han.junyang@zte.com.cn>
 ---
- drivers/net/ethernet/zte/dinghai/Kconfig    |   1 +
- drivers/net/ethernet/zte/dinghai/en_pf.c    | 121 ++++++
- drivers/net/ethernet/zte/dinghai/zxdh_irq.c | 401 ++++++++++++++++++++
- drivers/net/ethernet/zte/dinghai/zxdh_irq.h |  77 ++++
- 4 files changed, 600 insertions(+)
- create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_irq.c
- create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_irq.h
+ drivers/net/ethernet/zte/dinghai/zxdh_eq.c | 142 +++++++++++++++++++++
+ drivers/net/ethernet/zte/dinghai/zxdh_eq.h |  62 +++++++++
+ 2 files changed, 204 insertions(+)
+ create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.c
+ create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.h
 
-diff --git a/drivers/net/ethernet/zte/dinghai/Kconfig b/drivers/net/ethernet/zte/dinghai/Kconfig
-index 121be3bf7707..116da81be064 100644
---- a/drivers/net/ethernet/zte/dinghai/Kconfig
-+++ b/drivers/net/ethernet/zte/dinghai/Kconfig
-@@ -22,6 +22,7 @@ if DINGHAI
-
- config DINGHAI_PF
-     tristate "ZTE DingHai PF (Physical Function) driver"
-+    depends on PCI_MSI
-     help
-       This driver supports ZTE DingHai PCI Express Ethernet
-       adapters (PF).
-diff --git a/drivers/net/ethernet/zte/dinghai/en_pf.c b/drivers/net/ethernet/zte/dinghai/en_pf.c
-index ddff9b0438fb..9ea6205d2975 100644
---- a/drivers/net/ethernet/zte/dinghai/en_pf.c
-+++ b/drivers/net/ethernet/zte/dinghai/en_pf.c
-@@ -8,6 +8,8 @@
- #include <linux/pci.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
-+#include <linux/mm.h>
+diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_eq.c b/drivers/net/ethernet/zte/dinghai/zxdh_eq.c
+new file mode 100644
+index 000000000000..ff18b70b4aef
+--- /dev/null
++++ b/drivers/net/ethernet/zte/dinghai/zxdh_eq.c
+@@ -0,0 +1,142 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * ZTE DingHai Ethernet driver - event queue plumbing
++ * Copyright (c) 2022-2026, ZTE Corporation.
++ *
++ * Async event queues are the delivery path for firmware notifications:
++ * a queue owns one MSI-X vector of the async pool and fans interrupts
++ * out to the per-event-type notifier chains of the event queue table.
++ * The BAR message channel handshake that tells the firmware which
++ * vectors to signal comes with the BAR message subsystem in a later
++ * series; the PF side wired here is live as soon as that channel is
++ * enabled.
++ */
++
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/notifier.h>
 +#include <linux/slab.h>
- #include <net/devlink.h>
- #include <linux/dma-mapping.h>
- #include "en_pf.h"
-@@ -27,6 +29,14 @@ static const struct pci_device_id zxdh_pf_pci_table[] = {
-
- MODULE_DEVICE_TABLE(pci, zxdh_pf_pci_table);
-
-+struct zxdh_pf_irq_table {
-+	struct zxdh_irq_pool *async_pool;
++
++#include "en_pf.h"
++#include "zxdh_eq.h"
++#include "zxdh_irq.h"
++
++/* PF side of the event queue table: one async EQ fed by the RISC-V
++ * management core.
++ */
++struct zxdh_pf_eq_table {
++	struct zxdh_eq_async riscv_eq;
 +};
 +
-+/* IRQ compaction thresholds of the async pool, in number of queues. */
-+#define ZXDH_PF_ASYNC_IRQ_MIN_COMP	0
-+#define ZXDH_PF_ASYNC_IRQ_MAX_COMP	7
-+
- void *zxdh_core_alloc_priv(struct zxdh_core_dev *zxdh_dev, size_t size)
- {
- 	void *priv = kzalloc(size, GFP_KERNEL);
-@@ -485,6 +495,99 @@ static int zxdh_pf_wait_riscv_ready(struct zxdh_core_dev *zxdh_dev)
- 	return 0;
- }
-
-+/* is_virtfn is not set for VFs passed through to a guest. */
-+static bool zxdh_pf_is_vf(struct zxdh_core_dev *zxdh_dev)
++static u32 zxdh_eq_hdr_get(struct zxdh_core_dev *zxdh_dev)
 +{
-+	return zxdh_dev->pdev->device == ZXDH_VF_DEVICE_ID;
++	struct zxdh_pf_dev *pf_dev = zxdh_dev->priv;
++
++	return ioread32(pf_dev->pci_ioremap_addr[0] + ZXDH_BAR_MSG_SUBCHAN_RECV);
 +}
 +
-+static int zxdh_pf_async_channels(struct zxdh_core_dev *zxdh_dev)
++/* Clear the valid bit so that the firmware can post the next message. */
++static void zxdh_eq_hdr_release(struct zxdh_core_dev *zxdh_dev)
 +{
-+	if (zxdh_pf_is_vf(zxdh_dev))
-+		return ZXDH_VF_ASYNC_CHANNELS_NUM;
++	struct zxdh_pf_dev *pf_dev = zxdh_dev->priv;
++	void __iomem *subchan;
++	u32 hdr;
 +
-+	return ZXDH_ASYNC_CHANNELS_NUM;
++	subchan = pf_dev->pci_ioremap_addr[0] + ZXDH_BAR_MSG_SUBCHAN_RECV;
++	hdr = ioread32(subchan);
++	hdr &= ~ZXDH_BAR_MSG_VALID;
++	iowrite32(hdr, subchan);
 +}
 +
-+static int zxdh_pf_irq_pools_init(struct zxdh_core_dev *zxdh_dev)
++static enum zxdh_eq_event_type zxdh_eq_event_type_get(u16 event_id)
 +{
-+	struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
-+	struct zxdh_irq_pool *pool;
++	if (event_id == ZXDH_MSG_MODULE_RISC_READY)
++		return ZXDH_EQ_EVENT_TYPE_RISCV_READY;
 +
-+	pool = zxdh_irq_pool_alloc(zxdh_dev, 0, zxdh_pf_async_channels(zxdh_dev),
-+				   "zxdh_pf_async", ZXDH_PF_ASYNC_IRQ_MIN_COMP,
-+				   ZXDH_PF_ASYNC_IRQ_MAX_COMP);
-+	if (IS_ERR(pool))
-+		return PTR_ERR(pool);
-+
-+	pf_irq_table->async_pool = pool;
-+
-+	return 0;
++	/* Only the RISC-V ready notification is dispatched in this
++	 * series; the remaining firmware events arrive with the BAR
++	 * message subsystem.
++	 */
++	return ZXDH_EQ_EVENT_TYPE_MAX;
 +}
 +
-+static void zxdh_pf_irq_pools_destroy(struct zxdh_pf_irq_table *pf_irq_table)
++static int zxdh_eq_async_riscv_int(struct notifier_block *nb,
++				   unsigned long action, void *data)
 +{
-+	if (pf_irq_table->async_pool)
-+		zxdh_irq_pool_free(pf_irq_table->async_pool);
++	struct zxdh_eq_async *eq = container_of(nb, struct zxdh_eq_async, irq_nb);
++	struct zxdh_core_dev *zxdh_dev = eq->priv;
++	enum zxdh_eq_event_type event_type;
++	u32 hdr;
++
++	hdr = zxdh_eq_hdr_get(zxdh_dev);
++	if (!(hdr & ZXDH_BAR_MSG_VALID))
++		return NOTIFY_DONE;
++
++	event_type = zxdh_eq_event_type_get(ZXDH_BAR_MSG_EVENT_ID(hdr));
++	if (event_type != ZXDH_EQ_EVENT_TYPE_MAX)
++		atomic_notifier_call_chain(&zxdh_dev->eq_table.nh[event_type],
++					   event_type, NULL);
++
++	zxdh_eq_hdr_release(zxdh_dev);
++
++	return NOTIFY_OK;
 +}
 +
-+int zxdh_pf_irq_table_init(struct zxdh_core_dev *zxdh_dev)
++int zxdh_pf_eq_table_init(struct zxdh_core_dev *zxdh_dev)
 +{
-+	struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-+	struct zxdh_pf_irq_table *priv;
-+	int vec_count;
-+	int total_vec;
++	struct zxdh_eq_table *table = &zxdh_dev->eq_table;
++	struct zxdh_pf_eq_table *priv;
++	struct zxdh_eq_async *eq;
++	int err;
++	int i;
 +
 +	priv = kvzalloc_obj(*priv, GFP_KERNEL);
 +	if (!priv)
 +		return -ENOMEM;
 +	table->priv = priv;
 +
-+	if (zxdh_pf_is_vf(zxdh_dev))
-+		total_vec = ZXDH_VF_VQS_CHANNELS_NUM +
-+			    ZXDH_VF_ASYNC_CHANNELS_NUM + ZXDH_RDMA_CHANNELS_NUM;
-+	else
-+		total_vec = ZXDH_VQS_CHANNELS_NUM + ZXDH_ASYNC_CHANNELS_NUM +
-+			    ZXDH_RDMA_CHANNELS_NUM;
++	for (i = 0; i < ZXDH_EQ_EVENT_TYPE_MAX; i++)
++		ATOMIC_INIT_NOTIFIER_HEAD(&table->nh[i]);
 +
-+	vec_count = pci_msix_vec_count(zxdh_dev->pdev);
-+	if (vec_count < total_vec) {
-+		dev_err(zxdh_dev->device,
-+			"device provides %d MSI-X vectors, %d required\n",
-+			vec_count, total_vec);
-+		return vec_count < 0 ? vec_count : -ENOSPC;
++	eq = &priv->riscv_eq;
++	eq->priv = zxdh_dev;
++	eq->irq = zxdh_pf_async_irq_request(zxdh_dev);
++	if (IS_ERR(eq->irq)) {
++		err = PTR_ERR(eq->irq);
++		goto err_irq;
 +	}
 +
-+	total_vec = pci_alloc_irq_vectors(zxdh_dev->pdev, total_vec, total_vec,
-+					  PCI_IRQ_MSIX);
-+	if (total_vec < 0) {
-+		dev_err(zxdh_dev->device, "pci_alloc_irq_vectors failed: %d\n",
-+			total_vec);
-+		return total_vec;
-+	}
++	eq->irq_nb.notifier_call = zxdh_eq_async_riscv_int;
++	err = zxdh_irq_attach_nb(eq->irq, &eq->irq_nb);
++	if (err)
++		goto err_attach;
 +
-+	return zxdh_pf_irq_pools_init(zxdh_dev);
++	return 0;
++
++err_attach:
++	zxdh_irqs_release_vectors(&eq->irq, 1);
++err_irq:
++	eq->irq = NULL;
++	return err;
 +}
 +
-+void zxdh_pf_irq_table_destroy(struct zxdh_core_dev *zxdh_dev)
++void zxdh_pf_eq_table_destroy(struct zxdh_core_dev *zxdh_dev)
 +{
-+	struct zxdh_irq_table *table = &zxdh_dev->irq_table;
++	struct zxdh_pf_eq_table *pf_eq_table = zxdh_dev->eq_table.priv;
++	struct zxdh_eq_table *table = &zxdh_dev->eq_table;
++	struct zxdh_eq_async *eq;
 +
-+	if (table->priv)
-+		zxdh_pf_irq_pools_destroy(table->priv);
++	if (!pf_eq_table)
++		return;
++
++	eq = &pf_eq_table->riscv_eq;
++
++	if (eq->irq) {
++		zxdh_irq_detach_nb(eq->irq, &eq->irq_nb);
++		zxdh_irqs_release_vectors(&eq->irq, 1);
++		eq->irq = NULL;
++	}
++
 +	kvfree(table->priv);
 +	table->priv = NULL;
-+	pci_free_irq_vectors(zxdh_dev->pdev);
 +}
-+
-+/* Fetch a vector from the async pool for one async event queue. */
-+struct zxdh_irq *zxdh_pf_async_irq_request(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
-+
-+	return zxdh_get_irq_of_pool(pf_irq_table->async_pool);
-+}
-+
- static int zxdh_pf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- {
- 	struct zxdh_core_dev *zxdh_dev;
-@@ -533,10 +636,26 @@ static int zxdh_pf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto err_modern_cfg;
- 	}
-
-+	ret = zxdh_pf_irq_table_init(zxdh_dev);
-+	if (ret) {
-+		dev_err(&pdev->dev, "zxdh_pf_irq_table_init failed: %d\n", ret);
-+		goto err_irq_table;
-+	}
-+
-+	ret = zxdh_pf_eq_table_init(zxdh_dev);
-+	if (ret) {
-+		dev_err(&pdev->dev, "zxdh_pf_eq_table_init failed: %d\n", ret);
-+		goto err_eq_table;
-+	}
-+
- 	devlink_register(devlink);
-
- 	return 0;
-
-+err_eq_table:
-+	zxdh_pf_eq_table_destroy(zxdh_dev);
-+err_irq_table:
-+	zxdh_pf_irq_table_destroy(zxdh_dev);
- err_modern_cfg:
- 	zxdh_pf_modern_cfg_uninit(zxdh_dev);
- err_cfg_init:
-@@ -554,6 +673,8 @@ static void zxdh_pf_remove(struct pci_dev *pdev)
- 	struct devlink *devlink = priv_to_devlink(zxdh_dev);
-
- 	devlink_unregister(devlink);
-+	zxdh_pf_eq_table_destroy(zxdh_dev);
-+	zxdh_pf_irq_table_destroy(zxdh_dev);
- 	zxdh_pf_modern_cfg_uninit(zxdh_dev);
- 	zxdh_pf_pci_close(zxdh_dev);
- 	zxdh_core_free_priv(zxdh_dev);
-diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_irq.c b/drivers/net/ethernet/zte/dinghai/zxdh_irq.c
+diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_eq.h b/drivers/net/ethernet/zte/dinghai/zxdh_eq.h
 new file mode 100644
-index 000000000000..44596319e670
+index 000000000000..c80c042877c3
 --- /dev/null
-+++ b/drivers/net/ethernet/zte/dinghai/zxdh_irq.c
-@@ -0,0 +1,401 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * ZTE DingHai Ethernet driver - IRQ pool management
-+ * Copyright (c) 2022-2026, ZTE Corporation.
-+ * Copyright (c) 2021, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+ * Portions derived from drivers/net/ethernet/mellanox/mlx5/core/irq_affinity.c.
-+ *
-+ * Device vectors are managed in per-purpose pools. An IRQ carries a
-+ * refcount so that several event queues can share one vector; on
-+ * raise, the interrupt is fanned out through an atomic notifier chain
-+ * attached to the IRQ.
-+ */
-+
-+#include <linux/cpumask.h>
-+#include <linux/device.h>
-+#include <linux/interrupt.h>
-+#include <linux/kernel.h>
-+#include <linux/pci.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/xarray.h>
-+
-+#include "en_pf.h"
-+#include "zxdh_irq.h"
-+
-+static void zxdh_cpu_put(struct zxdh_irq_pool *pool, int cpu)
-+{
-+	pool->irqs_per_cpu[cpu]--;
-+}
-+
-+/* Release callback of the IRQ kref, called with pool->lock held. */
-+static void zxdh_irq_release(struct kref *kref)
-+{
-+	struct zxdh_irq *irq = container_of(kref, struct zxdh_irq, refcount);
-+	struct zxdh_irq_pool *pool = irq->pool;
-+
-+	lockdep_assert_held(&pool->lock);
-+	xa_erase(&pool->irqs, irq->index);
-+	zxdh_cpu_put(pool, cpumask_first(irq->mask));
-+	/* free_irq() requires the affinity hint to be cleared before it is
-+	 * called; the asymmetry with the set path in zxdh_irq_alloc() is
-+	 * intentional.
-+	 */
-+	irq_update_affinity_hint(irq->irqn, NULL);
-+	free_cpumask_var(irq->mask);
-+	free_irq(irq->irqn, irq);
-+	kfree(irq);
-+}
-+
-+/* Drop one reference; returns 1 if the IRQ was released. */
-+static int zxdh_irq_put(struct zxdh_irq *irq)
-+{
-+	struct zxdh_irq_pool *pool = irq->pool;
-+	int released;
-+
-+	mutex_lock(&pool->lock);
-+	released = kref_put(&irq->refcount, zxdh_irq_release);
-+	mutex_unlock(&pool->lock);
-+
-+	return released;
-+}
-+
-+static int zxdh_irq_get(struct zxdh_irq *irq)
-+{
-+	return kref_get_unless_zero(&irq->refcount);
-+}
-+
-+static irqreturn_t zxdh_irq_int_handler(int irq, void *data)
-+{
-+	struct zxdh_irq *zxdh_irq = data;
-+
-+	atomic_notifier_call_chain(&zxdh_irq->nh, 0, NULL);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static struct zxdh_irq *zxdh_irq_alloc(struct zxdh_irq_pool *pool, int vecidx,
-+				       const struct cpumask *affinity)
-+{
-+	struct zxdh_core_dev *zxdh_dev = pool->dev;
-+	struct zxdh_irq *irq;
-+	int err;
-+
-+	irq = kzalloc_obj(*irq, GFP_KERNEL);
-+	if (!irq)
-+		return ERR_PTR(-ENOMEM);
-+
-+	irq->pool = pool;
-+	irq->irqn = pci_irq_vector(zxdh_dev->pdev, vecidx);
-+	if (irq->irqn < 0) {
-+		err = irq->irqn;
-+		goto err_irqn;
-+	}
-+
-+	ATOMIC_INIT_NOTIFIER_HEAD(&irq->nh);
-+	snprintf(irq->name, ZXDH_MAX_IRQ_NAME, "%s_%d@pci:%s", pool->name,
-+		 vecidx, pci_name(zxdh_dev->pdev));
-+
-+	err = request_irq(irq->irqn, zxdh_irq_int_handler, 0, irq->name, irq);
-+	if (err) {
-+		dev_err(zxdh_dev->device, "request_irq failed: %d\n", err);
-+		goto err_irqn;
-+	}
-+
-+	if (!zalloc_cpumask_var(&irq->mask, GFP_KERNEL)) {
-+		dev_err(zxdh_dev->device, "zalloc_cpumask_var failed\n");
-+		err = -ENOMEM;
-+		goto err_cpumask;
-+	}
-+
-+	cpumask_copy(irq->mask, affinity);
-+	irq_set_affinity_and_hint(irq->irqn, irq->mask);
-+
-+	kref_init(&irq->refcount);
-+	irq->index = vecidx;
-+	err = xa_err(xa_store(&pool->irqs, irq->index, irq, GFP_KERNEL));
-+	if (err) {
-+		dev_err(zxdh_dev->device, "xa_store failed for irq %u: %d\n",
-+			irq->index, err);
-+		goto err_xa;
-+	}
-+
-+	return irq;
-+
-+err_xa:
-+	irq_update_affinity_hint(irq->irqn, NULL);
-+	free_cpumask_var(irq->mask);
-+err_cpumask:
-+	free_irq(irq->irqn, irq);
-+err_irqn:
-+	kfree(irq);
-+	return ERR_PTR(err);
-+}
-+
-+int zxdh_irq_attach_nb(struct zxdh_irq *irq, struct notifier_block *nb)
-+{
-+	int err;
-+
-+	if (!zxdh_irq_get(irq))
-+		return -ENOENT;
-+
-+	err = atomic_notifier_chain_register(&irq->nh, nb);
-+	if (err)
-+		zxdh_irq_put(irq);
-+
-+	return err;
-+}
-+
-+int zxdh_irq_detach_nb(struct zxdh_irq *irq, struct notifier_block *nb)
-+{
-+	int err;
-+
-+	err = atomic_notifier_chain_unregister(&irq->nh, nb);
-+	zxdh_irq_put(irq);
-+
-+	return err;
-+}
-+
-+/* Release one or more IRQs back to their pool. */
-+void zxdh_irqs_release_vectors(struct zxdh_irq **irqs, int nirqs)
-+{
-+	int i;
-+
-+	for (i = 0; i < nirqs; i++) {
-+		synchronize_irq(irqs[i]->irqn);
-+		zxdh_irq_put(irqs[i]);
-+	}
-+}
-+
-+static void zxdh_cpu_get(struct zxdh_irq_pool *pool, int cpu)
-+{
-+	pool->irqs_per_cpu[cpu]++;
-+}
-+
-+/* Pick the least loaded online CPU within @req_mask and account one
-+ * more IRQ on it.
-+ */
-+static int zxdh_cpu_get_least_loaded(struct zxdh_irq_pool *pool,
-+				     const struct cpumask *req_mask)
-+{
-+	int best_cpu = -1;
-+	int cpu;
-+
-+	for_each_cpu_and(cpu, req_mask, cpu_online_mask) {
-+		/* This CPU has no IRQs yet, no need to look further. */
-+		if (!pool->irqs_per_cpu[cpu]) {
-+			best_cpu = cpu;
-+			break;
-+		}
-+		if (best_cpu < 0)
-+			best_cpu = cpu;
-+		if (pool->irqs_per_cpu[cpu] < pool->irqs_per_cpu[best_cpu])
-+			best_cpu = cpu;
-+	}
-+
-+	if (best_cpu < 0) {
-+		dev_err(pool->dev->device,
-+			"no online CPU in affinity mask (%*pbl)\n",
-+			cpumask_pr_args(req_mask));
-+		best_cpu = cpumask_first(cpu_online_mask);
-+	}
-+	pool->irqs_per_cpu[best_cpu]++;
-+
-+	return best_cpu;
-+}
-+
-+/* Create a new IRQ from the pool and bind it to the requested mask. */
-+static struct zxdh_irq *zxdh_irq_pool_request_irq(struct zxdh_irq_pool *pool,
-+						  const struct cpumask *req_mask)
-+{
-+	const struct cpumask *affinity = req_mask;
-+	cpumask_var_t auto_mask;
-+	struct zxdh_irq *irq;
-+	u32 irq_index;
-+	int err;
-+
-+	if (!zalloc_cpumask_var(&auto_mask, GFP_KERNEL))
-+		return ERR_PTR(-ENOMEM);
-+
-+	err = xa_alloc(&pool->irqs, &irq_index, NULL, pool->xa_num_irqs,
-+		       GFP_KERNEL);
-+	if (err) {
-+		if (err == -EBUSY)
-+			err = -EUSERS;
-+		goto err_xa;
-+	}
-+
-+	if (cpumask_weight(req_mask) > 1) {
-+		/* Bind to the least loaded CPU of the request. */
-+		cpumask_set_cpu(zxdh_cpu_get_least_loaded(pool, req_mask),
-+				auto_mask);
-+		affinity = auto_mask;
-+	} else {
-+		zxdh_cpu_get(pool, cpumask_first(req_mask));
-+	}
-+
-+	irq = zxdh_irq_alloc(pool, irq_index, affinity);
-+	if (IS_ERR(irq))
-+		goto err_alloc;
-+
-+	free_cpumask_var(auto_mask);
-+
-+	return irq;
-+
-+err_alloc:
-+	/* Undo the per-CPU accounting done above. */
-+	zxdh_cpu_put(pool, cpumask_first(affinity));
-+	xa_erase(&pool->irqs, irq_index);
-+err_xa:
-+	free_cpumask_var(auto_mask);
-+	return err ? ERR_PTR(err) : irq;
-+}
-+
-+/* Look for the IRQ with the smallest refcount whose affinity mask is a
-+ * subset of the requested mask.
-+ */
-+static struct zxdh_irq *zxdh_irq_pool_find_least_loaded(struct zxdh_irq_pool *pool,
-+							const struct cpumask *req_mask)
-+{
-+	struct zxdh_irq *irq = NULL;
-+	struct zxdh_irq *iter;
-+	unsigned long index;
-+	int iter_refcount;
-+
-+	lockdep_assert_held(&pool->lock);
-+	xa_for_each_range(&pool->irqs, index, iter,
-+			  pool->xa_num_irqs.min, pool->xa_num_irqs.max) {
-+		iter_refcount = refcount_read(&iter->refcount.refcount);
-+
-+		/* Skip IRQs whose mask is not a subset of the request. */
-+		if (!cpumask_subset(iter->mask, req_mask))
-+			continue;
-+		/* IRQ below the minimum threshold found, take it. */
-+		if (iter_refcount < pool->min_threshold)
-+			return iter;
-+		if (!irq ||
-+		    iter_refcount < refcount_read(&irq->refcount.refcount))
-+			irq = iter;
-+	}
-+
-+	return irq;
-+}
-+
-+/* Request an IRQ for the given mask: share the least loaded matching
-+ * IRQ while it is below the pool minimum threshold, otherwise create a
-+ * new one. An existing IRQ is only shared again once the pool is
-+ * exhausted.
-+ */
-+static struct zxdh_irq *zxdh_irq_affinity_request(struct zxdh_irq_pool *pool,
-+						  const struct cpumask *req_mask)
-+{
-+	struct zxdh_irq *least_loaded_irq;
-+	struct zxdh_irq *new_irq;
-+
-+	mutex_lock(&pool->lock);
-+
-+	least_loaded_irq = zxdh_irq_pool_find_least_loaded(pool, req_mask);
-+	if (least_loaded_irq &&
-+	    refcount_read(&least_loaded_irq->refcount.refcount) < pool->min_threshold)
-+		goto out;
-+
-+	/* No IRQ below the minimum threshold, try to create a new one. */
-+	new_irq = zxdh_irq_pool_request_irq(pool, req_mask);
-+	if (IS_ERR(new_irq)) {
-+		if (!least_loaded_irq) {
-+			mutex_unlock(&pool->lock);
-+			return new_irq;
-+		}
-+		/* Could not create a new IRQ for the requested affinity,
-+		 * share the existing one.
-+		 */
-+		dev_warn(pool->dev->device,
-+			 "irq pool %s exhausted, sharing irqs\n",
-+			 pool->name);
-+		goto out;
-+	}
-+
-+	least_loaded_irq = new_irq;
-+	goto unlock;
-+
-+out:
-+	/* Holding pool->lock keeps the IRQ alive, so this cannot fail. */
-+	zxdh_irq_get(least_loaded_irq);
-+	if (refcount_read(&least_loaded_irq->refcount.refcount) > pool->max_threshold)
-+		dev_warn(pool->dev->device,
-+			 "irq %d overloaded, pool %s, %u EQs on this irq\n",
-+			 least_loaded_irq->irqn,
-+			 pool->name,
-+			 refcount_read(&least_loaded_irq->refcount.refcount) /
-+			 ZXDH_REFS_PER_EQ);
-+unlock:
-+	mutex_unlock(&pool->lock);
-+
-+	return least_loaded_irq;
-+}
-+
-+/* Request an IRQ from the pool, spread over the online CPUs. */
-+struct zxdh_irq *zxdh_get_irq_of_pool(struct zxdh_irq_pool *pool)
-+{
-+	cpumask_var_t req_mask;
-+	struct zxdh_irq *irq;
-+
-+	if (!zalloc_cpumask_var(&req_mask, GFP_KERNEL))
-+		return ERR_PTR(-ENOMEM);
-+	cpumask_copy(req_mask, cpu_online_mask);
-+
-+	irq = zxdh_irq_affinity_request(pool, req_mask);
-+
-+	free_cpumask_var(req_mask);
-+
-+	return irq;
-+}
-+
-+struct zxdh_irq_pool *zxdh_irq_pool_alloc(struct zxdh_core_dev *zxdh_dev,
-+					  int start, int size, const char *name,
-+					  u32 min_threshold, u32 max_threshold)
-+{
-+	struct zxdh_irq_pool *pool;
-+	u16 *irqs_per_cpu;
-+
-+	irqs_per_cpu = kcalloc(nr_cpu_ids, sizeof(*irqs_per_cpu), GFP_KERNEL);
-+	if (!irqs_per_cpu)
-+		return ERR_PTR(-ENOMEM);
-+
-+	pool = kvzalloc_obj(*pool, GFP_KERNEL);
-+	if (!pool) {
-+		kfree(irqs_per_cpu);
-+		return ERR_PTR(-ENOMEM);
-+	}
-+
-+	pool->dev = zxdh_dev;
-+	pool->irqs_per_cpu = irqs_per_cpu;
-+	mutex_init(&pool->lock);
-+	xa_init_flags(&pool->irqs, XA_FLAGS_ALLOC);
-+	pool->xa_num_irqs.min = start;
-+	pool->xa_num_irqs.max = start + size - 1;
-+	strscpy(pool->name, name, sizeof(pool->name));
-+
-+	/* Thresholds are expressed in queue references, two per queue. */
-+	pool->min_threshold = min_threshold * ZXDH_REFS_PER_EQ;
-+	pool->max_threshold = max_threshold * ZXDH_REFS_PER_EQ;
-+
-+	return pool;
-+}
-+
-+void zxdh_irq_pool_free(struct zxdh_irq_pool *pool)
-+{
-+	u32 cpu;
-+
-+	WARN_ON_ONCE(!xa_empty(&pool->irqs));
-+	xa_destroy(&pool->irqs);
-+	mutex_destroy(&pool->lock);
-+
-+	if (pool->irqs_per_cpu) {
-+		for_each_online_cpu(cpu)
-+			WARN_ON(pool->irqs_per_cpu[cpu]);
-+		kfree(pool->irqs_per_cpu);
-+	}
-+
-+	kvfree(pool);
-+}
-diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_irq.h b/drivers/net/ethernet/zte/dinghai/zxdh_irq.h
-new file mode 100644
-index 000000000000..fa8da8a036b7
---- /dev/null
-+++ b/drivers/net/ethernet/zte/dinghai/zxdh_irq.h
-@@ -0,0 +1,77 @@
++++ b/drivers/net/ethernet/zte/dinghai/zxdh_eq.h
+@@ -0,0 +1,62 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
-+ * ZTE DingHai Ethernet driver - IRQ pool management
++ * ZTE DingHai Ethernet driver - event queue abstraction
 + * Copyright (c) 2022-2026, ZTE Corporation.
 + */
 +
-+#ifndef __ZXDH_IRQ_H__
-+#define __ZXDH_IRQ_H__
++#ifndef __ZXDH_EQ_H__
++#define __ZXDH_EQ_H__
 +
-+#include <linux/cpumask.h>
-+#include <linux/kref.h>
-+#include <linux/mutex.h>
++#include <linux/bits.h>
 +#include <linux/notifier.h>
-+#include <linux/types.h>
-+#include <linux/xarray.h>
 +
 +struct zxdh_core_dev;
++struct zxdh_irq;
 +
-+/* Number of MSI-X vectors per purpose. The layout of the vector space
-+ * is a hardware interface:
-+ *   [0, 8)    async event queues
-+ *   [8, 14)   reserved for RDMA (unused for now)
-+ *   [14, 78)  vq rx/tx queue pairs
++/* BAR message area: shared-memory mailbox between the driver and the
++ * firmware, split into sub-channels of 2048 bytes. Notifications from
++ * the RISC-V management core are posted to the PF receive sub-channel,
++ * one interval above the area base.
 + */
-+#define ZXDH_ASYNC_CHANNELS_NUM		8
-+#define ZXDH_RDMA_CHANNELS_NUM		6
-+#define ZXDH_VQS_CHANNELS_NUM		64
++#define ZXDH_BAR_MSG_OFFSET		0x2000
++#define ZXDH_BAR_MSG_SUBCHAN_INTERVAL	2048
++#define ZXDH_BAR_MSG_SUBCHAN_RECV	(ZXDH_BAR_MSG_OFFSET +	\
++					 ZXDH_BAR_MSG_SUBCHAN_INTERVAL)
 +
-+/* VFs expose a smaller table: async [0, 6), RDMA [6, 12), vq [12, 20). */
-+#define ZXDH_VF_ASYNC_CHANNELS_NUM	6
-+#define ZXDH_VF_VQS_CHANNELS_NUM	8
-+
-+#define ZXDH_MAX_IRQ_NAME	100
-+#define ZXDH_MAX_POOL_NAME	16
-+#define ZXDH_REFS_PER_EQ	2
-+
-+/* Reference counted interrupt. Event queues share an IRQ through the
-+ * notifier chain, which is fired from hard IRQ context.
++/* BAR message header: byte 0 carries the channel flags, the event_id
++ * sits at byte offset 2.
 + */
-+struct zxdh_irq {
-+	struct atomic_notifier_head nh;
-+	cpumask_var_t mask;		/* interrupt affinity */
-+	char name[ZXDH_MAX_IRQ_NAME];
-+	struct zxdh_irq_pool *pool;
-+	u32 index;			/* vector index */
-+	int irqn;			/* Linux IRQ number */
-+	struct kref refcount;
++#define ZXDH_BAR_MSG_VALID		BIT(0)
++#define ZXDH_BAR_MSG_EVENT_ID(hdr)	((hdr) >> 16)
++
++/* event_id of the "RISC-V core ready" firmware notification. */
++#define ZXDH_MSG_MODULE_RISC_READY	13
++
++/* Event types the upper layers can subscribe to over the per-type
++ * notifier chains of the event queue table. The full catalogue lives
++ * in the firmware; only the ones dispatched in this series are named.
++ */
++enum zxdh_eq_event_type {
++	ZXDH_EQ_EVENT_TYPE_RISCV_READY = 0,
++	ZXDH_EQ_EVENT_TYPE_MAX,
 +};
 +
-+/* Pool of vectors dedicated to one purpose, identified by the
-+ * [xa_num_irqs.min, xa_num_irqs.max] vector range.
++/* Asynchronous event queue delivering firmware notifications to the
++ * driver without a request/reply handshake.
 + */
-+struct zxdh_irq_pool {
-+	char name[ZXDH_MAX_POOL_NAME];
-+	struct xa_limit xa_num_irqs;
-+	struct mutex lock;		/* protects every field of this pool */
-+	struct xarray irqs;
-+	u32 min_threshold;		/* in queue references */
-+	u32 max_threshold;		/* in queue references */
-+	u16 *irqs_per_cpu;		/* number of IRQs bound per CPU */
-+	struct zxdh_core_dev *dev;
-+};
-+
-+struct zxdh_irq_table {
++struct zxdh_eq_async {
++	struct zxdh_irq *irq;
++	struct notifier_block irq_nb;
 +	void *priv;
 +};
 +
-+struct zxdh_irq *zxdh_get_irq_of_pool(struct zxdh_irq_pool *pool);
-+int zxdh_irq_attach_nb(struct zxdh_irq *irq, struct notifier_block *nb);
-+int zxdh_irq_detach_nb(struct zxdh_irq *irq, struct notifier_block *nb);
-+void zxdh_irqs_release_vectors(struct zxdh_irq **irqs, int nirqs);
-+struct zxdh_irq_pool *zxdh_irq_pool_alloc(struct zxdh_core_dev *zxdh_dev,
-+					  int start, int size, const char *name,
-+					  u32 min_threshold, u32 max_threshold);
-+void zxdh_irq_pool_free(struct zxdh_irq_pool *pool);
++struct zxdh_eq_table {
++	/* Notifier chains fanned out by event type. */
++	struct atomic_notifier_head nh[ZXDH_EQ_EVENT_TYPE_MAX];
++	void *priv;
++};
 +
-+#endif /* __ZXDH_IRQ_H__ */
++int zxdh_pf_eq_table_init(struct zxdh_core_dev *zxdh_dev);
++void zxdh_pf_eq_table_destroy(struct zxdh_core_dev *zxdh_dev);
++
++#endif /* __ZXDH_EQ_H__ */
 -- 
 2.27.0
