@@ -1,92 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796231153;
-	b=fPy0ao0UqIZxn2C/+dgAQ84IDZuq29y3o5hUdllIniAZhvbWJt2aUG0yegIHl3eCoRnp
-	 C5uZegstKAkdQUiyxdjjfY+TF4fxwODef349rBZORA/PzpH5S/dhnmfSiJv/N9mHyW5Dj
-	 FeXJwpBwF0021gHC1Fajn3Q0pfOOloFIUVBknco/OcAR6AP80rEUxpiZqBQlg+UMphtpo
-	 yQ3iqxPGopENSc4AhImrQLLyMD5Wy88SAS73FppAJ/GDNzNL9NFt37q45KFUtZiRZCzVY
-	 SVHmPq/MIZeWBGliUfXOdosUpkK4GPOKlXIZesws3SgR7ojxIJIJ6q/4BH/EvgUjvYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231153;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ghXLCL+wAsZDpND4kFRBa+j9D1H1nMJxRmJ4XxIh0cI=;
-	b=evMqxGHuv/5GsXY34Wjc/zvDM0svESC7tNCDU38CNUxnpy1E1LAoEC7flo3jtzlUJky1
-	 jpkbLNIWwZFr8DjnisQD7OiG/p8V5LTPnYBp/Mhj55fX8PmOLAu1BSiYHJk5zIIvaOeAp
-	 Ow43WscR+t5Ql0FQ+krFg0g6umlPVLLzJ9ygwp3rkH+9xiOHRcb0DDCNmd8qvAOcp/gOw
-	 /Q9VTmpeHwUYqodLXOeyD7O5LaSk4gXosxEumDRw0hzzxVSD9UmsyJSIbdPh8/YclIzWF
-	 rCvf35PlpZbQIIwhiZ8EQIDDs2RM4TGKM6o6ti4QZKEidiI1dhkzdH/Ia9MFHpuzJ0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BgkoUOO7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796231177;
+	b=ob+lxHM15qlPNfWgUefHpGgF5sdozsZ/l4QzIB7T2NaIGW+9fv79UC136QDBEiBHBkym
+	 5Q0iiY0wyrb9Q/MnewTnGd3Awvcw5XNJ2vmA5uaBdC6/OtZ3EjIE7Y2DKm+QlMMRwVrqY
+	 N/QgC+AsgB+zCndF/uqr/Pr8/5hC/z0MJcIFUD3qTA1Q0llgwm4qm9OwGV9ivsSXoNiDz
+	 Cv25ReSzct5eMDhnNYA/OwzRqCVDM0mnGwA+ZA2694/d184sXuFNtyk0GtSntVjsN8wta
+	 eo1wqUiIFfEnpRMCpCcT1sEb4HyjWJZxKDsZ5BtB+cTmqfKyuOyXVvYXyXqMRQp6yQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231177;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=bWffGETui37sRCD5qrvApu/kxGuh3WyPt+b8szKDLiw=;
+	b=JgVuT7UpT0fs6CjHNoGjdtGahGvFk2Vlo3QWqtMn9KYv049MLGEe/h0vTCLcg1LGqIQ/
+	 MQJRRGmqsUGPcM/AQIbQl0AZJ6lfhL6NJjaXlUAvCE8eJMR2lyzn/TGYsewhoLD938Hae
+	 lOyTX5DCzBq58L1lOoTZPpodJjg/N6PNCp1iyHHS/pV2HVbdWg9RG1nyY1eWwTujvT7dm
+	 Fvp4Q1UKP74ljKt70eoYXMzgENln5eJmR0JJe1p9ddX6570xsm3BLOXB6mKX4/ffrFLgA
+	 8AE2aND0lqyCCE9U5nfxgtAPzZaQMHnV/8U0MT5POeXoa6hcBmb9J/F8ivqpsvv4xng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qw/uu8N+";
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5646A606A327;
-	Wed,  2 Dec 2026 17:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5646A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC78E606A32C
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 17:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC78E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BgkoUOO7
-Received: from pengutronix.de (unknown [185.104.138.144])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C3755205BD5;
-	Wed, 02 Dec 2026 18:05:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796231146;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ghXLCL+wAsZDpND4kFRBa+j9D1H1nMJxRmJ4XxIh0cI=;
-	b=BgkoUOO7sxE0mk6A1wewWp72HPPyNuP2pHyhMwKtz5odyR+lEyxzfN4N8IGJEjvOJLdXH9
-	i0N27NCFKkSx3Wh/pPqU0bcD8EEzH4V/JCD1pG+DZwFORLzSsqbgWLSBjf6LI9oqRRNnXr
-	Yybtlf2IJBh3Skpi8gfCCB3XN5kI6PWcCnxucISOyttVdcJhjX3QonsPf+7TzbR6hE8fj2
-	cjBDkyqIpVX3vY4GWfAEHpAZWoZeEqnFV/prAhlfWxgVCaXXH6qGLXC/GRXtvgphvegYGn
-	7XsEz/3P/1tFhy4rf5uJFYiW859C3kxBvc8Isyb0QEzKC6yY1k1uVjKBVuRBQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796231146;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ghXLCL+wAsZDpND4kFRBa+j9D1H1nMJxRmJ4XxIh0cI=;
-	b=FFBNQEEOBT+isV1BvobPIU6gRjGySPb3OP1kyFsBh89yhdXg87Pku8Pg6hnBtnrgla7tJj
-	DzjFRRDAhRqvGIXjcYpG/An5+hBuH0LT1R8ZGEuYTWwqgHznTPTbeOxz8vj2sME7E2dYjf
-	0cKP+osOF961lXGlP6QcY53y/3GRZdT9iRZO3Onz4FGWRU8GhF19QCEWNI4nHiSc2m3c5m
-	snz2hOxpL2aFOVE6O3GfnarJleQWKdqS5Y4/qMNxiKZ5u62kNk/itCDq863HFIEWPlHgId
-	mfmICUmc0YtfD/cXOqIciCoS5h93DJ3tX/k4NvfT8NoWdx1F2/ZgmUOyvWE9/A==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796231146; a=rsa-sha256;
-	cv=none;
-	b=QG4tRbkqbfrtLC8u52+vcKT9jbuPJ/aosXE6VR1q3jFpj7pk0bIS8npRAgGhWO0UJvI+uF
-	L+w2Vxmfd8bDmTEJ8T82A/bRpk3Nxxk7C+MZr4FNJMuBAQiQ3m8WbYBRI6Pm0CcAuV3lEw
-	cXtQPzJT83NRKLsPksIMTgJWCIRBIRxI+f/u1TIs5D0UjYw2J8YVaNFXGgU2x1BuGBdjUx
-	HsHTKeYvrN3/6XevqZpDBNazU/LULnVVhLDH9pbbs1VqMORrWIdPtmtmsCr8Oj3vjbW/5b
-	yLM5Cv/a3tAbDgQYUvnFTEsAMlgfnTFQBtqzk8wJ5QqPB292GAgVQ48lMF0zqw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-From: Marc Kleine-Budde <mkl@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qw/uu8N+
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so20862028a12.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 09:06:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796231175; x=1796835975; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bWffGETui37sRCD5qrvApu/kxGuh3WyPt+b8szKDLiw=;
+        b=qw/uu8N+AU8y0uNKvlaZcUyWMCX7kVSpOXSvxhWHtjy3ey+ICCHm3kzlgadNiDc5OE
+         iy2nrKHUid8x6Hpg6pHe3PSr2uXFjlIYiPCpkY7ZvAfk0m1gW2+c42Agli0h1xQsdR2a
+         ez2CcX7E2FEkc5ymIr5Qzysk5BPknGrw4Rd8CWoT6//QWzECX7anJU7+C/Jrcb1dL62U
+         kF0DBW3pRXJ1UbtzyTSTl2ceQ6k6zJJllv9M7jm6/emeYorN8zhRyWzDTa/JfErXzOi+
+         33ROcr0r8lofSFy61hj/MX1Q1x6RrBnP1G9AdJOTcp6r5xqo86OCRdY9p+uhXi3MKdOd
+         56Jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796231175; x=1796835975;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bWffGETui37sRCD5qrvApu/kxGuh3WyPt+b8szKDLiw=;
+        b=L8wUqZNpyU2IPt//iVTSwLvKb4/g9zHerCChZiBqmW5tBApkVDtfgRKUnH3p8nlWSE
+         lQn2suzHcWRqM0Fh2Wge/BvLPbpmjrhaXyw69hYPxdBQd/M+cXdMhA/qjTz3YqanuTTy
+         CSRaqZO4ibs6JHfsheYE180U/Yz1HcdHOp8SZw1M4w3+7Tj0nF28WCtx04lbOyQrFeng
+         tUb1roySXi5rgkXw3ZFyN1EAJorZWQf4Ez+1mVbgjvS8WJYbzls4hmbsKTsHRiNbmSX2
+         tDZaimmFWBLJ5hjj8zdlwqpQxksFFjCPweYReUyhyBkAgQzJQPsBT7LeUYFmtN0sA8Uh
+         MLiA==
+X-Gm-Message-State: APuU4Z9gQwEF8cMEy/NU1SkYbINWB5byPanHjR9/0K04AfNUtyDvFrq2
+	FMA1/AY1Dkd/mAjQTwfGleCOx/eUHmIZJTJ+0w3t5rYajdRFC5FH/BY+D4RLgzxp
+X-Gm-Gg: AZFdTZfsOv6FJ499GoWr3jxdTQvx3fFHMvCljtggeN+ujq1RO/6W6hSTq8D9slTZ9Vk
+	fMrMt7nnxWXyTCmMEdHa1NGhClVk8suh1+EcKRX7EJHJzeua+Nj5KuW79Qiy5cK/U7c5QmEGKRx
+	rdRJSWVOl2l6ZYK/kx/kj0cwmXBjc3ek8KA4w2AqLJ5vn1APanu4sZRgOoCUbTxIDWGk1+4DQdX
+	2Pq/u17af2EU+fJ/R46m9HyL7pWi8ANEHcF3ZonIM38cYWqVyAisyPEQYz8QvI+n4BtcVoY60vm
+	ZOEbEFLG9YVEZXeAuUPq9J0hq0wDt1QpxJaAhkwLdcRH6HQIrGf3Vaw2CesZ92rPtbSfdL3hR2D
+	mLEloK5pZK1Eq9o5ilF8uTWWWt8TZPVXfeUkvid0mmS7oLTFkKqHVs4+KJtOsMrA1AJuAKRB2ME
+	OBGqpwPoO51lUlwo/HWl0573pmtJt8TA47yMKdKzSmtB+w55u11lCurWQUf2QRqx3YfwAg+UMY+
+	HKZ94+lGuH7ynKtyp4p1FLvdclUKsqH5+gq9jFBixSAm1KpGAl8uOsXEMh9yiJFhOT+sOpNiP4O
+	voAWjGmMgeknaZDtpQGPvZAzimBSYIvpIqiHkpjWg4QBRNlEufXa0tkqKNz1c19Lrpuhtx7OYEE
+	qEzp523sf6VvdjPaF6QlqcOg=
+X-Received: by 2002:aa7:c1d9:0:b0:6b5:8c80:d12d with SMTP id 4fb4d7f45d1cf-6ba37e87eefmr22449471a12.37.1796231174888;
+        Wed, 02 Dec 2026 09:06:14 -0800 (PST)
+Received: from WET-9YN9DY3.hms.se ([195.243.140.190])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370fa8a4sm16442169a12.21.2026.12.02.09.06.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:06:14 -0800 (PST)
+From: Savvas Etairidis <setairidis@gmail.com>
 To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	kernel@pengutronix.de,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>,
-	stable@vger.kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net] can: mcp251x: deliver the TX echo before RX frames of the same pass
-Date: Wed,  2 Dec 2026 17:59:06 +0100
-Message-ID: <20261202170513.2552933-2-mkl@pengutronix.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202170513.2552933-1-mkl@pengutronix.de>
-References: <20261202170513.2552933-1-mkl@pengutronix.de>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	saet@hms.se,
+	Andre Pribil <andpr@hms.se>,
+	Bela Scholtes <besc@hms.se>,
+	Michail Georgios Etairidis <miet@hms.se>
+Subject: [PATCH net] net: stmmac: hold the MDIO bus lock during the MAC soft reset
+Date: Wed,  2 Dec 2026 18:04:39 +0100
+Message-ID: <20261202170439.2911343-1-setairidis@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,134 +107,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+From: Savvas Etairidis <saet@hms.se>
 
-mcp251x_can_ist() hands the frames of both receive buffers to the stack
-first and returns the echo of a completed transmission only at the end
-of the pass. When our frame has completed and the peer's reply is
-already in a receive buffer, the reply reaches the stack before the echo
-of the frame it answers. The handler returned the echo first until
-commit bf66f3736a94 ("can: mcp251x: Move to threaded interrupts instead
-of workqueues.") moved the receive buffers to the front of the loop.
+The MAC soft reset in stmmac_init_dma_engine() stops the MDIO master.
+If an MDIO transaction is in flight at that moment, it is cut off in
+the middle of a frame. On a Realtek switch managed over MDIO (SMI),
+this was seen to store a value in the wrong register (0x00bb written to
+0x08a2) or leave the switch not answering.
 
-Since commit 4b7fe92c0690 ("can: isotp: add local echo tx processing for
-consecutive frames") can-isotp enters ISOTP_WAIT_FC only on the echo of
-the last consecutive frame of a block, and isotp_rcv_fc() ignores a flow
-control frame that arrives while the sender is still in ISOTP_SENDING.
-With a non-zero block size and a peer that answers quickly, the transfer
-stalls:
+Take the MDIO bus lock around the reset with stmmac_mdio_lock(), as
+dwmac-dwc-qos-eth already does for its pad calibration, so that no
+transaction can be running while the reset happens. Every MDIO
+transaction holds this lock for the whole frame.
 
-  bus                  mcp251x_can_ist()         can-isotp
-  CF 8 sent (TXIF)
-  FC in RXB0 (RX0IF)
-                       read CANINTF
-                       RX0: FC to the stack  ->  SENDING, FC ignored
-                       TX: echo to the stack ->  WAIT_FC
-                                                 FC timeout after 1 s
+On two boards, forced MAC resets triggered the corruption within 250
+resets without the lock. With the lock, 36000 forced resets caused
+none.
 
-Seen with an MCP2515 (SPI at 1 MHz, CAN at 500 kbit/s) on an RK3566
-board talking to an STM32 bootloader that answers each block of
-consecutive frames with a flow control frame (BS 8, STmin 5 ms). In
-candump on the gateway the flow control frame came 0.27 ms before the
-echo and the UDS download timed out. With this change, in the gateway's
-candump captures of 25 downloads, all 5225 flow control frames sent
-after a full block came after the echo of the frame they answer.
+stmmac_init_dma_engine() is only called from __stmmac_open() and
+stmmac_resume(), neither of which holds the bus lock.
 
-Return the echo whenever TXIF has been seen, before the receive buffers
-that follow: at the start of the pass, and again after the CANINTF
-re-read that follows RXB0, before RXB1. In the second case the frame in
-RXB0 was there before our frame completed and still goes first, while a
-reply that rolled over into RXB1 now comes after the echo. The MCP251x
-has no RX timestamps, so the bus order of a completed transmission and
-a frame received around the same time is unknown either way. A reply
-can only come after our frame; the cost is that an unrelated frame
-received just before it may now be delivered after the echo. The TX
-block at the end of the pass only wakes the queue.
+This patch was developed with the help of an AI coding assistant
+(Claude Code). It wrote the change and the changelog. I reviewed
+both and tested the fix on 6.6.162 hardware (36000 forced MAC resets
+with the lock, none failing).
 
-As a side effect, the echo of a completed frame is now also returned
-when the pass ends in bus-off with restart-ms 0, where the loop used to
-break out before the TX block.
-
-Fixes: bf66f3736a94 ("can: mcp251x: Move to threaded interrupts instead of workqueues.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
-Link: https://patch.msgid.link/20261128054815.1586-1-congthanh.ml.2509@gmail.com
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+Signed-off-by: Savvas Etairidis <saet@hms.se>
 ---
- drivers/net/can/spi/mcp251x.c | 36 +++++++++++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 8 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/can/spi/mcp251x.c b/drivers/net/can/spi/mcp251x.c
-index 0d0190ae094a..0acdab0cd0af 100644
---- a/drivers/net/can/spi/mcp251x.c
-+++ b/drivers/net/can/spi/mcp251x.c
-@@ -1067,6 +1067,18 @@ static void mcp251x_restart_work_handler(struct work_struct *ws)
- 	mutex_unlock(&priv->mcp_lock);
- }
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index a685ce4638f6..1011e08f20c8 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -3331,7 +3331,10 @@ static int stmmac_init_dma_engine(struct stmmac_priv *priv)
+ 	if (ret)
+ 		return ret;
  
-+static void mcp251x_tx_echo(struct mcp251x_priv *priv)
-+{
-+	struct net_device *net = priv->net;
-+
-+	if (!priv->tx_busy)
-+		return;
-+
-+	net->stats.tx_packets++;
-+	net->stats.tx_bytes += can_get_echo_skb(net, 0, NULL);
-+	priv->tx_busy = false;
-+}
-+
- static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
- {
- 	struct mcp251x_priv *priv = dev_id;
-@@ -1082,6 +1094,14 @@ static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
- 
- 		mcp251x_read_2regs(spi, CANINTF, &intf, &eflag);
- 
-+		/* Return the echo of a completed transmission before the
-+		 * frames received in this pass. Without RX timestamps their
-+		 * bus order is unknown, but a reply to our frame, such as an
-+		 * ISO-TP flow control frame, can only follow it.
-+		 */
-+		if (intf & CANINTF_TX)
-+			mcp251x_tx_echo(priv);
-+
- 		/* receive buffer 0 */
- 		if (intf & CANINTF_RX0IF) {
- 			mcp251x_hw_rx(spi, 0);
-@@ -1105,6 +1125,12 @@ static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
- 			}
- 		}
- 
-+		/* Our frame may have completed while RXB0 was read, with the
-+		 * reply rolled over into RXB1.
-+		 */
-+		if (intf & CANINTF_TX)
-+			mcp251x_tx_echo(priv);
-+
- 		/* receive buffer 1 */
- 		if (intf & CANINTF_RX1IF) {
- 			mcp251x_hw_rx(spi, 1);
-@@ -1196,15 +1222,9 @@ static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
- 		if (intf == 0)
- 			break;
- 
--		if (intf & CANINTF_TX) {
--			if (priv->tx_busy) {
--				net->stats.tx_packets++;
--				net->stats.tx_bytes += can_get_echo_skb(net, 0,
--									NULL);
--				priv->tx_busy = false;
--			}
-+		/* the echo has already been returned above */
-+		if (intf & CANINTF_TX)
- 			netif_wake_queue(net);
--		}
- 	}
- 	mutex_unlock(&priv->mcp_lock);
- 	return IRQ_HANDLED;
-
-base-commit: c1c39137dcc3134010566ff29a81c93124efa539
++	/* The soft reset stops the MDIO master, so keep the bus idle. */
++	stmmac_mdio_lock(priv);
+ 	ret = stmmac_reset(priv);
++	stmmac_mdio_unlock(priv);
+ 	if (ret) {
+ 		netdev_err(priv->dev, "Failed to reset the dma\n");
+ 		return ret;
 -- 
-2.53.0
+2.56.1
 
