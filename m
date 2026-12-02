@@ -1,65 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186530;
-	b=AuvRclK640vqE2z5Ic5OgI9Hy8Lv6s/h9+bUP7BatayY9nyz+L0bXNYg07OYD63Gs7T0
-	 jNHi3s44KOCyLIXC6x7IJ/I4sO9ze7C37zq362x1TwjT/KRoOMKeUx5v+79izYcS+mbV7
-	 JMwavD30mwwIJkCrMmjYQJaQrerpiloGIrPkPoAsfPChmS/5UIt+7eWyUhbrh0UJtjTPg
-	 e5sHwrxUMT3hqevZJgXc8E47IPJezrEB0emyyoTKRqFwSWN3V8xwf7qE/Q4Azt6EGBECj
-	 Xtaa/NgAvcU/J2Eie5Lsxnb/ekhXMwFhjhgI4ZoaocVfo0XglCVYR9UmBZFycMiNv5A==
+	t=1796186958;
+	b=4yjCjtC/Z6GZV6RRucd6r7RMfBFuox9jziyqzgRLpmAyGwEmF9PBq+cIiZDvoMZqyCK0
+	 QMOVPsqYo+sU+CJ8creMR7mDea3J+fnYmk2PKz0Nyl/CF36XmnBXda0n3CXO8kvMZd1l2
+	 yYeKo5a3GiXfSvoexB0gXpgQAtbdHFkjTFUsAmnkUrWq5k9Wt2WZy241/Kj/PW9XSVOgQ
+	 NcaPCALutZFzA6m7LJsrt4D4SO/IP1I+g57aHLjC6ojZrh/zU5IsY7JHfXRGIh0hBY8FS
+	 RvGFOd7dgcsUxbweCAxfklG5hR3RVIBFtjaVRS2a/FMmfm94W/+4+JQTJMuGQx+lbRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186530;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JKMTYYq6Ts9mGEUBeI35H/HAI/4rS4M6Y0gwBHrJfg4=;
-	b=4P7KjBntWSbtJy7sx5PAbm5vFYC840bPZXyQPPfK/5hg6V20hljtisfi2H8X1bAA2/AC
-	 Qslbu1DF5nFGkjb/8OiWXpum/ihbpadQpiIs8ps6Jz1kIa5rokXXBRVT8cyg54elS6Clk
-	 YXY2nbSR+jPCv/U0WrzifMjJtUXwstLY3kIRzT3dRGRL2TlR0KYHluCNMjdRjG8iEqHTH
-	 AunNcLbFP9j9QRRZE/twbYz8UdsFvqeOvP6KT+rHDWOVM0bVXcFouoF/Gi58VCG9QuxC6
-	 gxmMO4XZ+cLc4l7QVoHaB7VUkXdewmXQ12oun4+lsedk/B3kaXcN9ZOTNpIqvUR1E8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186958;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=pHnfkxOPzY1u/hrQQr/efzkqNw/LtMaK6XvpkUFhj7Y=;
+	b=oAZmky8KSkEqj+MoMfmYZgcMNYHHf58+81GEQhdyaVg46OoeNH57yMDascwXgzc+M+yf
+	 +/1I4thsEoRFXz7Xqd42+SFiP/qgaGb3gqG1iUHXPn/LQMsbCFiYJoXR5qjFsDvp4VhZ+
+	 s18S55M55JY6Y/+SFftowZHrzxfW+n51MEAJJDPCv+r2zbDlMydfNbkre8dzyh4u9otTD
+	 C/AHv1vffJsXWOQjYyYgwrCmrmLYteoRcWUl/iA6LONIkf9PHXbTrNz00/67efWYNYbcN
+	 4ltb5ad5TCcS1/o39ylEL8RS91ju730mPF2CHqNr2HT/qGvXA6fftX/J+qqqGShXL7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=e7fbPvi5;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 357E6606A31A;
-	Wed,  2 Dec 2026 04:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357E6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFWvQwhB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C48606A31A;
+	Wed,  2 Dec 2026 04:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=e7fbPvi5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=e7fbPvi5rAI3UB2PfhabjVAC5sECmq+WcIyEwG7L2Zl7vf/w/yIk08/vP2yLxES3pmj6SVpNLvJMR
-	 Rqf4XjR9/WnbTi2f/iCCwLwePuurFl7KKb4SSyB0FCLd0VIYfBkVucLRDwL9Q7T52XPKw0gHFKctj8
-	 7c4wtkucsFNEGJg0=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b0fa195d41-91e21;
-	Wed, 02 Dec 2026 12:42:05 +0800 (CST)
-X-RM-TRANSID:2ee96b0fa195d41-91e21
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b0fa19cef7-37ad3;
-	Wed, 02 Dec 2026 12:42:05 +0800 (CST)
-X-RM-TRANSID:2ee46b0fa19cef7-37ad3
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Wei Liu <wei.liu@kernel.org>,
-	Paul Durrant <paul@xen.org>
-Cc: xen-devel@lists.xenproject.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next] xen-netback: size the queue name for multi-digit ids
-Date: Wed,  2 Dec 2026 12:42:03 +0800
-Message-ID: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFWvQwhB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1C71F000C1;
+	Wed,  2 Dec 2026 04:49:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796186957;
+	bh=pHnfkxOPzY1u/hrQQr/efzkqNw/LtMaK6XvpkUFhj7Y=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=jFWvQwhBXsiklQq05jTKcFO8qNFmeMkKyxx6lC0HK0nLxExb5douTgOcwzrt/XpOY
+	 GaQtx71mChCZaTnD2M4dzdSo8yOGR6NtU+1w0d6Uzm5b2HellDoAp0JDvGEtNrudX1
+	 tlcAn+S9qoBgGOOj5UGXOIU1/Mp8cZ6zz9pbyhoQ18tUOEHiJ4+jSnUPXn30FkK6MQ
+	 5UbS+lGjvyc/V7wizckP3t8TRujzcabfDMJ8WZjWos/8gFqO2JR5Xl/0gW0hGh9HzN
+	 ZsrSdAtuHxd/owQxs4lu2TdmNTxJ/4/tKKh7FNvRK0uumdcvki6TGXFcV7/uHG+qcx
+	 v5+T8mpAMc+MA==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,53 +49,162 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v7 1/2] bus: mhi: pci_generic: add Rolling Wireless
+ RW135R-GL and RW151 support
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Wanquan Zhong <zwq2226404116@163.com>, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, 
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>
+In-Reply-To: <CAFEp6-3qmEu7CToPu6A9=DeVRSfTF0qmw2Ki+CYmJ4gvpzOVWw@mail.gmail.com>
+References: <cover.1794905977.git.zwq2226404116@163.com>
+ <7a9617af129fac54b3a2575e39a006c57854142e.1794905977.git.zwq2226404116@163.com>
+ <CAFEp6-3qmEu7CToPu6A9=DeVRSfTF0qmw2Ki+CYmJ4gvpzOVWw@mail.gmail.com>
+Date: Wed, 02 Dec 2026 10:19:09 +0530
+Message-Id: <179618694970.121678.6815168532691027919.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5449;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=Zb9vU1r0D5JsCfkiFPRutCLjpo0YqkZgasE1y27+fSc=;
+ b=owGbwMvMwMUYOl/w2b+J574ynlZLYsjmX+zx0Nsl4nO236ymldozGGa+vpX5wUJ3sqBpyHEzl
+ bj2Xf7NnYzGLAyMXAyyYoos6UudtRo9Tt9YEqE+HWYQKxPIFAYuTgGYyNQGDoZJ2S8rlE5WzzQ2
+ +rA7+tKDV/cXlZ4WnhfOHG1k194yv3WPl6zWEfZ1q389rt/Nrp+dobbziLpSQkb6tj7J3DjJGw4
+ ujf+9dRwfGGzzzQywu9PyVKVien0Gd3HDMuNj6ux12c5fL/a1hM8IMlhV+caTreOw78n5dxYsFX
+ DJT4/lsnaZZP42MLl29hbOvEzd87WzFVwtleoPW5T++qFTz6ny5e4+y4/vQ8Nqf1++WZCt3cGQt
+ /dF5FHpDL77W5M+HOr0TEz4k+AksqLtws5Tgu2/mwXyQ89tL483uFDzksXp6R6HrfHzo7bu9tbO
+ cmW9/PXqRe/sy94hF6sajHjSJFTat9949Cr5xunCoylNAA==
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-xenvif_connect() names each queue with
+On 2026-11-17 14:03 +0100, Loic Poulain wrote:
+> On Tue, Nov 17, 2026 at 10:14 AM Wanquan Zhong <zwq2226404116@163.com> wrote:
+> >
+> > Add MHI PCIe device configuration for Rolling Wireless modules:
+> >
+> > - RW135R-GL (Qualcomm sdx35): SAHARA, DIAG, MBIM, DUN, FIREHOSE, ADB,
+> >   NMEA and IP_HW0
+> > - RW151 (Qualcomm sdx75): MBIM-based config for most SKUs
+> > - RW151 SP (2099:1502): QMI on channels 14/15 instead of MBIM
+> >
+> > Register PCI_DEVICE_SUB entries per chipset:
+> >
+> > - RW135R-GL on QCOM 0x011a (sdx35): sub-vendor 0x2099, sub-device
+> >   0x1300/0x1301
+> > - RW151 on QCOM 0x0309 (sdx75): sub-vendor 0x2099, sub-device
+> >   0x1500/0x1501/0x1502; HP OEM sub-vendor 0x103c, sub-device
+> >   0x8fb8/0x8fb4
+> >
+> > Use Rolling-specific EDL firmware paths under qcom/sdx35/rolling/ and
+> > qcom/sdx75/rolling/.
+> >
+> > Tested suspend-to-RAM (mem) on Rolling RW135R-GL and RW151 hardware: MHI
+> > resumes cleanly and MBIM/wwan function after wake. Hibernate (disk) could
+> > not be tested on this platform (/sys/power/state lacks "disk", ENODEV).
+> >
+> > Tested-on: Rolling RW135R-GL hardware (MHI probe, MBIM, DIAG, ADB,
+> > suspend-to-RAM)
+> > Tested-on: Rolling RW151 hardware (MHI probe, MBIM, DIAG, ADB,
+> > suspend-to-RAM)
+> >
+> > Signed-off-by: Wanquan Zhong <zwq2226404116@163.com>
+> > ---
+> > Changes in v7:
+> > - Standalone series on mhi-next (v6 not merged); includes full v6 content
+> > - Add mhi_rolling_rw151_sp_* for 2099:1502 (QMI instead of MBIM)
+> >
+> > Changes in v6:
+> > - Full RW135R/RW151 channel config and PCI IDs; no_m3 dropped; MBIM ring 32
+> >
+> >  drivers/bus/mhi/host/pci_generic.c | 152 +++++++++++++++++++++++++++++
+> >  1 file changed, 152 insertions(+)
+> >
+> > diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
+> > index b636e2c23b4d..ce9a1205c2e9 100644
+> > --- a/drivers/bus/mhi/host/pci_generic.c
+> > +++ b/drivers/bus/mhi/host/pci_generic.c
+> > @@ -948,6 +948,137 @@ static const struct mhi_pci_dev_info mhi_netprisma_fcun69_info = {
+> >         .sideband_wake = true,
+> >  };
+> >
+> > +static const struct mhi_channel_config mhi_rolling_rw135r_channels[] = {
+> > +       MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
+> > +       MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
+> > +       MHI_CHANNEL_CONFIG_UL(12, "MBIM", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL(13, "MBIM", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
+> > +       MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
+> > +};
+> > +
+> > +static struct mhi_event_config mhi_rolling_rw135r_events[] = {
+> > +       MHI_EVENT_CONFIG_CTRL(0, 128),
+> > +       MHI_EVENT_CONFIG_DATA(1, 128),
+> > +       MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
+> > +       MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
+> > +};
+> > +
+> > +static const struct mhi_controller_config modem_rolling_rw135r_config = {
+> > +       .max_channels = 128,
+> > +       .timeout_ms = 8000,
+> > +       .num_channels = ARRAY_SIZE(mhi_rolling_rw135r_channels),
+> > +       .ch_cfg = mhi_rolling_rw135r_channels,
+> > +       .num_events = ARRAY_SIZE(mhi_rolling_rw135r_events),
+> > +       .event_cfg = mhi_rolling_rw135r_events,
+> > +};
+> > +
+> > +static const struct mhi_pci_dev_info mhi_rolling_rw135r_info = {
+> > +       .name = "rolling-rw135r",
+> > +       .edl = "qcom/sdx35/rolling/prog_firehose_ddr.elf",
+> > +       .config = &modem_rolling_rw135r_config,
+> > +       .bar_num = MHI_PCI_DEFAULT_BAR_NUM,
+> > +       .dma_data_width = 32,
+> > +       .mru_default = 32768,
+> > +       .sideband_wake = false,
+> > +       .edl_trigger = true,
+> > +};
+> > +
+> > +static const struct mhi_channel_config mhi_rolling_rw151_channels[] = {
+> > +       MHI_CHANNEL_CONFIG_UL_SBL(2, "SAHARA", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL_SBL(3, "SAHARA", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL(4, "DIAG", 64, 1),
+> > +       MHI_CHANNEL_CONFIG_DL(5, "DIAG", 64, 1),
+> > +       MHI_CHANNEL_CONFIG_UL(12, "MBIM", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL(13, "MBIM", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL(32, "DUN", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL(33, "DUN", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL_FP(34, "FIREHOSE", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL(36, "ADB", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL(37, "ADB", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_UL(60, "NMEA", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_DL(61, "NMEA", 32, 0),
+> > +       MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 2),
+> > +       MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 3),
+> > +};
+> 
+> mhi_rolling_rw135r_channels[] and mhi_rolling_rw151_channels[] are
+> identical? why duplicating them? same for event configs.
+> 
 
-	snprintf(queue->name, sizeof(queue->name), "%s-q%u",
-		 be->vif->dev->name, queue->id);
+Fair question. Please fix it up and send next version.
 
-QUEUE_NAME_SIZE is IFNAMSIZ + 5, which has room for a three digit queue
-id.  The interface name can be 15 characters and %u can print ten
-digits, so the format can produce 28 bytes including the terminator into
-a 21 byte buffer.  gcc notices this in a W=1 build, and CONFIG_WERROR
-turns it into a build failure:
-
-  drivers/net/xen-netback/xenbus.c:783:65: error: '%u' directive output
-    may be truncated writing between 1 and 10 bytes into a region of
-    size between 4 and 19 [-Werror=format-truncation=]
-
-The id is bounded by the multi-queue-num-queues value that the guest
-requests, which xen-netback validates against the max_queues module
-parameter, but gcc analyses the full range of %u.
-
-Size the buffer for what the format allows: IFNAMSIZ + 12 covers the 15
-character interface name, "-q", ten digits and the terminator, and
-IRQ_NAME_SIZE, which derives from it, still fits the "-tx" and "-rx"
-suffixes.
-
-No functional change for the default configuration.
-
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/r/202606111107.k8nf2OCl-lkp@intel.com/
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
- drivers/net/xen-netback/common.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/xen-netback/common.h b/drivers/net/xen-netback/common.h
-index 17421da13..b12fbb19a 100644
---- a/drivers/net/xen-netback/common.h
-+++ b/drivers/net/xen-netback/common.h
-@@ -98,7 +98,7 @@ struct xenvif_rx_meta {
- #define XEN_NETBK_LEGACY_SLOTS_MAX XEN_NETIF_NR_SLOTS_MIN
- 
- /* Queue name is interface name with "-qNNN" appended */
--#define QUEUE_NAME_SIZE (IFNAMSIZ + 5)
-+#define QUEUE_NAME_SIZE (IFNAMSIZ + 12)
- 
- /* IRQ name is queue name with "-tx" or "-rx" appended */
- #define IRQ_NAME_SIZE (QUEUE_NAME_SIZE + 3)
+- Mani
 
 
