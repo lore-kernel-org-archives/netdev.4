@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205524;
-	b=dsmbt4ihwPd9XBJmziTopzLZP0BUEOJ5RLTELJKc6qS54znj+OpFqKhQHz89oxs45Lo8
-	 ygbO2Ji7QUx04sw158FhtTpFkmAFvkeOSnJZSxbjGifqwVLhWESWIk8Ruj6/LNzgRt97A
-	 gzLTen+Jy/HaUCKyeVFgHOKQGeIC/gYPxfIxNbVCvVwiXWz4p4Svn1L7GjCzzGXmLRUV+
-	 KsLkhwlw6Mf6/rnzHnsUnmXONo9Ar+Mhf0kHQfjqM3jXITI0gqUSDJ9NA55g1S9y22EKV
-	 KNdnRZM2IeuFMuuE1j30I14gQNdwiNriYCVTUCGFse6/DykB/+8L7Opayd60L4sCuDA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205524;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=S9nFijlCPR0S4rTZQ9glqz2XmLU7ac9xX26Lc3g3jKU=;
-	b=Pw6++hFRjYse35l8zkL4HvzKsH0EiMKTUAKlc6pZgCcCKFRy9SohaIJIV4MYsLzMzqVH
-	 ZDpWdr7r6OoueMaBMD36Ws6UARcQHZlfvgHOPTnHnP2qC8Thy36lZ6O2zpN8SSL4TqEQq
-	 4EJ8nX31+Y8YLvV0tmYs6pL6Ic1oILSXsuaIBo2Ua+96sxWbheuPKpdQE5gQSBYZyb6Ax
-	 IfWFJiBjyg9zzDjigTHQ8eUFmOu2+LxV8Ik2N74FHwoEk1hT2RF8JUeQSHjCuyPwQmVdY
-	 AG82yy56Lx6JTjmjcd9f+PTN6ql+qJEIc6RrRh3HW9QXaVT7EopZ8Hsl1TO+ixdRzrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FT5FQqdT;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796205607;
+	b=3J8y5mVFVtjbosKnqrBp6uRNRyK8Lu38vYvRGpVgG7zcIqLW0izROCyMzYscEFwXUNCJ
+	 HaThlmDd0oYXGusZ1GYMbKJvqN6jw34cSa5+AHMevhwZ6739naW5JCOMRB7KmR2SkKdDs
+	 DleqkIZ9G1QrX6G+l30WshtLYj3xLfsc+jPbm2ntl779MSkXcEIB/HZk7Gzcl6VnPtZfr
+	 EJoAdNbOPm5o5exuv8SAk/QmSuC5bHoG6WgoBNtb4gQDghcyRZ6IZeEW+FTEz72mXmElq
+	 svIRuR1IU4lrSQncXe0Ho5dgFFdrmi0EAxR4xuoCSokW+3KuEPONSOqw/MkA+S9Uceg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205607;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+1yJKXfIDwLvP1UBsYWc5y+URSlR79b80PTrPUP/Mu0=;
+	b=vKjZ/SIViULO80cuFjuwN6eGOD0WnfSUpDfGkbyr6cdjZr6Ble3oq2mAYT0spYztc5Vh
+	 12rUhz5a/s1l7kWsUcPqvpCMjbXBHU2DzxD2CAszHGJxIq1ylj26yGzMZymTEKXh7unV6
+	 ht67V6Jawein5Hu2iyKEKvFCXuGeae2PIvS9xjXL+kiRLGH3xj9FERF125BG8LkxG5DRt
+	 JpOvpx4dxmS02pWi4ocEXkMAcOTqpOmU8st/3nK1Gkl/HJlmQSFirHlDDzk7Iv2IZse8i
+	 EpRgQysocwsWvTAMuYTWk/IwaXZ2+cbf42DZ4dbo0OExCNShPRB8Y8bIlZpq8Zuj+Lw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azfhX7W0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164D9606A32D
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 10:00:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azfhX7W0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796205606;
+	b=gqd/bNGVdg6BqK8BaiwC81DCOHWakP2swOCULLu10lZYXt5EZ9c6MQmv2XiyCJQ6GZqG
+	 Nfv0y/j8vvFt2Wu3Nf55d45Ekn0veyX+9z7sjqPY0+aBHJx7VMpkZ6Vs+woym5AsOxJY1
+	 DgiwzbMXkv1q+mKWJj8+0CGbbRiNO9678gHgV1xHLMLeXM6oirPfhjWeAqyM/eI74PCYw
+	 INi4FRRRKWzA9oVryKrUtllc1SLieVDDjvAexJ0NddoCRJbsktb21OVMsjAb/d4Z1/4qb
+	 3Q7vYYvg7EOeZNbrxjSGwOIn+blSX8eA6Xm+VGox649xgyi3uzNPEbrmGF769HZkXZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796205606;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+1yJKXfIDwLvP1UBsYWc5y+URSlR79b80PTrPUP/Mu0=;
+	b=g8rjpUmHC/xM1P4HogcCAzJ4Cs+hgc9Zl7EKm8Ioa2nQFDOf53mBuRMwrTIcgFzDDB5A
+	 +wE2IKvtY3kiNcfEZU0ohKIzyFU9Pyp9erv9iWpv3pE3fvZaiwk/fW5+qmw/LGnzccGHr
+	 EQfeUGx2yyvxldrZ5xQJct7d+BS1IVP/3Wq9un+ywNNxY9KomjMecOqh120NW3svLzhGP
+	 eAjxy2kaBj5aAIQdpZATURkYzMuwH/9Xu5GxTcgYoa84TaFSYPdDl5VPLKNOdeDu6YkMO
+	 7SBk56oWo/YD3Ns+8b2ZRx2V3c5XESDdT7Jshhno3eStWdT0s7dsTEVP7S5XFlErE5A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83EA4606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:58:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83EA4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FT5FQqdT
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so2255053666b.2
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:58:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205523; x=1796810323; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S9nFijlCPR0S4rTZQ9glqz2XmLU7ac9xX26Lc3g3jKU=;
-        b=FT5FQqdT54X2x5ltwUGKnTzv8ddKHPgKrxV25U9//L7NnRQVoRib3OCcjRBs6XY4dQ
-         GkshjgjWMNpqabeyaQ5zDJ/iMkT+m21kUoYf2yah3PXxEa50EPGJPnPM8DUxQgCzvfvK
-         l5AevlwCdZT47dd3+Vvg2+zKMGEIUiPY2bzTVPsdpxh9XYu3nZrrvBwf7dHt0WSpNVg1
-         8jlOs+qERiLEB0rHdNUVHygMACq0jhpDUJK+h/Px2+XRRvEzL0SCpH0tRjdnNwhnNhbZ
-         y5OKfVgJr+cjqSVE9iZbPqSexqqK1PnXrbyU7iNqd7cPBvrlenjpM81bkiXuJtZMPghF
-         sRfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205523; x=1796810323;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S9nFijlCPR0S4rTZQ9glqz2XmLU7ac9xX26Lc3g3jKU=;
-        b=vrEPqdsPVAmmBH4HdcXLCG/DAog6xZk7yfcuIRGd0TOBcieJ+E1T6Le+uXml6aiogJ
-         FUfGxMKOLyx1DFZAHJB00p+Vy800yg3Sa97Sx2GZdE4/ToqPKcEzpOISAUJiQrBiZ+Yc
-         kRZESQu9ftLmydAo3wW1eUCBQHUQsRFtrQqyp8m2E9sVxpGF/JR+jisYDF9vIcVITPNs
-         Y35olTvMkd5eAT0Dnkn3n/2VPGOvni3Bgxy/AGb2vBxqfTF9bjD+27WUzk8axKUbzDL7
-         hjySqhkHM9Zzz/F3c4YumU0PET0AyWoyboYWRLIKCx7ibrTdx6ZU76+tV9jRA8pzmO8U
-         RlJg==
-X-Gm-Message-State: APuU4Z8MxnxKru/Gq6RHRT62R0Xessqr7u6+CbD3HynGYijDSb4rCfig
-	K7St5Ji/lBeR68EdaVMQAK/5nYDPRl1DT2J5BTZ9UFt57xoq4Q2L7ncDBWhJx557
-X-Gm-Gg: AZFdTZfAW+MKsjWqIfZIJEsvjaJzzrvNOKcnt7SvpyZ3M/Pz2S40Qkg7cG/kzU9hiBj
-	P19V/F9a6mng1QIil83k1RxczK+XEu/80iqTDOO6UTxZ/Fhxf1Z17nfRKG9uf62hPdhb8UOP/ac
-	wJv9d8dOuEjwP/xOsHZMc23Mg4etFXl4XfyL4x22SCvApkA32FrSdg4FBYEn7+gQweMoT8jmCKC
-	N4bAkdnhSaZUtpaYgJZej7U8j8T0daEOu3IzI+aI2c0GwTbpWWlU0Qe0pVDOQAbFfdxKMWjRfdt
-	Hmh1ADyO+XAecgBUOo0WAqvnqSO776ZWpruSwojEQTSQudUPEVbxtlQ9qjufERRMN387jKl4Nsa
-	KZMfB2TrGZveB2/R+BhvtLnbQqFYN34hNeBBf9n495DEkJSJjsCiJhyxn/VmKHsjvtQbqWke4nN
-	piVYDRANA2MwBuPq8GbEsvonxNhO5rnmuSBT7Q9S8cb2kx98jF6XE1W0Au+Wdwcx6+PVyYbn7uC
-	YEcEAB/oKUjjT/8locw0fY9ltgSNiWBkpxy5G1ucehME2qyMLBKo4bRKo6Jd2ExBMdKmEx9fXOR
-	lveC6T/ORlK0JFtFdsnukwI0Pfo1K+DABDnAdk73
-X-Received: by 2002:a17:906:6718:b0:c16:4e5:944a with SMTP id a640c23a62f3a-c513ab0845cmr2239506366b.21.1796205522919;
-        Wed, 02 Dec 2026 01:58:42 -0800 (PST)
-Received: from kordpc.lan ([2a13:e746:396c:c600::8f9])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8db37sm1322295966b.35.2026.12.02.01.58.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:58:42 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH net] net: dsa: bcm_sf2: don't warn when BCM4908 port 7 is not used
-Date: Wed,  2 Dec 2026 10:58:35 +0100
-Message-ID: <20261202095743.157195-1-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id B5E8D1F00899;
+	Wed,  2 Dec 2026 09:59:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796205606;
+	bh=+1yJKXfIDwLvP1UBsYWc5y+URSlR79b80PTrPUP/Mu0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=azfhX7W0ui+351SUThKzju8e77J37xi0Y0IqxdW2mXnNwcCfOTo5jPipnhhhjZ28e
+	 psA7bDHmy4GECpmD9RRBXMnyxTwRiLsK5/j/sK4bPerSOEWDIEprGfwHRooHTC2Hyw
+	 0qWUqyt9x4MCeKkt/rl54GhRRzP+8vducUv4S/NWprepITqeTFhWh63HvptBiaU2kx
+	 DpyKXm0T5/fjvVn+IdMzMRieWBZnHdM/pl72s9YjvW6aHpR+kXDDHVj5BhuYPEMmJj
+	 YFOVVfABFHmZnKPM3t/uPFQ0z8geVPDu0OX0EbNU94WNrK4vB4QAd8N+RkgjQmAUkl
+	 M7x8UvitPXh8A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 172584F364;
+	Wed,  2 Dec 2026 09:59:45 +0000 (UTC)
+From: Amir Hosseini via B4 Relay <devnull+me.amir.fyi@kernel.org>
+Date: Wed, 02 Dec 2026 09:59:43 +0000
+Subject: [PATCH v2] mm/mm_init: don't shrink large system hash tables below
+ low_limit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -100,53 +83,130 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-mm-hash-low-limit-v2-1-44a8d2426acd@amir.fyi>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7RjaGtu48h6GxViKHUOBtIgSw
+ t0tuHf5kvffXyC5yC7BpVgguokT910GeSjAeuoeDrnODLKUZyGkwhDQU/LY9m9sOfCISpOik7b
+ a1gLyboiu4c/evFU/Tq/709lxC22G5zT2cd5PJ7F5//qTQIGGTKmIDFldXilwPDYzQ7Wu6xcii
+ i5TwwAAAA==
+X-Change-ID: 20261123-mm-hash-low-limit-37a3a47c7cd1
+To: Mike Rapoport <rppt@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Eric Dumazet <edumazet@kernel.org>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
+ Christian Brauner <brauner@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
+ linux-mm@kvack.org, netdev@vger.kernel.org, Amir Hosseini <me@amir.fyi>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796205584; l=3981;
+ i=me@amir.fyi; s=archbox; h=from:subject:message-id;
+ bh=uROSNLpJ4djfqpCSO7dXIrwm4BjpZrlrzBkvx41N+No=;
+ b=ZYr0DN3qsJQbCXdSGxKI8mqsvU8Mdx451F96WFUaUzg9l+2QxH0voqli0VllO78ZhFTnxq1w+
+ r4TDagPQByGBIQFbtsWXzXPP2QWPV+4OxSXGdrt6RVcA4pbVkL595Z9
+X-Developer-Key: i=me@amir.fyi; a=ed25519;
+ pk=YmuzvXl0k+J8pTqIG0kjwtCeJ1ggyIgBHm2jFmzNbeU=
+X-Endpoint-Received: by B4 Relay for me@amir.fyi/archbox with auth_id=1620
+X-Original-From: Amir Hosseini <me@amir.fyi>
+Reply-To: me@amir.fyi
+Content-Transfer-Encoding: 7bit
 
-bcm_sf2_crossbar_setup() connects port 7 of the BCM4908 switch to the
-internal GPHY4 or to the RGMII pins, depending on the port's mode, and
-warns "Invalid port mode" otherwise. A device tree that does not use
-port 7, such as bcm94908.dts, leaves that mode at PHY_INTERFACE_MODE_NA,
-so bcm_sf2_crossbar_setup() hits the WARN on every call, from
-bcm_sf2_sw_probe() and from bcm_sf2_sw_resume(), although nothing is
-wrong.
+From: Amir Hosseini <me@amir.fyi>
 
-Return before setting up the port 7 route when port 7 has no mode. The
-function did not write the register in that case before either, so
-only the warning goes away. A port 7 node without a valid phy-mode is
-treated the same way. A port 7 with a mode that the crossbar code does
-not handle still warns.
+alloc_large_system_hash() takes a low_limit, the smallest table the
+caller can work with. But when an allocation fails, it keeps halving
+the table and never looks at low_limit.
 
-Fixes: a9349f08ec6c ("net: dsa: bcm_sf2: setup BCM4908 internal crossbar")
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+UDP and TCP both depend on that limit. Commit 31fe62b95866 ("mm: add a
+low limit to alloc_large_system_hash") added it for UDP and dropped
+UDP's own size check. So if the UDP table comes out too small, bind()
+to port 0 overflows a bitmap on the stack. TCP's table_perturb always
+uses its full size, and the first connect() writes past its end.
+
+This only happens when an allocation fails at boot, for example when
+most memory was reserved for HugeTLB pages. It's rare.
+
+Stop halving at low_limit. If the allocation still fails, the kernel
+panics with "Failed to allocate <name> hash table". It already does
+that when the smallest table it tries can't be allocated. A panic at
+boot is better than memory corruption later on.
+
+Callers that pass a low_limit of 0 see no change. The others now panic
+in this case, instead of getting a smaller table than they asked for.
+
+I tested this in a single node QEMU guest with KASAN, by making the UDP
+and table_perturb allocations fail. Without the patch, both tables
+shrank and KASAN reported out-of-bounds writes. With it, the boot stops
+with the panic.
+
+Fixes: 31fe62b95866 ("mm: add a low limit to alloc_large_system_hash")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Amir Hosseini <me@amir.fyi>
 ---
-Tested on a TP-Link Archer AX6000 v1 with OpenWrt and Linux 6.18.55,
-whose bcm_sf2_crossbar_setup() is the one in net, and a device tree
-without port 7. Without this patch the boot log has the warning twice,
-once in each of the two calls of bcm_sf2_sw_probe(); with it there is
-none. In both cases the four LAN ports registered, and TCP between the
-router and a host on lan1, the only port with a link, ran at 941 Mbit/s
-in both directions. Resume was not tested.
+For UDP I used a test-only hack that fails its allocation above order 0.
+The table ended up with 64 slots, and KASAN caught a stack-out-of-bounds
+write in udp_lib_lport_inuse(). For table_perturb, plain fail_page_alloc
+was enough. The table got halved and the kernel crashed on the first
+connect().
 
- drivers/net/dsa/bcm_sf2.c | 4 ++++
- 1 file changed, 4 insertions(+)
+table_perturb also has its own fix in net, which falls back to vmalloc
+[1]. Neither patch depends on the other.
 
-diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
-index cbaa5de9b107..f30cedb9ec73 100644
---- a/drivers/net/dsa/bcm_sf2.c
-+++ b/drivers/net/dsa/bcm_sf2.c
-@@ -518,6 +518,10 @@ static void bcm_sf2_crossbar_setup(struct bcm_sf2_priv *priv)
- 	reg = reg_readl(priv, REG_CROSSBAR);
- 	switch (priv->type) {
- 	case BCM4908_DEVICE_ID:
-+		/* Nothing to route when the device tree does not use port 7 */
-+		if (priv->port_sts[7].mode == PHY_INTERFACE_MODE_NA)
-+			return;
-+
- 		shift = CROSSBAR_BCM4908_INT_P7 * priv->num_crossbar_ext_bits;
- 		reg &= ~(mask << shift);
- 		if (0) /* FIXME */
+[1] https://lore.kernel.org/all/20261201-tcp-perturb-kvmalloc-v1-1-deee7c745fa3@amir.fyi/
+---
+Changes in v2:
+- Only stop halving at low_limit, drop the vmalloc_huge() fallback (Mike)
+- Rewrite the changelog, rebase on v7.4-rc5
+- Link to v1: https://patch.msgid.link/20261123-mm-hash-low-limit-v1-1-8a803aa8ac70@amir.fyi
+---
+ mm/mm_init.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-base-commit: 0d39bf81267861742b80d5f1c52e8a63e9ca0ca1
--- 
-2.56.1
+diff --git a/mm/mm_init.c b/mm/mm_init.c
+index d99af80ec752..36031ba34709 100644
+--- a/mm/mm_init.c
++++ b/mm/mm_init.c
+@@ -2359,6 +2359,7 @@ void __init page_alloc_init_late(void)
+  * - it is assumed that the hash table must contain an exact power-of-2
+  *   quantity of entries
+  * - limit is the number of hash buckets, not the total allocation size
++ * - the table is not shrunk below low_limit buckets when an allocation fails
+  */
+ void *__init alloc_large_system_hash(const char *tablename,
+ 				     unsigned long bucketsize,
+@@ -2371,7 +2372,7 @@ void *__init alloc_large_system_hash(const char *tablename,
+ 				     unsigned long high_limit)
+ {
+ 	unsigned long long max = high_limit;
+-	unsigned long log2qty, size;
++	unsigned long log2qty, min_log2qty, size;
+ 	void *table;
+ 	gfp_t gfp_flags;
+ 	bool virt;
+@@ -2420,6 +2421,7 @@ void *__init alloc_large_system_hash(const char *tablename,
+ 		numentries = max;
+ 
+ 	log2qty = ilog2(numentries);
++	min_log2qty = max(order_base_2(low_limit), 1);
+ 
+ 	gfp_flags = (flags & HASH_ZERO) ? GFP_ATOMIC | __GFP_ZERO : GFP_ATOMIC;
+ 	do {
+@@ -2445,7 +2447,7 @@ void *__init alloc_large_system_hash(const char *tablename,
+ 			table = alloc_pages_exact(size, gfp_flags);
+ 			kmemleak_alloc(table, size, 1, gfp_flags);
+ 		}
+-	} while (!table && size > PAGE_SIZE && --log2qty);
++	} while (!table && size > PAGE_SIZE && --log2qty >= min_log2qty);
+ 
+ 	if (!table)
+ 		panic("Failed to allocate %s hash table\n", tablename);
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261123-mm-hash-low-limit-37a3a47c7cd1
+
+Best regards,
+--  
+Amir Hosseini <me@amir.fyi>
+
 
