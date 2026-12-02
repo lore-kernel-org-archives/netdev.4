@@ -1,81 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200492;
-	b=mv8NRhDQ779ps8kuM8fMUY2FN5E7MkU6l7OMpcv0nEpPBbc1iHY5gqlNTi9He5gPj+lD
-	 11pfBTSOoCiAK9f1P/0fzVtEPXvGOYuu5Id4pQU6dI4fhewmi2eR/0R6+uW0KDac0J6bx
-	 c8wfLT1dC6WrA2cw8AsCQ0OP/EjXS+uOVXLjzNw4gEiVk3EwNYzCQoVKB1+H2V/hzysXO
-	 2xiB6wy40DSWEb3bShf2l0CXucxZKXq5DILqjXmhxq25bxOPXe+tS5Bt6iLF+o4TixCyn
-	 BaB5nbL/lK47GGK/eVR3KJAxL+m0KMJ3h1i8Ogj6Tio+NQBuhIbYO1F+9hkPCI9kWkg==
+	t=1796200835;
+	b=yD1nyZXd/jBuVayloOjyVDYKtQGblFKcqH9nPiAIaX3gTojdGKrSBiiXWhPSPVnocvya
+	 jn+b2CXDAl4smfyCXqNHwwPH8EZjz2TrRVhVWkkvD/mkTQAmaNs2GHo276YeTeATMYaJ2
+	 YajRCPXQyhvNCjjNAKV19/1rZMj5tATB4HkJ3PYS6clOE3k4mc3HGqiPA20kK5zKWTXwI
+	 ywSm+T0LpwppU+GJcbsxlOjkYOhuGGeQUYviSa6xkxNN4iRU6sxqDaPj2w9d0ylY1r/Af
+	 nr+yokJZo5bOCb66puukDb5cIXsQv8wB1NG3XZqtHTliB3p3mduVDlzWU41/c7lg8nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200492;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
-	b=FgVJhi4/hhjOa3sNT8oUOG9ByD6zk7UniEXk/+N70eMvC2Q6olQ5GtowgrpwqgMukl7V
-	 BOD8kJUiSWA0PDBVFBrDDbg26QyXA7js5MbP/EcpfsmBn8hxvoZgf3wQ1AsN8pia7WBZK
-	 lb47jYOewoYWxzLPXbWIiO3O225c+OLcY+FJkhqtQ8iExxax2SxwKpj4WsdXbT4rjCeCi
-	 uh71HOIP9anVautGDuUalKMXDU39tSmol6FQ6tV6A4zyxGKEw+3AeOpJM2COAfvtmyh/a
-	 4Vl93wfwoqB+JoCz18OIUCdsrnIV4SPVAoGNEJoFcmYpDL0r1/XMCz8owSRp0L0JEYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200835;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NpAgR+B8wljEyo/dlajpYWH8XKE/ds0OxbZX/QrrLfk=;
+	b=U3VS07RULRvBYGz/rRWZhReeZvJPwN24cNKSeFCd7ckomOG5xlwJiW/mDPPrKCB4R68l
+	 NnamsAovG0qnf9fIFWxSUqUWTAVo6OVlDuhpQv6nJKQicJPAtq+519Q425gOTkgxyjCtc
+	 wztGVKESkN8z3XsMkvF7KBMh0iwGJg4XzPzXbUnnY/t5+i22bjQbkAQsOQLby3mcTaFJw
+	 5LTOwsDyYJxTXEWIwWjokm//qh/2mXgGd5HHIAGzJUYeVrJniSvbSoGS4GC9nYbozKuG5
+	 CnLC00Pw/j865pEekvh5nrl86HNUmJPV/SQ4lMO/5yoQmFJSSrqfVutV1xeW22CtgOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="oe/s9QBe";
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F195606A329;
-	Wed,  2 Dec 2026 08:34:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F195606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=oe/s9QBe
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id EA8C920841;
-	Wed,  2 Dec 2026 09:34:42 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id aL8p1nbfxjhW; Wed,  2 Dec 2026 09:34:42 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id C43522085F;
-	Wed,  2 Dec 2026 09:34:41 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com C43522085F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796200481;
-	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=oe/s9QBeBmboVyf993KCfz/mZLwoWHo7hGL/5Vy1ehjbqNFYfytgn6BKpnCfcLMCL
-	 lB13yK73iiEfISP2jfSZERr+XSudSnc20fQTvS6RGVmx4DF42qcjxpja1SPhyRQlbF
-	 nXEbJHCPV0V6/Qw95BZZQK4bnvHtDszmsqxIEq1r92NMoWZIXcLrM3ABWrmJwmlTWa
-	 6gfw0wW11aUEdwCm+bjQAfiwjOIQG7NqNKqasLk03nqe4st8e0ksMJcvTI8vFbR1MA
-	 wMqODDld+YRqY+zRpR3YlVeXKIjobhPSsQDqETd/IJAjqmL8O7PKrcGmZTdeSFRQWU
-	 +ezt6vqKpdFdQ==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 2 Dec
- 2026 09:34:41 +0100
-Received: (nullmailer pid 2402856 invoked by uid 1000);
-	Wed, 02 Dec 2026 08:34:40 -0000
-Date: Wed, 2 Dec 2026 09:34:40 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Eric Biggers <ebiggers@kernel.org>
-CC: Hong In-su <his1415@pribit.com>, <herbert@gondor.apana.org.au>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <horms@kernel.org>, <sd@queasysnail.net>,
-	<andrew+netdev@lunn.ch>, <csh0052@gmail.com>, <oss-drivers@corigine.com>,
-	<linux-crypto@vger.kernel.org>, <netdev@vger.kernel.org>,
-	<ipsec@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
-Message-ID: <aw_YINcm2NPEPSl4@gauss4>
-References: <20261201065711.GC7060@sol>
- <20261201090916.52414-1-his1415@pribit.com>
- <20261201171549.GA2023@sol>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C67D606A322;
+	Wed,  2 Dec 2026 08:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C67D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07438803|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0900955-0.00149832-0.908406;FP=16569047841009069492|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=20;RT=20;SR=0;TI=SMTPD_---.kEtRdYs_1796200822;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kEtRdYs_1796200822 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 16:40:28 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com
+Subject: [PATCH net-next v18 0/6] net: dsa: motorcomm: add support yt922x driver
+Date: Wed,  2 Dec 2026 16:40:16 +0800
+Message-Id: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,45 +67,123 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261201171549.GA2023@sol>
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
- (10.32.0.171)
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:15:49AM -0800, Eric Biggers wrote:
-> On Tue, Dec 01, 2026 at 09:09:16AM +0000, Hong In-su wrote:
-> > Hi Eric,
-> > 
-> > I agree that AES has much broader support. I am not claiming
-> > any performance or cryptographic advantage of ARIA over AES.
-> > 
-> > The motivation is to support cryptographic algorithm
-> > requirements in VPN products developed for the Korean market.
-> > 
-> > Similar to Camellia and SM4, which are already supported by
-> > XFRM, ARIA is a nationally standardized block cipher with
-> > existing implementations in the Linux crypto API.
-> > 
-> > The benefit is not to replace AES, but to allow users with
-> > specific algorithm requirements to use the existing ARIA
-> > implementations through XFRM without maintaining local
-> > kernel patches for each kernel version.
-> > 
-> > I believe this is a useful addition for environments where
-> > ARIA support is needed.
-> 
-> Camellia and SM4 are mistakes too and should be phased out too.  Every
-> country does not need their own ciphers.
-> 
-> South Korea (and I have to say South specifically, since North Korea has
-> their own ciphers) is also pushing an entirely different block cipher,
-> LEA.  And SEED is already in the kernel too.  So that's three block
-> ciphers for just one country, so they do not even agree on one.
-> 
-> At this point I think we should just say no.  There is a huge
-> maintenance cost to supporting all of these in the crypto layer.
-> (And as Antony pointed out this has no codepoint allocated in IKEv2.)
+changes in v18:
+This series adds yt9224 driver support and includes several fixes and
+cleanups for the yt92xx driver.
 
-Right, and without IKEv2 codepoints this is pretty useless. I don't
-apply this without the needed codepoints.
+Patch 1 updates the commit message, improves the chip lookup series
+failure logging to print the failure reason instead of a potentially
+stale chip id, aligns the data types of ageing_time_max/ageing_time_min
+with dsa_switch, and removes the YT92XX_MODE_YT922X definition (to be
+re-added when the yt922x driver is introduced).
+
+Patch 2 updates the commit message and adds max_port check logic.
+
+Patch 3 updates the commit message.
+
+Patch 4 adds the yt9224 driver dts.
+
+Patch 5 improves the format comments for the YT9224 tag.
+
+Patch 6 improves the commit message, adds BX100 handling, and adds
+some code comments.
+
+changes in v17:
+1) Rebase.
+
+changes in v16:
+1) Add missing break in switch case to prevent fall-through in
+   yt922x_port_config()
+
+changes in v15:
+1) Revert the use of GENMASK_U16() to replace GENMASK(), so as to
+   facilitate adaptation to scenarios with more ports in the future.
+2) Group functions with the same functionality together in mdio_bus.c.
+3) Remove meaningless code comments.
+4) Renaming parameters in yt922x_pcs_get_state().
+5) Add neg_mode and advertising handle.
+
+changes in v14:
+1) Replace the goto-based skip_extmode_check path with an early
+   conditional in yt921x_chip_detect().
+
+changes in v13:
+1) Fix a compilation error in patch1 only.
+   The change is limited to the yt92xx_register_switch function:
+   - Replace yt921x_priv with dsa_to_yt921x_priv
+   - Replace to_device with yt921x_priv_to_device
+
+changes in v12:
+1) Rebase the code.
+2) Delete origin patch4 and patch5 about MIB init and remove operation.
+3) Optimize error message logging.
+4) Add documents about yt922x tag.
+
+changes in v11:
+1) Initialize ctrl variable inside yt922x_port_up().
+2) Update maitainer for new file.
+
+changes in v10:
+1) Rebase the code.
+
+changes in v9:
+patch 1: 1) Add a dev_err() when chipid mismatch.
+patch 3: 1) Using GENMASK_U* to replace GENMASK
+
+changes in v8:
+patch 1: 1) Add a lock operation to acquire the chip ID during the probe()
+         stage.
+         2) Remove meaningless changes.
+patch 3: Modify the changelog description.
+patch 6: 1) Remove sds_init() in this patch.
+         2) Code refactoring, including yt922x_sds_phyaddr_get() and
+            yt921x_needs_extmode_check()
+         3) In yt921x_intif_ext_write() and yt921x_intif_ext_read(),
+            add a boundary check for phyaddr. The reason is that the
+            phyaddr of the top ext register is 9, so max_ports should
+            be used for the check to include it.
+         4) In the yt922x driver, added initialization of yt921x_port
+            for exporting priv.
+
+changes in v7:
+patch 1: Fix the series_lookup() redundancy issue.
+         Fix the dsa->priv initialization and the code style issue.
+patch 6: Move psc definition to yt921x_port
+         Fix psc_get_state() and an_restart().
+         Use the existing yt921x driver interface for the duplicated
+         logic for chip_reset().
+         Move the yt922x_cpu_port_set() to chip_setup_dsa() to align
+         with yt921x function.
+
+Kyle Switch (6):
+  net: dsa: motorcomm: initialize dsa_switch based on chipid
+  net: dsa: motorcomm: use max_ports in series for port bounds checking
+  net: dsa: motorcomm: use GENMASK_U32() for mbus phy_mask
+  dt-bindings: net: dsa: add Motorcomm YT9224
+  net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+  net: dsa: motorcomm: Add support for Motorcomm YT922x
+
+ .../bindings/net/dsa/motorcomm,yt9224.yaml    | 142 +++++
+ MAINTAINERS                                   |   5 +-
+ drivers/net/dsa/motorcomm/Kconfig             |   7 +-
+ drivers/net/dsa/motorcomm/Makefile            |   1 +
+ drivers/net/dsa/motorcomm/chip.c              | 586 +++++++++++++++++-
+ drivers/net/dsa/motorcomm/chip.h              | 103 +++
+ drivers/net/dsa/motorcomm/mdio_bus.c          |  51 +-
+ drivers/net/dsa/motorcomm/mdio_bus.h          |   4 +
+ drivers/net/dsa/motorcomm/pcs-922x.c          | 300 +++++++++
+ drivers/net/dsa/motorcomm/pcs.h               |   1 +
+ include/net/dsa.h                             |   2 +
+ net/dsa/Kconfig                               |   6 +
+ net/dsa/Makefile                              |   1 +
+ net/dsa/tag_yt922x.c                          | 133 ++++
+ 14 files changed, 1325 insertions(+), 17 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
+ create mode 100644 drivers/net/dsa/motorcomm/pcs-922x.c
+ create mode 100644 net/dsa/tag_yt922x.c
+
+-- 
+2.25.1
+
