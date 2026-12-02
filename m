@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185929;
-	b=J/C76/XLpWIBYXhXCKK4epKsrKRQiyDwDXvm1ExxZaU5oWHNpDNsHMKFRounJ2xAaZ34
-	 r1sXOVouBbOvgMpTg31kWvMl8/nUgy03jOiPSD9/TRM+PxQv0+4b6ZvU8BtCvp0+O0n5s
-	 nOSeB/6zlND0rf0KdhkfR+i8bSX0+7Y5z0K+bY/16pnYxDHnLMHaBIoYh/+eQNNlwxCPk
-	 jFSdvpt8FWix2sPb0n54buYAdDtTFyTs70GsPFGRQMIJFvx+Fa6UPtRJ40gp2icODuHym
-	 CzjsTHelNGyYpDCQyBMaW9eOo6TKeYIi/LitaLVRwiVokBDUFaEFw+bZ9R0nGIegYTw==
+	t=1796185931;
+	b=RzclfciUmHhsktYqAOZZhiWpV2xuPv9IbG0CTT8/SdBBBjZ1Xc33KtHkO//WLRwMMi+C
+	 rFGpUgJ6eWhNkxUJbzWwOeBlnaIlauVuzWZWpQY6I9XhvgN0BXLXnRbhyzhzSybBfNx03
+	 31nwttOs99Dk/2P6lGpFkFeuAPuSKnk6wN90FSOjk4TK0nFC2pYeooakwvKG8uoHE0HA5
+	 U3gvn1GRUGn9NVOyM7braWeB3WikkIi6/wV/zlTzk1D2UfQB7Q5a+mYtsgQ3vQ4jUtF7o
+	 OoDzcBeZGTydW3/dHhxdZztnaVR6ukUrI643TbbG7yEZdt0MGtPOiRNdHbxq9kNLcUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185931;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pPaRdrmUZa+vFPOCFiQ8n4zL80cnOC0w3sT1VpJj704=;
-	b=ldqpFxNjOEXkWlilJEPo6FaoKE1i43MeiCQnhxSi7IUmxGLqJrN1upmobQ7pHun+DQui
-	 1UQ+CT4U+y47iToJN1TepZzLF9qJ0lJJ/RjlVC1uR0bjBF/isgkJRPWvRo2rTuyrfKhez
-	 9b28p0q53629Tr3ce6sDMSWnq5gHLCEuj67+Y78JZj62nNyGPfiz+cXNgSWomHtwI16sb
-	 v/irGgzjftHz8RFHE366m4QXCby3j0gJQsaUslQSULE86fF9LVCIQv/5n7lQbMdz7R/0f
-	 bHpMStSgWogolRLCj2iaYGu2PtWv5mOd/LV3nG5NUeFnwePDfq4vhx8CUwaqDx6NXzw==
+	bh=/Crp93P1zBqQ92dAIDL8xrDda/o8z6zU/V9yszf/rq4=;
+	b=vGoeznaPr9HfeQZMpRLO+FPj7Y8fQoRaKz8elDp8ZjBJF0ttE7NiHFaHN8pHTJMoqFv0
+	 7b2v/gDbuYwAFJ5cWOEm9NygVBncyMSNQwKcXxRqm9mMgGa3tsGqxhmuhvAE4Nst8OS6x
+	 qfo2zMrZgXBhlBswtGrde7UkQ1zrvFNcCFVlG44uXdHibihFgX7KFIoV3iEhAIjAHn2gt
+	 itoLyImvmjD7XEtILMDD6DFHiTdD1WQHahTuEN1wN0gkd41CsH5vPZ8j27alvVCqP9Aem
+	 Sy7tGecK75GdDVGmoEAjYmRgNco2eHue5eE1n1NWLj2IH7a47TdjUzmLm5wm8F6bXdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=dRLHaWIB;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=c+u0Pr84;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEC0606A33E
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 04:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AEC0606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B205606A33E
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 04:32:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B205606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=dRLHaWIB
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8021266eec.0
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 20:32:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=c+u0Pr84
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-380c28f9e35so13250811eec.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 20:32:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796185928; x=1796790728; darn=vger.kernel.org;
+        d=blockcast.net; s=google; t=1796185930; x=1796790730; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pPaRdrmUZa+vFPOCFiQ8n4zL80cnOC0w3sT1VpJj704=;
-        b=dRLHaWIBM5Ww9unOlcAfWaWX8mPIEDcwFhVsjPmwwEuq/+TtzLxKG4loJRah/74DFV
-         7Kqy3YMZ5l/WYW+2y9EKOnRiwJOQJrAbFsRQUUxbLkaUTSow1oraUUeDPbNO7Ima+HA4
-         UoGQ3GDHvc0CnSfYKNIbQVQzcdS4F5ni0wy0/Y/BsEREmdSqUYriHsTlLuv+ay6DQ+me
-         jvQj1eecxwgixn+4OHQVYaoSv9s/bKPDBUr1f/BAjPdJQvyXnJCBzYABfrdF3wISIb6G
-         nhcF0U3PN5EVA4fC5J+VHnI9Z3pIk2CoGy4jkNKEnIRLjg3AUBsrqxy3kLYzXzgIekpL
-         7kwA==
+        bh=/Crp93P1zBqQ92dAIDL8xrDda/o8z6zU/V9yszf/rq4=;
+        b=c+u0Pr84GQeTUTBaT8ZKmWHQqo71k+9v04dFqUREHg0YQBheRbLRip9tYycbDUQJAy
+         UlyGoV1DbpByjd+Xy2EBdFYCyLtg8DI0+c0F3Qz9F+CbJSPPqBbFD8ne6gQ9LfJg1cvX
+         d8I2Tl7vqopjGzrZsC7A7/UI8Ed0E1MWtyRWqnb0GEQlwKDWHNlzUkjJ9i0M7c+1jSlH
+         7a4xwXU/91yXS/VuCmmJvnq7xaKAvRWmHhzhkLdeMc/7l+RE6BuVKmFWNKjJYHUMSJb2
+         DysB4reF4msSngAqPGHLvFtLdBi3WxEhXJAjdAwYjaMLfwEsfw778f+AC143rhsUzZN9
+         VxsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796185928; x=1796790728;
+        d=1e100.net; s=20260707; t=1796185930; x=1796790730;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pPaRdrmUZa+vFPOCFiQ8n4zL80cnOC0w3sT1VpJj704=;
-        b=ctBHdJnClkDEr60RtejV6eq8GKEq5pEO8jW2qjIXJ60rW176+OpdVyLqu0/mIKxwEh
-         nvxaltvCnXgJprXIfco+yszB9iNPvdx/KQ6C68HtTyp9dkHov4o4f3MxfHgiEjOnnwot
-         /ElyDGHNqOhLFrZhbYa7jGbNPi//V9uTLBgqANertKOCAJ1D7eZoogezFFKXvWEGPXs8
-         vqVlmLCVLG18pZHI56/DY+11Rk5x3iHBDYABS6/ZO7QnjLhElf2ObbkNu3GIImGtUuED
-         EHjWdVn1tNqCEdWHxBHIQSd3v2iA0b+JWSfyGAHjSkSfQnW1CRgf3Y56TEk/4wU227Sr
-         lVqA==
-X-Forwarded-Encrypted: i=1; AL+hErHeayKIG5yXYQscs3KBl/MDk0MbjrRd07OuVxCXmLV5MYKtKcIPOrYvWGoEl8DBAWXQAw445m4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zPbbiOqks1q9YQycBAbSYn8c3Gkys/v0NHWuaYpAnIQvmhehq
-	IcUe0P1CQY3uLyKXJEsOqGmVhdSj9WvKlH487/RAJy5jrT5PTrVZ8SmRaD6EBaC7R38=
-X-Gm-Gg: AZFdTZe2eXlASN6CbRbL09zW3yG+Yfk0hdd2L1x6r4Y5trZgdbAW/db7nUcT01jWFto
-	fk6yZGXcjQKrZQzQULhnj4KcPUGYvSCOlnH6ZfVm5VoBJAFgjVKVp/H6nW18AWsuO+5wyHpKmQy
-	0pqewBT87HUDOKjZNN1bN+fF7vMTcdR9Xc0FvE4t/ytYLaZ74O2SzVUAxAOf+3ZDLAKZyirCMJu
-	ex5YGqu+dloOiEfoY05LW4ThHFgEaM7TOIKfxn2j96i+GUi2/1HBrrxrd+7OuXWG2FtEBk/AUcI
-	OgqRNyk/LH7Kh4aMtcrv7A6Qs7zpscdxeXxeVSYRKR0T7WLFjalfkYblZS1xQvKRA3mLjvJV1qE
-	jKlHecGu9HtLV1aBrbxk8HTVZS5WuBB6VJ1VpVX08IGnJcKYCFKdDO07cDok1woMwiLiNaJkNdK
-	IeMMexka3wlyLDV2qWPMt6BCT9hnC1yNQ3LwB5ZsnmKIc2IIwHzIrYiPARWN0f0Fi+xvJygie9M
-	V1Gs5xnGLnXp7y9Q2qrGwH4u0bcl4L/FA4hKc5680hTt9M7t1KnhWvizWcR2c8gLqe6/AN5ATqH
-	PWHrHYDpHMvqJ5B688c3xS6gu1rB6stXphx7Yq/Pt1aqRVW3KVrRr1erVtDnUHp4M8vcQIxt+G3
-	URb/6ZkMNKic5Eu2pdpLIO71fm98=
-X-Received: by 2002:a05:7301:4284:b0:382:1aea:c21d with SMTP id 5a478bee46e88-3857191bcf7mr39251079eec.41.1796185927642;
-        Tue, 01 Dec 2026 20:32:07 -0800 (PST)
+        bh=/Crp93P1zBqQ92dAIDL8xrDda/o8z6zU/V9yszf/rq4=;
+        b=KfPhJ/GlWi6OPYvo3zCYeZPKpvVjwax0F1OThrh/R1joJbXgCcsPDJNfarUv9Qdsxy
+         zgk9JJJI+RBAIdiM249oCyH0fxBtEmvL6MrIDf6RPmNH9d9Ze6bCafjBkJHxapaVn0au
+         RIwcI14KrUGBTLIvsBHcwvgVanYEUu9kipcyNjCjuxlFzJOifGCBxc9zpoZb+jQW1qaN
+         GJNDRmmWu8QmI6andDvmC+ycvNO4zclCvJEENuq+4KeJm5LR5wqMdBXCAFMx87odxcEd
+         VblWDBRcCmW8cJkPRJE9l4J3Ht3/e8kjbJvshtp0ElqfJLiGx6x1Edjyc955h3g1CsJQ
+         Uqyw==
+X-Forwarded-Encrypted: i=1; AL+hErE5xjr/q+N7kv245ypKCeeAEAJo6XPAftewDwTXG63Pk4uYjji0YNsHMiT3XUorhuQLlYmAXfI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/r2slD50f+f5upx/xvs2a3LZzT/LK8hUkNO0H3D8CXOeuwF0dz
+	77UUDG9Ly9J6I33Sg8rPe1nq6X7VKI/l9qKiqWJ3bvgTE1OijY5S0DzyE3kknHqGdp8=
+X-Gm-Gg: AZFdTZfhfGBit91n0Mj7ZWH75P+HfOcVL0MC9yx7RM2JR+z1TR7Tm+ElO5cSugoYXiI
+	sUJWLiBGR/X2XyZckkVerDRbi3ablTtngXrPbjZdTPb5K0zmZOn+ZtY+HT/0q3tQrVBjyWX0SPB
+	AosyyPiFPrW/wgyB90q0mMSNgckkgEe6w7gI0Uc5WUD2FSM9SmWOhht/xD15V+NlXCdAsDlOpFh
+	ykeKu1XnQxY/i2atwS5fqQhSfjWWJP11jb6WvcM6J0xa/9RibTPTiijbRdY+TJfrXSP6zt6Ezmy
+	VBz9zKujZakqHhHh51nfV8e2RzwL+mVY5mmJZ20Fu3ggMn2HFYAxl1GLRYxxLC+r+YFehr+UEYW
+	aaZaXDX5PyW6wqHhedKVnddgodnazUW0Huh+8d28x5NG127XK1HLQ7VOJgfd0IzGC6dvhJEYbs5
+	aWqRommL3MHGOEc523rhpCBzi/YcKjN28hgysT9B+4mC8wUmdlLMYDzRAMIogrrJbinnvFhneNp
+	YSAO+MVYdSBKvsOO+M8SenyDQEXfPHysuQsnWNJ9rRMvEU7ohIIS+3BeK9sFCDfXvMBiBIPkuHQ
+	eCU/hJHYkrV6zN0LpJr2sZib2CBHpDTFrQoX/RQiGGC3pRN8nc5xB5VdfBeQeBR5/OkoNIVDzwV
+	xSkMgmrdSqZ2YwXfwqgFPBtTrGt8=
+X-Received: by 2002:a05:7300:1911:b0:386:ea18:7868 with SMTP id 5a478bee46e88-386ea187930mr24983896eec.2.1796185930067;
+        Tue, 01 Dec 2026 20:32:10 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm54632028eec.2.2026.12.01.20.32.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm54632028eec.2.2026.12.01.20.32.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 20:32:06 -0800 (PST)
+        Tue, 01 Dec 2026 20:32:08 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
 To: Taehee Yoo <ap420073@gmail.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -94,9 +94,9 @@ Cc: Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	David Ahern <dsahern@kernel.org>,
 	Ido Schimmel <idosch@nvidia.com>
-Subject: [PATCH net-next v6 03/12] amt: key relay tunnels on a union amt_addr endpoint
-Date: Wed,  2 Dec 2026 04:31:51 +0000
-Message-ID: <20261202043200.286260-4-omar@blockcast.net>
+Subject: [PATCH net-next v6 04/12] amt: send the Membership Query over IPv6
+Date: Wed,  2 Dec 2026 04:31:52 +0000
+Message-ID: <20261202043200.286260-5-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202043200.286260-1-omar@blockcast.net>
 References: <20261202043200.286260-1-omar@blockcast.net>
@@ -111,348 +111,236 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A relay finds a tunnel by the gateway's IPv4 address, a __be32 taken
-from ip_hdr(skb)->saddr, and its UDP port. On an IPv6 outer transport
-that would read four bytes from the middle of the source address.
+amt_send_membership_query() routes and sends only over IPv4. Move that
+step into amt_udp_xmit(), which takes an skb that carries the AMT
+message, a union amt_addr destination and the ports, and sends over the
+device's family: ip_route_output_key() and udp_tunnel_xmit_skb() for
+IPv4, amt_route6() and udp_tunnel6_xmit_skb() for IPv6, both with
+AMT_TOS.
 
-Store the endpoint as a union amt_addr, moved above struct
-amt_tunnel_list. Its ip6 member is not under CONFIG_IPV6, so code that
-only copies or compares an endpoint needs no #if, and the tunnel needs
-no family of its own, as the socket fixes it. amt_outer_saddr() copies
-the outer source by value before a pull can move the header, and
-amt_update_handler() and amt_request_handler() use it. The Update MAC
-becomes amt_relay_mac(), one siphash() over {address, port, nonce}; only
-the relay checks it, so the IPv4 value is not visible on the wire.
+iptunnel_xmit() scrubs the skb but udp_tunnel6_xmit_skb() does not, so
+the IPv6 path calls skb_scrub_packet(); otherwise the inner packet's
+conntrack entry would stay on the outer one. The Query has none, the
+Multicast Data and Membership Update sent through this helper later do.
 
-The per-source tunnel cap counts an IPv6 /64, not an address
-(amt_same_source()): one host normally owns a /64 and could otherwise
-hold the cap from each of its addresses. Gateways in one /64 share the
-cap but keep their own tunnel, found by full endpoint, so a full table
-refuses new gateways and evicts none. A party delegated a shorter prefix
-still gets one source per /64 it routes: with the default max_tunnels
-the cap is 16, so eight /64s fill the table, as eight addresses do for
-IPv4. The relay cannot see the delegation size; the cap bounds one
-source's share, not the number of sources.
+amt_send_membership_query() sizes its headroom with amt_ip_hlen(), and
+the IPv4 route lookup now runs after the header push; on a route failure
+the caller still frees the skb. amt_send_igmp_gq() and amt_send_mld_gq()
+take the gateway's endpoint as a union amt_addr. The v6 argument still
+selects the inner protocol, independent of the outer family.
 
-amt_v6() is still false for every device, so there is no functional
-change.
+amt_v6() is still false for every device, so the only effect is the
+order of the IPv4 route lookup.
 
 Assisted-by: LLM
 Signed-off-by: Omar Ramadan <omar@blockcast.net>
 ---
- drivers/net/amt.c | 113 +++++++++++++++++++++++++++++++---------------
- include/net/amt.h |  18 ++++----
- 2 files changed, 86 insertions(+), 45 deletions(-)
+ drivers/net/amt.c | 122 ++++++++++++++++++++++++++++++----------------
+ 1 file changed, 81 insertions(+), 41 deletions(-)
 
 diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index e3c69ebf7..bfdce6897 100644
+index bfdce6897..1f4914a63 100644
 --- a/drivers/net/amt.c
 +++ b/drivers/net/amt.c
-@@ -96,6 +96,29 @@ static bool amt_v6(const struct amt_dev *amt)
+@@ -96,6 +96,11 @@ static bool amt_v6(const struct amt_dev *amt)
  	return IS_ENABLED(CONFIG_IPV6) && !ipv6_addr_any(&amt->local_ipv6);
  }
  
-+static void amt_outer_saddr(const struct amt_dev *amt,
-+			    const struct sk_buff *skb, union amt_addr *addr)
++static unsigned int amt_ip_hlen(const struct amt_dev *amt)
 +{
-+	memset(addr, 0, sizeof(*addr));
-+	if (amt_v6(amt))
-+		addr->ip6 = ipv6_hdr(skb)->saddr;
-+	else
-+		addr->ip4 = ip_hdr(skb)->saddr;
++	return amt_v6(amt) ? sizeof(struct ipv6hdr) : sizeof(struct iphdr);
 +}
 +
-+/* One siphash() over the padded endpoint serves both families. */
-+static u64 amt_relay_mac(const union amt_addr *addr, __be16 port, __be32 nonce,
-+			 const siphash_key_t *key)
-+{
-+	struct {
-+		union amt_addr	addr;
-+		__be16		port;
-+		__be32		nonce;
-+	} __packed in = { .addr = *addr, .port = port, .nonce = nonce };
-+
-+	return siphash(&in, sizeof(in), key) >> 16;
-+}
-+
- static void __amt_source_gc_work(void)
+ static void amt_outer_saddr(const struct amt_dev *amt,
+ 			    const struct sk_buff *skb, union amt_addr *addr)
  {
- 	struct amt_source_node *snode;
-@@ -187,6 +210,19 @@ static bool amt_addr_equal(union amt_addr *a, union amt_addr *b)
- 	return !memcmp(a, b, sizeof(union amt_addr));
+@@ -999,16 +1004,16 @@ out:
+ 
+ static bool amt_send_membership_query(struct amt_dev *amt,
+ 				      struct sk_buff *skb,
+-				      __be32 daddr, __be16 dport,
++				      const union amt_addr *daddr,
++				      __be16 dport,
+ 				      __be32 nonce, u64 mac,
+ 				      bool v6);
+ 
+-/* The destination is passed by value rather than as a tunnel: a Request is
+- * unauthenticated, so no tunnel state is created or changed for it - see
+- * amt_request_handler().
++/* A Request is unauthenticated, so @daddr is the caller's copy of the
++ * endpoint and no tunnel state is touched; see amt_request_handler().
+  */
+-static void amt_send_igmp_gq(struct amt_dev *amt, __be32 daddr, __be16 dport,
+-			     __be32 nonce, u64 mac)
++static void amt_send_igmp_gq(struct amt_dev *amt, const union amt_addr *daddr,
++			     __be16 dport, __be32 nonce, u64 mac)
+ {
+ 	struct sk_buff *skb;
+ 
+@@ -1097,8 +1102,8 @@ static struct sk_buff *amt_build_mld_gq(struct amt_dev *amt)
+ 	return skb;
  }
  
-+#define AMT_SRC_PREFIX6_LEN	8
-+
-+/* One source for the per-source tunnel cap: an IPv4 address or an IPv6
-+ * /64, so that one host cannot reach the cap from each of its addresses.
+-static void amt_send_mld_gq(struct amt_dev *amt, __be32 daddr, __be16 dport,
+-			    __be32 nonce, u64 mac)
++static void amt_send_mld_gq(struct amt_dev *amt, const union amt_addr *daddr,
++			    __be16 dport, __be32 nonce, u64 mac)
+ {
+ 	struct sk_buff *skb;
+ 
+@@ -1114,8 +1119,8 @@ static void amt_send_mld_gq(struct amt_dev *amt, __be32 daddr, __be16 dport,
+ 	}
+ }
+ #else
+-static void amt_send_mld_gq(struct amt_dev *amt, __be32 daddr, __be16 dport,
+-			    __be32 nonce, u64 mac)
++static void amt_send_mld_gq(struct amt_dev *amt, const union amt_addr *daddr,
++			    __be16 dport, __be32 nonce, u64 mac)
+ {
+ }
+ #endif
+@@ -1232,6 +1237,63 @@ static void amt_req_work(struct work_struct *work)
+ 				 msecs_to_jiffies(100));
+ }
+ 
++/* Route and send an AMT message to @daddr over the device's family. Over
++ * IPv6 @dst may hold the route already looked up; it is consumed.
 + */
-+static bool amt_same_source(const struct amt_dev *amt,
-+			    const union amt_addr *a, const union amt_addr *b)
++static int amt_udp_xmit(struct amt_dev *amt, struct sock *sk,
++			struct sk_buff *skb, const union amt_addr *daddr,
++			__be16 sport, __be16 dport, dscp_t dscp)
 +{
-+	if (amt_v6(amt))
-+		return !memcmp(&a->ip6, &b->ip6, AMT_SRC_PREFIX6_LEN);
-+	return a->ip4 == b->ip4;
++	struct rtable *rt;
++	struct flowi4 fl4;
++
++	if (amt_v6(amt)) {
++		struct dst_entry *dst;
++
++		dst = amt_route6(amt, sk, &amt->local_ipv6, &daddr->ip6,
++				 sport, dport);
++		if (IS_ERR(dst)) {
++			netdev_dbg(amt->dev, "no route to %pI6c\n",
++				   &daddr->ip6);
++			return PTR_ERR(dst);
++		}
++		/* Unlike iptunnel_xmit(), udp_tunnel6_xmit_skb() does not scrub
++		 * the skb.
++		 */
++		skb_scrub_packet(skb, false);
++		udp_tunnel6_xmit_skb(dst, sk, skb, amt->dev, &amt->local_ipv6,
++				     &daddr->ip6, AMT_TOS,
++				     ip6_dst_hoplimit(dst), 0, sport, dport,
++				     false, 0);
++		return 0;
++	}
++
++	memset(&fl4, 0, sizeof(struct flowi4));
++	fl4.flowi4_oif         = amt->stream_dev->ifindex;
++	fl4.daddr              = daddr->ip4;
++	fl4.saddr              = amt->local_ip;
++	fl4.flowi4_dscp        = dscp;
++	fl4.flowi4_proto       = IPPROTO_UDP;
++	rt = ip_route_output_key(amt->net, &fl4);
++	if (IS_ERR(rt)) {
++		netdev_dbg(amt->dev, "no route to %pI4\n", &daddr->ip4);
++		return PTR_ERR(rt);
++	}
++
++	udp_tunnel_xmit_skb(rt, sk, skb,
++			    fl4.saddr,
++			    fl4.daddr,
++			    AMT_TOS,
++			    ip4_dst_hoplimit(&rt->dst),
++			    0,
++			    sport,
++			    dport,
++			    false,
++			    false,
++			    0);
++	return 0;
 +}
 +
- static u32 amt_source_hash(struct amt_tunnel_list *tunnel, union amt_addr *src)
- {
- 	u32 hash = jhash(src, sizeof(*src), tunnel->amt->hash_seed);
-@@ -699,10 +735,16 @@ static void __amt_update_relay_status(struct amt_tunnel_list *tunnel,
- {
- 	if (validate && tunnel->status >= status)
- 		return;
--	netdev_dbg(tunnel->amt->dev,
--		   "Update Tunnel(IP = %pI4, PORT = %u) status %s -> %s",
--		   &tunnel->ip4, ntohs(tunnel->source_port),
--		   status_str[tunnel->status], status_str[status]);
-+	if (amt_v6(tunnel->amt))
-+		netdev_dbg(tunnel->amt->dev,
-+			   "Update Tunnel(IP = %pI6c, PORT = %u) status %s -> %s",
-+			   &tunnel->addr.ip6, ntohs(tunnel->source_port),
-+			   status_str[tunnel->status], status_str[status]);
-+	else
-+		netdev_dbg(tunnel->amt->dev,
-+			   "Update Tunnel(IP = %pI4, PORT = %u) status %s -> %s",
-+			   &tunnel->addr.ip4, ntohs(tunnel->source_port),
-+			   status_str[tunnel->status], status_str[status]);
- 	tunnel->status = status;
- }
- 
-@@ -1284,12 +1326,12 @@ static void amt_send_multicast_data(struct amt_dev *amt,
- 
- 	memset(&fl4, 0, sizeof(struct flowi4));
- 	fl4.flowi4_oif         = amt->stream_dev->ifindex;
--	fl4.daddr              = tunnel->ip4;
-+	fl4.daddr              = tunnel->addr.ip4;
- 	fl4.saddr              = amt->local_ip;
- 	fl4.flowi4_proto       = IPPROTO_UDP;
- 	rt = ip_route_output_key(amt->net, &fl4);
- 	if (IS_ERR(rt)) {
--		netdev_dbg(amt->dev, "no route to %pI4\n", &tunnel->ip4);
-+		netdev_dbg(amt->dev, "no route to %pI4\n", &tunnel->addr.ip4);
- 		kfree_skb(skb);
- 		return;
- 	}
-@@ -2720,21 +2762,21 @@ static bool amt_membership_query_handler(struct amt_dev *amt,
-  * race with amt_tunnel_expire() creates the replacement.
+ static bool amt_send_membership_update(struct amt_dev *amt,
+ 				       struct sk_buff *skb,
+ 				       bool v6)
+@@ -1362,17 +1424,17 @@ static void amt_send_multicast_data(struct amt_dev *amt,
+  *
+  * No per-source state is read or created: the gateway echoes the nonce and
+  * the keyed MAC in its Membership Update, where the MAC is recomputed, so
+- * everything this needs is passed by value.
++ * everything this needs is passed in: the nonce and the MAC by value, the
++ * endpoint as a pointer to the caller's copy.
   */
- static struct amt_tunnel_list *amt_tunnel_lookup(struct amt_dev *amt,
--						 __be32 saddr, __be16 sport)
-+						 union amt_addr *saddr,
-+						 __be16 sport)
+ static bool amt_send_membership_query(struct amt_dev *amt,
+ 				      struct sk_buff *skb,
+-				      __be32 daddr, __be16 dport,
++				      const union amt_addr *daddr,
++				      __be16 dport,
+ 				      __be32 nonce, u64 mac,
+ 				      bool v6)
  {
- 	struct amt_tunnel_list *tunnel;
+ 	struct amt_header_membership_query *amtmq;
+-	struct rtable *rt;
+-	struct flowi4 fl4;
+ 	struct sock *sk;
+ 	int err;
  
- 	list_for_each_entry_rcu(tunnel, &amt->tunnel_list, list) {
--		if (tunnel->ip4 == saddr && tunnel->source_port == sport &&
-+		if (amt_addr_equal(&tunnel->addr, saddr) &&
-+		    tunnel->source_port == sport &&
- 		    !READ_ONCE(tunnel->dead))
- 			return tunnel;
- 	}
- 	return NULL;
- }
- 
--/* Most tunnels one source address may hold: an eighth of the table, at
-- * least one and at most AMT_MAX_TUNNELS_PER_SRC.
-- */
-+/* An eighth of the table per source, within 1..AMT_MAX_TUNNELS_PER_SRC. */
- static u32 amt_max_tunnels_per_src(const struct amt_dev *amt)
- {
- 	return clamp_t(u32, amt->max_tunnels / 8, 1,
-@@ -2748,10 +2790,10 @@ static u32 amt_max_tunnels_per_src(const struct amt_dev *amt)
-  * bounds the number of *verified* gateways rather than the number of
-  * unverified Requests anyone can send.  A per-source cap derived from the
-  * table, amt_max_tunnels_per_src(), additionally limits the tunnels one
-- * verified source address may hold.
-+ * verified source (an IPv4 address or an IPv6 /64) may hold.
-  */
- static struct amt_tunnel_list *amt_tunnel_get_or_create(struct amt_dev *amt,
--							__be32 saddr,
-+							union amt_addr *saddr,
- 							__be16 sport)
- {
- 	struct amt_tunnel_list *tunnel;
-@@ -2768,12 +2810,14 @@ static struct amt_tunnel_list *amt_tunnel_get_or_create(struct amt_dev *amt,
- 	 * count how many tunnels this source already holds on the same walk.
- 	 * Skip dead tunnels, as amt_tunnel_lookup() and the Request path do, so
- 	 * a tunnel being freed neither stands in for its endpoint nor counts
--	 * against its address.
-+	 * against its source.
- 	 */
- 	list_for_each_entry(tunnel, &amt->tunnel_list, list) {
--		if (tunnel->ip4 != saddr || READ_ONCE(tunnel->dead))
-+		if (!amt_same_source(amt, &tunnel->addr, saddr) ||
-+		    READ_ONCE(tunnel->dead))
- 			continue;
--		if (tunnel->source_port == sport) {
-+		if (amt_addr_equal(&tunnel->addr, saddr) &&
-+		    tunnel->source_port == sport) {
- 			spin_unlock_bh(&amt->lock);
- 			return tunnel;
- 		}
-@@ -2800,7 +2844,7 @@ static struct amt_tunnel_list *amt_tunnel_get_or_create(struct amt_dev *amt,
- 	}
- 
- 	tunnel->source_port = sport;
--	tunnel->ip4 = saddr;
-+	tunnel->addr = *saddr;
- 	tunnel->amt = amt;
- 	spin_lock_init(&tunnel->lock);
- 	for (i = 0; i < amt->hash_buckets; i++)
-@@ -2830,7 +2874,7 @@ static struct amt_tunnel_list *amt_tunnel_get_or_create(struct amt_dev *amt,
-  * second amt_tunnel_get_or_create() call, which creates its replacement.
-  */
- static bool amt_update_tunnel(struct amt_dev *amt, struct sk_buff *skb,
--			      __be32 saddr, __be16 sport, bool v6)
-+			      union amt_addr *saddr, __be16 sport, bool v6)
- {
- 	struct amt_tunnel_list *tunnel;
- 	int i;
-@@ -2870,12 +2914,13 @@ static bool amt_update_handler(struct amt_dev *amt, struct sk_buff *skb)
- 	struct ethhdr *eth;
- 	struct iphdr *iph;
- 	unsigned int seq;
-+	union amt_addr saddr;
- 	u64 response_mac;
--	__be32 saddr;
- 	__be32 nonce;
- 	__be16 sport;
- 
--	saddr = ip_hdr(skb)->saddr;
-+	/* Snapshot the outer source before any pull can move the header. */
-+	amt_outer_saddr(amt, skb, &saddr);
- 
- 	hdr_size = sizeof(*amtmu) + sizeof(struct udphdr);
- 	if (!pskb_may_pull(skb, hdr_size))
-@@ -2902,10 +2947,7 @@ static bool amt_update_handler(struct amt_dev *amt, struct sk_buff *skb)
- 	} while (read_seqcount_retry(&amt->key_seq, seq));
- 
- 	for (i = 0; i < ARRAY_SIZE(key); i++) {
--		u64 mac = siphash_3u32((__force u32)saddr,
--				       (__force u32)sport,
--				       (__force u32)nonce,
--				       &key[i]) >> 16;
-+		u64 mac = amt_relay_mac(&saddr, sport, nonce, &key[i]);
- 
- 		if (response_mac == mac) {
- 			verified = true;
-@@ -2939,7 +2981,7 @@ static bool amt_update_handler(struct amt_dev *amt, struct sk_buff *skb)
- 			return true;
- 		}
- 
--		if (!amt_update_tunnel(amt, skb, saddr, sport, false))
-+		if (!amt_update_tunnel(amt, skb, &saddr, sport, false))
- 			return true;
- 
- 		skb_push(skb, sizeof(struct ethhdr));
-@@ -2958,7 +3000,7 @@ static bool amt_update_handler(struct amt_dev *amt, struct sk_buff *skb)
- 			return true;
- 		}
- 
--		if (!amt_update_tunnel(amt, skb, saddr, sport, true))
-+		if (!amt_update_tunnel(amt, skb, &saddr, sport, true))
- 			return true;
- 
- 		skb_push(skb, sizeof(struct ethhdr));
-@@ -3150,8 +3192,8 @@ static bool amt_request_handler(struct amt_dev *amt, struct sk_buff *skb)
- 	struct amt_header_request *amtrh;
- 	struct amt_tunnel_list *tunnel;
- 	bool full, have = false;
-+	union amt_addr saddr;
- 	struct udphdr *udph;
--	struct iphdr *iph;
- 	siphash_key_t key;
- 	u32 per_src = 0;
- 	u64 mac;
-@@ -3159,7 +3201,7 @@ static bool amt_request_handler(struct amt_dev *amt, struct sk_buff *skb)
- 	if (!pskb_may_pull(skb, sizeof(*udph) + sizeof(*amtrh)))
+@@ -1381,23 +1443,11 @@ static bool amt_send_membership_query(struct amt_dev *amt,
  		return true;
  
--	iph = ip_hdr(skb);
-+	amt_outer_saddr(amt, skb, &saddr);
- 	udph = udp_hdr(skb);
- 	amtrh = (struct amt_header_request *)(udp_hdr(skb) + 1);
- 
-@@ -3183,10 +3225,12 @@ static bool amt_request_handler(struct amt_dev *amt, struct sk_buff *skb)
- 	 */
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(tunnel, &amt->tunnel_list, list) {
--		if (tunnel->ip4 != iph->saddr || READ_ONCE(tunnel->dead))
-+		if (!amt_same_source(amt, &tunnel->addr, &saddr) ||
-+		    READ_ONCE(tunnel->dead))
- 			continue;
- 		per_src++;
--		if (tunnel->source_port == udph->source)
-+		if (amt_addr_equal(&tunnel->addr, &saddr) &&
-+		    tunnel->source_port == udph->source)
- 			have = true;
- 	}
- 	rcu_read_unlock();
-@@ -3195,15 +3239,12 @@ static bool amt_request_handler(struct amt_dev *amt, struct sk_buff *skb)
- 	if (!have && (full || per_src >= amt_max_tunnels_per_src(amt)))
+ 	err = skb_cow_head(skb, LL_RESERVED_SPACE(amt->dev) + sizeof(*amtmq) +
+-			   sizeof(struct iphdr) + sizeof(struct udphdr));
++			   amt_ip_hlen(amt) + sizeof(struct udphdr));
+ 	if (err)
  		return true;
  
--	mac = siphash_3u32((__force u32)iph->saddr,
--			   (__force u32)udph->source,
--			   (__force u32)amtrh->nonce,
--			   &key) >> 16;
-+	mac = amt_relay_mac(&saddr, udph->source, amtrh->nonce, &key);
+ 	skb_reset_inner_headers(skb);
+-	memset(&fl4, 0, sizeof(struct flowi4));
+-	fl4.flowi4_oif         = amt->stream_dev->ifindex;
+-	fl4.daddr              = daddr;
+-	fl4.saddr              = amt->local_ip;
+-	fl4.flowi4_dscp        = inet_dsfield_to_dscp(AMT_TOS);
+-	fl4.flowi4_proto       = IPPROTO_UDP;
+-	rt = ip_route_output_key(amt->net, &fl4);
+-	if (IS_ERR(rt)) {
+-		netdev_dbg(amt->dev, "no route to %pI4\n", &daddr);
+-		return true;
+-	}
+-
+ 	amtmq		= skb_push(skb, sizeof(*amtmq));
+ 	amtmq->version	= 0;
+ 	amtmq->type	= AMT_MSG_MEMBERSHIP_QUERY;
+@@ -1411,18 +1461,8 @@ static bool amt_send_membership_query(struct amt_dev *amt,
+ 		skb_set_inner_protocol(skb, htons(ETH_P_IP));
+ 	else
+ 		skb_set_inner_protocol(skb, htons(ETH_P_IPV6));
+-	udp_tunnel_xmit_skb(rt, sk, skb,
+-			    fl4.saddr,
+-			    fl4.daddr,
+-			    AMT_TOS,
+-			    ip4_dst_hoplimit(&rt->dst),
+-			    0,
+-			    amt->relay_port,
+-			    dport,
+-			    false,
+-			    false,
+-			    0);
+-	return false;
++	return amt_udp_xmit(amt, sk, skb, daddr, amt->relay_port, dport,
++			    inet_dsfield_to_dscp(AMT_TOS));
+ }
+ 
+ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
+@@ -3241,10 +3281,10 @@ static bool amt_request_handler(struct amt_dev *amt, struct sk_buff *skb)
+ 
+ 	mac = amt_relay_mac(&saddr, udph->source, amtrh->nonce, &key);
  	if (!amtrh->p)
--		amt_send_igmp_gq(amt, iph->saddr, udph->source, amtrh->nonce,
-+		amt_send_igmp_gq(amt, saddr.ip4, udph->source, amtrh->nonce,
+-		amt_send_igmp_gq(amt, saddr.ip4, udph->source, amtrh->nonce,
++		amt_send_igmp_gq(amt, &saddr, udph->source, amtrh->nonce,
  				 mac);
  	else
--		amt_send_mld_gq(amt, iph->saddr, udph->source, amtrh->nonce,
-+		amt_send_mld_gq(amt, saddr.ip4, udph->source, amtrh->nonce,
+-		amt_send_mld_gq(amt, saddr.ip4, udph->source, amtrh->nonce,
++		amt_send_mld_gq(amt, &saddr, udph->source, amtrh->nonce,
  				mac);
  
  	return false;
-diff --git a/include/net/amt.h b/include/net/amt.h
-index 4c096590d..82ab63876 100644
---- a/include/net/amt.h
-+++ b/include/net/amt.h
-@@ -251,6 +251,12 @@ struct amt_relay_headers {
- 	};
- } __packed;
- 
-+/* ip6 exists without CONFIG_IPV6, so copy and compare code needs no #if. */
-+union amt_addr {
-+	__be32			ip4;
-+	struct in6_addr		ip6;
-+};
-+
- struct amt_tunnel_list {
- 	struct list_head	list;
- 	/* Protect All resources under an amt_tunne_list */
-@@ -272,18 +278,12 @@ struct amt_tunnel_list {
- 	 */
- 	bool			dead;
- 	__be16			source_port;
--	__be32			ip4;
-+	/* Outer address of the gateway endpoint, in the outer family */
-+	union amt_addr		addr;
- 	struct rcu_head		rcu;
- 	struct hlist_head	groups[];
- };
- 
--union amt_addr {
--	__be32			ip4;
--#if IS_ENABLED(CONFIG_IPV6)
--	struct in6_addr		ip6;
--#endif
--};
--
- /* RFC 3810
-  *
-  * When the router is in EXCLUDE mode, the router state is represented
-@@ -423,7 +423,7 @@ struct amt_dev {
- #define AMT_SECRET_TIMEOUT	60000
- #define IANA_AMT_UDP_PORT	2268
- #define AMT_MAX_TUNNELS         128
--/* Upper bound of amt_max_tunnels_per_src(), the per-address tunnel cap */
-+/* Upper bound of amt_max_tunnels_per_src(), the per-source tunnel cap */
- #define AMT_MAX_TUNNELS_PER_SRC 16
- #define AMT_MAX_REQS		128
- #define AMT_GW_HLEN (sizeof(struct iphdr) + \
