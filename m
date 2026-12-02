@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185208;
-	b=xJkh/tODSe5Hp/KyongQNhtGikBBOe7Y1W6I4JOmWP55Rg5d9Da7Ds1ne2veNd+bAbzh
-	 9cHUm/IJ+svjvVI5lHvaCyiLzaf71c7mQYrrH+nDYox7abG7u6cvEwRbD03LyopQtlOYh
-	 JbPiTVWDmcTZ8OfVGxSmm2nDIteTwPvd+YozyYukI3wTyqyHBsp+ff1DVf2RN5WLeNFk5
-	 5BuJOdGYfE6jhB7SGk14T8SAzvVD/X5LOV04o6UUTxW9k6MJQb2xL4k9uaQPrPXZ5CsPp
-	 7p57Z1RvL1M6+5Rtuv/kpw0frv36s/1xS9RnTcoqyaOaP2KLlv/76p0EbsCRa0FobqA==
+	t=1796185214;
+	b=CkteYYm1a+FKBSxMO38HbMfYRcn1O/tft+TUPBIHNKnZF3K6nV+4txjzTPx495TUv3Tu
+	 4fR0tzXWzmede4XlCTm1K6fAJblZYDFjsBon8HrMQU9IcE2yc6MpooQOhCKs4LNJazEMT
+	 cqZR62ceBPLjZrqHhDIb40/1DNKs32/OyBJX6/s71zxtTiAT5yCGryAa2ho8DqxI1uqWy
+	 qQb5SBkjduFZeJTrc1Zkg9yzazy5bClqbSxTe2zK0RuM96K7RcBYcthuDMoH9Gr6Bh1MB
+	 kYULx/01ephsn71oIEdqbir3jD/n59QB8bOslFel3LRoYJu87Z3pXZ+Tz8XQbpTH8jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185214;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=QemmhweHtuc5VpxTaoUiKjb4c/Gf8v1F0G3lgnOyd3Y=;
-	b=KhEThhvmjMdcKymUkZpopzaZPI7fUQASuR7KaaJb2uo6FMNw18Ko19+QlO0ZlU1ffEiK
-	 oBZidxd3X7H1L4w0nAHX5+UjANuV4v/tEOBK6Tlq/FFgCK3h6UL5+OqfkIhZfkX6ePg34
-	 lwDNSxAtUHJXCoxeHwV7XnQUA/MEmo3LcnKJtCq1ObA5ZgBZy9Tl6dyW0klGL/iRYoRDm
-	 7IQ1U4n6zK+0lG1sp9hJZMK08nm59wlFagLq77U9iH5O+GGfOkM2HGCdJg5Z/NePQGUP5
-	 0VORyse5krpcEbUxlX59QjEhsIK12qqXXCjWQjsmQ5/8Z3tXOvImb7VVO5jqVeNihEg==
+	bh=+u6oYntXOnHkVW0OHmS3W/2OYpPCcglbqxHSxRuEP8E=;
+	b=wA081ZRu8J2mxUen4/Smcczd+86PnYqT0C6EABRzcKxgP8ALQjkPXUocGYFfTceVAUgU
+	 zOO7aK9IJwPhuf0pMIC8fltcnvHabiuKYS+UqYFVcgTcjaqNd1kKd9TX+UM9ZmlZkuuYA
+	 KZs/texMVti5GyocAW6fRxfG03Ay36VpNvf6aN27aMXykR+p7+1E06bKLc+xTDx9xm7cB
+	 pVyqjq611YaOIa1dvx1bGtQ9EvHlkFkAkoVj17alequx1wjBezCJQ4va1Igj5ne8eGrqO
+	 /jGF0gBCbe5rzOnktu+FilzmbmXXJXmpyyb2jr3z5Uh14BFFuOGsKfotgZozzKoqM2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1nDvtbr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgDGOC2Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCD7606A322;
-	Wed,  2 Dec 2026 04:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD8E606A334;
+	Wed,  2 Dec 2026 04:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1nDvtbr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E19E1F00893;
-	Wed,  2 Dec 2026 04:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgDGOC2Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D3301F0089C;
+	Wed,  2 Dec 2026 04:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796185208;
-	bh=QemmhweHtuc5VpxTaoUiKjb4c/Gf8v1F0G3lgnOyd3Y=;
+	s=k20260515; t=1796185214;
+	bh=+u6oYntXOnHkVW0OHmS3W/2OYpPCcglbqxHSxRuEP8E=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=X1nDvtbrRJco7JcFS3KFtY2CnwN5A5a1kuECQDaPAPK7UsDWxEq6wpVMVCoISkk4k
-	 oPMnuzj8hbFDdxx5UnZMxBXKZRXyap3YEmrbEkYrn0D7XbuNGeT3GRtrFG9CmSOKRr
-	 ObKIKye/dE0gHptJ6OhZeH/9PkoqyaaGDLfwl528ggF1QwYvH/2clADf8fxY8G96+k
-	 pe6QooryV3SfLqcZAicbUCQF409ITM3Lfg5gblEbld4fYlDGfwBjGDKGjXFSGL8Mft
-	 UlAP3T6cIQY0bmkteoRIKGPQI79ukbbotHa2RsKIATY5nugJ+b94IP/NeuKBcbvCW0
-	 OIkwblEwW5OXA==
+	b=RgDGOC2QRr2UomXU8pfrNmdM+LqTVhOxKOm45O1noEnRbcHIWsZb1+2JyBv190FrZ
+	 yW0Urnld4ETtHT+nNh42qGYu8sZr8PbcHRwTEJ39kHEXOholFuj42niIwckVAzUjI+
+	 ktJFfazbpkMuYs1BilzMd8TrsxMWXoIi6U/KsANA4juN26TD3itdZmPasWTLgjVxA+
+	 nL8emhJb9Pc7wXUX4Jon43UXvr8B8K13dYAN2S2uwxhikCtEzepKJ2/5c/DMkjUnjc
+	 Z3JhZT1EtwvNAADN1ymS+EbJcAU0vCoVUe9KELUCGUtiwxgIoBDZHcCD4/7GW3pu1v
+	 7QBzVa2DpT4CA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346F1380821E;
-	Wed,  2 Dec 2026 04:20:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34789380821E;
+	Wed,  2 Dec 2026 04:20:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,63 +54,49 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5: Fix left shift overflow calculating
- sf_bar_length
+Subject: Re: [PATCH net v10 0/2] genetlink: Reject joining multicast groups no
+ family owns
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179618520700.1177297.12241661834034360879.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 04:20:07 +0000
-References: <20261126210849.766754-1-tariqt@nvidia.com>
-In-Reply-To: <20261126210849.766754-1-tariqt@nvidia.com>
-To: Tariq Toukan <tariqt@nvidia.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
- willemb@google.com, amirtz@nvidia.com, gal@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, mbloch@nvidia.com, parav@nvidia.com,
- saeedm@nvidia.com, shayd@nvidia.com, vuhuong@nvidia.com
+ <179618521274.1177297.9955269623305489966.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 04:20:12 +0000
+References: <20261127032246.2886407-1-anilkaushikwireless@gmail.com>
+In-Reply-To: <20261127032246.2886407-1-anilkaushikwireless@gmail.com>
+To: Anil Kaushik <anilkaushikwireless@gmail.com>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, idosch@nvidia.com,
+ willemb@google.com, nicolas.dichtel@6wind.com, jacob.e.keller@intel.com,
+ jiri@resnulli.us, fw@strlen.de, martineau@kernel.org,
+ v3rdant.xiang@gmail.com, aliceryhl@google.com, linux-kernel@vger.kernel.org,
+ nhorman@tuxdriver.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This series was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 26 Nov 2026 23:08:49 +0200 you wrote:
-> From: Amir Tzin <amirtz@nvidia.com>
+On Fri, 27 Nov 2026 03:22:44 +0000 you wrote:
+> genl_bind() lets any user join a multicast group ID that no family owns.
+> A family registered later can get that ID, and the socket stays a member
+> without a capability check. Patch 1 makes genl_bind() return -ENOENT for
+> such an ID. Patch 2 adds a selftest for it.
 > 
-> If the log_min_sf_size firmware capability is >= 20, the calculation of
-> sf_bar_length overflows [1]. Use BIT_ULL which cast the calculation to
-> unsigned long long.
-> 
-> [1]
-> [] ------------[ cut here ]------------
-> [] UBSAN: shift-out-of-bounds in
->    drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c:346:27
-> [] shift exponent 34 is too large for 32-bit type 'int'
-> [] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
-> [] Hardware name: Nvidia BlueField-4/BlueField-4, BIOS 26.07.3 20260708
-> [] Workqueue: events work_for_cpu_fn
-> [] Call trace:
-> [] show_stack+0x24/0x50 (C)
-> []  dump_stack_lvl+0x80/0x140
-> []  dump_stack+0x1c/0x38
-> []  __ubsan_handle_shift_out_of_bounds+0x154/0x260
-> []  mlx5_sf_dev_table_create+0x4e0/0x4f0 [mlx5_core]
-> []  mlx5_load+0x108/0x3e0 [mlx5_core]
-> []  mlx5_init_one_devl_locked+0x3d0/0x820 [mlx5_core]
-> []  probe_one+0x444/0x618 [mlx5_core]
-> []  local_pci_probe+0x4c/0xe0
-> []  work_for_cpu_fn+0x28/0x58
-> []  process_one_work+0x178/0x430
-> []  worker_thread+0x310/0x430
-> []  kthread+0x114/0x130
-> []  ret_from_fork+0x10/0x20
-> [] ---[ end trace ]---
+> v10:
+> - In the selftest, unload drop_monitor only after the test loaded it,
+>   and ignore a missing modprobe, so that a skip cannot become a
+>   failure (Sashiko).
+> - Say in the skip message and the commit message that kernels before
+>   v6.17 skip the checks, as they have no fixed nsfs inode (Sashiko).
+> - Decode only the membership bytes the kernel copied (Sashiko).
+> - Patch 1 is unchanged.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net/mlx5: Fix left shift overflow calculating sf_bar_length
-    https://git.kernel.org/netdev/net/c/0f8829325889
+  - [net,v10,1/2] genetlink: Reject joining multicast groups no family owns
+    https://git.kernel.org/netdev/net/c/6671b690dd5e
+  - [net,v10,2/2] selftests: net: test joining genetlink groups no family owns
+    https://git.kernel.org/netdev/net/c/aa98cde56c48
 
 You are awesome, thank you!
 -- 
