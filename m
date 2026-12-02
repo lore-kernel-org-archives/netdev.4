@@ -1,69 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.100
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235967;
-	b=HRMXcULSau0VCqP9b0ZXBEhQomRiVsp8mXLGCuon9/YC2StCv1gHpk3VyPE1OB0fjhuP
-	 Xvun/9B6pm4Lkuux32/0KFrew7Fng6QUNUbk8dofInllG70o+3XeBPwTfbjigylT5g5Gz
-	 5Wx7Die9dfHCFF0R00eN8XGN0SgsdQAovz+o5a04+yo2bIdu0fhfgUR/BDLKSYSaKdCEe
-	 rnc8Trc+WEtnGKpIRMBCSsyee3xYzQQf0B7HfhoGIB/cKRGM/t4AL4ptqRBKs3gwq1/oF
-	 1nf/jRocAzMlAsSMKyJ7+wtTnUctiXc13SesRR5JqlKJYQCZF3MiodB6R1SWVBp9EdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235967;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=yrH2a1AC9hy0BgAgfYTvqJ3zER5hdDdhfluxKUO91hc=;
-	b=CQ1df9+K6K2LvOXTcC0g4M4joAT/wmu5mqZyeDhEoHuBVWSfChjw/+Iyaf9Vtn2nFC0Y
-	 imzsaV1w8S7YsYADvrM5vlWWllsglt0CC7HhgqxNrtx1b+uZjkl6sVfyEGbYsU6RgGlMu
-	 ye1GqR0JbddkicGLwzurOGxMMgIehJsdcPR6jwJIx8mUxzc3G7y/mJaGPKdOiftASh/pd
-	 KYEJrCIHM8f2Ybi3K3x20ECNaxy9r6B0p3jAoU312UkbcRmMGRstk79r+6rAIbNwiocBC
-	 6KxRGlx6ghKHY+xqhrAm/08E8qD7ctfOe8kJ6kyP6nbr+KZW4hCrbJDNgaJ1IHlXxMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=verdict.gg;
-	spf=pass smtp.mailfrom=verdict.gg;
-	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=za16fxzH;
-	arc=none smtp.remote-ip=57.103.64.100
-Received: from outbound.pv.icloud.com (pv-2001j-snip4-7.eps.apple.com [57.103.64.100])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796236209;
+	b=Ff9dXgyGjgRtHr54KXjhfInz4p6QPYQrfUMY21GwOdp3ljP72VUoFcJm+3E88alcQ7Mz
+	 1kc2VFwiyX4mNqH8GRglOS+o0Xx5ERLe3wEKk+dpZs9bsLRjGSkSaPPspnXUeiJeafaak
+	 eQTl22bFoJzQtmnlJybbQeLpBQFnuwfzN6baurikpxazQxLPA0dZW8OL8qFIsqb/qwSOP
+	 vOe4QvOwP/XhlZZsx9j2abYGrWHZw5kpU48ca0RoeF7CQVlghxOM1+h1yvWLLOVi8reHc
+	 Xrj8H0dXVeR/YkXRAqbJaTrojSLeC2TYeXO7BsC9yPqun7180lm1Oe1ipeNmbO/ZWFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236209;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=GMQzdwE1v373nVidVam4jPoBbT3SWZV629FXl+Iw2sQ=;
+	b=uPysgQAb17RDA/APVwZruatESLGg9uSe2X5cXwfRG8l2/qoe5thkcpl16kfHO0O/gmMD
+	 Eoz2QQjTZ7kpt2v/pKbjJ0Pv0rlj3gcQBHA0UYH4vMDpZWEZIRY9W7QXFeqKW/lntW8zv
+	 nuaR9WRHOLXpViyH47Us/lBQTkiiCpNVP1JOdq66TZ8lX8iHEIimfZHBhF/Pn0zjg/Hwx
+	 txg4zia0GRQ2cQ1mRdinFJZksoMa5McMkVV6+QW1ctXRRLTrMO9bx7vOJ8/VcODJMB2DD
+	 igkVKxShvPfWFxn6ussSfsa1U3jbKKMe8vTao/s+hehS5TrdNAyEceXiQohaXnD3BpA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FmziJgxN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A81FB606A687
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 18:26:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A81FB606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B454C606A69A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 18:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B454C606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=za16fxzH
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-6 (Postfix) with ESMTPS id 61A9418007A8;
-	Wed, 02 Dec 2026 18:26:03 +0000 (UTC)
-X-ICL-RepId: 01a23801-ab86-7aca-bd3f-bcf0b9f4d61d
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1796235966; x=1827771966; bh=yrH2a1AC9hy0BgAgfYTvqJ3zER5hdDdhfluxKUO91hc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=za16fxzH6ll60ppNaChQoQiQISxoIo7BkHoEJ8mAWT2weoOe3X2TPJ4MdT7uGOuUQsm2QnAvuuupkf3BCpyxiLjxsbFe8Abvwm+b22yiWIK4qUJFG3yqvascPs528sgrEx+B6UuDpqMK4JdorgfeDTUwp83zlxI9ImUfp3iUrSeUv2T+QOlnG4xiNMPzuJ9lPl9+aes8Slm+EBU7c5dAZ506rEseiKI6kMatHBNzgFEAjlSOftQ2+hci+BSG6dE5r27fph/sr8ioj2RXZA3n8wh5fp1pCSGb4Iyc0jm0F/ShVwMoti1FRzv9paQdfQ45u2n8Q5cCjZw7VLCACtWmUA==
-mail-alias-created-date: 1621344842221
-Received: from DelNac.mail.msk (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-6 (Postfix) with ESMTPSA id E182418000E5;
-	Wed, 02 Dec 2026 18:25:59 +0000 (UTC)
-From: Vladimir Vdovin <deliran@verdict.gg>
-To: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Vladimir Vdovin <deliran@verdict.gg>
-Subject: [PATCH net-next v5 2/2] selftests: net: pmtu: Add IPv6 multipath tests
-Date: Wed,  2 Dec 2026 21:25:45 +0300
-Message-ID: <20261202182545.19656-3-deliran@verdict.gg>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261202182545.19656-1-deliran@verdict.gg>
-References: <20261202182545.19656-1-deliran@verdict.gg>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FmziJgxN
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I6H8P3827032
+	for <netdev@vger.kernel.org>; Wed, 2 Dec 2026 10:30:08 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=GMQzdwE1v37
+	3nVidVam4jPoBbT3SWZV629FXl+Iw2sQ=; b=FmziJgxNLdiqtTWRfr8wQxHhHUL
+	gMX1N/AYm+J9DEUXVZo584pj4bQ69g8dAhs3yYIDXEzey5DgrzwWiLRk8LAIojOK
+	Shp8DOhvMccvOW7g50PolwhcSDdNYI2awG0RIVNeC27fvI+8+RpwUAUBRGghYV3H
+	2iSuIRYRjC5YyQf0+Y6gGhrU12wQO9Ih9RDWw2QygtHXOQiMc3s56VWi8eXjwCpS
+	VfGTnuCiFFnSSiIvqiJbtvkHbt5yahfTEXNK7psY3tJdTAPJIo7gvNSYKyyNgq1E
+	75nOjexaNeJRqpxffdD4SZiT5kT762/azMILArhoxsYlS+7aIIvRCxDiuNA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja2qw8sw2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 10:30:07 -0800 (PST)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b3fc6a0083so11511321a91.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 10:30:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796236207; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hhbGB8ihGLLpLximlwgPZLlqPERHO+e94lvpPxM4OeHnVjUajIWqISQOBKFl4kAi7J
+         cXy6wgoBc//iX//I5aLZa6D6w2kvenSUvK1ULrkvNixn9C0u6djzHOs8JOAhLeIW87AG
+         ASWb05dU/S2TxQZ4Csqhapv9kqHlj62z3nG7XNEq+J+A6UMEXiouyfdfgcbwx+R/+An9
+         6khMQA1EGYiQ60J8kvBtOiGx09ZLBDiwV6VQ7xPZ8Gyj+cVCtmwgcjKxvpKDjdm/EVfs
+         xhRSwlecpoDd1MUkVevtTROazySRMveGJdXuG2+S/sDkSZJE6nnhdJ9FbSS/kIv8V8nc
+         D82Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version;
+        bh=GMQzdwE1v373nVidVam4jPoBbT3SWZV629FXl+Iw2sQ=;
+        fh=UzovU/wFisaT/Sz5rBB1GGUDNwM701o1l6V6jTKmjGc=;
+        b=X0dYpWXFgVluiGyOxh2kIH258ZTg7YWLBmXPrB3se59l2Y9kbpsR+/KY/FghPY3nv3
+         P2S9tr05m/VYZCizbORDg8OIQYyiHle0wXryQD5pM4A8kxVu6QxHNzz1AcP7lHHQgJ0O
+         EjSBenMBlmF7vZ0ZlmQ5ULfSKTbfDReFAXx4+XX4cGMXs04nBpmWMhHhQTuAmaBqx8qk
+         mQRsE6peHNQrP0/jGFP6cN5ty92JGGovMMd1ADkenpiGGgV+GwAb8ZmXLLNfFhWyxoF/
+         dA/i09JVvxF5K22yVZW12ydIw4lGZY9J/duuE8InhSExIKruRmwSxAX1qXO5bxrDbhxg
+         DaWA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796236207; x=1796841007;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GMQzdwE1v373nVidVam4jPoBbT3SWZV629FXl+Iw2sQ=;
+        b=lMdge0TAoLn1nDf6qsCTQkEvSa0YZ7p9v6486SdnoAVDui5AkNYj1avPByZiUM9tcX
+         9uTQEdUFtbPtuwQOd2nPLL0gIwr1hfd31tMniY9hzuWRP0nHzxQS3CVxEAC+3CTZv26A
+         JAyoVO8kweAh2iE7vcvOxvxcAtdnYbkKvAIoZMHrKIc3+Ze6xcoViOkJG//E6kJGpuk2
+         L281ddl/G8T/Egrroqh2TCnq8UXOKnui4JBpGI5rPnMml37RFXgPFYGp0c9sdiNSCCcc
+         oAPbeLDxd202yY7wVBedhlYCMHXh4EEh3TgZhhdfQtFkvLObbhfHr3zkQO4u61UoDPDs
+         fxXg==
+X-Gm-Message-State: APuU4Z/zf7hHtBtQBb1IynpHAl0js9nV1NaE/GwhMC45D8l95hPqHTZA
+	h72LS2wVR+mrxprUY770rf0J64Ggbu6o81+YvxooUXKLmyOVWNjq94F9H4qJGA7iinIh355svjo
+	8wT3yW5/EQX5qM8LC47K7Uu5biN+oFr/fgi4C65QV7rUopTeTSdP4SBimXK72JBymYYsFJ0SZxq
+	WDiJDz4sWKdsFr3l6pso/5d0TqvL0l6xE=
+X-Gm-Gg: AZFdTZd7/QJF+nVnSspm7tHaiNQMOE10bD7ZyWAWH7G9TmGsARxDVSshkwmWSaPbUpe
+	mcWN1Utu1r77hmxp3NrOGOQ9z83BnOzJAwlBQDlTkd5syhl6q6mhFeY5exEcmNwS+SbfMnKA9lr
+	TqERAUtcqnB4xzufz7u3YOQNj/t9tIxoKSHhYbyILUEhiBgivkgJrrtePAaUZK0wa8fISGUQqCw
+	ee4ApnBjIoS6y4CyeFKzvLkj/ozk3PU
+X-Received: by 2002:a17:90b:388d:b0:3ac:fe93:a731 with SMTP id 98e67ed59e1d1-3b41cb235d6mr39866674a91.56.1796236207137;
+        Wed, 02 Dec 2026 10:30:07 -0800 (PST)
+X-Received: by 2002:a17:90b:388d:b0:3ac:fe93:a731 with SMTP id
+ 98e67ed59e1d1-3b41cb235d6mr39866637a91.56.1796236206648; Wed, 02 Dec 2026
+ 10:30:06 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -73,417 +110,102 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: kYE8wk4aMY5icL_Q7zMoRTKqGG9Xi4gN
-X-Proofpoint-ORIG-GUID: kYE8wk4aMY5icL_Q7zMoRTKqGG9Xi4gN
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX8os9DZE2s4Zq
- ToPJ10D1bY0/oYmsBrr/OMqv886B2KjvC3Ill0uZJWgiOVuDCf5EE8E215jx4XHTkZEZ3MEqx+D
- xnf+JILT49ZbopAuVuln5yPKSmU4+ok=
-X-Authority-Info-Out: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b1062bd
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=FseGFa0Ubrda8wqeEFuV:22 a=LsmjfFaKHZ60jPCTNvPr:22 a=Yl5iA8-PW_Y7gXrYGfMA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX9OWwAT+W+qTk
- IBYPLRDapkVz3PFENkt2vfJDBegyS5rToDyR/WUL31tnYMXUsh94KIDwOZKI4upF91iiRJrCf+6
- tIefe4Z0rec7PROEE6pdCsaqF/bbFzFWKLGAJX9XZEkWjYEhpttNU+K8PSXB6DkuhgN+2s1+MNE
- nATVFfFqh5PLgD5U1EIxiZ70zKgbF6WS0LMN7sNM6Su8i32x4aWZSV/BAJTX9fCVVTUS+BTxvqf
- frCG8RnIksczPcJN8ZwUDc0aiQ4oFElGwMNDhOhP7NDB2o+d6KOhN7YYKWFmU/rwUTYeHqo/fnj
- Q705x7xOPdK5rckZsWSD+cLeXvn0/o3WUt/muVTZoaER8LnU2LWvuKU37u1vM4=
-X-JNJ: AAAAAAABmhHg7Iswbr2+YgzpTRaXK6mm3EKcNy/M61lM4pALXKSN724gKNXiXk/ab9fD0l
- QB1ck/D/rpm5Z+SZgseOCpBqFtSIjG7TmYK8DHUUsMZwU4Z1OjiefNLvIuL54bd6SifT6r
- 1pN68PIK3PnlMbIE/j3JjWKZ7JWiNiS6cuKPLEOwQpT+bfFtG5c46a8DPt7yb+Lj4cIkYQ
- rMyaqfegkSFr2HTh1i8j8ADq9xrjr4lRiwXWgyXLAebGYRGZXm3IBd5o2R/ihPjpBaF+gY
- PUVD9dj8tWywac9Oob8uvDXV1MSB4imc0tvcQ6kqlyITIw+OaSeCPI1wWP6kxW7yEAobds
- HB8h4a/3ILbYtQGADck8uMdIJn0C7IoFNJnMp+oHlToOyTMGa7V8KA0dDzssRni9qbLNUz
- GyY2FAp1Eu1VSH8SGnyofUZtSFV6Mp7TETP0/cdlzIYLI7RtlUVNlmQekcuxTrn/2UviWE
- aTFnB23sG3opPIOm1xob2kU3OBFquGbhbGjRKMxwvWtppOGwuXMpqB3EWP9ZJCWFt3VHwA
- uE1lr5UwURHFcoi9p4W3S5TXkQZQYi/1MAmNXM5vYFXW46lkkDicLoDEZp6sChw0pCyqhk
- YT8QeJa7D4H1ptPUZOUMC6TdaCc+EqRYuwTZ52ZUT1WwI2YZzeHkq46lzGKY16qGUh5etO
- TV86HcdHW3yZZlpu/R1TRdQHAgyMgjOW9obnN8VO16LLGQgTdAg8UBO9MxNfg8cWQfePRE
- wgklH9qyrUUYSJjDRYke0Jwc6uJyjqVh0H0qNuUsPMQxYehdqk8Bk1osb8CJ3hI4Q49Mov
- U3Ny5lydE/9Xl2SZCEP9WzWfBBwWrNI6n8Fdc3pfkw==
+References: <20261124221758.3230929-7-toddfreed@meta.com> <179591022206.3135.561641643662591036@kernel.org>
+In-Reply-To: <179591022206.3135.561641643662591036@kernel.org>
+From: Todd Bert Freed <toddfreed@meta.com>
+Date: Wed, 2 Dec 2026 10:29:54 -0800
+X-Gm-Features: Aa3M54oQw4HAXTIy3XzUz6kf4Q3Nx2R7H2uEDtdK8BAaFUz-Jf9zQxH8aY2jX_o
+Message-ID: <CADh2yMyEQuGuWDm4rdgciu5jmdhg7YC59Q-yrQqEyuJKVwAd8A@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 06/12] net/sched: add act_psp for psp
+ transport mode
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, andrew+netdev@lunn.ch,
+        bjorn@kernel.org, borisp@nvidia.com, cratiu@nvidia.com,
+        daniel.zahka@gmail.com, donald.hunter@gmail.com, dtatulea@nvidia.com,
+        edumazet@kernel.org, kuba@kernel.org, jhs@mojatatu.com,
+        jiri@resnulli.us, leon@kernel.org, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        linux-rdma@vger.kernel.org, mbloch@nvidia.com, pabeni@redhat.com,
+        pctammela@mojatatu.com, saeedm@nvidia.com, horms@kernel.org,
+        tariqt@nvidia.com, weiwan@google.com, willemdebruijn.kernel@gmail.com,
+        kuniyu@google.com, bpf@vger.kernel.org, ast@fiberby.net,
+        qingfang.deng@linux.dev, toke@redhat.com, shuah@kernel.org,
+        corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+        matttbe@kernel.org, dsahern@kernel.org, j.koeppeler@tu-berlin.de,
+        hangbin.liu@linux.dev
+Content-Type: text/plain; charset="UTF-8"
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX0c6sh1SzYxvQ
+ n8UrZkbOHXagujmyBEoeTfE9vPptT38i7TTWzXSf12iRyCTTgaYp6LZc+7ygBBVgHflGFXn2xCK
+ IOZqYrU6eSh9ky2+XEOfmaZu5ggzUh3huRX/hYnl+LxXtFnVM57UU3gsu1eeRdJzsCiKPWvf1sS
+ KxSio+ykKt0BaaFqKK2IDsblc7zdrUI6apyFVTH9Ah1NWvrovouX4UikD/8xY590k3Az73WikXV
+ 1knvvkiE/rfzEqfYY2rxjANEqSJ/4clBTHNnIaC+1tgdtQOuDw0l458SGukblfDrE6HAJ6+6We0
+ +FwnmIAxYZotCotAKJcxkWisynIpIa7DDVu6iL/oP0jAXzGRoQgeqfLMhC5GelKq7j5V9QcCa9D
+ XMJQDPoHe6Fp0m7uSSUmU7NLYjdgNdaCMG2cHO5Jklf2W3bMV8H5ErEs5/AN8BcoAi5ltF4luBd
+ fkXBhdHn8OpXE0lRGXA==
+X-Proofpoint-ORIG-GUID: RHMdnIJl-rODCfY93rUTqF3Eh74uBcrP
+X-Authority-Analysis: v=2.4 cv=dK8zC+Zb c=1 sm=1 tr=0 ts=6b1063af cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22
+ a=VwQbUJbxAAAA:8 a=RUGQRKH_EixZywuEZssA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-GUID: RHMdnIJl-rODCfY93rUTqF3Eh74uBcrP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MyBTYWx0ZWRfX8Bdfn1G3i4pL
+ frWru3jPyU1tDtuSsdlVG9UKlwh25LMiHz0/7Iv8RJmdP1+cYEEg7rhe6Me6yk3MMwzeUPeyFZq
+ hlHk+iP7s/YNwlNhthsz+UkbP8b2mWY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-02_07,2025-10-01_01
 
-Share the IPv4 multipath PMTU tests with IPv6. With an MTU of 1500
-behind both routers, check that one oversized ping creates a PMTU
-exception of 1500 on both paths.
+> [Severity: Medium]
+> Can a later action in the same rule move this skb to ingress with
+> skb->decrypted still set?
+>
+> The skb then reaches TCP with decrypted set. On a kTLS socket using
+> TLS_HW RX offload:
+> ...
+> Would the record then count as already decrypted and authenticated by
+> the NIC, so software decryption and tag verification are skipped? If so,
+> plaintext chosen by whoever controls the tc rule would be accepted as
+> genuine TLS record data. That plaintext could be a frame built with
+> AF_PACKET or rewritten with pedit.
+> ...
+> A later patch in the series, Documentation/networking/psp.rst, says such
+> a packet is "delivered locally with skb->decrypted still set" and calls
+> this unsupported. The kernel still doesn't prevent it, and the document
+> doesn't cover the kTLS impact. The code is still the same at the end of
+> the series.
+>
+> Reaching this needs all of the following:
+>
+>   - CAP_NET_ADMIN in the netns.
+>   - A PSP association that the netns can access.
+>   - PSP hardware.
+>   - A kTLS HW RX socket in the same netns.
 
-For the asymmetric case, use IPv6 flow labels to send one ping through
-each router. R1 reports an MTU of 1400. Only the path through R1 should
-cache that value because the link from the host to R2 has an MTU of
-1350. R2 then reports an MTU of 1300, which both paths should cache.
+tl;dr - before this series, if an skb that originated from the network
+had skb->decrypted set, then it definitely had been decrypted by the
+device.
 
-Use ICMP datagram sockets for ping. With a raw socket, rawv6_err() can
-process the same Packet Too Big a second time. Its lookup can select the
-other path and make the test pass without the fix.
+The new psp encap action sets skb->decrypted on egress, but the skb could
+later be redirected to ingress.
 
-Without the preceding fix, both IPv6 tests fail with legacy nexthops and
-with nexthop objects.
+Thus, you could now have an skb from the network which traverses
+ingress -> egress -> ingress, and is delivered locally with
+skb->decrypted set, but which had not, in fact, been decrypted by the
+device. I reproduced this with CX7.
 
-Signed-off-by: Vladimir Vdovin <deliran@verdict.gg>
----
- tools/testing/selftests/net/pmtu.sh | 253 +++++++++++++++++++++-------
- 1 file changed, 194 insertions(+), 59 deletions(-)
+Note the previous discussion about egress-to-ingress redirect, here
 
-diff --git a/tools/testing/selftests/net/pmtu.sh b/tools/testing/selftests/net/pmtu.sh
-index a5d602a453c9..9403e87ee608 100755
---- a/tools/testing/selftests/net/pmtu.sh
-+++ b/tools/testing/selftests/net/pmtu.sh
-@@ -204,12 +204,18 @@
- #	addresses have multipath routes to each other, b_r1 mtu = 1500.
- #	Check that PMTU exceptions are created for both paths.
- #
-+# - pmtu_ipv6_mp_exceptions
-+#	Same as above but with IPv6
-+#
- # - pmtu_ipv4_mp_asym_exceptions
- #	Same topology as pmtu_ipv4_mp_exceptions, with b_r1 mtu = 1400,
- #	a_r2 mtu = 1350 and b_r2 mtu = 1300. Pick a flow through each router
- #	and check that a Fragmentation Needed from R1 creates a PMTU
- #	exception on the path via R1 only, as the path via R2 can't carry
- #	1400, then that a flow through R2 lowers the PMTU of both paths
-+#
-+# - pmtu_ipv6_mp_asym_exceptions
-+#	Same as above but with IPv6
- 
- source lib.sh
- 
-@@ -280,7 +286,9 @@ tests="
- 	pmtu_ipv4_route_change		ipv4: PMTU exception w/route replace	1
- 	pmtu_ipv6_route_change		ipv6: PMTU exception w/route replace	1
- 	pmtu_ipv4_mp_exceptions		ipv4: PMTU multipath nh exceptions	1
--	pmtu_ipv4_mp_asym_exceptions	ipv4: PMTU multipath exceptions, asym MTU	1"
-+	pmtu_ipv6_mp_exceptions		ipv6: PMTU multipath nh exceptions	1
-+	pmtu_ipv4_mp_asym_exceptions	ipv4: PMTU multipath exceptions, asym MTU	1
-+	pmtu_ipv6_mp_asym_exceptions	ipv6: PMTU multipath exceptions, asym MTU	1"
- 
- # Addressing and routing for tests with routers: four network segments, with
- # index SEGMENT between 1 and 4, a common prefix (PREFIX4 or PREFIX6) and an
-@@ -361,6 +369,9 @@ host4_a_addr="192.168.99.99"
- host4_a_net="192.168.97"
- host4_b_addr="192.168.88.88"
- 
-+host6_a_addr="fc00:1000::a"
-+host6_b_addr="fc00:1001::b"
-+
- dummy6_0_prefix="fc00:1000::"
- dummy6_1_prefix="fc00:1001::"
- dummy6_mask="64"
-@@ -1003,49 +1014,119 @@ setup_ovs_bridge() {
- }
- 
- setup_multipath_new() {
--	# Set up host A with multipath routes to host B host4_b_addr
--	run_cmd ${ns_a} ip addr add ${host4_a_addr} dev lo
--	run_cmd ${ns_a} ip nexthop add id 401 via ${prefix4}.${a_r1}.2 dev veth_A-R1
--	run_cmd ${ns_a} ip nexthop add id 402 via ${prefix4}.${a_r2}.2 dev veth_A-R2
--	run_cmd ${ns_a} ip nexthop add id 403 group 401/402
--	run_cmd ${ns_a} ip route add ${host4_b_addr} src ${host4_a_addr} nhid 403
-+	family=${1}
- 
--	# Set up host B with multipath routes to host A host4_a_addr
--	run_cmd ${ns_b} ip addr add ${host4_b_addr} dev lo
--	run_cmd ${ns_b} ip nexthop add id 401 via ${prefix4}.${b_r1}.2 dev veth_B-R1
--	run_cmd ${ns_b} ip nexthop add id 402 via ${prefix4}.${b_r2}.2 dev veth_B-R2
--	run_cmd ${ns_b} ip nexthop add id 403 group 401/402
--	run_cmd ${ns_b} ip route add ${host4_a_addr} src ${host4_b_addr} nhid 403
-+	if [ ${family} -eq 4 ]; then
-+		host_a_addr=${host4_a_addr}
-+		host_b_addr=${host4_b_addr}
-+		nodad=""
-+		nh_a_r1=${prefix4}.${a_r1}.2
-+		nh_a_r2=${prefix4}.${a_r2}.2
-+		nh_b_r1=${prefix4}.${b_r1}.2
-+		nh_b_r2=${prefix4}.${b_r2}.2
-+	else
-+		host_a_addr=${host6_a_addr}
-+		host_b_addr=${host6_b_addr}
-+		nodad="nodad"
-+		nh_a_r1=${prefix6}:${a_r1}::2
-+		nh_a_r2=${prefix6}:${a_r2}::2
-+		nh_b_r1=${prefix6}:${b_r1}::2
-+		nh_b_r2=${prefix6}:${b_r2}::2
-+	fi
-+
-+	# Set up host A with multipath routes to host B host_b_addr
-+	run_cmd ${ns_a} ip addr add ${host_a_addr} dev lo ${nodad}
-+	run_cmd ${ns_a} ip nexthop add id ${family}01 via ${nh_a_r1} dev veth_A-R1
-+	run_cmd ${ns_a} ip nexthop add id ${family}02 via ${nh_a_r2} dev veth_A-R2
-+	run_cmd ${ns_a} ip nexthop add id ${family}03 group ${family}01/${family}02
-+	run_cmd ${ns_a} ip route add ${host_b_addr} src ${host_a_addr} nhid ${family}03
-+
-+	# Set up host B with multipath routes to host A host_a_addr
-+	run_cmd ${ns_b} ip addr add ${host_b_addr} dev lo ${nodad}
-+	run_cmd ${ns_b} ip nexthop add id ${family}01 via ${nh_b_r1} dev veth_B-R1
-+	run_cmd ${ns_b} ip nexthop add id ${family}02 via ${nh_b_r2} dev veth_B-R2
-+	run_cmd ${ns_b} ip nexthop add id ${family}03 group ${family}01/${family}02
-+	run_cmd ${ns_b} ip route add ${host_a_addr} src ${host_b_addr} nhid ${family}03
- }
- 
- setup_multipath_old() {
--	# Set up host A with multipath routes to host B host4_b_addr
--	run_cmd ${ns_a} ip addr add ${host4_a_addr} dev lo
--	run_cmd ${ns_a} ip route add ${host4_b_addr} \
--			src ${host4_a_addr} \
--			nexthop via ${prefix4}.${a_r1}.2 weight 1 \
--			nexthop via ${prefix4}.${a_r2}.2 weight 1
-+	family=${1}
-+
-+	if [ ${family} -eq 4 ]; then
-+		host_a_addr=${host4_a_addr}
-+		host_b_addr=${host4_b_addr}
-+		nodad=""
-+		nh_a_r1=${prefix4}.${a_r1}.2
-+		nh_a_r2=${prefix4}.${a_r2}.2
-+		nh_b_r1=${prefix4}.${b_r1}.2
-+		nh_b_r2=${prefix4}.${b_r2}.2
-+	else
-+		host_a_addr=${host6_a_addr}
-+		host_b_addr=${host6_b_addr}
-+		nodad="nodad"
-+		nh_a_r1=${prefix6}:${a_r1}::2
-+		nh_a_r2=${prefix6}:${a_r2}::2
-+		nh_b_r1=${prefix6}:${b_r1}::2
-+		nh_b_r2=${prefix6}:${b_r2}::2
-+	fi
-+
-+	# Set up host A with multipath routes to host B host_b_addr
-+	run_cmd ${ns_a} ip addr add ${host_a_addr} dev lo ${nodad}
-+	run_cmd ${ns_a} ip route add ${host_b_addr} \
-+			src ${host_a_addr} \
-+			nexthop via ${nh_a_r1} weight 1 \
-+			nexthop via ${nh_a_r2} weight 1
- 
--	# Set up host B with multipath routes to host A host4_a_addr
--	run_cmd ${ns_b} ip addr add ${host4_b_addr} dev lo
--	run_cmd ${ns_b} ip route add ${host4_a_addr} \
--			src ${host4_b_addr} \
--			nexthop via ${prefix4}.${b_r1}.2 weight 1 \
--			nexthop via ${prefix4}.${b_r2}.2 weight 1
-+	# Set up host B with multipath routes to host A host_a_addr
-+	run_cmd ${ns_b} ip addr add ${host_b_addr} dev lo ${nodad}
-+	run_cmd ${ns_b} ip route add ${host_a_addr} \
-+			src ${host_b_addr} \
-+			nexthop via ${nh_b_r1} weight 1 \
-+			nexthop via ${nh_b_r2} weight 1
- }
- 
-+
- setup_multipath() {
-+	family="$1"
-+
-+	if [ ${family} -eq 4 ]; then
-+		host_a_addr=${host4_a_addr}
-+		host_b_addr=${host4_b_addr}
-+		nh_r1_a=${prefix4}.${a_r1}.1
-+		nh_r1_b=${prefix4}.${b_r1}.1
-+		nh_r2_a=${prefix4}.${a_r2}.1
-+		nh_r2_b=${prefix4}.${b_r2}.1
-+	else
-+		host_a_addr=${host6_a_addr}
-+		host_b_addr=${host6_b_addr}
-+		nh_r1_a=${prefix6}:${a_r1}::1
-+		nh_r1_b=${prefix6}:${b_r1}::1
-+		nh_r2_a=${prefix6}:${a_r2}::1
-+		nh_r2_b=${prefix6}:${b_r2}::1
-+	fi
-+
- 	if [ "$USE_NH" = "yes" ]; then
--		setup_multipath_new
-+		setup_multipath_new ${family}
- 	else
--		setup_multipath_old
-+		setup_multipath_old ${family}
- 	fi
- 
- 	# Set up routers with routes to dummies
--	run_cmd ${ns_r1} ip route add ${host4_a_addr} via ${prefix4}.${a_r1}.1
--	run_cmd ${ns_r2} ip route add ${host4_a_addr} via ${prefix4}.${a_r2}.1
--	run_cmd ${ns_r1} ip route add ${host4_b_addr} via ${prefix4}.${b_r1}.1
--	run_cmd ${ns_r2} ip route add ${host4_b_addr} via ${prefix4}.${b_r2}.1
-+	run_cmd ${ns_r1} ip route add ${host_a_addr} via ${nh_r1_a}
-+	run_cmd ${ns_r2} ip route add ${host_a_addr} via ${nh_r2_a}
-+	run_cmd ${ns_r1} ip route add ${host_b_addr} via ${nh_r1_b}
-+	run_cmd ${ns_r2} ip route add ${host_b_addr} via ${nh_r2_b}
-+
-+	# Let ping use ICMPv6 datagram sockets to avoid handling a PTB twice.
-+	${ns_a} sysctl -q -w net.ipv4.ping_group_range="0 2147483647"
-+}
-+
-+setup_multipath4() {
-+	setup_multipath 4
-+}
-+
-+setup_multipath6() {
-+	setup_multipath 6
- }
- 
- setup() {
-@@ -2386,8 +2467,18 @@ test_pmtu_ipv6_route_change() {
- 	test_pmtu_ipvX_route_change 6
- }
- 
--test_pmtu_ipv4_mp_exceptions() {
--	setup namespaces routing multipath || return $ksft_skip
-+test_pmtu_ipvX_mp_exceptions() {
-+	family=${1}
-+
-+	if [ ${family} -eq 4 ]; then
-+		ping=ping
-+		dst="${host4_b_addr}"
-+	else
-+		ping=${ping6}
-+		dst="${host6_b_addr}"
-+	fi
-+
-+	setup namespaces routing multipath${family} || return $ksft_skip
- 
- 	trace "${ns_a}"  veth_A-R1    "${ns_r1}" veth_R1-A \
- 	      "${ns_r1}" veth_R1-B    "${ns_b}"  veth_B-R1 \
-@@ -2406,44 +2497,69 @@ test_pmtu_ipv4_mp_exceptions() {
- 	mtu "${ns_b}"  veth_B-R2 1500
- 
- 	# Ping and expect two nexthop exceptions for two routes
--	run_cmd ${ns_a} ping -q -M want -i 0.1 -c 1 -s 1800 "${host4_b_addr}"
-+	run_cmd ${ns_a} ${ping} -q -M want -i 0.1 -c 1 -s 1800 "${dst}"
- 
- 	# Check that exceptions have been created with the correct PMTU
--	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
--	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
-+	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
-+	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
- 
- 	check_pmtu_value "1500" "${pmtu_a_R1}" "exceeding MTU (veth_A-R1)" || return 1
- 	check_pmtu_value "1500" "${pmtu_a_R2}" "exceeding MTU (veth_A-R2)" || return 1
- }
- 
--# Pick a source address out of ${host4_a_net} for a flow from host A to
--# ${1} through ${2}: the IPv4 multipath hash covers addresses only by
--# default
-+test_pmtu_ipv4_mp_exceptions() {
-+	test_pmtu_ipvX_mp_exceptions 4
-+}
-+
-+# Pick an IPv4 source address or an IPv6 flow label for a flow from host A
-+# to ${2} through ${3}. Both ip and ping take the flow label in hex.
- mp_flow_via() {
--	dst="${1}"
--	oif="${2}"
-+	family="${1}"
-+	dst="${2}"
-+	oif="${3}"
- 
- 	for i in $(seq 1 32); do
--		flow="${host4_a_net}.${i}"
--		${ns_a} ip route get ${dst} from ${flow} |
-+		if [ ${family} -eq 4 ]; then
-+			flow="${host4_a_net}.${i}"
-+			lookup="from ${flow}"
-+		else
-+			flow="$(printf "0x%x" ${i})"
-+			lookup="from ${host6_a_addr} ipproto 58 flowlabel ${flow}"
-+		fi
-+		${ns_a} ip route get ${dst} ${lookup} |
- 			grep -q " dev ${oif} " && echo "${flow}" && return
- 	done
- 
- 	return 1
- }
- 
--test_pmtu_ipv4_mp_asym_exceptions() {
--	setup namespaces routing multipath || return $ksft_skip
-+test_pmtu_ipvX_mp_asym_exceptions() {
-+	family=${1}
-+
-+	if [ ${family} -eq 4 ]; then
-+		ping=ping
-+		dst="${host4_b_addr}"
-+	else
-+		ping=${ping6}
-+		dst="${host6_b_addr}"
-+	fi
-+
-+	setup namespaces routing multipath${family} || return $ksft_skip
- 
- 	trace "${ns_a}"  veth_A-R1    "${ns_r1}" veth_R1-A \
- 	      "${ns_r1}" veth_R1-B    "${ns_b}"  veth_B-R1 \
- 	      "${ns_a}"  veth_A-R2    "${ns_r2}" veth_R2-A \
- 	      "${ns_r2}" veth_R2-B    "${ns_b}"  veth_B-R2
- 
--	# Source addresses for mp_flow_via(), with routes back to them
--	run_cmd ${ns_a} ip route add local ${host4_a_net}.0/24 dev lo
--	run_cmd ${ns_r1} ip route add ${host4_a_net}.0/24 via ${prefix4}.${a_r1}.1
--	run_cmd ${ns_r2} ip route add ${host4_a_net}.0/24 via ${prefix4}.${a_r2}.1
-+	if [ ${family} -eq 4 ]; then
-+		# Source addresses for mp_flow_via(), with routes back to them
-+		run_cmd ${ns_a} ip route add local ${host4_a_net}.0/24 dev lo
-+		run_cmd ${ns_r1} ip route add ${host4_a_net}.0/24 via ${prefix4}.${a_r1}.1
-+		run_cmd ${ns_r2} ip route add ${host4_a_net}.0/24 via ${prefix4}.${a_r2}.1
-+	else
-+		${ns_a} ip route get ${dst} ipproto 58 flowlabel 0x1 >/dev/null 2>&1 || {
-+			err "  ip route get flowlabel not supported"; return $ksft_skip; }
-+	fi
- 
- 	# Set up initial MTU values: 1400 behind R1, 1350 to R2, 1300 behind R2
- 	mtu "${ns_a}"  veth_A-R1 2000
-@@ -2456,29 +2572,48 @@ test_pmtu_ipv4_mp_asym_exceptions() {
- 	mtu "${ns_r2}" veth_R2-B 1300
- 	mtu "${ns_b}"  veth_B-R2 1300
- 
--	flow_r1="$(mp_flow_via ${host4_b_addr} veth_A-R1)" || {
-+	flow_r1="$(mp_flow_via ${family} ${dst} veth_A-R1)" || {
- 		err "  no flow through veth_A-R1 found"; return 1; }
--	flow_r2="$(mp_flow_via ${host4_b_addr} veth_A-R2)" || {
-+	flow_r2="$(mp_flow_via ${family} ${dst} veth_A-R2)" || {
- 		err "  no flow through veth_A-R2 found"; return 1; }
-+	if [ ${family} -eq 4 ]; then
-+		ping_r1="${ping} -I ${flow_r1}"
-+		ping_r2="${ping} -I ${flow_r2}"
-+	else
-+		ping_r1="${ping} -I ${host6_a_addr} -F ${flow_r1}"
-+		ping_r2="${ping} -I ${host6_a_addr} -F ${flow_r2}"
-+	fi
- 
--	# A Fragmentation Needed from R1 is cached on the path via R1, not on
--	# the path via R2, whose link can't carry 1400
--	run_cmd ${ns_a} ping -I ${flow_r1} -q -M want -i 0.1 -c 1 -s 1800 "${host4_b_addr}"
-+	# The error from R1 is cached on the path via R1, not on the path via
-+	# R2, whose link can't carry 1400
-+	run_cmd ${ns_a} ${ping_r1} -q -M want -i 0.1 -c 1 -s 1800 "${dst}"
- 
--	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
--	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
-+	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
-+	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
- 	check_pmtu_value "1400" "${pmtu_a_R1}" "exceeding MTU via R1 (veth_A-R1)" || return 1
- 	check_pmtu_value "" "${pmtu_a_R2}" "exceeding MTU via R1 (veth_A-R2)" || return 1
- 
- 	# The lower MTU behind R2 lowers the PMTU of both paths
--	run_cmd ${ns_a} ping -I ${flow_r2} -q -M want -i 0.1 -c 1 -s 1280 "${host4_b_addr}"
-+	run_cmd ${ns_a} ${ping_r2} -q -M want -i 0.1 -c 1 -s 1280 "${dst}"
- 
--	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R1)"
--	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${host4_b_addr}" oif veth_A-R2)"
-+	pmtu_a_R1="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R1)"
-+	pmtu_a_R2="$(route_get_dst_pmtu_from_exception "${ns_a}" "${dst}" oif veth_A-R2)"
- 	check_pmtu_value "1300" "${pmtu_a_R1}" "exceeding MTU via R2 (veth_A-R1)" || return 1
- 	check_pmtu_value "1300" "${pmtu_a_R2}" "exceeding MTU via R2 (veth_A-R2)" || return 1
- }
- 
-+test_pmtu_ipv4_mp_asym_exceptions() {
-+	test_pmtu_ipvX_mp_asym_exceptions 4
-+}
-+
-+test_pmtu_ipv6_mp_asym_exceptions() {
-+	test_pmtu_ipvX_mp_asym_exceptions 6
-+}
-+
-+test_pmtu_ipv6_mp_exceptions() {
-+	test_pmtu_ipvX_mp_exceptions 6
-+}
-+
- usage() {
- 	echo
- 	echo "$0 [OPTIONS] [TEST]..."
--- 
-2.56.0
+ * https://lore.kernel.org/netdev/20261118182729.21bcf5f5@kernel.org
 
+In this case, the concern is not about preventing cleartext leaks onto
+the network (it can't cause that), but about preventing local delivery
+of unauthenticated data.
+
+I am going to address this by adding a new patch which drops packets
+redirected from egress to ingress, by mirred or bpf, when a METADATA_PSP
+dst is present.
+
+-Todd
+
+pw-bot: cr
