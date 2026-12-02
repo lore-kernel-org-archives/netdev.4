@@ -1,117 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203221;
-	b=DS8B0ccfBegIP//M+JHQqPsCHzU60Ckpb0Ti4L81B1Kthy7P2a3ckOSwOUKV1mRske9E
-	 LQaAr91lg7FUo+TSAZwNGYuKLdOL41rs3NsXMrtbozBQBNkkLeZXwHZWkp4/e6RFFfWf9
-	 4wxUEKVeXDLtBywSopBBS7aXvrJ+V+oQTn6ktbsfmPrJ8DK9HMYQB4ljC0ml5nZ3glTOn
-	 3VLW/hbzzjqBT2zPDjlfHIvHUfmDCfpgqSMofMJOrwivdBfTzekRSmBm9O2BSwduWOhbr
-	 RajKXA105Q20adCvqS+PqtQFOiRAxyhNBOZHoLxQQqY280TThYw/Hxq1hcI7iA1DbbQ==
+	t=1796203474;
+	b=v1C3acdgynNU8WU7AOKxXKhVND5HDmr7Xxvh/NWili45vEK0jrMysnpHLmMRxExS18kA
+	 tzAvOzP8+hsNasqX2L8mAIlfHRVPPoHHDysyzCs+0MFScGpBel50pDqa3L5eokz9sB3+n
+	 wOIbYojwlxcfR0UYdkKgJ/mhwMtdPJLOLvPEfdupxXtTQI6VMksVbPRWdazyMn0zsyrSI
+	 VBbEjJ1MUncNJ4X0K89LuKefFzd4F3H8hPu4uw3dUYkkvbf/CcWOzCa+a6Cyrf1x0xL1w
+	 /8XtBO+WhVy5TEfSFX4lpRsO6ykpmN9REde3NPuNbUh87Pdf868y5esmB3Mr2pw796w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203221;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=brOZv5SI49T3h4s5d6eVa693ftZ2QdBnGV3MaU86/gM=;
-	b=kDgP9qW9aObQeS3AcmRDwrlKaU15UQ4etQ/mJe4SMD4JIvoMu/naEDAGj4XDh4DXqTqj
-	 UcJm4+8t7WG6uHVI5OkwzMNmuDGDITW1bIk+hCstEtf687a0JiVN6GA5yUCngANy05PIo
-	 GDLc6Md8wBiu+sEKlXZlvp94u/oWgZnEcShodqR6iQFO4nTCeWI4VZ+3D8ktl3qV1T/cV
-	 Bjw29uRLhKdQIfDBnzrtSqiQ9X2SMh4YrYzVxxrv3/A1LnaPAVoUf4z0RiH1L/p4ykzZN
-	 N6cmv2jkSdDvqDU8YYKCl7WTnEwN2/5eg6m9L1pZZqinhNy9OafBvXurq0RKKUNTjBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203474;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Thbx6ZTNKqPdffVCqCzW5Je4fhf9S5BVhvRQu400q+w=;
+	b=5Vvuqo/5AUQDLbnFJ3vFNieVahHjKrPARBaBEFbfWzVUr6S1YQbfN7khhxuy9Anf2aLt
+	 p4P4L1UrL38eju/lU6y375jFJujqYkc6q/+tEfXepruPA4IagMK68oYCBv/bBYF4eNH1+
+	 GH4trYVYfrGj/+x9USP1WnQmCMSL7ZgyU1JCRvFxC1KYwcFuVDWKTStV+NHYZP2ulhO1j
+	 IKDjSi18w0oDZf2NC2c91NqTp3JwO1e9vjLbPLdobvJrGhvZXKR6SD+y2nBtGNZ2Ek4n7
+	 Uvq6VT89T1xX0A5BJsqj93bo0sddoedWAF7H15s7fspOLjlCyiFfxXBA7HMwNMAEzYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AZ6H64cU;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="JC1icL/8";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=FocL7Mbj;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50F3606A323
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:20:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D50F3606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79D6606A31A;
+	Wed,  2 Dec 2026 09:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79D6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AZ6H64cU;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JC1icL/8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796203219;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=brOZv5SI49T3h4s5d6eVa693ftZ2QdBnGV3MaU86/gM=;
-	b=AZ6H64cUl1WFnbP0KYvVqSFLjnF9IfaSguOb2tgH5MxIMcupf/yOzbRWa60Yk4wh74JSr9
-	qpD7uImH/+NwFy2TmPV883Yo0iM9FmQqxetpHXseX61NM0PCgKxuvgozyocXzGrbc0m3z2
-	iEJkPtoctMphe7OrxmmuuZr3jJOewb8=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-595-BY7pZyQrNMy9jskBuJCD0A-1; Wed, 2 Dec 2026 09:20:18 +0000
-X-MC-Unique: BY7pZyQrNMy9jskBuJCD0A-1
-X-Mimecast-MFC-AGG-ID: BY7pZyQrNMy9jskBuJCD0A_1796203217
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bbc325f62cso17033895e9.2
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:20:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796203217; x=1796808017; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=brOZv5SI49T3h4s5d6eVa693ftZ2QdBnGV3MaU86/gM=;
-        b=JC1icL/8OQxc45X31xNng7c09AhY71/lUu86I22YdcmhGPbifbko/77lMS7WbDf8MA
-         vlZA/Oc5WZVKB3tbsvTIFyxrGRqCqhubDjEetbyTquUDwg8VCPET0foP+NG41Qn/NTcP
-         /+XNGU56NhH4Imx1PqzXR/2MPuTdCP9ps/YFcAhUcaEjht7yaCk+G6MGdCbgmI2zwPJR
-         mcW/6uVQiZ67a03IOgDGLa+aJQ9pCrcTlYc3nagAbYe77wt76pUktB8oBYLbNOrWC1Y3
-         qBwE9NRA+ArXXFcvEa+eIjxxqlOQU/Ck6Y+BQRLTw16x+m2OTdCU++g5PHE7F2I1N2Ge
-         MwOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796203217; x=1796808017;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=brOZv5SI49T3h4s5d6eVa693ftZ2QdBnGV3MaU86/gM=;
-        b=NG8r01R51YJ9pEIZUI6T7XvEAH5d9bOoPpsyy/M3fiK2VJhxh/QuuNu8Ko+EO13XBG
-         4yEL89mI1I4V2xs6QcbrSZt2A0yDcXYQI4VKvTQwfLtPI4xV4ELo3Lrjkv/c6z20MbF0
-         wVf29tpnFX5p4utU661bXBwasTil8JGKJPBzIxRDyGYuf4FZzjCxu4TiakO4B0m1Eeyk
-         TTd4rOzeXnA1C9LR29pMgeU9zB5vcnnyxyr9r6o6OjM5YdO91tzoya/tvgGyyZWReCnv
-         5uTVGr8SJ3ys4Kf7+0Ygc5PXDD5EVT1zhlHJ9g8jiHn8tin03DoOQdjx+PlzUisRmDox
-         Uqog==
-X-Forwarded-Encrypted: i=1; AL+hErE0i/SbNdLLpXTKgmFRlRKU4/NU3OjEl3zOAxwlM7t7i7ff5radxsMO3is+Ag2wJfYBnzcPAGU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9HJyKomBNSlyRDq/QLJ1Qqsiqx8dxTRuOEZY+G3U5puH8X5Bx7
-	inky/ty1/5bmpC23JNL8Dl7jaLD6krXyHfIApSEmxU/kw84QhVl8ydjKZ41oNaLd39Frf/AVwmt
-	nygNTZ+6bpEkKCaCnXW9GS8k79QDl1YAoXJuP+DiCeLTn7ZKwmrCWj1zlhA==
-X-Gm-Gg: AZFdTZckgKQh0UZusYJOKA+TN+no1r3zURuBx2KFSr4gQWzaJW+mIuxbVCrvdZd1rW2
-	7zNakb2WyxG1FmQDbUhHkx2Bq9r0INrwIHUbFZHj/5WKUoOBqumqeH/HIE7rxvTsC7+1q8UFT+k
-	Xbzx5Ydyya9xfTQHVXeyQXeleM/ezprmnE6J90aYLZdFYbAM7dyY4UOVoI3V1QRGpNhkXQAPT8f
-	Qk99Cqhho8VZTMTr5lmJm4QJAPLSbyIAxZZXWe+dIaYvaENoQm7XKmbGP+x1+oXeT72X9xv1Nn/
-	PNQtNz6utNulh7FdqMZb2s2o+1xSK6cQYLg2fzhpyU7y0FAocWUVjx7vnsRnbzJx9eOCZ2TFeNi
-	fF5NmqQPjZ9DhWjX1IvcNkJs2HX/RBpGbc09Iaax5pw==
-X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr876468225e9.5.1796203216816;
-        Wed, 02 Dec 2026 01:20:16 -0800 (PST)
-X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr876467515e9.5.1796203216240;
-        Wed, 02 Dec 2026 01:20:16 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906640a2sm666962485e9.0.2026.12.02.01.20.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:20:14 -0800 (PST)
-Date: Wed, 2 Dec 2026 04:20:12 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-Cc: Bilal Hashim <AeeSec@126.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Eugenio Perez <eperezma@redhat.com>, phind.uet@gmail.com,
-	kvm@vger.kernel.org, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] vhost/vsock: wait for RCU grace period before
- rehashing CID
-Message-ID: <20261202041047-mutt-send-email-mst@kernel.org>
-References: <179602872770.13688.17108715679213800277@126.com>
- <aw7fDHS1lUMOlvb2@sgarzare-redhat>
- <179614298864.2872.3567081270371906851@126.com>
- <aw_ahizdIqG-a7dt@sgarzare-redhat>
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=FocL7Mbj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1796203442;
+	bh=Thbx6ZTNKqPdffVCqCzW5Je4fhf9S5BVhvRQu400q+w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FocL7Mbj+fghnU7AnYY5qczDEbl7VlyLAz+JARxGHWA8MRQRYPzSvrtrbwfREWueI
+	 iX+Mm5HBKms7Gjl3Nnw2Z32ei6lPBBjdhaGR0eRZf087QXY2KQv7+Il8EDG520Q6GT
+	 q73NxHZMFPUKrVZHSXhxmq5yeN5sEx/kkvrazrHE=
+Received: from [129.217.186.248] ([129.217.186.248])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B29O0Yx008437
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 2 Dec 2026 10:24:00 +0100 (CET)
+Message-ID: <3fe11ba8-ad5d-46a0-a0d3-6ec61f090079@tu-dortmund.de>
+Date: Wed, 2 Dec 2026 10:24:00 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -121,215 +56,134 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw_ahizdIqG-a7dt@sgarzare-redhat>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/3] veth: earlier txq wake and stop under
+ backpressure
+To: Jesper Dangaard Brouer <hawk@kernel.org>, netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller"
+ <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Tim Gebauer <tim.gebauer@tu-dortmund.de>,
+        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang <jasowangio@gmail.com>, Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
+ <c774f09d-9704-4da7-880d-21b6ac3d5983@kernel.org>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <c774f09d-9704-4da7-880d-21b6ac3d5983@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 10:06:33AM +0100, Stefano Garzarella wrote:
-> On Wed, Dec 02, 2026 at 12:36:28AM +0800, Bilal Hashim wrote:
-> > In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
-> > assigned, hash_del_rcu(&vsock->hash) is immediately followed by
-> > hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
-> > waiting for an RCU grace period.
-> > 
-> > Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
-> > its next pointer while concurrent RCU readers in vhost_vsock_get()
-> > (called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
-> > vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
-> > This can cause RCU readers to:
-> > - jump to another hash bucket or terminate early, missing unrelated active
-> >  vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
-> >  to reset healthy connections or vhost_transport_send_pkt() to return
-> >  -ENODEV); or
-> > - loop indefinitely inside an RCU read-side critical section (RCU stall /
-> >  soft lockup) when two instances in the same bucket are repeatedly
-> >  rehashed via VHOST_VSOCK_SET_GUEST_CID.
-> > 
-> > Fix this by returning early when the CID is unchanged and calling
+On 12/2/26 09:15, Jesper Dangaard Brouer wrote:
 > 
-> Is this another optimization to be fixed in another patch?
 > 
-> I mean why this 2 changes should be in a single patch?
+> On 11/25/26 16:23, Simon Schippers wrote:
+>> While working on the veth BQL series [1], I noticed that veth was
+>> sometimes faster with BQL enabled than without it. Debugging this showed
+>> two reasons, both in how veth handles a full ptr_ring since commit
+>> dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to reduce
+>> TX drops"):
+>>
+>> - With BQL, the completions inside the NAPI loop wake the txq in the
+>>    middle of the poll. Without BQL, veth_poll() wakes the stopped peer
+>>    txq only at the end of the poll. The wake raises NET_TX_SOFTIRQ on the
+>>    consumer CPU, which then refills the ring from the qdisc itself
+>>    instead of consuming. Patch 2 wakes the txq in the middle of the poll,
+>>    so that the producer refills the ring on its own CPU. Patch 1 adds
+>>    PTR_RING_BATCH, which sets the wake point.
+>>
+>> - With BQL, veth_xmit() stops the txq after a successful produce.
+>>    Without BQL, it stops the txq only after a produce has failed, so
+>>    every refill ends with NETDEV_TX_BUSY and a requeue, which adds up to
+>>    many requeues under a flood. Patch 3 stops the txq as soon as the
+>>    ring is full, with a __ptr_ring_check_produce() right after the
+>>    produce, as in my tun patch [2].
+>>
+>> Here are some highlights for the whole series against net-next, with
+>> fq_codel on a veth pair with GRO on and TSO off, so that all traffic
+>> takes the NAPI ptr_ring path, as with an XDP program on the peer. In a
+>> virtme-ng VM on isolated host CPUs at a fixed frequency, 95% confidence
+>> intervals over 50 boots per kernel, 40 boots for two senders:
+>>
+>>    one sender, threaded NAPI     net-next        series
+>>    pktgen, 64 byte UDP           1078122 pps     +24.8 +-0.5%
+>>    iperf3 TCP                      32682 Mbit/s   +1.4 +-0.6%
+>>    iperf3 UDP, 64 byte               362 Mbit/s   +1.4 +-0.5%
+>>
+>>    two iperf3 senders, one queue
+>>    TCP, softirq NAPI               25798 Mbit/s  +51.9 +-0.8%
+>>    TCP, threaded NAPI              22480 Mbit/s  +15.0 +-1.2%
+>>    UDP, threaded NAPI                701 Mbit/s  +15.2 +-0.5%
+>>
+>> With a single sender and softirq NAPI the consumer runs on the sender's
+>> CPU and the ring does not fill. iperf3 stays within 0.4% there, and
+>> pktgen is 1.8% slower, which I could not separate from a shift of the
+>> code layout, see patch 3. No other regressions were found.
+>>
 > 
-> Also, this maybe can be combined when we check `other`, I mean something
-> like this:
-> 
-> 	mutex_lock(&vhost_vsock_mutex);
-> 	other = vhost_vsock_get(guest_cid, vsock->net);
-> 	if (other) {
->                 int ret = other == vsock ? 0 : -EADDRINUSE;
-> 
->                 mutex_unlock(&vhost_vsock_mutex);
->                 return ret;
->         }
-> 
-> But again, this should go in another patch IMHO.
-> 
-> > synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
-> > and re-inserting into vhost_vsock_hash.
-> > 
-> > Found by manual code inspection.
-> 
-> Since you just ignored me on v1:
-> 
-> mmm, really, it seems related to
-> https://lore.kernel.org/all/sashiko-outbox-222286@kernel.org/
-> no?
-> 
-> > 
-> > Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Bilal Hashim <AeeSec@126.com>
-> > ---
-> > Changes in v2:
-> > - Drop READ_ONCE()/WRITE_ONCE() changes on vsock->guest_cid, which are
-> >  already addressed separately by Nguyen's patch (thanks to Stefano
-> >  Garzarella for pointing this out).
-> > - Update Fixes: tag to 834e772c8db0 ("vhost/vsock: fix use-after-free in
-> >  network stack callers"), which introduced vhost_vsock_hash.
-> > ---
-> > drivers/vhost/vsock.c | 9 ++++++++-
-> > 1 file changed, 8 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-> > index 88a3103..622b9cc 100644
-> > --- a/drivers/vhost/vsock.c
-> > +++ b/drivers/vhost/vsock.c
-> > @@ -856,8 +856,15 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
-> > 		return -EADDRINUSE;
-> > 	}
-> > 
-> > -	if (vsock->guest_cid)
-> > +	if (vsock->guest_cid == guest_cid) {
-> > +		mutex_unlock(&vhost_vsock_mutex);
-> > +		return 0;
-> > +	}
-> > +
-> > +	if (vsock->guest_cid) {
-> > 		hash_del_rcu(&vsock->hash);
-> > +		synchronize_rcu();
-> 
-> We have vhost_vsock_mutex held here, is this okay?
-> 
-> Stefano
-> 
-> > +	}
-> > 
-> > 	vsock->guest_cid = guest_cid;
-> > 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
-> > 
+> Nice results, and a careful test setup.
 
+Thanks!
 
-Btw is it ok to hold srcu here? It's easily 20-100ms. does this happen
-on each vm boot? maybe just use nulls?  E.g. below (untested)?
-Feel free to use.
+> 
+> A note for others who test veth with a local sender. In my own veth
+> tests, the socket send limit can be the bottleneck, before the
+> ptr_ring or the qdisc. The test then measures the socket limit, not
+> the veth backpressure. So if you want to test the qdisc or the
+> ptr_ring, first make sure that one of them is the bottleneck.
 
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Exactly, the sender has to be faster than the NAPI consumer.
 
----
+The benchmarks in 2/3 show that pretty well: many qdisc requeues mean
+that the sender is faster than the consumer. With threaded NAPI,
+pktgen and a single TCP sender are fast enough to fill the ring, while
+a single UDP sender is too slow. With two senders, TCP fills it with
+both softirq and threaded NAPI, and UDP with threaded NAPI.
 
-diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 0cb87971d7491..28fa2220f2588 100644
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -15,6 +15,8 @@
- #include <linux/virtio_vsock.h>
- #include <linux/vhost.h>
- #include <linux/hashtable.h>
-+#include <linux/list_nulls.h>
-+#include <linux/rculist_nulls.h>
- 
- #include <net/af_vsock.h>
- #include "vhost.h"
-@@ -43,7 +45,14 @@ enum {
- 
- /* Used to track all the vhost_vsock instances on the system. */
- static DEFINE_MUTEX(vhost_vsock_mutex);
--static DEFINE_READ_MOSTLY_HASHTABLE(vhost_vsock_hash, 8);
-+#define VHOST_VSOCK_HASH_BITS 8
-+#define VHOST_VSOCK_HASH_SIZE (1 << VHOST_VSOCK_HASH_BITS)
-+static struct hlist_nulls_head vhost_vsock_hash[VHOST_VSOCK_HASH_SIZE];
-+
-+static inline u32 vhost_vsock_hash_key(u32 cid)
-+{
-+	return hash_min(cid, VHOST_VSOCK_HASH_BITS);
-+}
- 
- struct vhost_vsock {
- 	struct vhost_dev dev;
-@@ -52,7 +61,7 @@ struct vhost_vsock {
- 	netns_tracker ns_tracker;
- 
- 	/* Link to global vhost_vsock_hash, writes use vhost_vsock_mutex */
--	struct hlist_node hash;
-+	struct hlist_nulls_node hash;
- 
- 	struct vhost_work send_pkt_work;
- 	struct sk_buff_head send_pkt_queue; /* host->guest pending packets */
-@@ -75,9 +84,12 @@ static u32 vhost_transport_get_local_cid(void)
- static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
- {
- 	struct vhost_vsock *vsock;
-+	struct hlist_nulls_node *node;
-+	u32 bucket = vhost_vsock_hash_key(guest_cid);
-+	struct hlist_nulls_head *head = &vhost_vsock_hash[bucket];
- 
--	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
--				   lockdep_is_held(&vhost_vsock_mutex)) {
-+begin:
-+	hlist_nulls_for_each_entry_rcu(vsock, node, head, hash) {
- 		u32 other_cid = vsock->guest_cid;
- 
- 		/* Skip instances that have no CID yet */
-@@ -88,6 +100,13 @@ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
- 		    vsock_net_check_mode(net, vsock->net))
- 			return vsock;
- 	}
-+	/*
-+	 * If we ended on a nulls marker for a different bucket,
-+	 * there was a concurrent move to another chain.
-+	 * Restart as in Documentation/RCU/rculist_nulls.rst.
-+	 */
-+	if (get_nulls_value(node) != bucket)
-+		goto begin;
- 
- 	return NULL;
- }
-@@ -802,7 +821,7 @@ static int vhost_vsock_dev_release(struct inode *inode, struct file *file)
- 
- 	mutex_lock(&vhost_vsock_mutex);
- 	if (vsock->guest_cid)
--		hash_del_rcu(&vsock->hash);
-+		hlist_nulls_del_rcu(&vsock->hash);
- 	mutex_unlock(&vhost_vsock_mutex);
- 
- 	/* Wait for other CPUs to finish using vsock */
-@@ -859,10 +878,11 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
- 	}
- 
- 	if (vsock->guest_cid)
--		hash_del_rcu(&vsock->hash);
-+		hlist_nulls_del_rcu(&vsock->hash);
- 
- 	vsock->guest_cid = guest_cid;
--	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
-+	hlist_nulls_add_head_rcu(&vsock->hash,
-+				 &vhost_vsock_hash[vhost_vsock_hash_key(vsock->guest_cid)]);
- 	mutex_unlock(&vhost_vsock_mutex);
- 
- 	return 0;
-@@ -1040,7 +1060,10 @@ static struct miscdevice vhost_vsock_misc = {
- 
- static int __init vhost_vsock_init(void)
- {
--	int ret;
-+	int i, ret;
-+
-+	for (i = 0; i < VHOST_VSOCK_HASH_SIZE; i++)
-+		INIT_HLIST_NULLS_HEAD(&vhost_vsock_hash[i], i);
- 
- 	ret = vsock_core_register(&vhost_transport.transport,
- 				  VSOCK_TRANSPORT_F_H2G);
+I just ran a single UDP sender with 8 MB wmem and rmem. The throughput
+did not change, so the sender is still slower than the NAPI consumer,
+but I am pretty sure the socket limit matters.
 
+Thanks,
+Simon
 
-
+> 
+> veth does not orphan the skb. A local skb is charged to the sending
+> socket (skb->truesize in sk_wmem_alloc). Its destructor releases the
+> charge: sock_wfree() for UDP, tcp_wfree() for TCP. This happens only
+> when the skb is freed, or orphaned in ip_rcv_core() on the peer. So
+> every skb in the qdisc and in the ptr_ring counts against the sender's
+> socket.
+> 
+> The limits are:
+>  - UDP: SO_SNDBUF, default net.core.wmem_default, max net.core.wmem_max
+>  - TCP: net.ipv4.tcp_wmem, and TCP Small Queues via
+>    net.ipv4.tcp_limit_output_bytes
+> 
+> The default wmem_default is 212992 bytes, defined as
+> 256 * SKB_TRUESIZE(256). Each skb counts with its truesize, not its
+> packet length. Even a 64-byte UDP packet uses at least
+> SKB_TRUESIZE(256), so at most about 256 skbs fit. Larger packets fit
+> fewer. That is the size of the 256-entry ptr_ring alone, before the
+> qdisc holds anything. pktgen skbs have no socket, so pktgen is not
+> affected.
+> 
+> --Jesper
+> 
+>> With two senders and softirq NAPI, TCP through fq_codel was 36% slower
+>> than with noqueue. With this series the gap is 2%.
+>>
+>> The measurement setup, the test scripts, the isolation of the host CPUs
+>> and the benchmark runs, were done with Claude Code (Claude Opus 5.5).
+>> The scripts are in [3].
+>>
+>> [1] https://lore.kernel.org/netdev/20260612083530.1650245-1-hawk@kernel.org/
+>> [2] https://lore.kernel.org/netdev/20260803183641.96882-1-simon.schippers@tu-dortmund.de/
+>> [3] https://github.com/simoschip2000/veth-txq-wake-bench
