@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230053;
-	b=zev0ArvvMHpooNRp12QTU/DtkwYpPQzIJ2iOz2OfJh2fs1cDhTkkr+eESzf6B9Lt2moG
-	 Xt5bmjLsFIurCO2rX73k1rbPynPq8FSoljv92FvRsf24323KdhJPOZ3kkb2xA9QH2WhKL
-	 zWvyKM98KkuToTq4/Bi3m3HoxHBSDgkwJ0Oo2hOIgSyTHd2Eso399M/98Y09PVFbU2zZ/
-	 2gDQTZkBdVTKQO9T7/06K/Cvd90W87rI+q5nfpZVLEgg2Ybfcfm4Ej7YxWEpyRkKVcXOs
-	 zLWzG9zxmrcuNoFiUoSQRIrCcmv3XL0xXaqf0MklTOAY9XF+L5m65Xw4esNgGT175sA==
+	t=1796230181;
+	b=O6igEYFrRoKfFwnnhtUKWWldc30UpIvu7DTGYcqydxJzysstSLhtki8CGTGdUsK9g7be
+	 NP5MW2aFwugBa8cicAj/9ECfVjyy69/cEMmwKzocUXI30xBbV5irCmQ8t5yN3bwueoDic
+	 PIJSMz+13mf6kFmqRmMMhpoulYlxphTJcRbjy1CCikPEcwnJvHyJp0HZlsp50DZBKVoH1
+	 na0/zw1sahfJLyWc/m/Jw0wTSMnHqsf4zQdrYolPm9U84JfsBhXo4U+f8XnaHWHZZ/f8R
+	 8g/CdJVzQZ55vQx/+gZXKdE1G8jSIaJaOtQwFh6ooyAiddSCtg1TyAk2RyyIhh6zLRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230053;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pW3zjbmGXlzeMxGZpDFoTsqL/ZFwduuCstdLh41G944=;
-	b=M2XopBeBvpfB4JN4iEYVITp+93ZU/Q0BYdq9qxGh+bNq2AFdaeHAY4XsW7u25ZrApISl
-	 J5dffzzixt3CiJfogL2IrWGlGsb1iLvv+0dgGIFIYWHzJmwsm+/moCu6GvvV2Sb9bSGex
-	 r6HtNUeB7gEh6/svmfjVGud4c9WV/k3GbZ51PRxxL96oOS7YzGCNgperk97V5vXX8tSaA
-	 KfeO9jqqd8Xhnj+g4bcyZG1n6nrMc+qI1rqd3O8P4sa97StACPHGIe3f5NeKa2uGkybe8
-	 BcD9mPre5EvCX/a4aKEj4G0mhlmjSUHbFJgnvxTdXqoq7X7aoIDuMDurrzL1dMThVSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230181;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/vI7mec7b1qpzMSUh4Za0C8BovOp16tjOWf0PolY5hE=;
+	b=V45hAYxQqmAmPMLsVHbDF9ULB0ty15mxaL7A/Rytcsqk+WXpevCRf/mem0Rbnz0+GXfY
+	 nGZfNtt/C7dcZsBbkb7tT+zywGOawOA5WbTprgkqdKrEB0xbwuIS7wVsIerwFd0ZaW9ZH
+	 p8xdKIkL+bNl0Q2j4kDXk4l9bdEidvOyuAqgGHJZC6qhWxzkMnKu49irRKkOdYP6UByyr
+	 l5fz94hVs2fmsZZGZX1RyoPvbsjkOo6l3ldqpyxejg9ccTG2+3jsQaW825rweA4CcPJvP
+	 7QXeMDTAQHAxQCbK2gDkqvzAqtCjKLzJPi74OdavWUUYgVmRxkm7dn23tm3J0dtXBfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE7W745C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WoFBjhHZ;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4F760A2603;
-	Wed,  2 Dec 2026 16:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37CD606A325
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 16:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A37CD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE7W745C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A281F0093B;
-	Wed,  2 Dec 2026 16:47:31 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WoFBjhHZ
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-9495d543b91so806574285a.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 08:49:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796230053;
-	bh=pW3zjbmGXlzeMxGZpDFoTsqL/ZFwduuCstdLh41G944=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=sE7W745CVgPwUJstspQs7qODnN50kFcj+rjTLBAUGIDQZIdYhVrbKPqnF+n8nAji4
-	 /xQpEFQMaWPRnqpHh2aXk6c1oID5+qgU86XKV37QsYZtqdu4Z+3yVfG/tBdxpi/hfr
-	 f4u5Yr+bBjy30Bv8tZ5Ochlwv0wjTmZISXJzBLKg=
-Date: Wed, 2 Dec 2026 08:47:30 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Paul Moore <paul@paul-moore.com>, Juergen Gross <jgross@suse.com>,
- Stefano Stabellini <sstabellini@kernel.org>, Oleksandr Tyshchenko
- <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
- <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang
- Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
- <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang
- <jasowangio@gmail.com>, Eugenio =?UTF-8?B?UMOpcmV6?= <eperezma@redhat.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jarkko Sakkinen
- <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, Thomas
- Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
- <bp@alien8.de>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara
- <jack@suse.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej
- =?UTF-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, Joel Stanley
- <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen
- <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, Bjorn
- Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, Sumit
- Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran
- <richardcochran@gmail.com>, David Woodhouse <dwmw2@infradead.org>, Andrew
- Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org,
- linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, linux-hyperv@vger.kernel.org,
- virtualization@lists.linux.dev, linux-sgx@vger.kernel.org,
- selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, netdev@vger.kernel.org,
- linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-Id: <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
-In-Reply-To: <axAEv-44Uw5tOsBE@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
-	<20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
-	<CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
-	<axAEv-44Uw5tOsBE@gremlin>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796230179; x=1796834979; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/vI7mec7b1qpzMSUh4Za0C8BovOp16tjOWf0PolY5hE=;
+        b=WoFBjhHZJ9duwiWfFbbuiwt1LMbF3OdnGoMG10rkyqL8pafclu1T89oqAqPe690WX6
+         Nd2ug+R8Rl3GMsrOL4ZYzSCIeLEy5SpwmGoQtZpqoPpx/5S85HmFZnFEv41g4OG7SjjE
+         ZdnygvxRsWv7/GEGNF99/n8ftAyRTh9pQHwfUzpLWvWiTdbu0/SspdXgKFbWt02AY4ou
+         arvg5XScrBCzsuxsRBea36V9RkvjVPCB5UrgtZuKTvbsU+qUzB4ihmKE9eJ+puNmvly4
+         HQxBzEii0DbO5JIOpRGcv7bmbURRiz/6/Hv6+s71vVqHU3ttVwxPkfI9+FnSu5lKJgH9
+         g66A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796230179; x=1796834979;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/vI7mec7b1qpzMSUh4Za0C8BovOp16tjOWf0PolY5hE=;
+        b=FCeOKv90rBUusSNUP2ykhjw1ZkUubXBQCtjdWDkjs2TsqbRs6zGzZpoc/TCLGAAQT0
+         PiiWUkj65FgNTY9wQJfCxhuHsgLXzcaSXzSwujJrG8NhXPuYemoLaqPZb5nuotrI5iFx
+         7reLaXep9/T7+XcmYbo+k9rAyLORfq7DpTcNzFcV46q+rwBOiVtr+HeeBnlteIsdi8bR
+         n7O5iwWK6vdvcpGlPB3jzDQPS0nqMH4hIzKKXB3L00ELCNLp6HOtx6A7m3o0zZf1oYge
+         kU0Of+P6KOP2pT8YjOjUuNOp4XtzFljrRfuj+xtAWI4fW3UNOlKUCQWsTrWAgBRtyDsp
+         mI2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGkSWdBePQMqd+GdmhUuDGMfpLjhe78LuAPbsO8fMzd89a3GOySJbeeV0jFQgsA95ktCb1zmf4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+R4pnyUn5JnWks6+GjniVU/wjLnSXQQqV1TPABMr/ISsSRxa57
+	WO1v1UFNpIe/OBF4qKgO/VNYMBf8deUeVPmVIMqwwKRi0YpiDjuKvj7DihySdoq3Lnw=
+X-Gm-Gg: AZFdTZdWP32lAaEMzbyKKTpHuzBNjDd6G9U6+VA9D1gYyDytJoFR083VnH8dpjCK2DG
+	0RWesZc76Kav3FNlQk8WnREqWiZGx2FplwJr/EXkrQwPFPdYS8mKekmhmBnJqQ6SAzIcJxeTvOC
+	5VUd/Y9+x3Gumx/vGQNcO7hT3qVuRg6Y3cH6YXIEIWsZQHI7JZ+HXRAvnU3u5sWPpBZRnvDZhR9
+	M1Gj07jmKDdhH8xYCfQaOtuu158vgB9d58URbpjpF3ZdM1a3Fy2wqZtD2TBlSA6YPH7/SqmnWxc
+	b+tAQx7d9mV36JCynJta70wiTfDmZnafPdAjLPTT9BTv2DgUyLy++Y0n+11uZLC6ydr2oyorWZp
+	rnvI8UzieTWlRpGmTecBUVmyGVJCko+fH6f4eAwqGQ0BjCpsm0rD01cZsAzq/Fpft26a9zchhpI
+	k4tmX4qT80uEvvm8iZLA9+C0/3hQh6M9DcYXyMtvmkA/xHo49dHC95Q2CwxyckUBoHZBSB7XkGN
+	tLMW/MxXKaQbgn93jpMvO5YjM8PjVG8lASjdeZYbgREOssMIX+2urR9pP0G5QSkY1HXwM5f5tqs
+	nTfbXhCOMKTYOdY9wy8LsMeNWH/qxOcTVaJ2k6fgvkDRjrpYlMl9Xbi2F7P5pffHu1ncclpnDUi
+	I
+X-Received: by 2002:a05:620a:2709:b0:93f:22be:8daa with SMTP id af79cd13be357-949ba825d76mr6420395985a.11.1796230179628;
+        Wed, 02 Dec 2026 08:49:39 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34ac1esm3126877385a.15.2026.12.02.08.49.38
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 08:49:39 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Tung Nguyen <tung.quang.nguyen@est.tech>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Jon Maloy <jmaloy@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net
+Subject: Re: [PATCH net] tipc: reject service-range connection messages sent to a datagram server
+Date: Wed,  2 Dec 2026 11:49:38 -0500
+Message-ID: <20261202164938.49722-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202094607.219027-1-tung.quang.nguyen@est.tech>
+References: <20261202094607.219027-1-tung.quang.nguyen@est.tech>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,46 +104,16 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+On Wed, Dec 02, 2026 at 04:45:41PM +0700, Tung Nguyen wrote:
+> Closes: https://lore.kernel.org/netdev/20261129001748.78733-1-bugs@stellman-greene.com/
 
-> On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> > On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> > >
-> > > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > > policy and status files.
-> > >
-> > > The policy file only sets VMA flags and operations. The status file remaps
-> > > a single page, so use the PFN remap mmap action to do so.
-> > >
-> > > Acked-by: Paul Moore <paul@paul-moore.com>
-> > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > > ---
-> > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> > >  1 file changed, 11 insertions(+), 13 deletions(-)
-> >
-> > Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> > just merged it into the selinux/dev branch.  If you are merging this
-> > via another route let me know so I can drop it.
-> 
-> Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-> you can keep this in your tree?
-> 
-> Andrew?
+Thanks for the fix, Tung. This link points to my patch for the
+duplicate discovery request capabilities issue. The service-range
+report this patch fixes is:
 
-Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
-and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
-merged into selinux/dev".
+Closes: https://lore.kernel.org/netdev/20261129144901.90934-1-bugs@stellman-greene.com/
 
-- assumes that the patches weren't dependent on other things in that
-  series
-
-- assumes that Paul doesn't lose the patch ;) Not a very trusting
-  soul, sorry.
-
-Traditionally when this happens I hang on to the mm.git copy until broonie
-says "duplicate!", just to make sure it's safe.  I'll come up with a
-less disruptive way of doing this check-it-didnt-get-lost thing.
+Andrew
