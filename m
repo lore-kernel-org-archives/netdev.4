@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796207384;
-	b=yJxhG8sqsOF6PeojFA2DFQ1rYk1047v9rm8AK9ZXAZVTESlCxEpqLgBJu7PAZ8zSkbZV
-	 n9Ll4zVDv7TLwTK5jScOQ0EBBggnf5QUi/bMgNL1rrycKHAsRsfdK5wscebNURLZQjMNn
-	 sEjd0cqW6fQQkneLz/bsw/eKEhO7s34wkFqtGuzWUY18A/rMliF5ujL/x/8LuO+onkwTL
-	 Wj8CEAZxolJd2SgFnv518p7XVCqZF+XVO6BzYFT+V+PXbpDq3k1XVzhUUqKjxbf69NleV
-	 EFt9MxryiHIwXwALwqNDaosZyKLtbu7Pz9qFqGaZWbAXfJPpIxTbzpkumLtJEJEX2Hw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207384;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6yeYeXrw2a/5t8PS0CuStl0dnGxGe9a2qGqtej1IdZU=;
-	b=c8Lvx7O1BosAhCQGKaPABstE/F0SN7m3GXSuCMwElE6tFi3n9iJ7XDev+h3m17+17RIe
-	 km2uYfVgrBKujPgmnwQMyaEqMUoEW3AgF29UmDUp4TshVTuQ5hF4t60D8HdfeotBSYTSo
-	 T6yCmXB3b1FgvOVXEFh1gBCkkYg7NhEyjt0Zld7JjOKkt5utdLeiZsPUw+Opy78n5hFC/
-	 x0rWRg5VI+JgEsZ7ZQ6iCDcVp5OFvV3I7k74SQvlRUobr068IPlxRPOJmSMTJzK01uDZM
-	 tTa5iWKTDU5IzfvM2LvT4MYUY41Eksclcdx4tzyZd33SDhlnkacyXPNRTO0HpZJ3hSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYWbha1Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796207406;
+	b=mB7TgcZ1vPp+1WaK5TP4C6VKwS0vsOQCCsuXJMEJRZSy/beDVgvfrjAw02OcjLjP+2XH
+	 k56dJCNrA0f3Xuzp8sXpOJefwptNqmE+K0fcMEztdIeg2lVU9vF7/XGQ6HMfZhW7WNrYp
+	 0vGW7WUsmyYydvBpLnh9fCXKeVWSrF12scRBC92Z9ELQHtHhivaZ38QD80c9NmK+T3A3+
+	 kQ1lZm8tFnF4HcSsBhumYW4I5I/gFnl1mbXUzaWGUmuOmllZtEg7NKHMzFEcpWIYKrbpZ
+	 52i3f0vjb8c204CcnxQ7IRUUtUyAS+z/gdGG3UYUD34g3HKtSO4q59jmUzK4WR/WlnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=4iTL7wDrQLdU2Xbu0Vsd74w50wDDqGt/7b3nmWe4dGU=;
+	b=lKJw3r34VvMVvRvZxpUHau0ok3vz3taykWAXLorfrxHNdAy7giPQMVhevEFRqr1CziwE
+	 ZsxUbqIkJTKSI/Q0evGBxPd9djzCj3SvtNx66Tz7bBbp+ZOUBYkmHaviAxLNsrrwRSyK1
+	 z+v7QJuCf/wHut6j2/ygUSl35hGzpFiTGQCRgv+l6UxKJWn6Hra2n8qVsoQuWV6wopwQq
+	 2ip3PiUvHEE7pECcGx202DWzIHkIApPfGbGyozno80lU65uMlS82Hzsqx1whUIQlDlSTz
+	 YmlUBFnnN5xeSOmDvs2qcnRnG863Yjwk9dr+GxIFmcCI54AlQvgXOpA4yar9yhI8JYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeHtjxs0;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F022606A330;
-	Wed,  2 Dec 2026 10:29:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F92606A32F;
+	Wed,  2 Dec 2026 10:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYWbha1Y
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796207384;
-	b=dBi0Idh6Ou9buWiuChR++IPA4M+YooL33PLv4TeYvdfvItZB+OBGPhkOS1jABa7m1tUD
-	 8lsMDQKlXnOHEpsDIOVWAJXwq0PqPfLl6tFqEQ0KnWpJJkRKlVlwTKV/f4DQRnkQ+UFow
-	 28HE/skyeq/1TfqLGM5IZ59mg4hHP8Z++UOA+OtqmoSjA973lLo4V1dReik3tE+2peYIo
-	 r5kFb1WfP3dpdXICiNR4m5cPNGFUCWheS/uhBa4B1oDmK9yyh4dDFLyc2w+eKalWEqd59
-	 /k7/wDo8VxfSTPlhP9CLQiELLQ+5c5Zt02ziQa9u3un7t7wA4sVjAAaP9lAWxPhs3Bg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796207384;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6yeYeXrw2a/5t8PS0CuStl0dnGxGe9a2qGqtej1IdZU=;
-	b=EOE6ISVZ4hOm/vo/OEv/W/KD0CVmfcR5YcXDXn4aW2/ri6zIZTSlnj7LQI3btdA4J2Xx
-	 2Fs/gERZj+Lb25VRx5f9N5h63C1xBwj5faLnu2Vef3DGpBLuQozIQ/4PpKW6Uf828ENP/
-	 cfbaNro2JEg8LsFzk/G1hRWUL/rG15+rgqz2G3WFKudRMExQtXkyLgmX0ZC9eF6Rg5T7f
-	 d0lH0Yx3CLRoN5NwGE7jSNiotqoGJ6m55ll61Wb8q+VDG91lEk43xPuPXJn8HBrgl0/jr
-	 fJCR7ZfFs/Vxd56hwIAKsfGo2cOz+p31VCsd/yvyKzrH1/kx24iV0egHObeUCzhl9Gg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0BB1F1F0089C;
-	Wed,  2 Dec 2026 10:29:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeHtjxs0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3F541F00896;
+	Wed,  2 Dec 2026 10:30:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796207384;
-	bh=6yeYeXrw2a/5t8PS0CuStl0dnGxGe9a2qGqtej1IdZU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eYWbha1Y5+FIX9IK/18qyadTkqdkPgeZo5tUqs+WufaCQFlvba33m47Xvuv2srXLy
-	 IAlFn2sFGPf4w8T0Vi00Ih+oxCxKIh5gKJyxtuL70eyKbY7DN2OmnvzJ2kOCGsvKsj
-	 1H8z7ZZzVPiZ04C5HuvzMhSl6MmDxPsrPhhUlP8BvLACu1F3byCa4GujiE2vOMauBK
-	 qEvylaOhqxp3+MAnRvvJiQOhVB0v4j4oCivlR0d5s5nnmMJetL5B2cVxFQO71fRgNE
-	 ign6Gk4QeTwlMLRhEeYgoqqiE7iYaOj2vI9Kcwh14+HUZ6p4CeUvTGGhsoCyyknhc3
-	 WXhgJ0M/tlpIw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EDA5E4F394;
-	Wed,  2 Dec 2026 10:29:29 +0000 (UTC)
-From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
-Date: Wed, 02 Dec 2026 10:29:29 +0000
-Subject: [PATCH net v3 3/4] net: ethernet: ti: cpsw_ale: serialize control
- register updates
+	s=k20260515; t=1796207406;
+	bh=4iTL7wDrQLdU2Xbu0Vsd74w50wDDqGt/7b3nmWe4dGU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=jeHtjxs0IHPyyeZQyaFbeNrHfdn1qNmhmA5sO8vyBqW07WJk7PejoIRD/x179Dh5d
+	 YVq/aHDpDBieT5vaPSJDU2I4juRA9O9T8NE7GljluxfZxtZq47i7mGA22UGuA2TTrL
+	 sY/aW6OZ+XeMct4p/sKdSdvKsUMT2gv1Rl24qQ9nWpq1Ck1WHvo77VaAqt+nhUty4N
+	 Xf0e4ieluZQbt7cy7jInw1XfoYuqdCU54f4DmuKAJKCRFzdLoN5Kv8oeOdmC+ZyT+6
+	 6KtEmfssDEyvha7gvVyXIlFvTIYo/+/hebM/y/CRzP7+hjO9whKEbuuhNXED412kQo
+	 8OeoKIcIO1rcA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9103808235;
+	Wed,  2 Dec 2026 10:30:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,107 +53,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-cpsw-ale-lock-v3-3-b40dc361d6b9@amperfied.com>
-References: <20261202-cpsw-ale-lock-v3-0-b40dc361d6b9@amperfied.com>
-In-Reply-To: <20261202-cpsw-ale-lock-v3-0-b40dc361d6b9@amperfied.com>
-To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
- Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org, 
- Kuniyuki Iwashima <kuniyu@google.com>, 
- Manuel Janocha <manuel.janocha@amperfied.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796207368; l=3201;
- i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
- bh=bKLSQY+AgtPmXXM4eWrAf5moDzIke6in43vGWjuXfyk=;
- b=lhUdbygAMnkvf5KqoFGxQ42TM6EkpnjXby10sSv794RYz8ebRv4g0zdysoGgKn6Khzc7pDxLT
- p7lMYs/TGz4ATsGpZjGHdUylsjhoYJIECEgD0VTesQyS4Lo3K1DLvFm
-X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
- pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
-X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
- with auth_id=1666
-X-Original-From: Manuel Janocha <manuel.janocha@amperfied.com>
-Reply-To: manuel.janocha@amperfied.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v2] net: dst: avoid false sharing between
+ tclassid
+ and __rcuref
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179620740475.1357200.11750723852242620651.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 10:30:04 +0000
+References: <20261120061604.3676605-1-jiebin.sun@intel.com>
+In-Reply-To: <20261120061604.3676605-1-jiebin.sun@intel.com>
+To: Jiebin Sun <jiebin.sun@intel.com>
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ linux-kernel@vger.kernel.org, tim.c.chen@linux.intel.com,
+ tianyou.li@intel.com, wangyang.guo@intel.com
 
-From: Manuel Janocha <manuel.janocha@amperfied.com>
+Hello:
 
-cpsw_ale_control_set() updates a control field with an unlocked
-read-modify-write of a register that holds other fields as well. Two
-concurrent updates of fields in the same register can lose each other's
-change.
+This patch was applied to netdev/net-next.git (main)
+by Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>:
 
-ALE_PORTCTL holds several fields of one port in a single word. The
-am65-cpsw rx_mode path clears ALE_PORT_MACONLY_CAF and can overwrite an
-ALE_PORT_STATE write from phylink mac_link_up()/mac_link_down() or from
-STP, or the other way round. In the same way cpsw_ale_timer() sets
-ALE_AGEOUT in ALE_CONTROL and can overwrite a concurrent update of the
-bypass or flood bits in the same register.
+On Fri, 20 Nov 2026 14:16:04 +0800 you wrote:
+> On x86-64 with CONFIG_IP_ROUTE_CLASSID=y, ip_rcv_finish_core() reads
+> dst_entry::tclassid from the cache line containing __rcuref. Concurrent
+> reference updates cause false sharing with this load.
+> 
+> Swap expires with {error, __pad, tclassid} to move tclassid and error
+> into the first cache line without growing dst_entry. The structures
+> that embed it, including rtable, rt6_info, and metadata_dst, keep
+> their sizes.
+> 
+> [...]
 
-This does not depend on the RTNL change named in the previous patch.
-The ageout timer runs in softirq context and phylink mac_link_up() and
-mac_link_down() are not called under RTNL either, so these updates were
-never serialized against each other. The problem was not observed on
-hardware, it was found by review while adding the lock for the table
-accesses.
+Here is the summary with links:
+  - [net-next,v2] net: dst: avoid false sharing between tclassid and __rcuref
+    https://git.kernel.org/netdev/net-next/c/24f23927ee6d
 
-Take the ALE lock around the read-modify-write in
-cpsw_ale_control_set(). The lock is only taken with spin_lock_bh() and
-does not nest with the table functions, none of which calls
-cpsw_ale_control_set() with the lock held. All callers run in process
-or softirq context with interrupts enabled. cpsw_ale_control_get() stays
-unlocked, as it is a single read. The policer index registers are
-separate and left alone.
-
-Testing: compile-tested only (arm64 and arm, W=1). The race was not
-reproduced.
-
-Tooling: this patch and its changelog were prepared with an AI coding
-assistant (Claude).
-
-Fixes: db82173f23c5 ("netdev: driver: ethernet: add cpsw address lookup engine support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
----
- drivers/net/ethernet/ti/cpsw_ale.c | 2 ++
- drivers/net/ethernet/ti/cpsw_ale.h | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/ti/cpsw_ale.c b/drivers/net/ethernet/ti/cpsw_ale.c
-index dc550142ed82..69861d451ce4 100644
---- a/drivers/net/ethernet/ti/cpsw_ale.c
-+++ b/drivers/net/ethernet/ti/cpsw_ale.c
-@@ -1205,9 +1205,11 @@ int cpsw_ale_control_set(struct cpsw_ale *ale, int port, int control,
- 	offset = info->offset + (port * info->port_offset);
- 	shift  = info->shift  + (port * info->port_shift);
- 
-+	spin_lock_bh(&ale->lock);
- 	tmp = readl_relaxed(ale->params.ale_regs + offset);
- 	tmp = (tmp & ~(mask << shift)) | (value << shift);
- 	writel_relaxed(tmp, ale->params.ale_regs + offset);
-+	spin_unlock_bh(&ale->lock);
- 
- 	return 0;
- }
-diff --git a/drivers/net/ethernet/ti/cpsw_ale.h b/drivers/net/ethernet/ti/cpsw_ale.h
-index f72db771bfa9..8510f1783dc6 100644
---- a/drivers/net/ethernet/ti/cpsw_ale.h
-+++ b/drivers/net/ethernet/ti/cpsw_ale.h
-@@ -97,7 +97,8 @@ struct cpsw_ale {
- 	unsigned long		*p0_untag_vid_mask;
- 	const struct ale_entry_fld *vlan_entry_tbl;
- 	/* serializes access to the ALE table (index and data registers),
--	 * the VLAN mask mux registers and p0_untag_vid_mask
-+	 * the VLAN mask mux registers, p0_untag_vid_mask and the control
-+	 * registers written by cpsw_ale_control_set()
- 	 */
- 	spinlock_t		lock;
- };
-
+You are awesome, thank you!
 -- 
-2.34.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
