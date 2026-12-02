@@ -1,50 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224232;
-	b=CDpOPOOeFIEIWaPf0SgZ/ifhLLNTUNk63TOAJjSYPzAvYBVr/3FLYCrN+XsqttCDQaQt
-	 /80u8YsNnuspUXmtlSVZkQAUBKqjDqAwqgRcTyGanlAkkh5894P19DXCvFJgwZG8cVXyt
-	 vQCHU+RnC+sytQc2ep1ujxk4+/WySBu7Nxo9+t06wAjf5WisKZ0Yt28DYNZsXRZNjtwKj
-	 c7g/m8XFhhanYnRSHR1rm7w0c7NaSnhtnQyqtmmscl6gVIOxYnrgvzQZFSppmb09m/Rb7
-	 8iRNCQeRLuJl4xCqzfWWGw2TmnoUfsJcdWtd4g0as0CWTO5UPppOl8tLO3Sd4Q3zBLQ==
+	t=1796224338;
+	b=mElhkpFUMyTDzl2LRYhsMTCIsOw5PFk/VI/2Kzb9MNm8tVwqovaWeSZ/B+Ujz6HE5Oe8
+	 sZQjX/Z+ZDDXixIOhqmN8LbFnvxFADyeZVYDhJrCqKTqQsAUkE/WRBfoMONT38xD6pmqP
+	 K1WtDKRL4rGcPkwVtjEafLQzbBYQUzJvDm2tWW1uW69CMc95vZtOUwIkyQ1RETTBUVRAw
+	 QX3l4DJTTyQ+GtfsBPwfnXG1LkjgQAFeMXL8BiweNu0gCO5g01uJ4Ll3FFjeY89zcrLLh
+	 DBrY7lKxcU1yxDzG965MicNhL6en4D9ujyMzfek8KutAOOH9OrUKyg8wXUelW9JQhyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224232;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=OroQFg9f8lb0c/gvLb7bNkFX/pQbVEblaN00XhMmrWk=;
-	b=P2g9S2RE59ZhVJIgQau+tyY4ZxauvZFTHTUd+N/tD/yoD59xJl61p0DiB421lGTnkeys
-	 M1lSKwm4n4g6wX5PydxHPEfMsG5TcQ9IdOcgK1OlKI6BteEuTcrEVZJ//mz7/Cl0ezGr7
-	 1sH5dkS66E7oOZt4BPHlPT+9ryVW4eOf4YODC6r9jj+2rMhJEKFsYCzfWsVscQYLPbGIp
-	 I+6gTHvNZ82cWhIlRrY+dg7PPvRKFoSgVMur+6v4aywmx/H3pLL8O14/KQ0qR/xkkfjt1
-	 phuztv64JJ05FTrEK8aYi//avJ06Q8W+dn/L/p3IsA1+1zm/RzJRAyHcFaAaR4PYGmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224338;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=86UntKuCnPZ84FC9uQgjKdkmSzfvrtmo0xXtw2XfUlA=;
+	b=P5hLwFZbx96ROyVIvEHtW1OsoLbCe2DYf0ogEyNe0kBE8ANkLgNCzO0Zf+8s57vDX25m
+	 Qyks9ZtxU3+Cxs7myajKjKT50EX+PW0qE/p4DxyJv5GEkH33hK2mXXIiKc6B59pLZtJGc
+	 FmvBhvOewWOGHGcG1Z58x56XdWKEdDaNQZxmxlmWFYnDI0USfPHdgLYipWjE5PKVtOXMS
+	 xbgFnKJ5qkFNLCWZ8jKMvFRAvSNUu5jkcQ/myiZSskEHy0QGnYwshsxS3ibskjWE3HqHa
+	 HZN7/RuPZDP+PKiuwpOzpRagUhcSlhBA/xPTqARDUcrdyQ+Lshfle6emG8JnRR27lWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=liuyKxfC;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XyssoNCg;
+	arc=none smtp.remote-ip=91.218.175.10
+Received: from mta0.migadu.com (out-10.mta0.migadu.com [91.218.175.10])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95029606A327
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 15:10:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95029606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2D3606A323
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 15:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C2D3606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=liuyKxfC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=OroQFg9f8lb0c/gvLb7bNkFX/pQbVEblaN00XhMmrWk=;
-	b=liuyKxfCZz31PKgvPh7EryQFbiD9yFmL45a/ht49eoz9Ybw9fPo+jwBOwhVS/q
-	XLGjtDITFPGxIQ66XjIX7EMUf4zT5yDcdIPaER9mPQqs26u7w0NkH7LjbuYz6pAR
-	jEzfaPdIErGl5cgDtbtgoJt0fnQhECOm4i5pZNyqEyBrA=
-Received: from [IPV6:240e:b8f:91b3:d000:18af:b7a2:4ba2:35b3] (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD336SQNBBrfdwTJg--.31762S2;
-	Wed, 02 Dec 2026 23:09:05 +0800 (CST)
-Message-ID: <0ac68808-10b0-49fd-8057-2f9b0ce35319@163.com>
-Date: Wed, 2 Dec 2026 23:09:05 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XyssoNCg
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=3gTu3QWd7WX9BowLAgfQkkM2oaR1Ctti9NsNG6rr1qY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796224335; v=1; x=1796829135;
+ b=XyssoNCgvVoP5nH/0+JZgnAqZj1pvB2J+vfnR3ezll1jDPiuPlvrQolYICjNQOJvkL+VUSgO
+ TgzSeui8QbY+jRjaJKALSFzhTLxwr6tI/jjaPie6gsXMQv3/iGyAhxB7BJNM90U/Vc6u1JIIzIo
+ lPphHgD6tFe4ldJr5nnNZhmc=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 26ae7c5928ea3ff1;
+	Wed, 02 Dec 2026 15:12:15 +0000
+X-Mizu-Trace-ID: 26ae7c5928ea3ff1
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fb25c3d9-a352-4afa-ac21-415554a6bffe@linux.dev>
+Date: Wed, 2 Dec 2026 15:12:10 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -55,107 +59,56 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] prepare MDIO callers for -EPROBE_DEFER from
- __mdiobus_register()
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: hkallweit1@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, linux@armlinux.org.uk,
- netdev@vger.kernel.org, netdev-bot+sashiko@kernel.org
-References: <20261130023745.820141-1-18255117159@163.com>
- <8e19948b-2376-4913-82cc-281bd924c668@163.com>
- <8541a0f4-8f25-47ab-89ec-4e37a48358e8@lunn.ch>
+Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
+To: Birger Koblitz <mail@birger-koblitz.de>, Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
+ <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
+ <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
+ <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
 Content-Language: en-US
-From: Hans Zhang <18255117159@163.com>
-In-Reply-To: <8541a0f4-8f25-47ab-89ec-4e37a48358e8@lunn.ch>
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:PygvCgD336SQNBBrfdwTJg--.31762S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWF4rtryfZFWDWw1rZryDtrb_yoW5uF43pF
-	Z5GF90yr4DJrWIvFs7CF4UZa40yryxur45GrnYg343ua4Ykr97XrWIqr429Fykurn7Ca12
-	qrWjqayrCFWUAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRwXoxUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6xIQs2sQNJKe9wAA3u
+Content-Transfer-Encoding: 8bit
 
-
-
-On 12/1/26 21:40, Andrew Lunn wrote:
-> On Tue, Dec 01, 2026 at 12:19:54PM +0800, Hans Zhang wrote:
->> Hi sashiko,
+On 29/11/2026 17:24, Birger Koblitz wrote:
+> Thanks Andrew for reviewing this!
+> 
+> On 29/11/2026 4:48 pm, Andrew Lunn wrote:
+>>> +static bool ptp_enable;
+>>> +module_param(ptp_enable, bool, 0);
+>>> +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
+>>> +
 >>
+>> Module parameters are not liked. Is this needed? Why not always enable
+>> it?
+> I was not aware of that. I will enable PTP by default. That it disables 
+> NETIF_F_SG and NETIF_F_TSO is probably a small price for users of the 
+> AX88179A for the extra PTP functionality, and on the AX88279 no impact 
+> on the rest of the features whatsoever. PTP also does not cost any 
+> resources when not in use.
+
+Is it possible to dynamically disable NETIF_F_SG and NETIF_F_TSO when HW
+timestamps are requested?
+
+> 
 >>
->> Thank you for the review. The High issues are valid.
+>>> @@ -182,6 +190,7 @@ static int ax88179a_suspend(struct usb_interface 
+>>> *intf, pm_message_t message)
+>>>       }
+>>>       ax88179_set_pm_mode(dev, false);
+>>> +
+>>>       return 0;
 >>
->> v2 will:
->> - drop the smsc9420 change, since its mdiobus_register() call is in
->>    ndo_open rather than a probe path, and the v1 version could return
->>    success after a PHY probe failure;
+>> Stray white space change.
+> Oops, will fix.
 > 
-> You need to be careful here. What context is open called in? Can you
-> return EPROBE_DEFER here? Generally no.
+> Birger
 > 
-> What makes this interesting is things like NFS root. You pass on the
-> kernel command line all the parameters needed to connect to the NFS
-> server. Deep within netdev_register(), generally called from probe, it
-> can open the device, and start sending packets in order to connect to
-> the NFS server. So the device is alive and running before
-> netdev_register() even returns.
-> 
-> If probe was called in async mode, can open be called in async mode,
-> resulting in an EPROBE_DEFER from mdiobus_register? What happens then?
-> Does it all correctly unwind and the probe is tried again later in
-> sync mode?
-> 
-
-
-Hello Andrew,
-
-You're right to push on the open path. I traced it: smsc9420 registers 
-its MDIO bus from smsc9420_open() via smsc9420_mii_init(), and open() 
-folds any error into -ENODEV. __dev_open() just does ret = 
-ops->ndo_open(dev); return ret; with no deferred-probe handling, and NFS 
-root reaches ndo_open via ip_auto_config() -> dev_change_flags(IFF_UP) 
--> dev_open(). So returning -EPROBE_DEFER from open is wrong, and 
-current_is_async() cannot distinguish probe from open in a leaf like 
-mdiobus_register().
-
-That confirms the defer-from-async approach in phylib does not hold. 
-Combined with Sashiko's other findings (the deferred retry can be 
-re-queued async and defer forever, and get_phy_device() callers fold 
--EPROBE_DEFER into -EINVAL / -ENODEV / -EIO), I'll drop the phylib core 
-change.
-
-For now I've sent v2 as a standalone cleanup: propagate the real 
-mdiobus_register() errors, and convert the callers in a real probe 
-context to dev_err_probe() so the existing reset-GPIO -EPROBE_DEFER path 
-no longer prints a misleading message. Jijie Shao pointed out one hns3 
-hclge_mdio.c spot that should be return dev_err_probe(...) instead of 
-the braces; I'll fold that into v3.
-
-Since v2 only folds in Sashiko's review comments, I'll hold off on the 
-next version until I've heard back from you and the other reviewers, 
-rather than respinning quickly.
-
-For the original deadlock, I found this exact problem was discussed in 
-the dw-rockchip async-probe thread [1], where Robin Murphy proposed 
-fixing it in the driver core: in __device_attach_driver(), defer a child 
-device whose driver wants a synchronous probe while the parent probes 
-asynchronously:
-
-
-if (!async_allowed && current_is_async()) {
-     driver_deferred_probe_add(dev);
-     return 0;
-}
-
-That "fix the context" approach avoids the open-vs-probe and 
-permanent-deferral problems, since it never lets a sync-request_module 
-caller run in async context. I'm testing Robin's patch on my Sky1 board 
-now and will report back with the results. Does that look like the right 
-direction to pursue with the driver-core maintainers?
-
-[1] 
-https://lore.kernel.org/driver-core/55c28218-1638-4b90-a9cd-a177fb5abcb6@arm.com/
-
-Best regards,
-Hans
 
