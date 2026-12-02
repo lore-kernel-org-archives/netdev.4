@@ -1,75 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182580;
-	b=ew9FOKPbtJP1ponyo6+NISE2ziki5wsxI1wNE6cifztLRGR8gbM8KmDJBFJ47ajNj3aR
-	 HW9dwy1oI4IsZSBZnRDIFwHjR2r2pzI2S1uTyQ1lwyc57nb/HFquMT1cRC2DJRFg49/th
-	 nMCFwE+JVQWAsEGV3MA+zaTMkpfCiVObWeZd7KQ53pH8QJIRNE1O94Mna0xrZFSaGV1dz
-	 P0yT31PQyUZhDsIeEao1mJJdiHnPqfEdmkwmWhMLW9Nk//4wQW6My/mKbzttmUIzB9Yu8
-	 9+tbIf2uUFZhMs12TFU2EG3N9sttRjmHdy3+m2LhI8q4UUKRmR/y1sKHkEZSWthQNfA==
+	t=1796182793;
+	b=f0fAkqX8WRe+pUaaTSZ0LOTqMdKaelNj69B5n1lsKCMa7FG+OX0M3cQh/sv+/otQRxjB
+	 meWc4WvtbXyQeq/3ApXenmO8zX+I+8Mg1or1z7ycuZAzm+vi4X3EEU8P2FGHABWKvDt3o
+	 btvIQ4vOlI7Du+PdqlEFhl3Ty5BpU2i5Uty+8RqhCSdgfvwAwZYeC7xsH6cjZnLs5+/a2
+	 Pv4yVSv9lPsdJ5+RjjM40elKuOyLM6zjCsxilEBb/ts599pEZ4tr6b4aUrOEEWrZKbb7T
+	 MdrZm0k+OUIDmg1EHqOKVQNlyVEWxsFM0aDQ2CCn8LYGYWqWlFMpilozQCk1qBPpJcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182580;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=mgPwpcwRxWBj6ZLN+ACPvJfOLqknNTYqwYZY/H2ELkg=;
-	b=SBtHd1lBOak44P3sQXU4Iwasr9WJMaXwIKCMdS7JRvu6HyBn1PUnzjtPlK77LHscObMq
-	 y6cd8MNJpJNY8IfJJ+0v/Sii/zJ/3Z5xU9rpt96YO/4ThxXeyZVRRaWntDD6ejGzgNafD
-	 aRqaDu8B+zd+BOvL3Lrxcrp8oU8Gh2Sw4lkgyKHhQS+nn5N8dgrs8IhtNRkzsCsdPpQlY
-	 z4Z5Dl2Mq7Ku4vDjcHAX+LoCHmgskQ+25x5CE02ZkcZBb7lB7y/fZ0Thw6b/Geo58jXVJ
-	 3Q1mmShbkTrvq/UqOktkc3RstGRzts69KC4XnkwNPYsQ9K2Q5mXJtEm+1i4b6egUiPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182793;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=T95iJ/9VUCy6PCRCkhP/YiTi6jP0smgNnTwAzOYKF6g=;
+	b=ETVs0p1bzaJX/3LYDd44CWAUAu7oHA8OYKBbolIt5wlnOCQWafkj8ZVjWa7rsY3wqJSL
+	 IE/K8AQDkOOvFZAsaly2mYHnbpJLBosMgNzTAO4jXbr7QxEWcrl4IKZxlVmYQs4guKs6r
+	 ZML2fBcsG36JRYX9C6siz/cGbfEAd+fCo4bY+7A5Tn/3MPbA9gCy31fEEjqIQBkyv7eBB
+	 Nqux/SZAASljAXpA2QonXMzyuJs8wcadtmTdZKJtU+iRlAzZYs0lrWoQbJ6qN+1AEAncE
+	 J0tIEcvCqTthFyXP1PBfezHzM7K3CEukpX90ry4j+cKqjynKVcE2FTwFaxdDFmZUrJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--yuxiaozhang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zq6A9qYC;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F16F606A690
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 03:36:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F16F606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yuxiaozhang.bounces.google.com
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b="V/CuiTgw";
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=TTh1nCUM;
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A34B606A32C;
+	Wed,  2 Dec 2026 03:39:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A34B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Zq6A9qYC
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-375bac6bd21so11946991eec.0
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 19:36:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796182576; x=1796787376; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mgPwpcwRxWBj6ZLN+ACPvJfOLqknNTYqwYZY/H2ELkg=;
-        b=Zq6A9qYC8ojFadeuaD7Gr7McRw8yutjzGaFBfwiiUGX9+cUJuvbLU4LhMAS0ceXBgV
-         cf/+ej0IoLRI0yBunFMg0WJWbFddyT5XkKZuiWD7ABxOLQ3gZg5W3UTQlxjuQX7zR++F
-         FgyOYgZ1vIv5tH4jYPUsHMLYgmWA78TlSN/P75/4I3247wMSg8PQc7JqXp7jgO5GFXCQ
-         fldV1tkOvw132hENyflW1ExSN3o1XJsjfwbUO1r515iWSBNqND5O25/t7k8ineD8NuAx
-         e76XMPE+erqLCpH8u5RgwIseFGvvDAZzx+F+S1YKrsFTazmYdC5/gn7jQQ6iyFx82QEv
-         gyCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796182576; x=1796787376;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mgPwpcwRxWBj6ZLN+ACPvJfOLqknNTYqwYZY/H2ELkg=;
-        b=dV5+hNpu3H0NOhItRtWugfBeh16nssShgvpSxX0AERFAePm21uqOgCfLV3ysgqUee1
-         ojTKgZjZpGYoi5cU1aXSgrQGXc0akooaWFwTvgl+dFfWJhGg5KvtDj3rdwyJc31ciMkD
-         z3NTNxH/4HmnJLKTuGB5JBuh86zTAuF3IWEU2bYKcxCNHaq4axR/mmL6QEcCyBSuORCB
-         mtPKkjOR9fLg66aR5o9fSgIHolkz/Eh0jousdRhwrT+iQS8AVOh1f+Nx9xndojVAwbcw
-         gBdgprk3sIP7567VCjMGjiNPjx+2nByek/aZiDHsdyXkQW7G4vF+lWBBV2llwzzwJmbT
-         uz3Q==
-X-Forwarded-Encrypted: i=1; AL+hErFP2uTn7fapQEMeTklNVKzlwUOROWWbYwFbkgoucWs9IbTvvZY3PmAeVkh2GoIwE8Gz5K2dx4w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gXI+1PiYw84QPFeuDNUcPChfzoHvDK7yJ0Om8ozO+AZFP7nti
-	FrNwybcyFcKjbBgY6dp4/CBf7dO26/8JqzcqD9GsVDwHHPQJiseQuD9vqKwugY9jq0Y5gwy2rzN
-	hvRh9c8VjJB5dl4kPmg9FOmy/VQ==
-X-Received: from dybsl9.prod.google.com ([2002:a05:7301:7309:b0:383:aab7:cc58])
- (user=yuxiaozhang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:6b0a:b0:382:75b5:e77 with SMTP id 5a478bee46e88-384b4a80eeemr41016398eec.25.1796182576141;
- Tue, 01 Dec 2026 19:36:16 -0800 (PST)
-Date: Tue,  1 Dec 2026 19:36:09 -0800
-In-Reply-To: <20261202033609.1934503-1-yuxiaozhang@google.com>
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=V/CuiTgw;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=TTh1nCUM
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B23d053002458;
+	Wed, 2 Dec 2026 04:39:05 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id D1E501228D0;
+	Wed,  2 Dec 2026 04:38:55 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796182736; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=T95iJ/9VUCy6PCRCkhP/YiTi6jP0smgNnTwAzOYKF6g=;
+	b=V/CuiTgw1nOqK2pst7nOtHg140GJJ98/3b+MR4bjBtQhtKUVrlL5+cqt6LCO6oh8pDG937
+	uurTzW/Z9GI11cDA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796182736; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=T95iJ/9VUCy6PCRCkhP/YiTi6jP0smgNnTwAzOYKF6g=;
+	b=TTh1nCUMluyb8MQju5Vt//el+LChH+G4tnoXkgRi9CjcEa+J5a+2kV0jNEitVLp2dcqZ2d
+	rqdxGVnf8Ew9uYicKgPC9HjV5cNzv2DvjuxM5+0+qQUjOLAdHxkuNxEgBrAhNI/sH28rfI
+	Rtx61NXCypkfI+UeMegDhJ0wLaSOir4GbCt7hWg6D/0Tzl9x5VtRwZgqJqU/8+bBUjteSe
+	5kYfJhqb508HAV+ozWIOiuWVxW40e1BZnJ+8WIYFBub4tz8vSeVFeEMuZzbG7WrkPZNRpu
+	PggWnE0Ta8Bv0Ex4LeOmWbF26Yxm6Evw7l4qdv+DvwjuV/jze1eIUZa8k2cAEw==
+Date: Wed, 2 Dec 2026 04:38:55 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Justin Iurman <justin.iurman@gmail.com>,
+        Stefano Salsano
+ <stefano.salsano@uniroma2.it>,
+        Andrea Mayer <andrea@common-net.org>,
+        Andrea
+ Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v5 5/5] selftests: seg6: add PSP flavor testing
+ for SRv6 End.X
+Message-Id: <20261202043855.92f9711185e07636c42a669f@uniroma2.it>
+In-Reply-To: <aw42oTMEOCMvC22o@fedora>
+References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
+ <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
+ <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
+ <aw42oTMEOCMvC22o@fedora>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -79,82 +96,214 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261202033609.1934503-1-yuxiaozhang@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202033609.1934503-3-yuxiaozhang@google.com>
-Subject: [PATCH net v2 2/2] net/ncsi: validate GMCMA address_count against
- packet length
-From: Yuxiao Zhang <yuxiaozhang@google.com>
-To: Samuel Mendoza-Jonas <sam@mendozajonas.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>
-Cc: Paul Fertser <fercerpav@gmail.com>, Simon Horman <horms@kernel.org>, Joel Stanley <joel@jms.id.au>, 
-	Peter Delevoryas <peter@pjd.dev>, Patrick Williams <patrick@stwcx.xyz>, netdev@vger.kernel.org, 
-	Yuxiao Zhang <yuxiaozhang@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-ncsi_rsp_handler_gmcma() iterates up to rsp->address_count (a u8 field
-from the network packet, up to 255) over rsp->addresses[] and logs each
-6-byte entry without verifying that the validated NC-SI payload actually
-holds the fixed GMCMA response header and all advertised MAC addresses.
+On Tue, 1 Dec 2026 10:53:21 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-A malformed or malicious NC-SI Get MC MAC Address response with a small
-payload (e.g. length = 8 in a 46-byte Ethernet-padded frame) and a large
-address_count (up to 0xff, indexing up to 1530 bytes past addresses[])
-triggers a slab out-of-bounds read and leaks adjacent kernel heap memory
-into dmesg via netdev_info(), or reads trailing Ethernet padding as
-provisioned MAC addresses.
+Hi Hangbin,
 
-Now that ncsi_validate_rsp_pkt() guarantees the skb linear head covers
-the common header, 4-byte-aligned payload, and checksum, validate that
-the NC-SI payload length covers both the fixed GMCMA header fields and
-all address_count * ETH_ALEN bytes before indexing rsp->addresses[].
+> > Hi Hangbin,
+> > thanks for the v5, and for all the work across the versions.
+> > 
+> > The main points are on the commit message, setup_rt_unreachable() and
+> > the probe helper. The rest are smaller points.
+>
+> Thanks for your review. I'm really not good at documentation :)
+> I appreciate your help. I will update them with my best effort.
 
-Discovered via automated LLM-assisted code scanning and verified by
-manual code inspection. Not observed in production, but reproduced at
-runtime on netdev/net with ARCH=um + KASAN by delivering a 46-byte
-NCSI_PKT_RSP_GMCMA skb (length=8, checksum=0, address_count=0xff) to
-ncsi_rcv_rsp():
+Happy to help :)
 
-  BUG: KASAN: slab-out-of-bounds in ncsi_rsp_handler_gmcma+0x212/0x573
-  Read of size 1 at addr 00000000624d6683 by task kunit_try_catch/30
-  The buggy address belongs to the object at 00000000624d63c0
-   which belongs to the cache skbuff_small_head of size 704
-  The buggy address is located 3 bytes to the right of
-   allocated 704-byte region [00000000624d63c0, 00000000624d6680)
+> [snip]
+> > > Hi Andrea, The changelog line is getting extremely long. Please let me
+> > > know if you'd like me to split this into smaller pieces. Thanks a lot
+> > > for your kind review.
+> > 
+> > To me most of the changes look tied together. The new helpers are
+> > added for the End.X elements, and without the End.X scenario their
+> > End.X parts would have no user.
+> > 
+> > One part that could be split out is the read back of the route in
+> > the probe. It also applies to the End probe, which is already in the
+> > tree, so it could be its own patch, before this one.
+>
+> Sorry, which probe do you mean? I didn't get.
 
-With this series applied, the same KUnit + KASAN run rejects malformed
-GMCMA frames with -EINVAL without triggering KASAN and continues to
-parse valid linear and shared non-linear GMCMA responses.
+I mean the read back in __test_kernel_supp_or_ksft_skip(), the
+"route show | grep" after the route is added. It also runs for End,
+while the End probe in the tree, test_kernel_supp_or_ksft_skip(), adds
+the route and does not read it back. This was about your question on
+splitting it into smaller pieces.
 
-Fixes: b8291cf3d118 ("net/ncsi: Add NC-SI 1.2 Get MC MAC Address command")
-Signed-off-by: Yuxiao Zhang <yuxiaozhang@google.com>
----
- net/ncsi/ncsi-rsp.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> [snip]
+> > > +	case "${op_type}" in
+> > > +	"psp")
+> > > +		sid="${LOCATOR_SERVICE}:${adj}::/32"
+> > > +		devname="veth-rt-${rt}-${adj}"
+> > > +		net_prefix="$(get_network_prefix "${rt}" "${adj}")"
+> > > +		ip -netns "${nsname}" -6 route \
+> > > +			change unreachable "${sid}" \
+> > > +			table "${LOCALSID_TABLE_ID}"
+> > > +		defer ip -netns "${nsname}" -6 route \
+> > > +			change "${sid}" \
+> > > +			table "${LOCALSID_TABLE_ID}" \
+> > > +			via "${net_prefix}::${adj}" dev "${devname}"
+> > > +		;;
+> > 
+> > This case changes the underlay /32 into an unreachable route and
+> > restores it in the defer. As in the next-csid,psp case below, an
+> > unreachable route for the exact address, e.g. fcff:4::2af1, would
+> > leave the underlay /32 as it is. Or am I missing something?
+>
+> The psp and next-csid,psp use different unreach route
+>
+> psp use fcff:4::/32 or fcff:2::/32
+> next-csid,,psp use exact route like fcbb:0:42a9:20a9:: or fcbb:0:20a9::
+>
+> The previous routing on rt3 for End is
+> fcff:4::/32 table 90 via fcf0:0:3:4::4 dev veth-rt-3-4
+>
+> I changed it to unreachable so End.X doesn't read the nh via it.
 
-diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
-index e917cefd408b..23f2715baa8e 100644
---- a/net/ncsi/ncsi-rsp.c
-+++ b/net/ncsi/ncsi-rsp.c
-@@ -1111,9 +1111,17 @@ static int ncsi_rsp_handler_gmcma(struct ncsi_request *nr)
- 	struct sockaddr_storage *saddr = &ndp->pending_mac;
- 	struct net_device *ndev = ndp->ndev.dev;
- 	struct ncsi_rsp_gmcma_pkt *rsp;
-+	size_t min_payload, payload;
- 	int i;
- 
-+	min_payload = offsetof(struct ncsi_rsp_gmcma_pkt, addresses) -
-+		      sizeof(struct ncsi_pkt_hdr);
- 	rsp = (struct ncsi_rsp_gmcma_pkt *)skb_network_header(nr->rsp);
-+	payload = ntohs(rsp->rsp.common.length);
-+	if (payload < min_payload ||
-+	    payload - min_payload < (size_t)rsp->address_count * ETH_ALEN)
-+		return -EINVAL;
-+
- 	ndev->priv_flags |= IFF_LIVE_ADDR_CHANGE;
- 
- 	netdev_info(ndev, "NCSI: Received %d provisioned MAC addresses\n",
--- 
-2.56.1.839.g22a8290db9-goog
+I asked if I was missing something on the psp case because the two
+cases of the same function do it in two different ways, and I was
+wondering about the reason behind it. In the current setup the /32
+and the exact route give the same test results, the difference is in
+the effect: while the End.X tests run, the /32 makes every address under
+fcff:4::/32 unreachable on rt-3, e.g. fcff:4::e, the End SID of rt-4.
+The exact route makes only fcff:4::2af1 unreachable, and the underlay
+/32 stays. For the reasons above, I would have used the exact SID in
+the psp case too, as you rightly did in the next-csid,psp case.
 
+> > 
+> > > +	"next-csid,psp")
+> > > +		sid="$(build_csid_container "${adj}" "End.X" \
+> > > +			"${ENDX_CSID_PSP_FUNC}")"
+> > > +		ip -netns "${nsname}" -6 route \
+> > > +			add unreachable "${sid}" \
+> > > +			table "${LOCALSID_TABLE_ID}"
+> > > +		defer ip -netns "${nsname}" -6 route \
+> > > +			delete "${sid}" \
+> > > +			table "${LOCALSID_TABLE_ID}"
+> > > +		;;
+> > > +	esac
+> > > +}
+> > 
+> > If the /32 is not needed, why not make the function take two
+> > arguments, the router and the element of the next SID, as in the
+> > Policies? For example:
+> > 
+> > 	setup_rt_unreachable 3 "4>2:psp:End.X"
+> > 	setup_rt_unreachable 3 "4>2,2>h:next-csid,psp:End.X"
+> > 
+> > The SID could then come from get_rt_sid() or build_csid_container(),
+> > as in __setup_rt_policy().
+>
+> The when defer the PSP route, we need nh6 addr and device name.
+> If we take the total element like "4>2:psp:End.X", we still need
+> to get the  "4>2" part first then call __get_srv6_adjacent_id() to
+> get the "${adj}", I think it takes 2 more efforts.
+>
+> I can make the function take 2 arguments if you want.
+
+Thanks for considering it. With the exact route, the three arguments
+are fine too, with "4>2" in $2 for the exact SID. The defer becomes a
+delete, as in the next-csid,psp case, and as far as I can see the next
+hop and the device are no longer needed.
+
+> > 
+> > > +	setup_rt_unreachable 3 4 "psp"
+> > > +	setup_rt_unreachable 4 2 "psp"
+> > > +	setup_rt_unreachable 3 "4>2,2>h" "next-csid,psp"
+> > > +	setup_rt_unreachable 4 "2>h" "next-csid,psp"
+> > 
+> > If the function keeps its three arguments, the exact address could come
+> > from "4>2" in $2, and "2>h" would keep the two calls in the same form:
+>
+> Hmm, you want to add exact unreach route for PSP. e.g.
+> unreachable fcff:4::2af1 on rt3? That OK for me. I think
+> unreachable fcff:4::2af1 and unreachable fcff:4::/32 take the same effect
+> on rt-3, no?
+>
+> > 
+> > 	setup_rt_unreachable 3 "4>2" "psp"
+> > 	setup_rt_unreachable 4 "2>h" "psp"
+> > 
+> > "psp" can stay, as it is already the <op> of the element of the next
+> > SID, 4>2:psp:End.X.
+
+The results of the tests are the same, the difference is in the
+effect described above.
+On rt-4 the exact SID would be fcff:2::0af1.
+
+> [snip]
+> > > +test_kernel_supp_or_ksft_skip End psp
+> > > +test_kernel_supp_or_ksft_skip End.X psp && HAS_ENDX_PSP=true
+> > 
+> > Here the helper exits for End and returns for End.X when the action
+> > is not supported, but its name says that it skips. In v4 the probe
+> > was inside this helper, while in v5 it is on its own, in
+> > __test_kernel_supp_or_ksft_skip(), and returns on every path. Could
+> > the probe be renamed, for example to check_kernel_support(), and called
+> > directly by the End.X line, as check_srh_match_support() is? Then the
+> > helper could always exit when the probe fails, and the test results
+> > stay the same:
+> > 
+> > 	# Exit with ksft_skip when check_kernel_support() fails, e.g. when
+> > 	# the action with the flavor is not supported.
+> > 	test_kernel_supp_or_ksft_skip()
+> > 	{
+> > 		local action="$1"
+> > 		local flavor="$2"
+> > 
+> > 		if ! check_kernel_support "${action}" "${flavor}"; then
+> > 			exit "${ksft_skip}"
+> > 		fi
+> > 	}
+> > 	...
+> > 	test_kernel_supp_or_ksft_skip End psp
+> > 	if check_kernel_support End.X psp; then
+> > 		HAS_ENDX_PSP=true
+> > 	fi
+>
+> OK, with this, the End is the only caller of test_kernel_supp_or_ksft_skip().
+> Maybe let End also calls check_kernel_support and exit directly? e.g.
+>
+>  	if ! check_kernel_support End psp; then
+> 		exit "${ksft_skip}"
+> 	fi
+>  	if check_kernel_support End.X psp; then
+>  		HAS_ENDX_PSP=true
+>  	fi
+>
+> If make it shorter
+>
+> ! check_kernel_support End psp && exit "${ksft_skip}"
+> check_kernel_support End.X psp && HAS_ENDX_PSP=true
+
+In general, I prefer to keep the logic in functions. Here,
+test_kernel_supp_or_ksft_skip() would stay for End, and the End.X if
+would go in a small function that sets HAS_ENDX_PSP, as
+check_srh_match_support() sets HAS_SRH_MATCH:
+
+	# Set HAS_ENDX_PSP when the kernel supports End.X with the PSP flavor.
+	check_endx_psp_support()
+	{
+		if check_kernel_support End.X psp; then
+			HAS_ENDX_PSP=true
+		fi
+	}
+	...
+	test_kernel_supp_or_ksft_skip End psp
+	check_endx_psp_support
+
+Your if blocks are shorter, and it is a matter of taste. If you prefer
+them with check_kernel_support() alone, that is fine with me too.
+
+I appreciate your work on this, thanks.
+
+Ciao,
+Andrea
