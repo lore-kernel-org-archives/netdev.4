@@ -1,67 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240878;
-	b=lDDOgw/6bO4TDvu9oLGK65AOGv7/ip/bYOg/CCalLdnfuyxdcddN8yCiJerD4MXVP3/F
-	 +9eFkMer6RX9QnH5MNbId1Rbkn2+tJkyhZkXRjcDGSMJt4lhTH0MXHfbYnhvuvqCl5kC1
-	 AW16j6Unmwrqug9e61Y5BCJYZx8xLPYe8nuMPRx+UsoBVag2Ca8hc+MIh0KcIxN4ZUeO5
-	 6DvGM2mnQQCGEaNH3WKyMC9Ifr9luaJITmDlSD+VFdhKH3etRWjstDUmXA2Nu/WS4Twf6
-	 opYvWWKLKb7wUTqSQqWGWQb+Tzhn58t3k1JFs6C7P3sH08LVi1QbL9dC3hyxfZrHK+w==
+	t=1796240934;
+	b=VSYWPmcEYdbtnd/85kAzk/RZ/+rv5ngg6fqjI2+dddDEEgwc5TGDEg+CS4awuNkPGhla
+	 +SI0B/5QaBvtd+Uu0nrBZ91ecKbRQ1OhR+GLHP1IZ9F/MjnKe3G9mTDluHCmeOJvbLdkj
+	 SJqvU5seZzeoDC2tsUwP9rSMToeSLNroWmvvTImLxKLWtjOQS+7hvZY4V3ElhRf1gTfXh
+	 1/Mo2nKURCFkCz521jjhfJSngQzz7lKXXVTpszsXFeeaRFF0Gwg/ev2TDXWpdn9sWQdk0
+	 aI/TRIKtFb9LKXKbo+GjU+rloYQZGpZ38omjRO1R1ezQ1I9g7L3kSJLsQHZHXLJVuJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240878;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=3n8XSsmvAt2cGZRiexyGeyLW8aTS9asGEJ3vzeJ9+oc=;
-	b=K2dfzxD6/nRCGibft4o50SjDvd14wKPnTLnySEfKkZAsDJUNLjAD3IM8eV5wnvdGzzFx
-	 TAyPMsEaSfmx+8Q7xCM2O6Wobf9vC714PMFC1jETZvg8jVXDTxRlH1tKOjVzNM+8q1GYg
-	 4Jz8bN00FvbfoxfxGqs7e6aUQFFy+69hADRm9abPanJ3+othp6KdpVPBTwSxOx66NaGFq
-	 lEMp58Uy9uUluoZyVS+kP0jBGHF+FGW9QsQfR3BR1+wYz6Byy7PsGu3Gbc6zh23b7XQCS
-	 kFmV593RxFQE0+Eqx8/BKqdD1mAUJGAGv5gJyTFFuMzF9W/xgHoYG2z47ZDbLqwMzXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240934;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	b=y97uGb/RBGYKKoL5c6v1DWAKhggZ3PL4MzoQfCdwOPqK95YSaYhDEzHlYt6l7/iZkT1E
+	 neemAXawbXA9Z+SA6g1PRrunO5MxQpDgNuK6hZFBf1c24nqJ74n55jPSSa8g25OOBMLB/
+	 +yucVRD0F/UV1OOfww2csjVjaOlUifKB3ZFOiAouq6uZhJfQQtScpMl1XRKFjhBs9Q/Bv
+	 qsCx2y4U5p/04S7UFtX1y//6SolCj93VWzz/W+sOt1DrnDVzQLTnj4uwRpyaSnmRzwWKe
+	 Dr3qFzxEIoR5d6pQ4ZkI4s5AVCtiQvxX/8eQOUPqnUvLtlJHpI6fM1rL7qPV1+gGGUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b="BKwC0/2h";
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYFWmrD3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608C1606A322;
-	Wed,  2 Dec 2026 19:47:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 608C1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F33606A334;
+	Wed,  2 Dec 2026 19:48:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=BKwC0/2h
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 7214E40904
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796240877; bh=3n8XSsmvAt2cGZRiexyGeyLW8aTS9asGEJ3vzeJ9+oc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=BKwC0/2hxzSqxAtAbJsmubLletcS5Qg3AliKamsDIzvwW3v3YfD5WbnMuGy/DLits
-	 CZGSvYr7ZBZ+lMbjbBNMps2U7MvXEE8pul50QMN/lNa8jveZ+lw/28wZmkDnKwK6tX
-	 FdHLvgJjfk3vkfw9q5YVBXLyM0HeQCl141MLsGfY+IGsHRe5A7bhd/pgQI/ixf/qR6
-	 D9WtKVxj9L1mqxddmTomjohmgsh0LXkJe5rXMh4flvg3OtD4+jN3BX2GKA71wkGArk
-	 LFiU82MqL21P0kjUYx8O0CB3Ph51wo0aak616BEA7L3gthq3hHKWY6aEdP7YzV0uzc
-	 zVrGRBJt5Ky3A==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 7214E40904;
-	Wed,  2 Dec 2026 19:47:57 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org
-Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mchehab@kernel.org,
- aleksander.lobakin@intel.com, aleksandr.loktionov@intel.com,
- tudor.ambarus@linaro.org, bvanassche@acm.org, takano32@gmail.com, Omokefe
- Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Subject: Re: [PATCH v3] docs: kdoc: fix struct_group_tagged() parsing
- regression
-In-Reply-To: <20261129114700.12614-1-emmaonana18@gmail.com>
-References: <20261129114700.12614-1-emmaonana18@gmail.com>
-Date: Wed, 02 Dec 2026 12:47:56 -0700
-Message-ID: <87cxrjbh1v.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYFWmrD3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4EC1F00897;
+	Wed,  2 Dec 2026 19:48:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796240933;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LYFWmrD3uYAAgWUUWbZca3fGigzba0k0a856JjhNMf2yMqxgzZUSwzuspc1c2Shtq
+	 PZyIQLAQGxu5sMKmjvIZTcT/VByyvnTjTWmK6mM5bpHJhXld/1nl0FGnC8ckQdglXK
+	 NuYkIkZj+lLVKYn2YrLcwv5P+MtiRm1T856MhF/etJsCwsw+fo3ByTA8qqIjotsoQ2
+	 eYog22+OlSOpX9nTkOjkPb531XMDiA1LAjXne1kb1Z/EMdvjYGljgAM07RuWwqILiV
+	 hGUzXuVDLnIqZC7WzYc5rT6nSS12mOehKixYQh8rN2FNVsMNthT7PN6U4K1+MnXJjs
+	 vn8J6DxEweOpA==
+From: netdev-bot+sinfo@kernel.org
+To: Tariq Toukan <tariqt@nvidia.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Gal Pressman <gal@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
+ linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
+ Moshe Shemesh <moshe@mellanox.com>, Moshe Shemesh <moshe@nvidia.com>,
+ Parav Pandit <parav@mellanox.com>, Saeed Mahameed <saeedm@mellanox.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Uri Dar <udar@nvidia.com>
+Subject: Re: [PATCH net] net/mlx5: Enter error state on surprise removal
+Date: Wed, 02 Dec 2026 19:48:52 +0000
+Message-ID: <179624093212.3305.11513983862207296967@kernel.org>
+In-Reply-To: <20261202194317.3593082-1-tariqt@nvidia.com>
+References: <20261202194317.3593082-1-tariqt@nvidia.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,34 +68,26 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
 
-Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com> writes:
+Hi!
 
-> kernel-doc reports struct_group_tagged() members as excess because
-> the macro transformation rewrites it to an anonymous struct and drops their
-> member names.
->
-> Keep the tag and member name when transforming struct_group_tagged(). The
-> nested members are then recorded as names such as fast.order; accept the
-> existing unqualified @order documentation tag during validation.
->
-> Add a regression test based on struct page_pool_params.
->
-> Reported-by: Randy Dunlap <rdunlap@infradead.org>
-> Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
-> Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
-> Assisted-by: LLM
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-That tag is no longer needed.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-> Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
-> Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-This patch is not even close to applying to docs-next; you appear to
-have built it against 7.4-rc4, which is not helpful.  Please resubmit
-based on docs-next.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Thanks,
-
-jon
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
