@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220741;
-	b=YWJEwmNNGKdf5wIEXkpo4yzvhJydg5XmXhrLoDpA+5BOWtdwSMs6fnPbAdNBw6ROcvZU
-	 NDHsxyZmO3yNTzUdV9pSbea9x6IDuZU7aINF6gmk8AFDsi62igr9t4WXoiydbIdM6ZI4o
-	 9b+G9Eq+bYEacgZX1RVqz6gQBXxeXzdzJ2/hiWmGN2V9pVmK97RfsnFsUT5gvS9uUSABx
-	 GnU+jCEjK6CAC4QuY7V23lquhUv1uec9qrsVvnkP71Za8Zr7Kaf/oR3lp1yjZUSP8B6Eb
-	 V6N27pr4EtqAQdJgp0iAk5OlDEvcY6lu/eQeht9BijWdM9zrSSi0PilHQSoj0C9xggg==
+	t=1796220775;
+	b=zowSVQLcwF5lDHHjoT+fVI6voBxxlyxEgdp2FKo44uXlrss2ieaMfP4BgNKaGx1Sclhp
+	 L82N9G2Ebd54ylvkt3HKsM+QaBG4krbHqNlzn8Fjms3/0XVHEFRNi1X+V4V8hezJj1RSO
+	 eBvKLNZaS6PJwHokwllaUcPPy1imDa+6HSNDLtfx71EHzgxfuqOOWHq4z7OJ7Z/RWy/t2
+	 l4X9Wl/Sj8Wz0ekEMuLE1L8MzTeBNhn4cp4hTd11yxbbl5Sn/QgSpFlMJzE9r1aEgobnr
+	 iH/+NNqSw1bwFGFNrs7jA9jtOM5yTFAs8yUj9D5elOEbUTvreXBxQrD71rWHlmAvVtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220741;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9HsXQItqD1DEUcZhuwV0JOqZtMOBczrrUbCkW5DPri4=;
-	b=ALV9HjDVhoFtNqkSh3LuYkK+SEvqFwLNWp3P7CVtwVmWID3PuqEl3HXa3lZWvIwz+7dn
-	 ZOd8D30e8QV/jGMMJccGW3h1/myZZ6hdzfP6WBa6cRwECJ2VktX5taJqkcEe0QwT3oq/I
-	 1HZ9/EmWX3iQ66o++rGA1XWAmydPmXXXE1d3cwjuWKjtAYRclO6c2oT9TO+lo8OsZJIHM
-	 ycFpwLl47j4UEptIo7oYU9kfOkNZO2urmx0t6yObEzhd2fhjaCS+LQVA1gHQuDv14f1b9
-	 UmgdfR8MCqCvlMp1I93A+nftAknCwI+2gt1qwmlHnKnev1ZX9mNJUIk0Jnj4aTGs7Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220775;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eh1+/keLPNyD3DOpYpRoYLbs2NLOEZ5uX6tkTEuUt88=;
+	b=QHbFZGH2vXQ3WJVK6+yrofXeHk69CwX1EJycqScVLYNrnJhOKRXa4u1Sn5KHHvvk4eji
+	 5lYvzqWx+2j7O1W1cHEiJHq87BCDnmAOZKN/nVy+/S0gvlZgfhhl71iOrZ7ZQCT9QFHaT
+	 gRuxI3UZ9sn1jpXqTEvQGz9uIa31tE0tK/ZJyQ6gxAqmLgHSzG2ajxsFcJtGRNc4vh9ZL
+	 UAc8LxeDDkFzLiSTYcswsXy3cB2+kiv90uLuAgUIkD08+MEvFIzwLlNQ+OBH2Ra7zqt6M
+	 yeFQk8Z66z2IgseIeD3KkcLcAWfeuYHgIsI6aUPpT8amkwmi1cIFJQrJ5o6sFHS6DGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="e/XltaLx";
-	arc=none smtp.remote-ip=95.215.58.130
-Received: from mta1.migadu.com (out-130.mta1.migadu.com [95.215.58.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeglkraA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96607606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 14:12:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96607606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C82B606A336;
+	Wed,  2 Dec 2026 14:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e/XltaLx
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=StdXRnPX0JiWwX7Qx23M9NndGTcKpqKIgYxFHm9paqY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796220738; v=1; x=1796825538;
- b=e/XltaLxryDaHMJpYxwNb7sUtUeoXfW9rbLQ9txoPBE7N476QKRk4aBxb7fRGt5aKUe/DJZa
- mdy7QdMSDH8ibfO3BvDRYNB9a3cNthYd1Kdc+GxKeZe/91Aa7DhA2EX3CMnAs8OETWhzicfzryL
- sG25tTcjzV6sHWWrj4dxv2uE=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e16793a73b5c2ff;
-	Wed, 02 Dec 2026 14:12:18 +0000
-X-Mizu-Trace-ID: 9e16793a73b5c2ff
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <38a22bbf-3494-4d2c-be35-fa45a48e6a69@linux.dev>
-Date: Wed, 2 Dec 2026 14:12:13 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeglkraA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4DBE1F00A1C;
+	Wed,  2 Dec 2026 14:12:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796220774;
+	bh=eh1+/keLPNyD3DOpYpRoYLbs2NLOEZ5uX6tkTEuUt88=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TeglkraASLyTJK0+pKMBB0EtBWT4OvI4z8jhMy8pnxe5+y1ZyLFEf9ajFJoTlBGxx
+	 c+7y9FTsiSynept7drENW9vujZjFQwObpz++Wva1c7ESMm7yBKVtAS62JNO6aAgf5J
+	 9ayTeDMLz9WRJNK1o0Icty2Qa43HutBOHGhlqp98kKp/K/0U4A6WjyRfit98bNJzF5
+	 ToWUn3CxKGvAGf/azutM0ozyUuu2pksCcN0SVYDODjyzdARubP6FgehaItOyUhciqJ
+	 dblvanAra/utCcBNBIIlPd7M8ClbWRir7lYC9qvKMrJYx9cobLWTby+NbQXqSM3wDk
+	 hlv4dID1yM3Pw==
+Date: Wed, 2 Dec 2026 15:12:51 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Artem Shimko <a.shimko.dev@gmail.com>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, netdev@vger.kernel.org, 
+	andrew+netdev@lunn.ch
+Subject: Re: [PATCH net-next v7 2/3] dt-bindings: net: dptel,dap8211r: add
+ LED nodes
+Message-ID: <20261202-vagabond-metal-hyena-8a2bfd@quoll>
+References: <20261127063708.3074433-1-a.shimko.dev@gmail.com>
+ <20261127063708.3074433-3-a.shimko.dev@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,98 +62,61 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 5/6] ionic: report the operational FEC mode
- from ethtool --show-fec
-To: Eric Joyner <eric.joyner@amd.com>, netdev@vger.kernel.org
-Cc: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, "Nikhil P. Rao" <nikhil.rao@amd.com>,
- Eric Dumazet <edumazet@kernel.org>
-References: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
- <20261130-ionic-get-fec-stats-v7-5-730c1672f561@amd.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261130-ionic-get-fec-stats-v7-5-730c1672f561@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261127063708.3074433-3-a.shimko.dev@gmail.com>
 
-On 01/12/2026 06:48, Eric Joyner wrote:
-> From: "Nikhil P. Rao" <nikhil.rao@amd.com>
+On Fri, Nov 27, 2026 at 09:37:04AM +0300, Artem Shimko wrote:
+> Document the optional "leds" node supported by the DAP8211R PHY.
 > 
-> ionic_get_fecparam() fills fec->active_fec from config.fec_type, the mode
-> the host requested, which on an autoneg link is whatever was last
-> programmed while the link negotiates something else.  On an autoneg
-> link, read it from status.fec_type, where firmware reports the
-> operational mode.
+> The PHY exposes three configurable LED outputs, each of which can be
+> assigned a color, a function and a default trigger.
 > 
-> status.fec_type was carved out of the reserved area by commit
-> c4e7a75a096c ("ionic: updates to ionic FW api description"), and
-> firmware older than that leaves the byte zero, which reads as FEC off.
-> With autoneg disabled the port runs the configured mode, so keep
-> reporting config.fec_type there; only autoneg links on such old
-> firmware report FEC off.
-> 
-> Fill both fields in a new ionic_get_fec_modes(), which reads
-> config.an_enable once so that fec and active_fec always describe the
-> same autoneg state.
-> 
-> Fixes: e95f922f4c2f ("ionic: implement ethtool set-fec")
-> Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
-> Signed-off-by: Eric Joyner <eric.joyner@amd.com>
-> Signed-off-by: Brett Creeley <brett.creeley@amd.com>
+> Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
 > ---
->   .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 31 +++++++++++++---------
->   1 file changed, 19 insertions(+), 12 deletions(-)
+>  .../bindings/net/dptel,dap8211r.yaml          | 41 +++++++++++++++++++
+>  1 file changed, 41 insertions(+)
 > 
-> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> index 9f0af298c8db..c25483134b93 100644
-> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> @@ -438,22 +438,29 @@ static u32 ionic_fec_type_to_ethtool(u8 fec_type)
->   	}
->   }
->   
-> +static void ionic_get_fec_modes(const struct ionic_port_info *port_info,
-> +				u32 *fec, u32 *active_fec)
-> +{
-> +	u8 fec_type;
+> diff --git a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> index 4cd0f9730d95..84efee27400e 100644
+> --- a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> +++ b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+> @@ -20,6 +20,7 @@ description: |
+>      - IEEE 802.3az-2010 Energy Efficient Ethernet
+>      - IEEE 1588 SyncE support
+>      - Internal packet generator and checker for link diagnostics
+> +    - Three configurable LEDs (link, speed, duplex, TX/RX activity)
+>  
+>  allOf:
+>    - $ref: ethernet-phy.yaml#
+> @@ -45,10 +46,31 @@ properties:
+>      maximum: 2250
+>      default: 1950
+>  
+> +  leds:
+> +    type: object
 > +
-> +	if (READ_ONCE(port_info->config.an_enable)) {
-> +		*fec = ETHTOOL_FEC_AUTO;
-> +		fec_type = READ_ONCE(port_info->status.fec_type);
-> +		*active_fec = ionic_fec_type_to_ethtool(fec_type);
-> +	} else {
-> +		fec_type = READ_ONCE(port_info->config.fec_type);
-> +		*fec = ionic_fec_type_to_ethtool(fec_type);
-> +		*active_fec = *fec;
-> +	}
-> +}
+> +    properties:
+> +      '#address-cells':
+> +        const: 1
+> +      '#size-cells':
+> +        const: 0
 > +
->   static int ionic_get_fecparam(struct net_device *netdev,
->   			      struct ethtool_fecparam *fec)
->   {
-> -	struct ionic_port_info *port_info;
-> -	struct ionic_lif *lif;
-> -	u8 config_fec_type;
-> -
-> -	lif = netdev_priv(netdev);
-> -	port_info = lif->ionic->idev.port_info;
-> -	config_fec_type = port_info->config.fec_type;
-> +	struct ionic_lif *lif = netdev_priv(netdev);
->   
-> -	fec->active_fec = ionic_fec_type_to_ethtool(config_fec_type);
-> -	if (port_info->config.an_enable)
-> -		fec->fec = ETHTOOL_FEC_AUTO;
-> -	else
-> -		fec->fec = ionic_fec_type_to_ethtool(config_fec_type);
-> +	ionic_get_fec_modes(lif->ionic->idev.port_info, &fec->fec,
-> +			    &fec->active_fec);
->   
->   	return 0;
->   }
-> 
+> +    patternProperties:
+> +      '^led@[0-2]$':
+> +        type: object
+
+missing additionalProperties/unevaluatedProperties false
+
+missing $ref to led common schema
 
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+> +        properties:
+> +          reg:
+> +            items:
+
+Drop items.
+
+Best regards,
+Krzysztof
+
