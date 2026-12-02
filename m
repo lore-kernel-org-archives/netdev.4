@@ -1,114 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179400;
-	b=OK/2LEyMQknOj/cd2uBY8VCDzFOmFlCmkYXYsoVthoLHCVhNpa3CRvVSf9fsQ5YjJ68S
-	 BZqHO51wY/uUJbPxyE7tMOb3fWan2N0chsYNDh4H1SC8wZJDKNLoEy3si9CxMZorsSqT5
-	 cjOHd0aXWy2XqpyXInDvLAVjDyFEVyNqGhcjog7Ts3zMU50+g0TrAvEB+4EH6243GESVI
-	 dWcxEYE4n6qdd7lZBURvHCgnB94lGdL6MrrvpbQWKb+N7KAGArgTauQP8yDDv5dnXqpvc
-	 y14oM3i7C/5tFc9pqDJSdyMLKDsLUdhGuWHe8IqOvfTPtFftHxtAx0UjDGJVDxXT9QQ==
+	t=1796179395;
+	b=PAIR+etWk0LPRyVwIszF4QykJF16NCbse+UtBAtBw2yD73V35Mo+FIKidyeW7EZQlCV7
+	 kvAov8KAbAIeGCSXmMzextKqP/IYNwEadRn4L0tU/eSdDq2BuemktgmZZX6Bj813Hh5WM
+	 VZ64339xEGguaOSFM6QVqUq/wOdGqq0kPnCH5QHn3oFmm8uTZYp5a5/NTRVu0FbAkpdWI
+	 qLmqEz3xBBgHGPQjq7hLIK2XTGZgzHtXRjAXaGBIh68/70EeA5akY2c4xuq389xT0WGk0
+	 /s8ZIcBVI5coAeG8hDeZqYBGmKC6lNgxgP/bYPAkjD6xUoefqR7Dy4FgHa0fwJ8eczw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179395;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VIMKdAo1VVD3UTco4FsuADsJTnAFZ3LOrXc1IhcZAIc=;
-	b=zRwgT3LSRoKpHZretuIAhI79a9WsPRcRzPAWUxpry1lZ/YlkxRrizIRUrzWEKWmHSlJ5
-	 Esv4tXslIFrHc3DVwtRb9miNbAwFnw8dPg87yUocG9g8jwGGamMCRaPNsda7S8dySCN47
-	 ddFwVc6Cvr1Dizn7fZ+o/S3wnXPVXScGsu1mnV42bvtULkMuktolT1EsI05j4eOVurw2D
-	 pK8Uj7mC4KaanA2tKQZRyixBHh/ZkiT+03lOSl+4wlZYIcZ4XwgP9NJp7K9RCw0+5V6nx
-	 BMY44xmsutEbSKleRuVyOvjxVA0j+FCkmcY81xvCw4lCrAeC/F5IpXVQ2cC/pDm9UEg==
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Transfer-Encoding:MIME-Version:Content-Type;
+	bh=v8gflL3kbdD5oh3Q5+DO5LDa07H1vJieSKUhzUBKDok=;
+	b=goXy2xJuhuPbyQQu9/P33VqfrOPhJgcRTMFcr247rNhWR5hoayJQrNTqPaQvkm5hBZxk
+	 CwvW5BhOOqlTXUaoEcdryMFruUTyjDbCdQy6TwImvcM2IIHtinXi+dyhOxUVd0Rq2NyoS
+	 6n382Spks66kcWm67Ty+GkJ87KsgxC+24uWgSwCoxGtQeg2Zo/16TDgkrj0l17uU59Ng+
+	 +x/+aFLWr+EmL7pz+kZRrOV0bOGm7joW7l8LSRkr9SUSyfaMV1ZnZCCvApnFbV9ck+Xti
+	 gCY36Mg58gyZhVPxm8FWpGAeq1U8fu7d7oj6/BHKoi3JMO6YbUkth4108BtoKEadlEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T1020fD1;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwX84GZG;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1CE606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 02:43:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF1CE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51A53606A339
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 02:43:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51A53606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T1020fD1
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3869f03af6aso11852650eec.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 18:43:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwX84GZG
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so128442945e9.3
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 18:43:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796179399; x=1796784199; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796179394; x=1796784194; darn=vger.kernel.org;
+        h=content-type:mime-version:content-transfer-encoding:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VIMKdAo1VVD3UTco4FsuADsJTnAFZ3LOrXc1IhcZAIc=;
-        b=T1020fD1OgiwzqfsggrV42WpTRV37kz38SFJOT0BcsmAQ+7aKye/mB5wj/WDkYUe+Y
-         YfYDPO9X41GkfSKyQ6rYjncJFq4SuMGxvrwigxLa3cxkJCBr6+N2DqwCajyzQs6Disxf
-         r3OenNicsdEcQ9WOgO8LcuF5f4A/MnezWjOEAnoky2AOE1fMuNbqNAkmov7f867G5V81
-         y0E9LM+BxTD5LWt4ny/Ywjx+/wT410yakQfRiSpMJQCOL76SyzHC2atA0RzzVAw4haDT
-         z6WyGothJcWwH5iowG7WYXAtLHY63z3+S1VaJLyMJr3fK1pBqhd+9/8xAhYWq7nS4HDE
-         vlKw==
+        bh=v8gflL3kbdD5oh3Q5+DO5LDa07H1vJieSKUhzUBKDok=;
+        b=IwX84GZGRwlz5fWYnqai0FwQn8qg1jCPbTELuXbisz7ix0tK7AUPoGVrCDydlZ9hVb
+         v+Xo0V57iqVLZC7TEejBCUUSIDQfCrbi97nz1HOVSGXrlgVHYCkLvooPEUXXQowFj0hZ
+         FMgv2J8SodFuUevbNOe+yElZ2zTpyzS4wnYbrgUoCTNp76+uLpf3GBYNwwlMdnmZk3+N
+         DwfY0gCbD6DVShF8dIDR3+/96ROgEaHbv8KYHJLw6GO1Pz+WOORmn1tQERCCyZOg2FOu
+         Acm4C/Vng1puhv/XHdd4TD7sqm/BrN4YBCZWWjwLGyLqFxUGxpOEip6pBqdwVqmD+brp
+         qmkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179399; x=1796784199;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VIMKdAo1VVD3UTco4FsuADsJTnAFZ3LOrXc1IhcZAIc=;
-        b=lxRc3yp9aCSpCFkXp1Dn8Q4hxW3nG7Bq/F3OdnG1hw7bgq5N14ZgTXp3VqHeiHiKul
-         Ze/SiyVTcBvTAs5PtrAWNuzvNTxGNFGphBl7PBTO1bSVSDoYBc7/HL8Pn6skIpCiWD0O
-         q63xP+XUM/5kbX5AWNTEq0MdrL+j7SXnQmh1r2+Uwe4VGo/pVZEeLQVZNF2//r47JsUN
-         sBs7KHfNj9hCYZAvCV74mrt2c7kGlsBjnDPNVYJvqt9WUer0EpBzDqHCw1a94GqjkPZ+
-         LuebewAWxcsQ/nDZZmR/7MmNkzVy7b8ni6U59X/cQ+ax5Q/8iFOJ7Tiq6o8tEatYm1+P
-         vyIg==
-X-Forwarded-Encrypted: i=1; AL+hErHyurhRNTx8aRY9xAvU4IvCljjvsYV8+H87EnuKlnXj2t/FNF24htHXzM4npdi4MgxnmgRqjs0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85f88GQ+60ET3ujHu8xIuHYKwTNmHMRaW6ddmVNkA6koplF5/n
-	gt5NZQqtZ0RT6OB7kg8Qt1UW14C0RWBKHdoK5uUDb7+ycjQKSnTJPii7l/EiOfpKkg==
-X-Gm-Gg: AZFdTZdYdrPSS0FR9EzNOc7grrhzmC/Lr5Wv+x0iCIUnV+dIk4pH/bZtqzD59j+9See
-	75gJ2M1tEMuIeE+8j5Vtw1tgl9SYY5dmpRsNNZ+wSExb5tOjbo8D5rklOEaSLQZONVvYjVa690G
-	ygKSUXmpAmEqgUlhSaIYvR6zOHab+mSWPwT/TKWYKW2MWiFdn15WiYxlXDJzaPWxZWYwoCGOayD
-	MotyTxjgtoitoN/bfgRiDZw2FOztJGOfCvNR6b0fuWMFxJXEmWrCYJ+/pmgejhCRrdFwT2Lt+Ew
-	tOWs0hqF2nESgNz4BVLBiiEm9JnqPCnzivdNgMV8nZ/fI2y/fchMGTNeq0L7dmKiwndW00JECkT
-	5mzqfTzYwL7p4vbBda9mvgS4fCTJuidaqRytZ5nA5uTtRjpQMcFHhN67cgJJycJtmwlWfsWek+X
-	+DbhTY0cMMQ51RHsyrDpX44FZ05CN8tJkL0dy6flytunXKb4urLdlhGVNiKW36cCUM5CHL94EXh
-	9oyCNXAQ0yAkMp8FG1edn6UGqFanG1JaqoH2bHQs1M9syGjaaCxKT+OquGa9G0MrRJs1X59D8Vf
-	TiBuW93GVMJxJZHOa7M4UaJkbskZoyb4+/Zq3/zcgaGdncglQ0lqWpd8x44RuxfU2/LyKnk0CZp
-	ggHe0Zjyyhr7Q9hqrng==
-X-Received: by 2002:a05:7300:7b26:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-3856f25f8f2mr42512170eec.3.1796179398799;
-        Tue, 01 Dec 2026 18:43:18 -0800 (PST)
-Received: from cantal.lan ([58.136.75.118])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm100925531eec.8.2026.12.01.18.43.12
+        d=1e100.net; s=20260707; t=1796179394; x=1796784194;
+        h=content-type:mime-version:content-transfer-encoding:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v8gflL3kbdD5oh3Q5+DO5LDa07H1vJieSKUhzUBKDok=;
+        b=sj2qa3dPJVOuZSwnePKmZIFcYTyBSPE63hMwN10YVb2hakSX10ZIqgbyjcdmb3KTdg
+         dEk0rVJkfNx9GwYZjoLmN+KqWgmRIelNoIF2LXYMu8505ScmxQ43QC1Fg1cnoMhIS11b
+         NNfCMQSxJ6PUUtdxOvTs++KBHcGEHFgWe9w+EHAFriFzbI8IeYjEUUr7Crdt4JzgepJR
+         9eny9t7n429/pN77rTCgFfeCdQaTdtKBiUtBcLxPrL9Y7cgQSWUI5J6COSWyCYPZwFXE
+         /l48BBNSaulWmHzT3bZG/aPrDq9IXC4bjI1d0VRYpOIq4kb/4CISkXTOjmLqLmr+v+a7
+         MU3A==
+X-Forwarded-Encrypted: i=1; AL+hErFbtopqQbv2cILS/39U4R6/rxfArRu0nE1qYv6N9+caY1t9KfRPQTQoBT4hxfZHBExfdR65pDY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pWraFT+wad/clLe+vDJfp8yrW0ftuXk0Q3pILHyckY8m1KQbz
+	58iCJ3YmT3/jzMFY1MtyE/IXDaXnbN9wdkCyV3CUd5VL5toqEPzscmtf
+X-Gm-Gg: AZFdTZcNTefeG1ixCW2P/DoiK7eSiXR+pB8tKAATCuxnMToe93IM/DnDH5VUeBD1QiD
+	4fWIr9anKnQa8dXBrwTUktR10fIhnRusKpLVMFPc3jeIrcyne8kUJQDuVnu1Um2mk6sexYKT249
+	kGgmMD0HAulEBTDd8OSX3okZ5nAKV9581CgfctnDXkBgl59PC3X4s2IBM72SyUzO4+UD4ueZMlt
+	6FAWm9gXx8a9AaFd53V4JOp0ZESKcn7LMivZpaZl0Fe+iL+rFC1ZSqXkBa7gccuRJ1WyvxPGrkO
+	RLRfSCvDlGyVyPOU4DOB/JJcaiG2SmbnLbwJI/s7S2SyQmPeYRta+4XAHAmbqT5dXUCAY4KCiWT
+	JfAviyVLpCuro489CBqeaXyx6sZc28RuK/+IBCxJttIHw9rluqs+b4yUYu2GMb+o39JmUROLios
+	zwXOVj2ODBzgSK1CcuI8OVmvzOY1OwsxwkuAo4+d3G+inFBd71RyWJ0H8waRxLUW/PU7SWuoTRo
+	ZNtGxNGj/oZ2iUurgLJvxqcpfTxcaiVKG/H3+zsMtj+uUfJjuS/WKa5Ipo20Is6jmFI+IH3kv0e
+	1s+9NuJIg0+IriKSOvn0muBMw8DePutuPSRWcRZOG714f0CK116bQlkiGRDP2rJB0jMt9dy7BSH
+	3bA==
+X-Received: by 2002:a05:600c:6219:b0:4bb:60b1:4409 with SMTP id 5b1f17b1804b1-4bb88816525mr768962195e9.19.1796179393604;
+        Tue, 01 Dec 2026 18:43:13 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853c9170sm1108336465e9.14.2026.12.01.18.43.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:43:18 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Siddharth Vadapalli <s-vadapalli@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Martin Kaistra <martin.kaistra@linutronix.de>,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	Rahul Sharma <r-sharma3@ti.com>,
-	Robert Nelson <robertcnelson@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Nishanth Menon <nm@ti.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v3 2/3] net: ethernet: ti: am65-cpts: wait after each event FIFO pop
-Date: Wed,  2 Dec 2026 09:42:57 +0700
-Message-ID: <11860c23c6bf9e54dfb10715615641aab8415ee1.1796179313.git.jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796179313.git.jjc@jclark.com>
-References: <cover.1796179313.git.jjc@jclark.com>
+        Tue, 01 Dec 2026 18:43:12 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>,
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH net-next v6 2/3] net: cortina: Add CS7542 CPU network datapath
+In-Reply-To: <8fc46e0b-0b85-4bad-9c78-58cb5f2dd2d3@lunn.ch>
+References: <20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com>
+ <20261202-b4-cs7542-ethernet-v6-2-a8c1905efa9f@gmail.com>
+ <8fc46e0b-0b85-4bad-9c78-58cb5f2dd2d3@lunn.ch>
+Date: Wed, 02 Dec 2026 05:42:58 +0300
+Message-ID: <179617937855.5.11721813140107507027@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -118,50 +110,28 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"; format="fixed"
 
-The TRM's procedure for reading the CPTS event FIFO says that after a
-write to EVENT_POP, TS_PEND is not valid until four CPTS_RFT_CLK periods
-plus four CPPI_ICLK periods have passed. am65_cpts_fifo_pop_event() does
-not wait, so the next read of TS_PEND in __am65_cpts_fifo_read() can
-come before it is valid.
+Hi Andrew,
 
-After each pop, read a register so that the pop has reached the CPTS,
-then wait 100 ns, which is enough for clocks of 80 MHz or more. This
-adds about 300 ns per event, with cpts->lock held.
+Thanks for the review. The Cortina NI has one MAC_ADDR0 register for
+octets 0–3 and one MAC_ADDR1 field for octet 4. Each GE port has its own
+CONFIG2.mac_addr6 field at 0x18 + 12 * port. The vendor driver describes
+the resulting address as the source for generated pause frames and
+the address for WoL detection. It programs a separate, full-width
+FE AN_BNG_MAC table for ingress destination addresses.
 
-Signed-off-by: James Clark <jjc@jclark.com>
----
- drivers/net/ethernet/ti/am65-cpts.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+The v6 CPU path classifies ingress by logical source port. Our
+five-octet restriction came from programming the shared NI prefix for
+hardware pause. I have a candidate that allows independent addresses
+using eth_mac_addr() and leaves hardware pause disabled. I'll test
+arbitrary addresses on both ports, including RX and TX after changing
+just one port, before rerolling.
 
-diff --git a/drivers/net/ethernet/ti/am65-cpts.c b/drivers/net/ethernet/ti/am65-cpts.c
-index 3ce3b2245efb..d5c0a6a07965 100644
---- a/drivers/net/ethernet/ti/am65-cpts.c
-+++ b/drivers/net/ethernet/ti/am65-cpts.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
-+#include <linux/delay.h>
- #include <linux/err.h>
- #include <linux/if_vlan.h>
- #include <linux/interrupt.h>
-@@ -285,6 +286,14 @@ static bool am65_cpts_fifo_pop_event(struct am65_cpts *cpts,
- 		event->event2 = am65_cpts_read32(cpts, event_2);
- 		event->timestamp |= (u64)am65_cpts_read32(cpts, event_3) << 32;
- 		am65_cpts_write32(cpts, AM65_CPTS_EVENT_POP, event_pop);
-+		/*
-+		 * TS_PEND is valid only once four CPTS_RFT_CLK periods plus
-+		 * four CPPI_ICLK periods have passed since a pop. Read a
-+		 * register so that the pop has reached the CPTS, then wait.
-+		 * 100 ns is enough for clocks of 80 MHz or more.
-+		 */
-+		am65_cpts_read32(cpts, intstat_raw);
-+		ndelay(100);
- 		return false;
- 	}
- 	return true;
--- 
-2.56.1
+I've split packet handling out of the NAPI loop and addressed the
+declaration order and FE return. I'll keep the ndo_stop callback's
+required int signature. It returns zero after teardown.
+
+Thanks,
+Fil
 
