@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230212;
-	b=ekCB73IPA0Jievu+WafV5d0P0WsJ2aC7KidkRje16nKjECD71qCKWEtWsuIryxJsSMxa
-	 +/TGgj2OXFzxMroYSdJMKVbgeWpijGtB/+8fFqcK9bm+uuDBYQoyzNM++TUBlpErSLrTZ
-	 YsyAyAOB/Mh0UnYNLFjUSCY860pEjW6SOL15k2ujOZbIQKR0yUKvfOPHwllgFpfYk2j4G
-	 SRlC6rTqTEi0OxYjwshy6El00gxg6QXGK6pyxwswpogrP1E+bR0N8vGYMmxq1m5r2tEUR
-	 o6khJ7hXeQjuPAUIHKSCQ7/Kbm3rcrHGwMY9Y2NJCQ+H66M2vlTSfbqZihXWCvunb4w==
+	t=1796230347;
+	b=KPdhQZU7/3xIoSsFGxoB4HI0MhLaavGmci9hYDO225rZ3bhbi2ZHXR9BUOZHkLOsZMBU
+	 iZfPErfkr1/9gIjeVXRuYbGKRpyyoObF9jF7vKzlx7j3uF2MIFP8SROUx3kwUI0zTHC2y
+	 ydl4XD8y+b2B6+EGWO01Ror5Pdx7bB72Z3/HIfq+BlysZrn/brzEABf4qQo6Hhp2QvtKu
+	 FXb8s75ZUcx3JFhH/tEaGGqlZR+v+qH+UfdzEi7bKx+fjmAKdIScm6OXxZAQlOs7OdtBT
+	 zqRYEnlMyWZUx4V9Qwhl1heUBOVQBfrfxabsU5hiOnyjNVt3y3WrVn9oelGKLec8VIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230212;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SQKLWMnWOGX8js5IQjQaVGlCmLu2T4gA+wrYJWN70dw=;
-	b=20y/wJoG85up2SqC28wtkailfKIH7ar97zx4G/Sgpplyg2t18xI4Nl6twXvDBhN3tv4+
-	 pq1bPiFKq95zMBgNvdmCYN/e9POz1F+eUeUiQ9iNTZiQPCOJUBMSdhQPgNJWBamFB+ekP
-	 dHu73My6RprtZj5c3H2gftznrn1xJKRaoG1FMXOYhgebLJPveSlHWp/ODTAQGrMKsABXK
-	 r0C8dYehMNT1Jo7BEHqb2RDrNGKPbhzy5u2NYukHU/YOWiKn6aWbCPPQEKYtJRgBMl4fS
-	 XBh4U3Z3pypXgNhGDm5Ra5X640nL6r3VLYUYEnjqMHENcUbSXIt2Wl6e/kxDxAZfCkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230347;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=n4p4c/Nl+SjIsrDbGSl4Ba5ZX2GhM9FnIHmqw+tg3yw=;
+	b=ZbAiSexT4ouPKj7q4uUOTsRNQt9JHPxLp/PjEETgV9U7MkR1nv5Kky1zVIHMOY2P0pr8
+	 30y2CuNGpuXWFhzMpbuq9ItvjSpex5s8bildt171y+esVDqWViT8JZrDjqLvyc+NQnjx4
+	 yC7PE21gsfrRo1ZxdD9MfOU3XR8CoJeA2cV8e/LSSFXnJCb7uo2K+6tA6u2PS4KbRIUmB
+	 Po7iGUxixl4VytRB/FEZrZdGqfezvGwTQ8QNgWxT7U/6dIAs4z/+YnQlA07GCMiQvcNoj
+	 oogUnohCyRE8AQbHclaa4CJT5LGIYrpsKVF1oxLqKZudCoKz6GuRtMPiQ7wEqBgrrzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lpMSQaQE;
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dGyW1WOH;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843B3606A69E
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 16:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 843B3606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9EB606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 16:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B9EB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lpMSQaQE
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-92182125ec0so75993356d6.2
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 08:50:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796230211; x=1796835011; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SQKLWMnWOGX8js5IQjQaVGlCmLu2T4gA+wrYJWN70dw=;
-        b=lpMSQaQECMpf6KmpEZ0dTwKFqfW0qG7wJK5pjnYClz3MvEUWqF2x2L7eR9D/9FG6Ld
-         XfL1oqbiywEb7DCby2oASBsmQb9gjy0dsg8sNooKeDK/PT11HWdlTxN6KaveG50F2oHl
-         T1328AwepXy3g3zbUUMUJXdyqC/Ot8R7ktICEnF0qnX5v51irpW9+wNBJZQfz0EUpY8f
-         sTUKX2XawnE3/Nmz6w4hMiMdz4HltVGjMAeKT3fiN85Q4Eu8ZcAdhBlksRxvGNVOK8xk
-         YAwuHp5jPHzDVKA2ebVaU1FLyj/MXjZ+w2uNH9ulMvkm1oeYXeuQcKNlGYd4bsRjww0g
-         NbgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796230211; x=1796835011;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SQKLWMnWOGX8js5IQjQaVGlCmLu2T4gA+wrYJWN70dw=;
-        b=zi7xhaf5IUfs3k+y2gHn3w0Whs0CUvg++QH5EG+Wm6hcEuhVaoi5Jx7rXcQUBR37kq
-         Vuae10P+Y+ZebPRZxS2tI3RkISH9xxImSBKWgrCmW3AfdqCFIdgIfrpODjggaVW3OvgE
-         QAsIuQ/nXVGPy4JFEYfTMWj17h5Vq//9EreHLiEDYV8WZcKI+s7Ea037Cs6OyMoa3aV5
-         PWVwxIJt0De2EkLKKcoeDVkBOLg3PJE7xJLlttgthXbe2kt74Vi5sn9nedcr0Fp95AMV
-         +dmSyrQURyDIC+JpPzDmhPPd3Ha25fGh/i4reyMfhgQu7m4kyDAOc8GoHPLJ1uIcbVZa
-         quCw==
-X-Forwarded-Encrypted: i=1; AL+hErEIZI8teebp7yDmeEEiu57ssniZxXGWvwinX61ItbcnXbEIkL0Zxy+iP8sts146D3KzDO/HUvU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FJlKp5Kt8D6mmimla6wjnbaofNELlnsqtvtm6DekG9xsSrj/7
-	WBp/xPWYWznlwOOBkVSPwZQKjOV7oeT9bpeDPlqACsyJhAQdhWe9cnW0dC0gBvooZcE=
-X-Gm-Gg: AZFdTZczDhKJ3qF/hpa0MUbeNHFqdWGaAogyU1mwek6PNMQtHiioYynGeBSrRINk5U0
-	tWUTWZK6PGeYFiB0SYdeRQEgZEcJXDwcbPAv+83i2iC+usV0FZLbINPrK5Mw/FIGoK0lalyHvg+
-	qWJ4Rb3lH/vLhDs8ZnnW+Vx+CdpwQJ6Klbra7qPLjoIq0Vk4VkNhaTtya9YeQBksWlzcodT0gvB
-	+lX3wltfD8r6SxoySwOJjopgWGc0pQSvchsuGatlrtl58kNo3pYXNUcQRiRyXu4KuzRMmyfsF9Q
-	ZOnNPcqWnuL0arAJQcrMeVKEGpfYe6MedPB92mJXwX9fB+OyW+Eum4OuzwmZ3Gsf9HIMo9zEcuG
-	ZxPRiEvRUk9m+BQlDKvm/U0Unz694g3YK5fqWlSAE55riGgBFptBMLfsuGSARX8cCYAaRjwrIb4
-	DRANhrdlSYgtNr1bxaJYp2yDZ6ljDQ2FRPL2SF02Ccc+P23MdsTJe0isffU1qFf3Jk8fXF7T1BL
-	adxqet7XbhQLdzshej+XgD8d85kJNahRpwJHP8L0QaJJJGy3on1t07FA6JoAF4/bfnlVcXS76yj
-	qKOGiqDRZ49IXxOMLoaiswqzfrXYRUwIdt/go4Mmi+2vSoC5DMY1gCcw2ds7sjNz3AogBey60Zt
-	pmdOBEOZTo7l+Hpbs4Y5oig==
-X-Received: by 2002:a05:6214:5091:b0:921:69ec:ebb1 with SMTP id 6a1803df08f44-92169ecec22mr563543226d6.12.1796230211639;
-        Wed, 02 Dec 2026 08:50:11 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d14d1sm356327076d6.18.2026.12.02.08.50.11
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 08:50:11 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-sctp@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net] sctp: validate the Unrecognized Chunk cause length
-Date: Wed,  2 Dec 2026 11:50:10 -0500
-Message-ID: <20261202165010.50048-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dGyW1WOH
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 8E0591A18E5;
+	Wed,  2 Dec 2026 16:52:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5968F6075F;
+	Wed,  2 Dec 2026 16:52:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5150211EA1C8F;
+	Wed, 02 Dec 2026 17:52:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796230339; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=n4p4c/Nl+SjIsrDbGSl4Ba5ZX2GhM9FnIHmqw+tg3yw=;
+	b=dGyW1WOHQgbyu/MkxT26aWivz50H7jLgR/XdtoMiGqkSGLe1kzYIQaVV/lB10UbVKLD1cj
+	/8OdmNbrdSQ3smI+cjz3TyUyUf8u4mdwo7PPYSRt/sPY24cpEY1suyXjxSEf/YJw/So5FC
+	yAtHcMxagkRgLbLbUcnGF3+2ADJpdHHAgQzufPTOzyBelTt0k0oJuIdg31V+xJlqtzhkG4
+	nc0uDkVC/ZNKsCvLBsql9tnONdG7TYkPWwyQ1wyFtRnh63xlCxLAfUhthwze9pE05kqQV0
+	QZUCtRwRm/z5QienSYnLyLyLzcUcv+EcUztnvleZt1ztgIpit0zgZrZsJvWrfw==
+Message-ID: <917cbde0-8fa9-41ac-9991-61e3d82eb2da@bootlin.com>
+Date: Wed, 2 Dec 2026 17:52:10 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,48 +62,57 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
+ sees the link when probed
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+ Eric Dumazet <edumazet@kernel.org>, Willem de Bruijn <willemb@google.com>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Russell King <linux@armlinux.org.uk>, Shuah Khan
+ <skhan@linuxfoundation.org>, Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>,
+ matttbe@kernel.org, thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
+ <8c278a5e-588f-4b8e-a89b-2dfcafef2e64@lunn.ch>
+ <10030baf-4e67-43df-b7bf-f3471c5c96a8@bootlin.com>
+ <de504369-b7b4-4713-b553-7d4c5eec0809@lunn.ch>
+ <c0004932-913b-4f6a-8de2-17661ca03f3e@bootlin.com>
+ <c432fb2c-e551-4a31-bd73-ae59410d9ed8@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <c432fb2c-e551-4a31-bd73-ae59410d9ed8@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Hi,
 
-sctp_cmd_process_operr() reads the chunk type inside an Unrecognized
-Chunk cause without checking the cause length. A 4-byte cause passes
-sctp_walk_errors(), so the type byte is read from past the cause. In
-the case run, it comes from an ASCONF chunk bundled after the 8-byte
-ERROR chunk, and asconf_capable is cleared.
+On 11/29/26 22:16, Andrew Lunn wrote:
+>> True that's a good idea, I could actually wire that up for the CI,
+>> I have one such setup I can use with dwmac-socfpga + PCS lynx,
+>> and I have some PCIe SFP cards that should support 1000BaseX, I'd
+>> say this is a valuable test case to add.
+> 
+> Cool. That would be great.
+> 
+> There are also some PCS refactoring patches flying around it would be
+> good to have some basic regression testing on. As Russell always
+> complained, stmmac has an odd integration of PCS, so if anything is
+> going to break it is likely to be stmmac.
 
-Check that the cause holds a chunk header before reading its type. A
-short cause no longer disables ASCONF.
+It's been running this for a few days, already some interesting findings...
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Tested only on net-next 19c484e12ed2 in arm64 QEMU with KASAN, with a
-debug print added and an injected ERROR chunk: asconf_capable changed
-from 1 to 0 without the fix and stayed 1 with it.
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook) running Claude Opus
-5; the fix was drafted with OpenAI GPT-6 (Codex).
-A reproducer is available on request.
+As you guessed, the autoneg is very fast in the fiber case, a few
+milliseconds and it seems the Lynx PCS version we have on Socfpga
+doesn't latch the link-down as it's supposed to, so we miss the
+link flap in the selftest. I need to dig deeper into that.
 
- net/sctp/sm_sideeffect.c | 4 ++++
- 1 file changed, 4 insertions(+)
+And also, the peer is an intel card using ixgbe, and the drivers suffers
+from the same flow-control oddities as IGB (bad advertising, support and
+autoneg handling)...
 
-diff --git a/net/sctp/sm_sideeffect.c b/net/sctp/sm_sideeffect.c
-index 35f540fb15fc..e9c77577dc0c 100644
---- a/net/sctp/sm_sideeffect.c
-+++ b/net/sctp/sm_sideeffect.c
-@@ -997,6 +997,10 @@ static void sctp_cmd_process_operr(struct sctp_cmd_seq *cmds,
- 		{
- 			struct sctp_chunkhdr *unk_chunk_hdr;
- 
-+			if (ntohs(err_hdr->length) <
-+			    sizeof(*err_hdr) + sizeof(*unk_chunk_hdr))
-+				break;
-+
- 			unk_chunk_hdr = (struct sctp_chunkhdr *)(err_hdr + 1);
- 			switch (unk_chunk_hdr->type) {
- 			/* ADDIP 4.1 A9) If the peer responds to an ASCONF with
--- 
-2.53.0
+I'll send all these fixes, then let the runner be part of the CI :)
 
+Maxime
