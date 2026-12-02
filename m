@@ -1,59 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214883;
-	b=4lujwzspHRmhnE01KMuIbXAp99Wz/UNMvHqr/lRzS6xlngLJWdLA+w9QK6sMOK/B48jR
-	 7Axezwifnqa95dSXtUZolM/mEOAuhXU0PCAWwwW1ETcBE804Cy5nNCwuRDHZWyekTHirc
-	 XWkcPUyS/iIEg3oljFWi1cWaQ3dnQYIVZUvh+wVKXIrVy1Q+7Nhuvfy5AFkgf9Iuxso/2
-	 8JCypOTqsQNdf+f+3g+yDNSg7p6Xpo4dzn8sSQMwmii4CnMDnpEV/ewcWsSPLUPbtBhvg
-	 h0k9Qm/ZmlWJVdEnN85jR5ZQxMPx6p0DH6DrOphybmAt5BKvlFJI6zGk762y/mXOXOA==
+	t=1796214885;
+	b=BHF6vhelLjkaeCCrQIiNKYkj48F7X3xPnePAYhgrS69Ix4o0Bgv1g3tn8/RDYdP7LvR6
+	 O+6RgVIxRcnTtvIApVzxleHFy/I3z66k2BDU95iNHCHoA7t4IGhIbvRmKv0ZY4viUIo73
+	 147ngjLghKxD7D1kcb1wjztR4h6JCsMoCSAlUkrSZClFBO4jCERiZkewsJaTfw7AzvahQ
+	 UFHBgkF1KuJjSpmZF6L0h1ekWgL0caPbXnC96cS72675q8MTuWI3KksLN6TauKj2R3s60
+	 gt0rbLya/yqS/lSMYsxC/LqZXzASOs1NNcIULJj6nVG+Z6wTuluX97oZMyt5YGqkTaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214883;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-AI-Review-Draft;
-	bh=b+LRgOXyiUKQ5p5gd+IPKBs+PUcxbj0niAvNEVBoY2M=;
-	b=Md6WjvIbY2aD4uSYQIyEzvfB2gMGo1SHVtS98CuuJ0Zjfw+Ov1rDsjIBmz+7+gSOA6lD
-	 TTcqoTjXkL8tPkbBXk1ymrJvfEbbw3Fw6aBgMVeWMjxcpki0iY/T6+KWbdNS3q5F/y3Yo
-	 5BEckXYcHvgt5zNOFakIcXj7r82HtSi+PD9DkrO1RZmUf2/YEqM8IIEajV5nn9fozf3tf
-	 uPuGoCvotz3bFxG+WcBbY38B5TEF7T8cJCMCsUSPECtBThFAW/aQli1/XrvDUwTvK6xXo
-	 5kO3tWWdnnBihaJAOt1HiW7NCMxdeo2wlUI4g9BDdcEefMJXyS5spBPoh4JwN5Bb6Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214885;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MnI+bceRTlwd1ocFXz8KRdn/h2TafD2T9xzzU/UQjec=;
+	b=kMgFX1k90lm155EW6suidz/CXYYse+yS3fmisFwgDAbvgIbDuRzj/nLB2Ds26LYQo/vY
+	 X5ZCfO17lLW0YKOMS6sFCZ/KnZTh2qgg1VlWun/8WImR+zxSCsgugwRCvI2eByZwb0CTN
+	 crMsJQKJh9NBcrAZ84CMfazpP9hLQQinK6ENSynz0XYFeTgVjfvzlvrCnJGCVTOfBz/NY
+	 n9pmjPEUgGdRcIE50zZCYk2n+q76r8UbZ5CcSKgyYcEO9REIKhP7lViTN4jb2E+1dxD1u
+	 dthHgw3SwtS247khPEL2zM0BvHHAGNed3YM7zt8v/goY5t3w9c8NzqrIcjKJcOcGKMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGypdceL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Q+YYyj/x";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GgmrujHw;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A919606A325;
-	Wed,  2 Dec 2026 12:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FCC606A336
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 12:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14FCC606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGypdceL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4BD21F000C1;
-	Wed,  2 Dec 2026 12:34:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214883;
-	bh=b+LRgOXyiUKQ5p5gd+IPKBs+PUcxbj0niAvNEVBoY2M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EGypdceL+0mvdjfbycLfezo3Ai0rKldGc58BhuIA4VSfu4wBoZH0UyJzUYMImBV3Z
-	 9sT75rXvWQdV2TqRUdkA81xX1SkDRpPwIoLWayf8iZlgPEEdQa4kNb4UOUdYjvvb/v
-	 XlFT6lRtW5yDW1B66820VC5Q7KsMjg4bsa3T10gXX7U2nLDnCJntd+e4R6JJVvCYv3
-	 NjN7tCur27cmegy3CspbOiBJ22ktG5FfXtHUHSnNLKIVk2Oy8DewCEgLGPv00MnZkm
-	 5SUURFudn6BzYmn/hDP2W8UErENpDtE2LXbphWffH0mBNgLNkBf+UyVlbPMImTpP2s
-	 rt2l59Au8mqUA==
-Date: Wed, 2 Dec 2026 12:34:38 +0000
-From: Lee Jones <lee@kernel.org>
-To: Jens Emil Schulz =?iso-8859-1?Q?=D8stergaard?= <jensemil.schulzostergaard@microchip.com>
-Cc: Colin Foster <colin.foster@in-advantage.com>,
-	UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/4] mfd: ocelot: Select the chip through match data
-Message-ID: <179568560270.32537.14032655101111129070@kernel.org>
-References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com>
- <20261123-mfd-ocelot-add-lan9645x-support-v1-1-567d811fe1de@microchip.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q+YYyj/x;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=GgmrujHw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796214885;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MnI+bceRTlwd1ocFXz8KRdn/h2TafD2T9xzzU/UQjec=;
+	b=Q+YYyj/xvc1ki81VRFS9Mmq2LrDM5DW/AqKGXLY66uQTB/dzujfqSHNGbgknEgCvAinIFO
+	a/eoudRZULlAisI7QImGWkfs3UHk4HXZH/lEEZ0U4JRt/pBGyupa7qaUouQR9mUWUnjli0
+	ZKdY2VKQ4UbJS8Kjc7giQLkCNPYJIFs=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-593-NDhH7RPiN6yfhGrJv7cb0A-1; Wed, 2 Dec 2026 12:34:41 +0000
+X-MC-Unique: NDhH7RPiN6yfhGrJv7cb0A-1
+X-Mimecast-MFC-AGG-ID: NDhH7RPiN6yfhGrJv7cb0A_1796214881
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a204ac318aso62052365e9.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 04:34:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796214880; x=1796819680; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MnI+bceRTlwd1ocFXz8KRdn/h2TafD2T9xzzU/UQjec=;
+        b=GgmrujHwYY3Fn8QzTqTPOM0kTSf8FMM9exjhuWd5aCx3Nv8p6SqxSyyw69esZqAptw
+         PJAF7R+DgOYfGoMtZkhVUtZwCluphGNmKKbLOuIx7d6pwTrj2l63pCdltbtKXxipEDRw
+         qFTlHI7qemqbZUhoSkNe+z5dguv6HrA8N1pUaaKlCFTeydno0XYDoi7Qmk0PoJjUcxll
+         mu6b9V1N+UMYTYt1HMbfSXfme46g78WBtCtTQ3uSHIZsKKnsAY+UJ3titytbB8dpuiVI
+         yzHXMTQfnjoFsaQpeXoVx9u10XMCeF9UDbIjQp7xewUSPj5ritD6Vem5TaZxPEabfka3
+         gkOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796214880; x=1796819680;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MnI+bceRTlwd1ocFXz8KRdn/h2TafD2T9xzzU/UQjec=;
+        b=oBCMmtsGXsHt6Vyk7hF5sYaNMpFIp6v9JUVWeCY2X0l9q558Li9zn8Ye7SuSRI1EqG
+         vwmSL7+hrXmJfMsKNo/Mh1sOQ1SyuqFpONLXLAicV8JOGE/0b/WK7riHo65bi6zYASoB
+         l5byBmsXK2z31Scj5dzNZn71QEqWOG6lzwl41jlYPYQmteOxHiQXyaAZVoiYhaTUgyco
+         9xYOEZiiSxFElHWbo8leUudWByVwn5rI1SCLtuX164Hq9g+uGLqk5NZ6xf9m8TaCM5ar
+         Xjoza627iLJCuxy6LKHc9VvoK2NUnBrRpHvWp6eGiyJj8u2NVfEagyiyxl/wqNf9zW95
+         aB4A==
+X-Forwarded-Encrypted: i=1; AL+hErE60ln+e2sZgW2ooOKPpOhw+n3kHtWQaMe/O2lEkEly2PczRvI7MQ5HV1gY7+qUf5UJG/Erxv4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+txiHYNJqiFvxt8Io3e3M5upoMqtmXLsYr6wx104yMbZGymnLU
+	NmHVG4yOZRrNu+TFAUGFReAkTF0h86f2xOuhb6pj1BsvxP5IApOeZ5MTa25HEVQDnBMDwURKmlQ
+	ucKpr7Icn9asMAKu+skGfZt7ogxKnkyespHPnbCUD5BisZZLVFtiw5bWD8gPbsmNhiQ==
+X-Gm-Gg: AZFdTZfCORuHIJbVDCAH8Pe1nV7Sfkh2cD6TsbBuLh6RtrJN7rX3MVzMmKB+9e+5sBi
+	0D1DNkS+enOlkyy3C8AiGi02Huz0SZsIDxXvc2FP25ZY2H9WJqU7JrdhZEIaEZK+eoIJqIAHvtO
+	sfXLCdCPiNzZIQhP8srahYcM9d3KOTAo9+uWRnfWo9stblBpZ1cdOYv8LyDJV/j9pq37rQ5urai
+	jApWacLubLJpUQHtX1q+VJdfBG4zCTrOpO44AGR89IPROv9JUm4Nx30SkJYx8O2Ih8H3nqpFitd
+	dkc+NLm98qcxVd5q1CJisBSJXjihz0go+wEcjGqx6IrOgqrgAQUczSSDi/2knNwwj+Yr2BidymU
+	pLxRh3jUUFr0Q/hpXmaXi241lELzpg2plwJq+0bbLVQvDyM8qWO+gfVCQ9+/EbYy08b02wqKviA
+	XdEGjjI2N9nM4pqiKcMj0touxNyKLvqpevNEi9ZxBa420=
+X-Received: by 2002:a05:600c:674b:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bb8892c0fcmr692295265e9.20.1796214880654;
+        Wed, 02 Dec 2026 04:34:40 -0800 (PST)
+X-Received: by 2002:a05:600c:674b:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bb8892c0fcmr692294815e9.20.1796214880217;
+        Wed, 02 Dec 2026 04:34:40 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm757707695e9.0.2026.12.02.04.34.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 04:34:39 -0800 (PST)
+Message-ID: <a968219a-c886-420d-b03e-7dc8e106f803@redhat.com>
+Date: Wed, 2 Dec 2026 13:34:38 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,357 +112,116 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] octeontx2-pf: QOS: Don't free SQ memory if disabling
+ the SQ fails
+To: netdev-bot+sashiko@kernel.org, oss.patchbox@gmail.com
+Cc: sgoutham@marvell.com, gakula@marvell.com, rkannoth@marvell.com,
+ sbhatta@marvell.com, bbhushan2@marvell.com, hkelam@marvell.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, horms@kernel.org, jacob.e.keller@intel.com,
+ netdev@vger.kernel.org
+References: <20261124190046.415260-2-oss.patchbox@gmail.com>
+ <179567645260.3135.1714589619526936893@kernel.org>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <179567645260.3135.1714589619526936893@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123-mfd-ocelot-add-lan9645x-support-v1-1-567d811fe1de@microchip.com>
-X-AI-Review-Draft: <20261123-mfd-ocelot-add-lan9645x-support-v1-1-567d811fe1de@microchip.com>
 
-On Mon, 23 Nov 2026, Jens Emil Schulz �stergaard wrote:
+On 11/26/26 08:00, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] If otx2_qos_ctx_disable() fails, the new early return in
+>    otx2_qos_disable_sq() (qos_sq.c:316-322) leaves all the queue state in…
+> - [Low] The commit message says otx2_free_hw_resources() frees the kept
+>    memory 'after the SQ and NPA contexts of the whole LF have been…
+> 
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but
+>    otx2_qos_sq_free_sqbs() (qos_sq.c:116-148), called on every successful…
+> 
+> --
+> 
+> octeontx2-pf: QOS: Don't free SQ memory if disabling the SQ fails
+> 
+> This patch makes otx2_qos_disable_sq() check the return value of
+> otx2_qos_ctx_disable(). If the AF mailbox request fails, it now logs an
+> error and returns without freeing the SQBs, the pool stack and the aura
+> flow-control buffer, which the hardware may still reference.
+> 
+>> If the disable fails, log an error and keep the memory: leaking it is
+>> safer than freeing memory the hardware may still access. If the queue
+>> is not set up again, otx2_free_hw_resources() frees it later with the
+>> other queues when the interface goes down, after the SQ and NPA
+>> contexts of the whole LF have been disabled.
+> 
+> [Severity: Low]
+> Is this ordering accurate? otx2_free_hw_resources() calls
+> otx2_free_sq_res(). That function frees the SQB pages of every queue,
+> QoS queues included, right after a best-effort SQ disable:
+> 
+> drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:otx2_free_sq_res() {
+>      ...
+> 	/* Disable SQs */
+> 	otx2_ctx_disable(&pf->mbox, NIX_AQ_CTYPE_SQ, false);
+> 	/* Free SQB pointers */
+> 	otx2_sq_free_sqbs(pf);
+>      ...
+> }
+> 
+> otx2_ctx_disable() returns void and only logs a mailbox failure. The NPA
+> pool and aura contexts are disabled later, in otx2_free_hw_resources():
+> 
+> 	/* Disable NPA Pool and Aura hw context */
+> 	otx2_ctx_disable(mbox, NPA_AQ_CTYPE_POOL, true);
+> 	otx2_ctx_disable(mbox, NPA_AQ_CTYPE_AURA, true);
+> 	otx2_aura_pool_free(pf);
+> 
+> So the SQB pages are freed before the NPA contexts are disabled. Only
+> pool->stack and pool->fc_addr are freed after that. If the AF mailbox is
+> still broken at ifdown, the memory kept by this patch gets freed anyway,
+> with no check of the result.
+> 
+> Could the commit message be reworded to match this?
+> 
+>> diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/qos_sq.c b/drivers/net/ethernet/marvell/octeontx2/nic/qos_sq.c
+>> index 683efce519af0..e9ca884cfb4d5 100644
+>> --- a/drivers/net/ethernet/marvell/octeontx2/nic/qos_sq.c
+>> +++ b/drivers/net/ethernet/marvell/octeontx2/nic/qos_sq.c
+> 
+> [ ... ]
+> 
+>> @@ -311,8 +311,16 @@ void otx2_qos_disable_sq(struct otx2_nic *pfvf, int qidx)
+>>   	otx2_cleanup_tx_cqes(pfvf, cq);
+>>   
+>>   	mutex_lock(&pfvf->mbox.lock);
+>> -	otx2_qos_ctx_disable(pfvf, sq_idx, pool_id);
+>> +	err = otx2_qos_ctx_disable(pfvf, sq_idx, pool_id);
+>>   	mutex_unlock(&pfvf->mbox.lock);
+>> +	if (err) {
+>> +		/* The SQ, aura and pool may still be enabled, so don't free
+>> +		 * the memory they point to.
+>> +		 */
+>> +		netdev_err(pfvf->netdev,
+>> +			   "Failed to disable QoS SQ %d (%d)\n", sq_idx, err);
+>> +		return;
+>> +	}
+> 
+> [Severity: Medium]
+> otx2_qos_disable_sq() still returns void, so callers can't tell that the
+> disable failed. When the same qid is set up again right afterwards, are
+> the kept SQB pages and queue buffers leaked?
 
-> The SPI interface bootstrap, the chip reset and the child devices are
-> hardcoded for the VSC7512. Describe the serial interface configuration
-> target, its registers, the IF_CFGSTAT readback check and the padding
-> byte calculation in SPI match data, and select the soft reset register
-> and the child devices in the core by the chip it names. This prepares
-> for adding the LAN9645x switch family.
+This looks relevant. Please address it in the next iteration.
 
-I support the idea, just not the implementation.
-
-> The VSC7512 soft reset defines get a VSC7512 prefix.
->
-> The probe now fails for a device bound without match data, otherwise
-> there is no functional change.
->
-> Signed-off-by: Jens Emil Schulz �stergaard <jensemil.schulzostergaard@microchip.com>
-> ---
->  drivers/mfd/ocelot-core.c | 48 +++++++++++++++++++++++------
->  drivers/mfd/ocelot-spi.c  | 77 +++++++++++++++++++++++++++++++++--------------
->  drivers/mfd/ocelot.h      |  6 ++++
->  3 files changed, 100 insertions(+), 31 deletions(-)
->
-> diff --git a/drivers/mfd/ocelot-core.c b/drivers/mfd/ocelot-core.c
-> index 41aff2708854..2f53122fb964 100644
-> --- a/drivers/mfd/ocelot-core.c
-> +++ b/drivers/mfd/ocelot-core.c
-> @@ -28,9 +28,9 @@
->
->  #include "ocelot.h"
->
-> -#define REG_GCB_SOFT_RST		0x0008
-> +#define VSC7512_GCB_SOFT_RST		0x0008
->
-> -#define BIT_SOFT_CHIP_RST		BIT(0)
-> +#define VSC7512_SOFT_CHIP_RST		BIT(0)
->
->  #define VSC7512_MIIM0_RES_START		0x7107009c
->  #define VSC7512_MIIM1_RES_START		0x710700c0
-> @@ -84,11 +84,23 @@
->  #define VSC7512_GCB_RST_SLEEP_US	100
->  #define VSC7512_GCB_RST_TIMEOUT_US	100000
->
-> +struct ocelot_soft_rst {
-> +	unsigned int reg;
-> +	u32 mask;
-> +};
-> +
-> +static const struct ocelot_soft_rst ocelot_soft_rst[] = {
-> +	[OCELOT_CHIP_VSC7512] = {
-> +		.reg = VSC7512_GCB_SOFT_RST,
-> +		.mask = VSC7512_SOFT_CHIP_RST,
-> +	},
-> +};
-> +
->  static int ocelot_gcb_chip_rst_status(struct ocelot_ddata *ddata)
->  {
->  	int val, err;
->
-> -	err = regmap_read(ddata->gcb_regmap, REG_GCB_SOFT_RST, &val);
-> +	err = regmap_read(ddata->gcb_regmap, ocelot_soft_rst[ddata->chip].reg, &val);
->  	if (err)
->  		return err;
->
-> @@ -98,15 +110,18 @@ static int ocelot_gcb_chip_rst_status(struct ocelot_ddata *ddata)
->  int ocelot_chip_reset(struct device *dev)
->  {
->  	struct ocelot_ddata *ddata = dev_get_drvdata(dev);
-> +	const struct ocelot_soft_rst *rst;
->  	int ret, val;
->
-> +	rst = &ocelot_soft_rst[ddata->chip];
-> +
->  	/*
->  	 * Reset the entire chip here to put it into a completely known state.
->  	 * Other drivers may want to reset their own subsystems. The register
->  	 * self-clears, so one write is all that is needed and wait for it to
->  	 * clear.
->  	 */
-> -	ret = regmap_write(ddata->gcb_regmap, REG_GCB_SOFT_RST, BIT_SOFT_CHIP_RST);
-> +	ret = regmap_write(ddata->gcb_regmap, rst->reg, rst->mask);
->  	if (ret)
->  		return ret;
->
-> @@ -197,6 +212,18 @@ static const struct mfd_cell vsc7512_devs[] = {
->  	},
->  };
->
-> +struct ocelot_cells {
-> +	const struct mfd_cell *cells;
-> +	unsigned int num_cells;
-> +};
-> +
-> +static const struct ocelot_cells ocelot_cells[] = {
-> +	[OCELOT_CHIP_VSC7512] = {
-> +		.cells = vsc7512_devs,
-> +		.num_cells = ARRAY_SIZE(vsc7512_devs),
-> +	},
-> +};
-
-Please select the 'mfd_cell' array and its size using a switch() statement on
-'ddata->chip' inside ocelot_core_init() rather than introducing a wrapper struct
-and an array of arrays.
-
-Also, we already have helpers for you in:
-
-  include/linux/mfd/core.h
-
->  static void ocelot_core_try_add_regmap(struct device *dev,
->  				       const struct resource *res)
->  {
-> @@ -217,14 +244,17 @@ static void ocelot_core_try_add_regmaps(struct device *dev,
->
->  int ocelot_core_init(struct device *dev)
->  {
-> -	int i, ndevs;
-> +	struct ocelot_ddata *ddata = dev_get_drvdata(dev);
-> +	const struct ocelot_cells *c;
-> +	int i;
->
-> -	ndevs = ARRAY_SIZE(vsc7512_devs);
-> +	c = &ocelot_cells[ddata->chip];
->
-> -	for (i = 0; i < ndevs; i++)
-> -		ocelot_core_try_add_regmaps(dev, &vsc7512_devs[i]);
-> +	for (i = 0; i < c->num_cells; i++)
-
-for (int i = 0; ...
-
-> +		ocelot_core_try_add_regmaps(dev, &c->cells[i]);
->
-> -	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, vsc7512_devs, ndevs, NULL, 0, NULL);
-> +	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, c->cells, c->num_cells,
-> +				    NULL, 0, NULL);
->  }
->  EXPORT_SYMBOL_NS(ocelot_core_init, "MFD_OCELOT");
->
-> diff --git a/drivers/mfd/ocelot-spi.c b/drivers/mfd/ocelot-spi.c
-> index 52bde8d4daf3..e803d0363e62 100644
-> --- a/drivers/mfd/ocelot-spi.c
-> +++ b/drivers/mfd/ocelot-spi.c
-> @@ -50,7 +50,42 @@ static const struct resource vsc7512_gcb_resource =
->  			     VSC7512_CHIP_REGS_RES_SIZE,
->  			     "devcpu_gcb_chip_regs");
->
-> -static int ocelot_spi_initialize(struct device *dev)
-> +struct ocelot_spi_data {
-
-May I suggest that we ditch this pdata strategy and assign these based
-off of an integer that you pass through .data?
-
-> +	enum ocelot_chip chip;
-> +	const struct resource *cpuorg_res;
-> +	unsigned int if_ctrl;
-> +	unsigned int if_cfgstat;
-> +	u32 if_cfgstat_si;
-> +	const struct resource *gcb_res;
-> +	int (*padding_bytes)(u32 max_speed_hz);
-
-Function pointers at driver-level give me the ick.
-
-Again, if there is no other way to do this other than in a function, you
-can call it from within the correct case of the switch() suggested
-above.  This way you can keep all of the chip specific logic together in
-a coherent space.
-
-> +};
-> +
-> +static int vsc7512_spi_padding_bytes(u32 max_speed_hz)
-> +{
-> +	if (max_speed_hz <= 500000)
-> +		return 0;
-> +
-> +	/*
-> +	 * Calculation taken from the manual for IF_CFGSTAT:IF_CFG. Register
-> +	 * access time is 1us, so we need to configure and send out enough
-> +	 * padding bytes between the read request and data transmission that
-> +	 * lasts at least 1 microsecond.
-> +	 */
-> +	return 1 + (max_speed_hz / HZ_PER_MHZ + 2) / 8;
-> +}
-> +
-> +static const struct ocelot_spi_data vsc7512_spi_data = {
-> +	.chip = OCELOT_CHIP_VSC7512,
-> +	.cpuorg_res = &vsc7512_dev_cpuorg_resource,
-> +	.if_ctrl = REG_DEV_CPUORG_IF_CTRL,
-> +	.if_cfgstat = REG_DEV_CPUORG_IF_CFGSTAT,
-> +	.if_cfgstat_si = CFGSTAT_IF_NUM_SI,
-> +	.gcb_res = &vsc7512_gcb_resource,
-> +	.padding_bytes = vsc7512_spi_padding_bytes,
-> +};
-> +
-> +static int ocelot_spi_initialize(struct device *dev,
-> +				 const struct ocelot_spi_data *data)
->  {
->  	struct ocelot_ddata *ddata = dev_get_drvdata(dev);
->  	u32 val, check;
-> @@ -80,7 +115,7 @@ static int ocelot_spi_initialize(struct device *dev)
->  	 * | 22222233 | 11112222 |   111111 |          |
->  	 * | 45678901 | 67890123 | 89012345 | 01234567 |
->  	 */
-> -	err = regmap_write(ddata->cpuorg_regmap, REG_DEV_CPUORG_IF_CTRL, val);
-> +	err = regmap_write(ddata->cpuorg_regmap, data->if_ctrl, val);
->  	if (err)
->  		return err;
->
-> @@ -90,7 +125,7 @@ static int ocelot_spi_initialize(struct device *dev)
->  	 * first payload bit is shifted out too quickly, the read will fail.
->  	 */
->  	val = ddata->spi_padding_bytes;
-> -	err = regmap_write(ddata->cpuorg_regmap, REG_DEV_CPUORG_IF_CFGSTAT, val);
-> +	err = regmap_write(ddata->cpuorg_regmap, data->if_cfgstat, val);
->  	if (err)
->  		return err;
->
-> @@ -109,9 +144,9 @@ static int ocelot_spi_initialize(struct device *dev)
->  	 * the registers are being accessed. Since we're accessing them via the
->  	 * serial interface, it must return IF_NUM_SI.
->  	 */
-> -	check = val | CFGSTAT_IF_NUM_SI;
-> +	check = val | data->if_cfgstat_si;
->
-> -	err = regmap_read(ddata->cpuorg_regmap, REG_DEV_CPUORG_IF_CFGSTAT, &val);
-> +	err = regmap_read(ddata->cpuorg_regmap, data->if_cfgstat, &val);
->  	if (err)
->  		return err;
->
-> @@ -196,28 +231,26 @@ EXPORT_SYMBOL_NS(ocelot_spi_init_regmap, "MFD_OCELOT_SPI");
->
->  static int ocelot_spi_probe(struct spi_device *spi)
->  {
-> +	const struct ocelot_spi_data *data;
->  	struct device *dev = &spi->dev;
->  	struct ocelot_ddata *ddata;
->  	struct regmap *r;
->  	int err;
->
-> +	data = spi_get_device_match_data(spi);
-> +	if (!data)
-> +		return -ENODEV;
-> +
->  	ddata = devm_kzalloc_obj(dev, *ddata);
->  	if (!ddata)
->  		return -ENOMEM;
->
-> +	ddata->chip = data->chip;
-> +
->  	spi_set_drvdata(spi, ddata);
->
-> -	if (spi->max_speed_hz <= 500000) {
-> -		ddata->spi_padding_bytes = 0;
-> -	} else {
-> -		/*
-> -		 * Calculation taken from the manual for IF_CFGSTAT:IF_CFG.
-> -		 * Register access time is 1us, so we need to configure and send
-> -		 * out enough padding bytes between the read request and data
-> -		 * transmission that lasts at least 1 microsecond.
-> -		 */
-> -		ddata->spi_padding_bytes = 1 + (spi->max_speed_hz / HZ_PER_MHZ + 2) / 8;
-> -
-> +	ddata->spi_padding_bytes = data->padding_bytes(spi->max_speed_hz);
-> +	if (ddata->spi_padding_bytes) {
->  		ddata->dummy_buf = devm_kzalloc(dev, ddata->spi_padding_bytes, GFP_KERNEL);
->  		if (!ddata->dummy_buf)
->  			return -ENOMEM;
-> @@ -229,13 +262,13 @@ static int ocelot_spi_probe(struct spi_device *spi)
->  	if (err)
->  		return dev_err_probe(&spi->dev, err, "Error performing SPI setup\n");
->
-> -	r = ocelot_spi_init_regmap(dev, &vsc7512_dev_cpuorg_resource);
-> +	r = ocelot_spi_init_regmap(dev, data->cpuorg_res);
->  	if (IS_ERR(r))
->  		return PTR_ERR(r);
->
->  	ddata->cpuorg_regmap = r;
->
-> -	r = ocelot_spi_init_regmap(dev, &vsc7512_gcb_resource);
-> +	r = ocelot_spi_init_regmap(dev, data->gcb_res);
->  	if (IS_ERR(r))
->  		return PTR_ERR(r);
->
-> @@ -246,7 +279,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
->  	 * This must be done before calling init, and after a chip reset is
->  	 * performed.
->  	 */
-> -	err = ocelot_spi_initialize(dev);
-> +	err = ocelot_spi_initialize(dev, data);
->  	if (err)
->  		return dev_err_probe(dev, err, "Error initializing SPI bus\n");
->
-> @@ -258,7 +291,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
->  	 * A chip reset will clear the SPI configuration, so it needs to be done
->  	 * again before we can access any registers.
->  	 */
-> -	err = ocelot_spi_initialize(dev);
-> +	err = ocelot_spi_initialize(dev, data);
->  	if (err)
->  		return dev_err_probe(dev, err, "Error initializing SPI bus after reset\n");
->
-> @@ -270,13 +303,13 @@ static int ocelot_spi_probe(struct spi_device *spi)
->  }
->
->  static const struct spi_device_id ocelot_spi_ids[] = {
-> -	{ .name = "vsc7512" },
-> +	{ .name = "vsc7512", .driver_data = (kernel_ulong_t)&vsc7512_spi_data },
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(spi, ocelot_spi_ids);
->
->  static const struct of_device_id ocelot_spi_of_match[] = {
-> -	{ .compatible = "mscc,vsc7512" },
-> +	{ .compatible = "mscc,vsc7512", .data = &vsc7512_spi_data },
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, ocelot_spi_of_match);
-> diff --git a/drivers/mfd/ocelot.h b/drivers/mfd/ocelot.h
-> index b8bc2f1486e2..92b5b893ff9b 100644
-> --- a/drivers/mfd/ocelot.h
-> +++ b/drivers/mfd/ocelot.h
-> @@ -10,8 +10,13 @@ struct device;
->  struct regmap;
->  struct resource;
->
-> +enum ocelot_chip {
-> +	OCELOT_CHIP_VSC7512,
-> +};
-> +
->  /**
->   * struct ocelot_ddata - Private data for an external Ocelot chip
-> + * @chip:		Chip family member.
->   * @gcb_regmap:		General Configuration Block regmap. Used for
->   *			operations like chip reset.
->   * @cpuorg_regmap:	CPU Device Origin Block regmap. Used for operations
-> @@ -24,6 +29,7 @@ struct resource;
->   *			data of a SPI read operation.
->   */
->  struct ocelot_ddata {
-> +	enum ocelot_chip chip;
->  	struct regmap *gcb_regmap;
->  	struct regmap *cpuorg_regmap;
->  	int spi_padding_bytes;
->
-> -- 
-> 2.52.0
->
-
--- 
-Lee Jones
+/P
