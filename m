@@ -1,58 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237471;
-	b=qqu4PCr2D6wh0tQtlqNr7oDonrVKruUZ979VkbePqtjqTnu4stLb5PH2PC3H/B1DuQGS
-	 7QY7asMu/oW4LG7epteN14wIw4+Q7yeHno+cLkD85eo8iMGvFM/yEdUUqy6DvU53ag8vh
-	 jld1otDx8eNlvPejy5ez46vuWq9qIb336wcr1kayAsOOz8dh0AgL5hBmZmVzME/jQ1D70
-	 fVTb0rILAJMRaoFuF0O0LSuClPLu2g6nxFT6oKSm7nhMA6vVIrIn4ykb/sxDDf84bQJ/0
-	 8DVvcdtTVAKxgoJDsfT2khM1xm6Iu/5HfKzTIZetY7rkUYI+3cGeflQj15zDcetDevQ==
+	t=1796237506;
+	b=QYzbrYy7Q+X2Kt6V0w99PFyTG4VvrbLKQWNFw/M42nM/2Af6tMxwItNMJYZfDR8jECZB
+	 9MMOPByKXqFRSbBXq/Uy0J8SpaokQhDSGFIjk0LJvEco1CeTo9Af6zR/rnj/Fdy1V5LzN
+	 3ffJuXxw9Wz5wO4ZK710vqK72XAr8K5w4r9SUbCuckMjnPu/mdWRaStHcol350vtkzG5w
+	 ncN//jlu5mhXMHmHu9/YqPXEm5r5HfKVLNZTtqGGKOUoYnWKfaGCxZndbTh6kMO5Xzjgy
+	 uHI8z1P5yR72hmAKrCtLc6FQcmPqzrZRz8rwc9ivDhZ3ax2mQaFCY+kdUT2mDE/7ojg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237471;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Byhb6aYwjU1Eta6Ev+FXdXFJkPQFOHMKmPKfug4EaIY=;
-	b=tUYlg+SKlWIT7H1sc9xTTu+IxI/RRuTcHVAYolGPuFIHfstAghbuFtNa0L92kcgr8Kqx
-	 Z4QOV5P6N6/tiCOtGX6ya9XKKGhYP+Ra+zs56cQGlmtbZLtU+QNLyTKBykukJcrU3axs7
-	 h/96LgNidWwFx8AT366LiHTi2SboZrKIw9EyELOuemUerXG+WciYhLTp0Tc109l2uAKnh
-	 0ybyOjxiuGXjEDSI9i6ZB6bjQUlS9OFUdJEi1Y2VIA2DZC/orjrUCX87VTD7xPNVIxVl4
-	 H+iWrZ+6dlfwoDNcZypOa/y4U/tvQbi/ZXLcSOROwoalXOi51lWopyDjdZnjagg/7fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237506;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=0mrhe0SOkE0bphZxHTKDvRoNo1u/DxEvhGT6fmCHumQ=;
+	b=pJQZbs7cfZ6W9VnIRQbkUSqS0sMDWsvpOr6/xFR70DUrl5GlTMwx2yRJNaeIibSJacfJ
+	 NS6D2Dpay+4khJVq0yBLjOq1GFtSHpFJRk35tIWoKXZuP79A7mGgtSXzCHNVwBOVUbHQT
+	 KuzuOd42rZlv/ddLNz/egcAReEdXrsU2mwQwR9H9o4Rvh9cmlW9yI2et29SOGOtjpinHp
+	 NFJFk8ZLsS5QKtBVNC0PIajtBjnsj5bTXbaKv30yVOeuNNSD33W4CnHK+sxGPOM1zLZWw
+	 u31Z+sRBj4m/u5r75PNKoguM5ROvaTJdge0VpE5VIXm81pwRu/NAOb/3wbqvxe+gH5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YB6U4+qk;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0oyoVEZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A114C606A33F
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 18:51:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A114C606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF06606A68E;
+	Wed,  2 Dec 2026 18:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YB6U4+qk
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id EE8604E4184E;
-	Wed,  2 Dec 2026 18:51:08 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B314D6075F;
-	Wed,  2 Dec 2026 18:51:08 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9E51711EA05CD;
-	Wed, 02 Dec 2026 19:50:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796237463; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=Byhb6aYwjU1Eta6Ev+FXdXFJkPQFOHMKmPKfug4EaIY=;
-	b=YB6U4+qk0n8STnyOs4RYtB0Z1hX83e6I+A6uswaWet58zAB9RxEoy8HEnBsLURs4TlMvtQ
-	+Sr439ilBDbS07LlGpXqrIkS/afbXaoaW4V4ruyd5+YxLzE4mWrb3LPPl/vC3qXK2Py1Zn
-	GWEWFH0pTp3hcXm+bcnr7wTaTwZNknDcMZ4DjBpMlk6h0FMAQhEH2CAJ9hW3fgLd2yanMB
-	A01Ai6q02sPTf9u6Cx0H1jnasndHZ+Fo8IAXLTVJyzjuqA4no3FB8Fh6QrxBCTXunVWz5x
-	30LcFeY6VIrHT72S2/ne3sEKU9hNLeNtB7xtcmZZMKuvnY9C9T54qI/Uhx1Bmw==
-Message-ID: <84a0c06b-134d-44be-865e-dc7c8d072b4a@bootlin.com>
-Date: Wed, 2 Dec 2026 19:50:56 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0oyoVEZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB4E1F00897;
+	Wed,  2 Dec 2026 18:51:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796237506;
+	bh=0mrhe0SOkE0bphZxHTKDvRoNo1u/DxEvhGT6fmCHumQ=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=f0oyoVEZ8jG53OuZ5LNkyezwTfxkTNGgZ2VgS0kYpDxuzKKVx+58FOm6LFx1HLdCC
+	 mS7PkJ6Nsi8jhCyfBIBlP3RA5SLvY9LGXM+3F8MQNgFq/EcJn7AEbX/6Y08WyJLgb1
+	 CsGk/uLB7Jfa5I7mdve7e18zQgD2bUS1wJfQJeH4jFJ3YR4PNaiU2rLyeM7VTWfxFs
+	 y4PSY+lhtK2jlZGAuiETQOMi6QyOssrqX4mYwijU97MCr7PTjGYhmOJQa9kspneq7H
+	 5VM5ovxS+rklpR0F+ZPJENJKE4vORgB4SLh5eoUNtA8/7hRLXOjnGcDOh/RKHq+SQC
+	 c0o5KtJKqmIlQ==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 9CB7FF40068;
+	Wed,  2 Dec 2026 13:51:44 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 13:51:44 -0500
+X-ME-Sender: <xms:wGgQaxr-qrYqqEliJIK2hoMFr-QAC5tNA3W2RHO258RbUvSJpzsd2g>
+    <xme:wGgQa-dgoA7O898aky3pgGbJ3ZOFk_f8fNuEO9YGk2szvpulDgYKsDwKnQvQ4rguH
+    bSB8rs8VwzYvH2soU-Hyj6k7P8izTCM0es9bTpny8lzScacaKL6f7M>
+X-ME-Proxy-Cause: dmFkZTGcq+RibXV6vKgIpqAO9KOol8ABC12W+1Nt2kFVxsZn6U8w9qSffYBGcmOmkTFXl2
+    PBvz4Vxe1v5+slQjgnVkIy/skrTab8KM/LwEq8ddlXCiNRBgizq8+4Ho8Tt7ulYXcadfqt
+    Y6wI88lczAPFS1NPXd8sWzKMW1DRwgMPkhbwL5axbdROcDd6NDZTHsaySgDGeuC+CkpQJT
+    TjMgEpd+e9EuZeY2njJtaMEzvBQ4pV0w5KY27DZvfJUFH6L7Ae9EGjANaebKgZy1E+bHAk
+    40RWv/WQvbKI9H3AwCJybZNAvi4Cpf8nO3KigBdQmt+/CsYUxri/qstnlj/NcaAsV8XuoE
+    7RBR7cQfZSOqr3Zb9lp6xz2oWI0eE2qt1b9gSfSzHoZFCQpVOiPgUV46aQLqC0XJ1ybRbM
+    W7k5sH0+kjqUFIEnA0kUeBTWGWwqmg5TcW7oM1axBWI8trfHJijDrrInoQ/xgbmFpqkSeL
+    k5U0/wgI2JIY4n4dtT4PS6GEDn95KY2gtCGNyoDYvd576r3PZAywuBOHFQ9ERI8nswRf3U
+    2IBqi5voCr+Jx1DUtlqkOBR0cl/1whnBJYimKz3JT8TxQ0j/Vt33ieKPB4jsh68gQdmMW4
+    V+wztKEcfvPknS0YMT8FooifnycG53MiUNGcrV649RaY8hNXCojNpT+A9UjQ
+X-ME-Proxy: <xmx:wGgQa7lITf5comcXRYhZ86ygS5q424_Rvj53DEMAwNI2xTnfxt1bTA>
+    <xmx:wGgQa6bT2_SiabgpNd7G4LOeHrh4g7OpxrkO5HudoYBma1OvA-r4dg>
+    <xmx:wGgQaxrewqDOcJIJar96mJ3QK7PRgxFXHB2w5fO7bhixqKsD8o2JRw>
+    <xmx:wGgQa4jgzNTCiw3M2DvdgUmgJEN-hVubbkl19qzR3bNiy5Tn418cXg>
+    <xmx:wGgQa7zagfJuvmS-5mk71ST2GAjzNZ6WTeur5xoxWXXDOO7kAa2Knq7P>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 7174C780070; Wed,  2 Dec 2026 13:51:44 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,98 +77,120 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: intel: Do not call pcim_enable_device()
- on resume
-To: arina.kharlamova@mbzuai.ac.ae, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Bjorn Helgaas <bhelgaas@google.com>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Philipp Stanner <phasta@kernel.org>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org
-References: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: A1Jadd-yofGo
+Date: Wed, 02 Dec 2026 13:51:24 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Martin Belanger" <martin.nvme.dev@gmail.com>,
+ "Sabrina Dubroca" <sd@queasysnail.net>
+Cc: "John Fastabend" <john.fastabend@gmail.com>,
+ "Jakub Kicinski" <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Simon Horman" <horms@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>,
+ "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "Shuah Khan" <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ "Hannes Reinecke" <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
+ linux-nvme@lists.infradead.org,
+ "Alistair Francis" <alistair.francis@wdc.com>,
+ "Martin Belanger" <martin.belanger@dell.com>,
+ "Daniel Pereira" <danielmaraboo@gmail.com>
+Message-Id: <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
+In-Reply-To: <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the kernel
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
 
-On 12/1/26 20:14, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
-> intel_eth_pci_resume() calls pcim_enable_device() although the device
-> is enabled in probe and intel_eth_pci_suspend() does not disable it.
-> Since commit 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled
-> status bit") each call raises the enable count. Since commit
-> f748a07a0b64 ("PCI: Remove legacy pcim_release()") each call also adds
-> a pcim_disable_device() devres action. Both pile up with every
-> suspend and resume until the device is unbound. The call does not
-> touch the hardware, because the enable count is already above zero
-> there.
-> 
-> The device stays enabled across suspend, so drop the call.
-> 
-> Fixes: 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled status bit")
-> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
-> I found this while checking the other drivers that call
-> pcim_enable_device() again on resume, after the discussion of the t7xx
-> fix:
-> https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/
-> 
-> With the help of an AI coding assistant (Claude); I reviewed the
-> analysis and the fix. Not triggered at runtime. Compile-tested only,
-> not tested on hardware.
 
-I _think_ this is correct with my limited PCI knowledge, however can
-you audit as well the stmmac_pci_plat_resume() call ? [0]
+On Wed, Dec 2, 2026, at 10:37 AM, Martin Belanger wrote:
+> Hi Sabrina,
+>
+> Welcome back, and thank you for the review.
+>
+>
+> On 12/1/26 07:31, Sabrina Dubroca wrote:
+>> I think almost all of it could be in net/handshake.
+>
+> I agree. Here is a proposal along that line. I would like your view
+> before I post patches.
+>
+>> Stealing handshake messages under a full TLS implementation's feet
+>> doesn't seem right.
+>
+> No new socket options. TLS_TX_TRAFFIC_SECRET, TLS_RX_TRAFFIC_SECRET
+> and TLS_TX_KEY_UPDATE go away. User space cannot give secrets to kTLS,
+> so kTLS never takes KeyUpdate away from a TLS library. Libraries keep
+> the rekey support you added.
+>
+> This is less than v6 offered. Only kernel consumers (nvme-tcp,
+> nvmet-tcp, sunrpc) get KeyUpdate in the kernel. User-space TLS
+> libraries such as GnuTLS and OpenSSL get nothing new from this. They
+> keep doing KeyUpdate themselves, as today.
+>
+> KeyUpdate moves to net/handshake. tlshd passes the traffic secrets in
+> the DONE command. net/handshake keeps them and does all the TLS 1.3
+> parts: HKDF-Expand-Label, the KeyUpdate message, the update_requested
+> state, and the choice of the record limit. The consumers (nvme-tcp,
+> nvmet-tcp, sunrpc) do not change.
+>
+> kTLS gives three record layer services to net/handshake.
+> net/handshake registers for them on the socket when the handshake
+> completes:
+>
+> 1. kTLS shows each received handshake record to net/handshake.
+>    net/handshake consumes a KeyUpdate. Any other handshake message
+>    goes to the consumer as today.
+> 2. Before the next data record, kTLS sends a KeyUpdate from
+>    net/handshake, with the current key. kTLS does this when a reply is
+>    pending (net/handshake set this flag when it processed the received
+>    KeyUpdate) or when rec_seq reaches a limit that net/handshake set.
+>    Both are plain checks in kTLS: there is no call into net/handshake
+>    for each record.
+> 3. At a record boundary, kTLS installs the next key that net/handshake
+>    derives, through tls_set_sw_offload(), the same path as your
+>    rekey. The sequence number restarts at 0.
+>
+> kTLS has no secrets, no HKDF and no KeyUpdate logic. As in v6, this is
+> for the software path only.
 
-It does the same thing but with pci_enable_device instead of
-pcim_enable_device(), and maybe the right way is to get the generic
-stmmac helper correct and use it in the intel glue ? Just an idea.
+Do you have a long-term plan for KeyUpdate for hardware offload?
+That's where we expect to win back some performance for NVMe and
+NFS when using full encryption. (I realize that kTLS's TLSv1.3
+implementation does not yet support hardware offload).
 
-[0]: https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/net/ethernet/stmicro/stmmac/stmmac_libpci.c#L28
 
-Maxime
+> I have a working prototype. kTLS gets about 210 lines of code, instead
+> of about 400 in v6. net/handshake gets about 230. I tested NVMe/TCP
+> host and target with AES-128-GCM and AES-256-GCM, with and without
+> update_requested, and with a KeyUpdate every 20000 records to make
+> them frequent. The data read back matched the data written.
+>
+> Testing: the v6 selftests register the secrets from user space. That
+> is not possible without the socket options. I plan KUnit tests in
+> net/handshake, which already has KUnit tests. I have not checked yet
+> how well KUnit can drive a kTLS socket pair. If you prefer another
+> way, please tell me.
+>
+>> If we end up going further with this approach, please CC some crypto
+>> folks on at least the first patch
+>
+> I will Cc the lib/crypto maintainers and Herbert Xu.
+>
+> Chuck, this adds attributes to the DONE command and per-socket state
+> to net/handshake. Is that acceptable for you?
 
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c | 6 ------
->  1 file changed, 6 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-> index fcd8008545c2..d624f61a35d9 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-> @@ -1269,15 +1269,9 @@ static int intel_eth_pci_suspend(struct device *dev, void *bsp_priv)
->  static int intel_eth_pci_resume(struct device *dev, void *bsp_priv)
->  {
->  	struct pci_dev *pdev = to_pci_dev(dev);
-> -	int ret;
->  
->  	pci_restore_state(pdev);
->  	pci_set_power_state(pdev, PCI_D0);
-> -
-> -	ret = pcim_enable_device(pdev);
-> -	if (ret)
-> -		return ret;
-> -
->  	pci_set_master(pdev);
->  
->  	return 0;
-> 
-> ---
-> base-commit: c712df600d056cc35ef7621e43c8e12513bae886
-> change-id: 20261201-s2p-d103-40aa9498b98d
-> 
-> Best regards,
-> --  
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Not adding new socket options IMO is helpful, as that kind of kABI
+change can be difficult to coordinate.
 
+The netlink handshake protocol is fairly flexible about the addition
+of new attributes. The only concern is about dealing with mismatched
+tlshd and kernel versions with regard to KeyUpdate support. That
+typically involves just a little bit of extra complexity to sort.
+
+
+-- 
+Chuck Lever
