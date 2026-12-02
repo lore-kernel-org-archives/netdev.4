@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212808;
-	b=qT055CAAQZFylF6qa/h6s8Jrc/m9oRbsvhCqbGaO7+tuWFnxc+zylcLHwPx+3pEuwy7B
-	 5td+1kUf8cTxbRxauxKPSt7+pbpmVaq0KZmdlPjf91383u6lGaJ7iwIyyCU6hNhDG/FkH
-	 29h2doEjYA1TfxCd2G953VlG0PDb3RJvrux8IYVZnAZv2l/Cdomg3vZl1xqwoWt3U1YOW
-	 oDqT9yxZMeGVsODVH2tzPrIpvD1qK5Z7ZXwi+wM7F0UvT1DDGAV8xUH/56K26wL2ubldL
-	 VOAj/SRlpCKsQ3SYsapPs6ZB1881Exaa0lBKLZBb+ussW4rZCZrjjDZLj09rAbxJtng==
+	t=1796213027;
+	b=rdMQY2Ntw/E1dfFn3MNXmsDMK2SQAwemHI+5YbgWx2yMlUdF13acC+K5AkUCcANL+CfH
+	 ayHT8mzg0lXwUdJyJlwDPB2Lr3qScOGm44z/QZAjfrIBTcW5XSEqhgXacJUsJH3JpBccH
+	 PNbEQg2obP/CRg2jkYE3FbEahDzJDkx81QXhMuvczm1y4nQTX2xlc+0/GqQ8jtqPRxCRB
+	 EgOhxOgQra646U1gOgSH3emu5g6pqMRLkPKGKLmKG9WUCGu6tYETY0vzQZKaQNzbtLhC9
+	 9EZBp28SJiqZRdBcSAA/x2yw11zPA0mGV+E+KLbEBWGMZuRsYz5gwaqYqXppOYCcPeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212808;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=do3FIs+GsSXKD1b78c7KISXwTA6zh36zHCuugjcxeYY=;
-	b=oHiwO1CsHYqgl7YCUrxJ7NDXQr1qdU6y/+7MhethimshZI7Gs9TlWa/EZjiBaQzRDetf
-	 LlaNMKNaFzdW0R4BZK+5p6n2vDekiLyyX/bGLl4A2EaaymPYXTVDCg+IfqWtDGjcTAdoJ
-	 HxMxNeODEu0xTSU6P0nJd7NAdc2nFQyGUHuIjI75c9YIyXhJCUjcetdnD+Oz/YG3afHgq
-	 PMyoqAvzODdPE2Mxe9jM3xYOBTD2NzUUmzkynxcIuYo/u8AKGbNJ1JlJ96fJKOyHgdzr0
-	 5tb/VqdhF/28q2zI4hyvQYot0RBKmwmcH49iRIc0xGfgkyFhFxdXP6BkTUAZzdy+Uew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213027;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3NaTcyVtuuekbZ+0fMNoIU7R/BQMUG2PYNyH9n1tSR4=;
+	b=4FjrAC4MgLQht82kE5UICHYe/xzI51azzeHaA+0d5WXBdQiqN6P3hrHLPaImvGvaqbo8
+	 x4Vpedjh6iA+ZEPTc35MfdEZd6nRwoblxGFDggp1rW9MMcjpzFHByeIRnEPlurHWfNgak
+	 TdQBGSkH86b2hQrFy4wPkKzNroW8bl6dkLsJ5o1UVzjVPf7AZ5SRV6rzVgNbbU33YOFOn
+	 +Kq68d0h0akXn72aBkP4eZV6OSbnDkq6dJtacU+GF2wrlHRP3dJywivrg7HuoFB+7fECL
+	 sO03S2NwlIh/0ZemsGuH8CKV6E0OVyUopZC/7QhSJAIZ86f+7OP2M7WFvZSSEMUvm5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1V4cJwC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=datenfreihafen.org;
+	spf=pass smtp.mailfrom=datenfreihafen.org;
+	arc=none smtp.remote-ip=78.47.171.185
+Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2345606A32A;
-	Wed,  2 Dec 2026 12:00:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1V4cJwC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23D3A1F0092A;
-	Wed,  2 Dec 2026 12:00:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796212808;
-	bh=do3FIs+GsSXKD1b78c7KISXwTA6zh36zHCuugjcxeYY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=U1V4cJwCC7zaBCfNOfFtxDmYtvQ5SKYw4FEFsQXelo1wmlFlOqaEUTBu7uAtu8NSu
-	 qITYJFv3PAU0yC9DUT+VdY+RLzV6a50b4iO5UqENiRgAqQcTnKXMHvozRt0x8oiKZg
-	 gZpsjRT4Q4qyMbGG5mmVa9onsztFT/gwkxBS4NpnFaJKE/Qz3BurFZx5ORg8Z72qW8
-	 6tll4gLdjdZRfXBLcb0W+OTtc6crU4ihGOTEXHaiU4fY0FsH7c8jnGAbCzGu9D/Tib
-	 swVHmr3rZNkxh1dafitf/yA6cxdMOs7C11o2vRHDPfiiKqBI0Pq6IcGC6KwHHtrQhp
-	 e3NC+dtRHcIbQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 150543808235;
-	Wed,  2 Dec 2026 12:00:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00C3606A31A;
+	Wed,  2 Dec 2026 12:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00C3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
+Received: from work.datenfreihafen.local (unknown [46.253.254.165])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: stefan@sostec.de)
+	by proxima.lasnet.de (Postfix) with ESMTPSA id 065D9C07E6;
+	Wed,  2 Dec 2026 13:03:43 +0100 (CET)
+From: Stefan Schmidt <stefan@datenfreihafen.org>
+To: Harry Morris <h.morris@cascoda.com>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Hui Peng <benquike@gmail.com>
+Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
+	David Laight <david.laight.linux@gmail.com>,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v3 1/3] ieee802154: ca8210: prevent stack buffer overflow in ca8210_rx_done()
+Date: Wed,  2 Dec 2026 13:03:38 +0100
+Message-ID: <179621295441.3997721.5428937010575651760.b4-ty@datenfreihafen.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20260930071914.421586-2-benquike@gmail.com>
+References: <20260930071914.421586-1-benquike@gmail.com> <20260930071914.421586-2-benquike@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,52 +63,30 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net: xdp: fix generic XDP on skbs without an
- Ethernet
- header
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179621280675.1410351.18003961686898637798.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 12:00:06 +0000
-References: <20261124142545.221584-1-jiayuan.chen@linux.dev>
-In-Reply-To: <20261124142545.221584-1-jiayuan.chen@linux.dev>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: netdev@vger.kernel.org, kennethbwlee@snu.ac.kr, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, kuniyu@google.com,
- wang.zhan@smartx.com, mkarsten@uwaterloo.ca, bpf@vger.kernel.org
 
-Hello:
+Hello Hui Peng.
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Tue, 24 Nov 2026 22:25:39 +0800 you wrote:
-> Kenneth Lee reported a bug [1]:
+On Wed, 30 Sep 2026 07:19:12 +0000, Hui Peng wrote:
+> In ca8210_spi_transfer(), each SPI transfer reads
+> sizeof(struct mac_message) bytes into cas_ctl->tx_in_buf:
 > 
->   skb_vlan_push got skb with skb->data not at mac header (offset 14)
->   WARNING: net/core/skbuff.c:6474 at skb_vlan_push+0x5ec/0x8a0
->    ____bpf_skb_vlan_push net/core/filter.c:3239 [inline]
->    bpf_skb_vlan_push+0x216/0x8b0 net/core/filter.c:3229
->    bpf_prog_run_data_pointers+0x17c/0x240 include/linux/filter.h:917
->    tcf_bpf_act+0x31c/0x940 net/sched/act_bpf.c:50
->    tcf_action_exec+0x2c1/0x720 net/sched/act_api.c:1147
->    tcf_classify+0x6e4/0x1080 net/sched/cls_api.c:1860
->    tc_run+0x31c/0x5d0 net/core/dev.c:4411
->    sch_handle_ingress net/core/dev.c:4486 [inline]
->    __netif_receive_skb_core+0x141b/0x2ec0 net/core/dev.c:6054
+>   cas_ctl->transfer.len = sizeof(struct mac_message);
+> 
+> However, ca8210_rx_done() only checks the received packet length
+> len = buf[1] + 2 against CA8210_SPI_BUF_SIZE (256). When buf[0] & SPI_SYN
+> is set and priv->sync_command_response is non-NULL, memcpy() copies up to
+> 256 bytes into priv->sync_command_response, which points to a
+> struct mac_message object on the synchronous caller's stack, overflowing
+> the stack buffer:
 > 
 > [...]
 
-Here is the summary with links:
-  - [net,v3] net: xdp: fix generic XDP on skbs without an Ethernet header
-    https://git.kernel.org/netdev/net-next/c/cdc0da3d282e
+Applied to wpan/wpan.git, thanks!
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+[1/3] ieee802154: ca8210: prevent stack buffer overflow in ca8210_rx_done()
+      https://git.kernel.org/wpan/wpan/c/9ab687710922
 
-
+regards,
+Stefan Schmidt
