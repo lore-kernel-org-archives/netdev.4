@@ -1,61 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182289;
-	b=sF/14brvqwA5odwOOZYbTGh/XrqwddIJsCxi9CeN+ju3qroP0O8j7FrBjkjOct7jNz0N
-	 OA385hhxkqojRPqdcwQ2NNPmqILF2Pi65/ZyyqIkI1DMg14REoJthBsOnsWxE+HVDirOY
-	 koCPARN7HclIosXJkxrt4XClCXZuzbLdB7+7OAC+LHVW2WEyxmaM7ktBEwv/Urp483Ey3
-	 B161DTLqAUD2VvkUK6F3CFu4bMjezY9BX0C5xxEVm+1Sls6zgfBtocA5edPbkAP6GySMe
-	 Uh4TtZui1PrgAcvZ2/7DdZ8jl/RxoBxc4FHPExmcnr20KL3d+fisWx2PhQbDMKcdH3A==
+	t=1796182576;
+	b=xnYnqNR37J4Rakx363D8JltVsY27xOW7RA3//vRCstGqx2icTl3tbIbVXL2Vj1voXVOy
+	 x766tzsvQBIewpZ7jDt4wk/P35aeMuPEPO38p0a3ZnxG9tMnfvaAv5C1YeKsZoSRPjHl0
+	 klJtDDR8yAFiTCp9Ya+6e+HUObhldJB5CV5cNgZLz1gvAzEdRed6HGPkKNtfTX0vg46Dr
+	 BKwYVqAD2sDl98eCFsvLVVTZeCcHqUu1RqpvuKYtQmXs3aSewjsTXx1wX/ro8kak3XM2K
+	 0ocw3fIvafhfO+GxhEuIy8C+IxMK3xBmNyXSWCBzMuCHgYnuTDrBzxDvqs9m8oC3ipA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182289;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=EMetO+0IlJ4V2aZONE200sMBtpu2W74VyHZ2OKEoNck=;
-	b=UykMD5iLR4HH6R/Blt0oXkRpdr2cztuV/EL2YtKc0T/1xGWGANS2NfSWaycGvN++nIOi
-	 mXLcQCR+CKk/5h+efFJ68MjThUQgQ1S9GAfqBJe6ezzUyyeiPAn/H9macjpuOH7j7fSCX
-	 ozR0w+sztibTH3K4hWTWOWR9idHys1TfqYIVeBRrTe+quNFkAsK7dD0FU+FLp4T6NCE5l
-	 mdI6lNDU8m8DRGTn9YqbaZYGYsh4smVd8iHwbOD4Tz/lyvaXLhMdYxs4WgUXD5mTeNMwW
-	 G3AxgqPlCbnYzcK09ggSb0JKhQ0jP25cxUl1+l18/tURG+G8z7rRp/uFl7KnM5SsUhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182576;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=4/OJ5OOpm4UuSpg1UTSX3WE/KkKgO8+z3X43lOaNnkU=;
+	b=5UA1J8WvcFvlCNVdTfI1BHrXkEsWDyPTEarsQ/NAjOtT/JmU0pwWQge2EnxrU96lywKE
+	 eFjGoluEno/mqWL5XzM9wrBhHiNOMa1WXecHt10NLSIwyiK2EpUhz5Hg1mEcVhsGC+dIG
+	 x2Z4yDnfjYAHuoCBOQdasazhnp57OXWmZayCH3MW480z2bKj/aFdsK2Tj4GkUuiCIPE+r
+	 zyuJZe9SHHgKkpZ/bGr9yLDByMe2HQbm70QggO7jITXSLLISTZZMsEElxwULTMAIICvZI
+	 5ZW6IuKb8LjIr5KxuDVNisnqRcJzl0jdqDlvmY3J1eRWPg1HhFHXS5BadShGpBEEHsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinsec.com.cn;
-	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--yuxiaozhang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GcTV1dag;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B30606A31A;
-	Wed,  2 Dec 2026 03:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B30606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: zesmtpgz7t1796182213t61ccf4d6
-X-QQ-Originating-IP: y+BOYWV5UJc48RIEAfTt79T1RhVO+51GY75Y+b5JjBY=
-Received: from kylinsec-189.localdomain ( [175.0.188.152])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 02 Dec 2026 11:30:11 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 972106913253624
-EX-QQ-RecipientCnt: 11
-From: Hu Xinyao <huxinyao@kylinsec.com.cn>
-To: David Heidelberg <david@ixit.cz>,
-	Jakub Kicinski <kuba@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	oe-linux-nfc@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hu Xinyao <huxinyao@kylinsec.com.cn>
-Subject: [PATCH net] nfc: rawsock: prevent tx_work re-arming during socket
- release
-Date: Wed, 02 Dec 2026 12:30:11 +0900
-Message-ID: <52206D3F42758A16+1796182211.53619-1-huxinyao@kylinsec.com.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1D9606A696
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 03:36:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1D9606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yuxiaozhang.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GcTV1dag
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-85d630e451aso11055043a34.2
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 19:36:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796182574; x=1796787374; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4/OJ5OOpm4UuSpg1UTSX3WE/KkKgO8+z3X43lOaNnkU=;
+        b=GcTV1dagrjwryy8TZBDe/n7Z68gJyPM6wJk5tkSl8NU7OsZ0VA0b+cwSfmzp5nc4Xr
+         rLBSmuIb89uZh5LEO8Gt0XbkZYux4iIPpdJM3QlqAbRgJ3yhGt4mtsCTbnPXfSEC8VOh
+         VgQSMf9Ri4BLFZ++N0gpKHcDvsWtC7C5qG7mJBfPAULHqiFtjAG7PAaDPJG0XbQTw1kL
+         AfB9irUJ1kPp0s0JjLsL0PgblUGSXVWz5Omh77dDH4t4freAsdHPIr6BcckoGPG1ZTLG
+         7dqL2ZcMcS4vO76MEnKkwJE2l30eNY7vvJ4lQetBd8wczVt2nBStmW7DamdgydGmUVul
+         kHGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796182574; x=1796787374;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4/OJ5OOpm4UuSpg1UTSX3WE/KkKgO8+z3X43lOaNnkU=;
+        b=ovrxeU7pAoylNy9nOw7rDchpGTnWUPHPLyYtJR5bZMJ4dwuHZxhxPlYUytqKM9zIME
+         LVONdNgHhNeJ03P4bOt8pWtC5gH6nmW9LcqGkE9zlFnZonWkk3ETSkLiK2I0eVE0/4k2
+         fFqjlU7hyIUbWveHOHmndxEfwktYKE8U+7iw+Q2LLkE/xE1s1OKS0IP2zg1fNS/lR7S6
+         qTdzNc6jTgETAsdKWI+qHgpiXY8+aJlVQPG7cUWhnXFNS4W3AUrjHm0LmwHG6m1TgndY
+         IXXbLU/G6dOXfIm8GsMvK/zYY/MP5N3Zpb7jrYXYQhvPb/9C/VkPmMLuJUbf+3r/Vik9
+         uQug==
+X-Forwarded-Encrypted: i=1; AL+hErFdjsTVXPe16B2qoEYFuraB6gIhjWiiNLB2mIjKe7xiytinsi/3+IaqMyKEExMTchC4SUWoe80=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+yYIMq+/PNinOZxiyNWg5RffbV2d3sJ2xdJWYk9DMmMWLza9dP
+	kTfstk2lk68pgLsarlMckqmD4RRFOg+lxSnBKDVKwtERgr8r334GAv9u647KT1gG/rmFE7sv0ZS
+	bRJyXcM8ngi7FsyDbaMy942IkBQ==
+X-Received: from otci7.prod.google.com ([2002:a05:6830:67e7:b0:862:9bce:f1a3])
+ (user=yuxiaozhang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6830:25d1:b0:862:9993:2d1a with SMTP id 46e09a7af769-86315a0bc62mr39266422a34.26.1796182574083;
+ Tue, 01 Dec 2026 19:36:14 -0800 (PST)
+Date: Tue,  1 Dec 2026 19:36:08 -0800
+In-Reply-To: <20261202033609.1934503-1-yuxiaozhang@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,133 +78,149 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: git-send-email-compatible/1.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
-X-QQ-XMAILINFO: NpRRfpiBdKfJ49goGmFF5Zw41bCb4/D+9qDrW6GkBG6fuHvV1/gc3T9p
-	Wh/7p7ul9D/Ek9YtKSgnoztXO6C0AJjUALT4RoqUjYqPo58Z90AGf0bCIhMoCuKOzY4ftJb
-	sKTkdLcz6n5IQxRMrKbl5M+z0kk8L8NJj6YdHAMMfq/xvan3muex/JkoTCtiQdUUaTtRk8o
-	VFCjqn6ZyYVX5AGCEsgpJNqnY3H3V3oA6CuQOll09G6ackoJ/REOdFxlRHv/rcKmuLgPsY2
-	komo9tD1uoCZyFXX5TqMBP5CcgIHwK6I/NFc81Iv9kX7wdgwoYNdZ8YU0N6VOuZQ7HzcuUC
-	F56W+rJPaII2abNSF1aArVD356WOD3uNmicqZyIbaihN6a+PxlXz6vD6vEUbolADoe2dc2B
-	7dRmIOvtquGnMN2rCADOka8Z+jSpRenkjm+3tGehonHIR7o/14yIjJKPjOwD6iz6eXyz/R2
-	cfWcl9TMu1R4ZwAId4bXX+pbvPyqwsmvUjW/r9GddTUTNC0iO9pKOXJPWuCmeij3zwrT8zB
-	gJrYI27s6Liriu2XI1TSHccMuJL7Hd1ioh5DiPdEoU4/wy+2i0Jwc35HicQ2nih80AP1Ht4
-	OrG+OuMUJ1z/UOPQpkajciIf0IpJkTl7v+N+DuslgNtOctaPPtonBoNf0iWgQXrWUEgEbRl
-	s8/4IwvITbgJL7SPfrTGEZCI1jAZrQ8zL38bQ9D9w4a40K6AfI4pTm9y6/8Jc9Js/4T+h1S
-	aDzAIflkQAtLNh190o6c7U0fa5zeS35uAaa8kRWI/ligunJ14HX3BGENxzIlKxp0HF0Bkna
-	KU0F/uFnODXMGjLJgKyq3Y8J+0SYhqBl2XOBl4s8mawbM0r08w3AYD4c9BSG70+/7RNiA7W
-	7Vlx3ozEza1Dg6pimvaV3eyl/qOc1cuMtzr+Pj7vD4MSL+FJcC2tOory+TzDT8qFdWY4Ao4
-	M6SaeTWGPiary3n2c6EXjCV669iSxgDhnkzlyzeHqPrKPY2OrRxNFiWNizyjgHaLcxhRZQ/
-	L1lZzzYvkm7c4YofmExxcPE/l99w1fQZMTQQXIP7ADc/LcTzL/ubmZgFJ6T0udhSMDTCl4W
-	A==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-RECHKSPAM: 0
+Mime-Version: 1.0
+References: <20261202033609.1934503-1-yuxiaozhang@google.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202033609.1934503-2-yuxiaozhang@google.com>
+Subject: [PATCH net v2 1/2] net/ncsi: validate response packet lengths against skb
+From: Yuxiao Zhang <yuxiaozhang@google.com>
+To: Samuel Mendoza-Jonas <sam@mendozajonas.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>
+Cc: Paul Fertser <fercerpav@gmail.com>, Simon Horman <horms@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+	Peter Delevoryas <peter@pjd.dev>, Patrick Williams <patrick@stwcx.xyz>, netdev@vger.kernel.org, 
+	Yuxiao Zhang <yuxiaozhang@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
-teardown") added SEND_SHUTDOWN and cancel_work_sync(&tx_work) to
-rawsock_release() to prevent rawsock_tx_work() from running against a
-freed socket or NCI device.
+ncsi_rcv_rsp() dereferences struct ncsi_pkt_hdr from skb_network_header()
+without ensuring the header is present in the linear portion of the skb,
+and ncsi_validate_rsp_pkt() reads response code, reason, and checksum
+fields without verifying that payload is at least the 4-byte response
+header extension or that the skb contains the full common header,
+4-byte-aligned payload, and trailing checksum.
 
-However, two races remain on an in-flight nfc_data_exchange() transmit:
+For variable-length response handlers (payload == -1 in
+ncsi_rsp_handlers[], such as GMCMA, GP, OEM, and PLDM), ncsi_rcv_rsp()
+passes ntohs(hdr->length) directly to ncsi_validate_rsp_pkt(). A short
+skb with a large hdr->length (for example, a 46-byte frame with
+length = 1538) therefore reads out of bounds when dereferencing
+*pchecksum and computing the checksum, before any per-command handler
+runs. Additionally, ALIGN(payload, 4) on an unsigned short wraps to 0
+for payload values 65533..65535, and dereferencing hdr->type after
+ncsi_validate_rsp_pkt() would use a stale pointer once pskb_may_pull()
+can reallocate skb->head.
 
-1. cancel_work_sync() only cancels queued work and waits for any
-   running tx_work instance; it does not stop an asynchronous completion
-   callback from re-queueing tx_work afterwards. If
-   rawsock_data_exchange_complete() finishes on another context after
-   cancel_work_sync() returns, it does not check SEND_SHUTDOWN and
-   unconditionally calls schedule_work(&tx_work) when sk_write_queue
-   is non-empty. That can re-arm tx_work past rawsock_release() and
-   sock_put(sk), leading to a use-after-free in rawsock_tx_work().
-   Likewise, rawsock_report_error() sets SHUTDOWN_MASK without holding
-   sk_write_queue.lock before purging sk_write_queue.
+Unshare the skb with skb_share_check() before pulling, verify the common
+header with pskb_may_pull() in ncsi_rcv_rsp(), check the minimum payload
+size and pull the full common header + 4-byte-aligned payload + checksum
+in ncsi_validate_rsp_pkt() using size_t arithmetic for ALIGN(), and use
+nrh->type for logging after validation. Because ALIGN((size_t)payload, 4)
+rounds odd payload lengths up to a multiple of 4, ncsi_calculate_checksum()
+also stays within the pulled linear buffer.
 
-2. If rawsock_tx_work() starts concurrently with an error completion
-   that calls rawsock_report_error() and purges sk_write_queue after
-   tx_work checks SEND_SHUTDOWN, skb_dequeue() returns NULL and passes
-   NULL to skb_get_kcov_handle(skb).
+Discovered during review of the GMCMA bounds fix (originally found via
+automated LLM-assisted code scanning and verified by manual code
+inspection). Not observed in production, but reproduced at runtime on
+netdev/net with ARCH=um + KASAN by delivering a 46-byte
+NCSI_PKT_RSP_GMCMA skb with length=1538 to ncsi_rcv_rsp():
 
-Serialize SEND_SHUTDOWN updates under sk_write_queue.lock, replace
-cancel_work_sync() with disable_work_sync() in rawsock_release(), check
-SEND_SHUTDOWN under sk_write_queue.lock before scheduling tx_work in
-rawsock_data_exchange_complete(), and bail out in rawsock_tx_work() if
-skb_dequeue() returns NULL.
+  BUG: KASAN: slab-out-of-bounds in ncsi_validate_rsp_pkt.isra.0+0x2cd/0x330
+  Read of size 4 at addr 00000000624d69d4 by task kunit_try_catch/30
 
-Found during a GLM-5.4-assisted code audit and verified manually against
-mainline; compile-tested only (KCFLAGS="-Werror" on net/nfc/rawsock.o).
+With this patch applied, the same KUnit + KASAN run rejects truncated
+<16B headers, payload < 4, length=1538, and length=65533..65535 with
+-EINVAL without triggering KASAN, while passing odd-length checksums and
+shared non-linear skbs.
 
-Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
+Fixes: 138635cc27c9 ("net/ncsi: NCSI response packet handler")
+Signed-off-by: Yuxiao Zhang <yuxiaozhang@google.com>
 ---
- net/nfc/rawsock.c | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ net/ncsi/ncsi-rsp.c | 35 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 30 insertions(+), 5 deletions(-)
 
-diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-index f7d7a59..5bec4b6 100644
---- a/net/nfc/rawsock.c
-+++ b/net/nfc/rawsock.c
-@@ -48,11 +48,14 @@ static void rawsock_report_error(struct sock *sk, int err)
+diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
+index 84cc8ac0ca2f..e917cefd408b 100644
+--- a/net/ncsi/ncsi-rsp.c
++++ b/net/ncsi/ncsi-rsp.c
+@@ -35,9 +35,25 @@ static u8 decode_bcd_u8(u8 x)
+ static int ncsi_validate_rsp_pkt(struct ncsi_request *nr,
+ 				 unsigned short payload)
  {
- 	pr_debug("sk=%p err=%d\n", sk, err);
- 
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	sk->sk_shutdown = SHUTDOWN_MASK;
-+	__skb_queue_purge(&sk->sk_write_queue);
-+	nfc_rawsock(sk)->tx_work_scheduled = false;
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
++	size_t payload_len, pkt_len;
+ 	struct ncsi_rsp_pkt_hdr *h;
+-	u32 checksum;
+ 	__be32 *pchecksum;
++	u32 checksum;
 +
- 	sk->sk_err = -err;
- 	sk_error_report(sk);
--
--	rawsock_write_queue_purge(sk);
- }
++	if (payload < sizeof(*h) - sizeof(h->common)) {
++		netdev_dbg(nr->ndp->ndev.dev,
++			   "NCSI: response payload too short (%u)\n", payload);
++		return -EINVAL;
++	}
++
++	payload_len = ALIGN((size_t)payload, 4);
++	pkt_len = sizeof(h->common) + payload_len + sizeof(*pchecksum);
++	if (!pskb_may_pull(nr->rsp, pkt_len)) {
++		netdev_dbg(nr->ndp->ndev.dev,
++			   "NCSI: response packet truncated (len %u, need %zu)\n",
++			   nr->rsp->len, pkt_len);
++		return -EINVAL;
++	}
  
- static int rawsock_release(struct socket *sock)
-@@ -68,13 +71,16 @@ static int rawsock_release(struct socket *sock)
- 		nfc_sock_unlink(&raw_sk_list, sk);
+ 	/* Check NCSI packet header. We don't need validate
+ 	 * the packet type, which should have been checked
+@@ -69,7 +85,7 @@ static int ncsi_validate_rsp_pkt(struct ncsi_request *nr,
+ 	 * sender doesn't support checksum according to NCSI
+ 	 * specification.
+ 	 */
+-	pchecksum = (__be32 *)((void *)(h + 1) + ALIGN(payload, 4) - 4);
++	pchecksum = (__be32 *)((void *)h + sizeof(h->common) + payload_len);
+ 	if (ntohl(*pchecksum) == 0)
+ 		return 0;
  
- 	if (sk->sk_state == TCP_ESTABLISHED) {
--		/* Prevent rawsock_tx_work from starting new transmits and
--		 * wait for any in-progress work to finish.  This must happen
--		 * before the socket is orphaned to avoid a race where
--		 * rawsock_tx_work runs after the NCI device has been freed.
-+		/* Prevent rawsock_tx_work from starting new transmits or
-+		 * being re-queued by rawsock_data_exchange_complete(), and
-+		 * wait for any in-progress work to finish before orphaning
-+		 * the socket to avoid a race where rawsock_tx_work runs after
-+		 * the NCI device has been freed.
- 		 */
-+		spin_lock_bh(&sk->sk_write_queue.lock);
- 		sk->sk_shutdown |= SEND_SHUTDOWN;
--		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
-+		disable_work_sync(&nfc_rawsock(sk)->tx_work);
- 		rawsock_write_queue_purge(sk);
+@@ -1184,6 +1200,15 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
+ 		goto err_free_skb;
  	}
  
-@@ -168,7 +174,8 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
- 		goto error_skb;
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	if (!skb_queue_empty(&sk->sk_write_queue))
-+	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
-+	    !skb_queue_empty(&sk->sk_write_queue))
- 		schedule_work(&nfc_rawsock(sk)->tx_work);
- 	else
- 		nfc_rawsock(sk)->tx_work_scheduled = false;
-@@ -201,6 +208,8 @@ static void rawsock_tx_work(struct work_struct *work)
- 	}
- 
- 	skb = skb_dequeue(&sk->sk_write_queue);
++	skb = skb_share_check(skb, GFP_ATOMIC);
 +	if (!skb)
-+		return;
- 	kcov_remote_start_common(skb_get_kcov_handle(skb));
++		return -ENOMEM;
++
++	if (!pskb_may_pull(skb, sizeof(*hdr))) {
++		ret = -EINVAL;
++		goto err_free_skb;
++	}
++
+ 	/* Check if it is AEN packet */
+ 	hdr = (struct ncsi_pkt_hdr *)skb_network_header(skb);
+ 	if (hdr->type == NCSI_PKT_AEN)
+@@ -1233,7 +1258,7 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
+ 	if (ret) {
+ 		netdev_warn(ndp->ndev.dev,
+ 			    "NCSI: 'bad' packet ignored for type 0x%x\n",
+-			    hdr->type);
++			    nrh->type);
  
- 	sock_hold(sk);
+ 		if (nr->flags == NCSI_REQ_FLAG_NETLINK_DRIVEN) {
+ 			if (ret == -EPERM)
+@@ -1253,7 +1278,7 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
+ 	if (ret)
+ 		netdev_err(ndp->ndev.dev,
+ 			   "NCSI: Handler for packet type 0x%x returned %d\n",
+-			   hdr->type, ret);
++			   nrh->type, ret);
+ 
+ out_netlink:
+ 	if (nr->flags == NCSI_REQ_FLAG_NETLINK_DRIVEN) {
+@@ -1261,7 +1286,7 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
+ 		if (ret) {
+ 			netdev_err(ndp->ndev.dev,
+ 				   "NCSI: Netlink handler for packet type 0x%x returned %d\n",
+-				   hdr->type, ret);
++				   nrh->type, ret);
+ 		}
+ 	}
+ 
 -- 
-2.43.0
+2.56.1.839.g22a8290db9-goog
 
