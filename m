@@ -1,118 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202945;
-	b=wXXqRCHAwfMGdi6H0T+OK44Ooiu212jnycmPgpytEylclzeGPJpxYXj7j0Zezs6Vs1/3
-	 Vndit6D+2ZJBU8Kjw5Uk0E9YW59rA7xV3Qu0WVpsEL9maXVbfkiYvZcWuoau+QdcqW4Je
-	 NLzYVNbegjF8aQTbI/poCeD11LaGn+wUAQVK9ZkY9d1BvW66N5WfmBN/G92E4ENlvsUNy
-	 jSuKrmrzzUmM2WMz7DtMHBhmOdXEVkmKIloWnybNpA6GwAxEyNyNOCnuOwvdJ6qCMWctK
-	 QB8n6hFsvyiZzf/1SyHXv1nCk5wqJT3rvKuTFNiua3kBCI9wyYkjhvlNvcDKJ7Toe9Q==
+	t=1796203097;
+	b=TUKYkNN/wHsV0sBdB8Qktm6EuNTkPDmQXRj63UuqFKN5gz/1QOVAe3Vz2XMOiRmnpIv3
+	 77RHrdAV+D4s7dbq1ghy0pWL8F9JGennLCLso335rXlLdOerR0ooWB+Shk7Q2mfLCmp74
+	 Al5Wwkl6+yuAGfz4WrjrznGLDdGFGgCVC1fJOnkeLK3KRZb28cXBd7iB6uzHPZdzHrCdM
+	 1oVYrNme/Nkb1k8XGYh84UewXsgg4TVXbsUhdQB1t3eQM7oOCPCB00MLFmLzPL7sUSzEh
+	 ZlOn7S5N3KZx8wZq/6Nw4qnnQLDyijeoCy1/mZucvsuUuah9N+iRNDaPW6oIENPiODg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202945;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bR1yhJyhOZu2tBvNUe50jeMUNiyBDytO6T/D0+Jeq0g=;
-	b=ccLz3fyvnjSsGxMn9icBLDXVvasFkZjn02cPCyI2DvbKBSOY2Lla3Fo+nt0oG27ZvMRh
-	 u5f9xST2L7C8xW2S+NP0pX3WoEn1ktl4r1DvzGw7PoNXeG2Bx4TxDRKxjvaIU2FuJ6YrH
-	 keGXL0JDKp2+Od/Vcx6pVgNgV2Ik0eSyaXNG9OieA53ReSdEgyRKrUWHYzBTCPMCrwXXQ
-	 mIkI1L9veygCgekKri37nimbHwKXscQi+mau2pG/3v0HqDmWaw+yTyluJd6/Tf20kPcny
-	 xZW2wAjvIcC2FbppTHfUV0gZlVci6pyx89evUaAeRjycGHzxg2f+IubmMOf1PC/TeQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203097;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1dpd+h3v67MuI0pCP5rrVwr/tdG08KcecGCn0XaXchE=;
+	b=gwLAe0vne1/R2IxdZduN0cMmnHJaYqgjPHeLI0mRIKrYNQC//PSYNs58PrRCbTzEjFTR
+	 a0umnvIwZRXIvYJxKCJGAgYQ9iz+EzRuGU7WTpxK2U1HUIKnbGD1cqd4smLk9US5M53Ro
+	 T7EUCs24EWhtQwcwNty7se7GGRSi9QHVUs8ETyHDMcu5tfPpvSmiLchh9vdM6DY4brUco
+	 g4OUUsU8JWjFJqxee9hjZJ0GOH1wCR6isiTpKqjwqx3HGgHv+tDDbLXPfL50EMPIewEt8
+	 Zv2WHfoeO5l8MZskIe8uzUT8Xb4CeueZTuq5zU7SuoqcYO0U1h3/EXeGw04NaxqVKiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q3DAtvMD;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cDhl8Lds;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IjbAw3Q3;
+	arc=none smtp.remote-ip=95.215.58.88
+Received: from mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77981606A68A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:15:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77981606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 160B8606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:18:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 160B8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Q3DAtvMD;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cDhl8Lds
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796202943;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bR1yhJyhOZu2tBvNUe50jeMUNiyBDytO6T/D0+Jeq0g=;
-	b=Q3DAtvMDTANVvRtKFqg2cemZjD5qciyNen/WQ3JrKbdRF7OxV5Gw7iMkPI3ubTsNOP78ZJ
-	a0XRPJs7JKOs5BhcyeYnvc3pTzf4L5h1IRUJsRK3/CZYQulW5Y9gveID7qn3ftCMeRYjr4
-	hnDT82/0MnP5x2wGSBsfV7RN0Pcebeg=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-680-r5lrDDobOYePlELOQt9rPg-1; Wed, 2 Dec 2026 09:15:42 +0000
-X-MC-Unique: r5lrDDobOYePlELOQt9rPg-1
-X-Mimecast-MFC-AGG-ID: r5lrDDobOYePlELOQt9rPg_1796202941
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb818d8dcfso64115165e9.3
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:15:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796202941; x=1796807741; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bR1yhJyhOZu2tBvNUe50jeMUNiyBDytO6T/D0+Jeq0g=;
-        b=cDhl8Ldsc/RKszAbH8h0lNpGZ2a7Ac1omgINFK5s1KbMWnor5xL7XsnEz7yKldTukX
-         byVP8D4QcKs8UC2tt5DlJE7mINR3ffd5xaI0IfAljYKrZZIdjhGaLNFc+TzsgUbZayqI
-         vfTScbdmoY6HtTWK4MD2kPj1LbafKpthqqZR58sWB9g0o/3gM4nKfm7lH40RHZVqeVIQ
-         XtylINtqCN20HezYXRWbxslGuT9zeHFG8Kl5ezAus73SY+sWnyvSQ2dkfiVnUSYOsMBz
-         ynQHyiHzSNlp5W5NY/jlHAs5folnB1sx8wolRIbpqK5dXGIKc6/+kE2aWvL/cGeTrs+q
-         KC2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202941; x=1796807741;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bR1yhJyhOZu2tBvNUe50jeMUNiyBDytO6T/D0+Jeq0g=;
-        b=CfoW2zgKtCRLI3Sl2HKNbnMLuWB/5bPUlFnF3b8ZzlsxF8p0EyfpOGuEm+oQD2VwOO
-         0cquKy8AKZkdM0uiS2yAuTO4GBe0h/sv954QJ1pcz8ynhKQWudY+U2xl9C3tyZe3Jb1z
-         10zPTUWyDq/KMdnjjof2NCie5JDtr0HzNplyO/sK9gy2H+IEngmVDBqtX3IyK74qzepe
-         7HQfdAJwjW/cdW1PMFOeZWWSnK65n62lbKJQLm1JXTHfpmxadWqkSpRAWIbijXGVSRSu
-         ABsQs+0xj83abFhndaCy6GVxNQm169Tdm8SgyLmFcJkyL1dOdfNfdp4/Vpsn71DFWYL5
-         g52g==
-X-Forwarded-Encrypted: i=1; AL+hErHCOYB63CZBQl5u1R2Db74hVg42gO+mgJiUG/nbp1FQYGeHGufTJ/7J1yR8zUNm5AdrLn49T50=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9TZGYkHI2ucKiyjW4a8VsrxbonqVhHi/4JwqLUpfN3UsVMoIg
-	z5TUjdGtugtv2MwYmglR9N1if5z6U0RQOI+33bMhuXM5ZhoDvbUeJg6/xrNrWYfqVxEt2H/pvuv
-	ubWWEkZDlsxyur2IoSw5VEj6CToGsMb6tdAPFCOGJ+vnRWG1VWGHw/waxhA==
-X-Gm-Gg: AZFdTZe9UYQkIPdm/E8wdDR+otgD14yxQAFIU2HH3XDh0Y5O8qew1A9/XBqph/OWIlp
-	OmE+P5WvGbsJ93xaCxueVeEWQbop6dqzoIE04gySdnnUDpRPdcDIqoiH/o48wPRR2fpVYN8Xs51
-	0eK+E2lDZjM4ieJNbofpAPrfvFF+6X+wCyWruONmjOyVZuQnsJ54RAM4ZwitRfIfSQeM0cLkVcD
-	s1DmaJqKIXQmjAP2ap1qgD5dzw5jBn+EWpHjDPozCFb3GU++A7uLPDSEjJRjOUbw5WeSkLmCq7I
-	nQbdm0UB+gaMBBPxkz4TuveHrceLV8nI1wkS/v6crd/LnmQDMpOA/r+z6wHN/ix8h8AGfMgywdv
-	iOvufyaqx5nM/Ln1ZEFKBzCZzTya/VO5mpRMbi0Ajhk3O8zPfCz0b34C5ElLTIzGFge07VRgjEh
-	RoMgFFDrNWM1j3jw==
-X-Received: by 2002:a05:600c:674f:b0:4bb:7e4e:de69 with SMTP id 5b1f17b1804b1-4bb88814c37mr750116085e9.20.1796202940696;
-        Wed, 02 Dec 2026 01:15:40 -0800 (PST)
-X-Received: by 2002:a05:600c:674f:b0:4bb:7e4e:de69 with SMTP id 5b1f17b1804b1-4bb88814c37mr750115355e9.20.1796202940105;
-        Wed, 02 Dec 2026 01:15:40 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm1072833965e9.10.2026.12.02.01.15.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:15:39 -0800 (PST)
-Date: Wed, 2 Dec 2026 10:15:32 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: jrmmhm.kernel@eldare.de
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Michal Luczaj <mhal@rbox.co>, linux-kernel@vger.kernel.org, virtualization@lists.linux.dev, 
-	netdev@vger.kernel.org, bpf@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data
- to read
-Message-ID: <aw_g9_8PNUl6BI8o@sgarzare-redhat>
-References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IjbAw3Q3
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=IzSZWm7Wsu8iTNABVGK8ZuhxwFuIAf44eIOdZsGemik=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796203094; v=1; x=1796807894;
+ b=IjbAw3Q3EqW/8c3boLKUb37CIqoBpSlmfYKSvi38snO/g5+e5T5u6fXWZffWgdzidtosXbOD
+ Mtb4Azg6EwDnvWf7aGNoat0GynOcmOuGKuYh3NUP5ARNcEGZ8wB5RTPYO/TBk3y4w2CFa7y2lTu
+ 1ipgyBgZ8LgDtLnysIPN6aUI=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id c4356e40bd8d6ec5;
+	Wed, 02 Dec 2026 09:18:11 +0000
+X-Mizu-Trace-ID: c4356e40bd8d6ec5
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 17:17:56 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Murali Krishna <muralikrishna2444b@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v2] selftests: net: add tests for the QRTR
+ socket family
+Message-ID: <aw_iRO0E7odGeg2I@fedora>
+References: <20261201104515.45339-1-muralikrishna2444b@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -122,90 +69,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+In-Reply-To: <20261201104515.45339-1-muralikrishna2444b@gmail.com>
 
-On Tue, Dec 01, 2026 at 09:32:33AM +0100, Jerome Mohm via B4 Relay wrote:
->From: Jerome Mohm <jrmmhm.kernel@eldare.de>
->
->A blocking recv() on a vsock socket in a sockmap can keep sleeping
->after its data has become readable, until its timeout or a signal.
->
->vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
->cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
->__vsock_recvmsg(), which waits for transport data and never looks at
->ingress_msg, where a verdict program puts the data. This happens when
->the socket is the target of an egress redirect and its peer does not
->read: the socket's own data queues behind the redirected skbs.
->
->Do not count ingress_skb (tcp_bpf does not either), so the reader
->stays in vsock_msg_wait_data() until the backlog has moved the data to
->ingress_msg. Before the prerequisite named in the stable tag that wait
->held the socket lock, so this must not be backported without it.
->
->One behaviour change, read in the code and not run: a stream read of
->at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
->high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
->waits for data, as it already does when ingress_skb is empty.
->
->Found by the netdev Sashiko review of an earlier patch to this file.
->A way to trigger it, an egress redirect to a socket whose peer does
+Hi Murali,
+On Tue, Dec 01, 2026 at 04:14:15PM +0530, Murali Krishna wrote:
+> net/qrtr has no test coverage in tools/testing/selftests, although the
+> behaviour it exposes to userspace is well defined and testable without
+> Qualcomm hardware: the local node always exists, and CONFIG_QRTR_TUN
+> lets a test act as a QRTR endpoint.
+> 
+> Add tools/testing/selftests/net/qrtr with two programs.
+> 
+> qrtr_sock covers the AF_QIPCRTR socket contract: the ephemeral port
+> range and the CAP_NET_ADMIN boundary documented above
+> qrtr_port_assign(), the bind() rule that an address must name the
+> socket's own node, rebinding (which moves the port and releases the old
+> one), EADDRINUSE on a taken port, auto-bind on send, and local datagram
+> delivery including the source address reported to the receiver.
+> 
+> qrtr_endpoint covers frame validation in qrtr_endpoint_post() by writing
+> crafted frames to /dev/qrtr-tun: length alignment, unknown protocol
+> versions, headers truncated below the v1 and v2 minimums, a zero or
+> over-long declared payload size, a size that disagrees with the frame
+> length, control types whose payload is too small to hold a struct
+> qrtr_ctrl_pkt, control types addressed to an ordinary port, and the
+> legacy 16-bit control port number. Each rejection test malforms the
+> frame in exactly one way, so a failure names the check that regressed.
+> 
+> A rejection on its own is weak evidence, though, because
+> qrtr_endpoint_post() reports every failed validation check as -EINVAL
+> through a single error path: a frame can be refused for a reason the
+> test did not intend. control_type_to_normal_port therefore binds a
+> socket to the destination port, so that qrtr_port_lookup() cannot be
+> what fails, and data_to_normal_port shows a DATA frame to that same
+> port being accepted.
+> 
+> Header fields are written with htole32()/htole16().
+> qrtr_endpoint_post() takes the protocol version from the first byte of
+> the frame and decodes the remaining fields with le32_to_cpu() and
+> le16_to_cpu(), so frames built in host byte order would be rejected at
+> the version check on a big-endian host.
+> 
+> Both programs skip cleanly when CONFIG_QRTR is not available, and
+> qrtr_endpoint also skips when /dev/qrtr-tun cannot be opened, so the
+> suite is harmless on non-Qualcomm configurations.
+> 
+> The tests were written with the help of an LLM coding assistant, from a
+> prompt asking for selftests covering the AF_QIPCRTR socket contract and
+> qrtr_endpoint_post() frame validation. Both C files and this changelog
+> were drafted that way, then reviewed, corrected and run by hand.
+> Writing them corrected two assumptions about the interface: that bind()
+> treats sq_node == 0 as "any node", and that rebinding an already bound
+> socket fails.
 
-IMO this can go after ---
+The commit description is too long, maybe shorter it?
 
-Anyway, if you are happy with that and net maintainers like it, I'm fine.
+> 
+> Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
+> ---
 
-The patch LGTM:
+...
 
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+> diff --git a/tools/testing/selftests/net/qrtr/config b/tools/testing/selftests/net/qrtr/config
+> new file mode 100644
+> index 000000000..0bdb8a4c5
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/qrtr/config
+> @@ -0,0 +1,2 @@
+> +CONFIG_QRTR=m
+> +CONFIG_QRTR_TUN=m
 
->not read, was found with the help of Anthropic's Claude. Reproduced on
->an unmodified kernel in a VM over vsock loopback, with stream and
->seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
->with its data queued. With the fix it gets the data. The vsock
->vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
->and sockmap_redir tests pass but do not reach this case. I did not run
->this case over the virtio transport and did not test a tree without
->that prerequisite.
->
->Fixes: 634f1a7110b4 ("vsock: support sockmap")
->Reported-by: Sashiko <sashiko-bot@kernel.org>
->Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
->Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
->Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
->---
->The review named an ingress redirect as the way into ingress_skb. For
->vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
->SK_DROP on attempted redirects of unsupported af_vsock"); hence the
->egress redirect above.
->
->Also run: with skbs in ingress_skb the read still ends on timeout,
->signal, shutdown and socket error. The test programs are available
->on request.
->---
-> net/vmw_vsock/vsock_bpf.c | 1 -
-> 1 file changed, 1 deletion(-)
->
->diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
->index 41307759da99..c1bc4ed04680 100644
->--- a/net/vmw_vsock/vsock_bpf.c
->+++ b/net/vmw_vsock/vsock_bpf.c
->@@ -14,7 +14,6 @@
->
-> #define vsock_sk_has_data(__sk, __psock)				\
-> 		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
->-			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
-> 			!list_empty(&(__psock)->ingress_msg);		\
-> 		})
->
->
->---
->base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
->change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
->
->Best regards,
->--
->Jerome Mohm <jrmmhm.kernel@eldare.de>
->
->
+We build qrtr-tun as a module. If the user hasn't loaded it, the test skips with:
+
+	no /dev/qrtr-tun: modprobe qrtr-tun, or CONFIG_QRTR_TUN=n
+
+Should we try loading it inside the test script?
+
+Thanks
+Hangbin
