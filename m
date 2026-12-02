@@ -1,108 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202363;
-	b=v35KTDhLJ123TSXIFbYa7fgzO8xRyn+Bg8AgIXf62zzuezY/lriKnm/MYSQRaXq4d5/s
-	 pYI8SnWGokN7EdaguNUY+3zfiY9l8rE5/clhCuaP4TJ/O4jpJ2CP61sd4208rtWfkG0BC
-	 eNt7eGtXVvaXme91MS86ZcMvcXFt9TB3k4t4xsw6sodSaF8t2FWOqQKVZnkCZCEHf1xHJ
-	 ugchIEO+LWJQCV7ZTif06KhIZSBhMjAU0RFpAw40uGGYE78hqXhsnpPez+JZV9OJts4a9
-	 4J4g7gmwksLSk+S2QsmGdTtaYETR0EFraOn7He1BvW2I0N44O5jJNE5WETC7FUjlAiw==
+	t=1796202406;
+	b=K2wSZ0WUsSEu5Ijg5vytylb8NKDBZptlujVy3rqcGRCq5bOr2aIpRfKe9n1wJ24ZalNx
+	 H8+ioMSL3bRvp2z5OuzFEjal6jwkmEEmLUzFDZ8cuuFg6VKZPvwkc+WQ4eTbhlkYTg5OL
+	 xPexfAJqrrtzeoJK7fBqTUYRZZOaAGUvRV1KyhjrEosA1WHMqPSTmpamjkYjtxoIjaZC5
+	 Oqs8lduE+KzsrWgE8cvOx8MkgV323ID6M/Z/v/rbwtlKUdoOgqSIhDQtRMOLl1rlPLs0Q
+	 22o4mzbZ2cPFtT+tJPK5ZdotYqtX8er6ccTIOy2myjvtl6KwmVbKtbYC9FuwUxWkMMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202363;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=a7IkbaY1MzuoLs48Ox52e/gAVxDNbxJZUm0r16H2qic=;
-	b=jIidBTkIKqLGsU9Dy0fT/sv4AibUzUXq/8vdZLJipt3f+8o7cPw5F6OjrZbFEk8Bdarz
-	 0e29+39f1IAJD22Uxv4+3DZoChq+WemphPaRiAElBlPau6uGE914EBU73YiZaS+7TQ8fA
-	 6EGs6ivkb0SgK8io2suaP/Dl5L1My/g6aspJKmkzSamUqSYLePizW77u7F6O4oTnXfCzI
-	 CNRObf6r3RgFR7gYyEalpOdbwC3byJ2nKVTrH3nEsArbZeVuozxJ1D1i5TF8WB1TK8WWO
-	 scFr5fT9K2H+EEsIpsp4h9G+bPSrhKZJ8jKsnGUlDV5nji3XKFSvlixE1iOwd3CdpzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202406;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=58+0OR09zcy3kXqZHHhq3ZZaT6fRes2GGWeXUfu+EJ4=;
+	b=o8MoKr+KqZlicg2UA6QmdP4/VLRvQV/m8bhH4AJvL3RC6BsziJJIMVfnd4M/cMzyw5Xh
+	 B8Qz6XeTD44P+T/mT11cWbmCxr0BIGYBK6vczt6ig5cPLClVQAreOUKUapmdhR+/3u92c
+	 AF8GoVYWPRi0bm1Xfo/iMH9xQ1fRq7+hGxxZlWga3My3+1tmnVEomx0xJFyVatg1xP0wB
+	 E1lByxFR2SMLvaobXG3rcKFMwpJBLFQ3rjVjCNxud39pPT8Q+7wKtnNKhGKueaimvIENI
+	 S5AESKaHinDp/WIjFCy+h6VZmmqWvZtu6xVdB0hDjBOK89IskGiNch1mt/W3mnl9QWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=kAwgov64;
-	arc=none smtp.remote-ip=185.125.188.122
-Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A4oYuFRX;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YxZ6vMLj;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8408F606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8408F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D26C606A327
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D26C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=kAwgov64
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 13DB43F7BF
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:06:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796202361;
-	bh=a7IkbaY1MzuoLs48Ox52e/gAVxDNbxJZUm0r16H2qic=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
-	b=kAwgov64ucUs2iQG7LPWLd1L+ZkHfncTVDJhDE5g4hXjh7EAR2kuaGNcY5WBJuDIE
-	 6OjFyJPb1asyrcDvA1O28yOZUPVgGd8e1AkjB4694veSxZnAlJ2AQGHKbT4XfWibZH
-	 i4+XRBCs9OU4QSteUYZKh/Xs1IDzzPcIUlV0iiU5BoPRicCOMFqFosmILo1k8H8a2r
-	 bap7L4PcF8EnOPgnY5YVYu77A3paB/WjtO5FiYBnM40YoBsjtQia3ArkTR60UZsNOO
-	 XIdkhczwlV/mFzcLGDTkg2ttRTNCzLxdU46mt34dYwurQ4kcwfGnqA9Bl0CYvl73dP
-	 ECUKycr6lli9KDKdh6faICElbOlaz0XxcXSPbE9hdnshqxtll4rOh/kW9D2C/zGfbi
-	 Gfo/2dE2928ClUIYSYStkU2u9O5LoqCXZn6az+ClMvUBRZDpNRvdb9ROEf1jBAcdhr
-	 6NyMQD4PMm7dzjoEmkGv/qNXak5cXcJucBfiQ4W3tZ/ds0jpQYR9q2zCwnz02lMWJU
-	 0tCwFL0N8oLQSgCQkSZLAVUZ+XMIV/WVkyLQh28+kCv0hktSRt5ceZKAE6MtWGAHCc
-	 xlmriBRCd5vBdsTEdmUYEXZFTI5DqOgLUGFBEavI+1vM/a9lSisut69ceRAouX4G9n
-	 If2UVvK35F170U5QtRaTz8uQ=
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a35e1d2dddso104039485e9.0
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:06:01 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A4oYuFRX;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YxZ6vMLj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796202405;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=58+0OR09zcy3kXqZHHhq3ZZaT6fRes2GGWeXUfu+EJ4=;
+	b=A4oYuFRXq2Omnp0yaNHAUDbphPaJUqR5HYLXJb29C9LXDUxIS0a+W45f8goRNf/nMkSK/g
+	lrMkhLBguobcxhGxFrHQ15R1A9lAxzn3csmsoB79hCEa8uHF+jY59VzpHlJ9ERf5s+34PJ
+	7/tjctoWnH8bv8lCHmNDAXRY2UiIbzA=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-358-_DUh8k_xP12NqIxiSrPoGA-1; Wed, 2 Dec 2026 09:06:42 +0000
+X-MC-Unique: _DUh8k_xP12NqIxiSrPoGA-1
+X-Mimecast-MFC-AGG-ID: _DUh8k_xP12NqIxiSrPoGA_1796202401
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4cdb04d7ecaso89500f8f.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:06:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796202401; x=1796807201; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=58+0OR09zcy3kXqZHHhq3ZZaT6fRes2GGWeXUfu+EJ4=;
+        b=YxZ6vMLj4UZfijm1tf6SSFdpBZaJMtqK9Hn620geCvPIyEwRenDzZ+PXE2oeLFAz87
+         ofLT8GQVmfN4wpWEY11gfk09FXxwIf7PHUJBE8IhbMjTWAjoYgPzb4ucG1hAjj22Y+1G
+         CiIxRlHacdFPH+H4Db4I/KpuO8i3EZKmXiqbYb9FPIev+F0sc99pbbbO8CRqHHkw39WX
+         0ny49Pfy5e9mVR2PJaEuXdGCavEQhXXK46zK7r1OKpB5vja+9m2hn5mfTuco+aMT9uNN
+         nvJXEZE0PHH/Ko8fUxy1onOZi/oRnkFv0kkuG1mPlq4Ydb/yIAM8o/32f/0vPaBfXIRR
+         5a6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202360; x=1796807160;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a7IkbaY1MzuoLs48Ox52e/gAVxDNbxJZUm0r16H2qic=;
-        b=nK9+gDlxzjKZGqoQ9KBjaZPPaKtymm8oHI8HOdaqO9QthkmORFucua/9fAo2yxuYTZ
-         CZ4FnK3N4G50wOz8IR6Zv16B40yHxWlj2UHBEYYbVLdUlHCPF1/c+tzDczgQJGjLIcbS
-         dh4SIAsuAZXcPc9llVPNvSWGAFzzBLuneam/UAwN92mnEEAy805d1/rld0DtDnQaKc1J
-         Kovb7GFtQ6bTb2dmP7eS8D/4C8ADubpFkuvBL52axEMc+Q1cADfTgHP8kmfepzj97Onk
-         Sn1C3wJV0JUb6i9x9+JBA+eapFs2JGV1ytt+9X3hGIntMZaoNhSuI+9ayEl7jfcYy1K4
-         +E/w==
-X-Gm-Message-State: APuU4Z9SlU8f/uxWZJ3KkuPQ6aIuMs9IkBp/JLBfxbd1ysqkN/uyiMXC
-	Q23MHCqSsbRwR9kR8OwCBsH5F3v5um7Vj7Ovp+rGLimzbmeGMUjNgdAGZopC3zPbRSyvc4TmU0j
-	BLTtBffmmh1stZu4DAmpZjXASkz0NQazDCsLiigPHXOk6/KaLIRU+mQO4RVGJQoZyV7x9VHl5jk
-	/u9bJSgcLj
-X-Gm-Gg: AZFdTZeOZf6wHC3/20g0C07khSM7HIEiqx250eYJYvc6AV6O9Dy1+3x7+SNSlGfvDmo
-	G6N5Erh4N47e1Me6HKNU5pa/LOqVQEGvV17oBcGGntnZj22pJD2DlYQ/0ITCIBP8wUNVvV+lSda
-	u8AZ8WZLzlhJQQmVYjO2VwyjdgguCPA0BIeRlKs9G/vA9AqYCV+J584WlhzBXCNSYuiaGfFdvIT
-	JKKceAQMt9L/GS+PTVmijh2TeNqK/KCmoD0kTIgkc9Kwv8n7bZnXajdijDbTlKBisfqCPyMdzw/
-	ED/dc+PDQEc9RboAf4GrlX3fojH010uizKdd0IvySnuts0cZJ1wfcCWDelDakv09VC1YNS0eEkJ
-	I3NZ6pGJfVgeDkJLpEmP5CQLb2vxiBj4+SvulBOoOOcyvTnN8AUaNb/wNp/BHVXL0Ue9ubhq1Pb
-	r7UK3+RmL8e+eqUdGT6YYN+DMK+KzITM5KEN0m2J/DBZJ2Ft75CD2FGcC8lVeAWWmyrANzT6pk
-X-Received: by 2002:a05:600c:3511:b0:4ba:73f:ef5 with SMTP id 5b1f17b1804b1-4bb88828304mr837139665e9.34.1796202360652;
-        Wed, 02 Dec 2026 01:06:00 -0800 (PST)
-X-Received: by 2002:a05:600c:3511:b0:4ba:73f:ef5 with SMTP id 5b1f17b1804b1-4bb88828304mr837139235e9.34.1796202360291;
-        Wed, 02 Dec 2026 01:06:00 -0800 (PST)
-Received: from t-14 (2a01cb000883230047e89f5bb6ff8494.ipv6.abo.wanadoo.fr. [2a01:cb00:883:2300:47e8:9f5b:b6ff:8494])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8526cbd0sm1436865415e9.0.2026.12.02.01.05.59
+        d=1e100.net; s=20260707; t=1796202401; x=1796807201;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=58+0OR09zcy3kXqZHHhq3ZZaT6fRes2GGWeXUfu+EJ4=;
+        b=sziw4ctiGa80WHHgTRgQGDZKkUKtDpwdOQBp8Ou592GxnUdfm8v7fy7WAejB43L4An
+         rTDr6AM8xT02s26q6Z5YrOBRs5OPnWCd/Hd0pUbqBj79eGmIjaIj2Y9+2BWfXelvb+rM
+         DPp5PamABRkkhbEqBumxxyVqdDje6snRfaeMLLf95WBGvzTq1vCN0ms0eT4gm0QIXemz
+         ohdcI2w+imWm9FO4JJJz9NCk3CtLubxHgOA0mK3XkZxUD6iSPTsPapr1PIEUh2GQRTf2
+         VzYr0eGji2QCuRl+ldRxt9sZhhYebvWsgGIx3uOg5QTWBroABvc3VT5TSQYZJEtxL8FR
+         7HVw==
+X-Forwarded-Encrypted: i=1; AL+hErGhtgjGIt51aTC22B7DA8K4YKu/4ey5ux/wkOU8GusPb42m8c29PaH+e9D1AMwiJPqxNHqz0AY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+t/YaT3RVi5WKfLJioDx7z5fYe9y0Ae92Kfh44bwUsTQNG25g+
+	26PBd4WVapM68v7QHGSz/tGc3Z9SFrb0eYxDbrDk2ii6xVxd72gMEAkPzKouuabx61N4LVOPhOE
+	1+eaptcS33Uej/GEaMI3nK4i1YC2RgglVdNVCjuQSHTwwHC+zPiti/UNqTg==
+X-Gm-Gg: AZFdTZdGS+RqTW3ZdFehPhWoVsviHlhsSHoVpJccIKH0LBlYtuon5QL2QyBi9kALTWx
+	yLvNYvPPxmPlJVzj7fgNk5sc5sVtR+DPu8JEpMrcMCI4t87LnStv2aM5B4doy0xvOXtq/mtu15D
+	yhet0Yxav5hZQv7AOA0uoIGCIiN4TtzjLmpOh0dqp8SXMR6rGysoCreuo7/k1lID3a1069ZVBeP
+	Aq9FP8Mdybqi10ZLJZExrjGyhNgZv/3NvCLNPyMgWRy2G62jRCKdqMOLPBplJ9/m3B5PtXYOVtl
+	54lRDdHtMOYOyd3KkOSZZBhkG6tPhrC+5Hqp8QWmjiIenrjrtpvG5A9whtvf4J44fNzfQIIeWDd
+	FPmTS8Atus+95gO/INXKT+RN9QKqZYijbn6dPexmiTV3Ui3bIj3aLhMRU7PRlVL8fABrm+wbNHm
+	gHhiduFDcQhWhhuA==
+X-Received: by 2002:a05:6000:402b:b0:4a4:f86e:d97 with SMTP id ffacd0b85a97d-4abaa976a91mr73060544f8f.1.1796202400921;
+        Wed, 02 Dec 2026 01:06:40 -0800 (PST)
+X-Received: by 2002:a05:6000:402b:b0:4a4:f86e:d97 with SMTP id ffacd0b85a97d-4abaa976a91mr73060509f8f.1.1796202400337;
+        Wed, 02 Dec 2026 01:06:40 -0800 (PST)
+Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b2c9sm78356058f8f.31.2026.12.02.01.06.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:05:59 -0800 (PST)
-From: Fabrice Derepas <fabrice.derepas@canonical.com>
-To: netdev@vger.kernel.org
-Cc: Fabrice Derepas <fabrice.derepas@canonical.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] af_key: validate the second sockaddr length in parse_sockaddr_pair()
-Date: Wed,  2 Dec 2026 10:05:50 +0100
-Message-ID: <20261202090552.3525772-1-fabrice.derepas@canonical.com>
-X-Mailer: git-send-email 2.53.0
+        Wed, 02 Dec 2026 01:06:39 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:06:33 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Bilal Hashim <AeeSec@126.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	Eugenio Perez <eperezma@redhat.com>, phind.uet@gmail.com, kvm@vger.kernel.org, 
+	virtualization@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vhost/vsock: wait for RCU grace period before
+ rehashing CID
+Message-ID: <aw_ahizdIqG-a7dt@sgarzare-redhat>
+References: <179602872770.13688.17108715679213800277@126.com>
+ <aw7fDHS1lUMOlvb2@sgarzare-redhat>
+ <179614298864.2872.3567081270371906851@126.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -112,130 +120,99 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <179614298864.2872.3567081270371906851@126.com>
 
-parse_sockaddr_pair() first checks that the extension is large enough to
-hold two sockaddrs of the first sockaddr's family:
+On Wed, Dec 02, 2026 at 12:36:28AM +0800, Bilal Hashim wrote:
+>In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
+>assigned, hash_del_rcu(&vsock->hash) is immediately followed by
+>hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
+>waiting for an RCU grace period.
+>
+>Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
+>its next pointer while concurrent RCU readers in vhost_vsock_get()
+>(called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
+>vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
+>This can cause RCU readers to:
+>- jump to another hash bucket or terminate early, missing unrelated active
+>  vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
+>  to reset healthy connections or vhost_transport_send_pkt() to return
+>  -ENODEV); or
+>- loop indefinitely inside an RCU read-side critical section (RCU stall /
+>  soft lockup) when two instances in the same bucket are repeatedly
+>  rehashed via VHOST_VSOCK_SET_GUEST_CID.
+>
+>Fix this by returning early when the CID is unchanged and calling
 
-	if (ext_len < 2 || ext_len < pfkey_sockaddr_pair_size(sa->sa_family))
-		return -EINVAL;
+Is this another optimization to be fixed in another patch?
 
-It then extracts the first address, derives socklen from the first
-family, and extracts a second address at offset socklen. The second
-pfkey_sockaddr_extract() decides how many bytes to copy from the second
-sockaddr's own sa_family field, which is independent attacker-controlled
-data, and it copies the address before the caller's "!= af" family-match
-check runs. When the first family is AF_INET (socklen 16, guard 32) and
-the second sockaddr declares AF_INET6, the sin6_addr copy reads bytes
-[24, 40) of the extension, 8 bytes past the 32-byte region the length
-guard validated, before the family mismatch is detected and -EINVAL
-returned.
+I mean why this 2 changes should be in a single patch?
 
-On the PF_KEY message path those 8 bytes lie inside the skb head
-allocation that holds the message. On the setsockopt path the policy is
-an exact-size kmalloc() copy of the user buffer, so when the sockaddr
-pair is the last item in the policy, the read runs 8 bytes past the end
-of that object. The copied bytes are dropped with the policy on the
--EINVAL return; nothing is written out of bounds or returned to user
-space.
+Also, this maybe can be combined when we check `other`, I mean something 
+like this:
 
-The read is reachable from PF_KEY SADB_X_SPDADD (a tunnel-mode
-ipsecrequest, via parse_ipsecrequest()), from setsockopt(IP_IPSEC_POLICY
-/ IPV6_IPSEC_POLICY) via xfrm_user_policy() -> pfkey_compile_policy(),
-and from the MIGRATE path (CONFIG_NET_KEY_MIGRATE). Each requires
-CAP_NET_ADMIN in the socket netns' user namespace, which an unprivileged
-process can obtain by unshare(CLONE_NEWUSER|CLONE_NEWNET).
+	mutex_lock(&vhost_vsock_mutex);
+	other = vhost_vsock_get(guest_cid, vsock->net);
+	if (other) {
+                 int ret = other == vsock ? 0 : -EADDRINUSE;
 
-Validate that the extension also covers the second sockaddr's declared
-family before extracting it, so the second read never exceeds the length
-that was checked. Messages whose two families match are unaffected (the
-added bound equals the existing pair-size guard); a mismatched, larger
-second family is now rejected before the copy instead of after it.
+                 mutex_unlock(&vhost_vsock_mutex);
+                 return ret;
+         }
 
-Found with AWP (https://github.com/canonical/awp).
+But again, this should go in another patch IMHO.
 
-Fixes: 5f95ac9111f7 ("key: Share common code path to extract address from sockaddr{}.")
-Signed-off-by: Fabrice Derepas <fabrice.derepas@canonical.com>
----
+>synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
+>and re-inserting into vhost_vsock_hash.
+>
+>Found by manual code inspection.
 
-This was first sent to security@kernel.org, who asked me to post it to
-netdev directly, given the limited impact and PF_KEY being deprecated
-and disabled by default upstream. It is an 8-byte out-of-bounds read,
-reachable by an unprivileged user through a user+network namespace. As
-far as I can tell it has no effect beyond the read itself (no write,
-nothing returned to user space), so I consider this a hardening fix.
+Since you just ignored me on v1:
 
-Testing (real kernel runs, v7.4-rc4 b6a9fa34ce41, x86_64 defconfig +
-CONFIG_KASAN=y/KASAN_INLINE + CONFIG_NET_KEY=y + CONFIG_IPV6=y +
-CONFIG_USER_NS=y, booted under QEMU/TCG):
-  - A KUnit case calling parse_sockaddr_pair() with a 32-byte kmalloc
-    object (first sockaddr AF_INET, second AF_INET6) gives, unpatched:
-      BUG: KASAN: slab-out-of-bounds in parse_sockaddr_pair
-      Read of size 16 ... located 24 bytes inside of ... kmalloc-32
-    i.e. the sin6_addr copy reads [24,40), 8 bytes past the object.
-    Patched: the case returns -EINVAL with no KASAN report.
-  - Reachability: an unprivileged process (uid 1000) that does
-    unshare(CLONE_NEWUSER|CLONE_NEWNET) reaches the second extract with
-    an INET-then-INET6 pair both via a PF_KEY SADB_X_SPDADD tunnel
-    ipsecrequest and via setsockopt(IPV6_IPSEC_POLICY) (xfrm_user_policy
-    -> pfkey_compile_policy -> parse_ipsecrequests ->
-    parse_ipsecrequest); a temporary trace printk confirmed both. The
-    pair is rejected with -EINVAL after the copy on every path, and a
-    valid AF_INET/AF_INET tunnel policy is accepted before and after
-    the patch.
+mmm, really, it seems related to 
+https://lore.kernel.org/all/sashiko-outbox-222286@kernel.org/
+no?
 
-What KASAN did and did not show: the only KASAN report is the KUnit case
-above (a tightly sized 32-byte object). Neither live syscall path
-produced one. On the PF_KEY sendmsg path that is expected: the 8 bytes
-are inside the skb head allocation, which KASAN does not flag. On the
-setsockopt path memdup_sockptr() makes an exact-size copy (64 bytes in
-my test), so, from reading the source, the copy runs 8 bytes past that
-object. 20000 such calls gave no report, but they ran after the KUnit
-report in the same boot, which had already consumed KASAN's one-shot
-report (kasan_multi_shot was not set), so that run neither confirms nor
-refutes KASAN visibility on this path. The read past the allocation is
-therefore observed for the KUnit case only, and inferred from the
-source for setsockopt.
+>
+>Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: Bilal Hashim <AeeSec@126.com>
+>---
+>Changes in v2:
+>- Drop READ_ONCE()/WRITE_ONCE() changes on vsock->guest_cid, which are
+>  already addressed separately by Nguyen's patch (thanks to Stefano
+>  Garzarella for pointing this out).
+>- Update Fixes: tag to 834e772c8db0 ("vhost/vsock: fix use-after-free in
+>  network stack callers"), which introduced vhost_vsock_hash.
+>---
+> drivers/vhost/vsock.c | 9 ++++++++-
+> 1 file changed, 8 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+>index 88a3103..622b9cc 100644
+>--- a/drivers/vhost/vsock.c
+>+++ b/drivers/vhost/vsock.c
+>@@ -856,8 +856,15 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+> 		return -EADDRINUSE;
+> 	}
+>
+>-	if (vsock->guest_cid)
+>+	if (vsock->guest_cid == guest_cid) {
+>+		mutex_unlock(&vhost_vsock_mutex);
+>+		return 0;
+>+	}
+>+
+>+	if (vsock->guest_cid) {
+> 		hash_del_rcu(&vsock->hash);
+>+		synchronize_rcu();
 
-The read has no further effect: the copied bytes land in daddr, which is
-discarded when the containing xfrm_policy is destroyed on the -EINVAL
-return.
+We have vhost_vsock_mutex held here, is this okay?
 
-Note that PF_KEY was marked deprecated in commit 6b3b6e59c4f8 ("pfkey:
-Deprecate pfkey") with removal planned for 2027; the code is still built
-and reachable where CONFIG_NET_KEY is enabled (common in distros).
+Stefano
 
-The C reproducer and the KUnit harness are available on request.
-
- net/key/af_key.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/net/key/af_key.c b/net/key/af_key.c
-index d215b33b7..ef2c360e6 100644
---- a/net/key/af_key.c
-+++ b/net/key/af_key.c
-@@ -2491,6 +2491,7 @@ static int parse_sockaddr_pair(struct sockaddr *sa, int ext_len,
- 			       xfrm_address_t *saddr, xfrm_address_t *daddr,
- 			       u16 *family)
- {
-+	struct sockaddr *sa2;
- 	int af, socklen;
- 
- 	if (ext_len < 2 || ext_len < pfkey_sockaddr_pair_size(sa->sa_family))
-@@ -2501,8 +2502,10 @@ static int parse_sockaddr_pair(struct sockaddr *sa, int ext_len,
- 		return -EINVAL;
- 
- 	socklen = pfkey_sockaddr_len(af);
--	if (pfkey_sockaddr_extract((struct sockaddr *) (((u8 *)sa) + socklen),
--				   daddr) != af)
-+	sa2 = (struct sockaddr *)(((u8 *)sa) + socklen);
-+	if (ext_len < socklen + pfkey_sockaddr_len(sa2->sa_family))
-+		return -EINVAL;
-+	if (pfkey_sockaddr_extract(sa2, daddr) != af)
- 		return -EINVAL;
- 
- 	*family = af;
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
--- 
-2.53.0
+>+	}
+>
+> 	vsock->guest_cid = guest_cid;
+> 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+>
