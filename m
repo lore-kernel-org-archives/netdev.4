@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.21
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796205607;
-	b=3J8y5mVFVtjbosKnqrBp6uRNRyK8Lu38vYvRGpVgG7zcIqLW0izROCyMzYscEFwXUNCJ
-	 HaThlmDd0oYXGusZ1GYMbKJvqN6jw34cSa5+AHMevhwZ6739naW5JCOMRB7KmR2SkKdDs
-	 DleqkIZ9G1QrX6G+l30WshtLYj3xLfsc+jPbm2ntl779MSkXcEIB/HZk7Gzcl6VnPtZfr
-	 EJoAdNbOPm5o5exuv8SAk/QmSuC5bHoG6WgoBNtb4gQDghcyRZ6IZeEW+FTEz72mXmElq
-	 svIRuR1IU4lrSQncXe0Ho5dgFFdrmi0EAxR4xuoCSokW+3KuEPONSOqw/MkA+S9Uceg==
+	t=1796205904;
+	b=A3v2p7QlEL2A5J6qFGWdh6LEDaKaHx9h8zEUOFsUVhpu49UOcHR9biz7ddvjtjXoRqtN
+	 f+YacSGIAUh84y33R1WgV0Y0X2j4o68Hyw0Zrnq3X/pydyHW8son1G5JEqCwYKJHKGpSi
+	 bf3k758QEnPE/ELJ7pI8EuhG9y5rPTpRg2zB4Hkxafz6NwTb0lQpny8myit8ucULrWlTL
+	 05EZN7S3Ik0eI0eZSNJWZphWn+EPzSWgzSIdLmXEC+zBfmcjA9R0wpDAAjHH6AMvd6jBt
+	 zCaazYRUUUGcLHn9PYO+M2ARI6JEWc/Tc5JffPt+LclT8wAP+ENfMUCeph2Fxfbu3Xw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205607;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+1yJKXfIDwLvP1UBsYWc5y+URSlR79b80PTrPUP/Mu0=;
-	b=vKjZ/SIViULO80cuFjuwN6eGOD0WnfSUpDfGkbyr6cdjZr6Ble3oq2mAYT0spYztc5Vh
-	 12rUhz5a/s1l7kWsUcPqvpCMjbXBHU2DzxD2CAszHGJxIq1ylj26yGzMZymTEKXh7unV6
-	 ht67V6Jawein5Hu2iyKEKvFCXuGeae2PIvS9xjXL+kiRLGH3xj9FERF125BG8LkxG5DRt
-	 JpOvpx4dxmS02pWi4ocEXkMAcOTqpOmU8st/3nK1Gkl/HJlmQSFirHlDDzk7Iv2IZse8i
-	 EpRgQysocwsWvTAMuYTWk/IwaXZ2+cbf42DZ4dbo0OExCNShPRB8Y8bIlZpq8Zuj+Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205904;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LtqBgTuKFHVEF9FXWJ8XJuCrn2/s2gsFkY2sFghHgKg=;
+	b=vvnbJqoHxL/artS0TAkAK14ERdqIYVKO353rHmxy9+PjfrxxCWp3HghGlH+sOpb6SyXk
+	 +uaByRLKUMwMx9tOs6rS2wLDOdtMQlf2YgSjh7ce+Q2zuYvPj0aTbnRG4+kp5vVN04yp9
+	 JlvC+gX/PY6jebqMOAstg7tDHNIZJj5UugGhVcQTcoNS1SauT/AHFfdsxQOCaNw8UUwnM
+	 IApk1IcXwJ64G922rZXheLTUcyCK5HVpsjf+3RbPpJMpdEWbdnVEEzHa6JXL8N8tCTKKf
+	 6muTbcA8HIKc5rBghxKryElppfzKPwY4tMrRZcdCJZqmQelpzrNVVxIavCpwV6dYhxA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azfhX7W0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KCwLPQs5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.21
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012021.outbound.protection.outlook.com [40.93.195.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164D9606A32D
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 10:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C690E606A32E
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 10:05:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C690E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azfhX7W0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796205606;
-	b=gqd/bNGVdg6BqK8BaiwC81DCOHWakP2swOCULLu10lZYXt5EZ9c6MQmv2XiyCJQ6GZqG
-	 Nfv0y/j8vvFt2Wu3Nf55d45Ekn0veyX+9z7sjqPY0+aBHJx7VMpkZ6Vs+woym5AsOxJY1
-	 DgiwzbMXkv1q+mKWJj8+0CGbbRiNO9678gHgV1xHLMLeXM6oirPfhjWeAqyM/eI74PCYw
-	 INi4FRRRKWzA9oVryKrUtllc1SLieVDDjvAexJ0NddoCRJbsktb21OVMsjAb/d4Z1/4qb
-	 3Q7vYYvg7EOeZNbrxjSGwOIn+blSX8eA6Xm+VGox649xgyi3uzNPEbrmGF769HZkXZA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796205606;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+1yJKXfIDwLvP1UBsYWc5y+URSlR79b80PTrPUP/Mu0=;
-	b=g8rjpUmHC/xM1P4HogcCAzJ4Cs+hgc9Zl7EKm8Ioa2nQFDOf53mBuRMwrTIcgFzDDB5A
-	 +wE2IKvtY3kiNcfEZU0ohKIzyFU9Pyp9erv9iWpv3pE3fvZaiwk/fW5+qmw/LGnzccGHr
-	 EQfeUGx2yyvxldrZ5xQJct7d+BS1IVP/3Wq9un+ywNNxY9KomjMecOqh120NW3svLzhGP
-	 eAjxy2kaBj5aAIQdpZATURkYzMuwH/9Xu5GxTcgYoa84TaFSYPdDl5VPLKNOdeDu6YkMO
-	 7SBk56oWo/YD3Ns+8b2ZRx2V3c5XESDdT7Jshhno3eStWdT0s7dsTEVP7S5XFlErE5A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B5E8D1F00899;
-	Wed,  2 Dec 2026 09:59:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205606;
-	bh=+1yJKXfIDwLvP1UBsYWc5y+URSlR79b80PTrPUP/Mu0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=azfhX7W0ui+351SUThKzju8e77J37xi0Y0IqxdW2mXnNwcCfOTo5jPipnhhhjZ28e
-	 psA7bDHmy4GECpmD9RRBXMnyxTwRiLsK5/j/sK4bPerSOEWDIEprGfwHRooHTC2Hyw
-	 0qWUqyt9x4MCeKkt/rl54GhRRzP+8vducUv4S/NWprepITqeTFhWh63HvptBiaU2kx
-	 DpyKXm0T5/fjvVn+IdMzMRieWBZnHdM/pl72s9YjvW6aHpR+kXDDHVj5BhuYPEMmJj
-	 YFOVVfABFHmZnKPM3t/uPFQ0z8geVPDu0OX0EbNU94WNrK4vB4QAd8N+RkgjQmAUkl
-	 M7x8UvitPXh8A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 172584F364;
-	Wed,  2 Dec 2026 09:59:45 +0000 (UTC)
-From: Amir Hosseini via B4 Relay <devnull+me.amir.fyi@kernel.org>
-Date: Wed, 02 Dec 2026 09:59:43 +0000
-Subject: [PATCH v2] mm/mm_init: don't shrink large system hash tables below
- low_limit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KCwLPQs5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VIuo83nNN0881yLS7aJ+WZ4u9yuPsu0I7ymqVjLhIizNImL87F+7d8IzsgzMg7HOdAIHjE4K+IMDjcmTn+IBiNBAhUi/42Ja8gntLYr8LIIVTxVavSBta/BPIWJj7+TdkmJ2WPqiuPd+bidiSP6+R5LV9Xo78O0BaZNCODNfSbxpPbXVa3BXq0g8Qpn/7jUX9AXxl7QVIl+iPPEjRhybr2gCklGyoBjCOY/7fuoALLrPEMwOZ/vvBvVzs5CDpQu928qfOgc8V3qAClhynBm1oHF+AvuqsGlYw5uvaiNSdGzoo3y3yRPGeHBUnvRZxfG4BPaWNXROdnblm8lp2nyYdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LtqBgTuKFHVEF9FXWJ8XJuCrn2/s2gsFkY2sFghHgKg=;
+ b=ACPDpendqQc0WoerlFnh+CkWwf6LIOP6HkI33NZ5WM+pICSeMArenxKmU0vvwSbdlrAfZ9JuKXnZeqQmPn+/dmBvGpcrQcPXKX7NIkUZ8RvDtmvsRofY4seJPbo0d+1r+pD1B0FHpk18fCNmQUpsfj1HmpEehKa0GRv0aSe4QN2pmacn5nCpyqfsglyXrGQm8O5VtvTDIxvGjm+ay77HVEiON1LyXmxF7wkFvsB4tz2+F/SXFODxi4DCcF3IuUtsxrlmW7YDOJ/JeOCK/c2dNOz76UCM0w8ncHO6hNSfhl7sIAJuoewVJQFK1H1Iq/xtsdxvPpBcAC89NdrfOQ1dPQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LtqBgTuKFHVEF9FXWJ8XJuCrn2/s2gsFkY2sFghHgKg=;
+ b=KCwLPQs5eQxEP89gX4y4LmwzYxwHSxlffCM2HLXhMVV1QwqAVxG7VCMJNMsra+7MSOamH1b8Ctg7sNcsbr2JswOS1ivLJi0c70ICWWT1UmLiJsZNZ2ZDL7kuak4VM2peaveyI/wqn2eqSYhKaZOKbp+tL9arFPRweyiiASgaCBYd9UUZAI7vKpzX414cxUZLBcYzkjkLugzEiU2xbwvmXFG9n9ec762YG5LPT0lszQMCWNYY9Nvq7e3FVr0uSvWqr2ZOQFN45hIzOIC171t7zVGJNlKgb6BgDy13dqCuOOXR/g+Stt9Gto30QargwokkRCzetMdyKeAAULAWjsmtZg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by CY5PR12MB6036.namprd12.prod.outlook.com (2603:10b6:930:2c::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 10:05:00 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 10:04:59 +0000
+Date: Wed, 2 Dec 2026 12:04:50 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: David Ahern <dsahern@kernel.org>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+	horms@kernel.org
+Subject: Re: [PATCH net-next 0/2] ipv6: remove dst_ops gc handler
+Message-ID: <20261202100450.GA2543004@shredder>
+References: <20261202015529.7846-1-dsahern@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202015529.7846-1-dsahern@kernel.org>
+X-ClientProxiedBy: TL0P290CA0004.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::17) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,130 +96,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-mm-hash-low-limit-v2-1-44a8d2426acd@amir.fyi>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7RjaGtu48h6GxViKHUOBtIgSw
- t0tuHf5kvffXyC5yC7BpVgguokT910GeSjAeuoeDrnODLKUZyGkwhDQU/LY9m9sOfCISpOik7b
- a1gLyboiu4c/evFU/Tq/709lxC22G5zT2cd5PJ7F5//qTQIGGTKmIDFldXilwPDYzQ7Wu6xcii
- i5TwwAAAA==
-X-Change-ID: 20261123-mm-hash-low-limit-37a3a47c7cd1
-To: Mike Rapoport <rppt@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Eric Dumazet <edumazet@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, 
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>, 
- Christian Brauner <brauner@kernel.org>, Muchun Song <muchun.song@linux.dev>, 
- linux-mm@kvack.org, netdev@vger.kernel.org, Amir Hosseini <me@amir.fyi>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796205584; l=3981;
- i=me@amir.fyi; s=archbox; h=from:subject:message-id;
- bh=uROSNLpJ4djfqpCSO7dXIrwm4BjpZrlrzBkvx41N+No=;
- b=ZYr0DN3qsJQbCXdSGxKI8mqsvU8Mdx451F96WFUaUzg9l+2QxH0voqli0VllO78ZhFTnxq1w+
- r4TDagPQByGBIQFbtsWXzXPP2QWPV+4OxSXGdrt6RVcA4pbVkL595Z9
-X-Developer-Key: i=me@amir.fyi; a=ed25519;
- pk=YmuzvXl0k+J8pTqIG0kjwtCeJ1ggyIgBHm2jFmzNbeU=
-X-Endpoint-Received: by B4 Relay for me@amir.fyi/archbox with auth_id=1620
-X-Original-From: Amir Hosseini <me@amir.fyi>
-Reply-To: me@amir.fyi
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|CY5PR12MB6036:EE_
+X-MS-Office365-Filtering-Correlation-Id: 03529864-fbc1-4621-fef5-08df505bb960
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|18002099003|261009223027099003|22082099003|10067099003|56012099006|261026121527099003|261028144727099003|261026140227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	uWhMLJr25SdaocU9daArC/UziAvwkGJn2T76azz0woz/BFWZn1FGAuUgXb3xSQq+WLSkgP5OXRugfNaD/+db0tMmOx6QZwcRBFAvDyHdLa1v/09VbB02pjz12pYAwHfZ4mpnK5nklu92qHicyvO9s6rIOTvhJ7iRnND9HfqLKVXcw1nFWkp9/aeXjuc2OK910ZbIvIucwJyE31dAitFYDj3BmQKLqHXwLsI7MHFScxm73NGug9EC6SJlPLee1qW3rXollAUymXcejJYKEejbrLd43rZKQxDh8CrzeRHJOzsxUhyhcQi1jOEewL5xxvBnRu693/ChK/7sEc0OaWRZKcrRCTw8S0G0IcltjdErsyJZCwWubt5p6SW91nsavFsXdQRYM5xPqOqX2z0IVL6ENd42TA0rs3bxZzzzl8VPcD0URBTkYN0A2Ekiek083V3jo+mwGxCO8ta/a8B2IMnyxxr9mIpo5gnVjn/bM8A69UOb5dX1gvjH7LTt98hce6YgPtvtuKmP0A1JtJppS7fyugjfVblKVcU8YBkiTUjIOw8sME96xKdCCGdlIUMhB3wm81bBCAbuK/Ur7jaINKT99kSl8W3LtlT4Yrj+fXtai/1vNW9EhaGVsbAePP2+SogeTeyFnJKNpVFtAXj0TweEaY0GqMHkwVQHTRumVmslGB4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(18002099003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?xaQenYJSrHC036OhQv2hl7TwFkFYYds2oHGJSsI56xJfOtJnKHbkOypOIhPy?=
+ =?us-ascii?Q?id0xNGoDYwS8q3zOZK85L+W0yrmn3e+afIUxgD1mpDgwU1ch3aaHd5eVX1Us?=
+ =?us-ascii?Q?NBkqQK2ca4QaZ8FZkEdGEtOs6MAElLnVzFM+xIvKIkpzTBwdtZ9Z9LI5qw5+?=
+ =?us-ascii?Q?mSB1U6wMDNDQ80aKB4fW2UTnIH58bILmgyWIBQUY4cWpQuYxxAQf7jSTVtNy?=
+ =?us-ascii?Q?9c0KUH2TNiiBV/a4QHF7Psg/JucvHpJnRd9AR8fSfZPWPk5coRZHjn61wDLI?=
+ =?us-ascii?Q?vhoIXkGhQlMWmQ/DbYu6LQE5qo/NOKlvy/JidozYPZ3CNPGWsgPRwM+i5R2r?=
+ =?us-ascii?Q?6esi72KsycQT/tBkY60CQKozBBfXmgVFkqA+mgh9LcOigWBynm4GAQvl3xYH?=
+ =?us-ascii?Q?NqBKt8Rm1dKd3Vsibgfy76L799uDMxcbiCyU+7LWYbCZlPEYex3LP6f7e9IZ?=
+ =?us-ascii?Q?OvpmvR9Pvr/PmZYEUtlxDWqRH+wL+sb8wO2SCiH/LrFt2hvgdjlbpmW6ns/s?=
+ =?us-ascii?Q?KzSRL2OHrCXGGsQlZeN/cjo2TCkaEAhi23s5u3UMfoyRoWB1X69mHmhh2Rsh?=
+ =?us-ascii?Q?LVgFukjQDOnJwfV8xmcw2xtyQSDBL7RifzVS92JBZ4Vg85FvbMlkGnu7Po4s?=
+ =?us-ascii?Q?h59wKktK7D9AYPM4JTtDvprA17aUm1bLQXgclrULrGgIhLxOj9DSVLn1yYqW?=
+ =?us-ascii?Q?95HsT9gX2+NfynFXOoRF5ttNi0tSRnFv3/AWA7eCBDqflcj7oXnot7+fk8Mj?=
+ =?us-ascii?Q?obs4TndocAHYfcYFx9wMBV0zpdXJpuuk/LejM7c7LHaUwTrqTUlMhoRUTFjV?=
+ =?us-ascii?Q?Kk9cJ5swR1PqSHvQ1M+GxR+sru3Wby/yTvSGCARfwuHcv/aqZyYHiL6dW3z1?=
+ =?us-ascii?Q?0DoWxmzqTxmv8MSGeNR17qtkFvNz1tTtKbnWZ8x7VW/u5CP+xmgkEPu4MqpU?=
+ =?us-ascii?Q?GCYpkhIwuSkXO/HhvJKtJkF39WQDfQiC3NfB4myQ9JBKppNXAkvzEv85i4Et?=
+ =?us-ascii?Q?IJ3oAoXXLf/bDR23j+sb7hcTjWHxfK8qy5adVa5QgsAhuwqDJbn/UJ6YpfLL?=
+ =?us-ascii?Q?HnouFZVYaBmK6VSD/N+twdB9JWa4rC/Pyr3EcWrbD+rbnlUxMsNzkpH/vndS?=
+ =?us-ascii?Q?ysFNpEo8g7J929/Nt0wF8gToL1vhuvx7hj1w6vVwzbvO4yoLH1Fof01Uc5ME?=
+ =?us-ascii?Q?HtyIuiBGNKv7a8urR2Nz1jjEdNEjXEM6URnKx4bFEVK887kabP+DyOTq5sjr?=
+ =?us-ascii?Q?Tw/zoYoc01a12SXdJQE4joZo8V9MUR3jup0w70Hpl+GzoMQXiBvELsGQlYK5?=
+ =?us-ascii?Q?PYyAshZtYW4eHvBygPavA5mj3NlzPk64YdcpncUNVXH8ywPsV/K/hpfvcdEs?=
+ =?us-ascii?Q?iEmPTDwndf/p3xvi4bb42cYmxuDoe6rzd58Og1QYWaAtnrPV7QcfiJ4JM4WG?=
+ =?us-ascii?Q?yoFjyltIBa9Jm54MLQqX6Fjpuroy3TjZWi2qG+q0Orx+8xLZsI6IMKMb9biJ?=
+ =?us-ascii?Q?wMNpKHO6iex9pENSI4hIqevydfUgd/T23QsHqgopwytu6/GfbNfVJ5zcGCnJ?=
+ =?us-ascii?Q?YE1PYvphFESx9DsV+BBT66Gq9fXlxIeYlalMSfy+OzIkNG/Aei9XHMtKlGrt?=
+ =?us-ascii?Q?rWVXNmZNPK/zOcD5kqiHadWbjP33A9kaGVNkKpCMtgCAy285wCVdfv2H8qPc?=
+ =?us-ascii?Q?vGVvHsLcMFM9SNgGRZ4s9udRhjouaA2k4WYYzNeTepWzOiFb?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 03529864-fbc1-4621-fef5-08df505bb960
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:04:59.5056
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dZVT0FZPsRDmlWhS5/K6XIn6AxaHTnc/wXCJJagfNP5mhFxP0KwL4E8U0bG6BFAayzCBGZd/mnDJRm/k2/+WjA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6036
 
-From: Amir Hosseini <me@amir.fyi>
+On Tue, Dec 01, 2026 at 06:55:21PM -0700, David Ahern wrote:
+> IPv6 is the only address family that still uses dst_ops->gc to
+> limit dst entries. ip6_dst_gc() runs from dst_alloc() whenever
+> the entry count exceeds gc_thresh. It never fails an allocation
+> (max_size is already INT_MAX); it only forces a fib6_run_gc()
+> pass. That pass can free expired exceptions and expired routes
+> on the FIB6 gc list. It cannot free uncached dsts, which are
+> held by sockets and skbs.
+> 
+> Remove the handler and rely on the structural limits that
+> already bound the dst count, the same way IPv4 does.
 
-alloc_large_system_hash() takes a low_limit, the smallest table the
-caller can work with. But when an allocation fails, it keeps halving
-the table and never looks at low_limit.
+You will need to repost this after Willem's patch [1] is in net-next
+since both submissions conflict.
 
-UDP and TCP both depend on that limit. Commit 31fe62b95866 ("mm: add a
-low limit to alloc_large_system_hash") added it for UDP and dropped
-UDP's own size check. So if the UDP table comes out too small, bind()
-to port 0 overflows a bitmap on the stack. TCP's table_perturb always
-uses its full size, and the first connect() writes past its end.
-
-This only happens when an allocation fails at boot, for example when
-most memory was reserved for HugeTLB pages. It's rare.
-
-Stop halving at low_limit. If the allocation still fails, the kernel
-panics with "Failed to allocate <name> hash table". It already does
-that when the smallest table it tries can't be allocated. A panic at
-boot is better than memory corruption later on.
-
-Callers that pass a low_limit of 0 see no change. The others now panic
-in this case, instead of getting a smaller table than they asked for.
-
-I tested this in a single node QEMU guest with KASAN, by making the UDP
-and table_perturb allocations fail. Without the patch, both tables
-shrank and KASAN reported out-of-bounds writes. With it, the boot stops
-with the panic.
-
-Fixes: 31fe62b95866 ("mm: add a low limit to alloc_large_system_hash")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Amir Hosseini <me@amir.fyi>
----
-For UDP I used a test-only hack that fails its allocation above order 0.
-The table ended up with 64 slots, and KASAN caught a stack-out-of-bounds
-write in udp_lib_lport_inuse(). For table_perturb, plain fail_page_alloc
-was enough. The table got halved and the kernel crashed on the first
-connect().
-
-table_perturb also has its own fix in net, which falls back to vmalloc
-[1]. Neither patch depends on the other.
-
-[1] https://lore.kernel.org/all/20261201-tcp-perturb-kvmalloc-v1-1-deee7c745fa3@amir.fyi/
----
-Changes in v2:
-- Only stop halving at low_limit, drop the vmalloc_huge() fallback (Mike)
-- Rewrite the changelog, rebase on v7.4-rc5
-- Link to v1: https://patch.msgid.link/20261123-mm-hash-low-limit-v1-1-8a803aa8ac70@amir.fyi
----
- mm/mm_init.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/mm/mm_init.c b/mm/mm_init.c
-index d99af80ec752..36031ba34709 100644
---- a/mm/mm_init.c
-+++ b/mm/mm_init.c
-@@ -2359,6 +2359,7 @@ void __init page_alloc_init_late(void)
-  * - it is assumed that the hash table must contain an exact power-of-2
-  *   quantity of entries
-  * - limit is the number of hash buckets, not the total allocation size
-+ * - the table is not shrunk below low_limit buckets when an allocation fails
-  */
- void *__init alloc_large_system_hash(const char *tablename,
- 				     unsigned long bucketsize,
-@@ -2371,7 +2372,7 @@ void *__init alloc_large_system_hash(const char *tablename,
- 				     unsigned long high_limit)
- {
- 	unsigned long long max = high_limit;
--	unsigned long log2qty, size;
-+	unsigned long log2qty, min_log2qty, size;
- 	void *table;
- 	gfp_t gfp_flags;
- 	bool virt;
-@@ -2420,6 +2421,7 @@ void *__init alloc_large_system_hash(const char *tablename,
- 		numentries = max;
- 
- 	log2qty = ilog2(numentries);
-+	min_log2qty = max(order_base_2(low_limit), 1);
- 
- 	gfp_flags = (flags & HASH_ZERO) ? GFP_ATOMIC | __GFP_ZERO : GFP_ATOMIC;
- 	do {
-@@ -2445,7 +2447,7 @@ void *__init alloc_large_system_hash(const char *tablename,
- 			table = alloc_pages_exact(size, gfp_flags);
- 			kmemleak_alloc(table, size, 1, gfp_flags);
- 		}
--	} while (!table && size > PAGE_SIZE && --log2qty);
-+	} while (!table && size > PAGE_SIZE && --log2qty >= min_log2qty);
- 
- 	if (!table)
- 		panic("Failed to allocate %s hash table\n", tablename);
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261123-mm-hash-low-limit-37a3a47c7cd1
-
-Best regards,
---  
-Amir Hosseini <me@amir.fyi>
-
-
+[1] https://lore.kernel.org/netdev/20261201015652.38202-1-willemb@google.com/
