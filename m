@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796190912;
-	b=AAQnJbHBTGzWXb3EnzI7tzRJIFXG+GAJ0f+7Xs8wxRwxpGQprMm6S1ZvOsL4JGCPXmHz
-	 O1x6L8pWa9v2+Bb/pBJHWPhapQTCYe5T5dRlWFikjzZgHZ7e8HbCgMOYmCA/NtLG9u7UI
-	 J7dlHXxD2wNTEoCyY97KYtr9GPN9rvRq1XRWv77zs3klpWvMHEVFv+9sa/i3XY45UWjDK
-	 t6Jmqa5QVzrgNlj4poCAk+7YehHTTqdltUqqZVTuRJfPv7SjiUYtKd1be4owjKY8WAy81
-	 Fi2lnYQ07uBhXVgFRIVtxwoPoL3P6EgXjUD9v1mHjGc9Q5e3nDoDc0E8ZIXlMZMk65g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190912;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796191680;
+	b=zgr/IJtVAZYdKdA/vBiKMSeL6+rDqvQ7HNFMaM/96tebcFiMwmGQ7x7hBdU1wqU4oCHR
+	 N9LJqVbqcnE4zcmQxBxQ6d9m3Hu75h/HGbFlFrRH64AEXkwtetc+v4y/PC+gK5OYn8/R8
+	 UvUHmyQbhfbvlMI1CWZ1liZ+IK1AnGuLqu0IfyVBmgqmoVNnp8xaHEOtIVFTjrTCkdN/G
+	 FI6HL4lr6YuHSlAvojxR30dwjrmCdNNZSxsCRMo84d07dCGYDEMyxDFmuS0+Q7FkkADqO
+	 3PQvMsoaxSYEwqvIyX+lxf73bcdaxKDCjlZrD569nP7bM9Pcnc5LlX/gWb5/LGZvBEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191680;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xaWh+xa5OJEVmFg3HUM19IquBmYyV14LJ9NKXNo6WAY=;
-	b=cIRYO5yW2d7wSej0YPE04vHLsIfQbmvDxn1eJrFSFP2/btKm9Eu2oKFv7TKG+R+7tSK0
-	 1Cpd7+4d8/mUk1t4TIpo7+h04wxV3oKOwr3iEXaDBbrIGRflBoC/cZrWnsqPKxda5zqwZ
-	 y+NkEa92Q0X71avvE5guwuVUsAvYm+wKk+Di3Y8W4spDRbgQhdi1E+QAsA07m02K7zBoU
-	 XAOWy7gHGxYCOGJElyJGs5SCO+ejxGGe+ZQGrhYYCIDmwu9qvJQ7RmMpvENnH22YPGbIg
-	 sPMTiAi3zRkjJFC7Sfl3cXgoMCQuNx8rJfR2qerwaGkc4F83iQPExaxKulW/TTjzEVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Y0cZaVhzHE157HwI02HB5SAotteDxM6C2ULM3SD6T7E=;
+	b=aSvOinruU7C2zcV5+IFIi/62Gjz3j0NBQgfoKCbDNqeCEJXarAle4CA033h9ahe9VXt/
+	 VR759NH3KG3k37z4JhJ26K4rnt089EFmtNVVmVtRn2MZkiKrcNW6s2YkXpyuwI/RBcF+5
+	 bpcsyW1VSPKxPWoWwPY+huPNIFtB5APaIZ3s5om6Zh/afEFKHObtMlONJe8rfCrB9KaE9
+	 om8qdCCeXohOmPqhzJAoPOm4DGnhQZIOBzA+5+J8kZY0cauRrezKqEN4lJbSlClKYJvFr
+	 DcM5WJo+8KqX7DNxBoiyUh79i/cHIMFJfahrC4r9VEcQStpu3SbP9sSg4ySDr6b8urA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XlQQzHZk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qJNi5Eot;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F4E606A32E
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 05:55:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F4E606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11AC606A329
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 06:07:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F11AC606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XlQQzHZk
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so14474507a12.0
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 21:55:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796190910; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JdlSvUGnDO9JptJAP8Fr21FmF7h5ZwAjrjMxKP3bs+4EqabTqWYT3XAqih1JXTWPdW
-         xw6bFLNETTh68fGg2FskqcZfVcEdTePigTqVB7HMI7gKoIoNZPa3ucxCAU/0lmetCNE3
-         hPKb747n+s752wBTX5N/ZRS9djkmctJWxDpOE43BBf1ROL1ytFSdh0x5kghzaSBhzt+Y
-         DTpYryw/WpGciYIbMCbo84D4CdA5Dvqp5SLu+IsbWpWhIodC79mfQiFdW7T+efodliGV
-         IuN42gIYYFsj/VQBudrjxOmqP5cb1x4sndxfMi24sAIbTeg+wg8ge8ApjpZAlU9mrLg9
-         ff5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xaWh+xa5OJEVmFg3HUM19IquBmYyV14LJ9NKXNo6WAY=;
-        fh=VGEoboJRFXfmadjQXq5qCl9r9H3bqlOIyqJH1HYZpKM=;
-        b=NIQSwtFk0tJ7O0MWWTXaH8xXuzsN1CBs41e9M/Wv90/Pa9xQehD1JLE2kGrBTxDOzO
-         ZhCOdxgJd5niLYzZY8LvISY6Rk7MuuvT83BAki3lK6bbb4xMoFBeJUzu0NmWpfSbDet4
-         lG7YBJhvdhi0JfSq70YSp36NJ+UEnSozlstawJhp9cSPTthOiy0k8sbWy2FsYi0BXp2L
-         31hvtNYDJ9mnHecGivgomx6WhhP0T1HFKLNadu4yB1s9Iac5j3yWHDcqEMCmypCWygBJ
-         Bi5XH8gMRlQLokm/cp7kC+T+pqtAPpDG5bMgGc/tZjLr+l9MWjqvvyYV1yyJMwNQFGv1
-         Qgug==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qJNi5Eot
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so117480395e9.2
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 22:07:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796190910; x=1796795710; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xaWh+xa5OJEVmFg3HUM19IquBmYyV14LJ9NKXNo6WAY=;
-        b=XlQQzHZkm0ebKrl2VtplF/L6MyHmlfax78PiaXy11okT/Tjdb8JVQtFYwLEiaWsUva
-         RSVKh3AS9L4FzIao3zEUaBgLG3vVEZLE7s2ccvQy0ctEo6vkwGtc2iJTDDE3VmO7E5Tf
-         HDGq7iUoe057P1DQhyLIGm2jSByUt2tAf0psziGLjZHiqR1BfBR82BL2V1rJSAi4IXzf
-         fAiIQPhVmQfgMyMICpXk8dlzhcx58eBZNOJorVA02iMdPgmnOZE+/Vc2pgIl1nFzS3xy
-         pv63B+2x27TtXVpvRutsLlXmA9LGAc3GzsyoVqsvxAePF0DzAMOelY8arEVbVa0sH5Xj
-         +i4Q==
+        d=gmail.com; s=20260707; t=1796191678; x=1796796478; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y0cZaVhzHE157HwI02HB5SAotteDxM6C2ULM3SD6T7E=;
+        b=qJNi5EotbYLqiTscihChQwXSNTzfYSKt5pH2oq2DFdbcWPr9P46lfUG6M182ix2xBM
+         vqAoC8Z/a49lEuhGo9TfZnYKgpqQLSaWPaZGybHUks8oVsroK1x5JjvlChDdYCnYCdi3
+         oikn4PCm/KYR1Ry8NB8m6bWqfyvAvRtc/fBZ4A+fQea6tGjwsZw2a7nJQERVkuoahf7M
+         DuK+67a5Zs6/Fn8DomNtsoNem5gFaF3iPbRXEGTtTiyU5fVH2w7bnJNWAZP+iNNww64p
+         3Hub/YdLk+8uPM4eHqmAwKkv7oglF6+t1YWJWJ6U3qwvK+ve1RTZZuAi5lXASDKLb9lY
+         miQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796190910; x=1796795710;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xaWh+xa5OJEVmFg3HUM19IquBmYyV14LJ9NKXNo6WAY=;
-        b=JLBe7yuUu+0rex97f3nDsEa+PxjG/TVULC+OofuubBaWuWfHWAPJ1rifAMrzsCfetJ
-         U+bFi3cbVlLPAZe3Qy7A7XYvlKYU5UBSi/53rzNBQBeqsddOWDJlPX9APpy7ezj9uXG1
-         ApDFRP6eMK1DxJ6EBhGItayWtFimxdUO2rhHykcwA9m5Y2Er+6ET2+iIj68CcFrlQ76h
-         480liuTTEPr8SNX4oZ+nqL9BVB0OFipRgLy8UMC+39v8IqJT10G2cpAu/QJpsK3P13ov
-         rfxTs98kf5/fuCeSEe/VsM4bd1o1TD2hIEK2MyIKo3nTyGt8dmXb9HttruoEyYnGgtqy
-         KzNw==
-X-Forwarded-Encrypted: i=1; AL+hErHt7swE7en04JaG3rRrSwNXM1McByruPOhl+TGxwO+Eo9wlhYNDpIsTrCoKsz/mytfGI02Yo2E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+R37NNQLZ+gFKSwqV5FkIiNWZV03z2O0N2lVfrlMF8khMLAGe
-	SP9rc+wAH8gxFnJBzsvql1ghJA0pB8SSLtMpoUBl6DGTZy5GYaQ99TXI1mim52Q0LgwxIFE034t
-	I1PkxNoUezKOyBSVHdlC+BB39pRDaL3o=
-X-Gm-Gg: AZFdTZfc9qbxqrq+lqc49Gx6V70Jw/5t8y8jtg84SaM2HNPA0+kFet3FbIpxCfO8vwO
-	ucmqa1zj9Gld1dcGhdzo6HBgDiDewSbyRG0QmmTbfd/R8gqzE+Zr3s7raCiBkFrNkr8kaOBrGAm
-	3iFz5opE5JJMS7xJ/06FqhZ69Y6Uf9HrcFRTwVdWWA8Pwkxb+8NZsjO/NH/EFfQ+OmNxt66wKNQ
-	TJxp2gfd2pcEaLXG9aEXRrl+0RuJsHPKK6XHWLWOCfgBDh/vE6dQGsZzwe7XHSI/9C/44QoDzTK
-	gBZdp3aMaOUD7h4ZdK4huTBf2jHsq3Kq3U+1sT+CvZzJll7MHiRVqtaqgJTQUyqBLxQL5VtUTaN
-	1W5WL/1qGF4SXWhrJTC+q1fGASXBvlm2kz+0xKretsJMAW9+NApKWEQwUyu50Gz6MFZ8UKA==
-X-Received: by 2002:a05:6402:b81:b0:6bb:1309:f0b6 with SMTP id
- 4fb4d7f45d1cf-6bb1309f175mr13729226a12.1.1796190910359; Tue, 01 Dec 2026
- 21:55:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796191678; x=1796796478;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y0cZaVhzHE157HwI02HB5SAotteDxM6C2ULM3SD6T7E=;
+        b=lyZcLYFjeWySaIqIz86+L4uocUmTcwEjU9wv2tLgIaLeYfRp/E9ihPs5H/GLgzxSF/
+         CkmgtZTUbUwNvJiqDNj4pedVCaVmSiAzpkBMWDd7iXyrsC5K9qMg6FG725N1T7WD9PGj
+         s9u5mgbFKok7u4fu8mcVOqJIhMBX9ZGyQTDyoRmgMKCByNOK4CmFnClMbJ6+2PYCTp9z
+         oC2Z2yXTRKyXklsUKBxO+KTB9e1F4jRvNxtUqOVash12PaaxKMH/fvh+AtCGHmqwdCdx
+         +iUjdZFQ2rnSsJWcjI6l3NCy3NpPHD9+6qqFLDp6NJk0IOuLs2L+Tj27mXGACexCyDDg
+         qiXg==
+X-Forwarded-Encrypted: i=1; AL+hErEG8U4meDiqCGYwpgGxpvGmU0m8uG31I7W72MlH3AKR7Pq9UmHRZls7i2um2fF2uFea9Ejurns=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8pv2E3xZqdQYy/Y6MQ19kn3tGTxFYGolpGo5fBPOYWSfhx3ZCI
+	RMxA4jaRrtEHgT9TWsfsV1dAsBmX8zAP9Q2vFc+fAGfnlcDODI7zHa18
+X-Gm-Gg: AZFdTZeyLJykFalcL3Agqp/B0KmeAyEK9IGQx62V4msRP1rSbYyEaRmvzKK8WijBM6X
+	SwOGGNjGlc5sX4cju03NEVu3kXY9gYJNb7DxVu7LNVzsZFAfdkYV9ZiBUjXY1F8WjE5a+pPXk3o
+	9fcAsRqAivVVDYYk4o35BYiYDcZwt7GcE7ji0XOxNAZ4TXgZlv/flRw7VmlLRgmesEaMXAHK/mY
+	alBOC0ofqy7L2tJglC1Fl+Ew673uezstBPGLevKPc6ZvjDsS5fQJFUFKaxvFuU9kqc9FmBVEZkV
+	5Xh/N0uu2jgkhVQt6lXOJ5Nw0dzDe2af8+vr6gOm3NI0Qd2VZ3l2SqKCh+Rruutcp9R0WUHP5ie
+	DxH13wTZR9JD3cmadrhRb+I9ho2GUrWZKwKUi8Uf/f3Rd6dx9sk7rb8/BC0/pTqgxYorvapBWOD
+	4g7i4UjmkTdtr4k67D4tQMIDi4Kxaa2TmSQHOSqfHlgDj/VXD29d2BZb923EU9pVSovroDoV6xI
+	BD/o3q9pXwv1NSIU1eyg12IdCnR0tiCbzCGGFcwmrkeegKIfVn3SMU+y8+3oAM5YjBBjV9xTSHq
+	mGUgCwgZVeBrZQrmEctWzptVi7A=
+X-Received: by 2002:a05:600c:6290:b0:4bb:741d:eba with SMTP id 5b1f17b1804b1-4bb88824a5bmr752355365e9.13.1796191678147;
+        Tue, 01 Dec 2026 22:07:58 -0800 (PST)
+Received: from federation.lan ([194.105.5.28])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906817ccsm688956195e9.5.2026.12.01.22.07.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:07:57 -0800 (PST)
+From: Mahdi Yari <m.yary16@gmail.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: oneukum@suse.com,
+	netdev@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mahdi Yari <m.yary16@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] usbnet: don't lose rx mode updates that arrive during set_rx_mode()
+Date: Wed,  2 Dec 2026 09:35:13 +0330
+Message-ID: <20261202060513.660741-1-m.yary16@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,132 +102,80 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130050729.893-2-juanagusnicco@gmail.com> <179610295120.3146.5772948202560480809@kernel.org>
-In-Reply-To: <179610295120.3146.5772948202560480809@kernel.org>
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Date: Wed, 2 Dec 2026 00:54:58 -0500
-X-Gm-Features: Aa3M54pkRmsuKqrssoepdl1bp4tPO_AS6Ep1Ngoa0KaZS4ckgJow5tCMaH6CFk0
-Message-ID: <CACQ4Ach-_wy+JuekmYoWixNgSHbuJKmQjsOoA472GvGv0EFR-w@mail.gmail.com>
-Subject: Re: [PATCH net v2 1/3] udp: Keep the bound device on disconnect
- unless connect() set it
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, kuniyu@google.com, willemb@google.com, 
-	willemdebruijn.kernel@gmail.com, dsahern@kernel.org, idosch@nvidia.com, 
-	shuah@kernel.org, tpluszz77@gmail.com, brauner@kernel.org, 
-	alice.kernel@fastmail.im, kylebot@openai.com, joe@dama.to, leitao@debian.org, 
-	xudu@redhat.com, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-> - [High] After the whole series, disconnect can still widen a
-> connect()-narrowed device back to 'all devices' with no conflict=E2=80=A6
+usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
+minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
+may sleep in a control transfer. If the rx mode changes meanwhile,
+usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
+trailing clear_bit() wipes that request, so the rerun finds the bit
+clear and the new filter is never sent.
 
-Preexisting issue and already known. Maintainers can decide
-if they want it addressed as part of this series.
+This was observed on a machine in real use: an OpenWrt router whose LAN
+port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
+AP. After boot or a USB replug, WiFi clients could not reach hosts
+behind the USB port. The bridge enables allmulti and promisc while the
+first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
+request as the only one, without promisc:
 
-On Tue, Dec 1, 2026 at 12:29=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] After the whole series, disconnect can still widen a
->   connect()-narrowed device back to 'all devices' with no conflict=E2=80=
-=A6
->
-> --
->
-> udp: Keep the bound device on disconnect unless connect() set it
->
-> When __ip6_datagram_connect() sets the device of a socket that had none,
-> this commit records that in sk_userlocks as SOCK_CONNECT_DEV.
-> __udp_disconnect() then clears sk_bound_dev_if only when that flag is set=
-.
-> IPv6 ping, raw and L2TP sockets now use a new ip6_datagram_disconnect(),
-> which takes the socket lock around __udp_disconnect().
->
-> > diff --git a/net/l2tp/l2tp_ip6.c b/net/l2tp/l2tp_ip6.c
-> > index bdaae1b64d25a..36f79b098113b 100644
-> > --- a/net/l2tp/l2tp_ip6.c
-> > +++ b/net/l2tp/l2tp_ip6.c
-> > @@ -441,7 +441,7 @@ static int l2tp_ip6_disconnect(struct sock *sk, int=
- flags)
-> >       if (sock_flag(sk, SOCK_ZAPPED))
-> >               return 0;
-> >
-> > -     return __udp_disconnect(sk, flags);
-> > +     return ip6_datagram_disconnect(sk, flags);
-> >  }
->
-> [Severity: High]
-> Can L2TP/IPv6 sockets still be used for the takeover that the commit
-> message describes?
->
-> This path clears a device set by connect() without a conflict check. That
-> is only safe if every bind conflict check ignores devices set by connect(=
-).
-> __l2tp_ip6_bind_lookup() still compares against the live device:
->
-> net/l2tp/l2tp_ip6.c:__l2tp_ip6_bind_lookup() {
->     ...
->                 bound_dev_if =3D READ_ONCE(sk->sk_bound_dev_if);
->                 if (bound_dev_if && dif && bound_dev_if !=3D dif)
->                         continue;
->     ...
-> }
->
-> IPPROTO_L2TP sockets are SOCK_DGRAM, so CAP_NET_RAW is not needed. Could
-> an unprivileged user run this sequence?
->
-> 1) Attacker A binds L2TP/IPv6 conn_id C with no device.
->
-> 2) A connects to fe80::x with scope_id=3Deth0. The call chain
->    l2tp_ip6_connect()->__ip6_datagram_connect()->ip6_datagram_connect_dev=
-()
->    sets sk_bound_dev_if=3Deth0 and SOCK_CONNECT_DEV.
->
-> 3) While A is connected, victim V calls SO_BINDTODEVICE(eth1) and binds
->    conn_id C. l2tp_ip6_bind() calls __l2tp_ip6_bind_lookup() with
->    dif=3Deth1. A is skipped because its live device is eth0, so V's bind
->    succeeds.
->
-> 4) A calls connect(AF_UNSPEC). The call chain
->    l2tp_ip6_disconnect()->ip6_datagram_disconnect()->__udp_disconnect()
->    sees SOCK_CONNECT_DEV and sets sk_bound_dev_if=3D0.
->
->    l2tp_ip6_unhash() only touches sk_node, so A stays in
->    l2tp_ip6_bind_table. Without SOCK_BINDADDR_LOCK, inet_reset_saddr()
->    also turns A's local address into a wildcard.
->
-> 5) A connects to a non-scoped peer P. No device is set, and A moves to th=
-e
->    head of the bind list. On receive, __l2tp_ip6_bind_lookup() then retur=
-ns
->    A ahead of V for conn_id C traffic from P, on any device.
->
-> A later commit in this series, "udp: Ignore a connect()-set device in the
-> bind conflict check", fixes the UDP side. It changes udp_lib_lport_inuse(=
-)
-> and udp_lib_lport_inuse2() to use udp_bound_dev_if(), which returns 0 for
-> a SOCK_CONNECT_DEV socket.
->
-> I couldn't find a matching change to __l2tp_ip6_bind_lookup() anywhere in
-> the series. Should L2TP/IPv6 get the same treatment, given that this patc=
-h
-> moves it to the new disconnect behaviour?
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261130050729.893-1-juanagusnicco%40gmail.com
+  S Co:1:009:0 s 21 43 000e 0000 0000 0
+
+so the adapter keeps dropping unicast for other MACs. Setting promisc
+by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
+it. The cause was found by reading usbmon traces and the code, with
+the help of an AI coding assistant (Claude), which also helped write
+and test this patch.
+
+Reproducing it needs no kernel changes: add the cdc_ncm port to a
+bridge, replug the adapter (or reload the usbnet modules) and watch
+usbmon for "s 21 43" requests. The race does not hit every time.
+
+Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
+so a request made while it runs is handled by the requeued kevent.
+test_and_clear_bit() is fully ordered, so set_rx_mode() reads the
+netdev flags only after the bit is cleared. No retry is lost: the bit
+was already cleared whether or not set_rx_mode() succeeded.
+
+Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
+AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
+this change backported. In runs where the race hit, the unpatched
+kernel never sent promisc (4 of 4 module reloads) and bridged traffic
+failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
+2 replugs) and bridged traffic worked. Not run-tested on net and not
+tested with kernel selftests. On net, usbnet.o builds with W=1 for
+allmodconfig and allyesconfig without new warnings.
+
+Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mahdi Yari <m.yary16@gmail.com>
+---
+Note: in net-next, commit 7d573278f9a5 ("ax88179_178a: Add HW support
+for AX179A-based chips") moves the AX88179A off cdc_ncm. The race
+still affects every usbnet minidriver using set_rx_mode: cdc_ether,
+cdc_ncm and int51x1.
+
+ drivers/net/usb/usbnet.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
+index 97a30dd..74c100c 100644
+--- a/drivers/net/usb/usbnet.c
++++ b/drivers/net/usb/usbnet.c
+@@ -1184,8 +1184,6 @@ static void __handle_set_rx_mode(struct usbnet *dev)
+ {
+ 	if (dev->driver_info->set_rx_mode)
+ 		(dev->driver_info->set_rx_mode)(dev);
+-
+-	clear_bit(EVENT_SET_RX_MODE, &dev->flags);
+ }
+ 
+ /* work that cannot be done in interrupt context uses keventd.
+@@ -1295,7 +1293,7 @@ skip_reset:
+ 	if (test_bit(EVENT_LINK_CHANGE, &dev->flags))
+ 		__handle_link_change(dev);
+ 
+-	if (test_bit(EVENT_SET_RX_MODE, &dev->flags))
++	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
+ 		__handle_set_rx_mode(dev);
+ 
+ 
