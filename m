@@ -1,73 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237506;
-	b=QYzbrYy7Q+X2Kt6V0w99PFyTG4VvrbLKQWNFw/M42nM/2Af6tMxwItNMJYZfDR8jECZB
-	 9MMOPByKXqFRSbBXq/Uy0J8SpaokQhDSGFIjk0LJvEco1CeTo9Af6zR/rnj/Fdy1V5LzN
-	 3ffJuXxw9Wz5wO4ZK710vqK72XAr8K5w4r9SUbCuckMjnPu/mdWRaStHcol350vtkzG5w
-	 ncN//jlu5mhXMHmHu9/YqPXEm5r5HfKVLNZTtqGGKOUoYnWKfaGCxZndbTh6kMO5Xzjgy
-	 uHI8z1P5yR72hmAKrCtLc6FQcmPqzrZRz8rwc9ivDhZ3ax2mQaFCY+kdUT2mDE/7ojg==
+	t=1796237683;
+	b=YjfZggHZ0HHcNC7T72UIeYMV4Egt8EHWUjlvXERdql6mpXVodXIFUrcTew3jRzKP+kGD
+	 Wi6TfVpXKw0y1j9C//DphSRU3Tge6CE20SYRBAlpEast9ap9GsZSFc4HiLKILvruMdEYE
+	 ZgKT/qSxmO+Wn6xMqbHti9LQvYhNrkRJupwpjprXQ7iJlO836/OMBSzCdZKEJkxzQjlJD
+	 usTdL4Fpo7sUms5qfLcVuZEsnSyolJz5xb3yr/ftUO+jgJZ3xCFmg14Ex47O1ElkPG2KB
+	 m9Njs2M4pDGimeZLdlPt7N2xf1sGcOJL/wHFwLPU5GT/3smSNPNMH/L3fSwLLxLloVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237506;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=0mrhe0SOkE0bphZxHTKDvRoNo1u/DxEvhGT6fmCHumQ=;
-	b=pJQZbs7cfZ6W9VnIRQbkUSqS0sMDWsvpOr6/xFR70DUrl5GlTMwx2yRJNaeIibSJacfJ
-	 NS6D2Dpay+4khJVq0yBLjOq1GFtSHpFJRk35tIWoKXZuP79A7mGgtSXzCHNVwBOVUbHQT
-	 KuzuOd42rZlv/ddLNz/egcAReEdXrsU2mwQwR9H9o4Rvh9cmlW9yI2et29SOGOtjpinHp
-	 NFJFk8ZLsS5QKtBVNC0PIajtBjnsj5bTXbaKv30yVOeuNNSD33W4CnHK+sxGPOM1zLZWw
-	 u31Z+sRBj4m/u5r75PNKoguM5ROvaTJdge0VpE5VIXm81pwRu/NAOb/3wbqvxe+gH5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237683;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iYkVNlUi3PA64/Y8a7T7V4vDWwuwWBKvFqoAMgQ1ZKs=;
+	b=mcMkiENNHqByR2YkansRsJfhzmBwkOmOq2hPQsBDriMSQDevZ/rh/1WXB+Fa1C/T6dbv
+	 1QyJ5BU2mrdt8CWY8CjWvF5Ih+n/a99g2X0uKyAfQApypSX9I/3mRc/eorcvqRFuMRujy
+	 IfhYdXc9UZoWiqtdnDlQpOHo6IG3KyFnON1rrmuADa3ZrDmtD0XkjH0ydZwCHfmB3vIPK
+	 2g/vkHw+FFq9fUw8tyanhRna8J1vzUvQpZYnZ3m/Wzf9JWu0jF2zakBrep3zUVKEDdbmA
+	 l/szw5jIpXhTvhqkQTbqCPnwGdrThijKpT7rzmKEkKKetJ/AsBOCsqyE3/xOWmfZnMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0oyoVEZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxGM6uOK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF06606A68E;
-	Wed,  2 Dec 2026 18:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52E6606A322;
+	Wed,  2 Dec 2026 18:54:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f0oyoVEZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB4E1F00897;
-	Wed,  2 Dec 2026 18:51:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxGM6uOK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B914C1F000C1;
+	Wed,  2 Dec 2026 18:54:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796237506;
-	bh=0mrhe0SOkE0bphZxHTKDvRoNo1u/DxEvhGT6fmCHumQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=f0oyoVEZ8jG53OuZ5LNkyezwTfxkTNGgZ2VgS0kYpDxuzKKVx+58FOm6LFx1HLdCC
-	 mS7PkJ6Nsi8jhCyfBIBlP3RA5SLvY9LGXM+3F8MQNgFq/EcJn7AEbX/6Y08WyJLgb1
-	 CsGk/uLB7Jfa5I7mdve7e18zQgD2bUS1wJfQJeH4jFJ3YR4PNaiU2rLyeM7VTWfxFs
-	 y4PSY+lhtK2jlZGAuiETQOMi6QyOssrqX4mYwijU97MCr7PTjGYhmOJQa9kspneq7H
-	 5VM5ovxS+rklpR0F+ZPJENJKE4vORgB4SLh5eoUNtA8/7hRLXOjnGcDOh/RKHq+SQC
-	 c0o5KtJKqmIlQ==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 9CB7FF40068;
-	Wed,  2 Dec 2026 13:51:44 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 13:51:44 -0500
-X-ME-Sender: <xms:wGgQaxr-qrYqqEliJIK2hoMFr-QAC5tNA3W2RHO258RbUvSJpzsd2g>
-    <xme:wGgQa-dgoA7O898aky3pgGbJ3ZOFk_f8fNuEO9YGk2szvpulDgYKsDwKnQvQ4rguH
-    bSB8rs8VwzYvH2soU-Hyj6k7P8izTCM0es9bTpny8lzScacaKL6f7M>
-X-ME-Proxy-Cause: dmFkZTGcq+RibXV6vKgIpqAO9KOol8ABC12W+1Nt2kFVxsZn6U8w9qSffYBGcmOmkTFXl2
-    PBvz4Vxe1v5+slQjgnVkIy/skrTab8KM/LwEq8ddlXCiNRBgizq8+4Ho8Tt7ulYXcadfqt
-    Y6wI88lczAPFS1NPXd8sWzKMW1DRwgMPkhbwL5axbdROcDd6NDZTHsaySgDGeuC+CkpQJT
-    TjMgEpd+e9EuZeY2njJtaMEzvBQ4pV0w5KY27DZvfJUFH6L7Ae9EGjANaebKgZy1E+bHAk
-    40RWv/WQvbKI9H3AwCJybZNAvi4Cpf8nO3KigBdQmt+/CsYUxri/qstnlj/NcaAsV8XuoE
-    7RBR7cQfZSOqr3Zb9lp6xz2oWI0eE2qt1b9gSfSzHoZFCQpVOiPgUV46aQLqC0XJ1ybRbM
-    W7k5sH0+kjqUFIEnA0kUeBTWGWwqmg5TcW7oM1axBWI8trfHJijDrrInoQ/xgbmFpqkSeL
-    k5U0/wgI2JIY4n4dtT4PS6GEDn95KY2gtCGNyoDYvd576r3PZAywuBOHFQ9ERI8nswRf3U
-    2IBqi5voCr+Jx1DUtlqkOBR0cl/1whnBJYimKz3JT8TxQ0j/Vt33ieKPB4jsh68gQdmMW4
-    V+wztKEcfvPknS0YMT8FooifnycG53MiUNGcrV649RaY8hNXCojNpT+A9UjQ
-X-ME-Proxy: <xmx:wGgQa7lITf5comcXRYhZ86ygS5q424_Rvj53DEMAwNI2xTnfxt1bTA>
-    <xmx:wGgQa6bT2_SiabgpNd7G4LOeHrh4g7OpxrkO5HudoYBma1OvA-r4dg>
-    <xmx:wGgQaxrewqDOcJIJar96mJ3QK7PRgxFXHB2w5fO7bhixqKsD8o2JRw>
-    <xmx:wGgQa4jgzNTCiw3M2DvdgUmgJEN-hVubbkl19qzR3bNiy5Tn418cXg>
-    <xmx:wGgQa7zagfJuvmS-5mk71ST2GAjzNZ6WTeur5xoxWXXDOO7kAa2Knq7P>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 7174C780070; Wed,  2 Dec 2026 13:51:44 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796237683;
+	bh=iYkVNlUi3PA64/Y8a7T7V4vDWwuwWBKvFqoAMgQ1ZKs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=jxGM6uOKa8F4CBKpUHalG0P917zMIzD0nuawbNIBDhaBz62kW9y1AM+avAIjaFZye
+	 oLcyryd24gPX9Rkeoqelekr3ybs/5RtsxJ+8pvJhh7wxvr2Fp2RcIGHLcrj6Ue9BDC
+	 qSN0MwAVlJUHVOaLOq5CC9gUMXgTGi7Dbrq871xx6V1Y7qeWzDf1XohE9OzxZQZxRS
+	 l69sDCMTrvdDbbXp98rtgTr41j76WIb/Fi8Xoa12FeII7/VVIly6LYwhH+UqiSlUY5
+	 nSVHNBsXi7mKrqvocNkKSt1U6j9/KgxOA823V+RzOUYJk5Pb3xcgupZDA6GlIrz+Bw
+	 Ymk6YtSRuke4A==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Cc: Magnus Karlsson <magnus.karlsson@intel.com>, Alexander Lobakin
+ <aleksander.lobakin@intel.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel
+ Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, Simon Horman
+ <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song
+ <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Tony
+ Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, intel-wired-lan@lists.osuosl.org,
+ =?utf-8?Q?Cl=C3=A9ment?=
+ Lecigne <clecigne@google.com>
+Subject: Re: [PATCH net v2 0/4] xsk: Keep the shared info of zero-copy
+ buffers in kernel memory
+In-Reply-To: <axAoA02RawPI4rRb@boxer>
+References: <20261130123737.125432-1-bjorn@kernel.org> <axAoA02RawPI4rRb@boxer>
+Date: Wed, 02 Dec 2026 19:54:40 +0100
+Message-ID: <87jylro6mn.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,120 +74,93 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A1Jadd-yofGo
-Date: Wed, 02 Dec 2026 13:51:24 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Martin Belanger" <martin.nvme.dev@gmail.com>,
- "Sabrina Dubroca" <sd@queasysnail.net>
-Cc: "John Fastabend" <john.fastabend@gmail.com>,
- "Jakub Kicinski" <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>,
- "Simon Horman" <horms@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>,
- "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, "Shuah Khan" <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- "Hannes Reinecke" <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
- linux-nvme@lists.infradead.org,
- "Alistair Francis" <alistair.francis@wdc.com>,
- "Martin Belanger" <martin.belanger@dell.com>,
- "Daniel Pereira" <danielmaraboo@gmail.com>
-Message-Id: <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
-In-Reply-To: <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the kernel
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Maciej Fijalkowski <maciej.fijalkowski@intel.com> writes:
+
+> On Mon, Nov 30, 2026 at 01:37:31PM +0100, Bj=C3=B6rn T=C3=B6pel wrote:
+>> A packet that AF_XDP receives in zero-copy mode over several buffers
+>> keeps its shared info, the fragment list and its count, in the UMEM,
+>> which userspace can write while the kernel uses it. A rewritten list
+>> or count makes the kernel read and write out of bounds.
+>>=20
+>> Patch 4 moves the shared info into the buffer pool and lets the device
+>> write up to the end of each chunk. Patch 1 makes libeth count XSk
+>> XDP_TX buffers one by one, as it read the shared info at a later bulk
+>> flush. Patches 2 and 3 fix skb builders that relied on the old
+>> tailroom: the generic one sized the skb head from the frame size, and
+>> i40e, igb, igc and ixgbe read past the data.
+>
+> The pool size doubles, 320 -> 640 bytes on x86_64 (1088 with
+> MAX_SKB_FRAGS=3D45), but fq is ____cacheline_aligned_in_smp, so the data
+> path members keep their layout. Nit: sinfo lands under "Members only
+> used in the control path first", though ZC multi-buffer Rx writes it
+> for every packet.
+
+Ok, I'll spin a v3, that moves it to the data path part of the pool!
+
+>>=20
+>> Sashiko found the shared info issue in its review of the AF_XDP device
+>> buffer layout series [1], and the issues fixed by patches 2 and 3 in
+>> its review of v1. Cl=C3=A9ment reported the issue of patch 2 earlier [2].
+>> Patch 3 was reproduced on igb in QEMU; the others were not triggered
+>> at runtime.
+>>=20
+>> I tested this on mlx5 hardware, and on igb, virtio-net and veth in
+>> QEMU. None of them receives multi-buffer packets in zero copy or uses
+>> the generic skb builder, so i40e, ice, idpf and gve are only
+>> build-tested. Intel folks, could you run your multi-buffer zero-copy
+>> tests on them?
+>>=20
+>> Also for Intel, found while auditing the drivers and not touched here:
+>> ice no longer sizes its zero-copy RX buffers from the XSK pool. Commit
+>> 3a4f419f7509 ("ice: drop page splitting and recycling") programmed a
+>> fixed 3072 bytes, and 93f53db9f9dc ("ice: switch to Page Pool")
+>> changed ice_setup_rx_ctx() to use ring->rx_buf_len, which only the
+>> page pool path sets. An XSK ring gets the length of its last page pool
+>> setup, 3456 bytes on 4K pages, or 0 if it never had one. With 2K
+>> chunks the device can write past the chunk into the next one. I found
+>> this by reading the code and did not test it.
+>
+> Thanks for the heads-up, I noticed it too when I ran v1. I'll send an
+> ice fix.
+
+TY!
+
+>>=20
+>> Changes in v2:
+>> - Patch 1: fix the kernel-doc of struct libeth_sqe (Sashiko)
+>> - New patch 2: size zero-copy skbs from the data, and copy the exact
+>>   length (Sashiko, Cl=C3=A9ment)
+>> - New patch 3: copy the exact length in i40e, igb, igc and ixgbe
+>>   (Sashiko)
+>> - Patch 4: set the flag on every buffer when the pool is created, and
+>>   again in xp_alloc() and xsk_buff_set_size(), as virtio_net clears
+>>   the flags of some buffers (Sashiko)
+>
+> Hmm, a bit of a bummer. Now that I think about it, could we piggyback
+> on the rxq mem type being MEM_TYPE_XSK_BUFF_POOL instead? The core
+> already relies on it in xdp_convert_buff_to_frame(), xdp_return_buff(),
+> xsk_rcv() and bpf_xdp_adjust_tail(), so the flag juggling and
+> rxq->ext_sinfo would go away. ice_xmit_xdp_ring() would first have to
+> take the shared info from the frame, as the buffer it builds has no
+> rxq. Or would this not carry over to your provider work?
+
+It would not. The provider backs regular page pools with UMEM, so its
+rxqs are MEM_TYPE_PAGE_POOL like any other page pool queue, and it needs
+the flag and ext_sinfo anyway. With the mem type, net would get one
+scheme and net-next would add the other.
+
+It would also add a load through xdp->rxq to
+xdp_get_shared_info_from_buff() for every driver, and buffers without an
+rxq, like the one ice_xmit_xdp_ring() builds, would need driver changes
+in a net fix.
+
+The flag stays inside the pool code, which sets it again whenever it
+hands out a buffer, so drivers need no change. I'd like to keep it.
+
+pw-bot: cr
 
 
-
-On Wed, Dec 2, 2026, at 10:37 AM, Martin Belanger wrote:
-> Hi Sabrina,
->
-> Welcome back, and thank you for the review.
->
->
-> On 12/1/26 07:31, Sabrina Dubroca wrote:
->> I think almost all of it could be in net/handshake.
->
-> I agree. Here is a proposal along that line. I would like your view
-> before I post patches.
->
->> Stealing handshake messages under a full TLS implementation's feet
->> doesn't seem right.
->
-> No new socket options. TLS_TX_TRAFFIC_SECRET, TLS_RX_TRAFFIC_SECRET
-> and TLS_TX_KEY_UPDATE go away. User space cannot give secrets to kTLS,
-> so kTLS never takes KeyUpdate away from a TLS library. Libraries keep
-> the rekey support you added.
->
-> This is less than v6 offered. Only kernel consumers (nvme-tcp,
-> nvmet-tcp, sunrpc) get KeyUpdate in the kernel. User-space TLS
-> libraries such as GnuTLS and OpenSSL get nothing new from this. They
-> keep doing KeyUpdate themselves, as today.
->
-> KeyUpdate moves to net/handshake. tlshd passes the traffic secrets in
-> the DONE command. net/handshake keeps them and does all the TLS 1.3
-> parts: HKDF-Expand-Label, the KeyUpdate message, the update_requested
-> state, and the choice of the record limit. The consumers (nvme-tcp,
-> nvmet-tcp, sunrpc) do not change.
->
-> kTLS gives three record layer services to net/handshake.
-> net/handshake registers for them on the socket when the handshake
-> completes:
->
-> 1. kTLS shows each received handshake record to net/handshake.
->    net/handshake consumes a KeyUpdate. Any other handshake message
->    goes to the consumer as today.
-> 2. Before the next data record, kTLS sends a KeyUpdate from
->    net/handshake, with the current key. kTLS does this when a reply is
->    pending (net/handshake set this flag when it processed the received
->    KeyUpdate) or when rec_seq reaches a limit that net/handshake set.
->    Both are plain checks in kTLS: there is no call into net/handshake
->    for each record.
-> 3. At a record boundary, kTLS installs the next key that net/handshake
->    derives, through tls_set_sw_offload(), the same path as your
->    rekey. The sequence number restarts at 0.
->
-> kTLS has no secrets, no HKDF and no KeyUpdate logic. As in v6, this is
-> for the software path only.
-
-Do you have a long-term plan for KeyUpdate for hardware offload?
-That's where we expect to win back some performance for NVMe and
-NFS when using full encryption. (I realize that kTLS's TLSv1.3
-implementation does not yet support hardware offload).
-
-
-> I have a working prototype. kTLS gets about 210 lines of code, instead
-> of about 400 in v6. net/handshake gets about 230. I tested NVMe/TCP
-> host and target with AES-128-GCM and AES-256-GCM, with and without
-> update_requested, and with a KeyUpdate every 20000 records to make
-> them frequent. The data read back matched the data written.
->
-> Testing: the v6 selftests register the secrets from user space. That
-> is not possible without the socket options. I plan KUnit tests in
-> net/handshake, which already has KUnit tests. I have not checked yet
-> how well KUnit can drive a kTLS socket pair. If you prefer another
-> way, please tell me.
->
->> If we end up going further with this approach, please CC some crypto
->> folks on at least the first patch
->
-> I will Cc the lib/crypto maintainers and Herbert Xu.
->
-> Chuck, this adds attributes to the DONE command and per-socket state
-> to net/handshake. Is that acceptable for you?
-
-Not adding new socket options IMO is helpful, as that kind of kABI
-change can be difficult to coordinate.
-
-The netlink handshake protocol is fairly flexible about the addition
-of new attributes. The only concern is about dealing with mismatched
-tlshd and kernel versions with regard to KeyUpdate support. That
-typically involves just a little bit of extra complexity to sort.
-
-
--- 
-Chuck Lever
+Bj=C3=B6rn
