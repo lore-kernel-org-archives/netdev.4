@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.74
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219376;
-	b=D/Q7IsSrx+93okUfUcdKG3vFclCCEHaaWHnXfMam3+uE88uETntCFiqoLXW0Gn8XTKT3
-	 NLbx+F2+HbYnZoCci2RfqCFnJm6JYjJ5W0rWYsInKdFqKDcVuqihlss6y6RNxZxbtscwj
-	 Y2RY4HumCruKxhNXs2qkKaAWH7zK83QV8Ly9jPQhGg92pNOoMFfkeHiRORHI0gZoe6ond
-	 AEofgHMGVLCXeWdSAZsJFMpuWXyoKTTBxSNlQe6NUw5wY3/6x4ZtosxSu3BRqzyp68q0c
-	 S2PfiDs4PA+QP/ETtLmQdMQzRTvKi8VrikiRO8lGoKha6n+m+FBeD5VSRQvTK5UgsHw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219376;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=x6BNKWz3Ai2zn96P0sOT8dDnI2i3XiNvYDMsKWKt/rM=;
-	b=zVyMPa+ckmsxEGWc0lTEoP3x8B9Zy18ry7C6fxlFhX5cAUc2SWDFhl9Mj7o6Ul9n5nkd
-	 XPEPWEOUMJYNIKEHxKPRtt6zy0zd6l4MIUO95vn0u+zfg5j3PqT1eTVuNTPNxwB+WvQVu
-	 xetn5/GnWX4CT/iso0eDLGdmxPX4R0KkJ1CVtTZlqKmwcECmq0dpzrLmO2uf2/BsWbefr
-	 A31Su61CKEEoWYl5fStCZB5zWa91RUdnhDo8L6DzTWLbXA5H/kMzADQRfBJerw9JJY0PC
-	 tFUIVCx1DlU4ZlXSWn1Qt8riaTCpucGFdUqW+ew0Bed27gRv4sDnF4Sbh0XXwNSrGXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CM1LVYjX;
-	arc=none smtp.remote-ip=91.218.175.74
-Received: from mta0.migadu.com (out-74.mta0.migadu.com [91.218.175.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796219465;
+	b=eDMVkiHPWZlA1SxxLCjzk2M2K5W58sSuLo0FO0YKdIMRSuDiQVHbVDUrdifDZxmZJ8wf
+	 Bna1LKBjPqpXcFdwTRuN++1+EXqjsPiWcdfnURlbNXZMvpTgy6mCX3AidHzopuMlW8Yhc
+	 dha0/87hSRBXpuqSEGnl+nqCJ+Vcu8VPYHlAXX4d6qy0wWs2Z1PUyPvx4ZYImuCR0XLpq
+	 3oFP5U/xiUkgg2DxnToVwDmiRCW+v0ZCjcE4szlGuY6NWT6lz3iaAS3uVmLy383GGd2ql
+	 zFztqHVmqi+lK/1v5sMZw35ijsDOgbgid+A9YIRaPTAMCLARBGnEsf/c1yEpHmTxpIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219465;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=z1Jeg/xifXDqG3X+sOov+CHJXlfLdgfpx0uFSm6AYKw=;
+	b=Nf11i9vWA+cIhrlbdkbbmd5s4Df+kJijzZzozRxCmxwTzQPgDW5JXhjAPwdAu11syZc7
+	 1V+0bqasBYNRaNrpVh0O2sb3eYoa5g0OVs5mx2teDpK5eubU5Urw00YhEW/df/2i6NThq
+	 WFE+BmMv1uD1afgFSjl/87tMp5amphem6/BEE5heJTCagUdjv+ufZyNWJlTnywCFfkibw
+	 yrM8mwRAqXFbyPbQTNsdwyh8m8yoCfbyWoZ+X/1DfLVqda0RvHhZQM89HJsE+JZH/QwhN
+	 VID/C+CW+A6aNEFwqB6k2J0DqCKzDHAP56uYLluUd4r6WNCYMXNkzGF7/UV3kZkO7+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EgpP3GXB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC2E60A2607
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:49:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC2E60A2607
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DDB606A322;
+	Wed,  2 Dec 2026 13:51:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11DDB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CM1LVYjX
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=pfQnytwNAXg3j3T09iJuI6XVt2etyPn462fhJ4/Y3x8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796219374; v=1; x=1796824174;
- b=CM1LVYjXkx1C2G2e8dAFPtcyWbnH+qG1eYGXBuOQwDWIbPD1OI9+ORii8PylOssze73eQXln
- tyhyXxTUUVKoFhFFt1rK9RJAAiv99BNJt3LnamFxSMjehkxXdRsRpeL+q5mgZOFAyyXkZCDcgQx
- 0wH+pefi5/1nEe7Orw2Wjdmg=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3f0dc8a8609e9286;
-	Wed, 02 Dec 2026 13:49:34 +0000
-X-Mizu-Trace-ID: 3f0dc8a8609e9286
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <507a89c7-7976-4bd2-90ce-80970ad7fca6@linux.dev>
-Date: Wed, 2 Dec 2026 13:49:33 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EgpP3GXB
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 734442024C3;
+	Wed, 02 Dec 2026 14:50:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796219457;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z1Jeg/xifXDqG3X+sOov+CHJXlfLdgfpx0uFSm6AYKw=;
+	b=EgpP3GXBCGE0HFBnfhvI7YGinUH03A3zuTQtQLf8v8gJLr5tJpi/rX7wRUyqDzqXEPFFjq
+	I0e6WiQDMRJd6NuxeZ9jMCoFU5oEJrDbWLtpujbFWYfSBpM8q2rEe/iuNQrBLYo7h0Rfev
+	DG6wvwo1XECkz44qYF8kS6qPTIzQU+VT3bPB9ANn8f82IVxbJF9fNs08QoyZ1Itxe9s87T
+	7KFIJhgeN42oTdhNWEZTex5Gzp+mquceSpdhlEWjeJNHHq+L3iF/1pq1JjWmuP+nw3W9DI
+	jQmMnx4LmUUQVB+wHj31U5qbHXVWMXUztVF03IvCWsQKO23nZFb7Yndv5yYIrA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796219457;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=z1Jeg/xifXDqG3X+sOov+CHJXlfLdgfpx0uFSm6AYKw=;
+	b=dynM0RtC/o4sZpB9Nt6BYKjEenlIkNcIIeFc3Fo4Di2vgHqkj4+140A+iqjdb2hYrE3TM4
+	glAtkwiRMZjL6bYGf08K8n3S58Jv3rDV/d0X/pC8UwF9M5KhZpjs+Kd/9GQ1U8s36kjeIE
+	fUhvVhK/RJCHXoE0LXQimhQxo6B2R8XnKgZkQa9+V3oUHsC4S++HIrRpsRhH28W+SMSJYb
+	PMtXin8hZtt3A63kO7q7QYcGnPvMH67/dPu+RmbXoHlQ6g6ZTTet33Kh+cHhZCOWsRJjFB
+	Z0iN6IWCyx1mHKImQkNFk2MJXMnQ8MfkkFzbBASXbkMOdBo74YQ09eJ+yJLj7w==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796219457; a=rsa-sha256;
+	cv=none;
+	b=DkF478wnvGab558glRnmuC20UoqXJvgUN3DHZFkLkkK+QZxk/zc7SMzcDYA9WxySakJnpJ
+	47YdliXCFQS6TM/84IQ0QWELhIH24fjmOO2sec4iIZvgCV61j5ZXdBicuSR4rJ87G24nUu
+	rejI/Ze3HWl8zvyLLVMRrRknXF0Ui5ZnHC0red4Y2/BFzLo1oeaC+lUIqfJglmioENadwX
+	Mg/ihasijenEcd6jWG/hEcUPVw/OfrvoAfuJoozmuiEeO0buUiIMRrPD6aPqtyZ2wc0MD5
+	gZRiVaru5d0AOzbI1vgWGrIzwZOunfPn0/VkA5b9loj5CH7+ftortDCgC8hUNA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id 5EC4B1BF5D1; Wed, 02 Dec 2026 14:50:57 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:50:57 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, linusw@kernel.org, luizluca@gmail.com,
+	andrew@lunn.ch, olteanv@gmail.com, alvin.sipraga@analog.com,
+	horms@kernel.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel@pengutronix.de
+Subject: Re: [PATCH net-next v2 2/2] net: dsa: realtek: rtl8365mb: offload
+ ETS strict priority scheduling
+Message-ID: <axAiQXEQBgdKJsEw@pengutronix.de>
+References: <20261130-rtl8365mb-ets-strict-v2-2-9639f6f40499@pengutronix.de>
+ <179613157942.3146.15452909686182465491@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,101 +93,44 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 4/6] ionic: map the FEC type through a helper
- in ionic_get_fecparam()
-To: Eric Joyner <eric.joyner@amd.com>, netdev@vger.kernel.org
-Cc: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, "Nikhil P. Rao" <nikhil.rao@amd.com>,
- Eric Dumazet <edumazet@kernel.org>
-References: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
- <20261130-ionic-get-fec-stats-v7-4-730c1672f561@amd.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261130-ionic-get-fec-stats-v7-4-730c1672f561@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179613157942.3146.15452909686182465491@kernel.org>
 
-On 01/12/2026 06:48, Eric Joyner wrote:
-> From: "Nikhil P. Rao" <nikhil.rao@amd.com>
-> 
-> ionic_get_fecparam() maps config.fec_type onto the ethtool FEC values
-> with a switch that assigns both fec->active_fec and fec->fec in each
-> arm.  A later patch gives the two fields distinct sources, which would
-> mean duplicating the switch.
-> 
-> Move the mapping into ionic_fec_type_to_ethtool() and call it once per
-> field.  Read config.fec_type once, as the switch did, so the two fields
-> cannot be filled from different values while firmware rewrites
-> port_info.
-> 
-> No functional change.
-> 
-> Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
-> Signed-off-by: Eric Joyner <eric.joyner@amd.com>
-> Signed-off-by: Brett Creeley <brett.creeley@amd.com>
-> ---
->   .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 38 +++++++++++++---------
->   1 file changed, 23 insertions(+), 15 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> index 0627e4e171a8..9f0af298c8db 100644
-> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> @@ -424,28 +424,36 @@ static int ionic_set_pauseparam(struct net_device *netdev,
->   	return 0;
->   }
->   
-> -static int ionic_get_fecparam(struct net_device *netdev,
-> -			      struct ethtool_fecparam *fec)
-> +static u32 ionic_fec_type_to_ethtool(u8 fec_type)
->   {
-> -	struct ionic_lif *lif = netdev_priv(netdev);
-> -
-> -	switch (lif->ionic->idev.port_info->config.fec_type) {
-> +	switch (fec_type) {
->   	case IONIC_PORT_FEC_TYPE_NONE:
-> -		fec->active_fec = ETHTOOL_FEC_OFF;
-> -		fec->fec = ETHTOOL_FEC_OFF;
-> -		break;
-> +		return ETHTOOL_FEC_OFF;
->   	case IONIC_PORT_FEC_TYPE_RS:
-> -		fec->active_fec = ETHTOOL_FEC_RS;
-> -		fec->fec = ETHTOOL_FEC_RS;
-> -		break;
-> +		return ETHTOOL_FEC_RS;
->   	case IONIC_PORT_FEC_TYPE_FC:
-> -		fec->active_fec = ETHTOOL_FEC_BASER;
-> -		fec->fec = ETHTOOL_FEC_BASER;
-> -		break;
-> +		return ETHTOOL_FEC_BASER;
-> +	default:
-> +		return 0;
->   	}
-> +}
-> +
-> +static int ionic_get_fecparam(struct net_device *netdev,
-> +			      struct ethtool_fecparam *fec)
-> +{
-> +	struct ionic_port_info *port_info;
-> +	struct ionic_lif *lif;
-> +	u8 config_fec_type;
->   
-> -	if (lif->ionic->idev.port_info->config.an_enable)
-> +	lif = netdev_priv(netdev);
-> +	port_info = lif->ionic->idev.port_info;
-> +	config_fec_type = port_info->config.fec_type;
-> +
-> +	fec->active_fec = ionic_fec_type_to_ethtool(config_fec_type);
-> +	if (port_info->config.an_enable)
->   		fec->fec = ETHTOOL_FEC_AUTO;
-> +	else
-> +		fec->fec = ionic_fec_type_to_ethtool(config_fec_type);
->   
->   	return 0;
->   }
-> 
+On Tue, Dec 01, 2026 at 01:26:19PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Is the last sentence accurate in all cases? With hw-tc-offload off,
+> ets_offload_destroy() returns early on !tc_can_offload(dev), so deleting
+> the qdisc leaves the port strict.
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Right, it holds only if hw-tc-offload is still on when the qdisc is
+deleted.
+
+> Could these details go into the commit message itself?
+
+Yes. If a v3 is needed, the hw-tc-offload case, the TC_ETS_STATS point
+and the failed replace go into the commit message. I don't plan a v3
+only for this.
+
+> Should a non-default priomap be refused here, or programmed into the
+> switch?
+
+Same answer as for v1:
+https://lore.kernel.org/all/awbW1qIMt-Oeik10@pengutronix.de/
+It is not refused because the driver cannot check a priomap against the
+switch map. The commit message says so.
+
+> Can this leave the port on WFQ while an accepted all-strict root qdisc
+> is still installed?
+
+Yes. sch_ets sends the REPLACE from ets_qdisc_init(). That is before
+qdisc_create() has finished. If the rate estimator then fails, the core
+sends only the DESTROY for the new qdisc. It does not offload the old
+qdisc again. The port goes back to WFQ, the driver's default, and the
+next "tc qdisc replace" sets it to strict again.
+
+The old qdisc is not offloaded again because of the order in the qdisc
+core. I think the fix belongs there, not in a second handle in each
+driver.
+
+Best Regards,
+Oleksij
