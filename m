@@ -1,107 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796210823;
-	b=Bsyofbw+sKu3XY7E7XCcPm7iTYMc4eIhsQsK5nS9Nugo8XS9dgCIBlCvZDJvG6osqaP0
-	 QprTIps7K+H64dT9uN9TjxoxXdh2El7VR9C/PvsDq51Hjt+LKoyVxFe0bh8w0dJ3J8IqJ
-	 LY4Dz/UCfBKLNSII2y6u8VdU58Jj5UMw0a79Tvj0UkBPAMV8AHBbYEut7LiwSf99zqE9V
-	 FoNBEUJVODmxkdH0obNHZw/a11liey0ZWFbwxwySz05o1z0VZ/tQO9n2XIwbKgp+VfeGC
-	 TJPP+flgXhQFQP5u6NWYWVm/5UfB6hXxOyrN1ZwyPCXhc7L/5Qh1SQAr04seo9gPLsw==
+	t=1796211218;
+	b=GHgA+3LQz9V7DeSTmxGjgN8BEFUCp+KuUmIUiVXiEyaww6mOjRl3FmkCamLyQ7Sp/Lo+
+	 CweQl06fjWKg+4svNConCiCdDJXaP1BUwDFFWlg5J0tWaf9+s8Kv+8SgXDHSb3VvvVhFu
+	 SSLMHZxr5Ua0ZMfyHeuI2oLRWv00W9Do+rTjtlBwjvwz79mqYXxhGZ65QzGN+Rah02nre
+	 H4n1f73nEwqzLRf32mNYfoLZXqEZ8KIYMzuoEkL8iNlJVRtrO1qidbminTgZxEqtrHFqG
+	 Qm2llPI+7ps69Mn48V1EFwXlLK8VNG863XwaUKrVjIc7UMoZ/0Sch48Tb7ExNvGMJEA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211218;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=z2H8vUpaWEhmEeYDg5JIhQeZrMGOerHVf1yF4VLGOpg=;
-	b=xu4L8LsYELnsovm1HvW2A+5addJFWrmPi41Fp7/DSR4wJXqcMAAQ2ieHsclbdaso+8f9
-	 0yQiSM8foPy1rUWmpkK+L6KGoYcV8jCid9xv2VBPi7d56dncXl3VpuYX2mYIEra6hVmGd
-	 quRW3tgGIO6qmfX3AUYjPHRfnKbOYjV2u6R/sIT9t6WeM8+HliaTM2hUmOx+7d6kGDouI
-	 0kXshfN67J7gMDG8JLxWelxdts/2xtEYz1hWVojaANYX0FsJi7EsYG/m7RaGuLjeNFsK8
-	 sfP57ZIw1bhNW5FCj7ZB45psl6wlbMg4yNpvOnFAXs3CD57ISEPhcqeB5ZUPd2xzl1g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6KW7AaNYtGSkNccMpXE0BdzWwfYPWWuuPK5+P+d8sdE=;
+	b=dyEWbl/JQJdD5QHr4GdSNMqWqEb2tDCXiPz8Jdg7H0I/JPNQFLyr2IyUEH/SkjPv+fJi
+	 rwB0HDTTbSs64kAOjLr++lF6CXfdDZ4RefeH+QQapzcsLH6qy3D+nf7Op+RFLy3M5gD1I
+	 ftboIWUzl6PHRLvJxdqt1cG8hQgQgzar+YZwRYRcT588WJdIc30irW948f3V/h2gX3iZm
+	 HCbDJhGY0VP0BOqbgvBg4787N3ajO90o2/VQUwrlRnfR865LxVVoRP1Mf2gXVzvile93H
+	 bisglT4BiKmkOt8dx3w1WRCdWNlfpsz5WO1xcMK4HVWPu3G9TfR1G8fxH9ufA9qHVHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGnlGfNe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qy2nQHpq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5461606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 11:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5461606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5478E606A325
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 11:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5478E606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGnlGfNe
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so103489731fa.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 03:27:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796210821; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qy2nQHpq
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-91e7af9a67fso79146566d6.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 03:33:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796211217; cv=none;
         d=google.com; s=arc-20260327;
-        b=HLgub3YcXivcOEPT/AVQE19OZPSCjopidS9dgf9G+XAwTrjiDvR7OnRh5Ndth7Fi9P
-         tVS85BLCWhB052SYaasK6HmvINE9AJfKXofGsca3MbVwrdgI4YloMAICo0fYwwN/icIe
-         FUk2v2UBt012c4JH2y5dZeP+AE6EZIIYNhdltiRoE4M5aXbI9NZckF4I+ok+nN6GKQTf
-         5MT7rwIJJDOij32J1oo48f29b/tkm+Q45cQsILBD4GdoU3sfw1cfCgbq48dbDiKfy9Gu
-         7YMfZmqkmv2TpAshh3QwzHnNmeXP/fhRmhF+z+3UYB/bmf+qKH3oDns/Oio4Z14F4cQh
-         E3WA==
+        b=hYUdwZ/MkqSsF94TWjMY1A5tg3JJ6YQklLNaALi/Scc226ZHyCWIDj9D8D5ueHi1IB
+         dk1tVS+jnLt4W/twtV4bFGRpdZNrVWlHGY3FxNa+AALdi3S228H1I2KUruxI8zTXYSXQ
+         gky45uKUrGRefYU7tMDvGqDkro3cGIDorXHTdb3v4vWooUxq1sT8peZa9x3Pdsr2FyKS
+         BW5Lc2aV1EYhKr3LGWK6/8UQ7BZ4qc6HztWj7xhEWK1P3aypYUbTzdbgH1eInqkyfj2m
+         SLMbqe2/T6wVx/VXWE9gr+ezMfum8vVEUROOsrW5OaGSQkvlH21LKqE6bU6SKR/nsXNL
+         VouA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=z2H8vUpaWEhmEeYDg5JIhQeZrMGOerHVf1yF4VLGOpg=;
-        fh=TuPf/FSpsol1o94cDduOPBggaXCfZLIzfP1vhuuvl/Q=;
-        b=mxs7Zg3Q5w1FfwgHkHqFG341aq54DpqLZQ+a6Fh+ZKtG6mHSkeSHXTYPAiFwnIFBqH
-         N9O2Z2lalRdXMAZvbOGCVx5ybXnFU85EUtJ8vG3z2jqPr80DjeUQtqWsSy0O1FpI+LdU
-         FZGZAtFe03R1KmzrLGl0RJya5WNeQZNtZo/362ORBBLy6ida2dSsYrWMIta3Si8Pg5po
-         OTK8/yTV2QNhtFwzFtlgmuVVEW2Zfi5G8nE+YjG/KxyiJck0lUTOPS0soSUyDheOmgLs
-         b1EjBIyAFknyWu2DXuxVV4HiVmG+VYQjegsVfXTu+WdRU4Rad6aBrZCfiftu7U4dOaxA
-         mV9A==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6KW7AaNYtGSkNccMpXE0BdzWwfYPWWuuPK5+P+d8sdE=;
+        fh=f4DB3jEiwK6EwLhaqNOqVveETcm7S+Z8N4bLaeAa2m4=;
+        b=iZzc8wXZQ/YTyVTBrCaQihk/oSEgcgajlcPxrYfErr5vHbpmKLU8wVmCJdx7KdA1QN
+         DaulepDlyFpWDLAhQbae/jV/MzjDk5oaOY2pUUaGT2bXU/hFd5bk3QjDo/B8KQROG5+b
+         VmuP/sY5Cb6fSZwXbnnP8xPcd75eWJ+7QnHZ1NiYxXIPwNEH9pVUk2SEKdtumzGWAq3Y
+         f/Xepjcl4GOaMIufyZ7fIAdRVPfluz9P2sOVlTz/bYx/4p2WfJUjcO0pEuvL2OJ2wMrN
+         ieNqiYZhogGkMG3BuUxIAsFIQogkq41jkzmjuVkQIOM/TqUxEZq45WzDozp2xFHOVxN0
+         RETw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796210821; x=1796815621; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z2H8vUpaWEhmEeYDg5JIhQeZrMGOerHVf1yF4VLGOpg=;
-        b=wGnlGfNeE8lxNz6SuraTqj4g1y9KXk/ZPATpGTCkKo5d5t+dKoXPXZB/OOZh1p7j8m
-         YDu1bf9b2MJlQjK9AdUgeF5jaIuaA/s3ahd8qBXZGykHQ28ApsqPYIpP7KfKtKhMaqtQ
-         GSffWvbZDyeEWP6K7vSgpiu/88wDtl0ROMRJ10yxJYcjDB10ZhQK8hys7x5/9ZU97rUY
-         UopIoF3eMxkv8rs7C2vnoOtBhibdloW5CbZL66GRoKhurhgwFu0Cf8Me1WSDT76Wz13D
-         +gwHl6l8ShxGHwsGCOJEVCq0WsoEgqiw3ptJn/GovmLfBfID4ftqptkuju0sjPV69MwG
-         EZwQ==
+        d=gmail.com; s=20260707; t=1796211217; x=1796816017; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6KW7AaNYtGSkNccMpXE0BdzWwfYPWWuuPK5+P+d8sdE=;
+        b=Qy2nQHpqbnHhzai3PpYZr8+Q3ljaD70++nZcSxNw2q83o4scEImqXSplmkOU2UZrw+
+         nXTWZEUOq8yBfO2Y9AUnzqYla1RGzbGF+POaJbuXjKqiWuITF/4gU0gbKL409kZ1YeQh
+         QaNG62ncmdEY9Jdi+HuiIsqGd4RgNMRCIKGz6s4W9RflIf4tM0hCoT5TeYVdwDafgIVV
+         mmmQc2qz7fHbEtGAdPs2T9e3VM83dLKgVGvjDjLaja82NIMHxd/pXfiMqyZKxcd3PbN7
+         18nwrOK3evSY1+TJ2amN0ZsEw7FOTuysV9QErvfnkshrLiQuAv5umw0lvxvPECF6V2U4
+         WRoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796210821; x=1796815621;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=z2H8vUpaWEhmEeYDg5JIhQeZrMGOerHVf1yF4VLGOpg=;
-        b=L9a4HaizmtU01v9zthS0kpIrvzqt/80tWZ3WwrRPONWLhMvK6gbLgOjm6lLL9CAmos
-         1E824MWloAZ2ZMWz2R3SJRAFM2n4w+avn2ZtyOBLs7+9bqvIL1DTe5gmmyt5UHZQ21zS
-         Drw/a4evjYoiPzj1UZpXxMfTzdR8VwGdeNpyXCEm/kqc8+cnd3XzBz6C/iKMTBQrEKU1
-         LfAKGFkvs7AdbgDugtw/tIGn8EfnDqTcoGIJ72yopg9to+YenHf0/S11KH9B7ASoe2N6
-         RPp64VwR0FMO/veGYts0+o3z5+HW4TbMEinDluFcInSNGMFcT5HDeIxqRJcctdMq6D64
-         n9TA==
-X-Forwarded-Encrypted: i=1; AL+hErHckPYafLYDR8YSq1+U0lpjYDVCa9SkyQFGdpQAxPokFA/UhK4doLKiVtx8M75jeil68/4M2LE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+rPADLg+iXMCpOkWFVwHEaGjanzCYU9gH7NTSgkW+MFYw9K0Y
-	1ap3ackybY1UMQVUFFqo0rMCkePLNtWwM6+25xh0FzBFf8E5sWT9tgEtHCiehuA795mFLIkFC2D
-	fa9f5hnfrMSXyqLBKiraLPFHJHfknY20=
-X-Gm-Gg: AZFdTZc7zpbvMSKjsNdIgIyAazAz33Zc88I8c7YHQ9tjJsI35eKKBIeQhZwGwiNHPEm
-	32Zp9HrAeHuDvdgmdcpHYRJc9yLx5ooycY3k4w47W/ez9BZ/5dD9DfEgGydVPBqun5FI+3xjzQr
-	fGPnHb/bZCxFQWL4cSUJfg41VS/YgYcYc5eDohQnizsDtTb42NPUOn5fOu7kOsQTB6Q1zoAeVwW
-	Qss2mR3wOZFrgiknoMUQEJPPRphR/E/g2YeMR+LZwjuvAcbg8vj88rwjWG/RU1ZtN2B4Zo4KMB5
-	Cv/fYQqBB6p4XTBi+JrJsoaALb4fCDq2OmY/Aol7V3w8M20qanOT4BxvHxI3usMt7erk52otD3x
-	G3KKcd/yIJIDyajux8yHnhV0tLsbsRxRQTlXOJUaGo9Dj211nGxFVDMwyuZBgdnKcgqQ68MpK+C
-	fZsKaOOS7xVCP8ZxLe56z9I63WaYQhzlJVrL65csaWEZR1oL4wg5DO1NG0BoH2Xixb7tKzCUDK7
-	HlY+2/N9zsmtPcCxtLuF3U=
-X-Received: by 2002:a05:651c:a0ca:20b0:3ac:dda0:efdc with SMTP id
- 38308e7fff4ca-3af935b15edmr59186561fa.16.1796210820882; Wed, 02 Dec 2026
- 03:27:00 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 05:27:00 -0600
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 03:26:21 -0800
-In-Reply-To: <17dd8504-fd81-4d8e-bfd8-bdee7039c0b6@openvpn.net>
-References: <20261202073822.702-1-luob87709@gmail.com> <17dd8504-fd81-4d8e-bfd8-bdee7039c0b6@openvpn.net>
+        d=1e100.net; s=20260707; t=1796211217; x=1796816017;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6KW7AaNYtGSkNccMpXE0BdzWwfYPWWuuPK5+P+d8sdE=;
+        b=LRyMBaCO5MzAmLzrCHpwEwkGycW84dSYz6rxh6+MWSmU4IF+jpsuobXz4cOtbYlhSn
+         z0d8m2zxnDPic9FhS75du/cpH2BFlxsaKmGc5RhoSJ0hafW9vZ8SAHYE8agzuIC64fYU
+         wBbUMTmtHo+7FtQ5N4tzkTUQYS7k9Q8xUtjULBXINpEQNKD3OvtLyY2gBeqbuUHxV0nV
+         NgpjPGHJt/HZFFiyXWKcEo5EVEMBUJDiVHeRQgKa/DyY1Gq1Yoy7fOxeI1Pyt3baaB2F
+         EQNGx9QFZWE8iTa6IWqvUe3O4ZyLLGCr8HbHQmwttpeJ/ljuGLeTjms4jabjAukaWcGG
+         5VLg==
+X-Forwarded-Encrypted: i=1; AL+hErGZOB8TRp1hPWUorD6JuxOYBqMOGi51bVfjSaZDVm12PA/CfqWmBiLCuRcyU5x274lFSP4RBCw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/6hLtyABFJxjwtOO6xsuk7JThxmfxfwjqYikRRGVsV8z8FHci
+	wkndl91rFPqv0j+rWansTkeH61Zqm96V1HTy/MYUROHgLJJgrTxYBiafgvZ1qGlgDRr7eBNRo4L
+	7MFxbE0xanzDp/ky8/zCEU7KZoFTDhU0=
+X-Gm-Gg: AZFdTZfxGzmIgZgr/wW55AJSwlzobVQyNzmEZCvAw6PhtAmjJvYV/qUeqpEWzQxJCHd
+	00F+SSgiMEBRKp+e8/roxUH49wn4R16hOyAuqlhp0zdInXgnD9v1i/HcdDQZ0/naYMars8LbU/Y
+	yKtjyzyU0GK/CayWxdVEwqjxuJ0mVI0EMPXmLNTtO+j0UyfJkJ0LduVYrr9jlkLemYO4OeAC5yX
+	uitFP5ycAjyEb2VO5vaMnIh0a0b0ufvSsDIopBzO+GrUn9o2Wp0huf6LoIlf0N2MmtWcwp+zuWo
+	LGYbO6ScDExXNsAiMjRQWXc6w6g9NGHA6cOr9tMo2lg3dsLBg596EpyLraQOt9vXgBdvU579qR8
+	jnxTadnXyhlYVQUzxa2+mZjIl76MvRZfzOpt+Dg==
+X-Received: by 2002:a05:6214:5682:b0:921:743f:849 with SMTP id
+ 6a1803df08f44-921743f0b9dmr552620236d6.20.1796211217071; Wed, 02 Dec 2026
+ 03:33:37 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,29 +104,136 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Wed, 2 Dec 2026 05:27:00 -0600
-X-Gm-Features: Aa3M54oChleselL9eHO2X9YPUbwSx6BMgRZbmDyNWX8ldltOT1q7hQYd3W6Agts
-Message-ID: <CALa7h7HD8zgemqDqAFvyNbupSaB384LV5tPJqezvGmKoWXGr7Q@mail.gmail.com>
-Subject: Re: [PATCH net] ovpn: fix use-after-free in ovpn_peer_release()
-To: Antonio Quartulli <antonio@openvpn.net>, 
-	"Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>, ralf@mandelbit.com, sd@queasysnail.net
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+References: <20261201091256.3000677-1-zxyan0222@gmail.com> <37f2c70f-d37a-4022-a5d3-b2863db7c940@bootlin.com>
+In-Reply-To: <37f2c70f-d37a-4022-a5d3-b2863db7c940@bootlin.com>
+From: zhu xin <zxyan0222@gmail.com>
+Date: Wed, 2 Dec 2026 19:33:24 +0800
+X-Gm-Features: Aa3M54rvxKKVfRYURMp8AYfDRxmPoCZhsMdXls5LNmBvK-DhsnxTqqZWXWS5C88
+Message-ID: <CAP7veTLihDiX348nW-Jqp_q8MJCgbKqGpBe2aj8W_7vdN=jBtw@mail.gmail.com>
+Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Jose Abreu <Jose.Abreu@synopsys.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, ClarkWilliams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	linux-stm32@st-md-mailman.stormreply.com, 
+	linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
+	bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 09:03:49AM +0100, Antonio Quartulli wrote:
-> Thanks a lot for your contribution!
-> However, we already have the following in our queue fixing exactly the
-> same issue (+ some extra comment):
+Hi Maxime,
+
+Thanks for the review.  I saw the sashiko review result.
+
+Regarding the use-after-free in stmmac_xdp_xmit() that sashiko flagged
+(racing with XSK pool teardown): the old STMMAC_DOWN check never covered
+that path either, so this patch doesn't change it.  Since it's orthogonal
+to the interrupt-storm fix here, I'd rather address it in a separate
+patch than fold it into this one.
+
+As for this patch, I'll keep it as v1 without resending.
+
+Thanks,
+Zxyan
+
+On Wed, Dec 2, 2026 at 5:04=E2=80=AFPM Maxime Chevallier
+<maxime.chevallier@bootlin.com> wrote:
 >
-> https://patchwork.openvpn.net/project/ovpn/patch/79158eb33d6442ca84b03593596407cee8aaec0c.1795703343.git.ralf@mandelbit.com/
-
-Hi Antonio,
-
-Thanks for letting me know and for the pointer! Glad to see the fix is
-already queued.
-
-Best regards,
-Bin Luo
+> Hi,
+>
+> On 12/1/26 10:12, Zxyan Zhu wrote:
+> > STMMAC_DOWN was introduced by commit 34877a15f787 ("net: stmmac: Rework=
+ and fix
+> > TX Timeout code") to mark the window where stmmac_reset_subtask() runs
+> > dev_close()/dev_open().  However, the flag is only ever set and cleared
+> > inside stmmac_reset_subtask(), yet most of its call sites treat it as i=
+f
+> > it meant "interface is down".  That mismatch is not just misleading, it
+> > is the source of an interrupt storm.
+> >
+> > On a PREEMPT_RT system, fault-injecting an uncorrectable dwxgmac2 safet=
+y
+> > error (src3 FSM RX parity) while traffic is running makes
+> > stmmac_global_err() schedule stmmac_reset_subtask(), which does
+> > dev_close()/dev_open().  While dev_close() blocks in synchronize_net()
+> > waiting for an RCU grace period, a pending level-triggered DMA interrup=
+t
+> > makes the handlers bail out early:
+> >
+> >         /* Check if adapter is up */
+> >         if (test_bit(STMMAC_DOWN, &priv->state))
+> >                 return IRQ_HANDLED;
+> >
+> > without clearing any interrupt status.  The level IRQ stays asserted, t=
+he
+> > interrupt counter storms from ~2.7k to ~14M in about 28 s (~500k irqs/s=
+),
+> > starving the rcuc kthread so the RCU grace period never completes:
+> >
+> >         rcu: INFO: rcu_preempt self-detected stall on CPU
+> >         rcu:     0-....: (7499 ticks this GP) ... rcuc=3D7499 jiffies(s=
+tarved)
+> >
+> >         __wait_rcu_gp
+> >         synchronize_rcu_normal
+> >         synchronize_rcu_expedited
+> >         synchronize_net
+> >         dev_deactivate_many
+> >         __dev_close_many
+> >         netif_close_many
+> >         netif_close
+> >         dev_close
+> >         stmmac_service_task
+> >
+> > The board then panics on panic_on_rcu_stall.
+> >
+> > The STMMAC_DOWN early-returns do not actually protect anything: the
+> > concurrent teardown is already serialized by free_irq(), which
+> > synchronizes with in-flight handlers before freeing the DMA descriptors=
+,
+> > so the interrupt handlers can run normally during the reset window.
+> > Remove the flag entirely and let the handlers clear the interrupt statu=
+s
+> > as they normally do.  This matches the direction suggested by the stmma=
+c
+> > maintainer: the flag only causes problems while the call sites already
+> > work without it.
+> >
+> > The remaining uses are covered by existing mechanisms instead of a
+> > dedicated flag: stmmac_service_event_schedule() is already guarded by
+> > STMMAC_SERVICE_SCHED; stmmac_xdp_xmit() and stmmac_xsk_wakeup() now tes=
+t
+> > STMMAC_RESETING, which stmmac_reset_subtask() sets before dev_close() a=
+nd
+> > clears after dev_open(), so the whole reset window (including the
+> > ndo_open() half, where netif_running() is already true before the DMA
+> > rings are rebuilt) is rejected; and stmmac_reset_subtask() is guarded b=
+y
+> > STMMAC_RESET_REQUESTED plus STMMAC_RESETING.
+> >
+> > With the fix, on a local board (dwxgmac2), injecting the same safety
+> > error while traffic is running completes the reset cleanly and the main
+> > IRQ counter no longer storms.
+> >
+> > Fixes: 34877a15f787 ("net: stmmac: Rework and fix TX Timeout code")
+> > Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> > Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@=
+unisoc.com/
+> > Signed-off-by: Zxyan Zhu <zxyan0222@gmail.com>
+>
+> Thanks for working on this. The commit log is quite verbose and the
+> "why" is drowned in details, if you need to resend when sashiko/clashiko
+> look at this, feel free to reduce a bit the commit message or even
+> better, write it by hand :)
+>
+> Anyway,
+>
+> Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+>
+> Maxime
+>
