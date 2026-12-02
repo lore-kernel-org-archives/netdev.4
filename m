@@ -1,69 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225379;
-	b=YFAgjXly6CRJlfSAZ2qA65P5xyI8yqs5Hau4xRcB706mHwKnl4/BlwBF+5lnSe4mYvcY
-	 shTnyp+TiuWQMpWjR0kS+21Vd9XH6pvyDajMVnUwOJ7luGUp1xJR1fOrxrtLcYKVubw6n
-	 MkzZXKKuNrknSdI1H+EHTox1ZjJ9IiSQQXbQhQ41WF2PpliUPlNFdjjnZuMYQBaODXClL
-	 f0LktvPebzX3pJadd+qzzf7VnB5jthnPk4IZS2Gh2p3hJZutiLNJJKSGLsh3vcwP81GoA
-	 HiWHBD7xwqjgQ3hcW2beR8p06JWjmfDKq7q67K10YpRseAez1BFgOquXMfw1jLM0jyA==
+	t=1796225536;
+	b=xgRTsqubQGhzsKPm4iJnWdMVvjIduaG4ecD5Loyy6dp5c1//KRgSaLM4qmY+qAwqW/ND
+	 jk+DTJKaMqZLow8KP2hH2WJchtTGjYrarYqWk6vJlo0MaXqfFkPJxrxEjI75xX1SR87Ej
+	 DJDJzxqKDe7UMieehGNjlfZOIsxcojyTnvgVsAKHfPg2L4wmyhasTeOjCt2+0VM7T7fXM
+	 D2fm+BGpQBNYU7wacc0awwKgY3nN4lHduoDXUJi2l05+cv28hBQkrrhHlGEJSce1cqNRy
+	 Yxp4/sJ3dlz7dGBMcAKobYjQ3YSLA/CScy4ICPCWffMAgN2S2D4Z/MtYJWwt03a8cmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225379;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=t84FYZRLVzNNTWwqJ316YJzIl7T5J/81IkEl9TC5FCI=;
-	b=EDrM6hXoDw44oPg2uezoVUed/JXb7DweDSCs0eHdJ0qCr/lcSB4jWIcTGRqqAg3MFv+W
-	 7VVb7UYygGlAqO4XL/Yhwz6g8Y5xWL8OII4vnG9W4EXzN6mZhzc8Kj2V8aT+AZTqyaV0e
-	 JaIXuCLlP9S/q0rdkZAO23jgO0W9MdZ4uP3GkLXfRwPLXAtbmj3Tqzu7+rmeJ5ehngDle
-	 PSgNNFGNxxkGB0nJbczGVxzEkftSSL9bKcPLp3B8hjBOhFx1/BlpAy1KM07h3zbmyvD+r
-	 Us3nFoi2bPm5Z4MF0Iz/BIOdomgd2FbMU5kxgJZlz4EActqSBm5Wh1lWGJ9lX4TiQUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225536;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Lks1J8a3N2apKgV2pD74oFWmp9oajRaxH9CdTODFF7Y=;
+	b=lVvYX0XrNi4/t/G70h/XoBhLphD2lpxDrisdHMZ8rCgqO5OP8elC2A62TTAsdM1Y1ZX7
+	 g9Pc/V2eD2Hsvm9+MJO2cLlbXH46EaD8hnZZZkhp712MUhfWMQmT0O+DnSyE3DSxAysDX
+	 wNk2ufFTzIUP1iStOeE1yHQe2BjdIFa5p1aaAL+w/C8d+ViA2YYDBDnSMfWKcQpLOq/jc
+	 r48ZD6PdFrReN1UvIlF35RLbtIk5cVrl/NMPgyb0hiExbHJ08I8zPiQzqnw2xVnsseAgT
+	 RQ/ooInb1fh6MGWQ95GVn3iZGjp/ihDw1hmvY1fiVlJ4Ae/vk2i1KxRn9zSw4IpaxyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=wwfNDNVK;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i42nNJtd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24802606A31A;
-	Wed,  2 Dec 2026 15:29:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24802606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE348606A31A;
+	Wed,  2 Dec 2026 15:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=wwfNDNVK
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jfhWh1zrLz4yjjC;
-	Wed, 02 Dec 2026 23:29:36 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796225376;
-	bh=hvcViuSAaXleZeMrI+Rfsm7e12aQqqTUcR8gf/S7/+c=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=wwfNDNVKVwfLHBQJigvrepFCU0Q1Ra9I0MWsBflkK9rdlNKaGzpvRK2W0VQvfv5H7
-	 ur1GOOicAg4mFn8O/OV07DY2KoD1wlOXAS5dKCKWCsunzpRiZpzHKyTSSRSQYNQqml
-	 8RA0H4mODT4AVNN8x8FcIWIavQGy3m4yhpG6eg2rtKtC9j5vHutlHb/n06kYf9eGkx
-	 3KhqGes+D0D6qzE/Pp6b5+/MS0Kd7I2K1xP6vAKegNzWwxjeE3ybPetTs7A1lAbXUu
-	 ry9iGPCG5FcpJlUQ3Xg3dc267tjT5Tf+uAZKedYpcADbDmAZiKpILARjreDRPVme5b
-	 yClLMteayvW2Q==
-Received: from njy2app03.zte.com.cn ([10.40.13.14])
-	by mse-fl2.zte.com.cn with SMTP id 6B2FTRw4004936;
-	Wed, 2 Dec 2026 23:29:27 +0800 (+08)
-	(envelope-from han.junyang@zte.com.cn)
-Received: from mapi (njy2app04[null])
-	by mapi (Zmail) with MAPI id mid204;
-	Wed, 2 Dec 2026 23:29:30 +0800 (CST)
-X-Zmail-TransId: 2afc6b10395aa84-8ca43
-X-Mailer: Zmail v1.0
-Message-ID: <202612022329309814WmFpLPY9GoyrNLipyCEV@zte.com.cn>
-In-Reply-To: <20261202232355597yBiJHMO2VzCQQD_sJdWdV@zte.com.cn>
-References: 20261202232355597yBiJHMO2VzCQQD_sJdWdV@zte.com.cn
-Date: Wed, 2 Dec 2026 23:29:30 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i42nNJtd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18AC91F00896;
+	Wed,  2 Dec 2026 15:32:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225536;
+	bh=Lks1J8a3N2apKgV2pD74oFWmp9oajRaxH9CdTODFF7Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=i42nNJtd+y4AUd2y3ZmgZ++C6ddhYXcwfvS2ryiqBFbPGe6DfFaQHxmC3J6A6z2Nq
+	 Z5pfpzXho56HVWB/fOIEMlJmQjsHUKVl8a3vb89Uhv2MPPvC6KwGwk1QM55ER7unuQ
+	 CRoxK0fKrzCoSvqVxxaQUrEg5JwJwfrOw8YGMUkYK2pIS9KrwEXH9dB9IfuFj9wOTw
+	 rY4o1I9Q1dg0leYW3L4Bwjvglmp3YaV8bYJgKDgwQOVMSOZzhODjMyTYcugBgx6Z2f
+	 hXCNeft+NT8cI5sr2uM/AIc1eVdLh6XFGlv4lWcq+aZ1nGNFOluhYjQZDRRJXQOMZO
+	 0h8z5ztkfSUzQ==
+From: Simon Horman <horms@kernel.org>
+To: xuyuqiabc@gmail.com
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	oe-linux-nfc@lists.linux.dev,
+	david@ixit.cz,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	stable@vger.kernel.org,
+	vega@nebusec.ai,
+	weir@nebusec.ai,
+	xuyq21@lenovo.com,
+	mgreer@animalcreek.com,
+	u.kleine-koenig@baylibre.com,
+	ian.ray@gehealthcare.com,
+	dmitry.torokhov@gmail.com,
+	thierry.escande@linux.intel.com,
+	sameo@linux.intel.com
+Subject: Re: [PATCH net v3 1/1] nfc: digital: fix use-after-free in unregister
+Date: Wed,  2 Dec 2026 15:31:36 +0000
+Message-ID: <20261202153135.109610-2-horms@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261121181620.57904-1-xuyuqiabc@gmail.com>
+References: <20261121181620.57904-1-xuyuqiabc@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,264 +73,126 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <han.junyang@zte.com.cn>
-To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>,
-        <kuba@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>
-Cc: <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
-        <han.junyang@zte.com.cn>, <ran.ming@zte.com.cn>,
-        <han.chengfei@zte.com.cn>, <zhang.yanze@zte.com.cn>
-Subject: =?UTF-8?B?W1BBVENIIG5ldC1uZXh0IHY3IDIvMl0gZGluZ2hhaTogYWRkIGFzeW5jIGV2ZW50IHF1ZXVlIGZvciBmaXJtd2FyZQogbm90aWZpY2F0aW9ucw==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6B2FTRw4004936
-X-TLS: YES
-X-ENVELOPE-SENDER: han.junyang@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Wed, 02 Dec 2026 23:29:36 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B103960.000/4jfhWh1zrLz4yjjC
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Junyang Han <han.junyang@zte.com.cn>
-
-This adds an event queue table and one async event queue that receives
-firmware notifications from the RISC-V management core. The queue takes
-one MSI-X vector from the async pool, and the PF probe/remove paths
-create and tear it down.
-
-The interrupt handler reads the message header from the PF receive
-sub-channel of the BAR message area and dispatches the event_id over the
-per-event-type notifier chains. A header without the valid bit set does
-not carry a new message and is ignored; after a message has been
-dispatched the valid bit is cleared so that the firmware can post the
-next one.
-
-The BAR message channel handshake that tells the firmware which vectors
-to signal comes with the BAR message subsystem in a later series.
-
-Signed-off-by: Junyang Han <han.junyang@zte.com.cn>
+This is an AI-generated review of your patch. The human sending this
+email says "This review does seem to be a legitimate concern, I'd
+suggest dropping the duplicate call to cancel_delayed_work() in
+trf7970a_abort_cmd()"
+Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261121181620.57904-1-xuyuqiabc@gmail.com?part=1
 ---
- drivers/net/ethernet/zte/dinghai/zxdh_eq.c | 142 +++++++++++++++++++++
- drivers/net/ethernet/zte/dinghai/zxdh_eq.h |  62 +++++++++
- 2 files changed, 204 insertions(+)
- create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.c
- create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.h
+nfc: digital: fix use-after-free in unregister
 
-diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_eq.c b/drivers/net/ethernet/zte/dinghai/zxdh_eq.c
-new file mode 100644
-index 000000000000..ff18b70b4aef
---- /dev/null
-+++ b/drivers/net/ethernet/zte/dinghai/zxdh_eq.c
-@@ -0,0 +1,142 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * ZTE DingHai Ethernet driver - event queue plumbing
-+ * Copyright (c) 2022-2026, ZTE Corporation.
-+ *
-+ * Async event queues are the delivery path for firmware notifications:
-+ * a queue owns one MSI-X vector of the async pool and fans interrupts
-+ * out to the per-event-type notifier chains of the event queue table.
-+ * The BAR message channel handshake that tells the firmware which
-+ * vectors to signal comes with the BAR message subsystem in a later
-+ * series; the PF side wired here is live as soon as that channel is
-+ * enabled.
-+ */
-+
-+#include <linux/io.h>
-+#include <linux/kernel.h>
-+#include <linux/notifier.h>
-+#include <linux/slab.h>
-+
-+#include "en_pf.h"
-+#include "zxdh_eq.h"
-+#include "zxdh_irq.h"
-+
-+/* PF side of the event queue table: one async EQ fed by the RISC-V
-+ * management core.
-+ */
-+struct zxdh_pf_eq_table {
-+	struct zxdh_eq_async riscv_eq;
-+};
-+
-+static u32 zxdh_eq_hdr_get(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_pf_dev *pf_dev = zxdh_dev->priv;
-+
-+	return ioread32(pf_dev->pci_ioremap_addr[0] + ZXDH_BAR_MSG_SUBCHAN_RECV);
-+}
-+
-+/* Clear the valid bit so that the firmware can post the next message. */
-+static void zxdh_eq_hdr_release(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_pf_dev *pf_dev = zxdh_dev->priv;
-+	void __iomem *subchan;
-+	u32 hdr;
-+
-+	subchan = pf_dev->pci_ioremap_addr[0] + ZXDH_BAR_MSG_SUBCHAN_RECV;
-+	hdr = ioread32(subchan);
-+	hdr &= ~ZXDH_BAR_MSG_VALID;
-+	iowrite32(hdr, subchan);
-+}
-+
-+static enum zxdh_eq_event_type zxdh_eq_event_type_get(u16 event_id)
-+{
-+	if (event_id == ZXDH_MSG_MODULE_RISC_READY)
-+		return ZXDH_EQ_EVENT_TYPE_RISCV_READY;
-+
-+	/* Only the RISC-V ready notification is dispatched in this
-+	 * series; the remaining firmware events arrive with the BAR
-+	 * message subsystem.
-+	 */
-+	return ZXDH_EQ_EVENT_TYPE_MAX;
-+}
-+
-+static int zxdh_eq_async_riscv_int(struct notifier_block *nb,
-+				   unsigned long action, void *data)
-+{
-+	struct zxdh_eq_async *eq = container_of(nb, struct zxdh_eq_async, irq_nb);
-+	struct zxdh_core_dev *zxdh_dev = eq->priv;
-+	enum zxdh_eq_event_type event_type;
-+	u32 hdr;
-+
-+	hdr = zxdh_eq_hdr_get(zxdh_dev);
-+	if (!(hdr & ZXDH_BAR_MSG_VALID))
-+		return NOTIFY_DONE;
-+
-+	event_type = zxdh_eq_event_type_get(ZXDH_BAR_MSG_EVENT_ID(hdr));
-+	if (event_type != ZXDH_EQ_EVENT_TYPE_MAX)
-+		atomic_notifier_call_chain(&zxdh_dev->eq_table.nh[event_type],
-+					   event_type, NULL);
-+
-+	zxdh_eq_hdr_release(zxdh_dev);
-+
-+	return NOTIFY_OK;
-+}
-+
-+int zxdh_pf_eq_table_init(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_eq_table *table = &zxdh_dev->eq_table;
-+	struct zxdh_pf_eq_table *priv;
-+	struct zxdh_eq_async *eq;
-+	int err;
-+	int i;
-+
-+	priv = kvzalloc_obj(*priv, GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+	table->priv = priv;
-+
-+	for (i = 0; i < ZXDH_EQ_EVENT_TYPE_MAX; i++)
-+		ATOMIC_INIT_NOTIFIER_HEAD(&table->nh[i]);
-+
-+	eq = &priv->riscv_eq;
-+	eq->priv = zxdh_dev;
-+	eq->irq = zxdh_pf_async_irq_request(zxdh_dev);
-+	if (IS_ERR(eq->irq)) {
-+		err = PTR_ERR(eq->irq);
-+		goto err_irq;
-+	}
-+
-+	eq->irq_nb.notifier_call = zxdh_eq_async_riscv_int;
-+	err = zxdh_irq_attach_nb(eq->irq, &eq->irq_nb);
-+	if (err)
-+		goto err_attach;
-+
-+	return 0;
-+
-+err_attach:
-+	zxdh_irqs_release_vectors(&eq->irq, 1);
-+err_irq:
-+	eq->irq = NULL;
-+	return err;
-+}
-+
-+void zxdh_pf_eq_table_destroy(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_pf_eq_table *pf_eq_table = zxdh_dev->eq_table.priv;
-+	struct zxdh_eq_table *table = &zxdh_dev->eq_table;
-+	struct zxdh_eq_async *eq;
-+
-+	if (!pf_eq_table)
-+		return;
-+
-+	eq = &pf_eq_table->riscv_eq;
-+
-+	if (eq->irq) {
-+		zxdh_irq_detach_nb(eq->irq, &eq->irq_nb);
-+		zxdh_irqs_release_vectors(&eq->irq, 1);
-+		eq->irq = NULL;
-+	}
-+
-+	kvfree(table->priv);
-+	table->priv = NULL;
-+}
-diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_eq.h b/drivers/net/ethernet/zte/dinghai/zxdh_eq.h
-new file mode 100644
-index 000000000000..c80c042877c3
---- /dev/null
-+++ b/drivers/net/ethernet/zte/dinghai/zxdh_eq.h
-@@ -0,0 +1,62 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * ZTE DingHai Ethernet driver - event queue abstraction
-+ * Copyright (c) 2022-2026, ZTE Corporation.
-+ */
-+
-+#ifndef __ZXDH_EQ_H__
-+#define __ZXDH_EQ_H__
-+
-+#include <linux/bits.h>
-+#include <linux/notifier.h>
-+
-+struct zxdh_core_dev;
-+struct zxdh_irq;
-+
-+/* BAR message area: shared-memory mailbox between the driver and the
-+ * firmware, split into sub-channels of 2048 bytes. Notifications from
-+ * the RISC-V management core are posted to the PF receive sub-channel,
-+ * one interval above the area base.
-+ */
-+#define ZXDH_BAR_MSG_OFFSET		0x2000
-+#define ZXDH_BAR_MSG_SUBCHAN_INTERVAL	2048
-+#define ZXDH_BAR_MSG_SUBCHAN_RECV	(ZXDH_BAR_MSG_OFFSET +	\
-+					 ZXDH_BAR_MSG_SUBCHAN_INTERVAL)
-+
-+/* BAR message header: byte 0 carries the channel flags, the event_id
-+ * sits at byte offset 2.
-+ */
-+#define ZXDH_BAR_MSG_VALID		BIT(0)
-+#define ZXDH_BAR_MSG_EVENT_ID(hdr)	((hdr) >> 16)
-+
-+/* event_id of the "RISC-V core ready" firmware notification. */
-+#define ZXDH_MSG_MODULE_RISC_READY	13
-+
-+/* Event types the upper layers can subscribe to over the per-type
-+ * notifier chains of the event queue table. The full catalogue lives
-+ * in the firmware; only the ones dispatched in this series are named.
-+ */
-+enum zxdh_eq_event_type {
-+	ZXDH_EQ_EVENT_TYPE_RISCV_READY = 0,
-+	ZXDH_EQ_EVENT_TYPE_MAX,
-+};
-+
-+/* Asynchronous event queue delivering firmware notifications to the
-+ * driver without a request/reply handshake.
-+ */
-+struct zxdh_eq_async {
-+	struct zxdh_irq *irq;
-+	struct notifier_block irq_nb;
-+	void *priv;
-+};
-+
-+struct zxdh_eq_table {
-+	/* Notifier chains fanned out by event type. */
-+	struct atomic_notifier_head nh[ZXDH_EQ_EVENT_TYPE_MAX];
-+	void *priv;
-+};
-+
-+int zxdh_pf_eq_table_init(struct zxdh_core_dev *zxdh_dev);
-+void zxdh_pf_eq_table_destroy(struct zxdh_core_dev *zxdh_dev);
-+
-+#endif /* __ZXDH_EQ_H__ */
+This patch makes nfc_digital_unregister_device() abort the in-flight
+driver command and drain the completion works before it frees the queued
+commands. It also stops new commands from being queued or submitted once
+the device is shutting down. The port100, nfcsim, st95hf and trf7970a
+drivers are updated so that no completion callback can run after abort or
+removal.
+
+> diff --git a/drivers/nfc/trf7970a.c b/drivers/nfc/trf7970a.c
+> index 001748d91ec1c..bf3567c146fff 100644
+> --- a/drivers/nfc/trf7970a.c
+> +++ b/drivers/nfc/trf7970a.c
+> @@ -652,6 +652,12 @@ static void trf7970a_send_upstream(struct trf7970a *trf)
+>  	dev_kfree_skb_any(trf->tx_skb);
+>  	trf->tx_skb = NULL;
+>  
+> +	/*
+> +	 * A timeout handler may already be running and waiting for trf->lock.
+> +	 * It must not deliver another completion after this one.
+> +	 */
+> +	trf->ignore_timeout = true;
+> +
+
+[Severity: High]
+This is a pre-existing issue, but with this change, can
+trf7970a_issue_eof() leave the driver stuck with a stale cb_arg when
+trf7970a_cmd() fails?
+
+trf7970a_issue_eof() does not return after it completes the command on an
+error:
+
+drivers/nfc/trf7970a.c:trf7970a_issue_eof() {
+	ret = trf7970a_cmd(trf, TRF7970A_CMD_FIFO_RESET);
+	if (ret)
+		trf7970a_send_err_upstream(trf, ret);
+
+	ret = trf7970a_cmd(trf, TRF7970A_CMD_EOF);
+	if (ret)
+		trf7970a_send_err_upstream(trf, ret);
+
+	trf->state = TRF7970A_ST_WAIT_FOR_RX_DATA;
+	...
+	schedule_delayed_work(&trf->timeout_work,
+			      msecs_to_jiffies(trf->timeout));
+}
+
+The first trf7970a_send_err_upstream() calls trf->cb(), which is
+digital_send_cmd_complete(). That queues cmd_complete_work, which frees
+the digital_cmd.
+
+If the EOF command fails as well, the second call passes the same cb_arg
+again. digital_send_cmd_complete() can then write cmd->resp into a freed
+digital_cmd and queue cmd_complete_work again.
+
+In both cases the state goes back to TRF7970A_ST_WAIT_FOR_RX_DATA and a
+new timeout is armed for a command that has already completed.
+trf->cb_arg is never cleared.
+
+Before this patch, the re-armed timeout delivered that stale completion.
+With the unconditional ignore_timeout = true above,
+trf7970a_timeout_work_handler() now only clears the flag:
+
+	if (trf->ignore_timeout)
+		trf->ignore_timeout = false;
+
+The device then stays in WAIT_FOR_RX_DATA. trf7970a_send_cmd() and
+_trf7970a_tg_listen() reject every new command with -EIO ("Bogus state"),
+so cb_arg is never refreshed.
+
+What happens on the next event in that state? An SRX IRQ would reach
+skb_tailroom(skb) in trf7970a_drain_fifo() with trf->rx_skb == NULL. An
+error IRQ, or trf7970a_shutdown() on suspend or remove, would call
+trf->cb() through trf7970a_send_err_upstream(trf, -ECANCELED) with the
+freed digital_cmd as cb_arg.
+
+Should trf7970a_issue_eof() return after each trf7970a_send_err_upstream()
+call?
+
+[ ... ]
+
+> @@ -1903,7 +1909,9 @@ static void trf7970a_abort_cmd(struct nfc_digital_dev *ddev)
+>  		trf->aborting = true;
+>  		break;
+>  	case TRF7970A_ST_LISTENING:
+> -		trf->ignore_timeout = !cancel_delayed_work(&trf->timeout_work);
+> +	case TRF7970A_ST_LISTENING_MD:
+> +		if (!cancel_delayed_work(&trf->timeout_work))
+> +			trf->ignore_timeout = true;
+>  		trf7970a_send_err_upstream(trf, -ECANCELED);
+
+[Severity: Low]
+The commit message says:
+
+    Preserve an ignore_timeout already set by the IRQ path, and cancel the
+    timeout work synchronously after shutdown and before unregister
+
+Does this conditional store change anything?
+trf7970a_send_err_upstream() calls cancel_delayed_work() again and then
+calls trf7970a_send_upstream(). That function now sets
+trf->ignore_timeout = true unconditionally.
+
+So ignore_timeout ends up true whichever branch is taken here. The same
+is true of the new LISTENING_MD hunk in trf7970a_shutdown().
+
+The store that actually stops a running timeout handler from completing
+the command a second time is the one added to trf7970a_send_upstream().
+
+This is tagged for stable. Could the commit message say that the abort and
+shutdown hunks depend on the trf7970a_send_upstream() change, so a
+backport does not take one without the other? Alternatively, could the
+redundant cancel_delayed_work() and conditional store be dropped?
 -- 
-2.27.0
+pw-bot: changes-requested
