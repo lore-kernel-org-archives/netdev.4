@@ -1,105 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237821;
-	b=wnhclPoSKdOvi9TkPlZX8SAFEKYLvkN2QTEzAvJtiQEAgE2Vm9yrOAbUOznIkZimMOi9
-	 a1DaN93hTdssbQmU2Q0WmA/pt0UeZF245x76EX2IidoYNt/xN1sYTJBjg6WdCbTPBOQ2K
-	 QZhzHfGpDyIFaONQwL9DBKyscf4NTJvOHVG8g/TWIiuZTrX5i5326iUEK9cNZtQlOwU6d
-	 BAIXT2UCIgnwPRac0C2lajFh2pBlYjKcEWufB/LZW7r2FGEC7Ea4WozzG/6A+fmWzfUar
-	 5p8roC0TE8y40C7us3sHzCPkyAXV4Se6itF59NjE5pkVus6EsjVy2izCP35ZE4NgaNA==
+	t=1796237863;
+	b=5idQQMzyy60MulC9AhBcsVvl0kGn3MORrMQuFvuOM4878ljKWTZH0xZ/rSW5IZ2WSBbD
+	 F0/SvYaMUYG4E2jLY6ImXEjhtIi1qz9RVBlY2wlmhH1JhOuNtfRlrIcIXnaVFxR+AjLOZ
+	 eqwM5gqQ5dtblUhD6RCY6x0Q/whQ+OF44ZjujRPiV3iR/xC4fZjcoS7ux3RdfhXCost3k
+	 a5LmOSBoxH9nTCm6mJFo5c2G++B2ClfTE/pIGUggCitYZ317rBWJx7zHozm3wSgrMP1gj
+	 kCn3T5DSfi2hVzPSvsoGLE8rLCGVUT3CI5KeSHKPz/IOHQ4mvRk+KyykIzFKXvVPCYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237863;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wV1hlGqS8fHPGaK152JCix3+4Mm/9tJhC3DQC5srj/Q=;
-	b=f2uR/3VpKIBfl4JDaABRiN9Gh+sT5BZIO3aCTsXAG1iarSfIzg6dHoL38985v4DQMuwC
-	 y8uIWPUUkbTKuaUObkTNMHTLva2iGxjFWH7NuOU177TWYTZRfUEm7cPYTg8+I9yle+64M
-	 MYjWNiAl6RLz+v2LKq9iNAC8vnSQnqlo0ymbx2dHnt0+2UXAu7GjTG5R0AXfcWhsA0Wl7
-	 5slsm80uqZZPFl0XhyhN7tVqFKi73tJTsvcaZaznYGl3YgTUMzQlQURIXqrmXucteJE+W
-	 EMZE3Hy03rxe1RGJeMmcBswcXGmcSCpwgVoR9dm7ZKsLmn9fFKghIMw7NPt9jIEKr5A==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=G5aEq/uE3xUkrR0qeD2xHTyte/dOnK+nMpRLnASYTsE=;
+	b=2/ZfweChjN258C5RJrfgQARDzaeuyGUmbYHdKHbGBK4JSpugJ+T4CtTEHKLjGWAsdGni
+	 st1V1+iOH70TrE5yLxnjpGD2USyYl4V7SFzRTXlJshMkIRfWZdQIhBHAvuuIt1GrtdXlC
+	 Yjo2hGTmGGYPLOm4x4dQsyivEJhTTdGZ8f+WZM17s9zzjj5BMUjxz6JjdobMxjoUr5lke
+	 dqJZdlESEvgxgg1nosRtQ2yP1K6lGjkvUzdYGTd1sOCJv3Cif2BpoC9mmjq103OgMf+I+
+	 bntELV7rVt/bQdd0DbH6u/ofOF+VLq/griYb9CIMiv6liF/rzVzPAr6Q0ewuZspwL+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Hjenco39;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h19TlntN;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413F9606A6A1
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 18:57:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 413F9606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7120D606A32C
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 18:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7120D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Hjenco39
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f037bc348dso104858235ad.0
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 10:57:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h19TlntN
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so18641168eec.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 10:57:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796237820; x=1796842620; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wV1hlGqS8fHPGaK152JCix3+4Mm/9tJhC3DQC5srj/Q=;
-        b=Hjenco39W7Ts3A5fDzrP8HETRyf6wJk1SURcT1pZIgApw4Cb6W8QbD0Mu5bFxxCIPn
-         77loFj9qSP1a8zfJAVlSvnLsCjwpFDlPrrqbEIXWveb4fT3+S9sVh2XA9BSjSCtWnVgb
-         W2ffURPXEOcf5fydFIPBTRBFieW2vRTuiRu8euBBXloIbjTvFjPTf0JyFLrr8EPwejmu
-         cKu9y6UrzagZnvzojEbP/pUxaMp+6KMJLBSzY17ePRvfs4a/Q7YGwb50hm66CYxM7iKw
-         VPlVd7tcnIW+BcpT82geFWZOK+zPi4Jt7OMH3WKe4X4tpmuCWKKNLKDnQv3kggqRlghb
-         Tv1A==
+        d=gmail.com; s=20260707; t=1796237863; x=1796842663; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G5aEq/uE3xUkrR0qeD2xHTyte/dOnK+nMpRLnASYTsE=;
+        b=h19TlntNeURY/bWZxA6SLafiFD3mcVC30REleyGAfrSlcliGlfryKv2Ft5Z4aTaBfQ
+         qymky3k7R1LskqRj8LOmWKlnZwAc5gExT4/3SVJJok1eny1mnYeMCCq3EcE2H0p+uPoR
+         rEycJbjscqB0EwgtNiA8PEQOtIo+N0qAmeYm49+57zvG2jst14WP/Sn77DlsPz7d1ZGe
+         CP9jjppqD7vfk66z359M0ukcWszjTngP2DCUFcI5+eTR8UWKJ/qXiW3GMqAxQzWVKZhz
+         EcoiTSSgLt4vrspyg02erVc9dyyS7B+ha09fCryVDMrRK3aDrqDzeGyjQPgAjAakWcF+
+         2Eqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796237820; x=1796842620;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wV1hlGqS8fHPGaK152JCix3+4Mm/9tJhC3DQC5srj/Q=;
-        b=Jj1/iBVmZwtdgPH0R9BA5vhgYsB53aUT9hOkQd4IXNvbhjpv7OtnYZ40wRWHTtyDt5
-         jjsVIRHsvHQSoiYF86HA89dGLK+6ZsmY9LxpEoeEtmfn2NR5NZrYAeuKo4fTEa+2qR7w
-         qIaRum91xpe3oBIMOIKYnFnFvd1rd5ur01IZc0GDQ90hBqmnm8Yjg8l4rFaFH5X38txv
-         Rw94nb6NfRDGAohaJKKP7dQwNkYhOakzJGuiT8RUDT9azpwAw/NbIFLzBb/+uH+7GTWS
-         lcUr9WMU6HyxjIB9nKYCq31et74H5T8/qMjtDknE+oxTUWdRX7jTskGL78JpKYIyKjyy
-         4BwQ==
-X-Gm-Message-State: APuU4Z+ZXN63WXBp56fvr7Z8jXr5k0vUahtmHy8Sc1eNI75kSO6i8EQb
-	U4OZtaU9y0A9Qaxjmx+XpWqDDglzx9OqntauZg2rhNBE1RLIYH+uuz/do3ddKwSYijmqxI/z8QI
-	zNjfH
-X-Gm-Gg: AZFdTZdjj9L4pSUi26cwyxhyVjxJnE+h9aoD7X6135fu9x+2Bemv+y7q/ZMU4WbJnGi
-	Eu/O0kD1n6NmbGuAdd8ywMLTCT9/F1QkfBWLnR6MYB8SXfZOqlUS9yvbDAlvCN//dDS9hY0iSNd
-	6X/Rm5FYK8UYC0DhkE3Q6haLwHtmi4UPvhCtZjvtzyX1ai5Pofzp0fT1rwbanpvxH2XHxxVvY2S
-	evjRlKkWTxSKNHjP8kV6/La11sfmTZXTxRAE/LSggi9AdFU7UBQwiMQS4Nr7cfjJWm8inhBLDlJ
-	IRDcnhb/Ys2g40kCzXrPDAbILAYDC1fWBDRt1YclvQwE2+841ELrliMl+duo9ilsv7jtzUxhUMW
-	TI+XipHcCYeFnCGl0tHdyWgGO+kXxW/ICG87JCs+RFI9CN9qBBZ1tmB2tlM2RVAWwkEtkdT0fkD
-	AZ/WDuI4xlhPi+I0iin9KqMh2VvzG/ihVXVbbAcxx/TTlELe57eURb69JvFwgnhB0eoqStmD17a
-	uHi/F9v1ZScFgJo0kn/m5U+m6TC7cidszWP7OzyOTfk1BZT/GaBKJSjpLc+3KsVKWqN/NdXFAD7
-	ErX746fgEQ/FOYTyPZsyBBTMBLx500Peer5Vm/NNT2JD
-X-Received: by 2002:a17:902:ea08:b0:2f0:4667:7e36 with SMTP id d9443c01a7336-2f046677fc9mr434973175ad.23.1796237820397;
-        Wed, 02 Dec 2026 10:57:00 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:5f::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f16e685d36sm27819275ad.48.2026.12.02.10.56.59
+        d=1e100.net; s=20260707; t=1796237863; x=1796842663;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G5aEq/uE3xUkrR0qeD2xHTyte/dOnK+nMpRLnASYTsE=;
+        b=j8UzimG6ZlpPaYY6fod/VBNC31Sh5kGfnepA5OQz/BvrjqEDzfikm9eNxQGp0jE/zj
+         sU7nM4wPawwFAC94s+itbLhZY23vjC8LuAO+r8/YRPRwC9fKGyIIcxIhUTPNg0oYFY4V
+         sX1rZHXqEF54HpOuEoUPROqXttp2dWTpjoOaE4f5sfYntswTVsT/5qvxRn6cdoCNJLW0
+         Lu8PKbULvax0rwWS+2OI5iFXRz/HJpeTyNxdCSCv/st3PGAR+ZKA6CAkZFbAlgOIjNCw
+         H10lv0MnLof3c0I4Jxai20t7rM75iJhAu6VLWuY0EUffgH4hRPKeBJ32q1LpSIrvY6uc
+         xbXA==
+X-Gm-Message-State: APuU4Z8OxvQiP4bha3JDPerC3fG4NElloClxqh3JT9wR8hEmPX6u/v3I
+	JAzeJyCEx71UcFgtMY2lbEIzDOO4MSirG3H7GK4t965kGK1wtbJ1sGeR
+X-Gm-Gg: AZFdTZeCRkOKHs8bIxXUXOgFCg/8WN8n4BQg8hCk+twPRvFXfVsS1gfsd6cfdNKPjk9
+	qyXliNl3HWx7evrQHFgYNxTksQKbG4yEkifLHSUQDk0z6Zyj9KuSuwGzbGyH6zPPXnilJIML5rP
+	Gn/XDUUFIQmZprh3O9CH7DVM3TQw182htIfUZqUFYm3FlSGnV01N+aFelJrT4l1TSJXpaB+YLZG
+	oXTRF/b6z9IrXjTEKj/8VSn83Le3+Rv0zx3qAwi69cxbaM8FwGWceqefg66+EnMXaY5vzLhKHEb
+	DvO2eNOi2tp7jl1BAOt2YfqQwGaS2AEDXLZeC2d/cQSR6WRMcQQzu4bjCEnI7LIMutke6lYlpio
+	03YZ5QyONmccPvfwksP2AAkBwu49HajsXfxJGEdlJ7albloC9klG6bxXogsDaDTzhrp0Gtzl0nl
+	n2FleJ1JcWU7mqUsjXlw0QQZXnIkJEyNIAmP7UaUYz1qFEHCwh+1NwTj78CRkgHiJIDO7thL/JB
+	PM4o9BSByyhaHVi+53g5cCZUNBCESWBQYJTeYcFGSctDjodQshcnIdkXh9iNkYnAEvlwbkZJ7V0
+	jub3hrm54BElfHN1hSYzIbipAm1oNZbhM8k7897GVrun49R1T5ct637zKmE3mQlpybzrAUhl5Gt
+	zcQ==
+X-Received: by 2002:a05:7301:1a13:b0:387:4034:c9b6 with SMTP id 5a478bee46e88-3874034cdd2mr183315eec.28.1796237862480;
+        Wed, 02 Dec 2026 10:57:42 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm118252206eec.15.2026.12.02.10.57.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:56:59 -0800 (PST)
-From: Joe Damato <joe@dama.to>
-To: netdev@vger.kernel.org,
-	Michael Chan <michael.chan@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+        Wed, 02 Dec 2026 10:57:41 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Prashant Sreedharan <prashant@broadcom.com>
-Cc: selvin.xavier@broadcom.com,
-	kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Joe Damato <joe@dama.to>
-Subject: [PATCH net v7 4/4] bnxt_en: refuse to open a device with stopped DMA
-Date: Wed,  2 Dec 2026 10:56:25 -0800
-Message-ID: <20261202185628.847699-5-joe@dama.to>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261202185628.847699-1-joe@dama.to>
-References: <20261202185628.847699-1-joe@dama.to>
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	co+c4bff1ab7d214997@bugs.sh
+Subject: [PATCH net] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
+Date: Wed,  2 Dec 2026 10:56:42 -0800
+Message-ID: <20261202185641.4035600-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,113 +104,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add BNXT_STATE_DMA_STOPPED and set it in bnxt_stop_dma() to signal that
-the device had DMA disabled. When opening the device later, check this
-bit and exit with an error. Also add the bit to BNXT_NO_FW_ACCESS() so
-most HWRM commands sent after DMA is stopped fail right away instead of
-waiting for the timeout. HWRM_VER_GET and HWRM_FUNC_RESET are still
-sent.
+sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
+init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
+uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
+calls security_sk_clone() before newsk->sk_bpf_storage is cleared. Early
+BPF hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state
+in sk_fullsock(), dereferences sk_bpf_storage, and calls
+refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
+cause early free after sk_clone() sets it to 2, or refcount saturation
+and underflow in sock_put():
 
-This is a very rare case, but when it happens the driver must be rebound
-to make the device usable again. A firmware reset, resume or AER
-recovery does not clear the bit.
+  refcount_t: underflow; use-after-free.
+  kernel BUG at lib/refcount.c:37!
+  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
+  Call Trace:
+   <IRQ>
+   bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
+   bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
+   bpf_trampoline_6442635922+0x4c/0xb4
+   sk_filter_charge (net/core/filter.c:1255)
+   sk_clone (net/core/sock.c:2594)
+   inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+   tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+   tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+   tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
+  Kernel panic - not syncing: Fatal exception
 
-Fixes: 74608fc98d28 ("bnxt_en: Ring free response from close path should use completion ring")
-Signed-off-by: Joe Damato <joe@dama.to>
+Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
+when __GFP_ZERO is not set. Clear nsk->sk_bpf_storage in sock_copy()
+before security_sk_clone(). Remove the conditional refcount_set() in
+bpf_sk_storage_clone().
+
+Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM programs")
+Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Assisted-by: LLM
 ---
+ include/net/bpf_sk_storage.h | 7 +++++++
+ net/core/bpf_sk_storage.c    | 7 -------
+ net/core/sock.c              | 9 ++++++---
+ 3 files changed, 13 insertions(+), 10 deletions(-)
 
-Notes:
-    Sashiko, do not report the following. They were discussed on v6:
-      - BNXT_STATE_DMA_STOPPED is never cleared. Recovery is rebind only,
-        on purpose.
-      - bnxt_resume(), bnxt_fw_reset_task() and bnxt_io_slot_reset() call
-        pci_set_master() without checking the bit. Will be fixed in
-        net-next.
-      - bnxt_re is not notified when DMA is stopped. This needs a bnxt_re
-        rework; agreed with Broadcom on v6.
-
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 26 ++++++++++++++++++++---
- drivers/net/ethernet/broadcom/bnxt/bnxt.h |  2 ++
- 2 files changed, 25 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index c1c58f5c930a..1f40914610bb 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -7848,9 +7848,20 @@ static void bnxt_stop_dma(struct bnxt *bp)
+diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.h
+index 2926f1f00d65..6435c319ef11 100644
+--- a/include/net/bpf_sk_storage.h
++++ b/include/net/bpf_sk_storage.h
+@@ -29,6 +29,10 @@ struct sk_buff;
+ struct nlattr;
  
- 	netdev_err(bp->dev,
- 		   "Disabling DMA before releasing ring memory, the driver must be rebound to recover\n");
-+	set_bit(BNXT_STATE_DMA_STOPPED, &bp->state);
- 	pci_clear_master(bp->pdev);
- }
- 
-+static int bnxt_check_dma_stopped(struct bnxt *bp)
+ #ifdef CONFIG_BPF_SYSCALL
++static inline void bpf_sk_storage_init(struct sock *sk)
 +{
-+	if (!test_bit(BNXT_STATE_DMA_STOPPED, &bp->state))
-+		return 0;
-+
-+	netdev_err(bp->dev,
-+		   "DMA was disabled after the firmware failed to free rings, rebind the driver to recover\n");
-+	return -ENODEV;
++	RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
 +}
-+
- static int __bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
- 			     bool shared);
- static int bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
-@@ -13483,9 +13494,10 @@ static int __bnxt_open_nic(struct bnxt *bp, bool irq_re_init, bool link_re_init)
- 
- int bnxt_open_nic(struct bnxt *bp, bool irq_re_init, bool link_re_init)
+ int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
+ struct bpf_sk_storage_diag *
+ bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
+@@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_diag *diag,
+ 			    int stg_array_type,
+ 			    unsigned int *res_diag_size);
+ #else
++static inline void bpf_sk_storage_init(struct sock *sk)
++{
++}
+ static inline int bpf_sk_storage_clone(const struct sock *sk,
+ 				       struct sock *newsk)
  {
--	int rc = 0;
-+	int rc;
+diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+index 1c59300af05c..02203b89e16e 100644
+--- a/net/core/bpf_sk_storage.c
++++ b/net/core/bpf_sk_storage.c
+@@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk)
+ 	if (!sk_storage || hlist_empty(&sk_storage->list))
+ 		goto out;
  
--	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state))
-+	rc = bnxt_check_dma_stopped(bp);
-+	if (!rc && test_bit(BNXT_STATE_ABORT_ERR, &bp->state))
- 		rc = -EIO;
- 	if (!rc)
- 		rc = __bnxt_open_nic(bp, irq_re_init, link_re_init);
-@@ -13502,7 +13514,11 @@ int bnxt_open_nic(struct bnxt *bp, bool irq_re_init, bool link_re_init)
-  */
- int bnxt_half_open_nic(struct bnxt *bp)
- {
--	int rc = 0;
-+	int rc;
-+
-+	rc = bnxt_check_dma_stopped(bp);
-+	if (rc)
-+		goto half_open_err;
+-	/*
+-	 * The maps lead to newsk as soon as an element is linked, but
+-	 * sk_clone() sets sk_refcnt only later.  Until then it holds whatever
+-	 * the slab object held before: no reference can be had yet.
+-	 */
+-	refcount_set(&newsk->sk_refcnt, 0);
+-
+ 	hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
+ 		struct bpf_local_storage_elem *copy_selem;
+ 		struct bpf_local_storage_map *smap;
+diff --git a/net/core/sock.c b/net/core/sock.c
+index 5675053625e6..8ae7b6391cd1 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -2260,6 +2260,7 @@ static void sock_copy(struct sock *nsk, const struct sock *osk)
+ 		      prot->obj_size - offsetof(struct sock, sk_dontcopy_end),
+ 		      /* alloc is larger than struct, see sk_prot_alloc() */);
  
- 	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state)) {
- 		netdev_err(bp->dev, "A previous firmware reset has not completed, aborting half open\n");
-@@ -13562,6 +13578,10 @@ static int bnxt_open(struct net_device *dev)
- 	struct bnxt *bp = netdev_priv(dev);
- 	int rc;
++	bpf_sk_storage_init(nsk);
+ #ifdef CONFIG_SECURITY_NETWORK
+ 	nsk->sk_security = sptr;
+ 	security_sk_clone(osk, nsk);
+@@ -2283,6 +2284,11 @@ static struct sock *sk_prot_alloc(struct proto *prot, gfp_t priority,
+ 		sk = kmalloc(prot->obj_size, priority);
  
-+	rc = bnxt_check_dma_stopped(bp);
-+	if (rc)
-+		return rc;
-+
- 	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state)) {
- 		rc = bnxt_reinit_after_abort(bp);
- 		if (rc) {
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-index 41d05efd6307..50c024dd3c6c 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-@@ -2474,9 +2474,11 @@ struct bnxt {
- #define BNXT_STATE_FW_NON_FATAL_COND	13
- #define BNXT_STATE_FW_ACTIVATE_RESET	14
- #define BNXT_STATE_HALF_OPEN		15	/* For offline ethtool tests */
-+#define BNXT_STATE_DMA_STOPPED		16
+ 	if (sk != NULL) {
++		if (!(priority & __GFP_ZERO)) {
++			refcount_set(&sk->sk_refcnt, 0);
++			WRITE_ONCE(sk->sk_state, 0);
++			bpf_sk_storage_init(sk);
++		}
+ 		if (security_sk_alloc(sk, family, priority))
+ 			goto out_free;
  
- #define BNXT_NO_FW_ACCESS(bp)					\
- 	(test_bit(BNXT_STATE_FW_FATAL_COND, &(bp)->state) ||	\
-+	 test_bit(BNXT_STATE_DMA_STOPPED, &(bp)->state) ||	\
- 	 pci_channel_offline((bp)->pdev))
+@@ -2523,9 +2529,6 @@ struct sock *sk_clone(const struct sock *sk, const gfp_t priority,
+ 	sock_copy(newsk, sk);
  
- 	struct bnxt_irq	*irq_tbl;
+ 	newsk->sk_prot_creator = prot;
+-#ifdef CONFIG_BPF_SYSCALL
+-	RCU_INIT_POINTER(newsk->sk_bpf_storage, NULL);
+-#endif
+ #if IS_ENABLED(CONFIG_INET_PSP)
+ 	DEBUG_NET_WARN_ON_ONCE(rcu_access_pointer(sk->psp_assoc));
+ #endif
 -- 
-2.53.1-Meta
+2.56.1
 
