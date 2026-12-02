@@ -1,92 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.21
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796205904;
-	b=A3v2p7QlEL2A5J6qFGWdh6LEDaKaHx9h8zEUOFsUVhpu49UOcHR9biz7ddvjtjXoRqtN
-	 f+YacSGIAUh84y33R1WgV0Y0X2j4o68Hyw0Zrnq3X/pydyHW8son1G5JEqCwYKJHKGpSi
-	 bf3k758QEnPE/ELJ7pI8EuhG9y5rPTpRg2zB4Hkxafz6NwTb0lQpny8myit8ucULrWlTL
-	 05EZN7S3Ik0eI0eZSNJWZphWn+EPzSWgzSIdLmXEC+zBfmcjA9R0wpDAAjHH6AMvd6jBt
-	 zCaazYRUUUGcLHn9PYO+M2ARI6JEWc/Tc5JffPt+LclT8wAP+ENfMUCeph2Fxfbu3Xw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205904;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LtqBgTuKFHVEF9FXWJ8XJuCrn2/s2gsFkY2sFghHgKg=;
-	b=vvnbJqoHxL/artS0TAkAK14ERdqIYVKO353rHmxy9+PjfrxxCWp3HghGlH+sOpb6SyXk
-	 +uaByRLKUMwMx9tOs6rS2wLDOdtMQlf2YgSjh7ce+Q2zuYvPj0aTbnRG4+kp5vVN04yp9
-	 JlvC+gX/PY6jebqMOAstg7tDHNIZJj5UugGhVcQTcoNS1SauT/AHFfdsxQOCaNw8UUwnM
-	 IApk1IcXwJ64G922rZXheLTUcyCK5HVpsjf+3RbPpJMpdEWbdnVEEzHa6JXL8N8tCTKKf
-	 6muTbcA8HIKc5rBghxKryElppfzKPwY4tMrRZcdCJZqmQelpzrNVVxIavCpwV6dYhxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KCwLPQs5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.21
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012021.outbound.protection.outlook.com [40.93.195.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796206447;
+	b=R4cSTDdFr3DpM2qjrLreEvb/W1Bv63qQSQOW/X6U+w+cPprWHMMNdFEmWc+ziFPTO+72
+	 S1gkJQEahCIuaVNyE0mlbg/k7F/qqosNqf6taE4/0KZqyBpxWCnf0ZFoNOHbN/RJdmfMP
+	 HloFVFMNjg+hLr2wpKtxlsddSK/GJ0HsVzQNwl6G5zA2R+R+LnYzRSsezroaAzBlpQKN3
+	 7S8rZOpcsDyZZwqudY/0B8VaK9DyOF3aMOJCRls/ZiRDKjkyRj3Y802/BPIN/Zfx+l3r3
+	 zcSalx/ctCiMnq1L8JTZQmBOM2et9v9lSZMKjLjdtxsoEqjcKn+W7nDv7jgLV1YOjAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206447;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rsjPFedBCmOZuNFkfpYQP3oIe3ydPlztzh6YUMJrAfk=;
+	b=u088HD59wgsxB17lZlEnzaFv6XyEi66gKmSmrd/w4vIDkoaYDTMOuU9AQtHQZhy3LWjx
+	 zN+kY+2h7qTm39ErEW8AorV7s/wsvh4A8JAdLHbW8FDsFbpV7bEbls1HRbfxpWcf52guq
+	 QeTzVrNJCi0ZV+Jv2MicU0m+zyWNr+6Ou9VtT5PfSFbcCay6hOxEwXQOuwwSbhTINQEqa
+	 8tfd3FcJAuxQvhbGR+eXh1uUef3w44QuW0fwsrW/3bX6Ogeq/QCZSNIBf5Gk7Vl1OYPzp
+	 l5SfkLjFoNBaoqHsOktR+y1BbeOGxaFaTWOISO6k+dGAfai9Q+YIk0d1NsLxPpBY9Xw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BDlN/21f";
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C690E606A32E
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 10:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C690E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2431A606A327
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 10:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2431A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=KCwLPQs5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VIuo83nNN0881yLS7aJ+WZ4u9yuPsu0I7ymqVjLhIizNImL87F+7d8IzsgzMg7HOdAIHjE4K+IMDjcmTn+IBiNBAhUi/42Ja8gntLYr8LIIVTxVavSBta/BPIWJj7+TdkmJ2WPqiuPd+bidiSP6+R5LV9Xo78O0BaZNCODNfSbxpPbXVa3BXq0g8Qpn/7jUX9AXxl7QVIl+iPPEjRhybr2gCklGyoBjCOY/7fuoALLrPEMwOZ/vvBvVzs5CDpQu928qfOgc8V3qAClhynBm1oHF+AvuqsGlYw5uvaiNSdGzoo3y3yRPGeHBUnvRZxfG4BPaWNXROdnblm8lp2nyYdw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LtqBgTuKFHVEF9FXWJ8XJuCrn2/s2gsFkY2sFghHgKg=;
- b=ACPDpendqQc0WoerlFnh+CkWwf6LIOP6HkI33NZ5WM+pICSeMArenxKmU0vvwSbdlrAfZ9JuKXnZeqQmPn+/dmBvGpcrQcPXKX7NIkUZ8RvDtmvsRofY4seJPbo0d+1r+pD1B0FHpk18fCNmQUpsfj1HmpEehKa0GRv0aSe4QN2pmacn5nCpyqfsglyXrGQm8O5VtvTDIxvGjm+ay77HVEiON1LyXmxF7wkFvsB4tz2+F/SXFODxi4DCcF3IuUtsxrlmW7YDOJ/JeOCK/c2dNOz76UCM0w8ncHO6hNSfhl7sIAJuoewVJQFK1H1Iq/xtsdxvPpBcAC89NdrfOQ1dPQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LtqBgTuKFHVEF9FXWJ8XJuCrn2/s2gsFkY2sFghHgKg=;
- b=KCwLPQs5eQxEP89gX4y4LmwzYxwHSxlffCM2HLXhMVV1QwqAVxG7VCMJNMsra+7MSOamH1b8Ctg7sNcsbr2JswOS1ivLJi0c70ICWWT1UmLiJsZNZ2ZDL7kuak4VM2peaveyI/wqn2eqSYhKaZOKbp+tL9arFPRweyiiASgaCBYd9UUZAI7vKpzX414cxUZLBcYzkjkLugzEiU2xbwvmXFG9n9ec762YG5LPT0lszQMCWNYY9Nvq7e3FVr0uSvWqr2ZOQFN45hIzOIC171t7zVGJNlKgb6BgDy13dqCuOOXR/g+Stt9Gto30QargwokkRCzetMdyKeAAULAWjsmtZg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by CY5PR12MB6036.namprd12.prod.outlook.com (2603:10b6:930:2c::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 10:05:00 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 10:04:59 +0000
-Date: Wed, 2 Dec 2026 12:04:50 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: David Ahern <dsahern@kernel.org>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
-	horms@kernel.org
-Subject: Re: [PATCH net-next 0/2] ipv6: remove dst_ops gc handler
-Message-ID: <20261202100450.GA2543004@shredder>
-References: <20261202015529.7846-1-dsahern@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202015529.7846-1-dsahern@kernel.org>
-X-ClientProxiedBy: TL0P290CA0004.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::17) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDlN/21f
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b52896ae66so2678367a91.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 02:14:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206445; x=1796811245; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rsjPFedBCmOZuNFkfpYQP3oIe3ydPlztzh6YUMJrAfk=;
+        b=BDlN/21fvurzTOAC3e4egBJZL3VKaOZLw6SwMiNaRtiWwILu1UDnFlmcQ+fypzn+K0
+         uJdu5QmYNbcXEBDBGU2xX0kZFMbuhouaQe9NhS+R1JJV+3QMbhSbrH2BL7Ck2VATQDZu
+         UHOCxEh5U4JBj6eHX0mG8k13LUD17ipjD5U3qPGnOOTg42RzjIqhYWNK64oSgd66NCar
+         N++nAgWYN1c08ZqM45gPw4CR5Z4cOUZ5y8tPHmvc3MqpwJdSrtxTegQVf65Q9FCFgpNN
+         eQwGD/G0qmSLiaI0Vy2YC7Q6z1kAyMdYCdL0lBbqVH/9lyPFq5LSBUHmzBfgtF0UrYGi
+         qdEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206445; x=1796811245;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rsjPFedBCmOZuNFkfpYQP3oIe3ydPlztzh6YUMJrAfk=;
+        b=Lp0YvMeTMYXlI66y9B5VE58dK/Jn6/S8MU6Ux6MOSmbmnQJPGCPPw2W7ZH6uRtlI4e
+         fbZl4zmP93Fq2Yy49vnRfTauoYv+jRN5E/aadQfixmb6wxzIpox8M9zeYSgk7DQZ/9X0
+         IS/xXRd6eukqFNY2GbZXLDXF36rlgEropdDGyf4My00fFNE8bsAtImaiLZkxxFUuCDSe
+         29larzLMD+YjBzgYkajo/j66TeZjM5CMYomg5h9FgbltFiJTv8AzRcFvBRvqOkdl2g1Q
+         CLpPRPlesu1KUSrZLT9y2EKUJS46r8iGhIiNJdoNelOdgYERVm86Pt87h6Cq67XxwsLK
+         YbBA==
+X-Forwarded-Encrypted: i=1; AL+hErF4jqpmUuZFXPv/nnT4TqtnqGOTMIaAax1sCwXgjo9W5h1AIqoNcwdQT3bGSwZmr/GA0mn8TgE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8n7clPZWheVarzq6B5p9I5KqhQzJZvb7I5ZtbxKYIc+9+VSWu0
+	B1cQ9ncHH/nJFOdIZxeSMeGlsetPetzg85b0kdVtxX6QKBg7iVxheT1k
+X-Gm-Gg: AZFdTZePhdFSjlfGkaRtAme7spjQjp5hqm+BeyVGrw4p6T5DHnq8Z/1HQ5ZORsjUs+B
+	rx2qc28i1dqWAh8ddvI8ZAzYxxKr1kjLzJLthIyLcrbq3SdgMLv13b5KxzH7A/tRDUrBiG8s3y1
+	52dMfpZ2iQUaUTIOeQUEmkGHQoRghaOnTzHCATkVaNlBXg3x6/+XJED8qJVnkPA9QwTvO1P4RYL
+	gApaz5jX9LvL3fEO7K2EB5GeR65rc2oqtBPYH2d3ytS9YeqH3VJogJfi5YJsNByB1+dMFp11rlU
+	plgdnuHvvTVUqFrmZxS1LR7gGg255nr08miIevsFaROsf2bg8xhEQWz6+RFxfLo39Ig9I0jz5Cs
+	OHNysN3UWUmdaXCAdx8iZ9s4oXs4Fy3Pa6UqFLHsk2+PuImdrYRAgiCuYGYC93O3KhWg97v4iNs
+	8yCcaFJMGcl48EUJOdhZXrrcUf50oVS+8C75hCa4sQmSYQndZmvJhYvnm7CMV7+JvoXjJUI2hGb
+	qMd32CPA5+fd2A9Ub1D+CsPKC2yEXywlrTePs4Eq36Y3g5MA3ABHmwuGuuE//UjQawP1CKtbyCp
+	mc8rM6jtn0+YKNVtLncQAU5AiBaQ1fSt8tbo5qVCNMqQeyltXXosLj5tMgQ+bCOH0UFPo56Ulic
+	=
+X-Received: by 2002:a17:90b:388c:b0:3b3:c04e:4b74 with SMTP id 98e67ed59e1d1-3b41c9b2becmr42254279a91.15.1796206445219;
+        Wed, 02 Dec 2026 02:14:05 -0800 (PST)
+Received: from BSDHENRYMA-PC1.localdomain ([43.132.141.18])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b21e19fsm24469258a91.0.2026.12.02.02.14.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:14:03 -0800 (PST)
+From: Henry Martin <bsdhenrymartin@gmail.com>
+To: Xin Long <lucien.xin@gmail.com>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Simon Horman <horms@kernel.org>
+Cc: linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] sctp: don't count pending-deleted addresses as survivors on bindx del
+Date: Wed,  2 Dec 2026 18:13:55 +0800
+Message-ID: <20261202101355.540636-1-bsdhenrymartin@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -96,73 +103,143 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|CY5PR12MB6036:EE_
-X-MS-Office365-Filtering-Correlation-Id: 03529864-fbc1-4621-fef5-08df505bb960
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|18002099003|261009223027099003|22082099003|10067099003|56012099006|261026121527099003|261028144727099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	uWhMLJr25SdaocU9daArC/UziAvwkGJn2T76azz0woz/BFWZn1FGAuUgXb3xSQq+WLSkgP5OXRugfNaD/+db0tMmOx6QZwcRBFAvDyHdLa1v/09VbB02pjz12pYAwHfZ4mpnK5nklu92qHicyvO9s6rIOTvhJ7iRnND9HfqLKVXcw1nFWkp9/aeXjuc2OK910ZbIvIucwJyE31dAitFYDj3BmQKLqHXwLsI7MHFScxm73NGug9EC6SJlPLee1qW3rXollAUymXcejJYKEejbrLd43rZKQxDh8CrzeRHJOzsxUhyhcQi1jOEewL5xxvBnRu693/ChK/7sEc0OaWRZKcrRCTw8S0G0IcltjdErsyJZCwWubt5p6SW91nsavFsXdQRYM5xPqOqX2z0IVL6ENd42TA0rs3bxZzzzl8VPcD0URBTkYN0A2Ekiek083V3jo+mwGxCO8ta/a8B2IMnyxxr9mIpo5gnVjn/bM8A69UOb5dX1gvjH7LTt98hce6YgPtvtuKmP0A1JtJppS7fyugjfVblKVcU8YBkiTUjIOw8sME96xKdCCGdlIUMhB3wm81bBCAbuK/Ur7jaINKT99kSl8W3LtlT4Yrj+fXtai/1vNW9EhaGVsbAePP2+SogeTeyFnJKNpVFtAXj0TweEaY0GqMHkwVQHTRumVmslGB4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(18002099003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xaQenYJSrHC036OhQv2hl7TwFkFYYds2oHGJSsI56xJfOtJnKHbkOypOIhPy?=
- =?us-ascii?Q?id0xNGoDYwS8q3zOZK85L+W0yrmn3e+afIUxgD1mpDgwU1ch3aaHd5eVX1Us?=
- =?us-ascii?Q?NBkqQK2ca4QaZ8FZkEdGEtOs6MAElLnVzFM+xIvKIkpzTBwdtZ9Z9LI5qw5+?=
- =?us-ascii?Q?mSB1U6wMDNDQ80aKB4fW2UTnIH58bILmgyWIBQUY4cWpQuYxxAQf7jSTVtNy?=
- =?us-ascii?Q?9c0KUH2TNiiBV/a4QHF7Psg/JucvHpJnRd9AR8fSfZPWPk5coRZHjn61wDLI?=
- =?us-ascii?Q?vhoIXkGhQlMWmQ/DbYu6LQE5qo/NOKlvy/JidozYPZ3CNPGWsgPRwM+i5R2r?=
- =?us-ascii?Q?6esi72KsycQT/tBkY60CQKozBBfXmgVFkqA+mgh9LcOigWBynm4GAQvl3xYH?=
- =?us-ascii?Q?NqBKt8Rm1dKd3Vsibgfy76L799uDMxcbiCyU+7LWYbCZlPEYex3LP6f7e9IZ?=
- =?us-ascii?Q?OvpmvR9Pvr/PmZYEUtlxDWqRH+wL+sb8wO2SCiH/LrFt2hvgdjlbpmW6ns/s?=
- =?us-ascii?Q?KzSRL2OHrCXGGsQlZeN/cjo2TCkaEAhi23s5u3UMfoyRoWB1X69mHmhh2Rsh?=
- =?us-ascii?Q?LVgFukjQDOnJwfV8xmcw2xtyQSDBL7RifzVS92JBZ4Vg85FvbMlkGnu7Po4s?=
- =?us-ascii?Q?h59wKktK7D9AYPM4JTtDvprA17aUm1bLQXgclrULrGgIhLxOj9DSVLn1yYqW?=
- =?us-ascii?Q?95HsT9gX2+NfynFXOoRF5ttNi0tSRnFv3/AWA7eCBDqflcj7oXnot7+fk8Mj?=
- =?us-ascii?Q?obs4TndocAHYfcYFx9wMBV0zpdXJpuuk/LejM7c7LHaUwTrqTUlMhoRUTFjV?=
- =?us-ascii?Q?Kk9cJ5swR1PqSHvQ1M+GxR+sru3Wby/yTvSGCARfwuHcv/aqZyYHiL6dW3z1?=
- =?us-ascii?Q?0DoWxmzqTxmv8MSGeNR17qtkFvNz1tTtKbnWZ8x7VW/u5CP+xmgkEPu4MqpU?=
- =?us-ascii?Q?GCYpkhIwuSkXO/HhvJKtJkF39WQDfQiC3NfB4myQ9JBKppNXAkvzEv85i4Et?=
- =?us-ascii?Q?IJ3oAoXXLf/bDR23j+sb7hcTjWHxfK8qy5adVa5QgsAhuwqDJbn/UJ6YpfLL?=
- =?us-ascii?Q?HnouFZVYaBmK6VSD/N+twdB9JWa4rC/Pyr3EcWrbD+rbnlUxMsNzkpH/vndS?=
- =?us-ascii?Q?ysFNpEo8g7J929/Nt0wF8gToL1vhuvx7hj1w6vVwzbvO4yoLH1Fof01Uc5ME?=
- =?us-ascii?Q?HtyIuiBGNKv7a8urR2Nz1jjEdNEjXEM6URnKx4bFEVK887kabP+DyOTq5sjr?=
- =?us-ascii?Q?Tw/zoYoc01a12SXdJQE4joZo8V9MUR3jup0w70Hpl+GzoMQXiBvELsGQlYK5?=
- =?us-ascii?Q?PYyAshZtYW4eHvBygPavA5mj3NlzPk64YdcpncUNVXH8ywPsV/K/hpfvcdEs?=
- =?us-ascii?Q?iEmPTDwndf/p3xvi4bb42cYmxuDoe6rzd58Og1QYWaAtnrPV7QcfiJ4JM4WG?=
- =?us-ascii?Q?yoFjyltIBa9Jm54MLQqX6Fjpuroy3TjZWi2qG+q0Orx+8xLZsI6IMKMb9biJ?=
- =?us-ascii?Q?wMNpKHO6iex9pENSI4hIqevydfUgd/T23QsHqgopwytu6/GfbNfVJ5zcGCnJ?=
- =?us-ascii?Q?YE1PYvphFESx9DsV+BBT66Gq9fXlxIeYlalMSfy+OzIkNG/Aei9XHMtKlGrt?=
- =?us-ascii?Q?rWVXNmZNPK/zOcD5kqiHadWbjP33A9kaGVNkKpCMtgCAy285wCVdfv2H8qPc?=
- =?us-ascii?Q?vGVvHsLcMFM9SNgGRZ4s9udRhjouaA2k4WYYzNeTepWzOiFb?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 03529864-fbc1-4621-fef5-08df505bb960
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:04:59.5056
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dZVT0FZPsRDmlWhS5/K6XIn6AxaHTnc/wXCJJagfNP5mhFxP0KwL4E8U0bG6BFAayzCBGZd/mnDJRm/k2/+WjA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6036
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 06:55:21PM -0700, David Ahern wrote:
-> IPv6 is the only address family that still uses dst_ops->gc to
-> limit dst entries. ip6_dst_gc() runs from dst_alloc() whenever
-> the entry count exceeds gc_thresh. It never fails an allocation
-> (max_size is already INT_MAX); it only forces a fib6_run_gc()
-> pass. That pass can free expired exceptions and expired routes
-> on the FIB6 gc list. It cannot free uncached dsts, which are
-> held by sockets and skbs.
-> 
-> Remove the handler and rely on the structural limits that
-> already bound the dst count, the same way IPv4 does.
+sctp_send_asconf_del_ip() uses sctp_find_unmatch_addr() to make sure a
+bindx delete keeps at least one address in the association.  The lookup
+counts entries that are already marked SCTP_ADDR_DEL by a previous
+delete request as survivors.  With a peer that holds back the ASCONF
+acks, two sequential bindx deletes each pass the check while together
+marking every address for deletion.  Once the peer acks both deletes,
+the association's address list is empty.
 
-You will need to repost this after Willem's patch [1] is in net-next
-since both submissions conflict.
+An empty address list breaks its consumers.  SCTP diag reads the list
+head as an address and returns 16 bytes of association memory in
+idiag_src.  A following bindx add builds an ASCONF from a bogus address
+taken from the empty list head, whose address family matches no sctp_af,
+and dereferences a NULL af pointer.
 
-[1] https://lore.kernel.org/netdev/20261201015652.38202-1-willemb@google.com/
+e.g. on mainline v7.4-rc4 (KASAN build):
+
+ Oops: general protection fault (non-canonical 0xdffffc000000000b)
+ KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
+ CPU: 1 UID: 1000 PID: 81 Comm: poc-crash Not tainted 7.4.0-rc4 #1
+ RIP: 0010:sctp_make_asconf+0xd9/0x280
+ Call Trace:
+  sctp_make_asconf_update_ip+0x243/0x540
+  sctp_send_asconf_add_ip+0x366/0xc90
+  sctp_setsockopt+0x1986/0x9410
+  do_sock_setsockopt+0xb2/0x160
+  __sys_setsockopt+0xdd/0x140
+
+An address that is already being deleted cannot serve as the remaining
+address, so skip SCTP_ADDR_DEL entries in the survivor lookup.  The
+existing keep-last handling then holds the final address back, same as
+it already does for a single-address delete.
+
+Two more places have to agree with that rule:
+
+  - sctp_asconf_param_success() resets the address state to
+    SCTP_ADDR_SRC on an ADD_IP ack, even when a delete for that address
+    is still queued.  That drops the SCTP_ADDR_DEL mark and lets the
+    next delete count the address as a survivor again.  Keep the mark
+    for an address that is being deleted.
+
+  - the keep-last path sets src_out_of_asoc_ok so that a later bindx add
+    can use the new address as a source while no SCTP_ADDR_SRC address
+    is left.  sctp_process_asconf_ack() clears that flag on any
+    error-free ack, even if asconf_addr_del_pending is still set, which
+    leaves the association with no usable source address.  Clear the
+    flag only once the pending delete is gone.
+
+While there, update the comments that describe the survivor lookup.
+
+This issue was discovered by Tencent CodeBuddy Security.
+
+Cc: stable@vger.kernel.org
+Fixes: f57d96b2e92d ("[SCTP]: Change use_as_src into a full address state")
+Link: https://lore.kernel.org/netdev/20261127065017.2922776-1-bsdhenrymartin@gmail.com/
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+---
+Changes in v2:
+- Skip SCTP_ADDR_DEL entries when an ADD_IP ack sets an address to
+  SCTP_ADDR_SRC, so a queued delete is no longer cancelled by the ack.
+- Keep src_out_of_asoc_ok set while asconf_addr_del_pending is non-NULL,
+  so a newly added address can still be used as the source.
+- Update the comments describing the survivor lookup.
+---
+ net/sctp/bind_addr.c     | 8 +++++++-
+ net/sctp/sm_make_chunk.c | 6 ++++--
+ net/sctp/socket.c        | 6 +++---
+ 3 files changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
+index 31737f144c7f0..7a5890877ff0e 100644
+--- a/net/sctp/bind_addr.c
++++ b/net/sctp/bind_addr.c
+@@ -427,7 +427,7 @@ int sctp_bind_addr_state(const struct sctp_bind_addr *bp,
+ }
+ 
+ /* Find the first address in the bind address list that is not present in
+- * the addrs packed array.
++ * the addrs packed array and is not being deleted.
+  */
+ union sctp_addr *sctp_find_unmatch_addr(struct sctp_bind_addr	*bp,
+ 					const union sctp_addr	*addrs,
+@@ -445,6 +445,12 @@ union sctp_addr *sctp_find_unmatch_addr(struct sctp_bind_addr	*bp,
+ 	 * can't change.
+ 	 */
+ 	list_for_each_entry(laddr, &bp->address_list, list) {
++		/* An address already being deleted cannot serve as the
++		 * one remaining address.
++		 */
++		if (laddr->state == SCTP_ADDR_DEL)
++			continue;
++
+ 		addr_buf = (union sctp_addr *)addrs;
+ 		for (i = 0; i < addrcnt; i++) {
+ 			addr = addr_buf;
+diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
+index ba0474c2a0bc8..877c139c9ed62 100644
+--- a/net/sctp/sm_make_chunk.c
++++ b/net/sctp/sm_make_chunk.c
+@@ -3393,7 +3393,8 @@ static void sctp_asconf_param_success(struct sctp_association *asoc,
+ 		 */
+ 		local_bh_disable();
+ 		list_for_each_entry(saddr, &bp->address_list, list) {
+-			if (sctp_cmp_addr_exact(&saddr->a, &addr))
++			if (sctp_cmp_addr_exact(&saddr->a, &addr) &&
++			    saddr->state != SCTP_ADDR_DEL)
+ 				saddr->state = SCTP_ADDR_SRC;
+ 		}
+ 		local_bh_enable();
+@@ -3558,7 +3559,8 @@ int sctp_process_asconf_ack(struct sctp_association *asoc,
+ 		asconf_len -= length;
+ 	}
+ 
+-	if (no_err && asoc->src_out_of_asoc_ok) {
++	if (no_err && asoc->src_out_of_asoc_ok &&
++	    !asoc->asconf_addr_del_pending) {
+ 		asoc->src_out_of_asoc_ok = 0;
+ 		sctp_transport_immediate_rtx(asoc->peer.primary_path);
+ 	}
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index bc68af88e2710..173804240e166 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -855,9 +855,9 @@ static int sctp_send_asconf_del_ip(struct sock		*sk,
+ 			continue;
+ 
+ 		/* Find one address in the association's bind address list
+-		 * that is not in the packed array of addresses. This is to
+-		 * make sure that we do not delete all the addresses in the
+-		 * association.
++		 * that is not in the packed array of addresses and is not
++		 * being deleted. This is to make sure that we do not delete
++		 * all the addresses in the association.
+ 		 */
+ 		bp = &asoc->base.bind_addr;
+ 		laddr = sctp_find_unmatch_addr(bp, (union sctp_addr *)addrs,
+-- 
+2.53.0
+
