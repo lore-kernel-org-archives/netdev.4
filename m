@@ -1,83 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175405;
-	b=QkM+UXIOe5vOJQHYrjKH1mpJkqTOWXd9mZkNEGTPIKLBnd8qUaKQKiBonbLGJttAdKNp
-	 uS8pEEKcSs0KlZwAw5V8o3y7FZHvhWFJXMXEBXvvGabSxsw1cD0sUeyuW9icGEJULoE7v
-	 8J0kCeHcY36zoZeYs74bgThpPZaspP/3PxMlVnII2OruNJFaFPep7fkcZXJ4EoGHoc5Ye
-	 OHobqJfpy0ejEQ6S2rn8Qyenva1tPoQhrLSHnNE1nQG12D2LD5lpvAf3ox9TvqGFGZ0RZ
-	 PJU8+XdKq0nROkD9tb2Xl9ME0CI+I4rPnHA5UTRZfoh2Opk/NKDt+PjrCJ4/f9kUWjw==
+	t=1796175635;
+	b=kSxzxpTiVEnA7Fi7ofvMfDPG/GsweLZZc3sIJRIlCc1iy8/mLXHqcYe9PA4yr02Qn01r
+	 J5ndl6g1XdwRspHfbU+VqlOH4kj9oy+8DXn9Q2sdxtLH2lJK1ozqDMa+ny0TZEB9uXMvh
+	 Jatao/3qDg5WwSBHycIgRuBUoJuTByzW0C0Sx2jyoO9v8JI6NGo42qD5difHacBtqMqU3
+	 i2cfaDPCfPe6ShB+iLlcP4EDkbOsaAS1yYTRn3m93gOjae6irL1JCjU+STUL3HlvAel+z
+	 A8FcuFOBUGRL83dYGu+/8GGxIBPHpJhKpRuQ4iyCIEhQ1hvLeaY0YWrqBzLJfubdzNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175405;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=LSlXtPPq6bp3lZC0DfwFSkZxRJAlJquEu0dwJ78AYPk=;
-	b=BHBmrJ5F1eKNzhkgQAuN5GOYLtUPVdCxiJxqse+/+PONrhXyY9G1OQZnM49HbfxTtciC
-	 2XYVPbM/1XftJuXuX8/UCH8ZmuNNTNhRlqfnWVW4EBsqrB7N6FHs9US7Qu6sGzS2epJBb
-	 uMJi5Ib9QWDqU8kmqdPQzSA3ipZFtIIFh9LgJyDTN5sTyKnZ80Tu7CE9Tr2Vk35jhElyP
-	 xSXn2Hpxuv1mTskzATXhhNPLKCQ7dnYaKScGMHi/Fh/EPVwG0XX2rKfWPIdWITN5vWWkm
-	 1T6ailM39gODXWCY+joq8uvxWVY57wMNqUAu9GdIdEulvQZmnh5od6ENiuQjiY6Wctg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175635;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kPRupaD33W4qRSQ8sT40Wv46/ED0OIz38gj0qIydZiU=;
+	b=zCDNLLyqst/G+sZYM44p0Mh4szyZ8qRin21f5QpOup0aNKhQF+fV3y0/6iSNp3GXSgMQ
+	 VV3bu4T4y/LioBrkjOX2vw69ksuVp0uQSz05o7XN3qeHvX4iuqk3L0vMz+V67XGWL16rj
+	 lgqFkp46L/6/35S6fBIlvVnQNQMPyzo/uKI8Z/mpgi8RfwFzsJkbG3ZL1NjZx3GRHfrZf
+	 R1O2carrJWOtvzRWpJjwag/Ew7Hds75jn9x9dAQdcjJV4BFP+0gbjt3cPnK8nnr78wnHD
+	 fBSYxq/9+ikJNxuznaO35wOlF1tJQvQZamHHQItlE0m4loA+yLXqYV0rVHU3BF82K7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="Pc/mJKO4";
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhVWQVFn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38075606A31A;
-	Wed,  2 Dec 2026 01:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38075606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D75606A32A;
+	Wed,  2 Dec 2026 01:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Pc/mJKO4
-Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NV2PN389392;
-	Tue, 1 Dec 2026 17:36:26 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=LSlXtPPq6bp
-	3lZC0DfwFSkZxRJAlJquEu0dwJ78AYPk=; b=Pc/mJKO4VML7/VQnJA0nVfraj8l
-	mvEAxwZgaxPerCKjbpGvV5p3JmpqvgACrk96mXekd20u29Wb5YTkKUbGGh/cne9z
-	/OwvQR2rChnZI/HJaan66X+pKr6b2bBYphfj3jVwBooGGZJBsrjUQsR9+SxIbY19
-	qzsMbg2qg4o40d50TrZcchk1pkcTz4nW4ko6ViJ+32d3vVjz7MkODr8R27a15BMi
-	4Lhkqlj2hTnWlcjVf0yKFZFyR4RkEElZl8eL/SJ9tqjCEjJmq7RUUjdbxSNqWsyt
-	owEJOpak/2q7vBR+dAq8Gb6mdBFzdwe6A9QDn6ZGkKjcUNr2/czy1zorFxA==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j9x5bwt1x-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 01 Dec 2026 17:36:26 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
- 2026 01:36:25 +0000
-Date: Tue, 1 Dec 2026 17:36:24 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <jrmmhm.kernel@eldare.de>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>,
-        Alexei Starovoitov <ast@kernel.org>, Michal Luczaj
-	<mhal@rbox.co>,
-        <linux-kernel@vger.kernel.org>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
-        Sashiko <sashiko-bot@kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data
- to read
-Message-ID: <aw92GP5n9ydBzM8x@devvm29614.prn0.facebook.com>
-References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhVWQVFn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A9B1F00931;
+	Wed,  2 Dec 2026 01:40:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796175635;
+	bh=kPRupaD33W4qRSQ8sT40Wv46/ED0OIz38gj0qIydZiU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lhVWQVFnDG9i5GTNZbnbbsUSszJtY9gbmLau5ZsxZSKk6m8xLpxz81nV6oOIW8m2C
+	 6CV36YG6OiVVCdum0VP8G7YCnrLzQyuH2XEzppjoLSqfpbzHkZCRrSXpbK0ovNMoF8
+	 HRsumac5HDcDtoy0svorYiGPJSzNxRicl8LXFKVk7tsojJRYQOuLKOKXBfEtM557cd
+	 /0wahE4gaGzSy6eTmkvvh4q59Wy+pkD+QXbyIgttPfe06aMew8KV0br/mcqSJxn1FC
+	 dwmL1lqikFACDCWGxG1dwIZ51Nh07EPkw+rE6Hs22RF2MrtZqAWm4f4kxxRqCPlzMm
+	 d6H4RHVy5YufA==
+Message-ID: <2bbaa7c4-0772-4ad1-b09b-b4958e301856@kernel.org>
+Date: Tue, 1 Dec 2026 18:40:34 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,108 +51,70 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
-X-Proofpoint-GUID: BVz87zRfKgU_8EECDsViNBES0LmYRy_E
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNiBTYWx0ZWRfX8WtE/MDAgSJf
- MOJQJ1ZtK4rmpXRqNAP85N2TS50svdyc8pSLo15/C2dJQjFcNQamS4YChvKkwjAESqBYd/8XjIV
- oGcttDHhi67YOlzEyFc0NKWDvueUsD8=
-X-Proofpoint-ORIG-GUID: BVz87zRfKgU_8EECDsViNBES0LmYRy_E
-X-Authority-Analysis: v=2.4 cv=U9sHnuru c=1 sm=1 tr=0 ts=6b0f761a cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=VwQbUJbxAAAA:8
- a=VabnemYjAAAA:8 a=8JYbACKAH1ird3OfTwoA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNiBTYWx0ZWRfX1e7QuzdcIs3/
- SsEAQ10CRFPEG4wwQ1Z/IOWV+WjnFIC6c5Bp4fg+ZKeMwXr+MQaItNEI+0uLa4N/WkEvyyIiUe4
- dft5jbnAmEuz5YPcPvaUmT26MgeUpIR657mXGnIO0WrDbW3fiZ56YDKtIvm9MHnZCEMnJFJxlFn
- bomsWJpPLPz2L95ex6VPAWCVRe4J+5Mm9L7Po4l/O1xRsHcWwUJMliYKSK0GdDGXfRuXrxAvm96
- xp9gKnSjU40azAxvJhDlhzSlK9+9JvSFy1bTfYVwH+wOBUP18/Pucn0IulRE7gKXCurnOABciwb
- 43QnY0A4y0hT5QMcwQlXdpC/rsPtmDEoZKm8tZtjEr6kqiycd6CAsLhJha9RANQnDWNMxGwBuLU
- dUH6UC4iMi5cN7KjJjsLdoI5QEQPdtQ1wJwiW5/gjGSs9qaSwAqKfWWG1aM2U3uFymzrkpgAA+y
- 3zSgFdeTNHs3d3T8g0w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] ipv6: do not wait for a running gc in ip6_dst_gc()
+Content-Language: en-US
+To: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org
+Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Chris Mason <mason@kernel.org>,
+ stable@vger.kernel.org
+References: <20261201015652.38202-1-willemb@google.com>
+From: David Ahern <dsahern@kernel.org>
+In-Reply-To: <20261201015652.38202-1-willemb@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 09:32:33AM +0100, Jerome Mohm via B4 Relay wrote:
-> From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+On 11/30/26 6:55 PM, Willem de Bruijn wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> A blocking recv() on a vsock socket in a sockmap can keep sleeping
-> after its data has become readable, until its timeout or a signal.
+> With more than net.ipv6.route.gc_thresh cached routes, CPUs that
+> allocate an IPv6 route while the route garbage collector runs can stall
+> for as many gc runs as there are CPUs waiting, with bottom halves
+> disabled.
 > 
-> vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
-> cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
-> __vsock_recvmsg(), which waits for transport data and never looks at
-> ingress_msg, where a verdict program puts the data. This happens when
-> the socket is the target of an egress redirect and its peer does not
-> read: the socket's own data queues behind the redirected skbs.
+> While more than net.ipv6.route.gc_thresh cached routes exist,
+> dst_alloc() calls ip6_dst_gc(), which starts a gc run, fib6_run_gc(),
+> unless the last one ended less than gc_min_interval ago. A gc run holds
+> fib6_gc_lock with bottom halves disabled, and sets ip6_rt_last_gc, the
+> time at which the last gc run ended, only at its end. But ip6_dst_gc()
+> tests ip6_rt_last_gc before it takes the lock, so each CPU that passes
+> the test during a gc run spins for the lock and then starts a gc run of
+> its own.
 > 
-> Do not count ingress_skb (tcp_bpf does not either), so the reader
-> stays in vsock_msg_wait_data() until the backlog has moved the data to
-> ingress_msg. Before the prerequisite named in the stable tag that wait
-> held the socket lock, so this must not be backported without it.
+> Commit 2ac3ac8f86f2 ("ipv6: prevent fib6_run_gc() contention") in v3.11
+> fixed this contention, which it reported as soft lockups on a
+> high-traffic router with many processors, by having ip6_dst_gc() only
+> try the lock unless the number of entries exceeded max_size. Commit
+> 14956643550f ("ipv6: slight optimization in ip6_dst_gc") in v3.16 made
+> ip6_dst_gc() wait for the lock again in all cases, on the premise that
+> the number of entries always exceeds max_size at that point. That does
+> not hold once gc_min_interval has passed since the last gc run.
 > 
-> One behaviour change, read in the code and not run: a stream read of
-> at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
-> high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
-> waits for data, as it already does when ingress_skb is empty.
+> The fix used here is to give ip6_dst_gc() a variant of fib6_run_gc(),
+> fib6_try_run_gc(), which returns at once if another CPU holds
+> fib6_gc_lock, and repeats the test of ip6_rt_last_gc under the lock.
 > 
-> Found by the netdev Sashiko review of an earlier patch to this file.
-> A way to trigger it, an egress redirect to a socket whose peer does
-> not read, was found with the help of Anthropic's Claude. Reproduced on
-> an unmodified kernel in a VM over vsock loopback, with stream and
-> seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
-> with its data queued. With the fix it gets the data. The vsock
-> vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
-> and sockmap_redir tests pass but do not reach this case. I did not run
-> this case over the virtio transport and did not test a tree without
-> that prerequisite.
+> Found and fixed with an LLM; reproduced on an unmodified kernel with an
+> LLM-generated reproducer in a 16-CPU KVM guest. Verified with the
+> reproducer and IPv6 route selftests (fib_tests.sh, fib_nexthops.sh).
 > 
-> Fixes: 634f1a7110b4 ("vsock: support sockmap")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
-> Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
-> Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+> Fixes: 14956643550f ("ipv6: slight optimization in ip6_dst_gc")
+> Cc: <stable@vger.kernel.org> # 6.18.x: 12eddc685744: ipv6: annotate data-races around sysctl.ip6_rt_gc_interval
+> Cc: <stable@vger.kernel.org> # 6.18.x
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [willemb: add lockdep_assert_held() and WRITE_ONCE() on ip6_rt_last_gc,
+>  expand commit message]
+> Signed-off-by: Willem de Bruijn <willemb@google.com>
 > ---
-> The review named an ingress redirect as the way into ingress_skb. For
-> vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
-> SK_DROP on attempted redirects of unsupported af_vsock"); hence the
-> egress redirect above.
+>  include/net/ip6_fib.h |  1 +
+>  net/ipv6/ip6_fib.c    | 44 +++++++++++++++++++++++++++++++++++--------
+>  net/ipv6/route.c      |  4 +++-
+>  3 files changed, 40 insertions(+), 9 deletions(-)
 > 
-> Also run: with skbs in ingress_skb the read still ends on timeout,
-> signal, shutdown and socket error. The test programs are available
-> on request.
-> ---
->  net/vmw_vsock/vsock_bpf.c | 1 -
->  1 file changed, 1 deletion(-)
-> 
-> diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
-> index 41307759da99..c1bc4ed04680 100644
-> --- a/net/vmw_vsock/vsock_bpf.c
-> +++ b/net/vmw_vsock/vsock_bpf.c
-> @@ -14,7 +14,6 @@
->  
->  #define vsock_sk_has_data(__sk, __psock)				\
->  		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
-> -			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
->  			!list_empty(&(__psock)->ingress_msg);		\
->  		})
->  
-> 
-> ---
-> base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
-> change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
-> 
-> Best regards,
-> --  
-> Jerome Mohm <jrmmhm.kernel@eldare.de>
 
-I remember modeling this after unix (and I think udp?) which seems to
-still use ingress_skb too. I wonder if the issue exists there too?
+Reviewed-by: David Ahern <dsahern@kernel.org>
 
-Anyway, definitely not right for vsock. Thanks for the fix!
+Local sashiko instance back by gpt-6.1-sol found no issues.
 
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
