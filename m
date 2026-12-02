@@ -1,47 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199317;
-	b=XhM64udOKuaInYyHPySw+ED7doAw9YJKWrFHHwP46yfq0dXTjC1esKxCr0M8uR8ZxCSo
-	 H5SMTbGI2EQDzGUwJ5aN1X9OMhJl93yoLZGlDxJI0u8Xd+8LGKaRGZgW5IStc5MzeNaoH
-	 rNWn8Ol+kb9WKcunEm4Ua6jPyHn5AU0/wUr3M57a04gwQVCegb7ac2kqSwsMk8qfO1sJO
-	 NcxCg2vI2JQTL6vtTG6DjOjfJp/opx2Zul1K/tj9it7PfKTS+IJzKKoQUKzIxT0Xzn9b1
-	 FkxOsnVSxia1VvZOrWK9K2hVNCkgAc9D5uF8PZUYbICjgyxSuv924GcKAr9M1rAGNgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199317;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TyIkgymwlElC/w0nJrUpRNROkpkPpJzZocZd71uTOeM=;
-	b=bJ+Pw9LpG4m/TrWcz3vp52b+iJdmJWj0JRa1vTH8uJOUvfawaxYfKZz7p5XeIOk11Cn9
-	 hos+LpPWVEuJ5u2wjALPwbQCutLp/JmlM32a0MZMVp1XWYH0RptzNxgnGMIPDGNvWyESS
-	 ps1zOscjnTZd3akVaDP3E1j0Zd45OHfuEPfhPTxtu5HBTftkQHqi8cTwlyDU9qFyp1EA7
-	 hmlbqfMkD2U5yjq5k/sIAKb+FvHsGZDRoMFtcLi9t1K/YFA59vjCytUoAZWcfa5o5SeL3
-	 f/6qp8YAt934CYSAA/FFpKmiKfORcCxP+8r8jle3WbfYzBkx/kv+j37dQVG7GIHaV7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5pohuPB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796199385;
+	b=HccdfAOlVFWMO9DEc2LzXefv2lveQwd1wcGBbsxLvoPhkToP0FI8h4cU2sEWt1qAWCHV
+	 y2hz02mD/7Fll/ofiFfOtinYoVInkFaWnZWaX/y1vInTqSunMFDC5jcanUHxu149k+5YQ
+	 bNU/qBHwi0aO5Nzkx0L1Okkf3PvpMUUfSeZDf5MwD3iTFxTD151xuUykkfBY1KqMeFxHl
+	 lI77OTDosJ2BSoKUdAy6Dw2+yKuZxVgGjMnMvYXCOwZgU10gX4k9VPGBH5J1s4/RkLuuW
+	 UIbsRY0Iftw7DH7bGG0VGqhBRuWgJf+OpRHau7AyHqIEzgNEznxT6xjqjF6iNvRgEiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199385;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=u2L+8RT+Z0ITQDuk0eDzr8LXBwfhKURwxaHys0K9F4I=;
+	b=obro44JZ7DU4FC08Xu3RWCU2qPx/JzVswSD51C/Prms+oxR/9SE8N65HuoHthzK4gncP
+	 IIiV55vo6r0j0N/NjlEm5EPXvo+nZX9XjHNJiMmmeXH5e1xfmjXbc9CxV0vYVci9bk5nL
+	 Dw2MdC6CtnjikzU7lDgpHS4E2XBuwdosNVF+vu1kJ/FEcSs2n7SkmNx+bQoBZDM6/TtLh
+	 u3a/gxq+cJzjhrNfETejtOVEHiKnrQ2PXswAuM+yqknx45fNAmcAw8/W7Kl4iGTfuNH4p
+	 cz616c0/LYWeWC7FYYXcdk8Bqsq7JggOqclajjh1U4eql/D5JdTavGH8hV5FuHYeoPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iv8LZGPw;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=e1mbb+CE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2D6606A33E;
-	Wed,  2 Dec 2026 08:15:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2C7606A329
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:16:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2C7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5pohuPB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B14A1F0089C;
-	Wed,  2 Dec 2026 08:15:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796199317;
-	bh=TyIkgymwlElC/w0nJrUpRNROkpkPpJzZocZd71uTOeM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=d5pohuPBTHwEFkOgF/VF9KN+aBL5cB50JgV8zSuDayqz7UdB/fLDBn83IDMCeg/SJ
-	 84nQ6fa5377nICVHlZNXxU3eNINpwFSc3jJMHi5H1Z0PUGL4pXgqdxmktCaU1AbpAb
-	 XoiJsShnRKde+QzRJ+QRieD1192EgpJzWVKnrBX9bIYrAVboSzhubYEuUv5efQ5qb5
-	 DFM2kj/R8qvNcG+XiFPNxSzk0AKnZ3gGUF/35x2JaFRMdd0DdLE//tPW78BsBlBOLX
-	 6sngIhI39zKIlQCWktNvmKYvvCSJLhgCJaDlbJFNfnKzkBivhbLpFb0f/fKOHVJCOb
-	 XxpNi//c+L+Kw==
-Message-ID: <c774f09d-9704-4da7-880d-21b6ac3d5983@kernel.org>
-Date: Wed, 2 Dec 2026 09:15:12 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iv8LZGPw;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=e1mbb+CE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796199382;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=u2L+8RT+Z0ITQDuk0eDzr8LXBwfhKURwxaHys0K9F4I=;
+	b=iv8LZGPw0S2/aI2TQY/EIceBy86e32btC/GowfoHOKCMUZYA8HM4t7FC3xwIjCerZgHKyH
+	1mz6x5KRqJMmyEOkEgN0AcEVidjozlJrTaNWM7mWlNkBJCGvHpVjSxt8wa7Uvi7cVLcKpg
+	nIdRFI1ZRoQpD0MAazRYJvHt3Pz/jlU=
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com
+ [74.125.224.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-128-WWvAo-9BMiOC9eizeoOJcw-1; Wed, 2 Dec 2026 08:16:21 +0000
+X-MC-Unique: WWvAo-9BMiOC9eizeoOJcw-1
+X-Mimecast-MFC-AGG-ID: WWvAo-9BMiOC9eizeoOJcw_1796199380
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-6768601940bso20344109d50.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 00:16:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796199380; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JjrUqxINdJGJNdK5YqYI4gYAF0LlyBeYbXHEoDUJlfIGGuBdKwCZXJP0RIVNbQkZYY
+         Otn2u1qr4qWdto3PXLxhElOJARhoGtzYxisNw6tUoDz0KONl51A9Zm4GQF3vDjjvZCjd
+         cqxM8GEaC7YT5/RgNd++NjsfCmtt/3NS0fySjKRs/SPIO04Y49oU3jcjVsCLMpbYK95c
+         0lriABgW4FPuDxmHlPCprgmBVx9zdr/PpghIVWxjsUq6wqhxUeC3Khoal6fp9DbPz3pO
+         3C5HWGLS0yxiJqfj/xP7IWkso7d/TU7Nnm/zzZfcFo2ouppiymf1GhESHt9tluwTeV2b
+         9vvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=u2L+8RT+Z0ITQDuk0eDzr8LXBwfhKURwxaHys0K9F4I=;
+        fh=jt1hi0n0z7mEeCgEqxO93sPwk7X+VDa18leFi+ymKJE=;
+        b=dyEZBzHBlhsj54mlskAutF1L0jXgOWgG7EsVQ7UwTxysxt7SluxAmJOH3S/YLasOrw
+         AZoiR8fqwwU7DRp0lUPh0EWVZVF0Vr0JZCATSBHFJq38AZiiEF7G4hhl157ylVKrjuW6
+         0JcrJ/SpWagaK1AhO+yVr4wo1216lUDEt2kcBNjTmTN5geNq3nBLla7OrGWuXzbPLrIP
+         UtfqyhBLwJj4FTdfzj8dG9zskd+SbyaWHAhgB6VVt+BpBTh1UEfUW1k7JRqI+85cgsid
+         4QsLFo5+7D39P5bQrJvuAmKdAUb6naNuAHOb1D21VtXMpL/jo8XokgwshxAjqYYe1Dbd
+         MzUg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796199380; x=1796804180; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=u2L+8RT+Z0ITQDuk0eDzr8LXBwfhKURwxaHys0K9F4I=;
+        b=e1mbb+CE7iL2cJibHpekL5p6JhFEyjO/yuzZs2R3spKbRBAUBXO888XMk+/rC9RRmw
+         U0tK1k7h3o/qCRxlELQVQh+eOHXaK6qQ+jPhCWrv7a564T4+Rsbbi/L+DjWseqkTO910
+         n6ehPzl7aRTBQfiJJQFM2dj98CEZFUJkWA0UryQi4qlxV8PsV5WLNNFTPcMkZNkEQar9
+         kGJsblD6UD0ZJz6LsJepyXfbyWD4AijULefZCBq9KKdCtut77NqtoaVrQZNQqcuFkgVu
+         HUrxLAHxfwwqGuIVqocqIFTsqRvHoL2R6LPvvfam6w9s7yEa4QFppuj81//dK5K6aKgu
+         Tgzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796199380; x=1796804180;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u2L+8RT+Z0ITQDuk0eDzr8LXBwfhKURwxaHys0K9F4I=;
+        b=OvqDheWRyGntL+rza6DxQz/M4hE5I+5w1f3roCiagyb1eLUiF9sAbFDHWHGQ9WyKka
+         Oh15EwXLO3Dl03uiT/lrgC+hlFANvmfxIrY+qTIQVgniwlznZnDkiGTT3gfVqYaqff2O
+         68j0/eIdxcIbl2v7/gmOOmtlYkDcuAFgQD08X8GgVROg2LwNaQzilPnCG5301tqSG92Z
+         FJCVCgMOKB5MWcg2VnPKo83k5gk/MJ9ccEYPiExTsFMRzDJbvcsYmBHl2QtGMjYS1Av/
+         S3MUTH4zOUArZqGL5+DtPa0U/SZsVCzB/vT/2EYnMabDxG0qLcyn5GRECETWvoreBng7
+         9Oyg==
+X-Forwarded-Encrypted: i=1; AL+hErHwx9EzRVr+TeLhW8aiIMTW+q6tijraEjJPJ5wRioEFwxAQbGoRRVWnypZz5gq5m/zlELCadaU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+W6r/tWAhUWUIuBTGo8rcKPb9V8UO88NbPqSmJhhnt71SSd/eC
+	6rRfcWxSFv6KaVujKLQcEDJwXaKtyr/bd38SouLsauq10w85tkfig806iKVV3BHXh0smlf0bJr2
+	tNYtYmJMZEg8x6H2lOwrJOKNLDdj3y7zY4AGjLmrTpGFNg/aUXZmf4UXuEFB547sJoPT0sT8Vzb
+	expYPDhoyv/BKanKofI6U7MQEm1mkZ8QGF
+X-Gm-Gg: AZFdTZff0qgG0iV9KcWzoVrYmV/VOuUNHHRosIVKZL70GtqEojdcYMpAs7DI6nQ9L3L
+	ww/+A0uYiJJObAGxJnmF++LF7jxljILduF60S0Ss1KCwfscjUkDkbzySw1si/OXkD9RkerHW/0U
+	DfPUHIXDXvE65ntKSB9MEO9byrOP697OPb1b0vt4obe+NecJ+cSOpWjQTv9sDYucDXuxx1WS70a
+	r+z9va/X0touzPSYRvBQr5u6qItFgXkM7LXhHV3qDzN5b4EawruPUEdctM=
+X-Received: by 2002:a05:690e:d5a:b0:67d:bcde:a161 with SMTP id 956f58d0204a3-67df4407a4fmr12279898d50.16.1796199380369;
+        Wed, 02 Dec 2026 00:16:20 -0800 (PST)
+X-Received: by 2002:a05:690e:d5a:b0:67d:bcde:a161 with SMTP id
+ 956f58d0204a3-67df4407a4fmr12279882d50.16.1796199379745; Wed, 02 Dec 2026
+ 00:16:19 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,110 +125,99 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/3] veth: earlier txq wake and stop under
- backpressure
-To: Simon Schippers <simon.schippers@tu-dortmund.de>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Tim Gebauer <tim.gebauer@tu-dortmund.de>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
+In-Reply-To: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
+From: Eugenio Perez Martin <eperezma@redhat.com>
+Date: Wed, 2 Dec 2026 09:15:43 +0100
+X-Gm-Features: Aa3M54odycDvkOWTZ7RJ_Fntoov0bkonKFVNZdjFCEsvn5GiqpDNAhiAUaA2-TM
+Message-ID: <CAJaqyWd2ZaZAie1-=-CFc0_L2LTehKvgV=cMA3cq9KiJ9qxxsQ@mail.gmail.com>
+Subject: Re: [PATCH] vhost: reject used ring batches larger than the ring
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Seohyeon Maeng <bioloidgp@gmail.com>, minki@morningstarsec.dev, YanXin Li <fadouse@pm.me>, 
+	Jason Wang <jasowangio@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Linfeng Sun <linfeng.sun.dev@gmail.com>, kvm@vger.kernel.org, 
+	virtualization@lists.linux.dev, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 11/25/26 16:23, Simon Schippers wrote:
-> While working on the veth BQL series [1], I noticed that veth was
-> sometimes faster with BQL enabled than without it. Debugging this showed
-> two reasons, both in how veth handles a full ptr_ring since commit
-> dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to reduce
-> TX drops"):
-> 
-> - With BQL, the completions inside the NAPI loop wake the txq in the
->    middle of the poll. Without BQL, veth_poll() wakes the stopped peer
->    txq only at the end of the poll. The wake raises NET_TX_SOFTIRQ on the
->    consumer CPU, which then refills the ring from the qdisc itself
->    instead of consuming. Patch 2 wakes the txq in the middle of the poll,
->    so that the producer refills the ring on its own CPU. Patch 1 adds
->    PTR_RING_BATCH, which sets the wake point.
-> 
-> - With BQL, veth_xmit() stops the txq after a successful produce.
->    Without BQL, it stops the txq only after a produce has failed, so
->    every refill ends with NETDEV_TX_BUSY and a requeue, which adds up to
->    many requeues under a flood. Patch 3 stops the txq as soon as the
->    ring is full, with a __ptr_ring_check_produce() right after the
->    produce, as in my tun patch [2].
-> 
-> Here are some highlights for the whole series against net-next, with
-> fq_codel on a veth pair with GRO on and TSO off, so that all traffic
-> takes the NAPI ptr_ring path, as with an XDP program on the peer. In a
-> virtme-ng VM on isolated host CPUs at a fixed frequency, 95% confidence
-> intervals over 50 boots per kernel, 40 boots for two senders:
-> 
->    one sender, threaded NAPI     net-next        series
->    pktgen, 64 byte UDP           1078122 pps     +24.8 +-0.5%
->    iperf3 TCP                      32682 Mbit/s   +1.4 +-0.6%
->    iperf3 UDP, 64 byte               362 Mbit/s   +1.4 +-0.5%
-> 
->    two iperf3 senders, one queue
->    TCP, softirq NAPI               25798 Mbit/s  +51.9 +-0.8%
->    TCP, threaded NAPI              22480 Mbit/s  +15.0 +-1.2%
->    UDP, threaded NAPI                701 Mbit/s  +15.2 +-0.5%
-> 
-> With a single sender and softirq NAPI the consumer runs on the sender's
-> CPU and the ring does not fill. iperf3 stays within 0.4% there, and
-> pktgen is 1.8% slower, which I could not separate from a shift of the
-> code layout, see patch 3. No other regressions were found.
+On Tue, Dec 1, 2026 at 11:19=E2=80=AFPM Michael S. Tsirkin <mst@redhat.com>=
+ wrote:
 >
+> A compliant driver never has more than vq->num buffers in flight at
+> once, so a batch accumulated before used->idx advances never exceeds
+> vq->num.
+>
+> Reject used count > vq->num in
+> vhost_add_used_n()/vhost_add_used_n_in_order().
+>
+> Cc: stable@vger.kernel.org
+> Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
+> Reported-by: minki@morningstarsec.dev
+> Reported-by: YanXin Li <fadouse@pm.me>
+> Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
+> Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
+> Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring ent=
+ries")
+> Cc: Jason Wang <jasowangio@gmail.com>
+> Cc: Eugenio P=C3=A9rez <eperezma@redhat.com>
+> Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+> ---
+>  drivers/vhost/vhost.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+>
+> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+> index d1831f4e09981..a00151932e4e5 100644
+> --- a/drivers/vhost/vhost.c
+> +++ b/drivers/vhost/vhost.c
+> @@ -3181,6 +3181,7 @@ static int vhost_add_used_n_in_order(struct vhost_v=
+irtqueue *vq,
+>  {
+>         vring_used_elem_t __user *used;
+>         u16 old, new =3D vq->last_used_idx;
+> +       unsigned int total =3D 0;
+>         int start, i;
+>
+>         if (!nheads)
+> @@ -3189,6 +3190,12 @@ static int vhost_add_used_n_in_order(struct vhost_=
+virtqueue *vq,
+>         start =3D vq->last_used_idx & (vq->num - 1);
+>
+>         for (i =3D 0; i < count; i++) {
+> +               total +=3D nheads[i];
+> +               if (unlikely(total > vq->num)) {
+> +                       vq_err(vq, "Added %u > %u used heads\n",
+> +                              total, vq->num);
+> +                       return -EINVAL;
+> +               }
 
-Nice results, and a careful test setup.
+Putting the check here returns -EINVAL, but some buffers have
+effectively been sent if the for loop ran any iterations. But the
+caller cannot know how many buffers have been sent. Perhaps the check
+should occur before the for loop, ensuring an all-or-nothing
+operation?
 
-A note for others who test veth with a local sender. In my own veth
-tests, the socket send limit can be the bottleneck, before the
-ptr_ring or the qdisc. The test then measures the socket limit, not
-the veth backpressure. So if you want to test the qdisc or the
-ptr_ring, first make sure that one of them is the bottleneck.
+The caller is already broken if it performs this operation so this is
+a little nitpick, but recovery is easier that way.
 
-veth does not orphan the skb. A local skb is charged to the sending
-socket (skb->truesize in sk_wmem_alloc). Its destructor releases the
-charge: sock_wfree() for UDP, tcp_wfree() for TCP. This happens only
-when the skb is freed, or orphaned in ip_rcv_core() on the peer. So
-every skb in the qdisc and in the ptr_ring counts against the sender's
-socket.
 
-The limits are:
-  - UDP: SO_SNDBUF, default net.core.wmem_default, max net.core.wmem_max
-  - TCP: net.ipv4.tcp_wmem, and TCP Small Queues via
-    net.ipv4.tcp_limit_output_bytes
-
-The default wmem_default is 212992 bytes, defined as
-256 * SKB_TRUESIZE(256). Each skb counts with its truesize, not its
-packet length. Even a 64-byte UDP packet uses at least
-SKB_TRUESIZE(256), so at most about 256 skbs fit. Larger packets fit
-fewer. That is the size of the 256-entry ptr_ring alone, before the
-qdisc holds anything. pktgen skbs have no socket, so pktgen is not
-affected.
-
---Jesper
-
-> With two senders and softirq NAPI, TCP through fq_codel was 36% slower
-> than with noqueue. With this series the gap is 2%.
-> 
-> The measurement setup, the test scripts, the isolation of the host CPUs
-> and the benchmark runs, were done with Claude Code (Claude Opus 5.5).
-> The scripts are in [3].
-> 
-> [1] https://lore.kernel.org/netdev/20260612083530.1650245-1-hawk@kernel.org/
-> [2] https://lore.kernel.org/netdev/20260803183641.96882-1-simon.schippers@tu-dortmund.de/
-> [3] https://github.com/simoschip2000/veth-txq-wake-bench
+>                 if (vhost_put_used(vq, &heads[i], start, 1)) {
+>                         vq_err(vq, "Failed to write used");
+>                         return -EFAULT;
+> @@ -3245,6 +3252,11 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, s=
+truct vring_used_elem *heads,
+>         bool in_order =3D vhost_has_feature(vq, VIRTIO_F_IN_ORDER);
+>         int r;
+>
+> +       if (unlikely(count > vq->num)) {
+> +               vq_err(vq, "Added %u > %u used entries\n", count, vq->num=
+);
+> +               return -EINVAL;
+> +       }
+> +
+>         if (!in_order || !nheads)
+>                 r =3D vhost_add_used_n_ooo(vq, heads, count);
+>         else
+> --
+> MST
+>
