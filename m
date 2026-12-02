@@ -1,107 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242592;
-	b=2mxzAjQIc6vCu/OEBr6NEw5XA9FXJYBr36lhFl6q4QmEFjxfIkG+aVvVBrXxSyziOGjs
-	 gmfbbtzoPREcNLVTB3JwZQD9BoNM5v2t5zL6TT1v3pYUJ68Ko58L+AKlH8XCp8cqMpXvw
-	 BTvIQmC9ReITQUwKNJnuZvbK/xtFLYuXKiovgnTZx6rrlB6EEfHdWn3z7szk+AT6qcgn3
-	 OlZWE9yraBk/IRr4diy9IEEnZPHmrFySJADA28Z24shZIYFG9K4jVUXvKdAyLGSaGpg69
-	 YeIDi+KgvzE8G74y1/zEQH8WSv5MKpqQ8jDnegwutw0dw1KtOf8/af/Ju2r2224+dJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0dInoXB9sRw319l/BFACsS/7JgK/RAH7inWs3YFAHUY=;
-	b=iWTuQE9aejNYrmVbMFpG/aPk+IY+ftDdj1Qr7VnKbZiMZK/pcZ2cpa5gf8Bo8qD7I0JE
-	 Y1IpX+IDNBoqb/MthkDq69Qnp8UPpiJKt0ft2qJC1BjCUklxQ8HNW6Ptrh6gQQqJARqTo
-	 ezMstCrmc5cyQMR15A7xCV/v6wRnqazqk25T6Iehrsp8Wwmd5FrMCRjlUC0RfC/Ik5Wym
-	 4/IKb2CiAMop+vncW6MS23Z1mDIyqXWmnAjIcXU4mkFhRKtU5B9Qwnhi1Ovm11t7yeQa0
-	 zzk35s47fMwPFdT7T9N0qy6pgkltnf59qooPoO+lQhcvbh6F8nd9gVoLNc87YQaeEZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ilthQ40q;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796242584;
+	b=jp38zx5JfYB9JofQ/YbRxF/fPUhzAPe1M/hUK3qTeN2OuRaMXZYdjm28Ng4qNkdaATct
+	 RTpnoMcbRVxOCnozt8/1dKwQsFLBip/AjcWmHgKAdCEh2KswkX+Az8ItjQcIfw1ruG6iZ
+	 E/6RZvmy4pX6DtARJbhtlBRbwu/CKlawunqGe2htnntV+kvzgIXAIAf2a1zw5xMALy8uj
+	 eiRsDo+HTCez4nrpbu9w1eOxlCvJEiNvr3TXU9vzNLBPSZgHJd2UcoLhKZiY3fEb+On21
+	 ji4Y/aIPBW5I8/Hbj9JBbcORfKXNxEpWvAVyFAkcr9Qv7h3N6aWDTuwmOQD6r0sjP7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242584;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	b=yJUuE/7P66hOObAQvKg+GG7ls8rDRMRYVNZH+apujNS88NURuYaLEFh/4JMOnDCwy4Lf
+	 EiWSscz2AinZfdNWsJBk7KwkrKg+T/17CwcGe0CBS3rD0wZ4yYdW/Lg79EVx1toFEdf97
+	 dJDgNuT013iLM9A6KF213cdefoTodb1dtgvDLPkYEGYx+l8bEHlJ5ijKTDwoDTyr71Gvd
+	 6RpQ7qLKmtQwTWz1/qvs0gTIJzlLIamR32ReaswadxiFK3EBL/TavF+z6l4P5S+cNLEBN
+	 WwBLG1p+EgyV8a7SmspBgsuNJfWvOLCmD1Y2nZS8kZnTXT9dZEZOeoXvKap1Ys7CNYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYVEdhuG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46989606A322;
+	Wed,  2 Dec 2026 20:16:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYVEdhuG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796242583;
+	b=COBjoC+v3k5K/fqmSLA8DvxT+Un0SDJUeY8MUd/JNcGW5fwttRDghjWVaE/aB7LRjBvk
+	 rVPgS02CW210DhFrSzsFcyA6/1oQPQ0JbwkHyG0ZAxl3v5wARxcQxc2rWB+QpI6WdKYU/
+	 MmPwnziUEoNgeX9HTo/+emPQWjp7lWEqPHjcxE+h/t+xZioh5U7qEknGOiGN2hrxF6PH9
+	 5j7z3IgpXHauNJFOwmM4Xu3hoE4htapCjpXFNd6wk9KuT3bYvRgu0FUx/Cg4iFd5kVitn
+	 QxGRx/EAIT8KSgIc0ebg2ZRSU9mupnRSv1PXaPC4K9kl5k6rHgDSVajFE21gt5AXEXQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796242583;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	b=okvCikjxY+EIm8YnxkOVkr1U8FpQHQF6uXibEJ+bu0QMHDDe8I7vSY3AN/E3uf8gKxDh
+	 t0rjg50K9mdGeIXPe3QaKYaIfSWBBwADfomWQZrx7UCw7iIK24owFwbi8zG5FcuxP3uw/
+	 LEky5DydALkKZr+MHCYT5Y/dr0SaUwVU5Il79HfedXuGOZ4+5tPkI/NhASMNzv4xGE3Tl
+	 ZE9orC+P0+UXbh7LP6jJxVqtRb4lk9ow5tYwo3g47Jx2H+ipnM8BystIyTZpTcnRKbRJ0
+	 eir9lG5Vjg5K6+aVwDVVzWC1wi9gsCNerCvSd+wZFMigltwxLAzp/smcOERA4vfP3FA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE67606A6B8
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 20:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEE67606A6B8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ilthQ40q
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0213202fdso69631385ad.3
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 12:16:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796242590; x=1796847390; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0dInoXB9sRw319l/BFACsS/7JgK/RAH7inWs3YFAHUY=;
-        b=ilthQ40qctJLv289XKHtjSFwY71BZzAzPnbTHsWO/7TCDuxrADMKEUDd1K+G679Z2p
-         R3xHjqYPXZfJJ2undMH8U5E3AAKe6eNV4nKXn3U2QloPSf010ZRgJO48zCuWXnZCnF1R
-         vK7zhFl52Sl5t5xChMemwJTY7Z+SJ6CSu6Q1UAS5tNQ5EpZfhjpzcWPly4eS1P907adJ
-         yC/reldvosbfHXCclB9fba2eNxtTY8tEF1MTYZ7bGW4QFqcGmanG6pWSl5PUbXKR+4Tw
-         s313f5r2OPVdxI8GmCacoaSSqYLD3/bFnCBYbpCYRBZoCK+peQMxyi71MvH56kXHF0xm
-         noGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796242590; x=1796847390;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0dInoXB9sRw319l/BFACsS/7JgK/RAH7inWs3YFAHUY=;
-        b=OAzSiUG8rZlksFOIKK9k1PShW0ycn1rO5Rh7QVllieNMf998uu0m0r3kJOmO6o/nJ/
-         ENDUwiE3sSACGlgBHLNv/LIaB3wMUAt42CGKc7vWMtPOJURZbyhYD4YSjR/D9jsnMWOh
-         LsT1BFdBEnO7XSAAPUw944/howddYqSPBEOjdotMhL6Lt+c63kpfEBRseNeo3pcWtkJx
-         8QTPoetNLrfhcWrzPsqwrbSTtMaZgDF4CihFL2tMtbBtrrlEHemvyfQsp2tjxIXrejn0
-         INb6GcDE6Y7yCr1SfVcFU3ftaqvKJsqfW1Xr2UTs9Yo0S/TTuq/i7GsMhhuIzmWVzLWG
-         VDOA==
-X-Gm-Message-State: APuU4Z8jM+CAVrRMMmkRKLdMvFsK60iv82PT6yA3bTRiyR7sMag/v/2c
-	qREsEOvDVpqtAltPuSpj2OU0vJXlqFBLTUeyaSje12nqK1r9bNtMJOxKU1hePwySaqQ=
-X-Gm-Gg: AZFdTZcMoJpaUi145WE4uXMGlcJJNuJuFugqLNVK27A/pypEppS0scbc+O/rhfVhoq6
-	mWpg7ZPyf5i6uJ2IUAXfoyRUm5eNFZlyI1Ao4GTAAz4Q4BWo9fIRiIZteeehpiu3qIO+GHOQ8WY
-	HSKhWkGTdHHE4SIAVXMhrXcuBkQjVOnwhBHqQX3P563GznunHlnGPUE7VJKcSujmtP9KYRtUBPZ
-	CgCE4KhRvCjIeuvoFBBDUr8BUYNYtN7ldVQKAh4bNVQ43/01nFUprk6ymu8n2P8Eolo5ptDm2rS
-	JzxhvfK2cbRNpQ9TRp2zQXPMk29eLJfeO+E0ai0Xs8QEjLyhM1v3PSkYJVGX2QHYMY0a9wHwv10
-	bP0iRhVxHNnS9ACBuNH8o9alChGsp1h+gZtUgp6MuN0BxOxwaBgyHPDk39Ua/XLY+vv4wND8LK2
-	IAE3BitrcnW3KHsP2u6YaIc/XrEKX/0TRqguTMpEZPMoB+mSblJ3BB60Vk+IsY7ngrlcDqJXtLX
-	IhFTxVao/IRZ6dfCM0/o7jn69vwb6fwqU6yJ6RFwK+/avCu1YF86B+DWal1RuOq4LfjTqJRoasU
-	11G+j7FghjCsfvcuymijWTz77j/wUnHaE4/9/9IFHg==
-X-Received: by 2002:a17:902:f550:b0:2f1:9311:2da6 with SMTP id d9443c01a7336-2f193112eafmr3072325ad.59.1796242590515;
-        Wed, 02 Dec 2026 12:16:30 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:74::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f15beedb08sm40884095ad.51.2026.12.02.12.16.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:16:29 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:16:29 -0800
-From: Joe Damato <joe@dama.to>
-To: Antonio Quartulli <antonio@mandelbit.com>
-Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
-	mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
-	cratiu@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
-	john.fastabend@gmail.com, sdf@fomichev.me,
-	linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-Message-ID: <axB8nZYhDtPe4Ixk@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Antonio Quartulli <antonio@mandelbit.com>, netdev@vger.kernel.org,
-	saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com,
-	leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
-	daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-	sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-References: <20261104195241.1883539-1-antonio@mandelbit.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 2EF781F0089C;
+	Wed,  2 Dec 2026 20:16:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796242583;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WYVEdhuG/zLdcpk6Y36VGxymdK3/qT07/DLdfd7f3vBBMxEnYG/zgCWb6LUHlWwBX
+	 byvgQxD4WkrGRaLonUDEBegl+Q5HsVdAAu377X5zKoePGd6Dz2KvBE3sqhgqzkevla
+	 5hKBKcJP7s/KcQ1hEIRwyeyKEcSAipFHyZJhTxC/HjNHWY2nFURN6fqC8M6KsdEDmq
+	 ctl/awPN1FkSahB3fx08hhd7gtiuLnQEh7NUkkQnGcfURTSFDZix5XsxDUkeKPiqFp
+	 qj6YtLQMqfxc7jVTT5vJ7j+9RRbERDSzNYNfO5nLF6E+CXjnRjEHRSQLngImnInnCb
+	 UfGGSmN2XOxeg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B112E4F63B;
+	Wed,  2 Dec 2026 20:16:22 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Wed, 02 Dec 2026 20:16:11 +0000
+Subject: [PATCH net v10 1/5] net: phy: move irq_suspended and irq_rerun out
+ of the bitfield
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -111,73 +83,139 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261104195241.1883539-1-antonio@mandelbit.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-b4-phylib-mac-pm-irq-v3-v10-1-2f938d473f17@iav.lv>
+References: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
+In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17@iav.lv>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Lukas Wunner <lukas@wunner.de>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ Wei Fang <wei.fang@nxp.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Paul Barker <paul@pbarker.dev>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Doug Berger <opendmb@gmail.com>, 
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3402; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=1XHRI0Nw53btbb+MtVePkDjlCIGcBTaEMAyG/nk44DY=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkCNZMSRfmEYlpsVnbO35+45caHv6dLqiPq5PatWtCuk
+ 7vp7tc5HaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAifccZGY5rx+v9L3R48KH6
+ y+aiWT81Hx3IMVmnU9nMwfd4//e6/SsZGebwPujOK9CZ+i4ho6VQc/uu2jlSDdNYzMzy5vl3BS5
+ /yQ0A
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 04, 2026 at 08:52:41PM +0100, Antonio Quartulli wrote:
-> Without cache injection (DDIO/SDCI), the first accesses to a received
-> packet's headers and skb_shared_info are DRAM misses, and the
-> net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear() is too late to hide
-> them. This caps the packet rate of a queue.
-> 
-> In the linear striding RQ path a packet takes one stride and the device
-> fills the strides in order, so the packet MLX5E_RX_PREFETCH_DIST (4)
-> strides ahead is known without its CQE: prefetch its headers and page,
-> and the line its skb_shared_info will use if it has the length of the
-> current packet, as in bulk flows. That line matters when every packet
-> becomes its own skb: TCP inside an ovpn UDP tunnel gains 34% with it and
-> 4% without.
-> 
-> AMD Ryzen 9 9950X, ConnectX-5 Ex, one RX queue on a dedicated CPU,
-> MTU 1500, mean of 3 runs:
-> 
->                                    before       after
->   UDP 512B flood, pktgen         2.52 Mpps    3.44 Mpps   +36%
->   TCP, 1 stream                  44.6 Gb/s    48.0 Gb/s    +8%
->     NAPI CPU cycles/packet            1334          715   -46%
->   XDP_DROP reading the packet,
->     NAPI CPU cycles/packet             409          280   -32%
->   XDP_TX, NAPI CPU cycles/packet       829          554   -33%
-> 
-> With the change, the XDP packet rates were limited by the sender, so
-> cycles per packet are compared.
-> 
-> Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
-> ---
-> v2:
-> - prefetch the packet MLX5E_RX_PREFETCH_DIST strides ahead instead of
->   looking at the CQE ahead (Alexei); no CQE peek, RQ state bit or wq.h
->   helper any more, and it also works with CQE compression (with it on:
->   UDP floods +26%, TCP +6%, where v1 did nothing)
-> - also prefetch the skb_shared_info line, guessing the length from the
->   current packet: without it, TCP inside a VPN tunnel (one skb per
->   record) gained 4% instead of 34%
-> - XDP numbers added; XDP_DROP without touching the packet is unchanged,
->   and the XDP packet rates were capped by the sender (12-16 Mpps), so
->   cycles per packet are quoted
-> v1: https://lore.kernel.org/netdev/20261103235823.536706-1-antonio@openvpn.net/
-> 
-> Notes:
-> - Distance: with v1, 4, 6 and 8 were within 3% of each other.
-> - The prefetches are issued before the stride ahead is synced for the
->   CPU; if the device hasn't written it yet (low rate), they are wasted.
-> - No prefetch for the first 4 strides of a WQE.
-> - Measured on one system only (Zen 5 desktop, no cache injection,
->   CX-5 Ex); numbers from DDIO/SDCI systems and CX-6/CX-7 would be
->   welcome.
-> 
->  .../net/ethernet/mellanox/mlx5/core/en_rx.c   | 32 +++++++++++++++++++
->  1 file changed, 32 insertions(+)
+From: Igor Velkov <iav@iav.lv>
 
-FWIW, I was looking at the same issue on a CX7 machine and started to cook up
-a patch very similar to yours, but ultimately got distracted and didn't think
-such a change would be palpable to the maintainers :P
+irq_suspended and irq_rerun share a word with link, autoneg_complete
+and interrupts. phy_interrupt() sets irq_rerun from the IRQ thread
+without phydev->lock, while the state machine writes link and
+autoneg_complete under it and phy_request_interrupt()/
+phy_free_interrupt() write interrupts, so one read-modify-write can
+undo another. A lost irq_rerun leaves the PHY interrupt disabled after
+resume, as phy_interrupt() has already disabled the line.
 
-I probably won't be able to test this for a few days, but I am very happy to
-this code making its way into the driver! Thanks for doing this.
+The last patch of this series sets irq_suspended for PHYs whose MAC
+driver manages PHY PM; with stmmac that happens before the MAC stops
+the PHY, which widens the window.
 
-If I get a chance to test before this is applied, I'll reply with CX-7 data.
+Taking phydev->lock in phy_interrupt() alone does not close it:
+phy_suspend() stores suspended in the same word and cannot hold the
+lock across phy_may_wakeup(), which may take it, and phy_init_hw() and
+mdio_bus_phy_suspend() write the word unlocked too. Locking every
+writer, MAC drivers included, is a wide audit, and one missed now or
+added later reopens the race.
 
-Reviewed-by: Joe Damato <joe@dama.to>
+Make both flags bools.
+
+Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
+Tested-by: Haoning Cheng <Haoning.CHENG@cn.bosch.com>
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+ drivers/net/phy/phy.c        | 2 +-
+ drivers/net/phy/phy_device.c | 6 +++---
+ include/linux/phy.h          | 7 +++++--
+ 3 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+index fce9bc7be330..9af303d60bd6 100644
+--- a/drivers/net/phy/phy.c
++++ b/drivers/net/phy/phy.c
+@@ -1430,7 +1430,7 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
+ 				pm_wakeup_dev_event(parent, 0, true);
+ 		}
+ 
+-		phydev->irq_rerun = 1;
++		phydev->irq_rerun = true;
+ 		disable_irq_nosync(irq);
+ 		return IRQ_HANDLED;
+ 	}
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index b39e945cebd7..1791d578f4dd 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -344,7 +344,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
+ 	 * has resumed. Wait for concurrent interrupt handler to complete.
+ 	 */
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 1;
++		phydev->irq_suspended = true;
+ 		synchronize_irq(phydev->irq);
+ 	}
+ 
+@@ -394,14 +394,14 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+ 		return ret;
+ no_resume:
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 0;
++		phydev->irq_suspended = false;
+ 		synchronize_irq(phydev->irq);
+ 
+ 		/* Rerun interrupts which were postponed by phy_interrupt()
+ 		 * because they occurred during the system sleep transition.
+ 		 */
+ 		if (phydev->irq_rerun) {
+-			phydev->irq_rerun = 0;
++			phydev->irq_rerun = false;
+ 			enable_irq(phydev->irq);
+ 			irq_wake_thread(phydev->irq, phydev);
+ 		}
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index 21afc2082b17..23539e90c987 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -726,8 +726,11 @@ struct phy_device {
+ 
+ 	/* Interrupts are enabled */
+ 	unsigned interrupts:1;
+-	unsigned irq_suspended:1;
+-	unsigned irq_rerun:1;
++	/* Not bitfields: a bitfield store rewrites the whole word and can undo
++	 * a concurrent store to another of its bits
++	 */
++	bool irq_suspended;
++	bool irq_rerun;
+ 
+ 	unsigned default_timestamp:1;
+ 
+
+-- 
+2.43.0
+
+
