@@ -1,94 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.68
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796228400;
-	b=yRkiPPiS6xByTzgek/Zvl1YqkxYQO+H1uHRsNXOhZHk13SbOmdImls5kIAZl7OyNB9QM
-	 8LJXBxgP1G+ets82cqVvhXBaxfxUZY3+u5NxhkYbzidPS/FjiZyzOZKvgDXurjwLHBoUv
-	 vLPfX1N2R903JM9qrVKf+wGwIVTSY3iyu95xkJmJWK8+xNMwB2xflQ6hJuyhutEdueZqm
-	 WqgEKRDNlhhrzh6H3zadv8Umv7aYNBxvD4H0lc4ChEAr2XfVlSl/3qS39nLSzZMAi9r51
-	 XsIlGmnCTj3itXQQSn6ENfQSOdQSk11iDEvRVCRAvQQV1FiEtLkmhsSKicjalJtQs0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228400;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fSK9hQTPj6RcxhcSiUNWwYjjDV1HB80zKo0omy1ekME=;
-	b=cMaUX4NOl65ktvfx6US2i6uNckFH0o3DDyMHoZi7FNnbVY7KYorL60FCpvG2mncygRUo
-	 IFQs3to60xtQ/s0zwrd84qvv0pwBUMWF7hV2uUOoNhb9HfcGWtMNykv1KrUg2gxpyIObQ
-	 opqdbH/upVgrzO573kttuHFrV+HM6Q3IrrWGLbhF3z29kthyUbRvS+ejjEI8goLnwciJG
-	 JI+I6w0lRHJvAYXuQn4HAD0F1IsWcUPFcJqJQDSXA3/PctRDY009bYo7cWWWe79HKwk64
-	 8GH4ImR8hjYFGZnqXR9yHkqhfM/cIGm8YyML78Pm0jL//2c7ZSlgHqQ1JqSD2hmI7yQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GIeDB4s7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.68
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013068.outbound.protection.outlook.com [40.107.201.68])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796228648;
+	b=DfHyJkE5a2LqBpbKNGUCBVMyXn2yHwXcIqo5YplE9fHbt88RcREdFz8sbO5LkpeeHMWA
+	 7bto/wKnNfNWfOsiJmirJNUd5McNi/5fYDM3x5geOBYP4sqzTFHqJWUOwjWCR4g/rLUQ8
+	 H1o/CJYRyjNx565qiV9T/DW72G+Mx00eSDPNtpa0A9bdrpwuSOO6eWxyAxiEqhEcSv3F4
+	 QCCh4IL2C7iAgpBqB4MxjoXMVkIGlAjHaWxIRkkKjARQSNPbLfpk4uEN/7gKi+aizYh1g
+	 FzMI4UNoXZ5AN+As+WpF8+X2/2Wo02D068bZPyfVRuY706QdWfchnzY8JnXHYc4hwKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228648;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BEKv969KUekflSQa0kwCEBnO4IijwEteoz5kVJnxCG8=;
+	b=c2dfja56JTb9dhkkxXtwWrG/phpo6nNzYL+WIvF3zM5a6HjWiGWGJ6Ro/Ufr6JZFXKpO
+	 4MdkecwvIsINGYw4eSzjSuh03f7dHDc/sPFXx7owVZRGQ8nA+74eaCFNp9ncRw6MjnRrh
+	 Zgs6SrZiJJe53NSA2m5r/t5/i/Eesc5ptjy60CLu3fREge1/AfwUl+zxoHKy4CeQ0kZcS
+	 DK6DTF5YqF3SVcR7TD4prMxVhpX2dclJ0nyiqFw2JkmmaV19kEMY271hjegRbV6oUhx+v
+	 AIConBZU+davAih9mhiVYl8IbIm7F2sCGNMDdultUUwHF5OWJdx0+L8K4QZUnhAcTXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FQuYn8AF;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P1wyJ6j5;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50790606A32C
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 16:19:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50790606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3742D606A332
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 16:24:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3742D606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GIeDB4s7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=acWHJRPlkUJqkLLY16iVYkNjQ/0WDKGNP4u9wyU80jNO+UmSkQH5tef3J0bZt5uMx9HNxow2mtjG3EkonPmeeGRPUM1Axt2Si9IsXNTbCnfIVKvrffuKqMd9lkjrZ0FPGGNB3K5bZYlRlpo3gPjVd+AZIaJavmvvWKRjir5H/3yOjFc2K+h/XYP68gPh8+Ef1PFq6vtYJZk+06WKFbrMfCsjuGwBVO4+QR14yJ/zyflG9uWGJXE/bpgtMXn6MPZGW5LI3g0oJVinIRHBdSEL3fDPNsQvYV7eeDIdw+9RCrIem4MDhXJ3w/m/41JR5ynyiAkDcvTX5dqgo/kbviW7Kg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fSK9hQTPj6RcxhcSiUNWwYjjDV1HB80zKo0omy1ekME=;
- b=FHsqfAOyBQHy8tKs27P0Kn7M4Ta/aO3ppBGzy9KQIqzVNhUzW9GQLTCm+d2SI4V+GoVy9M848E+APts3hE0Qo3MBOp0PXzNOKIRq+sc2xcOWVM1Grq7e6sOFZAqIpQdLaPb/tHiVDLLcXO8AmhG0Aimgel4ohCiO0WSwIhYzfBJQYwIhh79Ee5A2Zce53TsTR4CufrHmsDA1LUiNCYYnOskAR3OSDwhLoE+xs4xGRaHJHDsBTKh9xm0FnBSrGzyTNZeOT4+Hq9psGL3IayD8VBnXhKKHYbCR6WahNU6BHC1qjo9aRjbz38NTNR7vgJWHPoQqvyIMYxZGBNraI2/IGA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fSK9hQTPj6RcxhcSiUNWwYjjDV1HB80zKo0omy1ekME=;
- b=GIeDB4s7ekdj+sQa/MGcgtK1gA4cHZwYEFKaM/6e4nMmaoKRo1r05d4BXdJUOdY7PiCa8Hq4KAC6mnK1On1WLqTqUeW/Tnxs+IlFs4DzjUpDok0sBrHRR7wBwvyf3d8gog+tZnTQ5jgJVLUMYf988NiZtLCXVirhQdJdx18Zg1tlxGmFGp3eXpiFOojWUDbbU3s8pJjqYKSYqSJ7lX4dGufzZynQL673/WqLSKLvUzqysdB3/+lgKRy7rR20z9xAUvIZfvhgF6SE4sdjHOuk5ZgBcQkr0r836ngOe3NN/HnYzX51poH9PzJ55cwPl7vI7brbTGWtsaEgaWkAx6bSDA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by CY1PR12MB9628.namprd12.prod.outlook.com (2603:10b6:930:105::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 16:19:52 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 16:19:52 +0000
-Date: Wed, 2 Dec 2026 18:19:42 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: David Ahern <dsahern@kernel.org>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
-	ralf@mandelbit.com, ja@ssi.bg, David Ahern <dahern@nvidia.com>
-Subject: Re: [PATCH net-next v3 02/13] ipv6: keep a superseded pcpu dst
- working until its holders notice
-Message-ID: <20261202161942.GA2800642@shredder>
-References: <20261201174021.7211-1-dsahern@kernel.org>
- <20261201174021.7211-3-dsahern@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201174021.7211-3-dsahern@kernel.org>
-X-ClientProxiedBy: TL2P290CA0002.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::12) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FQuYn8AF;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P1wyJ6j5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796228645;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BEKv969KUekflSQa0kwCEBnO4IijwEteoz5kVJnxCG8=;
+	b=FQuYn8AFTQEQaIK8zLTzq8S5JRKhahchgvDHYLc99gFZrQsJAapht5423ecMkVW2D2+YgU
+	mKiLSLTyRuSrcF0UJgESFop490XxRUEIw2NSuBby8TDCfgDTBTHHJ7l8XzAo1RqDfPSRQV
+	0ISwLdZG8tRoS8Ii8+BGx4vIKcrQLCw=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-103-lIuOVxozPbqtAxEEboQ6YA-1; Wed, 2 Dec 2026 16:24:02 +0000
+X-MC-Unique: lIuOVxozPbqtAxEEboQ6YA-1
+X-Mimecast-MFC-AGG-ID: lIuOVxozPbqtAxEEboQ6YA_1796228641
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a16dc2323cso93170505e9.3
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 08:24:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796228641; x=1796833441; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BEKv969KUekflSQa0kwCEBnO4IijwEteoz5kVJnxCG8=;
+        b=P1wyJ6j5gAcLqrgG+F+8disoq1q2y37jpJRo7IBQYXTI96owBlUfd+U+jJ6s82FTsC
+         DlxvJjoVLqpj/mTt808LfSPFxr8TeQZUMsLMZl2/2cJeUGkJIfn+24F/7lM26IXI9dFC
+         uS9aea15neH2d2S3GXPZi6XcMd108eTTYV2Mo+5WisPqnhQxab/XVabcYUn2dQcP0gKU
+         EvVq5NMbxVmXwl0wACoZtUYUhTNwI6kdlaOB+qcKcsLFjVtib6BcU7MYSgRnfsDK9KzJ
+         ZCGxDwU6hLHc2CzQBY8qOAjFgCpO51JGWsJ8HvUEj4hR8gA24ur7jxjMfgvxSBEZ3Lpt
+         6zKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796228641; x=1796833441;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BEKv969KUekflSQa0kwCEBnO4IijwEteoz5kVJnxCG8=;
+        b=E5mXMteCHnPsGk+vCp02AYyRN0tqPNMKRHlB0HaduqbD61ZHoLirtnlqLSYLDlHoE7
+         5o45zKu8LogdTmSV+pYWHa/nq7xEGjHwjChOG4oatY9D3XZ+724788HDCX159I2kuVON
+         zg5ilT2D21vYkv+mwh5W63V01Huse4PUnbZE6LK+vREZaZf0lDK19z5ZxRLLE5E6ILKB
+         eyCSIp4/ssD63kgoG6Bt1Y/uu2Pn1KKhK25WciIybvuG8osdUHcd15LMAUMaTWXyWAyU
+         irzcYes6yk7rC2CisDhfI9UGiLNtUIFlonhofgsBaGau0U7J79ICq0v9Si4n5CjzneUS
+         NNeQ==
+X-Gm-Message-State: APuU4Z8AgPh6HhblEdsiXhZ0d4pNGFWEF8wAjNyq27148ZFBFRUE0NC5
+	dMDKCUeibxKSFpPuOD73NmPtFUQAwYYCwGal6SHf4BipQ2WqwJVAPSlzmEDQyGrGKTY1b0uGIkg
+	m0aGA3kU8cV/lYV5RIUJer1Xymc0tkwRgRt22wzMxe60QbiiKU8yhOSX75tX895X7jw==
+X-Gm-Gg: AZFdTZe2Hz1s+vRV8RkSysSdSSElk8XC+Q/nkBQ+vFSueQDl2Egmub7cUe76SQM+t8O
+	LvbeDmFzXgqMLEBVNWX3UImTzxpK8JYL1LaNfEsWRJKQ+4I3p4bxK73abOK7MsG2nj7tWaKeIKX
+	GleG5Bgl3vr2DI0AP8t0rc40uDJDTS/+354gjuLLqkSxXuBK5KYwrn/XJYAlzLhFrmzlcCp2/WX
+	6uiRNGAgnqeI3YDN9d+6qJaJXQezbDCZEVEBYjODUV33i49ZQ/hO1DgMidqC+FS0XGuZ1C0YqST
+	OBDlzN9AlmqEGlsSH5rUprO1okayhQ7q4uu5NhgkN9dYutzgg1pdEnnVtjfRJlEX08VQ4d7q7VX
+	DH2DgYKC7mhWcr34XRkp3G0kY1OqCfITGijI8xxOKXP+mvHnmOvTAPklLmEJLwUeP8je3KljMqI
+	hRWneTmHNyMkvPtM25Y0jhDhsrRY3r7BGP7qdnpQAtDxQ=
+X-Received: by 2002:a05:600c:c173:b0:4a1:813f:2a60 with SMTP id 5b1f17b1804b1-4bb88800134mr795379305e9.11.1796228640901;
+        Wed, 02 Dec 2026 08:24:00 -0800 (PST)
+X-Received: by 2002:a05:600c:c173:b0:4a1:813f:2a60 with SMTP id 5b1f17b1804b1-4bb88800134mr795378495e9.11.1796228640400;
+        Wed, 02 Dec 2026 08:24:00 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm80304328f8f.58.2026.12.02.08.23.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 08:23:59 -0800 (PST)
+Message-ID: <32654b3f-76ba-4830-b351-1bfcf93cf740@redhat.com>
+Date: Wed, 2 Dec 2026 17:23:58 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,156 +111,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|CY1PR12MB9628:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6f2c4369-177a-4f51-ae3e-08df5090183f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|4143699003|22082099003|18002099003|3023799007|10067099003|56012099006|261026140227099003|261026121527099003|261102123227099003|261028144727099003|261022105027099003|261009223027099003|261021121427099003|261022075727099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	6AZmaqSoMX1a3rwPQD3iBTqB9d63kBl25jgRVwIraDaq59uQ1BabBaBZmJs94xlLoCduqsR/JMQZ1OeVVlAIY2Oh0YANy9B2aJhkMNJMVXwhHr6N8QxHYG5seBmDj21o50OPhJQP0uSH+R3mRV+VNNdniclB6nLpkfa/kqij1YWYAKdXvNafa7x9ybfE9vwgMNt8goNRroOa/BE+Qu4n9LEDlr1dBTDmZO0YSqOn3LAR2XltMDR8TF6JH4VOf3W7nQPGC3yqJ8eobUnCI+rmsLorT5pt0H1zTUhDZJ+bjpPoPKj5iLT//9tvaMGuId/iVCa4WQdzSvdg61ujhS2RffTPjUrDTfCFtI8koORchZxRwa4yC2AXxEmYpbHs2jZwe5uvdawbQjjjibDinPyq60q6IYnTwhHJMEMgp1sMgXfmRvdC2p9U42q0t+LxDreD5DxKdnVvE3569q5u3aM0pEPxwpjVIUTOdMVLplSGN5BEGexclQ/Rirh4pP+36Qg6zdXg32Lqd+AxjirsErpuAg9AqsmrZL9lGZie47R0zj0J/iYnw8+AIiM56FqMOWNpjxKzELwKQKK2kAKUoQgfSdwg4t3sJBZa0N2hTMgpPwGpByQd9mjZahQAW9JllrDVsBz55ZkfLgz35kDz/qmjpHGR8sHXsdVipl1FIjbaiJ8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(261022105027099003)(261009223027099003)(261021121427099003)(261022075727099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ozZk9IQcVGURS1dZ3kSNyfd+ZvN/Vr4s1tjweJbRJFsItybod/fyYYw1ORat?=
- =?us-ascii?Q?EYiTaqYtnrGts7RTMpBV4T8VKNGhsrCXFoqfwehN0gyk+n1PDfmnNVOP8nNA?=
- =?us-ascii?Q?Ha5deC1NnGeJntMnc59L/Li+HzifA1OLTeXhd/seqKxmvA8vUu9fIj5PURr3?=
- =?us-ascii?Q?IxYdr4MKr42n/QUR0ulGZ5W307WGB5HrF1Bamr8I75LZaRV8KCT8rwX1liB+?=
- =?us-ascii?Q?SRC2EXWxAiVqiecIy27oEvmqp9wigTmlqM6AX1VJqtOg8ms3543eFY9jIp2i?=
- =?us-ascii?Q?UcDf5WeXy54WBNRftzSusHzJgLIFN1rnxDo4hjjJaWMAhIuC51JIiRFMm1bg?=
- =?us-ascii?Q?E1C+bFIJgvV74j3qMLXckyQTeUDpITtFO5DdKFTU+t7SDlZUKb2RXL9+WBGw?=
- =?us-ascii?Q?FA98bTKxPJObs89XCsqGVSJr9eWKp7p/0cVhfBAyb+oeAM2PhiZOR5/feW1p?=
- =?us-ascii?Q?n3UHcXllPg/y4Pa7XeTxp1Ch/aC5OJXt3CsFHhlG/BRG7JfULpx+eTCAVBiQ?=
- =?us-ascii?Q?mKpkBMD2YRrEPEmij2H9+21SIf+nr2WDUTDz/Dd6DKUMG4m5UuVvoum0BZ+C?=
- =?us-ascii?Q?7aJ4RaJii5VfPM7zrJXZo0ihw6k/QLKPge83k+NHzGpz765XzhylmRR/OCnn?=
- =?us-ascii?Q?4ydLliNrchYTbwH1D7PSAyheXz7K8X/Q3OTNf14XbMr5PD+VNqm+RzkGpkdm?=
- =?us-ascii?Q?CGKn9QltgyBWPG6wsZez4+USrpyekENF4zX2cmzza1hvCoACOUUGsKyqPPeW?=
- =?us-ascii?Q?RtSteveCaNUdw8G0ZY9DWPXS8agcvo9s528OwfsZ3rP7k6YzFTSqjyhVP4P2?=
- =?us-ascii?Q?zvnAEbRKuRhevq+AcNA9V+GWknLXXa9ay/hmz5/xbqXpWChIskIiYigPgEVy?=
- =?us-ascii?Q?6xHkxtAoDx79YqOPCIIOiYFung8zIhujL7H/OJQuCd3ZodthYAiOGG0LZy1a?=
- =?us-ascii?Q?N4+sSTor0VeZAgFbhTb9lxG6lX+EineIDooZiteeL3zFziGXky2VeDksI4Ga?=
- =?us-ascii?Q?959FoGaPHUVbrefc8eh63/w0+3JNxB5V7KmAkABB8ruTjyouJpGgxzKy3nvG?=
- =?us-ascii?Q?d762k6SoKd+7LVNBRvNpGpILC6aBYmat9YZgjFKG0cP7shgIsFz4ulFRyOFx?=
- =?us-ascii?Q?LKORqv2+Q2jP1clJ1jONyDyUIeyFkbob42YKKNU05nr5eynRjHO+DhW/Lv3H?=
- =?us-ascii?Q?c1iICiFjhSgQGMAOCOVnqVBKUbcEMxdMLSmvOaTf6dRAn8uL8VJSyTGRL6JX?=
- =?us-ascii?Q?Vaew6VU5o/jsS4QGEo2b8bwpovdeCzZiPGBdCHiKZRqPVojucEC8imvPsDBW?=
- =?us-ascii?Q?Xf0jwLDaSnziZEW0cMuHjdwCPDy4eagigBVwa7RC32kohAuIvFKGIt5GusES?=
- =?us-ascii?Q?R2GlTFkQYMS/vN1i14lpi6zFiIQh1i8MSy2NLOvea7qPzhMnxzEXRkVhVMZF?=
- =?us-ascii?Q?hJmTutyWArMZI4LWE3ENZOiLdbvhHo4UjD2tCK6LoahhxVYFRoTVr1uU90Sx?=
- =?us-ascii?Q?oVmL0/J+K7KBmFXtd/eZZD89fIyVAj1cJtlj8D9KfFWM++VJihUM4WyZCpbL?=
- =?us-ascii?Q?xGnWG0ZgBWgAzkG3Ay9e/+E6BoPqqtJJGOFgLc4aJYtHnIdWQuTUsvukubHi?=
- =?us-ascii?Q?Os96oToiydBlHwKzhDyOdyLNjTXZl8ow0fS0H/G6/PDK65s3u3j+gZ1w/PuQ?=
- =?us-ascii?Q?RfeQBF98JBgIWv26sIW4mc7N91TDXScpp63wQRAUGHfa9o2x?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6f2c4369-177a-4f51-ae3e-08df5090183f
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:19:52.3868
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZJ2229iFytYlFBNBNv10PoUmQrdIpSEfcCK3OR7GDb7SMfcqW6L3ByTsUBfkfcg90EdCtKTF6W7JehBzaSjKDg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9628
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 01/15] batman-adv: document refcount of returned
+ objects
+To: Sven Eckelmann <sven@narfation.org>, sw@simonwunderlich.de,
+ netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, horms@kernel.org, b.a.t.m.a.n@lists.open-mesh.org
+References: <20261123171827.3294525-2-sw@simonwunderlich.de>
+ <179554083742.3135.4885971613759489815@kernel.org>
+ <2939196.BEx9A2HvPv@sven-desktop>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <2939196.BEx9A2HvPv@sven-desktop>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 10:40:03AM -0700, David Ahern wrote:
-> From: David Ahern <dahern@nvidia.com>
+Hi,
+
+On 11/24/26 22:11, Sven Eckelmann wrote:
+> On Tuesday, 24 November 2026 18:20:37 CET netdev-bot+sashiko@kernel.org wrote:
+>> Earlier, the message gives "(with increased refcnt)" as an example of
+>> wording that already documents this. The diff then removes that wording
+>> and rewrites it in batadv_gw_get_selected_gw_node(),
+>> batadv_gw_get_selected_orig(), batadv_hardif_get_by_netdev(),
+>> batadv_primary_if_get_selected(), batadv_orig_hash_find() and all of the
+>> netlink.c getters.
+>>
+>> The same happens to "with an initialized reference counter" in
+>> batadv_tt_local_create() and batadv_tt_global_create(). It also happens to
+>> "it with an increased refcounter" in batadv_tt_global_orig_entry_find().
+>>
+>> On the other hand, the other existing phrasing is left alone:
+>>
+>>      * The object is returned with refcounter increased by 1.
+>>
+>> It is still in batadv_orig_node_vlan_new(), batadv_orig_router_get(),
+>> batadv_orig_ifinfo_get(), batadv_orig_ifinfo_new(),
+>> batadv_neigh_ifinfo_get(), batadv_neigh_ifinfo_new() and
+>> batadv_last_bonding_get().
 > 
-> When rt6_get_pcpu_route() finds that a pcpu dst of a route using a
-> nexthop object has been invalidated, it takes the dst out of its slot
-> and calls dst_dev_put() on it. That points the dst at the blackhole
-> device and makes its output a discard, although the dst may still be
-> held: by a socket, a tunnel dst_cache, an xfrm bundle, or an skb that
-> has not reached dst_output() yet (a queued or NFQUEUE reinjected
-> packet, async crypto). Those packets are dropped, where the holder
-> would have noticed that the dst is stale at its next check and looked
-> the route up again.
 > 
-> The dst does have to be detached from its device when the device is
-> unregistered: it is no longer reachable from the FIB, and a holder
-> such as an idle socket can keep it indefinitely, which would hold the
-> device. Put it on the uncached list instead. It keeps working until its
-> holders let go, and rt6_uncached_list_flush_dev() detaches it on
-> unregister like any other uncached dst.
-> 
-> Fixes: 8f34e53b60b3 ("ipv6: Use global sernum for dst validation with nexthop objects")
+> Will sync the remaining kernel-doc in a follow up patch:
+Picking this reply randomly to share a few tips that will possible
+make future PRs easier.
 
-Looks like another day 1 bug. I suggest dropping the tag.
+Note that this PR is fine. I'll merge it soon.
 
-> Reported-by: Ralf Lici <ralf@mandelbit.com>
-> Signed-off-by: David Ahern <dahern@nvidia.com>
-> ---
->  net/ipv6/route.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-> index c41c5ca23fe1..31ebcf665216 100644
-> --- a/net/ipv6/route.c
-> +++ b/net/ipv6/route.c
-> @@ -1483,7 +1483,13 @@ static struct rt6_info *rt6_get_pcpu_route(const struct fib6_result *res)
->  		/* Paired with READ_ONCE() in __fib6_drop_pcpu_from() */
->  		prev = xchg(p, NULL);
->  		if (prev) {
-> -			dst_dev_put(&prev->dst);
-> +			/* Holders may still be using it until they notice it
-> +			 * is stale, so keep it working rather than dst_dev_put()
-> +			 * it, which would turn the packets of anyone who has
-> +			 * not rechecked yet into drops. Device unregister
-> +			 * detaches it like any other uncached dst.
-> +			 */
+Sashiko comments with 'Low' prio could be safely ignored.
+Ask for fixes tag and cc: stable for net-next should be ignored
+(as you already inferred).
+Sashiko has problems with patch dependencies, should be ignored
+(as you already inferred).
 
-Redundant, IMO.
+Note that ATM we are not opposing to fixes tag in net-next patches,
+where/when it make sense, because Linus explicitly asked to redirect
+low impact non regression fixes to net-next, even if they are actually
+fixes. Such patches could carry a fixes tag.
 
-> +			rt6_uncached_list_add(prev);
+This is different from what used to be little time ago, because the
+context is changing rapidly. For the same reason is not explicitly
+stated in the documentation.
 
-I don't think it's safe. ip6_route_output_flags() treats uncached dst
-entries as entries that are already reference counted and doesn't take a
-reference on them:
+Thanks,
 
-if (!rt6->dst.rt_uncached_list && !dst_hold_safe(dst)) {
-
-If a lookup in process context is interleaved with a lookup in softirq,
-the former can treat the entry as reference counted when it's not
-(diagram from Claude):
-
-  CPU 0                                     CPU 1
-  -----                                     -----
-  ip6_route_output_flags()
-    rcu_read_lock()
-    ip6_pol_route(NOREF)
-      local_bh_disable()
-      P = rt6_get_pcpu_route()
-                                           P becomes stale because of
-                                           route insertion
-      local_bh_enable()
-        softirq: a packet routed via
-        the same nexthop
-          ip6_pol_route()
-            rt6_get_pcpu_route()
-              /* P stale */
-              xchg(slot, NULL)
-              rt6_uncached_list_add(P)
-              /* P->dst.rt_uncached_list
-               * is now set */
-              dst_release(&P->dst)
-              /* the slot's reference
-               * is gone */
-      return P
-    if (!P->dst.rt_uncached_list &&
-        /* false */
-        !dst_hold_safe(&P->dst))
-        /* skipped: no hold */
-    rcu_read_unlock()
-    return P
-    /* caller thinks it owns a
-     * reference; nobody holds one */
-
-It's problematic that callers check if a reference was taken based on
-dst.rt_uncached_list, which can now change after the entry is already
-visible.
-
-IMO, callers should only determine it based on the NOREF flag and
-ip6_pol_route() should honor it by queueing an RCU callback to release
-the reference from uncached dst entries when this flag is specified.
+Paolo
