@@ -1,117 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200393;
-	b=nufdbhb2S0TffAyv9vibMOPyY5+PCN+U1z326nSoMwerQ675HcMZPzGNc9P7+756V6ER
-	 3kj83IHl1XBONGKPkQVjgf7DQst19lsySfEUH2AGPGcDYQ3qzhOXUEkRaWp3Ze1qC4UtF
-	 Vqr0iqc7uEoq81e3lAe9/AJH8oc2sQbswEG+skpi0mQ3IbQiyeuGfL8uppaJwuxWvar2a
-	 vACTjxA84dzPR2r+sQ8EE5dGRIbqSafvMC8zZVnJkLsWR69EdGKKjEb0J8AY8k5zTDJgz
-	 a/tUbtZX5BUi/AyFSj4PxByAsTTS098PNmcOlNNUXYvMubX9BC5Le11gAZK9ij4HYcA==
+	t=1796200492;
+	b=mv8NRhDQ779ps8kuM8fMUY2FN5E7MkU6l7OMpcv0nEpPBbc1iHY5gqlNTi9He5gPj+lD
+	 11pfBTSOoCiAK9f1P/0fzVtEPXvGOYuu5Id4pQU6dI4fhewmi2eR/0R6+uW0KDac0J6bx
+	 c8wfLT1dC6WrA2cw8AsCQ0OP/EjXS+uOVXLjzNw4gEiVk3EwNYzCQoVKB1+H2V/hzysXO
+	 2xiB6wy40DSWEb3bShf2l0CXucxZKXq5DILqjXmhxq25bxOPXe+tS5Bt6iLF+o4TixCyn
+	 BaB5nbL/lK47GGK/eVR3KJAxL+m0KMJ3h1i8Ogj6Tio+NQBuhIbYO1F+9hkPCI9kWkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200393;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
-	b=XON0O6NExMFFBGTLQEkiLsGMNyOxTUsWSL+0x0lnyxmwjkQvOyDGv6KmVmLVzmLL1Dky
-	 SZ7IRt5pZouzJP92nrGet+1uZcvo3RPOiiHZi1VZv4ns6Jlofx87HdCQnpmstef05kW3J
-	 rzFCzq0dDwtlRY7H9gyNCLHr1ZLpIVccBK5IQVABeUsIdZExVmZUm/8V64OmB0z/Rce3n
-	 uuSv1CAV7zl9pqUOoXP4klB2Te4Xa27eUgs9YRqE/0OdXFDB8uUppL4iBKe90BNr+Tr7b
-	 6j3efb8GHoq9SC1dcEA2rsgtSeasBwCrprZmUirvioTP/0SXsSiKDkqOx7kKhXBOEag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200492;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
+	b=FgVJhi4/hhjOa3sNT8oUOG9ByD6zk7UniEXk/+N70eMvC2Q6olQ5GtowgrpwqgMukl7V
+	 BOD8kJUiSWA0PDBVFBrDDbg26QyXA7js5MbP/EcpfsmBn8hxvoZgf3wQ1AsN8pia7WBZK
+	 lb47jYOewoYWxzLPXbWIiO3O225c+OLcY+FJkhqtQ8iExxax2SxwKpj4WsdXbT4rjCeCi
+	 uh71HOIP9anVautGDuUalKMXDU39tSmol6FQ6tV6A4zyxGKEw+3AeOpJM2COAfvtmyh/a
+	 4Vl93wfwoqB+JoCz18OIUCdsrnIV4SPVAoGNEJoFcmYpDL0r1/XMCz8owSRp0L0JEYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aNj0FP40;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HPxylftG;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="oe/s9QBe";
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6451A606A330
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6451A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F195606A329;
+	Wed,  2 Dec 2026 08:34:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F195606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aNj0FP40;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HPxylftG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796200393;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
-	b=aNj0FP40lqnPdthmB1aXj95XEccfp2IjmAWoynnYwfzW8vKK3wOjb0XlCfDBr/qXK2WA82
-	u5/SlKSAvKv3UxnKew2FwodvhW+YYeKsXEsf+jwtfR1d7V5ZIADx3VFfAt0N8VAfJwlUNl
-	f7u2F2gxn27JAc21vnBKNrkUGUxOuEE=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-358-4mahQ9v_Pli2CiLpunLabw-1; Wed, 2 Dec 2026 08:33:10 +0000
-X-MC-Unique: 4mahQ9v_Pli2CiLpunLabw-1
-X-Mimecast-MFC-AGG-ID: 4mahQ9v_Pli2CiLpunLabw_1796200389
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-49953abe51fso90839505e9.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 00:33:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796200389; x=1796805189; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
-        b=HPxylftGAlFzysIBy1S1J2zn0kFu8YqTLccTPVsE4KjerLcAVZl5QB56Xv3QGgH6mZ
-         LIpxYnkseJ3bX4MBSxfaSEnbvfatui162PKhQuQWbclG+yJfh+Nq+zJMBVT1tvZ2BWcz
-         YDe67pT73iRIz6N0C3KM6HLRqdpVK2alg3ymJl2oA5eBU9aR+w09LEREk+8P/jJdDxvX
-         Fv8BBZw/bd50OkOyGibJPL8GLHWwH9klLiGvqb4Pvzi38gJsOdtzo9lLZLuUj7UCfyzi
-         UExQVHg96K7GUNhiDqs7I9XYBlKbZM2SnZoqCn5+w5YU2JT3Mmj5gf0XSKGwBgng9+Gk
-         NifA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200389; x=1796805189;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
-        b=TGVjJdpoB2MVRaRUbU7miNPImZO+zwhInb/neoZin1OycLOUfG4VPSsR0vAIh4YnoN
-         WL461xi2jNqqR6i+0KBPvfql2vyDC+Z9v6SPHhMjTIR1jrO3mEar0UZa/AigIqcX7Xd9
-         OLXXwM84xAZxEnxuhRJWjZDa6udNCruIvJd3YiFq9cGaaRhs6XxrqU3eZ1v+DpWvb2T/
-         gKP8QAfjvyh2c6PwnPC/xuaWVIHxJ44HMBTMwbbeGiSvl6jJ5QgSM7kdbOh/zcc3+C+M
-         KMTfWq6DxNwvEYosfTukej6cCVB7/deMaOE+4DNpHk0jN6ESkOs7PHequDJIo9x7Q68P
-         he/g==
-X-Forwarded-Encrypted: i=1; AL+hErERhFl39dt2ajri8Xiik+hGE8iNK39AMR1tplXH0GX0yb3WlAwZcF/ArJgzEk/qyLM8mB2cIjA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9j6Su30QZy4QOa2LRm1SdMb2rzCU4dao0zZVWvkNegAx2Zyqye
-	iPBe2LQzicbvsCpUWFGsNn+vkkwTBsTlY9AUiL9MKijyey529Y8QKoYY7bIHIPfy0VzBZZn4hPu
-	552lMW59ikx420u5pbDGOkTWZlhHtbxtPs5qYIytTqLFKWM3TccWWzW1FCg==
-X-Gm-Gg: AZFdTZel78XBzHsLlj35t73Ca6IHdNJYCPBS1Uir7LddoDPzRqr0aXgppSek1H/MwqI
-	xX191+4GfJvFx0I3NF2GXtgCk4cgEvBzgcTRMQ618tCCGBaYTiRNNL8G516H3Csk1H6ok6KtsCX
-	n78pGP20J+MhOtgTbhjnHRanoBT08Ci9aO56AQV20h4Rv11eJon2x4ZtJe08dhEXl4n+0ocf52W
-	BQjVUqXOcJWYaTer8q3PMiJTjjc06p2qvDSd5t+fGHJ2Mlv1vHOd2LUlkCy8QEtsAKsq26wd/W9
-	qXis6BsgRcc6p73cNra6jxxJ+TZjyOwyh5amfLQU1EdB8HxC9+PHWdLx+obJx17axm/LoQNc4QX
-	cOv2zEOu1lm1fg63KDfBawBrI5fvd0SE5277TQn121Q==
-X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr361722585e9.32.1796200389083;
-        Wed, 02 Dec 2026 00:33:09 -0800 (PST)
-X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr361722045e9.32.1796200388554;
-        Wed, 02 Dec 2026 00:33:08 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm1069819475e9.10.2026.12.02.00.33.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:33:07 -0800 (PST)
-Date: Wed, 2 Dec 2026 03:33:05 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Eugenio Perez Martin <eperezma@redhat.com>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Seohyeon Maeng <bioloidgp@gmail.com>, minki@morningstarsec.dev,
-	YanXin Li <fadouse@pm.me>, Jason Wang <jasowangio@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org
-Subject: Re: [PATCH] vhost: reject used ring batches larger than the ring
-Message-ID: <20261202033151-mutt-send-email-mst@kernel.org>
-References: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
- <CAJaqyWd2ZaZAie1-=-CFc0_L2LTehKvgV=cMA3cq9KiJ9qxxsQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=oe/s9QBe
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id EA8C920841;
+	Wed,  2 Dec 2026 09:34:42 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id aL8p1nbfxjhW; Wed,  2 Dec 2026 09:34:42 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id C43522085F;
+	Wed,  2 Dec 2026 09:34:41 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com C43522085F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796200481;
+	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=oe/s9QBeBmboVyf993KCfz/mZLwoWHo7hGL/5Vy1ehjbqNFYfytgn6BKpnCfcLMCL
+	 lB13yK73iiEfISP2jfSZERr+XSudSnc20fQTvS6RGVmx4DF42qcjxpja1SPhyRQlbF
+	 nXEbJHCPV0V6/Qw95BZZQK4bnvHtDszmsqxIEq1r92NMoWZIXcLrM3ABWrmJwmlTWa
+	 6gfw0wW11aUEdwCm+bjQAfiwjOIQG7NqNKqasLk03nqe4st8e0ksMJcvTI8vFbR1MA
+	 wMqODDld+YRqY+zRpR3YlVeXKIjobhPSsQDqETd/IJAjqmL8O7PKrcGmZTdeSFRQWU
+	 +ezt6vqKpdFdQ==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 2 Dec
+ 2026 09:34:41 +0100
+Received: (nullmailer pid 2402856 invoked by uid 1000);
+	Wed, 02 Dec 2026 08:34:40 -0000
+Date: Wed, 2 Dec 2026 09:34:40 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Eric Biggers <ebiggers@kernel.org>
+CC: Hong In-su <his1415@pribit.com>, <herbert@gondor.apana.org.au>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <horms@kernel.org>, <sd@queasysnail.net>,
+	<andrew+netdev@lunn.ch>, <csh0052@gmail.com>, <oss-drivers@corigine.com>,
+	<linux-crypto@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<ipsec@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
+Message-ID: <aw_YINcm2NPEPSl4@gauss4>
+References: <20261201065711.GC7060@sol>
+ <20261201090916.52414-1-his1415@pribit.com>
+ <20261201171549.GA2023@sol>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -121,88 +85,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJaqyWd2ZaZAie1-=-CFc0_L2LTehKvgV=cMA3cq9KiJ9qxxsQ@mail.gmail.com>
+In-Reply-To: <20261201171549.GA2023@sol>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-On Wed, Dec 02, 2026 at 09:15:43AM +0100, Eugenio Perez Martin wrote:
-> On Tue, Dec 1, 2026 at 11:19 PM Michael S. Tsirkin <mst@redhat.com> wrote:
-> >
-> > A compliant driver never has more than vq->num buffers in flight at
-> > once, so a batch accumulated before used->idx advances never exceeds
-> > vq->num.
-> >
-> > Reject used count > vq->num in
-> > vhost_add_used_n()/vhost_add_used_n_in_order().
-> >
-> > Cc: stable@vger.kernel.org
-> > Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
-> > Reported-by: minki@morningstarsec.dev
-> > Reported-by: YanXin Li <fadouse@pm.me>
-> > Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
-> > Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
-> > Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
-> > Cc: Jason Wang <jasowangio@gmail.com>
-> > Cc: Eugenio Pérez <eperezma@redhat.com>
-> > Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-> > ---
-> >  drivers/vhost/vhost.c | 12 ++++++++++++
-> >  1 file changed, 12 insertions(+)
-> >
-> > diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-> > index d1831f4e09981..a00151932e4e5 100644
-> > --- a/drivers/vhost/vhost.c
-> > +++ b/drivers/vhost/vhost.c
-> > @@ -3181,6 +3181,7 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
-> >  {
-> >         vring_used_elem_t __user *used;
-> >         u16 old, new = vq->last_used_idx;
-> > +       unsigned int total = 0;
-> >         int start, i;
-> >
-> >         if (!nheads)
-> > @@ -3189,6 +3190,12 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
-> >         start = vq->last_used_idx & (vq->num - 1);
-> >
-> >         for (i = 0; i < count; i++) {
-> > +               total += nheads[i];
-> > +               if (unlikely(total > vq->num)) {
-> > +                       vq_err(vq, "Added %u > %u used heads\n",
-> > +                              total, vq->num);
-> > +                       return -EINVAL;
-> > +               }
+On Tue, Dec 01, 2026 at 09:15:49AM -0800, Eric Biggers wrote:
+> On Tue, Dec 01, 2026 at 09:09:16AM +0000, Hong In-su wrote:
+> > Hi Eric,
+> > 
+> > I agree that AES has much broader support. I am not claiming
+> > any performance or cryptographic advantage of ARIA over AES.
+> > 
+> > The motivation is to support cryptographic algorithm
+> > requirements in VPN products developed for the Korean market.
+> > 
+> > Similar to Camellia and SM4, which are already supported by
+> > XFRM, ARIA is a nationally standardized block cipher with
+> > existing implementations in the Linux crypto API.
+> > 
+> > The benefit is not to replace AES, but to allow users with
+> > specific algorithm requirements to use the existing ARIA
+> > implementations through XFRM without maintaining local
+> > kernel patches for each kernel version.
+> > 
+> > I believe this is a useful addition for environments where
+> > ARIA support is needed.
 > 
-> Putting the check here returns -EINVAL, but some buffers have
-> effectively been sent if the for loop ran any iterations. But the
-> caller cannot know how many buffers have been sent. Perhaps the check
-> should occur before the for loop, ensuring an all-or-nothing
-> operation?
-
-That's an extra loop, and the driver is out of spec. Not worth the perf
-cost I'd say?
-
-> The caller is already broken if it performs this operation so this is
-> a little nitpick, but recovery is easier that way.
-
-Recovery is mostly reset anyway.
-
+> Camellia and SM4 are mistakes too and should be phased out too.  Every
+> country does not need their own ciphers.
 > 
-> >                 if (vhost_put_used(vq, &heads[i], start, 1)) {
-> >                         vq_err(vq, "Failed to write used");
-> >                         return -EFAULT;
-> > @@ -3245,6 +3252,11 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, struct vring_used_elem *heads,
-> >         bool in_order = vhost_has_feature(vq, VIRTIO_F_IN_ORDER);
-> >         int r;
-> >
-> > +       if (unlikely(count > vq->num)) {
-> > +               vq_err(vq, "Added %u > %u used entries\n", count, vq->num);
-> > +               return -EINVAL;
-> > +       }
-> > +
-> >         if (!in_order || !nheads)
-> >                 r = vhost_add_used_n_ooo(vq, heads, count);
-> >         else
-> > --
-> > MST
-> >
+> South Korea (and I have to say South specifically, since North Korea has
+> their own ciphers) is also pushing an entirely different block cipher,
+> LEA.  And SEED is already in the kernel too.  So that's three block
+> ciphers for just one country, so they do not even agree on one.
+> 
+> At this point I think we should just say no.  There is a huge
+> maintenance cost to supporting all of these in the crypto layer.
+> (And as Antony pointed out this has no codepoint allocated in IKEv2.)
+
+Right, and without IKEv2 codepoints this is pretty useless. I don't
+apply this without the needed codepoints.
