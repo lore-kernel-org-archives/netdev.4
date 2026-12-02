@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229005;
-	b=rovQsQwJ9gMlb1PTD6TfOhz6rz6cVD2/3chAcd1aOAlfmWv4Az94LRuIy+3Mph12khu8
-	 EdRnzcBdoNk9L9VE6q/gYNpuI+xJHIhVvLrHzpBBhTjEtxW44gijIZW2r0LIDdhYdN0YR
-	 xUfoOqcl5ALtgZW81zonMPLbspfXPTpqZ58uZXnDlqTGPa5OwzIA9gicEw6YPkLAXKr4i
-	 elHGex6vW/ncyDyekd841ti42rvxU1UTxcZQXJiT4U9umhtLpDcc7JfJlFZblTpgU49MY
-	 tjWv16mWPVJX4EpWmtZ5G2s+srcHdsvLisFyVfQ9j0RQ1ia78l3XJ/RowUbF66h1QXg==
+	t=1796229008;
+	b=CfKuoMpocf0DgPoi3ulFrDp8kBg8+VCawsL99DOtzuI+FJcQjiEwfy7wf9YpKNaDb2mJ
+	 +nm2vzkVmaiGZ5ILYBY6zXmnbIDGkl5cFclWt+29fXOOas9xjlng92RdHqeY/frf8Kst2
+	 Sl7HhLq4Xq1SQFX3ZlImbdzAsg0BQYpeZ6CH6fFv2Y61ZOyOnzJF6HP1Ji3xV3/m33m/G
+	 DhmQqv6dFsnN+wTMUllzUcmMbKB4muaLh/U7igHeGn8eXnzPDhb61pSbQB/u4PL0AJDCl
+	 4YkcHeJMdvTRCiXvKM08U44Ohf81uxdwh7Kvgi3SK3W8O4Ric1xfog6pdpDu0hrqgYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229005;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=GmRfX48jZ8huMtPIwV+hShhH0TKHAT6tjzKvUsEjPJk=;
-	b=JR7u8vNtM1r/lSPMbKQmsCYx0fxc9MrfSU+wQEYA1fLKpO89iCZhpiKU8sxf3SgODBhA
-	 ZT3FRXrly+BCDJlQU+xAG6KPcSBpJPTleSQsvyPL0w9kKPb27nSP2aI0aU8nS65EcePz9
-	 8EoZVjHsJscZuQQxxYwKe+jxy2fg9jHSulIzbggg145Yugciq8hXsj0xqwrzo8bh5/NWv
-	 ovvgtP822jQPYhePkBpgtoKrGMbfp1hTl9q5SjhbKh3laulUXGO2HzGQMc+ySMoSa+zsL
-	 4Fh+r9UvPREpplnRs83rfE59rG46k388b01/oX4GBuXdJbjVQAteoRcwEom/FZMUiRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229008;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=mIIQZbaoL92qM+iiNmgUanXqii0tEYjS7qwbj2iPIZk=;
+	b=VLhmEoxsJMaGLQassY4DZ1jwT5Dy2t3Qrjr8B5g5g4Xg7WnTuFRXoYlcIJXfOJO47Jps
+	 e1HlmsrRjY3wtoPB6X9D/eAiwpbEZ8MwCPLTvzRO4A3yL6eZs4qNNqYZb6VbGNRdwJ8/o
+	 cBSFIcYzfsyJ9zN43voXAqybgYyIvvxiiTMbIAPw4Y9DPwV4RwQo3feEpFO6inhsRt4hE
+	 3R6/Gg2bwYB7iKNT05d1aEwvzy7cg3wwFWy/HPH5K5b+NAq+F2rZCHpIJqqkofv5KxiIB
+	 KZkf3f0PHWQbTqSxISICoYItz/3ZlM9PxUADma6X0bc+4MDWc+kS+Miso/eQ0yzugYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="SNFcIPC/";
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPOG7hKq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45807606A323
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 16:30:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45807606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7E6606A32C
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 16:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=SNFcIPC/
-Received: from [141.14.220.44] (g44.guest.molgen.mpg.de [141.14.220.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 60C404C2F40105;
-	Wed, 02 Dec 2026 17:28:58 +0100 (CET)
-Message-ID: <2dbb9aa8-0194-46db-ba48-30beaeda4e4c@molgen.mpg.de>
-Date: Wed, 2 Dec 2026 17:28:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPOG7hKq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8671F00893;
+	Wed,  2 Dec 2026 16:30:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796229008;
+	bh=mIIQZbaoL92qM+iiNmgUanXqii0tEYjS7qwbj2iPIZk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=hPOG7hKqCwQjGHpblPPMw6srVxQFzYkvBrMaulQE427cE58Ma9Pf9ALLfKf5XKgrM
+	 IQXRWAQ2/8xvF5dxb0RTiNUMuIHfYhgMOR3zhDFmEQ4K/CxTuihnQVVeU0HlRwmzIA
+	 3Iy6CHaSe7CzTDQWvuK7EtnQZd861j8MZTokZbNP6u9K+NV6cbRSK+bu8DCyD1a01k
+	 ARZ7B8ZX5t3wauJaV+BjOUB4JH5XSHhSPoNXbGiJ8VikhCSkZgSaOdWonWz3vOWqEO
+	 s7K4d0TEgApB1t8cidb6/tplP2/ETS4Rc20oZfsQ9Ssp0EawPyUAg1hqvhAf6HT+r6
+	 hlhjKcm/1IrJg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 719573808235;
+	Wed,  2 Dec 2026 16:30:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,93 +53,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] e1000e: add Dell Pro 14 systems to disable K1 list
-To: ChunAn Wu <an.wu@canonical.com>
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org
-References: <20261202021543.119996-1-an.wu@canonical.com>
-Content-Language: en-US
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <20261202021543.119996-1-an.wu@canonical.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1796228939; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=GmRfX48jZ8huMtPIwV+hShhH0TKHAT6tjzKvUsEjPJk=; 
-	b=SNFcIPC/RDpxyBRZS7l7rcurh+p8F6eF9EK/BvudLeCkkeRFNZapzUM8j2oN/cI3fbIbsyePblo0
-	wzQJ+Hb/Pt8klQ5cg5MivSKoVlG9EqdG7RT3BStQRaH/L+IrDVIWmBtKvCHiBE2w8rG4UPAmxbfmGh
-	ciNZRRPGu8XrceaSNucNBeUhtbYD9rk/4b1qsKugJknFuoP74HAZ43APqPy5+z0vQmJmbH3uOCaZu6
-	fMddtObTlF3sFkoz9ybOqL0oss2QiztsxglHCQOn2Q43icdiPAQuwE3V3tTJqwmUpUuCQhyJzjSTPd
-	/VzE0/99qwbE8Dre+KHzj8ftVzjg8NOA==
+Subject: Re: [PATCH net-next 01/15] batman-adv: document refcount of returned
+ objects
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179622900725.2041121.14566902144003903113.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 16:30:07 +0000
+References: <20261123171827.3294525-2-sw@simonwunderlich.de>
+In-Reply-To: <20261123171827.3294525-2-sw@simonwunderlich.de>
+To: Simon Wunderlich <sw@simonwunderlich.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ b.a.t.m.a.n@lists.open-mesh.org, sven@narfation.org
 
-Dear ChunAn,
+Hello:
 
+This series was applied to netdev/net-next.git (main)
+by Sven Eckelmann <sven@narfation.org>:
 
-Thank you for your patch.
-
-Am 02.12.26 um 03:15 schrieb ChunAn Wu:
-> On Dell Pro 5 14 P514270 (Nova Lake, I219-LM [8086:57b9]) the link
-
-Please mention the firmware version.
-
-> comes up normally when the cable is connected before boot, but when the
-> cable is plugged in after the system has booted, link-up is first
-> reported as "1000 Mbps Half Duplex", the link drops immediately and
-> comes back as "1000 Mbps Full Duplex", and the port does not get an IP
-> address by DHCP.
-
-Above is the problem description. But nothing says, what is done. Please 
-mention K1, and why it fixes things – Canonical and Dell have some kind 
-of partnership I believe –, if Dell plans on fixing this.
-
-Lastly, please list the devices, and please also mention how much power 
-consumption increases.
-
-> Signed-off-by: ChunAn Wu <an.wu@canonical.com>
-> ---
->   drivers/net/ethernet/intel/e1000e/netdev.c | 21 +++++++++++++++++++++
->   1 file changed, 21 insertions(+)
+On Mon, 23 Nov 2026 18:18:13 +0100 you wrote:
+> From: Sven Eckelmann <sven@narfation.org>
 > 
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-> index 6f85dab5c55c..7d50cbe5f249 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-> @@ -67,6 +67,27 @@ static const struct dmi_system_id disable_k1_list[] = {
->   			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 16 Plus PB16250"),
->   		},
->   	},
-> +	{
-> +		.ident = "Dell Pro 5 14 P514270",
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 5 14 P514270"),
-> +		},
-> +	},
-> +	{
-> +		.ident = "Dell Pro 7 14 2-in-1 P704270",
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro 7 14 2-in-1 P704270"),
-> +		},
-> +	},
-> +	{
-> +		.ident = "Dell Pro Precision 5 14S PW514270",
-> +		.matches = {
-> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-> +			DMI_MATCH(DMI_PRODUCT_NAME, "Dell Pro Precision 5 14S PW514270"),
-> +		},
-> +	},
->   	{
->   		.ident = "Lenovo ThinkPad P14s Gen 5",
->   		.matches = {
+> Callers of lookup, get and create functions have to know whether they own a
+> reference to the returned object (and have to release it with the matching
+> batadv_*_put() or dev_put()), or only borrow it. Some functions document
+> this already (e.g. "(with increased refcnt)" or "The object is returned
+> with refcounter increased by 1."), but many say nothing.
+> 
+> [...]
 
-The diff looks good.
+Here is the summary with links:
+  - [net-next,01/15] batman-adv: document refcount of returned objects
+    https://git.kernel.org/netdev/net-next/c/07b98ba7d5de
+  - [net-next,02/15] batman-adv: mcast: use mla_lock also during mcast_free
+    https://git.kernel.org/netdev/net-next/c/40852b3a0a7d
+  - [net-next,03/15] batman-adv: mark functions inheriting critical sections
+    https://git.kernel.org/netdev/net-next/c/142c790745e3
+  - [net-next,04/15] batman-adv: bla: register own backbone gw when claiming for local node
+    https://git.kernel.org/netdev/net-next/c/0994dfc159da
+  - [net-next,05/15] batman-adv: tt: unhash local entries with hlist_del_init_rcu()
+    https://git.kernel.org/netdev/net-next/c/32fea7fd5141
+  - [net-next,06/15] batman-adv: tt: refresh local entry in single flags_lock section
+    https://git.kernel.org/netdev/net-next/c/881e9e9ff306
+  - [net-next,07/15] batman-adv: tt: don't remove unhashed local entries
+    https://git.kernel.org/netdev/net-next/c/f4d8a1464ac3
+  - [net-next,08/15] batman-adv: tt: don't queue local events for unhashed entries
+    https://git.kernel.org/netdev/net-next/c/bd1773ed71f8
+  - [net-next,09/15] batman-adv: tt: remove unannounced local entries via pending state
+    https://git.kernel.org/netdev/net-next/c/f6a800719724
+  - [net-next,10/15] batman-adv: tt: keep local entry unchanged when ADD can't be queued
+    https://git.kernel.org/netdev/net-next/c/1e4f22cca7e4
+  - [net-next,11/15] batman-adv: tt: requeue DEL of pending local entry after failed allocation
+    https://git.kernel.org/netdev/net-next/c/1d9194a89aa0
+  - [net-next,12/15] batman-adv: tt: extract removal of pending local entry
+    https://git.kernel.org/netdev/net-next/c/be46d02c41a9
+  - [net-next,13/15] batman-adv: tt: commit only the announced local changes
+    https://git.kernel.org/netdev/net-next/c/37df5c237a09
+  - [net-next,14/15] batman-adv: tt: avoid list_lock for unchanged local clients
+    https://git.kernel.org/netdev/net-next/c/ec928f5e049a
+  - [net-next,15/15] batman-adv: tt: drop ADD+DEL events of never announced clients
+    https://git.kernel.org/netdev/net-next/c/a859ae9d28de
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-Kind regards,
-
-Paul
