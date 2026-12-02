@@ -1,72 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.143.172.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232261;
-	b=O43fASRWY1lkbhkLtTa6XaDuXKAu2Nle45BKKLWenTu8qj9JGSbPjeFaNzGfLBS7x3sY
-	 j+DVQXJQRPWgMOA8qH8cBCEF6R3D0UfohklbGHGdhsvkaU5roj5ZYLW5GhVbDBg1qvSug
-	 y2LIl2qxoFOsZMwBN0AjiuuCLleBztMaSoLSV/vRpZtKtHK3j5uB/mJPHOYHsqxD0ftlm
-	 QtL7E7AIygjbvwEMUsQiyCaiFzXHONZ/gBRm6nkQjidNvQV/dOjOrHhCJviPc03HzUjHH
-	 fP0qpscs3W+tx2xDQPLcgL2yHqBWM7y5fs9s2fZsBNFWoxRHTr0mhr6wOYeuPNmHltQ==
+	t=1796232741;
+	b=xcXrypiu/RqmDBgQ2h+Hgeb2ztwPlFy64bepXC9tAnfpU7vXwhIzAU8HIaeLun7BEhIX
+	 75RpOft/HeZTJw/6XT0wZ5aXlWRcnw+WzAaHC2zdBxI2oxF45UD2vlrXMkMqWLQAs4iMw
+	 ROS+jStRRe/bQo2vCL33PIgWexlN7UvE8Sa7a8bZY9MWY+rmh2D5BpPXaJCcTFGxL8S9z
+	 5IgfA6SbsdeSvg3aC0RT209dSH4wJD/XhD8Jm1rSRWKpx1OboZo0PE/dFVwa4HJwhFbDJ
+	 SVvD46JR+wjMaNYU6X8eD9xgDo9ON+m+CTm2UQRl4MNWJvnn2Gz51Ombg5W/OOzuz7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232261;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=8pDdiiKq5tUbzN/VZCRvBqHHknqYl3rIZdefQSN31D8=;
-	b=aXJb8Bakvgkr4fX++y3ABA12wmq/LfZgY7TqWDVD1ACm/s5BwDRvhDOlUObVPA7dk8hV
-	 RuaUeqWEXBVLfqxeW2+HuDKpAGDS4pLzaS5Lso6l4cj6dlyoKrQ/OGTOGm5mPHZwEENjT
-	 1eHqVBHagjVaA60zOwXIbc5tbI1x9gf3hOMHBamfifOAza7oyvOne6n8bCttbKhw0P2/3
-	 tWFwjeYVofXS+2GQ3VvdWDubCwn0tKastRMxN2VLjivHBOUcu134Ibxh7LAmnf6vjm0Dz
-	 7V69SEQ3U/ozvXbKNwdwFDfvop1Jla/nk2Xbyu9LyPE7r7nnD+p6Oj5wNxl9j17eJHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232741;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Bar:X-Rspamd-Report:X-Rspamd-Score:DKIM-Signature;
+	bh=BjKHMlAh4cC6Qefgfp8KlwRnuwWqXpLs8H2sOWfHjW8=;
+	b=IbcjQc7dAjvI0eFnGOUxCxbOFuW4gLQrCjXOGgkdZVuG+WN0ce2h2+thIBiXPTN6+iPd
+	 ZdNt3N3irvx2eaC0pCtqpvIi1BsNgN21dJ3piJNY0FB/oYSa9473z40OHw7u8ftyPL4tq
+	 9MhwLsA4jhGRu1+BgpgL3uKePj+kL5+8iT4S9yRhCE45OoxIv/SKBqA03c98kQV0sTj/G
+	 yTR6x1K79w5DLcZMleeOfbvWJ2Qjz2tAyWbyiXqG3g0i7b79efjyOjWvjbgDGcUtseBXJ
+	 aWnGX5I4+nTWko/Qk6dy9wcgl0sqtjhjCbo5+M2LiEKOzyv4XrXGvqDRxyS/vZW50xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B1PXWuej;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lausen.nl;
+	spf=pass smtp.mailfrom=lausen.nl;
+	dkim=pass header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=J3x01gCn;
+	arc=none smtp.remote-ip=95.143.172.20
+Received: from mailgate01.uberspace.is (mailgate01.uberspace.is [95.143.172.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A3D606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 17:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0A3D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20250606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 17:32:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20250606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lausen.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lausen.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B1PXWuej
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4cc89e86e9eso16392020b6e.3
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 09:24:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796232259; x=1796837059; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8pDdiiKq5tUbzN/VZCRvBqHHknqYl3rIZdefQSN31D8=;
-        b=B1PXWuejh0IxvHiqDPJeJEtpQjPgvADxrfKYE9KrTk2TYoV/Certel/0K8Q/UvmLuZ
-         tnFujhz1BQVxAw8Np6jkdsoqp5FYKpF5lSD8ERmTs8Y61L91huoYhZyYLDejmxbiYw4t
-         3iZ0qYcOnqk+b4+c8seG8YkPzggMAA87Oxs1+RWD1O2JNVFaMMqrNngSf7rN2Iudr/t8
-         R34AQ9F+byS6u3Yv6MSIsI+8jckut7lQC9WQsAHsZRPigpq9EndlFUIFTji2j9qTUZFf
-         KrLJvcP+0IcpLVUhANVrOJ90sO3ySZQ91HMnmyym+e05kCX2ScmG00ErPSzkcVifz9lg
-         qoBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232259; x=1796837059;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8pDdiiKq5tUbzN/VZCRvBqHHknqYl3rIZdefQSN31D8=;
-        b=rCEEU1iutYyVT9U51WA+kbRhn+itrgo/mD6aCcHEMJO9jc3HcWUrNsc3SC+Sf/REw7
-         6czAxexzVNXdaydy2EGLQEeeVCPq3roYngZk20+kXvnJ90+bBDiujQsp/3DTTesT6e/d
-         TdKqt90iv/lqqsuR5Hx5AmkUolpco3RIsI44S42rS8Z0puBpsbELvm0YwOuswFQ/oB+4
-         mwpuwZmAwMRc27/IoVgFHxlcwfp0r79QRahWq+z2T9lhLcD0bc5rJK9gZPH3XRS+Pw5q
-         8DKLtGbYtv/nHvISbTRbTMGrn37ur0fHqXxG3Z8kv9LbcBs/uYB2jEsu1xSNX9v/vSyD
-         Xi6w==
-X-Forwarded-Encrypted: i=1; AL+hErEIn7aav9UEAe8A4Ijk4hqPiKdmAx7jZh2kd+ZaqOM6qCzoc1bPsuDDwgqPJjgDX0ft6EFcvzk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KBN6MnFmiBRObM3SIpyx/xdUrXwZW9aHoHhLtxl7WsmrrgD+O
-	Kn3an8sN/p1NTu7iBsnRrOMQJdfO0jV/vW7aM9hxuh7yeZA+O/WRLi4B/JcU6EuWljwk+9B5sH+
-	hEEvzxyWyO/rtjcnJZ0LbVYGm70I/4w==
-X-Received: from ilei13-n1.prod.google.com ([2002:a05:6e02:61cd:10b0:522:1702:a165])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:508f:b0:4c4:c7cc:f8ee with SMTP id 5614622812f47-57a0a20af5fmr46533811b6e.13.1796232259237;
- Wed, 02 Dec 2026 09:24:19 -0800 (PST)
-Date: Wed,  2 Dec 2026 17:24:15 +0000
+	dkim=pass (4096-bit key, unprotected) header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=J3x01gCn
+Received: from devico.uberspace.de (devico.uberspace.de [185.26.156.185])
+	by mailgate01.uberspace.is (Postfix) with ESMTPS id 05B7560D31
+	for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 18:32:11 +0100 (CET)
+Received: (qmail 20600 invoked by uid 990); 2 Dec 2026 17:32:11 -0000
+Authentication-Results: devico.uberspace.de;
+	auth=pass (plain)
+Received: from unknown (HELO unknown) (::1)
+	by devico.uberspace.de (Haraka/3.1.1) with ESMTPSA; Wed, 02 Dec 2026 18:32:11 +0100
+From: Leonard Lausen <leonard@lausen.nl>
+To: netdev@vger.kernel.org
+Cc: leonard@lausen.nl,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Shuah Khan <shuah@kernel.org>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH net-next 0/2] ipv6: Use the FIB prefix length to suppress cached routes
+Date: Wed,  2 Dec 2026 17:30:20 +0000
+Message-ID: <20261202173023.17220-1-leonard@lausen.nl>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,104 +71,68 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261202172415.2785749-1-zhenwenliang@google.com>
-Subject: [PATCH net v2] net/rds: wake the shutdown waiter after returning the
- FRWR slot
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: Allison Henderson <achender@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Bar: -
+X-Rspamd-Report: MID_CONTAINS_FROM(1) BAYES_HAM(-2.999983) MIME_GOOD(-0.1) R_MISSING_CHARSET(0.5)
+X-Rspamd-Score: -1.599983
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=lausen.nl; s=uberspace;
+	h=from:to:cc:subject:date;
+	bh=c349lmcy+5PB+3bR+xNL3HmJ6GctOu0OHz1MC6Cf4yw=;
+	b=J3x01gCn0IlXLfbVWQ9wayzSiz97l2sWDaGXsnuNnoZns7+VLjy3Vh5dy7rbuFhF/EVsL0Ovy5
+	L9lS6jcd6KxM2rFt0GSJJ3twZlXb/CLu9R/C8edQCbg/LIr+8FaI9bmlleiltqAKFcl1vQGCs07B
+	3fS0diJYyYhDz9LHSFSYwpNyJmzek/udhdTkw7OUxuJDp0be0kextkFweuE+oCbZW/aT6bMvP2g2
+	xU2w81wCiEIQsYL9AOLYitmOWkffnkj6bDhxtdCi3/xHuna+uAgt+vpaWQaDbtrxluzu3aqjCG//
+	JZgWVGtkh18qQ/oVZVcAhrSBrwg1sXDGkROlf1V8CfYIPV+fWrGev71q4j4hUxi1fGmNyaa9rUsC
+	8/Uf8hn4tscnCuaQr7zT/+B8b3a2UM0h9lDdJEJDUBpckejUAWlshd/SY1+yEX9JjwT6cvzp4WHP
+	kX0t8/wmrEPgGKJL7cI/0gBaWfSTKpJ05D5zuUMcNTh6x4c/HI6X85ABJiTKXI++hEQWfAEC+Vkr
+	N3usn/cC4/HpICkHDZaREBwLRmOjfZGR0rSFtjTvWVjBE0e23CqksDuvtZpSVOorzYatEJzmf5Vx
+	mInqWRsA67pVCtOXeVjV4GNE66xZAIGbG/wWTKXy+4yMkWmUeRw+o5505JseAHexxBVFY54/HOpI
+	g=
 
-rds_ib_conn_path_shutdown() waits until, among other things,
-i_fastreg_inuse_count is 0 and i_fastreg_wrs is back at
-RDS_IB_DEFAULT_FR_WR. rds_transition_frwr_state() wakes it when it drops
-i_fastreg_inuse_count, but every caller still holds an i_fastreg_wrs slot
-at that point and returns it later without a wake-up. A waiter that
-rechecks in between goes back to sleep, and shutdown waits for its 1 s
-timeout on any architecture.
+This is the cached-exception follow-up requested during review of the
+previous prefix-suppression series. It targets net-next now that
+94df5595e31b ("ipv6: Honor suppress_prefixlength in fib6_lookup()") and
+its selftests are present in that tree.
 
-Wake the waiter after the slot is returned instead, using
-wq_has_sleeper() so that the increment is ordered before the wait queue
-check.
+The dst-based suppression callback still compares the /128 prefix of a
+PMTU or redirect exception with suppress_prefixlength. A cached exception
+can therefore bypass suppression of its parent default route. Patch 1
+uses the parent FIB prefix when available. Patch 2 extends nft_fib.sh's
+existing fixture with one PMTU regression case. Interface-group handling
+and the fib6_lookup() path are unchanged.
 
-Allison Henderson pointed out that the sashiko review of a similar fix
-flagged this site. The analysis was checked, and this patch prepared,
-with the help of a formal analysis tool we are developing that uses AI
-assistance; I have reviewed the analysis and the patch.
+The issue was raised by Ido and in automated review. These changes were
+removed from the earlier net series at review; the implementation is
+unchanged here. Review:
+https://lore.kernel.org/netdev/20261117091340.GA581197@shredder/
 
-Fixes: 3a2886cca703 ("net/rds: Keep track of and wait for FRWR segments in use upon shutdown")
-Suggested-by: Allison Henderson <achender@kernel.org>
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
-v2: Wake the waiter after i_fastreg_wrs is incremented, not in
-    rds_transition_frwr_state(), where the wait condition cannot hold yet
-    (Sashiko review). New subject.
-v1: https://lore.kernel.org/r/20261130164729.981519-1-zhenwenliang@google.com/
-The other unordered waker, rds_ib_ring_free(), is fixed separately:
-https://lore.kernel.org/r/20261129024701.277838-1-zhenwenliang@google.com/
-Compile-tested only (arm64).
+The new PMTU case fails on the pre-fix kernel. On the rebuilt net-next
+kernel, all seven checks pass in normal and eight-second-delayed runs.
+An independent ICMPv6 Packet Too Big reproducer confirms that both lookup
+paths select the later table. Terminal-reject controls also pass.
 
- net/rds/ib_frmr.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+The changed unit compiles with W=1 without warnings. Automated kernel-log
+checks were unavailable in the test namespace; full W=1 allyesconfig and
+allmodconfig builds remain unchecked.
 
-diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-index 8397aa4a17ac..b6172d8ca43d 100644
---- a/net/rds/ib_frmr.c
-+++ b/net/rds/ib_frmr.c
-@@ -45,11 +45,19 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
- 		 */
- 		smp_mb__before_atomic();
- 		atomic_dec(&ibmr->ic->i_fastreg_inuse_count);
--		if (waitqueue_active(&rds_ib_ring_empty_wait))
--			wake_up(&rds_ib_ring_empty_wait);
- 	}
- }
- 
-+/* Return an i_fastreg_wrs slot and wake rds_ib_conn_path_shutdown(), which
-+ * waits for all slots to be back.
-+ */
-+static void rds_ib_put_fastreg_wr(struct rds_ib_connection *ic)
-+{
-+	atomic_inc(&ic->i_fastreg_wrs);
-+	if (wq_has_sleeper(&rds_ib_ring_empty_wait))
-+		wake_up(&rds_ib_ring_empty_wait);
-+}
-+
- static struct rds_ib_mr *rds_ib_alloc_frmr(struct rds_ib_device *rds_ibdev,
- 					   int npages)
- {
-@@ -184,7 +192,7 @@ static int rds_ib_post_reg_frmr(struct rds_ib_mr *ibmr)
- 	return ret;
- 
- out_inc:
--	atomic_inc(&ibmr->ic->i_fastreg_wrs);
-+	rds_ib_put_fastreg_wr(ibmr->ic);
- 	return ret;
- }
- 
-@@ -301,7 +309,7 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
- 		 * before incrementing i_fastreg_wrs
- 		 */
- 		smp_mb__before_atomic();
--		atomic_inc(&ibmr->ic->i_fastreg_wrs);
-+		rds_ib_put_fastreg_wr(ibmr->ic);
- 		pr_err("RDS/IB: %s returned error(%d)\n", __func__, ret);
- 		goto out;
- 	}
-@@ -354,7 +362,7 @@ void rds_ib_mr_cqe_handler(struct rds_ib_connection *ic, struct ib_wc *wc)
- 	 * before incrementing i_fastreg_wrs
- 	 */
- 	smp_mb__before_atomic();
--	atomic_inc(&ic->i_fastreg_wrs);
-+	rds_ib_put_fastreg_wr(ic);
- }
- 
- void rds_ib_unreg_frmr(struct list_head *list, unsigned int *nfreed,
+OpenAI Codex assisted with reproduction, implementation, testing and
+wording. Prompts asked it to investigate the routing mismatch, address
+review feedback and prepare this separate net-next follow-up. Ido's
+review identified the cached-exception problem.
+
+Leonard Lausen (2):
+  ipv6: Use the FIB prefix length when suppressing cached routes
+  selftests: netfilter: cover IPv6 prefix suppression with a PMTU
+    exception
+
+ net/ipv6/fib6_rules.c                         |  7 ++++++-
+ .../selftests/net/netfilter/nft_fib.sh        | 21 ++++++++++++++++++-
+ 2 files changed, 26 insertions(+), 2 deletions(-)
+
+
+base-commit: 19c484e12ed269c1ce734f049cc5ccf12cb93a20
 -- 
-2.56.1.911.g883d8bcb20-goog
+2.55.0
 
