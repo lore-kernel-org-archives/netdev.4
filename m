@@ -1,65 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231330;
-	b=W//HCNg3Djvr0R+WdRTxNwheimvWTYxlIl2W5WIuqVvf9zh3PCItjFwcEOx4Jd4v6Sja
-	 Wpm24xUFvNC5XZ58yKlxiBcXasa3RVZKFigVz/oy++LpS/6yt1qkrdtax25axBWmyrFy1
-	 24Q6Ad6cmtQkr83LjIwt/c7TrTI3Z6mGDz8U9bXKjDqaybn8z1jONQSr+yzw2ZOWvp+/m
-	 dgkzkIHzUGniQl1EHiD+SEobG3TuuzyQ/K+nrmf/1kdWMtlDoMLkyW4ec6ZeNlFvaFi7d
-	 hGYwihp7QcH5QrtmmsZ+373LQ+op5Dl3piKc7lWJyDElAPalQCArtmvw/9qobDbVYoQ==
+	t=1796232006;
+	b=qgBgNHDDbGgl0fLs8G5riiSNJNhAYFEr2ZeKToLpIMyDYO7HH3Xy7mAjhPSnan9Jn2kT
+	 12nehYFiIA0yUA028beOa4p+ujFuTXCTGsARmDXGqK6qlmnzOkQ5PlpTupQkJUXeKCzbe
+	 JM4U1SHvSuyb21kK2Cjl0ux4lBy65Nydr2loqWQLC371nzNEh+8xcY6I9RHzD3kp5H0vm
+	 mZetQUWw0Ey+qysOy3gram4/xgEwxkxvg6OpPizBYGOwz4zUiYpCplQyL8Oej4ZQZ0mar
+	 evmyyjF6SHkF/Hq0GesGD3XyCjajVxp5fCHjnBKavK/WWjl9xki1qCgDM/0BTJr5JiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231330;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=n8E7dsPrL58kCDJTI5EdwROj0v29s3Ew2EnYsEnaWXJD4LpGwH6yDOPX4M3smFFIClao
-	 u63nWEWIRz+TCoGmRPqR/eWH721dsrp8Cf3llJrBl9v1iYmrTQfc4J6DjLRL1cAtG6HJ/
-	 SKpTe/zSF6ot4NekWocq/GU8ppcfIlnyICww7CxU+cjBJVFEeSZFWvDbbXjSYGgtY1md1
-	 r0KOc2E6vTxoSM8TFOYMOs1uiZBqrY9OsNcytXfYiGP1mF9sffP3Jb30cw9gdINgOaV3m
-	 ZqoJkkR4vWR1R7ajVe/ZSOoQ39EO5CdISKOhCmWRNUFRS/ZhuSjcpS6GUV5o3XV2wzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232006;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=69LFpNee7HFkwbbUnO9NUgiXokuyPYoGB+Zkvwuxc0E=;
+	b=Y8zBkTFlbAKf2ETpGauIFRIFyKoV5VymZPyUCbqimgHHsAqNEE7FVK9DmWE8cu1hD3xq
+	 cc2fdEuJhO0ztqJ9ZlJYKZyZzcVVOCKOBNW2ZEcIGs3atbNHemXQtLeEzYzjUcroZcoqG
+	 rJ8vQ8Ok2U2FfmMVkULBBY3kR/W/gKB9nZNqdMPup/iBaOnS4sCfN2bpGQ6P2BsWxvA13
+	 Hk1a7aMztfVtdx1alqNaNBhkRxe3yIbNn7ndErfvAsKT1g7MYZDZjti+S0+7UeWdUiPNi
+	 zt+gnjItg+27QRJIcb4w6jGTst9qFXHHHaKHpo7YxIMzEg4nN+Ufw1s0OtIQW+wktfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlOpTIgh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2a6BPTV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04565606A325
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 17:08:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1871606A322;
+	Wed,  2 Dec 2026 17:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlOpTIgh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16AB81F00896;
-	Wed,  2 Dec 2026 17:08:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2a6BPTV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD5B1F00893;
+	Wed,  2 Dec 2026 17:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796231329;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nlOpTIgh4tjjhZDFzdEOvsaqS5WzsqF+yzhlmLNuF1zH+MthmfjmT7lCgU+pxFAbW
-	 XxfNHdM34Th9ZUwM64PMEE0vQCN6u2iIGHSqbZFz/2W7S78fta7cy02FV7z/hRFp7P
-	 sg8HDLY2xeNV4sBpMQ+aNlalfrJscqAMPxyx2mwTdKmARV/QGLlMuGeFgCjM4kj+jw
-	 GNZegWR/weK1stxx1pau5YLMYRbGOXy10lu5B2FL1HLo29VZWq6SIRew4SQ8PTudt1
-	 Ou1aMlGq4WEOWfcuIFJCCbdL5ID8NnXeQ7GSm+lKLx2eFg8Lo9Ts18zwIEtW5FOm/9
-	 MP+IlVog4UTbQ==
-From: netdev-bot+sinfo@kernel.org
-To: Savvas Etairidis <setairidis@gmail.com>
-Cc: netdev@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, saet@hms.se,
- Andre Pribil <andpr@hms.se>, Bela Scholtes <besc@hms.se>,
- Michail Georgios Etairidis <miet@hms.se>
-Subject: 
- Re: [PATCH net] net: stmmac: hold the MDIO bus lock during the MAC soft reset
-Date: Wed, 02 Dec 2026 17:08:48 +0000
-Message-ID: <179623132864.3305.11683167786055454986@kernel.org>
-In-Reply-To: <20261202170439.2911343-1-setairidis@gmail.com>
-References: <20261202170439.2911343-1-setairidis@gmail.com>
-Auto-Submitted: auto-generated
+	s=k20260515; t=1796232006;
+	bh=69LFpNee7HFkwbbUnO9NUgiXokuyPYoGB+Zkvwuxc0E=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=D2a6BPTVeF0D98wuHSlbSAtFPI+0AhN9cCHzYdxZNyM7QzD1by6Zoc6/SNOpOppFg
+	 jEICiOXMVtFctQ9Twi2N0xPxINqoV6WiWUiujcOwu1lW1xlwpmv/7SZCNFd16AXkiw
+	 CfsjAtLMx85VcDogGU5nomATckiiWUCi9eyrgxD1u+HoLMpVkxRR9aE8fZ8si2cqe8
+	 IhTFTUY1lfwbBjwy2M9knyU2M/TeUOIMuw7Lo9RIOGQH2v0rMBjeie38omvarUqYtl
+	 DdpQCGLjfg9VOIwueBVLPbqPuJdKQQWpwgenxI50DJR1dkzuQmAUNXMTTbKOFtPp12
+	 OdkczFk8K2NuQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3490A3808236;
+	Wed,  2 Dec 2026 17:20:06 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,22 +53,46 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] l2tp: require CAP_NET_ADMIN to join the l2tp
+ multicast group
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179623200500.2078502.14897814888595940295.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 17:20:05 +0000
+References: <20261124-l2tp-mcast-perm-v2-1-416741ccb334@gmail.com>
+In-Reply-To: <20261124-l2tp-mcast-perm-v2-1-416741ccb334@gmail.com>
+To: Suyuan Wang <shyckless@gmail.com>
+Cc: pabeni@redhat.com, kuba@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, netdev@vger.kernel.org, maoyixie.tju@gmail.com,
+ anilkaushikwireless@gmail.com, stephen@networkplumber.org,
+ linux-kernel@vger.kernel.org, horms@kernel.org
 
-Hi!
+Hello:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+On Tue, 24 Nov 2026 09:57:36 +0000 you wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> The l2tp generic netlink family sends a notification on its "l2tp"
+> multicast group whenever a tunnel or session is created, modified or
+> deleted. The message is built by the same l2tp_nl_tunnel_send() and
+> l2tp_nl_session_send() helpers as the replies to TUNNEL_GET and
+> SESSION_GET, so it carries the tunnel and session IDs, the addresses
+> and ports, the statistics and, for L2TPv3 sessions with cookies
+> configured, the local and peer cookies.
+> 
+> [...]
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Here is the summary with links:
+  - [net,v2] l2tp: require CAP_NET_ADMIN to join the l2tp multicast group
+    https://git.kernel.org/netdev/net-next/c/41055751bb7b
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+You are awesome, thank you!
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
