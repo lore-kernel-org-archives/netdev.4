@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217149;
-	b=igD7PPcOjEqJoyuyr8OH0GjXYcJn3nwZ3ONUvupdPCK8oa4cd3Y7e+wPxMI9HyaTV1A7
-	 MR3fwMyoWFGOJAb7m8XnhWOYJHXFLxy7f8EphV3KTM3XnZVerCnJswoBvFvoNGkD0KjfC
-	 G1NgiX40fCTG9CrqFeEzM9o11ududjYFBVisbtzTrPQ+C74SOxKfJaqyMyOAKesbu0G8P
-	 1iwiJYWsSSyXFrSgHzZaRFeGoOEjAELxcsdJPSqPyWPouBPLcUjQRZHSL8+d8YTNIsWbr
-	 SCHhlG8FtX+6DtmhAYy5r7Z1l8ybyHVfZG2p8yA9ECoWlkLOzZfrgtgMVVsu4Mb9dhQ==
+	t=1796217150;
+	b=Xfluh6yfPGu9aG6EjRTmu8mUVar/nGoiJ59r2VT+IloHYNvQlIOJf5JsgvdHzROaKnhr
+	 lVm3DYAES0RsTmNjzqCipkBmgpVuNkBcpX5Pcv3u0v9YwhF0xRB/OSBS65QNVTbD/HJAY
+	 xaIMyYfCiBrxisD/YEco6rM5lGh0B9ezGiIluLbJHTHlv17IOsQj7ePdWreFtC2akL7Aa
+	 S5ganUC4RS8lwXtt1QHpRJZZ7btvyUVBgdQWIDWDn9JlboYnjvSgHjgkyEya6D+fspkWu
+	 ba+33OSijDJvlV2Nk5iEZ4p8vDujQ2AWD3b+kDVDAmlWwJXgjhfAl3p8q+8D7ED//+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217150;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=nDXvDsECoCsmsAaoyiRJXQtlbIiWQ7v1dlE5YNWKhEg=;
-	b=t2xo1waMNObJLMkMh01DDsDPfqvp2xy8GG7g29ShbukKRBv4p8p3EbpobSZu/F06lflB
-	 MSUM9cQhDL4g+jK5G2fPlJegtVG4cxE8UhD+4uugaUZnfNRgk646XIQ5nweXVRaveg4tL
-	 rXJvjX5P2Xo1CRYnqnPG/0WfSQt1nSDOnmM/K2m/HwZFcbRJPDRFyYLsqyniZAkCbGCoc
-	 jetmTqmBYx/ajDct5qXOnchggNBhMTdmxquNH3KESXxEh9bkY5OFW6ivp5FO8Gn6D24iM
-	 AevRFpGDB5M054FCSltSgSIUqeueV0HsftM3MkUj0LAsZ4/bhz6vL9/3cQrRWx2CakQ==
+	bh=7hCUWAbfsvxjltKWvznHRlNXqLBfF5BxujpygJ8w+bc=;
+	b=SULO3rybKQ1laI0IxF04YcrdoGYKcaCHnPliozzW4cIBsCTMn6yZzWbgLD5lyXZkKGYz
+	 M2Dc5G0aiKMILHiKVkDC0WV/vc19WxMxLkbG/Wr/b7Njdwfei842TTL0P6XSrPSh1iYKj
+	 /YcPfrHTkRysAxquFNc/cTSfc2GFHwHnR/p6C5RanIONt5h2iYiy32PLXpQO81zwyWR3r
+	 qEPk9Ssy2Nbf2Ne0cMs7OVn7o+5g6JTIs34e/BGtZDKNmIXURNsvattpsmOWtRffRFgop
+	 ixUVpiNX6JRD0iGGsnipnRm+B/ukO4amV3E/dDtLGb8jzfF+K61X9WIZr0x2COA+zFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKRSUug0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YX7KMhZD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC77606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:12:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F36606A333
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKRSUug0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32AA71F00893;
-	Wed,  2 Dec 2026 13:12:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YX7KMhZD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10FEB1F0089A;
+	Wed,  2 Dec 2026 13:12:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217149;
-	bh=nDXvDsECoCsmsAaoyiRJXQtlbIiWQ7v1dlE5YNWKhEg=;
+	s=k20260515; t=1796217150;
+	bh=7hCUWAbfsvxjltKWvznHRlNXqLBfF5BxujpygJ8w+bc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GKRSUug0Y+LYYSRHcWD5KV/y23btu0GMxF3KCEPJ1a2hE5pACRpd91sWz+2FOmROw
-	 4LV0w0NQCvDEX/ISYI6LWcRTKVgTRrTfVZvHzSK/X0cNH5o7iJCMRkkMpY6otJIQKm
-	 fv6b9N6GYsipxGY7H+d8Qn/PjkSPE524p8Drl0Mh1UcN1UWi2nLLfEw6xGd+MIXpVV
-	 rr6kjwvsOFMPsZbT2QOOJATPkPov0MR985IVdWEW4NMjTqkGHeabYmYwk47vFV6Je6
-	 lwQxS39HEVbo5hJXf+3HeSSRYwAQkmChXEIEP2qsuyE7hdO8C5TtcjfUsF9PpOOBVY
-	 6HGtGYdoxaarw==
-Subject: Re: [PATCH 10/22] xfrm: fix IPv6 first-fragment protocol decode
+	b=YX7KMhZDCLwx9Jl2RPJmBbPRvquNQzzsA8FWqoTRnDMMJd+JdyOgCp4zfqErSb3oN
+	 BZCf7ruYQW8DBUsxePhoKEZg+ZAjj76jkQFAZIUhH+XPMhTL/gQrHJWOPVtkRvZXCt
+	 8ItFx3SSyfZya/17yujmjZyKUq45tlCxIWJZ0z7lGLlHqvoy9xqK9nhI1o/8LJe6wr
+	 gugnNhlU0K5Kgm+irm9P8hqYWg1IlfdiEKmhzguRk/BHFsrU+kCaKZUcZdtqPQ388Y
+	 OyDxdG6ROkONGzu6gc0sMpCjLM+0MJvl4nrA7zCvfTMmsrvRWfd/U9fA3thDUQLUh/
+	 vHSdUdO9U5uVQ==
+Subject:
+ Re: [PATCH 11/22] xfrm: fix selector matching for IPv6 atomic fragments
 From: netdev-bot+sashiko@kernel.org
 To: steffen.klassert@secunet.com
 Cc: davem@davemloft.net, kuba@kernel.org, herbert@gondor.apana.org.au,
  netdev@vger.kernel.org
-Date: Wed, 02 Dec 2026 13:12:28 +0000
-Message-ID: <179621714878.3146.17309683097656909324@kernel.org>
-In-Reply-To: <20261201124252.1163254-11-steffen.klassert@secunet.com>
-References: <20261201124252.1163254-11-steffen.klassert@secunet.com>
-X-sashiko-severity: Low
+Date: Wed, 02 Dec 2026 13:12:29 +0000
+Message-ID: <179621714961.3146.8801090367833323429@kernel.org>
+In-Reply-To: <20261201124252.1163254-12-steffen.klassert@secunet.com>
+References: <20261201124252.1163254-12-steffen.klassert@secunet.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -62,88 +63,175 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-- [Low] The commit message describes the bug and the fix only for inbound
-  policy lookup of IPv6 atomic fragments.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix leaves the same IPv6 policy miss open for some atomic
+  fragments.
+- [Low] The patch rewrites the default-offset (*offset == 0) path of the
+  exported helper ipv6_find_hdr() in net/ipv6/exthdrs_core.c, and the…
 
 --
 
-xfrm: fix IPv6 first-fragment protocol decode
+xfrm: fix selector matching for IPv6 atomic fragments
 
-This patch sets FLOW_DISSECTOR_F_PARSE_1ST_FRAG for IPv6 in
-__xfrm_decode_session(). With that flag, the flow dissector walks past
-the Fragment header of a first fragment to reach the real upper-layer
-protocol. It also stops decode_session6() from filling the port, ICMPv6
-and GRE selector fields when the packet is a fragment.
+This patch makes ipv6_find_hdr() set a new IP6_FH_F_NON_ATOMIC flag when
+it finds a Fragment header with a non-zero offset or MF set. In
+__xfrm_decode_session(), IPv6 packets that the flow dissector flagged as
+fragments are parsed again with ipv6_find_hdr(). If every Fragment
+header is atomic, FLOW_DIS_IS_FRAGMENT is cleared and the ports are
+restored, so decode_session6() fills in the selector fields.
 
-> diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-> index 6edf60242a80f..6baff3f797f8c 100644
-> --- a/net/xfrm/xfrm_policy.c
-> +++ b/net/xfrm/xfrm_policy.c
+> diff --git a/net/ipv6/exthdrs_core.c b/net/ipv6/exthdrs_core.c
+> index 764c694fb417a..bf4253426c732 100644
+> --- a/net/ipv6/exthdrs_core.c
+> +++ b/net/ipv6/exthdrs_core.c
 
 [ ... ]
 
-> @@ -3511,10 +3517,13 @@ int __xfrm_decode_session(struct net *net, struct sk_buff *skb, struct flowi *fl
->  			  unsigned int family, int reverse)
+> @@ -192,23 +193,20 @@ EXPORT_SYMBOL_GPL(ipv6_find_tlv);
+>  int ipv6_find_hdr(const struct sk_buff *skb, unsigned int *offset,
+>  		  int target, unsigned short *fragoff, int *flags)
 >  {
->  	struct xfrm_flow_keys flkeys;
-> +	unsigned int flags = FLOW_DISSECTOR_F_STOP_AT_ENCAP;
+> -	unsigned int start = skb_network_offset(skb) + sizeof(struct ipv6hdr);
+> -	u8 nexthdr = ipv6_hdr(skb)->nexthdr;
+> +	unsigned int start = *offset ?: skb_network_offset(skb);
+> +	struct ipv6hdr _ip6, *ip6;
+>  	int exthdr_cnt = 0;
+> +	u8 nexthdr;
+>  	bool found;
 >  
->  	memset(&flkeys, 0, sizeof(flkeys));
-> +	if (family == AF_INET6)
-> +		flags |= FLOW_DISSECTOR_F_PARSE_1ST_FRAG;
+>  	if (fragoff)
+>  		*fragoff = 0;
+>  
+> -	if (*offset) {
+> -		struct ipv6hdr _ip6, *ip6;
+> -
+> -		ip6 = skb_header_pointer(skb, *offset, sizeof(_ip6), &_ip6);
+> -		if (!ip6 || (ip6->version != 6))
+> -			return -EBADMSG;
+> -		start = *offset + sizeof(struct ipv6hdr);
+> -		nexthdr = ip6->nexthdr;
+> -	}
+> +	ip6 = skb_header_pointer(skb, start, sizeof(_ip6), &_ip6);
+> +	if (!ip6 || (*offset && ip6->version != 6))
+> +		return -EBADMSG;
+> +	nexthdr = ip6->nexthdr;
+> +	start += sizeof(struct ipv6hdr);
 
 [Severity: Low]
-This isn't a bug, but should the commit message describe the full
-impact of this change? The message says:
+This isn't a bug, but this hunk changes the default *offset == 0 path of
+the exported ipv6_find_hdr(). That affects all of its callers (netfilter
+ip6t/nft, IPVS, OVS, act_ct, act_pedit, seg6, BPF and several drivers),
+and the commit message doesn't mention it.
 
-    For an atomic fragment followed by extension headers, inbound
-    policy lookup can therefore see the header after Fragment instead
-    of the actual upper-layer protocol and miss protocol selectors.
+The old code read ipv6_hdr(skb)->nexthdr directly. The new code goes
+through skb_header_pointer() and can now return -EBADMSG on this path
+when the packet is shorter than skb_network_offset(skb) plus
+sizeof(struct ipv6hdr).
 
-Every AF_INET6 caller of __xfrm_decode_session() now gets the new flag,
-not only the inbound path. In __skb_flow_dissect(), the NEXTHDR_FRAGMENT
-case continues for any first fragment and does not check the M bit:
+The commit message says:
 
-net/core/flow_dissector.c:__skb_flow_dissect() {
+    Read with skb_header_pointer() so decoding does not pull or
+    reallocate the skb.
+
+The old ipv6_find_hdr() did not pull or reallocate the skb either, so
+this sentence doesn't seem to describe this change.
+
+Since this is tagged for stable, could the commit message mention the
+change to the shared helper?
+
+[ ... ]
+
+> diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+> index 6baff3f797f8c..d2e938d4db9aa 100644
+> --- a/net/xfrm/xfrm_policy.c
+> +++ b/net/xfrm/xfrm_policy.c
+> @@ -3530,9 +3530,26 @@ int __xfrm_decode_session(struct net *net, struct sk_buff *skb, struct flowi *fl
+>  		decode_session4(&flkeys, fl, reverse);
+>  		break;
+>  #if IS_ENABLED(CONFIG_IPV6)
+> -	case AF_INET6:
+> +	case AF_INET6: {
+> +		unsigned int offset = 0;
+> +		int thoff = flkeys.control.thoff;
+> +		int fh_flags = 0;
+> +
+> +		if ((flkeys.control.flags & FLOW_DIS_IS_FRAGMENT) &&
+> +		    ipv6_find_hdr(skb, &offset, -1, NULL, &fh_flags) >= 0 &&
+> +		    (fh_flags & IP6_FH_F_FRAG) &&
+> +		    !(fh_flags & IP6_FH_F_NON_ATOMIC)) {
+
+[Severity: High]
+Can atomic fragments with many extension headers still miss a policy
+here?
+
+The flow dissector walks up to MAX_FLOW_DISSECT_HDRS (15) headers when it
+sets FLOW_DIS_IS_FRAGMENT, ip_proto and thoff. ipv6_find_hdr() gives up
+earlier, after IP6_MAX_EXT_HDRS_CNT (12):
+
+net/ipv6/exthdrs_core.c:ipv6_find_hdr() {
     ...
-		if (!(fh->frag_off & htons(IP6_OFFSET))) {
-			key_control->flags |= FLOW_DIS_FIRST_FRAG;
-			if (flags & FLOW_DISSECTOR_F_PARSE_1ST_FRAG) {
-				fdret = FLOW_DISSECT_RET_IPPROTO_AGAIN;
+		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
+			return -EBADMSG;
     ...
 }
 
-Consider a router without conntrack defrag that forwards a non-atomic
-first fragment (offset 0, M=1) with a Destination Options header after
-the Fragment header. That packet now reaches both policy lookups through
-this decoder:
+Take a packet with 13 to 15 extension headers in which every Fragment
+header is atomic, followed by UDP, TCP, ICMPv6 or GRE. The dissector
+reaches L4, but ipv6_find_hdr() returns -EBADMSG. The >= 0 test fails,
+FLOW_DIS_IS_FRAGMENT stays set, and decode_session6() drops the ports,
+the ICMPv6 type/code and the GRE key.
+
+Local delivery seems to be covered, because ip6_protocol_deliver_rcu()
+drops packets with more than IP6_MAX_EXT_HDRS_CNT extension headers
+before the transport-level policy check. The forwarding path has no such
+limit:
 
 ip6_forward()
-    xfrm6_policy_check(NULL, XFRM_POLICY_FWD, skb)
-        __xfrm_decode_session()
-    xfrm6_route_forward(skb)
-        __xfrm_decode_session()
+  xfrm6_policy_check(NULL, XFRM_POLICY_FWD, skb)
+    __xfrm_decode_session()
+      __skb_flow_dissect()      <- reaches L4, sets FLOW_DIS_IS_FRAGMENT
+      ipv6_find_hdr()           <- returns -EBADMSG
+      decode_session6()         <- ports and type/code left zero
 
-Before this patch, ip_proto came out as the Fragment header's nexthdr
-(60 for DSTOPTS), so FWD or OUT policies with a protocol selector did
-not match. After this patch they see the real upper-layer protocol.
+The xfrm6_route_forward() call in ip6_forward() takes the same route.
 
-Since this is Cc: stable, could the message also say that FWD and
-outbound IPsec policy selection for forwarded non-atomic first fragments
-changes too?
+Could a remote sender then get plaintext past a port-specific or
+ICMPv6-type-specific FWD policy on a gateway? That is the "Plaintext can
+then miss a matching policy" case the commit message describes as fixed.
 
->  	__skb_flow_dissect(net, skb, &xfrm_session_dissector, &flkeys,
-> -			   NULL, 0, 0, 0, FLOW_DISSECTOR_F_STOP_AT_ENCAP);
-> +			   NULL, 0, 0, 0, flags);
->  
->  	switch (family) {
->  	case AF_INET:
+The same packet without the Fragment header is decoded correctly, so
+this only affects the atomic-fragment form the patch targets. None of
+ipv6_find_hdr(), the flow dissector or this hunk appears to change after
+this commit.
+
+Would it be more robust to record the non-atomic fragment state during
+the walk the flow dissector already does, instead of parsing again with
+a helper that has a different header limit?
+
+> +			if (offset > U16_MAX)
+> +				thoff = (int)offset;
+> +			flkeys.control.flags &= ~FLOW_DIS_IS_FRAGMENT;
+> +			flkeys.ports.ports = skb_flow_get_ports(skb,
+> +								thoff,
+> +								flkeys.basic.ip_proto,
+> +								NULL, 0);
+> +		}
+>  		decode_session6(&flkeys, fl, reverse);
+>  		break;
+> +	}
+>  #endif
+>  	default:
+>  		return -EAFNOSUPPORT;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201124252.1163254-2-steffen.klassert%40secunet.com
