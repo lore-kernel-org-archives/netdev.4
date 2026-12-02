@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179394;
-	b=Z6+ULLTSd5E+3/SJUPkMlUyJ0mokX1kNu5+CBVEED1Lxjn+VYSqhnGX2r+4021QUQZDq
-	 dwLufk+Vp51NJN37L0o3Mr/pc2ULrfWwFgkJ1S+kvORJSqLCb3PkHD7bK0xQ65zigCdqh
-	 l2OfAWsQl8i6+JueWzlDNfWeKmVP+zoRIqr34/VRS3ZFBpF3K2y/U1bFn0ppU8A/I2lsT
-	 TNGEfx8UAKK84K8vn5R786gEQv2KC8oqqLuMFCPqns9oX4PiPYlqVDM5CrYwitD3Q2DNC
-	 jCwMsFG6FYju5BB6qbN+O+qWSzZsXjAhOjfkp31mN/P3xt2IiHO3zOHKhRVJPgyXjwQ==
+	t=1796179400;
+	b=OK/2LEyMQknOj/cd2uBY8VCDzFOmFlCmkYXYsoVthoLHCVhNpa3CRvVSf9fsQ5YjJ68S
+	 BZqHO51wY/uUJbPxyE7tMOb3fWan2N0chsYNDh4H1SC8wZJDKNLoEy3si9CxMZorsSqT5
+	 cjOHd0aXWy2XqpyXInDvLAVjDyFEVyNqGhcjog7Ts3zMU50+g0TrAvEB+4EH6243GESVI
+	 dWcxEYE4n6qdd7lZBURvHCgnB94lGdL6MrrvpbQWKb+N7KAGArgTauQP8yDDv5dnXqpvc
+	 y14oM3i7C/5tFc9pqDJSdyMLKDsLUdhGuWHe8IqOvfTPtFftHxtAx0UjDGJVDxXT9QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179400;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0Ju6bWfngD9rK29pul3NvUrMc7rDU8Z+jWsL+cPSjrk=;
-	b=AM04KNJr2fkd/63sseYr+9UkveBMVBvlVsscdPTpEm3zBnVB1g4F/c0eC6A5C/D8/Ji6
-	 pWb95BCttrX7cBdXuY6d1L+x+Uhd9+Bv32Q1U0fOhiSTpN1KBAdqfl5x1gx+oHv3apd4c
-	 kq277Z0AUuaGGq/ElrX9eFuW7I9dicz/5hkao79nT2tMbNIxOT+2iEycpXq9TYZYOPr03
-	 XAzDcV7UXo4hZtY7UpZRrg9/iYBQyf6UgJHaPMR5ZtanPJvjtlDMSDEP7Ln/5CUIbtZEn
-	 2DoK2yBNwvtXJ055zEXSA5aGowkkM3mpULYEDGM7ZM3kN9TJ/EXf3+0hk8oY9CBF0aA==
+	bh=VIMKdAo1VVD3UTco4FsuADsJTnAFZ3LOrXc1IhcZAIc=;
+	b=zRwgT3LSRoKpHZretuIAhI79a9WsPRcRzPAWUxpry1lZ/YlkxRrizIRUrzWEKWmHSlJ5
+	 Esv4tXslIFrHc3DVwtRb9miNbAwFnw8dPg87yUocG9g8jwGGamMCRaPNsda7S8dySCN47
+	 ddFwVc6Cvr1Dizn7fZ+o/S3wnXPVXScGsu1mnV42bvtULkMuktolT1EsI05j4eOVurw2D
+	 pK8Uj7mC4KaanA2tKQZRyixBHh/ZkiT+03lOSl+4wlZYIcZ4XwgP9NJp7K9RCw0+5V6nx
+	 BMY44xmsutEbSKleRuVyOvjxVA0j+FCkmcY81xvCw4lCrAeC/F5IpXVQ2cC/pDm9UEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=jclark.com;
 	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H0QGHetR;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T1020fD1;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDD3606A325
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 02:43:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCDD3606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1CE606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 02:43:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF1CE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H0QGHetR
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5adf7eacdso1576244c88.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 18:43:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T1020fD1
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3869f03af6aso11852650eec.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 18:43:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796179393; x=1796784193; darn=vger.kernel.org;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796179399; x=1796784199; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0Ju6bWfngD9rK29pul3NvUrMc7rDU8Z+jWsL+cPSjrk=;
-        b=H0QGHetRG4AminODXZkqM+AiZr6h0GEyx6cv4zRw5ILGv6t2TgWLac+lhr4rMM1mkf
-         tyRO4v3jH417OVJj18O8ggg1IwUP+k77S5vBJL6a8Itd2MBuoYmKQ6QzQfntzwCQnExp
-         vpudNRws6awE0U+lxrCMoPGZy+4m425oREn4VRMdKPkeYmc9ClhmakCCsPZuyDr7ezkZ
-         +P/nS16FZW7udjAUD+OKLu3xtZ8fGQ86jjrlhqxKur42MIHKNLJdgdldCaSUDSQ5HjAl
-         fylOyj2myU5ZvWCtArLsYnLshQPxdEeKKvKWyonGDDlCrO3dmpOSk5zIUQHDoIBuXdqc
-         ISOQ==
+        bh=VIMKdAo1VVD3UTco4FsuADsJTnAFZ3LOrXc1IhcZAIc=;
+        b=T1020fD1OgiwzqfsggrV42WpTRV37kz38SFJOT0BcsmAQ+7aKye/mB5wj/WDkYUe+Y
+         YfYDPO9X41GkfSKyQ6rYjncJFq4SuMGxvrwigxLa3cxkJCBr6+N2DqwCajyzQs6Disxf
+         r3OenNicsdEcQ9WOgO8LcuF5f4A/MnezWjOEAnoky2AOE1fMuNbqNAkmov7f867G5V81
+         y0E9LM+BxTD5LWt4ny/Ywjx+/wT410yakQfRiSpMJQCOL76SyzHC2atA0RzzVAw4haDT
+         z6WyGothJcWwH5iowG7WYXAtLHY63z3+S1VaJLyMJr3fK1pBqhd+9/8xAhYWq7nS4HDE
+         vlKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179393; x=1796784193;
+        d=1e100.net; s=20260707; t=1796179399; x=1796784199;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Ju6bWfngD9rK29pul3NvUrMc7rDU8Z+jWsL+cPSjrk=;
-        b=HPPqPmMOEgAQMtNzvrHZvkOt10rvEksIQVTLpUgGtSgHbiKSnK+hJ9sQEmlrFjuNSo
-         SfPTYm4PNIhW7NvodCuhhdzx5HubWgFFT20prfz/IOPu4xi7M4SFaOCFb5Dw/v9rJwRb
-         IdrvSPXlvKbSxynp/To0/+RatW18wyljiI2X6ZJH8KCDFs/Di7zxMxLsP2xPtpAOPqpu
-         DvpCMxp4qoN2yTR5B12aOkci36+uH80brb9PwLRNjRZ4Rx3DguJfdBK1X1rJnu3arh6K
-         5pP316rUwjDM6a5dboxEdtIAnK7UjBSgl6VWnzHlxZWH78LPlKarRdRLdkuHVpjDY06A
-         a85g==
-X-Forwarded-Encrypted: i=1; AL+hErHvBbF1a86b8UoTRz1T/cdEdaXc9CQvZoA8SMZw5PfIooUT6Tjl6GackNqrNeXp4aqor/KBdq0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+fvooezHE2UFOFQpJfELK3ypNPtmzW4M28pI6E1glSNG4XtN7a
-	AAK0viWkHVMSknPqZixvQRQRXE07gWPyAhpZEWXnNBAVtrJeIZ98lmme7hKftcAc7Q==
-X-Gm-Gg: AZFdTZfJCacAQEk2bSQ2jkp9s7NZlJFYB2Yj28O3r9hkqw1xrrVubBLFAuyvtY/Qp2Y
-	nfcBrvHYOjmZ/GNG678uddR8eFSUDuqnSwcNAQB7E4T4nJEjfG3/nd2YmGaLndCOA0ygaqTr5rR
-	sY5GOlm+Wt2b6mjLrRJ3srXUbc/zCUO6oXureL/FsAiXoxy5DlP1CK/Us/BbZPXrjnF3Kt/qbZi
-	WVrOMIq/N8W3fEgGMH/lrIUjWTr50gzFR5rt3dPgPKyJIBocvawIsHce9+5PcnpN7YLA6TRAFeT
-	eBq+pZPFFKJ/qnEs9B+XHOei4exqf6bOG+XeBezUFJPHxM0KWHEzM/N76PWgFQnN9dxyhcOYtyR
-	OqC6hYKSsdmVfDC4Rs0r0wX2LHtqUtfN/dGMtt+wgAGxMc4SsTUcCYZQaQKexz+6fYGDsCTacFh
-	pMFn1M111C4qHtzNJ3DrDrpUo1QjMyzXMLVHdhrSDLmHgyqKiaHwAdCpxPG9qqqoUAifkO9UlsY
-	KHD728TX3lFZEJ42EK/IDEXpXe+idGtGerbgV2LWXgEZjgZvgbO71Vze1Q1i63BN9zjV0eR5pPA
-	HkKuvPTL9Lg3vHG7cFKF6AW2I8qposAfzaGATUktppcOag4JgdaIFs0n4LyUclXaH4LmfXvv224
-	PbVliqYQCX9qrFdwwpA==
-X-Received: by 2002:a05:7022:4398:b0:1b2:610b:878 with SMTP id a92af1059eb24-1b556877921mr51957755c88.6.1796179392652;
-        Tue, 01 Dec 2026 18:43:12 -0800 (PST)
+        bh=VIMKdAo1VVD3UTco4FsuADsJTnAFZ3LOrXc1IhcZAIc=;
+        b=lxRc3yp9aCSpCFkXp1Dn8Q4hxW3nG7Bq/F3OdnG1hw7bgq5N14ZgTXp3VqHeiHiKul
+         Ze/SiyVTcBvTAs5PtrAWNuzvNTxGNFGphBl7PBTO1bSVSDoYBc7/HL8Pn6skIpCiWD0O
+         q63xP+XUM/5kbX5AWNTEq0MdrL+j7SXnQmh1r2+Uwe4VGo/pVZEeLQVZNF2//r47JsUN
+         sBs7KHfNj9hCYZAvCV74mrt2c7kGlsBjnDPNVYJvqt9WUer0EpBzDqHCw1a94GqjkPZ+
+         LuebewAWxcsQ/nDZZmR/7MmNkzVy7b8ni6U59X/cQ+ax5Q/8iFOJ7Tiq6o8tEatYm1+P
+         vyIg==
+X-Forwarded-Encrypted: i=1; AL+hErHyurhRNTx8aRY9xAvU4IvCljjvsYV8+H87EnuKlnXj2t/FNF24htHXzM4npdi4MgxnmgRqjs0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85f88GQ+60ET3ujHu8xIuHYKwTNmHMRaW6ddmVNkA6koplF5/n
+	gt5NZQqtZ0RT6OB7kg8Qt1UW14C0RWBKHdoK5uUDb7+ycjQKSnTJPii7l/EiOfpKkg==
+X-Gm-Gg: AZFdTZdYdrPSS0FR9EzNOc7grrhzmC/Lr5Wv+x0iCIUnV+dIk4pH/bZtqzD59j+9See
+	75gJ2M1tEMuIeE+8j5Vtw1tgl9SYY5dmpRsNNZ+wSExb5tOjbo8D5rklOEaSLQZONVvYjVa690G
+	ygKSUXmpAmEqgUlhSaIYvR6zOHab+mSWPwT/TKWYKW2MWiFdn15WiYxlXDJzaPWxZWYwoCGOayD
+	MotyTxjgtoitoN/bfgRiDZw2FOztJGOfCvNR6b0fuWMFxJXEmWrCYJ+/pmgejhCRrdFwT2Lt+Ew
+	tOWs0hqF2nESgNz4BVLBiiEm9JnqPCnzivdNgMV8nZ/fI2y/fchMGTNeq0L7dmKiwndW00JECkT
+	5mzqfTzYwL7p4vbBda9mvgS4fCTJuidaqRytZ5nA5uTtRjpQMcFHhN67cgJJycJtmwlWfsWek+X
+	+DbhTY0cMMQ51RHsyrDpX44FZ05CN8tJkL0dy6flytunXKb4urLdlhGVNiKW36cCUM5CHL94EXh
+	9oyCNXAQ0yAkMp8FG1edn6UGqFanG1JaqoH2bHQs1M9syGjaaCxKT+OquGa9G0MrRJs1X59D8Vf
+	TiBuW93GVMJxJZHOa7M4UaJkbskZoyb4+/Zq3/zcgaGdncglQ0lqWpd8x44RuxfU2/LyKnk0CZp
+	ggHe0Zjyyhr7Q9hqrng==
+X-Received: by 2002:a05:7300:7b26:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-3856f25f8f2mr42512170eec.3.1796179398799;
+        Tue, 01 Dec 2026 18:43:18 -0800 (PST)
 Received: from cantal.lan ([58.136.75.118])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm100925531eec.8.2026.12.01.18.43.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm100925531eec.8.2026.12.01.18.43.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:43:12 -0800 (PST)
+        Tue, 01 Dec 2026 18:43:18 -0800 (PST)
 From: James Clark <jjc@jclark.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -103,9 +103,9 @@ Cc: Siddharth Vadapalli <s-vadapalli@ti.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v3 1/3] dt-bindings: net: ti,k3-am654-cpts: add ti,gtc-push
-Date: Wed,  2 Dec 2026 09:42:56 +0700
-Message-ID: <2616eafad8a35118a41eb6085eb357a39c176d3f.1796179313.git.jjc@jclark.com>
+Subject: [PATCH net-next v3 2/3] net: ethernet: ti: am65-cpts: wait after each event FIFO pop
+Date: Wed,  2 Dec 2026 09:42:57 +0700
+Message-ID: <11860c23c6bf9e54dfb10715615641aab8415ee1.1796179313.git.jjc@jclark.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796179313.git.jjc@jclark.com>
 References: <cover.1796179313.git.jjc@jclark.com>
@@ -120,53 +120,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Global Timebase Counter (GTC) of TI K3 SoCs is the system counter,
-the one the Arm cores read as the architected counter. It can export one
-of its counter bits, selected by GTC_CFG0_PUSHEVT, as a push event
-output, and the Time Sync Router can route that output to one of the
-CPTS hardware timestamp push inputs (HWx_TS_PUSH). The CPTS then
-timestamps edges that fall at known counter values, which gives pairs of
-CPTS and system counter values.
+The TRM's procedure for reading the CPTS event FIFO says that after a
+write to EVENT_POP, TS_PEND is not valid until four CPTS_RFT_CLK periods
+plus four CPPI_ICLK periods have passed. am65_cpts_fifo_pop_event() does
+not wait, so the next read of TS_PEND in __am65_cpts_fifo_read() can
+come before it is valid.
 
-Add an optional ti,gtc-push property giving the GTC CFG0 syscon and the
-HWx_TS_PUSH input the push event is routed to. The CPTS driver uses this
-to write GTC_CFG0_PUSHEVT. The router itself is configured separately, as
-it is for ti,pps.
+After each pop, read a register so that the pop has reached the CPTS,
+then wait 100 ns, which is enough for clocks of 80 MHz or more. This
+adds about 300 ns per event, with cpts->lock held.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: James Clark <jjc@jclark.com>
 ---
- .../bindings/net/ti,k3-am654-cpts.yaml          | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/net/ethernet/ti/am65-cpts.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/net/ti,k3-am654-cpts.yaml b/Documentation/devicetree/bindings/net/ti,k3-am654-cpts.yaml
-index 3572749147fb..7bf5bedc2b9c 100644
---- a/Documentation/devicetree/bindings/net/ti,k3-am654-cpts.yaml
-+++ b/Documentation/devicetree/bindings/net/ti,k3-am654-cpts.yaml
-@@ -101,6 +101,23 @@ properties:
-       The pair of HWx_TS_PUSH input and TS_GENFy output indexes used for
-       PPS events generation. Platform/board specific.
+diff --git a/drivers/net/ethernet/ti/am65-cpts.c b/drivers/net/ethernet/ti/am65-cpts.c
+index 3ce3b2245efb..d5c0a6a07965 100644
+--- a/drivers/net/ethernet/ti/am65-cpts.c
++++ b/drivers/net/ethernet/ti/am65-cpts.c
+@@ -7,6 +7,7 @@
  
-+  ti,gtc-push:
-+    $ref: /schemas/types.yaml#/definitions/phandle-array
-+    items:
-+      - items:
-+          - description: phandle to the Global Timebase Counter (GTC) CFG0
-+              syscon
-+          - description: HWx_TS_PUSH input index (0-based) the GTC push event
-+              is routed to
-+            maximum: 7
-+    description: |
-+      The GTC is the SoC's system counter (the Arm architected counter). Its
-+      push event output, one counter bit selected by GTC_CFG0_PUSHEVT, reaches
-+      a CPTS hardware timestamp push input through the Time Sync Router. With
-+      this property the CPTS timestamps that signal to provide hardware
-+      cross-timestamps of the CPTS and the system counter. The router is
-+      configured separately. Platform/board specific.
-+
-   refclk-mux:
-     type: object
-     additionalProperties: false
+ #include <linux/clk.h>
+ #include <linux/clk-provider.h>
++#include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/if_vlan.h>
+ #include <linux/interrupt.h>
+@@ -285,6 +286,14 @@ static bool am65_cpts_fifo_pop_event(struct am65_cpts *cpts,
+ 		event->event2 = am65_cpts_read32(cpts, event_2);
+ 		event->timestamp |= (u64)am65_cpts_read32(cpts, event_3) << 32;
+ 		am65_cpts_write32(cpts, AM65_CPTS_EVENT_POP, event_pop);
++		/*
++		 * TS_PEND is valid only once four CPTS_RFT_CLK periods plus
++		 * four CPPI_ICLK periods have passed since a pop. Read a
++		 * register so that the pop has reached the CPTS, then wait.
++		 * 100 ns is enough for clocks of 80 MHz or more.
++		 */
++		am65_cpts_read32(cpts, intstat_raw);
++		ndelay(100);
+ 		return false;
+ 	}
+ 	return true;
 -- 
 2.56.1
 
