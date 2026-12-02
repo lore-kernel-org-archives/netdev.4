@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205381;
-	b=0sEgn9iCAzET54m12dkPaqzj7EWAkiwH1wCOY99lH55Fgk3EBc97THYItugKLTP9Y9jA
-	 ARe9FFeBcHfbh5FpzaE+ir3nd/I/boRZ2Xv93jrW+VcXU5HJvTD11Swx794BjL/u2qvo8
-	 gItgPXBiK3Gxhy0ha0JYGqaYKLJRDn2I/2DKpXXdxckifIUx8qmLq7NGg7xAlXkxv5GpB
-	 2db46tZ92K2WX8l08zJKGV9deX1VO2qbwaUGr+2d5OxjlcR33Rkk5om4Ff+MlBstGnpOY
-	 YXDSsyaOjj7ILL9XirmGoizavIY6pXQRhgJmx5SNfIad+PxIqI4ER11wMeLbD51OPWg==
+	t=1796205451;
+	b=h2a+tqlXBDkIo1kr5WjClyCii5+T9lC6LV8pSYNMV4eOKaV8UG0QrycDIQcNoSsPitZz
+	 YQtrNiyNLNUT/m1AnYnMzGQbIHGpkao3LvESFr+B1C88CthcgjfKWDSY29BdO/NuYm2Tx
+	 aB88kCnBhi1ci0WJo4D2pmDBECwDtLQ4+0+14XA674LgNuodWSGQVvNC7EYkMM91dVkDn
+	 4LOBCD+6zE0PhRAvCDjPQ6ixhftPePEAfZbqMlKYYfX6SHjXtKrhrBqLsot5eccOQLG9f
+	 sptSgc0kW0yhGc+S2XEjRmdGzymjyuGfJz8UVCR7E7VEAuGwa4N9VUyjFeMQKtWIDOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205451;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=xUJvNuw0Nz9tdh3jOfDwd24yd18cl8wo3hvvCwgyTaQ=;
-	b=5Vm2bZugdG7+IF4YCjGHGj9ZMUSU2XGmJCaloNQ64d4jor9I7REKcorjrjP/IAMvLerg
-	 5tMMP2Rkunz2stAT5d83bNAfq/IrtORMszgC69uVdcsuavCorqf1yMHzGBqgZqU8VpO6G
-	 JJVWWIDgOBjo29xoIjS2trD1L45o+KzSlEDqoeyptAbu0HiAYfxzja3o31/kC/0IfC3oV
-	 955Uv9Pxad8fK5IZXWEoJIw4ILb118/wTBnWDHWVA3MyagVDkv3qe7DQX+MTWWBFXZb+z
-	 qjE7ZEbcm4nqNRGVfykE6KTk8Be13uPmUVGXryxRD1qcrk7Z/uN88dJRqDvD7Hbizyw==
+	bh=9wxo0E9HnNlIitzOVxCpc4CJ7VjDKJ4gF8LBvwEJRgc=;
+	b=wbV0LH38oEBFxSDhuf61RndhqWFQUNOCZtG+Z8oUCw9v9lVPAy2eh3vA9gxXwZ1y2qSz
+	 kHRKMFDr3ZhNwZYX0VAn7AHjX0aidGPuIkLld6QuhycQGJ/WyUg0cum1jn8i/n7XAFazY
+	 7Mqs71FCsOvu4ATdyBbSktoemgBYVi7UJmxLu0aUL1odFnlXT6hNxPWE62fVgQFahUcAw
+	 fJw6v/YddCE2Y6J9C4LyAXg9db4Da9RsvjoWwbsTKYjS9SrAJyutp3CEy0a70p5YasquX
+	 p1AdjAqeOqwce09szyC3IX+DH1i69xZkJY18xI4Keq19ShNJF6Mxw4YuVCqUAI0jb3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyxPfxoL;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VrVS4ggr;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC612606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:56:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC612606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A84606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:57:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93A84606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyxPfxoL
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c51c294cef6so669415566b.3
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:56:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VrVS4ggr
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4322d310e7so1198218466b.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:57:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205379; x=1796810179; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796205449; x=1796810249; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xUJvNuw0Nz9tdh3jOfDwd24yd18cl8wo3hvvCwgyTaQ=;
-        b=xyxPfxoLBBFKf/ZUq2cdvHm15bHO0sDDemZgc+cbyy+AzKb0TkI7sWlZ1IscVdpP3Q
-         nITVHrdMxez3OYEIBCwdF3lZRWXLMfc/7ovHBRwzr9q3g6Xh/Yn+0/FU6NDDAF3anBKw
-         JyTxqtPuto8swAugRZUtgZDLFqlrcU3eQ5Sv7h4mwVIRqmY2VjD3U4v+npTHtHkk+35G
-         g6jI3g1mCEei3BYmjdh5rrokyt3Y4+Th9Prgn1foi55i+iXd1m6hGC/QuSzAq4wRSR1l
-         6uxt2Ve1YbURHkIkFjc9DAaYBS98Wjn5TNGk3tPFAvnYqHcpsAay5R2mNx0T8LaL1Goz
-         VMSA==
+        bh=9wxo0E9HnNlIitzOVxCpc4CJ7VjDKJ4gF8LBvwEJRgc=;
+        b=VrVS4ggrEo8iwA6HtAfJ6soWgwCQH/LVdHpfEDsBMLr/t7Qlxsl5vsjLo2QwWaknXl
+         lzlvZ018Kk0LNnz6C3iDD9VaMbaAKMpeCo2n8Qt4XsQnh8qoHapMMLhq0JVp+A8j9YeU
+         JctmSZxsz29mqRqRrYRLrg5yx3LFHUR4anKLjRd3NlRnIv6cR5T352JEZPSWcUJAb2uK
+         BeE3gWZfBOnna1puuuNK2PfdpR9DBZYpDa3iKotH8oUXUrXK8i7J1nSBg4XZ94ps4g+5
+         VZPcXQCVCpYXdT5rzX/aVtUJL0qrNZrRuHzzrtETfT4cog6+WP22z2GMLH89W1A7gyS0
+         m2WQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205379; x=1796810179;
+        d=1e100.net; s=20260707; t=1796205449; x=1796810249;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xUJvNuw0Nz9tdh3jOfDwd24yd18cl8wo3hvvCwgyTaQ=;
-        b=VvJ1OACzELzKje3BaIOV2OHd0mhTskZkHcChDPzfx0MzGkZnTdg5vFGI8b7IXoNnVM
-         W6DxLZ7hS1VLcw1KvuJTgB2YtPjNmPjl7uSXsNAV/lIahMVsrLIfNc5DBYGKrUVunQBR
-         ty6utXVOHLHJmga5yixugvtgkpd2FSJvPZAaX3zuZQxKGcKmEpkA1O+B03jwkWgiUCyA
-         oRM1GmTKCmZ2vF5z9v+Bp92M4APD0xWuHamJTDWi68YLI1TrN59C65B3lyXd7cq4RA3g
-         a4OA2BhCBxEFF3co/7XBbk+j7QAJVdXcliDN9cpbHHJ6MGGmr42Af7+o2qaXtCP1cecE
-         qRVw==
-X-Gm-Message-State: APuU4Z/qBUNfkzBZn/uTuNlrpJ6mwzEttzQfEx5RwW++O9gkWcw/ddfA
-	nJ3zu5He2uTuTqGHqZxy7VMPfUUSB9E6odv65TTBkOP3EwdBBEa40+7fOcJeNbIU
-X-Gm-Gg: AZFdTZdc3AxK8e9I0DU3LDP3vKXbbtvWJykFcGepHrsCub9vCoL2LRuey26kyJzRS+t
-	FJIAnqeFoZ8hHg+R0ajJF0IYXFRDDgL0TZUht2FMsQ4thH04Q335x6AW2nOhvrYbLIZdo/BppA8
-	QTavRVr64+61Z7ozRAfGmnSmS7ychSNl8HITi7ivXyfEBIxexWFzzLfbOGHUTwc/J4XqGFKAGxN
-	zTFuFN9x7Z7qPHUjRZmwHt4FO0nD6f04dOFCwcgrSPLvJy3U1MUwq88Sy/vC8U+OCUXE6HXDLHB
-	oZv0ChWXzjBET809GpnPuc9wtfrihVui0aXVQKF2FlxsQwoS8IgrrrcZR5iKDQteZiLi9aevWWL
-	KUdXEBjhCUOKiVpHBrtvNQMuzTgsR30Eiup6z4SmCj+wFPo30/QUfnXaZ2uUGpR/fSvLrEbUVm1
-	wQJFmu7bpSY7p7GSL/T3GYH5Bka3zOegEIS246c/P1n06unDmNaYVyDW2E1kTW2TNWXnwQAHZ2z
-	RWnZAHtRWeObfRKXwDJK+H8JlEfGLg3DcA5cweoWFFXbMYl8wQtLU5kH8jv/O+iZUX5xMyHW/qO
-	0/ZFM2oi6o5tQWMcJphVGrm2xakq4JRhvkV1TUwp
-X-Received: by 2002:a17:906:9c8a:b0:c41:9228:baef with SMTP id a640c23a62f3a-c513aacec15mr3217672566b.8.1796205379012;
-        Wed, 02 Dec 2026 01:56:19 -0800 (PST)
+        bh=9wxo0E9HnNlIitzOVxCpc4CJ7VjDKJ4gF8LBvwEJRgc=;
+        b=Ntg49Wyy5cD+PLzT+SytxPN0yrsXDjqBoeKbQwPBBSbduhniCpu0UQv2uRQrft+T9G
+         7QUVxERG8RJxa6BgZLTHdkyG8vu8FbkJ9DgeyYFoshmhIQWbqWpfRkd5kGkZZVpe1fUv
+         RMFw0fu3XmMFu391euyC6jz0oZmJyoIjg0HsLXTTvsVL0swkbCgNN0ScSnRdYvIPst5+
+         ZxSzAZ3KCH/dvnSHjG8jp4aytf1T3ZsxTNlUheY8w2aDWqK7DRQLnyC1a0EWiMCogYx5
+         mIwo4Im25/FFcLw+QKhLAxK9c6UnV0ayh+tuNoED9T1Xr3WjFpJEnfCjmPISYI7PEvmv
+         wmaQ==
+X-Gm-Message-State: APuU4Z8O/cWBbzlZPIS8r6YiDC3nI8GFScQjAd1prOe2149YjbUlctF2
+	k1tHu70J+6yOsVglRwhCVW6jE910DNyrasQZRJInF6dHp4xCUR/dXlIv78a+c8SB
+X-Gm-Gg: AZFdTZdEbnbCdaw6R3fu3Zl78vF2G7KIpRiAfI3Rm0E/YuV7/RkySF78LnnIeYmglZd
+	Mjs7VuizHITZw87toiFfZGYTxN2HygsEG7GUmch9JtEwjb/GUPssvcd/avX+zhEZD2FMkWpqUC9
+	CjAEQh3MuW1pyCPVM6mTkV/Paxt7cqLbtBbet6llsuo3tl7WuE97Q7hA0JS8nxjEyZ54Z1wC9Jp
+	DFhcdiTULOFyTw76UZAVKqUXLHa4dCysDmNpW0Z/9SjGPDs5emPV/HwSPL8g/+iqNeH5AnNH9ec
+	TeHH55M5w2C7IQ1hYzliaXEfThbLxzJ5Y4m66zy+DEwkw3nXtB21TE6xw1JVdc/slYgXNmj9StU
+	yTzQQFUlojHKDtApBZD0XFdYb+QXh1APh6T0FGVdT+BT4+9kv8EgcLn5o97m5cvBhOLbtL//6ue
+	+33tuDg2jMNJ8dpmgmdITAV0ajMbaZoMhjFcRW2Ijd+1/y/Rj0dTNq7LgTNQEIHdzSFLG9wjY39
+	DF/Ja3jM/JO/DwUmoN8lGOgaO+bJgdpMfe69Dhk/ue/mPecB7y3Y4WeMkvTL1n0oLvuXo5yuQQh
+	G/0WgFAGy/Tv6vx8Djlr34HTnaSim40UVagu5s+p
+X-Received: by 2002:a17:907:84e:b0:c51:f8f6:42d1 with SMTP id a640c23a62f3a-c51f8f64346mr972676966b.17.1796205448834;
+        Wed, 02 Dec 2026 01:57:28 -0800 (PST)
 Received: from kordpc.lan ([2a13:e746:396c:c600::8f9])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afdee82sm1186142766b.66.2026.12.02.01.56.18
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afed51asm1305046966b.76.2026.12.02.01.57.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:56:18 -0800 (PST)
+        Wed, 02 Dec 2026 01:57:28 -0800 (PST)
 From: Kordian Chmielewski <kudzo51@gmail.com>
 To: netdev@vger.kernel.org
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
 	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 0/2] net: bcm4908_enet: RX buffer fixes
-Date: Wed,  2 Dec 2026 10:56:09 +0100
-Message-ID: <20261202095611.156840-1-kudzo51@gmail.com>
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH net] net: dsa: bcm_sf2: raise BCM4908 egress queue flow control thresholds
+Date: Wed,  2 Dec 2026 10:57:25 +0100
+Message-ID: <20261202095725.157121-1-kudzo51@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -102,49 +102,157 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two follow-ups to the TX ring series that is now in net [1]. Both are
-about RX buffers, and Sashiko's reviews of that series pointed out both.
+bcm_sf2_port_setup() writes a pause threshold of 32 pages to
+CORE_TXQ_THD_PAUSE_QN_PORT(port). On the BCM4908 switch these registers
+of flow control page 0x0B hold per egress queue thresholds that all ports
+share, so the write for each user port lands on the queue with the same
+number. On a TP-Link Archer AX6000 v1, whose user ports are 0-3 and 7,
+the switch reads back 32 pages for queues 0-3 and 7, and queue 0 carries
+the traffic to the CPU. The frames that the CPU sends are accounted in
+another set of thresholds, page 0x0D, which the driver does not touch
+(pause thresholds of 199-255 pages there).
 
-Patch 1 keeps the old buffer in its slot when the RX refill fails, so
-that a failed allocation drops one frame instead of leaving the slot
-without a buffer.
+The switch runs in TX based flow control mode (PAUSE_DROP_CTRL, page
+0x0A register 0x1C, reads 0x0fd9), and the WAN port, whose link came up
+with flow control off, loses frames at ingress once their egress queue
+is over its pause threshold. Measured on that router with iperf3, with
+the thresholds changed at run time:
 
-Patch 2 makes stop() leave the RX buffers to the DMA when the RX channel
-does not stop in time, as that series did for the TX buffers. It also
-waits for the channel with read_poll_timeout(), because the 2 ms
-deadline in jiffies can pass after a single read at HZ=100 or 250.
+- a 2.5G host on the WAN port sending to the router, 4 TCP streams for
+  15 s: queue 0 peaked at 40 pages and the router received 1386 Mbit/s.
+  With the thresholds below, queue 0 peaked at 802 pages and the router
+  received 1877 and 1876 Mbit/s in two runs, with about as many TCP
+  retransmissions as before (15016 and 14177, against 16921). With only
+  queue 0 changed, pause levels of 199 and 400 pages gave 1824 to 1871
+  Mbit/s and levels from 700 to 1000 pages all gave 1875 to 1877 Mbit/s,
+  while a hysteresis far below the pause level multiplied the
+  retransmissions (35474 at 1000/500 pages, 10164 at 1000/968).
 
-Tested on an Archer AX6000 with OpenWrt and Linux 6.18.55, with the LAN
-going through this driver, whose code differs from net with this series
-only in one tree-wide change, two test-only module parameters and two
-comments. TX and RX ran at line rate (941 Mbit/s TCP). With every 50th
-RX buffer allocation made to fail, RX averaged 787 Mbit/s over 30 s and
-dropped 41579 of 2079029 frames (2.0%), with no errors in the counters
-or in the kernel log. With the RX stop made to report a timeout after
-the channel had stopped, each of 45 down/up cycles of the conduit
-logged the "Timeout waiting for DMA RX stop" warning once. Five of them
-were made while the router was receiving at line rate, and RX came back
-after each. 45 cycles without that parameter did not log it. I have not
-seen the RX channel time out for real, and the parameter does not make
-the DMA keep writing.
+- a Wi-Fi client sending through the router to a host on a 1G LAN port,
+  4 TCP streams for 15 s: with page 0x0D at its defaults, the busiest
+  queues of that port peaked within 5 pages of their page 0x0D pause
+  thresholds and the host received 377 and 540 Mbit/s in two runs. With
+  page 0x0D at 800 pages, those queues went up to 804 pages and the host
+  received 668 to 725 Mbit/s in four runs.
 
-Fixes for some other points from those reviews will follow separately:
-open() ignores a failure to fill the RX ring and calls napi_alloc_frag()
-outside NAPI, the driver does not work without its optional TX
-interrupt, and a TX completion can still be missed.
+The router ran OpenWrt with Linux 6.12 and changes that are not in
+mainline: for the WAN port, the 2.5G PHY behind it and the SerDes
+between them, for the Wi-Fi chip, and for bcm4908_enet, among them
+earlier versions of most of its fixes now in net.
 
-[1] https://lore.kernel.org/netdev/20261113235847.517308-1-kudzo51@gmail.com/
+On BCM4908, skip the 32-page write and program both pages: every egress
+queue pauses at 800 pages and all queues together at 1300, below the
+total drop thresholds of 1423-1527 pages, and each resumes 32 pages
+lower. The drop thresholds keep their defaults.
 
-Kordian Chmielewski (2):
-  net: bcm4908_enet: keep the RX buffer when the refill fails
-  net: bcm4908_enet: keep the RX buffers when the RX channel does not
-    stop
+Fixes: 73b7a6047971 ("net: dsa: bcm_sf2: support BCM4908's integrated switch")
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+---
+Tested again on an Archer AX6000 v1 with OpenWrt, Linux 6.18.55 and
+this version of the patch, with a device tree that has no WAN port and
+no Wi-Fi yet, so the runs above could not be repeated: after boot the
+switch reads back 800/768 pages for every queue and 1300/1268 for the
+totals on both pages, with the drop thresholds at their defaults, and
+TCP between the router and a host on a 1G LAN port ran at 941 Mbit/s in
+both directions.
 
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 114 +++++++++++++------
- 1 file changed, 81 insertions(+), 33 deletions(-)
+ drivers/net/dsa/bcm_sf2.c      | 44 ++++++++++++++++++++++++++++++++--
+ drivers/net/dsa/bcm_sf2_regs.h | 11 +++++++++
+ 2 files changed, 53 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
+index cbaa5de9b107..f8b7d2b9ee7e 100644
+--- a/drivers/net/dsa/bcm_sf2.c
++++ b/drivers/net/dsa/bcm_sf2.c
+@@ -330,8 +330,11 @@ static int bcm_sf2_port_setup(struct dsa_switch *ds, int port,
+ 	if (port == priv->moca_port)
+ 		bcm_sf2_port_intr_enable(priv, port);
+ 
+-	/* Set per-queue pause threshold to 32 */
+-	core_writel(priv, 32, CORE_TXQ_THD_PAUSE_QN_PORT(port));
++	/* Set per-queue pause threshold to 32, except on BCM4908: see
++	 * bcm_sf2_4908_txq_thresholds()
++	 */
++	if (priv->type != BCM4908_DEVICE_ID)
++		core_writel(priv, 32, CORE_TXQ_THD_PAUSE_QN_PORT(port));
+ 
+ 	/* Set ACB threshold to 24 */
+ 	for (i = 0; i < SF2_NUM_EGRESS_QUEUES; i++) {
+@@ -947,6 +950,41 @@ static void bcm_sf2_enable_acb(struct dsa_switch *ds)
+ 	acb_writel(priv, reg, ACB_CONTROL);
+ }
+ 
++/* On BCM4908 the flow control thresholds are per egress queue and shared by
++ * all ports, in sets chosen by where a frame enters the switch: page 0x0B for
++ * the frames received on the user ports and page 0x0D for the frames sent by
++ * the CPU on port 8 (IMP0). A queue over its pause threshold drops what a port
++ * without flow control sends to it, and the 32 pages that
++ * bcm_sf2_port_setup() writes on other switches would land on the page 0x0B
++ * queues numbered like the user ports, queue 0 among them, which carries the
++ * traffic to the CPU. Pause each queue at 800 pages and all of them together
++ * at 1300, and resume 32 pages below each level. The drop thresholds keep
++ * their defaults.
++ */
++#define BCM4908_TXQ_PAUSE_THD	800
++#define BCM4908_TXQ_HYST_THD	(BCM4908_TXQ_PAUSE_THD - 32)
++#define BCM4908_TOTAL_PAUSE_THD	1300
++#define BCM4908_TOTAL_HYST_THD	(BCM4908_TOTAL_PAUSE_THD - 32)
++
++static void bcm_sf2_4908_txq_thresholds(struct bcm_sf2_priv *priv)
++{
++	static const u32 pages[] = { CORE_FC_LAN_TXQ, CORE_FC_IMP0_TXQ };
++	unsigned int i, q;
++
++	for (i = 0; i < ARRAY_SIZE(pages); i++) {
++		for (q = 0; q < SF2_NUM_EGRESS_QUEUES; q++) {
++			core_writel(priv, BCM4908_TXQ_PAUSE_THD,
++				    pages[i] + FC_TXQ_THD_PAUSE(q));
++			core_writel(priv, BCM4908_TXQ_HYST_THD,
++				    pages[i] + FC_TXQ_THD_HYST(q));
++			core_writel(priv, BCM4908_TOTAL_PAUSE_THD,
++				    pages[i] + FC_TOTAL_THD_PAUSE(q));
++			core_writel(priv, BCM4908_TOTAL_HYST_THD,
++				    pages[i] + FC_TOTAL_THD_HYST(q));
++		}
++	}
++}
++
+ static int bcm_sf2_sw_suspend(struct dsa_switch *ds)
+ {
+ 	struct bcm_sf2_priv *priv = bcm_sf2_to_priv(ds);
+@@ -1078,6 +1116,8 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
+ 
+ 	b53_configure_vlan(ds);
+ 	bcm_sf2_enable_acb(ds);
++	if (priv->type == BCM4908_DEVICE_ID)
++		bcm_sf2_4908_txq_thresholds(priv);
+ 
+ 	ret = b53_enable_mcast_snooping(priv->dev);
+ 	if (ret)
+diff --git a/drivers/net/dsa/bcm_sf2_regs.h b/drivers/net/dsa/bcm_sf2_regs.h
+index da0dedbd6555..27977d0a25cb 100644
+--- a/drivers/net/dsa/bcm_sf2_regs.h
++++ b/drivers/net/dsa/bcm_sf2_regs.h
+@@ -322,6 +322,17 @@ enum bcm_sf2_reg_offs {
+ #define CORE_TXQ_THD_PAUSE_QN_PORT(x)	(CORE_TXQ_THD_PAUSE_QN_PORT_0 + \
+ 					(x) * 0x8)
+ 
++/* Flow control pages with per egress queue thresholds, shared by all ports,
++ * in 256-byte buffer pages: 0x0B for frames received on the user ports, 0x0D
++ * for frames sent by the CPU (IMP0)
++ */
++#define CORE_FC_LAN_TXQ			0x2c00
++#define CORE_FC_IMP0_TXQ		0x3400
++#define  FC_TXQ_THD_HYST(q)		(0x040 + (q) * 0x8)
++#define  FC_TXQ_THD_PAUSE(q)		(0x080 + (q) * 0x8)
++#define  FC_TOTAL_THD_HYST(q)		(0x100 + (q) * 0x8)
++#define  FC_TOTAL_THD_PAUSE(q)		(0x140 + (q) * 0x8)
++
+ #define CORE_DEFAULT_1Q_TAG_P(x)	(0xd040 + ((x) * 8))
+ #define  CFI_SHIFT			12
+ #define  PRI_SHIFT			13
 
-base-commit: 4d67cf2fd2352f130c42494a933ba9158b925c65
+base-commit: 0d39bf81267861742b80d5f1c52e8a63e9ca0ca1
 -- 
 2.56.1
 
