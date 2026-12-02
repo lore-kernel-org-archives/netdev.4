@@ -1,67 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238442;
-	b=wnr4criOVQgXIB/lH3ChhUch1XBe1Icj1vtNhBtVWLsmbKrNPZQ/9ZRal1fo2nl001kA
-	 MSNnSBqgg9ZbGXI+dzGGelrFOzk7qD56hVzF4DeUbpJUGbjmhqFEv2DzPZ+PCye7Y7VmV
-	 R8xyBKbbwVtWZrb/FdAeCMkHmWy8FiLI2Rvrb8LMYiWKxb+ybEfJDglYB/L3ixIMW2fKh
-	 rzi0A9ozA7DLfiZxgqHWivC6em8o0bIErvwby0iH6jcYRm8QR2kYV6Ae6QOtFnDxWY7eZ
-	 omxoK3juFhCur6/DbqRKb1qzvI6N+ZnV+HYZIojkWPo7Q3WsoCE2HJ1GMfdQLrKSB9g==
+	t=1796238744;
+	b=tuag2IlgUSNBD9r1+qNKJdJZ7+qdU5OIJbBeQh1nZGfMtLh7txVTymevFo03bQLbJzgD
+	 L9zgSVrSwqtxuUxgt1oCMC+/wQTL6m0TqcYea5uvK3CX2Yw7W9fNbW/ugWL7uMtdkF7De
+	 OxD1mxmWQEaz5UoHl7857Ov275CuO5octl2d2Ajc/BxY/uNlb/o0ZtxuhozFMjgBqeJQ6
+	 n49FSoDI9ezliQaC7WNOwNO732uhsDb+h2qS3Haq/TNY/ZCURubOHvKpRtC2ODeujaD7D
+	 yvxyQjBoWd1olt66fRYEwouoh/PAtRitLaYdFZ1ZfukhUTZ6hgpXdeZ+eoKp4hjhFqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238442;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gZRqbPUyS18oW8+0ObklEzk1BMsfMF4Riv7odNKgQNc=;
-	b=KztQU30k6isEdXTqSNB676xe1bghRiwEr5NNzJCFrpQzIbMBhw03BGp1Qzd1zO/8wHNt
-	 JtReyUYr7zoBfuE5vLVgvm8sjIbAuDCY22l+7K4Px0hcZocdbcUCJ0LLbYvzaqs1H9HTD
-	 n8hyHMMLxjGsNi1D6GxHXrknSd3DJUFiSR9iYe6sgJuknMRJ8PfM3Sq2Qpl86lrrAiMRT
-	 j8BEsziVFbstJJ3a/CAOZCDwL7gpt7l1tthNwOkxDjJt1+3itu+JUYYDYK4IHcHzJ1gU0
-	 d5tm+REJ2yu7wspY8+dkTnRy7CCp9rS7rZRfupor4Jqnt/pa6Yr7pulJ2eXio3ntZvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238744;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
+	b=QtiQoVuQ6OaEQWt1IgRDBrtC+4/x8vLAVet5IyCfOyEmv80mOqWnQjONlxIHUQGXv4Aj
+	 kK1/Vf9ChiwJ85A9ldqfPeqkIF+Mb6TTcl7e+kS91ab3hc/8dM/VwgSxrYt1yYwr9PSRM
+	 hycacoWFE+1TW9GVgYSxFEnf5oeOS/lNZAopOBoM4Fjc6LeTdFxShILib7Emf8A7MoavN
+	 BOp30/hG0cZ8bDX3bAhLo0bN2l8SL6KrCB1XFXYlA1COGxvSkRXSwDGsPPx2fS14GPQt+
+	 pHF9Wkr4Q+K2103nC/5vGox/1TEtyzbWTbplhYOo8SesD8WRKu0DXP97/eKBqU7VgsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrBS5mpP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUir6t8q;
+	arc=none smtp.remote-ip=74.125.224.135
+Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F705606A33C;
-	Wed,  2 Dec 2026 19:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C072F606A680
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 19:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C072F606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrBS5mpP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673CB1F0089B;
-	Wed,  2 Dec 2026 19:07:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238442;
-	bh=gZRqbPUyS18oW8+0ObklEzk1BMsfMF4Riv7odNKgQNc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KrBS5mpPhUTr1GhRDB6j1oQT+3DEbtnOZurPSSkYzowDflwJ8ZCan1DkLnXJi4X8r
-	 2U436Vm+ZG/yQVnMCL9DuRRSLsErI7ds7/LrC1f/L76HfH6oZW1gKkVyKNtzn6216F
-	 bD7r1SgNAs56cuz/Z6gKHaQ1NWiiuR8s9FOj82pIC3QexBRcOvW1BdUkBy4vNxB1A7
-	 6HSLdD44q1MP622tUp3raaApLpT0i9fj6jqvq3FDI4E6gfg0SDRA/BnlI5OOEHl+8x
-	 FUPW7lqugBwp8PWSjLGznA1Le5jTqv/lNTWQnMBtRYOB/FjfW+ZxFY29tqQoK5MB7P
-	 1jt5DEpPhDYmg==
-Subject: Re: [PATCH net-next v8 7/7] selftests/vsock: test the netns assign
- privilege checks
-From: netdev-bot+sashiko@kernel.org
-To: bobbyeshleman@meta.com
-Cc: sgarzare@redhat.com, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, stefanha@redhat.com, mst@redhat.com,
- jasowangio@gmail.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
- shuah@kernel.org, rdunlap@infradead.org, donald.hunter@gmail.com,
- edumazet@kernel.org, georgezhang@vmware.com, acking@vmware.com,
- dtor@vmware.com, willemb@google.com, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com,
- bobbyeshleman@gmail.com
-Date: Wed, 02 Dec 2026 19:07:19 +0000
-Message-ID: <179623843993.3146.5538433056705278892@kernel.org>
-In-Reply-To: <20261130-vsock-guest-ns-v8-7-5fff852d325b@meta.com>
-References: <20261130-vsock-guest-ns-v8-7-5fff852d325b@meta.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUir6t8q
+Received: by mail-yx2-f7.google.com with SMTP id 956f58d0204a3-67a1a96329cso4681198d50.1
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 11:12:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796238743; x=1796843543; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
+        b=oUir6t8qFQcu3FhLFkgbH+nYrX2Gdp/4A+otJpYTT9wNLf27CdABB3ti+fc/jEHBKn
+         /jFbMCGWeR4Ol8GgyMzhO0FNiuGWiFCHN339ohMiUPSqXlHqkj8Jd1XvUDj0PUId6XEb
+         TYQksoMq8SgWFHZRxwLqnpz8UX8ZONvgg/W0pt4D6QRQquLdZ2Nxni0Y7i0gfKegLx3F
+         rx2Hu9SuB+BMbJKEZWf6sNc3Y946mRABXtGLcKsOfxtQoRsl7jNztF8V9TclU7rwwV6R
+         whD8eHKAIa4XF3j0QY1/3EAAPNmOh7Wx3874DO/gc5f3WMnT+ac2orXiMgX0rEs51C4j
+         ONQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238743; x=1796843543;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
+        b=orfVzYkYLg6jE2ByGaN3sSbsHWs/7Jo87aBD1VpF34m55ecoGjGlgb+KgQd9BxnM0q
+         eYpWyZjusJEmfs0I3B9nz+ijlxxsg2oFgs0B71DMbxbmkgRk8P0HHf6riieiMAmuYsAQ
+         bs7E6kjqXx+JJ0LBWrxATD/tWrhzcNrHD9Y9be4qMhlv/I70AhQwpOvDCV7FU/XqdkWe
+         iv0T0vF4X7wnUS+aSiDF47cJPNELiBIxxrDGC4zWLYNb6hhIV0HaCwN55L5asDZMGRxh
+         mehIzlIeQFENIdoLfytc1IptoR9T19bMxmj5aRyUXAp/y/CbU7EwwgItbkMcQeMs3VVc
+         KSFQ==
+X-Forwarded-Encrypted: i=1; AL+hErEtr5Jl3jkCB1X+gKDnBYxDj40q6zWD6VWLuv+IH0PfvrMKhDj+idqt8NTXQxHa8hTx2moyfOI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+8AqXQ3fLjBK6OFUqJWQp9e5EGjCgh5/M4HCxKKH5gWHapV1PC
+	q9k+6zvsMqgecHhZ1/0UaZs4bvBSsp1NKpQY6VU+HMGTmfbzqAXzdChd
+X-Gm-Gg: AZFdTZcsuojuS521mk0VXQxKNtYkktqHolnmm4KRN4+ZrMtBqSXbHkqLzHvC7OoceeR
+	pgkYmrc/zOUACqA+nq/2dvAxwF8+tzGXkIL0VTHVZPdjHy28FbyBaSqni+MIlQlbMK3enMfyB7F
+	bvY6lXcUKWlQpeTQDeHwAApCfVx+nAk+9pr0r5HgdNIqqFc9lMQZMNgKYDKwdX4KH4nAC/QX3qb
+	zJX2Wf9mKzDWrLuaL83NqD77y3/otc2VdqsWbBIq5qOl/Y7g1miEx9R/srKSlgNpTBNk7zNK7cn
+	XoYz9g584rRRIG+pdGEYg8PQSG/Q2oPo3g2K/yVP1ns5gF5ZYzIAsIZpSs+00l11KZTybKfvBrn
+	u9nIdl5Nltf7SBzJgMxAhNJpdx+QI190zwEHJvxoCBwivAhk07IjGYcmLH+kncf1Qm+dZGwAzGC
+	pHC9fHHq5yK3VQX/OsqgQz0+uinPvT+IhjUPxo2vO2aHZGVdEhEPkE51mvUky5b4eOlblVk5aVY
+	n++8dFxfD1r4sAtQbQshJoMlZgEJecAIUEXT49M3BggSbhgmAgIB9zvetxJlG+3V5GAwUCU2CLV
+	lk+x6MSC9fqCg5awllK+/4nuZ25vcM+a8Q==
+X-Received: by 2002:a05:690c:9b13:b0:8b3:47fd:a021 with SMTP id 00721157ae682-8b5204dd365mr176033867b3.75.1796238742775;
+        Wed, 02 Dec 2026 11:12:22 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5201ba5absm163240967b3.4.2026.12.02.11.12.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 11:12:22 -0800 (PST)
+Message-ID: <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
+Date: Wed, 2 Dec 2026 14:12:21 -0500
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,119 +92,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+To: Chuck Lever <cel@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ Hannes Reinecke <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
+ linux-nvme@lists.infradead.org, Alistair Francis <alistair.francis@wdc.com>,
+ Martin Belanger <martin.belanger@dell.com>,
+ Daniel Pereira <danielmaraboo@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+ <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hi Chuck,
 
-Low priority / nit picks for your consideration:
+On 12/2/26 13:51, Chuck Lever wrote:
+> Do you have a long-term plan for KeyUpdate for hardware offload?
 
-- [Low] In check_assign_g2h_eperm()
-  (tools/testing/selftests/vsock/vmtest.sh), if the assign unexpectedly…
-- [Low] check_assign_g2h_eperm() counts a run as PASS if the substring
-  "Operation not permitted" appears anywhere in the combined stdout and…
+Not yet. Today the device path supports only TLS 1.2
+(tls_set_device_offload() rejects other versions), so a TLS 1.3
+socket always uses the software path. KeyUpdate in hardware needs TLS
+1.3 offload first. This does not affect the proposal: it works on the
+software path today.
 
---
+The proposal keeps the door open. net/handshake does not depend on
+the record layer: it derives the next key and asks kTLS to install it
+at a record boundary. For a device, kTLS would pass that key to the
+driver instead of calling tls_set_sw_offload(). This needs a new
+driver operation. I have not looked at what the NICs support.
 
-selftests/vsock: test the netns assign privilege checks
+> The only concern is about dealing with mismatched tlshd and kernel
+> versions with regard to KeyUpdate support.
 
-This patch adds two vsock selftests. Both check that
-VSOCK_CMD_DEV_NETNS_SET is refused in two cases: when CAP_NET_ADMIN has
-been dropped from the bounding set, and when the caller holds
-CAP_NET_ADMIN only in an unprivileged user namespace. It also enables
-CONFIG_USER_NS in the selftest config and makes setpriv a dependency of
-these two tests.
+The prototype handles both cases:
 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index c771d0cb9268a..248a4c6900f1e 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
+- New tlshd, old kernel: tlshd checks the DONE policy of the kernel.
+  If the new attributes are missing, it does not send the secrets.
+- Old tlshd, new kernel: DONE has no secrets. net/handshake does not
+  register with kTLS, and the socket behaves as today.
 
-[ ... ]
+I will coordinate the attribute numbers with you. Attribute 4 stays
+reserved for your DONE_TAG.
 
-> @@ -1951,6 +1970,44 @@ test_ns_guest_assign_g2h_netns_pins_ns_ok() {
->  	return "${KSFT_PASS}"
->  }
->  
-> +check_assign_g2h_eperm() {
-> +	local wrapper=$1
-> +	local out
-> +
-> +	if out=$(vm_ssh "init_ns" -- "${wrapper}" python3 /root/ynl/cli.py \
-> +		--no-schema --spec /root/ynl/vsock.yaml \
-> +		--do dev-netns-set 2>&1); then
-> +		log_host "assign unexpectedly succeeded under '${wrapper}'"
-> +		return "${KSFT_FAIL}"
-
-[Severity: Low]
-If the assign unexpectedly succeeds, should this path call vm_reset_g2h()
-before returning?
-
-The request has neither a netns-fd nor a netns-pid attribute. In that
-case vsock_nl_dev_netns_set_doit() uses the caller's netns:
-
-net/vmw_vsock/af_vsock.c:vsock_nl_dev_netns_set_doit() {
-    ...
-	else
-		net = get_net(genl_info_net(info));
-    ...
-}
-
-Under the "unshare -n ..." and "... unshare -Urn" wrappers, the caller's
-netns is a temporary one. If the privilege check ever regresses, the
-guest's g2h device would move into a namespace that goes away when the
-wrapper exits. test_ns_guest_assign_g2h_netns_pins_ns_ok shows that the
-device keeps such a namespace alive until it is reassigned.
-
-Both new tests are in USE_SHARED_VM. Any later shared-VM test that
-expects the device to be in init_net would then fail for an unrelated
-reason.
-
-The other ns_guest_assign_* tests call vm_reset_g2h on their failure
-paths. Could this helper do the same?
-
-> +	fi
-> +
-> +	if [[ "${out}" != *"Operation not permitted"* ]]; then
-> +		log_host "no EPERM under '${wrapper}': [${out}]"
-> +		return "${KSFT_FAIL}"
-> +	fi
-
-[Severity: Low]
-Can this match give a false pass? The output is the merged stdout and
-stderr of the whole wrapper chain. If unshare or setpriv fails with
-EPERM, it prints something like:
-
-    unshare: unshare failed: Operation not permitted
-
-That text passes the substring check, even though cli.py never ran and
-no VSOCK_CMD_DEV_NETNS_SET request reached the kernel.
-
-test_ns_guest_assign_g2h_netns_unpriv_user_ns_fails guards against this
-by running the wrapper with "true" first:
-
-	if ! vm_ssh "init_ns" -- "${unpriv} unshare -Urn true"; then
-
-test_ns_guest_assign_g2h_netns_no_cap_net_admin_fails has no such probe.
-If "unshare -n" or "setpriv --bounding-set=-net_admin" fails in the guest
-(for example because of an LSM or seccomp policy), the test would
-report a pass for the CAP_NET_ADMIN check.
-
-When the kernel rejects the request, cli.py prints the NlError string,
-which starts with "Netlink error: " (see NlError.__str__() in
-tools/net/ynl/pyynl/lib/ynl.py). Would matching on that prefix, or adding
-the same "true" probe, tie the check to the kernel's GENL_ADMIN_PERM
-rejection?
-
-> +
-> +	return "${KSFT_PASS}"
-> +}
-> +
-> +test_ns_guest_assign_g2h_netns_no_cap_net_admin_fails() {
-> +	check_assign_g2h_eperm "unshare -n setpriv --bounding-set=-net_admin"
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-vsock-guest-ns-v8-0-5fff852d325b%40meta.com
+Martin
