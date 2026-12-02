@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796184161;
-	b=yYA2k5Yde1aKk2DpQuoULTgP2az2zacIZi9u0X7XBedNl+cM649VOoLwOh/WEZYo+uKS
-	 c7XLbqSpDry+6+a7iVaoFWt2qQnbHnSMKgFkA4qIgtktMYQGRpSuKk/ymHkangKLWupJ5
-	 xf5r+f4j5peUy4ZZtwTvkO/S1cRLjhACjUddGH+gKgo8Gzf25I+/eolBGu1jFWrckQxOB
-	 AsUK4N9YlcE8bp888+tVTqxwuOizcYRld+q+A55X0rhX8cM8lulnZqeBhsSihM70A7atJ
-	 3QDzW5jbeECYGwgv9h3vvat7LFW6fr6vfzPvxK8AmUY4X/Qfu4O/6iTQDortDzixnwA==
+	t=1796184268;
+	b=H8voON+XNmEc4JyBU3P5pomZ05hVvOF13A6lTbgMmBIcUy+rPjMR80SJ46MTEMvbiUOR
+	 RcbGtsqJYzrzJYE9eQGYvzUp0GJk/bYaxXJydoWi3LHGJfM8pDS5flQ0oV0lbLwK4pGoy
+	 luZfUIrH1Ald/L+8LTsU2GuUhiEASAUP2BapSBe3ijtqB6MbBe1huEKTNyjIpwvrtTkWv
+	 DKm0u9K/bRJSKjzVZrhENRqAXB7hijuucXC6O5Fprk6of2T/wygvtdKNT9Yqt43qY0xYt
+	 hF7ujcQUIbisdVTN0pbHyBA0MkCrOaFeVOFrJMsiOduILd98A4HPFKZ/rLuDvoCtMBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796184161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796184268;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=4cmPYuJUirBNHR1mgH/ZkDLVTYnFNl749PlvGCjXSIc=;
-	b=5lFQ6go2kVcEVOwjMe6TMEvi7L4S6fp7VN46hUChnyYdZbcFZsEIOm6633luWcQum9+7
-	 6oIFMVH226L/e/dvycQrcwFGrodaRFTD032AsqHJFku4mnbVK1w1yvU+86wWl2Pvp2goE
-	 cnZzxyaK1959hm9wQfAlswCpmU6VfWUFDE/hoZ8A19x7wmNIc+htJkkxznWuoD+PvXHLm
-	 apY29VwhdTv1keWYoYidjFfZwLV/dt8XjOChzli2upA+VMtW7UoW4XYRkDMHQDznIZ2vU
-	 QE5tX0aGJtrDy5ogNYn06tMJOdqI5JIHUFwsK4DPjtExUz2Sdn3nW3XukkfmrOtn4kQ==
+	bh=mdHW4f5NgxpnjtBWatXjUzJ0ZkD4ubU4jCLki6VjsXo=;
+	b=pD/V8QyFgBmFwEseqAMj2c07k70oloHis2UXKtoVltiSj/5gePNWUTtiMw8Js388PfZ7
+	 PgppL52e/TqIEYtDf8/maiKigbrLLo/UAmKkpMakis7qvvdbPVecGntvPc24U+5S623Xb
+	 ZjO/NKqymtIX5S3W2LL1yogUW6trFlfr5GnyRE1ae4hVBK3RHq2H6hRerG4+J1yS3m0vg
+	 MxCy+28wLpvW7VpOmpOZx4iLOCyLfwNPzxJWL2MlGRavguv/Qph1NZC0jwKNjmeX/jLQc
+	 HJyJ570wr5Rw+p5Pf61VflH3CICbryjruOZwBoxfNFIcyw2DIkYDF45d3XzBYnMA4xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c+FKXiPN;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZJ9Cm61r;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D5E606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 04:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06D5E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF372606A323
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 04:04:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF372606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c+FKXiPN
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-920ff6971a1so115382446d6.1
-        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 20:02:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZJ9Cm61r
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92104826f9bso226676826d6.1
+        for <netdev@vger.kernel.org>; Tue, 01 Dec 2026 20:04:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796184160; x=1796788960; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796184267; x=1796789067; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4cmPYuJUirBNHR1mgH/ZkDLVTYnFNl749PlvGCjXSIc=;
-        b=c+FKXiPNoYLbuStZGQ5WQ1GKTwb9rCp+HReugNbS62n2vLDw323fu3fxNuO51zPa6l
-         g5irzGiA2ZRyDB7Q7nYlJrto0bOIJYt+sr/dWTq22MnWw9g/282jzrMN9TbOUaa8XwqV
-         H1QpvqB+h4Ao+ecdNOBGhMdnnUn84RYgMIHvhUs4HRTq8akX4QCWZoKFqd/xFNwcTyum
-         Kt4cly4nkPMH19iZG31re0c0cp3RAzaAgNTFmgFQlSJ4JP9naQ3SOBOJ+vtFXP1dfYmC
-         0C3Gvi+pm8QX5dpYUTxYF/r7ozUe49ttfBU840gGKJ7hKNcc8TjwFJ5e92LKffrW/HN1
-         cRvQ==
+        bh=mdHW4f5NgxpnjtBWatXjUzJ0ZkD4ubU4jCLki6VjsXo=;
+        b=ZJ9Cm61rVPZe2hWOyiCKWhKRt8IKpSMCyqcVh7OzCpSx5/JacHGkklZ+2nHsfdlDFB
+         dEz1mWqYdXWueNOnjZhOuH9NrvhIDT+oDnIiixz6p0ZiMic8RpRi23Zgvn/2tDCAOREZ
+         i+r1dP3Yeguojh9GXqTczhYvnbmTF6bkshOAK3r4sZIhKFjh+LC/Raddw2yHvTRNlE2S
+         TXHhVjq5PNRaD4ndWm6reupX4jZWuBUBEngbKxiW68MjAO7Wok+4yTmLkBBt5kE+saG8
+         0jDSZw4HngEKgaOjKupKk6cgIRFQ3Lf7hl595BCU82WUo1QYDG2xHXTvYIUXlrsHHdDy
+         79Eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796184160; x=1796788960;
+        d=1e100.net; s=20260707; t=1796184267; x=1796789067;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4cmPYuJUirBNHR1mgH/ZkDLVTYnFNl749PlvGCjXSIc=;
-        b=YaG7U7ms7P9eMvi9KsV8jFkAnhqObvq4ZITA61bkS3F5y+IJNFnoNZLGbatUfB187U
-         x+B1jPuJeCFGkuo+vMne8XNdBI1BE76KqjXEgiGEyJ7Mqkhk20Xfb/xMYRPNqFUMik4e
-         T16dPqW6AJcIsV/wWqu9RD/BBvf5HKDJNMRnRVOks3wyL/HMXkQnx3+GC7yhu6kO6/Hr
-         WGIbFl/buqBcKzWJCjcBxYr3rzFW6UezUTrXtkgsNE4lD5b/OhxFrajYIUOLFW9aAScG
-         N0VptlwlnPs0D36CWIZj3e3Kp3mIQCM0N6dhVEmFk8sr4sd2qiKC0TnJoQWtVZPK0Viy
-         knzA==
-X-Forwarded-Encrypted: i=1; AL+hErH2wDfMmEkdtrRD3zVOmbifuH2jgfFRuBQ3X1bAn9RjouzyL9c52+9aCcnJzVDUOab9h94eSE4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Plc7GPjqgCTY5Ya2WfAZ+8rcaN5WQGDqVlMId+wywM2Mz+1kY
-	ey/kajPKwifI9J72799zppGPawCrd36TZyb/Aq5if9i1r2NMMKVCThYS+iQrmPt3m3GssKykvXP
-	jSv0wH2Ufjg==
-X-Received: from qvnq6.prod.google.com ([2002:a0c:fa06:0:b0:91c:c6b9:8fb0])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5ae1:0:b0:921:55b1:8b37
- with SMTP id 6a1803df08f44-92155b19119mr624535266d6.11.1796184159174; Tue, 01
- Dec 2026 20:02:39 -0800 (PST)
-Date: Tue, 01 Dec 2026 23:02:38 -0500
-In-Reply-To: <20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com>
+        bh=mdHW4f5NgxpnjtBWatXjUzJ0ZkD4ubU4jCLki6VjsXo=;
+        b=CUJiLfBGPhP5dsbf9Dpc3e+HvIj0vDQU2of26hLnp5axiKgmXfTJSEtVwliTSvsrhW
+         uoyuVsq+OXV/j/xD7zaqAig3vjfPprf3ka/elY47W4JzBrqXagoZjRO5K4GDtl5/Qac4
+         hHu2VKZGiBg0QjmU+8LgN2oNNJM+gnOy8lmNEoM2KIh+LR0h5F4FSjf+70ezxagsUDcU
+         7rfLQSFsgoHElgzkYEEDzTUG3CwiXXfX443V/59VdW2ZHS1t/wL6MdBH+rS6K03WWkER
+         mG2qWhsgFJbjL1OIukDGin45QnOfwGof1eYule24lPcFmA1duo1Ve1MzLVmdcIwlieQR
+         /qFA==
+X-Forwarded-Encrypted: i=1; AL+hErEBrgZx/CVddpZU06RdaWn+33uanbwnZd6LG6g+TnEyJTW58ShXaikkZqhX3hi8D+r7htpPj7U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/huiMEI9JVinWWU47qRofD+hjKAMDdRweZXu9uuhYFb0hQ0Ve6
+	oFSBEECcugOzFQ5jEOsLl/xi9HQrFkWKX2AzYvBbtgx495a0rYQq+qaNhQcnz/A+oEQ/ZHG1OKb
+	Cv7gSK9BXOA==
+X-Received: from qvoa16.prod.google.com ([2002:a0c:e910:0:b0:921:b816:cc0b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4f01:b0:91e:9b7a:7f12
+ with SMTP id 6a1803df08f44-92134abd48fmr574211316d6.9.1796184266634; Tue, 01
+ Dec 2026 20:04:26 -0800 (PST)
+Date: Tue, 01 Dec 2026 23:04:26 -0500
+In-Reply-To: <20261126082257.46411-1-ljp1205831794@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,76 +78,51 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com>
-Message-ID: <willemb.218976a7774bf@google.com>
-Subject: Re: [PATCH net-next v2 0/3] net: stmmac: support ethtool rx-all on sun8i
+References: <20261126082257.46411-1-ljp1205831794@gmail.com>
+Message-ID: <willemb.375bf3e63cc@google.com>
+Subject: Re: [PATCH net v3] bonding: unbind 802.3ad slaves on enslave failure
 From: willemb@google.com
-To: James Hilliard <james.hilliard1@gmail.com>, netdev@vger.kernel.org, 
-	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>
-Cc: Jakub Kicinski <kuba@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	James Hilliard <james.hilliard1@gmail.com>
+To: Lin Jiapeng <ljp1205831794@gmail.com>, jv@jvosburgh.net, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	sfeldma@cumulusnetworks.com, netdev@vger.kernel.org
+Cc: Lin Jiapeng <jiapenglin@tencent.com>, TencentOS Corvus AI <corvus@tencent.com>
 Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-James Hilliard wrote:
-> On H616 the PHY can count a bad-FCS frame even when it does not appear
-> in a packet capture. Enabling rx-all lets a capture see the complete
-> errored frames the MAC can forward. On this hardware, a 64-byte frame
-> with a bad FCS reaches DMA, but a 63-byte one does not, even with runt
-> forwarding enabled. Both lengths include the FCS.
+Lin Jiapeng wrote:
+> From: Lin Jiapeng <jiapenglin@tencent.com>
 
-> Add the common stmmac receive and feature-handling paths, then
-> enable them for sun8i. This feature was previously posted alongside the
-> checksum fix and is now separate following Maxime's review [0].
+> The 802.3ad enslave path binds a slave's port before the slave is
+> published in the bond's lower list. The periodic state machine can
+> select the port and attach it to a LAG while enslavement is still in
+> progress, including while NETDEV_CHANGEUPPER notifiers are running.
 
-> [0]  
-> https://lore.kernel.org/r/a91278be-9c14-4769-81f1-38497c38c47b@bootlin.com/
+> If enslavement fails, rollback can free ad_slave_info without unbinding
+> its port and leave later LAG processing with a dangling pointer. This
+> affects both a failed upper-link notification and later failures such
+> as bond_sysfs_slave_add(). A test-only kretprobe forces the latter to
+> return -ENOMEM, after which KASAN reports:
+>       BUG: KASAN: slab-use-after-free in  
+> ad_agg_selection_logic+0x1a0d/0x1fa0
+>       Read of size 1 by task kworker/u16:0/13
+>       Freed by task 110:
+>         kfree
+>         slave_kobj_release
+>         kobject_put
+>         bond_enslave
 
-> Assisted-by: Codex:gpt-6.2-astra
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> Bind the port only after bond_master_upper_dev_link() has succeeded, so
+> an upper-link failure never binds anything and cannot race with the
+> state machine on a port the notifier rollback has already unlisted.
+> On failures after publication, drain the RX handler, unbind while the
+> slave is still listed, then unlink, re-evaluate the carrier the way
+> __bond_release_one() does, and rebuild the slave array after aggregator
+> changes. Earlier unpublished failures keep their previous behaviour.
 
-> ---
-> Changes in v2:
-> - Drop the RX_CTL1 lock and leave DMA start, stop and mode setup  
-> unchanged.
-> - Align the EMAC_RX_MD definition in a separate patch, as Andrew  
-> requested.
-> - Apply rx-all alongside the other receive filters, independently of RX  
-> checksum reporting.
-> - Link to v1:  
-> https://patch.msgid.link/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com
+> Fixes: 07699f9a7c8d ("bonding: add sysfs /slave dir for bond slave  
+> devices.")
+> Reported-by: TencentOS Corvus AI <corvus@tencent.com>
+> Signed-off-by: Lin Jiapeng <jiapenglin@tencent.com>
+> Link:  
+> https://lore.kernel.org/netdev/20261124024319.52145-1-ljp1205831794@gmail.com/
 
-> ---
-> James Hilliard (3):
->        net: stmmac: dwmac-sun8i: align EMAC_RX_MD with tabs
->        net: stmmac: add common RXALL handling
->        net: stmmac: dwmac-sun8i: support ethtool rx-all
-
->   drivers/net/ethernet/stmicro/stmmac/common.h      |  2 +
->   drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 22 ++++++++--
->   drivers/net/ethernet/stmicro/stmmac/hwif.h        |  2 +
->   drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 52  
-> ++++++++++++++++-------
->   4 files changed, 59 insertions(+), 19 deletions(-)
-> ---
-> base-commit: 612848d37e68b858e15815175f1c5e609e09d719
-> base-tree:  
-> git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
-> change-id: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
-> prerequisite-change-id:  
-> 20261119-submit-sun8i-rx-features-v1-9177e8328598:v3
-> prerequisite-patch-id: cfcd83b1605af3856aff1188ef7bdbdbfc19cce0
-
-> Best regards,
-> --
-> James Hilliard <james.hilliard1@gmail.com>
-
-
-Does not apply cleanly. Please rebase this series on current net-next and  
-repost.
-
-pw-bot: cr
+Please rebase v3 on current net and repost.
