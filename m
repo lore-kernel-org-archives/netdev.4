@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201222;
-	b=od5CN2K7KuSkadUUsy9sNwB+EWLZ9vHlEe23tPG5PtJmtggnWJ/31ECcwAzSI65l6U+v
-	 /0c3mkSx5F49Hoc4dFqdIzIygzaP3m4kOC1xrg8GUK0U7KideHLcFyb2nRXSqbRHi4YJr
-	 I+XIR0hxbFm4FTvenxmLDMVJCQ96roqDA64ZZic5OXPqwoxpsxcoOuQZG/2fD796ljJ/v
-	 TnH5hI6gL/O+6w2bhOxhV74oNNriZI3q9DCjU9H9l85cDnApIPQL+OrhDiseW+U5O9g47
-	 rlIugHs5fTpv8SeaJKl+vAPzJhzYj0y35Bv2iHtTuJODbXvhp0oDC3L2xCMs+Q2gJsw==
+	t=1796201229;
+	b=hfxxf/q1f+k4F1f5vHkqaFsWjhUIVsVdZqVey+ZGqLnLmPLinLsspi1MV0tFFFcxhjgM
+	 +NblC78ymT+KssRRin3Mpt5cBkhhofP3fg5ehVEkS/J1a/jU71IT5SexiKX7hAvBl9uA3
+	 j4zQ8Q8+YDTUxUgV2KrmSbpekMyZzVohCx2xcejulxywlb2dbSB9g4bh2mRu/ms7uBqnC
+	 OngHUMo0i5+X0jZeKbK2ZAqEHdDy2PAScapKY0hNq725vFA8c8rVfBWyu12r73YZJwBeb
+	 t7arV5ry3bjZJj1LwO7bFpvYsDCp1my9KbwcPOqVUzW8B7M5b41tbMs8Hj5FpNHdOuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201229;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=XykY06JKK1FKLOcekh/zZjCbAVrZfUU28p9dYL7gGcs=;
-	b=exhtaFgV5WeYBH81tR6k7T3srcRyaQIt2t68o7N13Fhg0PrYs65QoGs71XwVFJI0QflZ
-	 TzyadwkKoFTZQb5Engk/yLtD0vPKLMw1fLGv143BtzTGkr/o5NalaAU/jHF1hz/I+WSSz
-	 v+aAqJ+QhF/bHeFV51Iimh5ywDa6hC/vdii1IJ+7Ti+vVdk65TgUs4cg1rCHVHDXIYY4X
-	 0wGPREhbASREaZKWKL78pOphM5yNx4oZf+G4UQe2HhZVXzpcY4rIbmOY1KGgDKCmMlZua
-	 1EDwitwvqryEoD5AWesT/1Hvnug8R5CmhuIXaf70Du6UHMfjJ7Ix7h/LcxRIE/lL5NA==
+	bh=rh3e0KtP3H9unXzhtwNtdQKV9Qlf/WU4/9Hdcf+h+T0=;
+	b=2ycqEpGe/ULqNvNQAkmMhEqz/DjiPZi34GRkUxN9rjRus8Dr/uQrK7ClJBUZ0ZaEHFVG
+	 mJYOMJSfp9+KN9Bok1JxEKYoAF75dskFr6m0gv3v2qLVS9G5/6yKMW5XEdQVQPS0ORXC9
+	 axehUa3SyLscoty9LOnytEquKeLg25Enrk8KV8pqKDWD+hStBritJDZzFE1bdijrSRcCd
+	 6aL7GpK8pRjNKs1C2D0QmvC7k3YjXS436oXAjgzTMaxkcc4RIUX6jBJWJJuZbSHurl56N
+	 jIx2sq1/HZvI+5ypsMdfh6FfPprA4bMq1rSie9NXWU1e3zPTHJ0yHNX2ohzu7yWpOhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hwKUxeVD;
-	arc=none smtp.remote-ip=91.218.175.235
-Received: from mta0.migadu.com (out-235.mta0.migadu.com [91.218.175.235])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ScscEzJp;
+	arc=none smtp.remote-ip=91.218.175.242
+Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFA6606A689
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EFA6606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4EBE606A691
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 08:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4EBE606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hwKUxeVD
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ScscEzJp
 X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6ELxiAYEUamKrapBQ1KTU0vHrww9jCIOeSkpefy/KCA=;
+DKIM-Signature: a=rsa-sha256; bh=Juc6Kp9ev7GsCm3OYrCyIwuMUBzsmNDOuxJudQuAGh4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796201218; v=1; x=1796806018;
- b=hwKUxeVDVpT9e3dnuFeDHduH/Zf+6ZeNrGZ8TbBgDn9ky6qGWQ/YOpvpSJRx07d2f0sw1P+j
- XSkNntXIU+wzpH8NAcwur0oCV/HGwqSusE2ACgi7no0Sz/eF71LroeXiZfkx+I/Pn5lJuL1n1HN
- 78SSyz4AWUn815SQbHSD2q3Q=
+ t=1796201224; v=1; x=1796806024;
+ b=ScscEzJppbryMvzeO77SfIat8iQL2xPaJyD18L4Zv+xgj7hgzr89tmTvD6A667YW4YVVQEB3
+ TiP5REWZSTp3FVy7CULq/DuX7rAjyilohzyZ+wNCNgfzre7AMFul1FLWqdh62BS41IAtX6QlqNs
+ wA+zcNDnIN3U+IuRN+Qj1ZD4=
 X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 2f6890a69b724348;
-	Wed, 02 Dec 2026 08:46:58 +0000
-X-Mizu-Trace-ID: 2f6890a69b724348
+Received: by mta12.migadu.com with ESMTPS id eee71944fdbf0e15;
+	Wed, 02 Dec 2026 08:47:04 +0000
+X-Mizu-Trace-ID: eee71944fdbf0e15
 X-Migadu-Flow: FLOW_OUT
 From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Wed, 02 Dec 2026 16:46:27 +0800
-Subject: [PATCH net-next v6 1/6] seg6: split final End process out of
- flavor processing
+Date: Wed, 02 Dec 2026 16:46:28 +0800
+Subject: [PATCH net-next v6 2/6] seg6: add RFC8986 flavor support for End.X
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-srv6_flavors_endx-v6-1-4e50b828e702@kylinos.cn>
+Message-Id: <20261202-srv6_flavors_endx-v6-2-4e50b828e702@kylinos.cn>
 References: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
 In-Reply-To: <20261202-srv6_flavors_endx-v6-0-4e50b828e702@kylinos.cn>
 To: Andrea Mayer <andrea.mayer@uniroma2.it>, 
@@ -77,71 +76,68 @@ X-Mailer: b4 0.16.0
 
 From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-Move the final End forwarding step out of end_flv8986_core() and return
-success to the caller instead.
+The End.X behavior only advertises NEXT-C-SID and falls back to plain
+input_action_end_x_core() for anything else, so "End.X flavors psp" is
+rejected at present. RFC 8986 defines PSP for End.X as well, and
+end_flv8986_core() already implements the flavor dispatch used by End.
 
-Currently end_flv8986_core() performs both RFC8986 flavor processing and
-final End forwarding by calling input_action_end_finish(). That couples
-flavor handling with the End-specific forwarding path, which makes it
-unable to reuse the same flavor logic for other End variants.
-
-Split the two steps so input_action_end() does:
-  1) end_flv8986_core() for flavor processing
-  2) input_action_end_finish() for final forwarding
-
-This keeps end_flv8986_core() focused on RFC8986/PSP flavor semantics
-and makes it easier to plug the same flavor core into End.X/T later.
+Add SEG6_LOCAL_FLV8986_SUPP_OPS to SEG6_LOCAL_END_X_FLV_SUPP_OPS and
+process flavors in input_action_end_x() the same way input_action_end()
+does. With no flavor configured the behavior is unchanged.
 
 Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
 Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 ---
- net/ipv6/seg6_local.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ net/ipv6/seg6_local.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-index cd93b72a0b22..fc651a83e4b7 100644
+index fc651a83e4b7..6830f7d5e066 100644
 --- a/net/ipv6/seg6_local.c
 +++ b/net/ipv6/seg6_local.c
-@@ -940,6 +940,9 @@ static struct ipv6_sr_hdr *seg6_flv8986_get_srh(struct sk_buff *skb)
+@@ -122,7 +122,8 @@ struct bpf_lwt_prog {
+ 
+ #define SEG6_LOCAL_END_FLV_SUPP_OPS	(SEG6_F_LOCAL_FLV_NEXT_CSID | \
+ 					 SEG6_LOCAL_FLV8986_SUPP_OPS)
+-#define SEG6_LOCAL_END_X_FLV_SUPP_OPS	SEG6_F_LOCAL_FLV_NEXT_CSID
++#define SEG6_LOCAL_END_X_FLV_SUPP_OPS	(SEG6_F_LOCAL_FLV_NEXT_CSID | \
++					 SEG6_LOCAL_FLV8986_SUPP_OPS)
+ 
+ struct seg6_flavors_info {
+ 	/* Flavor operations */
+@@ -939,7 +940,7 @@ static struct ipv6_sr_hdr *seg6_flv8986_get_srh(struct sk_buff *skb)
+ }
  
  /* process the packet on the basis of the RFC8986 flavors set for the given
-  * SRv6 End behavior instance.
-+ *
-+ * Returns with skb freed on failure. On success, the caller must complete
-+ * final processing and forward the packet.
-  */
- static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
- {
-@@ -1000,7 +1003,7 @@ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
- 		goto drop;
- 	}
- 
--	return input_action_end_finish(skb, slwt);
-+	return 0;
- 
- drop:
- 	kfree_skb_reason(skb, reason);
-@@ -1012,6 +1015,7 @@ static int input_action_end(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+- * SRv6 End behavior instance.
++ * SRv6 End, End.X behavior instance.
+  *
+  * Returns with skb freed on failure. On success, the caller must complete
+  * final processing and forward the packet.
+@@ -1041,12 +1042,20 @@ static int input_action_end_x(struct sk_buff *skb, struct seg6_local_lwt *slwt)
  {
  	const struct seg6_flavors_info *finfo = &slwt->flv_info;
  	__u32 fops = finfo->flv_ops;
 +	int ret;
++
++	if (!fops)
++		return input_action_end_x_core(skb, slwt);
  
- 	if (!fops)
- 		return input_action_end_core(skb, slwt);
-@@ -1025,7 +1029,11 @@ static int input_action_end(struct sk_buff *skb, struct seg6_local_lwt *slwt)
- 	 * information extracted from the packet, e.g. presence/absence of SRH,
- 	 * Segment Left = 0, etc.
- 	 */
--	return end_flv8986_core(skb, slwt);
+-	/* check for the presence of NEXT-C-SID since it applies first */
+-	if (seg6_next_csid_enabled(fops))
++	/* NEXT-C-SID is evaluated first, when configured */
++	if (seg6_use_next_csid(skb, finfo))
+ 		return end_x_next_csid_core(skb, slwt);
+ 
+-	return input_action_end_x_core(skb, slwt);
 +	ret = end_flv8986_core(skb, slwt);
 +	if (ret)
 +		return ret;
 +
-+	return input_action_end_finish(skb, slwt);
++	return input_action_end_x_finish(skb, slwt);
  }
  
- /* regular endpoint, and forward to specified nexthop */
+ static int input_action_end_t(struct sk_buff *skb, struct seg6_local_lwt *slwt)
 
 -- 
 2.56.0
