@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796178319;
-	b=hVcGUzo9qd1skMhcGuIZcssz57OrrCxB9bP6Jk/RB+PkMHhjW8iMkDVeC4+rMvzsbSXT
-	 UyngQ9Nq80Z4JPRMbL//BmiMBaSmE9tIfxOGQBlo0O8D+kVbbMeUeUywu2XqYZPjss5XO
-	 7a7krkmUPBesXIo72wLqVXW+e+GxY/3rxv2oY8KFKGEcVklnunT8xkgeJ6C5y6dSG0Eqb
-	 eGIgAwq3rT0YvvVtJF8v+rRPEsaZKM7ddRjqDc7HzWpt68p5f1s/kV2d3P1+BdnCJBVT7
-	 hYLX4gCmL7cnHuDvfpESg0Cayp3KfXKvx6ewAo9tdNa1Ewtrcj/Yu2Ph57RghP8gXww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178319;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mgMqplD0dldZd2LynuVkufRSbdoy90Mk0oBJzv4zrws=;
-	b=MP7xI4WYvQGm9/fRPxFZFysWdqLl6CPVFsFf3kwokOxtkWPyFSUuXfniC9WYhCNv49wr
-	 CUp4MDcbVR0PvX4HrVImR9FuzKz1CSVGo6w65indP3Ofy/RLi3NWnfxuCUUffSbClL/ia
-	 t+WaxiodSFko5uwqxI8RQ6Cdjf1UzrBDU39I3yWDPFXm2xPInEZyD336uEa0al20m2rBj
-	 x5xGaTLwTFNp8ON4Bs3Gne5Q6FGCSKZPNyGMBYt4urQtyOOCSq0K8rCPq69oVfLRJFMm3
-	 s+5YSmlPizJrYA/BdQZBr3ga6QdnHtVEQ+YIHZxsqqGGmtIdtIPYxjjG7470zGOTBvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="i/d/4P3J";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.13
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013013.outbound.protection.outlook.com [40.93.201.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796178962;
+	b=EIhJj4MpwnJ42+UsP9eTi60lY5ytcXfSOqmMhwPf+1F+D9G2xLnmPTesjKI/aLoDLNmc
+	 wz3vvHy2h4b+331c0+mu74+Jf0Ps1DNYPXmwLt0hV/dWfIFL+oNFKSQZNBDxtlQ7xwEN4
+	 BUXHS8iH9oRuPGV5j8vZRXzfZF0isCtP1N0tPzC6fZnqd+OFx+14JK/Ea/vcGJWg02Abq
+	 PV0pej7BBmCCFdIIfZ6X5RQYcB4+dbYpAiT4xk+NcEZNkN1Nzx8l0sHkofwm5/eCQvLFm
+	 ho35sAyZlbfL1ZC1zpJx/dwAJWSDnX7vS2NqT6Xl4lgWLYJCpjsGrxtMcZpxWqykIMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178962;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Content-Type:Mime-Version:
+	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=x6DUj8bXdwReCDGEJcPi9wbRBZ2oEFKBfWGHzUF//kU=;
+	b=fJWe7ltH9QwPZ9iGrHLVhF1kbREKItmjdIxM246spSnYSeSyJCnlfDK/26HLCcKuSC3k
+	 T1D1t2M97ElUfZ3nGCc4geWazgNezXxBpQAnv4EVgNsUw0bzMxigE0eZnbpe7nyGcRP5X
+	 ZeIo1rzOWUKHM3eQh8PWaI7F1PEE2dp8l44jkcnRtJKBHnB9vxYbmUzd+r9UNKEP0OPvh
+	 ISkuaVVL0UKWOe3JLDkqxFAtHCfM3GYM2XXQ3lFmJFOtyfh6Lh2C/fJrVb70pOG664Rx0
+	 uHo2khd/5G9PUq+iVtDkPwQPqZzFTjGuO+h9AUIUJhknDpzqxYKNgAO/2+zcO5LJUSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=net-swift.com;
+	spf=pass smtp.mailfrom=net-swift.com;
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91FA606A33C;
-	Wed,  2 Dec 2026 02:25:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C91FA606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=i/d/4P3J
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sIqdcgvlsvoAERDFmjuD8xJnf0LMymbbYkJNky/bcJwvY1trNMWP8HdxZS9Zc9Y7PZGu7sTn4slcTwq8C5s8P8JX7RZTgt/Gp/aSaxKjqAqIrK9IyZFOlpDXoezY0LdH0sl0SzG3rNhe14S8mFqt67OEvlU8mJBO2SEB2RvSuNpRBm64nTJZfZtRMCYBbjJ3nCtqwDOD8/YwzZ7diWA3RfdBXYat/m4KDRSxbXgzIm/sqAwRER85nBUelZct5bOsTVs9JVB5Uj7wZh5TEh+pEmgDuhdCkts6QSofpievK1d+hHD84Mc6EW21tp7EamGC1A81sSBBTLCcXndb+a1GqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mgMqplD0dldZd2LynuVkufRSbdoy90Mk0oBJzv4zrws=;
- b=TZFXkh7XPFPy96u5/UWklUb0yPaIZQJdYJs9tnd0pMbPQ1yw9mnBDjlvYthxTrIUFr1qRqoQf1mQmFht4bT51Y/E54t48ZXz9VDk4NjkGENjyq19tjzsPfxci6UVRjmC/h0fpFh4ckmI0KboURl6i0F7DuVjwl+8rron1vwkt4Ytm44025DucSBIGSBGYAGIVNHqIhwyAyAcHXp2b+b+35vEma+IJD0QBgOSeva/R2gPnMHjrNiSUGZPeil5Z6rVn9WRiS11izafK7d+/xMGOwH4D2/cKmbIkibfUp1QixZjnM1boSPtJnJvjrVp411/nJjhFPyreirIBlIqSLL+zw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mgMqplD0dldZd2LynuVkufRSbdoy90Mk0oBJzv4zrws=;
- b=i/d/4P3JdyWVifwuRYTQNrRZofXoBza9rxSNc+pMMYGKYbwMOXiUghXSsLgfAQ1gJf3bc/g/F96oXBpXHXWihGqFqOqSS9T2/uRuZCWUnYpeiOSQ1mSjGrmBYlz+wEJv7SRYvwrJMHj0pH4osCQ84HWhCmnR5rJOWbiFmoULC86xvKO8zFjeO+543DTTgoNJ7AODv/J5aLfSSQ7A8ySL/V1/Sf7Hp8KjeBqGWpBJ4LUKGErONoMM8vmL8x8Brg3rTi+LMuI7HLZ6MSW3Hm17/jSrxIcQ+QWwMfg4fvP5/cBcdBG2lgE7X0BmSl+dkP1yRQEV/k6CPwtFyBa/iTsTyw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by CHBPR12MB443627.namprd12.prod.outlook.com
- (2603:10b6:610:36c::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 02:25:15 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
- 02:25:09 +0000
-Message-ID: <9a7e1a14-4616-4374-b1bb-e9507fd40a67@nvidia.com>
-Date: Wed, 2 Dec 2026 10:25:01 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: Re: [PATCH net v3] net/mlx5e: Wait for flow setup outside
- encap_tbl_lock
-To: netdev-bot+sashiko@kernel.org, ziyuzhang201@gmail.com
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, roid@nvidia.com,
- baijiaju1990@gmail.com
-References: <20261130140215.66953-1-ziyuzhang201@gmail.com>
- <179613524627.3146.8229945560228350466@kernel.org>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <179613524627.3146.8229945560228350466@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TP0P295CA0033.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:4::14) To SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE389606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 02:35:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE389606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=net-swift.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=net-swift.com
+X-QQ-mid: esmtpgz15t1796178898t72dc1167
+X-QQ-Originating-IP: vDmyDeJyX6PmGMAsB02LbMeoPAaiRl6F3p/rnQtxRKA=
+Received: from smtpclient.apple ( [122.235.196.55])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 10:34:55 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 7776915537429064931
+EX-QQ-RecipientCnt: 10
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -101,295 +50,284 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|CHBPR12MB443627:EE_
-X-MS-Office365-Filtering-Correlation-Id: 12ef9474-6acc-4f0a-6e95-08df501b7c48
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|11063799006|5023799004|4143699003|18002099003|261009223027099003|22082099003|260925021311599003|260925022911599003|260925021911599003|10067099003|56012099006|261021123027099003|261026121527099003|261021121427099003|261028144727099003|261102123227099003|261026140227099003|261022075727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	/AYd6XAM9DufTWOxdD5jWkT3sR90zvDUe+1DgbueGlnoYtjAc+Z8epRcY0BzK6PoBMftiwmB4zfHTJoOWR8OgAi86Ltuj1+Qnnz+zLPQRQaYsqn3hOm/eC6+LUbXCVYLjOGvyZvFqqOMN4HtL/+FiE29Fq2yzoPN0KprKo2HHDL5Z3YiLdVBaXUvcqrLKu96qqHOnWaztoYrYelYI8w/YIG80zUDAI5/VvV8tUSQFcSCTgPIFrebZIwfJzkyvoz7zIa75wpHP0phgL3L3q/7Fb4sltZZ1RGuGh1vkY5FxiDz1P+s4AHZ66aN2vHzfF39pGA6jCgRw902R3tMs6ZHZ5IK4r737Gut2HBoT7mE7urlzMuHkrc0JD8ASV36YndXmuwYQ92XSlBJbCv9Bk+q+yFSvy4HusOHo4INBtXM2RPYwUluzjBU8T+YiDG4Ty+DzI/sDqnsxvk7MDuPdNfmPhebZISS4M+UoDpM1P/3IO0sHCiqFzkX1w0sVV9MR1vajFmebXgFsyrVKyxW3kRTlQZSsf2kAAxTOIgK2RWYWeXOnvxGUhnOvyfY0uf44pVfyx5rvHNPrBgA7WEt0nwUk9D5jJTYoezUrLcefc/A1CTyMmrNJu0Z05pcfvbukhtpet8QPQz8ieRwYTduy6/SRRktY/B3eKWA1inmoxCSfaY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(11063799006)(5023799004)(4143699003)(18002099003)(261009223027099003)(22082099003)(260925021311599003)(260925022911599003)(260925021911599003)(10067099003)(56012099006)(261021123027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QmNkbTNCYmZPV01vOU5lSWRwRTBlcUU0Y0RuRTdBcHFFTjIvZW9XNE91Qi9x?=
- =?utf-8?B?dlNBbGJucXdIbVZXS3Y4alJucDdKNjRYai9jQjIrMnFkaFdOcXgzSGlNWGUr?=
- =?utf-8?B?UGhmSFhsb09aUi9YVng5WGVKQzJNZWo2VHBnVDVWTW01cGJwWHNtWGxSSFM1?=
- =?utf-8?B?aHhVemdZRFdKd0tBVUZ3WXgzTVFjM0lBdVJRa3dENHlNQ1pRRStOVk1MU0Fy?=
- =?utf-8?B?MWtJMjVsUHJPZ1pQWjZoRE1QaFU5bzUralpZaUhlc3pQQlZBMkV4L0dLTmYy?=
- =?utf-8?B?Y1ZvMnZXNndiaTF4bEZOT2x2ajNZUXJuOUZSZVl4c1ZuRVY5RjdLZ2R0VWtv?=
- =?utf-8?B?eStoSDk0cXUzcEJudlp2djdKbGhuYzJBS1hpdXBOcm1wRnVUUGJyMjl3Zzh6?=
- =?utf-8?B?TEcvYnlLSXdRdVJ4QWxPbDJBdTRDVjRUOUZhZlU2bml0cW5iZVdGZ3BPQTdM?=
- =?utf-8?B?VitMSDZjWGR6UkNQRDFXdTRIQjhLNVlhdFlZVXJjRDlWWW5aQm16U01nbTZI?=
- =?utf-8?B?T0taenNNVnpFNm5WVDRNN3FyRURtZVBPT2QzZURMbkpsYldVYzA4RWVVdEZr?=
- =?utf-8?B?QkNxU2ZOOEtZRFQ4RG5UN1RSS2pWSlNzRDFJVHEvR1pqT0ZsemFTVGZTeE1S?=
- =?utf-8?B?Yzhxa1QxVENnZGdIa3Y5V1RDUlhaQkluKzg3MVZ3WkFpOFM0QzRCMXRVbURr?=
- =?utf-8?B?VE1EUTBSUmpIRnVpY3FmK2hIeWRMc3hjU3AyM3VxS1U3bWs0MVdibWZLZWhj?=
- =?utf-8?B?RWl0bmxpTlJKTEVDMEtNNE05dEhnMGYvck5ZZEVxak1VUnE0YTZNTnhOSzJM?=
- =?utf-8?B?enNkRVBNQWNUMDBPK0Q2akRCK3JhZTkvUTZvNEt3WmNGRG5IRk5oWVhLVVh1?=
- =?utf-8?B?T3hQZkhLMC9vTThwVElBQ0xzaGpxYWkwbG5NWXk4U3RSNEM1a3BKWlJQL0hX?=
- =?utf-8?B?ZE9kSlVKVWtlWU5KYUZhc0JYVUpLQkpuclNZSHlPVklFc2o2WCtEa2E3SjhP?=
- =?utf-8?B?cEdvVm1LQk9yTXEybmcvNGpSa1M2SG5Ccm91eUhNdTFsemxjME1uMlU4ZjhC?=
- =?utf-8?B?eVBnN2ZjTVV5RUFwVVZnK3dIblpXRUxYWEFzY1BlSi8vTm9wVFh0aFBiUzBa?=
- =?utf-8?B?ZkhhTWVNYU4xSE1qSkRxV1BQOFg0VGRMb0h0Nk1yOXlESVFDWCtYQ0FpMlQ5?=
- =?utf-8?B?Nzl6ZldKeG5wQ3ZuTW9ISFlYTHZiZCtXaWlaS1RZTUlBUmhvQTJjY0hJSjlL?=
- =?utf-8?B?S3M0dlhURlNvYmxBaE1QTnhGZE9iN3NYQmtSV29kNzJRcEkzNUtVcUJNOTZL?=
- =?utf-8?B?VlRSRUFwMVRaN216Nkk4cnQwZVdvZUVYZ3Q4RnZRZWZGbDR5NkE2OTlXR21E?=
- =?utf-8?B?cTRTZVpmd0ZmNFMvN05YSkEwZmFlMXdhcVZSemVBcG9oZW9OY3N6eEpGVEt1?=
- =?utf-8?B?ZEwwdi9IakkzdHFHU3ZqMTVONldPRUh4VXM1dTVoUHBJSHFPckJySmRUbXBX?=
- =?utf-8?B?WHJjeFdDNit2L09EYU5YZHlHaDZMZjBLMDBKMDFId015a2dUVGNpVDhvVkt2?=
- =?utf-8?B?SW0xQjZsdVExSFUrV3lOL3VnSnh4R0xKSFBpSUwvY1JxRzdoMFZacmZiZXJj?=
- =?utf-8?B?R3RYdUpIY3dBUngzTmVGRk5sM3pHRWtTeERHaW1BZ1pqMWYrT1ZhVGtydjhl?=
- =?utf-8?B?U3JMWmJsaXdiUkR5WnB5YzFtSm9zR0hNd2tNTHhhTDlSTVhUVDNSdUhObm1N?=
- =?utf-8?B?eHdDaDZpeTAxQWFOa0ZtaVFPNUpHWkQyNlZEemdKQTRTSzVSQnZ2WHhmU3JJ?=
- =?utf-8?B?TkU2Ny9yUlBtbTVrRFVOQ2FMcjJSWVozbFhtQU5yYTlvOXVYYVpmYlkyVy93?=
- =?utf-8?B?dXNhTDZpbEV2WDJxaWE0R1JsY3BuY1FZcUxhdVUra3p1NFVZMUg5dHZiZTds?=
- =?utf-8?B?YldlNkVpNm9HTDlueEZDYzJkTVVHSkxuMituRU1Nd3hWV3RNdDdIZGRXM0Rn?=
- =?utf-8?B?M0J0ZEJkaHlqenBhMHZkY2oxQ0IweGF6ZXJqeUo3TWRHNGZlRGJjM29vbFlC?=
- =?utf-8?B?U1FLWHJPMlpjV3RjRjJHeGc2VFJ5eXR5a0JpN3dWRDBWKzA0SFRPUWNreVc0?=
- =?utf-8?B?cDJSRFB3eWxxbTM2MGdEbTN1YXVJM3kxWFlQT25jSVF1UnhaMTVhNUxZT0R4?=
- =?utf-8?B?ZEJNVTFlT3hCOFpUcW0zSWVGMjNSTnNadFdPZmhsQmlYSDBCTXd1VEhRVTEr?=
- =?utf-8?B?MlpEMzliWUpxU0dEbHI3alRPeEYwZ0pwUUYzeUxMaS9WZmJIc2lnRzI1ZzYy?=
- =?utf-8?B?NVMyMmNTL0tZT1lNZHowQWpqV0R4Wk9zaFNUQXdGSDRJTm83ZVVaUT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 12ef9474-6acc-4f0a-6e95-08df501b7c48
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 02:25:09.2837
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qw9O+Wx3BpLSHKuxpYi8Gqn3dLCX1Fnk0VU+4irRHxRQaUjSWkDmVzcZ1D0onVtZUqZ/PkMZKL+ZSjmHbhrzxg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR12MB443627
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH net-next v2 1/3] net: libwx: preserve queue stats across
+ reconfiguration
+From: "mengyuanlou@net-swift.com" <mengyuanlou@net-swift.com>
+In-Reply-To: <179611418308.3146.8210544015669457449@kernel.org>
+Date: Wed, 2 Dec 2026 10:34:45 +0800
+Cc: netdev@vger.kernel.org,
+ jiawenwu@trustnetic.com,
+ duanqiangwen@net-swift.com,
+ linglingzhang@net-swift.com,
+ andrew+netdev@lunn.ch,
+ davem@davemloft.net,
+ edumazet@google.com,
+ kuba@kernel.org,
+ pabeni@redhat.com
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <3EC978D3-01D9-422A-8EDE-0043BA269EB3@net-swift.com>
+References: <20261130083407.78429-2-mengyuanlou@net-swift.com>
+ <179611418308.3146.8210544015669457449@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:net-swift.com:qybglogicsvrgz:qybglogicsvrgz5b-1
+X-QQ-XMAILINFO: Nl7eTg5yGHnwhbemT4nRs9zton6CsVR7kRqbwCrB8w8jtrw8/Lot6uzR
+	0Cud+NZY3gotgENLh3izZpDxGdTV/KtRnKMMcK21RgosFmT9e3Fafr+F9zlp4OJWrY+peRg
+	393Ce6ysIWKeSm608/pwbynkQZNdpjMKtotJBQvXBWp/GuM5ylgegZsPhb3S5UF6s+RQUJj
+	HZJeXATUA6FL6sjiJUJkaR8oMX8QCJ2EMx5xuSDr6l7HUjayCbGK3w4UbaSQhgph6JZMlWM
+	bMqXOLtBytFWRB/nMvI23YEURQ8TYgbEgOVYECMZD3NI13YT8fYR3MHqRx44i3OiQlclbXx
+	4dnbcFrrNG6MyAgL7qZQLHzBNk/Azt0M6bqyBGmv0rbOVUzClgTs8u8SPSeeYyIo4WsXNu2
+	dVTchElbErW8BmYHzZ4Q741j3WLp85TfSW2LWoUtMEzaaTqjz0ms6yurZ4KG2ik8maWgB62
+	Z2e/tZ6rzqvFYqnsHi46Rjd2FuUjdJ9ehc2wJDajCFRgcvyY2SEcDz9hAjnh32teouLW751
+	oGDnhDNJHc5ni0OHizJVtxy5lvkrp7ac/zVF0YT4gQBwhJgXR0pbaeOCTi6P9dh+d2r0/7G
+	1L2V+iw6EN2i921fPuQJh8ddB7rlkkAAqbu8BUV9BXzhRfZHCnnpmw0xb0zJotlzFrzBP5R
+	OEa2WHr0jaY+DBzyZUFOrmJKVrxvdt4DEJcZinVDE4VkoHFcztMTVtag+5qvmxZnVe029ey
+	v/S27tsbKf1k56fYwzXLjcpi/AdaFVcNXwIkBJeNZJOpeFe7aSWGUkF+QO1dieY0WG294qG
+	H/xoMUGi8ShN/ACDlv1Wa7CN3dz3xsj1JbPJomC+lLtqy3VqGYrcoKqxPY54KJXXAD8h8np
+	5QwU4rbcgpS/MYCvyd7GGJ3fF2CWt2l4Tm6OGidSiFVOD4gipPd8wx+fJkf682TvYjK93Oj
+	gBK+XUxK5/6/hT6p3Gjp25SIPFUFBSwufNAt4JYUWoOIrNHJErEzEP0HUVKoo5fjVJv1Han
+	BIfh4lk69pNlh1chZUb6FZFg9I6EvihknTi2g4bbiFSeaQhv2iHPys2MrAs4eB38eG4Xdxu
+	8NgPfGqFsSG1IOuQGhJLeDspPbRxQnPJ8b5chEuF+aZLpyvfeJA+gtg/bbLHKLEOA==
+X-QQ-XMRINFO: OD9hHCdaPRBwArA6RyfgiPVOvkJ/s1XdWw==
+X-QQ-RECHKSPAM: 0
 
 
 
-On 12/1/2026 10:27 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
+> 2026=E5=B9=B412=E6=9C=881=E6=97=A5 =
+16:36=EF=BC=8Cnetdev-bot+sashiko@kernel.org =E5=86=99=E9=81=93=EF=BC=9A
+>=20
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issue(s) to consider.
-> 
-> Critical: 0 · High: 2 · Medium: 1 · Low: 1
-> 
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+>=20
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
+> If any of them are legitimate and you plan to respin, please let =
+patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your =
+reply
 > (one such reply per series is enough).
-> 
-> - [High] The flow's extra-split post-action rule (flow->extra_split_attr)
->    keeps pointing at the encap entry's freed pkt_reformat, and the live-…
-> - [High] Lost wakeup when the flow and the neighbour waiter use different
->    eswitches: the neighbour worker can sleep forever in…
-> - [Medium] The new waits only finish when every flow on the entry or
->    route is ready at the same moment, and nothing guarantees that moment…
-> - [Low] The commit combines three separate fixes under one Fixes: tag.
-> 
+>=20
+> - [Medium] wx_get_stats64()
+>  (drivers/net/ethernet/wangxun/libwx/wx_lib.c:3147-3148) reads=E2=80=A6
+> - [Low] The new TX stop counter and the existing wake counter do not
+>  count the same events, so wake can be larger than stop.
+> - [Low] This feature patch also carries an unannounced fix for an
+>  existing bug.
+>=20
 > --
-> 
-> net/mlx5e: Wait for flow setup outside encap_tbl_lock
-> 
-> This patch replaces the per-flow init_done completion with a bool and a
-> per-eswitch waitqueue. Neighbour and FIB updates now sleep with
-> encap_tbl_lock dropped until every flow on the affected encap entry or
-> route is ready. It also processes encap entries that have an empty flow
-> list, and removes post-action rules (including the extra split rule)
-> before signalling del_hw_done.
-> 
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
->> index e1ebc9b2d061d..1522458213bff 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
->> @@ -103,6 +103,9 @@ void mlx5e_rep_update_flows(struct mlx5e_priv *priv,
->>  	if (encap_connected == neigh_connected && ether_addr_equal(e->h_dest, ha))
->>  		goto unlock;
->>  
->> +	wait_event_cmd(esw->offloads.encap_flow_wait, mlx5e_encap_flows_ready(e),
->> +		       mutex_unlock(&esw->offloads.encap_tbl_lock),
->> +		       mutex_lock(&esw->offloads.encap_tbl_lock));
-> 
-> [Severity: High]
-> Can this waiter end up sleeping on a different eswitch's waitqueue than
-> the one the flow wakes?
-
-I think you need Shay's patch:
-https://lore.kernel.org/all/20261125210629.239095-1-tariqt@nvidia.com/
-
-One still open: an entry owned by a socket direct secondary.
-Shay plans a separate fix:
-https://lore.kernel.org/all/1b7839bc-e300-4684-a771-5badc8a9c5df@nvidia.com/
-
-> 
-> Here esw comes from priv. mlx5e_rep_neigh_update() derives priv from
-> e->out_dev while it holds rtnl_lock:
-> 
-> mlx5e_rep_neigh_update()
->      rtnl_lock();
->      ...
->      while ((e = mlx5e_get_next_init_encap(nhe, e)) != NULL)
->          mlx5e_rep_update_flows(netdev_priv(e->out_dev), e, neigh_connected, ha);
-> 
-> get_route_and_out_devs() can return a peer PF's uplink as out_dev.
-> mlx5e_is_valid_eswitch_fwd_dev() accepts it through is_lag_dev() or
-> is_multiport_eligible() in multipath/LAG or MPESW setups. The encap entry
-> and its e->flows list, though, belong to flow->priv's eswitch.
-> 
-> The flow side only wakes the waitqueue of its own eswitch:
-> 
-> __mlx5e_add_fdb_flow()
->      smp_store_release(&flow->init_done, true);
->      wake_up_all(&priv->mdev->priv.eswitch->offloads.encap_flow_wait);
-> 
-> mlx5e_tc_del_fdb_flow()
->      if (!READ_ONCE(flow->init_done))
->          wake_up_all(&esw->offloads.encap_flow_wait);
-> 
-> Suppose a flow on PF0 is still being set up, its out_dev is PF1's uplink,
-> and a neighbour update for the tunnel nexthop arrives. Would the worker
-> then stay in TASK_UNINTERRUPTIBLE with rtnl_lock held until some
-> unrelated flow on PF1 happens to be added?
-> 
-> The old per-flow completion did not depend on which eswitch the waiter
-> used.
-> 
-> The repeated mlx5e_encap_flows_ready() walk also runs under the peer
-> eswitch's encap_tbl_lock, not the lock that protects e->flows. The
-> existing list walk in this function already had that problem, but the
-> rescan loop makes the window larger.
-> 
->>  	mlx5e_take_all_encap_flows(e, &flow_list);
->>  
->>  	if ((e->flags & MLX5_ENCAP_ENTRY_VALID) &&
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
->> index 4f9f8beffbc8d..59fb5c15c875e 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
-> 
+>=20
+> net: libwx: preserve queue stats across reconfiguration
+>=20
+> When queue vectors are freed, this patch keeps the per-ring packet, =
+byte
+> and error counters in new qstats_base_* accumulators, protected by
+> hw_stats_lock. It also splits the ring u64_stats_sync into napi_syncp =
+and
+> xmit_syncp, initializes both, and moves the rx/tx error counters under =
+the
+> seqcounts. A new stop_queue counter is added next to restart_queue, =
+and
+> the pair is reported as retained stop/wake counters.
+>=20
+>> diff --git a/drivers/net/ethernet/wangxun/libwx/wx_lib.c =
+b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
+>> index 10f095fb7085c..2868232792588 100644
+>> --- a/drivers/net/ethernet/wangxun/libwx/wx_lib.c
+>> +++ b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
+>=20
 > [ ... ]
-> 
->> @@ -1594,8 +1627,6 @@ static int mlx5e_update_route_encaps(struct mlx5e_priv *priv,
->>  		LIST_HEAD(encap_flows);
->>  
->>  		mlx5e_take_all_encap_flows(e, &encap_flows);
->> -		if (list_empty(&encap_flows))
->> -			continue;
-> 
+>=20
+>> @@ -1021,12 +1039,18 @@ static int wx_maybe_stop_tx(struct wx_ring =
+*tx_ring, u16 size)
+>> /* We need to check again in a case another CPU has just
+>> * made room available.
+>> */
+>> - if (likely(wx_desc_unused(tx_ring) < size))
+>> + if (likely(wx_desc_unused(tx_ring) < size)) {
+>> + u64_stats_update_begin(&tx_ring->xmit_syncp);
+>> + ++tx_ring->tx_stats.stop_queue;
+>> + u64_stats_update_end(&tx_ring->xmit_syncp);
+>> return -EBUSY;
+>> + }
+>>=20
+>> /* A reprieve! - use start_queue because it doesn't call schedule */
+>> netif_start_subqueue(tx_ring->netdev, tx_ring->queue_index);
+>> + u64_stats_update_begin(&tx_ring->xmit_syncp);
+>> ++tx_ring->tx_stats.restart_queue;
+>> + u64_stats_update_end(&tx_ring->xmit_syncp);
+>>=20
+>> return 0;
+>> }
+>=20
 > [Severity: Low]
-> This isn't a bug, but the patch seems to put three separate changes under
-> one Fixes: tag:
-> 
->    - replacing the init_done completion with a bool plus a waitqueue
->    - removing the list_empty() skip here
->    - deleting the post-act and extra split handles before
->      complete_all(&flow->del_hw_done) in mlx5e_tc_del_fdb_flow()
-> 
-> The list_empty() skip came from 8914add2c9e5, and the extra_split_attr
-> handling was added by 16bb8c613379. Neither comes from the cited
-> 8300f225268b.
-> 
-> The last two changes fix problems that occur even without an init_done
-> waiter. Could they go into their own patches with matching Fixes: tags,
-> so they can be backported, bisected and reverted separately?
-> 
->>  
->>  		if (mlx5e_route_entry_valid(r))
->>  			mlx5e_invalidate_encap(priv, e, &encap_flows);
->> @@ -1704,6 +1735,12 @@ static void mlx5e_tc_fib_event_work(struct work_struct *work)
->>  	if (!mlx5e_route_entry_valid(r) && !replace)
->>  		goto out;
->>  
->> +	/* Setup and error unwind both need encap_tbl_lock. Rescan the route
->> +	 * after waking, before changing any of its entries.
->> +	 */
->> +	wait_event_cmd(esw->offloads.encap_flow_wait, mlx5e_route_flows_ready(r),
->> +		       mutex_unlock(&esw->offloads.encap_tbl_lock),
->> +		       mutex_lock(&esw->offloads.encap_tbl_lock));
-> 
-> [Severity: Medium]
-> What guarantees that this wait finishes while new flows keep attaching to
-> the route?
-> 
-> mlx5e_route_flows_ready() and mlx5e_encap_flows_ready() walk the live
-> r->encap_entries, e->flows and r->decap_flows lists. While
-> encap_tbl_lock is dropped, other __mlx5e_add_fdb_flow() callers can
-> attach new flows with init_done == false through mlx5e_attach_encap() or
-> mlx5e_attach_decap_route(). Flower offload on reps does not take rtnl.
-> 
-> Each publish wakes the waiter, which can then find another unready flow
-> and go back to sleep. Consider a steady stream of inserts that share one
-> tunnel, for example OVS offloading many flows to the same VXLAN remote
-> from several handler threads. Could this worker then hold rtnl_lock in
-> TASK_UNINTERRUPTIBLE for as long as the stream lasts?
-
-It's new with this patch. Before, the wait was under encap_tbl_lock, so 
-no new flow could attach and the wait ended with the flows already on 
-the list. Now RTNL can be held for as long as flows keep being added on 
-the same tunnel.
-
-> 
-> The new wait in mlx5e_rep_update_flows() follows the same pattern.
-> 
-> The old wait ran under encap_tbl_lock, so the set of flows it waited on
-> was fixed.
-> 
->>  	err = mlx5e_update_route_encaps(priv, r, &flow_list, replace);
->>  	if (err)
->>  		mlx5_core_warn(priv->mdev, "Failed to update route encaps, %d\n",
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
->> index 011741553f5b9..1688f8951581e 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-> 
+> Can tx wake end up larger than tx stop here?
+>=20
+> On the reprieve path, netif_stop_subqueue() has already stopped the =
+queue
+> because the ring was full, and netif_start_subqueue() restarts it. =
+That
+> increments restart_queue but not stop_queue. wx_ring_get_tx_stats() =
+then
+> reports:
+>=20
+>    stats->tx.stop =3D ring->tx_stats.stop_queue;
+>    stats->tx.wake =3D ring->tx_stats.restart_queue +
+>                     restart_queue_napi;
+>=20
+> wx_free_q_vector() folds both values into qstats_base_tx_stats, so =
+each
+> reprieve adds a wake with no matching stop.
+>=20
+> The comment on struct wx_tx_retained_stats says these counters are =
+"named
+> after what netdev-genl reports". The later patch "net: wangxun: expose
+> queue stats via netdev-genl" reports them as tx-stop and tx-wake =
+through
+> wx_get_queue_stats_tx() and wx_get_base_stats(). netdev.yaml defines
+> tx-stop as the number of times the driver paused accepting new tx =
+packets
+> because the queue was full, and the reprieve path does pause the =
+queue.
+>=20
+> Other drivers that use netif_subqueue_maybe_stop(), such as fbnic, =
+count
+> neither a stop nor a wake for the reprieve result, so the two counters
+> stay paired.
+>=20
+> The commit message states "the reprieve path only adds a wake". Should =
+the
+> reprieve either count a stop as well, or not be counted as a wake?
+>=20
 > [ ... ]
-> 
->> @@ -2079,6 +2089,11 @@ static void mlx5e_tc_del_fdb_flow(struct mlx5e_priv *priv,
->>  		else
->>  			mlx5e_tc_unoffload_fdb_rules(esw, flow, attr);
->>  	}
->> +	/* An encap update may free the reformat object once del_hw_done fires. */
->> +	list_for_each_entry(post_attr, &flow->attrs, list)
->> +		mlx5e_del_post_act_handle(flow, post_attr);
->> +	if (flow->extra_split_attr)
->> +		mlx5e_del_post_act_handle(flow, flow->extra_split_attr);
->>  	complete_all(&flow->del_hw_done);
-> 
-> [Severity: High]
-> The commit message says the post-action rules, "including an extra split
-> rule", are removed "before signalling del_hw_done so the update can
-> release the reformat object safely". That covers flows being deleted.
-> What about live flows with an extra split rule during an encap update?
-> 
-> extra_split_attr_dests() struct-copies the dests after split_count into
-> attr2, including pkt_reformat and the encap flags:
-> 
-> 	for (i = split_count, j = 0; i < esw_attr->out_count; i++, j++)
-> 		esw_attr2->dests[j] = esw_attr->dests[i];
-> 
-> attr2 is offloaded as its own post-act rule. It is stored only in
-> flow->extra_split_attr and is not linked into flow->attrs. Both
-> mlx5e_tc_unoffload_flow_post_acts() and mlx5e_tc_offload_flow_post_acts()
-> only walk flow->attrs.
-> 
-> On a neighbour down or MAC change, mlx5e_tc_encap_flows_del() calls
-> mlx5_packet_reformat_dealloc() on e->pkt_reformat.
-> mlx5e_invalidate_encap() does the same on a FIB event, and with this
-> patch it also runs when the flow list is empty. At that point the extra
-> split rule is still installed and still references the freed reformat.
-> 
-> mlx5e_reoffload_encap() then updates only
-> mlx5e_tc_get_encap_attr(flow)->esw_attr->dests[]. The extra split rule
-> is never rebuilt with the new e->pkt_reformat.
-> 
-> Take a rule with split_count > 0 (for example a vlan push) that has both
-> a plain uplink and an encap mirred after the split. Would the mirrored
-> copy then be sent through a released reformat object? In HWS/SWS modes
-> another tunnel could reuse that object.
+>=20
+>> @@ -2182,6 +2208,8 @@ static int wx_alloc_q_vector(struct wx *wx,
+>>=20
+>> /* apply Tx specific ring traits */
+>> ring->count =3D wx->tx_ring_count;
+>> + u64_stats_init(&ring->napi_syncp);
+>> + u64_stats_init(&ring->xmit_syncp);
+>>=20
+>> ring->queue_index =3D txr_idx;
+>> ring->reg_idx =3D wx_get_reg_idx(wx, txr_idx, false);
+>=20
+> [Severity: Low]
+> This isn't a regression, but these u64_stats_init() calls, and the one
+> added for RX rings, seem to also fix an existing bug.
+>=20
+> Before this patch, ring->syncp was never initialized. The rings come =
+from
+> kzalloc_flex() in wx_alloc_q_vector(), and there is no =
+u64_stats_init()
+> anywhere under drivers/net/ethernet/wangxun at the baseline.
+>=20
+> On 32-bit SMP kernels with CONFIG_DEBUG_LOCK_ALLOC, the first
+> u64_stats_update_begin(&ring->syncp) in wx_clean_rx_irq() or
+> wx_clean_tx_irq() runs seqcount_acquire() on a zeroed lockdep_map. =
+That
+> prints "INFO: trying to register non-static key" and turns lockdep =
+off.
+>=20
+> The baseline also updated the 64-bit rx_stats/tx_stats counters
+> (non_eop_descs, csum_err, csum_good_cnt, alloc_rx_buff_failed, rsc_*,
+> restart_queue, tx_busy) outside any syncp section. wx_update_stats() =
+read
+> them without fetch_begin/retry, so 32-bit readers could see torn =
+values.
+>=20
+> Could the initialization and the move under the seqcount go into a
+> separate patch with a Fixes: tag? That would let them go to net and
+> stable instead of riding along with this feature change.
+>=20
+> [ ... ]
+>=20
+>> @@ -3087,39 +3146,42 @@ void wx_get_stats64(struct net_device =
+*netdev,
+>>=20
+>> num_rx_queues =3D READ_ONCE(wx->num_rx_queues);
+>> num_tx_queues =3D READ_ONCE(wx->num_tx_queues);
+>> + /* Pair with kfree_rcu() in wx_free_q_vector(). */
+>> rcu_read_lock();
+>> + /* wx_free_q_vector() folds a ring into the base values under the =
+same
+>> + * lock, so the snapshot cannot mix a ring with its retained value.
+>> + * The lock has to span the ring walk: the base values are read =
+after
+>> + * it, and a ring folded in between would be counted twice.
+>> + */
+>> + spin_lock(&wx->hw_stats_lock);
+>=20
+> [Severity: Medium]
+> Can the queue counts read here be stale by the time hw_stats_lock is
+> taken?
+>=20
+> num_rx_queues and num_tx_queues are read before the lock. The ring =
+walk
+> and the qstats_base_* values are only consistent under the lock. The =
+new
+> counts and ring pointers are also published without hw_stats_lock:
+> wx_set_num_queues() sets the counts, then wx_alloc_q_vector() calls
+> rcu_assign_pointer().
+>=20
+> Consider a /proc/net/dev reader, which holds only RCU and not RTNL:
+>=20
+> CPU1
+> wx_get_stats64()
+>    num_tx_queues =3D READ_ONCE(wx->num_tx_queues);   /* 4 */
+>    <preempted>
+>=20
+> CPU2 (ethtool -L 8 under RTNL)
+> wx_clear_interrupt_scheme()
+>    wx_free_q_vectors()      /* folds rings 0..3 into qstats_base_* */
+> wx_init_interrupt_scheme()
+>    wx_set_num_queues()      /* 8 */
+>    wx_alloc_q_vectors()     /* publishes rings 0..7 */
+> open, traffic flows on rings 4..7
+>=20
+> CPU1 resumes
+>    spin_lock(&wx->hw_stats_lock);
+>    walks only i < 4, then adds the full qstats_base_*
+>=20
+> The reader leaves out the live counters of rings 4..7. Its rx/tx =
+packets
+> and bytes can then be lower than an earlier snapshot. The same happens =
+if
+> CPU1 reads 0 just after wx_free_q_vectors().
+>=20
+> The commit message says the ordering "keeps base plus live rings
+> invariant at every instant" and that "a reader which pairs the counts
+> with the base values cannot skip a ring". wx_get_stats64() is =
+unchanged
+> later in the series.
+>=20
+> wx_update_stats() already reads the counts after spin_lock(). Would =
+moving
+> these two READ_ONCE() calls after spin_lock(&wx->hw_stats_lock) be =
+enough
+> to make wx_get_stats64() match that claim?
+>=20
+Reading num_rx_queues and num_tx_queues before taking hw_stats_lock =
+indeed allows
+a preempted reader to walk rings with stale counts after a queue =
+reconfiguration and fold.
 
-It is not caused by this patch. The neigh and FIB updates never handled 
-the extra split rule. It needs a seperate fix.
+I'll move both READ_ONCE() calls after spin_lock(&wx->hw_stats_lock) in =
+v2.
+---
+pw-bot: cr
 
-> 
+> pw-bot: cr
+
+
+
+> [ ... ]
+>=20
+> --=20
+> Sashiko AI review =C2=B7 =
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130083407.78429-1=
+-mengyuanlou%40net-swift.com
+>=20
 
