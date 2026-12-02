@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212807;
-	b=4N6KPUoYLl2AjNF/C1noLS+Nz0c+C3lTh7peoh1PbQZzwR5atJqMEbDhxJ9yK2WPWqdl
-	 5MDhX2jzqlYr9QZisrErjr5xN7grtjcgdmDpc9ZRcGDYxpWVFFn/Jr0ChzWH4fms4iHsM
-	 miclh2N1ohzcJZESF3JYBxfn4KsKoda7VMDPjcBdn4FDr7KigAUbjBSbeax5avME83Fv7
-	 3g/v3wsxONKvgPeEpGIhw1BnPs1JoTqsj93yjdu8BPNxoCKMrrHdoi24WJau9poVkRSaS
-	 OiqLDMDR6XhfQEM2Sf9pclPJVasMYag1Xau9CSQyO+o9GrDlgKBXK8onxGkomSIbZUQ==
+	t=1796212808;
+	b=qT055CAAQZFylF6qa/h6s8Jrc/m9oRbsvhCqbGaO7+tuWFnxc+zylcLHwPx+3pEuwy7B
+	 5td+1kUf8cTxbRxauxKPSt7+pbpmVaq0KZmdlPjf91383u6lGaJ7iwIyyCU6hNhDG/FkH
+	 29h2doEjYA1TfxCd2G953VlG0PDb3RJvrux8IYVZnAZv2l/Cdomg3vZl1xqwoWt3U1YOW
+	 oDqT9yxZMeGVsODVH2tzPrIpvD1qK5Z7ZXwi+wM7F0UvT1DDGAV8xUH/56K26wL2ubldL
+	 VOAj/SRlpCKsQ3SYsapPs6ZB1881Exaa0lBKLZBb+ussW4rZCZrjjDZLj09rAbxJtng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212808;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=TJEe0WHEDlWCMIEiOKCL1NqsJyN8hQ4nxqfETlZMDe8=;
-	b=uX4AMzOBRmC2E/gD1BCa+cPTAqUxNwjPhYp6ICSyYAg/v0jW1gLLuO5kA20NR9iUXA+A
-	 kBiH24aKTBr2Rj3N0s8o+skl9Exh22NRvmPVw7qY2UFtfKlF31VIB5fZTNOBdMXkm5bTJ
-	 IbV9uWwAkQPLQzI71ZpVlvK/iJ/6aNgMaOklTeSidnuntBQmrERbDPEgQHbwb/VhbOwdS
-	 NAZjCBMwWlQQWxd+SkQ4x5Ds1tngciUepq8DNE49vOZthoxhcXisxgY/bEmexdUC+ZcNd
-	 TKvgXvl8gqKDMaxxQytur49zPljslLShxujmD1uNPKrgYtcYWpnYvS/860Czi2FSBng==
+	bh=do3FIs+GsSXKD1b78c7KISXwTA6zh36zHCuugjcxeYY=;
+	b=oHiwO1CsHYqgl7YCUrxJ7NDXQr1qdU6y/+7MhethimshZI7Gs9TlWa/EZjiBaQzRDetf
+	 LlaNMKNaFzdW0R4BZK+5p6n2vDekiLyyX/bGLl4A2EaaymPYXTVDCg+IfqWtDGjcTAdoJ
+	 HxMxNeODEu0xTSU6P0nJd7NAdc2nFQyGUHuIjI75c9YIyXhJCUjcetdnD+Oz/YG3afHgq
+	 PMyoqAvzODdPE2Mxe9jM3xYOBTD2NzUUmzkynxcIuYo/u8AKGbNJ1JlJ96fJKOyHgdzr0
+	 5tb/VqdhF/28q2zI4hyvQYot0RBKmwmcH49iRIc0xGfgkyFhFxdXP6BkTUAZzdy+Uew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n+I48/a5";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1V4cJwC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF4F606A325;
-	Wed,  2 Dec 2026 12:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2345606A32A;
+	Wed,  2 Dec 2026 12:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+I48/a5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97321F0089B;
-	Wed,  2 Dec 2026 12:00:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1V4cJwC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23D3A1F0092A;
+	Wed,  2 Dec 2026 12:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796212806;
-	bh=TJEe0WHEDlWCMIEiOKCL1NqsJyN8hQ4nxqfETlZMDe8=;
+	s=k20260515; t=1796212808;
+	bh=do3FIs+GsSXKD1b78c7KISXwTA6zh36zHCuugjcxeYY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=n+I48/a56RDcIGLYKBTQt40hFNrK8n4zvhQ7RUq2SOaoG5IM34Mnl+5nIivtlnEur
-	 eBqr0NDzxilR4QY9y07aJQLdb2mRJWDyK/0JrvC1pkT6bV6YB4H7QjXs6YNF1xvdVq
-	 ND4KOCAqyAnm29Qsa8vNkGb/6s5ODm7b+6BNMOCRAIhlnSEJe3FSiNqrn4u0KIn7V3
-	 ytWBgwsAwod7x4vFT8+n7EU2D7NepseU5pEdbFtwKzlCbRhoiaRxsMQuP5bJZ/hW2K
-	 gDpP9EIlx7WfJLmHru1h6XiCIuwWOdG5Q9Nmt3eebbKYR1vTgA6C35luIBgTjyT0QH
-	 51Ie+m+7BrUNA==
+	b=U1V4cJwCC7zaBCfNOfFtxDmYtvQ5SKYw4FEFsQXelo1wmlFlOqaEUTBu7uAtu8NSu
+	 qITYJFv3PAU0yC9DUT+VdY+RLzV6a50b4iO5UqENiRgAqQcTnKXMHvozRt0x8oiKZg
+	 gZpsjRT4Q4qyMbGG5mmVa9onsztFT/gwkxBS4NpnFaJKE/Qz3BurFZx5ORg8Z72qW8
+	 6tll4gLdjdZRfXBLcb0W+OTtc6crU4ihGOTEXHaiU4fY0FsH7c8jnGAbCzGu9D/Tib
+	 swVHmr3rZNkxh1dafitf/yA6cxdMOs7C11o2vRHDPfiiKqBI0Pq6IcGC6KwHHtrQhp
+	 e3NC+dtRHcIbQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8EE3808235;
-	Wed,  2 Dec 2026 12:00:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 150543808235;
+	Wed,  2 Dec 2026 12:00:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,47 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 0/2] ipv4: Don't cache a pmtu above the device
- mtu of
- a path
+Subject: Re: [PATCH net v3] net: xdp: fix generic XDP on skbs without an
+ Ethernet
+ header
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179621280524.1410351.15854711120384258405.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 12:00:05 +0000
-References: <20261124153730.56549-1-deliran@verdict.gg>
-In-Reply-To: <20261124153730.56549-1-deliran@verdict.gg>
-To: Vladimir Vdovin <deliran@verdict.gg>
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ <179621280675.1410351.18003961686898637798.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 12:00:06 +0000
+References: <20261124142545.221584-1-jiayuan.chen@linux.dev>
+In-Reply-To: <20261124142545.221584-1-jiayuan.chen@linux.dev>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: netdev@vger.kernel.org, kennethbwlee@snu.ac.kr, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- shuah@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, kuniyu@google.com,
+ wang.zhan@smartx.com, mkarsten@uwaterloo.ca, bpf@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Paolo Abeni <pabeni@redhat.com>:
 
-On Tue, 24 Nov 2026 18:37:28 +0300 you wrote:
-> The mtu of a Fragmentation Needed is cached on every path of a multipath
-> route, but checked against the looked-up path only. A path whose device
-> mtu is lower gets a pmtu above what it can carry, and its flows
-> blackhole until the exception expires. Patch 1 skips such a path, patch
-> 2 adds a test for it.
+On Tue, 24 Nov 2026 22:25:39 +0800 you wrote:
+> Kenneth Lee reported a bug [1]:
 > 
-> Split out of [1] with Ido's suggestion; the IPv6 part follows once this
-> is in.
+>   skb_vlan_push got skb with skb->data not at mac header (offset 14)
+>   WARNING: net/core/skbuff.c:6474 at skb_vlan_push+0x5ec/0x8a0
+>    ____bpf_skb_vlan_push net/core/filter.c:3239 [inline]
+>    bpf_skb_vlan_push+0x216/0x8b0 net/core/filter.c:3229
+>    bpf_prog_run_data_pointers+0x17c/0x240 include/linux/filter.h:917
+>    tcf_bpf_act+0x31c/0x940 net/sched/act_bpf.c:50
+>    tcf_action_exec+0x2c1/0x720 net/sched/act_api.c:1147
+>    tcf_classify+0x6e4/0x1080 net/sched/cls_api.c:1860
+>    tc_run+0x31c/0x5d0 net/core/dev.c:4411
+>    sch_handle_ingress net/core/dev.c:4486 [inline]
+>    __netif_receive_skb_core+0x141b/0x2ec0 net/core/dev.c:6054
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,1/2] ipv4: Don't cache a pmtu above the device mtu of a path
-    https://git.kernel.org/netdev/net-next/c/c9a1d4867a38
-  - [net-next,2/2] selftests: net: pmtu: Add a multipath test with paths of different MTU
-    https://git.kernel.org/netdev/net-next/c/a91bfe99ddbd
+  - [net,v3] net: xdp: fix generic XDP on skbs without an Ethernet header
+    https://git.kernel.org/netdev/net-next/c/cdc0da3d282e
 
 You are awesome, thank you!
 -- 
