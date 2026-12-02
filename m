@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176489;
-	b=FgOFj23wQpdSrBAjxM4oJ+K1uTVzOXGYZbjqsFCbGT6rj3n3RGIsAsnsoRkTpx7Ztimm
-	 WB2sXXRLqaWoDNucEcBo8Uh8C6YfSw3O+BwAx1qaBjdbY8gw9qRBUaXsRKw3ozk63xkcN
-	 tuH9QReyQqlntiC6zgZDORbOQnVN8ffQR/exdCEPQhTQhgHbbmlylqAV7VHVrzsxDGxVK
-	 cKanyLInm8A7i3EHERFCT1vFPytY2JR8TSd+rVr2Tv1uRL30lVjZaq2dze3u1k2R/OErF
-	 mW5SV95C0iiQhzExUn7LHt8hu659Gmr86moblPYBcnSciNK7yBqUJibpjPwgiZ3KNVQ==
+	t=1796176532;
+	b=z9SnjSziPFT0vxLoUe3SufPazm4eSKjhDUQmF1FondNVamcfJt+YdiF8uQcpZmwfBY1u
+	 7tNvZJnM7X5BLIdD9mrTsfxP3AxR21/YjWuxLtiNMqHrltebdn9NmCiLW0tmXrTT8yQQs
+	 bwfGkbvKtt0F4N7Qn/cbhPmD12K5r/8ZNMONxSE1iPDkKplaXEMvWdVt+9c7rXscajzYw
+	 6GLHJ9YD9wsIuKnIcLOlPg+xfL445OTsBJ0u7i1p+VrrJO52aUjBQrcwEXdf0XbTYLS0Y
+	 c2jnk31IncAWC+AJuu3WifjZc6JauQhURuOw2tPfXsDbID/hpOu2pTj8nOrJwJoJ2Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176489;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=XcO60tZVKE3HsbdGMop5haLkiYad1A5Dq3uwB7BrWk4=;
-	b=SHZhuOm74wYCaz1gjH/vSfZF0ZBCE7VYjUnrkzyJqziLxWyaEnhpeNStCd+ah6QTuYh5
-	 mtHRmoOvZmt4TeCmwFLwt9lhB4nu6GNwhNUaVbgWkOU1hTjpCGMWvWTTCUu7k6vUeljnt
-	 BmEkPr3fukO2y9opYr7zfhilwGG/aprPbHMzFBVIec9KPyoRJb0dlnKscVP2ShGdo11QM
-	 8iUQE+B23JJ9rAAD0QCIPBP3d2BBXAlhukf2r4lVU2ZRcgkuFvRLqRpFvvzToDFGkXXSB
-	 IDCRjrdTqocAGsqcbscbYnprAaf34IiHsOqvJNsJXONtVqENfssRIR1VVz/I8Bo8KZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176532;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=U3jPdUSTRnjaTKUPw7FJCnQmzM12sEm3YNDHMP/puJc=;
+	b=YOU32QO4O4SkHYKVS8Gl+VpxlB+S14l2543W1pZ2yYoeC1+CI8K+rwO/cO7zFybnII9I
+	 Sy81DSXD5971jQBmk56NiIXeBES/qUAAHMy5O5KNgho4Gkgh9RT4Hy/scAb7OWHRhLKX2
+	 JKpMuBcuxciMmWpS+HtlU8KEqfqvS1sgz+njmOHpqvJ7QV29+vtK6dOexKsCoDgivbgOE
+	 wu6LJsNgZuQr3WnQlsfWN4sRnGIgQ/3YxeRmZa9io5MCGfYa8RYPrSJuf5FaCRSouLqEN
+	 thhsiXTg0G9cY+SRyi6gIvSMKhULuSpGzJbwVtdEuhNxtwRwFVfegp3FodYkLuDKJWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Q8aT6Afv;
-	arc=none smtp.remote-ip=91.218.175.169
-Received: from mta0.migadu.com (out-169.mta0.migadu.com [91.218.175.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbVVGe7f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E683C606A325
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 01:54:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E683C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18F5606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 01:55:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Q8aT6Afv
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=UOI3MEjeAXR/hNsk/gkYrSKj1qJ7lxS8j3OpKItzF+s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796176486; v=1; x=1796781286;
- b=Q8aT6AfvS1nNthMkZbFWI+y+1vqzsg0U+u+ZM2XpzKWntfCz7O2q45Qh2UfDn49L31ry6aSO
- e74lwjNOysLwloyqrx0415BOehEkHIsL+4uA/RQ4AGbnRSwOy8SJn9+XYuqCOOZrT8aQuQRwOsH
- YX5yZb/gr8YmE1ilxLC3o3fs=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 950c76b4103c5e2a;
-	Wed, 02 Dec 2026 01:54:45 +0000
-X-Mizu-Trace-ID: 950c76b4103c5e2a
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Wed, 02 Dec 2026 09:54:27 +0800
-Subject: [PATCH net-next v2] bonding: restore slave addresses and flags
- when XDP setup fails
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbVVGe7f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 078B41F000C1;
+	Wed,  2 Dec 2026 01:55:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796176532;
+	bh=U3jPdUSTRnjaTKUPw7FJCnQmzM12sEm3YNDHMP/puJc=;
+	h=From:To:Cc:Subject:Date;
+	b=YbVVGe7fhJqzk2Qpl4xz8Oh7WvUNaiY3HaqxKbOXpm6Pdzb6mv6jjKdYa1CWZ522E
+	 Q7Cf7QW9kA3Er8Q01hX02l2uq50E28vvqqC8/G0f+gM3s0hGGP8XU2kK/HqyaaDG8f
+	 ZODKb/hEAS8MNeNqA2BYqmBd0LVC+/1QyGqCU10QZofYwI2rBwpQeyJ3u2XpbD0etB
+	 c7POwhwiMcTXCMZpoFk6LnzMTiA2kgTq51F8GRgCv/YMQJk/KYNS1BurP0ps5wxPiQ
+	 sfGLS6Lvv1EsGwg+1f2Z8oF/dyTSW8eWv8vYraYC1seHJpSz5/igT5MkZw37EQrmMZ
+	 EU/B/QdCkb+ow==
+From: David Ahern <dsahern@kernel.org>
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Subject: [PATCH net-next 0/2] ipv6: remove dst_ops gc handler
+Date: Tue,  1 Dec 2026 18:55:21 -0700
+Message-ID: <20261202015529.7846-1-dsahern@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -60,109 +62,73 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-bond_xdp_rollback-v2-1-affcf42266a1@kylinos.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBREr0L+2hraihhX3sMQ0vZ/pUJa0lYCI
- dxdQJcuJzNv3gyRgqUI12yGQION1rs1iEMGplHuSczimkHk4sy5ODHtHdYj9nXwXaeVaRm/lCY
- vUXJRIKxcH+hhx/3zDo4SczQmqL5NfOsXmbRdbtvGxuTDtOsHvhM/U/HHNHDGmSwQUSkpS61u7
- dRZ5+PROKiWZfkAhpJji88AAAA=
-X-Change-ID: 20261124-bond_xdp_rollback-187c07d3125d
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+IPv6 is the only address family that still uses dst_ops->gc to
+limit dst entries. ip6_dst_gc() runs from dst_alloc() whenever
+the entry count exceeds gc_thresh. It never fails an allocation
+(max_size is already INT_MAX); it only forces a fib6_run_gc()
+pass. That pass can free expired exceptions and expired routes
+on the FIB6 gc list. It cannot free uncached dsts, which are
+held by sockets and skbs.
 
-If XDP setup fails in bond_enslave() and we jump to err_dec_slave_cnt,
-the function has already incremented the slave's promiscuity and allmulti
-refcounts, synced bond addresses to the slave, and added the slave’s
-ns multicast addresses via bond_slave_ns_maddrs_add(). None of the
-existing error paths roll back these operations. As a result, a failed
-enslavement leaves the slave with stale promisc/allmulti refcounts,
-stale synced addresses and ns multicast addresses.
+Remove the handler and rely on the structural limits that
+already bound the dst count, the same way IPv4 does.
 
-Add the missing rollback steps at err_dec_slave_cnt.
+How the dst count is bounded
+----------------------------
+Per-cpu routes are DST_NOCOUNT and are limited to one per cpu
+per nexthop.
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
-For Sashiko:
+Cached exceptions (PMTU, redirect) live in a per-nexthop hash.
+Each bucket is limited to a randomized depth and the oldest
+entry is evicted on insert:
 
-1. Please ignore the potential `ndo_xdp_xmit` NULL pointer issue in
-   `bond_xdp_xmit()`. It will be addressed in a separate patch.
-2. Please ignore the missing cleanup and 3AD unbind on XDP error in
-   `bond_enslave()`. This will also be fixed in another patch.
-3. Please ignore this corner case: when a bond slave has a VLAN upper that
-   joined a multicast group also carried by the bond, subsequent
-   `dev_mc_unsync()` removes the VLAN’s filter from the slave. This is an
-   existing issue and should be fixed separately in `dev_addr_lists.c`.
+              IPv6                    IPv4
+  buckets     1024 (shift 10)         2048 (shift 11)
+  max depth   FIB6_MAX_DEPTH (5)      FNHE_RECLAIM_DEPTH (5)
+              + random(0..4)          + random(0..4)
 
-Target this series to net-next, as these issues have existed for a long
-time. They are not critical and haven't been reported by anyone before.
+Time-based expiry:
+  - IPv6: FIB6 gc timer every gc_interval (30s) while the gc
+    list is non-empty. It also runs on route flush, ndisc
+    device events and exception insert.
+  - IPv4: fnhe_expires is checked on lookup and update, and
+    fnhe_genid invalidates stale entries. There is no timer.
 
-The issue is found when sashiko review my other patch. It could be
-reproduced with
+Uncached dsts (icmp6_dst_alloc(), FLOWI_FLAG_KNOWN_NH clones)
+are counted but not capped, in both families. They are bounded
+only by the users holding references. The old gc could not
+reclaim them either.
 
-  ip link add bond0 type bond mode balance-rr
-  ip link set bond0 xdpdrv obj xdp_dummy.bpf.o sec xdp
-  ip link set bond0 promisc on
-  ip link set dummy0 master bond0 # Error: Slave does not support XDP.
-  ip -d link show dummy0  # promiscuity 1
+Behavior changes
+----------------
+- dst_ops gc_thresh defaults to ~0, as in IPv4. Reading
+  net.ipv6.route.gc_thresh now returns -1 instead of 1024.
+- gc_thresh, gc_min_interval, gc_min_interval_ms, gc_timeout and
+  gc_elasticity are kept so existing scripts still work. They
+  have no effect, and a write logs a one-time warning.
+  gc_interval is unchanged.
+- Expired exceptions are no longer reclaimed early under
+  allocation pressure. They stay until the gc timer runs, up to
+  gc_interval plus the exception timeout. Memory is capped at
+  roughly 1024 x 9 entries per nexthop, the same order as IPv4.
 
-  ip link add type veth
-  ip link set veth1 up
-  ip link add br0 type bridge
-  ip link add bond1 type bond mode active-backup arp_interval 100 arp_validate 1 ns_ip6_target 2001::254
-  ip link set bond1 xdpdrv obj xdp_dummy.bpf.o sec xdp
-  ip link set veth0 master bond1
-  ip link set br0 master bond1    # Error: Slave does not support XDP.
-  ip maddr show br0       # link  33:33:ff:00:02:54
+Patches
+-------
+1: remove ip6_dst_gc() and its per-netns state, and mark the
+   gc sysctls deprecated
+2: selftests: add a stress test for dst_entries
 
-After the patch, the promiscuity on dummy0 is 0 and there is no extra
-maddr on br0.
----
-Changes in v2:
-- Drop the bond_slave_ns_maddrs_del call in err_close.
-- Link to v1: https://patch.msgid.link/20261125-bond_xdp_rollback-v1-1-35dddaa337ba@kylinos.cn
----
- drivers/net/bonding/bond_main.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+David Ahern (2):
+  ipv6: remove dst_ops gc handler
+  selftests: Add stress test for dst_entries
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 754048ef4835..986d314b9573 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -2369,7 +2369,16 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 
- /* Undo stages on error */
- err_dec_slave_cnt:
-+	bond_slave_ns_maddrs_del(bond, new_slave);
- 	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
-+	if (!bond_uses_primary(bond)) {
-+		if (bond_dev->flags & IFF_PROMISC)
-+			dev_set_promiscuity(slave_dev, -1);
-+		if (bond_dev->flags & IFF_ALLMULTI)
-+			dev_set_allmulti(slave_dev, -1);
-+		if (bond_dev->flags & IFF_UP)
-+			bond_hw_addr_flush(bond_dev, slave_dev);
-+	}
- 
- err_sysfs_del:
- 	bond_sysfs_slave_del(new_slave);
+ include/net/netns/ipv6.h                 |   2 -
+ net/ipv6/ip6_fib.c                       |   1 -
+ net/ipv6/route.c                         |  74 ++++++----
+ tools/testing/selftests/net/fib_tests.sh | 178 ++++++++++++++++++++++-
+ 4 files changed, 219 insertions(+), 36 deletions(-)
 
----
-base-commit: 81159a672c331993566a12ad8e07532b38355cba
-change-id: 20261124-bond_xdp_rollback-187c07d3125d
-
-Best regards,
---  
-Hangbin Liu <liuhangbin@kylinos.cn>
-
+-- 
+2.54.0 (Apple Git-157)
