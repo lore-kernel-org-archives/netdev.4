@@ -1,103 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203147;
-	b=v3skCtrCbwGwd9cvY4hkalcl/u8iep02J4cQJeRI3esWiTbiFwPb4m4hZ0vbOwF4RCYs
-	 tinXB9c9L3SiGkpmPIoQ/p3VyqRe1/XbAjGmhnZc8/S2+nc3uFz+lTB1aWB8/y12a3qIN
-	 +/YeNou9oTR+yxsGU4RH8xJxrzE/KCU2bzi6YRnYlPKoRGVmqUvLjYKHr7mPdCxMGWZ88
-	 R6ckbc26e1VH3aAn7+5dmAQ+AxvTzWWLu9OFNtkTtJrWW7/Nx6qkYw4ptWQAP77blquo5
-	 uLHttQ+ZESt1CBkyLM0mU+SxE1+N1nBcr2OumZbQLmt8c+pg/1o8SH4azLcCnOugA8A==
+	t=1796203221;
+	b=DS8B0ccfBegIP//M+JHQqPsCHzU60Ckpb0Ti4L81B1Kthy7P2a3ckOSwOUKV1mRske9E
+	 LQaAr91lg7FUo+TSAZwNGYuKLdOL41rs3NsXMrtbozBQBNkkLeZXwHZWkp4/e6RFFfWf9
+	 4wxUEKVeXDLtBywSopBBS7aXvrJ+V+oQTn6ktbsfmPrJ8DK9HMYQB4ljC0ml5nZ3glTOn
+	 3VLW/hbzzjqBT2zPDjlfHIvHUfmDCfpgqSMofMJOrwivdBfTzekRSmBm9O2BSwduWOhbr
+	 RajKXA105Q20adCvqS+PqtQFOiRAxyhNBOZHoLxQQqY280TThYw/Hxq1hcI7iA1DbbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203147;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TXL1CV6i6FBIxTHV05R+/UiWlxQIqELWZjk92riLUuw=;
-	b=sTDozfykXobIPBn7deovKfFaceID40bqQlOYZHY2E6zkKgrh3i7I04hi60Nhwa4Zr1F1
-	 XWYEKbOtl1a2hrLjy7AOdBsEktCw+VnvULDaqHXnc+qs0+kX5bPsIRmsAgz1O03hVBFcC
-	 Y8caLopM3vp1r99R95bMHragCwzQnQcJb0SAVAgWrQQC4f3xyJNjdxkIXrOAUljNozONi
-	 Zkea7dY7qbP/WqeEhM778pslGgoEL4Xa3igQEfY9jlPIe7z6400ogpIsfp9Ut/KePLDeh
-	 BMxJKMuVxthynjLLoMcueyYTUV59EiMOTMYgClsGORbMgWJZ9bMdbsc89kE2GBMSA4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203221;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=brOZv5SI49T3h4s5d6eVa693ftZ2QdBnGV3MaU86/gM=;
+	b=kDgP9qW9aObQeS3AcmRDwrlKaU15UQ4etQ/mJe4SMD4JIvoMu/naEDAGj4XDh4DXqTqj
+	 UcJm4+8t7WG6uHVI5OkwzMNmuDGDITW1bIk+hCstEtf687a0JiVN6GA5yUCngANy05PIo
+	 GDLc6Md8wBiu+sEKlXZlvp94u/oWgZnEcShodqR6iQFO4nTCeWI4VZ+3D8ktl3qV1T/cV
+	 Bjw29uRLhKdQIfDBnzrtSqiQ9X2SMh4YrYzVxxrv3/A1LnaPAVoUf4z0RiH1L/p4ykzZN
+	 N6cmv2jkSdDvqDU8YYKCl7WTnEwN2/5eg6m9L1pZZqinhNy9OafBvXurq0RKKUNTjBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVCmAc7G;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AZ6H64cU;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="JC1icL/8";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E4F606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:19:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6E4F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50F3606A323
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:20:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D50F3606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVCmAc7G
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cdb9f760337so6876613a12.0
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:19:06 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AZ6H64cU;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JC1icL/8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796203219;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=brOZv5SI49T3h4s5d6eVa693ftZ2QdBnGV3MaU86/gM=;
+	b=AZ6H64cUl1WFnbP0KYvVqSFLjnF9IfaSguOb2tgH5MxIMcupf/yOzbRWa60Yk4wh74JSr9
+	qpD7uImH/+NwFy2TmPV883Yo0iM9FmQqxetpHXseX61NM0PCgKxuvgozyocXzGrbc0m3z2
+	iEJkPtoctMphe7OrxmmuuZr3jJOewb8=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-595-BY7pZyQrNMy9jskBuJCD0A-1; Wed, 2 Dec 2026 09:20:18 +0000
+X-MC-Unique: BY7pZyQrNMy9jskBuJCD0A-1
+X-Mimecast-MFC-AGG-ID: BY7pZyQrNMy9jskBuJCD0A_1796203217
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bbc325f62cso17033895e9.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 01:20:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796203146; x=1796807946; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TXL1CV6i6FBIxTHV05R+/UiWlxQIqELWZjk92riLUuw=;
-        b=yVCmAc7GegnJfUdoGeup6zAXGcEH9tLURW50SirMT2UyWdxCS/XG/XT7RVKdHGaCs8
-         gk9rEoG27v9B4W+zahpDsy+/xQULOMSya6P3FO04lI9V5WopS7oyFtHpz4PgT8mZlOZi
-         VMPG4TFGpdRnrMIjYanDzRH4ZguHTBmIdLKYsWWIFOTY/CyxVu2m3FexrOeJP3dwQ9d1
-         YpVbyUbt4GYHeUJyjbFQq2ChqJMRE2GSuBlPf7QsCyfZBLY1o08yoj4+ryPXKQJPMkZI
-         tIqOrER+PkWLF2adMWGw+D+fEB3ur1TsjivPpkS2wKQ9h1VgwvTy5/l2VJm6Fd5JeNOd
-         W4TA==
+        d=redhat.com; s=google; t=1796203217; x=1796808017; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=brOZv5SI49T3h4s5d6eVa693ftZ2QdBnGV3MaU86/gM=;
+        b=JC1icL/8OQxc45X31xNng7c09AhY71/lUu86I22YdcmhGPbifbko/77lMS7WbDf8MA
+         vlZA/Oc5WZVKB3tbsvTIFyxrGRqCqhubDjEetbyTquUDwg8VCPET0foP+NG41Qn/NTcP
+         /+XNGU56NhH4Imx1PqzXR/2MPuTdCP9ps/YFcAhUcaEjht7yaCk+G6MGdCbgmI2zwPJR
+         mcW/6uVQiZ67a03IOgDGLa+aJQ9pCrcTlYc3nagAbYe77wt76pUktB8oBYLbNOrWC1Y3
+         qBwE9NRA+ArXXFcvEa+eIjxxqlOQU/Ck6Y+BQRLTw16x+m2OTdCU++g5PHE7F2I1N2Ge
+         MwOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796203146; x=1796807946;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TXL1CV6i6FBIxTHV05R+/UiWlxQIqELWZjk92riLUuw=;
-        b=03MK2ezum6kZVKIZlj4Y8ORqT2FnNGekMP30RkUs9Jbx4+ZBRBGsF5KywrDtiZws7s
-         dOK+CgPfpOE7d2O4+3bxDsliIK4KkPaBy1ltD0mpbTXYhC5pF3rOquTZgkaqosJJmmf6
-         MjFHwwG1G9egrTbpTEnKU7jV27rbqbGsb8v2XJfWhifutfTxj/foO+Va2k+uPLInC3qq
-         DbJ6oY6FwkSiv/CHaP0LL1Kaz2Ii1svqElfijzh09a7QxhJLwRDFccEauuazuZdlt0hg
-         ubJIH+y8VG6THWOgg65RRUArZSLQcZdXDGMo8sG56RiLlz4CiiTBNJvTRnaZns9vPsxv
-         l4iQ==
-X-Forwarded-Encrypted: i=1; AL+hErEM+fEQSU+qaenpIdiFaCx23n0lbistll4ObwiPSkgD3yQSpTU+PKQnKC7cXMSLSAQST/pCZDU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZrBPfAvvuQqzPsTjbLj5JWo+5zdlHBRjFjrzNR6jGAaRktWOV
-	GlH1XAggmA7qdutQCJ9HwvjdJbMDXgXemklBie6Bt1JcbXqdrom9yxME
-X-Gm-Gg: AZFdTZfacMntFEhDWdRI9w8rgT4JUlW0U11GCV7YFwCzofHl3atGb6veKTsOhty8OSC
-	0vVO67pcJ8vuFIsS4NkxyZfiKJ/8Vx8cvGaKYRd8tEuz4mzhfhUrr71U02XXp+2cDlkwOlZ71P7
-	TnnL7uUtx6m+417ge+vCfx97cZyKEFd/S+mMEKJaHnbv9uzyguOD0gbsgMsA0B4GDJ5Fne7PPd1
-	OE++BVxJMGho8yaCT/l07fh3Fh0D4WFGCbPd9DguTihDFefQLlkmHcGbxh14XyCrDXObOQjWbDc
-	wr56grB6xfCrFWZn/2ZdBR1aWWQhbMxdtOBCI5dhj9lUUTgOQAhd8kcmopKxcXDjoNgvL7Ciuhg
-	Nr4VoA8vjcf9RJnFTE3jGw5OKG/ZTWDr8vjCO31hcSKnYCfO6OomHBibT0gUwuRP+6n2e8gknf1
-	hyL78hXwJAFtixSvZ20cJV3FOkWAtn5c13MUszkIOlwYCZu9rwKbQ7YgGabdmfBnySxszppWkRA
-	6wMnFUi7AlhdCts5goczTZsg5zXkTmX3iZziq4bFyziCZIGm0Gv3hE75Y99wLnF89bW2uJ/93vA
-	txnjheu1Sk4L24oC6GMNfI3gdIXAMfNjDQdl0f1t16kZQH4P8+XsKAw5dr0Jfrn/0DwqsA3Zug=
-	=
-X-Received: by 2002:a17:90b:1cc7:b0:3b5:8f72:e476 with SMTP id 98e67ed59e1d1-3b58f72ef79mr5423429a91.15.1796203145791;
-        Wed, 02 Dec 2026 01:19:05 -0800 (PST)
-Received: from JIAPENGLIN-MC0.tencent.com ([43.132.141.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5b59f520bsm2555777a91.15.2026.12.02.01.19.02
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 01:19:05 -0800 (PST)
-From: Lin Jiapeng <ljp1205831794@gmail.com>
-To: jhs@mojatatu.com,
-	jiri@resnulli.us,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	paolo.valente@unimore.it,
-	netdev@vger.kernel.org
-Cc: Lin Jiapeng <jiapenglin@tencent.com>,
-	TencentOS Corvus AI <corvus@tencent.com>
-Subject: [PATCH v3 net] net/sched: sch_qfq: bound backward slot rotation
-Date: Wed,  2 Dec 2026 17:18:43 +0800
-Message-ID: <20261202091853.78490-1-ljp1205831794@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261124040208.13282-1-ljp1205831794@gmail.com>
-References: <20261124040208.13282-1-ljp1205831794@gmail.com>
+        d=1e100.net; s=20260707; t=1796203217; x=1796808017;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=brOZv5SI49T3h4s5d6eVa693ftZ2QdBnGV3MaU86/gM=;
+        b=NG8r01R51YJ9pEIZUI6T7XvEAH5d9bOoPpsyy/M3fiK2VJhxh/QuuNu8Ko+EO13XBG
+         4yEL89mI1I4V2xs6QcbrSZt2A0yDcXYQI4VKvTQwfLtPI4xV4ELo3Lrjkv/c6z20MbF0
+         wVf29tpnFX5p4utU661bXBwasTil8JGKJPBzIxRDyGYuf4FZzjCxu4TiakO4B0m1Eeyk
+         TTd4rOzeXnA1C9LR29pMgeU9zB5vcnnyxyr9r6o6OjM5YdO91tzoya/tvgGyyZWReCnv
+         5uTVGr8SJ3ys4Kf7+0Ygc5PXDD5EVT1zhlHJ9g8jiHn8tin03DoOQdjx+PlzUisRmDox
+         Uqog==
+X-Forwarded-Encrypted: i=1; AL+hErE0i/SbNdLLpXTKgmFRlRKU4/NU3OjEl3zOAxwlM7t7i7ff5radxsMO3is+Ag2wJfYBnzcPAGU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HJyKomBNSlyRDq/QLJ1Qqsiqx8dxTRuOEZY+G3U5puH8X5Bx7
+	inky/ty1/5bmpC23JNL8Dl7jaLD6krXyHfIApSEmxU/kw84QhVl8ydjKZ41oNaLd39Frf/AVwmt
+	nygNTZ+6bpEkKCaCnXW9GS8k79QDl1YAoXJuP+DiCeLTn7ZKwmrCWj1zlhA==
+X-Gm-Gg: AZFdTZckgKQh0UZusYJOKA+TN+no1r3zURuBx2KFSr4gQWzaJW+mIuxbVCrvdZd1rW2
+	7zNakb2WyxG1FmQDbUhHkx2Bq9r0INrwIHUbFZHj/5WKUoOBqumqeH/HIE7rxvTsC7+1q8UFT+k
+	Xbzx5Ydyya9xfTQHVXeyQXeleM/ezprmnE6J90aYLZdFYbAM7dyY4UOVoI3V1QRGpNhkXQAPT8f
+	Qk99Cqhho8VZTMTr5lmJm4QJAPLSbyIAxZZXWe+dIaYvaENoQm7XKmbGP+x1+oXeT72X9xv1Nn/
+	PNQtNz6utNulh7FdqMZb2s2o+1xSK6cQYLg2fzhpyU7y0FAocWUVjx7vnsRnbzJx9eOCZ2TFeNi
+	fF5NmqQPjZ9DhWjX1IvcNkJs2HX/RBpGbc09Iaax5pw==
+X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr876468225e9.5.1796203216816;
+        Wed, 02 Dec 2026 01:20:16 -0800 (PST)
+X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr876467515e9.5.1796203216240;
+        Wed, 02 Dec 2026 01:20:16 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906640a2sm666962485e9.0.2026.12.02.01.20.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:20:14 -0800 (PST)
+Date: Wed, 2 Dec 2026 04:20:12 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Stefano Garzarella <sgarzare@redhat.com>
+Cc: Bilal Hashim <AeeSec@126.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Eugenio Perez <eperezma@redhat.com>, phind.uet@gmail.com,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vhost/vsock: wait for RCU grace period before
+ rehashing CID
+Message-ID: <20261202041047-mutt-send-email-mst@kernel.org>
+References: <179602872770.13688.17108715679213800277@126.com>
+ <aw7fDHS1lUMOlvb2@sgarzare-redhat>
+ <179614298864.2872.3567081270371906851@126.com>
+ <aw_ahizdIqG-a7dt@sgarzare-redhat>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -107,127 +121,215 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw_ahizdIqG-a7dt@sgarzare-redhat>
 
-From: Lin Jiapeng <jiapenglin@tencent.com>
+On Wed, Dec 02, 2026 at 10:06:33AM +0100, Stefano Garzarella wrote:
+> On Wed, Dec 02, 2026 at 12:36:28AM +0800, Bilal Hashim wrote:
+> > In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
+> > assigned, hash_del_rcu(&vsock->hash) is immediately followed by
+> > hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
+> > waiting for an RCU grace period.
+> > 
+> > Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
+> > its next pointer while concurrent RCU readers in vhost_vsock_get()
+> > (called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
+> > vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
+> > This can cause RCU readers to:
+> > - jump to another hash bucket or terminate early, missing unrelated active
+> >  vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
+> >  to reset healthy connections or vhost_transport_send_pkt() to return
+> >  -ENODEV); or
+> > - loop indefinitely inside an RCU read-side critical section (RCU stall /
+> >  soft lockup) when two instances in the same bucket are repeatedly
+> >  rehashed via VHOST_VSOCK_SET_GUEST_CID.
+> > 
+> > Fix this by returning early when the CID is unchanged and calling
+> 
+> Is this another optimization to be fixed in another patch?
+> 
+> I mean why this 2 changes should be in a single patch?
+> 
+> Also, this maybe can be combined when we check `other`, I mean something
+> like this:
+> 
+> 	mutex_lock(&vhost_vsock_mutex);
+> 	other = vhost_vsock_get(guest_cid, vsock->net);
+> 	if (other) {
+>                 int ret = other == vsock ? 0 : -EADDRINUSE;
+> 
+>                 mutex_unlock(&vhost_vsock_mutex);
+>                 return ret;
+>         }
+> 
+> But again, this should go in another patch IMHO.
+> 
+> > synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
+> > and re-inserting into vhost_vsock_hash.
+> > 
+> > Found by manual code inspection.
+> 
+> Since you just ignored me on v1:
+> 
+> mmm, really, it seems related to
+> https://lore.kernel.org/all/sashiko-outbox-222286@kernel.org/
+> no?
+> 
+> > 
+> > Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Bilal Hashim <AeeSec@126.com>
+> > ---
+> > Changes in v2:
+> > - Drop READ_ONCE()/WRITE_ONCE() changes on vsock->guest_cid, which are
+> >  already addressed separately by Nguyen's patch (thanks to Stefano
+> >  Garzarella for pointing this out).
+> > - Update Fixes: tag to 834e772c8db0 ("vhost/vsock: fix use-after-free in
+> >  network stack callers"), which introduced vhost_vsock_hash.
+> > ---
+> > drivers/vhost/vsock.c | 9 ++++++++-
+> > 1 file changed, 8 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+> > index 88a3103..622b9cc 100644
+> > --- a/drivers/vhost/vsock.c
+> > +++ b/drivers/vhost/vsock.c
+> > @@ -856,8 +856,15 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+> > 		return -EADDRINUSE;
+> > 	}
+> > 
+> > -	if (vsock->guest_cid)
+> > +	if (vsock->guest_cid == guest_cid) {
+> > +		mutex_unlock(&vhost_vsock_mutex);
+> > +		return 0;
+> > +	}
+> > +
+> > +	if (vsock->guest_cid) {
+> > 		hash_del_rcu(&vsock->hash);
+> > +		synchronize_rcu();
+> 
+> We have vhost_vsock_mutex held here, is this okay?
+> 
+> Stefano
+> 
+> > +	}
+> > 
+> > 	vsock->guest_cid = guest_cid;
+> > 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+> > 
 
-QFQ+ rotates a group's occupied-slot bitmap when an older aggregate start
-time requires a backward adjustment. TencentOS Corvus AI found that a
-crafted QFQ configuration and packet sequence can corrupt this state and
-crash the kernel.
 
-An unserviced group can retain an old finish time while q->V advances.
-qfq_update_start() may copy that timestamp to an aggregate reactivated in
-a nonempty group. The resulting rotation does not account for the highest
-occupied slot, so it can move offsets beyond QFQ_MAX_SLOTS, lose bitmap
-bits, or alias distinct logical offsets onto one hlist. These are old
-timestamps on live aggregates, so flushing them would discard valid
-scheduling state. A later class change removes such an aggregate and
-clears bits beyond full_slots, leading to this report:
+Btw is it ok to hold srcu here? It's easily 20-100ms. does this happen
+on each vm boot? maybe just use nulls?  E.g. below (untested)?
+Feel free to use.
 
-  [   33.849150] BUG: KASAN: slab-out-of-bounds in qfq_choose_next_agg+0xd04/0xd90
-  [   33.849700] Read of size 8 at addr ff11000103386010 by task repro/72
-  [   33.850270] CPU: 0 UID: 1000 PID: 72 Comm: repro Not tainted 7.4.0-rc4 #1 PREEMPT(lazy)
-  [   33.850622] Call Trace:
-  [   33.851402] qfq_choose_next_agg+0xd04/0xd90
-  [   33.851494] qfq_dequeue+0x365/0x14b0
-  [   33.851647] qdisc_peek_dequeued+0x91/0x280
-  [   33.851725] tbf_dequeue+0x91/0xcd0
-  [   33.851813] __qdisc_run+0x184/0x1830
-  [   33.851908] __dev_queue_xmit+0x27f7/0x3a50
-  [   33.852797] packet_sendmsg+0x2270/0x4dd0
-  [   33.853363] __sys_sendto+0x430/0x480
-  [   33.853674] __x64_sys_sendto+0xe0/0x1c0
-  [   33.854150] do_syscall_64+0x108/0x600
-  [   33.854412] entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  [   33.858951] Kernel panic - not syncing: KASAN: panic_on_warn set ...
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 
-Bound backward rotation using the highest occupied bit. If the decrease
-exceeds the available headroom, advance the activating aggregate's S, F,
-and rounded start time by the same slot-aligned delta before rotating.
-This keeps occupied offsets within the bitmap and slot array, preserves
-F-S and the logical-to-physical mapping, and leaves representable
-rotations unchanged.
-
-With CONFIG_NET_SCH_QFQ, CONFIG_NET_SCH_TBF, CONFIG_VETH, and KASAN
-enabled, an unprivileged user that can create user and network namespaces
-can reproduce this in a single-vCPU guest. The reproducer creates veth
-with TBF above QFQ, uses packet sends and class changes to force the
-rotation and remove displaced aggregates, then sends more packets to
-select the corrupted group. No race or heap grooming is required. The
-recorded unfixed KASAN kernel panicked in qfq_choose_next_agg(); the
-fixed kernel completed the same sequence.
-
-Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR cost")
-Reported-by: TencentOS Corvus AI <corvus@tencent.com>
-Signed-off-by: Lin Jiapeng <jiapenglin@tencent.com>
 ---
-v3:
- - Clarify that old timestamps belong to live aggregates and explain the
-   complete trigger path.
- - Add concise reproduction conditions and KASAN evidence; code is unchanged.
 
-v2: https://lore.kernel.org/netdev/20261124040208.13282-1-ljp1205831794@gmail.com/
-v1: https://lore.kernel.org/all/20261116121710.77403-1-ljp1205831794@gmail.com/
-
- net/sched/sch_qfq.c |   23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
-
-diff --git a/net/sched/sch_qfq.c b/net/sched/sch_qfq.c
-index e900890e9c54..3e2b40bea668 100644
---- a/net/sched/sch_qfq.c
-+++ b/net/sched/sch_qfq.c
-@@ -843,9 +843,9 @@ static void qfq_make_eligible(struct qfq_sched *q)
-  * The index of the slot in which the input aggregate agg is to be
-  * inserted must not be higher than QFQ_MAX_SLOTS-2. There is a '-2'
-  * and not a '-1' because the start time of the group may be moved
-- * backward by one slot after the aggregate has been inserted, and
-- * this would cause non-empty slots to be right-shifted by one
-- * position.
-+ * backward after the aggregate has been inserted, and this would cause
-+ * non-empty slots to be right-shifted. Backward rotation is separately
-+ * bounded so that every occupied slot stays below QFQ_MAX_SLOTS.
-  *
-  * QFQ+ fully satisfies this bound to the slot index if the parameters
-  * of the classes are not changed dynamically, and if QFQ+ never
-@@ -965,7 +965,8 @@ static struct qfq_aggregate *qfq_slot_scan(struct qfq_group *grp)
-  * because we use ffs() to find the first non-empty slot.
-  * This covers decreases in the group's start time, but what about
-  * increases of the start time ?
-- * Here too we should make sure that i is less than 32
-+ * The caller keeps every occupied slot below QFQ_MAX_SLOTS after the
-+ * shift, preserving the one-to-one mapping between bits and bucket lists.
-  */
- static void qfq_slot_rotate(struct qfq_group *grp, u64 roundedS)
- {
-@@ -1300,7 +1301,8 @@ static int qfq_enqueue(struct sk_buff *skb, struct Qdisc *sch,
- static void qfq_schedule_agg(struct qfq_sched *q, struct qfq_aggregate *agg)
- {
- 	struct qfq_group *grp = agg->grp;
--	u64 roundedS;
-+	u64 roundedS, slot;
-+	unsigned int max_back;
- 	int s;
+diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+index 0cb87971d7491..28fa2220f2588 100644
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -15,6 +15,8 @@
+ #include <linux/virtio_vsock.h>
+ #include <linux/vhost.h>
+ #include <linux/hashtable.h>
++#include <linux/list_nulls.h>
++#include <linux/rculist_nulls.h>
  
- 	roundedS = qfq_round_down(agg->S, grp->slot_shift);
-@@ -1318,6 +1320,17 @@ static void qfq_schedule_agg(struct qfq_sched *q, struct qfq_aggregate *agg)
- 		if (!qfq_gt(grp->S, agg->S))
- 			goto skip_update;
+ #include <net/af_vsock.h>
+ #include "vhost.h"
+@@ -43,7 +45,14 @@ enum {
  
-+		slot = (grp->S - roundedS) >> grp->slot_shift;
-+		max_back = QFQ_MAX_SLOTS - 1 - __fls(grp->full_slots);
-+		if (unlikely(slot > max_back)) {
-+			u64 deltaS = grp->S - roundedS -
-+				((u64)max_back << grp->slot_shift);
+ /* Used to track all the vhost_vsock instances on the system. */
+ static DEFINE_MUTEX(vhost_vsock_mutex);
+-static DEFINE_READ_MOSTLY_HASHTABLE(vhost_vsock_hash, 8);
++#define VHOST_VSOCK_HASH_BITS 8
++#define VHOST_VSOCK_HASH_SIZE (1 << VHOST_VSOCK_HASH_BITS)
++static struct hlist_nulls_head vhost_vsock_hash[VHOST_VSOCK_HASH_SIZE];
 +
-+			agg->S += deltaS;
-+			agg->F += deltaS;
-+			roundedS += deltaS;
-+		}
++static inline u32 vhost_vsock_hash_key(u32 cid)
++{
++	return hash_min(cid, VHOST_VSOCK_HASH_BITS);
++}
+ 
+ struct vhost_vsock {
+ 	struct vhost_dev dev;
+@@ -52,7 +61,7 @@ struct vhost_vsock {
+ 	netns_tracker ns_tracker;
+ 
+ 	/* Link to global vhost_vsock_hash, writes use vhost_vsock_mutex */
+-	struct hlist_node hash;
++	struct hlist_nulls_node hash;
+ 
+ 	struct vhost_work send_pkt_work;
+ 	struct sk_buff_head send_pkt_queue; /* host->guest pending packets */
+@@ -75,9 +84,12 @@ static u32 vhost_transport_get_local_cid(void)
+ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
+ {
+ 	struct vhost_vsock *vsock;
++	struct hlist_nulls_node *node;
++	u32 bucket = vhost_vsock_hash_key(guest_cid);
++	struct hlist_nulls_head *head = &vhost_vsock_hash[bucket];
+ 
+-	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
+-				   lockdep_is_held(&vhost_vsock_mutex)) {
++begin:
++	hlist_nulls_for_each_entry_rcu(vsock, node, head, hash) {
+ 		u32 other_cid = vsock->guest_cid;
+ 
+ 		/* Skip instances that have no CID yet */
+@@ -88,6 +100,13 @@ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
+ 		    vsock_net_check_mode(net, vsock->net))
+ 			return vsock;
+ 	}
++	/*
++	 * If we ended on a nulls marker for a different bucket,
++	 * there was a concurrent move to another chain.
++	 * Restart as in Documentation/RCU/rculist_nulls.rst.
++	 */
++	if (get_nulls_value(node) != bucket)
++		goto begin;
+ 
+ 	return NULL;
+ }
+@@ -802,7 +821,7 @@ static int vhost_vsock_dev_release(struct inode *inode, struct file *file)
+ 
+ 	mutex_lock(&vhost_vsock_mutex);
+ 	if (vsock->guest_cid)
+-		hash_del_rcu(&vsock->hash);
++		hlist_nulls_del_rcu(&vsock->hash);
+ 	mutex_unlock(&vhost_vsock_mutex);
+ 
+ 	/* Wait for other CPUs to finish using vsock */
+@@ -859,10 +878,11 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+ 	}
+ 
+ 	if (vsock->guest_cid)
+-		hash_del_rcu(&vsock->hash);
++		hlist_nulls_del_rcu(&vsock->hash);
+ 
+ 	vsock->guest_cid = guest_cid;
+-	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
++	hlist_nulls_add_head_rcu(&vsock->hash,
++				 &vhost_vsock_hash[vhost_vsock_hash_key(vsock->guest_cid)]);
+ 	mutex_unlock(&vhost_vsock_mutex);
+ 
+ 	return 0;
+@@ -1040,7 +1060,10 @@ static struct miscdevice vhost_vsock_misc = {
+ 
+ static int __init vhost_vsock_init(void)
+ {
+-	int ret;
++	int i, ret;
 +
- 		/* create a slot for this agg->S */
- 		qfq_slot_rotate(grp, roundedS);
- 		/* group was surely ineligible, remove */
-base-commit: 0d39bf81267861742b80d5f1c52e8a63e9ca0ca1
--- 
-2.55.0
++	for (i = 0; i < VHOST_VSOCK_HASH_SIZE; i++)
++		INIT_HLIST_NULLS_HEAD(&vhost_vsock_hash[i], i);
+ 
+ 	ret = vsock_core_register(&vhost_transport.transport,
+ 				  VSOCK_TRANSPORT_F_H2G);
+
+
+
