@@ -1,81 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201550;
-	b=AXKurNuwnAmPBelTXeLG8x8f4CJ4ZnSI8j4qo7AxG1gy1G395MMxDraYwe15ldA2WsJw
-	 /Pql8WGaWppaDY+/PVoi1eeycVh7N2HeCGACuGGrUBD8EW+Z3Na/RxB+p6a3bYaDCi7bS
-	 BYhjZl++WXa8S3keG14+fWxiusrifUfOs1y1WY+9PAU70Y3pEPBq55hLz7RhHwFIV5lq1
-	 RZef5TcByqDKz2HTf9cyAdFLvc/J1+shJLl/zVUUnrDG2MGUjyC4ccjVX7Y4b1iSey8ji
-	 JLem1gTiGERWMNWs85hIDC7o8jNVELIX0lSU1ISMOcb/gCwkdIZcVWnTW8ktiAWuCFQ==
+	t=1796201793;
+	b=vC23t9UTIHv/ovNoNgG002ENfntQcJ9Bkl03A9B9jriP0oIOMn63XHMuQhEoBCy9bnB/
+	 NcNNH+w9vjBmtHyf7vbrM3xKyFE0jjk7GqCEBzIW/KellK4Sr6XWgVKjd9cmyntydzKWD
+	 BXk2DsAT2tXC9bTjSDfxo43b52LPf9Lxd+BRtuyiebDOiApxv4wQPjI5gambvHIdcCGHt
+	 nwkU3bW0uRTmn57s/C8U/2J3fL7QpB5SWLFzD1RHhOnEdpGWNtjIR2KZ/7Vn5H0bWYt9N
+	 WD9GkLhZR3dV715tcYSIZvaNFAwsJBcuUDcpXpfjW+UhlptSTRAAcSulHmwt3knYxcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201550;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=E02FqgGFQzlTXLyU1LvAbsbmdDW/d41UicUcYv3N/fQ=;
-	b=MKZFoYNjOFoZXrgNyqJ0oUsSSRqwdcOZ9ulU0lln74tPcsnkwBbVZ9FgHv8o6c18rrO1
-	 KRIiuo642tui8SNrHbjIycik9GS+86VnMZrdT6jh5vpSbfQQ5V/KpQua8pTHPwxfiKfmg
-	 IWumxciVzP4RfCBFvNZh9BDMuJPYvHpb3XZou1bpmW/OwesRs5f0GIpbZWFphwk6CwaJO
-	 QD7PkarGqKs2evYv0Y7GRbEmIIyPvJGYE75pBp3cOV0akb07161rX4t6Ifuc2EXesZ4JH
-	 cEQZbAhU/0incPi7ABV3ay3fM/Mbz/Q5YKeBOY+asj6ZPoZur9PryWHKhNsQJLZ6TxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201793;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=8er3tMuGEF8RBymBQ+EkE6khKuChT71MCRMU83qXVsg=;
+	b=VezGIVhWeXRITKwQg7vbZ9+iDLgj5QKw8dr3angUSlSKc7j/HPJZpzeTmhr9UcxjEV+E
+	 dimKmmZPgf5Q7zCqBoM0rr/5aYcVkIPK4th9dMzesg/9I/XCqlFni1sy2SSTRLVdHSS4/
+	 KcVes7zUN3cZexTiPVxe9SKCkwi+FB0Vv++f62ECDY6xnlYJwAiBU59nNmV5pG/3Pp8be
+	 9E0WNZS1UYs/9Rd6hbpZwgISWgHu/6LDuOZr0V+3eUrlseCzMjEprj2tAPt5760G5ypvP
+	 lHC0GjAXh7qJ6xyxuMJYqVDi88FL6hXbhsRLfsYjlkrvWxruxxbYkmBm9I8Zh+wzZGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="oS77oK/1";
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dmarc=pass header.from=realsil.com.cn;
+	spf=pass smtp.mailfrom=realsil.com.cn;
+	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b="U/G52yAK";
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD31606A338;
-	Wed,  2 Dec 2026 08:52:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD31606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB12E606A327;
+	Wed,  2 Dec 2026 08:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB12E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=oS77oK/1
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jfWjG3f8gzB9;
-	Wed, 02 Dec 2026 09:52:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796201538;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=E02FqgGFQzlTXLyU1LvAbsbmdDW/d41UicUcYv3N/fQ=;
-	b=oS77oK/1u4p9Wn5N4RxXjJh2VBroXoUxeT4Xonp4GNJo9ouMh4UztQHEQ5bsSd13QKDtFx
-	wYu0LuLLIDjr0ppEvkK+qP7td82A0RwUMbfRprybN8O+JRjscTfVzFeUzqocLOqBAgGHH2
-	FGSGgqPvK3rkHbN905jAiE3xuNE/t0lRossPy5HbnKfBfbJdYA9PHnwvwAXOQnejJjkLxU
-	5PBiGTawgAyVzIaC7BWHc666vTS1Gx7Av7FrQTIpmTzeVRMxCtU2Sjc/Z906zLsSGq0Jq5
-	S/xxRXvrjuAt+n8wgc3VAxmjeDMuHDnEG/7l/TBRJzPfFCj6pGej6u5Q9Vow8Q==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH ipsec v3 2/2] selftests: net: add a test for xfrm policy removal
-Date: Wed,  2 Dec 2026 09:52:03 +0100
-Message-ID: <1894c17e6f839d233000b58186131d442d3e9672.1796200887.git.ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796200887.git.ralf@mandelbit.com>
-References: <cover.1796200887.git.ralf@mandelbit.com>
+	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=U/G52yAK
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B28tWEv9827329, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
+	s=dkim; t=1796201735;
+	bh=8er3tMuGEF8RBymBQ+EkE6khKuChT71MCRMU83qXVsg=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=U/G52yAKqLz3tx/WaEqz+ZUQL8RKwfX7SjOezS9SETI57mfKS60Mb6kd+7YYppPZ4
+	 lj6FPEuNOvt8+AD1TafSrAxAqyJIkTtfHcO+0IVrmQ0ddrRqCPaCZaDpHUzSTWpr47
+	 akyLrR8rlIAlf7PS3NFBawxSc+MzduUlq7yA9cIdfYBMNjh4U7zx/ggRQ3tR+hKnAq
+	 TzYtDM6qgzfJkRkiGpghB7tUIBWvzb/QXBIZ4oj3JCnn7qDH1V5IxBOJiluAGeARZ2
+	 X/O0arpeqWZVRBlklg8h+QphmLmJNdU5XR6wXzZk2E/vs+zX+QvRj/XXVfu8CxR3Qi
+	 pNMR7qsCU4dFg==
+Received: from RS-EX-MBS1.realsil.com.cn ([172.29.17.101])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B28tWEv9827329
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 2 Dec 2026 16:55:34 +0800
+Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
+ RS-EX-MBS1.realsil.com.cn (172.29.17.101) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 16:55:32 +0800
+Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
+ RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.056; Wed,
+ 2 Dec 2026 16:55:32 +0800
+From: Javen <javen_xu@realsil.com.cn>
+To: Nicolai Buchwitz <nb@tipi-net.de>
+CC: "andrew@lunn.ch" <andrew@lunn.ch>, "hkallweit1@gmail.com"
+	<hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
+	<edumazet@google.com>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "maxime.chevallier@bootlin.com"
+	<maxime.chevallier@bootlin.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "daniel@makrotopia.org"
+	<daniel@makrotopia.org>, "vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
+Subject: RE: [PATCH net-next v5 3/4] net: phy: realtek: add PTP clock support
+ for RTL8127a
+Thread-Topic: [PATCH net-next v5 3/4] net: phy: realtek: add PTP clock support
+ for RTL8127a
+Thread-Index: AQHdgXihWXtWRJ6B0UWGXiAMAYnp7bdHcvkAgAH/EGA=
+Date: Wed, 2 Dec 2026 08:55:32 +0000
+Message-ID: <d88a3c255e50437a9e5f348519a735bf@realsil.com.cn>
+References: <20261201094454.1150-1-javen_xu@realsil.com.cn>
+ <20261201094454.1150-4-javen_xu@realsil.com.cn>
+ <f3abdf1bd4bb98dba9c3a4e4861b4f65@tipi-net.de>
+In-Reply-To: <f3abdf1bd4bb98dba9c3a4e4861b4f65@tipi-net.de>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,287 +92,110 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfWjG3f8gzB9
 
-Check that a connected UDP socket that cached its route through an allow
-policy stops sending in plaintext once that policy is deleted, deleted
-by index, expires or is flushed.
+Hi Nicolai,
 
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
----
- tools/testing/selftests/net/Makefile          |   1 +
- tools/testing/selftests/net/config            |   1 +
- .../selftests/net/xfrm_policy_removal.sh      | 236 ++++++++++++++++++
- 3 files changed, 238 insertions(+)
- create mode 100755 tools/testing/selftests/net/xfrm_policy_removal.sh
+>
+>Hi Javen
+>
+>On 1.12.2026 10:44, javen wrote:
+>> From: Javen Xu <javen_xu@realsil.com.cn>
+>>
+>> The internal PHY of RTL8127A (RTL8261C, PHY ID 0x001cc890) contains a
+>> PTP block with a free running clock that can be read, set, stepped and
+>> frequency adjusted through vendor MMD registers.
+>>
+>> Register a PTP hardware clock for it. All register accesses go through
+>> the normal blocking MDIO path, multi register sequences are serialized
+>> by a driver mutex. The frequency adjustment is cleared at probe. The
+>> clock is set from the system time when the link comes up for the first
+>> time after a PHY init or link loss.
+>
+>The code doesn't do this anymore, and time_set is unused. Please drop both=
+.
+>
+>>
+>> Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
+>> ---
+>> Changes in v3:
+>>  - Keep the clock running across PHY re-initializations, only start it
+>>    from the system time if the counter has been reset
+>>  - Only bracket the latching EXEC write with the system timestamps in
+>>    gettimex64()
+>>  - Clear phydev->priv in remove()
+>>  - Add defines for the PHY reset register
+>>  - Depend on NETWORK_PHY_TIMESTAMPING from this patch on
+>>
+>> Changes in v4:
+>>  - Set the clock from the system time on link up, after a PHY init or
+>>    link loss
+>>  - Don't fail the PHY probe if PTP setup fails
+>>
+>> Changes in v5:
+>>  - Don't set the clock from the system time on link up, leave the time
+>>    to userspace.
+>> ---
+>
+>> [...]
+>
+>> +static int rtl8127a_ptp_poll(struct rtl8127a_ptp *ptp, u16 reg, u16
+>> mask,
+>> +                          bool set)
+>> +{
+>> +     int ret, val;
+>> +
+>> +     ret =3D read_poll_timeout(rtl8127a_ptp_read, val,
+>> +                             val < 0 || !!(val & mask) =3D=3D set, 1, 1=
+000,
+>> +                             false, ptp, reg);
+>
+>Could use phy_read_mmd_poll_timeout() ?
+>
+>> [...]
+>
+>> +static int rtl8127a_ptp_hwtstamp_enable(struct rtl8127a_ptp *ptp,
+>> +bool
+>> enable)
+>> +{
+>> +     int ret;
+>> +
+>> +     mutex_lock(&ptp->lock);
+>> +
+>> +     ret =3D rtl8127a_ptp_modify(ptp, RTL8127A_PTP_SYNCE_CTL,
+>> +                               RTL8127A_PTP_SYNCE_EN, 0);
+>> +     if (ret)
+>> +             goto out;
+>> +
+>> +     if (enable) {
+>
+>Unused until 4/4, maybe move it there ?
+>
+>> [...]
+>
+>> +static int rtl8127a_ptp_adjfine(struct ptp_clock_info *info, long
+>> scaled_ppm)
+>> +{
+>> +     struct rtl8127a_ptp *ptp =3D container_of(info, struct
+>> +rtl8127a_ptp,
+>> info);
+>> +     s32 ppb =3D scaled_ppm_to_ppb(scaled_ppm);
+>
+>diff_by_scaled_ppm() would keep the full resolution.
+>
+>> [...]
+>
+>> +static int rtl8127a_ptp_gettimex64(struct ptp_clock_info *info,
+>> +                                struct timespec64 *ts,
+>> +                                struct ptp_system_timestamp *sts) {
+>
+>What happens when r8169 is runtime suspended? Nothing on this path
+>resumes it.
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 9180b9bec515..bdc31252a6fc 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -136,6 +136,7 @@ TEST_PROGS := \
- 	vrf_route_leaking.sh \
- 	vrf_strict_mode_test.sh \
- 	xfrm_policy.sh \
-+	xfrm_policy_removal.sh \
- 	xfrm_state.sh \
- # end of TEST_PROGS
- 
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index d4416f8bdcfd..d5d289089059 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -18,6 +18,7 @@ CONFIG_DUMMY=y
- CONFIG_GENEVE=m
- CONFIG_GTP=m
- CONFIG_IFB=y
-+CONFIG_INET6_ESP=y
- CONFIG_INET_DIAG=y
- CONFIG_INET_ESP=y
- CONFIG_INET_ESP_OFFLOAD=y
-diff --git a/tools/testing/selftests/net/xfrm_policy_removal.sh b/tools/testing/selftests/net/xfrm_policy_removal.sh
-new file mode 100755
-index 000000000000..bbd8e67d57ff
---- /dev/null
-+++ b/tools/testing/selftests/net/xfrm_policy_removal.sh
-@@ -0,0 +1,236 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Test that removing an xfrm policy invalidates the routes that sockets
-+# cached while it was in place.
-+#
-+# An allow policy without templates exempts UDP to one port from an ESP
-+# policy with a lower priority. A connected UDP socket sends a datagram
-+# through the allow policy, caching a plain route, then the allow policy is
-+# deleted, deleted by index, expires or is flushed, and the socket sends
-+# again. The datagrams sent after the removal must be encrypted, as counted
-+# by the SA. For the flush, the output default is block instead of the ESP
-+# policy, so these sends must fail.
-+
-+source lib.sh
-+
-+NS=""
-+SRC=""
-+DST=""
-+PORT=5002
-+COUNT=10
-+KEY=0x0102030405060708090a0b0c0d0e0f1011121314
-+
-+cleanup() {
-+	stop_sender
-+	cleanup_all_ns
-+}
-+
-+trap cleanup EXIT
-+
-+# setup creates the namespace, a dummy device with the IPv$1 sender
-+# address and the state and policies for removal $2. It returns
-+# $ksft_skip if the system lacks something the test needs, and fails if
-+# a policy is rejected.
-+setup() {
-+	local family=$1
-+	local mode=$2
-+	local addr=(10.0.0.1/24)
-+	local limit=()
-+
-+	SRC=10.0.0.1
-+	DST=10.0.0.2
-+	if [ "$family" = 6 ]; then
-+		SRC=2001:db8::1
-+		DST=2001:db8::2
-+		addr=(2001:db8::1/64 nodad)
-+	fi
-+
-+	setup_ns NS || return "$ksft_skip"
-+	# The datagrams only need to leave the sender: a dummy device drops
-+	# them and needs no neighbour resolution for the peer.
-+	ip -n "$NS" link add dummy0 type dummy || return "$ksft_skip"
-+	# No link-local address: adding its routes would advance the route
-+	# generation and hide a missing invalidation.
-+	ip -n "$NS" link set dummy0 addrgenmode none
-+	ip -n "$NS" link set dummy0 up
-+	ip -n "$NS" addr add "${addr[@]}" dev dummy0
-+
-+	# The SA that the ESP policy requires. Its packet counter tells
-+	# which datagrams were encrypted.
-+	ip -n "$NS" xfrm state add src "$SRC" dst "$DST" proto esp spi 0x1000 \
-+		reqid 1 mode transport aead 'rfc4106(gcm(aes))' "$KEY" 128 ||
-+		return "$ksft_skip"
-+	if [ "$mode" = flush ]; then
-+		# A flush also removes the ESP policy, so rely on the output
-+		# default instead.
-+		ip -n "$NS" xfrm policy setdefault in accept fwd accept \
-+			out block || return "$ksft_skip"
-+	else
-+		ip -n "$NS" xfrm policy add src "$SRC" dst "$DST" dir out \
-+			priority 100 tmpl src "$SRC" dst "$DST" proto esp \
-+			reqid 1 mode transport || return 1
-+	fi
-+	# The allow policy, which takes precedence for the test port.
-+	if [ "$mode" = expire ]; then
-+		limit=(limit time-hard 3)
-+	fi
-+	ip -n "$NS" xfrm policy add src "$SRC" dst "$DST" proto udp \
-+		dport "$PORT" dir out priority 10 action allow "${limit[@]}" ||
-+		return 1
-+}
-+
-+# sender runs in the namespace and keeps one UDP socket connected to
-+# $1 port $2, so that the route it caches survives across the removal.
-+# For each count it reads, it sends that many datagrams and prints how
-+# many sends failed.
-+# shellcheck disable=SC2329 # run in the namespace through declare -f
-+sender() {
-+	local fails
-+	local n
-+	local i
-+
-+	exec 3>"/dev/udp/$1/$2" || exit 1
-+	while read -r n; do
-+		fails=0
-+		for ((i = 0; i < n; i++)); do
-+			echo >&3 2>/dev/null || fails=$((fails + 1))
-+		done
-+		echo "$fails"
-+	done
-+}
-+
-+start_sender() {
-+	coproc SENDER {
-+		ip netns exec "$NS" bash -c \
-+			"$(declare -f sender); sender $DST $PORT"
-+	}
-+}
-+
-+stop_sender() {
-+	if [ -n "$SENDER_PID" ]; then
-+		kill "$SENDER_PID" 2>/dev/null
-+		wait "$SENDER_PID" 2>/dev/null
-+	fi
-+}
-+
-+send_datagrams() {
-+	local fails
-+
-+	# Ask the sender for $1 datagrams
-+	echo "$1" >&"${SENDER[1]}" || return 1
-+	# and print how many of its sends failed.
-+	read -r -t 5 fails <&"${SENDER[0]}" || return 1
-+	echo "$fails"
-+}
-+
-+# sa_packets prints the number of packets that the SA has encrypted.
-+sa_packets() {
-+	ip -n "$NS" -s xfrm state |
-+		sed -nE 's/^\s*[0-9]+\(bytes\), ([0-9]+)\(packets\)$/\1/p'
-+}
-+
-+# sent_encrypted sends one datagram and succeeds if the SA encrypted it.
-+# shellcheck disable=SC2329 # called through slowwait
-+sent_encrypted() {
-+	local esp
-+
-+	esp=$(sa_packets)
-+	send_datagrams 1 >/dev/null
-+	[ "$(sa_packets)" -gt "$esp" ]
-+}
-+
-+# allow_policy_gone succeeds once the allow policy is no longer installed.
-+allow_policy_gone() {
-+	! ip -n "$NS" xfrm policy list dir out | grep -q "dport $PORT"
-+}
-+
-+remove_allow_policy() {
-+	local mode=$1
-+	local index
-+
-+	case $mode in
-+	delete)
-+		ip -n "$NS" xfrm policy delete src "$SRC" dst "$DST" \
-+			proto udp dport "$PORT" dir out
-+		;;
-+	index)
-+		index=$(ip -n "$NS" -s xfrm policy list dir out |
-+			grep -A1 "dport $PORT" |
-+			sed -nE 's/.* index ([0-9]+) .*/\1/p')
-+		ip -n "$NS" xfrm policy delete dir out index "$index"
-+		;;
-+	expire)
-+		slowwait 10 allow_policy_gone
-+		;;
-+	flush)
-+		ip -n "$NS" xfrm policy flush
-+		;;
-+	esac
-+	allow_policy_gone
-+}
-+
-+run_test() {
-+	local family=$1
-+	local mode=$2
-+	local name="IPv$family: send after $3"
-+	local plain
-+	local fails
-+	local sent
-+	local esp
-+	local ret
-+
-+	RET=0
-+
-+	setup "$family" "$mode"
-+	ret=$?
-+	if [ "$ret" = "$ksft_skip" ]; then
-+		log_test_skip "$name"
-+		cleanup_all_ns
-+		return
-+	elif [ "$ret" != 0 ]; then
-+		check_err 1 "a policy was rejected"
-+		log_test "$name"
-+		cleanup_all_ns
-+		return
-+	fi
-+
-+	start_sender
-+	fails=$(send_datagrams 1)
-+	check_err $? "the sender did not answer"
-+	check_err "$fails" "the datagram through the allow policy failed"
-+	esp=$(sa_packets)
-+	check_err "$esp" "the allow policy did not apply"
-+
-+	remove_allow_policy "$mode"
-+	check_err $? "the allow policy was not removed"
-+	if [ "$mode" = expire ]; then
-+		# An IPv6 expiry invalidates the routes from a work item
-+		slowwait 5 sent_encrypted
-+		esp=$(sa_packets)
-+	fi
-+
-+	fails=$(send_datagrams "$COUNT")
-+	check_err $? "the sender did not answer"
-+	if [ "$mode" = flush ]; then
-+		sent=$((COUNT - fails))
-+		check_err "$sent" "$sent of $COUNT datagrams not blocked"
-+	else
-+		plain=$((COUNT - fails - $(sa_packets) + esp))
-+		check_err "$fails" "$fails of $COUNT sends failed"
-+		check_err "$plain" \
-+			"$plain of $COUNT datagrams sent in plaintext"
-+	fi
-+
-+	log_test "$name"
-+	cleanup
-+}
-+
-+for family in 4 6; do
-+	run_test "$family" delete "policy deletion"
-+	run_test "$family" index "policy deletion by index"
-+	run_test "$family" expire "policy expiry"
-+	run_test "$family" flush "policy flush"
-+done
-+
-+exit "$EXIT_STATUS"
--- 
-2.56.1
+I think we could resume the MAC around the PHC callbacks with pm_runtime_re=
+sume_and_get(phydev->mdio.bus->parent), or only take a reference with pm_ru=
+ntime_get_if_active() and return -EBUSY while the MAC is suspended, so the =
+PHC doesn't wake up the NIC (and re-init the PHY) while there is no link.
+Which one do you prefer?
 
+Thanks,
+Javen
