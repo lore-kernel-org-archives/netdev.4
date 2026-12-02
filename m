@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179207;
-	b=QXf5lajXzPg4AsJlBsdshk+9pzi9VrrVajsrFXAQXjfDknKUuTt2DfET74JjO8tNDW7O
-	 WENT61J66hDBxM+kYNf+uchudJvnpiXFE7JJIWDyJU5oKe6jC9+PbcrnopcpUo7+4Vhj0
-	 pXHo64Y2msGIufdhro46CNX4Djy+JaXtQdi+r/d2xiPXeDdUb7q8PVLMdVOpI1eOefzya
-	 KGyxHXY85C3Xo8ZO/cWuhjp1HDhaHX1yedIJ1y9NxRwzrNVb3Kzik8H/VUYNMKAfgXydV
-	 Bd57ZVf6Jbj+IZgQDyAlmhV6xBARpaSd8hv3O/nHo3j6dTkcngXH/pBO4l7E4Uzz0jg==
+	t=1796179209;
+	b=R/r+BLbY6vcpglwnDjtOLy/ttj3kF+um/OuOk7IKngxd35PJrPnlzapJ2ttmkHgJI38/
+	 Aj49O9k8QhE6qmlDzBYrOL8qiFBG0X50Nhg6GzxuXwGdN6oVEwDkiCi2Hx8g2ACpI3zmP
+	 25K5kDo1FoR+rEAuDeX94rnOTH3vyAAlyUqyZC8iY2FC9fqtZfGb2Mv5zzQRlHC5lWAzx
+	 G2a7unLPo1QAtscj7GaFE8lDr6onXbmVUAptKiXhozT0xpZeB/R1tqzVQuy8d+tO8TZGj
+	 uU5BnT/JrkcVGnJGpnlni2HKvEsNcRHfkKmkr4bZIX43+k51V5sH0M2IIBG0IL4s5qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179209;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=k29n6he277C6dsQSs9/gohYWSe0OcG5YwIGjfmkswVY=;
-	b=AZeaDGZAmK1sm/NQYBsOOiodZa/hIXpaGlCRevOE7nUBmRHVEKtwgtmhPxgYx850V63O
-	 QCvQ7+2jJzM1tMp5wVkHpo6YcYP6AbvfHHfNlovBEIL5zbrkvyjjCdc1h1hGO1sB4w3Ll
-	 oYhwPZB/kuCyS+xiz5jkwCWbXVo/HocIFE/GhnQ01bh660lmk36Hp4GUxLFlK4EhAfmyr
-	 METcFzlnJrLSmrfTTR2E4n8QyV7vjinTk173fCUMa4kqJIxkj02zACW2UQqlpKPHi+Y/K
-	 2Ufb7aLYDSRsBwUt1T4J9OOVl2njBSO4ho0c/0mzn6IxRI5IGWa7aS131oOQDqPJe8A==
+	bh=/zxdXKlsdVd5FsLYc+Q+znJbbeoEipwDNHDetsvTil8=;
+	b=CeC/hVHl12UZIGJvBnYVS39F5VVM9XeR/5/0CyTt0Z07kkY0+em5xdMRxXHyBNusOnWg
+	 rWPnBQQdEF6mggLmRRLmVfaX1Gjp07kU7x46HuMNQwhh7Jf13ziJ23yFvkd4sIU7sDmZr
+	 YoI4D3jHs1UrTxtGIhsrbiAJKPjzZhIN562VlGL6+r9Rh6UImR5At2ARGqmVZCOZk73dM
+	 HiOiMfAnSGyNbpq8dUUz34Qkqpp1K4Cv+otWTQrS1Wsrnzb02GUMD/qdiV9cn6lahYREe
+	 KAZS1FT07XsyEvycAYNHlvqTT016eqqowWFqAU6mWruYViVWTjKr4OznDUHu7rIKFPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1vgTn+d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gR45Fdpn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD718606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 02:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2025606A322;
+	Wed,  2 Dec 2026 02:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1vgTn+d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79DD21F00893;
-	Wed,  2 Dec 2026 02:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gR45Fdpn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03C191F027A0;
+	Wed,  2 Dec 2026 02:40:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796179207;
-	bh=k29n6he277C6dsQSs9/gohYWSe0OcG5YwIGjfmkswVY=;
+	s=k20260515; t=1796179209;
+	bh=/zxdXKlsdVd5FsLYc+Q+znJbbeoEipwDNHDetsvTil8=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Z1vgTn+dC9v/oz5MUXyuBcOSG5DJXBXcDoTLXkqic3YCCZQrh20ic5para39D3Tmn
-	 30V+BrxibiVbJDPVDydw4EmfPvkZk4B8CsN6PUTWAssuuuBfVXVR08oqVYMKNZrpRZ
-	 qM+ptzDfXRGwmMR2T2Zco+Oy4fsSJrT3oUkxOLd01lI64jCEbwg/kdsoAPpDtKXoJ0
-	 cp/QuXUCcR0Lv0ccg87zNhjjmx1tfjWht0gV5qpXqADpD62zTK0lPrKcji9mLN1Lpz
-	 pNle+Pk6SVthEvGGyIy5MidOhRJK6FQHtyZ5k47Tms3zqUPDQW6AP5BuN/tkTYks1N
-	 qVA2z742uuETQ==
+	b=gR45FdpnKl3AhD1/9ZfQhQZBdrJbJFnQAKNp5VW3zO7/MfNp/UQ7aunhHG2BZXcrD
+	 f+Owci/LccgrbcE5NDYjaaMFBMvcMVTzCjCB23kmytpD5DZlU8ag9LXYUMxFG2nGgs
+	 X6yxSgQbP8XipXzDvUSMpA1dvUsgx1dUSf7NQSPrYZWbLKp+1sWNSvcznjiB6NhhcG
+	 itMB754RfOvIZ6wwsdH46cuzmQea870OoRu9Z5auEU4aYTqIwOsDgqpfqszJwJ4N4+
+	 yD2Y7XTaE800p/HDW1Ed1i7IiitvNDDdO4axarIvNVc8EORT0y+P3RxL/FWcdYONit
+	 3pCD65ZdMdJxA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 71784380821E;
-	Wed,  2 Dec 2026 02:40:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB8C7380821E;
+	Wed,  2 Dec 2026 02:40:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,39 +54,41 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] dpll: send the device delete notification on the last
- unregistration
+Subject: Re: [PATCH net] sctp: keep the port of a bound socket when adding an
+ address fails
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179617920625.1132066.5275624165450036397.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 02:40:06 +0000
-References: <20261125170234.294969-1-ivecera@redhat.com>
-In-Reply-To: <20261125170234.294969-1-ivecera@redhat.com>
-To: Ivan Vecera <ivecera@redhat.com>
-Cc: netdev@vger.kernel.org, vadim.fedorenko@linux.dev,
- arkadiusz.kubalewski@intel.com, jiri@resnulli.us, davem@davemloft.net,
- milena.olech@intel.com, michal.michalik@intel.com, saeedm@nvidia.com,
- tariqt@nvidia.com
+ <179617920749.1132066.14998761826667647322.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 02:40:07 +0000
+References: <179560159232.2963157.3418291084812904092@gmail.com>
+In-Reply-To: <179560159232.2963157.3418291084812904092@gmail.com>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, nhorman@tuxdriver.com, maowenan@huawei.com,
+ linux-sctp@vger.kernel.org, netdev@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 25 Nov 2026 18:02:34 +0100 you wrote:
-> A DPLL device can be registered more than once. mlx5 does this when
-> several functions of one NIC share a device. dpll_device_register()
-> sends the create notification only on the first registration, but
-> dpll_device_unregister() sends the delete notification on every
-> unregistration. Removing one function then tells userspace that the
-> device is gone while it is still registered and still listed by
-> device-get.
+On Wed, 25 Nov 2026 22:49:00 +0900 you wrote:
+> Since commit 29b99f54a8e6 ("sctp: destroy bucket if failed to bind
+> addr"), sctp_do_bind() releases the port when sctp_add_bind_addr()
+> fails. sctp_bindx_add() also calls it for each extra address of a
+> socket that is already bound, and possibly listening. There
+> sctp_get_port_local() takes no new reference, but the failure path
+> still calls sctp_put_port(), which unhashes the port and clears
+> bind_hash and inet_num while the socket keeps its other addresses and
+> stays listening. listen(0) then writes through the NULL bind_hash, and
+> accept() of a pending association oopses in sctp_clone_sock():
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] dpll: send the device delete notification on the last unregistration
-    https://git.kernel.org/netdev/net/c/adaec0098d5d
+  - [net] sctp: keep the port of a bound socket when adding an address fails
+    https://git.kernel.org/netdev/net/c/a0c304e6db0f
 
 You are awesome, thank you!
 -- 
