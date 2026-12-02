@@ -1,89 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796219465;
-	b=eDMVkiHPWZlA1SxxLCjzk2M2K5W58sSuLo0FO0YKdIMRSuDiQVHbVDUrdifDZxmZJ8wf
-	 Bna1LKBjPqpXcFdwTRuN++1+EXqjsPiWcdfnURlbNXZMvpTgy6mCX3AidHzopuMlW8Yhc
-	 dha0/87hSRBXpuqSEGnl+nqCJ+Vcu8VPYHlAXX4d6qy0wWs2Z1PUyPvx4ZYImuCR0XLpq
-	 3oFP5U/xiUkgg2DxnToVwDmiRCW+v0ZCjcE4szlGuY6NWT6lz3iaAS3uVmLy383GGd2ql
-	 zFztqHVmqi+lK/1v5sMZw35ijsDOgbgid+A9YIRaPTAMCLARBGnEsf/c1yEpHmTxpIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219465;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=z1Jeg/xifXDqG3X+sOov+CHJXlfLdgfpx0uFSm6AYKw=;
-	b=Nf11i9vWA+cIhrlbdkbbmd5s4Df+kJijzZzozRxCmxwTzQPgDW5JXhjAPwdAu11syZc7
-	 1V+0bqasBYNRaNrpVh0O2sb3eYoa5g0OVs5mx2teDpK5eubU5Urw00YhEW/df/2i6NThq
-	 WFE+BmMv1uD1afgFSjl/87tMp5amphem6/BEE5heJTCagUdjv+ufZyNWJlTnywCFfkibw
-	 yrM8mwRAqXFbyPbQTNsdwyh8m8yoCfbyWoZ+X/1DfLVqda0RvHhZQM89HJsE+JZH/QwhN
-	 VID/C+CW+A6aNEFwqB6k2J0DqCKzDHAP56uYLluUd4r6WNCYMXNkzGF7/UV3kZkO7+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EgpP3GXB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796219719;
+	b=45QbzhszPRi7qjm3r//uPIi6trB8YHe3ZwWdFvxVFF90awjUEQ8uYQYEaWxNIidQxUAL
+	 Cenn/VknijjD3TXOhlwl9wchEKO55C5IG01lKw89D3p3+hte/fnOqWuJG/0yyBSAHT420
+	 JsTKjAB6e1QTcUNp2x91+FEMbnuFIVoETXw6MaE6nAhqY8q6O0ur42zP0/ifE4x8zLH4c
+	 Iw0uehxnL16Bj7JjqXIlvf6Y6u+vKMHCm/h/j2ui/477QHEnTl1LEAMCl7bkqZ5Ad/gxq
+	 WTU5KTXXu/0ERCXt8LbbVL48QN4qyougP5J/YUOR7OlMqc4uicVbI4l1pIFfE1f1IWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219719;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=pJeAp1VPeFadO8P6pmmzoViAn+qqZmuD47U4FofTomE=;
+	b=sDBsZvLbG8scrQlS0/EJpU6LMlng/cKH2JLpcPnZ50ieT20+g/3t6EV7kYGzakxluGRs
+	 IPSF/chbfhwYKRuCnLPYcA7x/3zIwd7Yngn4yuadrEzpeBpVAuwXDmzac/bVNU4ghCfIC
+	 WWwW6cSt7taOcJw13iT6dmw1edNScSsJug0ACWBi382XUgrEUHigz7CQo0ANv80www84D
+	 FWyfRLrNbMHYhv75UWBnU3AqrYUf0SIElO0vLMlLLQSGT0ELHpQP/LwX0/7l5cctZ/g10
+	 /4ldOq2s+tv5YtCVaCJVYNGegozqTdyb4Cm+7wmQovb+dTMbkA3gdILzv6Gi2wrABBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=jHEA9kGM;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DDB606A322;
-	Wed,  2 Dec 2026 13:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11DDB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6522D606A327
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 13:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6522D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EgpP3GXB
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 734442024C3;
-	Wed, 02 Dec 2026 14:50:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796219457;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=z1Jeg/xifXDqG3X+sOov+CHJXlfLdgfpx0uFSm6AYKw=;
-	b=EgpP3GXBCGE0HFBnfhvI7YGinUH03A3zuTQtQLf8v8gJLr5tJpi/rX7wRUyqDzqXEPFFjq
-	I0e6WiQDMRJd6NuxeZ9jMCoFU5oEJrDbWLtpujbFWYfSBpM8q2rEe/iuNQrBLYo7h0Rfev
-	DG6wvwo1XECkz44qYF8kS6qPTIzQU+VT3bPB9ANn8f82IVxbJF9fNs08QoyZ1Itxe9s87T
-	7KFIJhgeN42oTdhNWEZTex5Gzp+mquceSpdhlEWjeJNHHq+L3iF/1pq1JjWmuP+nw3W9DI
-	jQmMnx4LmUUQVB+wHj31U5qbHXVWMXUztVF03IvCWsQKO23nZFb7Yndv5yYIrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796219457;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=z1Jeg/xifXDqG3X+sOov+CHJXlfLdgfpx0uFSm6AYKw=;
-	b=dynM0RtC/o4sZpB9Nt6BYKjEenlIkNcIIeFc3Fo4Di2vgHqkj4+140A+iqjdb2hYrE3TM4
-	glAtkwiRMZjL6bYGf08K8n3S58Jv3rDV/d0X/pC8UwF9M5KhZpjs+Kd/9GQ1U8s36kjeIE
-	fUhvVhK/RJCHXoE0LXQimhQxo6B2R8XnKgZkQa9+V3oUHsC4S++HIrRpsRhH28W+SMSJYb
-	PMtXin8hZtt3A63kO7q7QYcGnPvMH67/dPu+RmbXoHlQ6g6ZTTet33Kh+cHhZCOWsRJjFB
-	Z0iN6IWCyx1mHKImQkNFk2MJXMnQ8MfkkFzbBASXbkMOdBo74YQ09eJ+yJLj7w==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796219457; a=rsa-sha256;
-	cv=none;
-	b=DkF478wnvGab558glRnmuC20UoqXJvgUN3DHZFkLkkK+QZxk/zc7SMzcDYA9WxySakJnpJ
-	47YdliXCFQS6TM/84IQ0QWELhIH24fjmOO2sec4iIZvgCV61j5ZXdBicuSR4rJ87G24nUu
-	rejI/Ze3HWl8zvyLLVMRrRknXF0Ui5ZnHC0red4Y2/BFzLo1oeaC+lUIqfJglmioENadwX
-	Mg/ihasijenEcd6jWG/hEcUPVw/OfrvoAfuJoozmuiEeO0buUiIMRrPD6aPqtyZ2wc0MD5
-	gZRiVaru5d0AOzbI1vgWGrIzwZOunfPn0/VkA5b9loj5CH7+ftortDCgC8hUNA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 5EC4B1BF5D1; Wed, 02 Dec 2026 14:50:57 +0100 (CET)
-Date: Wed, 2 Dec 2026 14:50:57 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, linusw@kernel.org, luizluca@gmail.com,
-	andrew@lunn.ch, olteanv@gmail.com, alvin.sipraga@analog.com,
-	horms@kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel@pengutronix.de
-Subject: Re: [PATCH net-next v2 2/2] net: dsa: realtek: rtl8365mb: offload
- ETS strict priority scheduling
-Message-ID: <axAiQXEQBgdKJsEw@pengutronix.de>
-References: <20261130-rtl8365mb-ets-strict-v2-2-9639f6f40499@pengutronix.de>
- <179613157942.3146.15452909686182465491@kernel.org>
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=jHEA9kGM
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55ade1de0b4so146250321cf.3
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 05:55:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796219718; x=1796824518; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pJeAp1VPeFadO8P6pmmzoViAn+qqZmuD47U4FofTomE=;
+        b=jHEA9kGM2rfPureWaTl1xYqQfl3hnix+jGo88nS7fk/+eK4IpJvaI54PlHhFY/Qn69
+         ljgSEnBXdyn23OjbBdv58r7kIijJ7Kt17g5/MVkopx8umijw/X+Zxf5JvCnluGI+gWm+
+         WW1duuEgLDRbFLa9TKxlkmJdqSqF8JgNybfN6Xp4iYwUajue4VfllilGvoonLsE0QE9y
+         P2e6DWcjJ3gNS85LI2QkHO7CdT/LPMmObttSz8DBCTeohItdbt9z+K0cU8JDl6AeJR70
+         ba5KrNKZKvXo5599RvkSDK2CDM8BaHcvfmMLAfK4hbfMPg5q6K7aHx4ec4oe6TUxmjil
+         uhaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796219718; x=1796824518;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pJeAp1VPeFadO8P6pmmzoViAn+qqZmuD47U4FofTomE=;
+        b=cAbNSV5nTeNGPfrGNPpDe2drHeGRNfSo0q7INtR9m2SPJ1K/qubJzNMggWSZ0/v5k8
+         p9XC+Ouae59zTZe1UjCgH+ayIF0srp9Kbxu9utjfYRdg/jH+yQ6UxYhIqe294qd69Bd0
+         EEHR6Ff+ROPm3Bi/FUe+MMbm6xfuPlWbxWwL9+/8O7YbJe6p3sEIp+LeWdjvRATqun4r
+         QpBltCZ3vgoqZZvyD1ndI6IK/Hp/qWM7PasOnk/HGwdN85c7IEqFTJvD8A4CPyxIfdLt
+         vs9IXMf4yBK+QLvsrmeKwNE4UvWr2hA9BbDucuNiqzpnQKDv3w1bqGkNv6qWHISDmKgJ
+         DdHw==
+X-Forwarded-Encrypted: i=1; AL+hErEzN6wVdQFH/D+CbkGiutoQu3LEa01rc57xoqlM5aHbQ6ALF6ugac9jEahmwJk0lb163WpgomI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PGJXjNNTKwvk/MBUuojnDQBYpWN2gWYZwS0DJIa2UrPRCA1aP
+	ssVoJCWxsEavwJzHRLuL9YNwEb20eXI3mm4KhD9twZbvzrrnVDiiulpSM42pvsakTHA=
+X-Gm-Gg: AZFdTZd1x6Eo3r9oKPZVen0Bzywp5MQDsOZlJlxHndSIHCDvpc57AO2aGS8RV6MrFC6
+	lwuG9sHgFSTD7HtM5r5WRmzzUMRGgWxPOUx7iIE7S6GS01nV3zuwciyRWbdJYLVRie1yuCmHqna
+	d7p4g9IeKkBKmk+wZI7FCBpt/yYx/9yilleON5Xboz79rNnczk+ZSD5BsIpQBqus1Md/PZ/p5sU
+	+ZUGSEA1T+0JEiNdbwBHrC9v6P8euBXkDp1XihKmodIa5qWaXAMj4dJqCgRxGNnE9YXfaosPxCM
+	gobHx9tQobKpTZ1GjGwiX/6CK93TU5X0WIlUrQVnuUkCIfw55SLLOjlrR6ffM+IXJHceu3cq41z
+	ZXE4F33RMlujbCLzpFwWtdtuz+BoX/YhnCQYCpLV8nD55y+9MGwokcigVR8x6lSv6KLLcpDMthW
+	nT95ZkEd0whouamSVpSZvBN9yJHp2GmB6HzLUy8yGajhoaFYsfN6m9fJ4i05EM8n62uSjvyt8+R
+	p5F5KjHz/ksYO0rMB1hb403tw6climvjzd1MfVKCJFIYDTrA7h7cHaRKBszweTS3ciZFrtTwgyY
+	Y7Xc
+X-Received: by 2002:a05:622a:2609:b0:55a:df3b:38d4 with SMTP id d75a77b69052e-55d76b5b9b8mr723301701cf.75.1796219718275;
+        Wed, 02 Dec 2026 05:55:18 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7889f8b6sm342462761cf.28.2026.12.02.05.55.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:55:17 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYknl-00000003faS-0UWv;
+	Wed, 02 Dec 2026 09:55:17 -0400
+Date: Wed, 2 Dec 2026 09:55:17 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Cc: Alistair Popple <apopple@nvidia.com>, Dave Airlie <airlied@gmail.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dongwon Kim <dongwon.kim@intel.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
+	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
+	Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <20261202135517.GF351887@ziepe.ca>
+References: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+ <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca>
+ <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
+ <aw-FM7FiJvl3R0El@nvdebian.thelocal>
+ <20261202132810.GE351887@ziepe.ca>
+ <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -95,42 +138,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179613157942.3146.15452909686182465491@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
 
-On Tue, Dec 01, 2026 at 01:26:19PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Is the last sentence accurate in all cases? With hw-tc-offload off,
-> ets_offload_destroy() returns early on !tc_can_offload(dev), so deleting
-> the qdisc leaves the port strict.
+On Wed, Dec 02, 2026 at 02:47:54PM +0100, Christian König wrote:
+> On 12/2/26 14:28, Jason Gunthorpe wrote:
+> > On Wed, Dec 02, 2026 at 02:54:07PM +1100, Alistair Popple wrote:
+> > 
+> >> So what I'm hearing is that the exporter should be unmapping as a defense
+> >> against bad importers. I can definitely understand why that might be useful,
+> >> especially as some kind of debug thing, but I don't think we should be basing
+> >> the whole API design around the concept we can't trust importer to implement the
+> >> contract correctly. Especially as that defense might not actually exist in a lot
+> >> of cases anyway (eg. IOMMU disabled), in which case you have no choice but to
+> >> trust the importer got things right.
+> > 
+> > +1
+> > 
+> >> I also sense there might be a deeper belief that the mapping of a resource
+> >> (ie. the IOVA) is something owned by the resource rather than the user of that
+> >> resource. 
+> > 
+> > Well, this would be wrong. The IOVA is owned by the DMA API, the DMA
+> > API is owned by its bound driver. In the kernel it is *never* owned by
+> > the memory object being mapped by it.
+> 
+> Yeah I think that pretty much nailed the disagreement.
+> 
+> IOMMU was invented in the first place because both HW as well as
+> it's SW driver is not trustworthy.
+> 
+> So for system memory the IOVA should be owned by the core memory
+> management and not the SW driver who wants to use it.
+>
+> The same is true for P2P mappings where the exporter who provides
+> the backing store should handle the lifetime of the IOVA for an
+> importer.
+>
+> Letting the importer manage the lifetime is like putting the fox in
+> charge of the henhouse and IOMMU pretty much looses its purpose.
 
-Right, it holds only if hw-tc-offload is still on when the qdisc is
-deleted.
+It is a valid perspective.
 
-> Could these details go into the commit message itself?
+Obviously it is not what Linux implements, how the iommu subsystem is
+designed, or how the DMA API works.
 
-Yes. If a v3 is needed, the hw-tc-offload case, the TC_ETS_STATS point
-and the failed replace go into the commit message. I don't plan a v3
-only for this.
+Nor do I think the difference in a monolithic kernel is as large and
+important as you are making it out to be.
 
-> Should a non-default priomap be refused here, or programmed into the
-> switch?
-
-Same answer as for v1:
-https://lore.kernel.org/all/awbW1qIMt-Oeik10@pengutronix.de/
-It is not refused because the driver cannot check a priomap against the
-switch map. The commit message says so.
-
-> Can this leave the port on WFQ while an accepted all-strict root qdisc
-> is still installed?
-
-Yes. sch_ets sends the REPLACE from ets_qdisc_init(). That is before
-qdisc_create() has finished. If the rate estimator then fails, the core
-sends only the DESTROY for the new qdisc. It does not offload the old
-qdisc again. The port goes back to WFQ, the driver's default, and the
-next "tc qdisc replace" sets it to strict again.
-
-The old qdisc is not offloaded again because of the order in the qdisc
-core. I think the fix belongs there, not in a second handle in each
-driver.
-
-Best Regards,
-Oleksij
+Jason
