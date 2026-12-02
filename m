@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204555;
-	b=jgk8wPSdIJcJ0eZt6FjVuS+tZc4jJQOloL3rpeVtsZZxw3bf1ute/S2B4YUn88mRmOfX
-	 2o0Nx7eFR/YosbToi6TNdKsy02CwaS18BPNib+RzLfeFt435LFxEzr/5iiA7fm3tzsWKC
-	 3XOYwTskbVaV/Sg/ckdLAWxPD8W4BoPenteLWm8YiLxaEGMIQ1LvV6JXztwitUK81/8YS
-	 VadWy/1ctbuXGypE8tUjwjJZdzojf1EDjqQkChqeGtq1y3Cm0H6c+R/wRqN0gZKhmUIVS
-	 XQf2eKT86PgOZg6HxeyEifqnVw80evmCtvvk/ETru/4lqUic3Wp0N5wEGmUo5J6oIJg==
+	t=1796204725;
+	b=mrLS77SCHCzYGat0SD7xYG3y0l4MUNQkbjzobbJ9VctgjgwaMBjlHEgVCN9syomk5/u4
+	 eIQxZeyVZlzYfObIv25azIAdNHYb1H9nqVHYFu6Cbjwd1aKVBMjOGVLd2vvqz1Cy+8XfU
+	 hhCVT1wp7ldOSsbxFshgYevd2vVEvDZdCV8pXfML2ur9i23TxLccgOnNIMK5EtILgUUCQ
+	 ENzwox4U6YhZ3g/uM+lVyhOXbrG9p/RxirXNGx+sKcMS2PenKgPBzeqtN7MRmXSbekXkm
+	 ibDsdrOzro6MHQVyP7iYCKWJOmv/O+Kna3lpXDIiDWsqmf0zAima8KZYV1Ov6NB+4Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204555;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V0PTDUoGpHpzUKP8wNR2z2vTK+iNpqsCNB2tX3HOA0Y=;
-	b=3RiNsDyHk+7cabd+s4ET/yHexAHn+gWuoOgLzBWMO2BuzT7EYRhx8pewzVzjWMXYkhfG
-	 RBp6enBmqRgUuxtthI8qBe6Bk39n3t/nxyYx/p5A17sxAfMFJf+U1h5RYszyxjPfKMxgX
-	 +lI83YF1wRgydBu4QR2DEpblVyH4V97CDgy0gM2BDOD2hV5wF+jYFyb3sVYxz9gX1VYXV
-	 L5A1kjcK4Y1u1mt+wY5iEr1+d2YDTowJZ8Q4NIov2fTQ+XZpb3xA86irWlv8q+e1Xa2Fh
-	 Baq/A6jglqJlA1igv3QcMek2MHHaGF0Thm3idk27Dl+Jt7vkfbayoMy2LDI7+Tvnn/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204725;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=A0lwXnCUpjyushTswcioi0v9rP3ksZt+IvSfhXJ7JeQ=;
+	b=D/z3sUMXqYTAdDEPnOilwMIRPUFcbl6qTYfWIivdL5XohHwjgh37zvnW57eKt3w/Mtc6
+	 SaPTwDapdlnPEy/sajE7gNvK4ws2Rix/ra/42usjvhvtvAmak0hJddSpbXetaVM0fFRpv
+	 +ldSVF1Ki/VU7rOWtgKrTTjztrB2cx1YSROxTC8gmiQtTi1VK9LzD51p+ppWay+fPkFg/
+	 /zFhRHZ1egHU1yvXPBtEpSsQ54Ai4jZSZITDiWBQ7+2+Wcfe0LOhL9wlqgL00fnE3HcGs
+	 qaG9s7W0vZ6TVE/QTaGSq0ilnUTNtYiGCRE2bRW7a+K66LDJpHTY0MFgH6OIQgzbTAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gqKafSqv;
-	arc=none smtp.remote-ip=95.215.58.224
-Received: from mta1.migadu.com (out-224.mta1.migadu.com [95.215.58.224])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=SdvouH44;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C211D606A32D
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:42:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C211D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818EF606A327
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 09:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 818EF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gqKafSqv
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jtDQFgrS9zjW2GTkydB8CwUxVF1rRBudpZFBuhgIFmM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796204552; v=1; x=1796809352;
- b=gqKafSqvokDOX7k0qpoeZD+yITkIBEoyR/PeKUMfeJ3774cpmAiBBvM0YLDJjV16nRS4ajoZ
- gvOo37ckIXIsbPv4ZWkvUwVix/Bp5JmqeNp+GYhF51nB6h2g7ibv3Mhg5XAgAoefYV7YzCX7QAI
- M0kX4A7CyAFgHfS542cjp9E4=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d7797c1663e99bf7;
-	Wed, 02 Dec 2026 09:42:32 +0000
-X-Mizu-Trace-ID: d7797c1663e99bf7
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <39436a71-d7ed-4a69-8d07-f244f6c4dc2f@linux.dev>
-Date: Wed, 2 Dec 2026 10:42:29 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=SdvouH44
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jfXtS71pcz9tSJ;
+	Wed, 02 Dec 2026 10:45:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796204721;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=A0lwXnCUpjyushTswcioi0v9rP3ksZt+IvSfhXJ7JeQ=;
+	b=SdvouH44TRuDWebDcfAVsI00IU8qrpmtsX58MZ7b4tS5DdEzymNspaoa0Lp5kKodjDZTHS
+	1WzG2N+/N/F03ArB1MzUFUiC+R/JBO7H2aVpeVm4tbeajXgQZwjwhlSajzWiBlg5G4sXhV
+	lxrSkynreKW8TMTSxBkD7ZYxEvOnfhwI1qCFlHzjgCkmX7xY8I/YljpEdabG+NRQpL9zLI
+	F150rfxBbDiwwovALYUzI54tl4RhwGn8jQYm3wAkvVkU6jDVDG+sYZkEG1diw8WhMgqC7M
+	Op6zIMgPFEDmPbUvcZWv7q6Z/8umHnd6KsH7hk/7dpi+6YkPYoVABx/1mUXo7g==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: David Ahern <dsahern@kernel.org>
+Cc: netdev@vger.kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	ja@ssi.bg
+Subject: Re: [PATCH net-next v3 00/13] ipv6: validate cached dsts against the netns route generation
+Date: Wed,  2 Dec 2026 10:45:10 +0100
+Message-ID: <20261202094510.188955-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201174021.7211-1-dsahern@kernel.org>
+References: <20261201174021.7211-1-dsahern@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,134 +79,15 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 12/15] net: dsa: rzn1-a5psw: Add fixed frame
- length workaround for management port
-To: Prabhakar <prabhakar.csengg@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
- Vladimir Oltean <olteanv@gmail.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>,
- Biju Das <biju.das.jz@bp.renesas.com>,
- Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20261202093357.15693-13-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Language: en-US
-From: Clement Leger <clement.leger@linux.dev>
-In-Reply-To: <20261202093357.15693-13-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jfXtS71pcz9tSJ
 
+Retested v3 with the same reproducers, including the deferred release in
+6/13. All of them passs, as do fib_tests ipv6_nh_pcpu_stale and
+pmtu_ipv6_cached_del, with no warnings in dmesg.
 
+Tested-by: Ralf Lici <ralf@mandelbit.com>
 
-On 12/2/26 10:33, Prabhakar wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> 
-> The ETHSW IP used in SoCs such as RZ/T2H and RZ/N2H has a hardware issue
-> where the internal mgmt_tag_vld signal is asserted as a level instead of
-> a single-cycle pulse. This causes the frame length counter on the
-> management (CPU) port to over-increment, so valid frames are falsely
-> detected as oversized and dropped.
-> 
-> The recommended workaround is to program the maximum frame length
-> register (FRM_LENGTH) of the management port with a fixed, large value.
-> 
-> Add a management_port_fixed_frame_len member to struct a5psw_of_data to
-> hold the SoC-specific value. When it is set, program A5PSW_FRM_LENGTH
-> for the CPU port with this value in a5psw_setup(), and skip updating
-> FRM_LENGTH for the CPU port in a5psw_port_change_mtu() so that MTU
-> changes do not override the workaround.
-> 
-> No functional change for existing SoCs, which leave the value unset.
-> 
-> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> ---
-> v6:
->    - No change
-> v5: https://lore.kernel.org/all/20261120002549.1908299-18-prabhakar.mahadev-lad.rj@bp.renesas.com/
->    - No change
-> v4: https://lore.kernel.org/all/20261104182105.1102555-13-prabhakar.mahadev-lad.rj@bp.renesas.com/
->    - No change
-> v3: https://lore.kernel.org/all/20261014131906.990077-12-prabhakar.mahadev-lad.rj@bp.renesas.com/
->    - Marked of_data as const pointer to avoid build warning
-> v2: https://lore.kernel.org/all/20261001154326.754314-11-prabhakar.mahadev-lad.rj@bp.renesas.com/
->    - Added info about the IP issue and the workaround.
->    - Updated commit message
-> v1: https://lore.kernel.org/all/20251121113553.2955854-10-prabhakar.mahadev-lad.rj@bp.renesas.com/
-> ---
->   drivers/net/dsa/rzn1_a5psw.c | 17 ++++++++++++++++-
->   drivers/net/dsa/rzn1_a5psw.h |  3 +++
->   2 files changed, 19 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/dsa/rzn1_a5psw.c b/drivers/net/dsa/rzn1_a5psw.c
-> index a768b0545e02..05753538c5ed 100644
-> --- a/drivers/net/dsa/rzn1_a5psw.c
-> +++ b/drivers/net/dsa/rzn1_a5psw.c
-> @@ -217,6 +217,10 @@ static int a5psw_port_enable(struct dsa_switch *ds, int port,
->   static int a5psw_port_change_mtu(struct dsa_switch *ds, int port, int new_mtu)
->   {
->   	struct a5psw *a5psw = ds->priv;
-> +	const struct a5psw_of_data *of_data = a5psw->of_data;
-> +
-> +	if (dsa_is_cpu_port(ds, port) && of_data->management_port_fixed_frame_len)
-> +		return 0;
->   
->   	new_mtu += ETH_HLEN + A5PSW_EXTRA_MTU_LEN + ETH_FCS_LEN;
->   	a5psw_reg_writel(a5psw, A5PSW_FRM_LENGTH(port), new_mtu);
-> @@ -993,8 +997,19 @@ static int a5psw_setup(struct dsa_switch *ds)
->   		if (dsa_port_is_unused(dp))
->   			continue;
->   
-> -		/* Enable egress flooding and learning for CPU port */
->   		if (dsa_port_is_cpu(dp)) {
-> +			/*
-> +			 * Workaround for ETHSW IP issue, mgmt_tag_vld is asserted as a level
-> +			 * instead of a single-cycle pulse, causing the frame length counter
-> +			 * to over-increment and trigger false oversize frame drops.
-> +			 * The recommended workaround is to set the maximum frame
-> +			 * length on the management port.
-> +			 */
-> +			if (a5psw->of_data->management_port_fixed_frame_len)
-> +				a5psw_reg_writel(a5psw, A5PSW_FRM_LENGTH(port),
-> +						 a5psw->of_data->management_port_fixed_frame_len);
-> +
-> +			/* Enable egress flooding and learning for CPU port */
->   			a5psw_flooding_set_resolution(a5psw, port, true);
->   			a5psw_port_learning_set(a5psw, port, true);
->   		}
-> diff --git a/drivers/net/dsa/rzn1_a5psw.h b/drivers/net/dsa/rzn1_a5psw.h
-> index 58690f5f3887..942931cbc402 100644
-> --- a/drivers/net/dsa/rzn1_a5psw.h
-> +++ b/drivers/net/dsa/rzn1_a5psw.h
-> @@ -237,12 +237,15 @@ union lk_data {
->    * @npcs: Number of PCS connected to the switch
->    * @cpu_port: CPU port number
->    * @tag_proto: DSA tag protocol used by the switch
-> + * @management_port_fixed_frame_len: Fixed frame length for the management
-> + *   port to account for the HW issue.
->    */
->   struct a5psw_of_data {
->   	unsigned int nports;
->   	unsigned int npcs;
->   	unsigned int cpu_port;
->   	enum dsa_tag_protocol tag_proto;
-> +	unsigned int management_port_fixed_frame_len;
->   };
->   
->   /**
-
-LGTM,
-
-Reviewed-by: Clément Léger <clement.leger@linux.dev>
-
-Thanks,
-
-Clément
+-- 
+Ralf Lici
+Mandelbit Srl
