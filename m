@@ -1,90 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215814;
-	b=wV7QfwH1Ou/XBayhJLiEpY5XJr6Kh54ZoR3C30NXmjeBI6o+Ii2i/ouFzDWsBNVcRiCG
-	 Rt8XktMTC7cP2JbdpvygXYY8oXrQQq0OUHPdhTVpN5WHddg83DGYI7eD5yjS3Pv2RQSMb
-	 dJ5hfNbbg9/i9kbO4rGxIOp4bVYEG4+88FD52ri0gWh4gDaHUH1zwakjFre5CL5SRthtV
-	 pNXQE0oGV2J1vodPUlZdChETCcEmlLPJIs4zXq+QEK+bkpO6JZUI5AZokxrRaGziva1iV
-	 le1PZ0i2LxsPk/20SQtM8PTdHe+jHc7DNASw1ugehXMCzTtsm8U0wF2t3deIZKp8lOg==
+	t=1796215820;
+	b=Q0JSZHKw9JdAwVoF7DD6fUhlapIR6hzvTwYDCjgVqb6fHtbl7rtvtY/5inmTtsjWUAv0
+	 4I+hu7oBGsvE7F1EsZ4igdqwDVjqBzvjBE4p00edJHuDxg1WbdR6oZOOz9dTtb8oCaZFP
+	 oPlu7PpmHdleoxcBXI7gszPh6WVccvTMGTh3wUYhD46WZVLsR/wvFt5PBI3WnQPKR2jDw
+	 QotNfZeq6ojTkwhDA2ItcYEW1n/ui/o1kMfiJl//D1u+q46RBOGZ5aZ81UhBdGdulsSH0
+	 +UwDZW7Ky1zL+Owq1IarMBXDJ1s/+0U2hF3fKeaxugMLB43grQgt4Z4Lw3KfbOubtuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215814;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zyqKd+DyZsGQm+YDXOE+CCPQ/pTP6hb4XOC75R3wO+k=;
-	b=CSztcx2e1gZdsdbex9BAW0q2JyEBqCSgrTspoNJgUaTmrNazwMrkiY/d9fMfcuYyQ3Vt
-	 HpIOpNSXusBeVWemFVfJ9zw9hk+HzhK+OXo0bGx/1aDoMlpKVOCGSmx7vHrN2gkitkuj3
-	 E7AAnc3a1LN+Z5Sh4ZdFdTecebv+RUs0SIyzcH1QK9fG/y6mm6kc6eyEUAHIuKOiFkbE1
-	 zOxMXlpDGOLvYER6t+jv5aauF7I4ckzIbVeK3b4Bsw8Dqr1jpxycmQxUUDwdXlFQ9m9M9
-	 uKF/qhgTozmMdRuCtUOF+Se2o5fRG+DUFeL75wQN8TrvbEark31M+PFEZJUbz+4lPww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215820;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=YGgWiWqUCkNf54mE65Z3mEZU1Nr/9h7ys6a+ju76g6Q=;
+	b=XyKj0qIQ9c9hZfN8de/wkg0ZZPpCaGLsz1N0ZKGH1+LqYDjyge0jthy8p5VE7A0QU3JT
+	 DRCr0i321GNvKufLhAmhivtASlhpQ1oeabdBV/BIJpJg20ulKcun3/dww5JYq6ZnO6biO
+	 DN8oUKKSyByjFSPuwIlbx9+7fGiRTxT2ZJdFHROZ6KbN44HZl/hsJs5PHYPndjZwdAs2M
+	 FODfKT0YEzHi4YzqmKh0Nxt+rSuQTwS54GZRMzSWJbn6l/JI+71Gr9YiQKpLmkpAMQbl2
+	 gspx5urGCBCJA9GjtjJMPfXgRYhuhvdjzLK7qRmHB/75m/DNz+SBoVDgk20J2lu03bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TB4sYfu3;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OgtsnAR1;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D4D606A681
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 12:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D4D606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4818F606A322;
+	Wed,  2 Dec 2026 12:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4818F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TB4sYfu3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796215813; x=1827751813;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=zyqKd+DyZsGQm+YDXOE+CCPQ/pTP6hb4XOC75R3wO+k=;
-  b=TB4sYfu3J/S7f4HV5YkBsy+aSq/2gq3NjCLvrb46zNOGFwSqm2OiRXrF
-   Y/cnhhKEQMQfYZGTEECawOg6B4cYJlYe3USuWZLhWAcbRNw96ijVZ63EH
-   DehgZg8+QWlLv48MKBAlY1pY9lcGCM+1xxxqHAHMe0ho5mmCvNQJ1pofS
-   woI8nczzm/E1ywbXF/dJINemAqYwdYwukDb2n6OoEGnvJq5hVn3ZRygXT
-   OKDjEttYKom7OEBy1kM6i02SzKA1dv/3ZvRd4QCGJYoiRHnOMy8spdU9H
-   N4ES3fW+tRKFbiA/lHZ9QpZ9GkiqZp3/RVJ2oZxYRcNUt24+bqJhWFfsZ
-   Q==;
-X-CSE-ConnectionGUID: nDbBxKFqSVai1w4gbKmDlQ==
-X-CSE-MsgGUID: tArEz8A8QxS3rtHdF8ENFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5052238"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5052238"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:50:13 -0800
-X-CSE-ConnectionGUID: o2kTzIv3RtCsbGT1Gv9dvA==
-X-CSE-MsgGUID: xXwNIWAvTcSD7EPp/D2jsw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="15168171"
-Received: from irvmail002.ir.intel.com ([10.43.11.120])
-  by fmviesa012.fm.intel.com with ESMTP; 02 Dec 2026 04:50:08 -0800
-Received: from pkitszel-desk.tendawifi.com (unknown [10.245.245.159])
-	by irvmail002.ir.intel.com (Postfix) with ESMTP id 68DBA2FC52;
-	Wed,  2 Dec 2026 12:50:05 +0000 (GMT)
-From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-To: netdev@vger.kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	donald.hunter@gmail.com,
-	jiri@resnulli.us
-Cc: intel-wired-lan@lists.osuosl.org,
-	anthony.l.nguyen@intel.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	horms@kernel.org,
-	andrew+netdev@lunn.ch,
-	Petr Oros <poros@redhat.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Subject: [PATCH net 3/3] devlink: make room for many nested instances in a dev message
-Date: Wed,  2 Dec 2026 13:48:03 +0100
-Message-ID: <20261202124956.18277-4-przemyslaw.kitszel@intel.com>
-X-Mailer: git-send-email 2.51.1
-In-Reply-To: <20261202124956.18277-1-przemyslaw.kitszel@intel.com>
-References: <20261202124956.18277-1-przemyslaw.kitszel@intel.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OgtsnAR1
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMwsF198978;
+	Wed, 2 Dec 2026 12:49:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=YGgWiW
+	qUCkNf54mE65Z3mEZU1Nr/9h7ys6a+ju76g6Q=; b=OgtsnAR10SPFen3bY+tBBN
+	QH+Xue+A3/5W+nu/kBzN9Ijho/xp74a1kY1gbQG8Yo6K1rPDr9mmlF8W8VyOhLJ3
+	x5Aw747g1Dj7Y4sgKwqPKAKmwY1f41DCkJ3K2+g+/XS31bo2Qg89kQKWJSGWlyRP
+	y5x5UFkON3g9rSVJzCvEnIrn0gDdTzbd9phXc/0KKQC6vwmKTeYdfNA71KBfrx+B
+	vxn3Gr/bXN4o2/KTVjv2bzQcaxwXe8kjl54tY4D0Wv0NWyjPMK8Yyju2w2xZIcWq
+	Y6Q/G1VsxCY2NX0f0WQ5z25is6Z0ZHQhWgK/dO8t9oK/fp3WYiIhpnXXJNeLvoEg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mckhxva-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 12:49:57 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BWXSw2799591;
+	Wed, 2 Dec 2026 12:49:56 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9v5w51nh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 12:49:56 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2Cnqnb53084558
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 12:49:52 GMT
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C848F20049;
+	Wed,  2 Dec 2026 12:49:52 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3BEFB20040;
+	Wed,  2 Dec 2026 12:49:52 +0000 (GMT)
+Received: from [9.111.163.220] (unknown [9.111.163.220])
+	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 12:49:52 +0000 (GMT)
+Message-ID: <16969941-ef6f-4929-ade6-c3315017d8e0@linux.ibm.com>
+Date: Wed, 2 Dec 2026 13:49:52 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -94,249 +86,68 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3 0/2] net/smc: do not reuse the DMB of a nocopy
+ device
+To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
+        "D. Wythe" <alibuda@linux.alibaba.com>,
+        Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Sidraya Jayagond <sidraya@linux.ibm.com>,
+        Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
+        Dust Li <dust.li@linux.alibaba.com>
+Cc: Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>,
+        Julian Ruess <julianr@linux.ibm.com>, netdev@vger.kernel.org,
+        linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
+        linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>
+References: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
+Content-Language: en-US
+From: Alexandra Winter <wintera@linux.ibm.com>
+In-Reply-To: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX357qE5k4XpSM
+ 5UUwjhRQFLdt1lXTVvwmm25EggFdWE9RfXXresHTCwijxY2SlhksX6gNPc6nqF2OQmJc8y4H4o/
+ 6/9i8NR7ZAm4SMfcSCU1OUGA7OnePFI=
+X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b1013f5 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=R1lugKwx1Gr7YwjEsuIA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX+jJieMjbHdU6
+ f5LhEgS+xWXtE4S7NjR5vvbEZUt3ZTd/vmhOOw6qHix32nNhNgmcNq66PN+MAFdsxwfqwnctf71
+ fLwMHDTgfkAxC78bpcssYJ6/zDXm5ROyvLJTvfjxM1J/1kod2E8b7XsmFNWB24eLsifGtEgBpQq
+ vYNEL/bQng0uWTT3LLATyVjqKh5vw5qYxn+w06cXhNur09XWJvguZyHebQdXlN0RpiXHXEIBrQH
+ hNWXBW0/PINSrKVW641x4H+x+L+Fl3KrW9BV3Wj5o/ReDPR2m96nHz+QL6wf7P6bQbDS9a3i6xl
+ BShXiKdf1kM+floZqTqOcBzjHaAjK/+LpwjD3CmfOeNWE0//uZQcLyVL4a08a/8ApfMyRv9Bl9F
+ eq1OJ97ebldRk4Rec7m+XiOhopvjNn6FsFNGgZc8Bkff486KfYzclpL3MOqyODarfR6N4fcEZyO
+ +IWy7PUFOpbzdXN4QyA==
+X-Proofpoint-GUID: gsn5H8bH-MA7v6drTov1uXAbjj4K3ebO
+X-Proofpoint-ORIG-GUID: 47MA1XizfMZSp3MW7ZHcnO4lvut6hr2n
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020050
 
-A DEVLINK_CMD_GET reply, and a DEVLINK_CMD_NEW/DEL notification, carry
-the handle of every devlink instance nested in the described one. Each
-handle takes about 40 bytes, 8 more with a netns id, so
-NLMSG_DEFAULT_SIZE, below a page, fits only ~80 of them. Then the reply
-fails with -EMSGSIZE, and the notification is dropped. A dump skb of
-NLMSG_GOODSIZE has the same limit, and there it is silent: an instance
-that does not fit in an empty skb ends the dump, so it and all the
-instances after it are missing from the output.
 
-ice nests the devlink of each subfunction in the devlink of its PF, and
-their number is limited only by the HW resources. In a separate series,
-I plan to nest there also the devlinks of up to 256 VFs.
 
-Add the size of the nested handles to NLMSG_DEFAULT_SIZE for the reply
-and the notification. For the dump, start with min_dump_alloc set to the
-biggest needed size among the instances, and raise it when an instance
-does not fit, so the next dump skb has room for it. Count the dump size
-from 512 bytes, not from NLMSG_DEFAULT_SIZE, as the rest of the message
-takes ~300 bytes: a dump skb over a page is truncated by readers with a
-page-sized buffer, like iproute2 (ENOSPC). When an instance still does
-not fit in an empty skb, e.g. as it got more nested instances during the
-dump, fail the dump with -EMSGSIZE instead of ending it. Do that for all
-devlink dumps.
+On 28.11.26 16:05, Bryam Vargas via B4 Relay wrote:
+> - No ISM paragraph in the cover: the series does not touch ISM.
 
-Fixes: f43e3be662e6 ("ice: allocate devlink for subfunction")
-Reported-by: Petr Oros <poros@redhat.com>
-Closes: https://lore.kernel.org/netdev/20261126094321.40071-1-poros@redhat.com
-Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
----
- Documentation/netlink/specs/devlink.yaml |  1 +
- net/devlink/devl_internal.h              |  2 +
- net/devlink/netlink_gen.h                |  1 +
- net/devlink/core.c                       | 13 +++++++
- net/devlink/dev.c                        | 48 +++++++++++++++++++++---
- net/devlink/netlink.c                    | 14 ++++++-
- net/devlink/netlink_gen.c                |  1 +
- 7 files changed, 73 insertions(+), 7 deletions(-)
+Thanks for pointing out in your v2 reply that 2/2 is `about a DMB that
+is not unregistered`. [1]
+Looking at 2/2 I think it actually affects ISM connections as well. I
+have commented on v3 2/2
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 4706de628392..5ff809eb6d44 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -1486,6 +1486,7 @@ operations:
-             - dev-stats
-             - nested-devlink
-       dump:
-+        pre: devlink-nl-get-pre-dumpit
-         reply: *get-reply
- 
-     -
-diff --git a/net/devlink/devl_internal.h b/net/devlink/devl_internal.h
-index 798e707002b9..ba3798fee416 100644
---- a/net/devlink/devl_internal.h
-+++ b/net/devlink/devl_internal.h
-@@ -149,6 +149,7 @@ void devlink_rel_nested_in_notify(struct devlink *devlink);
- int devlink_rel_devlink_handle_put(struct sk_buff *msg, struct devlink *devlink,
- 				   u32 rel_index, int attrtype,
- 				   bool *msg_updated);
-+size_t devlink_rel_devlink_handle_size(u32 rel_index);
- 
- /* Netlink */
- struct devlink_nl_ctx {
-@@ -231,6 +232,7 @@ static inline int devlink_nl_put_u64(struct sk_buff *msg, int attrtype, u64 val)
- 
- int devlink_nl_put_nested_handle(struct sk_buff *msg, struct net *net,
- 				 struct devlink *devlink, int attrtype);
-+size_t devlink_nl_nested_handle_size(struct devlink *devlink);
- int devlink_nl_msg_reply_and_new(struct sk_buff **msg, struct genl_info *info);
- 
- static inline bool devlink_nl_notify_need(struct devlink *devlink)
-diff --git a/net/devlink/netlink_gen.h b/net/devlink/netlink_gen.h
-index 99ccacc693b7..9f0b1d653961 100644
---- a/net/devlink/netlink_gen.h
-+++ b/net/devlink/netlink_gen.h
-@@ -43,6 +43,7 @@ void
- devlink_nl_post_doit_parent_dev_optional(const struct genl_split_ops *ops,
- 					 struct sk_buff *skb,
- 					 struct genl_info *info);
-+int devlink_nl_get_pre_dumpit(struct netlink_callback *cb);
- 
- int devlink_nl_get_doit(struct sk_buff *skb, struct genl_info *info);
- int devlink_nl_get_dumpit(struct sk_buff *skb, struct netlink_callback *cb);
-diff --git a/net/devlink/core.c b/net/devlink/core.c
-index 9b844e0c1bd2..b565db8ec793 100644
---- a/net/devlink/core.c
-+++ b/net/devlink/core.c
-@@ -252,6 +252,19 @@ int devlink_rel_devlink_handle_put(struct sk_buff *msg, struct devlink *devlink,
- 	return err;
- }
- 
-+size_t devlink_rel_devlink_handle_size(u32 rel_index)
-+{
-+	struct devlink *rel_devlink;
-+	size_t size;
-+
-+	rel_devlink = devlink_rel_devlink_get(rel_index);
-+	if (!rel_devlink)
-+		return 0;
-+	size = devlink_nl_nested_handle_size(rel_devlink);
-+	devlink_put(rel_devlink);
-+	return size;
-+}
-+
- void *devlink_priv(struct devlink *devlink)
- {
- 	return &devlink->priv;
-diff --git a/net/devlink/dev.c b/net/devlink/dev.c
-index b7e5aebf13be..07fad82d9e1c 100644
---- a/net/devlink/dev.c
-+++ b/net/devlink/dev.c
-@@ -156,6 +156,21 @@ static int devlink_nl_nested_fill(struct sk_buff *msg, struct devlink *devlink)
- 	return 0;
- }
- 
-+static size_t devlink_nl_dev_msg_size(struct devlink *devlink, size_t size)
-+{
-+	unsigned long rel_index;
-+	void *unused;
-+
-+	xa_for_each(&devlink->nested_rels, rel_index, unused)
-+		size += devlink_rel_devlink_handle_size(rel_index);
-+	return size;
-+}
-+
-+static size_t devlink_nl_dev_dump_size(struct devlink *devlink)
-+{
-+	return devlink_nl_dev_msg_size(devlink, 512);
-+}
-+
- static int devlink_nl_fill(struct sk_buff *msg, struct devlink *devlink,
- 			   enum devlink_command cmd, u32 portid,
- 			   u32 seq, int flags)
-@@ -207,7 +222,8 @@ static void devlink_notify(struct devlink *devlink, enum devlink_command cmd)
- 	if (!devlink_nl_notify_need(devlink))
- 		return;
- 
--	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
-+	msg = nlmsg_new(devlink_nl_dev_msg_size(devlink, NLMSG_DEFAULT_SIZE),
-+			GFP_KERNEL);
- 	if (!msg)
- 		return;
- 
-@@ -226,7 +242,8 @@ int devlink_nl_get_doit(struct sk_buff *skb, struct genl_info *info)
- 	struct sk_buff *msg;
- 	int err;
- 
--	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
-+	msg = nlmsg_new(devlink_nl_dev_msg_size(devlink, NLMSG_DEFAULT_SIZE),
-+			GFP_KERNEL);
- 	if (!msg)
- 		return -ENOMEM;
- 
-@@ -240,13 +257,34 @@ int devlink_nl_get_doit(struct sk_buff *skb, struct genl_info *info)
- 	return genlmsg_reply(msg, info);
- }
- 
-+int devlink_nl_get_pre_dumpit(struct netlink_callback *cb)
-+{
-+	struct net *net = sock_net(cb->skb->sk);
-+	struct devlink *devlink;
-+	unsigned long index;
-+
-+	/* no instance lock, the size is only a hint for the first dump skb */
-+	devlinks_xa_for_each_registered_get(net, index, devlink) {
-+		cb->min_dump_alloc = max(cb->min_dump_alloc,
-+					 devlink_nl_dev_dump_size(devlink));
-+		devlink_put(devlink);
-+	}
-+	return 0;
-+}
-+
- static int
- devlink_nl_get_dump_one(struct sk_buff *msg, struct devlink *devlink,
- 			struct netlink_callback *cb, int flags)
- {
--	return devlink_nl_fill(msg, devlink, DEVLINK_CMD_NEW,
--			       NETLINK_CB(cb->skb).portid,
--			       cb->nlh->nlmsg_seq, flags);
-+	int err;
-+
-+	err = devlink_nl_fill(msg, devlink, DEVLINK_CMD_NEW,
-+			      NETLINK_CB(cb->skb).portid,
-+			      cb->nlh->nlmsg_seq, flags);
-+	if (err == -EMSGSIZE)
-+		cb->min_dump_alloc = max(cb->min_dump_alloc,
-+					 devlink_nl_dev_dump_size(devlink));
-+	return err;
- }
- 
- int devlink_nl_get_dumpit(struct sk_buff *msg, struct netlink_callback *cb)
-diff --git a/net/devlink/netlink.c b/net/devlink/netlink.c
-index a8eda727bff1..57d2ee4d73d0 100644
---- a/net/devlink/netlink.c
-+++ b/net/devlink/netlink.c
-@@ -172,6 +172,16 @@ int devlink_nl_put_nested_handle(struct sk_buff *msg, struct net *net,
- 	return -EMSGSIZE;
- }
- 
-+/* upper bound of what devlink_nl_put_nested_handle() puts */
-+size_t devlink_nl_nested_handle_size(struct devlink *devlink)
-+{
-+	return nla_total_size(0) +
-+	       nla_total_size(strlen(devlink_bus_name(devlink)) + 1) +
-+	       nla_total_size(strlen(devlink_dev_name(devlink)) + 1) +
-+	       nla_total_size(sizeof(u64)) +	/* DEVLINK_ATTR_INDEX */
-+	       nla_total_size(sizeof(s32));	/* DEVLINK_ATTR_NETNS_ID */
-+}
-+
- int devlink_nl_msg_reply_and_new(struct sk_buff **msg, struct genl_info *info)
- {
- 	int err;
-@@ -402,7 +412,7 @@ static int devlink_nl_inst_single_dumpit(struct sk_buff *msg,
- 	devl_unlock(devlink);
- 	devlink_put(devlink);
- 
--	if (err != -EMSGSIZE)
-+	if (err != -EMSGSIZE || !msg->len)
- 		return err;
- 	return msg->len;
- }
-@@ -438,7 +448,7 @@ static int devlink_nl_inst_iter_dumpit(struct sk_buff *msg,
- 		state->port_ctx.index_valid = false;
- 	}
- 
--	if (err != -EMSGSIZE)
-+	if (err != -EMSGSIZE || !msg->len)
- 		return err;
- 	return msg->len;
- }
-diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
-index 9e1b4c081a7b..296d6d6e4111 100644
---- a/net/devlink/netlink_gen.c
-+++ b/net/devlink/netlink_gen.c
-@@ -714,6 +714,7 @@ const struct genl_split_ops devlink_nl_ops[75] = {
- 	{
- 		.cmd		= DEVLINK_CMD_GET,
- 		.validate	= GENL_DONT_VALIDATE_DUMP,
-+		.start		= devlink_nl_get_pre_dumpit,
- 		.dumpit		= devlink_nl_get_dumpit,
- 		.flags		= GENL_CMD_CAP_DUMP,
- 	},
--- 
-2.51.1
+Link:
+https://lore.kernel.org/netdev/20261128151356.1410299-1-hexlabsecurity@proton.me/
+[1]
 
