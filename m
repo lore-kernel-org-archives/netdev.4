@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237798;
-	b=3/6kRoREMPTLtESjrkHY9gOXKN8VChqIa7gdlwtojZniWT0RRaRpY8K9FQHMw9NiPvBd
-	 u/lJ6p5Pzbu/p1ydYByk4iS6v7/un8BW3GwvkXJziOvXYy1CiPFenH40LbDA41bmvsbEw
-	 dZqDupdB7Yo2asz+dlqWYuWkAksfE6El2Gc8m4tppdgnAKeZfWU9QjwWwZN8Af+rXpC71
-	 rU0iMzAB4ML5fmJO1bMLQA/0/E8omGahhh5Be+Ru7LNmFuW+/Qxrrpo3vXlYZvsghl9Jy
-	 ldc1uFTP+RjtrHxJ+Xc/7Aih/GDE1Aaxfv0Xx672Am0kbG4qj/1DNTk5BfzisM4/Faw==
+	t=1796237814;
+	b=B4rXlERrklWlRwQrBsZvHxYLMjqikFbdDO6AqvUZ+l4yI6mYBkoLKoLe0yYtGxhwPNBF
+	 bvxprcN46jkD+s+JWWBxKCNvigPkvNemeVICBaYE1f5BiB1CBGdZdHhrndqzqgXwzqaoJ
+	 FPk/p0Aafq0JX68kkPGh58VE5db64x4ulLUfeRDnWAsBuFOEdNB4Z8whmDWtwvOLtoO6D
+	 KyfSLORTPBpP12omy7S8ne+kJ6eylzAR6DthhfmDQzSotYVOxsVMUlFeWOW1OPQeCVgxC
+	 ett2QZTjX6i4weyyjAMKyRVSUp7yBDFKGxlQNvgHlnHIgyEYShgHQYveErNmHVsVR2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237798;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=7nFi4UpQARg7EDR+zoF8ssuBn4GgQXDmhLMOjfwazBI=;
-	b=fT3AvG5xarstqtkcp1sZ9yvxSvEf7x3aWmgU04UOD4/WEZkczB8mF3KUaLfExT+KWNbI
-	 ho+8FHtMaECVT6z3rhM6j/FnshUx303XwGGrQtWE4JeiWPoNM/CGu/NQtp2ulGjIir1L7
-	 suXgo1bw4sVyZpoUEeICPi6cx98mX1rwy+d2gwf3QbmeQujcbXEJgLNRGNjbj4kxHSscO
-	 ctJNc2Uk2TCP1NDudS0LEz5pvV1dVUKm2533nWbZcvvPac07TUH+yu2zYzPGQazKyHzOK
-	 XS7nz0ZgjR15RxDVfgg/zgH8SZyM5Xvk3nhCmALlNIawHPlLv/Gi1iBX98e1qV0nRCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237814;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wQUscHAnqG0G4/lG8V7OfYzoqGxjrkVZ+ImLcTu97zQ=;
+	b=g3HHSsYswsOWOqQvuySs3bQzESxlKy1KBVS1J9k2FTyF98d0DeF8tLwhZ2a2kwiJVWHR
+	 AkXzYvBZog80ZVYO2rWJAM00gz3u5zhwyK+Z6BlNHy6Iwt82rl3IFuubanBb/XhfXQZiJ
+	 jj5JvVxULxdJ7FxhfWnDuWxjvdHCHnn9F3fL0fGNRdYDwVNeVv+x6Kgbjqz0h+98rFeL0
+	 4cnyIsFOLaTuVu8X81iGY+EvJ/dq1SFZO0QN8VWQVJsSSTbcsxbBLVFNPAcME06Iv4GFV
+	 8V8vpKCmg79UCSHHBCEDYBpGPCOGoeIY9tP4Zy3P0mBnY7wbvEewnBuEx1LHR0iXm9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=O0JN+IIW;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=e41mj7L5;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BB2606A322
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 18:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6BB2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246D1606A322
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 18:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 246D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=O0JN+IIW
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 9ADA5C01338;
-	Wed,  2 Dec 2026 18:56:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 848B86075F;
-	Wed,  2 Dec 2026 18:56:35 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E0FBC11EA1D65;
-	Wed, 02 Dec 2026 19:56:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796237790; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=7nFi4UpQARg7EDR+zoF8ssuBn4GgQXDmhLMOjfwazBI=;
-	b=O0JN+IIW/YaomHn8cn3lut74WILm95hSOGrj4CijMNKKndV4qUcBD+rMIPB4ljqXKApPdK
-	IDplleWg+06C31fXHR+6oUbmlRS8CrXkdtwGcYcEwZYJNK9SzHUmBV9oP6oeRkBN6Z52M+
-	UAsB0J80KPpT6QpIDQluXtcRp5HYUHOFYwl1Kjp7FSJPEsEFJDSEInUMOsokWZm40LB79T
-	DSvuTqm7uh994HWGkxzNDn6kiee4H3JQiXzLU1CZ2+LZmli+LqsOvbh+1cEzSADbRAcJmf
-	4/1MuCYj3R6YDT5i/3MSgrctjziAZENN8utO/jr+PHU8upJKfB3DyQsm8Sxf8A==
-Message-ID: <51b51d0f-ecc2-4364-b071-99d61f4ece97@bootlin.com>
-Date: Wed, 2 Dec 2026 19:56:22 +0100
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=e41mj7L5
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso1336961b3a.2
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 10:56:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796237812; x=1796842612; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wQUscHAnqG0G4/lG8V7OfYzoqGxjrkVZ+ImLcTu97zQ=;
+        b=e41mj7L5UEf/UYMtVzzSxYqCcMqVlH81qAPj8GHdvo2bxIyZ9JA/nKDA32btljluW4
+         dDG+SXEwKQYXPupCIwzChoZWWkzQMxwmErSYywS8n24ZwwZmLDTk7mvAME1nv6D35rhT
+         5uNmIdyf87U3ob6dsYQhrplmEZWpJXfZg0IxIf+Sxmdpi8lHATYSN3HUsSH1qFzWvMbF
+         Gc6787kH4bGT+6KV07BiLyxnptWF+B/efEf4p3YSxyCqMWIDPP7Dp8hvviErZm/oDtD5
+         b/17/ZDVGTo5dAfXZdBdAlWG5xgngE6VqwAUj5iJAi4G4Nxsoslze2yHZ/DlUCHOAFkV
+         2Sdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796237812; x=1796842612;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wQUscHAnqG0G4/lG8V7OfYzoqGxjrkVZ+ImLcTu97zQ=;
+        b=JUnWQt4/eCUtwwZSGRuifgxKlIrRJJC/pJcyO6cqAupWXnsI4e8HrZrL6LpgfMCGvX
+         2aPHV8S/LYeHuy45JXXXa4S3VZfiNx2BuWe5HtcEL2zp3o2+1nkU25JXXIMKRWqqDoCG
+         s4xGnz+zUDgtVDSGdjVbhj5szRshLF+AEhCyV+C03H/aqr8P/s4YLS+2ONJ2qddM7jyN
+         2vJELR4j9+Gv9sOyAQl0EZCoEeOzeKxbkC8jp9O23kAgLcWlF8wRvNo26QrUTFZNXHj2
+         Tlu5KfJPjfHD+Jlz2pQS5gCrqdZh2kbrGm3HwOGn7LrIwFVLAK0sHuz3TnhzIFZkC2mt
+         LHqw==
+X-Gm-Message-State: APuU4Z8CqTRNjZIDYxoRv6RnmKT53/ATVAptKCiipQ/rDtWsjZMLYd5j
+	MA7fiMr6TuUUtEaEaxhGghfwD2E4zpejV0ow0MBM6NQ00e4k07teSKVm49Q4qltvsf11ZlMNxOX
+	6IPUJ
+X-Gm-Gg: AZFdTZcQR+pL3/8XitrjS9or4qUTLuNMsPrkcrvQ5U6FzkwT5HiEpMNpietANost1Wj
+	29J6XuGbyxmxWbJbN8jJl4tUxXUxvoZJI9qNdh8958sudaiGiheCnUAdvAd/dbQhjQEXIWXK8qW
+	7yC1KfgKAkx5GPJxAMB0EH0poSVikjXzHWs2sxMVeqwOa6DHz4EKEP4DsYAThBVK85Rb40l+mQF
+	Yo9D37a/bKgflp7JY09KqRNtfH3ETxd6tM+lFe2q1o2enc3d7Mj413tykfjWTy727NGuC1BlXvW
+	yl2NFqW1bTZMf3aWmqWmzWNkjNY6uKM172P3Bm5qtc4Kkj30n/mE6VN5KfwpYk30mqdlCU5elbQ
+	451NGULRXh+vnLgdokfTMZh0Ee76Hm7cu6d5FJdYdNMNSQ/wsTWUTNK4EKr/SUWta4dNjq4Emem
+	hccvd8cjvM9xVS5YXHZY3SsoXkdupXXqbr+XOj38MeyWeCSPgBSnt3WBhmhWSYi5aCxPPi9XaE3
+	VOE1/XCENdh98q16yggSuq3Bn2lU+0r9di4q0ItSmG3ChQog2LbbGHQmREmrAh+pEpYHRwVAA+c
+	PqYGXVqfBEflmkGHSMcPOD8+Bdpx5H3GD/8/+kc8z7k=
+X-Received: by 2002:a05:6a00:f8a:b0:8a0:20e0:b11f with SMTP id d2e1a72fcca58-8c87bac549fmr34203400b3a.20.1796237812241;
+        Wed, 02 Dec 2026 10:56:52 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:47::])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c219sm22506718b3a.18.2026.12.02.10.56.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 10:56:51 -0800 (PST)
+From: Joe Damato <joe@dama.to>
+To: netdev@vger.kernel.org
+Cc: michael.chan@broadcom.com,
+	pavan.chebbi@broadcom.com,
+	selvin.xavier@broadcom.com,
+	kalesh-anakkur.purayil@broadcom.com,
+	pabeni@redhat.com,
+	kuba@kernel.org,
+	edumazet@google.com,
+	davem@davemloft.net,
+	andrew+netdev@lunn.ch,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Joe Damato <joe@dama.to>
+Subject: [PATCH net v7 0/4] bnxt_en: Make RING FREE more robust
+Date: Wed,  2 Dec 2026 10:56:21 -0800
+Message-ID: <20261202185628.847699-1-joe@dama.to>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,79 +103,178 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: rk: Fix clock reference leak on probe
- failure
-To: Wanhui Fu <fuwh1120@163.com>, heiko@sntech.de, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- david.wu@rock-chips.com
-Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-References: <20261201082932.3199297-1-fuwh1120@163.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261201082932.3199297-1-fuwh1120@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Greetings:
 
-On 12/1/26 09:29, Wanhui Fu wrote:
-> rk_gmac_clk_init() acquires a clock reference using of_clk_get().
-> If the subsequent platform init callback fails, stmmac_dvr_probe()
-> returns without calling rk_gmac_exit(), leaking the clock reference.
-> 
-> Fix this by using devm_get_clk_from_child() and removing the
-> explicit clk_put() from rk_gmac_exit().
-> 
-> Found it by self-developed static analysis tool and compile-test
-> passed.
-> 
-> Fixes: fecd4d7eef8b ("net: stmmac: dwmac-rk: Add integrated PHY support")
-> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+On two production systems, I saw the following dmesg pattern:
 
-This should go to net-next, it's not a regression and only happens in
-the failure path, likely not easy to hit in real life.
+  NETDEV WATCHDOG: transmit queue 0 timed out 6073 ms
+  Resp cmpl intr err msg: 0x51                  x20
+  hwrm_ring_free type 1 failed                  x12
+  hwrm_ring_free type 2 failed                  x8
+  AMD-Vi: IO_PAGE_FAULT  x3
 
-Please repost,
+Since v6, I searched our fleet logs and found the same pattern, a TX
+timeout followed by RING_FREE failures, on two more hosts.
 
-Maxime
+This suggests that, for some currently unknown reason, TX completions stall
+and the netdev watchdog fires. The driver asks FW to free the rings, this
+times out, but the driver ignores the possible failure and frees ring memory.
+Since the FW didn't respond to the ring free command, it is possible that the
+FW is still DMAing to the memory which was freed.
 
-pw-bot: cr
+To address this, this series makes the driver stop DMA before freeing ring
+memory when the firmware did not answer RING_FREE.
 
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c | 7 ++-----
->  1 file changed, 2 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> index a37df5767d84..82aed5df1eb5 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> @@ -1168,7 +1168,8 @@ static int rk_gmac_clk_init(struct plat_stmmacenet_data *plat)
->  	}
->  
->  	if (plat->phy_node && bsp_priv->integrated_phy) {
-> -		bsp_priv->clk_phy = of_clk_get(plat->phy_node, 0);
-> +		bsp_priv->clk_phy = devm_get_clk_from_child(dev,
-> +							    plat->phy_node, NULL);
->  		ret = PTR_ERR_OR_ZERO(bsp_priv->clk_phy);
->  		if (ret)
->  			return dev_err_probe(dev, ret, "Cannot get PHY clock\n");
-> @@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
->  
->  static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
->  {
-> -	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
->  	struct rk_priv_data *bsp_priv = bsp_priv_;
->  
->  	rk_gmac_powerdown(bsp_priv);
->  
-> -	if (priv->plat->phy_node && bsp_priv->integrated_phy)
-> -		clk_put(bsp_priv->clk_phy);
-> -
->  	reset_control_put(bsp_priv->phy_reset);
->  }
->  
+Since the RFCv4, I found a third system that hit this repeatedly:
+
+  NETDEV WATCHDOG: CPU: 35: transmit queue 0 timed out 5459 ms
+  hwrm_ring_free type 1 failed. rc:fffffff0 err:0    x64
+  hwrm_ring_free type 2 failed. rc:fffffff0 err:0    x32
+  hwrm_ring_free type 0 failed. rc:fffffffb err:1    x64
+  hwrm_ring_alloc type 1 failed. rc:ffffffe4 err:4
+  hwrm_ring_free type 1 failed. rc:fffffff0 err:0    x44
+  Abandoning msg {0x51 0x3e35} len: 0 due to firmware status: 0x408100
+  nic open fail (rc: fffffffb)
+  DMAR: [DMA Write NO_PASID] Request device [47:00.0] fault addr
+  0xffffa07ef000 [fault reason 0x05] PTE Write access is not set
+
+This case differs from the first two in a few ways, but this series would have
+still helped:
+
+ - The ring frees fail on the close path and again on the error path of
+   the reopen (bnxt_init_chip()), and the device then writes to memory the
+   driver has already unmapped. The series stops DMA on both paths.
+
+ - The interface came back up later, the watchdog fired again, and the
+   cycle started over. The host logged 79 DMAR write faults in about 20
+   hours. Patch 4 breaks this loop by refusing to reopen after DMA has
+   been stopped.
+
+ - The firmware answers each RING_FREE about 5 seconds late, after the
+   driver has given up, and finally reports an error in its health
+   register. Patch 2 does not treat these late responses as success because
+   their sequence ids do not match.
+
+In this most recent case, I suspect the hardware is faulty, but the driver
+shouldn't hand memory back to the system while the device could still write to
+it.
+
+In all of the above cases, the IOMMU caught the error. If the system had no
+IOMMU or the IOMMU was in passthrough mode, data corruption or crash would
+have occurred.
+
+Sashiko does not appear to read cover letters, so each patch now has a
+note below the --- line listing what was already discussed.
+
+Sashiko pointed out a few issues which are real bugs but were not
+observed in production and I am leaving out of this series which only
+addresses an issue I've seen in production.
+
+In particular, I am leaving out:
+  - the per queue paths (real, but not observed in production)
+  - completion and nq failures are not counted as stuck (all rings fail in
+    prod, have not observed only nq failures)
+  - The polling path in __hwrm_send() probably needs a dma_rmb (sashiko
+    pointed out this pre-existing issue that is probably unlikely but also
+    unobserved)
+  - bnxt_resume, bnxt_fw_reset_task, and bnxt_io_slot_reset all call
+    pci_set_master without checking the DMA bit
+  - bnxt_re is not notified when DMA is stopped. Patch 5 from v6 tried
+    this but could deadlock against bnxt_close(). Michael and Kalesh
+    agreed to drop it; the fix needs bnxt_re to stop using RTNL, which
+    Broadcom is working on. Kalesh's reply wasn't on lore at the time of
+    this writing so I can't link to it.
+
+All of the above was outlined in the threads about the v5 [1] and v6 [2].
+
+Thanks,
+Joe
+
+[1]: https://lore.kernel.org/netdev/avIpEpoCYvLHYl3j@devvm20253.cco0.facebook.com/
+[2]: https://lore.kernel.org/netdev/CACKFLik4WFi669cajW7e5d0rkLGEEZm404LVuN=6aAR_uH26oA@mail.gmail.com/
+
+v7:
+ - Dropped patch 5 (stop the ULP around the reset task). It could
+   deadlock against bnxt_close(), see [2].
+ - Commit messages for patches 1, 2 and 4 updated after the v6 review.
+   No code changes.
+ - Added notes for Sashiko below the --- line of each patch.
+
+v6: https://lore.kernel.org/netdev/20261120152830.699712-1-joe@dama.to/
+ - Commit messages across all patches were updated and a new patch was added
+   to the series, patch 5.
+ - Patch 1:
+    - Return the errno from hwrm_req_send instead of always -EIO.
+
+ - Patch 2:
+    - Respect BNXT_HWRM_CTX_SILENT for the new warning.
+    - Read the valid byte with READ_ONCE(), then dma_rmb() before reading
+      the rest of the response, including error_code.
+    - Only check the response for HWRM_RING_FREE. HWRM_SELFTEST_IRQ and
+      HWRM_RING_RESET keep the existing behavior.
+
+ - Patch 3:
+    - Count a ring as stuck only when no response arrived, not when the
+      firmware replied with an error.
+    - Don't stop DMA when BNXT_STATE_IN_FW_RESET or BNXT_STATE_FW_FATAL_COND is
+      set.
+
+ - Patch 4:
+   - Add BNXT_STATE_DMA_STOPPED to BNXT_NO_FW_ACCESS() so HWRM commands sent
+     after DMA is stopped fail right away instead of waiting for the timeout.
+
+ - Patch 5 (new):
+   - stop the ULP around bnxt_reset() and leave it stopped if DMA was
+     stopped. The silent reset after a VF config change leaves the ULP
+     running.
+
+v5: https://lore.kernel.org/netdev/20261106191423.4194081-1-joe@dama.to/
+ - Switched from RFC to actual submission
+ - Patch 4 updated to use an un-used bit to make backporting easier.
+
+v4: https://lore.kernel.org/netdev/20260925174404.2789072-1-joe@dama.to/
+  - No changes to patch 1 or 2
+  - Patch 3: reworded the message logged when DMA is stopped, a rebind is
+    what recovers the device, not a firmware reset. No functional change.
+  - Patch 4 added which adds a new bit (BNXT_STATE_DMA_STOPPED) that is set
+    when DMA is disabled. When this bit is set, the device requires user
+    intervention to bring back up.
+
+v3: https://lore.kernel.org/netdev/20260923210744.3406861-1-joe@dama.to/
+  - No changes to patch 1
+  - Patch 2: Don't poll for the valid bit as Michael suggested.
+  - Patch 3: bnxt_hwrm_ring_free now returns -EIO instead of stopping the
+    device, so the remaining resources can be freed and the remaining commands
+    can be sent before stopping the device, as Michael suggested. Note the
+    switch to using pci_clear_master in this patch instead of
+    pci_disable_device. This was done so that the normal shutdown paths can
+    call pci_disable_device without generating a warning.
+
+v2: https://lore.kernel.org/netdev/20260922182405.1290749-1-joe@dama.to/
+  - No changes to patch 1
+  - Patch 2 from v1 dropped
+  - Patch 2 in the v2 now checks the response and logs state before giving up
+  - Patch 3 in the v2 disables the device to stop DMA before freeing ring
+    memory
+
+RFCv1: https://lore.kernel.org/netdev/20260917233218.1160001-1-joe@dama.to/
+
+
+Joe Damato (4):
+  bnxt_en: return the RING_FREE status to callers
+  bnxt_en: check HWRM response if completion never arrives
+  bnxt_en: stop DMA before releasing rings the firmware did not free
+  bnxt_en: refuse to open a device with stopped DMA
+
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c     | 137 +++++++++++++-----
+ drivers/net/ethernet/broadcom/bnxt/bnxt.h     |   2 +
+ .../net/ethernet/broadcom/bnxt/bnxt_hwrm.c    |  47 +++++-
+ 3 files changed, 145 insertions(+), 41 deletions(-)
+
+
+base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+-- 
+2.53.1-Meta
 
