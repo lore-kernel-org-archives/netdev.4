@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796253309;
-	b=tKtee8RLRNf+JpwT5U0Kd3CGnjLJZ6dtMi2k3F1Vl33JgfigD7aV7KsynbGXfaC+ZJsa
-	 rGViK/DL0d43bpHd+q5Be6pKiaHmH9N5Iiv2JafVhVaSgp75bOBRf8vUY/28+cFNd4Ol5
-	 vV7EUL+k5lDzjFOWgXRX9bEDzbvET1g98kilb0KcDjiQNYEeJl9iarofBYTGxfjYiHdq3
-	 WVWjrn8XQfeKEpmopp0b/+wP7W/FmGnr7fwrqR8IQISVXstHddklkOSMFlmPn58YxnhXs
-	 FnLabMXevictExCb55W+DTrIqH6azuwhcaME4oe/alSW38N69CAcbLtsYTbVi3/5f4g==
+	t=1796253343;
+	b=UP/StwAFQn8+gtjW1mDG1RFbJZoEjYQPuq8dSmODPH2yrjxA8EKxF579P+/MxXWmNIA3
+	 U3MN347sG5sXxbsqIK64GtZqs4fPQRBDrmZuRygdINnDT+F+H219hWklmc1B+sQYYvTMD
+	 37VZxHozFBPt1KFbuHC+UXz3UU430790GEeJ+6RqWXL/wVGc477fL/jUzHZFC7vlLoL5h
+	 qIINokDRPyp8aiinZRWfYyoQHU5W/pzuyN71B3YLilm/JBML3ff61QosvNtJZoOBiKP/t
+	 CbxAOOqM987+mIHMOfjkhlXIyqY7hBE5zafk2dGjzrESP/MxX5dnLSTL47jSnP2pkUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796253309;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=HT1KQ2pSvuQNAfRXBkNgh+4BpPa9tHxN0oaltznsN63Iq5rzvaR3UqkYuTvq4mwT5qti
-	 IGUDD80M/PokoRFzh9x5Z2evIujl+Rna1OLNBzCCWlylv1qC1lvHXntWCOyX1RZvEcDdB
-	 kJEaw+OtH7vb3cw4UL8Sg2FIx+vQjR03Jyuyty611wFsJd6GiqE/O4ZPxjwt4y9GWdLlL
-	 7LJkNbZU3/J7xEpKcr740BZ/LCLcax8RYjYc79yZRrkrGGtk6HnMZ2lTP82BvwHBroU++
-	 3dYSw3KR6wTK7Tb28RO8Wx9Mp0tv2dhEiBjaO8KEs2Qei26E0cErYg122+QhwFHX8hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253343;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=QQNYI+iadF2fb0u0RdmHeum4DI9VF2V0AjRcaRsSnhU=;
+	b=c3DlCGTxJ1nVJmFtSw1BIPXyZ2RuAhbPM/OlFPibxRmhWAow3aJy9xbfnd24oHNNfjhV
+	 3ToGXvwF/x+36RzcV1ueVjldb7Xgru+EVAJ/EfDc2/egzwMrnKoRv9rNvanSAuZmT8T8D
+	 ue+iVlx1FY64erY7UsTrN7p5nBSS2m89vVwrsgehxDBe3me+QSU+0aiotplcdIwwwiL+i
+	 LUxinBh5dwhSHwYD0SbvVBmNa3ZDiyokmYePoWiKfR0YV09Ibyhiox1tupousuTF8cIF7
+	 +BePexp4Trm3b3/SVicQIi1p6VswJ7LnX5MIDQYiCMDqUFPF/Spe8CEpdnAdhFoRZ1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiiBsjBi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="jFjce8/3";
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DFB606A32D;
-	Wed,  2 Dec 2026 23:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4235E606A322;
+	Wed,  2 Dec 2026 23:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4235E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QiiBsjBi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED7C61F000C1;
-	Wed,  2 Dec 2026 23:15:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796253309;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QiiBsjBieWDgruDaaqotsDdS1MkHD6jJyWjxuEkzJfPsfBpDHP5aI+xGJe8VryPk1
-	 rO3luM9jxKBz31uLPB0gkEnm3f/c2VzvMFiiTe/HCDX6ndO1VJBLuwvfzwXPfT4RNo
-	 DmY8ipC5KF3A0xPad94Kxk1hvpNIimjFTFpY9Y6YtP01S23hTwKAjGP2gF8t3aRMqp
-	 kELTeNq+1NQpSIyWyuiiyuxe5cjdJ+NCegrYxVohuLCKnGXY248P1j4fpENw5Ev1A7
-	 MMJVg3hetXjvkoTHVsBryDy3+8Qek5GLqdQhZ52BfssGdvAwadH4mVhKdV6/XnP5CP
-	 qpDV7LDESs4CQ==
-From: netdev-bot+sinfo@kernel.org
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, kernel@pengutronix.de,
- Oleksij Rempel <o.rempel@pengutronix.de>
-Subject: Re: [PATCH net-next 01/23] selftests: can: install net/lib.sh with
- the CAN tests
-Date: Wed, 02 Dec 2026 23:15:08 +0000
-Message-ID: <179625330852.3305.17445667683420105943@kernel.org>
-In-Reply-To: <20261202230853.2665144-2-mkl@pengutronix.de>
-References: <20261202230853.2665144-1-mkl@pengutronix.de>
- <20261202230853.2665144-2-mkl@pengutronix.de>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=jFjce8/3
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LFQcS045497;
+	Wed, 2 Dec 2026 15:15:32 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=QQNYI+iadF2
+	fb0u0RdmHeum4DI9VF2V0AjRcaRsSnhU=; b=jFjce8/35apJUggcJEVzNhzyUh/
+	5csFuqwm9mOx2L6uZoqZkuRmO2DK2eInykJMo0/sNQayIYTqua9hz84kIvvezGJ1
+	ryhzxMbMJIZ/ywyyiKpzHESzd/eAdt/6xjMGwQXCl6gtfMhyesqycNsk3lZj0F6z
+	P0U+LyTD07r2N2m3PhJEu17bL1nMFTmxZFqYPvDUnaFw0T/GNvAzC5e90fHkJ0US
+	89QWnUNxxuMMJia3C/uT6DIYL8yzuc8d+I1C1lAPoINtW1yi7KRwav0YYlfchQ3y
+	FIhqKP57o/z0GbIvVVV1Ivh3V9YTLOEw/vczNfJx0nh7Ec2yVmqO5Wo6vAQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja2qwb12q-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 02 Dec 2026 15:15:32 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
+ 2026 23:15:31 +0000
+Date: Wed, 2 Dec 2026 15:15:29 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Andrew Stellman <bugs@stellman-greene.com>
+CC: Stefan Hajnoczi <stefanha@redhat.com>,
+        Stefano Garzarella
+	<sgarzare@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?=
+	<eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        "David S.
+ Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>,
+        <virtualization@lists.linux.dev>, <kvm@vger.kernel.org>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] vsock/virtio: wait for EOM before reporting
+ SEQPACKET readable
+Message-ID: <axCmkcXoW3BfkfKa@devvm29614.prn0.facebook.com>
+References: <20261202181307.73934-1-bugs@stellman-greene.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,26 +89,87 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261202181307.73934-1-bugs@stellman-greene.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA5MiBTYWx0ZWRfXxM45X8INHrUo
+ YIOVq8GAtQi7bxh2OWcWn2iCOijYuZSRgLi0OPsNvcFySZ9gPYLGXJhY3vSmVMUU4NEOQqcH90z
+ PT9+T2Ei/9wxZTy7h3IfE5ipDlQLaDA1M0TtBX4CY7HDKNb/6tHakXmkTQil1VUg5hXwIkA0XAg
+ xP4SO5bJpwuk7JVbp4hTRxqSVHOooaLpIUns84evMbNUOitszC8F05Hj1f2cntIxdQhYlz1vOGo
+ eIhBg6QZPYENo7Ak4rWA8saBRf+awrmAsmIU3IY+jcGImD3iqZ/+Tc2wiIgHLXrxG31xhIJv1+v
+ 6Kx5uIpOgyhnJlqS3cJQd2Ox8ZLp247JRIv4gHjjoSv/E9JjiYVdpSJ4izc1skl8V/rkJgedinT
+ 2j96QldSUZ1AorhlKTRf/Lp6IGUwgHAJwOq7OES0OA9n5NpXuXxRddqD7nzSy/aNEVu+L9wSYI+
+ N3vFcySd2Sg3m8XQ7AQ==
+X-Proofpoint-ORIG-GUID: IHOgz57vixSRNKS2do4b1ri2xtS1MoPj
+X-Authority-Analysis: v=2.4 cv=dK8zC+Zb c=1 sm=1 tr=0 ts=6b10a694 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22 a=NEAV23lmAAAA:8
+ a=9FA5dTSvAAAA:8 a=MpY7FBy0DexmbPu5EYgA:9 a=CjuIK1q_8ugA:10
+ a=SJrKH111sO7Rm7Y-nST0:22
+X-Proofpoint-GUID: IHOgz57vixSRNKS2do4b1ri2xtS1MoPj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA5MiBTYWx0ZWRfXz+JNrBdmJrsb
+ bcM1364nv4NeR1nKaoEB3nv2I+KKScqZR/3fyC2K3J/mqVHQGWSXf5zYF6c5PFLeJ9JO7HlbTN3
+ g4Rj29Gw7mGD9trwlQUuSjZQp+moZfg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
 
-Hi!
+On Wed, Dec 02, 2026 at 01:13:07PM -0500, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> virtio_transport_notify_poll_in() compares queued bytes with the
+> receive low-water mark for every socket type, but SEQPACKET recv() only
+> returns a message once its EOM packet has arrived. When only the first
+> packet of a message larger than 64 KiB is queued, poll() and epoll
+> report the socket readable and a nonblocking recv() returns EAGAIN.
+> 
+> Use the completed-message count for SEQPACKET, as recv() does. An
+> incomplete message is no longer reported readable, and SO_RCVLOWAT no
+> longer affects SEQPACKET poll.
+> 
+> Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> Tested on mainline 693c2e04e3f1 (7.4.0-rc5) in arm64 QEMU with KASAN
+> over vsock loopback, with a test-only three-second delay after the
+> first packet: before the fix poll() and epoll reported the socket
+> readable while recv() returned EAGAIN, and with the fix they didn't.
+> 
+> Found with Quality Playbook
+> (https://github.com/andrewstellman/quality-playbook) running Claude
+> Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
+> 
+> A reproducer is available on request.
+> 
+>  net/vmw_vsock/virtio_transport_common.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 1e762a480df4..d659986bb48b 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -1107,7 +1107,11 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+>  				size_t target,
+>  				bool *data_ready_now)
+>  {
+> -	*data_ready_now = vsock_stream_has_data(vsk) >= target;
+> +	/* A SEQPACKET message is readable only after its EOM packet arrives. */
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+I'd probably drop this comment.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+> +	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
+> +		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
+> +	else
+> +		*data_ready_now = vsock_stream_has_data(vsk) >= target;
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+This looks good, but I also noticed that vsock_data_ready() is still
+using `vsock_stream_has_data() >= sk->sk_rcvlowat`, so won't seqpacket
+readers still get woken up on incomplete messages (e.g., in
+virtio_transport_recv_connected())?
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Maybe we should change vsock_data_ready() too to generally fix seqpacket
+rcvlowat?
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Best,
+Bobby
