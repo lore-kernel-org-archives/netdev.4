@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.26
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220798;
-	b=Y9wxn20ocepx77jMK90AR4IUupLFvOBjn6ehqqrVakY0nIJBHJwITqN4z/oR+ok1FbUq
-	 AxWgNR+nDONHfe+6d3eRis1qmwrkopXVwIZ4K0gaDlV/kfJ5XYy4N14SCiX1f6jCJJWG/
-	 5ThRXkJm4Bh1AQALoWJssMxhikHSaxqNw8NzaokbAz/57oFrH98DLrO60X36jDieBYxbn
-	 eDH0FHiC7NYt09+Irycv32d0GA5xS0KchuYKmJZGugeIbwAcZKQwJrVWvJNtmGR/+ieCK
-	 QkdMaJ2g6/LbHC5nqO6LkjpQAzfIXF1xF16FiEbkGKOSMuXispAeNujD0Ro1X+fDLhg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220798;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=atNMNhm/oLV2gE8eR8JUKQv6kspMKGy9NkTwDjj+41o=;
-	b=MCpEXXQyOS/DotPDDBFC892bIrKvWK9m0c3C1mVsrPvLKiIHMQzr7UGjHmpXp1Mff4V0
-	 HZj0edRqtzM3uSu5aOvn11YhXXgEGC/tLi83+ZxB75sCIM5Ru/zRorqqU0h8CJidJ0fBP
-	 JLP9kpAlfDmQsPh1dGSpdvrSAW9F4HeEGWThuff+TayKoALbpNq0A9pLcCFo6ZF7tOU/g
-	 CFVOsgzlN4G588ZE3vcwa1xq9oeM9qqw8nqRxaYE+XyvCp/aPn01375orKY6v6EN8v07b
-	 tUpK2kOVoTpXG2GUseZRm/NUpqkoBK1kpGaL2h68MI/NFbKiFwdvl3QocsF6NRMFdxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I9lQD4UX;
-	arc=none smtp.remote-ip=91.218.175.26
-Received: from mta0.migadu.com (out-26.mta0.migadu.com [91.218.175.26])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796220810;
+	b=1DX8eXozO8jEMEhlRTAEMGu9qZONHOiIeD00M4A6q36vb1wdAnLiqYXkdknMs0likJPB
+	 4GYbMe301trAXXU+RPdSLRKhZvntG8o1sqSsvrbuNFQnovoi6vpLImlpCiCIgx6C8Qbob
+	 gmJ7QEQvbQBTy8hm5dfDm+CsqJ7iqt6XnXrVRg/Dd6B3hh9+UphwODS6UjnozVkct91GA
+	 OUia+OjSgJ/EfeoOh953n4/wxFn+C8Tz1GVej0aYkx2PJs7EmIjyZxPFC5WbIX0n1C6Ci
+	 iG3ZLgEsXwz+ODm+8d94oIHuneeUyWnjTGUfZINfbSJqEvjYD/N8VZRegLMk7d0veaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220810;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Gk1jmt7aUCHlPhFrwzKjb38f4Z3ENKyUVex4ZsiT5s4=;
+	b=KmlawALAnRtR87AdCL9mv4EdmUtwe56BdagFQumLjOJYR0IgYhqnwTVLh5b5e0KR070U
+	 wYThJ1upmJATAOw7JaIRjUNWFenCsK9J9kdd7YmvKsJhydqRsx5dvwYR6yiOwjXgbM1lk
+	 TbbF/zFINXexdfWtaYM4bMFISVufUxl3gBBzhf6HCQsw3EZmtlde7D5G9Fms9nL6SZ+HE
+	 HHGqk57dDFwdxhH/AxhLy9cvnNIN/zYwFXabZPLmi0GyBvwqCYW5pqkb+HeB6W6w95jwJ
+	 EXNDwtN+p4Jsl/mq1YnJnxRCTDQboobQpmOfoETo/bv+BdYe5aPaGsq3vHEDzXpDmcA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ey3Oo/8z";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C32606A31A
-	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 14:13:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C32606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA3F606A31A
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 14:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEA3F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I9lQD4UX
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YGieFcK32eELe9S5jDyzZh6f7dk81exvEpEnwEaSGy0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796220795; v=1; x=1796825595;
- b=I9lQD4UXIG+INsdUphojrdgKX0mSlZWV5FrhQEyC5NXXGm06Cg96P0rHhdhuLblrLCIAaFKn
- AC8cFb4puMJBc2KNxKeExloWIZK48k4Ajq+/bmnoIAf8WpoVTW0l9V32BkbM01ZzN8DdsmLvO3V
- B46ErTdve8oLQlDmfwrhDRk0=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 900fe808ef1d1d97;
-	Wed, 02 Dec 2026 14:13:15 +0000
-X-Mizu-Trace-ID: 900fe808ef1d1d97
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <810544e0-8dcc-47f0-8ec3-c59f253da95a@linux.dev>
-Date: Wed, 2 Dec 2026 14:13:14 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ey3Oo/8z
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so4619807b3a.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 06:13:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796220809; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D8OnK57qtdikqV981TNRmQKVtLeCtcJlTYsnAJlu/4NOeRlUmrtGXmt1cVluTW0wAO
+         FO0NUAxGMnD7eTmXmVF0mR0ImoL/UJknJkf9Q/TGlLa2XbP6jTKHnOQWVY+taHXPz7Wy
+         keQYu+vmNr1paBEo2Faq64dEaVDvoGy0o/l/gWt31P9TM5bSYEKDb807d/gdGhJCBeBY
+         2MtFoY1jWJQlGLRvInDAjKYvKUu4ROspAbQ49C4dQV4XeSMvH15A1nM1QIwNC686kcb0
+         x+ezpKxFESl26fQ9igHqRN3E+QEAHuT6XElR5R1RRAdsmpgGfdjf0J1qNXt6NO0A/BT7
+         uPnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gk1jmt7aUCHlPhFrwzKjb38f4Z3ENKyUVex4ZsiT5s4=;
+        fh=1hbs38OLgpapPB1OihDJw44410Q+m2hVzyTcRIJU2A8=;
+        b=mBOZhGdx6lvk7j8fb8JeNFwuwlRU5quCAeBhk9/0Xj6EgN08O4B7xilligJY8NSJP+
+         En9ai1zCN5UpbV4OI/QRLgRctdxh9Nh96hkdkXTZj7rEYatOKbyIlEH4cq9n6jZVunRn
+         FyKrqQDP35Lk4lapBnOKnZ2uPC4JkZCeg0GX1AhMcY0L57Ykux5x1pfJznekjAYlWyXS
+         q/CSnBGTmuulWt43b0qvqQxcwT+31nobki8qhkHgbZFZenVcbfD2B3eLThAn0OhMjn9O
+         aIMx0PUJkyljRfkxQLQSD3y6uWkmrtELiI6kutJ5NUQMklxFerDKXH4fvbUE7Q7LAsvp
+         3wYQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796220809; x=1796825609; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gk1jmt7aUCHlPhFrwzKjb38f4Z3ENKyUVex4ZsiT5s4=;
+        b=ey3Oo/8z/iQ3J2NP+aGIoeinDHRncTh9X9CB2yvK07r8jnNHZrhQN35/sUQpP3vem6
+         kYUxFCondd3quZBIBEULmDxV+WPH0Oiq8rD4KUPAw/Set74pdcpzhVYMT64K2eUnWuwg
+         ZuQP5UGOXeRIijsmu/txVaRj6f6qNi9vK6UKWR9VcYoDPrEbwd7NuS15Nzm9jU9CT7tG
+         jvdQlP0YfhLUiD2dyGn3Vg+CyZi4SIvqWZBoz6SSmbXCpIhv8LkPzmLCJRJaRqxcjEMN
+         IiMgm6aW6y7Fd9soDM82NiRm5rnJPkALq4JZaDKAk285w7eG/9tLAOiHDWDnWdDcwjTu
+         KjaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796220809; x=1796825609;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gk1jmt7aUCHlPhFrwzKjb38f4Z3ENKyUVex4ZsiT5s4=;
+        b=mTTvyzeSO0U9E2XE3Fr15FY2joS1J1pjTUSglHGKkWPXbWwL6iCSkHWnQT1AGXCBY3
+         fCgB1S1/MT0r3htOFkGp2DMAgsgyALTbhxdDnfsqJ5/hgYKsC62P17XnaLiiNkW1KDF/
+         cM4dAVTof9Ba0QLBdvL4sGwah2sz3mhWglFycfph4s+9KE8fU50WuaSa4Zaggptzakt6
+         FD1KqT6UAiFs3++a4lbEW1Sp6hH+Q+Js9vIGfIU6hUJdgjLHDXBhMUR9YPLVtWA8ET7w
+         lwckuLvjAPFLK5v8g0lVK8gpLPVByW+efHW3OG4R9ETwvprX/cr7zINMypoAga0jQeOL
+         62/w==
+X-Forwarded-Encrypted: i=1; AL+hErF+d4PdA/SJzVzf2QWolvshR4yMTREuf2Me/59irAudqIr32nSntZPteneVB366zFMHNhA4/ZU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z946m2Zo1CvN1+L8y7fhETLpucj6AQsJytPJSNSc5Qo0NUPUNJw
+	BtMbK6UcM930LTPkHiQSrQeLhxcJBy9YMMaIUyyQ5njrQ1KMOvVNt1GXaoVVb+OecmOcoMaFop3
+	O17jKVDAmWVsWdGyFqSELKsZtZdkqxi4=
+X-Gm-Gg: AZFdTZff52dBsAagUhF3wp66Cgg7feTqutudOuXGJ4OzkVOSvvWBYe1NpkgYERu5KQR
+	VucAhiPNlFXudvD17ZIZ0azHWmzV18zIoqscc6Ea2WzoRyTv4V/IJ2Gjey5Dgd68AERtbSLqn+C
+	xfTw/V8p/B/Uydvu404DaFhzMPZKba+F2WcxsQYn/Q0gpSm+7Xk/yE6sfNAHuZttnCoyw+IO/Lk
+	zZCKpCpNIfR64zz0A8sBTVD1yXS127e2/B6lCP8a932wwwAvfHr+evkqB6CRGHrw5h/jm5bbZwH
+	6vpHd5cm+Vi2xCOIwyhpUpmvvnuOIFTUDOZBiTcZGrrN40fYVLgn4zhzdHSSrjzT9ks+fDVkicG
+	R6EClzf66nXy0GjlfZQhwq7GWRb5uIa8vl7gd7M/IYgu6snmNp4ZTG3el48a/MzYifDJ+EaCynC
+	CuPk4p2FRTBc4aEYllAxJNIb3of6d9UYYH1SUf
+X-Received: by 2002:a05:6a00:1807:b0:886:cae0:fb6f with SMTP id
+ d2e1a72fcca58-8c87bcbd126mr37831101b3a.14.1796220808870; Wed, 02 Dec 2026
+ 06:13:28 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -58,158 +105,133 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v7 6/6] ionic: Add .get_fec_stats ethtool handler
-To: Eric Joyner <eric.joyner@amd.com>, netdev@vger.kernel.org
-Cc: Brett Creeley <brett.creeley@amd.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, "Nikhil P. Rao" <nikhil.rao@amd.com>,
- Eric Dumazet <edumazet@kernel.org>
-References: <20261130-ionic-get-fec-stats-v7-0-730c1672f561@amd.com>
- <20261130-ionic-get-fec-stats-v7-6-730c1672f561@amd.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261130-ionic-get-fec-stats-v7-6-730c1672f561@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <7cc69548f249ff63527a663c22d9dc918d3c3e84.1795621751.git.lucien.xin@gmail.com>
+ <179570816138.3135.14968815049241245107@kernel.org> <CADvbK_fMso1BKZrdX54zph5ZbCgsmiecCm7HS88gA_PePPwRSw@mail.gmail.com>
+ <f9f9fec5-e197-4d4e-808c-241b3ef6e499@redhat.com>
+In-Reply-To: <f9f9fec5-e197-4d4e-808c-241b3ef6e499@redhat.com>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Wed, 2 Dec 2026 09:13:17 -0500
+X-Gm-Features: Aa3M54ojeJRg5skw91T-14zxOjId9q7MD5Yfd1005l5fzf3_use6QQGVMIuqjaQ
+Message-ID: <CADvbK_fVR1YrEGtD2jkOMhoBsPeEwFSgmB1HqnYX=SsbeS1xOw@mail.gmail.com>
+Subject: Re: [PATCH net v2] sctp: diag: fix stack garbage in IPv6 scope_id
+ during dump_one lookup
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, 
+	linux-sctp@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	edumazet@kernel.org, horms@kernel.org, marcelo.leitner@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 01/12/2026 06:48, Eric Joyner wrote:
-> Reports FEC statistics totals and an 802.3ck FEC histogram. Per-lane
-> counts currently aren't supported. Every counter reported here comes
-> from the RS decoder, including fec_corrected_bits_total despite its
-> name, and the only histogram format firmware produces is the 16-bin one
-> from RS(544,514), so nothing is reported unless RS is the active FEC
-> mode. The only devices whose firmware reports the histogram do not
-> support RS(528,514), so RS on those devices is always RS(544,514).
-> 
-> These are physical port counters, so virtual functions are skipped the
-> same way ionic_get_link_ext_stats() skips them, rather than reporting the
-> port's counters as if they belonged to the VF.
-> 
-> The reporting of these statistics is gated by DEV_CAP_EXTRA_STATS and
-> checks for IONIC_STAT_INVALID, since only the newest devices support
-> reporting all of these stats. Older devices can only report some of the
-> statistics or not at all, and so the output will properly exclude those
-> unsupported statistics.
-> 
-> The firmware writes these counters by DMA while they are being read.
-> Use READ_ONCE() to ensure that the IONIC_STAT_INVALID test and the store
-> see the same value. Counters are still read one at a time, so the set
-> reported can span more than one firmware update.
-> 
-> Co-developed-by: Nikhil P. Rao <nikhil.rao@amd.com>
-> Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
-> Signed-off-by: Eric Joyner <eric.joyner@amd.com>
-> Signed-off-by: Brett Creeley <brett.creeley@amd.com>
-> ---
->   .../net/ethernet/pensando/ionic/ionic_ethtool.c    | 86 ++++++++++++++++++++++
->   1 file changed, 86 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> index c25483134b93..8f316d1ed9f2 100644
-> --- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> +++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-> @@ -465,6 +465,91 @@ static int ionic_get_fecparam(struct net_device *netdev,
->   	return 0;
->   }
->   
-> +#define IONIC_FEC_STAT(dst, src)			\
-> +	do {						\
-> +		__le64 __val = READ_ONCE(src);		\
-> +							\
-> +		if (__val != IONIC_STAT_INVALID)	\
-> +			(dst) = le64_to_cpu(__val);	\
-> +	} while (0)
-> +
-> +static const struct ethtool_fec_hist_range ionic_fec_hist_ranges[] = {
-> +	{ 0, 0},
-> +	{ 1, 1},
-> +	{ 2, 2},
-> +	{ 3, 3},
-> +	{ 4, 4},
-> +	{ 5, 5},
-> +	{ 6, 6},
-> +	{ 7, 7},
-> +	{ 8, 8},
-> +	{ 9, 9},
-> +	{ 10, 10},
-> +	{ 11, 11},
-> +	{ 12, 12},
-> +	{ 13, 13},
-> +	{ 14, 14},
-> +	{ 15, 15},
-> +	{ 0, 0},
-> +};
-> +
-> +static void
-> +ionic_fill_fec_hist(const struct ionic_port_extra_stats *extra_stats,
-> +		    struct ethtool_fec_hist *hist)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(extra_stats->fec_codeword_error_bin); i++) {
-> +		__le64 val = READ_ONCE(extra_stats->fec_codeword_error_bin[i]);
-> +
-> +		if (val == IONIC_STAT_INVALID)
-> +			return;
-> +
-> +		hist->values[i].sum = le64_to_cpu(val);
-> +	}
-> +
-> +	hist->ranges = ionic_fec_hist_ranges;
-> +}
-> +
-> +static void ionic_get_fec_stats(struct net_device *netdev,
-> +				struct ethtool_fec_stats *fec_stats,
-> +				struct ethtool_fec_hist *hist)
-> +{
-> +	struct ionic_lif *lif = netdev_priv(netdev);
-> +	struct ionic_port_info *port_info;
-> +	u32 active_fec;
-> +	u32 fec;
-> +
-> +	if (lif->ionic->pdev->is_virtfn)
-> +		return;
-> +
-> +	if (test_bit(IONIC_LIF_F_FW_RESET, lif->state))
-> +		return;
-> +
-> +	if (!(lif->ionic->ident.dev.capabilities &
-> +	      cpu_to_le64(IONIC_DEV_CAP_EXTRA_STATS)))
-> +		return;
-> +
-> +	port_info = lif->ionic->idev.port_info;
-> +	if (!port_info) {
-> +		netdev_err_once(netdev, "port_info not initialized\n");
-> +		return;
-> +	}
-> +
-> +	ionic_get_fec_modes(port_info, &fec, &active_fec);
-> +	if (active_fec != ETHTOOL_FEC_RS)
-> +		return;
-> +
-> +	IONIC_FEC_STAT(fec_stats->corrected_blocks.total,
-> +		       port_info->extra_stats.rsfec_correctable_blocks);
-> +	IONIC_FEC_STAT(fec_stats->uncorrectable_blocks.total,
-> +		       port_info->extra_stats.rsfec_uncorrectable_blocks);
-> +	IONIC_FEC_STAT(fec_stats->corrected_bits.total,
-> +		       port_info->extra_stats.fec_corrected_bits_total);
-> +
-> +	ionic_fill_fec_hist(&port_info->extra_stats, hist);
-> +}
-> +
->   static int ionic_set_fecparam(struct net_device *netdev,
->   			      struct ethtool_fecparam *fec)
->   {
-> @@ -1206,6 +1291,7 @@ static const struct ethtool_ops ionic_ethtool_ops = {
->   	.get_module_eeprom_by_page	= ionic_get_module_eeprom_by_page,
->   	.get_pauseparam		= ionic_get_pauseparam,
->   	.set_pauseparam		= ionic_set_pauseparam,
-> +	.get_fec_stats		= ionic_get_fec_stats,
->   	.get_fecparam		= ionic_get_fecparam,
->   	.set_fecparam		= ionic_set_fecparam,
->   	.get_ts_info		= ionic_get_ts_info,
-> 
-
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+On Wed, Dec 2, 2026 at 7:30=E2=80=AFAM Paolo Abeni <pabeni@redhat.com> wrot=
+e:
+>
+> On 11/26/26 21:27, Xin Long wrote:
+> > On Thu, Nov 26, 2026 at 10:49=E2=80=AFAM <netdev-bot+sashiko@kernel.org=
+> wrote:
+> >>
+> >> Thank you for your contribution! Sashiko AI review found 1 potential
+> >> issue(s) to consider.
+> >>
+> >> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+> >>
+> >> If you believe none of the issues are legitimate, please reply to each
+> >> issue of Medium severity or higher and explain why the AI is wrong.
+> >> If any of them are legitimate and you plan to respin, please let patch=
+work
+> >> know by including "pw-bot: cr" as a separate line at the end of your r=
+eply
+> >> (one such reply per series is enough).
+> >>
+> >> - [Medium] The commit message justifies the wildcard scope_id with: "T=
+he
+> >>    dif check in sctp_addrs_lookup_transport() already filters by=E2=80=
+=A6
+> >>
+> >> --
+> >>
+> >> sctp: diag: fix stack garbage in IPv6 scope_id during dump_one lookup
+> >>
+> >> This commit zero-initializes the laddr and paddr lookup addresses in
+> >> sctp_diag_dump_one(). As a result, sin6_scope_id and sin6_flowinfo no
+> >> longer hold stack garbage. A zero sin6_scope_id then acts as a wildcar=
+d in
+> >> __sctp_v6_cmp_addr(), and idiag_if is used only as a dif filter.
+> >>
+> >>> diff --git a/net/sctp/diag.c b/net/sctp/diag.c
+> >>> index c2a0de2adf6fd..564a5b51e6ce3 100644
+> >>> --- a/net/sctp/diag.c
+> >>> +++ b/net/sctp/diag.c
+> >>> @@ -433,7 +433,7 @@ static int sctp_diag_dump_one(struct netlink_call=
+back *cb,
+> >>>        struct sk_buff *skb =3D cb->skb;
+> >>>        struct net *net =3D sock_net(skb->sk);
+> >>>        const struct nlmsghdr *nlh =3D cb->nlh;
+> >>> -     union sctp_addr laddr, paddr;
+> >>> +     union sctp_addr laddr =3D {}, paddr =3D {};
+> >>>        int dif =3D req->id.idiag_if;
+> >>
+> >> [Severity: Medium]
+> >>
+> >> The commit message says:
+> >>
+> >>    The dif check in sctp_addrs_lookup_transport() already filters by
+> >>    sk_bound_dev_if, so scope_id on the lookup addresses is unnecessary=
+.
+> >>
+> >> Does this hold for SCTP the way it does for TCP and UDP?
+> >>
+> >> For TCP, connect() to a link-local peer binds the socket to the scope
+> >> interface, so a dif filter on sk_bound_dev_if is enough. SCTP does not
+> >> seem to set sk_bound_dev_if from the peer's scope. The scope is kept o=
+nly
+> >> in the transport address:
+> >>
+> >> net/sctp/ipv6.c:sctp_v6_get_dst() {
+> >>      ...
+> >>          if (ipv6_addr_type(&daddr->v6.sin6_addr) & IPV6_ADDR_LINKLOCA=
+L)
+> >>                  fl6->flowi6_oif =3D daddr->v6.sin6_scope_id;
+> >>          else if (asoc)
+> >>                  fl6->flowi6_oif =3D asoc->base.sk->sk_bound_dev_if;
+> >>      ...
+> >> }
+> >>
+> >> On the dump side, idiag_if also reports something other than
+> >> sk_bound_dev_if:
+> >>
+> >> net/sctp/diag.c:inet_diag_msg_sctpasoc_fill() {
+> >>      ...
+> >>          r->id.idiag_if =3D dst ? dst->dev->ifindex : 0;
+> >>      ...
+> >> }
+> >>
+> >> For a link-local peer, this is in effect the peer's scope interface.
+> >>
+> >> On the lookup side, the call chain
+> >> sctp_transport_lookup_process()->sctp_addrs_lookup_transport() passes =
+dif
+> >> to sctp_sk_bound_dev_eq(). For an unbound socket (bound_dev_if =3D=3D =
+0),
+> >> inet_bound_dev_eq() returns !sdif || l3mdev_accept. That is true by
+> >> default, so any dif passes.
+> >>
+> >> With sin6_scope_id now always 0, __sctp_v6_cmp_addr() matches link-loc=
+al
+> >> transports on every interface. sctp_hash_transport() treats two differ=
+ent
+> >> non-zero scope_ids as distinct. So an unbound socket can hold associat=
+ions
+> >> to fe80::X%ethA and fe80::X%ethB on the same port at the same time.
+> > This is very uncommon.
+> >
+> > I would rather NOT set sin6_scope_id from req->id.idiag_if to support t=
+his case.
+> >
+> > Even if we want to support it, it should go to a separate patch in the =
+future.
+> BTW please note that this kind of changes - broken from day1 long time in=
+ the
+> past, with little impact, are net-next material at this point of the cycl=
+e.
+>
+Copy that.
