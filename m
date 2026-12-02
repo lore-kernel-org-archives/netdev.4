@@ -1,69 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223768;
-	b=y9YpJj0fapVTfLGiqa4Cn0REtsRC79n7tIyt1oqgJBHiQpk/fgFbyubRfKkOayCv5/aJ
-	 4M13nvq3VvGd1uCPwfbtnoQMpWUTmJ4WlQgdZx12yDQIsLNF90DDOhdvatZS1M2TvGbLc
-	 DYf0UymivYDJf4pNKH5h2FmE7QbSLn5L3cCd/S1IPzPBZnu8HDWHrrBi02gDJHhCk4e8c
-	 GFkZQbYenC8+1VzhX1Jy8YxEQmO6ngRbWRbx8Sx76bKwIvXEFjqkZfK5IxnYYRhZfpSdt
-	 RWBFyHzBeBDcI+aJxV93axdzPeJBvnl9jYxTdXnJWNbbs3BOmGQB4umht4B4Qc2QKhA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223768;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=ZlzT5ENwJMlM6oII1+hiolX9u240ow6khWvG0pKscMw=;
-	b=1q5LBRdFfHo69oIhpv4RBZn96SaGO5DRdyEy1Iuwo9PutWzFlT6oAA4ikmkfmxWvJmgQ
-	 g/7AhBZlqTYOXR26hYcmdeuf0qVLu0wUMOUQ/b/U74ub4klmWf0jtKS6iUs79jlO/7xMG
-	 WsTv6axDOoYG0ma6nnro7l+iUC8wNOxvcjtfnL10+tT5CBQL1bXytqTeGzSjwwCmIw0AK
-	 j4zlUedYSATk0PQPL3pjL1vbd8mHh3GxrK8KqHi9Mvd1wbGd7OPSuUGAk+7cSMqhdS8uE
-	 RFdoSD3nzi9ym2Ly0K/a+szkVea1w5h//Kh85avrgQMo4QYHd6SDc74SE4XT+vOdVIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=zK2p4kp6;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796223910;
+	b=DTB1DJlAKTjgucnfwfZSY9tycePfBatdo9+57sIarTAkvx+xtGUgehnrg8UMSzDDEhh+
+	 JyZV5gvzEIxS3ETYx0HOPaauBJDDvYkjXwoyttyUMd7V9E+BJCrTrtTYiwc61Bqr92/4p
+	 Jre4qKCILvMVIJYsMdcK9ZWIgTLJSDcXX8QGL/BDGOAO3+ropspFUBLYdeY22pyDOatlG
+	 7yJFU+zSecn8R82xuG4m6bdikfFndOHjIy5QVLSVl3Am12VIWTVWI8Ia90Kg0Fx1Ves+B
+	 wLgeo3eaD8ceJBQKJorZaOC9FyLginlKhYFun1dPlrR4tqnfCzEKND07jN3LVJgyaYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223910;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=St+025kRxz1OAhvxl7Ag4oPVLHkBJObLVrEJUPJ7cKY=;
+	b=bpcUzWw0NTpd6h07sP7OqOEaxLdmqU6nMuzOMu6FI5rjuPZBocVrhuQ2ru4RI4D42cxE
+	 DhwtrPoYeQ4WAgxjQPGFJZe8a0RR9uqfVRUw6k2dRCkTSbdkSN9ul4+jksOAfOsYI7fhV
+	 mVhLxP0c9sLm2oygvaVZvqH+vSBNnI9G/Tfg7rz9I63WKQ1l4p9EYYhX7+egtYd9tr0vv
+	 v1GWQBPrerNyDIW3pzgFk5bk+kvSFYbEvRA7uTn2vFr4RG62m+ZIyhts6YaP6TrfjxAN0
+	 sIfXzu1+tyna6UdtiJ5mOp8Lq9dMWTJCSuWToIWCbPlexodZLKwu2PuLxLGtNS9+hPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VfbeN6Fy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.59
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010059.outbound.protection.outlook.com [52.101.85.59])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5106F606A33A;
-	Wed,  2 Dec 2026 15:02:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5106F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98501606A323
+	for <netdev@vger.kernel.org>; Wed,  2 Dec 2026 15:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98501606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=zK2p4kp6
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jfgwj294Pz8XrrJ;
-	Wed, 02 Dec 2026 23:02:45 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796223765;
-	bh=+JPx4ngIr66o+t4zLrHULp+CIEc7hjb6NJYKeZJN3MU=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=zK2p4kp6slN1WS0e62SM/AeJ8a3kjc69V42/5mbQKnteXNKT6c/c9nLh6fIDgM7cS
-	 5PZ7acuMeHTcYe1KSRs+qJqrYAzMOTfGZ7DP3R0TSqygTeSELoNEabJLMJLmydX16A
-	 kC6uIGo4xStR33SH72zAHLaCTaTbFH3kX+Ip5ImVD/f1Fvw8d1coYf/IC3lMRIDdkz
-	 UylR4cw/1D2jOJgpEjM2gDDJy2vVunPMy9XJFRF11q/aFFe5lVFZvFNFBTIZkETL+i
-	 rzyUFeqz8O/ABoL+wc6zZvRGaDNPNIHVzt9hVt3ro5L/t5T7V4kIbJaSwbWK0Ao1CA
-	 mR0OLsRjy4D4w==
-Received: from njb2app05.zte.com.cn ([10.55.22.121])
-	by mse-fl1.zte.com.cn with SMTP id 6B2F2XBV084589;
-	Wed, 2 Dec 2026 23:02:33 +0800 (+08)
-	(envelope-from han.junyang@zte.com.cn)
-Received: from mapi (njy2app08[null])
-	by mapi (Zmail) with MAPI id mid204;
-	Wed, 2 Dec 2026 23:02:37 +0800 (CST)
-X-Zmail-TransId: 2b006b10330d602-715dc
-X-Mailer: Zmail v1.0
-Message-ID: <202612022302370821qwQKDNO-DJhRMwCSPHOK@zte.com.cn>
-In-Reply-To: <20261121233139.1369298-1-kuba@kernel.org>
-References: 202611131353550805pQNJ97v2tR6FK-IhhDQ0@zte.com.cn,20261121233139.1369298-1-kuba@kernel.org
-Date: Wed, 2 Dec 2026 23:02:37 +0800 (CST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VfbeN6Fy
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JIxoD/zZCF9FE70SdP3vIE/EHzCycmY9hR0rCLz8Uw+sSMpB+xpwWo/ISzk99wX3KX+UPWfklQrWGJODi2igyHm0MjjI6pPLBSc1ZnOZplZPEqUZAgamsbPgipstxKDfncwuyflZGxRP/4wVJDV7hq4ND8oP/DjlQiJw8fcHTb8OhXq+uJ7bGWknTx09UTnRBbHv21Wqp6u+L7fPTVzUrozSXFQiVUdTPYZaZQ1ckoZISALNY36knDEvDvMQP8aQn5CgyFiWDc5CDwKo+CY/UNVKVjXPK/I3odykEhP5QT57gLBxOc9NzdEhdDJjNCBW+dhSL4VzxsAKolcksUjKWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=St+025kRxz1OAhvxl7Ag4oPVLHkBJObLVrEJUPJ7cKY=;
+ b=iksGpwwIC4Y8reRBTtjEnpYcirWBzuyiahR+AQwZ5sy2LEp6YvOCsQoqG3LseyF/CKH3aUgkGKciKpCjft9WkleSjO7+KAnjBLWuzUabyc1DMtE6Lx1OmJWTZxvLQHiPXtM/m5X+BryXB6eOhMAqqvR3ILK7IciCGwcJgqMmdEu8s6Sr//eiApMZeW3y0vALrMF2r8IGixPGoiqc8iStDk42Ih05CUs8LQOS2x0ZFcd3EcjYVLTxiwqZ4gffBvP0dCFVNKNkanI5sXLNugiAPMDxwsViNYyvRO3ds7c0fB9xn6K3ZkD2s/yQqRq9wybBp2+8Oe19yxj9uSLhxX5ABw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=St+025kRxz1OAhvxl7Ag4oPVLHkBJObLVrEJUPJ7cKY=;
+ b=VfbeN6FyINMaA8p99UhnOPyLWu9KUwP4wJ/pS7JQBeSLR2jOUtL9bqDygu8DwVW+zSOfTTFNw/z3BXACqhN4JErnsxCfpbvTmhcfPxs9zRd+NS9qCjOkb2+RZBhqyD3UEY7jBZdlYHs50TPijTMT0OWCD461DG6m3hRa5dHQf4vWdGzSNpWLrCxZqLvgm1oyoW5J/sCrT3D8+5IXx3tQN8s3D1TUlKACrckKLuOIMpoEIiVv6J8CCrhbelnzOLBMVChszC9gBa+ucmwr+lTqyptS/kfXwc4LugF8oCaAn3m5sbPBzr8Du2v0cs6GRyRbSG07SpNAxOo8l+1D47znZQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
+ by MN2PR12MB4143.namprd12.prod.outlook.com (2603:10b6:208:1d0::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 15:05:04 +0000
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 15:05:03 +0000
+From: Shahar Shitrit <shshitrit@nvidia.com>
+To: netdev@vger.kernel.org,
+	mst@redhat.com,
+	jasowang@redhat.com,
+	pabeni@redhat.com
+Cc: virtualization@lists.linux.dev,
+	parav@nvidia.com,
+	shshitrit@nvidia.com,
+	yohadt@nvidia.com,
+	xuanzhuo@linux.alibaba.com,
+	eperezma@redhat.com,
+	jgg@ziepe.ca,
+	kevin.tian@intel.com,
+	kuba@kernel.org,
+	andrew+netdev@lunn.ch,
+	edumazet@google.com,
+	danielj@nvidia.com
+Subject: [PATCH net-next v24 01/14] virtio_pci: Remove supported_caps cache and build assert
+Date: Wed,  2 Dec 2026 17:04:49 +0200
+Message-ID: <20261202150502.3350030-2-shshitrit@nvidia.com>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261202150502.3350030-1-shshitrit@nvidia.com>
+References: <20261202150502.3350030-1-shshitrit@nvidia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TL0P290CA0011.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::13) To BL0PR12MB5505.namprd12.prod.outlook.com
+ (2603:10b6:208:1ce::7)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,154 +108,122 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <han.junyang@zte.com.cn>
-To: <kuba@kernel.org>
-Cc: <kuba@kernel.org>, <andrew+netdev@lunn.ch>, <davem@davemloft.net>,
-        <edumazet@google.com>, <pabeni@redhat.com>, <horms@kernel.org>,
-        <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
-        <ran.ming@zte.com.cn>, <han.chengfei@zte.com.cn>,
-        <zhang.yanze@zte.com.cn>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSCBuZXQtbmV4dCB2NiAzLzNdIGRpbmdoYWk6IGFkZCBhc3luYyBldmVudCBxdWV1ZSBmb3IgZmlybXdhcmUgbm90aWZpY2F0aW9ucw==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6B2F2XBV084589
-X-TLS: YES
-X-ENVELOPE-SENDER: han.junyang@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Wed, 02 Dec 2026 23:02:45 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B103315.000/4jfgwj294Pz8XrrJ
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|MN2PR12MB4143:EE_
+X-MS-Office365-Filtering-Correlation-Id: d861dcb2-a870-439f-96af-08df5085a4c3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	P4009qq/GzpGVFNINZd5+7nFHzaN7NXjvauw5bDYCD7zQXoneMNMgn0z+OAgataN8016LIfoHXeu6GHdrmFBIcx9sxBCXzTmaSISKT0zszK8Ub+HBC7N+HoXjv11eF/5pMVS+sMLxncgzHY7KvbArvMxfNqKCmXsBXoLbfK2zc4d+GxAr8Au4lfdaca34z8NpJ4qMLtf96SoN36MbYDtRplNtHefMVDFbadZy3hI4eWK5lk+pRSn10WvYtFFwS6/dXrKzLcYdrm84/QyXQfhR41KcZY1hcahOmF4BZMHivpzSXkD52VYncKoXIxVNuplNmaOAEptW+TRMiaaL/fWM+PaVvDkxPu0ygY5QFzTUpaT8NH+I2Z7pAHzdT7y0DkAfzCKPa0NwuiL1FOOeJE1eN/h5E5CjjUTiYwHQIw6RbIBryZwVYa5rRag24S+7FanmUiMvgVzD8h5CAt7iB09kIyh3/DleHdoh1yXvtzl6KtYTQuV62luiCQJyCmySBIBipdrZFMlpA06XIf6NlCKbCSCsHh6MMsmn9LyNkTfo5zxGdRtaIrtwfCx9d+A1YAEdJlnBW7Sttow7fQGU9X9Ng1jL8m1ywDNj1wZAcYv8wCQSvvMRPWoYLR93lMNx7lEgdGN6TcGDbidAWEedQyviQe86yjkyaDsWFiOEArIDBQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?1KSAdo4IPL7iu8Ue5GxX4u6mvHN4CO5WNy24B6Kxub6ABu2Fxa3GVDm2ZIWC?=
+ =?us-ascii?Q?CUoZdwC6vu75eUEFWcsacN7HtsalgiMLjIN0UncwTToeUz/eOvoPeNOqC1Bc?=
+ =?us-ascii?Q?X51FhBizA06in9DbqX4Oo7BOxUAUaASRoyTaHWHXxsItpUYCNWsjJ0yMtDmp?=
+ =?us-ascii?Q?EPE06kF3bGP/Y/xD+JUhlbZrL+H1Fe9VUoaoMVvP6bArvgJSz3WcNN65qtuF?=
+ =?us-ascii?Q?Zn9dRJvOzjzKuDihWiL+yGA4yill2u98aQOE1weRdVWJIJD29jicaNL9Ee4Q?=
+ =?us-ascii?Q?dMAO8vy3+/JjLthbJqKEoXZml1FskhYiHAItIfIVMKJ80wrQ6nQptyw97JS0?=
+ =?us-ascii?Q?lpW+LZGM+NZT+COu79ExCvVjmyl6Z/vy+JN+8xHU940PKtJdrF96M6n+0B7o?=
+ =?us-ascii?Q?KZUDn+SuhM1P8MDhwBlbrRK2mrPlnNuI4XkgG4fePxGV6mXp4XxeUdF7NK0A?=
+ =?us-ascii?Q?ZKuzBEmy1k5PdJkqAcJ9+2xD4i0BPoePHCEMM5ug9V8YOkgHPtWB3lyseYgB?=
+ =?us-ascii?Q?7/SymL3/tFGq1dpIy4xh6CkW+X0mNjnyIfJCea3xdv5xUtkGLA2PwbF7RZsb?=
+ =?us-ascii?Q?QuU2Gy6GtPp3DIp5zsOKb/KXK1JxC0k5Vq0sXoT5XvOsX0UIIfBogPnOtnZK?=
+ =?us-ascii?Q?zYiTjvS3YBE9INFlvR/TmQ+6pV/Y2zJad/rnEHvoVnl2wNiAJ/GmBzr4ZYbn?=
+ =?us-ascii?Q?otDEqyv9FWprqYMOONTXNBhSDNL/xgHtoy7gnZ8LOHYqy5PM5Kxq3tvzk3mS?=
+ =?us-ascii?Q?KAvvU/fkCdDZQydZ7rT92a86O4+c/WdVpRNaG36f6ZdR4LI3KS+aE/yv4x/O?=
+ =?us-ascii?Q?kQYzKIl+bIvZm+AJNcQylxtIif9+gCz4fLOjw9rPwtkrAz7Oc/kAnadNa6d4?=
+ =?us-ascii?Q?5UBjMWeciDbZngfy6xCcSjmoxYCOkDcOqEaNLGYPgETjkrp2wNlba/I67bQG?=
+ =?us-ascii?Q?Jvpdg12nwTCjI1qO5sV36KuaWW9T6Lr3r8CwCRZVV8k6ngopCNfZ30Ucli2a?=
+ =?us-ascii?Q?7qQJNW/B7AvUp29X0kKFbQFW7gGdVH47BwPcDWMtZoZKRfxET1JvxBDoqQhO?=
+ =?us-ascii?Q?WDnM6faWgby5nyXoNWAzvWZnT/lRN48K8kAPaD6JqJlLmr03hCAiDPzXBTDS?=
+ =?us-ascii?Q?MQjLAUjKzYL1sE+b/swnWpaEb+O/7/cyoI9PIxNUGu1ZhR2UjjZBDEQLd4pL?=
+ =?us-ascii?Q?NHCkQ3eY/QhONaq8NK55usAtEOZyOLV/Fu/+daTRxLK2ZIwiKpKgkC2Z4aBq?=
+ =?us-ascii?Q?y5WZMOxpXJEk1FCle+hu1tipieKdWhjfAvrgsG0LjE5EMpbD9soTm6mXHEB+?=
+ =?us-ascii?Q?RcTMOVjfoOBZilHuaXTFUSOKQmo7FEg57B8fIexPJRU0sFKB4+r7LLwpFbrX?=
+ =?us-ascii?Q?K7XyoMP4Zk1jBkteRvbWB6kw+oOzXE1bt+8q5DvDNxsTvtlAarVz8j4BE9xe?=
+ =?us-ascii?Q?d+XNyBqvFf4oZbtIx0OfeopwtrfYkduyXHuOUfBXOkkCb/iOge5ax7Swuf6p?=
+ =?us-ascii?Q?LbvgXX6ruCwsSyVeJ+iewhSYqcfosqlCsGm976t98cfNP2F5i7d6bi0uOWqT?=
+ =?us-ascii?Q?OS0FI1Ngd//IBUp5xmO+04VYC724V5R8ncmijIxKgK4r7OPquCISiAIOC4gq?=
+ =?us-ascii?Q?IvuPeaSCqFHLk180muA8/3vomSiEf6nX498ADt6JUa5gU56HpmDS4lltJ/UX?=
+ =?us-ascii?Q?PaYEsq3h1G/oQ7F9XTUM3DRbZZ4ZvzvDPZU1fozYiltZfmRQx/CbuEN7hDS9?=
+ =?us-ascii?Q?CepKiR6IEw=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d861dcb2-a870-439f-96af-08df5085a4c3
+X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:05:03.6266
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GIiRBN7rjsZ39TAWPt3NGDHsFBvD8Vwxz5YnirtGtU+HljFt8w3Ah/TL9wledfUKObhTm5zR6NEv4EqR+0whbg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4143
 
-Thanks for the review. This is addressed in v7, where this patch is 2/2
-(patch 1 of v6 has been applied upstream). The code items are fixed; the
-question about users is answered at the end.
+From: Daniel Jurgens <danielj@nvidia.com>
 
-> [Severity: Low]
-> Does this queue have any users in this series? Every probe now takes an
-> async-pool vector and installs a hard IRQ handler:
->
-> zxdh_pf_eq_table_init()
->   zxdh_pf_async_irq_request()
->     zxdh_get_irq_of_pool()
->       zxdh_irq_affinity_request()
->         zxdh_irq_pool_request_irq()
->           zxdh_irq_alloc()
->             request_irq()
->
-> When the interrupt fires, zxdh_eq_async_riscv_int() dispatches to
-> zxdh_dev->eq_table.nh[], but nothing registers on those chains. Under
-> drivers/net/ethernet/zte/, the only reference to eq_table.nh[] is the
-> atomic_notifier_call_chain() call in zxdh_eq_async_riscv_int().
->
-> zxdh_eq.h also exports only zxdh_pf_eq_table_init() and
-> zxdh_pf_eq_table_destroy(), with no register/unregister helper. Later
-> subscribers would have to reach into struct zxdh_eq_table directly.
->
-> The commit message says:
->
->   "the PF side wired here is live as soon as that channel is enabled.
->   Subscribers for the RISCV_READY event register on the notifier chains
->   in later series as well."
->
-> Even with the channel enabled, every RISCV_READY dispatch would go to an
-> empty chain. Could this be merged together with the BAR message channel
-> and the first subscriber? Then the design could be reviewed against its
-> consumers, including the event payload, valid/ack handling and ownership
-> of the mailbox offsets.
+Following patches introduce capability IDs above 63 (e.g. 0x800),
+making the capability ID list larger than a single u64. Remove the
+cached supported_caps field so the code uses data->supported_caps
+directly, transparently handling a bitmap of any size. Remove the
+build assert that enforced the list fit in 64 bits.
 
-You are right that there is no subscriber in this series: the notifier
-chains are empty, and the queue is inert until the BAR message channel
-handshake tells the firmware which vector to signal. The register/unregister
-helper for subscribers will come with the first one.
+Signed-off-by: Daniel Jurgens <danielj@nvidia.com>
+Reviewed-by: Parav Pandit <parav@nvidia.com>
+Reviewed-by: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
+---
+ drivers/virtio/virtio_pci_common.h |  1 -
+ drivers/virtio/virtio_pci_modern.c | 10 +++-------
+ 2 files changed, 3 insertions(+), 8 deletions(-)
 
-We kept the queue in this series because the vector allocation, the IRQ
-lifetime and the teardown order belong with the interrupt pools, and the
-first subscriber, the event payload and the ownership of the mailbox offsets
-are easier to review together with the channel. The valid bit of the header
-is handled here.
+diff --git a/drivers/virtio/virtio_pci_common.h b/drivers/virtio/virtio_pci_common.h
+index 4ce903e7d3a99..b8b8da9d0bab0 100644
+--- a/drivers/virtio/virtio_pci_common.h
++++ b/drivers/virtio/virtio_pci_common.h
+@@ -51,7 +51,6 @@ struct virtio_pci_admin_vq {
+ 	/* Protects virtqueue access. */
+ 	spinlock_t lock;
+ 	u64 supported_cmds;
+-	u64 supported_caps;
+ 	u8 max_dev_parts_objects;
+ 	struct ida dev_parts_ida;
+ 	/* Name of the admin queue: avq.$vq_index. */
+diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
+index 922e2df027de9..3a97d0471dd27 100644
+--- a/drivers/virtio/virtio_pci_modern.c
++++ b/drivers/virtio/virtio_pci_modern.c
+@@ -304,10 +304,10 @@ virtio_pci_admin_cmd_dev_parts_objects_enable(struct virtio_device *virtio_dev)
+ 
+ static void virtio_pci_admin_cmd_cap_init(struct virtio_device *virtio_dev)
+ {
+-	struct virtio_pci_device *vp_dev = to_vp_device(virtio_dev);
+ 	struct virtio_admin_cmd_query_cap_id_result *data;
+ 	struct virtio_admin_cmd cmd = {};
+ 	struct scatterlist result_sg;
++	u64 caps;
+ 	int ret;
+ 
+ 	data = kzalloc_obj(*data);
+@@ -323,12 +323,8 @@ static void virtio_pci_admin_cmd_cap_init(struct virtio_device *virtio_dev)
+ 	if (ret)
+ 		goto end;
+ 
+-	/* Max number of caps fits into a single u64 */
+-	BUILD_BUG_ON(sizeof(data->supported_caps) > sizeof(u64));
+-
+-	vp_dev->admin_vq.supported_caps = le64_to_cpu(data->supported_caps[0]);
+-
+-	if (!(vp_dev->admin_vq.supported_caps & (1 << VIRTIO_DEV_PARTS_CAP)))
++	caps = le64_to_cpu(data->supported_caps[0]);
++	if (!(caps & BIT_ULL(VIRTIO_DEV_PARTS_CAP)))
+ 		goto end;
+ 
+ 	virtio_pci_admin_cmd_dev_parts_objects_enable(virtio_dev);
+-- 
+2.49.0
 
-If you would rather see this folded into the BAR message channel series, we
-can hold it. Holding the queue also leaves the async pool in 1/2 without a
-consumer, so in that case we would hold both patches and send them together
-with the channel.
-
-> [Severity: Medium]
-> Should the handler check that a new message was actually posted before
-> it uses this event_id?
->
-> The >> 16 discards bytes 0-1 of the header. In the 12-byte BAR message
-> header, byte 0 holds the per-message flag bits (valid, sync, emec, ack,
-> poll, usr).
->
-> The BAR mailbox protocol isn't in the tree yet, so this is based on the
-> DPDK zxdh PMD. Its header layout matches the comment here (event_id at
-> offset 2, RISC_READY = 13). Its receive path rejects any header without
-> the valid bit in zxdh_bar_chan_msg_header_check().
->
-> zxdh_irq_int_handler() calls the chain on every interrupt:
->
->     atomic_notifier_call_chain(&zxdh_irq->nh, 0, NULL);
->
->     return IRQ_HANDLED;
->
-> so nothing earlier filters these events. If the mailbox still says 13,
-> ZXDH_EQ_EVENT_TYPE_RISCV_READY would be dispatched again on any
-> interrupt on this vector. That includes a stale header from an earlier
-> notification, an uninitialized mailbox, or a spurious MSI-X. It also
-> covers interrupts meant for other users if zxdh_irq_affinity_request()
-> shares the vector when the pool runs out.
->
-> Can subscribers then receive a RISCV_READY event that the firmware
-> didn't post for this interrupt?
-
-The handler now reads the whole header word, checks the valid flag (bit 0 of
-byte 0, the same position the DPDK PMD uses) and returns without dispatching
-if it is not set.
-
-> [Severity: Medium]
-> What gives the receive sub-channel back to the firmware once the
-> message is handled? This handler is its only consumer, and it returns
-> without writing anything to the mailbox.
->
-> In the DPDK zxdh receive path, zxdh_bar_irq_recv() resets the header's
-> valid field to usable. For sync messages it also writes a reply header
-> with the ack bit set.
->
-> Without this, could the RISC-V core keep seeing an unconsumed message
-> and fail to post the next notification? Could a sync-flagged sender
-> wait for an ack until it times out? The old header would also stay in
-> the mailbox, so the stale re-dispatch described above could repeat on
-> every later interrupt.
-
-The valid flag is cleared with a read-modify-write of the first word once
-the message has been dispatched, mirroring what the DPDK receive path does,
-and this happens whether or not a subscriber handled the event.
-
-This series only receives asynchronous notifications. The sync request/reply
-path, including the ack header, comes with the BAR message channel series,
-where both ends of the protocol are in the tree.
-
-> [Severity: Low]
-> This isn't a bug, but what does table->lock protect? zxdh_eq.h
-> documents it as:
->
->     /* Serializes async EQ setup/teardown. */
->     struct mutex lock;
->
-> zxdh_pf_eq_table_init() only calls mutex_init(). It then sets eq->irq
-> and calls zxdh_irq_attach_nb() without taking the lock. This
-> mutex_lock() in zxdh_pf_eq_table_destroy() is the only place it is
-> acquired.
->
-> The driver core already serializes probe and remove, and the hard IRQ
-> path can't take a mutex. Holding the lock here also keeps it held across
-> synchronize_rcu() in atomic_notifier_chain_unregister(),
-> synchronize_irq(), pool->lock and free_irq().
->
-> Could the lock be removed, or the comment changed to match what it
-> actually guarantees?
-
-Removed. It was only taken in the teardown path, while probe and remove are
-already serialized by the driver core, and holding it across unregister and
-free_irq did not protect anything.
