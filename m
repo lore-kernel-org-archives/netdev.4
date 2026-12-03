@@ -1,61 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305282;
-	b=qSXKLBRSTGtTaTQ9vRa9GRMtztIWXCPDWYkynOyNm6HGkL5FrK8X9C7n6eCOnj1DLjzi
-	 2QmeHT5CAnkG2yvKKEPXtlqdQPOuL/DW5322NcXxcxbOf3HQRgXITGFVMrp0TyfvZgtzC
-	 SGKS/w1t697ltzzZseUDEZFxleH0FUKG5wciiaUALuPIdSmBAesZMv61qJiX2lR696V2v
-	 FC3JuKcEKMzKp0wVMVqjimTfI7zKV/zJ8Y95xGw1x8YvEXzR+2Agu9yGYL59orMijgnhi
-	 jHnjfkvjBOYoVYy/sBJWBmPVN2eN6VVJFYZVKrFebKkjyNf4XlGq/+7lJHN8b6eNdqQ==
+	t=1796305288;
+	b=CXhZSBqNIiUtU12RpKddEzJ/HWF68yNurGHiy5BH7QDqzatrcFXAAuwSEWLU+9iSiIY6
+	 P0QI6lm1SurO47H9NVxEOwxZY96Di/XY7Ffmb6/m/gOGjjWIk1OoCABnX1KWA7Ed2j7W3
+	 enc8sZINKDKSUnmnc8OwQxCUNXuCW1BWc7pTgY6X/ZiS1n04gCYancts5z26Tz68iIyvx
+	 L4YrXKwHZaw9t7oaubzVp7RiXFb0p3D3ciqJxDQyMeLdgQ0KJNvtMRsidgVMoWGkPklOr
+	 miKFnDJ0WbZOihssd/SBx55VOLoRLoRdCsW6VrGmfmaNNQOKqm6Fvgt0oEJZs0sE4ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305282;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=W/0n+q4Z26CJJmJuo21mOxoveNqdVDhW/pcDBAhwu6g=;
-	b=wRsno+vwyiTdIi7TK53ukFdafU4n5PhdvbVKO+4N6Wy159G16FQziqE81/bgaj0G/0cD
-	 VNPUxj0Fgxz+RFa5pXviNKGNpvRe0/s9l6Z3/avf5riZHQ0O+vZwFZF1OJGu+fQ9egoH3
-	 fwWwGOQHsmobnIoQrjvdNeN/JygFTM8tPXswUkLkp5ZpTOlU8y8wO2kBptAHscqvWypNw
-	 aqAEOnPXOSJtXiAWHlW4qjtCq2aMekjhu+L/6DSpe8vDXX1uJPc6U8xVwH+6p+ej6RYrr
-	 l5kFLkFuoMkLvqyDhwHnM7b50+f3I+uc8hl/QD2oOlQ0zLIhsHHKNCtvUQ4705RWyJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305288;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=VwLin1UdAZtw2DQZLjCtaFF1WWAdAz7wjsHA0P03TWQ=;
+	b=qFhgqGEs5KZeMt3bOcs30Y7TKsUtCWFTrFjlBr3RXlvaiHYzV3qa0TOlrr5xxsLw2hGX
+	 Hpyu/KGBaI0VA+md8bwjva9pAa9s1wMMxdKmFAWWL/ZqfMYpbz0DD8soS2ajcDqFhArMJ
+	 lUeRnnb/6lf0etugshHc60akinW4M64nF5oL5EprknTrG2/JFeYPra7z+3Y46y6SD2ltd
+	 grV+5Z2/T7rNUb0g/elRZp691wIUSjSTmKt5dmJSBu1/GRzEBSIZ7wHPJPEMNLc0cPClL
+	 3a26+t6Ciyox7KklT7H/ZqmzCfQwm1bDCO/QF3CXrVvPfEXHSvd9cyFcWXE0aQLGdEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZoGmkcG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Z85mCGuC;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kc6+HdDc;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E539F606A33B;
-	Thu,  3 Dec 2026 13:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856C7606A698
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 13:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 856C7606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZoGmkcG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1561F000C1;
-	Thu,  3 Dec 2026 13:41:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305281;
-	bh=W/0n+q4Z26CJJmJuo21mOxoveNqdVDhW/pcDBAhwu6g=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RZoGmkcGTZFjVx/m7Jr4Y6kB9nTThi1DiBaRyUgWN2oSqsgUUn416hnP7VWqyhMF4
-	 NlBt+ga185PNWYgWL+O6arnCVyAlXrBqgfayOaMP1+yu9N+Psm8lp5T5DunaBcB+j2
-	 6Uqbu5RbeMffeB9kKfmiLNRqxusywTE9tzLvb/nC+wCbve+/oZvDe1Ri7KMQfFHcoO
-	 wf+uenk97ux8VK7bWTaSOpOYmBZqkgOJSt1NQbbpuCNqr8ZZaf8WTUAnsvH/phHh3a
-	 PRJ1Yxhk2waQvrZJ6GalCHD6txJs/DhaboLZZMSrNsfHk662Ns0aQG8mFLprobX2hk
-	 b9JSigtuBjPEw==
-Subject:
- Re: [PATCH net 2/2] devlink: Restore parent -> nested instance locking order
-From: netdev-bot+sashiko@kernel.org
-To: cratiu@nvidia.com
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, tariqt@nvidia.com, cjubran@nvidia.com,
- dlinkin@nvidia.com, vladbu@nvidia.com, linux-doc@vger.kernel.org
-Date: Thu, 03 Dec 2026 13:41:20 +0000
-Message-ID: <179630528028.3146.17895833392875679757@kernel.org>
-In-Reply-To: <20261202133838.834971-3-cratiu@nvidia.com>
-References: <20261202133838.834971-3-cratiu@nvidia.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Z85mCGuC;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=kc6+HdDc
+Date: Thu, 3 Dec 2026 14:41:22 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796305284;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VwLin1UdAZtw2DQZLjCtaFF1WWAdAz7wjsHA0P03TWQ=;
+	b=Z85mCGuC2Ak4Tl2M+gWK4ah+F7kHNi5nTpUUXhPfRf3UU4tdWq3/TV5m+aULiJFEWuO6rM
+	W+bNG5fB13rTp3vWBHzBdy9feaNIJU73K66o2Lo/9l3g6TB/faQlChCA7bJrsHlkYtOpHZ
+	hT/UPNnxegpN9vXK5bllLf9kTA1h4+fsiCgNbgBqPn4SEvZ4TkHYM6hrSnB+pzXMMbRxwt
+	fO3lVLqEiming3FpofZtr+Go21Jl4rilwq6EuaMywaadYuelHkhQet0X3Sv00fwnfLTH4C
+	0t2mCUm5gX9HjewhXx4GhcteTQdJJB3YKz42zleczYtqten4LI4Fyptfk9fIFQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796305284;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VwLin1UdAZtw2DQZLjCtaFF1WWAdAz7wjsHA0P03TWQ=;
+	b=kc6+HdDc8HLCd31mPGvQZ3xSF5wTXFoV1VJjiSJKgRSSDVTN+U05VmYN/R1iv5ofLzJMLk
+	xuJ/161Hn19bFDAw==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, j-rameshbabu@ti.com, andrew+netdev@lunn.ch,
+	danishanwar@ti.com, d-qiu@ti.com, davem@davemloft.net,
+	fmaurer@redhat.com, kuba@kernel.org, neelima@ti.com,
+	pabeni@redhat.com, praneeth@ti.com, pratheesh@ti.com,
+	richardcochran@gmail.com, horms@kernel.org, vigneshr@ti.com,
+	willemdebruijn.kernel@gmail.com, daniel.machon@microchip.com,
+	edumazet@kernel.org
+Subject: Re: [PATCH net-next v13 3/8] hsr: Add a magic header for sending PTP
+ packets
+Message-ID: <20261203134122.WCqHw5L_@linutronix.de>
+References: <20261130-hsr_ptp-v13-3-598326208fc5@linutronix.de>
+ <179611532644.3146.17870747976027282649@kernel.org>
+ <20261201163528.clIypeY6@linutronix.de>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,104 +81,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261201163528.clIypeY6@linutronix.de>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 2026-12-01 17:35:30 [+0100], To netdev-bot+sashiko@kernel.org wrote:
+> > req_tx_port is compared against HSR_PT_SLAVE_A and HSR_PT_SLAVE_B, which
+> > come from the internal enum hsr_port_type. The exported
+> > HSR_INLINE_HDR_PORT_A and HSR_INLINE_HDR_PORT_B are never used, and no
+> > BUILD_BUG_ON ties the two sets of values together. Reordering the inter=
+nal
+> > enum would silently change the ABI. Would it be better to validate agai=
+nst
+> > the UAPI constants and map them to the internal values?
+>=20
+> Hmm. The ABI is fix/ exported via uapi. The reorder would break the
+> parsing here. I would prefer the HSR_PT_SLAVE_A+B constants and the
+> BUILD_BUG_ON() to link it.
+> Is this something I should resend the whole series and send a follow-up
+> later?
+On the other hand, let me fix this and
 
-Low priority / nit picks for your consideration:
+=E2=80=A6
+> > Two smaller points: hsr_device.c includes <uapi/linux/hsr_ptp.h> instea=
+d of
+> > <linux/hsr_ptp.h>, and there is no Documentation/ text for the new ABI.
+>=20
+> I am not aware that uapi/ header must not be included in kernel code.
+> Yes, no other documentation.
 
-- [Low] This patch restores a comment on devlink_rel_nested_in_notify()
-  (net/devlink/core.c, lines 187-189).
+include the non-uapi header and then add a delay for the link up in
+testing and then it should be it.
 
---
+Sebastian
 
-devlink: Restore parent -> nested instance locking order
-
-This commit restores the parent -> nested devlink instance locking order
-in the documentation and in the devlink_rel_nested_in_notify() comment.
-It also documents the shared instance lock as an exception that is always
-taken last, and updates devlink-shared.rst to match.
-
-> diff --git a/Documentation/networking/devlink/index.rst b/Documentation/networking/devlink/index.rst
-> index aebfa5c067519..2fc929bf55443 100644
-> --- a/Documentation/networking/devlink/index.rst
-> +++ b/Documentation/networking/devlink/index.rst
-
-[ ... ]
-
-> @@ -48,10 +48,10 @@ attributes of devlink netlink.
->  
->  A shared devlink instance (see ``devlink_shd_get()``) is inherited at
->  register time by all instances nested in it, directly or indirectly, and
-> -can be obtained with ``devlink_shd()``. Devlink core may take the shared
-> -instance lock while holding a nested instance lock, without taking the
-> -locks of intermediate instances. Hence, the shared instance lock must not
-> -be held while waiting for any nested instance to be torn down.
-> +can be obtained with ``devlink_shd()``. As an exception to the rule above,
-> +the shared instance lock is taken last, after any other instance lock it
-> +may be nested with. Hence, it must not be held while taking another
-> +instance lock or while waiting for any nested instance to be torn down.
->  
->  Interface documentation
->  -----------------------
-> diff --git a/net/devlink/core.c b/net/devlink/core.c
-> index 07b409198e41e..009df043d2531 100644
-> --- a/net/devlink/core.c
-> +++ b/net/devlink/core.c
-> @@ -184,7 +184,9 @@ int devlink_rel_nested_in_add(u32 *rel_index, u32 devlink_index,
->   * a notification of a change of this object should be sent
->   * over netlink. The parent devlink instance lock needs to be
->   * taken during the notification preparation.
-> - * Since the parent may or may not be locked, 'work' is utilized.
-> + * However, since the devlink lock of nested instance is held here,
-> + * we would end with wrong devlink instance lock ordering and
-> + * deadlock. Therefore the work is utilized to avoid that.
->   */
->  void devlink_rel_nested_in_notify(struct devlink *devlink)
->  {
-
-[Severity: Low]
-Does this restored comment still hold when the nested-in parent is the
-shared instance?
-
-The index.rst and devlink-shared.rst changes in this same patch say the
-shared instance lock is "taken last, after any other instance lock it may
-be nested with". In that case, taking the parent lock while holding the
-nested lock is the allowed order.
-
-mlx5_init_one() sets up exactly this case, with the shared instance as
-the nested_in parent of the PF:
-
-drivers/net/ethernet/mellanox/mlx5/core/main.c:mlx5_init_one() {
-    ...
-	devl_lock(devlink);
-	if (dev->shd) {
-		err = devl_nested_devlink_set(dev->shd, devlink);
-    ...
-}
-
-In the same devl_register() call, core code already takes the shared lock
-directly while the PF lock is held. After that it calls
-devlink_rel_nested_in_notify():
-
-devl_register()
-  devlink_shd_inherit()
-    devlink_rates_shd_move(devlink, shd)
-      devl_assert_locked(devlink);
-      ...
-      devl_lock(shd);
-  ...
-  devlink_rel_nested_in_notify(devlink)
-
-For this parent, the comment says the direct order would be wrong and
-could deadlock, while the updated docs say it is the required order.
-Using the work is still correct, and it is still needed for non-shared
-parents such as a PF with SFs nested in its port functions. So this only
-affects the comment, not runtime behaviour.
-
-Could the comment be limited to non-shared parents, or could it mention
-the shared instance exception?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202133838.834971-1-cratiu%40nvidia.com
+pw-bot: cr
