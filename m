@@ -1,81 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293111;
-	b=4vEuiyrhbzvQN1JPJ1l4Of4ygfs+yUGEaBm7bbWjRe3cfrWie3L5+g60lL9ae4ggQA0E
-	 SwXyQNXNJEwpg/grLUV7DIfCEuiwLdHNqTN+Vz2gcoeTmW+3Q58R6Ek/OiDadppmoO65e
-	 fErGsBd6IwRdF9ykyfl+UFADJo17oOawAHvLgliba1NAw0U3MA/PlqmJY5n83ChW+r4wL
-	 smPxSNlbSHGHMKK9V4HmyPVG04tgmW88MXWZFprr6aNvFk2fUDwaU9LXt4bPuMGPHQE1v
-	 K0GkJo/Y74OUWjlpXZvYChzO9QWhPGN0x75mX+kdwt7McIeew38vKxUIQMJ30s1PLTQ==
+	t=1796293212;
+	b=jdUYHOWMHWZvmnMHJ0aAcqV2cSUMCG3Ikcmhut54DDqehWIlPTEFFN1WCyeDiP+kvRmt
+	 QBpNSUOnNinCg3kNOYec6htTo0j55VzpRQ1TF2BalZSRt2/OHD+3zvvca4jFOzpCBZpE2
+	 +cVrQJu34wIXsVRP/OK50Ioz62ul1XHul6f1Md7Tcja9+nGI8mHWF67bS90yWbglRLEEE
+	 C0mFYCG51XSY4mNBZoL+XgaSGHLdcK+g5wnq6wPifeviItDKAIdGRO9DVBpUYoXEDb6gH
+	 g8jbGmlLUfKW2LLkR1KhVR6Nk3IIHpf6HlYc5IOuK37Bw3LxfN2KUnVvppZlDszglFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293111;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=YemrX5QAsLSMu2/3Kn4rkbFaRP1DMgwlbCEHn/FtxIo=;
-	b=nJfe0LRNg7J3zM5+msDXLljM57Aa3g99bsg96QkFAM98R6soAIm8zNaa9TB8N6k+LDk1
-	 6o8H853/ijo5Uxy1AiFmV+WmJyVJx4zIxYKe4BFiAfOPhtywp7KawTwO/LI8zubc6O9yG
-	 TljUU3i5Z4wLlNAuHscjkyS8hCdxYTmgWh9hVRyqRWItIzDxD9CG/TOWBozU0P5uy2XCY
-	 +xzPS5rHfRPvaI5j2sv1qIdlHlndCbXkB1IqjZTtOBsxcdHMCx4eehMsnKkmikAwJjQhg
-	 z9OMaGv6m6QkXDNoyevKz6D/fF+I66aCcXOaX2+5hBxGM2dFjFKeljqsLE1PpBms5VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293212;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=RaJa723r9WAI9KPN2IPR1/D42Jp2ePuKwQvJyyM6CXM=;
+	b=CObb+TcSxOsQ7YmhvaxhWA9mgTPNvODM7bOX/b22sEF4vETKPQTFrhEt0kH3+uWJwqSY
+	 PsqYzc3F+vLjhRnIiN3sRWD63J17XLZYwHrtG3rudhB3eZRRzTaVuMHyWJ1aT+/aPilQ5
+	 8Pq+9iyw0iWxrM2RrWpwwE68pKpKyx/zKuAcwzeEZ3xOlCjyeCb+zhjvzwVEkn+2ycVas
+	 QO8ZiurJcIFgaaZVIUIr6g9/GH4P8b2mZIzqDrCVbQnDYiIN9MkRd2VDiEPAcQNkps6LN
+	 1bthyVfDPcVbmikVNOy0kWM/JvasK/+haesLxDVnpWaOHhuMFBlkwzUeV0MeZTaOXGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cQUDqC9i;
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpkuTl3U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5721F606A32C;
-	Thu,  3 Dec 2026 10:18:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5721F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625AE606A32F
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 10:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cQUDqC9i
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jg9Z41hRbz5xFC;
-	Thu, 03 Dec 2026 11:18:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796293100;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YemrX5QAsLSMu2/3Kn4rkbFaRP1DMgwlbCEHn/FtxIo=;
-	b=cQUDqC9i78w4538NJwIqgqKCt8piKTqqLqNbitZUWV80UF/D+Fy/HVDX4TNKWcHkM04/84
-	iIkTCmxqtabVw9Fth7v9uqFvPUnOSQOau/R9CRAJgNhT+UHC9cxYhM2xftrNPah3XmZCN2
-	V6bNqb5vNl1Fz303QFnwCDb8fAYf/HfA38S2d5+OXRAIJGee7ftDZF62l3y3X2LXdohzD+
-	w80+8Nr18fIamqaMh7BCpgZiEWGZ6ZxeAmOSF3YjCgULe4u2qc7mN0F6QcoQRNKtfOcm8F
-	Jo7YWMG7cWbg8PxledaFnmzGxGzCrbpW0jvGRyq1RwgvWh1ZJzpqAOt1jF7K2A==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: nicolas.dichtel@6wind.com
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ipsec v3 1/2] xfrm: advance the route generation when policies are removed
-Date: Thu,  3 Dec 2026 11:18:16 +0100
-Message-ID: <20261203101817.198835-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <273c02a9-4801-48f3-9341-2b115629d6a1@6wind.com>
-References: <cover.1796200887.git.ralf@mandelbit.com> <c8dd9a89e7a293b30f69b12a8b8888e7bb47c241.1796200887.git.ralf@mandelbit.com> <273c02a9-4801-48f3-9341-2b115629d6a1@6wind.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpkuTl3U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D35E1F000C1;
+	Thu,  3 Dec 2026 10:20:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796293212;
+	bh=RaJa723r9WAI9KPN2IPR1/D42Jp2ePuKwQvJyyM6CXM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=JpkuTl3U0CRbLxif05voForYI/6Z45nu8dV4/mZRrh8wyhIQNEvpPSZj0oUGfZ9Cy
+	 iHhoZcEslWRloWNTxWnk2o90Xt7pz1m1xsiC90a/rGYuZ6TxMRWYoRbCWfHBvI36Cb
+	 +1xpXxVnp7Dt2mpcb0P1U8rflf5nnFwPVX19Fi7DEehKvOInMCYreHwh7w2Q77aM3s
+	 X5M1BwnK3rhPoBeHYoSz8IlxUMAjHiSW9OWbP8ZAOWs9tSKoR0qcdg/zRv/688XVnl
+	 N+Q6KIvXCZglekF8pvF9uSt6TpyZittM/F7wRcJf5i4Ih8m8raMoHCLumF/nITKIz0
+	 vdeOYpqp1aUOg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 348C33808236;
+	Thu,  3 Dec 2026 10:20:12 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,59 +53,85 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jg9Z41hRbz5xFC
+Subject: Re: [PATCH 01/22] xfrm: ipcomp: account full fragment pages in
+ truesize
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179629321075.2506917.2755589677301815500.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 10:20:10 +0000
+References: <20261201124252.1163254-2-steffen.klassert@secunet.com>
+In-Reply-To: <20261201124252.1163254-2-steffen.klassert@secunet.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>
+Cc: davem@davemloft.net, kuba@kernel.org, herbert@gondor.apana.org.au,
+ netdev@vger.kernel.org
 
-On Thu, 03 Dec 2026 10:31:34 +0100, Nicolas Dichtel <nicolas.dichtel@6wind.com> wrote:
-> Le 02/12/2026 à 09:52, Ralf Lici a écrit :> Only xfrm_policy_insert and
-> xfrm_set_default advance the IPv4 and IPv6
-> > route generations. Deleting, flushing or expiring a policy does not, so
-> > a route that a socket cached while an allow policy without templates
-> > matched its flow keeps validating after that policy is removed, and the
-> > socket keeps sending in plaintext although a policy requiring IPsec now
-> > matches. xfrm_policy_insert also advances the generation before
-> > unlinking the policy that the new one replaces, which can still be
-> > matched until then, since the new policy can be linked behind it.
-> > 
-> > Advance the generation once a policy is unlinked by a delete, once after
-> > all policies are unlinked by a flush, and after the replaced policy is
-> > unlinked by an insert. xfrm_policy_delete also runs from the policy
-> > timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
-> > run once for each expiring policy, so leave it to a work item, which
-> > coalesces the expiries into one walk in process context. The IPv4 bump
-> > is a plain atomic_inc, so order the unlink before it. Socket policies
-> > only apply to their own socket and are left out.
-> > 
-> > Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
-> > Signed-off-by: Ralf Lici <ralf@mandelbit.com>
->
-> [snip]
->
-> > @@ -2365,6 +2387,16 @@ int xfrm_policy_delete(struct xfrm_policy *pol, int dir)
-> >  
-> >  	spin_lock_bh(&net->xfrm.xfrm_policy_lock);
-> >  	pol = __xfrm_policy_unlink(pol, dir);
-> > +	/* The policy timer calls this in softirq context, so leave the IPv6
-> > +	 * FIB walk to process context, once for all the policies that expire
-> > +	 * together. Socket policies only apply to their own socket.
-> > +	 */
-> > +	if (pol && dir < XFRM_POLICY_MAX) {
-> > +		if (pol->family == AF_INET)
-> > +			xfrm_policy_bump_rt_genid(net, AF_INET);
-> > +		else
-> > +			schedule_work(&net->xfrm.policy_genid_ipv6_work);
-> > +	}
-> With this, an IPv6 socket can still send in plaintext after the policy is
-> removed, until the work runs. This also applies to a hard XFRM_MSG_POLEXPIRE,
-> which goes through xfrm_policy_delete() too. The window is probably short, and
-> the selftest tolerates it, but given the nature of the bug, I think the commit
-> log should mention it.
->
+Hello:
 
-Right, I'll mention it in v4, together with the hard XFRM_MSG_POLEXPIRE
-case. Thanks for the review!
+This series was applied to netdev/net.git (main)
+by Steffen Klassert <steffen.klassert@secunet.com>:
 
+On Tue, 1 Dec 2026 13:41:27 +0100 you wrote:
+> From: Zhiling Zou <zhilinz@nebusec.ai>
+> 
+> ipcomp_post_acomp() allocates order-0 pages for decompressed skb
+> fragments, but on input charges truesize by the decompressed byte count.
+> When the output ends partway through a page, the unused tail of its final
+> page is not accounted to the receiving socket. Repeated IPComp packets
+> can therefore retain more memory than the socket receive-memory limits
+> charge.
+> 
+> [...]
+
+Here is the summary with links:
+  - [01/22] xfrm: ipcomp: account full fragment pages in truesize
+    https://git.kernel.org/netdev/net/c/66a8ea84d849
+  - [02/22] xfrm: esp: reset outer TCP GSO metadata on espintcp input
+    https://git.kernel.org/netdev/net/c/49d6c6c88b9d
+  - [03/22] xfrm: keep the mode module pinned until destroy_state returns
+    https://git.kernel.org/netdev/net/c/2f3afcc47c3c
+  - [04/22] xfrm: serialize SA activation with state deletion
+    https://git.kernel.org/netdev/net/c/d393ddcdd7e9
+  - [05/22] xfrm: keep old state references until migration deletion completes
+    https://git.kernel.org/netdev/net/c/8c031a30a93c
+  - [06/22] xfrm: hold migrated states through rollback
+    https://git.kernel.org/netdev/net/c/f0e68014f4ac
+  - [07/22] xfrm: check inner family via skb_dst for small_ipv6 DF clearing
+    https://git.kernel.org/netdev/net/c/fdec80191ba2
+  - [08/22] xfrm: account XFRMA_MARK in xfrm_sa_len()
+    https://git.kernel.org/netdev/net/c/c5236b0f7521
+  - [09/22] xfrm: replay: Fix late packet handling with ESN crypto offload
+    https://git.kernel.org/netdev/net/c/923cfbb140b6
+  - [10/22] xfrm: fix IPv6 first-fragment protocol decode
+    https://git.kernel.org/netdev/net/c/a1fcc50e87dc
+  - [11/22] xfrm: fix selector matching for IPv6 atomic fragments
+    https://git.kernel.org/netdev/net/c/f0c21f107b22
+  - [12/22] xfrm: espintcp: read the socket error queue for MSG_ERRQUEUE
+    https://git.kernel.org/netdev/net/c/d60bd31718cd
+  - [13/22] xfrm: iptfs: force a dst reference before queueing an skb
+    https://git.kernel.org/netdev/net/c/b88c75488ecc
+  - [14/22] xfrm: espintcp: select receive path by skb protocol
+    https://git.kernel.org/netdev/net/c/2803867cf3de
+  - [15/22] net: xfrm: interface: restore dst_orig on every xfrm interface
+    https://git.kernel.org/netdev/net/c/552253ba07f6
+  - [16/22] xfrm: iptfs: make room before copying a continuation in reassembly
+    https://git.kernel.org/netdev/net/c/a914eda8aad7
+  - [17/22] xfrm/compat: pass on the translated length of a socket policy
+    https://git.kernel.org/netdev/net/c/1213df0bc599
+  - [18/22] xfrm: Give GC list nodes their own storage
+    https://git.kernel.org/netdev/net/c/ae12bd0175b2
+  - [19/22] xfrm: Serialize device state teardown
+    https://git.kernel.org/netdev/net/c/fee0b300b693
+  - [20/22] xfrm: Wait for an RCU grace period before freeing device state
+    https://git.kernel.org/netdev/net/c/d4a171f1bcd6
+  - [21/22] Revert "xfrm: serialize state GC with device state flush"
+    https://git.kernel.org/netdev/net/c/38c7f3b1f51b
+  - [22/22] xfrm: Serialize offload stats updates with x->lock
+    https://git.kernel.org/netdev/net/c/bb65a0da99bf
+
+You are awesome, thank you!
 -- 
-Ralf Lici
-Mandelbit Srl
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
