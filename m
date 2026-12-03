@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295430;
-	b=m5ItXUjON9rBOD6JtcNQ89KdoiuGw+Wzsmr09d6Ndzdgjmai8NDfF8xwGM85hAA8EB64
-	 w6k2ni//RUYw7SH38fiEvsVKWj75cBlnNzF2cSiYe6+dwbH9CdV37ghebQbFWJFO2sBk1
-	 I6Z9F1DPdAzGsplXK00XvAr6MEYsnxzZl8SCioZuLXn2nTEu7zAKvngNH1TIcCt3Ta0ud
-	 iRx8tU3yaCMZogDlNezLdCbDN6eWXjj7IAbn3yI5HUfM0YpkI+4UXplDmb4ji2AOGrxYo
-	 i0KXSw5VKuxoRcKpYgq2C3mMdsE5kOJU62KZfRSzVr6tnIOMH6peBlhZdq+dWlShEag==
+	t=1796295438;
+	b=KJHxy7UnIs5gMFgyBgkyqsyUoG8Ozt2y8QmMDtAF8yCNuK5CpQFp0IxQYjtKrZXB+3c0
+	 oJH7g9psc/D1cJEKztuwA5O7Ziw9cimMhwhrCVBGvIJq8gMlZse+9cg/+OL+J0f6/2ptJ
+	 zOheWPcDgeQdBhZSKdmT4RHw35V8gUAOWVMyclzec4TAdzAJBMk7c7zryy9bIE4xAmKtU
+	 eqefghWF6GSacTOs3yI82iNeX0puYgI6JXib8sDhVA69mCpAzrbCP5QFGZnj9xr/I/aJN
+	 /ZJRcp0Jw4UaeA2ACh16Wd+LBCeBY3hhOipukJia/9gRhxYQ9teUu3TMo++u7iE1NOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295430;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
-	bh=+chvTWOddx7snZi0UNNdkvmOuCN29zBRbMCrEBQzHEI=;
-	b=BrgfQuFV5OKJm/TDWnqgr9fzjVw2p7TSZYvqI/Rxl0iHT2q9M6TlyYhvz5gOCaBIGoPv
-	 TUV1EBaOnBkSRJtLawkdkECSXH3e4QvSl1lUS+KQcmFFZgV64p9aTz8SiAHt+7XOIg1ZT
-	 lsTxCfHdnmOyTWw9rEqTHFYB6SWCcRrztKcwBkQ6nZo3zsLZIpMdPbqWAl2fPcQ6ptpG1
-	 LT4QuwefCoJV6bSYlWxBSElqVU3BqScLXGyEHVa71vhrMD696kMlDVFHX4QDgcZVTu61o
-	 sJyKJkIjzfoaUt54DnbZFTlxPjG8xTQ1/PG5GpSEHMRS+Rq0K1psKlhtuaXil4svFoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295438;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=O5d9gBcuk+4aF7PkT9OHDFBF2TlP99/hfR6MyA4KvMA=;
+	b=mSkR1Fg2yfgP51okO9teZG+2ozTioBGIhK0wZj4YtashngYjoCxVF1yqMhCDrOO/Rgnz
+	 +v3kMBquyJ/u4nDp4cmuIXAWW05NULPTom/kpSYidp/3uLCMWeyq2d7h+beRIKKlO+ddS
+	 OOw8axy5cWIYBTMinofVMl2QDa5d/gBNccR0AHz+ltF83rzQm4dL6VW1mdbzeECa/FgA6
+	 +tPWyeoDDM85dLSAUnsNFmA0zvEoSbnBa9nfiZHOGUjx/HEDj0Q7GRf+2J5TpxvPvZOEI
+	 lozHmDDCeMeZJDw6vkAibK+Ut5fep7Vr1nhwM3VfhxxC7OtElEYc2OKGPFfq/OkJyDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DFnk3Uff;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hc1PXppI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CDA606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 10:57:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37CDA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10896606A33B;
+	Thu,  3 Dec 2026 10:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DFnk3Uff
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796295429;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+chvTWOddx7snZi0UNNdkvmOuCN29zBRbMCrEBQzHEI=;
-	b=DFnk3UffJ0xQMMLDNPqtuOLhWn1Kx/gVo8t07OP165KlXXQUZ/FvzlmxqpLsZSGbAoFxeC
-	KwXsPNSMaQZCiUS9CrInRUsa+PhHkkPXqJs6e96hMMQQvBC4SBSdskC6NlBhYJgjG5zQMP
-	+f6KJYgfEzoCyfFGwFYDe7xoADck+38=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-684-v7I64LYANfKe_d6owITP2g-1; Thu,
- 3 Dec 2026 10:57:04 +0000
-X-MC-Unique: v7I64LYANfKe_d6owITP2g-1
-X-Mimecast-MFC-AGG-ID: v7I64LYANfKe_d6owITP2g_1796295422
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BD4EC19774F4;
-	Thu,  3 Dec 2026 10:57:01 +0000 (UTC)
-Received: from [100.91.101.41] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5F19D1801904;
-	Thu,  3 Dec 2026 10:56:55 +0000 (UTC)
-Message-ID: <bcdefaf6-6ca3-41da-b30e-2dcd77b3e8a9@redhat.com>
-Date: Thu, 3 Dec 2026 11:56:54 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hc1PXppI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8EB1F000C1;
+	Thu,  3 Dec 2026 10:57:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796295437;
+	bh=O5d9gBcuk+4aF7PkT9OHDFBF2TlP99/hfR6MyA4KvMA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hc1PXppIi0vevWNl0ovKqb/JOVyp9MQTTFVO3x4uEVmELSUad9MZbAU6oQdjbWDX/
+	 gC0RyZefbxqwZJnbpqM5+y/wdDzWo0dS0s0SLKIfaEiVSNDiB1YxcNBo/DKYN6RADh
+	 dGMBqmGynv5gHCR3OcrkMl4yW0vWXs2I5N+Y1ADvc1kgYgdmS/lk5j4SNwDVxPxyOo
+	 WCHUerJLKJH/tx4ixdrrcPXqGf0gyLGyQrdZe1LvifIb03KTCB7J64BtW6vcQmk00N
+	 HzSrU2Ryc+DmyO86+n1Kcz5SLts22lFIZHyzqCtbD4dG5TryENgAfbS3gfz+2hiYhI
+	 GiDOIxxQ4/pEw==
+Subject: Re: [PATCH net v3 1/4] net: netcp: do not disable interrupts in the
+ VLAN callbacks
+From: netdev-bot+sashiko@kernel.org
+To: manuel.janocha@amperfied.com
+Cc: s-vadapalli@ti.com, rogerq@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ vigneshr@ti.com, linux-omap@vger.kernel.org, netdev@vger.kernel.org,
+ kuniyu@google.com
+Date: Thu, 03 Dec 2026 10:57:16 +0000
+Message-ID: <179629543648.3146.13965202360925036247@kernel.org>
+In-Reply-To: <20261202-cpsw-ale-lock-v3-1-b40dc361d6b9@amperfied.com>
+References: <20261202-cpsw-ale-lock-v3-1-b40dc361d6b9@amperfied.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,97 +64,123 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v7 3/4] ice: resync uplink filters after a switchdev
- session
-To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
- Simon Horman <horms@kernel.org>,
- Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
- Grzegorz Nitka <grzegorz.nitka@intel.com>,
- Paul Menzel <pmenzel@molgen.mpg.de>,
- Wojciech Drewek <wojciech.drewek@intel.com>,
- Marcin Szycik <marcin.szycik@linux.intel.com>,
- Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
- Alice Michael <alice.michael@intel.com>,
- Jacob Keller <jacob.e.keller@intel.com>,
- Jesse Brandeburg <jbrandeb@kernel.org>, Patryk Holda
- <patryk.holda@intel.com>, Rinitha S <sx.rinitha@intel.com>,
- Aaron Ma <aaron.ma@canonical.com>, intel-wired-lan@lists.osuosl.org,
- linux-kernel@vger.kernel.org
-References: <20261202071642.2527605-1-poros@redhat.com>
- <20261202071642.2527605-4-poros@redhat.com>
-Content-Language: en-US
-From: Ivan Vecera <ivecera@redhat.com>
-In-Reply-To: <20261202071642.2527605-4-poros@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On 12/2/26 08:16, Petr Oros wrote:
-> A switchdev session leaves the uplink filters out of sync with its
-> netdev. ice_eswitch_setup_env() removes the multicast promisc rules, and
-> ice_eswitch_release_env() removes the default VSI (DFLT) Rx rule that a
-> promiscuous uplink needs. ice_set_rx_mode() ignores the uplink during
-> the session and nothing syncs it when the session ends, so these rules
-> are not installed again, and flag changes made meanwhile are lost.
-> 
-> Let the eswitch own the uplink promisc configuration during a session.
-> While the new ICE_VSI_ESWITCH_UPLINK bit is set, ice_vsi_sync_fltr()
-> leaves the promisc configuration of the uplink alone. Its address list
-> filters are still installed again during a session that starts with
-> the uplink up, an older behavior this patch does not change. When the
-> session ends, after is_running is cleared, ice_eswitch_resync_uplink()
-> clears the bit and queues a full filter sync, which programs the uplink
-> from the netdev flags. As before this patch, nothing retries a failed
-> promisc step on its own. A full barrier in ice_set_rx_mode() orders the
-> flag change of its caller before the is_running test, so a change made
-> while the session ends is not lost. The is_running accesses use
-> READ_ONCE() and WRITE_ONCE(), they are read locklessly in the Tx path.
-> ice_vsi_sync_fltr() releases ICE_CFG_BUSY with clear_bit_unlock() now,
-> like the new sections, so the stores it makes in its section are
-> ordered before the next one takes the bit.
-> ice_eswitch_setup_env() drops a filter sync that is still pending, so a
-> session that a reset creates again does not run the sync queued when
-> the old one ended. Also subscribe a promiscuous VSI to multicast when it
-> already holds the DFLT rule, and enable VLAN pruning on every promisc
-> off, because it can be off without our DFLT rule after a session or
-> with LAG.
-> 
-> When the driver is removed during a session, the session ends in
-> ice_remove(), and the sync queued there needs "ice: stop the service
-> task before the PF is unloaded".
-> 
-> This does not restore the uplink VLAN filters that
-> ice_eswitch_setup_env() removes, a separate problem that now also shows
-> when promisc is cleared after a promiscuous session. It does not change
-> the unicast filter that ice_eswitch_release_env() adds back either,
-> which is for the permanent MAC address even if the PF uses another one.
-> 
-> Found by AI code review, starting with the Sashiko review of v4, and
-> reproduced on an E810-C (FW 8.1.1, ICE COMMS package 1.3.55.0) without
-> kernel changes:
-> 
->    ip link set $PF promisc on
->    devlink dev eswitch set pci/$BDF mode switchdev
->    echo 1 > /sys/class/net/$PF/device/sriov_numvfs
->    echo 0 > /sys/class/net/$PF/device/sriov_numvfs
-> 
-> after which unknown unicast no longer reaches the PF, and with this
-> patch it does again. Also tested on that E810-C with promisc changed
-> before, during and after sessions, allmulti across a session, and PF
-> resets and driver removal during sessions. LAG and switchdev setup
-> errors were not tested. No kernel selftests cover this.
-> 
-> Fixes: 1a1c40df2e80 ("ice: set and release switchdev environment")
-> Fixes: 2571a3fa6251 ("ice: Prohibit rx mode change in switchdev mode")
-> Fixes: 5c07be96d8b3 ("ice: Avoid setting default Rx VSI twice in switchdev setup")
-> Fixes: 776fe19953b0 ("ice: block default rule setting on LAG interface")
-> Signed-off-by: Petr Oros <poros@redhat.com>
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
+Low priority / nit picks for your consideration:
+
+- [Low] The stable tagging and changelog of this patch leave out its real
+  reason for existing.
+
+Pre-existing issues:
+- [Low] The comment on struct netcp_intf::lock in
+  drivers/net/ethernet/ti/netcp.h:117 ("Lock used for protecting Rx/Tx…
+
+--
+
+net: netcp: do not disable interrupts in the VLAN callbacks
+
+This commit changes netcp_rx_add_vid() and netcp_rx_kill_vid() to take
+netcp->lock with spin_lock_bh() instead of spin_lock_irqsave(). With this
+change, the ALE table scans in cpsw_ale_add_vlan() and cpsw_ale_del_vlan()
+no longer run with hard interrupts disabled. The changelog also calls it a
+prerequisite for the next patch, which adds a BH lock in the ALE library.
+
+> Use spin_lock_bh() instead. This keeps the exclusion against
+> netcp_set_rx_mode() and does not disable hard interrupts. It is also a
+> prerequisite for the next patch, which takes a lock in the ALE library
+> with spin_lock_bh(), so that no caller holds off interrupts while it
+> scans the table.
+
+[ ... ]
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
+
+[Severity: Low]
+This patch is tagged for stable but has no Fixes: tag, and "the next patch"
+is not named. Should the changelog state the correctness dependency more
+directly?
+
+The later patch in the series, "net: ethernet: ti: cpsw_ale: serialize ALE
+table accesses", makes cpsw_ale_add_vlan() and cpsw_ale_del_vlan() take
+ale->lock with spin_lock_bh(). Those functions are reached with netcp->lock
+held:
+
+netcp_rx_add_vid()
+    spin_lock_irqsave(&netcp->lock, flags);   <- before this patch
+    module->add_vid()
+        gbe_add_vid()
+            cpsw_ale_add_vlan()
+                spin_lock_bh(&ale->lock);
+                ...
+                spin_unlock_bh(&ale->lock);
+
+The same applies to netcp_rx_kill_vid()->gbe_del_vid()->cpsw_ale_del_vlan().
+
+If the ALE patch is backported without this one, spin_unlock_bh() runs with
+hard IRQs disabled. That trips lockdep_assert_irqs_enabled() in
+__local_bh_enable_ip(), and pending softirqs can run inside the IRQs-off
+region.
+
+The changelog presents this only as an interrupt latency improvement. Could
+it say that the ALE locking patch needs this one to be correct, and name
+that patch? Should it also carry a Fixes: tag matching that patch (which
+targets 1767bb2d47b7), so stable backporters pick up both together?
+
+For reference, the irqsave in these callbacks came from 8ceaf361ffd131
+("net: netcp: fix deadlock reported by lockup detector"). Before that,
+84640e27f230 used mutex_lock() here.
+
+> diff --git a/drivers/net/ethernet/ti/netcp_core.c b/drivers/net/ethernet/ti/netcp_core.c
+> index f5e093dc983b5..09fa4c7321554 100644
+> --- a/drivers/net/ethernet/ti/netcp_core.c
+> +++ b/drivers/net/ethernet/ti/netcp_core.c
+> @@ -1881,12 +1881,11 @@ static int netcp_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid)
+>  	struct netcp_intf *netcp = netdev_priv(ndev);
+>  	struct netcp_intf_modpriv *intf_modpriv;
+>  	struct netcp_module *module;
+> -	unsigned long flags;
+>  	int err = 0;
+>  
+>  	dev_dbg(netcp->ndev_dev, "adding rx vlan id: %d\n", vid);
+>  
+> -	spin_lock_irqsave(&netcp->lock, flags);
+> +	spin_lock_bh(&netcp->lock);
+>  	for_each_module(netcp, intf_modpriv) {
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch. The
+comment on the lock in struct netcp_intf in drivers/net/ethernet/ti/netcp.h
+says:
+
+	/* Lock used for protecting Rx/Tx hook list management */
+	spinlock_t		lock;
+
+The lock is also used for other things:
+
+  - netcp_set_rx_mode() takes it around the addr_list mark/sweep.
+  - netcp_rx_add_vid() and netcp_rx_kill_vid() take it around the
+    module_head walk and the add_vid/del_vid callbacks.
+
+The code that changes module_head does not take netcp->lock. That includes
+the list_add_tail() in netcp_module_probe() and the
+list_for_each_entry_safe() removal loops in netcp_release_module() and
+netcp_delete_interface().
+
+The changelog gives a third description, "The lock only protects the module
+list walk".
+
+Would it be worth updating the comment in netcp.h to describe what
+netcp->lock actually serializes? The mismatch dates back to 8ceaf361ffd131,
+and it does not affect whether the conversion to the bh variant is correct.
+
+>  		module = intf_modpriv->netcp_module;
+>  		if ((module->add_vid) && (vid != 0)) {
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-cpsw-ale-lock-v3-0-b40dc361d6b9%40amperfied.com
