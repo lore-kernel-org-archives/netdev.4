@@ -1,89 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310515;
-	b=hiCZd+SiBFqIrgsRmp5A/TLmSEWDPdmYPOh1xjAjrc98bZJtYxrujwIQVj0A2YgJgr0v
-	 jNav/ODIQyzsKphYK6yVVpLq64aZXCk90FFG28N+QhzZei40h5MA2yj5z2i0Czz5XJK7O
-	 2e91a6PI3aw2EFarcEpnIZFjxQ+eGq+X/oc9O/n3yqhWjvinNGk4EviNbhLjSS2ES6C30
-	 MHxCAz0mh6j2O0mBJJkpBMhKMSkMcHzKvSYqfHGaH4Y9H2f6gYHkKWDKtm7pRYSmD0Bca
-	 at3DliHqZ53JLzrkCWC1SxF7xRs/6BayQsmQ6sXMPBVtG15UeAD7oyeK1bhSVy2EEZg==
+	t=1796310655;
+	b=iim5/YFw8zW8VhzSUmPLYZJdIZZk7Quj1T6STg78lvlqEt61eFEp3jbw48L/ZC+4FGR0
+	 XNxAwzFYlRi5x4kqppEvwFHmDw4ofbxuhJGfhq2iAtaCaGOBV24dyBtnMWegLYSFwoj7Y
+	 latAY1Z+N1/pXpCu6rqBbw0R7LBiIPsoLpEVTHYa1nk0MbmCSbIgIMPIYVwr1Bjim8bzd
+	 1g1qpjq8QJI3b51ybtj8CnwHABzwKOxcTNpmRVFx39YbOLC+mLEq9Nl9ezgyCpUjBd5MR
+	 I1SEY85/saGz5gMbs1gmHwBgWnT0cpGeLaDGJi+lnvcMiBWJcINoZ82Bvt5zpY3w9gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310515;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
-	b=uoyGecYBG0mhmjpnF7jw5ncMY8KC1WkR4MXFKEF8QhOVRMeHXZiIhkq/oZANcKK7kvhI
-	 xXjt9xtIDM1jjidg/K2axMX7TvAwBVe7HDTC/V6BFRWZsTlnc9sJaGud1LyVXWMQaJ/u1
-	 mEAmkkyBsAM662nlXmtLdE/hB9i6ue5AxUC0KgmjFCmcZWAq/JIH2rJ3VxDNEAGcb5zM1
-	 itt8iM7dQIps475Ze279vaxeF4i3h5XR4qNV0els8CuvMDhGxS3R4WhDcXzxg8Ta+TjDN
-	 Go0YE207EbcksR/5FWdMqJn/sexLu5dN6DjB10gZ4UHjwr4H5jCsLlTsK0Eb1OoODWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310655;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=aBrgnzb2IroDkhen0jhn9hNLfHQT6R964cynSrt5WCc=;
+	b=SO6sOAAIu5Xy0vFjLCEocx8SxbYcjMkC+/IeLi58yNsrCwY31YRFDZbVrq2sApgRT/kx
+	 NvVhcthQtLwapVGujohMWpBw9uagWijIs9Gw9ODwamr2YCfuO8QDKnHQP3fQps93gC/RL
+	 uTDBk0NGGTOg102JQjlVpjwnad3L3YlnCDsQyhnFsON7MGT/Svz+WdC1jDmpQKc1zs/IY
+	 2EAhMS59F1OXK199RGSye5phjEuHu68Mnb4uPGDrPUzjlI7AL2JCIOnx7D5iS1d3FIzlW
+	 B7MD/uiNPOJ2DHU+8522RPsqNyqXqVvYLboQRnL0HjeauAc4LbvhCBTsWfkHDIoljog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Uv5XMxt7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Pete5n7O;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0139606A32D;
-	Thu,  3 Dec 2026 15:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7740A606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:10:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7740A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608D11F0089A;
-	Thu,  3 Dec 2026 15:08:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310515;
-	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IbpR1a+2jAAUy1PhGCGsWEzIvHUTd8PGp9nSywm20ogxLmTkuKJcz9t5A0FG+N4Td
-	 uPloTjPpEwKu8aoOvq6xKuP/UCfQaQsyN1D4VY4/m6DCrn96fP5I7TgENlh/xSZsX9
-	 nXsl+lbsvNJYaydp3FNyAO7fg4g0vSxBuOCqYcAYcycL2Cafqq/CB5YTeUvk/VtWLD
-	 b7rU9fkYVG0jinRIhMNyC+VhGvtsA16sBqDiES5zVtcNJp4dwAPrAcarFu+d/zqzod
-	 uj387fH+ApsoS27eWRj/W7qbE2LCIdHkefovO1EgXdl/KPwSBt0hjWNPhf76/toDmQ
-	 gEBx8Y/zncZzg==
-Date: Thu, 3 Dec 2026 15:08:33 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Liam R. Howlett" <liam@infradead.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, 
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>, 
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>, Johannes Berg <johannes@sipsolutions.net>, 
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Jason Xing <kerneljasonxing@gmail.com>, 
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>, 
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev, 
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-um@lists.infradead.org, 
-	cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
- for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-Message-ID: <axGErSYXcGHW7dTh@thinkstation>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=Uv5XMxt7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Pete5n7O
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id 5DC021380365
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 10:10:53 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Thu, 03 Dec 2026 10:10:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796310653;
+	 x=1796314253; bh=aBrgnzb2IroDkhen0jhn9hNLfHQT6R964cynSrt5WCc=; b=
+	Uv5XMxt7UrWYpV4IgVfmEoqBxraVG/Rrv2u3Lj+m92hgXp6mKkBwW6hU6D9jnkbv
+	UxeMM12iI89H2xjyjfkr9VCTPZOenfCj1rHUB4UYqk8qvlYZ4ohDcZbsw5xKN1Qd
+	d4FI4f5jvCtx1TG8UzWygW+VLLoxP+OWNGBUMWriaRYXBv5YhfS+/W6FdD3RBn98
+	mOn+FaKowmFbODKSAD5vYhS4QEUVhkKTE51me94gmRWijobDq0YAQLQ9ZT/4waBf
+	OJ6fzXvCXlyiOA6JY+fP34uuIJJuyi9GCnt8ttH4QRCa5si2jgfNmiqHA6obyEYZ
+	l7AWrIjc1joaRNn1jFv5tw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796310653; x=
+	1796314253; bh=aBrgnzb2IroDkhen0jhn9hNLfHQT6R964cynSrt5WCc=; b=P
+	ete5n7OoC3zGG9BHdVgwGmiinjScMNCtw20s7ntYMd5y7kHHp8UbKQXR1BHgXKpC
+	U6nlhY+esSZs/yaQ/bv8Q78dPY00GMBh30QHh3RsZMjpiTPxH9lHekzdwubQdfnU
+	3xBr+yAHND3j9scmnqDEYqnMv1blLFEW0Xx7neBBopa0F88HsJHuZ6UENugyQ/6d
+	z7yqbwVYjJl1++lR5tNbNVKqwJsrjQerwQIw7ZzMhQeQwgojXdXAjv/XeyDQbI6O
+	qjYi9lbX32i/GMNcFD7Aj0eiBPpi+/4RxNxkB1bu8xbudlCoqQLyO48gDG+3KrWP
+	5pL/GMTOmD6aDjOCnmTzQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796310653; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:N0PjLa8XJLEuqEuaYHJ1aZJAuqWaBr3KuF7mHBMyFFFXTGN
+	QLXVBhQB1X8u4K7E49Po0R7fK1b551FQhH17xCD2NfAPRO57LeuhIYT4tvawb7jn
+	LYVxP5l30DNI74AYKX8X13QISWSTt+edTsfZ8zG5uChTWOZMX079lo2g+SG+ItQQ
+	u8FL4y2P9dbnbl9KU0+bftamFWFUThhQCz8zJqS3axiBvjXu7pzR8C4NYr+pqGia
+	t9XpVzApZV+JVQhqocux7Ter453qxk88UmLIlh6VRQI0vkV9mf40UIIZghP5DEGN
+	Z+zWNUtKmgiEgQpe54AawXq7sXoN9WTGI3CaPAQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:WCJVTqWwMuVk+AtBKUxnBbHpOD00NvQaeiAOCm1ZrXI=:TrjqiXzTlsAbn1hpDmYBSH1T03pgRjC1xX9DXbkm4Sw=;
+X-ME-Sender: <xms:fIYRa-9TKlR0xoY3mfCNVKyKsZgU5sH4n5yWC0nEYnhb9x6HqVtKlA>
+    <xme:fIYRa5hKUVtflwjSoe-_tl-cJ-oEeJ7P9trLOt90w7BKf_VW3XE5fKvEgWXhXIqX8
+    i1tbJUKGftMfVB-J6RxqK7Uc5KM09_YyTwgu9P3H7gjTP8Qubx9qkjS>
+X-ME-Proxy-Cause: dmFkZTGhSraDOWLGRY7XQZV310Arj3LKVWZqudiCn388WgHiTnjSvXcOVYrmIZDNRV8TXO
+    lkZAAxYfcLUL91P1SOSculnx8+IxzuMxUuefzU9/HpwEssF1UdD+HzhVA4y2GWwao6GE9B
+    5reiwb1IRkuzLmpWtp6dJuDbtUG/oG2/WWnXldpMLFS/e+JXwY6/Dyr5YJBb/g5ixM3YlV
+    ixHtEouJfJrElcWV4NsDmO5n9EbwV9o6S0VRvWD5qtUtsd2fuAiNQyk7srsGA/r+TMljyX
+    wHZj1EhLcZjSNt6aqHx/biqaCYQRA6xqANe+NRzfLKOQeLDlvGWSXAh8nqFpDs4nPRfEj+
+    tayOmmcc/PFtPpTSpstCr96ZbvyR5LS4yzrzr6TiMJfDE3gWw2116NK1s6+wm6xHj/hfAB
+    KEtwwfv5nD1mLbmkFM+jrz/op+Z65qu6LICbzhRhKGP9LCxJtqoJNuRAkFNIUeI3LRKYpR
+    8KrJ3cjqSoGm4ZcNvIE26hxCifqOZELji6KQUkdfS2b1PHjgWrx5d4cxEUhvatUwaCQ7y6
+    d3RdFblrxi4v4GcZBECvjKkgx+9+SIsWAP5jW0R5eul/sAVCssrODPnJTG0iKdxe7wmZWo
+    iRWw1IglaUV3+x5OJlpQFwO6rJUJp7zA+MJhzWSMOcMGYRAfQ6nAXx9c7HGQ
+X-ME-Proxy: <xmx:fIYRa8rpIENVNjtZ-rrs3HTldl2Ur_E24sgE97-ecaMvNFDuWwYkBQ>
+    <xmx:fIYRaw6Nvzvk7OPino03-OAwCaKHk-vyGVr6H9NNGv7u2bjU-MS5Lg>
+    <xmx:fIYRa6jmf62Cct141Gc6dlG7q4SySLZEE-txfaHToRFF6ajGA8PdPg>
+    <xmx:fIYRa274dBKGgh6vFQDgANfG58GG9l7d1w4hcztycbgioBlR6FmobA>
+    <xmx:fYYRa5o66xr7nISjwUhAK7YfDHQpKZOZPPQ0Ldj4GugFAH1QXt4ci6bJ>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id BCEDCB6006E; Thu,  3 Dec 2026 10:10:52 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Josef Bacik <josef@bacik.io>
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Fernando Fernandez Mancera <fmancera@suse.de>,
+ Mina Almasry <almasrymina@google.com>,
+ David Laight <david.laight.linux@gmail.com>, netdev@vger.kernel.org
+Subject:
+ Re: [PATCH net-next 2/4] net: skbuff: don't clone a stale frag_list member
+Date: Thu, 03 Dec 2026 15:07:40 +0000
+Message-ID: <179631046074.2.7607064146671420646@bacik.io>
+In-Reply-To: <179615213775.2.1422504045964811119@bacik.io>
+References:
+ <20261113-b4-skb-segment-clone-fixes-v1-0-f777fb06f3e7@toxicpanda.com>
+ <20261113-b4-skb-segment-clone-fixes-v1-2-f777fb06f3e7@toxicpanda.com>
+ <e57353ef-9994-4ec4-b831-05a4fa41537c@redhat.com>
+ <179615213775.2.1422504045964811119@bacik.io>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,114 +136,13 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
 
-Thank you for the all ACKs and reviews, folks!
+I was wrong about this one, sorry.  GRO's members do start out on
+segment boundaries, but a later pull into the head, or a decap that
+grows gso_size, takes them off those boundaries.  Without SG the clone
+then starts in the wrong place, and the segment goes out with the wrong
+bytes under a good checksum.  So I'd like to keep this one, I'll put it
+back in v2 with its cases in patch 4.
 
-I feel this is almost ready for mainline but given that we're already
-reaching -rc6 soon I guess it should target v7.6. I will give it a
-couple of weeks and post v3.
-
--- 
-Cheers,
-Harry / Hyeonggon
-
-On Wed, Nov 25, 2026 at 09:37:01PM +0000, Harry Yoo (Meta) wrote:
-> TL;DR
-> -----
-> 
-> The purpose of this series is to convert existing slab users that
-> specify __GFP_ACCOUNT on allocations to specify SLAB_MAY_ACCOUNT on
-> cache creation, to reduce memory waste for slab metadata with
-> CONFIG_MEMCG=y && CONFIG_MEM_ALLOC_PROFILING=y.
-> 
-> Longer version of the cover letter
-> ----------------------------------
-> 
-> Currently, there are two ways to charge slab objects to memory
-> cgroups: 1) specify SLAB_ACCOUNT during cache creation, or 2) specify
-> __GFP_ACCOUNT on allocation. The latter method made it impossible to
-> assume that certain slab caches are never charged to memory cgroups.
-> 
-> Since commit d4404b0f5b8b ("mm/slab: stop allocating objcg pointers when
-> unnecessary"), slabobj_ext allocates the space for the objcg pointer
-> only for caches with SLAB_MAY_ACCOUNT. However, kmem_cache_create() sets
-> the flag on every cache, because any cache may be used with
-> __GFP_ACCOUNT.
-> 
-> As a result, sizeof(struct obj_cgroup *) bytes are wasted for each
-> unaccounted slab object when both memalloc profiling and memcg are
-> enabled. This is suboptimal when memalloc profiling is used to
-> profile memory allocations on production.
-> 
-> So, let's make memcg charging opt-in and stop wasting memory!
-> 
-> New rule for slab users: a cache must specify SLAB_MAY_ACCOUNT
-> (explicitly or implied by SLAB_ACCOUNT) for its objects to be charged
-> to a memcg. Otherwise __GFP_ACCOUNT is ignored and triggers a warning on
-> debug kernels (CONFIG_DEBUG_VM=y).
-> 
-> The approach is quite straightforward, but converting all caches that
-> may pass __GFP_ACCOUNT without SLAB_ACCOUNT at once is not.
-> As a best-effort approach, I swept the whole tree (with help of an
-> LLM) for paths that pass __GFP_ACCOUNT into slab allocations either
-> directly or indirectly.
-> 
-> While I tried to make sure the sweep is exhaustive, there can be a
-> missing conversion. However that is not a correctness problem:
-> the objects are just no longer charged to memcgs. Patch 13 adds
-> VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
-> missing conversion.
-> 
-> Patch 1 allows passing SLAB_MAY_ACCOUNT to kmem_cache_create(),
-> patches 2-12 specify SLAB_MAY_ACCOUNT for the caches found by
-> the sweep, and patch 14 stops setting SLAB_MAY_ACCOUNT on all caches.
-> 
-> Memory savings and testing
-> --------------------------
-> 
-> On an idle x86 VM with both memalloc profiling and memcg enabled,
-> slabobj_ext memory (the alloc_slab_obj_exts entry in /proc/allocinfo)
-> drops from 1,280KB to 910KB (-29%) after boot. The savings are expected
-> to be larger on real workloads, which allocate far more unaccounted slab
-> objects (8 bytes per unaccounted slab object).
-> 
-> Each tested cache was verified with the warning in patch 13:
-> I confirmed that 1) the warning is triggered without the conversion,
-> and 2) specifying SLAB_MAY_ACCOUNT resolves it. However I could not test
-> io-pgtable_armv7s_l2 and sun50i's pt_pool caches due to lack of the
-> hardware and emulation support. So they are compile-tested only.
-> 
->   cache                  tested  environment
->   ---------------------  ------  -----------------------
->   radix_tree_node        yes     x86
->   maple_node             yes     x86
->   buffer_head            yes     x86
->   skbuff_head_cache      yes     x86
->   fanotify_*_event       yes     x86
->   smack_rule             yes     x86
->   io-pgtable_armv7s_l2   no      compile-tested only
->   thread_stack           yes     ppc64le (64K pages)
->   pgd_cache (arm64)      yes     arm64 (64K pages)
->   PGT_CACHE (powerpc)    yes     ppc64le
->   PCI_DMA_*_tables       yes     s390x (zPCI + vfio)
->   hostfs_inode_cache     yes     UML
->   sun50i pt_pool         no      compile-tested only
-> 
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
-> Changes in v2:
-> - Rebased onto the latest slab/for-next.
-> - Collected Acked-by from Jakub and Reviewed-by from Casey. Thanks!
-> - Patch 1
->   - Resolve "sysfs: cannot create duplicate filename" warning by
->     encoding SLAB_MAY_ACCOUNT in create_unique_id() (kernel test robot,
->     Sashiko).
->   - Define SLAB_MAY_ACCOUNT in tools/include/linux/slab.h to fix
->     the build of tools/testing/{radix-tree,vma} (Mike, Sashiko).
-> - Swept the tree again on the new base. No new cache needs
->   SLAB_MAY_ACCOUNT.
-> - Re-tested all the conversions on the new base.
-> - Link to v1: https://patch.msgid.link/20261021-memalloc-prof-dont-waste-slabobj-ext-metadata-v1-0-096800aa3330@kernel.org
+Thanks,
+Josef
