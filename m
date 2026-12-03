@@ -1,91 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315859;
-	b=Rv+dAa5RCL5lZTnRf6ain3uKIRfpR2HEE1UfArMQlNnZYQVf0N3dpq5eQnoolw26Tf7D
-	 3FhYrGlm7BoIJPftchyf9W7p6K3zXJgZvorUxO9ZXhzTukD70OJ8CdmkuWM2OMLxtsigA
-	 Rf8qbb3nb6OOYpUxY+FtD9Hr7gSsWQiW3Sc2YnjGDkh4M88AHkYz3qKWLlZ5X5FeoVvoy
-	 n8owDTxUUYgmogrAGmHodVaM/iRIl1w/aK1/iQAv4SVAGpyKbNymTghC/k5h+TpU8Gmdu
-	 EOt/l1iyCrxfXFH3A3lVIr2yxxFL+Cqhqlll82mgzZ1NV+8RxgWCq4MTRxanAknL2WQ==
+	t=1796315902;
+	b=Yem3c/i6gs+dg1+ehq3Oop1WBUBOmhVo9l7qo2vt1Y5pp4D4f2Cy8NhJPjjL2KZcqay4
+	 0HCJmc66nPyV4S8AdTyc0e216EKkm9tbfYrUd5+56noMYvSaOaXeVuRt7mLmZ1tZFr8E7
+	 2i5ptRFyL5uHqyALnQ3m1dH/B8WEUzIW7EaG3td6iAGCAXl93esjU862f6Plsp+PuE1dR
+	 QZX5VP+Lhu3rnpRehz5uLmLn9XFv5z/2sLUXzAua4EUzvi7TFRNesytaE6ZgIbxSvb/tk
+	 w0tLesPILW0brMCZykL0jae9bg51gC2w1+v2K0mcafZc1exnPsCZqpPJRgN9CDMFsLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315902;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=C5o85Q+p02uLR3wlNt80ufzDMYUXtEqSFsrVewQqb4E=;
-	b=WTXjDUkpyjaWU3SJhZnq9V8khlhGTBz1G8Z83m9xcuXmuL9Nnqq9vzvx2jswUKZkJacs
-	 fkBkMsOfXL0wpaAU13C6AmnQqwo2Ab1UtS6m8XeJ4vl7lFrVPsGv0+9mxKfOb1quhbQop
-	 +mrlTt1PYgREyv3eFjbzkYuiy+2LsCxnjnWrczm4rcxfbpn00nlbpdLORVbcEm8bD2K6M
-	 FkQcV2EIDSYn2aFPBK5Ldkh0TUT22qU0xpTdji4pDVPWLQM+xWO6HdN3bW2bMemhFVq1+
-	 9MUcQlniuGTHXA5gSd+IE7y+ggjOjT8Dqbh6U33NhBKj090IH7lHSKkoJFCuYKWAtfg==
+	bh=e81Z7dJM9PovW/JgZOtPey6iJ1Vu6E9Na9GQejH2wtg=;
+	b=Md9R2hEQTMyaizgqmuEynRRBJx2lbhbc/GANieyun5HgdErp07otd8epnq0jv1rEGUj0
+	 0otWlPpJucaMImqjqUcMsohUxq6Vwx7yx3U+T+JvkF9wTkHJXD98mZTKjZNNp+eXaAmXT
+	 h7j5TOdycC1uPGqi/mYld2dBiJy46Gn4gOlrcYHd7UgGNWFNVbwgwPisEmfGRz6tPt71Q
+	 EofzxLIYPas2Vhu+2K9lIxxYcu9IYoyrQMh1kK1BzSAIWHgBT8vTqtiNS24rdhJiGO+qt
+	 qSM4BVi3Ch7mrYEudexdO61sIIPbPM4KfNYQwg9augNwplYRWexOO9uyAEEDJGh3oRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Yzq9IBBs;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=qd306+Jm;
-	arc=none smtp.remote-ip=125.209.209.79
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.79])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="KacDOa/0";
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=r4TkZZsB;
+	arc=none smtp.remote-ip=125.209.209.18
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3D7606A32D
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 16:37:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A3D7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81DA4606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 16:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81DA4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Yzq9IBBs;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=qd306+Jm
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=KacDOa/0;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=r4TkZZsB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796315851;
-	bh=fcdUU2CYpzOGCShGgEZVYFIAKFm8A43meVw3+dZaAvI=;
+	s=s20171120; t=1796315894;
+	bh=3nFN4aa9I2NN5SCW9YbGisHFMAjqox1xUad5T9kRaC0=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=Yzq9IBBsz0Sw+K6BQqThr0ckYFELwZdgWF0Y05H0tNu47PmXOOaFI0rCOPh95Xw2c
-	 c9NdFhVhKK5bWQ+904nlrC9xgHVASYazmZqlYbYpy3KIYHO+4Z86LkWOZJaf8uFTf/
-	 Pxw3XkpOnRHt0TmbD53ORTUG/arwBl9Hom78FlMI9fZYae4+xhG9QD09S3XINZgTua
-	 8bWXsUSLDwbMxzftgODLckHFrDak+CaQUppvqSGSrZNcvbtJKzYWbCsUuIG3XwDFeU
-	 vzM0LVqge5u/KfxfT90W9gkVqQhyFsmYqUmUby6IO2dMj0z96KNIotPSzhLOo6rJZq
-	 PHVe8KED5waYQ==
-Received: from kr1-hmac-real-0 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id fHMSTtXmSKimwQ9YhwJlZg
+	b=KacDOa/06EKtpJyjSA0TFyoMOZk9YX9IHaHeKU1uLJnvMzlICrxB+p1jvZLDdtbQD
+	 YxTlV/jhASQa2x2amE22+3MqS/3sZedBRNKRXyo0S5Ewldz27rWY/9XLCxy8Qw1R90
+	 CIk2gNDoWDIz+yD1M98pWF8XFnEX/hSTqwMWeKNvON9nzpHBHWPzvfgWLEX+dHOfHv
+	 q6T13Qv01j6Pyy/CdgVjrq3JUNHt3VKfecVVE0LYM/mEnQZh+CrK12ORcbLnYD40Dw
+	 t+n3dYPk2d4JWFfhI6GfG3+zWePdPhAJxD1WrHzp4GpNzdVq8h7IxBDi0pUBWalTUt
+	 b1J+iXN85q4KA==
+Received: from kr1-hmac-real-8 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id 2OM4CVP8QPKJy8h5+0Y2xg
   for <netdev@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:37:31 -0000
+  Thu, 03 Dec 2026 16:38:14 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796315851; bh=fcdUU2CYpzOGCShGgEZVYFIAKFm8A43meVw3+dZaAvI=;
+	t=1796315894; bh=3nFN4aa9I2NN5SCW9YbGisHFMAjqox1xUad5T9kRaC0=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=qd306+JmUDzL4dLQypn7xQTPcDzFFJM2/1CCwvKdKOVkpy9qLAbNIz/J5bJCiUekP
-	 3qPdXbGAIezltKrD6FhiKtrYxK4ZE6cin8Wigjnvr/uuMJAaqwKLQjfAa4I4aWeGiT
-	 eybY7hcDi17TRAP1foZQBNAbw8sRS8Doi6QFUJWDwTaT2PxYD3O5aePXbV8tkuflxb
-	 8hsmZ5Q8SMnGPDJiog/F+VS/z/1CEm8gpHV5LZWYqG0kOIVTpRGndjJjG8/SLct5Zg
-	 cJ0ombN7C7Aku1OeyoyGbfYgcUf9P1yN9AKY8hcngUF5FbG+/2Qys63WyzPExmmLQD
-	 lWJyermuYwQ6g==
-X-Session-ID: qi9Fo-E7RgCjlpHdyyHtqg
-X-Works-Send-Opt: wdbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAuqjAuraAvqKAU/FokYjHmm
-X-Works-Smtp-Source: IZK/KoMlFqJZ+HmmFxtq+6E=
+	b=r4TkZZsBTwrxJijspfQOjNIdlFaKfhy/Q2ZtsJnRIoe8kucR/VxzxLJLK7dA68SXr
+	 ILz3gsDUgBvR76EIaKKFuYv+zIA196rJSaA2/0ysUJvf6fO73o6GwTh6ciLUCj9fK5
+	 CL1/8UJql99ipImhNlCTUI9gG/f+8yIniH06RB5J7LDS9MEXZrL1nHYrVzzfuKC23B
+	 hDvfoMhVJpgqUFVkVl9W/PPXfMR8+eb450sWnhoFDis2/yZC0dYmwo7Tnw1YhdR7ts
+	 wRHQpYIBMROtkERpMGjmZgUWkg2uGR2HigtCFN0+ma+s8SslQqbxrU0TmKRkHVpu5/
+	 878IQRvLuLiHg==
+X-Session-ID: 87Y6CLDST2mqMMYo7GnyBw
+X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: IqY/KoMlFqJZ+Hmqaxtq+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id qi9Fo-E7RgCjlpHdyyHtqg
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 87Y6CLDST2mqMMYo7GnyBw
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:37:30 -0000
+  Thu, 03 Dec 2026 16:38:13 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Aaron Conole <aconole@redhat.com>,
-	Eelco Chaudron <echaudro@redhat.com>,
-	Ilya Maximets <i.maximets@ovn.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Jan Kara <jack@suse.cz>,
+	David Howells <dhowells@redhat.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Yi-Hung Wei <yihung.wei@gmail.com>,
-	Pravin B Shelar <pshelar@ovn.org>,
-	netdev@vger.kernel.org,
-	dev@openvswitch.org
-Subject: [PATCH net] net: openvswitch: read the ct timeout policy with rcu_access_pointer()
-Date: Fri,  4 Dec 2026 01:37:30 +0900
-Message-ID: <179607207065.562302.3053229720477342352@skku.edu>
+	Cheng Yongkang <teel4res@gmail.com>,
+	linux-fsdevel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH] splice: clamp an over-reported sendmsg result in splice_to_socket()
+Date: Fri,  4 Dec 2026 01:38:13 +0900
+Message-ID: <179607207060.562302.2730435649142138817@skku.edu>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -97,53 +92,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ovs_ct_copy_action() keeps the timeout policy of the action's conntrack
-template only so that skb_nfct_cached() can compare it with the policy
-of a later connection; the pointer is never dereferenced through this
-copy. It is read with rcu_dereference() outside an RCU read-side
-critical section, so adding a ct action with a timeout policy makes
-lockdep complain:
+splice_to_socket() hands sock_sendmsg() a bvec iterator of len - remain
+bytes from the pipe and then releases pipe buffers for as many bytes as
+sock_sendmsg() reports. A packet socket with a TX ring sends the frames
+of its ring instead of the iterator and returns their size, which can
+be more than it was given. The loop then walks past the buffers it
+handed over and releases an empty pipe buffer:
 
-  WARNING: suspicious RCU usage
-  net/openvswitch/conntrack.c:1435 suspicious rcu_dereference_check() usage!
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:splice_to_socket (fs/splice.c:827)
   Call Trace:
-   ovs_ct_copy_action (net/openvswitch/conntrack.c:1435)
-   __ovs_nla_copy_actions (net/openvswitch/flow_netlink.c:3478)
-   ovs_nla_copy_actions (net/openvswitch/flow_netlink.c:3617)
-   ovs_flow_cmd_new (net/openvswitch/datapath.c:1058)
-   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
+   do_splice (fs/splice.c:863 fs/splice.c:1304)
+   __do_splice (fs/splice.c:1386)
+   __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
 
-Read it with rcu_access_pointer().
+Commit 2d956723e82c ("fs/splice: clamp an over-reported write_iter
+result") does the same for iter_file_splice_write(). Clamp the result
+to the bytes that were passed to sock_sendmsg().
 
-Fixes: 7177895154e6 ("openvswitch: Fix conntrack cache with timeout")
+Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
 The issue was found by an LLM-guided test generator that we are
-developing as a research prototype. It reproduces with
-CONFIG_PROVE_RCU as any user in its own user and network namespace: a
-conntrack timeout policy created through nfnetlink_cttimeout, an OVS
-datapath, and a flow whose ct action names that policy. With the patch
-lockdep stays quiet.
+developing as a research prototype. It reproduces as any user, in
+its own user and network namespace: a packet socket with a TX ring
+(PACKET_TX_RING, frames queued in the ring) gets a one-byte splice()
+from a pipe. packet_sendmsg() sends the ring's frames and returns their
+size (write() of one byte to such a socket returns 128 as well), and
+splice_to_socket() releases pipe buffers past the one it handed over.
+With the patch the splice returns 1 and nothing crashes. The reproducer
+is available on request.
 
 Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN);
-the patch is against net (76fca30e8d34).
+the patch is against mainline.
 
- net/openvswitch/conntrack.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/splice.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
-index d3326edcabf7..fc0779e30be2 100644
---- a/net/openvswitch/conntrack.c
-+++ b/net/openvswitch/conntrack.c
-@@ -1432,7 +1432,7 @@ int ovs_ct_copy_action(struct net *net, const struct nlattr *attr,
- 				  "Failed to associated timeout policy '%s'",
- 				  ct_info.timeout);
- 		else
--			ct_info.nf_ct_timeout = rcu_dereference(
-+			ct_info.nf_ct_timeout = rcu_access_pointer(
- 				nf_ct_timeout_find(ct_info.ct)->timeout);
+diff --git a/fs/splice.c b/fs/splice.c
+index 5397ded643a7..968a98fca238 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -811,6 +811,7 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
+ 		ret = sock_sendmsg(sock, &msg);
+ 		if (ret <= 0)
+ 			break;
++		ret = min_t(ssize_t, ret, len - remain);
  
- 	}
+ 		spliced += ret;
+ 		len -= ret;
 -- 
 2.43.0
 
