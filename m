@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272815;
-	b=v+8pl9tokjMvbm9QilAuSkMtfTajxbEr6sHyCq3GG8pgIvIH3vt4cnKuPe27qf9W8l6b
-	 9f7oPRIXFb+0PK5VZSd8zNkO6JV1J7KtQy7wqVcVJ8GcipGFioeD4/oHhADONkggVhRHq
-	 94g6FtP6TFF+Oj8hCpRIU8UXr6qD4nWGmOVp5UWWfpfiW1dabKzKlkYPy/UDxmrUDgqsB
-	 rWpsevNgcBe/w+rZWUNow76npO9ED8lguZGzz8H4MfaPc1DTCLZqTKXTG/+jNk1dIhqdp
-	 G/hv2ywk/p6XH2wLMhrYfy499zWbQgxsAospVUfxu2I3AnKHSd37AG+BLd3oMRj8Qyg==
+	t=1796272811;
+	b=bj3LmQfE6fvmG3rQXbDhLTRBAZMO6Phdueko9HWfKHmt210ztOVfua84KkZxP4x0IrF9
+	 oLryzRUzyGegyGpDKpYEMGSt5utWy7ghVc+vucdF2W4bZsQY1pxgUdn/dGsDkqbv00X/q
+	 Y+WyWSei/rI+W2A5eJe1nRoZioR4Zk5i/k5RZ8s37RTbAIb3yuLbLFo8gvVG8gxNf5HRN
+	 mUJHWV94VX5Rh+hFifrIo1WNL5EznXqgjypcpQ1lXWA9O8dwFx6s+c6ffZM6CDUGLrHnl
+	 Vgf0DUtYVOK0xyVWkdzT2DSQgggCvBTHEMfJ883hg1yvLiZno/BTp2rgxPzDRXCDKLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272811;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=0C5vS18tfbqW2U1F+CCkWz8UcVEXTFCCD3zfPSw6Kf0=;
-	b=kV6kmifcPN0f7rW9FF+11QZKgy5ncVzzfdVi8mfo3UY34TuMEeQg5v6LgzpfmIaCeEQT
-	 OZIpPEoX8g98ogTZaPb73MYBwNu4aDO3HTzuu2QgH+HsKBl8j0FjqhVsFzBYUByd7RcpI
-	 SEmF4n8GDAMcYqP5UYlSV50N0VWtrq+INmVcJuNJ1MsCtblVabI8DHuqmBIOWCm5FXzFy
-	 AlrBfCX9SazKyPWzNFQ3/DEdYlojB4NuJyH4gx4N/iqJ223EExcOQEDCeXQU11xWtAvit
-	 500IgJ8F+Z1/9BNe4P27dUeh+f5BRS5nYBtdrU/DwzuHT0x566V47vtJRD8FGUdka9w==
+	bh=gfnc2vDfH8tVydGDwhkB7Id1h0A7syXmB0qrKhOz7fE=;
+	b=IjqngFofnKpxJ6FC3tXqoyRUt4y9JDSCoGrX/7lp/0nEX88mou1wwCKGFgq9S0Aiv20j
+	 UIWxYIro2M+EzEFIu34Lhd+ttCDv63n2jE1BBODSTFeMj8DcrD4zmq7IeRBIPKsPDEN5S
+	 NTS3sOza3MbvxnAv381lujPuRYMhyTMBEUYdNtsxaRaq7p4V/j5eOspzy/wS6h6rArxa5
+	 gB/iLzeVtLB5SyDshwl1cqfYFVSGcjzO8G/SCI9ZC2Z/Ug+XOkiR/dpxAoIfUEyNUhnji
+	 Mcfy8SYelISOeBYfZ9KX6whJ/FwCw1CPCg+ji5Rbkuk1JyDgRRwCHQ4SOdGRaFEg3tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP5WfAyf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kz9UY+Ep;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F46606A695;
-	Thu,  3 Dec 2026 04:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0480606A684;
+	Thu,  3 Dec 2026 04:40:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HP5WfAyf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7811F000C1;
-	Thu,  3 Dec 2026 04:40:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kz9UY+Ep
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8A571F00896;
+	Thu,  3 Dec 2026 04:40:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272815;
-	bh=0C5vS18tfbqW2U1F+CCkWz8UcVEXTFCCD3zfPSw6Kf0=;
+	s=k20260515; t=1796272810;
+	bh=gfnc2vDfH8tVydGDwhkB7Id1h0A7syXmB0qrKhOz7fE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HP5WfAyfpXBVMQNwgb+ZG63cDNpAKmv97QjAlyi75VD/FySr0GwK4a8gei75McxUv
-	 jiO94NnwltXydm7pwmjoH8r7PdyCQGixQWQgF8suo1mHqZYuGqe6CjswXX+TJnI+i/
-	 kF8RMgRtXJ8NX/K57tApJGna1NwG15QdvE1hGxh5bopFQEH6YQJZ0j/nMee90aZkVO
-	 eqKI+JfJpvGbYHa8lE22q4wAi8U78+hDiTayY4R7BHmJt3AJwe0gpYB5kaG/YEOq4X
-	 HYw38DLAfNxTYwIimxyriEMBBnxc516GTi2q7vy5YGWwtWrwCFRqz99xhvkiVcfthu
-	 Ie4oGbGRf8+Tg==
+	b=kz9UY+EpFwuAgixmFzMoLPMd2j5opKxgm+/Kst+C3yX5EBoAEpiRS7zGAhzKRxyPt
+	 dLaBjVi2A+uf15HtMEkUePtbXTTf3bgBTlQKmXEboGJLm7Shwu91k7L4Cmhcm9ihZH
+	 spYhl/cJHDbo3wDcGAx5r/hJSXt9ERTnhlvbKVr3IWdzJ+j1+rwei8FLbnUeN4gTdI
+	 U53bO3tu1cjnlDbLePHZ5uB+hszSzLuiGgrFobYATOpcBSwDRbK5HOoc4mX/0mmVvC
+	 laCGzOlcecuwRn0VUCovIo7wk7zb+nFdrFbrK7s/9wv9o0Zqn675Ns1I63gZHGGhb7
+	 Tqu6S5v+HtubQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3472B3808236;
-	Thu,  3 Dec 2026 04:40:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8053808236;
+	Thu,  3 Dec 2026 04:40:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,42 +54,40 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v07 0/1] net: hinic3: Bugfix for later patch-set.
+Subject: Re: [PATCH] net/mlx5: Free the table after storing failure in
+ mlx5dr_domain_get_recalc_cs_ft_addr()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179627281374.2359732.12689746623018397384.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 04:40:13 +0000
-References: <cover.1795514513.git.gongfan1@huawei.com>
-In-Reply-To: <cover.1795514513.git.gongfan1@huawei.com>
-To: Fan Gong <gongfan1@huawei.com>
-Cc: wudi234@huawei.com, tengpeisen@huawei.com, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, andrew+netdev@lunn.ch, ioana.ciornei@nxp.com,
- maxime.chevallier@bootlin.com, mohsin.bashr@gmail.com,
- dimitri.daskalakis1@gmail.com, hramamurthy@google.com,
- larysa.zaremba@intel.com, vadim.fedorenko@linux.dev,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- zhoushuai28@huawei.com, wulike1@huawei.com
+ <179627280924.2359732.7508204986263120904.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 04:40:09 +0000
+References: <20261126132229.4028110-1-fuwh1120@163.com>
+In-Reply-To: <20261126132229.4028110-1-fuwh1120@163.com>
+To: Wanhui Fu <fuwh1120@163.com>
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kliteyn@nvidia.com, muhammads@nvidia.com,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 17:49:24 +0800 you wrote:
-> These issues were discovered by LLM Gemini-4-Argon and Claude-Opus-5-5.
-> At the same time, LLM recommended submitting an independent patch.
-> These issues were not actually triggered. Based on theoretical analysis
-> and consideration of actual risks, this patch is used to fix the issues.
+On Thu, 26 Nov 2026 21:22:29 +0800 you wrote:
+> If xa_store() fails, the entry recalc_cs_ft has not been stored in
+> XArray. Therefore dr_domain_uninit_csum_recalc_fts() would not destroy
+> this entry. Just call mlx5dr_fw_destroy_recalc_cs_ft if xa_store() fails.
 > 
-> Testing:
-> * Tested on hinic3 hardware.
+> Found it by a self-developed static analysis tool and compile-test passed.
+> 
+> Fixes: c0e90fc2ccaa ("net/mlx5: DR, Support csum recalculation flow table on SFs")
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v07,1/1] hinic3: Fix the RX stalls in hinic3_rx_poll()
-    https://git.kernel.org/netdev/net-next/c/906ccf355bef
+  - net/mlx5: Free the table after storing failure in mlx5dr_domain_get_recalc_cs_ft_addr()
+    https://git.kernel.org/netdev/net-next/c/f9051caa1eae
 
 You are awesome, thank you!
 -- 
