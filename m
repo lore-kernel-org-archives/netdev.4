@@ -1,79 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796300060;
-	b=gxtXcZeIeezBuy6Z/MwozCYoYDm3sqEUxACE6fo0Zb0EJiJ+Ftup+5/QAs446dvEYyN2
-	 5d9kVVj/UsGyATGg2xESa1+Eu0DyhLwrZa1yYpuPURfheGHYgMLbXmwrktbWmvzwoPW8t
-	 UW719R3wfQC16ReN3l+VMQ4XncsanEroJ2aWpfwKH3pJo5hbla3BaIoOMdR20NhZif/M3
-	 0V2Vx5sQU7C+y0OjOA1NdLIBeRfyQD8CrCFf9G9gVGsRpD9Gsvuo2ovChGviwBIr+Yfto
-	 mgOg/ebqxlxXmYSitgbxg2TOSblygo3YrVv13O1In4EZv4xF7lHVDEXtbJxIm+9L4NA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300060;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gfVEpIp4VJ4g+RnrKs2Q5TjrNwOfRx1wa5PtOY55YP8=;
-	b=q7VP0MSD8qzP3aAJsLvQ7c6iwma4MZ/11izAWgN5XtQiCzmxCpgEiBLKnZvqK0RFQNcO
-	 Xshqm0UMbDHCfZZaTTXl3LEDMitX0O+amf9n5uRW0p9vRfauZ2HgDiVMG+1xzS4rr2/h0
-	 omMH9c4rVRy9RQi6E++u+e+gXW93XSq+gqySSvoYfoiIOYoEBB/cMdn50nYChzkkxHUUs
-	 rb8+7Nm11Gq7cKy7C+Aox4IjzB7cDLwG/ZurJrlAjQFNoGY6La+9i+7JzTNQl99bbn1Ya
-	 S2czzWCCX7j2KE71M2OkJrYpoawbBrxwutAYfJszsqkOHe42GZEyhoTdEMRCu0dezsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFe6JbD1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796300090;
+	b=Ol5YgJ+iupIlZHo/NGjryHEUBAgirCDnBqjttpdq+e+RxaF4jIbwMgiaFFzybI4eY6al
+	 uCO3WwQ8fzEe6j7obPn83EfaOboYB0bTj/yLNLJ1ozXcrqN41QYr3zx8Y48hiSk/9JJBD
+	 ecJZFCHdnX7HkSnTpNdxRTU91bZaaVGzmfcjpiZ9/utumPVafLvj1Kbyx8QTeMCc1uWCl
+	 3EKhPbPTh0vCR9VcriXsWWx/3o1Zg5oO1vwTTMfmpJuzZYdRFSONQYkzTEIgZRKU0HHnk
+	 q886aqNzqXq63i1sArFenxSa9BGVhdxmEset4Q6JvO//Rb+mig49mE0CEiUWhCBeO7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300090;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
+	b=aReVapAzx1Q1E2EBDTW5BwrkufbwUo59TRymt+rOY5FfdV9h6Rnlvmc4VYvI7+QtfJf7
+	 AYQTb5vMr8YsnhEViSsaarB+LG63jtOtpU0o/qmSiJgSnRuTL8rG4iACHb3YekwOhVjgb
+	 io8lQo//wENstWocEnFVKz/emhN4nLlqZb3l/Q/TJWsCkI3V/X50dNz95sip1n2KcMNGo
+	 fUxiBKxZJkw83FxxV/Mm4sR8LlJFF4AHu4gnowMduDdvu1tlmPvabQNO2NYvGT1GTyJrv
+	 AzvodKi4LstOpmCXTyldNvsiF7UODTqNwwWR+epSeywdp+3uTpWMn400RdEI5SYIx8g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB15606BCF2;
-	Thu,  3 Dec 2026 12:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EDB606AC3C;
+	Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFe6JbD1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796300059;
-	b=mU1kEODf+nxo1L3XLuKCQMMH7PLyr3hPL1L2IkTufLMtZB05ZXXxwAjcMRumh/tEDRI2
-	 LTonRptVpTu+sxX+G0OeG7TyK1i4UiIOFEvLggsdWtCQYTnjvRLyJits1lDiSV9vrXIPS
-	 7+gSpulCjz3iAYZI0paDTRPDdsKvurMY7qxoCZlqWwuEF0vQKd2dtuzzCOEqlAP/g+BN6
-	 FthcTQlV7784PRJXweMnHray638+EimyzxXkFRpKx9MA8KKLXnj+72v5SyzySHlED8H0n
-	 t/1gaJyDBR4b5T93tgYEexfZyBecrQhxbo0nbcB5JSGD/3rjdOfbuTuowPVo1smmw2w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796300059;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gfVEpIp4VJ4g+RnrKs2Q5TjrNwOfRx1wa5PtOY55YP8=;
-	b=RarDmKwI8wIT3QFQQ9w2KghF9uTDlT+KGoUW2EVNpQlvP671CxZ+3LrHFyPqDCU4UjxC
-	 pL036ZVESwasmdGBFeEPK8W+kRL8JgtWarim1khV5OMbA+CPsqaxgtAx4+XyG97T0tpRo
-	 fV3iWLohzU1nDHxLfICdGhXvWwPVDNCb/yWt0ysoQ7vXZbj0avTibLKIKPXgMcoL1j2ok
-	 eVmHCgt8OMLagfI67zIW8AkY2qmotf7TO6OXreIRCxCajNKoJUKy9zkCeiJU6Ib1Yj8Xg
-	 FCAFJQ9qQVxR3luDZHvApb9e9mYIugT5jQMArOeeHMoLfW58rDoBXaRkyVI0FUV64Qw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF3ED1F00A1F;
-	Thu,  3 Dec 2026 12:14:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C867C1F00899;
+	Thu,  3 Dec 2026 12:14:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300059;
-	bh=gfVEpIp4VJ4g+RnrKs2Q5TjrNwOfRx1wa5PtOY55YP8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XFe6JbD1aMLOc4NRK1cKa4Ee63L51XlYXFFvXUGBtLGD4GAP9ruR2AAUcWtBkZJ/f
-	 AYHKa9ThP5e1aUJIHmmeQAlV5gEoZEcO+bQudQQd9QLk7tpDmg/vIjyUakvhMH9kMY
-	 RR04HoPLzmER7NOAIF1+e3ewEfY8ykt7AQdVWy/SsilMaejrozcr5DNxNseAq40faC
-	 OvMVYApfpnE4IyXH9/g98rHMeeFFLV6jfdbDBxSUs3L/M5wi2oY3y5dLlYvPQ8uno4
-	 cInhvpLJmbxxEFxyAcUXylXCiHWjRNBVzvRYsSQwQITkkOZc8qIfVJ0InkW4tNHEvX
-	 3rBG91fm7FHWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CC814F970;
-	Thu,  3 Dec 2026 12:14:18 +0000 (UTC)
-From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
-Date: Thu, 03 Dec 2026 12:14:15 +0000
-Subject: [PATCH net v4 1/4] net: netcp: do not disable interrupts in the
- VLAN callbacks
+	s=k20260515; t=1796300090;
+	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oGSG9w7D+iHWFb62p4+tsbB7+//alskas6yMUxYhO9yNwB1518jN0Ip80rstTs01L
+	 YppfoHT4s8dNT9aJ4jzw2Ilyc6Z60mXHTnhs8KxzaIfJc9C8qY0c9f1IuojkA/r8Rm
+	 9IfXrmXposY6Xc1CWVCoQkqxeWQfnhmyxVwS1Sb0/TExXe40BQxpt8Uqn799+c//C/
+	 mGEYliORk1wWLkDCDtjKIuuPfAabkScJK8mA9ErAryXiwidhgQYnFek6V08l5l38Zl
+	 rEfVFCe2uh2JuY+0duQKjwIkXQ5nb2tf6CuIVyn1n8wNpDfzr0c5At290bWvMwQ+i1
+	 O+ezW6p9n3vFg==
+Date: Thu, 3 Dec 2026 14:14:45 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Yixun Lan <dlan@kernel.org>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Russell King <linux@armlinux.org.uk>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Chen Wang <chen.wang@linux.dev>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Gary Yang <gary.yang@cixtech.com>,
+	Fugang Duan <fugang.duan@cixtech.com>,
+	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+	rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev,
+	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
+	llvm@lists.linux.dev, linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+Message-ID: <20261203121445.GQ31440@unreal>
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ <aw_jWZ_swp33wzh7@gremlin>
+ <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
+ <axAo7QTXweUmrJry@gremlin>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,124 +131,18 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-cpsw-ale-lock-v4-1-4ecfbc4bb042@amperfied.com>
-References: <20261203-cpsw-ale-lock-v4-0-4ecfbc4bb042@amperfied.com>
-In-Reply-To: <20261203-cpsw-ale-lock-v4-0-4ecfbc4bb042@amperfied.com>
-To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
- Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org, 
- Kuniyuki Iwashima <kuniyu@google.com>, 
- Manuel Janocha <manuel.janocha@amperfied.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796300057; l=3599;
- i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
- bh=nhj7OC44yOo7VuLuw0zBb+Uym7VEq7tOt9LJ+PwE4RU=;
- b=y5zX0iwkjS5ZzHIWyDKxuKtziNxqV9pS7jliRep1ANbmcfp1MvSmHD2SIaJeogeSCzKymKt8k
- +LaV6b8fCGgAmACxc7bvzQz91NL3BfAfP8TlNsqFFgVeZufwAMcB8YF
-X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
- pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
-X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
- with auth_id=1666
-X-Original-From: Manuel Janocha <manuel.janocha@amperfied.com>
-Reply-To: manuel.janocha@amperfied.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axAo7QTXweUmrJry@gremlin>
 
-From: Manuel Janocha <manuel.janocha@amperfied.com>
+On Wed, Dec 02, 2026 at 02:20:20PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
 
-netcp_rx_add_vid() and netcp_rx_kill_vid() take netcp->lock with
-spin_lock_irqsave(). The lock only protects the module list walk and
-is otherwise taken in netcp_set_rx_mode() with spin_lock() under
-netif_addr_lock_bh(), and with spin_lock_irqsave() in the hook
-registration functions, which run in process context. It is never taken
-from hard interrupt context. Both callbacks are ndo_vlan_rx_add_vid and
-ndo_vlan_rx_kill_vid, which the VLAN core calls in process context.
+I didn't expect anything else after that "<... 12 MiB of text ...>" line.
 
-The callbacks end up in gbe_add_vid() and gbe_del_vid(), which call
-cpsw_ale_add_vlan() and cpsw_ale_del_vlan(). These scan the whole ALE
-table with MMIO accesses and run with interrupts disabled for that
-time.
+Thanks
 
-Use spin_lock_bh() instead. This keeps the exclusion against
-netcp_set_rx_mode() and does not disable hard interrupts.
-
-The next patch, "net: ethernet: ti: cpsw_ale: serialize ALE table
-accesses", makes cpsw_ale_add_vlan() and cpsw_ale_del_vlan() take a
-lock with spin_lock_bh(). With netcp->lock still taken by
-spin_lock_irqsave(), spin_unlock_bh() would then run with hard
-interrupts disabled, which trips lockdep_assert_irqs_enabled() in
-__local_bh_enable_ip() and can run pending softirqs with interrupts
-off. That patch needs this one to be correct, so this one carries the
-same Fixes tag and both are backported together.
-
-Testing: compile-tested only (arm, multi_v7_defconfig with the netcp
-drivers enabled, W=1). No hardware with netcp was available.
-
-Tooling: this patch and its changelog were prepared with an AI coding
-assistant (Claude).
-
-Fixes: 1767bb2d47b7 ("ipv6: mcast: Don't hold RTNL for IPV6_ADD_MEMBERSHIP and MCAST_JOIN_GROUP.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
----
- drivers/net/ethernet/ti/netcp_core.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/ethernet/ti/netcp_core.c b/drivers/net/ethernet/ti/netcp_core.c
-index f5e093dc983b..09fa4c732155 100644
---- a/drivers/net/ethernet/ti/netcp_core.c
-+++ b/drivers/net/ethernet/ti/netcp_core.c
-@@ -1881,12 +1881,11 @@ static int netcp_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid)
- 	struct netcp_intf *netcp = netdev_priv(ndev);
- 	struct netcp_intf_modpriv *intf_modpriv;
- 	struct netcp_module *module;
--	unsigned long flags;
- 	int err = 0;
- 
- 	dev_dbg(netcp->ndev_dev, "adding rx vlan id: %d\n", vid);
- 
--	spin_lock_irqsave(&netcp->lock, flags);
-+	spin_lock_bh(&netcp->lock);
- 	for_each_module(netcp, intf_modpriv) {
- 		module = intf_modpriv->netcp_module;
- 		if ((module->add_vid) && (vid != 0)) {
-@@ -1898,7 +1897,7 @@ static int netcp_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid)
- 			}
- 		}
- 	}
--	spin_unlock_irqrestore(&netcp->lock, flags);
-+	spin_unlock_bh(&netcp->lock);
- 
- 	return err;
- }
-@@ -1908,12 +1907,11 @@ static int netcp_rx_kill_vid(struct net_device *ndev, __be16 proto, u16 vid)
- 	struct netcp_intf *netcp = netdev_priv(ndev);
- 	struct netcp_intf_modpriv *intf_modpriv;
- 	struct netcp_module *module;
--	unsigned long flags;
- 	int err = 0;
- 
- 	dev_dbg(netcp->ndev_dev, "removing rx vlan id: %d\n", vid);
- 
--	spin_lock_irqsave(&netcp->lock, flags);
-+	spin_lock_bh(&netcp->lock);
- 	for_each_module(netcp, intf_modpriv) {
- 		module = intf_modpriv->netcp_module;
- 		if (module->del_vid) {
-@@ -1925,7 +1923,7 @@ static int netcp_rx_kill_vid(struct net_device *ndev, __be16 proto, u16 vid)
- 			}
- 		}
- 	}
--	spin_unlock_irqrestore(&netcp->lock, flags);
-+	spin_unlock_bh(&netcp->lock);
- 	return err;
- }
- 
-
--- 
-2.34.1
-
-
+> 
+> --
+> Cheers, Lorenzo
+> 
