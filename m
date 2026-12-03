@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313117;
-	b=0pLxeebjHCa6AdX6xRmmh2k0ZQpcy/Ci1spn69dshRK7Ih8CwbQaCnuu3TJKJ9aBhZ9W
-	 1iKuD1fGUoavJ1bTFFskS/Vko1cFLeXramBHpp+jMKBtiQeIq1n+E5v7aeuQuq2K+swBm
-	 D7to6KAAs1tOw2twRNOMfqOYVBoSPUqGD+pJ3g3Z7wKykNxuy769/OoqAjdSmDPMJMqQf
-	 z9AUs15dQpn7hPLqtmsr2KRC2fAk1/aEg5PsXIzIZ07R6DcRTUVMGOo/WzY7hv9BwkWSy
-	 5oaWEQNpXbjdx0NPOG7oYuPpE+UUmZS45AVQN/AswI6qXwn9+YWM/OZPjfOWuN9Isfg==
+	t=1796313114;
+	b=JZpamkwg+b+ISDvMLXA3qCHd6kZG0TIYj58fZdKJAG1K5Cv8a20Zj51V82KPl2llfOAL
+	 oWdvFJ6+7m8+uu11hrTR9nLdHi9vvYnquVavmj/DWDUgNgd66SYoZZtgQguRZSk2BWDVm
+	 OgtcZAlKI6S+EVXkGVUC+dKbv0RLJf+uraulyM0LKtpNWj0raR/rrGAUw37cmaeJ9nXh2
+	 9W0d5SFH0zkAUSQ0FW9kUG0oOsZVmp1LiE+XfjQvkm5rBEockw2Tzgp0zaK/PcB7A6Nw3
+	 BLJqzp2pleHM2wwez0ijdK17rDCEwUQT5Pb9GCC/Ewor3na6RcL9FCYPhevG0wmy0dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313114;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=QERWBbMX/wECHtUzeA9lYqWnJ3oJCY46arc146DPtYY=;
-	b=ML7D4fcXhxHa6MYMaRA1wfB6H7vIglYUw2uvoWw+Fh+R74dvBar7EdkkX4VfNfDvVKPy
-	 yQhot7jQ+D2rDb1YZDvCPOejEZzU7DYowG52/urzEmvYOjaQTZbyN7r06DQYLZn31/PgP
-	 aZasgtrPLTGByZq8pIAUEuF4ZEk+RciHbYU7sml4//pQ8vOImQHXJjM5BlV3E0zNE1wVh
-	 LjrSazeg9FT4MNwLJ6dwhCeYk5AKZZeU9mInEiHLLY/qGtXiLGZi2RPpDKtM7vHhMU+cz
-	 qxyQmY5+r6dLGw0Cb5V0DovzNLRCFXS2B+PpVG1tist3Xbkjftknaw6pzCydWQfQjTg==
+	bh=NYGtvr+E3Wx4szPm5oiI4lj8EoZNqizFqfrEHqGQsZY=;
+	b=gQbEheTE7BVgWX1SWCIfUYlb//cSaJjCukte39Ff5OHxCa5UgrHvcLAStBhHtrZPkv7G
+	 1XWiTxYQKP+64mqhJw+hKL9nIbZ1qjiide5TSHjkzsB9faBuRt1vBCDSUKYna94OtM+p+
+	 AAm6aHIg3OQ7+QnMRW7eLoy/LNci3UEmcDx0ENfn77srybo/xMZMUJzSlt/UvbDweAG6U
+	 8FLSRe5cMRR/47EPR4dii/tAhkipJpRALjtVteVuj4YhPtVYfyIMfCLck17ZLBKqa0fGN
+	 u04w/3rGujfQsy4uu1yMApI91gxWBSSdjlhA+90/iWYjjzwaNjODVk0XWrulmOUHxyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhW7HJ+V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7DFmnOy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666B9606A32C;
-	Thu,  3 Dec 2026 15:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E85606A684;
+	Thu,  3 Dec 2026 15:51:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhW7HJ+V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24A791F00898;
-	Thu,  3 Dec 2026 15:51:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7DFmnOy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491041F00896;
+	Thu,  3 Dec 2026 15:51:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796313117;
-	bh=QERWBbMX/wECHtUzeA9lYqWnJ3oJCY46arc146DPtYY=;
+	s=k20260515; t=1796313114;
+	bh=NYGtvr+E3Wx4szPm5oiI4lj8EoZNqizFqfrEHqGQsZY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LhW7HJ+VzPVEuMeX2azRw/mCaJ9X/CCZHOLAjEASULjMe2rfgk42QjJ3s6JwauJFm
-	 IBdiOYObkdpP8BuFp75PTp0V6nTZ+HdLmF5yp0fVMv4qpGXj3hvRYEZtNVOHofCwJV
-	 hmmF9ocM9KtgbDKJCOePFvlT+ypTchFvQq+zlpaksiX7lUfWqrV/MYvlRUsyZsfkD+
-	 TcfXgVCEyri0zL8SdB6wy3JGZqNtAG2Ms3DizW9Dicc6cuce7H94J/dMFOeowk9pju
-	 65J69EGkWd26LwFR4w2U65QlBan0zEdFGaZL7P6hN0xF1o+7xwubcPk6M5jGwPFJn8
-	 sHyjfWA2DfIkg==
+	b=f7DFmnOyRcHrsCFkeipi7RVaoYSeYpO4C8Kx4o+mnR76NAcYowx8n35e2q1l+InWA
+	 5970WXlGimAD0ETbNqgv76xsWGmEnCqhMU2R8ITyMb3RTf2OmDojg9FZlSKSUpYT2Z
+	 KwdiMeeSaTipSk7jpGkUdaF1HKxXfAiwfHjaq7uBp0MJUNsxUe9N2pUR2j79fUGK+Y
+	 AElgrDejBoCRNyAN9B65+jyM3P+i11cAOOHJ3VM2kXgXU232zaYecRHgn/C94iXn2x
+	 /teTdfK4/14Exzbte820324wgLEI+F7qHFmFRUPn6Xo/+qCHyVlL9mHlHcGQ+Tp9cI
+	 tCE/z8LWy1jyA==
 Subject:
- Re: [PATCH net-next v24 14/14] virtio_net: Add get ethtool flow rules ops
+ Re: [PATCH net-next v24 11/14] virtio_net: Implement IPv4 ethtool flow rules
 From: netdev-bot+sashiko@kernel.org
 To: shshitrit@nvidia.com
 Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
  yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
  jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
  edumazet@google.com, danielj@nvidia.com
-Date: Thu, 03 Dec 2026 15:51:55 +0000
-Message-ID: <179631311569.3146.15980565420294958624@kernel.org>
-In-Reply-To: <20261202150502.3350030-15-shshitrit@nvidia.com>
-References: <20261202150502.3350030-15-shshitrit@nvidia.com>
-X-sashiko-severity: Low
+Date: Thu, 03 Dec 2026 15:51:52 +0000
+Message-ID: <179631311284.3146.4618650342552521395@kernel.org>
+In-Reply-To: <20261202150502.3350030-12-shshitrit@nvidia.com>
+References: <20261202150502.3350030-12-shshitrit@nvidia.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
@@ -66,83 +66,185 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-- [Low] The author's DCO sign-off in commit "virtio_net: Add get ethtool
-  flow rules ops" misspells the author's name.
-- [Low] Registering `.get_rxnfc = virtnet_get_rxnfc` in
-  `virtnet_ethtool_ops` also changes channel-count behaviour, and the…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] parse_ip4() in drivers/net/virtio_net.c copies the raw ethtool
+  h_u.usr_ip4_spec values (ip4src, ip4dst, tos) into the device rule key…
+- [Low] In drivers/net/virtio_net.c, setup_ip_key_mask() (lines
+  6193-6199) returns -EINVAL whenever h_u.usr_ip4_spec.proto or…
+- [Low] calculate_flow_sizes() in drivers/net/virtio_net.c adds a runtime
+  `BUG_ON(size > 0xff)` (line 6151) to guard the u8 key_size, which…
 
 --
 
-virtio_net: Add get ethtool flow rules ops
+virtio_net: Implement IPv4 ethtool flow rules
 
-This adds a get_rxnfc ethtool op to virtio_net. It reports the rule count
-(ETHTOOL_GRXCLSRLCNT), a single rule (ETHTOOL_GRXCLSRULE) and all rule
-locations (ETHTOOL_GRXCLSRLALL), taken from the driver's ethtool flow
-filter xarray.
-
-> Signed-off-by: Dniel Jurgens <danielj@nvidia.com>
-
-[Severity: Low]
-This isn't a bug, but the author's sign-off has a typo: "Dniel" instead
-of "Daniel". It doesn't match the Author: line, and checkpatch.pl reports
-it as a From:/Signed-off-by: name mismatch.
+This commit adds support for IP_USER_FLOW ethtool rules to the virtio_net
+flow filter code. It builds a classifier with two selectors (Ethernet and
+IPv4) and fills the IPv4 key and mask from the ethtool usr_ip4_spec fields.
 
 > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 6fcc157464f3e..a5fe4a5b383ed 100644
+> index 43c3e6750ad01..8456ae3010200 100644
 > --- a/drivers/net/virtio_net.c
 > +++ b/drivers/net/virtio_net.c
 
 [ ... ]
 
-> @@ -6712,6 +6786,7 @@ static const struct ethtool_ops virtnet_ethtool_ops = {
->  	.get_rxfh_fields = virtnet_get_hashflow,
->  	.set_rxfh_fields = virtnet_set_hashflow,
->  	.get_rx_ring_count = virtnet_get_rx_ring_count,
-> +	.get_rxnfc = virtnet_get_rxnfc,
->  	.set_rxnfc = virtnet_set_rxnfc,
->  };
+> @@ -5890,11 +5924,41 @@ static bool validate_mask(const struct virtnet_ff *ff,
+
+[ ... ]
+
+> +static void parse_ip4(struct iphdr *mask, struct iphdr *key,
+> +		      const struct ethtool_rx_flow_spec *fs)
+> +{
+> +	const struct ethtool_usrip4_spec *l3_mask = &fs->m_u.usr_ip4_spec;
+> +	const struct ethtool_usrip4_spec *l3_val  = &fs->h_u.usr_ip4_spec;
+> +
+> +	if (l3_mask->ip4src) {
+> +		put_unaligned(l3_mask->ip4src, &mask->saddr);
+> +		put_unaligned(l3_val->ip4src, &key->saddr);
+> +	}
+> +
+> +	if (l3_mask->ip4dst) {
+> +		put_unaligned(l3_mask->ip4dst, &mask->daddr);
+> +		put_unaligned(l3_val->ip4dst, &key->daddr);
+> +	}
+> +
+> +	if (l3_mask->tos) {
+> +		mask->tos = l3_mask->tos;
+> +		key->tos = l3_val->tos;
+> +	}
+> +}
+
+[Severity: Medium]
+Should the key values be ANDed with the mask here?
+
+The ethtool uAPI doesn't require h_u bits outside of m_u to be zero, and the
+ethtool CLI passes the value through unmasked. For example:
+
+  ethtool -U dev flow-type ip4 src-ip 192.168.51.101 m 0.0.0.255 action N
+
+reaches the driver with ip4src mask 255.255.255.0 and value 192.168.51.101.
+
+If the device advertises VIRTIO_NET_FF_MASK_F_PARTIAL_MASK,
+validate_ip4_mask() accepts this partial mask. insert_rule() then sends a
+key that has bits set where the classifier mask is zero.
+
+The device contract in include/uapi/linux/virtio_net_ff.h only says:
+
+  The key bytes are compared against packet headers using the
+  masks provided by the classifier's selectors.
+
+It doesn't say whether key bits outside the mask are ignored. If a device
+matches with (pkt & mask) == key, would these rules silently never match?
+Rules that are equivalent after masking would also be stored as distinct
+keys.
+
+The ETHER_FLOW path in setup_eth_hdr_key_mask(), added earlier in this
+series, follows the same pattern with its memcpy() of fs->h_u.ether_spec.
+
+Would writing (val & mask) into the key remove the dependency on device
+behaviour? parse_ip4() is unchanged at the end of the series, so no later
+patch in the series addresses this.
+
+[ ... ]
+
+> @@ -6073,8 +6138,18 @@ static void calculate_flow_sizes(struct ethtool_rx_flow_spec *fs,
+>  				 u8 *key_size, size_t *classifier_size,
+>  				 int *num_hdrs)
+>  {
+> +	size_t size = sizeof(struct ethhdr);
+> +
+>  	*num_hdrs = 1;
+> -	*key_size = sizeof(struct ethhdr);
+> +
+> +	if (fs->flow_type != ETHER_FLOW) {
+> +		++(*num_hdrs);
+> +		if (has_ipv4(fs->flow_type))
+> +			size += sizeof(struct iphdr);
+> +	}
+> +
+> +	BUG_ON(size > 0xff);
 
 [Severity: Low]
-Should the commit message mention that registering .get_rxnfc also
-changes how ethtool -L behaves?
+This isn't a bug, but does this need a runtime BUG_ON() on the ethtool
+ioctl path?
 
-Before this patch, ethtool_get_max_rxnfc_channel() in
-net/ethtool/common.c returned early:
+The size comes only from compile-time constants: 14 bytes for ethhdr, plus
+20 for iphdr. The largest case at the end of the series is eth + ipv6 + tcp
+= 74 bytes, so the condition can't be true today.
 
-	if (!ops->get_rxnfc)
-		return -EOPNOTSUPP;
+Could this be a BUILD_BUG_ON() on the largest header combination instead?
+Another option is WARN_ON_ONCE() with an -EINVAL return, so that a future
+flow type pushing the size past 255 can't panic the kernel.
 
-As a result, ethtool_check_max_channel() fell back to max_rxnfc_in_use = 0,
-and flow rules never blocked a channel reduction.
+> +	*key_size = size;
 
-With this op registered, the core now walks the installed rules, takes the
-largest ring_cookie, and rejects the request in ethtool_check_max_channel():
+[ ... ]
 
-	if (channels.combined_count + channels.rx_count <= max_rxnfc_in_use) {
-		if (info)
-			GENL_SET_ERR_MSG(info, "requested channel counts are too low for existing ntuple filter settings");
-		return -EINVAL;
-	}
+> @@ -6095,8 +6171,36 @@ static void setup_eth_hdr_key_mask(struct virtio_net_ff_selector *selector,
 
-The ioctl path, ethtool_set_channels(), and the netlink channels path
-both apply this check.
+[ ... ]
 
-The new behaviour looks correct. validate_flow_input() only checks
-ring_cookie against curr_queue_pairs when a rule is inserted. Without
-this op, a later "ethtool -L <dev> combined M" with M at or below a rule's
-target queue would succeed and leave that rule steering to a queue the
-driver no longer uses.
+> +static int setup_ip_key_mask(struct virtio_net_ff_selector *selector,
+> +			     u8 *key,
+> +			     const struct ethtool_rx_flow_spec *fs)
+> +{
+> +	struct iphdr *v4_m = (struct iphdr *)&selector->mask;
+> +	struct iphdr *v4_k = (struct iphdr *)key;
+> +
+> +	selector->type = VIRTIO_NET_FF_MASK_TYPE_IPV4;
+> +	selector->length = sizeof(struct iphdr);
+> +
+> +	if (fs->h_u.usr_ip4_spec.l4_4_bytes ||
+> +	    fs->h_u.usr_ip4_spec.ip_ver != ETH_RX_NFC_IP4 ||
+> +	    fs->m_u.usr_ip4_spec.l4_4_bytes ||
+> +	    fs->m_u.usr_ip4_spec.ip_ver ||
+> +	    fs->h_u.usr_ip4_spec.proto ||
+> +	    fs->m_u.usr_ip4_spec.proto)
+> +		return -EINVAL;
 
-The commit message describes the patch only as read-only rule reporting.
-Could it also say that the patch turns on the core's ntuple-aware channel
-validation for virtio_net? Anyone backporting only the set_rxnfc patches
-would then know they need this one as well.
+[Severity: Low]
+Is this stricter than the ethtool uAPI requires?
+
+In the rxnfc uAPI a zero mask means "don't care". struct
+ethtool_usrip4_spec only places a rule on the mask:
+
+  @proto: Transport protocol number; mask must be 0
+
+l4_4_bytes has no rule that its value must be zero either.
+
+Because of the checks on h_u.usr_ip4_spec.proto and
+h_u.usr_ip4_spec.l4_4_bytes, a request like this returns -EINVAL:
+
+  ethtool -U dev flow-type ip4 src-ip X l4proto 6 m 0xff action N
+
+ethtool inverts the user mask, so this arrives as m_u.proto = 0 and
+h_u.proto = 6. The proto field should just be ignored. The same thing
+happens with "l4data V m 0xffffffff".
+
+Other drivers, such as mlx5 and ice, check only the mask fields plus the
+ip_ver value. Could the h_u.proto and h_u.l4_4_bytes checks be dropped?
+
+At the end of the series, the num_hdrs == 2 branch of setup_ip_key_mask()
+still has the same check.
+
+> +
+> +	parse_ip4(v4_m, v4_k, fs);
+> +
+> +	return 0;
+>  }
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202150502.3350030-1-shshitrit%40nvidia.com
