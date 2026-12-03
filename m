@@ -1,22 +1,22 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.3
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796331494;
-	b=lVjlb/9IHQyJXivnsXCwwrvNDwyL14UCebonABCMJtzXm7eaKWooiVtO4Iry6hHOBTEv
-	 5HTDSq5nxOhaIcj3zi2R7on+33ccsBR6JU9ZnWz/fee/IzGnrv6NJl3Ax/TNvRiIIjBxr
-	 hfS/S3lAxG2iOBIJ7/jtqJaLGTYCXrJMUcfISNCjeXuui8bTxAIS1qBNuxlVBvYXNpiE4
-	 +e5/IdgvjA+dh+TWQmEpUtskECFgmCz5mzqdIJkLWkDstaJv5rrTibunj38U3cY1RNYIs
-	 gpS8fEKeC+iMHtt5gNe0hPk9CCcPMJOTh/vYd5hafebn7MDZxV6iWUQJA2ByIP4cdDQ==
+	t=1796331502;
+	b=tZdZkiJMlPanbI4SkW12luU3e3cYXH+3o+sI6qYCeuCz9fKrFZZWnETsIaPLV7LlI0bT
+	 htQWXNtv9qLT4s0yQztG5MTmxytlXFT/xMMqNsRKbXZY5yt6diCNMvNeLjBrR5rqw8TuE
+	 8MRe9zPwSQ5DfzSb1yBzV81WVM4Q6QHNgk55Hz5Ty/MBjdsfQaefLylfaxkRwK1hJRerI
+	 C4p957dnqJntufqEL+kkGU54pMTzR923O01oQCtbOtSIUku5wPGzi5uACqDeyKTMGbimU
+	 lYug3hJgnwp9y7R5gsGD84HjnI58wFxWbLFKXUf46G9kOgSQjHTR1Q14DoBRYZlHm+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331502;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bBWE/dKPJ2DFBwAoaAs9gaqhDx/HVq1vkXFa8rQQXFg=;
-	b=nfIb5FAlEWZJ0/r+jVGMIKVSoZ5Ttn2J/EnbwiC3HzQ+wf8shA8TgzPgd+u0eK+T6ihR
-	 onB/bR/pfexfj+1NHEb/32FrNir7htmM+H4ZYuoBs+fISrkydf4/GB7BZt/JOIYTMNsuM
-	 TL4LXrcbx0IYYLVRYA27EDabUIMm/YUmObwUVGv498cCkKRFdVjEdqpzgkmOCzxw9Uksb
-	 5Y/DuNS8ffYjtCQKcW5M4nSA+2iky15qQ2/6dWIgKnlCwS0Ve4NWRWWWRHcNUstHRunSk
-	 pDDuyh4CtE6bDmueM5T/pY1EN6jIY5CO6YOgAeXmkgLq9vadc7U8ugEHxDQ04ewVhCQ==
+	bh=t9sceCrYI54lduXfEPXnK5ZllD+YM2ia4WETbkxKknE=;
+	b=aT0BxayfS4hbyayj81bjTDnp9Z1cguMHCl/X6LdWZojKOaOBPGUwqiQjEfF9UhKOCc58
+	 cFAuQ4+VblTKkvwYVpG9eIKrt20rOhKoiueJWepybKeZ+WmtSnoRm4QVpA839pQWmWRiq
+	 SItOp/d12tqwxV8KoTDkioh3y4YDe+ZhqnbGE0vudmjuX+AACCBkCq4WALlOOrZMvnSBz
+	 MG5J0+rxBDvmoBttgGa+ASi3peLYGbtvdoy3gCjzESp6YoVpZH7oswRCdQKeZBDTlCXF8
+	 BfHtR5zURBZt208c+RVNHvoAySc0Lv3xNssTPfRuy90FG092jzXxqqdyAmswFLklA+g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sCGmw1Sp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.48
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012048.outbound.protection.outlook.com [52.101.48.48])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Gfgn1pOi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.3
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010003.outbound.protection.outlook.com [52.101.193.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47328606A322;
-	Thu,  3 Dec 2026 20:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47328606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F60606A332;
+	Thu,  3 Dec 2026 20:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F60606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sCGmw1Sp
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Gfgn1pOi
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sH77VvEdjToTpsG4Kow+Zz1tXGOjV6N1wBET5OvdGpvqf6jfDWewbT83FW61Ofw6W0RsaPiAmAb2IMrHkYTqkQsPXygpuKUGMcJXzdZnN/gonNxgfPrjOepxOiy+MZYIYNXZiM911u49rnqGQoW7xrnr0GWsk44e1/hF+lMRWRV5wpCdS9hMhfNsC9qemVkgJUv6lbjk2UVA1Xij1kQCQC05dHpKvaijix0MLnT5T+n5FKuTP4ReZGZmmlkMqIM9JheCFiO1eaMTsa4vbAlyVt+6kUJhLAeVonS0xe86EHgSLKzD6p3xjPLMjc4Uin+TaXsjhARV9Y1cgQJfN/MqJw==
+ b=caE96gJNfkQGzd+ViinZPrdeQyRh5cdh6QkI59IuJJj+A/RIKJRA2Ie3HKVDu2QZ2fwS71D7eWO2VMXgbWFA00wXQEE+68Ifa/meZ4zFKv5gbV0nWZIlzpQKyqzIgjNLn+iBUBjERWuxsfVlsMCsziQ+qxPSUjKBsdIqh2xlf5UK7v3Mz3eGxPbeHtyyCrAtOHYwUYhHIFbzYyPkV3MrMN4UV1Sv076uSH5tDEQd2HAadG0WioVoP2GvtPDHpWBRH7Z8lG45W7xUY4qIb6UU737rX+sT4aa/1VAHiRKDNvwuRvuN/NYyqLNY8gMrRjl+CcB+mjCOMEeLOZJ3rvz4hw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bBWE/dKPJ2DFBwAoaAs9gaqhDx/HVq1vkXFa8rQQXFg=;
- b=pWWK3g6zDMt/pyN6ICrrW6somCvWMY/wWmv0kXSlQu6d9BAY2XY95mOBApvvcLsWFChc7iny61CPWxJ1urxcqc1hljaMrhk22e79N+d9bw445htQnPjwEOAfS45Y5I4ufRCtb8ujG6/fng7IMD1uj1WUwJvXbE/omp1p/FNrQGWOZUqLXrsqdKNbU1GX0B4YIsI/PX36bQPIOosyEwgd+EC2lP2RTz45uMxnbcGIoMBSeiCHlBirV5D+jH4eEFV57qbMlTcYzk1AXr24Y/TmMfU7KlYWui2eJ1wlPAOqMhMZii7m3Cs819ss7Lqwuvhg5b6rtwUjVDUPY/p+lQgQ9w==
+ bh=t9sceCrYI54lduXfEPXnK5ZllD+YM2ia4WETbkxKknE=;
+ b=djSen8mM/1e7k+3ZVzaOX3GfKywE30+knRu0aEvAqW6yFODT0QADpICQQqovl40X2CKQAZ+8ulesABLiSjzxaKEzUZfxk9rzJKkkdm6t8VYfpEikzFNbjkDSQu2DDXN4u0O/Rq1cp82H/tPnFenR77EP1j+z69nJaO0aT/ictBdd77jTideh9u1BS+AJlmy6ReMPNM6FWg7NcELG9FJA5bg4BAOwBPOdOf/lFHJpxZnTwz8/juGiLsuwpV9MXskKkQwpKoOH7E8fLy8F0oDrCWhyAwj4RlmY2k23HikhcKR0GD6kDyFx5r9gYUm8tFaUKM0h6MaYrc/U5kkA+jcELw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=lunn.ch smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bBWE/dKPJ2DFBwAoaAs9gaqhDx/HVq1vkXFa8rQQXFg=;
- b=sCGmw1SpIq6gsQ3Flx74mRIOJdBURTmLITCUgQbpg+JEftHQkmW5N2MjOB9kjCdJxKbIMy1yxj4+U6a8e3OSrtCzGpJFRETtn5oICglM2ryp1ETKyUi+YG+ShcFICFvBnzTVp3/zgNadA/aKEG6tWWmFyok4KSsInJY/h/L7+bOukqtR8eQIypUtxFHN+0HPn4bfHZgMBJirDww0QX/gXf4iu0ob3GXr7putd6IP7YVwmUEUISQCk141NuQMuTdMde5TXRhP20t50nQH84P9pAm0bPYBU/6rs9qpMLKTvYou8ekEhXP/w2QeCMX34dUBy3j7hzsKgEpvEHxvWv8Dvw==
-Received: from MW4PR03CA0155.namprd03.prod.outlook.com (2603:10b6:303:8d::10)
- by CH0PR12MB8485.namprd12.prod.outlook.com (2603:10b6:610:193::18) with
+ bh=t9sceCrYI54lduXfEPXnK5ZllD+YM2ia4WETbkxKknE=;
+ b=Gfgn1pOi+6IbBTWki/qytnY8vI5yHq2fDhd1ijc/4I2Qg5ATx+3PxqiGn/ZhZrWvscWtlzDzd+8FWkPNDJ+alscmaJICJy03I37CSgw9s0000eghC1THhTr66fVn9f4UDtu42LeleyHWTV53TOTXIiTRzEypJGN90oZiHPAEEstFsW8wj6lQV83+VTgVbp8TgqBieeJCAvjAX+vZUo+d9j14JeubBQ+of0hP1khrWD3pLEFyzOjmQ/pxj6K+7TjxztAAC5vzOkPGd+msDgs7BK8MfkkzHAbsdkiZfCEaRMQDCNHN56g9RENbPAX/dSi56ZJxp7yxIAkKMasomsvysQ==
+Received: from MN2PR15CA0085.namprd15.prod.outlook.com (2603:10b6:208:1b4::38)
+ by IA1PR12MB9531.namprd12.prod.outlook.com (2603:10b6:208:596::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 20:57:58 +0000
-Received: from MWH0EPF000C6185.namprd02.prod.outlook.com
- (2603:10b6:303:8d:cafe::66) by MW4PR03CA0155.outlook.office365.com
- (2603:10b6:303:8d::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 20:58:15 +0000
+Received: from IA0PEPF00000041.namprd04.prod.outlook.com
+ (2603:10b6:208:1b4:cafe::a6) by MN2PR15CA0085.outlook.office365.com
+ (2603:10b6:208:1b4::38) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 20:57:58 +0000
+ Dec 2026 20:58:10 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,20 +81,20 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- MWH0EPF000C6185.mail.protection.outlook.com (10.167.249.117) with Microsoft
+ IA0PEPF00000041.mail.protection.outlook.com (10.167.249.171) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 20:57:57 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 20:58:09 +0000
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 12:57:33 -0800
-Received: from rnnvmail202.nvidia.com (10.129.68.7) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 12:57:43 -0800
+Received: from rnnvmail202.nvidia.com (10.129.68.7) by rnnvmail204.nvidia.com
+ (10.129.68.6) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 12:57:32 -0800
+ 2026 12:57:43 -0800
 Received: from vdi.nvidia.com (10.127.8.10) by mail.nvidia.com (10.129.68.7)
  with Microsoft SMTP Server id 15.2.2562.57 via Frontend Transport; Thu, 3 Dec
- 2026 12:57:29 -0800
+ 2026 12:57:40 -0800
 From: Tariq Toukan <tariqt@nvidia.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
@@ -103,10 +103,12 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
 CC: Carolina Jubran <cjubran@nvidia.com>, Gal Pressman <gal@nvidia.com>, "open
  list" <linux-kernel@vger.kernel.org>, Shahar Shitrit <shshitrit@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>
-Subject: [PATCH net-next V4 0/5] net/mlx5: Introduce mlx5_nodnic, a driver for DRAM-less NVIDIA Mellanox NIC functions
-Date: Thu, 3 Dec 2026 22:57:16 +0200
-Message-ID: <20261203205721.4090361-1-tariqt@nvidia.com>
+Subject: [PATCH net-next V4 3/5] net/mlx5: nodnic: Add TX/RX statistics
+Date: Thu, 3 Dec 2026 22:57:19 +0200
+Message-ID: <20261203205721.4090361-4-tariqt@nvidia.com>
 X-Mailer: git-send-email 2.44.0
+In-Reply-To: <20261203205721.4090361-1-tariqt@nvidia.com>
+References: <20261203205721.4090361-1-tariqt@nvidia.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -121,294 +123,255 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000C6185:EE_|CH0PR12MB8485:EE_
-X-MS-Office365-Filtering-Correlation-Id: c6d00a5e-09cd-4579-bc53-08df51801c01
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000041:EE_|IA1PR12MB9531:EE_
+X-MS-Office365-Filtering-Correlation-Id: d92a140c-5e0c-4136-ab9a-08df51802368
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|30052699003|82310400026|376014|1800799024|36860700016|23010399003|5023799004|11063799006|6133799003|261009223027099003|13003099007|3023799007|18002099003|56012099006|10067099003|261026121527099003|261021135927099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261021123027099003|261028144727099003|261022075727099003;
+	BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|261026121527099003|261102123227099003|261022105027099003|261026140227099003|261028144727099003|10067099003|261021135927099003|261021123027099003|261021121427099003;
 X-Microsoft-Antispam-Message-Info:
-	w3yQZoIfBbv/sdnT8b8CRfbJW0KqL8JJTLOOIMaLU5/k4MgRHthIWDF7+bhj48ZYwFfssv0rjCkYklNk0EUDvgfnBi9dAA1i7GGzLSqVxtxbAGG7Ecq7+aYk1AzHfrNvnnnxWd8RCk87yCtm0kiiB3UHnodlwFJ3HXYzrWNU1yq9338xF/OSdVWP04A/UoFafcc5vvcbFbzAzDZ5uLLU2fIaybH4wYkfyk0NYoqaUZO1w9469rjng8s7FphGEThangmGbeb7qtTiu18meUXURELUEGzk3tQw/YHWM/1vYPLAXSrZLue7VsmP1Vwjv7tV49zOZhmv9ZPzCnGxZ1na8miEwW9+jpaqsiMTmUann/FrfjChLfQqlyxqjeeCqydo3lMuRvsDxrIzZ47CI7tS8bVUyqt+jCm211lGTLZNIxLbuWzhnVKYqwpWMY2bORn/lR7dXS9nDo4rpi9DGUWAwhsuKL8DEdIzR1qf9z+U9vh5PlJlMay3TXl8PipSdDsdJhqxQmVSgkMfW9aXwaPSIa81BF9jV3yLmO3o3lcEe/0sBbzgaLxCNmfHe0d83ixCrGWkgMKBudg6RFV69nqt/5CLMAqBbVKOkUAtTHsHvTfbm330bXQTAZx1qCYR+Taf+XqXnRTAXvAJTvwJZjUOpT1vzU4DPNdiig8TB1g0VDmApd6++oXx8iheEd+tGY76QC2d8phQgMu3hfZ1eFlt0w==
+	xpAyEFjcudsOyQ1XoHeXSJdz/Tlxwjhe1ErQMbHvXjuLMBJYnWzLppX2jLWO/PEcygBbT3mIx4C/NxiU8+iUTakR6MZHDPZ6dXAqykjguXAl3LS1rAVJOntIZjhOcw46BnmH32NQAeqhnpNa8n4Jh5y1O1db7j7m+eddOISfY+2yfMqioAXU9GGNKGgqRDVRBlQWZMV/61fUC3GHG3m2rWE9s4cAZKWjj6R9eKFOYk6NgO9cEqgkEZZs87eo6i0Fd0wa2Yhw8LQ9yCDmNzXEtqxmJXlMtUJEvjcIWP7m/eK0Qk210mzsHQ8qU5jeY/YXWPwUCUiZeCWjLvm8AK8ZNBkshTOC1+3/9qzrZ3qMrtP7/r8tnVYfcClM7yK76d2SXlWWeRDRMIlP3AlTkmHCXEl06TnpIE7JH93CBA18NE2ywGUTgDn/7TuiLiZa8e1O1undGgiW+3KD41jAgoplnxKIEGWEsgKYoJdsc//wKRxbucFlRVev36a8vwZ5C8+1hLeT7DNYDLopcK7U1UZFUwBhKULBnve55kB8wccsQrxFhaT5sIxo8rLOlRYY1SzcG3VLY92PnXlSN4d3K/DxQnxtFge7skc0W51q+39pNdte6EHGEtCsDI+MA475zLmy6ahfqikVQ1nCqG43jzhF9EN9KDIiOuI0ycQhasuS34RXH92Bm8rRdZW/aMkkX8Tj034cQQA0Z9PEytGicoRw4A==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(30052699003)(82310400026)(376014)(1800799024)(36860700016)(23010399003)(5023799004)(11063799006)(6133799003)(261009223027099003)(13003099007)(3023799007)(18002099003)(56012099006)(10067099003)(261026121527099003)(261021135927099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261028144727099003)(261022075727099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261026121527099003)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003)(261021135927099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	FEZXziCwCgxnMQj8gScbBUj1mHhDycgdjM5Hs9VdKQVbIegFXbCtF/whBVUGW6Wjnxbi/V6G/Gna0FLBEmp9O6s2sznoXrqT51RK1NKyjglYAxBOQ0RuZhia3IQdsXVfnLpM1MX8vHUp6GK46jslgPDlaarJvtV/EmHIQvICKYJFYfdR/XeU1Iiqjw1GrqCMw/eFqzEKCpbyuPQ4X5utxn5cK4f8zMGcoYVW27bDo+FqOs1rmR2eZ2SQLYinhEsU9TWW7r2Sjs7vtw5DhzvRE3Bl55XCBfvfK0fUNUHgq9PY5JSxXvsPp5/DuID5rLkvMlCVG4s8hOKtFqveJRJTwLRyhOlDSVmwxi6XIgCx/a2+ivlDatlRzca+zSYe130eyNIKOThVTZwhdcqjIlc/3X/RCgXbRRsR9HUxmfFUY5aHyacr/7R6VcIzttJV8PJ7
+	yy/661JwqO/xtBYUG8mp4i4IPie2XZnXEUXPK7z6+Z0asNQ3tRdcmovI8FuEHZ3pgI3nS4z7ZGzLJn+GNxtpq3OlDOXNR19GiybzRcJEdgjCZaEK/zT9hRI9MC3T6XT3vB182cp2zol/6bh0Ci8XcBx7pJMIZgGUh40PVYWFIR7mFPG4ZRClNj2GkzHXz+nVOtmd8mLJufBV68FV3lzo8gWjCwMYeYPGd5QC8RXlsNUjtFzd0jYW76TWjd4YF5gkEkdtGaMMermUataYlkU/9pZqOXTRHYaj063vqrrMY+YhHQfwdAGfYXL45FtfpLQMIERD6LPGHUypudFaYvbSmbyNfQhmOAG373BZy915KY6eTNVMqkhAOCd0hCGHIJZNxpkK/go4zZ0lIlR+E6rhynfk1KnLe7SihWVhpU3AIEY0QoyxYDFEy407KglPm9BC
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:57:57.6485
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:58:09.9944
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c6d00a5e-09cd-4579-bc53-08df51801c01
+X-MS-Exchange-CrossTenant-Network-Message-Id: d92a140c-5e0c-4136-ab9a-08df51802368
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	MWH0EPF000C6185.namprd02.prod.outlook.com
+	IA0PEPF00000041.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR12MB8485
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9531
 
-Hi,
+From: Shahar Shitrit <shshitrit@nvidia.com>
 
-This series by Shahar introduces mlx5_nodnic, a Linux driver for the
-NODNIC (No-DRAM NIC) hardware interface present in Mellanox/NVIDIA
-ConnectX-family ASICs since 2015.
+Add TX and RX packet and byte statistics, as well as TX drop
+accounting.
+Update the counters from the data path and expose them through
+ndo_get_stats64.
 
-NODNIC is a first-class hardware capability.
-It defines a lightweight NIC function intended for contexts where local
-DRAM is unavailable or too costly: embedded controllers, management
-planes, pre-boot environments, or any resource-constrained instantiation
-of a ConnectX NIC. The hardware sends and receives ordinary Ethernet
-frames via SQs, RQs and CQs. There is no encapsulation, no private
-protocol, and no FW interposition: packets are forwarded as standard
-Ethernet between whatever peers are connected to the function. The
-interface is documented in the HW spec and has been in production in
-non-Linux OS drivers for over a decade.
+Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
+Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+---
+ .../net/ethernet/mellanox/mlx5/nodnic/en.c    | 11 +++--
+ .../net/ethernet/mellanox/mlx5/nodnic/en.h    | 18 ++++++++
+ .../ethernet/mellanox/mlx5/nodnic/en_cfg.c    | 42 +++++++++++++++++++
+ .../net/ethernet/mellanox/mlx5/nodnic/rx.c    |  5 +++
+ .../net/ethernet/mellanox/mlx5/nodnic/tx.c    | 13 ++++++
+ .../net/ethernet/mellanox/mlx5/nodnic/tx.h    |  3 ++
+ 6 files changed, 89 insertions(+), 3 deletions(-)
 
-Where it is used today:
-- Embedded management controllers on ConnectX-class ASICs that need a
-  network path to the host without consuming a data-path PF.
-- Resource-constrained SoC integrations (no local DRAM) where a
-  minimal-footprint driver is required.
-- Pre-boot / early-OS environments (PXE, iSCSI boot) that need a NIC
-  without a full mlx5e stack.
-- BF4 management PFs (one concrete deployment): on BlueField-4 the
-  firmware exposes a NODNIC PF on the host side and a peer PF on the ARM
-  side, using standard vport forwarding to connect them. This provides
-  in-band Ethernet connectivity between the host and the DPU OS - SSH,
-  PXE, and any standard networking application work over it without any
-  special handling.
-
-Design notes:
-- The driver is separate from mlx5e rather than a mode within it.
-  NODNIC uses PCI Vendor Specific Capability (VSC) for command
-  operations - reads and writes over PCI config space - instead of the
-  DMA-based command interface used by mlx5_core. This is what makes
-  NODNIC usable in environments without reliable DMA access, and it
-  makes the two command paths fundamentally incompatible. Folding this
-  into mlx5e would mean carrying a second command transport and a second
-  resource model through code that is already dense.
-- A single SQ, RQ and shared CQ are exposed per function, with two MSI-X
-  vectors: the data vector fires on CQEs and drives both TX and RX
-  completions, and the event vector notifies on port state changes.
-  This is the hardware's model, not a driver simplification.
-- The driver exposes a plain netdev with no private uAPI, no ioctls and
-  no vendor-specific configuration surface. Everything is driven through
-  standard netdev and ethtool interfaces.
-- The code lives under drivers/net/ethernet/mellanox/mlx5/nodnic/ and
-  shares no paths with mlx5e, keeping the footprint small and the blast
-  radius of changes contained.
-
-for Sashiko:
-- Where possible we keep the design close to mlx5 (checksum, VSC API, RX
-  refill and else).
-- We don't implement suspend/resume flows at the moment.
-- We don't implement SW timestamps at the moment.
-- RX modes aren't needed and the driver doesn't implement
-  ndo_set_rx_mode.
-- For sizes and values reported by the device, we trust it to provide
-  reasonable values.
-- This series only wires the basic netdev stats (packets, bytes, and TX
-  drops).
-
-Regards,
-Tariq
-
-V4:
-Address the Sashiko AI review comments:
-- Fixed the working buffer allocation size and document the units of
-  device-reported sizes in nodnic_ifc.h.
-- Fixed incorrect ifc reserved_at_* fields.
-- Fix comment about tunnel checksum.
-
-V3:
-https://lore.kernel.org/all/20261126182448.707782-1-tariqt@nvidia.com/
-Address the Sashiko AI review comments:
-- Convert PCIBIOS error codes returned by the config space accessors to
-  errno.
-- Preserve the FW-reported CQ log_size when programming the CQ address.
-- Compute the UAR offset in 64 bits.
-- Enable NAPI only after the RQ is set up, fixing the open error unwind.
-- Disable the port when open fails. If the port cannot be disabled,
-  clear bus mastering before freeing DMA memory.
-- Use netif_txq_maybe_stop()/netif_txq_completed_wake() for TX flow
-  control.
-- NAPI poll: handle budget == 0, return budget when the TX limit is hit,
-  and update the CQ doorbell record on every poll.
-- Rate-limit the error CQE prints.
-- Use u64_stats_t for the counters, and read the TX byte count before
-  releasing the WQE slot. Also count error TX CQEs in the stats.
-- Restore the trailing newline in the Makefile.
-- Check pci_save_state() return value.
-- Change 1 << log_uar_page_size to 1U <<.
-- Add NET_IP_ALIGN to the RX headroom, so the IP header is 4-byte
-  aligned.
-- Restore bus mastering in mlx5_nodnic_enable_port(), just before
-  setting dma_en.
-- Return send slots to xmit (sq->cc update and queue wake) only after
-  the CQ consumer index has been written to the device at the end of
-  each poll.
-- Count received packets and bytes before the skb allocation, so packets
-  dropped on allocation failure are still included.
-- Restore PCI state even if FLR failed.
-- Remove the redundant CQ consumer index write from the arm function to
-  prevent overwriting a newer value after NAPI ownership is released.
-- Disable NAPI before stopping the TX queue to prevent completions from
-  waking it again, then quiesce the port after TX submissions have
-  stopped. Reorder activation to mirror the deactivation sequence in
-  reverse.
-- Fail queues opening if the device in fatal state.
-- In health polling, check first if the PCI channel is offline.
-
-> +	if (err) {
-> +		mlx5_nodnic_core_err(dev,
-> +				     "pcie_flr failed with error code %d\n",
-> +				     err);
-> +		return err;
-> +	}
-> +	pci_restore_state(dev->pdev);
-Could mlx5_nodnic_dev_init() in
-drivers/net/ethernet/mellanox/mlx5/nodnic/main.c restore saved PCI state
-on a reset error as well?
-
-[SS] A device that fails to come out of FLR is treated as failed and probe aborts,
-so there is nothing to restore it for.
-
-Would it be appropriate to hold pci_cfg_access_lock() across the
-save/reset/restore transaction in mlx5_nodnic_dev_init(), in
-drivers/net/ethernet/mellanox/mlx5/nodnic/main.c?
-
-[SS] pci_save_state() does not require the caller to hold pci_cfg_access_lock().
-
-> +	dseg->byte_count = cpu_to_be32(skb->len & 0x7FFFFFFF);
-> +	dseg->lkey = cpu_to_be32(sq->ring.lkey);
-> +	dma_addr = dma_map_single(sq->device, skb->data, skb->len,
-> +				  DMA_TO_DEVICE);
-Could mlx5_nodnic_tx_build_wqe_ds(), in
-drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c, handle or reject nonlinear
-skbs before mapping the total length as one contiguous buffer?
-Pktgen with a positive fragment count and start_xmit mode constructs a
-fragmented payload and calls netdev_start_xmit() directly. This bypasses
-the ordinary feature-validation linearization despite scatter-gather
-offload not being advertised.
-Pktgen allocates full-packet linear capacity, so the demonstrated
-regression is not necessarily an out-of-allocation read. Instead, the
-device reads the unfilled linear payload region rather than the fragments,
-sending incorrect bytes and potentially uninitialized allocation contents.
-Could this path linearize the packet or map its fragments separately?
-
-[SS] The driver doesn't advertise NETIF_F_SG, so the stack linearizes skbs
-before they reach ndo_start_xmit. Only pktgen's start_xmit mode with frags
-set can hand us a fragmented skb, which bypasses that validation. That is
-a root-only test configuration, so we don't handle this case.
-
-> +	fatal_error = mlx5_nodnic_health_check_fatal_sensors(dev);
-> +
-> +	if (fatal_error && !health->fatal_error) {
-> +		mlx5_nodnic_core_err(dev, "fatal error detected: %s (%u)\n",
-> +				     mlx5_nodnic_fatal_error_str(fatal_error),
-> +				     fatal_error);
-> +		priv->health.fatal_error = fatal_error;
-> +		dev->state = NODNIC_DEVICE_STATE_INTERNAL_ERROR;
-> +		mlx5_nodnic_print_health_info(dev);
-> +		return;
-> +	}
-Can this fatal transition in mlx5_nodnic_poll_health(), in
-drivers/net/ethernet/mellanox/mlx5/nodnic/health.c, also exclude subsequent
-interface activation?
-If polling detects a fatal condition while the registered interface is
-down, an administrative interface-up request still reaches
-mlx5_nodnic_open() -> mlx5_nodnic_open_locked() in
-drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c. Neither function checks
-the fatal health state before mapping the UAR and programming the queues.
-mlx5_nodnic_activate_queues() in the same file can then restore bus
-mastering and enable the port if the hardware operations succeed. The
-VSC offline check does not reject firmware reset requests, NIC
-disablement, or NIC software reset based on the recorded health state.
-The open path holds priv->state_lock, but the timer does not participate
-in that serialization. Could the fatal transition be coordinated with
-open through process-context work and an activation guard, so this
-regression cannot permit hardware programming after fatal detection?
-
-[SS] Health monitoring here only detects and prints. Fatal-error handling is planned for a follow-up.
-
-What establishes completion of device DMA before cleanup releases the
-buffers after this fallback? pci_clear_master() neither reports PCI
-configuration-access failure nor explicitly waits for outstanding
-transactions, yet cleanup proceeds unconditionally.
-
-[SS] fallback is best effort.
-
-How will netpoll reclaim TX descriptors when an RX CQE is ahead of the
-send completions? Every zero-budget poll stops at the same RX CQE.
-During panic netconsole output, ordinary NAPI cannot be relied on to
-clear it. Once the SQ fills, diagnostic packets remain unsent; netpoll's
-bounded retries only defer them to a worker. This needs a TX progress
-mechanism that does not perform RX processing with a zero budget.
-
-[SS] RX and TX share a single CQ and the ring is consumed in order,
-so a zero-budget poll cannot reach TX CQEs behind an RX CQE without doing RX work
-
-V2:
-https://lore.kernel.org/all/20261008171821.660739-1-tariqt@nvidia.com/
-- Fix sparse warnings in the VSC accessors: use __be32 for the
-  big-endian accessors and drop the redundant le32 conversions, which
-  were also wrong on big-endian hosts (Simon Horman).
-- Cover letter: drop the devlink mention (Simon Horman).
-- Replace the open-coded bitfield macros in the VSC code with
-  GENMASK/BIT and FIELD_GET/u32_replace_bits, and turn the config space
-  accessor macros into functions.
-- Fix line wrapping reported by checkpatch --strict.
-- Add a MAINTAINERS entry for the driver.
-- Kconfig: select PAGE_POOL, fixing the build when it is not otherwise
-  enabled.
-- Drop inline from a function in a .c file.
-
-V1:
-https://lore.kernel.org/all/20260930125708.144767-1-tariqt@nvidia.com/
-
-Shahar Shitrit (5):
-  net/mlx5: nodnic: Introduce the mlx5_nodnic driver
-  net/mlx5: nodnic: Implement data path
-  net/mlx5: nodnic: Add TX/RX statistics
-  net/mlx5: nodnic: Add ethtool driver info
-  net/mlx5: nodnic: Add health monitoring
-
- MAINTAINERS                                   |    9 +
- drivers/net/ethernet/mellanox/Kconfig         |    1 +
- drivers/net/ethernet/mellanox/Makefile        |    1 +
- .../net/ethernet/mellanox/mlx5/nodnic/Kconfig |   19 +
- .../ethernet/mellanox/mlx5/nodnic/Makefile    |    8 +
- .../net/ethernet/mellanox/mlx5/nodnic/en.c    |  295 +++++
- .../net/ethernet/mellanox/mlx5/nodnic/en.h    |  168 +++
- .../ethernet/mellanox/mlx5/nodnic/en_cfg.c    | 1159 +++++++++++++++++
- .../ethernet/mellanox/mlx5/nodnic/health.c    |  303 +++++
- .../net/ethernet/mellanox/mlx5/nodnic/main.c  |  869 ++++++++++++
- .../ethernet/mellanox/mlx5/nodnic/nodnic.h    |  131 ++
- .../mellanox/mlx5/nodnic/nodnic_ifc.h         |  306 +++++
- .../mellanox/mlx5/nodnic/nodnic_pci_vsc.c     |  347 +++++
- .../mellanox/mlx5/nodnic/nodnic_pci_vsc.h     |   45 +
- .../net/ethernet/mellanox/mlx5/nodnic/rx.c    |  174 +++
- .../net/ethernet/mellanox/mlx5/nodnic/rx.h    |   25 +
- .../net/ethernet/mellanox/mlx5/nodnic/tx.c    |  265 ++++
- .../net/ethernet/mellanox/mlx5/nodnic/tx.h    |   65 +
- 18 files changed, 4190 insertions(+)
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/Kconfig
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/Makefile
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/health.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/main.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic.h
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_ifc.h
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/nodnic_pci_vsc.h
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/rx.h
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
- create mode 100644 drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h
-
-
-base-commit: c1165beb053a652299b1503b2dd7674ced0b1596
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
+index 6cbdfaf7cc01..a8f5ce5507d5 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.c
+@@ -85,10 +85,15 @@ static void mlx5_nodnic_handle_err_cqe(struct mlx5_nodnic_cq *cq,
+ 
+ 	if (opcode == OPCODE_CQ_SEND_ERR) {
+ 		struct mlx5_nodnic_sq *sq = &priv->sq;
+-		u16 sq_pi = mlx5_nodnic_sq_get_pi(sq, wqe_counter);
++		struct mlx5_nodnic_tx_wqe_info *wi;
++		u16 sq_pi;
+ 
+-		mlx5_nodnic_complete_send_wqe(sq, &sq->wqe_info[sq_pi],
+-					      napi_budget);
++		sq_pi = mlx5_nodnic_sq_get_pi(sq, wqe_counter);
++		wi = &sq->wqe_info[sq_pi];
++
++		mlx5_nodnic_sq_stats_inc(&priv->sq_stats, wi);
++
++		mlx5_nodnic_complete_send_wqe(sq, wi, napi_budget);
+ 	} else {
+ 		struct mlx5_nodnic_rq *rq = &priv->rq;
+ 		u16 ci = wqe_counter & (rq->ring.num_entries - 1);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
+index f2d52cfe91c0..a5812a2205d6 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en.h
+@@ -12,6 +12,7 @@
+ #include <linux/skbuff.h>
+ #include <linux/timer.h>
+ #include <linux/types.h>
++#include <linux/u64_stats_sync.h>
+ 
+ #define MLX5_NODNIC_RING_ENTRIES	1024
+ #define MLX5_NODNIC_CQE_SIZE_B		64
+@@ -44,6 +45,20 @@ enum mlx5_nodnic_cqe_opcode {
+ 	OPCODE_CQ_INVALID,
+ };
+ 
++struct mlx5_nodnic_sq_stats {
++	struct u64_stats_sync syncp; /* NAPI */
++	u64_stats_t packets;
++	u64_stats_t bytes;
++	struct u64_stats_sync xmit_syncp; /* ndo_start_xmit */
++	u64_stats_t dropped;
++};
++
++struct mlx5_nodnic_rq_stats {
++	struct u64_stats_sync syncp;
++	u64_stats_t packets;
++	u64_stats_t bytes;
++};
++
+ struct mlx5_nodnic_ring {
+ 	void *wq;
+ 	dma_addr_t dma_handle;
+@@ -115,6 +130,9 @@ struct mlx5_nodnic_priv {
+ 	struct mutex state_lock; /* protects Interface state */
+ 	unsigned long state;
+ 
++	struct mlx5_nodnic_sq_stats sq_stats;
++	struct mlx5_nodnic_rq_stats rq_stats;
++
+ 	struct mlx5_nodnic_sq	sq;
+ 	struct mlx5_nodnic_rq	rq;
+ 	struct mlx5_nodnic_dbr	dbr; /* one shared dbr for TX and RX */
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
+index b6adec5fc50d..68cdb074448d 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/en_cfg.c
+@@ -992,10 +992,49 @@ int mlx5_nodnic_close(struct net_device *netdev)
+ 	return err;
+ }
+ 
++static void mlx5_nodnic_update_sq_stats(const struct mlx5_nodnic_sq_stats *sq,
++					struct rtnl_link_stats64 *s)
++{
++	unsigned int start;
++
++	do {
++		start = u64_stats_fetch_begin(&sq->syncp);
++		s->tx_packets = u64_stats_read(&sq->packets);
++		s->tx_bytes = u64_stats_read(&sq->bytes);
++	} while (u64_stats_fetch_retry(&sq->syncp, start));
++
++	do {
++		start = u64_stats_fetch_begin(&sq->xmit_syncp);
++		s->tx_dropped = u64_stats_read(&sq->dropped);
++	} while (u64_stats_fetch_retry(&sq->xmit_syncp, start));
++}
++
++static void mlx5_nodnic_update_rq_stats(const struct mlx5_nodnic_rq_stats *rq,
++					struct rtnl_link_stats64 *s)
++{
++	unsigned int start;
++
++	do {
++		start = u64_stats_fetch_begin(&rq->syncp);
++		s->rx_packets = u64_stats_read(&rq->packets);
++		s->rx_bytes = u64_stats_read(&rq->bytes);
++	} while (u64_stats_fetch_retry(&rq->syncp, start));
++}
++
++static void mlx5_nodnic_get_stats64(struct net_device *netdev,
++				    struct rtnl_link_stats64 *stats)
++{
++	struct mlx5_nodnic_priv *priv = netdev_priv(netdev);
++
++	mlx5_nodnic_update_sq_stats(&priv->sq_stats, stats);
++	mlx5_nodnic_update_rq_stats(&priv->rq_stats, stats);
++}
++
+ static const struct net_device_ops mlx5_nodnic_netdev_ops = {
+ 	.ndo_open		= mlx5_nodnic_open,
+ 	.ndo_stop		= mlx5_nodnic_close,
+ 	.ndo_start_xmit		= mlx5_nodnic_xmit,
++	.ndo_get_stats64	= mlx5_nodnic_get_stats64,
+ 	.ndo_features_check	= mlx5_nodnic_check_features,
+ };
+ 
+@@ -1024,6 +1063,9 @@ static void mlx5_nodnic_init_priv(struct mlx5_nodnic_priv *priv,
+ 	priv->netdev = netdev;
+ 	priv->core_dev = core_dev;
+ 	mutex_init(&priv->state_lock);
++	u64_stats_init(&priv->sq_stats.syncp);
++	u64_stats_init(&priv->sq_stats.xmit_syncp);
++	u64_stats_init(&priv->rq_stats.syncp);
+ }
+ 
+ static void mlx5_nodnic_cleanup_priv(struct mlx5_nodnic_priv *priv)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
+index 7736a1f24ea5..58d6b033f5f6 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/rx.c
+@@ -140,6 +140,11 @@ void mlx5_nodnic_handle_recv_cqe(struct mlx5_nodnic_cq *cq,
+ 
+ 	page_pool_dma_sync_for_cpu(rq->page_pool, page, 0, byte_count);
+ 
++	u64_stats_update_begin(&priv->rq_stats.syncp);
++	u64_stats_inc(&priv->rq_stats.packets);
++	u64_stats_add(&priv->rq_stats.bytes, byte_count);
++	u64_stats_update_end(&priv->rq_stats.syncp);
++
+ 	skb = napi_build_skb(page_address(page), PAGE_SIZE);
+ 	if (unlikely(!skb))
+ 		goto err_recycle;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
+index c0dba88b49e0..c7910998f53e 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.c
+@@ -151,6 +151,9 @@ netdev_tx_t mlx5_nodnic_xmit(struct sk_buff *skb, struct net_device *netdev)
+ 
+ 	err = mlx5_nodnic_tx_write_wqe(sq, skb, wqe);
+ 	if (err) {
++		u64_stats_update_begin(&priv->sq_stats.xmit_syncp);
++		u64_stats_inc(&priv->sq_stats.dropped);
++		u64_stats_update_end(&priv->sq_stats.xmit_syncp);
+ 		dev_kfree_skb_any(skb);
+ 
+ 		return NETDEV_TX_OK;
+@@ -174,6 +177,15 @@ u16 mlx5_nodnic_sq_get_pi(struct mlx5_nodnic_sq *sq, u16 pc)
+ 	return pc & (sq->ring.num_entries - 1);
+ }
+ 
++void mlx5_nodnic_sq_stats_inc(struct mlx5_nodnic_sq_stats *stats,
++			      const struct mlx5_nodnic_tx_wqe_info *wi)
++{
++	u64_stats_update_begin(&stats->syncp);
++	u64_stats_inc(&stats->packets);
++	u64_stats_add(&stats->bytes, wi->num_bytes);
++	u64_stats_update_end(&stats->syncp);
++}
++
+ void mlx5_nodnic_handle_send_cqe(struct mlx5_nodnic_cq *cq,
+ 				 struct mlx5_cqe64 *cqe, int napi_budget)
+ {
+@@ -187,6 +199,7 @@ void mlx5_nodnic_handle_send_cqe(struct mlx5_nodnic_cq *cq,
+ 	pi = mlx5_nodnic_sq_get_pi(sq, be16_to_cpu(cqe->wqe_counter));
+ 	wi = &sq->wqe_info[pi];
+ 
++	mlx5_nodnic_sq_stats_inc(&priv->sq_stats, wi);
+ 	mlx5_nodnic_complete_send_wqe(sq, wi, napi_budget);
+ }
+ 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h
+index baffa6f2b92b..a072654c1ba5 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h
++++ b/drivers/net/ethernet/mellanox/mlx5/nodnic/tx.h
+@@ -8,6 +8,7 @@
+ #include <linux/types.h>
+ #include <linux/skbuff.h>
+ 
++struct mlx5_nodnic_sq_stats;
+ struct mlx5_nodnic_sq;
+ struct mlx5_nodnic_cq;
+ struct mlx5_cqe64;
+@@ -51,6 +52,8 @@ struct mlx5_nodnic_tx_wqe {
+ 
+ netdev_tx_t mlx5_nodnic_xmit(struct sk_buff *skb, struct net_device *dev);
+ u16 mlx5_nodnic_sq_get_pi(struct mlx5_nodnic_sq *sq, u16 pc);
++void mlx5_nodnic_sq_stats_inc(struct mlx5_nodnic_sq_stats *stats,
++			      const struct mlx5_nodnic_tx_wqe_info *wi);
+ void mlx5_nodnic_handle_send_cqe(struct mlx5_nodnic_cq *cq,
+ 				 struct mlx5_cqe64 *cqe, int napi_budget);
+ void mlx5_nodnic_complete_send_wqe(struct mlx5_nodnic_sq *sq,
 -- 
 2.44.0
 
