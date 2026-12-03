@@ -1,47 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294555;
-	b=zTYKCAjnSyLeNqaRkzsC4KA9avIkFUTyvgg31t3uILl5M3lEDPxEvbrHUVF/iaK3UxAY
-	 7/HmuBSqRdwdStpz2MJkmTWN4maX6XZHI9Ec0nnrleb8+op7ebxp+OMx0x4Zun9fyyGBr
-	 tNzF9Tu09k4ROrHpjmw6Y2TcUqajforuTdRc3QbuPKnOdqD0LQJabZU3FDjWF96BANPDg
-	 rqdcghid20rxaVLbMB4mNQvO2phc1Oj9MOwangxjYEuyq6RzFV9xYYS+bfRDTFHahhWOQ
-	 ShTg1jzDeQ8fPtZ2qnTe1R7sKAazx6H2oCxXABGoKoeD10Hb8aT3iYnB1yAwvc0xsYQ==
+	t=1796294623;
+	b=1nEJPGqglBcCOMQDDYwpHPHQdHon7BI7DBk1XhePmjBKw9fXqTm1t2UU5GlrIkLu+j9D
+	 +NGFZCQvP8wixl2J3pPQ3dlyM6jWvD6ngP1+lraSIBME9U7uyNiuKd5kDEQ1Aitl0fMdz
+	 v8n0zqVooTH7DB1Jl/yLcgvacKpmuSS97ZDj787mBA9VvbNJ7SI20FSafkMkckdCiH5MB
+	 4haJC5/r+wn0r7rZWU3z/7PORZPPjDxyNjrXj1P/G89vhuO7mJK6wxJ7YdWgoGqfoDTWT
+	 vKKqmTjxEP4ftyHsnSVHkSwI15Vy/AoltFkZv6KfRopzpxbKrXduSTZPfjWxjpOsJlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294555;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
-	b=nEXssiosoWdzbLTQlFkJyfN1jaIahCfhm48kYAKS9qrdo0vQijLUZL+w/bKQqbUNEipU
-	 Ac4wGkWw2zc3tfAdR18SoPx8m/PKQwGxWQhCCKqUL6toyDkYFGld5VuiHZLWIfA6Ud1rC
-	 BVs/1qMnqm7pSnUwofUjavN/2aPgb56ysHDa8R7E3wn5exv4kpYe/EwOxsLnQUCX/2hQo
-	 BIMjbIZQ3Ray00twhWFQek49XBwXx5xh4NrvEjz9OqdFOK2fOLo6ww0w7cFELIVisqm/P
-	 SMOO4MuBFB8A8aM0tRdKb3er4uMZUy60MPGX0f1T9N4O0mABqYIWPmYfMsBmgDmZniQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294623;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
+	b=k72jTHtmBC75AdCpVbLkRAFjM5peqpmhpd8pWK+xOc3tem/wD32hpeT59M+Gbncjxkan
+	 FkOF/p4ByJiA5hC8nuXZXlAVG48qQURNM5ehurFTD/N/YS2o4Ykj1Kv4Wxlq+MiZQhg3g
+	 Mhf5kmSxf9BSS74njGF24BBMh786q5Kurc8STd3OhKJPpGJr4mS4ckMJrmL1Q/rc8vr93
+	 8ox4Unkvtjos3T0yc3nCD6cqQv0RXEnMwFmTEq24TP9PGxEQXvKqFNZrhHnZEnRej1JS+
+	 7PxEHSDxDwRmb75lfOAq8GcQhkIUry6geYrVDEt6LWUKlkZU3w3gqbfCVt628XCehoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SPqhbny2;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rexBvtzD;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89340606A322;
-	Thu,  3 Dec 2026 10:42:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7945A606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 10:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7945A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD85F1F000C1;
-	Thu,  3 Dec 2026 10:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796294555;
-	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=eFYys1lvAVoWQh0DNcC41VnMEUXND3T2A0/7nC4ezi3qPBGieW8PK10wikaLkbo14
-	 +sLbndsZz8dJlu0SpxbLnG8/k+IHMqjuzoU1QcYTSKIjsoXtZYIKdKrrTzToLw1/Lh
-	 Au40shBsYtOZyvetI4Iyg3fstPjXOMZtTB5EW1zS46HvpDb8uqVDFAVSyH+c52BkEj
-	 cviMvUTQt/z/+KtoFI1x2sjfXWeQ3WAmW2XXjueprzetGB/zzUlhZb2DLg6T2PBama
-	 bF8cN8BJYKfzGxrl0zZ1tL2rsm0HY99sgVc1TkmirQKX/Qpa2pw+pqWM+AKZxDCLgc
-	 fNZJFGd90yYxA==
-Message-ID: <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
-Date: Thu, 3 Dec 2026 11:42:20 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SPqhbny2;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rexBvtzD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796294622;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
+	b=SPqhbny2AuEKailsQ0by0V0HcRS9EZEgFt/J+ulUnZkJnHJuN3WYxmTiMsNaJc6J87D1nf
+	2YeWtBtQr5fvN/Pu9+cf9vku67TyvtdsjmIQZ6YLLSrPI9Ct9JYS+29blyIyKIIO/5lni3
+	mK1FvVDpEyCwM2jNaUbemaGKPHITXRY=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-391-HSCksfr6OfikYNu8AlMYNg-1; Thu, 3 Dec 2026 10:43:40 +0000
+X-MC-Unique: HSCksfr6OfikYNu8AlMYNg-1
+X-Mimecast-MFC-AGG-ID: HSCksfr6OfikYNu8AlMYNg_1796294619
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e0461e040so12000004f8f.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 02:43:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796294619; x=1796899419; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
+        b=rexBvtzDiLKoSBqK7pf1kTxX9mgvtCbgPMpVjCN+jM/uz1XpHID5lU0hPg4xC/Qedw
+         sXY+/h1YEhniVgqsuRnfNZnb3xqoAtDgrDVVj6WR2cCzWQ6yX1nbP0K1FmFi9NxyCSpG
+         CBDUqtsUYkB++F6iWN7DYk5iH55U94DiOzxGu+R5najPVGM14LbKW4u/CfSYrUaKdEl8
+         ZLp3U8Jq0QwRFUvDlcN8BaaBIAiHpwW3WDlxrnsoawrXl+i7xHCBA1GT86JhL0t1ZAga
+         AgHPwCcnb4whr6HeRDbZ3mvG67F0cPD0R0vlnv1lNbkdkNPxilhfrJYD3vl1U2ghvShY
+         GGXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796294619; x=1796899419;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OATzN3YacwXVdOVH1s0PyJX5yWgwc03ranF2XCyglEs=;
+        b=RgFFbE5+sJ1AEr9+mQGo9hsI9MK47U+G+KoYcb0H3f47pyLgKfeAxxtF8v+TMtDqk/
+         nigsSu0TO9ALkQyocSoINMhtOSNuZBImzshUSu48JGy+o0TlGF1aPI21cOTQjWfG+a4t
+         9xRNLxS2W3c8Rnnj6B4/2Hwwj3hxSsZ7Ic2XSKY5YwBmZq4cfPzbmJmTs0UoVNKXhMFf
+         55FYsAhMSZ3qW7lmS2P35L/4iuUv+je/tjFQHuCWg5JFR6k0JMYse+15sWfeciBvs/um
+         OWOKex3+C5t7L3sNZo+HXUdGiPEaTSg6GMHaL0AHSCLC0VyOY0zkjWPQvmkkQLRKw1v0
+         lcRg==
+X-Forwarded-Encrypted: i=1; AL+hErH7d62n+XB6lGmY6R+dWhWJWAqW1YPBqB5smuON84CiaurEkQe9reikc850y5hE6YKQJUz4cqU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8dBbmsbv+r2ElwduwmhZ8uEjrLBpe3tp8quaEyYVluJwT28P4O
+	midQ3MkAgrMpmTarqFpyPj7hW10pIP5hI5DBUDpBoEWUm9lY4Nw2lEsESZumAIYQgJF3OFEljDL
+	jbSw74zIRJIWA2Jw0o5zOXmbQPmWOjtLKErHmrmmRSbrVFF0B/tkN1sIBwA==
+X-Gm-Gg: AZFdTZdthbQmlBl4yG12Kn9BrII8KYwAg156VvjQsI/d40HAvuawIOfnMktZ2h+pHXi
+	XPcvJNdgbin18iLEQPe9m1jIyUWe59AxE9lfpf9nyypRkZLoXlU1E1PqElsoHok6qTwKkPgi69J
+	AORrFzht6CP2t0YATYPdwO1x00OVY7zAM1MLpmo8Pu9/yCayFYtfyZmljQb7nueSBJF4aWEyCsL
+	KdQDQVM2OahNPMIsfdDRNsUp9e/HzRuF7/wBr1mrmaCUuN+6vXKw6xOkhgSdj39lubcdsv7S3G1
+	tMmisTkTo9bllHQO/7gOp2v1kuV7KIjHGkplvSCzstxV2o+EvwlFGbNtrnJgh+Gw9zQ4FE6mfZR
+	locAM6AlAqzr+kPSyYnDzWLYlxGItmuXLD4AUATQHp3dXW8bFmPU=
+X-Received: by 2002:a05:6000:2f89:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4ae0a0b0809mr75577190f8f.42.1796294618781;
+        Thu, 03 Dec 2026 02:43:38 -0800 (PST)
+X-Received: by 2002:a05:6000:2f89:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4ae0a0b0809mr75577138f8f.42.1796294618245;
+        Thu, 03 Dec 2026 02:43:38 -0800 (PST)
+Received: from sgarzare-redhat ([94.32.63.191])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm79791226f8f.56.2026.12.03.02.43.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:43:36 -0800 (PST)
+Date: Thu, 3 Dec 2026 11:43:29 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Krzysztof =?utf-8?Q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Bobby Eshleman <bobbyeshleman@meta.com>, 
+	Jason Wang <jasowang@redhat.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	virtualization@lists.linux.dev, netdev@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing
+ guest_cid
+Message-ID: <axFG8LeimFx1Zrk9@sgarzare-redhat>
+References: <179627895906.335073.17960904565008606745@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,136 +120,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
-Content-Language: fr
-To: Todd Bert Freed <toddfreed@meta.com>,
- Alexandre Cassen <acassen@corp.free.fr>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
- <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
- Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Wei Wang <weiwan@google.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- Hangbin Liu <hangbin.liu@linux.dev>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
- <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
- <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179627895906.335073.17960904565008606745@gmail.com>
 
-Hi Todd, Alexandre,
+On Thu, Dec 03, 2026 at 06:22:39AM +0000, Krzysztof Woś wrote:
+>vhost_vsock_set_cid() (drivers/vhost/vsock.c:832-867) updates a struct
+>vhost_vsock's guest_cid and re-inserts its embedded struct hlist_node
+>hash into the global 256-bucket RCU hash table vhost_vsock_hash
+>(DEFINE_READ_MOSTLY_HASHTABLE(vhost_vsock_hash, 8), line 46) by calling
+>hash_del_rcu(&vsock->hash) followed immediately by
+>hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) with no
+>intervening synchronize_rcu() grace period.
+>
+>In addition:
+>
+>1. No early return when other == vsock: Re-invoking
+>   VHOST_VSOCK_SET_GUEST_CID with the device's existing CID falls
+>   through to hash_del_rcu() + hash_add_rcu() on the same bucket without
+>   a grace period.
+>2. Unsynchronized plain accesses to vsock->guest_cid:
+>   vhost_vsock_set_cid() performs a plain store (vsock->guest_cid =
+>   guest_cid;, line 862) while vhost_vsock_get() (line 81, under
+>   rcu_read_lock()) and vhost_vsock_handle_tx_kick() (line 575, under
+>   vq->mutex only) perform plain loads without READ_ONCE()/WRITE_ONCE().
+>   (By contrast, vsock->ever_started in the same file already uses
+>   READ_ONCE() at line 311 and WRITE_ONCE() at line 640.)
+>
+>Overwriting vsock->hash.next via hash_add_rcu() before active RCU
+>readers have exited their read-side critical sections violates the core
+>hlist_del_rcu() contract: readers currently positioned on the rehashed
+>node are silently redirected into the destination bucket (or back to the
+>head of the same bucket). As a result, concurrent lockless lookups for
+>unrelated live VMs sharing the same 8-bit hash bucket can falsely return
+>NULL—causing dropped packets (-ENODEV), missed cancel_pkt purges,
+>erroneous ECONNRESET teardown of healthy VMs' sockets in
+>vhost_vsock_reset_orphans(), or repeated/looping traversal within an
+>rcu_read_lock() critical section.
+>
+>Fix summary:
+>
+>- Return 0 immediately when other == vsock (eliminates redundant
+>  same-CID rehash).
+>- Serialize per-device CID updates with vsock->dev.mutex.
+>- When reassigning an already-hashed vsock (vsock->guest_cid != 0):
+>  unlink via hash_del_rcu(), clear vsock->guest_cid to 0 (WRITE_ONCE),
+>  release vhost_vsock_mutex, call synchronize_rcu(), re-check
+>  vsock_find_cid(guest_cid) and (under vhost_vsock_mutex)
+>  vhost_vsock_get(guest_cid, vsock->net) before re-inserting. Clearing
+>  vsock->guest_cid to 0 while unlinked ensures that if the re-check
+>  loses a race (-EADDRINUSE), vhost_vsock_dev_release() will not
+>  double-delete &vsock->hash.
+>- Use READ_ONCE()/WRITE_ONCE() for vsock->guest_cid on lockless
+>  read/write paths.
 
-On 02/12/2026 20:34, Todd Bert Freed wrote:
->> FYI, this series is conflicting with the one from Alexandre:
->>
->> https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
->>
->> Especially in include/uapi/linux/pkt_cls.h.
->>
->> It would be good if you could sync to avoid such conflicts: for the
->> moment, the CI cannot validate both series at the same time. The same
->> conflict is visible in the IPRoute2 patches.
-> 
-> Thanks for the heads-up. I've applied both, and the two series are
-> compatible, and can be applied in either order. All of the conflicts
-> are additive.
-> 
-> Is there some kind of change I can make, that allows both to be
-> exercised in CI? I don't think so, but please let me know if so.
+1 commit for all of those fixes?
 
-Thank you for having checked. The conflict I had was with Alexandre's
-patch 6/11 and your patch 7/12:
+BTW it seems your LLMs are founding the same issue in the last weeks, 
+so, please, before posting a patch, can you check if there are patches 
+fixing the same issue?
 
- https://lore.kernel.org/20261122213200.3207385-7-acassen@corp.free.fr
- https://lore.kernel.org/20261124221758.3230929-8-toddfreed@meta.com
+https://lore.kernel.org/netdev/20261129050514.1278990-1-phind.uet@gmail.com/
+https://lore.kernel.org/netdev/179602872770.13688.17108715679213800277@126.com/
 
-You both adds entries in tcmsg in tc.yaml (which also caused conflicts
-in pkt_cls.h, visible on IPRoute2 side).
+Please test those patches already posted, and comment on them if you 
+think they are not complete.
 
-I understand it is not conflicting in a way that series are not
-compatible, but we still need to respect a certain order for the enum :)
-
-How do you want to solve that? I guess you both don't want to wait and
-are closed to the end? :)
-
-Would it be OK if one sends a new version, and max a week later (or
-earlier if a new version is required -> use pw-bot), the other one sends
-his? That means I will have to update IPRoute2 each time, but that's OK
-if you ping me on time.
-
->> Before sending a new version, please ping me to know what to put in
->> place there.
-> 
-> Will do. There will be a v4 of this series in the next couple of days.
-
-Thanks! But in this case, let's already drop this series from PW to
-reduce the netdev maintainers queue:
-
-pw-bot: cr
-
-Cheers,
-Matt
+Stefano
