@@ -1,83 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309745;
-	b=SVpnwZhdGPCZUPlzIRlW2zsYYrxnwRERq5qVUmGaNbYwTmUUqtaEsmrOy0IEVYjMmUtR
-	 +kWlN1Dz1+AOhOluxbQsxm5M4csHQqa1tp/sVUrNWfUTTuotz+y4+TYFbnsJ+3J5ShMu7
-	 hFXG/27laC5iscp7skoxPOo3nG57pxToTntH/bz1AzHxhWwn4H7xip1Nwv0jNxLLBMJdn
-	 Rv7G+sqMurOkBX1TwRAGlI4bXDn0z0hXQ4y2ct+gX00tiUFViHTonoubDfjC+TO5TdR70
-	 fqGf/p70TUwfyBSzl2GydHXBtMidPA0qpEP1MIFuJOzRFVywTkj0RVUOYdqZx5mDFug==
+	t=1796309763;
+	b=bdTEw3QkE2ki1yWuAxctKEh4gGBcxffnmiWITtGQRXxUNtpWrEG2HqP7RMqVykpplE1A
+	 adVDdIWbuy+LWFSMZJ66C6xBe8YiqcXbjKQ0YZo6K0JlxFCRynvf9/8uAvygJUnf8666Z
+	 hhytrjoML+qvKFCTME3Zq4Mzgvh1t9gneWjhfj7k7D7GFgNtzZfVK1hQ1oKwBh2uMCO6v
+	 2Jx1zzFHOdMkSFFe/jD0CyNoy2+Ns5RbixW1vaK/AdHmZctRe3edqOB1R3CoE64QGS94g
+	 2tEsvGx1NYw1DYcFgFcUsx9gfaddAUr0E+QoGw5brFSXtUB9L7FLbpYNZE1zg94AtyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309745;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=V7SCrIhwujnY2HkOncONxs7M7ohZk3fLlk6xY4QxqXs=;
-	b=WspNr9qcz/QRnvjjglS3vwFKsL5Db0x0QVSy4SdUebsmRlWaG+514IzlnW61cejI93KZ
-	 hvSerzvoSCaxa/xzUzsmvjXJrLWwy76gC2fUg6gSLbSxQ9zkaUJVQwilUjNcOFdWaiLyi
-	 qiYRuyLVuyQ7eoL2HLruGrmEqmEQ8ROdUMh/PYwWf9hMvBRIzrT4TdL71tDy518bSIvZT
-	 Sab1GGj6cP6Uuxtdx8dQ9NxUG1x9k7FQqZzdOZiKfsbokhgzDUG0P1NG/Ft8+6v9iS8bX
-	 dSUw4jqeWmxcjKUZqPfmB4YW+kl+iwk5Y5NvXbuzFL9N7EBaNkUSURX7e+1F/y0+rlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309763;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=osKUO8zG8vucPR4B3MhDwWuZQ/s88+1nt6zU7Karq88=;
+	b=tb8kg8owXYESuUJIiTbTel4RabIKx4qOcROC9pzvAiJ4J2/E1kgOmTjNa3OW+vdZx0Dj
+	 8Uy9HPSoavlxJZGhAZOmUS8O1DAfKptSXDDhzrEHhK9flBds6DcktZZ7Od8fXYtUh1UW8
+	 jwk7PTw7+lmtovjuB6WPKgy7I/7LJjbvG3+BBvUu2/vTuXQz/qC/J3b9mlX7UpZhElM59
+	 d3/Jy/YqynctGqhpjxmUsVRU92vhqk1A1kr5fSJqLC7Ev2Ds0OZcji0M7NFXp4gT4s9GX
+	 WRLb6ndLqEEMWjBX7OWf60Sa20Tn8QYerrquSBiWyVxTW4MELDxHxc7nZJzfwqFD1+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oiO4Wpa6;
-	arc=none smtp.remote-ip=95.215.58.120
-Received: from mta1.migadu.com (out-120.mta1.migadu.com [95.215.58.120])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Z2bW73ru;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FB0606A32D
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:55:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40FB0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8232606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8232606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oiO4Wpa6
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=dBh6ss7iklwS2EJhIWOEtKnA5Hkr2R2LiT8MgTp818I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796309743; v=1; x=1796914543;
- b=oiO4Wpa6cR2EHv2Xuh7kL26eRoiKqxwn0w0dGYn5DD32J6nLweyNtNpeEruIseL5VL3SSBVV
- E8zL2mYMo/TA+PHJf/tVo70YsS52ch6BkSNAhz80SiNmvBtVuqNfFYy1iTL19vQCT1y24rlnHeQ
- XXmStE9Xm5mQgr5H9j5WrVGI=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d411ee7e151e7e23;
-	Thu, 03 Dec 2026 14:55:42 +0000
-X-Mizu-Trace-ID: d411ee7e151e7e23
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:55:06 +0000
-From: Hao Li <hao.li@linux.dev>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org
-Subject: Re: [PATCH slab/for-next v2 08/14] powerpc/mm: specify
- SLAB_MAY_ACCOUNT for pgtable caches
-Message-ID: <axGCrkl53C9R6qxj@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-8-7c680f02a734@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Z2bW73ru
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 2F811C0133F;
+	Thu,  3 Dec 2026 14:56:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B56CF604ED;
+	Thu,  3 Dec 2026 14:56:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BB70E11EA174D;
+	Thu, 03 Dec 2026 15:55:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796309755; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=osKUO8zG8vucPR4B3MhDwWuZQ/s88+1nt6zU7Karq88=;
+	b=Z2bW73rusZX3R2Mz8bnhkqzYHbxkEsk3AauylUHiYJbfMmAn3vFBoKH7telmTtgX1obyDO
+	6Q6tGEIbIFbL0qkInwlqN7+PVqJs0VLArqQ3dIWCyIJoocCe3xxzre/fVVAWBk9nDcqUT7
+	5l1ys/nJ4yX7tKKGfusYasL1nDgcnCoHXcrPvrZ83SdMk56tHQmoothrGTqSUt7H6GwOwS
+	4h4xsf6SMurLLVIHI61JZXKlLWm3FdBLT56VB9lqaxaU1NwEufQf3b/+jOt4unUf3lun9z
+	uAGTBUdLYZ3prk6SSkAR+XIuzv5Ivggb//DeH4xKzjELLSbMKYKgIAo02VvW9Q==
+Message-ID: <65035acd-20a4-46af-bc6d-6cef5b10b5af@bootlin.com>
+Date: Thu, 3 Dec 2026 15:55:50 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -87,33 +62,74 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-8-7c680f02a734@kernel.org>
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next 1/8] dt-bindings: pse-pd: ti,tps23881: Add VDD
+ and VPWR regulator supply
+To: netdev-bot+sashiko@kernel.org
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+References: <20261202-feat_tps23861-v1-1-7d8320369817@bootlin.com>
+ <179630770202.3146.9149495969686010628@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <179630770202.3146.9149495969686010628@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, Nov 25, 2026 at 09:37:09PM +0000, Harry Yoo (Meta) wrote:
-> User page tables are allocated from PGT_CACHE() with
-> pgtable_gfp_flags(), which adds __GFP_ACCOUNT for non-kernel mms.
-> Specify SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
-> __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
-> 
-> Path: copy_process() -> mm_init() -> pgd_alloc()
->   -> kmem_cache_alloc(PGT_CACHE(PGD_INDEX_SIZE),
->                       pgtable_gfp_flags(mm, GFP_KERNEL))
-> 
-> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> ---
->  arch/powerpc/mm/init-common.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
 
-Looks good to me.
-Reviewed-by: Hao Li <hao.li@linux.dev>
+
+On 12/3/26 15:21, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The binding adds a controller-level `vpwr-supply`
+>    (ti,tps23881.yaml lines 36-37).
+> 
+> --
+> 
+> dt-bindings: pse-pd: ti,tps23881: Add VDD and VPWR regulator supply
+> 
+> This adds vdd-supply and vpwr-supply properties to the TPS23881 binding.
+> They describe the 3.3V VDD supply and the 54V VPWR supply of the chip.
+> 
+>> diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+>> index 0b3803f647b7b..6e1438e5eb32a 100644
+>> --- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+>> +++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
+>> @@ -30,6 +30,12 @@ properties:
+>>     reset-gpios:
+>>       maxItems: 1
+>>   
+>> +  vdd-supply:
+>> +    description: Regulator that provides 3.3V VDD power supply.
+>> +
+>> +  vpwr-supply:
+>> +    description: Regulator that provides 54V VPWR power supply.
+> 
+> [Severity: Medium]
+> Will this controller-level vpwr-supply get mixed up with the per-PI
+> vpwr-supply? pse-controller.yaml already defines a property with the same
+> name under pse-pis/pse-pi@N, and those PI nodes are children of this same
+> TPS23881 node.
+
+The VPWR for the PIs and the chip are the same, so IMHO I should keep it 
+like that. I will add some note explaining it in the description.
 
 -- 
-Thanks,
-Hao
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
