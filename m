@@ -1,89 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299894;
-	b=AAjtqFuYiSoxyRI3UpEe5dfxJyoFjNVDcl/gOnBpxRS2bwjfZlfP/ab84lwYllsDAhUx
-	 k23rbiKihXol1EzBc0NvlNnHYhm1gTBiiuci1+046YY0gkxSz2rM8w7eA7ecQUp/4a5Kw
-	 /wbpDVxO4q68WYvZ+KETLJm/D6eZzfQ2FJ4Iq7DaC2QTq+u2Szt4RPSuhGwF8ggdViZnc
-	 8RTg9vTsz4X28CKcdUcqDywTVgjeuu6E6tfQYyIwbKEQkYnkP1fH7RrF0gD4HRjr4xXJ7
-	 AaJO22YHZYdfTNLNiuKtJFGk41AkyAqGAYyzco37BrngGTs8cXey85FDtFbnrGbhNSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299894;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rqNTlWgnFlwy6V+33rih9l4G5zmq2HSfLF1P0gfnQ+g=;
-	b=KHXdsxdTR2+d85F6rCC6+om5NSIlLRHTCLBqziVZfq6H0XRVzP3XVKlysw7w5H8nO+nU
-	 wLrlI/hayYDRqBIZV7LD3D5qqY2GeM0cT+6Bt1dntiPG7LcHY5xaSzOgRPf2oCcZhaUcT
-	 UouE2qV3cDtEkkImZpJQuzTBdwPHd0kivjv09sEnZ++UggMZGdgAwJ1oTRBlbrc0cK3+I
-	 ZsLy0TtOzcG2y3H1jeYp7ig3NnUrwW4TDvLimgXQ9NMw++02U8kWI6dth0su/oQOASTy8
-	 hzOXTzPQZYMIwyDah+wgmfgNwOAwRmSD/O9utFwbetcOIIm261QgZFyzmPKH4W5+zjQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=openvpn.net;
-	spf=pass smtp.mailfrom=openvpn.com;
-	dkim=pass header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=KKBEt7Zp;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796299983;
+	b=IZYudbrrfaqBQcGuRkPEil9+lVXztJMg8dJTKxxjzVA0+U4PqYm6QvAiuTyRA74Tn5pO
+	 Ae9LclyJ9d3Nn12bCeCBGdoNNv1SNOVA0QW9FHIuFpRPdwAVY85y3YpRvf4ZWQCGh6uYm
+	 g9Avehm/XWTL0StFY6+rUBiL7BktQDu3uBg5cXmWmj+KuZPytH4BcIWMucJuKRvdLFuoX
+	 1fuEvqrTvrKM043t3QR3HjZV2yCIvRxiEu+KllI+bXUOkbeAisqm2coVJQmkDDaDuR1dE
+	 JUG2C04XEL2CYur1fS0Df0lA4y9sN3O15ej/4fF3gP17bRqP/1ec6D4c2+fHBH5oHQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299983;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fz9KSscSF7GLJ2zaIKpbrKNWpe4FsnbfaGKcTPZI1hI=;
+	b=wyX4nSBoFS9l6e569xMwhWojmW3TNBUN7FkE84cwAJrCuy0BsXrwKR/iy6W/rwT93Iaj
+	 X9+dkX8teAjRXEgnyjnz0SWkWUy8BuSBrpb2M/pBgUBCXwCkWW20Ym7b99ZesZCvZkfMu
+	 H9jf0/8duy3UpJRmKu+2dYTxDdt8q1GS0QljyIpla3W2n20QCBNYnNP3vNCjymaoiVa3M
+	 1Ms1c+5AySr2EvqIB20hiAZed8/GTlkahi5GrRCY/schm29yPaCqfFUj0w6yJiay03A9J
+	 46tmRR00VaeNAp5wC69KvBlrtxcFvJ46Oho/vzRVhnSil+DyLoVCl9D3lrkdJeD+W7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amperfied.com;
+	spf=pass smtp.mailfrom=amperfied.com;
+	dkim=pass header.d=HDMnet.onmicrosoft.com header.i=@HDMnet.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-HDMnet-onmicrosoft-com header.b=TwYTzkLN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.112
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11022112.outbound.protection.outlook.com [52.101.66.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C86606A32F
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 12:11:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95C86606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvpn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvpn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D885F606A6BC;
+	Thu,  3 Dec 2026 12:12:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D885F606A6BC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amperfied.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amperfied.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=KKBEt7Zp
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a358881793so7659472f8f.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 04:11:33 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=HDMnet.onmicrosoft.com header.i=@HDMnet.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-HDMnet-onmicrosoft-com header.b=TwYTzkLN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DqPNeElQ+Y6ENSLQsGl+rYWshlK93RgxG5IV23fiLlXNZfIkysHxvX4spH62wmEFzpMBiwjGcNlLtCsHXQL95BJUwIU9dEcAdwhhLYAZnvjjDmd8mHzj1TiRs0Sr0UTvmKb2GywA4+4Z2GKzc1puJrec0RP+0BnzyCi7vZ+uCK/7vEp1SEUPULvGdoTZw/P3qnmsgwpRe7T3Rmh6iSB2FAxBmBGRFcPwX1D0NWpCslHHAfEcreYM/EenmhGTcT63PGj6wjYs602EXfKvKkmO8bdTP/zRe5Lt7uXRudON3f6wAwLZzRdOixNVUQtm2Qy8v05BclwLFCfc5Fb4ghwY2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fz9KSscSF7GLJ2zaIKpbrKNWpe4FsnbfaGKcTPZI1hI=;
+ b=Kx6ObnyYR/9nVLfaNmAs28Xv3Y1n4jQvo2vXiiGDyGZ5B1mUrE+RDUkYXpb/LmC34Tjkkzhswik4IOnN8L+nrZWZAt5hcoOttbwIE+YFb40M0PGKamY4+9mjTpZAYAFKhedP+CAcHxtCSN3cu2wlrx9jYIoWyNiRTCWl2YYPPhqh6ZSikr3F8CEuCPsgWrr2mug8g3bgLL8mwn/iFeuyCclJ5BwcgxqasSjY7FSUyF0WRM0K79T98kl8ZXzIemMbf9T63Qh7+3I+ZkewCbWE40+E7aCqiiKZN094PO0a1WgHmOpjDkGcfPj/alvu4S5+3AJnKdn0PpSh0WepMybU5A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amperfied.com; dmarc=pass action=none
+ header.from=amperfied.com; dkim=pass header.d=amperfied.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openvpn.net; s=google; t=1796299892; x=1796904692; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rqNTlWgnFlwy6V+33rih9l4G5zmq2HSfLF1P0gfnQ+g=;
-        b=KKBEt7ZpN14vqyL/vwZM6KyJnWpdUqksoFgPuKZ0Bkn1Tqd0BcIwQyvYw+688VhnuD
-         xdKgKENmokxnaPHrS78bdlNA6QOaHJ28Jz1OJ20GT93tPgeUU3sGMUKBnwZgCSeKXU/m
-         OgSO3geBa/zSqT24eFL3+/cU988lb+evRAwJHYaRpMX4VDPRz6INfFcEQebm0jLUkSn9
-         +3QQNVi5wjNbC98t2zYqb1REI9GtNyJPjGth8Vk7ksyHow7/JYnwFS2E79ScqzwVol8s
-         4r+UZvUyXbwsR9fd6Q9aMLDrGYb90XvgMZQKAk8Wcm/3peumHZZbDllIep5pjeuVRt/P
-         hxuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299892; x=1796904692;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rqNTlWgnFlwy6V+33rih9l4G5zmq2HSfLF1P0gfnQ+g=;
-        b=cTb2ofcKW+MCt3gZZtD3iouMvDq8gM6cyRaZX8KedFgJtlO4F+5nROyAjsfzZt1R0P
-         NGsJWyjZdzlcuWvmHBuNeE6G6w5vWFKuBaxcvXV/QLFUF2dXHbFwe1/JiPHs3ioREYfY
-         j9Y76uA56SAmItO17OXJ/S/yn7MG1r9ELeas0nxcG2O+ozlNk+EK9lx9U6F/lifEPyyD
-         giqsQT3qRTyIYuGjvVow8rIOES3v4iv+MK4LhzVXlCdigvjKYLc+5sFbWd7arCjnTVs9
-         KAQS+TIrOVxbxUMXnPo1paIcOn/qadPY0+xnKc9ia54ItC5CP95/323P58wYjYBmwllx
-         DxFA==
-X-Forwarded-Encrypted: i=1; AL+hErGZyKBzXxfljT1qoKnfp0jTYak8UL7lUHyMp9VgE7vSiZQIeTCF7YwuHnS5Bt2RgkPyVr3A1Sk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9t7AELPPw5PJiQM/Ma2cRprpgQKS01W7nFC5H52s79jqYQRZTQ
-	IhL6GU0it/ytDn9/au4iTXx38VvHgRCd9bGBTiQovG/VWed8fIUFFbyhAcRXufZcHKtwYzNNOEm
-	6PHU9qE7GmcANz0gZnRqbCwb+cb+Cayzw8YUXZmyx1POp+6x05qE=
-X-Gm-Gg: AZFdTZd49K/pAXvb+DCRLctrO9zm1UPRdDl6LSTSUCC09u0y9JAJeld7SisGNux9GjE
-	Rk8y9nkjBMVTH/10vbyeI9umhREhxFXycj6uWAKkGh7h2KiGdISY+aPYmS57V3MaQcLddcS/4I6
-	FIBXfkwWFP+Q5PrvQr0koV2nB7n6cDXjEcHXw9xN/sh5ECxh59H/pqxPi6riMxaclUH39Dg/nLd
-	Y2aDXORC14wbFFbLuibOzEWaj6U4F4/OI+m3egJvNW5k58GtORgqsabzJUk8ytUY8sQL8QOndhK
-	DC4M4PVdabGGx3AC2rA6sf/nMjbZjEWBaOgGpAxVX8hFYwfgdAYnxVKkjhYkFUICc7HnG4sFnn4
-	KI7ErepgW2Ma8g29/Afiv9kVAuwHo/BOE+XVg9Nt58Zt5LwX7wShAf8PNdTUxcNRGSGGthlMyDj
-	tXx7pbPcNE2NKVAlKPqcHw0ZjNBvgLcnKgPS2PFNRHPhIE8JA1UIT8vxsrCYLCa4bnrA32BrQcu
-	WCVB0Y2X44nwcJt77w1MC4fZcS84Pyh3zTwsCP27YQ6yMF8WgJYnFKwv9N5paXE4L8wWdKYO+Ps
-	zNKCOpO4Ee9GQyOsVl5Z062UcNm+fs0pWdLQC8ZzYf84EL742TX2qou1EBXen00=
-X-Received: by 2002:a05:6000:4a14:b0:49d:7e8c:e89c with SMTP id ffacd0b85a97d-4abb6a26cfbmr80384649f8f.42.1796299891906;
-        Thu, 03 Dec 2026 04:11:31 -0800 (PST)
-Received: from ?IPV6:2001:67c:2fbc:1:f04a:8d4:7500:8584? ([2001:67c:2fbc:1:f04a:8d4:7500:8584])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf6804sm83836366f8f.10.2026.12.03.04.11.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 04:11:31 -0800 (PST)
-Message-ID: <724fe803-c093-49b6-b385-5b02b7b5daac@openvpn.net>
-Date: Thu, 3 Dec 2026 13:11:30 +0100
+ d=HDMnet.onmicrosoft.com; s=selector2-HDMnet-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fz9KSscSF7GLJ2zaIKpbrKNWpe4FsnbfaGKcTPZI1hI=;
+ b=TwYTzkLNulHbVKoPgh+NZV03X2aYF3UQ1+Q1W5CaMuM6SMHdCecDnGm+Nlx3YIAiPSCIosvh6IIk/u7uIXA0YQ7CYFz3q4popMQmjlm32/wGKGBG6hQuV5yt9TclM8T6R7Omj7gYZNjUNF3jEk6gWBBcZW+vmqRJwWwei42yWc8=
+Received: from AMZPR05MB226513.eurprd05.prod.outlook.com
+ (2603:10a6:20b:7c2::22) by AM9PR05MB7699.eurprd05.prod.outlook.com
+ (2603:10a6:20b:2d2::23) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 12:12:54 +0000
+Received: from AMZPR05MB226513.eurprd05.prod.outlook.com
+ ([fe80::fe73:350a:5eb5:8281]) by AMZPR05MB226513.eurprd05.prod.outlook.com
+ ([fe80::fe73:350a:5eb5:8281%7]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 12:12:53 +0000
+From: "Janocha, Manuel" <Manuel.Janocha@amperfied.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "s-vadapalli@ti.com" <s-vadapalli@ti.com>, "rogerq@kernel.org"
+	<rogerq@kernel.org>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "vigneshr@ti.com" <vigneshr@ti.com>,
+	"linux-omap@vger.kernel.org" <linux-omap@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "kuniyu@google.com"
+	<kuniyu@google.com>
+Subject: Re: [PATCH net v3 4/4] net: ethernet: ti: cpsw_ale: verify ALE table
+ reads
+Thread-Topic: [PATCH net v3 4/4] net: ethernet: ti: cpsw_ale: verify ALE table
+ reads
+Thread-Index: AQHdgkgQA8YgZFnqYE2hqUaVoD1KzrdLJZAAgAAVHSA=
+Date: Thu, 3 Dec 2026 12:12:53 +0000
+Message-ID:
+ <AMZPR05MB226513279C8DC17AC3D494222B804B2@AMZPR05MB226513.eurprd05.prod.outlook.com>
+References: <20261202-cpsw-ale-lock-v3-4-b40dc361d6b9@amperfied.com>
+ <179629543898.3146.12845633090160671237@kernel.org>
+In-Reply-To: <179629543898.3146.12845633090160671237@kernel.org>
+Accept-Language: de-DE, en-US
+Content-Language: de-DE
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amperfied.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AMZPR05MB226513:EE_|AM9PR05MB7699:EE_
+x-ms-office365-filtering-correlation-id: 059ac5b0-0dca-4817-42a2-08df5136c227
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|5023799004|4143699003|6133799003|22082099003|18002099003|10067099003|56012099006|261022113327099003|261022115727099003|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261021135927099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|38070700021;
+x-microsoft-antispam-message-info:
+ ZxTVNBNz5FdL5L7rsFdvLtPB1KnVXVJWBqQqadE34OGjbdLJCohi3sqq8NwmemCT8F2GPHkuK3bbwORMhVjtiOqsxNdfxRFbLmvpcld4M9/0wbPusVtEV33a6deUUP76AApFCBy7b58zoLKF8pkgyDkbCOzraMvoMobhL8+3DpUDFuAPFIBl75pmbvLShkTixQWBldx6qXAwH0cMtTUV7d2eM9daTAm5uE90EfOtb+6y3Jy+LPD4IBKBtw5p9Jalr/JBM+jnht7qFRD5IjJgN+3tuyVGukJo/vfQ+e6VTsxpp9DWxGXhGRO5CQqGE3h238vW7/kD8udr4ZSvgk8NAiB2l+Teq06jctCdn2biccasbM2oldA7ag5fkhTj/4+3QSv3uPLBp751775FxFm+FtTxfsBkksyNszVviFO3G15kvUvuqIY+s1+IgymN2RaUhFVVKUFqvyUoc7xIQiZOZy5YLig6CgCgCgavFOC/jsnmWv8qFGiNH5b/Yfd7LapMjTuxJrsOgoSpRCrVq/X8rYT7haegIkr1ykslsMCtwtPVkP2YVmhUXBbIgAcenm4jxxGuF+MgMGNzTJbP5Yh+PO+XUnfIJAg9nAZ2CXlEuTjplSQs+OzJiaXbg/PxZrqGXvucKRkbmUTpZjAXvCvGCoCRZ3CjgcVePIVBg4fOv5P9oI0OYD8k16vOnSDkwg+TgNOAA/JfF97bxgoIEvYV9Lfp28cwActMW2pePwgya4k=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMZPR05MB226513.eurprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(5023799004)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261022113327099003)(261022115727099003)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021135927099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?J8XU+k82k1IspomaMHP3Y0GqVGkRpyyeiGjACIeS9nDng8PqSj7/+eTtZCdr?=
+ =?us-ascii?Q?QFxHh/EGNPdjQXwh9GQlFg0IeLtaQnJTVLLcaapzreVORJTWGgI02/XA+wgn?=
+ =?us-ascii?Q?4PkXweuoC5v4+lgU/Lap6hGZclMDqa0E726wn8NaIeS8hnEkjb5oPAX59u15?=
+ =?us-ascii?Q?50lnppNtVXffDyS6kbl88w2ePqpF3VZIZzyViaArZ+mtTDpOVXKmGwDYgY3k?=
+ =?us-ascii?Q?FF4Za9cZdehX7WE1Sn74Yat1HXcrUIjqv4OHSetdHwQs/kIlkHxMUxTixmrr?=
+ =?us-ascii?Q?5dNiAf536j5XI4tzFcD2/gtjzZCprkZ+jvBqckRkCBmeJevzyNzgrK2fNM8W?=
+ =?us-ascii?Q?cBqnzk28JMbeiSC1e143L2OW1dLoKybSnHDTHm8cEZ0OZg6S6vHoo2BHiCLS?=
+ =?us-ascii?Q?8q5Ng7GH92R+rdQSN3+BW9JSN8+WykouTsBUGL2FwodTSDYP5Lme0S3QPR87?=
+ =?us-ascii?Q?ymeJSUll/sdZ0UuyEo2ihBqnY+kw3faJE2Xjicy9OLQZQWgH8iaId0t0Lqev?=
+ =?us-ascii?Q?Z6QrVhk15p4zfQL/ql/AF7h2TakASohSiuEGu9Acoy/TbhifZI7ktM41UxFF?=
+ =?us-ascii?Q?yB4imZBw5fBNJIuE2tWiEcszpREllmaux7wLnOeY/p3vgnML4U78s86T/Ob/?=
+ =?us-ascii?Q?2SJGyHEz4yFWbDzaAIfNDfPLWSrbKha9ZueIomAaN2aZfNRYbsTpBZ2cOfWs?=
+ =?us-ascii?Q?A41TRJu/DdHWwLLEiLxpKPxQiBjQWUMpGs4Y23pyXv6Wl02ALlm9jKye+sp6?=
+ =?us-ascii?Q?d2+yoRiJFULqqm/ZQLpf/ala/csOFQTxf6+IEvrJuveVJAfdDr8enYR72oLE?=
+ =?us-ascii?Q?dhHjdSj6cPgeRJoNozPL/UAtEqev+UZljyWozAnO7saziFdB665Vl0eSgP2E?=
+ =?us-ascii?Q?44kxnPGiY+Q45XkneneUdux90XhScQhPHSoACxF2jZNDXcJyfbj/YcQLzgbN?=
+ =?us-ascii?Q?pVfoPdTQmg1d9kRIyEs9wpOQhZ49GPEycsWhOKYIKmPwSEF5z5ymshtiSMYz?=
+ =?us-ascii?Q?sBpcz3hyTj19HqHtgz3EdIC4KMnGbG6vOwiDr4Skf91u9PWlLho2jkGWbQ38?=
+ =?us-ascii?Q?+Wy/atP2KvvZRXY555foYZj+ceCOsjdZsec2s7YFUSP69NvkPBUvJcI2yjYb?=
+ =?us-ascii?Q?2felHZdwE67RG2SP8y49748W5/jFC6y8CTf/7ytcBKLdDL01fKZcYyZPrTvG?=
+ =?us-ascii?Q?XB9uWsTHTKLjxsoypQAnRV+KSfaqLdQOmsQ2Rjq0KeDlr6VaQmK4dMC47EuM?=
+ =?us-ascii?Q?3JdVjJqjAOAKTcHV9MwBeBPnVZ4TL01YI9zKAKWjooIbkfO1vF3Eqe4h7sLm?=
+ =?us-ascii?Q?1btlWFYfiCyd2dxQwfNn8YrAKm7NI1qv9iqvlLnEiS74DwQ9pO1VH8qLqR8D?=
+ =?us-ascii?Q?GnUXiqB2oH4a5PfOqQL29+QArT75a8PdMFLwvoJDUSYfjMpqMfW4rhnhdHHi?=
+ =?us-ascii?Q?vW9sadmQZ4FQFBxkFCWVMh1knDoMB+FhyNCzOVEzHNk3ku2fPGpTcwgVwfXt?=
+ =?us-ascii?Q?Eu81YrETIEMKUic4f38m/0DvM6kCezQlse2yLc6VbvjnLTCCwfPKdEMbN7Ai?=
+ =?us-ascii?Q?nnkWyCThPN+m8HR6g/8BJiD0x2CXrJK/xZXxLZSChaL97I7pf9OHNgi52sNw?=
+ =?us-ascii?Q?b+I85dX06Z94M2NZ5hqr3P5WW8HP2TURt1jIDYt2l+8OJ41Q7jCbG9jrn0YO?=
+ =?us-ascii?Q?q7ZOzE/86eo3Xn4xcCRdfmUG1vvQXKEyd3gbsphI07QWbvQEUnywCGuajqQH?=
+ =?us-ascii?Q?K0e67hwubNnaZuy8K4oWZDwEG0MvuiM=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -93,79 +152,72 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 0/7] pull request: fixes for ovpn 2026-11-24
-To: Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-Cc: Sabrina Dubroca <sd@queasysnail.net>, Ralf Lici <ralf@mandelbit.com>,
- Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>
-References: <20261125002239.1191542-1-antonio@openvpn.net>
- <187600f7-06dc-41b8-94e2-62b06ce2c528@redhat.com>
-Content-Language: en-US
-From: Antonio Quartulli <antonio@openvpn.net>
-Autocrypt: addr=antonio@openvpn.net; keydata=
- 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
- ifS0+hzvnPVD9wXa9kdjO+0H
-Organization: OpenVPN Inc.
-In-Reply-To: <187600f7-06dc-41b8-94e2-62b06ce2c528@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: amperfied.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AMZPR05MB226513.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 059ac5b0-0dca-4817-42a2-08df5136c227
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 12:12:53.7169
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 1ecae040-8cfa-4ec7-b64e-d74102821989
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ZHsNzlk1GXZiUTMRWv7Jf/6GlHwUCOaLco43xRmEpdwIYtsrVG2gSsnJXzZZZOSyfhU+ViHolnNPWcC2DcbWXzoW46CtYUEbFOlUDsJQTrs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR05MB7699
 
-Hi Paolo,
+> When this returns -EIO, what happens to the data left behind for
+> cpsw_ale_dump()?
+[...]
+> Suppose the give-up path hits the index of the untagged VLAN during
+> suspend. Could resume then free or replace that entry, which is the
+> failure this patch is meant to prevent?
 
-On 03/12/2026 12:19, Paolo Abeni wrote:
-> Patch 1, 5, 6 and 7 are not net-next material at this point of the cycle
-> (likely regardless of the specific RC number): low impact 'broken since
-> day-1' changes are targeting net-next (with no CC stable).
+Yes. In v4 cpsw_ale_dump() returns -EIO if an entry could not be
+verified, and am65_cpsw_nuss_suspend() returns that error before it
+stops anything, so cpsw_ale_restore() never writes an unverified entry
+back. The ethtool register dumps ignore the return value.
 
-Thanks for explaining the policy a bit better.
-We have more fixes in the pipe and I was wondering what to do with them 
-- but I see they will mostly all target net-next at this point.
+> Before this patch, cpsw_ale_add_ucast() could only fail with -ENOMEM,
+> and cpsw_ale_del_ucast() only with -ENOENT. Are the callers ready for
+> the new -EIO, which means nothing was written to hardware?
 
-> 
-> Even patch 3 is borderline at this point due to it's size. Any change of
-> a smaller fix for net only to be reworked later in net-next?
+Not all of them. -EIO only comes after four read pairs that did not
+match. Without this patch the same misread goes unnoticed and the add
+or delete works on wrong data, which is the corruption this series
+fixes. With it the hardware entry stays as it is and a ratelimited
+warning names the index. I would rather not grow this fix into the am65
+callers. The give-up path was not hit on hardware (about 309000
+multicast joins with v3).
 
-We'll have a look. Then I'll respin the PR with 2, 4 and possibly 3, if 
-we manage to get a slimmer version out of it.
+> Could this leave stale VLAN, unicast or multicast entries forwarding
+> traffic for state the stack considers removed?
 
-Thanks,
+In the give-up case, yes. The alternative is to write back an entry
+built from data that could not be verified, which can overwrite the
+entry with the contents of another index. That is the failure seen on
+hardware, so leaving the entry alone is the smaller harm.
 
+> Is the "am64-cpswxg" ALE dev_id actually limited to AM64/AM62x?
 
--- 
-Antonio Quartulli
-OpenVPN Inc.
+No, thanks for catching it. am65-cpsw-nuss also uses it for J7200,
+J721E, J784S4 and J722S. The v4 changelog says so. I keep the flag for
+all of them: a verified read returns the same data as before and only
+costs the extra register accesses. It was tested on AM625 only.
 
+> Could the free-slot path get an extra check, since that is where a
+> false FREE does damage?
+
+The changelog names this limit. In testing the two reads of a failing
+pair always differed, so v4 leaves it at that.
+
+> After a flush or an allmulti change, can the ALE keep forwarding
+> multicast to a port the stack removed, or keep withholding flooding
+> the stack enabled, until the next rx_mode change?
+
+Yes, in the give-up case, for the same reason as above.
+
+The nits on patches 1 and 2 are addressed in v4 as well: patch 1 names
+the patch that depends on it and carries its Fixes tag, and the lock
+comment in patch 2 says that only the writers of p0_untag_vid_mask are
+serialized.
+
+pw-bot: cr
