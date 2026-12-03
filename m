@@ -1,116 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297828;
-	b=3BIo9/DL1EaHX6+wrQqCmO9MO++tx8ssX3WagJ46jafRIIs46KfbjWnuiNMT35tookwv
-	 FomkVvMdMEgwoG64FU2nHEdChoc+zRyTkekWl4f7IiaMrUsmzKeOIMCqwIcTurKefMmOw
-	 tOKD5yMyd8Cw8gjbNHbJFSOV3bB4OzR7PYRUitUBHaQ8qWkKCpNPozb1931O8Yvs51GV4
-	 iarkNf6dH3y4iZd6uFpvmQlimNpu6dNw0RaRd9ieaacIvq73ysttQ44dq5czCpxj1Yzx+
-	 wi/RfWZ9Fg+A7bzFvF/r5oBtjGQ2ucqzYxNKttMoa9Tmi8x1tzdnQOzXIDkWH4l3w+A==
+	t=1796297865;
+	b=MFart0tBtyOkZskiWw8grhyE1YlvCSF4tdmuYF1EdEokGQPhZIrmKp8DgMXJJOiT1kej
+	 FC/t0f6gn+Rzw/do+nmyKfqW66A3QR78rVWYDlGoitM7+bJ4+LQl340vTh9al7n3Kx6je
+	 MhZ5RAAj3qIJQ4r3BVwqnAHmKMjqvMKTkBJ368deq0lFOMp3DenQO74K9MjZlaY4KtsRl
+	 slLqkSoORrZatwiiermNUUrP0ZuKlQvRmSv8THJNHG2qqCWrDokHKsMP0ZeETdE4Ax36Q
+	 6h1t5Bi6XyHuhTONURgUUAGndEeANBYFVDXjdtQXsgVvFbC7qEFtMgYbuYC1q6JK6lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297828;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-	b=iyoGvWWaGvxp7eO2ufyrVdIKEJXqRyj49XPPCa9vlWY0qGL7n9zF8FUwvWHPVAlm5ifL
-	 hG3hm00H42KJctcUFE8xVCTG/7D8/2StZcm8v1b/s/9lzJtDthF1LkF8nJzIZZgLXM3Wd
-	 rXgkHj+OLZxfdbDnByc5+/6iSW4TCXmH9KZPiIqMRUbAF9OpNEdGCdlxYLwD75jbY4lEL
-	 0bwdI6T79Zd5FogOVY1rPwTIoqkl9W6zl2lnIvpS2UzImX0UBiJ+RBgipNj7/tkPjTJM+
-	 zYdKlS40Pn/AV0zonTrG8kEErqBWDtDqCHFcL3K9eoorrn698ziOYmL0opxMudEqWiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297865;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=V6v8x6WkLtAai8dLOABKbwH/UjNAHHCTWQK4btgSVuc=;
+	b=ka+/vrF9m2p3iNZmIfqVTnwO8LK9+v50PMGbdeVgnHqgTbHMCd2w3o0aAKKPj6ceg0Ko
+	 +GJQA9vT/m0G+GFBdlMZ5sHh0y3iVXmuMeoWfqjYThDKsHJ/OxiMSPCJOW2+3Fw8m6ceS
+	 0p3S/ztDjSgLJt5Hyr5mbmbMRc+Tcam8/hl7ohvC/q2sFSKG8fE65bcR48pj6zTGabtIn
+	 na1/BckWg889VgjpwhRZb3am8FQh2eOliyMM4Ze5arG2p61AvOrdXx6C+vho4/1a3vUa4
+	 WsGp+/9puwR1aLml0+IDs5Wo4l45nuQk1m0A8Y4kQlVaxJitIdjwtNYzlGjtEtBVSmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTh08kdd;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SZHW0gMF;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Rf5Rmm1L;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18AB8606A32F
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 11:37:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18AB8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC997606A322;
+	Thu,  3 Dec 2026 11:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC997606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTh08kdd;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SZHW0gMF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796297827;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-	b=RTh08kddMvRlvhX31hsUvy4WlwNxGzwZR8s6u71+KDJU2uY0dk8ONdVXoFIJEj5U9oOwnM
-	7ScP9T/Q2Yr6RfrfCBOvebFcZ4QMafZz2lYvFEuIvOFVd/hJJuD9eBXQKhOD7mLKuGxVeJ
-	COQgVj1yNGO2wOiHksiflmBjdEnvfFA=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-584-2Yg4-53KMbeJD7LldCATAQ-1; Thu, 3 Dec 2026 11:37:05 +0000
-X-MC-Unique: 2Yg4-53KMbeJD7LldCATAQ-1
-X-Mimecast-MFC-AGG-ID: 2Yg4-53KMbeJD7LldCATAQ_1796297824
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb6bbc025aso110003925e9.3
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 03:37:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796297824; x=1796902624; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-        b=SZHW0gMFSgw7TrjR/jbUALryKGNFuLcH1gafVqChzsRoS032GTr6qaTzlLkbhSQQDZ
-         5Ed7m1lYWd6EzrMo2kQcoA2od3+45vhsA2OeyfYjl6wFknv6w1OLbMhRvjuI4xrmNfSD
-         wrkl/U7/JZvH4jbO3h6BQ9Yq8ueHNR+rb42BLOAFiORf0ckUdJweY//rFbNYxjBa0Mtd
-         aggt5oCz21RrraUxz4Vu1s7qFk0CjW9jMfN0ndjb7v8dgx5CFKr/xefbR5xFcVOXflCc
-         K5yypjwxcEj3A4ACqceMPBK4AgzZEbyWHQQVEzVAvVNmsHq7OUbAmgZ6FIxXZ0vvfc1j
-         OQ7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796297824; x=1796902624;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-        b=bDYTC3whIb0qjzeMJl4DVxUT5j7QtNXUBI5EwjRUILZfa/PswYoCxAk/759IFcbl+j
-         N8A1SdvQB4Z8sfwf0jjbzILL3AuW0PIJ0x/KSWcJmEjtv2ssl/7uAbFQDV2ZROjYqYMT
-         WPr0xShzzydAiJ5o1QVNW5AAO5Y5I7mjdD/9GaTaHEobx0NX0n0241Glbt4X9tU+VeYT
-         CKO3eTvaWof4rkC6zT2v+1hB8bi2zpqGexpkU0nymrow7CAB/f7M4prAeHHNerrHlYlX
-         1gBJcUIN58hSNaNiCgPl5BgJJIdXiN2HKFqwCq7rKi99D3ztrWjqUsK3bFIjaqKgQATX
-         4mVA==
-X-Forwarded-Encrypted: i=1; AL+hErF63JE28F/2eM9wzNJbUdT5uwNKVs2xmngKA9kVo3RneVGdi4mixUNccxqRNB36/dvkK4/aFVk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8t2Cf3mxvCSxA7v+OJ3JnkQo1Z+b/d9pu50Gd2iTLHtqFmaENj
-	L8Ok52ht+xUlb5Ws8uebxQnTweWHA+7U967y8y3J47WVGGMvGzC2iC9kG8pg5DPjmv9wTihJEjc
-	cN0SipDX7PcNVEBGZd/u58JMVm1nb7sQSKjSehfUGFv19EnC/sbhfAOvn2Q==
-X-Gm-Gg: AZFdTZcix6Igi+hZ495GZfoOHJdHSGMSyAcRvJa8XAkARBxNU3pd7vqMGuPMwQ+pova
-	jk+YENagns7XNjYD/LgBF3pMppVWqNCDvQybUqchajjRcurhi0AVqKirMZu1Uz2fkkEmrjr0AkQ
-	AWguvGfo3DinSyPWSoHJSHkRQR0GMKLi0tE3iAIHgJsulfFIV2dGQxS7TO4BaGB7aAGVUUt3/AS
-	MjMs8cigwGNgOYavWzxMBg8uIMvkqXAe8Zius5MtA++ig1wSuPV2hWP1jmkHb09mlLj+onjh5xo
-	ulqtetVY8V4zSJSaZ/k1lQatTeQn8LUzRZyDUvxGfzb9TepIEXKAXLqHPewMab98BPiqoDI49TS
-	C8RdpMrptZDWIQDuV5kVbCQ1ABeRe8S1iabcPY66BgQ==
-X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859510f8f.23.1796297824049;
-        Thu, 03 Dec 2026 03:37:04 -0800 (PST)
-X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859464f8f.23.1796297823555;
-        Thu, 03 Dec 2026 03:37:03 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b33a596f9csm49534321f8f.12.2026.12.03.03.37.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:37:02 -0800 (PST)
-Date: Thu, 3 Dec 2026 06:37:00 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Dongli Zhang <dongli.zhang@oracle.com>
-Cc: fadouse@pm.me, Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
-	Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
-Message-ID: <20261203063642-mutt-send-email-mst@kernel.org>
-References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me>
- <20261203035348-mutt-send-email-mst@kernel.org>
- <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Rf5Rmm1L
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 85E054E41851;
+	Thu,  3 Dec 2026 11:37:43 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5B590604ED;
+	Thu,  3 Dec 2026 11:37:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 53D1F11EA1866;
+	Thu, 03 Dec 2026 12:37:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796297862; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=V6v8x6WkLtAai8dLOABKbwH/UjNAHHCTWQK4btgSVuc=;
+	b=Rf5Rmm1LVYqcSc2EzedQCYzOAzCk1Z3/NY/aKSgIgenh478/j2lsp2QAwMkd9/mp+qEsCx
+	aFnadmKBJ0yQ7Bbw3NODcnkwMyd8+xwqFfC+ZuV9g1Hj/9bfQYhjtHQthP7nyu89rgF0+x
+	1TFR4XN2geFz0UNVUKc0wrpetkFTU4ONRPZlADoYxzwSbXz3EUsXItBlE5OvVfxUOvq7LG
+	TtpPC3eA663Ngenwl6eQKqMAPKdqnJEFS6UBexmD1J39ZIqoLrJegQJpwunyLItFyUJdrD
+	nJ4v2FKXUMyQw8A3arZQRQXO8WvvcdJvacCSsj/LZb9/BXpCwsQIBIDk2o/G5Q==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Stefan Schmidt <stefan@datenfreihafen.org>
+Cc: davem@davemloft.net,  kuba@kernel.org,  pabeni@redhat.com,
+  linux-wpan@vger.kernel.org,  alex.aring@gmail.com,
+  netdev@vger.kernel.org
+Subject: Re: [PATCH] MAINTAINERS: Stepping down from ieee802154 core and
+ drivers
+In-Reply-To: <20261203112009.307728-1-stefan@datenfreihafen.org> (Stefan
+	Schmidt's message of "Thu, 3 Dec 2026 12:20:09 +0100")
+References: <20261203112009.307728-1-stefan@datenfreihafen.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 03 Dec 2026 12:37:40 +0100
+Message-ID: <87fqweiohn.fsf@bootlin.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -120,24 +73,25 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 03, 2026 at 12:59:58AM -0800, Dongli Zhang wrote:
-> > vhost: reject used ring batches larger than the ring
-> > 
-> > 
-> > is in stable now, and seems to be the most comprehensive way to address
-> > this class of issues.
-> > 
-> You meant mainline tree instead of stable?
-> 
-> Thank you very much!
-> 
-> Dongli Zhang
+On 03/12/2026 at 12:20:09 +01, Stefan Schmidt <stefan@datenfreihafen.org> w=
+rote:
 
-No, I mean stable.
+> It has been a long, interesting and rewarding journey. Time to hand
+> over.
+> ieee802254 will still be maintained by Miquel and Alex. Drivers will
+> switch over to orphaned, but patches send for them should still be
+> picked up from the mailing list.
+>
+> Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 
--- 
-MST
+Thanks a lot Stefan. I'm sad to see you leave, it was a pleasure to
+cooperate with you.
+
+Acked-by: Miquel Raynal <miquel.raynal@bootlin.com>
+
+Cheers,
+Miqu=C3=A8l
