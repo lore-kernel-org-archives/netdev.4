@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269090;
-	b=fg0BNdBnvbPy6ceb5lJErzfWjy7UuhG3sJkmp4/6Z7rDlPuUpMCvYWVmRng0KCXjFZl6
-	 KZludt/fxDL6eaa5ZOiM38VlgWnTlrchWMT+5adNDn/B8QdFpyHi9btqKansqA83fIlsW
-	 gxJ6cV47Doi9Rtf2e5yzahwW3Q1WoXgj5Z0iIQNRfPapei6sv9yYtkRYVUzMpyE0AS+7d
-	 0q57ej+tLKQqqr1IpibaIvbMiMvGeCCemXaEuLAZLmAOafCzbq465tjggjClCU6IsAbAq
-	 ZIksb9AeDMQYmCp5VrzfdfozUkFWouTpdY2npz6Zjnb9Z5DHBRwFodk3PLq0xYMlSnQ==
+	t=1796269094;
+	b=3CnRPbMeDtG+TtOJJPTPYXCAu19rPgG82plMS/K3KmxOx9JTvQ22FR9KG4gKKTIlgkLi
+	 Bqu+s9xRgTlhaGGa9oe1iv68ZW22d+B92m8tswFm98b2nsqPXKxe/2bYeyTyVNRiMXMyM
+	 4BhkzdXbhZVi/o/MEDJdOEWP1xgul+SKg/GcV/OouLl0xYcoNw68LL5wwcJUFRcjNrOVw
+	 +j3/HaSIkQyFc9YXM/8hJb4VG07ndr3aRYAHhAvmpPRsFd+89tOvX9FIqeLPATldYocFJ
+	 uKuyqk/Pq66cduRFQRyTNb5o9S/AOQ14jwk4jwzoTBJ/B9VmqB3oGpieOCJuvI/vCkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269094;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=aMNCeY8+pNMwbxshp6tu+xxMPQxrHvZo6Nzlc7r/u+Y=;
-	b=SRZqEyj1LyzeHXPSP1XU4ZPNl6E7IpOKizRritqY64Q2qdsuAtm4vOUI10Mqt62GVuok
-	 FJoFDBAaxZJ4tFnUSO0xQlFHQuu6PaJJUTIEGPQ0pfIspGYCL2Mm+JzmIgzQMLl+SgEpZ
-	 qcA/LmYTxMHNkdACn4hXy9G64L//HlM+1s0T/ek+7mMEcy59Qq1AYt9qP2whrgSWzkTYk
-	 jxcbk7PO95Hv8Bh0kegYL9b4qJdjWJkD7GvYLplXIuQKXvWKdh08XPB5I19ZUfY0zs/+8
-	 7SLGcPqgiEmdfHuNBUXmnd5ShsTy68yRjiFgq6CZhrsunWMrXEW3uSW9Z+FKBmB3dfQ==
+	bh=s14Wjy22zNKg8ULmDZeNroCZn4C8G7/8VQHPmHb5lTU=;
+	b=5MnZ5ZJOWYgLmue87DA4NHNC7Bed+PEjK4RSIphZ8MVXT2P2C0ye/V0umVXUwpEisfit
+	 dWF//pe4OV+v2/V4Myxkpf8uvSTbvD2jBEHpD0q4UlawqGXX1nJn9D209e4f9e51ruE8z
+	 lJ4FedWLk4ZiT27i51Yh7eDwrvHzOd3EP5ebvOGsgL12uBfSjW5VV6QvFyZafxOaLv1Kn
+	 /cEb1PInifBaqN+X+dF1Ae4lSYDhe0gVUoZxb3T4OyKykCd0JJ64nnvp1J3nrtlNRIfy4
+	 weY89Qxek4ABdxba1U0V5pCnsJIqi5ktxjtjW9oeEHM5+ahQtbCuqn4CXUduQXtEy3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIgPwh6u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMbP+W8V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73C9606A68C;
-	Thu,  3 Dec 2026 03:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BCA606A33F
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 03:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIgPwh6u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98A51F00898;
-	Thu,  3 Dec 2026 03:38:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMbP+W8V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77A4B1F000C1;
+	Thu,  3 Dec 2026 03:38:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269090;
-	bh=aMNCeY8+pNMwbxshp6tu+xxMPQxrHvZo6Nzlc7r/u+Y=;
+	s=k20260515; t=1796269094;
+	bh=s14Wjy22zNKg8ULmDZeNroCZn4C8G7/8VQHPmHb5lTU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BIgPwh6utiFgV8N5NkU1Ts+3WhedS58n6a/5vBxb9S92x+O1jvnWu9gvPHNGWQPYo
-	 j8sYhZyFAOPDEwySbaed0aQ0AzFJxReVtYxlmr5sMBTOHPzEfO20KpHqDWm6tNaIE2
-	 E+XZFA0ckplKyjVIHYu91H/y86PNaKmFuvZXsJnvovNAy+vahpM2SrwOnMVXlddfm+
-	 yQ0RSYLhq81bw4KsVeuoXI796+lTLUJc8VNFIKb39eagHwRRDod0h22BOTvtpgwyO9
-	 w9L+ZBkrECc110dQGHcGKtiM6pBBGAfkMk/L61s5nx0NlwWp+HidZLRp+XQd4NjpVf
-	 EIvjj93DV8MCw==
+	b=ZMbP+W8VkKd/eDHmLJEmTjQTBiIWDszFMyZP75lp/VoSRlDNnUhdqIlVfGO5rvr2P
+	 +SmrPcjRb7CzfhrZwOYsXZS1IJLga3y7mE3CnWbgQw7DOvu7PMBchFMlW5EhCcgHTp
+	 jhA14i1gqFbN3dolznVWKJQdF02SA65VYFqAqjF0PQ/CLvPvAIJ4wk5JjuNFp5DLh+
+	 +drjjfBK6B97uVnw4Mahm/3d+YKnTqulV+LQpfxAll2px6BKYrdF5gg+M5IKD7Hi0N
+	 aKbjL9d/Yn9SFQCJyGIBUMXAj3RUUD0/aa9VfmEZaT6qdRa3plkfLaDMV+ln9lo+Sr
+	 A2A6q703EsvAw==
 Subject:
- Re: [PATCH net v6 2/2] net/rds: defer the probe cm_id destroy to rds_wq
+ Re: [PATCH net v2 1/2] net/ncsi: validate response packet lengths against skb
 From: netdev-bot+sashiko@kernel.org
-To: chenaibing@cmss.chinamobile.com
-Cc: achender@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- kuba@kernel.org
-Date: Thu, 03 Dec 2026 03:38:09 +0000
-Message-ID: <179626908944.3146.15583990385934454167@kernel.org>
-In-Reply-To: <20261202024054.1945-3-chenaibing@cmss.chinamobile.com>
-References: <20261202024054.1945-3-chenaibing@cmss.chinamobile.com>
+To: yuxiaozhang@google.com
+Cc: sam@mendozajonas.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, fercerpav@gmail.com,
+ horms@kernel.org, joel@jms.id.au, peter@pjd.dev, patrick@stwcx.xyz,
+ netdev@vger.kernel.org
+Date: Thu, 03 Dec 2026 03:38:13 +0000
+Message-ID: <179626909307.3146.3436162201353839351@kernel.org>
+In-Reply-To: <20261202033609.1934503-2-yuxiaozhang@google.com>
+References: <20261202033609.1934503-2-yuxiaozhang@google.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,156 +76,220 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says that above RDS_IB_MAX_PROBE_PENDING
-  the check 'fails with -ENOMEM rather than returning a value that would…
-- [Low] The new comment above struct rds_ib_probe_work in net/rds/ib.c
-  says the probe runs 'while rds_trans_get_preferred() holds…
+- [Medium] The fix is incomplete on the AEN branch of ncsi_rcv_rsp().
+- [Low] The commit message says 'ALIGN(payload, 4) on an unsigned short
+  wraps to 0 for payload values 65533..65535' and gives that as the…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the variable-
+  length response handlers the commit message names (GP, OEM) still read…
+- [High] This problem wasn't introduced by this patch, but
+  ncsi_rsp_handler_gp(), one of the variable-length handlers named in…
 
 --
 
-net/rds: defer the probe cm_id destroy to rds_wq
+net/ncsi: validate response packet lengths against skb
 
-This patch moves the rdma_destroy_id() of the probe cm_id in
-rds_ib_laddr_check_cm() onto rds_wq. This avoids a recursive handler_mutex
-lockdep report on the passive connection path. A global counter caps pending
-destroys at RDS_IB_MAX_PROBE_PENDING (64), and rds_ib_exit() flushes rds_wq
-before the module goes away.
+This patch unshares the NCSI response skb and pulls the common header in
+ncsi_rcv_rsp(). It also makes ncsi_validate_rsp_pkt() require a minimum
+payload and pull the full header, the aligned payload and the checksum
+before reading them. Log messages after validation now use nrh->type
+instead of hdr->type.
 
-> diff --git a/net/rds/ib.c b/net/rds/ib.c
-> index 4ea9838d090c3..624374ecf4fad 100644
-> --- a/net/rds/ib.c
-> +++ b/net/rds/ib.c
-> @@ -391,6 +391,31 @@ static void rds6_ib_ic_info(struct socket *sock, unsigned int len,
->  }
->  #endif
->  
-> +/*
-> + * The probe cm_id must not be destroyed from the caller's context:
-> + * rds_ib_laddr_check() runs it while rdma_cm's handler_mutex is held
-> + * (the passive connection path) or while rds_trans_get_preferred() holds
-> + * rds_trans_sem, and rdma_destroy_id() takes handler_mutex again.  Queue
-> + * the destruction on rds_wq, which runs without either lock.
-> + */
+> Additionally, ALIGN(payload, 4) on an unsigned short wraps to 0
+> for payload values 65533..65535, and dereferencing hdr->type after
 
 [Severity: Low]
-Is the rds_trans_sem part of this comment accurate? In this tree,
-rds_trans_get_preferred() drops the semaphore before it calls
-->laddr_check():
+Is this part of the commit message accurate?
 
-net/rds/transport.c:rds_trans_get_preferred() {
+ALIGN(x, a) expands to __ALIGN_KERNEL_MASK(x, (__typeof__(x))(a) - 1),
+which is ((x) + (mask)) & ~(mask). When x is an unsigned short, both
+operands are promoted to int. For 65533..65535, x + 3 gives 65536..65538,
+and & ~3 gives 65536, not 0.
+
+The old code used the result directly in pointer arithmetic. The new code
+stores it in a size_t. So there was no wrap with or without the size_t
+cast. The 65533..65535 KUnit cases appear to be rejected only because the
+skb is shorter than pkt_len.
+
+Could the commit message drop or reword the wraparound claim? Since the
+patch carries a Fixes: tag, it would help backporters to know exactly
+what is being fixed.
+
+> diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
+> index 84cc8ac0ca2f8..e917cefd408b1 100644
+> --- a/net/ncsi/ncsi-rsp.c
+> +++ b/net/ncsi/ncsi-rsp.c
+> @@ -35,9 +35,25 @@ static u8 decode_bcd_u8(u8 x)
+>  static int ncsi_validate_rsp_pkt(struct ncsi_request *nr,
+>  				 unsigned short payload)
+>  {
+> +	size_t payload_len, pkt_len;
+>  	struct ncsi_rsp_pkt_hdr *h;
+> -	u32 checksum;
+>  	__be32 *pchecksum;
+> +	u32 checksum;
+> +
+> +	if (payload < sizeof(*h) - sizeof(h->common)) {
+> +		netdev_dbg(nr->ndp->ndev.dev,
+> +			   "NCSI: response payload too short (%u)\n", payload);
+> +		return -EINVAL;
+> +	}
+> +
+> +	payload_len = ALIGN((size_t)payload, 4);
+> +	pkt_len = sizeof(h->common) + payload_len + sizeof(*pchecksum);
+> +	if (!pskb_may_pull(nr->rsp, pkt_len)) {
+> +		netdev_dbg(nr->ndp->ndev.dev,
+> +			   "NCSI: response packet truncated (len %u, need %zu)\n",
+> +			   nr->rsp->len, pkt_len);
+> +		return -EINVAL;
+> +	}
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+GP and OEM variable-length handlers named in the commit message still read
+past the region this validation guarantees.
+
+For payload == -1 types, the payload comes from hdr->length. A response
+with hdr->length = 4 passes this check, and only 24 bytes are pulled. After
+that, ncsi_rsp_handler_gp() reads link_mode, bc_mode, valid_modes and
+aen_mode up to offset 48. It then walks the filter tables:
+
+ncsi_rsp_handler_gp() {
     ...
-		/*
-		 * ->laddr_check() may create and destroy an rdma_cm id, which
-		 * takes rdma_cm's handler_mutex.  Don't hold rds_trans_sem
-		 * across it: the module reference keeps trans alive.
-		 */
-		up_read(&rds_trans_sem);
-
-		if (trans->laddr_check(net, addr, scope_id) == 0)
-			return trans;
+	pdata = (unsigned char *)rsp + 48;
+	enable = rsp->mac_enable;
+    ...
+	for (i = 0; i < rsp->mac_cnt; i++, pdata += 6) {
+    ...
+	for (i = 0; i < rsp->vlan_cnt; i++, pdata += 2) {
     ...
 }
 
-The SO_RDS_TRANSPORT path in rds_bind() doesn't take rds_trans_sem either.
+None of these reads are compared with hdr->length or skb->len. With
+mac_cnt = vlan_cnt = 255, the handler reads about 2088 bytes past the
+network header. That is beyond the 1536-byte RX buffer used by ftgmac100.
 
-The transport.c comment has the opposite problem. It says ->laddr_check()
-destroys the rdma_cm id and takes handler_mutex, but with this patch the
-destroy runs later on rds_wq.
+ncsi_rsp_handler_oem_gma() has the same pattern:
 
-Could both comments be updated so they describe the same locking rules for
-->laddr_check()?
+	memcpy(saddr->__data, &rsp->data[mac_addr_off], ETH_ALEN);
 
-> +struct rds_ib_probe_work {
-> +	struct work_struct work;
-> +	struct rdma_cm_id *cm_id;
-> +};
-> +
-> +static atomic_t rds_ib_probe_pending = ATOMIC_INIT(0);
-> +#define RDS_IB_MAX_PROBE_PENDING 64
-> +
-> +static void rds_ib_probe_work_fn(struct work_struct *work)
-> +{
-> +	struct rds_ib_probe_work *pw =
-> +		container_of(work, struct rds_ib_probe_work, work);
-> +
-> +	rdma_destroy_id(pw->cm_id);
-> +	kfree(pw);
-> +	atomic_dec(&rds_ib_probe_pending);
-> +}
+For Broadcom, rsp->data starts at offset 24 and mac_addr_off is 28, so
+this reads bytes 52..57 without checking hdr->length. The bytes it reads
+end up in ndp->pending_mac and are applied as the interface MAC.
+
+Because ncsi_rcv_rsp() does not check the response type against nr->cmd,
+any outstanding request id is enough to reach these handlers.
+
+The second patch in this series ("net/ncsi: validate GMCMA address_count
+against packet length") adds a check based on hdr->length to
+ncsi_rsp_handler_gmcma() only. Should GP and OEM get the same treatment?
+
+[Severity: High]
+This is also a pre-existing issue, not something this patch introduced.
+ncsi_rsp_handler_gp() can write past heap allocations, because its loops
+are bounded only by the u8 counts in the packet:
+
+	for (i = 0; i < rsp->mac_cnt; i++, pdata += 6) {
+		assign_bit(i, bitmap, enable & (0x1 << i));
+
+		memcpy(&ncmf->addrs[i * ETH_ALEN], pdata, ETH_ALEN);
+	}
+    ...
+	for (i = 0; i < rsp->vlan_cnt; i++, pdata += 2) {
+		assign_bit(i, bitmap, enable & (0x1 << i));
+
+		ncvf->vids[i] = ntohs(*(__be16 *)pdata);
+	}
+
+ncmf->addrs and ncvf->vids were allocated in ncsi_rsp_handler_gc() using
+counts from an earlier, independent GC response:
+
+	size = (rsp->uc_cnt + rsp->mc_cnt + rsp->mixed_cnt) * ETH_ALEN;
+	nc->mac_filter.addrs = kzalloc(size, GFP_ATOMIC);
+
+GP never compares mac_cnt with n_uc + n_mc + n_mixed. It never compares
+vlan_cnt with n_vids, or either count with the width of the u64 bitmap.
+
+In struct ncsi_channel_mac_filter, the u64 bitmap is followed directly by
+the addrs pointer:
+
+struct ncsi_channel_mac_filter {
+	u8	n_uc;
+	u8	n_mc;
+	u8	n_mixed;
+	u64	bitmap;
+	unsigned char	*addrs;
+};
+
+Can assign_bit() with i >= 64 overwrite ncmf->addrs, so the next memcpy()
+writes through a corrupted pointer? The vlan filter struct has the same
+layout.
+
+If GC reported zero filters, addrs is ZERO_SIZE_PTR. If no GC was handled
+for the channel, addrs and vids are NULL.
+
+GP is unchanged at the end of this series.
 
 [ ... ]
 
-> @@ -414,11 +440,25 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
->  	bool isv4;
+> @@ -1184,6 +1200,15 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
+>  		goto err_free_skb;
+>  	}
 >  
->  	isv4 = ipv6_addr_v4mapped(addr);
-> +
-> +	pw = kzalloc_obj(*pw);
-> +	if (!pw)
+> +	skb = skb_share_check(skb, GFP_ATOMIC);
+> +	if (!skb)
 > +		return -ENOMEM;
 > +
-> +	if (atomic_inc_return(&rds_ib_probe_pending) > RDS_IB_MAX_PROBE_PENDING) {
-> +		atomic_dec(&rds_ib_probe_pending);
-> +		kfree(pw);
-> +		return -ENOMEM;
+> +	if (!pskb_may_pull(skb, sizeof(*hdr))) {
+> +		ret = -EINVAL;
+> +		goto err_free_skb;
 > +	}
+> +
+>  	/* Check if it is AEN packet */
+>  	hdr = (struct ncsi_pkt_hdr *)skb_network_header(skb);
+>  	if (hdr->type == NCSI_PKT_AEN)
 
 [Severity: Medium]
-The commit message says:
+Is the AEN branch still exposed to the same short or non-linear skb
+problem?
 
-    above the bound the check fails with -ENOMEM rather than returning a
-    value that would make rds_trans_get_preferred() fall back to another
-    transport.
+This pull guarantees only sizeof(struct ncsi_pkt_hdr), which is 16 bytes.
+The skb is then passed to ncsi_aen_handler(), which reads further:
 
-Does -ENOMEM actually prevent the fallback? rds_trans_get_preferred() only
-checks for zero:
+ncsi_aen_handler() {
+    ...
+	h = (struct ncsi_aen_pkt_hdr *)skb_network_header(skb);
+	for (i = 0; i < ARRAY_SIZE(ncsi_aen_handlers); i++) {
+		if (ncsi_aen_handlers[i].type == h->type) {
+    ...
+}
 
-		if (trans->laddr_check(net, addr, scope_id) == 0)
-			return trans;
+struct ncsi_aen_pkt_hdr is 20 bytes, and h->type sits at offset 19.
 
-		rds_trans_put(trans);
-		down_read(&rds_trans_sem);
+ncsi_validate_aen_pkt() only compares h->common.length with the fixed
+payload. After that comparison it reads the checksum and computes the
+checksum over the packet:
 
-Any non-zero return, including -ENOMEM, moves on to the next registered
-transport. RDS_TRANS_TCP comes after RDS_TRANS_IB, and
-rds_tcp_laddr_check() returns 0 for any local address, IPoIB addresses
-included.
+	pchecksum = (__be32 *)((void *)(h + 1) + payload - 4);
+	if (ntohl(*pchecksum) == 0)
+		return 0;
 
-rds_ib_probe_pending is also a single global counter that every caller
-shares. Every call that reaches the cm path takes a slot. That covers every
-IPv6 address and every IPv4 address that rds_ib_get_device() doesn't find,
-including addresses that don't exist.
+	checksum = ncsi_calculate_checksum((unsigned char *)h,
+					   sizeof(*h) + payload - 4);
 
-A slot is freed only when rds_ib_probe_work_fn() runs. rds_wq comes from
-create_singlethread_workqueue("krdsd"), so those destroys wait behind all
-other RDS work queued there. Nothing in net/rds/ requires a capability to
-create AF_RDS sockets.
+None of this is checked against skb->len or skb_headlen(). The patch
+removes this same dereference and computation from
+ncsi_validate_rsp_pkt().
 
-While more than 64 destroys are pending, an unrelated bind() seems to end up
-like this:
+With ftgmac100's linear 1536-byte buffers, these reads return stale data
+from inside the allocation. A driver that produces short or non-linear
+heads, which is the case this patch says it handles, would read out of
+bounds.
 
-  - Without SO_RDS_TRANSPORT, an IB address is silently bound to RDS/TCP,
-    and rs->rs_transport keeps that value for the life of the socket. If
-    rds_tcp isn't loaded, the bind fails with -EADDRNOTAVAIL.
-
-  - With SO_RDS_TRANSPORT set to IB, rds_bind() returns -ENOPROTOOPT.
-
-In both cases userspace never sees the -ENOMEM.
-
-The loopback check in __rds_conn_create() also goes through this path:
-
-	loop_trans = rds_trans_get_preferred(net, faddr, conn->c_dev_if);
-
-Could that check give the wrong answer during the same window?
-
-I wasn't able to confirm how easily more than 64 destroys can be kept
-pending in practice. Still, before this patch the destroy was synchronous
-and there was no shared budget.
-
-Is it intended that one user can use up this cap and affect everyone else?
-Should the commit message's explanation for returning -ENOMEM be corrected?
-
-[ ... ]
+Would it make sense to add pskb_may_pull(skb, sizeof(struct
+ncsi_aen_pkt_hdr)) before the AEN type lookup, and to pull sizeof(*h) +
+payload in ncsi_validate_aen_pkt()?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202024054.1945-1-chenaibing%40cmss.chinamobile.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202033609.1934503-1-yuxiaozhang%40google.com
