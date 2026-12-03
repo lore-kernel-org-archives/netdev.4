@@ -1,95 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.39
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796318232;
-	b=G0RmrruE+Viz9z2BuZTTpfAcLw+7PJ4dVuCr7ZI/8p4iSqUiiVID9B509QuJhj6peeAK
-	 uDQV2p3cZ1uDp11TEKu/2cOayWsPxxVWJpJxYzg4IAPeWPj6OP68u9P0w7eA/dVQYma6V
-	 vFH9pAS+kWo9SH69kMyoo4md/H3dBRbcS8arazcy3RBheEF6ATdgbTmASEw03r9+xIz2h
-	 Siwuyt9HQc3bnq9PrPSgeR3OA864pOPl9GkeUODdA+0M7x/C0id+2E+6Ter1xDEYgDKeK
-	 +l+R4Sl0rkkvshzbz0esGsyeqYtSejWqBuFzIjFPjxNp9iRyhm3U86Oj9qLNaw4JZkg==
+	t=1796318371;
+	b=jeO7AFsj7wcqzVWOBVtcYlhmMYxP/axhBinMW2z851Fr8K8XI8lfBsxv0nW6iySqziiY
+	 dPb25X4A1lqIkA12c+ROs683EyN/ti185uqcAnPj8uiFuwIrEON7J7MEJo/N5+7tifohD
+	 yQXm7R8vTzbkvBlPL6uj4o6f3tSyKHKY1wYEdPC0v73DcsT06FQs00JUuIjSabkWq/BH+
+	 VdgsKw1y9QEggBuww0gQ1MBCjejpKfWsic34Encjvq0hz5tEqyndqqRp4c7/KVd9HmLQ5
+	 02X8YhBer6ilZNUbAqEz7aUGIvNAbxrPn/EXOvgdcgi61Sy6S1P7XdoqmExx37UH9/A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318232;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eofDzwChOlXHJzt1nGof7PtLsGazurR5l4RZUFw472g=;
-	b=xBU+ZsmWCWTrAX9YC5IiEf5qoMYYNQhTJcDbzi1cS5rfndeSpao5zlZk0TE+zfBA2bOq
-	 N1zoeKQ8q9ky9p47AaYiEoB2aBjDrgUwLBf2cny8Z9WcbL2P2ME7c72JNVrsM4WCv94Lp
-	 ho9LcY1jWAXNJGmqQ1az6gOrrI38e1eDzFSg/eOSydJVOvdP4fQk9wCTKqgf45I2VnsaP
-	 umsFd225UY6/xn4thPDGYc8NgnkX9Ssvx7Q27nHrUoguYpLbjeu0XA2HBPj4NcPPCVNfZ
-	 M5PrxvB0RAJB15gbIrTi+5odIqR1l45WxtwwB/jkhyeP6W8wvvqHbuB+lgGBUSyqZSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318371;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ul5Pc4h41eekfATqJhX0akNvXAWluhKWQIi+rG0bcqc=;
+	b=gV8m7zBly+eZ4LtfhME2ac9ikPdmc+q9tUGuA0KyMPTAzI+/57OhuI4C7VVLC0PQEzyN
+	 UFw5fBj4W3dgpTT1xof88/7isYHRyvRD90+k/hFNFnudDb51J35uUn2/vSkOOb++XSZPI
+	 NehNvukI93/OVpRk/D24ShSVwRi/Hh7sO7riaaKvBSXRm3mt1WSbEcUZt4/t+31l06FwS
+	 EFNIjAPgqPCfSgV27lsqKculcFxUBlf4Z1bnce4bofn8txj3pku/bRj2lsizleHwssgSy
+	 iRTE0McXHx31yiOxeaGti+ld2B6eTE6efuegbg2jrn5tzYzWwVxdSHbd4cQLibDAFsQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Iydrg2wF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.39
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012039.outbound.protection.outlook.com [40.107.200.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vVaKVRbt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C27606A32D
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 17:17:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C27606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B44F606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 17:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B44F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Iydrg2wF
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=n5xhvao7ZA02ZJdiAQbAZ2wg0fQs+roVwpvI9Fv2MpYXI0GE1RHpCGls5fJjMnOCawOPCvyX6Zl4jg+EMcjkTKNtp3n8e1YTHxuAGTn+dxK0u29r2Cwwbicph8oYooyLU8y8oPRovMByN/pQZC0Cu+Zm2ByZxgyf3lEN4II90VHA43QA2GkMvGwrYjv2d44tc/z6PzEONZ2DGkzbt7Tdj0bB8yuqdVyF7+WvmylL2GzvNGiI4ES3yLuyTsKWmnEfoVCyk/nIWqUzGTk4y7h4PXy8/zpxXO767+9kOZGx6+F/D3i7JdPlIVU92KensxLr21gOGDax2Mx7+7hp7S/IZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eofDzwChOlXHJzt1nGof7PtLsGazurR5l4RZUFw472g=;
- b=k58RtJ7+NNI3kL/e8hMHaFcVLrtKl0ecvJrY8+8DpPQiB3lhSI45L9/rjy7I/cuP/XQfsQc31r4R0hs7lQ40EyqOIHHKnGwX0HiB/R2mL475cM5w0bwV1y5wOJAYa/+iMgZxDuP46Lq5O/GCSYuaDv3SGPRrwb5htQiL+INXbOM4o+u43UqiVcYCmC7xDhxobSFWmSpYMIgpGlLvSYcz6CORAzDCW47kDiZhCeB7ACy2uFMa6UmRxDJ99iQKQFAMybjKtxH2/TWUIDAgJiMDrSu6xBTN8rg0qdxZ8wjCYShQHrnJ7oqQDHwmJLWsjItkj0YKtGeNQue3zbs+R7ECsw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eofDzwChOlXHJzt1nGof7PtLsGazurR5l4RZUFw472g=;
- b=Iydrg2wFQvbfc90Bf6/HwlYjjBr+ACkjCjsa8q5edzDdzawohcX5b0UKTzV+g/TX6AUE5qOG5tb7qpRFZSp1ifpFEeUtGzGNtG4gG51xPXJBFVl+m0Z5TiTQz4D+iPMRZEk352sR5ZG+3LKi7A2EtdY+0oJsoxToobjB9bvRddMKmQcZlV/M6agJHFJ60vv5lwD3wxIlATj/bHFlfwBc/CF9y/xGIwJVjCNsajFLxcR7TEBuJ8RheJ6EQmb0ZvESFNz7/nleu1yPsZe3qAguoTIEKDA7OnlJzkoZPzbub4qf/bKskZQr6T/XSsmMA64/Lg5tZKh/YkjblnECLQomFQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by MN0PR12MB6293.namprd12.prod.outlook.com (2603:10b6:208:3c2::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 17:17:02 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 17:17:02 +0000
-Date: Thu, 3 Dec 2026 19:16:53 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: David Ahern <dsahern@kernel.org>, netdev@vger.kernel.org,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, horms@kernel.org, ja@ssi.bg
-Subject: Re: [PATCH net-next v3 00/13] ipv6: validate cached dsts against the
- netns route generation
-Message-ID: <20261203171653.GA3310493@shredder>
-References: <20261201174021.7211-1-dsahern@kernel.org>
- <20261203153447.GA3201592@shredder>
- <20261203165528.848776-1-ralf@mandelbit.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203165528.848776-1-ralf@mandelbit.com>
-X-ClientProxiedBy: TLZP290CA0011.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::19) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vVaKVRbt
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso15852266b.2
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 09:19:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796318370; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FTzOan7fb5qzJf3l40KKSACFukYGAF6pdJdWzKL+9G6Ua99+KQg20cHEE+JwTPS+pu
+         UA25iTGHG5grX4AELZ6ioJpDDevlKEhQUz+Zqh35dRG6zq40VvlY7dBcIsaKI+aQb2f9
+         9FSITc18S7Fc6mz2RAhM4YqybeSJKMnzpUzC2110jpmc4/eNs686F2jM0DUhV0me3iAy
+         e/yKh33QrSSuvv+JNtQXP5oeSpdpDvpGBqlIYV12jqcxx6v1MR/4JzLk0TM3ndbttNyn
+         gu3z7M999vVrhyxCcNa5PCay1KgF22gYo7mIAfmXFs9D2eIt+iiRvXGED4qa1deijMRm
+         qJJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ul5Pc4h41eekfATqJhX0akNvXAWluhKWQIi+rG0bcqc=;
+        fh=kaZ2NH4TNctpX/hm9QRwKp69rQFVs3DlKXSXqdQGzyk=;
+        b=Y6VI8cUTklC0QBK0cGnnaq1C4+TYND9Y9LChsNyo0fqzmIrLEKEBevLBc+6RT/2VFf
+         AvhPLhxleS8/3z2CHXEuMzAzhWyJu+tnEk8LpVUyvEXDV1wjUBvKtNPJm7I1577NfHD/
+         qe/pDlzU+shBr4dz6g2oPMYBz84nREm7K3rfrTNZ7ZdXsbsxj6CCVcD4i+Go2yvlEJEc
+         UbMxr7RtCo7AEiknQfQKFcZTxzQWlKsO7smn6Su0iEC2C+rLVEKH/YXfKq/1L6wyfFIw
+         4vzrJQhQdgs8vj2duP+WcIch1PazHGg6rH2K4ApD/y1bDjXR/BqOscjiymZG+7Gwd0xH
+         l4Yw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796318370; x=1796923170; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ul5Pc4h41eekfATqJhX0akNvXAWluhKWQIi+rG0bcqc=;
+        b=vVaKVRbtCLL3W4v5RglkdIOuXNjnXoadX0K9JYzGhvaDRg+/zfAJL9p838EqCByz0+
+         v9rmzhLN6+OBDb4kbqzH3Y1wiY3cdMhNfjw8xRY65rTFS6Egp4fVxaW00KdsVMZEd/lw
+         Z+NPn7mg9s+RVEXmSn1UKBhlgIbP/66BdtvP1XvJJdC3FQ4c+gbD8KqHxDt6zyt8Pf92
+         pcbkKFrUUqLTMp2MhQ4Kf7Dw7hMpzVpIaSgV67bPQ/2mdkdU80CvvS3sfhFNlhBEqAz1
+         I6ttALat2SBV+0xpISU2VvLZoK0bhYo9J6aM9Yuvuo0/mhDwKLbmTLXtuljBj4qjZBGm
+         sI7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318370; x=1796923170;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ul5Pc4h41eekfATqJhX0akNvXAWluhKWQIi+rG0bcqc=;
+        b=mdKHkuoFDcQ+x+MqCsvisLCysNowtDJI/7jBMlp2qoKNMLVWggfammkjM1czdvCocb
+         msbJmqXeuRwbt22BQD21TXQ/+oHFZfEHBQqupBnpPY/MQCGAevfJJLgveVbxifvHCaUV
+         bIOapLFd5IC2YlZqFVpJTMEtVlDo9sOrZQumBr+LWgylb1V606t8Lvsg4x1eKTu83hmn
+         yzMs1y8GdBtA8+SICWMAjm4KhcmIcuk6k0c4/6EuqryrVUmdGFKR7ndfBsJAjA7/Pyg0
+         /9z4pMpGRUJCfMdeJ1zxujLo5i7zEkfaxXwP0HbGnuOaL7uxvVtYFSeeQF8eMsGVmpfc
+         /w3A==
+X-Forwarded-Encrypted: i=1; AL+hErEy0ErYK8zTGXtY2bfZmeZTyy1HPDEIx98yFkV5caHTydb6iEn0CklMxgyTsg3gEJy71bJQCLg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9fx7dhTaPMCMi35mmVfe/b24Slq30t0YAwZPt1jk4rnEfY7xKM
+	S8kbV+Qc7ww07Ytyp8diDFlNzBEEuMlm4P6uGIFBVomEULhL48mDLtY437SjfGkKRzjhRYNompZ
+	5ASynIhbMNKFJoEYyQ2h5X1P0T8H0aAQ=
+X-Gm-Gg: AZFdTZfgH6PuctmLqSOhA2l0NsmTJnvyzD9oo6YpzyDK4GgFT28MwcRQdz3aOHICovP
+	d73hKKTiX9v0gbldSc1S0Hb2W7KfEX5KVSGpZ6sDlmbCs+tiN2ws3tRXGGseOEtPigi3TR6emty
+	e6ABOet1p8k+tOrUl0gtRdDzQz5udt4aPrIRs2zRoQg3zvk/j+xPH6ik+Av8LturMBucq6KrLJq
+	tglZxdz/7LUD6rHovd6nfFLma9iFQGKqSSur+rqjoIKvfUrDjZlWQu3U6oZ0jKw5ZmxnqvtUEs0
+	n0CYpZp2rY0GInCY91SmUtGZYcCzciGbUzuayle4A0gp7ID8IeVgc3hsZEMb95/fF7iimWk9gFx
+	j207Qv/PUyxTXvQa5iZGRI6qKdj5s5+f0XdRd1/PU69hGVOiagLHSchNlAnBdpLJClUodQw==
+X-Received: by 2002:a17:907:3e04:b0:c52:4e38:5a8 with SMTP id
+ a640c23a62f3a-c524e380747mr170920066b.26.1796318369551; Thu, 03 Dec 2026
+ 09:19:29 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -99,133 +104,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|MN0PR12MB6293:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2fe07e95-fb40-46df-bf96-08df51613f42
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|4143699003|22082099003|18002099003|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	mz+NIAsQuNCRUFGX0NDpVtxww3XkqQJgn1hjMi9DEi55fAJUuaD6UXW1gpjLKMULlbq9AcZL7N0gWRiBDG/iWChpLC0SNTOsQ24semjVGi1kFIooxi3S/4Z71nAm90sloNSa/fjTqen0V8GGjYqCaXST5oWB4hVqW4N/8lzVdEQlWxnI4BH0+YHsQ7tuCZ2Go1dOHZ8ZSJ2aXsZtboj6ePKTphxYgnCM4yux2ltChhdOHOX0MWvV7+/F0y5WSoJnpmO1P8NCYBBjrJZjHLbchSZGY2haDdZdfwxGRrO1kVpKxpZDWp8HgLLv3ByrrqvewsOwIaApWMlr8LMzlyesZ34HmOVEwfWstlx7CyC25ZJq24qJkvxBwo7xc4IVzUfrCKaRQ71yaQtIJ9hf1+wZCxWPIofZsEAQieyZKzhYlfMb+XE12qFhM2EOWefS/m7mLa4yPwT6vDzOXwSFoUWJEtlyOQ5dREE9a24JeBRkCzHK3k3uEVQECMvENNry2dxZuekeXRtMu4bHqivtieSJvZUyNw3KKY8gLfIJ0L8DpA/9oJFBmkctTjHoUye59O4RDK/xnUfDw1hd+pxylIrII7m8hlnfJraSGVW/8aKXH2wUQRq1xB0wB4Tgr/qa1L50E4N5DOF3+W8f0mFbF0oRcpUmUn94JNwYv83ZHgf5E7Q=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?hWeLEpwjeY2DGNLTZagY7NuYA8Gw7fqr1BZGzKCBTvDYU17beSTrqLljs4q/?=
- =?us-ascii?Q?3gH1ajE+TJVPMiY9cc+T6fQ6NeVatwuHwpIsAVPl6bQIVJgTyfUKtEZbKz82?=
- =?us-ascii?Q?DoK4S5XDHhwmgAbHvTgzYN+dEr04xvMffqeXyug8Z6vAcQwpO57NcesEixlF?=
- =?us-ascii?Q?RgRkLF94U4z9oUudXr4STwifvWzfwGY6LTuYur+KK0LPu6RmS2AlGHlP0/mW?=
- =?us-ascii?Q?xls6M4ODoujG9LffC4t7kWTiwBM7JMY3gqq6s/8r9CIYIW9Pe2R1FGW3lj+R?=
- =?us-ascii?Q?qKrv8lCq+GJlJCG1TMN/E5/oU/VA8omEKdEjy+lcIcLXZEJ4YlbKDmp7NTPW?=
- =?us-ascii?Q?JnK58AuCQZ6Dsmrf9tz2Qr9pKnACeyn4vbrIW5FjreMjfpHfLahhCpNSgVag?=
- =?us-ascii?Q?HLRtqiA8TaXaq23c/Qt7W9UAboorOMF1amLZjwT6lZtiBzfYJ7RpWKX3Y/OA?=
- =?us-ascii?Q?JmzXzbAy+chAddyWSalN3v9SO2dujBAUGXzF1+bKnX8EutuZ6Hyof28hYeWC?=
- =?us-ascii?Q?GlTRUzHU8fYQOSCvvmi6PdYq9i66IJ6Iq0z9Gz3EiSgW/jWmY25Tkzsaj04U?=
- =?us-ascii?Q?z1kz4WFFdzi1jO7nwlHRu04ysYE0HcKfXCRNjtInJqyEHW4WiEaeFUOuC8zn?=
- =?us-ascii?Q?9M2yKDiI/fVGJW5s/88QZFLxBIqsOk14oTafmWWmXw9ak20YHzhF1MPiRKUO?=
- =?us-ascii?Q?6Qha8wGah/6vXMlDAbsut58BTQlIZNHnI6wVWjPkz0IaQlZJiPF5PGwsCStA?=
- =?us-ascii?Q?90A4GEPtOVzqN/M+JziYqUqa9jTrhbb2GNIZhEcKQ0HBUfdddI3WLx0uwB6L?=
- =?us-ascii?Q?jh47Sf8SOGzb8T3NbL66T2InWcoSBbQNTJD4FqZEBOZQLVCuJh5zqnfYRe7Y?=
- =?us-ascii?Q?sXg3nJ2ZdUCLi3ddUkbXiJeP1apNAn3MV3FnC+5JmJ09lKcyAZC0lW7KaRg4?=
- =?us-ascii?Q?ORoBQIq9yU0E7t3YpvfpxF8fDmpRSOt83ltsPlykSe6dKpholqlo01JFVa+l?=
- =?us-ascii?Q?jPaWgM1h5MbD7s047pCANmdFOLj5XjjVWXZhRJ5QIcJfQn8BHBOUAfzv56Q0?=
- =?us-ascii?Q?Rrg1Sb5HKX2Lux0FlftTU7XBQEQhylve3SagXD6Vs6mtA6YJGcnNy5LuK4Kx?=
- =?us-ascii?Q?Esw8loliMQI5MEGo6Q8OGgydodr3gs0MOZm2lxDL2WzMOV1fKfe06y2mKLOL?=
- =?us-ascii?Q?X2nVGUccIjynmDy6PyVS63mZkJ075ZpWyRYddfcKjKwxQgdup7uOvFTwHksC?=
- =?us-ascii?Q?6+Jm155JTvXJiZhfDYcGWvnZWshDATVWGEjzRoHW5Hy25/DgsK59CmSvL7GW?=
- =?us-ascii?Q?Edsp2fE11AOF74qkUkOG3JcSzK6OkRsPHZKuMT8QNVdOnRrrdvc4d1xtTg+d?=
- =?us-ascii?Q?C62APGw7Pzfko8Ovjl+79UdCCbkWvnHmeUnIlgG5w4aS/eL1sKlDQXhrA5mT?=
- =?us-ascii?Q?yYtcQUy/8aTmWgHuMi8T4q+I3td9wgFeubkE4S+5QzigVttv71MkOdaYfGMw?=
- =?us-ascii?Q?uUIBei+SKy7EVJ2X8ZWizViSPIpJCOuR/oRdBFcgPP/jevU5BGk+nTRROI1m?=
- =?us-ascii?Q?sJkyP01nQzhklZGoSCRWwOz4t3qf2gB1AayYgGLR3QQW9yxnyPyS/18xCXwP?=
- =?us-ascii?Q?7/w87X55yRkITICcm0YfwDkYmYjBERP60gWDI09buW5K0dQAvPzTsg52NJbl?=
- =?us-ascii?Q?Jc1YBqOxobm57h4fis5FY6K2mDIcjabta/2BAaQ4R8vZT2ND?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2fe07e95-fb40-46df-bf96-08df51613f42
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:17:02.6306
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: KSBmLdtADkuQJb2ScmhISO8ne/UVdlW3KLfC+Qdg/bByMTszAVCI0aHd+CrxvOdiUyN2DQYt7L6hJ07SqqRWiw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6293
+References: <20261202185641.4035600-2-bestswngs@gmail.com> <axC67g5oniWxSE4f@google.com>
+In-Reply-To: <axC67g5oniWxSE4f@google.com>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Thu, 3 Dec 2026 09:18:53 -0800
+X-Gm-Features: Aa3M54ou7YenMbxXiZnyXn9eJRvlu-aigLvIZh2RIHI3I9Jj5lxRk9M5CoP5oGU
+Message-ID: <CANgPUi1RY_h1A7x4qv48=9DkUjCVii4wPFngKDL=p=9uh2sBUw@mail.gmail.com>
+Subject: Re: [PATCH net] net: init sk_refcnt, sk_state, sk_bpf_storage on clone
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, bpf@vger.kernel.org, 
+	Xiang Mei <xmei5@asu.edu>, co+c4bff1ab7d214997@bugs.sh
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 05:55:28PM +0100, Ralf Lici wrote:
-> On Thu, 03 Dec 2026 17:34:47 +0200, Ido Schimmel <idosch@nvidia.com> wrote:
-> > So, I think Ralf's v5 [1] is a better approach and also easier to
-> > review: Keep the per-node validation for inline nexthops and per-netns
-> > validation for nexthop objects.
+Kuniyuki Iwashima <kuniyu@google.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=882=E6=
+=97=A5=E5=91=A8=E4=B8=89 16:47=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Wed, 02 Dec 2026 10:56:42 -0800, Weiming Shi wrote:
+> > sk_clone() allocates newsk via sk_prot_alloc() without __GFP_ZERO. With
+> > init_on_alloc off, sk_refcnt, sk_state, and sk_bpf_storage are
+> > uninitialized in security_sk_alloc(). sock_copy() skips sk_refcnt and
+> > calls security_sk_clone() before newsk->sk_bpf_storage is cleared. Earl=
+y
+> > BPF hooks can call bpf_sk_storage_get() on newsk. It shifts by sk_state
+> > in sk_fullsock(), dereferences sk_bpf_storage, and calls
+> > refcount_inc_not_zero(&newsk->sk_refcnt). Uninitialized sk_refcnt can
+> > cause early free after sk_clone() sets it to 2, or refcount saturation
+> > and underflow in sock_put():
 > >
-> 
-> Thanks Ido for the review, and thanks David. I'll respin my series with
-> your comments addressed.
-> 
-> > A few comments on his series:
+> >   refcount_t: underflow; use-after-free.
+> >   kernel BUG at lib/refcount.c:37!
+> >   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+> >   RIP: 0010:refcount_warn_saturate (lib/refcount.c:37)
+> >   Call Trace:
+> >    <IRQ>
+> >    bpf_sk_storage_get_tracing (net/core/bpf_sk_storage.c:261)
+> >    bpf_prog_f686ef25e9cfe862_skst_fe+0x83/0xd3
+> >    bpf_trampoline_6442635922+0x4c/0xb4
+> >    sk_filter_charge (net/core/filter.c:1255)
+> >    sk_clone (net/core/sock.c:2594)
+> >    inet_csk_clone_lock (net/ipv4/inet_connection_sock.c:1217)
+> >    tcp_create_openreq_child (net/ipv4/tcp_minisocks.c:550)
+> >    tcp_v4_syn_recv_sock (net/ipv4/tcp_ipv4.c:1700)
+> >    tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+> >    tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2173)
+> >   Kernel panic - not syncing: Fatal exception
 > >
-> > 1. "ipv6: stamp the default route node with a fresh serial on link
-> > failure" is not strictly related to the other patches and should be
-> > submitted separately and without a Fixes: tag given this is not a
-> > regression.
-> 
-> Will do, ahead of the series, since the ordered comparison below relies
-> on node serials never going backwards. I'll also drop 2/4, which was
-> merged in net in the meantime.
+> > Initialize sk_refcnt, sk_state, and sk_bpf_storage in sk_prot_alloc()
+> > when __GFP_ZERO is not set. Clear nsk->sk_bpf_storage in sock_copy()
+> > before security_sk_clone(). Remove the conditional refcount_set() in
+> > bpf_sk_storage_clone().
+> >
+> > Fixes: 30897832d8b9 ("bpf: Allow local storage to be used from LSM prog=
+rams")
+> > Reported-by: <co+c4bff1ab7d214997@bugs.sh>
+> > Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> > Assisted-by: LLM
+> > ---
+> >  include/net/bpf_sk_storage.h | 7 +++++++
+> >  net/core/bpf_sk_storage.c    | 7 -------
+> >  net/core/sock.c              | 9 ++++++---
+> >  3 files changed, 13 insertions(+), 10 deletions(-)
+> >
+> > diff --git a/include/net/bpf_sk_storage.h b/include/net/bpf_sk_storage.=
+h
+> > index 2926f1f00d65..6435c319ef11 100644
+> > --- a/include/net/bpf_sk_storage.h
+> > +++ b/include/net/bpf_sk_storage.h
+> > @@ -29,6 +29,10 @@ struct sk_buff;
+> >  struct nlattr;
+> >
+> >  #ifdef CONFIG_BPF_SYSCALL
+> > +static inline void bpf_sk_storage_init(struct sock *sk)
+> > +{
+> > +     RCU_INIT_POINTER(sk->sk_bpf_storage, NULL);
+> > +}
+> >  int bpf_sk_storage_clone(const struct sock *sk, struct sock *newsk);
+> >  struct bpf_sk_storage_diag *
+> >  bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs);
+> > @@ -38,6 +42,9 @@ int bpf_sk_storage_diag_put(struct bpf_sk_storage_dia=
+g *diag,
+> >                           int stg_array_type,
+> >                           unsigned int *res_diag_size);
+> >  #else
+> > +static inline void bpf_sk_storage_init(struct sock *sk)
+> > +{
+> > +}
+> >  static inline int bpf_sk_storage_clone(const struct sock *sk,
+> >                                      struct sock *newsk)
+> >  {
+> > diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+> > index 1c59300af05c..02203b89e16e 100644
+> > --- a/net/core/bpf_sk_storage.c
+> > +++ b/net/core/bpf_sk_storage.c
+> > @@ -164,13 +164,6 @@ int bpf_sk_storage_clone(const struct sock *sk, st=
+ruct sock *newsk)
+> >       if (!sk_storage || hlist_empty(&sk_storage->list))
+> >               goto out;
+> >
+> > -     /*
+> > -      * The maps lead to newsk as soon as an element is linked, but
+> > -      * sk_clone() sets sk_refcnt only later.  Until then it holds wha=
+tever
+> > -      * the slab object held before: no reference can be had yet.
+> > -      */
+> > -     refcount_set(&newsk->sk_refcnt, 0);
+> > -
+> >       hlist_for_each_entry_rcu(selem, &sk_storage->list, snode) {
+> >               struct bpf_local_storage_elem *copy_selem;
+> >               struct bpf_local_storage_map *smap;
+> > diff --git a/net/core/sock.c b/net/core/sock.c
+> > index 5675053625e6..8ae7b6391cd1 100644
+> > --- a/net/core/sock.c
+> > +++ b/net/core/sock.c
+> > @@ -2260,6 +2260,7 @@ static void sock_copy(struct sock *nsk, const str=
+uct sock *osk)
+> >                     prot->obj_size - offsetof(struct sock, sk_dontcopy_=
+end),
+> >                     /* alloc is larger than struct, see sk_prot_alloc()=
+ */);
+> >
+> > +     bpf_sk_storage_init(nsk);
+> >  #ifdef CONFIG_SECURITY_NETWORK
+> >       nsk->sk_security =3D sptr;
+> >       security_sk_clone(osk, nsk);
+>
+> Simply move security_sk_clone() to the end of
+> inet_csk_clone_lock() and before security_sctp_sk_clone().
+>
+> Passing a not-fully-initialised socket is too error-prone.
+>
+> ---
+> pw-bot: cr
 
-Note that we need 1/4 in net-next before you send the main series, since
-the ordered comparison depends on it. The same applies to
-fib6_flush_trees(), which allocates one serial before walking the tables
-and can overwrite a newer serial. Allocating the serial per table after
-taking tb6_lock should fix it.
+Thanks for your review. I will send v2.
 
-> 
-> >
-> > 2. Invalidating live per-CPU dst entries by calling dst_dev_put()
-> > introduces the same problem that was fixed in IPv4 by commit
-> > 5018c59607a5 ("ipv4: fix race condition between route lookup and
-> > invalidation") and commit ae89f2724db1 ("ipv4: route: don't blackhole
-> > in-use routes when retiring fnhe routes").
-> >
-> > Better to move these dst entries to the uncached list, which requires
-> > handling [2] first.
-> >
-> 
-> Agreed. I tried putting replaced pcpu dsts on the uncached list before
-> posting v5 and dropped it because of the ownership problem you describe
-> in [2]. I'll start the series with the change you suggest there, basing
-> the ownership on RT6_LOOKUP_F_DST_NOREF.
-
-This can also be sent separately before the main series: first base the
-ownership on RT6_LOOKUP_F_DST_NOREF, then David's 2/13.
-
-> 
-> > 3. In patch 3, stamping a dst entry with 0 due to a mismatch in the
-> > per-netns counter is too coarse. Any FIB change in the netns (e.g., a
-> > route inserted into a different table) causes the lookup to replace a
-> > valid per-CPU dst entry whose route did not change.
-> >
-> > We can sample the per-netns counter before the lookup and use it to
-> > stamp new dst entries. A dst entry is then valid as long as its serial
-> > number is equal or newer than the node's serial number, and the per-CPU
-> > dst entry is only replaced when it is no longer valid. This also avoids
-> > the second read of the counter.
-> >
-> 
-> Agreed. I considered stamping with the generation sampled before the
-> lookup in the RFC [3], but validated by equality to avoid a wrap-aware
-> comparison. The ordered comparison is simpler.
-
-Note that we shouldn't cache a dst entry if the node's serial number is
-newer than the sample. In this case, return an uncached dst stamped with
-the sample and leave the per-CPU dst alone.
-
-> 
-> [3] https://lore.kernel.org/netdev/20260901122501.482920-1-ralf@mandelbit.com/
-> 
-> Thanks!
-> 
-> -- 
-> Ralf Lici
-> Mandelbit Srl
+Best,
+Weiming Shi
