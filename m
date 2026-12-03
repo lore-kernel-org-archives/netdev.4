@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272817;
-	b=zAYDB7UziSq6P3uB7+DVX9B0DtoG84mZAIrKe+KTNg6wFDJocQx9L5bCoktv3o6SawZk
-	 ztUWqqZNWW+QtnS6djWG+Rc5g3M8d7EXND/hiOiT+m5XvFjtDAXU4ngNPKKqlKBz7Z/8T
-	 U4TrWnaHJH9C+OR+1SA5ovbuoOHGQELOC/idfW0+Nz8O6AaOLL6K8g2Euipsyd2Rr/p8G
-	 tmMBs0o6Ku30LIN0qPVhS5e6twl+BwP9F8i0IEkr34JYfEtK+IKmAHLv5RHfbxbLYOih6
-	 QZrLafCdU4EHTxB4BDtMw5FdSxx6PVc0TZbpPl87uEm86mxrajjajTGhnEHfabhrQqQ==
+	t=1796273408;
+	b=ZrUZgbBUZ/KJ6QDqmD8WmbezP/v2W2Kp24WgcLIIwOy7Pb2j1TKcfKbj8i4vIGVMy3e5
+	 FF3my2oGYqkyV9T5+6z9FHTTAa96dUtAfbHJ7scXiMVfyvqsTQY/WGd94EfrxGJVt0LJW
+	 bo66hhZVVXUD0UUs/jdrvzPgaJhZ97fuv9pweYos2GV7QAG4K+ze25EzsndLXZXrh4bv1
+	 HemtfuYIrvmnK1ofcBsz/7rphumUaiPLjn8aL3P6W2ytXbJTl6XFRQ20Gmk6qpF/J80x5
+	 czlzzpxb8z76RXQVrmKVaqu0KuvPiB6aWqtFDPzAWRnLvEePmneyG3sgSZZrCnpdfXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273408;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=wYgL21y3dACIkMIw0whzNRTth7RvglxpyYxzaxk/GhA=;
-	b=ChtkEouy883I478AWIhT4Owpwt3My9u+ZYy6iuua8pPG360OntMP4DdiG7FSf64OBfYD
-	 0D0M+12gMk/O4WJkruK/qlZ+lYLm8OXSoeiMGb8P6RF/CSfH+lZs1iQzGwAO1q7VEaR/F
-	 snPriug5GjuP1nY9S70IBsJj2Fgi5quHwuR2dWJ1xCZ+QD7Dq5PzMNrOmmIu6WRrUB8/u
-	 91ehP99IuP+r30hKW+tCWgtyeR/lYae4HSfGmQwWoy8aveM2FzAGl8v84uajR7EXXYDB4
-	 u+2mtxZUys0FXnYWI/cAIlf9tO7B9H7dcL1rhSBhmwY2Pgxr5XUipGAaM6zm8rJVhNQ==
+	bh=Tk+tpPz5ZnZ48o/KDoTgSMhUZv6XnTOlMStrbbONOig=;
+	b=J6vWoYAp4m6V4Z9PQFPppzQymgZPDwdsln4IiEtGE6DVamY6L8rysi2yBGioRuUbnD19
+	 wEQQXn0pOxh/r6HoeABUOjavju3ojJm1dw0Smnoe3azUv5CTETjh9bIWwCHrwRRi62/C7
+	 o8jCjr8P8QsEy7y3Yu5MbsxJIBMY3JYS3cDr3MzAzbtRYGiwDYG/6w1MlsnpjT3M/o9R4
+	 FMI8fcUHRhRowLReUU45/KwWN+w4kTi6/85llTNLG4GdbV9Eupv4/COFwf7DbmI51LeZ/
+	 dU4hhixIiNcPcmxkGpfEnA9khQsB34Su+lhjUFS9VY3WoH2kGdmpfZ5nkU2FWe5AN8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1Q9BKG+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQtF+LE1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDCA606A6B4;
-	Thu,  3 Dec 2026 04:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97834606A33C;
+	Thu,  3 Dec 2026 04:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1Q9BKG+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB0341F008A0;
-	Thu,  3 Dec 2026 04:40:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQtF+LE1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009F41F000C1;
+	Thu,  3 Dec 2026 04:50:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272816;
-	bh=wYgL21y3dACIkMIw0whzNRTth7RvglxpyYxzaxk/GhA=;
+	s=k20260515; t=1796273408;
+	bh=Tk+tpPz5ZnZ48o/KDoTgSMhUZv6XnTOlMStrbbONOig=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=H1Q9BKG+pl7aYHkg5kDnnVnIXZKGadKhQnO8JElZKkeZmbAkkZKuD3laY4ieSIThf
-	 +AR1+K4HIyGfE66Im/dwXcuBphvZ5CoQnAvVtDoOWW5+caKFERfroakloU1jrQLGiQ
-	 G5TdCLzKz//7tsgPHzp5ZrILKsuoZ7FooJx4bqTE/wdDUIhP1CtKsB3rmHQRtJyJq/
-	 a/B2t+eHcrd/WTtldeQl40tMYzgMLw97Bj7Q3YZU8IOYWf6nZiUcC5EPVFimoa9fOU
-	 JgTmnZQKx91b693cM8P4Hr/vu7VVhWWsq07RUNjh9FM40KaI2d6wVhtk6B+DKJ2dEZ
-	 3vlfB+47R8KEw==
+	b=AQtF+LE1dYvnDIcrW9WwjN2pdOGxuToFb/yK4UpKPcGdjch+fonw740apBRuibeXU
+	 vwiEfnag5D1xDj2tsvwa0jZjC1oEYYi9XUvW4t0ref+dEVyyO091uk6Fzs6qIMOosY
+	 6Dw0A93oBiwY76XF1nchcRUPBAYdBIHMdM6puwC+i39A9J1qY4TkT5HmD7NhawrRHt
+	 GVDHfEPYunBLA5NPnEqOwIA9dxZQYyMdmeC4Gu9dNWZTpr/kNT3i+NgXB3NyGkFSmf
+	 LcwGWQC4ZG02L4P7aYFplLfaBAn9DvYfdbcq6WAYJtCvyRDdOT7iasi6uuzY4GDi8a
+	 sEJF6IUvIzdtg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8233808236;
-	Thu,  3 Dec 2026 04:40:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB8803808236;
+	Thu,  3 Dec 2026 04:50:07 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -54,41 +54,36 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2] selftests: netfilter: fix nft_nat_zones.sh diagnostics
+Subject: Re: [PATCH net] tcp: fix spurious RST when SYN_RECV race is lost
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179627281525.2359732.15935342758824810123.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 04:40:15 +0000
-References: <20261125084416.23282-1-zhiqizhangg@gmail.com>
-In-Reply-To: <20261125084416.23282-1-zhiqizhangg@gmail.com>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- shuah@kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179627340649.2363143.7259286818173446259.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 04:50:06 +0000
+References: <20261125124653.289409-1-jiayuan.chen@linux.dev>
+In-Reply-To: <20261125124653.289409-1-jiayuan.chen@linux.dev>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: xxx@vger.kernel.org, edumazet@kernel.org, ncardwell@google.com,
+ kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 25 Nov 2026 16:44:16 +0800 you wrote:
-> nft_nat_zones.sh starts all client pings in the background and then
-> uses a bare wait to collect them. In bash, wait with no arguments
-> returns zero after all known children have been waited for, so a ping
-> failure does not set ret. The diagnostic after that wait is also outside
-> the client loop, so it would name only the final client even if it ran.
-> 
-> Store each ping PID and wait for it next to the matching client
-> namespace. This makes failed pings set ret and reports the client that
-> actually failed.
+On Wed, 25 Nov 2026 20:46:52 +0800 you wrote:
+> When the last ACK of 3WHS and the first data packet are processed on
+> different cpus, both can find the same req. The winner creates the
+> child and adds it to the accept queue. If this makes the accept queue
+> full, syn_recv_sock() fails for the loser and tcp_check_req() sends a
+> RST when tcp_abort_on_overflow is set. Only after that it finds the
+> req was stolen, and the packet is fed to the child.
 > 
 > [...]
 
 Here is the summary with links:
-  - [v2] selftests: netfilter: fix nft_nat_zones.sh diagnostics
-    https://git.kernel.org/netdev/net-next/c/9065c850b80d
+  - [net] tcp: fix spurious RST when SYN_RECV race is lost
+    https://git.kernel.org/netdev/net/c/7e11cfaed2bd
 
 You are awesome, thank you!
 -- 
