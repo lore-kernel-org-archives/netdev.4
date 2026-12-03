@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317176;
-	b=HdU/VgkTu6pLEEtWpn37PN9jeXkfZu7D7+g5uYJJEgDouGWiiTjKuO6LPwGzOB/+CM3T
-	 NvYfMicviMW4PbJxnTGXfN9T5iOat8x5MyFcX3yf2KpCDcnKXlIKScsp8TOX3w6omvUf9
-	 VRrIcqqw5Ypwm3F83Xkk43JahEk6xZhMz8EuD0TxO3WrqP+qXKV699Ddp5uMMy6BnIKSc
-	 0gSPr7XC9fbPaNqpZVYSoLWg1z9x1TK5Ne/QOFm4zKTZ0Lw3ZyIDR0ud+H1iF3KGF1uxY
-	 R6S5nxGNiUe9jWFWWx9UrEywLsdgT63MAY1jQ5BPTab3/mIshe/N5xjOfMV2BVh3wCQ==
+	t=1796317291;
+	b=0i1q+pwObuySWiFoubB068HW3HjbY6lkZTorb2reKK6lJ0/ONf/Gcm+pxTH5JWDoEMSk
+	 1bEcT9jM/jA9X2sT+YB10hLAjz7uyyNlfcZWGswO8wb6rzSibyKcFnl4vAmHbCbXSaF99
+	 /1h7evuyQko5U23UH/KPhCJNVZNIXqFls+lbZq+8p2DaV6MZvyEKC3UZ80KPVgl3QUp70
+	 VxiQvNOMNzihe+rT/WVguAU+azZPnePFTl4McZDa2f2QKXQ6bfXJNrqMHhH7Z+zvdbCyA
+	 EreEzgdBAtlQcnr4FzkSSUZvf8uwOKGKsEYuaMLdJv9JRFx6LGAnL0UgdDsZJhZeI1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=lFx++ui8TqwA+J9uJARKS1H78lHSD2u0EiLmb39DSbo=;
-	b=fNgjW1dVuE87r92zq6uBSpWHOJmKQmtGDQjOrbaUf+kDFLY4D9ml/tZYVGbZNgqlXx6q
-	 8kz4irmC/BF/jfKX8JcD4yxW24kdpn4qUitDwNitkIQy6Eui1KtJv14ymZE6tYa/mz5VE
-	 r92pY6MfCDGF7/cao8B7Jnv2ri5C6/ry186+czsTTKYsaMvQKAQVeEP/D8iQT5IRZcG7B
-	 c6yv//ssNFLUybqQX3T7YHX3qo30ZjFjBWstDH9yS6JVN12nBL+oNdGJ+fP0kYCeuesm0
-	 XLNqyJ6dVSnxNA3k7yN+QGYGkzqHCeZQWzfkYQvbLP7fm0b1RwVst2cHzte0Eql8GxQ==
+	bh=8O7YznjW1BPBa7nUf7xNb7NeDXGXD45/3bNtFT7c/RY=;
+	b=M9A+PKgUpgxFzADFW6OM1Qa9KyWf0s+DvZGN2bG9F29ClQ1cGAns0spYfUpzha2peXv7
+	 669+eDaJWEMKLFTYCld3z9GszVJpF/gdMXxF0JX5k49LmLmnqMKmqzKi30nxsnwXtzk5W
+	 tijwH8nHXHONiRLYYFm7f7MrwaJ57SXgfmJsS7wYkAOUs/GVevfpQYnjJckJ3ol4R6ceE
+	 Gyk/ubn4O13iR/4KSZPkeaI8QwtNtTN1UNUWx379Pth6rwsZDfbC201yS4aQWkrvMDe0i
+	 a/Ef5du1AcLQCFYO8k3sa6usYa9W97cU8plqWUo6L190oYGx0LBP7i+ftTr+KuwtgwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J08fJ5rX;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jT3bmbu3;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0205A606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 16:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0205A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D83606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 17:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D83606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J08fJ5rX
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b588e4bd7fso10615133c88.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 08:59:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jT3bmbu3
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so21758972eec.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 09:01:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796317175; x=1796921975; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796317290; x=1796922090; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lFx++ui8TqwA+J9uJARKS1H78lHSD2u0EiLmb39DSbo=;
-        b=J08fJ5rXnC/qL9XWHc01g5OtGG1D3jKpl+yJMGmCeQSTtmMFtD54jzPSiljJsVfYsd
-         Nw+JrTrXBpr+EWfMeyros3cwnBIHpD7NFNn7FucBlUhOSr64PXqwxN8TSQW4JrtHdZ6T
-         +9xmEwLzHqhTtXtEcagun3Oz/zf+ZD6bX1vK6JAKEhjk32GWQzIxa1URIhmpOT4Pil/p
-         8RnOS3vPgkmLuDrLeybbOzuVpWQrh/Le7ulQc510SnOkJEriQvUM2W2fgtdEGaEdrs/x
-         5V/4sOSu2UbPg+N0dhPsWK5TSmRaC5Fh070TnUg9GWuORtbhGNp1X+S5iFG7UjqvUdLW
-         iZkQ==
+        bh=8O7YznjW1BPBa7nUf7xNb7NeDXGXD45/3bNtFT7c/RY=;
+        b=jT3bmbu3wmdlePpsdXG80nIcdlQY7yaqgftJKBfVXMjLEYbGPrOmLtw+Q7mOXqPhiV
+         cuuOBQ0arxalrH+GsFbcTqkgblUsVzb7+Pc1OyxKZgXVvygJYs4OOdhmjfM7hdmH+sUs
+         DjgyuGovesmsyENeOdBiIOTuFVDOFLLlExUGF/WIs4BSpiALVHjyH+rdnVhj/Yzs0EIC
+         3gb3MVqUcj9rzTuqlJh+XaF0rLW04auTeNIvlR8D+XZE5GxvC82JcsI1s7xnFraGb5SE
+         mYnlHq2FHBjtC0L+O9kOPprku4ZSUHbuRivZpLpNDRwa821/sDUyat746ngjl6TIa3mC
+         I83A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796317175; x=1796921975;
+        d=1e100.net; s=20260707; t=1796317290; x=1796922090;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lFx++ui8TqwA+J9uJARKS1H78lHSD2u0EiLmb39DSbo=;
-        b=pOO4S8jkwPkCL3GlYQrmjd40oiBTw0Dzn+Leewsj5SMdA7evtoQt8IpKX5VIoP3r9y
-         MIDBXsRqUKCA2PmGt46lP93EtbbDGcVfzwiQJzqMTSYLdOXevGr3I4CoY4XT83v6j+xi
-         5+Ysy9F8gloWtTebafsUgsL94Eix9DNGudEkgvyYxvjnRwbOvgea3w+rhqAmR1pMGVjp
-         WRr5iwRX/tkxr+2jnFEEf9glOvFVPmjoGWpY6FoFOKH5MFT+XAAVld3eNtbhasyDMLOn
-         lJbjwQpPqqZ6Iu91eQdD6n68aQgCKRzT/22OItdj6dhEY4vF3+87OsZ/2Wc9GvfAXX8q
-         b15w==
-X-Forwarded-Encrypted: i=1; AL+hErHebzSj1iz17G6XxAjWX5Dq4tDVIDDPeVzA5xgLL7UNSYiRcZ5/hBBOabH9ABWxVMEz7JPh7pU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9kOtWgBlPwkE733+GzFobx2qlok22ABXW9Qev1eQ4fB/mVWjIf
-	KIFfvc3EbEAsBR1bK5j8eluKSpAsN5nkFOHlfBaLDQk62ED7fSavUF4izigO9xs+MYXgGsdCJ7N
-	pWzN/1xSEiA==
-X-Received: from dlbrc1-n1.prod.google.com ([2002:a05:7022:ea81:10b0:1b2:649c:7a14])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b155:20b0:1b5:d170:5f01
- with SMTP id a92af1059eb24-1b5d17087a5mr1432547c88.35.1796317174780; Thu, 03
- Dec 2026 08:59:34 -0800 (PST)
-Date: Thu,  3 Dec 2026 08:59:30 -0800
+        bh=8O7YznjW1BPBa7nUf7xNb7NeDXGXD45/3bNtFT7c/RY=;
+        b=TRxOgv8+qBzLUE1KP+AEDD6PuwNv/Y9YtJmhGH0QPJJq+WcBTs4mjDqLAhHFrTRRLG
+         0lTdzkfNw+d9e9xUgwxhg4I23BkWcMAJsMjgRVCA1sN1BFZ4FeQRDy9AnrA8oTvyDMTb
+         QlDI6hwctvK/Q098QFmdQ35svlW8rBtthFu9vnAhOLi/DGJOyFVCVIb5Kv7F2vxdm2Ar
+         fYjZVFlx2Ci6x9kE+ggTp+O2OueJ4Wg2VTdZZ5OxA1P4IWc/h5LZtino5e6jsGXwUxpq
+         sYk1MILGm9Nl7luL8mwq9sJCJAVv3lCMTn5ZRvjddRYGaf38idktBlPyYSfqzaOfwDo6
+         q6RA==
+X-Forwarded-Encrypted: i=1; AL+hErEMRW1IBjN5NR8MvtWhqlxYuG/i05pREHhx/6OzmBtVFalNtvseQfNTtXPyCfXs+jLUYHz6lZk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9yiObfoFhfhUMEGSMHfuJeA18alBXXLRtJX5Zxsukpf0ZNvGTX
+	O/j5ITNZgMPvSPm5LHNp5/VmuGch3Z4smtAO3tFx51ac50FVqTWHifabjYS2GO5LJr6Wlnfa8kz
+	SXE0tKMUaOQ==
+X-Received: from dybpj8.prod.google.com ([2002:a05:7301:4248:b0:36c:a092:ca28])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:83cf:10b0:386:b526:24d1
+ with SMTP id 5a478bee46e88-386b52638e1mr36191274eec.9.1796317289241; Thu, 03
+ Dec 2026 09:01:29 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:01:26 -0800
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,95 +77,91 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203165930.404266-1-irogers@google.com>
-Subject: [PATCH net v2] tipc: validate peer address attributes in tipc_nl_peer_rm()
+Message-ID: <20261203170126.408134-1-irogers@google.com>
+Subject: [PATCH net v2] eth: funeth: Include FEC stats in fun_free_stats_area()
+ DMA free size
 From: Ian Rogers <irogers@google.com>
-To: Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen <tung.quang.nguyen@est.tech>, 
+To: Dimitris Michailidis <dmichail@fungible.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
 	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	tipc-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Cc: Daniel Machon <daniel.machon@microchip.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
+	Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-tipc_nl_peer_rm() documents TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID as
-mutually exclusive ways to identify the peer to remove, but checks them
-in two independent if-blocks with no fallback. If a TIPC_NL_PEER_REMOVE
-netlink request contains an empty nested TIPC_NLA_NET attribute (or only
-unrelated TIPC_NLA_NET_* attributes), 'addr' stays uninitialized on the
-stack and is passed to in_own_node() and tipc_node_find(). If both
-attributes are present, TIPC_NLA_NET_NODEID silently overwrites the
-address parsed from TIPC_NLA_NET_ADDR.
+fun_init_stats_area() allocates coherent DMA memory for
+(PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
+64-bit counters (632 bytes), whereas fun_free_stats_area() omits
+PORT_MAC_FEC_STATS_MAX and passes 616 bytes to dma_free_coherent(),
+triggering a CONFIG_DMA_API_DEBUG size-mismatch warning on teardown.
 
-Return -EINVAL when both attributes are supplied or when neither is
-present.
+Define a shared FUN_PORT_NSTATS macro (casting the first enum constant
+to unsigned int to avoid cross-enum arithmetic) and use it in both
+fun_init_stats_area() and fun_free_stats_area().
 
-Found with Clang's -Wconditional-uninitialized on an x86_64 allyesconfig
-build; Gemini helped review the code path, draft the patch and commit
-message, and write the QEMU netlink test script. Without this patch on
-an unmodified kernel booted in QEMU (built with
-CONFIG_INIT_STACK_NONE=y, no kernel modifications or error injection),
-sending a TIPCv2 generic netlink TIPC_NL_PEER_REMOVE message with an
-empty nested TIPC_NLA_NET, with only TIPC_NLA_NET_ID, or with both
-TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID all fell through to
-tipc_node_find() and returned -ENXIO instead of -EINVAL.
+Found with Clang's -Wenum-enum-conversion on an x86_64 allyesconfig
+build and confirmed by reading both functions; Gemini helped triage the
+warning and draft the patch and commit message. The issue was not
+triggered at runtime and the fix is compile-tested only (LLVM=1 W=1
+-Werror and -Wenum-enum-conversion) because Fungible Ethernet hardware
+is not available.
 
-Build-tested with LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized.
-Runtime-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
-CONFIG_KCSAN_STRICT=y, and CONFIG_PROVE_LOCKING=y: all three malformed
-requests (plus zero TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID without
-TIPC_NLA_NET_NODEID_W1) return -EINVAL, unknown valid addresses/node IDs
-return -ENXIO, and live peer discovery plus offline peer removal
-('tipc peer remove address 1.1.2') over a veth pair between two network
-namespaces succeeds with no KCSAN or lockdep reports. No TIPC selftest
-exists under tools/testing/selftests/net/.
-
-Fixes: 43fcd906d9c1 ("tipc: support 128bit node identity for peer removing")
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Fixes: ee6373ddf3a9 ("net/funeth: probing and netdev ops")
+Suggested-by: Daniel Machon <daniel.machon@microchip.com>
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
 
 Notes:
     v2:
-      - Reproduced the unpatched behavior and runtime-tested the fix in QEMU
-        over TIPCv2 generic netlink and live veth/netns peer removal
-        (Paolo Abeni).
-      - Carried Reviewed-by from Tung Nguyen (code unchanged from v1).
+      - Replace the fun_stats_area_size() helper with a compile-time
+        FUN_PORT_NSTATS macro (Daniel Machon, Paolo Abeni).
     
-    v1: https://lore.kernel.org/r/20261119170556.1518068-1-irogers@google.com
+    v1: https://lore.kernel.org/r/20261119170613.1519353-1-irogers@google.com
 
- net/tipc/node.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../net/ethernet/fungible/funeth/funeth_main.c  | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/net/tipc/node.c b/net/tipc/node.c
-index 53b0993c2c23..d19ed94b8f41 100644
---- a/net/tipc/node.c
-+++ b/net/tipc/node.c
-@@ -2277,18 +2277,21 @@ int tipc_nl_peer_rm(struct sk_buff *skb, struct genl_info *info)
- 	/* attrs[TIPC_NLA_NET_NODEID] and attrs[TIPC_NLA_NET_ADDR] are
- 	 * mutually exclusive cases
- 	 */
-+	if (attrs[TIPC_NLA_NET_ADDR] && attrs[TIPC_NLA_NET_NODEID])
-+		return -EINVAL;
-+
- 	if (attrs[TIPC_NLA_NET_ADDR]) {
- 		addr = nla_get_u32(attrs[TIPC_NLA_NET_ADDR]);
- 		if (!addr)
- 			return -EINVAL;
--	}
--
--	if (attrs[TIPC_NLA_NET_NODEID]) {
-+	} else if (attrs[TIPC_NLA_NET_NODEID]) {
- 		if (!attrs[TIPC_NLA_NET_NODEID_W1])
- 			return -EINVAL;
- 		*w0 = nla_get_u64(attrs[TIPC_NLA_NET_NODEID]);
- 		*w1 = nla_get_u64(attrs[TIPC_NLA_NET_NODEID_W1]);
- 		addr = hash128to32(node_id);
-+	} else {
-+		return -EINVAL;
+diff --git a/drivers/net/ethernet/fungible/funeth/funeth_main.c b/drivers/net/ethernet/fungible/funeth/funeth_main.c
+index bad8276d26b0..39cfe4f694d2 100644
+--- a/drivers/net/ethernet/fungible/funeth/funeth_main.c
++++ b/drivers/net/ethernet/fungible/funeth/funeth_main.c
+@@ -1457,17 +1457,16 @@ void fun_set_ring_count(struct net_device *netdev, unsigned int ntx,
  	}
+ }
  
- 	if (in_own_node(net, addr))
++#define FUN_PORT_NSTATS ((unsigned int)PORT_MAC_RX_STATS_MAX + \
++			 PORT_MAC_TX_STATS_MAX + PORT_MAC_FEC_STATS_MAX)
++
+ static int fun_init_stats_area(struct funeth_priv *fp)
+ {
+-	unsigned int nstats;
+-
+ 	if (!(fp->port_caps & FUN_PORT_CAP_STATS))
+ 		return 0;
+ 
+-	nstats = PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX +
+-		 PORT_MAC_FEC_STATS_MAX;
+-
+-	fp->stats = dma_alloc_coherent(&fp->pdev->dev, nstats * sizeof(u64),
++	fp->stats = dma_alloc_coherent(&fp->pdev->dev,
++				       FUN_PORT_NSTATS * sizeof(u64),
+ 				       &fp->stats_dma_addr, GFP_KERNEL);
+ 	if (!fp->stats)
+ 		return -ENOMEM;
+@@ -1476,11 +1475,9 @@ static int fun_init_stats_area(struct funeth_priv *fp)
+ 
+ static void fun_free_stats_area(struct funeth_priv *fp)
+ {
+-	unsigned int nstats;
+-
+ 	if (fp->stats) {
+-		nstats = PORT_MAC_RX_STATS_MAX + PORT_MAC_TX_STATS_MAX;
+-		dma_free_coherent(&fp->pdev->dev, nstats * sizeof(u64),
++		dma_free_coherent(&fp->pdev->dev,
++				  FUN_PORT_NSTATS * sizeof(u64),
+ 				  fp->stats, fp->stats_dma_addr);
+ 		fp->stats = NULL;
+ 	}
 -- 
 2.56.1.911.g883d8bcb20-goog
 
