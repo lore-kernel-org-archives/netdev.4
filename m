@@ -1,58 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.3.11.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039111;
-	b=zOntcEhgt+Vfhql+d62AYf+VUN2w5Zn+k4WZXq8nwlG09/OcbON1I9Y9RxpCukWbw9tm
-	 kEYUSmfnDBJxTfsMH3xxhR3Wrv/mrWF2UjfU0Cv0E83cssvlobYc8cDYsi4MeiFCGZ1Iz
-	 EOJKRukqDehYyX+XRsM381RizTCQNRaVxGLhWINBSgZnhTV4ktPsZt5095B8uyzps7WLY
-	 00pndCPMw2x+JKduIfF/OanhXhA4D5fcjhq0RuDsO/9RXCfhNuLMKOr/TKJceECzYDcNZ
-	 u23NvrmWOpylXr2TGu8xSCkm5AK2Xf31fjnH3deOO4CDPDVehO6z/c9/VxijLr2sF8A==
+	t=1797039178;
+	b=31UZPlcWUGVhgy3AQc442ApelqDZr1+y5wuU/Z37/mqCGq9ZBoQNqcrquWZVbjBN1SZ7
+	 +RZ9VFQVxZWdoS/eXLa2/Nx76gIRGPwY1gtPwr3oMmekR97KJLETTcqgxUK3YnBO65NGx
+	 aPlHbgi2+hBS6CspbiLFWpQA3QAlNbAh/Ra1hCzpSKH9dkDnsloTxxXIST9zUxS2cfV0g
+	 8N0iLhpsA6RlCdbQdDPo2EKD26NRZQ3dq9/L7tEdPKEHxKczYeG0gAcmdTyRrgYLc80DU
+	 joNlWcUCpKEiZdF8VrA+E2rf5V3bv6IJ7pSR4pPEy7wZHlLf5A1QuuXLMAYmFoqr+eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039111;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4FajXdb67QedUXEWzjYppZqyo3ne0Z7cJTW2FI4FpFo=;
-	b=UIXuhvAD0G20TGVc9ov3DZ1kWfyzOnaMq6ukLoe/nZp6hG6XjEL0RUVCcpfwMlIx4DyB
-	 dXTTK955Vdb1HmoFJpoX447j48saEY45dUECj/LhxF6C+NvrMlSvHFKpw/PO6wzIWVFCA
-	 SKm3eQYrS1MJZ54tZN9e+6WpdJqts1BrboqeDDEIPG1rDy+lxnkhWEZFVVqPWjxDikKao
-	 5WBinbu9AvX55F3a6dvxGmAgB1BYhcdVf/Ft/7UN5dc9oy4FHOz1YiH6UIQNGPMSCmQOd
-	 5YTknQth6VsHXCUDWv3f6HyEw5r+2Fkj3KcwRObF830Wg7mj7aqs2zqYI80WmY/kH8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039178;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:
+	 X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:
+	 X-Hashcash:X-Hashcash:X-Hashcash:X-Hashcash:Message-ID:Date:
+	 MIME-Version:Subject:From:To:Cc:References:Content-Language:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=AEv2kbbkQch2A0nCILv9NgoGQiJC9IjRWqUP8rI78gg=;
+	b=tX23X5pkg8Nu7TyaNbmBuXAS+8dEhoRq9Nhq4COkgHx5aF/RI/W1kRrsf8+xpCevR7a4
+	 jr/uSVJzFt3/0pvRPxr0s94sWAohHE0nIWzRX7qMUyPylMkDoaswXoMFp3e9EgB2xCoWk
+	 gHJUV6kSJkVRySV7krO57YyTZD1qIVEBJcQonO1jDS1CZ5PpLjQAXcEAgV9VieHkLEzuw
+	 nX32Uc3Fi322Jv0kszyTYtPphFpUsNLzh6AzSD0FxKj6TUKba2SOZZeD95dl62b7uqPBh
+	 embg//HOgeYjw33gDsmJtQDCYe/HQgHcdpbT1oUQp80AFemxzZfI7kw5/G/FKJIZMzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyoJj9+U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9938606A31D
-	for <netdev@vger.kernel.org>; Sat, 12 Dec 2026 01:31:51 +0000 (UTC)
+	dmarc=pass header.from=dashjr.org;
+	spf=pass smtp.mailfrom=dashjr.org;
+	dkim=pass header.d=dashjr.org header.i=@dashjr.org header.a=rsa-sha256 header.s=zinan header.b=CbNzlpsB;
+	dkim=pass header.d=dashjr.org header.i=@dashjr.org header.a=rsa-sha256 header.s=zinan header.b=bKAyZK8z;
+	arc=none smtp.remote-ip=192.3.11.21
+Received: from zinan.dashjr.org (zinan.dashjr.org [192.3.11.21])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6FDAD606A31A;
+	Sat, 12 Dec 2026 01:32:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDAD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dashjr.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dashjr.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyoJj9+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06C7A1F00936;
-	Sat, 12 Dec 2026 01:31:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797039111;
-	bh=4FajXdb67QedUXEWzjYppZqyo3ne0Z7cJTW2FI4FpFo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OyoJj9+UamTMR1mO7Sp8g6c4uNOMemSYZUC3khr4QcG2t2kHW2Bbqg3nQeVavYoZW
-	 1iTauawJFikC/bCA9V+CllBSHF2ROhVQLspLomMC8YmEcVIrnaw1/FlL0cwsVLw0Vu
-	 vAXt2Y8NBCPQ79Qvg/mqhe4cC0dOwViXEya3O5Y93Pf+0yk5ja3dSg2ZtkRBIFpIpN
-	 U4jECbRAvleUXrSpJU9AKv4ZtMG/CDppqGwa6jxRw6tsanq4szHvJLgC1vM3tR5EJ+
-	 H/WLUP6qeS+gllIawM8lSF8M+dFZv+vamwGxQz29nyPzNYm+yJm1VyQgjzsY9f7ZcC
-	 QdXG17Gip/3kA==
-Subject:
- Re: [PATCH net-next v2] selftests: net: make iou-zcrx area size configurable
-From: netdev-bot+sashiko@kernel.org
-To: juanlu@fastmail.com
-Cc: netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- asml.silence@gmail.com
-Date: Sat, 12 Dec 2026 01:31:50 +0000
-Message-ID: <179703911051.3148.13575348854573676148@kernel.org>
-In-Reply-To: <20261208-iou-zcrx-area-v2-v2-1-09bc714cdd00@fastmail.com>
-References: <20261208-iou-zcrx-area-v2-v2-1-09bc714cdd00@fastmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=dashjr.org header.i=@dashjr.org header.a=rsa-sha256 header.s=zinan header.b=CbNzlpsB;
+	dkim=pass (1024-bit key) header.d=dashjr.org header.i=@dashjr.org header.a=rsa-sha256 header.s=zinan header.b=bKAyZK8z
+Received: from me (localhost.localdomain [127.0.0.1])
+	by zinan.dashjr.org (Postfix) with SMTP id BD8CD38AF4DA;
+	Sat, 12 Dec 2026 01:31:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dashjr.org; s=zinan;
+	t=1797039176; bh=nwnDXJyAg9M2hYslUti24cCPaTAUDi5ouZhThrN2Pg4=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=CbNzlpsBQhkSlDz7/VL9A+P28Ixw8ppSgbCW2l7PHXjUIAXV30jPNb4ouS+5XHe7q
+	 Oq3Q78ySO6MlLYm78pHZLhvgRG3PMgANL3X1V4NvdzYqbwoc1D/9KlA5bt+OWQ+ELu
+	 4FHzbJDiwYsmC3vwdnIgcoizPADvWDHr/cCUKO5M=
+Received: from [1.2.3.4] (redacted.redacted [1.2.3.4])
+	(Authenticated sender: mailrelay)
+	by zinan.dashjr.org (Postfix) with ESMTPSA id D542038B02CB;
+	Thu,  3 Dec 2026 00:03:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dashjr.org; s=zinan;
+	t=1796256311; bh=nwnDXJyAg9M2hYslUti24cCPaTAUDi5ouZhThrN2Pg4=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=bKAyZK8z0DmPBH0qfn9+pgMJQmMzJQcHHJQwc5OG9561zLKA5o+MBiBidDQtzQBbG
+	 IJVOfxvBCyzXyPb7Ut4weOLItsKfJpTYXgeNB6S8d+5iUXU3EIry+O7w0WeJiQwsmA
+	 leRvTh09u2+InWoAqTSPNzGpDrLRg+XGx5T1be6Q=
+X-Hashcash: 1:23:261203:maxime.chevallier@bootlin.com::f5QGYnPxH25dlzNV:agFjx
+X-Hashcash: 1:23:261203:netdev@vger.kernel.org::+GfMJCKZOqxBxaSR:X58P
+X-Hashcash: 1:23:261203:andrew+netdev@lunn.ch::PkjQlH5uOgBE+5+J:cmKN
+X-Hashcash: 1:23:261203:davem@davemloft.net::OqYTfdObdclk+4tr:yu/q
+X-Hashcash: 1:23:261203:edumazet@kernel.org::56gmEyAyy94h/n=o:aMKD
+X-Hashcash: 1:23:261203:kuba@kernel.org::zdR9dGbCF8NipeHh:pGRh
+X-Hashcash: 1:23:261203:pabeni@redhat.com::Q6W9w+UQN+9/ZSNq:NOXY
+X-Hashcash: 1:23:261203:willemb@google.com::dOjx2qNamMTKlWUQ:VYYv
+X-Hashcash: 1:23:261203:horms@kernel.org::t=d4YYTMWdeB0IUy:hXs=
+X-Hashcash: 1:23:261203:leitao@debian.org::=ybIpRsRuR7gZLvT:iby/
+X-Hashcash: 1:23:261203:gustavold@gmail.com::x3mi3/VWoYUhESxe:eGMm
+X-Hashcash: 1:23:261203:mcoquelin.stm32@gmail.com::m6J/9WY6jLlwmoFr:w5nR
+X-Hashcash: 1:23:261203:alexandre.torgue@foss.st.com::EDDteOTFBJXqMYHT:XwSG
+X-Hashcash: 1:23:261203:linux-stm32@st-md-mailman.stormreply.com::ht2Sp0riNjx4+jlX:D+K+
+X-Hashcash: 1:23:261203:linux-arm-kernel@lists.infradead.org::TEB4k+PIow=tAtUF:uObN
+X-Hashcash: 1:23:261203:stable@vger.kernel.org::EMDloomimhcuno9t:QRMH
+Message-ID: <50dd925f-88ad-4ee7-9171-9c77fe42c6b4@dashjr.org>
+Date: Wed, 2 Dec 2026 19:03:53 -0500
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,166 +81,111 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Subject: [PATCH net 1/1] net: stmmac: use plain TX queue lock in the NAPI poll
+From: Luke Dashjr <luke@dashjr.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Breno Leitao <leitao@debian.org>, Gustavo Luiz Duarte <gustavold@gmail.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
+References: <4083b9a1-a447-4dde-a377-4aafd41bd182@dashjr.org>
+Content-Language: en-US, en-GB
+In-Reply-To: <4083b9a1-a447-4dde-a377-4aafd41bd182@dashjr.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Netpoll may run a device NAPI ->poll() callback with hard IRQs disabled
+while it holds that NAPI's poll owner. netconsole takes this path: when
+a transmit does not complete immediately, __netpoll_send_skb() retries
+through netpoll_poll_dev(), which claims napi->poll_owner and runs the
+driver poll callback with a zero budget.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+stmmac_tx_clean() serializes against the TX queue with the BH-enabling
+__netif_tx_lock_bh()/__netif_tx_unlock_bh() pair. The unlock ends in
+local_bh_enable(), which services pending softirqs inline. Because
+irqs_disabled() does not imply in_interrupt(), a pending NET_RX_SOFTIRQ
+can run net_rx_action() -> napi_poll() -> netpoll_poll_lock() on the
+same CPU, and netpoll_poll_lock() then spins forever on the
+napi->poll_owner that this CPU still holds. The CPU hangs, which defeats
+the no-UART recovery path that relies on early netconsole.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+stmmac_tx_clean() is only called from the two NAPI poll callbacks,
+stmmac_napi_poll_tx() and stmmac_napi_poll_rxtx(). A poll callback always
+runs with bottom halves already disabled: softirq context, the
+threaded-NAPI kthread (which takes local_bh_disable() around ->poll()), or
+netpoll with hard IRQs disabled. The BH-enabling lock is therefore
+redundant in the first two and harmful in the last. Use the plain
+__netif_tx_lock()/__netif_tx_unlock() pair, as the core transmit path
+(HARD_TX_LOCK) and the other poll callbacks already do; the queue lock
+and its ownership accounting are unchanged.
 
-- [Medium] The new -a option makes zcrx registration fail with -EINVAL
-  for many area page counts that are not powers of two.
-- [Low] The commit message leaves out several behaviour changes.
+The same class of bug was fixed the same way in the USB CDC drivers:
+cdc_ncm in commit 108ca34cf4b4 ("net: usb: cdc_ncm: don't enable BHs in
+tx_fixup under netpoll"), and cdc_mbim the same way. There too a _bh
+unlock reached by netpoll with IRQs off ran softirqs inside the
+netpoll-held section, and the plain lock was used because every caller
+already has BHs or IRQs off.
 
---
+The bug was first observed on a downstream 6.12.112-based kernel with
+out-of-tree iMAPx910 support, where an unpatched image hung in about 2-3
+of 12 boots during the netconsole printk-backlog replay.
 
-selftests: net: make iou-zcrx area size configurable
+Validation and testing were on mainline 7.4.0-rc5. The natural
+reproduction did not modify the kernel: it needed only a local, test-only
+tweak to QEMU's npcm_gmac model that defers the TX-completion interrupt to
+emulate DMA latency. The deterministic case additionally built a local
+test module (removed for submission) that drives netpoll_poll_dev() with
+IRQs disabled. Booting the emulated npcm845-evb with the console on the
+extended netconsole, the unpatched kernel hung in netpoll_poll_lock() in
+17 of 20 boots, while all 20 boots reached /init with this change. No
+physical hardware was available, so the testing is emulation only; no QEMU
+code is part of this submission. No kernel selftest exercises this path.
 
-This adds an -a option to the iou-zcrx selftest that sets the zcrx area
-size in pages. The default stays at 8192. The patch also sizes the CQ from
-the area page count, sets IORING_SETUP_CLAMP, checks the ring init result,
-and makes unknown options fatal.
+AI-assistance disclosure: the bug was found by an AI code review assistant
+(GPT-6.2-Sol, high reasoning effort); its guardrails refused a follow-up
+request to help prepare the report, so a second AI assistant, DeepSeek
+V4.1 Flash (high reasoning), was used for the source analysis, the
+reproduction, the testing and this changelog.
 
-> diff --git a/tools/testing/selftests/drivers/net/hw/iou-zcrx.c b/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
-> index 91b025a8771e1..06a9bf8581ad6 100644
-> --- a/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
-> +++ b/tools/testing/selftests/drivers/net/hw/iou-zcrx.c
+Fixes: 8fce33317023 ("net: stmmac: Rework coalesce timer and fix 
+multi-queue races")
+Cc: <stable@vger.kernel.org> # 6.1.y
+Signed-off-by: Luke Dashjr <luke-jr+git@utopios.org>
+---
+drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 4 ++--
+1 file changed, 2 insertions(+), 2 deletions(-)
 
-[ ... ]
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c 
+b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index a685ce4..a13ee14 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -2862,7 +2862,7 @@ static int stmmac_tx_clean(struct stmmac_priv 
+*priv, int budget, u32 queue,
+unsigned int entry, xmits = 0, count = 0;
+u32 tx_packets = 0, tx_errors = 0;
 
-> @@ -336,9 +339,12 @@ static void *server_worker(void *arg)
->  	params.flags |= IORING_SETUP_SUBMIT_ALL;
->  	params.flags |= IORING_SETUP_CQE32;
->  	params.flags |= IORING_SETUP_CQSIZE;
-> -	params.cq_entries = AREA_SIZE / page_size;
-> +	params.flags |= IORING_SETUP_CLAMP;
-> +	params.cq_entries = cfg_area_pages < 512 ? 512 : cfg_area_pages;
->  
-> -	io_uring_queue_init_params(512, &ctx->ring, &params);
-> +	ret = io_uring_queue_init_params(512, &ctx->ring, &params);
-> +	if (ret)
-> +		error(1, -ret, "io_uring_queue_init_params()");
->  	setup_zcrx(ctx);
+-__netif_tx_lock_bh(netdev_get_tx_queue(priv->dev, queue));
++__netif_tx_lock(netdev_get_tx_queue(priv->dev, queue), smp_processor_id());
 
-[Severity: Low]
-This isn't a bug, but the commit message describes only the new -a
-option:
+tx_q->xsk_frames_done = 0;
 
-  "Add an -a option for selecting the area size in pages while keeping
-  8192 pages as the default."
+@@ -3032,7 +3032,7 @@ static int stmmac_tx_clean(struct stmmac_priv 
+*priv, int budget, u32 queue,
 
-Could it also mention the other behaviour changes in this hunk?
+priv->xstats.tx_errors += tx_errors;
 
-Every server run now sets IORING_SETUP_CLAMP. With that flag, the kernel
-caps the CQ at IORING_MAX_CQ_ENTRIES. It also caps rq_entries in
-io_register_zcrx_ifq() instead of returning -EINVAL:
+-__netif_tx_unlock_bh(netdev_get_tx_queue(priv->dev, queue));
++__netif_tx_unlock(netdev_get_tx_queue(priv->dev, queue));
 
-io_uring/zcrx.c:io_register_zcrx_ifq() {
-    ...
-	if (reg.rq_entries > IO_RQ_MAX_ENTRIES) {
-		if (!(ctx->flags & IORING_SETUP_CLAMP))
-			return -EINVAL;
-		reg.rq_entries = IO_RQ_MAX_ENTRIES;
-	}
-    ...
-}
-
-The "-a 131072 -d" example in the notes below the cut registers only
-because of CLAMP. That run tests a 32768 entry refill ring and a clamped
-CQ, not rings that grow with the area.
-
-The patch makes three more changes:
-
-  - the CQ size now follows the area page count, with a floor of 512
-  - io_uring_queue_init_params() failures are now fatal
-  - the new default: case in parse_opts() makes unknown options and
-    missing arguments fatal
-
-These changes are described only in the v2 notes below the cut. Those
-notes are dropped when the patch is applied.
-
-[ ... ]
-
-> @@ -632,12 +639,28 @@ static void parse_opts(int argc, char **argv)
->  		case 'x':
->  			cfg_rx_buf_len = page_size * strtoul(optarg, NULL, 0);
->  			break;
-> +		case 'a': {
-> +			unsigned long long area_pages;
-> +			char *end;
-> +
-> +			errno = 0;
-> +			area_pages = strtoull(optarg, &end, 0);
-> +			if (!isdigit((unsigned char)optarg[0]) || errno ||
-> +			    end == optarg || *end || !area_pages ||
-> +			    area_pages > UINT_MAX ||
-> +			    area_pages > SIZE_MAX / page_size)
-> +				error(1, 0, "invalid area page count: %s", optarg);
-> +			cfg_area_pages = area_pages;
-> +			break;
-> +		}
-
-[Severity: Medium]
-Will registration fail with -EINVAL for many -a values that are not
-powers of two?
-
-setup_zcrx() sets rq_entries to AREA_SIZE / page_size, which is now
-cfg_area_pages. It then sizes the refill ring region from that unrounded
-count:
-
-tools/testing/selftests/drivers/net/hw/iou-zcrx.c:get_refill_ring_size() {
-	size = rq_entries * sizeof(struct io_uring_zcrx_rqe);
-	/* add space for the header (head/tail/etc.) */
-	size += page_size;
-	return ALIGN_UP(size, page_size);
-}
-
-The kernel rounds rq_entries up to a power of two before it checks the
-region size:
-
-io_uring/zcrx.c:io_register_zcrx_ifq() {
-    ...
-	reg.rq_entries = roundup_pow_of_two(reg.rq_entries);
-    ...
-}
-
-io_uring/zcrx.c:io_allocate_rbuf_ring() {
-    ...
-	off = reg->offsets.rqes;
-	size = off + sizeof(struct io_uring_zcrx_rqe) * reg->rq_entries;
-	if (size > rd->size)
-		return -EINVAL;
-    ...
-}
-
-With 4 KiB pages and 64-byte cachelines, offsets.rqes is 128. Some
-examples:
-
-  -a 600:  region is 16384 bytes, kernel needs 128 + 1024 * 16 = 16512
-  -a 3000: region is 53248 bytes, kernel needs 128 + 4096 * 16 = 65664
-
--a 5000 and -a 8193 fail the same way. Values above 32768 work only
-because the clamp leaves the user region large enough.
-
-Without -x the test exits with "io_uring_register_ifq(): -22". With -x,
-the -EINVAL takes this branch in setup_zcrx() and the test is reported
-as a skip:
-
-	if (cfg_rx_buf_len && (ret == -EINVAL || ret == -EOPNOTSUPP ||
-			       ret == -ERANGE)) {
-		printf("Large chunks are not supported %i\n", ret);
-		exit(SKIP_CODE);
-
-The old fixed 8192 was a power of two, so this case could not happen
-before.
-
-Should get_refill_ring_size() size the region for the rounded entry
-count? The other option is for parse_opts() to accept only powers of two.
-
+/* Combine decisions from TX clean and XSK TX */
+return max(count, xmits);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208-iou-zcrx-area-v2-v2-1-09bc714cdd00%40fastmail.com
+2.43.0
+
+
