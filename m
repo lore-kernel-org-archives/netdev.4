@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.205.69.214
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311164;
-	b=igwSLEt3sS9EJ1LuKt8BZP6B6ZZBzrhBl/kRwvaWjVBayGv2sBD+rhLo3vx6VGneITYN
-	 SndvYMCxNaE0lzM/VRY1ZS/CnelHRHzrAZxQCyAv6pq3E//3mEILPeTLzvPqkjjFuvfXw
-	 OqXQFlg7ujsvxXTAc1toElIkq5XLPIlXjLrjh3lQmIMleFjTPoro/YlG3PL2J5lfL65c/
-	 bs3DC8xe/Y3s7IKlIhqUAFa6Q7Um+gKTayA7h1GX3zJYP7UWxdfmHK3ZAfzYKzwRRaC0Z
-	 AwAdb+wSia0QkQv9JMr4u+OYADX8qluXl3gl4ZpzqV2H5pfR+0PGBQH1503hTKrcWCA==
+	t=1796311381;
+	b=UdcNjJmDFxvXmRVnpciB+QqbPyN/6/iYHFfw7rFMPvmxxGJ1esP7NubJv6sPDgT7FRM4
+	 dxDgqs6FpP2t95imzZOWW1M6goZizcmW9qOl9ljZyqKsZICZljaPgiTBFeyy/qgOzbDXe
+	 PCj5Ayb0K2cMz9hf6bOjEAgy+tnHA/9QrcnkDpy4x6diJuiYv5JuppSqpt5Zw3FwdyCuY
+	 OYNUguRqMSSps+jFDu5hw/ldSeEQjtbbdkoCedTh2UfmMNV6ju7pc2ieCsWjZ9rbA+bfn
+	 c/Slt4alR44CkP3EvVbu7jk8tJd332FY3UlSAEkTrCJ7bVBJx0PbT+uGKA2eAHew7dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311164;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=vA3GX+z5RT6ApKvs8aZhbDE/rSftWkx9EQHLly18gkE=;
-	b=pTYVJqtxTmxU8pyLJdC41HsEhWjczDgYJsgYuhHSrBwVFE8iFiFVUENDmePaI7xJim8y
-	 pVeSf7YZNDW0uJTnNibsSfokP8RxCq9M0TN6/KRYwPEBkxtPyWj0CJwAHBsF4S+IGrZOG
-	 K1a96wHYVg5ABixQhuSIw7WjVuOrdOLc2kGhdmLBd1Hvbm/8HD6DVpnH9CJYUgUd/a3cl
-	 44UlakomV7GwFGYfKccU5EjUH1C4kJ7K+8PUyzJNgJlEH2caMd0TQecyhL0DsiRG/ZEU9
-	 0emQcnQDdvOkpjadDPmY36TXpoMq0olZq+For7NFEn/9vC0P7sUpc/2iPVKFYATfQbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311381;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Feedback-ID;
+	bh=84cBGvqP5pGUDkeznJqx+Aurv11klC/lEQHnBKw3ZZw=;
+	b=t/EPV+mBpYkWd5r01PjQIDkn9LlFUYvN8YYF+i2U2IRp5G1+n6L5f7um/4dZsgT6VDFM
+	 ogYgIuU+hM80rFv1pYr5gCXsame4uU7vF+lWkKlwtJ4xpqr2xysqWb4fjUMqeJqwvO2RF
+	 guxdvOQIiEVSV5oJqiGyE5kaNTe1v65rOjFltY5cMobO/UHgAu2vp6x4+npY2KWcZkuVo
+	 ZaicNG2RZCjtC0lZdKo4VB9aEEpHm025KXbsQnUaOPdwuWbtzp5s7YnUGERPWiJke3ZmY
+	 3PL8mFlKIcfHP5sjGshtCtnl/y0lK6Ya8AsWfD7wh08WxjrPshT2gv7RfZUU0jDJvNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BwsOC4jb;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=well-founded.dev;
+	spf=pass smtp.mailfrom=well-founded.dev;
+	dkim=pass header.d=well-founded.dev header.i=@well-founded.dev header.a=rsa-sha256 header.s=s1 header.b=X1AnITiC;
+	arc=none smtp.remote-ip=185.205.69.214
+Received: from mail.w14.tutanota.de (mail.w14.tutanota.de [185.205.69.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E54606A32C;
-	Thu,  3 Dec 2026 15:19:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50E54606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6800606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 15:23:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6800606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=well-founded.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=well-founded.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BwsOC4jb
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 69212C0133F;
-	Thu,  3 Dec 2026 15:19:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E137360767;
-	Thu,  3 Dec 2026 15:19:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 41E6911EA174D;
-	Thu, 03 Dec 2026 16:19:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796311160; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=vA3GX+z5RT6ApKvs8aZhbDE/rSftWkx9EQHLly18gkE=;
-	b=BwsOC4jbrQsoFxU2iOwEwE1uWyJSo3+BWRnYAmrg5GMq8FbjF18sSq5Jf5aQFx1I3w6nD6
-	OgVqGNEURIjizxc0VkgmFbALLskTAdBJbb5F4mnx4r6kYUMojPUtFUuUR/in2oiuIuxySv
-	tzkL55n51FQuehuT/zYZXnAgqxu/ZdwUCwISsRSfrw8WuHKMhQ9bTwruyGKYL2Qi4UPcdZ
-	o+8BgRTqXElD+gzSWwiNq6+pPfmvdeO94TCws2z9+S9uuQEGkQ3ILgRnxAyKFXTWeU1esu
-	CT5xuXWCV6Nfxqp87Y5zGPHn9KufwsU4bWOl2UNJ7jOld3lvoipHbq1gR36yEg==
-Message-ID: <88433b71-dedb-4b54-8cfa-6f5ddc8b565a@bootlin.com>
-Date: Thu, 3 Dec 2026 16:19:14 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=well-founded.dev header.i=@well-founded.dev header.a=rsa-sha256 header.s=s1 header.b=X1AnITiC
+Received: from tutadb.w10.tutanota.de (w10.api.tuta.com [IPv6:fd:ac::d:10])
+	by mail.w14.tutanota.de (Postfix) with ESMTP id 166DD1B67F8EE
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 16:22:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796311378;
+	s=s1; d=well-founded.dev;
+	h=From:From:To:To:Subject:Subject:Content-Description:Content-ID:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Cc:Cc:Date:Date:In-Reply-To:In-Reply-To:MIME-Version:MIME-Version:Message-ID:Message-ID:Reply-To:References:References:Sender:Feedback-ID;
+	bh=84cBGvqP5pGUDkeznJqx+Aurv11klC/lEQHnBKw3ZZw=;
+	b=X1AnITiCJ/zEEFpAX3BDlQFCnq6vDrbcwSz/BnzXWvJndVOdMBeLMZoh3+/gZfUS
+	FA6xM+691rKvwN2AYjdYq7Y5iBBieheC/NgXD0co7tP8oAKCdq9U7H02tHXDbO7iBj4
+	RtwPz0q9DM7U7rr3UHm8PgAuyK9RpZg6DALaPyZzAkWSRRSFGdRAW3on2W/Jv3+W1sG
+	0mPJV5I31kUP4WEjV3dNqBVf8/qpa4iUXFCJV5avN1kdRd37Qt3Z4bbW9V9qtzbqQVx
+	lB41/nnj9WzVIYlPN9iMT5GicaK8ZOi5qqMYIq6MGhSdb9kgWnU5hy9JE+acPxOlgKO
+	hv09Mpxa0Q==
+Date: Thu, 3 Dec 2026 16:22:58 +0100 (CET)
+From: Ramses <ramses@well-founded.dev>
+To: Netdev Bot+sashiko <netdev-bot+sashiko@kernel.org>
+Cc: Jv <jv@jvosburgh.net>, Andrew+netdev <andrew+netdev@lunn.ch>,
+	Davem <davem@davemloft.net>, Kuba <kuba@kernel.org>,
+	Pabeni <pabeni@redhat.com>, Jbohac <jbohac@suse.cz>,
+	Edumazet <edumazet@kernel.org>, Willemb <willemb@google.com>,
+	Horms <horms@kernel.org>, Netdev <netdev@vger.kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Kselftest <linux-kselftest@vger.kernel.org>,
+	Razor <razor@blackwall.org>, Hangbin Liu <hangbin.liu@linux.dev>,
+	Shuah <shuah@kernel.org>
+Message-ID: <P7wV1nk--F-9@well-founded.dev>
+In-Reply-To: <179626889957.3146.496772262611026903@kernel.org>
+References: <20261201-bonding-arp-reseed-v1-0-984d4a3991cb@well-founded.dev> <20261201-bonding-arp-reseed-v1-1-984d4a3991cb@well-founded.dev> <179626889957.3146.496772262611026903@kernel.org>
+Subject: Re: [PATCH net-next 1/2] bonding: reseed the ARP monitor when it
+ starts
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,40 +72,39 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net] net: pse-pd: tps23881: Fix FOLDBACK register access
- width
-To: netdev-bot+sinfo@kernel.org
-Cc: Paolo Abeni <pabeni@redhat.com>, Oleksij Rempel
- <o.rempel@pengutronix.de>, Jakub Kicinski <kuba@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, Sashiko <sashiko-bot@kernel.org>,
- thomas.petazzoni@bootlin.com, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>
-References: <20261203144455.473477-1-kory.maincent@bootlin.com>
- <179630939468.3305.16090606531915855272@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179630939468.3305.16090606531915855272@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Feedback-ID: 0163e381fa67fa966160938ffa017803050e57578bb1735d37cd25d20463a96a9bb3a550250bbc5eaa94bfdfd8cf3defcf1aa43859ae980630826bb8230f264e7f:015d0a5cb0e8a5f43808ced771848fee1ff9468754da0ce49deb9d950ebf71ac5c39d599abc252e5d539386e4b7fbcbac6:tutamail
 
+> [Severity: Medium]
+>
+> When a slave is not BOND_LINK_UP, this branch moves last_rx and
+> target_last_arp_rx[] forward to jiffies - (2 * delta + 1) and leaves
+> last_link_up alone. Can that make slave_last_rx() later than
+> last_link_up for curr_active_slave?
 
+You're right. At enslave time a slave that is not UP cannot be the active one, at reseed time it can. In v2 only a slave that is UP and has carrier gets a fresh seed. The timestamps of the other slaves are only moved back, out of the up window, never forward.
 
-On 12/3/26 15:49, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->   - Whether the issue was actually triggered, or is only theoretical
->     (e.g. found by LLM and not proven at runtime). If it was triggered
->     please include the symptoms, like the stack trace or kernel messages.
+> [Severity: Low]
+>
+> bond_arp_seed_slave() decides the seed from slave->link alone.
 
-This is already written in the tags and commit message.
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+v2 also requires netif_carrier_ok() for the fresh seed.
+
+> [Severity: Low]
+>
+> This isn't a bug, but the commit message says systemd-networkd users
+> hit this. Should the patch carry a Fixes: tag and Cc: stable?
+
+The patch builds on the last_rx series, which is only in net-next, so it targets net-next without a Fixes: tag.
+
+> [Severity: Low]
+>
+> The new bond_arp_reseed_slaves() has the comment "Call before
+> recv_probe is set and arp_work is queued." Does this caller always
+> meet that condition?
+
+No, recv_probe stays set after a switch to miimon. With v2 the only slaves that get newer timestamps are UP slaves seeded to jiffies, so a racing receive loses nothing. I updated the comment.
+
+pw-bot: cr
 
