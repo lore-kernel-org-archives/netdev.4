@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796330758;
-	b=Cfp6+Q6IQXH1nz59RUw0/iGWUgWmeQ9BY2klL0Q3+8JVwJRmWiOxej4JbH7sbx5BBrpi
-	 PKqd46iURjBPMqewmUIqYa3Ujt0YcNjCCVxlDC+Si0zzjgpLW72ROXxHewjygMq+ED5H2
-	 jm0SCHZEsdgzwpb9Ixb0yUuA2e+m/o51JaLdum/eUfvyZii2fk4wm49WV3ELnqSW/okzO
-	 6MYAUnDHkm82j3US/6MEfwMnWMCHnGzVRaXtpElf/mF+KrPfzEbfj964RzLm7BP5W+6Xn
-	 AuTQSh5sN+spZdnTTcaTZg7z/Hl1UeWM/ZRWy9IF/VmPvertpPre9RNmlq+tpqWR4kg==
+	t=1796330937;
+	b=HKIwhlYpccWhL9DPcviGnb0NrrjrV+QVHO/eiSaowDdPzb9ChFP1e9IuPxjh73B4j7kA
+	 bWPeNqukPQJ8ngHq+wf/6d08CFZ1qUNEc5TpHUstJ5goYmaVZqWNPXL5oRx3/wwOdWzwB
+	 dpfeIhPY/0ZTs00muK5yHbb7stuteP018pzNOX6g60k2Hee2jpJP+c/cpeaQ7jzb//lRV
+	 wLsJhXgI96Kahuot3MwpOtdpWI5eaTuEWnGcFobbnsdkTcnSS640DcP4SQZXeRrr6A236
+	 VOoxoG41Y9Uss/7SJTC4II80TmarpCBmLD4ZIX2JDT6RQoRl+kuWCWmVj/bVyKuUfhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796330758;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:Subject:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796330937;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FyH31y5ZmkdbUBySI/CPEhIq2Go5W50/GMg29glNJO8=;
-	b=bkJfvZeYLmsSWokK1Ru2nV1kmrs07atlBSKdwMNdq7n590HDCgWumGlAXE2TaoUoaqY8
-	 dS4qqzCW81KORulebqlqZu54vAlVr9xKL++aTRxXKXRjBt4yipNvFQU6L2toY1KFE2YFm
-	 /qIr4e22r4uTeG3UvgEo2HShpJMg4DtqVnBeS/uVxLT9xftkwX8+iHbWJQZOMjvXuBlWV
-	 BNSQvZwrrDoXPTKmdrXx9jFDgHnKwojS4epBYad9TmMgJxBxi6VfT3MPuJEuRvu4S9R1j
-	 OFOGtCGotjvGtjRS25C1VViqL9QbQTBPEK05Nl0pA/K9MsR1SIY3SM/CAG5vhIpL/JQ==
+	bh=y3m55OrT0Ko7TuanKzE1WalXrnP2sqN7yiR79iFMKOM=;
+	b=4ey9XnMl0dFxFAw8WFhLGG9DcWi+kZSG29f0p0pSDeRzNCHt61mrPw9zKtYHTQcChqzr
+	 YCkP5deAR1n9D6ik2UHgzWjfocaPyu1o1RtUw8FxGw9dDscKylMF7Enz7w4YaYiEIbdbH
+	 T+/LfbUKLwxPKaRqi3Wt80g3k2pXRmbtjuS1T3lZkUNuOX9AKX3ChaUKyFZ5OSQZlOR3A
+	 apIGtxCvZ3I5AjC0mQPt9w9LgbSmxeJtBJ1Ml6ekdZgxKhelUWBhHO+S7l6XX2SR6CcnQ
+	 ZxyYGtcLtFJ8qk9r6HofDZ1kVeRNclZAj0yy064bgkjxRRX7k4fMgIdflH+XopcI+VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D2/sJA/9";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RtZVg2hq;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA7D606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 20:45:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69698606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 20:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69698606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2/sJA/9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584EF1F0092B;
-	Thu,  3 Dec 2026 20:45:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796330757;
-	bh=FyH31y5ZmkdbUBySI/CPEhIq2Go5W50/GMg29glNJO8=;
-	h=Date:From:To:Subject;
-	b=D2/sJA/94Pc5k/g1Preor++dtNfhjrHEF8liTBMo1dMT1efK3S2BApGpRG2Sng7rw
-	 F1nS1A61zdBS1sXHwMV5y0zFatNdOlKfgyWdGbutbko7EgTan26OxaIbwacByu8T+Z
-	 6lrtVRiSo7xFH37D38K2EhkdVh21BVEkIX+X44VL6H9iodEg/yIrS3NnohoqFG7m7p
-	 MDVr+rhNGM10CC+I9dA0buXssZVsrN+AaZPF7ACFHxtuq0kONuqUQG/VECb8Uxpnjz
-	 O/gEBNzkrQfleqVAznRzEO8WTTsVohwO0axuCnqPmUuv4AxhTeJ+LloIeFp2o9gqiE
-	 u7LcwrVdQUGLw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 94113780043;
-	Thu,  3 Dec 2026 15:45:56 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 15:45:56 -0500
-X-ME-Sender: <xms:BNURa8xUeYVpmAYzDwQQfY9pCdLK1VRJXE2x9msyNsbbNs9L6rsW-Q>
-    <xme:BNURa7E2d8bb7y8wmfosqIjG9Tw2zuVvuOCGu80h6f2lpMFT4gsNYf65dR54anJp8
-    V-KHsiCDW6e7aK2IYzwBzYNu4XagLN24iH7cNFSK_EP_VIin1EyI_Ec>
-X-ME-Proxy-Cause: dmFkZTEQwPbGye+VhSXH4kq4yKTGgUG4+U+yiVj+EXfefW6swAlSqwd1oevjZWwt3nCINl
-    rFjHT4QKBRTW9c0N/A1+pVZf3s2r5VfpFC3TGfdqSz3SX8ZXtB+FjJfhrRiwdRKis3gwPM
-    rBbHl1GmXeqRhGP91A9XtEwh+KwoudjT89RRMyaq1p2Pt4HNrQUQwPFePYpo88nFLd45UN
-    +NT5E+EyEBgzjIJ9tH3h/hrsh4EP/84jtRXN7sRuskf4Sx1lG5HTQPFNxZXsmjRIKsdTVb
-    jToEGfaK8+4BK3UlHkJ0bPs150g4bFzXh0UyWY1GYoWYdJHTxcFWrJ/T1Eq1VuBx2qlGdJ
-    o345mcOc1RLnHhbTEAoDxtJk93jPFSA9HUB13JTkIkjEF8/8YM5vA4uaGNsWAQp5HA3a1H
-    gg4cxRUwgEa381XkNtri4DVwWgdQ9DK7sHhUCZDJdbH2XGJ1Hn9Br1AgBoPs1jm+drgoOi
-    s4wZLb2RbFFKZH7UGvVF0guiC9+PrYpvJq5ImhmHW4KP9lIJugKDWBxtMMZueJRwaQIqT3
-    CNqCZvXCYKsqqAcUp/lRFfmFhaREUMBy6Zi5lc+tE+padqOMp8qPBP3oJkp9KdUAVsZxg5
-    GJTpj6sm0IxvYCtkTdU5iCuqFOQl0xksFgB32FBdZJJ16V/WHX5l2LjIrlmQ
-X-ME-Proxy: <xmx:BNURa79o8SSXR4vvD2-XTtRuiCpA9mweaeYeK9MELqaSyWuZDIUD8w>
-    <xmx:BNURa1-5cTMXqoqg4-Rd0z3NJfPu4R4VtUNSHc9aQHiZlt9xXOd2YA>
-    <xmx:BNURayWL2VAHnor5axHI-AWGGk4Hhn9ViTlCf25M2GmIj7Vy95-uyA>
-    <xmx:BNURa6dPpDIW87QXqmyTg-33V5g-JnOXnqb7bYGR7t5qOwqXowx2kg>
-    <xmx:BNURazYPRT_tJGWlTJTKbZQUU-piKlA-a2FGwijcovNRWc8TmBNawEaK>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 538A0F60088; Thu,  3 Dec 2026 15:45:56 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=RtZVg2hq
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-91c1f548f87so3302176d6.2
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 12:48:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796330936; x=1796935736; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y3m55OrT0Ko7TuanKzE1WalXrnP2sqN7yiR79iFMKOM=;
+        b=RtZVg2hqADk4MaE/mr7KGEfHQ0dQHcs8GqYvDg2uo/aIr5h9E+1IDu3doEwAJOVatv
+         Ofj7Xvsa7gDYw8BNG79Qe73ksPvpVt8jzgcsEqpeM5w5c4fVqD1OWw5WskyPidJkY52S
+         D4/PKlL7nUqh4mk5LAtbqjPzuqao5ez402ZaSezOyeEdn4DgumqWHE9uFNN9/ruAbeK2
+         rCsMaY1pKSmOjzUrVu/C27IRpM1mQT4+YCFpYlEy3SYj4LiSOujIE3tD/tuGqwqfP9I3
+         /ux58pRhMlv8Ie16knIA5PlswTkVhXy6eEWk4EQC0dCbJeWulAOnMULTflP7mEZOrlPy
+         Ib7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796330936; x=1796935736;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y3m55OrT0Ko7TuanKzE1WalXrnP2sqN7yiR79iFMKOM=;
+        b=K5VGTgca+fLk2i+sI4KE4BuhbqaRcix4aCff3mlC4jvDUF8TD18zg+Mo/FtLvaAqca
+         yjHgOPv0kbRwr+DjQYq7TteL+LoIEVidm29xjezHZpRE+E+Q0N6z2JU7SdlNpnrndJze
+         Fqyd1GbsJAAkrMD9hc8/oUJrsf+hx4ycS6S1aplv4rjDzlbU1ZvRFM407dT2ZWn13JW3
+         e5v2wnA6LCOfPKY+UTVhLZZw9Vp3reV1VOEORPF+6ecJDTVcIWbBIs0vGzxy3VJ/8TND
+         AeBjK+p8bAquadhbmwdgBWHMj4ZyvEDqfSHPmtrm/q9YP+2gti27ez+hC3yk9bQI+BT+
+         OvDw==
+X-Forwarded-Encrypted: i=1; AL+hErE9CZpDrscD2HtNGXL+CganqSIYyMVmUOCOTLD+MWJDG2ouuUMoMQh1HflLgRqvp60Dwe6om7I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GiVQLdJSmOwA4tbmeZahjTt2EYB0Ks7txiBLbt8BEO29sUG6r
+	7WYv0UZOAqPix9HMaJ5FfXqNMCQYLr56+5KyyhHxftJfD4sNab9+ERbm+rtCdXo7Ktk=
+X-Gm-Gg: AZFdTZeUcV7t0jDcc+mCZ0PWlygOumx6N0HlUHZ/HgvWBd74i7IGhH89FOqHGBeBLzc
+	fioGbEBNtfLDEUMdxhyGlBcfa4Iaixo5QwzZWnWn+Ty5bOvmxT5snKeJ+7XnkaWoHwne0MC2Eyy
+	e92AAtM+4xns54439BGLAdC0HvdY1NQ1/Iqv6QHbwKyn5ozaAzeFOEt0Bgv9Fp1O+QT6dmXibTJ
+	5ACNkf/7HrTiAr3jnHj6JIMbj613uNPa3X7kZVUXhYbLtan8M8Srkorjq3ZENicbbVjAsUixzJG
+	Bpd/iUxB7DXOp70yc6/mnmO/dmLPSgjgEVJj+JQFPFb+lhi3VB9RNmhnh8M/JHoTn9wfuOVbIAH
+	jDRZ9wdp8kbspX0YWErp+nFlj0Ci1XnWe+8CkYzTJSjEZ0sMv2SY+OEXPj3ew1xlWdj3w8PO01R
+	180ipqrnv8ml2a5ZNMifyZ0lNuGxKb0B/7uzwgftjEQCT82b4Ndzk2zasr/XQ9KIs2SRZ9WUf9y
+	2nVocufimIzglZmmw+vQvDRtFwlUtLlB1SKPkq2b/Ztv8vl3eTId73o8LiN4XRIeb7y0KBva302
+	6DctmOIz2y1+4HmbA0549j+lwf5dwDa9OkqT+dZ5upFBkE8YxG7+2UkGAoQvYWjSbIoHqJdFK1l
+	BaQ==
+X-Received: by 2002:a05:6214:1bc7:b0:921:d7c3:7b57 with SMTP id 6a1803df08f44-921d7c37d0amr47014906d6.40.1796330936187;
+        Thu, 03 Dec 2026 12:48:56 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:c810:be07:df67:ac94])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05801f1sm3778466d6.23.2026.12.03.12.48.55
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 12:48:55 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Felix Maurer <fmaurer@redhat.com>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Shaurya Rane <ssrane_b23@ee.vjti.ac.in>,
+	Xin Xie <xiexinet@gmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	netdev@vger.kernel.org
+Subject: [PATCH net v2] net: hsr: don't take the PRP RCT from host or interlink payloads
+Date: Thu,  3 Dec 2026 15:48:54 -0500
+Message-ID: <20261203204854.21502-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -77,55 +105,58 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A6QYJzXTjw8k
-Date: Thu, 03 Dec 2026 15:45:36 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: edumazet@kernel.org, ncardwell@google.com, kuniyu@google.com,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- willemb@google.com, josef@bacik.io, netdev@vger.kernel.org, mason@kernel.org
-Message-Id: <20261203202930.14580-1-mason@kernel.org>
-Subject: [PATCH net] tcp: clamp the u64 delta in tcp_rcv_rtt_measure()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-TCP autotuning can leave the receive buffer too small if the sender
-takes more than 71 minutes to fill a receive window.
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-tcp_rcv_rtt_measure() uses that time as an RTT sample, but truncates it
-to u32 before tcp_rcv_rtt_update() clamps it:
+prp_fill_frame_info() looks for an RCT at the end of every received
+frame, including frames from the PRP master and the RedBox interlink.
+If a payload ended in bytes that look like one, the master frame went
+out 6 bytes shorter, with its payload changed and a sequence number
+taken from it, and the interlink frame did not appear on slave egress
+within a 15-second capture.
 
-    tcp_mstamp - rcv_rtt_est.time = 4295000000 us
-    (u32)4295000000               = 32704 us
-    min(32704, TCP_RTT_MAX_US)    = 32704 us
+Skip RCT recognition on master and interlink ingress. Frames from
+either port that already end in a valid RCT are now handled as
+untagged frames, so that RCT is no longer reused.
 
-Without TCP timestamps, autotuning keeps the smallest sample as its RTT
-estimate for the rest of the connection.
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
+OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
 
-The fix used here is to clamp the sample while it is still a u64.
-
-Found by LLM code inspection, and confirmed with LLM generated
-reproducers on an unmodified kernel. Fixed by LLM, and tested with
-the reproducers and existing kernel selftests.
-
-Fixes: 645f4c6f2ebd ("tcp: switch rcv_rtt_est and rcvq_space to high resolution timestamps")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Fixes: 451d8123f897 ("net: prp: add packet handling support")
+Fixes: 841afc9143ee ("net: hsr: add PRP interlink (RedBox) datapath and duplicate discard")
+Suggested-by: Daniel Machon <daniel.machon@microchip.com>
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
- net/ipv4/tcp_input.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+v2: Also skip the check on the interlink port, as Daniel Machon
+suggested. hsr_get_node() has the same test but only uses san for
+LAN A and LAN B, so it is unchanged.
+v1: https://lore.kernel.org/netdev/20261202165002.49988-1-bugs@stellman-greene.com/
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 50c0da17923e4..0bbb0ed71469b 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -895,7 +895,7 @@ static inline void tcp_rcv_rtt_measure(struct tcp_sock *tp)
- 		goto new_measure;
- 	if (before(tp->rcv_nxt, tp->rcv_rtt_est.seq))
- 		return;
--	delta_us = tcp_stamp_us_delta(tp->tcp_mstamp, tp->rcv_rtt_est.time);
-+	delta_us = min(tp->tcp_mstamp - tp->rcv_rtt_est.time, TCP_RTT_MAX_US);
- 	if (!delta_us)
- 		delta_us = 1;
- 	tcp_rcv_rtt_update(tp, delta_us, 1);
+Tested on net 90ae4042bd9f (7.4.0-rc4), arm64 QEMU/HVF, generic KASAN:
+both cases failed on base and passed with this fix.
+A reproducer is available on request.
+---
+ net/hsr/hsr_forward.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
+index 44f6d9c83180..86d72325afe3 100644
+--- a/net/hsr/hsr_forward.c
++++ b/net/hsr/hsr_forward.c
+@@ -682,7 +682,8 @@ int prp_fill_frame_info(__be16 proto, struct sk_buff *skb,
+ 	/* Supervision frame */
+ 	struct prp_rct *rct = skb_get_PRP_rct(skb);
+ 
+-	if (rct &&
++	if (rct && frame->port_rcv->type != HSR_PT_MASTER &&
++	    frame->port_rcv->type != HSR_PT_INTERLINK &&
+ 	    prp_check_lsdu_size(skb, rct, frame->is_supervision)) {
+ 		frame->skb_hsr = NULL;
+ 		frame->skb_std = NULL;
 -- 
-2.56.0
+2.53.0
 
