@@ -1,62 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282891;
-	b=RMYh8lZn65zbhqfawl/l82bABEcVY7MjeIsHaMfQ82ZXeDZbc/jeMd/9RqkVk/lX8ElG
-	 lsCv36DxNjhLG7ofrZuKj0+Txm/2ypZQ3n+FQ2f3v8++u6I8TKRU/1k1o4vrDZjlAgdq7
-	 jxmvG9BxZ4+NN//gSm0RBrLSVNVlBCwSIXvY9XytbRa813816pu9Wxd9kHkhAf7dzWRtZ
-	 AEDQnc2HR49bIp0eAJBN8nwW9wkrnhBGM/vMaSR1m7ZjmDToABuNOn3oBBs8CRPTGXY5n
-	 h0K2/616JC/vBOdn2OBwpBDKJ1z1za5NiovOsIsm/CvFqBGRbkMatplOXaNkKD60WGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282891;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LUvxKGPvSL6JAhA+cMmU5iOnzXU0jbHhFaRHH5oO0Ek=;
-	b=FfnhvK3lhoIdKkLy6uk1mmE3zPL+ZsGR0RbyvhzhJNK7zOlt/pVKqrL+ElJVhnUotQmh
-	 kauU/1EO93GDL2CoWWH0AoNmjhTf0jr27QzmgMdIC4/wxHFf6PDLzOWoxosEFHPlIivvO
-	 I76n5eGO92XfOuwUTE11M/sKnqapblPRU6EylyMf8846QnGL0RAqtVbb1/ySgxGL8keFb
-	 OSIdyP/OVwpKHhNNd4sIfHd7R6UdVQRrKnR0H0v8dXY8x1yURT0/sN533wTEkXUB3kIHl
-	 3HY3/Tz7kEuuIzWtICjJqVUkAS9dhHmRdNP+GzirzwS3RNjMXnVFiM4c8l6SeDzdloQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeDhny6c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796283054;
+	b=oTh2gUtMo20snScdvVJB7p7FxJeggx2NqqmN3wj2xtoidMrP0eKdbWSJgmXC5s58Bhl0
+	 PxZb0twTB6uxAU45LeQrCRxQ9CJN+L3x0HvPHPr5pC7xihZE+4Hq4wAAhgCxJDKCuLYF3
+	 ZJ1nqv348M/pOnw5/cYwEka4nDwsaLqaIqxJ0ZN1hEH16i5omA9uUVS8PTt3q5gCfPham
+	 y+4w35OOvRBLfwpuY1w7lwqAP8/XCMehnYyNDZpqE4NyOw4CruOOze9F5zLxz1jYRMiX+
+	 B3zX83NJP6ZuxO+kTP8bWwb1XMt0WmqRSbGsjPeaod2hrNnlO+eJfaNCRl93B9dMkQQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283054;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
+	b=dcYBnA9JdYTz1FrS1Pm+6vX/bw8nLQwB8UPIMq72gJXBD5staIEOXIP2Dl9r3ObPHChY
+	 o2cYIJh316YMy/XBuYy+SXLF/vrKQQiquUSIDCZI3KgbFip+0Aplgp6MsJ2luwjKzS+Ef
+	 VPILCsUdh2VAPQq+sZgqGRZQkSoO7zFYqmz90aIQvRkstZcJHMyVHJeKD+KahCdIh38Dw
+	 3f6QBp8evP3g3s/Rk5ry6kPum9YCbz1G2cs6uYZ26ExZEk2dTqNeNnp6XQM5gfC+Ie0Bv
+	 roRmbhGhkuE3Ga3iYWZOwSiPNJ5m6S0xKjXfzSAMmvjrpUrQsfNE43q8gK+qIIMOzUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDZ2GqSD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D678606A330;
-	Thu,  3 Dec 2026 07:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C9560A2603
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:30:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48C9560A2603
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeDhny6c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A03F1F00896;
-	Thu,  3 Dec 2026 07:28:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796282891;
-	bh=LUvxKGPvSL6JAhA+cMmU5iOnzXU0jbHhFaRHH5oO0Ek=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XeDhny6cG31IwHwIGLGmbQTwAdy7iPEI7mevhO3fs2yb1m0p3mLUdNZX26opxGvZr
-	 As+sKnFBFQQEzBbxV363TQy31T8BWB0LuRnWdrQMF6v8KqRzGT5TY3/VeZ+bZHCjxp
-	 //my7e1wqZcR1ICU2k94Ko+tGq25bvdNr4kT4Geu5FTZJShvqKwm4J6H+65fSOoouK
-	 8K9zvHO3ttXdEhwkV8g0jG2tw5H/MMBK1WT5uGpJ/HFMOyjZeoVUnUin7L6v6rnD66
-	 8M5nFaQjSHloNxs8mwfl4kbtN5Dwyxs6yL4it5hMNEix7/0Lz6b/NLQGnLgQrLi7nM
-	 zQh4cIT/eZWPw==
-Subject:
- Re: [PATCH net-next v3 4/4] net: stmmac: dwmac-sun8i: support ethtool rx-all
-From: netdev-bot+sashiko@kernel.org
-To: james.hilliard1@gmail.com
-Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
- clabbe.montjoie@gmail.com, kuba@kernel.org, o.rempel@pengutronix.de,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Date: Thu, 03 Dec 2026 07:28:10 +0000
-Message-ID: <179628289003.3146.14023443061034999351@kernel.org>
-In-Reply-To: <20261201-submit-sun8i-rxall-v1-v3-4-01aa6280e6ae@gmail.com>
-References: <20261201-submit-sun8i-rxall-v1-v3-4-01aa6280e6ae@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDZ2GqSD
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4cac7a7d3cso2102476566b.3
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 23:30:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796283053; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nFkBkj/XP5KwovBuDvPqB/Crt1VunTZJP4AKUHYgDW6Sad+jWkSujjDreA6mb68MPM
+         MwmGpG+5Z6LQ10Pv549nAs+XeKqtDBCm6K0QpNxIm3+DYumu1ITmh75wtLRLLiOXmhPX
+         YPNl5Z4AJ39dRsCW4PNNzYNNcfJfY8Qez70iE6yoaK8EjlclV3IJFi5p2tNRwD9M4ED8
+         7BjFXKaCMynk6QR2ZMPgWAS13Dioq32dGtHYOrhjCRzyDRB6jh90rfk+hBOUWE8ur78P
+         SSmWWdjgPkfecuewHlNHnDEf3GznnJYo7S80+ALuPS+7vh//iSG2CP55dqkpRVIDfB5H
+         BfDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
+        fh=emwc9UND+SLwBxtQ8+kcpoFYLPOUJT68k2yTnEPCxvA=;
+        b=aIWaSDCMhZjyxC37FT1AaH0tJ7jTijnR8EIGUYwjnuwBGvn2QreS+4MoZnAdKE1pmE
+         Ff/s8PyiPQqa9JpQnuIDea16V2hPOQFYG/FAo/6ByG9o/XjWEMp3txq1kZ83PznPuwUe
+         i0ixsdRWCcwKrU8IxPj307hB0Z2Pd4yryRnyaAiE0Lq5ojemJrAgbflokiVxmw+4MCc+
+         dNnAzRz5DlnneWt+/XEs+2CpRGsYd8R/7NvzL5ByFZ+bHdLy2qKXgUS82vvpmmro9rX8
+         V1bpoxjJPBxqdws75VhVClC23vtrfVdkiCNfmW2AwrAnhMG4LpCW5QgZaV28Pzr9YCDR
+         AtTw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796283053; x=1796887853; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
+        b=hDZ2GqSDxfwJW5QRM5Tb2vcF0B01gTQMGLefmqa8LW5pC3c4sNmANJ5zWnFz/EMngu
+         5ZaILuvLLXi6on1m3F+Rj2r2GBG6F8mpoaGynLv0PxuWtejdGOC5X1Ucf0SDE5y/J7xu
+         Xfi0hWyGNBjj/uBXq1ZOKB40w3pmOMvlwhVHqjCULyEO1LKcejDv1i1+n+TbiAaeMrm8
+         ybg6l8twQ79nl7d5jHyhG7anDRNMBGPiQgUvBt/fVzSZ2CftIoQgJoFHb7GtSb5+Fxf6
+         MLIRTtOUC//YoixIfWV0M/ivNHA/Xf+var31e29qZRNe4q8fUv23m6SkMMFZPbaS6EXL
+         uDAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796283053; x=1796887853;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hvCNoRUcQ+AAWV+dpgvxdCgONbfximnH9JA27/04xFo=;
+        b=JDUEprMc61SzJaNKHOCmyK7ij+f+YLVjA8CSut1zmAmSUsNiSgEeZ+zn7oGuIhZKjE
+         d2nzVwDwEk45unDJYEIVzJa11lFVdole8X0AB2wP0e/S70U7Sx2Md+IlaO2E6KvJc/uW
+         eZF8dJUEOUAE3nL34LpkoelfEm60I4zoA+1ndHxL710aQVtxqOOlKhhf5GDQINnEq6/U
+         4HYdta0FWT+EO2WWvmB3oBANittIkZZWdEMS8qLumskhtGI4EG4zN5ShsygI+IEmpRIM
+         zTh51pdneYy8Lq095yH9kDzDPYC1rfq7bYI57vfXg+yiA555npMq7+J7Zh5RPK5eB6GW
+         utTA==
+X-Forwarded-Encrypted: i=1; AL+hErFRwiEeHOl7bpVC0ypmS/gdXi4seaBvW1oYnA4R1Dxg1uEA2We6fZ4zTkIw+dXGEUYjrQbJaEg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cobim10lwvgGUhgksLkWZJnnuzegYtSp07wmRYNG2fk+LuBB+
+	OP2MyNEds6X+0b8+AR6ZduKfWluIDnbZyMzu+9AdrA90be23VdfVR0Q+dQ/J1t6zUMRnQeXYtBi
+	F3GwAXxWBt+R/QXctdDyliK1lXkkjsKs=
+X-Gm-Gg: AZFdTZeyRHhn+Acuf3jxQ8ZHjcZqrGytvEGW5vaJWrFlOuXITwWQiLHL49UWoUl+RUV
+	Yuawwr+A9zAx/gLulAUH+jkR0VXeREiA6WXjq+dJTzj/9jscCZHRueHue6TwoxPAjnIi1eqhGPA
+	wdh3kl3RZ0BD3hjDWqVAlZDus5OHMj09HHAfuvXpktbrN1UUpPPtvnxsI2KQvqDnnUUexkv8jrG
+	JkWTxL4zVSHIjaoXQTxw7PI0iYqlvQ6opWp8EAJn9YlZzO59LCs3VpFt7D2oKPEkUs/v6Y4CGjm
+	wxWuIy+ZrkrPyohaOKZCmbMHZxqKGhngwHe4DTg1n0yk5/Vyp2YN8aWccD2ZWntOq1t+TtQP+nK
+	/9j0zv1xeY23sXkG3vjimEHu8C1dwUOLM2Favmw==
+X-Received: by 2002:a17:907:1b0c:b0:c51:e6ed:9e0c with SMTP id
+ a640c23a62f3a-c51e6ed9f6emr1435486666b.12.1796283052603; Wed, 02 Dec 2026
+ 23:30:52 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,109 +104,81 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
+ <20261202144329.3167956-3-a.shimko.dev@gmail.com> <6bead654-3177-4326-909b-c7b52fa4a4ee@lunn.ch>
+In-Reply-To: <6bead654-3177-4326-909b-c7b52fa4a4ee@lunn.ch>
+From: Artem Shimko <a.shimko.dev@gmail.com>
+Date: Thu, 3 Dec 2026 10:30:40 +0300
+X-Gm-Features: Aa3M54orhhWg4qLKwoH2VQPwEAYExSF3hC4NvRp8vtZn8eDonszx2DlDJT34Do4
+Message-ID: <CAOPX744wYc7JLrjcePWWpAyU_Uzbd37hsxBfjwAmUYRwu1nWow@mail.gmail.com>
+Subject: Re: [PATCH net-next v8 2/3] dt-bindings: net: dptel,dap8211r: add LED nodes
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, maxime.chevallier@bootlin.com, 
+	pavel@ucw.cz, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-leds@vger.kernel.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Andrew,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+On Thu, Dec 3, 2026 at 2:45=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> On Wed, Dec 02, 2026 at 05:43:25PM +0300, Artem Shimko wrote:
+> > Document the optional "leds" node supported by the DAP8211R PHY.
+> >
+> > The PHY exposes three configurable LED outputs, each of which can be
+> > assigned a color, a function and a default trigger.
+>
+> It this needed?
+>
+> >    - $ref: ethernet-phy.yaml#
+>
+> contains:
+>
+>   leds:
+>     type: object
+>
+>     properties:
+>       '#address-cells':
+>         const: 1
+>
+>       '#size-cells':
+>         const: 0
+>
+>     patternProperties:
+>       '^led@[a-f0-9]+$':
+>         $ref: /schemas/leds/common.yaml#
+>
+>         properties:
+>           reg:
+>             maxItems: 1
+>             description:
+>               This defines the LED index in the PHY or the MAC. It's real=
+ly
+>               driver dependent and required for ports that define multipl=
+e
+>               LED for the same port.
+>
+>         required:
+>           - reg
+>
+>         unevaluatedProperties: false
+>
+>     additionalProperties: false
+>
+> It seems like you are just duplicating this.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I was initially doubtful about the necessity of this commit,
+since neither maxlinear,gpy2xx nor other PHYs (realtek,rtl82xx,
+motorcomm,yt8xxx and etc) have LED descriptions in the yaml bindings.
 
-- [Medium] sun8i_dwmac_set_rx_all()
-  (drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c:665-674) does an…
+Yes, let's drop the dt-bindings patch, as ethernet-phy.yaml already covers =
+it,
+and the number of LEDs is verified within the driver itself.
 
+Thank you for your review =3D)
 --
-
-net: stmmac: dwmac-sun8i: support ethtool rx-all
-
-This patch adds rx-all support to dwmac-sun8i. Runt forwarding in
-EMAC_RX_CTL1 is set from NETIF_F_RXALL at core init, and a new
-set_rx_all op updates the bit on a running interface. Frames with
-complete wire errors, runts included, are now returned as
-rx_error_frame | csum_none instead of discard_frame.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> index 8377dc7985377..c1c5ab38022ac 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-
-[ ... ]
-
-> +static void sun8i_dwmac_set_rx_all(struct stmmac_priv *priv, bool enable)
-> +{
-> +	u32 v = readl(priv->ioaddr + EMAC_RX_CTL1);
-> +
-> +	if (enable)
-> +		v |= EMAC_RX_RUNT_FRM;
-> +	else
-> +		v &= ~EMAC_RX_RUNT_FRM;
-> +	writel(v, priv->ioaddr + EMAC_RX_CTL1);
->  }
-
-[Severity: Medium]
-Can this read-modify-write of EMAC_RX_CTL1 race with
-sun8i_dwmac_flow_ctrl()?
-
-The commit message says:
-
-  "RX_CTL1 also controls DMA, but RTNL serializes the ethtool update
-  with open, close and reset. ... The setter can therefore update the
-  register directly."
-
-sun8i_dwmac_flow_ctrl() also does a read-modify-write of the same
-register:
-
-drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c:sun8i_dwmac_flow_ctrl() {
-    ...
-	v = readl(ioaddr + EMAC_RX_CTL1);
-	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
-	       EMAC_RX_FLOW_CTL_TH_DEACT);
-	if (fc & FLOW_TX)
-		v |= EMAC_RX_FIFO_FLOW_CTL | ...
-	writel(v, ioaddr + EMAC_RX_CTL1);
-    ...
-}
-
-It runs on every link-up from the phylink resolve worker:
-
-phylink_resolve()
-  phylink_link_up()
-    stmmac_mac_link_up()
-      stmmac_mac_flow_ctrl()
-        sun8i_dwmac_flow_ctrl()
-
-phylink_resolve() takes pl->phydev_mutex, phy->lock and pl->state_mutex.
-It never takes RTNL.
-
-The new setter is only protected by RTNL in stmmac_set_features():
-
-	if (((netdev->features ^ features) & NETIF_F_RXALL) &&
-	    netif_running(netdev) && netif_device_present(netdev) &&
-	    priv->hw->mac->set_rx_all)
-		priv->hw->mac->set_rx_all(priv, features & NETIF_F_RXALL);
-
-Close and reset go through phylink_stop(), which stops the resolve
-work, so their RX_CTL1 writes are safe. The ethtool path does not
-stop it.
-
-So "ethtool -K ethX rx-all on" can overlap with a link-up resolve. If
-the worker reads RX_CTL1, the setter then writes RUNT_FRM, and the
-worker writes back its stale value, RUNT_FRM is lost. NETIF_F_RXALL
-then reports on while the MAC still drops runts.
-
-The opposite order can also happen. The setter reads, the worker
-programs the negotiated EMAC_RX_FIFO_FLOW_CTL and threshold bits, and
-the setter writes back its stale value. The flow-control setup is then
-lost until the next link change.
-
-Would some locking between the two paths be needed here? If not, could
-the commit message be updated to cover the phylink resolve worker?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae%40gmail.com
+Best regards,
+artem
