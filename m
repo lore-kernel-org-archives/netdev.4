@@ -1,58 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299650;
-	b=uHhM6GQqTWAeDA7O67oNrFwycwmPJqZ8UCJ5NngstuQgXegJUIG50hweiBM1Q/zrsahm
-	 2PIX9Jd66CdgiYy1y2UrerptpKptRzG4atdnYxI55nhhQmUDrTMSmv2mXqE8RmCo8QC0E
-	 JEJFGtlWIcscoIBruwa3T6sB69I1vPWIvEXho0i3lPLiRsT2y4/dbD9refhf23FtEX7fp
-	 o0FajyEfSXeeAeRUacNL2/RAMj8MrXAYVbBMWpZYYWAMoiTKw9h1W3o3fKLAqdHKt2wKA
-	 nwDtVH0BsPKhvSRsKtnN7WlckLIpNtU6zUiEvB9v1PVufWBhHEd5Jxf3i7JZ1WJ0yaQ==
+	t=1796299730;
+	b=POMaiokwTrJ/WxwbL3C5kRv9GAJ7jj86aBl3r5XTw8vwXkfihpEA95unJ9Iwfx57eJ38
+	 3CDJ776aIbk7B+cf/sN+y+MjkuN6dH/wInwwAneMw6PTlP83ZshEnoXcIjmBwAxWb5uMC
+	 VNu2W8MQT7ef/Rnth8hlA0MbBjBDZKLpRIu1P7w0znORx0UDQNvNlGG1OckZha6PsMelX
+	 mP6XEK8cIx1NnQ3oqx9E/anthInuBhSOlDVUXg5OsuVsf2Uq/UjP4gixvxupf1q+Smq+R
+	 qlGE82uQtbxb1dcic56da5Rol3LLlNVy7vcmKC91KgKq0WqnQkuLtpn0209+EZW/bYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299650;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=6x5uTWVRKeoJFFhQBOeDjmy6nEUYOV1Zek4gbyYMjGc=;
-	b=ef62qU6FsWV8IHQNQDZyLBOpOGx5PLl/as1EgD1nIu+f1lXcd01pavsDRysnTXp48Jkk
-	 bcD2fUjt211W9Qg00AbckkK9pFg72UCDiCGrGMpIz7w9Vs5psLuCVM8UfC6PA4XPh78c4
-	 FCiT9nMjGmm/wBwFeAgdEWcK1bUZMgsfSr+xMKZgf9EOA3pTOYrGz1aLjLUUCNgV/rR6l
-	 ECYu36oHf8bXOl+5SD2/z0hvM171QsquqJKOfkosoIRSiUJuGlqGTycuiB0KKyzH5KPzl
-	 kCDUJTNz4eR5BrQeyAj/6z45o/q/CZz07ZNuu85G0yAU/BoGryKrxaSV1bpOhyQOxrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299730;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=4qUgSLGjRJmw//guyR/fHk5bLstY9Ic6aY3h22UZyWU=;
+	b=r1IZrVDljGzH0WzIPYaQZYzovJCpWXY+/6BTthFedM+FVJqa3eeL/Gv/HUXcq3lhzC4e
+	 URWrmEX7SJsGjcA//hAJilHwzA5ZilcPuYzJ6DiHtrYeWA+XIqkXt9Ij7jFJKFGZ/h7LE
+	 kP+eibmpdkIEqBzolQDhk8OUSLdTUCC48XJKu9KWUVlAkaQ7UKlUWBdRZc1vyRSS+VBIC
+	 gO2K3D9D+KHXqfKOwH58hl06o0033NHL4aR3EkXJ3kfl1coKVNrB1r2vStpaWSGVELDBl
+	 qwXwNAEefYBbZTT2FcvukOEfvNeqWDlhvlKdniP1kZDeW9S91TGqzpvIegwbFef1TLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sUiMrlzt;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=me5g58QM;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E707606A332
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 12:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E707606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F86D606A6B9
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 12:08:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F86D606A6B9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sUiMrlzt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id E04501A18FC;
-	Thu,  3 Dec 2026 12:07:28 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B40FA604ED;
-	Thu,  3 Dec 2026 12:07:28 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2395E11EA17F1;
-	Thu, 03 Dec 2026 13:07:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796299647; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=6x5uTWVRKeoJFFhQBOeDjmy6nEUYOV1Zek4gbyYMjGc=;
-	b=sUiMrlztNFsWfORKVB1C0tTt4c17U1VCP3b4wDNZ/EVO1eBQT+wCIcnE7AnNCj+Pyx+qfq
-	JEpJBzUyroBfGU6BVMG91q2nnkdMHHkap1IK8tWXl0lhh2QB8EPhj5W+mfpdaX951j4gQn
-	w02twoYKxoicIiCWUr9aBzEqr/XKxIhIjDNpFwdJb/cJtpQ5O5qrfFA2xMIhH2tEvFofcC
-	pUttPayNKwUoolzqxRuPJO8hi/dmWo5bzTrRPeP8R62Hc9gfEVC8HLuCJK8QV47+aGJr21
-	CFNvQvtCIxV9CGqvythaiA/7Ecm/ghSCyz7JuruPy/j5aiUc7qiVFAuI9qRz7A==
-Message-ID: <bf44d08a-85a6-47a3-bfe1-244968c56afc@bootlin.com>
-Date: Thu, 3 Dec 2026 13:07:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=me5g58QM
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so110892705e9.3
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 04:08:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796299728; x=1796904528; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4qUgSLGjRJmw//guyR/fHk5bLstY9Ic6aY3h22UZyWU=;
+        b=me5g58QMoyawQNzqeS0TeKsm2fqZ3aeFuAtuCxaMoQpAnwQEfr3yco8oajiG6jXN4p
+         MPFFJwiVLmH8R4ILzvjYKiPxqirKiWyZHWy5DdC8qaKxF2rBgkN5hENzn7fKZWaC77/4
+         1ZDbzlLzZu7EI2Te87znViQ3dSWXH31Ceb070KkLOaiNB8JCoX/hLPTAcmlNjkJQ0VYk
+         Yo2T3/5lk6Kl2k6HR4tUQX/Z4bIgTxDrpKIgZAWMmvFcZgFgaKtMqcCOaB0f7TBOkbhE
+         MjTO6e51uBWMc0t9Z9YVa4Xl0z/O0O1kniiVaz8XblDq1NVJHH1X9XBCTMUzXwqbGN7i
+         jCxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796299728; x=1796904528;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4qUgSLGjRJmw//guyR/fHk5bLstY9Ic6aY3h22UZyWU=;
+        b=kYroK1gssj2Kwd1vfNT7Q5aP52ZoWUHaTeInA5qFBk5CHsUrYfEdw123yAdjz85uo3
+         /K1PrITKCK7d8aVaW9xi3fuMCn3IBjGUd/TydHVqAP8aStsbhe1B7iE6ePslWYp7l17M
+         Wnu2wRHhOgAYho1WFalxAd/dB6yeBbmz1wLnnempHi3KvKYr/Pi6YPUHL7Am6TJbWaST
+         baS6ikxZcRuj0iOCd+B/aYfzWfKA2XYIoZIFr9QtZGlNDoMnxMlSzGOZL7z5+YsPCysX
+         GzSEehgRSjWoGHx7hUeaVWK54Kf+BjOeD44L4F0KV2NUDUkT2czv+Q60C2FWWDtvU3cP
+         VNdA==
+X-Gm-Message-State: APuU4Z/4hEOuDnWefjrMW963id9vqRpJZIT8CFpxGo1844kxvQBV/ust
+	rZI5VfUciTJIG8H6Fji3GywJVWX2fyBrq0MLOhKGnemzVYvm6pbxVEoc
+X-Gm-Gg: AZFdTZfPbg05uhZBhBQIsJyB64+SFxQcgPJAHkoeJF0uCXhK4Th+gimTTQmucn6D5jk
+	aL2cUXPH4QhqvTBX6vSUt5zdxD58zKFySKUTN4vaGTN1e6J/xFC8i2yBB+Pw+tl7hovDbXJuaWp
+	aTtmLl66Nl4qmqCoQBpCETY9UfZTIdnrt21ZtQrJA6YVInyme0qp/4cnnmM0iQJu32Jeev0kgJy
+	GeJCg5g90906Ho9umepcW5lqp5FmA5URC2Z9mae/a03EXc3l25HMnGNOjnKSO27lVAGYxAbUUEW
+	6DgnHuAphYDAUVFcZGwI+2sxoox0+qrb69ym8c7XM1obhf6JXNyuQ8pQctPN7FkOVbC+pILfDmL
+	CaRjImtCTb+Fw7dOkAXi2Rqc7FEtx9lyASGWdLC+IMZovIFjWHwt+8XcYiOBGJDCos6yMZ1Zl7+
+	1YR8guRB+bklRHQv980ZMzofqxl7bYQDNRjWrX4L241oM+/NC1LM8iZh3e3C0qcHFmqWnyRvPLF
+	kMKv+B+dXYJwNKf9rixXI6lvY31ONPWEQ/TW0F06Oe1HIah8b9MUXzMOSHu/SNHESZHkq6fcaYW
+	udx18sHXJV0zd8sz7Sk1KGLKBdUF4Xfs5IgcC3mzOlJU2eAHNcRLMgQxD42k+kz+xAI7oSerf2B
+	cvCJ2H0Dw3vqmCG04KZXxss9IRA4kFd1CeA==
+X-Received: by 2002:a05:600d:a:b0:4bb:aa4f:c01d with SMTP id 5b1f17b1804b1-4bbaa4fc151mr462654865e9.1.1796299728417;
+        Thu, 03 Dec 2026 04:08:48 -0800 (PST)
+Received: from pc.tail250202.ts.net ([87.110.86.243])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f281sm80338407f8f.22.2026.12.03.04.08.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 04:08:47 -0800 (PST)
+Date: Thu, 3 Dec 2026 14:08:46 +0200
+From: Janis Edvarts Lacis <janislacis06@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com, 
+	jasowangio@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, peterpenkov96@gmail.com, maheshb@google.com
+Subject: Re: [PATCH net] tun: reject iterators that are not user backed in
+ NAPI frags mode
+Message-ID: <p3zscayysvtdu33s5dpjxnk2vf5befehvkaxdmqslany7z7rvk@f3eocm4bt2uh>
+References: <20261129171337.815175-1-janislacis06@gmail.com>
+ <179605890863.3146.9327234366805987306@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,91 +99,208 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: intel: Do not call pcim_enable_device()
- on resume
-To: arina.kharlamova@mbzuai.ac.ae, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Bjorn Helgaas <bhelgaas@google.com>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Philipp Stanner <phasta@kernel.org>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org
-References: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179605890863.3146.9327234366805987306@kernel.org>
 
-Hi,
+On 30 Nov 17:15, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The new early return `if (!user_backed_iter(it)) return
+>   ERR_PTR(-EOPNOTSUPP);` in tun_napi_alloc_frags() runs before…
+> - [Low] The commit message understates what the bug does.
+> 
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but the same 'skb
+>   lengths do not match the fragment layout' bug stays reachable with a…
+> 
+> --
+> 
+> tun: reject iterators that are not user backed in NAPI frags mode
+> 
+> This commit adds a user_backed_iter() check at the top of
+> tun_napi_alloc_frags(). Iterators that are not user backed, such as the
+> ITER_BVEC used by io_uring fixed-buffer writes, are now rejected with
+> -EOPNOTSUPP. Before this, the fragment loop read bio_vec entries as if
+> they were iovec entries.
+> 
+> Link: https://lore.kernel.org/netdev/willemdebruijn.kernel.3587ccd7685e2@gmail.com/
+> 
+> > This can result in an SKB where the sum of the fragment sizes does
+> > not match skb->data_len. This was reproduced using an io_uring
+> > fixed-buffer write to a TAP device, see the reproducer code below.
+> 
+> [Severity: Low]
+> The code change itself is fine, but does this description understate
+> what the bug does?
+> 
+> In tun_napi_alloc_frags(), bvec[i] is read as a struct iovec. On 64-bit
+> little-endian, iov_len overlays bv_len | (bv_offset << 32), so fragsz is
+> 4096 when bv_offset is 0:
+> 
+>     const struct iovec *iov = iter_iov(it) + i;
+>     size_t fragsz = iov->iov_len;
+>     ...
+>     frag = netdev_alloc_frag(fragsz);
+> 
+> netdev_alloc_frag() does not zero the memory. Later, tun_get_user() calls:
+> 
+>     err = skb_copy_datagram_from_iter(skb, 0, from, len);
+> 
+> This fills only data_len bytes of the frags and returns 0 once len is
+> used up. The skb is then passed to napi_gro_frags().
+> 
+> With the reproducer output (len=5042, data_len=946, frag_bytes=4096),
+> 3150 bytes of stale page-frag memory sit inside a frag labelled 4096
+> bytes.
+> 
+> Could anything that walks frags by skb_frag_size() read or transmit that
+> memory? Two examples are an SG-capable NIC driver after bridging or
+> forwarding, and skb_segment().
+> 
+> If so, could the commit message mention the possible kernel memory
+> disclosure, so stable and security triage can weigh it properly?
 
-On 12/1/26 20:14, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
-> intel_eth_pci_resume() calls pcim_enable_device() although the device
-> is enabled in probe and intel_eth_pci_suspend() does not disable it.
-> Since commit 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled
-> status bit") each call raises the enable count. Since commit
-> f748a07a0b64 ("PCI: Remove legacy pcim_release()") each call also adds
-> a pcim_disable_device() devres action. Both pile up with every
-> suspend and resume until the device is unbound. The call does not
-> touch the hardware, because the enable count is already above zero
-> there.
-> 
-> The device stays enabled across suspend, so drop the call.
-> 
-> Fixes: 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled status bit")
-> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+I have reproduced only the length mismatch, I have not verified whether
+this can lead to a kernel memory disclosure. I'll mention the
+possibility of it in the v2's commit message.
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> > diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+> > index ae05b1e58abaa..864945f2fac20 100644
+> > --- a/drivers/net/tun.c
+> > +++ b/drivers/net/tun.c
+> > @@ -1502,6 +1502,9 @@ static struct sk_buff *tun_napi_alloc_frags(struct tun_file *tfile,
+> >  	int err;
+> >  	int i;
+> >  
+> > +	if (!user_backed_iter(it))
+> > +		return ERR_PTR(-EOPNOTSUPP);
+> > +
+> 
+> [Severity: Medium]
+> Can this early return leak a recycled skb cached in tfile->napi.skb?
+> 
+> The return happens before napi_get_frags(), and before the free label
+> that calls napi_free_frags().
+> 
+> tfile->napi.skb can still hold an skb from an earlier write. That
+> happens when napi_gro_frags() returns GRO_MERGED_FREE:
+> 
+> net/core/gro.c:napi_frags_finish() {
+>     ...
+>     case GRO_MERGED_FREE:
+>         if (NAPI_GRO_CB(skb)->free == NAPI_GRO_FREE_STOLEN_HEAD)
+>             napi_skb_free_stolen_head(skb);
+>         else
+>             napi_reuse_skb(napi, skb);
+>     ...
+> }
+> 
+> napi_reuse_skb() ends with napi->skb = skb, and tun_get_user() then
+> just unlocks napi_mutex.
+> 
+> Now suppose the next write is an io_uring IORING_OP_WRITE_FIXED
+> (ITER_BVEC) to the same IFF_NAPI_FRAGS device. tun_get_user() jumps to
+> drop with an ERR_PTR skb:
+> 
+> drivers/net/tun.c:tun_get_user() {
+>     ...
+> free_skb:
+>     drop_reason = drop_reason ?: SKB_DROP_REASON_NOT_SPECIFIED;
+>     if (!IS_ERR_OR_NULL(skb))
+>         kfree_skb_reason(skb, drop_reason);
+> 
+> unlock_frags:
+>     if (frags) {
+>         tfile->napi.skb = NULL;
+>         mutex_unlock(&tfile->napi_mutex);
+>     }
+>     ...
+> }
+> 
+> The ERR_PTR skb is not freed. Then tfile->napi.skb = NULL drops the
+> only reference to the recycled sk_buff and its head buffer.
+> napi_free_frags() at NAPI teardown cannot reclaim it either, because
+> napi->skb is already NULL.
+> 
+> A write that GRO merges followed by a fixed-buffer write would then leak
+> one skb per pair, with no limit. Before this patch, the bvec write
+> reused the cached skb instead.
+> 
+> The existing -EMSGSIZE early return just below has the same flaw.
+> However, this check adds an easy way to trigger it for a whole class of
+> iterators.
+> 
+> Would it be better to do the user_backed_iter() check in tun_get_user()
+> before taking napi_mutex? Another option would be to clear
+> tfile->napi.skb in unlock_frags only when it was actually used or freed.
 
-Maxime
+Instead of moving the check to tun_get_user(), we can do goto free in
+tun_napi_alloc_frags() if the initial check is false. napi_free_frags()
+is NULL safe therefore no issues arise. I'll do that for both
+user_backed_iter() and the existing -EMSGSIZE branches.
+ 
+> >  	if (it->nr_segs > MAX_SKB_FRAGS + 1 ||
+> >  	    len > (ETH_MAX_MTU - NET_SKB_PAD - NET_IP_ALIGN))
+> >  		return ERR_PTR(-EMSGSIZE);
+> 
+> [Severity: High]
+> This is a pre-existing issue and was not introduced by this patch. Can
+> the same mismatch between skb lengths and frag layout still be reached
+> with a user-backed ITER_IOVEC iterator? The new check lets those
+> through.
+> 
+> When tun_get_user() is called with msg_control set (the vhost-net
+> zerocopy TX path, TUN_MSG_UBUF), zerocopy is true and copylen stays
+> short:
+> 
+>     copylen = min(hdr_len ? hdr_len : GOODCOPY_LEN, good_linear);
+>     ...
+>     if (frags) {
+>         mutex_lock(&tfile->napi_mutex);
+>         skb = tun_napi_alloc_frags(tfile, copylen, from);
+>         ...
+>         zerocopy = false;
+>     ...
+>     err = skb_copy_datagram_from_iter(skb, 0, from, len);
+> 
+> Inside tun_napi_alloc_frags(), linear is the length of the first
+> segment, which the guest controls:
+> 
+>     linear = iov_iter_single_seg_count(it);
+>     err = __skb_grow(skb, linear);
+>     ...
+>     skb->len = len;
+>     skb->data_len = len - linear;
+>     skb->truesize += skb->data_len;
+> 
+> Suppose the first segment is longer than copylen, for example 1500 vs
+> 128. Then skb->data_len wraps to roughly 0xFFFFFAA4 and truesize wraps
+> as well, while skb->len is 128.
+> 
+> Would the following eth_type_trans()->skb_pull_inline()->__skb_pull()
+> then see skb->len < skb->data_len and hit BUG()?
+> 
+> If the first segment is shorter than copylen, the frag sizes exceed
+> data_len instead. That is the symptom this commit describes.
+> 
+> It looks like the cause here is the length argument passed in, not the
+> iterator type.
+> 
+> Reaching this needs an IFF_NAPI_FRAGS tap used as a vhost-net backend
+> with experimental_zcopytx=1. Once that is set up, the guest's TX
+> descriptor layout decides whether it triggers.
 
-> ---
-> I found this while checking the other drivers that call
-> pcim_enable_device() again on resume, after the discussion of the t7xx
-> fix:
-> https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/
-> 
-> With the help of an AI coding assistant (Claude); I reviewed the
-> analysis and the fix. Not triggered at runtime. Compile-tested only,
-> not tested on hardware.
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c | 6 ------
->  1 file changed, 6 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-> index fcd8008545c2..d624f61a35d9 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-> @@ -1269,15 +1269,9 @@ static int intel_eth_pci_suspend(struct device *dev, void *bsp_priv)
->  static int intel_eth_pci_resume(struct device *dev, void *bsp_priv)
->  {
->  	struct pci_dev *pdev = to_pci_dev(dev);
-> -	int ret;
->  
->  	pci_restore_state(pdev);
->  	pci_set_power_state(pdev, PCI_D0);
-> -
-> -	ret = pcim_enable_device(pdev);
-> -	if (ret)
-> -		return ret;
-> -
->  	pci_set_master(pdev);
->  
->  	return 0;
-> 
-> ---
-> base-commit: c712df600d056cc35ef7621e43c8e12513bae886
-> change-id: 20261201-s2p-d103-40aa9498b98d
-> 
-> Best regards,
-> --  
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+I'll look into this and send a new patch if needed.
 
+pw-bot: cr
