@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268715;
-	b=FSBKa0tdMaDg/6BnLsY4CddnuJP8wLZbyV/NAPUtRa4VQkD8wKGRqwpc4MtkRbfd6sHG
-	 DknKgLg4dz5gccrwqpaeCqgN5HneWV99sMVAFUtO6MklWSoQ+lvaGhZ90LL2KS4TxlUEK
-	 Ys6/ZTo09fGrw7K/0j4HmJ2vhSyApkMoKhGv7fJ+W5JD2+PIclkJf91eS4Pg1gRl8ywuI
-	 QL+j/Q4xX8cYfL04Fzuz+E15uARNUvb9eNBeP+E3GfZC2h1uDtGIQxYQJNWkcdIvJ8OVy
-	 wyasZtSnrfaDwWFCL4lOU/th3NJPdqyrkpVVgR2uu9YWhFnAIPdCxDclnY2/92mv2Ww==
+	t=1796268896;
+	b=AaMrnG+/ltQvvCyGtDN/UIwepjD22FA+fVQ9+V2FbF3umb4/qMlq6ATptBWavbtiYLrP
+	 edymA9mmUZsammrgHF5rxdd7FLXVVYzvYOTYeAZJFQ8osyuZ8AjB8YRmOHaozMufFej0v
+	 4O98Y6ImU76YzpXvQ3OVz6ONbrTnkDxBj+oRquwVdSfZe4HLhDk1uVUl9ZyaWmc2vWOxQ
+	 F8pYjXFxbLMAuc+0AQqDzgjv3v/srMKaPOTdfnooXoCq8LIrkd8yKqlVQc4nYqsiq1Cpg
+	 JxExB7kanlmALztrOeaTNthIPtWLvqIrj0UR685o5FVTMYZOThB52BEwOoTRMfgqXUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268715;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Mww6hhCaeC+6LztnNWl/jzkjZsWaWIsKGG8Ove/OlXA=;
-	b=r1rHd5Q35/cPAWTyvXWk0Ncj9D15+y3ekXDSTWYrc5GxDl3LlQLqDbsMNGTFdSxDjXE6
-	 qdpdNbGKOUImwpJWtO4Bih9zNpqqNjTTQU9lNkmD5kWvRwAazaPQOHswxQPIZphfGTKZO
-	 7tc9AeJ0Znj2aOpJwbf95m2d2jne+vmGYKKkTF/Y0IEfkSRghp4gJg6jgyJTQdWYgZ5cT
-	 3SlwsnnV5aHIdLvnMDP97dfsZu5qmz/3cfMG28RKpGGy4CALIQcUIOe6OwCXl9AHNLSax
-	 Bnv6bANctmU3GEcTgf3pe7MEzr2Ex1gICnP5yKlBhWOltTr/7cGtXhFDX1qdgavq2yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268896;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=HXatSNPfG7AkOSCQIZ0APDuzBEHbPnMuTM+8s9+4jSQ=;
+	b=yL9MxnwLjzRh19GaOnTkrvP3nmx6l2KEcfsxmdQDB9UMLXYaAZBBGKjcGkj5HTgS/HsW
+	 D0KwWB895Fi3W+xo/8tW/65R+FbGyNQefZ7yHi5BnqRBzwKnacfXRCKz0vG8ZYDfWSFBM
+	 CRzFQAHG1MZwxmo22Nxuc9tX4k/7YVQO1t9kdXCz1IoE8UdUUbFTUUJwV2kdXTNTI5Q25
+	 ps6GRoNblZHWGuoWnDF+kTBAvRq8duQt7lF/LLzWj26FJ8L10Beu36MpFM1ESsPiGXnYn
+	 WbG5x9cpgkfqTHNf9+GNvLET5DXXebiJ8xcAfd3QURfl4SfZbEs0vgrWPbXWH0n5IBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQucvEig;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lHUgqFoG;
+	arc=none smtp.remote-ip=95.215.58.126
+Received: from mta1.migadu.com (out-126.mta1.migadu.com [95.215.58.126])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28954606A330;
-	Thu,  3 Dec 2026 03:31:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C4D606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 03:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06C4D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQucvEig
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695661F00896;
-	Thu,  3 Dec 2026 03:31:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796268715;
-	bh=Mww6hhCaeC+6LztnNWl/jzkjZsWaWIsKGG8Ove/OlXA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mQucvEigtRVDSbX3M72nXylMuSwQUrkTgWKG7Ii+nVum0wXLMdq++LEVzZ6W6WlFF
-	 wQIAOZR2eufOhHsgX+Wg2QTrPRBdipnx3NFSohegXWrDE/BsizO7m7vaks7Zx1W93G
-	 c8uHhsdw7LBuSAtipFYsEcNouJAWviYIH0uYsGzBDuo8XVaNUGPPrhSWoMY6c2s4Is
-	 6HtgZlZ5mm4UrtbYIEcjEn6XDVRWFdY4GoTLn4Y3momaoTJTdo+R3ek3xIvv7jJdGg
-	 uTbzxC/Z14VKa0w8ZsGgDhbcsljKcI/G3L+ykaIrH2UoE7YhMjkC93GtyTZazlucFl
-	 eExoQ+sr9IiIA==
-Subject: Re: [PATCH net] net: dsa: clean up conduit state on setup failure
-From: netdev-bot+sashiko@kernel.org
-To: huxinyao@kylinsec.com.cn
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 03:31:53 +0000
-Message-ID: <179626871396.3146.6448387337235326256@kernel.org>
-In-Reply-To: <6323744BEA8D6888+1796182219.53640-1-huxinyao@kylinsec.com.cn>
-References: <6323744BEA8D6888+1796182219.53640-1-huxinyao@kylinsec.com.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lHUgqFoG
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=mYbDEp2NP9rNoN6ul5HeQ/YLx+MHcYLmBEb5/hF2Qy4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796268893; v=1; x=1796873693;
+ b=lHUgqFoGEu9Aj0HIhf9h3UC2Z8kD+h7B5iLcD0ofHPqavaEtNiofkHbGOkQ5alh7nxGOd7dC
+ WZhul6hAiBPECdkDK1qe7iMBATycKXo4UPj3gqTgvxyFtZ1ywJWFyLqTumXQLqQjvLcw38oZ33j
+ qWQvfqDjjp3kWB4cFerQI5EY=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id a1b1833202612895;
+	Thu, 03 Dec 2026 03:34:52 +0000
+X-Mizu-Trace-ID: a1b1833202612895
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 11:34:41 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: willemb@google.com
+Cc: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] bonding: roll back fail_over_mac if enslave
+ fails
+Message-ID: <axDjUdZzsi5OisBe@fedora>
+References: <20261124-bond_fail_over_mac-v1-1-9caee319331f@kylinos.cn>
+ <willemb.21a10875e7797@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,133 +69,88 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <willemb.21a10875e7797@google.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Willem,
+On Wed, Dec 02, 2026 at 09:02:01PM -0500, willemb@google.com wrote:
+> Hangbin Liu wrote:
+> > From: Hangbin Liu <liuhangbin@kylinos.cn>
+> 
+> > bond_enslave() can change bond->params.fail_over_mac as a side
+> > effect: when the first slave cannot set its own MAC address and the
+> > bond is in active-backup mode, fail_over_mac is forced to "active" so
+> > bonding never writes the slave MAC. If enslave fails later, the
+> > forced value stays behind, silently changing a user-configured
+> > option after a failed operation and affecting subsequent failover
+> > behaviour.
+> 
+> > Snapshot fail_over_mac on entry and restore it on the error path.
+> 
+> > Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> 
+>     When respinning, please fold the discovery context and the WireGuard +
+> XDP
+>     reproducer from your reply to Paolo into the commit message (per sinfo),
+>     and consider adding:
+> 
+>       Fixes: 3915c1e8634a ("bonding: Add "follow" option to fail_over_mac")
+> 
+>     Also if targeting net-next.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Sometimes I'm a little confused whether the small/corner fix should be target
+to net or next. Usually we post all fix to net. But last time I was told
+to post none critical, small fix to net-next.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> 
+> > ---
+> >   drivers/net/bonding/bond_main.c | 2 ++
+> >   1 file changed, 2 insertions(+)
+> 
+> > diff --git a/drivers/net/bonding/bond_main.c
+> > b/drivers/net/bonding/bond_main.c
+> > index 9249a79a168e..3817c82e89e2 100644
+> > --- a/drivers/net/bonding/bond_main.c
+> > +++ b/drivers/net/bonding/bond_main.c
+> > @@ -1890,6 +1890,7 @@ int bond_enslave(struct net_device *bond_dev,
+> > struct net_device *slave_dev,
+> >   {
+> >   	struct bonding *bond = netdev_priv(bond_dev);
+> >   	const struct net_device_ops *slave_ops = slave_dev->netdev_ops;
+> > +	int orig_fail_over_mac = bond->params.fail_over_mac;
+> >   	struct slave *new_slave = NULL, *prev_slave;
+> >   	struct sockaddr_storage ss;
+> >   	int res = 0, i;
+> > @@ -2412,6 +2413,7 @@ int bond_enslave(struct net_device *bond_dev,
+> > struct net_device *slave_dev,
+> >   	kobject_put(&new_slave->kobj);
+> 
+> >   err_undo_flags:
+> > +	bond->params.fail_over_mac = orig_fail_over_mac;
+> 
+>     Since commits 4dc5a40b3bc9 ("bonding: annotate data-races in sysfs and
+>     procfs") and 317cefdcaacc ("bonding: no longer rely on RTNL in
+>     bond_fill_info()"), bond->params.fail_over_mac is read without RTNL via
+>     READ_ONCE() in bonding_show_fail_over_mac() (bond_sysfs.c:268),
+>     bond_info_show_master() (bond_procfs.c:71), and bond_fill_info()
+>     (bond_netlink.c:804), paired with WRITE_ONCE() in
+>     bond_option_fail_over_mac_set() (bond_options.c:1587).
+> 
+>     Doing an unannotated plain store here — unconditionally on every failed
+>     bond_enslave(), even when fail_over_mac did not change — introduces a
+>     KCSAN data race against those lockless readers. Guard the restore and
+>     use WRITE_ONCE():
+> 
+>         if (bond->params.fail_over_mac != orig_fail_over_mac)
+>             WRITE_ONCE(bond->params.fail_over_mac, orig_fail_over_mac);
+> 
+>     (The pre-existing `bond->params.fail_over_mac = BOND_FOM_ACTIVE;` store
+>     earlier in bond_enslave() at line 2018 is also missing WRITE_ONCE() and
+>     is worth annotating in the same patch.)
 
-- [High] On failure, dsa_conduit_setup() (net/dsa/conduit.c:470-476) now
-  always resets the conduit MTU to ETH_DATA_LEN and writes `dev->dsa_ptr…
-- [Low] The new error-path comment in dsa_conduit_setup()
-  (net/dsa/conduit.c:473-475) is inaccurate and claims more than the…
+Thanks, I will update with this change.
 
---
-
-net: dsa: clean up conduit state on setup failure
-
-This patch clears dev->dsa_ptr and resets the conduit MTU on the
-dsa_conduit_setup() error path. It also adds a teardown loop in
-dsa_tree_setup_conduit(), so CPU conduits that were already set up are
-torn down when a later one fails. The goal is to avoid a use-after-free
-of cpu_dp once dsa_switch_release_ports() has freed it.
-
-> diff --git a/net/dsa/conduit.c b/net/dsa/conduit.c
-> index 1470885d5a5ee..4a56585531bd4 100644
-> --- a/net/dsa/conduit.c
-> +++ b/net/dsa/conduit.c
-> @@ -467,7 +467,13 @@ int dsa_conduit_setup(struct net_device *dev, struct dsa_port *cpu_dp)
->  out_err_ethtool_teardown:
->  	dsa_conduit_ethtool_teardown(dev);
->  out_err_reset_promisc:
-> +	dsa_conduit_reset_mtu(dev);
->  	dsa_conduit_set_promiscuity(dev, -1);
-> +	dev->dsa_ptr = NULL;
-
-[Severity: High]
-
-Can this wipe out state that belongs to another CPU port?
-
-The error path now always resets the MTU to ETH_DATA_LEN and writes NULL
-to dev->dsa_ptr. It does not restore the value dsa_ptr had before
-dsa_conduit_setup() was called.
-
-dsa_port_parse_cpu() does not seem to reject a conduit that another CPU
-port already uses, whether in the same tree or in a different one. In
-that setup the second dsa_conduit_setup() always fails, because the "dsa"
-sysfs group already exists on the conduit:
-
-	ret = sysfs_create_group(&dev->dev.kobj, &dsa_group);
-	if (ret)
-		goto out_err_ethtool_teardown;
-
-sysfs_create_group() returns -EEXIST, and this error path then sets the
-shared conduit's dsa_ptr to NULL. Back in dsa_tree_setup_conduit(), the
-new teardown loop runs for the earlier CPU port on the same conduit:
-
-	dsa_tree_conduit_admin_state_change(dst, conduit, false);
-	dsa_conduit_teardown(conduit);
-
-dsa_tree_conduit_admin_state_change() then does:
-
-	struct dsa_port *cpu_dp = conduit->dsa_ptr;
-	...
-	if ((dsa_port_conduit_is_operational(cpu_dp)) !=
-	    (up && cpu_dp->conduit_oper_up))
-
-Wouldn't this dereference NULL through
-dsa_port_conduit_is_operational()->dsa_port_is_cpu(), with rtnl_lock and
-dsa2_mutex held?
-
-Even if that call were skipped, dsa_conduit_teardown() would hit the same
-NULL in dsa_conduit_ethtool_teardown() and dsa_conduit_set_promiscuity().
-
-The cross-tree case has a similar problem. If tree B fails to probe on a
-conduit that tree A is using, tree A's dsa_ptr is cleared and its MTU is
-dropped, so tree A's tagged traffic goes through the normal receive path.
-Tree A's later dsa_tree_teardown_conduit() would then hit the same NULL
-dereference.
-
-Before this patch, this setup left a dangling dsa_ptr. With the patch it
-crashes every time inside the new teardown loop.
-
-Could the previous dsa_ptr and MTU be saved and restored here? Another
-option is to reject a conduit that already has dsa_ptr set before this
-point.
-
-> +	/* Pair with wmb() above so packets stop entering the DSA
-> +	 * receive path before cpu_dp is freed by the caller.
-> +	 */
-> +	wmb();
-
-[Severity: Low]
-
-Is this comment accurate?
-
-The wmb() above, before dev->dsa_ptr = cpu_dp, is also a write barrier
-on the same CPU, so the two cannot pair with each other. A barrier pairs
-with a read barrier or address dependency on another CPU.
-
-Also, a wmb() after the NULL store does not wait for receive paths that
-have already loaded the old pointer. dsa_switch_rcv() uses a plain load:
-
-	struct dsa_port *cpu_dp = dev->dsa_ptr;
-
-and netdev_uses_dsa() does:
-
-	return dev->dsa_ptr && dev->dsa_ptr->rcv;
-
-Either one may still be using cpu_dp when the caller frees it in
-dsa_switch_release_ports():
-
-		list_del(&dp->list);
-		kfree(dp);
-
-The matching barrier in dsa_conduit_teardown() only claims that later
-packets take the regular receive path. Could this comment be reworded to
-say the same thing? Protecting readers that are already in flight would
-need something else, such as an RCU grace period.
-
->  	return ret;
->  }
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/6323744BEA8D6888%2B1796182219.53640-1-huxinyao%40kylinsec.com.cn
+---
+pw-bot: cr
