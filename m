@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256155;
-	b=zHC8ob98+eb3tKwhrc/N7eAd0vI8RPvylhgF3KsrfBU+Rph8nuvPqlj0Ld4ixrYGwAR/
-	 SeDYQqhchRAQJfdRpTerjHNou7zol8W8n1TkfuQJtZyxM3ADpp9+9E9G+G9t1KhJp+JDg
-	 voU2w1JKhSGBa76jg1DWCSE+HdEbePeeChb/a5V3vt/Gbv3oNiGTHOw5qFmgX61rahF89
-	 ig5ch3MRZovUwUNvDows6LThwXNdLWMudgXZwKkARZe5HpKDurrMsJSzuaIGD6zY9RZnL
-	 M8OsNlgfkLuKpp82j6efR3HlQDRtugZ9RFnrc6yG3INWz3XaGN5o6elyPsZD4zv9qlQ==
+	t=1796256170;
+	b=SNHqxMZWbHPnX6DR1cJ9+bdr24Hp8lQNZDm4fzEqmI65972TpDN74NiBcP7hz1hxVRzd
+	 FvmbPs9cQ6XW9XJNAFmbsShqvJQCzE9L4s4XLHgGtW9jFGzeR164a41KrB/ozc/uW/b13
+	 se2/xfejgd4GNzCXglL0GKkelGUZjN+Q/maaodKF8Wqdqugns0FelEI7AkpXl7ZoARz2s
+	 edrlFFRBA+l0/0h3pEvtTf6gD3VMUYt318qHTON/zw/pCxxw8+ePUeVsxDxVVViN1ft4i
+	 7aDA/KN1QAKXvz54UAgoOHcJqTD+6h+IyD/U+FeuMtO7UkSEVsQxom3tWjnvCT3928Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256155;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kJyns9+d5jA6aiU2S2vvS7t241iRuaUS5pGWdLrEzik=;
-	b=wSy9zmLruK1R6eBABtu3OOG4qoCrULdvK7fcNg+PRs3tnvW1s/zfiqE7sqUqRb1o22n5
-	 Ef+ns+0ermjJBt2iSNtgOMV8I3IS9Zekjg5VLJLfkWcnjNpR4cHKywT8ek+e8qKi51H+F
-	 OAF96XJ6/731RqrGQelNKIZjWu+Ts+b2qzhNgwLEfqQlOlGfLKAhjjxMNGnM3chu7BVwp
-	 ZU3/pD295FIZ+7OZQau8anrvaVPysqK6We0XIsq1fS+dlR1U2Ss0MbFAS1FsH3QBIE+oI
-	 bitmbyeX8eIXT9/Gjo9BrUSiA+dZJeV6saCc+Kc4UiOZEy104uNkD7FMhRwM6WKQqZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796256170;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=uhb4YWIx2qHFqtaqxyD2oS3eewLeiIGemRAgY7QWwok=;
+	b=CJk85W9/E4r3cS7nnECUAEqp+9kPblSOb8oXMNAByBl6PEDRBVCe5GgcysNO78dufM52
+	 /nRrtQClSr4qrR0E4IUSM4Xw7Avqah1Qb8MGYNe/5hdX0RVLjkYY2RBaN34tZBOutXwYi
+	 87Y9F6LxFvt2mOH4pNgcQTIWuHj/3j13aTc4EeDHm6/KyAaGBU8u2Yb4DJJXKXFWVwkAA
+	 vKX1ilZUx1uRBRJMZfBCIdUMjOfv605yZtkhGW7J2VOuG01ZrmS0Ia/kgwO2YdKQOYQ0C
+	 dR6wpP7ERYp+KI2C95gfYtu1lknJ6dFQKJ+9C93Z/wtPCaSmP8pfGtIlL0bKrSuTFAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AhsDUYTb;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.128
+Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C87C606A336;
-	Thu,  3 Dec 2026 00:02:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C87C606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AhsDUYTb
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LGbTY944251;
-	Thu, 3 Dec 2026 00:02:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=kJyns9+d5jA
-	6aiU2S2vvS7t241iRuaUS5pGWdLrEzik=; b=AhsDUYTb9viIRT3eWc4ZkwFJ155
-	VHNsX07V6smhKqht/89WxzNyDZypIKeTTnRuaEoZjBnu8rlDaWhppvIW9lWUn6tu
-	36+CxCrcC6lvut1Wr0Nf+McOkf0bLt8/RkoClM3aEJXAX/tAVNDut1RpQhl+Y5np
-	f22kXwvi1zIlMMwb7zuLad459El/LpN3Z/gHrZxS7a0+6IwKUYkMcyyFEw+U8M1H
-	/Pn31+uQI8KPMrZQawFeXsS6scw0lyuWf8gjGjB6QrcSceuVI6slPbwwPwjVqu2E
-	bicJBToC3+t0FLQBH97/+i+iF5SqZipA/64hvQJfDHWfJFtTs2qdmr6UHrA==
-Received: from nalasppmta03.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jahbx367s-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 00:02:25 +0000 (GMT)
-Received: from pps.filterd (nalasppmta03.qualcomm.com [127.0.0.1])
-	by NALASPPMTA03.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B302P0L4171250;
-	Thu, 3 Dec 2026 00:02:25 GMT
-Received: from hu-devc-lv-u22-c.qualcomm.com (hu-subashab-lv.qualcomm.com [10.81.24.15])
-	by NALASPPMTA03.qualcomm.com (PPS) with ESMTPS id 6B302OJA4171229
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 00:02:24 +0000 (GMT)
-Received: by hu-devc-lv-u22-c.qualcomm.com (Postfix, from userid 212624)
-	id 82C0AAD9; Wed,  2 Dec 2026 16:02:24 -0800 (PST)
-From: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
-To: sean.tranchetti@oss.qualcomm.com, andrew+netdev@lunn.ch,
-        davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, horms@kernel.org,
-        Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
-Subject: [PATCH net v6 5/5] net: qualcomm: rmnet: Resize endpoints with dev_set_mtu() and restore on failure
-Date: Wed,  2 Dec 2026 16:01:52 -0800
-Message-Id: <20261203000152.2083717-6-subash.a.kasiviswanathan@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203000152.2083717-1-subash.a.kasiviswanathan@oss.qualcomm.com>
-References: <20261203000152.2083717-1-subash.a.kasiviswanathan@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A4D606A330
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 00:02:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20A4D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f0.google.com with SMTP id 006d021491bc7-71b1c6cb11fso2385552eaf.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 16:02:49 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796256169; x=1796860969;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uhb4YWIx2qHFqtaqxyD2oS3eewLeiIGemRAgY7QWwok=;
+        b=gyW6OdZrmw+BcgbBbLU/7AG3X2oXvX2f5+d3Vz0J5QhrOSKVKnU1syQ90Ahn04kKbW
+         HV+XZ3RDSrPUJYbYq5PJxuT8FfgJ+70no5Yh+UeXpeKoEafbGEUp2QvuSWNKHVltXseL
+         mosbcwbOFK+3lRy0rTiC/pgzbxFIVTJliwAZW4kH0K5f5HR9s/660O9BZmDUiow8GPB8
+         EjGsF2uBZ5ro4OZJAts0IRfLzW23XuWzap3OGrDxiUlb3YWqPNNqygZKixDH6SfBi3tQ
+         SGtSbjUcibom0UmWlF8HYfTB7HwCP0WF8cFx6mpO/clhV0lox5FaGG1tVDdbLdbHhIWt
+         RwKQ==
+X-Forwarded-Encrypted: i=1; AL+hErGaHeW3/5XuxLoCLbBzmPeN0v8lLS2wFrBYZyUejPkLT84M5doTFmdqGA0jQ2r3EHbL0wiNSUs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9yY858hsLluDNXY/k5LSIu2rHqUSom6eMXLpriWTUHbtBbWHkn
+	WOINdMcNuPtwm5Zxg/Cv9P3kKFq2Ibopc2GfN8EK/Cc6c5X84/L6rUpdwo+6g3qFFHZK+X47plg
+	bKONgFLVlEoAuVHgG5XLH+72uKQJI7DLutMiYifDW6JOiAveAYaQqydKpdCg=
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -83,125 +58,163 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=K5+3jCWI c=1 sm=1 tr=0 ts=6b10b191 cx=c_pps
- a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=0lpeYnUDUzbK5HhQ34UA:9
-X-Proofpoint-GUID: gK-ze9Mivj2otz9M-0q7O_K_b0NIndc_
-X-Proofpoint-ORIG-GUID: gK-ze9Mivj2otz9M-0q7O_K_b0NIndc_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA5NSBTYWx0ZWRfXy3y5lCapReL9
- im/RKBjCPDuGB3XOnqcIAY4C7L3hRVui9FKEvizJqSFovAO8Vhk3qfEozM7/XuQhZNF6ROi+vJP
- rMqh0yogjZFGzjEzALwA//JFaweaJXI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA5NSBTYWx0ZWRfX9rT758OznKsA
- zWcPUj+CuflkMtgv9PxQqKc6W0z/H7Yy1/67xcd4aWwcNSDOuEU0lfo8L2g87upsiStnRYWMael
- vTK9oiLWrFWAi6XBFxj2DX8G56u+rrW9XysTsWSXXgDsndEpEbSDSqGpYje8qm9Dnshf6vHdTqL
- SYllCGo7EKg17nDjpl/2e4k6ZlVW98oMQ8Fx0fufgswVgfGY1N73nW3/iXevtXr45c7dfM14ZNP
- NIEWDWfRKl3fDFG3BV6DLrqvMDpor8lseatu/dPOITM9sXtX7/QDaL08u8PXSkXgV+G4WOLvrLP
- COWFivzMg0gT0ZqEpM74gJ310sRvpOkLibGYajTTH8OSM/yTRCHl1hL4DzBP3xCx2o7722Z/u06
- kGYX0kXl2XEqvwVpZkmKRise7giCG8XVapcfw0zXRyoSH0smPSwBa1OzfIg3JhZ22Bc9CVlpNVp
- hbmhuQq55HzlGxSVzeA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 phishscore=0 spamscore=0 impostorscore=0
- malwarescore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020095
+X-Received: by 2002:a05:6820:570b:20b0:71a:d8a5:4d1b with SMTP id
+ 006d021491bc7-71b3947aef8mr25832133eaf.36.1796256169024; Wed, 02 Dec 2026
+ 16:02:49 -0800 (PST)
+Date: Wed, 02 Dec 2026 16:02:49 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b10b1a9.8744ccba.1c9cf9.0098.GAE@google.com>
+Subject: [syzbot] [nfc?] memory leak in napi_get_frags (2)
+From: syzbot <syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com>
+To: akarwar@marvell.com, alice.kernel@fastmail.im, bzhao@marvell.com, 
+	davem@davemloft.net, david@ixit.cz, edumazet@kernel.org, horms@kernel.org, 
+	kuba@kernel.org, kylebot@openai.com, linux-kernel@vger.kernel.org, 
+	netdev@vger.kernel.org, oe-linux-nfc@lists.linux.dev, pabeni@redhat.com, 
+	sameo@linux.intel.com, syzkaller-bugs@googlegroups.com, willemb@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-When a data format change requires a smaller MTU, existing endpoints
-are shrunk by writing dev->mtu directly. No MTU notifiers run and
-userspace gets no link notification.
+Hello,
 
-Resize the endpoints with dev_set_mtu() so that the normal notifiers
-and link notifications are delivered. Notifiers may veto the change, in
-which case the request now fails. If resizing an endpoint fails,
-restore the endpoints which were already resized, ignoring any errors
-from the restore, so that a failed request does not leave their MTUs
-shrunk. Restoring the MTU does not recreate state which a notifier may
-have torn down while the endpoint was shrunk, such as IPv6 addresses.
-The data format is not yet published while the endpoints are resized,
-so the restore is validated against the format the endpoints were sized
-for. The error from the failing dev_set_mtu() call is returned to the
-caller.
+syzbot found the following issue on:
 
-Fixes: b7f5eb6ba21b ("net: qualcomm: rmnet: Update rmnet device MTU based on real device")
-Co-developed-by: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
-Signed-off-by: Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>
-Signed-off-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
+HEAD commit:    19cc08c1a6a6 Merge tag 'clk-fixes-for-linus-v7.4' of git:/..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=12abf01d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=a4bc392f8c76896d
+dashboard link: https://syzkaller.appspot.com/bug?extid=6ff33f5523299c56d363
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=14d5c5d9580000
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/495c3275286d/disk-19cc08c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/51d62a04dad0/vmlinux-19cc08c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/120010f6d87b/bzImage-19cc08c1.xz
+
+The issue was bisected by AI to:
+
+commit f26e30cc6b50ba81e30ca3016c29ad4b48b93eaa
+Author: Amitkumar Karwar <akarwar@marvell.com>
+Date:   Mon Jan 6 20:58:19 2014 +0000
+
+    NFC: nfcmrvl: Initial commit for Marvell NFC driver
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=4d1821e0-712e-4374-b70d-989f7012fa49
+
+AI-generated root cause summary:
+In drivers/nfc/nfcmrvl/usb.c, nfcmrvl_usb_nci_send() relies on the URB
+completion callback nfcmrvl_tx_complete() to free the transmitted sk_buff via
+kfree_skb(skb), but fails to free skb when URB allocation or submission fails.
+When triggered via NFC_CMD_DEV_UP on a USB device whose bulk OUT endpoint has
+wMaxPacketSize == 0, usb_submit_urb() rejects the URB with -EMSGSIZE, so
+nfcmrvl_tx_complete() never runs and the sk_buff allocated by nci_send_cmd()
+(along with its kmalloc_reserve() head buffer) is leaked. The callers
+(nfcmrvl_nci_send(), nci_send_frame(), and nci_cmd_work()) hand skb ownership to
+ndev->ops->send() and do not free it on error.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6ff33f5523299c56d363
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
+
+BUG: memory leak
+unreferenced object 0xffff88810de57c00 (size 240):
+  comm "syz-executor", pid 5815, jiffies 4294943783
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+    00 20 b9 26 81 88 ff ff 00 00 00 00 00 00 00 00  . .&............
+  backtrace (crc 9941ea3a):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4733 [inline]
+    kmem_cache_alloc_bulk_noprof+0x258/0x3d0 mm/slub.c:7671
+    napi_skb_cache_get net/core/skbuff.c:292 [inline]
+    __alloc_skb+0x3de/0x4e0 net/core/skbuff.c:694
+    napi_alloc_skb+0x1ed/0x2f0 net/core/skbuff.c:856
+    napi_get_frags net/core/gro.c:721 [inline]
+    napi_get_frags+0x3c/0x80 net/core/gro.c:716
+    napi_get_frags_check net/core/dev.c:7819 [inline]
+    netif_napi_add_weight_locked+0x232/0x3c0 net/core/dev.c:7860
+    netif_napi_add_weight include/linux/netdevice.h:2918 [inline]
+    netif_napi_add include/linux/netdevice.h:2935 [inline]
+    wg_peer_create+0x204/0x2b0 drivers/net/wireguard/peer.c:57
+    set_peer+0x680/0x9f0 drivers/net/wireguard/netlink.c:392
+    wg_set_device_doit+0x459/0x740 drivers/net/wireguard/netlink.c:569
+    genl_family_rcv_msg_doit+0x12e/0x1a0 net/netlink/genetlink.c:1114
+    genl_family_rcv_msg net/netlink/genetlink.c:1194 [inline]
+    genl_rcv_msg+0x302/0x440 net/netlink/genetlink.c:1209
+    netlink_rcv_skb+0x89/0x1c0 net/netlink/af_netlink.c:2585
+    genl_rcv+0x28/0x40 net/netlink/genetlink.c:1218
+    netlink_unicast_kernel net/netlink/af_netlink.c:1336 [inline]
+    netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1362
+    netlink_sendmsg+0x36f/0x710 net/netlink/af_netlink.c:1921
+    sock_sendmsg_nosec net/socket.c:800 [inline]
+    __sock_sendmsg net/socket.c:818 [inline]
+    __sys_sendto+0x2d2/0x2e0 net/socket.c:2283
+    __do_sys_sendto net/socket.c:2290 [inline]
+    __se_sys_sendto net/socket.c:2286 [inline]
+    __x64_sys_sendto+0x28/0x30 net/socket.c:2286
+
+BUG: memory leak
+unreferenced object 0xffff888106699b80 (size 704):
+  comm "syz.5.22", pid 5987, jiffies 4294943783
+  hex dump (first 32 bytes):
+    20 00 01 01 00 00 00 00 00 00 00 00 00 00 00 00   ...............
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 40ddf9):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4733 [inline]
+    slab_alloc_node mm/slub.c:5033 [inline]
+    kmem_cache_alloc_node_noprof+0x368/0x400 mm/slub.c:5105
+    kmalloc_reserve+0xd2/0x1b0 net/core/skbuff.c:616
+    __alloc_skb+0x15d/0x4e0 net/core/skbuff.c:716
+    alloc_skb include/linux/skbuff.h:1391 [inline]
+    nci_skb_alloc include/net/nfc/nci_core.h:330 [inline]
+    nci_send_cmd+0x46/0x110 net/nfc/nci/core.c:1397
+    nci_reset_req net/nfc/nci/core.c:167 [inline]
+    __nci_request net/nfc/nci/core.c:108 [inline]
+    nci_open_device net/nfc/nci/core.c:503 [inline]
+    nci_dev_up+0x1b6/0x690 net/nfc/nci/core.c:643
+    nfc_dev_up+0xca/0x160 net/nfc/core.c:118
+    nfc_genl_dev_up+0x3d/0x70 net/nfc/netlink.c:775
+    genl_family_rcv_msg_doit+0x12e/0x1a0 net/netlink/genetlink.c:1114
+    genl_family_rcv_msg net/netlink/genetlink.c:1194 [inline]
+    genl_rcv_msg+0x302/0x440 net/netlink/genetlink.c:1209
+    netlink_rcv_skb+0x89/0x1c0 net/netlink/af_netlink.c:2585
+    genl_rcv+0x28/0x40 net/netlink/genetlink.c:1218
+    netlink_unicast_kernel net/netlink/af_netlink.c:1336 [inline]
+    netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1362
+    netlink_sendmsg+0x36f/0x710 net/netlink/af_netlink.c:1921
+    sock_sendmsg_nosec net/socket.c:800 [inline]
+    __sock_sendmsg net/socket.c:818 [inline]
+    ____sys_sendmsg+0x54a/0x580 net/socket.c:2713
+    ___sys_sendmsg+0x12c/0x160 net/socket.c:2770
+    __sys_sendmsg+0xcd/0x140 net/socket.c:2802
+
+connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
+
+
 ---
-v6: Update the coding style in rmnet_vnd_update_dev_mtu() to align
-better with Networking code as mentioned by Simon Horman.
-v5: https://lore.kernel.org/all/20261117060737.2764327-6-subash.a.kasiviswanathan@oss.qualcomm.com/
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
- .../ethernet/qualcomm/rmnet/rmnet_config.h    |  1 +
- .../net/ethernet/qualcomm/rmnet/rmnet_vnd.c   | 26 ++++++++++++++++---
- 2 files changed, 23 insertions(+), 4 deletions(-)
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.h b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.h
-index 5adda0323dda..47b8db3206b9 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.h
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.h
-@@ -19,6 +19,7 @@ struct rmnet_endpoint {
- 	struct net_device *egress_dev;
- 	struct hlist_node hlnode;
- 	struct rcu_head rcu;
-+	int saved_mtu;
- };
- 
- struct rmnet_egress_agg_params {
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-index defad78ff598..ea08c71e0e35 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
-@@ -433,6 +433,7 @@ int rmnet_vnd_validate_real_dev_mtu(struct net_device *real_dev)
- int rmnet_vnd_update_dev_mtu(struct rmnet_port *port,
- 			     struct net_device *real_dev, u32 data_format)
- {
-+	struct rmnet_endpoint *fail_ep;
- 	struct hlist_node *tmp_ep;
- 	struct rmnet_endpoint *ep;
- 	unsigned long bkt_ep;
-@@ -444,13 +445,30 @@ int rmnet_vnd_update_dev_mtu(struct rmnet_port *port,
- 		return new_mtu;
- 
- 	hash_for_each_safe(port->muxed_ep, bkt_ep, tmp_ep, ep, hlnode) {
--		if (ep->egress_dev->mtu <= new_mtu)
-+		ep->saved_mtu = ep->egress_dev->mtu;
-+		if (ep->saved_mtu <= new_mtu)
- 			continue;
- 
--		err = rmnet_vnd_change_mtu(ep->egress_dev, new_mtu);
--		if (err)
--			return err;
-+		err = dev_set_mtu(ep->egress_dev, new_mtu);
-+		if (err) {
-+			fail_ep = ep;
-+			goto restore_mtu;
-+		}
- 	}
- 
- 	return 0;
-+
-+restore_mtu:
-+	/* Restore the endpoints which were already resized. Failures here
-+	 * are ignored since the original error is the one to report.
-+	 */
-+	hash_for_each_safe(port->muxed_ep, bkt_ep, tmp_ep, ep, hlnode) {
-+		if (ep == fail_ep)
-+			break;
-+
-+		if (ep->egress_dev->mtu != ep->saved_mtu)
-+			dev_set_mtu(ep->egress_dev, ep->saved_mtu);
-+	}
-+
-+	return err;
- }
--- 
-2.34.1
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
