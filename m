@@ -1,77 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303624;
-	b=tQ5wyq2xkTEsq+G7yrFlK3oC5/WwKAqDsDY+LISClILPTUG/dLesE2CDrKy6CcNzXIEJ
-	 xJD54aGWkOSqxY4bXahVxjEFkCRVL0Pr6L2JUxc31KxFQUi51Zj9+uQPxYDlF6YWsGzOu
-	 y0KTG60juIYEPWJG2Thn+uHYmyWnM6Io6DSCdv9ELR/OX2s9rFbh8ALctiLPEzVyukXC3
-	 JAZYOqcJ9l1yYvMdtLsSwsVVyg76gfvEdJuG595+wZy07K5NaunPIMjMl69XZOj0hdyu6
-	 Zjv4tODaZl5Ehmxefi9o1d5aVpyBFi3hrX1hIJMIyHduSIcDusDCH3MNJIPLrzOmMdg==
+	t=1796303780;
+	b=0EQKXjJL2pOyOLXTixmfgJHNTvEH76LewYQ9MocTxRK4HX7bYJeUIim+WT+RrEUZQL5H
+	 kSszSdFE5zZgZo8OM1QzwzLgNT3/E0ZZRuaXjbdnA3cwXOjEKaRezLKHeabmyQcJN1nUc
+	 5rH6rcd+Fpu03vHUVIlEXO7x3UwUXg6zRhGALAiJFD5jJptcB5b4wIPyVwsl9zvHGL47+
+	 G7IFr8av55qWgDQKR6dgGeSEAhNmL7IQBUCLPiMOl2vbpxXTwlUp8/JrFqxm0ze+SSXQ0
+	 +bC+ZWUzWQ5gvAtGB+BHAj68k4CYRgsGkKSIFmqDAF/zlpL0BbNLEj749lb6amjMmAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303624;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=1E8dX+SyJtazSdqijB0SlfB5BpPW/yGu+X/ED0tBA4g=;
-	b=xmg+boU7oMZT07iJgXT11CEcbaVYnU7dRIKeq+MuJFQMJd6v+Te+fV/WF5oz4FVojFqs
-	 xUdmKcLZ2MunSlmHFCSWUjawugiafjpTs7e0B7wCej7ot1+syj8ahDAeLsOfGOaFe4vT7
-	 UPazHjSEIMl7kSymTUJJhYNobrjJUxSNa6hv/EaohK9tlMkl6AB0WI5GqLATilj0+IHkJ
-	 ulcFejH/zj4jHRuLOcepD/ZJamfH5JaBhzZLyAGSptLFHjPdcyvFjG93XuVE/mkPOsNxg
-	 pp7MPg9JlQx5nywyv1C/6WfUnyWDA4iNWez3WEHWoR4P0MhCMgXBppMfAhv2O7sl4ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303780;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zdYVyHKJmls37aGvHovEi3YjicQCnZ6+BzfR9vF/s5w=;
+	b=OXz5iVUyue+WCI3VyaeWza+ZQY4ToJoT0TKhBwEi5bSK/y+ljtE4rCDA3JYkckE1Wn6d
+	 XYkI5CejlTxJMHZ5MiQHYEiHJtDeUIOreKiKx0QhFKkZ2/ESXmy/KQuXYalBzz2/kkUJM
+	 SVaPzqLUxT0cNMnquWC38wLDX8U9LGf7Bg45EUMY1E/ElDq6MN6j+RI33wgzxpAIyMO4I
+	 4M+IQn55ruNZHICaWtUPkxoGtjB9OBondRABZo9TN48m2sBwV2RCpkQ7TVMhHDHdq1c5i
+	 0JmEeA8sXkLyCYJXSz0XmERFJrY+6gaNsZpCoKs9maw4+CQdCmNbpDErDPbjOdTPv6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Dpvstu3h;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLPBajyH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB32606A32C;
-	Thu,  3 Dec 2026 13:13:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAB32606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587C3606A322;
+	Thu,  3 Dec 2026 13:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Dpvstu3h
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=1E8dX+SyJtazSdqijB0SlfB5BpPW/yGu+X/ED0tBA4g=; b=Dpvstu3hvPQ8w8WFItuTNn4/VZ
-	x3JNNNUutHm712NMD4os91gSvfAk0M9BleZm1BD1j6XsrV7Lcb34My3+tjJ3cuUBKKktpM8ll5FVF
-	/jpH0Uoq0aXCfjF+JmDNwcqaE7y7awOPeg7Y7eG7bmHz9pGEiaJGXfhQoVHebwOP+tss=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xZ6cv-0031qv-1t; Thu, 03 Dec 2026 14:13:33 +0100
-Date: Thu, 3 Dec 2026 14:13:33 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: "Sverdlin, Alexander" <alexander.sverdlin@siemens.com>
-Cc: "Stockmann, Lukas" <lukas.stockmann@siemens.com>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-	"lgs201920130244@gmail.com" <lgs201920130244@gmail.com>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@kernel.org" <edumazet@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>,
-	"s-vadapalli@ti.com" <s-vadapalli@ti.com>,
-	"kmehltretter@gmail.com" <kmehltretter@gmail.com>,
-	"haokexin@gmail.com" <haokexin@gmail.com>,
-	"kuba@kernel.org" <kuba@kernel.org>,
-	"ilias.apalodimas@linaro.org" <ilias.apalodimas@linaro.org>,
-	"m-karicheri2@ti.com" <m-karicheri2@ti.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"aleksandr.loktionov@intel.com" <aleksandr.loktionov@intel.com>,
-	"mugunthanvnm@ti.com" <mugunthanvnm@ti.com>,
-	"grygorii.strashko@ti.com" <grygorii.strashko@ti.com>,
-	"rogerq@kernel.org" <rogerq@kernel.org>,
-	"linux-omap@vger.kernel.org" <linux-omap@vger.kernel.org>
-Subject: Re: [PATCH net-next 1/3] net: ethernet: ti: cpsw_new: bypass ALE in
- promiscuous mode
-Message-ID: <a062afbd-548e-4c44-ab95-01b0da16c135@lunn.ch>
-References: <20261203080514.577407-1-alexander.sverdlin@siemens.com>
- <20261203080514.577407-2-alexander.sverdlin@siemens.com>
- <6d84a817-7abf-41a0-9080-8e7d622fae44@lunn.ch>
- <1d86ace0ea023139665a7d78e5359fc983e49361.camel@siemens.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLPBajyH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F3C1F000C1;
+	Thu,  3 Dec 2026 13:16:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796303780;
+	bh=zdYVyHKJmls37aGvHovEi3YjicQCnZ6+BzfR9vF/s5w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=aLPBajyHNeXoyrDAJ9XQFiCfS7u1jqeRTAQGwT450RiuuYMe4HobK+6Z+JZ23QdUP
+	 +nrlIM/glhWK8A3I+d1WcjyREMKZs2wKEXnRz33kML+U2U+7r1konaa7Fpv/Rhn8uH
+	 ZQO7daIj5txScc6Z6qTF6BNKQdi2j7aGpLuOqiXcGfuGVgirHZ4wjHtKL7qCV9iCZT
+	 8T6QtH+YSJpO8aP/9KHHMTzS9m1yQnqkPJBFILP/Fb64OwCpfh/q7YFS0Oe3dHniY4
+	 yLIc0VKRbHpJoRufhi/nzfVjUx4XXnAVhQaPc1NSo3PEF/acwXvi1BQCtPT96EQME0
+	 +AKHj5Hlo7Fgg==
+Subject: Re: [PATCH net] net/mlx5e: Fix shared buffer size underflow
+From: netdev-bot+sashiko@kernel.org
+To: tariqt@nvidia.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, netdev@vger.kernel.org, pabeni@redhat.com,
+ willemb@google.com, alazar@nvidia.com, eedmunds@nvidia.com, gal@nvidia.com,
+ leon@kernel.org, linux-rdma@vger.kernel.org, msanalla@nvidia.com,
+ mbloch@nvidia.com, moshe@nvidia.com, saeedm@nvidia.com
+Date: Thu, 03 Dec 2026 13:16:18 +0000
+Message-ID: <179630377858.3146.2768042714544546840@kernel.org>
+In-Reply-To: <20261202131331.3445566-1-tariqt@nvidia.com>
+References: <20261202131331.3445566-1-tariqt@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,23 +64,108 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1d86ace0ea023139665a7d78e5359fc983e49361.camel@siemens.com>
 
-> > > Fixes: ed3525eda4c4 ("net: ethernet: ti: introduce cpsw switchdev based driver part 1 - dual-emac")
-> > 
-> > Is this a regression? Did it ever work?
-> 
-> I would not be able to tell, how it should worked before.
-> No, I don't consider it a regression.
-> And I dropped Cc: stable@ right before submitting.
-> 
-> > I think this is net-next material.
-> 
-> Which I tagged correctly, I believe.
-> Do you mean I shall drop Fixes: tag in v2+?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Yes. That can trigger the backport, even without Cc: stable.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-     Andrew
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message says the request is refused "before any
+  register write".
+
+--
+
+net/mlx5e: Fix shared buffer size underflow
+
+This commit adds a check to port_update_shared_buffer() that rejects a
+request when the new headroom is larger than the current headroom plus
+the lossy egress and lossless ingress pools. Without the check, the u32
+shared_buffer_size wraps and the wrapped split is written to SBPR.
+
+> Refuse such a request before any register write.
+
+Does this hold when one DCB_ATTR_DCB_BUFFER request changes both the
+prio-to-buffer mapping and the buffer sizes? More detail is inline
+below.
+
+> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+> index 4720523813b97..622ea8d9b12a5 100644
+> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/port_buffer.c
+> @@ -264,7 +264,7 @@ static int port_update_shared_buffer(struct mlx5_core_dev *mdev,
+>  			    lossless_ipool.size;
+>  	shared_buffer_size = total_buffer_size - new_headroom_size;
+>  
+> -	if (shared_buffer_size < 4) {
+> +	if (new_headroom_size > total_buffer_size || shared_buffer_size < 4) {
+
+[Severity: Medium]
+Can a request rejected here leave SBCM already reprogrammed?
+
+mlx5e_dcbnl_setbuffer() sets both MLX5E_PORT_BUFFER_PRIO2BUFFER and
+MLX5E_PORT_BUFFER_SIZE in changed when both arrays differ from the
+current config. It then calls mlx5e_port_manual_buffer_config() once.
+In that function the PRIO2BUFFER block runs first:
+
+mlx5e_port_manual_buffer_config() {
+    ...
+	if (change & MLX5E_PORT_BUFFER_PRIO2BUFFER) {
+		...
+		err = update_buffer_lossy(priv->mdev, max_mtu, curr_pfc_en, prio2buffer, xoff,
+					  port_buff_cell_sz, &port_buffer, &update_buffer);
+    ...
+}
+
+If the remap flips the lossy bit on any buffer, update_buffer_lossy()
+writes the pool config right away:
+
+update_buffer_lossy() {
+    ...
+	if (changed) {
+		...
+		err = port_update_pool_cfg(mdev, port_buffer);
+    ...
+}
+
+When sbcam_reg is supported, port_update_pool_cfg() writes SBCM for all
+MLX5E_MAX_NETWORK_BUFFER buffers through mlx5e_port_set_sbcm(). It uses
+the new lossy bits and the old sizes.
+
+Next, the SIZE block passes the coarser spare_buffer_size check. Then
+port_set_buffer()->port_update_shared_buffer() reaches the new condition
+and returns -EINVAL. PBMC is never written, and
+mlx5e_port_manual_buffer_config() returns before it gets here:
+
+	if (update_prio2buffer)
+		err = mlx5e_port_set_priority2buffer(priv->mdev, prio2buffer);
+
+The device is then left with SBCM pool bindings for the new
+lossy/lossless layout. PBMC still has the old lossy bits and sizes, and
+PPTB still has the old prio2buffer mapping. Nothing rolls SBCM back,
+and user space only sees -EINVAL.
+
+This can be reached with mlnx_qos using both --prio2buffer and
+--buffer_size, as long as the remap flips a lossy bit and the requested
+headroom passes the PBMC spare check but is larger than the current
+headroom plus both pools.
+
+The missing rollback is older than this patch, since the existing
+spare_buffer_size reject behaves the same way. However, the commit
+message says the request is refused before any register write.
+
+Should the shared buffer admission check move ahead of
+update_buffer_lossy() in mlx5e_port_manual_buffer_config()? If not,
+could the commit message be reworded so it doesn't make that claim?
+
+>  		pr_err("Requested port buffer is too large, not enough space left for shared buffer\n");
+>  		return -EINVAL;
+>  	}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202131331.3445566-1-tariqt%40nvidia.com
