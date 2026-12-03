@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263363;
-	b=UCTsWMcyeBUlMgYZ0d10gxabccDa8ZaHGOjuIJHoW1uG6zRwDN/KKrLcsSRTg54e99+M
-	 8bU7u9LRkihHjFOUwD+EKuq8vIJUne+SQQU2dpyNwwJcxhj78M8KDlpTsdgqzW/ta1jVo
-	 RFwzYmpu3ZlwDYoY7yngov4kfp1/6zJlBXoP7eL2w7kH2F/vVTjSzrjrHfnt3jrU7R5lM
-	 5vw1AIakbL8XhzoFlWhdbJeIHubIyerSdqVCnjreMGq6+tgKWBMHFKmYZWK7/l6GAgcT2
-	 GxA+C24OqfmAUH6sVI93NhnWY9Vuob3Q0vWLgKRsNW62Q5COyfUWwGOpLMUeamrhtKw==
+	t=1796263642;
+	b=N2kMqh8bCRCgbRvPdQ9y2yzqjEZDwPtp3kpsFjk42dBQmZ+UCoTHva5BodlNONcCItcZ
+	 j6Ekhguz+FC3Sdob3GFw29zpTsIxLyrN2CaNtxoURltSKcjY35KUpIjyDLfV34Z/humgp
+	 fErq0JshXaitgAs4gOhGgM5UsKVKczO7jEAyrYE8SR3A40f6uTdVHlg6i6md4wLw0DAks
+	 6Cl4zQlYjUVqLpmqLcAeedbivQsqMPRM3PZcljaG239RqZnVa2xD1n5nhVSJVGDL9J6OH
+	 HzXFKzFlYdm3MyscoZo4R7JSvl8HCQPwyW5wStVDcNFnOLIeNsyLouexOegdELrHPgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263363;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gr8djFaGAqr/Pkn38aWvPkralUavfK7/oyT7InQvOsc=;
-	b=yWa7dmk2OsQwGgKak6VAinYZksPKfSoQKKr6of4HKculg1s3NWEPW7gfnyW5GxMT2VvX
-	 niqE5m0TRVeEX+eH8SYzbAb/FqoA49+faoopdzUr2axVUhDHYVizvIZ37k2zT2v47EMDS
-	 PrNZQMsafu8G+lPeOvxUbrupMTfbBaTj5qi33xqyDDZpbRlmEzjJk0I+LjZpoRaPcJp9R
-	 VjZNtqsRKzFnezpp2uaYqc+nDe6E2gLkqV8Li38KJGwUrTBbeeXEJi22qZ4/mB6iH+uuG
-	 eYNmZMfeZH75vg6WA56HfBf8lA4A+Vm2eqBzEdxgJyt776GCrT1vTR8dwYmQd75l0Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263642;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=Wne3VlxtMwZkz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=;
+	b=MuODJQgSreS7TswSKQ9ey1fHvC+ET0jzO1/NRmeycMY3X4nYarloROpkC5Lyydenq8KT
+	 BZQ48UVMV0qFgNgK6k2EBWDHoJOsCtf8DdnDH5ZppyPY8j64j4En0hsDT2ZseNshmXoQC
+	 tvCAFxVW2Ro6gKGRwpP7plNDCz/Lly8go2AYrv3Ep+BNG5j7cDG24nVRoz5EEyDhgXfyx
+	 ua2fEfDH70LDb8xl3pJBwT+VuC3TddBrFDpncIRF16v/5u+n0caGt1grcrp/U6Ulmd1+3
+	 6The3nxgGnTmehFXh56t2B8L+tCnjo0u1203y7To1AC3Be636H3wcoi13D6URgMFAqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaKb+2Zt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06171606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 02:02:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EBF606A322;
+	Thu,  3 Dec 2026 02:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EBF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DaKb+2Zt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99181F000C1;
-	Thu,  3 Dec 2026 02:02:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796263362;
-	bh=gr8djFaGAqr/Pkn38aWvPkralUavfK7/oyT7InQvOsc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DaKb+2ZtIHC75JAJqaAfIyaulMHP6/VwA3nBZ3C5lG3DzU5+3IbzeAMwZRMxqFNKV
-	 gdRAO0+Colh2mUmAIKn4kf8B5V/4Jw7b+S61ys/HeVUzFryEwB44YKSQ4CRSqPf81n
-	 Na33P7x4+3/hq4O9yi6DaH6kgFFJU46P4tSqt0bSKsVsdayIIvFUK53pSPnaBRvK74
-	 oILDcaappL6qnK2azF0cSyCYnqGKuMdgx8Ju0JpfC667x3wlXirEdo3IsVzinCZ6o5
-	 iLe6/O5ErQxLj6FFQ/X0xVhvbd7wbsu1rwWiQTcdPltzip8KNMQLfMSnhC+7nj72pf
-	 W8AusJoUS1hVw==
-Subject: Re: [PATCH net-next 2/2] selftests: Add stress test for dst_entries
-From: netdev-bot+sashiko@kernel.org
-To: dsahern@kernel.org
-Cc: netdev@vger.kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dahern@nvidia.com
-Date: Thu, 03 Dec 2026 02:02:41 +0000
-Message-ID: <179626336146.3146.13691811000551069483@kernel.org>
-In-Reply-To: <20261202015529.7846-3-dsahern@kernel.org>
-References: <20261202015529.7846-3-dsahern@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0
+Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B305jK0457815;
+	Wed, 2 Dec 2026 18:06:55 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=Wne3VlxtMwZ
+	kz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=; b=dCizOYU0/ky1arrV3jPhMCszBCH
+	6/PSlm7T11mHMvUlPTsMkLvmqrXiXV92RNk6qrbjyBd+ofVaUAOOtSQgSxgKsk0v
+	tY/RHt7ribUzVTO/EgKoSQ2fJ155bt0lZp1w09kL3PoyrUkDeRLzjp24XqJ7vwQE
+	rBmKw7iQLCoD86gEg5aNt8fAsA6RXagk5hdwBNtKESAwmBsGfT2oFbllaRi8Z3qH
+	vjobtAjYYYhxokZTeKYSnxNM0pje51PDk+F7OFNoRyRbDxH9z0ubWqZ9ntqglNq9
+	0K5NYIAezJ5yMd0r0nAoE73/RLT/wA/qF/t9eirBStcHg2EZkuR98LSBH6A==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jawbv8paq-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 02 Dec 2026 18:06:55 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 3 Dec
+ 2026 02:06:54 +0000
+Date: Wed, 2 Dec 2026 18:06:54 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Stefano Garzarella <sgarzare@redhat.com>
+CC: "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        "Jonathan
+ Corbet" <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        "Stefan
+ Hajnoczi" <stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        "Jason Wang" <jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 0/7] vsock: assign the guest vsock device to
+ a network namespace
+Message-ID: <axDOvpwmS+mR6cyd@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <axBfZ6dAEoqFJVBY@sgarzare-redhat>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -62,285 +98,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <axBfZ6dAEoqFJVBY@sgarzare-redhat>
+X-Proofpoint-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
+X-Proofpoint-ORIG-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfXywZJfbBDeQwj
+ z2YCJfESWZSXf3wXhr+uK2T/h92kLT9SxfZ82Gjc5Im0Saf3JqKs/7yy21TpgwLrCJTpG2N8W3g
+ /UPXp4DIvJtTGdrj/SCeMJChM+WJhog=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfX2gqIgyUQJGX+
+ Vgpcd/2Q4XxJDWBmS0JgbMYJu4yjDiN47/OQuLxfZGYrAGL/R/ygdberywrCKSgYUG90pg8F9rG
+ kjAt1pjZqPQSm8K/R7LhFv2/7eU/Uf4bFXgNKMQmDZ+NP2SXHcnkWtgJuk8owDTFiHgCFF/HhHC
+ bqDxttEFS/VzsHLl21+GsZc2BNd+cSu/0q6fFY+qFy6GLavPtSwlCnkXPqV6xfL277Ehl9+pPLY
+ 7uMwQaYyZgbfNhz1neFtpiJy7Tbf8VGNVWftArAkuO0LjcKDJ1GoMrwkE3lolTA05qqRzxF8Jal
+ WlJcqIsccBGkt8Kj+UtdR5xeuVrriXXlaaov3C2NX2NnjtHwW9PZDNIpiqO2faAqnIqQuo4sdBT
+ COF3NbAzBqNpIiwDK9K+hBK8sgVJujmEkDPpxZ09JXL523eggz91V6vt9v10iUzYy/b+wZsqzVT
+ IRHPTrIaax9TEfwz+eg==
+X-Authority-Analysis: v=2.4 cv=Ao97T+9P c=1 sm=1 tr=0 ts=6b10cebf cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=20KFwNOVAAAA:8 a=FX3rGARlmeLr0HBe6AcA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
+
+On Wed, Dec 02, 2026 at 07:15:14PM +0100, Stefano Garzarella wrote:
+> On Mon, Nov 30, 2026 at 05:06:48PM -0800, Bobby Eshleman wrote:
+> > vsock network namespaces let a host put each VM in a namespace of its
+> > own. A guest has no equivalent yet. It has a single G2H device that
+> > cannot be assigned to a network namespace.
+> > 
+> > This series lets a guest move that device into a network namespace. A
+> > new generic netlink family, "vsock", supports the command
+> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
+> > by fd or PID, or else to the namespace the request was sent from. The
+> > namespace's existing ns_mode then decides who may use it: a "global"
+> > namespace shares the device with every other global namespace, and a
+> > "local" namespace keeps the host connection to itself. The device starts
+> > out in the initial namespace, so until the command is issued global
+> > namespaces see no change, and local namespaces still cannot use it.
+> > There is no explicit unassign as assigning the device back to the
+> > initial namespace is equivalent.
+> > 
+> > The command requires CAP_NET_ADMIN in the initial user namespace, so
+> > that an unprivileged user namespace cannot claim the device.
+> > 
+> > Connections that can no longer reach the device after a move are reset,
+> > so that a namespace which has lost access cannot keep using a socket it
+> > opened while it still had access. They are reset the same way as when
+> > the device is removed, so to the old namespace a move looks like an
+> > unplug. The assignment holds a reference on the namespace, so deleting
+> > that namespace does not move the device; only another assignment does.
+> > 
+> > Because a move looks like an unplug, swept sockets share two known
+> > issues with unplug and replug: connect() can fail with ECONNRESET and
+> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
+> > still be sent once the device is reachable again. These will be
+> > addressed in a separate series.
+> > 
+> > A socket swept while connect() sleeps hits the same connect() vs reset
+> > race as on unplug, which is fixed separately in net. This series builds
+> > and applies without it:
+> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+> > 
+> > Transports opt in through a new netns_assign_allow flag. Only
+> > virtio-vsock sets it here, because it is the only guest transport
+> > that I am able to test against.
+> > 
+> > Based off of Stefano's original series:
+> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
+> > 
+> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> > ---
+> > Changes in v8:
+> > - When the device moves to a netns that can no longer reach it, model
+> >  the behavior after a device unplug instead of a peer RST. This
+> >  simplifies the code by reusing vsock_for_each_connected_socket() and
+> >  dropping the lock_sock() sweep, vsock_g2h_assign_mutex and the
+> >  SOCK_DONE/peer_shutdown/TCP_CLOSING juggling
+> > - Drop cancel_pkt() of swept sockets, so purged skbs no longer leave
+> >  vvs->bytes_unsent elevated (Sashiko)
+> > - Swept sockets now behave as after an unplug: recv() returns -ENOTCONN
+> >  rather than EOF, and SIOCINQ may report bytes that recv() can no longer
+> >  read (fixing that requires recvmsg() to drain regardless of socket
+> >  state)
+> > - Fix stale comments
+> > - Rebased to latest net-next, the tap netns fix is now merged
+> > - Link to v7: https://lore.kernel.org/r/20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com
+> > 
+> 
+> Aaaaa, I tried spending time today to review this, but I failed, sorry :-(
+> 
+> FYI I'll be travelling till Dec 8, so on Dec 9 this will be my priority.
+> 
+> Sorry about that!
+> Stefano
+
+No worries, safe travels!
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 · Low: 5
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The IPv4 variant of dst_entries_stress() fails on a correct
-  kernel.
-- [Medium] dst_entries_stress() says it creates "more PMTU exceptions
-  than the exception tables allow".
-- [Low] In the dst_entries_stress() churn loop, on IPv4, `$IP route
-  replace $pfx1 via $gw1 dev veth1` and `$IP route replace $pfx2 nhid…
-- [Low] The "dst entries do not grow with route churn" check in
-  dst_entries_stress() compares after_churn with after_exc + slack, and…
-- [Low] dst_entries_stress() sets `local ncpus=$(nproc)`.
-- [Low] The dst_entries() helper comment says "DST_NOCOUNT dsts (pcpu
-  routes) are not in it, but exceptions, clones and uncached dsts are"…
-- [Low] The commit "selftests: Add stress test for dst_entries" has no
-  body beyond the Signed-off-by.
-
---
-
-selftests: Add stress test for dst_entries
-
-This adds ipv4_dst_entries_stress and ipv6_dst_entries_stress to
-fib_tests.sh. Each test creates PMTU exceptions through a forwarding
-namespace, churns routes and a nexthop object while pinning route lookups
-to several CPUs, and checks the dst_ops entry counter at each stage. Both
-tests are added to the default TESTS list.
-
-> diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-> index d7ac3c727f704..d1686dff7a774 100755
-> --- a/tools/testing/selftests/net/fib_tests.sh
-> +++ b/tools/testing/selftests/net/fib_tests.sh
-> @@ -14,7 +14,8 @@ TESTS="unregister down carrier nexthop suppress ipv6_notify ipv4_notify \
->         ipv4_mpath_list ipv6_mpath_list ipv4_mpath_balance ipv6_mpath_balance \
->         ipv4_mpath_balance_preferred ipv4_mpath_oif ipv4_mpath_oif_nh \
->         ipv4_mpath_oif_vrf ipv6_mpath_oif ipv6_mpath_oif_nh ipv6_mpath_oif_vrf \
-> -       fib6_ra_to_static fib6_temp_addr_renewal"
-> +       fib6_ra_to_static fib6_temp_addr_renewal \
-> +       ipv4_dst_entries_stress ipv6_dst_entries_stress"
-
-[Severity: Low]
-
-This isn't a bug, but the commit message has nothing beyond the
-Signed-off-by. Could it say:
-
-- what the test is meant to validate (for example the "ipv6: remove
-  dst_ops gc handler" change)
-- what each log_test asserts
-- what DST_STRESS_EXC and DST_STRESS_ITERS control
-- why there is an IPv4 variant when the series changes no IPv4 code
-- that taskset is required
-
-It would also help to say that both tests join the default TESTS list.
-That means every default fib_tests.sh run now does thousands of ping and
-ip invocations.
-
-[ ... ]
-
-> +# Number of dst entries the netns' dst_ops accounts for. DST_NOCOUNT dsts
-> +# (pcpu routes) are not in it, but exceptions, clones and uncached dsts are.
-> +# The IPv4 counter belongs to the global ipv4_dst_ops, so it also sees other
-> +# netns.
-
-[Severity: Low]
-
-Is this description accurate for IPv4? It matches IPv6, but on IPv4
-rt_dst_alloc() in net/ipv4/route.c never passes DST_NOCOUNT:
-
-	rt = dst_alloc(&ipv4_dst_ops, dev, DST_OBSOLETE_FORCE_CHK,
-		       (noxfrm ? DST_NOXFRM : 0));
-
-So IPv4 pcpu output dsts (nhc_pcpu_rth_output) are counted. An IPv4
-exception (fnhe) has no dst unless a later lookup binds one.
-
-The IPv4 and IPv6 halves of the test therefore measure different sets of
-objects. The IPv4 slack=64 is justified only by "the counter is global",
-not by the counted pcpu dsts that the churn keeps alive.
-
-[ ... ]
-
-> +# Create more PMTU exceptions than the exception tables allow and churn the
-> +# routes while every cpu keeps building pcpu dsts. The dst count must stay
-> +# within the table limits, must not grow because of the churn, and must go
-> +# back to where it started once the routes and nexthops are gone.
-
-[ ... ]
-
-> +	if [ "$family" = "6" ]; then
-> +		ip6="-6"
-> +		gw1=2001:db8:10::2
-> +		pfx1=2001:db8:12::/64
-> +		pfx2=2001:db8:13::/64
-> +		cap=$((2 * 1024 * 6))	# 2 fib6_nh * buckets * (depth + 1)
-
-[ ... ]
-
-> +		cap=$((2 * 2048 * 6))
-
-[Severity: Medium]
-
-Does the default run really create more exceptions than the tables
-allow? With DST_STRESS_EXC=1000 per route, each nexthop gets about 1000
-exceptions. A fib6_nh has 1024 buckets (FIB6_EXCEPTION_BUCKET_SIZE_SHIFT
-10) and an IPv4 nexthop has 2048 (FNHE_HASH_SHIFT 11), so that is about
-one entry per bucket.
-
-Eviction only starts once a bucket goes over a randomized depth, in
-rt6_insert_exception() in net/ipv6/route.c:
-
-	max_depth = FIB6_MAX_DEPTH + get_random_u32_below(FIB6_MAX_DEPTH);
-	while (bucket->depth > max_depth)
-		rt6_exception_remove_oldest(bucket);
-
-update_or_create_fnhe() does the same thing using FNHE_RECLAIM_DEPTH.
-This means rt6_exception_remove_oldest() is almost never reached. The
-"within the exception table limits" check (about 2000 against a cap of
-12288) cannot fail with the defaults.
-
-The cap formula also assumes a fixed 6 entries per bucket. Since
-max_depth ranges from 5 to 9, an IPv6 bucket can hold up to 9 entries.
-An IPv4 bucket can hold up to 10, because update_or_create_fnhe() trims
-before it inserts.
-
-If DST_STRESS_EXC is raised enough to fill the IPv6 tables, couldn't
-after_exc settle above base + 12288 and report a failure on a correct
-kernel?
-
-[ ... ]
-
-> +	for ((i = 1; i <= exc; i++)); do
-> +		if [ "$family" = "6" ]; then
-> +			dst1=2001:db8:12::$(printf %x $i)
-> +			dst2=2001:db8:13::$(printf %x $i)
-> +			$NS_EXEC $ping6 -c1 -W1 -s1400 $dst1 &> /dev/null
-> +			$NS_EXEC $ping6 -c1 -W1 -s1400 $dst2 &> /dev/null
-> +		else
-> +			dst1=10.20.$((i / 250)).$((i % 250 + 1))
-> +			dst2=10.30.$((i / 250)).$((i % 250 + 1))
-> +			$NS_EXEC ping -c1 -W1 -s1400 -M do $dst1 &> /dev/null
-> +			$NS_EXEC ping -c1 -W1 -s1400 -M do $dst2 &> /dev/null
-> +		fi
-> +	done
-> +
-> +	after_exc=$(dst_entries $family)
-> +	[ $after_exc -gt $((base + exc / 2)) ]
-> +	log_test $? 0 "PMTU exceptions created ($base -> $after_exc dst entries)"
-
-[Severity: Medium]
-
-Can this check pass on IPv4? Creating an IPv4 exception does not
-allocate a dst. update_or_create_fnhe() in net/ipv4/route.c only
-allocates a struct fib_nh_exception. It then marks nhc_rth_input and the
-nhc_pcpu_rth_output entries DST_OBSOLETE_KILL.
-
-An rtable is only bound to an fnhe by a later output lookup for the same
-daddr, in __mkroute_output():
-
-	prth = &fnhe->fnhe_rth_output;
-
-Each destination here gets a single ping -c1 -M do. The frag-needed error
-is handled once, through raw_err() or ping_err() and then
-ipv4_sk_update_pmtu(). For an unconnected socket, that path ends in
-__ipv4_sk_update_pmtu():
-
-	if (sock_owned_by_user(sk) || !odst) {
-		__ipv4_sk_update_pmtu(skb, sk, mtu);
-		goto out;
-	}
-
-__ipv4_sk_update_pmtu() does its route lookup before __ip_rt_update_pmtu()
-creates the fnhe, and nothing looks up that daddr again.
-
-The next lookup on the same nexthop finds the killed pcpu route and
-allocates a replacement. rt_cache_route() then releases the old one, so
-the counter stays roughly flat.
-
-Since ipv4_dst_entries_stress is in the default TESTS list, won't
-fib_tests.sh report a failure here on a correct kernel?
-
-This assumes ping uses an unconnected socket, which iputils does since
-it uses sendto(). A connected socket would take the dst_check() path in
-ipv4_sk_update_pmtu() and look up the route again.
-
-[ ... ]
-
-> +	# churn: every cpu builds pcpu dsts, then the routes and the nexthop
-> +	# change, which invalidates them
-> +	for ((i = 0; i < iters; i++)); do
-> +		for ((cpu = 0; cpu < ncpus; cpu++)); do
-> +			if [ "$family" = "6" ]; then
-> +				taskset -a -c $cpu $IP -6 route get 2001:db8:12::1 &> /dev/null
-> +				taskset -a -c $cpu $IP -6 route get 2001:db8:13::1 &> /dev/null
-> +			else
-> +				taskset -a -c $cpu $IP route get 10.20.0.1 &> /dev/null
-> +				taskset -a -c $cpu $IP route get 10.30.0.1 &> /dev/null
-> +			fi
-> +		done
-
-[Severity: Low]
-
-ncpus comes from "local ncpus=$(nproc)". That is the number of CPUs in
-the affinity mask, not a range of CPU ids starting at 0.
-
-Suppose the allowed set isn't {0..n-1}, for example under a cpuset that
-excludes CPU 0, or with offline CPUs in the low range. Then taskset fails
-to set the affinity and the ip route get never runs.
-
-Both stderr and the exit status are thrown away here. Would the per-CPU
-pcpu dst building then be skipped silently while the test still reports
-a pass?
-
-> +		$IP $ip6 route replace $pfx1 via $gw1 dev veth1
-> +		$IP $ip6 nexthop replace id 100 via $gw1 dev veth1
-> +		$IP $ip6 route replace $pfx2 nhid 100
-> +	done
-
-[Severity: Low]
-
-On IPv4, do the two route replace commands change anything? They resend
-the existing route exactly. fib_create_info() finds the identical
-fib_info through fib_find_info() and returns it. fib_table_insert() then
-matches it and exits early:
-
-	if (fa_match) {
-		if (fa == fa_match)
-			err = 0;
-		goto out;
-	}
-
-No alias is replaced, and no fib_info or fib_nh is released.
-
-Only the nexthop replace has an effect. It still invalidates pfx1's
-cached dsts, because nh_rt_cache_flush() calls rt_cache_flush() when
-nexthop 100's fi_list is non-empty, and that bumps the genid.
-
-What the IPv4 run never covers is the fib_info and fib_nh release path
-for a replaced route. IPv6 does cover it through fib6_add_rt2node() and
-fib6_purge_rt(). For IPv4, the comment "then the routes and the nexthop
-change" is only half true.
-
-> +
-> +	# let the deferred releases run
-> +	sleep 2
-> +	after_churn=$(dst_entries $family)
-> +	[ $after_churn -le $((after_exc + slack)) ]
-> +	log_test $? 0 "dst entries do not grow with route churn ($after_exc -> $after_churn)"
-
-[Severity: Low]
-
-On IPv6, after_exc includes about 2 * exc exception dsts. In the first
-churn iteration, ip -6 route replace runs fib6_purge_rt() on the old
-fib6_info:
-
-	fib6_drop_pcpu_from(rt);
-	rt6_flush_exceptions(rt);
-
-The nexthop replace also frees the old nh_info.
-fib6_nh_release()->fib6_nh_release_dsts() then calls
-fib6_nh_flush_exceptions(). Together these drop the counter back to
-about base.
-
-Doesn't that let this check pass even with a churn-induced leak of up to
-after_exc - base dsts, about 2000 with the defaults?
-
-Also, the pcpu dsts the churn builds come from ip6_rt_pcpu_alloc():
-
-	pcpu_rt = ip6_dst_alloc(dev_net(dev), dev, flags | DST_NOCOUNT);
-
-so /proc/net/rt6_stats never counts them, and a leak of IPv6 pcpu dsts
-would not show up here. The later base + slack check still catches
-counted leaks that outlive the route deletion.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202015529.7846-1-dsahern%40kernel.org
+Best,
+Bobby
