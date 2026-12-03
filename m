@@ -1,72 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321375;
-	b=yCAm33qZiVcTb0B2AUEvgZaqn8PPJFuhRncZOfPdVHPOCtatEPnJp20+9YIVVipx2fpl
-	 Pty+Z8VQNv5uchP4mJ+zfDiYM9QpIscJSochv0pbkssWBssMIDVIQbHVpCq1XSwUhgnmx
-	 EHC7kk4PxXCmeW7hR0VRCcRGIDwq4WogkHudqmfz2GliBOTWjNsX6/zAEslxf2he8IsOL
-	 AA82eWBi/OgboPRtMAhh380K+02o3UF7Qj2h7kBwZV812EnpmFbCe3XMFtrq1OPi+PdJy
-	 /wa9C2NsgZf8cKCOiXx0O8XBN/GkNjBnh6+7RoMuufUNwJNv3uu+RjrDb2RbzHJv+Ew==
+	t=1796321687;
+	b=DVVWNMhRUl/GOezDBIz9Yi2b7f3g/ZkTqto0Oxvr/1Y5jHl0/qR45eZKQapWN7plZ33Y
+	 wkv1T1iYxsVNle4TsLzfxoZPU41Dpxcbhs66hMVR4feMYyQI49fgKoHtxYYFfuHjsqDy3
+	 1eRM/IYDhoc4szU0k29unNpj2ufLQ+76jhZk0HHDu5a8QW/tplywjZOOyNeiBiAVWC9rW
+	 H6fslmU9nPw5h6bO4qDC0K8LSJwP206ZUSZDReU6X7u+j5gEfxumgc9S0mnz5hHIxQeJO
+	 buFRIpF+XC4+rNiVZzyhZqhB7agRI7zp8e2pJeEbixu2LbwGsMt6jXLZaLfWMUgxDUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321375;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NayRRyNQpwcCHWDLgPmNacyM8gNnu2EiRal9HrndDUc=;
-	b=AeyqSS+esFSjq08QPbCqROCeciXyawYPRtZZIS51VQwrrH78zDQLwMTg73zdlz7TyuaK
-	 VJ+ZZ5OJUGsKGeIhrD/qqRJ4dH9dUZfUf4K5fBfEvuv93+3r2Frk2T3V6szJjmvPtPvio
-	 flsqi+iLMB3vImNd5FfzyoUnLmUHLD5n+Rf3ynkU6j1EEmi/By+1glOE+4vNCZKQONgJ4
-	 pUrYFfHVFJ76AHLdjTekO2RMRXr2VcRfat1OMReDenhH6xBJw+ayz9kRBrhRK8Zlwbw+z
-	 iZLB5liCeOJUdoaW31wDW5k3jhpCq7QsT62AuPCX69d9nh8oQNpk7mf13H4LLTYIbyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321687;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zc9whdgBuIVSBKJ0qDvTj/p8PsuRJ2lIJWKPNas73bo=;
+	b=Fh0mcDOjB0fMDShEKJ+BjcNl+b1OEHzyXrEd1gh8TIl56bcNlfCgb4zvOI2PCJqFyHPg
+	 fAvC1plJHm1oKLoxDD9N/xDM4YyEKw/9AJOXj8rd7RaA8uNj16InNzI6NWkoG6inGNk/M
+	 QDwYwhLj75rBHoLlpMRxtZUCDkHn/t/l7VW+SE5EOmOpIxgqbSv5U9TZEiIGxC9Wl/KDG
+	 WySazLwNW6Z0AeymgkEn6hG5mG3pZ3tuTmj9IteARWN+8mbIASMjC3RvZaMUEZB8GAEIY
+	 ztE7Irt5iCQ0LIF/fLREIJB8Pq9OTjn6jHz5wmfSVPMPKvaN4skxkShFjYJRhpY/Ujg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYFZdidU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jupOBKY9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC23606A322;
-	Thu,  3 Dec 2026 18:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 819A2606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 18:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZYFZdidU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491221F000C1;
-	Thu,  3 Dec 2026 18:09:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jupOBKY9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7191F00893;
+	Thu,  3 Dec 2026 18:14:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796321374;
-	bh=NayRRyNQpwcCHWDLgPmNacyM8gNnu2EiRal9HrndDUc=;
-	h=From:To:Cc:Subject:Date;
-	b=ZYFZdidUzR6WtdDZ4qyTz8ox1rRDm1SK6jkKZNIrdXrxZrP/thOz99NfWtnNoyTlj
-	 UK9jIvNMkuY6cNEVrvkZ4atNfEJZGJ0ZW57TibkgXT2sxF6hxwqSGT58+38rAiItAK
-	 GrOclbO42UzDxuZ0HV2r94It7b/h2BFvcE28DtiNv0QqLaWHM3IYfeSFsx17loeuk4
-	 b6+Q1i/Qx/hdgLFd4id15Gzy7z2j6qSfjLAkZ3TWVmLtJWKhXOpqWBUMm23996l5Z1
-	 VThYvfypY+ElwYrcGvuE/EVJORLvrwerHsr8gviaQxQO9obNt50Q+oAjVTU5lfUpMt
-	 4qip4V5MqsTFw==
-From: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>
-To: Alexander Duyck <alexanderduyck@fb.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org
-Cc: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	kernel-team@meta.com,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Simon Horman <horms@kernel.org>,
-	Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Daniel Zahka <daniel.zahka@gmail.com>,
-	"Mike Marciniszyn (Meta)" <mike.marciniszyn@gmail.com>,
-	Mohsin Bashir <hmohsin@meta.com>,
-	Breno Leitao <leitao@debian.org>
-Subject: [PATCH net-next v2] eth: fbnic: Support XDP redirect
-Date: Thu,  3 Dec 2026 19:09:21 +0100
-Message-ID: <20261203180924.3862144-1-bjorn@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	s=k20260515; t=1796321686;
+	bh=zc9whdgBuIVSBKJ0qDvTj/p8PsuRJ2lIJWKPNas73bo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=jupOBKY9c0+uPoe6DaO1uWRIQvPx1EgENNBMCcvSza7v11shA6AilPdgdOp0TDMrh
+	 4RaFMFa8OSOl0tUG1yE8LXjuTkExI/KC/Gzv6LCcdWyI1VwxZ1LuYwwKy9Q3a7V1Kq
+	 j1HQooY15hOT5LsukKUlVODXVwKTdz+Incy6hxy44Tkpb8dqDnXH6UZ+8HaCkn/bfu
+	 5vjBoj57x0tl+hfZbpqZ4/1FFQ7CNaKvWFvtZhnzX3QH4S6dJ+NTttrCJRbCF3nhaI
+	 VMZvGf1vQRG/QRk510sepa4RKHhqSIuii6rY8ipTQ5YKf3bZ+9fCefAX7tOUHS3Iy4
+	 LfWQe6Mzmb1+Q==
+Subject: Re: [PATCH net] net: ipv4: reject invalid fragment ranges
+From: netdev-bot+sashiko@kernel.org
+To: alex000young@gmail.com
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org
+Date: Thu, 03 Dec 2026 18:14:45 +0000
+Message-ID: <179632168593.3146.17576515938905468722@kernel.org>
+In-Reply-To: <20261201031146.56825-1-alex000young@gmail.com>
+References: <20261201031146.56825-1-alex000young@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,114 +62,134 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-fbnic treats XDP_REDIRECT as an invalid action: it warns and drops the
-packet, so programs on fbnic cannot redirect to devmap, cpumap or
-AF_XDP sockets.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Support the verdict and advertise NETDEV_XDP_ACT_REDIRECT. The buffers
-of a redirected packet go to the target, and a failed redirect drops
-the packet as XDP_ABORTED does. Each RX queue flushes its redirects
-once per poll.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-The NAPI vector, not a variable of the RX loop, notes that a flush is
-due, as one more live variable in that loop costs XDP_DROP six
-instructions per packet.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reviewed-by: Alexander Duyck <alexanderduyck@fb.com>
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
----
-Changes in v2:
-- Make xdp_flush a u8, not a bool (Alexander)
-- Drop the comment on xdp_flush
-- Rebase on net-next
+- [High] The patch does not close the bug it says it fixes.
 
-v1: https://lore.kernel.org/netdev/20261127055334.3156389-1-bjorn@kernel.org/
+--
 
- drivers/net/ethernet/meta/fbnic/fbnic_netdev.c |  3 ++-
- drivers/net/ethernet/meta/fbnic/fbnic_txrx.c   | 13 +++++++++++++
- drivers/net/ethernet/meta/fbnic/fbnic_txrx.h   |  1 +
- 3 files changed, 16 insertions(+), 1 deletion(-)
+net: ipv4: reject invalid fragment ranges
 
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_netdev.c b/drivers/net/ethernet/meta/fbnic/fbnic_netdev.c
-index 52244219d166..9f0d8c070d1c 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_netdev.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_netdev.c
-@@ -822,7 +822,8 @@ struct net_device *fbnic_netdev_alloc(struct fbnic_dev *fbd)
- 	netdev->hw_enc_features |= netdev->features;
- 	netdev->features |= NETIF_F_NTUPLE;
- 
--	netdev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_RX_SG;
-+	netdev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
-+			       NETDEV_XDP_ACT_RX_SG;
- 
- 	netdev->min_mtu = IPV6_MIN_MTU;
- 	netdev->max_mtu = FBNIC_MAX_JUMBO_FRAME_SIZE - ETH_HLEN;
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-index 381831b7e108..9525ad2f7e14 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
-@@ -22,6 +22,7 @@ enum {
- 	FBNIC_XDP_PASS = 0,
- 	FBNIC_XDP_CONSUME,
- 	FBNIC_XDP_TX,
-+	FBNIC_XDP_REDIRECT,
- 	FBNIC_XDP_LEN_ERR,
- };
- 
-@@ -1211,10 +1212,15 @@ static struct sk_buff *fbnic_run_xdp(struct fbnic_napi_vector *nv,
- 		return fbnic_build_skb(nv, pkt);
- 	case XDP_TX:
- 		return ERR_PTR(fbnic_pkt_tx(nv, pkt));
-+	case XDP_REDIRECT:
-+		if (xdp_do_redirect(nv->napi.dev, &pkt->buff, xdp_prog))
-+			goto xdp_exception;
-+		return ERR_PTR(-FBNIC_XDP_REDIRECT);
- 	default:
- 		bpf_warn_invalid_xdp_action(nv->napi.dev, xdp_prog, act);
- 		fallthrough;
- 	case XDP_ABORTED:
-+xdp_exception:
- 		trace_xdp_exception(nv->napi.dev, xdp_prog, act);
- 		fallthrough;
- 	case XDP_DROP:
-@@ -1334,6 +1340,8 @@ static int fbnic_clean_rcq(struct fbnic_napi_vector *nv,
- 				napi_gro_receive(&nv->napi, skb);
- 			} else if (skb == ERR_PTR(-FBNIC_XDP_TX)) {
- 				pkt_tail = nv->qt[0].sub1.tail;
-+			} else if (skb == ERR_PTR(-FBNIC_XDP_REDIRECT)) {
-+				nv->xdp_flush = true;
- 			} else if (PTR_ERR(skb) == -FBNIC_XDP_CONSUME) {
- 				fbnic_put_pkt_buff(qt, pkt, 1);
- 			} else {
-@@ -1387,6 +1395,11 @@ static int fbnic_clean_rcq(struct fbnic_napi_vector *nv,
- 		fbnic_clean_bdq(&qt->sub1, head1, budget);
- 	fbnic_fill_bdq(&qt->sub1);
- 
-+	if (nv->xdp_flush) {
-+		nv->xdp_flush = false;
-+		xdp_do_flush();
-+	}
-+
- 	/* Record the current head/tail of the queue */
- 	if (rcq->head != head) {
- 		rcq->head = head;
-diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
-index 6ee3cce3d942..a61ac2df7c03 100644
---- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
-+++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.h
-@@ -173,6 +173,7 @@ struct fbnic_napi_vector {
- 	u16 v_idx;
- 	u8 txt_count;
- 	u8 rxt_count;
-+	u8 xdp_flush;
- 
- 	struct fbnic_q_triad qt[];
- };
+This patch adds an end <= offset check to inet_frag_queue_insert(). The
+check rejects invalid fragment ranges that nf_ct_frag6_queue() can produce
+when payload_len underflows below the extension header length. The goal is
+to keep the rbtree ordered, which avoids the inet_frag_reasm_prepare()
+WARN_ON() and the one-byte out-of-bounds write in nf_ct_frag6_reasm().
 
-base-commit: c1165beb053a652299b1503b2dd7674ced0b1596
+> diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+> index f330d0a398233..9f3b632f57536 100644
+> --- a/net/ipv4/inet_fragment.c
+> +++ b/net/ipv4/inet_fragment.c
+> @@ -444,6 +444,9 @@ int inet_frag_queue_insert(struct inet_frag_queue *q, struct sk_buff *skb,
+>  {
+>  	struct sk_buff *last = q->fragments_tail;
+>  
+> +	if (end <= offset)
+> +		return IPFRAG_OVERLAP;
+> +
+
+[Severity: High]
+Does this check fully close the one-byte out-of-bounds write in
+nf_ct_frag6_reasm() that the commit message describes?
+
+It catches the case where payload_len underflows. But nf_ct_frag6_queue()
+still takes end from payload_len and never checks it against the bytes the
+skb actually holds:
+
+net/ipv6/netfilter/nf_conntrack_reasm.c:nf_ct_frag6_queue() {
+    ...
+	end = offset + (payload_len -
+			((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
+    ...
+	if (pskb_trim_rcsum(skb, end - offset)) {
+    ...
+}
+
+pskb_trim_rcsum() returns 0 and does nothing when len >= skb->len. An skb
+that holds less data than its payload_len claims is therefore queued with
+the range [offset, end), even though its skb->len is smaller and can be 0.
+
+In the act_ct path, defragmentation runs first:
+
+tcf_ct_act()->tcf_ct_handle_fragments()->nf_ct_handle_fragments()->
+nf_ct_frag6_gather()
+
+nf_ct_skb_network_trim() only runs after that, and it hits the same early
+return. Nothing rejects these short skbs before they reach the defrag
+queue. The native ip6_frag_queue() path is not affected, because
+ip6_rcv_core() has already checked skb->len against payload_len.
+
+inet_frag_queue_insert() detects overlaps with the real last->len and
+frag_run_len, not the claimed end. Consider this sequence of fragments,
+all with the same frag id, saddr and daddr:
+
+1) Fragment Z has an IPv6 header and a fragment header with nexthdr set to
+   NEXTHDR_NONE, frag_off 0 and IP6_MF set. Its payload_len is 16 and it
+   carries no data (48 bytes total).
+
+   ipv6frag_thdr_truncated() returns false, because ipv6_skip_exthdr()
+   returns -1 on NEXTHDR_NONE. end is 8, but skb->len is 0 after
+   pskb_pull(), so pskb_trim_rcsum(skb, 8) does nothing.
+
+   The new end <= offset check passes. fragrun_create() makes a run with
+   frag_run_len 0, and fq->nhoffset is set to 6.
+
+2) Fragment D has offset 0, IP6_MF set, and 8 bytes of data behind about
+   1KB of hop-by-hop and destination options headers, so nhoff is about
+   1064. In inet_frag_queue_insert():
+
+	else if (FRAG_CB(last)->ip_defrag_offset + last->len < end) {
+		...
+		if (offset == FRAG_CB(last)->ip_defrag_offset + last->len)
+			fragrun_append_to_last(q, skb);
+
+   Since 0 + 0 < 8, D takes the tail branch. offset == 0, so D is
+   appended instead of returning IPFRAG_DUP or IPFRAG_OVERLAP. Then
+   nf_ct_frag6_queue() overwrites nhoffset with D's value:
+
+	if (offset == 0) {
+		fq->nhoffset = nhoff;
+
+3) The last fragment covers [8, 16). meat reaches 16, which equals q.len,
+   so nf_ct_frag6_reasm() runs.
+
+   The head is rb_first, which is Z at offset 0, so the WARN_ON() in
+   inet_frag_reasm_prepare() never fires. But nhoffset came from D:
+
+	skb_network_header(skb)[fq->nhoffset] = skb_transport_header(skb)[0];
+
+Wouldn't this write an attacker-chosen byte about 1KB past the end of Z's
+48-byte header area? That would land in the tailroom, in skb_shared_info,
+or past the allocation. The end <= offset check never fires here, because
+end (8) is greater than offset (0).
+
+An exact claimed-vs-real length check probably can't go into the shared
+helper, since lowpan_frag_queue() passes end = d_size (the whole datagram
+size).
+
+Would it work better to validate in nf_ct_frag6_queue() or
+nf_ct_frag6_gather()? Some options:
+
+  - reject a payload_len that is smaller than the extension header length
+  - reject skb->len < end - offset after pskb_pull()
+  - have act_ct check and trim the skb against payload_len before
+    defragmentation
+
+The check added here could stay as hardening.
+
+>  	/* The reassembled skb keeps the first fragment's secpath. */
+>  	if (last && !secpath_equal(last, skb))
+>  		return IPFRAG_MIXED_SECPATH;
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201031146.56825-1-alex000young%40gmail.com
