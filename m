@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268902;
-	b=FsLEttTCVF7JLiy12wc0+5zzOLOTpaN9vnFRC1xyiIBLLsXQkRyuPSJVcrPywPbPvAv0
-	 yNrE98QKD9Nyi7ChWMO/IPG0Luuz3GHxSURn5fCy5sTbGMn85tnPuMIQJTTWR2kxFlfs9
-	 bIMSv1EwFo1/atNS0kkLUoA70GZTBccnQEf7LY4l+ALnY0SwArA4nF8qQ+XEgEcWmCawe
-	 owCWsZi7WAYKJV9EkU6oMzOp680Ogg3BATHh/Yt3zZM93EJaF52mbZfh/tgUn1wRJ841G
-	 jXyiBEjJglcUi7wLcflkUmVH1VtFzG8EsEO1yMSen7oGzMzT1pJJT/cuN4s74KdYRZQ==
+	t=1796269077;
+	b=OW99PorAfhwV6PxGNV6pLWvq4TeFEJPbEPcZST7KHi6OKAyGPZ6w8/39ZNgpRc+PWRAF
+	 GGnRL/BE3Z8qeXsAiTElWfPpQxieAMgJxbGnwU2QIM5hYuakh2wgyC/iofwJSEu3xZzpT
+	 kcbR+1zfApumTOkm/UOQDyo2nmwDU9jLNTs0z6CI4wpOHLGaDx/cRWSiibqCVi/4uV5sE
+	 ypGr+bKyG3NEMwJR+KQL7O/dc6q5rmTVu2QVnp+fldVz66yat+QS4JapgIyBLk4ZQMACE
+	 dykF+S8e1OZ4IMZnsvoXdVz5fXUCpTbMT5NAbGecypl2i+t0Ldawb7mdARWyvveym4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268902;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=asIarur4VWnPRCepF9pyQCNkY+x88S+EEvPeRPoyiyw=;
-	b=hu8c6yM+78v/bjjxsCM23XFP/JYvS75OmENrZ1Qn0Hq/Mg8HKjxvvfpMosA0vy6QA+i2
-	 qz8FhndjDG+iUMOSqcw7QsgPyUkaAVoe8q5SHrdq3KBw9nsBIwUUNdzCJhvQoWikFlEuU
-	 FmjLTrgyXcdDTThsEbaSTAYsJ0C5WOhdK9plggbtPl/vBdXRnj1WtAi3K4kxAA18hNbXw
-	 K1X7XkMyPpH1vM14gMyF+ErqQFvjjBnNkSwUP97GSzcbzm//WkIUzBFgRY5WdWiORqRGz
-	 FWrfR5qAiXzqQ10XzZZsMvtsIfJP21QcyIhRevgv3InCzkmIV3kGEiJv6z4MvlUYYnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269077;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Content-Type:Mime-Version:
+	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=h4NALTQRcACGvhzIF0li5nodjDyvtptBmb+fxwuqtzM=;
+	b=4uzGZVTDPwbicXufKYmesXnNjLFJtd6CHJoidCNwfw7xO+WFuD5nTtCsFpVDArxbqF2r
+	 raqe9lzttY2e46PrDfYOBTvfZ0OEkMILiA1fl0KjQ5uNj9sKRjL2kOou8Hhk9fUQdQBM5
+	 +lRZMn8uGDxa6ifn4pIwGs40Ybyfhbi8gLQjnrsSp/71Lms+L2/SmEUXk4vRFmlbKhnIS
+	 IkeW5i0bQBtkDK5RKBaFgjpeBUBebX5qedMv51NDdWUvtUpVwWOpU+E2v7u/4dOK6BaRx
+	 HI4amire++fWOh9w3Iqq7Izo56pb8cmXMjTTONXiKSYF1ji7AZp/Ku3WdYMJGa0EYXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3lZcVWM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=net-swift.com;
+	spf=pass smtp.mailfrom=net-swift.com;
+	arc=none smtp.remote-ip=18.194.254.142
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906FE606A684;
-	Thu,  3 Dec 2026 03:35:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3lZcVWM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E7D1F00899;
-	Thu,  3 Dec 2026 03:35:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796268902;
-	bh=asIarur4VWnPRCepF9pyQCNkY+x88S+EEvPeRPoyiyw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q3lZcVWMDst/fPn21ZNt6IG5fTUr+JClzw4OqqHOFTWrve5mSbq9BYtTgXBoAkv5E
-	 nVT+Gq92o+QYZBVtwrCQsZZV4wmGWh1b/7MFyhlJL+3aaCH4Ib/D5NCys3B2oyGfro
-	 XwWe9l4BKu7UZ6o4pH/k7tigHHQBcPH8Y8M+fTKWAPkQQtKbKVeOT+Mjh1b82j01If
-	 cyQRwDp8IyCCLhskUUHnUAXhH4OW3eFwaPEK7y9apy6qFOUqNo19impJc1fNMHthcW
-	 R8aEO584/f44CLcC7+CFXvXKV8Zmr1C8ztI3shMCT/2XB7v/FmWzp5hVaPv6iIZicL
-	 1oFeP88Xas9WQ==
-Subject: Re: [PATCH net-next 2/2] selftests: bonding: test that the ARP
- monitor keeps UP slaves when it starts
-From: netdev-bot+sashiko@kernel.org
-To: ramses@well-founded.dev
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, jbohac@suse.cz, edumazet@kernel.org,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- razor@blackwall.org, hangbin.liu@linux.dev, shuah@kernel.org
-Date: Thu, 03 Dec 2026 03:35:01 +0000
-Message-ID: <179626890111.3146.588026340804732751@kernel.org>
-In-Reply-To: <20261201-bonding-arp-reseed-v1-2-984d4a3991cb@well-founded.dev>
-References: <20261201-bonding-arp-reseed-v1-2-984d4a3991cb@well-founded.dev>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A6D8606A682
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 03:37:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A6D8606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=net-swift.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=net-swift.com
+X-QQ-mid: esmtpsz17t1796269008t6d0e219b
+X-QQ-Originating-IP: 89OgWcWZXk9HAo72cub2k5cICPMt/QIHnYnWR1MhGvY=
+Received: from smtpclient.apple ( [122.235.196.55])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 03 Dec 2026 11:36:45 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2290528345534444236
+EX-QQ-RecipientCnt: 10
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,87 +50,99 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH net] net: libwx: determine the device role without
+ pci_dev::is_virtfn
+From: "mengyuanlou@net-swift.com" <mengyuanlou@net-swift.com>
+In-Reply-To: <179620489491.3305.260604929573076953@kernel.org>
+Date: Thu, 3 Dec 2026 11:36:34 +0800
+Cc: netdev@vger.kernel.org,
+ jiawenwu@trustnetic.com,
+ duanqiangwen@net-swift.com,
+ linglingzhang@net-swift.com,
+ andrew+netdev@lunn.ch,
+ davem@davemloft.net,
+ edumazet@google.com,
+ kuba@kernel.org,
+ pabeni@redhat.com
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <1D01B494-C9C4-4437-A047-C9C14BAAC386@net-swift.com>
+References: <20261202094451.68743-1-mengyuanlou@net-swift.com>
+ <179620489491.3305.260604929573076953@kernel.org>
+To: netdev-bot+sinfo@kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:net-swift.com:qybglogicsvrgz:qybglogicsvrgz5b-1
+X-QQ-XMAILINFO: N8JNkpf4c7ZReRRIRMo0WQ6WWu2djI74T5qn9nz2ZBjfhbgZUCung6Vw
+	LTEnrmAiFW0IbfFluH/oD5+YnClhLzyrWGv5Q8Z0hB95gsz0eAOZa1frHXk8/GhZnvL7kp1
+	Cjzm9mjmfjj++fwZwaKOBmV2HafJXn+tL3E0+elDrB8iCIf+/aTB57/AoZaEgzyzumFG8YO
+	fpsINHfJQtgq6qA2aVNgDP5B9ufLZ8uazwVuP1F5nLLVpLdki8U2sMZjt/wT45q3rMk0454
+	872ETux9VPoCriPc6CNrml3Cp04WiOpz/daeIE6Tkmoot7lanQSH8JSIiuIaoCS5Hn7GGhH
+	Rj62d786tcs0K47YDmLLKD+P3oaNfGVeJRme3MJjeTHCf/EAL9tAZtmGJsQ5ejibA7GeXGZ
+	TEBhNZKn3bvOFfgwVmSCtn5fJ+GfyoIpmX7erI21QjO7/CHlvj0cX+BfvEKZr95vNYBjxjj
+	vv/0pVe23HsF2NsSPy2tmHYz9IpuKiyVrSJOX8Vc13cCgzZUWhzFIFBQjA/cNFRUiJ3s+Et
+	bFheb7XcGJFR2HeU9u7o70IvMj7lcN7e58Eu/Gl8ICVOvnCVBNbUQdtVKpU2D3MtjKE+S+Q
+	+5dDUm1bJbAHa7e8KcW1oxVUhzSABoRyTnlkwh6yDdOsqfUYl9DQDIudz1wcjQi0Nr8ZjGc
+	/4uG1SdUOKtxOmxGgiR+o8pCK5TXSE81eW364tL0m8lCSycyRfo5Zx6RdpDBBf6N2HH6gi0
+	LXD3cCDcUZBj9XTZEJK0DS8viDjwSFYBbaJ511yYGRJp6CiK8cT7awVFsdQhRueun6hYgfq
+	capHTDfkFOwpoF4H4ZEmEGs2L6Krt2WkSgS68Gzh3PCUFYh8IfIpqPzreLFnZecE0UbFoUu
+	VD3Vrk6PHNguTVvKmyJ9xFzIs+0UG21KGYN5aJlJRV2NTXLQj9BLKesqASWklszXlDUWpxm
+	xpFKFYVHjM7cq4Nxks8hYbK8PNeNTwJ8b1g4dxflbHAoHnLW663po+/A7ZUt9iloqrNCCCI
+	dtuPDoVqcDDaAfurgMGKzrEUHeEPSiaK03skvFRJhlltGPnDXb5ndZx0xz0+l2D6bjwyO/N
+	Q==
+X-QQ-XMRINFO: MSVp+SPm3vtSTYMEDQ9hPF91WYxRRDRt1Q==
+X-QQ-RECHKSPAM: 0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
 
-Low priority / nit picks for your consideration:
 
-- [Low] The comment in arp_monitor_start_on_interval_set()…
+> 2026=E5=B9=B412=E6=9C=882=E6=97=A5 17:48=EF=BC=8Cnetdev-bot+sinfo@kernel=
+.org =E5=86=99=E9=81=93=EF=BC=9A
+>=20
+> Hi!
+>=20
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>=20
+> - Whether the issue was actually triggered, or is only theoretical
+>   (e.g. found by LLM and not proven at runtime). If it was triggered
+>   please include the symptoms, like the stack trace or kernel =
+messages.
+>=20
+> - What hardware the change was tested on. For driver fixes please
+>   mention the device (and if relevant firmware version) used for
+>   testing, or say that the change was not tested on real hardware.
 
---
+It was found by the Sashiko LLM review of the net-next
+statistics series this fix was originally part of, by reading the code.
+The evidence behind it is:
 
-selftests: bonding: test that the ARP monitor keeps UP slaves when it starts
+ - Commit 694de316f607 ("net: libwx: fix VF illegal register access")
+   reports that reading WX_CFG_PORT_ST from a VF causes an illegal
+   register access and hangs the system. That commit put the read behind
+   pci_dev::is_virtfn, which is only set in pci_iov_scan_device(), so =
+the
+   read is still reached by a VF that a guest enumerated itself.
 
-This adds a selftest for two ways the ARP monitor can start after the
-slaves are enslaved. In the first, the bond is brought up after slaves
-were enslaved while it was down. In the second, arp_interval is set on a
-running bond that uses miimon. In both cases the test checks that the
-primary stays active and that no slave records a link failure.
+ - pci_dev::is_virtfn being clear in a guest is documented behaviour, =
+not
+   a PCI core bug (see the comment above genwqe_is_privileged() in
+   drivers/misc/genwqe/card_base.h). ngbevf and txgbevf are separate
+   modules with their own device IDs, so they know at probe time that
+   they are VFs, while every role check in libwx used is_virtfn and took
+   the PF branch in a guest. The five affected paths are listed in the
+   commit message.
 
-> diff --git a/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
-> new file mode 100755
-> index 0000000000000..a718292172244
-> --- /dev/null
-> +++ b/tools/testing/selftests/drivers/net/bonding/bond_arp_monitor_start.sh
+I just test the fix patch, for make C=3D1 W=3D1 and load in host os.
 
-[ ... ]
+>=20
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>=20
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --=20
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
 
-> +arp_monitor_start_on_interval_set()
-> +{
-> +	RET=0
-> +
-> +	bond_create miimon 100
-> +	ip -n "$h_ns" link set bond0 up
-> +	bond_enslave
-> +	slowwait 5 active_slave_is eth0
-> +	check_err $? "eth0 did not become the active slave with miimon"
-> +	sleep "$ENSLAVE_WAIT"
-> +	# arp_validate cannot be set while miimon is in use. bond_changelink()
-> +	# sets arp_interval first, which turns miimon off.
 
-[Severity: Low]
-This isn't a bug, but does this comment match what bond_changelink()
-does?
-
-In drivers/net/bonding/bond_netlink.c, the miimon that the
-arp_validate check uses is local to the request. It starts at 0, and
-it is only assigned when the same netlink message carries
-IFLA_BOND_MIIMON:
-
-bond_changelink() {
-    int miimon = 0;
-    ...
-    if (data[IFLA_BOND_MIIMON]) {
-        miimon = nla_get_u32(data[IFLA_BOND_MIIMON]);
-    ...
-    if (arp_validate && miimon) {
-        NL_SET_ERR_MSG_ATTR(extack, data[IFLA_BOND_ARP_VALIDATE],
-                    "ARP validating cannot be used with MII monitoring");
-        return -EINVAL;
-    }
-    ...
-}
-
-bond_option_arp_validate_set() does not check miimon either. So the
-bond's current miimon state never blocks arp_validate. Handling
-IFLA_BOND_ARP_INTERVAL first, which clears bond->params.miimon, has no
-effect on whether arp_validate is accepted.
-
-It looks like a plain "ip link set bond0 type bond arp_validate all" on
-a bond running miimon would also be accepted. The combined command
-works because iproute2 does not send IFLA_BOND_MIIMON in that request.
-
-Could the comment be reworded or dropped so it does not describe a
-constraint and an ordering dependency that the kernel doesn't have?
-
-> +	ip -n "$h_ns" link set bond0 type bond arp_interval "$ARP_INTERVAL" \
-> +		arp_validate all
-> +	check_err $? "Failed to switch to the ARP monitor"
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-bonding-arp-reseed-v1-0-984d4a3991cb%40well-founded.dev
