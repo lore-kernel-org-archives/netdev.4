@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291440;
-	b=taEm93FprERgyArSBNE0s8xQfXkDYRViT7QW8rq7VA6mkOSB8mQexwxr+iXLYqcAxdL1
-	 WdWhzFm/AkzdZ2Hgm4dBpNb6LTBH2qJjyZMu5/yyEvdtN+x6qZgddrTvRRGMMbOpSLHML
-	 iB4O5ne0N9WcW00orWcJAxEGog1j9INPrzz0cmrpHYEjO6tjwWt7RCwZ+SXIsgfqCVZaU
-	 H6scX+k+hAXa8ELMCooBV7YoZTcjl0zJkutyYQpOqkY6aq7UHufMdtOwcw8LSprA1+KBV
-	 EuEW7em9TQxzEMTwFvuAzLynvP6A7JHFJwQaP5oGtLw7NTUmqBuv3foy/nSC0hVWzCQ==
+	t=1796291489;
+	b=O0rA3e//xZWvtgpCdFIXY6SQOZQOwL8SP8n7+Tl6NfncrKIpQezu545L2uCkdTxO1FmU
+	 gBST9KDXF7FcE0ONjHH6KeMi7xESme4YiVekJ8nkWnbyt5FGPrbBvAArVBrQzOFDRozBx
+	 PMJpE6KSsF4YgiFWHgX9GOvhfPBESn8XzeosU/mJnF0DLY71zawPu3tj50YEMrj8X4eDl
+	 dbj3NPVUkCoRfeeY/eiS96+EcHb8YSB8Jf6cPp3906Po72h/E9b2ztOTsh0vnSHK5m/e1
+	 LpoQM55WbJVsX7OnaJbnFDveJ7rU0B876ylB4JN8V7+DSkqq05mZOAsdWwcHlFkSaqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291440;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=T3zcfthKpneTEvt04zJUsTUmposb91wViaitJjkNZBo=;
-	b=T4EQIQyJN+cD/c0Q175f+ryysuSEmnj825SfqudpVHXTSojurfSHyMU73Bp3+LLUjwgh
-	 gvv/U24WIvAk3Gxr3ukwrs4ei3WFFoKkZ9ap1ZmGgiKn8HbJwjSnLslA55K5qpvf90CR2
-	 IFj0l4xBm4o9PMBrt3hC2eW8IqW6lS1B1bH19vaKKqgwe2V4vfH+yxMUD20ECFhm77Ihb
-	 W+ltsg4uB88b1+IoFEQhuWafzYbf9Ms+HXX24oia0h2lAN1LEUiQ1UyqLOqQnxJVVcVrh
-	 LADkNo01o/mC9SgOFWKOH3dnGgXTRgsMefg0QWZfToSy3mi3ZALiEVuwbeBy7xPS/yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291489;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=tfF+pR69Xl6B1s3YJdx6m4hViNykdBKCW9iWnh1MR6E=;
+	b=ms0wJVDm/IhxFWL7ggSxrz6s7Q2K4AwiHR6wSYp+Bokhe484awEwfBy4LjrtiXSGJY4S
+	 d7qjyIjasH5bK1sbXHG1hnawxibCiN2cCw0pv4SxW+xFWh880+9z+o7VhcQ1Jobg12GOn
+	 qwUs26PuDl46sy4t+Yqva/Y9OlWDLjNm5SKxW8lxFLejttR2ZMY1rT4Yvql1IhBwXtk2y
+	 g8X1BxIWugZbxNSG+x8P0QP61uoy2eKzsZebEu9NazjnEMiXAbNds3kTMax3ag12lXZtT
+	 ht7Dc/z17pST51SNfIU1Ny/yve85S3jluRK7Q9ODkT1ff0anmX156is4zNN0cKE2fcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=U3Gz+qaU;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L59imiau;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DFB606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 09:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5DFB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBC7606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 09:51:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FBC7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=U3Gz+qaU
-Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:d8a2:ebe0:d6ad:f2c8])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56f783f4c;
-	Thu, 3 Dec 2026 17:50:32 +0800 (GMT+08:00)
-From: Guanxin Li <202635561@mail.sdu.edu.cn>
-To: netdev-bot+sinfo@kernel.org
-Cc: sgoutham@marvell.com,
-	rkannoth@marvell.com,
-	gakula@marvell.com,
-	sbhatt@marvell.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	george.cherian@marvell.com,
-	jerinj@marvell.com,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH] octeontx2-af: Fix partial NPA health reporter cleanup
-Date: Thu,  3 Dec 2026 17:50:30 +0800
-Message-ID: <20261203095030.21775-1-202635561@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L59imiau
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796291488;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tfF+pR69Xl6B1s3YJdx6m4hViNykdBKCW9iWnh1MR6E=;
+	b=L59imiau3Wesw91Rg6fiS3urfdbGQ43j7xUCCYRtFoiadFbyJMwwfpj4uOYsRfneoLquQU
+	k7wu/jfz++g66CmltSMy3WN4xbQSHwU/ECc3yj24LweuyKEoTLPr5KPpzItFNyXGuHgM1K
+	d4n6N2ur2pUuxnMzoOjChR2pWkWNzg8=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-656-PUa0cjICO0ypiqsigicBgA-1; Thu,
+ 3 Dec 2026 09:51:23 +0000
+X-MC-Unique: PUa0cjICO0ypiqsigicBgA-1
+X-Mimecast-MFC-AGG-ID: PUa0cjICO0ypiqsigicBgA_1796291480
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 55B7B1889B47;
+	Thu,  3 Dec 2026 09:51:19 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.tpbc.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 0CFA730000E8;
+	Thu,  3 Dec 2026 09:51:11 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Simon Horman <horms@kernel.org>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Grzegorz Nitka <grzegorz.nitka@intel.com>,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
+	Wojciech Drewek <wojciech.drewek@intel.com>,
+	Marcin Szycik <marcin.szycik@linux.intel.com>,
+	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
+	Ivan Vecera <ivecera@redhat.com>,
+	Alice Michael <alice.michael@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Patryk Holda <patryk.holda@intel.com>,
+	Rinitha S <sx.rinitha@intel.com>,
+	Aaron Ma <aaron.ma@canonical.com>
+Subject: Re: [PATCH net v7 3/4] ice: resync uplink filters after a switchdev session
+Date: Thu,  3 Dec 2026 10:51:08 +0100
+Message-ID: <20261203095109.3289229-1-poros@redhat.com>
+In-Reply-To: <179628491749.3146.14362879400914207891@kernel.org>
+References: <20261202071642.2527605-1-poros@redhat.com> <20261202071642.2527605-4-poros@redhat.com> <179628491749.3146.14362879400914207891@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,25 +102,42 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa23b50114b03a1kunm0fe613095c52ce
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSEtIVkMZHktKTRlJTktMGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQR9DGklBHhkeS0EfTRofQR1JGE
-	NZV1kWGg8SFR0UWUFZT0tIVUpLSUhOQ0NVSktLVUtZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=U3Gz+qaUHfKr7APf1CNHodGehHgTeV7HOdckn03rbaZK6PSNk9TQOhCA9S/FpPmsYhWsiwNz48dccoV0cDW+dKeen3yb9wpiKOqhdYw1gdL39aPkdKvUM9/LVA/7H4cXUO0jW8Rjz7W8z4Q3uaT3KKfl/EauAe6KQMYOJNG0CXw=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=T3zcfthKpneTEvt04zJUsTUmposb91wViaitJjkNZBo=;
-	h=date:mime-version:subject:message-id:from;
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Hi,
+On Wed, Dec 03, 2026 at 08:01:57AM +0000, Sashiko wrote:
+> Would a per-VSI mutex around the filter and promisc state give the same
+> exclusion, with proper acquire/release semantics?
 
-The issue was found by the IMMI static analysis tool and confirmed
-by manually reviewing the NPA health reporter initialization and
-cleanup paths.
+No, it would give none. The state the two new sections touch is the state
+ice_vsi_sync_fltr(), ice_vlan_rx_add_vid() and ice_vlan_rx_kill_vid()
+already touch under ICE_CFG_BUSY in vsi->state. A fresh mutex taken only
+by the eswitch paths would not exclude any of them and the handoff would
+stop working, so all of them would have to be converted at once.
 
-I did not reproduce the issue at runtime or test the patch on real
-OcteonTX2 hardware.
+ICE_CFG_BUSY also cannot just become a mutex. ice_reset_subtask(),
+ice_watchdog_subtask() and ice_update_vsi_stats() only test_bit() it to
+decide whether to skip a pass, so it would first have to be split into a
+lock and a separate "reconfiguration in flight" flag, across vsi->state
+and pf->state both.
+
+That is a driver wide cleanup, and this is a fix for net with four Fixes
+tags reaching back to 1a1c40df2e80 ("ice: set and release switchdev
+environment") from 2021, headed for stable. The review found no concrete
+deadlock among the current holders, so there is nothing incorrect here to
+fix, and using the serialization the driver already has is what keeps the
+backport small.
+
+> This version had to switch ice_vsi_sync_fltr() to clear_bit_unlock(),
+> but other holders of the same bit still release it with a plain
+> clear_bit():
+
+Fair, and pre-existing. Both VLAN ndos write current_netdev_flags and
+reprogram promisc rules in their section and release with plain
+clear_bit(), which is already weak against ice_vsi_sync_fltr() without
+this series. v7 tightened the one release the handoff depends on and left
+the rest alone on purpose. I will send the ndos, and the full conversion
+if people want it, for net-next.
 
 Thanks,
-Guanxin
+Petr
+
