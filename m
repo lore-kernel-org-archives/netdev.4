@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321121;
-	b=jxi49jhWEInxz3ZNl44a2ywpPoWCFJ6t9ZFgXS76YOzfr/AC1sULs9SSN6Y8CEAPIMk7
-	 lbWZXRDvft9d0q1a5OPoD55nPpDrgHl6aekSlfDwir2YmCjyU7O/9+h6eswTs2CRbR2Be
-	 h0Eb50etRx84cF6d+9/Sstdj/jfvnA8OE1AOao/x/xcYz4ACptTcXBZQI/ZugUWS6+qLY
-	 zGBF2qYwIvF6dubGzhJz5lxTpgSCO3L7o8PZpUpdnpgSXd1vNFIW9wbPM8l2G6dWg4SrH
-	 Bnqri7GCS7YqfCuhK19phLHZneJL1r9XdQ8g2fzz6VG3NqBvbFm1F0p9gMYfKueb0Cg==
+	t=1796321170;
+	b=KnWvD2oGADoEM2nvgrK+RN5pPRngEfGpawdBruAItVSbaVHJOAP1NmbfcG1ppyrTe7d4
+	 1ryw0nzTvfvmY2jv2kODHhoc30oeFQflIZIOi088+KM4aQzt4oq8ZHiWQenh4iUVGHMW/
+	 Cwz+deeWFaVyAEUhehmNZ9INcZjeY8JNrctryMXgESxYadYq78xfWuwLkk1LzxrXkWaKD
+	 i96H406lcqLLi4eBZBUHwRBkyAtErWed83DUzPPm8Ywa7x7yBOd5BQjQVIciqXwxEQ/wB
+	 lCSyb3pz2rBb7UK5iw+/wUU0epmPuy4X3Xj7QDoqsvgMHpgMhCGEXrIW1oYf8Hipc2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321121;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=c3UvURX5MeuJjDH84GfMDug/g7KmOW+9E0gpNuE1AuA=;
-	b=AOWpvW8STWJQPRQeA/KkYl1uR7+qKo3MPSiAvuSrT8IgkVzXbZudIUtUa1gHhS8iZQ0l
-	 aZEovj9TjZBHla6gKh62c1Hmf/Q8k2dhIt6JrFHgn6U8k9D6XfiycFGuV4nUAME6imAxH
-	 5P8Qes3Oaff5Q9m6RXPWOf5mrrJIQGBCPJbsHmVj/9HVoJlqXuL/id1R9KOlTKH6OCIYr
-	 AAismVI7NW9hauMZR2iyAgLwt0Q7N2bFMHp06yYKJmw5/7KWMa2cMq+RioLoyLz8rdCMr
-	 bp5Dy+WHdvIqC/aZy9Ku7E0CBBbW9/0avXLCyzvDpWrFeiOHvCtG7BcBEscP0Rtm0pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321170;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=xI6glpZQRaITVebxGFJeUEByuwoYSqwQaXIBdfSu8eU=;
+	b=wlygo9CmG0Nups5sn66Co3d+NvHjmh5JUE0PzTGnSMjZu3ojedgyl9FC3uJZSZsmANOJ
+	 9JApJ8IwjBbYS4hle+Jw3RWx2wTKmZ9O8rJp6kKoX70Vg6hpswE3rGqPgcInmyoOOQlDt
+	 dMz9PcTfOdLhLhH0KmrzL3bptzEUbDg3tVbAwjFe9L1v0EauHGeusOIO69b3rWPRz54eA
+	 54/cGBNi1sCY1TYblWjvGp0+jwP5jCs536di/YHhEWXblR32wAknDt1t0EW72UPjFN+Zz
+	 Nz19SoTZCpVfiNWOfYfBKHDCJQAYk7FosVDj3XMVUXD7CZaIXJSMJQNm0isRsO4mkdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgoeJnoE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=YDY53Dth;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A2F606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 18:05:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E2C606A322;
+	Thu,  3 Dec 2026 18:06:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E2C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgoeJnoE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4622D1F0089B;
-	Thu,  3 Dec 2026 18:05:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796321120;
-	bh=c3UvURX5MeuJjDH84GfMDug/g7KmOW+9E0gpNuE1AuA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KgoeJnoEyHVM/ezKAi7dT39AVsukLfmGcO3he0kPA7p/rnAqGAXVqZlCuH7QMclif
-	 vZkZ4YMu+KAmVj5wXZO8NKncJ+Tuc1op0AAEmIdbkVirqUKp1C/3sIDT4tM/QaxjzS
-	 iVkNTvDO1r+6598fbghb0KyyepGNl/BMTrlQddwP618OBDpAp7W5pqhVnJktmmO6OD
-	 M0idqAihARle4zqTO7TcDqhGA19NAynFXqNn2CnmCutZF2tNwsMhBUnMe4uANJx5UQ
-	 hYgL5hwAm//OrTzLqZwQ6CcDERY5UIx/a2e/WlUobHejPhz9OdLoYINpnyGq9HBouU
-	 dae8cEC4VphVA==
-Subject: Re: [PATCH net-next] net: use RCU_INIT_POINTER() to clear sk->sk_wq
- in sock_orphan()
-From: netdev-bot+sashiko@kernel.org
-To: zhangjiayi1014@gmail.com
-Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
- willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
- netdev@vger.kernel.org, syzbot+c2e012bd497ee37068b0@syzkaller.appspotmail.com,
- syzkaller-bugs@googlegroups.com
-Date: Thu, 03 Dec 2026 18:05:19 +0000
-Message-ID: <179632111980.3146.9699155298810510139@kernel.org>
-In-Reply-To: <20261202180315.4144359-1-zhangjiayi1014@gmail.com>
-References: <20261202180315.4144359-1-zhangjiayi1014@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=YDY53Dth
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jgMxm2wFVz3yLL;
+	Thu, 03 Dec 2026 19:06:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796321164;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xI6glpZQRaITVebxGFJeUEByuwoYSqwQaXIBdfSu8eU=;
+	b=YDY53Dthy+uq6T37xdb4iLxRjYGN+fENtY4uflhIyzr3MpyWAVd5caeMPOUoqNEA329MUJ
+	sSthNdaLntmA91jmjCK7LLkNYSKk1i4ODNaM/bPqfRARWKweWwMR2O9eokYAkrMg7pt++z
+	lRnZR+U0o4blqHT3rwBm9oShYayetzpK5uWqdl/HhcThtq7qbSazMb9DQ2yTSsEki04sa1
+	oxzefqaVfXMvNkTrjj6pPcJUerJhFx9dAIXWcn6JOxDWcZ3chUl0khZw+lz47bcP6xwZ3m
+	zV3XNAZET1L+9AZi5XAsfITKZG9uKoZq1v5hEMj2bVl62MZmoeqTjbAGknVvPw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Xavier HSINYUAN <XavierHsinyuan@outlook.com>
+Cc: antonio@mandelbit.com,
+	bgalvani@redhat.com,
+	coreteam@netfilter.org,
+	davem@davemloft.net,
+	dsahern@kernel.org,
+	dxld@darkboxed.org,
+	edumazet@kernel.org,
+	fw@strlen.de,
+	horms@kernel.org,
+	idosch@nvidia.com,
+	kuba@kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	pabeni@redhat.com,
+	pablo@netfilter.org,
+	phil@nwl.cc,
+	toke@kernel.org
+Subject: Re: [RFC net-next v2 00/18] net: introduce ipxlat stateless IPv4/IPv6 translation
+Date: Thu,  3 Dec 2026 19:05:51 +0100
+Message-ID: <20261203180552.924347-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <TYTPR01MB11000B5AC6D9C174AC489EA62CA452@TYTPR01MB11000.jpnprd01.prod.outlook.com>
+References: <TYTPR01MB11000E65B4D5C27C27D7414B4CA762@TYTPR01MB11000.jpnprd01.prod.outlook.com> <20261114094722.114623-1-ralf@mandelbit.com> <TYTPR01MB11000B5AC6D9C174AC489EA62CA452@TYTPR01MB11000.jpnprd01.prod.outlook.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,80 +89,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jgMxm2wFVz3yLL
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Xavier,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Sorry for the slow reply, I wanted a working prototype before answering.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Mon, 23 Nov 2026 10:27:33 +0800, Xavier HSINYUAN <XavierHsinyuan@outlook.com> wrote:
+> Hi Ralf,
+>
+> Thanks for looking into this!
+>
+> > Actually v2 has no netdevice attachment any more, the LWT is the only
+> > harness in this series.
+> >
+>
+> Ah, I was thinking of a possible future netdev attachment at the time.
+> Thanks again for pointing that out.
+>
 
-- [Medium] The patch carries `Closes:` for the syzbot bug titled "data-
-  race in unix_release_sock / unix_write_space", but one of the access…
+Right, with the engine separate from the harness that is possible now,
+and it may be a good follow-up for host CLAT deployments.
 
---
+> > Which setup do you have in mind: SNAT before translation, filtering, or
+> > accounting?
+>
+> My interest is mainly SNAT and counting before translation. Well,
+> stateful SNAT seems a bit odd for IPv6, but with multiple upstreams we
+> may need to adjust the source prefix based on the selected output
+> interface for load balancing or failover.
+>
 
-net: use RCU_INIT_POINTER() to clear sk->sk_wq in sock_orphan()
+That's a sensible setup, and v2 can't really do it because the selecting
+route ends original-family processing before POST_ROUTING.
 
-This patch changes the plain store that clears sk->sk_wq in sock_orphan()
-to RCU_INIT_POINTER(), so the store is done with WRITE_ONCE(). The goal is
-to silence a KCSAN data-race report between unix_release_sock() and
-unix_write_space() that syzbot found.
+> That said, separating NAT and translation by utilizing netns and veth
+> pairs could already provide this, but letting packets pass through
+> original-family POST_ROUTING before translation would make setup (looks)
+> simpler.
+>
 
-Closes: https://syzkaller.appspot.com/bug?extid=c2e012bd497ee37068b0
+Agreed, that's why I decided to revisit the attachment point. v3
+replaces the LWT harness with an nf_tables object (yet another model, I
+know), referenced from filter chains at prerouting or postrouting
+through objref. At postrouting the original family has already routed,
+filtered and NATed the packet, and its conntrack entry is confirmed when
+the packet leaves, so replies translated back are established and the
+NAT is reversed. The translated packet then goes through the translated
+family's routing and hooks, so interface-based decisions work there as
+well.
 
-> diff --git a/include/net/sock.h b/include/net/sock.h
-> index 5a203809218aa..9d22ccd91838d 100644
-> --- a/include/net/sock.h
-> +++ b/include/net/sock.h
-> @@ -2168,7 +2168,7 @@ static inline void sock_orphan(struct sock *sk)
->  	write_lock_bh(&sk->sk_callback_lock);
->  	sock_set_flag(sk, SOCK_DEAD);
+During v1 I was wary of a netfilter attachment because of reinjecting
+into the other family but patches 01-03 now take care of that and of the
+fragmentation details, which made a hook far more tractable than it
+looked. v3 docs will also spell out what each hook placement runs in
+each family (which is the per-hook table I promised).
 
-[Severity: Medium]
-Will the syzbot bug in the Closes: tag still be reported after this patch?
+I plan to post v3 by early next week at the latest, with CLAT (NAT44 +
+CLAT) and PLAT (NAPT66 + SIIT) examples and selftests covering both.
+Your setup is a good real-world case, so feedback would be very welcome.
 
-sock_set_flag() is a plain non-atomic read-modify-write of the whole
-sk_flags word:
-
-include/net/sock.h:sock_set_flag() {
-	__set_bit(flag, &sk->sk_flags);
-}
-
-On the peer side, the skb free path reads the same word without holding
-sk_callback_lock:
-
-unix_release_sock()->kfree_skb_reason()->unix_wfree()->sock_wfree()
-  ->unix_write_space()->sk_wake_async_rcu()
-
-include/net/sock.h:sk_wake_async_rcu() {
-	if (unlikely(sock_flag(sk, SOCK_FASYNC)))
-		sock_wake_async(rcu_dereference(sk->sk_wq), how, band);
-}
-
-unix_write_space() only holds rcu_read_lock(), so no lock is shared with
-sock_orphan(). KCSAN can still report this pair under the same title,
-"data-race in unix_release_sock / unix_write_space".
-
-The notes below the changelog say this pair shows up in 3 of the 35 syzbot
-crashes and in 3 of 5 local runs with the patch applied. Once this is
-merged, syzbot would close the bug and then report it again from the same
-reproducer.
-
-Should the sk_flags access be handled too? One option is an atomic
-set_bit() for SOCK_DEAD in sock_orphan(). Another is data_race() on the
-reader side. If that is out of scope, could the Closes: tag be changed so
-it does not claim the whole syzbot report is fixed?
-
->  	sk_set_socket(sk, NULL);
-> -	sk->sk_wq  = NULL;
-> +	RCU_INIT_POINTER(sk->sk_wq, NULL);
->  	write_unlock_bh(&sk->sk_callback_lock);
->  }
+Thanks!
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202180315.4144359-1-zhangjiayi1014%40gmail.com
+Ralf Lici
+Mandelbit Srl
