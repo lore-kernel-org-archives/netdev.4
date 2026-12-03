@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258351;
-	b=5SyyeDfYFRLkHtxE/Py++p91vVhyJnRid5OotUSddkKlapJ1qNMI8bzD+h+alNoc71EM
-	 0YBJX9tXWrZVWGr0Wfqghf0++JnEYaSTFz8ngocUMEtKky0JXtut/9DLFrAlL04u5iGKZ
-	 JNQCEZlM0KwLAESESOJufMcfw5mqhpYFEEjz/ZnInfFx4y6pQEPb9fpw2OlzI23EKEqHd
-	 op7C1QuVeHtB7XnXPy/z5q/SYBqlZlHBGuSjlzrCpKzvJU/lg/BMlf+oNxT8uj1YtnZvo
-	 F0jJfZqNGtwxC2Vizg5W6KTHFkIKdDaqdvbYNm0uZw0yAIhlO1g8C3vD6CfPxVTChlg==
+	t=1796258353;
+	b=N6oc4ZAR0cvX+FESG5HSDffKUrOPiA2Lq+IylzyQBcMIkeYDK9hgiS9AUOYiKJUCXj9v
+	 uB8UKSdJvAq0/uoB6xnu8bxzCl9x/MFpEd4AU3SqvJOV/W0QMCFtzx//upEiYhXzDGPRe
+	 ME4wVO8icjj9PB2fgBDTUJYCIH4Hgl1Xia48UO3oeJ7g8AfVtUwI9xnAutlMW5KdVDg7S
+	 BWW/bswOVvz5VJAxOlvMfQQgRVnuceTRnhQpY59p/f0Jd/U2iZqidLOP9qMgqOyNy05GS
+	 Lzv+9kMvhqd7iIiGtqrZY/Fl93ghUuUwgQBndir2Gk3KJ5jtoMmzv3zFrrK1S3Qi3yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258353;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=+2e/2cKuRYk12tLHxVneMASyas7dOP4NkX9ukJGLg0M=;
-	b=j7XlkTF2gPLatVlx0Ypxvakyny1nm63UsmSXTmg3nHmm3vB75l3DO93nttUTq5Df1NYs
-	 8uZDCkISitQgNYgnuzNRVbrjqvD4z3Ur91kDO4Mfy90UZVdvJ2VPJY30YUii8q59gZMmT
-	 VKaElkCri5X1gGkg+DqtbOxqYcLteMlNT1PxVGMzzlrocbMuBAgDav/FuvticwsFiToKS
-	 WU6fzJoLcidhkM0sA/4TL0/aI9wcjMeUDpGZgFkm3pRlXLXgJOJoOaGbyO7DSV+9rnGO9
-	 egsnKSxucwpYVEjt/CBfdsjWxJ3OrxtD8KrzVXMdVHfSlF0LTsQgZAoIiPoPP9ZU/9g==
+	bh=Do/SnznItmfmEDLACJoEm9dY4fPmTP+L3LkFqsglhZQ=;
+	b=YCI2wm4RCT/A0cErFY6zGc1PNhRYGPAK/CzWDBs9W6kOGRNe4GZDwQwB/kJpHYEMmkA0
+	 oyn3pjXM+j0NT/gp/FiMqNVYfIWupAWkkUl2EACuX1gN+8F2n4CAz5qiQiKZtorP7qAXv
+	 /rAUpz66eZlxdp5ifJZQ3okj12HOYPEGsNuzZ+T6I0roRsYsVm5GfATPQE1OQlVi40sB2
+	 HU1SdA0G4ew5D8AXSoHVpqJWni2gGHOC6+jP/OL7af/HxPl6B4+6KmKeFjcGD2X0NtyqA
+	 ySSF8zIxsZgn87/qZVUzdXrxKS3H6Hbfp1mdgr0SYgdV0Wl6yLah5l9k8vVHL7I+jqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIUZ1Mwp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwluuReI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B590606A68D;
-	Thu,  3 Dec 2026 00:39:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C6A606A687;
+	Thu,  3 Dec 2026 00:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIUZ1Mwp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A5FE1F00923;
-	Thu,  3 Dec 2026 00:39:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwluuReI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73EE1F00937;
+	Thu,  3 Dec 2026 00:39:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796258351;
-	bh=+2e/2cKuRYk12tLHxVneMASyas7dOP4NkX9ukJGLg0M=;
+	s=k20260515; t=1796258352;
+	bh=Do/SnznItmfmEDLACJoEm9dY4fPmTP+L3LkFqsglhZQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PIUZ1Mwpd7aZvDequ2w5pJmWSNk0559Ld3LYiMsAWbWj4SqahpmSLXtJqvOzavpAj
-	 hULKThv21v4/9MRUelHjWXGJrJlPMB6dBhfcaASv5+hjqr5NHdlXwnEhX6cwFMomPI
-	 7c3VSADlFNWWoIw4inTbkXL1mN0Lz5auxZbLWTeDYV8ZGeJwzj6zkosaHtDAL/nbuJ
-	 dj9n+UhAGjwHq/wsqPFEIR2sUTb9iXpRd8phHNCcg/RJviZRCBna55GyCzw+O86Xoj
-	 FKYWWIAt2C2/bg0lcTWjH11Z+WbkBLpI+iq/g0GXG+F/i4jyJ26otpjgdBy7tzAHzi
-	 fziOXbKgtiT9w==
-Subject: Re: [PATCH net-next v17 08/13] dpll: sit9531x: add support to get and
- set priority on input pins
+	b=cwluuReIvhSR9C5LSCLMzmhSPuxHfNnGgujLRiofqlUuw33y8m5rAUmCp4f+xB66P
+	 fOfjq/eSBDDb3OMv8oEeE/VxPedUr7Tp0MjW6qev9ikqc8mhsAmQH9ZkQ6LheSiZol
+	 WiZibp6tXuwpBOZOJxUfYAHNOhgwDEiaXzsQi4K1sXHG+Rgnyolze7so/LDNRdbIpz
+	 a5iNMwItlBw+puaGNrAd55IBTRtsFAPL92HX5cB4u3QwTPjc2elU0By/RD3b/puR9R
+	 n99k5M2B/9xG0766Hw6G3wzq8FMueW4CY3NhGMmZFgokHYq57mk77Ejli1f/+aEg14
+	 jwhGcYkcY1c7w==
+Subject: Re: [PATCH net-next v17 10/13] dpll: sit9531x: implement output pin
+ state on a DPLL
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -50,10 +50,10 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 00:39:09 +0000
-Message-ID: <179625834984.3146.5434082265561517682@kernel.org>
-In-Reply-To: <20261201235202.97645-9-arouhi@sitime.com>
-References: <20261201235202.97645-9-arouhi@sitime.com>
+Date: Thu, 03 Dec 2026 00:39:11 +0000
+Message-ID: <179625835133.3146.1308915527518454647@kernel.org>
+In-Reply-To: <20261201235202.97645-11-arouhi@sitime.com>
+References: <20261201235202.97645-11-arouhi@sitime.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 4
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,317 +78,194 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] Changing the priority of a standby input that the PLL does not
-  track still runs the whole table-commit sequence in…
-- [Medium] Pin ops are chosen once, at registration, in
-  sit9531x_dpll_pin_ops_get() ('As read at probe').
-- [Medium] The commit message says a table 'rewritten outside the driver,
-  by a profile reload or an I2C tool, becomes the new configuration'.
-- [Low] The subject says this patch adds priority get/set, but it also
-  changes behaviour that the previous patch in the same unmerged series…
-- [Low] sit9531x_dpll_input_pin_prio_set() updates only dpin->prio on
-  success.
-- [Low] Comments added by this patch state the wrong locking invariant
-  for sitdpll->pins.
-- [Low] sit9531x_prio_table_commit() now calls sit9531x_chan_lock_fetch()
-  before forcing holdover whenever the new table is non-empty, and…
+- [Medium] The output mute state is decided without looking at which CMOS
+  pads ODRn_MISC0 actually enables.
+- [Medium] sit9531x_resume() keeps or re-takes an output's pre-mute Hi-Z
+  record based on the cached out->enabled (`if (rc || (!enabled &&…
+- [Low] sit9531x_dpll_output_pin_state_on_dpll_set() returns a bare
+  -EINVAL for any state other than CONNECTED or DISCONNECTED, with no…
 
 --
 
-dpll: sit9531x: add support to get and set priority on input pins
+dpll: sit9531x: implement output pin state on a DPLL
 
-This commit adds prio_get and prio_set pin callbacks to the sit9531x DPLL
-driver. It keeps a configured priority for each input and PLL, and rebuilds
-the Page 1 priority table when a priority is set. It also makes table writes
-prefer the routed source as the active selection, reports the XO priority
-read-only, and reworks the poll so it notifies changes against a baseline
-taken at registration and after state requests.
-
-> A table rewritten outside the driver, by a profile reload or an I2C
-> tool, becomes the new configuration.
-
-[Severity: Medium]
-How does the driver stay in step with the device's page select register when
-an I2C tool rewrites the table?
-
-sit9531x_page_select() caches the selected page and skips the PAGE_SEL write
-when the cache matches:
-
-drivers/dpll/sit9531x/core.c:sit9531x_page_select() {
-    ...
-	if (sitdev->page == page)
-		return 0;
-    ...
-}
-
-The cache is only dropped on a regmap error or on resume. An external tool
-has to write PAGE_SEL to rewrite the Page 1 table. If it leaves PAGE_SEL on
-a page other than the cached one, the next driver access to the cached page
-goes to the same offset on the wrong page.
-
-The poll would then read OUTER_LOL, HO_FREEZE, CLKMON and the priority table
-from another page. sit9531x_chan_state_fetch() could then adopt a "table"
-read from the wrong page as the new configuration through
-sit9531x_prio_cfg_seed().
-
-Writes such as HO_CTRL, the debug keys, the input FORCE/STATE bits and the
-priority slots could also land on unrelated registers.
-
-Can the I2C tool case be supported while the page is cached, or should the
-commit message leave it out?
+This patch adds state_on_dpll_get/set for sit9531x output pins and starts
+registering output pins. An output is muted by forcing its slot's Hi-Z
+pairs. The configuration's Hi-Z overrides are recorded at probe and put
+back on unmute. The patch also folds the Page 3 debug key open/close into
+common helpers that the poll and removal paths retry.
 
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index d0305cbf12d5a..6e06e99e5ff82 100644
+> index bce58b3371130..3316e3761e16d 100644
 > --- a/drivers/dpll/sit9531x/core.c
 > +++ b/drivers/dpll/sit9531x/core.c
 
 [ ... ]
 
-> @@ -780,6 +808,13 @@ static u8 sit9531x_prio_activesel_pick(struct sit9531x_dev *sitdev,
->  	    (idle || top != sit9531x_prio_top_live(sitdev, old)))
->  		return sit9531x_prio_table_code(sitdev, srcs, top);
+> @@ -439,14 +440,16 @@ static int sit9531x_hiz_pair_forced(struct sit9531x_dev *sitdev,
+>  static int sit9531x_output_forced_hiz(struct sit9531x_dev *sitdev,
+>  				      u8 out_idx, bool *muted, bool *part)
+>  {
+> +	const struct sit9531x_out *out = &sitdev->out[out_idx];
+>  	struct sit9531x_hiz_pair p[SIT9531X_HIZ_PAIRS];
+>  	bool pad_p, pad_n;
+> +	u8 keep;
+>  	int rc;
+
+[ ... ]
+
+> @@ -457,44 +460,91 @@ static int sit9531x_output_forced_hiz(struct sit9531x_dev *sitdev,
+>  	if (rc)
+>  		return rc;
 >  
-> +	if (sit9531x_prio_src_usable(routed) &&
-> +	    sit9531x_prio_src_live(sitdev, routed)) {
-> +		code = sit9531x_prio_table_code(sitdev, srcs, routed);
-> +		if (code != SIT9531X_PRIO_SRC_NONE)
-> +			return code;
-> +	}
-> +
-
-[Severity: Low]
-This isn't a bug at the head of the series, but this patch also changes
-behaviour added by the previous patch, "dpll: sit9531x: implement input pin
-state on a DPLL":
-
-- The pick now prefers the routed source over the selection nibble. At the
-  earlier commit, the device could fall back from A to B while the nibble
-  still named A. An unrelated state request that rewrote the table then
-  latched A again.
-
-- Every table commit, including SELECTABLE and DISCONNECTED requests, now
-  runs sit9531x_chan_lock_fetch() first.
-
-- The pin->seen baseline is replaced, because the earlier poll re-notified
-  changes that the core had already notified for a state request.
-
-These look like fixes to the earlier patch. Could they be folded into it, so
-that bisecting to that commit doesn't hit the old behaviour?
-
-[ ... ]
-
-> @@ -818,6 +853,16 @@ static int sit9531x_prio_table_commit(struct sit9531x_dev *sitdev, u8 pll_idx,
->  	memcpy(back, chan->table_pending ? chan->table_back : chan->prio_srcs,
->  	       sizeof(back));
->  
-> +	/*
-> +	 * Sample the lock state and the routed source for the pick before the
-> +	 * forced holdover changes them.
-> +	 */
-> +	if (!empty) {
-> +		rc = sit9531x_chan_lock_fetch(sitdev, pll_idx);
-> +		if (rc)
-> +			return rc;
-> +	}
-
-[Severity: Low]
-Should a failure here abort the whole priority or state request?
-
-On a tracking PLL, sit9531x_chan_lock_fetch() calls
-sit9531x_chan_routed_ref_read(). That function opens the PLL debug window
-and ends with:
-
-	return rc ? rc : lock_rc;
-
-So the request fails even when only the final re-lock fails and the routed
-source was read correctly. The routed source is only a hint for the
-selection nibble, and sit9531x_prio_activesel_pick() already handles
-SIT9531X_PRIO_SRC_NONE.
-
-A failed re-lock also leaves the debug key open (key_pending). Before this
-patch, this path only touched HO_CTRL and the priority registers.
-
-Could a failed sample fall back to no routed source instead of failing the
-request?
-
-[ ... ]
-
-> @@ -1043,6 +1096,59 @@ static int sit9531x_prio_table_apply(struct sit9531x_dev *sitdev, u8 pll_idx,
-
-[ ... ]
-
-> +	chan = &sitdev->chan[pll_idx];
-> +	old_prio = chan->cfg_prio[input_idx];
-> +	old_known = chan->cfg_known;
-> +	chan->cfg_prio[input_idx] = prio;
-> +	chan->cfg_known |= BIT(input_idx);
-> +
-> +	if (!(chan->prio_mask & BIT(input_idx)))
-> +		return 0;
-> +
-> +	rc = sit9531x_prio_table_apply(sitdev, pll_idx, chan->prio_mask);
+> +	/* A pad the loaded configuration forces is not a part mute */
+> +	keep = out->hiz_mask & ~out->hiz_state;
+>  	*muted = pad_p && pad_n;
+> -	*part = pad_p != pad_n;
+> +	*part = pad_p != pad_n &&
+> +		!(keep & BIT(pad_p ? SIT9531X_HIZ_CMOS_P :
+> +				     SIT9531X_HIZ_CMOS_N));
 
 [Severity: Medium]
-The commit message says:
+Can a CMOS output that uses only one pad be reported CONNECTED while that
+pad is tri-stated?
 
-  A table write that leaves the best live source unchanged keeps as the
-  active selection the source the PLL tracks, read at the write, or the
-  selected one it acquires, so the PLL does not restart acquisition for
-  it.
+sit9531x_output_mode_fetch() merges the two pad enables into one bool:
 
-Is that accurate for this path? A priority change that only reorders standby
-sources still goes through
-sit9531x_prio_table_apply()->sit9531x_prio_table_commit(). That sequence:
+    sitdev->out[out_idx].cmos = !!(val & (SIT9531X_OUT_CMOS_ENP |
+                                          SIT9531X_OUT_CMOS_ENN));
 
-- sets HO_FORCE on the locked PLL
-- rewrites the table
-- latches through sit9531x_prio_prg_commit()
-- releases holdover
+regs.h documents a single-pad CMOS mode ("Either set: single-ended (one
+pad, or both as CMOS)"). Here, muted needs both pads forced. So an output
+with ENP=1 and ENN=0 whose OutP pair is forced (MASK=1, STATE=0) gets
+muted=false.
 
-Right after the latch, the driver records:
+sit9531x_out_state_fetch() then sees the output as not muted and records
+the OutP MASK bit in hiz_mask as a configuration force. keep then covers
+OutP, so part is false too.
 
-	/* A latch starts a new acquisition; see sit9531x_reselect(). */
-	if (!prg_rc) {
-		chan->tracked = false;
-		chan->stall_polls = 0;
-	}
+As a result, a CONNECTED request takes the early return in
+sit9531x_dpll_output_pin_state_on_dpll_set():
 
-sit9531x_reselect() also says that a latch restarts acquisition.
+    if (!sit9531x_output_state_refresh(sitdev, dpin->id) &&
+        sitdev->out[dpin->id].enabled == enable &&
+        !sitdev->out[dpin->id].part_muted) {
 
-The routed-source preference in sit9531x_prio_activesel_pick() stops the
-latch from naming a different source. It doesn't avoid the forced holdover
-or the re-latch.
+A DISCONNECTED->CONNECTED cycle does not help either. On unmute,
+sit9531x_output_hiz_write() writes the recorded force back onto OutP. Is
+there any way to make such an output drive through the DPLL API?
 
-So would swapping the priorities of two backup inputs, while a
-higher-priority source stays active, still disturb the active reference?
+An external tool that tri-states only the used pad can leave the output in
+this state. So can this driver's own mute: if the CMOS_N write fails, the
+undo of CMOS_P also fails ("Hi-Z override left part applied"), and the
+driver is then rebound.
 
-Before this patch, only state requests and the poll's re-select reached this
-sequence. If the forced holdover and latch are part of the hardware
-table-write procedure, could the commit message say so?
+Could ENP and ENN be tracked separately, so that muted is decided from the
+pads that are actually enabled?
+
+sit9531x_output_mode_fetch() and sit9531x_output_forced_hiz() look the same
+at the end of the series, in "dpll: sit9531x: model the inter-PLL sync line
+as a pair of pins".
 
 [ ... ]
 
-> @@ -2387,13 +2511,24 @@ static int sit9531x_dpll_pins_register(struct sit9531x_dpll *sitdpll)
+> @@ -3771,17 +3991,26 @@ static int sit9531x_resume(struct device *dev)
+>  	sit9531x_ref_pll_mask_rebuild(sitdev);
+>  	for (i = 0; i < sitdev->info->num_outputs; i++) {
+>  		struct sit9531x_out *out = &sitdev->out[i];
+> +		u8 hiz_mask = out->hiz_mask, hiz_state = out->hiz_state;
+> +		bool enabled = out->enabled;
+>  		bool routed = out->routed;
+>  		u8 pll_idx = out->pll_idx;
+>  
+>  		rc = sit9531x_out_state_fetch(sitdev, i);
+> -		if (rc)
+> +		/* A muted output keeps the Hi-Z record taken before the mute */
+> +		if (rc || (!enabled && !out->enabled)) {
+> +			out->hiz_mask = hiz_mask;
+> +			out->hiz_state = hiz_state;
+> +		}
+
+[Severity: Medium]
+Should this condition also check out->state_stale? enabled is the value
+cached before suspend, and it can be stale.
+
+sit9531x_output_disable() can write the Hi-Z pairs and then fail the
+readback. In that case it only sets state_stale, and enabled stays true:
+
+    } else {
+        sitdev->out[index].state_stale = true;
+
+The error path's __dpll_pin_change_ntf() can fail as well, or the poll may
+not have refreshed the cache yet. sit9531x_suspend() then cancels the poll
+with kthread_cancel_delayed_work_sync(), so the cache is still stale at
+suspend.
+
+On resume, enabled is the stale true, so this condition is false.
+sit9531x_out_state_fetch() has already cleared hiz_mask and hiz_state. It
+finds the output muted and skips the MASK bit of every pair with STATE
+clear:
+
+    if (state_val & BIT(p[i].bit))
+        out->hiz_state |= BIT(i);
+    else if (muted)
+        continue;
+
+That drops the pre-mute record, including the bit for a pad the
+configuration forced, such as one OutN pad of a two-pad CMOS output. Would
+the next unmute through sit9531x_output_hiz_write() then release and drive
+that pad?
+
+If __dpll_pin_change_ntf() succeeds, the state_on_dpll_get callback
+refreshes the stale state while the message is built. So the window is
+limited to the failed or not yet retried notification path.
+
+The final version of sit9531x_resume() in the series seems to keep this. It
+computes outs_unread from state_stale but still uses
+"!(outs_was & BIT(i)) && !out->enabled" as the restore condition.
 
 [ ... ]
-
-> -		/* List changes are made under multiop_lock */
-> +		/*
-> +		 * Earlier pins are already reachable from netlink, and the
-> +		 * walks over this list run under multiop_lock.
-> +		 */
->  		mutex_lock(&sitdpll->dev->multiop_lock);
->  		list_add(&pin->list, &sitdpll->pins);
->  		mutex_unlock(&sitdpll->dev->multiop_lock);
-
-[Severity: Low]
-Is this comment accurate? The same applies to the one added in
-sit9531x_dpll_pins_unregister() ("Detached under multiop_lock, which
-callbacks walking the list hold").
-
-sit9531x_dpll_pins_unregister() walks sitdpll->pins without the lock. The
-new second loop in sit9531x_dpll_changes_check() walks the list after
-dropping multiop_lock:
-
-	mutex_unlock(&sitdev->multiop_lock);
-
-	list_for_each_entry(pin, &sitdpll->pins, list) {
-		if (!pin->ntf_pending)
-			continue;
-
-No dpll_pin_ops callback seems to walk this list. The walks look safe
-because the poll is queued after registration and cancelled with
-kthread_cancel_delayed_work_sync() before unregister. multiop_lock is not
-what protects them.
-
-Could the comments describe that instead?
 
 > diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
-> index 5d16183aa1aeb..3a31d0707127a 100644
+> index 25bee483bb5a7..b0403c0bc1320 100644
 > --- a/drivers/dpll/sit9531x/dpll.c
 > +++ b/drivers/dpll/sit9531x/dpll.c
 
 [ ... ]
 
-> @@ -414,11 +426,82 @@ sit9531x_dpll_input_pin_state_on_dpll_set(const struct dpll_pin *pin,
+> @@ -676,8 +679,112 @@ sit9531x_dpll_output_pin_frequency_set(const struct dpll_pin *pin,
 
 [ ... ]
 
-> +	mutex_lock(&sitdev->multiop_lock);
-> +	if (sit9531x_chan_state_get(sitdev, sitdpll->id)->manual_input) {
-> +		mutex_unlock(&sitdev->multiop_lock);
-> +		return sit9531x_dpll_manual_select_refuse(extack);
-> +	}
-> +	rc = sit9531x_input_prio_set(sitdev, sitdpll->id,
-> +				     sit9531x_input_hw_src(dpin->id),
-> +				     (u8)prio);
-> +	if (!rc)
-> +		dpin->prio = prio;
-> +	mutex_unlock(&sitdev->multiop_lock);
+> +static int
+> +sit9531x_dpll_output_pin_state_on_dpll_set(const struct dpll_pin *pin,
+> +					   void *pin_priv,
+> +					   const struct dpll_device *dpll,
+> +					   void *dpll_priv,
+> +					   enum dpll_pin_state state,
+> +					   struct netlink_ext_ack *extack)
+> +{
+
+[ ... ]
+
+> +	/* An output is routed explicitly, not a selection candidate */
+> +	if (!enable && state != DPLL_PIN_STATE_DISCONNECTED)
+> +		return -EINVAL;
 
 [Severity: Low]
-Should this re-baseline the pin, the way
-sit9531x_dpll_input_pin_state_on_dpll_set() does? The core also notifies a
-successful prio_set:
+This isn't a functional problem, but could this refusal set an extack
+message? The DPLL netlink policy passes SELECTABLE through to the driver,
+and userspace gets a bare -EINVAL here.
 
-dpll_pin_prio_set()
-    ops->prio_set()
-    __dpll_pin_change_ntf(pin)
+The INTSYNC source pin callback, added later in the series in "dpll:
+sit9531x: model the inter-PLL sync line as a pair of pins", explains the
+same refusal:
 
-The table rewrite can change this pin's operstate, and the core's
-notification already carries the new value. pin->pin_state and
-pin->operstate still hold the values from before the request. The next
-sit9531x_dpll_changes_check() would then send a second notification for the
-same change.
+    NL_SET_ERR_MSG(extack,
+                   "A PLL drives INTSYNC or not; use connected or disconnected");
 
-Would calling sit9531x_dpll_pin_baseline(dpin) here avoid that?
-
-[ ... ]
-
-> @@ -482,19 +575,82 @@ const struct dpll_pin_ops *
-
-[ ... ]
-
-> +/* Caller must hold sitdev->multiop_lock. */
-> +static void sit9531x_dpll_pin_snapshot(struct sit9531x_dpll *sitdpll,
-> +				       const struct sit9531x_dpll_pin *pin,
-> +				       enum dpll_pin_state *state,
-> +				       enum dpll_pin_operstate *operstate,
-> +				       u8 *prio)
-> +{
-> +	struct sit9531x_dev *sitdev = sitdpll->dev;
-> +	u8 id = pin->id;
-> +
-> +	sit9531x_dpll_selection_state_get(sitdev, sitdpll, id, state);
-> +	sit9531x_dpll_selection_operstate_get(sitdev, sitdpll, id, operstate);
-> +	/* A PLL on manual input select reports no priority */
-> +	if (sit9531x_chan_state_get(sitdev, sitdpll->id)->manual_input ||
-> +	    sit9531x_input_prio_get(sitdev, sitdpll->id,
-> +				    sit9531x_input_hw_src(id), prio))
-> +		*prio = pin->prio;
-> +}
-
-[Severity: Medium]
-Can this disagree with what sit9531x_dpll_input_pin_prio_get() reports?
-
-The ops are chosen once, at registration, in sit9531x_dpll_pin_ops_get().
-sit9531x_resume() can still find a PLL on manual input select. It updates
-chan->manual_input and only warns that the pins keep the callbacks they were
-registered with.
-
-In that state, the automatic-mode .prio_get still returns chan->cfg_prio[].
-It is also installed in sit9531x_dpll_xo_pin_ops.
-sit9531x_chan_state_fetch() still reseeds cfg_prio[] through
-sit9531x_prio_cfg_seed() when the hardware table changes.
-
-For a manual PLL, this function and sit9531x_dpll_xo_prio_update() both keep
-the old pin->prio.
-
-If the table is then rewritten outside the driver, the PRIO attribute that
-userspace reads changes. The poll never sees a difference, so it never calls
-dpll_pin_change_ntf().
-
-Should prio_get and the snapshot apply the same manual_input check?
+The input pins also explain why they refuse CONNECTED ("Device selects its
+reference by priority; use selectable").
 
 [ ... ]
 
