@@ -1,112 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299538;
-	b=z2+fYuPGvN7T4NVcavUkbAlGH3PmyztknaGHvJ9on7LRyuYsUYB1zQFhg3j+5GtwaAu+
-	 CFHd0RxKtEQEyT5qAy3A63jnYwdp0/UaJXYmkSTeXVPJwF7YFRnZWUzRPdCVl/uwK8MTm
-	 V+jl9quceSVW2el45rJZiPIzj23ihEnA693XoUjzgBG3LWudvjElm3b8aVUynWcXHJU4i
-	 QBAqeFRN3NDHK5LURIhV7tsJpMA04oGa4pcncBxPHUZNnVVqARhDaZiDHITlKdVmUmu8v
-	 K14iiSLBY8biQMuYYXZzmGTsl3Dre4DrR+o0MrqORalin930StiUa906hAWnDzMoYSw==
+	t=1796299596;
+	b=WJ9tf+tmDC98gOosNALUw/1oAPXALeEUZwMycO2RgCMHTzYgUm2sPefmlHcqv+2tGfvG
+	 ar1h/khxxL+KX6HqbrHfSdZX68gf9//z9c6Aha/uBKdgeiPSISsJRWIFYJKB9GAEGpzca
+	 sXEdKpIJAJJc9PBH8NXWYEfq+9ROZj1LQNZ8S9XyUWW001j484LsZoa8t1ty5dhEvXFjv
+	 K+kWjLk//jc460OJJ37WueLNXqMB9EKDw7lcVUThic1qnu/sNC5tyz+XGEucvUIMuyQl0
+	 UgK/wwijuDT3L3gPsMDzKlPcQTve/6SV6cuhAvMOuqxyUcyy4wXl/tadvn6q5v8Nm1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299538;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=rZJSigvj+pTCgnG5y2QNi+gxQi9CD0t5ud+77470tGY=;
-	b=nOW1SWdEanngKcFzit3MI7BC1QZQnC+61mBAG6BKMUQ3U/bHOKCxOc3zWB4SrhDHvtmL
-	 CqPPeSNeYfrrAVzsvDpevi6AKCRTc9irpPomeKQ7pCObhO5QSAV/HCbpL3Fj9me0BuEaU
-	 GAUxbx5ewCOndS6RijLnieyCdGKb9lSiviw8Z7Q0uWS77YFLKO2isWZstF6K1lXxYba0i
-	 joivMIWFzORlRvY0eHJT7b5ewciSUQWpCx9I1BfOklL4oqbEKU7xROl1vAFZCEE3IRGjy
-	 Bu/rAw3ABw64NCtpyl7b4LY118SGCNfMjjVYyoNLJxyPR60F6najUmhw+gf+YilxbXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299596;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=2tJYhkLAGNd/rxg1kMHf33Nw7h4wFIqVwTEIarAPu/g=;
+	b=f0BuRn8jvPd5vNTM9pH8j8wXnb0CIRvD7t9NRJeaDe/H54MeyHSlSD28Uz7kC22VQ+9i
+	 0jmzjT+ib4fzHudwqAU1jIJDxr1z5M9CjHTYZd0Qef8g1awthFPXiMX8KxW/BuexDXdB7
+	 f+e695qoRnlq177PY3xJo/YT3d/KpzkEp7QLab7BIdqIp5c2xE5VT6PcsKsxTjrUCckqQ
+	 GpArJ/6r9k8wFg1SZxhpjgDUjLvE1S1/0xVV+/cOpjBM/xIcbmYRoUDcL+sFZzsqan2EP
+	 A06gXGeGCtGLEws7Y9zlTxXxXJRODDBwcRdUXeEaoevghOctXOXSjHP4RBY/i2SmsnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4pP4vZq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G5dAamLo;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2EC60A263F;
-	Thu,  3 Dec 2026 12:05:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8AA606A334;
+	Thu,  3 Dec 2026 12:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC8AA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4pP4vZq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8FA71F0089C;
-	Thu,  3 Dec 2026 12:05:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299537;
-	bh=rZJSigvj+pTCgnG5y2QNi+gxQi9CD0t5ud+77470tGY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z4pP4vZqTGVgq6zrZQ+QUOQ9DTl8rVkesOLASrcse4+Z+HuxANjEafBSPypEx8kKh
-	 aGN/Ev+wBkMwas83FomoL72D+M0/O/Zt6rc8S+qWxDEAhFNlyiLBBvV8Xvf/495kmq
-	 FvVNaXmYKZ1wXE8pJXWf1KPRerG7BZp+0jFGkulKOtcQnOjbix9Taomghiq3OFGaIJ
-	 uGukkPwdiWD93d91kwxZVxgv13cnrZ+7eEulBS2iBICIxSu6kwklf52awa53IBAkuV
-	 ZpwDqylGhJB6U+WPh3aad1+8dBwDELWbSiXC6KD9pftgY6I39loJtxJhppr4iFx69U
-	 1mKUOqH2SQmnA==
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>
-Cc: linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 25/33] driver core: Expose committed device trust level
-Date: Thu,  3 Dec 2026 14:03:47 +0200
-Message-ID: <20261203-device-trust-core-v5-25-485cc6eddd46@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G5dAamLo
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E6F44C0133E;
+	Thu,  3 Dec 2026 12:06:43 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4E04B604ED;
+	Thu,  3 Dec 2026 12:06:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0032311EA1811;
+	Thu, 03 Dec 2026 13:06:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796299586; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=2tJYhkLAGNd/rxg1kMHf33Nw7h4wFIqVwTEIarAPu/g=;
+	b=G5dAamLoWc3iDrxvjqGX2n+ihg2R6UjKNKDIMginXvVmqMW0r1OZkr4oTz5QrYoGasO9vP
+	8DZ8ArWhUexJnRgoKoIGxN/6a/jEvti8Ze3IwBl0l1dH6XE7myCq8GEeiHLMzGK1rKI9RS
+	puMF4kTpgPl66dv797DPUSc8rfgc4kHHuh3kKfkivvbGrJgFQ5dsnvD7qxE3ppil863qR3
+	6gJFvtYi6AWcr1j81+d/yMF0XsKry0wrj4Dsxk1vhjo/t4Cwh4NSsEHH6u3CNe5faA/5rt
+	wSm//RQA2YZgaxKARGBWir2uJYqIa4zoSOCJuUuUP8iVebBJVmI9ulCbGjeTBQ==
+Message-ID: <0ddc4d46-571d-4983-a23d-883bba494f7b@bootlin.com>
+Date: Thu, 3 Dec 2026 13:06:15 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -116,64 +62,148 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: intel: Do not call pcim_enable_device()
+ on resume
+To: Arina Kharlamova <Arina.Kharlamova@mbzuai.ac.ae>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Philipp Stanner <phasta@kernel.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "linux-stm32@st-md-mailman.stormreply.com"
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>
+References: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
+ <84a0c06b-134d-44be-865e-dc7c8d072b4a@bootlin.com>
+ <4031B36D-2B34-407A-80F6-DB4463A58C6C@mbzuai.ac.ae>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <4031B36D-2B34-407A-80F6-DB4463A58C6C@mbzuai.ac.ae>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Leon Romanovsky <leonro@nvidia.com>
+Hi,
 
-After probe failure or unbind, active trust returns to blocked while the
-accepted operating level remains committed. IOMMU state and other
-infrastructure can outlive the driver, so active trust alone cannot tell
-them which operating level was accepted.
+On 12/3/26 12:20, Arina Kharlamova wrote:
+> Hi Maxime,
+> 
+>> can you audit as well the stmmac_pci_plat_resume() call ? [0]
+>> It does the same thing but with pci_enable_device instead of
+>> pcim_enable_device(), and maybe the right way is to get the generic
+>> stmmac helper correct and use it in the intel glue ? Just an idea.
+> 
+> I looked at it. stmmac_pci_plat_suspend() calls pci_disable_device()
+> and the resume calls pci_enable_device(), so the enable count stays
+> balanced for its three users and nothing piles up, unlike the intel
+> resume. So I do not think it needs a fix.
 
-Expose the retained commitment separately. This lets infrastructure honor
-the original level after probe failure or unbind without mistaking inactive
-driver state for a new authorization opportunity.
+Ah ok, thanks a lot for looking this up ! I appreciate :)
 
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
----
- drivers/base/trust.c         | 13 +++++++++++++
- include/linux/device/trust.h |  1 +
- 2 files changed, 14 insertions(+)
+> 
+> It does undo a pcim_enable_device() by hand for stmmac_pci and
+> dwmac-motorcomm, which is the pattern Philipp wants to avoid. A
+> cleanup would keep the device enabled across suspend in the generic
+> helpers and then let dwmac-intel use stmmac_pci_plat_resume() (its
+> suspend has to stay, because it puts the device in D3hot itself). That
+> changes behaviour on the Loongson, Motorcomm and stmmac_pci hardware,
+> so I would send it to net-next as a separate series once this fix is
+> in net-next. Does that sound right to you?
 
-diff --git a/drivers/base/trust.c b/drivers/base/trust.c
-index 8ed414d6eb0e..9f7478bd7a6d 100644
---- a/drivers/base/trust.c
-+++ b/drivers/base/trust.c
-@@ -157,6 +157,19 @@ enum device_trust_level device_get_trust_level(const struct device *dev)
- }
- EXPORT_SYMBOL_GPL(device_get_trust_level);
- 
-+/**
-+ * device_get_committed_trust_level - Return the lifetime trust commitment
-+ * @dev: device to inspect
-+ *
-+ * Return: %DEVICE_TRUST_BLOCKED before admission, otherwise the level fixed
-+ * before driver setup. The commitment survives setup failure and unbind.
-+ */
-+enum device_trust_level device_get_committed_trust_level(const struct device *dev)
-+{
-+	return READ_ONCE(dev->trust_committed_level);
-+}
-+EXPORT_SYMBOL_GPL(device_get_committed_trust_level);
-+
- /**
-  * device_is_adversarial - Test whether a device is operated as an adversary
-  * @dev: device to inspect
-diff --git a/include/linux/device/trust.h b/include/linux/device/trust.h
-index f39523df03ae..250cf4004193 100644
---- a/include/linux/device/trust.h
-+++ b/include/linux/device/trust.h
-@@ -48,6 +48,7 @@ int device_trust_set_policy_locked(struct device *dev,
- 				   enum device_trust_policy policy);
- int device_trust_set_policy(struct device *dev, enum device_trust_policy policy);
- enum device_trust_level device_get_trust_level(const struct device *dev);
-+enum device_trust_level device_get_committed_trust_level(const struct device *dev);
- bool device_is_adversarial(const struct device *dev);
- 
- #endif /* _DEVICE_TRUST_H_ */
+That sounds good yes, again PCI is not really my comfort zone, feel free
+to send, I should be able to tests on motorcomm at least.
 
--- 
-2.56.1
+Maxime
+
+> Thanks,
+> Arina
+> 
+>> On 2 Dec 2026, at 22:50, Maxime Chevallier <maxime.chevallier@bootlin.com> wrote:
+>>
+>> This Message Is From an Untrusted Sender
+>> You have not previously corresponded with this sender.
+>> Hi,
+>>
+>> On 12/1/26 20:14, Arina Kharlamova via B4 Relay wrote:
+>>> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>>>
+>>> intel_eth_pci_resume() calls pcim_enable_device() although the device
+>>> is enabled in probe and intel_eth_pci_suspend() does not disable it.
+>>> Since commit 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled
+>>> status bit") each call raises the enable count. Since commit
+>>> f748a07a0b64 ("PCI: Remove legacy pcim_release()") each call also adds
+>>> a pcim_disable_device() devres action. Both pile up with every
+>>> suspend and resume until the device is unbound. The call does not
+>>> touch the hardware, because the enable count is already above zero
+>>> there.
+>>>
+>>> The device stays enabled across suspend, so drop the call.
+>>>
+>>> Fixes: 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled status bit")
+>>> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+>>> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>>> ---
+>>> I found this while checking the other drivers that call
+>>> pcim_enable_device() again on resume, after the discussion of the t7xx
+>>> fix:
+>>> https://urldefense.com/v3/__https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/__;!!J2_iJ0WgAoU!cMaND20Ch0Gl56KPn1arUwuvGvqJWPSIJRC3yD8e5b_uCfx5fVqBulMB70qKgxpBbSpC2-OXTqKFYvAeKqPooqPtpg3tVdA2I5IuZw$
+>>>
+>>> With the help of an AI coding assistant (Claude); I reviewed the
+>>> analysis and the fix. Not triggered at runtime. Compile-tested only,
+>>> not tested on hardware.
+>>
+>> I _think_ this is correct with my limited PCI knowledge, however can
+>> you audit as well the stmmac_pci_plat_resume() call ? [0]
+>>
+>> It does the same thing but with pci_enable_device instead of
+>> pcim_enable_device(), and maybe the right way is to get the generic
+>> stmmac helper correct and use it in the intel glue ? Just an idea.
+>>
+>> [0]: https://urldefense.com/v3/__https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/net/ethernet/stmicro/stmmac/stmmac_libpci.c*L28__;Iw!!J2_iJ0WgAoU!cMaND20Ch0Gl56KPn1arUwuvGvqJWPSIJRC3yD8e5b_uCfx5fVqBulMB70qKgxpBbSpC2-OXTqKFYvAeKqPooqPtpg3tVdAnrWZqkg$
+>>
+>> Maxime
+>>
+>>> ---
+>>> drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c | 6 ------
+>>> 1 file changed, 6 deletions(-)
+>>>
+>>> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
+>>> index fcd8008545c2..d624f61a35d9 100644
+>>> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
+>>> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
+>>> @@ -1269,15 +1269,9 @@ static int intel_eth_pci_suspend(struct device *dev, void *bsp_priv)
+>>> static int intel_eth_pci_resume(struct device *dev, void *bsp_priv)
+>>> {
+>>> struct pci_dev *pdev = to_pci_dev(dev);
+>>> - int ret;
+>>>
+>>> pci_restore_state(pdev);
+>>> pci_set_power_state(pdev, PCI_D0);
+>>> -
+>>> - ret = pcim_enable_device(pdev);
+>>> - if (ret)
+>>> - return ret;
+>>> -
+>>> pci_set_master(pdev);
+>>>
+>>> return 0;
+>>>
+>>> ---
+>>> base-commit: c712df600d056cc35ef7621e43c8e12513bae886
+>>> change-id: 20261201-s2p-d103-40aa9498b98d
+>>>
+>>> Best regards,
+>>> -- 
+>>> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>>
+>>
+>>
+> 
 
