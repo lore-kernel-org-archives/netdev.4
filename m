@@ -1,62 +1,168 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303483;
-	b=zu2OEf7kwOZWgAHeCdvPIq+nvnR7l0iXoPLNYLiWaAdKVySma1umiepZbq80VhzsW7eq
-	 qlgvpAvYbiTqKyPQAgDHjvwKn6NNUd2C5bP4gzdxhDVStKSGBdJtK6U6JbtaGHRJ0Kpug
-	 Bzb2ePQpuTYwrHoGPixY+OENCSZwzfYycp0UFyfgD5ERu33KIK2xMZI26f2TvKyZi/8Iv
-	 vcdZGhjce8nheOYkzn8lTQc0Y2xOWHbq1IbJudn3GzmEmP/wVSgpnjHHoxAjPVFeGV2ZC
-	 UvS1yZd1dphdllU2ALYsuiyg9+isPG8SUHCa/Qy2gJW9FiPe7VlFMgoscn4F7ukkkmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303483;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Tyy02rIbLIXdczXCKN+yVU9BMyFm/IiEdDfZOLEnRwE=;
-	b=kw8qvGV0C1GqRR3NbsbBR9bYTMcd2C4NQ8mP6QJGKf3z8kfSK6qwJ2IQNQFqgKAbBwtW
-	 Ul46Dj++A91GUxAz+jUZpODRET7n41yv5oxK4GYLuVx1nzO8V6VQCvch4QYH9xndT437n
-	 8LAt0+X8jLlKrZURmp6KDZ6w1lRXj4WR7SR0VcQJBWzhGJOnaCmmL6+b5CbPTXtAOmHpY
-	 /7x1bzv8i1LLfBEr2+2hlCREb/5ZLykpkfSKHViAGmQbvz6o3CFU4/VuyoVpgBu0jcFR4
-	 CedtFQm1h7Gq3qSnMGmwCW6A2Nvwgb85OU2r4Q+kLYZUAiMaQyBr6ci38DeQlkcX8Ow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agTcIhAm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.64
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796303522;
+	b=I7DAW+d3UkX3RZlqdpWvFqGaafnL7c/BUU9C3g1Uy6APP044t9axjo0pJuFFxAuiQp69
+	 STPr2nMqtR1d/rrT90QT+wXnP/Kt5zsGVrPqDFiJVBvPM7bCLeA7+tlfBc1ya/Dhtunse
+	 q2PDumjATNf4pByCgkgO2/4iyNevxxoOZz8b2Dd13ezfEfnqOXbI3F9eQT5UGuhfdMjVx
+	 O4jn9oFnNSxdNehD+9O9ABr4cEng/uxs88byBGAcNOHtEnAXaJ18Zts2FpSzFgoDkxGCW
+	 yEYR1WJnxHzTroMg1VdtHvvaQ1bEYnQtcO5T57aIB+uvGE5ijmsS/phfVurGR5YkQgA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303522;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 user-agent:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-atpmessageproperties:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6uOXJ8KvQ3AHapEHDYz9QaQPn682huEvQY8G6UjJbZU=;
+	b=KrQz2CxTKv7lYMkNtBtrskbs1ubuJFdEfcLIb/HUHB1q+CnW+H+aAE78DWHoPwNA6G9S
+	 MJxQtuHDxsn2WbyLk6m23SbaPSnq3FwwTxIqkj2kl5B105xNPlLyyFrTqGw4R3NmupKq1
+	 rbjyKyOSQtMLAiE+0gWfwBSR0BipKvYWtvGT8QJMOpvrEwMIx6qfiNDuD+yARLbN02cXT
+	 WHcrZ7tnhcbH5rjaH/NPEYiu4y2R0mNoBYXi8PbTsRfB5T55+Y0zeABRU5bCCoMk3FkKY
+	 I/oDBIEda5ECBR4j11deFBiCgbZoqk3lyjUz0doGah7odKNdzqAa89JmielktdrJrNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=siemens.com;
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=qJjhxuy8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.64
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011064.outbound.protection.outlook.com [40.107.130.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703D1606A32C;
-	Thu,  3 Dec 2026 13:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73156606A322;
+	Thu,  3 Dec 2026 13:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73156606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agTcIhAm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 225ED1F00893;
-	Thu,  3 Dec 2026 13:11:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303483;
-	bh=Tyy02rIbLIXdczXCKN+yVU9BMyFm/IiEdDfZOLEnRwE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=agTcIhAmJbhCjGfdmJWyHEWUpkoWOf47KyKsaFlRM3sFmPfLVR9Qi20SjXR7TCkqa
-	 g5JgjV3N/kLwGpCTfhkEWbQg2zVU491nQsqzlcYGr9/rgw3QgbU+e/6XLiaxmC6fBU
-	 MHkKPtUIGdZ04yPluhezMBF6+n/g2ydROgDZrdYpQdcBK2bE409nXmoNkYo1d77Ur6
-	 2yiVdsfgau10kW8SE2mJK6TGxYwhcTSPzDqAtRklYs5qlJRKm+mvM6LcDbq+/yRV8q
-	 3p48FLw7zztIGXGngVCAj9MrOD0L6IQ8docJgsT3LhGwBDRfwcj0ubVdV8DB58ufqt
-	 bxOhzyxuY1aXg==
-Received: from johan by xi.lan with local (Exim 4.100.2)
-	(envelope-from <johan@kernel.org>)
-	id 1xZ6am-00000005DA5-3UrG;
-	Thu, 03 Dec 2026 14:11:20 +0100
-Date: Thu, 3 Dec 2026 14:11:20 +0100
-From: Johan Hovold <johan@kernel.org>
-To: Yannick =?utf-8?Q?M=C3=BCller?= <mail@ynnk.dev>
-Cc: netdev-bot+sinfo@kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	linux-usb@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: hso: fix use-after-free after failed tty open
-Message-ID: <axFqeMR310lFgrVN@hovoldconsulting.com>
-References: <20261201101336.164922-1-mail@ynnk.dev>
- <179612033434.3305.13685457274572639061@kernel.org>
- <f261c2e9-6235-4564-ab6f-b05ec892d64b@me.com>
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=qJjhxuy8
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XrbFZ+EtKEFgVfi6qisZrdIhNIUQ3j+KONbIgPR7sScGFXZUd+BjwPhoQ1dLR2YK8P8NUV5VFJad9BpSni5+N6pWKzVWBrg8hB2KCivY4jUobUzcG5oiRn+HqHfiw3qT94Geva999vbVYmPpvSD629iKIodPcOeKzBmtPTDN04ptmTyruXispuwrTCdlDmEfpZexNhgEQEnRH9a8jClo95QiF8vRyaBhLHLzBylTxLE2ydqYZini7ifObgL/L9+cGfmj9wz99/hLd3Bo7tby37N+StsYV+iGWlkDHzHylschGeKB2LkafI0cNUHE8RQRgQbHCUW97dVhEeVFXk0/Jw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6uOXJ8KvQ3AHapEHDYz9QaQPn682huEvQY8G6UjJbZU=;
+ b=dAgH3vzq6amJTkWS6YTPcz7gr1z6FCZF40da9aD8qwq02JvB8yRm66JYOJ0dU5HhV3uzd6NPO9qfSxkatyObi9qssJRYwC6/URlacJ7EDPknO16WEMnutS8IXIeXKaXE777NdI8FA4rhUPzwzN1eUO0e/3VS2u8i1yfNZRQxY6J5gMHKrnOAvXgZbD93U4NKcZYfgqmJH0OYEQZbAHdvLf5j7F18VjZx+m7hjUagfgPLtIHKvfFQuyWGQKeynnTSL3oZCMy83Ecm5yKk1DniZIihxFAQMz3mf0ts3nzzGrmURoTn0NaaXNE/CjVXs0N5w2XGTfNC9vZ/e7ZdYCEUCw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
+ dkim=pass header.d=siemens.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6uOXJ8KvQ3AHapEHDYz9QaQPn682huEvQY8G6UjJbZU=;
+ b=qJjhxuy85f5/wNCLe0kDUmuBH5w3YNcOzUVdq4fx97ofs48jtxu6wMBOWGz/VpaieIieVuBAGvdPkd805uHYFHQskBQxJT6yXGRtTBTHIFGorVG8NSefYRx5iA6nqYkkfcqDLCMtS6lb0y9FdIJfOufc/ThE8AbHIjhDCDnSfvS8Dh2VCvrAT5NCooitHuKaivqmuuMlHTMhpSYUpPFjFize67gRZRnlGfLRPwLuco+RNEge9HZLPdMT8NSB83PsYmL0bJizsPJf9hjdFNFGcqKAZi79rNcfZQ1Wo42lQsgf7ZwRCiG5yJTfRpOxZore5ej2AQYGqVWstmeIi4ZZlA==
+Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:5b6::22)
+ by GV1PR10MB6050.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:9e::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.4; Thu, 3 Dec 2026
+ 13:11:55 +0000
+Received: from AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::9126:d21d:31c4:1b9f]) by AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::9126:d21d:31c4:1b9f%3]) with mapi id 15.21.0709.004; Thu, 3 Dec 2026
+ 13:11:52 +0000
+From: "Sverdlin, Alexander" <alexander.sverdlin@siemens.com>
+To: "andrew@lunn.ch" <andrew@lunn.ch>
+CC: "Stockmann, Lukas" <lukas.stockmann@siemens.com>, "andrew+netdev@lunn.ch"
+	<andrew+netdev@lunn.ch>, "lgs201920130244@gmail.com"
+	<lgs201920130244@gmail.com>, "davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "pabeni@redhat.com"
+	<pabeni@redhat.com>, "s-vadapalli@ti.com" <s-vadapalli@ti.com>,
+	"kmehltretter@gmail.com" <kmehltretter@gmail.com>, "haokexin@gmail.com"
+	<haokexin@gmail.com>, "kuba@kernel.org" <kuba@kernel.org>,
+	"ilias.apalodimas@linaro.org" <ilias.apalodimas@linaro.org>,
+	"m-karicheri2@ti.com" <m-karicheri2@ti.com>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "aleksandr.loktionov@intel.com"
+	<aleksandr.loktionov@intel.com>, "mugunthanvnm@ti.com" <mugunthanvnm@ti.com>,
+	"grygorii.strashko@ti.com" <grygorii.strashko@ti.com>, "rogerq@kernel.org"
+	<rogerq@kernel.org>, "linux-omap@vger.kernel.org"
+	<linux-omap@vger.kernel.org>
+Subject: Re: [PATCH net-next 1/3] net: ethernet: ti: cpsw_new: bypass ALE in
+ promiscuous mode
+Thread-Topic: [PATCH net-next 1/3] net: ethernet: ti: cpsw_new: bypass ALE in
+ promiscuous mode
+Thread-Index: AQHdgv0Kdp8HOJwN40C/jq23gGu2ALdLSC4AgAABkIA=
+Date: Thu, 3 Dec 2026 13:11:52 +0000
+Message-ID: <1d86ace0ea023139665a7d78e5359fc983e49361.camel@siemens.com>
+References: <20261203080514.577407-1-alexander.sverdlin@siemens.com>
+	 <20261203080514.577407-2-alexander.sverdlin@siemens.com>
+	 <6d84a817-7abf-41a0-9080-8e7d622fae44@lunn.ch>
+In-Reply-To: <6d84a817-7abf-41a0-9080-8e7d622fae44@lunn.ch>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+user-agent: Evolution 3.60.2 (3.60.2-3.1.fc44) 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=siemens.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AS8PR10MB6867:EE_|GV1PR10MB6050:EE_
+x-ms-office365-filtering-correlation-id: 0f6e28a6-e691-454b-e587-08df513eff43
+x-ms-exchange-atpmessageproperties: SA
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|366016|55112099003|38070700021|10067099003|56012099006|11063799006|261021121427099003|261021135927099003|261102123227099003|261021123027099003|261022075727099003|261026121527099003|18002099003|22082099003|4143699003|3023799007;
+x-microsoft-antispam-message-info:
+ v7lxtG4k5Whzk1BZm6+bUh2eWA92Rrcuqklh1MooLzGoHZW+MUtODSkcRqrlztH7DHZ2V6ePFNuhyBkks3esXSqPcwwdyJI/l0gIhKVQE3ONlxl7ynaQb6seAucR+Ad+IjCBXT0ma5hK29Rj03Ifv7q6C+9D2zRVAvQELtydk9uAHIJ5T0/mMCCGD7LXHekOlYHqh97oV0g/ZTkyaE9s1doOP213JFC+fTe2b7SeTlHuIWTrK/SA4D/nuGJPebkxzn547qcalRtaDqLiqBSxGPMd0Hu/SGmKHn9UfU0xV/AZyQneOh9XmOLb8l592yFvCAlztLLBFnsweJYPgmWdLYcR5LaBPm8Utb+f+wg068Usrb53UrC6MbgtZo9CVeeSuWh03ZgAuXSnShvO+tIGF2EdPPhIHBUF0tdZKI58s8t0LwJLC/942MDYYLU3KgwSwOZdMRrdIf2+pZ1M8o48NNxlYxNSxBDy3+lYpN0jyFYEe/6gHMpKviCvFR4lNhuLo1lM6iO6BUkjqn0WL5oeFcf35OHsJGyRsIVTCp8uDCCVpntlKMkzPpGO1yNdaTitAZBlfh0I4c/0kpVPiklAQ/PoxkLdS+GT6AsPKoQUy04aaTODefs82E83BaLiJNhmZslxDpkhyyvyHbANB4PokawYZ4O+t8NiSAhtaotF9PI=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(366016)(55112099003)(38070700021)(10067099003)(56012099006)(11063799006)(261021121427099003)(261021135927099003)(261102123227099003)(261021123027099003)(261022075727099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?cjVFL2JWOTY5enF2b0M2U1I4L01pbkJrbmlSMzloOU5neldsTTExY3JnZmxv?=
+ =?utf-8?B?UTRVcmY5Z0FTcTh0UUs5dSsvbHVHcm5hVGdkZno2NDFZY2ZlYmdUNy90emdY?=
+ =?utf-8?B?L25pZGsySzdsenU4UnZXS1ZMWnc3a0lpMTNGN2t4Yk1WVU9YeHZyYVFRbGRx?=
+ =?utf-8?B?ZlFrN094NXhXUXhRZ2drb0NPVk1sN1ovRjl6VnFLekc0M2VMRzVEWWVoelQz?=
+ =?utf-8?B?V1FCQVlRMWNieVovajZTNnVYNXhVZGI1V0xkTWR6QURjUk4zT0tFR253WUE3?=
+ =?utf-8?B?SW1MMGFEL2RUN0ZqSVB4YncvRWUrK1doeWcwcW1uVXJrM25CaUFKa0ZWWENw?=
+ =?utf-8?B?MWVRZkhBSEhheEZhUFF3OWtQZk4xNkt2QXhpanc0K3hMVDZ0ZFRRc09PdzUv?=
+ =?utf-8?B?TlplUDZEZnovbWJGK2VvMzIrdW5DTE9XZlRnSjkrSEl1Z0UxVUN3SElmemxO?=
+ =?utf-8?B?MzZXQTl3THRjeXQ3ZlFTVHNoaXUwaTJiNDZKb2ZwNWZBZjVOOWFYQ3BvWE1a?=
+ =?utf-8?B?elhPN2cyQTZ4bWxXWWp4WDZkOW9uQTdNd2I0R2hYK2JEN1hjMTRlaW9xcFYv?=
+ =?utf-8?B?aEpZUXhuNHVhZjVVdzJkOGI5TlBOU2MxdEYvSlErTlB2Q2VyTTFVVXFvdklY?=
+ =?utf-8?B?VlJmb3ovTlMySnQxWUZudW9RV0IzK0hJWkU4QTY3N05rUkl4MEZibmp1QTFV?=
+ =?utf-8?B?dURvTTdFbGV2NzFTMnU1QWdqeU51dDh2RmRxYWczOENKenVTemErQ1dYc0Jk?=
+ =?utf-8?B?ajZiQWZpNmlWeU5UU3RCVU1KK1QrTGxjL25TbXV2bEhGd25EVFRpZVJxNDVu?=
+ =?utf-8?B?bFUvTE5kaVo2WVJrMG9oMCs3VllyQU44VG8zRndMOC8rV3pwbWVOU0w4aHpS?=
+ =?utf-8?B?cU1OTkl2dm5aaXExZEhUbTRCVk9oTFdyRGx2dkMxN0Q0VTM0VHgxQWFDVjkv?=
+ =?utf-8?B?c2V1d2RSdlNHM05BdHdBSjdmd0dROWJRR0dLb0E4emVQd1BIMFo4NE9sQkxy?=
+ =?utf-8?B?c2J3K2ZYQ3JScmFmQmxPWEFIcGxhcEFob3pyVGdNNENBYm0xM3lQclp2aG5h?=
+ =?utf-8?B?dEFqNy8xUzdDZWJyeDRGQnlmYnN0VmQrTUhqcldNUGhlWkZPTjZ5b3hULzlx?=
+ =?utf-8?B?NDdOQ3pUcUhXTWNIMmdGWjZGMnRoREZMM2k3clhLNGJ1U3I5NlRTMkhNUWUr?=
+ =?utf-8?B?ai9NTDNzZWxhUVdrUEhoUXE0TW9oSUR1ajBpcjBVTjN3RG5kaWFHcEJ4eUFq?=
+ =?utf-8?B?Q2xpTlFCSHk5S2FXZEExSmU5MlVrQmRxRkdMa1d3YkxlNnBrOWZmb1pHMHZ2?=
+ =?utf-8?B?bWFRWHB2bHAyVzhmSnZWa0h0SUI4eVFJdzMrMEdtbWFXeWFXMGNHUUdLNThN?=
+ =?utf-8?B?LzVEc2sxVkhkSVVPbVMzOWttVTNGc1BQdlh1cW1zTndXbUtqUk9zdE1yek01?=
+ =?utf-8?B?TTRhVGdzN2tuU0s3Q285ZHRTb2xsVGpGZkk1NEtFR2pGeTM3d1JuRitKamJ5?=
+ =?utf-8?B?WGFYVWxxanQyUEtUZHN4RDFhaGRrazc4Mzk2WkNlMElXZnh5Kzl0QmJJWDkr?=
+ =?utf-8?B?dDZtTGhqSERpWGlncytlbll5b052dldoTHFSbC8wUVhsQjE0YmJtdWF1TDNK?=
+ =?utf-8?B?bGV3VTNkR2tEUUxLZXFrMkVwL0FEQ1lZOW1pakp4M2JPK2xXVFNxM0pscTBP?=
+ =?utf-8?B?Y3c3MS9xQW9kZ21mRnp2anhUTjdYanM0dUUxd3RCVDZaY0wzVGU0TVlnTmto?=
+ =?utf-8?B?WkVETFhOaUIvd1IvdlNkK0t2cDlxckNtRE9EU1dRSUZtRkg0eElhL3YxcGhW?=
+ =?utf-8?B?bmhMM2Y4TWFiM3dKQ2h3M0lFaCtkTkQ3ZXNiNWVPT1B5ejh2REtmalZFb3lk?=
+ =?utf-8?B?eGhYcEVVRDY5bjZSTFFUS1pKV3pmQ3dnY3JoWjNvWFFqRWJ4dzkwWFFDOU1K?=
+ =?utf-8?B?b3pJc1M1WnNGR2wxTHcvQkh3Y25MLzhsckFRY2Nrenlsck9zd29CamVyWmQ5?=
+ =?utf-8?B?TEhWUnUxMmJpcXN0UjJOOG1tRm9WTHdDU2Y5NC80RGV1aDFwVktSV3FEQ2FU?=
+ =?utf-8?B?U0twSnBVRVludDVCcEliSnZIYUdINWcyTndWWjJmdmdOM1poM0Q1dlV2Tk9U?=
+ =?utf-8?B?Qy9penlhV0NpbExCQkJWUkJVeTdMZmRqVU9UMVBDTTYydWVCZzdoMFlVS0Fj?=
+ =?utf-8?B?Ym5wVEJ1OHlCOTI5SFpsb3Iydm1tYmFkMmNsOUwyNzcwWmNDSnR3QzMrbTBs?=
+ =?utf-8?B?VU5GejBuSlJrVnRybUhmV1ZsdDFFRklkZlJuNUdpZnZvb0NQckxEN3RZWHBU?=
+ =?utf-8?B?WkVpTzZJQzFNU3V4ai81SlJUeTg1YVowczhwRGpJOWxiYW42WUtnZ2tMdDN6?=
+ =?utf-8?Q?f40KZwoYSazBFRyI=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <61D285A40B67A346BD6C268C9B1A2B28@EURPRD10.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: base64
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,104 +172,43 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <f261c2e9-6235-4564-ab6f-b05ec892d64b@me.com>
+X-OriginatorOrg: siemens.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f6e28a6-e691-454b-e587-08df513eff43
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 13:11:52.1489
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: xACetIfjo4o2ZkFZzHN/3boodqPf+yabpChelP7MTdmLUEw10g6NVk4tZHSHMtf+I8NFsvF6AlTS7hBiMjpyg8Jc1Yt1Td7W8NRJV281xIg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB6050
 
-On Tue, Dec 01, 2026 at 12:48:36PM +0000, Yannick M=C3=BCller wrote:
-> Hey all, The issue was found during a security review with AI support how=
-ever the finding was manually confirmed. I wrote a working PoC and confirme=
-d that the bug is trigerable at runtime using a real device. The kernel ver=
-sion which was beeing used is "7.3.7". Triggering it against the 7.3.7 kern=
-el using KASAN resulted in the following dmesg trace: [ 62.333336] =3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D [ 62.333341] BUG: KASAN: slab-us=
-e-after-free in tty_init_dev.part.0+0x3d3/0x3f0 [ 62.333348] Write of size =
-8 at addr ffff88800374d120 by task reclaim_poc/1549 [ 62.333354] CPU: 0 UID=
-: 0 PID: 1549 Comm: reclaim_poc Not tainted 7.3.7 #1 PREEMPT(lazy) [ 62.333=
-358] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-deb=
-ian-1.16.3-2 04/01/2014 [ 62.333361] Call Trace: [ 62.333362] <TASK> [ 62.3=
-33363] dump_stack_lvl+0x4e/0x70 [ 62.333368] print_report+0x157/0x4c9 [ 62.=
-333372] ? __pfx__raw_spin_lock_irqsave+0x10/0x10 [ 62.333376] ? tty_ldisc_g=
-et.part.0+0xe1/0x2a0 [ 62.333380] ? tty_init_dev.part.0+0x3d3/0x3f0 [ 62.33=
-3383] kasan_report+0xce/0x100 [ 62.333387] ? tty_init_dev.part.0+0x3d3/0x3f=
-0 [ 62.333390] tty_init_dev.part.0+0x3d3/0x3f0 [ 62.333393] tty_open+0x8f8/=
-0x1180 [ 62.333396] ? __pfx_tty_open+0x10/0x10 [ 62.333398] ? __pfx_kobject=
-_get_unless_zero+0x10/0x10 [ 62.333401] ? __pfx__raw_spin_lock+0x10/0x10 [ =
-62.333405] ? selinux_file_open+0x2f4/0x4a0 [ 62.333408] chrdev_open+0x1e5/0=
-x5b0 [ 62.333411] ? __pfx_chrdev_open+0x10/0x10 [ 62.333414] ? __pfx_lockre=
-f_get+0x10/0x10 [ 62.333418] ? __pfx_chrdev_open+0x10/0x10 [ 62.333420] do_=
-dentry_open+0x401/0x1280 [ 62.333424] vfs_open+0x74/0x350 [ 62.333427] path=
-_openat+0x16b5/0x2020 [ 62.333430] ? __pfx_path_openat+0x10/0x10 [ 62.33343=
-3] do_file_open+0x1cd/0x400 [ 62.333436] ? __pfx_do_file_open+0x10/0x10 [ 6=
-2.333439] ? alloc_fd+0x32e/0x580 [ 62.333442] do_sys_openat2+0xe2/0x180 [ 6=
-2.333445] ? __pfx_do_sys_openat2+0x10/0x10 [ 62.333449] __x64_sys_openat+0x=
-103/0x1d0 [ 62.333452] ? __pfx___x64_sys_openat+0x10/0x10 [ 62.333456] do_s=
-yscall_64+0xdf/0x4b0 [ 62.333459] entry_SYSCALL_64_after_hwframe+0x77/0x7f =
-[ 62.333462] RIP: 0033:0x7fdd867e93a7 [ 62.333465] Code: 48 89 fa 4c 89 df =
-e8 78 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 =
-00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 f=
-a 08 75 de e8 23 ff ff ff [ 62.333468] RSP: 002b:00007fffca637ab0 EFLAGS: 0=
-0000202 ORIG_RAX: 0000000000000101 [ 62.333472] RAX: ffffffffffffffda RBX: =
-00007fdd86757780 RCX: 00007fdd867e93a7 [ 62.333474] RDX: 0000000000000902 R=
-SI: 000056281beeb004 RDI: ffffffffffffff9c [ 62.333476] RBP: 00000000000000=
-02 R08: 0000000000000000 R09: 0000000000000000 [ 62.333478] R10: 0000000000=
-000000 R11: 0000000000000202 R12: 000056281beeb01c [ 62.333479] R13: 000056=
-281beed0c0 R14: 0000000000000040 R15: 000056281beeb004 [ 62.333482] </TASK>=
- [ 62.333484] Allocated by task 1473: [ 62.333486] kasan_save_stack+0x30/0x=
-50 [ 62.333489] kasan_save_track+0x14/0x30 [ 62.333491] __kasan_kmalloc+0x8=
-f/0xa0 [ 62.333493] __kmalloc_noprof+0x1ae/0x460 [ 62.333497] load_elf_phdr=
-s+0xd4/0x190 [ 62.333500] load_elf_binary+0x1dd/0x4700 [ 62.333503] bprm_ex=
-ecve+0x6c7/0x12c0 [ 62.333506] do_execveat_common.isra.0+0x3c4/0x540 [ 62.3=
-33508] __x64_sys_execve+0x8e/0xc0 [ 62.333510] do_syscall_64+0xdf/0x4b0 [ 6=
-2.333513] entry_SYSCALL_64_after_hwframe+0x77/0x7f [ 62.333516] Freed by ta=
-sk 1473: [ 62.333517] kasan_save_stack+0x30/0x50 [ 62.333519] kasan_save_tr=
-ack+0x14/0x30 [ 62.333522] kasan_save_free_info+0x3b/0x70 [ 62.333525] __ka=
-san_slab_free+0x43/0x70 [ 62.333527] kfree+0x135/0x390 [ 62.333530] load_el=
-f_binary+0x1834/0x4700 [ 62.333533] bprm_execve+0x6c7/0x12c0 [ 62.333536] d=
-o_execveat_common.isra.0+0x3c4/0x540 [ 62.333538] __x64_sys_execve+0x8e/0xc=
-0 [ 62.333540] do_syscall_64+0xdf/0x4b0 [ 62.333542] entry_SYSCALL_64_after=
-_hwframe+0x77/0x7f [ 62.333545] The buggy address belongs to the object at =
-ffff88800374d000 which belongs to the cache kmalloc-1k of size 1024 [ 62.33=
-3548] The buggy address is located 288 bytes inside of freed 1024-byte regi=
-on [ffff88800374d000, ffff88800374d400) [ 62.333551] The buggy address belo=
-ngs to the physical page: [ 62.333553] page: refcount:0 mapcount:0 mapping:=
-0000000000000000 index:0x0 pfn:0x3748 [ 62.333556] head: order:3 mapcount:0=
- entire_mapcount:0 nr_pages_mapped:0 pincount:0 [ 62.333558] flags: 0x10000=
-0000000040(head|node=3D0|zone=3D1) [ 62.333561] page_type: f5(slab) [ 62.33=
-3565] raw: 0100000000000040 ffff888001041dc0 dead000000000100 dead000000000=
-122 [ 62.333567] raw: 0000000000000000 0000000000100010 00000000f5000000 00=
-00000000000000 [ 62.333570] head: 0100000000000040 ffff888001041dc0 dead000=
-000000100 dead000000000122 [ 62.333572] head: 0000000000000000 000000000010=
-0010 00000000f5000000 0000000000000000 [ 62.333574] head: 0100000000000003 =
-fffffffffffffe01 00000000ffffffff 00000000ffffffff [ 62.333576] head: 00000=
-00000000000 0000000000000000 00000000ffffffff 0000000000000000 [ 62.333577]=
- page dumped because: kasan: bad access detected [ 62.333579] Memory state =
-around the buggy address: [ 62.333580] ffff88800374d000: fa fb fb fb fb fb =
-fb fb fb fb fb fb fb fb fb fb [ 62.333582] ffff88800374d080: fb fb fb fb fb=
- fb fb fb fb fb fb fb fb fb fb fb [ 62.333584] >ffff88800374d100: fb fb fb =
-fb fb fb fb fb fb fb fb fb fb fb fb fb [ 62.333585] ^ [ 62.333586] ffff8880=
-0374d180: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb [ 62.333588] ffff=
-88800374d200: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb I also run th=
-e same PoC against a patched kernel containing my fix and it resolved the u=
-se-after-free issue. If you need more information please let me know! Thank=
-s, Yannick M=C3=BCller On Dec 1, 2026, at 11:18 AM, netdev-bot+sinfo@kernel=
-=2Eorg wrote: Hi! This is an automated message. This series looks like a fi=
-x, but its commit messages seem to be missing some information: - How the i=
-ssue was discovered, e.g. hit in production, hit during development, syzbot=
- report, manual code inspection, LLM or static analysis tool scan. - Whethe=
-r the issue was actually triggered, or is only theoretical (e.g. found by L=
-LM and not proven at runtime). If it was triggered please include the sympt=
-oms, like the stack trace or kernel messages. Please do not repost the seri=
-es just to address the above. Instead, reply to this email with the missing=
- information, so that reviewers can take it into account. *IMPORTANT*: If y=
-ou do repost (for other reasons) - please include the relevant info in the =
-cover letter or commit messages. -- The evaluation is done by an LLM so it =
-may be wrong, if you think that is the case please reply and explain.
-
-The mailing lists rejects HTML so this never made it to the list (and is
-pretty unreadable for the rest of us as you can see above).
-
-Johan
+SGkgQW5kcmV3IQ0KDQpPbiBUaHUsIDIwMjYtMTItMDMgYXQgMTQ6MDYgKzAxMDAsIEFuZHJldyBM
+dW5uIHdyb3RlOg0KPiA+IEluIGR1YWwtTUFDIG1vZGUgdGhlIEFMRSBpcyBWTEFOLWF3YXJlIGFu
+ZCB0aGUgVW5rbm93biBWTEFOIHJlZ2lzdGVyIGlzDQo+ID4gbGVmdCBhdCBpdHMgcmVzZXQgdmFs
+dWUsIHNvIGZyYW1lcyB0YWdnZWQgd2l0aCBhIFZJRCB0aGUgQUxFIGRvZXNuJ3Qga25vdw0KPiA+
+IGFyZSBkcm9wcGVkIGV2ZW4gaWYgdGhlIGludGVyZmFjZSBpcyBwcm9taXNjdW91cy4gQUxFX1Aw
+X1VOSV9GTE9PRCBvbmx5DQo+ID4gaGVscHMgd2l0aCB1bmtub3duIHVuaWNhc3QgaW4ga25vd24g
+VkxBTnMuDQo+ID4gDQo+ID4gVGhpcyBicmVha3MgRFNBIHN3aXRjaGVzIHdpdGggVkxBTi1iYXNl
+ZCB0YWdnaW5nIHByb3RvY29scywgbGlrZSBMQU45MzAzLA0KPiA+IHdoaWNoIGVuY29kZXMgdGhl
+IHNvdXJjZSBwb3J0IGluIHRoZSBWSUQ6IERTQSBwdXRzIHRoZSBjb25kdWl0IGludG8NCj4gPiBw
+cm9taXNjdW91cyBtb2RlLCBidXQgdGhlIEFMRSBkcm9wcyB0aGUgZnJhbWVzIGNvbWluZyBmcm9t
+IHRoZSBzd2l0Y2guDQo+ID4gDQo+ID4gQnlwYXNzIHRoZSBBTEUgaW4gcHJvbWlzY3VvdXMgbW9k
+ZSwgYXMgdGhlIGxlZ2FjeSBjcHN3IGRyaXZlciBkb2VzIGluDQo+ID4gZHVhbF9lbWFjIG1vZGUu
+IEluIGR1YWwtTUFDIG1vZGUgdGhlIEFMRSBuZXZlciBmb3J3YXJkcyBiZXR3ZWVuIGV4dGVybmFs
+DQo+ID4gcG9ydHMgYW5kIGJ5cGFzcyBkZWxpdmVycyBhbGwgcmVjZWl2ZWQgZnJhbWVzIHRvIHRo
+ZSBob3N0IHBvcnQgb25seSwgc28NCj4gPiB0aGUgcG9ydCBzZXBhcmF0aW9uIGlzIHByZXNlcnZl
+ZC4gV2hlbiBsZWF2aW5nIHByb21pc2N1b3VzIG1vZGUgcmVzdG9yZQ0KPiA+IHRoZSBieXBhc3Mg
+c2V0dGluZyBjb25maWd1cmVkIHZpYSBkZXZsaW5rLg0KPiA+IA0KPiA+IFN3aXRjaCBtb2RlIGNo
+YW5nZXMgcmVzZXQgQUxFX0JZUEFTUywgcmUtYXBwbHkgdGhlIHJ4IG1vZGUgb2YgdGhlIHJ1bm5p
+bmcNCj4gPiBwb3J0cyBhZnRlcndhcmRzIHNvIHRoYXQgdGhlIHByb21pc2N1b3VzIHN0YXRlIGlz
+bid0IGxvc3QuDQo+ID4gDQo+ID4gRml4ZXM6IGVkMzUyNWVkYTRjNCAoIm5ldDogZXRoZXJuZXQ6
+IHRpOiBpbnRyb2R1Y2UgY3BzdyBzd2l0Y2hkZXYgYmFzZWQgZHJpdmVyIHBhcnQgMSAtIGR1YWwt
+ZW1hYyIpDQo+IA0KPiBJcyB0aGlzIGEgcmVncmVzc2lvbj8gRGlkIGl0IGV2ZXIgd29yaz8NCg0K
+SSB3b3VsZCBub3QgYmUgYWJsZSB0byB0ZWxsLCBob3cgaXQgc2hvdWxkIHdvcmtlZCBiZWZvcmUu
+DQpObywgSSBkb24ndCBjb25zaWRlciBpdCBhIHJlZ3Jlc3Npb24uDQpBbmQgSSBkcm9wcGVkIENj
+OiBzdGFibGVAIHJpZ2h0IGJlZm9yZSBzdWJtaXR0aW5nLg0KDQo+IEkgdGhpbmsgdGhpcyBpcyBu
+ZXQtbmV4dCBtYXRlcmlhbC4NCg0KV2hpY2ggSSB0YWdnZWQgY29ycmVjdGx5LCBJIGJlbGlldmUu
+DQpEbyB5b3UgbWVhbiBJIHNoYWxsIGRyb3AgRml4ZXM6IHRhZyBpbiB2Mis/DQoNCi0tIA0KQWxl
+eGFuZGVyIFN2ZXJkbGluDQpTaWVtZW5zIEFHDQp3d3cuc2llbWVucy5jb20NCg==
