@@ -1,45 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309535;
-	b=m7+B0rAFVSgC3tRoTM7NCjbSlMzZzbj4UnX9DXYHoZTkpKK3hGcgRo1e5jXYKAtVIOe3
-	 CCoAoOkBG5sAbvtGeQH8Ya/hMgu0NtFxmlsIAu72d9e9IftlOIZ3uGptOJ7vsJLj93qP5
-	 wWlNTN64XeuzIJd41++PnCLtpUjOICW2HkdzTjn9BZXPo1RORLCSnOv3W2L1NQdOVOE4L
-	 6MxCz+SlzjGiZl2mrLwV2iu0zLGpUzR2HVjTo1GomKsGWc0nR7SQ+VVNgFGwXuWXPWLgL
-	 nwPwLAZr+MOSHxHbn7yAq5CJlHkgYQQenjQJ8hoWisgPp4EvoQXaCVb7NFXAjNHgJaA==
+	t=1796309597;
+	b=tmvrddTAzRXPHb6yGm1uQDXzDqsrmFz7aQWO1lhGJ/WU3GMmU7veSx/+xTrWKAkKJRSM
+	 6YMS+c6KbdZO+prntoOqQYevHn5kvHCnE7HeYRIeMmq3sxJ3p7KNmvsY1pVY5AfNconHz
+	 htvy6Us3N3LTwUTkes72ETWfdQlrCEqzWisHUvmUYsqrKj+iYIfjeA6XDhQ4onkvn+izo
+	 4eoneY3wcSRS8v02IUxcHcT29uDhrjJBdebpTIKOP3NU8kfj3rdDP4TEnMfAITkWafty/
+	 ZDOB8fGYJUQln3OlLhZS4ackpbAgJtp63dmWckfUvHOHVYZr3U+FT29RjxmbKTiqeUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309535;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=vX+g9wR6T+D1sGMPwy5Owxz36aJm/z0SxvbkauakD5g=;
-	b=evn+hWUKVKPTHvld3/JzkgWH5pHhLPzdOsldEhn/12B+0br5tYPkn+s2Y9/ENJWEIKGN
-	 YkCuw3hA7fw5mbezTlRv8E8Fjy5cJ0ayC5vFErskqd6HGFFOMjb3+pKHA06AJbS/n57tF
-	 groVAiCmnkl7nGI6DJlBFq/UB66RXKaA1y/JwZorzHgAMnUmQWYzoMseapgsTz9jYwtGn
-	 g/g5vBi+wuhhApQbbPIoPIztdjrFNSkXjB8+XuQnIU3EmFlORRYfut6PQvsL6MTCakg/6
-	 KCH1wdk2okBPT57hAaYnXZ9TXQtQWJg33obKjH0qMhd3UzLXK5rfUVN8+NkANsTu1xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309597;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9v8EMtu8jBkUAoaeqXJ63gXlI1IZSmufVKEckeePWZQ=;
+	b=b7GGFVerpFNInb14ugVksGKa0tEn1baQXeW0zODvWbids3CTceOt37uoUZW5sMTwnzy8
+	 uYThXvzCgrshF6k35JauW+A2HEpYeMDIFvLgLfq3iJheFsPkR9dqztkGfgCbYHUpJDYdv
+	 +NLlrH/AT8gUaocSl8emR+UU3O9LEsEErNLFQna97QELBiRosnExDdcdrnswhpAKg1Dkh
+	 /vJWvdt90gdntdUippzaKJJVpufJ/RtpaVVlrH1DK9lOEBKQDY9n/M9JO6XqRE6d2yx5r
+	 wdLy8tHvZsThE/xpzaPGS5K784Nf5w2YS5/mR7aYuF+hgtM6R61uz3ZSn4FTw4/ADvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UynTUBfi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=khTctLpk;
+	arc=none smtp.remote-ip=95.215.58.64
+Received: from mta1.migadu.com (out-64.mta1.migadu.com [95.215.58.64])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FBB606A322;
-	Thu,  3 Dec 2026 14:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44354606A332
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44354606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UynTUBfi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39CF51F0089B;
-	Thu,  3 Dec 2026 14:52:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309535;
-	bh=vX+g9wR6T+D1sGMPwy5Owxz36aJm/z0SxvbkauakD5g=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=UynTUBfiZd4OmJq+9/MU8qPRunkBK+PvRFmS87t9gavJXLZxvp2gJJSeNqnfLhR9Y
-	 bOZksA54oJwxSpJje1bG7tgT2BplDOxUz29TcRp35hCQC1SzUuJ+/nlSB1IIj1uW4G
-	 ewQpzHl5WB0NzJA9NSSxxdkWa/8l8Isl6Tws/6MEh64qxis/rccta2sN+Pkh4fWAPT
-	 w823BCSXGVzAt3iaUyHdEMUcF2f/ltlvQ+N9pHKFhtgcyErbBBn4SygcP7MS2/+B7s
-	 567vGfFLDMfYK0sRxTTALosepQCCECR/3/gfXWTAqaP75jx2uMH/W+CkLmG5insFJx
-	 G7KEA1DBK+hkA==
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=khTctLpk
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=+AYfajkq7KsowZ4CxT6663gQqK/vM8QvpXb/YbjL448=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796309594; v=1; x=1796914394;
+ b=khTctLpk2nAklpCa4ECb3tNvPErNv4rg/v6IUk9W5A1jLQy4/tke5PzxmjGBTBdQeVpMitxQ
+ USJtd1z5Vt1wwOHLKgAxfIU2KJaXOIdL43h8Kt47x97CUExvmBqaN6GLIXkSApTuE+oAQ40I4sn
+ 4eeM2y8NEVRbMeUgBxY9xwt4=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 38fd0f71d864afd8;
+	Thu, 03 Dec 2026 14:53:13 +0000
+X-Mizu-Trace-ID: 38fd0f71d864afd8
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 14:52:41 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>
+Subject: Re: [PATCH slab/for-next v2 06/14] kernel/fork: specify
+ SLAB_MAY_ACCOUNT for thread_stack cache
+Message-ID: <axGBroEFmXUjOtgN@fedora>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-6-7c680f02a734@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -49,68 +91,45 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH iwl-next v2 1/4] dt-bindings: net: add the Intel CE4100
- GbE
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>, 
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261203-e1000-phylink-v2-1-0a8f80515363@telaak.dev>
-References: <20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev>
- <20261203-e1000-phylink-v2-1-0a8f80515363@telaak.dev>
-Date: Thu, 03 Dec 2026 15:52:11 +0100
-Message-Id: <179630953121.127483.54201531801061673.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-6-7c680f02a734@kernel.org>
 
-On 2026-12-03 01:13 -0500, Joseph Telaak wrote:
-> +allOf:
-> +  - $ref: /schemas/pci/pci-device.yaml#
-> +  - $ref: ethernet-controller.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: pci8086,2e6e
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  phy-mode:
-> +    enum:
-> +      - rgmii
-> +      - rgmii-id
-> +      - rgmii-rxid
-> +      - rgmii-txid
-> +      - rmii
-> +
-> +  managed: false
+On Wed, Nov 25, 2026 at 09:37:07PM +0000, Harry Yoo (Meta) wrote:
+> When THREAD_SIZE < PAGE_SIZE, thread stacks are allocated from a slab
+> cache with THREADINFO_GFP, which includes __GFP_ACCOUNT. Specify
+> SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
+> __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
+> 
+> Path (e.g. ppc64le, 64K pages, !VMAP_STACK): copy_process()
+>   -> dup_task_struct() -> alloc_thread_stack_node()
+>   -> kmem_cache_alloc_node(thread_stack_cache, THREADINFO_GFP)
+> 
+> Cc: Kees Cook <kees@kernel.org>
+> Cc: David Hildenbrand <david@kernel.org>
+> Cc: Lorenzo Stoakes <ljs@kernel.org>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Ingo Molnar <mingo@redhat.com>
+> Cc: Peter Zijlstra <peterz@infradead.org>
+> Cc: Juri Lelli <juri.lelli@redhat.com>
+> Cc: Vincent Guittot <vincent.guittot@linaro.org>
+> Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+> Cc: Steven Rostedt <rostedt@goodmis.org>
+> Cc: Ben Segall <bsegall@google.com>
+> Cc: Mel Gorman <mgorman@suse.de>
+> Cc: Valentin Schneider <vschneid@redhat.com>
+> Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+>  kernel/fork.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
 
-Why do you need this? What is your intention?
-
-> +
-> +  mdio:
-> +    $ref: mdio.yaml#
-> +    unevaluatedProperties: false
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +dependencies:
-> +  fixed-link: [ phy-mode ]
-> +  phy-handle: [ phy-mode ]
-
-Best regards,
-Krzysztof
+Looks good to me.
+Reviewed-by: Hao Li <hao.li@linux.dev>
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Thanks,
+Hao
