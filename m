@@ -1,67 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294831;
-	b=s+qMvHWkfLz49x3Hoc2iK3il7Dh900sgnwHXFZwGAXwewlEJM0uBgVWthwkvQLhFuafY
-	 ahquKi6+vV+XZwTD+YgmjQNklzs+O4lGNAFoV2wzPZtQPVsHwfMnABGxggLyyKvfOZ4h8
-	 P14GASzGBbCrsA73ptuSKpD6SjtEwacg1iw2tdRJctga9WsJeTrMgarosB1Ye7whnWB8q
-	 I46ouvJW8Uhz4FW13n004O8aexDIm5gOuJmg7suy07Bp7Q8/8kixD7RAlQZODuqQqxq7a
-	 Bn7h836jWfBES5XuUicURilwapsWdnhCoBku2Zbi+WEgO7OPAvfh8Gv5zvdAwcZHajw==
+	t=1796294886;
+	b=N0YiU5GRLnlMa4NBg4IsEC4AuS1BDZY+Mo49NHSqzATe/UDBEcSOYpuSQRhEH1QQBvyt
+	 7wOfE6BrV5cbFFwCb0kwGtUimzyyB4b5eJsqcIpIoggZzyH23nGfwmwrsIuB+qaH9qPnm
+	 LoBp9z4VUPVcLLyVnKW4BREP3XWQzvA8TuTvy0UhFXeHmH/TRgiWhfRVg2HdwSPmny5WV
+	 Su7BK7oLS1L28reexNGRzSr9W3Xyzw7r2qU/5hIUfcu8eSbcc33xJ/SSZE4jiNlZQ4zBg
+	 uUpj/jhuPWLuxmICTxG3RTbdFS0xOu4vJpD2ob6ebHnYAuXLHk9K6sgDVA41L/9RewA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294831;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:Subject:CC:
-	 From:To:X-Mailer:References:In-Reply-To;
-	bh=+nqqu8B3pixAB03kb75aCudayfl3akSdiz9sc5gBGuw=;
-	b=Hy480t+FAAhGk216Z+qLB3IffIemXgAT+Hl1TCHx0B2R0YPv8fiajgLGyIAh0+qk50Cf
-	 laBtx3HKDWjiMazS3nw73ZYluS4r7K3APkxm+dX/rIXZns/K0qpj9AOwZ/JB33Dl/njek
-	 An74Qf8FrWHDI4/KhNsCr6aSqWM8MniowAiW/aSiCBNomp1114W2dZhiP87iIudf381ok
-	 HwRV+Yi9xVzmK7jxfNwenGTIoIn6PpLvyRJfTIOd0SwUH7+Ra3WVQqQ8BDC/1jOlR9zYJ
-	 hFuXetjnBrDruD8asVFCAxtRVeUJcFl2aL7D0Y1snYCwGtKzpYQEttx0nnbYToMIBAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294886;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=adbv6X0fRigtXLtS6jGXZMWq5SlHsXhOqnzYbsIa77M=;
+	b=Y4gZ6E5D7YSkoFiChaa1oYkCBjMC/nKbTgjAs+7zZx73IFQBx+Og2RlgyYtP6Sz+hW/u
+	 JjeSBH3p1xVqOp795/OinzgIUdzyGlzGhNPHVZL5tyr7omPHqFu6vIHCSZ2G38FM84HgS
+	 ZCdi8W08XzgSoICTDxGXGVvRuec+ikM++fZS5E5HiywrPOGCdBZK6b4ZqmJolGCELA2AW
+	 y1KhqnoI6MEw8P6K+Y3YvQDSFXwVy5ow+1a5zm8H5CIjRUkavVSKN5ifdAthUqV+sOny9
+	 gsRQmPmXpzfxUh99N9dJ3RvNC/lTeqfDlPLtyj2h4WuNdMSgGgwlPO48yD+Q7NWrikg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yyfTM0TU;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDPxJhI2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11836606A322;
-	Thu,  3 Dec 2026 10:47:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11836606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96067606A322;
+	Thu,  3 Dec 2026 10:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=yyfTM0TU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796294830; x=1827830830;
-  h=mime-version:content-transfer-encoding:date:message-id:
-   subject:cc:from:to:references:in-reply-to;
-  bh=XIlBOaZCe+W5w0pFfAmCAPYz7lcyuYK5PiuNVH0I/XU=;
-  b=yyfTM0TUjlpfby+dhvZSNyF5nzRINx27SHoqSR0bab6D7NDGQbyv3OeX
-   0fQ3ZaAh4U6ndlYujfy4CPV1/zb0RvZRsTjyB2eiVLBNAsva9mvrJ5Zok
-   37a+/ebLvyi/H+ZfIeZjKaE+PcNgPh8EZqdpNFy/CB1px+j1NpvprSb7Q
-   21zFW4V3mwvcwP75f/UYEXf82cgbTBmdrp7IS5usDkkAafA9b8W1AcBgG
-   CFyp3+k6jWOF5J5ySB/0ic8CuBkHjHCys3Vrlt0CdEU+h42q2SzxkT9EC
-   VKrv/v2Xn+3A2QLFwm3I6/E7PAv5gbpoEiG/gAyS5mauLCGz2J+i6B4Xv
-   Q==;
-X-CSE-ConnectionGUID: 7n9TEpZZQ5S0gr0JYP/m5Q==
-X-CSE-MsgGUID: THL3bBNmSSqVi8uzt98giQ==
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="78293472"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 03 Dec 2026 03:47:10 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Thu, 3 Dec 2026 03:47:09 -0700
-Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
- (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
- Transport; Thu, 3 Dec 2026 03:47:09 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDPxJhI2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0831F00896;
+	Thu,  3 Dec 2026 10:48:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796294886;
+	bh=adbv6X0fRigtXLtS6jGXZMWq5SlHsXhOqnzYbsIa77M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=DDPxJhI2JXJrW5g0riE16UfiD+9DZaCvaP2HJfJjMdWv9c+1Pp06I2RU5SH018Kql
+	 qiEn17l8PNMkmIoqNPgZ7Rk8XaYpTdJrK7jvDXeDzTJvdIxwO3s8PhvEug33OdBiUD
+	 DmaBDruCBTLTZv8TXVXAApDmleCbGbRNEtxR6Xs7mPFb+6CMDjxLGJvv4+jbaOGMlN
+	 IcrmYDS5a/f//NuI6dMEzM4YVenOBs5lfc4x7BgDhyyFWm+FaR8/DITuhJVZsjXOc/
+	 oQ20trl5IoSrMl7HWh6uPlImcl7EAk20twofeGGdshbfl+866FSQ3B3k/MfH2Qk9Cr
+	 rLzKjQ9EeXDDQ==
+Subject: Re: [PATCH net 1/2] net: bcm4908_enet: keep the RX buffer when the
+ refill fails
+From: netdev-bot+sashiko@kernel.org
+To: kudzo51@gmail.com
+Cc: netdev@vger.kernel.org, f.fainelli@gmail.com,
+ florian.fainelli@broadcom.com, rafal@milecki.pl,
+ bcm-kernel-feedback-list@broadcom.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 10:48:05 +0000
+Message-ID: <179629488517.3146.16278518529618524423@kernel.org>
+In-Reply-To: <20261202095611.156840-2-kudzo51@gmail.com>
+References: <20261202095611.156840-2-kudzo51@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -71,124 +65,181 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="UTF-8"
-Date: Thu, 3 Dec 2026 11:47:07 +0100
-Message-ID: <DNB1DFQSQS54.1RP7Q0NT4TAGI@microchip.com>
-Subject: Re: [PATCH 3/4] mfd: ocelot: Add support for the LAN9645x switch
- family
-CC: Colin Foster <colin.foster@in-advantage.com>,
-	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
- Cochran" <richardcochran@gmail.com>, <mfd@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
-	<devicetree@vger.kernel.org>
-From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-To: Lee Jones <lee@kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
-	<jensemil.schulzostergaard@microchip.com>
-X-Mailer: aerc 0.21.0
-References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com> <20261123-mfd-ocelot-add-lan9645x-support-v1-3-567d811fe1de@microchip.com> <20261202132826.GB43081@kernel.org>
-In-Reply-To: <20261202132826.GB43081@kernel.org>
 
-On Wed Dec 2, 2026 at 2:28 PM CET, Lee Jones wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-[...]
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
->> +static const struct mfd_cell lan9645x_devs[] =3D {
->> +	{
->> +		.name =3D "lan9645x-pinctrl",
->> +		.of_compatible =3D "microchip,lan96455f-pinctrl",
->> +		.num_resources =3D ARRAY_SIZE(lan9645x_pinctrl_resources),
->> +		.resources =3D lan9645x_pinctrl_resources,
->> +	}, {
->> +		.name =3D "lan9645x-miim0",
->> +		.of_compatible =3D "microchip,lan966x-miim",
->> +		.of_reg =3D LAN9645X_MIIM0_RES_START,
->> +		.use_of_reg =3D true,
->> +		.num_resources =3D ARRAY_SIZE(lan9645x_miim0_resources),
->> +		.resources =3D lan9645x_miim0_resources,
->> +	}, {
->> +		.name =3D "lan9645x-miim1",
->> +		.of_compatible =3D "microchip,lan966x-miim",
->> +		.of_reg =3D LAN9645X_MIIM1_RES_START,
->> +		.use_of_reg =3D true,
->> +		.num_resources =3D ARRAY_SIZE(lan9645x_miim1_resources),
->> +		.resources =3D lan9645x_miim1_resources,
->> +	}, {
->> +		.name =3D "lan9645x-switch",
->> +		.of_compatible =3D "microchip,lan96455s-switch",
->> +		.num_resources =3D ARRAY_SIZE(lan9645x_switch_resources),
->> +		.resources =3D lan9645x_switch_resources,
->> +	},
->> +};
->
-> MFD_CELL_*
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Will do.
+- [High] bcm4908_enet_open() discards the return value of
+  bcm4908_enet_dma_init()…
 
-[...]
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  bcm4908_enet_dma_alloc_rx_buf() allocates with napi_alloc_frag(), and…
 
->> +struct ocelot_regmap_access {
->> +	const char *name;
->> +	const struct regmap_access_table *rd_table;
->> +	const struct regmap_access_table *wr_table;
->> +};
->> +
->> +static const struct ocelot_regmap_access lan9645x_regmap_access[] =3D {
->> +	{
->> +		.name =3D "gcb",
->> +		.rd_table =3D &lan9645x_gcb_rd_table,
->> +		.wr_table =3D &lan9645x_gcb_wr_table,
->> +	}, {
->> +		.name =3D "chip_top",
->> +		.rd_table =3D &lan9645x_chip_top_table,
->> +		.wr_table =3D &lan9645x_chip_top_table,
->> +	},
->> +};
->> +
->>  struct ocelot_cells {
->>  	const struct mfd_cell *cells;
->>  	unsigned int num_cells;
->> +	const struct ocelot_regmap_access *access;
->
-> I'm more than a little perturbed by all of these ocelot structs of
-> structs, etc.  Surely there's a better way to represent than this?
->
-> What about instead of indexing into an array of 'struct ocelot_cells'
-> wrapper structs and string-matching resource names against a separate
-> 'struct ocelot_regmap_access' array, we can select the 'mfd_cell' array
-> directly with a switch() on an integer provided via .data in
-> ocelot_core_init().
+--
 
-Agreed. With the changes to patch 1 the cells are selected with a
-switch() on the chip passed through .data, and struct ocelot_cells is
-gone. This patch only adds the LAN9645x case.
+net: bcm4908_enet: keep the RX buffer when the refill fails
 
->
-> However, the bigger issue: why is the MFD core driver creating 27
-> device-specific regmaps (and encoding child-specific register access
-> restriction tables like 'FEAT_DISABLE' and 'CUPHY_LED_CFG') on behalf of
-> its children in the first place?  In MFD, resources that are not shared
-> between multiple children should be initialised by the child drivers
-> that actually use them.
+With this patch, bcm4908_enet_dma_alloc_rx_buf() allocates and maps the
+RX buffer into local variables. It updates the ring slot only after both
+steps succeed. When a refill fails, bcm4908_enet_poll_rx() now drops the
+frame and re-arms the descriptor with its old buffer, so the ring keeps
+going.
 
-The access tables were only there to keep the switch driver away from
-the registers of the other children. v2 drops them together with
-struct ocelot_regmap_access, and the switch driver only accesses the
-registers it uses.
+> diff --git a/drivers/net/ethernet/broadcom/bcm4908_enet.c b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+> index 8bc620de2ef0d..d6cbb771b88ac 100644
+> --- a/drivers/net/ethernet/broadcom/bcm4908_enet.c
+> +++ b/drivers/net/ethernet/broadcom/bcm4908_enet.c
+> @@ -265,36 +265,50 @@ static void bcm4908_enet_dma_reset(struct bcm4908_enet *enet)
 
-The LAN9645x children follow the pattern established for the VSC7512.
-The child drivers were written for memory mapped targets, with register
-offsets relative to the target. The child drivers cannot create a regmap
-on the SPI bus themselves, so the core creates one regmap per resource.
+[ ... ]
 
-mdio-mscc-miim, pinctrl-ocelot and pinctrl-microchip-sgpio get theirs
-with ocelot_regmap_from_resource(), which takes the resource of the
-child by index and returns the regmap the parent created for it. The
-LAN9645x support reuses mdio-mscc-miim and pinctrl-ocelot. The LAN9645x
-switch driver gets its regmaps from the parent by name, same as felix does
-for the VSC7512 switch.
+> +static int bcm4908_enet_dma_alloc_rx_buf(struct bcm4908_enet *enet,
+> +					 unsigned int idx)
+> +{
+> +	struct bcm4908_enet_dma_ring_slot *slot = &enet->rx_ring.slots[idx];
+> +	struct device *dev = enet->dev;
+> +	dma_addr_t dma_addr;
+> +	void *buf;
+>  	int err;
+>  
+> -	slot->buf = napi_alloc_frag(ENET_RX_SKB_BUF_ALLOC_SIZE);
+> -	if (!slot->buf)
+> +	buf = napi_alloc_frag(ENET_RX_SKB_BUF_ALLOC_SIZE);
+> +	if (!buf)
+>  		return -ENOMEM;
 
-[...]
+[Severity: High]
+This isn't a bug introduced by this patch, but is napi_alloc_frag() safe
+here? This helper is also called from process context with BH enabled.
 
+The open path calls it once for each RX slot:
+
+bcm4908_enet_open()
+  bcm4908_enet_dma_init()
+    bcm4908_enet_dma_alloc_rx_buf(enet, i)
+      napi_alloc_frag()
+        __napi_alloc_frag_align()
+
+__napi_alloc_frag_align() uses the per-CPU napi_alloc_cache:
+
+net/core/skbuff.c:__napi_alloc_frag_align() {
+	struct napi_alloc_cache *nc = this_cpu_ptr(&napi_alloc_cache);
+	...
+	local_lock_nested_bh(&napi_alloc_cache.bh_lock);
+	data = __page_frag_alloc_align(&nc->page, fragsz,
+				       GFP_ATOMIC | __GFP_NOWARN, align_mask);
+	...
+}
+
+On !PREEMPT_RT, local_lock_nested_bh() only asserts softirq context. It
+disables neither BH nor preemption. The core's own process-context wrapper
+disables BH explicitly:
+
+net/core/skbuff.c:__netdev_alloc_frag_align() {
+	...
+		local_bh_disable();
+		data = __napi_alloc_frag_align(fragsz, align_mask);
+		local_bh_enable();
+	...
+}
+
+Could a NET_RX softirq for another device on the same CPU interrupt
+__page_frag_alloc_align() while it is updating nc->page? Could the open
+loop also be migrated after this_cpu_ptr() and race with the NAPI of
+another CPU?
+
+Either case could hand out overlapping frags or unbalance page
+references. With CONFIG_PROVE_LOCKING, lockdep_assert_in_softirq() would
+also warn on every open.
+
+Would netdev_alloc_frag() work better on the open path? Wrapping the init
+loop in local_bh_disable()/local_bh_enable() would also work.
+
+[ ... ]
+
+> @@ -662,8 +676,16 @@ static int bcm4908_enet_poll_rx(struct napi_struct *napi, int weight)
+>  
+>  		/* Provide new buffer before unpinning the old one */
+>  		err = bcm4908_enet_dma_alloc_rx_buf(enet, enet->rx_ring.read_idx);
+> -		if (err)
+> -			break;
+> +		if (err) {
+> +			/* Drop the frame and give its buffer back to the DMA */
+> +			bcm4908_enet_dma_rx_desc_arm(enet,
+> +						     enet->rx_ring.read_idx);
+
+[Severity: High]
+This drop path assumes every slot holds a valid mapped buffer. Can that
+assumption break when the refill fails at open time?
+
+bcm4908_enet_open() ignores the return value of bcm4908_enet_dma_init():
+
+	bcm4908_enet_gmac_init(enet);
+	bcm4908_enet_dma_reset(enet);
+	bcm4908_enet_dma_init(enet);
+
+	enet_umac_set(enet, UMAC_CMD, CMD_TX_EN | CMD_RX_EN);
+
+Suppose bcm4908_enet_dma_alloc_rx_buf() fails for slot i during init.
+bcm4908_enet_dma_init() then calls bcm4908_enet_dma_uninit() and returns
+before bcm4908_enet_dma_ring_init() runs:
+
+	for (i = 0; i < rx_ring->length; i++) {
+		err = bcm4908_enet_dma_alloc_rx_buf(enet, i);
+		if (err) {
+			dev_err(dev, "Failed to alloc RX buffer: %d\n", err);
+			bcm4908_enet_dma_uninit(enet);
+			return err;
+		}
+	}
+
+bcm4908_enet_dma_uninit() unmaps and frees the buffers of slots 0..i-1
+and sets slot->buf = NULL. It leaves those descriptors armed with the old
+bus addresses, and slot->dma_addr keeps its stale value. On a first open,
+slots i..N-1 still have dma_addr == 0 from the zeroed allocation.
+
+Open still sets ENET_DMA_CTRL_CFG_MASTER_EN, enables the RX channel and
+NAPI, and unmasks the RX interrupts. The STATE_RAM_BASE_DESC_PTR
+registers keep the 0 that bcm4908_enet_dma_reset() wrote. read_idx and
+write_idx are never reset.
+
+Now suppose a later refill in bcm4908_enet_poll_rx() fails in this state.
+The new code re-arms the descriptor with slot->dma_addr. That value is
+either 0 or the bus address of a buffer that was already unmapped and
+freed.
+
+Can the device then write packet data into memory the driver no longer
+owns?
+
+If the refill succeeds instead, slot.buf is NULL. Take i == 0 on a first
+open: descriptor 0 has ctl == 0, so len < ETH_ZLEN and the code reaches:
+
+			dma_unmap_single(dev, slot.dma_addr,
+					 ENET_RX_BUF_DMA_SIZE, DMA_FROM_DEVICE);
+			skb_free_frag(slot.buf);
+
+With other ctl values the NULL reaches build_skb() instead. Isn't this
+the outcome the commit message says the patch removes?
+
+    hands the NULL buffer to build_skb(), or to skb_free_frag() on the
+    bad-frame path.
+
+Should bcm4908_enet_open() check the return value of
+bcm4908_enet_dma_init() and unwind, calling free_irq() for both IRQs and
+returning the error?
+
+The ignored return value dates back to commit 9d61d138ab30. The second
+patch of the series ("keep the RX buffers when the RX channel does not
+stop") does not change it.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202095611.156840-1-kudzo51%40gmail.com
