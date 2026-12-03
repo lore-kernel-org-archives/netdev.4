@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301006;
-	b=rQy/pO3ctsZxw/adIIBqp2sg0fNYE2YcR/AAD2sa9MHvqsrnIoPX1g32YBZJQH6zN5xD
-	 wZwuOfEpkmeHlxtsCN0IDkHMUjxU8RMeUB3edQx96VdMj9rZr57cuX+qxIlTpo4hxZWLL
-	 yOruDaXkYg4H4AipvU4OCnYsbXYkPQJ7RUGvyS06gL5wk805kuUGy8sJ8FKumnm9WTSLH
-	 Vll5qdqL4yEh7PrV1Z0QF4Gp4wzlwB5o4dgUdMW6dMVygcxAdfKsn0Ey19c75raqdjTqk
-	 qdVH3iD0D90mTbv4MQScpy7bgBDwdw9UXZKHRldkTHb+MbRqFq8pChcWivlhULmTTnA==
+	t=1796301353;
+	b=tGJfz00oOosn5Vye6iG3zBJCqyrWdpad6G3hoVXLx4QhwBqeIpShQ19ZHLtwLDLHUY/X
+	 ynN4Bm4njLL0oXa4CaIQloYdcr/Ew4lRYfxjH8t695ex8K9RtRIV6vgmi9EfvHTNnExmZ
+	 8XUsxcF0Iir65bnp9S8GEeykV6RH87bOL00NVcC+CzW0wDxeN75Yref7/++i3TCnRuY52
+	 DfYsB36atr0CL8p/xlUPK6pW/vzNwJjvUD4YckyP2XTGkKqXkcdrl8k17fp+fLZFOet1i
+	 DWPB/Zkz5Dg03bvPyEm+G6Yg+r7tmFzcTWFzDedYjLRbn6hK0mQt0TnqTKL3TYVv0Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301006;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=e9pkB0v32pg3dSzece6aPa6mmJLelkhy/YrH4ayjY7A=;
-	b=ZrosEJkDSvTma9Bvlmcp/G+lyodEq200Me039y+u8gtywn1/R1hhxhW1XBxYaSUYfsOr
-	 1LHhYUXo97biWFgXKud+ENbimhpMpoGOgLtU+2YcAZYXeBy9GedWLP8NtBdQd+AJ31ioB
-	 7HP+wGabYDP5sln4Dm9cqS+vhSTJf2xVT9azUqHQYQg/4ulFir2/xGs2pJ1fDySEKsUIx
-	 iD4mKPVAyHnU0MrXApO9wDaLRQKu9PAjKnRBF2YCiBi0bVkFUoAA8/F73Z+6bsob79+Dj
-	 wAqKwbSkCVA3qFKiPRlyD7R2DDvc9VzGYEIB5QN23djRqMtYoLhS0IIpmmXfxyNjTRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301353;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8Eljf+wZUodA2gcCysDJ0KIHLrhYsKOo7Or+HAknXMg=;
+	b=s03nVVubpEBn0Dh7AH8yIXVizE7U0z7S+VmYrjflFXgacN+/4/zY70w0XL3iGqF0HhOG
+	 pU6EZK553nPP5dbS+zdC4m1clDMvGS0vrHOzTDbpUFUtJYFBPzLJXt2vxSHe54z7Ljg3m
+	 nr8yYxKeRKUsMfuzuFT6dFK5S4Nt8QTPNxWneV9DTYEyHQJChNVMWoTpfdbmtZx2xP7YQ
+	 +RnHTHMeSuv7/urba1tdj+cfehm5LNsviUYDF6Y0vHyPwP+oQ/EkA+c9kidzaV6sJdFsQ
+	 TZxGjoErKnNLjX/1dfVQZrQGjeGu/FaNXPKZ7BRj8qpzwCJZJzfrneYQJdGHSgf3GUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmh5YDsl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fe996L2J;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E84606A334
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 12:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB90606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 12:35:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB90606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lmh5YDsl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A061F00893;
-	Thu,  3 Dec 2026 12:30:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301006;
-	bh=e9pkB0v32pg3dSzece6aPa6mmJLelkhy/YrH4ayjY7A=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=lmh5YDslaW3OgquKQKCQFAOVpLtO3N/Ih5TVhLJR/yyVU6izKAH2SEbbLHBRkkrvd
-	 SbcpAwDbYwMwtYaleF1Bkcy3aEiCpJ0mbljeQyy86wuEVw6piuAKWf9oI9avD3fHRr
-	 Gamm5p5Wc8Xy9q/+wLB9jXRIj3vgS7s2vXXz7jHIc128yYeAB2KUH7FIfTMWG7NABW
-	 mZAlTtfPia6abUUVDWp9FeMVNuhBKHeyIZeMPWgce0/UQ8HamokAzspFY/G7Y41MNT
-	 XshWMr6XLQQEhAXz+B/cFUe/QVXjRxoIInjL/Lf4pCKPXk52N8AtjVrPPt9UC3cxGV
-	 b+nS6z6JGY3zg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3484338068E3;
-	Thu,  3 Dec 2026 12:30:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fe996L2J
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so14455238a12.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 04:35:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796301352; x=1796906152; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8Eljf+wZUodA2gcCysDJ0KIHLrhYsKOo7Or+HAknXMg=;
+        b=fe996L2JQfyA0ZgxkL4Z6q1F6nKKqMzhREb94l8WTIYKbjnUoUkjJs6NqcgAVivJ8U
+         lfONGpmgf6tkT3Ds763gXgLyDVj9AWjrLRn/AKwKrH96ombrxnnDiFlMZeQxnBQ5akAj
+         9M5Wqymaq2MrrkTuuihlcprOy3SpEorbD8hPTM/l3Zec6j5MId6ev4g6tGv+LKoTI7Jr
+         82XlwpbxFNfDEyf9ngvRQqWTwXmsfH/p//s5z3RbFm61LD3rZK5uYte3z/X/b7Rek7Ho
+         hr17Rpbi+EQ29MAQr7q/DtVpYiH3KSyffPtMuOGSgiGYnTgDDxwApZceTDWXDBnGQZPG
+         zZ/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796301352; x=1796906152;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8Eljf+wZUodA2gcCysDJ0KIHLrhYsKOo7Or+HAknXMg=;
+        b=20iAQfFDZCqBWmp2B05YzEX3Bv8wnKywrCgNzYXbZE1FPQBnmC9mf/khbVAFbALO/f
+         sdCZQnsYSm5JAzQyYI31CbE20rd52SdC3Jrpl7RrtnvqTrbZU0UX/qxTcNctgz1yGGFY
+         YLlEQZRMLO4IMnTdJP/TeVp9f6E3UAsiENooQfaX7bT/+TXI0yJjqpnHxA/cRJaTCL+u
+         UM/dOxPRbRgUeiqdrCcHSt0TDwcdd6yg86yq7zJYcsFBrKIVp1wk6nGU6mTSaKiAiqHW
+         TSGAi+7hafkBUPiwyrFMcZTT4tataaPfQOQ13Khrobqov7a/6rPIToEf/H4Df+Hf+AxS
+         eYpg==
+X-Gm-Message-State: APuU4Z/DRulYRpblbebSxcN2DAYC2CgXaUumDrksdynv+2+AuOLu1qHk
+	jfP84J4h88LcfJViOF64Im5Q0Zj46Fc1pmFlAGxk/vn5IAT2dB6vsywnh/NN3jp1
+X-Gm-Gg: AZFdTZdrx/pg5Rj2lK5MNxYG2XbIUdZCpC9WGemk2aI8AwJkicmBkSBzrb8NUB5XkLR
+	kSGYr36kFg2y0WczFGJNK6aIRTPMDLEHnwqSOjBHR3u7wmG8y1IwKbjB/frWCrKBxUu6Z8r84aU
+	jGlfDRFkPyARB5av1bSRtVSktF6HoXLA4hITxzR51NvJNyV1vG62414EmNnMfPeZpt4C4SmSyBC
+	YXG+3uMJ+4ZbPUTe0FQtXcTwXyAbF8FdwW3uD3IZCncTFzQz5NmqTCngirZW/Po4bQb3YWyH/nX
+	qQQx0SFBuaub3exA6wK+ip+hHYPpsvNB9n+B1T0bqniY6bf1KXGtXox5oLx/VzbBciR5b0HBKPB
+	qeXdn9sDJ9O6FdxELwafkkjr5ni7HGJyRgVpntAe3uxcHAXZ7DrVdhl/DZFViLXjivN0k4ooiDU
+	n6IPDr+s6aln//x3YurJ9SOWHOqKr2RatvjYcg/Gyu4jr5YtA1vQvRUgcUxr02XmovO+u5Zw98t
+	GUMLs4LB3H97UTIxD7mCpVfwuMkgp7M3AidG0uPZ9VNSr+6D/2BzXL+9NxT7cJbjm8NNxNuZ8VK
+	6Jgfq/Lm0SgRWJbipiZHAkR1y6xKmaXWWEgODA8DkMf4NTnWQyzHC4iD4gNgQyvi3RC1hg0mSAT
+	Q
+X-Received: by 2002:a05:6402:51d2:b0:6ba:4a8b:96ca with SMTP id 4fb4d7f45d1cf-6ba4a8b9b95mr26400363a12.8.1796301351361;
+        Thu, 03 Dec 2026 04:35:51 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc2a120b10sm3116567a12.9.2026.12.03.04.35.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 04:35:50 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: netdev@vger.kernel.org
+Cc: f.fainelli@gmail.com,
+	florian.fainelli@broadcom.com,
+	rafal@milecki.pl,
+	bcm-kernel-feedback-list@broadcom.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 1/2] net: bcm4908_enet: keep the RX buffer when the refill fails
+Date: Thu,  3 Dec 2026 13:33:47 +0100
+Message-ID: <20261203123347.205398-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179629488517.3146.16278518529618524423@kernel.org>
+References: <179629488517.3146.16278518529618524423@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -54,47 +106,48 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] rxrpc: Fix kvec overflow when padding a path-MTU
- probe
- ACK
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179630100500.2590008.6324574525103450634.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 12:30:05 +0000
-References: <20261125071652.56790-1-juny24602@gmail.com>
-In-Reply-To: <20261125071652.56790-1-juny24602@gmail.com>
-To: Jun Yang <juny24602@gmail.com>
-Cc: dhowells@redhat.com, marc.dionne@auristor.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux-afs@lists.infradead.org, netdev@vger.kernel.org, junvyyang@tencent.com,
- corvus@tencent.com, stable@kernel.org
 
-Hello:
+> [Severity: High]
+> This drop path assumes every slot holds a valid mapped buffer. Can that
+> assumption break when the refill fails at open time?
 
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+[ ... ]
 
-On Wed, 25 Nov 2026 15:16:38 +0800 you wrote:
-> From: Jun Yang <junvyyang@tencent.com>
-> 
-> rxrpc_send_ACK() pads a PMTUD PING ACK out to call->peer->pmtud_trial +
-> sizeof(struct rxrpc_wire_header) by appending one PAGE_SIZE zeropage kvec
-> per page.  The table it fills is call->local->kvec[], sized
-> 1 + RXRPC_MAX_NR_JUMBO == 47 entries so that it can also hold a
-> maximum-size jumbo DATA packet.  rxrpc_alloc_ack() has already used three
-> entries, so only 44 zeropage entries fit, and the loop has no upper
-> bound: a probe larger than 44 * PAGE_SIZE writes past the end of the
-> rxrpc_local allocation.
-> 
-> [...]
+> Should bcm4908_enet_open() check the return value of
+> bcm4908_enet_dma_init() and unwind, calling free_irq() for both IRQs and
+> returning the error?
 
-Here is the summary with links:
-  - [net] rxrpc: Fix kvec overflow when padding a path-MTU probe ACK
-    https://git.kernel.org/netdev/net/c/90ae4042bd9f
+Yes. open() ignoring that error is older than this patch, and it is the
+first of the follow-ups listed in the cover letter.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+When open() carries on after bcm4908_enet_dma_init() failed, the RX
+ring is left in a broken state with or without this patch. The
+descriptors before the failed slot still carry OWN and the bus
+addresses of buffers that the error path has unmapped and freed.
+bcm4908_enet_dma_ring_init() has not run, so the RX channel is enabled
+with the descriptor base that bcm4908_enet_dma_reset() set to 0. And a
+refill that works still passes the slot's NULL buffer to build_skb() or
+skb_free_frag(), as the review describes.
 
+The commit message is about a slot that a failed refill in poll_rx()
+leaves empty, which this patch stops; here the slots are empty because
+open() went on after the error.
 
+What this patch changes in that state is a refill that fails: the
+descriptor is now re-armed with the stale or zero address of the slot
+and the loop moves on, where the old code stopped without writing the
+descriptor.
+
+> Can the device then write packet data into memory the driver no longer
+> owns?
+
+In that state the drop path can hand the DMA a freed or zero address,
+as the error path already does for the descriptors before the failed
+slot.
+
+The fix is for open() to fail and unwind. I will send it next, together
+with a fix for the napi_alloc_frag() point, which the cover letter lists
+as well. If the maintainers would rather have the open() fix in this
+series, before this patch, I will send a v2 with it.
+
+Kordian
