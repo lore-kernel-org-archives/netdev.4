@@ -1,109 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796259587;
-	b=r01wHOGkjyMEMJBehk7CA3P/kvrBJrQ9ep7+08nw81vCSUrFjyxd4La1D+szNokvl9TI
-	 PahC1GSHYzeubL2DOIKvHxOVMZIOPcb9LCUi/8USYDysQL2vuseNdhghav9cRyc5p7Tf1
-	 8GqFXSnmyD4+YcXcfgBatNijjlJewQj8OiYXlXdWQ1+pQRJ/YCjsF5uZeiDAzYkwXkZh9
-	 3xmxTUimUPIjPnSY5zBOvpxtPl0tLoYU/vQ9PSIbLgjOmx46CtFA7NmxgmyJ8qtTeb7ya
-	 uMCVb0+VyfSbLsI3cbuA6qV5+A0U0UEPQpbacJfoEwlcybaT+TaZv446ueGVGAD0lgA==
+	t=1796259854;
+	b=rr1rtsuWRDpZC3rbyQjVSEK3/aE4POmdoT3gKVW0Napd9MRKtbt7CAW2ScRbPsVCx7bt
+	 +NxllvGUC3VdpoWuMat5HgQGuAdyRaGpafffjx9bZ1UkG/RzRYqLw2pzDFSUdXk4nOEFO
+	 0SBp8QSt2NHkkYQ4qHk01pQwzPf9tvE/wKQc6SQaU+whYEx5JxV7DtKkQ67vLL1MFl12U
+	 2gOdDOArus6yYP+/5ChHUO18q41u9AM9VC5hqrQPDSxgs8mK9Piyc1bdA9WqiNFl87fjt
+	 tym/2oU83IY0UQWfBkNLZ8StnjnX6/i7SUAt7i6oxpsI0V+6IRM766gTG4/TxT9iWJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259587;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=m/e26fRWVThkgunJkoYZ9IiibntQlXcBEAvJAa4pVbU=;
-	b=ebSCF0C+YRCaHiRMEJlo8hPrKP1kAI/HEkBRfKnukmjjuUN65J1Ee5Vl/AICqs/D+fVy
-	 GrKME5y12bYCm7PPsJwV51peopM/TuB94O5KoX1bJTl6fz0iiC8/LQK2o5oU+2c0HL/r6
-	 +HMtwI14FM1jpM5PtNTITnPe+JexGiYCSww+yfWDFediQbxLNvsWDuSmsC0SGcLIWb7W+
-	 orxjLwQPGu01iCLmdmI9XeYAZ167QXPaBdjYkMGju5wkGnQgNUTcpSH9WEN0VT2FuSZvJ
-	 BP2blXL+n1kryVVtPWJsI3ByxQIJTlfiv7Du/IpSgj8LrL8zXGPyUFTD+h+as3npkGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259854;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=30+1M6rYJW4y5xhkVZrEXqppID9NGQm6ceEBKZdPb3E=;
+	b=4q3u3ktlVoW5lQtxxdeDiKRJ5MO1A84gJ01AhpmJNoV6fuAZ+0a+71u1EvUr00XBocXH
+	 RSeTqB4GL/DXbAEaO0T/FGL8+nKiCelQ6tEKRnZ0bONOxvJD6TOgPGJdy28KwJAnTlUr/
+	 jfUYfUTAWUAbugB4qG5NRimex5N5RGLpE2q4WlfDU0xOZXEb7c7UVk6pD0aMHKdaY2dtL
+	 c0DDnZfBtNO+sG6WoOh0z2uJEVLZFPJY2DiN3M54R/HKVSVEo9dHhCueMHKHlJM5yDCxY
+	 /vEBojAIISxh5OzI/6JMtJXoZ2tbITfE46EbsUI+VSaILFZfQcy+hi8bDYKnxol8OUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Rcu9fify;
-	arc=none smtp.remote-ip=185.125.188.122
-Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hv1hu/3I";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F8E606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 00:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82F8E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5161B606A33E;
+	Thu,  3 Dec 2026 01:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Rcu9fify
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id BAE7D3F1BF
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 00:59:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796259584;
-	bh=m/e26fRWVThkgunJkoYZ9IiibntQlXcBEAvJAa4pVbU=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:In-Reply-To;
-	b=Rcu9fifyJ5UeLQFZlxqpWiJPEcq6rLzWcK4l6QAkv9qg/51BZIKOeKHDVZH7kDbQE
-	 Qg0jwHhGEjT6juCyuhEFBS/u+SGzsxegRN0eHr5d4b5IC9i9AMp3nKRh6Jy0Q+sp0Q
-	 43uuJcy/wREo6IGaBJO6Mz07QG5QYtl4WElwZTNj5IB3jPcHx7lNJWyo13F2W0Hn49
-	 f3BguIb8lZ4nRSm719XB4rctZ2RGG767v4P7TJ9fFPmXs5V5t1cJoa/mtB9979zfDg
-	 aONAEuyHpk8p8TuI16cl+mrs+dPMhcZYLT/phlJeC/+SCzin1WrifziM/AxtCRwNWC
-	 UDj2/GU0+c422fYCLd5xkSpqXGU+062ycp1JN4oFKeYgzlFKozdMzzcrGsF7ew4Tg2
-	 ktmX4ZVkiicqq4OmEYw58o6UTl9CZ3ozzCPW9JkLq4nZVJ6MH5jY2QbyBIijbew0Iu
-	 nqE5+QxhJeqTtsf6GQsH8QAf2V49vRLFwY2Sol2UISLj9p1GRaoHB+ACKuU9buvtqT
-	 0pk1l0ZFnajsoAGvdQFN02w9p6G+YgJn4DSIR3ozKnJtjSRJDVkA1EY3L1X/WkPmHG
-	 y5sLnpMFs9b8Lkn4SI1xej+gTbAlX5CQtpGF95jr65+BmXHjwoQG9zdJmoE8OzZ2vw
-	 fDsMZ4jG5Qpm3uJ+LZ3Bg/BM=
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f10350f23bso5006205ad.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 16:59:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796259583; x=1796864383;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=m/e26fRWVThkgunJkoYZ9IiibntQlXcBEAvJAa4pVbU=;
-        b=pQbe6hrsqdDGrQD3X+TfZfUxiV2ahvtD4vb/6afnQdlOK+t2E6Mru8NuYdUFcTr4mU
-         Rbt/SsQ1vXmJIZFV9zXejbBbJ+96N1eFlNg3fwth5JjCSOJ30K6OJvEtKExlLBQVqy19
-         CwaCNz/1qyX0NUcKS9FVE87thLAMg38SGEbQfsaHV/JypdNgp4GbpivpdzBsMveY22zB
-         EYTkvNpTWlHOAz7uzI6skKpuc2ZzJD/M40dEN3qr9uEAypYIsBzBo74zLyWqFDKqo2Hv
-         t4DetXX/ud8BPFkr6NNVcos8vPYCjJwEqxwAyLy7lWeq1FGiBDPlKmliAFfFmUn2cJA6
-         AIig==
-X-Forwarded-Encrypted: i=1; AL+hErEdKvVpGC84sCjhK2frW7zpvXzsx3Qot2Gxgx65K/RiAImlucjiuxcpDfSn1qmQlN28Ql1fvwY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zmW8eGCAewl7CRwa8T3JVTYAlMzo51h+WNMdqBHLjOQZW6BV+
-	vnlsCCk1Gn3pFiKA6m/eV7tdvpouGg/BznFdwhezZLe87+RR0N6UA5HBMDqwmnlXEG2i+8Ic8k5
-	rHooT48LEVF8ZwymNhrB5mkEDYmSyN4NftDew6UhPwCdoA9aOz0Th92QD4+dX0lpC1gMnOGVzvg
-	==
-X-Gm-Gg: AZFdTZf8lsXLx1LdfWqYXjfobZlLxPwP2+XY8nsFGnkWgsW7ExsMDlA87sfZBAx0+1x
-	Ou2Dhl0LcKSeqH1gNAATHufVpPfdi0tLTLoPfQdrZTqo4cl8ngh/oyy+QyeZJ/Xcn0oK7SrPqbg
-	IdGQvwAPN8H09PENpLMCx64aC6iBvdkP8Ym0kEG0zEpeAsNdJST6QqlNEDoB9zJhgKm93GE9Zy3
-	U0KDNrjYXjxSRtul0HspRzStS/EmgZh4Hyb+Q/DR+epEngpAuy597z6cqKOnwIlPqRIAqIT602q
-	Wbnx9WDI812pu8XZAMOMBj3f4Mzf3qu6nFI4VuJ12QopbUiHWo20EGOcmoYYkFANurNzMqw3H1L
-	ozk57JKBc4vToVcCi0leSLO+WNcwhMmkF6VxPPlFP+/DVvoUdVRGBwXyxb/4r1q6DrlMSi4hgdG
-	GJmx1ybiIpS91vb8KAFaSdXcspNiTvseQX3hHRk9MQHIBHpdlwDlykCVMTgUH3FibYD4i/R6NSD
-	i9KX1LuYIJzsPPVdEyDLQo+jtqs5EhJW4eW0dekRAmccwq8B51IfOco9YxNhI8cL5DanuxJXQ==
-X-Received: by 2002:a17:902:db04:b0:2f0:3cbf:743d with SMTP id d9443c01a7336-2f19ae679c3mr2186385ad.4.1796259583140;
-        Wed, 02 Dec 2026 16:59:43 -0800 (PST)
-X-Received: by 2002:a17:902:db04:b0:2f0:3cbf:743d with SMTP id d9443c01a7336-2f19ae679c3mr2186135ad.4.1796259582731;
-        Wed, 02 Dec 2026 16:59:42 -0800 (PST)
-Received: from localhost (2001-b011-2008-63d2-26db-0706-262b-dd03.dynamic-ip6.hinet.net. [2001:b011:2008:63d2:26db:706:262b:dd03])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f17040cc30sm29953605ad.16.2026.12.02.16.59.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:59:42 -0800 (PST)
-Date: Thu, 3 Dec 2026 08:59:40 +0800
-From: ChunAn Wu <an.wu@canonical.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org
-Subject: Re: [PATCH] e1000e: add Dell Pro 14 systems to disable K1 list
-Message-ID: <axC+/KnB/feaQtDo@an-XPS-15-9520>
-References: <20261202021543.119996-1-an.wu@canonical.com>
- <2dbb9aa8-0194-46db-ba48-30beaeda4e4c@molgen.mpg.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv1hu/3I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C9721F00893;
+	Thu,  3 Dec 2026 01:04:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796259853;
+	bh=30+1M6rYJW4y5xhkVZrEXqppID9NGQm6ceEBKZdPb3E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hv1hu/3IQ/DJGwwMJgOFWNky97a6c7Zw0ta6biNVEIEyWnH5zWEu7EFZmCjuVaJ0e
+	 WdBQkhe9Hrvsaf3vCTK7xF5jIblJWBAjYdUJW9MHfKjwhHL+fd1Mpmkdwi4/vCVOX/
+	 rqM5eaXBe2/4J/MLA4KhLMMLa1B0cJgug00i4wUpxuRH/9TmWZaUQuGdLkPC1wJSY+
+	 /V2hHqFlaxrIyvVuqlrrzjRkbYrhWRTeGx+GgKARQaGxkHBZq4Kd+GKA/V+PCm2CFV
+	 v0HXy03MGqPdchmgCf0pWoS3iGrPFQ1jNSmeWYFWjSRcaa6DwgaPYxD3MrupnsjLNf
+	 2824qbuetGjvA==
+Subject: Re: [PATCH net v7 3/7] igb: fix RTNL assertion when resuming from
+ runtime suspend
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
+ kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
+ joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
+ netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 03 Dec 2026 01:04:11 +0000
+Message-ID: <179625985176.3146.14979962176226526203@kernel.org>
+In-Reply-To: <20261202002317.3140591-4-antonio@mandelbit.com>
+References: <20261202002317.3140591-4-antonio@mandelbit.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -113,38 +69,219 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2dbb9aa8-0194-46db-ba48-30beaeda4e4c@molgen.mpg.de>
 
-On Wed, Dec 02, 2026 at 05:28:55PM +0100, Paul Menzel wrote:
-> Dear ChunAn,
-> 
-> 
-> Thank you for your patch.
-> 
-> Am 02.12.26 um 03:15 schrieb ChunAn Wu:
-> > On Dell Pro 5 14 P514270 (Nova Lake, I219-LM [8086:57b9]) the link
-> 
-> Please mention the firmware version.
-> 
-> > comes up normally when the cable is connected before boot, but when the
-> > cable is plugged in after the system has booted, link-up is first
-> > reported as "1000 Mbps Half Duplex", the link drops immediately and
-> > comes back as "1000 Mbps Full Duplex", and the port does not get an IP
-> > address by DHCP.
-> 
-> Above is the problem description. But nothing says, what is done. Please
-> mention K1, and why it fixes things – Canonical and Dell have some kind of
-> partnership I believe –, if Dell plans on fixing this.
-> 
-> Lastly, please list the devices, and please also mention how much power
-> consumption increases.
-> 
-Hi Paul
-    Thank you for your review. I will update the description
-and how much power consumption increases once I get the data.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-BR
-    An
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch does not fully fix the RTNL assertion it targets on
+  runtime resume, but a later patch in the series closes the gap.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  `igb_save_cbs_params()` and `igb_save_txtime_params()` have an off-by-…
+- [High] This problem wasn't introduced by this patch, but the MSI-X to
+  MSI fallback in `igb_request_irq()` frees Rx/Tx descriptor rings and…
+
+--
+
+igb: fix RTNL assertion when resuming from runtime suspend
+
+On runtime resume, __igb_open() no longer calls netif_set_real_num_queues()
+when RTNL isn't held. A new work item takes RTNL and sets the queue
+counts instead. Until that runs, igb_xmit_frame() drops packets whose
+queue_mapping is beyond the device's current TX queue count, rather than
+folding them onto a shared ring.
+
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 2fb9615d3bab3..5774a4d3c9810 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+
+[ ... ]
+
+> @@ -4181,16 +4209,15 @@ static int __igb_open(struct net_device *netdev, bool resuming)
+>  	if (err)
+>  		goto err_req_irq;
+>  
+
+[Severity: High]
+
+This isn't a bug introduced by this patch, but the commit message relies
+on the MSI-X to MSI fallback in igb_request_irq(). Is that fallback safe
+for the hardware queues that igb_configure() has already enabled?
+
+__igb_open() calls igb_configure() before igb_request_irq(). For each of
+the N queues:
+
+- igb_configure_rx_ring() enables RXDCTL and programs the ring base.
+- igb_alloc_rx_buffers() advances RDT.
+- igb_setup_rctl() sets E1000_RCTL_EN.
+- igb_setup_mrqc() spreads RSS over all N queues.
+
+If igb_request_msix() fails:
+
+drivers/net/ethernet/intel/igb/igb_main.c:igb_request_irq() {
+    ...
+		/* fall back to MSI */
+		igb_free_all_tx_resources(adapter);
+		igb_free_all_rx_resources(adapter);
+
+		igb_clear_interrupt_scheme(adapter);
+		err = igb_init_interrupt_scheme(adapter, false);
+    ...
+		igb_configure(adapter);
+    ...
+}
+
+The descriptor rings and Rx pages are freed without any RXDCTL/TXDCTL
+write. The second igb_configure() only reconfigures the new, smaller set
+of queues. igb_setup_rctl() only disables queue 0:
+
+	/* disable queue 0 to prevent tail write w/o re-config */
+	wr32(E1000_RXDCTL(0), 0);
+
+Can queues 1..N-1 stay enabled, with base addresses and posted
+descriptors that point at freed memory?
+
+Packets could still be steered there in two ways:
+
+- RSS, until the second igb_setup_mrqc() rewrites RETA.
+- ntuple/etype filters with an action queue >= 1, permanently.
+  igb_nfc_filter_restore() re-adds them without checking them against the
+  new num_rx_queues. The only check is in igb_add_ethtool_nfc_entry().
+
+Would the NIC then DMA packet data and descriptor write-backs into freed
+pages?
+
+> -	/* Notify the stack of the actual queue counts. */
+> -	err = netif_set_real_num_tx_queues(adapter->netdev,
+> -					   adapter->num_tx_queues);
+> -	if (err)
+> -		goto err_set_queues;
+> -
+> -	err = netif_set_real_num_rx_queues(adapter->netdev,
+> -					   adapter->num_rx_queues);
+> -	if (err)
+> -		goto err_set_queues;
+> +	/* Notify the stack of the actual queue counts. This needs RTNL: on
+> +	 * runtime resume igb_rtnl_resume_task() does it.
+> +	 */
+> +	if (rtnl_held) {
+> +		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
+> +						adapter->num_rx_queues);
+> +		if (err)
+> +			goto err_set_queues;
+> +	}
+>  
+>  	/* From here on the code is the same as igb_up() */
+>  	clear_bit(__IGB_DOWN, &adapter->state);
+
+[Severity: Medium]
+
+Does this fully cover the RTNL assertion on runtime resume? A few lines
+further down in __igb_open(), the NAPI loop isn't guarded by rtnl_held:
+
+	for (i = 0; i < adapter->num_q_vectors; i++) {
+		napi = &adapter->q_vector[i]->napi;
+		napi_enable(napi);
+		igb_set_queue_napi(adapter, i, napi);
+	}
+
+igb_set_queue_napi() calls netif_queue_set_napi(), which runs
+netdev_assert_locked_ops_compat_or_invisible(). igb is a registered
+netdev without the ops lock, so this becomes ASSERT_RTNL(). The runtime
+resume path is:
+
+igb_runtime_resume()
+  __igb_resume(dev, true)
+    __igb_open(netdev, true, false)
+      igb_set_queue_napi()
+        netif_queue_set_napi()
+
+Wouldn't this still print "RTNL: assertion failed" and write
+rxq->napi/txq->napi without RTNL? igb_rtnl_resume_task() only restores
+the queue counts, not the links between queues and NAPIs.
+
+The later patch in this series, "igb: link queues to NAPIs under RTNL
+after runtime resume", appears to fix this. It guards
+igb_set_queue_napi() with rtnl_held and calls igb_link_queue_napis() from
+igb_rtnl_resume_task(). So the gap only exists between these two commits.
+Since this patch carries the Fixes: and stable tags, should the two be
+combined?
+
+[ ... ]
+
+> @@ -6638,6 +6660,17 @@ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
+>  	if (skb_put_padto(skb, 17))
+>  		return NETDEV_TX_OK;
+>  
+> +	/* After a fallback to fewer queues on runtime resume, the stack can
+> +	 * use more queues than the device has until igb_rtnl_resume_task()
+> +	 * updates it: drop those packets instead of sharing a ring between
+> +	 * queues, which aren't serialized with each other.
+> +	 */
+> +	if (unlikely(skb->queue_mapping >= adapter->num_tx_queues)) {
+> +		dev_kfree_skb_any(skb);
+> +		dev_core_stats_tx_dropped_inc(netdev);
+> +		return NETDEV_TX_OK;
+> +	}
+
+[Severity: High]
+
+This isn't a bug introduced by this patch, but this check uses >=, while
+igb_save_cbs_params() and igb_save_txtime_params() use >:
+
+drivers/net/ethernet/intel/igb/igb_main.c:igb_save_cbs_params() {
+    ...
+	if (queue < 0 || queue > adapter->num_tx_queues)
+		return -EINVAL;
+
+	ring = adapter->tx_ring[queue];
+
+	ring->cbs_enable = enable;
+    ...
+}
+
+igb_save_txtime_params() has the same check before:
+
+	ring->launchtime_enable = enable;
+
+On i210, igb_offload_cbs() and igb_offload_txtime() accept queue 0 or 1,
+whatever num_tx_queues is:
+
+	if (qopt->queue < 0 || qopt->queue > 1)
+		return -EINVAL;
+
+num_tx_queues can be 1 in these cases:
+
+- a single online CPU
+- after ethtool -L combined 1
+- after the MSI-X to MSI fallback discussed in this commit
+
+In that case, can queue 1 pass both checks and dereference a NULL
+tx_ring[1]? That entry is either never assigned or set to NULL by
+igb_reset_q_vector().
+
+The netdev has 8 allocated TX queues, and mq_queue_get() only rejects
+ntx >= dev->num_tx_queues. So these commands reach igb_setup_tc() with
+queue 1:
+
+  tc qdisc add dev X root handle 1: mq
+  tc qdisc replace dev X parent 1:2 cbs ... offload 1
+
+An etf qdisc with offload takes the same path.
+
+Should both helpers check queue >= adapter->num_tx_queues instead?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202002317.3140591-1-antonio%40mandelbit.com
