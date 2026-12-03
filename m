@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341279;
-	b=pMMj0CTOd1FLzQiTwgzoJTeyGHSARqmc2e08NLSSaFil3g+bx5F9uAg8O+ynTajlzgxm
-	 m5ZUUkJDrKxp/3H3suyxG00CysVmELU4QzZQ92BnwM8sQq22mzpifp4JFfXyCWaGS68uF
-	 WiYLeRjeDj7UWEqPSBRzqqMHRhtwBYGBs7yLk1tt9pvBY9f42FYiM7eLItO4V8uMONq+s
-	 UEe2mQjmbu3tQ3mzHIBPEoJFEF9z0XM7Q9n6aZpQXgfWEfcqrWcwg9AjTZ27mukIFfYLT
-	 JaLyFs7eVoA77X1HTvmLezjuMRkjdTrvAVOej9Ww0ZgfM/6qfEcSC2GLGLA8RFK01FA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341279;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=EWCmt9Uej1pB0cry4mWyON5yFVI0WcndROn9sCU8Qfg=;
-	b=S0kHGJv80HztTQfbe5rAlXHKF5qBd5d47qsXBJ37BVdlb+uSTvmGXt2dmz9NxTsUsdpP
-	 +MO1aJ+mg/IMeG0uqapQhA8PuMItsTJ+tQNrfggnfBac+OjenVkABqXpTG+U9RZV058T/
-	 QYz/RCxM8s/44gKzlx6ZnRSoWwxb+wFuVEXxQEIQZke4hA1E1jHSl0/Ayt7l7F0KvKKI1
-	 JR9oIZYtbH4SC6BSpxDHT5tOL8sndhE8FwbeeoHfoxDaTQrVX4VphWNzt1fQPSUCUDNO1
-	 v7NIxkzsVAmYtZv+Z5R5sVmUSGpI6O+rtJ4tL8HWAfI/Ju3v59Ce32FDAtmKvr2DTuw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hniGfiFY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796341398;
+	b=vF7xGvUasSTM9e4OhWp1W7kx8yeZmR842TxVw/HC+XEHRl/XouQIOng66IK47cLgtCsu
+	 D7qfwSyV9s56U4Z8SCnVOqoTGOxvQ3flgKpQhp43c2Lk/5DbWaW267kYiC9/QsoNNgCjS
+	 jA6sYKEQaZfwJR4+LgALRTVF+w2+P7mykPkdOF2H5yTCuGbdKf6W0T8Gc74dqGxqsel2i
+	 flT0nY8ZdGejENEvS1pZo+hA/GZsXVlTorJLWGVx/qWbIuusru0sos/k78hdjUjJXhKXo
+	 AuCrkHaUj65/UdhUMeGHjyHwzwqQvaLinSXQTHh4DCgAzH6C2ybvYg1yNVfE8pFueXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341398;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=8qUiNqRDTTeG9glRhfh3cc49GDSMakDjMz1EiZFqdug=;
+	b=kF2XOpYxxR+ikfsLkKuQ1+Dp88NN+iQ2MLO1dMWzvF+vWRTVvJ1/3lVHnF+7bIEotOjn
+	 VJpMTxuun52Im0ripElqwNvSJm20M9D4woZ2eS17nyDpCn0WSl93MX9mZawlIgsxmtE24
+	 r2NXmJ2eVLnJhYCy8VeH2liPb6U377zo6gFREbxU6dwidIP0wkd5G5ttOnleIvd4rfM9R
+	 D1JV1G75bYeJdsI21GXhYvHDR6FumEcTxQBfLq1AFqiptKfdOqy7YOosdakLk8c+5ggIx
+	 SukSKm+MUALUVmj/rJqBZWxCP1CYy9PO/XoDm/cZjOsJGpXqlLAUYeSDfGmMil2t2JQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=IHAsPB26;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DCE606A33E;
-	Thu,  3 Dec 2026 23:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72FA6606A322;
+	Thu,  3 Dec 2026 23:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72FA6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hniGfiFY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634B01F000C2;
-	Thu,  3 Dec 2026 23:41:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796341279;
-	bh=EWCmt9Uej1pB0cry4mWyON5yFVI0WcndROn9sCU8Qfg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hniGfiFYVTFP+Kblt4xOmqgPJ4m/z3Bl1bpEGYNuMb64oV+Sn329KpXALbB2a6ng6
-	 QK18nt3OkZwx4zVSfkPfN9v2km+FawHrS6E32UScB1PUoEhwuPcuiCX1Xh8xwr4uov
-	 vhA1yZ7OKUaI7Lp+ZZpD7xIrGGbbBMXybY1Lx+XBvwuJiD23v8Asgo4vFTxvBFBc5n
-	 wFr+bCsWFU2rCKL3WgR8NoGcDZsGjGUbO2U8PLI8KlCLc2Rq6sEnVYtkLFvAoLM+D4
-	 nVJ0qq8YWDC0du96L9cRZ65wmFgvbwhV6w4c2bmm6CsOvo1f2bCjbZBR9p/ZJiaHY9
-	 glc90WxYRiqvw==
-Subject: Re: [PATCH net v5 08/10] net: phy: smsc: wait for LAN83C183
- power-down recovery
-From: netdev-bot+sashiko@kernel.org
-To: f.fainelli@gmail.com
-Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=IHAsPB26
+ARC-Seal: i=1; a=rsa-sha256; t=1796341322; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=kgQuY3qpiOBvToP8EAT9yDApttsxGEqKxSBENhcSXFM5F7O0YQROLnDf47/KSX3GnUkx9PIkBklanKC9dxtSSF8B9/87ZgsG5GO+FvGW5Z2nzy7M02hx49nTVg7BvwPbhL6TqxETRVCmcNbHzlHcc3DdH2GfneR7/4UicMyjQd0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1796341322; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=8qUiNqRDTTeG9glRhfh3cc49GDSMakDjMz1EiZFqdug=; 
+	b=gLb/AWJ+0kX5mgaa1D3hV4TgwNTrHI3SR1M95nPJqfVI8FQNqQe4i1M8vV9Bqy+U0/1PfnU0BjOYXvDKClUYRi6uvHpQJXq0/7FeL8io2UuQLjAJwaSZQs0kgliTSyFU0ZG4k3N1dDcFXtbKPNWWgVB5sQCv1+SFggidLBnCYJg=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=IHAsPB26KuOw6+yjSuf4fG/PDxnQYYd/7Lq0yRAbDHHWdBMpYzzOxEgIYH0asWsVxW41YIe3Sg9YpBH8UkJKUS8Gs7s4k2MyaT6M8RKCa4queqncT3Ppnav9jy2zZ7I/qkD23MH2fKRpwIOaKC3zhl3wYj6sxy0fkbXoxxEOuYM=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=8qUiNqRDTTeG9glRhfh3cc49GDSMakDjMz1EiZFqdug=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1796341320177932.2691741071943;
+	Fri, 4 Dec 2026 00:42:00 +0100 (CET)
+From: Igor Velkov <iav@iav.lv>
+To: netdev-bot+sashiko@kernel.org
+Cc: iav@iav.lv, andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- hkallweit1@gmail.com, linux@armlinux.org.uk, shaojijie@huawei.com,
- runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
- danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
- linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
-Date: Thu, 03 Dec 2026 23:41:17 +0000
-Message-ID: <179634127797.3146.8972284829578542562@kernel.org>
-In-Reply-To: <20261202224957.3043478-9-f.fainelli@gmail.com>
-References: <20261202224957.3043478-9-f.fainelli@gmail.com>
-X-sashiko-severity: Low
+ tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
+ lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
+ niklas.soderlund@ragnatech.se, paul@pbarker.dev, florian.fainelli@broadcom.com,
+ opendmb@gmail.com, Thangaraj.S@microchip.com, shenwei.wang@nxp.com,
+ Haoning.CHENG@cn.bosch.com, willemb@google.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v10 5/5] net: phy: postpone PHY interrupts during
+ sleep with MAC-managed PM
+In-Reply-To: <179632987837.3146.12860767392112121060@kernel.org>
+References: <20261202-b4-phylib-mac-pm-irq-v3-v10-5-2f938d473f17@iav.lv>
+ <179632987837.3146.12860767392112121060@kernel.org>
+Date: Thu, 03 Dec 2026 23:28:28 +0000
+Message-ID: <179634050835716.phylib-v10-sashiko@iav.lv>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -67,134 +77,18 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+> Can this condition ever be true when phydev->irq is a nested-threaded
+> child, such as regmap-irq, an I2C/SPI GPIO expander or a switch irqchip?
 
-Low priority / nit picks for your consideration:
+No. The cover letter lists this line as not covered. Enabling it in the
+noirq phase is not safe: enable_irq() goes through chip_bus_sync_unlock(),
+which on regmap-irq writes the mask over I2C or SPI.
 
-- [Low] The 500 ms recovery wait exists only in lan83c183_resume() in
-  drivers/net/phy/smsc.c.
-- [Low] The new smsc_phy_driver entry matches phy_id 0x0016f840 with mask
-  0xfffffff0 (LSI/SEEQ OUI 00:a0:7d, model 4).
+> Can this enable_irq() abort every suspend with Wake-on-LAN on a
+> level-triggered line?
 
---
+Yes, the level-triggered case in the commit message: the PHY driver has
+to restrict its interrupt to Wake-on-LAN in its suspend callback. I have
+no such hardware; bcm54xx_suspend() is for a separate patch.
 
-net: phy: smsc: wait for LAN83C183 power-down recovery
-
-This patch adds an smsc PHY driver entry for the LAN83C183. Its PHY ID,
-0x0016f840, is shared with the LSI L80227. The new resume callback clears
-BMCR_PDOWN and sleeps 500 ms only when the bit was actually set. This lets
-the MII clocks recover before the Au1000 MAC restarts, and is one half of
-the fix for the MTX-1 reopen hang.
-
-Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
-Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
-
-> diff --git a/drivers/net/phy/smsc.c b/drivers/net/phy/smsc.c
-> index 48487149c2252..c0713017e54b0 100644
-> --- a/drivers/net/phy/smsc.c
-> +++ b/drivers/net/phy/smsc.c
-
-[ ... ]
-
-> @@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
->  }
->  EXPORT_SYMBOL_GPL(smsc_phy_probe);
->  
-> +static int lan83c183_resume(struct phy_device *phydev)
-> +{
-> +	int ret;
-> +
-> +	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* The PHY needs up to 500 ms to restore operation after power-down. */
-> +	if (ret)
-> +		msleep(500);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-The delay in lan83c183_resume() only runs if the smsc driver is already
-bound when the au1000 MAC attaches the PHY. Does anything in Kconfig make
-sure of that?
-
-MIPS_AU1X00_ENET in drivers/net/ethernet/amd/Kconfig has no reference to
-SMSC_PHY:
-
-config MIPS_AU1X00_ENET
-	tristate "MIPS AU1000 Ethernet support"
-	depends on MIPS_ALCHEMY
-	select PHYLIB
-	select CRC32
-
-The PHY is attached at platform probe time through
-au1000_probe()->au1000_mii_probe()->phy_connect(). If smsc.ko is not loaded
-by then, phy_attach_direct() falls back to genphy without any warning:
-
-drivers/net/phy/phy_device.c:phy_attach_direct() {
-    ...
-	if (!d->driver) {
-		if (phydev->is_c45)
-			d->driver = &genphy_c45_driver.mdiodrv.driver;
-		else
-			d->driver = &genphy_driver.mdiodrv.driver;
-    ...
-}
-
-genphy_resume() returns as soon as BMCR_PDOWN is cleared. Loading smsc.ko
-later does not rebind the PHY, so the reopen hang can still happen. One way
-to hit this is MIPS_AU1X00_ENET=y with SMSC_PHY=m and no initramfs that
-loads smsc.ko first.
-
-The in-tree defconfigs do not match the setup used for validation:
-
-- arch/mips/configs/gpr_defconfig sets CONFIG_MIPS_AU1X00_ENET=y and
-  CONFIG_SMSC_PHY=m. I have not checked whether the GPR board uses this
-  PHY.
-- arch/mips/configs/mtx1_defconfig sets CONFIG_SMSC_PHY=m and does not
-  enable MIPS_AU1X00_ENET at all.
-
-The commit message does document the CONFIG_SMSC_PHY=y requirement. Could
-the configuration enforce it as well? Possible options:
-
-- add "imply SMSC_PHY" to MIPS_AU1X00_ENET
-- add "select SMSC_PHY if MIPS_MTX1" to MIPS_AU1X00_ENET
-- update mtx1_defconfig to build both the MAC and SMSC_PHY in
-
->  static struct phy_driver smsc_phy_driver[] = {
->  {
-> +	/* LSI/SEEQ OUI 00:a0:7d, model 4; shared with L80227. */
-> +	.phy_id		= 0x0016f840,
-> +	.phy_id_mask	= 0xfffffff0,
-> +	.name		= "SMSC LAN83C183",
-
-[Severity: Low]
-This isn't a bug, but since this ID also matches the LSI L80227, should
-the driver name and the SMSC_PHY help text mention it?
-
-As written, an L80227 shows up as "SMSC LAN83C183" in phylib attach
-messages and in sysfs.
-
-The help text in drivers/net/phy/Kconfig, under the "SMSC PHYs" prompt,
-now reads:
-
-	  Currently supports the LAN83C183, LAN83C185, LAN8187 and LAN8700 PHYs
-
-So nothing tells someone with an L80227 board that SMSC_PHY now binds
-their PHY and adds the 500 ms power-down recovery delay.
-
-> +
-> +	.get_features	= genphy_read_abilities,
-> +	.suspend	= genphy_suspend,
-> +	.resume		= lan83c183_resume,
-> +	.set_loopback	= genphy_loopback,
-> +}, {
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202224957.3043478-1-f.fainelli%40gmail.com
+The two Low comments are right; I'll fix them if there is a v11.
