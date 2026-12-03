@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258528;
-	b=tuw3zc1i3O4Dez9G1yBfFm6jFEFxw89ZAFCH0Tv5Q9rQzYuVmCg2ei1SI+zv0G/OmPuN
-	 KsYHOOwJnNcOwLFy5+o3u6FZLgwaCpjZSgoUQz0ajmI4h0DnCUnZUJBSJ8MZOJuX8fzwI
-	 Tc5gUygXKQkJhtn4ODaiejxL6xCpEtdORqmfiZ4yEpiVIRKXWgCX6xdAkf7IPkuXJbzzm
-	 w30wUZzcUKADGC0VvkhAFYFuLJxM/c2ttMOipk+GgqLNuz9TZNlsaUrGqm18UnvoojW6p
-	 9Eef+O3pdR3EeqkdCTTV7IjqNsS2HJ4OfaJIpYFtugCkKofbTOOuoJoLeME8wLj2p3Q==
+	t=1796258545;
+	b=mZ7loStPLS5iQtszg9GEy9I8JkruMptYq5CJf7ePhZR3pF3HbYdG9F9tAif3HFDMdmPo
+	 LW5Cmgy1YEZvTxVB6Mh8cUdod7GO3+WoxlZBoEgArG9Vt/R96MKO97uletIhmIPSWG852
+	 eehtXahmcrEnCdt1wvOACOD4XOO2q/riFTVCq05v3E8st10V9SMDKC6mj9Q0pgTnI2H0j
+	 1+XT7lWXIptuN3eOtl4HzgmWeylZiG7z2ma1n+YEWWCw0xbeF6xcAKvtV8apP40AYFe8r
+	 NhaI6adPvlc3WnUuJNnrGOEPcdO+KUVadNyWay2XqDWQ+iI5ThdF4UYLZQCBlGXB2IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258528;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=/qmCAjiveNM0xR6VPCP4+xucN22RkJ+znf32Ix2ot2s=;
-	b=IyM43CPm8qUCIXBB471aDYp9QDRtCJFd7/6U+OWMr6TGlRhi0st3HnRk6LY5YCtCzQ2a
-	 kyN4dWpDB48BAk7mTSmxDqzK24PeOioOlqp16r40Jc8FvXuajlZ2o8JgKYr8s4OSyru2a
-	 iLd0UDpDQrc8EKqA5JIbmRyrLoPMAVFHmOj67AeQYKeiFqykqfX8VC3JsTokeq7HjKWcn
-	 X6fHfWd+f+1OGsIwoLEF19BdowQA+AbFp3Tic47ME+5xsuUNwADbNI2cIzndRzVxnxnl5
-	 vd+JJ/nnIvz+h89hoqxAJb9iyIs5oeb+dwllAevKvAeqlRRKkfc+H8Rc/Drqd5L5xjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258545;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CazVnwECzwVpGvkgz80aWWO1Mqcq8sclZ0qgGo2b7q4=;
+	b=jNxlZr4dMt+wZdTPirRxwhqQhphMPM6qbwgcDX2kGZ/ZTdTJRRblqOtr6oYlK+wD6jWe
+	 4b1xzcWUFUA5iF3iUVSL5DgGU633Pr0K+e+ON/ex/oYn8pvHD8RcYFjhUObxP/GrTKYLJ
+	 ed/iA8aD721UWyMciJ8qnZgkXt6yQN9taqC6lacuaCQqw93VnWwVFJfwaa7cHKW3V26Sf
+	 WERK1xy83PNwslHn8CdOgM0Bg+0E/Owp4BkVb3AJ/zMXvfwx5WQBs1U24XXiH7D1h3s02
+	 6JldPyOJ0RZOj7kJ4uv0ypLonFkq7jxCd1vML28Vjq2t4NthY85TSstqKBcrMjv33PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=zWvmmtkN;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=u0Ug2KgY;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C56C5606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 00:42:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C56C5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3YGmCoS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688B7606A322;
+	Thu,  3 Dec 2026 00:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=zWvmmtkN;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=u0Ug2KgY
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B30fVNM031085;
-	Thu, 3 Dec 2026 01:41:36 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 92E251228CF;
-	Thu,  3 Dec 2026 01:41:26 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1796258487; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/qmCAjiveNM0xR6VPCP4+xucN22RkJ+znf32Ix2ot2s=;
-	b=zWvmmtkNtv+U/C62nnUH6Jq91xLO2iyOyiH3c6JpFTpmFtUQy4h0qnFiuCjcKXFNx2dI7s
-	nhJ2V9LSgNg5W1CQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1796258487; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/qmCAjiveNM0xR6VPCP4+xucN22RkJ+znf32Ix2ot2s=;
-	b=u0Ug2KgYbivnMyIzH9q1kw1uLOtoabf25F/imNzKKIq2CU4U3du6u3acO3GPBMQBHZ/oMV
-	U1IzyOHoV4LaTA9SVEj0hWEvqMXdnZBAGkVoVpjnb0TrYhswXmeyouXRRmCzmXp5nXUfBN
-	1CusCrSnyE0eXTY6FJ8PxemoxwchmpuRfZXaNM8W5dbe4yArNfiy51xP1NNgbzPk71rcQc
-	uP+IZithsL3w/aze34CjgH9OODTfI7E8V6lOvFQ/ntk8ryBhW+bdueDHzFHEq3P2cUaZgj
-	qy1X3v4P0Yje80U4ETzaBtmXkhRTa5QCRJ6J9vq3R0Q3uL7JkbKesnwytUk0sA==
-Date: Thu, 3 Dec 2026 01:41:26 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>,
-        Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
-        Simon Horman <horms@kernel.org>, Hangbin Liu
- <hangbin.liu@linux.dev>,
-        Gabriel Goller <g.goller@proxmox.com>,
-        David Ahern
- <dsahern@kernel.org>,
-        Julien Massonneau <julien.massonneau@6wind.com>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer
- <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net v2] seg6: check segments_left in the pulled SRH to
- fix an out-of-bounds read
-Message-Id: <20261203014126.17042fd20e0f45d66c7626da@uniroma2.it>
-In-Reply-To: <20261202063404.6809-1-juanagusnicco@gmail.com>
-References: <20261202063404.6809-1-juanagusnicco@gmail.com>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3YGmCoS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652641F00893;
+	Thu,  3 Dec 2026 00:42:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796258545;
+	bh=CazVnwECzwVpGvkgz80aWWO1Mqcq8sclZ0qgGo2b7q4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=j3YGmCoSZv806Ca/c4+xkJN3SDCuhb98pdwdzoUNJSWMOXYvJD4FArLMm4Yy1AWur
+	 qphbfibM2yLR9up6h1Rjn3Z+DQJa8JeoRspUe4CqkIXN8JbUfZKGuH31w7MlNg9teF
+	 AiMHYwHmiROZQYzLTcf9CjDBeHh3XtLKzXmjAfV9duYfEeSlkSJRo8oseifTHvxaXH
+	 xy03R5OGbXrVDkDNrTTiytbny9dsNPDmSEpoeUbYbfw6KcfHcG4wvI6jS4Ida86Xz1
+	 GjE1Skw+PZZNhEf/IfmLQje48RRSmG9wzoIos3NJS43EKvH+HigSeahEOMIY5sH6NW
+	 XHXqVZHeCdEXQ==
+Subject:
+ Re: [PATCH net 1/4] ionic: fix devcmds racing the BAR unmap on PCI reset
+From: netdev-bot+sashiko@kernel.org
+To: nikhil.rao@amd.com
+Cc: brett.creeley@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ richardcochran@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, eric.joyner@amd.com, abhijit.gangurde@amd.com,
+ allen.hubbe@amd.com
+Date: Thu, 03 Dec 2026 00:42:23 +0000
+Message-ID: <179625854395.3146.17197499909139989325@kernel.org>
+In-Reply-To: <20261202-b4-pr60-v1-1-b1f6706e065b@amd.com>
+References: <20261202-b4-pr60-v1-1-b1f6706e065b@amd.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -92,89 +64,73 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
 
-On Wed, 2 Dec 2026 01:34:04 -0500
-Juan Agustin Niccolini <juanagusnicco@gmail.com> wrote:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-> get_and_validate_srh() relies on ipv6_find_hdr() and IP6_FH_F_SKIP_RH
-> to ignore a routing header whose segments_left is 0. ipv6_find_hdr()
-> reads the field where the packet data is, which can be a page
-> fragment. seg6_get_srh() then pulls the header into the linear area,
-> and nothing checks the field in that copy.
->
-> A sender that can still write to the fragment, as with an AF_PACKET TX
-> ring, can change the field from 1 to 0 between the two reads.
-> advance_nextseg() then decrements it to 255 and copies
-> srh->segments[255] into the IPv6 destination address, an out-of-bounds
-> read 4088 bytes past the start of the SRH:
->
->   BUG: KASAN: slab-out-of-bounds in advance_nextseg+0x2a7/0x2b0
->   Read of size 16 at addr ff110000128e9030 by task seg6_sl_race/289
->
-> An unprivileged user can trigger this from a user and network
-> namespace, with a seg6local End route and a TX ring on loopback. The
-> 16 bytes are returned in the ICMPv6 error sent for the new destination
-> address: a kernel heap memory disclosure.
->
-> get_and_validate_srh() used to check the pulled header. Commit
-> fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to
-> 0") replaced that check with the lookup flag.
->
-> Fix this by checking segments_left in the pulled header again. The
-> other SRH fields are already validated there, by seg6_validate_srh().
-> A header that the lookup skips is still skipped, so a packet with a
-> second SRH is handled as before.
->
-> Fixes: fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to 0")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-> ---
-> v2:
-> - add a comment above the check (Gabriel Goller)
-> - say that the other SRH fields are validated in the pulled header
->   (question from Hangbin Liu)
-> - add Gabriel's Reviewed-by tag
-> v1: https://lore.kernel.org/netdev/20261130031647.45247-1-juanagusnicco@gmail.com/
->
-> Reproducer: github.com/AgusNicco/seg6local-oob-read/blob/main/seg6_sl_race.c
->
-> The code is unchanged since v1, which was tested on mainline
-> f4585067150b (same seg6_local.c as net) with KASAN: the reproducer gets
-> the report above on 100 of 100 runs as an unprivileged user, and on
-> none of 20 with the patch, with about 300,000 frames sent in each of
-> those runs. The repository above also has the full KASAN report.
->
->  net/ipv6/seg6_local.c | 7 +++++++
->  1 file changed, 7 insertions(+)
->
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index 82207da08dfd..27157a4456b5 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-> @@ -235,6 +235,13 @@ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
->  	if (!srh)
->  		return NULL;
->
-> +	/* IP6_FH_F_SKIP_RH makes ipv6_find_hdr() check segments_left in place,
-> +	 * possibly in a page fragment that the sender can still write to.
-> +	 * Check it again now that the SRH is in the linear area.
-> +	 */
-> +	if (srh->segments_left == 0)
-> +		return NULL;
-> +
->  #ifdef CONFIG_IPV6_SEG6_HMAC
->  	if (!seg6_hmac_validate_skb(skb, srh))
->  		return NULL;
-> --
-> 2.53.0
+Low priority / nit picks for your consideration:
 
-Thanks,
-Andrea
+- [Low] The patch makes `ionic->dev_cmd_lock` protect the lifetime of the
+  `idev.dev_cmd_regs` pointer, but the lock's comment in `struct ionic`…
 
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+--
+
+ionic: fix devcmds racing the BAR unmap on PCI reset
+
+This patch makes dev_cmd_lock protect idev.dev_cmd_regs. ionic_clear_pci()
+now clears the pointer under the lock before BAR0 is unmapped.
+ionic_get_regs() and ionic_firmware_update() now check the pointer for
+NULL while holding the lock, and ionic_vf_start() now takes the lock
+around its devcmd.
+
+Closes: https://lore.kernel.org/netdev/179539559673.3135.12079878343644861835@kernel.org/
+
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
+> index ddc2f9770df45..49941fc6bbc41 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
+> @@ -219,7 +219,9 @@ static void ionic_clear_pci(struct ionic *ionic)
+>  {
+>  	if (ionic->num_bars) {
+>  		ionic->idev.dev_info_regs = NULL;
+> +		mutex_lock(&ionic->dev_cmd_lock);
+>  		ionic->idev.dev_cmd_regs = NULL;
+> +		mutex_unlock(&ionic->dev_cmd_lock);
+
+[Severity: Low]
+This isn't a bug, but should the comment on dev_cmd_lock in struct ionic
+(drivers/net/ethernet/pensando/ionic/ionic.h) be updated too? It still
+says only:
+
+	struct mutex dev_cmd_lock;	/* lock for dev_cmd operations */
+
+After this patch, three places rely on the lock to keep
+idev.dev_cmd_regs alive. This teardown in ionic_clear_pci() needs it, and
+so do the new NULL checks in ionic_get_regs() and in the per-chunk loop
+of ionic_firmware_update(). The code doesn't say anywhere that a reader
+must hold dev_cmd_lock from the NULL check through the MMIO access.
+
+The comment is still unchanged at the end of the series. The sibling
+patch "ionic: fix PHC reads racing the BAR unmap on PCI reset" does
+document its matching rule:
+
+	spinlock_t lock; /* lock for state_page, cc, tc and idev.hwstamp_regs */
+
+Could dev_cmd_lock get a similar note, for example "lock for dev_cmd
+operations and idev.dev_cmd_regs"?
+
+One site still uses the pointer without the lock.
+ionic_lif_queue_identify() computes &idev->dev_cmd_regs->data outside
+the lock. Its only caller chain is ionic_probe()->ionic_lif_alloc(), and
+the commit message excludes probe-time identify on purpose. That
+exception is only in the commit message, though, and not in the code.
+
+>  		ionic->idev.intr_status = NULL;
+>  		ionic->idev.intr_ctrl = NULL;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-b4-pr60-v1-0-b1f6706e065b%40amd.com
