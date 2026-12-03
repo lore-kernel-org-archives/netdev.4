@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294368;
-	b=nnbf8Pb5N+dd4/zLGTdYF8rOhyREyx5owC5IFlhi+yGVlOb1YcOlLDqSz2CPlxgWG93k
-	 gvHDOYdSAaWml3TWKC6HVVbF6kz+ggWPMAE2SA+sFp5Ugmzw0VrQxs4n0c9qMVc4X7X43
-	 IvERdSjZPeYDAa3hJYdsToAlJC6yv3IOKjsnGJdHhON1YQPVGTgOeCLI+sNA5hHsNUWyc
-	 Jiu7hi9I9jvwDLPSPUSNerajk7nRIAJu15gji/fJttYLhthi8sbjxhgKscR91J4WMECKa
-	 BS0sH7AXcdJXREtRPxc5jS7rXN3owZ6NNnSQyF0L6NKjPPkhjyiE8m6A8QUsQEny+/w==
+	t=1796294555;
+	b=zTYKCAjnSyLeNqaRkzsC4KA9avIkFUTyvgg31t3uILl5M3lEDPxEvbrHUVF/iaK3UxAY
+	 7/HmuBSqRdwdStpz2MJkmTWN4maX6XZHI9Ec0nnrleb8+op7ebxp+OMx0x4Zun9fyyGBr
+	 tNzF9Tu09k4ROrHpjmw6Y2TcUqajforuTdRc3QbuPKnOdqD0LQJabZU3FDjWF96BANPDg
+	 rqdcghid20rxaVLbMB4mNQvO2phc1Oj9MOwangxjYEuyq6RzFV9xYYS+bfRDTFHahhWOQ
+	 ShTg1jzDeQ8fPtZ2qnTe1R7sKAazx6H2oCxXABGoKoeD10Hb8aT3iYnB1yAwvc0xsYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294368;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sGX/Hd8d3LwtTlqtyTuwnBicFeuFZSlfPuATDQO/6GM=;
-	b=oXy1woWBbmuvNUfLnwaDWdIfIUJZneodRRlNDAK3b8O/I9KzPZZyrnFIxpM5ehap0tmw
-	 /WjiJECQF0/9m7L+uxfILriBBXMyTJIH6ZHVAHdgVpmLR8YeOSeZ8EKyXovC3zNF13zay
-	 URiNyhYVIFSfYSu4MDNQJbolB8dEBP0Sryi69vXuYe7svrZel7JRM4OWI8ZyKrL+vkFcK
-	 2TZTevm2ciGjcgSWIy3MsDUoPWUF1oy196tF6rufbzXCtm1mAHjeulOngjFIAaVPCQPfd
-	 EhodHTelCYpNnL/Bm7ZcGeJMpjnuO5wBABhhWG/nRQbNA8sTDDq24vylcy1u+CU4pGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294555;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
+	b=nEXssiosoWdzbLTQlFkJyfN1jaIahCfhm48kYAKS9qrdo0vQijLUZL+w/bKQqbUNEipU
+	 Ac4wGkWw2zc3tfAdR18SoPx8m/PKQwGxWQhCCKqUL6toyDkYFGld5VuiHZLWIfA6Ud1rC
+	 BVs/1qMnqm7pSnUwofUjavN/2aPgb56ysHDa8R7E3wn5exv4kpYe/EwOxsLnQUCX/2hQo
+	 BIMjbIZQ3Ray00twhWFQek49XBwXx5xh4NrvEjz9OqdFOK2fOLo6ww0w7cFELIVisqm/P
+	 SMOO4MuBFB8A8aM0tRdKb3er4uMZUy60MPGX0f1T9N4O0mABqYIWPmYfMsBmgDmZniQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ekj7iJNb;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD76606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 10:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD76606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89340606A322;
+	Thu,  3 Dec 2026 10:42:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ekj7iJNb
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b59dfe466bso7850944c88.1
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 02:39:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796294368; x=1796899168; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sGX/Hd8d3LwtTlqtyTuwnBicFeuFZSlfPuATDQO/6GM=;
-        b=Ekj7iJNbvK84mH+/+CrzQG+cYUWLCW7TnALNlwtte2VNCp3oGbJFN/+JPDehRVUDnk
-         p1LMnC90OLS9fzJ9fLlVFB1wZyum8DllInjO1OWQh8668Yrd0KKHNiMamuZFq7vMtiZ5
-         +bc7zq5FRTAGJGvJFq1i9jEOXKaHEXK4bUAfuBs3e+BQLzGPUPVTXXGqm0NicwzUZmXt
-         KPteq7A11QXKZYSAZJ9BoKhkFjnC0ZmjcxDrPZazv/YGcrkFaYtC3g518WnQvWzI1kOF
-         SzqNOhrybfl0sp0iAGjamr99HhVYqcNEEoXmMA+EtDKLE70dusk7l8iPbuK+WBgBKxOf
-         6XUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294368; x=1796899168;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sGX/Hd8d3LwtTlqtyTuwnBicFeuFZSlfPuATDQO/6GM=;
-        b=Xb7RxVmZgDVTg73i0b6kDuMbRP6BLkR/IzF6wn3Hz3D11n6P3KKEAE39u9RADiEwA6
-         RiesuGnqcrEE0fhUJ9nSAzgu5KqVrFpJNTKrwTagueXKZvUnYWvt53Xuwzbxk920QKbI
-         KjP5Hil/FUl/LUmBQuOaAmEZ7ikQZmy9pJrHh6kvWSejlnc6b268ZkYsZsKWVAWTXQ/M
-         b+eYsaLML5CLBg9hhuX+VlSBQZClSWfGE69hiyVhFHJWbM/tn7hw3WY5s+WOnC7Ef9oz
-         UUYo6JrEU+HmX/xlViaPpnNCelG4I940P31m0X/t7M9C90CLEMxXWxJJHG7hg9L2fG7h
-         Pnfw==
-X-Forwarded-Encrypted: i=1; AL+hErGHPgbZraoAovsDATww9DVtxIrsVoqLnmM/OA9NmMH1EeZCpd3tF7GernALbTghE+SsaVVw5hU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+fdnBHqnt4+qAtxOF03gqO4+C6gJgtsiBQD6boLmlrv8DKjRdk
-	B4lkiQEc6WY1RKErPlmu6Ugdeesk1Oe8pmBBg2n3r72nm4+hYz0UTeSW
-X-Gm-Gg: AZFdTZc/CLw96V1cWjS1S5exTkGB1B21FEmx19Fc07/9Lf/aAaCLUKmFOzvHhtv5oJH
-	T9oUGmqkX8+lZZiibtCRnnzeBjbG9MU7JN94rth0lKCor+k0+iAfUB+VZFJenQu6xErFFeKBkxt
-	CYQcF9AhU3UlgTOBMjkjlxjpvsySgn9GfhzznKilzykTXj8Cf0G1Bj6hUdgnyQpM6crKCoRll0S
-	QCvAIwg3EtLG0enYxiJy9N84yK+sB7k6+wwYnvWsLp5nhYKRxCFJW5mnvfSdDSRaDMrfDWgEikS
-	xLfLsBWQjRUZAFg22ZuvRwmjA4NNSP0T4L6Sfd2VzdeJSwUziPqWDsfY1431P8oGmcfdJO86ZCL
-	4PGMOW4w8FLUW5uC7Q7vrwKgFWmEanGOxCgozEAAHXr6sI0SqaH0HnGaTJ7qeo0n1u6gTuQwNl+
-	nFFMgsZvSaDyuqkudkj0QY30EsM9gwfjHykLCAbrk+CM/ZYhnDpfEuG/awiXSg4lg7X8bNDDs8d
-	UB01OH8qi6XqQ0M2LCBuDHG0jMhIghjRqYyJcRE1q7p44JEI0S6AkRJM2/bSJO76u3gtl1XDKdm
-	fe1topexbJtj/7IZZMV4F9eR5VmGZBRX1pJ9/biM7S6Ev6+IDAGeJs3hxYDT
-X-Received: by 2002:a05:7300:8807:b0:369:5583:bf4c with SMTP id 5a478bee46e88-3856ff5bb62mr43820843eec.28.1796294367528;
-        Thu, 03 Dec 2026 02:39:27 -0800 (PST)
-Received: from G7XWH7K1F3 ([2408:8256:2e80:7371:687b:b783:c5bf:916b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567daaf70sm127139101eec.28.2026.12.03.02.39.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 02:39:27 -0800 (PST)
-From: Zhao Li <enderaoelyther@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Eric Woudstra <ericwouds@gmail.com>,
-	=?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>,
-	"Lucien . Jheng" <lucienzx159@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Zhao Li <enderaoelyther@gmail.com>
-Subject: [PATCH net-next v3] net: phy: air_en8811h: check PBUS register read errors
-Date: Thu,  3 Dec 2026 18:37:40 +0800
-Message-ID: <20261203103740.6548-1-enderaoelyther@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFYys1lv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD85F1F000C1;
+	Thu,  3 Dec 2026 10:42:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796294555;
+	bh=8YxNOCOjnFnnq4HYqVczGV6AmZknJSuhzXQV0RF5fwk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=eFYys1lvAVoWQh0DNcC41VnMEUXND3T2A0/7nC4ezi3qPBGieW8PK10wikaLkbo14
+	 +sLbndsZz8dJlu0SpxbLnG8/k+IHMqjuzoU1QcYTSKIjsoXtZYIKdKrrTzToLw1/Lh
+	 Au40shBsYtOZyvetI4Iyg3fstPjXOMZtTB5EW1zS46HvpDb8uqVDFAVSyH+c52BkEj
+	 cviMvUTQt/z/+KtoFI1x2sjfXWeQ3WAmW2XXjueprzetGB/zzUlhZb2DLg6T2PBama
+	 bF8cN8BJYKfzGxrl0zZ1tL2rsm0HY99sgVc1TkmirQKX/Qpa2pw+pqWM+AKZxDCLgc
+	 fNZJFGd90yYxA==
+Message-ID: <ec7fb901-625d-41b2-a80c-94e733d4e739@kernel.org>
+Date: Thu, 3 Dec 2026 11:42:20 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -104,137 +51,136 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
+Content-Language: fr
+To: Todd Bert Freed <toddfreed@meta.com>,
+ Alexandre Cassen <acassen@corp.free.fr>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
+ Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
+ Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
+ <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
+ Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
+ Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
+ Wei Wang <weiwan@google.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+ Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
+ =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+ Hangbin Liu <hangbin.liu@linux.dev>
+References: <20261124221758.3230929-1-toddfreed@meta.com>
+ <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
+ <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-an8811hb_check_crc() ignores the return value of its PBUS reads. When
-the status read fails, the loop tests a stale or uninitialized
-pbus_value and can stop waiting before the check has finished. When the
-result read fails, the PASS or FAIL message tests the status value.
+Hi Todd, Alexandre,
 
-en8811h_print_fw_version() also ignores a failed read, which leaves
-priv->firmware_version at 0 on the first firmware load, or when the
-bootloader's running firmware is kept. en8811h_read_status() then
-handles it as firmware older than 24011202 and guesses the link
-partner's 2.5GBASE-T ability from the link speed.
+On 02/12/2026 20:34, Todd Bert Freed wrote:
+>> FYI, this series is conflicting with the one from Alexandre:
+>>
+>> https://lore.kernel.org/netdev/20261122213200.3207385-1-acassen@corp.free.fr/
+>>
+>> Especially in include/uapi/linux/pkt_cls.h.
+>>
+>> It would be good if you could sync to avoid such conflicts: for the
+>> moment, the CI cannot validate both series at the same time. The same
+>> conflict is visible in the IPRoute2 patches.
+> 
+> Thanks for the heads-up. I've applied both, and the two series are
+> compatible, and can be applied in either order. All of the conflicts
+> are additive.
+> 
+> Is there some kind of change I can make, that allows both to be
+> exercised in CI? I don't think so, but please let me know if so.
 
-Return the error from each of these reads. A failed version read now
-fails the firmware load or the probe, as the other PBUS errors there
-do.
+Thank you for having checked. The conflict I had was with Alexandre's
+patch 6/11 and your patch 7/12:
 
-Found by an AI code review agent; not triggered. Compile-tested with W=1.
+ https://lore.kernel.org/20261122213200.3207385-7-acassen@corp.free.fr
+ https://lore.kernel.org/20261124221758.3230929-8-toddfreed@meta.com
 
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
----
-v3:
-  - move the comment above the phydev_dbg() it describes, as agreed on the
-    v2 thread
-v2: https://lore.kernel.org/netdev/20261120062001.38233-1-enderaoelyther@gmail.com/
-  - retarget to net-next, drop the Fixes: and Cc: stable tags (Andrew Lunn)
-  - also check the version read in en8811h_use_running_fw(), added in
-    net-next by 89f0fb60afdb
-v1: https://lore.kernel.org/netdev/20261118182436.32455-1-enderaoelyther@gmail.com/
+You both adds entries in tcmsg in tc.yaml (which also caused conflicts
+in pkt_cls.h, visible on IPRoute2 side).
 
-No new W=1, sparse or smatch warnings.
+I understand it is not conflicting in a way that series are not
+compatible, but we still need to respect a certain order for the enum :)
 
- drivers/net/phy/air_en8811h.c | 45 +++++++++++++++++++++++++----------
- 1 file changed, 32 insertions(+), 13 deletions(-)
+How do you want to solve that? I guess you both don't want to wait and
+are closed to the end? :)
 
-diff --git a/drivers/net/phy/air_en8811h.c b/drivers/net/phy/air_en8811h.c
-index ef20b41ed5cb..01a8ce85acb9 100644
---- a/drivers/net/phy/air_en8811h.c
-+++ b/drivers/net/phy/air_en8811h.c
-@@ -378,18 +378,26 @@ static int an8811hb_check_crc(struct phy_device *phydev, u32 set1,
- 					  AN8811HB_CRC_RD_EN);
- 	if (ret < 0)
- 		return ret;
--	air_phy_buckpbus_reg_read(phydev, set1, &pbus_value);
-+	ret = air_phy_buckpbus_reg_read(phydev, set1, &pbus_value);
-+	if (ret < 0)
-+		return ret;
- 
- 	do {
- 		msleep(300);
--		air_phy_buckpbus_reg_read(phydev, mon2, &pbus_value);
-+		ret = air_phy_buckpbus_reg_read(phydev, mon2, &pbus_value);
-+		if (ret < 0)
-+			return ret;
- 
--		/* We do not know what errors this check is supposed
--		 * catch or what to do about a failure. So print the
--		 * result and continue like the vendor driver does.
--		 */
- 		if (pbus_value & AN8811HB_CRC_ST) {
--			air_phy_buckpbus_reg_read(phydev, mon3, &pbus_value);
-+			ret = air_phy_buckpbus_reg_read(phydev, mon3,
-+							&pbus_value);
-+			if (ret < 0)
-+				return ret;
-+
-+			/* We do not know what errors this check is supposed
-+			 * catch or what to do about a failure. So print the
-+			 * result and continue like the vendor driver does.
-+			 */
- 			phydev_dbg(phydev, "CRC Check %s!\n",
- 				   pbus_value & AN8811HB_CRC_CHECK_PASS ?
- 					"PASS" : "FAIL");
-@@ -403,14 +411,20 @@ static int an8811hb_check_crc(struct phy_device *phydev, u32 set1,
- 	return -ENODEV;
- }
- 
--static void en8811h_print_fw_version(struct phy_device *phydev)
-+static int en8811h_print_fw_version(struct phy_device *phydev)
- {
- 	struct en8811h_priv *priv = phydev->priv;
-+	int ret;
-+
-+	ret = air_phy_buckpbus_reg_read(phydev, EN8811H_FW_VERSION,
-+					&priv->firmware_version);
-+	if (ret < 0)
-+		return ret;
- 
--	air_phy_buckpbus_reg_read(phydev, EN8811H_FW_VERSION,
--				  &priv->firmware_version);
- 	phydev_info(phydev, "MD32 firmware version: %08x\n",
- 		    priv->firmware_version);
-+
-+	return 0;
- }
- 
- static int an8811hb_load_file(struct phy_device *phydev, const char *name,
-@@ -527,7 +541,10 @@ static int en8811h_use_running_fw(struct phy_device *phydev, int err)
- 	if (status != EN8811H_PHY_READY)
- 		return err;
- 
--	en8811h_print_fw_version(phydev);
-+	status = en8811h_print_fw_version(phydev);
-+	if (status < 0)
-+		return status;
-+
- 	return 1;
- }
- 
-@@ -575,7 +592,7 @@ static int en8811h_load_firmware(struct phy_device *phydev)
- 	if (ret < 0)
- 		goto en8811h_load_firmware_out;
- 
--	en8811h_print_fw_version(phydev);
-+	ret = en8811h_print_fw_version(phydev);
- 
- en8811h_load_firmware_out:
- 	release_firmware(fw2);
-@@ -1179,7 +1196,9 @@ static int an8811hb_probe(struct phy_device *phydev)
- 		goto err_dev_create;
- 	}
- 
--	en8811h_print_fw_version(phydev);
-+	ret = en8811h_print_fw_version(phydev);
-+	if (ret < 0)
-+		goto err_dev_create;
- 
- 	/* mcu has just restarted after firmware load */
- 	priv->mcu_needs_restart = false;
+Would it be OK if one sends a new version, and max a week later (or
+earlier if a new version is required -> use pw-bot), the other one sends
+his? That means I will have to update IPRoute2 each time, but that's OK
+if you ping me on time.
 
-base-commit: eb6d6c80d35449c27471b1874f13066c09a8964d
--- 
-2.56.1
+>> Before sending a new version, please ping me to know what to put in
+>> place there.
+> 
+> Will do. There will be a v4 of this series in the next couple of days.
 
+Thanks! But in this case, let's already drop this series from PW to
+reduce the netdev maintainers queue:
+
+pw-bot: cr
+
+Cheers,
+Matt
