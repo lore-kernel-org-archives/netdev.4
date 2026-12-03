@@ -1,60 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317384;
-	b=SXN/cPZb2zQpedy4KZ5TPH2NnaCCW+9CLY9fzC1agE+WVkbWHIg5aG93ETny4fOwpOvo
-	 N5W0dhi+gBjOzpTSCYTuB33DT5U4yJTpPkGrNDywgyuEMEdoyiO2qdN5+VgvitSaMp2SV
-	 mvwypjTPLVTphE9lkwu/+D0T2I6yh7C4wRO3DkySBSQqjNaOcfsBWS0MXWYA7d3u3kBuv
-	 iA1UmuAsBaIMkJp23VrhETeVKyLs1hkdLozRq7h6kpRiR+Upe9t/6PDQPmhJw/oy0ZXe/
-	 1/bPlh3VJONai3+Wzx0i5yQCq+5hk977wZ7Lu+6srHAJKmGPYKOerMnPJGHXK5cmAAQ==
+	t=1796317419;
+	b=EsGH0X+7p53+MF5utPonnEDs1jv9WabUZX/etF5pantyt2OkGrXqL4CWi+GaomZubjby
+	 owvOGG6CA8mjjGB5VgIotyv8TDwsFFLZBpvun2LaB7l/iT633rQM1eLcKA/K9Z6QJ/t9K
+	 7Jd6/Mi/MM6ZqA9ocjlFexWOFXDxJDJoFC93LNDxtF40CL7/bdjJbH/foc37ei8nJArcz
+	 x0MgzzKyAPKEozvSpPIj9Th+ybNYX4ryFk9jUQkpXaR+J1yaUwYzhS37eXKUzog6m6b1X
+	 op2FF+UBQ5BxhAlpuziYdWo+hPKUD5ZpRM10wsxMWFEjockxFThVtpnkCxf80SRffHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317384;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fNJeRWzi0Z6A142pK95m9+ue1eIBc+YFpsJrcAUAT6Y=;
-	b=JeVb9IecPUB6VN1R7LSkriaHCusHpGg4gkbtvRjkSlkNK8SJ/DRxNeUEhw8i23Slz1fW
-	 e04NRL0oGiwUCHkBIU3atUmOj49oX2bzGE0lQq/tt/cTOYzKYuizFaDOoD7/TfE8zPO5M
-	 oMoeBmcqA/sQqD+iEMGyz3bHbEbtYBYDLPY9ekO5QjUpmC7j6P+BRQUeuZ+tqx1Xn3x1H
-	 gxwcgPyTepn5g+m8+8vzmnK1P+LLpJizdkedUwKyTpBdGiWFhkGf2Ga/8ywqyiFufCGBT
-	 EpxrlYjlN66lGjeFb69OOkFJWuLGl0lMW1spwHC73TmQg3HjlSxLsr53W62HQnqvT6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317419;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:
+	 References:From:Content-Language:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SW9CnKEt2ZPqlnopnNJipcKxzIFwCW4hiE0Ltib1NIE=;
+	b=oC8TfMcuQmp0PV/D1KIhDz3DEf8ydWrYU7/5wIKa+qY9IwK9sWH52sd9u1M46eRQ18Iz
+	 5ULzsop0Q3Nm0wLXHoBKkZntz6Zu2KGf1W60shFiuSsjrbC3/TiSwH40VKM2EO8J55URd
+	 fLBPE0w8TEWJQoR9JeD88yr8b6q6U3JEbN5F47ynQ1MXtR+qpw79pX7aSABTzzwXsYqcf
+	 iImx6+zKrGVYDx2pdh9rLNQGAVvCFAIm+XNd/4Y/DCeJVeysnp187+90obyGnau3xK18L
+	 B1EhHYX0c/heqPYQeLbt9z4IY9kG8SFFshuAgY8ihLGmpNWW6PkXwWr94Xul6j3UU6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f++ljWEb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=EbqFdVLx;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A343606A333
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 17:03:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA63F606A332
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 17:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA63F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f++ljWEb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56C361F00926;
-	Thu,  3 Dec 2026 17:03:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796317384;
-	bh=fNJeRWzi0Z6A142pK95m9+ue1eIBc+YFpsJrcAUAT6Y=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f++ljWEbU98zBHZGluCV5onm61xQbw+aUpuYG4H9IhZfI3O1sqyDNljAHLdHC18OV
-	 bhWKXwPKWzEu9il2PhrBp62RzJ4kqNEri2xlYO8NKa5TdKtpYwWN9FamP5Hk+Gs+QE
-	 EzXNsIQneNLRsz3vYFA7GMrjSjeBH5lYYjUq/utArWxr0p7dfMAdszLgb5yOPxlmBO
-	 nRIimpgSu0jpVkQoHGCflTQyJYjizPNLXf0lfDf7MJwsvzVYbN5dWj6k6KywCRZh0h
-	 dFZ7M4U5Tx6cKoIKVDQgOk+mhusbLulbTkEqdwyTNu3+s7+bZPOhlwB4rXY6nib8yV
-	 Vn8ak3OOeThZQ==
-Subject:
- Re: [PATCH net] net: hsr: don't take the PRP RCT from host frame payloads
-From: netdev-bot+sashiko@kernel.org
-To: bugs@stellman-greene.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, willemb@google.com, fmaurer@redhat.com,
- luka.gejak@linux.dev, fmancera@suse.de, ssrane_b23@ee.vjti.ac.in,
- xiexinet@gmail.com, netdev@vger.kernel.org
-Date: Thu, 03 Dec 2026 17:03:02 +0000
-Message-ID: <179631738292.3146.356916563895231141@kernel.org>
-In-Reply-To: <20261202165002.49988-1-bugs@stellman-greene.com>
-References: <20261202165002.49988-1-bugs@stellman-greene.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=EbqFdVLx
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48df4f7ccf4so7249f8f.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 09:03:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=6wind.com; s=google; t=1796317417; x=1796922217; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SW9CnKEt2ZPqlnopnNJipcKxzIFwCW4hiE0Ltib1NIE=;
+        b=EbqFdVLx/sZ/MNYXGPqhKsVq3sb2KKm+CWW8LcybHdSA1NfDjzaUlcUaUMpgcvnkJ3
+         v/oP/QcRpLVWvbLgpB66y+5D8qnRfz7NqAduHCe0EpyioHPFynjVR+qqzlXcShsr8+ok
+         789N63HWfCPULGWpivnwX6CJljAwhuY5g8IDIy8XbmblQMJy5a+u3ZmxoDEzFXqfEQ+L
+         bz8RFepvGp6S7ZqNcawhuKgGJTv27uz4vCiPqUoc1G1k4hwncideTFDc8CTi+bOIGTET
+         EAa/83xJtfD9aNGuGC5M7FPz1mtKPCI+Ca//QD7cgtILG3TJs2mdEPRYbM6q/1fDOc6I
+         /ZJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796317417; x=1796922217;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SW9CnKEt2ZPqlnopnNJipcKxzIFwCW4hiE0Ltib1NIE=;
+        b=u671uTYGO3x7vC2+e+JyHeT2oYQuHFnXPARABu50a/W21TTX5qSBCXZJcNGkEEalQj
+         ICdN3P7Nuq3ObmN2nUVegC88WSIVaRfVBR4sv5wIFOYgJgbTMVDrcGEe/NuUmVknJrdJ
+         xa3xl3mYQgsfMHcQ7SbTZSQnpsF2czyc/rFsBg1eBInWh5Il1b160FCYiWQTOie+Vjhp
+         z5M2vDJaCsACu0DO0DiajB6v3i0PXQu/DZAuKiz6gTxLEq5DxP/lgEYQrYQgqLflunIk
+         C7Gc3KunKik7gEWtcbHrH5iGZifef+U21pjS+ZPsl1LXLexAkTSiE/QcYBvuMNvyGOme
+         Bp7Q==
+X-Forwarded-Encrypted: i=1; AL+hErFM8jUhtjrbdyMoODG4EhZ9vCakth8ISWO/5/DD6pSA6iSlMOp7a5dygD7N+QHbwhw02m7l9wo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3SS5DSIx/FgttzQIem/b5QQJoCBxW5LW9+eBOgayfWUgEDsGa
+	EZ4DS7GSGxDV+k6kCXFszkJuRY/55p1xOQQDmChbVu2sOGQe0G1ZarYqSSqXZoZzfuo=
+X-Gm-Gg: AZFdTZcv+96S8eqcXDvkuNMUgjuRF2bsBtAXwr1ShHpD/cucKyFSa8DPoF8sKMEB9BE
+	13atEDLoY0n/M7WG57SsSnB8NYRnmpRqsWrOT2+JGp78zxx87wg/TVKVHbc1ZThp+mwEWM0E6gV
+	6g40XhVaItn56MAbYEw20bbTWTGWui0igtzMu/Uztx0oHelnNDvCi+au2gHd53+DA6N52Ojaym+
+	HlnGsCemmYBsFpNcTiZmf3rMiXRlpMoWdPjaJPp4aS3R6/xAzHb8ElLkSerexmvf5MXkjekpNJ1
+	rfteYElGHW7miVwPE8MF0lVFbFIb32UVJ54FmS0usFhr6++MFiHwH1OdG0yEcBMqocMCSAW1lRB
+	UX+iBnq22YSEG+sgJmcthfLXj6oE/U/WSCsw/Y4zNWOZs7+Qh6q8yztco5feZz8Tw/MS4sJ+NOi
+	XwLq2ekQfMrJd2TZ5P+yr3q8aGRSX2ul8fd1X6SG0yaXSyZ/JLf6KJNvCj1Ru76VE+umgAs1BB1
+	1TJNnWCfyYyOLugtK8nMv7cxFYjxqPzQPB/2XJe6EKXW/7LaD+sK+yiAZn3AK6yzmNMsIZafzes
+	ssKZq3Md6a9UUUKwqxIRAOBmFUVA12mJulr0RN5cA4JsgweVXk7MNK3bD2a37jIf/GdbxtODYQ4
+	7kXfpyQ==
+X-Received: by 2002:a05:6000:3108:b0:4a6:bc53:2479 with SMTP id ffacd0b85a97d-4cfaca49372mr4586804f8f.5.1796317415930;
+        Thu, 03 Dec 2026 09:03:35 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3c0sm259923f8f.11.2026.12.03.09.03.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 09:03:35 -0800 (PST)
+Message-ID: <401a65e5-d994-4869-9b70-0bed9627e289@6wind.com>
+Date: Thu, 3 Dec 2026 18:03:34 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,118 +93,41 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Reply-To: nicolas.dichtel@6wind.com
+Subject: Re: [PATCH net-next] pppoe: make the session ID byte order explicit
+ in procfs
+To: Qingfang Deng <qingfang.deng@linux.dev>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Eric Woudstra <ericwouds@gmail.com>,
+ Asim Viladi Oglu Manizada <manizada@pm.me>, Felix Fietkau <nbd@nbd.name>,
+ netdev@vger.kernel.org
+References: <20261201040014.10868-1-qingfang.deng@linux.dev>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Content-Language: en-US
+Organization: 6WIND
+In-Reply-To: <20261201040014.10868-1-qingfang.deng@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Le 01/12/2026 à 05:00, Qingfang Deng a écrit :> /proc/net/pppoe prints the
+network-order session ID as a native-endian
+> integer. A session ID of 0x1234 therefore appears as 00003412 on
+> little-endian hosts and 00001234 on big-endian hosts.
+> 
+> Explicitly cast the ID to u16 to document this ABI, so a static analysis
+> tool won't trip on it. Converting it to host byte order would change
+> what little-endian userspace reads.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Which tool, and what does it report? If sparse warns on the current code, please
+quote the warning in the commit log. Otherwise this looks like a pure cleanup.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Nit: the cast does not make the byte order explicit, it documents that no
+conversion is done. Something like "pppoe: document the raw session ID in
+procfs" may be more accurate.
 
-- [High] The fix is incomplete.
+Regards,
+Nicolas
 
---
-
-net: hsr: don't take the PRP RCT from host frame payloads
-
-prp_fill_frame_info() checks the end of every frame for a Redundancy
-Control Trailer, including frames sent through the PRP master. This patch
-skips that check for frames received on the master port, so a payload
-that happens to end in RCT-like bytes is no longer treated as an RCT.
-
-> diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-> index 44f6d9c83180a..6cec0d36e9e84 100644
-> --- a/net/hsr/hsr_forward.c
-> +++ b/net/hsr/hsr_forward.c
-> @@ -682,7 +682,8 @@ int prp_fill_frame_info(__be16 proto, struct sk_buff *skb,
->  	/* Supervision frame */
->  	struct prp_rct *rct = skb_get_PRP_rct(skb);
->  
-> -	if (rct &&
-> +	/* Host frames have no RCT yet, even if their payload looks like one. */
-> +	if (rct && frame->port_rcv->type != HSR_PT_MASTER &&
->  	    prp_check_lsdu_size(skb, rct, frame->is_supervision)) {
->  		frame->skb_hsr = NULL;
->  		frame->skb_std = NULL;
-
-[Severity: High]
-Should HSR_PT_INTERLINK also be excluded here?
-
-In PRP RedBox mode, frames arriving on the interlink come from SANs. Like
-host frames, they have no RCT yet. They still go through this check, though.
-
-handle_std_frame() already treats master and interlink the same way, as
-ports whose frames get the local sequence number:
-
-net/hsr/hsr_forward.c:handle_std_frame() {
-    ...
-	if (port->type == HSR_PT_MASTER ||
-	    port->type == HSR_PT_INTERLINK) {
-		/* Sequence nr for the master/interlink node */
-		lockdep_assert_held(&hsr->seqnr_lock);
-		frame->sequence_nr = hsr->sequence_nr;
-		WRITE_ONCE(hsr->sequence_nr, hsr->sequence_nr + 1);
-	}
-}
-
-hsr_handle_frame() also takes seqnr_lock around hsr_forward_skb() only for
-interlink frames, because those frames are supposed to get a locally
-assigned sequence number.
-
-Suppose a SAN on the interlink sends a frame whose last 6 bytes end in
-0x88FB, with the LSDU size field equal to skb->len - 14 (or skb->len - 18
-with a VLAN tag). That frame takes the skb_prp path:
-
-hsr_handle_frame()
-  hsr_forward_skb()
-    fill_frame_info()
-      prp_fill_frame_info()
-        frame->skb_prp = skb;
-        frame->sequence_nr = prp_get_skb_sequence_nr(rct);
-
-The result is the same failure this patch fixes for the master port:
-
-- frame->sequence_nr comes from the SAN's payload.
-- hsr->sequence_nr is not advanced.
-- handle_std_frame() is skipped, so is_from_san stays false.
-
-prp_create_tagged_frame() then writes the LAN ID into the payload bytes in
-place before cloning:
-
-	if (frame->skb_prp) {
-		struct prp_rct *trailer = skb_get_PRP_rct(frame->skb_prp);
-
-		if (trailer) {
-			prp_set_lan_id(trailer, port);
-		...
-		return skb_clone(frame->skb_prp, GFP_ATOMIC);
-
-So the frame goes out on LAN A/B with a changed payload and no real RCT.
-On local delivery, prp_get_untagged_frame() also trims the last 6 payload
-bytes.
-
-The new comment ("Host frames have no RCT yet, even if their payload looks
-like one") seems to apply just as well to SAN frames bridged from the
-interlink. Would a check like the following cover both cases?
-
-	frame->port_rcv->type != HSR_PT_MASTER &&
-	frame->port_rcv->type != HSR_PT_INTERLINK
-
-The commit message also doesn't say why the interlink is left out.
-
-hsr_get_node() in net/hsr/hsr_framereg.c uses the same master-only rule.
-An interlink SAN whose payload looks like an RCT therefore gets recorded
-with san == false:
-
-		rct = skb_get_PRP_rct(skb);
-		if (!rct && rx_port != HSR_PT_MASTER)
-			san = true;
-
-Should that be updated together with this check?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202165002.49988-1-bugs%40stellman-greene.com
