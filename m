@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315902;
-	b=Yem3c/i6gs+dg1+ehq3Oop1WBUBOmhVo9l7qo2vt1Y5pp4D4f2Cy8NhJPjjL2KZcqay4
-	 0HCJmc66nPyV4S8AdTyc0e216EKkm9tbfYrUd5+56noMYvSaOaXeVuRt7mLmZ1tZFr8E7
-	 2i5ptRFyL5uHqyALnQ3m1dH/B8WEUzIW7EaG3td6iAGCAXl93esjU862f6Plsp+PuE1dR
-	 QZX5VP+Lhu3rnpRehz5uLmLn9XFv5z/2sLUXzAua4EUzvi7TFRNesytaE6ZgIbxSvb/tk
-	 w0tLesPILW0brMCZykL0jae9bg51gC2w1+v2K0mcafZc1exnPsCZqpPJRgN9CDMFsLQ==
+	t=1796316044;
+	b=OUp7gzpH73/Zifze37HW28vq+bAajXjPexnW+u+KlhqetNd7U4yoEzoe43Mc8kpb3/tN
+	 t3TsWKXSdiIfpM/pgfiMfbnk/QrOeM2yX989wl2uWSXmCAKlSTppVfOLQozrouCg/U6Md
+	 u/Vr3p8oEqPGNI+5B7Umat1Yqj5Rb6X+rVVvdV+q1RGDDmnPectCUunj4yv7sxd7O4o8v
+	 wixd1sjlCgJOlqFgmujQY/E8JTg15WiCfOM9Td8DchgNy4BtOs8rwmsCCS2qwOvd4zVSF
+	 RdRT6HLeyprPfMwdGwYHBDIKr5BgMOch3djCo6L9P8UIrcV25w5VfTroQJnKu0RR03A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315902;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=e81Z7dJM9PovW/JgZOtPey6iJ1Vu6E9Na9GQejH2wtg=;
-	b=Md9R2hEQTMyaizgqmuEynRRBJx2lbhbc/GANieyun5HgdErp07otd8epnq0jv1rEGUj0
-	 0otWlPpJucaMImqjqUcMsohUxq6Vwx7yx3U+T+JvkF9wTkHJXD98mZTKjZNNp+eXaAmXT
-	 h7j5TOdycC1uPGqi/mYld2dBiJy46Gn4gOlrcYHd7UgGNWFNVbwgwPisEmfGRz6tPt71Q
-	 EofzxLIYPas2Vhu+2K9lIxxYcu9IYoyrQMh1kK1BzSAIWHgBT8vTqtiNS24rdhJiGO+qt
-	 qSM4BVi3Ch7mrYEudexdO61sIIPbPM4KfNYQwg9augNwplYRWexOO9uyAEEDJGh3oRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316044;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=oWrPnRRLvhJCS9rph2zFiKa1U2EBOzSzBn6MwQHBtQU=;
+	b=Qz3ZTn8QQaWTh9Tr2Lvvir6d7Xr950hQou811tMirUA+83Q4HyIEvqG2zDhc6tZffH3+
+	 VQ5jwCg/nFjXRSsLA4cc5hrFZ77WNqBPYqYRJBc98eCAKy7cvPi8tHNHXtFUwih/5c80O
+	 tAqV+6ucCPil88Uz3zFcgGW9awqGUR81DUZKgvjAXNKNWXCIn6XVCh1QgkFdagXfmGc83
+	 ha53Cs6YjUBbufHTXVqC5YtlX0H2CyshxFEV6cyZSAr3RKxx19gemWQS29+aBFKdTh2IH
+	 oDeERtp7AgO/FW4Yq8UD4VoNf1frJC/Gazv8Bn8UhnuFAkYzwYJw7AKrFpcfklHBHOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="KacDOa/0";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=r4TkZZsB;
-	arc=none smtp.remote-ip=125.209.209.18
-Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZV+QxeO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81DA4606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 16:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81DA4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD297606A322;
+	Thu,  3 Dec 2026 16:40:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=KacDOa/0;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=r4TkZZsB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796315894;
-	bh=3nFN4aa9I2NN5SCW9YbGisHFMAjqox1xUad5T9kRaC0=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=KacDOa/06EKtpJyjSA0TFyoMOZk9YX9IHaHeKU1uLJnvMzlICrxB+p1jvZLDdtbQD
-	 YxTlV/jhASQa2x2amE22+3MqS/3sZedBRNKRXyo0S5Ewldz27rWY/9XLCxy8Qw1R90
-	 CIk2gNDoWDIz+yD1M98pWF8XFnEX/hSTqwMWeKNvON9nzpHBHWPzvfgWLEX+dHOfHv
-	 q6T13Qv01j6Pyy/CdgVjrq3JUNHt3VKfecVVE0LYM/mEnQZh+CrK12ORcbLnYD40Dw
-	 t+n3dYPk2d4JWFfhI6GfG3+zWePdPhAJxD1WrHzp4GpNzdVq8h7IxBDi0pUBWalTUt
-	 b1J+iXN85q4KA==
-Received: from kr1-hmac-real-8 ([10.174.201.129])
-  by cvsmtppost103.wmail.worksmobile.com with ESMTP id 2OM4CVP8QPKJy8h5+0Y2xg
-  for <netdev@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:38:14 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796315894; bh=3nFN4aa9I2NN5SCW9YbGisHFMAjqox1xUad5T9kRaC0=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=r4TkZZsBTwrxJijspfQOjNIdlFaKfhy/Q2ZtsJnRIoe8kucR/VxzxLJLK7dA68SXr
-	 ILz3gsDUgBvR76EIaKKFuYv+zIA196rJSaA2/0ysUJvf6fO73o6GwTh6ciLUCj9fK5
-	 CL1/8UJql99ipImhNlCTUI9gG/f+8yIniH06RB5J7LDS9MEXZrL1nHYrVzzfuKC23B
-	 hDvfoMhVJpgqUFVkVl9W/PPXfMR8+eb450sWnhoFDis2/yZC0dYmwo7Tnw1YhdR7ts
-	 wRHQpYIBMROtkERpMGjmZgUWkg2uGR2HigtCFN0+ma+s8SslQqbxrU0TmKRkHVpu5/
-	 878IQRvLuLiHg==
-X-Session-ID: 87Y6CLDST2mqMMYo7GnyBw
-X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: IqY/KoMlFqJZ+Hmqaxtq+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 87Y6CLDST2mqMMYo7GnyBw
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:38:13 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Jan Kara <jack@suse.cz>,
-	David Howells <dhowells@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Cheng Yongkang <teel4res@gmail.com>,
-	linux-fsdevel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH] splice: clamp an over-reported sendmsg result in splice_to_socket()
-Date: Fri,  4 Dec 2026 01:38:13 +0900
-Message-ID: <179607207060.562302.2730435649142138817@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZV+QxeO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024D91F000C1;
+	Thu,  3 Dec 2026 16:40:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796316044;
+	bh=oWrPnRRLvhJCS9rph2zFiKa1U2EBOzSzBn6MwQHBtQU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iZV+QxeOhtJ4ITP18G3tbL1Pawp7bnUBTmbkPvZgeXLoQSBkap6Yt6pSsI8ijYrJ/
+	 stRLXvH/S3sYWp0bSxUBpVWNJzABEanOJrkObsEyRnk9UJVRL8xKWuOkMm/iQYEsQn
+	 c8uX8QYeeg5I8x2Zj2zKjEpEFU30EuoXQCwjqJa0RCOwRYf6A+dV2nmGekmSAb+oQZ
+	 Z5atnTTVGlJBo2EJaa2HNtvg2rBdZbEl1mtkwWT527XalvhzYaJD0pRs4cmOe3VcXa
+	 i03viEKr7N6MbR57f7c9o//Xr8JvJ/bXC5XFAHwlguVLxiu1ceXe6lH809aloS/4DA
+	 33L/LsXEX/K0g==
+Message-ID: <6f68f3e15dcbe159ccb4503f27329de05c125047.camel@kernel.org>
+Subject: Re: [PATCH net v6 0/2] net/rds: fix the probe cm_id lock ordering
+From: Allison Henderson <achender@kernel.org>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 09:40:43 -0700
+In-Reply-To: <20261202024054.1945-1-chenaibing@cmss.chinamobile.com>
+References: <20261202024054.1945-1-chenaibing@cmss.chinamobile.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -90,57 +60,157 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-splice_to_socket() hands sock_sendmsg() a bvec iterator of len - remain
-bytes from the pipe and then releases pipe buffers for as many bytes as
-sock_sendmsg() reports. A packet socket with a TX ring sends the frames
-of its ring instead of the iterator and returns their size, which can
-be more than it was given. The loop then walks past the buffers it
-handed over and releases an empty pipe buffer:
+On Wed, 2026-12-02 at 10:40 +0800, Aibing Chen wrote:
+> syzbot reported a circular locking dependency between rds_trans_sem and
+> rdma_cm's handler_mutex:
+>=20
+>   CPU0 (passive connection)          CPU1 (bind)
+>   ----                               ----
+>   mutex_lock(&handler_mutex)         down_read(&rds_trans_sem)
+>   rds_ib_cm_handle_connect()         rds_ib_laddr_check()
+>     rds_conn_create()                  rdma_destroy_id()
+>       rds_trans_get_preferred()          mutex_lock(&handler_mutex)
+>         down_read(&rds_trans_sem)
+>=20
+> Patch 1 fixes the cycle the way the review asked for: take the module
+> reference for the candidate transport under rds_trans_sem, drop the
+> semaphore, and only then call ->laddr_check().
+>=20
+> Running that on a two-node rxe setup showed one more problem on the same
+> path, which patch 2 fixes: when ->laddr_check() runs from the passive
+> connection path, cma_ib_req_handler() already holds the listener's
+> handler_mutex, and rds_ib_laddr_check() creates and destroys a probe
+> cm_id whose rdma_destroy_id() takes the handler mutex of the probe id.
+> Both are instances of the same lock class, so lockdep reports a
+> recursive locking dependency.  Destroy the probe id from rds_wq, where
+> neither lock is held.
 
-  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-  RIP: 0010:splice_to_socket (fs/splice.c:827)
-  Call Trace:
-   do_splice (fs/splice.c:863 fs/splice.c:1304)
-   __do_splice (fs/splice.c:1386)
-   __x64_sys_splice (fs/splice.c:1583 fs/splice.c:1565)
+Hi Aibing,
 
-Commit 2d956723e82c ("fs/splice: clamp an over-reported write_iter
-result") does the same for iter_file_splice_write(). Clamp the result
-to the bytes that were passed to sock_sendmsg().
+Thanks for the follow up and the rxe testing.  The sashiko findings on
+both patches are valid, but I think we're getting closer, and I think your
+testing points at a simpler fix.  Both reports come from the same call of
+__rds_conn_create() calling rds_trans_get_preferred() from inside an
+rdma_cm handler.  But all we really need it for here is deciding whether
+faddr is local.  So I think if we just hoist that logic out of
+rds_trans_get_preferred() and make a helper that checks directly instead
+of asking the transports, then both reports go away.  Something like:
 
-Fixes: 2dc334f1a63a ("splice, net: Use sendmsg(MSG_SPLICE_PAGES) rather than ->sendpage()")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype. It reproduces as any user, in
-its own user and network namespace: a packet socket with a TX ring
-(PACKET_TX_RING, frames queued in the ring) gets a one-byte splice()
-from a pipe. packet_sendmsg() sends the ring's frames and returns their
-size (write() of one byte to such a socket returns 128 as well), and
-splice_to_socket() releases pipe buffers past the one it handed over.
-With the patch the splice returns 1 and nothing crashes. The reproducer
-is available on request.
+#include  <net/route.h>=20
 
-Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN);
-the patch is against mainline.
+...
 
- fs/splice.c | 1 +
- 1 file changed, 1 insertion(+)
+static bool rds_conn_addr_is_local(struct net *net,
+                                   const struct in6_addr *addr, int dev_if)
+{
+        bool ret =3D false;
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 5397ded643a7..968a98fca238 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -811,6 +811,7 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 		ret = sock_sendmsg(sock, &msg);
- 		if (ret <= 0)
- 			break;
-+		ret = min_t(ssize_t, ret, len - remain);
- 
- 		spliced += ret;
- 		len -= ret;
--- 
-2.43.0
+        if (ipv6_addr_v4mapped(addr)) {
+                if (*(u8 *)&addr->s6_addr32[3] =3D=3D IN_LOOPBACKNET)
+                        return true;
+                return inet_addr_type(net, addr->s6_addr32[3]) =3D=3D RTN_L=
+OCAL;
+        }
+
+        if (ipv6_addr_loopback(addr))
+                return true;
+
+#if IS_ENABLED(CONFIG_IPV6)
+        if (ipv6_mod_enabled()) {
+                struct net_device *dev =3D NULL;
+
+                rcu_read_lock();
+                if (dev_if)
+                        dev =3D dev_get_by_index_rcu(net, dev_if);
+                if (!dev_if || dev)
+                        ret =3D ipv6_chk_addr(net, addr, dev, 0);
+                rcu_read_unlock();
+        }
+#endif
+        return ret;
+}=20
+
+and then in __rds_conn_create():
+
+-       loop_trans =3D rds_trans_get_preferred(net, faddr, conn->c_dev_if);
+-       if (loop_trans) {
+-               rds_trans_put(loop_trans);
++       if (rds_conn_addr_is_local(net, faddr, conn->c_dev_if)) {
+                conn->c_loopback =3D 1;
+
+
+That should get us the same check rds_tcp_laddr_check() does, but without
+taking rds_trans_sem under handler_mutex.  So if we do this, we would only
+need this one patch in place of the other two.  Please re-run your rxe
+setup with lockdep, ideally with active and passive connections, plus a
+bind() to an address that isn't on an RDMA device.
+
+Also cc'ing stable is fine since this is pretty small, but we should leave
+a note for stable maintainers below the --- that stable trees where IPv6 ca=
+n
+still be a module would need "depends on IPV6 || !IPV6" on  CONFIG_RDS sinc=
+e
+this fix uses ipv6_chk_addr().
+
+Thanks again for working on this!
+Allison
+
+pw-bot: cr
+
+
+>=20
+> Evidence, both nodes on a PROVE_LOCKING kernel, rxe0 on each node, an RDS
+> connection established and then a bind() to an address that is not on an
+> RDMA device (which is what reaches rds_ib_laddr_check_cm()):
+>=20
+>   mainline:  WARNING: possible circular locking dependency detected
+>              rds_trans_sem --> &id_priv->handler_mutex
+>                            --> &id_priv->handler_mutex/1
+>              ... rdma_destroy_id <- rds_ib_laddr_check
+>                  <- rds_trans_get_preferred <- rds_bind
+>                  and down_read(rds_trans_sem) <- rds_trans_get_preferred
+>                  <- __rds_conn_create
+>=20
+>   this series: no lockdep report at all in the same run.
+>=20
+> I could not run syzbot's reproducer; the setup above is a hand-made
+> equivalent.  No runtime testing on real RDMA hardware was done, so the
+> patches are compile tested (W=3D1) and tested on rxe only.
+>=20
+> v6:
+> - add patch 2: the ordering fix alone still leaves the probe cm_id
+>   destroy nested under the CM handler's mutex, which lockdep reports as
+>   recursive locking once the semaphore cycle is gone.
+> - patch 2 fails the address check with -ENOMEM above the bound instead
+>   of returning -EAGAIN, so rds_trans_get_preferred() cannot fall back to
+>   another transport.
+>=20
+> v5:
+> - implement the ordering fix in rds_trans_get_preferred() as requested
+>   in the review (dropping the net/rds/ib.c workqueue, the global cap and
+>   the rds_wq flush of v4) and describe the report as a lock class
+>   conflict rather than a deadlock.
+>=20
+> v4 and earlier:
+> - deferred rdma_destroy_id() to a workqueue and bounded the backlog.
+>=20
+> Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dccdb5058c3df2d94811c
+> Suggested-by: Allison Henderson <achender@kernel.org>
+> Link: https://lore.kernel.org/all/d83709308a038467b3a4849d814978b84328d2b=
+c.camel@kernel.org/
+> Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+>=20
+> Aibing Chen (2):
+>   net/rds: drop rds_trans_sem around laddr_check()
+>   net/rds: defer the probe cm_id destroy to rds_wq
+>=20
+>  net/rds/ib.c        | 50 +++++++++++++++++++++++++++++++++++++++++++++++=
+--
+>  net/rds/transport.c | 24 +++++++++++++++-------
+>  2 files changed, 67 insertions(+), 7 deletions(-)
+>=20
 
