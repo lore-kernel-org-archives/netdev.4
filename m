@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272402;
-	b=dXsXU27tFpVVH4xYk2mVoalPOSaqsd4nkHaIcY9CVeD8jf0UYJxqSM7mniJ9uBMG7Xr9
-	 3M8Ez/hX0paAtaIMGxpH/RGb0S9npn5AmxkePPkxQBfPFpuRVsOTRwsoMfjYVTXNEKb3M
-	 4bV5qBGA0Q3JSWAXOWwg04u4roKUjZqE7f5LQUalUuA/uD12kubjCaku3IwITUrrZSt1i
-	 XLiapv2BVdi+lN7bbZJbtx8OUd6lFQiGjc4pOG6combZdMpqOzp0x8QuEEMWS7IdtGCdj
-	 ukq8TJNoIEXY8Ub84+1IthR/3i2Hoc+rJ9gOqCKaYIOqlIistPEJJkqP9zR7651q+ng==
+	t=1796272399;
+	b=qhtwbSRir66oFDozlfmEeXCoDueHfzlv4vYFQlOHtgNue/goVaFqFGKgfJYgcQr2f5Oy
+	 TjhXoo92ZWQPREKn7V0G+ayU2VzHKc7MbZTrtDOGerQfDxOG3kbiRhoGq00sh3v0gzJmt
+	 XrDpcIulrjpZlWlRWLlsnS11sqF8/s8uh7FKMOIgFRtEn6FilQsDGJFeN5PtAW98HLwce
+	 evZ7o7bQdi5pGyOUQoYRLsEqe9PwYTb15n3NymA2uyrogFSLfWWL027i91GK3MZCAoshc
+	 d6deCUbhi4E1A5n3KOj7a2HY0Bmy417g18ci6y6jTOzGkI9WGylbvwY0QswdihxE/hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272399;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XQaCV1LaZM+Xlf1tfHvRrfZu/RvIOKnwxwOhVgG89Is=;
-	b=gepO6AXLKXm2q76RFX73101zPL5D9qHQPgxtSRTD6QAts2Cl8/B5uOi6NsdDeuCX+wTO
-	 WVX9zFW2kYYY+CEOi4VJHXEreKtsnUcriyhz2fst/s/r0Rd1IWm2IImGo2t8aDq+oqQyJ
-	 wC5nkK3ZYL4y3XSBbhkrp3MHBAwzMcYw5BnmNO2cpJHaEBennlhRQ/pwDk97VYgPuioLp
-	 nGGF6UYN0+iwKwgmF7x+A+AGgygKV80d0Kr5QXnbriMU38pOrECWpdlzJ8g5u02z9UQOJ
-	 vXG5TOu+P7Wz7awqRIQw0dzOZeD45IMrZDzzCU+a9dppWq64SrCW8QdSk6OVU4RU8JA==
+	bh=wBd5XV692QrIaucyNkr374vVKSMY4QotocoNJOftSmc=;
+	b=sVnZxt9YX6c82s+AMst3R9iSOchRk2ki47aP4y5z18zbEjBS5EvsgUH+ELF0OevjvNr6
+	 vUZaiCqunbCBfzt9txMqa77NIh6IW9Hf1p0XU9xKFnOhmj7K8tYAPpn9UBh6eF3mXSdIx
+	 p6GWKNeqynxTIUeXr3tU3QNHjVVURbsG+e0TERHjOKMjO/IQgM15fDL5Fx3LQCC395rHr
+	 U7iICEyLhcFwwgpgyIsWx69jHji/4Q0ReSlmJoc34DHvlx+wilHcMq9M/EyVy2JlaZmdf
+	 cfV6WEHGrKmHg+fhpkDpqBJMvO2Jx2sl5HXyEr/tzLlIJ84YH85F3TVXbmVLwlkHvwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KUbfXT16;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Crm7diFW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA84606A6B2;
-	Thu,  3 Dec 2026 04:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33CF606A33F;
+	Thu,  3 Dec 2026 04:33:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KUbfXT16
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1EE81F00924;
-	Thu,  3 Dec 2026 04:33:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Crm7diFW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2E61F000C1;
+	Thu,  3 Dec 2026 04:33:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272402;
-	bh=XQaCV1LaZM+Xlf1tfHvRrfZu/RvIOKnwxwOhVgG89Is=;
+	s=k20260515; t=1796272398;
+	bh=wBd5XV692QrIaucyNkr374vVKSMY4QotocoNJOftSmc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KUbfXT16zjHQNBgGJJ5qPFwpEpvwMLRxwctSPerexHPYVF++Xec+/U9KycGUDpzFo
-	 VxVrcqMhj1KjX/ovlZTczIDITQl7SwzNL4QGN+Ph3f1SlxJR7r/KHino0qwLbn47xk
-	 pSzr+d8LBf2rIYlPqeQA1adKZqLim1i209dfUcu2xedJiWn3LBC3naAmJjKgBzbsw+
-	 BLFbB4UWWLcxovtl8P/m/2cga/gvXKiQXU0NtXJn5UrerFaZ/Zo3iJAeuLTk/W8KE9
-	 HPO6xFDKtaX0Kz1+IzFvgfVZ9fPyErcL1Xj/6wM9umiPdjVAXsrmLEll5RFTN2VzeO
-	 TvZ0+KJcxh5Ig==
-Subject: Re: [PATCH net-next v6 08/12] amt: receive the AMT gateway control
- plane over IPv6
+	b=Crm7diFW4MMm6b+xbdmwCLnwMpsSRs9XO0uBX2CbwBDGF5vaNNd+kvc3L+965DckZ
+	 wz55TCqLdQsmYfszrAlI7w8r0R2FbzCdGlGFWedkVrr49tewO2cRaRrQR+O5oilWXh
+	 aZEN/8EFolorVHUOme/wWgTE8yxVqc9Qn1O5gGHAXnx9JUpbc9N5ddKh67WmEEdHTf
+	 8nImaO3xGT/x9eUS0w6LdoMjYfZT33tR0+ReZsFrOrQhYl/r1a2Wv0h/1NhV5L2MyH
+	 YHbmLPjUoidZyqfex9b27XoD1OYyr0YmfIBTGULMyOwlxZV/LSEomSOv1NxJVRRxtP
+	 +bZZAqv7YKNlw==
+Subject:
+ Re: [PATCH net-next v6 04/12] amt: send the Membership Query over IPv6
 From: netdev-bot+sashiko@kernel.org
 To: omar@blockcast.net
 Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -49,10 +49,10 @@ Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, willemb@google.com, dsahern@kernel.org,
  idosch@nvidia.com
-Date: Thu, 03 Dec 2026 04:33:21 +0000
-Message-ID: <179627240157.3146.10044161677966001613@kernel.org>
-In-Reply-To: <20261202043200.286260-9-omar@blockcast.net>
-References: <20261202043200.286260-9-omar@blockcast.net>
+Date: Thu, 03 Dec 2026 04:33:17 +0000
+Message-ID: <179627239740.3146.11347377511518606801@kernel.org>
+In-Reply-To: <20261202043200.286260-5-omar@blockcast.net>
+References: <20261202043200.286260-5-omar@blockcast.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -72,70 +72,86 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch changes the transmit path in a way the commit message
-  never mentions.
+- [Low] amt_udp_xmit() in drivers/net/amt.c takes a `dscp_t dscp`
+  argument, but only the IPv4 branch uses it (`fl4.flowi4_dscp = dscp;`,…
 
 --
 
-amt: receive the AMT gateway control plane over IPv6
+amt: send the Membership Query over IPv6
 
-This patch lets amt_rcv() and amt_advertisement_handler() handle the
-replies a gateway gets over an IPv6 outer transport. The learned
-remote_ipv6 is now published under a new seqlock, and a relay drops
-packets whose IPv6 source is one of the host's own addresses. The UDP
-zero-checksum policy for an IPv6 gateway is also adjusted.
+This commit moves the route lookup and transmit step of
+amt_send_membership_query() into a new helper, amt_udp_xmit(). The helper
+sends over IPv4 or IPv6 depending on the device's outer family.
+amt_send_igmp_gq() and amt_send_mld_gq() now take the gateway endpoint as a
+union amt_addr.
 
 > diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-> index 40481b0f9d5ef..c2126c7ba625a 100644
+> index bfdce6897f7cd..1f4914a635f48 100644
 > --- a/drivers/net/amt.c
 > +++ b/drivers/net/amt.c
-> @@ -767,6 +767,10 @@ static struct dst_entry *amt_route6(struct amt_dev *amt, struct sock *sk,
->  {
->  	struct flowi6 fl6;
->
-> +	/* A gateway that just forgot its relay publishes ::. */
-> +	if (ipv6_addr_any(daddr))
-> +		return ERR_PTR(-EINVAL);
-> +
-
-[Severity: Low]
-This isn't a bug, but should the commit message mention this transmit
-side change?
-
-amt_route6() is shared by every IPv6 sender: amt_send_ctrl_v6(),
-amt_udp_xmit() and amt_send_multicast_data(). With this check, each of
-them now gets -EINVAL instead of a route lookup when the destination
-is ::. amt_send_ctrl_v6() also counts it in tx_errors:
-
-	dst = amt_route6(amt, sk, saddr, daddr, sport, dport);
-	if (IS_ERR(dst)) {
-		DEV_STATS_INC(amt->dev, tx_errors);
-		err = PTR_ERR(dst);
-
-The check follows from this patch's own amt_clear_remote(), which writes
-in6addr_any into remote_ipv6. amt_send_request_v6() and
-amt_send_membership_update() then read that value back through
-amt_get_remote_ipv6().
-
-The commit message describes the other hunks in detail, and the subject
-says the patch is about receiving. It never says that sends to :: are
-now refused or that they show up in tx_errors.
-
-Could this be described in the commit message? Alternatively, it could
-go into the earlier "amt: send the AMT gateway control plane over IPv6"
-patch, which added the IPv6 senders.
-
->  	memset(&fl6, 0, sizeof(fl6));
->  	fl6.flowi6_oif		= amt->stream_dev->ifindex;
->  	fl6.flowi6_proto	= IPPROTO_UDP;
 
 [ ... ]
 
-> +static void amt_clear_remote(struct amt_dev *amt)
+> @@ -1232,6 +1237,63 @@ static void amt_req_work(struct work_struct *work)
+>  				 msecs_to_jiffies(100));
+>  }
+>  
+> +/* Route and send an AMT message to @daddr over the device's family. Over
+> + * IPv6 @dst may hold the route already looked up; it is consumed.
+> + */
+> +static int amt_udp_xmit(struct amt_dev *amt, struct sock *sk,
+> +			struct sk_buff *skb, const union amt_addr *daddr,
+> +			__be16 sport, __be16 dport, dscp_t dscp)
 > +{
-> +	WRITE_ONCE(amt->remote_ip, 0);
-> +	amt_set_remote_ipv6(amt, &in6addr_any);
-> +}
+> +	struct rtable *rt;
+> +	struct flowi4 fl4;
+> +
+> +	if (amt_v6(amt)) {
+> +		struct dst_entry *dst;
+> +
+> +		dst = amt_route6(amt, sk, &amt->local_ipv6, &daddr->ip6,
+> +				 sport, dport);
+
+[ ... ]
+
+> +	memset(&fl4, 0, sizeof(struct flowi4));
+> +	fl4.flowi4_oif         = amt->stream_dev->ifindex;
+> +	fl4.daddr              = daddr->ip4;
+> +	fl4.saddr              = amt->local_ip;
+> +	fl4.flowi4_dscp        = dscp;
+
+[Severity: Low]
+Is it intended that amt_udp_xmit() ignores its dscp argument over IPv6?
+
+Only the IPv4 branch uses dscp. The IPv6 branch calls amt_route6() without
+it, and amt_route6() always routes on AMT_TOS:
+
+drivers/net/amt.c:amt_route6() {
+    ...
+	/* Route on AMT_TOS too, for a policy rule that matches the DSCP. */
+	fl6.flowlabel		= ip6_make_flowinfo(AMT_TOS, 0);
+    ...
+}
+
+In this commit the only caller is amt_send_membership_query(). It passes
+inet_dsfield_to_dscp(AMT_TOS), so both families route the same way for now.
+
+The commit message says the Multicast Data and Membership Update will go
+through this helper later. Later in the series, amt_send_multicast_data()
+calls:
+
+    amt_udp_xmit(..., tunnel->source_port, 0, dst)
+
+Over IPv4, Multicast Data is routed with DSCP 0, as it was before the
+series. Over IPv6, the dst comes from amt_route6() with AMT_TOS, and the 0
+is ignored.
+
+A DSCP-keyed policy rule (ip rule ... dsfield) would then match IPv6
+Multicast Data but not IPv4 Multicast Data, even though both carry AMT_TOS
+on the wire.
+
+Could the IPv6 path pass dscp through to amt_route6(), or could the
+parameter be dropped so that both families route the same way?
 
 [ ... ]
 
