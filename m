@@ -1,81 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286935;
-	b=QUL7ytF9TNl8PuRxS99znp6aPAlkJHTe1T94DIBLxmSoarWheKoYZJ1ee0vR8lM27eis
-	 VM8bZWrZ1L/wSAwdPfS9JWoekzFG9S+bN1fzTjXqKfQeRXddKKrGxJlkK2wKDHO6HLXOk
-	 cEhWwJLLFmuC8olTxKPE7NAojHNh76ge3WInBwG0YR4YVBIY2tXHhH4jF9twHKriTECHY
-	 4zLzBH4JcK2hIuvJX3BV3O2GSFFAzhxHGByJIAIRKWQQlbYQbdlvFhAlJ69Prs7rkVW+h
-	 i/UcZ14R3stDC5E2S97pXIIy4vpAUqj/O0PuVlySHetessa4tFAQwNMPJqX8BpulSuQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286935;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=B1oCqb18LAaomxE8IEwYAV1TNH0fXzrjXGbIq3wzqUg=;
-	b=jrssiLhUBALqT0UOVWa0jWykbUXar2AbZDlfhDhSs9dnEPa+X1gLaq3kWcUiCAEWQU0t
-	 cgpvQIZRSmjM5DCondwCgqW1AFE9jWy/2T2uIdEIb9PeaBFkwfdw15aXnKn3Oxa6eOq6p
-	 EnRt/6mKhgAFBhsIEXAZ16XX2bL48rnvblDOVfGC9pU0ra66k5qkXNwqWs/8DpYHlLYTG
-	 whEswxRXoA5KuD+U5valUNZ2qw9j5mgsBxGQ09UXhufEmcAtmR5eFd2V9rWfuNMoK9gR/
-	 2rMUZ+B7BSUQx0xjWR0Z3X3UV/WravblGF8y19ENtQjWOZD/SIiXh5tMtaF0IE8oEsw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hbr0Sqv5;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.184.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796287119;
+	b=W2+qi9sv8KsQXB1o4cOxXO0qEy4zxi0F2wltXzY/pUdg8P0XLDGOa3u1GdfuyUL7mlya
+	 bCpxUoMckinqZACrYbmW4IzMrWQbg9g0kEqVs3me+yyPUc3bKuHMUWMtoNJaeWijLcbdL
+	 dpTOxloVYBbjQhsLb+aj8jP6o1ZgKejYLHRh91WHt1cqJOqwPMQKBeoDe7kOFA9qWB7Sc
+	 xozYt6B9Rrb62o6NC/YiaVZggoCmmt2ERO7D2b/xhG1gk+8JPXV/CqslCBkThgp3BV2Rr
+	 ddYYYhHkpFtitG+w7yKBwHaQYMoeL6FuV0c4uzz3RL0kyVbINOoK1bLpXfaMNSyPOTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287119;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:Message-ID:Date:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-MS-Exchange-CrossPremises-AuthSource:
+	 X-MS-Exchange-CrossPremises-AuthAs:
+	 X-MS-Exchange-CrossPremises-AuthMechanism:
+	 X-MS-Exchange-CrossPremises-Mapi-Admin-Submission:
+	 X-MS-Exchange-CrossPremises-MessageSource:
+	 X-MS-Exchange-CrossPremises-BCC:
+	 X-MS-Exchange-CrossPremises-OriginalClientIPAddress:
+	 X-MS-Exchange-CrossPremises-TransportTrafficType:
+	 X-MS-Exchange-CrossPremises-TransportTrafficSubType:
+	 X-MS-Exchange-CrossPremises-Antispam-ScanContext:
+	 X-MS-Exchange-CrossPremises-SCL:
+	 X-MS-Exchange-CrossPremises-Processed-By-Journaling:
+	 X-OrganizationHeadersPreserved:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID;
+	bh=Ldn+pl5Kc2Gr94XRYNj4fLU+dJz47H7xokToLJ3hPsg=;
+	b=twI65O1had6XZ9N1jrAydHxsq7pFeK1SqzOA9QMF3TLCeoZGPyntaufgDBW97ROkeOcV
+	 4wdcqiNcnHOjaZE9xBZlWwVHzjh+8nImqkUMI9OsMEcSL525yRJaiw0aLjR/yhaCNKlM9
+	 NGutjhtIFlyJxEzTJL5n2VEHksRvk+pG4pKL4CXWMMAx6FHYQYGxvGLdqLo9NQL5do8iW
+	 f5HLVQojEBe48nZqqHWQ05mob43ZwfNhKIlMrX1FHq1LFPEQXX2g97OuXOt8b9ob99kzl
+	 HSVeJuZR7WiP5BfFcr/bXX4A3nDKq7y3Fg6fF4I0yLdhrAH+8OWGzKp2EsgYOKesSYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=westermo.com;
+	spf=pass smtp.mailfrom=westermo.com;
+	dkim=pass header.d=westermo.com header.i=@westermo.com header.a=rsa-sha256 header.s=270620241 header.b=iCqCIlL8;
+	dkim=pass header.d=beijerelectronicsab.onmicrosoft.com header.i=@beijerelectronicsab.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-beijerelectronicsab-onmicrosoft-com header.b=zbELiskO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.184.10
+Received: from mx07-0057a101.pphosted.com (mx07-0057a101.pphosted.com [205.220.184.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172E6606A322;
-	Thu,  3 Dec 2026 08:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 172E6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E95606A32C;
+	Thu,  3 Dec 2026 08:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0E95606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=westermo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=westermo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hbr0Sqv5
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374Xhc2872250;
-	Thu, 3 Dec 2026 08:35:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=B1oCqb
-	18LAaomxE8IEwYAV1TNH0fXzrjXGbIq3wzqUg=; b=hbr0Sqv5kRp1Ht2+KpGY71
-	C24Mgp5Pk52/y2FluUMS3/tvNwa9E6FIPZJLnXyUcKseJrg4HLGIIv9VONS1SoMD
-	lnPHI8KNBK8pY5lLgojjy+pK8GoYx/aaHKNF3TRyAgM3j/9HauP7O49su5wFRAOn
-	R4pp7yGBGaBJfZZWdk1NiTjKgiRp2J2++ThKWcpyxFjk+9/BFQJoBRKREyAXrV5O
-	PJPRfedMXSjP7e8uPS+ZCmU7j/L2v/C3naGKoof/95FFS1KImxtRvGfcyC+8YOOV
-	4TGLBGEeNapLIoyvdTjBYrDZNrQFGL+kSg3zVP5WRBp75BOe5i++gulMXh8SdSMw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf460xy-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 08:35:29 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36nESK055255;
-	Thu, 3 Dec 2026 08:35:28 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9ujnrpw8-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 08:35:28 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B38YZS116712196
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 08:34:35 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F0AD358054;
-	Thu,  3 Dec 2026 08:35:27 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 83C3E5804E;
-	Thu,  3 Dec 2026 08:35:21 +0000 (GMT)
-Received: from [9.43.125.225] (unknown [9.43.125.225])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 08:35:21 +0000 (GMT)
-Message-ID: <d2e182df-d48a-4835-83e7-080d211d634e@linux.ibm.com>
-Date: Thu, 3 Dec 2026 14:05:19 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=westermo.com header.i=@westermo.com header.a=rsa-sha256 header.s=270620241 header.b=iCqCIlL8;
+	dkim=pass (1024-bit key, unprotected) header.d=beijerelectronicsab.onmicrosoft.com header.i=@beijerelectronicsab.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-beijerelectronicsab-onmicrosoft-com header.b=zbELiskO
+Received: from pps.filterd (m0214197.ppops.net [127.0.0.1])
+	by mx07-0057a101.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B36BCqF730987;
+	Thu, 3 Dec 2026 09:37:55 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=westermo.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=270620241; bh=
+	Ldn+pl5Kc2Gr94XRYNj4fLU+dJz47H7xokToLJ3hPsg=; b=iCqCIlL8yeotfV9r
+	MEi6GRUxOg8VnjUbbiORjOmhdwC1GIwXt6dXn3Fh84yzESD/TeNYVUPbmMvVLJ67
+	N+r8W1IUCp6JrACelPt1T8xo4Uni82cjznkIxN2vDIyLZUfFkAwDoH7JvCSOPvkz
+	thaqSwQfu87btCVCAJbMLIIuhvDYMlXZ+B4zGfqX2fdJCSHaJk+ETGHeDT2fnfrg
+	gZpqgm4j+W4VC+wdbbsiGkuy7yrRC/TXWAJaGIlmSFjM5wg42oklRTLuNWMzvHDf
+	eiR8Ejhlte0mjHo6CKZ+9Vv8Li9wNqHLmpz1YyzzqHKwwnGzDulFAlQfcDiRyafz
+	WL+yIg==
+Received: from osppr02cu001.outbound.protection.outlook.com (mail-norwayeastazon11023089.outbound.protection.outlook.com [40.107.159.89])
+	by mx07-0057a101.pphosted.com (PPS) with ESMTPS id 4jaubf8hrp-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT key_exchange=secp256r1);
+	Thu, 03 Dec 2026 09:37:54 +0100 (CET)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bBY0F1kQUwXU+zQHCkCDyUtbRkCitzy3RxVxZxy51SoA7p6LPKH4t0Tn+oURQq/gXOk/wl23/7kJ9Z6wQ4BTV0AmHqBCZJA2Oushz3XE9JqC4dGpcdl33XxijDCQZC8LkKJz29c5ava5Fz9HVRekbsXkTUb4gYwPBpWl9HiUpfl22WsxE2jNaFMkrhw2JAK8C0ScXOzHAas4djge9j5CDdDZgBoEDZwNeUJDCajavEYrUFZaegS7ZgJzXSe3h0YbyfK7f1jOhEKu0AhFEwquHNr+TJJOI/jONGWimNmDadDuEDjTIz8U0uMyZdQ5HJMQnCqHm8H/kM3sg2gmF5r5Pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ldn+pl5Kc2Gr94XRYNj4fLU+dJz47H7xokToLJ3hPsg=;
+ b=TZB9fU+e+5AkMS8FU5icpEkKV8Ixq4jPXY6Gbffbjwfmz7hyeXz7+y8AMGallI6C25trqCkwvZoFjgTaFoHtMrfbnXgB4zmYy2UgjAaVOisncA8HRn352Z2ej+9P2eRhmdWrqABpewtVPnlCebjJlrzwN+d0L7teu3Q+rUIOmEaUknD6MKWDY9ofWHdYdDZtxiKcjKCiLG959u3bK6+hmupqXk62s4G7mZDJg7OYWmnnE6Evbx69r0WQXpC10g7WhyZcq+t0eJ3+TOnnzIdQkSPpGzdgwYKBoTviyhuhwxYitRkHmS1p5EEjxiW5RKDRGo54kiGS4cPWxaMecweyRA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=westermo.com; dmarc=pass action=none header.from=westermo.com;
+ dkim=pass header.d=westermo.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=beijerelectronicsab.onmicrosoft.com;
+ s=selector1-beijerelectronicsab-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ldn+pl5Kc2Gr94XRYNj4fLU+dJz47H7xokToLJ3hPsg=;
+ b=zbELiskO5tv7+eJB2xBZq88EbzAKrP8PSFcdKpIEVPsw+eUsy3oT6f14uM7sBIwXcjE5aGz4IjHutw84f0DLfcquXyFqir7GBXd9zaTDbr/VRe6ZNVV64FtSN/IyJUn+fEpg8CP6Va9MaBpB1LAIhPHLuq5zqvsk7Nxb8PeNNlI=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=westermo.com;
+Received: from AS8P192MB2043.EURP192.PROD.OUTLOOK.COM (2603:10a6:20b:5bf::11)
+ by DU7PPF380E4A36F.EURP192.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 3 Dec
+ 2026 08:37:53 +0000
+Received: from AS8P192MB2043.EURP192.PROD.OUTLOOK.COM
+ ([fe80::9f05:d0fe:f10:78e6]) by AS8P192MB2043.EURP192.PROD.OUTLOOK.COM
+ ([fe80::9f05:d0fe:f10:78e6%6]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 08:37:53 +0000
+Message-ID: <10c07f01-a7dc-452b-be1c-025a8ba28936@westermo.com>
+Date: Thu, 3 Dec 2026 09:37:51 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v7 5/5] selftests: net: add a test for ip6gretap
+ and ip6erspan with VLAN tags
+To: Anton Danilov <littlesmilingcloud@gmail.com>, netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>,
+        Willem de Bruijn <willemb@google.com>,
+        Ido Schimmel <idosch@nvidia.com>, Florian Westphal <fw@strlen.de>,
+        William Tu <u9012063@gmail.com>, Meenakshi Vohra <mvohra@vmware.com>,
+        Mazin Al Haddad <mazin@getstate.dev>, Shuah Khan <shuah@kernel.org>,
+        linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201005941.1536429-1-littlesmilingcloud@gmail.com>
+ <20261201005941.1536429-6-littlesmilingcloud@gmail.com>
+Content-Language: en-US
+From: Matthias May <matthias.may@westermo.com>
+In-Reply-To: <20261201005941.1536429-6-littlesmilingcloud@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ZR2P278CA0027.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:46::19) To AS8P192MB2043.EURP192.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5bf::11)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,392 +143,142 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net/smc: serialize the server establishment
- phase per peer, not globally
-To: Ermenson Junior <ermenson.sec@gmail.com>, alibuda@linux.alibaba.com,
-        dust.li@linux.alibaba.com, sidraya@linux.ibm.com
-Cc: tonylu@linux.alibaba.com, guwen@linux.alibaba.com, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
-        linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org
-References: <20261202131243.664308-1-ermenson.sec@gmail.com>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <20261202131243.664308-1-ermenson.sec@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzNCBTYWx0ZWRfXypyqfSw1FD7m
- CP0HAvlENf8/VxbW4ZGYHIsTVAF9+3lC3CZ5wh4ry9+FM0p3Gjzh6kWWeNv4VQ1UyC+S9at6j3I
- 0yPQ0i4JQiS5llVnwchCGYLTKiX9xUA=
-X-Proofpoint-ORIG-GUID: GLm_ElvKmCM2814DEdONPC7VvuEYfywH
-X-Proofpoint-GUID: LaA32dlU3rmYyXaTihT3IOU-rmN7GlWh
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b1129d2 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=pGLkceISAAAA:8
- a=AW8GaSBfLj6Vc3Cwp8IA:9 a=1DGu_mc03TnHL-rm:21 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzNCBTYWx0ZWRfX7SKxhdMLdmri
- 8QTXfJM+RrwNgpAl0gCw07dnCeQIDKKDeVjp3v/poAdNcypf4ufiFMtUTR4lxfxzcScvyK+X55C
- 23yeNQscoJsJJWs4x+aKqmmNU9cLVkiz9K/yzQ2Rcn5ySJm9bcPbk2LB1aWyZ6GCPiLniH/D8HI
- SWGdUux+4YvL+uiIYtKsxkMjcXGbVNAqV7pgvUIjovJkuG4qEJ5up7Z3igWFc7o0Kp+54ljeLba
- q3914z3cc5ILopZiMGn8biVxD4ntO+ukRNEgJWVOTRKo/7nnGOS1YXOaVRbpRIR8Bapb0e2Ng+t
- dqFxX/J0/GTMaL64S6dSwgQZbg8t0PX7xAm9th8R2oOH7+GFhnsQsjfBi/DlK//t9vRkb2RWHBu
- ivr+rEYW2Ick0hmxR6qM0ljV39Ak9DS+rvffMNs9ahreR5qIa0NFtWoaKQWFzb0KsejPTu3XgOo
- LHTEDoBIz3QCYAEzqFA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030034
+X-MS-TrafficTypeDiagnostic: AS8P192MB2043:EE_|DU7PPF380E4A36F:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 26e57e1d-249d-4e8d-b93f-26ba0150366d
+request-id: e691ef50-1159-43a4-7f83-08df5118b8a1
+X-MS-Office365-Filtering-Correlation-Id: e691ef50-1159-43a4-7f83-08df5118b8a1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|11063799006|4143699003|22082099003|18002099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	yozVgNVGjl4sLWysaS9P0WlqGAA07zb1lfxZ7GKU6F8lHjTXM1OgjCisALKU+1oL70xQzuaDdfzO2G+JOn9FlapwPac2a1MD9bSacB41hmeV7Czc5dgD7X/5N97TfLGBVf4J0UQYHEi9e82QazUP2q9w2Y5vg8iOfBWvOaLQvRv2e8NhTsEX2b52mn1FtOlKqWVjFIl7uJ22kR8dNeqUONQwoWNAF7r0PGeXu4jeOjzhb3ZaqjF511/EGNqZ6fjE2ltOaqnN8vPHshRDNBQJ7x8qxHYxtL0eScCC4TT9LkqDvTjVeP9viNQrB9rmIH9fJVTyBbvWgwqDBrNoSSXaHJOoAbGB3740eYYZfN1KC00y/JzSupx1qRsZvFxiqxXQToFpXefFYLIziOLeTAMYzgahlq9TdAaBXnZQjcn1HHweWCfv90gcYpochoq4Xi4HkM7Ab65cy8z9sRexF9VguxUKVFkdYPDYZXJHkNwgY8Fmo6j/lOmA4a7vwRT9IwaItS9Jf/NJhmH72dAILwY8Z96GZfHVgkrEtqs3Hxv7HezIUB935FrJ8vIxvtloL2VndGU/hwwHgiMM/45AbZRt3ptPuGvbd7ixdSlJThT99zZ26v2RN2uC/N/aR04zp4zneMhopxpim+ee8I0U8TKeJJZCfPMw3bHCJ+YuAhfe3eo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dlhJZkI2S1g3SnJ2bTBhUzJWamhwY3JqWm1VTGRYVTFpaWQwcGM0cld0Y0tC?=
+ =?utf-8?B?Vm9EZ0hDN3JNcUhVY3d1Y1lLeXlZNTdDMU1LaldPWWlWYlVRNUxCWmE1NEVL?=
+ =?utf-8?B?VVdtUlVXdFJNUWx0K1pOM2ZvTEVwdUVsSzZ1YWtJanc1MzN4MmFSWlYzVExC?=
+ =?utf-8?B?UVJza1Jhb0UwUW5lYmgzcDJCT2J1d3hXcUFDeTIxUmwwbDNTNWcrNVJwNEhk?=
+ =?utf-8?B?b2dIMkxXVUhDL3VYTGRHaE16dm80cy9XdWlQckZLOGpsL2Y0Wnd0VURoQUI1?=
+ =?utf-8?B?UmZGQlY2OGNMaEtnQjUvTExjUVRlZVlBMWhFSEZ4MXdudHoydS9vTnFZY1Rp?=
+ =?utf-8?B?NGV2ZXN4eVlhMVF3eUdrd3dRQ0RXekFzSGs0Y0JmbnBXUUFPTnk2NFRXemcz?=
+ =?utf-8?B?aVJsTWs3R25USWxTbkdBU2pzakRuWitTeXNCRDBLa1ZTS20yOThiR0xubytv?=
+ =?utf-8?B?SkhqMXFxQXdEL21pOGFUVVRWZ1FlbnA1aTVDVTd3YzYwRkNnY3V3V3c3aFZ1?=
+ =?utf-8?B?eTZGcExLWmNCOWZYRGtndTE5cHBtcHFjSW5WMnFoRTIzQWVxSEFwZjJsNnJD?=
+ =?utf-8?B?eU1YL0FIVndERDE5QkFscThsSTQ1UndOdU8wM25BQVhZMnJiZlE5TkVlMXpC?=
+ =?utf-8?B?QmFHeXZLd2hqNlBkQkZxSlpiQmdHYmtvbFhnU2hVMk5MN2thNFFEVlpwcFM4?=
+ =?utf-8?B?YzhaWDZXdVM4Q20wV3RJb2MvWDZadkNxVXlkajhZSmR3R0IzU2Era1ZzWEtQ?=
+ =?utf-8?B?Wlh6ZGFMZXlRdDN1SXBtRXdGZEhIdnVXbjZQVTA4T2pSTkZndklZZXZqZ0F5?=
+ =?utf-8?B?c0dRM0lhU0xLZW1KS05qQTBoaFhiTmZpeVMyTjZ1TTRUdWw5QzdHdkJmWFJM?=
+ =?utf-8?B?dkxpdG92ZVUrTXdnSFhncHlZRDlpUjRFcTg5anp0bzJIZHZ6MTFJVU5MWVFx?=
+ =?utf-8?B?V2UxbnhabHJWQ24wNWJJU2lLZXR1TkJiS0RVeGdhaWpMSTFzM2tSK01YU3NU?=
+ =?utf-8?B?VmQ4bW54TXpYZldtVVRPL2VzbEZ1RkpCejY1Y0JFVm5saWFwU0Z2aEpXNGNs?=
+ =?utf-8?B?Um5DTjhQeDdSa1dobWRNS2pmYkxNSWl4UXdCUzN0RDVHbkFXVndES3Q4aE1T?=
+ =?utf-8?B?aDJERE90NUdYRllZTXlJaWhPVWdFZnFZSDdYajI5cmJ3aGNxU2NpOEIrVWhL?=
+ =?utf-8?B?VENsdjREYWx0bzRHYWk1SVdaeVRYc3NFaDVLanNBdU1pT3VvR3B6ZUhHL3VG?=
+ =?utf-8?B?WWF2SWUyU2NmeGlLVm9Ua2ZPOGlEQnUxdlExQmxvTDV5TkY1Q0NIMHlIN0Q0?=
+ =?utf-8?B?NXJWdmFVVFJGQ3haeGJ5ck5Jb0VYM1ViVXJsYVZKTHV4TUxOREpHOVlleDBw?=
+ =?utf-8?B?bnpMLzI4eXF3MjRObkEvdUl3cDFVNUFrdWJFdFR0cUJKakowblRLS1RjMDYx?=
+ =?utf-8?B?a0VXVXZVY0hVaHdJRWtaL3gxZ0pHd0I3N0tqandhMG96K1lCUGQ5VWpNZlhF?=
+ =?utf-8?B?eGdHQ3BKbjlpMWdqRmIxSjhDMVluUnA3U0c3UUd0Q0JYbm1ZOGRwSnpXUW96?=
+ =?utf-8?B?NXRRY2g1enM2bVgyaWwxMFJPM1I3TDFsWTlLOFZFRllaMFVEeUtWNlJFVWgr?=
+ =?utf-8?B?Ykhsa1BYRExXT280ZWZ3U3JndVBWaXFQaDhxWUlMMW9lcGl5aURKdThNRjJy?=
+ =?utf-8?B?dVQvbW9HdkpycU1uank3S0VwR08rNVdXYWNuK0hrckZkSm1acTdoNkE1R0hE?=
+ =?utf-8?B?cWdIUFRKZlZDZFVtNXFPUU1JQlpGUCtua3dLRS9lNzdYcjZlQnBLWUo2cGJh?=
+ =?utf-8?B?bG5Ndy9CaTc0SHg2Vkh2THBoZCsydklRbW5ZRDlFekJyb3lEK0ZnT00ySno2?=
+ =?utf-8?B?ZFBsTUpVMy9hQXZtd0U5VlNNZlMzc25Da3MzYzVUcEVjN214b3laWHZZN2pu?=
+ =?utf-8?B?bWxQTHJWVnFwWXV4dFhUalBYampqTmhYalBIMHMyUFFzcUVTMzNjS0ZNelhi?=
+ =?utf-8?B?Skg4dEEzeEE4SGdJNUt3YW53N1RTeW5UdmE2WGRZREZaSy9vMVJQOEdYZTlH?=
+ =?utf-8?B?UFF0QzN4NDhrR1ZRVUl3UGU3TjdZaWlDL1pGTjBMaTRWdlFDL0RFdzFBVmVy?=
+ =?utf-8?B?UllhUSs4RFNXMFVYalV1VGpyMnpDMm5YaWR1NEd1cWp2S0pQcjhCYTRMamha?=
+ =?utf-8?B?TVdvcmkycVMxNUk5R0MwbW54R2hRaXhKM1dhZkJtNTMxL2pTaTVYRlhoWU4v?=
+ =?utf-8?B?L3VKelk4OTBJdTJXY2x5RUhhNzVyUzZiOExTWEU2UWVTQWZzUFgzN3B1aEQw?=
+ =?utf-8?B?cFphSGJSaE44bjYvMndObWhhWC9nd2Z1MWI2cThqaldaUENaRFVYdz09?=
+X-Exchange-RoutingPolicyChecked:
+	NpdR020aqCLm9wXKF564higBwiw1dac71EVjv2MkAqPohJqJWMY5rJZoDvV0rJ5g3NBNOx8RDIpIY2DpcNiFXy0IXXvC5jiLhgvEczWaaYidBGo59skA3xgKuNdM02ANt1Q0FtgOHLR8UXIZfWKZ8YeHM+QEVU2cjlq6MAW9HConZ2vp5iGNME+04L/KD389VbaXdaqrz8vQs6W+3dbXTpeHERoatT67SHN8H96n1pFu19tT2JoSOjPVS1cgdqfi3vnDyrncCw7gGeeJxRhj88C86D48pCsLjTMIpf6akUJb/NSKI6wslEvGqNezI4IEUr2kaKDMkXYOxD7ad3CDAA==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	FSiRw8G9cWHVSq8cZNXbTfaX5K3OQBbC9ts/vDoP6PfMvHt25aoj58MUbr8lirSpbbbnfbzIQE2Mpvr73ZrrfuLpIRSY7txnzd2oYMmukUx61dTV2d2qSiFGh0iZv40GdiwJMRDlbnEqix4JyKnQ9KXaSMGM9edb2Y8fgXwCbqvG27SxyRoblGdrCmfUvK8x/oxuzsbiFKpQ/D28l3LJmj2mAIm1tQNrV0WVvvpjfByq/MbWvH6Skkaw0b7bdh8y0t6wCcxIZmfotkD310PxB+a8ttChBr+nTp4tKOTuwVkXrxMDBKK9EMCU5nybRCOCxR5ZzG5UMvqTO71tzgmYawwDBupsfyOGMF+RfAuD2ReRHc/X2kxohs5lGBkii+V+m1fXcrN/A1eju8PGfAZWbSJlh4CKE0BIxPhMaMIlkzHYR3KgSQcDYq4JVZ12UZpzwyrp4PmDQXM9Z/ccTFEFFNRV3mMtsfcsoXzf97wk0Gc5L69Uq5H9BL/sxrAwqTlfPvCuNs9eN05LzgY4njbTG1jg0KyW0hkvEeAHUdg+Ww+GV0PxakeceGBeuaK5Y3qcYqrgr/3TTm5lwC1ahTHO6P77hLZyztVg76V9pe/hCc6UVeu46vhKoA5bzmXAsOMY
+X-OriginatorOrg: westermo.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e691ef50-1159-43a4-7f83-08df5118b8a1
+X-MS-Exchange-CrossTenant-AuthSource: AS8P192MB2043.EURP192.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 08:37:53.0601
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4b2e9b91-de77-4ca7-8130-c80faee67059
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jYTDSe8QP5X+9z5WWB914RficibK1EEYXqUk8Q/o0XBIXkFH2Sb+o541ZOVKCVnKpNTHUN/bjLIxQbWMmiUY3g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU7PPF380E4A36F
+X-MS-Exchange-CrossPremises-AuthSource: AS8P192MB2043.EURP192.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossPremises-AuthAs: Internal
+X-MS-Exchange-CrossPremises-AuthMechanism: 14
+X-MS-Exchange-CrossPremises-Mapi-Admin-Submission:
+X-MS-Exchange-CrossPremises-MessageSource: StoreDriver
+X-MS-Exchange-CrossPremises-BCC:
+X-MS-Exchange-CrossPremises-OriginalClientIPAddress: 164.128.168.26
+X-MS-Exchange-CrossPremises-TransportTrafficType: Email
+X-MS-Exchange-CrossPremises-TransportTrafficSubType:
+X-MS-Exchange-CrossPremises-Antispam-ScanContext:
+	DIR:Originating;SFV:NSPM;SKIP:0;
+X-MS-Exchange-CrossPremises-SCL: 1
+X-MS-Exchange-CrossPremises-Processed-By-Journaling: Journal Agent
+X-OrganizationHeadersPreserved: DU7PPF380E4A36F.EURP192.PROD.OUTLOOK.COM
+X-Authority-Analysis: v=2.4 cv=Q4xHcI2a c=1 sm=1 tr=0 ts=6b112a62 cx=c_pps
+ a=z0tbH4EwQbV32YnaesDv8w==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=8gLI3H-aZtYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=tr3XZvuDWTETL0Uaxejn:22 a=8ys4xmT3Mru1TjC2zVq1:22
+ a=1JJ3q4uq0uWbcCHSbhcA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: yLdP-ZOnKDMveMM5i7PcmxpHrl3vciM5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzNCBTYWx0ZWRfX7Bq4hQvzSf9T
+ KpBnl6Gd26CiF16ATCmxkW2rneA77/Q5sKmi7WjNB4boh76TxrH1nTdnb9kDdAqpr8fQD+Q62oe
+ yPC5iPgk3DI5Lukz32xQINEu/VVbChM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzNCBTYWx0ZWRfX4gEkbLMEinoa
+ OAAL+xJFt9VRnNWsWhxZmr/eKNesEZmCSrpxvmbBxPFwxZiRADIHG8igpXNEPrKjL5jk16OP1/C
+ 4++lmU35j3GNGV/vbuJr74Pu+Y6IH1f9MnMQqN+E2mwat7gmPdt4MGAL83zItOozOh4Y2pVyplY
+ NCMs7WnxMmBLazsT/AN7+iLMoL5DXg7a4W9S8pmQKRurc77YcmEpLnCmQwcEZSdUZHjIz4hSIx1
+ qAFG3IKH62HfDT/s5tankGKsWcUuT/gwARRKuxjpgi7Ae/ypyNCWi/tqeoiFj+PxV3TWp+59sVo
+ GlfWbUiwuGS6N3O58naad3dLg2NngFZfzYGrnrf/zQScTZvO/cgGU3eUIkmwwWkjmPI9gCWkWJv
+ nmP0s7yJbKmnJGyoUc/ChuJtaSR2NrIMV1hTodE02bSSvX62Ghn+5Emt/urHWp+ifLvmYchoPKw
+ g3f1qNug7+jRZq1+xig==
+X-Proofpoint-ORIG-GUID: yLdP-ZOnKDMveMM5i7PcmxpHrl3vciM5
 
-Hi Ermenson,
+On 01/12/2026 01:59, Anton Danilov wrote:
+> Add ip6_gre_vlan_inherit.sh. It sends IPv4 and IPv6 packets with a
+> given TTL and TOS through ip6gretap, with and without a key, and
+> through ip6erspan v1 and v2, directly and through a VLAN device on top
+> of the tunnel, and checks on the receiving side that
+>
+>   - the outer hop limit and traffic class are those of the inner
+>     packet, with a VLAN tag in front of it or without;
+>   - on ip6erspan, the COS field of the ERSPAN header is the one that the
+>     inner TOS asks for, for IPv4 and for IPv6.
+>
+> The outer header is matched with tc flower and the COS field with tc
+> u32, and the packets are counted.
+>
+> Without the previous patches of this series 10 of the 24 checks fail:
+> the hop limit behind a tag on ip6gretap with a key, the hop limit and
+> traffic class behind a tag on ip6erspan, and the COS of IPv4 packets on
+> ip6erspan.
+> *SNIP
 
-Thanks for the patch and the detailed notes. I went through the server
-path and the locking and did not find a memory-safety or lock-order
-problem; checkpatch --strict is clean.
+Hi Anton
 
-One thing I would like to settle before it goes in: the duplicate link
-group. The global lock was exact, the hash is not. A multi-port peer
-whose proposal falls back from v2 to v1 can hash apart, and the server
-creates a second link group for that peer instead of joining the first.
-That is not only an attacker; a legitimate multi-port peer can hit it,
-and it changes behaviour from joining the first lgr to two lgrs. What
-happens to the peer and the resources in that case? If a duplicate lgr
-is not harmless, I would rather see the exact fix you decline to
-attempt: make smcr_lgr_match() see the pending link group, or key on
-something the v1/v2 decision cannot split.
+This looks to me like a functional copy of the l2_tos_ttl_inherit.sh 
+selftest.
+This test already asserts that TTL and TOS are correctly inherited for 
+gretap and ip6gretap.
+It does not test anything for ip6erspan, but could be extended to 
+include it.
+Since you're adding a test for ip6erspan, would not the same be needed 
+for erspan?
 
-Thanks,
-Mahanta
+BR
+Matthias
 
-On 02/12/26 6:42 pm, Ermenson Junior wrote:
-> On the SMC-R server path smc_listen_work() holds the module-global
-> smc_server_lgr_pending across the wait for the peer's CLC CONFIRM, which
-> smc_clc_wait_msg() bounds only by CLC_WAIT_TIME per receive. A peer that
-> sends its proposal, reads the ACCEPT and then stays silent holds the
-> mutex for six seconds or more, and every other server-side handshake on
-> the host waits behind it. Commit 8270d9c21041 ("net/smc: Limit backlog
-> connections") already describes the lock as host wide.
-> 
-> The mutex cannot simply be released earlier: a first-contact link group
-> has no active link until smcr_serv_conf_first_link() has run, after the
-> CONFIRM, and smcr_lgr_match() skips inactive links, so a second
-> connection of the same peer would create a duplicate link group.
-> 
-> So keep smc_server_lgr_pending for link group creation only, released
-> once the ACCEPT is out, and hold a per-peer mutex (one of 64, hashed on
-> the proposal's peer system id and both peer gids) across the whole
-> establishment phase. Lock order is per-peer, then global.
-> 
-> The key is a heuristic. It is exact when a peer's proposals that match
-> one link group carry the same gids, which holds for a single-port peer.
-> A multi-port peer whose proposal falls back from v2 to v1 can hash two
-> such proposals apart, and the server then creates a second link group
-> for that peer instead of joining the first. No key built from the
-> proposal can be exact, because v1 or v2 is chosen later, under the
-> global mutex; making smcr_lgr_match() see a pending link group would be
-> exact, and is not attempted here. Connections joining a link group over
-> different links can also land in different buckets. That is safe because
-> a joining peer sends CONFIRM_RKEY before its CLC CONFIRM, so
-> smc_llc_rmt_conf_rkey() has filled the rtoken row before the listen
-> worker looks for it; a peer that does not can only harm its own link
-> group.
-> 
-> This confines the CLC CONFIRM wait of an unresponsive peer to that peer.
-> It does not bound the peer-paced waits that remain under the global
-> mutex in smc_listen_rdma_reg() for a peer with an existing link group,
-> and it is no defence against a peer that chooses its key.
-> 
-> Tested on v7.4-rc5 with two kernels differing only by this patch, on
-> soft-RoCE with two RoCEv2 peers in separate network namespaces: an
-> unrelated peer's connect() during a silent peer's handshake went from
-> 4024.5 ms to 0.5 ms, while a connect from the same peer still waits.
-> Details, limits and what was not covered follow the --- line.
-> 
-> The problem was found and this patch, its changelog and the test lab
-> were written with Claude (Anthropic), used interactively, and reviewed
-> and tested by the author; Documentation/process/generated-content.rst
-> asks for this to be stated, and more detail follows the --- line.
-> 
-> Signed-off-by: Ermenson Junior <ermenson.sec@gmail.com>
-> ---
-> 
-> Notes for reviewers, not for the commit message.
-> 
-> HOW THIS WAS TESTED
-> 
-> Two kernels built from v7.4-rc5 (fe6ff8d5d675) with the same config and the
-> same script, differing only by this patch, booted in qemu with the same
-> initramfs. x86_64 defconfig + kvm_guest.config, SMC/SMC_DIAG/INFINIBAND/
-> RDMA_RXE/DIBS built in, DIBS_LO off so SMC-R is selected rather than SMC-D,
-> PROVE_LOCKING and DETECT_HUNG_TASK on. Both kernels built with zero warnings.
-> 
-> Topology: two network namespaces joined by a veth pair, a soft-RoCE (rxe)
-> device on each end, one UEID configured, two AF_SMC listeners on the server.
-> No RDMA hardware. The silent peer is simulated by dropping its CLC CONFIRM
-> with an iptables NFQUEUE handler on the server's INPUT chain; the peer keeps
-> its socket open, so from the server's side this is exactly a peer that
-> completes the proposal, reads the ACCEPT and then says nothing.
-> 
-> The number that matters is how long an UNRELATED peer's connect() takes while
-> a silent peer is in flight. All times are the client's measured elapsed_ms,
-> all connects returned rc=0.
-> 
->                                                    unpatched      patched
->   no silent peer (sanity)                              0.6 ms       0.5 ms
->   silent peer; victim is a second RoCEv2 peer,
->     own namespace and rxe device, nothing rewritten 4024.5 ms       0.5 ms
->   silent peer; victim is the SAME peer (control)    4170.1 ms    4352.1 ms
->   silent peer with a rewritten system id (see below) 4196.2 ms      0.8 ms
->   after everything drained                             0.6 ms       0.5 ms
-> 
-> The second row is the deployment that matters: two RoCEv2 peers, both
-> announcing the all-zero system id that a v2-only proposal carries, differing in
-> gid and in nothing else. The stalls are about four seconds rather than six
-> because the victim starts two seconds into the silent peer's six-second window.
-> 
-> The third row is the control and it is meant to stall on both kernels: two
-> first contacts of one peer still have to serialize, so a peer can still delay
-> itself. If that row had improved too, the improvement in the second row would
-> not have been attributable to the key.
-> 
-> A fast victim is only evidence if it really negotiated SMC, since a fallback to
-> TCP also returns rc=0 in well under a millisecond. The smc_switch_to_fallback
-> tracepoint was enabled for the whole run on both kernels; it fired exactly once
-> per run, at about 8 s, for the silent peer of an earlier phase timing out its
-> own CONFIRM_LINK wait (SMC_CLC_DECL_TIMEOUT_CL). No victim fell back.
-> 
-> Two things the lab made obvious, in the order I learned them. First, on
-> soft-RoCE no SMC-Rv1 can be offered (it needs IB_GID_TYPE_ROCE and rxe only has
-> RoCEv2 gids), and smc_clc_send_proposal() fills smc_clc_msg_local only when v1
-> is offered, so every proposal in this lab carries an all-zero id_for_peer. A
-> first version of this patch keyed the mutex on the system id alone, and the
-> only way to measure it was to rewrite id_for_peer in the attacker's proposal in
-> flight. That worked in the lab and would have isolated nothing on a real RoCEv2
-> deployment, where every peer announces the same zero id. The key now includes
-> the gid, and the decisive row above has two peers in separate namespaces with
-> their own rxe devices, differing in gid and in nothing else, with no field
-> rewritten. Second, that rewrite is itself the demonstration that the key is
-> chosen by the peer and authenticated by nothing, which is why the changelog
-> makes no claim against a peer that is trying.
-> 
-> In both kernels the silent peer's connection was confirmed to reach the
-> server's wait: its proposal was seen and its CONFIRM was dropped eight or
-> nine times over the 20 s it held the socket, eight on one kernel and nine on
-> the other. Without that check a fast victim would be indistinguishable from an
-> attack that never happened.
-> 
-> One thing in the logs I have not investigated: after the test, when the guest's
-> init runs poweroff with the silent peers' sockets still open, both kernels print
-> a hung-task report for poweroff in smc_cdc_wait_pend_tx_wr(). It is identical
-> on the unpatched kernel, so it is not this patch, and it is outside what I set
-> out to measure; I mention it so nobody finds it in a log and thinks it was
-> hidden.
-> 
-> No lockdep report of any kind appeared on the patched kernel, which is the
-> check that matters for the new lock order (per-peer mutex, then
-> smc_server_lgr_pending).
-> 
-> WHAT I COULD NOT DO, AND ONE MEASUREMENT I AM NOT QUOTING
-> 
-> Both peers are AF_SMC sockets in the same kernel, so a local client doing
-> first contact waits in smcr_clnt_conf_first_link() for a CONFIRM_LINK that
-> cannot arrive and holds smc_client_lgr_pending - the other global mutex - for
-> about five seconds. A remote attacker cannot touch that lock, but in this lab
-> it hides the effect of this patch: measured that way the victim went from
-> 4333.5 ms to 3052.0 ms, and 3052 ms is within a millisecond of when the
-> attacker's own client gave up (5052.5 ms after it started, two seconds before
-> the victim). The rows above avoid this by letting each peer complete one
-> connection first, so the silent connection that follows is first contact on
-> neither side; its client returned in 1.6 ms and 1.7 ms and held no client-side
-> lock. I mention it because that contaminated pair of numbers is what the
-> obvious version of this experiment produces, and read alone it says the patch
-> does not work.
-> 
-> Not covered: real RDMA hardware, SMC-D, SMC-v1 (soft-RoCE offers only RoCEv2
-> GIDs, so a v1 proposal cannot be produced on it), link groups with more than
-> one link, and s390. The SMC-D path is unchanged by inspection, not by
-> measurement.
-> 
-> The reproducer is a set of shell and C files rather than a single script. It
-> is not inlined here; I will send it to whoever wants it.
-> 
-> No Fixes tag and net-next, deliberately: the behaviour is as old as the first
-> implementation (0cfdd8f92cac, 2017) and was documented as host-wide by the
-> maintainers in 8270d9c21041, and this is a change to how the handshake is
-> serialized, not a backport candidate.
-> 
-> Per Documentation/process/security-bugs.rst, a reproducer for an AI-assisted
-> finding is not posted to a public list. Mine is a few shell and C files for the
-> namespace lab above; I will send them to any maintainer who asks.
-> 
-> One observation from reading the surrounding code that I have NOT measured and
-> that this patch does not touch. On the SMC-Rv1 path, smc_llc_srv_rkey_exchange()
-> re-reads num_rkeys from each ADD_LINK_CONT the peer sends and loops while it is
-> non-zero, with no iteration cap; max_links is a fixed 2 on a v1 link group, so
-> every v1 first contact reaches it, and before this patch that was under
-> smc_server_lgr_pending. Commit 2d1e7c5aaa33 bounded the v2 twin of this loop
-> this year and left the v1 one as it was; smc_llc_cli_rkey_exchange() has the
-> same shape on the client side. I cannot measure it here because soft-RoCE
-> offers no RoCEv1 gid, so SMC-Rv1 cannot be negotiated on this lab. I will send
-> a bounded-counter patch for it separately rather than fold it in here.
-> 
-> checkpatch --strict reports no errors and no checks. It reports one "Unknown
-> commit id" warning, for 8270d9c21041, the only commit the changelog cites; git
-> was not available in the container where checkpatch ran, and the commit
-> resolves with the title used here.
-> 
-> Tool use, as Documentation/process/generated-content.rst asks. The tool was
-> Claude (Anthropic), driven interactively by me over one session. It read
-> net/smc at v7.4-rc5, located the hold across the CONFIRM wait and the
-> smcr_lgr_match() active-link condition behind it, proposed the per-peer key,
-> and wrote the hunk in this patch, the changelog, these notes, the kernel build
-> scripts and the namespace test (the guest init script and the netfilter helper
-> that drops or rewrites CLC messages in flight); it also ran the two-kernel
-> measurement. Four adversarial review passes by separate model instances were
-> run before sending and changed the key (system id alone to system id plus the
-> gids), the target tree (net to net-next) and several claims in the changelog
-> that did not survive them. I reviewed the patch and the measurement and
-> take responsibility for both.
-> 
->  net/smc/af_smc.c | 62 ++++++++++++++++++++++++++++++++++++++++++------
->  1 file changed, 55 insertions(+), 7 deletions(-)
-> 
-> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-> index bfc0c7e71a12..d2858e75fc1d 100644
-> --- a/net/smc/af_smc.c
-> +++ b/net/smc/af_smc.c
-> @@ -26,6 +26,7 @@
->  #include <linux/if_vlan.h>
->  #include <linux/rcupdate_wait.h>
->  #include <linux/ctype.h>
-> +#include <linux/jhash.h>
->  #include <linux/splice.h>
->  
->  #include <net/sock.h>
-> @@ -66,6 +67,34 @@ static DEFINE_MUTEX(smc_client_lgr_pending);	/* serialize link group
->  						 * creation on client
->  						 */
->  
-> +/* Serialize the server-side establishment phase per peer, hashed on the
-> + * fields of the proposal that smcr_lgr_match() compares: peer system id and
-> + * both peer gids. The system id alone is all zero in a v2-only proposal.
-> + * Keeps further connections of a peer out of smc_conn_create() until a new
-> + * link group's first link is active, which is what smc_server_lgr_pending
-> + * used to cover across the peer-paced CLC CONFIRM wait. See the changelog
-> + * for what the key does not pin.
-> + */
-> +#define SMC_SERVER_PEER_PENDING_BITS	6
-> +#define SMC_SERVER_PEER_PENDING_SIZE	BIT(SMC_SERVER_PEER_PENDING_BITS)
-> +static struct mutex smc_server_peer_pending[SMC_SERVER_PEER_PENDING_SIZE];
-> +
-> +static struct mutex *
-> +smc_server_peer_pending_lock(struct smc_clc_msg_proposal *pclc)
-> +{
-> +	struct smc_clc_v2_extension *v2_ext = NULL;
-> +	u32 key;
-> +
-> +	key = jhash(pclc->lcl.id_for_peer, SMC_SYSTEMID_LEN, 0);
-> +	key = jhash(pclc->lcl.gid, SMC_GID_SIZE, key);
-> +	if (smcr_indicated(pclc->hdr.typev2))
-> +		v2_ext = smc_get_clc_v2_ext(pclc);
-> +	if (v2_ext)
-> +		key = jhash(v2_ext->roce, SMC_GID_SIZE, key);
-> +
-> +	return &smc_server_peer_pending[key & (SMC_SERVER_PEER_PENDING_SIZE - 1)];
-> +}
-> +
->  static struct workqueue_struct	*smc_tcp_ls_wq;	/* wq for tcp listen work */
->  struct workqueue_struct	*smc_hs_wq;	/* wq for handshake work */
->  struct workqueue_struct	*smc_close_wq;	/* wq for close work */
-> @@ -2462,6 +2491,7 @@ static void smc_listen_work(struct work_struct *work)
->  	struct smc_clc_msg_accept_confirm *cclc;
->  	struct smc_clc_msg_proposal_area *buf;
->  	struct smc_clc_msg_proposal *pclc;
-> +	struct mutex *pending_lock = NULL;
->  	struct smc_init_info *ini = NULL;
->  	u8 proposal_version = SMC_V1;
->  	u8 accept_version;
-> @@ -2524,6 +2554,12 @@ static void smc_listen_work(struct work_struct *work)
->  	if (rc)
->  		goto out_decl;
->  
-> +	/* The key comes from the proposal, which has already been received and
-> +	 * validated, so the per-peer lock can be taken first. Lock order is
-> +	 * always per-peer lock before smc_server_lgr_pending.
-> +	 */
-> +	pending_lock = smc_server_peer_pending_lock(pclc);
-> +	mutex_lock(pending_lock);
->  	mutex_lock(&smc_server_lgr_pending);
->  	smc_rx_init(new_smc);
->  	smc_tx_init(new_smc);
-> @@ -2531,18 +2567,25 @@ static void smc_listen_work(struct work_struct *work)
->  	/* determine ISM or RoCE device used for connection */
->  	rc = smc_listen_find_device(new_smc, pclc, ini);
->  	if (rc)
-> -		goto out_unlock;
-> +		goto out_unlock_global;
->  
->  	/* send SMC Accept CLC message */
->  	accept_version = ini->is_smcd ? ini->smcd_version : ini->smcr_version;
->  	rc = smc_clc_send_accept(new_smc, ini->first_contact_local,
->  				 accept_version, ini->negotiated_eid, ini);
->  	if (rc)
-> -		goto out_unlock;
-> +		goto out_unlock_global;
-> +
-> +	/* Link group creation is complete, so the global lock is not needed
-> +	 * across the wait for the peer's CLC CONFIRM below. The per-peer lock
-> +	 * still keeps further connections of this peer out of
-> +	 * smc_conn_create() until the first link becomes active.
-> +	 */
-> +	mutex_unlock(&smc_server_lgr_pending);
->  
-> -	/* SMC-D does not need this lock any more */
-> +	/* SMC-D does not need the per-peer lock past the ACCEPT either */
->  	if (ini->is_smcd)
-> -		mutex_unlock(&smc_server_lgr_pending);
-> +		mutex_unlock(pending_lock);
->  
->  	/* receive SMC Confirm CLC message */
->  	memset(buf, 0, sizeof(*buf));
-> @@ -2573,7 +2616,7 @@ static void smc_listen_work(struct work_struct *work)
->  					    ini->first_contact_local, ini);
->  		if (rc)
->  			goto out_unlock;
-> -		mutex_unlock(&smc_server_lgr_pending);
-> +		mutex_unlock(pending_lock);
->  	}
->  	smc_conn_save_peer_info(new_smc, cclc);
->  
-> @@ -2589,8 +2632,10 @@ static void smc_listen_work(struct work_struct *work)
->  	smc_listen_out_connected(new_smc);
->  	goto out_free;
->  
-> -out_unlock:
-> +out_unlock_global:
->  	mutex_unlock(&smc_server_lgr_pending);
-> +out_unlock:
-> +	mutex_unlock(pending_lock);
->  out_decl:
->  	smc_listen_decline(new_smc, rc, ini ? ini->first_contact_local : 0,
->  			   proposal_version);
-> @@ -3463,7 +3508,10 @@ static struct pernet_operations smc_net_stat_ops = {
->  
->  static int __init smc_init(void)
->  {
-> -	int rc;
-> +	int i, rc;
-> +
-> +	for (i = 0; i < SMC_SERVER_PEER_PENDING_SIZE; i++)
-> +		mutex_init(&smc_server_peer_pending[i]);
->  
->  	rc = register_pernet_subsys(&smc_net_ops);
->  	if (rc)
 
