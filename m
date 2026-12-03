@@ -1,61 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323739;
-	b=U4I60azUlY9z277Am0mlR/nE7hortXq8Na+fNiK5HVOmYaPoLZMAl8P+zTChr1jg1qx/
-	 HEfAY1lq1MwL6IARMbcIdEDj3glF9HOvcZR+jkMpaWpRGorLOToysH4wx1XaDkJFrXkID
-	 ttq56DrvhwdKaM+IOlBrye9tXM8yheqx72m3iPEZjnAnapqpjY3pJCCKfPD4n2EK6tGwM
-	 idW8j7ROS8uGang8Uq4989ZS5UF8Kb4ICqYKhuY+1USJYRs70/3quwgCMVO744jZlYzUx
-	 TrZgCdCGqDwplmocNtZe85lbeLw1Z4acWujxleJeysY7KymmzSOcYd+h1NS11Y38pgA==
+	t=1796323770;
+	b=uRp8Uj9/+Xl3qV6gM/Nm6x4xJRhABWkf2dhSuETaE5pzOJ5R2AVr+Hfoj+WxF2naXapN
+	 +nck4JGP6afB783jFO+fqRRB4svYM5aPsBa4MY3sSLABSvPPYaUtZDSsfzTHtoH8Jma8v
+	 Sy+konb4o9X+fgnEjmxOe+Siu/qcQKv+tP9sTjiisthtzfU4/7kMs6ma/APvRKOO4uXA1
+	 OIDuGnhtwNZbkMfzCCqh3MpPo31njK4m61opZGHRqyEilXz+qfCcLC0oYfgyNkQULN9Jp
+	 D5on/V10Njlkz31HlpvRZUg5f4HGiVPr0RW4NDmlrc+eJFBxhkvlyzycEZeaWD7gBPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323739;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9shKEpDAJpaeL/GmNv941hu9UuSknoybQvvVvx1gFQY=;
-	b=aAa6dtN9XXB0cUzdqo31OxRHOD2a3iru1LpF43H7/AGIBzpLajF/yOQucMktqWcH0V0n
-	 Fy1guOji/jjphEvKv9vAnIZCjkV1UCwuu/3Wdldwuzt+2+F5NuawvzJeoVXhZJC1gTuEV
-	 W5KI5rkpb2+zAXodhyrP7oz/pZM+2WWQLZ/ra0J52oKx34myTxdxy+bSZI4bh4JVaPPld
-	 5xrKTasc7l2yevV5e7fS6t5j4I6YHzdAC0Y7goxyCWOPPk42WElxBoOU/8Qyd0pTki6ht
-	 MHBs85/EqJD8TQxSxdk4SE+BvtXqGVFSPCpaeSTVbxfHLKVrDvXwQcNeiRKHdIXeXTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323770;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jY7UO492VYhUQK3++eEzpzdzcMUdags3/ROYf5jjyII=;
+	b=O2tQwqJRz8eqhCuC+7gwRVXrGehg8xTPzp7/HoiRKlL0DS0E/iOqEqEe/RRq/s5zdX7T
+	 ppXgYySeUa/YGyoflKHuvAa1xuj9SASav5jda5U12xH2IEdtCNaCt446fPji/ywNpnT2D
+	 jezoplt3HFIydfSfoqMjXkSlcWi2cgICjvYtAukXpIeZ1oDK1Zww0Luola/ebfermO6Wh
+	 y5IdyrfEsbfAbncaYR3TnYw0+5fQBEw5xSkoz0RNKkCmO6zoejbGNh0dvgeTHZjbPnNuQ
+	 1HlQKRUErwP4rmeTKJGFMowUHyY8eHgt2XSykIpXk6i8G3tItLN/6AIeEU1k7NhsYKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aBTR/JKM";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=I+1Tt2Bb;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A5C606A322;
-	Thu,  3 Dec 2026 18:48:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA28606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 18:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDA28606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aBTR/JKM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 938921F00893;
-	Thu,  3 Dec 2026 18:48:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323738;
-	bh=9shKEpDAJpaeL/GmNv941hu9UuSknoybQvvVvx1gFQY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aBTR/JKM9tMK6i1UKsk+ioGBy8BxKgWUM+WhKWO+x7CuOzV6VWC1d5p3Pq5qEx9ir
-	 EsZpaU+ukJqDm9HK1F16PNyLEAyN9W6kxBxVxoWEtnLjXGpXYXdB40cgU4PzbFXPRl
-	 xu5vhlj7PosCusUohsBulcPAvoAZEsndao6BXWAI5moSmqG/4QziKAQATQgbxTD7uN
-	 dRSDqlV9YeRcDY7h8Do/5unhWurR6I67IlfE1kfi1aKyN0dAmTqyyYHWQAOgQim4Gb
-	 nm7fT0D62hNllw/9ZC9Vd0qF5/ONzEbCkbCexmHxFL5NSEwJjWOag/eXlJAMwMvSTF
-	 KV9w8X7+HU1hA==
-Date: Thu, 3 Dec 2026 12:48:56 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: David Yang <mmyangfl@gmail.com>
-Cc: netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Jijie Shao <shaojijie@huawei.com>, devicetree@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jian Shen <shenjian15@huawei.com>,
-	Conor Dooley <conor+dt@kernel.org>,
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=I+1Tt2Bb
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-949b0d32315so3926585a.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 10:49:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796323767; x=1796928567; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jY7UO492VYhUQK3++eEzpzdzcMUdags3/ROYf5jjyII=;
+        b=I+1Tt2Bb1F/NWEgEkRU6H31liL3K4zEjHGyG651U2E+KdXMXMevV4NdHdkdSceWHSF
+         g3p7YQLP7gXmE8zEdDofQSm6h7N2vpTLGG7zv12fxn4DNhTCjwxUfab4YfV+BHn3Bn0F
+         EgK/AgOiPZ70CE0n0gaO2GVymUTknM6+4gm8ZJJz44FDE2nc0TJGfqjik6BQ/yAcmtYz
+         k0E2ZS+v5vh42kzNVDCvqQr8StKl8c/ek81xedfogQ3a8qHkf99IleFEbKTgW9+xeJ/O
+         Xn9JNHVY3heJqe6AoGNgKBgYcyHsu0OhX41jmkod0lVf4t99b9J07ZSru5ng10yKqUKf
+         aEww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796323767; x=1796928567;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jY7UO492VYhUQK3++eEzpzdzcMUdags3/ROYf5jjyII=;
+        b=LxRg8Mjvu2K/AI6amtEjvyzquiZ1S/BlwcVn5GUc6E/7Lb8XEU7zHpmUAEgRD1EsQn
+         FdxS0hPGcVK8OkjxI2v5H0oMArn8xINwAQZ7WkzUkJVVfqQNHtP8F/Ji5nT73QwwwJd9
+         dE/Lxu3OSjjo6TVWZdsOKsLGXfXEzR201RRhnJM8HmzXIXP1hWS3ncp8nVmmcQgujvT3
+         wxxiVaetdzW5E/LzwlE5izBxiHkxyEUAiKfoZzxgyjkK1owx0ecg6MwUPl7k2+883dYB
+         5mQDqKpFdUnzs65scv5UJ30VrsoHpe/LBJCzS3wE9x5odB/6nf0O/8fddyDF1PPdrUq2
+         dJVA==
+X-Forwarded-Encrypted: i=1; AL+hErH9b8H8DKVt1KCpGi4jkDdl4rRD8cs9F65KpSooiu3V5YIEzKVSqGDGEhJYLt46+GYo4CDlW6w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zb/QHUsVsv5o5emgzPij9rcDhfb8jOwrZpL1NT7dzStdtLVyq
+	mwe5djT2jVf2hhL85y3dl5nUF9cLiGOHiIZBQvd2kxOWym4sXU8iCvqkO0LvJoBPwE8=
+X-Gm-Gg: AZFdTZeyaDzhi7LtzSjgntN3tAaeteWAssqW3kchqulR4YfzKZxZ2Fe1padCuImhsn/
+	3A9UmmaDQKAnT+KVh8c8RrrSfvTgjdRy5U9a+d2hfERnHDjKQYU6UnMPxu0y0fQOkTGdai+1ivd
+	LqahlBLbnK+b+GmaDLqIMz2h73r/EIF9ItVISNFIZIEXn1gGKS9bdQE7bZKdXjXBWVWs2gKtTte
+	oCbLQX0RCTPNTXCHyxznGrvTtY5lyG/86c+ARI7cDEFpdIxWqtIUzVHGLwlwa1IUuLtcKYkkFoE
+	yNrE2VyYDvai6nLcwexbkFTdZOX2Gx8q99sZF7RcPgUvs/rMCS6549Ipyu68JJkWCIoXX6bN+JT
+	yaGwdDvxizgtBq1XicaHGB01ya+KUos2z99ouXHqLVOL5KxPn83+at/r7o6oEN81zi+fyGczekA
+	m/QzUNK4zj0BWXqmO8ZdKVg0iQ8N0RlWwoQligpN/e2u+DWUsgUtgnccW9289J25ccn8aGkJJP2
+	YqGEtMSxOZhQ1MQlvGkfH5lYgvYMG55LAEF5PQ9Y+oE0cHwmZvQEASpkZ3TxcdWjuNGme5/GIsC
+	qeONzRoag+/hWY6kLTqo2tZ5ZxyWz9XdLlsyhgOVlo9dAz5kemKVQ7fpuT/88K1PA0rLH847e/t
+	2hw==
+X-Received: by 2002:a05:620a:2702:b0:949:6fd6:d05c with SMTP id af79cd13be357-949ba9acb3fmr7928399585a.42.1796323767516;
+        Thu, 03 Dec 2026 10:49:27 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:c810:be07:df67:ac94])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4f52f3sm11266385a.32.2026.12.03.10.49.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 10:49:27 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
 	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>
-Subject: Re: [PATCH net-next v5 2/5] dt-bindings: net:
- hisilicon,hisi-gmac-v1: Add mdio bus child node
-Message-ID: <179632373631.162541.2882288460329982700.robh@kernel.org>
-References: <20261127130729.1263920-1-mmyangfl@gmail.com>
- <20261127130729.1263920-3-mmyangfl@gmail.com>
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] vsock: wait for EOM before reporting SEQPACKET readable
+Date: Thu,  3 Dec 2026 13:49:26 -0500
+Message-ID: <20261203184926.10262-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,22 +109,75 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127130729.1263920-3-mmyangfl@gmail.com>
+Content-Transfer-Encoding: 8bit
 
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-On Fri, 27 Nov 2026 21:07:25 +0800, David Yang wrote:
-> This adds an optional mdio bus child node. If present, the mac will
-> look for PHYs there instead of directly under the top-level node. This
-> eliminates any ambiguity about whether child nodes are PHYs, and allows
-> the MDIO bus to contain non-PHY devices.
-> 
-> Signed-off-by: David Yang <mmyangfl@gmail.com>
-> ---
->  .../devicetree/bindings/net/hisilicon,hisi-gmac-v1.yaml    | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
+For SOCK_SEQPACKET, virtio_transport_notify_poll_in() and
+vsock_data_ready() check the number of queued bytes, so poll reports
+the socket readable and blocked poll and epoll waiters are woken before
+the packet carrying EOM has arrived, while a nonblocking recv still
+fails with -EAGAIN. Check for a complete message instead in both
+places. SO_RCVLOWAT then no longer affects SEQPACKET poll results or
+data-ready wakeups.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v2: Also skip the data-ready wakeup for an incomplete SEQPACKET
+message, as Bobby Eshleman suggested, and drop the comment from v1.
+v1: https://lore.kernel.org/all/20261202181307.73934-1-bugs@stellman-greene.com/
+
+Tested on net 90ae4042bd9f (7.4.0-rc4) in an arm64 QEMU guest with KASAN
+and vsock loopback: with a test-only three-second gap before EOM, poll
+and epoll reported readable while recv failed with EAGAIN in 12/12
+samples on plain net and 0/12 with the patch; with SO_RCVLOWAT=4096,
+a blocked poll or epoll woke for a complete 26-byte message with the
+patch and stayed blocked until the test's timeout on plain net; and
+vsock_test ran IDs 0-43 on both local peers, with both exiting 0.
+
+Found with Quality Playbook
+(https://github.com/andrewstellman/quality-playbook) running Claude
+Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
+
+A reproducer is available on request.
+
+ net/vmw_vsock/af_vsock.c                | 3 ++-
+ net/vmw_vsock/virtio_transport_common.c | 5 ++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 1d7d53542724..d403d3226ef8 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -1117,9 +1117,10 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
+ 
+ void vsock_data_ready(struct sock *sk)
+ {
++	int target = sk->sk_type == SOCK_SEQPACKET ? 1 : sk->sk_rcvlowat;
+ 	struct vsock_sock *vsk = vsock_sk(sk);
+ 
+-	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
++	if (vsock_connectible_has_data(vsk) >= target ||
+ 	    sock_flag(sk, SOCK_DONE))
+ 		sk->sk_data_ready(sk);
+ }
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index 1e762a480df4..7baab79d5808 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -1107,7 +1107,10 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+ 				size_t target,
+ 				bool *data_ready_now)
+ {
+-	*data_ready_now = vsock_stream_has_data(vsk) >= target;
++	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
++		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
++	else
++		*data_ready_now = vsock_stream_has_data(vsk) >= target;
+ 
+ 	return 0;
+ }
+-- 
+2.53.0
 
