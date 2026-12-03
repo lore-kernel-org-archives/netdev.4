@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285120;
-	b=Tslta1jYvPgoT6b9FDwJoujxngu+Yk/qgWyukOUEFGFLZyAaVn5SZ6AE/e1fCJ5zD9rT
-	 tdkAMRWHg4FNjbUQJqd6+KJqk5fr0ea21B1xvWeHBRLdG6O7Er8pbA7xzeKd//VvRisTq
-	 zs+cYqYtvWD/3jaaxKQBqWEhZQ1jxih8xof4oRfCW1AxBgSjfYBYwtDIjkgI96M1n+h+3
-	 voFLUVsXyIdhAl84i5wLkCLvI4WFPp+B4cwwadZ7Xkl75myY2UtgX2K8Oc1mGw7ASbVzp
-	 8tFWM01wdCkkR5mvdea6gm5iut5emTX03TA4Wq9/pnJGxFDO+Ifk+97V7sXVMYOZM1Q==
+	t=1796285121;
+	b=xicbcnxmS158HaY2Q3r3qXOLqewJqc1RVE47ZniVDxo7T56SFjsA56SeAqYCGYoNsWso
+	 tRlgogKXRNDkgrmGREl3DkwKf3vTjE7wN6qTEY0jak+5e4PaG1yRS1GK6KfpW2JoM/wCc
+	 1KoXt9HkxuJQIzGd1/OJlezXledSl6EPfyDr+FOC/ipHOEeAX1UwC21C7g0tfZZ+17Bfb
+	 7k26wyfv1ZyX+QIcyMbJtRwLiltAuJiQvuCmatAIQwqG/peQdNQU9cGc4fWn0j6RGf6hA
+	 l9fHJd59gli2u5mlxmoCkOb+P2I3+VRhkkkcmT0WKoEP9Ca8i+3yRCReDRhcWO5SgjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285121;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=8Jr9DEZR86jZL7tMDUW7wMEzyTYi+pVMvN+wobisBBg=;
-	b=2tO8uLg+gYFZ6dwm7nreHzRjWOgfQ4iUQ24a29merkPR6yphHkcLyGGUU4WmKdt12HSD
-	 PQ0ZWJ12UVA1YALCMJ8Hfkf5YD6bIn7c+vh2VmpjSJZMWQ8P+fVLZYDX56SckLuzHh0wU
-	 6H7Iz+9yl4w4Y/Fv1GbeBoFoFwCAG7XwHr8qnFk+XRWnEghzS1Tu2feSbVVm1p74M7lSw
-	 hZrp2nVV/ijvUKm/RUbNqqOIbI4coj+Y8kvSywu4Vj7eD4+s6FwIjEuUHQ/mVKaM+hu+f
-	 7mJc/mU6sIjJfJHSCrWoT64XJZAPEwFfG4rrjub675OCzbwg5S0ECt1YGjFKx+bz9dg==
+	bh=RjWpVDxfHe9Opr2vui4JpC2POXVBRW5iT+TU2mB1mzc=;
+	b=1fEWBCrToabZdeba38zlWJTrqbEDB0A32iqDr4yuJYI3gpF/GRsKNM5U2JrbcFVTkEnz
+	 vyGlRGYWdxQuk4uOmwMD93qWA0x8wvNLrztr4Eq/IiArMr/i7s7n6+FNV+206RsReRR94
+	 OmOAk1n0R3LGmydX7P437dPdG6+F9jW1WstzE6hzmm6zGvPYwk38+AsZbD9HvWvtVYuGe
+	 vjR3cOWm1gUMoV/lDcr9GhAfP86FhQIidxVnZnxx1MlBkEXtBN1ckVRHv2PGWTOeyOgqB
+	 ciG5wIqKOWmTUrYfhhkw0U7GA2w0nO+GEkgIBSLrsLtytm6crZPQIssk0eQalENQT3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=hsUOYWM3;
-	arc=none smtp.remote-ip=185.136.64.227
-Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=CuwROPGS;
+	arc=none smtp.remote-ip=185.136.65.227
+Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226CC606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE367606A683
 	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:05:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 226CC606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE367606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=hsUOYWM3
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 2026120308051899caf25cd200020753
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=CuwROPGS
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 2026120308051858f4050faf000207d4
         for <netdev@vger.kernel.org>;
         Thu, 03 Dec 2026 09:05:18 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=alexander.sverdlin@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=8Jr9DEZR86jZL7tMDUW7wMEzyTYi+pVMvN+wobisBBg=;
- b=hsUOYWM3xj3YEnF7C0DzCXLOc+epBTbTojsGSpK/waAuxj4eswWgBncSbSxvHpqB/dZhIE
- cYFtQP6sqydHkCxGJdgifN4xGPSobaxEkDdB9rGlcqCsZPv/zyNbaANqmOLd2EliG/gHvCQm
- VsTKzg9cXn6QVImYrt3Q/D3hCZKUwE012B2OlV/levdlLTHoX8tB6Ur6fu8lHnyfQTZk3U/R
- ZLLfna4UIWhQofKMb8CaTOs6bh3eAcYfyJNN81YDkkkX5GcHBzcwSwu/r8KiHHbAC6olTV7f
- gMvGnHY3QWVhq0HfJlAipeG7fCD5Z+kqq5ViljubPX1tVlh1DhRIax6Q==;
+ bh=RjWpVDxfHe9Opr2vui4JpC2POXVBRW5iT+TU2mB1mzc=;
+ b=CuwROPGSF+k+1Z/VyfkEhATO3VlPBuRfAjZclV6nuj15NybrHa/dWE7o89rp8zP+7UciHd
+ BuOP5opqbZPbNjGeiGyFpLbgdTXWdTcrBozCMhkkWHB8VXY1rBIB0QWqTJ35JtRoaCHScA30
+ uHTnMxsmKbwnRFhN5HtJRecC3TryiYdlVZ/FgJPIN5WjvPj+FXARAAzsNNY7xSI6LJ2iOihB
+ We3XQgtp6zRcyWIcW4rWWCZpRbQHH8Dzq1X+KjikLcmiI7+uzK+bBZ1gd4khODKVN6rFbiYP
+ eUB7mNQ3I/SGbnDHPUDA31JEy459i2LT0+I/iGrce7LaJlAcayjG3nVw==;
 From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
 To: netdev@vger.kernel.org
 Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
@@ -62,10 +62,11 @@ Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	Murali Karicheri <m-karicheri2@ti.com>,
 	Grygorii Strashko <grygorii.strashko@ti.com>,
 	Mugunthan V N <mugunthanvnm@ti.com>,
-	linux-omap@vger.kernel.org
-Subject: [PATCH net-next 2/3] net: ethernet: ti: cpsw: forward unknown VLANs in promiscuous switch mode
-Date: Thu,  3 Dec 2026 09:05:10 +0100
-Message-ID: <20261203080514.577407-3-alexander.sverdlin@siemens.com>
+	linux-omap@vger.kernel.org,
+	Lukas Stockmann <lukas.stockmann@siemens.com>
+Subject: [PATCH net-next 3/3] net: ethernet: ti: cpsw: don't untag frames on DSA conduit
+Date: Thu,  3 Dec 2026 09:05:11 +0100
+Message-ID: <20261203080514.577407-4-alexander.sverdlin@siemens.com>
 In-Reply-To: <20261203080514.577407-1-alexander.sverdlin@siemens.com>
 References: <20261203080514.577407-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: netdev@vger.kernel.org
@@ -83,57 +84,49 @@ Feedback-ID: 519:519-456497:519-21489:flowmailer
 
 From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-In switch mode the ALE is VLAN-aware and the Unknown VLAN register is left
-at its reset value, so frames tagged with a VID the ALE doesn't know are
-dropped even if the interface is promiscuous.
+cpsw_rx_vlan_encap() strips the VLAN tag of received frames and passes it
+as hwaccel tag, unless the host port is in the force untagged egress mask
+of the VLAN. In the latter case the tag is lost. In dual-MAC mode this is
+the case for the port VLANs, which default to VID 1 and 2 if not
+configured in DT.
 
-This breaks DSA switches with VLAN-based tagging protocols, like LAN9303,
-which encodes the source port in the VID: DSA puts the conduit into
-promiscuous mode, but the ALE drops the frames coming from the switch.
+DSA tagging protocols which carry information in the VLAN tag, like
+LAN9303, which encodes the source port in the VID, then interpret the
+payload as the tag. Frames from LAN9303 port 1 are dropped with "Dropping
+packet due to invalid source port".
 
-dual_emac mode already bypasses the ALE in promiscuous mode. In switch
-mode program the unknown VLAN member list and flood masks to all ports
-while promiscuous. The unknown VLAN force untagged egress mask stays 0,
-so the tags are preserved.
+Hand the frames to DSA as received if the netdev is a DSA conduit.
 
-Fixes: 0cd8f9cc0654 ("drivers: net: cpsw: enable promiscuous mode support")
+Fixes: 4b41d3436796 ("net: ethernet: ti: cpsw: allow untagged traffic on host port")
+Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
 Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 ---
- drivers/net/ethernet/ti/cpsw.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/net/ethernet/ti/cpsw_priv.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/ethernet/ti/cpsw.c b/drivers/net/ethernet/ti/cpsw.c
-index 14350ec5b7d0c..1390bf5ecba8c 100644
---- a/drivers/net/ethernet/ti/cpsw.c
-+++ b/drivers/net/ethernet/ti/cpsw.c
-@@ -150,11 +150,27 @@ static void cpsw_set_promiscious(struct net_device *ndev, bool enable)
+diff --git a/drivers/net/ethernet/ti/cpsw_priv.c b/drivers/net/ethernet/ti/cpsw_priv.c
+index 0580a7885d339..60f9db93ba735 100644
+--- a/drivers/net/ethernet/ti/cpsw_priv.c
++++ b/drivers/net/ethernet/ti/cpsw_priv.c
+@@ -18,6 +18,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/skbuff.h>
++#include <net/dsa.h>
+ #include <net/page_pool/helpers.h>
+ #include <net/pkt_cls.h>
+ #include <net/pkt_sched.h>
+@@ -248,6 +249,10 @@ void cpsw_rx_vlan_encap(struct sk_buff *skb)
+ 	/* Remove VLAN header encapsulation word */
+ 	skb_pull(skb, CPSW_RX_VLAN_ENCAP_HDR_SIZE);
  
- 			/* Flood All Unicast Packets to Host port */
- 			cpsw_ale_control_set(ale, 0, ALE_P0_UNI_FLOOD, 1);
++	/* VLAN tag may carry DSA tagging information, keep it intact */
++	if (netdev_uses_dsa(skb->dev))
++		return;
 +
-+			/* Forward packets of VLANs unknown to the ALE */
-+			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_VLAN_MEMBER,
-+					     ALE_ALL_PORTS);
-+			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_MCAST_FLOOD,
-+					     ALE_ALL_PORTS);
-+			cpsw_ale_control_set(ale, 0,
-+					     ALE_PORT_UNKNOWN_REG_MCAST_FLOOD,
-+					     ALE_ALL_PORTS);
- 			dev_dbg(&ndev->dev, "promiscuity enabled\n");
- 		} else {
- 			/* Don't Flood All Unicast Packets to Host port */
- 			cpsw_ale_control_set(ale, 0, ALE_P0_UNI_FLOOD, 0);
- 
-+			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_VLAN_MEMBER,
-+					     0);
-+			cpsw_ale_control_set(ale, 0, ALE_PORT_UNKNOWN_MCAST_FLOOD,
-+					     0);
-+			cpsw_ale_control_set(ale, 0,
-+					     ALE_PORT_UNKNOWN_REG_MCAST_FLOOD, 0);
-+
- 			/* Enable Learn for all ports (host is port 0 and slaves are port 1 and up */
- 			for (i = 0; i <= cpsw->data.slaves; i++) {
- 				cpsw_ale_control_set(ale, i,
+ 	pkt_type = (rx_vlan_encap_hdr >>
+ 		    CPSW_RX_VLAN_ENCAP_HDR_PKT_TYPE_SHIFT) &
+ 		    CPSW_RX_VLAN_ENCAP_HDR_PKT_TYPE_MSK;
 -- 
 2.56.1
 
