@@ -1,95 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270341;
-	b=KBVxXtm36SEs6JY3HTZQd7qsL591fHnsg/VccDnogZ6FDqbGmAqBZcEof5UjaJ4q86zC
-	 WMf37zyNyGwc82og60q5cJW0NvjLoseyphgFTAGHQ8wmpyVRyp5DebCVd+przMYTjutdH
-	 tMsmOoOsNFbWSt1Wh8hyJh/tRVxlDIyqufLd396Ow0+mblDUA61lnENSCAMGKmW7ZuZBp
-	 lnVB7vihKGEWL84vPRIG6rUlaw+C4pq/uDucibkwP0EB/3kD0pJohAeVAIwZp4/Dn9iuM
-	 sJhIHMS6BFbON+QEOka4H4rwrg7fTU/Kzqqq4G8VuI0stFMO3PmLR21/SLW283r9Hkw==
+	t=1796270381;
+	b=LeHi/4VssuGWIPL5tLjP/FK/nTsv3adKQhNLVa1tZnRzi56FM0gtnEEOiz5uV6OVLIEZ
+	 r4zQr0lEp3cdtr2AnI3h5HIBt52RHw/mTl2XuWqcSozAfjxf1km9+hpAYtzJ2+2E6aobR
+	 avKLxFPtQm8YwedPseH9gulMCIt7exbK7csFuivXnEJ5uQPAzXtf5yzQvZfxDlt1oh3Hp
+	 EATwoAnHb6Q8ICeJRIkRU98lg4ZxdvDfL1lpl+pHXINodJwVQ51fnkYCbLmxEkRVUgbnQ
+	 w0TWbIdNwaJ5pGwCdpBg/KSPmRgvA5JNj0WDVkAaKgbtpUlFWGoXHDSLXVBiKt2FXCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270381;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Pkg2LdJv7FcWs6MWbGopLBQkXtHcxc+SQ+DbC2K76WM=;
-	b=z2Z/nU3eFHHEuzgtFTz9BzCniGStfkwzKzS6lAssQUK2F0fcWnhR18lC5iihflFp5+xI
-	 UWsfRiZdTMwBAHeCDychcxMQlU8ONzF7DsuAKWSOP1hDmkgPoCLmhsLs0cFY0U+Ne/K+B
-	 zkAAJ74w2CMiDRE6J+DKrpBnv0LWhNKfAzzOXJRhgW0tsGr29a1t3Iwx6Px4tcLC9Lhn3
-	 pjSUtPJVJ+kIh/qhNLKl/4xqmqf8wd/U95wxj2KQFRwkYi7qcOTO855QwEn3f8w354pyL
-	 p66dv71TxQ/WPTv1yn+rP2JI8IzWTh/3fyQeo/3hs36muBVGQfTm2HkfiOIjgnvXNTQ==
+	bh=yxyurfhNplXDYNzEX/ejfJMkAVWGC6OvjxA8Trm0AMw=;
+	b=rUwaRJRwUs4NE0SImhLY+OgKpD/XhgiOjIxOP+1Q+twvwnFmoHDlgoWj/p4oISrWIcqV
+	 o0tTsf3DLnJmwqhSGX6In9UQhbDq+byB1jJ7mjke9HxJpanrnkjfW2s+pEJP1f2LG490I
+	 o6pwUlU5Gp6cbH6rbNZTfr5U2IbTFZLNXR+Ajt8LzEOUVE/PTdf/6vKCJKCaqK8Cocjkv
+	 9/9nMvmpznNDQrWEcWUt5f3Qml7LKpBHgkSNBJumTolavU3v4qMbPge1lzENNgZ47ImnX
+	 weSrhdyb49hBinKUuoNNUEYRl/f6jk50HUsHh4BiiCmOFxshisjWEN60F3xRzWJHdPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XzZ9uLQa;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NomIh3rz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40130606A330
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 03:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40130606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E8E606A322;
+	Thu,  3 Dec 2026 03:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XzZ9uLQa
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b40d23e1adso9002574a91.0
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 19:59:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796270340; x=1796875140; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Pkg2LdJv7FcWs6MWbGopLBQkXtHcxc+SQ+DbC2K76WM=;
-        b=XzZ9uLQaLRfACJFrsU72ZbLyqRAuqEN9F72XZSrhBln0ynrE/dJSBUrJj7+k7vWss9
-         QWzPH0s3z5zOVat11v7AWG7/aaMacFhs0Oi1SILqrZVUbrbo54iEWgaAE50XmcQSUJlr
-         Gw5FeA9pgxLCkYhlw58NPiwt0iaUFwJHp8Gn/QCEW+40eTwPr/IEC40iwbP0aCgo4RrC
-         AhoyFC7dHAIxF84/O7YBQAEI917BSGlesHq9ETE/AcL9h2XNrkWoH62oC+3YkDkAytcE
-         Kz8xutvuYG5MWuOf0GkLXGJBrlmxf8vULPwKTwHIBjeM5lLRMl4F8IRtBcGwhFus5WzA
-         +Row==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796270340; x=1796875140;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Pkg2LdJv7FcWs6MWbGopLBQkXtHcxc+SQ+DbC2K76WM=;
-        b=yIij4uh6KmGbfrIWwrjbtC+QU19a40XTAtyEIp0iLgAmfS3JbB9uWVmTpDT+qc0amm
-         65QTHG6G3Jh6sqvEEC3PNhdogN/vG01xvA9QcqrEvzG0kkVq6JaNhpyC4h+IVwZW+N9d
-         6SfXs8jFilIb5zxzCBbMthKjWGuu/ru8zmuYNPiT6MUfVxDLob03Y/VHUYdlwg76irGs
-         Oh98ydCVs3iGGz+FjMP2ucYIuaJpyo0QWAfonw2/BXBHrFex8FhOnbvkB5j1VvCcenEV
-         C1x2KAg3AMjON9bIH5SOOtBFyaxPPjC/sXXl4RPewX+WTPqILG1gIlkHcS2oNMD2/OpG
-         F7Iw==
-X-Gm-Message-State: APuU4Z/91a0Ntc+V7jzvaXh0WFb45gDBNFQLJAIkpZYmywGf2SnExu1o
-	3SembiiKJpUSi3AHjDeC9kkRfE7c1EBDtWUC8eR5CSWLiQV7gfGfmYIS
-X-Gm-Gg: AZFdTZfY9VCJ712MW4TgPsByWvLNfTIV5wiKUdthCi2Mlr/0C8Y9KIFqPSkUkY6ewQw
-	TMFZY5TG9dsGw5NaQrGD65WO4qevzzr8YDH9Cb0s9ZmN/+noNLAXSGBwqKkKMY+tNC/8h5o8vrv
-	ffQpHHSJCpCokE/8ri4AC9Sq7uqKcBVVcrxnYNlW8j3UKQCDwKuG7Ljhwgm/xc/Tj50dMu7PKAC
-	hnm+FYcGvMvktyxWRwuMmT2+Gxh6IulC7oGasLRS5S2wRewMJTa5Ro2sSh4inb40sK5ULhi3mMB
-	KIiwB2ETg9pmGfJs0i7SE2XtmRrsaGrNiLaAKtIpB7LljIxoyuldqxUEog2HbCf3FqGHxq6B8LB
-	P9uTgtiNVgvLzRO6kh4CnsqhCyi4SfqexnrWxEDIedpMO9DH0Z3+20bH2zjxglzaeP3zMDUt6Yk
-	dfvV2+Byk0ejmKcPd9VBLrczOQ2R7/4Rvei6aTn14fNu0zG/K1O23fDzaq0ujpPwY7mE7T+K2BN
-	WURX1JBJEcqAnLlGy/g1vi5rqZ5C7v45P2aThdwKZT2OsFFbQ6fkzyr9J1/SyeKV4VeZ0HX6Wel
-	XS7lV8vHETIqSqgbOQehrQlq9W6svy3cbrNOrU5Rpe9kY9YiinPZ/nkuEBhZvaPXJxNYJcVv5M4
-	91/cMK3jiDaDB8zWGYo0c9MScLndhPM9Ij66cEKG0u1eCLwKlZjnshCE=
-X-Received: by 2002:a17:90b:2f8c:b0:3b4:10c3:c1b6 with SMTP id 98e67ed59e1d1-3b41c9286acmr44076364a91.25.1796270340115;
-        Wed, 02 Dec 2026 19:59:00 -0800 (PST)
-Received: from localhost ([153.61.198.242])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d32fe5sm2146458a91.7.2026.12.02.19.58.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 19:58:59 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 03:58:59 +0000
-Message-Id: <DNASOXUN4KAE.1IJL3LGF4E1DO@gmail.com>
-Cc: <netdev@vger.kernel.org>, <daniel@iogearbox.net>,
- <martin.lau@linux.dev>, <john.fastabend@gmail.com>, <sdf@fomichev.me>
-Subject: Re: [PATCH bpf] bpf: Check and set TCP congestion control from the
- same name
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Paul Moses" <p@1g4.org>, <bpf@vger.kernel.org>
-In-Reply-To: <20261130065659.621451-1-p@1g4.org>
-References: <20261130065659.621451-1-p@1g4.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NomIh3rz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56EC1F00893;
+	Thu,  3 Dec 2026 03:59:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796270380;
+	bh=yxyurfhNplXDYNzEX/ejfJMkAVWGC6OvjxA8Trm0AMw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NomIh3rzrbZklG93D3eGUmijOzLSRNN+nm12Y7CMzggswzBS3TCA9qQKGVomOFThI
+	 3KKMolsCtsTHRd3ZRz3WbSlALk1xJO/MWTRTqfo81jMPAxUcm49Ava4oFmG+tBvgnA
+	 OzVKQZywbZSegzfgP5E8fSzNy59cGoujExkfF6m5xCoukExkDmuutDFzrukET2r0W2
+	 tyWsSj5CaKqjrU5Sdbnh7wQBqMw2b/m7lGBTdpMLuXQIa5r5/inH8KpgxXKmbS3IG8
+	 70LCLqbebayp/REnRQjzPwV+BcXsznG8Jzlj1wvuiVOznYG3kiFAijxGpFvWpJt3Cc
+	 6SkgCEgC3nkmg==
+Subject: Re: [PATCH net-next v7 2/5] erspan: take the COS from the mirrored
+ frame, not from the tunnel family
+From: netdev-bot+sashiko@kernel.org
+To: littlesmilingcloud@gmail.com
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, davem@davemloft.net, horms@kernel.org, dsahern@kernel.org,
+ willemb@google.com, idosch@nvidia.com, fw@strlen.de, u9012063@gmail.com,
+ mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 03:59:39 +0000
+Message-ID: <179627037924.3146.7104138756725327763@kernel.org>
+In-Reply-To: <20261201005941.1536429-3-littlesmilingcloud@gmail.com>
+References: <20261201005941.1536429-3-littlesmilingcloud@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
@@ -101,32 +67,94 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Sun, Nov 29, 2026 at 10:57 PM Paul Moses <p@1g4.org> wrote:
-> BUG: KASAN: invalid-free in tcp_cdg_release+0x38/0xac
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-A route with "congctl cdg" gives the same splat without a race.
-tcp_ca_dst_init() replaces icsk_ca_ops and keeps the state of the old cc:
+Low priority / nit picks for your consideration:
 
-		bpf_module_put(icsk->icsk_ca_ops, icsk->icsk_ca_ops->owner);
-		icsk->icsk_ca_dst_locked = tcp_ca_dst_locked(dst);
-		WRITE_ONCE(icsk->icsk_ca_ops, ca);
+- [Low] The commit "erspan: take the COS from the mirrored frame, not
+  from the tunnel family" fixes two old bugs in erspan_build_header()…
 
-icsk_ca_priv[2] is ca->gradients in cdg.
-With TCP_FASTOPEN_CONNECT and TCP_FASTOPEN_NO_COOKIE:
+--
 
-  connect()              TCP_SYN_SENT, tcp_connect() is deferred
-  setsockopt("bpf_cc")   ->init() sets icsk_ca_priv[2] = X
-                         icsk_ca_initialized = 1
-  write()                tcp_ca_dst_init() sets icsk_ca_ops = cdg
-  SYN-ACK                tcp_init_transfer() skips tcp_cdg_init()
-  close()                tcp_cdg_release() does kfree(X)
+erspan: take the COS from the mirrored frame, not from the tunnel family
 
-tcp_ca_openreq_child() doesn't clear icsk_ca_priv either.
-bpf_cc->set_state() can write it in tcp_disconnect() before listen().
-The child gets a copy and tcp_cdg_init() doesn't reset ca->tail.
-With tail == 255 tcp_cdg_grad() writes past the end of ca->gradients.
+The patch adds a helper, erspan_frame_tos(). erspan_build_header() and
+erspan_build_header_v2() now use it to read the TOS for the ERSPAN COS
+field from the mirrored frame, not from the tunnel family. The helper
+reads the two bytes with skb_header_pointer(), and the patch drops the
+is_ipv4 argument and the stale forward declaration in ip_gre.c.
 
-Both should reset icsk_ca_priv and icsk_ca_initialized like
-tcp_reinit_congestion_control() does.
+> erspan: take the COS from the mirrored frame, not from the tunnel family
+>
+> erspan_build_header() and erspan_build_header_v2() take the TOS for
+> the COS field from ip_hdr(skb)->tos when the tunnel is IPv4 and from
+> the IPv6 traffic class when the tunnel is IPv6. But is_ipv4 describes
+> the tunnel, not the mirrored frame, so
 
-pw-bot: cr
+[ ... ]
+
+>  - a frame that is neither gets its COS from whatever lies at the
+>    network header offset, which for a short frame is past its end.
+
+[ ... ]
+
+>  - a 14 byte non-IP frame gives a KMSAN report when the packet is
+>    received on the other side; with the patch it does not.
+>
+> Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
+
+[Severity: Low]
+Should this patch have Fixes: tags?
+
+It fixes two old problems in erspan_build_header() and
+erspan_build_header_v2() in include/net/erspan.h:
+
+- For short non-IP frames, the ip_hdr(skb)->tos / ipv6_hdr(skb) read at
+  the network header is unbounded, and KMSAN reports it.
+- The COS is wrong when the mirrored frame's family differs from the
+  tunnel's.
+
+The previous patch in the series, "erspan: bound the VLAN tag read in
+erspan_build_header{,_v2}()", has these tags:
+
+    Fixes: 84e54fe0a5ea ("gre: introduce native tunnel support for ERSPAN")
+    Fixes: f551c91de262 ("net: erspan: introduce erspan v2 for ip_gre")
+    Reported-by: syzbot+9e27778c0edc62cb97d8@syzkaller.appspotmail.com
+    Closes: https://syzkaller.appspot.com/bug?extid=9e27778c0edc62cb97d8
+
+Its message also says it depends on this patch:
+
+    With this patch and the next one, which bounds the remaining
+    read of this kind, the same frames give no report on erspan.
+
+Without Fixes: tags here, stable selection could take only the first
+patch. Stable kernels would then keep the uninitialized TOS read and the
+wrong COS.
+
+The old read can be reached on existing kernels. erspan_xmit() checks the
+length only through pskb_inet_may_pull_reason(), and that pulls nothing
+for a non-IP skb->protocol:
+
+include/net/ip_tunnels.h:pskb_inet_may_pull_reason() {
+    ...
+	default:
+		nhlen = 0;
+	}
+
+	return pskb_network_may_pull_reason(skb, nhlen);
+}
+
+Blame on the baseline shows where the two reads came from:
+
+- the one in erspan_build_header() with a3222dc95ca7
+- the one in erspan_build_header_v2() with f551c91de262
+
+Would it work to use the same two Fixes: tags as the previous patch,
+plus the commit that added the ip6erspan callers that pass is_ipv4 as
+false? A note saying that this patch completes the syzbot fix could
+also help.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201005941.1536429-1-littlesmilingcloud%40gmail.com
