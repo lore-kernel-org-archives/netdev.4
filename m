@@ -1,69 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309327;
-	b=ed6WZ8rK88pB6xEtNLn02cjxYuE2cB3F7zG4Apvm5xxka1Ollu+nbcEHnsuXrkh3qj6U
-	 6UlJDCAsu/Wv4fsYcxeeYoAAOiRpgUAY38fjqMtpTHb+coU2EOm1vWJ1znk3j6f0dBKAd
-	 +VRpYUremULfzveK6RxvuQk1GUYakUioQbGkMVAWqT9bdDFat4sE7vzEK0+DkyOiO47GP
-	 tMVUkiubcaC+sG7JoEuCFF+mC62iXnUaWu/nh+9OS49raPQ1NG1nSngYjwLj/K24QwcYE
-	 2PYQWqgbcsMswZOqRyAhoxoxlWbvTPhtQ7AjWcGX+4F2Y8mA4oJ96SdFp+kYVL11iQw==
+	t=1796309335;
+	b=FKgcobBnpCCWaGNIHfoxpfEIQYukFxdDzU2BmOdQCYQZX9Ac9ttlF+He91oK9y3+/FU4
+	 sCxBTpaszdug9v04lldWr5bW4tvO6vgDkfCPBN7LelLiBQ0JYWiUA8vC77PMcwLk06Ij+
+	 RHLeBf9N6p3FaiDyABjOFvT/2jr4A6vdQ8NRbKVNPACNBe1fFK7q1qjRW0BnnPMmTldh4
+	 2xMdj0+JgdZ7UhEKYpmmre/LchLBpBJzakitS3lFhYwTzOcXrOl6/agmPaH2wwbPFV9lT
+	 9QLzBrBUKGPUpoqFzWMMqqThPfj4NF8Oay6GGAKUJPxXdzooq0UNidbr/zwJY6HclDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309327;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=h0tuHWejLJ/7LP6EiK+PtcXVJBGI/w9NbXf4XVeUMho=;
-	b=ep6zy1qEXlFRMUcANgD6PPaFxAG6BovSfLkkt277PnqzMvOlemtxvZFgoozn81tnv7Wk
-	 VjBPTr3EcYD3CWdJq8FTV6Flvrsegw6ZOFiu0+0sY8R0Gs1ec1lZCoYnS7gNCttuAzl2H
-	 k3+/DbJOA52WChANJDfI2Mrq/bAPHvJIsjywjoK5BP6GW7KU05xTD7BaKMhEJVum/oCio
-	 5hWJVjpBpRWM9ADWaPj77B4v0RvwsoNEz3eDLCpE/gT625Rn7m5EdbUx3gkSThSt0mZxn
-	 kragbkt+vT1No1w5g2gmrpw08Ca8KxMKDiACoAEkI+2HinRhdvmEV+l2HMGPl9NSxCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309335;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type;
+	bh=h+aL1ZYUGtRk6rDsb6whTaHdrCVq/iA1M9gXVmYIKi0=;
+	b=CnGUpTu2Fp4L6gzdXg2YSR0PjBZHIVL/oHurKMVwGPyP9flB6c4AQpXHlS1DTuI/qP09
+	 rZ3vyyLgclC6jNj1F7nHP6qIFF5E8UzQFhVL+bN4esh1/9xag9VAaAB3gP8e9ormv2Kdh
+	 cf50GYUDVoX0CqPcZPVu9voO3fv83nIZ7oPrRzRLnL78SN2e/gSRbdF6kC/MsuDizL1+3
+	 A0+QSwB4hIjHGrSPxqMKTbldyrNdbk/GP/K46WDVtuvLgY2G8j2JIgUTabdYbgYV1SdTF
+	 92hml+y5BakdNExPF3IEPLoI+BFcgH0CTGq3KYrcCJ5OAVv4qlSat3wRinXpX57e4/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=QoucN6dA;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=CLKYfz8G;
+	arc=none smtp.remote-ip=79.135.106.28
+Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9258B606A32C;
-	Thu,  3 Dec 2026 14:48:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9258B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6A3606A32D;
+	Thu,  3 Dec 2026 14:48:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E6A3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=QoucN6dA
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jgHYv4K8sz5B7RB;
-	Thu, 03 Dec 2026 22:48:35 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796309315;
-	bh=9YLmLZf7fGgOs5fVoe3e2VZahx3rG3I04xxaWTu4y1Y=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=QoucN6dAEksuKSW8OBTMUBAng0s0jLCXRTZA9X4tjHG25GZLdioBRVFJsbjxnGL5Q
-	 U6S5xmFCtCFQwj91gy5h6RDlB1DbooPJCLCu+XyPO1t4apq0wfiG226LYB3M96RiVG
-	 0BrWR2jVIL5wnJ97FSuqjnbUZMZd1eRl1w2p4vTgN5qPEQ2lsFI3DNlDZD9FWNxs2g
-	 ZG2uzNg00j/eEZPplseK6U/lgXqFlaq0gt+R/wUTuAb7HF+Iahrcc2X5/NVvAlXf0m
-	 xD9TG+ngtbeNe/5xlCXp9s4+4suB2UPrG8vGh3vkkW+tQM5fO5nNrEqfQcU2di55Ln
-	 kU0Ya2agQgHxw==
-Received: from njy2app03.zte.com.cn ([10.40.13.14])
-	by mse-fl2.zte.com.cn with SMTP id 6B3EmSXJ048472;
-	Thu, 3 Dec 2026 22:48:28 +0800 (+08)
-	(envelope-from han.junyang@zte.com.cn)
-Received: from mapi (njy2app01[null])
-	by mapi (Zmail) with MAPI id mid204;
-	Thu, 3 Dec 2026 22:48:31 +0800 (CST)
-X-Zmail-TransId: 2af96b11813fbe0-a1392
-X-Mailer: Zmail v1.0
-Message-ID: <20261203224831996XcZxOyO-kTZmeFejn3v7W@zte.com.cn>
-In-Reply-To: <202612032244071171OAGR9IOCOfB74ztF1sEb@zte.com.cn>
-References: 202612032244071171OAGR9IOCOfB74ztF1sEb@zte.com.cn
-Date: Thu, 3 Dec 2026 22:48:31 +0800 (CST)
+	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=CLKYfz8G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1796309331; x=1796568531;
+	bh=h+aL1ZYUGtRk6rDsb6whTaHdrCVq/iA1M9gXVmYIKi0=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=CLKYfz8GktztP2qttUYkUMBTHR9NEB6+OrSLgH2wLt8Yb6qun1SntWKGcFjKAmIoc
+	 ZCDsVbAucWTZgsCUfdi/gyrL72leegVd7Ms7G/RjXn+fub95VDvwsy9IFBB97BdyhH
+	 55LDNRK7C7x/34dLPlPoOKzcLbVjaHmslgFgvkImj60qwpDEzKS2L+/w69o2A46rt7
+	 9uC0+IZtWiKCV1dxfNARnWXZGFfDEdIWNHSSKa2f3SVjmj8WciX5g9EpxXf7vD9Mh8
+	 QpRpVpV2UDUKMIwQK/4G1BKJuAHfn6HmzLuj/sHbNB9KnrkoQNm4opne2z+aB6enLS
+	 N99gZNISmsBAA==
+Date: Thu, 03 Dec 2026 14:48:46 +0000
+To: "Michael S. Tsirkin" <mst@redhat.com>
+From: fadouse <fadouse@pm.me>
+Cc: Jason Wang <jasowangio@gmail.com>, =?utf-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, Linfeng Sun <linfeng.sun.dev@gmail.com>, Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
+Message-ID: <nVad1Cchnch0RBDedyBSymZORD7WZRtLWYunjKzQmBl4qtPeQ93nkF9TNgSPpYKiVO9Y04t5Y8tDOuWfhv8TQxT1ZsrrhQJuTfVtU5uWCRM=@pm.me>
+In-Reply-To: <20261203035348-mutt-send-email-mst@kernel.org>
+References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me> <20261203035348-mutt-send-email-mst@kernel.org>
+Feedback-ID: 173252840:user:proton
+X-Pm-Message-ID: 359a3d07f8f86210d6613d550a1b8cb4d61b8ebb
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,344 +63,71 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <han.junyang@zte.com.cn>
-To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>,
-        <kuba@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>
-Cc: <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
-        <han.junyang@zte.com.cn>, <ran.ming@zte.com.cn>,
-        <han.chengfei@zte.com.cn>, <zhang.yanze@zte.com.cn>
-Subject: =?UTF-8?B?W1BBVENIIG5ldC1uZXh0IHY4IDIvMl0gZGluZ2hhaTogYWRkIGFzeW5jIGV2ZW50IHF1ZXVlIGZvciBmaXJtd2FyZQogbm90aWZpY2F0aW9ucw==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6B3EmSXJ048472
-X-TLS: YES
-X-ENVELOPE-SENDER: han.junyang@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 03 Dec 2026 22:48:35 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B118143.000/4jgHYv4K8sz5B7RB
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612"; charset=utf-8
 
-From: Junyang Han <han.junyang@zte.com.cn>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612
+Content-Type: multipart/mixed;boundary=---------------------d6b62a5246311e488d7114c5dc33034a
 
-Add an event queue table and one async event queue that receives
-firmware notifications from the RISC-V management core. The queue takes
-one MSI-X vector from the async pool, and the PF probe/remove paths
-create and tear it down.
+-----------------------d6b62a5246311e488d7114c5dc33034a
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
 
-The interrupt handler reads the message header from the PF receive
-sub-channel of the BAR message area and dispatches the event_id over the
-per-event-type notifier chains. A header without the valid bit set does
-not carry a new message and is ignored; after a message has been
-dispatched the valid bit is cleared so that the firmware can post the
-next one.
+On Thu, Dec 03, 2026 at 03:55:20AM -0500, Michael S. Tsirkin wrote:
+> vhost: reject used ring batches larger than the ring
+>
+> is in stable now, and seems to be the most comprehensive way to address
+> this class of issues.
+>
+> Could you pls confirm it addresses this problem?
 
-The BAR message channel handshake that tells the firmware which vectors
-to signal comes with the BAR message subsystem in a later series.
+Yes, confirmed. I tested 700737df3b82 against the RX reproducer: the
+oversized batch is now rejected (VHOST_SET_VRING_ERR signaled,
+used->idx =3D 0) and log_base[1] stays 0x00, while a legal wrapping batch
+of size vq->num still works normally.
 
-Signed-off-by: Junyang Han <han.junyang@zte.com.cn>
----
- drivers/net/ethernet/zte/dinghai/Makefile  |   2 +-
- drivers/net/ethernet/zte/dinghai/en_pf.c   |  16 ++-
- drivers/net/ethernet/zte/dinghai/en_pf.h   |   2 +
- drivers/net/ethernet/zte/dinghai/zxdh_eq.c | 142 +++++++++++++++++++++
- drivers/net/ethernet/zte/dinghai/zxdh_eq.h |  62 +++++++++
- 5 files changed, 218 insertions(+), 6 deletions(-)
- create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.c
- create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.h
+Thanks for the fix and the Reported-by!
 
-diff --git a/drivers/net/ethernet/zte/dinghai/Makefile b/drivers/net/ethernet/zte/dinghai/Makefile
-index f4a8f9480291..2dc6d68cc0e1 100644
---- a/drivers/net/ethernet/zte/dinghai/Makefile
-+++ b/drivers/net/ethernet/zte/dinghai/Makefile
-@@ -4,4 +4,4 @@
- #
+Best regards,
+YanXin Li
+-----------------------d6b62a5246311e488d7114c5dc33034a
+Content-Type: application/pgp-keys; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
 
- obj-$(CONFIG_DINGHAI_PF) += dinghai10e.o
--dinghai10e-y := en_pf.o zxdh_irq.o
-+dinghai10e-y := en_pf.o zxdh_irq.o zxdh_eq.o
-diff --git a/drivers/net/ethernet/zte/dinghai/en_pf.c b/drivers/net/ethernet/zte/dinghai/en_pf.c
-index 3bc0e4d065e5..195f050b95cd 100644
---- a/drivers/net/ethernet/zte/dinghai/en_pf.c
-+++ b/drivers/net/ethernet/zte/dinghai/en_pf.c
-@@ -579,13 +579,10 @@ void zxdh_pf_irq_table_destroy(struct zxdh_core_dev *zxdh_dev)
- 	pci_free_irq_vectors(zxdh_dev->pdev);
- }
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgp4ak1FYVV1T01SWUpLd1lCQkFI
+YVJ3OEJBUWRBdG5ZbFN6SFRMSEEySXp1TkUxQXk4SnJLVUN4NmhQKy8KdGM0TERYQ25yZXpOSFda
+aFpHOTFjMlZBY0cwdWJXVWdQR1poWkc5MWMyVkFjRzB1YldVK3dzQVJCQk1XCkNnQ0RCWUpwUzQ0
+eEF3c0pCd2tRdVoxZ3QrWG0yWFJGRkFBQUFBQUFIQUFnYzJGc2RFQnViM1JoZEdsdgpibk11YjNC
+bGJuQm5jR3B6TG05eVp6bTBCcDNlRVhSV2tuSWdDbFd3dmR4Wm1vMVhuVmI2RmthalhUVk0KMUIv
+akF4VUtDQVFXQUFJQkFoa0JBcHNEQWg0QkZpRUVtVWhhbzNaL0FuQkk0TEJZdVoxZ3QrWG0yWFFB
+CkFMcTJBUUQ3OEs2cGVkU1gzbGROeXFkM09IMXVNak8zdjdMWU1oTytsN2NuU0xXckVBRCtPQ1Nx
+MTFTZQphS29ic1ZHckxlalRNc21Nc1BCOGpueGZpZDNoQ04rcGV3VE9PQVJwUzQ0eEVnb3JCZ0VF
+QVpkVkFRVUIKQVFkQXdYZHpWSXFFSC94OEhaalIvUE90MkFpRmJFbTZZcVhYMmoydjJpS0RzUU1E
+QVFnSHdyNEVHQllLCkFIQUZnbWxMampFSkVMbWRZTGZsNXRsMFJSUUFBQUFBQUJ3QUlITmhiSFJB
+Ym05MFlYUnBiMjV6TG05dwpaVzV3WjNCcWN5NXZjbWRkS05RWURGV2NFVmQzeE9IZVFwNnN5bjc5
+TkZwTnFrSHoraXpwSUxCblVnS2IKREJZaEJKbElXcU4yZndKd1NPQ3dXTG1kWUxmbDV0bDBBQUR6
+UWdEL2NJSjA4OUprbm9nVHM2dnZRWitKCjNMUklEYUk5K1FtK1Q1cU9tTms0eVhFQkFMUElsSkNT
+OGFoNWRCWVphOUwrSHFqYkRtZVNnRG81OHVTeAoraVd3KzZVTAo9TXVzVAotLS0tLUVORCBQR1Ag
+UFVCTElDIEtFWSBCTE9DSy0tLS0tCg==
+-----------------------d6b62a5246311e488d7114c5dc33034a--
 
-+/* Fetch a vector from the async pool for one async event queue. */
- struct zxdh_irq *zxdh_pf_async_irq_request(struct zxdh_core_dev *zxdh_dev)
- {
--	struct zxdh_irq_table *table = &zxdh_dev->irq_table;
--	struct zxdh_pf_irq_table *pf_irq_table = table->priv;
--
--	if (!pf_irq_table->async_pool)
--		return NULL;
-+	struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
+--------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
- 	return zxdh_get_irq_of_pool(pf_irq_table->async_pool);
- }
-@@ -644,10 +641,18 @@ static int zxdh_pf_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto err_irq_table;
- 	}
+-----BEGIN PGP SIGNATURE-----
 
-+	ret = zxdh_pf_eq_table_init(zxdh_dev);
-+	if (ret) {
-+		dev_err(&pdev->dev, "zxdh_pf_eq_table_init failed: %d\n", ret);
-+		goto err_eq_table;
-+	}
-+
- 	devlink_register(devlink);
+wrsEARYKAG0FgmsRgT4JELmdYLfl5tl0RRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmejDVQgQV/8mS/HB2B0rgDYdgPm5YFAZo6qXm0y
+G+k7OhYhBJlIWqN2fwJwSOCwWLmdYLfl5tl0AADX5wEAktXd4USGyuSVHYqd
+HeumHl5vC+2pYK+DOIyBM0th5lIA/jCo/ZIuDtc9d7DFy5yRT4+kN//mYmun
+p1qkXZmW7BQH
+=J9To
+-----END PGP SIGNATURE-----
 
- 	return 0;
 
-+err_eq_table:
-+	zxdh_pf_eq_table_destroy(zxdh_dev);
- err_irq_table:
- 	zxdh_pf_irq_table_destroy(zxdh_dev);
- err_modern_cfg:
-@@ -667,6 +672,7 @@ static void zxdh_pf_remove(struct pci_dev *pdev)
- 	struct devlink *devlink = priv_to_devlink(zxdh_dev);
+--------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612--
 
- 	devlink_unregister(devlink);
-+	zxdh_pf_eq_table_destroy(zxdh_dev);
- 	zxdh_pf_irq_table_destroy(zxdh_dev);
- 	zxdh_pf_modern_cfg_uninit(zxdh_dev);
- 	zxdh_pf_pci_close(zxdh_dev);
-diff --git a/drivers/net/ethernet/zte/dinghai/en_pf.h b/drivers/net/ethernet/zte/dinghai/en_pf.h
-index 3de96488a810..b48c786ef48a 100644
---- a/drivers/net/ethernet/zte/dinghai/en_pf.h
-+++ b/drivers/net/ethernet/zte/dinghai/en_pf.h
-@@ -9,6 +9,7 @@
-
- #include <linux/types.h>
-
-+#include "zxdh_eq.h"
- #include "zxdh_irq.h"
-
- #define ZXDH_PF_VENDOR_ID	0x1cf2
-@@ -81,6 +82,7 @@ struct zxdh_core_dev {
- 	struct pci_dev *pdev;
- 	struct devlink *devlink;
- 	struct zxdh_irq_table irq_table;
-+	struct zxdh_eq_table eq_table;
- 	void *priv;
- };
-
-diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_eq.c b/drivers/net/ethernet/zte/dinghai/zxdh_eq.c
-new file mode 100644
-index 000000000000..ff18b70b4aef
---- /dev/null
-+++ b/drivers/net/ethernet/zte/dinghai/zxdh_eq.c
-@@ -0,0 +1,142 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * ZTE DingHai Ethernet driver - event queue plumbing
-+ * Copyright (c) 2022-2026, ZTE Corporation.
-+ *
-+ * Async event queues are the delivery path for firmware notifications:
-+ * a queue owns one MSI-X vector of the async pool and fans interrupts
-+ * out to the per-event-type notifier chains of the event queue table.
-+ * The BAR message channel handshake that tells the firmware which
-+ * vectors to signal comes with the BAR message subsystem in a later
-+ * series; the PF side wired here is live as soon as that channel is
-+ * enabled.
-+ */
-+
-+#include <linux/io.h>
-+#include <linux/kernel.h>
-+#include <linux/notifier.h>
-+#include <linux/slab.h>
-+
-+#include "en_pf.h"
-+#include "zxdh_eq.h"
-+#include "zxdh_irq.h"
-+
-+/* PF side of the event queue table: one async EQ fed by the RISC-V
-+ * management core.
-+ */
-+struct zxdh_pf_eq_table {
-+	struct zxdh_eq_async riscv_eq;
-+};
-+
-+static u32 zxdh_eq_hdr_get(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_pf_dev *pf_dev = zxdh_dev->priv;
-+
-+	return ioread32(pf_dev->pci_ioremap_addr[0] + ZXDH_BAR_MSG_SUBCHAN_RECV);
-+}
-+
-+/* Clear the valid bit so that the firmware can post the next message. */
-+static void zxdh_eq_hdr_release(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_pf_dev *pf_dev = zxdh_dev->priv;
-+	void __iomem *subchan;
-+	u32 hdr;
-+
-+	subchan = pf_dev->pci_ioremap_addr[0] + ZXDH_BAR_MSG_SUBCHAN_RECV;
-+	hdr = ioread32(subchan);
-+	hdr &= ~ZXDH_BAR_MSG_VALID;
-+	iowrite32(hdr, subchan);
-+}
-+
-+static enum zxdh_eq_event_type zxdh_eq_event_type_get(u16 event_id)
-+{
-+	if (event_id == ZXDH_MSG_MODULE_RISC_READY)
-+		return ZXDH_EQ_EVENT_TYPE_RISCV_READY;
-+
-+	/* Only the RISC-V ready notification is dispatched in this
-+	 * series; the remaining firmware events arrive with the BAR
-+	 * message subsystem.
-+	 */
-+	return ZXDH_EQ_EVENT_TYPE_MAX;
-+}
-+
-+static int zxdh_eq_async_riscv_int(struct notifier_block *nb,
-+				   unsigned long action, void *data)
-+{
-+	struct zxdh_eq_async *eq = container_of(nb, struct zxdh_eq_async, irq_nb);
-+	struct zxdh_core_dev *zxdh_dev = eq->priv;
-+	enum zxdh_eq_event_type event_type;
-+	u32 hdr;
-+
-+	hdr = zxdh_eq_hdr_get(zxdh_dev);
-+	if (!(hdr & ZXDH_BAR_MSG_VALID))
-+		return NOTIFY_DONE;
-+
-+	event_type = zxdh_eq_event_type_get(ZXDH_BAR_MSG_EVENT_ID(hdr));
-+	if (event_type != ZXDH_EQ_EVENT_TYPE_MAX)
-+		atomic_notifier_call_chain(&zxdh_dev->eq_table.nh[event_type],
-+					   event_type, NULL);
-+
-+	zxdh_eq_hdr_release(zxdh_dev);
-+
-+	return NOTIFY_OK;
-+}
-+
-+int zxdh_pf_eq_table_init(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_eq_table *table = &zxdh_dev->eq_table;
-+	struct zxdh_pf_eq_table *priv;
-+	struct zxdh_eq_async *eq;
-+	int err;
-+	int i;
-+
-+	priv = kvzalloc_obj(*priv, GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+	table->priv = priv;
-+
-+	for (i = 0; i < ZXDH_EQ_EVENT_TYPE_MAX; i++)
-+		ATOMIC_INIT_NOTIFIER_HEAD(&table->nh[i]);
-+
-+	eq = &priv->riscv_eq;
-+	eq->priv = zxdh_dev;
-+	eq->irq = zxdh_pf_async_irq_request(zxdh_dev);
-+	if (IS_ERR(eq->irq)) {
-+		err = PTR_ERR(eq->irq);
-+		goto err_irq;
-+	}
-+
-+	eq->irq_nb.notifier_call = zxdh_eq_async_riscv_int;
-+	err = zxdh_irq_attach_nb(eq->irq, &eq->irq_nb);
-+	if (err)
-+		goto err_attach;
-+
-+	return 0;
-+
-+err_attach:
-+	zxdh_irqs_release_vectors(&eq->irq, 1);
-+err_irq:
-+	eq->irq = NULL;
-+	return err;
-+}
-+
-+void zxdh_pf_eq_table_destroy(struct zxdh_core_dev *zxdh_dev)
-+{
-+	struct zxdh_pf_eq_table *pf_eq_table = zxdh_dev->eq_table.priv;
-+	struct zxdh_eq_table *table = &zxdh_dev->eq_table;
-+	struct zxdh_eq_async *eq;
-+
-+	if (!pf_eq_table)
-+		return;
-+
-+	eq = &pf_eq_table->riscv_eq;
-+
-+	if (eq->irq) {
-+		zxdh_irq_detach_nb(eq->irq, &eq->irq_nb);
-+		zxdh_irqs_release_vectors(&eq->irq, 1);
-+		eq->irq = NULL;
-+	}
-+
-+	kvfree(table->priv);
-+	table->priv = NULL;
-+}
-diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_eq.h b/drivers/net/ethernet/zte/dinghai/zxdh_eq.h
-new file mode 100644
-index 000000000000..c80c042877c3
---- /dev/null
-+++ b/drivers/net/ethernet/zte/dinghai/zxdh_eq.h
-@@ -0,0 +1,62 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * ZTE DingHai Ethernet driver - event queue abstraction
-+ * Copyright (c) 2022-2026, ZTE Corporation.
-+ */
-+
-+#ifndef __ZXDH_EQ_H__
-+#define __ZXDH_EQ_H__
-+
-+#include <linux/bits.h>
-+#include <linux/notifier.h>
-+
-+struct zxdh_core_dev;
-+struct zxdh_irq;
-+
-+/* BAR message area: shared-memory mailbox between the driver and the
-+ * firmware, split into sub-channels of 2048 bytes. Notifications from
-+ * the RISC-V management core are posted to the PF receive sub-channel,
-+ * one interval above the area base.
-+ */
-+#define ZXDH_BAR_MSG_OFFSET		0x2000
-+#define ZXDH_BAR_MSG_SUBCHAN_INTERVAL	2048
-+#define ZXDH_BAR_MSG_SUBCHAN_RECV	(ZXDH_BAR_MSG_OFFSET +	\
-+					 ZXDH_BAR_MSG_SUBCHAN_INTERVAL)
-+
-+/* BAR message header: byte 0 carries the channel flags, the event_id
-+ * sits at byte offset 2.
-+ */
-+#define ZXDH_BAR_MSG_VALID		BIT(0)
-+#define ZXDH_BAR_MSG_EVENT_ID(hdr)	((hdr) >> 16)
-+
-+/* event_id of the "RISC-V core ready" firmware notification. */
-+#define ZXDH_MSG_MODULE_RISC_READY	13
-+
-+/* Event types the upper layers can subscribe to over the per-type
-+ * notifier chains of the event queue table. The full catalogue lives
-+ * in the firmware; only the ones dispatched in this series are named.
-+ */
-+enum zxdh_eq_event_type {
-+	ZXDH_EQ_EVENT_TYPE_RISCV_READY = 0,
-+	ZXDH_EQ_EVENT_TYPE_MAX,
-+};
-+
-+/* Asynchronous event queue delivering firmware notifications to the
-+ * driver without a request/reply handshake.
-+ */
-+struct zxdh_eq_async {
-+	struct zxdh_irq *irq;
-+	struct notifier_block irq_nb;
-+	void *priv;
-+};
-+
-+struct zxdh_eq_table {
-+	/* Notifier chains fanned out by event type. */
-+	struct atomic_notifier_head nh[ZXDH_EQ_EVENT_TYPE_MAX];
-+	void *priv;
-+};
-+
-+int zxdh_pf_eq_table_init(struct zxdh_core_dev *zxdh_dev);
-+void zxdh_pf_eq_table_destroy(struct zxdh_core_dev *zxdh_dev);
-+
-+#endif /* __ZXDH_EQ_H__ */
--- 
-2.27.0
