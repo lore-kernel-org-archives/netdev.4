@@ -1,73 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295355;
-	b=c61OM3qezd7Kx1AwaUlNeq96TFyiw7lMPuk0DJz/V6l6jjlf259I0h+5AK6pgyS7Yfz9
-	 zOMAP5R0wNFQ1LY48s6P9OnN6vTgypFpyUHSgjHXVOQez4cOB7By+D3L1oDvE5oFwUrds
-	 B16ZZXZaIqO/bffnuZBNMdAWAxN4JCeUYzM18ybLBFIWHAonk3n4F50D9R+ZcYTWN1bF7
-	 xCsrxdE9B/8uHD9EpksD9gFDdE8+beToSm7sX8y8NYQnUt9mntKm8gBQQ1hClK/l89Cft
-	 0hpBX5DsMPYFq0cGyxfofcb/sPM9n0ftm4E9Bkj/Eb7zmtgQhivlAW/KJOAB9vd6ghg==
+	t=1796295359;
+	b=rGOQRny2dceVuhB+4ZwBzOS36G8zIGkbddRBIhPWPQoBieUHGDQfXD27djssQT+CqG+K
+	 aCaWMVdTA+hkdUIkjD064xYBPJXRqRKzcYTD7k2jNFvc0L1KQDNx6dQw7rqAkGeiz6Hh2
+	 VhRsRb4ZwQ5FZsnPUxXsnoHwf7mhdsgtXRcNP38IBo+EmOv5pnYYKcdeS5jfzrQjorkys
+	 zprg5WzOXsJ+BmfI1HhXkVd0OFJmINn0dz7mZHmQO2J8YMA0eUsM2K1fVdSJM5zAhe9Ws
+	 jPLk7D747J780f3Dixxa9Vx3suHdiP6sMwrNHLWTEiv5sB49JvJ+yoxU1V0LdkLTI2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295355;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=yzQzG0NeMPVoMr++xsY373F6tTLm26n7LaIvJh+T0+A=;
-	b=vqPGqHu9P9L/PX68hk0BYE8koK4X5qJwJ9Oz2cr33MlOBcwWh6VQmh9K3lfVvDK5xJDd
-	 KiQhaNO5hWkGYAc9bajx3nuLd9bUY3/3twUawVuC0j2ooUR9nVeVq2+S5jCXRJkRThNYt
-	 fJxGmG6ECoIiRVWm8VcAMwGECJOEDThuVLjixizRKEbQo82yG8FXsCstfoB6mo4T36ioh
-	 mXRLkdbhRBg0KqHhvKChFyTPyaU+7kOLT2I7pyDM7GWdkH9+fE/ch6jqp+eugXnuZjsP4
-	 2x4j3Pay6YGhx1R/SZA3yTELBga0S2Y1RmdQUQpoYTgeMBRuFte2FPdGd+DxYE5UbQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295359;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=Cs8rOSmcjuowtvgjvyxxmOPSQaQfzo4yYcjDC7xqAT0=;
+	b=E/yIMuLisgA4qoCZSi0o0anbveYqq26T6mChe0fReMa8Pl4SLiIJYdfAnEH1WYM9ynZv
+	 yhXZrJDo7sPA16wsRB6g+6ZIy6M0JGK4WuXUWGdd4+FkWxBycBhMXHSyFpEjWcrMmdays
+	 JPHVP+C6dLz29IfBQbOIzrFCnNmZq+qdHm49aghgGfLnt27VBcdIk1r+mczTBv5y5bql6
+	 hPemOeYaEYz+pHia8U7s0oZTx15IX3UAUpLUvcgaVoztzT6RULwQiUQMpNzOg7GQbnWSC
+	 NEz98wltoEppDsWMa/tlCi0upqhFVv+V7Kcvt4/kWgH2fAwdB9j4bBjJtPbtFxFDznA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VmGepZWp;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PLxu0Fl+;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263B4606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 10:55:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 263B4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEBAF606A336
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 10:55:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEBAF606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VmGepZWp
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8bb1a7b0e52so9655179b3a.1
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 02:55:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796295354; x=1796900154; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yzQzG0NeMPVoMr++xsY373F6tTLm26n7LaIvJh+T0+A=;
-        b=VmGepZWpkiq7N+h4tOw2YJzoBBomYvBbNGGZg3lOFZz69zJN2jJq/yKQYsZFMoDPHx
-         zPsWHXoakw/sVgtrLz8SHIhGYpRVmT7E3KpX0OjdME/5RxEAWbGAEk8s55GQkHI/m7hf
-         Vz8pq0qcj13W5hGg6aXAhI6MjWAHbzVkqw9LQDdnrHhXuJ6I4ogsuu/mikF/pltp33Qr
-         710a59Qo6OwCnhfYabZz9/qQAE5cPtXHfKxo2M2bx4NXIZg+pkoBH0B2DWMragEt8KjM
-         FW1Yd7WXyvRLV/aHHKjKBqwHjaRbuQcS4/d+HeLXDydMiQBmkpzNliZNyXxJ4VICZu3H
-         Yd7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796295354; x=1796900154;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yzQzG0NeMPVoMr++xsY373F6tTLm26n7LaIvJh+T0+A=;
-        b=0gQkxmH7Au/YBZsDF7QB+5ARsAiVt/SdxzB+6Ff522G7NJDPzyr++sGhtsEZ8rw1q9
-         BoRUt93mdlLmHFPJarpszkFGagUKXvEfKHlCL3m9oVwXn0w2AogNL6J8LBkR0e8P4LeS
-         Af1QsnTbLQPE9iKHlS4+OHnS8DthEzDo4/DjCRFJzMTuu+PQJy1AB/seKfX+b4kYAUyu
-         vqDBYEEslA4/avsbJnIzHuFDQKsQ+7CBDT1kEE63dYR5jEOq6h12JbrVu1I62wwL+QVr
-         sDkrR+uBCNcUidqnZBGijqbtnEea8d26QirkqVxNqqu9kG3zwqMmorYD84v0wnv7RxnT
-         RgDA==
-X-Gm-Message-State: APuU4Z+h9mQOP7ip4nNCEWJL3gGfvfHomLhiY/xVDvT6m/q/T565F1ti
-	OBk7NOl1ZjnCkjxDMJRznqs+zpeAhfkbLqCb35x0CE9F4X8pcMAsWQYroI5lmUHYoPQ94ODjCWq
-	1zBC1SQ==
-X-Received: from pgjk20-n2.prod.google.com ([2002:a05:6a02:81d4:20b0:cd8:c4be:4fc3])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:1605:b0:3e0:d508:59a6
- with SMTP id adf61e73a8af0-4014b5642camr47633637637.13.1796295354039; Thu, 03
- Dec 2026 02:55:54 -0800 (PST)
-Date: Thu, 3 Dec 2026 19:55:53 +0900
-In-Reply-To: <20261127045059.142247-1-jiayuan.chen@linux.dev>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PLxu0Fl+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796295357;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Cs8rOSmcjuowtvgjvyxxmOPSQaQfzo4yYcjDC7xqAT0=;
+	b=PLxu0Fl+1ab+8Jefd1xQQmwA9svlj458dvkNq7B6gxp81LUGgcjt2W5Y8+IXLs1CWdyERd
+	a/hotxMegtUOQgUtyd/tTT9gmFGAE6fWDMIs92HcK05tMsHpgjTL+x2bwg3XpQmCfLJ/74
+	6q7D+hJm0ZIaPuI6oJkr045l415mHmU=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-681-cQJzns2TO4ihNEk5oyVLYw-1; Thu,
+ 3 Dec 2026 10:55:52 +0000
+X-MC-Unique: cQJzns2TO4ihNEk5oyVLYw-1
+X-Mimecast-MFC-AGG-ID: cQJzns2TO4ihNEk5oyVLYw_1796295349
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 65C6219774F4;
+	Thu,  3 Dec 2026 10:55:49 +0000 (UTC)
+Received: from [100.91.101.41] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C7D95B8D;
+	Thu,  3 Dec 2026 10:55:41 +0000 (UTC)
+Message-ID: <cdc7fdcc-8a68-4170-92d0-94d687b7932a@redhat.com>
+Date: Thu, 3 Dec 2026 11:55:40 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -76,74 +70,76 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261127045059.142247-1-jiayuan.chen@linux.dev>
-Message-ID: <axFKsB7JELrpjnRg@google.com>
-Subject: Re: [PATCH net] tcp_metrics: fix zero snd_cwnd_clamp from a half
- updated entry
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	Neal Cardwell <ncardwell@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v7 1/4] ice: stop the service task before the PF is
+ unloaded
+To: Petr Oros <poros@redhat.com>, netdev@vger.kernel.org
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+ Simon Horman <horms@kernel.org>,
+ Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+ Grzegorz Nitka <grzegorz.nitka@intel.com>,
+ Paul Menzel <pmenzel@molgen.mpg.de>,
+ Wojciech Drewek <wojciech.drewek@intel.com>,
+ Marcin Szycik <marcin.szycik@linux.intel.com>,
+ Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
+ Alice Michael <alice.michael@intel.com>,
+ Jacob Keller <jacob.e.keller@intel.com>,
+ Jesse Brandeburg <jbrandeb@kernel.org>, Patryk Holda
+ <patryk.holda@intel.com>, Rinitha S <sx.rinitha@intel.com>,
+ Aaron Ma <aaron.ma@canonical.com>, intel-wired-lan@lists.osuosl.org,
+ linux-kernel@vger.kernel.org
+References: <20261202071642.2527605-1-poros@redhat.com>
+ <20261202071642.2527605-2-poros@redhat.com>
+Content-Language: en-US
+From: Ivan Vecera <ivecera@redhat.com>
+In-Reply-To: <20261202071642.2527605-2-poros@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Fri, 27 Nov 2026 12:50:58 +0800, Jiayuan Chen wrote:
-> tcp_init_metrics() takes snd_cwnd_clamp from the cached TCP_METRIC_CWND
-> when that metric is locked, i.e. the route has "cwnd lock N".
+On 12/2/26 08:16, Petr Oros wrote:
+> Commit 8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit
+> paths") moved the service task stop and the cancel of the AdminQ event
+> waiters from after ice_free_vfs() to the end of ice_remove(). Since then
+> a queued or running service task can still walk pf->vsi[] while
+> ice_remove_arfs(), ice_unload() and ice_deinit() free the aRFS filters,
+> the netdev, the LAG and the VSIs. A last run that takes longer than a
+> timer period also arms the service timer again after the stop at the
+> end has deleted it, and the timer then fires after the PF is freed.
 > 
-> tcpm_suck_dst() refreshes a cached entry in place. It writes tcpm_lock
-> first and only then updates TCP_METRIC_CWND from
-> dst_metric_raw(dst, RTAX_CWND). Readers only hold rcu_read_lock(), so
-> when an entry that had no cwnd metric (value 0) is refreshed from a
-> route with a locked cwnd we can have:
+> Stop the service task and cancel the waiters after ice_free_vfs() again,
+> and make that stop final. The new ice_service_task_shutdown() also
+> disables the work and shuts the timer down, so a caller that passed the
+> ICE_SERVICE_DIS test before the stop can no longer queue the work, and
+> a run in progress can no longer arm the timer after its delete. The
+> recovery mode branch of ice_remove() gets the same final stop. The stop
+> in ice_deinit_dev() stays for its other callers. As
+> before that commit, a devlink flash that is still running when the
+> driver is removed fails, at the latest when its next AdminQ wait times
+> out.
 > 
->   CPU0                                 CPU1
->   tcpm_suck_dst()                      tcp_init_metrics()
->     WRITE_ONCE(tm->tcpm_lock, val)
->                                          tcp_metric_locked(tm, TCP_METRIC_CWND)
->                                            -> true
->                                          tcp_metric_get(tm, TCP_METRIC_CWND)
->                                            -> 0, not updated yet
->                                          tp->snd_cwnd_clamp = 0
->     tcp_metric_set(tm, TCP_METRIC_CWND,
->                    dst_metric_raw(dst, RTAX_CWND))
+> This only hardens the removal path. ice_devlink_reinit_down() and the
+> error paths of ice_probe() and ice_devlink_reinit_up() also tear the PF
+> down before they stop the service task, all three are older than that
+> commit and are not changed here.
 > 
-> So tcp_init_metrics() sets snd_cwnd_clamp to 0, which is what commit
-> 363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp") tried to
-> prevent.
+> Found by AI code review. Validated on an E810-C (FW 8.1.1, ICE COMMS
+> package 1.3.55.0) with a test-only 12 s delay in ice_sync_fltr_subtask()
+> after it took the VSI pointer, armed right before a promisc change and
+> rmmod ice. Without this patch KASAN reports a slab-use-after-free in
+> ice_vsi_fltr_changed() on the freed main VSI, and the kernel then faults
+> in call_timer_fn() on the timer function of the unloaded module. With it
+> rmmod waits for the run and nothing is reported. Also tested by removing
+> the driver during switchdev sessions and with four VFs bound to iavf. No
+> kernel selftests cover this.
 > 
-> With an mdelay() added after the tcpm_lock write to widen the window,
-> I can hit:
-> 
->  WARNING: ./include/net/tcp.h:1580 at tcp_init_transfer+0xc16/0xd50
->  Call Trace:
->   <TASK>
->   tcp_finish_connect+0xec/0x2f0
->   tcp_rcv_state_process+0x8ae/0x3060
->   tcp_v4_do_rcv+0xbe/0x580
->   __release_sock+0x1a2/0x1d0
->   release_sock+0x133/0x150
->   inet_stream_connect+0x5d/0x80
->   __sys_connect_file+0xad/0xf0
->   __sys_connect+0xa8/0xe0
->   __x64_sys_connect+0x42/0x60
->   x64_sys_call+0x2554/0x27e0
->   do_syscall_64+0xe4/0x470
->   entry_SYSCALL_64_after_hwframe+0x76/0x7e
->   </TASK>
-> 
-> Writing the value before the lock bit does not help, changing the route
-> the other way (from "cwnd lock N" to no cwnd) then gives the same 0,
-> since the lock bit and the value are read separately.
-> 
-> Commit 363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp")
-> already rejects a locked cwnd of 0 from the route config, so a 0 here
-> can only come from a half updated entry. Just ignore it and keep the
-> current snd_cwnd_clamp, like we already do for TCP_METRIC_SSTHRESH.
-> 
-> Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
-> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+> Fixes: 8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit paths")
+> Signed-off-by: Petr Oros <poros@redhat.com>
+Reviewed-by: Ivan Vecera <ivecera@redhat.com>
 
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
