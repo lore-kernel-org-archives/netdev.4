@@ -1,81 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283114;
-	b=dDK/P+ZOdqkW5T9fsnw+I8OPvLdagwXM6jhNc+z8K1L9Lm44CbLzp7uqO0h2nS2+Y1oO
-	 Tjiezz2TjkQk6q9Z3wWMwV/LxBiH9RkTNREcQ9rzRmyP3Z60JuNM7VkkrG8XciTX+AHqr
-	 CVldfHc5hrZTzsnIwo59gb5CffKVn5vFj5P63yhdxmFgONLe7zO+6zhLoaskoy8/RMZCL
-	 yblTJi+zpyHn6+VvGyspj3IH0GQCjSA1LgaGDfLP13u9bE8dexcEg0zNLx8ZSXIU0viDS
-	 UEJCbTmQiJYzkfFU4hXUDxhWV21EdsG2buKG9KsKeusukUVLbErgLcBNkTcWPjTEsNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283114;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=tEJtP532qeV2mmVCvsYlL2ngdZbPY+OnJxVRdH4++mI=;
-	b=oGPclBQIThcVVXmtpQsbfCyfdsSeqN+E21DBSwhi5ZmKDklBTZBbP3FRdMtz0ZEkwopq
-	 iLjdJYyeJmh6+RHC3lCy6S7tRY7v+02427CCJBtZ/9z75Uqvka8y/0iCvliZ/hFyvCDGH
-	 WIqbuf/8T2syjc+l8hOHifnDS0oyxkU0xB3cbnzAhD0/se5LKKMeM4ylUq0O0QuJVBmN/
-	 /kGquTO/uQB92Z0cQKssxian7ktvYCdwFGAK6EZ5kXIcEmb9ZUbmee5Fq3TbSdlE2JBpL
-	 B13XfQ2C3KN42OdvMDwqkQStTtnhyAjHT6nLrQsUDjxWRQ29+dloVE86YU3YcSo7/Ng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="o/vbWjTs";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796283278;
+	b=m8Wq4WFM7Tm26HiaBZexnPXBKtqhtuVf5eZydNhnlW4lIUfTX1m3Fr5IQTvQoqprE7/u
+	 RWhePH0g3gdS0gNFyI1a5br0vK7idr0uTVOsTNel2WRbzZ6Pvci55sH8i2mCsraygTCkO
+	 AbqOysjpmuDbP+mlFBe5TUHxHSVUjNlmcDThKLMd1qk02E4IULSg9223Qt8hZCyE8XrDP
+	 70r/1FdAx9fkuX9O1ylbdVHpH4tKeVxEi+8as8j782iKcLdVQTYcb1lh85hG6pa+hooYU
+	 NxwyMlrJAoXvFcw6w+kUzR1lFgohvwO84j5RCVU0sboGYc1nRUBMTyQ5ytjUqs5BbhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283278;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
+	b=3lusqqP7D5CA8DVhyNvsy/I0sbn1Q1GtMMOTkkqKRMHUbm6qk/B/U/M2amf1/X3KwtVO
+	 cByQVAn+tsml4DbNwGSa71qf9s6YdHU1YZHVqiuixu2TvzI5ViZP5lBmX8Gv3xPNCKooI
+	 ZwL3ksU0dxk8khZFQIAzjkZtOUioVPLXW6TFZ2J0u2RLjy41acHC4uUEAFrT5HuMqXn8P
+	 kguUTkc8BvN/gWMuJruNRZGUPizX5dintUpkHS6acVzfqg4u990JMJ+XQPeoH5OpbGCuo
+	 FHV8H1vDK1d+s4WFwZjCN28CKgh+CQUgf/Y0FPVR4/ZDNEsoCOTX/Ld3t+NCadsZqHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=gqUQIr4e;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ogSbidQD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
+Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FCC606A32C;
-	Thu,  3 Dec 2026 07:31:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FCC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A74606A322;
+	Thu,  3 Dec 2026 07:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A74606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=o/vbWjTs
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 36E2B4E41858;
-	Thu,  3 Dec 2026 07:31:50 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EB4F3604ED;
-	Thu,  3 Dec 2026 07:31:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5F19011EA18A0;
-	Thu, 03 Dec 2026 08:31:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796283108; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=tEJtP532qeV2mmVCvsYlL2ngdZbPY+OnJxVRdH4++mI=;
-	b=o/vbWjTs0yzZ8ZNY/APbEp1LRsIMeLPji+V4Tj7F/m3ndsFJEMS0QJOYifjyOBr9FqSBpv
-	No4rCg1xUyIAlLuyRMZE8KMN9OOstQmc5uy6lNWaWo88A2SpYzAShYbNkxzN2AHWyW6M9q
-	M6r6zVNN0uDJ4/HBZ931sEG6y8mFuHBCVPpP7FLiDe7WQ1fih0qYQMvp/e4iRyF0iVSKDR
-	dsOvg4RoO2nlp/5uNloJrGwKNBXQmRxacnhX4y8CRooEWeokk/bKYc0rWnYRx7ras948cV
-	etWLqct+oI4EGXqBtGKkp7Abw8PIjhzMf7ouC5KU9pXKhSY8rNzCScRAbui3Iw==
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
-	davem@davemloft.net,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	thomas.petazzoni@bootlin.com,
-	=?UTF-8?q?Alexis=20Lothor=C3=A9?= <alexis.lothore@bootlin.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Subject: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
-Date: Thu,  3 Dec 2026 08:31:36 +0100
-Message-ID: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=gqUQIr4e;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ogSbidQD
+ARC-Seal: i=1; a=rsa-sha256; t=1796283268; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=su6o+TYNAfw5DnsahIdVYfOElgjVA9K3nSecLEYJftjZ1ekFtK3bkymGsFc4ZnbCSz
+    Dv+oSUq3vobgt26IchoSyeMFN/dx8H7kFadQGXEFcIE9IHSO7oQBlmldGFK1vbZasDEs
+    o0O5ap6nwRl5UmFQ5Zrxb9se5cw5IqwJVLbN1NFPneH0TNAC6HDeOll68sWP/phw8dJt
+    f/agRi/HfcapJPZOY2NPhkNKvaGvooXqZqO8DxGt6QS0Vtks5hfbteJYhQ67yfRUVhXu
+    dVY9uu094KIERXjeullwSxSN2f55zlcDXAU87dcLXB7yiBxw7LDEdXuar8HajAjXfVsj
+    QDiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796283268;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
+    b=TrkupDdUZxbUPqu/stNB+KiguZLRANU4dzFwHCpcj4VzgEoQCnbcpLAsZuNxAAKUJL
+    W1OMSlt3i5EWIbf8o5s2/1IAVR5OdQazPNa0/vdKjc02+5NE/JnkLRQ2ILHRQak9M/YU
+    81mIwulPeZL3V2w+N2mSMPlUNovREPhiNC80Ijun4E/iJeRKLSVF4uYn0fB3Lzw4HnDP
+    Q0L/hfcMmB7HoZQ84ZjqBCd2U1X9gmoh1tudsUTKXg6r/vm2JSdnOp+Xk0r711kbtMDb
+    2GBGkUEiJr4ghD9GPx1tLfQ7tz2mYJg2O0hd31a4Hfh9hBn2gjyqAZ3ip+nDav+s2bhB
+    lg0A==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo00
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796283268;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
+    b=gqUQIr4e4HwZfNyXE1Gb8mUmVJyel6RI6AUqtTdnASIwJby2irDQPoSNxR/wOSLDaV
+    EEd+qqeaydGiDLlvVO7K7QECLEIFp5fsOP6xC6EZjVZ+5a1Mrok4U/sH7FT3xFQlGcn3
+    OubKpbS7OHL6FJ5aQ+c0rPJPL6Z/3RbtCPuGzniXNPtAtO9K6ysjZbd/Er5wZlcayVYk
+    5MjE2AFxS4YlZrG0Drf3o6Mk4QUYsMPp7lvdLQm6Zx/XU8ev52nf7b57Bu7wUk0IbhAw
+    nzgyPQv4gduH0OHUiaJGp/iWWxZKGc1t6LJbJndTrgE2sQ4c6qxkEAH6wQM2JEqRIitK
+    VySA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796283268;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
+    b=ogSbidQDLm8dWiEOhRqAEM2ZyW2nwuj5Snds3HekAWBW9BY4E3D5Rw2qRfghIB60Z+
+    IrYtiTPmmYE940dilWBw==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tRkI16oOSW1Ti/f4Kp38="
+Received: from [192.168.20.231]
+    by smtp.strato.de (RZmta 55.6.3 SBL|AUTH)
+    with ESMTPSA id Kfdf2a2B37YSQeA
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Thu, 3 Dec 2026 08:34:28 +0100 (CET)
+Message-ID: <eae74620-1481-497e-bb38-92345c17887b@hartkopp.net>
+Date: Thu, 3 Dec 2026 08:34:23 +0100
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -85,80 +95,67 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] can: gw: reject frame format changes in UID
+ updates
+To: Hungyu Lin <dennylin0707@gmail.com>, mkl@pengutronix.de
+Cc: linux-can@vger.kernel.org, netdev@vger.kernel.org
+References: <20261203023019.109-1-dennylin0707@gmail.com>
+Content-Language: en-US
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <20261203023019.109-1-dennylin0707@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On dwmac sun8i, the TX pause behaviour is controlled via 2 registers:
+Hello Hungyu,
 
- - TX_FLOW_CTL_EN, to enable/disable TX pause and set a few extra pause
-   params,
+thanks for the excellent finding!
 
- - EMAC_RX_CTL1, that configures the fifo thresholds to start/stop
-   sending pause frames
+On 03.12.26 03:30, Hungyu Lin wrote:
+> An existing gateway job keeps its original flags when its modifications
+> are replaced by a UID update. cgw_parse_attr() selects modification
+> functions using the flags from the update request. Changing
+> CGW_FLAGS_CAN_FD therefore installs CAN FD data operations on a
+> Classical CAN job. A CAN FD data modification can then touch 64 data
+> bytes on a frame that only carries 8.
+> 
+> Reject UID updates that change the CAN FD frame-format flag while leaving
+> updates to the other flags as before.
+> 
+> Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+> ---
+>   net/can/gw.c | 5 +++--
+>   1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/net/can/gw.c b/net/can/gw.c
+> index 8a5327d8a00e8..ff2542f388b66 100644
+> --- a/net/can/gw.c
+> +++ b/net/can/gw.c
+> @@ -1122,8 +1122,9 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
+>   			if (old_cf->uid != mod->uid)
+>   				continue;
+>   
+> -			/* interfaces & filters must be identical */
+> -			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+> +			/* interfaces, filters and frame format must be identical */
 
-EMAC_RX_CTL1 also configures the DMA engine, to enable/disable it as
-well as start/stop it. There's a chance for a race if we trigger an
-action that starts the DMA engine at the same time as we configure
-pause.
+IMO the entire flags field needs to be identical.
 
-Let's move the threshold setup in the DMA configuration path, making it
-the only piece of code that touches this register. This is OK, as we
-just set the thresholds, we don't change the FC status. That's also
-what's done in other glues.
+#define CGW_FLAGS_CAN_ECHO 0x01
+#define CGW_FLAGS_CAN_SRC_TSTAMP 0x02
+#define CGW_FLAGS_CAN_IIF_TX_OK 0x04
+#define CGW_FLAGS_CAN_FD 0x08
 
-The thresholds are now configured unconditionnally, that's also OK as
-it doesn't affect anything else that TX FC, and only if it's enabled in
-HW.
+All these settings belong to the "interfaces and filters" category of 
+information that are not intended to be changed inside a uid update.
 
-This didn't happen before, as we didn't configure the thresholds up
-until:
+Best regards,
+Oliver
 
-commit 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
-
-This was reported by Sashiko when submitting the above patch. I've
-tested this on Allwinner H2+, but only to make sure FC still works, I
-haven't tried to reproduce the race.
-
-Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
----
- .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c   | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index 613199da57c1..5a660d22b219 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
- 		else if (mode < 128)
- 			v |= EMAC_RX_TH_128;
- 	}
-+
-+	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
-+	v |= EMAC_RX_FIFO_FLOW_CTL |
-+	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
-+	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
-+
- 	writel(v, ioaddr + EMAC_RX_CTL1);
- }
- 
-@@ -774,17 +780,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
- 		v &= ~EMAC_RX_FLOW_CTL_EN;
- 	writel(v, ioaddr + EMAC_RX_CTL0);
- 
--	v = readl(ioaddr + EMAC_RX_CTL1);
--	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
--	       EMAC_RX_FLOW_CTL_TH_DEACT);
--	if (fc & FLOW_TX)
--		v |= EMAC_RX_FIFO_FLOW_CTL |
--		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
--				EMAC_RX_FLOW_CTL_TH_2K) |
--		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
--				EMAC_RX_FLOW_CTL_TH_4K);
--	writel(v, ioaddr + EMAC_RX_CTL1);
--
- 	v = readl(ioaddr + EMAC_TX_FLOW_CTL);
- 	v &= ~(EMAC_TX_FLOW_CTL_EN | EMAC_TX_FLOW_CTL_ZQP_FRM_EN |
- 	       EMAC_TX_FLOW_CTL_PAUSE_TIME);
--- 
-2.56.1
+> +			if (((gwj->flags ^ r->flags) & CGW_FLAGS_CAN_FD) ||
+> +			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+>   				err = -EINVAL;
+>   				goto out_free_cf;
+>   			}
 
