@@ -1,99 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796298334;
-	b=KcFIWwl5z55dkP4ZBX5Pj/6haOJXIQuIFzCNHQSTxCLvDaCIdgDElwmsNDbfFWFSln8m
-	 0vVfP+5ZAjIFKhIHWO8QGPUjWX1HmFDX1dVjO85CsLh338gYx3nTWALUUZms/IEUGJi+h
-	 Wd9g+BI2Ku5pewt8VrMe03u6se8JP23sK6h/RHaB1ak4Dc/tr//DHY7L1NrTdDMNJrQ0F
-	 jzAj2NF0fYnWf2gygSxUJ2wRqFn0HDzZae7qA6jNu48pq2mw0CxoahR/OhIysNnVN86yn
-	 HB3iF5QBn7jGDwCZ7NwemBQlj/dvPh3oi6Hu1GnBO3+Kh5kYqJ143nQjDrxVUuDOF0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298334;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=50S820Ds430rbymsB0EVWy1E5syg/SZU/gV65u1zEPQ=;
-	b=VQ+n5U4zUtWUwf+B+9ZAauRkuwwmW9VUpJLRJc5C+rfs4NIWcRvDTcaTocDwNQsmWY1s
-	 d7soEAKdNcPXCHScR5apunlftelB89a+TR0Kkq8K5n/3OjD6DjPqUV2z2zKQ1mIK/OD3e
-	 yXs54+qAMRySODXU5NttdUpuyKFfMRalNLKdUO4xA7+dFA62K1/pcPFp/fQGvkmBJMgwA
-	 bpWw9c2l1tHEINhgkQ0o39fzO8U/OZNpkscJWLa6GwGL7cGghw6bevJ7JmrJ0kJSGmRWa
-	 TS658D8yxT7bAK+PtSFPPp4qXMeOTxKz63agjmFZsRU8hNEzAwEWYpkD9OJpgmkN24g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jo9c2uxs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.175
-Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796298563;
+	b=WvrTm3cEzSWv31WZIDlRBpSH6Vivme/ZoxibOnlG+5Md8fKp0cov6y0b+hu0C/mxnboO
+	 Zhuvj/PZMD9gXI3lk4pCoaUDLGEvSsi8l9UzcGGcwplk4OZPHXRvFakOTHWmOrIu0nYzf
+	 N6kq24RjXKetOryuSEwKhCsXmJP1jzzN2GoeHIHwGzsnXgU8y6ROe6GhppcWBWZNF79V3
+	 h2wJ5TpLDtwnqe+H9012acktmVCjdvJKVHwI6X7xW5on0qIrtSyCkdUZ3KwfbL4/Jo18o
+	 EMQ/W7lZjUaADl28NWUF9ilSHVXhen0TCyUcvJsU4P+yLPgeOzPnGdCfYUWWlDf6nHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298563;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uP1y80dnq6JXOrtvdOw7RKVipAhzXpbMAI3FeuJx/04=;
+	b=B2i4RWu7iusJ0t+0w7PT98yqFesxYMekbiiCUg9dIyy2jCs94ypjE7EcPgPqmF9G852e
+	 zwcQ+gQrcjKap7h+vcj3iBaW6aXPxRubakYQotzYdEfgJ8aqWdHbQJz5i30/x7k1A4EEp
+	 3maeeMJ5v4AoBhP2pv0Vnq3QBNgxM/czXEQJ2Q7NQff6pxi+O1OvjyrK6Cpc5jneOl2iE
+	 wo378tSKAccuuhVvUuklqCk9+MdH4BRTDbppxMOWecHoVH1j/JXOTXnGmdPRwOjXb54Za
+	 JddzJajquEqBu0+v5NAKlSEeAbFg/pv5cEdL0/mAuHLm2UrcoorHBQzevsfW9QevNlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKKW6qRh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B5A606A338
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 11:45:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31B5A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843F1606A32C;
+	Thu,  3 Dec 2026 11:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jo9c2uxs
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-53ec9237600so6313019b6e.3
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 03:45:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796298332; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZKhIVWiJAum4JrvM+wHOOCRZ/jEBCGJiI1vDQNdd1fALYz7xWDuYCsAbAWUXDB1WRW
-         DLggGuNXycRQaOUXpqiMXNCi6KtxaWZShSTa3M9+EtK+ce3wDvvJOqqzt8UBZ2gEQkQY
-         kesT2y/lpmW4US5BXu0P2+rKToBAvKqqZZldM4x5ArhLMXHmz0fR/EOOPASYtSJgj2yW
-         KV/HUJNutg8QDPg+/87ueQBDGuOZYG+Lo0/xIWMA1nyDxw2t8gsrZck8u+WP0ubzXHU5
-         z08QkXwhLBey1j0BRcH0ns+zI4s6XHAW5Alq1fiFgpGeQJt4QMfh3hZIscn/VJMRiLEx
-         trjQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=50S820Ds430rbymsB0EVWy1E5syg/SZU/gV65u1zEPQ=;
-        fh=IFEueo3dx4dy/T1qG4q4+mORwr16t/pfeWQWjhudXdE=;
-        b=Cs+OnloIPw/vtYu30dUi34Dyew0IKVovwhhOHMxvnQGdm4MxDhw+IX90opg4EcJad8
-         SIXi4w04Eo1fZwvOFdZ8io21/2SX7Q9MaJkdg8RiXiaaT8MsMdbndMGVI9hS73IlQ/bw
-         +qYHtVNK5GlEbPbbuuQn+Pjsvh+kz2rH4SzsM4lNAzl3I5grN4/2ZHeka8gjmNxZgnbX
-         ew4UD3A2IzcUzBp+/D2HVaE7RCg89GUvwEDkewb6uJzffvXwYNPfAsvwTqO7f1Zti0bd
-         DLlWL43XQcXkUmdL58lXdJnqx4XKJy+vaMklM/hfzAhV9D+LZm7EQte80mIoUc6XpxlK
-         gtRg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796298332; x=1796903132; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=50S820Ds430rbymsB0EVWy1E5syg/SZU/gV65u1zEPQ=;
-        b=jo9c2uxs+t9Ez+FQw9mIbsgp2R2Hqlrexy74PiMHzn9MLT8iJ0RM1DTZq5wDB6s3oy
-         LXGtYX4gfFQram2t71fdMppsh3KReH0/V7cZn6mwj4APLpwm6fnPR1zRuXDWg+KUVP1L
-         Cbvm363dMTIRpg6sCdMqNbEH848OKoZONjf5FhWIZbGwvlkrzvOqknrkbbrY/bK8eB9x
-         z51XRFQxEL/K9kLyEIc1SaqoB1C3jvamFJZb0muE25DLPDZ6VFwGDB4ftT6AqP1xUBeO
-         ZtypdBJb29omSdZ4vVzA3xSygxUvRM9FmrIVD9kKFlZhb/gDvofUSVKR0kEWAq6vS9PP
-         Nbig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298332; x=1796903132;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=50S820Ds430rbymsB0EVWy1E5syg/SZU/gV65u1zEPQ=;
-        b=eLltRCsSumYP3jT/rND2eY8iHvZz6H23UwkidF0qLKUmOo3MEHiz+CoAZyKI0NsF9O
-         HB6KAyEjlqqSfnfLI3pWlL5bKLcjJPb3g7Pf9BIgszSBDWxYu6V0/SIZKgBvlxS+XXd8
-         wHmgFHHOazOvqmB2JolqavuOVYD+y8b0HJcVBqR+OGOatoolg2g+/twmJFrZjKl0D4JB
-         bGdNhshVq+RYRB9Y+jxFdVUdlSFrtVD3LtoXRc4BRUG7/rC9ppn9GiFyJV8avOVzAyl4
-         qrA2fmd6mLCIhu0mQGIf5kHiTwzSBoZyhjoupw1gWJRBhNZeVlPlEvAcPHk6CoV3EHg2
-         Ex3A==
-X-Gm-Message-State: APuU4Z8YMS5tHGQs+uHm1QvfaIY26HURLlnG/XSXESGOrKF0UbMDtX6v
-	+6iCCuH40Imd3MgEy5eb4Q/tEwr1sSpEEx0YDYOlpQMiO6VMnHwzvH8AaHHGz44ySGVQ9usixCL
-	e0O6/965u8DHh7LD7IvsCCBMe2zr4yUg=
-X-Gm-Gg: AZFdTZe2IaTLrUKreGcPPYkqPuCjAOdMj48NSuFFyZKCNhwFpVhSGjMxPNlcsJ1jP1O
-	VX0Qo1roUYbikXfHic2lVypFmY3xGDSyJUD23NsbLc+6SQW0UqbSrI0IWN/+v4eG/+cR2+X84mR
-	sXb7OaChaNG2XM5VvhKBbg9LNlCbfJLnvk6YHRRD+KId3Vk/WcYfsrDCqkFuh0qKU0elmatjpag
-	3VSuBImpQ8DdyZpbOhxzOJAwYCs2APQ2H49fFsPZbjeL+K0kSsixvbY/8VwAhKLHpZems9ND9nc
-	hBWwidiBv9AImd1TUKOeGiEjyEnttbFt8QvV4dDOdzabTjd9sE58btWJV8KObuQFsL/4we9iNlN
-	5REMx5Veqr1hlK5Eg+BaoZJuGu8yavBMJCVbR7triaVEDGRK7Luylwwb2Gckt7eyn/DoQlg==
-X-Received: by 2002:a05:6808:4f4c:b0:4f2:ac42:656b with SMTP id
- 5614622812f47-57a06d1a84cmr49501333b6e.7.1796298331895; Thu, 03 Dec 2026
- 03:45:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKKW6qRh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F76C1F00893;
+	Thu,  3 Dec 2026 11:49:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796298563;
+	bh=uP1y80dnq6JXOrtvdOw7RKVipAhzXpbMAI3FeuJx/04=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IKKW6qRhvEPZJ07AjqsDzPBh6NCOGTAdaEJA1TzAGzWlp9PFoUeJx4R9p9tK2EfEw
+	 K85ah7zXoSQKm6OCTv+7pCZX358TZsubjAhBzpmWmoLIzW1vlEtsKJ/25FPLZbYNsK
+	 yyngODxyWoGYHdz8p9heg67LmRxGXESDdCs9lFJDsnifb5AVNJtL7M5S/HW6+nT3+w
+	 L1ax4DFRivbEYMjy6AVT+lt4qJrppgbxS5pLrxTz7YIvRpCDMnO7eMuI+x2IatbhDz
+	 kevk6Wu2Bv9vyknlJKd9aAbaFDCkWVJzW+c/2LiYtUeVAfvQbR4RF+dtZavYCmz1Hk
+	 ++ralkW8Bu8qg==
+Subject: Re: [PATCH net-next v29 RESEND 1/3] dt-bindings: net: Document
+ Motorcomm YT8824 PHY package
+From: netdev-bot+sashiko@kernel.org
+To: kyle.switch@motor-comm.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com
+Date: Thu, 03 Dec 2026 11:49:21 +0000
+Message-ID: <179629856189.3146.749241867829105903@kernel.org>
+In-Reply-To: <20261202105259.3767612-2-kyle.switch@motor-comm.com>
+References: <20261202105259.3767612-2-kyle.switch@motor-comm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -103,111 +67,172 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203061215.487858-1-amaan.cheval@gmail.com> <axFOYGzs9ZII4aGs@boxer>
-In-Reply-To: <axFOYGzs9ZII4aGs@boxer>
-From: Amaan Cheval <amaan.cheval@gmail.com>
-Date: Thu, 3 Dec 2026 17:15:19 +0530
-X-Gm-Features: Aa3M54pRWcxQGVhDpet4asxum5ILtzEF32SBQSJGQ7204jGcNWIxLN9bvNEImXc
-Message-ID: <CAG+wEg1CeCb61Ze=6CdtbQ-4Jd6847XikUZUdy7jhW6M-ASaFA@mail.gmail.com>
-Subject: Re: [PATCH net 0/2] gve: fix XDP program and XSK pool removal after a
- config change
-To: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: netdev@vger.kernel.org, joshwash@google.com, hramamurthy@google.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
-	hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, 
-	bpf@vger.kernel.org, willemb@google.com, jeroendb@google.com, 
-	pkaligineedi@google.com, nktgrg@google.com, jordanrhee@google.com, 
-	przemyslaw.kitszel@intel.com, debarghyak@google.com, treapking@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 4:41=E2=80=AFPM Maciej Fijalkowski
-<maciej.fijalkowski@intel.com> wrote:
->
-> On Thu, Dec 03, 2026 at 11:42:13AM +0530, Amaan Cheval wrote:
-> > gve checks that the device configuration supports XDP on every ndo_bpf
-> > call, including the ones that remove a program or disable an AF_XDP
-> > zero-copy pool. Once the MTU has been raised past the XDP limit, remova=
-l
-> > is refused, which the core does not expect: netlink removal fails, and =
-a
-> > bpf_link release leaves the program running in the driver.
-> >
-> > Patch 1 runs the check only when a program is installed or a pool is
-> > enabled. The bug was reproduced and the
-> > fix tested on gVNIC in GQI-QPL mode (GCE n2-standard-4) on net and, as
-> > a backport, on Debian 13's 6.12.117, and in DQO-RDA mode
-> > (c3-standard-4) on net; reproduce.sh is at
-> > https://github.com/AmaanC/sticky-xdp
-> > The results on net were taken with both patches applied; patch 2 does
-> > not touch the removal paths. The 6.12.117 backport had patch 1 alone.
-> >
-> > Patch 2 fixes a separate problem on the line patch 1 moves: the pool
-> > path passes an extack that is not valid for XDP_SETUP_XSK_POOL. It is
-> > latent with CONFIG_INIT_STACK_ALL_ZERO and was reproduced on a kernel
-> > built with CONFIG_INIT_STACK_ALL_PATTERN.
-> >
-> > Other drivers avoid the first problem by running their checks only when
-> > a program is installed (mlx5, ice, veth), and by refusing an MTU change
-> > that an attached program cannot handle (those three, and i40e, ixgbe,
-> > igc). gve already refuses HW-GRO, header split and RX buffer size
-> > changes, and queue count changes that XDP cannot use, while a program i=
-s
-> > attached, but not an MTU change, and those guards do not cover a
-> > zero-copy pool that was enabled without a program: raising the queue
-> > counts then makes the pool disable fail in the same way. This series
-> > makes gve run its check only on install and pool enable, so that
-> > removal no longer depends on the configuration passing the XDP check.
-> >
-> > Not changed by this series: gve still lets the MTU be raised past the
-> > XDP limit while a program is attached, and the GQI receive path runs
-> > the program only on frames that fit one buffer, so larger frames would
-> > reach the stack without it. That is a separate problem.
-> >
-> > A removal can also still fail if gve cannot rebuild its queues in
-> > gve_adjust_config(), reached from gve_set_xdp(); that takes an
-> > allocation or device failure, not a configuration change, and is not
-> > addressed here.
-> >
-> > Also not changed, both found by reading the code during review of this
-> > series and not reproduced:
-> > - gve_xsk_pool_disable() unmaps the pool before it stops the queue, so
-> >   a receive poll that is still running can use a pool whose device
-> >   pointer has been cleared. That needs a separate fix.
-> > - xp_assign_dev() and xp_disable_drv_zc() pass drivers an on-stack
-> >   struct netdev_bpf that is not zeroed, and idpf_xsk_pool_setup() also
-> >   reads extack from it. Zeroing it in the core would cover every
-> >   driver; patch 2 fixes gve on its own and does not depend on that.
->
-> Please let us go with core fix if you have identified such an issue
-> instead of addressing this on every vulnerable driver now...
->
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Makes sense, I'll respin patch 2 with the zero-initialisation in xp_assign_=
-dev()
-and xp_disable_drv_zc() for the core fix instead of gve driver specifically=
-.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Thank you, Maciej!
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-pw-bot: changes-requested
+- [Medium] Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+  contradicts itself about the package reg in 10g-qxgmii (external) mode.
+- [Low] The commit message says the new `motorcomm,package-mode` property
+  describes 'whether the package operates in internal or external mode',…
+- [Low] motorcomm,yt8824.yaml says the hardware fixes the member PHY MDIO
+  addresses: 4..7 in internal mode (lines 25-28), and base..base+3…
 
-> >
-> > Both were found with the help of an AI coding assistant, used
-> > interactively to read the driver and the XDP core, write the
-> > reproducers and run the tests; details are in each patch.
-> >
-> > Amaan Cheval (2):
-> >   gve: do not verify the XDP configuration on program or pool removal
-> >   gve: do not pass extack to the XDP check on XSK pool setup
-> >
-> >  drivers/net/ethernet/google/gve/gve_main.c | 23 ++++++++++++++++------
-> >  1 file changed, 17 insertions(+), 6 deletions(-)
-> >
-> >
-> > base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
-> > --
-> > 2.47.3
-> >
-> >
+--
+
+dt-bindings: net: Document Motorcomm YT8824 PHY package
+
+This commit adds a devicetree binding for the Motorcomm YT8824, a package
+of four PHYs built on top of ethernet-phy-package.yaml. It adds a new
+motorcomm,package-mode property and defines the package reg as the address
+of the shared top extended register block. It also adds a maintainer and
+the new binding file to the MOTORCOMM PHY DRIVER section in MAINTAINERS.
+
+> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+> new file mode 100644
+> index 0000000000000..1065e5382670f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+> @@ -0,0 +1,100 @@
+
+[ ... ]
+
+> +  motorcomm,package-mode:
+> +    description: |
+> +      PHY package can be configured in 2 modes:
+> +      - internal: YT8824 is embedded in the switch, using
+> +        an internal interface to the MAC. The member PHYs are
+> +        fixed at MDIO addresses 4..7 and the shared top
+> +        extended register block is at address 9.
+> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
+> +        connected via 10G QXGMII. The member PHYs start at
+> +        the base MDIO address and the shared top extended
+> +        register block is at base + 4.
+> +    $ref: /schemas/types.yaml#/definitions/string
+> +    enum: [ internal, 10g-qxgmii ]
+> +
+> +  reg:
+> +    description:
+> +      The absolute MDIO address of the YT8824 shared top extended
+> +      register block.
+> +      For internal mode, this is fixed at 9;
+> +      For external mode, it is the base MDIO address of the four
+> +      member PHYs plus 4, where base is typically 0x0.
+> +      Note that this is NOT the reg of the first member PHY.
+
+[Severity: Low]
+This isn't a bug, but the wording here doesn't match the enum. The commit
+message says the property is meant:
+
+  "to describe whether the package operates in internal or external mode."
+
+This reg description also says "For external mode". The enum values are
+internal and 10g-qxgmii, so there is no external value.
+
+The driver later in the series checks these strings against phy_modes() in
+yt8824_phy_package_probe_once():
+
+	} else if (phy_mode_check(mode, PHY_INTERFACE_MODE_10G_QXGMII)) {
+		package_mode = PHY_INTERFACE_MODE_10G_QXGMII;
+
+So the property looks like a host interface selector, not an
+internal/external switch. Could the commit message and the reg description
+say that, or say 10g-qxgmii mode instead of external mode?
+
+> +
+> +required:
+> +  - compatible
+> +  - motorcomm,package-mode
+> +  - reg
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        motorcomm,package-mode:
+> +          const: internal
+> +    then:
+> +      properties:
+> +        reg:
+> +          const: 9
+
+[Severity: Low]
+The mode description says the member PHYs are fixed at MDIO addresses 4..7
+in internal mode. In 10g-qxgmii mode they are at base..base+3, which is
+reg - 4 .. reg - 1. Should the schema also constrain the child
+ethernet-phy@N nodes?
+
+The children only get the generic pattern from ethernet-phy-package.yaml:
+
+patternProperties:
+  ^ethernet-phy@[a-f0-9]+$:
+    $ref: ethernet-phy.yaml#
+
+As a result, an internal mode DT with member PHYs at 0..3 or 10..13 still
+passes dt_binding_check.
+
+realtek,rtl8224-package.yaml uses the same base schema and limits the child
+reg range relative to the package reg:
+
+  - if:
+      properties:
+        reg: { const: 4 }
+    then:
+      patternProperties:
+        "^ethernet-phy@[a-f0-9]+$":
+          properties:
+            reg: { minimum: 4, maximum: 7 }
+
+Would a similar per-mode child reg constraint work here?
+
+> +  - if:
+> +      properties:
+> +        motorcomm,package-mode:
+> +          const: 10g-qxgmii
+> +    then:
+> +      properties:
+> +        reg:
+> +          const: 4
+
+[Severity: Medium]
+Does this conditional match the reg description above? The mode
+description says that in 10g-qxgmii mode the member PHYs start at a base
+MDIO address and the top block is at base + 4. The reg description adds
+"where base is typically 0x0". With reg pinned to const 4, only base 0
+passes dt_binding_check and dtbs_check.
+
+Some boards may put a standalone YT8824 at a non-zero base. Two examples
+are members at 8..11 with the top block at 12, or two YT8824 packages on
+one MDIO bus. The schema would reject these, even though the text
+describes that layout as valid.
+
+The only way to get such a DT to validate would be to write reg = <4>.
+But the driver later in the series uses the package reg directly as the
+top block address. Both ytphy_read_top_ext() and ytphy_write_top_ext() do
+this:
+
+drivers/net/phy/motorcomm.c:ytphy_read_top_ext() {
+    ...
+    ret = __phy_package_write(phydev, 0, YTPHY_PAGE_SELECT, regnum);
+    ...
+    return __phy_package_read(phydev, 0, YTPHY_PAGE_DATA);
+}
+
+With that workaround, every shared top block access would go to the wrong
+MDIO address.
+
+If the hardware always puts the external base at 0, should the "typically"
+and "base + 4" text be changed? If not, could the constraint be relaxed,
+for example to minimum: 4 and maximum: 31?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202105259.3767612-1-kyle.switch%40motor-comm.com
