@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293806;
-	b=a277pVgbeOA4ZIwEySxPfksAtyecZ/LhnV8fnnqbDou6OSAtkH908EYyjLJIF8uAzfU7
-	 B1gTrM6xXAJWM0i+KppugZVuRMW3lAZwd6a/scNAJozNRIxDC+pKingLkzgnYRdxEFQAf
-	 mFdob2MSQnjeEUkkeK7GuQTSahGQKR5MI0N06mYJuAomGZAt2X2D0G8Sgytf1lt7UOpnt
-	 7ZUF3fv0t7Kb2K1+MJWiucOXtVIxxG4ZBnZ63T9pbAGWskSHkvXJoyKBskvNFTfhGzLEM
-	 pK1Yrwi2GL5sxdLLreFfg3OQzr2lqOFvVApVFloexV4qmnO+2c/HmqxOL4OMryMUgDw==
+	t=1796294009;
+	b=5ICzh/1zqnsA3VVKEDYP56tu4ZH225cJGxwVT/Ui1ipcM9YrOA5LGdX/66Y91HPvE5dY
+	 rCF/xyArS2kbTFUpbwu+X+i8OYnZtrzQ+MELlYyGEtHhtqmhOkcXTr0ZLrhBtb3vjqV6O
+	 hGVmefB4KAKfXsm1YDySWZN85qPzDsNWfVcsJVtO5OVvL8GdecF8r716GnFXXSA87mCdj
+	 HsAKTxFIf2HEbowOALu2BqYQ814WxZjd+wsrXdVZx3SunH/d5M6eabDcJU6KP4DIfDtiC
+	 46wWh1aot8rrBYhuJssMqtFkamh2Y/aLndqgpf4dj1oXsYGTEC0wK2ygohmX72QbwUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293806;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=Cvr03vrTJrj/pEvUlQEWZGJJSRQgjH7hnxIUDAziu5M=;
-	b=WStWg3LbfyEP2tqtYBAs0iPwX1HB1/gCsPDMJiSPpgp26kn7ufoeAcJy5kyGvt8aFX3B
-	 YxQ5hj2SgTdzSy4min4fQx3IB5sRlr4s1OA4F8mYZRaYmAmKVFuKxt8BaATfySjiomWr8
-	 pkJOeyY5TVCOgrsNdCfAKuArvRRUSNEL9wiyHWI8DzZKUgStSTvM41qbIhl3lCmSR3swK
-	 Ixk35chUbbTH0XTsh9iWp32f14IPu68KvuW1uL/zPOZRmcdzoZb0tHgMj/Em+krSmRcgq
-	 RoGbyz0oE3QSi+Lx0oHT/TeO2LRErsOgcQKk97oM5ri3P61srrGuSEhvEMWzPXuDR5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294009;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-ID:From:To:
+	 Subject:CC:X-Mailer:References:In-Reply-To;
+	bh=kB2syiKhC9bjaU5mqvqd0vum2QBL7/A7IKRA6YwHpsk=;
+	b=jZLwRaknjVSZ2R7O/iHmIpQ5cA60lVmK8ugAWxDijgAapwtlOnK8s/Zo2SIq8SuExr/u
+	 HlD8ZBcudnrCqrVkh4iAaB39HpKcVdst2iyZfPKMD0Nsr/A0FbpS8qVr9GNGzW9LrqhDU
+	 M45TN4XhUYwg4xu+ZVf7HKouKto7/gVR/SY53VKk4Ao66Mm58/uGZr+D2KqWB4ZlRHn5c
+	 NGk7AylO7nEP024KI7pNgyP0OKSMMrT7zv6MDy4xa5L8aPvDnGoU96D7VYAg2WvVbmxNA
+	 JhY3i1FcCiBMPVg8uio1lofkUvBxd8U1EpqjR+ysnHlO2gC6fbkRZuqApcd/eEswkqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeXQ59gK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=rlJR7016;
+	arc=none smtp.remote-ip=68.232.153.233
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B573606A332;
-	Thu,  3 Dec 2026 10:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAF5606A322;
+	Thu,  3 Dec 2026 10:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FAF5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeXQ59gK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92761F00896;
-	Thu,  3 Dec 2026 10:30:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796293805;
-	bh=Cvr03vrTJrj/pEvUlQEWZGJJSRQgjH7hnxIUDAziu5M=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HeXQ59gKl/+907hAdMAfGa2EStjuomGUa5BcW0oYDObOe8tdANOpNkfNrfOcyRU/e
-	 3hRe5mhPJj3doAF73dvhw5Noiljims3IAnBD3nsYMYI3HVeuIocLeiys4GqLf3LhS1
-	 DAnwTGjc8lAVR+sNs5vnnl+5Wc0jH+z485MmmTvqURErY7/LeEa6BRM2uzmfK0E/3I
-	 REtG4fJzfSzM9Qp7xmNry+l/CyUJ0iUsCaaOFHAZmMovKOweCvepSi3iQ11cofN/5R
-	 lpV+4/xWeIfAXcDgNutB1ILQ4+aNf/VLN82gKg2irTZAfGbXQuUAH0K/XBWZiufN2U
-	 uMzEMWUytLwfw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8A33808236;
-	Thu,  3 Dec 2026 10:30:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=rlJR7016
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796294009; x=1827830009;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   from:to:subject:cc:references:in-reply-to;
+  bh=IInby7D8VMWvWoBEaoFfCZ0bSrXFDTkNf3KQQYF1ZyM=;
+  b=rlJR7016ce14VQOSX2PJ/Kg35pstPP5EXUlAt/sezNvn77CqfKX3P/8+
+   62RlNHcMz/7VSX35RXIYGc46DDU5Rt3Oqgpdn53HvdHMppF6sb64oHWVl
+   lqy/uPDJEC8/vt571CEWEobMXQeQGn/W2WFihEuJMtV2qTMOPYM3hfxuI
+   u6TsHJCDgZXptVttrAQWGeMsGsHV3leFZoWcDG83APDeT9IrNIXdTyZBe
+   RmfChatoJUYUhwYQy3RIfQ8v9KP0rID9cz4s3Bt4qE0+YssrPcpS3pXye
+   mzI33QQTjgCAhp47fuQXSLHkIJLfaKZisf/i2VLuzXvfB2rhYYSsU+zrS
+   A==;
+X-CSE-ConnectionGUID: dxWyttWfR9uyrPFkS0KKJQ==
+X-CSE-MsgGUID: yOV6ahdQRSWPTdF94v/C0Q==
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="78292954"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:33:28 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 3 Dec 2026 03:33:28 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 3 Dec 2026 03:33:27 -0700
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -53,45 +71,106 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v5] mctp i2c: fix double free of midev on netdev
- register
- failure
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179629380451.2512186.13671013410705229055.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 10:30:04 +0000
-References: <20261124101237.3884438-1-kenny_hsieh@jabil.com>
-In-Reply-To: <20261124101237.3884438-1-kenny_hsieh@jabil.com>
-To: Kenny Hsieh <kenny_hsieh@jabil.com>
-Cc: netdev@vger.kernel.org, jk@codeconstruct.com.au,
- matt@codeconstruct.com.au, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 3 Dec 2026 11:33:26 +0100
+Message-ID: <DNB12YEJ8J0F.Z66NFYUHGS5O@microchip.com>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: Lee Jones <lee@kernel.org>, =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+Subject: Re: [PATCH 1/4] mfd: ocelot: Select the chip through match data
+CC: Colin Foster <colin.foster@in-advantage.com>,
+	<UNGLinuxDriver@microchip.com>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Richard
+ Cochran" <richardcochran@gmail.com>, <mfd@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<devicetree@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com> <20261123-mfd-ocelot-add-lan9645x-support-v1-1-567d811fe1de@microchip.com> <179568560270.32537.14032655101111129070@kernel.org>
+In-Reply-To: <179568560270.32537.14032655101111129070@kernel.org>
 
-Hello:
+On Wed Dec 2, 2026 at 1:34 PM CET, Lee Jones wrote:
+> On Mon, 23 Nov 2026, Jens Emil Schulz =C3=98stergaard wrote:
+>
+>> The SPI interface bootstrap, the chip reset and the child devices are
+>> hardcoded for the VSC7512. Describe the serial interface configuration
+>> target, its registers, the IF_CFGSTAT readback check and the padding
+>> byte calculation in SPI match data, and select the soft reset register
+>> and the child devices in the core by the chip it names. This prepares
+>> for adding the LAN9645x switch family.
+>
+> I support the idea, just not the implementation.
 
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+Thanks for the review.
 
-On Tue, 24 Nov 2026 18:12:37 +0800 you wrote:
-> mctp_i2c_add_netdev() frees midev if mctp_register_netdev() fails, but
-> register_netdevice() may already have freed it through ndo_uninit,
-> mctp_i2c_ndo_uninit(). midev is then freed twice: list_del() runs on a
-> poisoned entry, and the adapter and client lose a second reference.
-> 
-> Free midev only where it was set up: in the add_netdev() error path,
-> and in mctp_i2c_unregister() before free_netdev().
-> 
-> [...]
+[...]
 
-Here is the summary with links:
-  - [net,v5] mctp i2c: fix double free of midev on netdev register failure
-    https://git.kernel.org/netdev/net-next/c/c502311f8d57
+>> +struct ocelot_cells {
+>> +	const struct mfd_cell *cells;
+>> +	unsigned int num_cells;
+>> +};
+>> +
+>> +static const struct ocelot_cells ocelot_cells[] =3D {
+>> +	[OCELOT_CHIP_VSC7512] =3D {
+>> +		.cells =3D vsc7512_devs,
+>> +		.num_cells =3D ARRAY_SIZE(vsc7512_devs),
+>> +	},
+>> +};
+>
+> Please select the 'mfd_cell' array and its size using a switch() statemen=
+t on
+> 'ddata->chip' inside ocelot_core_init() rather than introducing a wrapper=
+ struct
+> and an array of arrays.
+>
+> Also, we already have helpers for you in:
+>
+>   include/linux/mfd/core.h
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Will do. In v2 ocelot_core_init() selects the cells with a switch() on
+ddata->chip, and the soft reset register is selected the same way
+instead of through the ocelot_soft_rst[] table. A separate patch before
+this one will convert the existing VSC7512 cells to MFD_CELL_OF() and
+MFD_CELL_OF_REG().
 
+[...]
 
+>> +	for (i =3D 0; i < c->num_cells; i++)
+>
+> for (int i =3D 0; ...
+
+Will do.
+
+[...]
+
+>
+>> -static int ocelot_spi_initialize(struct device *dev)
+>> +struct ocelot_spi_data {
+>
+> May I suggest that we ditch this pdata strategy and assign these based
+> off of an integer that you pass through .data?
+
+Yes, in the next version the OF and SPI match tables will only carry the en=
+um
+ocelot_chip value, and the probe sets the chip specific values in a
+switch() on it.
+
+>
+>> +	enum ocelot_chip chip;
+>> +	const struct resource *cpuorg_res;
+>> +	unsigned int if_ctrl;
+>> +	unsigned int if_cfgstat;
+>> +	u32 if_cfgstat_si;
+>> +	const struct resource *gcb_res;
+>> +	int (*padding_bytes)(u32 max_speed_hz);
+>
+> Function pointers at driver-level give me the ick.
+>
+> Again, if there is no other way to do this other than in a function, you
+> can call it from within the correct case of the switch() suggested
+> above.  This way you can keep all of the chip specific logic together in
+> a coherent space.
+
+Understood, the padding calculation will be called from the case of
+the chip in that switch().
