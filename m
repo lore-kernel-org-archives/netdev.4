@@ -1,85 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.220.120.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796259053;
-	b=hKeiLb2BBKkHWDA4oK+VuwkO6pM50IZqAfMayamncpsVfP9yXXWi3PLkVkoSNTcR7BbW
-	 t2qulChVDOn1MMOLP5Q8by0KY2RE0XV5Rh9V8wUPxsX+VDXf8xIaCcq80eZdRjDRPXSTK
-	 LnshPPvERUGkXUYE5KjT9h9/fYzADFe2w95H2K78dT2kXJGkvjMK9oZbEhVRf0urdDhZp
-	 o+Ge/iGta+9IWOYe9wqB4vTxVZ4zAqym1fLd4X7h4XIlZyyFS3JecZ2wpK5dekN9yxAWb
-	 criADr6HUO6AOJkGU9g6XzoqtNyyKiTOZv4Ww4AwEyCsh3VnSjofi9chlgZpxPcV+zQ==
+	t=1796259172;
+	b=JumOSo9/6AoVrmCBfKuuCFi8y98Fnoq9ClpU8ltMG0BjZm6UA6VqZAIHxT8TH80NJdkR
+	 I4LWQw+7Yt2DdfGKSpAM7qazm6bw59bPUNlrNWfpVIHJB6F6EWF6V2PGkiFUhydSkgDjX
+	 893JGuBldj4m2ZrUVw8P5hVB83LUMnWTY+JZ54JCF/zazNM9z5oYbZ5QPGA68z+n6OLWW
+	 /L0cGsHFT6jWDlSqaC6Cuvc9Mv/74JyyUdOhRWu2LwDRxyZ53V0MlULOOO7G7upb6HWL9
+	 8a8YG1vcdLqj0c/Yo+hpXZvfnnCAT1UNUG13dPj3PPiCTPGbEDnY2h2X8/iIs1rgwfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259053;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=c8BDdRJQWYU5+D731o5MI3JYN5tX3g5VQFHwVIhqCTk=;
-	b=NpmxnHmOiqRILzEujQLuVFEugzagi55lZ6xdi82mC2MkdIMG2R54uoaDcruAM7DudyWZ
-	 SDT6t8Q6RYaZY/QME0g56E4om32kYJi0enreiLSIlXa7VOyv1MkdU/WQ16YnucI8iqExj
-	 uU0LtMUbr9XnIFKDoosG574PUIY5yZUAC1SHxIxnu+r2Rx4ulZwieGXE+RXJiCibsJPx/
-	 RpecnFyrBbRP41w42BkVkcQcjOodvwveicvTj13lrMc/f66EgWMTc8XNRxjQu1Ar4JJSg
-	 V5BtcltLpxuxZLVy93i+gP4qrMQeapiXlnUgYWCBREqS7Vw90aFRBWgzeSCeyFuKH8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259172;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=Fuwegc8vn6jFjh3qZOaAJtTOQZJXE/Jjp+75X9QjZ1U=;
+	b=YaI8W1LTwy90xa98N85HH4df/dW/XelztMmCfpyY7fPhH2mILp461wTK9e5TUpbiUecw
+	 e9LTFTq8cGFKeBHUeld76WZeG28jNQk8d4FpOvHhzhZ9R/qaYnn24PrAs4BKyepwjfZbm
+	 lpUj0Uij983KndJZSGxgbiNE64Hva1COcsrm87rN3CigdXHbaNcUXPp8bPGpSxYIuHWM1
+	 lkv5osDGylEzTi1H9ldsr66+fqdlb+55SARY/xyG9TUDMzq9gOQ8aenJSYxOWZKGz/xoa
+	 8o8W07l8o4o93MIptRJcX4SRzccwOEcYLp5KY8pqwL7EPPihHlzZfzgeL1JfTt1XdIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h0pnextr;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=grapheneos.org;
+	spf=pass smtp.mailfrom=grapheneos.org;
+	dkim=pass header.d=grapheneos.org header.i=@grapheneos.org header.a=rsa-sha256 header.s=default header.b=FKbESTp+;
+	arc=none smtp.remote-ip=206.220.120.4
+Received: from mail.grapheneos.org (mail.grapheneos.org [206.220.120.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF58C606A681
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 00:50:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF58C606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22CD606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 00:52:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A22CD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=grapheneos.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grapheneos.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h0pnextr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796259053; x=1827795053;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=c8BDdRJQWYU5+D731o5MI3JYN5tX3g5VQFHwVIhqCTk=;
-  b=h0pnextrGe/8InmDFKNaLidvLwJvFBMFTuGQ4YrwkI7JJB0iU9Jr9TJd
-   vBCjAtKuelSD6joC+9fO2ifgl28Qps9Cl68T8IQvfW5CaZEnhQxtLv1Bq
-   pa8o2zR1yIkYEPsMqw7Ap00TtswIEBLprxLviyGYjmJvrSXuK7EQMN2vw
-   BtmhbvzOJB6tBMQNMuTXhVXrfExAX3dcEEIvPrMZbrSpTz4R7tcg/f2Uw
-   JMpA+vVFlRsd0Zm2aAto5/2HxLSnUWD//wDr6C0UgBHzWzhdKy1Nl58ol
-   oe69Sh52hJ9vKPs8RH+BQVdyfTLB+ildw4bw8UkL0DwdP9jQI1/iAMxko
-   w==;
-X-CSE-ConnectionGUID: ndwr8IOWRjWPKbg8S/FD8A==
-X-CSE-MsgGUID: Qzs3R7JUSjmxjwoQD/5gtg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5206743"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5206743"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:50:52 -0800
-X-CSE-ConnectionGUID: 9Gld4bYGTQiiE5FaLkhjsw==
-X-CSE-MsgGUID: NbbQEzikSp2Bq6Z7HhfaCg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="14191994"
-Received: from anguy11-upstream.jf.intel.com ([10.166.9.133])
-  by fmviesa001.fm.intel.com with ESMTP; 02 Dec 2026 16:50:51 -0800
-From: Tony Nguyen <anthony.l.nguyen@intel.com>
-To: davem@davemloft.net,
+	dkim=pass (2048-bit key, unprotected) header.d=grapheneos.org header.i=@grapheneos.org header.a=rsa-sha256 header.s=default header.b=FKbESTp+
+Received: by mail.grapheneos.org (Postfix) id ED9B33C08EE9D;
+	Thu, 03 Dec 2026 00:52:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=grapheneos.org;
+	s=default; t=1796259165;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Fuwegc8vn6jFjh3qZOaAJtTOQZJXE/Jjp+75X9QjZ1U=;
+	b=FKbESTp+6W049llz/QPuTpqZUrHjJ1EY7HgYJaFaR+R+ryMep5ZdvH6kVtx6ut1mG+GwWM
+	kq6Xeq7JjeriscdJaH/89+m3EOaNFLvhNiggQqwC2jMDpS9BsctjGrABaoXDBNXHdjNr0X
+	dcUwETsPkTJ1hfZibJjcmG3uG7Z4QqEW5E2qmtpx+GgFN5oxAGlTjjqgSK0eccDJ1bL4A5
+	CAuJmOmQlQRIJDfae3fYBGeL7/2llRDfPGcFVoPn6VUmbLeD+hzveS4vKlBCcl75wa8u/o
+	nhSb17tuZmQPJozRvTH2Ueb1eIpOySMitz4RRyXdiyB1cqrYoXsjbOLUDanDQw==
+From: liamsmith827@grapheneos.org
+To: netdev@vger.kernel.org
+Cc: dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	edumazet@kernel.org,
-	andrew+netdev@lunn.ch,
+	horms@kernel.org,
 	willemb@google.com,
-	netdev@vger.kernel.org
-Cc: Pawel Dembicki <paweldembicki@gmail.com>,
-	anthony.l.nguyen@intel.com,
-	dima.ruinskiy@intel.com,
-	pavankumaryalagada@gmail.com,
-	Rinitha S <sx.rinitha@intel.com>
-Subject: [PATCH net-next 3/4] igb: read SFP module EEPROM through igb_read_sfp_data_byte
-Date: Wed,  2 Dec 2026 16:50:38 -0800
-Message-ID: <20261203005042.348952-4-anthony.l.nguyen@intel.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <20261203005042.348952-1-anthony.l.nguyen@intel.com>
-References: <20261203005042.348952-1-anthony.l.nguyen@intel.com>
+	liamsmith827@grapheneos.org
+Subject: [RFC net-next] ipv4: route lookup shortcuts bypass FIB
+Date: Thu,  3 Dec 2026 00:52:35 +0000
+Message-ID: <20261203005235.52847-1-liamsmith827@grapheneos.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -91,109 +70,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Pawel Dembicki <paweldembicki@gmail.com>
+With "ipv4: restrict on-link fallback to lookup misses" [1] merged,
+oif-bound unicast now honors restrictive routes and rules. We'd like
+to fix the remaining IPv4 routing gaps affecting Android, whose VPN
+lockdown ("kill switch") relies on prohibit rules.
 
-igb_get_module_info() and igb_get_module_eeprom() use
-igb_read_phy_reg_i2c(), which accesses the external PHY register space.
-On designs with an external SGMII PHY this returns PHY register contents
-instead of the SFP module EEPROM requested by ethtool -m.
+Problem
+-------
 
-Use igb_read_sfp_data_byte() for module EEPROM reads. The legacy
-ethtool module EEPROM offset space maps directly to the I210 I2CCMD
-module address space: offsets 0x000-0x0ff address the SFP base EEPROM
-and offsets 0x100-0x1ff address the diagnostics EEPROM.
+ip_route_output_key_hash_rcu() builds some output routes without
+consulting the FIB, or ignores lookup errors:
 
-Signed-off-by: Pawel Dembicki <paweldembicki@gmail.com>
-Tested-by: Rinitha S <sx.rinitha@intel.com> (A Contingent worker at Intel)
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
----
- drivers/net/ethernet/intel/igb/igb_ethtool.c | 39 ++++++--------------
- 1 file changed, 12 insertions(+), 27 deletions(-)
+1. With an oif, traffic to 224.0.0.0/24 or 255.255.255.255, and all
+   IGMP, is sent straight through the oif without a lookup.
+2. Without an oif, multicast and limited broadcast with a local
+   source address are sent through the device that owns the address,
+   without a lookup.
+3. With an oif, multicast outside 224.0.0.0/24 is looked up, but any
+   lookup error (prohibit, unreachable, blackhole or no route) is
+   ignored and the packet is sent on-link through the oif.
 
-diff --git a/drivers/net/ethernet/intel/igb/igb_ethtool.c b/drivers/net/ethernet/intel/igb/igb_ethtool.c
-index ccc7302dc7bd..12d449bb062e 100644
---- a/drivers/net/ethernet/intel/igb/igb_ethtool.c
-+++ b/drivers/net/ethernet/intel/igb/igb_ethtool.c
-@@ -3208,7 +3208,7 @@ static int igb_get_module_info(struct net_device *netdev,
- 	struct igb_adapter *adapter = netdev_priv(netdev);
- 	struct e1000_hw *hw = &adapter->hw;
- 	u32 status = 0;
--	u16 sff8472_rev, addr_mode;
-+	u8 sff8472_rev, addr_mode;
- 	bool page_swap = false;
- 
- 	if ((hw->phy.media_type == e1000_media_type_copper) ||
-@@ -3216,22 +3216,26 @@ static int igb_get_module_info(struct net_device *netdev,
- 		return -EOPNOTSUPP;
- 
- 	/* Check whether we support SFF-8472 or not */
--	status = igb_read_phy_reg_i2c(hw, IGB_SFF_8472_COMP, &sff8472_rev);
-+	status = igb_read_sfp_data_byte(hw,
-+					E1000_I2CCMD_SFP_DATA_ADDR(IGB_SFF_8472_COMP),
-+					&sff8472_rev);
- 	if (status)
- 		return -EIO;
- 
- 	/* addressing mode is not supported */
--	status = igb_read_phy_reg_i2c(hw, IGB_SFF_8472_SWAP, &addr_mode);
-+	status = igb_read_sfp_data_byte(hw,
-+					E1000_I2CCMD_SFP_DATA_ADDR(IGB_SFF_8472_SWAP),
-+					&addr_mode);
- 	if (status)
- 		return -EIO;
- 
- 	/* addressing mode is not supported */
--	if ((addr_mode & 0xFF) & IGB_SFF_ADDRESSING_MODE) {
-+	if (addr_mode & IGB_SFF_ADDRESSING_MODE) {
- 		hw_dbg("Address change required to access page 0xA2, but not supported. Please report the module type to the driver maintainers.\n");
- 		page_swap = true;
- 	}
- 
--	if ((sff8472_rev & 0xFF) == IGB_SFF_8472_UNSUP || page_swap) {
-+	if (sff8472_rev == IGB_SFF_8472_UNSUP || page_swap) {
- 		/* We have an SFP, but it does not support SFF-8472 */
- 		modinfo->type = ETH_MODULE_SFF_8079;
- 		modinfo->eeprom_len = ETH_MODULE_SFF_8079_LEN;
-@@ -3250,36 +3254,17 @@ static int igb_get_module_eeprom(struct net_device *netdev,
- 	struct igb_adapter *adapter = netdev_priv(netdev);
- 	struct e1000_hw *hw = &adapter->hw;
- 	u32 status = 0;
--	u16 *dataword;
--	u16 first_word, last_word;
- 	int i = 0;
- 
- 	if (ee->len == 0)
- 		return -EINVAL;
- 
--	first_word = ee->offset >> 1;
--	last_word = (ee->offset + ee->len - 1) >> 1;
--
--	dataword = kmalloc_objs(u16, last_word - first_word + 1);
--	if (!dataword)
--		return -ENOMEM;
--
--	/* Read EEPROM block, SFF-8079/SFF-8472, word at a time */
--	for (i = 0; i < last_word - first_word + 1; i++) {
--		status = igb_read_phy_reg_i2c(hw, (first_word + i) * 2,
--					      &dataword[i]);
--		if (status) {
--			/* Error occurred while reading module */
--			kfree(dataword);
-+	for (i = 0; i < ee->len; i++) {
-+		status = igb_read_sfp_data_byte(hw, ee->offset + i, &data[i]);
-+		if (status)
- 			return -EIO;
--		}
--
--		be16_to_cpus(&dataword[i]);
- 	}
- 
--	memcpy(data, (u8 *)dataword + (ee->offset & 1), ee->len);
--	kfree(dataword);
--
- 	return 0;
- }
- 
--- 
-2.47.1
+As a result, ip rules can't restrict IPv4 multicast and broadcast. An
+unprivileged app can choose the oif (IP_MULTICAST_IF, IP_UNICAST_IF,
+IP_PKTINFO) or bind() to an interface's address, and send multicast or
+broadcast out of a non-VPN interface during lockdown. This is the same
+class of bypass that [1] fixed for unicast.
 
+IPv6 has none of these shortcuts. Output routes come from
+fib6_rule_lookup(), and per-device ff00::/8 routes in the local table
+keep multicast reachable. There are a few exceptions, such as
+kernel-generated MLD and NDP, and some VRF lookups that consult the
+VRF table directly without traversing the rules. None of these cause
+issues for Android.
+
+Options
+-------
+
+A. Make IPv4 output route lookups behave like IPv6's, by always calling
+   fib_lookup() and adding per-interface multicast and broadcast routes
+   to the local table. This can't be a drop-in replacement for the
+   existing behavior, as it changes routing for existing configurations,
+   such as those with their own multicast routes. Much of the
+   implementation is managing the local-table routes, which Android
+   wouldn't use, since we need to manage those routes ourselves.
+
+B. Since we intend to manage the routes ourselves, a simpler approach
+   is to always call fib_lookup() in ip_route_output_key_hash_rcu(),
+   but leave the routes entirely to userspace. This would break
+   existing setups, so it would need a configuration parameter,
+   although the implementation is much simpler than A.
+ 
+We'd appreciate your input on these approaches, and on whether either is
+likely to be accepted.
+ 
+[1] https://lore.kernel.org/all/20261116202741.13106-1-liamsmith827@grapheneos.org/
