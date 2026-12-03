@@ -1,86 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332097;
-	b=zvyjJSGvqn7KJySRhN14+a6K4yJTzL00+MMnowgW2SWG3WBWW2f3wrPWnB0KRj4ZYDZ5
-	 iTdV/LWktgxc2PfPIXEL6e/5fW2w6dZq9rPQWiyIDs9YyMwwqD0M/l+we1em6VztKk2WV
-	 DDEUq1gypgqjZ5OJYmQz2UftU8neIrSzT2V5igH7jLk2yXqQ5VdF58RhB0faFZxQRDfk/
-	 aeuX8IVg70jpFjpYMy7EXDfzGbsGW8W0rvd6HqTWX2oBasvmxNYpW4XbBEebRociHGEu8
-	 65ZFfXkN8kUW3d/cDpfRDVSuSPQmawt9LBj50AI0/77fCgyAinshLCs+Uu0dEt62cUw==
+	t=1796332163;
+	b=zcnjXZFFaI89UEwK4525XENPo/G7/kcnWpkajYfw+wyTi13NU+sYuQuOEdIDWsoRMVcE
+	 IGw9nXLVGfHAB4ZfS0MrKaXnaotnAdCeZYehc1EcYKk4wvw31CZ0lkCwqc1sjdVdWW7k0
+	 p7wmzRM9qPbaPi5mvodD8rgDcUHikebCyiiEm4G4dfr4nKLKLLjKNYrvkAen/QVGi35hS
+	 Es31HQix1FBHM0kmffCgacpsJVgzdbOzDat57ILVOUUCDQSpiuDheeN5+B0wbrNY2FneO
+	 9pzBSOoUH/VgD2nbpO/gju3Uh27G0N5lFQPOAhnwtdBoeTh6wKudOkOWPzCVzq+DbeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332097;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1XM4dBsRgW05OJzwAa4jP2Sy0Cx1qb3SrVcpWIMPRzM=;
-	b=1a6rjMfnjTcBwFuTsLTGH94wjDJDz5RT3h4WQTJXdKMQcjAwfnXLI2ELDkrRyOq4+uQg
-	 ikhedB0C/9dLyblFHxcoO+A8pY11A89ltujHNEKfKAODZlDcAN9v5g8XCDd+sYEhUQHg3
-	 KwqeGKzewtkCnss4J9eKnPkhT18D3H9POIMIdq6lvTdlxEKOrUhgIHjDXXMysMVtXTkw2
-	 +xVXaDiGELrYS2vOOvmEp+NohzqXdRfOhAyI9AuWiRQYDlEoAEOHIbr7EgOosTTjZIQcc
-	 EYs7hgiB/TEuFsOcYqsESyzt/jj2oClPNSMOnJr/pzmCkJklYMH3T2eUZLUYz3R4YiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332163;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=0KyHO/V+qRQ/qev3y1LkVDX0gWWFtlEflcI9w1Rfd5I=;
+	b=YriUNgPXYCeeI6KkxjmlloDKLpjprgXBsu7lSQUswXgA+7VJt7J4O6V76Ba2mFelnPl7
+	 CaMWob81+8hNOgCUqNoFQTxO4FSwIr9K94eRPwy+HrNIVjX1NvreILdOqMy0r2MyHE7XL
+	 IDmuFCJHopnSpe31uwHI2Kk7SuKVPJIWT7bRFJrZLUim1yMt46us7e7EYSH6/qgU4AH7j
+	 NiJS4+oOfJtcPI2MFpoFzkDMgRiSILTcOa0DptBYLInjqUZdLG3K73d+QC7wP7C997jsX
+	 3PcvAHeldLky+wUjG5IjxI41+ZGwhVPv+112eiM07Vi5CQ5+sSeQv4mcy2S1AVJEtew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="kIjuyp/n";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=IyrKzuA0;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CS4AUCk1;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF2B606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 21:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF2B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC32606A68B
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 21:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EC32606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=kIjuyp/n;
-	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=IyrKzuA0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796332093;
-	bh=f/gbZC0F+pK3jnkbF2OZJdRcvfBl5zknDguqUK6+y/Q=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=kIjuyp/n6u8PANl7/lWmE+QV8nWnfHVrYy8IL6ro5nMxDLPeMSeixip2hgL8p8Rz4
-	 kEZxUUrY+QMyDr16w0va7hlfdlQbzwHRZAZGoY1Hl/MaQxJUKEl6QJU2wYJMJWTDGb
-	 uTL2AlCtSckK3lpAOw8JUNjNemad0kuKv8mkik6XYJX1nQFVpC4niTiRd3YeF5NBvC
-	 hQQrz+npaaeUsA5N3GTzrnzV4fnAF0dT1iW/ZiCxLdrfu4tjH/U+t1+78Y28RRvm17
-	 nq+23f1ocuYentuehQEh2xqaHgDfjua/gJ4i0s9GGAgkbkLT1cJk9NKqMwouzvyKoN
-	 Nuvg7mYhSCBww==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id TIFYK+7rQIKsZS7Isz71+Q
-  for <netdev@vger.kernel.org>;
-  Thu, 03 Dec 2026 21:08:13 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796332093; bh=f/gbZC0F+pK3jnkbF2OZJdRcvfBl5zknDguqUK6+y/Q=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=IyrKzuA0xHox3ufqJ6nPG1/JL4ABuUsDmLKpwDXZ/073cLHndNU0VoHAWnLKaETv/
-	 6w2OgPGHbt4DnSpXsGFTjLQAMkg/d4LoDCKAIqW8q/aTzR60BXP7DT5fFzrGa3NRu+
-	 2xRnz2V4s9k3EhgC91njFcwJiSHswC3Kk0AbUCATEBYKKGcn2z16vY7yjwUMl5jp8k
-	 gJxIfVkfsRrUR8+97el31GeUNcBVtHCqcg/69tZJBF7wd/AUZZxPArFopPMs5XyBGg
-	 rhPIYcKocunSqmYPQMwMfX4ahLSTX09f3A2L+Uc+ELFqk+kYl4vHV96fqrbgzEAYg8
-	 NqqhpEyps81Yg==
-X-Session-ID: +wLYDthuQ36iVFITysT9fQ
-X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: V9nlKoMlFqJZ+HmZaxMl+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id +wLYDthuQ36iVFITysT9fQ
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 21:08:12 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Sabrina Dubroca <sd@queasysnail.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Radu Pirea <radu-nicolae.pirea@oss.nxp.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH net] macsec: reject lower device type changes
-Date: Fri,  4 Dec 2026 06:08:12 +0900
-Message-ID: <179633073717.3973710.645966213375260560@skku.edu>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CS4AUCk1
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f022026e60so2513095ad.0
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 13:09:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796332162; x=1796936962; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0KyHO/V+qRQ/qev3y1LkVDX0gWWFtlEflcI9w1Rfd5I=;
+        b=CS4AUCk153zXjQ/0XH6eK/pMLsFLTLgbi1L2FMIMAy2b3O1/HOhGGQchum9vB6SPdz
+         TQUqTcFsB4eCNiXKBRu2yx0JmCfKZt6ZbP1RuwcX9omUQoawx6Mt+sdND+JeFSwzkPv0
+         753VpOj5n2laWeTWZuQ1n4JUoh+6lLxZr1blbV4FX4NIdSggDfkQvcRDinC0KQS2ISz8
+         +ChX6WT4o0x+vmTyq5psyIWpw7JFsIOn4YsAQ/0dnJB6Rryiom3rkusumdhrHvJP1zYR
+         lrJ5Xa9fwT/2uWvDIGVGzpvmQ9UBC7W97f0Z2Nw1NO6gGXmxUKGGF9p3f0E3NFYKFR7Q
+         bnSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796332162; x=1796936962;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0KyHO/V+qRQ/qev3y1LkVDX0gWWFtlEflcI9w1Rfd5I=;
+        b=G4O4YN+FwZzxnX8GGtD3bFrkX7bWk8/+FqFiFlVDHlxun4UKoqIWvfIs4tWYqdPzSx
+         bRMewfO+t7xwmSQ12s5PMxzK/INmGDeIHwdG3/FZdKInEQBFhCMRNIoRWjLzzM6RlPUt
+         2HICKy5sInODIvoyeGO7aoEWB/V9HE1BH5gBQkIzsiAQSG8g6sfgggga6Daz+zE+aWAz
+         4n4tCphf0fCI03Fn5w6F4ggUpplVj33oA8D8OxF8vlANn4q9d2CZ/D4Qd8/dhh3ZvDJb
+         mbcQLcSabJvyqHnoz1w35lc+h8lK4TeatOXe4QzdwqPWsy4iecpnGAg5+YZKspWQ++tX
+         myDg==
+X-Gm-Message-State: APuU4Z/qZjANv+IaQyMs1xDa1xoDyboSHgZw2VQoETT8RulHgS47dlqu
+	74SUJ5jJEgqRTM9UY/dZCroamtRq2xgHEaPK98ZzJGV1nJc02eJcsVkQPjDwBMZtY7UmasV9AI/
+	BvlRa9014FORd+0G5QENWHAxVuNSWm+nyxa/ix92V85U1VZL6EmPOHcPslDVbeSQ65kUEJpPHA8
+	o+gYYas8mTnvrCiLVFRZCDw8LIxg21FTQ=
+X-Received: from plpo1.prod.google.com ([2002:a17:903:3e01:b0:2f0:fe7f:9bf5])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:3c0c:b0:2ef:dc41:8a2d
+ with SMTP id d9443c01a7336-2f197079e14mr23981495ad.3.1796332162048; Thu, 03
+ Dec 2026 13:09:22 -0800 (PST)
+Date: Thu,  3 Dec 2026 21:09:11 +0000
+In-Reply-To: <cover.1796329894.git.tavip@google.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -89,57 +77,78 @@ List-Subscribe: <mailto:netdev+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <cover.1796329894.git.tavip@google.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <41de63c5230452217a068a60a554a4d50b6ce616.1796329894.git.tavip@google.com>
+Subject: [PATCH net 01/10] net: gro: free skb on napi_frags_skb() header pull failure
+From: Octavian Purdila <tavip@google.com>
+To: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>, 
+	Kuniyuki Iwashima <kuniyu@google.com>, David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	John Fastabend <john.fastabend@gmail.com>, Jakub Sitnicki <jakub@cloudflare.com>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Shuah Khan <shuah@kernel.org>, Mina Almasry <almasrymina@google.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Kaiyuan Zhang <kaiyuanz@google.com>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	Matteo Croce <mcroce@microsoft.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Edward Cree <ecree.xilinx@gmail.com>, bpf@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-MACsec devices require Ethernet lower devices, but a stacked lower
-device can change its type after a MACsec device is attached. If the
-lower device gains a longer address, macsec_set_mac_address() passes
-its six-byte old_addr buffer to dev_uc_del(). The address lookup uses
-the lower device addr_len and reads beyond the stack buffer:
+When skb_gro_header_slow() fails to pull the Ethernet header in
+napi_frags_skb() (for instance on an unreadable net_iov fragment without
+a linear header, or a short/malformed packet), the skb still has its
+attached fragments (nr_frags > 0, data_len > 0). Calling napi_reuse_skb()
+on this error path caches the dirty skb back onto napi->skb without
+releasing or clearing its fragments, leaking attached fragments and
+corrupting length metadata for the next napi_get_frags() call. In
+addition, napi_gro_frags() passes the resulting NULL skb straight into
+trace_napi_gro_frags_entry() and dev_gro_receive(), dereferencing a NULL
+pointer.
 
-  BUG: KASAN: stack-out-of-bounds in memcmp (lib/string.c:665)
-  Read of size 8 at addr ffa0000000b36f48 by task test/115
-  Call Trace:
-   <TASK>
-   memcmp (lib/string.c:665)
-   __hw_addr_lookup.isra.0 (net/core/dev_addr_lists.c:215)
-   dev_uc_del (net/core/dev_addr_lists.c:880)
-   macsec_set_mac_address (drivers/net/macsec.c:3770)
-   netif_set_mac_address (net/core/dev.c:10267)
-   do_setlink.isra.0 (net/core/rtnetlink.c:3246)
-   rtnl_newlink (net/core/rtnetlink.c:4252)
-   rtnetlink_rcv_msg (net/core/rtnetlink.c:7169)
-   </TASK>
+Free the skb with kfree_skb() in napi_frags_skb() on header-pull failure
+so attached fragments are released cleanly with their original recycling
+state intact, and return GRO_CONSUMED in napi_gro_frags() when
+napi_frags_skb() returns NULL.
 
-Reject NETDEV_PRE_TYPE_CHANGE while MACsec devices are attached, as
-macvlan and ipvlan do for their lower devices.
+This issue was found by code inspection while developing per-socket
+devmem RX and reproduced and verified with the accompanying net_test
+KUnit tests.
 
-Fixes: 25a00d0cd691 ("net: macsec: revert the MAC address if mdo_upd_secy fails")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Fixes: f55720680080 ("gro: Fix page ref count for skbs freed normally")
+Fixes: 1d11fa696733 ("net-gro: remove GRO_DROP")
+Assisted-by: LLM
+Signed-off-by: Octavian Purdila <tavip@google.com>
 ---
-This issue was found by an LLM-guided test generator.
-A reproducer is available on request.
+ net/core/gro.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Reproduced on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN); the
-patch was tested against net (90ae4042bd9f).
-
- drivers/net/macsec.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
-index 240ba0ae07d1..5dd6f18cd186 100644
---- a/drivers/net/macsec.c
-+++ b/drivers/net/macsec.c
-@@ -4508,6 +4508,8 @@ static int macsec_notify(struct notifier_block *this, unsigned long event,
- 	rxd = macsec_data_rtnl(real_dev);
+diff --git a/net/core/gro.c b/net/core/gro.c
+index 1241b23d66efa..fb730017fd3ba 100644
+--- a/net/core/gro.c
++++ b/net/core/gro.c
+@@ -776,7 +776,7 @@ static struct sk_buff *napi_frags_skb(struct napi_struct *napi)
+ 		if (unlikely(!eth)) {
+ 			net_warn_ratelimited("%s: dropping impossible skb from %s\n",
+ 					     __func__, napi->dev->name);
+-			napi_reuse_skb(napi, skb);
++			kfree_skb(skb);
+ 			return NULL;
+ 		}
+ 	} else {
+@@ -805,6 +805,9 @@ gro_result_t napi_gro_frags(struct napi_struct *napi)
+ 	gro_result_t ret;
+ 	struct sk_buff *skb = napi_frags_skb(napi);
  
- 	switch (event) {
-+	case NETDEV_PRE_TYPE_CHANGE:
-+		return NOTIFY_BAD;
- 	case NETDEV_DOWN:
- 	case NETDEV_UP:
- 	case NETDEV_CHANGE:
++	if (unlikely(!skb))
++		return GRO_CONSUMED;
++
+ 	trace_napi_gro_frags_entry(skb);
+ 
+ 	ret = napi_frags_finish(napi, skb, dev_gro_receive(&napi->gro, skb));
 -- 
-2.43.0
+2.56.1.915.g69d5ec7298-goog
 
