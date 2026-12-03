@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796282126;
-	b=S/sFogafskh4/VGyuGL2/6rurbNjkkIaLPhbNN7drkdCUYqOf5tyUlb90wDqBT2re4BP
-	 ja26sSzfgsQ+/HYHz/YaByLHQHlbChZOY0WVpp5C7NhhXIM7A+a7E5z62nN7IxYHeKg60
-	 FwuJRWDMSllrAdJoeTE859i30HCxS037JM1HVNnRa/zPVgmiSpDJuCxChy9tEkGUfZKwK
-	 pfBcL08kctjRji6IYoNNgnNi/9+GPwrcTJoPzkc/PkC3sxzGryLBqXq7K5S2LLpfEvPYi
-	 f/jJHDMjUMPMCVK3DTgrFP9zrz1hjI04mRYHJYsqsNXR0/uQ70TKbvu2uBseMoZZd/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=mnEv9LvRYRV/MH+GYwFzwc6B6TacGtwZuPLooICkcYE=;
-	b=gcLMmum+AW0SQlw8muJvF/bb0FMAwR9reDMFnYvkV8oH1OdyBfU1lWNptLykilPsE1wH
-	 yspPqo0nwXoTzBABlUKx9VLYyGeuXTkhv4j1N95FQ3uaSQ7tVteeqFQmE5qr8GMX88O5k
-	 FVp1s9xxmmDZA4062bJET7gdljNpKmkNdiiqbXqPam9pDwvDjH79iqVwf0iYr7d8bW3qB
-	 F9ycBRgxLTJLVNzy0vTNZzxJ2KchbhQOqzFRQbNSWB/Oh24oSR+m1vwgVYGQVZneUf2db
-	 pVYzDcE5uSWPGZFOmlvpbyTzHgJfEjaz/Nr76Y4FVBDXl8hOisFUXz0YMOOFatnj7Iw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kD7OH5gu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796282143;
+	b=lXNSj+2CyIxzEC8uf70E9WLGrfwWP+R76m1+oPZuiwKU+Ai6OCPUqY1Nfjhtwwvj3suC
+	 qI/yq34f2LDg4DETTmH68hB8KQu+83iiIUFHoOLl5JZzK+dkpXh4jB5lr0JhuJxaESR0i
+	 Lo8trEOHxzeOqbvQTgfyHXEaF6bzKelMQwH/CxMXl+TCeq23TWhc/9JdL6WWP4avw0qTe
+	 kdT6cyDTUWVHAEU0C2fDNGuforxnYDXvvGb2Ol8wpVo1qO1l+kZioFm8eYevNmo2+se/p
+	 ueeswKqvo3PmXSPn6KD5gty71Z755LR0YdB2dx9UdedXkiQHzEYaK9orJLI6Q3JaOyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282143;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy;
+	bh=zKEdVZzz53CEHQ+O7LysnrqnXVFrHyZLYbT1V2U/XLs=;
+	b=SJN2O1ifxobxLgEqqavLq8zdlwH1sPDwrSllwIiJVO4gMcZ2L59T5Xn1f2VZnzNqqbNS
+	 qBzonnPUFx+mA+iiUOl80VHSFjVFpTRRovRw8R52pMisfIs1EqsYD6ahZzCFy2qS9klpb
+	 Ah62V2vL8Dr8iNcm2UphDYwoYAsnadDFB4N9xpbgLi9vFeoRjup1D7Kt97WvzAvr62wQF
+	 60cNgnGwVw2jmkHJw570wtKhlmuhUFSZk/siFp/zc2JIPXa01AHx96oCQEVYWW5m53pTV
+	 2GEClITJ+0VJ7jiv3iC3oc4zmGTXeAQYWyokxyEtaPejGQyJiE619urkUbylPmwnj+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=eJqMCuiV;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABC6606A339
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ABC6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13AA606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C13AA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kD7OH5gu
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so2429031fa.0
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 23:15:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796282124; cv=none;
-        d=google.com; s=arc-20260327;
-        b=p8oHl3xk6aINBqsNwdohPUXLvvSLZDum9Pt3u3zjuiQWX1pRie8znt0XVZYxxK42U5
-         +jCO4fSSAWpdlmCyawJELNSdn594fSGHNXumNhiIEihqG/8vXAfJIXgb+Dmpa7WGxrR1
-         WhNOn5X47q/lzbLlPvZ4Qi3UWhiwU7hM8sS1w7tvoF98UDoebdgK5Amqij3T4nU+oeyV
-         /RR2AxvFdPD0cor71Yc8NqGhRuAc8HAb8gIfBC0XuEY7Ehi2sqhlE+Nu6ZTaXLaqZD1y
-         aOaqbKbdsQcFk0QUALkdSwH644bKsdph7XvkoB53KHH8FIgVgkVIAvDa26rtqyMBIbAZ
-         69Sg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=mnEv9LvRYRV/MH+GYwFzwc6B6TacGtwZuPLooICkcYE=;
-        fh=xe7/5yqqXpF+cbfa80ryPxy7e/lVW1ppCbk9DOe45/Q=;
-        b=U31uu55Ni6v/Lqc5fv5E3Ze3V2+6xrPNKtPZBul2lufhZ2DSx8SQ1fcKbFEFhsR/oJ
-         ZVJvcBbSHQ9XaUH5vdGVZKN2X4/d4T1l1YQ8xOwqXEUyjXqAN5JQCv+f7Jn//gzJCC9N
-         Cr2KYTp+8JwViqgLZJgl7Lrx0RNwyzbzaKJKDhx6K/ZSWSfZzbPf3i/R4gbVC74U+WoJ
-         XFOiO9WZX7AmdnKD5LNutI0qVZXkkQ1RptZwyLGb8msku0nqTCR+13fHWS8JIcB1RXAv
-         H8X5uEjMOGL4ocned8iN03eDrrUKZyEG9U4lmPp02pRrMqpwMi3J0q4ApsdO60tV2Q0i
-         O+oQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796282124; x=1796886924; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mnEv9LvRYRV/MH+GYwFzwc6B6TacGtwZuPLooICkcYE=;
-        b=kD7OH5gu90JvBQ0rE6QnAbsIafesVe5gwzI5/IyRbwtArLjQfnSBrP/HCLCcCXrHkc
-         hYsqSaoSlxIqMS+Ex4ei7EcXoLXvIT9yjYfHt3GhkY4EVlrAwsjBI0qQb8nvgDUneDfc
-         sK/1+iUnBbWtV7wgeHa6uesJnxRM1a6wNrsCMOmzRTNiVOp0SJbjy51DfsQukthBX2VW
-         EkylIZ0WW2340CbynCAHOGoVAVBGRcyxcB0IVjo9fZ2bg5UuU+Kw+QgziUip0zPCXJ2p
-         vsKV/3vl8gCTMifIvwaMSg5RXZ9uxa6lYarnkVA2exIHQP0iMBLhyn1QRiLxfkUxE2Cn
-         KaiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796282124; x=1796886924;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=mnEv9LvRYRV/MH+GYwFzwc6B6TacGtwZuPLooICkcYE=;
-        b=A7HCfFdi75FaGrS46GX0R5DBQA8ACHqgk44DMUxys+URBg9Np7l2zaRyZ/4ydePBxE
-         ox2nuvItkv91qAhxERUCKOF1AgVfHNizuC50DbnCkyaZ2m8t9WzrfGm0h6mV2UPicQ+c
-         eQ5wt8Pt1vhNRz4rzAZSk3Cw2BBXwSdjA5GIr/1JvqDaU62gS5z8HehhTafLgxV2DtLm
-         tz6NHDYWmhdG4Fb1qUVbtlThspHXCFhk2TM4LgtCuc8hUrO7rKumvAmxyq1ZAq/kTH+R
-         DSvP4s1roklLfWk+xNIlgSr6UCRyN/ZN9YhEyhxcfrz4xCf+VUZTmmhaLY9PmWMpIgMa
-         A3tA==
-X-Forwarded-Encrypted: i=1; AL+hErELs0tfPoeLevAnN8kbHmkLUY8jDkwJSEyzTffaihL17U6jjijWcVxt7odrB/uDalLqUrHKrV8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ohJQkcm6YU5G8KYqCbjTvX3x7Se2+BbDHv493P6BbTb6szW2S
-	M+9mtVKDhcUvvMFKuKzbZnLK7AFVM4v/kOiRNAp4Qtko89mjDiK7bHN7AK2gjIR/akSh1Q4/lH6
-	drHHop6aJMIGleKTRpAJZcTq0HA7ZsaI=
-X-Gm-Gg: AZFdTZejBsPFyo4YoOAwj4A+xjOXxd3EXP2C2qPyqn8rGxaHc7CD/58EfiR6NJ+7Tfd
-	gNfrXbEp1Og94ePjDqpSfZ+OMql92Qfy9rBvrMbb1p4mC+7na1bCQvVSjztDLmpqNuXae0yL3Za
-	u/Ca2J6RdeBy66WAacJMU00nqM1jlGlxi1xlqi/8hamcPYfYrW3NbQMgqBh5lRn21orkLN5B3PB
-	yPd3sWMDvsBrS1Ddie0DoaUapk9yUZ+D3y7zof1E/S00MQEuspSIokQbaR0CQ6fLvPi9ByPgyDi
-	MvwowPXUHld4ilUT6NmWnieGLotZPl5UgVjZULvIvkbLfO0ZXuu4irEgxS6KWJoCZ5CvJr/bOWu
-	1ZBlKrVsc0/HpbNnXUXQn6/f3OsWrGD62npZdlFD5CiJgRpcobnPMCWtFjxu0HV234xZu8eOwPo
-	OibC2zq2qnE3W5Fix/F5O5TFjEnnVav51wig3C2dZPbpkPKXZT9aU9xUR/khIjQks/8IqAv5hIo
-	sDSxx3KKj9Ep+a7ARCT/x0=
-X-Received: by 2002:a2e:be87:0:b0:3ae:bb4:ce36 with SMTP id
- 38308e7fff4ca-3ae7fa43839mr126468151fa.24.1796282123777; Wed, 02 Dec 2026
- 23:15:23 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 23:15:23 -0800
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=eJqMCuiV
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id D7B71207E4;
+	Thu,  3 Dec 2026 08:15:40 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id IetmcqDUJWD9; Thu,  3 Dec 2026 08:15:39 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id A2FEE207C6;
+	Thu,  3 Dec 2026 08:15:39 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com A2FEE207C6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796282139;
+	bh=zKEdVZzz53CEHQ+O7LysnrqnXVFrHyZLYbT1V2U/XLs=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=eJqMCuiVEBNz4iaJ0b3dpgmfNmmUV0t1bWh9KMTXw7pruDId1rQ5yvVZpjNFtP4pj
+	 d9wBODvgcMQT74RuGI5H23YImaKw9TCTs4XpwE4oEjXivC1r3QF7p4lhK5TEE27jl0
+	 zhCIBes1T/cusNAdEjYugC3mXLpkuFGp3otQfpooeZ5fQ9biEPlGOo+b9Jmx/1PU2R
+	 T01eQEsQMWXvV1vsBqffRHPR0Y6gaM4A2VuQ9SZ6gQ4u2wbGn8xUr2sS9C5BRfj/wG
+	 er1Du5R64GEpEkxWFCmH+nPkgHO7Hv+0QxQuGxzatt72VysSsWZKICcxOb/IFBMr85
+	 8J1k436Lk1/Qg==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 3 Dec
+ 2026 08:15:38 +0100
+Received: (nullmailer pid 1016990 invoked by uid 1000);
+	Thu, 03 Dec 2026 07:15:37 -0000
+Date: Thu, 3 Dec 2026 08:15:37 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <davem@davemloft.net>, <kuba@kernel.org>, <herbert@gondor.apana.org.au>,
+	<netdev@vger.kernel.org>, =?iso-8859-1?B?Suly6W15?= Jean
+	<Jeremy.Jean@oss.cyber.gouv.fr>
+Subject: Re: [PATCH 11/22] xfrm: fix selector matching for IPv6 atomic
+ fragments
+Message-ID: <axEXGf9BuBWH4IO8@gauss4>
+References: <20261201124252.1163254-12-steffen.klassert@secunet.com>
+ <179621714961.3146.8801090367833323429@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -105,86 +82,190 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Wed, 2 Dec 2026 23:15:23 -0800
-X-Gm-Features: Aa3M54paqU6MmpoQOucMvwPDW665TYmDHjxcRZJB4EE09M1mCriANnshvlDI-p0
-Message-ID: <CALa7h7EC9DV_3Y_gbQFZPKp4twti4=jPsvYFPfwwsMBPS0KXOQ@mail.gmail.com>
-Subject: [PATCH net] nfc: nfcsim: stop link and works before unregistering
- digital device
-To: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org
-Cc: krzk@kernel.org, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179621714961.3146.8801090367833323429@kernel.org>
+X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-From: Bin Luo (University of Electronic Science and Technology of
-China) <luob87709@gmail.com>
+Ccing the author of the patch.
 
-Commit 5e7b30d24a5b ("nfc: nfcsim: fix use after free during module
-unload") partially addressed a use-after-free in
-digital_send_cmd_complete() by returning early in nfcsim_recv_wq() when
-!dev->up, but it did not close the race completely: nfcsim_device_free()
-still calls nfc_digital_unregister_device() before setting
-dev->up = false, shutting down link_in, and stopping recv_work.
+On Wed, Dec 02, 2026 at 01:12:29PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 1 · Medium: 0 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [High] The fix leaves the same IPv6 policy miss open for some atomic
+>   fragments.
+> - [Low] The patch rewrites the default-offset (*offset == 0) path of the
+>   exported helper ipv6_find_hdr() in net/ipv6/exthdrs_core.c, and the…
+> 
+> --
+> 
+> xfrm: fix selector matching for IPv6 atomic fragments
+> 
+> This patch makes ipv6_find_hdr() set a new IP6_FH_F_NON_ATOMIC flag when
+> it finds a Fragment header with a non-zero offset or MF set. In
+> __xfrm_decode_session(), IPv6 packets that the flow dissector flagged as
+> fragments are parsed again with ipv6_find_hdr(). If every Fragment
+> header is atomic, FLOW_DIS_IS_FRAGMENT is cleared and the ports are
+> restored, so decode_session6() fills in the selector fields.
+> 
+> > diff --git a/net/ipv6/exthdrs_core.c b/net/ipv6/exthdrs_core.c
+> > index 764c694fb417a..bf4253426c732 100644
+> > --- a/net/ipv6/exthdrs_core.c
+> > +++ b/net/ipv6/exthdrs_core.c
+> 
+> [ ... ]
+> 
+> > @@ -192,23 +193,20 @@ EXPORT_SYMBOL_GPL(ipv6_find_tlv);
+> >  int ipv6_find_hdr(const struct sk_buff *skb, unsigned int *offset,
+> >  		  int target, unsigned short *fragoff, int *flags)
+> >  {
+> > -	unsigned int start = skb_network_offset(skb) + sizeof(struct ipv6hdr);
+> > -	u8 nexthdr = ipv6_hdr(skb)->nexthdr;
+> > +	unsigned int start = *offset ?: skb_network_offset(skb);
+> > +	struct ipv6hdr _ip6, *ip6;
+> >  	int exthdr_cnt = 0;
+> > +	u8 nexthdr;
+> >  	bool found;
+> >  
+> >  	if (fragoff)
+> >  		*fragoff = 0;
+> >  
+> > -	if (*offset) {
+> > -		struct ipv6hdr _ip6, *ip6;
+> > -
+> > -		ip6 = skb_header_pointer(skb, *offset, sizeof(_ip6), &_ip6);
+> > -		if (!ip6 || (ip6->version != 6))
+> > -			return -EBADMSG;
+> > -		start = *offset + sizeof(struct ipv6hdr);
+> > -		nexthdr = ip6->nexthdr;
+> > -	}
+> > +	ip6 = skb_header_pointer(skb, start, sizeof(_ip6), &_ip6);
+> > +	if (!ip6 || (*offset && ip6->version != 6))
+> > +		return -EBADMSG;
+> > +	nexthdr = ip6->nexthdr;
+> > +	start += sizeof(struct ipv6hdr);
+> 
+> [Severity: Low]
+> This isn't a bug, but this hunk changes the default *offset == 0 path of
+> the exported ipv6_find_hdr(). That affects all of its callers (netfilter
+> ip6t/nft, IPVS, OVS, act_ct, act_pedit, seg6, BPF and several drivers),
+> and the commit message doesn't mention it.
+> 
+> The old code read ipv6_hdr(skb)->nexthdr directly. The new code goes
+> through skb_header_pointer() and can now return -EBADMSG on this path
+> when the packet is shorter than skb_network_offset(skb) plus
+> sizeof(struct ipv6hdr).
+> 
+> The commit message says:
+> 
+>     Read with skb_header_pointer() so decoding does not pull or
+>     reallocate the skb.
+> 
+> The old ipv6_find_hdr() did not pull or reallocate the skb either, so
+> this sentence doesn't seem to describe this change.
+> 
+> Since this is tagged for stable, could the commit message mention the
+> change to the shared helper?
+> 
+> [ ... ]
+> 
+> > diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+> > index 6baff3f797f8c..d2e938d4db9aa 100644
+> > --- a/net/xfrm/xfrm_policy.c
+> > +++ b/net/xfrm/xfrm_policy.c
+> > @@ -3530,9 +3530,26 @@ int __xfrm_decode_session(struct net *net, struct sk_buff *skb, struct flowi *fl
+> >  		decode_session4(&flkeys, fl, reverse);
+> >  		break;
+> >  #if IS_ENABLED(CONFIG_IPV6)
+> > -	case AF_INET6:
+> > +	case AF_INET6: {
+> > +		unsigned int offset = 0;
+> > +		int thoff = flkeys.control.thoff;
+> > +		int fh_flags = 0;
+> > +
+> > +		if ((flkeys.control.flags & FLOW_DIS_IS_FRAGMENT) &&
+> > +		    ipv6_find_hdr(skb, &offset, -1, NULL, &fh_flags) >= 0 &&
+> > +		    (fh_flags & IP6_FH_F_FRAG) &&
+> > +		    !(fh_flags & IP6_FH_F_NON_ATOMIC)) {
+> 
+> [Severity: High]
+> Can atomic fragments with many extension headers still miss a policy
+> here?
+> 
+> The flow dissector walks up to MAX_FLOW_DISSECT_HDRS (15) headers when it
+> sets FLOW_DIS_IS_FRAGMENT, ip_proto and thoff. ipv6_find_hdr() gives up
+> earlier, after IP6_MAX_EXT_HDRS_CNT (12):
+> 
+> net/ipv6/exthdrs_core.c:ipv6_find_hdr() {
+>     ...
+> 		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
+> 			return -EBADMSG;
+>     ...
+> }
+> 
+> Take a packet with 13 to 15 extension headers in which every Fragment
+> header is atomic, followed by UDP, TCP, ICMPv6 or GRE. The dissector
+> reaches L4, but ipv6_find_hdr() returns -EBADMSG. The >= 0 test fails,
+> FLOW_DIS_IS_FRAGMENT stays set, and decode_session6() drops the ports,
+> the ICMPv6 type/code and the GRE key.
 
-While nfc_digital_unregister_device() drains and frees every pending
-struct digital_cmd from ddev->cmd_queue, dev->up is still true and
-nfcsim_recv_wq() can wake up on an incoming frame from the peer device
-(or timeout) and invoke dev->cb() -> digital_send_cmd_complete() on the
-freed struct digital_cmd:
+Might happen because IPv6 does not limit the number of extension
+headers, but this is a bit artificial. A packet with 13 to 15 extension
+headers has other problems as well. Can be fixed as a followup.
 
-  BUG: KASAN: slab-use-after-free in digital_send_cmd_complete+0x76/0xa0
-  Write of size 8 at addr ffff888007d9bb20 by task kworker/3:4/66
-  Workqueue: events nfcsim_recv_wq [nfcsim]
-  Call Trace:
-   digital_send_cmd_complete+0x76/0xa0
-   nfcsim_recv_wq+0x30a/0x6c0 [nfcsim]
-  Freed by task 64:
-   kfree+0x308/0x530
-   nfc_digital_unregister_device+0x1e9/0x2e0
-   nfcsim_device_free+0x2d/0x1c0 [nfcsim]
-
-Mark dev->up = false, shut down dev->link_in, and permanently stop
-send_work and recv_work with disable_delayed_work_sync() and
-disable_work_sync() before calling nfc_digital_unregister_device().
-
-Triggered in QEMU KVM testing without kernel delay injection while
-unloading nfcsim during active LLCP traffic, and verified fixed across
-200 nfcsim load/unload cycles with KASAN, LOCKDEP, and DEBUG_OBJECTS
-enabled.
-
-Fixes: 5e7b30d24a5b ("nfc: nfcsim: fix use after free during module unload")
-Fixes: 204bddcb508f ("NFC: nfcsim: Make use of the Digital layer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo (University of Electronic Science and
-Technology of China) <luob87709@gmail.com>
----
- drivers/nfc/nfcsim.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/nfc/nfcsim.c b/drivers/nfc/nfcsim.c
-index f8e5c4d..f3ddae6 100644
---- a/drivers/nfc/nfcsim.c
-+++ b/drivers/nfc/nfcsim.c
-@@ -411,14 +411,14 @@ static struct nfcsim *nfcsim_device_new(struct
-nfcsim_link *link_in,
-
- static void nfcsim_device_free(struct nfcsim *dev)
- {
--	nfc_digital_unregister_device(dev->nfc_digital_dev);
--
- 	dev->up = false;
-
- 	nfcsim_link_shutdown(dev->link_in);
-
--	cancel_delayed_work_sync(&dev->send_work);
--	cancel_work_sync(&dev->recv_work);
-+	disable_delayed_work_sync(&dev->send_work);
-+	disable_work_sync(&dev->recv_work);
-+
-+	nfc_digital_unregister_device(dev->nfc_digital_dev);
-
- 	nfc_digital_free_device(dev->nfc_digital_dev);
-
--- 
-2.43.0
+> 
+> Local delivery seems to be covered, because ip6_protocol_deliver_rcu()
+> drops packets with more than IP6_MAX_EXT_HDRS_CNT extension headers
+> before the transport-level policy check. The forwarding path has no such
+> limit:
+> 
+> ip6_forward()
+>   xfrm6_policy_check(NULL, XFRM_POLICY_FWD, skb)
+>     __xfrm_decode_session()
+>       __skb_flow_dissect()      <- reaches L4, sets FLOW_DIS_IS_FRAGMENT
+>       ipv6_find_hdr()           <- returns -EBADMSG
+>       decode_session6()         <- ports and type/code left zero
+> 
+> The xfrm6_route_forward() call in ip6_forward() takes the same route.
+> 
+> Could a remote sender then get plaintext past a port-specific or
+> ICMPv6-type-specific FWD policy on a gateway? That is the "Plaintext can
+> then miss a matching policy" case the commit message describes as fixed.
+> 
+> The same packet without the Fragment header is decoded correctly, so
+> this only affects the atomic-fragment form the patch targets. None of
+> ipv6_find_hdr(), the flow dissector or this hunk appears to change after
+> this commit.
+> 
+> Would it be more robust to record the non-atomic fragment state during
+> the walk the flow dissector already does, instead of parsing again with
+> a helper that has a different header limit?
+> 
+> > +			if (offset > U16_MAX)
+> > +				thoff = (int)offset;
+> > +			flkeys.control.flags &= ~FLOW_DIS_IS_FRAGMENT;
+> > +			flkeys.ports.ports = skb_flow_get_ports(skb,
+> > +								thoff,
+> > +								flkeys.basic.ip_proto,
+> > +								NULL, 0);
+> > +		}
+> >  		decode_session6(&flkeys, fl, reverse);
+> >  		break;
+> > +	}
+> >  #endif
+> >  	default:
+> >  		return -EAFNOSUPPORT;
+> 
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201124252.1163254-2-steffen.klassert%40secunet.com
