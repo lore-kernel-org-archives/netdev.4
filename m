@@ -1,47 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288765;
-	b=ZyVXIRjUZvAwAGl7ry1qvCBBpo98ZBWSu7ls7fv5LdsPFlNyDCmAuOVx4RI1NemXoIhh
-	 T5BNljpSy9SwrvzAv5V02KQYbgKY70gDMlQIsIcZ/z/l9J4lbMUp6Mjz0Zu/WxFmlKzl/
-	 FCmY67F3JCK08g+khj9PLHDyzclykZLLF2RQ9zGjmCBzJmeMf0eNI4lIfRO8f9mTOpJwx
-	 XkuDZZq+mhaxv2RQRqcq+n453Brtsod2JUI+6XVVb0gDfJbWM5t94iB0G1Svn7pdWar6S
-	 ORwwhikuRSZrbac1M4Us8B00MORaWaRRkdwELCl/OLyi+J87goxEP7o5AA/o2pnL2eA==
+	t=1796288795;
+	b=PWSc3uNAdOwMj1dwvWiC8JleQViKLABO9LSVIH8EcveALaMFNJJSqL+DG9cTt1Q7/EmG
+	 Oe93vxw3V1bm9sNPfAuzuOnw5EQscXTkuYJTRHOXHcBzYvqotFIz2209bQYC5I9+fDd/f
+	 6eFcgTL9osGbK66h06138dKyw1SWLuF602AABIr15gi4WEa7OhfVjJX8SLUDJUeyQW6ud
+	 KzsDP6yQVNHRDnABgIkQ8IZMC607V94bjVa2iDpF/sG8bwjQRxzMs1NED38l4LPQEnYMR
+	 t1SCnqhIIj93K6mQBrujmskRC3ItrtAA4bWYsaHEmxs7OtmUSQvIyT8Y1LmcfF+5TPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288765;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4J7UbEgcv1b5ATFmkTUeVFKn8+6HcaYhiXGfL+npoyg=;
-	b=ZZFbmwrjOPZbsx9kgA261E0CCOmq4Ay9zPRHbvIp8684Q/XgGMyP+GOGe+WX3SXjvy80
-	 f10S+jyXoJ9CfHUEWW8/wmgAH3LRQGb77jmmOQXq2lF6/rjFuRBB7yLiXriGOtPRNoiEM
-	 y0IoCDHH6ydfoqnmkxGGKQv0CZMvUjKBI7OuU/RVnX9v1DcyIczGDb02UJhV6Qde0zKPV
-	 SdQeUIf03iKe0Hn0DmwCdZf7nV393R7yxIJACEd09nDYN6cV4372OEwTcB9wIEA2NIcbe
-	 fe3TXNvg1JGWFjFFyT5H5NhzDn3qZTUfSQpgcrWoRD8dusjxuHUy5WT+Ff14i8G008A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288795;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=D/FcfoGEwhFqZvDs8yCjH8gLSphF+RkyqwM2boZH3Jc=;
+	b=sE/KfPG6aywWN4ZK+4pr7Z5BImOpH2GB2Cb2BMTAuoViq9PODOus0KzCEZFMzMVWvRAP
+	 Z2Vq558y0j1Higlx97XHtUUAvEXW7RTZLX8yZ+kjAPncD2aYC1JAnVwjPDXWAcBkasAdG
+	 KBRbOnmUhykdrmkadwi/dV5y3FtXeB36X/+GqbO5KiLLvNhIROwHdTBgHuzx8YZaXDBxo
+	 5aziMU0zLnLXeSzXC9uLf6Pdcn1SRIusaRHVf86LpM3l/CkSDLbSgwFD5tMYDuwW2Kxow
+	 6pUFDgBY7vQXV7pXFFintQbQHLugXvV2RRugwqkbwIr5lA3PfMFGUGHsvo/xphQ5jOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rq2nS5E8;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C670B606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 09:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C670B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Nr0IwmTx;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD59E606A322;
+	Thu,  3 Dec 2026 09:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD59E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rq2nS5E8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:From:To:
-	Content-Type; bh=4J7UbEgcv1b5ATFmkTUeVFKn8+6HcaYhiXGfL+npoyg=;
-	b=Rq2nS5E82ZflrRsDHRdeOQpbXr5Yiyp6ts+7Tf9PPUAZ1kQEusjI8DetjMbJL5
-	WJCRWrx35xYXZlQmmqMjf32SaIbruVVjjnYk8JyXsbnuzN/YAowKf2dmtYcEoV/a
-	jMzVpqgE2AbhIewuEPxEDzdKwheh+qBflMODCe/K381Ds=
-Message-ID: <e253cb94-2145-49d7-b13d-2fe3d5b9829e@163.com>
-Date: Thu, 3 Dec 2026 17:05:11 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Nr0IwmTx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=Nr0IwmTxJLAT/KGR8/udRBbS6JcNnoSMiXdGl5VgoqS/zakxhGxlJtJlXleZFBlhkrvcrzOyTYPCT
+	 rZbNbulTWvS597hpatM5dM5S3Dh37da2CYUvtADCYoerulOeb/yMcDrwjYRlT2nwtyYv0jH5HHQkgq
+	 e41WlHAFQPmXAbLk=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b113116455-3a272;
+	Thu, 03 Dec 2026 17:06:30 +0800 (CST)
+X-RM-TRANSID:2ee46b113116455-3a272
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b11310a2f6-6529a;
+	Thu, 03 Dec 2026 17:06:30 +0800 (CST)
+X-RM-TRANSID:2ee16b11310a2f6-6529a
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: pablo@netfilter.org
+Cc: fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: [PATCH v4 0/2] netfilter: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Date: Thu,  3 Dec 2026 17:05:51 +0800
+Message-ID: <20261203090554.158077-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261008054228.752274-1-lvjunyu@cmss.chinamobile.com>
+References: <20261008054228.752274-1-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -51,151 +74,54 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] prepare MDIO callers for -EPROBE_DEFER from
- __mdiobus_register()
-From: Hans Zhang <18255117159@163.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: hkallweit1@gmail.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, linux@armlinux.org.uk,
- netdev@vger.kernel.org, netdev-bot+sashiko@kernel.org
-References: <20261130023745.820141-1-18255117159@163.com>
- <8e19948b-2376-4913-82cc-281bd924c668@163.com>
- <8541a0f4-8f25-47ab-89ec-4e37a48358e8@lunn.ch>
- <0ac68808-10b0-49fd-8057-2f9b0ce35319@163.com>
-Content-Language: en-US
-In-Reply-To: <0ac68808-10b0-49fd-8057-2f9b0ce35319@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgCX6G_HMBFr4ciwJg--.52471S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JF4UJw4xKFW5Gr4rWrW8Xrb_yoW7GFW5pF
-	Z5JFyYkr4DKrWIvFs7uF47Aa40yw4fZr45Grn5W343uas0kr1xZrWxJr47uFykurs3C3W2
-	qr4jqayrCFWUAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zR5xhJUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6wldAWsRMMlyVAAA3b
 
+VXLAN and other UDP tunnels can carry locally generated packets whose
+outer UDP header holds a complete checksum in the LCO (Local Checksum
+Offload) state: the skb is CHECKSUM_PARTIAL and non-GSO, but csum_start
+points at the inner transport header rather than at the outer udphdr.
+When NAT rewrites the outer header of such a packet, the incremental
+checksum helpers either update a value the NIC later recomputes from a
+stale seed, or skip the update entirely, so the peer receives packets
+with a bad outer checksum and drops them.
 
+This series fixes both NAT paths such a VXLAN flow can take:
 
-On 12/2/26 23:09, Hans Zhang wrote:
-> 
-> 
-> On 12/1/26 21:40, Andrew Lunn wrote:
->> On Tue, Dec 01, 2026 at 12:19:54PM +0800, Hans Zhang wrote:
->>> Hi sashiko,
->>>
->>>
->>> Thank you for the review. The High issues are valid.
->>>
->>> v2 will:
->>> - drop the smsc9420 change, since its mdiobus_register() call is in
->>>    ndo_open rather than a probe path, and the v1 version could return
->>>    success after a PHY probe failure;
->>
->> You need to be careful here. What context is open called in? Can you
->> return EPROBE_DEFER here? Generally no.
->>
->> What makes this interesting is things like NFS root. You pass on the
->> kernel command line all the parameters needed to connect to the NFS
->> server. Deep within netdev_register(), generally called from probe, it
->> can open the device, and start sending packets in order to connect to
->> the NFS server. So the device is alive and running before
->> netdev_register() even returns.
->>
->> If probe was called in async mode, can open be called in async mode,
->> resulting in an EPROBE_DEFER from mdiobus_register? What happens then?
->> Does it all correctly unwind and the probe is tried again later in
->> sync mode?
->>
-> 
-> 
-> Hello Andrew,
-> 
-> You're right to push on the open path. I traced it: smsc9420 registers 
-> its MDIO bus from smsc9420_open() via smsc9420_mii_init(), and open() 
-> folds any error into -ENODEV. __dev_open() just does ret = ops- 
->  >ndo_open(dev); return ret; with no deferred-probe handling, and NFS 
-> root reaches ndo_open via ip_auto_config() -> dev_change_flags(IFF_UP) - 
->  > dev_open(). So returning -EPROBE_DEFER from open is wrong, and 
-> current_is_async() cannot distinguish probe from open in a leaf like 
-> mdiobus_register().
-> 
-> That confirms the defer-from-async approach in phylib does not hold. 
-> Combined with Sashiko's other findings (the deferred retry can be re- 
-> queued async and defer forever, and get_phy_device() callers fold - 
-> EPROBE_DEFER into -EINVAL / -ENODEV / -EIO), I'll drop the phylib core 
-> change.
-> 
-> For now I've sent v2 as a standalone cleanup: propagate the real 
-> mdiobus_register() errors, and convert the callers in a real probe 
-> context to dev_err_probe() so the existing reset-GPIO -EPROBE_DEFER path 
-> no longer prints a misleading message. Jijie Shao pointed out one hns3 
-> hclge_mdio.c spot that should be return dev_err_probe(...) instead of 
-> the braces; I'll fold that into v3.
-> 
-> Since v2 only folds in Sashiko's review comments, I'll hold off on the 
-> next version until I've heard back from you and the other reviewers, 
-> rather than respinning quickly.
-> 
-> For the original deadlock, I found this exact problem was discussed in 
-> the dw-rockchip async-probe thread [1], where Robin Murphy proposed 
-> fixing it in the driver core: in __device_attach_driver(), defer a child 
-> device whose driver wants a synchronous probe while the parent probes 
-> asynchronously:
-> 
-> 
-> if (!async_allowed && current_is_async()) {
->      driver_deferred_probe_add(dev);
->      return 0;
-> }
-> 
-> That "fix the context" approach avoids the open-vs-probe and permanent- 
-> deferral problems, since it never lets a sync-request_module caller run 
-> in async context. I'm testing Robin's patch on my Sky1 board now and 
-> will report back with the results. Does that look like the right 
-> direction to pursue with the driver-core maintainers?
-> 
-> [1] https://lore.kernel.org/driver-core/55c28218-1638-4b90-a9cd- 
-> a177fb5abcb6@arm.com/
-> 
+Patch 1 fixes the classic conntrack NAT path (__udp_manip_pkt()).
+Patch 2 fixes the flowtable software fastpath, which a flow enters
+once its conntrack entry is offloaded, and which would otherwise keep
+corrupting the outer checksum of every packet after offload even with
+patch 1 applied.
 
-Hello Andrew,
+Testing (netns + veth + vxlan + iptables MASQUERADE --random-fully):
+without the fix, the first TCP connection through the tunnel always
+paid a ~1s SYN retransmit because the SYN-ACK was dropped for a bad
+outer UDP checksum; with this series applied the first SYN succeeds
+and no bad outer checksum is observed.
 
-Follow-up on the direction question from my last mail: I've now tested
-Robin Murphy's driver-core patch from the dw-rockchip thread [1] on the
-Sky1 board — two RTL8126A NICs behind a PCIe controller that sets
-PROBE_PREFER_ASYNCHRONOUS, i.e. the exact async + request_module() case.
+---
+Changes in v4:
+- Patch 2 is new: it extends the same LCO fixup to the flowtable
+  fastpath (nf_flow_nat_ip_udp(), nf_flow_nat_ipv6_udp() and
+  nf_flow_nat_port_udp()).
+- Patch 1 is unchanged compared to v3.
 
-Robin's patch as posted doesn't actually work: the child device is
-silently dropped — never probed and never queued. 
-driver_deferred_probe_add() returns early when dev_can_match() is false, 
-and in this path that flag is only set later in __driver_probe_device(), 
-which the early return in __device_attach_driver() never reaches.  So 
-the device ends up neither
-bound nor on the deferred list.
+v3: https://lore.kernel.org/netfilter-devel/20261008054228.752274-1-lvjunyu@cmss.chinamobile.com/
+v2: https://lore.kernel.org/netfilter-devel/20260921130312.686493-1-lvjunyu@cmss.chinamobile.com/
+v1: https://lore.kernel.org/netfilter-devel/20260920074543.525572-1-lvjunyu@cmss.chinamobile.com/
 
-Setting the flag first fixes it:
+lvjunyu (2):
+  netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated
+    packets
+  netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
 
-         if (!async_allowed && current_is_async()) {
-                 dev_set_can_match(dev);
-                 driver_deferred_probe_add(dev);
-                 return 0;
-         }
+ net/netfilter/nf_flow_table_core.c | 16 ++++++++++++++
+ net/netfilter/nf_flow_table_ip.c   | 34 ++++++++++++++++++++++++++++++
+ net/netfilter/nf_nat_proto.c       | 30 ++++++++++++++++++++++++++
+ 3 files changed, 80 insertions(+)
 
-With that one line, on Sky1 both RTL8126A NICs bind (eth0/eth1 up, link
-running), the __request_module() WARN_ON_ONCE() is gone, and boot time 
-is unchanged (the NICs probe slightly faster than the splatting baseline).
+-- 
+2.43.0
 
-So the driver-core defer is the right fix: it makes the driver core 
-honor a synchronous child even when the parent probes asynchronously, 
-rather than teaching phylib to detect async.  I'll take the results and 
-the one-line dev_set_can_match() delta back to the dw-rockchip thread, 
-and see whether Robin wants to post it himself or would like me to — 
-happy to add my Tested-by either way.
-
-[1] 
-https://lore.kernel.org/driver-core/55c28218-1638-4b90-a9cd-a177fb5abcb6@arm.com/
-
-Best regards,
-Hans
 
 
