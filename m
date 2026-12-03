@@ -1,65 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262881;
-	b=0Ahv3RLzmbinloW+AYEPIK+pNBsIiH+4ymiZwjsp5D1glYP/T9JNoYra1o7zVo2bVB91
-	 JldsBwWBGFYjkF3A9dypEqP1jh9mOnmQqDntmatV0qq8rrpAWomgYspx1UN9qNjzTmTMO
-	 +VHM7uaKj760AkmNbxQO70Hhti4hjSEDnmccCs9kpcccMeKAOLFsikqIr1xC7sGlKBNSB
-	 33KuLJsRynX8AB9EYg8ffdgq9G5XEAmOZjSzXAR3tjo5miH+Do8LfbVlwDE7ToTt3Vqcb
-	 rBOCv2nO8FJo1qZOp/pViFTaiivYA/tzu3DZsVJ/cp/dV8siwWSFYx5o9lZmqSslPMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262881;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TvcqD2Fn12yuW2PofiNToZE5id7EwrwHBkd9GV08plM=;
-	b=zAU/43VhQAxQygXL+8FbbuZ74kwpoeCNC/b06Mi3E0E2MseIOi2NvIXsjqzTBZRBu68S
-	 PSkQgomqxHe34B1GH7O0GrHGj+QugpLEQpIAQwcf+bHrbckqMQR+3Ygw+9dMu/xvgZOAG
-	 kl/9t0ud6dnKtUkjzOVz1fiKZpWYkeTX9stPw/tLHyzEY6GIpQKivaNmVeQuwDP2i/j9H
-	 N+EdvxEWAdFkr8ShP4cv5t1RmtNy9C4sCcVHJneJC4ADAW5gx6LI4OSISHtKN9gZ0xAHO
-	 SErCC0JuV1oTSqcolugT2Uw9HrFM5KMHDh5h6inUa9dE+zMAbqH0s3JAxNYB0jczGmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3EC78606A33A;
-	Thu,  3 Dec 2026 01:54:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC78606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id B426FC92FE; Thu,  3 Dec 2026 10:54:39 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Michael S. Tsirkin <mst@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	David S. Miller <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Eugenio Pérez <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chris Arges <carges@cloudflare.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	Björn Töpel <bjorn@kernel.org>,
-	virtualization@lists.linux.dev,
-	linux-um@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v10 6/6] net: add a sysctl to opt out of virtio net
- hdr checksum validation
-Date: Thu, 03 Dec 2026 10:53:19 +0900
-Message-ID: <20261203.rfcv10.52108.6.zakinko@snowrabbit.org>
-In-Reply-To: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
-References: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796263008;
+	b=ctBa7SBcxam2qnz/BqUZR7TVcm+5OWRuXbOLkfpMKrd43Lja2+lgMKj22chr6rUA4ija
+	 u0fzoFfb04ThegIEHGtZ/R7kT3TFgEieeEima/uxQSSwyhn7+PrBUrmxXrfG9efQQT1XA
+	 ySov5hNFCJi1Fw0EN5UJxaQmYKnQgXgXgxb42gfd6lCdIGvaD1K4bptHJgXp6icixjVf4
+	 cFiXiIGKS2DUqWV2ZPMiM7zTqHaEDyz0OPcomGhArMhLV+LHE064WvhKGqCV4sHHqzJej
+	 1pF6WJgI2BgS+m77YUhqSbHv21rY6PdnDPa2V/XmvbAKmg5yvwB7YnSabPuR7CeCV7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263008;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FdUCsaMi9plm1TexoU2CYZMsFPbCoGV27z6j2rXr66g=;
+	b=LLLgYiWAG1qrrmBvrOgNPN/P2S+rs8VkWHRzAk5FOrBZPiodLsnxakeQKiUYGVfIhG96
+	 NMnt0VbLajqrRicm2/QFnMeEKufTtApCgXzdXW8kVi5dWv+SZEhZE2mivcKN4XTN94nXC
+	 80qUau4U47w1EN9bakjtbDj47zl12NTS/comozMuJX+uEGvJsRbWBijMUauyEXYFnUwTn
+	 x6RHQqWkABs8MSsSPmXvg9tZyOQPqq+MfZIJ3u4VkF9QCSBlx4s2HK+cLAefclAuDKXc3
+	 VBWKHgMrOscCG/FC50vwD0bex+A9LG1d93DTCn8jHJChhJzxFURUa2j1p5RE8NvAKIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ko7aXyZf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9747606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 01:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9747606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ko7aXyZf
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so106315985e9.3
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 17:56:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796263006; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Np1mvle2hm7I8dbVJchmBHTcP2Uu+WJCuZxJ1IYbZ1w3flbFYl2v2IoIqhf8JH1D9V
+         bMRQF7SjJ1+AK3jNaD1IfuBpqoMwsu+Uz/JXdnveAn4efwd4LIJjBRXwhQhNJDrtn0w9
+         6wzICPC1uZCb8seM6MNoFL9jHSszcL1uAvpAObM9HsZnfXH5s8vswiewafG43lgHiSJq
+         GFhEykEPq1BLdPWTcqL6uKMuG6NtwarstPW8qxWoOfERIto4er/Oo+2k14B746FNfPHc
+         RscyB+5sNdx8NQi2aQnxljiRqE4yAfm9s/tjc8JXMtN7mWt8RP3Wb/wZWbdEHzmpdvbT
+         3lGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FdUCsaMi9plm1TexoU2CYZMsFPbCoGV27z6j2rXr66g=;
+        fh=QFRXiVrTgdQm5LDiuZDNc5LvsllHIsRkh0NFP6pj0+I=;
+        b=pqSA6Dhoj/ZkOLA6LWfI9Wawbs63l/hiikRa/1Sg9F5ufOcIZGEqkqd0GuLxwa6iMQ
+         UuZM35z3IAthLPIUD7Ij3ipQBT04hfOHTHR+3J9VkKSWqaDfKEZmtIM2Dfipa+fLVdiO
+         zkVQCxRjmvuPaRyTa5j3wlcsnZ4V3cbToQOvNvk4tH1yX0wAr6qoOkXrY6dwVkoAK+9/
+         4JJ3ZgBgoDvK79SM+OEsaO7dmb6IeJ9mu1W0YC9OhceWTrMQVqRiJdtgr0//hUEZezka
+         HEkoLw4eR+pMO/HuEugZbmVKA1MPN16qeqLQb3LQJpBFVu42IqQuVvTlaMq/tTROPWDx
+         vqng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796263006; x=1796867806; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FdUCsaMi9plm1TexoU2CYZMsFPbCoGV27z6j2rXr66g=;
+        b=ko7aXyZfo0EBGiLB30Iw8EmaFx7+3s0n3wM0BqUInR5PWJKRRFl4UT66GXznxfNmCs
+         OUoXt6aH5FzvHG4hsdPi2DZjXJEM+dQHleHyEarfC609a+PJzXbeDoenrjRLgE5Hq8RJ
+         cTuEHJ8RWyQ5NLJQKlPYL9QzDFGPdhITvKfgZ/R+tgANWFWODiPtCjrmpYEXayzwHEFl
+         QnMyct38X8xahjb4NWHR0r9TBu5ldg3GghHDdWp0KlFE/Yvh1WUaZ00CugYbqMbd5nIQ
+         c9Qjg1aj/5o8kLWT5BV0xplLi6R5PZUrrZ4dkAItujb62YuHwiG56ZehnGhboJgVscC9
+         CHNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796263006; x=1796867806;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FdUCsaMi9plm1TexoU2CYZMsFPbCoGV27z6j2rXr66g=;
+        b=oTqq+xgZQOiowZtMl+Du+54ohG60Ji5EF0ZD0xEB6vmjiO3LspCP44sXPJysJhibwD
+         OA/DWCM6HO1Ceq+galN4xff4sxxwiq37ozx0oo7nOnqR+i5mUeu2uvyE9F3pK8A3oJaG
+         ub+fX18Rh8PngbzUwIbntubm85Km+Uu6gnDEaddHkj5k0Bl2DkSFGvMctNOdF3MSmGxx
+         XIpd1Mc2qGt1VC/U22m0PmutiwwXTVIKRO4k06g8HVmTEcV1GHSIyYTrpWDnO5RX4Jfc
+         Cxg2pwMli/F1Hh68adO5gkdy0KJaT8xgPBFtb0fYZepiWEJUx4feklGNGhXtMvIGiHoC
+         qM7g==
+X-Forwarded-Encrypted: i=1; AL+hErHfVbA62TQQXckMaBPuUcQRkAJ93Mptd9tAEzKSy0YQJ5NwOfIynBirH6Q9s4+0NB962klQp0U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/mclEJSeLITiIQyROV/sPsw1EtAzkDZltHYydUn+k/vFw0ObHB
+	AAJZoHw1vcgHM1QS6mTpWTSUNSuLhT3zjoThP9nJNSgOuLByxezLaiQ58OUoTeoDJxA2kO+5vD8
+	3tkSzQCQWIvqpMiAEBA42yXIHkF0G/d5eF0E219Eu
+X-Gm-Gg: AZFdTZc+tM3n3gOfz3gYsdtCMCYa7DITr2FdO1d0q9ckAw7N78YM6VLC4GaL5FD/x6g
+	wJuiEYhxOGOB2Ubx+jNoBotH3vin73G3OMuJpqw3zXmNpRKX5QSLK1gEu5cQJdVhKy9+hbXt9Ya
+	ANjqGVjRKBbwCEc9Z4D4gSXsVogLyYsFCaxMo8vvbzpbSaiccnTI68gts+ISWiC8DXepOL5PDNg
+	1wMdleF/lVcCmKIbJo3NsEY3M9PRWo9HcJZuao9+Ov8mBD38eyo3xqW7GfOZp6IlZk7bSpCH9UD
+	F1/QTT8h0aoqwsn86T6wLdMV+/HaGMtFXpwmBZq0GQ5a6nriD5QZYKo+OgsPJNiizS+gOwhPZGo
+	TqXGvERqgT8Le/WFYgMRhyz1d24SJW5DpDDJ+MLsW4sP5QkLmD6knwCu49SvD24j1kuHmXlsH/D
+	lbHXbFu9XD3txrIw==
+X-Received: by 2002:a05:600c:8888:b0:4bb:aa4f:c022 with SMTP id
+ 5b1f17b1804b1-4bbaa4fc136mr377466805e9.2.1796263005612; Wed, 02 Dec 2026
+ 17:56:45 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,256 +105,124 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+References: <20261201104011.2286047-1-kuniyu@google.com> <CAK6E8=dZbWL9cQMcarZpbz4syjuz89PMH6vgGyRXdskTMe8Ggw@mail.gmail.com>
+ <CAAVpQUDsQ=fxf_vMWsvNk3z16CMMgi6VLdJrQLPkfc5hzhgVeg@mail.gmail.com>
+In-Reply-To: <CAAVpQUDsQ=fxf_vMWsvNk3z16CMMgi6VLdJrQLPkfc5hzhgVeg@mail.gmail.com>
+From: Yuchung Cheng <ycheng@google.com>
+Date: Wed, 2 Dec 2026 17:56:09 -0800
+X-Gm-Features: Aa3M54oIIP4fOl1D1cfsF_6RzQtKU64PCuCdfxhKxzBd9VfoeDTQ0zPRtflSEbg
+Message-ID: <CAK6E8=csdwWaZ0AxVoEB7HjARqBn83bP8VamuNfyHf2cnx=w=w@mail.gmail.com>
+Subject: Re: [PATCH v1 net] tcp: Skip active TFO blackhole detection for
+ passive sockets.
+To: Kuniyuki Iwashima <kuniyu@google.com>
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Kuniyuki Iwashima <kuni1840@gmail.com>, netdev <netdev@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Michael S. Tsirkin <mst@redhat.com>
+Ah yes, good catch! Reviewed-by: Yuchung Cheng ycheng@google.com
 
-The ingress validation as implemented earlier in this
-series is stricter than what it replaced: GSO
-packets whose checksum metadata matches no transport header are
-dropped, and non-GSO ones get their checksum completed in place.
-Such packets used to pass with the metadata unvalidated,
-and with no overhead.
 
-I judge that this should not affect any deployments, but there is still
-some risk that it does.  In case a deployment depends on them anyway,
-provide a per-netns switch to get the old behavior back:
+On Wed, Dec 2, 2026 at 5:26=E2=80=AFPM Kuniyuki Iwashima <kuniyu@google.com=
+> wrote:
+>
+> On Tue, Dec 1, 2026 at 9:29=E2=80=AFAM Yuchung Cheng <ycheng@google.com> =
+wrote:
+> >
+> > On Tue, Dec 1, 2026 at 2:40=E2=80=AFAM Kuniyuki Iwashima <kuniyu@google=
+.com> wrote:
+> > >
+> > > tcp_fastopen_active_detect_blackhole() checks tp->syn_fastopen,
+> > > tp->syn_data, and tp->syn_data_acked to pause active Fast Open
+> > > globally when an outbound TFO connection hits consecutive timeouts.
+> > >
+> > > However, tcp_fastopen_add_skb() also sets tp->syn_data_acked
+> > > to 1 on passive child sockets when accepting data in SYN.
+> > >
+> > > When such a passive socket later hits consecutive RTOs,
+> > > tcp_fastopen_active_detect_blackhole() misidentifies it as an
+> > > active client socket and calls tcp_fastopen_active_disable(),
+> > > disabling active TFO for the entire netns.
+> > >
+> > > This can be reproduced with the script below:
+> > >
+> > >     0 `sysctl -q net.ipv4.tcp_fastopen=3D0x203 \
+> > >        net.ipv4.tcp_fastopen_blackhole_timeout_sec=3D3600 \
+> > >        net.ipv4.tcp_early_retrans=3D0`
+> > >    +0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) =3D 3
+> > >    +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) =3D 0
+> > >    +0 bind(3, ..., ...) =3D 0
+> > >    +0 listen(3, 1) =3D 0
+> > >    +0 setsockopt(3, SOL_TCP, TCP_FASTOPEN, [1], 4) =3D 0
+> > >    +0 < S 0:1000(1000) win 32792 <mss 1460,sackOK,nop,nop>
+> > >    +0 > S. 0:0(0) ack 1001 <...>
+> > >    +0 accept(3, ..., ...) =3D 4
+> > >    +0 %{ assert (tcpi_options & TCPI_OPT_SYN_DATA) !=3D 0, tcpi_optio=
+ns }%
+> > >    +0 read(4, ..., 1024) =3D 1000
+> > >    +0 < . 1001:1001(0) ack 1 win 5840
+> > >    +0 write(4, ..., 1000) =3D 1000
+> > >    +0 > P. 1:1001(1000) ack 1001
+> > >   +.2 > P. 1:1001(1000) ack 1001
+> > >   +.4 > P. 1:1001(1000) ack 1001
+> > >   +.8 > P. 1:1001(1000) ack 1001
+> > >    +0 `nstat -z -a TcpExtTCPFastOpenBlackhole TcpExtTCPFastOpenActive=
+Fail \
+> > >        | grep -E "TcpExtTCPFastOpen(Blackhole|ActiveFail)\s+1"`
+> > >
+> > > Without the fix, the last nstat shows these incremented by
+> > > a passive TFO sk:
+> > >
+> > >   TcpExtTCPFastOpenActiveFail     1                  0.0
+> > >   TcpExtTCPFastOpenBlackhole      1                  0.0
+> > >
+> > > Let's skip passive TFO sk in tcp_fastopen_active_detect_blackhole().
+> > >
+> > > Note that tcp_rcv_fastopen_synack() sets tp->syn_data_acked to
+> > > tp->syn_data so there is no path where only tp->syn_data_acked
+> > > is set to 1 on the active side.
+> > >
+> > > We could check tp->syn_fastopen_child and return early but removing
+> > > tp->syn_data_acked check is stable-friendly.
+> > >
+> > > Fixes: 7268586baa53 ("tcp: pause Fast Open globally after third conse=
+cutive timeout")
+> > > Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+> > Signed-off-by: Yuchung Cheng <ycheng@google.com>
+> >
+> > Great catch!
+>
+> Thanks Yuchung, I think s/Signed-off-by/Reviewed-by/ ? :)
 
-echo 0 > /proc/sys/net/core/virtio_net_hdr_validate
-
-The default is validating.
-
-Cc: Björn Töpel <bjorn@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-[showta: rebased; virtio_net_tnl_offsets_ok() is not subject to the knob:
- the tree checks the outer headers unconditionally]
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- Documentation/admin-guide/sysctl/net.rst | 19 +++++++++
- include/linux/virtio_net.h               | 22 +++++++++++
- include/net/netns/core.h                 |  1 +
- net/core/dev.c                           |  7 ++++
- net/core/net_namespace.c                 |  1 +
- net/core/sysctl_net_core.c               | 50 ++++++++++++++++++++++++
- 6 files changed, 100 insertions(+)
-
-diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
-index fe43e8595958..3d89772cb7fe 100644
---- a/Documentation/admin-guide/sysctl/net.rst
-+++ b/Documentation/admin-guide/sysctl/net.rst
-@@ -246,6 +246,25 @@ processes are dropped unless socket option SOF_TIMESTAMPING_OPT_TSONLY is set.
- Default: 1 (on)
- 
- 
-+virtio_net_hdr_validate
-+-----------------------
-+
-+When processing packets with a virtio net header (through tun, tap, a
-+packet socket or a virtio network device) that request checksum offload
-+(VIRTIO_NET_HDR_F_NEEDS_CSUM), validate the packet: complete the checksum
-+in software, or drop the packet where the header does not match it.
-+
-+When disabled, the header is trusted not to corrupt the packet, and the
-+checksum is offloaded to hardware (or not verified if it never reaches
-+hardware). This is only safe if no protocol is processing the packets.
-+
-+The setting is per network namespace, but only writable by the host
-+root: root inside a network namespace created by an unprivileged user
-+cannot disable the validation.
-+
-+Default: 1 (on)
-+
-+
- wmem_default
- ------------
- 
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index 6fe0c5921717..9e4b4440d062 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -5,6 +5,7 @@
- #include <linux/if_vlan.h>
- #include <linux/ip.h>
- #include <linux/ipv6.h>
-+#include <linux/jump_label.h>
- #include <linux/netdevice.h>
- #include <linux/udp.h>
- #include <net/ip.h>
-@@ -88,6 +89,18 @@ static inline struct iphdr *virtio_net_ip4_parse(struct sk_buff *skb,
- 	return (struct iphdr *)(skb->data + nhoff);
- }
- 
-+/* Defined in net/core/dev.c, enabled while any network namespace
-+ * has net.core.virtio_net_hdr_validate set to 0.
-+ */
-+DECLARE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
-+
-+/* The caller must keep the netns of skb->dev alive. */
-+static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
-+{
-+	return static_branch_unlikely(&virtio_net_hdr_validate_disabled_key) &&
-+	       !READ_ONCE(dev_net(skb->dev)->core.sysctl_virtio_net_hdr_validate);
-+}
-+
- /* Where does the L3 header start, and what protocol is it?
-  * With @has_eth, the frame starts with an Ethernet header, possibly
-  * followed by VLAN tags. Otherwise the L3 header starts at the network
-@@ -208,6 +221,12 @@ virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
- 	unsigned int thoff;
- 	int ip_proto;
- 
-+	/* Failsafe: a namespace opted out of the validation,
-+	 * trust the checksum metadata as before.
-+	 */
-+	if (virtio_net_hdr_validate_disabled(skb))
-+		return true;
-+
- 	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
- 		return false;
- 
-@@ -251,6 +270,9 @@ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
- 	int nhoff;
- 	__be16 proto;
- 
-+	if (virtio_net_hdr_validate_disabled(skb))
-+		return true;
-+
- 	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto))
- 		return false;
- 
-diff --git a/include/net/netns/core.h b/include/net/netns/core.h
-index 9ef3d70e5e9c..02ce232fe9a9 100644
---- a/include/net/netns/core.h
-+++ b/include/net/netns/core.h
-@@ -18,6 +18,7 @@ struct netns_core {
- 	u8	sysctl_txrehash;
- 	u8	sysctl_tstamp_allow_data;
- 	u8	sysctl_bypass_prot_mem;
-+	u8	sysctl_virtio_net_hdr_validate;
- 
- #ifdef CONFIG_PROC_FS
- 	struct prot_inuse __percpu *prot_inuse;
-diff --git a/net/core/dev.c b/net/core/dev.c
-index cd0796a1dbfd..bdef4403b7e4 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -128,6 +128,7 @@
- #include <linux/if_vlan.h>
- #include <linux/ip.h>
- #include <net/ip.h>
-+#include <linux/virtio_net.h>
- #include <net/mpls.h>
- #include <net/route.h>
- #include <linux/ipv6.h>
-@@ -2429,6 +2430,12 @@ EXPORT_SYMBOL(tcf_sw_enabled_key);
- 
- DEFINE_STATIC_KEY_FALSE(netstamp_needed_key);
- EXPORT_SYMBOL(netstamp_needed_key);
-+
-+/* Enabled while any network namespace has net.core.virtio_net_hdr_validate
-+ * set to 0.
-+ */
-+DEFINE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
-+EXPORT_SYMBOL(virtio_net_hdr_validate_disabled_key);
- #ifdef CONFIG_JUMP_LABEL
- static atomic_t netstamp_needed_deferred;
- static atomic_t netstamp_wanted;
-diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
-index 217021eeab13..8c61892d94c6 100644
---- a/net/core/net_namespace.c
-+++ b/net/core/net_namespace.c
-@@ -401,6 +401,7 @@ static __net_init void preinit_net_sysctl(struct net *net)
- 	net->core.sysctl_optmem_max = 128 * 1024;
- 	net->core.sysctl_txrehash = SOCK_TXREHASH_ENABLED;
- 	net->core.sysctl_tstamp_allow_data = 1;
-+	net->core.sysctl_virtio_net_hdr_validate = 1;
- 	net->core.sysctl_txq_reselection = msecs_to_jiffies(1000);
- }
- 
-diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
-index 473c162736d6..04cd2d758ccc 100644
---- a/net/core/sysctl_net_core.c
-+++ b/net/core/sysctl_net_core.c
-@@ -18,6 +18,8 @@
- #include <linux/slab.h>
- #include <linux/sched/isolation.h>
- #include <linux/hex.h>
-+#include <linux/virtio_net.h>
-+#include <linux/jump_label.h>
- 
- #include <net/ip.h>
- #include <net/sock.h>
-@@ -693,6 +695,43 @@ static struct ctl_table net_core_table[] = {
- 	},
- };
- 
-+/* Protects changes to virtio_net_hdr_validate_disabled_key and each
-+ * net->core.sysctl_virtio_net_hdr_validate.  The packet path reads
-+ * the value without a lock.
-+ */
-+static DEFINE_MUTEX(virtio_net_hdr_validate_mutex);
-+
-+static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
-+					  int write, void *buffer,
-+					  size_t *lenp, loff_t *ppos)
-+{
-+	u8 *value = table->data;
-+	u8 old, new;
-+	int ret;
-+
-+	/* Root in a user namespace must not be able to weaken the
-+	 * validation for the network namespace it controls.
-+	 */
-+	if (write && !capable(CAP_NET_ADMIN))
-+		return -EPERM;
-+
-+	mutex_lock(&virtio_net_hdr_validate_mutex);
-+
-+	old = READ_ONCE(*value);
-+	ret = proc_dou8vec_minmax(table, write, buffer, lenp, ppos);
-+	new = READ_ONCE(*value);
-+	if (write && !ret && old != new) {
-+		if (new)
-+			static_branch_dec(&virtio_net_hdr_validate_disabled_key);
-+		else
-+			static_branch_inc(&virtio_net_hdr_validate_disabled_key);
-+	}
-+
-+	mutex_unlock(&virtio_net_hdr_validate_mutex);
-+
-+	return ret;
-+}
-+
- static const struct ctl_table netns_core_table[] = {
- #if IS_ENABLED(CONFIG_RPS)
- 	{
-@@ -752,6 +791,15 @@ static const struct ctl_table netns_core_table[] = {
- 		.extra1		= SYSCTL_ZERO,
- 		.extra2		= SYSCTL_ONE
- 	},
-+	{
-+		.procname	= "virtio_net_hdr_validate",
-+		.data		= &init_net.core.sysctl_virtio_net_hdr_validate,
-+		.maxlen		= sizeof(u8),
-+		.mode		= 0644,
-+		.proc_handler	= virtio_net_hdr_validate_sysctl,
-+		.extra1		= SYSCTL_ZERO,
-+		.extra2		= SYSCTL_ONE
-+	},
- 	/* sysctl_core_net_init() will set the values after this
- 	 * to readonly in network namespaces
- 	 */
-@@ -856,6 +904,8 @@ static __net_exit void sysctl_core_net_exit(struct net *net)
- 	tbl = net->core.sysctl_hdr->ctl_table_arg;
- 	unregister_net_sysctl_table(net->core.sysctl_hdr);
- 	BUG_ON(tbl == netns_core_table);
-+	if (!net->core.sysctl_virtio_net_hdr_validate)
-+		static_branch_dec(&virtio_net_hdr_validate_disabled_key);
- #if IS_ENABLED(CONFIG_RPS)
- 	kfree(net->core.rps_default_mask);
- #endif
--- 
-2.54.0 (Apple Git-157)
-
+Reviewed-by: Yuchung Cheng <ycheng@google.com>
+>
+>
+> >
+> > > ---
+> > > Found by LLM with packetdrill
+> > > ---
+> > >  net/ipv4/tcp_fastopen.c | 2 +-
+> > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > >
+> > > diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
+> > > index 7f7eb3cc1c04..61e57f21e4e4 100644
+> > > --- a/net/ipv4/tcp_fastopen.c
+> > > +++ b/net/ipv4/tcp_fastopen.c
+> > > @@ -685,7 +685,7 @@ void tcp_fastopen_active_detect_blackhole(struct =
+sock *sk, bool expired)
+> > >          * Fast Open globally after hitting the third consecutive tim=
+eout or
+> > >          * exceeding the configured timeout limit.
+> > >          */
+> > > -       if ((tp->syn_fastopen || tp->syn_data || tp->syn_data_acked) =
+&&
+> > > +       if ((tp->syn_fastopen || tp->syn_data) &&
+> > >             (timeouts =3D=3D 2 || (timeouts < 2 && expired))) {
+> > >                 tcp_fastopen_active_disable(sk);
+> > >                 NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPFASTOPENACTI=
+VEFAIL);
+> > > --
+> > > 2.56.1.839.g22a8290db9-goog
+> > >
