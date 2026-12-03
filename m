@@ -1,71 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306913;
-	b=nUBF2eGG2kIldbyhL65ElXjPcWe911NdtGHcAgjzyl5FBymr3/7mezh65UB8ZTp8k/1W
-	 xNAbs74ZZG0gcNczSVJlU0+8qWItNfJ3XgeXEzVEQTwMGU6G17inj33ArL4Bq94d4RDYC
-	 XGuoaWe+RXEOjZcyOib12maKXmf+Pm6vaRJmIoT/eXGpHhRftTqjE6lRuh0v104OuOkkP
-	 jsETe5megqoidCWivmqFMQl3d1gzYK7zibu6WZNJhdHaiSB0C5swNmNZfKkema+pbrk1+
-	 cCQxPMfaqhBGI4QwQICokDwDkcAocb1UoaYQJKEQqeBsgc4TVTpUNUxvZBaqYWbuHiQ==
+	t=1796307115;
+	b=eNzGeI1U7rt3/leEqjEegQbFy0BuDi27V91R7Ud9qobtAYne9j7/3kjNs1KmwpwlC9RM
+	 Z4KFYHcOi2vcegoh4LbogZRWgXFB8apopwebJ7DkMBU7O0ZL/xB8k+DZbtBtUc23p7IZK
+	 LWs9gEe9OJMv2jlpXd7sru7oThkP+D9OewpU/pLzg7FTqIiB1tkdfPAFfs9qgsnSsh29R
+	 9mDkEo8aSuXGlcwLBDHsYA9CXrEp0HAVlZqLDYc45D7GrotKjFrd6SS4aXHtW2rVzDpyU
+	 dBSLZgZBb8xcOo2FosqvInRZKynTWkbTGI/s40euk6kM9fL3kC03aq2qckZ8h2UxG1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306913;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Lica0IpbnRPE0GJZNZr0ftM+YTz8B+a/QlDhcBi66uw=;
-	b=hvxZZTg8Dn9vqTSADdLjHe/yK5KCyN/mpSiyWfa6Th59eIC1Tdvf81t1UxM1R3ipXnct
-	 Jlbn+XMZ+r30OdGnm084WwhnqaKzZ6ZstNgm7AsiK0wz7Vu229DQwaecAOwEA0Ust+Vld
-	 e32XYJfiTMsoD1+ZLZ7Zm+3l5KOShnE6hpGr1ulMWVqEspx1GU3ZQJhLn0bhPINn3Y0LL
-	 Qz+a9kptzCZ/+ewAlJDI9Z06VwfmsmVJ6a5AotFBSprmWbakj8C4MvMimuPhck70UXc20
-	 63AE1fVlw54I/zlbqZ6DnlhyC6fHJPoh5YLtnbY1fwL2gtTyVS5HJ17hQIryMfSzDNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307115;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer;
+	bh=eQv6+Z7gKzsms4xnfrn70futMlZgoxcidbZTQ12M5Mw=;
+	b=T9kPJP2lfLADQd60l4RIUFuCabm+It7pebPGX/3bqeMHHL/eek+c6Dz4aogDvxUnzfyF
+	 i5EwHaIBYHTaLthWhJg7piU2UnVPT9gktv9Zg20wFlXPEZj63UxiV+AIt2Y4gQP4b0HnI
+	 8aa3lsUwg8vYNT9koxQNUWRxAl9E/vbXsMzqb/TpLOS+H3hJwQpXDgR8/Y1No0Qtapx2l
+	 guXL4RHBuUeHCElzPlNVdcZJSSwPYe+SGFJ/KWagXvVQPDfcPAhHpHAmHIHfFEYdjf9WY
+	 eITlzWI7e1PfDLv/ZWsl+kHumro7dmJk20iRxovqUMVsjOgCICjfA1pnLwo8u+ztCBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=EfpB4rlY;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=efFtE1Vt;
-	arc=none smtp.remote-ip=121.127.44.66
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Gj5j5jpI;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAD0606A32C
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AAD0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B01F606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:11:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B01F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=EfpB4rlY;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=efFtE1Vt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Autocrypt: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-13eddc7e57;
- t=1796306905; bh=Lica0IpbnRPE0GJZNZr0ftM+YTz8B+a/QlDhcBi66uw=;
- b=EfpB4rlY/fm1AlLSCQdYnmM+urcii5QPhR8uuDJXBaLpB1a9eiwx+NPyqpqwnRPOtY3WsZZ4C
- cCSEWpLvvJHyoRE/SsCmn/Yc8X2lSHDbjfhqtMOKKKld8TokbvX6k+CwBcjaGfREQHMlyzF05L8
- WV9zb6LrC61NwsovuNh7BKM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Autocrypt: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1796306905; bh=Lica0IpbnRPE0GJZNZr0ftM+YTz8B+a/QlDhcBi66uw=;
- b=efFtE1VtYIkV0S4Bx+9EQgV4BqV38fKgisvrmAXcgyRYGxI2LXvuDBT+X1riMKzrli6Xv+mUR
- 31lVkUgxzYk50TcQdMwwKFwBttHaWbjZ0FYQXJNhTxjiDrWIXB7Xos6Nvty40WsHT7OiktE0bAD
- vL61r4QvY3TRWZ7hmjKQ6Zs=
-CFBL-Feedback-ID: 6b1177d823a33772c02a0c35:c7d7c083eeb21b926d6cdc9e6fc0ea30
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b1177d823a33772c02a0c35
-X-Forward-Email-Sender: rfc822; i.maximets@ovn.org, smtp.forwardemail.net,
- 121.127.44.66
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <d5a5171a-01a3-494d-a93f-83bfba2ab7db@ovn.org>
-Date: Thu, 3 Dec 2026 15:08:17 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Gj5j5jpI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796307114; x=1827843114;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=rYJg+E487CD+z9aZdabjUwnTvpW8C0KrblbeV2t7/tY=;
+  b=Gj5j5jpI3iJATUl3wLqebDFkjk0LVWN654OAUAyta3PKax3r8rPXQMsB
+   zP9JbRKMq8EzSwMbWH8m3NCApjYqkuvWlRY2FOZXqmgTr4uHz51S+k7Je
+   dIyrQTP4DZTtgotFvR5kgjWLHcQlfhi+nkW1Il2+fU6Yv079bUBYAk3sH
+   OA8GvfE6otoCMP3ElTj7qbAAii9eibjRUc4kGJRyRgCg5JLzCD25KVyAO
+   UUGyYfrJu3tJJznUnrnK8bMUW05LsTTaOjOMlcx4hEC6QglTZf7dflk8e
+   Vmb6y4lDsb+1HfazaReo5yINvOuGLUgWMptdFs0e3Ys3d1/kJFNMSYTP/
+   Q==;
+X-CSE-ConnectionGUID: eEbhH4WbTSuilzmoI8Uhcg==
+X-CSE-MsgGUID: IGOjZJ2UQhmbO04cHLNlJA==
+X-IronPort-AV: E=Sophos;i="6.29,248,1794898800"; 
+   d="scan'208";a="67624165"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:11:48 -0700
+Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 3 Dec 2026 07:11:47 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Thu, 3 Dec 2026 07:11:45 -0700
+From: Daniel Machon <daniel.machon@microchip.com>
+Date: Thu, 3 Dec 2026 15:11:38 +0100
+Subject: [PATCH net v3] net: sparx5/lan969x: remove MDB entries on last
+ bridge leave
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -75,71 +74,226 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] MAINTAINERS: Update Eelco Chaudron's and Aaron
- Conole's email addresses.
-To: Aaron Conole <aconole@redhat.com>, netdev@vger.kernel.org
-Cc: dev@openvswitch.org, echaudro@redhat.com, linux-kernel@vger.kernel.org,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Ilya Maximets <i.maximets@ovn.org>
-References: <20261203135126.3842055-1-aconole@redhat.com>
-Content-Language: en-US
-From: Ilya Maximets <i.maximets@ovn.org>
-Autocrypt: addr=i.maximets@ovn.org; keydata=
- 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
-In-Reply-To: <20261203135126.3842055-1-aconole@redhat.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-ID: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+X-B4-Tracking: v=1; b=H4sIAJl4EWsC/4XNzwrCMAwG8FeRnK003bqhJ99DPLRp5wLuD+0ok
+ 7F3t/QiCOLxS778skH0gX2Ey2GD4BNHnsYcquMBqDfjwwt2OYOSqkFUlYizCasWg7PCBna58PQ
+ meeFsfbaoDVW6hnw9B9/xWuQbjH6Bex72HJcpvMq3hGX1F04oUNTSaula2xqk68AUJup5PtE0F
+ Depj6Uk/rZUtlC1ZKgjaxr3be37/gYYrQUSEwEAAA==
+X-Change-ID: 20261123-sparx5-mdb-bridge-leave-db49b15ac354
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Steen Hegelund
+	<Steen.Hegelund@microchip.com>, <UNGLinuxDriver@microchip.com>, "Casper
+ Andersson" <casper.casan@gmail.com>
+CC: <netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	"Haoxiang Li" <haoxiang_li2024@163.com>
+X-Mailer: b4 0.14.3
 
-On 12/3/26 2:51 PM, Aaron Conole wrote:
-> We will use our ovn.org addresses for future review and discussion.
-> 
-> Signed-off-by: Aaron Conole <aconole@redhat.com>
-> ---
->  .mailmap    | 2 ++
->  MAINTAINERS | 4 ++--
->  2 files changed, 4 insertions(+), 2 deletions(-)
-Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
+sparx5_port_bridge_leave() clears hw_bridge_dev when the last port
+leaves the bridge. The bridge deletes the permanent MDB entries of a
+port only after the port has left it, in br_multicast_del_port(), and
+the deletes reach the driver from the switchdev deferred work.
+
+Before this patch, sparx5_handle_port_mdb_del() then calls
+br_vlan_enabled() on the NULL hw_bridge_dev, so deleting a bridge with a
+permanent MDB entry on one of its ports crashes the kernel:
+
+ Unable to handle kernel NULL pointer dereference at virtual address 0000000000000c10
+ Workqueue: events switchdev_deferred_process_work
+ pc : br_vlan_enabled+0x0/0xc
+
+Remove all MDB entries when the last port leaves the bridge, before
+hw_bridge_dev is cleared, and ignore MDB adds and deletes while no
+bridge is offloaded. Disable the CPU copy of a host group before its
+PGID is freed, as sparx5_pgid_alloc_mcast() does not reset it for the
+next group.
+
+The flush also removes the host groups, which the bridge keeps. Have the
+bridge replay its MDB when a port joins, so they are offloaded again,
+and ignore replayed objects of other ports. Flush again if the first
+port fails to join, as the bridge does not undo a partial replay. As
+the replay calls the blocking notifier block directly, set it up before
+a port can join.
+
+Found by an internal test. Reproduced on a lan9698 EV board by deleting
+a bridge with a permanent group on a single port:
+
+  ip link add br0 type bridge
+  ip link set <port> master br0
+  ip link set br0 up
+  ip link set <port> up
+  bridge mdb add dev br0 port <port> grp 239.1.1.1 permanent
+  ip link del br0
+
+Fixes: 3bacfccdcb2d ("net: sparx5: Add mdb handlers")
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+---
+This is fine to take through net-next instead, if preferred.
+
+It conflicts with the sparx5 router legs in net-next ("net: sparx5:
+keep router legs in sync with the bridge"). The resolution in
+sparx5_port_bridge_leave() keeps both flushes:
+
+	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
+		/* L3 offload has no datapath left on this bridge. */
+		sparx5_rr_bridge_legs_flush(sparx5, bridge);
+		sparx5_mdb_flush(sparx5);
+		sparx5->hw_bridge_dev = NULL;
+	}
+---
+Changes in v3:
+- Set up the blocking notifier block before the netdevice notifier is
+  registered, so a port that joins the bridge during probe does not
+  replay to a NULL notifier_call.
+- Rebase on net.
+- Note the conflict with the sparx5 router legs in net-next, and how to
+  resolve it.
+- Link to v2: https://lore.kernel.org/r/20261201-sparx5-mdb-bridge-leave-v2-1-127cacfcba6d@microchip.com
+
+Changes in v2:
+- Replay the MDB when a port joins the bridge, so host groups are
+  offloaded again when a port rejoins the bridge.
+- Link to v1: https://lore.kernel.org/r/20261123-sparx5-mdb-bridge-leave-v1-1-40b50d7b7a1c@microchip.com
+---
+ .../ethernet/microchip/sparx5/sparx5_switchdev.c   | 53 ++++++++++++++++++----
+ 1 file changed, 43 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+index dac4dd833127a..5bd5d3474e54a 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+@@ -172,6 +172,30 @@ static int sparx5_port_attr_set(struct net_device *dev, const void *ctx,
+ 	return 0;
+ }
+ 
++static void sparx5_cpu_copy_ena(struct sparx5 *spx5, u16 pgid, bool enable)
++{
++	spx5_rmw(ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA_SET(enable),
++		 ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA, spx5,
++		 ANA_AC_PGID_MISC_CFG(pgid));
++}
++
++static void sparx5_mdb_flush(struct sparx5 *sparx5)
++{
++	struct sparx5_mdb_entry *entry, *tmp;
++
++	mutex_lock(&sparx5->mdb_lock);
++	list_for_each_entry_safe(entry, tmp, &sparx5->mdb_entries, list) {
++		if (entry->cpu_copy)
++			sparx5_cpu_copy_ena(sparx5, entry->pgid_idx, false);
++		sparx5_pgid_clear(sparx5, entry->pgid_idx);
++		sparx5_mact_forget(sparx5, entry->addr, entry->vid);
++		list_del(&entry->list);
++		sparx5_pgid_free(sparx5, entry->pgid_idx);
++		kfree(entry);
++	}
++	mutex_unlock(&sparx5->mdb_lock);
++}
++
+ static int sparx5_port_bridge_join(struct sparx5_port *port,
+ 				   struct net_device *bridge,
+ 				   struct netlink_ext_ack *extack)
+@@ -193,7 +217,8 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
+ 
+ 	set_bit(port->portno, sparx5->bridge_mask);
+ 
+-	err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
++	err = switchdev_bridge_port_offload(ndev, ndev, port, NULL,
++					    &sparx5->switchdev_blocking_nb,
+ 					    false, extack);
+ 	if (err)
+ 		goto err_switchdev_offload;
+@@ -215,6 +240,10 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
+ 
+ err_switchdev_offload:
+ 	clear_bit(port->portno, sparx5->bridge_mask);
++	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
++		sparx5_mdb_flush(sparx5);
++		sparx5->hw_bridge_dev = NULL;
++	}
+ 	return err;
+ }
+ 
+@@ -227,8 +256,10 @@ static void sparx5_port_bridge_leave(struct sparx5_port *port,
+ 	switchdev_bridge_port_unoffload(port->ndev, NULL, NULL, NULL);
+ 
+ 	clear_bit(port->portno, sparx5->bridge_mask);
+-	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS))
++	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
++		sparx5_mdb_flush(sparx5);
+ 		sparx5->hw_bridge_dev = NULL;
++	}
+ 
+ 	/* Clear bridge vlan settings before updating the port settings */
+ 	port->vlan_aware = 0;
+@@ -528,13 +559,6 @@ static struct sparx5_mdb_entry *sparx5_mdb_get_entry(struct sparx5 *sparx5,
+ 	return found;
+ }
+ 
+-static void sparx5_cpu_copy_ena(struct sparx5 *spx5, u16 pgid, bool enable)
+-{
+-	spx5_rmw(ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA_SET(enable),
+-		 ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA, spx5,
+-		 ANA_AC_PGID_MISC_CFG(pgid));
+-}
+-
+ static int sparx5_handle_port_mdb_add(struct net_device *dev,
+ 				      struct notifier_block *nb,
+ 				      const struct switchdev_obj_port_mdb *v)
+@@ -549,6 +573,9 @@ static int sparx5_handle_port_mdb_add(struct net_device *dev,
+ 	if (!sparx5_netdevice_check(dev))
+ 		return -EOPNOTSUPP;
+ 
++	if (!spx5->hw_bridge_dev)
++		return 0;
++
+ 	is_host = netif_is_bridge_master(v->obj.orig_dev);
+ 
+ 	/* When VLAN unaware the vlan value is not parsed and we receive vid 0.
+@@ -605,6 +632,9 @@ static int sparx5_handle_port_mdb_del(struct net_device *dev,
+ 	if (!sparx5_netdevice_check(dev))
+ 		return -EOPNOTSUPP;
+ 
++	if (!spx5->hw_bridge_dev)
++		return 0;
++
+ 	is_host = netif_is_bridge_master(v->obj.orig_dev);
+ 
+ 	if (!br_vlan_enabled(spx5->hw_bridge_dev))
+@@ -647,6 +677,9 @@ static int sparx5_handle_port_obj_add(struct net_device *dev,
+ 	const struct switchdev_obj *obj = info->obj;
+ 	int err;
+ 
++	if (info->info.ctx && info->info.ctx != netdev_priv(dev))
++		return 0;
++
+ 	switch (obj->id) {
+ 	case SWITCHDEV_OBJ_ID_PORT_VLAN:
+ 		err = sparx5_handle_port_vlan_add(dev, nb,
+@@ -748,6 +781,7 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
+ 	int err;
+ 
+ 	s5->netdevice_nb.notifier_call = sparx5_netdevice_event;
++	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
+ 	err = register_netdevice_notifier(&s5->netdevice_nb);
+ 	if (err)
+ 		return err;
+@@ -757,7 +791,6 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
+ 	if (err)
+ 		goto err_switchdev_nb;
+ 
+-	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
+ 	err = register_switchdev_blocking_notifier(&s5->switchdev_blocking_nb);
+ 	if (err)
+ 		goto err_switchdev_blocking_nb;
+
+---
+base-commit: 9d71a9bfd9cb92614d171af1b95b83db6a5d1d25
+change-id: 20261123-sparx5-mdb-bridge-leave-db49b15ac354
+
+Best regards,
+-- 
+Daniel Machon <daniel.machon@microchip.com>
+
