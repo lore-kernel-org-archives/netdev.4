@@ -1,70 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292222;
-	b=3CTozNolWRaPORx+qd2IvCTwU2A7nKRY6QASF02yezC3rl+mnOUozArDGatvca6il+FL
-	 GVR5Vnsv4pXaprgKKptSPLv6pSqlNVYecAZjO41rUnJObjdiSB7BxtOQrjdiBlyUA9DDJ
-	 EVqtYRR9fOF7SOmiFR9VITeC7/c2QiBdE0y2vGJp/Ts4d7CMKSKuWnj833iAsHBrP9QC7
-	 o9GstAmnseeqL9SjgCYwWEX5yNYTiOoAIlKbQYQUu9OdzWWbFkaI8Qrmmls80fl6DGIsC
-	 Dl4uoa3S8bUZ/62oCzZ2/vDD2YJLReiupgoAYWhcmuW/uzGp5bA2dxl1HtPYM8jQ/Bw==
+	t=1796293111;
+	b=4vEuiyrhbzvQN1JPJ1l4Of4ygfs+yUGEaBm7bbWjRe3cfrWie3L5+g60lL9ae4ggQA0E
+	 SwXyQNXNJEwpg/grLUV7DIfCEuiwLdHNqTN+Vz2gcoeTmW+3Q58R6Ek/OiDadppmoO65e
+	 fErGsBd6IwRdF9ykyfl+UFADJo17oOawAHvLgliba1NAw0U3MA/PlqmJY5n83ChW+r4wL
+	 smPxSNlbSHGHMKK9V4HmyPVG04tgmW88MXWZFprr6aNvFk2fUDwaU9LXt4bPuMGPHQE1v
+	 K0GkJo/Y74OUWjlpXZvYChzO9QWhPGN0x75mX+kdwt7McIeew38vKxUIQMJ30s1PLTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292222;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=soWB+TVsRUbyAQiUfBcxHKcvnwwhO/UGyzSjGEdux+Y=;
-	b=nYiti65O7eHQUYywr0xunV7/Lc8OHl+qa6AO8n2FIjzGsmhm2GFkeAIk0OdlX8OJp3Vz
-	 EIDdwAoXh4IWgteLAjOk3MyDFBvKy9+5G6N2vXoBxyW1lSrEReDFZh+O12z/D4StsWGil
-	 mVlipiGUaOy7WK3t8gxpB3d2VkYvv9j8xEeJ1ag8P/GbJtSAkOz88WeXwUzqPtDfeYXZA
-	 uzEbjPa8MsSx0UEO8XC+6tO/zpewnguPS4tKilRquJn+sezMy0YdaBMwlswwNJikX4Yx7
-	 Hq3QoeXZyHgE4T/2PX6///jtFLoKKnU23W3515SXRuWSHpEe6xf4QqfCMpOzFfGFZUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293111;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=YemrX5QAsLSMu2/3Kn4rkbFaRP1DMgwlbCEHn/FtxIo=;
+	b=nJfe0LRNg7J3zM5+msDXLljM57Aa3g99bsg96QkFAM98R6soAIm8zNaa9TB8N6k+LDk1
+	 6o8H853/ijo5Uxy1AiFmV+WmJyVJx4zIxYKe4BFiAfOPhtywp7KawTwO/LI8zubc6O9yG
+	 TljUU3i5Z4wLlNAuHscjkyS8hCdxYTmgWh9hVRyqRWItIzDxD9CG/TOWBozU0P5uy2XCY
+	 +xzPS5rHfRPvaI5j2sv1qIdlHlndCbXkB1IqjZTtOBsxcdHMCx4eehMsnKkmikAwJjQhg
+	 z9OMaGv6m6QkXDNoyevKz6D/fF+I66aCcXOaX2+5hBxGM2dFjFKeljqsLE1PpBms5VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YxcX3A0a;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44AE6606A322;
-	Thu,  3 Dec 2026 10:03:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44AE6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cQUDqC9i;
+	arc=none smtp.remote-ip=195.10.208.42
+Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5721F606A32C;
+	Thu,  3 Dec 2026 10:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5721F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=YxcX3A0a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=YxcX3A0aDIt4dHJ8Xf/rfWmrLrHcEMvhnQW6Zo3KzVYBEfFsGz6W9m31+LBZf/3O2GfNQWFmAYPhT
-	 fixGF5/gxHr5BuRWuC7Lcm20wvf0f5ejUzaDnMDX1+btEmmfxCqsPSbSOaJ3NxcaKSLP+jfp23UxaK
-	 HRiEFQrstLwgG7lY=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b113e72b3f-76ff1;
-	Thu, 03 Dec 2026 18:03:32 +0800 (CST)
-X-RM-TRANSID:2ee16b113e72b3f-76ff1
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b113e616b9-677be;
-	Thu, 03 Dec 2026 18:03:32 +0800 (CST)
-X-RM-TRANSID:2ee56b113e616b9-677be
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=cQUDqC9i
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jg9Z41hRbz5xFC;
+	Thu, 03 Dec 2026 11:18:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796293100;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YemrX5QAsLSMu2/3Kn4rkbFaRP1DMgwlbCEHn/FtxIo=;
+	b=cQUDqC9i78w4538NJwIqgqKCt8piKTqqLqNbitZUWV80UF/D+Fy/HVDX4TNKWcHkM04/84
+	iIkTCmxqtabVw9Fth7v9uqFvPUnOSQOau/R9CRAJgNhT+UHC9cxYhM2xftrNPah3XmZCN2
+	V6bNqb5vNl1Fz303QFnwCDb8fAYf/HfA38S2d5+OXRAIJGee7ftDZF62l3y3X2LXdohzD+
+	w80+8Nr18fIamqaMh7BCpgZiEWGZ6ZxeAmOSF3YjCgULe4u2qc7mN0F6QcoQRNKtfOcm8F
+	Jo7YWMG7cWbg8PxledaFnmzGxGzCrbpW0jvGRyq1RwgvWh1ZJzpqAOt1jF7K2A==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: nicolas.dichtel@6wind.com
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
+	Shuah Khan <shuah@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] fou: unclone skb before changing the outer header on receive
-Date: Thu,  3 Dec 2026 02:03:11 -0800
-Message-ID: <20261203100311.50445-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+Subject: Re: [PATCH ipsec v3 1/2] xfrm: advance the route generation when policies are removed
+Date: Thu,  3 Dec 2026 11:18:16 +0100
+Message-ID: <20261203101817.198835-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <273c02a9-4801-48f3-9341-2b115629d6a1@6wind.com>
+References: <cover.1796200887.git.ralf@mandelbit.com> <c8dd9a89e7a293b30f69b12a8b8888e7bb47c241.1796200887.git.ralf@mandelbit.com> <273c02a9-4801-48f3-9341-2b115629d6a1@6wind.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -74,63 +85,59 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jg9Z41hRbz5xFC
 
-fou_recv_pull() and gue_udp_recv() shrink the outer IPv4 tot_len or IPv6
-payload_len in place. If the skb is a clone (e.g. AF_PACKET or tc mirred
-holds a copy), that copy sees a wrong outer length.
+On Thu, 03 Dec 2026 10:31:34 +0100, Nicolas Dichtel <nicolas.dichtel@6wind.com> wrote:
+> Le 02/12/2026 à 09:52, Ralf Lici a écrit :> Only xfrm_policy_insert and
+> xfrm_set_default advance the IPv4 and IPv6
+> > route generations. Deleting, flushing or expiring a policy does not, so
+> > a route that a socket cached while an allow policy without templates
+> > matched its flow keeps validating after that policy is removed, and the
+> > socket keeps sending in plaintext although a policy requiring IPsec now
+> > matches. xfrm_policy_insert also advances the generation before
+> > unlinking the policy that the new one replaces, which can still be
+> > matched until then, since the new policy can be linked behind it.
+> > 
+> > Advance the generation once a policy is unlinked by a delete, once after
+> > all policies are unlinked by a flush, and after the replaced policy is
+> > unlinked by an insert. xfrm_policy_delete also runs from the policy
+> > timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
+> > run once for each expiring policy, so leave it to a work item, which
+> > coalesces the expiries into one walk in process context. The IPv4 bump
+> > is a plain atomic_inc, so order the unlink before it. Socket policies
+> > only apply to their own socket and are left out.
+> > 
+> > Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
+> > Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+>
+> [snip]
+>
+> > @@ -2365,6 +2387,16 @@ int xfrm_policy_delete(struct xfrm_policy *pol, int dir)
+> >  
+> >  	spin_lock_bh(&net->xfrm.xfrm_policy_lock);
+> >  	pol = __xfrm_policy_unlink(pol, dir);
+> > +	/* The policy timer calls this in softirq context, so leave the IPv6
+> > +	 * FIB walk to process context, once for all the policies that expire
+> > +	 * together. Socket policies only apply to their own socket.
+> > +	 */
+> > +	if (pol && dir < XFRM_POLICY_MAX) {
+> > +		if (pol->family == AF_INET)
+> > +			xfrm_policy_bump_rt_genid(net, AF_INET);
+> > +		else
+> > +			schedule_work(&net->xfrm.policy_genid_ipv6_work);
+> > +	}
+> With this, an IPv6 socket can still send in plaintext after the policy is
+> removed, until the work runs. This also applies to a hard XFRM_MSG_POLEXPIRE,
+> which goes through xfrm_policy_delete() too. The window is probably short, and
+> the selftest tolerates it, but given the nature of the bug, I think the commit
+> log should mention it.
+>
 
-Call skb_unclone() first, as xfrm{4,6}_udp_encap_rcv() do, and reload
-guehdr afterwards in gue_udp_recv().
+Right, I'll mention it in v4, together with the hard XFRM_MSG_POLEXPIRE
+case. Thanks for the review!
 
-Found by code review. Tested in a KVM guest with FOU and GUE over IPv4
-and IPv6 while an AF_PACKET socket holds the received frames: the outer
-length it reads is no longer modified.
-
-Fixes: 23461551c006 ("fou: Support for foo-over-udp RX path")
-Fixes: 37dd0247797b ("gue: Receive side for Generic UDP Encapsulation")
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
-The issue was found with the help of an AI coding assistant.
-
-Zero length fields (BIG TCP, jumbograms) still wrap in the subtraction.
-Nothing reads the outer length afterwards, so I left that for a separate
-change.
-
- net/ipv4/fou_core.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/net/ipv4/fou_core.c b/net/ipv4/fou_core.c
-index bff4dc488de..19d8714aac3 100644
---- a/net/ipv4/fou_core.c
-+++ b/net/ipv4/fou_core.c
-@@ -55,6 +55,9 @@ static inline struct fou *fou_from_sock(struct sock *sk)
- 
- static int fou_recv_pull(struct sk_buff *skb, struct fou *fou, size_t len)
- {
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		return -ENOMEM;
-+
- 	/* Remove 'len' bytes from the packet (UDP header and
- 	 * FOU header if present).
- 	 */
-@@ -177,6 +180,12 @@ static int gue_udp_recv(struct sock *sk, struct sk_buff *skb)
- 	if (validate_gue_flags(guehdr, optlen))
- 		goto drop;
- 
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		goto drop;
-+
-+	/* guehdr may change after unclone */
-+	guehdr = (struct guehdr *)&udp_hdr(skb)[1];
-+
- 	hdrlen = sizeof(struct guehdr) + optlen;
- 
- 	if (fou->family == AF_INET)
-
-base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
 -- 
-2.43.0
-
-
-
+Ralf Lici
+Mandelbit Srl
