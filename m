@@ -1,62 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325434;
-	b=vEQNrNo0aofbZmlzLWq+ezyAub9GYCGGh2/Fs45V/bhCMjiVWBtgwiJHDv4thne3agP6
-	 FwCjkaOGaDNlnYQt53hJbvCeKpibiiYXJ0CnFcvOpRp0rC9IavrWe579vFXNB4Y55M7KS
-	 p9DpKAzlbuW9leNk1awu8ce8o8Xao357QUzx1O9esQ3FlTROynd+9TLkPdKVVa9kXAEJ5
-	 Yed3j5UIZHsGhQcgVTzilpUmNYXgiVH9W0jIpPlc0B17cfRN/lwCtp82oKvqGkvItIDWc
-	 SnIp8+nfEEXw8qyocTwj6khRe8Gbh1ZUPLqAG2307DbD459rCY37wqFqfk/4am8It2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325434;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ln6BxW9evuO2JMccIo+SnR7Q3E/zAUnr0HPWQlZ2XlQ=;
-	b=iqk+vgC6V7w5VpJy6A5/5DVgJ5KfU6OeTqWpkIWDCGzPcN/cl564FVSpnyC70YJ2qE30
-	 +TRuvH7ziMVvoTF3gdhxkw6d+aVJlRNQGpXTCdmDvtlpz3JVLUF4b3qSkyS0wGmm6Vc+q
-	 chByVY9VIzbQX0f7KNA4KoINxOaOxoW8Q/oeJixFTj/H5eIDYmrA9xtqJqXMxkbDU68nl
-	 DVUtL6TG+bVw7AGr58YBI/Vipnuc7SdTmzvvkfD/1ardOBOkcOzssVyLg7Z9PAdFmoZ0F
-	 5jszBkvs1hcepxphult3yeEpHqvdP++CDhIHyoTelcURSnQL2TIQT5318WQYaOiKf5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mri19GcP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796325750;
+	b=LroFc7D3+n9WfnoiTFrjAXfHM/Zz4vWCR7N0WhXgfVaVwQOuJhtQa2uq72+aBeGXiTsW
+	 w6TKxa8UmH9UNOfYQWxfBYqRYFFwt2dk42S2raTuj6OhzH/MbBCfLrtAW1NoXpEBdZ3Na
+	 JNdUTv6ObVsQGrMvaIGd76MtCpgv7yPS3A4Xfrcv8bRjhLzU5w8YJF5BTN0heacNaQMe0
+	 HFJYQJq8NX8eDp1ruQVGkFE93VTwqGmV6WVGwGG9D/BUgy+Qs2yVkHcXAJ64qspIdoMiJ
+	 mP8E22MUV9lFNpn9hA683S9GhNNuNgYN7/1WMW+Dc5FGZ9p9EZwatrNACeQUT3S9sHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325750;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=wcPcwmSxIeybL/9Auva2ojZwNUYCtkjqB7g9QpoXT9Y=;
+	b=TVopGOrSjC399tmODEkTtjmWUSyEwvQXcL3Ap1EF7Cx3GLQ99CArLPNaOr8tMEEWtIrx
+	 AGE5/VDwp7a69oCX1RYMUzHEwxCbGxOmr6eCK+lX2sZIshOkGs7w7VB2RQdHG7bXLIflz
+	 I8AA4+QjRjrQ/VTeCyl40iSxZl/TWU9NjklMrlXkB7Jbm9MoOSGbcQ1yyKabJc+0JUf3A
+	 QVPcQZHgph31TRzQoLiw3ecAd8UV8IAGNujO5lvWQaUrgp1EtBons+ZczRRWUug1EFqgj
+	 RnKqZYVaLgqMAdb7ZNxBK6PnSqGc7cUZNrzY1jsHjj7CpyZ76b5ZBB5XZzYgtC2mPHg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i8oCEE0k;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VA7ERDkI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D326606A68C;
-	Thu,  3 Dec 2026 19:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43DBC606A699
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 19:22:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43DBC606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mri19GcP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2559C1F00935;
-	Thu,  3 Dec 2026 19:17:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325434;
-	bh=Ln6BxW9evuO2JMccIo+SnR7Q3E/zAUnr0HPWQlZ2XlQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mri19GcPru/hQMxTcxS0W3HLu4vqz+syzXfNbLiOnnng6yTVN/MEyZyXcf1t0FBxq
-	 P/RGonkn81mcH/tt/eTiDyWSipu17ujSTDCDaaZMPSfpDVTJkbbM9dpoU3YcP4rcmG
-	 RrfviFzDZLMZtRMtVrHG50jIg+SV/MJbUO3TDrF+YQDR7JH/bAWyQ/8d/m2eyAYK0d
-	 yuGIas1qDTURURrBdYoIYkO7sg8fkD7slM6JWkHVGQjC5cYKcGq1BTNgVz8U/TMu4X
-	 SeXa2sM+NOlMPHZvgjK3ybeLTp6RKGyjqVXYHaOr9GO8fSnwklz317CeRRWBYFNM/J
-	 D761K9QlxvwMQ==
-Subject: Re: [PATCH net v7 3/4] bnxt_en: stop DMA before releasing rings the
- firmware did not free
-From: netdev-bot+sashiko@kernel.org
-To: joe@dama.to
-Cc: netdev@vger.kernel.org, michael.chan@broadcom.com,
- pavan.chebbi@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- prashant@broadcom.com, selvin.xavier@broadcom.com,
- kalesh-anakkur.purayil@broadcom.com, edumazet@google.com, horms@kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 19:17:12 +0000
-Message-ID: <179632543268.3146.6290940877356562929@kernel.org>
-In-Reply-To: <20261202185628.847699-4-joe@dama.to>
-References: <20261202185628.847699-4-joe@dama.to>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i8oCEE0k;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VA7ERDkI
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3IL53l893376
+	for <netdev@vger.kernel.org>; Thu, 3 Dec 2026 19:22:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	wcPcwmSxIeybL/9Auva2ojZwNUYCtkjqB7g9QpoXT9Y=; b=i8oCEE0ktCwlmEy1
+	GpOr16BDv9Z7p8czV3JNUmoP7UnA85yHmLILQOhyNhTMhFGqxzbvsXhuJsyWrJEL
+	Bv7+CRN5oWKWBufUTAe6UHzw939iRSiEWzPJHRvcl0GQkvdLoO3hsI9zQbSc17EP
+	g5y2bKUg2V/i2rcyHOcrcpbT3UASnojySeerUr/WpNdNeAb7AU/r2jgQ3ON8cR3c
+	1t+/N00e70qmlQPZ+voU2Q/grdsVVVzSHgj69Z942awS4cOED83eHxQ3zE4Vzt9n
+	qAehwLtz0Iw6FXHWse+jQcwvJhGjsF2FNNoi1td1tR3VYPH4nK9l1nA4gBwfQkfU
+	DSVDgg==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb395kc01-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 19:22:28 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94961511b61so13117585a.3
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 11:22:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796325747; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HjFhV5f8KMZGe+mAylDw1jc9ERmM7vJJ0NmHnvrwNKvONQaCYBBKxqxJsC/VV0+Ss5
+         ET7K4d1yDAkbwW2mnr2MQTjUBmYrpAHyESHj0Mu+URk0YPuUxaEx9Oy4vrNS8uSCUrMC
+         haLFIP8DkYm1WGuQ7u/pEq0RaH5VUvPfXidVFriKA3o1LP5fKi/rAkYGbFP3/m38XBjC
+         /oqkkZKisnEsErtQy4+gi3qqDry5sVhMM3NegWqhy2sjvd1xLx5NbkKgNuVCjsxjPqtd
+         2u0dwdhIHPqzaX4EmXKHAJehDaKs5fQxnIt9pTVbSaf7m6ztVfIrmldwh2XIF/sa11iv
+         WMlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wcPcwmSxIeybL/9Auva2ojZwNUYCtkjqB7g9QpoXT9Y=;
+        fh=OT1BRb2KOcu4WSTS5K1Ey7hFZ0mMsFOJ9xufCMDUgbA=;
+        b=CJ/JiRElHi853JgWJefNzufbtFQZecobHYQOql1enSo3zS49WSbIulYfZx7GvgBwjB
+         8BsFnUZulFu+9GEs+L4IQNC/XfTlm1VIOhTYz7TTt7z514sCl1G8NEam/ZB/wEvriSLn
+         ssNWuhvQXLKTngvVqHU5E4e+CzfEFom0kdWoShNq/e0xznVeDRCN9rxZFYlz+Ik/M+TX
+         wH9dApJqehUZPihoV8wgHB4DNFge5y+bHkKYwQsAW+v23ZgBkEoRk/z44doppVYSVCtD
+         Z9RDgnjYeS233lsvOiaocds2eZHFOikXz/iSee+/MhFpc9GS6+575NER/AKWcXrFlvLw
+         hieQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796325747; x=1796930547; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wcPcwmSxIeybL/9Auva2ojZwNUYCtkjqB7g9QpoXT9Y=;
+        b=VA7ERDkIddmAWa1IP8CNiYuQfwnW5u24G0aFSsdCoF4JDZ0J7Nml9y+KAy+Kwx5cgU
+         /WwOF45JvbiNtPA6cFPLvPyq6nL/wg4GWMCgUJkjGn0hovDyJTRauhoPnl6j8+JFTq+2
+         QNNbIV30e7XFZQrgIvP5tmgmSzevroP8gFuF6DIj1HULfACG5GlshaJtcF7UTp+VgwuN
+         ZpJErajZHWZaXiGJVIgz9Oh+0v2Ah7J3/sAMztjX+koBo9Ip+ROHBckLKzHAsDbolXVh
+         54Be4NT1HTkUYKixgez4ixpTuQbonSEBsQTA6kD4I5PSVrCp83DBviFAq2rOsVHxcxr8
+         Wlmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796325747; x=1796930547;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wcPcwmSxIeybL/9Auva2ojZwNUYCtkjqB7g9QpoXT9Y=;
+        b=X1BEiW7pKP220pnHA5TuEkgUR7JMd3wT7bDnMDXGAaqKwQlZM1PxiHJNYkQo5Wqt3Z
+         x/sjPBfRJ2LqL73WLBn7yuWRVNMYKO6eiTv5DSJdNRXaEd+V9zAerMxnj8aIaS2EVID3
+         mctJ2T3igglSaVvDwnXMPuB7To1rZeJbkNg2KmILTCBw9bMkksQQv5nUxb5SlYeqpIvT
+         f8KWVf0KfMuYoJqU/scLSGZ4r6TeYwhYo7+2YkfwzoTspSJvGVKZlJNWUnXNdHyGLuaK
+         qX5c/Bf205nbWliRByaKSXbvuU/rtVi5sXt2Jbz5/dttgppqwInkUNtlRiK9oIv2cdBG
+         ih2Q==
+X-Forwarded-Encrypted: i=1; AL+hErFyr4awnNfOhiOUo8ZNz4D5VswG6nDqskULJz1dqTb8WSdu+xvjYI67bcaC+XDsGp1qhLT+36I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DuzRq+pGmg0GIO8qkJAtIf8N8Uf84+XBm+XSLZO1h5gRvR1jY
+	mDQ8Dofpt5q5RQfDkgz8r84IzIZC63SShaxAEs7onF2vDAiIoyJOZxGsip0y6vkqdfdj4xkmLBO
+	N/3jPCJJ7hpmUw9fBfkrJowPUeciwc9pCcD1w4zhbTUBR2K6ucrM/ItXRCivYlx4GJuyxofb+Hv
+	pUw0vlEoPg1yjAVIQgEO3OqeaM4kurIjZ3jw==
+X-Gm-Gg: AZFdTZdAuIiVfZrqPNd2VmTxN1bL+B5PUmm1MKrwOhJn2+VXpifirljqzX7flzhrFwG
+	3jBe8r8BBjZ/7oHbPrZNAVjeVRac5yggL2qsRnxREoDfksbs0ihCzRd7nhhAa/z4nkV/QU68Sus
+	J/JprYgqFkd7bHQz3yoAnoObH3NHZFFpaZDXUsvSn1M7FFU4un1yoNIyYrPPh4ns5AX8p74TMha
+	URgNkPgx7Bhf1QeSJxD2xP9YbUl5j/iWcwxxaKpfNG6xB6EKxRKzKShRhV3V0zkQ9WxJz9kuna5
+	UDKT8ygkPumzu1g5YtY2zGGz2kY=
+X-Received: by 2002:a05:620a:2681:b0:949:752d:31e2 with SMTP id af79cd13be357-949bab3e8d1mr7568967085a.82.1796325747355;
+        Thu, 03 Dec 2026 11:22:27 -0800 (PST)
+X-Received: by 2002:a05:620a:2681:b0:949:752d:31e2 with SMTP id
+ af79cd13be357-949bab3e8d1mr7568962385a.82.1796325746876; Thu, 03 Dec 2026
+ 11:22:26 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,244 +129,147 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com> <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
+In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 20:22:16 +0100
+X-Gm-Features: Aa3M54oHn4-dI0UJZQpy_4HYehtCOkregAPKbd_bg-rDZAAr6ezKN2kG1mzS30g
+Message-ID: <CAFEp6-0y_p6uERq-RG0ivxijGyF3ROYs-R-PeRFh0Ry38ifLZA@mail.gmail.com>
+Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
+ supported by the modem
+To: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+        Stephan Gerhold <stephan@gerhold.net>,
+        Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, linux-arm-msm@vger.kernel.org,
+        dmaengine@vger.kernel.org, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=DK8acCNb c=1 sm=1 tr=0 ts=6b11c174 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8 a=StVHgFPQ5YFMKzf-z-8A:9
+ a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA3NyBTYWx0ZWRfXyi0bkNMRTBLF
+ 4vg6c6Ac9Ie5K0aTLcuh4kJcf3s0d5OxKlXmF6mr2HYr5sZfbLQo0OA00ur8Kr96EIAkIrYOPOR
+ 3XY9mbSjuyVp7CIIDZz1fXm2TKlnrKo5q6L0IIPiD8dbX1JEn3hccAMw9loTbaW6ndXNOPNcYLr
+ 29bIVOj2tsSXWzDKge3sryd0A0nnymzcH0Xj5YeStn/ujQ0NxYIgNd7RnQpW+sy5K0wRoRH2YXH
+ y7j38PJD/H3UHqrvpPpW8tltpYjB5AQuNECXIea2hUxysVD7MunZXQYzBIegCsH3aGiaFy2/f/3
+ tO2aRW7PoO+caJXvISG3YDWRe/YbtE8hAng/uhAi5DpBPVY9lJ4nUpmQTe0DFPjow/WzKF9NEAm
+ rt6ZmnJpeir5y23QQSQ8SV71WypEAZJ88sK7If9WqV+t6LeW+NNUIJpnmMGkcgCBx94eV5idz6m
+ +eb83LoQcKEGNcbF5tg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA3NyBTYWx0ZWRfX7rt84HtVxr4a
+ JRQ/TQR3o8M5qgefXwogNpMdBW0tpIxM7RpuGl9/OLRbiYKBDMxkpkGESY16rVXyko4fozwlM+4
+ 2ileZkXr791DCbmkhcxuiyaO8pUwng0=
+X-Proofpoint-ORIG-GUID: NEWhAggVQCr_AYAwc2XF7jSg4Zw_7CfS
+X-Proofpoint-GUID: NEWhAggVQCr_AYAwc2XF7jSg4Zw_7CfS
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 malwarescore=0 impostorscore=0
+ suspectscore=0 adultscore=0 phishscore=0 clxscore=1015 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030077
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi Vishnu,
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] bnxt_en: bnxt_stop_dma() leaves DMA enabled on reset and fatal
-  error paths
-- [Medium] In bnxt_hwrm_ring_free()
-  (drivers/net/ethernet/broadcom/bnxt/bnxt.c), a TX, RX or AGG ring is…
-- [Medium] bnxt_en: unbind/rebind and resume re-enable DMA to unreset FW
-  after stop
-
---
-
-bnxt_en: stop DMA before releasing rings the firmware did not free
-
-This commit makes bnxt_hwrm_ring_free() count the TX, RX and AGG rings
-whose HWRM_RING_FREE got no response (-EBUSY) and return an error in that
-case. The close, half-close and bnxt_init_chip() error paths then call
-bnxt_stop_dma(), which clears bus mastering before the ring memory is
-released.
-
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> index c3777e85a6d98..c1c58f5c930a0 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -7775,21 +7775,31 @@ static void bnxt_clear_one_cp_ring(struct bnxt *bp, struct bnxt_cp_ring_info *cp
->  			memset(cpr->cp_desc_ring[i], 0, size);
->  }
->  
-> -static void bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
-> +static int bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
->  {
-> +	int stuck = 0;
->  	u32 type;
->  	int i;
->  
->  	if (!bp->bnapi)
-> -		return;
-> +		return 0;
->  
-> +	/* -EBUSY means the firmware never answered, so it may still own
-> +	 * the ring.
-> +	 */
->  	for (i = 0; i < bp->tx_nr_rings; i++)
-> -		bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i], close_path);
-> +		if (bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i],
-> +					   close_path) == -EBUSY)
-> +			stuck++;
->  
->  	bnxt_cancel_dim(bp);
->  	for (i = 0; i < bp->rx_nr_rings; i++) {
-> -		bnxt_hwrm_rx_ring_free(bp, &bp->rx_ring[i], close_path);
-> -		bnxt_hwrm_rx_agg_ring_free(bp, &bp->rx_ring[i], close_path);
-> +		struct bnxt_rx_ring_info *rxr = &bp->rx_ring[i];
-> +
-> +		if (bnxt_hwrm_rx_ring_free(bp, rxr, close_path) == -EBUSY)
-> +			stuck++;
-> +		if (bnxt_hwrm_rx_agg_ring_free(bp, rxr, close_path) == -EBUSY)
-> +			stuck++;
-
-[Severity: High]
-The comment here says a firmware reset resets the device and the fatal
-error path already disables it. Are there cases where neither happens
-after this early return? I can see three.
-
-The first is a non-fatal firmware reset. bnxt_fw_reset_close() only
-calls bnxt_fw_fatal_close() when BNXT_STATE_FW_FATAL_COND is set.
-Otherwise it calls __bnxt_close_nic(bp, true, false) with bus mastering
-still enabled. If a RING_FREE times out there, bnxt_stop_dma() returns
-because BNXT_STATE_IN_FW_RESET is set. bnxt_free_skbs() and
-bnxt_free_mem() then release the rings while the device can still DMA.
-Bus mastering is not cleared until pci_disable_device(), which only
-runs after bnxt_vf_reps_free(), bnxt_clear_int_mode() and a blocking
-bnxt_hwrm_func_drv_unrgtr().
-
-The second is a firmware reset that gets aborted. With active VFs,
-bnxt_fw_reset() sets BNXT_STATE_IN_FW_RESET and moves to
-BNXT_FW_RESET_STATE_POLL_VF while the device is still open. If
-bnxt_close_nic() runs in that window (ndo_stop, or bnxt_reset_task()
-after a TX timeout), it sets BNXT_STATE_ABORT_ERR and calls
-__bnxt_close_nic(). A -EBUSY ring free then skips pci_clear_master().
-bnxt_fw_reset_task() sees BNXT_STATE_ABORT_ERR and gives up without
-calling bnxt_fw_reset_close() or resetting anything.
-
-The same happens when bnxt_init_chip() fails during
-BNXT_FW_RESET_STATE_OPENING. By then the reset task has already called
-pci_set_master() again, and the failure ends in bnxt_fw_reset_abort()
-with bus mastering left on.
-
-The third is BNXT_STATE_FW_FATAL_COND getting set while
-bnxt_hwrm_ring_free() is running, for example from
-bnxt_async_event_process() or bnxt_fw_exception(). __hwrm_send() then
-abandons the in-flight HWRM_RING_FREE with -EBUSY, so this path is
-taken. But __bnxt_close_nic() has already cleared BNXT_STATE_OPEN, and
-it is also clear in bnxt_half_close_nic() and the bnxt_init_chip()
-error path. bnxt_sp_task(), bnxt_force_fw_reset() and bnxt_fw_reset()
-all return early when BNXT_STATE_OPEN is clear. As a result
-bnxt_fw_fatal_close() is never called, and nothing clears bus mastering
-before the ring memory is freed.
-
-I see the cover notes list this early return as out of scope. Still,
-these are the same -EBUSY condition the patch is fixing, and they end
-in the same DMA into freed memory. pci_clear_master() is cheap. When a
-reset does go ahead, the reset task calls pci_set_master() again in
-BNXT_FW_RESET_STATE_ENABLE_DEV.
-
-Would it work to clear bus mastering unconditionally here, and only
-skip the "must be rebound" message when a reset is expected to bring
-the device back? Or is there a reason clearing it in the middle of a
-reset is harmful?
-
-[Severity: Medium]
-The log message tells the administrator to rebind the driver to
-recover, but does the unbind/rebind cycle actually leave the device in
-a safe state?
-
-After bnxt_stop_dma() the firmware has not been reset and may still
-hold the DMA addresses of the stuck TX/RX/AGG rings. On unbind,
-bnxt_remove_one() calls bnxt_hwrm_func_drv_unrgtr(). That call cannot
-complete once bus mastering is off, because the HWRM response is DMA'd
-into host memory. The next patch in the series also makes __hwrm_send()
-refuse it up front through BNXT_NO_FW_ACCESS(). The return value is
-ignored, and bnxt_remove_one() goes on through bnxt_cleanup_pci() to
-bnxt_free_ctx_mem(bp, true). That releases the backing-store context
-memory, which the firmware also still references.
-
-bnxt_shutdown() handles the same failure by falling back to pcie_flr()
-when bnxt_hwrm_func_drv_unrgtr() fails. Nothing on the remove side
-resets the function.
-
-On rebind, bnxt_init_one() -> bnxt_init_board() calls pci_set_master()
-before bnxt_fw_init_one_p1() reaches bnxt_hwrm_func_reset(). During
-bnxt_hwrm_ver_get() and the other early HWRM calls, an unreset function
-therefore has bus mastering back. The ring and backing-store pages it
-was given have been freed and possibly reused by then. Isn't that the
-same IO_PAGE_FAULT or memory corruption this patch is trying to
-prevent, just moved to the recovery step?
-
-bnxt_resume() has a similar shape. It calls pci_set_master() before
-bnxt_hwrm_ver_get() and bnxt_hwrm_func_reset(), and returns with bus
-mastering enabled if either of them fails.
-
-I see the cover notes defer the pci_set_master() callers and the probe
-ordering. But rebinding is the recovery this patch documents. Should
-bnxt_remove_one() at least do a pcie_flr(), as bnxt_shutdown() does,
-when DMA was stopped or the unregister fails? That would quiesce the
-function before its memory is freed and before the next probe turns
-bus mastering back on.
-
-[Severity: Medium]
-What happens when HWRM_RING_FREE is never sent to the firmware at all?
-
-hwrm_ring_free_send_msg() passes through errors that occur before the
-request reaches the firmware:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt.c:hwrm_ring_free_send_msg() {
-    ...
-	rc = hwrm_req_init(bp, req, HWRM_RING_FREE);
-	if (rc)
-		goto exit;
-    ...
-exit:
-	if (rc || error_code) {
-		...
-		if (rc)
-			return rc;
-    ...
-}
-
-__hwrm_req_init() can return -ENOMEM when its DMA pool allocation fails:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_req_init() {
-    ...
-	req_addr = dma_pool_alloc(bp->hwrm_dma_pool, GFP_KERNEL | __GFP_ZERO,
-				  &dma_handle);
-	if (!req_addr)
-		return -ENOMEM;
-    ...
-}
-
-__hwrm_send() can also return -ENOMEM before it writes the request to BAR0
-and rings the doorbell:
-
-drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c:__hwrm_send() {
-    ...
-	token = __hwrm_acquire_token(bp, dst);
-	if (!token) {
-		rc = -ENOMEM;
-		goto exit;
-	}
-    ...
-}
-
-In either case the firmware never sees the request, so it definitely still
-owns the ring. Even so, bnxt_hwrm_tx_ring_free(), bnxt_hwrm_rx_ring_free()
-and bnxt_hwrm_rx_agg_ring_free() set ring->fw_ring_id to
-INVALID_HW_RING_ID without checking rc. The -ENOMEM also fails the
-== -EBUSY check, so stuck is not incremented.
-
-bnxt_hwrm_resource_free() then returns 0 and bnxt_stop_dma() is skipped.
-__bnxt_close_nic(), bnxt_half_close_nic() and the bnxt_init_chip() err_out
-path go on to bnxt_free_skbs() and bnxt_free_mem() with bus mastering
-still enabled.
-
-The cover notes say that counting only -EBUSY was confirmed with Broadcom
-on v6. As I understand it, the reasoning is that any other error means the
-firmware handled the request. Does that reasoning cover these cases, where
-the request was never sent?
-
-These are small GFP_KERNEL allocations, so in practice they would mostly
-fail under OOM or fault injection. Even so, should anything other than a
-firmware-reported error (rc == 0 with a non-zero error_code) be treated as
-the firmware possibly still owning the ring?
-
->  	}
->  
->  	/* The completion rings are about to be freed.  After that the
-
-[ ... ]
-
-> @@ -13584,7 +13618,8 @@ static void __bnxt_close_nic(struct bnxt *bp, bool irq_re_init,
->  	if (BNXT_SUPPORTS_MULTI_RSS_CTX(bp))
->  		bnxt_clear_rss_ctxs(bp);
->  	/* Flush rings and disable interrupts */
-> -	bnxt_shutdown_nic(bp, irq_re_init);
-> +	if (bnxt_shutdown_nic(bp, irq_re_init))
-> +		bnxt_stop_dma(bp);
->  
->  	/* TODO CHIMP_FW: Link/PHY related cleanup if (link_re_init) */
+On Thu, Dec 3, 2026 at 5:11=E2=80=AFPM Vishnu Santhosh
+<vishnu.santhosh@oss.qualcomm.com> wrote:
 >
+> Newer modem firmware can use QMAP to carry several data connections over
+> one BAM-DMUX channel, with the rmnet driver handling QMAP on top of the
+> BAM-DMUX network interfaces. The modem only enables QMAP on a channel if
+> bit 1 is set in the signal byte of the OPEN command it receives. The
+> driver always sends 0, so QMAP stays disabled.
+>
+> The modem sets the same bit in its own OPEN command if it supports QMAP.
+> Remember the bit for each channel and set it in the OPEN command sent to
+> the modem. The modem always opens a channel before its network interface
+> is created, so the bit is known by the time ndo_open() sends the OPEN
+> command. Firmware that does not set the bit is not affected.
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202185628.847699-1-joe%40dama.to
+How the user side knows it has to use QMAP/RMNET vs using the
+interface as raw IP.
+
+>
+> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+> ---
+>  drivers/net/wwan/qcom_bam_dmux.c | 12 +++++++++++-
+>  1 file changed, 11 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam=
+_dmux.c
+> index a7d05b1b8b1230d1d54e9a7abcbc16a16681797e..9e82a30b16a68d786cd7523a8=
+d6a8bb52dd9fe89 100644
+> --- a/drivers/net/wwan/qcom_bam_dmux.c
+> +++ b/drivers/net/wwan/qcom_bam_dmux.c
+> @@ -32,6 +32,9 @@
+>  #define BAM_DMUX_HDR_MAGIC             0x33fc
+>  #define BAM_DMUX_LEN_FROM_DMA          0xffff
+>
+> +/* Signal bits in OPEN commands */
+> +#define BAM_DMUX_OPEN_QMAP             BIT(1)
+
+It would be good to make the name reflect the field this bit belongs to.
+Perhaps BAM_DMUX_OPEN_SIG_QMAP
+
+> +
+>  #define BAM_DMUX_AUTOSUSPEND_DELAY     1000
+>  #define BAM_DMUX_REMOTE_TIMEOUT                msecs_to_jiffies(2000)
+>
+> @@ -90,6 +93,7 @@ struct bam_dmux {
+>         struct work_struct tx_wakeup_work;
+>
+>         DECLARE_BITMAP(remote_channels, BAM_DMUX_NUM_CH);
+> +       DECLARE_BITMAP(remote_qmap, BAM_DMUX_NUM_CH);
+>         struct work_struct register_netdev_work;
+>         struct net_device *netdevs[BAM_DMUX_NUM_CH];
+>  };
+> @@ -247,6 +251,8 @@ static int bam_dmux_send_cmd(struct bam_dmux_netdev *=
+bndev, u8 cmd)
+>         hdr->magic =3D BAM_DMUX_HDR_MAGIC;
+>         hdr->cmd =3D cmd;
+>         hdr->ch =3D bndev->ch;
+> +       if (cmd =3D=3D BAM_DMUX_CMD_OPEN && test_bit(bndev->ch, dmux->rem=
+ote_qmap))
+> +               hdr->signal =3D BAM_DMUX_OPEN_QMAP;
+>
+>         skb_dma =3D bam_dmux_tx_queue(dmux, skb);
+>         if (!skb_dma) {
+> @@ -548,13 +554,17 @@ static void bam_dmux_cmd_open(struct bam_dmux *dmux=
+, struct bam_dmux_hdr *hdr)
+>  {
+>         struct net_device *netdev =3D dmux->netdevs[hdr->ch];
+>
+> -       dev_dbg(dmux->dev, "open channel: %u\n", hdr->ch);
+> +       dev_dbg(dmux->dev, "open channel: %u (signal %#x)\n", hdr->ch,
+> +               hdr->signal);
+>
+>         if (__test_and_set_bit(hdr->ch, dmux->remote_channels)) {
+>                 dev_warn(dmux->dev, "Channel already open: %u\n", hdr->ch=
+);
+>                 return;
+>         }
+>
+> +       /* Use QMAP on our side of the channel only if the remote support=
+s it */
+> +       assign_bit(hdr->ch, dmux->remote_qmap, hdr->signal & BAM_DMUX_OPE=
+N_QMAP);
+> +
+>         if (netdev) {
+>                 netif_device_attach(netdev);
+>         } else {
+>
+> --
+> 2.34.1
+>
