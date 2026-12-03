@@ -1,103 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796279881;
-	b=2j2RFBP2LVYVtcGxgjDEXNohPo/XssWTVo9nNCDYEVt5371x5GkEw0dScIxlPnxAQ02L
-	 bIgDRsySGu0yezCfT5Wybb9BdbIdLw58GRqP9HGf16Dek5IR2YP/R1d+OPjlNIUlC7U67
-	 W1RHOgGrA6XHOiYE5XL6lKBdXJLanMtKynQWEqqgqVyDd6CImLdTBwT61QjL2JC9vwoIK
-	 aYSI23PMyLFuJ8D0MSr1rkUKJnyB6lHinOF3yG/rPvBUSsH4quwg5Qtg0rZwzTBfFxQNk
-	 IekPW8SFknIS26R0TEIxkkG+6k0Ap0QTbFhnKWkFvvUw8vzZgqIyvypRHytisEYFGbw==
+	t=1796280017;
+	b=RN6Ge6da1qbzb+NniuQk4ZBWJIvSPP8Y+iGegDfKdYb73BfenVA4a8GSxp3TmOjaxanY
+	 qrJZawaiZ9d/5oYVN4YMhYlUVafhVKgQBCHlz2P7TamNuT7YW8aQKi0orHnIzgV+4jTXO
+	 S7gzpGDCOsHVfhpdBjCOob9A/Rbp+Zd281H0M9NiyNAEg2QYpoNTUiLMLFtxbA6Cz3BSJ
+	 v/hNpvvhSCeJ/SPvRMvPARDipYH/j51TOce7aEAtFN90IUosHTxMeTnwQHTZZb8GXeTUQ
+	 fxqQPUqfEXV6KTOptFTKyuY6KTAktBG92iqS+zDYcekBlEfupaIf3QhFgGcSgxGTrXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280017;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KSKQGVb9w0ZXyIqwItkYuvLd1UGZVr6Xg41nuqvjE6U=;
-	b=2O6e/WYuVKstMHEf45RUPmIfHOHyvWF2XIwWMIYrS4ecRp6B3YLW2PTiCRlnGFy70LYZ
-	 Jf3Y67sNVHo1ScLfgP1DXk9puWBkEo36q5W7wql1uvDWJhDHIOPj56GloXkdr/Ko5amYL
-	 O4mACoG4f3nAY7nLQnvmGP0H6u4vy8Pn3kKp10w/JZeJ9olbPDj3M49in6AWOIOWublwW
-	 PHnJSX1lwoDpD9ClXj4XFqDPc78F4wbo2HHVUTcaQf6WzOyEpmdUow+X/SBqTy0CM8sW9
-	 sxgbzOGC34xUX04TJVZ2ZRPPg3qvg3i0utvCpu0CUwHBMagNOypHi49ejGnp8JOoC4A==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1155wqZUBuDw6/RQaOitGOgFwm9cr6XONOUHNHTqCE8=;
+	b=C6mdxmRtxGluPhAv5aUzLcn/fNIWMN/BkGNcIhWJjOAoxi9+Idtd7I3KLrbSTv5gcLcK
+	 L9Avdmpj12OIvM/Cy20AYHB0WZeQXO3fzwSS9pko69nP/gobtBsMkcJBeRRFT09yJ+w1h
+	 FJDxePPpQXLbVwwYisHxdOri8hnusCo0fbnBd3oo2Xrt+qo0RqQ+FUhZAAHVPK+Spk6dj
+	 UQQT5GsI4nlFWfCyf+JPw9xOKqEycM/57CaqWsvEQJrcZp/zyBcOx6Wd55QyM8aM5YQJR
+	 pASklQdUHTNt8WJ3rkBK32ks/2sGc3IzzMxm3DjhpUTsiDMh0+/GxN16YDBP8T9wvbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zW5gdq1y;
-	arc=none smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J8lV4u/g";
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511CA606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:38:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 511CA606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83C6606A322
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 06:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D83C6606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zW5gdq1y
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67da3d03263so14204925d50.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:38:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J8lV4u/g
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386cf1041cdso15614676eec.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 22:40:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796279880; x=1796884680; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KSKQGVb9w0ZXyIqwItkYuvLd1UGZVr6Xg41nuqvjE6U=;
-        b=zW5gdq1y9/TLYa8XJwhU2wJ1tj4yYrgGUGowfSW9z490E/zezTtvIui0AJpvk1T6Oi
-         wS31vq7S3Jb4E8D33KjtUzJmj5G/I5KhRptEKFnhCighH9XZ85doLRatMlru3DXS5LTV
-         n2Ke9HWH0s690k6kVFm6LIbsd7SEdgltpGGxac9fkFvJbh6Hm8T5GEPg16xux9rdywnE
-         zrPJj0WWRYLDDjxzCIipFPFC/pfQGPq5qfSmsiKm6eQZt+mGLJkzIwSh1w1Jj9xI6m3u
-         gTRznoEnfXSjFoeTpCq6wbMkwScjIXyNnxypmFB/JW7mU/8gcQclXFSkzG57MO+h3jQ1
-         7WCQ==
+        d=gmail.com; s=20260707; t=1796280016; x=1796884816; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1155wqZUBuDw6/RQaOitGOgFwm9cr6XONOUHNHTqCE8=;
+        b=J8lV4u/gpkOgqk2EvwQ7izIaP+Cvg3vC7+MEIZPiliYSSi/21B1PPhzpp3IJLYTpTt
+         S1hpu7DIxZ/ACPjOgOdLnHvWtYQRyr/dvEEwEqQduCgM5jENGUJCSLbpaPNU0Q3krnvU
+         exc/exj8HyKb/T7D578CpXUr3zyuoEd2Oo3VDc70ui1wmqRXdGSxrbOXGLB3+OnYGiro
+         Q9LTKEeo+KoFsX8BXoW3NlAMvtRBrasPoT9mLGW92wQhE5vzs8/03VkRd3sZiL/Ubjtt
+         +ktiM6sKzj/KzsIq/vdCy/eDiT1RkJf1HxgpL9ROflSacdzM5ztdJopEkK3xbO4iFViF
+         EL/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796279880; x=1796884680;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KSKQGVb9w0ZXyIqwItkYuvLd1UGZVr6Xg41nuqvjE6U=;
-        b=P1uAC1LPlKXQ9kbYWncUFOawq/DYOKJFdEFGi5UtNS3FWNK+lycs+rS2bcGK80Z+Iy
-         Jro0orZN5o84dOIypmvdVDUPtYkGp+Mqnj9X6NsQOEkYNZxEsGM8U8yUU0DuhmRnin0W
-         citHWWvi+XDyFFM2qfUTBx7c/JT5i4GdAmGRKI1ZOTbEeOXPBmFS4CHPJCwGjhy/JM3j
-         HteT19iFyhBmfwOUCknm4WezGX5p4ragOT0kPVUXnZM/Y+l6bzFEGDbAA6X9YdidSVTL
-         l1xNXvUpWSCqE64iUE3vCHsOJqQ6ikxaMNgiMjEM+W8IiR66ANqR7gXfINbAxJGxkjAK
-         oy1A==
-X-Gm-Message-State: APuU4Z+zYsX5ac+nr2QQ/h7C0ZuZU/lVX4wPra5OFl5W5ICB1IAzEq9e
-	xpLqxgc9B1zI+1lrdJwriCS5CvfvHzcjznj9IXLfq5VgQLlpfCxl/0Ds
-X-Gm-Gg: AZFdTZfDjebqHgA2MPJxPeKupXOU9iyUCN325/Hp6LjKdqkKezE6hZffFDHavdwaWv3
-	TcIzkXr2cPd1vt71ngS3gpIYyg5TBsDpT73SNOeB0iceWdNqx0cNZLUZYtuoFldMI4FcMf7P/6l
-	MAm9rqjOlmarPqIupxGrYtS+zYAuf2kvaGCMVRFv3bj/CazmEfolFsyI77l0it9qGD/duS+wmRi
-	szRBooLBEPFX6aTRfJXRw+UxbMgvA7Crj4uBhRu9IZCBJgde1Q71GkW5NUz5zL1b5pq0XC7MWbi
-	SbkW0GwmmZfeGDe+0dxl8MZxuVU9G1EbOQseE88GKWLtb27G4F//OS2qlxT6Az9EjcEERi22Y/d
-	3ZrU3DRYZWDzPH5nKheIHpwn1o7/Nn2NSrhZwzAVcQpM5AMOIPRzKoED3m5iw/QHMoARVMQNiJ3
-	5VUgy1h/0qibtDkQZjEUMEMNgg6wAgHiOkeU2dXZdnCxc3C8fsZ73XTKonciGBMwzc54jnnCKfp
-	OtZdsRADV7d8rksxNbfllghbV10+zQbVAcI6ItJxEyuwwpAWYDPrv8lYEkBla/0DTxz/N63aprk
-	CoFdEbJBRiT4eYowrSCuDRmVjFeuFjwAZMhmGYhBQeuERGXJoXjE/7M=
-X-Received: by 2002:a05:690e:bcb:b0:67c:c1d:e5f9 with SMTP id 956f58d0204a3-67df40c17abmr16534483d50.0.1796279879437;
-        Wed, 02 Dec 2026 22:37:59 -0800 (PST)
-Received: from VPN-158-165.vpn.usf.edu ([2607:fe50:0:f802::4046])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67eb40514besm2492793d50.22.2026.12.02.22.37.55
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 22:37:58 -0800 (PST)
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-To: Sabrina Dubroca <sd@queasysnail.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
+        d=1e100.net; s=20260707; t=1796280016; x=1796884816;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1155wqZUBuDw6/RQaOitGOgFwm9cr6XONOUHNHTqCE8=;
+        b=BDTcVI4MrSttyOJKvUXKeSzZpUjvzHvKf2YyWnyKADnx1HH9rLr6Dc16toZZg4cb8n
+         5DF8jhEaRUiEDaB35Rmb39/wsBILJMxG8YOdu+Dk0a76YVlrf72ijRg6+kgStk5nwdb/
+         wMcsy6kLO+tm2M/ICLeSOg/45tJzkxkccc4UuPcpDxH3DSq9GElwsQ06wmdyRm/h9WhU
+         DDahA2k7jgLxJcQW8ualAtOMHSVi0kL8YF4HBNy7CF8ixzTmoO0MOVz/AX2xSaC9bCn7
+         oi+OBPo3vB+HC8Y7znewqW67Ay4/Rg9BoAa9vdmotYgpoXHCKo6xJwxslnKVFelgqYAD
+         BV8Q==
+X-Gm-Message-State: APuU4Z+YQ5oEntAzd+EAAYiqsxnjyaytPDrTgxjyXav26tO5f9vBj/yK
+	VVdzRSKld+lxcjh594RGBT/57UY9zt4MrW+pw+jAQsnAljrKXuaeXdh3V8eZ6g==
+X-Gm-Gg: AZFdTZfehVheZ3s2reX9+4cgtLtFe0HgkSydNZq6Uk5lSenmvrLuxKwgFCLYKeFveGu
+	dO2rmyhjqyUP2JbOVD8+TreWjnNqSZKZ/2bDTW7GyeKG0OkgO8X1Ip72J4hqIGYMyLP9vS+IOHM
+	veblxVzsbtinASIieipVuwn3bj3mH5A7LDR0ktmRRee6rA0sHQELN5iw3BO7THIlmZLAZ5+OADY
+	kV9VGy86NyQJviN5E1hE+cuk5w5Edb6lq/qomeNZE7XLtOMtLcgoHTZot50XsUNt7VHb99USU6f
+	4z9MWndk/3gMTdI+SjyL1Wk9V/nNntkXVANGngZXLTb5/h4wAyKZ712hLKwG1JwSgs0w+pwlptE
+	A1XjudgwVnzrOGlLBy250f8srs31hPitmNMW2hNuxAQpZ6PrBs81pdzaPKcH73PV4Mew4SQAGvy
+	QW8LqVNOPBlKui2gPmRaDzYCRBSSDnK+S9rSzxBVLZtAynIiZ/mvuZWfKubstN3w4q/uXFg87VM
+	Tkx+HJFepOOp+8J5GI31gtzK279QktfqzBlUo3jWJZoIFgNcz2dJFN9cJeKXxZul+naGsQOF/AZ
+	V5Q1BrKv2BY0clKkZlNpLSdLPHEXhK+1SF/plI4+rWS9XFtV/4qTeXnwxz69AigaiA7hcTlrgVk
+	5+4NdbsK0Q6HGsR2bBlEHKqcywk3HPxzI1OXX1TVL1XPBZj3gnnH1GscUGFD8lntMcQ==
+X-Received: by 2002:a05:693c:65d3:b0:387:435c:c225 with SMTP id 5a478bee46e88-387435cc4b1mr997535eec.24.1796280015926;
+        Wed, 02 Dec 2026 22:40:15 -0800 (PST)
+Received: from l ([2603:8002:ea00:6800:96f2:cc7b:ccf:89d0])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm154823913eec.10.2026.12.02.22.40.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 22:40:15 -0800 (PST)
+From: Dave Seddon <dave.seddon.ca@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Dave Seddon <dave.seddon.ca@gmail.com>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	David Ahern <dsahern@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	Kyuwon Cho <kyuwon.cho@skku.edu>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Haseeb Malik <haseebulhaq55@gmail.com>,
-	Paul Blakey <paulb@mellanox.com>,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Yossi Kuperman <yossiku@mellanox.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Subject: [PATCH net 2/2] macsec: drop the conntrack entry of delivered clones to fix a double free
-Date: Thu,  3 Dec 2026 01:37:45 -0500
-Message-ID: <20261203063745.75353-3-juanagusnicco@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203063745.75353-1-juanagusnicco@gmail.com>
-References: <20261203063745.75353-1-juanagusnicco@gmail.com>
+	Odin Ugedal <odin@uged.al>,
+	Jay Vosburgh <jay.vosburgh@canonical.com>
+Subject: [PATCH iproute2 0/5] reject rates, sizes and times that overflow or are NaN
+Date: Wed,  2 Dec 2026 22:40:09 -0800
+Message-ID: <20261203064014.2272012-1-dave.seddon.ca@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -109,73 +100,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When validation is not strict, macsec delivers a clone of a frame that
-has no SecTAG, or a SecTAG with an unknown SCI, to each macsec device on
-the lower device, while the original goes on up the lower device. With
-offload, multicast frames are cloned to the macsec device the same way.
-The clone keeps the original's conntrack entry. If tc act_ct attached
-that entry at the lower device's ingress, it is still unconfirmed, and
-netfilter treats an unconfirmed entry as owned by a single skb:
-nf_ct_ext_add() moves its extension area with krealloc() without any
-locking. When RPS processes the clone on another CPU, the original and
-the clone can do this at the same time, and the old area is freed
-twice:
+get_rate64(), get_time(), get_time64() and get_time_rtt() convert a
+parsed double to an integer with no range check, and the first three
+also accept NaN. get_rate() and get_size64() have a check, but after
+the conversion. Test before converting in each (patches 1, 3 and 4).
 
-  BUG: KASAN: double-free in krealloc_node_align_noprof+0x1c6/0x340
-  Free of addr ff11000010e24e00 by task macsec_untagged/218
+Patch 2 stops get_size() reading the size after get_size64() fails.
+Patch 5 checks rtt and rttvar in ip route, which are scaled after the
+parse.
 
-An unprivileged user can trigger this from a user and network
-namespace, with a macsec device set to "validate disabled": RPS can be
-enabled there for new devices through net.core.rps_default_mask, and an
-nftables "ct expectation" adds an extension on both paths.
+Patches 1, 4 and 5 have a command that shows the problem on current
+main; the one in patch 3 needs a sanitizer build. The read in patch 2
+has no visible effect, as every caller tests the return value; clang's
+static analyzer reports it.
 
-Fix this by dropping the conntrack entry of each clone.
+Every command in the commit messages was run as written on current
+main. A build with -fsanitize=undefined,float-cast-overflow reports
+all six conversions on current main and none with the series applied.
+The seven parsers were also compared with an independent model on
+29094 generated inputs, on x86-64 and on arm64 (qemu-user): with the
+series they agree on every input.
 
-Fixes: b57dc7c13ea9 ("net/sched: Introduce action ct")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
----
-Reproducer: https://github.com/AgusNicco/macvlan-macsec-double-free/blob/main/macsec_untagged_ct_uaf.c
+clang-tidy, the clang static analyzer, cppcheck and gcc -fanalyzer
+report nothing new on the three files changed. With the series, the
+parsers also ran clean under MemorySanitizer and libFuzzer.
 
-Tested on mainline 9437ee8b6 with KASAN, in a 4-CPU guest: the
-reproducer, run as an unprivileged user, gets the report above on 10 of
-10 runs, each within 2000 frames, and none on 10 runs of 100000 frames
-with this patch. The macsec device still receives every clone, which
-now gets its own conntrack entry in prerouting. The reproducer sends
-frames without a SecTAG; the unknown-SCI and offload clones get the
-same one-line change but were not run.
+Dave Seddon (5):
+  lib: get_rate64: reject overflow and NaN
+  lib: get_size: do not copy the size out when get_size64() fails
+  lib: test for overflow before converting a rate or size
+  lib: reject a time that does not fit the result type
+  ip route: reject an rtt or rttvar that overflows when scaled
 
- drivers/net/macsec.c | 3 +++
- 1 file changed, 3 insertions(+)
+ ip/iproute.c     |  6 ++++--
+ lib/utils.c      |  9 +++++++++
+ lib/utils_math.c | 18 +++++++++---------
+ 3 files changed, 22 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/macsec.c b/drivers/net/macsec.c
-index 240ba0ae0..a50266490 100644
---- a/drivers/net/macsec.c
-+++ b/drivers/net/macsec.c
-@@ -1090,6 +1090,7 @@ static enum rx_handler_result handle_not_macsec(struct sk_buff *skb)
- 				if (!nskb)
- 					break;
- 
-+				nf_reset_ct(nskb);
- 				nskb->dev = ndev;
- 				eth_skb_pkt_type(nskb, ndev);
- 
-@@ -1121,6 +1122,7 @@ static enum rx_handler_result handle_not_macsec(struct sk_buff *skb)
- 		if (!nskb)
- 			break;
- 
-+		nf_reset_ct(nskb);
- 		nskb->dev = ndev;
- 
- 		if (__netif_rx(nskb) == NET_RX_SUCCESS) {
-@@ -1364,6 +1366,7 @@ static rx_handler_result_t macsec_handle_frame(struct sk_buff **pskb)
- 		if (!nskb)
- 			break;
- 
-+		nf_reset_ct(nskb);
- 		macsec_reset_skb(nskb, macsec->secy.netdev);
- 
- 		ret = __netif_rx(nskb);
 -- 
-2.43.0
+2.56.0
 
