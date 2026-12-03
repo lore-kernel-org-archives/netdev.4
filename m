@@ -1,55 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307876;
-	b=R5c908wG8WEUzTRMyOYup7Q4SySyHhOfk6D2XbCHAb2KY8JHGH00NkmtCRO3d/l3EbE3
-	 wGrmJg/gBIHKYiN8o8602wja4eMCutUfaqB5qk9+XH0QMRGaV4JmZLjl1bDJUA77FVcTi
-	 STSAY55HtW+iroqsvNLmy8MqdKHfeep3nxHF7wB3APDJmJ3SEJD2QTbvT13MmlamH1uGy
-	 9hapo/y+WNpcCmrp5XkwdVOvPEBJTthGuIo38QAcLjNeo9zSJjNUPTIIiyrlVlu6NwO0C
-	 9pkZFpG0QAjsNqmyjFg2Xj3IhSVX/W8ANKZcI5bkv1GH7CTrBQb2rnKJ9mQvcmxZyiw==
+	t=1796307989;
+	b=1QSeTXwWv2It01kP8FP5o8G+GKXtqz1Hdk33i5mk+T/9lqmOM/E2d9IEn9iaedXeJiEZ
+	 lk60xvPdWNuKfKZn6kV++lNx+74M9MoLtHH1mehGCY8IBm/3KPnZuEyfyBadvcvI0HolP
+	 VjBsosWsDnyrtOHpFQNrAekecTAsRjdMI4GcWFnlSvyhmibxkbA7yO/c4JPJkk86U/Dw9
+	 SqXe2sX7XE1wZPlNZd4aaZky8NS2PGk64LE3KD5Hjfhh6PvKEyUhZkrzBCc8ne1l4zOr8
+	 /CVpEDt6LEUrWY7z03JvQJ9puMCTvGLaE2Fbb1jF2n6WWtoZQgrf0hQadmrC6zZfKUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307876;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6H9hrlwVywM//0V2N35MjatHdx1lnMH5INeX77lNMto=;
-	b=Z+8YpXTT0kFUTScEH7692d84yZPgtzHVqPploK5NqsUTp2iKuwBbrsNDF/ghBXgqcTDs
-	 6ZSoxWNQt0AchugeQusxDvJjrepAj0wxyjT8a3zEBk+ScA3muOyw/LMM+PDDhdcq1HwMP
-	 HfvlYD8KQKsSwYJU0hcSYy1UhbNmLgoMbQbeMDjDtuV0jqfiAqv8aqnI/uThshP7k9K4f
-	 gZu43JAmnvJbH4JhpnJD6djjRX576SwT+aN6Dqxth/F6s6aOjHBoNgeU/oN3jA7cms2vR
-	 c3CDxe3EtbkfLVvUQOzcYNiqW3ZhONUvoXAkQWohVHEScjZzxq6fH1EqGbiQIIoO6Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307989;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=96nMNz4eBPVfhJs76UQC0+J7jgYW1EUN8RqkSBfXYuU=;
+	b=jD58BRu1DDTmfrQ24SXm6fG5tx3REE2nop48+TbmBVCZu1k4MOCBPJexPMeU+p+FG1uw
+	 zLNjar1jjt1HPhFpw4mvu+p1Y/yzQWV14/aW3DQAUcsKEjWTZtBQekMCkVasVnjam3A/S
+	 pFxvJcFhSgP/nkG16h2Xh7byvjJfOUyb+ReI8v6l2/SmAgIVEHlerpzB48W5R7FSJzmlP
+	 Cq+W7vpV72C8h4Z2F4vfpGBEPgvx5YTo3Qe7LtrMRh56rsX0RqvhGmgTSHkWiwXwxzunv
+	 ISr4MMsbz8fIXf9AdOmFFzEFgvh6fbWz5CkpaN9VGFA322upCEOw+j3ZcWFWHoMr1VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBFO7ree;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UrcUM9t7;
+	arc=none smtp.remote-ip=91.218.175.45
+Received: from mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D555606A330
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E7E606A32F
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:26:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E7E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBFO7ree
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC751F00A1A
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 14:24:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307876;
-	bh=6H9hrlwVywM//0V2N35MjatHdx1lnMH5INeX77lNMto=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=kBFO7reei6X79bVCAktu3Fv/2k9bOMHTnlcs7zSd0FE1whnMrJyoXV3D7vfMSa4qw
-	 8dmfnWBFGhr8fLOJnFnvIcDfTbG70sx4AUPxl3nIRbb4GgcjAfKqVdKeuLVQTNGXKS
-	 178RvbTnDe8Mh93QKISBVNSeKHwAFgTxwbR63E4aHVWK2JRHrt7pAMKTG5OvbZ2FpA
-	 vMz2D4DIbWffS99kZ9eZ0F3LcHoZiARZNCmHCEo0vGsIyyIN6WP5y70mGtS+rmxKi+
-	 h8Ikz0cdLeKzA9WxTJvkZT9JctGMF13Xbr1oDhqoW7o7qgfkAhUzffC52pWhTHJhmU
-	 7SwG9FZsAiYvQ==
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c378567fefso707283e87.2
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 06:24:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFTnQLSlENbkjnq0JpnQexNvj9uExE+xoLOqb4t0+GOIEgNUcOxmS0Ziv10liVpMNOa7qEEA4o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9mgMzAieAu//rVVXqAD9OcG4v49AKgwG0Jj6JypsMmvoGQxH1
-	5HQA75Uki/peKERHgpgpUxH8SNsN5BsqiHicQ9K57axCLkIIE7HTjiM2MgpuEioXmdQEH9WaeF5
-	+28PY7vgRprbX8g0xlYxMChO0uzyoOEM=
-X-Received: by 2002:a05:6512:b9a:b0:5c1:acda:6dc3 with SMTP id
- 2adb3069b0e04-5c1bc6f6c92mr13283941e87.3.1796307874805; Thu, 03 Dec 2026
- 06:24:34 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UrcUM9t7
+X-Envelope-To: netdev@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fPq2xnPdH0E7yQqlP8WOy11TG6TE8WLMLPP0+q6c4Ck=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796307986; v=1; x=1796912786;
+ b=UrcUM9t7FnuSXIT+S8NOf1WX3rVDGuCtBuqospQhLdBEaDcqhQ1rLuFvXcVX3gTDssyqM9fC
+ 7pFQKBRhFQbrDy1PHhxsTjZUdo9CxAeLSdaYAGh+GVTDQyqtPyTUHXo4izcMk7b4/Y491wgqu3M
+ 95aVqET/rUg9izV5ietzRRoo=
+X-Envelope-To: netdev@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0d80a69b2cc2e80c;
+	Thu, 03 Dec 2026 14:26:26 +0000
+X-Mizu-Trace-ID: 0d80a69b2cc2e80c
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 14:25:43 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
+	maple-tree@lists.infradead.org
+Subject: Re: [PATCH slab/for-next v2 02/14] lib/maple_tree: specify
+ SLAB_MAY_ACCOUNT for maple_node cache
+Message-ID: <axF70-_7sA3e-82n@fedora>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-2-7c680f02a734@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -59,48 +87,31 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <59c7992d-1c83-4bf1-a2f4-c853d4777190.ref@yahoo.com> <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
-In-Reply-To: <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 15:24:22 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
-X-Gm-Features: Aa3M54rZjjqLuZ0UTNyRFKWePQK3shnRdEM4Ex_bkGF34FncIjKUWXsMmBAIPRw
-Message-ID: <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
-Subject: Re: [PATCH net-next v19 00/15] net: dsa: realtek: rtl8365mb: add
- support for RTL8367S-VB
-To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, davem@davemloft.net, 
-	edumazet@google.com, pabeni@redhat.com, linux@armlinux.org.uk, 
-	luizluca@gmail.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com, 
-	kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com, 
-	contact@c127.dev, o.rempel@pengutronix.de
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-2-7c680f02a734@kernel.org>
 
-Hi Mieczyslaw,
+On Wed, Nov 25, 2026 at 09:37:03PM +0000, Harry Yoo (Meta) wrote:
+> Maple tree users can pass accounted gfp flags down to node allocations
+> (e.g. arm64 KVM's smccc_filter uses GFP_KERNEL_ACCOUNT). Specify
+> SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
+> __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
+> 
+> Path: mtree_insert_range(GFP_KERNEL_ACCOUNT) -> mas_nomem()
+>   -> mas_alloc_nodes() -> kmem_cache_alloc(maple_node_cache)
+> 
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Alice Ryhl <aliceryhl@google.com>
+> Cc: Andrew Ballance <andrewjballance@gmail.com>
+> Cc: maple-tree@lists.infradead.org
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+>  lib/maple_tree.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
-On Thu, Dec 3, 2026 at 3:09=E2=80=AFAM Mieczyslaw Nalewaj <namiltd@yahoo.co=
-m> wrote:
+Looks good to me.
+Reviewed-by: Hao Li <hao.li@linux.dev>
 
-> This series adds support for the RTL8367S-VB (chip ID 0x6642) to the
-> rtl8365mb driver. The chip belongs to a new "family D" that differs from
-> the existing family C in its VLAN and L2 table layouts, speed/RGMII
-> configuration, SerDes (SDS13) and untagged PCP handling.
-
-Notice you now hit the netdev max patch series length of 15 patches,
-the series began with 8.
-
-The AI reviews have this effect. Also on me.
-
-I don't know what can be done about it, maybe (sub)maintainers
-can start merging patches from the front of the series when
-they look correct, but they have many problems with the
-AI patch flow in general now (also me, since I'm also a maintainer.)
-
-Has it been discussed to make DSA it's own tree (like Wireless)
-so Jakub don't have to take in everything? Or is that a bad idea?
-Or nobody wants the job?
-
-Yours,
-Linus Walleij
+-- 
+Thanks,
+Hao
