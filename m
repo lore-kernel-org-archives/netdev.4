@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332283;
-	b=X1n4pqtaW+ON6LZAreSvx6476LbULaW+fIYbLaGx8L8jutpACZQKH2V9gm6F+r7AiVLy
-	 9i+T8zRNZlFCxwsrVmGPdW3OyyTBUKxnEOq9feZS770fwebf0StpAVWoW3JOHfzuolU6J
-	 M83Lq2uAM44SKwkZ3qgYRek10fMLQU5zam3irmZdCD6pXkybSoCJbQjt1mQbjk67vf4KD
-	 Tvs9S/BnhmqwGW77W6eetSB5ov19hmxuI+JenJ3JGAOS+vJqEMHvy/THjDL/qRSaJggGm
-	 ztcMx7P6PERxnMljncJ9jpQDZq2fpGTqjj3PX05h1bXde6PVheoLskJPGsrZm8go7vw==
+	t=1796332589;
+	b=perCjRuiNe3jn7BxDyyBo5CYsGtIN4piJnmui/mU8bDQW/Rf5pi9JwIV7CFWzC23xyvF
+	 a3kHjFdGEKZ8p7y2brulJJwGWVKQSC/uP6TCWTIgP7Yi8YUGm/op1+OcTwJ541I143HWq
+	 Ezb27Fpom5D8uBTQT1uVSUFlv5v1djF+isAYWKJvO7sRbrpXTFROquqrmWvTe9+/Jtabo
+	 j5eKngb6tdr+PohjZ6rwQA6pqEUpPKUn89FkBkmFWPFsoXFTVVzMQktzXe8uXkpqlpC1d
+	 6ofuXbsLmnaRhwD5hUQSOoMwhXH4Y6aQyP4o2XD2IyYE2OZZSXmZ07l5jLvWNh9Ncbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332283;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LwUOdqhqMrhu9MY+nc4+G3r9lRX9hKBverMcG418BZY=;
-	b=JFIVA9w5d83yIpdOTHldFZMVg2u/cLPuo5zffEKUnbI2kHdDUrjN55rhnCXWK7VwUOTX
-	 Ci+6xFLrMeHzPcXYxCcD+ZQl6amaJLFTb0rnHXiph0MohZUrWngo6oox76aZCOdOnysj+
-	 xlkYdRd5w9c9c4lbphZhqgbDqtdFE/516w4/JESibnQm7/CSVAN9+xbB15S/drdXlPzwZ
-	 uirg7JbplCDdlQwh27oCGhs4wZbRWfktfO/76LXwM961PJgxJdeNyEDHPQIsFrDGWl5h/
-	 jiHArrOki+322I1OfiW+xJJth9xUWeDs6Dg3LNrfWuNNFnbB9RuWDnBOy8DzbfGFOEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
+	b=ejHNKelCgTUpqYGBdBqF8bOCoctmBpbux/jTuT24SJc3fsEbSnJPRbFWE3UJ3YfOHoGV
+	 sVSmEFOdTNzsb46VWAoR8pqzunSnGuwVmOA94iaE83OW4bpDx4bMdl+w4CPP1aIxZh3DJ
+	 NIMCahfRFv5UPP1pXC9QnWJcVaG2mjBRguhmypb498dvfSZy8Bg8gKvbMnFkN0GM1Uw8T
+	 y0d01GPcrx6WBmBSDwFdcYd6W002XJAqFARch8LZo44aEun+B5Hsm6sZjIKOl9UGjF3Oq
+	 MDzBaHxdW9E+clvAXvrg2kLIolsxMk/1cdOJoh1okNcUlr6A3EIBDz3BWv6u5wwuzsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsJp87fL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doffa1V0;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A45606A32C;
-	Thu,  3 Dec 2026 21:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34A4606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 21:16:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C34A4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsJp87fL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9281F0092B;
-	Thu,  3 Dec 2026 21:11:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796332282;
-	bh=LwUOdqhqMrhu9MY+nc4+G3r9lRX9hKBverMcG418BZY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NsJp87fL3GfKd8VYSyegSUwhbOiTpKZHNWcl5YjEdLWDn4BgamqJav7aUBsMMGF3j
-	 2coNFSXtk1Ce1DKDOtO/VOPG8X6DRzXqLoATHlaiEF4kkahXGICz85Y8HWa6ff3ZEG
-	 qD+39u33Jy+1OLWyg/hHWzan0x1GO2rv9/gm4MhM0xeVYcBVn7Xg36raKemJl7Kb2w
-	 ZMuplX29dkms3PJnBtSSVY8K5ovuN+gT+3WXs9vhZdaFD1o6B+9H5p9MsXUtuJPfNd
-	 PluKBLsiPD9iOAKjQpZoT6N05/yYwrwIaCzZfsw1nYqqF1BlLNTLFgxWy0LYFUjmvS
-	 rt7ttOcVIxmRw==
-Subject: Re: [PATCH net v2 1/2] ice: fix DPLL registration on boards without
- the SMA clock mux
-From: netdev-bot+sashiko@kernel.org
-To: poros@redhat.com
-Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- arkadiusz.kubalewski@intel.com, alexander.nowlin@intel.com,
- intel-wired-lan@lists.osuosl.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 21:11:21 +0000
-Message-ID: <179633228142.3146.7257777743538378508@kernel.org>
-In-Reply-To: <20261202211046.3007751-2-poros@redhat.com>
-References: <20261202211046.3007751-2-poros@redhat.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doffa1V0
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a440c9e13aso40673f8f.3
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 13:16:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796332587; x=1796937387; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
+        b=doffa1V0qEhozZky5JJCzplPm5Rqwhh6+p4hxAEmxJoFs7u94iiYN/yxyyq8SdjV1+
+         UgohSVDGoTcdzi0k6okYZmR5T7MnDwiv1cxh2+UZnKrLHboFPtUuPyg+eQmHxOkAJk9T
+         NLMxjXAjp7aq4bRJ0+Yov8zLfx3xK7AsVF4k2PSZ1Vz3CMNzfIdCY0E6TnRlcb1Gdybe
+         lBs2GM44hmFtcJF665cWKuyqFORN1fk8VoZtqVCy7Ho1ANyHoPxzG7q78EpAgY7nEAGx
+         wd5KId+VzXLLZe4RlovXg5jBaZHYy0lxIDsi9w2akvFnhmxZkVULBzTbbvqmzQ6LhFKg
+         uSuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796332587; x=1796937387;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sZSOzmYvglqwEIwSCRx/gkw/IALY3brDcrNNa/fm4NU=;
+        b=HbwlTusBXEMglxpgTBjAEHA5n4oCny/OSk2wo+3UQ+f8M6MC3Ii1m3vS1WISN6E6Xs
+         4bZjEXKQJ4TtKRhGJglaz7VSFqt4+9SmC0OYFHNR3PjBsjAK0Xi4LZp+7LEQhOB0cBxT
+         KBLtfTuP2n328jpUV1eLGs/gt7+SC0hafJXXWcuwCWi759rWtQCCUgYujRMcxwOyvHFh
+         8+ZCjft/BLHxcNJhSD2H3bUMWQpNSzJcGl2lVClUJVqUfu4nC3UGi7zG55DfTSY2n2GC
+         d8NmPl+4300ue7g26yP+mK8YGfXu1kbVzhFozD3+6GrkMcT0vJaCh9/RTcP0yeAi56ao
+         VCvg==
+X-Forwarded-Encrypted: i=1; AL+hErEAWSb9uV7MM2nYKzlCgzVee8OxingwcsWCZ3vahDL4/8px9a4YhXNVpPwcXrDCA18RnK+wcB4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+82z0gN5TfclDKaxU/KshIo+KJxKGWwudYAds4QA9o9C3DJ4pn
+	JkAoIfr8QoRVjVPXt4bIGjJ6A762qc3KbQi2vvXUOW9t9aFNKF+uyOwQ
+X-Gm-Gg: AZFdTZetAXQxCJRwspKlOz1l4abPpnBqXHGFYqjHJ/qp0mNFqEpUNd8QrosTto+FPg0
+	e6YQ+Ijn3StIyNFwhdDKqIDC2wMflKRWR7lPXX240ae9h3CpM/d6v28kmdasS5FaiWvwbOZ7wcZ
+	5SQ6mkka70R11oDeqou0rgL0KJsFHF3GBKS2VxVGAjyCnZGowmRnjIg/YbTEnV5PwM3dQ0LTn5T
+	TI+sa+atiShMdgk0ctSI1TZS1o7xt5zaIC28Ysh9so4ntgOd04UL4g3LhA0B4oEryX8kqp5JRZu
+	PAxFHMY3fVyi3p2vvc4SX1AzYCAh1u1e/6bLT+XXXUsvRi9pm/5LqURJSxMNrEcZ9Linsg+CFOr
+	lKx2TBedPceybVO+x7P0i2okfCocvCLrnox8xLlbRqRJLciKK2Nds9o2eTeGWDN/x1Epz/kNhKQ
+	jUEZLThXniuKtbU9i8jVd/AuQnVcDUv5FbpWN8+O2u7EsFXIZbnPg9TRBEdDRQWUqZBiomA9hgJ
+	43o3CMmzkstHbW40E82DlOPXlhhk2VGaFJ9csbv2bPqsTaIOg9dfdE34zoOqEqsJAr8v3zfBmDg
+	8EmSY67UCoQnL841hz9lM6nf6gfZuJovz7sPKKfNOiCn7qoHICkUrEvMOBm/JLwRKljiPoH+5w=
+	=
+X-Received: by 2002:a05:6000:460c:b0:48d:f1b3:7e82 with SMTP id ffacd0b85a97d-4d1dcfd4ebcmr306878f8f.0.1796332587004;
+        Thu, 03 Dec 2026 13:16:27 -0800 (PST)
+Received: from Nuel20.localdomain ([105.112.213.213])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace7csm1302412f8f.14.2026.12.03.13.16.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 13:16:26 -0800 (PST)
+From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+To: linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org
+Cc: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	mchehab@kernel.org,
+	aleksander.lobakin@intel.com,
+	aleksandr.loktionov@intel.com,
+	tudor.ambarus@linaro.org,
+	bvanassche@acm.org,
+	takano32@gmail.com,
+	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+Subject: [PATCH v4] docs: kdoc: fix struct_group_tagged() parsing regression
+Date: Thu,  3 Dec 2026 22:16:16 +0100
+Message-ID: <20261203211616.10272-1-emmaonana18@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -65,153 +106,109 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+kernel-doc reports struct_group_tagged() members as excess because
+the macro transformation rewrites it to an anonymous struct and drops their
+member names.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Keep the tag and member name when transforming struct_group_tagged(). The
+nested members are then recorded as names such as fast.order; accept the
+existing unqualified @order documentation tag during validation.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Add a regression test based on struct page_pool_params.
 
-- [Medium] The fix uses ICE_F_SMA_CTRL as proof that the PCA9575 SMA/U.FL
-  expander exists, but that flag and the expander lookup come from…
-- [Low] The patch hides the U.FL wrapper pins on boards without the clock
-  mux (`pin->hidden = !ice_is_feature_supported(pf, ICE_F_SMA_CTRL)` in…
+Reported-by: Randy Dunlap <rdunlap@infradead.org>
+Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
+Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
+Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+---
+v4:
+  - Rebase onto docs-next; drop the Assisted-by tag.
+v3: https://lore.kernel.org/all/20261129114700.12614-1-emmaonana18@gmail.com/
+  - Previous posting.
+ tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
+ tools/lib/python/kdoc/xforms_lists.py |  2 +-
+ tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
+ 3 files changed, 41 insertions(+), 2 deletions(-)
 
---
-
-ice: fix DPLL registration on boards without the SMA clock mux
-
-This commit keys the software controlled SMA/U.FL pins on ICE_F_SMA_CTRL.
-Boards that have a CGU but no PCA9575 clock mux then no longer fail DPLL
-registration with -ENXIO. Without the mux, the SMA pins stay fixed inputs
-without DIRECTION_CAN_CHANGE, the U.FL pins are hidden, and the SMA control
-register initialization is skipped.
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
-> index 5148e419f49a0..4410dbd2b231b 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_dpll.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
-
-[ ... ]
-
-> @@ -4889,6 +4899,7 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
->  		pin->idx = i;
->  		pin->prop.type = DPLL_PIN_TYPE_EXT;
->  		pin->prop.capabilities = caps;
-> +		pin->hidden = !ice_is_feature_supported(pf, ICE_F_SMA_CTRL);
-
-[Severity: Low]
-
-Now that the U.FL pins are hidden, can the notification helpers still send
-change notifications for them?
-
-ice_dpll_get_pins() still calls dpll_pin_get() for hidden entries, so
-ufl[i].pin is non-NULL. ice_dpll_register_pins() skips them, though:
-
-    if (!pins[i].hidden) {
-        ret = dpll_pin_register(dpll, pins[i].pin, ops, &pins[i]);
-
-ice_dpll_sw_pin_notify_peer() checks only the pointer. On a board without
-the mux, every SMA state or direction set then notifies the unregistered
-U.FL peer:
-
-    if (peer->pin)
-        __dpll_pin_change_ntf(peer->pin);
-
-ice_dpll_pin_ntf() has the same problem. ufl[1].input is the same CGU input
-that backs SMA2:
-
-    if (dplls->ufl[i].pin && dplls->ufl[i].input &&
-        dplls->ufl[i].input->pin == pin)
-        dpll_pin_change_ntf(dplls->ufl[i].pin);
-
-So every active input or phase offset change on that CGU input also
-notifies U.FL2.
-
-The kernel-doc of ice_dpll_pin_ntf() says it notifies "any registered
-SMA/U.FL pin". __dpll_pin_change_ntf() documents its argument as a
-"registered pin pointer".
-
-For the unregistered pin, dpll_pin_notify(DPLL_PIN_CHANGED) still runs.
-dpll_pin_event_send() returns -ENODEV, so no netlink message goes out and
-nothing is visible today.
-
-Should both helpers also check !hidden, as the register and unregister
-helpers already do?
-
-ice_dpll_pin_ntf() already notifies the hidden CGU inputs behind the SMA
-wrappers, so part of this predates the patch. The U.FL case is new,
-though, and the next patch in the series does not change these helpers.
-
->  		pin->pf = pf;
->  		pin->prop.board_label = ice_dpll_sw_pin_ufl[i];
->  		if (i == ICE_DPLL_PIN_SW_1_IDX) {
-> @@ -4918,6 +4929,9 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
->  		ice_dpll_phase_range_set(&pin->prop.phase_range, phase_adj_max);
->  	}
->  
-> +	if (!ice_is_feature_supported(pf, ICE_F_SMA_CTRL))
-> +		return 0;
-> +
->  	/* Initialize the SMA control register to a known-good default state.
->  	 * Without this write the PCA9575 GPIO expander retains its power-on
->  	 * default (all outputs high) which makes all SW pins appear inactive.
-
-[Severity: Medium]
-
-Does ICE_F_SMA_CTRL guarantee that ice_read_sma_ctrl() will find the
-PCA9575 expander here?
-
-ice_init_feature_support() sets the flag from a CLK_MUX node check. It does
-this for all six E810 device IDs, including the BACKPLANE and XXV variants:
-
-    if (ice_is_clock_mux_in_netlist(&pf->hw))
-        ice_set_feature_support(pf, ICE_F_SMA_CTRL);
-
-ice_get_pca9575_handle() looks up a different node: GPIO_CTRL at an index
-that depends on the device ID. It checks for the PCA9575 part number and
-rejects any other device ID outright:
-
-    if (hw->device_id == ICE_DEV_ID_E810C_SFP)
-        idx = SW_PCA9575_SFP_TOPO_IDX;
-    else if (hw->device_id == ICE_DEV_ID_E810C_QSFP)
-        idx = SW_PCA9575_QSFP_TOPO_IDX;
-    else
-        return -ENXIO;
-
-The netlist could report a clock mux while the expander is missing, is not
-a PCA9575, or sits at another index. The device could also be a
-BACKPLANE/XXV variant with a CGU. In any of those cases, wouldn't the
--ENXIO still propagate up this chain?
-
-ice_dpll_init_info()
-  ice_dpll_init_pins_info(pf, ICE_DPLL_PIN_TYPE_SOFTWARE)
-    ice_dpll_init_info_sw_pins()
-      ice_read_sma_ctrl()
-        ice_get_pca9575_handle() -> -ENXIO
-
-That would abort the whole DPLL registration with "DPLLs init failure
-err:-6" again.
-
-This is still true at the end of the series. The follow-up commit "ice:
-skip the SW pin description on boards with generic DPLL pins" still sends
-generic boards to init_sma_ctrl. A BACKPLANE/XXV board has no static CGU
-pin table, so it takes that path. If ICE_F_SMA_CTRL is set, it hits the
-same read.
-
-There is some history here. The original SMA support in commit
-325b2064d00a ("ice: Implement support for SMA and U.FL on E810-T") cleared
-ICE_F_SMA_CTRL when !ice_is_pca9575_present(). ice_ptp_setup_sma_pins_e810t()
-also treated SMA read failures as non-fatal.
-
-Could -ENXIO from the expander lookup be treated as "no mux"? Another option
-is to probe the expander once when the feature flag is set. Either would
-avoid relying on the firmware always reporting both nodes together.
-
+diff --git a/tools/lib/python/kdoc/kdoc_parser.py b/tools/lib/python/kdoc/kdoc_parser.py
+index ef5879b05308b..4bc36fba5fa8a 100644
+--- a/tools/lib/python/kdoc/kdoc_parser.py
++++ b/tools/lib/python/kdoc/kdoc_parser.py
+@@ -637,7 +637,9 @@ class KernelDoc:
+                 continue
+             if param_name.startswith("{unnamed_"):
+                 continue
+-            if param_name in self.entry.parameterlist:
++            if param_name in self.entry.parameterlist or \
++               any(actual.endswith('.' + param_name)
++                   for actual in self.entry.parameterlist):
+                 continue
+ 
+             hint = self.get_suggestions_hint(param_name, self.entry.parameterlist)
+diff --git a/tools/lib/python/kdoc/xforms_lists.py b/tools/lib/python/kdoc/xforms_lists.py
+index fa380055191c5..52415ef211538 100644
+--- a/tools/lib/python/kdoc/xforms_lists.py
++++ b/tools/lib/python/kdoc/xforms_lists.py
+@@ -62,7 +62,7 @@ class CTransforms:
+         #
+         (CMatch("struct_group"), r"struct { \2+ };"),
+         (CMatch("struct_group_attr"), r"struct { \3+ };"),
+-        (CMatch("struct_group_tagged"), r"struct { \3+ };"),
++        (CMatch("struct_group_tagged"), r"struct \1 { \3+ } \2;"),
+         (CMatch("__struct_group"), r"struct { \4+ };"),
+         (CMatch("context_lock_struct"), r"struct \1"),
+     ]
+diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
+index 709455a4b39c7..21462a1c391b6 100755
+--- a/tools/unittests/test_kdoc_parser.py
++++ b/tools/unittests/test_kdoc_parser.py
+@@ -567,6 +567,43 @@ class TestContextLockStruct(GenerateKdocItem):
+         self.assertEqual(entries[0].name, "debugfs_cancellation")
+         self.assertEqual(entries[0].warnings, [])
+ 
++
++class TestStructGroupTagged(GenerateKdocItem):
++    def test_nested_struct_group_tagged_members(self):
++        source = """
++            /**
++             * struct page_pool_params - page pool parameters
++             * @fast: Fast path parameters.
++             * @order: Order of pages.
++             * @pool_size: Number of pages.
++             * @slow: Slow path parameters.
++             * @netdev: Net device pointer.
++             * @queue_idx: Queue index.
++             * @flags: Flags.
++             */
++            struct page_pool_params {
++                struct_group_tagged(page_pool_params_fast, fast,
++                                    unsigned int order;
++                                    unsigned int pool_size;
++                );
++                struct_group_tagged(page_pool_params_slow, slow,
++                                    struct net_device *netdev;
++                                    unsigned int queue_idx;
++                                    unsigned int flags;
++                );
++            };
++        """
++
++        kernel_doc = KernelDoc(self.config, "test.c", self.xforms)
++        patcher = patch('builtins.open', new_callable=mock_open,
++                        read_data=dedent(source))
++        with patcher:
++            _, entries = kernel_doc.parse_kdoc()
++
++        self.assertEqual(len(entries), 1)
++        self.assertEqual(entries[0].warnings, [])
++
++
+ class TestUnusedWarnings(GenerateKdocItem):
+     """
+     Test that the parser itself only emits warnings of discarded entries.
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202211046.3007751-1-poros%40redhat.com
+2.43.0
+
