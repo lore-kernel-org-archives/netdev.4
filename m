@@ -1,62 +1,151 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307513;
-	b=N95dgXbYCdfSnOY8CbQq6dRLE3+Yu/nAuAOR8v4rJ+bVKb5OEAYJyyhbne3z454O5zqb
-	 RIj+3bBB9tV0BomCXJSI49oeHCIc5lyPo8pA7tUjQgzhueYzw1mBMLUX/vVKF59+OpSH9
-	 Q3edt5V+6zCQctTPa7cpCsAOpmaVbhdNhaitYvzeLmuYQDnDicsdf8ppHHLYz6q6GB19U
-	 LX8eI8ig6gfTeW6Yt81ylrK3ZzdgeiE1Vewnn+mCGiCnHyS2/qTegOHdIEZbcEFGDYV12
-	 tF9MNPESfUIa5uu3cXqY2EvGMmoTd3auS9wXTCgSUcHkJrldIutoM32BTnEw4W6BNNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307513;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=u+veEnAi3CYA+YDhfhTIcKtMSNk7oFruAsOrd7Y7hto=;
-	b=1XD5DEmw8Qhdg3UOzWMVulB0ZfH6izQHndTvfY1pxN0vX95eKZN/HUKN6HY3VEadg7Z9
-	 jwp1ePssMZQgnAk60HEOVkWqzt4Ig3Lo4aUu0XUFTLJMXKx8usZekKP1J7qc3CQCg2s8E
-	 Y1/XlyNVqj5h5srZCWp/MNrsKABVtVtzEsS/o4V8/YmfwBLAHKzcTvGG29gHZT5ltAw7c
-	 VljeHapz3GR9VIzH7zS4MHjpiFCJ9BgK+GpIIUmHjuSX/+yHWxh6tXLUiZYhDGUMzHJk0
-	 1s3yCcH8WWMcOen9ueIk14aD1we+bEko2NtzZHLt1sMuM5vvaZNZ8uIl6oXGlpTkSMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deODNlWr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796307599;
+	b=SqAQoMKHK2rgXnw2R9sY34U1tB+sslN+7+FfXahcuyu279NmG87e5kMK21bkV+Si65cW
+	 T86cWfXcpZzR7+BxR4tvjkJnvuQFkVcRB36y0EOLc7xyKsECqSD0FFh7pQEOWC4++ivyE
+	 DMCPWI/uDQWoIec0cmWdnZiwaLYFRVxQw9SminHr3RvbtUvxi7TvfbyhxXwLPGxbRrz7B
+	 Y4nwZiIVJM2mLN/SAXy/BSKoYnNOeYwznIoWk6eAPke9mhJJMRLgZlH90EmPbQnHpMvHN
+	 EZL7dT2kn1gqlgFG3IHRAdLG8HiGhUTubOCgYVyLpumIqo1QV9ayuttNv12+oiRbAjA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307599;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-exchange-messagesentrepresentingtype:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+L53uuPcuYKU0c5woMnM/gcZg6WTK3imSypGq4ktmJw=;
+	b=HLar6Dc5ju5wc9ViYK8e+QcFjdqQv/RmdHKj2rOVdXpaZTj0l06kaaXUTub/qV61TUdv
+	 kaF6Zko9OZxU5J2/iCTazoOuE2QT0WwgEDrB3M8y4fORKtNgAeXl7A6F1eIiph/8EA271
+	 W/OSh9OuSYltIdQF/Dj8m6m5lqcdZoKtouPbV/+5vjp43IkCGs+ZWKwa3Cjsliwc5OgTw
+	 +eefIIPkMdLFNHMq/9llImRmqHFXx6BDXm/tayvWHcLzVSeYzI7CqeAx7D2mRdOEf9LNx
+	 nvniqfll+GLWsFCJWLN4pf1GDW49uy0oir4CfBSuq4Og5B9Tg9deqvi78WQ678sJplw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=hKxi8sgK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.20
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazolkn19010020.outbound.protection.outlook.com [52.103.33.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350BF606A32C;
-	Thu,  3 Dec 2026 14:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB897606A336;
+	Thu,  3 Dec 2026 14:19:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB897606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deODNlWr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C6D1F0089C;
-	Thu,  3 Dec 2026 14:18:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307512;
-	bh=u+veEnAi3CYA+YDhfhTIcKtMSNk7oFruAsOrd7Y7hto=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=deODNlWrVVQdkVupcWmuo5sakElPvTuLMPUfYj6/I0QBI/RkXb4cj0nWki6+FBUCC
-	 OqHKjVk/VruQvxEwYIoGRFThB9kzk+ZKPwVtXS/LHM7i7AIwCV1mZC4TkysBhyrI++
-	 Se/H5okHypERjKJDLjiF/q7EYRCukyLucwBLchy3hVjYG4IhZNYGE7Ai7ukjGESspp
-	 JmOPkEQBj/SmQPixWJnwj8B/HjeTNpf/Fsfc3fUgq7C3EO6daVD8Dlwhz2AJwNUA0E
-	 bRpPvlz0ON7RPlDQ2ZzdvaKO1RwGKE2BDgWTBOts0hiMk8NHVj0RiC4flYXqHuV+yk
-	 44cFYsPpgYgxQ==
-Subject: Re: [PATCH net-next v9 2/2] net: ethernet: mtk_eth_soc: add 9K jumbo
-From: netdev-bot+sashiko@kernel.org
-To: sandeeph@loljews.com
-Cc: netdev@vger.kernel.org, nbd@nbd.name, lorenzo@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, linux@armlinux.org.uk,
- daniel@makrotopia.org, mason-cw.chang@mediatek.com, frank-w@public-files.de,
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 14:18:30 +0000
-Message-ID: <179630751086.3146.15182958236912809367@kernel.org>
-In-Reply-To: <patch-cd5d32f0108811f44a891aacdaac4881@loljews.com>
-References: <patch-cd5d32f0108811f44a891aacdaac4881@loljews.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=hKxi8sgK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wpg9EgS3Q+IpfOVuOouAVjOq4jdpuBa4kWttSE38DSCvMNtf+8H48jk5tkNkyTk08696s3ialeBaZJPdOUAi+uiFQZBsTpXoVRqAItrOxupkbYplALYrudyu/zqcGVCkL8kcGrUAP6hYchHcfUNinla/EKqqXSrb8If1qAOTFSk+bJUyT65ec4Ifm/zXGNVueY14Aj6h+09vgoyUXhPsrzGcD1K20qh5OGikZUId8080heFHRuYi70ti8eSluGxnR3JPS59KzkyP9JHe2GQ45Q28be7DuiGDguyoUx29pvgqnwQAjhJFoSVNTouz1/jC5oTbxIHC98goLCoq19sGRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+L53uuPcuYKU0c5woMnM/gcZg6WTK3imSypGq4ktmJw=;
+ b=q7eS1EJyEm4Bf+oqTlxrQoeqqlp27VJHV7SqMza9fh/0ueDyNUnZNKVJDfWV+l1vB3O/8BPcxLcO7xB/GcfGG5c+xEHgPsrEojPPxaTbQ+v1zi8BbKXqJTE8q84oHYQOYzw8fmHygxHWgZJ8izWs9e5rbZx9ZJZUIwY18n116i3qrChlW+1YLO+Jtolyi3CuyX+QyV3AJ8bWaDyEymbn4j3Mw+arL4sWH5+r7Jhi5Jl8an3F4MFnUArwGnTQZKOsqb1mM9sZnzj/UPQBiZ5AwXAjVyjZSYCyyBTmEWA2JA8WQYyfKj4E6dLdhA7l5eYJfwGppGHHa2UzN2lywqLiXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+L53uuPcuYKU0c5woMnM/gcZg6WTK3imSypGq4ktmJw=;
+ b=hKxi8sgK0BaV6y7pP2KdL4LHWU+H+W4raUeB3Sv92p03CwkWejc5yZODNq0D96I9mmlxP/Sv37UYgLVZjDSmKon87nJY3eVDkT73zM/fQOmSh4WWGdDUN/BkRiyUMVFnjNaYNbCLD6mevkrAdWO6MfoorakbYJVaEgyWZrshTTgJJJ1cc8+yTegDLobuDs2p5PooIUtVh6zZqj6CkPBdMs/YCwWK19bogfWLkIRUKigsu9rSAlMhoaBpGj+u4ox4ZlDndLlnz6h9JgMWN7sMNeiRdj1wCz9W+UT3JyWK7Ep05zvXLkVUNwgnnBiGQASXdtqwTaeiQqShazfizWexbw==
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
+ by DB8P194MB0709.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:151::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 14:19:54 +0000
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 14:19:54 +0000
+From: James Sawyer <jamessawyer@outlook.com>
+To: Julian Anastasov <ja@ssi.bg>, Simon Horman <horms@verge.net.au>
+CC: "lvs-devel@vger.kernel.org" <lvs-devel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Subject: IPVS: forwarded service traffic honours a forged (unlocked) ICMP path
+ MTU
+Thread-Topic: IPVS: forwarded service traffic honours a forged (unlocked) ICMP
+ path MTU
+Thread-Index: AQHdgzFdGn2Mwd+tw0WL1XRIWaZ2Eg==
+Date: Thu, 3 Dec 2026 14:19:53 +0000
+Message-ID:
+ <DU4P194MB2971564ED6D50F3D437B05B2A74B2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DU4P194MB2971:EE_|DB8P194MB0709:EE_
+x-ms-office365-filtering-correlation-id: 95a92405-d9ae-4b84-5ffa-08df5148802f
+x-ms-exchange-slblob-mailprops:
+ vuaKsetfIZn9IFDOZRHBr3PkJ6iE+FIkOHvzpBeZz8Z+TNRb72QIRFHcnaXflYQrk2QfDsAivOKKJ9/2Y+LOmScEGhtOMe5JVraX2TQ7vzmpiAMzvfMzePVCjMimbpNiWVK+uqwt9IDJ/zc/RLWP+UCUYf/QClXbRaXiePWNaOkQqzDYA3GoUFX/sYukR1K7/HHIJ+tjNG8iY3gcmrpK1Bx+ZJ0mGCl4k/I7WyrY1NGgbIPhfxg514sUOnTi2cLh1a+j13mRJleTOoP5A0DMc9+2GQiFR3qqkZp6KG4FIFd3ZNYYjacYJq8+wDz9kMnMDPQnTz+l3b8LkqGHMi5hyNp7o4g80UEpDLYvO5Q3OmTUXyzk8tlvHFUJ4mtE4YABIPyLnkv8tB55U8MU1dhImsZ5yYFGj+W018BQ9RvirAx3poR1pVF7tLlLlAtOYJpupuVV0ysVlGUNyoam0Hfn5fzmVr1BwoUMCD3ad9eDTfgweDaU5yh25vlqEicjQUbMyojqHd5qA1q+bAECsG96lvAzPFy6WFy8lkt+L6wBzwL+gqzxvUl1jEjFEIAnurybqWIyNVvz9Yww+g+c2D1ix8seAp76zFJY5djYYoFT6S0tPZXV5yGE3PRaLvPdC9zc9KMm8JkGGRRS5I2kY1hVt7SbG13hSy4cuXq4eTu1xparbh9XcZ2ZtR2dQNa3D44yd3UvTo6Qr4cGTqQG6S8C7hjVaQ98vCo+GsZgz8hr97oKUwzSEsdniNvvq2dJr51ihuicaU0ij22QGBDBasrqniKf5wj3O1Z2xYMzlI6VPVsT//tvC8mw8v8ZveQSAe55
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|39105399006|25010399006|4140399003|22121099003|8060799015|19110799012|31061999003|8062599012|55001999006|24021099003|15080799012|37011999003|24121999003|41001999006|25031999004|5062599005|22091999003|38102599003|1602099012|40105399003|10035399007|102099032|3412199025|4302099013|440099028;
+x-microsoft-antispam-message-info:
+ =?us-ascii?Q?KWc5bEMhAkeeAa5aRfVSALJ/L5FZ8jKdA/ZSJWqpBRAy2USbtsycV5yh8lXD?=
+ =?us-ascii?Q?NuFRSgU+Ha1OBPWUK4hMsdqwql7CXH4nV/DmL5onMbVW5lQAlGBPzMh1qNJ4?=
+ =?us-ascii?Q?ZnOAul2paX04yrLlh1IAr3sJQAwAIOwU9b8oA6GCQc6dBRNWpta5t79SsHC2?=
+ =?us-ascii?Q?kYrxnzx81A+9UPRQTi/YozIYouj9Hq9yFMPmVQ4J2NgLVt4GHQ9zB/hRmn6e?=
+ =?us-ascii?Q?Hn5D4kB1zK5uZ8sjYSM9tefCTHtB4ZMwnWC80oWMxdZGRnJQ84O2o6m6Xtzf?=
+ =?us-ascii?Q?djaQ5LvmWkzBqLKgN6MWsFFBtbvvh+BaCoov/bc1O+bHZppx8KCjiYIIP6a0?=
+ =?us-ascii?Q?akNOJbGgMJwbCESY3h2nnfHJdFtE9srZAURmTq8RYDAJcXD++Dzn1frGhT87?=
+ =?us-ascii?Q?CQIeFtGnSSM6YPsHN/ngSHeyzZE6H1y0ZPjgmi4ZsMll4wRZWwYVt8Cv470p?=
+ =?us-ascii?Q?QisfXNfbEdV+apDKWNeOGguq3yn+jPURU/CgRFCIr/GKH3nPup5bFaMEsChf?=
+ =?us-ascii?Q?wSXAxLpyHQOSQp8+AhA/is4WUDEvBGIMQZQ8VERiClxWP9mYjOJSW0rHELIu?=
+ =?us-ascii?Q?kP3CPb0WnPNu8GeyGbAhNvt9H/g3UpD7MjPO29cRBX4jwYAUQiWAji8ffj5d?=
+ =?us-ascii?Q?rGsc54hgklfYMz4HU+Fu0amsiN/+IFnfOMzwkvg1x4BiG52epYZe/UilLWsK?=
+ =?us-ascii?Q?MZAcv6k49OCm/x0HUran0gW9B1N//cJ8kjHV/bzskJOVk/ZbcnaAS8+YnmYI?=
+ =?us-ascii?Q?vTMoCaZiR/mGVmAva06AqVX1U6aBi8rLDifvg3LWbtj8j97d7gq82p1gFKDx?=
+ =?us-ascii?Q?bLus3PqXbgFLQxW3RGzGjbC6VLgtzaINeRthOkZyuNDMwlQNNOpRlX09+BGk?=
+ =?us-ascii?Q?LbXCV0Wd2kOtD3Cot4zZ7Rma75g285jNgsn8LMLLudDuEF75JU+P9Xq6AXS6?=
+ =?us-ascii?Q?SE78IcHz3s0RYGRPpj4mvw5wdPvRKp2q67jvqYOdOhf8JBDjl+RXlp0XOndQ?=
+ =?us-ascii?Q?proIGSPLdFzG4jFNLTLSDQp0vFA0WVC/6WSMLzmGijYbHI9YOAYAqQVp/oWS?=
+ =?us-ascii?Q?bsvx7kPUGA5Hg1sNPpNSAl5I9AfcIQtwTaAa/9lySubxp80iPgwpbcOmBrL0?=
+ =?us-ascii?Q?hTKiEeUhmgxBhdQaT9mWxZcQYmCMyhFq1UElFumJLjsPDLrRsNOCxtRdBkzG?=
+ =?us-ascii?Q?Q+XzrwiDI1secIoLxZ9PH44i0xlAnJCA9iZK4FlilK3vCA6H5xRzjOCC0Z5d?=
+ =?us-ascii?Q?5BBUSv9oxIRCuVAT8QyBD4DJ/oTbtAmDz+Xy5PBCrg=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?MBgAQKqCZlFBC17nlZ2l8Z8VA4YJyHBhRlyjlbR+snboPRK0w/ey0mL5YD/D?=
+ =?us-ascii?Q?QdjC67aW7rXpFJKsDi0XHWmPvEdXGtEJD2FZqYRaEiFE0A5KxsU7EpKMcOnx?=
+ =?us-ascii?Q?xNJUoCyAAfO9BPFgVTZOPCrrBKPPRUb5njmGhLDKJ/BmEZ5mtj12rgZ5M1xy?=
+ =?us-ascii?Q?B6J3cNIcWYQFRHEgyLM13tjAwQwFg3O1kS6oMQS8B0QOtAyRMcQSOi91rhzM?=
+ =?us-ascii?Q?Xp4lVLzNgz+Iip429xRVV6D9D7lpGTfC+iIJs2FxPlmTX8PM2lyJWCLsHvyW?=
+ =?us-ascii?Q?oGW16uOODBxgwtsls+AyCqzh9Bmv4s6XaQsibrDw4r3XIlrdPTFqUhbcKIA/?=
+ =?us-ascii?Q?jgMG5799q184SJpRQ9bHvSJu8xlDSOEJvyz8Ak+5JZuYGBBnOmHN5oh5bOy/?=
+ =?us-ascii?Q?yokivXn4Ae3DsCmAFaVOM35cYY57yl38tJQoD8/+JU+HGEzDECi3zshpkMNe?=
+ =?us-ascii?Q?GxoxdS76brpGqo7iM8sZSrBt3Dloyyr+c42xRhLKSo+lDxCRqP8kKljwOk6l?=
+ =?us-ascii?Q?+cvB9+io3Fz0E8YmlsYajQFEFXJO2GO6ys5Z7q/LlFg6Mi6CJ+1GjHOA6FW3?=
+ =?us-ascii?Q?EZb95N/KIbkewcx2YC54wWmQPS0lLYpGXInrP4lg7mBX+ziEHDUv7Gus3Lgl?=
+ =?us-ascii?Q?4KcDa8jOrKyTH6sftU/uKyEeT1rVHeFYMTfBxApWnwED9pmu/k1cFCMb8R87?=
+ =?us-ascii?Q?MVuznSgjlGs69UCzz7JQ9cXBoZc4o1bFpjk2ZotfFJYepbOukjfQp7tU5PpG?=
+ =?us-ascii?Q?EPRFHU5rKRPw0MB5w4NIvLwzJAThGYf0xNqmIGDd2dLaiHsaF8dbQMrLggag?=
+ =?us-ascii?Q?iq6W1941JBT1DoNbxyTxFKvRf/aZGy8zht7ul/jwgDHqnzSFsCnKDabQYZ4p?=
+ =?us-ascii?Q?mQUzA2zv3hrGUcstSwmIykD/o5dgOCHH9UPwPcY7Fd24T5dqoD79n0u32R24?=
+ =?us-ascii?Q?AByVdxBz0tRs71ydQwX+31YAEw+NhJHb1ttK7OOkZLpRWfaFnC6cToe2Ydk2?=
+ =?us-ascii?Q?EonvvWRXhMM8wquyHfWIOn1esaXNeF6RhwxZTr7gFhYU4slqLZAGOxOUskCp?=
+ =?us-ascii?Q?6afyahAMVQPrqNEkC83pf0WvdeXxx8pPnzRm7/9rHrczWXDBgO+JKWdMOoK4?=
+ =?us-ascii?Q?9f1bqAE5iOEviKp6RLXgcSffqHADQVrlnw12ekrAj5k8imUQPc3oM6+ha9wf?=
+ =?us-ascii?Q?cdQ4EUNnqX9jPdd4sj/jQ1PhB7LYK9ihKN/aS8zdahytr7fJpW7txT+L+aoq?=
+ =?us-ascii?Q?pT1E09ghaD7XGmLxZdc4v5aQin3h7EyX7TzeKudsSWtok3bxB73Oi9PNxcDZ?=
+ =?us-ascii?Q?lMomklkMfItZS3eBjtOU+9Q5/kUTlEKlabAwPP4RPKgGA1Ot6qguwqcJjQqC?=
+ =?us-ascii?Q?0yUhBTgIRFPdQF91zNgtZbVkyMDg?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -66,349 +155,102 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
-
-Critical: 1 · High: 0 · Medium: 3 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Critical] In mtk_poll_rx(),
-  drivers/net/ethernet/mediatek/mtk_eth_soc.c, `dma_addr` is set to…
-- [Medium] On MT7988, GMAC1 (phy-mode internal, the built-in switch port)
-  gets max_mtu = MTK_MAX_RX_LENGTH_9K - MTK_RX_ETH_HLEN - VLAN_HLEN =…
-- [Medium] mtk_pdma_set_sdl() is called at the end of every
-  mtk_dma_init() and is gated only on mtk_is_netsys_v3_or_greater(), not…
-- [Medium] The only Author/Signed-off-by is 'Sandeep Haemoon
-  <sandeeph@loljews.com>', and the domain reads as a deliberately…
-- [Low] On MT7988 the MAC receive limit no longer follows each netdev's
-  MTU.
-- [Low] The MT7988 jumbo-frame feature commit also carries several
-  behaviour changes for every SoC the driver supports, with no Fixes:…
-- [Low] The commit describes itself as a forward-port of MediaTek
-  downstream patches (Mason Chang's 999-eth-30/31) plus a fix by Frank…
-
---
-
-net: ethernet: mtk_eth_soc: add 9K jumbo
-
-This commit adds an MTK_NETSYS_RX_9K capability for MT7988. It advertises
-a 9194-byte max_mtu on the XGMII MACs and sizes the shared RX rings from
-the largest MTU of any MAC. It also programs the MAC limits and
-ADMA_RX_CFG from the shared buffer length, drops over-long RX
-descriptors, changes rx_errors accounting and reports the real
-allocation size in skb->truesize.
-
-Link: https://github.com/frank-w/BPI-Router-Linux/commit/b4c6cb1d5532
-Link: https://github.com/mediatek/mtk-openwrt-feeds
-
-> This is a forward-port of the MediaTek downstream jumbo work: Mason
-> Chang's "change default rx buffer length" and "add 9k jumbo frame
-> support" (MediaTek OpenWrt feed 999-eth-30/31, carried in
-> frank-w/BPI-Router-Linux), plus Frank Wunderlich's "try to fix crash
-> the right way".
-
-[ ... ]
-
-> The code is credited by reference rather than with
-> co-author tags, which need the original authors' own Signed-off-by
-> lines;
-
-[Severity: Low]
-Patches carried in the MediaTek feed and in frank-w's tree usually already
-have their authors' Signed-off-by lines. If these do, could those lines be
-kept, together with Co-developed-by (or with From: for the original
-author)?
-
-As it stands, the vendor-derived code is credited only through Link:
-tags. Its provenance rests only on the submitter's DCO (b)
-certification.
-
-> Signed-off-by: Sandeep Haemoon <sandeeph@loljews.com>
-
-[Severity: Medium]
-The DCO depends on a real, contactable identity. This is the only
-Signed-off-by on the patch. The domain in the address reads as offensive
-and does not look like an accountable identity.
-
-Could the submitter confirm their identity and resend from a real
-address? This matters more here because the patch forward-ports
-third-party code without the original authors' sign-offs.
-
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index cb05a8e43e301..5affaf7fc4c14 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-
-[ ... ]
-
-> @@ -554,6 +555,112 @@ static int mtk_mac_prepare(struct phylink_config *config, unsigned int mode,
->  	return 0;
->  }
->  
-
-[ ... ]
-
-> +static void mtk_set_mcr_max_rx(struct mtk_mac *mac, phy_interface_t interface,
-> +			       u32 val)
-> +{
-
-[ ... ]
-
-> +		/* The bucket encodes at most 2048; the SoCs with the 9K
-> +		 * capability need the jumbo field, in 1024-byte units, for
-> +		 * anything larger.  The MT7988A reference manual defines
-> +		 * only 4'h2 (2 Kbytes) for that field and marks the rest
-> +		 * reserved, and the MT7988 downstream 9K patch does not
-> +		 * raise it for GMAC1 at all; the field is the encoding the
-
-[ ... ]
-
-> +		if (MTK_HAS_CAPS(eth->soc->caps, MTK_NETSYS_RX_9K)) {
-> +			u32 jumbo = DIV_ROUND_UP(val, MTK_MAX_RX_LENGTH_UNIT);
-> +
-> +			jumbo = min(jumbo, MTK_MAX_RX_LENGTH_9K /
-> +					   MTK_MAX_RX_LENGTH_UNIT);
-> +
-> +			mcr_new &= ~MAC_MCR_MAX_RX_JUMBO_MASK;
-> +
-> +			if (val > 1552) {
-> +				if (mac->id != MTK_GMAC1_ID)
-> +					jumbo = 2;
-> +				mcr_new |= MAC_MCR_MAX_RX_JUMBO(jumbo);
-> +			}
-> +		}
-
-[Severity: Medium]
-Does GMAC1 actually accept frames above 2048 bytes with this encoding?
-
-For GMAC1, jumbo is DIV_ROUND_UP(rx_buf_len, 1024), so values 3 through 9
-are written to MCR[31:28]. The comment above says the reference manual
-defines only 4'h2 and marks the other encodings reserved. It also says
-the downstream MT7988 9K patch never raises the field for GMAC1.
-
-Even so, mtk_add_mac() advertises max_mtu 9194 for GMAC1, because
-PHY_INTERFACE_MODE_INTERNAL counts as xgmii:
-
-	else if (MTK_HAS_CAPS(eth->soc->caps, MTK_NETSYS_RX_9K) &&
-		 mtk_interface_mode_is_xgmii(eth, phy_mode))
-		eth->netdev[id]->max_mtu =
-			MTK_MAX_RX_LENGTH_9K - MTK_RX_ETH_HLEN - VLAN_HLEN;
-
-Suppose the hardware ignores or misdecodes the reserved values. A user
-could then raise the GMAC1/DSA conduit MTU to 9194 and get 16 KiB
-GFP_ATOMIC ring buffers (about 32 MiB pinned). Wouldn't the MAC still
-drop every frame above 2048 bytes?
-
-Is it safe to write reserved encodings into this register at all?
-
-[ ... ]
-
-> @@ -1231,37 +1371,51 @@ static void mtk_get_stats64(struct net_device *dev,
->  		storage->collisions = hw_stats->tx_collisions;
->  		storage->rx_length_errors = hw_stats->rx_short_errors +
->  			hw_stats->rx_long_errors;
-> +		storage->rx_errors = hw_stats->rx_checksum_errors +
-> +				     hw_stats->rx_fcs_errors +
-> +				     storage->rx_length_errors;
->  		storage->rx_over_errors = hw_stats->rx_overflow;
->  		storage->rx_crc_errors = hw_stats->rx_fcs_errors;
-> -		storage->rx_errors = hw_stats->rx_checksum_errors;
->  		storage->tx_aborted_errors = hw_stats->tx_skip;
->  	} while (u64_stats_fetch_retry(&hw_stats->syncp, start));
-
-[Severity: Low]
-This isn't a bug, but this rx_errors change affects every SoC the driver
-supports, not only MT7988. It is described as an if_link.h conformance
-fix.
-
-Other parts of this feature patch also reach the other SoCs:
-
-- build_skb(data, alloc_size) in mtk_poll_rx() raises skb->truesize on
-  the HW-LRO rings of mt2701, mt7622, mt7623 and mt7629 from about
-  12.6 KiB to 16 KiB.
-- The new PLEN0 > buf_size drop runs on all SoCs.
-- The mtk_set_mcr_max_rx() refactor touches every SoC.
-
-Could these be split into separate patches, with Fixes: tags where they
-correct existing behaviour? They could then be backported or reverted
-without the jumbo feature.
-
-[ ... ]
-
-> @@ -2262,6 +2424,16 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
->  
->  		pktlen = RX_DMA_GET_PLEN0(trxd.rxd2);
->  
-> +		/* Never pass a descriptor longer than the posted buffer up
-> +		 * the stack: the refill below gives build_skb() the whole
-> +		 * allocation as tailroom, so such a length would expose
-> +		 * uninitialised memory instead of tripping skb_over_panic().
-> +		 */
-> +		if (unlikely(pktlen > ring->buf_size)) {
-> +			netdev->stats.rx_length_errors++;
-> +			goto release_desc;
-> +		}
-
-[Severity: Critical]
-On MTK_36BIT_DMA SoCs such as MT7988, can this goto give the PDMA a
-descriptor with a mismatched address?
-
-mtk_poll_rx() initialises dma_addr once per call, not once per
-descriptor:
-
-	dma_addr_t dma_addr = DMA_MAPPING_ERROR;
-
-If an earlier descriptor in the same poll was refilled, dma_addr still
-holds that new buffer's address when this goto runs. release_desc then
-does:
-
-release_desc:
-	if (MTK_HAS_CAPS(eth->soc->caps, MTK_36BIT_DMA)) {
-		if (unlikely(dma_addr == DMA_MAPPING_ERROR))
-			addr64 = FIELD_GET(RX_DMA_ADDR64_MASK,
-					   rxd->rxd2);
-		else
-			addr64 = RX_DMA_PREP_ADDR64(dma_addr);
-	}
-	...
-		rxd->rxd2 = RX_DMA_PREP_PLEN0(ring->buf_size) | addr64;
-
-rxd1 still holds the low 32 bits of the buffer kept in this slot. Bits
-35:32, however, now come from the previous descriptor's buffer.
-
-MT7988 DRAM starts at 0x40000000, so on boards with 4 GiB or more the
-two buffers can sit in different 4 GiB windows. Would the next frame
-(now up to about 9 KiB) then be DMA'd into a page the driver does not
-own? Would the kept buffer later be unmapped with the wrong address and
-passed up the stack with stale contents?
-
-The other direct goto release_desc paths use the same stale value:
-invalid MAC, MTK_RESETTING, and page_pool or frag refill failure. This
-patch adds a new path. It also makes the normal-ring refill an order-1
-or order-2 GFP_ATOMIC allocation once any MTU reaches about 3051, so
-this failure path should be hit much more often:
-
-	new_data = mtk_max_buf_alloc(ring->frag_size, GFP_ATOMIC);
-	...
-	if (unlikely(!new_data)) {
-		netdev->stats.rx_dropped++;
-		goto release_desc;
-	}
-
-Would resetting dma_addr to DMA_MAPPING_ERROR at the start of each loop
-iteration avoid this?
-
-[ ... ]
-
-> @@ -3253,6 +3443,75 @@ static int mtk_dma_busy_wait(struct mtk_eth *eth)
-
-[ ... ]
-
-> +/* Program ADMA_RX_CFG[31:16] from the shared RX buffer length on netsys
-> + * v3+.  The MT7988A reference manual names the field "ADMA LRO free
-> + * buffer SDL": the size of a buffer handed to the LRO engine, which its
-> + * LRO chapter requires to be at least the largest frame the MAC accepts.
-> + * The MediaTek downstream driver encodes it as MTK_PDMA_LRO_SDL plus the
-> + * frame area, and that is what is written here.  It is a buffer size, not
-> + * a DMA length, so the per-descriptor PLEN0 still bounds every transfer;
-> + * MT7988 does not use the LRO rings, and the write matches the downstream
-> + * driver rather than gating the jumbo path.
-> + */
-> +static void mtk_pdma_set_sdl(struct mtk_eth *eth)
-> +{
-> +	const struct mtk_reg_map *reg_map = eth->soc->reg_map;
-> +	u32 val;
-> +
-> +	if (!mtk_is_netsys_v3_or_greater(eth))
-> +		return;
-> +
-> +	val = mtk_r32(eth, reg_map->pdma.rx_cfg);
-> +	val &= ~MTK_RX_CFG_SDL_MASK;
-> +	val |= FIELD_PREP(MTK_RX_CFG_SDL_MASK,
-> +			  MTK_PDMA_LRO_SDL + eth->rx_buf_len);
-> +	mtk_w32(eth, val, reg_map->pdma.rx_cfg);
-> +}
-
-[Severity: Medium]
-Is it safe to write this register on every MT7988 configuration?
-
-mtk_dma_init() calls mtk_pdma_set_sdl() on every netsys v3+ DMA
-bring-up. The call does not depend on MTK_NETSYS_RX_9K, hwlro or the
-MTU. At the default MTU it writes 0x3000 + 2048 = 0x3800 (14336 bytes)
-into ADMA_RX_CFG[31:16]. That is about seven times the buffer size
-mtk_rx_alloc() actually posts. Before this patch the driver never wrote
-this field.
-
-The comment calls the field the LRO free buffer size and says MT7988
-does not use the LRO rings. It also says PLEN0 still bounds every
-transfer, but nothing in the tree supports that.
-
-What happens if the ADMA engine uses this size for non-LRO rings, for
-example with MTK_RESV_BUF set in glo_cfg? Could it DMA past the posted
-buffers? The pktlen > ring->buf_size check in mtk_poll_rx() runs only
-after the transfer, so it cannot prevent an overrun.
-
-[ ... ]
-
-> @@ -4207,13 +4459,25 @@ static int mtk_hw_init(struct mtk_eth *eth, bool reset)
->  	 */
->  	for (i = 0; i < MTK_MAX_DEVS; i++) {
->  		struct net_device *dev = eth->netdev[i];
-> +		struct mtk_mac *mac;
->  
->  		if (!dev)
->  			continue;
->  
-> +		mac = netdev_priv(dev);
->  		mtk_w32(eth, MAC_MCR_FORCE_LINK_DOWN, MTK_MAC_MCR(i));
-> -		mtk_set_mcr_max_rx(netdev_priv(dev),
-> -				   dev->mtu + MTK_RX_ETH_HLEN);
-> +		if (!MTK_HAS_CAPS(eth->soc->caps, MTK_NETSYS_RX_9K)) {
-> +			mtk_set_mcr_max_rx(mac, mac->interface,
-> +					   dev->mtu + MTK_RX_ETH_HLEN);
-> +		} else if (mac->interface != PHY_INTERFACE_MODE_NA) {
-> +			/* Before the first mac_config() the interface mode
-> +			 * is unknown and the limit would land in the MCR
-> +			 * register of an XGMII MAC; that open programs each
-> +			 * MAC from its own mac_config() anyway.
-> +			 */
-> +			mtk_set_mcr_max_rx(mac, mac->interface,
-> +					   eth->rx_buf_len);
-> +		}
->  	}
-
-[Severity: Low]
-On MT7988 the MAC receive limit no longer follows each netdev's MTU.
-mtk_hw_init(), mtk_mac_config(), both link-up paths and
-mtk_set_all_macs_max_rx() all program every MAC from the shared
-eth->rx_buf_len.
-
-mtk_rx_buf_len_from_mtu() never returns less than 2048:
-
-	if (max_mtu + MTK_RX_ETH_HLEN <= MTK_MAX_RX_LENGTH_2K)
-		return MTK_MAX_RX_LENGTH_2K;
-
-At the default MTU of 1500, GMAC1 and the non-XGMII GDM MACs therefore
-move from the 1518 bucket to the 2048 bucket, with MCR[31:28] = 2.
-
-An XGMII MAC that stays at MTU 1500 (GMAC2) is affected as well. Once
-another MAC's MTU is raised, mtk_set_all_macs_max_rx() sets its
-XMAC_RX_CFG2 limit as high as 9216.
-
-The hardware used to reject frames longer than the MTU and count them in
-rx_long_errors. Those frames now reach the stack. Is that intended?
-
-The commit message says the limits are "a property of the shared rings",
-but it does not say that MACs now accept frames larger than their MTU
-even at default settings.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/patch-957a473dc4caca415acb95d2d6cfa1ab%40loljews.com
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 95a92405-d9ae-4b84-5ffa-08df5148802f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 14:19:53.9197
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8P194MB0709
+
+Hello,
+
+A behaviour question about IPVS and ICMP path-MTU, with a lab measurement. =
+I think IPVS
+forwards service traffic using non-forwarding MTU semantics, so an off-path=
+ host can shrink
+or black-hole a virtual service's traffic with one forged ICMP. I'd like yo=
+ur view on whether
+this should follow the forwarding path's anti-spoofing stance.
+
+Background
+
+Since f87c10a8aa1e ("ipv4: introduce ip_dst_mtu_maybe_forward and protect f=
+orwarding path
+against pmtu spoofing"), the IPv4 forwarding path ignores an ICMP-learned p=
+ath MTU
+(net.ipv4.ip_forward_use_pmtu=3D0 by default), because it can be forged, an=
+d honours only a
+locked route MTU. ip_dst_mtu_maybe_forward(dst, true) implements that for i=
+p_forward().
+
+IPVS reads the MTU through dst_mtu() in ip_vs_xmit.c (for example __ip_vs_g=
+et_out_rt(),
+and ensure_mtu_is_adequate()). dst_mtu() -> ipv4_mtu() -> ip_dst_mtu_maybe_=
+forward(dst,
+false) (net/ipv4/route.c), i.e. the non-forwarding case, which returns the =
+learned rt_pmtu
+regardless of the lock. So for traffic an IPVS director forwards to a real =
+server, a learned
+(and forgeable) PMTU is trusted, which the ordinary forward path would igno=
+re.
+
+Measured (kernel 7.0.0-43-generic, network namespaces)
+
+Director r1 in NAT mode, virtual service on r1, real server behind a second=
+ router; an
+off-path host that can reach r1's public address but has no route to the in=
+side client.
+One ICMP type 3 code 4 to r1, from the attacker's own address, quoting a UD=
+P datagram
+r1 -> real-server:443 with next-hop MTU 1000 (an ordinary, UNLOCKED value):
+
+  - r1 route to the real server: "mtu 1000" (unlocked).
+  - A client's 1200-byte UDP datagrams with DF through the virtual service:=
+ 0 of 3 delivered;
+    the director returns fragmentation-needed. Non-DF traffic is delivered.=
+ 2 of 2 runs.
+  - A forged value below net.ipv4.route.min_pmtu (551 -> stored locked 552)=
+ does the same;
+    with net.ipv4.route.min_pmtu=3D68 the value is stored unlocked and the =
+effect persists,
+    which shows it is the learned value, not the lock, that IPVS is acting =
+on.
+
+So unlike ip_forward(), IPVS acts on an unlocked forged PMTU, not only on t=
+he locked
+sub-min_pmtu case. The gate is only that the director accept the unsolicite=
+d ICMP on its
+input path (the default on many setups).
+
+Question / suggested direction
+
+Should IPVS treat the packets it forwards with the forwarding path's MTU se=
+mantics, i.e.
+ignore an unlocked ICMP-learned PMTU the way ip_dst_mtu_maybe_forward(dst, =
+true) does, and
+honour only a locked route MTU? I have not sent a patch because the MTU val=
+ue in
+ip_vs_xmit.c is used both to emit fragmentation-needed and to decide fragme=
+ntation, and the
+right change is your call. I'm happy to prepare and test one in whatever di=
+rection you prefer.
+
+Related: a forwarding-path fix for the locked sub-min_pmtu case is on netde=
+v:
+https://lore.kernel.org/netdev/20261203-ipv4-fwd-icmp-locked-pmtu-v1-1-e5f4=
+8573bbf0@jamessawyer.co.uk
+The netfilter flowtable uses ip_dst_mtu_maybe_forward(dst, true) and is cov=
+ered by it; IPVS,
+using dst_mtu() directly, is not.
+
+This was found with AI assistance; the measurements were run in my own lab =
+and checked
+against the logs. A reproducer is available on request and is not being pub=
+lished.
+
+James Sawyer
