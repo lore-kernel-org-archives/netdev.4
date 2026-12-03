@@ -1,77 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284788;
-	b=1CRI4/OcYQHlwXLVUYI5bF92epXXdm5RRvaemVmlZM5dgPGOkZj/YL2DqG4GEHi93tzy
-	 2A/5praW/EWEddyJLxlIhz5PQ7iUk2ZZ4maI7iDHsh/Pa25/w9xVKaLKOKz8zrd2cF63T
-	 AZ9J1tA+tMpcyb88ERPeLk5zDdUHVaew/oKjDHMba4l5UqkrUZewtWq/4ah/7Xp42BCHj
-	 CI3xjA12AuwuQHdQWJLCNRBs4pMygryDD7gzSONHyTjQNu+qdsKhP8vr3hzb+1z+qoOiq
-	 MTFlJRtIusuyOI+BTHMVSoJ19pelkQ5B+MQwIEuPawToIh5yowFT83O/E86+RSlcMJg==
+	t=1796284807;
+	b=PZ9bUpEhbQtzpabyKMVCY/hc2nXimE529wZqYzBUQxOyHhUggiAx2YD1fi4N81O27x9B
+	 ntcsSUITWCsMzl6W71Jkp4l1RPz/pnQ2kJfqLeDhAjP86LCpDgUZi7hj3KC1RomoKLuoz
+	 eNF6+E/wb0Ae/t9lW7EXWXmKCj/srhYjnG+y6un9aH9m0ADuv8L6Ct1/GiG3hF95R98i2
+	 6aRyJAPfeG6Noj+hENtDIVsc1p7QDwRzdNHWzxIgnsYOF295TEWz+h7u1IUD3rZo+7OWG
+	 pUY3XU7kFOVJAh0C8ug0wcF09J8QustXD33MgyqIO802h4E4mKi0ytoSwhfn3pGr6Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284788;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy;
-	bh=aJr8PzF8nQ+GHKCHzEFarm+IPRhsXX98obS+Asyf52M=;
-	b=rL+T4EBOQ6IMVgy+msS5axFzwLw6KceehwW6u48BZoe39i89edzuSC190B+4Be8Bjd53
-	 uAKSYzEj+Op+xbZTosRWJfF/XTMCJyMSUK3D2Xz3RQ79Q1sz5BbSo5F/QwuWm9AB0V9Qh
-	 TkpdohITJFcRFEif70obL+opJPKIWeA5iKvsfnvcmLZCOxXMOGkzADK9CLOCgj+Nvw6ck
-	 EpSbD6NiTcQ6tHztqanLdPdJ9rk8nzl985njdDPdCFdFxeyt5i8qFgEHymulfct6AdqSF
-	 FHwC6xjIc60xVDIL6B6rByTb8SSUhDTyxjLVYAkBT61EtJMGii0NbNyPNeI4oueHIWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284807;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Bft0HpthCjMkE7AkI+KAP7J+gP5F+UCVH3aU1snhioU=;
+	b=ICOVUsMQlFABrJhYjNDEGz99I6T4w+z2QtWwCnIS75kqIUZ2lZfbvZGqzSazsxgul7in
+	 E3rXzvcijeE4gB8qKJj2HYAWEZct9xAYBgxeugPcpDa1IY9fGlb1K+ASl1sFz1XMlGCX2
+	 9BmNULX4EdGid/oPEnzyXfDuPSZKJ1KzcIdDQutVD5TKOaqLEsHLI3dnIFO3jh0w0aA7N
+	 2r4yeHEtKdXyyXOoQ64GeS5K1IUZTnN5cvIeghM3NVM9YZ1V98HvL3Fu0EXRPaVmNaipM
+	 oCAsguMV5Rc/EiD4lRRWdKCT+TGtzb5JlFyyM4U6CS0Yuhy/lAcGcoKnPnxOMemvKog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=m7oz8m83;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=lNroO+4I;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46EB606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D46EB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB5C606A32D;
+	Thu,  3 Dec 2026 08:00:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AB5C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=m7oz8m83
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id CFE472074F;
-	Thu,  3 Dec 2026 08:59:44 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id fAS22jMSoeeB; Thu,  3 Dec 2026 08:59:43 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id CC1942067F;
-	Thu,  3 Dec 2026 08:59:43 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com CC1942067F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796284783;
-	bh=aJr8PzF8nQ+GHKCHzEFarm+IPRhsXX98obS+Asyf52M=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=m7oz8m832rO/OC8jbLRLJNOkPD5XqdkUrqykY6aQZd5O+wvYZViTSE+wr+sdHbjDF
-	 RGyQQjUi/WF4I2U0JfS+GwFIUL0FWP6P5Y6erH6ZdhP35y9AQTecO+d35/eXwnj8Qz
-	 p8op4h0/6Res4wKdNTLASktFvBnEPAS5eLLUL3a7lGf3VcBHjLx6ElPE6HdweYptZw
-	 CQ156KsOa91NPeX16q5ovnFVaPQ9+JM58hO2WeywTHqRkz7EhrxtlpTiNof/c4HVRD
-	 aeEaQXpQVzYOJZf4jvca68QSXc2BDW3XBzXaOrr+ifGcwTkFXAGm5K8+ApKqb+/DqD
-	 lRQeQGWwCtXKA==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 3 Dec
- 2026 08:59:43 +0100
-Received: (nullmailer pid 1116650 invoked by uid 1000);
-	Thu, 03 Dec 2026 07:59:43 -0000
-Date: Thu, 3 Dec 2026 08:59:43 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <davem@davemloft.net>, <kuba@kernel.org>, <herbert@gondor.apana.org.au>,
-	<netdev@vger.kernel.org>, Jianbo Liu <jianbol@nvidia.com>
-Subject: Re: [PATCH 21/22] Revert "xfrm: serialize state GC with device state
- flush"
-Message-ID: <axEhb1YV8LkH8Znl@gauss4>
-References: <20261201124252.1163254-22-steffen.klassert@secunet.com>
- <179621715417.3146.5170339497297011327@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=lNroO+4I
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4660CA2B82;
+	Thu, 03 Dec 2026 08:59:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796284803; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Bft0HpthCjMkE7AkI+KAP7J+gP5F+UCVH3aU1snhioU=;
+	b=lNroO+4IdnfHW0q0OWY51pmvTve96LPUs2QNz3JqhElo9Z0XW8Dwmubg3cO5EWUUPYR3O2
+	YUBjSNE9uW9XfSfYuBu+8wux4dA1V4K3gXwFJ+FYV3mi01Tz41jpI4xNTMrisuqA1lcDoy
+	cg+xQNTpn3IxZhk7xM3O7cDPZe4Ig1v2Jr5gpzSbdt+IugakWPP6CFY58I9iUGOHU7GuXV
+	Vyrv0uFKUEu/d/fwxFB5nXfgk0zWVaGFcm4pM7dEUUaXVm3XsUcRNNe2tVfNVG0dV0IxRU
+	iWBpuPRwa/2o/ltlLb5YCjbz6fQhdvFR/U0/2hM2m45qOFPV+Pwpckw3XiYfHQ==
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -81,136 +53,71 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179621715417.3146.5170339497297011327@kernel.org>
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
- (10.32.0.171)
+Date: Thu, 03 Dec 2026 08:59:58 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
+ <willemb@google.com>, Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Maxime
+ Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, Russell King <linux@armlinux.org.uk>,
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ thomas.petazzoni@bootlin.com, =?UTF-8?Q?Alexis_Lothor=C3=A9?=
+ <alexis.lothore@bootlin.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
+ control in the RX mode setup
+In-Reply-To: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+Message-ID: <8447f007330b046b0e074e0a9950b931@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Ccing the author of the patch.
+Hi Maxime
 
-On Wed, Dec 02, 2026 at 01:12:34PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] xfrm_dev_state_flush() in net/xfrm/xfrm_state.c no longer
->   guarantees that all device offload state for `dev` has been freed when…
-> 
-> --
-> 
-> Revert "xfrm: serialize state GC with device state flush"
-> 
-> This reverts the xfrm_state_gc_mutex. That mutex serialized
-> xfrm_state_gc_task() with the dev_gclist walk in xfrm_dev_state_flush().
-> The flush now takes a reference on each state it frees, and it relies on
-> "xfrm: Serialize device state teardown" so that only one caller frees the
-> device state.
-> 
-> Link: https://lore.kernel.org/netdev/aqfZNeR58HLm2x1o@secunet.com/
-> 
-> > diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-> > index 92c3631a43bf7..d48c88f2df64f 100644
-> > --- a/net/xfrm/xfrm_state.c
-> > +++ b/net/xfrm/xfrm_state.c
-> 
-> [ ... ]
-> 
-> > @@ -1018,7 +1015,6 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
-> >  out:
-> >  	spin_unlock_bh(&net->xfrm.xfrm_state_lock);
-> >  
-> > -	mutex_lock(&xfrm_state_gc_mutex);
-> >  	spin_lock_bh(&xfrm_state_dev_gc_lock);
-> >  	hlist_for_each_entry_safe(x, tmp, &xfrm_state_dev_gc_list, dev_gclist) {
-> >  		xso = &x->xso;
-> > @@ -1035,7 +1031,6 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
-> >  		}
-> >  	}
-> >  	spin_unlock_bh(&xfrm_state_dev_gc_lock);
-> > -	mutex_unlock(&xfrm_state_gc_mutex);
-> >  
-> >  	if (!hlist_empty(&flush_list))
-> >  		synchronize_rcu();
-> 
-> [Severity: Medium]
-> 
-> The commit message says "Nothing is left for the mutex to protect".
-> With "xfrm: Serialize device state teardown" applied, can
-> xfrm_dev_state_flush() still return before all of the device state for dev
-> has been freed?
-> 
-> The dev_gclist walk in xfrm_dev_state_flush() skips any matching state
-> whose refcount is already zero:
-> 
-> 	if (xso->dev == dev) {
-> 		if (!refcount_inc_not_zero(&x->refcnt))
-> 			continue;
-> 
-> This relies on the state GC freeing that state, and on the trailing
-> xfrm_flush_gc() waiting for it. However, xfrm_state_put() drops the count
-> to zero before the GC work is queued:
-> 
-> include/net/xfrm.h:xfrm_state_put() {
-> 	if (refcount_dec_and_test(&x->refcnt))
-> 		__xfrm_state_destroy(x);
-> }
-> 
-> net/xfrm/xfrm_state.c:__xfrm_state_destroy() {
-> 	...
-> 	spin_lock_bh(&xfrm_state_gc_lock);
-> 	hlist_add_head(&x->gclist, &xfrm_state_gc_list);
-> 	spin_unlock_bh(&xfrm_state_gc_lock);
-> 	schedule_work(&xfrm_state_gc_work);
-> }
-> 
-> Consider this interleaving:
-> 
-> CPU B (e.g. netlink delete, process context)
-> xfrm_state_put(x)
->     refcount_dec_and_test() -> refcnt == 0
->     <preempted before __xfrm_state_destroy()>
-> 
-> CPU A (NETDEV_DOWN or NETDEV_UNREGISTER for the same dev)
-> xfrm_dev_state_flush()
->     refcount_inc_not_zero() fails, x is skipped
->     flush_list is empty, so synchronize_rcu() is skipped
->     xfrm_flush_gc()
->         flush_work() returns at once, nothing is queued yet
-> 
-> Even when synchronize_rcu() does run because other states were collected,
-> it doesn't wait for a preemptible process-context putter.
-> 
-> In that case the flush returns while x->xso.dev, the netdev tracker
-> reference and the driver offload context are all still live. The driver's
-> xdo_dev_state_free() and netdev_put() then run later from
-> xfrm_state_gc_task(). That is after xfrm_dev_down(), xfrm_dev_unregister()
-> or bond_master_netdev_event() has already finished.
-> 
-> At the series base, the flush called xfrm_dev_state_free() on every
-> matching dev_gclist entry whatever its refcount was, and the mutex kept
-> the GC from destroying it at the same time.
-> 
-> The mutex didn't cover this gap either. The window comes from the
-> skip-on-refcnt==0 logic added in "xfrm: Serialize device state teardown",
-> which this revert depends on. The code is unchanged at the end of the
-> series.
+On 3.12.2026 08:31, Maxime Chevallier wrote:
 
-We had this race already before this series. Should be fixed, but also
-with a followup.
+> [...]
 
-> If a driver tears down its offload resources once the notifier returns,
-> could xdo_dev_state_free() then run against that torn-down state? On
-> unregister, would netdev_wait_allrefs() also be delayed until the GC work
-> runs?
+> Let's move the threshold setup in the DMA configuration path, making it
+> the only piece of code that touches this register. This is OK, as we
+> just set the thresholds, we don't change the FC status. That's also
+> what's done in other glues.
+
+nit: IMHO other functions still touch this register, maybe reword?
+
 > 
-> -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201124252.1163254-2-steffen.klassert%40secunet.com
+> The thresholds are now configured unconditionnally, that's also OK as
+> it doesn't affect anything else that TX FC, and only if it's enabled in
+> HW.
+
+unconditionnally -> unconditionally, that -> than
+
+> [...]
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c 
+> b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> index 613199da57c1..5a660d22b219 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> @@ -562,6 +562,12 @@ static void 
+> sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+>  		else if (mode < 128)
+>  			v |= EMAC_RX_TH_128;
+>  	}
+> +
+> +	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
+> +	v |= EMAC_RX_FIFO_FLOW_CTL |
+
+This bit is now always set. Is that fine with TX pause off?
+
+> [...]
+
+Thanks,
+Nicolai
