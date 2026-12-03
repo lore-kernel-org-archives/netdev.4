@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287188;
-	b=lRV/s8b/vLN2n/BLrwji708BG3WdAOv6we0zuXFEoRcZJR5snmeJ1oZQwAosabvUybhC
-	 uRqU/5cUdn2kQ7Sd50/8pysoY3fz4UW2+kcm0nRXd7sKwdtwTj6IhWi9ZusFTd12BjQz2
-	 YE04skGvva9xIYc1RXHwm1t9RgkZB0Adzn+5lO+WnF7C1r3pLmWjbY1HniB2vvqw23pv9
-	 ZlGkYA+3QyEWsmz/LYHt+10WMwB9LNVyoC1wwL++e4DQrqxbosFlRWzN5gbewstKHPIuh
-	 /8oQD6Axs3nuUfxhhfwfTG1YlRf0FraP3bc9d1IPCxf2JTRcCOq/cvnSZKMHEPkHBNQ==
+	t=1796287236;
+	b=1pEVL6pN9PPU8zTyEibMhWuM/j8foZK91q9+wgnafsnGNG8OgxBoM2kIDqzXOnRccTT0
+	 73UGGDac/VYgoqAimLk3YkXeBQ8L1rS4JCd3+rNAajpS5gViCHIFXhrLiLZ1rwaA8PUQt
+	 QorYbXbkGyj2iQnTt6hn+wZ1DksVj8PFk+aL9q7WJoAJXuue095681LOdJEKsJFN5nJvj
+	 UeWFKv9ziXM0IOoFPXjXELul7Nd1zP5to4mkKt4Wt/xhJ2kaTdWb85ZYV+rlpAIYDl+Og
+	 UoszhaxnHbluFKI/yET2HHQdOQyNg4wSekCr/ddDgOmc7sWW7kkaZZ9I0mqe2QJFIow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287188;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=yOCAr2J64GhKuiMe/l+C6PLBgdjYnwIpdRihuoX0BXA=;
-	b=GPLloBJH6Tn/IDuu8lb9LGTIChmnM8j2uURpZD0p2QveM8YOmr4rMEtLiyAzbObm8Zfe
-	 XHXmYhqQssAqENTeLeJaSgDkeRvFNG9M8WRFQIKJI/HoOm3qz8/HMbs8zKR5a9ghqT4Nq
-	 c4V7ttgqJfqDDHS7aEM4iBHDmkA8uy04jBgr9ZBQJO7RhBLjXOil+CEvrBAP3FBH2XZzp
-	 7fqtfXq2pUDkpe4ygpntYBByOD6nPU8PEonIoNFV39/NWP5xZBFm1/9OXmAUZGA5lXE2S
-	 3QC52QCV8JGR2+2XD6lspjeZWLt/1QWfySDveTGH/VcJVF4i+o+pb5tTpFgO3A5kulA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287236;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
+	b=vwoeMvyzVHEZoJwKKV8i/aQaeJUixsAc/086pM3l0yEVH8GzHZZRtD3pEvVfYLdwSrKB
+	 jDY1noShu2JQptk45j+im+0K1MfQByPHHRz3PMcBAz1Zc1FTvCTbwhBeE/j4g7DvpOOo/
+	 CH6CgEQd58PzcCmSaBjSiDgBE/K+gMi99DgAoSo9J5AMY43Dx49tCgVW4DM3xtduoLG28
+	 WbZ4eZzyFuG/GLMRDozXUTHc4ACRMalCdMtLSVz+CR4tqqoqIMO7Adc5uuhRFk2Fw4hlx
+	 qSG/GCe6C+3qfb0k5rfTJzmm2KNNVbVaNOGWNJEeujWLd5AysMHDvJMCs0QUfhBLTmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SSNsMGQ9;
-	arc=none smtp.remote-ip=95.215.58.139
-Received: from mta1.migadu.com (out-139.mta1.migadu.com [95.215.58.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnpKvYcf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62593606A32D
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62593606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5818D606A334
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SSNsMGQ9
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wN0xHqpy8bJPuQp/5RJNflEDED+QJXrsV9adSEeGsxU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796287185; v=1; x=1796891985;
- b=SSNsMGQ9At/c+hqgkidR3gm2mUfuaKEu4J80lQzELuy34A+J7tRYo3A37tFfu2vAj7Qe9Dq/
- DfBdlCRKKMcjnD/Wt4QkFtzQkzJ4Z1f8P1Z1DuQLGgXvgySXEexBd0eELUPjkI5bglsJT+O9d0d
- KWmIN7gWFeY+SuM+hdsD1p/U=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 11a3384faef43118;
-	Thu, 03 Dec 2026 08:39:45 +0000
-X-Mizu-Trace-ID: 11a3384faef43118
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 16:39:30 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: netdev-bot+sashiko@kernel.org
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	tonghao@bamaicloud.com, razor@blackwall.org, shuah@kernel.org,
-	jiangjiehua1@huawei.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net v2 2/3] bonding: update slave array on link change
- for broadcast mode
-Message-ID: <axEqwoKBn16RFXBz@fedora>
-References: <20261201-bond_broadcast_updelay-v2-2-969e1844f2c4@kylinos.cn>
- <179627939278.3146.9699110701797983880@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TnpKvYcf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB3F71F00924
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 08:40:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796287235;
+	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=TnpKvYcfvgbyHiFHkXpJZOQjyogoR5bSU8dKp00TXRc+ng5av7h+niOuJUOEtdTH2
+	 1aaeobnnJI+x2bt5jxmvS2inrXgrOSTRsHoRc2IypHzjVM/LZCuq2Tph4zjoOW5IrK
+	 El3UHjJcbOe2EsqywzmVhME3pYzhibAQUbHgBztT3mjbJ2eDaLUTkbYeLwkoIa53qR
+	 etfDdt9O1C3rXaFLVod/YT38RV2XXyHjWJDJvKGH6p2L6kwWKI+o4r+yKDOojy/5vc
+	 3uytJuN37jj5vVBNeLTyfWT5X3moBJxaxf2fhwpXpr/tGr9WbPKaJiJXVDH5OO0XSL
+	 iGTSwCpCArFWA==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so11486903e87.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 00:40:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHT0/FEFmbwlD5GwJk/zMzN5wJasRAoXNcoSzOextZ335p89SsXteHrvJ3y4kDkAUoHr8iIOG0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jM7DFGnJvFJOa6B1FjL+U1ufJouAzEQ742FcNxrBqo6jJE9mg
+	bXv6++qs81mZ2EekEPnk355wdVA1BBX4TiFSSlij0Kvqa9TGIHXzlNND4PlzEdQqDKWJUPLg3Gz
+	sNdc/0R/xHlOsYvfLsYekYBFxAPoM65E=
+X-Received: by 2002:a05:6512:2342:b0:5bf:f39f:cfc1 with SMTP id
+ 2adb3069b0e04-5c1bc800ad8mr12623670e87.31.1796287234698; Thu, 03 Dec 2026
+ 00:40:34 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -69,46 +59,60 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179627939278.3146.9699110701797983880@kernel.org>
+References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
+In-Reply-To: <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 09:40:21 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
+X-Gm-Features: Aa3M54oZcU-EeQaD9e3crPc0rtw6mY_vxxPM0jQ2BifFhC4MKmhDlv6AnBqJUZE
+Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 5/7] net: dsa: qca8k: select the four-byte
+ format before port activation
+To: filipp.dunsky@gmail.com
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Simon Horman <horms@kernel.org>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
+	Hans Ulli Kroll <ulli.kroll@googlemail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Russell King <linux@armlinux.org.uk>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, linux-arm-kernel@lists.infradead.org, 
+	linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 06:29:52AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 (2) · Low: 0 (2)
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In balance-rr, updelay is ignored for good after the bond has
->   been switched from broadcast mode.
+Hi Fil,
 
-This issue has been noted in the commit description.
+On Wed, Nov 25, 2026 at 9:50=E2=80=AFPM Fil Dunsky via B4 Relay
+<devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
 
-> - [Medium] bonding: stale usable_slaves in bond_change_active_slave() on
->   LINK_BACK promotion
+> From: Fil Dunsky <filipp.dunsky@gmail.com>
+>
+> Select the requested format from the CPU ports before DSA chooses its
+> tagger. Stop packet actors and verify the switch header state before
+> opening user ports. Use MDIO for management and preserve both conduit
+> MTUs.
+>
+> On teardown, retire flowtable lookups before changing the format.
+> Restore and verify the two-byte baseline before releasing the format
+> hold. The initial supported topology is the CS7542 dual-conduit QCA8337
+> arrangement; unsupported topologies remain rejected.
+>
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 
-This is a valid concern. I'm think maybe we should remove usable arrays
-for broadcast other than all these followup patches.
+Over 1000 lines of code added to the QCA driver?
 
-> 
-> Pre-existing issues:
-> - [Medium] This problem wasn't introduced by this patch, but ALB mode and
->   TLB with tlb_dynamic_lb=1 have the same stale usable_slaves problem…
-> - [Medium] This problem wasn't introduced by this patch, but balance-rr
->   never implements the rule in bonding.rst section 13.1 ('when a bonding…
-> - [Low] This problem wasn't introduced by this patch, but two comments
->   are stale.
-> - [Low] This problem wasn't introduced by this patch, but
->   bond_miimon_inspect() reads usable_slaves->count with a plain load…
+Just to handle daisy-chaining this with another tagger, or something?
 
-I will add these on my todo list.
+The idea with the taggers are to work independently of one another,
+not to incur enormous patches to handle this or that special case, they
+should be re-usable independently of how they are chained together
+so this patch is just one big warning sign that something is off with this
+patch series.
 
-Thanks
-Hangbin
+Yours,
+Linus Walleij
