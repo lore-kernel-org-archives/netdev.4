@@ -1,94 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304841;
-	b=XJTDiM1JwMhdXJzgwwXoLEBDgaxAAosO8v4myMrymljMFTHJ+LT7iqteXgQxPEKrTO8p
-	 Kv05Hrw4yiQ4UANhUtEu6pnIo/kjHQDlArf/vk3MKh36B0fllR8LPHly4ETvJD8Z9Wi++
-	 IG92FM0H6iAgoNNrMnNXS4vBEQuGbzhd5sm/0zBAOTLbevo8veUv2Z1BOxhKDhTy6rGGO
-	 AsAbXyzdm0pkLpzAqvozAfgQ0Wrnd+nYjoTBM5u4J1fpBA/Kjr41/bi65DRhtLwTljBzo
-	 M1Lsh+GPlfoRVaBkHdrwaKN0nXfGBdJxOm5/1YEDvT2qAJ5E+mklmA3NwLMAmR2aS4w==
+	t=1796305280;
+	b=1QUAmgguDLPSsSLjaMbDYFf5tOhrdO2+pcPEcTTrigYWwUSQmeYrS3ytogsb2lcn+3OS
+	 e0JURSaBlJf4fScyeGK3TVimXw/eMdByljar6yATVoJ0c0P9TisKf3teaGoIRix8DqpZu
+	 /Nq9ScUjzjvHU4G0qUJPvpcRplDVtz1vZ6qM6UZliJB6vKt5QUXZd6PCU/9VKkpGspmpN
+	 XZDCqywjycDRRnipV1FsAuMYE62Ouogvr4U3Ggk2Sv+0qdD3Z6ekTM0yUzb/hcw56RrP5
+	 sz6IJtrS4KLjABs22MBnhu9Qs2TEva7HW2AECD7Jt80grcbtETInXNN4kUS9/BM4pNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304841;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=5WKCQcDushwtpzoRuZUX4hzh0/cmcG25q3FJEs1UoFw=;
-	b=wOqV0ChcnkvIQE8ERkwfFg19CvtsbxvzHr9u6DTrohMeEJ4jV5aoL0ecxWtsU0q/a3EZ
-	 A7vwd29YH7gf4uFs3yuz16yQKYnrsJn6ApWmmdDAVwgbndHrcZOYfcrY2Dqz383bxBDuF
-	 CD5gm34CFNC3iSgH1qrzqei6G+SnYjlI2hVw9KE1H5ev/bAZD9+LjsZtFtICybJ+dFvBE
-	 Ttj1Ob6PKc+YZYBhJWr2SRgJKG7BBPT+JAHvMZ+OL2s3vL1PRmKaBpcxQ/kWuGUM0p0CB
-	 RaHG9ySoTu9cOOCto3nE+0vh+7K/WPxXiJwtbnVGu83ILeAPlA8BYZqa47frnQlKGew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305280;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VIHuX7FafUT5oEVpA+7Mt1hACt/q7/ni52oyyBFZixs=;
+	b=QAAvvtCj6sZhprHKV5pi5IpPpaeG7NMRHjavQ79IYL5tO71Ri4hp5cW1Ba7AFuCGTnAM
+	 0NQ4XbKwLAhP2VzDRO5R5+5Kbw3f8cJH9sE6GbXA94NKhbwTuQ3BjJtmW/YPwr4NKPxaP
+	 mhgbOvnfEPwC2gC3GXfGUw3JwkVv4Gf4oIAPpdu1uzHKzh2GQ2nEalk6X6MLREj4o3D4T
+	 vHnPTcwGCbw2A2WxZwvAjgzuBUPQXGFJaoOmncNaD5oWuXY8G70nhfIUe+2zSn4cEl5Hf
+	 G1B0dtwx/wcwBAC0EixB9PA47NNxXExKlrF2TWqWelffZF3bvZ3soX5uw2TC4GAVCyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Lh+Go0zC;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfxAxjdT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 417E9606A32D
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 13:34:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 417E9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 796F9606A322;
+	Thu,  3 Dec 2026 13:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Lh+Go0zC
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so5429558a91.3
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 05:34:00 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796304840; x=1796909640;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5WKCQcDushwtpzoRuZUX4hzh0/cmcG25q3FJEs1UoFw=;
-        b=mdslYtbFdzXjbQfyCqSPs2KAUZJg0R56vYs1WA6xFkBZVZdiAiPN2RA6XJrGeXU8up
-         yw3G7Np/enbg8SkoUeqAeOy3ZlBE/1qXNFkVQsUQove+OUNgPYHs3h5h64NSbqEO7Mjr
-         1WBZgfPFVjM0DI9H7CHKDeklIl1VrhPSsmJ/Qu6BlcTyPCKssyvrVTzTR96BQNeP07q7
-         tMsxtFu7TdN51FvbQ1b2T9ktcqo4fUXbUtooVyDZAnOku2BsJ0Fqmij5MVEQncvHln79
-         lQ7HE9gQg7QVqe8IoyftmGQoq5Ui+j/70wzIZDHs97s1BAOCBWPS9PM8JOilGHt0VLgd
-         Th+Q==
-X-Forwarded-Encrypted: i=1; AL+hErE5jU9iHRCwQBN8IhT9rM1PETic29vFjyk8nSbE/CgG3qiA/O3EMXjrXqH6sm1dqb1lHx3gXaY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Rv/uNf57zxW8xS9UD9MOVwscorYmCvSkdRK5aIZ4Hq0mWafVp
-	rAHdADnz05epYY9+P5syAJ+eTNOzhN7nr9bJCZ+Ol22gYpBBVFT+sV9vdOG1NqpixF4+6z3HNkx
-	w+Yrsgc+xXzwjdg5KkK4nXnL5c+DJ8OTxLgHvs3DD78Rio3N8eOaE3Zyp9LUzmij7Ms/qyKiXQv
-	mKnsuoqhrc3smri7mUoLmEyPB9AbZcaYPMTg6dq/VuZ0aWcH+UWAlaAipjupkyrZ09KL1dSZdsn
-	Wi/9HjCB/M=
-X-Gm-Gg: AZFdTZe1N6y9EkFfemUPk4zLyp3XuWKxm39SXmNsTKMKgnpNlGuTGmHcm4CyR5BRziS
-	d/eaqBvdoY7GTu/fe0Wmq6E9Mi8sIENuFI9LefTWL+AUhx5NZsN1hdpn+dgx8Um3gZ7ozib9qOy
-	nsVvlrqETasW9mhmrSfN3sZ49abGr24wHvxRLt/iZ+ij7jhAKjImvpLSCFLI7EdIYYxEQ5nyOEt
-	6kcZ4tNjSXlYTPOMku8IzDsmiZumSdTALw+SLRBa5hMjQ0PJUuJiOLz/TYwubfUTXVWykPl5NzB
-	aHjCoWifqZBXFDqqwT97F3i2r3zXDjj9znVoLVB6x1e/EYtGFqAoQAogqtcDxqKUViAFFxMUGT/
-	Emn8RuZ5PcPXgYpXCEVm39Ixe5njnVhnY/cnh3m1RcDHpycIDg4GrxPEb9GY9QU/fnPKyXePrYv
-	EBN9g0SdAUFgX8w5jOrAU+Z7jGJ+5qpGcIBCKgqw==
-X-Received: by 2002:a17:90a:da87:b0:3b0:9a2e:b494 with SMTP id 98e67ed59e1d1-3b41c95b089mr41325565a91.54.1796304840051;
-        Thu, 03 Dec 2026 05:34:00 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7bb9b71sm1802721a91.5.2026.12.03.05.33.59
-        for <netdev@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 03 Dec 2026 05:34:00 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8b5d8de9619so13675794b3a.0
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 05:33:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796304838; x=1796909638; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5WKCQcDushwtpzoRuZUX4hzh0/cmcG25q3FJEs1UoFw=;
-        b=Lh+Go0zCG5xC2+HHmrKXKZFFsn8IWSV1bBZE+/+rqpsUIjzXXA3UwTTdq0+dTAhhmU
-         h2Z677oFWV9IMdA+d98VcQ4AgEklqeGgPMsD7Wu2k/TlkeH/LpLQ66mgESEqD2Kbf6VD
-         RpHcqxHOxNhhB43PhV8DYKdOKoazYgxTBLT8s=
-X-Forwarded-Encrypted: i=1; AL+hErFA7O1Y7BW1VY7S8F1F/Yknf943QKJmu5Qh8XXCZ3BKButYmIxFpMDsan/fDjhf5tIuq+TvTls=@vger.kernel.org
-X-Received: by 2002:a05:6300:68c7:10b0:405:9fb7:c3fb with SMTP id adf61e73a8af0-4059fb7c50dmr23966445637.38.1796304838551;
-        Thu, 03 Dec 2026 05:33:58 -0800 (PST)
-X-Received: by 2002:a05:6300:68c7:10b0:405:9fb7:c3fb with SMTP id
- adf61e73a8af0-4059fb7c50dmr23966415637.38.1796304838056; Thu, 03 Dec 2026
- 05:33:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfxAxjdT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 333A41F00898;
+	Thu,  3 Dec 2026 13:41:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796305280;
+	bh=VIHuX7FafUT5oEVpA+7Mt1hACt/q7/ni52oyyBFZixs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mfxAxjdTchL+4vQyLOFcF1rC2xJ8wWdECO4FOa9Kx7g7B2++3Sa/VJXosto0sOaAT
+	 PtsLNswg7xGuC0KsX9jzPrIOJMxoAUqvX+0EXzRr06Utec+vlx/UQSypok8ElW3xCm
+	 MDdLX71WsCo+RFvnCVr7JpVMIiaRFMPR9AyXIMgDnWxS6R6d33a7J1SBcLvpke6myR
+	 RDbDwOXkyl82H7UYW7Sy6VvHuqaG7dI4rlHMJQQ/m14LvSLZb4LzSl/MkvnS5IcOAG
+	 m6qxCJ/xiWgf7AAGxKWHIT3TdAYKcJV4O3yI6EgKk6D58S/S7hG1EnqHNL+5/tnsZV
+	 rMF1dd8ns9B7A==
+Subject: Re: [PATCH net 1/2] devlink: Lock the shared instance directly for
+ cross-device rates
+From: netdev-bot+sashiko@kernel.org
+To: cratiu@nvidia.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, tariqt@nvidia.com, cjubran@nvidia.com,
+ dlinkin@nvidia.com, vladbu@nvidia.com, linux-doc@vger.kernel.org
+Date: Thu, 03 Dec 2026 13:41:18 +0000
+Message-ID: <179630527873.3146.8481195294038085787@kernel.org>
+In-Reply-To: <20261202133838.834971-2-cratiu@nvidia.com>
+References: <20261202133838.834971-2-cratiu@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -98,188 +65,281 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203112343.3524699-1-bjorn@kernel.org>
-In-Reply-To: <20261203112343.3524699-1-bjorn@kernel.org>
-From: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Date: Thu, 3 Dec 2026 19:03:46 +0530
-X-Gm-Features: Aa3M54q-vRydphLOQClruaQjsOqb0byQSyZxwOwoLrG-raTMl0RO3eE9UafQ_3g
-Message-ID: <CALs4sv09S0dhuBKYbheXMmgiF3xV7n_QZ_ayztt8EGTGpyEWuw@mail.gmail.com>
-Subject: Re: [PATCH net] bnxt_en: Acknowledge the NQ before completing NAPI
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: Michael Chan <michael.chan@broadcom.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000d465000661bacff4"
 
---000000000000d465000661bacff4
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-On Thu, Dec 3, 2026 at 4:53=E2=80=AFPM Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.=
-org> wrote:
->
-> On P5 and newer chips, NAPI tells the device how far it read the NQ
-> with a doorbell. Currently, a poll that finds the NQ empty does so
-> only with the IRQ re-arm, after napi_complete_done() returns true. It
-> returns false while busy polling or deferring IRQs, so a NAPI that
-> completes without re-arming never frees the notifications it reads.
-> Once the NQ is full, the device stops notifying of RX and TX
-> completions. TX times out, the reset fails to free and allocate rings,
-> and the device stays down.
->
-> Acknowledge what was read before completing NAPI, while the poll still
-> owns it. In IRQ mode the re-arm follows with the same index.
->
-> Found from the console logs of a BCM57504 in real use. Normal traffic
-> with deferred IRQs, e.g napi_defer_hard_irqs 100, gro_flush_timeout
-> 200000, lost the device in 19 seconds at 0.1 Mpps of 1500B UDP to one
-> queue. Also seen on the WIP AF_XDP series running preferred busy
-> polling. Both pass with this patch.
->
-> Fixes: 0fcec9854ab4 ("bnxt_en: Add new NAPI poll function for 57500 chips=
-.")
-> Signed-off-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
-> ---
->  drivers/net/ethernet/broadcom/bnxt/bnxt.c | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethe=
-rnet/broadcom/bnxt/bnxt.c
-> index 85ce4b2e297e..9f8ceca047f7 100644
-> --- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> +++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-> @@ -3419,7 +3419,14 @@ static int bnxt_poll_p5(struct napi_struct *napi, =
-int budget)
->
->                         __bnxt_poll_cqs_done(bp, bnapi, DBR_TYPE_CQ_ARMAL=
-L,
->                                              budget);
-> -                       cpr->cp_raw_cons =3D raw_cons;
-> +                       /* Busy polling and deferred IRQs keep the NQ dis=
-armed.
-> +                        * Free what was read while the NAPI is still our=
-s, or
-> +                        * the NQ fills up and the device stops notifying=
-.
-> +                        */
-> +                       if (raw_cons !=3D cpr->cp_raw_cons) {
-> +                               cpr->cp_raw_cons =3D raw_cons;
-> +                               BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
-> +                       }
->                         if (napi_complete_done(napi, work_done))
->                                 BNXT_DB_NQ_ARM_P5(&cpr->cp_db,
->                                                   cpr->cp_raw_cons);
->
-> base-commit: 7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b
-> --
-> 2.53.1
->
+Critical: 0 · High: 0 · Medium: 1 · Low: 4
 
-LGTM, thanks
-Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
---000000000000d465000661bacff4
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+- [Medium] devlink_shd_inherit() in net/devlink/core.c has a lifetime
+  race (TOCTOU) on the shared instance.
+- [Low] This Fixes:-tagged deadlock fix adds and exports a new driver-
+  facing API, devlink_shd(), with EXPORT_SYMBOL_GPL in…
+- [Low] The devlink_shd() kernel-doc in net/devlink/core.c says the
+  returned instance is "valid until devlink_free() of @devlink", and the…
+- [Low] Documentation/networking/devlink/index.rst (lines 49-50) says the
+  shared instance "is inherited at register time by all instances nested…
+- [Low] Two pieces of documentation still describe the old model at the
+  end of the series.
 
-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
-/HTPxpDrr4vzZL0yoc9XefyCbdiwfyFl99oBekp+1ZxXc5bZsVhRPVyEWFtCys66nqu5cU2GPT3a
-ySQEHOtIKyGGgzMVvitOzO2suQkoMvu/swsftfgCY/PObdlBZhv0BD97+WwR6CQJh/YEuDDEHYCy
-NDeiVtF3/jwT04bHB7lR9n+AiCSLr9wlgBHGdBFIOmT/XMX3K8fuMMGLq9PpGQEMvYa9QTkE9+zc
-MddiNNh1xtCTG0+kC7KIttdXTnffisXKsX44B8ECAwEAAaOCAd0wggHZMA4GA1UdDwEB/wQEAwIF
-oDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3Nl
-Y3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEF
-BQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1Ud
-IAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIB
-FiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAy
-hjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJAYDVR0R
-BB0wG4EZcGF2YW4uY2hlYmJpQGJyb2FkY29tLmNvbTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNV
-HSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAdBgNVHQ4EFgQUxJ6fps/yOGneJRYDWUKPuLPk
-miYwDQYJKoZIhvcNAQELBQADggIBAI2j2qBMKYV8SLK1ysjOOS54Lpm3geezjBYrWor/BAKGP7kT
-QN61VWg3QlZqiX21KLNeBWzJH7r+zWiS8ykHApTnBlTjfNGF8ihZz7GkpBTa3xDW5rT/oLfyVQ5k
-Wr2OZ268FfZPyAgHYnrfhmojupPS4c7bT9fQyep3P0sAm6TQxmhLDh/HcsloIn7w1QywGRyesbRw
-CFkRbTnhhTS9Tz3pYs5kHbphHY5oF3HNdKgFPrfpF9ei6dL4LlwvQgNlRB6PhdUBL80CJ0UlY2Oz
-jIAKPusiSluFH+NvwqsI8VuId34ug+B5VOM2dWXR/jY0as0Va5Fpjpn1G+jG2pzr1FQu2OHR5GAh
-6Uw50Yh3H77mYK67fCzQVcHrl0qdOLSZVsz/T3qjRGjAZlIDyFRjewxLNunJl/TGtu1jk1ij7Uzh
-PtF4nfZaVnWJowp/gE+Hr21BXA1nj+wBINHA0eufDHd/Y0/MLK+++i3gPTermGBIfadXUj8NGCGe
-eIj4fd2b29HwMCvfX78QR4JQM9dkDoD1ZFClV17bxRPtxhwEU8DzzcGlLfKJhj8IxkLoww9hqNul
-Md+LwA5kUTLPBBl9irP7Rn3jfftdK1MgrNyomyZUZSI1pisbv0Zn/ru3KD3QZLE17esvHAqCfXAZ
-a2vE+o+ZbomB5XkihtQpb/DYrfjAMYICVzCCAlMCAQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UE
-ChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMfR2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0Eg
-MjAyMwIMClwVCDIzIfrgd31IMA0GCWCGSAFlAwQCAQUAoIHHMC8GCSqGSIb3DQEJBDEiBCB2tIS/
-9dgAEUgdgiLgG1vSALoZiXw0tYcTKmcsU92/MzAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwG
-CSqGSIb3DQEJBTEPFw0yNjEyMDMxMzMzNThaMFwGCSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEq
-MAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYIKoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCG
-SAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQCI9wbj74QjOy0/TS0uDxUajs4eqJ2tfwob35LqHrLX
-eUN2jbx6m4jdIhDpb4BxTmKdT+h11NBZvSGt68PcxlQuDrE4lh2uarYhY4anWmbjLV41mU4eRVPH
-QMXPp6qGukLoXs8QqJ80CjLxWW0Yz3qgHYMlIr6a1v3lJb8OTIHJiJ3gvaf4sZhig+Obebqrnd16
-Dc4PJF39fd7EnRzTEWd09cQch6a2FBuu/q5C5PFpGZ3A4X8be6V+zXlt3jrj4b95UQKjBcXB3+w4
-cpTCv5aNGQfSK294r/MoMQk+MuPYqR8pUlUFAw7Azloq8th8h9tQH+Box7CKr1/S5ySkbunF
---000000000000d465000661bacff4--
+--
+
+devlink: Lock the shared instance directly for cross-device rates
+
+This commit stops devl_rate_lock() from walking the nested devlink chain.
+Instead, the topmost shared instance is stored in struct devlink::shd,
+which is inherited from the nested-in instance at devl_register() time,
+and devl_rate_lock() locks that instance directly. This avoids an mlx5
+deadlock between SF teardown and PF unbind/reload. A new devlink_shd()
+accessor is exported for drivers.
+
+> diff --git a/Documentation/networking/devlink/index.rst b/Documentation/networking/devlink/index.rst
+> index 03f49389a7550..aebfa5c067519 100644
+> --- a/Documentation/networking/devlink/index.rst
+> +++ b/Documentation/networking/devlink/index.rst
+> @@ -46,6 +46,13 @@ sure to respect following rules:
+>  The nested devlink info is exposed to the userspace over object-specific
+>  attributes of devlink netlink.
+>  
+> +A shared devlink instance (see ``devlink_shd_get()``) is inherited at
+> +register time by all instances nested in it, directly or indirectly, and
+
+[Severity: Low]
+Is "inherited at register time by all instances nested in it, directly or
+indirectly" accurate in every case?
+
+devlink_shd_inherit() runs only once, from devl_register(), and copies
+whatever ->shd the parent has at that moment. It returns early if
+devlinks_xa_get() does not find the parent registered, or if the parent
+has no ->shd yet. Since the field is immutable, nothing inherits it later.
+
+So a nested instance registered before its intermediate parent keeps
+shd == NULL for good and stores its rates locally.
+
+The struct devlink::shd comment already has the "if that is already
+registered" condition. Should index.rst state the same condition?
+
+> +can be obtained with ``devlink_shd()``. Devlink core may take the shared
+> +instance lock while holding a nested instance lock, without taking the
+> +locks of intermediate instances. Hence, the shared instance lock must not
+> +be held while waiting for any nested instance to be torn down.
+> +
+
+[ ... ]
+
+> diff --git a/net/devlink/core.c b/net/devlink/core.c
+> index 9b844e0c1bd2d..07b409198e41e 100644
+> --- a/net/devlink/core.c
+> +++ b/net/devlink/core.c
+
+[ ... ]
+
+> @@ -401,6 +385,44 @@ struct devlink *devlinks_xa_lookup_get(struct net *net, unsigned long index)
+>  	return __devlinks_xa_find_get(net, &index, index);
+>  }
+>  
+> +/* Inherit the shared instance from the nested-in instance, if any. */
+> +static void devlink_shd_inherit(struct devlink *devlink)
+> +{
+> +	struct devlink *parent, *shd;
+> +
+> +	if (devlink->shd || !devlink->rel)
+> +		return;
+> +
+> +	parent = devlinks_xa_get(devlink->rel->nested_in.devlink_index);
+> +	if (!parent)
+> +		return;
+> +
+> +	shd = READ_ONCE(parent->shd);
+> +	if (shd) {
+> +		refcount_inc(&shd->refcount);
+
+[Severity: Medium]
+Can this race with the parent being unregistered and freed?
+
+devlinks_xa_get() only checks the DEVLINK_REGISTERED mark and takes a
+reference with devlink_try_get(). That reference keeps the parent's
+memory alive but does not keep the parent registered. Nothing here holds
+the parent lock or rechecks devl_is_registered().
+
+If another thread runs devl_unregister(parent) and devlink_free(parent)
+in this window, devlink_free() drops the parent's reference on its shd:
+
+devlink_free(parent)
+    if (devlink->shd && devlink->shd != devlink)
+        devlink_put(devlink->shd);
+
+Suppose the shared instance was already torn down through
+devlink_shd_put()->devlink_shd_destroy()->devlink_free(shd). Then that
+put can be the last reference, and it queues devlink_release() through
+queue_rcu_work().
+
+The child is not in an RCU read-side section here. The plain
+refcount_inc() would only warn on zero, and the dangling pointer would
+still be stored in child->shd.
+
+After the grace period, devlink_release() destroys the mutex and calls
+kvfree() on the shared instance. Would the later uses then touch freed
+memory? These include devl_lock(shd) in devlink_rates_shd_move() and
+devl_rate_lock(), the rate_list walks, and the final
+devlink_put(devlink->shd) in devlink_free(child).
+
+The removed devlink_nested_in_get_lock() took the parent's lock and
+checked devl_is_registered(), which ruled this out.
+
+mlx5 does not seem to hit this today. Its remove_one() tears down the
+nested SF and mlx5e instances before mlx5_shd_uninit() and
+mlx5_devlink_free().
+
+A related, more theoretical question: nothing seems to order the parent's
+WRITE_ONCE(devlink->shd) before its xa_set_mark(DEVLINK_REGISTERED)
+against the child's lockless READ_ONCE(parent->shd). On weakly ordered
+CPUs, could the child see the mark but read a stale NULL shd?
+
+Would any of these close the window?
+
+  - taking the shd reference with devlink_try_get() or
+    refcount_inc_not_zero() and skipping inheritance on failure
+  - locking the parent and rechecking devl_is_registered()
+  - moving the parent's devlink_put(shd) into devlink_release()
+
+> +		devlink_rates_shd_move(devlink, shd);
+> +		WRITE_ONCE(devlink->shd, shd);
+> +	}
+> +	devlink_put(parent);
+> +}
+> +
+> +/**
+> + * devlink_shd - Get the shared devlink instance a devlink instance belongs to
+> + * @devlink: devlink
+> + *
+> + * A shared devlink instance belongs to itself. Other instances inherit the
+> + * shared instance of the instance they are nested in when registered.
+> + * The returned instance is immutable and valid until devlink_free() of
+> + * @devlink. No reference is taken, so don't pair with devlink_shd_put().
+
+[Severity: Low]
+Is "valid until devlink_free() of @devlink" accurate when the shared
+instance has already been destroyed?
+
+When the devlink_shd refcount reaches zero,
+devlink_shd_put()->devlink_shd_destroy() runs devl_unregister(),
+kfree(shd->id) and devlink_free() on the shared instance. That happens
+regardless of the devlink->refcount references that nested instances take
+in devlink_shd_inherit().
+
+In mlx5, remove_one() calls mlx5_shd_uninit() before mlx5_devlink_free().
+For the last PF, devlink_free(PF)->devlink_rates_check()->devl_rate_lock()
+therefore locks and walks the rate_list of a shared instance that is
+already unregistered and has been through devlink_free().
+
+The PF's reference keeps the memory and the mutex alive, so this is not a
+memory safety problem in-tree. Could this kernel-doc, and the
+struct devlink::shd comment, say that the returned instance may already be
+unregistered and that shared state such as shd->id may be gone?
+
+> + *
+> + * Return: shared devlink instance or NULL.
+> + */
+> +struct devlink *devlink_shd(const struct devlink *devlink)
+> +{
+> +	return READ_ONCE(devlink->shd);
+> +}
+> +EXPORT_SYMBOL_GPL(devlink_shd);
+
+[Severity: Low]
+This isn't a bug, but is this export needed in a Fixes: tagged patch? No
+in-tree module seems to use devlink_shd(). The only caller is
+devl_rate_lock() in net/devlink/rate.c, which is built into the same core.
+
+mlx5 is the only driver that sets supported_cross_device_rate_nodes, and
+it still takes its QoS lock based on its own mdev->shd:
+
+drivers/net/ethernet/mellanox/mlx5/core/esw/qos.c:esw_qos_lock() {
+    ...
+	if (dev->shd)
+		devl_lock(dev->shd);
+	else
+		mutex_lock(&dev->priv.eswitch->state_lock);
+    ...
+}
+
+The kernel-doc above also calls the returned instance "immutable".
+However, for nested instances devlink_shd() returns NULL before
+devl_register() and non-NULL afterwards. The "Immutable once set" wording
+in the struct comment is more precise.
+
+[ ... ]
+
+> diff --git a/net/devlink/rate.c b/net/devlink/rate.c
+> index e727c8b8b33ea..ad6838f280923 100644
+> --- a/net/devlink/rate.c
+> +++ b/net/devlink/rate.c
+> @@ -30,34 +30,27 @@ devlink_rate_leaf_get_from_info(struct devlink *devlink, struct genl_info *info)
+
+[ ... ]
+
+> +/* Locks and returns the instance where rates of 'devlink' are stored. */
+>  static struct devlink *devl_rate_lock(struct devlink *devlink)
+>  {
+> -	struct devlink *rate_devlink = devlink, *parent;
+> +	struct devlink *shd = devlink_shd(devlink);
+> +	struct devlink *rate_devlink;
+>  
+>  	devl_assert_locked(devlink);
+>  
+> -	while (rate_devlink->ops &&
+> -	       rate_devlink->ops->supported_cross_device_rate_nodes) {
+> -		parent = devlink_nested_in_get_lock(rate_devlink);
+> -		if (!parent)
+> -			break;
+> -		if (rate_devlink != devlink) {
+> -			/* Unlock intermediate instances. */
+> -			devl_unlock(rate_devlink);
+> -			devlink_put(rate_devlink);
+> -		}
+> -		rate_devlink = parent;
+> -	}
+> +	rate_devlink = shd && devlink_rates_cross_dev(devlink) ? shd : devlink;
+> +
+> +	if (rate_devlink != devlink)
+> +		devl_lock(rate_devlink);
+>  	return rate_devlink;
+>  }
+
+[Severity: Low]
+This isn't a bug, but devl_rate_lock() no longer walks ancestors and the
+comment in devl_rate_nodes_destroy() still uses the old wording:
+
+net/devlink/rate.c:devl_rate_nodes_destroy() {
+    ...
+		/* This could destroy rate objects on other devlinks in the
+		 * same hierarchy under 'rate_devlink'. This is safe because
+		 * the shared common ancestor is locked so there can be no
+		 * other concurrent rate operations on devlink_rate->devlink.
+		 */
+    ...
+}
+
+Should it say the shared instance is locked, to match the updated
+supported_cross_device_rate_nodes comment in include/net/devlink.h?
+
+Also, the API Functions list in
+Documentation/networking/devlink/devlink-shared.rst still only names
+devlink_shd_get(), devlink_shd_put() and devlink_shd_get_priv(), and not
+the newly exported devlink_shd().
+
+The Locking section of devlink-shared.rst is also out of date after this
+patch. The follow-up commit "devlink: Restore parent -> nested instance
+locking order" rewrites that section.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202133838.834971-1-cratiu%40nvidia.com
