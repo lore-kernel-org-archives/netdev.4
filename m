@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262053;
-	b=E/iEkyc1c8RT/uT1cB6xzJS/vFedQQicyNNFjYyI1y2YM96Ne7AKMlZOSWwDkDBW1ETY
-	 wRHrHhJH3NnHkwVcdJAwWN4KYaXCXoP8s0SAsYd8TiPXcLXj8y9kHv/XvPJv1H/n8YwYA
-	 Z0gxC3XixAC5Zowp0Np+377COCmffWbMFzYWq+8iHzZAPxx6a6kKTBrJ3NMJG0WtDi+jW
-	 b/bO94S8EQ2mXrou7NgaJh9BQHKv1YrLDOMzd2SmaTX5REzRujreDKXvxLfZhRueFd7tT
-	 By0kSba13X/CCsfM2c8XZ+4+9ylpoF3Sq3X2BwFaQOgsIc21QzX7eQWIbupI+fREf+g==
+	t=1796262872;
+	b=pFbZA/309YMNWvofS9lklljHAmY4X2EgZwgT4wHiPgEu5HNs/14Kejr9iXejpuSgAGrO
+	 Sj17+f+0IBfycEoreW7ZFvuI18iT9Gaeik99StKxlWe5ggNjNdTiLpB1vxPjW37HV9dWs
+	 pAWWw5JdxCE+LrR05wBnA3umdilwmK8Svq+oMYzV/TL3ZU6xKOrkhRCbaZYgiZVtwAbhM
+	 lgYaSjcZpXt0w6ebCVxsNaxr/nD7BA0rDp1jzyUgZs1ehaXHPEYhxxIggu9CnyxzNf3KI
+	 Sz/rIQb2lPivdq+nuXol/gRI25wI70jBgIjJ8x61qjMofGz0X+KkrNAwJFEWPiuKL7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262053;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=g2yHHKswGUO7Rp6unIjMTP4walSGHDMOMK+qip3SO4s=;
-	b=Qdw6YSPpuGo4FFV99vNiIVgheU0KuZSek2buditLI9qIutT+ndU2ZNQS+iDouhNRat0u
-	 7la9TjQ0hXyhX5xMfJk8JfZHtVuIRH+K5thNcX8o/BuSpV2P4LAoTvGbbht0KCsyMysjA
-	 oCEmfy0+hr4jhlksbZmJf3CSPjNTHwN5fw7AbEf67wF1Mqk8ohZFoR75ArHx+ZFbw7wQs
-	 sZ24BYmkqW1qdgNNhK67GRcT3fD6vn+E5ppbHLoFnkHuaLufasQkmuZBx6iZzy93UlIcB
-	 WtwMhSu/EtE9doOudpFjArvKdhIwkUgn5HAr4mAqv8MSgb88m/0yYjlQW0aly82cZxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262872;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=oMH2qyDlUTDFdNpXd9VdB/jN7L51B92pLjaAlx20g40=;
+	b=C4iq2hlI7u8VtpukEeXCpHH5Nuvj7/11pM7sV+RROPfDfFxQW2UDgRXBPIWMr7x+Vm2Z
+	 VWxVrpuObgBX3ycqxi+us1cVuF9xdgNGDlOPtHNSSf+atrcf5l4bV0RlQliX1HseuxAtJ
+	 AZ6jvXoM38As593chP55qTeXDCxzygmBGPVz/AxeD/fFVQhBicrh7gpnVUmb4HbECdrNG
+	 +tdUpE4tpnJWX62SrM2cTsTdHnj7Rq5S9RHwCN70Yq+BjPJ4JdpFpB5xF65H33atco5mS
+	 Dqq1s8v5ORJcCjek18t2YuaMCzk9Ign6W9oT0JzMPxKNlNY4QclnkICWvkeIZgr1WYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FIj1doZT;
-	arc=none smtp.remote-ip=91.218.175.161
-Received: from mta0.migadu.com (out-161.mta0.migadu.com [91.218.175.161])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46276606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 01:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46276606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FIj1doZT
-X-Envelope-To: netdev@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=f77DSBFyyoz8vhG4srljna96UGyKHYq51rPtQDDZa+Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796262050; v=1; x=1796866850;
- b=FIj1doZTt3rTPOYGIr7zqbbRIv9AsiIcAYagz5/lf4o3cVY7hKCNSx81I+6XHtiTrj7Imrhm
- RwneLiak5xJrPuKqN3IqJR3aw2Rak6F1ivUmg6GMeiRovEyRgWqlLCE4O3A0MQRpJuLp9Bsv8+s
- 2Bu85Ac7tkNyIZoi3pMXEj3I=
-X-Envelope-To: netdev@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id dd0ec7c90abeaeab;
-	Thu, 03 Dec 2026 01:40:49 +0000
-X-Mizu-Trace-ID: dd0ec7c90abeaeab
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 09:40:39 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev-bot+sinfo@kernel.org, Jay Vosburgh <jv@jvosburgh.net>,
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0612E606A336;
+	Thu,  3 Dec 2026 01:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0612E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 5A11AC9311; Thu,  3 Dec 2026 10:54:31 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Michael S. Tsirkin <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	David S. Miller <davem@davemloft.net>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next] bonding: roll back fail_over_mac if enslave
- fails
-Message-ID: <axDIJYh7OVeBqfQl@fedora>
-References: <20261124-bond_fail_over_mac-v1-1-9caee319331f@kylinos.cn>
- <179552388563.3294.14587394953378202358@kernel.org>
- <7b2988d2-732c-4de2-8f54-8e6ecb08ef3b@redhat.com>
+	Simon Horman <horms@kernel.org>,
+	Eugenio Pérez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	Björn Töpel <bjorn@kernel.org>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v10 2/6] um: vector: trim skbs before verifying the
+ header
+Date: Thu, 03 Dec 2026 10:53:19 +0900
+Message-ID: <20261203.rfcv10.52108.2.zakinko@snowrabbit.org>
+In-Reply-To: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
+References: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -72,68 +70,65 @@ List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <7b2988d2-732c-4de2-8f54-8e6ecb08ef3b@redhat.com>
 
-Hi Paolo,
-On Wed, Dec 02, 2026 at 10:35:53AM +0100, Paolo Abeni wrote:
-> On 11/24/26 13:38, netdev-bot+sinfo@kernel.org wrote:
-> > Hi!
-> > 
-> > This is an automated message. This series looks like a fix, but its
-> > commit messages seem to be missing some information:
-> > 
-> >   - How the issue was discovered, e.g. hit in production, hit during
-> >     development, syzbot report, manual code inspection, LLM or static
-> >     analysis tool scan.
-> > 
-> >   - Whether the issue was actually triggered, or is only theoretical
-> >     (e.g. found by LLM and not proven at runtime). If it was triggered
-> >     please include the symptoms, like the stack trace or kernel messages.
-> > 
-> > Please do not repost the series just to address the above. Instead,
-> > reply to this email with the missing information, so that reviewers
-> > can take it into account.
-> > 
-> > *IMPORTANT*: If you do repost (for other reasons) - please include
-> > the relevant info in the cover letter or commit messages.
-> 
-> Please answer the above questions.
+From: Michael S. Tsirkin <mst@redhat.com>
 
-Oh, I thought this is only for fixes to net.
+The vector receive path over-allocates the skb and only trims it
+to the received length after the transport header is verified.
 
-The issue is discovered when I tried to restruct bond_enslave().
-It could be reproduced via
+A follow up patch will complete the packet checksum in software within
+virtio_net_hdr_to_skb so we need the packet trimmed (otherwise the
+checksum would be computed incorrectly over the unreceived tail of the
+buffer).
 
-bash-5.3# ip link add wg0 type wireguard
-bash-5.3# ip link add bond0 type bond mode active-backup
-bash-5.3# ip link set bond0 xdpdrv obj xdp_dummy.bpf.o sec xdp
-bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
-                "fail_over_mac": "none",
-bash-5.3# ip link set wg0 master bond0
-Error: Slave does not support XDP.
-bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
-                "fail_over_mac": "active",
+Trim first, so the import sees the packet as it was received.
 
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ arch/um/drivers/vector_kern.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-After the patch, the fail_over_mac will not be changed by a failed enslave.
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index e902e78c5ff6..828bd61995b8 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -873,6 +873,7 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 
+ 	if (skb != NULL) {
+ 		if (pkt_len > vp->header_size) {
++			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					vp->header_rxbuffer, skb, vp);
+@@ -887,7 +888,6 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			vp->dev->stats.rx_bytes += skb->len;
+ 			vp->dev->stats.rx_packets++;
+@@ -989,6 +989,8 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 	for (i = 0; i < packet_count; i++) {
+ 		skb = (*skbuff_vector);
+ 		if (mmsg_vector->msg_len > vp->header_size) {
++			pskb_trim(skb,
++				mmsg_vector->msg_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					mmsg_vector->msg_hdr.msg_iov->iov_base,
+@@ -1013,8 +1015,6 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb,
+-				mmsg_vector->msg_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			/*
+ 			 * We do not need to lock on updating stats here
+-- 
+2.54.0 (Apple Git-157)
 
-bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
-                "fail_over_mac": "none",
-
-> Also any changes to have this scenario covered by self-tests?
-
-We generally try our best to avoid failures during enslavement, since we have
-a lot of rollback work to handle. The reproducer for these bond_enslave
-rollback paths relies on XDP checking failures. I’ve moved that XDP check
-earlier in bond_enslave with the patch:
-"bonding: check XDP support before enslaving changes state" [1].
-
-Once that XDP patch is applied, this class of issue will become difficult
-to reproduce. Therefore, I do not plan to add a selftest for it.
-
-[1] https://lore.kernel.org/all/20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn/
-
-Thanks
-Hangbin
