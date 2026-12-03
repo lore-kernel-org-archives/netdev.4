@@ -1,74 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332167;
-	b=MIDNkIQLDj0HCJfBezXIATFuD/uwYZXABVOPOy3Vcs/p4FESu4GT8R1k0rcDge4RKrOU
-	 HtlJJ3xId06S05q9X4dAaJjxYhhJaLxmVukw167xT99P1NmTesUm03iZLEXO8aChz+m39
-	 0pV8zayKatrLNzd+4+JmNrSBg0KkjWMZ491K0w8/eQc7tj4qj6sExn7Sd5meGOnPtdHcX
-	 M75zGrJb3CXUK8uoPBsseY/jgpQHFA539zvcQwnWG5n5GJCUOsoI0boAIB4bN9y/5Eiy3
-	 Q/URAe+JkCE+zeECeJQfpiwlqYqsqfsh/+avuMREikOw9fUU4cAXto8dkmeiUDHILug==
+	t=1796332162;
+	b=dOfd73ZwOjkw2RnhFHVMnbwWGugtrSX+HgNJZO0CCPK5cFMjCXPgUytmbDFWYN+9bU8z
+	 zfM9Jiaya87TYL1PTQ2uoQeJM5yN6zktxQah3uzllEK8Yss85h7kkZalPu/L4XZk/j9cr
+	 Q67Xpc+1FDqbsYhQsobHsppTYLMTrfa62x7jG6NqYLegjUcIyl3B5bxLCclYs4nyrTwVl
+	 wJu8pZEBqogiZuKDnXCYBMNoc/8g93fvWiUD/1tJOccT6ZfdUx10gtixQjymfAjSyGfAR
+	 DbYMl43cNp+yVcOXEC0a41S3gS+U637Y19BrUBnOOblCEfZDZXZRvAfUTjv1kyk5idg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=WoXEcB8xFCya/zHgQZ5cR009nXFLSB3/PGYYl5qdkco=;
-	b=o1CyyPUfDx/IW9XnAD0KjEZUBGqq6fqKH8CinFXDO85Z0Zq0hYNb8zDp2GHx/EtDT+wU
-	 tywS6BHhyNhTW+tqyKAWSbgPghcyj4Sm8tf1DTCIU1HJRXT1o8oVfSVSwkamfg1mfLWYD
-	 kMIK5jDMafhg2waI3Hl+COT7Sxd0cADMB3Ke/WMMnsrIOrNLmcznrh9VPtq9WPp5QJq3/
-	 57NExfLH1JWs9TBkuaR2897I9LDjWW/5GD0uSvWSWA2Tmu2Su4XulsDkg59ZtXt7svGqJ
-	 4+sGWNjl1/35M9/E02UjsUvTt7gsouPzlr2ANTo91+D6xaglwnZ68RNKCMxZxHspe7g==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=9LKFGCjL8yNWkBHduGTS2sm41p6/HmCa6WJFSdnkPf4=;
+	b=kgIXDAUL1kc0ozI9hiv5atHLOROEVmj3HysMxIQCsq496GYwWgLKbsNCGRwGXfc3yM+b
+	 90nrKuV/3rMEwURs9ppaAntWJgNO1xzBRtoj3wcPyg5A+vYTOn/m/eJeb/OxG5csb99DL
+	 sTcIMFTghXYQ28VkxsnmM8JWE/8fk7cLeQ4okIMZN0Ksb6x6g47hPVFlrvgtKcBNZAh/t
+	 azgvCAdVwpSuVc2LtIJ/2OxIjE5bocjlShAb+r5CCGFvDER464ycjfOJFNrEDSEQK90s5
+	 M9k+UhBWflb/lyIUTmheb55QQb+qIybNEV3IjzZsu3w9PXwAxUJvUcwmCIlrmPwDQ9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tavip.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hMY44FY4;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XErNMVOo;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00056606A6BC
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 21:09:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00056606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB62606A33D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 21:09:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB62606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tavip.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hMY44FY4
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f045e399acso188065ad.2
-        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 13:09:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XErNMVOo
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so32987a91.1
+        for <netdev@vger.kernel.org>; Thu, 03 Dec 2026 13:09:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796332166; x=1796936966; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WoXEcB8xFCya/zHgQZ5cR009nXFLSB3/PGYYl5qdkco=;
-        b=hMY44FY41Oxgs3mKIeHpLq8wTZL1c8DZkTOelKNNosAeiNCpq4QNdBYtku8gxrHxo1
-         piW+rhTJToTuUOqV6rydrh/VAD7swNVq3k68G81tQFZzNhDzlLYReEmTrwwAbPnLYKzY
-         75TcUd8emKNya7clPLpgLEddtatEP9b9uL9T7Iv9VPSXd80/RN5ZAvyhlWnsp6WCDI2f
-         k/d2FmE/cunQ9ClPM3JYW7y5j7z/CSWDw1wyiIWfod3U//zwciN0qWdOQaV+aNxwD8A9
-         5VQQqyM2Dq90eMgqUJKj7EQC8PeNEE5KtCL5NkfC1lcFj1wUbraR+WKtCl/YQ1K8juGL
-         hcYg==
+        d=google.com; s=20260707; t=1796332162; x=1796936962; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9LKFGCjL8yNWkBHduGTS2sm41p6/HmCa6WJFSdnkPf4=;
+        b=XErNMVOo+Y7bmuL03U/NiYmFJizzgiOZI3C7o+ZckhTcs8oq+Xw5m9afVg33exQ0ch
+         lXPli7ktfJaoDJQL6KzJalJ5AlDoRNuZnyLrXAi/u5A5RgAN2l66BQYASjRa++IAVNaC
+         SHGFia/HGG0G8YgRl0/rexQ9+ChrZIqUYpw5J9mRRonp9cMNZbmD6e7kIRHf9neWNjrI
+         KT+wJPD/EmZNsKMe+QYh3vTPY4dFnexHENGIUVfm+E+7420Kh8sLJ5DoLwkhwyIZVjx7
+         jXlQvUyuVTaH56GO4qNH12XPXUD2A3RJiC+wcJDflgJwPqvWM5Ti76L278T8aMGde57U
+         IxOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332166; x=1796936966;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WoXEcB8xFCya/zHgQZ5cR009nXFLSB3/PGYYl5qdkco=;
-        b=jOHYekWWHDCcxfZLKvlLRB+HFUIB6jRQ3rScmWg5vFP7qzOee0D1T4A7MfhwnITpjm
-         zUav3kZJ7sLXlAJLEaXpWZKIJqzHfVZavIP21SXtnS19QXctJJNhC1KhB2/xMRkuTN2o
-         83vLRq7ghqIqO+0r4AR5abYvOGyphjeUNxgtib+ReF7bZxQlWg5IOQCgzf5VR1B9l0p4
-         Ga3s1ywqxiyO2HCNhRgsX/3JzATuvv4goOlhNl1w5KXxTwc8hCZ/sck7RhhhlkwQ5v/q
-         eYk0AvG8MmC2FnMQfT2fcgCe6szVq/YoW6qL9HspQLobGpqOkBRG6agH/GQIbG1vvU7k
-         E3HA==
-X-Gm-Message-State: APuU4Z90a9JUzfqB8btVfzQhVjWazsdXz0nh3QM8P5VMucIRhCV2dAIl
-	oNDRmUgL3VmaMUGwHJS0rqUbnQVr6mzYlrYSs6nrhsGSs+3dfUcyPInKYOs6Nx3+rQdyFjaTWx1
-	jndHMyC1DWDxUnf5mDkY8w07uM2As8zxdWgwYPuXZH8mgFbnAyz1182ZOQaAfWzqZW0HsaA9lJ4
-	m1X7XQXthMpOva51PNV7RNhkVfiPmQkDQ=
-X-Received: from plbkv4.prod.google.com ([2002:a17:903:28c4:b0:2ef:a836:c1be])
- (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:ef4c:b0:2d9:4358:73ab
- with SMTP id d9443c01a7336-2f03f1cfb63mr458026215ad.19.1796332166085; Thu, 03
- Dec 2026 13:09:26 -0800 (PST)
-Date: Thu,  3 Dec 2026 21:09:16 +0000
-In-Reply-To: <cover.1796329894.git.tavip@google.com>
+        d=1e100.net; s=20260707; t=1796332162; x=1796936962;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9LKFGCjL8yNWkBHduGTS2sm41p6/HmCa6WJFSdnkPf4=;
+        b=mbLkIm8yijXZZGoioW/pHWUyhsjp7oSxliAxroqeYLZgxHAS4J069m/FZjYNjzl7Aq
+         9kAYRo6oRkRHJkU0iI2LjiEbrjakKDB6GncW9ikWEVGRuVHgGW2l8j88JspkPDa6NXdj
+         5YAIlIFyKGeQaFzVA9gUWQZOOuFdu51eLvH6FbM+cscvWn5LO834PIzxAs6O3b7MG4qM
+         0vhuttxZeRTnrRkPbB0MwTcO5kMoXiaeeBVAAHzti/+aJeTzMyYPD7w2zGGtpVuBTXbA
+         pCIRorFDWOqKBrnmaynKwRO2lHN5rPAtEsmLcgyClheistTGWUO8SiS6bHh/4toQi5Pg
+         AcpQ==
+X-Gm-Message-State: APuU4Z8YfI9t4ojCTkAwCrcRPf5A9N+qkyDxzh501WThaHRLMsizUEaG
+	Oy0d+d2avsj7S8h1ndWV0LZ7DJuQwpbiGM6XClnko/lpsv2Lk4P6AmoT1lxWCcZEUJ+kWFvaiKo
+	8Jvuy0ld7/h2Luevsdujn2KBrgBfV3T32shnYhvLZyw29QzKr2raFiVmC0h+/j4hExxliB+tYRz
+	/GY0nn/Ek+ZdZRd5CceEtxNT1HN/hFPAQ=
+X-Received: from pjl4.prod.google.com ([2002:a17:90b:2f84:b0:3b3:aa49:9102])
+ (user=tavip job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:390b:b0:3b3:fe22:2745
+ with SMTP id 98e67ed59e1d1-3b41c933edamr46224012a91.45.1796332161340; Thu, 03
+ Dec 2026 13:09:21 -0800 (PST)
+Date: Thu,  3 Dec 2026 21:09:10 +0000
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -78,10 +76,10 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <cover.1796329894.git.tavip@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <961d3d81ff49e8dd5829a298c8d3a1a11a1e9bfc.1796329894.git.tavip@google.com>
-Subject: [PATCH net 06/10] tcp: reject unreadable skbs on TCP-MD5 and TCP-AO
+Message-ID: <cover.1796329894.git.tavip@google.com>
+Subject: [PATCH net 00/10] net: fix unreadable net_iov skb handling across
+ networking paths
 From: Octavian Purdila <tavip@google.com>
 To: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
 	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -98,374 +96,79 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Neal Cardwell <ncardwell@google.com>,
 	linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Software TCP-MD5 and TCP-AO compute packet digests on the CPU by mapping
-skb fragments via skb_frag_foreach_page() and kmap_local_page(), which
-dereferences NULL page pointers on unreadable net_iov fragments on both
-receive and transmit. In addition, tcp_ao_verify_hash() ignored
-tcp_ao_hash_skb() errors and compared the incoming option against a
-zeroed buffer.
+Device-memory TCP and io_uring zcrx bind RX queues to page_pool memory
+providers whose net_iov fragments cannot be mapped or read by the CPU.
+While standard TCP devmem traffic uses flow steering onto isolated RX
+queues, several networking paths either propagate stale skb metadata,
+mix readable and unreadable fragments across frag_list, or attempt to
+map or copy payload fragments on the CPU when unexpected protocol
+traffic or socket options interact with unreadable skbs:
 
-Fail signature payload hashing with -EFAULT on unreadable skbs and
-check hash helper errors across TCP-MD5 and TCP-AO receive and reset
-paths. On transmit, disallow devmem sends in tcp_sendmsg_locked() when
-TCP-MD5 or TCP-AO is active on the socket, reject enabling TCP-MD5 or
-TCP-AO keys while unreadable skbs are queued on the write or retransmit
-queues, and keep a defensive guard in __tcp_transmit_skb().
+1. GRO fragment reuse and pull failure (patches 1-2): napi_frags_skb()
+   calls napi_reuse_skb() while fragments remain attached on Ethernet
+   header pull failure and napi_gro_frags() dereferences the resulting
+   NULL skb; napi_reuse_skb() leaves stale skb->unreadable and
+   skb->pp_recycle state on cached napi->skb heads.
 
-This issue was found by code inspection while developing per-socket
-devmem RX and reproduced and verified with the accompanying devmem.py
-selftests.
+2. IP fragment reassembly and generic skb helpers (patches 3-4): IP
+   fragment reassembly permits mixing readable and unreadable fragments
+   in the same queue and does not propagate head->unreadable to the
+   frag_list wrapper skb, and skb_to_sgvec(), skb_send_sock_locked(),
+   sockmap verdict processing, and strparser assume CPU-readable
+   fragments.
 
-Fixes: 65249feb6b3d ("net: add support for skbs with unreadable frags")
-Fixes: bd61848900bf ("net: devmem: Implement TX path")
-Assisted-by: LLM
-Signed-off-by: Octavian Purdila <tavip@google.com>
----
- include/net/tcp.h     | 33 ++++++++++++++++++++++++---------
- net/ipv4/tcp.c        | 32 +++++++++++++++++++++++++-------
- net/ipv4/tcp_ao.c     | 29 ++++++++++++++++++++---------
- net/ipv4/tcp_ipv4.c   | 13 +++++++++----
- net/ipv4/tcp_output.c |  9 ++++++++-
- net/ipv6/tcp_ipv6.c   | 10 ++++++----
- 6 files changed, 92 insertions(+), 34 deletions(-)
+3. kTLS RX and TCP-MD5 / TCP-AO (patches 5-6): kTLS tls_strp decryption
+   and software TCP-MD5 / TCP-AO payload hashing attempt to access
+   unreadable net_iov fragments on the CPU.
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index 869e780fcb482..b189236e89dc9 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -2104,8 +2104,8 @@ struct tcp6_pseudohdr {
- 	__be32		protocol;	/* including padding */
- };
- 
--void tcp_v4_md5_hash_skb(char *md5_hash, const struct tcp_md5sig_key *key,
--			 const struct sock *sk, const struct sk_buff *skb);
-+int tcp_v4_md5_hash_skb(char *md5_hash, const struct tcp_md5sig_key *key,
-+			const struct sock *sk, const struct sk_buff *skb);
- int tcp_md5_do_add(struct sock *sk, const union tcp_md5_addr *addr,
- 		   int family, u8 prefixlen, int l3index, u8 flags,
- 		   const u8 *newkey, u8 newkeylen);
-@@ -2165,8 +2165,8 @@ static inline void tcp_md5_destruct_sock(struct sock *sk)
- #endif
- 
- struct md5_ctx;
--void tcp_md5_hash_skb_data(struct md5_ctx *ctx, const struct sk_buff *skb,
--			   unsigned int header_len);
-+int tcp_md5_hash_skb_data(struct md5_ctx *ctx, const struct sk_buff *skb,
-+			  unsigned int header_len);
- void tcp_md5_hash_key(struct md5_ctx *ctx, const struct tcp_md5sig_key *key);
- 
- /* From tcp_fastopen.c */
-@@ -2358,6 +2358,21 @@ static inline bool tcp_rtx_and_write_queues_empty(const struct sock *sk)
- 	return tcp_rtx_queue_empty(sk) && tcp_write_queue_empty(sk);
- }
- 
-+static inline bool tcp_tx_has_unreadable_skb(const struct sock *sk)
-+{
-+	struct sk_buff *skb;
-+
-+	skb_queue_walk(&sk->sk_write_queue, skb) {
-+		if (!skb_frags_readable(skb))
-+			return true;
-+	}
-+	skb_rbtree_walk(skb, &sk->tcp_rtx_queue) {
-+		if (!skb_frags_readable(skb))
-+			return true;
-+	}
-+	return false;
-+}
-+
- static inline void tcp_add_write_queue_tail(struct sock *sk, struct sk_buff *skb)
- {
- 	__skb_queue_tail(&sk->sk_write_queue, skb);
-@@ -2549,7 +2564,7 @@ struct tcp_sock_af_ops {
- #ifdef CONFIG_TCP_MD5SIG
- 	struct tcp_md5sig_key	*(*md5_lookup) (const struct sock *sk,
- 						const struct sock *addr_sk);
--	void		(*calc_md5_hash)(char *location,
-+	int		(*calc_md5_hash)(char *location,
- 					 const struct tcp_md5sig_key *md5,
- 					 const struct sock *sk,
- 					 const struct sk_buff *skb);
-@@ -2577,10 +2592,10 @@ struct tcp_request_sock_ops {
- #ifdef CONFIG_TCP_MD5SIG
- 	struct tcp_md5sig_key *(*req_md5_lookup)(const struct sock *sk,
- 						 const struct sock *addr_sk);
--	void		(*calc_md5_hash) (char *location,
--					  const struct tcp_md5sig_key *md5,
--					  const struct sock *sk,
--					  const struct sk_buff *skb);
-+	int		(*calc_md5_hash)(char *location,
-+					 const struct tcp_md5sig_key *md5,
-+					 const struct sock *sk,
-+					 const struct sk_buff *skb);
- #endif
- #ifdef CONFIG_TCP_AO
- 	struct tcp_ao_key *(*ao_lookup)(const struct sock *sk,
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 80de376a9d2ef..f0ab18b589872 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1226,6 +1226,16 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
- 		/* 'common' sending to sendq */
- 	}
- 
-+	if (unlikely(binding)) {
-+		struct tcp_key key;
-+
-+		tcp_get_current_key(sk, &key);
-+		if (tcp_key_is_md5(&key) || tcp_key_is_ao(&key)) {
-+			err = -EOPNOTSUPP;
-+			goto out_err;
-+		}
-+	}
-+
- 	if (sockc_err) {
- 		err = sockc_err;
- 		goto out_err;
-@@ -4891,8 +4901,8 @@ int tcp_getsockopt(struct sock *sk, int level, int optname, char __user *optval,
- }
- 
- #ifdef CONFIG_TCP_MD5SIG
--void tcp_md5_hash_skb_data(struct md5_ctx *ctx, const struct sk_buff *skb,
--			   unsigned int header_len)
-+int tcp_md5_hash_skb_data(struct md5_ctx *ctx, const struct sk_buff *skb,
-+			  unsigned int header_len)
- {
- 	const unsigned int head_data_len = skb_headlen(skb) > header_len ?
- 					   skb_headlen(skb) - header_len : 0;
-@@ -4900,6 +4910,9 @@ void tcp_md5_hash_skb_data(struct md5_ctx *ctx, const struct sk_buff *skb,
- 	struct sk_buff *frag_iter;
- 	unsigned int i;
- 
-+	if (unlikely(!skb_frags_readable(skb)))
-+		return -EFAULT;
-+
- 	md5_update(ctx, (const u8 *)tcp_hdr(skb) + header_len, head_data_len);
- 
- 	for (i = 0; i < shi->nr_frags; ++i) {
-@@ -4916,8 +4929,12 @@ void tcp_md5_hash_skb_data(struct md5_ctx *ctx, const struct sk_buff *skb,
- 		}
- 	}
- 
--	skb_walk_frags(skb, frag_iter)
--		tcp_md5_hash_skb_data(ctx, frag_iter, 0);
-+	skb_walk_frags(skb, frag_iter) {
-+		if (tcp_md5_hash_skb_data(ctx, frag_iter, 0))
-+			return -EFAULT;
-+	}
-+
-+	return 0;
- }
- 
- void tcp_md5_hash_key(struct md5_ctx *ctx,
-@@ -4945,6 +4962,7 @@ tcp_inbound_md5_hash(const struct sock *sk, const struct sk_buff *skb,
- 	const struct tcp_sock *tp = tcp_sk(sk);
- 	struct tcp_md5sig_key *key;
- 	u8 newhash[16];
-+	int err;
- 
- 	key = tcp_md5_do_lookup(sk, l3index, saddr, family);
- 	if (!key) {
-@@ -4958,10 +4976,10 @@ tcp_inbound_md5_hash(const struct sock *sk, const struct sk_buff *skb,
- 	 * IPv4-mapped case.
- 	 */
- 	if (family == AF_INET)
--		tcp_v4_md5_hash_skb(newhash, key, NULL, skb);
-+		err = tcp_v4_md5_hash_skb(newhash, key, NULL, skb);
- 	else
--		tp->af_specific->calc_md5_hash(newhash, key, NULL, skb);
--	if (crypto_memneq(hash_location, newhash, 16)) {
-+		err = tp->af_specific->calc_md5_hash(newhash, key, NULL, skb);
-+	if (err || crypto_memneq(hash_location, newhash, 16)) {
- 		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPMD5FAILURE);
- 		trace_tcp_hash_md5_mismatch(sk, skb);
- 		return SKB_DROP_REASON_TCP_MD5FAILURE;
-diff --git a/net/ipv4/tcp_ao.c b/net/ipv4/tcp_ao.c
-index 857b8684e01d9..34c69dfcedd04 100644
---- a/net/ipv4/tcp_ao.c
-+++ b/net/ipv4/tcp_ao.c
-@@ -679,9 +679,9 @@ int tcp_ao_hash_hdr(unsigned short int family, char *ao_hash,
- 	return 1;
- }
- 
--static void tcp_ao_hash_skb_data(struct tcp_ao_mac_ctx *mac_ctx,
--				 const struct sk_buff *skb,
--				 unsigned int header_len)
-+static int tcp_ao_hash_skb_data(struct tcp_ao_mac_ctx *mac_ctx,
-+				const struct sk_buff *skb,
-+				unsigned int header_len)
- {
- 	const unsigned int head_data_len = skb_headlen(skb) > header_len ?
- 					   skb_headlen(skb) - header_len : 0;
-@@ -689,6 +689,9 @@ static void tcp_ao_hash_skb_data(struct tcp_ao_mac_ctx *mac_ctx,
- 	struct sk_buff *frag_iter;
- 	unsigned int i;
- 
-+	if (unlikely(!skb_frags_readable(skb)))
-+		return -EFAULT;
-+
- 	tcp_ao_mac_update(mac_ctx, (const u8 *)tcp_hdr(skb) + header_len,
- 			  head_data_len);
- 
-@@ -706,8 +709,12 @@ static void tcp_ao_hash_skb_data(struct tcp_ao_mac_ctx *mac_ctx,
- 		}
- 	}
- 
--	skb_walk_frags(skb, frag_iter)
--		tcp_ao_hash_skb_data(mac_ctx, frag_iter, 0);
-+	skb_walk_frags(skb, frag_iter) {
-+		if (tcp_ao_hash_skb_data(mac_ctx, frag_iter, 0))
-+			return -EFAULT;
-+	}
-+
-+	return 0;
- }
- 
- int tcp_ao_hash_skb(unsigned short int family,
-@@ -726,7 +733,8 @@ int tcp_ao_hash_skb(unsigned short int family,
- 	tcp_ao_hash_header(&mac_ctx, th,
- 			   !!(key->keyflags & TCP_AO_KEYF_EXCLUDE_OPT),
- 			   ao_hash, hash_offset, tcp_ao_maclen(key));
--	tcp_ao_hash_skb_data(&mac_ctx, skb, th->doff << 2);
-+	if (tcp_ao_hash_skb_data(&mac_ctx, skb, th->doff << 2))
-+		goto clear_hash;
- 	tcp_ao_mac_final(&mac_ctx, hash_buf);
- 
- 	memcpy(ao_hash, hash_buf, tcp_ao_maclen(key));
-@@ -970,9 +978,9 @@ tcp_ao_verify_hash(const struct sock *sk, const struct sk_buff *skb,
- 	}
- 
- 	/* XXX: make it per-AF callback? */
--	tcp_ao_hash_skb(family, hash_buf, key, sk, skb, traffic_key,
--			(phash - (u8 *)th), sne);
--	if (crypto_memneq(phash, hash_buf, maclen)) {
-+	if (tcp_ao_hash_skb(family, hash_buf, key, sk, skb, traffic_key,
-+			    (phash - (u8 *)th), sne) ||
-+	    crypto_memneq(phash, hash_buf, maclen)) {
- 		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPAOBAD);
- 		atomic64_inc(&info->counters.pkt_bad);
- 		atomic64_inc(&key->pkt_bad);
-@@ -1665,6 +1673,9 @@ static int tcp_ao_add_cmd(struct sock *sk, unsigned short int family,
- 	if (IS_ERR(ao_info))
- 		return PTR_ERR(ao_info);
- 
-+	if (tcp_tx_has_unreadable_skb(sk))
-+		return -EOPNOTSUPP;
-+
- 	if (!ao_info) {
- 		ao_info = tcp_ao_alloc_info(GFP_KERNEL);
- 		if (!ao_info)
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 8aa52376cf0aa..2f2b187a1ed85 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -817,8 +817,8 @@ static void tcp_v4_send_reset(const struct sock *sk, struct sk_buff *skb,
- 		if (!key)
- 			goto out;
- 
--		tcp_v4_md5_hash_skb(newhash, key, NULL, skb);
--		if (crypto_memneq(md5_hash_location, newhash, 16))
-+		if (tcp_v4_md5_hash_skb(newhash, key, NULL, skb) ||
-+		    crypto_memneq(md5_hash_location, newhash, 16))
- 			goto out;
- 	}
- 
-@@ -1399,6 +1399,9 @@ int tcp_md5_do_add(struct sock *sk, const union tcp_md5_addr *addr,
- {
- 	struct tcp_sock *tp = tcp_sk(sk);
- 
-+	if (tcp_tx_has_unreadable_skb(sk))
-+		return -EOPNOTSUPP;
-+
- 	if (!rcu_dereference_protected(tp->md5sig_info, lockdep_sock_is_held(sk))) {
- 		if (fips_enabled) {
- 			pr_warn_once("TCP-MD5 support is disabled due to FIPS\n");
-@@ -1576,7 +1579,7 @@ tcp_v4_md5_hash_hdr(char *md5_hash, const struct tcp_md5sig_key *key,
- 	md5_final(&ctx, md5_hash);
- }
- 
--noinline_for_stack void
-+noinline_for_stack int
- tcp_v4_md5_hash_skb(char *md5_hash, const struct tcp_md5sig_key *key,
- 		    const struct sock *sk, const struct sk_buff *skb)
- {
-@@ -1595,9 +1598,11 @@ tcp_v4_md5_hash_skb(char *md5_hash, const struct tcp_md5sig_key *key,
- 
- 	md5_init(&ctx);
- 	tcp_v4_md5_hash_headers(&ctx, daddr, saddr, th, skb->len);
--	tcp_md5_hash_skb_data(&ctx, skb, th->doff << 2);
-+	if (tcp_md5_hash_skb_data(&ctx, skb, th->doff << 2))
-+		return -EFAULT;
- 	tcp_md5_hash_key(&ctx, key);
- 	md5_final(&ctx, md5_hash);
-+	return 0;
- }
- 
- #endif
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 043838d996404..6749ec5873dfd 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -1606,6 +1606,14 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
- 
- 	BUG_ON(!skb || !tcp_skb_pcount(skb));
- 	tp = tcp_sk(sk);
-+	tcp_get_current_key(sk, &key);
-+	if (unlikely(!skb_frags_readable(skb) &&
-+		     (tcp_key_is_md5(&key) || tcp_key_is_ao(&key)))) {
-+		if (!clone_it)
-+			kfree_skb(skb);
-+		return -EOPNOTSUPP;
-+	}
-+
- 	prior_wstamp = tp->tcp_wstamp_ns;
- 	tp->tcp_wstamp_ns = max(tp->tcp_wstamp_ns, tp->tcp_clock_cache);
- 	skb_set_delivery_time(skb, tp->tcp_wstamp_ns, SKB_CLOCK_MONOTONIC);
-@@ -1631,7 +1639,6 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
- 	tcb = TCP_SKB_CB(skb);
- 	memset(&opts.cleared, 0, sizeof(opts.cleared));
- 
--	tcp_get_current_key(sk, &key);
- 	if (unlikely(tcb->tcp_flags & TCPHDR_SYN)) {
- 		tcp_options_size = tcp_syn_options(sk, skb, &opts, &key);
- 	} else {
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 5c7ed38f1f56a..61bfdd5108740 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -751,7 +751,7 @@ tcp_v6_md5_hash_hdr(char *md5_hash, const struct tcp_md5sig_key *key,
- 	md5_final(&ctx, md5_hash);
- }
- 
--static noinline_for_stack void
-+static noinline_for_stack int
- tcp_v6_md5_hash_skb(char *md5_hash, const struct tcp_md5sig_key *key,
- 		    const struct sock *sk, const struct sk_buff *skb)
- {
-@@ -770,9 +770,11 @@ tcp_v6_md5_hash_skb(char *md5_hash, const struct tcp_md5sig_key *key,
- 
- 	md5_init(&ctx);
- 	tcp_v6_md5_hash_headers(&ctx, daddr, saddr, th, skb->len);
--	tcp_md5_hash_skb_data(&ctx, skb, th->doff << 2);
-+	if (tcp_md5_hash_skb_data(&ctx, skb, th->doff << 2))
-+		return -EFAULT;
- 	tcp_md5_hash_key(&ctx, key);
- 	md5_final(&ctx, md5_hash);
-+	return 0;
- }
- #endif
- 
-@@ -1083,8 +1085,8 @@ static void tcp_v6_send_reset(const struct sock *sk, struct sk_buff *skb,
- 			goto out;
- 		key.type = TCP_KEY_MD5;
- 
--		tcp_v6_md5_hash_skb(newhash, key.md5_key, NULL, skb);
--		if (crypto_memneq(md5_hash_location, newhash, 16))
-+		if (tcp_v6_md5_hash_skb(newhash, key.md5_key, NULL, skb) ||
-+		    crypto_memneq(md5_hash_location, newhash, 16))
- 			goto out;
- 	}
- #endif
+Patches 1-6 fix these paths by freeing failed napi_frags_skb() skbs,
+resetting cached GRO skb state, rejecting mixed-readability IP
+fragments, and rejecting unreadable fragments cleanly before CPU page
+mapping occurs.
+
+Patches 7-8 add KUnit regression tests in net_test covering the
+napi_gro_frags, IP defrag, scatterlist, skmsg, and strparser paths and
+verifying page_pool and dmabuf binding reference counts remain balanced.
+Patches 9-10 extend devmem.py with end-to-end protocol regression tests
+for kTLS RX and TCP-MD5 / TCP-AO RX and TX rejection.
+
+Verified with net_core KUnit tests in QEMU and end-to-end devmem.py runs
+over ConnectX-7 (mlx5_core) 400GbE hardware.
+
+Octavian Purdila (10):
+  net: gro: free skb on napi_frags_skb() header pull failure
+  net: gro: reset unreadable and pp_recycle in napi_reuse_skb
+  inet: frag: reject fragments with mixed readability in reassembly
+  net: skbuff, skmsg, strparser: reject unreadable frags
+  tls: reject unreadable skbs in tls_strp
+  tcp: reject unreadable skbs on TCP-MD5 and TCP-AO
+  net: kunit: test unreadable net_iov napi_gro_frags
+  net: kunit: test unreadable net_iov defrag and skb helpers
+  selftests: drv-net: devmem: test unreadable kTLS RX
+  selftests: drv-net: devmem: test unreadable skbs on TCP-MD5 and TCP-AO
+
+ include/net/inet_frag.h                       |   1 +
+ include/net/tcp.h                             |  33 +-
+ net/core/gro.c                                |   7 +-
+ net/core/net_test.c                           | 628 +++++++++++++++++-
+ net/core/skbuff.c                             |   8 +
+ net/core/skmsg.c                              |  10 +
+ net/ipv4/inet_fragment.c                      |  13 +-
+ net/ipv4/tcp.c                                |  32 +-
+ net/ipv4/tcp_ao.c                             |  29 +-
+ net/ipv4/tcp_ipv4.c                           |  13 +-
+ net/ipv4/tcp_output.c                         |   9 +-
+ net/ipv6/tcp_ipv6.c                           |  10 +-
+ net/strparser/strparser.c                     |   5 +
+ net/tls/tls_strp.c                            |  24 +-
+ tools/testing/selftests/drivers/net/hw/config |   2 +
+ .../selftests/drivers/net/hw/devmem.py        |  17 +-
+ .../selftests/drivers/net/hw/devmem_lib.py    | 445 ++++++++++++-
+ .../drivers/net/hw/lib/py/__init__.py         |  11 +-
+ 18 files changed, 1247 insertions(+), 50 deletions(-)
+
+
+base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
 -- 
 2.56.1.915.g69d5ec7298-goog
 
