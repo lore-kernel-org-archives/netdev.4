@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300042;
-	b=UmDjkNLW0QJjrDupxxkoYnw0TIyH0JLRrbE4wyXEXVBt9qD2DQzfT71QWGX3u0rb7WCP
-	 YWffEUABNaVois9SXvA22FMcWDJvod8GxPkLfhPRs8zaZ53cWPpZCeB/b5R4nXjMkV25h
-	 MfvIEiARMc58Zn2NEcg15kyeFGCjGFIktAfbq+j713YDwntQWHs+YAQ8tcGx9FWlALbMR
-	 mxHakIZsKRq3dtTR/9R0OH5Wz3ivkPoCLYzXHZ/OXLLUcUOTsl/n8ANATRp9KqsyD25GA
-	 m3u5Kb/XBUvbtm9TKAGXMZQNG1rH9pbToubG399jchjMHB6b0f+OWo4c6fX/Fzn0vzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300042;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VW2ezMBB/1laNoTmprT/JZvsonW0K8m3X8JM0LdMxTQ=;
-	b=aro3UfCN2F3CMTXkfdypj+5zVaEawXBkK/RI/XOhbqSaxplu2xyT/RcCKalHqrVJ3Ocr
-	 VOEIakH7NKBYKzczjeTni4XJkESr13AL/BnHf2bRFbZp4xO15AT+n66ESair9JKb257Kf
-	 r+YezP2sbG31d6MSVfcTny/yLNMLieZvc37XMuiCjCRkkO1P4tjKOtAiaWVFllbAyJphI
-	 L0Jf6GyqpdArkEY5xMMwgo4lQEU3vJrthQyPVoWdvM/slJzyW05vTYOeferchtq6YfWyN
-	 Gy4Nwt1hcQjfqJr7c2pnXjytf/XndPO9SQgLJSg6tgKjoQXu9rL8J+zzbYwpLEdPadQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ADuviW/5";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796300060;
+	b=Bbw4rn6kaINtdyKxhWNiR1tPxZyrZvIdwBY3hRVw+xS1zXuvwaigUTZblobRD8vFTWKy
+	 vSM9f/Nzv3DGuMEnu3gTr6S6uNkaPZk8ZrAKFGxduBtu3P8lUbzx6QPXCR1+WsnSg+c9l
+	 vWzxWlf4QG7jhC3vl8GboNQDSwHL7okxmCmDPZOP01GZsDkLESZtppxPFIMMt6Y1Y/P7N
+	 vPR+Q5+arqCFNi1p5AZHl6Ra4p89npom8BZCWG5K7Ntx9wpUifF1+uzpqGBdtznxNjnAt
+	 bV1xmwQy6MqScqGr+SjTXEVFBj8UpmkJciNxmtPicxIhMWzbDSzR93VYzLsbna1623g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300060;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=rn7WkztKgzoZ5WoEX+LXMieU6vwv+tg5ABw6UQRivkA=;
+	b=SeO724N3hT4IdsL6Mlf3+P8JbVjS5UsnRXO2Po4+pFREXp+Y9v+f7+EY/Hc5SZj/bbSM
+	 Y/H0w3pJwalW1aUkU7tH0R+wyUvSg1xP337r1/77ltLENuKKTh6ngYzUMEBnfxe/eQCUo
+	 QD8hZVE8njphQ+hJVNI5saKCmJq4j8ZXWYQNJBDFKRHzzDlYPQ1PAEQME1lNie+EYI3ei
+	 M3vvx3sSplC/OtL2mlLCP2wwbRyi26MoDPZClMqW7m/nV6RtYG8iagIgWL+8gJ6WxaUKT
+	 89OiRzhKy3KtBECII6mB+OlkiDLoAU+U+tgrBIiHijH+iTWIAEeYSsSaBiO6QNvI/FQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtLxunqs;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04618606BE85;
-	Thu,  3 Dec 2026 12:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAC1606BCE9;
+	Thu,  3 Dec 2026 12:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADuviW/5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01811F00893;
-	Thu,  3 Dec 2026 12:14:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtLxunqs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796300059;
+	b=b9J2wirekHsB1BV+Vqyijv/IlZMSQZslKeOQpg4xIlTp13/RJRTj62RaVb2gAztzyINQ
+	 fZt85Zicfipbx3CfUBq4hy5+vMQEZq2+f3o0F+uk78wS0dbGYCORarKqaOKfDBljKMOYg
+	 G6cJaDFN99JFBhmvXFWfxMnMKaUf3++UKQyxLWVs0fDUWToT7dJ/eZRQBAUag8LtJnUlR
+	 vxJVIYW0T1xOHrFXWsYwt2q/eB3/3g8rtCLRZ0dWnWkaAYqmd05ca4YklKCtmx+fpS+on
+	 n+/JmU2pWtOWVcrX6evuPly7KqaDFYHxVctPnCFVprUiC6J9yYkepTrh50lBdZiTvNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796300059;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=rn7WkztKgzoZ5WoEX+LXMieU6vwv+tg5ABw6UQRivkA=;
+	b=XnV7Zq5MiaR5XJmjzPM1i6PDjdSvU3Q6xigOIzlGzw2W6U+h0n0Fjxp9i9pHOm8wSVJI
+	 9Wtwg1MCQOaHYDYJcb/GKg0AcruYVzDAPK53aJQMS3MU/F9lqp3+35PMaPRP4RA78wU4q
+	 +bI8qnaui1mnHBJljGgMFite0+Porf1dH7dZlIiQHner+VIbUdqN4199Jo/evyXKQjPpe
+	 k585KZ1q2S6+vu9Cjy9lyw+p9+gJ9DtGrirW4uxr4o6WYCOToKy4o7w2vmaU+NSrN/+/z
+	 ig3NuNcRBQxNWr5g1UQXJ35gfxnsRCrgR7FpzOvOWYFzGTlRwhVTXTYc/BrxkfTMD9A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AA85F1F00A1E;
+	Thu,  3 Dec 2026 12:14:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300041;
-	bh=VW2ezMBB/1laNoTmprT/JZvsonW0K8m3X8JM0LdMxTQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ADuviW/5V5Yfp6f8DP8Uu74qsUHgSOLiGFDb/MDwVEybyOcSMx5CBYtpLZIfOtZox
-	 EyACZjUKmHUwS6pWcmbjfVu7V/3xvBVzWreuhsddjTIYNhD4w7xCtta5x7XRKB0yqc
-	 JwuOv8Zt50VF7u2/WPHyAwv2Jz46ezekEoZFqk0PwDcgKoPs3cGrhDMs27wpD9z6eR
-	 wMAVIkoT17LXZKnjFm3Wvg8ut0gCIIDVS9nKuAmS/qYakIQuYv9fEzGIbvnZk0swpi
-	 pJXI+871/+br//UHQ+b3qeOO9fkqO9GOAB6PHRIfV6LEul+OQLN+qc/pbWMWgcLxyp
-	 y+pcRfCJUy3Yg==
-Subject: Re: [PATCH net-next v3] net: dsa: b53: mirror CPU-bound frames to
- port 5 when port 8 is unused
-From: netdev-bot+sashiko@kernel.org
-To: joseph@telaak.dev
-Cc: florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, f.fainelli@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 12:14:00 +0000
-Message-ID: <179630004040.3146.11125368359194350098@kernel.org>
-In-Reply-To: <20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev>
-References: <20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796300059;
+	bh=rn7WkztKgzoZ5WoEX+LXMieU6vwv+tg5ABw6UQRivkA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BtLxunqs+e2iTdmPoGqQUIbCOXzX5XDKSSBX9rDkfjcnj26lctbTLkEZj6NPzuco8
+	 KG5ImNuDZlKZVybOy/jafLCOciytM2VwdnMxrYhx7TG61e7NwOAXuMSlbP4u0RG9vT
+	 ZQdSe54hWzn+lmqGbHws/BpLeWfoiCyPq+H2H6jmG9I6yDI4IYxqB3G04ST8zd0rrp
+	 eiA0s6LZsmUcHgrwmrevcCYQFgt2DWzMimS/LvosWYIv6hXsxzKag7ov+nk4UR7dF2
+	 4yu58+oRGfpkEw3IL+rmXxrDXPL5R5F3+oyn4w8w1U7De1V/vVTDlQYDSYiq+fuaF7
+	 6/53G3dal5Njw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3AF834F968;
+	Thu,  3 Dec 2026 12:14:18 +0000 (UTC)
+From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
+Subject: [PATCH net v4 0/4] net: ethernet: ti: cpsw_ale: fix lost ALE
+ entries
+Date: Thu, 03 Dec 2026 12:14:14 +0000
+Message-Id: <20261203-cpsw-ale-lock-v4-0-4ecfbc4bb042@amperfied.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -64,151 +84,158 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABZdEWsC/23Nyw6CMBAF0F8hXVvTlkfFlf9hXEzbQaq80iJqC
+ P9uQRMNcTPJTO6cOxKPzqIn+2gkDgfrbduEJdlERJfQnJFaE3YimMg4FxnVnb9TqJBWrb5SrVl
+ qUoUggZHw0zks7GPxjqTBnpzeR39TF9T9LM2x0vq+dc+ldeBL+FMgVwUDp5yCFFIKk0MKeIC6Q
+ 1dYNFvd1os/iB8hZmtB0HCSkOZGcLlT6p8Qf4Uw1kIcBJUwo+OMm0zla2GaphcT/YiGSQEAAA=
+ =
+X-Change-ID: 20261126-cpsw-ale-lock-cc05d5bea7a0
+To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
+ Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ Manuel Janocha <manuel.janocha@amperfied.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796300057; l=6204;
+ i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
+ bh=4Dc26cmjHh4Zvg1Fty3BjPTsNsBD2N88hya1JrwED9Q=;
+ b=XO1EFQwxNXPEpk/nN2eHbvHua9FmFQMsfG8EWeXvImfhcppWgZzNAltwbCt+v7qGUOO4pTTFd
+ ZwbljwnP+DgAoHc7t1C1vuzGTbedTPhACqyeCimkgkQFR/i3K1iNhmP
+X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
+ pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
+X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
+ with auth_id=1666
+X-Original-From: Manuel Janocha <manuel.janocha@amperfied.com>
+Reply-To: manuel.janocha@amperfied.com
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On AM62x/AM625 with both CPSW3G ports in dual EMAC mode and VLAN
+interfaces on top, reception of untagged frames on a port can stop. The
+port VLAN entry at ALE index 0 had been overwritten by an IPv6
+multicast entry (33:33:...). Only link down/up recovers the port.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Two independent causes were found:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+1. The ALE table is accessed through an index register and three data
+   registers. The read-modify-write sequences in cpsw_ale.c run
+   concurrently from different contexts, for example ndo_set_rx_mode()
+   of one port against VLAN add/kill on the other, without any lock.
+   Entries get lost or mixed. Patch 2 adds a lock to struct cpsw_ale
+   and patch 3 extends it to the control register updates. Patch 1 is
+   a prerequisite of patch 2: netcp calls into the ALE with interrupts
+   disabled, which does not work with the lock taken by
+   spin_lock_bh().
 
-- [Medium] b53_setup_cpu_mirror() changes the hardware on every 531x5
-  part (BCM53101/53115/53125/53128/53134) whenever the CPU port is 5,…
-- [Medium] The egress mirror only needs port 8 to transmit, but
-  b53_setup_cpu_mirror() writes PORT_CTRL(8) = PORT_CTRL_DIS_STATE,…
+2. Even with the lock held, a table read occasionally returns the
+   content of another index or all zeros. Reading the data words again
+   without rewriting the index stays wrong, rewriting the index and
+   reading again returns the right entry. Either of two consecutive
+   reads can be the bad one. If the VLAN entry reads as free, its
+   index is handed out as a free slot and overwritten. Patch 4 reads
+   every entry twice, rewriting the index each time, and retries until
+   both reads match. It is enabled for the am64-cpswxg ALE, on which
+   the problem was seen; am65-cpsw-nuss also uses that ALE for the J7
+   CPSWxG instances.
 
---
+The AM62x TRM (SPRUIV7) says that after a write to ALE_TBLCTL any ALE
+register access is stalled until the table operation completes, so the
+access sequence in the driver is as documented. TI lists a matching
+unresolved issue for the J7 CPSW in its public tracker as EXT_EP-12856
+(workaround: trigger the read twice); AM62x is not listed there.
 
-net: dsa: b53: mirror CPU-bound frames to port 5 when port 8 is unused
+Measured on a PHYTEC phyCORE-AM62x (CPSW3G, two ports in dual EMAC
+mode, VLAN sub-interfaces). Stress: multicast joins and leaves on
+both ports plus VLAN add/remove, 120 seconds per run.
 
-This sets up a CPU mirror on 531x5 switches when port 5 is the CPU port,
-Broadcom tags are enabled and port 8 is unused in DT. Port 8 is enabled
-with a forced link and its egress is mirrored to port 5. Frames to the
-bridge group address entering user ports are also mirrored to port 5, and
-tc mirror offload is refused while this is active.
+ - net v7.4-rc3, table lock only: 2 of 19 runs failed
+ - net v7.4-rc3, table lock and read verification: 60 runs passed,
+   lockdep enabled, no warnings
+ - TI/PHYTEC 6.18 vendor kernel, table lock only: 1 of 29 runs failed
+ - same kernel, read verification only (no lock): failed in the first
+   run, with torn entries
+ - same kernel, lock and read verification: 400 runs passed;
+   mismatching reads were caught and corrected by the retry (seen at
+   index 0 and index 64)
+ - a 6.6 based kernel without the patches also fails (run 8); it does
+   not have the commit named in patch 2, which points to cause 2
+ - net v7.4-rc3, v3 of this series (all four patches): 60 runs
+   passed, lockdep enabled, no warnings, the read verification never
+   gave up
 
-> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-> index ee2d27732c0c8..2b51036d5675f 100644
-> --- a/drivers/net/dsa/b53/b53_common.c
-> +++ b/drivers/net/dsa/b53/b53_common.c
-> @@ -745,6 +745,10 @@ void b53_disable_port(struct dsa_switch *ds, int port)
->  	struct b53_device *dev = ds->priv;
->  	u8 reg;
->  
-> +	/* Port 8 carries frames for the CPU to the mirror */
-> +	if (port == B53_CPU_PORT && dev->cpu_mirror)
-> +		return;
-> +
->  	/* Disable Tx/Rx for the port */
->  	b53_read8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(port), &reg);
->  	reg |= PORT_CTRL_RX_DISABLE | PORT_CTRL_TX_DISABLE;
+All results except the last one are from v1 and v2 of the patches
+(table lock taken with spin_lock_bh() in v1 and spin_lock_irqsave() in
+v2, read verification for all ALE variants).
 
-[ ... ]
+Test coverage: the table lock and the read verification together were
+run-tested on net v7.4-rc3 and on the 6.18 vendor kernel, which has the
+same cpsw_ale.c table access code. The legacy cpsw, cpsw_new and netcp
+users of the ALE, the netcp change in patch 1, the control register
+lock in patch 3 and the suspend error path added to patch 4 in v4 are
+compile-tested only.
 
-> @@ -1326,6 +1330,65 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
+Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
+---
+Changes in v4:
+- Patch 1: changelog names the patch that depends on it and why; it
+  carries the Fixes tag of patch 2 so both are backported together
+- Patch 2: lock comment says that only the writers of
+  p0_untag_vid_mask are serialized and the RX path reads it without
+  the lock
+- Patch 4: cpsw_ale_dump() returns -EIO if an entry could not be
+  verified; am65_cpsw_nuss_suspend() then fails instead of saving the
+  entry for cpsw_ale_restore()
+- Patch 4: changelog says that am65-cpsw-nuss uses the am64-cpswxg ALE
+  for the J7 CPSWxG instances too
+- Link to v3: https://patch.msgid.link/20261202-cpsw-ale-lock-v3-0-b40dc361d6b9@amperfied.com
 
-[ ... ]
+Changes in v3:
+- New patch 1: netcp VLAN callbacks use spin_lock_bh() instead of
+  spin_lock_irqsave()
+- Patch 2: take the ALE lock with spin_lock_bh() instead of
+  spin_lock_irqsave(), so hard interrupts stay enabled during the table
+  scans; lock comment names what the lock protects
+- New patch 3: the locking of cpsw_ale_control_set() is split out of
+  the table lock patch, with its own Fixes tag
+- Patch 4: verify reads only for am64-cpswxg through a feature flag,
+  Fixes tag changed accordingly
+- Patch 4: return -EIO if a read cannot be verified; the callers leave
+  the entry alone
+- Link to v2: https://patch.msgid.link/20261130-cpsw-ale-lock-v2-0-c7a59d2178bb@amperfied.com
 
-> +static int b53_setup_cpu_mirror(struct dsa_switch *ds)
-> +{
-> +	struct b53_device *dev = ds->priv;
-> +	int ret;
-> +
-> +	dev->cpu_mirror = false;
-> +	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested */
-> +	if (!is531x5(dev) || dev->tag_protocol == DSA_TAG_PROTO_NONE ||
-> +	    ds->num_ports <= B53_CPU_PORT ||
-> +	    !dsa_is_cpu_port(ds, B53_CPU_PORT_25) ||
-> +	    !dsa_is_unused_port(ds, B53_CPU_PORT))
-> +		return 0;
+Changes in v2:
+- Patch 1: use spin_lock_irqsave() instead of spin_lock_bh(): netcp
+  calls cpsw_ale_add_vlan()/cpsw_ale_del_vlan() with interrupts
+  disabled
+- Patch 1: also lock the read-modify-write in cpsw_ale_control_set()
+- Patch 1: correct the changelog: affected drivers (cpsw/cpsw_new are
+  already serialized by their rx_mode work item), accessors are the
+  _relaxed variants; test results updated
+- New patch 2: verify ALE table reads (hardware read glitch seen with
+  the lock in place)
+- Link to v1: https://patch.msgid.link/20261127-cpsw-ale-lock-v1-1-a72772d9a5ae@amperfied.com
 
-[Severity: Medium]
-This check covers every 531x5 part (BCM53101, 53115, 53125, 53128,
-53134) whenever port 5 is the CPU port, tags are on and port 8 is not in
-DT. Does "unused in DT" reliably mean that port 8 is physically
-unconnected and can transmit with a forced link?
+---
+Manuel Janocha (4):
+      net: netcp: do not disable interrupts in the VLAN callbacks
+      net: ethernet: ti: cpsw_ale: serialize ALE table accesses
+      net: ethernet: ti: cpsw_ale: serialize control register updates
+      net: ethernet: ti: cpsw_ale: verify ALE table reads
 
-The commit message says this "relies on port 8 transmitting with nothing
-attached, as it does on the test board", and that board is a single
-BCM53125.
+ drivers/net/ethernet/ti/am65-cpsw-nuss.c |   5 +-
+ drivers/net/ethernet/ti/cpsw_ale.c       | 199 +++++++++++++++++++++++++------
+ drivers/net/ethernet/ti/cpsw_ale.h       |   8 +-
+ drivers/net/ethernet/ti/netcp_core.c     |  10 +-
+ 4 files changed, 176 insertions(+), 46 deletions(-)
+---
+base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
+change-id: 20261126-cpsw-ale-lock-cc05d5bea7a0
 
-Further down, the link is forced to 1000M full duplex:
+Best regards,
+--  
+Manuel Janocha <manuel.janocha@amperfied.com>
 
-	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
-			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
-			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
 
-Nothing here checks or programs the IMP interface mode or the
-B53_RGMII_CTRL_IMP clocking. The only code that programs them is
-b53_adjust_531x5_rgmii(), and phylink only calls it for a port that is in
-use. On an unused port 8 they keep their strap or reset values.
-
-Take a board where port 8 cannot transmit in that configuration, for
-example an MII/RvMII-strapped IMP or one with no TX clock. Would any
-mirror copy reach port 5 there, or would the trapped frames still be
-lost?
-
-On such a board, b53_mirror_add() still refuses every tc matchall mirror
-with -EOPNOTSUPP. Hardware mirroring would be gone and nothing gained.
-
-Now take a board where port 8 is wired to a MAC that the DT does not
-describe. Would trapped frames now go out to that MAC?
-
-Before this patch, b53_setup() disabled port 8 through
-b53_disable_port(). Now b53_disable_port() returns early for port 8
-whenever cpu_mirror is set.
-
-Would an explicit opt-in or opt-out be better than turning this on for
-the whole family?
-
-> +
-> +	/* Rx/Tx on, STP disabled, no flood Rx: only trapped frames leave it */
-> +	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
-> +			 PORT_CTRL_DIS_STATE);
-
-[Severity: Medium]
-The egress mirror only needs port 8 to transmit. This write also clears
-PORT_CTRL_RX_DISABLE, and the link is forced up just after it. Does that
-leave port 8 receiving as well?
-
-Port 8's own PVLAN mask is never narrowed. b53_imp_vlan_setup() only ORs
-BIT(cpu_port) into each port's mask:
-
-	b53_for_each_port(dev, i) {
-		b53_read16(dev, B53_PVLAN_PAGE, B53_PVLAN_PORT_MASK(i), &pvlan);
-		pvlan |= BIT(cpu_port);
-		b53_write16(dev, B53_PVLAN_PAGE, B53_PVLAN_PORT_MASK(i), pvlan);
-	}
-
-As a result, port 8 keeps its reset default mask.
-
-Port 8 is also in enabled_ports on 531x5: 0x1ff on 53125/53128 and 0x11f
-on 53101/53115. So b53_setup() adds it to the default VLAN as an
-untagged member:
-
-	b53_for_each_port(dev, port) {
-		vl->members |= BIT(port);
-		if (!b53_vlan_port_needs_forced_tagged(ds, port))
-			vl->untag |= BIT(port);
-	}
-
-Suppose a device the DT does not describe is attached to port 8, and the
-disabled STP state does not drop ingress on this port. Could frames from
-that device be switched to the user ports? That would bypass standalone
-isolation, where user port masks are only {self, CPU}.
-
-That device would also receive copies of all CPU-trapped traffic from the
-user ports.
-
-Before this patch, b53_disable_port() set both RX and TX disable on port
-8. Would it be enough for the egress mirror to keep PORT_CTRL_RX_DISABLE
-set here along with PORT_CTRL_DIS_STATE?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f%40telaak.dev
