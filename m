@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282679;
-	b=5amyURN/tp/Ajqt8KOdv8VcHkYI3DX1lc3zzj7fACG4j3MLX5JT/y0eDIs48r+vz/oeN
-	 p7fDWDctrXm1iOZnz/LvF/rLijf0hsmO+5Q0zyFLCCOkYcaX7hEf2koo+zHFW0wunlNIe
-	 y50MWpYIglglvkQHG4Cy7jtQd2vG3pyCRl4jrr1JMOxa1Ssq5w6+fQ1imsFnF+DtMhY32
-	 QKsl3s9+Nh4kmEcdg2MUyMVktOrZU8NSMkeHHwpNgtIrKbyFetImGAar4L8jwStl/FbXL
-	 bdzk97ExTMfwQ0A2kMW6LPB5nxe7xuKzJjIdB9enogyjEvqjKswFO4W71rI73brWTbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282679;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.72
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796282739;
+	b=yBEZ+HXGz2cEMBS5xKgfhlW9hz8V61sNK/xH3PtolxSKZL68O74YK1BtERGHuveuib2Z
+	 wBQZSMGK1fUjgys0ZK80aCso+PAp9tsMc3h0LePsGCwQ2vW+BIRmHc/zPAJkRz8Yl8RMR
+	 XKJSkTzj8nMubt0mBxIV3lt96fXWGdThIa8OutgS7sbjMy5wwZgk94tXRu/JvR9EAp4o+
+	 hWm+7qlwQ5mtjxLCjqycq0wutvKnyrd3wGUq8tua05TwGUTP7F1zgk7FMJcup9j1U0ARe
+	 6C1VJn0bfL5e87JTIH5rZvxtdPkA4b1D1v+ug4NSWML/a21nDQ8iW5VY9hzmgRDZdeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282739;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sft0GIyt0emind+GD+qyj6pXNzHmm2/7Df279St87vE=;
-	b=u9OnPR8OQ1Eu4dghYT3zoHRwhiD2dKZnZD9Ry5gaZVU7mC2YBzpivlKmmX5mjxVzG3Wx
-	 eiqHS/ZzcYL1QLmHQbeE82V663pGgEAvIuZaExvCIrkr6yAhX1kUJ4i1MR5riYJcnyTVz
-	 pyxASYd885l1OA35WKw6KIZno+Njl6mxK7MXfXCQoMxMKNbNq+/Asi1PpRcUWbTCSUnKR
-	 USwlTg4Z+snj2becqwko6Ljizt8+kFrqUC5Fo+EaSZiz5Uy7oSQYXQzr8b59I7qrouG5D
-	 xlnbLNOFt1+fiQWKfV4c1+E2bwgNo4kGZ/BW+DLv+pMbFJbIco7hL2BQQTmrtbZYy0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=z2vhyRgbB+N8qJyRIB5p63H0lCFdCJ9vfl/vxj/98qQ=;
+	b=YJgrD3jqpNfay/l79m9YQ/2EBvg2fbdOPjlBNELhgs1lHHKJDijNQBY3GxZruDDNrCJJ
+	 PFgMC6J9lHF/6GYQdn0++8ekWtvgsVrPA4XHC+pNJB+m6lqEVQBpGpVaf5FpjlXZ+zPGA
+	 +XKXY6N1LdodXlZLIfeb11JlTOWBwJafg5wAkmp9WbGtbp5Ju3gFOXzNJHbY9hSY03985
+	 fzO97dWPqfoZqyEHy7Hk90mDLlpIGu9ga/81FlPf7WaCLf6CoNfj4AP9e84U/AtPmCr3L
+	 zqrWggHrIlrvxExpf94v/qtZ8y2+e3tzZvyVOK099pfkhQwGATiurrpQmo+z3KpcqQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DLkX854t;
-	arc=none smtp.remote-ip=209.85.167.195
-Received: from mail-oi1-f195.google.com (mail-oi1-f195.google.com [209.85.167.195])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cn6xkNnK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.72
+Received: from mail-lr2-f8.google.com (mail-lr2-f8.google.com [74.125.230.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C72606A322
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:24:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55C72606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953F4606A32C
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 953F4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DLkX854t
-Received: by mail-oi1-f195.google.com with SMTP id 5614622812f47-53dbe9b8d6eso593793b6e.1
-        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 23:24:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cn6xkNnK
+Received: by mail-lr2-f8.google.com with SMTP id 38308e7fff4ca-3adf2030cdbso60151161fa.0
+        for <netdev@vger.kernel.org>; Wed, 02 Dec 2026 23:25:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796282737; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WPUwQyKKBluou1xsHw/ra7gSMHzxGpsig3kTXXMSEKFRod1/wpymBhjxre1vAJmjvq
+         7OoOUuWyij0Sg8gSoSrsW0s1ymWtr3j3SeK9Y3U2fIlrcU3lUPGqGjyt07tmCD8AWPmY
+         aALOaHZXlcX+BAbe+i04hVJ5LdrTqyhW1fvL6bVgWMnUU1OaUup1Tv89WGJH+HunRwdd
+         GWJifcqP8bkLBr1rWBjvNsjn52AhqsUhRi23HKreN6u4ckniobgK/k2+kr8Cxd12eoae
+         TiC45lnh8pC00+cqajwNwrPheDM5dmOUFL0b2O9jkRMjRGRPI7ga+dED8/fA0dS1b7yG
+         cQ8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=z2vhyRgbB+N8qJyRIB5p63H0lCFdCJ9vfl/vxj/98qQ=;
+        fh=xwjZ9W04wB06fZFYnyHu1sH6I4cQqE170PXddfnNO4A=;
+        b=UKXvpF0uZIyZw69+a6L00WFyTqf36GyJ2kNEC6qh1ANz1Gu+7y1o3zRcyyKeAcqaO9
+         Bp+BZQl4AUt/9ERAx48aV0IHm60e7SPSmUbV7mN3cp0RIYtJVYupX2mSTd8Fm2ujhGdC
+         ervYWDUXU4+k+NEQogEmLqLDydyBPrEdXoLVL54E33GmBTgmGHij9gEcpDsCbE2/BUK7
+         W+kC3SVqeAS1qDd3TwnHOyCXaWO7OQQ2XsYVqyEc7OjIbhzS0SnziipXNrCE0o2+5gbx
+         SzeFV1wZ/8lqOX4NUS/EoXkPVFRI74FEv6F6YGxG6nlAGunFudVwrZMIpv9Fzg9bOyay
+         /0iA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796282677; x=1796887477; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sft0GIyt0emind+GD+qyj6pXNzHmm2/7Df279St87vE=;
-        b=DLkX854tUQnqogYRbtwT2+mC2o6QRIF5e7Wzui3rUfJAg4U1aMC88qJq6ya04eeeUm
-         g15PLMPrkrS3KHrZYV9IdQVqyJPtGU+s5GG561L3HkQxAVk9CpCw7TpQszEWs7VVD7Zx
-         0FOnmfW5aqil/h2WiD4/nDL/xvvBWuxlvSpCr52jUEd3vgUHjkoIylJryeZWL04ItYs3
-         pQSTtdqovVmlQGDxX8yKfTC5wEbqTUAh5DU39EIYu66DOzUImQs7JGArBvkUwqkRVQrN
-         U6sbn3pueNFS8ilgLlBfCEnsB8CiJmIhKPDtAVpmxQBJOIXItc1iZVBXeeakgjG+BK08
-         3O/g==
+        d=gmail.com; s=20260707; t=1796282737; x=1796887537; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z2vhyRgbB+N8qJyRIB5p63H0lCFdCJ9vfl/vxj/98qQ=;
+        b=Cn6xkNnKCcNVh/ZhhD+vCthmmVRAsSvNgRJhB5QytgKP1pdIfG2V4tZCFOYBxUlPfd
+         PQS1kXqO0HRxg19m2uswK0cUHFb9ejJVrkX6dgGZuLWy33OwbI8yby5ANfanxzvvfrqJ
+         HLrr8d4yHuGI25pcFXnAy1qInyURlbtTNJHJU8Ei+B3WNSvgRvyfZPQ9+VuHxaaZcBdu
+         vP1h7MvGHppbdism3qLqjYlPrY44gbRVCefMJlmcX2i2M8G3KuL+YEoA/NEKcoogkoEl
+         7BxwNPwFRJ1rHEzTWUSenviqOJcTfcTh84xIKhkk3S0+QTy+FeLMruqSf0Q0ywfLbvnk
+         H2OQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796282677; x=1796887477;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sft0GIyt0emind+GD+qyj6pXNzHmm2/7Df279St87vE=;
-        b=NnB94soTlGMqBTReYubmUrizH25jhQXAkPmPfs1ErgjfdJU1PUbp1kC4/2bC1q+aqV
-         Mkf247NRzeox8gNt2Z75cE+M9jxxf6OcFjX5z+zJwYojz3OHH3BkjZy86yMOYiZ7djHC
-         XRMQ9DF+puogsdYq9ufcyMbpoZxlFKAkEPflCChxJQ79EJL1E633PSdMxinlKFG4I7if
-         K3aB1ZzslnlKwC01uYbQfMFUF5/Che9qDgzwY1SWHWqmnTjPf6DFq9/AC0FO+fDTCVIi
-         WsutPJO6rUELiMtICxTJKPd7QEqAPvVv2bQBYR5dGc5YEiOwbIUraPgh9z6zbB0CNG0u
-         FUKA==
-X-Forwarded-Encrypted: i=1; AL+hErH3jSZCQoYMxEILeydJye/MmfAr39M5xQ9vpxZCr4vmr4ZxOS1KK57FRFT5wTlx50OJTrC0LF0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ciRJSu5l6EvQU6+2qtbYXHdiWZD0v2PQmHwTSeP+TOMoG5q23
-	p/1msjyJb4n+3dRWRlF64zTpfDSDOCYO0MXFps4nrDWfeG6i2u/U0RdI
-X-Gm-Gg: AZFdTZehYI7ORqIDhvrqwU2jgqgSJN6AP/yOlhRAU5l57HLhR6yzu1pEacXfPMwS3KA
-	MGmg2xqvzvs47S6haUeoxtoZUpUHQHxrgJ+F/AR+RDyrfCoEL3eSrCE4y2ZHUtDgaI3nt85zJdr
-	EKl+Bt3hXWLsGzM8gZfinAcl/s2b5+hmTZCovOjSXorFBm6/PbWiuA2DQLN2s2sYdaDRtpq8iwT
-	mbUSZFyl6SR/TVoYbTnqmbW2umIkw5+8a9w5tMZ7+K7lM0pwWRz95nuWhp1PgJShJDTvqCtKmrc
-	D8RRT5PDLg0I/XoKjFtFV7vDb0nMA/ZVc3lCpjZ4/vLoJ9D5z3qUybU1eZsSYdJ2kUHBi0QOtNe
-	AgxRm6Es5yAtOlI2C0xuVTiPy9KLWqMfcIyHTXyZLCrLR1MNkp6EXFSZscGO/B3dIMxt2ZAgryG
-	E97iWKWqSC2ssFiWf+pU2NoSkhqts+pnJpiYwyC2/jxTitHHFns1Gzzbyc2D/jPu9MBT5M9KPFu
-	hSfaEgjKJvt2OvhWdzWwQ3xc4iTzLccbYXniUZZ4t1CBHg7PA5ZUkleVb+af4QnBXU5MU9L2U6m
-	zBghRIdjWbB9GXAu1YlSN5NbwzI7ULVbiLP2ykoNdDQUImeWJGh6iRilmdGFVzWzw6R3
-X-Received: by 2002:a05:6808:c2aa:b0:4dd:f8bb:e1bd with SMTP id 5614622812f47-57f07b89b5bmr1067236b6e.13.1796282677201;
-        Wed, 02 Dec 2026 23:24:37 -0800 (PST)
-Received: from localhost.localdomain ([14.116.239.40])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a347636b9sm33125756b6e.7.2026.12.02.23.24.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:24:35 -0800 (PST)
-From: Henry Martin <bsdhenrymartin@gmail.com>
-To: dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	yanhaishuang@cmss.chinamobile.com
-Cc: horms@kernel.org,
-	netdev@vger.kernel.org,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v5] net: fix stale header length after erspan version change
-Date: Thu,  3 Dec 2026 15:24:22 +0800
-Message-ID: <20261203072423.147308-1-bsdhenrymartin@gmail.com>
-X-Mailer: git-send-email 2.43.7
+        d=1e100.net; s=20260707; t=1796282737; x=1796887537;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=z2vhyRgbB+N8qJyRIB5p63H0lCFdCJ9vfl/vxj/98qQ=;
+        b=PWu5VYywcT5+9tMs271tBwFEQ8pmsc8JhR2l76TA+UofNZgY20938NioI+zlWG16y1
+         D32WYhF3BqmwwrwYmeiXU2vY0lpx9gS/vIllFf18Q87P9onGzF/F3TJJown1okmkfP7R
+         dXjX4BthhQQ7gCIwH5d4pAbM6L3ggS/Cf1w/GuKD6wwViPOO8Fk9pMARCnmddjwMXouW
+         /YvYKKaj1xxFy202cNAhGYXRbLuo+BoF7m3xaLtsE8IoS1Nh2OyDARx/f+KNhbIdrbDJ
+         8xmAd5MmMh4CK2KR2U/XM1TdWMYL3Q1Dtcn3wV4UwqRgdo/53X0qqSE7wHiuaLnkFjbX
+         FRog==
+X-Forwarded-Encrypted: i=1; AL+hErGkDZzYcCMYFDKuQAunk0YitNgr/u2djcSJGT2aa0ddQlzSY6sX4NWX5viN59hgHuyQRiNqZsU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jVgDn0meD0s7o7ohZMf1dvRzc9dz3v8XabdcvPuYYilOAUeei
+	Lhu9bR30982uRLS4iDe18Oha0wLLBvSUHrwMi0oehUQe2JStERlIb5w5XDVje51PSfmLSInQ0jO
+	yArj2hhfwaleqyDBlOq/PqVoxsTM8VYE=
+X-Gm-Gg: AZFdTZfyALyX1fGLYwPGCxjR3+hjKQTZwauxrUnmik/sHw2pL8KUugf+SBDquWiwNAe
+	4tdfbTOHJkZzx5V0hvxed/12Z2pnqmlCpq3Mb5JGTcnrFOFw713oU7MNEsHOT3npOtDtxOP0DiB
+	TIYFnVNZLY8OTCiJxtUM2nGURWeisrzBUQLmStXKHJXV0FamXzALKPy9KgcS/i81exKknXQHiZi
+	ZG+eilwInFWgcF5o55pacD/k72oLlZOthPE6nbMLhIveRyyjmNXfojeRc9kUecXFAOcFOn28Uix
+	AeMUdRhEfBMh1y1xTZsGmk/5z7pnV30nJgTSYTFvyifGn7ZWCnhRb6Up1PwaRJnicA0cbwAC8cO
+	56Ho1jbsurwV06fcZh9JXKFsCvQjW0KV7Fe5WshM=
+X-Received: by 2002:a05:6512:39d0:b0:5c1:b107:2bb with SMTP id
+ 2adb3069b0e04-5c1bc7e7d22mr13108941e87.29.1796282736479; Wed, 02 Dec 2026
+ 23:25:36 -0800 (PST)
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -102,226 +103,49 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261126031224.430850-1-bsdhenrymartin@gmail.com> <179575176385.3135.13634272345163080513@kernel.org>
+In-Reply-To: <179575176385.3135.13634272345163080513@kernel.org>
+From: henry martin <bsdhenrymartin@gmail.com>
+Date: Thu, 3 Dec 2026 15:25:24 +0800
+X-Gm-Features: Aa3M54qPTDl-kxeTj633Hj-rxMz5Z6UXJ0mgnSMMOunR6J_IVgVVzipjCG1vw2M
+Message-ID: <CAEnQdOqRpG+XLwP5-C2r9kz4wGfKcNRoyUTVao+AC1zrZq2oxA@mail.gmail.com>
+Subject: Re: [PATCH net v4] net: fix stale header length after erspan version change
+To: netdev-bot+sashiko@kernel.org
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	yanhaishuang@cmss.chinamobile.com, horms@kernel.org, netdev@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-erspan_changelink() can switch an existing tunnel between erspan
-versions, but the GRE header length is only computed once in
-erspan_tunnel_init().  After a downgrade to version 0, tun_hlen stays 8
-while the version 0 transmit path clears the SEQ and KEY flags, so the
-upper 4 bytes of every pushed header are uninitialized skb headroom sent
-to the tunnel peer.  An upgrade leaves tun_hlen at 4, so the version 1
-transmit path writes the GRE sequence field over the GRE base header,
-and the ERSPAN header grows without growing needed_headroom.
+> [High] erspan_calc_hlen() sets tun_hlen=8 for every ERSPAN v1/v2
+> tunnel, which assumes a GRE sequence word is always emitted.
 
-Triggered with a version 1 tunnel switched to version 0: the four bytes
-above the GRE base header carried the heap marker sprayed into skb
-headroom instead of the GRE sequence number.
+Fixed: erspan_xmit() sets IP_TUNNEL_SEQ_BIT for v1/v2, like
+erspan_fb_xmit() and ip6erspan_tunnel_xmit().
 
-Recompute the header lengths in erspan_changelink() on every change,
-mirroring the IPv6 side.  Sample the old length before
-ipgre_newlink_encap_setup() resets t->hlen, recompute after
-erspan_netlink_parms(), and restore the old length, version, index,
-direction and hwid on every error path, so a rejected change leaves the
-device unchanged.  Apply the
-needed_headroom/mtu delta only when the link did not change, since
-ip_tunnel_bind_dev() recomputes both when it did.
+> [High] A failed erspan_changelink() now leaves the tunnel with a header
+> length for the new version but o_flags from the old configuration.
 
-erspan_xmit() always sets the sequence flag for v1/v2: those versions
-emit an 8-byte GRE header, and a device created with only IFLAGS=SEQ|KEY
-passes erspan_validate() while o_flags carries no SEQ, in which case the
-sequence word would never be written.
+Fixed: recompute only on success; on error restore ver/index/dir/hwid and
+hlen, so a rejected change leaves the device unchanged.
 
-Verified on v7.4-rc5 (KASAN, uid 1000): unpatched, 704 post-switch
-frames carry the sprayed heap marker; with the patch the tag hits drop to
-0, and a failed changelink no longer changes the MTU.
+> [High] erspan_changelink() updates the fields the transmit path depends
+> on as separate plain stores, holding only RTNL.
 
-This issue was discovered by Tencent CodeBuddy Security.
+Partly.  The window predates this change, and SEQ now comes from ver, so
+"new ver + old flags without SEQ" is gone.  The v1->v0 case still needs
+the length derived in xmit, which touches every __gre_xmit() caller; left
+out of this fix.
 
-Cc: stable@vger.kernel.org
-Fixes: f989d546a2d5 ("erspan: Add type I version 0 support.")
-Link: https://lore.kernel.org/netdev/20261123062752.27920-1-yanhaishuang@cmss.chinamobile.com/
-Link: https://lore.kernel.org/netdev/20261124014646.7954-1-yanhaishuang@cmss.chinamobile.com/
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
----
-v4 -> v5: set the sequence flag for v1/v2 in erspan_xmit(); adjust
-          needed_headroom/mtu only after a successful changelink and skip
-          the delta when ip_tunnel_bind_dev() already recomputed them;
-          restore t->hlen on every error path; limit IFLA_GRE_ERSPAN_VER
-          to 0..2 in the netlink policy; use READ_ONCE()/WRITE_ONCE() for
-          needed_headroom.  From sashiko review.
-v3 -> v4: fix the placement of the int hlen; declaration: the hunk
-          matched the identical declaration block at the top of
-          ipgre_changelink(), leaving an unused variable there and
-          breaking the build of erspan_changelink() with -Werror.
-          Declare it in erspan_changelink() and order the declarations
-          per reverse christmas tree.  No functional change.
-v2 -> v3: move the recompute block right after erspan_netlink_parms()
-          and run it before checking its error (reported by Haishuang
-          Yan on v2).  Fix the changelog wording: the sequence number
-          overwrites the GRE base header, not the ERSPAN base header.
-v1 -> v2: sample hlen before ipgre_newlink_encap_setup() and recompute it
-          on every changelink (reported by Haishuang Yan).
----
- net/ipv4/ip_gre.c | 55 ++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 50 insertions(+), 5 deletions(-)
+> [Medium] The commit message says the patch mirrors the IPv6 side, but
+> the IPv4 and IPv6 changelinks now behave differently ...
 
-diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
-index 5485586fa0e6..4d7b43b1a0f9 100644
---- a/net/ipv4/ip_gre.c
-+++ b/net/ipv4/ip_gre.c
-@@ -744,16 +744,19 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
- 				       tunnel->dir, tunnel->hwid,
- 				       truncate, true);
- 		proto = htons(ETH_P_ERSPAN2);
- 	} else {
- 		goto free_skb;
- 	}
- 
- 	__clear_bit(IP_TUNNEL_KEY_BIT, flags);
-+	/* v1/v2 always emit an 8-byte GRE header with a sequence word. */
-+	if (tunnel->erspan_ver)
-+		__set_bit(IP_TUNNEL_SEQ_BIT, flags);
- 	__gre_xmit(skb, dev, &tunnel->parms.iph, proto, flags);
- 	return NETDEV_TX_OK;
- 
- free_skb:
- 	kfree_skb(skb);
- 	DEV_STATS_INC(dev, tx_dropped);
- 	return NETDEV_TX_OK;
- }
-@@ -1346,28 +1349,35 @@ static const struct net_device_ops gre_tap_netdev_ops = {
- 	.ndo_set_mac_address 	= eth_mac_addr,
- 	.ndo_validate_addr	= eth_validate_addr,
- 	.ndo_change_mtu		= ip_tunnel_change_mtu,
- 	.ndo_get_stats64	= dev_get_tstats64,
- 	.ndo_get_iflink		= ip_tunnel_get_iflink,
- 	.ndo_fill_metadata_dst	= gre_fill_metadata_dst,
- };
- 
--static int erspan_tunnel_init(struct net_device *dev)
-+static void erspan_calc_hlen(struct net_device *dev)
- {
- 	struct ip_tunnel *tunnel = netdev_priv(dev);
- 
- 	if (tunnel->erspan_ver == 0)
- 		tunnel->tun_hlen = 4; /* 4-byte GRE hdr. */
- 	else
- 		tunnel->tun_hlen = 8; /* 8-byte GRE hdr. */
- 
--	tunnel->parms.iph.protocol = IPPROTO_GRE;
- 	tunnel->hlen = tunnel->tun_hlen + tunnel->encap_hlen +
- 		       erspan_hdr_len(tunnel->erspan_ver);
-+}
-+
-+static int erspan_tunnel_init(struct net_device *dev)
-+{
-+	struct ip_tunnel *tunnel = netdev_priv(dev);
-+
-+	erspan_calc_hlen(dev);
-+	tunnel->parms.iph.protocol = IPPROTO_GRE;
- 
- 	dev->features		|= GRE_FEATURES;
- 	dev->hw_features	|= GRE_FEATURES;
- 	dev->priv_flags		|= IFF_LIVE_ADDR_CHANGE;
- 	dev->lltx = true;
- 	netif_keep_dst(dev);
- 
- 	return ip_tunnel_init(dev);
-@@ -1493,38 +1503,73 @@ static int ipgre_changelink(struct net_device *dev, struct nlattr *tb[],
- 
- static int erspan_changelink(struct net_device *dev, struct nlattr *tb[],
- 			     struct nlattr *data[],
- 			     struct netlink_ext_ack *extack)
- {
- 	struct ip_tunnel *t = netdev_priv(dev);
- 	struct ip_tunnel_parm_kern p;
- 	__u32 fwmark = t->fwmark;
-+	u32 old_index = t->index;
-+	u8 old_ver = t->erspan_ver;
-+	u8 old_dir = t->dir;
-+	u8 old_hwid = t->hwid;
-+	bool relink;
-+	int hlen;
- 	int err;
- 
- 	if (!rtnl_dev_link_net_capable(dev, t->net))
- 		return -EPERM;
- 
- 	if (data && data[IFLA_GRE_COLLECT_METADATA] && !t->collect_md) {
- 		NL_SET_ERR_MSG(extack,
- 			       "Enabling collect_md on an existing device is not supported");
- 		return -EOPNOTSUPP;
- 	}
- 
-+	hlen = t->hlen;
-+
- 	err = ipgre_newlink_encap_setup(dev, data);
- 	if (err)
- 		return err;
- 
- 	err = erspan_netlink_parms(dev, data, tb, &p, &fwmark);
--	if (err < 0)
-+	if (err < 0) {
-+		/* A rejected change must not touch the device. */
-+		t->erspan_ver = old_ver;
-+		t->index = old_index;
-+		t->dir = old_dir;
-+		t->hwid = old_hwid;
-+		t->hlen = hlen;
- 		return err;
-+	}
-+
-+	relink = t->parms.link != p.link || t->fwmark != fwmark;
-+
-+	/*
-+	 * ipgre_newlink_encap_setup() reset t->hlen without the ERSPAN part.
-+	 * Recompute it before ip_tunnel_changelink(): ip_tunnel_bind_dev()
-+	 * consumes it when the link changes.
-+	 */
-+	erspan_calc_hlen(dev);
- 
- 	err = ip_tunnel_changelink(dev, tb, &p, fwmark);
--	if (err < 0)
-+	if (err < 0) {
-+		t->hlen = hlen;
- 		return err;
-+	}
-+
-+	hlen = t->hlen - hlen;
-+	if (hlen && !relink) {
-+		int headroom = READ_ONCE(dev->needed_headroom) + hlen;
-+
-+		WRITE_ONCE(dev->needed_headroom, max_t(int, headroom, 0));
-+		if (!tb[IFLA_MTU])
-+			WRITE_ONCE(dev->mtu, max_t(int, dev->mtu - hlen, 68));
-+	}
- 
- 	ip_tunnel_flags_copy(t->parms.i_flags, p.i_flags);
- 	ip_tunnel_flags_copy(t->parms.o_flags, p.o_flags);
- 
- 	return 0;
- }
- 
- static size_t ipgre_get_size(const struct net_device *dev)
-@@ -1678,17 +1723,17 @@ static const struct nla_policy ipgre_policy[IFLA_GRE_MAX + 1] = {
- 	[IFLA_GRE_ENCAP_TYPE]	= { .type = NLA_U16 },
- 	[IFLA_GRE_ENCAP_FLAGS]	= { .type = NLA_U16 },
- 	[IFLA_GRE_ENCAP_SPORT]	= { .type = NLA_U16 },
- 	[IFLA_GRE_ENCAP_DPORT]	= { .type = NLA_U16 },
- 	[IFLA_GRE_COLLECT_METADATA]	= { .type = NLA_FLAG },
- 	[IFLA_GRE_IGNORE_DF]	= { .type = NLA_U8 },
- 	[IFLA_GRE_FWMARK]	= { .type = NLA_U32 },
- 	[IFLA_GRE_ERSPAN_INDEX]	= { .type = NLA_U32 },
--	[IFLA_GRE_ERSPAN_VER]	= { .type = NLA_U8 },
-+	[IFLA_GRE_ERSPAN_VER]	= NLA_POLICY_MAX(NLA_U8, 2),
- 	[IFLA_GRE_ERSPAN_DIR]	= { .type = NLA_U8 },
- 	[IFLA_GRE_ERSPAN_HWID]	= { .type = NLA_U16 },
- };
- 
- static struct rtnl_link_ops ipgre_link_ops __read_mostly = {
- 	.kind		= "gre",
- 	.maxtype	= IFLA_GRE_MAX,
- 	.policy		= ipgre_policy,
--- 
-2.43.7
+Added NLA_POLICY_MAX(NLA_U8, 2) so an out-of-range version is rejected
+before any state is written.  Kept IPv4 parse-in-place rather than
+restructuring erspan_netlink_parms().
 
+> [Low] The new dev->needed_headroom += hlen; ... is a plain read-modify-write
+
+Fixed: READ_ONCE()/WRITE_ONCE(), clamped at 0.
+
+pw-bot: cr
