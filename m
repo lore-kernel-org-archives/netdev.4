@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796300180;
-	b=3rWG+21c9KNw9G3Gnfht0AGja81ZNXqvdib0wJAK/D+kRVoft70i0qWF08OH7m2cYQPq
-	 QUTFTnx20nwGBRKwFAJlGdXOWh2kCAbKDn2UgatRKcukQvZvEjfTn/oH06scpDOo7iVqN
-	 GtXCxE4FgZisDZrt7P3g031fVR/Br1Mtf1Q60p2UEFZw2Oomr+lVoUjRUnlzQmC7E48b0
-	 J+7i9IXyT6apse7kpAVwzCkBSygDU7Gfz58idOc6v3vLWRpeWltO79OpJBks4z9O+XcKV
-	 cNkXT0SGru79oSZlhEnG7fGO5SnvMjPvBELVcSwdXyLZJ6To5uen9avvtrgjciWESjw==
+	t=1796300205;
+	b=axA19HzzRuGSjhoOLc3rdSwBfyhcXfrc1pi1nPPQCXA1dLEXFLrK+O6JWaF6jwAycrAZ
+	 E2piL4+WutIdyuA/fHPzAsrMdEIhtDhpTF5inmaxkinWxWfC6hMzOFOg19j3RRHLsaDmN
+	 Oq52c/yv75PhLkhP9H2Tfk+MZE5vVZRQnKKpltQpjc4wTnM86FVNxdu1koop6aZahQ96L
+	 O/2SQNDkKZCPCPJxEbVwzIcdZ7FrgjCzOM648MUg6csMa3CHXxEKD7Kv8E6BIfOkk2NEw
+	 TPoHZGHAuph/oJLttdPWug2gj/YKkQpmspkngXzudzUzhFvS8NQYrLCmQJc7oASdkmw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300205;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:Received:From:To:CC:
@@ -25,105 +25,105 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=mpng8Bnr5U1GzeYCrsjaPPLvJwf0KnNk/T2Ngy8estk=;
-	b=fJk5H9Vl/gOG4yc+iJHt9mVE9rb1vTJvE1Njk5JtfrLJTYWbFABOvK+zYHkqvfhOS/sn
-	 R0zKEqauLkinYIHh3wHiRu7icew0zooxfcOfwtehNyVPGP7LcWzgJneu8TNlFrvmqUDrU
-	 9ZQk8aNm+QwmZeoYpx6cyHX2ozR4gPOpBvbe7ppwD9w2AvhbwUEnCGuceQYx/Zsc6j5RA
-	 Uh7R1nwLCbJ8xjIjrBXVm4RK+BszBcEhKYtRrM4gnP/l0vkvIcLnUe9C9q9kUesIRkepS
-	 Od2NSccVQrNUeLklvsY1rZgFIx011/JHzh4Z4RhPFtmj0RzMDC8gwwozOBc9whuWXjQ==
+	bh=vFraxTE5rhcycl+fIZRxXzq9Gq4IcaT71ToJ1QD2Fr8=;
+	b=lx4d5jG71qDfyJfHLrGU19Na4UIqG52SaYnLS/NEJ4j0YAHrAW/9iKDs0tMs+7+Gk5qy
+	 MUzf1UyORgj5Wk6DNlH2Yr01InQYUwYPb2r8IMf3tdxdYGGbl5GOz+kYeoZuSrLZlpEsI
+	 1cWVWc9XMxab0mrk4Th+zYJymMymZT9gO2A52frfsL8R41AA0wSF1an0+lURlr0CIqko2
+	 aYgek/bkYVZfhQkihLyGQ4rtrECNSKpaUx74elvDkKa+K+5qh4NRuzuvb2RdPrYYH9NwJ
+	 K3fQNOzd03h7xMhKbqicSAkvzAtEJFoWcs6T3frWahqzUEbRt+IojZaR+WvvKa5qU/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=V5OrDV7c;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=U2LHhqMd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=ggajGvtZ;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=sICh50tC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4DC606A33C;
-	Thu,  3 Dec 2026 12:16:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4DC606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8E1606A680;
+	Thu,  3 Dec 2026 12:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8E1606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=V5OrDV7c;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=U2LHhqMd
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AHxtf1063023;
-	Thu, 3 Dec 2026 06:15:33 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=ggajGvtZ;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=sICh50tC
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B3CB7wm1136529;
+	Thu, 3 Dec 2026 06:15:44 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=mpng8Bnr5U1GzeYCrsjaPPLvJwf0KnNk/T2Ngy8es
-	tk=; b=V5OrDV7cvtLCrTUbc6PdZTjd0dEWAxSZSkdgV8r1C68juq1Cw1htHdTR9
-	pqZHYGpxcm6aqNr77E7spD0PsaYJHHCW9Mh0Xc4KHEIl3tLOoPg7ITdjXjclBliq
-	PyTmkuTnUSPJNOgDBmuScz8u9AAyiWJR3Q0xTb4yzqHvXkB9PZVtmoqWIg3lm0C3
-	jieEz9H8pFaSDAZRN9GHETNVH+PHoqKzZl4M5nVfN8eDs3Ok2W9y/WmwTSx9wpZ9
-	nNr8phGqtYNdc7Qg7xt6bLmloaEeJFuGdM9AYPR4cBWiMFbHeeYBzu4YXO8OU6kp
-	6/F0bw5YzXRttArKHfd/Qm3RaOEtw==
-Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11013001.outbound.protection.outlook.com [40.93.201.1])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jay942pgy-1
+	proofpoint-05-2026; bh=vFraxTE5rhcycl+fIZRxXzq9Gq4IcaT71ToJ1QD2F
+	r8=; b=ggajGvtZ6Vp44HqOVimCEgp0qvy662GYEVUtWA629XunT+YEdsq8m2vpX
+	AaWC76+uNacP4FZNBld/zz+aYF8hLVEfgitvlYaP6QUW/WegcSo0P4LP/tm/tHZP
+	ZFKU4484BRUuGDaIETBVmIdJvL/J6V1Uk1ZysU3N1JfJWfw/zOWRLab/3Qy84L9c
+	jIetVHxD0YulORQg8LlzwVCMAfW6oH3nG+yIZ0lY7KYKMHDqTH8x5qYU+vosYXG2
+	u2N5y/ALWOuAJzd6IGdGUkYWaGOwr7gaajOJdFcqA2YV/A1XC0GhfcMBOOE44xRQ
+	GF3GraEllBM+VmXpLgFjxNQQmqnSw==
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010023.outbound.protection.outlook.com [52.101.56.23])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4jb874g0sh-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 06:15:33 -0600 (CST)
+	Thu, 03 Dec 2026 06:15:43 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CDWZq8eH85VQ6oiw/G2/UdT8K2gyyU4HQ9D9MCPUryvuCTKf8SKm9TP02Jz/q4QpD/DmjXpe8hEDGjut5U3k64gT9cGomZEtBDEWLjatU5rVN100k0sGK1GjvVdctrt9rPQjRuNdlJxV+USCwHk6pgb0jKBeUFbUaXC7lZq6Z6OGdHM310UnNFrhrRDwywBmViq/HS5UtfwLvJx+5+meV5evXZsvtA4RIW3H9bzIl8HmBl86pp4nMEL2sh0MguR8xGhQY+EC3MLjCH2av+oeQA1fcXMc9x6Irv2cqt++ik/7RTmgFD2NowVXzNkUZoowMVFUp6aDyuehN28F4sR4bg==
+ b=UX3aDTkxQkOnIMEAGs2adVGJIQoKs0YcJ1ArzeFmWu93mmlQ1T/OcGioYu073mh6YXr9m2X56hC0zz8iwhc+8qJQm/iM29jxUq5ny/JeRf6wyWq/KQgIXpJ6PHTTi9Q9MF8y92mg6qZtbh12P//Gc5bmGBvppR0ncVuJbB/afNdgdYGG+q2ZvYxkOFQPFYbOYzMGeqHtn1ie+Rh+FpgUpJO1/qguYWU9tro/WpaxTFKnuI3qioVyacoVLUdcnBDh1yg1PAR0SoYn28GFc3OA/WWuzHJWrAj0YPleSBTRdc7weUg6+8DIv5MiYaY57zThEtD288jLOoGsNTYSdLagHw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mpng8Bnr5U1GzeYCrsjaPPLvJwf0KnNk/T2Ngy8estk=;
- b=Ucho2vzjFZgj9cZK7UukvviTvltp5FXOFTTCyylNYaMgm5SdH4RluJy1ONb5ChrjuN81ccTSnG/125JolJvL3ShQ4PmGxksgGAx4S2UIK9O3m07MVYnz7SqJ4Wsi4wxWcstgqn92R24Y8AS8SMFU7+Tc5GG7idHzvDLLOB5+8DgxBxjXAHk+2FhVaDIKz/SjlEy+gQD4blvV5rQo8V27l8KoNclJADNCQjBGEfQzo9O1gPm3DvtQ/NPg6XmGUAqzlprZY59wDWTV4/nR7LYGHe+pqK3AmDW586o2IoVImPgilA5pWBbTSNUzR9E/kfsqeqLVdbWaPSP90gB0nyUoxQ==
+ bh=vFraxTE5rhcycl+fIZRxXzq9Gq4IcaT71ToJ1QD2Fr8=;
+ b=MiYpEHbsp18DAv/Dx5lN5F1dTynmGGZt0Cw35TdQQ+VzD9YKUIxkxEcduDFDH10dzH9E2cVJPcbgGY2IP7XDKOjeCK/UJ68B0LQvpK+PeWo3Kf9nx4BQyWZDHgUEdyCg1lGHxllzIm/11UdFJzXjg56XiL5aeuDI+8I5+5bajzyyzCaMHB610U+ZbKkAACAg89XChkZ2IMmgBNUPfZIHRY7lsUR2oqYsL8vPTKvyBj2fzlQEbjTzxt/rhu1lIowTbKnZwxKVJ84nfCEh6+ts79/Ft0ohZxyUbYnuBZuWqdZvW1YRhyCUFyFX2VoAa7Ti6YkPL+MGFBxgUTJg/3nNdw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=suse.com smtp.mailfrom=ti.com; dmarc=pass
+ 198.47.21.195) smtp.rcpttodomain=suse.com smtp.mailfrom=ti.com; dmarc=pass
  (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
  (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mpng8Bnr5U1GzeYCrsjaPPLvJwf0KnNk/T2Ngy8estk=;
- b=U2LHhqMdLN8SwbVlBzXsLEyAjjsuTvC2erzKNrlxtQLj1s9qjE+4ZMxIA8yZ8pxIm5L+YFZARKsQHPF7Owj3gz6yPUZYgqGZ5dWMY3v8OmG/e7BoQkuxGypWYgdbCLyIVXDdCedmjwraRSc+no/nCer0BYN9EQ3a6WwzrtVfGRs=
-Received: from CH0PR03CA0395.namprd03.prod.outlook.com (2603:10b6:610:11b::12)
- by CH3PR10MB7283.namprd10.prod.outlook.com (2603:10b6:610:12f::17) with
+ bh=vFraxTE5rhcycl+fIZRxXzq9Gq4IcaT71ToJ1QD2Fr8=;
+ b=sICh50tCc2w1/E68Lpmq3s9ENJzkdoL/Mju6MFl9nNUmwyQvMeNvc2tsnJch470bdRUbWaHA1zkJsAGw0R8Naak5ry9G89pOAfvR3ANyPz8Fi5hHduMCNZCGYYz6poUtqohWuQ9oi9uCyWROkrnt6vqUqprcGtTZUrn2KuYJ1gE=
+Received: from BYAPR07CA0080.namprd07.prod.outlook.com (2603:10b6:a03:60::38)
+ by MW5PR10MB5692.namprd10.prod.outlook.com (2603:10b6:303:1a3::8) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 12:15:25 +0000
-Received: from DS2PEPF00007106.namprd05.prod.outlook.com
- (2603:10b6:610:11b:cafe::5f) by CH0PR03CA0395.outlook.office365.com
- (2603:10b6:610:11b::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 12:15:33 +0000
+Received: from SJ1PEPF0000231F.namprd03.prod.outlook.com
+ (2603:10b6:a03:60:cafe::90) by BYAPR07CA0080.outlook.office365.com
+ (2603:10b6:a03:60::38) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 12:15:25 +0000
+ Dec 2026 12:15:33 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- DS2PEPF00007106.mail.protection.outlook.com (10.167.23.69) with Microsoft
+ 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
+Received: from flwvzet201.ext.ti.com (198.47.21.195) by
+ SJ1PEPF0000231F.mail.protection.outlook.com (10.167.242.235) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 12:15:24 +0000
-Received: from DFLE208.ent.ti.com (10.64.6.66) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 12:15:32 +0000
+Received: from DFLE209.ent.ti.com (10.64.6.67) by flwvzet201.ext.ti.com
+ (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 06:14:59 -0600
-Received: from DFLE213.ent.ti.com (10.64.6.71) by DFLE208.ent.ti.com
- (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 06:14:56 -0600
+Received: from DFLE211.ent.ti.com (10.64.6.69) by DFLE209.ent.ti.com
+ (10.64.6.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 06:14:58 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE213.ent.ti.com
- (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 06:14:55 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE211.ent.ti.com
+ (10.64.6.69) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 3 Dec 2026 06:14:58 -0600
+ Transport; Thu, 3 Dec 2026 06:14:55 -0600
 Received: from fllv0122.itg.ti.com (fllv0122.itg.ti.com [10.247.120.72])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3CEwSG2572849;
-	Thu, 3 Dec 2026 06:14:58 -0600
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3CEtbf3528843;
+	Thu, 3 Dec 2026 06:14:55 -0600
 Received: from localhost (meghana.dhcp.ti.com [172.24.231.93] (may be forged))
-	by fllv0122.itg.ti.com (8.14.7/8.14.7) with ESMTP id 6B3CEvTA011916;
-	Thu, 3 Dec 2026 06:14:58 -0600
+	by fllv0122.itg.ti.com (8.14.7/8.14.7) with ESMTP id 6B3CEsgk011909;
+	Thu, 3 Dec 2026 06:14:54 -0600
 From: Meghana Malladi <m-malladi@ti.com>
 To: <marco.crivellari@suse.com>, <kees+treewide@kernel.org>,
         <laixiangwu@cmss.chinamobile.com>, <philippe.schenker@impulsing.ch>,
@@ -137,9 +137,9 @@ CC: <bpf@vger.kernel.org>, <netdev@vger.kernel.org>,
         Vignesh Raghavendra
 	<vigneshr@ti.com>,
         Roger Quadros <rogerq@kernel.org>, <danishanwar@ti.com>
-Subject: [PATCH net-next v2 2/2] net: ti: icssg-prueth: Add ethtool RX flow classification support
-Date: Thu, 3 Dec 2026 17:44:32 +0530
-Message-ID: <20261203121447.2605779-3-m-malladi@ti.com>
+Subject: [PATCH net-next v2 1/2] net: ti: icssg-prueth: Add multi-flow RX support with per-flow NAPI
+Date: Thu, 3 Dec 2026 17:44:31 +0530
+Message-ID: <20261203121447.2605779-2-m-malladi@ti.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203121447.2605779-1-m-malladi@ti.com>
 References: <20261203121447.2605779-1-m-malladi@ti.com>
@@ -156,689 +156,2281 @@ Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00007106:EE_|CH3PR10MB7283:EE_
-X-MS-Office365-Filtering-Correlation-Id: ef9d33ad-5329-475c-7cc8-08df51371bcd
+X-MS-TrafficTypeDiagnostic: SJ1PEPF0000231F:EE_|MW5PR10MB5692:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7204d07e-61a0-4240-1034-08df513720af
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|36860700016|23010399003|1800799024|82310400026|921020|261021123027099003|261021135927099003|261021130227099003|261022105027099003|10067099003|56012099006|261022113327099003|261009223027099003|261102130727099003|261021121427099003|261022075727099003|261026121527099003|261026130827099003|261028144727099003|261026140227099003|261022115727099003|261102123227099003|18002099003|22082099003|6133799003|3023799007;
+	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|376014|7416014|1800799024|6133799003|18002099003|22082099003|3023799007|921020|10067099003|56012099006|261026140227099003|261026121527099003|261026130827099003|261028144727099003|261102130727099003|261022113327099003|261022075727099003|261021135927099003|261021121427099003|261021130227099003|261021123027099003|261102123227099003|261022115727099003|261009221227099003|261009221727099003|261009223327099003|261009223027099003|261009220027099003|261022105027099003;
 X-Microsoft-Antispam-Message-Info:
-	onBmrmmWg52k0Ef1SAnjLRnxToEnul92afHkCl5xxVqZTAneFoxnU0kxUpzkoZRSsvtLiggu2D/WuZrvfaRGQFYESRpCzJ2zyfsyk1pPoBAX0JJ6MD5YmQIPW6P6bKvwKwnbV+VOQNv+WizrdTOl72Ei5Y2flgVjdvdc5czn4ktatzTl68/6e+iRwpeIMZtqolJvkVuckqjlwdEQiA3tQDbCjauRYXxViJxmTsH2etomaUOHsh4T6QaKWKcIBCaeY4w46oOgS263ssm7Rhl3xi3jeha1SX+X7JBjZbXoNzAKfMiC7crSVSd70uD3oEXa9kTO2GTlETzqGXzmSGwloytgj7RAEpIOKAJsOwuF0R4Fqr8BAWanLQOODw3Z5Q6KXBj0Y4dIr53P8QSTOX0xLf4LPm/oYVrDasvzs9CTs6ptqr/MYDA34QnG9sewfb7ZQG3JhJ+ghudigN5UVi4FUU45ais38omW3hvE7w7mxw8PuidV90gZiGs1Pf3dlUKPTr+oPpn/AXNZv9zguwMBZXD+kUbq+bVhcqOuR2vn+e3cMqxujLJ/dL+fg7PvSU3+qonkGJGU7G4PcUQXovurp/jISg3hJES98KPzwZw8Vg51P5iEjFXW/aNW0R5ln+8ukNj7WTw/2DqeCaE4dHRfwcoqdn74vAMmUY9w573xkLnaa0nehxQMaUFYmnDLYhgIkNdyDOPo30Iikvx9a7GbN2hBJwFnY9EHeGkzQhbJVjVBEQHPMrgBVlB9VQ885S+D
+	BHpiHio+33/04eVGDrd7qb78pRKgJZLbSvu/ESxcgNYxnNiPhSaupa1YbkLI4LF9q6WFdM9eUJ1/Obgu7XiisQHkgx9TSft2RYdjKEMCBJeEpNMokB87bnYI/7aHzFlaTUz2TBB95SIQZPuMaSExuuk6OGOFVlTDJOkhjEJtrRJqnBSX85DxqCeAbJX2BATsruJj4MdhiA4vdpCHTRSvctsMgFMSjwc8D0qe9+uyYHJLBpP2A46CrFVpatv1WO9yRHA3D4DrQigKZmMnh1jitRfFJmajIEsisfguu1yqXz8sbmvaO2wpCOxxH8VbllpAcxYjpKeSn9d4ZTUFiCq/UOtoOi3IwjuuLdloqPlvwQwBWs9DvOc/zgaY3quTOsEUUSPsoV7STZg6K+GeQ5AAjldrYQA4Q4PtQ/AugLunX998tt1hhcI8aPqrYDI9ObiQIJ682ToQ+dwnmXFeIpGOQMAXrF4fY9HdOPt+IqV1y7eA+xRKiU/LYHmxA286rxI6lmD8ecEs3ckf/JylwJVVArOZk4Hm+VPuGi92tKbUkQO7PGq7GSGx6k+TF8/eQiuw2K4+WUisqRoccY+8ukqZX+OjV2GGNbPyTEc7GCfHFBXHAuqm6/uZrdI52ff0FmbLizV7rv7aAJADsZLck3tmZM4a8mncj3djezoiE1Fm9n3bjutTzWzhCIkenb59oB6qvZv12L3rxHGIwkIhupF0dMFwb35Xqvdr87P6eHmzO1ofnaPAF4u1MTVrj4jhop5a
 X-Forefront-Antispam-Report:
-	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(7416014)(36860700016)(23010399003)(1800799024)(82310400026)(921020)(261021123027099003)(261021135927099003)(261021130227099003)(261022105027099003)(10067099003)(56012099006)(261022113327099003)(261009223027099003)(261102130727099003)(261021121427099003)(261022075727099003)(261026121527099003)(261026130827099003)(261028144727099003)(261026140227099003)(261022115727099003)(261102123227099003)(18002099003)(22082099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(376014)(7416014)(1800799024)(6133799003)(18002099003)(22082099003)(3023799007)(921020)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261026130827099003)(261028144727099003)(261102130727099003)(261022113327099003)(261022075727099003)(261021135927099003)(261021121427099003)(261021130227099003)(261021123027099003)(261102123227099003)(261022115727099003)(261009221227099003)(261009221727099003)(261009223327099003)(261009223027099003)(261009220027099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	FSgk2IrncprdAFEQZMIHZ2VxDKza8UL3t9MsEryBDeo/7Zd7Q9iSMu1Clvxg7AXQXHumRmCB5FONpUB3SVz92cb4Mc6tWM2vvmqIfkFUgjsP0M6Wa2d9FsP13mKR23uIiVaEsze+hgCfpAVlwvKJhHBhPRUD7NPfrgJnunCjkga64qg/euQlXa47VZ1NrVXhLfVAodNDsR6sGy8Fvnyx8RHIn1d1enVA0KbWYfHxucwoRpFCrFkLTSonDhbJYMrNGDbeHtYj3+OZP92afY2XLnNN9m/2jwrw9BPiebqEiaQ8Ke3KI+QOkrtuzdDWNIEUNfaGlrTiZBGMLUt7zd9ZNqm1upp0QBWw05LU9hcSqO1SmPWMC1NENhSRv63sZ/SK6nd/09bE6YNJtw+PRbMScweeIZVFVWS21ADuNJrJUxPSkpahoUaxUCTfH0qHO6oG
+	I3ZS7bChNbe1WkIdEdsnEdzZxcWDSVAOP8d1EUsjU1cEdlmndOBX4ZdX1CeRDyxC27eHXYixfxge0ItGlpVdybawBeC+Lz8BODHS9aEoloYBDCYeNcisE5uq9y1Y1Atvg6KopUFjnxnEZXtHuKjC1jU2kG2TgcL9CuAVRuRjPy/44dcG8OI7gy8IkCXf3dLTVTPzdr9pp4pG+x3ZsqbzwaNJDsKXH/YgMMiz0tGgZ/91bYxR7zn1sjxxPbG5YLOWoXhMBfmWcb4mx08K6+Ayd7yKuaJ3M2ZZRp9y6MkhjLPWS436ggGDoI3WrcSr8yYRO9rbTX0rjZTGgTSgfaFBjKxlJeU3zWtElTIVc416vwCmh0SIj+2mhzbAJQhuktgP5iWS8lsR4WjoOj3jvIoM3AeGOrRDSGJSBcUDvrrfNFCiUvmYx0NmCCwz8nT7pUK4
 X-Exchange-RoutingPolicyChecked:
-	DpuPcrEs4+LE60u2S6v2ruEy2FVgbem+IfmeaPLNsXo90vP1W3Ldmpt139O3EJvOR+csPLRK/y8yeBRln+wue5b+jQcibaok7cO+ViK9DHja2+7JeuNZf7q1ZQ0m1EN3apduSr2Gm8YFGXFLiDl2Gr0OanL9QRk2UA45JCMwLpKA/vz+p/Hiwjm+dvkn3LkWLpY3XjSBTtINts6AC9MTYTA1j5ZkiQoZEXaz1COXN9Tp1+Uczxgsg5PQeZ0DQsblQnd6DTKVXWQlyjiHzYyYuYWv59ZjdSErRuqJqF/pQh24nyP705le94zzS5E2Hq6vIRYhWMk2Z48N0QAZKdocKA==
+	Ya/qRisV/778oSfR1L11CmNihfco8n8Pq0XFjOxGch0R3JHxFhWn2EbNS/Hqxt36dntSF4bwysNY+gKPuG7KZmdSi1LYa7Aj4VdCiV5i95lUeGImqmfTi/ETYGOVpbQ3t1DCfiGRiFK9a+bDLKY0J1iOoAzMe0yepH5rZNU4B8/VNpqNW0pHQ/d1eVb+bUXBQDdKfidMeYWx67fKN5xnA6cLNV/3mw7G2fhUPaDkbhVWigVL6vOsOxtUdo7TO4rcfc/Hllx5fhf6c4vVy8UReWUm/KoP131d7lpHjCKCN8RrkkcRcr+OQlBpsQ5TeCoZ0Vbde2h5q3ICtQLs5/UWOQ==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 12:15:24.0415
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 12:15:32.2028
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ef9d33ad-5329-475c-7cc8-08df51371bcd
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7204d07e-61a0-4240-1034-08df513720af
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF00007106.namprd05.prod.outlook.com
+	SJ1PEPF0000231F.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR10MB7283
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX4sLT7ES7aAfI
- 4cE/mPrssUd2DNeKP0/Eb1V6Pfjuxw3bcxYOlypQ/NFazAMZxO2GhEyJlXXxlagE1JzeW7JfKzd
- znygQ7C72GSpF1KpDmknKb6SVuDcIJU=
-X-Proofpoint-ORIG-GUID: FRQUXGshJ9lczNtzZ3aQrAsz6LOXzl3z
-X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b115d65 cx=c_pps
- a=/vFeFcp+ixIfR90aQz5jMA==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR10MB5692
+X-Proofpoint-GUID: lKgBq1Q4vuVinkeDUFxJ2R2RnRnZj8oN
+X-Authority-Analysis: v=2.4 cv=dJQzC+Zb c=1 sm=1 tr=0 ts=6b115d6f cx=c_pps
+ a=55pr0gqEmxT9FJl44qZDsQ==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=jwouBfj2j3NM8CExmVVE:22 a=sozttTNsAAAA:8 a=wX6SBqqFE2zhrH7H-GcA:9
+ a=taLDd7a_hP9WKsMzeGRc:22 a=sozttTNsAAAA:8 a=IacQQzirZxxRCD7cHJQA:9
  a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfXxcVmkO6jWiMS
- ze96RIIBBbnVrv2LxViWCRKub2X9wISsqjSvCvK/NV7TXtWcGWioLoVQiKQcE7ZA7WoZBdkP7wB
- r2mu/qlVrURArjFgodk2rbKZkrgXf9NIZSRLyYJhHqNKPw1lZuFivix0SSjphxDrEYRdTHS1Jza
- SDtNhtIkj9lWt6y3RBJMBKzOJKE3dYxJzXd2wJFLkGzmiGLB2o49mmpi4jfXoRfONZz7UsH0Qa3
- pRFUYKZ3ucFcUCR67iXTXhl2U9GL5CO/kP3JQyc9P5xZW85QhmjLFFl3vVWTKG1sVnpjdLV4VY8
- /kI6KHA8hgH9eNF7oALFdqoa5mEuH2oLMqM+YELi3lITiiwH2uGxDZopMbaPZI/NcCj5G6Jl2Dt
- 3+Tz5YjvxBUqiAlXBDZ9TsaOIKou7RL9q8YFBrcfzpuOUop8a7e/4T1R9r8NcxQtnlD3QYbaMxL
- /C+B4EBhV72OKzviNHQ==
-X-Proofpoint-GUID: FRQUXGshJ9lczNtzZ3aQrAsz6LOXzl3z
+X-Proofpoint-ORIG-GUID: lKgBq1Q4vuVinkeDUFxJ2R2RnRnZj8oN
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX85x5pbNoqbQt
+ /MoGZ/yLP/U720RCq4x6MqkDCx10NBFfaQecML03N6tylV1WKg2DgSYyizK7YcXbo0mLSRagUM5
+ nePFtaCItidmIvpW7SjmUXnn2wUQSPWn/F+7rshy1+e5j75XU7rw9XCGwL3EOUxz56hYUat9BcU
+ GJVoeZDICiOjrVEsZyHVMNwdD6CmsdKB6wcMPA6CPY2wpS6JlZSfzchR8rMdgUy1YSUvZO+o47T
+ EXfjBVxbR3a8joMaJ9CAtSag6UzUhGEJfqNuvGBvtJ4B3lahEJQ9XsMPE0IiITaBV6Cwn26yAN4
+ eG8gUJ0X2J0ZOH8t8eFVu3krLTUiHWa8DZfKE6qTqQDJ15Cwdz01GKutWeXTMIVtMstNpYV08yp
+ ajAklSX2i/SFIZXHURPOxQIp226FD3imoAVOtAo81PaQL588r30Vebly9f7+UlJA4K9O+lYb6t6
+ VxvMJeaITPh3HEQJRBQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX35VmfXaojY5c
+ 0Zm8d/Y8dpSGTefIkQCb5amPa/NzIyJzme6dxUz+aclcCBzCVLRUWVPFHD5AJw3iR7Gr0VdBdAU
+ KsU47S2grwod+5X78DKAnjwlz12ajjE=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- impostorscore=0 adultscore=0 clxscore=1015 spamscore=0 suspectscore=0
+ clxscore=1015 priorityscore=1501 phishscore=0 lowpriorityscore=0 adultscore=0
+ suspectscore=0 spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030048
 
-Enable dynamic RX flow classification via ethtool set_rxnfc/get_rxnfc.
-Users can install/remove filter rules to steer packets to specific RX flows
-based on EtherType patterns via FT3 hardware filters.
+Extend ICSSG driver to support up to 8 independent RX flows per EMAC
+(PRUETH_MAX_RX_FLOWS 1 --> 8), enabling ethtool queue steering via set_rxnfc.
 
-- Add RXNFC rule tracking structures and lifecycle management
-- Implement ethtool get_rxnfc/set_rxnfc callbacks
-- FT3 slot allocation and hardware programming for pattern matching
-- RX classifier OR table updates based on active rules
-- Max 15 rules per EMAC, using FT3 slots 0-13,15 (slot 14 reserved)
-- Reserve FT3 slot 9 when HSR offload is active: classifier 10's OR_EN
-  (RX_CLASS_OR_DUP_PTP) has slot 9 set, so a user rule there would
-  inadvertently trigger the HSR PTP duplicate classifier
+Data structures:
+- Introduce prueth_rx_flow for per-flow state: NAPI, hrtimer, page pool,
+  XDP rxq, AF_XDP pool, IRQ. All flows share one UDMA channel and
+  descriptor pool (PRUETH_MAX_RX_DESC x flow_count).
+- Restructure prueth_rx_chn: strip per-flow fields, add flows[] array.
+- Add flow_id to prueth_swdata so recycled pages return to the correct
+  per-flow page pool (previously always used flows[0]).
+- Replace xsk_qid int with xsk_queues bitmap for multi-pool AF_XDP.
 
-Known limitation:
-- ndev->stats.rx_errors/rx_dropped racy with concurrent NAPIs;
+Channel lifecycle:
+- prueth_create_rxq / prueth_destroy_rxq operate on a single flow.
+- prueth_create_rxqs / prueth_destroy_rxqs iterate all active flows and
+  enable the shared UDMA channel only after all flows are ready.
+- prueth_ndev_add_rx_napi / prueth_ndev_del_rx_napi register per-flow
+  NAPI, hrtimer, and IRQ with teardown on partial failure.
+ethtool: report rx_flow_num active queues; ICSSG_MAX_RFLOWS as max.
+
+Known limitations:
+- AM654 (UDMAP) uses a shared FDQ ring across all flows; per-flow page
+  pool enforcement breaks under XDP. Multi-flow on AM654 deferred.
+- ndev->stats.rx_errors/rx_dropped use plain RMW from concurrent NAPIs;
   per-cpu stats refactor deferred.
+- XSK per-flow teardown while the shared UDMA channel is live; UDMA may
+  have prefetched FDQ descriptors before the RXCQ drain completes.
+  Per-channel teardown support needed; deferred.
+- emac_rx_packet_zc() uses shared desc_pool free count for alloc_budget;
+  concurrent NAPIs can race for pool entries. Deferred with AM654 FDQ fix.
 
 Signed-off-by: Meghana Malladi <m-malladi@ti.com>
 ---
 
 Changelog for v2-v1:
-  - prueth_emac_restart(): call icssg_rxnfc_rule_restore() for both ports;
-    rules were lost after bridge/HSR mode change
-  - icssg_rxnfc_classifier_update(): RMW for classifier 0 preserves BC|DA_P;
-    add BC|DA_P to classifiers 1..N with active rules
-  - icssg_rxnfc_rule_cleanup(): RMW for classifier 0 when clearing FT3 bits                                                                                              
-  - icssg_rxnfc_rule_add(): change location bound to >= ICSSG_NUM_FT3_SLOTS (16);
-    slot 15 now reachable explicitly
-  - emac_get_rxnfc(): set info->data = ICSSG_NUM_FT3_SLOTS | RX_CLS_LOC_SPECIAL in
-    both GRXCLSRLCNT and GRXCLSRLALL                                                      
-  - allocate_ft3_slot(), icssg_rxnfc_rule_add(): reserve slot 9 in HSR offload mode;
-    RX_CLASS_OR_DUP_PTP bit 9 in classifier 10's OR_EN causes user rules in slot 9 to   
-    trigger the HSR PTP duplicate path                                                                                                                                     
-  - icssg_ft3_program_filter(): declare ether_type as __be16; fixes sparse warning                                                                                       
-  - Remove FT3_CFG_REGISTER_EQUAL and FT3_CFG_REGISTER_VLAN_SKIP;
-    use FT3_VLAN_MODE_BOTH directly                                                                        
-  - Document ndev->stats RMW race as known limitation, deferred
+  - SR1: set rx_flow_num = PRUETH_MAX_RX_FLOWS_SR1; fixes OOB access on
+    flows[PRUETH_RX_FLOW_DATA_SR1]                                                                   
+  - SR1 mgm page pool: add PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV; fixes invalid DMA addresses
+  - prueth_xsk_pool_enable/disable(): err_napi: label clears pool state and best-effort
+    recreates page pool flow; unmap DMA on PORT_DISABLE failure; int ret = 0 in disable path                                                                                                                                                           
+  - prueth_sr1_reset_rx_mgm_chn(): add k3_udma_glue_reset_rx_chn() and disable_rx_chn()                                                                                  
+  - prueth_sr1_cleanup_rx_mgm_chn(): add k3_cppi_desc_pool_destroy() on mgm desc_pool                                                                                    
+  - SR1 emac_ndo_open() error labels: move cleanup_rx_mgm: past NAPI/IRQ setup labels; early mgm
+    failures no longer call free_irq() on unregistered IRQs
+  - SR1 emac_ndo_open/stop(): explicit page_pool_destroy() for flows[PRUETH_RX_FLOW_DATA_SR1]                                                                            
+  - prueth_ndev_del_rx_napi(): add hrtimer_cancel() per flow; fixes SR1 timer never cancelled                                                                            
+  - prueth_destroy_rxq(): remove enable_irq(); moved to prueth_create_rxq() after napi_enable()
+    to fix irq_disabled race                                                 
+  - prueth_create_rxq() error path: direct cleanup without calling prueth_destroy_rxq() to avoid
+    double napi_disable()                                                   
+  - emac_ndo_open(): bitmap_zero(emac->xsk_queues) on open; invalidates AF_XDP pool bound while down                                                                     
+  - emac_set_coalesce(): loop PRUETH_MAX_RX_FLOWS instead of rx_flow_num                                                                                                 
+  - emac_get_channels(): ch->max_rx = 1 for SR1                                                                                                                          
+  - SR1 mgm IRQ check: fix to flow->irq <= 0                                                                                                                             
+  - Remove leftover int xsk_qid from struct prueth_emac
+  - Add skb_record_rx_queue(skb, flow_id) in both emac_rx_packet() and emac_dispatch_skb_zc()
+  - Document known limitations: AM654 shared FDQ, ndev->stats RMW race, XSK per-flow teardown,
+    shared desc_pool race 
 
- .../net/ethernet/ti/icssg/icssg_classifier.c  | 440 +++++++++++++++++-
- drivers/net/ethernet/ti/icssg/icssg_ethtool.c |  60 +++
- drivers/net/ethernet/ti/icssg/icssg_prueth.c  |   7 +
- drivers/net/ethernet/ti/icssg/icssg_prueth.h  |   3 +-
- 4 files changed, 508 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/ti/icssg/icssg_common.c  | 391 +++++++++++-------
+ drivers/net/ethernet/ti/icssg/icssg_config.h  |   7 +-
+ drivers/net/ethernet/ti/icssg/icssg_ethtool.c |  22 +-
+ drivers/net/ethernet/ti/icssg/icssg_prueth.c  | 371 ++++++++++-------
+ drivers/net/ethernet/ti/icssg/icssg_prueth.h  |  96 +++--
+ .../net/ethernet/ti/icssg/icssg_prueth_sr1.c  | 303 +++++++++++---
+ 6 files changed, 801 insertions(+), 389 deletions(-)
 
-diff --git a/drivers/net/ethernet/ti/icssg/icssg_classifier.c b/drivers/net/ethernet/ti/icssg/icssg_classifier.c
-index 87a8577093dbb..cf664e93d5c3d 100644
---- a/drivers/net/ethernet/ti/icssg/icssg_classifier.c
-+++ b/drivers/net/ethernet/ti/icssg/icssg_classifier.c
-@@ -5,6 +5,7 @@
-  *
-  */
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_common.c b/drivers/net/ethernet/ti/icssg/icssg_common.c
+index 4a7d1a6f470b1..fc7e7847580f8 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_common.c
++++ b/drivers/net/ethernet/ti/icssg/icssg_common.c
+@@ -39,22 +39,20 @@
+ 				 NETIF_MSG_HW | \
+ 				 NETIF_MSG_WOL)
  
-+#include <linux/cleanup.h>
- #include <linux/etherdevice.h>
- #include <linux/types.h>
- #include <linux/regmap.h>
-@@ -13,7 +14,6 @@
+-#define prueth_napi_to_emac(napi) container_of(napi, struct prueth_emac, napi_rx)
  
- #define ICSSG_NUM_CLASSIFIERS	16
- #define ICSSG_NUM_FT1_SLOTS	8
--#define ICSSG_NUM_FT3_SLOTS	16
+-void prueth_cleanup_rx_chns(struct prueth_emac *emac,
+-			    struct prueth_rx_chn *rx_chn,
+-			    int max_rflows)
++void prueth_cleanup_rx_chns(struct prueth_emac *emac)
+ {
+-	if (rx_chn->pg_pool) {
+-		page_pool_destroy(rx_chn->pg_pool);
+-		rx_chn->pg_pool = NULL;
+-	}
++	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
  
- #define ICSSG_NUM_CLASSIFIERS_IN_USE	5
+-	if (rx_chn->desc_pool)
++	if (rx_chn->desc_pool) {
+ 		k3_cppi_desc_pool_destroy(rx_chn->desc_pool);
++		rx_chn->desc_pool = NULL;
++	}
  
-@@ -105,6 +105,11 @@ enum ft1_cfg_type {
- 	((BIT(slot) << RX_CLASS_FT_FT1_MATCH_SHIFT) & \
- 	RX_CLASS_FT_FT1_MATCH_MASK)
- 
-+#define RX_CLASS_FT_FT3_MATCH(slot)	\
-+	((BIT(slot) << RX_CLASS_FT_FT3_MATCH_SHIFT) & \
-+	RX_CLASS_FT_FT3_MATCH_MASK)
-+
-+
- /* HSR/PRP protocol frame filtering */
- #define HSR_PTP_ETHERTYPE_OFFSET	0x12
- #define PRP_PTP_ETHERTYPE_OFFSET	0x0C
-@@ -120,6 +125,12 @@ enum ft1_cfg_type {
- #define CLASSIFIER_PTP_DUP		10
- #define CLASSIFIER_HSR_TAG		11
- #define FT3_PTP_SLOT			14
-+/* FT3 slot 9 is referenced by RX_CLASS_OR_DUP_PTP (bit 9) in classifier 10's
-+ * OR_EN. HSR setup never programs the slot 9 FT3 filter, but if a user RXNFC
-+ * rule occupies it, classifier 10 fires on that rule's EtherType. Reserve slot
-+ * 9 when HSR offload mode is active.
-+ */
-+#define FT3_HSR_OR_SLOT			9
- 
- /* RX class type */
- enum rx_class_sel_type {
-@@ -532,3 +543,430 @@ void icssg_ft3_hsr_configurations(struct regmap *miig_rt, int slice,
- 	}
+-	if (rx_chn->rx_chn)
++	if (rx_chn->rx_chn) {
+ 		k3_udma_glue_release_rx_chn(rx_chn->rx_chn);
++		rx_chn->rx_chn = NULL;
++	}
  }
- EXPORT_SYMBOL_GPL(icssg_ft3_hsr_configurations);
-+
-+/* RX Flow Classification (ethtool) rule management */
-+
-+/* Allocate free FT3 slot, avoiding reserved slots */
-+static int allocate_ft3_slot(struct prueth_emac *emac)
+ EXPORT_SYMBOL_GPL(prueth_cleanup_rx_chns);
+ 
+@@ -79,6 +77,21 @@ void prueth_cleanup_tx_chns(struct prueth_emac *emac)
+ }
+ EXPORT_SYMBOL_GPL(prueth_cleanup_tx_chns);
+ 
++void prueth_ndev_del_rx_napi(struct prueth_emac *emac, int num)
 +{
-+	u16 used = emac->rxnfc.ft3_slots_used | ICSSG_FT3_RESERVED_SLOTS;
-+	int slot;
++	int i;
 +
-+	/* Slot 9 is implicitly used by the HSR PTP duplicate classifier's OR_EN.
-+	 * Prevent user rules from triggering it accidentally.
-+	 */
-+	if (emac->prueth->is_hsr_offload_mode)
-+		used |= BIT(FT3_HSR_OR_SLOT);
++	for (i = 0; i < num; i++) {
++		struct prueth_rx_flow *rx_flow = &emac->rx_chns.flows[i];
 +
-+	for (slot = 0; slot < ICSSG_NUM_FT3_SLOTS; slot++) {
-+		if (!(used & BIT(slot))) {
-+			emac->rxnfc.ft3_slots_used |= BIT(slot);
-+			return slot;
-+		}
++		hrtimer_cancel(&rx_flow->rx_hrtimer);
++		if (rx_flow->irq)
++			free_irq(rx_flow->irq, &rx_flow->napi_rx);
++		netif_napi_del(&rx_flow->napi_rx);
 +	}
-+	return -ENOSPC;
++}
++EXPORT_SYMBOL_GPL(prueth_ndev_del_rx_napi);
++
+ void prueth_ndev_del_tx_napi(struct prueth_emac *emac, int num)
+ {
+ 	int i;
+@@ -311,6 +324,19 @@ int emac_tx_complete_packets(struct prueth_emac *emac, int chn,
+ 	return num_tx;
+ }
+ 
++static enum hrtimer_restart emac_rx_timer_callback(struct hrtimer *timer)
++{
++	struct prueth_rx_flow *rx_flow =
++				container_of(timer, struct prueth_rx_flow, rx_hrtimer);
++
++	if (rx_flow->irq_disabled) {
++		/* re-enable the RX IRQ */
++		rx_flow->irq_disabled = false;
++		enable_irq(rx_flow->irq);
++	}
++	return HRTIMER_NORESTART;
 +}
 +
-+/* Free allocated FT3 slot */
-+static void free_ft3_slot(struct prueth_emac *emac, int slot)
+ static enum hrtimer_restart emac_tx_timer_callback(struct hrtimer *timer)
+ {
+ 	struct prueth_tx_chn *tx_chns =
+@@ -363,6 +389,35 @@ static irqreturn_t prueth_tx_irq(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
+ }
+ 
++int prueth_ndev_add_rx_napi(struct prueth_emac *emac)
 +{
-+	emac->rxnfc.ft3_slots_used &= ~BIT(slot);
-+}
-+
-+/* Program FT3 filter slot with ethertype pattern */
-+static void icssg_ft3_program_filter(struct regmap *miig_rt, int slice,
-+				     int slot, struct icssg_rxnfc_rule *rule)
-+{
-+	const struct ethtool_rx_flow_spec *fs = &rule->flow_spec;
-+	__be16 ether_type;
-+
-+	/* Extract EtherType from flow spec (network byte order) */
-+	ether_type = fs->h_u.ether_spec.h_proto;
-+
-+	/* Deactivate filter before programming */
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_CFG), 0);
-+
-+	/* EtherType is at byte 12 in standard Ethernet frames */
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_START),
-+		     PRP_PTP_ETHERTYPE_OFFSET);
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_START_AUTO), 0);
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_START_OFFSET), 0);
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_JUMP_OFFSET), 0);
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_LEN), 0);
-+
-+	/* FT3 compares a 32-bit LE word at FT3_START. EtherType occupies the
-+	 * lower 16 bits of that word. FT3_T_MASK=0xFFFF0000 masks the upper
-+	 * 16 bits (payload bytes), so only the lower 16 bits are compared.
-+	 *
-+	 * h_proto is __be16 (network byte order). On LE the raw integer value
-+	 * equals the lower 16 bits of the LE 32-bit word at the EtherType
-+	 * offset in the frame — e.g. IPv4 0x0800 BE → h_proto = 0x0008 on LE,
-+	 * which is exactly what FT3 sees in the lower 16 bits of the word at
-+	 * byte 12. No conversion needed; using be16_to_cpu() here would invert
-+	 * the byte order and break the match.
-+	 * Reference: FT3_PTP_PATTERN = 0xF788 = htons(0x88F7) = raw h_proto value.
-+	 */
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_T),
-+		     (__force u32)ether_type);
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_T_MASK), FT3_ETHERTYPE_MASK);
-+
-+	/* Enable filter: register-equal mode (same value as FT3_VLAN_MODE_BOTH) */
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_CFG),
-+		     FT3_VLAN_MODE_BOTH);
-+}
-+
-+/* Disable FT3 filter slot */
-+static void icssg_ft3_disable_filter(struct regmap *miig_rt, int slice, int slot)
-+{
-+	regmap_write(miig_rt, FT3_N_REG(slice, slot, FT3_CFG), 0);
-+}
-+
-+/* Update RX classifiers for all active FT3 rules.
-+ * Classifier N maps to RX flow N (firmware routes classifier-N hits to
-+ * UDMA flow rx_flow_id_base + N). Build a per-classifier OR table so
-+ * that each target queue gets its own classifier entry.
-+ */
-+static void icssg_rxnfc_classifier_update(struct prueth_emac *emac)
-+{
++	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
 +	struct prueth *prueth = emac->prueth;
-+	struct regmap *miig_rt = prueth->miig_rt;
-+	int slice = prueth_emac_slice(emac);
-+	u32 or_table[ICSSG_NUM_CLASSIFIERS] = { };
-+	struct icssg_rxnfc_rule *rule;
-+	int n;
++	struct prueth_rx_flow *flow;
++	int i, ret;
 +
-+	if (slice < 0)
-+		return;
++	for (i = 0; i < emac->rx_flow_num; i++) {
++		flow = &rx_chn->flows[i];
 +
-+	/* Build per-classifier OR table: classifier index = target queue index */
-+	list_for_each_entry(rule, &emac->rxnfc.rules, list) {
-+		int cls = rule->queue_index;
-+
-+		if (cls < emac->rx_flow_num)
-+			or_table[cls] |= RX_CLASS_FT_FT3_MATCH(rule->ft3_slot);
-+	}
-+
-+	/* Update OR tables for classifiers 0..rx_flow_num-1 using RMW so that
-+	 * non-FT3 bits (e.g. RX_CLASS_FT_BC | RX_CLASS_FT_DA_P set by
-+	 * icssg_class_default()) are preserved. Only the FT3-match field
-+	 * (RX_CLASS_FT_FT3_MATCH_MASK) is replaced.
-+	 *
-+	 * Classifiers 1..N start with OR_EN=0 after icssg_class_default()
-+	 * (non-SR1 sets num_classifiers=1, leaving them zeroed). Add BC|DA_P
-+	 * when they carry FT3 rules so that only host-addressed frames are
-+	 * steered — without it the classifier is a promiscuous EtherType match.
-+	 *
-+	 * Use RX_CLASS_N_REG (rx_class_base), NOT RX_CLASS_OR_REG
-+	 * (rx_class_or_base = rx_class_base + 4): the latter lands on AND_EN
-+	 * of classifier n+1 instead of OR_EN of classifier n.
-+	 */
-+	for (n = 0; n < emac->rx_flow_num; n++) {
-+		u32 val;
-+
-+		if (n == 0) {
-+			/* Classifier 0: RMW to preserve default BC|DA_P bits
-+			 * set by icssg_class_default().
-+			 */
-+			regmap_read(miig_rt,
-+				    RX_CLASS_N_REG(slice, n, RX_CLASS_OR_EN), &val);
-+			val &= ~RX_CLASS_FT_FT3_MATCH_MASK;
-+			val |= or_table[n];
-+		} else if (or_table[n]) {
-+			/* Classifiers 1..N with active rules: add BC|DA_P so
-+			 * only host-addressed frames are steered.
-+			 */
-+			val = RX_CLASS_FT_BC | RX_CLASS_FT_DA_P | or_table[n];
-+		} else {
-+			/* Classifiers 1..N with no rules: clear entirely.
-+			 * Must not leave BC|DA_P here — it would steal all
-+			 * host traffic away from classifier 0.
-+			 */
-+			val = 0;
++		netif_napi_add(emac->ndev, &flow->napi_rx, icssg_napi_rx_poll);
++		hrtimer_setup(&flow->rx_hrtimer, &emac_rx_timer_callback, CLOCK_MONOTONIC,
++			      HRTIMER_MODE_REL_PINNED);
++		ret = request_irq(emac->rx_chns.flows[i].irq, prueth_rx_irq,
++				  IRQF_TRIGGER_HIGH, flow->name, &flow->napi_rx);
++		if (ret) {
++			netif_napi_del(&flow->napi_rx);
++			dev_err(prueth->dev, "unable to request RX IRQ\n");
++			goto fail;
 +		}
-+		regmap_write(miig_rt, RX_CLASS_N_REG(slice, n, RX_CLASS_OR_EN), val);
 +	}
-+}
-+
-+/* Validate rule parameters */
-+static int validate_rule(struct prueth_emac *emac,
-+			 struct ethtool_rx_flow_spec *fs)
-+{
-+	/* Only ETHER_FLOW supported; reject extension flags */
-+	if (fs->flow_type != ETHER_FLOW)
-+		return -EOPNOTSUPP;
-+
-+	/* Only exact EtherType match supported — reject partial proto mask,
-+	 * non-zero MAC address masks, and flow extension flags.
-+	 */
-+	if (fs->m_u.ether_spec.h_proto != htons(0xFFFF))
-+		return -EOPNOTSUPP;
-+	if (!is_zero_ether_addr(fs->m_u.ether_spec.h_dest) ||
-+	    !is_zero_ether_addr(fs->m_u.ether_spec.h_source))
-+		return -EOPNOTSUPP;
-+
-+	/* Check RX queue is valid */
-+	if (fs->ring_cookie >= emac->rx_flow_num)
-+		return -EINVAL;
 +
 +	return 0;
++fail:
++	prueth_ndev_del_rx_napi(emac, i);
++	return ret;
 +}
++EXPORT_SYMBOL_GPL(prueth_ndev_add_rx_napi);
 +
-+/* Check if identical rule already exists */
-+static bool rule_exists(struct prueth_emac *emac,
-+			struct ethtool_rx_flow_spec *fs)
-+{
-+	struct icssg_rxnfc_rule *rule;
+ int prueth_ndev_add_tx_napi(struct prueth_emac *emac)
+ {
+ 	struct prueth *prueth = emac->prueth;
+@@ -475,7 +530,8 @@ EXPORT_SYMBOL_GPL(prueth_init_tx_chns);
+ 
+ static struct page_pool *prueth_create_page_pool(struct prueth_emac *emac,
+ 						 struct device *dma_dev,
+-						 int size)
++						 int size,
++						 struct prueth_rx_flow *rx_flow)
+ {
+ 	struct page_pool_params pp_params = { 0 };
+ 	struct page_pool *pool;
+@@ -486,7 +542,7 @@ static struct page_pool *prueth_create_page_pool(struct prueth_emac *emac,
+ 	pp_params.nid = dev_to_node(emac->prueth->dev);
+ 	pp_params.dma_dir = DMA_BIDIRECTIONAL;
+ 	pp_params.dev = dma_dev;
+-	pp_params.napi = &emac->napi_rx;
++	pp_params.napi = &rx_flow->napi_rx;
+ 	pp_params.max_len = PAGE_SIZE;
+ 
+ 	pool = page_pool_create(&pp_params);
+@@ -496,38 +552,30 @@ static struct page_pool *prueth_create_page_pool(struct prueth_emac *emac,
+ 	return pool;
+ }
+ 
+-int prueth_init_rx_chns(struct prueth_emac *emac,
+-			struct prueth_rx_chn *rx_chn,
+-			char *name, u32 max_rflows,
+-			u32 max_desc_num)
++int prueth_init_rx_chns(struct prueth_emac *emac)
+ {
++	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
+ 	struct k3_udma_glue_rx_channel_cfg rx_cfg;
+ 	struct device *dev = emac->prueth->dev;
+ 	struct net_device *ndev = emac->ndev;
++	struct prueth_rx_flow *flow;
+ 	u32 fdqring_id, hdesc_size;
+-	struct page_pool *pool;
+ 	int i, ret = 0, slice;
+-	int flow_id_base;
++	char udma_name[32];
+ 
+ 	slice = prueth_emac_slice(emac);
+ 	if (slice < 0)
+ 		return slice;
+ 
+-	/* To differentiate channels for SLICE0 vs SLICE1 */
+-	snprintf(rx_chn->name, sizeof(rx_chn->name), "%s%d", name, slice);
+-
+ 	hdesc_size = cppi5_hdesc_calc_size(true, PRUETH_NAV_PS_DATA_SIZE,
+ 					   PRUETH_NAV_SW_DATA_SIZE);
+ 	memset(&rx_cfg, 0, sizeof(rx_cfg));
+ 	rx_cfg.swdata_size = PRUETH_NAV_SW_DATA_SIZE;
+-	rx_cfg.flow_id_num = max_rflows;
++	rx_cfg.flow_id_num = emac->rx_flow_num;
+ 	rx_cfg.flow_id_base = -1; /* udmax will auto select flow id base */
+ 
+-	/* init all flows */
+-	rx_chn->dev = dev;
+-	rx_chn->descs_num = max_desc_num;
+-
+-	rx_chn->rx_chn = k3_udma_glue_request_rx_chn(dev, rx_chn->name,
++	snprintf(udma_name, sizeof(udma_name), "%s%d", "rx", slice);
++	rx_chn->rx_chn = k3_udma_glue_request_rx_chn(dev, udma_name,
+ 						     &rx_cfg);
+ 	if (IS_ERR(rx_chn->rx_chn)) {
+ 		ret = PTR_ERR(rx_chn->rx_chn);
+@@ -536,11 +584,14 @@ int prueth_init_rx_chns(struct prueth_emac *emac,
+ 		goto fail;
+ 	}
+ 
++	/* Initialize the RX channel (shared by all flows) */
++	rx_chn->emac = emac;
++	rx_chn->descs_num = PRUETH_MAX_RX_DESC * rx_cfg.flow_id_num;
+ 	rx_chn->dma_dev = k3_udma_glue_rx_get_dma_device(rx_chn->rx_chn);
+ 	rx_chn->desc_pool = k3_cppi_desc_pool_create_name(rx_chn->dma_dev,
+ 							  rx_chn->descs_num,
+ 							  hdesc_size,
+-							  rx_chn->name);
++							  "rx_desc_pool");
+ 	if (IS_ERR(rx_chn->desc_pool)) {
+ 		ret = PTR_ERR(rx_chn->desc_pool);
+ 		rx_chn->desc_pool = NULL;
+@@ -548,22 +599,14 @@ int prueth_init_rx_chns(struct prueth_emac *emac,
+ 		goto fail;
+ 	}
+ 
+-	pool = prueth_create_page_pool(emac, rx_chn->dma_dev, rx_chn->descs_num);
+-	if (IS_ERR(pool)) {
+-		ret = PTR_ERR(pool);
+-		goto fail;
++	for (i = 0; i < rx_cfg.flow_id_num; i++) {
++		flow = &rx_chn->flows[i];
++		flow->pg_pool = NULL;
++		flow->xsk_pool = NULL;
+ 	}
+ 
+-	rx_chn->pg_pool = pool;
+-
+-	flow_id_base = k3_udma_glue_rx_get_flow_id_base(rx_chn->rx_chn);
+-	if (emac->is_sr1 && !strcmp(name, "rxmgm")) {
+-		emac->rx_mgm_flow_id_base = flow_id_base;
+-		netdev_dbg(ndev, "mgm flow id base = %d\n", flow_id_base);
+-	} else {
+-		emac->rx_flow_id_base = flow_id_base;
+-		netdev_dbg(ndev, "flow id base = %d\n", flow_id_base);
+-	}
++	emac->rx_flow_id_base = k3_udma_glue_rx_get_flow_id_base(rx_chn->rx_chn);
++	netdev_dbg(ndev, "flow id base = %d\n", emac->rx_flow_id_base);
+ 
+ 	fdqring_id = K3_RINGACC_RING_ID_ANY;
+ 	for (i = 0; i < rx_cfg.flow_id_num; i++) {
+@@ -584,9 +627,14 @@ int prueth_init_rx_chns(struct prueth_emac *emac,
+ 				K3_UDMA_GLUE_SRC_TAG_LO_USE_REMOTE_SRC_TAG,
+ 		};
+ 
++		flow = &rx_chn->flows[i];
++		flow->emac = emac;
++		flow->id = i;
++		flow->irq = -EINVAL;
 +
-+	list_for_each_entry(rule, &emac->rxnfc.rules, list) {
-+		if (rule->flow_spec.flow_type == fs->flow_type &&
-+		    rule->flow_spec.h_u.ether_spec.h_proto ==
-+		    fs->h_u.ether_spec.h_proto) {
-+			return true;
-+		}
-+	}
-+	return false;
-+}
+ 		rx_flow_cfg.ring_rxfdq0_id = fdqring_id;
+-		rx_flow_cfg.rx_cfg.size = max_desc_num;
+-		rx_flow_cfg.rxfdq_cfg.size = max_desc_num;
++		rx_flow_cfg.rx_cfg.size = PRUETH_MAX_RX_DESC;
++		rx_flow_cfg.rxfdq_cfg.size = PRUETH_MAX_RX_DESC;
+ 		rx_flow_cfg.rxfdq_cfg.mode = emac->prueth->pdata.fdqring_mode;
+ 
+ 		ret = k3_udma_glue_rx_flow_init(rx_chn->rx_chn,
+@@ -599,31 +647,36 @@ int prueth_init_rx_chns(struct prueth_emac *emac,
+ 		if (!i)
+ 			fdqring_id = k3_udma_glue_rx_flow_get_fdq_id(rx_chn->rx_chn,
+ 								     i);
+-		ret = k3_udma_glue_rx_get_irq(rx_chn->rx_chn, i);
+-		if (ret < 0) {
++		flow->irq = k3_udma_glue_rx_get_irq(rx_chn->rx_chn, i);
++		if (flow->irq <= 0) {
++			ret = flow->irq < 0 ? flow->irq : -EINVAL;
+ 			netdev_err(ndev, "Failed to get rx dma irq");
+ 			goto fail;
+ 		}
+-		rx_chn->irq[i] = ret;
 +
-+/* Initialize RX flow classification */
-+void icssg_rxnfc_rule_init(struct prueth_emac *emac)
-+{
-+	INIT_LIST_HEAD(&emac->rxnfc.rules);
-+	mutex_init(&emac->rxnfc.rxnfc_lock);
-+	emac->rxnfc.rxnfc_rule_count = 0;
-+	emac->rxnfc.ft3_slots_used = ICSSG_FT3_RESERVED_SLOTS; /* Mark slot 14 reserved */
-+}
-+EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_init);
-+
-+/* Restore RX flow classification hardware state from the in-memory rule list.
-+ * Call after icssg_class_default() resets the classifier registers on open or
-+ * after firmware restart so that existing rules take effect again.
-+ */
-+void icssg_rxnfc_rule_restore(struct prueth_emac *emac)
-+{
-+	struct prueth *prueth = emac->prueth;
-+	struct regmap *miig_rt = prueth->miig_rt;
-+	int slice = prueth_emac_slice(emac);
-+	struct icssg_rxnfc_rule *rule;
-+
-+	if (slice < 0)
-+		return;
-+
-+	guard(mutex)(&emac->rxnfc.rxnfc_lock);
-+
-+	list_for_each_entry(rule, &emac->rxnfc.rules, list)
-+		icssg_ft3_program_filter(miig_rt, slice, rule->ft3_slot, rule);
-+
-+	icssg_rxnfc_classifier_update(emac);
-+}
-+EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_restore);
-+
-+/* Cleanup RX flow classification */
-+void icssg_rxnfc_rule_cleanup(struct prueth_emac *emac)
-+{
-+	struct prueth *prueth = emac->prueth;
-+	struct regmap *miig_rt = prueth->miig_rt;
-+	int slice = prueth_emac_slice(emac);
-+	struct icssg_rxnfc_rule *rule, *tmp;
-+	int n;
-+
-+	if (slice < 0)
-+		return;
-+
-+	guard(mutex)(&emac->rxnfc.rxnfc_lock);
-+
-+	/* Disable all active FT3 filters */
-+	list_for_each_entry_safe(rule, tmp, &emac->rxnfc.rules, list) {
-+		icssg_ft3_disable_filter(miig_rt, slice, rule->ft3_slot);
-+		free_ft3_slot(emac, rule->ft3_slot);
-+		list_del(&rule->list);
-+		kfree(rule);
-+	}
-+
-+	emac->rxnfc.rxnfc_rule_count = 0;
-+	emac->rxnfc.ft3_slots_used = ICSSG_FT3_RESERVED_SLOTS;
-+
-+	/* Clear FT3 bits from classifiers 0..rx_flow_num-1. Use RMW for
-+	 * classifier 0 to preserve its BC|DA_P default-accept bits; for
-+	 * classifiers 1..N (which had BC|DA_P added by classifier_update)
-+	 * clear everything since no rules remain to steer traffic there.
-+	 */
-+	for (n = 0; n < emac->rx_flow_num; n++) {
-+		u32 val;
-+
-+		if (n == 0) {
-+			regmap_read(miig_rt,
-+				    RX_CLASS_N_REG(slice, n, RX_CLASS_OR_EN), &val);
-+			val &= ~RX_CLASS_FT_FT3_MATCH_MASK;
-+		} else {
-+			val = 0;
-+		}
-+		regmap_write(miig_rt, RX_CLASS_N_REG(slice, n, RX_CLASS_OR_EN), val);
-+	}
-+}
-+EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_cleanup);
-+
-+/* Add a new RX flow classification rule */
-+int icssg_rxnfc_rule_add(struct prueth_emac *emac, struct ethtool_rxnfc *info)
-+{
-+	struct ethtool_rx_flow_spec *fs = &info->fs;
-+	struct prueth *prueth = emac->prueth;
-+	struct regmap *miig_rt = prueth->miig_rt;
-+	int slice = prueth_emac_slice(emac);
-+	struct icssg_rxnfc_rule *rule;
-+	int ft3_slot;
++		snprintf(flow->name, sizeof(flow->name),
++			 "%s-rx%d-%d", dev_name(dev), slice, i);
+ 	}
+ 
+ 	return 0;
+ 
+ fail:
+-	prueth_cleanup_rx_chns(emac, rx_chn, max_rflows);
++	prueth_cleanup_rx_chns(emac);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(prueth_init_rx_chns);
+ 
+ int prueth_dma_rx_push_mapped(struct prueth_emac *emac,
+ 			      struct prueth_rx_chn *rx_chn,
+-			      struct page *page, u32 buf_len)
++			      struct page *page, u32 buf_len,
++			      int flow_id)
+ {
+ 	struct net_device *ndev = emac->ndev;
+ 	struct cppi5_host_desc_t *desc_rx;
+ 	struct prueth_swdata *swdata;
+ 	dma_addr_t desc_dma;
+ 	dma_addr_t buf_dma;
 +	int ret;
-+
-+	if (slice < 0)
-+		return -EINVAL;
-+
-+	/* Validate rule parameters */
-+	ret = validate_rule(emac, fs);
+ 
+ 	buf_dma = page_pool_get_dma_addr(page) + PRUETH_HEADROOM;
+ 	desc_rx = k3_cppi_desc_pool_alloc(rx_chn->desc_pool);
+@@ -641,9 +694,12 @@ int prueth_dma_rx_push_mapped(struct prueth_emac *emac,
+ 	swdata = cppi5_hdesc_get_swdata(desc_rx);
+ 	swdata->type = PRUETH_SWDATA_PAGE;
+ 	swdata->data.page = page;
++	swdata->flow_id = flow_id;
+ 
+-	return k3_udma_glue_push_rx_chn(rx_chn->rx_chn, PRUETH_RX_FLOW_DATA,
+-					desc_rx, desc_dma);
++	ret = k3_udma_glue_push_rx_chn(rx_chn->rx_chn, flow_id, desc_rx, desc_dma);
 +	if (ret)
-+		return ret;
++		k3_cppi_desc_pool_free(rx_chn->desc_pool, desc_rx);
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(prueth_dma_rx_push_mapped);
+ 
+@@ -860,14 +916,17 @@ static u32 emac_run_xdp(struct prueth_emac *emac, struct xdp_buff *xdp, u32 *len
+ 
+ static int prueth_dma_rx_push_mapped_zc(struct prueth_emac *emac,
+ 					struct prueth_rx_chn *rx_chn,
+-					struct xdp_buff *xdp)
++					struct xdp_buff *xdp,
++					int flow_id)
+ {
++	struct prueth_rx_flow *rx_flow = &emac->rx_chns.flows[flow_id];
+ 	struct net_device *ndev = emac->ndev;
+ 	struct cppi5_host_desc_t *desc_rx;
+ 	struct prueth_swdata *swdata;
+ 	dma_addr_t desc_dma;
+ 	dma_addr_t buf_dma;
+ 	int buf_len;
++	int ret;
+ 
+ 	buf_dma = xsk_buff_xdp_get_dma(xdp);
+ 	desc_rx = k3_cppi_desc_pool_alloc(rx_chn->desc_pool);
+@@ -880,28 +939,32 @@ static int prueth_dma_rx_push_mapped_zc(struct prueth_emac *emac,
+ 	cppi5_hdesc_init(desc_rx, CPPI5_INFO0_HDESC_EPIB_PRESENT,
+ 			 PRUETH_NAV_PS_DATA_SIZE);
+ 	k3_udma_glue_rx_dma_to_cppi5_addr(rx_chn->rx_chn, &buf_dma);
+-	buf_len = xsk_pool_get_rx_frame_size(rx_chn->xsk_pool);
++	buf_len = xsk_pool_get_rx_frame_size(rx_flow->xsk_pool);
+ 	cppi5_hdesc_attach_buf(desc_rx, buf_dma, buf_len, buf_dma, buf_len);
+ 	swdata = cppi5_hdesc_get_swdata(desc_rx);
+ 	swdata->type = PRUETH_SWDATA_XSK;
+ 	swdata->data.xdp = xdp;
++	swdata->flow_id = flow_id;
+ 
+-	return k3_udma_glue_push_rx_chn(rx_chn->rx_chn, PRUETH_RX_FLOW_DATA,
++	ret = k3_udma_glue_push_rx_chn(rx_chn->rx_chn, flow_id,
+ 					desc_rx, desc_dma);
++	if (ret)
++		k3_cppi_desc_pool_free(rx_chn->desc_pool, desc_rx);
++	return ret;
+ }
+ 
+-static int prueth_rx_alloc_zc(struct prueth_emac *emac, int budget)
++static int prueth_rx_alloc_zc(struct prueth_emac *emac, int flow_id, int budget)
+ {
+-	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
++	struct prueth_rx_flow *rx_flow = &emac->rx_chns.flows[flow_id];
+ 	struct xdp_buff *xdp;
+ 	int i, ret;
+ 
+ 	for (i = 0; i < budget; i++) {
+-		xdp = xsk_buff_alloc(rx_chn->xsk_pool);
++		xdp = xsk_buff_alloc(rx_flow->xsk_pool);
+ 		if (!xdp)
+ 			break;
+ 
+-		ret = prueth_dma_rx_push_mapped_zc(emac, rx_chn, xdp);
++		ret = prueth_dma_rx_push_mapped_zc(emac, &emac->rx_chns, xdp, flow_id);
+ 		if (ret) {
+ 			netdev_err(emac->ndev, "rx alloc: failed to map descriptors to xdp buff\n");
+ 			xsk_buff_free(xdp);
+@@ -912,14 +975,14 @@ static int prueth_rx_alloc_zc(struct prueth_emac *emac, int budget)
+ 	return i;
+ }
+ 
+-static void emac_dispatch_skb_zc(struct prueth_emac *emac, struct xdp_buff *xdp, u32 *psdata)
++static void emac_dispatch_skb_zc(struct prueth_emac *emac, struct xdp_buff *xdp, u32 *psdata, int flow_id)
+ {
+ 	unsigned int headroom = xdp->data - xdp->data_hard_start;
+ 	unsigned int pkt_len = xdp->data_end - xdp->data;
+ 	struct net_device *ndev = emac->ndev;
+ 	struct sk_buff *skb;
+ 
+-	skb = napi_alloc_skb(&emac->napi_rx, xdp->data_end - xdp->data_hard_start);
++	skb = napi_alloc_skb(&emac->rx_chns.flows[flow_id].napi_rx, xdp->data_end - xdp->data_hard_start);
+ 	if (unlikely(!skb)) {
+ 		ndev->stats.rx_dropped++;
+ 		return;
+@@ -938,7 +1001,8 @@ static void emac_dispatch_skb_zc(struct prueth_emac *emac, struct xdp_buff *xdp,
+ 		skb->offload_fwd_mark = emac->offload_fwd_mark;
+ 	skb->protocol = eth_type_trans(skb, ndev);
+ 
+-	napi_gro_receive(&emac->napi_rx, skb);
++	skb_record_rx_queue(skb, flow_id);
++	napi_gro_receive(&emac->rx_chns.flows[flow_id].napi_rx, skb);
+ 	ndev->stats.rx_bytes += pkt_len;
+ 	ndev->stats.rx_packets++;
+ }
+@@ -947,6 +1011,7 @@ static int emac_rx_packet_zc(struct prueth_emac *emac, u32 flow_id,
+ 			     int budget)
+ {
+ 	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
++	struct prueth_rx_flow *rx_flow = &emac->rx_chns.flows[flow_id];
+ 	u32 buf_dma_len, pkt_len, port_id = 0;
+ 	struct net_device *ndev = emac->ndev;
+ 	struct cppi5_host_desc_t *desc_rx;
+@@ -997,7 +1062,7 @@ static int emac_rx_packet_zc(struct prueth_emac *emac, u32 flow_id,
+ 			switch (ret) {
+ 			case ICSSG_XDP_PASS:
+ 				/* prepare skb and send to n/w stack */
+-				emac_dispatch_skb_zc(emac, xdp, psdata);
++				emac_dispatch_skb_zc(emac, xdp, psdata, flow_id);
+ 				xsk_buff_free(xdp);
+ 				break;
+ 			case ICSSG_XDP_CONSUMED:
+@@ -1010,7 +1075,7 @@ static int emac_rx_packet_zc(struct prueth_emac *emac, u32 flow_id,
+ 			}
+ 		} else {
+ 			/* prepare skb and send to n/w stack */
+-			emac_dispatch_skb_zc(emac, xdp, psdata);
++			emac_dispatch_skb_zc(emac, xdp, psdata, flow_id);
+ 			xsk_buff_free(xdp);
+ 		}
+ 		k3_cppi_desc_pool_free(rx_chn->desc_pool, desc_rx);
+@@ -1022,13 +1087,13 @@ static int emac_rx_packet_zc(struct prueth_emac *emac, u32 flow_id,
+ 	avail_desc = k3_cppi_desc_pool_avail(rx_chn->desc_pool);
+ 	alloc_budget = min_t(int, budget, avail_desc);
+ 
+-	ret = prueth_rx_alloc_zc(emac, alloc_budget);
++	ret = prueth_rx_alloc_zc(emac, flow_id, alloc_budget);
+ 
+-	if (xsk_uses_need_wakeup(rx_chn->xsk_pool)) {
++	if (xsk_uses_need_wakeup(rx_flow->xsk_pool)) {
+ 		if (ret < alloc_budget)
+-			xsk_set_rx_need_wakeup(rx_chn->xsk_pool);
++			xsk_set_rx_need_wakeup(rx_flow->xsk_pool);
+ 		else
+-			xsk_clear_rx_need_wakeup(rx_chn->xsk_pool);
++			xsk_clear_rx_need_wakeup(rx_flow->xsk_pool);
+ 	}
+ 
+ 	return count;
+@@ -1037,6 +1102,7 @@ static int emac_rx_packet_zc(struct prueth_emac *emac, u32 flow_id,
+ static int emac_rx_packet(struct prueth_emac *emac, u32 flow_id, u32 *xdp_state)
+ {
+ 	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
++	struct prueth_rx_flow *rx_flow = &emac->rx_chns.flows[flow_id];
+ 	u32 buf_dma_len, pkt_len, port_id = 0;
+ 	struct net_device *ndev = emac->ndev;
+ 	struct cppi5_host_desc_t *desc_rx;
+@@ -1051,7 +1117,7 @@ static int emac_rx_packet(struct prueth_emac *emac, u32 flow_id, u32 *xdp_state)
+ 	void *pa;
+ 
+ 	*xdp_state = 0;
+-	pool = rx_chn->pg_pool;
++	pool = rx_flow->pg_pool;
+ 	ret = k3_udma_glue_pop_rx_chn(rx_chn->rx_chn, flow_id, &desc_dma);
+ 	if (ret) {
+ 		if (ret != -ENODATA)
+@@ -1093,7 +1159,7 @@ static int emac_rx_packet(struct prueth_emac *emac, u32 flow_id, u32 *xdp_state)
+ 
+ 	pa = page_address(page);
+ 	if (prueth_xdp_is_enabled(emac)) {
+-		xdp_init_buff(&xdp, PAGE_SIZE, &rx_chn->xdp_rxq);
++		xdp_init_buff(&xdp, PAGE_SIZE, &rx_flow->xdp_rxq);
+ 		xdp_prepare_buff(&xdp, pa, PRUETH_HEADROOM, pkt_len, false);
+ 
+ 		*xdp_state = emac_run_xdp(emac, &xdp, &pkt_len);
+@@ -1132,15 +1198,16 @@ static int emac_rx_packet(struct prueth_emac *emac, u32 flow_id, u32 *xdp_state)
+ 	skb->protocol = eth_type_trans(skb, ndev);
+ 
+ 	skb_mark_for_recycle(skb);
+-	napi_gro_receive(&emac->napi_rx, skb);
++	skb_record_rx_queue(skb, flow_id);
++	napi_gro_receive(&emac->rx_chns.flows[flow_id].napi_rx, skb);
+ 	ndev->stats.rx_bytes += pkt_len;
+ 	ndev->stats.rx_packets++;
+ 
+ requeue:
+ 	k3_cppi_desc_pool_free(rx_chn->desc_pool, desc_rx);
+ 	/* queue another RX DMA */
+-	ret = prueth_dma_rx_push_mapped(emac, &emac->rx_chns, new_page,
+-					PRUETH_MAX_PKT_SIZE);
++	ret = prueth_dma_rx_push_mapped(emac, rx_chn, new_page,
++					PRUETH_MAX_PKT_SIZE, flow_id);
+ 	if (WARN_ON(ret < 0)) {
+ 		page_pool_recycle_direct(pool, new_page);
+ 		ndev->stats.rx_errors++;
+@@ -1155,19 +1222,22 @@ void prueth_rx_cleanup(void *data, dma_addr_t desc_dma)
+ 	struct prueth_rx_chn *rx_chn = data;
+ 	struct cppi5_host_desc_t *desc_rx;
+ 	struct prueth_swdata *swdata;
+-	struct page_pool *pool;
++	struct page_pool *pool = NULL;
+ 	struct xdp_buff *xdp;
+ 	struct page *page;
+ 
+-	pool = rx_chn->pg_pool;
+ 	desc_rx = k3_cppi_desc_pool_dma2virt(rx_chn->desc_pool, desc_dma);
+ 	swdata = cppi5_hdesc_get_swdata(desc_rx);
+-	if (rx_chn->xsk_pool) {
 +
-+	/* Validate explicit location: reject special specifiers, out-of-range
-+	 * values, and the reserved slot 14 used by HSR/PRP.
-+	 * Bound against ICSSG_NUM_FT3_SLOTS (16), not ICSSG_RXNFC_MAX_RULES
-+	 * (15), so that slot 15 is reachable as an explicit location.
-+	 */
-+	if (fs->location != RX_CLS_LOC_ANY) {
-+		if (fs->location >= ICSSG_NUM_FT3_SLOTS ||
-+		    BIT(fs->location) & ICSSG_FT3_RESERVED_SLOTS ||
-+		    (emac->prueth->is_hsr_offload_mode &&
-+		     fs->location == FT3_HSR_OR_SLOT))
-+			return -EINVAL;
-+	}
-+
-+	guard(mutex)(&emac->rxnfc.rxnfc_lock);
-+
-+	/* Check max rules */
-+	if (emac->rxnfc.rxnfc_rule_count >= ICSSG_RXNFC_MAX_RULES)
-+		return -ENOSPC;
-+
-+	/* Check for duplicate flow spec */
-+	if (rule_exists(emac, fs))
-+		return -EEXIST;
-+
-+	/* Allocate FT3 slot. For explicit locations, the location IS the FT3
-+	 * slot — this keeps location and slot aligned so rule_del operates on
-+	 * the correct hardware slot. For RX_CLS_LOC_ANY, auto-allocate the
-+	 * lowest free slot and assign it as the location.
-+	 */
-+	if (fs->location != RX_CLS_LOC_ANY) {
-+		ft3_slot = fs->location;
-+		if (emac->rxnfc.ft3_slots_used & BIT(ft3_slot))
-+			return -EBUSY;
-+		emac->rxnfc.ft3_slots_used |= BIT(ft3_slot);
++	if (swdata->type == PRUETH_SWDATA_XSK) {
+ 		xdp = swdata->data.xdp;
+ 		xsk_buff_free(xdp);
+-	} else {
+-		page = swdata->data.page;
+-		page_pool_recycle_direct(pool, page);
++	} else if (swdata->type == PRUETH_SWDATA_PAGE) {
++		pool = rx_chn->flows[swdata->flow_id].pg_pool;
++		if (pool) {
++			page = swdata->data.page;
++			page_pool_recycle_direct(pool, page);
++		}
+ 	}
+ 
+ 	k3_cppi_desc_pool_free(rx_chn->desc_pool, desc_rx);
+@@ -1411,11 +1481,12 @@ EXPORT_SYMBOL_GPL(prueth_tx_cleanup);
+ 
+ irqreturn_t prueth_rx_irq(int irq, void *dev_id)
+ {
+-	struct prueth_emac *emac = dev_id;
++	struct napi_struct *napi_rx = dev_id;
++	struct prueth_rx_flow *rx_flow = container_of(napi_rx, struct prueth_rx_flow, napi_rx);
+ 
+-	emac->rx_chns.irq_disabled = true;
++	rx_flow->irq_disabled = true;
+ 	disable_irq_nosync(irq);
+-	napi_schedule(&emac->napi_rx);
++	napi_schedule(napi_rx);
+ 
+ 	return IRQ_HANDLED;
+ }
+@@ -1436,50 +1507,38 @@ EXPORT_SYMBOL_GPL(prueth_cleanup_tx_ts);
+ 
+ int icssg_napi_rx_poll(struct napi_struct *napi_rx, int budget)
+ {
+-	struct prueth_emac *emac = prueth_napi_to_emac(napi_rx);
+-	int rx_flow = emac->is_sr1 ?
+-		PRUETH_RX_FLOW_DATA_SR1 : PRUETH_RX_FLOW_DATA;
+-	int flow = emac->is_sr1 ?
+-		PRUETH_MAX_RX_FLOWS_SR1 : PRUETH_MAX_RX_FLOWS;
+-	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
++	struct prueth_rx_flow *rx_flow = prueth_napi_to_rx_chn(napi_rx);
++	struct prueth_emac *emac = rx_flow->emac;
+ 	int xdp_state_or = 0;
+ 	int num_rx = 0;
+-	int cur_budget;
+ 	u32 xdp_state;
+ 	int ret;
+ 
+-	while (flow--) {
+-		if (rx_chn->xsk_pool) {
+-			num_rx = emac_rx_packet_zc(emac, flow, budget);
+-		} else {
+-			cur_budget = budget - num_rx;
+-
+-			while (cur_budget--) {
+-				ret = emac_rx_packet(emac, flow, &xdp_state);
+-				xdp_state_or |= xdp_state;
+-				if (ret)
+-					break;
+-				num_rx++;
+-			}
++	if (rx_flow->xsk_pool) {
++		num_rx = emac_rx_packet_zc(emac, rx_flow->id, budget);
 +	} else {
-+		ft3_slot = allocate_ft3_slot(emac);
-+		if (ft3_slot < 0)
++		while (budget - num_rx > 0) {
++			ret = emac_rx_packet(emac, rx_flow->id, &xdp_state);
++			xdp_state_or |= xdp_state;
++			if (ret)
++				break;
++			num_rx++;
+ 		}
+-
+-		if (num_rx >= budget)
+-			break;
+ 	}
+ 
+ 	if (xdp_state_or & ICSSG_XDP_REDIR)
+ 		xdp_do_flush();
+ 
+ 	if (num_rx < budget && napi_complete_done(napi_rx, num_rx)) {
+-		if (unlikely(emac->rx_pace_timeout_ns)) {
+-			hrtimer_start(&emac->rx_hrtimer,
+-				      ns_to_ktime(emac->rx_pace_timeout_ns),
++		if (unlikely(rx_flow->rx_pace_timeout_ns)) {
++			hrtimer_start(&rx_flow->rx_hrtimer,
++				      ns_to_ktime(rx_flow->rx_pace_timeout_ns),
+ 				      HRTIMER_MODE_REL_PINNED);
+ 		} else {
+-			if (emac->rx_chns.irq_disabled) {
++			if (rx_flow->irq_disabled) {
+ 				/* re-enable the RX IRQ */
+-				emac->rx_chns.irq_disabled = false;
+-				enable_irq(emac->rx_chns.irq[rx_flow]);
++				rx_flow->irq_disabled = false;
++				enable_irq(rx_flow->irq);
+ 			}
+ 		}
+ 	}
+@@ -1488,59 +1547,81 @@ int icssg_napi_rx_poll(struct napi_struct *napi_rx, int budget)
+ }
+ EXPORT_SYMBOL_GPL(icssg_napi_rx_poll);
+ 
+-int prueth_prepare_rx_chan(struct prueth_emac *emac,
+-			   struct prueth_rx_chn *chn,
+-			   int buf_size)
++int prueth_prepare_rx_flow(struct prueth_emac *emac,
++			   int flow)
+ {
++	int buf_size = PRUETH_MAX_PKT_SIZE;
++	struct prueth_rx_flow *rx_flow;
++	struct prueth_rx_chn *rx_chn;
++	struct page_pool *pool;
+ 	struct page *page;
+ 	int desc_avail;
+ 	int i, ret;
+ 
+-	desc_avail = k3_cppi_desc_pool_avail(chn->desc_pool);
+-	if (desc_avail < chn->descs_num)
+-		netdev_warn(emac->ndev,
+-			    "not enough RX descriptors available %d < %d\n",
+-			    desc_avail, chn->descs_num);
++	rx_chn = &emac->rx_chns;
++	rx_flow = &emac->rx_chns.flows[flow];
+ 
+-	if (chn->xsk_pool) {
+-		/* get pages from xsk_pool and push to RX ring
+-		 * queue as much as possible
++	if (rx_flow->xsk_pool) {
++		/* XSK zero-copy: buffers come from the XSK fill ring, no page
++		 * pool needed.  Push up to PRUETH_MAX_RX_DESC XSK buffers.
+ 		 */
+-		ret = prueth_rx_alloc_zc(emac, desc_avail);
+-		if (!ret)
+-			goto recycle_alloc_pg;
+-	} else {
+-		for (i = 0; i < desc_avail; i++) {
+-			/* NOTE: we're not using memory efficiently here.
+-			 * 1 full page (4KB?) used here instead of
+-			 * PRUETH_MAX_PKT_SIZE (~1.5KB?)
+-			 */
+-			page = page_pool_dev_alloc_pages(chn->pg_pool);
+-			if (!page) {
+-				netdev_err(emac->ndev, "couldn't allocate rx page\n");
+-				ret = -ENOMEM;
+-				goto recycle_alloc_pg;
+-			}
++		desc_avail = k3_cppi_desc_pool_avail(rx_chn->desc_pool);
++		if (desc_avail < PRUETH_MAX_RX_DESC) {
++			netdev_err(emac->ndev,
++				   "not enough RX descriptors available %d < %d\n",
++				   desc_avail, PRUETH_MAX_RX_DESC);
 +			return -ENOSPC;
-+		fs->location = ft3_slot;
-+	}
-+
-+	/* Allocate rule structure */
-+	rule = kzalloc(sizeof(*rule), GFP_KERNEL);
-+	if (!rule) {
-+		free_ft3_slot(emac, ft3_slot);
-+		return -ENOMEM;
-+	}
-+
-+	/* Program FT3 hardware */
-+	rule->flow_spec = *fs;
-+	rule->ft3_slot = ft3_slot;
-+	rule->queue_index = fs->ring_cookie;
-+	rule->location = fs->location;
-+
-+	icssg_ft3_program_filter(miig_rt, slice, ft3_slot, rule);
-+
-+	/* Add to rule list */
-+	list_add(&rule->list, &emac->rxnfc.rules);
-+	emac->rxnfc.rxnfc_rule_count++;
-+
-+	/* Update classifier */
-+	icssg_rxnfc_classifier_update(emac);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_add);
-+
-+/* Delete a RX flow classification rule */
-+int icssg_rxnfc_rule_del(struct prueth_emac *emac, u32 location)
-+{
-+	struct prueth *prueth = emac->prueth;
-+	struct regmap *miig_rt = prueth->miig_rt;
-+	int slice = prueth_emac_slice(emac);
-+	struct icssg_rxnfc_rule *rule, *tmp;
-+	int ret = -ENOENT;
-+
-+	if (slice < 0)
-+		return -EINVAL;
-+
-+	guard(mutex)(&emac->rxnfc.rxnfc_lock);
-+
-+	list_for_each_entry_safe(rule, tmp, &emac->rxnfc.rules, list) {
-+		if (rule->location == location) {
-+			icssg_ft3_disable_filter(miig_rt, slice, rule->ft3_slot);
-+			free_ft3_slot(emac, rule->ft3_slot);
-+			list_del(&rule->list);
-+			kfree(rule);
-+			emac->rxnfc.rxnfc_rule_count--;
-+			icssg_rxnfc_classifier_update(emac);
-+			ret = 0;
-+			break;
 +		}
+ 
+-			ret = prueth_dma_rx_push_mapped(emac, chn, page, buf_size);
+-			if (ret < 0) {
+-				netdev_err(emac->ndev,
+-					   "cannot submit page for rx chan %s ret %d\n",
+-					   chn->name, ret);
+-				page_pool_recycle_direct(chn->pg_pool, page);
+-				goto recycle_alloc_pg;
+-			}
++		prueth_rx_alloc_zc(emac, flow, PRUETH_MAX_RX_DESC);
++		return 0;
 +	}
 +
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_del);
++	pool = prueth_create_page_pool(emac, rx_chn->dma_dev, rx_chn->descs_num, rx_flow);
++	if (IS_ERR(pool))
++		return PTR_ERR(pool);
 +
-+/* Get single RX flow classification rule */
-+int icssg_rxnfc_rule_get(struct prueth_emac *emac, u32 location,
-+			 struct ethtool_rx_flow_spec *fs)
-+{
-+	struct icssg_rxnfc_rule *rule;
-+	int ret = -ENOENT;
++	rx_flow->pg_pool = pool;
 +
-+	guard(mutex)(&emac->rxnfc.rxnfc_lock);
-+
-+	list_for_each_entry(rule, &emac->rxnfc.rules, list) {
-+		if (rule->location == location) {
-+			*fs = rule->flow_spec;
-+			ret = 0;
-+			break;
-+		}
++	desc_avail = k3_cppi_desc_pool_avail(rx_chn->desc_pool);
++	if (desc_avail < PRUETH_MAX_RX_DESC) {
++		netdev_err(emac->ndev,
++			   "not enough RX descriptors available %d < %d\n",
++			   desc_avail, PRUETH_MAX_RX_DESC);
++		ret = -ENOSPC;
++		goto err_free_pushed;
 +	}
 +
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_get);
-+
-+/* Get all RX flow classification rules */
-+int icssg_rxnfc_rule_get_all(struct prueth_emac *emac, u32 *rule_locs,
-+			     u32 rule_locs_capacity, u32 *rule_cnt)
-+{
-+	struct icssg_rxnfc_rule *rule;
-+	u32 count = 0;
-+	int ret = 0;
-+
-+	guard(mutex)(&emac->rxnfc.rxnfc_lock);
-+
-+	list_for_each_entry(rule, &emac->rxnfc.rules, list) {
-+		if (!rule_locs) {
-+			/* Caller passed rule_cnt=0: just count active rules */
-+			count++;
-+			continue;
++	for (i = 0; i < PRUETH_MAX_RX_DESC; ++i) {
++		page = page_pool_dev_alloc_pages(pool);
++		if (!page) {
++			netdev_err(emac->ndev, "couldn't allocate rx page\n");
++			ret = -ENOMEM;
++			goto err_free_pushed;
 +		}
-+		if (count >= rule_locs_capacity) {
-+			ret = -EMSGSIZE;
-+			break;
-+		}
-+		rule_locs[count++] = rule->location;
-+	}
 +
-+	*rule_cnt = count;
++		ret = prueth_dma_rx_push_mapped(emac, rx_chn, page, buf_size, flow);
++		if (ret < 0) {
++			netdev_err(emac->ndev,
++				   "cannot submit skb for rx chan %s ret %d\n",
++				   rx_flow->name, ret);
++			page_pool_recycle_direct(pool, page);
++			goto err_free_pushed;
+ 		}
+ 	}
+ 
+ 	return 0;
+ 
+-recycle_alloc_pg:
+-	prueth_reset_rx_chan(&emac->rx_chns, PRUETH_MAX_RX_FLOWS, false);
+-
++err_free_pushed:
++	/* i pages were successfully pushed to the ring.  Reset the channel
++	 * to drain them back and recycle via prueth_rx_cleanup before the
++	 * caller destroys the page pool.
++	 */
++	k3_udma_glue_reset_rx_chn(rx_chn->rx_chn, flow, rx_chn,
++				   prueth_rx_cleanup);
+ 	return ret;
+ }
+-EXPORT_SYMBOL_GPL(prueth_prepare_rx_chan);
++EXPORT_SYMBOL_GPL(prueth_prepare_rx_flow);
+ 
+ void prueth_reset_tx_chan(struct prueth_emac *emac, int ch_num,
+ 			  bool free_skb)
+@@ -1557,16 +1638,20 @@ void prueth_reset_tx_chan(struct prueth_emac *emac, int ch_num,
+ }
+ EXPORT_SYMBOL_GPL(prueth_reset_tx_chan);
+ 
+-void prueth_reset_rx_chan(struct prueth_rx_chn *chn,
+-			  int num_flows, bool disable)
++void prueth_reset_rx_chan(struct prueth_emac *emac, bool disable)
+ {
+ 	int i;
++	int num_flows = emac->rx_flow_num;
++	struct prueth_rx_chn *chn;
 +
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(icssg_rxnfc_rule_get_all);
++	chn = &emac->rx_chns;
+ 
+ 	for (i = 0; i < num_flows; i++)
+ 		k3_udma_glue_reset_rx_chn(chn->rx_chn, i, chn,
+ 					  prueth_rx_cleanup);
++
+ 	if (disable)
+-		k3_udma_glue_disable_rx_chn(chn->rx_chn);
++		k3_udma_glue_disable_rx_chn(emac->rx_chns.rx_chn);
+ }
+ EXPORT_SYMBOL_GPL(prueth_reset_rx_chan);
+ 
+@@ -1752,7 +1837,9 @@ void prueth_netdev_exit(struct prueth *prueth,
+ 	if (of_phy_is_fixed_link(emac->phy_node))
+ 		of_phy_deregister_fixed_link(emac->phy_node);
+ 
+-	netif_napi_del(&emac->napi_rx);
++	/* Free any rules added while the interface was down */
++	if (!emac->is_sr1)
++		icssg_rxnfc_rule_cleanup(emac);
+ 
+ 	pruss_release_mem_region(prueth->pruss, &emac->dram);
+ 	free_netdev(emac->ndev);
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_config.h b/drivers/net/ethernet/ti/icssg/icssg_config.h
+index 60d69744ffae2..25f5863d27028 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_config.h
++++ b/drivers/net/ethernet/ti/icssg/icssg_config.h
+@@ -23,7 +23,12 @@ struct icssg_flow_cfg {
+ #define PRUETH_NAV_SW_DATA_SIZE	16	/* SW related data size */
+ #define PRUETH_MAX_TX_DESC	512
+ #define PRUETH_MAX_RX_DESC	512
+-#define PRUETH_MAX_RX_FLOWS	1	/* excluding default flow */
++
++/* There are 4 Tx DMA channels, but the highest priority is CH3 (thread 3)
++ * and lower three are lower priority channels or threads.
++ */
++#define PRUETH_MAX_TX_QUEUES	4
++#define PRUETH_MAX_RX_FLOWS	8
+ #define PRUETH_RX_FLOW_DATA	0
+ 
+ /* Defines for forwarding path buffer pools:
 diff --git a/drivers/net/ethernet/ti/icssg/icssg_ethtool.c b/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
-index 8af4bba62efa7..b74e1a9706e40 100644
+index b715af21d23ac..8af4bba62efa7 100644
 --- a/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
 +++ b/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
-@@ -302,6 +302,63 @@ static int emac_set_per_queue_coalesce(struct net_device *ndev, u32 queue,
+@@ -140,13 +140,14 @@ static int emac_set_channels(struct net_device *ndev,
+ {
+ 	struct prueth_emac *emac = netdev_priv(ndev);
+ 
+-	/* Check if interface is up. Can change the num queues when
+-	 * the interface is down.
++	/* Check if interface is up. Can't change the num queues when
++	 * the interface is up.
+ 	 */
+ 	if (netif_running(emac->ndev))
+ 		return -EBUSY;
+ 
+ 	emac->tx_ch_num = ch->tx_count;
++	emac->rx_flow_num = ch->rx_count;
+ 
+ 	if (emac->is_sr1)
+ 		emac->tx_ch_num++;
+@@ -159,15 +160,17 @@ static void emac_get_channels(struct net_device *ndev,
+ {
+ 	struct prueth_emac *emac = netdev_priv(ndev);
+ 
+-	ch->max_rx = 1;
++	ch->max_rx = ICSSG_MAX_RFLOWS;
+ 	ch->max_tx = PRUETH_MAX_TX_QUEUES;
+ 
+ 	/* Disable multiple TX channels due to timeouts
+ 	 * when using more than one queue */
+-	if (emac->is_sr1)
++	if (emac->is_sr1) {
++		ch->max_rx = 1;
+ 		ch->max_tx = 1;
++	}
+ 
+-	ch->rx_count = 1;
++	ch->rx_count = emac->rx_flow_num;
+ 	ch->tx_count = emac->tx_ch_num;
+ 
+ 	if (emac->is_sr1)
+@@ -213,11 +216,13 @@ static int emac_get_coalesce(struct net_device *ndev,
+ 			     struct netlink_ext_ack *extack)
+ {
+ 	struct prueth_emac *emac = netdev_priv(ndev);
++	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
++	struct prueth_rx_flow *flow = &rx_chn->flows[0];
+ 	struct prueth_tx_chn *tx_chn;
+ 
+ 	tx_chn = &emac->tx_chns[0];
+ 
+-	coal->rx_coalesce_usecs = emac->rx_pace_timeout_ns / 1000;
++	coal->rx_coalesce_usecs = flow->rx_pace_timeout_ns / 1000;
+ 	coal->tx_coalesce_usecs = tx_chn->tx_pace_timeout_ns / 1000;
+ 
  	return 0;
+@@ -245,8 +250,10 @@ static int emac_set_coalesce(struct net_device *ndev,
+ 			     struct netlink_ext_ack *extack)
+ {
+ 	struct prueth_emac *emac = netdev_priv(ndev);
++	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
+ 	struct prueth *prueth = emac->prueth;
+ 	struct prueth_tx_chn *tx_chn;
++	int i;
+ 
+ 	tx_chn = &emac->tx_chns[0];
+ 
+@@ -264,7 +271,8 @@ static int emac_set_coalesce(struct net_device *ndev,
+ 		coal->tx_coalesce_usecs = ICSSG_MIN_COALESCE_USECS;
+ 	}
+ 
+-	emac->rx_pace_timeout_ns = coal->rx_coalesce_usecs * 1000;
++	for (i = 0; i < PRUETH_MAX_RX_FLOWS; i++)
++		rx_chn->flows[i].rx_pace_timeout_ns = coal->rx_coalesce_usecs * 1000;
+ 	tx_chn->tx_pace_timeout_ns = coal->tx_coalesce_usecs * 1000;
+ 
+ 	return 0;
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_prueth.c b/drivers/net/ethernet/ti/icssg/icssg_prueth.c
+index 9bb67e185a3ea..bda6d92a8158d 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_prueth.c
++++ b/drivers/net/ethernet/ti/icssg/icssg_prueth.c
+@@ -36,8 +36,6 @@
+ #include "icssg_switchdev.h"
+ #include "../k3-cppi-desc-pool.h"
+ 
+-#define PRUETH_MODULE_DESCRIPTION "PRUSS ICSSG Ethernet driver"
+-
+ #define DEFAULT_VID		1
+ #define DEFAULT_PORT_MASK	1
+ #define DEFAULT_UNTAG_MASK	1
+@@ -50,8 +48,6 @@
+ #define PRUETH_RX_DMA_ATTR			(DMA_ATTR_SKIP_CPU_SYNC |\
+ 						 DMA_ATTR_WEAK_ORDERING)
+ 
+-/* CTRLMMR_ICSSG_RGMII_CTRL register bits */
+-#define ICSSG_CTRL_RGMII_ID_MODE                BIT(24)
+ 
+ static void emac_adjust_link(struct net_device *ndev);
+ 
+@@ -403,20 +399,6 @@ static void emac_adjust_link(struct net_device *ndev)
+ 	}
  }
  
-+static u32 emac_get_rx_ring_count(struct net_device *ndev)
+-static enum hrtimer_restart emac_rx_timer_callback(struct hrtimer *timer)
+-{
+-	struct prueth_emac *emac =
+-			container_of(timer, struct prueth_emac, rx_hrtimer);
+-	int rx_flow = PRUETH_RX_FLOW_DATA;
+-
+-	if (emac->rx_chns.irq_disabled) {
+-		/* re-enable the RX IRQ */
+-		emac->rx_chns.irq_disabled = false;
+-		enable_irq(emac->rx_chns.irq[rx_flow]);
+-	}
+-	return HRTIMER_NORESTART;
+-}
+-
+ static int emac_phy_connect(struct prueth_emac *emac)
+ {
+ 	struct prueth *prueth = emac->prueth;
+@@ -587,43 +569,6 @@ const struct icss_iep_clockops prueth_iep_clockops = {
+ 	.perout_enable = prueth_perout_enable,
+ };
+ 
+-static void prueth_destroy_xdp_rxqs(struct prueth_emac *emac)
+-{
+-	struct xdp_rxq_info *rxq = &emac->rx_chns.xdp_rxq;
+-
+-	if (xdp_rxq_info_is_reg(rxq))
+-		xdp_rxq_info_unreg(rxq);
+-}
+-
+-static int prueth_create_xdp_rxqs(struct prueth_emac *emac)
+-{
+-	struct xdp_rxq_info *rxq = &emac->rx_chns.xdp_rxq;
+-	struct page_pool *pool = emac->rx_chns.pg_pool;
+-	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
+-	int ret;
+-
+-	ret = xdp_rxq_info_reg(rxq, emac->ndev, 0, emac->napi_rx.napi_id);
+-	if (ret)
+-		return ret;
+-
+-	if (rx_chn->xsk_pool) {
+-		ret = xdp_rxq_info_reg_mem_model(rxq, MEM_TYPE_XSK_BUFF_POOL, NULL);
+-		if (ret)
+-			goto xdp_unreg;
+-		xsk_pool_set_rxq_info(rx_chn->xsk_pool, rxq);
+-	} else {
+-		ret = xdp_rxq_info_reg_mem_model(rxq, MEM_TYPE_PAGE_POOL, pool);
+-		if (ret)
+-			goto xdp_unreg;
+-	}
+-
+-	return 0;
+-
+-xdp_unreg:
+-	prueth_destroy_xdp_rxqs(emac);
+-	return ret;
+-}
+-
+ static int icssg_prueth_add_mcast(struct net_device *ndev, const u8 *addr)
+ {
+ 	struct net_device *real_dev;
+@@ -883,14 +828,14 @@ static int icssg_update_vlan_mcast(struct net_device *vdev, int vid,
+ static void prueth_set_xsk_pool(struct prueth_emac *emac, u16 queue_id)
+ {
+ 	struct prueth_tx_chn *tx_chn = &emac->tx_chns[queue_id];
+-	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
++	struct prueth_rx_flow *rx_flow = &emac->rx_chns.flows[queue_id];
+ 
+-	if (emac->xsk_qid != queue_id) {
+-		rx_chn->xsk_pool = NULL;
+-		tx_chn->xsk_pool = NULL;
+-	} else {
+-		rx_chn->xsk_pool = xsk_get_pool_from_qid(emac->ndev, queue_id);
++	if (test_bit(queue_id, emac->xsk_queues)) {
++		rx_flow->xsk_pool = xsk_get_pool_from_qid(emac->ndev, queue_id);
+ 		tx_chn->xsk_pool = xsk_get_pool_from_qid(emac->ndev, queue_id);
++	} else {
++		rx_flow->xsk_pool = NULL;
++		tx_chn->xsk_pool = NULL;
+ 	}
+ }
+ 
+@@ -921,7 +866,39 @@ static void prueth_destroy_txq(struct prueth_emac *emac)
+ 	}
+ }
+ 
+-static void prueth_destroy_rxq(struct prueth_emac *emac)
++static void prueth_destroy_rxq(struct prueth_emac *emac, int qid)
 +{
-+	struct prueth_emac *emac = netdev_priv(ndev);
++	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
++	struct prueth_rx_flow *flow = &rx_chn->flows[qid];
++	dma_addr_t desc_dma;
 +
-+	return emac->rx_flow_num;
++	napi_disable(&flow->napi_rx);
++	hrtimer_cancel(&flow->rx_hrtimer);
++
++	/* k3_udma_glue_reset_rx_chn() only drains the FDQ; it resets the
++	 * completion ring (RXCQ) without freeing descriptors still in it.
++	 * Teardown posts TDCM only to flow 0's RXCQ; flows 1..N have no
++	 * NAPI trigger to drain their RXCQs. Drain each flow's RXCQ here
++	 * so page_pool_destroy() finds no inflight pages.
++	 */
++	while (!k3_udma_glue_pop_rx_chn(rx_chn->rx_chn, qid, &desc_dma)) {
++		if (!cppi5_desc_is_tdcm(desc_dma))
++			prueth_rx_cleanup(rx_chn, desc_dma);
++	}
++
++	k3_udma_glue_reset_rx_chn(rx_chn->rx_chn, flow->id, rx_chn,
++				  prueth_rx_cleanup);
++
++	if (xdp_rxq_info_is_reg(&flow->xdp_rxq))
++		xdp_rxq_info_unreg(&flow->xdp_rxq);
++
++	if (flow->pg_pool) {
++		page_pool_destroy(flow->pg_pool);
++		flow->pg_pool = NULL;
++	}
 +}
 +
-+static int emac_get_rxnfc(struct net_device *ndev, struct ethtool_rxnfc *info,
-+			  u32 *rule_locs)
-+{
-+	struct prueth_emac *emac = netdev_priv(ndev);
-+	int ret = 0;
-+
-+	if (emac->is_sr1)
-+		return -EOPNOTSUPP;
-+
-+	switch (info->cmd) {
-+	case ETHTOOL_GRXCLSRLCNT:
-+		info->rule_cnt = emac->rxnfc.rxnfc_rule_count;
-+		info->data = ICSSG_NUM_FT3_SLOTS | RX_CLS_LOC_SPECIAL;
-+		break;
-+	case ETHTOOL_GRXCLSRULE:
-+		ret = icssg_rxnfc_rule_get(emac, info->fs.location, &info->fs);
-+		break;
-+	case ETHTOOL_GRXCLSRLALL: {
-+		u32 rule_cnt = 0;
-+
-+		info->data = ICSSG_NUM_FT3_SLOTS | RX_CLS_LOC_SPECIAL;
-+		ret = icssg_rxnfc_rule_get_all(emac, rule_locs,
-+					       info->rule_cnt, &rule_cnt);
-+		info->rule_cnt = rule_cnt;
-+		break;
++static void prueth_destroy_rxqs(struct prueth_emac *emac)
+ {
+ 	int i, ret;
+ 
+@@ -929,16 +906,14 @@ static void prueth_destroy_rxq(struct prueth_emac *emac)
+ 	reinit_completion(&emac->tdown_complete);
+ 	k3_udma_glue_tdown_rx_chn(emac->rx_chns.rx_chn, true);
+ 
+-	/* When RX DMA Channel Teardown is initiated, it will result in an
+-	 * interrupt and a Teardown Completion Marker (TDCM) is queued into
+-	 * the RX Completion queue. Acknowledging the interrupt involves
+-	 * popping the TDCM descriptor from the RX Completion queue via the
+-	 * RX NAPI Handler. To avoid timing out when waiting for the TDCM to
+-	 * be popped, schedule the RX NAPI handler to run immediately.
++	/* When RX DMA Channel Teardown is initiated, the hardware posts a
++	 * Teardown Completion Marker (TDCM) to flow 0's RXCQ. Schedule flow
++	 * 0's NAPI unconditionally so the TDCM is popped promptly regardless
++	 * of whether the RX IRQ is currently disabled by hrtimer coalescing.
+ 	 */
+-	if (!napi_if_scheduled_mark_missed(&emac->napi_rx)) {
+-		if (napi_schedule_prep(&emac->napi_rx))
+-			__napi_schedule(&emac->napi_rx);
++	if (!napi_if_scheduled_mark_missed(&emac->rx_chns.flows[0].napi_rx)) {
++		if (napi_schedule_prep(&emac->rx_chns.flows[0].napi_rx))
++			__napi_schedule(&emac->rx_chns.flows[0].napi_rx);
+ 	}
+ 
+ 	ret = wait_for_completion_timeout(&emac->tdown_complete,
+@@ -946,15 +921,9 @@ static void prueth_destroy_rxq(struct prueth_emac *emac)
+ 	if (!ret)
+ 		netdev_err(emac->ndev, "rx teardown timeout\n");
+ 
+-	for (i = 0; i < PRUETH_MAX_RX_FLOWS; i++) {
+-		napi_disable(&emac->napi_rx);
+-		hrtimer_cancel(&emac->rx_hrtimer);
+-		k3_udma_glue_reset_rx_chn(emac->rx_chns.rx_chn, i,
+-					  &emac->rx_chns,
+-					  prueth_rx_cleanup);
+-	}
++	for (i = 0; i < emac->rx_flow_num; i++)
++		prueth_destroy_rxq(emac, i);
+ 
+-	prueth_destroy_xdp_rxqs(emac);
+ 	k3_udma_glue_disable_rx_chn(emac->rx_chns.rx_chn);
+ }
+ 
+@@ -978,27 +947,81 @@ static int prueth_create_txq(struct prueth_emac *emac)
+ 	return ret;
+ }
+ 
+-static int prueth_create_rxq(struct prueth_emac *emac)
++static int prueth_create_rxq(struct prueth_emac *emac, int id)
+ {
++	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
++	struct prueth_rx_flow *flow = &rx_chn->flows[id];
++	struct xdp_rxq_info *rxq = &flow->xdp_rxq;
+ 	int ret;
+ 
+-	ret = prueth_prepare_rx_chan(emac, &emac->rx_chns, PRUETH_MAX_PKT_SIZE);
++	ret = prueth_prepare_rx_flow(emac, id);
+ 	if (ret)
+-		return ret;
++		goto err;
+ 
+-	ret = k3_udma_glue_enable_rx_chn(emac->rx_chns.rx_chn);
++	ret = xdp_rxq_info_reg(rxq, emac->ndev, id, flow->napi_rx.napi_id);
+ 	if (ret)
+-		goto reset_rx_chn;
++		goto err;
+ 
+-	ret = prueth_create_xdp_rxqs(emac);
+-	if (ret)
+-		goto reset_rx_chn;
++	if (flow->xsk_pool) {
++		ret = xdp_rxq_info_reg_mem_model(rxq, MEM_TYPE_XSK_BUFF_POOL, NULL);
++		if (ret)
++			goto err;
++		xsk_pool_set_rxq_info(flow->xsk_pool, rxq);
++	} else {
++		ret = xdp_rxq_info_reg_mem_model(rxq, MEM_TYPE_PAGE_POOL, flow->pg_pool);
++		if (ret)
++			goto err;
 +	}
-+	default:
-+		return -EOPNOTSUPP;
-+	}
 +
++	napi_enable(&flow->napi_rx);
++	/* Re-enable IRQ now that NAPI is live. IRQ may have been left
++	 * disabled by hrtimer coalescing or a previous destroy_rxq.
++	 */
++	if (flow->irq_disabled) {
++		flow->irq_disabled = false;
++		enable_irq(flow->irq);
++	}
++	return 0;
++
++err:
++	/* napi_enable() not yet called; prueth_destroy_rxq() calls
++	 * napi_disable() which busy-waits for NAPI_STATE_SCHED to clear —
++	 * a bit set by netif_napi_add() that only clears after napi_enable().
++	 * Clean up directly to avoid hanging.
++	 */
++	hrtimer_cancel(&flow->rx_hrtimer);
++	k3_udma_glue_reset_rx_chn(rx_chn->rx_chn, id, rx_chn, prueth_rx_cleanup);
++	if (xdp_rxq_info_is_reg(&flow->xdp_rxq))
++		xdp_rxq_info_unreg(&flow->xdp_rxq);
++	if (flow->pg_pool) {
++		page_pool_destroy(flow->pg_pool);
++		flow->pg_pool = NULL;
++	}
 +	return ret;
 +}
 +
-+static int emac_set_rxnfc(struct net_device *ndev, struct ethtool_rxnfc *info)
++static int prueth_create_rxqs(struct prueth_emac *emac)
 +{
-+	struct prueth_emac *emac = netdev_priv(ndev);
++	int i, ret;
 +
-+	if (emac->is_sr1)
-+		return -EOPNOTSUPP;
-+
-+	switch (info->cmd) {
-+	case ETHTOOL_SRXCLSRLINS:
-+		return icssg_rxnfc_rule_add(emac, info);
-+	case ETHTOOL_SRXCLSRLDEL:
-+		return icssg_rxnfc_rule_del(emac, info->fs.location);
-+	default:
-+		return -EOPNOTSUPP;
++	for (i = 0; i < emac->rx_flow_num; i++) {
++		ret = prueth_create_rxq(emac, i);
++		if (ret) {
++			netdev_err(emac->ndev, "failed to create rxq for flow %d: %d\n",
++				   i, ret);
++			goto err;
++		}
 +	}
-+}
-+
- const struct ethtool_ops icssg_ethtool_ops = {
- 	.get_drvinfo = emac_get_drvinfo,
- 	.get_msglevel = emac_get_msglevel,
-@@ -325,5 +382,8 @@ const struct ethtool_ops icssg_ethtool_ops = {
- 	.set_eee = emac_set_eee,
- 	.nway_reset = emac_nway_reset,
- 	.get_rmon_stats = emac_get_rmon_stats,
-+	.get_rx_ring_count = emac_get_rx_ring_count,
-+	.get_rxnfc = emac_get_rxnfc,
-+	.set_rxnfc = emac_set_rxnfc,
- };
- EXPORT_SYMBOL_GPL(icssg_ethtool_ops);
-diff --git a/drivers/net/ethernet/ti/icssg/icssg_prueth.c b/drivers/net/ethernet/ti/icssg/icssg_prueth.c
-index bda6d92a8158d..ecd42abe9a3f9 100644
---- a/drivers/net/ethernet/ti/icssg/icssg_prueth.c
-+++ b/drivers/net/ethernet/ti/icssg/icssg_prueth.c
-@@ -1932,6 +1932,13 @@ static int prueth_emac_restart(struct prueth *prueth)
+ 
+-	napi_enable(&emac->napi_rx);
++	/* All flows share the same DMA channel */
++	ret = k3_udma_glue_enable_rx_chn(emac->rx_chns.rx_chn);
++	if (ret)
++		goto err;
+ 	return 0;
+ 
+-reset_rx_chn:
+-	prueth_reset_rx_chan(&emac->rx_chns, PRUETH_MAX_RX_FLOWS, false);
++err:
++	for (--i; i >= 0; i--)
++		prueth_destroy_rxq(emac, i);
+ 	return ret;
+ }
+ 
+@@ -1018,8 +1041,6 @@ static int emac_ndo_open(struct net_device *ndev)
+ 	struct prueth *prueth = emac->prueth;
+ 	int slice = prueth_emac_slice(emac);
+ 	struct device *dev = prueth->dev;
+-	int max_rx_flows;
+-	int rx_flow;
+ 
+ 	/* set h/w MAC as user might have re-configured */
+ 	ether_addr_copy(emac->mac_addr, ndev->dev_addr);
+@@ -1034,7 +1055,12 @@ static int emac_ndo_open(struct net_device *ndev)
  		return ret;
  	}
  
-+	/* Restore RXNFC rules: prueth_emac_common_start() calls
-+	 * icssg_class_default() which resets all classifier OR_EN registers,
-+	 * wiping any active FT3 steering rules.
-+	 */
-+	icssg_rxnfc_rule_restore(emac0);
-+	icssg_rxnfc_rule_restore(emac1);
+-	emac->xsk_qid = -EINVAL;
++	ret = netif_set_real_num_rx_queues(ndev, emac->rx_flow_num);
++	if (ret) {
++		dev_err(dev, "cannot set real number of rx queues\n");
++		return ret;
++	}
 +
- 	/* Enable forwarding for both PRUeth ports */
- 	ret = icssg_set_port_state(emac0, ICSSG_EMAC_PORT_FORWARD);
- 	ret |= icssg_set_port_state(emac1, ICSSG_EMAC_PORT_FORWARD);
+ 	init_completion(&emac->cmd_complete);
+ 	ret = prueth_init_tx_chns(emac);
+ 	if (ret) {
+@@ -1042,9 +1068,13 @@ static int emac_ndo_open(struct net_device *ndev)
+ 		return ret;
+ 	}
+ 
+-	max_rx_flows = PRUETH_MAX_RX_FLOWS;
+-	ret = prueth_init_rx_chns(emac, &emac->rx_chns, "rx",
+-				  max_rx_flows, PRUETH_MAX_RX_DESC);
++	/* Clear XSK state on open: any pool bound while interface was down
++	 * is no longer valid. User must re-enable AF_XDP after bringing
++	 * the interface up.
++	 */
++	bitmap_zero(emac->xsk_queues, PRUETH_MAX_RX_FLOWS);
++
++	ret = prueth_init_rx_chns(emac);
+ 	if (ret) {
+ 		dev_err(dev, "failed to init rx channel: %d\n", ret);
+ 		goto cleanup_tx;
+@@ -1054,14 +1084,9 @@ static int emac_ndo_open(struct net_device *ndev)
+ 	if (ret)
+ 		goto cleanup_rx;
+ 
+-	/* we use only the highest priority flow for now i.e. @irq[3] */
+-	rx_flow = PRUETH_RX_FLOW_DATA;
+-	ret = request_irq(emac->rx_chns.irq[rx_flow], prueth_rx_irq,
+-			  IRQF_TRIGGER_HIGH, dev_name(dev), emac);
+-	if (ret) {
+-		dev_err(dev, "unable to request RX IRQ\n");
++	ret = prueth_ndev_add_rx_napi(emac);
++	if (ret)
+ 		goto cleanup_napi;
+-	}
+ 
+ 	if (!prueth->emacs_initialized) {
+ 		ret = prueth_emac_common_start(prueth);
+@@ -1081,13 +1106,19 @@ static int emac_ndo_open(struct net_device *ndev)
+ 
+ 	icssg_mii_update_mtu(prueth->mii_rt, slice, ndev->max_mtu);
+ 
++	/* Re-program FT3 filters and classifier OR tables from the persistent
++	 * rule list. icssg_class_default() called above resets all classifiers,
++	 * so rules must be restored here on every open/restart.
++	 */
++	icssg_rxnfc_rule_restore(emac);
++
+ 	ret = request_threaded_irq(emac->tx_ts_irq, NULL, prueth_tx_ts_irq,
+ 				   IRQF_ONESHOT, dev_name(dev), emac);
+ 	if (ret)
+ 		goto stop;
+ 
+ 	/* Prepare RX */
+-	ret = prueth_create_rxq(emac);
++	ret = prueth_create_rxqs(emac);
+ 	if (ret)
+ 		goto free_tx_ts_irq;
+ 
+@@ -1105,18 +1136,18 @@ static int emac_ndo_open(struct net_device *ndev)
+ 	return 0;
+ 
+ destroy_rxq:
+-	prueth_destroy_rxq(emac);
++	prueth_destroy_rxqs(emac);
+ free_tx_ts_irq:
+ 	free_irq(emac->tx_ts_irq, emac);
+ stop:
+ 	if (!prueth->emacs_initialized)
+ 		prueth_emac_common_stop(prueth);
+ free_rx_irq:
+-	free_irq(emac->rx_chns.irq[rx_flow], emac);
++	prueth_ndev_del_rx_napi(emac, emac->rx_flow_num);
+ cleanup_napi:
+ 	prueth_ndev_del_tx_napi(emac, emac->tx_ch_num);
+ cleanup_rx:
+-	prueth_cleanup_rx_chns(emac, &emac->rx_chns, max_rx_flows);
++	prueth_cleanup_rx_chns(emac);
+ cleanup_tx:
+ 	prueth_cleanup_tx_chns(emac);
+ 
+@@ -1136,6 +1167,8 @@ static int emac_ndo_stop(struct net_device *ndev)
+ 	struct prueth_emac *emac = netdev_priv(ndev);
+ 	struct prueth *prueth = emac->prueth;
+ 
++	bitmap_zero(emac->xsk_queues, PRUETH_MAX_RX_FLOWS);
++
+ 	/* inform the upper layers. */
+ 	netif_tx_stop_all_queues(ndev);
+ 
+@@ -1149,7 +1182,7 @@ static int emac_ndo_stop(struct net_device *ndev)
+ 		__dev_mc_unsync(ndev, icssg_prueth_del_mcast);
+ 
+ 	prueth_destroy_txq(emac);
+-	prueth_destroy_rxq(emac);
++	prueth_destroy_rxqs(emac);
+ 
+ 	cancel_work_sync(&emac->rx_mode_work);
+ 
+@@ -1162,10 +1195,10 @@ static int emac_ndo_stop(struct net_device *ndev)
+ 
+ 	free_irq(emac->tx_ts_irq, emac);
+ 
+-	free_irq(emac->rx_chns.irq[PRUETH_RX_FLOW_DATA], emac);
++	prueth_ndev_del_rx_napi(emac, emac->rx_flow_num);
+ 	prueth_ndev_del_tx_napi(emac, emac->tx_ch_num);
+ 
+-	prueth_cleanup_rx_chns(emac, &emac->rx_chns, PRUETH_MAX_RX_FLOWS);
++	prueth_cleanup_rx_chns(emac);
+ 	prueth_cleanup_tx_chns(emac);
+ 
+ 	prueth->emacs_initialized--;
+@@ -1467,11 +1500,11 @@ static int emac_xdp_setup(struct prueth_emac *emac, struct netdev_bpf *bpf)
+ static int prueth_xsk_pool_enable(struct prueth_emac *emac,
+ 				  struct xsk_buff_pool *pool, u16 queue_id)
+ {
+-	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
+ 	u32 frame_size;
+ 	int ret;
+ 
+ 	if (queue_id >= PRUETH_MAX_RX_FLOWS ||
++	    queue_id >= emac->rx_flow_num ||
+ 	    queue_id >= emac->tx_ch_num) {
+ 		netdev_err(emac->ndev, "Invalid XSK queue ID %d\n", queue_id);
+ 		return -EINVAL;
+@@ -1481,7 +1514,7 @@ static int prueth_xsk_pool_enable(struct prueth_emac *emac,
+ 	if (frame_size < PRUETH_MAX_PKT_SIZE)
+ 		return -EOPNOTSUPP;
+ 
+-	ret = xsk_pool_dma_map(pool, rx_chn->dma_dev, PRUETH_RX_DMA_ATTR);
++	ret = xsk_pool_dma_map(pool, emac->rx_chns.dma_dev, PRUETH_RX_DMA_ATTR);
+ 	if (ret) {
+ 		netdev_err(emac->ndev, "Failed to map XSK pool: %d\n", ret);
+ 		return ret;
+@@ -1490,45 +1523,66 @@ static int prueth_xsk_pool_enable(struct prueth_emac *emac,
+ 	if (netif_running(emac->ndev)) {
+ 		/* stop packets from wire for graceful teardown */
+ 		ret = icssg_set_port_state(emac, ICSSG_EMAC_PORT_DISABLE);
+-		if (ret)
++		if (ret) {
++			xsk_pool_dma_unmap(pool, PRUETH_RX_DMA_ATTR);
+ 			return ret;
+-		prueth_destroy_rxq(emac);
++		}
++		prueth_destroy_rxq(emac, queue_id);
+ 	}
+ 
+-	emac->xsk_qid = queue_id;
++	set_bit(queue_id, emac->xsk_queues);
+ 	prueth_set_xsk_pool(emac, queue_id);
+ 
+ 	if (netif_running(emac->ndev)) {
+-		ret = prueth_create_rxq(emac);
++		ret = prueth_create_rxq(emac, queue_id);
+ 		if (ret) {
+ 			netdev_err(emac->ndev, "Failed to create RX queue: %d\n", ret);
+-			return ret;
++			goto err_napi;
+ 		}
++
+ 		ret = icssg_set_port_state(emac, ICSSG_EMAC_PORT_FORWARD);
+ 		if (ret) {
+-			prueth_destroy_rxq(emac);
+-			return ret;
++			netdev_err(emac->ndev, "Failed to enable port forwarding: %d\n", ret);
++			prueth_destroy_rxq(emac, queue_id);
++			goto err_napi;
+ 		}
++
+ 		ret = prueth_xsk_wakeup(emac->ndev, queue_id, XDP_WAKEUP_RX);
+ 		if (ret)
+-			return ret;
++			netdev_err(emac->ndev, "xsk wakeup failed: %d\n", ret);
+ 	}
+ 
+ 	return 0;
++
++err_napi:
++	clear_bit(queue_id, emac->xsk_queues);
++	prueth_set_xsk_pool(emac, queue_id);
++	xsk_pool_dma_unmap(pool, PRUETH_RX_DMA_ATTR);
++	/* Best-effort: recreate the page pool flow we tore down.
++	 * On failure the queue is dead until next ifdown/ifup.
++	 */
++	if (!prueth_create_rxq(emac, queue_id))
++		icssg_set_port_state(emac, ICSSG_EMAC_PORT_FORWARD);
++	else
++		netdev_err(emac->ndev,
++			   "failed to restore RX queue %d; bring interface down to recover\n",
++			   queue_id);
++	return ret;
+ }
+ 
+ static int prueth_xsk_pool_disable(struct prueth_emac *emac, u16 queue_id)
+ {
+ 	struct xsk_buff_pool *pool;
+-	int ret;
++	int ret = 0;
+ 
+ 	if (queue_id >= PRUETH_MAX_RX_FLOWS ||
++	    queue_id >= emac->rx_flow_num ||
+ 	    queue_id >= emac->tx_ch_num) {
+ 		netdev_err(emac->ndev, "Invalid XSK queue ID %d\n", queue_id);
+ 		return -EINVAL;
+ 	}
+ 
+-	if (emac->xsk_qid != queue_id) {
++	if (!test_bit(queue_id, emac->xsk_queues)) {
+ 		netdev_err(emac->ndev, "XSK queue ID %d not registered\n", queue_id);
+ 		return -EINVAL;
+ 	}
+@@ -1544,27 +1598,29 @@ static int prueth_xsk_pool_disable(struct prueth_emac *emac, u16 queue_id)
+ 		ret = icssg_set_port_state(emac, ICSSG_EMAC_PORT_DISABLE);
+ 		if (ret)
+ 			return ret;
+-		prueth_destroy_rxq(emac);
++		prueth_destroy_rxq(emac, queue_id);
+ 	}
+ 
+ 	xsk_pool_dma_unmap(pool, PRUETH_RX_DMA_ATTR);
+-	emac->xsk_qid = -EINVAL;
++	clear_bit(queue_id, emac->xsk_queues);
+ 	prueth_set_xsk_pool(emac, queue_id);
+ 
+ 	if (netif_running(emac->ndev)) {
+-		ret = prueth_create_rxq(emac);
+-		if (ret) {
+-			netdev_err(emac->ndev, "Failed to create RX queue: %d\n", ret);
+-			return ret;
+-		}
+-		ret = icssg_set_port_state(emac, ICSSG_EMAC_PORT_FORWARD);
+-		if (ret) {
+-			prueth_destroy_rxq(emac);
+-			return ret;
+-		}
++		ret = prueth_create_rxq(emac, queue_id);
++		if (ret)
++			netdev_err(emac->ndev,
++				   "failed to recreate RX queue %d after XSK disable; bring interface down to recover: %d\n",
++				   queue_id, ret);
++
++		/* Always re-enable port forwarding so the interface is not left
++		 * permanently disabled if prueth_create_rxq() failed due to a
++		 * transient descriptor shortage (inflight pages not yet returned
++		 * by the network stack).
++		 */
++		icssg_set_port_state(emac, ICSSG_EMAC_PORT_FORWARD);
+ 	}
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ /**
+@@ -1593,25 +1649,31 @@ static int emac_ndo_bpf(struct net_device *ndev, struct netdev_bpf *bpf)
+ int prueth_xsk_wakeup(struct net_device *ndev, u32 qid, u32 flags)
+ {
+ 	struct prueth_emac *emac = netdev_priv(ndev);
+-	struct prueth_tx_chn *tx_chn = &emac->tx_chns[qid];
+-	struct prueth_rx_chn *rx_chn = &emac->rx_chns;
++	struct prueth_tx_chn *tx_chn;
++	struct prueth_rx_flow *rx_flow;
+ 
+-	if (emac->xsk_qid != qid) {
+-		netdev_err(ndev, "XSK queue %d not registered\n", qid);
++	/* Bounds check before any array/bitmap access */
++	if (qid >= PRUETH_MAX_RX_FLOWS ||
++	    qid >= emac->rx_flow_num ||
++	    qid >= emac->tx_ch_num) {
++		netdev_err(ndev, "Invalid XSK queue ID %d\n", qid);
+ 		return -EINVAL;
+ 	}
+ 
+-	if (qid >= PRUETH_MAX_RX_FLOWS || qid >= emac->tx_ch_num) {
+-		netdev_err(ndev, "Invalid XSK queue ID %d\n", qid);
++	if (!test_bit(qid, emac->xsk_queues)) {
++		netdev_err(ndev, "XSK queue %d not registered\n", qid);
+ 		return -EINVAL;
+ 	}
+ 
++	tx_chn = &emac->tx_chns[qid];
++	rx_flow = &emac->rx_chns.flows[qid];
++
+ 	if (!tx_chn->xsk_pool) {
+ 		netdev_err(ndev, "XSK pool not registered for queue %d\n", qid);
+ 		return -EINVAL;
+ 	}
+ 
+-	if (!rx_chn->xsk_pool) {
++	if (!rx_flow->xsk_pool) {
+ 		netdev_err(ndev, "XSK pool not registered for RX queue %d\n", qid);
+ 		return -EINVAL;
+ 	}
+@@ -1624,9 +1686,9 @@ int prueth_xsk_wakeup(struct net_device *ndev, u32 qid, u32 flags)
+ 	}
+ 
+ 	if (flags & XDP_WAKEUP_RX) {
+-		if (!napi_if_scheduled_mark_missed(&emac->napi_rx)) {
+-			if (likely(napi_schedule_prep(&emac->napi_rx)))
+-				__napi_schedule(&emac->napi_rx);
++		if (!napi_if_scheduled_mark_missed(&rx_flow->napi_rx)) {
++			if (likely(napi_schedule_prep(&rx_flow->napi_rx)))
++				__napi_schedule(&rx_flow->napi_rx);
+ 		}
+ 	}
+ 
+@@ -1657,12 +1719,12 @@ static const struct net_device_ops emac_netdev_ops = {
+ static int prueth_netdev_init(struct prueth *prueth,
+ 			      struct device_node *eth_node)
+ {
+-	int ret, num_tx_chn = PRUETH_MAX_TX_QUEUES;
+ 	struct prueth_emac *emac;
+ 	struct net_device *ndev;
+ 	enum prueth_port port;
+ 	const char *irq_name;
+ 	enum prueth_mac mac;
++	int ret;
+ 
+ 	port = prueth_node_port(eth_node);
+ 	if (port == PRUETH_PORT_INVALID)
+@@ -1672,7 +1734,7 @@ static int prueth_netdev_init(struct prueth *prueth,
+ 	if (mac == PRUETH_MAC_INVALID)
+ 		return -EINVAL;
+ 
+-	ndev = alloc_etherdev_mq(sizeof(*emac), num_tx_chn);
++	ndev = alloc_etherdev_mqs(sizeof(*emac), PRUETH_MAX_TX_QUEUES, PRUETH_MAX_RX_FLOWS);
+ 	if (!ndev)
+ 		return -ENOMEM;
+ 
+@@ -1684,6 +1746,9 @@ static int prueth_netdev_init(struct prueth *prueth,
+ 	emac->ndev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
+ 	INIT_WORK(&emac->rx_mode_work, emac_ndo_set_rx_mode_work);
+ 
++	/* Initialize RX flow classification */
++	icssg_rxnfc_rule_init(emac);
++
+ 	INIT_DELAYED_WORK(&emac->stats_work, icssg_stats_work_handler);
+ 
+ 	ret = pruss_request_mem_region(prueth->pruss,
+@@ -1697,6 +1762,14 @@ static int prueth_netdev_init(struct prueth *prueth,
+ 	}
+ 
+ 	emac->tx_ch_num = 1;
++	emac->rx_flow_num = 1;
++	emac->xsk_queues = devm_bitmap_zalloc(prueth->dev,
++					      PRUETH_MAX_RX_FLOWS, GFP_KERNEL);
++	if (!emac->xsk_queues) {
++		dev_err(prueth->dev, "failed to allocate xsk_queues bitmap\n");
++		ret = -ENOMEM;
++		goto free;
++	}
+ 
+ 	irq_name = "tx_ts0";
+ 	if (emac->port_id == PRUETH_PORT_MII1)
+@@ -1783,11 +1856,7 @@ static int prueth_netdev_init(struct prueth *prueth,
+ 			      NETDEV_XDP_ACT_NDO_XMIT |
+ 			      NETDEV_XDP_ACT_XSK_ZEROCOPY);
+ 
+-	netif_napi_add(ndev, &emac->napi_rx, icssg_napi_rx_poll);
+-	hrtimer_setup(&emac->rx_hrtimer, &emac_rx_timer_callback, CLOCK_MONOTONIC,
+-		      HRTIMER_MODE_REL_PINNED);
+ 	prueth->emac[mac] = emac;
+-
+ 	return 0;
+ 
+ free:
 diff --git a/drivers/net/ethernet/ti/icssg/icssg_prueth.h b/drivers/net/ethernet/ti/icssg/icssg_prueth.h
-index 9feb1866d34c9..555b1774e03c6 100644
+index df93d15c5b786..9feb1866d34c9 100644
 --- a/drivers/net/ethernet/ti/icssg/icssg_prueth.h
 +++ b/drivers/net/ethernet/ti/icssg/icssg_prueth.h
-@@ -194,7 +194,8 @@ struct prueth_swdata {
+@@ -11,6 +11,7 @@
+ #include <linux/bpf.h>
+ #include <linux/bpf_trace.h>
+ #include <linux/etherdevice.h>
++#include <linux/ethtool.h>
+ #include <linux/genalloc.h>
+ #include <linux/if_vlan.h>
+ #include <linux/if_hsr.h>
+@@ -132,18 +133,27 @@ struct prueth_tx_chn {
+ 	bool irq_disabled;
+ };
+ 
++struct prueth_rx_flow {
++	u32 id;
++	struct prueth_emac *emac;
++	struct napi_struct napi_rx;
++	int irq;
++	bool irq_disabled;
++	struct hrtimer rx_hrtimer;
++	unsigned long rx_pace_timeout_ns;
++	struct page_pool *pg_pool;
++	struct xdp_rxq_info xdp_rxq;
++	struct xsk_buff_pool *xsk_pool;
++	char name[32];
++};
++
+ struct prueth_rx_chn {
+-	struct device *dev;
+ 	struct device *dma_dev;
+ 	struct k3_cppi_desc_pool *desc_pool;
+ 	struct k3_udma_glue_rx_channel *rx_chn;
++	struct prueth_emac *emac;
+ 	u32 descs_num;
+-	unsigned int irq[ICSSG_MAX_RFLOWS];	/* separate irq per flow */
+-	char name[32];
+-	struct page_pool *pg_pool;
+-	struct xdp_rxq_info xdp_rxq;
+-	struct xsk_buff_pool *xsk_pool;
+-	bool irq_disabled;
++	struct prueth_rx_flow flows[PRUETH_MAX_RX_FLOWS];
+ };
+ 
+ enum prueth_swdata_type {
+@@ -162,6 +172,7 @@ enum prueth_tx_buff_type {
+ 
+ struct prueth_swdata {
+ 	enum prueth_swdata_type type;
++	u32 flow_id;
+ 	union prueth_data {
+ 		struct sk_buff *skb;
+ 		struct page *page;
+@@ -171,11 +182,6 @@ struct prueth_swdata {
+ 	} data;
+ };
+ 
+-/* There are 4 Tx DMA channels, but the highest priority is CH3 (thread 3)
+- * and lower three are lower priority channels or threads.
+- */
+-#define PRUETH_MAX_TX_QUEUES	4
+-
+ #define PRUETH_MAX_TX_TS_REQUESTS	50 /* Max simultaneous TX_TS requests */
+ 
+ /* XDP BPF state */
+@@ -187,13 +193,32 @@ struct prueth_swdata {
+ /* Minimum coalesce time in usecs for both Tx and Rx */
  #define ICSSG_MIN_COALESCE_USECS 20
  
- /* RX flow classification (ethtool) */
--#define ICSSG_RXNFC_MAX_RULES    15      /* Max user-installable rules */
-+#define ICSSG_NUM_FT3_SLOTS      16      /* Total FT3 filter slots */
-+#define ICSSG_RXNFC_MAX_RULES    15      /* Max user-installable rules (slot 14 reserved) */
- #define ICSSG_FT3_RESERVED_SLOTS BIT(14) /* Slot 14 reserved for HSR/PRP */
++/* RX flow classification (ethtool) */
++#define ICSSG_RXNFC_MAX_RULES    15      /* Max user-installable rules */
++#define ICSSG_FT3_RESERVED_SLOTS BIT(14) /* Slot 14 reserved for HSR/PRP */
++
++/* RX flow classification rule structure */
++struct icssg_rxnfc_rule {
++	struct list_head list;
++	struct ethtool_rx_flow_spec flow_spec;  /* User-provided filter */
++	u16 ft3_slot;                            /* Allocated FT3 slot (0-15, excluding 14) */
++	int location;                            /* Rule location (user-provided) */
++	u32 queue_index;                         /* RX flow to route matches to */
++};
++
++struct prueth_rxnfc {
++	struct list_head rules;
++	struct mutex rxnfc_lock;
++	unsigned int rxnfc_rule_count;
++	u16 ft3_slots_used;
++};
++
+ /* data for each emac port */
+ struct prueth_emac {
+ 	bool is_sr1;
+ 	struct prueth *prueth;
+ 	struct net_device *ndev;
+ 	u8 mac_addr[6];
+-	struct napi_struct napi_rx;
+ 	u32 msg_enable;
  
- /* RX flow classification rule structure */
+ 	int link;
+@@ -216,6 +241,7 @@ struct prueth_emac {
+ 	struct prueth_rx_chn rx_chns;
+ 	int rx_flow_id_base;
+ 	int tx_ch_num;
++	int rx_flow_num;
+ 
+ 	/* SR1.0 Management channel */
+ 	struct prueth_rx_chn rx_mgm_chn;
+@@ -246,14 +272,13 @@ struct prueth_emac {
+ 	u64 stats[ICSSG_NUM_MIIG_STATS];
+ 	u64 pa_stats[ICSSG_NUM_PA_STATS];
+ 
+-	/* RX IRQ Coalescing Related */
+-	struct hrtimer rx_hrtimer;
+-	unsigned long rx_pace_timeout_ns;
+-
+ 	struct netdev_hw_addr_list vlan_mcast_list[MAX_VLAN_ID];
+ 	struct bpf_prog *xdp_prog;
+ 	struct xdp_attachment_info xdpi;
+-	int xsk_qid;
++	unsigned long *xsk_queues;
++
++	/* RX flow classification via ethtool */
++	struct prueth_rxnfc rxnfc;
+ };
+ 
+ /* The buf includes headroom compatible with both skb and xdpf */
+@@ -398,6 +423,17 @@ static inline int prueth_emac_slice(struct prueth_emac *emac)
+ 	}
+ }
+ 
++/* RX flow classification functions */
++void icssg_rxnfc_rule_init(struct prueth_emac *emac);
++void icssg_rxnfc_rule_restore(struct prueth_emac *emac);
++void icssg_rxnfc_rule_cleanup(struct prueth_emac *emac);
++int icssg_rxnfc_rule_add(struct prueth_emac *emac, struct ethtool_rxnfc *info);
++int icssg_rxnfc_rule_del(struct prueth_emac *emac, u32 location);
++int icssg_rxnfc_rule_get(struct prueth_emac *emac, u32 location,
++			 struct ethtool_rx_flow_spec *fs);
++int icssg_rxnfc_rule_get_all(struct prueth_emac *emac, u32 *rule_locs,
++			     u32 rule_locs_capacity, u32 *rule_cnt);
++
+ extern const struct ethtool_ops icssg_ethtool_ops;
+ extern const struct dev_pm_ops prueth_dev_pm_ops;
+ 
+@@ -455,30 +491,30 @@ void icssg_set_pvid(struct prueth *prueth, u8 vid, u8 port);
+ int emac_fdb_flow_id_updated(struct prueth_emac *emac);
+ #define prueth_napi_to_tx_chn(pnapi) \
+ 	container_of(pnapi, struct prueth_tx_chn, napi_tx)
++#define prueth_napi_to_rx_chn(pnapi) \
++	container_of(pnapi, struct prueth_rx_flow, napi_rx)
+ 
+ void icssg_stats_work_handler(struct work_struct *work);
+ void emac_update_hardware_stats(struct prueth_emac *emac);
+ int emac_get_stat_by_name(struct prueth_emac *emac, char *stat_name);
+ 
+ /* Common functions */
+-void prueth_cleanup_rx_chns(struct prueth_emac *emac,
+-			    struct prueth_rx_chn *rx_chn,
+-			    int max_rflows);
++void prueth_cleanup_rx_chns(struct prueth_emac *emac);
+ void prueth_cleanup_tx_chns(struct prueth_emac *emac);
+ void prueth_ndev_del_tx_napi(struct prueth_emac *emac, int num);
++void prueth_ndev_del_rx_napi(struct prueth_emac *emac, int num);
+ void prueth_xmit_free(struct prueth_tx_chn *tx_chn,
+ 		      struct cppi5_host_desc_t *desc);
+ int emac_tx_complete_packets(struct prueth_emac *emac, int chn,
+ 			     int budget, bool *tdown);
+ int prueth_ndev_add_tx_napi(struct prueth_emac *emac);
++int prueth_ndev_add_rx_napi(struct prueth_emac *emac);
+ int prueth_init_tx_chns(struct prueth_emac *emac);
+-int prueth_init_rx_chns(struct prueth_emac *emac,
+-			struct prueth_rx_chn *rx_chn,
+-			char *name, u32 max_rflows,
+-			u32 max_desc_num);
++int prueth_init_rx_chns(struct prueth_emac *emac);
+ int prueth_dma_rx_push_mapped(struct prueth_emac *emac,
+ 			      struct prueth_rx_chn *rx_chn,
+-			      struct page *page, u32 buf_len);
++			      struct page *page, u32 buf_len,
++			      int flow_id);
+ unsigned int prueth_rxbuf_total_len(unsigned int len);
+ void emac_rx_timestamp(struct prueth_emac *emac,
+ 		       struct sk_buff *skb, u32 *psdata);
+@@ -486,13 +522,11 @@ enum netdev_tx icssg_ndo_start_xmit(struct sk_buff *skb, struct net_device *ndev
+ irqreturn_t prueth_rx_irq(int irq, void *dev_id);
+ void prueth_cleanup_tx_ts(struct prueth_emac *emac);
+ int icssg_napi_rx_poll(struct napi_struct *napi_rx, int budget);
+-int prueth_prepare_rx_chan(struct prueth_emac *emac,
+-			   struct prueth_rx_chn *chn,
+-			   int buf_size);
++int prueth_prepare_rx_flow(struct prueth_emac *emac,
++			   int flow);
+ void prueth_reset_tx_chan(struct prueth_emac *emac, int ch_num,
+ 			  bool free_skb);
+-void prueth_reset_rx_chan(struct prueth_rx_chn *chn,
+-			  int num_flows, bool disable);
++void prueth_reset_rx_chan(struct prueth_emac *emac, bool disable);
+ void icssg_ndo_tx_timeout(struct net_device *ndev, unsigned int txqueue);
+ int icssg_ndo_get_ts_config(struct net_device *ndev,
+ 			    struct kernel_hwtstamp_config *config);
+diff --git a/drivers/net/ethernet/ti/icssg/icssg_prueth_sr1.c b/drivers/net/ethernet/ti/icssg/icssg_prueth_sr1.c
+index 21a14b3bc889b..c166977b424ef 100644
+--- a/drivers/net/ethernet/ti/icssg/icssg_prueth_sr1.c
++++ b/drivers/net/ethernet/ti/icssg/icssg_prueth_sr1.c
+@@ -303,10 +303,10 @@ static struct page *prueth_process_rx_mgm(struct prueth_emac *emac,
+ 	page = swdata->data.page;
+ 	cppi5_hdesc_get_obuf(desc_rx, &buf_dma, &buf_dma_len);
+ 
+-	dma_unmap_single(rx_chn->dma_dev, buf_dma, buf_dma_len, DMA_FROM_DEVICE);
++	page_pool_dma_sync_for_cpu(rx_chn->flows[flow_id].pg_pool, page, 0, PAGE_SIZE);
+ 	k3_cppi_desc_pool_free(rx_chn->desc_pool, desc_rx);
+ 
+-	new_page = page_pool_dev_alloc_pages(rx_chn->pg_pool);
++	new_page = page_pool_dev_alloc_pages(rx_chn->flows[flow_id].pg_pool);
+ 	/* if allocation fails we drop the packet but push the
+ 	 * descriptor back to the ring with old skb to prevent a stall
+ 	 */
+@@ -319,14 +319,123 @@ static struct page *prueth_process_rx_mgm(struct prueth_emac *emac,
+ 	}
+ 
+ 	/* queue another DMA */
+-	ret = prueth_dma_rx_push_mapped(emac, &emac->rx_chns, new_page,
+-					PRUETH_MAX_PKT_SIZE);
++	ret = prueth_dma_rx_push_mapped(emac, rx_chn, new_page,
++					PRUETH_MAX_PKT_SIZE, flow_id);
+ 	if (WARN_ON(ret < 0))
+-		page_pool_recycle_direct(rx_chn->pg_pool, new_page);
++		page_pool_recycle_direct(rx_chn->flows[flow_id].pg_pool, new_page);
+ 
+ 	return page;
+ }
+ 
++/* SR1-specific helpers for rx_mgm_chn */
++
++static int prueth_sr1_prepare_rx_mgm_flow(struct prueth_emac *emac, int flow, u32 buf_len)
++{
++	struct prueth_rx_flow *rx_flow;
++	struct prueth_rx_chn *rx_chn;
++	struct page_pool *pool;
++	struct page *page;
++	int desc_avail;
++	int i, ret;
++
++	rx_chn = &emac->rx_mgm_chn;
++	rx_flow = &rx_chn->flows[flow];
++
++	/* Initialize page pool for this flow - using simple page pool */
++	pool = page_pool_create(&(struct page_pool_params){
++		.order = 0,
++		.flags = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV,
++		.pool_size = PRUETH_MAX_RX_MGM_DESC_SR1,
++		.nid = dev_to_node(emac->prueth->dev),
++		.dev = rx_chn->dma_dev,
++		.dma_dir = DMA_BIDIRECTIONAL,
++		.max_len = PAGE_SIZE,
++	});
++
++	if (IS_ERR(pool))
++		return PTR_ERR(pool);
++
++	rx_flow->pg_pool = pool;
++
++	desc_avail = k3_cppi_desc_pool_avail(rx_chn->desc_pool);
++	if (desc_avail < PRUETH_MAX_RX_DESC)
++		netdev_warn(emac->ndev,
++			    "not enough RX descriptors available %d < %d\n",
++			    desc_avail, PRUETH_MAX_RX_DESC);
++
++	for (i = 0; i < desc_avail; i++) {
++		page = page_pool_dev_alloc_pages(rx_flow->pg_pool);
++		if (!page)
++			break;
++
++		ret = prueth_dma_rx_push_mapped(emac, rx_chn, page, buf_len, flow);
++		if (ret < 0) {
++			page_pool_recycle_direct(rx_flow->pg_pool, page);
++			netdev_err(emac->ndev, "failed to push rx mgm buf %d\n", ret);
++			break;
++		}
++	}
++
++	return 0;
++}
++
++static void prueth_sr1_cleanup_rx_mgm_chn(struct prueth_emac *emac)
++{
++	struct prueth_rx_chn *chn = &emac->rx_mgm_chn;
++	struct prueth_rx_flow *flow;
++	int i;
++
++	for (i = 0; i < PRUETH_MAX_RX_MGM_FLOWS_SR1; i++) {
++		flow = &chn->flows[i];
++		if (flow->pg_pool) {
++			page_pool_destroy(flow->pg_pool);
++			flow->pg_pool = NULL;
++		}
++	}
++
++	if (chn->desc_pool) {
++		k3_cppi_desc_pool_destroy(chn->desc_pool);
++		chn->desc_pool = NULL;
++	}
++
++	if (chn->rx_chn) {
++		k3_udma_glue_release_rx_chn(chn->rx_chn);
++		chn->rx_chn = NULL;
++	}
++}
++
++static void prueth_sr1_reset_rx_mgm_chn(struct prueth_emac *emac, bool disable)
++{
++	struct prueth_rx_chn *chn = &emac->rx_mgm_chn;
++	struct prueth_rx_flow *flow;
++	int i;
++
++	/* Disable mgm IRQs before UDMA reset to prevent handler re-entry */
++	for (i = 0; i < PRUETH_MAX_RX_MGM_FLOWS_SR1; i++) {
++		flow = &chn->flows[i];
++		if (flow->irq <= 0)
++			continue;
++		if (!flow->irq_disabled) {
++			disable_irq(flow->irq);
++			flow->irq_disabled = true;
++		}
++	}
++
++	for (i = 0; i < PRUETH_MAX_RX_MGM_FLOWS_SR1; i++)
++		k3_udma_glue_reset_rx_chn(chn->rx_chn, i, chn, prueth_rx_cleanup);
++
++	if (disable)
++		k3_udma_glue_disable_rx_chn(chn->rx_chn);
++	else
++		for (i = 0; i < PRUETH_MAX_RX_MGM_FLOWS_SR1; i++) {
++			flow = &chn->flows[i];
++			if (flow->irq > 0 && flow->irq_disabled) {
++				flow->irq_disabled = false;
++				enable_irq(flow->irq);
++			}
++		}
++}
++
+ static void prueth_tx_ts_sr1(struct prueth_emac *emac,
+ 			     struct emac_tx_ts_response_sr1 *tsr)
+ {
+@@ -484,9 +593,15 @@ static int emac_ndo_open(struct net_device *ndev)
+ 	struct prueth *prueth = emac->prueth;
+ 	int slice = prueth_emac_slice(emac);
+ 	struct device *dev = prueth->dev;
+-	int max_rx_flows, rx_flow;
++	struct k3_udma_glue_rx_channel_cfg rx_cfg;
++	struct prueth_rx_flow *flow;
++	char udma_name[32];
++	u32 hdesc_size;
+ 	int ret, i;
+ 
++	if (slice < 0)
++		return slice;
++
+ 	/* clear SMEM and MSMC settings for all slices */
+ 	if (!prueth->emacs_initialized) {
+ 		memset_io(prueth->msmcram.va, 0, prueth->msmcram.size);
+@@ -514,37 +629,123 @@ static int emac_ndo_open(struct net_device *ndev)
+ 		return ret;
+ 	}
+ 
+-	max_rx_flows = PRUETH_MAX_RX_FLOWS_SR1;
+-	ret = prueth_init_rx_chns(emac, &emac->rx_chns, "rx",
+-				  max_rx_flows, PRUETH_MAX_RX_DESC);
++	emac->rx_flow_num = PRUETH_MAX_RX_FLOWS_SR1;
++
++	/* Clear XSK state on open: any pool bound while interface was down
++	 * is no longer valid. User must re-enable AF_XDP after bringing
++	 * the interface up.
++	 */
++	bitmap_zero(emac->xsk_queues, PRUETH_MAX_RX_FLOWS);
++
++	ret = prueth_init_rx_chns(emac);
+ 	if (ret) {
+ 		dev_err(dev, "failed to init rx channel: %d\n", ret);
+ 		goto cleanup_tx;
+ 	}
+ 
+-	ret = prueth_init_rx_chns(emac, &emac->rx_mgm_chn, "rxmgm",
+-				  PRUETH_MAX_RX_MGM_FLOWS_SR1,
+-				  PRUETH_MAX_RX_MGM_DESC_SR1);
+-	if (ret) {
+-		dev_err(dev, "failed to init rx mgmt channel: %d\n",
+-			ret);
++	/* Initialize management channel - SR1 specific */
++	emac->rx_mgm_chn.emac = emac;
++	hdesc_size = cppi5_hdesc_calc_size(true, PRUETH_NAV_PS_DATA_SIZE,
++					   PRUETH_NAV_SW_DATA_SIZE);
++	memset(&rx_cfg, 0, sizeof(rx_cfg));
++	rx_cfg.swdata_size = PRUETH_NAV_SW_DATA_SIZE;
++	rx_cfg.flow_id_num = PRUETH_MAX_RX_MGM_FLOWS_SR1;
++	rx_cfg.flow_id_base = -1;
++
++	snprintf(udma_name, sizeof(udma_name), "%s%d", "rxmgm", slice);
++	emac->rx_mgm_chn.rx_chn = k3_udma_glue_request_rx_chn(dev, udma_name,
++							     &rx_cfg);
++	if (IS_ERR(emac->rx_mgm_chn.rx_chn)) {
++		ret = PTR_ERR(emac->rx_mgm_chn.rx_chn);
++		emac->rx_mgm_chn.rx_chn = NULL;
++		dev_err(dev, "Failed to request rx mgm dma ch: %d\n", ret);
+ 		goto cleanup_rx;
+ 	}
+ 
++	emac->rx_mgm_chn.descs_num = PRUETH_MAX_RX_MGM_DESC_SR1 * rx_cfg.flow_id_num;
++	emac->rx_mgm_chn.dma_dev = k3_udma_glue_rx_get_dma_device(emac->rx_mgm_chn.rx_chn);
++	emac->rx_mgm_chn.desc_pool = k3_cppi_desc_pool_create_name(emac->rx_mgm_chn.dma_dev,
++								    emac->rx_mgm_chn.descs_num,
++								    hdesc_size,
++								    "rx_mgm_desc_pool");
++	if (IS_ERR(emac->rx_mgm_chn.desc_pool)) {
++		ret = PTR_ERR(emac->rx_mgm_chn.desc_pool);
++		emac->rx_mgm_chn.desc_pool = NULL;
++		dev_err(dev, "Failed to create rx mgm pool: %d\n", ret);
++		k3_udma_glue_release_rx_chn(emac->rx_mgm_chn.rx_chn);
++		emac->rx_mgm_chn.rx_chn = NULL;
++		goto cleanup_rx_mgm;
++	}
++
++	for (i = 0; i < rx_cfg.flow_id_num; i++) {
++		flow = &emac->rx_mgm_chn.flows[i];
++		flow->pg_pool = NULL;
++		flow->xsk_pool = NULL;
++	}
++
++	emac->rx_mgm_flow_id_base = k3_udma_glue_rx_get_flow_id_base(emac->rx_mgm_chn.rx_chn);
++	netdev_dbg(ndev, "rx mgm flow id base = %d\n", emac->rx_mgm_flow_id_base);
++
++	for (i = 0; i < rx_cfg.flow_id_num; i++) {
++		struct k3_ring_cfg rxring_cfg = {
++			.elm_size = K3_RINGACC_RING_ELSIZE_8,
++			.mode = K3_RINGACC_RING_MODE_RING,
++			.flags = 0,
++		};
++		struct k3_ring_cfg fdqring_cfg = {
++			.elm_size = K3_RINGACC_RING_ELSIZE_8,
++			.flags = K3_RINGACC_RING_SHARED,
++		};
++		struct k3_udma_glue_rx_flow_cfg rx_flow_cfg = {
++			.rx_cfg = rxring_cfg,
++			.rxfdq_cfg = fdqring_cfg,
++			.ring_rxq_id = K3_RINGACC_RING_ID_ANY,
++			.src_tag_lo_sel =
++				K3_UDMA_GLUE_SRC_TAG_LO_USE_REMOTE_SRC_TAG,
++		};
++
++		flow = &emac->rx_mgm_chn.flows[i];
++		flow->emac = emac;
++		flow->id = i;
++		flow->irq = -EINVAL;
++
++		rx_flow_cfg.ring_rxfdq0_id = K3_RINGACC_RING_ID_ANY;
++		rx_flow_cfg.rx_cfg.size = PRUETH_MAX_RX_MGM_DESC_SR1;
++		rx_flow_cfg.rxfdq_cfg.size = PRUETH_MAX_RX_MGM_DESC_SR1;
++		rx_flow_cfg.rxfdq_cfg.mode = prueth->pdata.fdqring_mode;
++
++		ret = k3_udma_glue_rx_flow_init(emac->rx_mgm_chn.rx_chn,
++					i, &rx_flow_cfg);
++		if (ret) {
++			dev_err(dev, "Failed to init rx mgm flow%d %d\n",
++				i, ret);
++			goto cleanup_rx_mgm;
++		}
++
++		flow->irq = k3_udma_glue_rx_get_irq(emac->rx_mgm_chn.rx_chn, i);
++		if (flow->irq <= 0) {
++			ret = flow->irq ? flow->irq : -ENXIO;
++			dev_err(dev, "Failed to get rx mgm dma irq: %d\n", ret);
++			goto cleanup_rx_mgm;
++		}
++
++		snprintf(flow->name, sizeof(flow->name),
++			 "%s-rxmgm%d-%d", dev_name(dev), slice, i);
++	}
++
+ 	ret = prueth_ndev_add_tx_napi(emac);
+ 	if (ret)
+ 		goto cleanup_rx_mgm;
+ 
+-	/* we use only the highest priority flow for now i.e. @irq[3] */
+-	rx_flow = PRUETH_RX_FLOW_DATA_SR1;
+-	ret = request_irq(emac->rx_chns.irq[rx_flow], prueth_rx_irq,
+-			  IRQF_TRIGGER_HIGH, dev_name(dev), emac);
++	/* Data NAPI and IRQ registration via common API */
++	ret = prueth_ndev_add_rx_napi(emac);
+ 	if (ret) {
+-		dev_err(dev, "unable to request RX IRQ\n");
++		dev_err(dev, "unable to add rx napi\n");
+ 		goto cleanup_napi;
+ 	}
+ 
+-	ret = request_threaded_irq(emac->rx_mgm_chn.irq[PRUETH_RX_MGM_FLOW_RESPONSE_SR1],
++	/* Management channel IRQs - SR1 specific */
++	ret = request_threaded_irq(emac->rx_mgm_chn.flows[PRUETH_RX_MGM_FLOW_RESPONSE_SR1].irq,
+ 				   NULL, prueth_rx_mgm_rsp_thread,
+ 				   IRQF_ONESHOT | IRQF_TRIGGER_HIGH,
+ 				   dev_name(dev), emac);
+@@ -553,7 +754,7 @@ static int emac_ndo_open(struct net_device *ndev)
+ 		goto free_rx_irq;
+ 	}
+ 
+-	ret = request_threaded_irq(emac->rx_mgm_chn.irq[PRUETH_RX_MGM_FLOW_TIMESTAMP_SR1],
++	ret = request_threaded_irq(emac->rx_mgm_chn.flows[PRUETH_RX_MGM_FLOW_TIMESTAMP_SR1].irq,
+ 				   NULL, prueth_rx_mgm_ts_thread_sr1,
+ 				   IRQF_ONESHOT | IRQF_TRIGGER_HIGH,
+ 				   dev_name(dev), emac);
+@@ -570,11 +771,15 @@ static int emac_ndo_open(struct net_device *ndev)
+ 	icssg_mii_update_mtu(prueth->mii_rt, slice, ndev->max_mtu);
+ 
+ 	/* Prepare RX */
+-	ret = prueth_prepare_rx_chan(emac, &emac->rx_chns, PRUETH_MAX_PKT_SIZE);
++	ret = prueth_prepare_rx_flow(emac, PRUETH_RX_FLOW_DATA_SR1);
+ 	if (ret)
+ 		goto stop;
+ 
+-	ret = prueth_prepare_rx_chan(emac, &emac->rx_mgm_chn, 64);
++	ret = prueth_sr1_prepare_rx_mgm_flow(emac, PRUETH_RX_MGM_FLOW_RESPONSE_SR1, 64);
++	if (ret)
++		goto reset_rx_chn;
++
++	ret = prueth_sr1_prepare_rx_mgm_flow(emac, PRUETH_RX_MGM_FLOW_TIMESTAMP_SR1, 64);
+ 	if (ret)
+ 		goto reset_rx_chn;
+ 
+@@ -595,7 +800,7 @@ static int emac_ndo_open(struct net_device *ndev)
+ 	/* Enable NAPI in Tx and Rx direction */
+ 	for (i = 0; i < emac->tx_ch_num; i++)
+ 		napi_enable(&emac->tx_chns[i].napi_tx);
+-	napi_enable(&emac->napi_rx);
++	napi_enable(&emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].napi_rx);
+ 
+ 	/* start PHY */
+ 	phy_start(ndev->phydev);
+@@ -612,27 +817,29 @@ static int emac_ndo_open(struct net_device *ndev)
+ 	 */
+ 	prueth_reset_tx_chan(emac, i, false);
+ reset_rx_mgm_chn:
+-	prueth_reset_rx_chan(&emac->rx_mgm_chn,
+-			     PRUETH_MAX_RX_MGM_FLOWS_SR1, true);
++	prueth_sr1_reset_rx_mgm_chn(emac, true);
+ reset_rx_chn:
+-	prueth_reset_rx_chan(&emac->rx_chns, max_rx_flows, false);
++	prueth_reset_rx_chan(emac, false);
++	if (emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool) {
++		page_pool_destroy(emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool);
++		emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool = NULL;
++	}
+ stop:
+ 	prueth_emac_stop(emac);
+ free_rx_mgmt_ts_irq:
+-	free_irq(emac->rx_mgm_chn.irq[PRUETH_RX_MGM_FLOW_TIMESTAMP_SR1],
++	free_irq(emac->rx_mgm_chn.flows[PRUETH_RX_MGM_FLOW_TIMESTAMP_SR1].irq,
+ 		 emac);
+ free_rx_mgm_rsp_irq:
+-	free_irq(emac->rx_mgm_chn.irq[PRUETH_RX_MGM_FLOW_RESPONSE_SR1],
++	free_irq(emac->rx_mgm_chn.flows[PRUETH_RX_MGM_FLOW_RESPONSE_SR1].irq,
+ 		 emac);
+ free_rx_irq:
+-	free_irq(emac->rx_chns.irq[rx_flow], emac);
++	prueth_ndev_del_rx_napi(emac, 1);
+ cleanup_napi:
+ 	prueth_ndev_del_tx_napi(emac, emac->tx_ch_num);
+ cleanup_rx_mgm:
+-	prueth_cleanup_rx_chns(emac, &emac->rx_mgm_chn,
+-			       PRUETH_MAX_RX_MGM_FLOWS_SR1);
++	prueth_sr1_cleanup_rx_mgm_chn(emac);
+ cleanup_rx:
+-	prueth_cleanup_rx_chns(emac, &emac->rx_chns, max_rx_flows);
++	prueth_cleanup_rx_chns(emac);
+ cleanup_tx:
+ 	prueth_cleanup_tx_chns(emac);
+ 
+@@ -650,9 +857,7 @@ static int emac_ndo_open(struct net_device *ndev)
+ static int emac_ndo_stop(struct net_device *ndev)
+ {
+ 	struct prueth_emac *emac = netdev_priv(ndev);
+-	int rx_flow = PRUETH_RX_FLOW_DATA_SR1;
+ 	struct prueth *prueth = emac->prueth;
+-	int max_rx_flows;
+ 	int ret, i;
+ 
+ 	/* inform the upper layers. */
+@@ -683,16 +888,20 @@ static int emac_ndo_stop(struct net_device *ndev)
+ 	for (i = 0; i < emac->tx_ch_num; i++)
+ 		napi_disable(&emac->tx_chns[i].napi_tx);
+ 
+-	max_rx_flows = PRUETH_MAX_RX_FLOWS_SR1;
+ 	k3_udma_glue_tdown_rx_chn(emac->rx_chns.rx_chn, true);
+ 
+-	prueth_reset_rx_chan(&emac->rx_chns, max_rx_flows, true);
++	prueth_reset_rx_chan(emac, true);
++
++	if (emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool) {
++		page_pool_destroy(emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool);
++		emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].pg_pool = NULL;
++	}
++
+ 	/* Teardown RX MGM channel */
+ 	k3_udma_glue_tdown_rx_chn(emac->rx_mgm_chn.rx_chn, true);
+-	prueth_reset_rx_chan(&emac->rx_mgm_chn,
+-			     PRUETH_MAX_RX_MGM_FLOWS_SR1, true);
++	prueth_sr1_reset_rx_mgm_chn(emac, true);
+ 
+-	napi_disable(&emac->napi_rx);
++	napi_disable(&emac->rx_chns.flows[PRUETH_RX_FLOW_DATA_SR1].napi_rx);
+ 
+ 	/* Destroying the queued work in ndo_stop() */
+ 	cancel_delayed_work_sync(&emac->stats_work);
+@@ -700,14 +909,14 @@ static int emac_ndo_stop(struct net_device *ndev)
+ 	/* stop PRUs */
+ 	prueth_emac_stop(emac);
+ 
+-	free_irq(emac->rx_mgm_chn.irq[PRUETH_RX_MGM_FLOW_TIMESTAMP_SR1], emac);
+-	free_irq(emac->rx_mgm_chn.irq[PRUETH_RX_MGM_FLOW_RESPONSE_SR1], emac);
+-	free_irq(emac->rx_chns.irq[rx_flow], emac);
++	free_irq(emac->rx_mgm_chn.flows[PRUETH_RX_MGM_FLOW_TIMESTAMP_SR1].irq, emac);
++	free_irq(emac->rx_mgm_chn.flows[PRUETH_RX_MGM_FLOW_RESPONSE_SR1].irq, emac);
++	prueth_ndev_del_rx_napi(emac, PRUETH_MAX_RX_FLOWS_SR1);
+ 	prueth_ndev_del_tx_napi(emac, emac->tx_ch_num);
+ 	prueth_cleanup_tx_chns(emac);
+ 
+-	prueth_cleanup_rx_chns(emac, &emac->rx_mgm_chn, PRUETH_MAX_RX_MGM_FLOWS_SR1);
+-	prueth_cleanup_rx_chns(emac, &emac->rx_chns, max_rx_flows);
++	prueth_sr1_cleanup_rx_mgm_chn(emac);
++	prueth_cleanup_rx_chns(emac);
+ 
+ 	prueth->emacs_initialized--;
+ 
+@@ -800,6 +1009,7 @@ static int prueth_netdev_init(struct prueth *prueth,
+ 	 * to send commands to the firmware
+ 	 */
+ 	emac->tx_ch_num = 2;
++	emac->rx_flow_num = PRUETH_MAX_RX_FLOWS_SR1;
+ 
+ 	SET_NETDEV_DEV(ndev, prueth->dev);
+ 	spin_lock_init(&emac->lock);
+@@ -871,7 +1081,6 @@ static int prueth_netdev_init(struct prueth *prueth,
+ 	ndev->hw_features = NETIF_F_SG;
+ 	ndev->features = ndev->hw_features;
+ 
+-	netif_napi_add(ndev, &emac->napi_rx, icssg_napi_rx_poll);
+ 	prueth->emac[mac] = emac;
+ 
+ 	return 0;
 -- 
 2.43.0
 
