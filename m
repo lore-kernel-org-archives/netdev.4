@@ -1,76 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310948;
-	b=pykjF2AH3kc3wKZ4YjscxJupDqYfLrNS7XNAkFxYc5aRa8Wm6XIg/cnF1P3LhBTf8A5k
-	 9hIpeJ/xJZbMwMn3Yz5n+SkyCfxcpqVEwi0fcofQtTmMLAWNao3owvyBik9yojjJGFqQs
-	 zNu++ku3pdnjBqLFugFfaCqJegkFHnq8g+D2XSHPzO3vgd6elTwDhVocbzuQhhydxsuB8
-	 iyr60Y+RAPTiEFe3yRIRf1vg3NFZVaSskuoynCfk1nS1leOJaMSvQT6Ky2rjaVdQIPz4q
-	 pFdwS+h1KN7VADazBlwOacXJxYyOS2OYqS8CBwXNx/oA4dKzufpU6ik9nQP55m2A9rg==
+	t=1796310977;
+	b=1riC/d+pUwW9svIoLwIaCdVFvWnBnIfB+ZtZDNnOwUhXaUBlEi9YxpweRhDTKJoqbDW/
+	 9Cj6Pa1QYBg3+Yh2dZanEoMTEhtoIB5pWXhuD+kR565wSKuTFJKC2aU5cdFMNmaFcEoLq
+	 HmU1J7WlGQZeIoyQ24A1tgmy10t69x2OrRoVXoCV6eVcPF46/6D0tiGf+D3EaiZYvXevl
+	 wa9dlHj2qDyxd4kVo8zaQzGZmE7hFWQENAUCgfU6v9DC3n2ORk/GLnoAefrykX+QeM20J
+	 mji1pK5BlkoYZolGCS7gGsQ6vWq9PZR1Jhazn4GwNrCFTt3HXgQw0jLJeNTswN5CULg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310977;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JFYCcvjWynDaLhb+xM/dFz9RogHfygVjqGaa9gaOVEs=;
-	b=kg640hE0Lh30IqjWWilZgdr999oyycicvQmNimmeGBf2VWG2mc2RSucIjeU2bQorRbEO
-	 BIPacq8igVQSDUarZFB5Y/rrFml/yH7svhr3/EIjb7GL7OS3tUXUwTb1oz/TmH9w87x8e
-	 8ON4yo7iz7GVAbawvLDvZmmasG28xQ2cB4Zau3bJ4P2YoB/HckCpAlnPwlKV4XANDsiQu
-	 KW8iGk85n9JxtO06gkGUhGsknd7GDcnRxGCSj3VsUtodhcc7V3I84Dd//dkuTI3U+3N6B
-	 x4kAOhylUdZbwa41GQY4pkKzsA3XoDCYom9ZwgIkD+zVkg4GlxomR7z1VX9eQKd0QYA==
+	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=+Mi6nJ5Tug1fb9w0lZFEpJHbnW4muM/l0/5Dxr06vg4=;
+	b=vyQ4g/EWea5Tvg8cQB1Bx2ULRtkE4w+0poPM47aUq0JZSwb8GrrKqZfFyj3YOSfn2jAp
+	 12teY2n3xeywOmxmuUO3haNcR6ThH6SiaM4It09AbNFjj3xp1xJxjUOAUfvTDVyICR6Ix
+	 KP9K2DJpET5MEnaOIpOVV0USC9ol0cqk+G7Vu/iRXFYGkrMqJKMC4vyqcjgNtMdKQ0LEN
+	 WSUxI9Hl2waBDpKe1NFDZpkkAOejWvLiUlrh1XpEH+R0m/VdONoDWZD4MI05zhkJiSIop
+	 BFMytG8jxEJRT5SZ2m0bWHeoX/s9phL7bngO2RedsnYEbeECbgrnTsncB06ezU555ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwpGIV3H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq41KXYd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456DB606A33B;
-	Thu,  3 Dec 2026 15:15:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1D8606A322;
+	Thu,  3 Dec 2026 15:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwpGIV3H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36CD41F0089A;
-	Thu,  3 Dec 2026 15:15:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq41KXYd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926A11F0092B;
+	Thu,  3 Dec 2026 15:16:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310947;
-	bh=JFYCcvjWynDaLhb+xM/dFz9RogHfygVjqGaa9gaOVEs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gwpGIV3Hf9NnL2MywHTgvu0GZKA+af21UCPkvyznzE9QdiWovYa1CqNe3ZUPgn8ZO
-	 MdY2HP5CP5rZYhLdHFclJUUcV122LhBKUVBBYISvtj0BEXbjo9tf3TVZdBn56qdDlE
-	 cFi4jjiMCIyauqLBIMbWmbqPFvGUfz9QjvRhHQEJkLMOMhcCAo/K5c2ZocoeBWTSdG
-	 nRAs8UvFaCDRKcTQyJvXCkgK8cS6Tudk6aj061IAv869aXE8VV9+8VcsRYRVoZS9gO
-	 sUB/aYSiFvSpQFI+0Ks2NA3Nm1ro04VS+JCELBNj/gQ9A44hL5xQzzprAVCtQnmUoc
-	 JOrxEOd71G4Lg==
-Date: Thu, 3 Dec 2026 15:15:45 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Hao Li <hao.li@linux.dev>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 13/14] mm/memcontrol: do not allow
- charging objects without SLAB_MAY_ACCOUNT
-Message-ID: <axGG6GrNXeJ4sKux@thinkstation>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-13-7c680f02a734@kernel.org>
- <axF6fxtwhiVSmpwI@fedora>
+	s=k20260515; t=1796310977;
+	bh=+Mi6nJ5Tug1fb9w0lZFEpJHbnW4muM/l0/5Dxr06vg4=;
+	h=Date:From:To:Cc:Subject;
+	b=nq41KXYdPwx0BZNHLfKHwr5AJSOsZ4JNdR0L3j7oZ/QxbgxH81fDPqwYTrtNHUqL0
+	 /E3jos7a0e3q1y7mj5M58pi1T3uCzTmoJ6b52FloGUNIubisYvwjuhZw8NXp0gqzNE
+	 PfbxgMDcymWRQmXxDTXgBTjRL7f0KBLA+VbfpmTz4MfCXM4iDCt5ywTj3Si5FFqlV2
+	 yqCE3ik8+OVN9yEeuf+7tbadnmtQHhn/OGUujrTY2nG54mqeL6zZe2iC7EMeXefIYb
+	 C0yJFfey4BC10SuxpzKMDSz7WyNNqY44RLtIMSJEjQ8t2HWS70J5PUmv69jRze9kn7
+	 rv5sAjolgMWCA==
+Date: Thu, 3 Dec 2026 15:16:11 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Wireless <linux-wireless@vger.kernel.org>
+Cc: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Networking <netdev@vger.kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Pengtao He <hepengtao@xiaomi.com>,
+	Stefan Metzmacher <metze@samba.org>,
+	Thomas Dreibholz <dreibh@simula.no>,
+	Tyler Fanelli <tfanelli@redhat.com>,
+	Xin Long <lucien.xin@gmail.com>
+Subject: linux-next: manual merge of the wireless-next tree with the net-next
+ tree
+Message-ID: <axGHu9L_tsFlccrN@sirena.org.uk>
+Mail-Followup-To: Johannes Berg <johannes@sipsolutions.net>,
+	Wireless <linux-wireless@vger.kernel.org>,
+	David Miller <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Networking <netdev@vger.kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Pengtao He <hepengtao@xiaomi.com>,
+	Stefan Metzmacher <metze@samba.org>,
+	Thomas Dreibholz <dreibh@simula.no>,
+	Tyler Fanelli <tfanelli@redhat.com>,
+	Xin Long <lucien.xin@gmail.com>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -80,52 +78,83 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fzentgiNIFL2Lfse"
 Content-Disposition: inline
-In-Reply-To: <axF6fxtwhiVSmpwI@fedora>
 
-On Thu, Dec 03, 2026 at 02:21:00PM +0000, Hao Li wrote:
-> On Wed, Nov 25, 2026 at 09:37:14PM +0000, Harry Yoo (Meta) wrote:
-> > Objects of a cache without SLAB_MAY_ACCOUNT cannot store the objcg
-> > pointer once slabobj_ext space is no longer reserved for every cache.
-> > Skip charging when __GFP_ACCOUNT hits such a cache, and warn once under
-> > CONFIG_DEBUG_VM to catch callers that did not opt in.
-> > 
-> > Refusing the charge here is sufficient for correctness: an object that
-> > is never charged does not access the objcg slot again, and the free
-> > path already skips such caches via slab_needs_objcg().
-> > 
-> > Cc: Johannes Weiner <hannes@cmpxchg.org>
-> > Cc: Michal Hocko <mhocko@kernel.org>
-> > Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> > Cc: Muchun Song <muchun.song@linux.dev>
-> > Cc: cgroups@vger.kernel.org
-> > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> > ---
-> >  mm/memcontrol.c | 6 ++++++
-> >  1 file changed, 6 insertions(+)
-> > 
-> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> > index a07cc73acfc7..0eddb16173fd 100644
-> > --- a/mm/memcontrol.c
-> > +++ b/mm/memcontrol.c
-> > @@ -3707,6 +3707,12 @@ bool __memcg_slab_post_alloc_hook(struct kmem_cache *s, struct list_lru *lru,
-> >  	if (unlikely(*p == NULL))
-> >  		return true;
-> >  
-> > +	/* Do not allow __GFP_ACCOUNT without SLAB_MAY_ACCOUNT */
-> > +	if (unlikely(!cache_needs_objcg(s))) {
-> > +		VM_WARN_ON_ONCE(1);
-> > +		return true;
-> > +	}
-> > +
-> 
-> Would it be better to put this check before `if (!objcg ||
-> obj_cgroup_is_root(objcg))`, so we can catch abnormal cases more aggressively?
 
-Makes sense, will do in v3.
-Thanks!
+--fzentgiNIFL2Lfse
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Cheers,
-Harry / Hyeonggon
+Hi all,
+
+Today's linux-next merge of the wireless-next tree got a conflict in:
+
+  MAINTAINERS
+
+between commits:
+
+  53f14d30a2a34 ("net: build socket infrastructure for QUIC protocol")
+  b4cf4c9e892e7 ("quic: provide quic.h header files for kernel and userspac=
+e")
+
+=66rom the net-next tree and commit:
+
+  fd20bb0a2e3e3 ("wifi: qtnfmac: remove the driver")
+
+=66rom the wireless-next tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc MAINTAINERS
+index 43d22994e803b,4d56a30eb0e7f..0000000000000
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@@ -23398,22 -23345,6 +23399,15 @@@ S:	Supporte
+  W:	https://wireless.docs.kernel.org/en/latest/en/users/drivers/wcn36xx.ht=
+ml
+  F:	drivers/net/wireless/ath/wcn36xx/
+ =20
+- QUANTENNA QTNFMAC WIRELESS DRIVER
+- M:	Igor Mitsyanko <imitsyanko@quantenna.com>
+- R:	Sergey Matyukevich <geomatsi@gmail.com>
+- L:	linux-wireless@vger.kernel.org
+- S:	Maintained
+- F:	drivers/net/wireless/quantenna/
+-=20
+ +QUIC PROTOCOL
+ +M:	Xin Long <lucien.xin@gmail.com>
+ +L:	quic@lists.linux.dev
+ +S:	Maintained
+ +W:	https://github.com/lxin/quic
+ +F:	include/linux/quic.h
+ +F:	include/uapi/linux/quic.h
+ +F:	net/quic/
+ +
+  RADEON and AMDGPU DRM DRIVERS
+  M:	Alex Deucher <alexander.deucher@amd.com>
+  M:	Christian K=F6nig <christian.koenig@amd.com>
+
+--fzentgiNIFL2Lfse
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsRh7sACgkQJNaLcl1U
+h9Aj9wf+KruLiv6AMmRZba6gE+mcA7WKHb7QsKcBV7pgo679zXW6IW6sQLeGsiQd
+G5kOSHjlXt7LOxQ4zYerhPEBvQ1WMSe89j5MsUQVf8JZVBSq5w+B7GODrN5xKCf7
+GROb1kftnJA7e4yanShoKqBYIZyVpUFAw6MG1mYDwZNtAX50sKmWsTsGMVj7GBsD
+7RlnXdO+Pzkf+Dmlqg+Ie2qC2N1+XleAFLowDzp2kKOLTCy3UiOcD5d9ECYWqZ41
+7cl+FPnKTRmWPckbbrhPCwS/iUHFw1/Ro5a8DNyV7uYcdrbLvjvz4NT6DFcB1gaA
+sfKxeqyOG9sKog2TOn0fKcH4kGo1zg==
+=9amg
+-----END PGP SIGNATURE-----
+
+--fzentgiNIFL2Lfse--
