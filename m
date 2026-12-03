@@ -1,80 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313623;
-	b=DiuWSdnY1B8kIOWgtoG6UW0Xkiz2X2CjdNzUW+rUy6aJD1hO317gM7vDdAu8zAueksL4
-	 9PVw5GjgOwQFNWs/xpwsSnCCkcZpZFXAFOLnvBja9cKy/UB557z/l0Y26O21woD1uIZAk
-	 0bz/I+PX2TOvkz3wEQCFq/2PlmxxSZ4asuKjmB3+l1r07L9eHUZGGS9GcstQyjpTCGDyl
-	 RzwnVXz1CE9G9z3aaJhGgYGuYUMjb3Cn0pTs1O+J442EAGTjXSXETz/CosYKFkykv1U5x
-	 of3CEMtwgAYSZrqG0miASsAlBXK3aCgtfpRtb2opZA9NDSnHz93RuakCanpPpic3pfw==
+	t=1796314039;
+	b=JOEc6xMuU3PB6wVu04uJMBQRq5N1bj639FM7Ru4cB4v+v/0wCfQNgFacghwAZepQk5no
+	 5fJQdR8iPwfzbDx99B/WS8+syiGjC1cpm2mwShYuDsMjEX0vsTy0d1y6Kw1Jb6Y3KXWs2
+	 IcL04xkKzao5rqAp+VGUG/qif0Whg+/KS3U4k2LN6MtVvg/Gz0kGZ16ludHtHPocZQEne
+	 Y4mgx+uI448JCRlezLF2A/qeJTno0YAHlbiuguNE4SNxD58cpCVNYo5EtSTdVTUqt7GZ+
+	 FMMlVYMdWWrcsZ2ODZdoyYKwlJJnSAqKRBkHKEWT+E1ohVTzH5vA/WCpkYu4H2ZgWRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313623;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CD/MISffjD9N2VS6DWGfLJ90t+urSvHhjZZqlhlDcjs=;
-	b=Y3kqaGj2S+gHM3n1hxr2OPToGbb41Vl280HiNsB61naFpTXYAP+vA/q158EBX2cn0Sio
-	 YoY9JTez7R3nCr2m21f4m3J1GKyJB29P1f+Eq/fiCjjv2D5+/+CCzf+/tAENbWwqzmgyO
-	 bCeDnc//Sw6IIAlqxYyHtSSX5hVcbjcZWPjlJ6dGqKCN0+YCH53WMOa77dNdA+2Ruji8x
-	 aEtFbo6k3eCp/ocnJAOGo20RwMWDeRE1Rb1P1FKx+rwiTH82THzZFh0HWZRjTDL0irNu6
-	 mui75IxnL6NgnyXftUK4Qn+ha6XioG8h83WDHL9lKYOLmbmvwI1fGHAWJ2S5wNTQZ0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314039;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CL4JJzLkKN97pui0XC9pm66LV9rZO1M1MR5QAS7caSQ=;
+	b=4PMUU7FwW6brnVE6dM+DyAtXzIWvouZLANhUBq9uIf6a8TY7H9gKMtEcQmijWgVhNZDM
+	 aWDRu6wlN0HIsRGrNdJDsnzI61JfJh6whEGEpdP9oE/OKqj1gWHJsL3kY284rNWZjgjC2
+	 Xo5CaGjJH7krjnOFJ4fom61bnisRvtptn+mP95GKY+UrtXs1uFUG4tyw3IqYku1rS25EQ
+	 YV1uJ3d5fQ+ZThiWlse09wa1WUq54OWti0hZmlscMJnvtnZQAy63XYlpQnPhjRJdbYcOH
+	 zTkvB+uFH3lN3yTak6LBOHplg2UEzM43ifzDw70YtN2kNTxuieZ27qrG0Lw2m6DiY6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wWVEjU6k;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKgOPmPU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CE6606A333
-	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 16:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0CE6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44509606A322;
+	Thu,  3 Dec 2026 16:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wWVEjU6k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796313623; x=1827849623;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=3QkH2fJTFzG4we2bCUaUP2VFZAjwiFmQSQGdGmWEZlc=;
-  b=wWVEjU6kjzdDXYupS2hi5Zo4QnhJiJ+hQgZFs3PowWmCkwcjIg+HOR18
-   Kq2pc/W6sPgHe8OdT3hhwZtfSNQi5Bs50jH3BECkZ8E5gYbkjWtfV1DKm
-   j7tdWgpQ15GvPciw6h1ktBbQAXqdwpGCxNwrUURk1qyEKi37JgJK/QGBe
-   LJ5WC+iO8x+dMYvdK4h4F1EpW8QrAYyynY7G7U+4UFEVTBVQcQaG2GHfd
-   i2j42soMgYE4Y0eZqZ+uW6A/N/XQCjVNWnQ0ImGfgDc3MW9YjGjKs3n5x
-   cuZlXSWJrcVy7pW4hmyDGMBSrjy4NbbHZFbpMAKNu5+mIp/R7gAQrqIT2
-   A==;
-X-CSE-ConnectionGUID: MXU4LUiaQN+vq3X3B9VoTw==
-X-CSE-MsgGUID: kS0wnppkRQifEYCTdu+nCA==
-X-IronPort-AV: E=Sophos;i="6.29,248,1794898800"; 
-   d="scan'208";a="298830559"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:00:22 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 3 Dec 2026 09:00:20 -0700
-Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Thu, 3 Dec 2026 09:00:18 -0700
-Date: Thu, 3 Dec 2026 17:00:17 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Andrew Stellman <bugs@stellman-greene.com>
-CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Willem de Bruijn
-	<willemb@google.com>, Felix Maurer <fmaurer@redhat.com>, Luka Gejak
-	<luka.gejak@linux.dev>, Fernando Fernandez Mancera <fmancera@suse.de>,
-	Shaurya Rane <ssrane_b23@ee.vjti.ac.in>, Xin Xie <xiexinet@gmail.com>,
-	<netdev@vger.kernel.org>
-Subject: Re: [PATCH net] net: hsr: don't take the PRP RCT from host frame
- payloads
-Message-ID: <20261203160017.g7tuthwkhem4jot6@DEN-DL-M70577.microsemi.net>
-References: <20261202165002.49988-1-bugs@stellman-greene.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HKgOPmPU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991081F00893;
+	Thu,  3 Dec 2026 16:07:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796314038;
+	bh=CL4JJzLkKN97pui0XC9pm66LV9rZO1M1MR5QAS7caSQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=HKgOPmPU7tDtbXyMgvUE441up1HQqaZB88LR8vJ6Dhgcj1194nclFeEYBB93AGqBj
+	 4HIC6QNl1lczrAS6x+Xz6KaYtqZF5dCeVksszfcqGQk49M9b8YKzwvRCfUav2vE1uv
+	 N8enD4mEafnwwrv26weTNlNlBdpeKUR1RNlRUP3FEts3yoLonl8JbQH5xXb3ZohkA1
+	 HLou7CgJ8S9x0x4HpJBmXnnbqLKAzziWlp9z8yU1MbuBOclPOe7Iq+iYZKiLC295DC
+	 83sd+QVy0xnAveOqWh29UKiNVEHn032dxQyCWzN813PNf2PCtoP3XOm0CKeL+8PF3F
+	 0veVdkX+MN74g==
+Date: Thu, 3 Dec 2026 10:07:17 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: arina.kharlamova@mbzuai.ac.ae
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Philipp Stanner <phasta@kernel.org>, netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org,
+	Vaibhav Gupta <vaibhavgupta40@gmail.com>
+Subject: Re: [PATCH net] net: stmmac: intel: Do not call pcim_enable_device()
+ on resume
+Message-ID: <20261203160717.GA811382@bhelgaas>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -84,58 +67,69 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202165002.49988-1-bugs@stellman-greene.com>
+In-Reply-To: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
 
-Hi Andrew,
+[+cc Vaibhav]
 
-> From: Andrew Stellman <astellman@stellman-greene.com>
+On Tue, Dec 01, 2026 at 11:14:13PM +0400, Arina Kharlamova via B4 Relay wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > 
-> prp_fill_frame_info() looks for a Redundancy Control Trailer (RCT) at
-> the end of every frame, including frames sent through the PRP master.
-> If a UDP payload ends in bytes that look like an RCT, the frame goes
-> out with no new RCT, with the payload's sequence number and the LAN ID
-> written into the payload, and hsr->sequence_nr isn't advanced.
+> intel_eth_pci_resume() calls pcim_enable_device() although the device
+> is enabled in probe and intel_eth_pci_suspend() does not disable it.
+> Since commit 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled
+> status bit") each call raises the enable count. Since commit
+> f748a07a0b64 ("PCI: Remove legacy pcim_release()") each call also adds
+> a pcim_disable_device() devres action. Both pile up with every
+> suspend and resume until the device is unbound. The call does not
+> touch the hardware, because the enable count is already above zero
+> there.
 > 
-> Skip the RCT check for frames received on the master port. Frames sent
-> through the master that already end in a valid RCT now get a second
-> RCT instead of having theirs reused.
+> The device stays enabled across suspend, so drop the call.
 > 
-> Fixes: 451d8123f897 ("net: prp: add packet handling support")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> Fixes: 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled status bit")
+> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > ---
-> Tested on mainline 19cc08c1a6a6 (7.4.0-rc5) in arm64 QEMU with KASAN: a
-> UDP payload with such a tail went out as a 106-byte frame with a changed
-> payload before the fix, and as a 112-byte frame with the payload intact
-> with it.
-> Found with Quality Playbook
-> (https://github.com/andrewstellman/quality-playbook) running Claude Opus
-> 5.5; the fix was drafted with OpenAI GPT-6 (Codex).
-> A reproducer is available on request.
+> I found this while checking the other drivers that call
+> pcim_enable_device() again on resume, after the discussion of the t7xx
+> fix:
+> https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/
 > 
->  net/hsr/hsr_forward.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> With the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix. Not triggered at runtime. Compile-tested only,
+> not tested on hardware.
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c | 6 ------
+>  1 file changed, 6 deletions(-)
 > 
-> diff --git a/net/hsr/hsr_forward.c b/net/hsr/hsr_forward.c
-> index 44f6d9c83180..6cec0d36e9e8 100644
-> --- a/net/hsr/hsr_forward.c
-> +++ b/net/hsr/hsr_forward.c
-> @@ -682,7 +682,8 @@ int prp_fill_frame_info(__be16 proto, struct sk_buff *skb,
->  	/* Supervision frame */
->  	struct prp_rct *rct = skb_get_PRP_rct(skb);
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
+> index fcd8008545c2..d624f61a35d9 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
+> @@ -1269,15 +1269,9 @@ static int intel_eth_pci_suspend(struct device *dev, void *bsp_priv)
+>  static int intel_eth_pci_resume(struct device *dev, void *bsp_priv)
+>  {
+>  	struct pci_dev *pdev = to_pci_dev(dev);
+> -	int ret;
 >  
-> -	if (rct &&
-> +	/* Host frames have no RCT yet, even if their payload looks like one. */
-> +	if (rct && frame->port_rcv->type != HSR_PT_MASTER &&
+>  	pci_restore_state(pdev);
+>  	pci_set_power_state(pdev, PCI_D0);
+> -
+> -	ret = pcim_enable_device(pdev);
+> -	if (ret)
+> -		return ret;
+> -
+>  	pci_set_master(pdev);
+>  
+>  	return 0;
 
-What about the interlink? Same check should apply there.
+This looks like another candidate for simplification.
+intel_eth_pci_driver already uses generic power management via
+stmmac_simple_pm_ops, but that ends up in intel_eth_pci_suspend() and
+intel_eth_pci_resume().  Both of those look like they're probably
+redundant and could be completely removed because the PCI core power
+management should take care of what they do.
 
->  	    prp_check_lsdu_size(skb, rct, frame->is_supervision)) {
->  		frame->skb_hsr = NULL;
->  		frame->skb_std = NULL;
-> -- 
-> 2.53.0
-> 
-
-/Daniel
+Bjorn
