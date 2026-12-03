@@ -1,82 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282462;
-	b=BafBPIyOB13t6jBu2IiddEw7ua2mmo6R6HX+lhnZyULmiHD82uoBIes2iDf5DPInejJH
-	 numW4XRBU49tsKfTjue421caiSE6tq9qhvHC6e2MPWjcik1oaOrz1O23DHaN5v9WFuJXr
-	 O+8w4zQXMbdF8fiBlYqU6V5m/UDb6cB8mbyJeDDxOtrIRQrkwZ6rPf6J5AtZJoX3+pn+i
-	 ECir9TdR7jPRLxS2l8W/wCN/7pI+zk+ccxt9O2Fu1aSPj03IDCH4gf2rzpmwQN5Tos/Dc
-	 +U+giBdOqRM4SuPnOxXFaSO/15fIsWkfNp5vEshokqzh3LKYrDnNrMq0nOFbLvwb2+w==
+	t=1796282665;
+	b=RbbwRYqSt8+UeuuTdK9pkftJphyLi58oDyZFyeUROFbzQtWwIFbgI0HU/DUq2Q2KXLVZ
+	 pSMOCxJEt3Kad4YkHRqpAvABUUiwotho+l5k2z622HdWf8DiyBqd9ogN3gdhjteGv09Nn
+	 zVfPs1wxm0WtxHencVzvx30cGu90lrXezfKRltGRpAtTsLsip0R5g9ZAD8lFBECI4UgaH
+	 0x5wLCfvU55KYFRxZ+dvs9d2I4qyelV/MsxAS4iMBIl+iZUF42YJlduIxTnXCAWRtaKV3
+	 A5Hy+ScPDpH2JryjgvalcQgAlnDj8zy5Yf3cDZwzi4VJ+UBpRRmXfhx45cZL2b/7P1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282462;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/S0wX/Ix6lduOp3lBfTiH/yUzhQltEk0lIk/QS6DcBg=;
-	b=feXm/JN9UWhBBKpTvDWXF/Dxi6AXR/Wv+P5nDDfnE2bDNQmnVMrc9+hTroa5PnuQ050r
-	 bsO9Cfs4+pqWU7Y+6kfnGtyP4KL6/4mzvFeenD25tPhN03Bv6pak7ifrmYxPxtQj8+vUx
-	 4uysF2j8yP0DcTP0W97YE9RiMSEHC8NKsjLAtMFFTJa2Q8zyyZDRO8RNOL2yS620bo2Qm
-	 QXH2qhgZsMGKafkHq3ljPPAb6cBh9Mct1ncqJCsvVvONsO4Rw6aO4EPPIe9INFjy/MU30
-	 U0potd2o2JGZkKosOebePJLcafl/AhpyPTN4aCfc9TCdIRFddnRkuRALh1cPXnZ86QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282665;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy;
+	bh=S8UnObb7vQNt1Djbjgd2hnGPXw76mmGt3Gbil5+3pOE=;
+	b=lXzE5S+xgDBvdPc/lU9vfuhQRF1PhtP+vT/T+w1gci9NEu93cRrgTeH7zVNngOxxDcCf
+	 bT1hzd665VxdIo1s8ekTAa7PU3xfnKmT9FwfphQwwNcpkQOeg5R+fkfvudsLu2WP7GtTB
+	 ZpIQF7lB4wNgz9SBkh7u/99nvo5cmnNr6IxV4q3pPLrr5svqYq493VXWF7m4dJay/ZCbD
+	 BLTTg3hlZg6Ru15DGZEP/UUyIJ6oH1T34wDBOJbejpxxP5PdJJBBcXnxNdboqCiXKoumy
+	 qDzPRTe8SSBwvXVp6k7+5pgdoFNa07iLBVuqbB7WtTbTW1Vm2sP5Hft8X5Kv/qy2JiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RLoH6Dew;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=CVz1JmVk;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C2B606A322;
-	Thu,  3 Dec 2026 07:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57C2B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D345606A32D
+	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 07:24:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D345606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RLoH6Dew
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374gPd2737157;
-	Thu, 3 Dec 2026 07:20:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=/S0wX/
-	Ix6lduOp3lBfTiH/yUzhQltEk0lIk/QS6DcBg=; b=RLoH6DewFfrTu6xz0YJWV8
-	U/JJ/vWY+paryd8GZeoQW5ppd8rCiRIRSOJLoZ13B7n2GCrQM/5YoGxLsULod94M
-	wLov+B0RFpzlivwPrzeCAYVBIXY+Fel5Gk2rAddE/Cnqs0obRaiLgEIJ07DoWSpd
-	lwchwbj0/Hqw+Ph4jOjGb4wZ5g8GKnUDFsOyKS6ORJAyX9YLrck205qDEMBqcl02
-	BfpjFd4tG5He5jcYv9wUc35UIDElcQZ0/t7mhEu2aBv9m8kWBcw6/X/DggVIlaNm
-	nbkS2iTKlla4OfqTuc1ElNpHzB1IxJiAC2w1oXxNEzUkH467BFfo1ZKiNfVyHzbg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pkudrkf-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 07:20:55 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36nSMt3197751;
-	Thu, 3 Dec 2026 07:20:54 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq7bvf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 07:20:54 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B37KrH528770890
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 07:20:54 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D82DC5804E;
-	Thu,  3 Dec 2026 07:20:53 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id ED44358055;
-	Thu,  3 Dec 2026 07:20:46 +0000 (GMT)
-Received: from [9.43.125.225] (unknown [9.43.125.225])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 07:20:46 +0000 (GMT)
-Message-ID: <1bf819d9-fb9f-4f6c-adf2-4b289982fea6@linux.ibm.com>
-Date: Thu, 3 Dec 2026 12:50:45 +0530
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=CVz1JmVk
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id B6B0E2074F;
+	Thu,  3 Dec 2026 08:24:22 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id E3qbUBChyjk6; Thu,  3 Dec 2026 08:24:21 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 9F41420849;
+	Thu,  3 Dec 2026 08:24:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 9F41420849
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796282661;
+	bh=S8UnObb7vQNt1Djbjgd2hnGPXw76mmGt3Gbil5+3pOE=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=CVz1JmVkDQLh5ef5Z0gBQ7YEtKBYhwb8pnw9LZfS259dRMnPVDAJIACMDLNlMARSG
+	 h7s5AjuGrs8OTzFIa645DQ8t3GHd8YInesD6A5iNKSMqBFjx0L+mxbxwVI1eJ94hGz
+	 FiSK8FoO/D25qpmRHR+iZ21lW9d3vzlehRYa5bUfDTxznp34IRejtDV9kiYSlw4xcZ
+	 YIBXCqXXYSFcadaSVETJOR/4DzzlIC3mu6TpdrPUm3FZmvqydtZE1/rrPP2VEVsuWY
+	 T6IyFziGcU3kj6GRg5FftdJx5eqwCMJUna4qCFr5T1fPMpUQB3BQLEjGjr1LsQtN4Q
+	 QKg0blk3sIdkA==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 3 Dec
+ 2026 08:24:20 +0100
+Received: (nullmailer pid 1036189 invoked by uid 1000);
+	Thu, 03 Dec 2026 07:24:20 -0000
+Date: Thu, 3 Dec 2026 08:24:20 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <davem@davemloft.net>, <kuba@kernel.org>, <herbert@gondor.apana.org.au>,
+	<netdev@vger.kernel.org>, Jianbo Liu <jianbol@nvidia.com>
+Subject: Re: [PATCH 19/22] xfrm: Serialize device state teardown
+Message-ID: <axEZJOdNvY7qosxB@gauss4>
+References: <20261201124252.1163254-20-steffen.klassert@secunet.com>
+ <179621715233.3146.12822374373454454587@kernel.org>
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -86,194 +80,202 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/smc: close non-accepted sockets without holding
- the listen lock
-To: Jiayi Zhang <zhangjiayi1014@gmail.com>,
-        "D. Wythe" <alibuda@linux.alibaba.com>,
-        Dust Li <dust.li@linux.alibaba.com>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>,
-        Tony Lu
- <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org,
-        linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
-        syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com,
-        syzkaller-bugs@googlegroups.com
-References: <20261202175908.4136866-1-zhangjiayi1014@gmail.com>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <20261202175908.4136866-1-zhangjiayi1014@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b111857 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=edf1wS77AAAA:8
- a=hSkVLCK3AAAA:8 a=pGLkceISAAAA:8 a=n7JgutEtcU00j1LyeHgA:9 a=QEXdDO2ut3YA:10
- a=DcSpbTIhAlouE1Uv7lRv:22 a=cQPPKAXgyycSBL8etih5:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfXwJQGrANR7UEZ
- ED4DbapTyzWfCRMah6ivsF8DW1Su52u5gDjwGf3pN8JnAORaFPwbvbL949Dnk+QxForVXgQigqe
- L1TB6JrdVKL7j4FPVrFpbBGv+tSjJ+Dlm0oFhmHB8qG5bWiz284chhbNTwLrKd5g7/o+wsC5XZz
- Ge6JyIa5OE/EAoMBiFVzbcHbG3+gEap+QMAG8tttxdpRgNDH3u9TUnIcUcEsuq+QPvTsoZXFX2i
- +mVPLmlxWvEAcf7rfGIAfsJe5UIe95bl6BfP/Lw+Mry3alq1CYmste9mE2nJgjUHZyCkchH4f5S
- YZ1cqg2lAfAcruQ/yXw0YXefFGBwp+sfABmHOWGOiHoCUiTDHK+RPNoUeopD5+EZ4A4gmKm/i4i
- ryTJ3AP6mIlV8rTwG2E+BOQUE7GDymjTp/TmyqR0a8QzZs7x3pxLXV/DsI9dqEXLAwhiRmMflNX
- Jf/UsYaS2XVXj+h/7MQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX1/P0+mohB1Z7
- MsY7izOXSKlV+v5PJsFxYOxVdJ+yptsC7a6NQsJ+nxUBRS/5n2nwGsFzV3n2nkRHIm6T+92UuB0
- 6eYgdjWiU12ONRxNyZf9nF7/TgH+8Qw=
-X-Proofpoint-ORIG-GUID: XJpClqJAXIP15TWBCIydihitY_v2Qddw
-X-Proofpoint-GUID: eWHKxcdh_VndOzksX-m7Aep8_jEDw4I2
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1011
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030028
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179621715233.3146.12822374373454454587@kernel.org>
+X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-Hi Jiayi,
+Ccing the author of the patch.
 
-Thanks for the patch. The approach looks right to me. The deadlock is
-class-level only: a queued child's smc_listen_work() has already passed
-smc_listen_out() and does not take the listen lock again, so
-cancel_work_sync() never waits on a work that needs it. Moving the
-cleanup out of the lock breaks the lockdep cycle without freeing
-anything the listener still needs, and I could not find a correctness
-problem with the unlocked walk.
-
-Two things would make the changelog easier to review:
-
-1. Say why shutdown() cannot race. A reviewer will ask about
-   shutdown(SHUT_RDWR) on a listener. The SMC_LISTEN case in
-   smc_close_active() is only reachable from smc_release():
-   smc_shutdown() returns -ENOTCONN for SMC_LISTEN, and the other
-   __smc_release() caller, smc_close_non_accepted(), only sees children.
-   That precondition is what makes "the last file reference is gone"
-   true, so it is worth stating.
-
-2. Spell out the queue locking while it is walked unlocked. The accept_q
-   list is protected by accept_q_lock in smc_accept_enqueue() and
-   smc_accept_unlink(), but sk_acceptq_added()/removed() update
-   sk_ack_backlog under the listen lock. The state check plus
-   flush_work(tcp_listen_work) is what rules out a concurrent enqueue or
-   accept there; saying so makes the one-liner look less magical.
-
-On stable: there is no Cc: stable, but the Fixes tag may attract
-AUTOSEL. The backport is not safe without 185a4caeecab; you already say
-the patch depends on it, which is good.
-
-On my side: your note about my clcsock series is correct. Patch 3 adds a
-comment saying "the child and listener locks are held"; with this patch
-the listener lock is dropped on the cleanup path, so I will adjust that
-comment to refer to the child lock only. The reasoning in the comment
-still holds.
-
-One minor thing, not for this patch: after this change the
-lock_sock_nested(sk, SINGLE_DEPTH_NESTING) in smc_release() no longer
-describes a child-lock nesting for listeners. It is harmless and could
-be cleaned up separately.
-
-Thanks,
-Mahanta
-
-On 02/12/26 11:29 pm, Jiayi Zhang wrote:
-> syzbot reports a possible deadlock when a listening SMC socket is
-> closed:
+On Wed, Dec 02, 2026 at 01:12:32PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
 > 
->   WARNING: possible circular locking dependency detected
->   ...
->   is trying to acquire lock:
->   ((work_completion)(&new_smc->smc_listen_work)), at: __flush_work
->   but task is already holding lock:
->   (sk_lock-AF_SMC/1), at: smc_release+0x3a5/0x620 net/smc/af_smc.c:353
->   ...
->   -> #1 (sk_lock-AF_SMC/1):
->          lock_sock_nested+0x41/0xf0 net/core/sock.c:3909
->          smc_listen_out+0xf2/0x4b0 net/smc/af_smc.c:1941
->          ...
->          smc_listen_work+0x445/0x5040 net/smc/af_smc.c:2595
->   -> #0 ((work_completion)(&new_smc->smc_listen_work)):
->          ...
->          cancel_work_sync+0xcc/0xf0 kernel/workqueue.c:4795
->          smc_clcsock_release+0x5f/0xe0 net/smc/smc_close.c:29
->          __smc_release+0x5c2/0x880 net/smc/af_smc.c:318
->          smc_close_non_accepted+0xda/0x200 net/smc/af_smc.c:1871
->          smc_close_cleanup_listen net/smc/smc_close.c:45 [inline]
->          smc_close_active+0x4ff/0x11a0 net/smc/smc_close.c:228
->          __smc_release+0x634/0x880 net/smc/af_smc.c:294
->          smc_release+0x1fc/0x620 net/smc/af_smc.c:361
+> Critical: 0 · High: 1 · Medium: 1 · Low: 0
 > 
-> smc_close_active() closes the sockets left on the accept queue of a
-> listening socket with smc_close_cleanup_listen() while it holds the lock
-> of the listening socket. Closing such a socket ends in
-> smc_clcsock_release(), which waits for the socket's smc_listen_work
-> with cancel_work_sync(). smc_listen_work() takes the lock of the
-> listening socket in smc_listen_out(). Commit fd57770dd198 ("net/smc: wait
-> for pending work before clcsock release_sock") added the
-> cancel_work_sync(). Because smc_listen_work() holds the lock of the new
-> socket, that commit made __smc_release() drop the socket's own lock
-> before smc_clcsock_release(). smc_close_cleanup_listen() still calls it
-> with the lock of the listening socket held.
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
 > 
-> A socket on the accept queue has already passed that point:
-> smc_listen_out() puts it on the queue under the listen lock and does not
-> take that lock again. So this does not deadlock today, but lockdep
-> cannot tell the listen works apart and reports the dependency on every
-> such close.
+> - [High] The fix for a NULL device in xfrm_dev_direct_output() only
+>   checks a local snapshot, so the NULL dereference is still reachable.
+> - [Medium] xfrm_dev_state_flush() can return while a state on
+>   xfrm_state_dev_gc_list still has xso->dev == dev, its driver SA and…
 > 
-> Close the non-accepted sockets after the listen lock is released,
-> together with the flush of tcp_listen_work that is already done there,
-> and take the lock again afterwards. The listening socket is already in
-> SMC_CLOSED at this point. Since commit 185a4caeecab ("net/smc: fix
-> TOCTOU race between smc_listen_out() and listener close"),
-> smc_listen_out() checks the state under the listen lock and closes a
-> new socket itself instead of queueing it, so the accept queue no longer
-> grows. This patch depends on that commit. accept() and poll() cannot run on the
-> socket any more because the last file reference is gone, so nothing
-> else walks the accept queue while smc_close_cleanup_listen() empties it.
+> --
 > 
-> Fixes: fd57770dd198 ("net/smc: wait for pending work before clcsock release_sock")
-> Reported-by: syzbot+621fd56ba002faba6392@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=621fd56ba002faba6392
-> Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
-> ---
-> Tested with the syzbot C reproducer and the kernel config of the
-> report, 5 QEMU instances of 10 minutes each: without the patch all 5
-> report the lockdep splat; with the patch none of the 5 reports anything.
-> The net selftests were not run.
+> xfrm: Serialize device state teardown
 > 
-> Mahanta Jambigi's series "net/smc: keep clcsock until socket release"
-> (net-next v3, posted 2026-12-01) adds a comment to
-> smc_accept_dequeue() saying that the child and listener locks are held.
-> With this patch that is no longer true on the cleanup path from
-> smc_close_active(). The two do not conflict textually.
+> This commit makes xfrm_dev_state_free() claim the device by clearing
+> xso->dev under x->lock and xfrm_state_dev_gc_lock. With that, only one
+> caller unlinks the state and drops the netdev reference. The device flush
+> now takes a state reference before collecting states from the device GC
+> list, and xfrm_dev_offload_ok() rejects offloaded states that have no
+> device.
 > 
-> AI tools assisted with the analysis, the code and the changelog.
+> Link: https://lore.kernel.org/netdev/20260908224854.1591115-1-kuba@kernel.org/
 > 
->  net/smc/smc_close.c |    2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> > diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
+> > index f153bf695b9dd..3bbb970cd337f 100644
+> > --- a/net/xfrm/xfrm_device.c
+> > +++ b/net/xfrm/xfrm_device.c
+> > @@ -422,11 +422,11 @@ bool xfrm_dev_offload_ok(struct sk_buff *skb, struct xfrm_state *x)
+> >  	int mtu;
+> >  	struct dst_entry *dst = skb_dst(skb);
+> >  	struct xfrm_dst *xdst = (struct xfrm_dst *)dst;
+> > -	struct net_device *dev = x->xso.dev;
+> > +	struct net_device *dev = READ_ONCE(x->xso.dev);
+> >  	bool check_tunnel_size;
+> >  
+> >  	if (!x->type_offload ||
+> > -	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED && x->encap))
+> > +	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED ? !!x->encap : !dev))
+> >  		return false;
+> >  
+> >  	if ((!dev || dev == xfrm_dst_path(dst)->dev) &&
 > 
-> diff --git a/net/smc/smc_close.c b/net/smc/smc_close.c
-> index 736abfb..2c98b77 100644
-> --- a/net/smc/smc_close.c
-> +++ b/net/smc/smc_close.c
-> @@ -225,9 +225,9 @@ again:
->  			write_unlock_bh(&smc->clcsock->sk->sk_callback_lock);
->  			rc = kernel_sock_shutdown(smc->clcsock, SHUT_RDWR);
->  		}
-> -		smc_close_cleanup_listen(sk);
->  		release_sock(sk);
->  		flush_work(&smc->tcp_listen_work);
-> +		smc_close_cleanup_listen(sk);
->  		lock_sock(sk);
->  		break;
->  	case SMC_ACTIVE:
+> [Severity: High]
+> The commit message says this check stops xfrm_output() from using "the
+> NULL device in xfrm_dev_direct_output()". Only the local snapshot of
+> x->xso.dev is checked here, so is that window really closed?
+> 
+> Nothing that runs after this check receives the snapshot. Take a tunnel
+> mode packet offload state with !skb->sk. xfrm_output() calls
+> xfrm_dev_direct_output(), which runs the LOCAL_OUT hooks and then loads
+> the pointer again:
+> 
+> net/xfrm/xfrm_output.c:xfrm_dev_direct_output() {
+>     ...
+> 	err = skb_dst(skb)->ops->local_out(net, sk, skb);
+> 	if (unlikely(err != 1))
+> 		return err;
+>     ...
+> 	skb->dev = x->xso.dev;
+> 	__skb_push(skb, skb->dev->hard_header_len);
+> 	return dev_queue_xmit(skb);
+> }
+> 
+> The driver callback at the end of xfrm_dev_offload_ok() is also passed x
+> rather than dev. For bonding, bond_ipsec_offload_ok()->bond_ipsec_dev()
+> loads the pointer again and dereferences it without a NULL check. This
+> happens for crypto offload as well:
+> 
+> drivers/net/bonding/bond_main.c:bond_ipsec_dev() {
+> 	struct net_device *bond_dev = xs->xso.dev;
+>     ...
+> 	bond = netdev_priv(bond_dev);
+> 	if (BOND_MODE(bond) != BOND_MODE_ACTIVEBACKUP)
+> 		return NULL;
+>     ...
+> }
+> 
+> The bond_ipsec_dev() re-read predates this patch. It is the same NULL
+> device use that the commit message says is handled.
 
+Jianbo Liu already commented on this when the patch was posted
+originally to the netdev list:
+
+https://lore.kernel.org/ipsec/dba4f4d6-d710-4891-a0f6-5d7a3aae6c5e@nvidia.com/
+
+Should be addressed with a separate fix.
+
+> 
+> Now that xso->type stays set after detach, can this sequence oops?
+> 
+> CPU1 (TX)                           CPU2 (NETDEV_DOWN/UNREGISTER)
+> xfrm_dev_offload_ok()
+>   dev = READ_ONCE(x->xso.dev)
+>   /* non-NULL, check passes */
+>                                     xfrm_dev_state_flush()
+>                                       xfrm_dev_state_free()
+>                                         WRITE_ONCE(xso->dev, NULL);
+> xfrm_output()
+>   xfrm_dev_direct_output()
+>     skb->dev = x->xso.dev;   /* NULL */
+>     skb->dev->hard_header_len
+> 
+> xfrm_dev_state_free() clears the pointer under x->lock and
+> xfrm_state_dev_gc_lock. The TX path takes neither lock.
+> 
+> A later patch in this series, "xfrm: Wait for an RCU grace period before
+> freeing device state", adds synchronize_rcu() before
+> xfrm_dev_state_free() in the flush. That makes the window smaller but
+> does not close it. xso->dev is cleared after the grace period rather than
+> unpublished before it.
+> 
+> A TX user that holds a counted bundle dst taken before the delete can
+> still enter xfrm_output() in a new RCU section after the grace period.
+> Two examples:
+> 
+> - a forwarded packet that is NF_QUEUE'd and reinjected later
+> - a UDP sender that sleeps while copying user data after its route
+>   lookup
+> 
+> Could dev be read once and passed down to xfrm_dev_direct_output() and
+> the driver callbacks? Alternatively, it could be checked again at each
+> use, or TX users could be kept from reaching x before xso->dev is
+> cleared.
+> 
+> > diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+> > index 9c101be250ee8..6f98c5c1a823a 100644
+> > --- a/net/xfrm/xfrm_state.c
+> > +++ b/net/xfrm/xfrm_state.c
+> 
+> [ ... ]
+> 
+> > @@ -1012,21 +1021,29 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
+> >  
+> >  	mutex_lock(&xfrm_state_gc_mutex);
+> >  	spin_lock_bh(&xfrm_state_dev_gc_lock);
+> > -restart_gc:
+> >  	hlist_for_each_entry_safe(x, tmp, &xfrm_state_dev_gc_list, dev_gclist) {
+> >  		xso = &x->xso;
+> >  
+> >  		if (xso->dev == dev) {
+> > -			spin_unlock_bh(&xfrm_state_dev_gc_lock);
+> > -			xfrm_dev_state_free(x);
+> > -			spin_lock_bh(&xfrm_state_dev_gc_lock);
+> > -			goto restart_gc;
+> > +			if (!refcount_inc_not_zero(&x->refcnt))
+> > +				continue;
+> 
+> [Severity: Medium]
+> Can xfrm_dev_state_flush() return while a state on
+> xfrm_state_dev_gc_list still has xso->dev == dev, along with its driver
+> SA and its netdev reference?
+> 
+> This skip assumes the state GC already owns any state whose refcount is
+> zero, and that xfrm_flush_gc() at the end will wait for it. However,
+> xfrm_state_put() drops the refcount to zero before __xfrm_state_destroy()
+> queues the state and schedules the work:
+> 
+> xfrm_state_put()
+>   refcount_dec_and_test(&x->refcnt)   /* refcnt is now 0 */
+>   __xfrm_state_destroy()
+>     spin_lock_bh(&xfrm_state_gc_lock);
+>     hlist_add_head(&x->gclist, &xfrm_state_gc_list);
+>     spin_unlock_bh(&xfrm_state_gc_lock);
+>     schedule_work(&xfrm_state_gc_work);
+> 
+> If the flush walks the dev GC list between those two points, it skips
+> the state. xfrm_flush_gc() then calls flush_work() on a work item that is
+> neither pending nor running, so it returns at once.
+> 
+> Before this patch, the flush freed the device state of every matching
+> entry regardless of its refcount. Here the GC later calls
+> xdo_dev_state_free() on a device the flush has already reported as
+> clean. For unregister, netdev_wait_allrefs_any() has to wait for the
+> reference.
+> 
+> The later patch "xfrm: Wait for an RCU grace period before freeing device
+> state" only handles the case where the flush itself drops the last
+> reference. This skip is still there at the end of the series.
+> 
+> [ ... ]
+> 
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201124252.1163254-2-steffen.klassert%40secunet.com
