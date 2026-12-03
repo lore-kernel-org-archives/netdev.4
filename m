@@ -1,59 +1,155 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297279;
-	b=ab0qm886TQpIPVyUuOTH+JL6kVTHNcrPhicF3hUkLuXQBDglffizA3Fh4J4Q4gPmnDbv
-	 8E5IxDmIBj1Mq3+35MrfBoLE9WXDnDpG6Gba9fkmUZoBhtqo2u7UR+fhSnQt8Rz+9ASdI
-	 85VkGl9qdyFg99ARiRy9eRc0MKXF3yzprvdL9Et9o+3DxU8MQkHXlOm0amnwxe+S1SJWD
-	 2bL5Vq9CYCnLe2QhNeReMZFRdO/CLxbMkbY/EDQ7s7utPukwsGX9sJh2X+CDfza3LOUt6
-	 TGVfovy+/9uUe0kMAN+8/GH5zozj10q1qD+HXpDR5HPWYpj7RYDgooAFKYagFwhq57A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297279;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VGRI8cLS5qL4ozHSoFHaYF1WmOa3DHLHwJK6sSBAv2o=;
-	b=XxQ9sXqzIPaWegwH+zqugKAp+xa1bRZUdq+VVVP5+NZTh7jwpqvTg+3SuPU7TzaAsrsq
-	 LYMRAbk/Qd8dBtPCmkwEZKj0Wnex6SBskDncxs7xakgIAWvgCyPyWveE07wxvxg3vAbIK
-	 6ooS93WOdOMD0SobgyUkbjJEhBcLEyb4qQBoHPmDWDMXSBGWYSx1XVCvvvVwMZkEhbymG
-	 ECr5pM30AZzJeHi2Q6b4xarhXZKgcHihDRu4HpQd97XkcF36P48jVVadMh7UfEPdklIVd
-	 VI0tlq6eIpszK0HYBnu6BHtyVPeViEnE9BILHOrXAdvOObjZiIZCeygC6GKC5/P2R/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLwr+8H+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796297280;
+	b=NOv4DyxXnSrJevt+x3hOGH5KXJJBh0Ac1qNsKRO0OmmJJwT8FN9FQaUoLg5cHsIq/5Lc
+	 qESpYM1eOEz3En1GkXp9fB4yIRyF1DaZPuZOCqr7Ca5l2MhoerYOvbSy+RhPznGUU/F+y
+	 RgBvt+vjCtoA1Mx5b9JXjBORDs6yBAHnzT6rQUqdfCkm9yOte//cIOJwH538W7Jn/4SjP
+	 OruMzd2hOCWHU64wbrQcp7M2QIUtH+CtWaA/FXl7LJOmyXjGYUbBCVE6GKQ4ikDX0aITR
+	 QyBWaxc0CV2n+dNibDkVK4EoXHkKpYB84J3eLPUqX9qzKkP5xlNxWiUtMkLKOFVVGvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297280;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-exchange-messagesentrepresentingtype:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xZQVsmA7a0WqpkIfCFoaVLY9x+OgSmxb6xGXF1Uh3k0=;
+	b=QbWYIORiifTfHGQOxYVsWy0BiEjjTm3I0Pio1RuXYcyuEIIWBUyYb9+5MkbTYqbxOG2+
+	 pfHw3aXgNn3PBHXN2NaWlvyct+VsEvtNYEyy6jM9ITdU9Qk0X6QQiGSbNFOTmHKKCVOck
+	 v73wcCUabYnFSmNMWTb4o3a4OOQkFbE4HUFqCJ/C1n50zY8w5OgGzAuGHnNXxTpRHc5f5
+	 zfvIlATLFrl9wWp8LJjPEqO3GPLbw8K7SctnVyGtdNbLeRXqj7cOfknjyGwa58q5Klz3h
+	 qfvto8jRZj02qECtxOjJEJ1p4R3B0Pm970PimlJn2K/MMAYzeloWb674uQgqXs2+83g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=AUzUnBLr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.17
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010017.outbound.protection.outlook.com [52.103.66.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CAC606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137DD606A330
 	for <netdev@vger.kernel.org>; Thu,  3 Dec 2026 11:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 137DD606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLwr+8H+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C8B91F00896;
-	Thu,  3 Dec 2026 11:27:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297279;
-	bh=VGRI8cLS5qL4ozHSoFHaYF1WmOa3DHLHwJK6sSBAv2o=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QLwr+8H+mQ5KDc8qiOXKiF7tyMWnK132qULUHSFCZPfbt0KkRKIyCdA0PFq0W/bSh
-	 cNI2SvOFvSkW2CSf4qLGGJ1NKCGelZabHj3j5JeGXW7BytnnmnaN8frS3dsZwGjEPD
-	 I2z89CFJWDmLsT525qgWdvk6WheZeH7uhwM4HA62pcgTyKqwRhaIZ6JuLkFR3k46B1
-	 fgC8FeTl04VHzV1WiSU05nOmpfIc2YPStSkMA3LYKYuyQ0QVGLoRaqVSuAfqyRHasU
-	 YRHaoBzuB8qx/DxA00xxhnfJRLW+FdyJb5Ij79NxDEGqLKBhoGJ/mb7xXK/j2bizuV
-	 vBp0H5YlqgdJA==
-Subject: Re: [PATCH net v4] bonding: unbind 802.3ad slaves on enslave failure
-From: netdev-bot+sashiko@kernel.org
-To: ljp1205831794@gmail.com
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- sfeldma@cumulusnetworks.com, netdev@vger.kernel.org, jiapenglin@tencent.com,
- corvus@tencent.com
-Date: Thu, 03 Dec 2026 11:27:58 +0000
-Message-ID: <179629727814.3146.14253341822069253147@kernel.org>
-In-Reply-To: <20261202111120.99494-1-ljp1205831794@gmail.com>
-References: <20261202111120.99494-1-ljp1205831794@gmail.com>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=AUzUnBLr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=e0gSUJkBDniUZlRVq0MMpE2Lr2VLB+a+EGKtNRvxpEWJI8B0GtlsQ0h88Lsai2c3lpL0U0K4xR608f8+QJT0Yhujjp09aX/RlILd72cL2+1Yr31OJ2pJfQ0f7Pp+IBoXzGQsQBly3QWSDRpWsvzuAYlbYQWs4hffP4522arHuLH2i0HAX+WgZg1iNaV4KJVz7xcW3YBMBQg3MKEMfv96TM9z6mV/sIBiNLP+mUGml/c45wbiVMT+Gvw1aNznHxFU9/t8kpya7ZOnzWuRDJ7UkVgPF258KoF6AmJQ2L+spwvlnGCdadbZxoh7OulpUJGqSryLegNcPqpmY2TXSyE67w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xZQVsmA7a0WqpkIfCFoaVLY9x+OgSmxb6xGXF1Uh3k0=;
+ b=taopTgHso2uEGAn4BdyTzI6wNVLCpbTGpQl/SFsPqjT9RbsDY8HjOifDndO8tHYLE0jDdIAhANo138fbzGFz+X5Pwn3PB1H3BHPd0+5yH+2DpUjqfPS7L6H9Qz0bqQGRQsn/EdUj6TDAmpQcqdQ2XWzOtyvHNak0bWxIAQSu/1q2kdArABaTyddTAtdgZHmugp4Gq3d4j+zOtpoJjKM1QylBq8KLR1uIFBTC5Z2UmDduoT4fy+KuoPlxUKMeqllhKZlbTwj7u9I5mkAVM7xLJ1fZ/e5cx/f31fdTtM1GZtvZgeG+l5jERtTyGxF+xSDat5J+E2DcFXLWwTYKDpfN0g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xZQVsmA7a0WqpkIfCFoaVLY9x+OgSmxb6xGXF1Uh3k0=;
+ b=AUzUnBLrccL/vYxeDyrRU2X5is7OyT7zUbhuoduxQJNn1L2+zsSZlBxHpXCMDVKC404o2RUEmH/N5YkPERfp6+HmPdDhRNQuWCqIbHHU2cZeOT9sh6/yMjn2ptStE88WrYnF/+qnVLMMJJ9DgGCG8F9xBgWBs7jn8jW4Cs7JuTanb+O9fKo9nOQ4EY+gZrOEYFwdHV3dsD1pi/zjW4F4LA5omUAhwuLqyZFsB/uAe6vP66GOttvICZEyVNdD73ijrmN2T+lPkN5KLRX1kod5rlY88/y2D2ceFc+bJYc7kmxWaupUfiKrAw6X0dAgfSJRGG+BOILklZuvmaIU35hCXQ==
+Received: from OS7PR01MB16909.jpnprd01.prod.outlook.com (2603:1096:604:41d::7)
+ by TYRPR01MB16472.jpnprd01.prod.outlook.com (2603:1096:405:2ee::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 11:27:55 +0000
+Received: from OS7PR01MB16909.jpnprd01.prod.outlook.com
+ ([fe80::835e:ae4a:6479:20a7]) by OS7PR01MB16909.jpnprd01.prod.outlook.com
+ ([fe80::835e:ae4a:6479:20a7%3]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 11:27:55 +0000
+From: Zhaowei Wang <march_happy@outlook.com>
+To: "lorenzo@kernel.org" <lorenzo@kernel.org>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "chad@monroe.io" <chad@monroe.io>,
+	"sayantann11@gmail.com" <sayantann11@gmail.com>
+Subject: net: airoha: MT7996 NPU firmware does not implement flow stats setup
+Thread-Topic: net: airoha: MT7996 NPU firmware does not implement flow stats
+ setup
+Thread-Index: AQHdgxjc6Knp0Oa1VUiuCSKRWwOO1w==
+Date: Thu, 3 Dec 2026 11:27:55 +0000
+Message-ID:
+ <OS7PR01MB16909A98F46F48529C37F6812864B2@OS7PR01MB16909.jpnprd01.prod.outlook.com>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: OS7PR01MB16909:EE_|TYRPR01MB16472:EE_
+x-ms-office365-filtering-correlation-id: cd96cf61-417e-4c6a-745e-08df513079ba
+x-ms-exchange-slblob-mailprops:
+ Z68gl6A5j2981iOqa3TIFE7v3cGH1r/4fzwpS1mHEgCZWX19OschXDzDgeppz8Qd8iV1cTeM89sEQMOdd7DsmNpuQdSt3SNDMRd2PmssGrd1dUo8PCKwXATdP4lYBGHzQuhjVKoLiWp+lcH1SweppWVcoxmsF7qwYAB7JgsSPLUywzgp+hIvJbKDu3qki4nxkiSnRm5Sc7zTntr+9YeXaaj50TrnSNml5EVpnup8tlaYik3sJOYcDfXy3SXJJ14BlsRWKtlXpUbaiQmrm41kpIN+Bv9d3SHCm5PZCrv5g+vBvbhH1b2HwnStYcvZK1VrhnvlTl0jZ0Ak716JzowBTW8IJ6B5IfkRksYU3qMBQoKBcsKZfH1Xi++cnGffzOH/B4UWlg0/C+XwhAhF8lTXsYCRQRfJy/piw4OKgsW4Yas1RcJzp5hcoD/t/VFWifCdMUdCE2e6SxHEvxs6XQHFMi+frv8LYO5ArORKwcsKrsU/xYjL5kE2FEq2x16juJqcs6RjzrSInkQWhOzIlBFyiEtr7dxHESooBlgm5ICT0rD9XFevgq5rt3wtbyw81SO+eOjIRk60eluc9JWbdRyw814al9EMEk99xjGVFEtGwwnZ7+VLFiGYFtiA050K55zf3bppeMEa4C3y9Cip8aqP8dGyVqyCe6ahWmy1GHLxk/RMiSsop/C1f0kpnStpji9NfiCpUm5yqq1lU9FcrVwXQ/CReVWAavMhbZo/TDVn/U5/UFohNgYpbSl0On6WUAqOoWEOrtsZ1Soqn4YSBsU6vJ882jy0Dfz2mZykVLVgdNzW74oE95YJb1oG0Pt2OYQD
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|12121999013|15030799006|15080799012|5062599005|37011999003|41001999006|24021099003|7071999006|4140399003|25010399006|39105399006|31061999003|20031999006|8060799015|8062599012|19110799012|3412199025|4302099013|440099028|102099032|1602099012|40105399003|10035399007|23121099006;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?DrcgeZvI8uXXkN78gNdb8SdrVQ0xAcIeSwXaun4Fjr1n5qZ/FtqOu8LIIA?=
+ =?iso-8859-1?Q?Okc7Zjgjqxs1+t+F3ckNEdtSmmp72d5qMoFOH2enOdxDBdgLK61IV+qPkD?=
+ =?iso-8859-1?Q?gIyHQ2gy2OpZqHcBVSCH6bEkpYr/S62IP/RKLhussjITwiEFK29jrMj6oj?=
+ =?iso-8859-1?Q?ZGzamnjWOnRZN0lx/2RXK/37tDPQnH1Y/0qG/SZk1oKo0M8GTVdtjhdJJC?=
+ =?iso-8859-1?Q?iF8ZvOTqi2XDurJNEgDBhhaDL6Ymq1J+hdmCOSb3C04fGP83sWrWGJQifa?=
+ =?iso-8859-1?Q?0ATw6MGnuYMvT/ytE8yOZ40KM/a34HbntxCCqCetMYFYL7yozbjK8YCppa?=
+ =?iso-8859-1?Q?e75MdcQ+GWkANopzw3c/I+o88v/REBnQd6oz8ZM2V76vAf0eDjq65AYDdR?=
+ =?iso-8859-1?Q?wuh4b94LhFmEjlzEcA/53D0+KOERCjbBFlyentQ740jXJprS4YquD2cI+R?=
+ =?iso-8859-1?Q?BvV2eDjgPJgDvNeWNLoodwDbsEDQaO2bnjZTxPKib3BUKUa1DhB4zzx67P?=
+ =?iso-8859-1?Q?SA0IcD2l+fFTiHKKmHF8ArUMxNpqZF8ygNFo/Ol/AwUOfPF1iwLToZRIUA?=
+ =?iso-8859-1?Q?CVKzB5x8id4h5lbtPjGsOzM+2kS25a9k00SFpNQ/lF4buQF0whAuk4VVLF?=
+ =?iso-8859-1?Q?sTGqImgZ+WTL44qE0kSqnLQooSLg0n24rn2b7pi2dxR4CmJNwx6DRS9smJ?=
+ =?iso-8859-1?Q?w5KoEOiHyF2yhgnwDBlcDUnc1ouygF1Kb1OV86BCABRhxIA+MG6D/a3APj?=
+ =?iso-8859-1?Q?lFAjCokTMlx8dg0lozkzifO3rPPJAcErYiGqSft39aDZXp3oYshAK/04rv?=
+ =?iso-8859-1?Q?lW/UmFaufBxnD5n+bjfdBJ+ZMQ6pcWYtdw22m3Qyex/sHAzwGnp4EeqhKb?=
+ =?iso-8859-1?Q?C/9JVvMGAlcfVn93lCcdoenhBX9bJpb2MT05ekV8sZ+fNFZTPodp5EPJDo?=
+ =?iso-8859-1?Q?p6bR3X2V7Pn0NbdycJdbNppzTdh95CeXDblAYCHKLsVjiPjuvrkUbZc88c?=
+ =?iso-8859-1?Q?TzDnzTW4JIncAOO9a9o30xXRzzZyPYci/9g/WWOkahInJAqnr452GgOkD/?=
+ =?iso-8859-1?Q?p4lxc3eA/umbymmK3MJeeTWIk1ZRx59RswMU4oLA72/5NeJeFYryhnaUJu?=
+ =?iso-8859-1?Q?1JioiIBKwVapL+GrhlfQ12PmeLNOCYWNnvfTMMEx7i4ik9Ozuh3+V6WTbq?=
+ =?iso-8859-1?Q?dFpaiSjHrCxGG2KZLk7saYBcQrtiEgNso8wocd/fBU9QHglVcftIH/88Sg?=
+ =?iso-8859-1?Q?/BId1KYaiYHtOxjcyZb5t6pYIyEWUhHlHJbxKNs+U=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?Wz0hD3kuwx0H/g1+lMOwSgW+Y+kbBGh49GUYC/uPfU8z3xsqVPHkqXTDlc?=
+ =?iso-8859-1?Q?lUhjzKd0IdURuGkaB1/VDXFWOxuBHoP9uxoaW4SRTlQQHvtLZjLPW1j5D3?=
+ =?iso-8859-1?Q?3cfjhM6dYEOdo9bxzK9pbi5QpsiNVY3HaTZUTS3ITotKaVKrbt1qTL5GKr?=
+ =?iso-8859-1?Q?wLV6yrej+at/sPLVrLsQzi9E55to+vSQ2SzieByllJw0X7o0ua64t2e5Ko?=
+ =?iso-8859-1?Q?hIf1Kx6ou81i1rB4QYkZUtzbSdvs858f7DsJ60ugRL7rFHP/DriXM9cxH/?=
+ =?iso-8859-1?Q?/nGGsmIMrzW8a9Sm/YZcLjHE1HwBRlN44oYDVs46keaX/96Hm+msPTko/y?=
+ =?iso-8859-1?Q?ry+FWP0Z+tzRz0Wn6ScvhBgeGRjtOPmmx3iCuPgAqPuQ5NFrONrfryoYbe?=
+ =?iso-8859-1?Q?OtmOO2ITLqOa9pnR2M9qUqD0MdXJ6tHIUA77j11UK6yPmteY6vHxSM509O?=
+ =?iso-8859-1?Q?iVXmla48aiT1eW4hdlqXhb8vJCOVPqVtf46whs8qR23ABjlj/TcFzEuKpV?=
+ =?iso-8859-1?Q?fE3eo7dV7GiiZA2vmZxxriLLu9TbUBXohog4Hkwodtw9gLdmDN1OW9iPKY?=
+ =?iso-8859-1?Q?XXFE3uzP7xf7XXYfNju2MnH+e146HBMd/d5+WocDkNAcQtFf/cHi0o80ry?=
+ =?iso-8859-1?Q?0y3gz7sV5Dku1zbAEgjjb79UklB9ccUUKq5xGI/DORNAmd+s18mwzvcyBq?=
+ =?iso-8859-1?Q?e6t/BGZawX1bV23VFFGLmAvSunCrpE+T6KLh9N4essyUH4ABR8Ib+EG1u6?=
+ =?iso-8859-1?Q?HIIFrXV+guYDwr/3wsY5t6h7costfJ/h2Bn9XXTudiRP0t5nS4RmexF5AW?=
+ =?iso-8859-1?Q?hkYvKB+ZYI6lbJuK6K0hlcqv0myAjnEan7EFdSQF+u1on6Qj7PZmqkMT/e?=
+ =?iso-8859-1?Q?MXlGWoF1h5kL2i3z7I/j+wCoHOYSDz9X2K7AjZP8xI44MS/wYNB2JqpbuK?=
+ =?iso-8859-1?Q?Atl3mLmlgh53V13T8Ztz7g+yO70E5YE+QC4DuMkmEDhBT8yUaAFbKa5MNc?=
+ =?iso-8859-1?Q?oZpFQHlryNvSna80cQgbztk3crcet2wcqL4IEBuWXxivV5k4cQQSam5kA6?=
+ =?iso-8859-1?Q?+lGGGYs8dlwkfMngrBl6zl/slcAsMugUn4uWKKEO6sLqm3RfQt7uFCmRe4?=
+ =?iso-8859-1?Q?8sFnW1oiz3C42cHYQl2q0yhVAGnRwgMlddfz76ieZkKCsmUdcAXaUl1UyL?=
+ =?iso-8859-1?Q?V3O23NE/6eI/rKVQvpGKJT9SVxN7GgiYD3aRP2rg87tKlP1OZM86drDXr/?=
+ =?iso-8859-1?Q?DO9PRIfrNo+DB3RdXh7PI9/2Tu5qsYaJWnsdW4b+oTFgy/qjtmm5XyNRDu?=
+ =?iso-8859-1?Q?uQTqP2dW2WtguEgGtubVtdtMyF93yNAprPs799y1qMfgJ37X57nrrwZH8e?=
+ =?iso-8859-1?Q?OrQU3o1/wRqzARk/8+w61bdwcfH2vm7Hqkj7+2Sk6jbTM/3jXz3Yhhm2rr?=
+ =?iso-8859-1?Q?aKqvVrQEF4fqrzMd?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netdev@vger.kernel.org
 List-Id: <netdev.vger.kernel.org>
 List-Post: <mailto:netdev@vger.kernel.org>
@@ -63,234 +159,107 @@ List-Unsubscribe: <mailto:netdev+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netdev+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: OS7PR01MB16909.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: cd96cf61-417e-4c6a-745e-08df513079ba
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 11:27:55.1902
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB16472
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 1 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Critical] The patch moves bond_3ad_initialize() and
-  bond_3ad_bind_slave() in bond_enslave()…
-- [Medium] bonding: slave_arr_work armed on DOWN bond device in
-  bond_enslave() rollback
-
---
-
-bonding: unbind 802.3ad slaves on enslave failure
-
-This commit moves bond_3ad_initialize() and bond_3ad_bind_slave() in
-bond_enslave(). They now run only after bond_master_upper_dev_link()
-succeeds. On later failures the error unwind now unbinds the 802.3ad
-port, updates the carrier and rebuilds the slave array, which is meant
-to fix a use-after-free in ad_agg_selection_logic().
-
-> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-> index 042d7c75548fa..950c04af762a4 100644
-> --- a/drivers/net/bonding/bond_main.c
-> +++ b/drivers/net/bonding/bond_main.c
-
-[ ... ]
-
-> @@ -2185,19 +2186,6 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
->  		 * aggregator
->  		 */
->  		bond_set_slave_inactive_flags(new_slave, BOND_SLAVE_NOTIFY_NOW);
-> -		/* if this is the first slave */
-> -		if (!prev_slave) {
-> -			SLAVE_AD_INFO(new_slave)->id = 1;
-> -			/* Initialize AD with the number of times that the AD timer is called in 1 second
-> -			 * can be called only after the mac address of the bond is set
-> -			 */
-> -			bond_3ad_initialize(bond);
-> -		} else {
-> -			SLAVE_AD_INFO(new_slave)->id =
-> -				SLAVE_AD_INFO(prev_slave)->id + 1;
-> -		}
-> -
-> -		bond_3ad_bind_slave(new_slave);
->  		break;
->  	case BOND_MODE_TLB:
->  	case BOND_MODE_ALB:
-> @@ -2246,13 +2234,30 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
->  		slave_dbg(bond_dev, slave_dev, "Error %d calling bond_master_upper_dev_link\n", res);
->  		goto err_unregister;
->  	}
-> +	upper_linked = true;
->  
->  	bond_lower_state_changed(new_slave);
->  
-> +	if (BOND_MODE(bond) == BOND_MODE_8023AD) {
-> +		if (!prev_slave) {
-> +			SLAVE_AD_INFO(new_slave)->id = 1;
-> +			/* Initialize AD with the number of times that the AD
-> +			 * timer is called in 1 second; can be called only after
-> +			 * the mac address of the bond is set
-> +			 */
-> +			bond_3ad_initialize(bond);
-> +		} else {
-> +			SLAVE_AD_INFO(new_slave)->id =
-> +				SLAVE_AD_INFO(prev_slave)->id + 1;
-> +		}
-> +
-> +		bond_3ad_bind_slave(new_slave);
-> +	}
-
-[Severity: Critical]
-With this change, the bind now runs after two earlier steps.
-netdev_rx_handler_register() has already made bond_handle_frame() live,
-and bond_master_upper_dev_link() has already put the slave on
-bond->dev->adj_list.lower.
-
-Can the 802.3ad worker or the LACPDU RX path now see a half-built port
-during a normal, successful enslave?
-
-bond_3ad_bind_slave() runs without bond->mode_lock. It sets port->slave
-before it sets up the aggregator:
-
-drivers/net/bonding/bond_3ad.c:bond_3ad_bind_slave() {
-    ...
-		port->slave = slave;
-    ...
-		ad_initialize_agg(aggregator);
-    ...
-		aggregator->slave = slave;
-    ...
-}
-
-The only per-port readiness check in bond_3ad_state_machine_handler()
-is:
-
-		port = &(SLAVE_AD_INFO(slave)->port);
-		if (!port->slave) {
-			net_warn_ratelimited("%s: Warning: Found an uninitialized port\n",
-					    bond->dev->name);
-			goto re_arm;
-		}
-
-Take the case of enslaving the first slave into an 802.3ad bond that is
-already up. ad_work has been queued since bond_open(). Suppose the
-worker runs after port->slave is stored but before aggregator->slave is
-set. Could it take this path?
-
-bond_3ad_state_machine_handler()
-  ad_rx_machine(NULL, port)     /* AD_PORT_BEGIN -> INITIALIZE */
-  ad_port_selection_logic()     /* picks the new slave's zeroed aggregator */
-    ad_agg_selection_logic(__get_first_agg(port), ...)
-      struct bonding *bond = agg->slave->bond;  /* agg->slave is NULL */
-
-This oops would happen while the worker holds
-spin_lock_bh(&bond->mode_lock). Anything that takes mode_lock afterwards
-would spin forever: LACPDU RX, bond_update_slave_arr() and unbind.
-bond_3ad_set_carrier()->__get_active_agg() also does
-aggregator->slave->bond.
-
-Non-first slaves look exposed too. If every existing aggregator is in
-use, the worker could link the new port into the new slave's aggregator
-and mark it SELECTED. The later ad_initialize_agg() in the bind would
-then clear lag_ports and num_of_ports. Wouldn't port->aggregator then
-point at an aggregator that does not list the port, with no further
-selection for that port?
-
-There is also the window between the upper link and the bind, which
-covers the NETDEV_CHANGEUPPER and NETDEV_CHANGELOWERSTATE notifier
-chains. In that window every worker tick hits "Found an uninitialized
-port" or "bond's first port is uninitialized" and jumps to re_arm. That
-skips the state machines for every port in the bond.
-
-During the same window, LACPDUs that reach the new slave through
-bond_3ad_rx_indication() are dropped with "port of slave ... is
-uninitialized".
-
-Before this patch the bind finished before the slave was listed and
-before the RX handler was registered, so these readers only ever saw a
-fully initialized port. The commit message only looks at the
-"unlisted-but-bound" interval.
-
-Could the bind stay ahead of publication, with the upper-link failure
-unwind handled another way? Alternatively, bond_3ad_initialize() and
-bond_3ad_bind_slave() could run under bond->mode_lock with port->slave
-set last. The readers would then skip an unbound port rather than abort
-the whole tick.
-
-> +
->  	res = bond_sysfs_slave_add(new_slave);
->  	if (res) {
->  		slave_dbg(bond_dev, slave_dev, "Error %d calling bond_sysfs_slave_add\n", res);
-> -		goto err_upper_unlink;
-> +		goto err_unregister;
->  	}
-
-[ ... ]
-
-> @@ -2357,11 +2362,18 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
->  err_sysfs_del:
->  	bond_sysfs_slave_del(new_slave);
->  
-> -err_upper_unlink:
-> -	bond_upper_dev_unlink(bond, new_slave);
-> -
->  err_unregister:
->  	netdev_rx_handler_unregister(slave_dev);
-> +	if (upper_linked) {
-> +		if (BOND_MODE(bond) == BOND_MODE_8023AD)
-> +			bond_3ad_unbind_slave(new_slave);
-> +		bond_upper_dev_unlink(bond, new_slave);
-> +		if (BOND_MODE(bond) == BOND_MODE_8023AD) {
-> +			bond_set_carrier(bond);
-> +			if (bond_update_slave_arr(bond, new_slave))
-> +				bond_slave_arr_work_rearm(bond, 0);
-> +		}
-> +	}
->  
->  err_detach:
->  	vlan_vids_del_by_dev(slave_dev, bond_dev);
->
-
-[Severity: Medium]
-If bond_update_slave_arr() fails here, for example because
-kzalloc_flex() returns NULL, this queues bond->slave_arr_work on
-bond->wq. Nothing checks whether bond_dev is up at that point.
-
-Is that safe when the failing enslave targets an 802.3ad bond that is
-down? As far as I can see, the only place that cancels slave_arr_work
-is bond_work_cancel_all(), and that is only called from bond_close().
-If the bond is never opened and is later deleted, bond_close() never
-runs, so nothing cancels the work.
-
-bond_slave_arr_handler() also re-arms itself with a 1 jiffy delay when
-rtnl_trylock() fails or when bond_update_slave_arr() fails again:
-
-	if (!rtnl_trylock())
-		goto err;
-	...
-err:
-	bond_slave_arr_work_rearm(bond, 1);
-
-RTNL can easily be held when the work first runs. The failing
-bond_enslave() or a following unregister_netdevice() may still hold
-it. If the item is sitting as a pending timer when bond_destructor()
-calls destroy_workqueue(), the drain does not wait for it. That would
-let free_netdev() free struct bonding while slave_arr_work.timer is
-still armed, and delayed_work_timer_fn() would then use freed memory.
-
-The handler could instead run after bond_uninit() has called
-bond_set_slave_arr(bond, NULL, NULL). In that case it would install
-new usable_slaves and all_slaves arrays that are never freed.
-
-Is the re-arm needed here at all? On failure with a non-NULL
-skipslave, bond_update_slave_arr() already calls bond_skip_slave() on
-both existing arrays. That removes new_slave from them before
-kobject_put() frees it. __bond_release_one() calls
-bond_update_slave_arr(bond, slave) without re-arming the work.
-
-Could the rollback do the same? Or should it re-arm only when
-netif_running(bond_dev) is true?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202111120.99494-1-ljp1205831794%40gmail.com
+Hi Lorenzo,=0A=
+=0A=
+I'm trying to get per-flow packet/byte counters for hardware-offloaded=0A=
+traffic on a Gemtek W1700K (AN7581 + MT7996), so that nlbwmon can=0A=
+account for it. With CONFIG_NET_AIROHA_FLOW_STATS=3Dy, the NPU rejects=0A=
+PPE_FUNC_SET_WAIT_FLOW_STATS_SETUP, airoha_npu_ppe_stats_setup()=0A=
+returns -EINVAL and airoha_ppe_offload_setup() gives up, so PPE offload=0A=
+never starts.=0A=
+=0A=
+It then keeps retrying. eth->npu is only set when setup succeeds, so=0A=
+airoha_ppe_setup_tc_block_cb() runs the whole setup again for every=0A=
+flow command it gets, FLOW_CLS_STATS included. nf_flowtable leaves=0A=
+NF_FLOW_HW set on flows whose offload failed, so its gc sends a stats=0A=
+request for each of them every second, and flow_offload_refresh()=0A=
+requeues FLOW_CLS_REPLACE while packets are flowing. So every active=0A=
+flow re-runs HWNAT init and the stats request on the NPU about once a=0A=
+second. The unpatched driver does this silently. I added a dev_warn()=0A=
+at the failure point, and dmesg filled up with this warning from=0A=
+airoha-npu 1e900000.npu:=0A=
+=0A=
+  NPU flow statistics setup failed: -22; PPE offload setup aborted=0A=
+=0A=
+The firmware is the unmodified MT7996 pair from linux-firmware=0A=
+(SHA-256):=0A=
+=0A=
+  airoha/en7581_MT7996_npu_rv32.bin=0A=
+    e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643=0A=
+  airoha/en7581_MT7996_npu_data.bin=0A=
+    61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1=0A=
+=0A=
+Neither file has changed since commit 1043c0303910 ("linux-firmware:=0A=
+Add firmware for airoha-npu-7581 driver used for MT7990 offloading"),=0A=
+so this is the current MT7996 firmware, not an old one.=0A=
+=0A=
+To find out why the request is rejected, I disassembled the firmware.=0A=
+The PPE set dispatcher (rv32 offset 0x60a8) sends command 4 to=0A=
+0x84005df2, and this is the whole handler:=0A=
+=0A=
+  5df2: 4501    li   a0, 0=0A=
+  5df4: 8082    ret=0A=
+=0A=
+The dispatcher treats a zero return as failure, so this command fails=0A=
+whatever the request contains. I also checked whether stats setup had=0A=
+moved to another command ID. It hasn't: the dispatcher only accepts=0A=
+IDs 1-5 (1 and 2 are HWNAT init/deinit, 3 is the SRAM entry API, 5=0A=
+only prints "L4S not support!!!"), and none of them takes a counter=0A=
+buffer.=0A=
+=0A=
+The generic EN7581 firmware (the one used with MT7992) does have a=0A=
+real command 4 handler. It stores the host counter buffer address,=0A=
+writes the NPU counter address into the reply and returns success. (I=0A=
+haven't tried that firmware on the MT7996 board.) So it looks like=0A=
+flow stats were left out of the MT7996 build.=0A=
+=0A=
+Is that intentional? If so, is an MT7996 firmware with flow stats=0A=
+support planned, and would it need driver or ABI changes?=0A=
+=0A=
+In the v4 thread for "net: airoha: keep PPE offload when NPU refuses=0A=
+flow stats" [1], the question came up whether firmware without flow=0A=
+stats is just old firmware or something Airoha ships. The MT7996=0A=
+firmware is the second case: it is the newest file for this chip, and=0A=
+its flow stats setup is a stub. I've Cc'd Chad and Sayantan, who=0A=
+wrote that patch.=0A=
+=0A=
+That patch would let setup carry on past the refusal and set eth->npu,=0A=
+which would also end the retry loop. But the offloaded traffic would=0A=
+still have no counters, and counters are what I need. Separately, any=0A=
+other setup error that doesn't go away would still cause the same=0A=
+per-flow retries, so some kind of backoff might be worth having.=0A=
+=0A=
+For now I've rebuilt without CONFIG_NET_AIROHA_FLOW_STATS, and I keep=0A=
+hardware flow offload disabled when I need accurate accounting.=0A=
+=0A=
+Setup:=0A=
+=0A=
+  - Gemtek W1700K, AN7581 + MT7996=0A=
+  - self-built ImmortalWrt snapshot r38159-4765b65762, Linux 6.18.60=0A=
+  - mt76 at 0936617dc529=0A=
+  - local patches: the debug patch above (the dev_warn() plus a=0A=
+    zero-address check, both after the mailbox call returns) and a=0A=
+    port of MediaTek's CSI vendor command for mt7996=0A=
+=0A=
+I haven't tried a mainline kernel. The firmware handler ignores the=0A=
+request fields, so I'd expect the same result there. I can send the=0A=
+kernel config and the local patches if they would help.=0A=
+=0A=
+[1] https://lore.kernel.org/r/20261021100423.9159-1-sayantann11@gmail.com=
+=0A=
+=0A=
+Thanks,=0A=
+=0A=
+Zhaowei Wang=
